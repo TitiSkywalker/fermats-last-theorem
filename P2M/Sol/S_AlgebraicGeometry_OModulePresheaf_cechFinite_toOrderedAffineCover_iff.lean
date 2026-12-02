@@ -36,18 +36,10 @@ private def _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.idx01 : (K).Idx 1
     exact h⟩
 
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "idx01"
-theorem idx0_val (i : ULift.{u} (Fin 2)) (j : Fin 1) : (𝒱.idx0 i).1 j = i := rfl
-
 private theorem _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.eq_idx0 (s : (K).Idx 0) : s = 𝒱.idx0 (s.1 0) :=
   Subtype.ext (funext fun j => by fin_cases j; rfl)
 
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "eq_idx0"
-
-def idxZeroEquiv : (K).Idx 0 ≃ ULift.{u} (Fin 2) where
-  toFun s := s.1 0
-  invFun := 𝒱.idx0
-  left_inv s := (𝒱.eq_idx0 s).symm
-  right_inv _ := rfl
 
 private theorem _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.eq_idx01 (s : (K).Idx 1) : s = 𝒱.idx01 := by
   apply Subtype.ext; funext j
@@ -104,12 +96,6 @@ private def _root_.AlgebraicGeometry.OModulePresheaf.resEq {U U' : X.Opens} (h :
     rw [F.res_res]; exact F.res_refl_apply _ x
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "resEq"
-theorem resEq_apply {U U' : X.Opens} (h : U = U') (x : F.obj U') : F.resEq h x = F.res h.le x := rfl
-
-theorem res_resEq {U U' W : X.Opens} (h : U = U') (hW : W ≤ U) (x : F.obj U') :
-    F.res hW (F.resEq h x) = F.res (hW.trans h.le) x := by
-  rw [resEq_apply, F.res_res]
-
 local notation "K" => 𝒱.toOrderedAffineCover
 
 private def _root_.AlgebraicGeometry.OModulePresheaf.pick (p : F.obj 𝒱.U0 × F.obj 𝒱.U1) : ∀ i : ULift.{u} (Fin 2), F.obj ((K).U i)

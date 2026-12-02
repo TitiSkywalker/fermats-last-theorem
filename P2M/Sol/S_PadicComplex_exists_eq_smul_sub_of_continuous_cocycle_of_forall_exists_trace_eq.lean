@@ -43,22 +43,11 @@ lemma IsCoc.map_one {c : F.fixingSubgroup → ℂ_[p]} (hc : IsCoc F c) : c 1 = 
   rw [mul_one, Subgroup.coe_one, one_smul] at this
   linear_combination -this
 
-lemma IsCoc.apply_mul_sub {c : F.fixingSubgroup → ℂ_[p]} (hc : IsCoc F c) (σ u : F.fixingSubgroup) :
-    c (σ * u) - c σ = (σ : Γ) • c u := by
-  rw [hc]; abel
-
 lemma cob_add (b b' : ℂ_[p]) : cob F (b + b') = cob F b + cob F b' := by
   funext σ; simp only [cob, Pi.add_apply, smul_add]; abel
 
 lemma cob_zero : cob F (0 : ℂ_[p]) = 0 := by
   funext σ; simp [cob]
-
-lemma cob_sum {ι : Type*} (s : Finset ι) (b : ι → ℂ_[p]) :
-    cob F (∑ i ∈ s, b i) = ∑ i ∈ s, cob F (b i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [cob_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, cob_add, ih]
 
 lemma continuous_orbit (b : ℂ_[p]) : Continuous fun σ : Γ => σ • b := by
   refine continuous_iff_continuousAt.2 fun σ => ?_

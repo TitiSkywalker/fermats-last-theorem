@@ -59,14 +59,6 @@ theorem mem_repartitions_of_finite {α : Place K F → F}
     α ∈ repartitions K F :=
   Algebra.subset_adjoin hα
 
-theorem mem_repartitions_of_finite_ord {α : Place K F → F}
-    (hα : {v : Place K F | v.ord (α v) < 0}.Finite) :
-    α ∈ repartitions K F :=
-  mem_repartitions_of_finite <| by
-    rwa [show {v : Place K F | ¬v.adicValuation (α v) ≤ 1}
-        = {v : Place K F | v.ord (α v) < 0} from
-      Set.ext fun v => v.not_adicValuation_le_one_iff]
-
 theorem mem_repartitions_of_forall_le_exp (D : Divisor K F) (α : Place K F → F)
     (h : ∀ v : Place K F, v.adicValuation (α v) ≤ exp (D v)) :
     α ∈ repartitions K F :=
@@ -90,17 +82,6 @@ def repartitionsOf (D : Divisor K F) : Submodule K ↥(repartitions K F) where
     show v.adicValuation (c • (α : Place K F → F) v) ≤ exp (D v)
     rw [Algebra.smul_def, map_mul]
     exact (mul_le_of_le_one_left' (v.adicValuation_algebraMap_le_one c)).trans (hα v)
-
-theorem mem_repartitionsOf_iff {D : Divisor K F} {α : ↥(repartitions K F)} :
-    α ∈ repartitionsOf D ↔
-      ∀ v : Place K F,
-        (α : Place K F → F) v = 0 ∨ -D v ≤ v.ord ((α : Place K F → F) v) := by
-  show (∀ v : Place K F, v.adicValuation ((α : Place K F → F) v) ≤ exp (D v)) ↔ _
-  exact forall_congr' fun v => v.adicValuation_le_exp_iff
-
-theorem repartitionsOf_mono {D D' : Divisor K F} (h : D ≤ D') :
-    repartitionsOf D ≤ repartitionsOf D' := fun _ hα v =>
-  (hα v).trans (exp_le_exp.mpr (Finsupp.le_def.mp h v))
 
 def riemannRochSpace (D : Divisor K F) : Submodule K F where
   carrier := {f | ∀ v : Place K F, v.adicValuation f ≤ exp (D v)}

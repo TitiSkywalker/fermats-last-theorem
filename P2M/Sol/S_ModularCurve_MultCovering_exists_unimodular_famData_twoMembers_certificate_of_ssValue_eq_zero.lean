@@ -88,21 +88,6 @@ section PlaceFacts
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
 theorem ne_zero_of_ord_ne_zero (v : Place K F) {g : F} (h : v.ord g ≠ 0) : g ≠ 0 := by
   rintro rfl
   exact h (Place.ord_zero v)
@@ -121,9 +106,6 @@ theorem mem_maximalIdeal_of_ord_pos (v : Place K F) {g : F} (hg : g ∈ v.toValu
 
 theorem mem_of_ord_pos (v : Place K F) {g : F} (h : 0 < v.ord g) : g ∈ v.toValuationSubring :=
   v.mem_toValuationSubring_of_ord_nonneg_alt (ne_zero_of_ord_ne_zero v h.ne') h.le
-
-theorem ord_algebraMap' (v : Place K F) {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 :=
-  (Place.hasValue_algebraMap v c).ord_eq_zero hc
 
 theorem HasValue.add {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
     v.HasValue (g + g') (a + a') := by
@@ -229,43 +211,6 @@ theorem hasValue_aeval_mul_inv (a : k) (Q R : k[X]) (hR : R.eval a ≠ 0) :
     (charLGeomPlaceOfPoint k a).HasValue (aeval (jB k) Q * (aeval (jB k) R)⁻¹) (Q.eval a * (R.eval a)⁻¹) :=
   Place.HasValue.mul (hasValue_aeval k a Q) ((hasValue_aeval k a R).inv hR)
 
-theorem aeval_mul_inv_sub_algebraMap (a : k) (Q R : k[X]) (hR : R.eval a ≠ 0) :
-    aeval (jB k) Q * (aeval (jB k) R)⁻¹ - algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a * (R.eval a)⁻¹)
-      = aeval (jB k) (C (R.eval a) * Q - C (Q.eval a) * R)
-          * (aeval (jB k) R * algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a))⁻¹ := by
-  have hR' : aeval (jB k) R ≠ 0 := by
-    intro h0
-    have := (hasValue_aeval k a R).ne_zero hR
-    exact this h0
-  have hc : algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a) ≠ 0 := (_root_.map_ne_zero _).mpr hR
-  have e1 : aeval (jB k) (C (R.eval a) * Q - C (Q.eval a) * R)
-      = algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a) * aeval (jB k) Q
-        - algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a) * aeval (jB k) R := by
-    rw [Polynomial.aeval_sub, Polynomial.aeval_mul, Polynomial.aeval_mul, Polynomial.aeval_C, Polynomial.aeval_C]
-  have e2 : algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a * (R.eval a)⁻¹)
-      = algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a)
-        * (algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a))⁻¹ := by
-    rw [_root_.map_mul, map_inv₀]
-  rw [e1, e2]
-  field_simp
-
-theorem ord_aeval_mul_inv_sub_value (a : k) (Q R : k[X]) (hR : R.eval a ≠ 0)
-    (hN : C (R.eval a) * Q - C (Q.eval a) * R ≠ 0) :
-    (charLGeomPlaceOfPoint k a).ord
-        (aeval (jB k) Q * (aeval (jB k) R)⁻¹
-          - algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a * (R.eval a)⁻¹))
-      = (C (R.eval a) * Q - C (Q.eval a) * R).rootMultiplicity a := by
-  have hR0 : R ≠ 0 := by rintro rfl; exact hR (eval_zero)
-  have hR' : aeval (jB k) R ≠ 0 := aeval_jB_ne_zero k R hR0
-  have hc : algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a) ≠ 0 := (_root_.map_ne_zero _).mpr hR
-  have hN' : aeval (jB k) (C (R.eval a) * Q - C (Q.eval a) * R) ≠ 0 := aeval_jB_ne_zero k _ hN
-  rw [aeval_mul_inv_sub_algebraMap k a Q R hR,
-    (charLGeomPlaceOfPoint k a).ord_mul hN' (inv_ne_zero (mul_ne_zero hR' hc)),
-    (charLGeomPlaceOfPoint k a).ord_inv, (charLGeomPlaceOfPoint k a).ord_mul hR' hc,
-    ord_charLGeomPlaceOfPoint_aeval k a _ hN, ord_charLGeomPlaceOfPoint_aeval k a R hR0, ord_algebraMap' _ hR,
-    Polynomial.rootMultiplicity_eq_zero (fun h : IsRoot R a => hR h)]
-  simp
-
 end JLine
 
 end P2MF2J
@@ -332,54 +277,6 @@ theorem zeroSeries_rescaled_gaussUnit (Φ : FamData p r) (l : Fin r) {n : ℤ} (
 theorem hasseExp_cast (Φ : FamData p r) (l : Fin r) (h0 : 0 ≤ hasseContent Φ l) :
     (hasseExp Φ l : ℤ) = hasseContent Φ l := by
   rw [hasseExp, Int.toNat_of_nonneg h0]
-
-theorem coe_frickeInvolutionBar_goodFamilyZero (Φ : FamData p r) (l : Fin r) :
-    ((frickeInvolutionBar (1 * p) (goodFamilyZero Φ l) : modularFunctionFieldBar (1 * p)) :
-        LaurentSeries (AlgebraicClosure ℚ))
-      = coeffEmb (AlgebraicClosure ℚ) (((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l) := by
-  rw [goodFamilyZero, map_mul, map_inv₀, AlgEquiv.commutes]
-
-  have hcoe : (((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p))
-        ((p : AlgebraicClosure ℚ) ^ hasseExp Φ l))⁻¹ * frickeInvolutionBar (1 * p) (Φ.t l) :
-          modularFunctionFieldBar (1 * p)) : LaurentSeries (AlgebraicClosure ℚ))
-      = (algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ))
-          ((p : AlgebraicClosure ℚ) ^ hasseExp Φ l))⁻¹ *
-        ((frickeInvolutionBar (1 * p) (Φ.t l) : modularFunctionFieldBar (1 * p)) :
-          LaurentSeries (AlgebraicClosure ℚ)) := by
-    push_cast
-    rfl
-  rw [hcoe, coe_frickeInvolutionBar_t]
-  ext k
-  rw [coeffEmb_coeff, ← map_inv₀, algebraMap_laurentSeries_eq_single, HahnSeries.single_zero_mul_eq_smul,
-    HahnSeries.coeff_smul, coeffEmb_coeff, smul_eq_mul]
-  show ((p : AlgebraicClosure ℚ) ^ hasseExp Φ l)⁻¹ * algebraMap ℚ (AlgebraicClosure ℚ) ((zeroSeries Φ l).coeff k)
-    = algebraMap ℚ (AlgebraicClosure ℚ) ((((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l).coeff k)
-  rw [show ((((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l).coeff k)
-      = ((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ * (zeroSeries Φ l).coeff k from rfl,
-    map_mul, map_inv₀, zpow_natCast, map_pow, map_natCast]
-
-theorem frickeInvolutionBar_goodFamilyZero_qCoeff (Φ : FamData p r) (l : Fin r)
-    (hex : ∃ n : ℤ, IsContent Φ l n) (h0 : 0 ≤ hasseContent Φ l)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p) :
-    ∃ hf : ∀ k : ℤ, ((frickeInvolutionBar (1 * p) (goodFamilyZero Φ l) : modularFunctionFieldBar (1 * p)) :
-        LaurentSeries (AlgebraicClosure ℚ)).coeff k ∈ A,
-      ∃ k : ℤ, IsUnit (⟨_, hf k⟩ : ↥A) := by
-  have hn := isContent_hasseContent Φ l hex
-  obtain ⟨h1, k₀, h2⟩ := zeroSeries_rescaled_gaussUnit Φ l hn A hA
-  rw [← hasseExp_cast Φ l h0] at h1 h2
-  refine ⟨fun k => ?_, k₀, ?_⟩
-  · rw [coe_frickeInvolutionBar_goodFamilyZero]; exact h1 k
-  · rw [ValuationSubring.valuation_eq_one_iff]
-    have hx : ((frickeInvolutionBar (1 * p) (goodFamilyZero Φ l) : modularFunctionFieldBar (1 * p)) :
-        LaurentSeries (AlgebraicClosure ℚ)).coeff k₀
-        = (coeffEmb (AlgebraicClosure ℚ) (((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l)).coeff k₀ := by
-      rw [coe_frickeInvolutionBar_goodFamilyZero]
-    have h3 : ¬ A.valuation ((coeffEmb (AlgebraicClosure ℚ)
-        (((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l)).coeff k₀) < 1 :=
-      fun h => h2 ((ValuationSubring.mem_nonunits_iff A).mpr h)
-    refine le_antisymm (A.valuation_le_one _) ?_
-    rw [not_lt, ← hx] at h3
-    exact h3
 
 section Sign
 
@@ -511,18 +408,6 @@ theorem one_le_hasseExp_of_chart (Φ : FamData p r) (l : Fin r) (hex : ∃ n : �
   obtain ⟨hwf_int, hwf_res⟩ := key
   obtain ⟨a, ha, hval⟩ := hnode
   exact hwf_res (ComponentChart.residue_frickeInvolutionBar_eq_zero_of_hasValue_zero_of_forall_pole_eq_cuspInftyBar A hA C hint_iff hres hnodes hzero_not _ ht0 htpole ht_int hwf_int a ha hval)
-
-include hA hint_iff hres hnodes hzero_not hcrit in
-
-theorem goodFamilyZero_mem_comap_integers_residue_ne_zero_of_chart (Φ : FamData p r) (l : Fin r)
-    (hex : ∃ n : ℤ, IsContent Φ l n) (ht0 : Φ.t l ≠ 0) (ht_int : Φ.t l ∈ C.integers)
-    (htpole : ∀ W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)), W.ord (Φ.t l) < 0 → W = cuspInftyBar (1 * p)) :
-    ∃ h : goodFamilyZero Φ l ∈ (C.comap (frickeInvolutionBar (1 * p))).integers,
-      (C.comap (frickeInvolutionBar (1 * p))).residue ⟨_, h⟩ ≠ 0 := by
-  have h0 := hasseContent_nonneg_of_chart A hA C hint_iff hres hnodes hzero_not hcrit Φ l hex ht0 ht_int htpole
-  obtain ⟨hf, k, hu⟩ := frickeInvolutionBar_goodFamilyZero_qCoeff Φ l hex h0 A hA
-  obtain ⟨h, hres'⟩ := hcrit _ hf ⟨k, hu⟩
-  exact ⟨h, by rw [ComponentChart.comap_residue_apply]; exact hres'⟩
 
 end Sign
 
@@ -681,26 +566,6 @@ include hA Γ in
 theorem hasseExp_eq_hasseContent (l : Fin r) : (hasseExp Φ.toFamData l : ℤ) = hasseContent Φ.toFamData l :=
   hasseExp_cast Φ.toFamData l (hasseContent_nonneg p A hA Γ Φ l)
 
-include hA in
-
-theorem zeroChart_residue_goodFamilyZero_ne_zero :
-    ∃ hint : ∀ i, goodFamilyZero Φ.toFamData i ∈ (zeroChart Γ).integers,
-      ∀ i, (zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData i, hint i⟩ ≠ 0 := by
-  haveI : IsAlgClosed (ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  obtain ⟨hint, -, -⟩ := Φ.t_inf A hA Γ
-  have key : ∀ i, ∃ h : goodFamilyZero Φ.toFamData i ∈ (zeroChart Γ).integers,
-      (zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData i, h⟩ ≠ 0 := fun i =>
-    goodFamilyZero_mem_comap_integers_residue_ne_zero_of_chart A hA (infChart Γ) (infChart_mem_integers_iff p A Γ)
-      (infChart_residue_eq_modularRedLocHom' p A Γ) (infChart_mem_nodes_iff p A Γ)
-      (cuspZeroBar_not_mem_infChart_dom' p A Γ) (infChart_criterion p A Γ)
-      Φ.toFamData i (exists_isContent_goodFamily p A hA Φ i) (t_ne_zero p Φ i) (hint i) (t_pole p Φ i)
-  exact ⟨fun i => (key i).1, fun i => (key i).2⟩
-
-include hA in
-
-theorem goodFamilyZero_mem_zeroChart_integers : ∀ l : Fin r, goodFamilyZero Φ.toFamData l ∈ (zeroChart Γ).integers :=
-  (zeroChart_residue_goodFamilyZero_ne_zero p A hA Γ Φ).1
-
 include hA Γ in
 
 theorem one_le_hasseExp : ∀ l : Fin r, 1 ≤ (l : ℕ) → 1 ≤ hasseExp Φ.toFamData l := by
@@ -730,17 +595,6 @@ variable {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
 theorem ord_pt_jBar_sub (x c : (IsLocalRing.ResidueField ↥A)) :
     (charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) x).ord (jBar (IsLocalRing.ResidueField ↥A) - algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) c) = if c = x then 1 else 0 :=
   ModularCurve.ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap (IsLocalRing.ResidueField ↥A) x c
-
-theorem aeval_jBar_eq_zero {Q : Polynomial (IsLocalRing.ResidueField ↥A)} (h : aeval (jBar (IsLocalRing.ResidueField ↥A)) Q = 0) : Q = 0 := by
-  by_contra hQ
-  have e : aeval (jqModC (IsLocalRing.ResidueField ↥A)) Q = (modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1).val (aeval (jBar (IsLocalRing.ResidueField ↥A)) Q) :=
-    Polynomial.aeval_algHom_apply (modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1).val (jBar (IsLocalRing.ResidueField ↥A)) Q
-  rw [h, _root_.map_zero] at e
-  exact ModularCurve.transcendental_jqModC (IsLocalRing.ResidueField ↥A) ⟨Q, hQ, e⟩
-
-theorem aeval_jBar_injective' {Q₁ Q₂ : Polynomial (IsLocalRing.ResidueField ↥A)} (h : aeval (jBar (IsLocalRing.ResidueField ↥A)) Q₁ = aeval (jBar (IsLocalRing.ResidueField ↥A)) Q₂) :
-    Q₁ = Q₂ :=
-  sub_eq_zero.mp (aeval_jBar_eq_zero (by rw [_root_.map_sub, h, sub_self]))
 
 theorem ord_placeInfty_jBar_sub [DecidableEq (RatFunc (IsLocalRing.ResidueField ↥A))] (c : (IsLocalRing.ResidueField ↥A)) :
     (charLGeomPlaceEquiv (IsLocalRing.ResidueField ↥A) (RationalFunctionField.placeInfty (IsLocalRing.ResidueField ↥A))).ord (jBar (IsLocalRing.ResidueField ↥A) - algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) c) = -1 := by

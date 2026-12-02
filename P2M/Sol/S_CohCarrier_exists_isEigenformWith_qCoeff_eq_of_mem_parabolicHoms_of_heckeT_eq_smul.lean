@@ -483,28 +483,15 @@ omit [NeZero M] in
 @[scoped simp] theorem cj_apply (ψ : Additive ↥Γ →+ ℂ) (x : Additive ↥Γ) : cj M H ψ x = conj (ψ x) := rfl
 
 omit [NeZero M] in
-theorem cj_add (ψ ψ' : Additive ↥Γ →+ ℂ) : cj M H (ψ + ψ') = cj M H ψ + cj M H ψ' := by
-  refine AddMonoidHom.ext fun x => ?_
-  simp
-
-omit [NeZero M] in
 theorem cj_smul (c : ℂ) (ψ : Additive ↥Γ →+ ℂ) : cj M H (c • ψ) = conj c • cj M H ψ := by
   refine AddMonoidHom.ext fun x => ?_
   simp
 
 def Phi (f g : CuspForm Γ 2) : Additive ↥Γ →+ ℂ := per M H f + cj M H (per M H g)
 
-omit [NeZero M] in
-theorem Phi_def (f g : CuspForm Γ 2) :
-    Phi M H f g = periodMapOf Γ f + (starRingEnd ℂ).toAddMonoidHom.comp (periodMapOf Γ g) := rfl
-
 theorem per_apply (f : CuspForm Γ 2) (x : Additive ↥Γ) :
     per M H f x = periodOf Γ (Additive.toMul x) f :=
   periodMapOf_apply_eq_periodOf Γ f (Additive.toMul x)
-
-theorem per_add (f g : CuspForm Γ 2) : per M H (f + g) = per M H f + per M H g := by
-  refine AddMonoidHom.ext fun x => ?_
-  simp only [AddMonoidHom.add_apply, per_apply, map_add]
 
 theorem per_smul (c : ℂ) (f : CuspForm Γ 2) : per M H (c • f) = c • per M H f := by
   refine AddMonoidHom.ext fun x => ?_

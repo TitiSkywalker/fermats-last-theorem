@@ -115,23 +115,6 @@ noncomputable def redHom (ρ : Representation ℤ G V) (σ : Representation ℤ 
     (hφ : ∀ g v, φ (ρ g v) = σ g (φ v)) (v : V) :
     redHom p ρ σ φ hφ (Submodule.Quotient.mk v) = (Submodule.Quotient.mk (φ v) : Red p W) := rfl
 
-lemma redHom_apply (ρ : Representation ℤ G V) (σ : Representation ℤ G W) (φ : V →ₗ[ℤ] W)
-    (hφ : ∀ g v, φ (ρ g v) = σ g (φ v)) (x : X p ρ) : redHom p ρ σ φ hφ x = redMap p φ x := rfl
-
-noncomputable def redEquiv (ρ : Representation ℤ G V) (σ : Representation ℤ G W) (e : V ≃ₗ[ℤ] W)
-    (he : ∀ g v, e (ρ g v) = σ g (e v)) : X p ρ ≃ₗ[MonoidAlgebra (ZMod p) G] X p σ :=
-  LinearEquiv.ofLinear (redHom p ρ σ e.toLinearMap he)
-    (redHom p σ ρ e.symm.toLinearMap (fun g w => by
-      apply e.injective; rw [he]; simp))
-    (by
-      apply LinearMap.ext; intro x
-      induction x using Submodule.Quotient.induction_on with
-      | H v => simp [redHom_apply])
-    (by
-      apply LinearMap.ext; intro x
-      induction x using Submodule.Quotient.induction_on with
-      | H v => simp [redHom_apply])
-
 end Functor
 
 section Sublattice
@@ -150,28 +133,6 @@ noncomputable def subRep (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v 
 noncomputable def incl (S T : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) (hT : ∀ g, ∀ v ∈ T, ρ g v ∈ T)
     (hST : S ≤ T) : X p (subRep ρ S hS) →ₗ[MonoidAlgebra (ZMod p) G] X p (subRep ρ T hT) :=
   redHom p _ _ (Submodule.inclusion hST) (fun g v => rfl)
-
-noncomputable def inclTop (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) :
-    X p (subRep ρ S hS) →ₗ[MonoidAlgebra (ZMod p) G] X p ρ :=
-  redHom p _ _ S.subtype (fun g v => rfl)
-
-def divP (S : Submodule ℤ V) : Submodule ℤ V := S.comap ((p : ℤ) • LinearMap.id)
-
-lemma mem_divP {S : Submodule ℤ V} {v : V} : v ∈ divP p S ↔ (p : ℤ) • v ∈ S := Iff.rfl
-
-lemma le_divP (S : Submodule ℤ V) : S ≤ divP p S := fun v hv => S.smul_mem _ hv
-
-lemma divP_stable (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) : ∀ g, ∀ v ∈ divP p S, ρ g v ∈ divP p S := by
-  intro g v hv
-  rw [mem_divP] at hv ⊢
-  rw [← map_smul]
-  exact hS g _ hv
-
-noncomputable def mulP (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) :
-    X p (subRep ρ (divP p S) (divP_stable p ρ S hS)) →ₗ[MonoidAlgebra (ZMod p) G] X p (subRep ρ S hS) :=
-  redHom p _ _ (((p : ℤ) • LinearMap.id : V →ₗ[ℤ] V).restrict (fun v hv => (mem_divP p).1 hv)) (fun g v => by
-    apply Subtype.ext
-    simp [LinearMap.restrict_apply, map_smul])
 
 end Sublattice
 

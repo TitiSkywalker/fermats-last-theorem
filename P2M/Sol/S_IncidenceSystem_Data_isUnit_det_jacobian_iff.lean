@@ -26,9 +26,6 @@ noncomputable def dT (d : R →+ R) (p : Polynomial R) : Polynomial R :=
 theorem dT_add (d : R →+ R) (p q : Polynomial R) : dT d (p + q) = dT d p + dT d q := by
   ext n; simp
 
-theorem dT_zero (d : R →+ R) : dT d (0 : Polynomial R) = 0 := by
-  ext n; simp
-
 theorem dT_sum (d : R →+ R) {ι : Type*} (s : Finset ι) (f : ι → Polynomial R) :
     dT d (∑ i ∈ s, f i) = ∑ i ∈ s, dT d (f i) := by
   ext n; simp [map_sum]
@@ -49,26 +46,8 @@ theorem dT_mul (d : Derivation A R R) (p q : Polynomial R) :
   refine Finset.sum_congr rfl fun x _ => ?_
   ring
 
-theorem dT_one (d : Derivation A R R) : dT (d : R →+ R) (1 : Polynomial R) = 0 := by
-  rw [← Polynomial.C_1, dT_C]; simp
-
 theorem dT_X (d : Derivation A R R) : dT (d : R →+ R) (Polynomial.X : Polynomial R) = 0 := by
   rw [← Polynomial.monomial_one_one_eq_X, dT_monomial]; simp
-
-theorem dT_algebraMap (d : Derivation A R R) (a : A) :
-    dT (d : R →+ R) (algebraMap A (Polynomial R) a) = 0 := by
-  rw [Polynomial.algebraMap_apply, dT_C]; simp
-
-theorem dT_pow (d : Derivation A R R) (p : Polynomial R) (n : ℕ) :
-    dT (d : R →+ R) (p ^ n) = n * p ^ (n - 1) * dT (d : R →+ R) p := by
-  induction n with
-  | zero => simp [dT_one]
-  | succ n ih =>
-    rw [pow_succ, dT_mul, ih]
-    rcases n with _ | n
-    · simp
-    · simp only [Nat.cast_succ, add_tsub_cancel_right]
-      ring
 
 theorem dT_aeval {σ : Type*} [Fintype σ] [DecidableEq σ] (d : Derivation A R R) (f : σ → Polynomial R)
     (H : MvPolynomial σ A) :

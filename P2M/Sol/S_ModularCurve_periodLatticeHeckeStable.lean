@@ -19,10 +19,6 @@ namespace PeriodLatticeHeckeStableProof
 def IsPrimitive (h : ℍ → ℂ) (G : ℂ → ℂ) : Prop :=
   ∀ τ : ℍ, HasDerivAt G (h τ) (τ : ℂ)
 
-theorem IsPrimitive.add {h₁ h₂ : ℍ → ℂ} {G₁ G₂ : ℂ → ℂ} (h1 : IsPrimitive h₁ G₁)
-    (h2 : IsPrimitive h₂ G₂) : IsPrimitive (h₁ + h₂) (G₁ + G₂) :=
-  fun τ => (h1 τ).add (h2 τ)
-
 theorem IsPrimitive.sum {ι : Type*} (s : Finset ι) {h : ι → ℍ → ℂ} {G : ι → ℂ → ℂ}
     (hG : ∀ i ∈ s, IsPrimitive (h i) (G i)) :
     IsPrimitive (∑ i ∈ s, h i) (fun z => ∑ i ∈ s, G i z) := by

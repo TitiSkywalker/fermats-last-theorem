@@ -43,9 +43,6 @@ def denom : Ideal A where
     rw [smul_eq_mul, map_mul, mul_assoc, ← Algebra.smul_def]
     exact IsLocalization.isInteger_smul (ha p)
 
-theorem mem_denom {a : A} : a ∈ denom φ ↔ ∀ p, IsLocalization.IsInteger A (algebraMap A K a * φ p) :=
-  Iff.rfl
-
 theorem mem_denom_of_span {s : Set P} (hs : Submodule.span A s = ⊤) {a : A}
     (h : ∀ p ∈ s, IsLocalization.IsInteger A (algebraMap A K a * φ p)) : a ∈ denom φ := by
   intro p
@@ -96,8 +93,6 @@ theorem range_mulMap_eq_span : LinearMap.range (mulMap φ) = Submodule.span A (g
     exact ⟨⟨a, ha⟩ ⊗ₜ p, mulMap_tmul φ ⟨a, ha⟩ p⟩
 
 def numer : Ideal A := (LinearMap.range (mulMap φ)).comap (Algebra.linearMap A K)
-
-theorem mem_numer {b : A} : b ∈ numer φ ↔ algebraMap A K b ∈ LinearMap.range (mulMap φ) := Iff.rfl
 
 theorem map_numer_eq :
     Submodule.map (Algebra.linearMap A K) (numer φ) = LinearMap.range (mulMap φ) :=
@@ -332,8 +327,6 @@ def φlin (U : X.Opens) [Nonempty U] : Γ(M, U) →ₗ[Γ(X, U)] (X.functionFiel
   map_add' := map_add (φ U)
   map_smul' a m := by rw [RingHom.id_apply, Algebra.smul_def]; exact hφ₂ U a m
 
-theorem φlin_apply (U : X.Opens) [Nonempty U] (m : Γ(M, U)) : φlin M φ hφ₂ U m = φ U m := rfl
-
 open Classical in
 
 def idealI (U : X.affineOpens) : Ideal Γ(X, U) :=
@@ -349,10 +342,6 @@ theorem idealI_eq (U : X.affineOpens) [h : Nonempty (U : X.Opens)] :
 
 theorem idealJ_eq (U : X.affineOpens) [h : Nonempty (U : X.Opens)] :
     idealJ M φ hφ₂ U = numer (φlin M φ hφ₂ U) := dif_pos h
-
-theorem idealI_eq_top (U : X.affineOpens) (h : ¬ Nonempty (U : X.Opens)) : idealI M φ hφ₂ U = ⊤ := dif_neg h
-
-theorem idealJ_eq_top (U : X.affineOpens) (h : ¬ Nonempty (U : X.Opens)) : idealJ M φ hφ₂ U = ⊤ := dif_neg h
 
 variable (hM : Scheme.Modules.IsInvertible M)
   (hφ₁ : ∀ (U V : X.Opens) (h : V ≤ U), Nonempty V →

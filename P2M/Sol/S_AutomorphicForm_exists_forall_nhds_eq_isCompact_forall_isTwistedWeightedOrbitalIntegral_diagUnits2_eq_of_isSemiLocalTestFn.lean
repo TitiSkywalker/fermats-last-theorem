@@ -36,16 +36,6 @@ theorem scalar_comm {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) :
   simp only [Units.val_mul, h]
   exact (Matrix.scalar_commute (c : R) (fun r' => mul_comm _ _) _).eq
 
-theorem map_scalar {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (z : Rˣ) :
-    Matrix.GeneralLinearGroup.map (n := Fin 2) f (Matrix.GeneralLinearGroup.scalar (Fin 2) z) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (f : R →* S) z) := by
-  apply Units.ext
-  ext i j
-  rw [Matrix.GeneralLinearGroup.map_apply]
-  simp only [Matrix.GeneralLinearGroup.scalar, Units.coe_map, MonoidHom.coe_coe, RingHom.toMonoidHom_eq_coe,
-    Matrix.scalar_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp
-
 theorem pow_apply_zero_zero_of_diag {R : Type*} [CommRing R] (M : Matrix (Fin 2) (Fin 2) R)
     (h01 : M 0 1 = 0) (h10 : M 1 0 = 0) (n : ℕ) :
     (M ^ n) 0 0 = (M 0 0) ^ n ∧ (M ^ n) 0 1 = 0 ∧ (M ^ n) 1 0 = 0 := by
@@ -72,29 +62,6 @@ def diagSubalgebra (R : Type*) [CommRing R] : Subalgebra R (Matrix (Fin 2) (Fin 
   algebraMap_mem' := by
     intro r
     refine ⟨?_, ?_⟩ <;> simp [Matrix.algebraMap_matrix_apply]
-
-theorem integral_map_subgroupCast {G : Type*} [Group G] [TopologicalSpace G]
-    (H₁ H₂ : Subgroup G) (e : H₂ = H₁) (τ : @Measure H₁ (borel H₁)) (g : G → ℝ) :
-    ∫ t : H₂, g (t : G) ∂(@Measure.map H₁ H₂ (borel H₁) (borel H₂)
-        (fun t => ⟨(t : G), e.symm ▸ t.2⟩) τ) =
-      ∫ t : H₁, g (t : G) ∂τ := by
-  subst e
-  exact congrArg (fun ν => ∫ t : H₂, g (t : G) ∂ν) (@Measure.map_id H₂ (borel H₂) τ)
-
-theorem isHaarMeasure_map_subgroupCast {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    (H₁ H₂ : Subgroup G) (e : H₂ = H₁) (τ : @Measure H₁ (borel H₁))
-    (hτ : @Measure.IsHaarMeasure H₁ _ _ (borel H₁) τ) :
-    @Measure.IsHaarMeasure H₂ _ _ (borel H₂) (@Measure.map H₁ H₂ (borel H₁) (borel H₂)
-        (fun t => ⟨(t : G), e.symm ▸ t.2⟩) τ) := by
-  subst e
-  exact (@Measure.map_id H₂ (borel H₂) τ).symm ▸ hτ
-
-theorem map_subgroupCast_apply_preimage {G : Type*} [Group G] [TopologicalSpace G]
-    (H₁ H₂ : Subgroup G) (e : H₂ = H₁) (τ : @Measure H₁ (borel H₁)) (S : Set G) :
-    (@Measure.map H₁ H₂ (borel H₁) (borel H₂) (fun t => ⟨(t : G), e.symm ▸ t.2⟩) τ) (Subtype.val ⁻¹' S) =
-      τ (Subtype.val ⁻¹' S) := by
-  subst e
-  exact congrArg (fun ν => ν (Subtype.val ⁻¹' S)) (@Measure.map_id H₂ (borel H₂) τ)
 
 theorem exists_nhds_root (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
     (a : (v.adicCompletion K)ˣ) (ha : (a : v.adicCompletion K) ≠ 1) (n : ℕ) (hn : 0 < n) :
@@ -721,54 +688,6 @@ theorem continuous_P [TopologicalSpace A] [IsTopologicalRing A] [FiniteDimension
   | succ n ih => simp only [P_succ]; exact ih.mul (hit n)
 
 end sigma
-
-theorem isCompact_sq_preimage {F : Type*} [NormedField F] [ProperSpace F] (C : Set F) (hC : IsCompact C) :
-    IsCompact {x : F | x ^ 2 ∈ C} := by
-  obtain ⟨R, hR⟩ := hC.isBounded.subset_closedBall 0
-  have hcl : IsClosed {x : F | x ^ 2 ∈ C} := hC.isClosed.preimage (continuous_pow 2)
-  refine (isCompact_closedBall (0 : F) (Real.sqrt R)).of_isClosed_subset hcl fun x hx => ?_
-  have h := hR hx
-  rw [mem_closedBall_zero_iff, norm_pow] at h
-  rw [mem_closedBall_zero_iff]
-  have h2 := Real.abs_le_sqrt h
-  rwa [abs_of_nonneg (norm_nonneg x)] at h2
-
-theorem val_mul_apply {R : Type*} [CommRing R] (x y : GL (Fin 2) R) (i j : Fin 2) :
-    ((x * y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j =
-      (x : Matrix (Fin 2) (Fin 2) R) i 0 * (y : Matrix (Fin 2) (Fin 2) R) 0 j +
-        (x : Matrix (Fin 2) (Fin 2) R) i 1 * (y : Matrix (Fin 2) (Fin 2) R) 1 j := by
-  rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem det_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
-    ((Matrix.GeneralLinearGroup.scalar (Fin 2) b * diagUnits2 a 1 : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det =
-      (b : R) ^ 2 * a := by
-  have h : ((Matrix.GeneralLinearGroup.scalar (Fin 2) b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
-      Matrix.scalar (Fin 2) (b : R) := rfl
-  rw [Units.val_mul, Matrix.det_mul, h, Matrix.scalar_apply, Matrix.det_diagonal, LanglandsTunnell.CubicInduction.coe_diagUnits2,
-    Matrix.det_fin_two]
-  simp [Fin.prod_univ_two]
-
-theorem det_inv_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
-    (((Matrix.GeneralLinearGroup.scalar (Fin 2) b * diagUnits2 a 1)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det =
-      ((b⁻¹ : Rˣ) : R) ^ 2 * ((a⁻¹ : Rˣ) : R) := by
-  have hinv : (Matrix.GeneralLinearGroup.scalar (Fin 2) b * diagUnits2 a 1 : GL (Fin 2) R)⁻¹ =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) b⁻¹ * diagUnits2 a⁻¹ 1 := by
-    rw [mul_inv_rev, map_inv]
-    have hd : (diagUnits2 a 1 : GL (Fin 2) R)⁻¹ = diagUnits2 a⁻¹ 1 := by
-      rw [inv_eq_iff_mul_eq_one]
-      apply Units.ext
-      rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
-        Units.val_one]
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-    rw [hd]
-
-    apply Units.ext
-    have h : ((Matrix.GeneralLinearGroup.scalar (Fin 2) b⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
-        Matrix.scalar (Fin 2) ((b⁻¹ : Rˣ) : R) := rfl
-    simp only [Units.val_mul, h]
-    exact ((Matrix.scalar_commute ((b⁻¹ : Rˣ) : R) (fun r' => mul_comm _ _) _).eq).symm
-  rw [hinv, det_scalar_mul_diagUnits2]
 
 theorem det_toTensorGL (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] [Algebra K A]
     (γ : GL (Fin 2) A) :

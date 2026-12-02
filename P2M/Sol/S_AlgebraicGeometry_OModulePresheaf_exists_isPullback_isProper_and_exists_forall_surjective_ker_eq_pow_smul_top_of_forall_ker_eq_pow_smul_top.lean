@@ -42,9 +42,6 @@ def out : SecR s V →+* Γ(Y, V) := RingHom.id _
 @[scoped simp] theorem out_of (a : Γ(Y, V)) : out V (of V a : SecR s V) = a := rfl
 @[scoped simp] theorem of_out (a : SecR s V) : of V (out V a) = a := rfl
 
-theorem algebraMap_eq (r : R) :
-    algebraMap R (SecR s V) r = of V ((s.appLE ⊤ V le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r)) := rfl
-
 def resAlg {V V' : Y.Opens} (h : V ≤ V') : SecR s V' →ₐ[R] SecR s V :=
   { toRingHom := (Y.presheaf.map (homOfLE h).op).hom
     commutes' := fun r => by
@@ -91,8 +88,6 @@ def tensorDatum : OModulePresheaf s where
     refine TensorProduct.ext' fun b m => ?_
     rw [LinearMap.rTensor_tmul, LinearMap.comp_apply, LinearMap.rTensor_tmul, LinearMap.rTensor_tmul,
       AlgHom.toLinearMap_apply, AlgHom.toLinearMap_apply, AlgHom.toLinearMap_apply, SecR.resAlg_resAlg]
-
-theorem tensorDatum_obj (V : Y.Opens) : (tensorDatum s M).obj V = (SecR s V ⊗[R] M) := rfl
 
 theorem tensorDatum_res_tmul {V V' : Y.Opens} (h : V ≤ V') (b : SecR s V') (m : M) :
     (tensorDatum s M).res h (show (tensorDatum s M).obj V' from b ⊗ₜ m) =

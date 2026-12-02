@@ -222,12 +222,6 @@ theorem exists_shortExact_unit (I : X.IdealSheafData) {m : ℕ} (G : X.Modules)
       ← Category.assoc (β_ _ _).hom, ← BraidedCategory.braiding_naturality_right, Category.assoc]
     rfl
 
-theorem epi_unit_app (I : X.IdealSheafData) {m : ℕ} (G : X.Modules)
-    (hG : Scheme.Modules.IsLocallyFreeOfRank m G) :
-    Epi ((Scheme.Modules.pullbackPushforwardAdjunction I.subschemeι).unit.app G) := by
-  obtain ⟨w, h⟩ := exists_shortExact_unit I G hG
-  exact h.epi_g
-
 end Ws31IdealSES
 
 end

@@ -102,29 +102,6 @@ theorem toric_pt (L : Type) [Field L] [CharZero L] (q ℓ : ℕ) [NeZero q] [NeZ
   obtain ⟨h1, h2⟩ := htor (U ^ a)
   exact Prod.ext h1 h2
 
-theorem nonToric_pt (L : Type) [Field L] [CharZero L] (q ℓ : ℕ) [NeZero q] [NeZero ℓ]
-    (U : Lˣ) (hU : IsPrimitiveRoot (U : L) (ℓ * q)) (a j : ℕ) (ha : a < ℓ * q) (hj : 0 < j) (hjq : j < q) :
-    haveI : NeZero (ℓ * q) := ⟨Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne q)⟩
-    ModularCurve.cuspPoint L (ℓ * q) (hU.isUnit (Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne q))).unit
-        ![(a : ZMod (ℓ * q)), ((ℓ * j : ℕ) : ZMod (ℓ * q))] =
-      ((ModularCurve.qExpand L ℓ (ModularCurve.nonToricPoint L q (U ^ a) j).1),
-       (ModularCurve.qExpand L ℓ (ModularCurve.nonToricPoint L q (U ^ a) j).2)) := by
-  haveI : NeZero (ℓ * q) := ⟨Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne q)⟩
-  have hUu : (hU.isUnit (Nat.mul_ne_zero (NeZero.ne ℓ) (NeZero.ne q))).unit = U := Units.ext (IsUnit.unit_spec _)
-  have hlt : ℓ * j < ℓ * q := Nat.mul_lt_mul_of_pos_left hjq (Nat.pos_of_ne_zero (NeZero.ne ℓ))
-  have hne : (((ℓ * j : ℕ) : ZMod (ℓ * q))) ≠ 0 := by
-    intro h0
-    rw [ZMod.natCast_eq_zero_iff] at h0
-    have := Nat.le_of_dvd (Nat.mul_pos (Nat.pos_of_ne_zero (NeZero.ne ℓ)) hj) h0
-    omega
-  rw [ModularCurve.cuspPoint_of_ne_zero _ (by simpa using hne), hUu]
-  have hval : ((a : ZMod (ℓ * q))).val = a := ZMod.val_natCast_of_lt ha
-  have hval' : (((ℓ * j : ℕ) : ZMod (ℓ * q))).val = ℓ * j := ZMod.val_natCast_of_lt hlt
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, hval, hval']
-  obtain ⟨-, -, hnt⟩ := ModularCurve.tateBase_mul_eq_map_qExpand_and_tateToricPoint_eq_and_nonToricPoint_eq L q ℓ
-  obtain ⟨h1, h2⟩ := hnt (U ^ a) j hj hjq
-  exact Prod.ext h1 h2
-
 theorem read_first
     (L : Type) [Field L] [CharZero L] (q ℓ : ℕ) [NeZero q] [NeZero ℓ]
     (U : Lˣ) (hU : IsPrimitiveRoot (U : L) (ℓ * q))
@@ -166,11 +143,6 @@ theorem vec_ne_zero_of_lt {n : ℕ} [NeZero n] (a : ℕ) (ha : 0 < a) (han : a <
   rw [ZMod.natCast_eq_zero_iff] at h1
   have := Nat.le_of_dvd ha h1
   omega
-
-theorem vec_ne_zero_of_snd {n : ℕ} [NeZero n] (a b : ZMod n) (hb : b ≠ 0) :
-    (![a, b] : Fin 2 → ZMod n) ≠ 0 := by
-  intro h0
-  exact hb (by simpa using congrFun h0 1)
 
 end TateSideH1
 

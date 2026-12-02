@@ -15,25 +15,6 @@ open CategoryTheory
 
 variable {k G : Type u} [CommRing k] [Group G] (U : Subgroup G)
 
-noncomputable def post {X X' : Rep.{u} k G} (f : X ⟶ X') :
-    Rep.coind U.subtype (Rep.res U.subtype X) ⟶ Rep.coind U.subtype (Rep.res U.subtype X') :=
-  Rep.ofHom (LinearMap.intertwiningMap_of_isIntertwiningMap
-    (Representation.coind U.subtype (Rep.res U.subtype X).ρ) (Representation.coind U.subtype (Rep.res U.subtype X').ρ)
-    { toFun := fun y => ⟨fun g => f.hom ((y : G → X) g), fun u g => by
-        show f.hom ((y : G → X) (U.subtype u * g)) = X'.ρ (U.subtype u) (f.hom ((y : G → X) g))
-        rw [y.2 u g]
-        exact Rep.hom_comm_apply f _ _⟩
-      map_add' := fun y y' => Subtype.ext (funext fun g => by
-        show f.hom ((y : G → X) g + (y' : G → X) g) = f.hom ((y : G → X) g) + f.hom ((y' : G → X) g)
-        rw [map_add])
-      map_smul' := fun c y => Subtype.ext (funext fun g => by
-        show f.hom (c • (y : G → X) g) = c • f.hom ((y : G → X) g)
-        rw [map_smul]) }
-    (fun h y => rfl))
-
-lemma post_apply {X X' : Rep.{u} k G} (f : X ⟶ X') (y : Rep.coind U.subtype (Rep.res U.subtype X)) (g : G) :
-    ((post U f).hom y : G → X') g = f.hom ((y : G → X) g) := rfl
-
 variable [U.FiniteIndex]
 
 lemma trace_post {X X' : Rep.{u} k G} (f : X ⟶ X')

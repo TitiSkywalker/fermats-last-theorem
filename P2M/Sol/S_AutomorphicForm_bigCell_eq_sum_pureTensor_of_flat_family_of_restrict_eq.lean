@@ -6743,9 +6743,6 @@ theorem isCpt_signIdele (F : Type) [Field F] [NumberField F] : IsCpt F (signIdel
   refine IsCpt.prod _ _ (fun w _ => isCpt_archUnitHom w (-1) ?_)
   rw [Units.val_neg, Units.val_one, norm_neg, norm_one]
 
-theorem kset_kTot (F : Type) [Field F] [NumberField F] (x : AdeleRing (𝓞 F) F) : KSet F (kTot F x) :=
-  ⟨glFin_kTot_mem F x, isRowIsometry_kTot F x⟩
-
 theorem bigCell_value (F : Type) [Field F] [NumberField F] :
     let α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ :=
       ((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp

@@ -136,10 +136,6 @@ theorem nrd_mul' {K : Type*} [CommRing K] {α β : K} (x y : ℍ[K, α, β]) : n
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x; obtain ⟨y₀, y₁, y₂, y₃⟩ := y
   simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk]; ring
 
-theorem nrd_zsmul (r : ℤ) (y : ℍ[ℚ, a, b]) : nrd (r • y) = (r : ℚ) ^ 2 * nrd y := by
-  rw [← Int.cast_smul_eq_zsmul ℚ, show (r : ℚ) • y = ((r : ℚ) : ℍ[ℚ, a, b]) * y from (QuaternionAlgebra.coe_mul_eq_smul _ _).symm,
-    nrd_mul', nrd_coe]
-
 def Aniso (a b : ℚ) : Prop :=
   ∀ x₀ x₁ x₂ x₃ : ℚ, x₀ ^ 2 - a * x₁ ^ 2 - b * x₂ ^ 2 + a * b * x₃ ^ 2 = 0 → x₀ = 0 ∧ x₁ = 0 ∧ x₂ = 0 ∧ x₃ = 0
 
@@ -229,9 +225,6 @@ variable {a b : ℚ}
 
 def P (Λ : Submodule ℤ ℍ[ℚ, a, b]) (r : ℕ) : Set ℍ[ℚ, a, b] := {x | x ∈ Λ ∧ ∃ n : ℤ, nrd x = (r : ℚ) * n}
 
-theorem mem_P_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (r : ℕ) (x : ℍ[ℚ, a, b]) :
-    x ∈ P Λ r ↔ x ∈ Λ ∧ ∃ n : ℤ, nrd x = (r : ℚ) * n := Iff.rfl
-
 theorem ratCast_smul_eq_zsmul (r : ℕ) (y : ℍ[ℚ, a, b]) : (r : ℚ) • y = (r : ℤ) • y := by
   rw [← Int.cast_smul_eq_zsmul ℚ, Int.cast_natCast]
 
@@ -261,18 +254,6 @@ theorem zsmul_mem_span_smul (Λ : Submodule ℤ ℍ[ℚ, a, b]) (r : ℕ) {y : �
 
 variable {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hO : IsOrder Λ) (r : ℕ) [hr : Fact r.Prime]
 include hO
-
-theorem two_le_padicValRat_of_mem_span_smul (hA : Aniso a b) {x : ℍ[ℚ, a, b]}
-    (hx : x ∈ Submodule.span ℤ ((r : ℚ) • (Λ : Set ℍ[ℚ, a, b]))) (hx0 : x ≠ 0) : 2 ≤ padicValRat r (nrd x) := by
-  obtain ⟨y, hy, rfl⟩ := (mem_span_smul_iff Λ r x).mp hx
-  have hy0 : y ≠ 0 := by rintro rfl; exact hx0 (smul_zero _)
-  have hny : nrd y ≠ 0 := nrd_ne_zero_of_ne_zero hA hy0
-  obtain ⟨M, hM⟩ := exists_int_nrd hO hy
-  have hr0 : ((r : ℤ) : ℚ) ≠ 0 := by exact_mod_cast hr.out.ne_zero
-  rw [nrd_zsmul, padicValRat.mul (pow_ne_zero _ hr0) hny, padicValRat.pow, Int.cast_natCast, padicValRat.self hr.out.one_lt,
-    hM]
-  have := padicValRat_intCast_nonneg r M
-  omega
 
 variable (hA : Aniso a b) (hP2 : ∀ x ∈ Λ, (x = 0 ∨ 2 ≤ padicValRat r (nrd x)) → ∃ x' ∈ Λ, x = (r : ℤ) • x')
 include hA hP2

@@ -439,10 +439,6 @@ noncomputable def valC :
       CommSemiring.toSemiring _ inferInstance _ :=
   (hdata N ⊤ S 𝒪 k hcomm θbar).opSubalgebra.val
 
-open scoped IsMulCommutative in
-theorem valC_apply (r : ↥(hdata N ⊤ S 𝒪 k hcomm θbar).opSubalgebra) (v : H1 N ⊤ 𝒪) :
-    valC N S 𝒪 k hcomm θbar r v = (r : Module.End 𝒪 (H1 N ⊤ 𝒪)) v := rfl
-
 include hS hb hρT hρU in
 open scoped IsMulCommutative in
 

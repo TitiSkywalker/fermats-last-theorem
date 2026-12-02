@@ -25,30 +25,11 @@ abbrev AA : Type := AdeleRing (𝓞 ℚ) ℚ
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-theorem localAt_placeEmbed_self (x : GL (Fin 2) (v.adicCompletion ℚ)) :
-    localAt ℚ v (placeEmbed ℚ v x) = x := by
-  show AdelicLevel.finComponent (𝓞 ℚ) ℚ v (AdelicLevel.glFin (𝓞 ℚ) ℚ (AdelicDock.finEmbed (𝓞 ℚ) ℚ
-    (AdelicDock.localEmbed (𝓞 ℚ) ℚ v x))) = x
-  rw [AdelicDock.glFin_finEmbed, AdelicDock.finComponent_localEmbed_self]
-
-theorem localAt_placeEmbed_of_ne (x : GL (Fin 2) (v.adicCompletion ℚ)) {w : HeightOneSpectrum (𝓞 ℚ)} (hw : w ≠ v) :
-    localAt ℚ w (placeEmbed ℚ v x) = 1 := by
-  show AdelicLevel.finComponent (𝓞 ℚ) ℚ w (AdelicLevel.glFin (𝓞 ℚ) ℚ (AdelicDock.finEmbed (𝓞 ℚ) ℚ
-    (AdelicDock.localEmbed (𝓞 ℚ) ℚ v x))) = 1
-  rw [AdelicDock.glFin_finEmbed, AdelicDock.finComponent_localEmbed_of_ne _ _ _ _ hw]
-
-theorem placeEmbed_mem_fin (x : GL (Fin 2) (v.adicCompletion ℚ)) : placeEmbed ℚ v x ∈ finiteAdelicGL2Subgroup ℚ := by
-  rw [mem_finiteAdelicGL2Subgroup_iff]
-  exact AdelicDock.glArch_finEmbed _ _ _
-
 theorem map_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (a : A) :
     Matrix.GeneralLinearGroup.map f (unipotentGL2 a) = unipotentGL2 (f a) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   show f ((unipotentGL2 a : Matrix (Fin 2) (Fin 2) A) i j) = (unipotentGL2 (f a) : Matrix (Fin 2) (Fin 2) B) i j
   fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
-
-theorem det_unipotentGL2 {A : Type*} [CommRing A] (a : A) : Matrix.GeneralLinearGroup.det (unipotentGL2 a) = 1 :=
-  Units.ext (by simp [Matrix.det_fin_two, unipotentGL2_coe])
 
 noncomputable def uniAt (x : v.adicCompletion ℚ) : G2 :=
   unipotentGL2 (((0 : InfiniteAdeleRing ℚ), AdelicDock.splice (𝓞 ℚ) ℚ v 0 x) : AA)
@@ -84,9 +65,6 @@ theorem uniAt_mem_fin (x : v.adicCompletion ℚ) : uniAt v x ∈ finiteAdelicGL2
 
 theorem uniAt_mem_unip (x : v.adicCompletion ℚ) : uniAt v x ∈ adelicUnipotent ℚ :=
   ⟨Multiplicative.ofAdd _, rfl⟩
-
-theorem det_uniAt (x : v.adicCompletion ℚ) : Matrix.GeneralLinearGroup.det (uniAt v x) = 1 :=
-  det_unipotentGL2 _
 
 theorem eventually_mem_localLevelOne (g : G2) :
     ∀ᶠ w in Filter.cofinite, localAt ℚ w g ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ w ⊤ := by

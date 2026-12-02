@@ -541,9 +541,6 @@ scoped instance isMulCommutative_rationalHeckeAlgebra : IsMulCommutative (ration
 open scoped IsMulCommutative in
 scoped instance instCommRingA : CommRing (rationalHeckeAlgebra p J) := inferInstance
 
-theorem subalgebra_smul_def (a : rationalHeckeAlgebra p J) (v : RationalTateModule p J) :
-    a • v = (a : Module.End ℚ_[p] (RationalTateModule p J)) v := rfl
-
 theorem finite_rationalHeckeAlgebra [Module.Finite ℤ_[p] (_root_.TateModule p J)] :
     Module.Finite ℚ_[p] (rationalHeckeAlgebra p J) := by
   haveI : Module.Finite ℚ_[p] (RationalTateModule p J) :=

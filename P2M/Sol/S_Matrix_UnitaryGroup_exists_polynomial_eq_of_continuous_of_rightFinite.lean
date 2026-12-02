@@ -105,10 +105,6 @@ theorem integral_translate (g : U2) (f : U2 → ℂ) :
     ∫ h, f (g * h) ∂haarU2 = ∫ h, f h ∂haarU2 :=
   integral_mul_left_eq_self f g
 
-theorem integral_translate_real (g : U2) (f : U2 → ℝ) :
-    ∫ h, f (g * h) ∂haarU2 = ∫ h, f h ∂haarU2 :=
-  integral_mul_left_eq_self f g
-
 theorem integrable_of_continuous {E : Type} [NormedAddCommGroup E] {f : U2 → E}
     (hf : Continuous f) : Integrable f haarU2 :=
   hf.integrable_of_hasCompactSupport (isClosed_tsupport f).isCompact
@@ -484,13 +480,8 @@ def entryCLM (i j : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ →L[ℝ] ℂ :=
   ((ContinuousLinearMap.proj j : (Fin 2 → ℂ) →L[ℝ] ℂ).comp
     (ContinuousLinearMap.proj i : (Fin 2 → Fin 2 → ℂ) →L[ℝ] (Fin 2 → ℂ)))
 
-theorem entryCLM_apply (i j : Fin 2) (m : Matrix (Fin 2) (Fin 2) ℂ) : entryCLM i j m = m i j := rfl
-
 def conjEntryCLM (i j : Fin 2) : Matrix (Fin 2) (Fin 2) ℂ →L[ℝ] ℂ :=
   Complex.conjCLE.toContinuousLinearMap.comp (entryCLM i j)
-
-theorem conjEntryCLM_apply (i j : Fin 2) (m : Matrix (Fin 2) (Fin 2) ℂ) :
-    conjEntryCLM i j m = (starRingEnd ℂ) (m i j) := rfl
 
 def coordFns : Fin 8 → (Matrix (Fin 2) (Fin 2) ℂ →L[ℝ] ℂ) :=
   ![entryCLM 0 0, entryCLM 0 1, entryCLM 1 0, entryCLM 1 1,

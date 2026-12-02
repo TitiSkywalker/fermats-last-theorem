@@ -105,16 +105,6 @@ theorem isUnit_cls {X : Scheme.{u}} {L : X.Modules} (hL : Scheme.Modules.IsInver
   have h : cls L * cls N = 1 := ((cls_tensor L N).symm.trans (cls_congr e)).trans (cls_unit X)
   exact ⟨⟨cls L, cls N, h, (mul_comm _ _).trans h⟩, rfl⟩
 
-theorem isInvertible_of_iso {X : Scheme.{u}} {L L' : X.Modules} (hL : Scheme.Modules.IsInvertible L)
-    (e : L ≅ L') : Scheme.Modules.IsInvertible L' := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hx, ⟨t⟩⟩ := hL.1 x
-  exact ⟨U, hx, ⟨(Scheme.Modules.pullback U.ι).mapIso e.symm ≪≫ t⟩⟩
-
-theorem cls_mul_cls_dual {X : Scheme.{u}} {L : X.Modules} (hL : Scheme.Modules.IsInvertible L) :
-    cls L * cls (Scheme.Modules.dual L) = 1 :=
-  ((cls_tensor _ _).symm.trans (cls_congr hL.dual.2.some)).trans (cls_unit X)
-
 theorem cls_pullback_congr {X Y : Scheme.{u}} (f : X ⟶ Y) {A B : Y.Modules} (h : cls A = cls B) :
     cls ((Scheme.Modules.pullback f).obj A) = cls ((Scheme.Modules.pullback f).obj B) :=
   cls_congr ((Scheme.Modules.pullback f).mapIso (isoOfClsEq h))
@@ -136,11 +126,6 @@ theorem cls_pullback_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (M : 
 theorem cls_pullback_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (M : Y.Modules) :
     cls ((Scheme.Modules.pullback f).obj M) = cls ((Scheme.Modules.pullback g).obj M) := by
   subst h; rfl
-
-theorem cls_pullback_mul_cls_pullback_dual {X Y : Scheme.{u}} (f : X ⟶ Y) {L : Y.Modules}
-    (hL : Scheme.Modules.IsInvertible L) :
-    cls ((Scheme.Modules.pullback f).obj L) * cls ((Scheme.Modules.pullback f).obj (Scheme.Modules.dual L)) = 1 := by
-  rw [← cls_pullback_tensor, cls_pullback_congr f ((cls_tensor _ _).trans (cls_mul_cls_dual hL)), cls_pullback_unit]
 
 theorem cls_module_mul_cls_invModule {X : Scheme.{u}} {I : X.IdealSheafData} (hI : I.IsInvertible) :
     cls I.module * cls I.invModule = 1 :=

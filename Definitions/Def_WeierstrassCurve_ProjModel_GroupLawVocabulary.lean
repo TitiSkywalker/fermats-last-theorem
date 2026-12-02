@@ -548,48 +548,10 @@ noncomputable def kw_lrComul_tensorProj : P₆ →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
     (fun i => kw_lrComul_incR W
       (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal (X i))))
 
-theorem kw_lrComul_tensorProj_rename_inl :
-    (kw_lrComul_tensorProj W).comp (rename Sum.inl)
-      = (kw_lrComul_incL W).comp
-          (Ideal.Quotient.mkₐ R (projModelHomogeneousIdealCR W.toProjective).toIdeal) := by
-  refine MvPolynomial.algHom_ext fun i => ?_
-  simp only [AlgHom.comp_apply, kw_lrComul_tensorProj, rename_X, aeval_X, Sum.elim_inl,
-    Ideal.Quotient.mkₐ_eq_mk]
-
-theorem kw_lrComul_tensorProj_rename_inr :
-    (kw_lrComul_tensorProj W).comp (rename Sum.inr)
-      = (kw_lrComul_incR W).comp
-          (Ideal.Quotient.mkₐ R (projModelHomogeneousIdealCR W.toProjective).toIdeal) := by
-  refine MvPolynomial.algHom_ext fun i => ?_
-  simp only [AlgHom.comp_apply, kw_lrComul_tensorProj, rename_X, aeval_X, Sum.elim_inr,
-    Ideal.Quotient.mkₐ_eq_mk]
-
 theorem kw_lrComul_mk_polynomial_eq_zero :
     Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
       W.toProjective.polynomial = 0 :=
   Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
-
-theorem kw_lrComul_tensorProj_WP₁ : kw_lrComul_tensorProj W WP₁ = 0 := by
-  have h := DFunLike.congr_fun (kw_lrComul_tensorProj_rename_inl W) W.toProjective.polynomial
-  simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk] at h
-  show kw_lrComul_tensorProj W (rename Sum.inl W.toProjective.polynomial) = 0
-  rw [h, kw_lrComul_mk_polynomial_eq_zero, map_zero]
-
-theorem kw_lrComul_tensorProj_WP₂ : kw_lrComul_tensorProj W WP₂ = 0 := by
-  have h := DFunLike.congr_fun (kw_lrComul_tensorProj_rename_inr W) W.toProjective.polynomial
-  simp only [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk] at h
-  show kw_lrComul_tensorProj W (rename Sum.inr W.toProjective.polynomial) = 0
-  rw [h, kw_lrComul_mk_polynomial_eq_zero, map_zero]
-
-noncomputable def kw_lrComul_biToTensor : (ℬ²) →ₐ[R] (ℬ) ⊗[R] (ℬ) :=
-  Ideal.Quotient.liftₐ (kw_lrComul_biIdeal W).toIdeal (kw_lrComul_tensorProj W)
-    (fun a ha => by
-      have hle : Ideal.span {WP₁, WP₂} ≤ RingHom.ker (kw_lrComul_tensorProj W).toRingHom :=
-        Ideal.span_le.mpr (by
-          rintro p (rfl | hp)
-          · exact kw_lrComul_tensorProj_WP₁ W
-          · rw [Set.mem_singleton_iff] at hp; subst hp; exact kw_lrComul_tensorProj_WP₂ W)
-      exact hle ha)
 
 end TensorBridge
 

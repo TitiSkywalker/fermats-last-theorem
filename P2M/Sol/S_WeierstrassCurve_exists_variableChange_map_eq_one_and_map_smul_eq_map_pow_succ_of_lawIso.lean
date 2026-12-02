@@ -81,9 +81,6 @@ noncomputable def idHom {R : Type*} [CommRing R] (G : FormalGroup R) : FormalGro
 
 @[scoped simp] theorem idHom_series {R : Type*} [CommRing R] (G : FormalGroup R) : (idHom G).series = PowerSeries.X := rfl
 
-noncomputable def idIso {R : Type*} [CommRing R] (G : FormalGroup R) : FormalGroup.LawIso G G :=
-  ⟨idHom G, by rw [idHom_series, PowerSeries.coeff_one_X]; exact isUnit_one⟩
-
 end STAux
 p2m_reactivate "P2MW.S_WeierstrassCurve_exists_variableChange_map_eq_one_and_map_smul_eq_map_pow_succ_of_lawIso.STAux"
 

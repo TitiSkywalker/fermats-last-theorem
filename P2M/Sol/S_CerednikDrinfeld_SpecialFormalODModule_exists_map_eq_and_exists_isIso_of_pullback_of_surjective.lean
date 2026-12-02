@@ -31,8 +31,6 @@ theorem cc_map {φ : Series A} (hφ : ∀ i, constantCoeff (φ i) = 0) (f : A �
   show constantCoeff (MvPowerSeries.map f (φ i)) = 0
   rw [MvPowerSeries.constantCoeff_map, hφ i, map_zero]
 
-theorem cc_id (i : Fin 2) : constantCoeff (Series.id A i) = 0 := constantCoeff_X _
-
 variable {X Y Z : FormalODModule q A}
 
 theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
@@ -45,10 +43,6 @@ theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
     (f.map r).toSeries = f.toSeries.map r := rfl
 
 @[scoped simp] theorem id_toSeries : (FormalODModule.Hom.id X).toSeries = Series.id A := rfl
-
-theorem id_isIso (X : FormalODModule q A) : (FormalODModule.Hom.id X).IsIso :=
-  ⟨FormalODModule.Hom.id X, FormalODModule.Hom.ext (Series.comp_id _),
-    FormalODModule.Hom.ext (Series.comp_id _)⟩
 
 def castHom {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A} (w : X.Hom Y) :
     X'.Hom Y :=
@@ -77,14 +71,6 @@ end homs
 section lawhoms
 
 variable {A : Type u} [CommRing A]
-
-open MvFormalGroup in
-theorem lawcomp_toPowerSeries {F G H : MvFormalGroup 2 A} (ψ : G.Hom H) (φ : F.Hom G) :
-    (ψ.comp φ).toPowerSeries = Series.comp ψ.toPowerSeries φ.toPowerSeries := rfl
-
-open MvFormalGroup in
-theorem lawid_toPowerSeries (F : MvFormalGroup 2 A) :
-    (MvFormalGroup.Hom.id F).toPowerSeries = Series.id A := rfl
 
 theorem hom_subst_elim {g h : ℕ} (F : MvFormalGroup g A) (G : MvFormalGroup h A) (φ : F.Hom G)
     {τ : Type*} {a b : Fin g → MvPowerSeries τ A} (ha : ∀ j, (a j).constantCoeff = 0)
@@ -292,11 +278,6 @@ variable {Φ Ψ : Series C} (hΦ : ∀ i, constantCoeff (Φ i) = 0) (hΨ : ∀ i
 theorem cc_comp {a b : Series C} (ha : ∀ i, constantCoeff (a i) = 0) (hb : ∀ i, constantCoeff (b i) = 0) :
     ∀ i, constantCoeff ((a.comp b) i) = 0 :=
   Series.constantCoeff_comp ha hb
-
-include hΦ hΨ in
-theorem cc_trans {e : Series C} (he : ∀ i, constantCoeff (e i) = 0) :
-    ∀ i, constantCoeff (trans Φ Ψ e i) = 0 :=
-  cc_comp hΨ (cc_comp he hΦ)
 
 include hΦ hΨΦ in
 theorem trans_id : trans Φ Ψ (Series.id C) = Series.id C := by

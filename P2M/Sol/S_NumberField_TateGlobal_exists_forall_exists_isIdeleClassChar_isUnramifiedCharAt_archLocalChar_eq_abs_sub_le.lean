@@ -86,12 +86,6 @@ theorem evalC_apply_of_isComplex {w : InfinitePlace F} (hw : IsComplex w) (x : m
     evalC F w x = x.2 ⟨w, hw⟩ := by
   rw [evalC, dif_neg (not_isReal_iff_isComplex.mpr hw)]; rfl
 
-theorem norm_evalC (w : InfinitePlace F) (x : mixedSpace F) : ‖evalC F w x‖ = normAtPlace w x := by
-  by_cases hw : IsReal w
-  · rw [evalC_apply_of_isReal hw, normAtPlace_apply_of_isReal hw, Complex.norm_real]
-  · have hc : IsComplex w := not_isReal_iff_isComplex.mp hw
-    rw [evalC_apply_of_isComplex hc, normAtPlace_apply_of_isComplex hc]
-
 theorem evalC_mixedEmbedding (w : InfinitePlace F) (k : F) :
     evalC F w (mixedEmbedding F k) = w.embedding k := by
   by_cases hw : IsReal w
@@ -124,9 +118,6 @@ theorem evalC_ne_zero {w : InfinitePlace F} {x : mixedSpace F} (hx : IsUnit x) :
 
 theorem norm_evalC_ne_zero {w : InfinitePlace F} {x : mixedSpace F} (hx : IsUnit x) : ‖evalC F w x‖ ≠ 0 :=
   norm_ne_zero_iff.mpr (evalC_ne_zero hx)
-
-theorem norm_evalC_pos {w : InfinitePlace F} {x : mixedSpace F} (hx : IsUnit x) : 0 < ‖evalC F w x‖ :=
-  norm_pos_iff.mpr (evalC_ne_zero hx)
 
 variable (F) in
 
@@ -238,8 +229,6 @@ noncomputable def archHomV : (mixedSpace F)ˣ →* ℂˣ where
   map_one' := Units.ext (by simp [archV_one])
   map_mul' x y := Units.ext (by simp [archV_mul x.isUnit y.isUnit])
 
-theorem archHomV_apply (x : (mixedSpace F)ˣ) : ((archHomV F τ m x : ℂˣ) : ℂ) = archV F τ m (x : mixedSpace F) := rfl
-
 end Arch
 
 section Global
@@ -276,9 +265,6 @@ noncomputable def prin : Fˣ →* (AdeleRing (𝓞 F) F)ˣ :=
 noncomputable def unitsF : (𝓞 F)ˣ →* Fˣ := Units.map (algebraMap (𝓞 F) F : 𝓞 F →* F)
 
 variable {F}
-
-theorem finPart_apply_val (x : (AdeleRing (𝓞 F) F)ˣ) :
-    ((finPart F x : (FiniteAdeleRing (𝓞 F) F)ˣ) : FiniteAdeleRing (𝓞 F) F) = (x : AdeleRing (𝓞 F) F).2 := rfl
 
 theorem archMixed_apply_val (x : (AdeleRing (𝓞 F) F)ˣ) :
     ((archMixed F x : (mixedSpace F)ˣ) : mixedSpace F) =

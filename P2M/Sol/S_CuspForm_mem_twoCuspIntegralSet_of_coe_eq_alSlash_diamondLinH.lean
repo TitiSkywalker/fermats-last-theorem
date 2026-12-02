@@ -22,10 +22,6 @@ p2m_open "CuspForm"
 
 namespace GenT
 
-theorem unitsMap_eq_one_iff_of_eq {M a b : ℕ} (hab : a = b) (h1 : a ∣ M) (h2 : b ∣ M) (u : (ZMod M)ˣ) :
-    ZMod.unitsMap h1 u = 1 ↔ ZMod.unitsMap h2 u = 1 := by
-  subst hab; rfl
-
 theorem coe_diamondLinH_diamondLinH {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (k : ℤ) (d e : (ZMod M)ˣ)
     (X : CuspForm (CohCarrier.GammaH M H) k) :
     ⇑(CuspForm.diamondLinH k e (CuspForm.diamondLinH k d X)) = ⇑(CuspForm.diamondLinH k (d * e) X) := by
@@ -109,12 +105,6 @@ def NaiveD (p : ℕ) {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (h : CuspFor
   ∀ (d : (ZMod M)ˣ) (W' : ModularForm.AtkinLehnerDatum M p) (n : ℕ),
     ModularFormClass.qCoeff (⇑(CuspForm.diamondLinH 2 d h)) n ∈ (⊥ : Subring ℂ) ∧
       ModularFormClass.qCoeff (ModularForm.alSlash W' 2 ⇑(CuspForm.diamondLinH 2 d h)) n ∈ (⊥ : Subring ℂ)
-
-theorem naiveD_diamondLinH (p : ℕ) {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (d₀ : (ZMod M)ˣ)
-    (f : CuspForm (CohCarrier.GammaH M H) 2) (hS : NaiveD p f) : NaiveD p (CuspForm.diamondLinH 2 d₀ f) := by
-  intro d W n
-  rw [coe_diamondLinH_diamondLinH 2 d₀ d f]
-  exact hS (d₀ * d) W n
 
 end CuspForm.HeckeStabS
 

@@ -495,22 +495,6 @@ private def _root_.GaloisRep.DeformationRingData.copy (D : DeformationRingData �
   D.copy' ((h D.ρ).1 D.isOfType) (fun A _ _ _ ρ hρ => (h ρ).2 hρ)
 
 p2m_export "GaloisRep.DeformationRingData" "copy"
-theorem copy_R (D : DeformationRingData 𝒪 ρbar 𝒟)
-    (h : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟 ρ ↔ 𝒟' ρ) :
-    (D.copy h).R = D.R := rfl
-
-theorem copy_ρ (D : DeformationRingData 𝒪 ρbar 𝒟)
-    (h : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟 ρ ↔ 𝒟' ρ) :
-    (D.copy h).ρ = D.ρ := rfl
-
-theorem copy'_R (D : DeformationRingData 𝒪 ρbar 𝒟) (h₁ : 𝒟' D.ρ)
-    (h₂ : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟' ρ → 𝒟 ρ) :
-    (D.copy' h₁ h₂).R = D.R := rfl
-
-theorem nonempty_of_iff (h : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟 ρ ↔ 𝒟' ρ)
-    (hD : Nonempty (DeformationRingData 𝒪 ρbar 𝒟)) : Nonempty (DeformationRingData 𝒪 ρbar 𝒟') :=
-  ⟨hD.some.copy h⟩
-
 end GaloisRep.DeformationRingData
 
 theorem LadderBridge.map_charpoly_shape {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (t : A) (ℓ : ℕ) :
@@ -922,10 +906,6 @@ theorem lev_blk_last (N Nmin q M : ℕ) (hsqf : Squarefree Nmin) (hq : q.Prime) 
     rw [h1, ← pow_add]; congr 2; omega
   · have h1 : dv (q, (if q ∣ Nmin then (1 : Fin 3) else 0)) = q ^ 2 := by simp [dv, hqd]
     rw [h1, ← pow_add, Nat.factorization_eq_zero_of_not_dvd hqd]; congr 2; omega
-
-theorem factorization_div_pow {M q t : ℕ} (hq : q.Prime) (h : q ^ t ∣ M) (r : ℕ) :
-    (M / q ^ t).factorization r = M.factorization r - (if q = r then t else 0) := by
-  rw [Nat.factorization_div h, Finsupp.tsub_apply, Nat.Prime.factorization_pow hq, Finsupp.single_apply]
 
 end LadderRungs
 

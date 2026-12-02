@@ -422,8 +422,6 @@ def lam : Submodule ℤ_[2] T where
   smul_mem' a s hs n := by
     rw [TateModule.smul_apply]; exact AddSubgroup.zsmul_mem _ (hs n) _
 
-theorem mem_lam_iff (s : T) : s ∈ lam I E ↔ ∀ n, (s : ℕ → J) n ∈ displacement I E := Iff.rfl
-
 variable (hE : ∀ (M : ℕ) (t : HeckeAlg) (x : J), x ∈ E M → t • x ∈ E M)
 include hE in
 

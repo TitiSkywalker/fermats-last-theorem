@@ -110,13 +110,6 @@ theorem pi_one_eq_verschiebungInt_of_left_eq_zero (hξ : ξ = 0) (hδ : Y.IsHomo
   rw [pi_apply_one j ξ η Y δ hξη hδ ha, hξ, zero_pow (Fact.out : p.Prime).ne_zero,
     WittVector.teichmuller_zero, sub_self, zero_smul, zero_add]
 
-theorem pi_zero_eq_verschiebungInt_of_right_eq_zero (hη : η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    endAct Y.varpiEnd (δ 0) = verschiebungInt (δ 0) := by
-  have hξη : ξ * η = 0 := by rw [hη, mul_zero]
-  rw [pi_apply_zero j ξ η Y δ hξη hδ ha, hη, zero_pow (Fact.out : p.Prime).ne_zero,
-    WittVector.teichmuller_zero, sub_self, zero_smul, zero_add]
-
 theorem pi_eq_verschiebungInt_etaInv (hξ : ξ = 0) (hδ : Y.IsHomogeneousVBasis j δ)
     (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
     endAct Y.varpiEnd (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1) =
@@ -125,17 +118,6 @@ theorem pi_eq_verschiebungInt_etaInv (hξ : ξ = 0) (hδ : Y.IsHomogeneousVBasis
   have h0 := pi_apply_zero j ξ η Y δ hξη hδ ha
   have h1 := pi_one_eq_verschiebungInt_of_left_eq_zero j ξ η Y δ hξ hδ ha
   rw [map_sub, endAct_smul_witt, endAct_verschiebungInt, h0, h1,
-    teichmuller_smul_verschiebungInt_eq, map_add, sub_smul, map_sub, map_sub]
-  abel
-
-theorem pi_eq_verschiebungInt_xiInv (hη : η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    endAct Y.varpiEnd (verschiebungInt (δ 1) - WittVector.teichmuller p ξ • δ 0) =
-      verschiebungInt (verschiebungInt (δ 1) - WittVector.teichmuller p ξ • δ 0) := by
-  have hξη : ξ * η = 0 := by rw [hη, mul_zero]
-  have h1 := pi_apply_one j ξ η Y δ hξη hδ ha
-  have h0 := pi_zero_eq_verschiebungInt_of_right_eq_zero j ξ η Y δ hη hδ ha
-  rw [map_sub, endAct_smul_witt, endAct_verschiebungInt, h1, h0,
     teichmuller_smul_verschiebungInt_eq, map_add, sub_smul, map_sub, map_sub]
   abel
 
@@ -151,21 +133,6 @@ theorem pi_etaInv_eq_natCast_smul_sub (hξ : ξ = 0) (hδ : Y.IsHomogeneousVBasi
   rw [pi_eq_verschiebungInt_etaInv j ξ η Y δ hξ hδ ha, Nat.cast_smul_eq_nsmul,
     ← CerednikDrinfeld.FormalODModule.endAct_varpiEnd_endAct_varpiEnd Y (δ 0), h0, map_add,
     endAct_smul_witt, endAct_verschiebungInt, h1, h0, hpp]
-  simp only [map_sub, map_add, sub_smul, teichmuller_smul_verschiebungInt_eq]
-  abel
-
-theorem pi_xiInv_eq_natCast_smul_sub (hη : η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    endAct Y.varpiEnd (verschiebungInt (δ 1) - WittVector.teichmuller p ξ • δ 0) =
-      (p : WittVector p R) • δ 1 -
-        verschiebungInt (WittVector.teichmuller p (ξ ^ p ^ 2) • δ 0) := by
-  have hξη : ξ * η = 0 := by rw [hη, mul_zero]
-  have h1 := pi_apply_one j ξ η Y δ hξη hδ ha
-  have h0 := pi_zero_eq_verschiebungInt_of_right_eq_zero j ξ η Y δ hη hδ ha
-  have hpp : ξ ^ p ^ 2 = (ξ ^ p) ^ p := by rw [← pow_mul, sq]
-  rw [pi_eq_verschiebungInt_xiInv j ξ η Y δ hη hδ ha, Nat.cast_smul_eq_nsmul,
-    ← CerednikDrinfeld.FormalODModule.endAct_varpiEnd_endAct_varpiEnd Y (δ 1), h1, map_add,
-    endAct_smul_witt, endAct_verschiebungInt, h0, h1, hpp]
   simp only [map_sub, map_add, sub_smul, teichmuller_smul_verschiebungInt_eq]
   abel
 
@@ -190,12 +157,6 @@ theorem tangent_teichmuller_sub_smul (a b : R) (f : CartierModule p Y.F) :
     WittVector.teichmuller_coeff_zero, WittVector.teichmuller_coeff_zero]
 
 variable [CharP R p] (j : Zp2 p →+* R) (ξ η : R) (δ : Fin 2 → CartierModule p Y.F)
-
-theorem lieVarpi_tangent_zero (hξη : ξ * η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    Y.lieVarpi (tangent (δ 0)) = (η ^ p - η) • tangent (δ 1) := by
-  rw [← tangent_endAct_varpiEnd, K82Edge.pi_apply_zero j ξ η Y δ hξη hδ ha, map_add,
-    tangent_verschiebungInt, add_zero, tangent_teichmuller_sub_smul]
 
 theorem lieVarpi_tangent_one (hξη : ξ * η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
     (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
@@ -238,26 +199,6 @@ theorem exists_eq_smul_tangent_one_of_mem_lieOne (hR : IsNilpotent (p : R))
     exact (Submodule.mem_bot R).1 hmem
   exact ⟨c 1, by rw [hc, hzero, zero_add]⟩
 
-omit [CharP R p] in
-
-theorem exists_eq_smul_tangent_zero_of_mem_lieZero (hR : IsNilpotent (p : R))
-    (hLie : IsCompl (Y.lieZero j) (Y.lieOne j)) (hδ : Y.IsHomogeneousVBasis j δ)
-    (v : Y.Lie) (hv : v ∈ Y.lieZero j) : ∃ c : R, v = c • tangent (δ 0) := by
-  obtain ⟨c, hc⟩ := exists_eq_smul_tangent_add Y j δ hδ v
-  have ht := CerednikDrinfeld.FormalODModule.tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent p j hR Y
-  have h0 : tangent (δ 0) ∈ Y.lieZero j := ht.1 _ (hδ.1 0)
-  have h1 : tangent (δ 1) ∈ Y.lieOne j := ht.2 _ (hδ.1 1)
-  have hmem1 : c 1 • tangent (δ 1) ∈ Y.lieOne j := Submodule.smul_mem _ _ h1
-  have hmem0 : c 1 • tangent (δ 1) ∈ Y.lieZero j := by
-    have : c 1 • tangent (δ 1) = v - c 0 • tangent (δ 0) := by rw [hc]; abel
-    rw [this]
-    exact Submodule.sub_mem _ hv (Submodule.smul_mem _ _ h0)
-  have hzero : c 1 • tangent (δ 1) = 0 := by
-    have hmem : c 1 • tangent (δ 1) ∈ Y.lieZero j ⊓ Y.lieOne j := Submodule.mem_inf.2 ⟨hmem0, hmem1⟩
-    rw [hLie.inf_eq_bot] at hmem
-    exact (Submodule.mem_bot R).1 hmem
-  exact ⟨c 0, by rw [hc, hzero, add_zero]⟩
-
 theorem lieOne_le_ker_lieVarpi_of_left_eq_zero (hξ : ξ = 0) (hR : IsNilpotent (p : R))
     (hLie : IsCompl (Y.lieZero j) (Y.lieOne j)) (hδ : Y.IsHomogeneousVBasis j δ)
     (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
@@ -267,42 +208,6 @@ theorem lieOne_le_ker_lieVarpi_of_left_eq_zero (hξ : ξ = 0) (hR : IsNilpotent 
   have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
   rw [LinearMap.mem_ker, map_smul, lieVarpi_tangent_one Y j ξ η δ hξη hδ ha, hξ,
     zero_pow (Fact.out : p.Prime).ne_zero, sub_self, zero_smul, smul_zero]
-
-theorem exists_mem_lieZero_lieVarpi_eq_of_left_eq_zero (hξ : ξ = 0) (hu : IsUnit (η ^ p - η))
-    (hR : IsNilpotent (p : R)) (hLie : IsCompl (Y.lieZero j) (Y.lieOne j))
-    (hδ : Y.IsHomogeneousVBasis j δ) (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η))
-    (v : Y.Lie) (hv : v ∈ Y.lieOne j) : ∃ u ∈ Y.lieZero j, Y.lieVarpi u = v := by
-  obtain ⟨c, rfl⟩ := exists_eq_smul_tangent_one_of_mem_lieOne Y j δ hR hLie hδ v hv
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  obtain ⟨w, hw⟩ := hu
-  have h0 : tangent (δ 0) ∈ Y.lieZero j :=
-    (CerednikDrinfeld.FormalODModule.tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent p j hR Y).1 _ (hδ.1 0)
-  refine ⟨(c * (w⁻¹ : Rˣ)) • tangent (δ 0), Submodule.smul_mem _ _ h0, ?_⟩
-  rw [map_smul, lieVarpi_tangent_zero Y j ξ η δ hξη hδ ha, ← hw, smul_smul, mul_assoc,
-    Units.inv_mul, mul_one]
-
-theorem lieZero_le_ker_lieVarpi_of_right_eq_zero (hη : η = 0) (hR : IsNilpotent (p : R))
-    (hLie : IsCompl (Y.lieZero j) (Y.lieOne j)) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    Y.lieZero j ≤ LinearMap.ker Y.lieVarpi := by
-  intro v hv
-  obtain ⟨c, rfl⟩ := exists_eq_smul_tangent_zero_of_mem_lieZero Y j δ hR hLie hδ v hv
-  have hξη : ξ * η = 0 := by rw [hη, mul_zero]
-  rw [LinearMap.mem_ker, map_smul, lieVarpi_tangent_zero Y j ξ η δ hξη hδ ha, hη,
-    zero_pow (Fact.out : p.Prime).ne_zero, sub_self, zero_smul, smul_zero]
-
-theorem exists_mem_lieOne_lieVarpi_eq_of_right_eq_zero (hη : η = 0) (hu : IsUnit (ξ ^ p - ξ))
-    (hR : IsNilpotent (p : R)) (hLie : IsCompl (Y.lieZero j) (Y.lieOne j))
-    (hδ : Y.IsHomogeneousVBasis j δ) (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η))
-    (v : Y.Lie) (hv : v ∈ Y.lieZero j) : ∃ u ∈ Y.lieOne j, Y.lieVarpi u = v := by
-  obtain ⟨c, rfl⟩ := exists_eq_smul_tangent_zero_of_mem_lieZero Y j δ hR hLie hδ v hv
-  have hξη : ξ * η = 0 := by rw [hη, mul_zero]
-  obtain ⟨w, hw⟩ := hu
-  have h1 : tangent (δ 1) ∈ Y.lieOne j :=
-    (CerednikDrinfeld.FormalODModule.tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent p j hR Y).2 _ (hδ.1 1)
-  refine ⟨(c * (w⁻¹ : Rˣ)) • tangent (δ 1), Submodule.smul_mem _ _ h1, ?_⟩
-  rw [map_smul, lieVarpi_tangent_one Y j ξ η δ hξη hδ ha, ← hw, smul_smul, mul_assoc,
-    Units.inv_mul, mul_one]
 
 end Lie
 
@@ -363,12 +268,6 @@ theorem bc3_single_zero {p : ℕ} [Fact p.Prime]
         verschiebungInt (WittVector.teichmuller p ((f₃ (f₂ (f₁ η))) ^ p ^ 2) •
           baseChange f₃ (baseChange f₂ (baseChange f₁ (δ 1)))) :=
   bcEq3_single_zero δ η f₁ f₂ f₃ rfl rfl rfl
-
-theorem locmap_surjective {R : Type} [CommRing R] (S : Submonoid R) {M N : Type}
-    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-    (f : M →ₗ[R] N) (hf : Function.Surjective f) :
-    Function.Surjective (LocalizedModule.map S f) :=
-  IsLocalizedModule.map_surjective S (LocalizedModule.mkLinearMap S M) (LocalizedModule.mkLinearMap S N) f hf
 
 end K84Eta
 

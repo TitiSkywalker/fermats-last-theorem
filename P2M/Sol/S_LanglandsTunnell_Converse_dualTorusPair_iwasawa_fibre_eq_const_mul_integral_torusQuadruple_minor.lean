@@ -205,12 +205,6 @@ open NumberField AutomorphicForm LanglandsTunnell LanglandsTunnell.Converse Meas
 
 namespace Ws23K7fiba
 
-theorem quasiChar_of_neg (u : ℂ) (a : ZMod 2) {y : ℝ} (hy : y < 0) :
-    ArchR.quasiChar u a y = (-1 : ℂ) ^ a.val * (((-y) : ℝ) : ℂ) ^ u := by
-  have h := Ws23K7pt.quasiChar_neg u a (-y)
-  rw [neg_neg] at h
-  rw [h, Ws23K7pt.quasiChar_pos _ _ (neg_pos.2 hy)]
-
 theorem inv_cpow_pos {x : ℝ} (hx : 0 < x) (z : ℂ) : (((x⁻¹) : ℝ) : ℂ) ^ z = (((x : ℝ) : ℂ) ^ z)⁻¹ := by
   rw [Ws23K7pt.pos_cpow (inv_pos.2 hx), Ws23K7pt.pos_cpow hx, Real.log_inv, ← Complex.exp_neg]
   congr 1; push_cast; ring
@@ -226,10 +220,6 @@ theorem div_cpow_pos {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (z : ℂ) :
   rw [Ws23K7pt.pos_cpow (div_pos hx hy), Ws23K7pt.pos_cpow hx, Ws23K7pt.pos_cpow hy, Real.log_div hx.ne' hy.ne',
     ← Complex.exp_neg, ← Complex.exp_add]
   congr 1; push_cast; ring
-
-theorem quasiChar_of_neg' (u : ℂ) (a : ZMod 2) {y : ℝ} (hy : 0 < y) :
-    ArchR.quasiChar u a (-y) = (-1 : ℂ) ^ a.val * ((y : ℝ) : ℂ) ^ u := by
-  rw [Ws23K7pt.quasiChar_neg, Ws23K7pt.quasiChar_pos _ _ hy]
 
 theorem alg_pp {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a : ℝ) (u₀ cP : ℂ) (a₀ sP : ZMod 2) (k : ℤ) (s : ℂ)
     (a₁ a₂ : ℝ) (ha₂ : 0 < a₂) {q p : ℝ} (hp : 0 < p) (ha₁ : 0 < a₁) (hq : 0 < q) :

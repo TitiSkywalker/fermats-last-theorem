@@ -35,12 +35,6 @@ theorem isIntegral_natCast (n : ℕ) : IsIntegral ℤ (n : ℂ) := by
 
 def IntAt (M : ℕ) (a : ℕ) (x : ℂ) : Prop := IsIntegral ℤ ((M : ℂ) ^ a * x)
 
-theorem IntAt.mono {a b : ℕ} {x : ℂ} (h : IntAt M a x) (hab : a ≤ b) : IntAt M b x := by
-  unfold IntAt at h ⊢
-  rw [show (M : ℂ) ^ b = (M : ℂ) ^ (b - a) * (M : ℂ) ^ a by rw [← pow_add, Nat.sub_add_cancel hab],
-    mul_assoc]
-  exact ((isIntegral_natCast M).pow _).mul h
-
 theorem IntAt.mul_right {a : ℕ} {x y : ℂ} (h : IntAt M a x) (hy : IsIntegral ℤ y) :
     IntAt M a (x * y) := by
   unfold IntAt at h ⊢
@@ -388,10 +382,6 @@ scoped instance : NeZero (M ^ 2) := ⟨pow_ne_zero 2 (NeZero.ne M)⟩
 def Fform (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) : ModularForm Γ₁(M ^ 2) k :=
   restrictForm (le_conj_translate β)
     (ModularForm.translate f ((β : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix M))
-
-theorem coe_Fform (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) :
-    (⇑(Fform f β) : ℍ → ℂ) = (⇑f : ℍ → ℂ) ∣[k] ((β : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix M) :=
-  rfl
 
 theorem Fform_apply (f : ModularForm Γ₁(M) k) (β : SL(2, ℤ)) (τ : ℍ) :
     Fform f β τ = (M : ℂ) ^ (k - 1) *

@@ -162,11 +162,6 @@ theorem deg_eq_zero (c : ℍ →₀ ℤ) (Z : (ℍ × ℍ) →₀ ℤ)
 
 end Reps
 
-theorem orbInd_self (τ : ℍ) : orbInd Γ τ τ = 1 := by
-  classical
-  unfold orbInd
-  rw [if_pos ⟨1, by simp⟩]
-
 theorem finite_setOf_smul_eq (τ : ℍ) : {g : SL(2, ℤ) | g • τ = τ}.Finite := by
   have h := ProperlyDiscontinuousSMul.finite_stabilizer' (↥𝒮ℒ) τ
   let φ : SL(2, ℤ) → ↥𝒮ℒ := (Matrix.SpecialLinearGroup.mapGL ℝ).rangeRestrict

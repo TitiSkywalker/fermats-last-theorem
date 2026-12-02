@@ -25,11 +25,6 @@ theorem continuous_cut : Continuous (cut v) := by
   refine continuous_pi fun i => continuous_pi fun k => ?_
   simp only [cut, Matrix.of_apply]; fun_prop
 
-theorem continuous_pad : Continuous (pad v) := by
-  refine continuous_pi fun i => continuous_pi fun k => ?_
-  simp only [pad, Matrix.of_apply]
-  split_ifs <;> fun_prop
-
 theorem pad_castSucc (X : M22) (i : Fin 2) (k : Fin 2) : pad v X i (Fin.castSucc k) = X i k := by
   have hk : ((Fin.castSucc k : Fin 3) : ℕ) < 2 := by simp [k.isLt]
   simp only [pad, Matrix.of_apply, dif_pos hk]
@@ -99,28 +94,6 @@ theorem isSchwartzBruhat_lift (φ : M22 → ℂ) (hφ : IsSchwartzBruhat φ) : I
       · rw [Set.indicator_of_notMem h3, mul_zero, mul_zero]
     · rw [Set.indicator_of_notMem h2, zero_mul, mul_zero]
   · rw [image_eq_zero_of_notMem_tsupport h1, zero_mul]
-
-theorem colFourier22_eq_comp_pad (η : AddChar F ℂ) (φ : M22 → ℂ) (j : Fin 2) :
-    colFourier22 v η j φ = (colFourier23 v η (Fin.castSucc j) (lift v φ)) ∘ pad v := by
-  funext X; exact (colFourier23_lift_pad v η φ j X).symm
-
-theorem isSchwartzBruhat_comp_pad (G : M23 → ℂ) (hG : IsSchwartzBruhat G) : IsSchwartzBruhat (G ∘ pad v) := by
-  refine ⟨hG.1.comp_continuous (continuous_pad v), ?_⟩
-  refine HasCompactSupport.intro (hG.2.image (continuous_cut v)) fun X hX => ?_
-  show G (pad v X) = 0
-  apply image_eq_zero_of_notMem_tsupport
-  intro hmem
-  apply hX
-  refine ⟨pad v X, hmem, ?_⟩
-  ext i k; simp only [cut, Matrix.of_apply, pad_castSucc]
-
-theorem isSchwartzBruhat_colFourier22 (η : AddChar F ℂ) (n : ℤ)
-    (hηn : ∀ x : F, Valued.v x ≤ WithZero.exp n → η x = 1)
-    (hηn' : ∃ x : F, Valued.v x ≤ WithZero.exp (n + 1) ∧ η x ≠ 1)
-    (j : Fin 2) (φ : M22 → ℂ) (hφ : IsSchwartzBruhat φ) : IsSchwartzBruhat (colFourier22 v η j φ) := by
-  rw [colFourier22_eq_comp_pad]
-  exact isSchwartzBruhat_comp_pad v _
-    (LanglandsTunnell.CubicInduction.isSchwartzBruhat_colFourier23 v η n hηn hηn' _ _ (isSchwartzBruhat_lift v φ hφ))
 
 theorem cut_setCol23 (Y : M23) (j : Fin 2) (u : F × F) :
     cut v (setCol23 v Y (Fin.castSucc j) u) = setCol22 v (cut v Y) j u := by

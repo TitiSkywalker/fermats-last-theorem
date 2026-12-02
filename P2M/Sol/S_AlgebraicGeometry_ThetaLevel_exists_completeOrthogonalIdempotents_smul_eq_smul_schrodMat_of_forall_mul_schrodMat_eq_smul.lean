@@ -190,13 +190,6 @@ theorem schrodMat_smul_base (h2d : ω ^ (2 * d) = 1) (z : Heis δ d) :
 theorem theta_mul_eta (h k : HH δ) : (Heis.theta h * Heis.eta k : Heis δ d) = ⟨0, h, k⟩ := by
   refine Heis.ext ?_ ?_ ?_ <;> simp [Heis.theta, Heis.eta, pair_zero_right]
 
-theorem schrodMat_cen (h2d : ω ^ (2 * d) = 1) (a : ZMod (2 * d)) :
-    schrodMat δ d B ω e (Heis.cen a) = omegaPow d B ω a • (1 : Matrix (Fin n) (Fin n) B) := by
-  rw [schrodMat_smul_base δ d B ω e h2d, Heis.cen_a]
-  congr 1
-  rw [← (schrodMat_one_and_schrodMat_mul δ d B ω h2d e).1]
-  rfl
-
 theorem eq_zero_of_smul_eq_zero_of_isUnit (i₀ : Fin n) (c : B) (M : Matrix (Fin n) (Fin n) B) (hM : IsUnit M)
     (h : c • M = 0) : c = 0 := by
   obtain ⟨u, rfl⟩ := hM

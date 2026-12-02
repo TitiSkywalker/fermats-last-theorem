@@ -181,13 +181,6 @@ theorem zsmul_id_ne_zero (W : WeierstrassCurve k) [W.IsElliptic] {N : ℤ} (hN :
   obtain ⟨Q, hQ0, -⟩ := exists_ne_zero_nsmul_eq_zero W hℓ hℓk
   exact hQ0 (by first | simpa using DFunLike.congr_fun this Q | (have h_1 := DFunLike.congr_fun this Q; simp at h_1; exact h_1) | (have h_1 := DFunLike.congr_fun this Q; simp at h_1 ⊢; exact h_1) | exact (DFunLike.congr_fun this Q))
 
-theorem exists_zsmul_eq (W : WeierstrassCurve k) [W.IsElliptic] {N : ℤ} (hN : N ≠ 0)
-    (Q : W.toAffine.Point) : ∃ P : W.toAffine.Point, N • P = Q := by
-  obtain ⟨P, hP⟩ : ∃ P : W.toAffine.Point, (N • AddMonoidHom.id _ : W.toAffine.Point →+ _) P = Q :=
-    WeierstrassCurve.surjective_of_mem_rationalHomSet k
-      (zsmul_id_mem_rationalHomSet (k := k) W N) (zsmul_id_ne_zero W hN) Q
-  exact ⟨P, by first | simpa using hP | (have h_1 := hP; simp at h_1; exact h_1) | (have h_1 := hP; simp at h_1 ⊢; exact h_1) | exact (hP)⟩
-
 theorem eq_zero_of_prime_zsmul_of_zsmul {G : Type*} [AddCommGroup G] {Q : G} {ℓ : ℕ}
     (hℓ : ℓ.Prime) {N : ℤ} (hN : N ≠ 0) (hlt : N.natAbs < ℓ) (h1 : (ℓ : ℤ) • Q = 0)
     (h2 : N • Q = 0) : Q = 0 := by

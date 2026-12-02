@@ -227,10 +227,6 @@ def Φ (z : ℂ) : ℂ := reg (FC F) z * R k z
 
 theorem R_ne_zero (z : ℂ) : R k z ≠ 0 := Complex.exp_ne_zero _
 
-theorem norm_R (z : ℂ) : ‖R k z‖ = 1 := by
-  rw [R, Complex.norm_exp]
-  simp
-
 theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
     HasDerivAt (fun s : ℝ => (1 - (s : ℂ)) * a + (s : ℂ) * b) (b - a) t := by
   have h1 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := Complex.ofRealCLM.hasDerivAt
@@ -331,11 +327,6 @@ theorem hasFDerivAt_R {z : ℂ} (hz : 0 < z.im) :
       (Complex.ofRealCLM.comp (Complex.reCLM.comp (k (ofComplex z) • (1 : ℂ →L[ℝ] ℂ)))) z :=
     Complex.ofRealCLM.hasFDerivAt.comp z (Complex.reCLM.hasFDerivAt.comp z h1)
   exact (h2.const_mul (-(2 * Real.pi * Complex.I))).cexp
-
-theorem fderiv_R_apply {z : ℂ} (hz : 0 < z.im) (v : ℂ) :
-    fderiv ℝ (R k) z v = R k z * (-(2 * Real.pi * Complex.I) * ((k (ofComplex z) * v).re : ℂ)) := by
-  rw [(hasFDerivAt_R k hz).fderiv]
-  simp [smul_eq_mul]
 
 theorem contDiffAt_R {z : ℂ} (hz : 0 < z.im) : ContDiffAt ℝ 1 (R k) z := by
   have h1 : ContDiffAt ℝ 1 (Ek k) z := ((analyticAt_Ek k hz).contDiffAt (n := 1)).restrict_scalars ℝ

@@ -113,53 +113,6 @@ theorem contDiff_boxIntegral
     rw [hGI p, χ'.one_of_mem_closedBall hp, Complex.ofReal_one, one_mul]
   exact hG.contDiffAt.congr_of_eventuallyEq hev
 
-theorem abs_log_sq_add_sq_le (s ρ : ℝ) :
-    |Real.log (s ^ 2 + ρ ^ 2)| ≤ |Real.log (s ^ 2)| + Real.log (1 + s ^ 2) + Real.log (1 + ρ ^ 2) + |Real.log (ρ ^ 2)| := by
-  have h1 : 0 ≤ Real.log (1 + s ^ 2) := Real.log_nonneg (by nlinarith)
-  have h2 : 0 ≤ Real.log (1 + ρ ^ 2) := Real.log_nonneg (by nlinarith)
-  by_cases hs : s = 0
-  · subst hs
-    have e1 : ((0 : ℝ) ^ 2 + ρ ^ 2) = ρ ^ 2 := by ring
-    have e2 : Real.log ((0 : ℝ) ^ 2) = 0 := by simp
-    have e3 : Real.log (1 + (0 : ℝ) ^ 2) = 0 := by simp
-    rw [e1, e2, e3, abs_zero, zero_add, zero_add]
-    linarith [abs_nonneg (Real.log (ρ ^ 2))]
-  have hs2 : 0 < s ^ 2 := by positivity
-  by_cases hle : s ^ 2 + ρ ^ 2 < 1
-  · have hlt0 : Real.log (s ^ 2 + ρ ^ 2) ≤ 0 := Real.log_nonpos (by positivity) hle.le
-    have hge : Real.log (s ^ 2) ≤ Real.log (s ^ 2 + ρ ^ 2) := Real.log_le_log hs2 (by nlinarith)
-    rw [abs_of_nonpos hlt0]
-    have : |Real.log (s ^ 2)| = -Real.log (s ^ 2) := abs_of_nonpos (hge.trans hlt0)
-    linarith [abs_nonneg (Real.log (ρ ^ 2))]
-  · push Not at hle
-    have hpos : 0 ≤ Real.log (s ^ 2 + ρ ^ 2) := Real.log_nonneg hle
-    rw [abs_of_nonneg hpos]
-    have hprod : s ^ 2 + ρ ^ 2 ≤ (1 + s ^ 2) * (1 + ρ ^ 2) := by nlinarith
-    calc Real.log (s ^ 2 + ρ ^ 2) ≤ Real.log ((1 + s ^ 2) * (1 + ρ ^ 2)) :=
-          Real.log_le_log (by linarith) hprod
-      _ = Real.log (1 + s ^ 2) + Real.log (1 + ρ ^ 2) := Real.log_mul (by positivity) (by positivity)
-      _ ≤ _ := by linarith [abs_nonneg (Real.log (s ^ 2)), abs_nonneg (Real.log (ρ ^ 2))]
-
-theorem integrableOn_logBound' (R ρ : ℝ) :
-    IntegrableOn (fun s : ℝ => |Real.log (s ^ 2)| + Real.log (1 + s ^ 2) + Real.log (1 + ρ ^ 2) + |Real.log (ρ ^ 2)|)
-      (Set.Icc (-R) R) := by
-  have h1 : IntervalIntegrable (fun s : ℝ => |Real.log (s ^ 2)|) volume (-R) R := by
-    have : (fun s : ℝ => |Real.log (s ^ 2)|) = fun s => |(2 : ℝ) * Real.log s| := by
-      funext s; rw [Real.log_pow]; norm_num
-    rw [this]
-    exact (intervalIntegral.intervalIntegrable_log'.const_mul 2).abs
-  have hc : Continuous fun s : ℝ => Real.log (1 + s ^ 2) + Real.log (1 + ρ ^ 2) + |Real.log (ρ ^ 2)| := by
-    refine (Continuous.add ?_ continuous_const).add continuous_const
-    refine continuous_iff_continuousAt.mpr fun s => ?_
-    exact (Real.continuousAt_log (by positivity)).comp (by fun_prop : Continuous fun s : ℝ => 1 + s ^ 2).continuousAt
-  have h2 := hc.intervalIntegrable (μ := volume) (-R) R
-  by_cases hR : 0 ≤ R
-  · have := (h1.add h2)
-    rw [intervalIntegrable_iff_integrableOn_Icc_of_le (by linarith)] at this
-    refine this.congr_fun (fun s _ => by ring) measurableSet_Icc
-  · rw [Set.Icc_eq_empty (by linarith)]
-    exact integrableOn_empty
-
 theorem integrableOn_log_normSq_add_sq (R c : ℝ) :
     IntegrableOn (fun z : ℂ => Real.log (‖z‖ ^ 2 + c ^ 2)) (Metric.closedBall (0 : ℂ) R) volume := by
   by_cases hc : c ≠ 0

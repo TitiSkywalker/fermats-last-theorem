@@ -61,10 +61,6 @@ lemma mono_single (R : Type*) [CommRing R] (N : ℕ) {i : ℕ} (hi : i ∈ divId
     have hji : j ≠ i := Finset.ne_of_mem_erase hj
     simp [hji]
 
-lemma gen_zero (R : Type*) [CommRing R] : gen R 0 = jqModC R := by
-  unfold gen
-  rw [qExpand_congr (K := 1) (by norm_num) (jqModC R), qExpand_one_apply]
-
 lemma gen_mem_fullC (K : Type*) [Field K] (N : ℕ) [NeZero N] {i : ℕ} (hi : i + 1 ∣ N) :
     gen K i ∈ modularFunctionFieldFullC K N :=
   jqModCd_mem_full K N hi
@@ -94,10 +90,6 @@ lemma mono_mem_baseChange (N : ℕ) [NeZero N] (e : ℕ → ℕ) :
     mono L N e ∈ laurentBaseChange L (modularFunctionFieldFull N) := by
   unfold mono
   refine prod_mem fun i hi => pow_mem (gen_mem_baseChange L N (mem_divIdx.mp hi).2) _
-
-lemma jqModC_mem_baseChange (N : ℕ) [NeZero N] :
-    jqModC L ∈ laurentBaseChange L (modularFunctionFieldFull N) := by
-  rw [← gen_zero]; exact gen_mem_baseChange L N (one_dvd N)
 
 end charzero
 

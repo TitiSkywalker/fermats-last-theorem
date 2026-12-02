@@ -76,9 +76,6 @@ def p₂ : T B B₁ →+* B := ((RingHom.snd B B).comp (RingHom.snd B (B × B)))
 @[scoped simp] theorem p₁_apply (x : T B B₁) : p₁ B B₁ x = x.1.2.1 := rfl
 @[scoped simp] theorem p₂_apply (x : T B B₁) : p₂ B B₁ x = x.1.2.2 := rfl
 
-theorem mem_tri (x : B × B × B) :
-    x ∈ tri B B₁ ↔ algebraMap B B₁ x.1 = algebraMap B B₁ x.2.1 ∧ algebraMap B B₁ x.2.1 = algebraMap B B₁ x.2.2 := Iff.rfl
-
 def δ : B →+* T B B₁ :=
   ((RingHom.id B).prod ((RingHom.id B).prod (RingHom.id B))).codRestrict (tri B B₁) (fun _ => ⟨rfl, rfl⟩)
 

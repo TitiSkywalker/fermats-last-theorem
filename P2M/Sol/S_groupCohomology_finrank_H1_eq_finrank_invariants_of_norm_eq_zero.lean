@@ -195,38 +195,6 @@ section CyclicEngine
 
 variable {k G : Type u} [CommRing k] [CommGroup G] [Fintype G]
 
-theorem normHomCompSub_trivial_g_eq_zero (V : Type u) [AddCommGroup V] [Module k V] (g : G) :
-    (Rep.FiniteCyclicGroup.normHomCompSub (Rep.trivial k G V) g).g = 0 := by
-  ext v
-  simp [Rep.sub_hom, Rep.applyAsHom]
-
-theorem normHomCompSub_trivial_f_eq_zero (V : Type u) [AddCommGroup V] [Module k V] (g : G)
-    (hcard : (Fintype.card G : k) = 0) :
-    (Rep.FiniteCyclicGroup.normHomCompSub (Rep.trivial k G V) g).f = 0 := by
-  have key : ∀ v : V, (Rep.trivial k G V).ρ.norm v = 0 := by
-    intro v
-    simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply,
-      Representation.trivial_apply, Finset.sum_const, Finset.card_univ]
-    rw [← Nat.cast_smul_eq_nsmul k, hcard, zero_smul]
-  ext v
-  have h__af := key v
-  simp at h__af
-  exact h__af
-
-noncomputable def H2TrivialIso (V : Type u) [AddCommGroup V] [Module k V]
-    (g : G) (hg : ∀ x, x ∈ Subgroup.zpowers g) (hcard : (Fintype.card G : k) = 0) :
-    H2 (Rep.trivial k G V) ≅ ModuleCat.of k V :=
-  Rep.FiniteCyclicGroup.groupCohomologyIsoEven (Rep.trivial k G V) g hg 2 even_two ≪≫
-    (ShortComplex.HomologyData.ofZeros _
-      (normHomCompSub_trivial_f_eq_zero V g hcard)
-      (normHomCompSub_trivial_g_eq_zero V g)).left.homologyIso
-
-theorem finrank_H2_trivial_eq_finrank {k G : Type u} [Field k] [CommGroup G] [Fintype G]
-    (V : Type u) [AddCommGroup V] [Module k V]
-    (g : G) (hg : ∀ x, x ∈ Subgroup.zpowers g) (hcard : (Fintype.card G : k) = 0) :
-    finrank k (H2 (Rep.trivial k G V)) = finrank k V :=
-  (H2TrivialIso V g hg hcard).toLinearEquiv.finrank_eq
-
 end CyclicEngine
 p2m_reactivate "P2MW.S_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero.W2TD.groupCohomology P2MW.S_groupCohomology_finrank_H1_eq_finrank_invariants_of_norm_eq_zero.W2TD"
 

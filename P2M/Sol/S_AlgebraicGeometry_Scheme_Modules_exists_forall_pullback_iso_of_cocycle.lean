@@ -79,10 +79,6 @@ theorem pullbackCongr_hom_app {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (M 
     (Scheme.Modules.pullbackCongr h).hom.app M = eqToHom (congrArg (fun k => (Scheme.Modules.pullback k).obj M) h) := by
   subst h; simp [Scheme.Modules.pullbackCongr]
 
-theorem pullbackCongr_inv_app {X Y : Scheme.{u}} {f g : X ⟶ Y} (h : f = g) (M : Y.Modules) :
-    (Scheme.Modules.pullbackCongr h).inv.app M = eqToHom (congrArg (fun k => (Scheme.Modules.pullback k).obj M) h.symm) := by
-  subst h; simp [Scheme.Modules.pullbackCongr]
-
 section Datum
 
 variable {Y : Scheme.{u}} {I : Type u} {X : I → Scheme.{u}} (ι : ∀ i, X i ⟶ Y)
@@ -126,13 +122,6 @@ theorem Θ_def (i j : I) {T : Scheme.{u}} (π : T ⟶ Limits.pullback (ι i) (ι
       (Scheme.Modules.pullbackComp π (Limits.pullback.fst (ι i) (ι j))).inv.app (M i) ≫
         (Scheme.Modules.pullback π).map (φ i j).hom ≫
         (Scheme.Modules.pullbackComp π (Limits.pullback.snd (ι i) (ι j))).hom.app (M j) := rfl
-
-theorem Θ_eq_pullHom (i j : I) {T : Scheme.{u}} (π : T ⟶ Limits.pullback (ι i) (ι j)) :
-    Θ ι M φ i j π =
-      Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := Mdl) (X₁ := X i) (X₂ := X j) (M₁ := M i) (M₂ := M j)
-        (f₁ := Limits.pullback.fst (ι i) (ι j)) (f₂ := Limits.pullback.snd (ι i) (ι j)) (φ i j).hom
-        π (π ≫ Limits.pullback.fst (ι i) (ι j)) (π ≫ Limits.pullback.snd (ι i) (ι j)) rfl rfl := by
-  rw [pullHom_eq, Θ_def]
 
 scoped instance (i j : I) {T : Scheme.{u}} (π : T ⟶ Limits.pullback (ι i) (ι j)) : IsIso (Θ ι M φ i j π) :=
   (ΘIso ι M φ i j π).isIso_hom

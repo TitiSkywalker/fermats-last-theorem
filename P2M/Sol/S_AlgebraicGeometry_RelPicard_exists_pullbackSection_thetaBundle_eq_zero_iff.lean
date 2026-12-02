@@ -245,10 +245,6 @@ noncomputable def appTopₗ {K : Type u} [Field K] {X : Scheme.{u}}
       show φ.app ⊤ ((algebraMap K Γ(X, ⊤) r) • m) = (algebraMap K Γ(X, ⊤) r) • φ.app ⊤ m
       exact Scheme.Modules.Hom.app_smul φ _ m }
 
-theorem appTopₗ_apply {K : Type u} [Field K] {X : Scheme.{u}}
-    (x : X ⟶ Spec (CommRingCat.of K)) {A B : X.Modules} (φ : A ⟶ B) (m : Γ(A, ⊤)) :
-    appTopₗ x φ m = φ.app ⊤ m := rfl
-
 theorem injective_iff_bijective_of_finrank_eq {K : Type u} [Field K] {V W : Type u}
     [AddCommGroup V] [Module K V] [AddCommGroup W] [Module K W] [Module.Finite K W]
     (f : V →ₗ[K] W) (h : Module.finrank K V = Module.finrank K W) :
@@ -262,9 +258,6 @@ theorem injective_iff_bijective_of_finrank_eq {K : Type u} [Field K] {V W : Type
 noncomputable def appTopAddEquiv {X : Scheme.{u}} {A B : X.Modules} (f : A ⟶ B) [IsIso f] :
     Γ(A, ⊤) ≃+ Γ(B, ⊤) :=
   (asIso (f.app ⊤)).addCommGroupIsoToAddEquiv
-
-theorem appTopAddEquiv_apply {X : Scheme.{u}} {A B : X.Modules} (f : A ⟶ B) [IsIso f] (x : Γ(A, ⊤)) :
-    appTopAddEquiv f x = f.app ⊤ x := rfl
 
 noncomputable def appTopAddEquivOfIso {X : Scheme.{u}} {A B : X.Modules} (e : A ≅ B) :
     Γ(A, ⊤) ≃+ Γ(B, ⊤) :=
@@ -280,9 +273,6 @@ noncomputable def appTopAddEquivOfIso {X : Scheme.{u}} {A B : X.Modules} (e : A 
     (fun a b => by
       show e.hom.app ⊤ (a + b) = e.hom.app ⊤ a + e.hom.app ⊤ b
       exact map_add _ a b)
-
-theorem appTopAddEquivOfIso_apply {X : Scheme.{u}} {A B : X.Modules} (e : A ≅ B) (x : Γ(A, ⊤)) :
-    appTopAddEquivOfIso e x = e.hom.app ⊤ x := rfl
 
 theorem exists_addEquiv_comm_unit (k : Type u) [Field k] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of k))
     [IsProper c] [SmoothOfRelativeDimension 1 c]

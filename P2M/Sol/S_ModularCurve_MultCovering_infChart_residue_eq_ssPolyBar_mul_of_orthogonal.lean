@@ -40,15 +40,6 @@ p2m_export "ModularCurve.MultCovering" "ssPolyBar jBar mAnnuli ChartCtx infChart
 namespace INF
 p2m_open "ModularCurve.MultCovering ModularCurve~jBar"
 
-theorem neg_le_ord_of_mem_riemannRochSpace {K F : Type*} [Field K] [Field F] [Algebra K F]
-    {D : Divisor K F} {f : F} (hf : f ∈ riemannRochSpace D) (hf0 : f ≠ 0) (v : Place K F) :
-    -D v ≤ v.ord f := by
-  have h := hf v
-  have hne := v.adicValuation_ne_zero hf0
-  rw [← WithZero.exp_log hne, WithZero.exp_le_exp] at h
-  show -D v ≤ -(WithZero.log (v.adicValuation f))
-  omega
-
 theorem coeff_coe_smul (K : Type*) [Field K] (S : IntermediateField K (LaurentSeries K)) (c : K) (x : S) (n : ℤ) :
     ((c • x : S) : LaurentSeries K).coeff n = c * (x : LaurentSeries K).coeff n := by
   rw [Algebra.smul_def, IntermediateField.coe_mul]

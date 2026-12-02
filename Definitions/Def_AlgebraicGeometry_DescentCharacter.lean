@@ -52,22 +52,12 @@ def baseSectionRingHom (f : X ⟶ Spec (CommRingCat.of R)) (U : X.Opens) : R →
     baseSection f (c * c') U = baseSection f c U * baseSection f c' U := by
   simp only [← baseSectionRingHom_apply, map_mul]
 
-theorem map_baseSection (f : X ⟶ Spec (CommRingCat.of R)) (c : R) {U V : X.Opens} (i : V ⟶ U) :
-    X.presheaf.map i.op (baseSection f c U) = baseSection f c V := by
-  unfold baseSection
-  rw [← CategoryTheory.comp_apply, ← X.presheaf.map_comp]
-  rfl
-
 def IsBaseScalar (f : X ⟶ Spec (CommRingCat.of R)) {M : X.Modules} (σ : M ⟶ M) (c : R) : Prop :=
   ∀ (U : X.Opens) (s : Γ(M, U)), σ.app U s = baseSection f c U • s
 
 def HasValue (f : X ⟶ Spec (CommRingCat.of R)) {T : X ⟶ X} {q : X ⟶ Y} (h : T ≫ q = q) {N M : Y.Modules}
     (β : (Scheme.Modules.pullback q).obj N ≅ (Scheme.Modules.pullback q).obj M) (c : R) : Prop :=
   IsBaseScalar f (discrepancy h β).hom c
-
-def IsCharValue (f : X ⟶ Spec (CommRingCat.of R)) {T : X ⟶ X} {q : X ⟶ Y} (h : T ≫ q = q) (N M : Y.Modules)
-    (c : R) : Prop :=
-  ∃ β : (Scheme.Modules.pullback q).obj N ≅ (Scheme.Modules.pullback q).obj M, HasValue f h β c
 
 end AlgebraicGeometry.DescentCharacter
 

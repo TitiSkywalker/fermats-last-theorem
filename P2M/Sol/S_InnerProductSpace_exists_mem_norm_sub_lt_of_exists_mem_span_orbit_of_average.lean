@@ -73,9 +73,6 @@ theorem ρ_mul_apply (x y : G) (f : L) : X.ρ (x * y) f = X.ρ x (X.ρ y f) := b
 theorem ρ_inv_apply (x : G) (f : L) : X.ρ x (X.ρ x⁻¹ f) = f := by
   rw [← ρ_mul_apply, mul_inv_cancel, map_one]; rfl
 
-theorem ρ_inv_apply' (x : G) (f : L) : X.ρ x⁻¹ (X.ρ x f) = f := by
-  rw [← ρ_mul_apply, inv_mul_cancel, map_one]; rfl
-
 theorem norm_ι_ρ (x : G) {f : L} (hf : f ∈ X.S) :
     ‖X.ι (X.ρ x f)‖ = Real.sqrt (X.c x) * ‖X.ι f‖ := by
   have h := X.hρ x f hf
@@ -119,10 +116,6 @@ theorem inner_ι_ρ (x : G) {f g : L} (hf : f ∈ X.S) (hg : g ∈ X.S) :
 def V (ψ : L) : Submodule ℂ L := Submodule.span ℂ (Set.range fun x : G => X.ρ x ψ)
 
 theorem ρ_mem_V (x : G) (ψ : L) : X.ρ x ψ ∈ X.V ψ := Submodule.subset_span ⟨x, rfl⟩
-
-theorem self_mem_V (ψ : L) : ψ ∈ X.V ψ := by
-  have h := X.ρ_mem_V 1 ψ
-  rwa [map_one] at h
 
 theorem V_le_S {ψ : L} (hψ : ψ ∈ X.S) : X.V ψ ≤ X.S := by
   refine Submodule.span_le.mpr ?_

@@ -255,10 +255,6 @@ theorem map_symm_map_sigmaTensor (y : Matrix (Fin 2) (Fin 2) (L ⊗[K] K)) :
   simp only [Matrix.map_apply]
   exact eqv_symm_sigmaTensor K L σ _
 
-theorem map_eqv_map_symm (y : Matrix (Fin 2) (Fin 2) (L ⊗[K] K)) :
-    (y.map (eqv K L).symm).map (eqv K L) = y := by
-  rw [Matrix.map_map]; ext i j; simp [Matrix.map_apply]
-
 theorem map_symm_map_eqv (x : Matrix (Fin 2) (Fin 2) L) :
     (x.map (eqv K L)).map (eqv K L).symm = x := by
   rw [Matrix.map_map]; ext i j; simp [Matrix.map_apply]

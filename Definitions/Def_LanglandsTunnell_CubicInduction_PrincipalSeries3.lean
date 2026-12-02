@@ -553,21 +553,6 @@ theorem cellSection_mem_principalSeries3 (χ : Fin 3 → ((v.adicCompletion ℚ)
     (hχ : ∀ i, IsLocallyConstant (χ i)) : cellSection v χ ∈ principalSeries3 v χ :=
   ⟨isLocallyConstant_cellSection v χ hχ, cellSection_upperUnipotent3_mul v χ, cellSection_diagonal3_mul v χ⟩
 
-def cellVector (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (hχ : ∀ i, IsLocallyConstant (χ i)) :
-    ↥(principalSeries3 v χ) :=
-  ⟨cellSection v χ, cellSection_mem_principalSeries3 v χ hχ⟩
-
-def evalAntidiagonal3 (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) : ↥(principalSeries3 v χ) →ₗ[ℂ] ℂ :=
-  (LinearMap.proj (antidiagonal3 v) : (LocalGL3 v → ℂ) →ₗ[ℂ] ℂ).comp (principalSeries3 v χ).subtype
-
-theorem coefficientFn_evalAntidiagonal3_cellVector_one (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ))
-    (hχ : ∀ i, IsLocallyConstant (χ i)) :
-    coefficientFn (evalAntidiagonal3 v χ) (cellVector v χ hχ) 1 ≠ 0 := by
-  have : coefficientFn (evalAntidiagonal3 v χ) (cellVector v χ hχ) 1 = cellSection v χ (antidiagonal3 v) := by
-    simp [coefficientFn, evalAntidiagonal3, cellVector, gl3AmbientRightTranslate]
-  rw [this]
-  exact cellSection_antidiagonal3_ne_zero v χ
-
 end WitnessTopology
 
 end LanglandsTunnell.CubicInduction

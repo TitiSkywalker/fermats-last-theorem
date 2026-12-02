@@ -43,12 +43,6 @@ namespace Frame
 
 variable {Z : Scheme.{u}} {M : Z.Modules} {U : Z.Opens}
 
-theorem map_map {V₁ V₂ V₃ : Z.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (y : Γ(M, V₁)) :
-    M.presheaf.map (homOfLE h₃₂).op (M.presheaf.map (homOfLE h₂₁).op y) =
-      M.presheaf.map (homOfLE (h₃₂.trans h₂₁)).op y := by
-  change (M.presheaf.map (homOfLE h₂₁).op ≫ M.presheaf.map (homOfLE h₃₂).op) y = _
-  rw [← Functor.map_comp]; rfl
-
 theorem exists_isUnit_smul_eq {s s' : Γ(M, U)} {V : Z.Opens}
     (hs : IsFrameOn s V) (hs' : IsFrameOn s' V) {W : Z.Opens} (hWU : W ≤ U) (hWV : W ≤ V) :
     ∃ u : Γ(Z, W), IsUnit u ∧
@@ -81,10 +75,6 @@ end Frame
 section P1
 variable {P Q : Y.Modules} {V : Y.Opens}
 
-theorem exists_unique_ihomSection (p : Γ(P, V)) (hp : IsFrameOn p V) (q : Γ(Q, V)) :
-    ∃! θ : Γ((ihom P).obj Q, V), ihomEval P Q V p θ = q :=
-  Scheme.Modules.IsFrameOn.existsUnique_ihomEval_eq hp q
-
 theorem ihomSection_eq_of_ihomEval_eq (p : Γ(P, V)) (hp : IsFrameOn p V)
     {θ θ' : Γ((ihom P).obj Q, V)} (h : ihomEval P Q V p θ = ihomEval P Q V p θ') : θ = θ' :=
   (Scheme.Modules.IsFrameOn.existsUnique_ihomEval_eq hp (ihomEval P Q V p θ')).unique h rfl
@@ -93,12 +83,6 @@ end P1
 
 section P4
 variable {P Q : Y.Modules}
-
-theorem isIso_of_frames (μ : P ⟶ Q) {ι : Type v} (𝒱 : ι → Y.Opens) (hcov : ⨆ i, 𝒱 i = ⊤)
-    (p : ∀ i, Γ(P, 𝒱 i)) (q : ∀ i, Γ(Q, 𝒱 i))
-    (hp : ∀ i, IsFrameOn (p i) (𝒱 i)) (hq : ∀ i, IsFrameOn (q i) (𝒱 i))
-    (hμ : ∀ i, μ.app (𝒱 i) (p i) = q i) : IsIso μ :=
-  Scheme.Modules.isIso_of_isFrameOn_of_iSup_eq_top μ 𝒱 hcov p q hp hq hμ
 
 end P4
 
@@ -149,13 +133,6 @@ theorem ihomEval_map_dual {p : Γ(P, V)} {q : Γ(dual P, V)}
   rw [hq, map_unitSection] at this
   exact this.symm
 
-theorem map_dual_eq {p : Γ(P, V)} (hp : IsFrameOn p V) {q : Γ(dual P, V)}
-    (hq : ihomEval P (𝟙_ X.Modules) V p q = unitSection V) {W : X.Opens} (h : W ≤ V)
-    {qW : Γ(dual P, W)}
-    (hqW : ihomEval P (𝟙_ X.Modules) W (P.presheaf.map (homOfLE h).op p) qW = unitSection W) :
-    (dual P).presheaf.map (homOfLE h).op q = qW :=
-  dual_unique ((hp.map (homOfLE h)).mono h) (ihomEval_map_dual hq h) hqW
-
 end N2Adapter
 
 namespace AlgebraicGeometry
@@ -181,35 +158,6 @@ open Set Set.powersetCard
 
 variable {A : Type*} [CommRing A] {M : Type*} [AddCommGroup M] [Module A M] {n : ℕ}
 
-lemma exists_basis_exteriorPower_top (b : Module.Basis (Fin n) A M) :
-    ∃ B : Module.Basis (Set.powersetCard (Fin n) n) A (⋀[A]^n M), ∀ s, B s = exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
-  let φ : Fin n ↪o Fin n := ofFinEmbEquiv.symm (default : Set.powersetCard (Fin n) n)
-  let σ : Equiv.Perm (Fin n) := Equiv.ofBijective φ (Finite.injective_iff_bijective.1 φ.injective)
-  refine ⟨(b.reindex σ).exteriorPower n, fun s => ?_⟩
-  rw [Subsingleton.elim s default, exteriorPower.basis_apply]
-  change exteriorPower.ιMulti A n ((b.reindex σ) ∘ σ) = _
-  congr 1
-  funext i
-  simp
-
-lemma exists_eq_smul_ιMulti (b : Module.Basis (Fin n) A M) (x : ⋀[A]^n M) :
-    ∃ r : A, x = r • exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
-  obtain ⟨B, hB⟩ := exists_basis_exteriorPower_top b
-  refine ⟨B.repr x default, ?_⟩
-  conv_lhs => rw [← B.sum_repr x]
-  rw [Fintype.sum_unique, hB]
-
-lemma smul_ιMulti_injective (b : Module.Basis (Fin n) A M) :
-    Function.Injective fun r : A => r • exteriorPower.ιMulti A n b := by
-  letI := uniquePowersetCardFin n
-  obtain ⟨B, hB⟩ := exists_basis_exteriorPower_top b
-  intro r r' h
-  have h' := congrArg (fun y => B.repr y default) h
-  simp only [← hB default] at h'
-  simpa [Module.Basis.repr_self] using h'
-
 end ModuleLevel
 
 variable {X : Scheme.{u}} (n : ℕ)
@@ -222,20 +170,6 @@ noncomputable def toSh (M : X.Modules) (W : X.Opens) :
   fun w => ((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
     (op W) (show (pre n M).obj (op W) from w)
 
-lemma toSh_add (M : X.Modules) (W : X.Opens) (w w' : ⋀[Γ(X, W)]^n Γ(M, W)) :
-    toSh n M W (w + w') = toSh n M W w + toSh n M W w' :=
-  map_add (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
-    (op W)).hom _ _
-
-lemma toSh_zero (M : X.Modules) (W : X.Opens) : toSh n M W 0 = 0 :=
-  map_zero (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
-    (op W)).hom
-
-lemma toSh_smul (M : X.Modules) (W : X.Opens) (r : Γ(X, W)) (w : ⋀[Γ(X, W)]^n Γ(M, W)) :
-    toSh n M W (r • w) = r • toSh n M W w :=
-  (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
-    (op W)).hom.map_smul r _
-
 private noncomputable abbrev _root_.AlgebraicGeometry.Scheme.Modules.Ws31H1.res (M : X.Modules) {W' W : X.Opens} (h : W' ≤ W) (s : Γ(M, W)) : Γ(M, W') :=
   M.presheaf.map (homOfLE h).op s
 
@@ -246,10 +180,6 @@ lemma res_res (M : X.Modules) {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W�
   rw [← Functor.map_comp]
   rfl
 
-lemma res_smul (M : X.Modules) {W' W : X.Opens} (h : W' ≤ W) (r : Γ(X, W)) (s : Γ(M, W)) :
-    res M h (r • s) = X.presheaf.map (homOfLE h).op r • res M h s :=
-  Modules.map_smul M (homOfLE h) r s
-
 noncomputable abbrev preMap (M : X.Modules) {W W' : X.Opens} (j : W' ⟶ W)
     (w : ⋀[Γ(X, W)]^n Γ(M, W)) : ⋀[Γ(X, W')]^n Γ(M, W') :=
   show ⋀[Γ(X, W')]^n Γ(M, W') from (pre n M).map j.op (show (pre n M).obj (op W) from w)
@@ -259,15 +189,6 @@ lemma preMap_ιMulti (M : X.Modules) {W W' : X.Opens} (j : W' ⟶ W) (m : Fin n 
       exteriorPower.ιMulti _ n (fun k => (M.presheaf.map j.op : Γ(M, W) ⟶ _) (m k)) :=
   PresheafOfModules.exteriorPower_map_ιMulti n M.val j.op m
 
-lemma preMap_smul (M : X.Modules) {W W' : X.Opens} (j : W' ⟶ W)
-    (r : Γ(X, W)) (w : ⋀[Γ(X, W)]^n Γ(M, W)) :
-    preMap n M j (r • w) = X.presheaf.map j.op r • preMap n M j w :=
-  (pre n M).map_smul j.op r (show (pre n M).obj (op W) from w)
-
-lemma preMap_zero (M : X.Modules) {W W' : X.Opens} (j : W' ⟶ W) :
-    preMap n M j (0 : ⋀[Γ(X, W)]^n Γ(M, W)) = 0 :=
-  map_zero ((pre n M).map j.op).hom
-
 lemma res_toSh (M : X.Modules) {W' W : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)]^n Γ(M, W)) :
     res (det n M) h (toSh n M W w) = toSh n M W' (preMap n M (homOfLE h) w) := by
   have hnat := (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app
@@ -275,137 +196,12 @@ lemma res_toSh (M : X.Modules) {W' W : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)
   have hx := congrArg (fun φ => φ.hom (show (pre n M).obj (op W) from w)) hnat
   exact hx.symm
 
-lemma toSh_locally_injective (M : X.Modules) {W : X.Opens} (w w' : ⋀[Γ(X, W)]^n Γ(M, W))
-    (h : toSh n M W w = toSh n M W w') (x : X) (hx : x ∈ W) :
-    ∃ (V : X.Opens) (i : V ≤ W), x ∈ V ∧ preMap n M (homOfLE i) w = preMap n M (homOfLE i) w' := by
-  have hli : Presheaf.IsLocallyInjective (Opens.grothendieckTopology X)
-      (CategoryTheory.toSheafify (Opens.grothendieckTopology X) (pre n M).presheaf) := inferInstance
-  have hmem := Presheaf.equalizerSieve_mem (Opens.grothendieckTopology X)
-    (CategoryTheory.toSheafify (Opens.grothendieckTopology X) (pre n M).presheaf) (X := op W)
-    (show (pre n M).presheaf.obj (op W) from w) (show (pre n M).presheaf.obj (op W) from w') h
-  obtain ⟨V, f, hf, hxV⟩ := hmem x hx
-  refine ⟨V, f.le, hxV, ?_⟩
-  rw [show homOfLE f.le = f from Subsingleton.elim _ _]
-  exact hf
-
-lemma toSh_locally_surjective (M : X.Modules) {W : X.Opens} (c : Γ(det n M, W)) (x : X) (hx : x ∈ W) :
-    ∃ (V : X.Opens) (i : V ≤ W), x ∈ V ∧ ∃ w : ⋀[Γ(X, V)]^n Γ(M, V), toSh n M V w = res (det n M) i c := by
-  have hls : TopCat.Presheaf.IsLocallySurjective
-      (CategoryTheory.toSheafify (Opens.grothendieckTopology X) (pre n M).presheaf) :=
-    (inferInstance : CategoryTheory.Presheaf.IsLocallySurjective (Opens.grothendieckTopology X)
-      (CategoryTheory.toSheafify (Opens.grothendieckTopology X) (pre n M).presheaf))
-  obtain ⟨V, i, ⟨w, hw⟩, hxV⟩ := (TopCat.Presheaf.isLocallySurjective_iff _).mp hls W c x hx
-  exact ⟨V, i, hxV, show ⋀[Γ(X, V)]^n Γ(M, V) from w, hw⟩
-
 section Wedge
 
 variable {n} {M : X.Modules} {U : X.Opens} (e : Fin n → Γ(M, U))
 
-noncomputable abbrev eRes {W : X.Opens} (hW : W ≤ U) : Fin n → Γ(M, W) := fun i => res M hW (e i)
-
-noncomputable def wedge {W : X.Opens} (hW : W ≤ U) : Γ(det n M, W) :=
-  toSh n M W (exteriorPower.ιMulti _ n (eRes e hW))
-
-lemma res_toSh_ιMulti {W : X.Opens} (hW : W ≤ U) :
-    res (det n M) hW (toSh n M U (exteriorPower.ιMulti _ n e)) = wedge e hW := by
-  rw [wedge, res_toSh, preMap_ιMulti]
-
-lemma res_wedge {W W' : X.Opens} (hW : W ≤ U) (h : W' ≤ W) :
-    res (det n M) h (wedge e hW) = wedge e (h.trans hW) := by
-  rw [wedge, wedge, res_toSh, preMap_ιMulti]
-  congr 2
-  funext i
-  exact res_res M hW h (e i)
-
 variable (he : ∀ (W : X.Opens) (hW : W ≤ U), ∃ b : Module.Basis (Fin n) Γ(X, W) Γ(M, W),
   ∀ i, b i = M.presheaf.map (homOfLE hW).op (e i))
-
-include he in
-
-lemma exists_basis_eq {W : X.Opens} (hW : W ≤ U) :
-    ∃ b : Module.Basis (Fin n) Γ(X, W) Γ(M, W), (b : Fin n → Γ(M, W)) = eRes e hW := by
-  obtain ⟨b, hb⟩ := he W hW
-  exact ⟨b, funext hb⟩
-
-include he in
-
-lemma smul_wedge_injective {W : X.Opens} (hW : W ≤ U) :
-    Function.Injective fun g : Γ(X, W) => g • wedge e hW := by
-  intro g g' hgg'
-  rw [← sub_eq_zero]
-  have h0 : (g - g') • wedge e hW = 0 := by rw [sub_smul]; exact sub_eq_zero.mpr hgg'
-  have h1 : toSh n M W ((g - g') • exteriorPower.ιMulti _ n (eRes e hW)) = toSh n M W 0 := by
-    rw [toSh_smul, toSh_zero]; exact h0
-  have key : ∀ x ∈ W, ∃ (V : X.Opens) (i : V ≤ W), x ∈ V ∧ X.presheaf.map (homOfLE i).op (g - g') = 0 := by
-    intro x hx
-    obtain ⟨V, i, hxV, hV⟩ := toSh_locally_injective n M _ _ h1 x hx
-    refine ⟨V, i, hxV, ?_⟩
-    rw [preMap_zero, preMap_smul, preMap_ιMulti] at hV
-    obtain ⟨b, hb⟩ := exists_basis_eq e he (i.trans hW)
-    have hfam : (fun k => (M.presheaf.map (homOfLE i).op : Γ(M, W) ⟶ _) (eRes e hW k)) = (b : Fin n → Γ(M, V)) := by
-      rw [hb]; funext k; exact res_res M hW i (e k)
-    rw [hfam] at hV
-    exact smul_ιMulti_injective b (hV.trans (zero_smul _ _).symm)
-  choose V hV using key
-  refine X.sheaf.eq_of_locally_eq' (fun p : {x // x ∈ W} => V p.1 p.2) W
-    (fun p => homOfLE (hV p.1 p.2).1) (fun x hx => Opens.mem_iSup.mpr ⟨⟨x, hx⟩, (hV x hx).2.1⟩) (g - g') 0
-    (fun p => ?_)
-  rw [map_zero]
-  exact (hV p.1 p.2).2.2
-
-include he in
-
-lemma smul_wedge_surjective {W : X.Opens} (hW : W ≤ U) :
-    Function.Surjective fun g : Γ(X, W) => g • wedge e hW := by
-  intro c
-  have key : ∀ x ∈ W, ∃ (V : X.Opens) (i : V ≤ W), x ∈ V ∧ ∃ r : Γ(X, V),
-      res (det n M) i c = r • wedge e (i.trans hW) := by
-    intro x hx
-    obtain ⟨V, i, hxV, w, hw⟩ := toSh_locally_surjective n M c x hx
-    obtain ⟨b, hb⟩ := exists_basis_eq e he (i.trans hW)
-    obtain ⟨r, hr⟩ := exists_eq_smul_ιMulti b w
-    refine ⟨V, i, hxV, r, ?_⟩
-    rw [← hw, hr, toSh_smul, hb]
-    rfl
-  choose V i hxV r hr using key
-  let ι := {x // x ∈ W}
-  let Vf : ι → X.Opens := fun p => V p.1 p.2
-  have hcover : W ≤ iSup Vf := fun x hx => Opens.mem_iSup.mpr ⟨⟨x, hx⟩, hxV x hx⟩
-
-  have hcompat : TopCat.Presheaf.IsCompatible X.sheaf.1 Vf (fun p => r p.1 p.2) := by
-    intro p q
-    rw [Subsingleton.elim (Opens.infLELeft (Vf p) (Vf q)) (homOfLE inf_le_left),
-      Subsingleton.elim (Opens.infLERight (Vf p) (Vf q)) (homOfLE inf_le_right)]
-    have hpq_p : Vf p ⊓ Vf q ≤ Vf p := inf_le_left
-    have hpq_q : Vf p ⊓ Vf q ≤ Vf q := inf_le_right
-    have hp : (X.presheaf.map (homOfLE hpq_p).op (r p.1 p.2) : Γ(X, Vf p ⊓ Vf q)) •
-        wedge e (hpq_p.trans ((i p.1 p.2).trans hW)) = res (det n M) (hpq_p.trans (i p.1 p.2)) c := by
-      rw [← res_wedge e ((i p.1 p.2).trans hW) hpq_p, ← res_smul, ← hr p.1 p.2, res_res]
-    have hq : (X.presheaf.map (homOfLE hpq_q).op (r q.1 q.2) : Γ(X, Vf p ⊓ Vf q)) •
-        wedge e (hpq_q.trans ((i q.1 q.2).trans hW)) = res (det n M) (hpq_q.trans (i q.1 q.2)) c := by
-      rw [← res_wedge e ((i q.1 q.2).trans hW) hpq_q, ← res_smul, ← hr q.1 q.2, res_res]
-    apply smul_wedge_injective e he (hpq_p.trans ((i p.1 p.2).trans hW))
-    exact hp.trans hq.symm
-  obtain ⟨g, hg, -⟩ := X.sheaf.existsUnique_gluing' Vf W (fun p => homOfLE (i p.1 p.2)) hcover
-    (fun p => r p.1 p.2) hcompat
-  refine ⟨show Γ(X, W) from g, ?_⟩
-
-  let D : TopCat.Sheaf Ab X.toTopCat := ⟨(det n M).presheaf, (det n M).isSheaf⟩
-  refine D.eq_of_locally_eq' Vf W (fun p => homOfLE (i p.1 p.2)) hcover _ c (fun p => ?_)
-  change res (det n M) (i p.1 p.2) ((show Γ(X, W) from g) • wedge e hW) = res (det n M) (i p.1 p.2) c
-  rw [res_smul, res_wedge, hr p.1 p.2]
-  congr 1
-  exact hg p
-
-include he in
-
-theorem isFrameOn_toSh_ιMulti :
-    IsFrameOn (M := det n M) (toSh n M U (exteriorPower.ιMulti _ n e)) U := by
-  intro W hWU _
-  have hres : (det n M).presheaf.map (homOfLE hWU).op (toSh n M U (exteriorPower.ιMulti _ n e)) =
-      wedge e hWU := res_toSh_ιMulti e hWU
-  simp only [hres]
-  exact ⟨smul_wedge_injective e he hWU, smul_wedge_surjective e he hWU⟩
 
 end Wedge
 
@@ -533,9 +329,6 @@ noncomputable def Lu (W : Y.Opens) (u : Γ(X, π ⁻¹ᵁ W)) : Γ(OX π, W) →
     change u * (_ * _) = _ * (u * _)
     exact mul_left_comm _ _ _
 
-theorem Lu_apply (W : Y.Opens) (u : Γ(X, π ⁻¹ᵁ W)) (x : Γ(OX π, W)) :
-    (show Γ(X, π ⁻¹ᵁ W) from Lu π W u x) = u * (show Γ(X, π ⁻¹ᵁ W) from x) := rfl
-
 theorem Lu_one (W : Y.Opens) : Lu π W 1 = LinearMap.id := by
   ext x; change (1 : Γ(X, π ⁻¹ᵁ W)) * _ = _; rw [one_mul]; rfl
 
@@ -560,9 +353,6 @@ theorem isFrameOn_pO {W : Y.Opens} (hW : good π d W) : IsFrameOn (pO hW) W :=
 
 noncomputable def qO {W : Y.Opens} (hW : good π d W) : Γ(dual (det d (OX π)), W) :=
   (IsFrameOn.exists_isFrameOn_dual (isFrameOn_pO hW) (le_refl W)).choose
-
-theorem isFrameOn_qO {W : Y.Opens} (hW : good π d W) : IsFrameOn (qO hW) W :=
-  (IsFrameOn.exists_isFrameOn_dual (isFrameOn_pO hW) (le_refl W)).choose_spec.1
 
 theorem qO_pair {W : Y.Opens} (hW : good π d W) :
     ihomEval (det d (OX π)) (𝟙_ Y.Modules) W (pO hW) (qO hW) = unitSection W := by
@@ -707,17 +497,6 @@ theorem map_δ (M : X.Modules) {W W' : Y.Opens} (hW : good π d W) (h : W' ≤ W
       tensorSections (res _ h (toSh d ((pushforward π).obj M) W (exteriorPower.ιMulti _ d (fam M hW s))))
         (res _ h (qO hW)) from map_homOfLE_tensorSections h _ _,
     hnum, ← hq2, tensorSections_smul_right, ← tensorSections_smul_left, ← hnum']
-
-theorem nonempty_normFrameKit' [IsFinite π] [Flat π] [LocallyOfFinitePresentation π]
-    (hd : ∀ y : Y, π.finrank y = d) : Nonempty (N2Assembly.NormFrameKit π d) :=
-  ⟨{ good := good π d
-     good_of_le := fun _ _ hW h => good_of_le π d hW h
-     exists_good := exists_good π d hd
-     Nm := fun W _ => Nm π W
-     nf := fun M W hW s => δ M hW s
-     isFrameOn_nf := fun M W hW s hs => isFrameOn_δ M hW hs
-     map_nf := fun M W W' hW h s => map_δ M hW h s
-     nf_smul := fun M W hW v s _ _ => δ_smul M hW v s }⟩
 
 end N2Adapter
 

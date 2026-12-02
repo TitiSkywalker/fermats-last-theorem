@@ -50,14 +50,6 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' 
     rw [← L.mul_natural, L.inv_mul_cancel, one_natural]
   exact eq_inv_of_mul_eq_one_left h
 
-theorem foldr_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (l : List (SchemeHomOver t f)) :
-    schemeHomOverComp ψ hψ (l.foldr (fun Q R' => L.mul t Q R') (L.one t)) =
-      (l.map (schemeHomOverComp ψ hψ)).foldr (fun Q R' => L.mul t' Q R') (L.one t') := by
-  induction l with
-  | nil => exact one_natural L t t' ψ hψ
-  | cons x l ih => simp only [List.foldr_cons, List.map_cons, L.mul_natural, ih]
-
 def univPt (f : A ⟶ Spec (CommRingCat.of R)) : SchemeHomOver f f := ⟨𝟙 A, Category.id_comp f⟩
 
 theorem eq_comp_univPt {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x : SchemeHomOver t f) :
@@ -333,8 +325,6 @@ def step : Fam k f L where
   one_mem := F.mem_step D F.one_mem
 
 theorem B_subset_step : F.B ⊆ (F.step D).B := fun _ hb => F.mem_step D hb
-
-theorem step_B : (F.step D).B = Set.range (F.σ' D).1.base := rfl
 
 end Fam
 p2m_reactivate "P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_smoothProperCurves_sum_surjective_of_isAlgClosed.K2.Fam"

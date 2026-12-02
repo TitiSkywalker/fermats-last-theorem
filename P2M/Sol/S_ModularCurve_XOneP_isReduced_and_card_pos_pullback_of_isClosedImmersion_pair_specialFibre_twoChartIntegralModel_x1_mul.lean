@@ -171,42 +171,6 @@ theorem genericPoints_of_pair
     · rw [r₂] at hy'
       exact ((specializes_iff_mem_closure.mpr hy').antisymm hy).eq.symm
 
-theorem exists_isOpenImmersion_spec_tensor_chartAlgInf
-    (R : Type) [CommRing R] (F : Type) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
-    (O : Type) [CommRing O] [Algebra R O] :
-    ∃ g : Spec (CommRingCat.of (↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgInf R F j) ⊗[R] O)) ⟶
-        pullback (AlgebraicCurve.TwoChartIntegralModel.toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R O))),
-      IsOpenImmersion g ∧
-      g ≫ pullback.fst _ _ =
-        Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
-          (R := R) (A := ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgInf R F j)) (B := O))) ≫
-          AlgebraicCurve.TwoChartIntegralModel.ιInf R F j ∧
-      g ≫ pullback.snd _ _ =
-        Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
-          (R := R) (A := ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgInf R F j)) (B := O)).toRingHom) ∧
-      Set.range g.base = ((pullback.fst (AlgebraicCurve.TwoChartIntegralModel.toBase R F j)
-          (Spec.map (CommRingCat.ofHom (algebraMap R O)))) ⁻¹ᵁ
-        ((AlgebraicCurve.TwoChartIntegralModel.ιInf R F j) ''ᵁ ⊤) : Set _) := by
-  have hι : (AlgebraicCurve.TwoChartIntegralModel.ιInf R F j) ≫ (AlgebraicCurve.TwoChartIntegralModel.toBase R F j) = Spec.map (CommRingCat.ofHom (algebraMap R ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgInf R F j))) :=
-    AlgebraicCurve.TwoChartIntegralModel.ιInf_toBase R F j
-
-  let e : pullback (AlgebraicCurve.TwoChartIntegralModel.ιInf R F j) (pullback.fst (AlgebraicCurve.TwoChartIntegralModel.toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R O)))) ≅ Spec (CommRingCat.of (↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgInf R F j) ⊗[R] O)) :=
-    pullbackRightPullbackFstIso (AlgebraicCurve.TwoChartIntegralModel.toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R O))) (AlgebraicCurve.TwoChartIntegralModel.ιInf R F j) ≪≫ pullback.congrHom hι rfl ≪≫ pullbackSpecIso R ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgInf R F j) O
-  refine ⟨e.inv ≫ pullback.snd (AlgebraicCurve.TwoChartIntegralModel.ιInf R F j) (pullback.fst (AlgebraicCurve.TwoChartIntegralModel.toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R O)))), inferInstance, ?_, ?_, ?_⟩
-  · simp only [e, Iso.trans_inv, Category.assoc]
-    rw [← pullback.condition]
-    simp only [pullback.congrHom_inv, pullback.lift_fst_assoc, pullbackRightPullbackFstIso_inv_fst_assoc,
-      Category.comp_id, pullbackSpecIso_inv_fst_assoc]
-  · simp only [e, Iso.trans_inv, Category.assoc]
-    simp only [pullback.congrHom_inv, pullbackRightPullbackFstIso_inv_snd_snd, pullback.map, pullback.lift_snd,
-      Category.comp_id, pullbackSpecIso_inv_snd]
-    rfl
-  · rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr (by
-      exact (Scheme.homeoOfIso e.symm).surjective), Set.image_univ]
-    simp only [Scheme.Pullback.range_snd]
-    ext x
-    simp
-
 theorem exists_specializes_base_eq_of_flat
     {P Q : Scheme.{0}} (π : P ⟶ Q) [Flat π] (x : ↥P) (w : ↥Q) (hw : w ⤳ π.base x) :
     ∃ x' : ↥P, x' ⤳ x ∧ π.base x' = w := by

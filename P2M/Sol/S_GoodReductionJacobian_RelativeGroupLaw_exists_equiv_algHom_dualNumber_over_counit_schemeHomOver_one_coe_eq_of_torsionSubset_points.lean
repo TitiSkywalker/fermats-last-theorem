@@ -43,21 +43,6 @@ theorem e_one_val (T : Type) [CommRing T] [Algebra R T] :
 
 include hmul in
 
-theorem eq_one_of_e_val_eq_one (T : Type) [CommRing T] [Algebra R T] (D : WithConv (H →ₐ[R] T))
-    (h : ((e T D).val : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) = L.one _) :
-    D = 1 :=
-  (e T).injective (Subtype.ext (h.trans (e_one_val L H n e hmul T).symm))
-
-include hmul in
-
-theorem eq_one_of_e_val_coe_eq_one (T : Type) [CommRing T] [Algebra R T] (D : WithConv (H →ₐ[R] T))
-    (h : ((e T D).val : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f).1 =
-      (L.one (Spec.map (CommRingCat.ofHom (algebraMap R T)))).1) :
-    D = 1 :=
-  eq_one_of_e_val_eq_one L H n e hmul T D (Subtype.ext h)
-
-include hmul in
-
 theorem e_one_val_coe (T : Type) [CommRing T] [Algebra R T] :
     ((e T 1).val : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f).1 =
       (L.one (Spec.map (CommRingCat.ofHom (algebraMap R T)))).1 :=

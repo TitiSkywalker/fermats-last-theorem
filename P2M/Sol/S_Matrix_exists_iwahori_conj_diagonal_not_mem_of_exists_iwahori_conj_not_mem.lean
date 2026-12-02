@@ -21,13 +21,6 @@ theorem intg_mul {M N : Matrix (Fin 2) (Fin 2) K}
   rw [Matrix.mul_apply]
   exact sum_mem fun k _ => mul_mem (hM i k) (hN k j)
 
-theorem intg_one : ∀ i j, (1 : Matrix (Fin 2) (Fin 2) K) i j ∈ O := by
-  intro i j
-  rw [Matrix.one_apply]
-  split_ifs
-  · exact one_mem _
-  · exact zero_mem _
-
 theorem inv_unique {Y Yi R : Matrix (Fin 2) (Fin 2) K} (h2 : Yi * Y = 1) (hR : Y * R = 1) : Yi = R := by
   calc Yi = Yi * (Y * R) := by rw [hR, mul_one]
     _ = R := by rw [← mul_assoc, h2, one_mul]

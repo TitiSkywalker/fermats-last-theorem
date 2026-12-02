@@ -213,22 +213,6 @@ theorem eta_mul (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((�
   rw [h1, map_mul, map_mul, map_mul, map_mul, Units.val_mul, Units.val_mul]
   ring
 
-theorem eta_one (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) : eta α hα μ ν 1 = 1 := by
-  unfold eta
-  have h1 : (⟨((1 : ↥(BK F)) : AdelicGL2 (𝓞 F) F), BK_borel 1⟩ : ↥(adelicBorel (𝓞 F) F)) = 1 := rfl
-  rw [h1, map_one, map_one, map_one, map_one, Units.val_one, mul_one]
-
-theorem eta_ne_zero (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (b : ↥(BK F)) : eta α hα μ ν b ≠ 0 :=
-  mul_ne_zero (Units.ne_zero _) (Units.ne_zero _)
-
-theorem eta_inv (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (b : ↥(BK F)) : eta α hα μ ν b⁻¹ = (eta α hα μ ν b)⁻¹ := by
-  have := eta_mul α hα μ ν b b⁻¹
-  rw [mul_inv_cancel, eta_one] at this
-  exact eq_inv_of_mul_eq_one_right this.symm
-
 def avg (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
     (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (m : ↥(adelicMaximalCompact F) → ℂ)
     (k : ↥(adelicMaximalCompact F)) : ℂ :=

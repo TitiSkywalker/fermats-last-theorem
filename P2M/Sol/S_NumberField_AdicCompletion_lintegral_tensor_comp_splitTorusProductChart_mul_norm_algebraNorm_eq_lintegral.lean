@@ -31,8 +31,6 @@ theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSM
 
 attribute [local instance] isTopologicalRing_E t2Space_E locallyCompactSpace_E continuousSMul_E
 
-theorem isTopologicalAddGroup_E : IsTopologicalAddGroup E := inferInstance
-
 theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem smulCommClass_FEE : SMulCommClass F E E :=
@@ -82,62 +80,6 @@ theorem isUnit_iff_norm_ne_zero (x : E) : IsUnit x ↔ Algebra.norm F x ≠ 0 :=
     exact IsUnit.of_mul_eq_one y hy'
 
 section Inverse
-
-open scoped Classical in
-
-def adjLin : Matrix (Fin (Module.finrank F E)) (Fin (Module.finrank F E)) F →ₗ[F] E :=
-  (LinearMap.applyₗ (1 : E)) ∘ₗ
-    (Matrix.toLin (Module.finBasis F E) (Module.finBasis F E)).toLinearMap
-
-open scoped Classical in
-
-def adjE (y : E) : E := adjLin (K := K) (L := L) (v := v) (Algebra.leftMulMatrix (Module.finBasis F E) y).adjugate
-
-theorem adjE_eq (y : E) :
-    adjE y = Matrix.toLin (Module.finBasis F E) (Module.finBasis F E)
-      (Algebra.leftMulMatrix (Module.finBasis F E) y).adjugate 1 := rfl
-
-theorem mul_adjE (y : E) : y * adjE y = algebraMap F E (Algebra.norm F y) := by
-  classical
-  set b := Module.finBasis F E with hb
-  have h1 : Matrix.toLin b b (Algebra.leftMulMatrix b y) = Algebra.lmul F E y := by
-    rw [Algebra.leftMulMatrix_apply, Matrix.toLin_toMatrix]
-  have h2 : Matrix.toLin b b (Algebra.leftMulMatrix b y * (Algebra.leftMulMatrix b y).adjugate) =
-      (Algebra.lmul F E y) ∘ₗ Matrix.toLin b b (Algebra.leftMulMatrix b y).adjugate := by
-    rw [Matrix.toLin_mul b b b, h1]
-  have h3 : y * adjE y = Matrix.toLin b b
-      (Algebra.leftMulMatrix b y * (Algebra.leftMulMatrix b y).adjugate) 1 := by
-    rw [h2, LinearMap.comp_apply, Algebra.coe_lmul_eq_mul, LinearMap.mul_apply', adjE_eq]
-  rw [h3, Matrix.mul_adjugate, map_smul, Matrix.toLin_one, LinearMap.smul_apply, LinearMap.id_apply,
-    Algebra.norm_eq_matrix_det b, Algebra.algebraMap_eq_smul_one]
-
-theorem continuous_adjE : Continuous (adjE : E → E) := by
-  classical
-  have h1 : Continuous fun y : E => Algebra.leftMulMatrix (Module.finBasis F E) y :=
-    IsModuleTopology.continuous_of_linearMap (Algebra.leftMulMatrix (Module.finBasis F E)).toLinearMap
-  haveI : IsModuleTopology F (Matrix (Fin (Module.finrank F E)) (Fin (Module.finrank F E)) F) :=
-    inferInstanceAs (IsModuleTopology F (Fin (Module.finrank F E) → Fin (Module.finrank F E) → F))
-  have h2 : Continuous (adjLin (K := K) (L := L) (v := v)) := IsModuleTopology.continuous_of_linearMap _
-  exact h2.comp h1.matrix_adjugate
-
-theorem ringInverse_eq {y : E} (hy : IsUnit y) :
-    Ring.inverse y = (Algebra.norm F y)⁻¹ • adjE y := by
-  have hN : Algebra.norm F y ≠ 0 := (isUnit_iff_norm_ne_zero y).1 hy
-  have hmul := mul_adjE (K := K) (L := L) (v := v) y
-
-  have h1 : Ring.inverse y * (y * adjE y) = adjE y := by
-    rw [← mul_assoc, Ring.inverse_mul_cancel _ hy, one_mul]
-  rw [hmul, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one] at h1
-  rw [← h1, smul_smul, inv_mul_cancel₀ hN, one_smul]
-
-theorem continuous_ringInverse_comp {X : Type*} [TopologicalSpace X] {f : X → E}
-    (hf : Continuous f) (hu : ∀ x, IsUnit (f x)) :
-    Continuous fun x => Ring.inverse (f x) := by
-  have : (fun x => Ring.inverse (f x)) = fun x => (Algebra.norm F (f x))⁻¹ • adjE (f x) := by
-    funext x; exact ringInverse_eq (hu x)
-  rw [this]
-  refine (Continuous.inv₀ (continuous_algebraNorm.comp hf) fun x => ?_).smul (continuous_adjE.comp hf)
-  exact (isUnit_iff_norm_ne_zero _).1 (hu x)
 
 end Inverse
 
@@ -398,9 +340,6 @@ end Maps
 section Steps
 
 variable {H : (Fin 4 → L ⊗[K] v.adicCompletion K) → ℝ≥0∞}
-
-theorem fin_facts : ((0 : Fin 4) ≠ 1 ∧ (0 : Fin 4) ≠ 2 ∧ (0 : Fin 4) ≠ 3 ∧ (1 : Fin 4) ≠ 2 ∧
-    (1 : Fin 4) ≠ 3 ∧ (2 : Fin 4) ≠ 3) := by decide
 
 theorem stepA (hH : Measurable H) : ∫⁻ q, GA H q ∂π = ∫⁻ q, GC H q ∂π := by
   refine step ν 1 (measurable_GA hH) (measurable_GC hH) (Nz 0) (measurableSet_Nz 0)

@@ -176,11 +176,6 @@ abbrev unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] FiniteAdeleRin
   Units.map (Submodule.finiteAdeleEvalAt D w).toRingHom.toMonoidHom g
 
 omit Λ in
-theorem coe_unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
-    ((unitAt w g : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ) : D ⊗[ℚ] w.adicCompletion ℚ) =
-      Submodule.finiteAdeleEvalAt D w (g : D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) := rfl
-
-omit Λ in
 theorem unitAt_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g h : (D ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
     unitAt w (g * h) = unitAt w g * unitAt w h :=
   map_mul _ _ _

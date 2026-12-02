@@ -40,9 +40,6 @@ noncomputable def toBialgHom : A →ₐc[k] C :=
 
 @[simp] theorem toBialgHom_apply (a : A) : toBialgHom k A C a = algebraMap A C a := rfl
 
-theorem coe_toBialgHom : ((toBialgHom k A C : A →ₐc[k] C) : A →ₐ[k] C) =
-    IsScalarTower.toAlgHom k A C := rfl
-
 theorem algebraMap_antipode (a : A) :
     algebraMap A C (antipode k a) = antipode k (algebraMap A C a) :=
   HopfKerHopf.map_antipode (toBialgHom k A C) a
@@ -62,25 +59,6 @@ noncomputable def reprMap {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr k a ι) :
 @[simp] theorem reprMap_right {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr k a ι) (i : ι) :
     (reprMap k A C 𝓡).right i = algebraMap A C (𝓡.right i) := rfl
 
-theorem sum_tmul_algebraMap_eq {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr k a ι) :
-    ∑ i ∈ 𝓡.index, algebraMap A C (𝓡.left i) ⊗ₜ[k] algebraMap A C (𝓡.right i) =
-      comul (R := k) (algebraMap A C a) :=
-  (reprMap k A C 𝓡).eq
-
-variable {k A C} in
-omit [IsHopfTower k A C] in
-
-theorem trans (B : Type*) [CommRing B] [HopfAlgebra k B] [Algebra A B] [Algebra B C]
-    [IsScalarTower k A B] [IsScalarTower k B C] [IsScalarTower A B C]
-    [IsHopfTower k A B] [IsHopfTower k B C] : IsHopfTower k A C where
-  comul_algebraMap a := by
-    rw [IsScalarTower.algebraMap_apply A B C, IsHopfTower.comul_algebraMap (k := k),
-      IsHopfTower.comul_algebraMap (k := k), ← (ℛ k a).eq]
-    simp [← IsScalarTower.algebraMap_apply]
-  counit_algebraMap a := by
-    rw [IsScalarTower.algebraMap_apply A B C, IsHopfTower.counit_algebraMap (k := k),
-      IsHopfTower.counit_algebraMap (k := k)]
-
 end IsHopfTower
 
 section augIdeal
@@ -96,10 +74,6 @@ variable {A} in
 theorem sub_algebraMap_counit_mem_augIdeal (a : A) :
     a - algebraMap k A (counit (R := k) a) ∈ augIdeal k A := by
   simp [mem_augIdeal, Bialgebra.counit_algebraMap]
-
-theorem augIdeal_ne_top [Nontrivial k] : augIdeal k A ≠ ⊤ := by
-  rw [Ne, Ideal.eq_top_iff_one, mem_augIdeal, Bialgebra.counit_one]
-  exact one_ne_zero
 
 theorem sum_counit_right_smul {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr k a ι) :
     ∑ i ∈ 𝓡.index, counit (R := k) (𝓡.right i) • 𝓡.left i = a := by
@@ -253,8 +227,6 @@ theorem ι₃_assoc_rTensor_comulK (z : ↥K ⊗[k] ↥K) :
     apply hinj
     simp only [LinearMap.comp_apply, LinearMap.flip_apply, TensorProduct.mk_apply, LinearMap.rTensor_tmul]
     rw [lTensor_counitK, ι₂_comulK, Coalgebra.lTensor_counit_comul]; rfl
-
-theorem comul_def (s : ↥K) : (letI := hK.coalgebra; comul (R := k) s) = hK.comulK s := rfl
 
 theorem counit_coe (s : ↥K) : (letI := hK.coalgebra; counit (R := k) s) = counit (R := k) (s : H) := rfl
 
@@ -626,11 +598,6 @@ noncomputable def galoisEquiv : C ⊗[A] B ≃ₐ[C] C ⊗[k] (B ⧸ augIdealMap
   AlgEquiv.ofAlgHom (galoisFwd k A B C) (galoisInv k A B C) (galoisFwd_comp_galoisInv k A B C)
     (galoisInv_comp_galoisFwd k A B C)
 
-theorem galoisEquiv_apply (z : C ⊗[A] B) : galoisEquiv k A B C z = galoisFwd k A B C z := rfl
-
-theorem galoisEquiv_symm_apply (z : C ⊗[k] (B ⧸ augIdealMap k A B)) :
-    (galoisEquiv k A B C).symm z = galoisInv k A B C z := rfl
-
 theorem galoisEquiv_tmul (c : C) (b : B) :
     galoisEquiv k A B C (c ⊗ₜ[A] b) = (c ⊗ₜ[k] (1 : B ⧸ augIdealMap k A B)) * fwdAux k A B C b :=
   galoisFwd_tmul k A B C c b
@@ -673,32 +640,6 @@ noncomputable def quotientMap : (B ⧸ augIdealMap k A B) →ₐ[k] (B' ⧸ augI
 @[simp] theorem quotientMap_mk (b : B) :
     quotientMap k A B B' (Ideal.Quotient.mk (augIdealMap k A B) b) =
       Ideal.Quotient.mk (augIdealMap k A B') (algebraMap B B' b) := rfl
-
-theorem fwdAux_algebraMap' (b : B) :
-    fwdAux k A B' C (algebraMap B B' b) =
-      Algebra.TensorProduct.map (AlgHom.id C C) (quotientMap k A B B') (fwdAux k A B C b) := by
-  rw [fwdAux_apply k A B' C (IsHopfTower.reprMap k B B' (ℛ k b)), fwdAux_apply k A B C (ℛ k b),
-    map_sum]
-  simp only [IsHopfTower.reprMap_index, IsHopfTower.reprMap_left, IsHopfTower.reprMap_right,
-    ← IsScalarTower.algebraMap_apply, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-    quotientMap_mk]
-
-theorem galoisEquiv_naturality (z : C ⊗[A] B) :
-    galoisEquiv k A B' C
-        (Algebra.TensorProduct.map (AlgHom.id C C) (IsScalarTower.toAlgHom A B B') z) =
-      Algebra.TensorProduct.map (AlgHom.id C C) (quotientMap k A B B') (galoisEquiv k A B C z) := by
-  suffices h : ((galoisEquiv k A B' C : _ ≃ₐ[C] _) : _ →ₐ[C] _).comp
-      (Algebra.TensorProduct.map (AlgHom.id C C) (IsScalarTower.toAlgHom A B B')) =
-      (Algebra.TensorProduct.map (AlgHom.id C C) (quotientMap k A B B')).comp
-        (galoisEquiv k A B C : _ →ₐ[C] _) from congr($h z)
-  refine Algebra.TensorProduct.ext (Subsingleton.elim _ _) ?_
-  ext b
-  simp only [AlgHom.coe_comp, AlgHom.coe_restrictScalars', Function.comp_apply,
-    Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.map_tmul,
-    map_one, IsScalarTower.coe_toAlgHom']
-  change galoisEquiv k A B' C (1 ⊗ₜ[A] algebraMap B B' b) =
-    Algebra.TensorProduct.map (AlgHom.id C C) (quotientMap k A B B') (galoisEquiv k A B C (1 ⊗ₜ[A] b))
-  rw [galoisEquiv_one_tmul, galoisEquiv_one_tmul, fwdAux_algebraMap']
 
 end Naturality
 

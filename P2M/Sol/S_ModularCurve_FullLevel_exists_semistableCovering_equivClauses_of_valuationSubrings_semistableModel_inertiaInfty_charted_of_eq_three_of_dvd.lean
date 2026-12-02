@@ -290,12 +290,6 @@ private theorem _root_.AlgebraicCurve.RegularProlongation.discFibre_body_of_fami
 
 p2m_export "AlgebraicCurve.RegularProlongation" "discFibre_body_of_family"
 
-theorem isResidueDisc_family_smul (τ : F ≃ₐ[L] F) (hτ : ∀ f : F, τ f ∈ R.integers ↔ f ∈ R.integers)
-    (disc : Place (ResidueField A) Fbar → Set (Place L F)) (coord : Place (ResidueField A) Fbar → F)
-    {Q : Place (ResidueField A) Fbar} (hQ : Q ∉ N) (hfam : R.DiscFamily N disc coord) :
-    R.IsResidueDisc (R.resAut τ hτ • Q) (smulDisc τ (disc Q)) (τ (coord Q)) :=
-  R.isResidueDisc_smul τ hτ (hfam.1 Q hQ)
-
 end Gv4
 
 end AlgebraicCurve.RegularProlongation
@@ -470,59 +464,12 @@ section Nodes
 
 variable {α ι : Type*}
 
-theorem forall_existsUnique_of_injective [Finite ι] (nodes : Finset α) (x : ι → α) (hx : ∀ i, x i ∈ nodes)
-    (hinj : Function.Injective x) (hcard : Nat.card ι = nodes.card) :
-    ∀ y ∈ nodes, ∃! i, x i = y := by
-  classical
-  haveI : Fintype ι := Fintype.ofFinite ι
-  let x' : ι → ↥nodes := fun i => ⟨x i, hx i⟩
-  have hinj' : Function.Injective x' := fun i j hij => hinj (congrArg Subtype.val hij)
-  have hbij : Function.Bijective x' := by
-    rw [Fintype.bijective_iff_injective_and_card]
-    refine ⟨hinj', ?_⟩
-    rw [← Nat.card_eq_fintype_card, hcard, Fintype.card_coe]
-  intro y hy
-  obtain ⟨i, hi⟩ := hbij.2 ⟨y, hy⟩
-  refine ⟨i, congrArg Subtype.val hi, fun j hj => hinj ?_⟩
-  rw [hj]
-  exact (congrArg Subtype.val hi).symm
-
-theorem forall_existsUnique_coe_eq_of_injective [Finite ι] (nodes : Finset α) (x : ι → ↥nodes)
-    (hinj : Function.Injective x) (hcard : Nat.card ι = nodes.card) :
-    ∀ y ∈ nodes, ∃! i, (x i : α) = y :=
-  forall_existsUnique_of_injective nodes (fun i => (x i : α)) (fun i => (x i).2)
-    (fun _ _ hij => hinj (Subtype.ext hij)) hcard
-
-theorem forall_existsUnique_of_injective_finset {β : Type*} (W : Finset β) (nodes : Finset α) (x : ↥W → α)
-    (hx : ∀ s, x s ∈ nodes) (hinj : Function.Injective x) (hcard : nodes.card = W.card) :
-    ∀ y ∈ nodes, ∃! s : ↥W, x s = y :=
-  forall_existsUnique_of_injective nodes x hx hinj (by rw [hcard, Nat.card_eq_fintype_card, Fintype.card_coe])
-
-theorem forall_existsUnique_of_injective_projLine (q : ℕ) [Fact q.Prime] (nodes : Finset α)
-    (x : CuspidalType.ProjLine q → α) (hx : ∀ ℓ, x ℓ ∈ nodes) (hinj : Function.Injective x)
-    (hcard : nodes.card = q + 1) :
-    ∀ y ∈ nodes, ∃! ℓ : CuspidalType.ProjLine q, x ℓ = y :=
-  forall_existsUnique_of_injective nodes x hx hinj (by rw [hcard, CuspidalType.card_projLine])
-
 end Nodes
 
 section Genus
 
 variable {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (AlgebraicClosure ℚ)}
 variable {SS : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M'))}
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem genusClause_iff (𝒞 : SemistableCovering q M' A SS) :
-    𝒞.GenusClause ↔
-      haveI : Fintype (CuspidalType.ProjLine q) := Fintype.ofFinite _
-      AlgebraicCurve.genusFF (AlgebraicClosure ℚ) ↥(fieldBar q M') + (q + 1) + SS.card =
-        ∑ ℓ : CuspidalType.ProjLine q, AlgebraicCurve.genusFF (ResidueField A) (𝒞.FIg ℓ) +
-          ∑ s : ↥SS, AlgebraicCurve.genusFF (ResidueField A) (𝒞.FSS s) + (q + 1) * SS.card + 1 := by
-  haveI : Fintype (CuspidalType.ProjLine q) := Fintype.ofFinite _
-  simp only [SemistableCovering.GenusClause, CuspidalType.card_projLine, finsum_eq_sum_of_fintype,
-    ← Finset.univ_eq_attach, add_assoc]
-  exact Iff.of_eq (by congr!)
 
 end Genus
 
@@ -550,86 +497,9 @@ def integersEquivOfEq (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart
 @[scoped simp] theorem coe_integersEquivOfEq (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart A F Fbar₂)
     (h : C₁.integers = C₂.integers) (x : C₁.integers) : ((integersEquivOfEq C₁ C₂ h x : C₂.integers) : F) = x := rfl
 
-def algEquivOfIntegersEq (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart A F Fbar₂)
-    (h : C₁.integers = C₂.integers) : Fbar₁ ≃ₐ[ResidueField A] Fbar₂ :=
-  AlgEquiv.ofRingEquiv
-    (f := (residueFieldEquiv C₁).symm.trans
-      ((IsLocalRing.ResidueField.mapEquiv (integersEquivOfEq C₁ C₂ h)).trans (residueFieldEquiv C₂)))
-    (by
-      intro k
-      obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective k
-      have h₁ := C₁.residue_algebraMap a
-      have h₂ := C₂.residue_algebraMap a
-      rw [← h₁, RingEquiv.trans_apply, RingEquiv.trans_apply, ← residueFieldEquiv_residue, RingEquiv.symm_apply_apply,
-        IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue, residueFieldEquiv_residue, ← h₂]
-      rfl)
-
-theorem algEquivOfIntegersEq_residue (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart A F Fbar₂)
-    (h : C₁.integers = C₂.integers) (x : C₁.integers) :
-    algEquivOfIntegersEq C₁ C₂ h (C₁.residue x) = C₂.residue ⟨x, h ▸ x.2⟩ := by
-  show ((residueFieldEquiv C₁).symm.trans
-      ((IsLocalRing.ResidueField.mapEquiv (integersEquivOfEq C₁ C₂ h)).trans (residueFieldEquiv C₂))) (C₁.residue x) = _
-  rw [RingEquiv.trans_apply, RingEquiv.trans_apply, ← residueFieldEquiv_residue, RingEquiv.symm_apply_apply,
-    IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue, residueFieldEquiv_residue]
-  rfl
-
-theorem residue_eq_algebraMap_of_sub_mem_maximalIdeal (C : ComponentChart A F Fbar₁) {f : F} (hf : f ∈ C.integers)
-    (a : A) (h : ∃ h : f - algebraMap L F (a : L) ∈ C.integers, (⟨_, h⟩ : C.integers) ∈ maximalIdeal C.integers) :
-    C.residue ⟨f, hf⟩ = algebraMap (ResidueField A) Fbar₁ (IsLocalRing.residue A a) := by
-  obtain ⟨h1, h2⟩ := h
-  have ha : algebraMap L F (a : L) ∈ C.integers := (C.algebraMap_mem_iff a).mpr a.2
-  have hker : (⟨_, h1⟩ : C.integers) ∈ RingHom.ker C.residue := by rw [C.ker_residue]; exact h2
-  have hsub : (⟨f - algebraMap L F (a : L), h1⟩ : C.integers) = ⟨f, hf⟩ - ⟨algebraMap L F (a : L), ha⟩ := rfl
-  rw [RingHom.mem_ker, hsub, map_sub, sub_eq_zero] at hker
-  rw [hker, C.residue_algebraMap]
-
-theorem exists_residue_eq_algebraMap_of_forall_sub_mem (C : ComponentChart A F Fbar₁) {O : ValuationSubring F}
-    (hO : C.integers = O) {f : F} (hf : f ∈ O) (v : ResidueField A)
-    (h : ∀ a : A, IsLocalRing.residue A a = v →
-      ∃ h : f - algebraMap L F (a : L) ∈ O, (⟨_, h⟩ : O) ∈ maximalIdeal O) :
-    ∃ hC : f ∈ C.integers, C.residue ⟨f, hC⟩ = algebraMap (ResidueField A) Fbar₁ v := by
-  subst hO
-  obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective v
-  exact ⟨hf, residue_eq_algebraMap_of_sub_mem_maximalIdeal C hf a (h a rfl)⟩
-
 end Residue
 
 section Arithmetic
-
-theorem genus_identity_of_closed_forms {PL ι : Type*} [Fintype PL] [Fintype ι]
-    (q w gF gIg : ℕ) (gI : PL → ℕ) (g e : ι → ℕ)
-    (hPL : Fintype.card PL = q + 1) (hw : Fintype.card ι = w)
-    (hIg : ∀ ℓ, gI ℓ = gIg) (he : ∀ s, 1 ≤ e s)
-    (hSS : ∀ s, 2 * e s * (2 * g s + q) + 1 = q ^ 2 + 2 * e s)
-    (μ : ℚ) (hmass : ∑ s, (1 / (e s : ℚ)) = μ)
-    (hF : (gF : ℚ) = (q + 1) * gIg + (q ^ 2 - 1) / 4 * μ + (q + 1) / 2 * w - q) :
-    gF + (q + 1) + w = ∑ ℓ, gI ℓ + ∑ s, g s + (q + 1) * w + 1 := by
-
-  have hsumI : ∑ ℓ, gI ℓ = (q + 1) * gIg := by
-    rw [Finset.sum_congr rfl (fun ℓ _ => hIg ℓ), Finset.sum_const, Finset.card_univ, hPL, smul_eq_mul]
-
-  have hg : ∀ s, (g s : ℚ) = (q ^ 2 - 1) / 4 * (1 / (e s : ℚ)) - (q - 1) / 2 := by
-    intro s
-    have hes : (e s : ℚ) ≠ 0 := by exact_mod_cast (Nat.one_le_iff_ne_zero.mp (he s))
-    have h := hSS s
-    have h' : (2 * (e s : ℚ) * (2 * g s + q) + 1 = (q : ℚ) ^ 2 + 2 * e s) := by exact_mod_cast h
-    have h4 : (g s : ℚ) = ((q : ℚ) ^ 2 - 1 - 2 * (q - 1) * e s) / (4 * e s) := by
-      rw [eq_div_iff (mul_ne_zero four_ne_zero hes)]
-      linear_combination h'
-    rw [h4]
-    field_simp
-    ring
-  have hsumS : (∑ s, (g s : ℚ)) = (q ^ 2 - 1) / 4 * μ - (q - 1) / 2 * w := by
-    rw [Finset.sum_congr rfl (fun s _ => hg s), Finset.sum_sub_distrib, ← Finset.mul_sum, hmass, Finset.sum_const,
-      Finset.card_univ, hw, nsmul_eq_mul]
-    ring
-
-  have key : ((gF + (q + 1) + w : ℕ) : ℚ) = ((∑ ℓ, gI ℓ + ∑ s, g s + (q + 1) * w + 1 : ℕ) : ℚ) := by
-    rw [hsumI]
-    push_cast
-    rw [hsumS, hF]
-    ring
-  exact_mod_cast key
 
 end Arithmetic
 
@@ -850,65 +720,6 @@ p2m_export "ModularCurve.FullLevel" "lineInfty SemistableCovering levelH fieldBa
 namespace W1c
 namespace Pen
 p2m_open "ModularCurve.FullLevel ModularCurve~jBar"
-
-theorem mem_maximalIdeal_of_valuationSubring_eq {F : Type*} [Field F] {O₁ O₂ : ValuationSubring F}
-    (e : O₁ = O₂) {x : F} (h₁ : x ∈ O₁) (h₂ : x ∈ O₂) (hm : (⟨x, h₁⟩ : O₁) ∈ maximalIdeal ↥O₁) :
-    (⟨x, h₂⟩ : O₂) ∈ maximalIdeal ↥O₂ := by
-  subst e; exact hm
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem levelPin_ss_of_integers_eq
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
-    (A : ValuationSubring (AlgebraicClosure ℚ))
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (R₀ : ConstantReduction A ↥(modularFunctionFieldBar M') (modularFunctionFieldC (ResidueField A) M'))
-    (OSS : ↥W → ValuationSubring (fieldBar q M'))
-    (hSS_over : ∀ (s : ↥W) (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers),
-      (∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M'))) →
-      (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring →
-        (IntermediateField.inclusion hle f : fieldBar q M') ∈ OSS s ∧
-        ∀ a : A, residue A a =
-            (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) →
-          ∃ h : (IntermediateField.inclusion hle f : fieldBar q M')
-              - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ OSS s,
-            (⟨_, h⟩ : OSS s) ∈ maximalIdeal (OSS s))
-    (s : ↥W) {FSS : Type} [Field FSS] [Algebra (ResidueField A) FSS]
-    (C : ComponentChart A (fieldBar q M') FSS) (hCint : C.integers = OSS s)
-    (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers)
-    (hreg : ∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M')))
-    (hs : (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring) :
-    ∃ hC : (IntermediateField.inclusion hle f : fieldBar q M') ∈ C.integers,
-      C.residue ⟨_, hC⟩ = algebraMap (ResidueField A) FSS
-        ((s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩)) := by
-  obtain ⟨hO, hmax⟩ := hSS_over s f hf hreg hs
-  have hCf : (IntermediateField.inclusion hle f : fieldBar q M') ∈ C.integers := by rw [hCint]; exact hO
-  refine ⟨hCf, ?_⟩
-  obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (I := maximalIdeal ↥A)
-    ((s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩))
-  have ha' : residue A a =
-      (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) := ha
-  obtain ⟨hsub, hmx⟩ := hmax a ha'
-  have haC : algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ C.integers :=
-    (C.algebraMap_mem_iff a).mpr a.2
-  have hsubC : (IntermediateField.inclusion hle f : fieldBar q M')
-      - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ C.integers :=
-    C.integers.toSubring.sub_mem hCf haC
-  have hmxC : (⟨_, hsubC⟩ : C.integers) ∈ maximalIdeal ↥C.integers :=
-    mem_maximalIdeal_of_valuationSubring_eq hCint.symm hsub hsubC hmx
-  rw [← C.ker_residue, RingHom.mem_ker] at hmxC
-  have hsplit : (⟨_, hsubC⟩ : C.integers) = ⟨_, hCf⟩ - ⟨_, haC⟩ := Subtype.ext rfl
-  rw [hsplit, map_sub, C.residue_algebraMap a, sub_eq_zero] at hmxC
-  rw [hmxC, ha']
 
 end ModularCurve.FullLevel.W1c.Pen
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel.W1c.Plumbing P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx"
@@ -1576,22 +1387,6 @@ theorem transport_of_eq' {E₁ E₂ : IntermediateField K L} (h : E₁ = E₂) :
   subst h; exact ⟨id, id⟩
 end Transport
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel.W1c.Plumbing P2MW.S_ModularCurve_FullLevel_exists_semistableCovering_equivClauses_of_valuationSubrings_semistableModel_inertiaInfty_charted_of_eq_three_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx"
-
-theorem ord_nonneg_of_mem'' {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F}
-    (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
 
 theorem isAlgebraic_of_ringHom_curve {κ F₀ F : Type*} [Field κ] [PerfectField κ] [Field F₀] [Field F] [Algebra κ F₀] [Algebra κ F]
     [IsCurveOver κ F₀] [Algebra.EssFiniteType κ F₀] [IsCurveOver κ F] [Algebra.EssFiniteType κ F]

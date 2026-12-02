@@ -34,10 +34,6 @@ noncomputable def twist {H : Type} [CommRing H] [HopfAlgebra ℤ_[p] H]
     WithConv (H →ₐ[ℤ_[p]] PadicAlgCl p) :=
   WithConv.toConv (((ResidualGaloisRep.localAut p σ).toAlgHom.restrictScalars ℤ_[p]).comp f.ofConv)
 
-lemma twist_apply {H : Type} [CommRing H] [HopfAlgebra ℤ_[p] H]
-    (σ : primeLocalGaloisGroup (pPrime p)) (f : WithConv (H →ₐ[ℤ_[p]] PadicAlgCl p)) (h : H) :
-    twist p σ f h = ResidualGaloisRep.localAut p σ (f h) := rfl
-
 theorem key [CharP k p] (hp2 : p ≠ 2) (ρbar : ResidualGaloisRep k) (V₁ : Submodule k ρbar.V)
     (hdisp : ∀ (σ : primeLocalGaloisGroup (pPrime p)),
       ResidualGaloisRep.localAut p σ ∈ (padicIntegers p).inertiaSubgroupIn ℚ_[p] →

@@ -115,49 +115,9 @@ namespace Ws47
 namespace PIN
 namespace CB
 
-theorem psiQ_apply_single_real : ∀ (w : InfinitePlace ℚ), w.IsReal → ∀ x : InfiniteAdeleRing ℚ,
-    (∀ w' : InfinitePlace ℚ, w' ≠ w → x w' = 0) →
-      NumberField.StandardAddChar.psiQ (⟨x, 0⟩ : AdeleRing (𝓞 ℚ) ℚ) = Complex.exp (2 * Real.pi * Complex.I * extensionEmbedding w (x w)) := by
-  intro w hw x _
-  rw [NumberField.StandardAddChar.psiQ_apply]
-  rw [show ((⟨x, 0⟩ : AdeleRing (𝓞 ℚ) ℚ).2) = 0 from rfl, AddChar.map_zero_eq_one, mul_one,
-      show ((⟨x, 0⟩ : AdeleRing (𝓞 ℚ) ℚ).1) = x from rfl,
-      NumberField.StandardAddChar.psiArch_apply, finprod_eq_prod_of_fintype, Fintype.prod_subsingleton _ w,
-      NumberField.StandardAddChar.psiArchPlace_apply]
-  congr 1
-  congr 1
-  exact extensionEmbeddingOfIsReal_apply _ _
-
-theorem psiQ_eq_stdAddChar : NumberField.StandardAddChar.psiQ = NumberField.StandardAddChar.stdAddChar ℚ := by
-  exact AutomorphicForm.eq_stdAddChar_of_isGlobalAddChar_of_apply_infinitePlace_eq_exp ℚ _
-    NumberField.StandardAddChar.isGlobalAddChar_psiQ Rat.infinitePlace Rat.isReal_infinitePlace
-    (psiQ_apply_single_real _ Rat.isReal_infinitePlace)
-
-theorem exists_mem_finiteAdelicGL2Subgroup_glFin_eq (g₀ : AdelicGL2 (𝓞 ℚ) ℚ) :
-    ∃ g₀' : AdelicGL2 (𝓞 ℚ) ℚ, g₀' ∈ finiteAdelicGL2Subgroup ℚ ∧ glFin (𝓞 ℚ) ℚ g₀' = glFin (𝓞 ℚ) ℚ g₀ := by
-  refine ⟨AdelicDock.finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ g₀), ?_, AdelicDock.glFin_finEmbed (𝓞 ℚ) ℚ _⟩
-  rw [mem_finiteAdelicGL2Subgroup_iff]
-  exact AdelicDock.glArch_finEmbed (𝓞 ℚ) ℚ _
-
-theorem hasArchCharacterAt₀_all_of_comp (n : ℤ) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
-    (h : HasArchCharacterAt₀ ℚ Rat.infinitePlace ((archWeightCharℝ n).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace) (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))) φ) :
-    ∀ (w : InfinitePlace ℚ) (hw : w.IsReal), HasArchCharacterAt₀ ℚ w (archWeightCharAt hw n) φ := by
-  intro w hw
-  obtain rfl : Rat.infinitePlace = w := Subsingleton.elim _ _
-  exact h
-
 theorem exists_archTypeFamily_mem_one (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (hφ : HasArchCharacterAt₀ ℚ Rat.infinitePlace ((archWeightCharℝ 1).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace) (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))) φ) :
     ∃ tys : ArchTypeFamily ℚ, φ ∈ archCutSubmodule ℚ tys := by
   refine ⟨ArchTypeFamily.ofChar ℚ fun w' => (Subsingleton.elim Rat.infinitePlace w') ▸
-    ((archWeightCharℝ 1).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace) (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))), ?_⟩
-  rw [mem_archCutSubmodule_ofChar_iff]
-  intro w'
-  obtain rfl : Rat.infinitePlace = w' := Subsingleton.elim _ _
-  exact hφ
-
-theorem exists_ofChar_mem_one (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (hφ : HasArchCharacterAt₀ ℚ Rat.infinitePlace ((archWeightCharℝ 1).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace) (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))) φ) :
-    ∃ χ : ∀ w : InfinitePlace ℚ, rowIsometrySubgroup₀ w.Completion →* ℂˣ, φ ∈ archCutSubmodule ℚ (ArchTypeFamily.ofChar ℚ χ) := by
-  refine ⟨fun w' => (Subsingleton.elim Rat.infinitePlace w') ▸
     ((archWeightCharℝ 1).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace) (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))), ?_⟩
   rw [mem_archCutSubmodule_ofChar_iff]
   intro w'
@@ -175,59 +135,6 @@ namespace Ws47
 namespace PROJK
 open NumberField.AdelicVolume
 
-theorem archComponent_glArch_adelicArchGLInclAt_self {F : Type} [Field F] [NumberField F] (w : InfinitePlace F)
-    (κ : GL (Fin 2) w.Completion) :
-    archComponent F w (glArch (𝓞 F) F (adelicArchGLInclAt F w κ)) = κ := by
-  unfold adelicArchGLInclAt
-  rw [MonoidHom.comp_apply, glArch_adelicArchGLIncl, archComponent_archGLIncl_self]
-
-theorem archComponent_glArch_adelicArchGLInclAt_of_ne {F : Type} [Field F] [NumberField F] {v w : InfinitePlace F}
-    (hvw : v ≠ w) (κ : GL (Fin 2) w.Completion) :
-    archComponent F v (glArch (𝓞 F) F (adelicArchGLInclAt F w κ)) = 1 := by
-  unfold adelicArchGLInclAt
-  rw [MonoidHom.comp_apply, glArch_adelicArchGLIncl, archComponent_archGLIncl_of_ne F hvw]
-
-theorem mul_adelicArchGLInclAt_mem_centreCutSiegelSet {F : Type} [Field F] [NumberField F]
-    {c u d₁ d₂ : ℝ} {w : InfinitePlace F} {g : AdelicGL2 (𝓞 F) F} (hg : g ∈ centreCutSiegelSet F c u d₁ d₂)
-    (κ : rowIsometrySubgroup₀ w.Completion) :
-    g * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion) ∈ centreCutSiegelSet F c u d₁ d₂ := by
-  obtain ⟨hfin, hh, hx, hd⟩ := hg
-  have hκ : IsRowIsometry (κ : GL (Fin 2) w.Completion) := rowIsometrySubgroup₀_le _ κ.2
-  have hcomp : ∀ v : InfinitePlace F, IsRowIsometry (archComponent F v (glArch (𝓞 F) F (adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion)))) := by
-    intro v
-    by_cases hvw : v = w
-    · subst hvw; rw [archComponent_glArch_adelicArchGLInclAt_self]; exact hκ
-    · rw [archComponent_glArch_adelicArchGLInclAt_of_ne hvw]; exact isRowIsometry_one
-  refine ⟨?_, fun v => ?_, fun v => ?_, fun v => ?_⟩
-  · rw [map_mul, show glFin (𝓞 F) F (adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion)) = 1 from
-      glFin_adelicArchGLIncl F _, mul_one]
-    exact hfin
-  · rw [map_mul, map_mul, localHeight_mul_rowIsometry _ (hcomp v)]
-    exact hh v
-  · rw [map_mul, map_mul, xWindowSq_mul_rowIsometry _ (hcomp v)]
-    exact hx v
-  · unfold archDetNorm
-    rw [map_mul, map_mul, Units.val_mul, Matrix.det_mul, norm_mul, (hcomp v).1, mul_one]
-    exact hd v
-
-theorem mul_adelicArchGLInclAt_mem_iUnion_image_mul_centreCutSiegelSet {F : Type} [Field F] [NumberField F]
-    (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 F) F)) (hT : ∀ x ∈ T, glArch (𝓞 F) F x = 1)
-    (w : InfinitePlace F) {g : AdelicGL2 (𝓞 F) F}
-    (hg : g ∈ ⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂) (κ : rowIsometrySubgroup₀ w.Completion) :
-    g * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion) ∈ ⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂ := by
-  simp only [Set.mem_iUnion, Set.mem_image] at hg ⊢
-  obtain ⟨x, hxT, s, hs, rfl⟩ := hg
-  refine ⟨x, hxT, s * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion),
-    mul_adelicArchGLInclAt_mem_centreCutSiegelSet hs κ, ?_⟩
-
-  have hcomm : adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion) * x = x * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion) := by
-    refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
-    · rw [map_mul, map_mul, hT x hxT, mul_one, one_mul]
-    · rw [map_mul, map_mul, show glFin (𝓞 F) F (adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion)) = 1 from
-        glFin_adelicArchGLIncl F _, mul_one, one_mul]
-  show s * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion) * x = s * x * adelicArchGLInclAt F w (κ : GL (Fin 2) w.Completion)
-  rw [mul_assoc, hcomm, ← mul_assoc]
-
 end Ws47.PROJK
 
 namespace Ws47
@@ -240,97 +147,9 @@ theorem dz_realComponent_eq_coe {w : InfinitePlace ℚ} (hw : w.IsReal) (g : Ade
     realComponent w hw g = ((archRealProjAt hw g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) := by
   ext i j; rfl
 
-theorem dz_archRealProjAt_adelicArchGLInclAt {w : InfinitePlace ℚ} (hw : w.IsReal) (k : GL (Fin 2) w.Completion) :
-    archRealProjAt hw (adelicArchGLInclAt ℚ w k) = glEquivOfRingEquiv (ringEquivRealOfIsReal hw) k := by
-  rw [← archRealGLAt_glEquivOfRingEquiv hw k, archRealProjAt_archRealGLAt]
-
-theorem dz_glFin_adelicArchGLInclAt (w : InfinitePlace ℚ) (k : GL (Fin 2) w.Completion) :
-    glFin (𝓞 ℚ) ℚ (adelicArchGLInclAt ℚ w k) = 1 :=
-  glFin_adelicArchGLIncl ℚ _
-
 theorem dz_glFin_archRealGLAt {w : InfinitePlace ℚ} (hw : w.IsReal) (m : GL (Fin 2) ℝ) :
     glFin (𝓞 ℚ) ℚ (archRealGLAt hw m) = 1 :=
   glFin_adelicArchGLIncl ℚ _
-
-theorem dz_archRealGLAt_eq {w : InfinitePlace ℚ} (hw : w.IsReal) (m : GL (Fin 2) ℝ) :
-    archRealGLAt hw m = adelicArchGLInclAt ℚ w (glEquivOfRingEquiv (ringEquivRealOfIsReal hw).symm m) := rfl
-
-theorem dz_archWeightCharℝ_zero (r : rowIsometrySubgroup₀ ℝ) : ((archWeightCharℝ 0 r : ℂˣ) : ℂ) = 1 := by
-  show ((((archWeightOneℝ r) ^ (0 : ℤ) : ℂˣ)) : ℂ) = 1
-  rw [zpow_zero, Units.val_one]
-
-theorem dz_char_zero_comp (κ : rowIsometrySubgroup₀ (Rat.infinitePlace).Completion) :
-    ((((archWeightCharℝ 0).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace)
-        (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))) κ : ℂˣ) : ℂ) = 1 := by
-  rw [MonoidHom.comp_apply, dz_archWeightCharℝ_zero]
-
-theorem dz_coe_glEquivOfRingEquiv {K L : Type*} [NormedField K] [NormedField L] (e : K ≃+* L) (k : GL (Fin 2) K) :
-    ((glEquivOfRingEquiv e k : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = e.toRingHom.mapMatrix (k : Matrix (Fin 2) (Fin 2) K) := by
-  ext i j; rfl
-
-theorem dz_prod_archDetNorm_mul_adelicArchGLInclAt (g : AdelicGL2 (𝓞 ℚ) ℚ) (k : GL (Fin 2) (Rat.infinitePlace).Completion)
-    (hk : ‖((k : Matrix (Fin 2) (Fin 2) (Rat.infinitePlace).Completion)).det‖ = 1) :
-    ∏ v : InfinitePlace ℚ, archDetNorm v (g * adelicArchGLInclAt ℚ Rat.infinitePlace k) ^ v.mult =
-      ∏ v : InfinitePlace ℚ, archDetNorm v g ^ v.mult := by
-  refine Finset.prod_congr rfl fun v _ => ?_
-  obtain rfl : v = Rat.infinitePlace := Subsingleton.elim _ _
-  congr 1
-  unfold archDetNorm
-  rw [map_mul, map_mul, Units.val_mul, Matrix.det_mul, norm_mul, Ws47.PROJK.archComponent_glArch_adelicArchGLInclAt_self,
-    hk, mul_one]
-
-theorem dz_J_w_coe :
-    ((glEquivOfRingEquiv (ringEquivRealOfIsReal Rat.isReal_infinitePlace)
-        (glEquivOfRingEquiv (ringEquivRealOfIsReal Rat.isReal_infinitePlace).symm UpperHalfPlane.J) : GL (Fin 2) ℝ) :
-        Matrix (Fin 2) (Fin 2) ℝ) = Matrix.diagonal ![(-1 : ℝ), 1] := by
-  ext i j
-  rw [glEquivOfRingEquiv_apply_entry, glEquivOfRingEquiv_apply_entry, RingEquiv.apply_symm_apply, UpperHalfPlane.val_J]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem dz_norm_det_J_w :
-    ‖(((glEquivOfRingEquiv (ringEquivRealOfIsReal Rat.isReal_infinitePlace).symm UpperHalfPlane.J :
-        GL (Fin 2) (Rat.infinitePlace).Completion)) : Matrix (Fin 2) (Fin 2) (Rat.infinitePlace).Completion).det‖ = 1 := by
-  rw [dz_coe_glEquivOfRingEquiv, ← RingHom.map_det, UpperHalfPlane.val_J, Matrix.det_fin_two_of]
-  simp
-
-theorem dz_char_one_comp (κ : rowIsometrySubgroup₀ (Rat.infinitePlace).Completion) :
-    ((((archWeightCharℝ 1).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace)
-        (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))) κ : ℂˣ) : ℂ) =
-      ((archWeightCharℝ 1 (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace)
-        (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace) κ) : ℂˣ) : ℂ) := by
-  rw [MonoidHom.comp_apply]
-
-theorem fibre_weight_one
-    (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2) (ha : a₁ ≠ a₂)
-    (archC : ∀ w : InfinitePlace ℚ, w.IsComplex → ComplexArchParam)
-    (dR : ∀ (w : InfinitePlace ℚ) (hw : w.IsReal), ArchDatumR (RealArchParam.principal u₁ a₁ u₂ a₂))
-    (dC : ∀ (w : InfinitePlace ℚ) (hw : w.IsComplex), ArchDatumC (archC w hw))
-    (hDW : ∀ (w : InfinitePlace ℚ) (hw : w.IsReal) (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),
-      (dR w hw).W ((x * (r : GL (Fin 2) ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
-        (archWeightCharℝ 1 r : ℂ) * (dR w hw).W (x : Matrix (Fin 2) (Fin 2) ℝ))
-    (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (g₀ : AdelicGL2 (𝓞 ℚ) ℚ) (z₁ : ℂ)
-    (hfib : ∀ g : AdelicGL2 (𝓞 ℚ) ℚ, glFin (𝓞 ℚ) ℚ g = glFin (𝓞 ℚ) ℚ g₀ →
-      whittakerCoefficient ℚ (productionPinsGeneral ℚ) ψ φ 1 g = archW (fun _ _ => RealArchParam.principal u₁ a₁ u₂ a₂) archC dR dC g * z₁) :
-    ∀ g : AdelicGL2 (𝓞 ℚ) ℚ, glFin (𝓞 ℚ) ℚ g = glFin (𝓞 ℚ) ℚ g₀ → ∀ κ : rowIsometrySubgroup₀ (Rat.infinitePlace).Completion,
-      whittakerCoefficient ℚ (productionPinsGeneral ℚ) ψ φ 1 (g * adelicArchGLInclAt ℚ Rat.infinitePlace (κ : GL (Fin 2) (Rat.infinitePlace).Completion))
-        = (((archWeightCharℝ 1).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal Rat.isReal_infinitePlace) (norm_ringEquivRealOfIsReal Rat.isReal_infinitePlace))) κ : ℂ)
-          * whittakerCoefficient ℚ (productionPinsGeneral ℚ) ψ φ 1 g := by
-  set w : InfinitePlace ℚ := Rat.infinitePlace with hwdef
-  have hw : w.IsReal := Rat.isReal_infinitePlace
-  intro g hg κ
-  have hfibK : glFin (𝓞 ℚ) ℚ (g * adelicArchGLInclAt ℚ w (κ : GL (Fin 2) w.Completion)) = glFin (𝓞 ℚ) ℚ g₀ := by
-    rw [map_mul, dz_glFin_adelicArchGLInclAt, mul_one]; exact hg
-  have harchWK : archW (fun _ _ => RealArchParam.principal u₁ a₁ u₂ a₂) archC dR dC
-        (g * adelicArchGLInclAt ℚ w (κ : GL (Fin 2) w.Completion)) =
-      ((archWeightCharℝ 1 (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal hw) (norm_ringEquivRealOfIsReal hw) κ) : ℂˣ) : ℂ) *
-        archW (fun _ _ => RealArchParam.principal u₁ a₁ u₂ a₂) archC dR dC g := by
-    unfold archW
-    rw [Fintype.prod_subsingleton _ w, Fintype.prod_subsingleton _ w, dif_pos hw, dif_pos hw,
-      dz_realComponent_eq_coe, dz_realComponent_eq_coe, map_mul, dz_archRealProjAt_adelicArchGLInclAt]
-    exact hDW w hw (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal hw) (norm_ringEquivRealOfIsReal hw) κ)
-      (archRealProjAt hw g)
-  rw [hfib _ hfibK, hfib g hg, harchWK, dz_char_one_comp]
-  ring
 
 theorem dz_whittakerCoefficient_translate (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
     (h g : AdelicGL2 (𝓞 ℚ) ℚ) :
@@ -536,34 +355,6 @@ theorem fibre_profile_eq_datum
       exact map_one _
   rw [hW, hfibx _ hfib', dz_archW_eq, hreal]
   ring
-
-theorem stdWindow_mul_archIncl_mem (g : AdelicGL2 (𝓞 ℚ) ℚ) (hg : g ∈ (productionPinsGeneral ℚ).D)
-    (κ : rowIsometrySubgroup₀ (Rat.infinitePlace).Completion) :
-    g * adelicArchGLInclAt ℚ Rat.infinitePlace (κ : GL (Fin 2) (Rat.infinitePlace).Completion) ∈ (productionPinsGeneral ℚ).D := by
-  rw [productionPinsGeneral_D] at hg ⊢
-  unfold classRepSiegelSet at hg ⊢
-  refine Ws47.PROJK.mul_adelicArchGLInclAt_mem_iUnion_image_mul_centreCutSiegelSet _ _ _ _ _ (fun x hx => ?_)
-    Rat.infinitePlace hg κ
-  letI := Fintype.ofFinite (ClassGroup (𝓞 ℚ) ⧸ (classSq ℚ).range)
-  rw [classRepTranslates, Finset.mem_map] at hx
-  obtain ⟨C, -, rfl⟩ := hx
-  exact glArch_classRepEmbedding ℚ C
-
-theorem measurableSet_stdWindow :
-    @MeasurableSet (AdelicGL2 (𝓞 ℚ) ℚ) (NumberField.AdelicHaar.glBorel (Fin 2) (𝓞 ℚ) ℚ) (productionPinsGeneral ℚ).D := by
-  letI := NumberField.AdelicHaar.glBorel (Fin 2) (𝓞 ℚ) ℚ
-  haveI := NumberField.AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 ℚ) ℚ
-  rw [productionPinsGeneral_D]
-  unfold classRepSiegelSet
-  refine Finset.measurableSet_biUnion _ fun x _ => ?_
-  have himage : (· * x) '' centreCutSiegelSet ℚ (1/2 : ℝ) 1 (1/2) 2 = (· * x⁻¹) ⁻¹' centreCutSiegelSet ℚ (1/2 : ℝ) 1 (1/2) 2 := by
-    ext g
-    simp only [Set.mem_image, Set.mem_preimage]
-    constructor
-    · rintro ⟨s, hs, rfl⟩; simpa using hs
-    · intro h; exact ⟨g * x⁻¹, h, by simp⟩
-  rw [himage]
-  exact (measurableSet_centreCutSiegelSet (F := ℚ) _ _ _ _).preimage (continuous_mul_const _).measurable
 
 end Ws47.PIN.CB
 

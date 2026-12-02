@@ -67,10 +67,6 @@ variable {S T V : Scheme.{u}}
 noncomputable abbrev pcls (φ : S ⟶ T) (A : T.Modules) : Skeleton S.Modules :=
   toSkeleton ((Scheme.Modules.pullback φ).obj A)
 
-theorem pcls_tensor (φ : S ⟶ T) (A B : T.Modules) :
-    pcls φ (A ⊗ B) = pcls φ A * pcls φ B := by
-  rw [pcls, cls_congr (Scheme.Modules.pullbackTensorObjIso φ A B), cls_tensor]
-
 theorem pcls_unit (φ : S ⟶ T) : pcls φ (𝟙_ T.Modules) = 1 := by
   rw [pcls, cls_congr (Scheme.Modules.pullbackTensorUnitObjIso φ), cls_unit]
 
@@ -80,9 +76,6 @@ theorem pcls_comp (φ : S ⟶ T) (ψ : T ⟶ V) (A : V.Modules) :
 
 theorem pcls_id (A : T.Modules) : pcls (𝟙 T) A = toSkeleton A :=
   cls_congr ((Scheme.Modules.pullbackId T).app A)
-
-theorem pcls_congr_hom {φ ψ : S ⟶ T} (h : φ = ψ) (A : T.Modules) : pcls φ A = pcls ψ A := by
-  subst h; rfl
 
 theorem pcls_congr_obj (φ : S ⟶ T) {A B : T.Modules} (h : toSkeleton A = toSkeleton B) :
     pcls φ A = pcls φ B :=

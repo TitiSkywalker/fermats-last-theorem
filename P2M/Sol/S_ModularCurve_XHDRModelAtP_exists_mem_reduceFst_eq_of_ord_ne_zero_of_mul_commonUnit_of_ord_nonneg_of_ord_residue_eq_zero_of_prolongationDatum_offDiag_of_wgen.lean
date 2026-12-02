@@ -94,24 +94,6 @@ section Values
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem hasValue_add {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g + g') (a + a') := by
-  obtain ⟨hg, hr⟩ := h
-  obtain ⟨hg', hr'⟩ := h'
-  refine ⟨add_mem hg hg', ?_⟩
-  have hx : (⟨g + g', add_mem hg hg'⟩ : v.toValuationSubring) = ⟨g, hg⟩ + ⟨g', hg'⟩ := rfl
-  rw [hx, map_add, hr, hr', map_add]
-
-theorem hasValue_neg {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) : v.HasValue (-g) (-a) := by
-  obtain ⟨hg, hr⟩ := h
-  refine ⟨neg_mem hg, ?_⟩
-  have hx : (⟨-g, neg_mem hg⟩ : v.toValuationSubring) = -⟨g, hg⟩ := rfl
-  rw [hx, map_neg, hr, map_neg]
-
-theorem hasValue_sub {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g - g') (a - a') := by
-  rw [sub_eq_add_neg, sub_eq_add_neg]; exact hasValue_add h (hasValue_neg h')
-
 theorem hasValue_pow {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (n : ℕ) : v.HasValue (g ^ n) (a ^ n) := by
   induction n with
   | zero => rw [pow_zero, pow_zero]; exact Place.hasValue_one v
@@ -164,31 +146,9 @@ theorem hasValue_restrictAlong_iff {F' : Type*} [Field F'] [Algebra K F'] (φ : 
     · exact Or.inl h
     · refine Or.inr (pos_of_mul_pos_right h (by exact_mod_cast (zero_le_one.trans he)))
 
-theorem ord_sub_algebraMap_of_ord_neg (v : Place K F) {x : F} (hx : v.ord x < 0) (a : K) :
-    v.ord (x - algebraMap K F a) = v.ord x := by
-  have hx0 : x ≠ 0 := fun h => by rw [h, Place.ord_zero] at hx; exact lt_irrefl _ hx
-  by_cases ha : a = 0
-  · rw [ha, map_zero, sub_zero]
-  · rw [sub_eq_add_neg, ← map_neg]
-    apply Place.ord_add_eq_of_lt v hx0 (by rw [map_ne_zero_iff _ (algebraMap K F).injective]; exact neg_ne_zero.mpr ha)
-    rw [Place.ord_algebraMap]; exact hx
-
-theorem ofAlgAut_smul_place (σ : F ≃ₐ[K] F) (P : Place K F) : SemilinearAut.ofAlgAut σ • P = σ • P := by
-  refine Place.ext (SetLike.ext fun x => ?_)
-  rw [SemilinearAut.smul_toValuationSubring, Place.smul_toValuationSubring,
-    ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv]
-  rfl
-
 theorem ord_algEquiv_smul (σ : F ≃ₐ[K] F) (P : Place K F) (g : F) : (σ • P).ord g = P.ord (σ.symm g) := by
   conv_lhs => rw [← σ.apply_symm_apply g]
   exact Place.ord_smul σ P _
-
-theorem hasValue_algEquiv_smul_iff (σ : F ≃ₐ[K] F) (P : Place K F) (g : F) (a : K) :
-    (σ • P).HasValue g a ↔ P.HasValue (σ.symm g) a := by
-  rw [hasValue_iff_ord, hasValue_iff_ord, ord_algEquiv_smul, map_sub, AlgEquiv.commutes]
-  have : g - algebraMap K F a = 0 ↔ σ.symm g - algebraMap K F a = 0 := by
-    rw [← map_eq_zero_iff σ.symm σ.symm.injective, map_sub, AlgEquiv.commutes]
-  rw [this]
 
 end Values
 

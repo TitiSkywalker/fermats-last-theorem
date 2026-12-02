@@ -281,11 +281,6 @@ private def _root_.RelExpGlobCov.val (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : 
   exact if h : ⊤ ≤ p ⁻¹ᵁ U then (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (p.appLE U ⊤ h s) else 0
 
 p2m_export "RelExpGlobCov" "val"
-theorem val_of_le (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) (h : ⊤ ≤ p ⁻¹ᵁ U) :
-    val p U s = (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (p.appLE U ⊤ h s) := by
-  classical
-  unfold val; rw [dif_pos h]
-
 theorem appLE_eq_of_eq {X Y : Scheme.{0}} {a b : X ⟶ Y} (h : a = b) (U : Y.Opens) (V : X.Opens)
     (e : V ≤ a ⁻¹ᵁ U) : a.appLE U V e = b.appLE U V (h ▸ e) := by
   subst h; rfl
@@ -604,11 +599,6 @@ private def _root_.RelExpGlobSurj.val (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U :
   exact if h : ⊤ ≤ p ⁻¹ᵁ U then (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (p.appLE U ⊤ h s) else 0
 
 p2m_export "RelExpGlobSurj" "val"
-theorem val_of_le (p : Spec (CommRingCat.of ℂ) ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) (h : ⊤ ≤ p ⁻¹ᵁ U) :
-    val p U s = (Scheme.ΓSpecIso (CommRingCat.of ℂ)).hom (p.appLE U ⊤ h s) := by
-  classical
-  unfold val; rw [dif_pos h]
-
 theorem appLE_eq_of_eq {X Y : Scheme.{0}} {a b : X ⟶ Y} (h : a = b) (U : Y.Opens) (V : X.Opens)
     (e : V ≤ a ⁻¹ᵁ U) : a.appLE U V e = b.appLE U V (h ▸ e) := by
   subst h; rfl

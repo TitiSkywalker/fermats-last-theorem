@@ -105,29 +105,9 @@ theorem originChart_ringHom_ext {T : Type} [CommRing T] (V : WeierstrassCurve.Pr
     intro i
     (first | exact hv i | simpa [RingHom.comp_apply] using hv i | (have h__ := hv i; simp [RingHom.comp_apply] at h__; exact h__))
 
-theorem kwYChartEval_mk_one {T : Type} [CommRing T] (W : WeierstrassCurve T) (i : Fin 3) (hi : i ≠ 1)
-    (h : coord W.toProjective i ∈ projModelGradingCR W.toProjective (1 • 1)) :
-    kwYChartEval T W (Away.mk (projModelGradingCR W.toProjective) (coord_mem W.toProjective 1) 1 (coord W.toProjective i) h) = 0 := by
-  simp only [kwYChartEval, RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply, Away.val_mk,
-    Localization.mk_eq_mk']
-  rw [IsLocalization.Away.lift, IsLocalization.lift_mk'_spec, mul_zero]
-  show (MvPolynomial.eval ![(0 : T), 1, 0]) (MvPolynomial.X i) = 0
-  fin_cases i <;> simp at hi ⊢
-
-theorem kwYChartEval_xOverY {T : Type} [CommRing T] (W : WeierstrassCurve T) :
-    kwYChartEval T W (xOverY W.toProjective) = 0 :=
-  kwYChartEval_mk_one W 0 (by decide) _
-
-theorem kwYChartEval_zOverY {T : Type} [CommRing T] (W : WeierstrassCurve T) :
-    kwYChartEval T W (zOverY W.toProjective) = 0 :=
-  kwYChartEval_mk_one W 2 (by decide) _
-
 theorem kwYChartEval_comp_originStr {T : Type} [CommRing T] (W : WeierstrassCurve T) :
     (kwYChartEval T W).comp (originStr W.toProjective) = RingHom.id T :=
   kwYChartEval_section T W
-
-theorem kwZeroSect_eq {T : Type} [CommRing T] (W : WeierstrassCurve T) :
-    (kwZeroSect T W).1 = Spec.map (CommRingCat.ofHom (kwYChartEval T W)) ≫ originChartι W.toProjective := rfl
 
 theorem originChartι_comp_projModelStrCR {T : Type} [CommRing T] (V : WeierstrassCurve.Projective T) :
     originChartι V ≫ projModelStrCR V = Spec.map (CommRingCat.ofHom (originStr V)) := by

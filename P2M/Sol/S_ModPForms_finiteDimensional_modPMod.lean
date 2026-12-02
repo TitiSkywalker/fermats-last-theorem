@@ -118,27 +118,10 @@ theorem ic_zsmul {W : Submodule ℂ MF} (z : ℤ) (v : latt W) (n : ℕ) : ic (z
   ic_eq_of_qCoeff_eq _ _ _ (by
     rw [Submodule.coe_smul, ← Int.cast_smul_eq_zsmul ℂ, qCoeff_smul, ic_spec, Int.cast_mul])
 
-theorem ic_sum {W : Submodule ℂ MF} {J : Type*} (s : Finset J) (g : J → latt W) (n : ℕ) :
-    ic (∑ j ∈ s, g j) n = ∑ j ∈ s, ic (g j) n := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ic_eq_of_qCoeff_eq _ _ _ (by rw [Finset.sum_empty, Submodule.coe_zero, qCoeff_zero, Finset.sum_empty, Int.cast_zero])
-  | insert j s hj ih => rw [Finset.sum_insert hj, Finset.sum_insert hj, ic_add, ih]
-
 noncomputable def icL (W : Submodule ℂ MF) : latt W →ₗ[ℤ] (ℕ → ℤ) where
   toFun v n := ic v n
   map_add' v w := funext fun n => ic_add v w n
   map_smul' z v := funext fun n => by rw [RingHom.id_apply, Pi.smul_apply, smul_eq_mul, ic_zsmul]
-
-theorem latt_saturated {W : Submodule ℂ MF} (v : latt W) (m : ℤ) (hm : m ≠ 0) (h : ∀ n, m ∣ ic v n) :
-    ∃ w : latt W, v = m • w := by
-  have hW : ((m : ℂ)⁻¹ • (v : MF)) ∈ latt W := by
-    refine ⟨W.smul_mem _ (mem_latt.mp v.2).1, fun n => ?_⟩
-    obtain ⟨c, hc⟩ := h n
-    refine ⟨c, ?_⟩
-    rw [qCoeff_smul, ic_spec, hc, Int.cast_mul, ← mul_assoc, inv_mul_cancel₀ (Int.cast_ne_zero.mpr hm), one_mul]
-  refine ⟨⟨_, hW⟩, Subtype.ext ?_⟩
-  rw [Submodule.coe_smul, ← Int.cast_smul_eq_zsmul ℂ, smul_smul, mul_inv_cancel₀ (Int.cast_ne_zero.mpr hm), one_smul]
 
 theorem exists_window_of (W : Submodule ℂ MF) [FiniteDimensional ℂ W] :
     ∃ n₀ : ℕ, ∀ v ∈ W, (∀ m < n₀, ModularFormClass.qCoeff (⇑v) m = 0) → v = 0 := by
@@ -206,102 +189,6 @@ noncomputable def redL (F : Type*) [CommRing F] (W : Submodule ℂ MF) : latt W 
 
 theorem redL_apply (F : Type*) [CommRing F] {W : Submodule ℂ MF} (v : latt W) : redL F W v = red F v := rfl
 
-theorem linearIndependent_red_zmod {W : Submodule ℂ MF} (p : ℕ) (hp : p = 0 ∨ p.Prime)
-    {J : Type*} [Fintype J] (b : Module.Basis J ℤ (latt W)) :
-    LinearIndependent (ZMod p) (fun j => red (ZMod p) (b j)) := by
-  classical
-  rw [Fintype.linearIndependent_iff]
-  intro c hc j₀
-
-  choose ct hct using fun j => ZMod.intCast_surjective (c j)
-  set v : latt W := ∑ j, ct j • b j with hv
-  have hred : red (ZMod p) v = 0 := by
-    rw [← redL_apply, hv, map_sum]
-    simp only [map_smul, redL_apply]
-    rw [← hc]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← hct j, Int.cast_smul_eq_zsmul]
-  have hdiv : ∀ n, (p : ℤ) ∣ ic v n := fun n => by
-    have := congrArg (PowerSeries.coeff n) hred
-    rw [coeff_red, map_zero] at this
-    exact (CharP.intCast_eq_zero_iff (ZMod p) p _).mp this
-
-  obtain ⟨w, hw⟩ : ∃ w : latt W, v = (p : ℤ) • w := by
-    rcases hp with rfl | hp
-    · refine ⟨0, ?_⟩
-      rw [Nat.cast_zero, zero_smul]
-      apply Subtype.ext
-      refine eq_zero_of_forall_qCoeff (v : MF) fun n => ?_
-      rw [ic_spec, show ic v n = 0 from zero_dvd_iff.mp (by simpa using hdiv n), Int.cast_zero]
-    · exact latt_saturated v p (Int.natCast_ne_zero.mpr hp.ne_zero) hdiv
-
-  have hcoord : ct j₀ = (p : ℤ) * b.repr w j₀ := by
-    have h1 : b.repr v j₀ = ct j₀ := by
-      rw [hv, map_sum]
-      simp only [map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one, Finset.sum_apply',
-        Finsupp.single_apply]
-      rw [Finset.sum_eq_single j₀ (fun j _ hj => if_neg hj) (fun h => absurd (Finset.mem_univ j₀) h), if_pos rfl]
-    rw [← h1, hw, map_smul, Finsupp.smul_apply, smul_eq_mul]
-  rw [← hct j₀, hcoord, Int.cast_mul, (CharP.intCast_eq_zero_iff (ZMod p) p _).mpr (dvd_refl _), zero_mul]
-
-theorem linearIndependent_red (F : Type) [Field F] {W : Submodule ℂ MF}
-    {J : Type*} [Fintype J] (b : Module.Basis J ℤ (latt W)) :
-    LinearIndependent F (fun j => red F (b j)) := by
-  classical
-
-  let p := ringChar F
-  haveI hchar : CharP F p := ringChar.charP F
-  have hp : p = 0 ∨ p.Prime := (CharP.char_is_prime_or_zero F p).symm
-  letI : Algebra (ZMod p) F := ZMod.algebra F p
-  haveI : FaithfulSMul (ZMod p) F :=
-    (faithfulSMul_iff_algebraMap_injective (ZMod p) F).mpr (ZMod.castHom_injective F)
-  have halg : ∀ z : ℤ, algebraMap (ZMod p) F (z : ZMod p) = (z : F) := fun z => map_intCast _ z
-
-  let S : Submodule F (PowerSeries F) := Submodule.span F (Set.range fun j => red F (b j))
-  haveI : FiniteDimensional F S := FiniteDimensional.span_of_finite F (Set.finite_range _)
-  obtain ⟨n₁, hn₁⟩ := exists_window (L := F) (V := S) (fun n => (PowerSeries.coeff n).comp S.subtype)
-    (fun x hx => Subtype.ext (PowerSeries.ext fun n => by simpa using hx n))
-
-  let tR : J → Fin n₁ → ZMod p := fun j m => (ic (b j) m : ZMod p)
-  have htR : LinearIndependent (ZMod p) tR := by
-    rw [Fintype.linearIndependent_iff]
-    intro c hc
-    have hfull := linearIndependent_red_zmod p hp b
-    rw [Fintype.linearIndependent_iff] at hfull
-    refine hfull c ?_
-
-    set x : PowerSeries (ZMod p) := ∑ j, c j • red (ZMod p) (b j) with hx
-    let y : PowerSeries F := ∑ j, algebraMap (ZMod p) F (c j) • red F (b j)
-    have hyS : y ∈ S := S.sum_mem fun j _ => S.smul_mem _ (Submodule.subset_span ⟨j, rfl⟩)
-    have hxy : ∀ n, algebraMap (ZMod p) F (PowerSeries.coeff n x) = PowerSeries.coeff n y := fun n => by
-      simp only [hx, y, map_sum, map_smul, coeff_red, smul_eq_mul, map_mul, halg]
-    have hy0 : y = 0 := by
-      have := hn₁ ⟨y, hyS⟩ fun m hm => by
-        change PowerSeries.coeff m y = 0
-        rw [← hxy m]
-        have hcm := congrFun hc ⟨m, hm⟩
-        simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, tR] at hcm
-        have : PowerSeries.coeff m x = 0 := by
-          simp only [hx, map_sum, map_smul, coeff_red, smul_eq_mul]; exact hcm
-        rw [this, map_zero]
-      exact congrArg Subtype.val this
-    ext n
-    apply (ZMod.castHom_injective F)
-    change algebraMap (ZMod p) F (PowerSeries.coeff n x) = algebraMap (ZMod p) F (PowerSeries.coeff n 0)
-    simp only [hxy n, hy0, map_zero]
-
-  have htF : LinearIndependent F (fun j => algebraMap (ZMod p) F ∘ tR j) :=
-    linearIndependent_algebraMap_comp_iff.mpr htR
-
-  let trunc : PowerSeries F →ₗ[F] (Fin n₁ → F) :=
-    { toFun := fun φ m => PowerSeries.coeff m φ
-      map_add' := fun φ ψ => funext fun m => map_add _ _ _
-      map_smul' := fun a φ => funext fun m => by simp }
-  have hcomp : trunc ∘ (fun j => red F (b j)) = fun j => algebraMap (ZMod p) F ∘ tR j := by
-    funext j; funext m
-    simp only [Function.comp_apply, trunc, LinearMap.coe_mk, AddHom.coe_mk, coeff_red, tR, halg]
-  exact LinearIndependent.of_comp trunc (hcomp ▸ htF)
-
 end Reduction
 p2m_reactivate "P2MW.S_ModPForms_finiteDimensional_modPMod.RedRank"
 
@@ -316,10 +203,6 @@ variable {N : ℕ} {k : ℤ}
 
 local notation "Γ₀(" N ")" => Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CongruenceSubgroup.Gamma0 N)
 local notation "MF" => ModularForm Γ₀(N) k
-
-theorem red_mem_modPMod (F : Type) [Field F] {W : Submodule ℂ MF} (v : latt W) :
-    red F v ∈ ModPForms.modPMod N k F :=
-  Submodule.subset_span ⟨(v : MF), ic v, fun n => ic_spec v n, rfl⟩
 
 theorem red_mem_span (F : Type) [Field F] {W : Submodule ℂ MF} {J : Type*} [Fintype J]
     (b : Module.Basis J ℤ (latt W)) (v : latt W) :
@@ -352,33 +235,6 @@ theorem modPMod_finite [NeZero N] (F : Type) [Field F] : Module.Finite F ↥(Mod
     rw [this]
     exact red_mem_span F b v
   exact Submodule.finiteDimensional_of_le hle
-
-theorem card_le_finrank [NeZero N] (F : Type) [Field F] {ι : Type} [Fintype ι]
-    (f : ι → MF) (a : ι → ℕ → ℤ)
-    (hf : ∀ i n, ModularFormClass.qCoeff (f i) n = (a i n : ℂ))
-    (hli : LinearIndependent ℂ f) :
-    Fintype.card ι ≤ Module.finrank F ↥(ModPForms.modPMod N k F) := by
-  classical
-  let W : Submodule ℂ MF := Submodule.span ℂ (Set.range f)
-  haveI : FiniteDimensional ℂ W := FiniteDimensional.span_of_finite ℂ (Set.finite_range f)
-  obtain ⟨hfin, hfree⟩ := latt_finite_free (N := N) (k := k) W
-  haveI := hfin; haveI := hfree
-  let b := Module.Free.chooseBasis ℤ (latt W)
-  have h1 : Fintype.card ι ≤ Module.finrank ℤ (latt W) := by
-    let fι : ι → latt W := fun i => ⟨f i, Submodule.subset_span ⟨i, rfl⟩, fun n => ⟨a i n, hf i n⟩⟩
-    have hind : LinearIndependent ℤ fι := by
-      apply LinearIndependent.of_comp (latt W).subtype
-      exact hli.restrict_scalars' ℤ
-    exact hind.fintype_card_le_finrank
-  have h2 : Module.finrank ℤ (latt W) ≤ Module.finrank F ↥(ModPForms.modPMod N k F) := by
-    rw [Module.finrank_eq_card_chooseBasisIndex]
-    haveI := modPMod_finite N k F
-    let g : Module.Free.ChooseBasisIndex ℤ (latt W) → ↥(ModPForms.modPMod N k F) :=
-      fun j => ⟨red F (b j), red_mem_modPMod F (b j)⟩
-    have hind : LinearIndependent F g :=
-      LinearIndependent.of_comp (ModPForms.modPMod N k F).subtype (linearIndependent_red F b)
-    exact hind.fintype_card_le_finrank
-  exact h1.trans h2
 
 end Main
 p2m_reactivate "P2MW.S_ModPForms_finiteDimensional_modPMod.RedRank"

@@ -290,9 +290,6 @@ noncomputable def liftHom : GL (Fin 2) (ZMod 3) →* GL (Fin 2) ℂ :=
 
 noncomputable def liftC : Γℚ →* GL (Fin 2) ℂ := (liftHom ι Ψ).comp ρ
 
-theorem liftC_apply (σ : Γℚ) :
-    liftC ι ρ Ψ σ = Matrix.GeneralLinearGroup.map ι (Ψ (ρ σ)) := rfl
-
 theorem coe_liftC (σ : Γℚ) :
     ((liftC ι ρ Ψ σ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =
       ((Ψ (ρ σ) : GL (Fin 2) (ℤ√(-2))) : Matrix (Fin 2) (Fin 2) (ℤ√(-2))).map ι := rfl

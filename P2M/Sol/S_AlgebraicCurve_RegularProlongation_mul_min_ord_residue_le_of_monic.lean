@@ -180,17 +180,9 @@ theorem residue_constHom (R : RegularProlongation A F Fbar) (a : A) :
     R.residue (constHom R a) = algebraMap (ResidueField A) Fbar (IsLocalRing.residue A a) :=
   R.residue_algebraMap a
 
-theorem subtype_comp_constHom (R : RegularProlongation A F Fbar) :
-    R.integers.subtype.comp (constHom R) = (algebraMap L F).comp A.subtype := by
-  ext a; rfl
-
 def resConst (A : ValuationSubring L) (Fbar : Type*) [Field Fbar] [Algebra (ResidueField A) Fbar] :
     A →+* Fbar :=
   (algebraMap (ResidueField A) Fbar).comp (IsLocalRing.residue A)
-
-theorem residue_comp_constHom (R : RegularProlongation A F Fbar) :
-    R.residue.comp (constHom R) = resConst A Fbar := by
-  ext a; exact residue_constHom R a
 
 theorem resConst_mem (w : Place (ResidueField A) Fbar) (a : A) :
     resConst A Fbar a ∈ w.toValuationSubring :=

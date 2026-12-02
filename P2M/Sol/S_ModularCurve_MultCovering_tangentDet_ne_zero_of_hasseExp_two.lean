@@ -332,28 +332,10 @@ theorem evalAt_algebraMap_D {K F : Type*} [Field K] [Field F] [Algebra K F]
   rw [h, ← IsLocalRing.ResidueField.algebraMap_eq, ← IsScalarTower.algebraMap_apply,
     v.residueInv_algebraMap]
 
-theorem minor_mulVec_D {K : Type*} [Field K] {r : ℕ} (M : Matrix (Fin r) (Fin r) K)
-    (x y : Fin r → K) (i j : Fin r) :
-    M.mulVec x i * M.mulVec y j - M.mulVec x j * M.mulVec y i
-      = ∑ p : Fin r × Fin r, M i p.1 * M j p.2 * (x p.1 * y p.2 - x p.2 * y p.1) := by
-  have hswap : ∑ p : Fin r × Fin r, M j p.1 * x p.1 * (M i p.2 * y p.2)
-      = ∑ p : Fin r × Fin r, M j p.2 * x p.2 * (M i p.1 * y p.1) := by
-    rw [← Finset.univ_product_univ, Finset.sum_product, Finset.sum_product, Finset.sum_comm]
-  simp only [Matrix.mulVec, dotProduct, Finset.sum_mul_sum, ← Finset.sum_product', Finset.univ_product_univ]
-  rw [hswap, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun p _ => by ring
-
 end GenericHelpers
 
 section FamilyFacts
 variable {p : ℕ} [Fact p.Prime] {r : ℕ} (Φ : FamCtx p r)
-
-theorem goodFamily_ne_zero' (i : Fin r) : goodFamily Φ i ≠ 0 := Φ.t_basis.1.ne_zero i
-
-theorem goodFamilyZero_eq_inv_mul' (l : Fin r) :
-    goodFamilyZero Φ.toFamData l
-      = (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p))
-          ((p : AlgebraicClosure ℚ) ^ hasseExp Φ.toFamData l))⁻¹ * goodFamily Φ l := rfl
 
 end FamilyFacts
 
@@ -361,16 +343,6 @@ section CtxFacts
 variable {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p]
   (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
-
-theorem modulus_dvd' (e : Fin (mAnnuli p)) : ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-    (p : AlgebraicClosure ℚ) ^ modulusExp = ((Δ.annIn e).modulus : AlgebraicClosure ℚ) * a := by
-  have hw : jWidth (ssValue Γ e) ≤ 3 := by
-    unfold jWidth; split_ifs <;> norm_num
-  refine ⟨(p : AlgebraicClosure ℚ) ^ (3 - jWidth (ssValue Γ e)), pow_mem (natCast_mem A p) _, ?_⟩
-  have hm : ((Δ.annIn e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) ^ jWidth (ssValue Γ e) := by
-    show (((Δ.An e).modulus : ↥A) : AlgebraicClosure ℚ) = _
-    rw [Δ.modulus_eq e]; push_cast; rfl
-  rw [hm, ← pow_add, show modulusExp = 3 from rfl, Nat.add_sub_cancel' hw]
 
 end CtxFacts
 
@@ -546,57 +518,6 @@ theorem aeval_jBar_mem_and_evalAt {p : ℕ} [Fact p.Prime] {A : ValuationSubring
   | monomial n a h =>
     rw [pow_succ, ← mul_assoc, map_mul, Polynomial.aeval_X, Polynomial.eval_mul, Polynomial.eval_X]
     exact ⟨mul_mem h.1 hjreg, by rw [Place.evalAt_mul' _ hxrat h.1 hjreg, h.2, hjval]⟩
-
-theorem tubeMember_value_D (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
-    {r : ℕ} (Φ : FamCtx p r) (e : Fin (mAnnuli p))
-    (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμ : IsNonarchimedean μ) (hμA : ∀ a : (AlgebraicClosure ℚ), a ∈ A ↔ μ a ≤ 1)
-    (R : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p))) (hR : R ∈ (Δ.annIn e).dom) (l : Fin r) (hl : 1 ≤ (l : ℕ))
-    (hout : ∀ Q ∈ (Δ.annIn e).dom, Q.ord (goodFamily Φ l) ≠ 0 →
-      μ (Q.evalAt (Δ.annOut e).param) < μ (R.evalAt (Δ.annOut e).param))
-    (hint : goodFamily Φ l ∈ (chart Γ (tgt p e)).integers) (hzoC : (Δ.annOut e).param ∈ (chart Γ (tgt p e)).integers) :
-    ∃ hmem : R.evalAt (goodFamily Φ l) * (R.evalAt (Δ.annOut e).param)
-        ^ (-((nodeTgt Γ e).ord ((chart Γ (tgt p e)).residue ⟨goodFamily Φ l, hint⟩))) ∈ A,
-      IsUnit (⟨_, hmem⟩ : A) ∧
-      IsLocalRing.residue A ⟨_, hmem⟩ = (nodeTgt Γ e).evalAt ((chart Γ (tgt p e)).residue ⟨goodFamily Φ l, hint⟩
-        * ((chart Γ (tgt p e)).residue ⟨(Δ.annOut e).param, hzoC⟩) ^ (-((nodeTgt Γ e).ord ((chart Γ (tgt p e)).residue ⟨goodFamily Φ l, hint⟩)))) := by
-  classical
-  have hp : p.Prime := Fact.out
-  have hp0 : (p : (AlgebraicClosure ℚ)) ≠ 0 := Nat.cast_ne_zero.2 hp.ne_zero
-  haveI : HasPrincipalDivisors (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)) :=
-    ModularCurve.hasPrincipalDivisors_modularFunctionFieldBar_unconditional (1 * p)
-  obtain ⟨hdom, hmod, hmod0, htwo⟩ := Δ.twoEnded e
-  have hattOut := Δ.attached_tgt e
-  have hattIn := Δ.attached_src e
-  obtain ⟨hintI, hresI⟩ := infChart_goodFamily_residue_ne_zero p A hA Γ Φ
-  obtain ⟨hintZ, hresZ⟩ := zeroChart_residue_goodFamilyZero_ne_zero p A hA Γ Φ
-  have hres : (chart Γ (tgt p e)).residue ⟨goodFamily Φ l, hint⟩ ≠ 0 := hresI l
-  set c' : (AlgebraicClosure ℚ) := (p : (AlgebraicClosure ℚ)) ^ hasseExp Φ.toFamData l with hc'
-  have hc'0 : c' ≠ 0 := pow_ne_zero _ hp0
-  have hc'A : c' ∈ A := pow_mem (natCast_mem A p) _
-  have heqZ : (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)) c')⁻¹ * goodFamily Φ l = goodFamilyZero Φ.toFamData l := by
-    rw [goodFamilyZero_eq_inv_mul']
-  have hC' : (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)) c')⁻¹ * goodFamily Φ l ∈ (chart Γ (src p e)).integers := by
-    rw [heqZ]; exact hintZ l
-  have hres' : (chart Γ (src p e)).residue ⟨_, hC'⟩ ≠ 0 := by
-    have e1 : (⟨_, hC'⟩ : (chart Γ (src p e)).integers) = ⟨goodFamilyZero Φ.toFamData l, hintZ l⟩ := Subtype.ext heqZ
-    rw [e1]; exact hresZ l
-  have hpole : ∀ Q ∈ (Δ.annOut e).dom, 0 ≤ Q.ord (goodFamily Φ l) := by
-    intro Q hQ
-    rw [hdom] at hQ
-    exact Place.ord_nonneg_of_mem' Q (abv_evalAt_goodFamily_lt_one_of_mem_annIn_dom p A hA Γ Δ Φ μ hμA e Q hQ l hl).1
-  have hwide := annOut_wide' p A hA Γ Δ e μ hμA
-  have hx : (nodeTgt Γ e).IsRational := nodeTgt_isRational' Γ e
-  have hmod0' : ((Δ.annOut e).modulus : (AlgebraicClosure ℚ)) ≠ 0 := by rw [hmod]; exact hmod0
-  have htwo' : (Δ.annIn e).param * (Δ.annOut e).param = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)) ((Δ.annOut e).modulus : (AlgebraicClosure ℚ)) := by
-    rw [mul_comm (Δ.annIn e).param, hmod]; exact htwo
-  have hR' : R ∈ (Δ.annOut e).dom := by rw [hdom]; exact hR
-  have hout' : ∀ Q ∈ (Δ.annOut e).dom, Q.ord (goodFamily Φ l) ≠ 0 →
-      μ (Q.evalAt (Δ.annOut e).param) < μ (R.evalAt (Δ.annOut e).param) := by
-    intro Q hQ; rw [hdom] at hQ; exact hout Q hQ
-  exact AlgebraicCurve.Annulus.residue_evalAt_mul_zpow_param_eq_of_isAttached_both_ends_of_forall_abv_lt μ hμA
-    (Δ.annOut e) (Δ.annIn e) hdom.symm hmod.symm hmod0' htwo' (chart Γ (tgt p e)) (nodeTgt Γ e) hattOut hx
-    (chart Γ (src p e)) (nodeSrc Γ e) hattIn hwide (goodFamily Φ l) hint hres c' hc'0 hc'A hC' hres' hpole hzoC R hR' hout'
 
 end TubeSepTangent
 

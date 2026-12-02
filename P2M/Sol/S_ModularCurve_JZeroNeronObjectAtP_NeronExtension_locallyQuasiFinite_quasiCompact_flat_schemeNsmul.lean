@@ -40,8 +40,6 @@ theorem comp_schemeNsmul (n : ℕ) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat
   rw [e, GoodReductionJacobian.schemeHomOverComp_coe] at key
   exact key
 
-abbrev nsmulOver (n : ℕ) : SchemeHomOver f f := ⟨L.schemeNsmul n, L.schemeNsmul_over n⟩
-
 theorem nsmul_mul (hc : L.IsCommutative) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
     (x y : SchemeHomOver t f) : L.nsmul t n (L.mul t x y) = L.mul t (L.nsmul t n x) (L.nsmul t n y) := by
   induction n with
@@ -53,59 +51,7 @@ theorem nsmul_mul (hc : L.IsCommutative) {T : Scheme.{u}} (t : T ⟶ Spec (CommR
       rw [_root_.mul_assoc, _root_.mul_assoc, ← _root_.mul_assoc (L.nsmul t n y), show L.nsmul t n y * x = x * L.nsmul t n y from hc t _ _,
         _root_.mul_assoc]
 
-theorem isHom_nsmulOver (hc : L.IsCommutative) (n : ℕ) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (x y : SchemeHomOver t f) :
-    NeronModelInfra.schemeHomOverComp (L.mul t x y) (nsmulOver L n) =
-      L.mul t (NeronModelInfra.schemeHomOverComp x (nsmulOver L n)) (NeronModelInfra.schemeHomOverComp y (nsmulOver L n)) := by
-  have key : ∀ z : SchemeHomOver t f, NeronModelInfra.schemeHomOverComp z (nsmulOver L n) = L.nsmul t n z :=
-    fun z => Subtype.ext (comp_schemeNsmul L n z)
-  rw [key, key, key, nsmul_mul L hc]
-
-def reb {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (e : s = s') (x : SchemeHomOver s f) :
-    SchemeHomOver s' f :=
-  ⟨x.1, x.2.trans e⟩
-
-theorem nsmul_reb_coe {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (e : s = s') (n : ℕ)
-    (x : SchemeHomOver s f) : (L.nsmul s' n (reb e x)).1 = (L.nsmul s n x).1 := by
-  cases e; rfl
-
 variable {R' : Type u} [CommRing R'] (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
-
-theorem baseChangePointToBase_nsmul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (n : ℕ)
-    (x : SchemeHomOver t' (baseChangeStr ι f)) :
-    baseChangePointToBase ι ((L.baseChange ι).nsmul t' n x) = L.nsmul (t' ≫ ι) n (baseChangePointToBase ι x) := by
-  induction n with
-  | zero => rw [nsmul_zero, nsmul_zero, baseChangePointToBase_one]
-  | succ n ih => rw [nsmul_succ, nsmul_succ, baseChangePointToBase_mul, ih]
-
-theorem schemeNsmul_baseChange (n : ℕ) :
-    (L.baseChange ι).schemeNsmul n = (NeronSpecialFibreInfra.fibreRestrictAlong ι f f (nsmulOver L n)).1 := by
-  apply pullback.hom_ext
-  ·
-    rw [NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst]
-    have h1 : (L.baseChange ι).schemeNsmul n ≫ pullback.fst f ι =
-        (L.nsmul (pullback.snd f ι ≫ ι) n (baseChangePointToBase ι (idPoint (f := baseChangeStr ι f)))).1 := by
-      rw [← baseChangePointToBase_nsmul]; rfl
-    have h2 : pullback.fst f ι ≫ (nsmulOver L n).1 =
-        (L.nsmul (pullback.fst f ι ≫ f) n ⟨pullback.fst f ι, rfl⟩).1 :=
-      comp_schemeNsmul L n ⟨pullback.fst f ι, rfl⟩
-    have h3 : baseChangePointToBase ι (idPoint (f := baseChangeStr ι f)) =
-        reb (pullback.condition) ⟨pullback.fst f ι, rfl⟩ :=
-      Subtype.ext (Category.id_comp _)
-    rw [h1, h2, h3, nsmul_reb_coe]
-  · rw [NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd]
-    exact (L.baseChange ι).schemeNsmul_over n
-
-theorem isPullback_schemeNsmul_baseChange (n : ℕ) :
-    IsPullback ((L.baseChange ι).schemeNsmul n) (pullback.fst f ι) (pullback.fst f ι) (L.schemeNsmul n) := by
-  rw [schemeNsmul_baseChange]
-  have sq : IsPullback (pullback.snd f ι) (pullback.fst f ι) ι f := (IsPullback.of_hasPullback f ι).flip
-  refine IsPullback.of_right (h₁₂ := pullback.snd f ι) (h₂₂ := f) (v₁₃ := ι) ?_ ?_ sq
-  · rw [NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_snd]
-    change IsPullback (pullback.snd f ι) (pullback.fst f ι) ι (L.schemeNsmul n ≫ f)
-    rw [L.schemeNsmul_over]
-    exact sq
-  · exact NeronSpecialFibreInfra.fibreRestrictAlong_coe_comp_fst ι f f (nsmulOver L n)
 
 end GoodReductionJacobian.RelativeGroupLaw.CH2
 
@@ -135,9 +81,6 @@ theorem comp_eq_cst (σ : SchemeHomOver (𝟙 (shBase A)) F.gN) {T : Scheme.{0}}
 
 def transl (σ : SchemeHomOver (𝟙 (shBase A)) F.gN) : F.Nfull ⟶ F.Nfull :=
   (F.LN.mul F.gN ⟨𝟙 F.Nfull, Category.id_comp F.gN⟩ (cst F σ F.gN)).1
-
-theorem transl_over (σ : SchemeHomOver (𝟙 (shBase A)) F.gN) : transl F σ ≫ F.gN = F.gN :=
-  (F.LN.mul F.gN ⟨𝟙 F.Nfull, Category.id_comp F.gN⟩ (cst F σ F.gN)).2
 
 theorem comp_transl (σ : SchemeHomOver (𝟙 (shBase A)) F.gN) {T : Scheme.{0}} {t : T ⟶ shBase A} (z : SchemeHomOver t F.gN) :
     z.1 ≫ transl F σ = (F.LN.mul t z (cst F σ t)).1 := by

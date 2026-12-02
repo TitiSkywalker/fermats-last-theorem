@@ -440,11 +440,6 @@ theorem mem_WP'_of_F'_ne_zero {P : Set (AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 
     w ∈ WP' K L D σ φ P :=
   ⟨actU K L D σ w, mem_WP_of_F_ne_zero K L D σ φ hxy h, actU_inv_apply K L D σ w⟩
 
-theorem F'_eq_zero_of_not_mem_RP {P : Set (AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L)} {x y : AdelicGL2 (𝓞 L) L}
-    (hxy : (x, y) ∈ P) {r : Lˣ × L} (hr : r ∉ RP K L D σ φ P) (w : (AdeleRing (𝓞 L) L)ˣ) :
-    F' K L D σ φ x y r w = 0 :=
-  F_eq_zero_of_not_mem_RP K L D σ φ hxy hr _
-
 theorem finite_setOf_princ_mul_mem {W : Set (AdeleRing (𝓞 L) L)ˣ} (hW : IsCompact W)
     {N : Set (AdeleRing (𝓞 L) L)ˣ} (hN : IsCompact N) : {u : Lˣ | ∃ z ∈ N, princ L u * z ∈ W}.Finite := by
   have hC : IsCompact ((fun p : (AdeleRing (𝓞 L) L)ˣ × (AdeleRing (𝓞 L) L)ˣ => p.1 * p.2⁻¹) '' (W ×ˢ N)) :=

@@ -49,128 +49,12 @@ section Algebra
 
 variable {A : Type*} [CommRing A]
 
-theorem entries_of_commute (g X : Matrix (Fin 2) (Fin 2) A) (h : X * g = g * X) (u : A)
-    (hu : u * ((g 0 0 - g 1 1) ^ 2 + 4 * g 0 1 * g 1 0) = 1) :
-    X 0 1 = u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1)) * g 0 1 ∧
-    X 1 0 = u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1)) * g 1 0 ∧
-    X 0 0 - X 1 1 = u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1)) * (g 0 0 - g 1 1) := by
-  have e00 := congr_fun (congr_fun h 0) 0
-  have e01 := congr_fun (congr_fun h 0) 1
-  have e10 := congr_fun (congr_fun h 1) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10
-  refine ⟨?_, ?_, ?_⟩
-  · linear_combination (-(X 0 1)) * hu + (-(u * (g 0 0 - g 1 1))) * e01
-  · linear_combination (-(X 1 0)) * hu + (u * (g 0 0 - g 1 1)) * e10 +
-      (-(4 * u * g 1 0)) * e00
-  · linear_combination (-(X 0 0 - X 1 1)) * hu + (4 * u * g 1 0) * e01
-
-theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : AutomorphicForm.IsRegularSemisimple γ)
-    {s t : GL (Fin 2) A} (hs : s ∈ Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)))
-    (ht : t ∈ Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) : s * t = t * s := by
-  rw [Subgroup.mem_centralizer_singleton_iff] at hs ht
-  obtain ⟨u, hu⟩ := IsUnit.exists_left_inv hγ
-  set g : Matrix (Fin 2) (Fin 2) A := (γ : Matrix (Fin 2) (Fin 2) A) with hg
-  have hu' : u * ((g 0 0 - g 1 1) ^ 2 + 4 * g 0 1 * g 1 0) = 1 := by
-    rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hu
-    linear_combination hu
-  have hsX : (s : Matrix (Fin 2) (Fin 2) A) * g = g * s := by
-    simpa [hg] using congrArg Units.val hs
-  have htX : (t : Matrix (Fin 2) (Fin 2) A) * g = g * t := by
-    simpa [hg] using congrArg Units.val ht
-  obtain ⟨a1, a2, a3⟩ := entries_of_commute g s hsX u hu'
-  obtain ⟨b1, b2, b3⟩ := entries_of_commute g t htX u hu'
-  set X : Matrix (Fin 2) (Fin 2) A := (s : Matrix (Fin 2) (Fin 2) A)
-  set Y : Matrix (Fin 2) (Fin 2) A := (t : Matrix (Fin 2) (Fin 2) A)
-  set p := u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1))
-  set q := u * (4 * g 1 0 * Y 0 1 + (g 0 0 - g 1 1) * (Y 0 0 - Y 1 1))
-  apply Units.ext
-  change X * Y = Y * X
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two, Fin.zero_eta,
-    Fin.mk_one]
-  · linear_combination (Y 1 0) * a1 + (p * g 0 1) * b2 - (X 1 0) * b1 - (q * g 0 1) * a2
-  · linear_combination (X 0 0 - X 1 1) * b1 + (q * g 0 1) * a3 - (Y 0 0 - Y 1 1) * a1 -
-      (p * g 0 1) * b3
-  · linear_combination (Y 0 0 - Y 1 1) * a2 + (p * g 1 0) * b3 - (X 0 0 - X 1 1) * b2 -
-      (q * g 1 0) * a3
-  · linear_combination (Y 0 1) * a2 + (p * g 1 0) * b1 - (X 0 1) * b2 - (q * g 1 0) * a1
-
 end Algebra
 
 section Twist
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] [Algebra K A]
   (σ : L ≃ₐ[K] L)
-
-theorem sigmaTensor_iterate (k : ℕ) (y : L ⊗[K] A) :
-    (AutomorphicForm.sigmaTensor K L A σ)^[k] y =
-      Algebra.TensorProduct.map (σ ^ k).toAlgHom (AlgHom.id K A) y := by
-  induction k generalizing y with
-  | zero =>
-      simp only [Function.iterate_zero, id_eq, pow_zero]
-      induction y using TensorProduct.induction_on with
-      | zero => simp
-      | tmul a b => simp [Algebra.TensorProduct.map_tmul]
-      | add x y hx hy => rw [map_add, ← hx, ← hy]
-  | succ k ih =>
-      rw [Function.iterate_succ_apply', ih]
-      induction y using TensorProduct.induction_on with
-      | zero => simp
-      | tmul a b =>
-          simp [AutomorphicForm.sigmaTensor, Algebra.TensorProduct.map_tmul, pow_succ',
-            AlgEquiv.mul_apply]
-      | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
-
-theorem sigmaGL_iterate_finrank (hσ : σ ^ Module.finrank K L = 1) (x : GL (Fin 2) (L ⊗[K] A)) :
-    (AutomorphicForm.sigmaGL K L A σ)^[Module.finrank K L] x = x := by
-  have hentry : ∀ (k : ℕ) (x : GL (Fin 2) (L ⊗[K] A)) (i j : Fin 2),
-      ((AutomorphicForm.sigmaGL K L A σ)^[k] x) i j = (AutomorphicForm.sigmaTensor K L A σ)^[k] (x i j) := by
-    intro k
-    induction k with
-    | zero => intro x i j; rfl
-    | succ k ih =>
-        intro x i j
-        rw [Function.iterate_succ_apply', Function.iterate_succ_apply', AutomorphicForm.sigmaGL,
-          Matrix.GeneralLinearGroup.map_apply, ← AutomorphicForm.sigmaGL, ih]
-  apply Units.ext
-  ext i j
-  rw [hentry, sigmaTensor_iterate, hσ]
-  induction (x i j) using TensorProduct.induction_on with
-  | zero => simp
-  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
-  | add x y hx hy => rw [map_add, hx, hy]
-
-theorem twistedCentralizer_le_centralizer_normString (hσ : σ ^ Module.finrank K L = 1)
-    (δ : GL (Fin 2) (L ⊗[K] A)) :
-    AutomorphicForm.twistedCentralizer K L A σ δ ≤
-      Subgroup.centralizer ({AutomorphicForm.normString K L A σ δ} : Set (GL (Fin 2) (L ⊗[K] A))) := by
-  intro t ht
-  set s := AutomorphicForm.sigmaGL K L A σ with hs
-  have htδ : t * δ = δ * s t := by
-    have h := (AutomorphicForm.mem_sigmaCentralizer_iff).1 ht
-    rw [← hs] at h
-    exact mul_inv_eq_iff_eq_mul.1 h
-  have hmul : ∀ (k : ℕ) (x y : GL (Fin 2) (L ⊗[K] A)), s^[k] (x * y) = s^[k] x * s^[k] y := by
-    intro k
-    induction k with
-    | zero => intro x y; rfl
-    | succ k ih => intro x y; simp only [Function.iterate_succ_apply', ih, map_mul]
-
-  have hP : ∀ k : ℕ, t * ((List.range k).map fun i => s^[i] δ).prod =
-      ((List.range k).map fun i => s^[i] δ).prod * s^[k] t := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-        rw [List.range_succ, List.map_append, List.prod_append, List.map_singleton,
-          List.prod_singleton, ← mul_assoc, ih, mul_assoc, mul_assoc]
-        congr 1
-        have h1 : s^[k] t * s^[k] δ = s^[k] (t * δ) := (hmul k t δ).symm
-        rw [h1, htδ, hmul, ← Function.iterate_succ_apply s k t]
-  rw [Subgroup.mem_centralizer_singleton_iff]
-  have h := hP (Module.finrank K L)
-  rw [sigmaGL_iterate_finrank K L A σ hσ] at h
-  exact h
 
 end Twist
 
@@ -182,37 +66,6 @@ theorem t2Space_GL [T2Space A] : T2Space (GL (Fin 2) A) := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) A) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → A))
   exact Units.isEmbedding_embedProduct.t2Space
 
-theorem secondCountableTopology_GL [SecondCountableTopology A] :
-    SecondCountableTopology (GL (Fin 2) A) := by
-  haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) A) :=
-    inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → A))
-  haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) A)ᵐᵒᵖ :=
-    MulOpposite.opHomeomorph.symm.isInducing.secondCountableTopology
-  exact Units.isEmbedding_embedProduct.isInducing.secondCountableTopology
-
-theorem locallyCompactSpace_GL [T2Space A] [LocallyCompactSpace A] :
-    LocallyCompactSpace (GL (Fin 2) A) := by
-  haveI : T2Space (Matrix (Fin 2) (Fin 2) A) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → A))
-  haveI : LocallyCompactSpace (Matrix (Fin 2) (Fin 2) A) :=
-    inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → A))
-  exact Units.isClosedEmbedding_embedProduct.locallyCompactSpace
-
-theorem isInvInvariant_of_comm [T2Space A] [LocallyCompactSpace A] [SecondCountableTopology A]
-    (T : Subgroup (GL (Fin 2) A)) (hT : IsClosed (T : Set (GL (Fin 2) A)))
-    (hcomm : ∀ s t : T, s * t = t * s) [MeasurableSpace T] [BorelSpace T]
-    (τ : Measure T) [τ.IsHaarMeasure] : τ.IsInvInvariant := by
-  haveI := t2Space_GL A
-  haveI := secondCountableTopology_GL A
-  haveI := locallyCompactSpace_GL A
-  letI : CommGroup T := { mul_comm := hcomm }
-  haveI : LocallyCompactSpace T := hT.isClosedEmbedding_subtypeVal.locallyCompactSpace
-  haveI : SecondCountableTopology T :=
-    (Topology.IsInducing.subtypeVal : Topology.IsInducing (Subtype.val : T → GL (Fin 2) A)).secondCountableTopology
-  haveI : PseudoMetrizableSpace T := PseudoMetrizableSpace.of_regularSpace_secondCountableTopology T
-  haveI : SigmaCompactSpace T := sigmaCompactSpace_of_locallyCompact_secondCountable
-  haveI : τ.InnerRegular := inferInstance
-  exact Measure.IsHaarMeasure.isInvInvariant_of_innerRegular τ
-
 end Topology
 
 section TensorTopology
@@ -220,62 +73,11 @@ section TensorTopology
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A]
 
-theorem secondCountableTopology_tensor [SecondCountableTopology A] :
-    SecondCountableTopology (L ⊗[K] A) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L A
-  let ι := Module.Free.ChooseBasisIndex A (L ⊗[K] A)
-  haveI : Fintype ι := Module.Free.ChooseBasisIndex.fintype A (L ⊗[K] A)
-  let b : Module.Basis ι A (L ⊗[K] A) := Module.Free.chooseBasis A (L ⊗[K] A)
-  let e : (L ⊗[K] A) ≃ₗ[A] (ι → A) := b.equivFun
-  have h1 : Continuous e := IsModuleTopology.continuous_of_linearMap e.toLinearMap
-  have h2 : Continuous e.symm := IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap
-  let eh : (L ⊗[K] A) ≃ₜ (ι → A) :=
-    { toEquiv := e.toEquiv, continuous_toFun := h1, continuous_invFun := h2 }
-  exact eh.isInducing.secondCountableTopology
-
-theorem continuous_sigmaTensor (σ : L ≃ₐ[K] L) : Continuous (AutomorphicForm.sigmaTensor K L A σ) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L A
-  have h := IsModuleTopology.continuous_of_linearMap
-    (TensorProduct.RightActions.AlgebraMap.baseChange K L L A σ.toAlgHom).toLinearMap
-  exact h
-
-theorem continuous_sigmaGL (σ : L ≃ₐ[K] L) : Continuous (AutomorphicForm.sigmaGL K L A σ) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L A
-  refine Continuous.units_map _ ?_
-  exact continuous_id.matrix_map (continuous_sigmaTensor K L A σ)
-
-theorem isClosed_twistedCentralizer [T2Space A] (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] A)) :
-    IsClosed ((AutomorphicForm.twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A))) := by
-  haveI := AutomorphicForm.isTopologicalGroup_tensorGL K L A
-  haveI := AutomorphicForm.t2Space_tensorGL K L A
-  haveI : T1Space (GL (Fin 2) (L ⊗[K] A)) := T2Space.t1Space
-  have hc : Continuous fun t : GL (Fin 2) (L ⊗[K] A) =>
-      t * δ * (AutomorphicForm.sigmaGL K L A σ t)⁻¹ :=
-    (continuous_id.mul continuous_const).mul (continuous_sigmaGL K L A σ).inv
-  have : ((AutomorphicForm.twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A))) =
-      (fun t : GL (Fin 2) (L ⊗[K] A) => t * δ * (AutomorphicForm.sigmaGL K L A σ t)⁻¹) ⁻¹' {δ} := by
-    ext t
-    exact AutomorphicForm.mem_sigmaCentralizer_iff
-  rw [this]
-  exact (isClosed_singleton).preimage hc
-
 end TensorTopology
 
 section Finrank
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] (σ : L ≃ₐ[K] L)
-
-theorem pow_finrank_eq_one [FiniteDimensional K L] : σ ^ Module.finrank K L = 1 := by
-  have h1 : orderOf σ ∣ Nat.card (L ≃ₐ[K] L) := orderOf_dvd_natCard σ
-  have h2 : Nat.card (L ≃ₐ[K] L) ∣ Module.finrank K L := by
-    have h := IntermediateField.finrank_fixedField_eq_card (⊤ : Subgroup (L ≃ₐ[K] L))
-    rw [Subgroup.card_top] at h
-    have := Module.finrank_mul_finrank K (IntermediateField.fixedField (⊤ : Subgroup (L ≃ₐ[K] L))) L
-    rw [h] at this
-    exact Dvd.intro_left _ this
-  exact orderOf_dvd_iff_pow_eq_one.1 (h1.trans h2)
 
 end Finrank
 
@@ -286,20 +88,10 @@ variable {A B : Type*} [CommRing A] [CommRing B]
 def IsDiag (g : GL (Fin 2) A) : Prop :=
   (g : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧ (g : Matrix (Fin 2) (Fin 2) A) 0 1 = 0
 
-theorem IsDiag.one : IsDiag (1 : GL (Fin 2) A) := by
-  constructor <;> simp
-
 theorem IsDiag.mul {g h : GL (Fin 2) A} (hg : IsDiag g) (hh : IsDiag h) : IsDiag (g * h) := by
   obtain ⟨hg1, hg2⟩ := hg
   obtain ⟨hh1, hh2⟩ := hh
   constructor <;> simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg1, hg2, hh1, hh2]
-
-theorem IsDiag.list_prod {l : List (GL (Fin 2) A)} (hl : ∀ g ∈ l, IsDiag g) : IsDiag l.prod := by
-  induction l with
-  | nil => simpa using IsDiag.one
-  | cons a l ih =>
-      rw [List.prod_cons]
-      exact (hl a (by simp)).mul (ih fun g hg => hl g (by simp [hg]))
 
 theorem IsDiag.map (f : A →+* B) {g : GL (Fin 2) A} (hg : IsDiag g) :
     IsDiag (Matrix.GeneralLinearGroup.map f g) := by
@@ -309,33 +101,6 @@ theorem IsDiag.map (f : A →+* B) {g : GL (Fin 2) A} (hg : IsDiag g) :
     rw [h1, map_zero]
   · show f ((g : Matrix (Fin 2) (Fin 2) A) 0 1) = 0
     rw [h2, map_zero]
-
-theorem IsDiag.of_commute_of_isRegularSemisimple {γ X : GL (Fin 2) A} (hγ : AutomorphicForm.IsRegularSemisimple γ)
-    (hγd : IsDiag γ) (h : X * γ = γ * X) : IsDiag X := by
-  obtain ⟨u, hu⟩ := IsUnit.exists_left_inv hγ
-  set g : Matrix (Fin 2) (Fin 2) A := (γ : Matrix (Fin 2) (Fin 2) A) with hg
-  have hu' : u * ((g 0 0 - g 1 1) ^ 2 + 4 * g 0 1 * g 1 0) = 1 := by
-    rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hu
-    linear_combination hu
-  have hXg : (X : Matrix (Fin 2) (Fin 2) A) * g = g * (X : Matrix (Fin 2) (Fin 2) A) := by
-    rw [hg, ← Units.val_mul, ← Units.val_mul, h]
-  obtain ⟨h01, h10, -⟩ := entries_of_commute g (X : Matrix (Fin 2) (Fin 2) A) hXg u hu'
-  obtain ⟨hγ10, hγ01⟩ := hγd
-  refine ⟨?_, ?_⟩
-  · rw [h10]; have : g 1 0 = 0 := by rw [hg]; exact hγ10
-    rw [this, mul_zero]
-  · rw [h01]; have : g 0 1 = 0 := by rw [hg]; exact hγ01
-    rw [this, mul_zero]
-
-theorem isRegularSemisimple_map' (f : A →+* B) {γ : GL (Fin 2) A}
-    (hγ : AutomorphicForm.IsRegularSemisimple γ) :
-    AutomorphicForm.IsRegularSemisimple (Matrix.GeneralLinearGroup.map (n := Fin 2) f γ) := by
-  unfold AutomorphicForm.IsRegularSemisimple at hγ ⊢
-  have hval : ((Matrix.GeneralLinearGroup.map (n := Fin 2) f γ : GL (Fin 2) B) :
-      Matrix (Fin 2) (Fin 2) B) = f.mapMatrix (γ : Matrix (Fin 2) (Fin 2) A) := rfl
-  rw [hval, ← RingHom.map_det, RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace]
-  have h := hγ.map f
-  rwa [map_sub, map_pow, map_mul, map_ofNat] at h
 
 end Diag
 
@@ -363,9 +128,6 @@ theorem scalar_comm (n : Type*) [Fintype n] [DecidableEq n] (z : Aˣ) (g : GL n 
     ext i j
     simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal, Matrix.one_apply, Matrix.smul_apply]
   rw [this, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
-
-theorem isDiag_scalar (z : Aˣ) : IsDiag (Matrix.GeneralLinearGroup.scalar (Fin 2) z) := by
-  constructor <;> simp [Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
 
 theorem isDiag_diagUnits2 (x y : Aˣ) : IsDiag (diagUnits2 x y) := by
   constructor <;> simp [diagUnits2]
@@ -504,56 +266,13 @@ open AutomorphicForm TorusUnfoldAux
 
 variable {A B : Type*} [CommRing A] [CommRing B]
 
-theorem diagUnits2_mul (x y x' y' : Aˣ) : diagUnits2 x y * diagUnits2 x' y' = diagUnits2 (x * x') (y * y') := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagUnits2, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem diagUnits2_self (x : Aˣ) : diagUnits2 x x = Matrix.GeneralLinearGroup.scalar (Fin 2) x := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagUnits2, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
-
 theorem diagUnits2_one : diagUnits2 (1 : Aˣ) 1 = 1 := by
   apply Units.ext
   ext i j
   fin_cases i <;> fin_cases j <;> simp [diagUnits2]
 
-theorem map_diagUnits2 (f : A →+* B) (x y : Aˣ) :
-    Matrix.GeneralLinearGroup.map f (diagUnits2 x y) = diagUnits2 (Units.map (f : A →* B) x) (Units.map (f : A →* B) y) := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.map_apply, diagUnits2]
-
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-
-include D in
-
-theorem centralScalar_beta (a : (AdeleRing (𝓞 K) K)ˣ) :
-    centralScalar (𝓞 L) L (Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a) =
-      baseChangeGL K L (toTensorGL K L (AdeleRing (𝓞 K) K) (diagUnits2 a a)) := by
-  rw [baseChangeGL_toTensorGL_eq_map_beta K L D, map_diagUnits2, diagUnits2_self]
-  rfl
-
-include D in
-
-theorem stepE_alg (u : (AdeleRing (𝓞 L) L)ˣ) (a' a : (AdeleRing (𝓞 K) K)ˣ) (q : AdelicGL2 (𝓞 L) L) :
-    (baseChangeGLEquiv K L).symm
-        (centralScalar (𝓞 L) L (Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a' * u) *
-          baseChangeGL K L (toTensorGL K L (AdeleRing (𝓞 K) K) (diagUnits2 a 1)) * q) =
-      toTensorGL K L (AdeleRing (𝓞 K) K) (diagUnits2 (a' * a) a') *
-        (baseChangeGLEquiv K L).symm (centralScalar (𝓞 L) L u * q) := by
-  rw [map_mul (centralScalar (𝓞 L) L), centralScalar_beta K L D, mul_assoc _ (centralScalar (𝓞 L) L u),
-    scalar_comm_centralScalar, ← mul_assoc]
-  rw [← map_mul (baseChangeGL K L), ← map_mul (toTensorGL K L (AdeleRing (𝓞 K) K)), diagUnits2_mul, mul_one,
-    mul_assoc, map_mul ((baseChangeGLEquiv K L).symm)]
-  congr 1
-  rw [← baseChangeGLEquiv_apply, ContinuousMulEquiv.symm_apply_apply]
-where
-  scalar_comm_centralScalar : centralScalar (𝓞 L) L u * baseChangeGL K L (toTensorGL K L (AdeleRing (𝓞 K) K) (diagUnits2 a 1)) =
-      baseChangeGL K L (toTensorGL K L (AdeleRing (𝓞 K) K) (diagUnits2 a 1)) * centralScalar (𝓞 L) L u :=
-    scalar_comm (Fin 2) u _
 
 theorem stepE_guard (t : GL (Fin 2) L) (ht₁ : (t : Matrix (Fin 2) (Fin 2) L) 1 0 = 0)
     (ht₂ : (t : Matrix (Fin 2) (Fin 2) L) 0 1 = 0)
@@ -592,10 +311,6 @@ def diagEmb (p : Rˣ × Rˣ) : GL (Fin 2) R := diagUnits2 p.1 p.2
 
 theorem coe_diagEmb (p : Rˣ × Rˣ) :
     ((diagEmb R p : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = !![(p.1 : R), 0; 0, (p.2 : R)] := rfl
-
-theorem coe_inv_diagEmb (p : Rˣ × Rˣ) :
-    (((diagEmb R p)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
-      !![((p.1⁻¹ : Rˣ) : R), 0; 0, ((p.2⁻¹ : Rˣ) : R)] := rfl
 
 theorem continuous_diagEmb : Continuous (diagEmb R) := by
   rw [Units.continuous_iff]
@@ -672,11 +387,6 @@ theorem isClosedEmbedding_diagEmb [T1Space R] : IsClosedEmbedding (diagEmb R) :=
   rw [range_diagEmb]
   have h1 : Continuous fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) := Units.continuous_val
   exact (isClosed_singleton.preimage (h1.matrix_elem 1 0)).inter (isClosed_singleton.preimage (h1.matrix_elem 0 1))
-
-def shear [IsTopologicalRing R] : Rˣ × Rˣ ≃ₜ Rˣ × Rˣ :=
-  (Homeomorph.shearMulRight Rˣ).trans (Homeomorph.prodComm Rˣ Rˣ)
-
-theorem shear_apply (p : Rˣ × Rˣ) : shear R p = (p.1 * p.2, p.1) := rfl
 
 end Diag
 
@@ -756,52 +466,6 @@ theorem symm_centralScalar_beta_mul (u : (AdeleRing (𝓞 L) L)ˣ) (a' a : (Adel
     rw [map_mul, mul_assoc (AutomorphicForm.centralScalar (𝓞 L) L _), ← centralScalar_comm L u, ← mul_assoc,
       centralScalar_beta_mul_bc_diag, mul_assoc]
   rw [h1, map_mul, ← hbcE, ContinuousMulEquiv.symm_apply_apply]
-
-theorem fixed_AK [IsGalois K L] (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (AK : Subgroup (AdeleRing (𝓞 L) L)ˣ)
-    (hAK : ∀ z : (AdeleRing (𝓞 L) L)ˣ, z ∈ AK ↔ ∃ a : (AdeleRing (𝓞 K) K)ˣ, z = Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a)
-    (b : (AdeleRing (𝓞 L) L)ˣ) (hb : b ∈ AK) (u : (AdeleRing (𝓞 L) L)ˣ) :
-    D.unitsAct σ (b * u) * (b * u)⁻¹ = D.unitsAct σ u * u⁻¹ := by
-  obtain ⟨-, hfix, -, -⟩ :=
-    M4aHerbrand.GenuineDescent.injective_beta_and_fixed_iff_and_h90_and_prod_unitsAct_eq_idelicNorm K L D
-  obtain ⟨a, rfl⟩ := (hAK b).1 hb
-  have hβ : D.unitsAct σ (Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a) = Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a := ((hfix _).2 ⟨a, rfl⟩) σ
-  rw [map_mul, hβ, mul_inv_rev]
-  calc Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a * D.unitsAct σ u * (u⁻¹ * (Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a)⁻¹)
-      = D.unitsAct σ u * u⁻¹ * (Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a * (Units.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β.toMonoidHom a)⁻¹) := by
-        simp only [mul_comm, mul_left_comm, mul_assoc]
-    _ = D.unitsAct σ u * u⁻¹ := by rw [mul_inv_cancel, mul_one]
-
-theorem H90_fold {X : Type*} [MeasurableSpace X] (ν : Measure X) {Y : Type*} [MeasurableSpace Y] (μN : Measure Y)
-    (F : X → ℂ) (G : Y → ℂ) (cN : ℝ) (hcN : 0 < cN)
-    (h : ∫ n, G n ∂μN = cN * ∫ x, F x ∂ν) :
-    ∫ x, F x ∂ν = ((cN⁻¹ : ℝ) : ℂ) * ∫ n, G n ∂μN := by
-  rw [h, ← mul_assoc]
-  have : ((cN⁻¹ : ℝ) : ℂ) * (cN : ℂ) = 1 := by
-    rw [Complex.ofReal_inv, inv_mul_cancel₀]
-    exact_mod_cast hcN.ne'
-  rw [this, one_mul]
-
-theorem AK_unfold [MeasurableSpace (AdeleRing (𝓞 L) L)ˣ] [BorelSpace (AdeleRing (𝓞 L) L)ˣ]
-    (νZL : Measure (AdeleRing (𝓞 L) L)ˣ) [νZL.IsHaarMeasure]
-    (AK : Subgroup (AdeleRing (𝓞 L) L)ˣ) (hAKc : IsClosed (AK : Set (AdeleRing (𝓞 L) L)ˣ))
-    (μAK : Measure AK) [μAK.IsHaarMeasure]
-    (G : (AdeleRing (𝓞 L) L)ˣ → ℂ) (hGm : Measurable G) (hGi : Integrable G νZL) :
-    ∫ z, G z ∂νZL = ∫ q : MulAction.orbitRel.Quotient AK (AdeleRing (𝓞 L) L)ˣ,
-      (∫ b : AK, G ((b : (AdeleRing (𝓞 L) L)ˣ) * q.out) ∂μAK) ∂(HaarQuotient.measure νZL AK μAK) := by
-  haveI : SecondCountableTopology (AdeleRing (𝓞 L) L) := NumberField.AdeleRing.secondCountableTopology L
-  haveI : SecondCountableTopology (AdeleRing (𝓞 L) L)ᵐᵒᵖ := MulOpposite.opHomeomorph.symm.secondCountableTopology
-  haveI : SecondCountableTopology (AdeleRing (𝓞 L) L)ˣ := Units.isEmbedding_embedProduct.secondCountableTopology
-  haveI : SigmaCompactSpace (AdeleRing (𝓞 L) L)ˣ := sigmaCompactSpace_of_locallyCompact_secondCountable
-  haveI : SigmaFinite νZL := Measure.IsHaarMeasure.sigmaFinite _
-  haveI : μAK.IsMulRightInvariant := by
-    refine ⟨fun g => ?_⟩
-    have h : (fun t : AK => t * g) = fun t => g * t := funext fun t => mul_comm t g
-    rw [h]
-    exact map_mul_left_eq_self μAK g
-  obtain ⟨-, -, h⟩ := HaarQuotient.integrable_integral_comp_mul_out_and_integral_eq_integral_integral_comp_mul_out
-    νZL AK hAKc μAK G hGm hGi.2
-  exact h
 
 theorem isClosedEmbedding_toTensorGL_diagUnits2 :
     IsClosedEmbedding (fun p : (AdeleRing (𝓞 K) K)ˣ × (AdeleRing (𝓞 K) K)ˣ =>

@@ -620,10 +620,6 @@ namespace CompNu
     range_stalk_eq := h.2.2.1.choose_spec.2
     finset_subset_affineOpen := h.2.2.2 }
 
-theorem curveModelOfGlued_C (K : Type) [Field K] [Infinite K] [PerfectField K] {L : Type} [Field L] [Algebra K L]
-    (t : L) [Fact (t ≠ 0)] (ht : Transcendental K t) [FiniteDimensional ↥K⟮t⟯ L]
-    [Algebra.IsSeparable ↥K⟮t⟯ L] : (curveModelOfGlued K t ht).C = CurveModel.glued K t := rfl
-
 end CompNu
 
 end

@@ -145,15 +145,6 @@ theorem pairs_decomposition {α : Type*} [DecidableEq α] (S : Finset α) :
       · exact hl'S t ht
     · rw [List.map_cons, List.sum_cons, ← hl', hD', hE]; abel
 
-theorem not_mem_range_of_forall_not_mem_range_fst {X C₁ C₂ T : Scheme.{u}} (i₁ : C₁ ⟶ X) (i₂ : C₂ ⟶ X) (c : T ⟶ C₁)
-    (h : ∀ t, c.base t ∉ Set.range (pullback.fst i₁ i₂).base) (t : T) : (c ≫ i₁).base t ∉ Set.range i₂.base := by
-  rintro ⟨w, hw⟩
-  apply h t
-  rw [Scheme.Pullback.range_fst]
-  refine ⟨w, ?_⟩
-  rw [Scheme.Hom.comp_base, TopCat.comp_app] at hw
-  exact hw
-
 theorem not_mem_range_of_forall_not_mem_range_snd {X C₁ C₂ T : Scheme.{u}} (i₁ : C₁ ⟶ X) (i₂ : C₂ ⟶ X) (c : T ⟶ C₂)
     (h : ∀ t, c.base t ∉ Set.range (pullback.snd i₁ i₂).base) (t : T) : (c ≫ i₂).base t ∉ Set.range i₁.base := by
   rintro ⟨w, hw⟩

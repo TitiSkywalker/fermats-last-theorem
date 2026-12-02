@@ -26,21 +26,6 @@ open AlgebraicCurve IsLocalRing ModularCurve
 
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ}
 
-theorem poles_mul (E : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) (U : ↥(xHFunctionFieldBar M H)) (hU0 : U ≠ 0)
-    (T : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) → Prop)
-    (hUint : ∀ W, T W → 0 ≤ W.ord U)
-    (hUT : ∀ W, 0 < E W → T W → E W ≤ W.ord U)
-    (f : ↥(xHFunctionFieldBar M H)) (hf : f ∈ riemannRochSpace E) (hf0 : f ≠ 0)
-    (W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) (hW : W.ord (U * f) < 0) : ¬ T W := by
-  intro hT
-  have hU : 0 ≤ W.ord U := hUint W hT
-  rw [W.ord_mul hU0 hf0] at hW
-  rcases (mem_riemannRochSpace_iff.mp hf) W with h | h
-  · exact hf0 h
-  · have hEW : 0 < E W := by omega
-    have h2 := hUT W hEW hT
-    omega
-
 set_option maxHeartbeats 6400000 in
 
 theorem hint (A : ValuationSubring (AlgebraicClosure ℚ)) (S : Set (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))

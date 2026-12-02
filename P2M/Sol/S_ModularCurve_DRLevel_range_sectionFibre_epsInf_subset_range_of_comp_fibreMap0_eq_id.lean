@@ -53,14 +53,6 @@ theorem ringHom_ext_zp {P : Type*} [Semiring P] (f g : ℤp →+* P) : f = g := 
   haveI : IsLocalization.AtPrime ℤp (Ideal.span {(p : ℤ)}) := GaloisRep.isLocalization_ratLocalizedAt Fact.out
   exact IsLocalization.ringHom_ext (Ideal.span {(p : ℤ)}).primeCompl (RingHom.ext_int _ _)
 
-def algHomOfRingHom {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤp A] [Algebra ℤp B] (f : A →+* B) :
-    A →ₐ[ℤp] B :=
-  { f with
-    commutes' := fun c => RingHom.congr_fun (ringHom_ext_zp (p := p) (f.comp (algebraMap ℤp A)) (algebraMap ℤp B)) c }
-
-theorem algHomOfRingHom_apply {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤp A] [Algebra ℤp B]
-    (f : A →+* B) (a : A) : algHomOfRingHom (p := p) f a = f a := rfl
-
 def tensorAddHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
     (F : A →+* L) (G : M →+* L) : A ⊗[ℤp] M →+ L :=
   TensorProduct.liftAddHom
@@ -322,68 +314,6 @@ theorem jqModC_sub_pow_ne_zero (K : Type) [Field K] : jqModC K - jqModC K ^ (p *
     nlinarith
   push_cast at this
   linarith
-
-theorem kerRetr (hpN : ¬ p ∣ N)
-    (ι : ↥(chartAlgFin N p) →ₐ[ℤp] ↥(chartAlgFin (N * p) p))
-    (hι : ∀ b, (((ι b : ↥(chartAlgFin (N * p) p)) : ↥(modularFunctionFieldFull (N * p))) : LaurentSeries ℚ) =
-      ((b : ↥(modularFunctionFieldFull N)) : LaurentSeries ℚ))
-    (w : ↥(chartAlgFin (N * p) p) ≃ₐ[ℤp] ↥(chartAlgFin (N * p) p))
-    (hw : ∀ b, ((w b : ↥(chartAlgFin (N * p) p)) : ↥(modularFunctionFieldFull (N * p))) =
-      atkinLehnerInvolutionFull N p (b : ↥(modularFunctionFieldFull (N * p))))
-    (σ₀ : κ ⊗[ℤp] ↥(chartAlgFin (N * p) p) →ₐ[κ] κ ⊗[ℤp] ↥(chartAlgFin N p))
-    (h0 : ∀ z, σ₀ (Algebra.TensorProduct.map (AlgHom.id κ κ) ι z) = z)
-    (𝔭 : Ideal ↥(chartAlgFin (N * p) p))
-    (h𝔭 : 𝔭 ∈ (Ideal.span {((p : ℕ) : ↥(chartAlgFin (N * p) p))}).minimalPrimes) :
-    Ideal.map (Algebra.TensorProduct.includeRight : ↥(chartAlgFin (N * p) p) →ₐ[ℤp] κ ⊗[ℤp] ↥(chartAlgFin (N * p) p)) 𝔭
-        ≤ RingHom.ker σ₀.toRingHom ↔
-      w (ι (jChartFin N p)) - ι (jChartFin N p) ^ p ∈ 𝔭 := by
-  haveI : IsDomain (κ ⊗[ℤp] ↥(chartAlgFin N p)) := isDomain_tensor_chartAlgFin N κ hpN
-  haveI : CharP (AlgebraicClosure κ) p :=
-    charP_of_injective_algebraMap (algebraMap κ (AlgebraicClosure κ)).injective p
-  obtain ⟨θ, hθ1, hpin, hne, hmin, hfrob, -⟩ :=
-    exists_ringHom_laurentSeries_pair_chartAlgFin_mul_frobenius_of_not_dvd N p hpN ι hι w hw (AlgebraicClosure κ)
-
-  let σ : Fin 2 → (κ ⊗[ℤp] ↥(chartAlgFin (N * p) p) →ₐ[κ] κ ⊗[ℤp] ↥(chartAlgFin N p)) := fun _ => σ₀
-  haveI hP : (RingHom.ker (σ 0).toRingHom).IsPrime := RingHom.ker_isPrime _
-
-  have hj1 : (((ι (jChartFin N p) : ↥(chartAlgFin (N * p) p)) : ↥(modularFunctionFieldFull (N * p))) :
-      LaurentSeries ℚ) = jq := by rw [hι]; rfl
-  have hj2 : (((jChartFin (N * p) p : ↥(chartAlgFin (N * p) p)) : ↥(modularFunctionFieldFull (N * p))) :
-      LaurentSeries ℚ) = jq := rfl
-  have hιj : ι (jChartFin N p) = jChartFin (N * p) p := Subtype.ext (Subtype.ext (hj1.trans hj2.symm))
-
-  have hww : ∀ c, w (w c) = c := by
-    obtain ⟨w', hw', hww'⟩ := exists_algEquiv_chartAlgFin_mul_eq_atkinLehnerInvolutionFull N p hpN
-    have he : ∀ c, w c = w' c := fun c => Subtype.ext (by rw [hw, hw'])
-    intro c
-    rw [he, he]
-    exact AlgEquiv.congr_fun hww' c
-
-  have hu0 : w (ι (jChartFin N p)) - ι (jChartFin N p) ^ p ∈ RingHom.ker (θ 0) := by
-    rw [RingHom.mem_ker, map_sub, map_pow, hfrob, sub_self]
-  have hθj : θ 0 (jChartFin (N * p) p) = jqModC (AlgebraicClosure κ) := by
-    rw [hpin (jChartFin (N * p) p) (jqModC ℤ)]
-    · exact coeffMap_jqModC (Int.castRingHom (AlgebraicClosure κ))
-    · show jq = _
-      rw [coeffMap_jqModC, jqModC_rat]
-  have hu1 : w (ι (jChartFin N p)) - ι (jChartFin N p) ^ p ∉ RingHom.ker (θ 1) := by
-    rw [RingHom.mem_ker, hθ1, map_sub, map_pow, hww, map_sub, map_pow, hfrob, hιj, hθj, ← pow_mul]
-    exact jqModC_sub_pow_ne_zero (p := p) (AlgebraicClosure κ)
-
-  have hnot1 : ¬ Ideal.map (Algebra.TensorProduct.includeRight : ↥(chartAlgFin (N * p) p) →ₐ[ℤp]
-      κ ⊗[ℤp] ↥(chartAlgFin (N * p) p)) (RingHom.ker (θ 1)) ≤ RingHom.ker (σ 0).toRingHom :=
-    fun hI1 => case_one_false N κ ι hι w σ h0 (AlgebraicClosure κ) θ hθ1 hpin hfrob hI1
-
-  have hyes0 : Ideal.map (Algebra.TensorProduct.includeRight : ↥(chartAlgFin (N * p) p) →ₐ[ℤp]
-      κ ⊗[ℤp] ↥(chartAlgFin (N * p) p)) (RingHom.ker (θ 0)) ≤ RingHom.ker (σ 0).toRingHom :=
-    (hP.mul_le.mp (map_ker_mul_map_ker_le N κ θ hmin (RingHom.ker (σ 0).toRingHom))).resolve_right hnot1
-
-  have h𝔭' : 𝔭 = RingHom.ker (θ 0) ∨ 𝔭 = RingHom.ker (θ 1) := by
-    rw [hmin] at h𝔭
-    simpa only [Set.mem_insert_iff, Set.mem_singleton_iff] using h𝔭
-  rcases h𝔭' with rfl | rfl
-  · exact ⟨fun _ => hu0, fun _ => hyes0⟩
-  · exact ⟨fun h => (hnot1 h).elim, fun h => (hu1 h).elim⟩
 
 end KerRetr
 
@@ -784,41 +714,6 @@ scoped instance isOpenImmersion_cFin : IsOpenImmersion (cFin N q κ) := by
 
 scoped instance isOpenImmersion_cInf : IsOpenImmersion (cInf N q κ) := by
   rw [← (isPullback_cInf N q κ).isoPullback_hom_fst]; infer_instance
-
-theorem mem_range_cFin_iff (x : ↥(pullback (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ))))) :
-    x ∈ Set.range (cFin N q κ) ↔ pullback.fst (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ))) x ∈
-      Set.range (ιFin N q) := by
-  constructor
-  · rintro ⟨y, rfl⟩
-    rw [← Scheme.Hom.comp_apply, cFin_fst, Scheme.Hom.comp_apply]
-    exact ⟨_, rfl⟩
-  · intro hx
-    have H := isPullback_cFin N q κ
-    have hx' : x ∈ Set.range (pullback.fst (pullback.fst (igusaTo N q)
-        (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ)))) (ιFin N q)) := by
-      rw [Scheme.Pullback.range_fst]; exact hx
-    obtain ⟨t, rfl⟩ := hx'
-    exact ⟨H.isoPullback.inv t, by rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst]⟩
-
-theorem mem_range_cInf_iff (x : ↥(pullback (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ))))) :
-    x ∈ Set.range (cInf N q κ) ↔ pullback.fst (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ))) x ∈
-      Set.range (ιInf N q) := by
-  constructor
-  · rintro ⟨y, rfl⟩
-    rw [← Scheme.Hom.comp_apply, cInf_fst, Scheme.Hom.comp_apply]
-    exact ⟨_, rfl⟩
-  · intro hx
-    have H := isPullback_cInf N q κ
-    have hx' : x ∈ Set.range (pullback.fst (pullback.fst (igusaTo N q)
-        (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ)))) (ιInf N q)) := by
-      rw [Scheme.Pullback.range_fst]; exact hx
-    obtain ⟨t, rfl⟩ := hx'
-    exact ⟨H.isoPullback.inv t, by rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst]⟩
-
-theorem mem_range_cFin_or (x : ↥(pullback (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ))))) :
-    x ∈ Set.range (cFin N q κ) ∨ x ∈ Set.range (cInf N q κ) := by
-  rw [mem_range_cFin_iff, mem_range_cInf_iff]
-  exact mem_range_ιFin_or_mem_range_ιInf N q _
 
 theorem specMap_inclFin_cFin :
     Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id κ κ) (inclFin N q)).toRingHom) ≫ cFin N q κ =

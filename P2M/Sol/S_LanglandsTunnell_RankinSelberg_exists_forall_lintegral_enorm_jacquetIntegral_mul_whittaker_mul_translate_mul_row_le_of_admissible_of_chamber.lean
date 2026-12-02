@@ -75,10 +75,6 @@ theorem norm_le_norm_iff_v_le_v (x y : F) : ‖x‖ ≤ ‖y‖ ↔ Valued.v x �
   rw [NumberField.FinitePlace.norm_def, NumberField.FinitePlace.norm_def, NNReal.coe_le_coe,
     (WithZeroMulInt.toNNReal_strictMono (one_lt_qN p)).le_iff_le]
 
-theorem norm_lt_norm_iff_v_lt_v (x y : F) : ‖x‖ < ‖y‖ ↔ Valued.v x < Valued.v y := by
-  rw [NumberField.FinitePlace.norm_def, NumberField.FinitePlace.norm_def, NNReal.coe_lt_coe,
-    (WithZeroMulInt.toNNReal_strictMono (one_lt_qN p)).lt_iff_lt]
-
 theorem norm_le_one_iff_mem (x : F) : ‖x‖ ≤ 1 ↔ x ∈ (O) := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, ← (Valued.v : Valuation F _).map_one, ← norm_le_norm_iff_v_le_v p,
     norm_one]
@@ -97,10 +93,6 @@ theorem norm_eq_qR_zpow (y : F) (j : ℤ) (hy : Valued.v y = WithZero.exp (-j)) 
   rw [NumberField.FinitePlace.norm_def, hy, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, NNReal.coe_zpow]
   unfold qR
   congr 1
-
-theorem norm_eq_one_of_v {u : F} (hu : Valued.v u = 1) : ‖u‖ = 1 := by
-  have := norm_eq_qR_zpow p u 0 (by rw [hu, neg_zero, WithZero.exp_zero])
-  rw [this, neg_zero, zpow_zero]
 
 theorem qR_zpow_lt_norm_of_exp_lt {x : F} {m : ℤ} (h : qR p ^ m < ‖x‖) : WithZero.exp m < Valued.v x := by
   have hx : x ≠ 0 := by
@@ -216,10 +208,6 @@ theorem diagUnits2_coe (a₁ a₂ : Fˣ) : ((diagUnits2 a₁ a₂ : G) : Mat) = 
 
 theorem diagUnits2_mul_apply_one (a₁ a₂ : Fˣ) (k : G) (j : Fin 2) :
     ((diagUnits2 a₁ a₂ * k : G) : Mat) 1 j = (a₂ : F) * (k : Mat) 1 j := by
-  rw [mul_coe_apply, diagUnits2_coe]; simp
-
-theorem diagUnits2_mul_apply_zero (a₁ a₂ : Fˣ) (k : G) (j : Fin 2) :
-    ((diagUnits2 a₁ a₂ * k : G) : Mat) 0 j = (a₁ : F) * (k : Mat) 0 j := by
   rw [mul_coe_apply, diagUnits2_coe]; simp
 
 theorem rowMax_of_mem_kzero {k : G} (hk : k ∈ kzero p) : rowMax p k = 1 := by
@@ -541,14 +529,6 @@ def majR (e₁ e₂ : ℝ) (A : ℕ) (Y B : ℝ) (g : G) : ℝ :=
     Set.indicator {g : G | dn p g / rowMax p g ^ 2 ≤ Y ∧ rowMax p g ≤ B} (fun _ => (1 : ℝ)) g
 
 def maj (e₁ e₂ : ℝ) (A : ℕ) (Y B : ℝ) (g : G) : ENNReal := ENNReal.ofReal (majR p e₁ e₂ A Y B g)
-
-theorem majR_nonneg (e₁ e₂ : ℝ) (A : ℕ) (Y B : ℝ) (g : G) : 0 ≤ majR p e₁ e₂ A Y B g := by
-  unfold majR
-  refine mul_nonneg (mul_nonneg (mul_nonneg ?_ ?_) ?_) ?_
-  · exact Real.rpow_nonneg (div_nonneg (dn_pos p g).le (rowMax_nonneg p g)) _
-  · exact Real.rpow_nonneg (rowMax_nonneg p g) _
-  · exact le_trans zero_le_one (le_max_left _ _)
-  · exact Set.indicator_nonneg (fun _ _ => zero_le_one) _
 
 theorem continuous_entry (i j : Fin 2) : Continuous fun g : G => (g : Mat) i j :=
   (Units.continuous_val.matrix_elem i j)

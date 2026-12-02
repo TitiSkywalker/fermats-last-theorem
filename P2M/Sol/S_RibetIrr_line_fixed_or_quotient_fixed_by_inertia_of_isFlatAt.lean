@@ -46,10 +46,6 @@ variable {𝒪}
 theorem mem_R0_iff {x : 𝒪} :
     x ∈ R0 𝒪 ↔ residue 𝒪 x ∈ (⊥ : Subfield (ResidueField 𝒪)) := Iff.rfl
 
-theorem mem_R0_of_mem_maximalIdeal {x : 𝒪} (hx : x ∈ maximalIdeal 𝒪) : x ∈ R0 𝒪 := by
-  rw [mem_R0_iff, (residue_eq_zero_iff x).mpr hx]
-  exact zero_mem _
-
 theorem isUnit_of_not_mem {x : R0 𝒪} (hx : (x : 𝒪) ∉ maximalIdeal 𝒪) : IsUnit x := by
   have hu : IsUnit (x : 𝒪) := by
     by_contra h
@@ -252,11 +248,6 @@ theorem level_quadratic (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.Li
     ← sub_mul] at hfix
   exact (hann _).mp hfix
 
-theorem charP_residueField_of_mem {A : Type} [CommRing A] [IsLocalRing A] {q : ℕ} [Fact q.Prime]
-    (hq : (q : A) ∈ maximalIdeal A) : CharP (ResidueField A) q :=
-  (CharP.charP_iff_prime_eq_zero (Fact.out : q.Prime)).mpr
-    (by rw [← map_natCast (residue A), residue_eq_zero_iff]; exact hq)
-
 theorem level_quadratic_of_basis (ρ : GaloisRepAdic 𝒪) (b : Module.Basis (Fin 2) 𝒪 ρ.V)
     (η : Gℚ →* 𝒪ˣ) (hη : ∀ σ : Gℚ, ρ.ρ σ (b 0) = ((η σ : 𝒪ˣ) : 𝒪) • b 0)
     (hp𝔪 : (p : 𝒪) ∈ maximalIdeal 𝒪)
@@ -444,9 +435,6 @@ noncomputable scoped instance instDMA_level : DistribMulAction Gal (ρ.V ⧸ (I 
   smul_zero _ := map_zero _
   smul_add _ := map_add _
 
-lemma level_smul_def (σ : Gal) (m : ρ.V ⧸ (I • (⊤ : Submodule 𝒪' ρ.V))) :
-    σ • m = ρ.levelAction I σ m := rfl
-
 lemma level_smul_mk (σ : Gal) (v : ρ.V) :
     σ • (Submodule.Quotient.mk v : ρ.V ⧸ (I • (⊤ : Submodule 𝒪' ρ.V))) =
       Submodule.Quotient.mk (ρ.ρ σ v) := by
@@ -461,16 +449,6 @@ variable (b : Module.Basis (Fin 2) 𝒪' ρ.V) (η : Gal →* 𝒪'ˣ)
 variable (hη : ∀ σ : Gal, ρ.ρ σ (b 0) = (η σ : 𝒪') • b 0)
 
 abbrev L₀ : Submodule 𝒪' ρ.V := Submodule.span 𝒪' {b 0}
-
-lemma mem_L₀_iff (v : ρ.V) : v ∈ L₀ 𝒪' ρ b ↔ b.repr v 1 = 0 := by
-  rw [L₀, Submodule.mem_span_singleton]
-  constructor
-  · rintro ⟨r, rfl⟩; simp
-  · intro h
-    refine ⟨b.repr v 0, ?_⟩
-    have := b.sum_repr v
-    simp only [Fin.sum_univ_two, h, zero_smul, add_zero] at this
-    exact this
 
 section PerLevel
 variable (k : ℕ)
@@ -817,26 +795,6 @@ section RankOne
 variable {𝒪' : Type} [CommRing 𝒪'] [IsDomain 𝒪'] [IsDiscreteValuationRing 𝒪']
 variable {M : Type} [AddCommGroup M] [Module 𝒪' M]
 
-theorem exists_generator_of_finrank_one [Module.Free 𝒪' M] [Module.Finite 𝒪' M]
-    (h1 : Module.finrank 𝒪' M = 1) :
-    ∃ u : M, (∀ x : M, ∃ c : 𝒪', x = c • u) ∧ ∀ c : 𝒪', c • u = 0 → c = 0 := by
-  classical
-  have hb := Module.Free.chooseBasis 𝒪' M
-  have hcard : Fintype.card (Module.Free.ChooseBasisIndex 𝒪' M) = 1 := by
-    rw [← Module.finrank_eq_card_chooseBasisIndex]
-    exact h1
-  obtain ⟨i0, hi0⟩ := Fintype.card_eq_one_iff.mp hcard
-  refine ⟨hb i0, fun x => ?_, fun c hc => ?_⟩
-  · refine ⟨hb.repr x i0, ?_⟩
-    conv_lhs => rw [← hb.sum_repr x]
-    rw [Finset.sum_eq_single i0]
-    · intro j _ hj
-      exact absurd (hi0 j) hj
-    · intro h
-      exact absurd (Finset.mem_univ i0) h
-  · have := congrArg (fun z => hb.repr z i0) hc
-    simpa [hb.repr_self] using this
-
 end RankOne
 p2m_reactivate "P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.W5bT P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.Sol5bL"
 
@@ -844,60 +802,6 @@ section Chars
 
 variable {𝒪' : Type} [CommRing 𝒪'] [IsDomain 𝒪'] [IsDiscreteValuationRing 𝒪']
 variable {V : Type} [AddCommGroup V] [Module 𝒪' V]
-
-omit [IsDomain 𝒪'] [IsDiscreteValuationRing 𝒪'] in
-
-theorem exists_adapted_basis (L : Submodule 𝒪' V)
-    (u : V) (hu : u ∈ L) (hLgen : ∀ x ∈ L, ∃ c : 𝒪', x = c • u)
-    (hu0 : ∀ c : 𝒪', c • u = 0 → c = 0)
-    (w : V) (hsp : ∀ z : V, ∃ c : 𝒪', z + c • w ∈ L)
-    (hli : ∀ c : 𝒪', c • w ∈ L → c = 0) :
-    ∃ b : Module.Basis (Fin 2) 𝒪' V, b 0 = u ∧ b 1 = w := by
-  classical
-  have hind : LinearIndependent 𝒪' ![u, w] := by
-    rw [Fintype.linearIndependent_iff]
-    intro g hg
-    rw [Fin.sum_univ_two] at hg
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at hg
-
-    have hw1 : g 1 • w ∈ L := by
-      have heq : g 1 • w = -(g 0 • u) := by
-        have := eq_neg_of_add_eq_zero_right hg
-        exact this
-      rw [heq]
-      exact L.neg_mem (L.smul_mem _ hu)
-    have hg1 : g 1 = 0 := hli _ hw1
-    have hg0 : g 0 = 0 := by
-      apply hu0
-      have : g 0 • u + g 1 • w = 0 := hg
-      rwa [hg1, zero_smul, add_zero] at this
-    intro i
-    fin_cases i
-    · exact hg0
-    · exact hg1
-  have hspan : ⊤ ≤ Submodule.span 𝒪' (Set.range ![u, w]) := by
-    intro z _
-    obtain ⟨c, hc⟩ := hsp z
-    obtain ⟨c', hc'⟩ := hLgen _ hc
-    have hz : z = c' • u + -c • w := by
-      have h1 : z = c' • u - c • w := eq_sub_of_add_eq hc'
-      rw [h1, sub_eq_add_neg, ← neg_smul]
-    rw [hz]
-    refine Submodule.add_mem _ (Submodule.smul_mem _ _ ?_) (Submodule.smul_mem _ _ ?_)
-    · exact Submodule.subset_span ⟨0, rfl⟩
-    · exact Submodule.subset_span ⟨1, rfl⟩
-  refine ⟨Module.Basis.mk hind hspan, ?_, ?_⟩ <;> simp [Module.Basis.coe_mk]
-
-omit [IsDomain 𝒪'] [IsDiscreteValuationRing 𝒪'] in
-
-theorem repr_apply_one_eq_zero_of_stable (L : Submodule 𝒪' V)
-    (b : Module.Basis (Fin 2) 𝒪' V) (hb0 : b 0 ∈ L)
-    (hLgen : ∀ x ∈ L, ∃ c : 𝒪', x = c • b 0)
-    (f : Module.End 𝒪' V) (hf : ∀ x ∈ L, f x ∈ L) :
-    b.repr (f (b 0)) 1 = 0 := by
-  obtain ⟨c, hc⟩ := hLgen _ (hf _ hb0)
-  rw [hc]
-  simp [Module.Basis.repr_self]
 
 end Chars
 p2m_reactivate "P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.W5bT P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.Sol5bL"
@@ -1041,61 +945,6 @@ section Rank
 variable {𝒪' : Type} [CommRing 𝒪'] [IsDomain 𝒪']
 variable {K : Type} [Field K] [Algebra 𝒪' K] [IsFractionRing 𝒪' K]
 variable {V : Type} [AddCommGroup V] [Module 𝒪' V]
-
-omit [IsDomain 𝒪'] [IsFractionRing 𝒪' K] in
-
-theorem baseChange_repr_one_tmul (b : Module.Basis (Fin 2) 𝒪' V) (v : V) (i : Fin 2) :
-    (b.baseChange K).repr ((1 : K) ⊗ₜ[𝒪'] v) i = algebraMap 𝒪' K (b.repr v i) := by
-  rw [Module.Basis.baseChange_repr_tmul, Algebra.algebraMap_eq_smul_one]
-
-omit [IsDomain 𝒪'] in
-
-theorem one_tmul_injective (b : Module.Basis (Fin 2) 𝒪' V) :
-    Function.Injective (fun v : V => ((1 : K) ⊗ₜ[𝒪'] v : K ⊗[𝒪'] V)) := by
-  intro v w h
-  apply b.repr.injective
-  ext i
-  apply IsFractionRing.injective 𝒪' K
-  rw [← baseChange_repr_one_tmul (K := K) b v i, ← baseChange_repr_one_tmul (K := K) b w i]
-  exact congrArg (fun x : K ⊗[𝒪'] V => (b.baseChange K).repr x i) h
-
-omit [IsDomain 𝒪'] in
-
-theorem linearIndependent_one_tmul (b : Module.Basis (Fin 2) 𝒪' V)
-    {n : ℕ} (v : Fin n → V) (hv : LinearIndependent 𝒪' v) :
-    LinearIndependent K (fun i => ((1 : K) ⊗ₜ[𝒪'] (v i) : K ⊗[𝒪'] V)) := by
-  have h1 : LinearIndependent 𝒪' (fun i => ((1 : K) ⊗ₜ[𝒪'] (v i) : K ⊗[𝒪'] V)) :=
-    hv.map' (TensorProduct.mk 𝒪' K V 1) (LinearMap.ker_eq_bot.mpr (one_tmul_injective b))
-  exact (LinearIndependent.iff_fractionRing 𝒪' K).mp h1
-
-omit [IsDomain 𝒪'] [IsFractionRing 𝒪' K] in
-
-theorem algebraMap_smul_one_tmul (c : 𝒪') (v : V) :
-    algebraMap 𝒪' K c • ((1 : K) ⊗ₜ[𝒪'] v) = (1 : K) ⊗ₜ[𝒪'] (c • v) := by
-  rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one, Algebra.algebraMap_eq_smul_one,
-    TensorProduct.smul_tmul]
-
-theorem exists_smul_eq_one_tmul (x : K ⊗[𝒪'] V) :
-    ∃ (c : 𝒪') (v : V), c ≠ 0 ∧ algebraMap 𝒪' K c • x = (1 : K) ⊗ₜ[𝒪'] v := by
-  induction x using TensorProduct.induction_on with
-  | zero => exact ⟨1, 0, one_ne_zero, by rw [smul_zero, TensorProduct.tmul_zero]⟩
-  | tmul k v =>
-    obtain ⟨⟨d, hd⟩, hint⟩ := IsLocalization.exists_integer_multiple (nonZeroDivisors 𝒪') k
-    obtain ⟨n, hn⟩ := hint
-    have hk : algebraMap 𝒪' K d * k = algebraMap 𝒪' K n := by
-      rw [hn, Algebra.smul_def]
-    refine ⟨d, n • v, nonZeroDivisors.ne_zero hd, ?_⟩
-    rw [TensorProduct.smul_tmul', smul_eq_mul, hk, Algebra.algebraMap_eq_smul_one,
-      TensorProduct.smul_tmul]
-  | add x y hx hy =>
-    obtain ⟨c, v, hc, hcx⟩ := hx
-    obtain ⟨c', v', hc', hcy⟩ := hy
-    refine ⟨c * c', c' • v + c • v', mul_ne_zero hc hc', ?_⟩
-    have e1 : (algebraMap 𝒪' K c * algebraMap 𝒪' K c') • x = (1 : K) ⊗ₜ[𝒪'] (c' • v) := by
-      rw [mul_comm, mul_smul, hcx, algebraMap_smul_one_tmul]
-    have e2 : (algebraMap 𝒪' K c * algebraMap 𝒪' K c') • y = (1 : K) ⊗ₜ[𝒪'] (c • v') := by
-      rw [mul_smul, hcy, algebraMap_smul_one_tmul]
-    rw [smul_add, map_mul, e1, e2, TensorProduct.tmul_add]
 
 end Rank
 p2m_reactivate "P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.W5bT P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.Sol5bL P2MW.S_RibetIrr_line_fixed_or_quotient_fixed_by_inertia_of_isFlatAt.RibetIrr5b"

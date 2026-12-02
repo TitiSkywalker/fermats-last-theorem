@@ -37,24 +37,6 @@ p2m_export "CerednikDrinfeld" "Omega.PseudoUniformizer Omega.IsExhausted Omega.h
 namespace SqGlueC
 p2m_open "CerednikDrinfeld"
 
-open CerednikDrinfeld.Mumford.PeriodDatum in
-
-theorem comp_mem_periodLattice_of_proj
-    {E₁ V₁ E₂ V₂ : Type} [Fintype E₁] [DecidableEq V₁] [Fintype E₂] [DecidableEq V₂]
-    {D₁ : DegeneracyData E₁ V₁} {D₂ : DegeneracyData E₂ V₂}
-    {L : Type} [Field L] [Algebra ℚ L] (K₁ K₂ : IntermediateField ℚ L)
-    {ord₁ : Additive (↥K₁)ˣ →+ ℤ} {ord₂ : Additive (↥K₂)ˣ →+ ℤ}
-    (P₁ : Mumford.PeriodDatum D₁ ↥K₁ L ord₁) (P₂ : Mumford.PeriodDatum D₂ ↥K₂ L ord₂)
-    (pull : ↥(ribbonKernel D₂) →ₗ[ℤ] ↥(ribbonKernel D₁)) (push : ↥(ribbonKernel D₁) →ₗ[ℤ] ↥(ribbonKernel D₂))
-    (hproj : ∀ (x : ↥(ribbonKernel D₂)) (y : ↥(ribbonKernel D₁)),
-      ((((Additive.toMul (P₁.Q (pull x) y)) : (↥K₁)ˣ) : ↥K₁) : L) = ((((Additive.toMul (P₂.Q x (push y))) : (↥K₂)ˣ) : ↥K₂) : L))
-    (u : P₁.TorusPoints) (hu : u ∈ P₁.periodLattice) : u.comp pull ∈ P₂.periodLattice := by
-  obtain ⟨x₁, rfl⟩ := hu
-  refine ⟨push x₁, ?_⟩
-  ext y
-  rw [LinearMap.comp_apply, Mumford.PeriodDatum.QL_apply, Mumford.PeriodDatum.QL_apply, P₁.Q_symm, P₂.Q_symm]
-  exact (hproj y x₁).symm
-
 theorem square_of_generators
     {M U₁ U₂ T₁ T₂ Z₂ : Type} [AddCommGroup M] [AddCommGroup U₁] [AddCommGroup U₂] [AddCommGroup T₁] [AddCommGroup T₂]
     [AddCommGroup Z₂] (Z : AddSubgroup M)

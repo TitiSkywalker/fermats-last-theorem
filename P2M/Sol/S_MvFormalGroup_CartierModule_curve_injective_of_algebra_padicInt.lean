@@ -38,12 +38,6 @@ theorem hasSubst_pairOf {a b : ℕ → MvPowerSeries τ S} (ha : HasSubst a) (hb
   WittLaw.hasSubst_finCases ha hb
 
 omit hp in
-theorem uncurry_vecCons_eq_pairOf (a b : ℕ → MvPowerSeries τ S) :
-    Function.uncurry ![a, b] = pairOf a b := by
-  funext ⟨i, m⟩
-  fin_cases i <;> rfl
-
-omit hp in
 
 theorem coeff_coePoly (e : Unit →₀ ℕ) (φ : Polynomial S) :
     MvPowerSeries.coeff e (φ : PowerSeries S) = φ.coeff (e ()) := by

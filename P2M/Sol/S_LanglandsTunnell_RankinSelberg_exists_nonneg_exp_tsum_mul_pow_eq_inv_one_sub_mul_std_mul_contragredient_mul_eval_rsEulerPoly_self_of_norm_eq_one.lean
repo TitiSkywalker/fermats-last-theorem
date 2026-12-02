@@ -91,29 +91,6 @@ theorem real_pos_or_norm_eq_one {ρ : ℂ} (hρ : ρ ≠ 0) {s : ℝ} (hs : ρ +
     simp
   · exact hpos
 
-theorem exists_real_pow_add_inv_pow {ρ : ℂ} (hρ : ρ ≠ 0)
-    (hcase : (∃ r : ℝ, 0 < r ∧ ρ = (r : ℂ)) ∨ ‖ρ‖ = 1) (m : ℕ) :
-    ∃ u : ℝ, ρ ^ m + ρ⁻¹ ^ m = (u : ℂ) ∧ -2 ≤ u ∧ u ≤ ‖ρ‖ ^ m + ‖ρ‖⁻¹ ^ m := by
-  rcases hcase with ⟨r, hr, rfl⟩ | h1
-  · refine ⟨r ^ m + r⁻¹ ^ m, by push_cast; ring, ?_, ?_⟩
-    · have : 0 ≤ r ^ m + r⁻¹ ^ m := by positivity
-      linarith
-    · have hnr : ‖(r : ℂ)‖ = r := by rw [Complex.norm_real]; exact abs_of_pos hr
-      rw [hnr]
-  ·
-    have hinv : ρ⁻¹ = (starRingEnd ℂ) ρ := inv_eq_conj h1
-    refine ⟨2 * (ρ ^ m).re, ?_, ?_, ?_⟩
-    · rw [hinv, ← map_pow, Complex.add_conj]
-    · have hb : |(ρ ^ m).re| ≤ ‖ρ ^ m‖ := Complex.abs_re_le_norm _
-      rw [norm_pow, h1, one_pow] at hb
-      have := neg_le_of_abs_le hb
-      linarith
-    · have hb : |(ρ ^ m).re| ≤ ‖ρ ^ m‖ := Complex.abs_re_le_norm _
-      rw [norm_pow, h1, one_pow] at hb
-      have := le_of_abs_le hb
-      rw [h1, inv_one, one_pow]
-      linarith
-
 end LOCPOS9
 
 open LOCPOS9 Complex Polynomial in

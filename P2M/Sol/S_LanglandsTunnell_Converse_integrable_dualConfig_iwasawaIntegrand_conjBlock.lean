@@ -18,9 +18,6 @@ namespace DualRB3a
 
 open Set Real
 
-theorem measurable_of_continuousOn_ne_zero {W : ℝ → ℂ} (hWc : ContinuousOn W {t : ℝ | t ≠ 0}) : Measurable W :=
-  measurable_of_continuousOn_compl_singleton 0 (by rwa [Set.compl_singleton_eq])
-
 section Profile
 
 variable {P₂ : RealArchParam} (D : ArchDatumR P₂)
@@ -191,8 +188,6 @@ theorem integrable_of_dilate {Z : Type*} [MeasurableSpace Z] (ν : Measure Z) [S
       funext u; rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_abs]
     have hsub := Measure.integral_comp_mul_left (fun x : ℝ => ‖f (x, z)‖) (c z)
     rw [e1, integral_const_mul, hsub, smul_eq_mul, abs_inv, ← mul_assoc, mul_inv_cancel₀ (abs_ne_zero.2 hcz), one_mul]
-
-theorem integrable_U0 : Integrable (fun u : ℝ => rexp (-π * u ^ 2)) := integrable_exp_neg_mul_sq Real.pi_pos
 
 theorem ae_good3 : ∀ᵐ p : ℝ × (ℝ × ℝ) ∂((volume : Measure ℝ).prod νY), p.2.1 ≠ 0 ∧ 0 < p.2.2 :=
   (Measure.quasiMeasurePreserving_snd).ae ae_goodY

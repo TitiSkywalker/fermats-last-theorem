@@ -24,8 +24,6 @@ theorem pow_card_F2 (x : F2 q) : x ^ q ^ 2 = x := by
 theorem neg_pow_q (x : F2 q) : (-x) ^ q = -(x ^ q) := by
   rw [← frobenius_def, map_neg, frobenius_def]
 
-theorem frob_eq (x : F2 q) : frobenius (F2 q) q x = x ^ q := frobenius_def q x
-
 variable {q}
 
 theorem inv_eq_pow_of_pow_succ_eq_one {l : F2 q} (hl : l ^ (q + 1) = 1) : l ^ q = l⁻¹ := by

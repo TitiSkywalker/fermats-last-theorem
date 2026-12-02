@@ -186,109 +186,14 @@ theorem continuous_centralScalar :
       Matrix.diagonal fun _ : Fin 2 => ((u⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)
     exact (continuous_pi fun _ => Units.continuous_coe_inv).matrix_diagonal
 
-def word (p : ((AdeleRing (𝓞 F) F × (AdeleRing (𝓞 F) F)ˣ) × (AdeleRing (𝓞 F) F)ˣ) × adelicMaximalCompact F) :
-    AdelicGL2 (𝓞 F) F :=
-  unipotentGL2 p.1.1.1 * centralScalar (𝓞 F) F p.1.1.2 * diagOne p.1.2 * (p.2 : AdelicGL2 (𝓞 F) F)
-
-theorem continuous_word : Continuous (word F) := by
-  unfold word
-  exact (((AutomorphicForm.continuous_unipotentGL2.comp continuous_fst.fst.fst).mul
-    ((continuous_centralScalar F).comp continuous_fst.fst.snd)).mul
-    ((continuous_diagOne F).comp continuous_fst.snd)).mul (continuous_subtype_val.comp continuous_snd)
-
-theorem measurable_word : Measurable (word F) := by
-  haveI := secondCountableTopology_idele F
-  haveI := secondCountableTopology_adele F
-  exact (continuous_word F).measurable
-
 def wt (p : ((AdeleRing (𝓞 F) F × (AdeleRing (𝓞 F) F)ˣ) × (AdeleRing (𝓞 F) F)ˣ) × adelicMaximalCompact F) : ℝ≥0∞ :=
   ENNReal.ofReal ((ideleNorm F p.1.2)⁻¹)
-
-theorem measurable_wt : Measurable (wt F) :=
-  ENNReal.measurable_ofReal.comp
-    (((NumberField.TateGlobal.continuous_ideleNorm F).measurable.comp measurable_fst.snd).inv)
 
 end Prelim
 
 section Bochner
 
 variable (F : Type) [Field F] [NumberField F]
-
-theorem integral_eq_mul_iwasawa (c : ℝ≥0∞) (hc0 : c ≠ 0) (hc_top : c ≠ ∞)
-    (hc : ∀ φ : AdelicGL2 (𝓞 F) F → ℝ≥0∞, Measurable φ →
-        ∫⁻ g, φ g ∂(adelicGLHaar (Fin 2) (𝓞 F) F) =
-          c * ∫⁻ x, ∫⁻ u, ∫⁻ t, ∫⁻ k,
-                φ (unipotentGL2 x * centralScalar (𝓞 F) F u * diagOne t * (k : AdelicGL2 (𝓞 F) F)) *
-                  ENNReal.ofReal ((NumberField.TateGlobal.ideleNorm F t)⁻¹)
-              ∂(maximalCompactHaar F) ∂(NumberField.Idele.idelicHaar F) ∂(NumberField.Idele.idelicHaar F)
-            ∂(adelicAddHaar (𝓞 F) F))
-    (Ψ : AdelicGL2 (𝓞 F) F → ℂ) (hΨc : Continuous Ψ) (hΨs : HasCompactSupport Ψ) :
-    ∫ g, Ψ g ∂(adelicGLHaar (Fin 2) (𝓞 F) F) =
-      (c.toReal : ℂ) * ∫ x, ∫ u, ∫ t, ∫ k,
-          Ψ (unipotentGL2 x * centralScalar (𝓞 F) F u * diagOne t * (k : AdelicGL2 (𝓞 F) F)) *
-            (((NumberField.TateGlobal.ideleNorm F t)⁻¹ : ℝ) : ℂ)
-        ∂(maximalCompactHaar F) ∂(NumberField.Idele.idelicHaar F) ∂(NumberField.Idele.idelicHaar F)
-        ∂(adelicAddHaar (𝓞 F) F) := by
-  haveI := secondCountableTopology_idele F
-  haveI := secondCountableTopology_adele F
-  haveI := secondCountableTopology_gl F
-  haveI := sigmaFinite_idelicHaar F
-  haveI := sigmaFinite_adelicAddHaar F
-  haveI := isHaarMeasure_gl F
-  set μG := adelicGLHaar (Fin 2) (𝓞 F) F with hμG
-  set ν := NumberField.Idele.idelicHaar F with hν
-  set dx := adelicAddHaar (𝓞 F) F with hdx
-  set mK := maximalCompactHaar F with hmK
-  set ρ : Measure (((AdeleRing (𝓞 F) F × (AdeleRing (𝓞 F) F)ˣ) × (AdeleRing (𝓞 F) F)ˣ) × adelicMaximalCompact F) :=
-    ((dx.prod ν).prod ν).prod mK with hρ
-  have hψm : Measurable (word F) := measurable_word F
-  have hwtm : Measurable (wt F) := measurable_wt F
-  have hwt_top : ∀ p, wt F p < ⊤ := fun p => ENNReal.ofReal_lt_top
-
-  have hc' : ∀ φ : AdelicGL2 (𝓞 F) F → ℝ≥0∞, Measurable φ →
-      ∫⁻ g, φ g ∂μG = c * ∫⁻ p, φ (word F p) * wt F p ∂ρ := by
-    intro φ hφ
-    have hm : Measurable fun p => φ (word F p) * wt F p := (hφ.comp hψm).mul hwtm
-    rw [hc φ hφ, hρ, lintegral_prod _ hm.aemeasurable,
-      lintegral_prod _ (hm.lintegral_prod_right' (ν := mK)).aemeasurable,
-      lintegral_prod _ ((hm.lintegral_prod_right' (ν := mK)).lintegral_prod_right' (ν := ν)).aemeasurable]
-    rfl
-
-  have hM : μG = c • (ρ.withDensity (wt F)).map (word F) := by
-    ext E hE
-    have h1 : μG E = ∫⁻ g, E.indicator (fun _ => (1 : ℝ≥0∞)) g ∂μG := (lintegral_indicator_one hE).symm
-    rw [h1, hc' _ (measurable_const.indicator hE), Measure.smul_apply, smul_eq_mul,
-      Measure.map_apply hψm hE, withDensity_apply _ (hψm hE), ← lintegral_indicator (hψm hE)]
-    congr 1
-    refine lintegral_congr fun p => ?_
-    by_cases h : word F p ∈ E
-    · have h2 : p ∈ word F ⁻¹' E := h
-      rw [Set.indicator_of_mem h, Set.indicator_of_mem h2, one_mul]
-    · have h2 : p ∉ word F ⁻¹' E := h
-      rw [Set.indicator_of_notMem h, Set.indicator_of_notMem h2, zero_mul]
-
-  have hΨm : Measurable Ψ := hΨc.measurable
-  have hΨi : Integrable Ψ μG := hΨc.integrable_of_hasCompactSupport hΨs
-  have hΨi' : Integrable Ψ ((ρ.withDensity (wt F)).map (word F)) := by
-    rw [hM] at hΨi
-    exact (integrable_smul_measure hc0 hc_top).mp hΨi
-  have hint' : Integrable (Ψ ∘ word F) (ρ.withDensity (wt F)) :=
-    (integrable_map_measure hΨm.aestronglyMeasurable hψm.aemeasurable).mp hΨi'
-  have hint : Integrable (fun p => ((wt F p).toReal : ℝ) • Ψ (word F p)) ρ := by
-    have := (integrable_withDensity_iff_integrable_smul' hwtm (ae_of_all _ hwt_top)).mp hint'
-    exact this
-
-  rw [hM, integral_smul_measure, integral_map hψm.aemeasurable hΨm.aestronglyMeasurable,
-    integral_withDensity_eq_integral_toReal_smul hwtm (ae_of_all _ hwt_top)]
-  change c.toReal • ∫ p, ((wt F p).toReal : ℝ) • Ψ (word F p) ∂ρ = _
-  rw [hρ, integral_prod _ hint, integral_prod _ hint.integral_prod_left,
-    integral_prod _ hint.integral_prod_left.integral_prod_left, Complex.real_smul]
-  congr 1
-  refine integral_congr_ae (ae_of_all _ fun x => integral_congr_ae (ae_of_all _ fun u =>
-    integral_congr_ae (ae_of_all _ fun t => integral_congr_ae (ae_of_all _ fun k => ?_))))
-  show ((wt F (((x, u), t), k)).toReal : ℝ) • Ψ (word F (((x, u), t), k)) = _
-  simp only [wt, word]
-  rw [ENNReal.toReal_ofReal (inv_nonneg.mpr (ideleNorm_pos t).le), Complex.real_smul, mul_comm]
 
 end Bochner
 
@@ -340,27 +245,6 @@ theorem borelDiagSnd_centralScalar_mul_diagOne (z t : (AdeleRing (𝓞 F) F)ˣ) 
   rw [coe_centralScalar_mul_diagOne, Matrix.diagonal_apply_eq]
   show (z : AdeleRing (𝓞 F) F) * 1 = z
   rw [mul_one]
-
-theorem section_word {χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ} {φ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hφ : IsInducedSection (𝓞 F) F χ₁ χ₂ φ) (z t : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) :
-    φ (centralScalar (𝓞 F) F z * diagOne t * g) = ((χ₁ (z * t) : ℂˣ) : ℂ) * ((χ₂ z : ℂˣ) : ℂ) * φ g := by
-  rw [hφ _ (centralScalar_mul_diagOne_mem F z t) g, borelDiagFst_centralScalar_mul_diagOne,
-    borelDiagSnd_centralScalar_mul_diagOne]
-
-theorem section_unipotent {χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ} {φ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hφ : IsInducedSection (𝓞 F) F χ₁ χ₂ φ) (x : AdeleRing (𝓞 F) F) (g : AdelicGL2 (𝓞 F) F) :
-    φ (unipotentGL2 x * g) = φ g := by
-  have hmem : (unipotentGL2 x : AdelicGL2 (𝓞 F) F) ∈ adelicBorel (𝓞 F) F := unipotentGL2_mem_borelSubgroup x
-  rw [hφ _ hmem g]
-  have h1 : borelDiagFst (⟨unipotentGL2 x, hmem⟩ : ↥(adelicBorel (𝓞 F) F)) = 1 := by
-    refine Units.ext ?_
-    show ((unipotentGL2 x : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 0 0 = 1
-    rw [AutomorphicForm.unipotentGL2_coe]; rfl
-  have h2 : borelDiagSnd (⟨unipotentGL2 x, hmem⟩ : ↥(adelicBorel (𝓞 F) F)) = 1 := by
-    refine Units.ext ?_
-    show ((unipotentGL2 x : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 1 = 1
-    rw [AutomorphicForm.unipotentGL2_coe]; rfl
-  rw [h1, h2, map_one, map_one, Units.val_one, one_mul, one_mul]
 
 theorem det_unipotentGL2 (x : AdeleRing (𝓞 F) F) :
     Matrix.GeneralLinearGroup.det (unipotentGL2 x : AdelicGL2 (𝓞 F) F) = 1 := by
@@ -997,34 +881,6 @@ set_option synthInstance.maxHeartbeats 1600000
 
 variable (F : Type) [Field F] [NumberField F]
 
-theorem integrable_Iint (c : ℝ≥0∞) (hc0 : c ≠ 0) (hc_top : c ≠ ∞)
-    (hc : ∀ φ : AdelicGL2 (𝓞 F) F → ℝ≥0∞, Measurable φ →
-        ∫⁻ g, φ g ∂(adelicGLHaar (Fin 2) (𝓞 F) F) =
-          c * ∫⁻ x, ∫⁻ u, ∫⁻ t, ∫⁻ k,
-                φ (unipotentGL2 x * centralScalar (𝓞 F) F u * diagOne t * (k : AdelicGL2 (𝓞 F) F)) *
-                  ENNReal.ofReal ((NumberField.TateGlobal.ideleNorm F t)⁻¹)
-              ∂(maximalCompactHaar F) ∂(NumberField.Idele.idelicHaar F) ∂(NumberField.Idele.idelicHaar F)
-            ∂(adelicAddHaar (𝓞 F) F))
-    (αm : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hαm : ∀ x, 0 < ((αm x : ℝˣ) : ℝ))
-    (hαN : ∀ z, ((αm z : ℝˣ) : ℝ) = ideleNorm F z)
-    (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (hμ : IsUnitaryChar (𝓞 F) F μ) (hν : IsUnitaryChar (𝓞 F) F ν)
-    (hμc : Continuous fun z : (AdeleRing (𝓞 F) F)ˣ => ((μ z : ℂˣ) : ℂ))
-    (hνc : Continuous fun z : (AdeleRing (𝓞 F) F)ˣ => ((ν z : ℂˣ) : ℂ))
-    (w : ℝ) (f₀ φ0 ψ0 : AdelicGL2 (𝓞 F) F → ℂ) (hf₀ : Continuous f₀) (hf₀c : HasCompactSupport f₀)
-    (hφ0 : Continuous φ0) (hψ0 : Continuous ψ0) (t : ℝ) :
-    Integrable (Iint F αm hαm μ ν w f₀ φ0 ψ0 t) (πP F) := by
-  haveI := secondCountableTopology_idele F
-  haveI := secondCountableTopology_adele F
-  haveI := secondCountableTopology_gl F
-  haveI : SecondCountableTopology (adelicMaximalCompact F) := TopologicalSpace.Subtype.secondCountableTopology _
-  obtain ⟨C₀, hC₀, hbound⟩ := exists_bound_Iint F w f₀ hf₀ hf₀c
-  refine (integrable_majorant F c hc0 hc_top hc f₀ hf₀ hf₀c φ0 ψ0 hφ0 hψ0 C₀ hC₀).mono'
-    (continuous_Iint F αm hαm hαN μ ν hμc hνc w f₀ φ0 ψ0 hf₀ hφ0 hψ0 t).aestronglyMeasurable
-    (ae_of_all _ fun p => ?_)
-  have h := hbound αm hαm hαN μ ν hμ hν φ0 ψ0 t p
-  calc ‖Iint F αm hαm μ ν w f₀ φ0 ψ0 t p‖ ≤ _ := h
-    _ = _ := by ring
-
 theorem nested_eq_integral_prod (G : Pspace F → ℂ) (hG : Integrable G (πP F)) :
     ∫ k, ∫ x, ∫ u, ∫ t', ∫ k', G ((((k, x), u), t'), k')
       ∂(maximalCompactHaar F) ∂(NumberField.Idele.idelicHaar F) ∂(NumberField.Idele.idelicHaar F)
@@ -1491,13 +1347,6 @@ theorem archEntries_mul3 (a b z : GL (Fin 2) (InfiniteAdeleRing F)) :
 def mvec (v : InfinitePlace F) (s : ℝ) : mixedEmbedding.mixedSpace F :=
   InfiniteAdeleRing.ringEquiv_mixedSpace F (((delta F v s : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1)
 
-theorem delta_fst (v : InfinitePlace F) (s : ℝ) :
-    (((delta F v s : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1) =
-      Function.update (1 : InfiniteAdeleRing F) v (posElt F v s) := rfl
-
-theorem delta_snd (v : InfinitePlace F) (s : ℝ) :
-    (((delta F v s : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2) = 1 := rfl
-
 theorem mvec_fst_apply (v : InfinitePlace F) (s : ℝ) (w : {w : InfinitePlace F // w.IsReal}) :
     (mvec F v s).1 w = if (w : InfinitePlace F) = v then Real.exp s else 1 := by
   obtain ⟨w, hw⟩ := w
@@ -1538,8 +1387,6 @@ theorem contDiff_mvec (v : InfinitePlace F) : ContDiff ℝ (⊤ : ℕ∞) (mvec 
     · simp only [if_pos h]; exact Complex.ofRealCLM.contDiff.comp Real.contDiff_exp
     · simp only [if_neg h]; exact contDiff_const
 
-theorem continuous_mvec (v : InfinitePlace F) : Continuous (mvec F v) := (contDiff_mvec F v).continuous
-
 end Entries
 
 end Ws31.Unfold
@@ -1560,9 +1407,6 @@ variable (F : Type) [Field F] [NumberField F]
 theorem adele_fst_mul (a b : AdeleRing (𝓞 F) F) : (a * b).1 = a.1 * b.1 := rfl
 theorem adele_fst_one : (1 : AdeleRing (𝓞 F) F).1 = 1 := rfl
 theorem adele_fst_zero : (0 : AdeleRing (𝓞 F) F).1 = 0 := rfl
-theorem adele_snd_one : (1 : AdeleRing (𝓞 F) F).2 = 1 := rfl
-theorem adele_snd_zero : (0 : AdeleRing (𝓞 F) F).2 = 0 := rfl
-
 theorem posUnit_add (v : InfinitePlace F) (s s' : ℝ) : posUnit F v (s + s') = posUnit F v s * posUnit F v s' := by
   apply Units.ext
   show posElt F v (s + s') = posElt F v s * posElt F v s'
@@ -1586,9 +1430,6 @@ theorem mvec_add (v : InfinitePlace F) (s s' : ℝ) : mvec F v (s + s') = mvec F
 theorem mvec_zero (v : InfinitePlace F) : mvec F v 0 = 1 := by
   unfold mvec
   rw [delta_zero, Units.val_one, adele_fst_one, map_one]
-
-theorem mvec_neg_mul (v : InfinitePlace F) (s : ℝ) : mvec F v (-s) * mvec F v s = 1 := by
-  rw [← mvec_add, neg_add_cancel, mvec_zero]
 
 theorem mvec_mul_neg (v : InfinitePlace F) (s : ℝ) : mvec F v s * mvec F v (-s) = 1 := by
   rw [← mvec_add, add_neg_cancel, mvec_zero]
@@ -1825,8 +1666,6 @@ variable (F : Type) [Field F] [NumberField F]
 
 abbrev word3 (p : Pspace F) : AdelicGL2 (𝓞 F) F :=
   unipotentGL2 p.1.1.1.2 * centralScalar (𝓞 F) F p.1.1.2 * diagOne p.1.2
-
-theorem word4_eq (p : Pspace F) : word4 F p = word3 F p * (p.2 : AdelicGL2 (𝓞 F) F) := rfl
 
 theorem continuous_word3 : Continuous (word3 F) := by
   unfold word3

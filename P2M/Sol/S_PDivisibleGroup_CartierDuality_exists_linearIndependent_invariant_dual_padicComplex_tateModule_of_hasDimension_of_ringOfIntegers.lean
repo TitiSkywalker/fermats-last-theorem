@@ -183,10 +183,6 @@ noncomputable def uV {h : ℕ} (G' : PDivisibleGroup R p h) :
     rw [map_mul, map_mul]
     exact LinearMap.baseChange_mul _ _
 
-omit [MulSemiringAction Γ ℂ_[p]] in
-theorem uV_apply {h : ℕ} (G' : PDivisibleGroup R p h) (σ : Γ) :
-    uV p πO G' σ = (G'.tateModuleRep (PadicAlgCl p) (πO σ)).baseChange ℚ_[p] := rfl
-
 include hπ in
 
 theorem target_of_core {h : ℕ} (G' : PDivisibleGroup R p h) {n : ℕ}

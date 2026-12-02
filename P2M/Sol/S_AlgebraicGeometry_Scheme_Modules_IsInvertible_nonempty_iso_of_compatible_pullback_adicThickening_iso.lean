@@ -57,26 +57,16 @@ noncomputable def ofMap {M N : X.Modules} (α : M ⟶ N) : AffHom (ofModules f M
     show α.app _ (_) = _
     exact app_map α (homOfLE h) s
 
-theorem ofMap_app {M N : X.Modules} (α : M ⟶ N) (U : X.affineOpens) (s : Γ(M, U.1)) :
-    (ofMap f α).app U s = α.app U.1 s := rfl
-
 theorem ofMap_comp {M N K : X.Modules} (α : M ⟶ N) (β : N ⟶ K) :
     ofMap f (α ≫ β) = (ofMap f β).comp (ofMap f α) :=
   affHom_ext f fun U s => by
     show (α ≫ β).app U.1 s = β.app U.1 (α.app U.1 s)
     rw [Scheme.Modules.Hom.comp_app]; rfl
 
-theorem ofMap_id (M : X.Modules) : ofMap f (𝟙 M) = AffHom.id (ofModules f M) :=
-  affHom_ext f fun U s => by
-    show (𝟙 M : M ⟶ M).app U.1 s = s
-    rw [Scheme.Modules.Hom.id_app]; rfl
-
 theorem comp_assoc {F G H K : OModulePresheaf f} (a : AffHom F G) (b : AffHom G H) (c : AffHom H K) :
     (c.comp b).comp a = c.comp (b.comp a) := affHom_ext f fun _ _ => rfl
 
 theorem comp_id' {F G : OModulePresheaf f} (a : AffHom F G) : a.comp (AffHom.id F) = a := affHom_ext f fun _ _ => rfl
-theorem id_comp' {F G : OModulePresheaf f} (a : AffHom F G) : (AffHom.id G).comp a = a := affHom_ext f fun _ _ => rfl
-
 section Transition
 
 variable {Z Z' X : Scheme.{u}} (t : Z ⟶ Z') (ι' : Z' ⟶ X) (ι : Z ⟶ X) (h : t ≫ ι' = ι)

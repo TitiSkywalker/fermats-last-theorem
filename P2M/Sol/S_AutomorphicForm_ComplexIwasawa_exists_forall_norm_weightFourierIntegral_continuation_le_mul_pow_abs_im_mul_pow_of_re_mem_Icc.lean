@@ -45,8 +45,6 @@ theorem one_add_norm_sq_pos (z : ℂ) : 0 < 1 + ‖z‖ ^ 2 := by positivity
 
 theorem one_le_one_add_norm_sq (z : ℂ) : 1 ≤ 1 + ‖z‖ ^ 2 := by nlinarith [norm_nonneg z]
 
-theorem Bc_ne_zero (z : ℂ) : Bc z ≠ 0 := Complex.ofReal_ne_zero.mpr (one_add_norm_sq_pos z).ne'
-
 theorem norm_Ec (ζ z : ℂ) : ‖Ec ζ z‖ = 1 := by
   rw [Ec, ← neg_mul, ← Complex.ofReal_neg]
   exact Complex.norm_exp_ofReal_mul_I _
@@ -126,8 +124,6 @@ def Gy (a b : ℕ) (w z : ℂ) : ℂ :=
 def cX (ζ : ℂ) : ℂ := ((4 * Real.pi * ζ.re : ℝ) : ℂ) * Complex.I
 
 def cY (ζ : ℂ) : ℂ := ((4 * Real.pi * ζ.im : ℝ) : ℂ) * Complex.I
-
-theorem F_eq_G_mul (a b : ℕ) (w ζ z : ℂ) : F a b w ζ z = G a b w z * Ec ζ z := rfl
 
 theorem mk_eq (x y : ℝ) : (⟨x, y⟩ : ℂ) = (x : ℂ) + (y : ℂ) * Complex.I := Complex.mk_eq_add_mul_I x y
 
@@ -571,37 +567,6 @@ theorem J_differentiableOn (n : ℕ) : ∀ (a b : ℕ) (ζ : ℂ), ζ ≠ 0 →
       (H (n + 1) a b)
     exact (h1.sub (differentiableOn_id.mul h2)).const_mul _
 
-theorem continuous_cZ : Continuous cZ := by
-  unfold cZ
-  exact continuous_const.mul (continuous_star)
-
-theorem J_continuousOn (n : ℕ) : ∀ a b : ℕ,
-    ContinuousOn (fun p : ℂ × ℂ => J n a b p.1 p.2) (H n a b ×ˢ {ζ : ℂ | ζ ≠ 0}) := by
-  induction n with
-  | zero =>
-    intro a b; rw [H_zero]
-    exact (base a b).1.mono (Set.prod_mono le_rfl (Set.subset_univ _))
-  | succ n ih =>
-    intro a b
-    have m1 : MapsTo (fun p : ℂ × ℂ => (p.1 + 1, p.2)) (H (n + 1) a b ×ˢ {ζ : ℂ | ζ ≠ 0})
-        (H n (a + 1) b ×ˢ {ζ : ℂ | ζ ≠ 0}) := fun p hp => ⟨add_one_mem_H hp.1, hp.2⟩
-    have c1 : Continuous (fun p : ℂ × ℂ => (p.1 + 1, p.2)) := by fun_prop
-    have h1 : ContinuousOn (fun p : ℂ × ℂ => (b : ℂ) * J n a (b - 1) p.1 p.2) (H (n + 1) a b ×ˢ {ζ : ℂ | ζ ≠ 0}) := by
-      cases b with
-      | zero =>
-        refine (continuousOn_const (c := (0 : ℂ))).congr (fun p _ => ?_)
-        simp only [Nat.cast_zero, zero_mul]
-      | succ b' =>
-        rw [Nat.add_sub_cancel]
-        exact continuousOn_const.mul ((ih a b').mono (Set.prod_mono (fun w hw => pred_mem_H hw) le_rfl))
-    have h2 : ContinuousOn (fun p : ℂ × ℂ => J n (a + 1) b (p.1 + 1) p.2) (H (n + 1) a b ×ˢ {ζ : ℂ | ζ ≠ 0}) :=
-      (ih (a + 1) b).comp c1.continuousOn m1
-    have hc : ContinuousOn (fun p : ℂ × ℂ => (cZ p.2)⁻¹) (H (n + 1) a b ×ˢ {ζ : ℂ | ζ ≠ 0}) :=
-      (continuous_cZ.comp continuous_snd).continuousOn.inv₀ (fun p hp => cZ_ne_zero hp.2)
-    show ContinuousOn (fun p : ℂ × ℂ => (cZ p.2)⁻¹ * ((b : ℂ) * J n a (b - 1) p.1 p.2
-      - p.1 * J n (a + 1) b (p.1 + 1) p.2)) (H (n + 1) a b ×ˢ {ζ : ℂ | ζ ≠ 0})
-    exact hc.mul (h1.sub (continuous_fst.continuousOn.mul h2))
-
 theorem norm_inv_cZ_le {ζ : ℂ} (hζ : ζ ≠ 0) : ‖(cZ ζ)⁻¹‖ ≤ max 1 ‖ζ‖⁻¹ := by
   rw [norm_inv, norm_cZ]
   refine le_trans ?_ (le_max_right _ _)
@@ -609,137 +574,6 @@ theorem norm_inv_cZ_le {ζ : ℂ} (hζ : ζ ≠ 0) : ‖(cZ ζ)⁻¹‖ ≤ max 
   rw [inv_le_inv₀ (by positivity) hζ']
   have : (1 : ℝ) ≤ 2 * Real.pi := by have := Real.two_le_pi; linarith
   nlinarith
-
-theorem J_bound (n : ℕ) : ∀ (a b : ℕ) (K : Set ℂ), IsCompact K → K ⊆ H n a b → ∃ A : ℕ, ∀ N : ℕ,
-    ∃ C : ℝ, 0 < C ∧ ∀ w ∈ K, ∀ ζ : ℂ, ζ ≠ 0 →
-      ‖J n a b w ζ‖ ≤ C * (max 1 ‖ζ‖⁻¹) ^ A * (1 + ‖ζ‖) ^ (-(N : ℝ)) := by
-  induction n with
-  | zero =>
-    intro a b K hK hKH
-    refine ⟨0, fun N => ?_⟩
-    obtain ⟨C, hC, hb⟩ := (base a b).2.2 K hK (by rw [H_zero] at hKH; exact hKH) N
-    exact ⟨C, hC, fun w hw ζ _ => by rw [pow_zero, mul_one, J_zero]; exact hb w hw ζ⟩
-  | succ n ih =>
-    intro a b K hK hKH
-    have hK1 : IsCompact ((fun w : ℂ => w + 1) '' K) := hK.image (by fun_prop)
-    have hK1H : (fun w : ℂ => w + 1) '' K ⊆ H n (a + 1) b := by
-      rintro _ ⟨w, hw, rfl⟩; exact add_one_mem_H (hKH hw)
-
-    have hT1 : ∃ A₁ : ℕ, ∀ N : ℕ, ∃ C₁ : ℝ, 0 < C₁ ∧ ∀ w ∈ K, ∀ ζ : ℂ, ζ ≠ 0 →
-        ‖(b : ℂ) * J n a (b - 1) w ζ‖ ≤ C₁ * (max 1 ‖ζ‖⁻¹) ^ A₁ * (1 + ‖ζ‖) ^ (-(N : ℝ)) := by
-      cases b with
-      | zero =>
-        refine ⟨0, fun N => ⟨1, one_pos, fun w _ ζ _ => ?_⟩⟩
-        simp only [Nat.cast_zero, zero_mul, norm_zero, pow_zero, mul_one, one_mul]
-        exact Real.rpow_nonneg (by positivity) _
-      | succ b' =>
-        have hKH' : K ⊆ H n a b' := fun w hw => pred_mem_H (hKH hw)
-        obtain ⟨A₁, hA₁⟩ := ih a b' K hK hKH'
-        refine ⟨A₁, fun N => ?_⟩
-        obtain ⟨C₁, hC₁, hb₁⟩ := hA₁ N
-        refine ⟨((b' + 1 : ℕ) : ℝ) * C₁, by positivity, fun w hw ζ hζ => ?_⟩
-        rw [Nat.add_sub_cancel, norm_mul, Complex.norm_natCast, mul_assoc, mul_assoc]
-        refine mul_le_mul_of_nonneg_left ?_ (by positivity)
-        have := hb₁ w hw ζ hζ
-        rw [mul_assoc] at this
-        exact this
-    obtain ⟨A₁, hA₁⟩ := hT1
-    obtain ⟨A₂, hA₂⟩ := ih (a + 1) b _ hK1 hK1H
-    obtain ⟨R₀, hR₀⟩ := hK.isBounded.exists_norm_le
-    set R : ℝ := max R₀ 0 with hRdef
-    have hR0 : 0 ≤ R := le_max_right _ _
-    have hR : ∀ w ∈ K, ‖w‖ ≤ R := fun w hw => (hR₀ w hw).trans (le_max_left _ _)
-    set A : ℕ := A₁ + A₂ with hAdef
-    refine ⟨A + 1, fun N => ?_⟩
-    obtain ⟨C₁, hC₁, hb₁⟩ := hA₁ N
-    obtain ⟨C₂, hC₂, hb₂⟩ := hA₂ N
-    refine ⟨C₁ + R * C₂ + 1, by positivity, fun w hw ζ hζ => ?_⟩
-    set M : ℝ := max 1 ‖ζ‖⁻¹ with hMdef
-    set D : ℝ := (1 + ‖ζ‖) ^ (-(N : ℝ)) with hDdef
-    have hM : 1 ≤ M := le_max_left _ _
-    have hD : 0 ≤ D := Real.rpow_nonneg (by positivity) _
-    have hMA : 0 ≤ M ^ A * D := mul_nonneg (pow_nonneg (zero_le_one.trans hM) _) hD
-    have e1 : ‖(b : ℂ) * J n a (b - 1) w ζ‖ ≤ C₁ * (M ^ A * D) := by
-      refine (hb₁ w hw ζ hζ).trans ?_
-      rw [mul_assoc]
-      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-        (pow_le_pow_right₀ hM (by rw [hAdef]; omega)) hD) hC₁.le
-    have e2 : ‖J n (a + 1) b (w + 1) ζ‖ ≤ C₂ * (M ^ A * D) := by
-      refine (hb₂ (w + 1) ⟨w, hw, rfl⟩ ζ hζ).trans ?_
-      rw [mul_assoc]
-      exact mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_right
-        (pow_le_pow_right₀ hM (by rw [hAdef]; omega)) hD) hC₂.le
-    rw [J_succ, norm_mul]
-    have step : ‖(b : ℂ) * J n a (b - 1) w ζ - w * J n (a + 1) b (w + 1) ζ‖
-        ≤ (C₁ + R * C₂ + 1) * (M ^ A * D) := by
-      refine (norm_sub_le _ _).trans ?_
-      have hw' := hR w hw
-      have hwC : ‖w * J n (a + 1) b (w + 1) ζ‖ ≤ R * (C₂ * (M ^ A * D)) := by
-        rw [norm_mul]
-        exact mul_le_mul hw' e2 (norm_nonneg _) hR0
-      nlinarith [e1, hwC, hMA, hC₁.le, hC₂.le]
-    calc ‖(cZ ζ)⁻¹‖ * ‖(b : ℂ) * J n a (b - 1) w ζ - w * J n (a + 1) b (w + 1) ζ‖
-        ≤ M * ((C₁ + R * C₂ + 1) * (M ^ A * D)) :=
-          mul_le_mul (norm_inv_cZ_le hζ) step (norm_nonneg _) (zero_le_one.trans hM)
-      _ = (C₁ + R * C₂ + 1) * M ^ (A + 1) * D := by rw [pow_succ]; ring
-
-def nw (a b : ℕ) (w : ℂ) : ℕ := ⌈((a + b : ℕ) : ℝ) + 2 - 2 * w.re⌉₊ + 1
-
-theorem mem_H_nw (a b : ℕ) (w : ℂ) : w ∈ H (nw a b w) a b := by
-  simp only [H, nw, mem_setOf_eq]
-  have := Nat.le_ceil (((a + b : ℕ) : ℝ) + 2 - 2 * w.re)
-  push_cast at this ⊢
-  linarith
-
-def Jg (a b : ℕ) (w ζ : ℂ) : ℂ := J (nw a b w) a b w ζ
-
-theorem Jg_eq (a b : ℕ) {n : ℕ} {w : ℂ} (hw : w ∈ H n a b) {ζ : ℂ} (hζ : ζ ≠ 0) : Jg a b w ζ = J n a b w ζ := by
-  have h1 := J_eq_of_le (le_max_left (nw a b w) n) a b w ζ (mem_H_nw a b w) hζ
-  have h2 := J_eq_of_le (le_max_right (nw a b w) n) a b w ζ hw hζ
-  unfold Jg
-  exact h1.symm.trans h2
-
-theorem clause_a (a b : ℕ) (ζ : ℂ) (hζ : ζ ≠ 0) : AnalyticOnNhd ℂ (fun w : ℂ => Jg a b w ζ) Set.univ := by
-  refine DifferentiableOn.analyticOnNhd (fun w₀ _ => ?_) isOpen_univ
-  apply DifferentiableAt.differentiableWithinAt
-  have hmem : H (nw a b w₀) a b ∈ 𝓝 w₀ := (isOpen_H _ _ _).mem_nhds (mem_H_nw a b w₀)
-  have hd : DifferentiableAt ℂ (fun w => J (nw a b w₀) a b w ζ) w₀ :=
-    (J_differentiableOn _ a b ζ hζ).differentiableAt hmem
-  refine hd.congr_of_eventuallyEq ?_
-  exact Filter.eventually_of_mem hmem (fun w hw => Jg_eq a b hw hζ)
-
-theorem clause_b (a b : ℕ) (w ζ : ℂ) (hw : ((a + b : ℕ) : ℝ) / 2 + 1 < w.re) (hζ : ζ ≠ 0) :
-    Jg a b w ζ = jj a b w ζ := by
-  have hw0 : w ∈ H 0 a b := by rw [H_zero]; exact hw
-  rw [Jg_eq a b hw0 hζ, J_zero]
-
-theorem clause_c (a b : ℕ) :
-    ContinuousOn (fun p : ℂ × ℂ => Jg a b p.1 p.2) (Set.univ ×ˢ {ζ : ℂ | ζ ≠ 0}) := by
-  intro p hp
-  have hζ : p.2 ≠ 0 := hp.2
-  have hO : IsOpen (H (nw a b p.1) a b ×ˢ {ζ : ℂ | ζ ≠ 0}) := (isOpen_H _ _ _).prod isOpen_ne
-  have hmem : H (nw a b p.1) a b ×ˢ {ζ : ℂ | ζ ≠ 0} ∈ 𝓝 p := hO.mem_nhds ⟨mem_H_nw _ _ _, hζ⟩
-  have hc : ContinuousAt (fun q : ℂ × ℂ => J (nw a b p.1) a b q.1 q.2) p :=
-    ((J_continuousOn _ a b) p ⟨mem_H_nw _ _ _, hζ⟩).continuousAt hmem
-  refine (hc.congr_of_eventuallyEq ?_).continuousWithinAt
-  exact Filter.eventually_of_mem hmem (fun q hq => Jg_eq a b hq.1 hq.2)
-
-theorem clause_d (a b : ℕ) (K : Set ℂ) (hK : IsCompact K) :
-    ∃ A : ℕ, ∀ N : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ w ∈ K, ∀ ζ : ℂ, ζ ≠ 0 →
-      ‖Jg a b w ζ‖ ≤ C * (max 1 ‖ζ‖⁻¹) ^ A * (1 + ‖ζ‖) ^ (-(N : ℝ)) := by
-  obtain ⟨m, hm⟩ := (hK.image Complex.continuous_re).bddBelow
-  set n : ℕ := ⌈((a + b : ℕ) : ℝ) + 2 - 2 * m⌉₊ + 1 with hndef
-  have hKH : K ⊆ H n a b := by
-    intro w hw
-    have h1 : m ≤ w.re := hm ⟨w, hw, rfl⟩
-    simp only [H, hndef, mem_setOf_eq]
-    have := Nat.le_ceil (((a + b : ℕ) : ℝ) + 2 - 2 * m)
-    push_cast at this ⊢
-    linarith
-  obtain ⟨A, hA⟩ := J_bound n a b K hK hKH
-  refine ⟨A, fun N => ?_⟩
-  obtain ⟨C, hC, hb⟩ := hA N
-  exact ⟨C, hC, fun w hw ζ hζ => by rw [Jg_eq a b (hKH hw) hζ]; exact hb w hw ζ hζ⟩
 
 theorem norm_inv_cZ_le'' {ζ : ℂ} (hζ1 : 1 ≤ ‖ζ‖) : ‖(cZ ζ)⁻¹‖ ≤ 2 * (1 + ‖ζ‖)⁻¹ := by
   rw [norm_inv, norm_cZ]

@@ -782,8 +782,6 @@ noncomputable def kToL : k →+* L :=
 
 noncomputable scoped instance algebraKL : Algebra k L := (kToL p r σ e s).toAlgebra
 
-theorem coe_algebraMap_kL (c : k) : ((algebraMap k L c : L) : F) = algebraMap F₀ F (algebraMap k F₀ c) := rfl
-
 theorem beta_algebraMap (c : k) : ββ (algebraMap k L c) = algebraMap k L c := by
   have hc1 : algebraMap F₀ F (algebraMap k F₀ c) ∈ S F p r 1 := algebraMap_k_mem_S p r 1 c
   have hce : algebraMap F₀ F (algebraMap k F₀ c) ∈ S F p r e := algebraMap_k_mem_S p r e c
@@ -801,8 +799,6 @@ noncomputable def F1I : IntermediateField k L :=
     (beta_algebraMap p r φ hφ σ e he hσe hcomm hr s c)
 
 local notation "FI" => F1I (k := k) p r φ hφ σ e he hσe hcomm hr s
-
-theorem mem_F1I_iff {x : L} : x ∈ FI ↔ x ∈ FF₁ := Iff.rfl
 
 scoped instance finiteDimensional_F1I : FiniteDimensional FI L := by
   change FiniteDimensional (FixedPoints.subfield GG L) L

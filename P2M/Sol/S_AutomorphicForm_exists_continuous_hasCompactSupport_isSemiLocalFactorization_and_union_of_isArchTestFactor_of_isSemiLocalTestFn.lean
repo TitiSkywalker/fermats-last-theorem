@@ -203,11 +203,6 @@ theorem isOpen_unitsOutside : IsOpen (unitsOutside K L S : Set (GL (Fin 2) (Fini
 theorem isClosed_unitsOutside : IsClosed (unitsOutside K L S : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 L) L))) :=
   isClosed_integralUnitsSet (isClosed_intOutside K L S)
 
-theorem finiteIntegralGL2_le_unitsOutside : AdelicLevel.finiteIntegralGL2 (𝓞 L) L ≤ unitsOutside K L S := by
-  intro g hg
-  rw [AdelicLevel.mem_finiteIntegralGL2_iff] at hg
-  exact ⟨fun i j w _ => hg.1 i j w, fun i j w _ => hg.2 i j w⟩
-
 def gluedAbove (φS : ∀ v : HeightOneSpectrum (𝓞 K), GL (Fin 2) (L ⊗[K] v.adicCompletion K) → ℂ)
     (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)) : ℂ :=
   (unitsOutside K L S : Set (GL (Fin 2) (FiniteAdeleRing (𝓞 L) L))).indicator

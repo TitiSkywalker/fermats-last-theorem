@@ -80,8 +80,6 @@ noncomputable def coeffHom : ↥K →ₐ[L] LaurentSeries E :=
       change ModularCurve.coeffMap (algebraMap L E) (algebraMap L (LaurentSeries L) c) = algebraMap L (LaurentSeries E) c
       rw [ModularCurve.algebraMap_laurentSeries_eq_single, ModularCurve.coeffMap_single, algebraMap_laurentSeries_eq_single'] }
 
-theorem coeffHom_apply (f : ↥K) : coeffHom L E K f = ModularCurve.coeffMap (algebraMap L E) (f : LaurentSeries L) := rfl
-
 noncomputable def θ : E ⊗[L] ↥K →ₐ[L] LaurentSeries E :=
   Algebra.TensorProduct.productMap (constHom L E) (coeffHom L E K)
 

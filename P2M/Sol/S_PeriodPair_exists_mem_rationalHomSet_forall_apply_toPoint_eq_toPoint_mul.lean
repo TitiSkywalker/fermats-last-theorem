@@ -22,10 +22,6 @@ theorem omega1_ne_zero (L : PeriodPair) : L.ω₁ ≠ 0 := by
   have := L.indep.ne_zero 0
   simpa using this
 
-theorem intCast_mul_mem_lattice (L : PeriodPair) (n : ℤ) {z : ℂ} (hz : z ∈ L.lattice) :
-    (n : ℂ) * z ∈ L.lattice := by
-  rw [← zsmul_eq_mul]; exact L.lattice.smul_mem n hz
-
 theorem mem_scale_lattice_iff (L : PeriodPair) (α : ℂˣ) (z : ℂ) :
     z ∈ (L.scale α).lattice ↔ ∃ w ∈ L.lattice, z = α * w := by
   constructor

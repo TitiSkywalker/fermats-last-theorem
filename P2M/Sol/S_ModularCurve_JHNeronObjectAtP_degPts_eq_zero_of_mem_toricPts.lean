@@ -30,13 +30,6 @@ variable {p M : ℕ} [Fact p.Prime] [NeZero M] {H : Subgroup (ZMod M)ˣ} {hpM : 
   [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
   {Λ : JHNeronObjectAtP.LevelData p M H hpM A} (O : JHNeronObjectAtP p M H hpM A hA Λ)
 
-theorem toFibrePt_coe_fst {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
-    {ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} {f : X ⟶ Spec (CommRingCat.of R)}
-    (w : SchemeHomOver ι f) : (toFibrePt w).1 ≫ pullback.fst f ι = w.1 := by
-  unfold toFibrePt
-  rw [RelativeGroupLaw.baseChangePointOfBase_coe, pullback.lift_fst]
-  rfl
-
 theorem ptsSp_add_iff_aux (a b : SchemeHomOver (resPt A ≫ Λ.σA) Λ.f) :
     ofFibrePt ((Λ.L.baseChange (resPt A ≫ Λ.σA)).mul _ (toFibrePt a) (toFibrePt b)) = Λ.L.mul _ a b := by
   apply Subtype.ext

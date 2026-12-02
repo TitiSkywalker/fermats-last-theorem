@@ -44,10 +44,6 @@ theorem adeleOf_one : adeleOf 1 = 1 := by
   rw [← ofRealHom_apply, map_one]
   rfl
 
-theorem adeleOf_zero_fst : adeleOf 0 = ((0, 1) : InfiniteAdeleRing ℚ × FiniteAdeleRing (𝓞 ℚ) ℚ) := by
-  unfold adeleOf
-  rw [← ofRealHom_apply, map_zero]
-
 theorem continuous_adeleOf : Continuous adeleOf := by
   unfold adeleOf
   exact StandardKernel.continuous_ofReal.prodMk continuous_const
@@ -416,8 +412,6 @@ attribute [local instance] NumberField.AdelicHaar.borelSpace_glBorel
 noncomputable def msum {n J : ℕ} (e : Fin n → ℂ) (c : Fin n → Fin J → ℝ → AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
     (y₂ : ℝ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) (y₁ : ℝ) : ℂ :=
   ∑ i : Fin n, ∑ j : Fin J, c i j y₂ g * ((y₁ : ℂ) ^ e i * ((Real.log y₁ : ℝ) : ℂ) ^ (j : ℕ))
-
-theorem zc_eq (z : ℝ) : zc z = WhittakerBlock.archRealLift3 (fun i' j' => if i' = j' then z else 0) := rfl
 
 theorem continuousOn_msum {n J : ℕ} (e : Fin n → ℂ) (c : Fin n → Fin J → ℝ → AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
     (hcont : ∀ i j, ContinuousOn (fun p : ℝ × AdelicGL 3 (𝓞 ℚ) ℚ => c i j p.1 p.2) {p | 0 < p.1})

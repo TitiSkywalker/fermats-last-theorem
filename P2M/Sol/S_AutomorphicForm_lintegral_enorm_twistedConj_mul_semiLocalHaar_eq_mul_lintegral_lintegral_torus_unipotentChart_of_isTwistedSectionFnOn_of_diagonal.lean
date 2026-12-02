@@ -173,9 +173,6 @@ theorem wt_ne_zero {a : E} (ha : IsUnit a) : wt (K := K) (L := L) (v := v) a ≠
 
 theorem wt_ne_top (a : E) : wt (K := K) (L := L) (v := v) a ≠ ⊤ := ENNReal.ofReal_ne_top
 
-theorem measurable_wt : Measurable (wt : E → ℝ≥0∞) :=
-  ENNReal.measurable_ofReal.comp (continuous_algebraNorm.norm).measurable
-
 theorem map_mul_left {a : E} (ha : IsUnit a) :
     Measure.map (fun x : E => a * x) ν = (wt a)⁻¹ • ν := by
   have hdet : LinearMap.det (Algebra.lmul F E a) = Algebra.norm F a := (Algebra.norm_apply F a).symm
@@ -426,9 +423,6 @@ theorem uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : uGL p = Matrix.GeneralLinea
 theorem coe_uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) = tm p := by
   rw [uGL_of_mem h]; rfl
 
-theorem uGL_of_not {p : Q} (h : ¬ IsUnit (tm p).det) : uGL p = 1 := by
-  simp [uGL, h]
-
 theorem coe_uGL_inv_of_mem {p : Q} (h : IsUnit (tm p).det) :
     (((uGL p)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) = Ring.inverse (tm p).det • (tm p).adjugate := by
   rw [Matrix.coe_units_inv, coe_uGL_of_mem h, Matrix.inv_def]
@@ -504,36 +498,14 @@ theorem smi_mul_sm (q : Q) : smi q * sm q = 1 := by
 
 def sGL (q : Q) : G := ⟨sm q, smi q, sm_mul_smi q, smi_mul_sm q⟩
 
-theorem coe_sGL (q : Q) : ((sGL q : G) : Matrix (Fin 2) (Fin 2) E) = sm q := rfl
-
 theorem mk''_sm (q : Q) (h : IsUnit (sm q).det) : Matrix.GeneralLinearGroup.mk'' (sm q) h = sGL q :=
   Units.ext rfl
 
 theorem isUnit_det_sm (q : Q) : IsUnit (sm q).det := by rw [det_sm]; exact isUnit_one
 
-theorem continuous_sGL : Continuous (sGL : Q → G) := by
-  rw [Units.continuous_iff]
-  constructor
-  · change Continuous fun q : Q => sm q
-    refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j
-    · exact continuous_const.add (continuous_fst.mul continuous_snd)
-    · exact continuous_fst
-    · exact continuous_snd
-    · exact continuous_const
-  · change Continuous fun q : Q => smi q
-    refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j
-    · exact continuous_const
-    · exact continuous_fst.neg
-    · exact continuous_snd.neg
-    · exact continuous_const.add (continuous_fst.mul continuous_snd)
-
 section Meas
 
 variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)]
-
-theorem measurable_sGL : Measurable (sGL : Q → G) := continuous_sGL.measurable
 
 end Meas
 
@@ -656,18 +628,6 @@ theorem act_one (p : Q) : act (K := K) (L := L) (1 : GF) p = p := by
   rcases p with ⟨p1, p2⟩
   simp [act, c1, c2, emb_one]
 
-theorem act_inv_act (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
-    (t : AutomorphicForm.localCentralizer K v γ) (p : Q) :
-    act (K := K) (L := L) ((t⁻¹ : AutomorphicForm.localCentralizer K v γ) : GF) (act (t : GF) p) = p := by
-  rw [← act_mul_of_mem hab hγ, inv_mul_cancel]
-  exact act_one p
-
-theorem act_act_inv (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
-    (t : AutomorphicForm.localCentralizer K v γ) (p : Q) :
-    act (K := K) (L := L) (t : GF) (act ((t⁻¹ : AutomorphicForm.localCentralizer K v γ) : GF) p) = p := by
-  rw [← act_mul_of_mem hab hγ, mul_inv_cancel]
-  exact act_one p
-
 end TorusF
 
 section Coords
@@ -693,11 +653,6 @@ def Dr (p : Q) : ℝ := if p ∈ goodT then ‖Algebra.norm F (p.1 * p.2)‖⁻�
 
 def D (p : Q) : ℝ≥0∞ := ENNReal.ofReal (Dr p)
 
-theorem Dr_nonneg (p : Q) : 0 ≤ Dr (K := K) (L := L) (v := v) p := by
-  unfold Dr; split_ifs
-  · exact inv_nonneg.2 (norm_nonneg _)
-  · exact le_rfl
-
 theorem Dr_of_mem {p : Q} (hp : p ∈ goodT) : Dr (K := K) (L := L) (v := v) p = ‖Algebra.norm F (p.1 * p.2)‖⁻¹ := by
   simp [Dr, hp]
 
@@ -718,8 +673,6 @@ theorem measurable_D : Measurable (D : Q → ℝ≥0∞) := ENNReal.measurable_o
 
 theorem D_lt_top (p : Q) : D (K := K) (L := L) (v := v) p < ⊤ := ENNReal.ofReal_lt_top
 
-theorem D_toReal (p : Q) : (D (K := K) (L := L) (v := v) p).toReal = Dr p := ENNReal.toReal_ofReal (Dr_nonneg p)
-
 def ρ : Measure Q := (ν²).withDensity D
 
 scoped instance sigmaFinite_ρ : SigmaFinite (ρ (K := K) (L := L) ν) :=
@@ -727,11 +680,6 @@ scoped instance sigmaFinite_ρ : SigmaFinite (ρ (K := K) (L := L) ν) :=
 
 theorem lintegral_ρ {H : Q → ℝ≥0∞} (hH : Measurable H) : ∫⁻ p, H p ∂(ρ ν) = ∫⁻ p, D p * H p ∂ν² := by
   rw [ρ, lintegral_withDensity_eq_lintegral_mul _ measurable_D hH]; rfl
-
-theorem integral_ρ (H : Q → ℂ) : ∫ p, H p ∂(ρ ν) = ∫ p, (Dr p : ℂ) * H p ∂ν² := by
-  rw [ρ, integral_withDensity_eq_integral_toReal_smul measurable_D (Filter.Eventually.of_forall D_lt_top)]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun p => ?_)
-  simp only [D_toReal, Complex.real_smul]
 
 theorem ρ_goodT_compl : (ρ ν) (goodTᶜ : Set Q) = 0 :=
   withDensity_absolutelyContinuous _ _ (measure_goodT_compl ν)
@@ -752,41 +700,6 @@ theorem haar_coords (hG : GHyp ν cG) {Φ : G → ℝ≥0∞} (hΦ : Measurable 
         ENNReal.ofReal ‖Algebra.norm F (p.1 * p.2)‖⁻¹ = Φ (uGL p * sGL q) * D p
     rw [uGL_of_mem h1, mk''_sm, D_of_mem (show p ∈ goodT from h1)]
   · rw [dif_neg h, D_of_not (show p ∉ goodT from h), zero_mul, mul_zero]
-
-def Mmap (z : Q × Q) : G := uGL z.2 * sGL z.1
-
-theorem measurable_Mmap : Measurable (Mmap : Q × Q → G) :=
-  (measurable_uGL.comp measurable_snd).mul (measurable_sGL.comp measurable_fst)
-
-theorem haar_eq (hG : GHyp ν cG) :
-    AutomorphicForm.semiLocalHaar K L v = cG • Measure.map Mmap ((ν²).prod (ρ ν)) := by
-  ext A hA
-  rw [Measure.smul_apply, Measure.map_apply measurable_Mmap hA, Measure.prod_apply (measurable_Mmap hA),
-    smul_eq_mul, ← lintegral_indicator_one hA, haar_coords ν hG (measurable_one.indicator hA)]
-  congr 1
-  refine lintegral_congr fun q => ?_
-  have hset : MeasurableSet (Prod.mk q ⁻¹' (Mmap ⁻¹' A)) := measurable_prodMk_left (measurable_Mmap hA)
-  rw [← lintegral_indicator_one hset, lintegral_ρ ν (measurable_one.indicator hset)]
-  refine lintegral_congr fun p => ?_
-  rw [mul_comm]
-  simp only [Set.indicator, Set.mem_preimage, Mmap, Pi.one_apply]
-
-theorem integral_haar (hG : GHyp ν cG) (hcG : cG ≠ 0) (hcG' : cG ≠ ⊤) {Ψ : G → ℂ} (hΨm : Measurable Ψ)
-    (hΨ : Integrable Ψ (AutomorphicForm.semiLocalHaar K L v)) :
-    Integrable (fun z : Q × Q => Ψ (Mmap z)) ((ν²).prod (ρ ν)) ∧
-      ∫ x, Ψ x ∂(AutomorphicForm.semiLocalHaar K L v) = (cG.toReal : ℂ) * ∫ z, Ψ (Mmap z) ∂((ν²).prod (ρ ν)) := by
-  have hmapeq : Measure.map Mmap ((ν²).prod (ρ ν)) = cG⁻¹ • AutomorphicForm.semiLocalHaar K L v := by
-    rw [haar_eq ν hG, smul_smul, ENNReal.inv_mul_cancel hcG hcG', one_smul]
-  have hint : Integrable (fun z : Q × Q => Ψ (Mmap z)) ((ν²).prod (ρ ν)) := by
-    have h1 : Integrable Ψ (Measure.map Mmap ((ν²).prod (ρ ν))) := by
-      rw [hmapeq]; exact hΨ.smul_measure (ENNReal.inv_ne_top.2 hcG)
-    exact h1.comp_measurable measurable_Mmap
-  refine ⟨hint, ?_⟩
-  calc ∫ x, Ψ x ∂(AutomorphicForm.semiLocalHaar K L v)
-      = ∫ x, Ψ x ∂(cG • Measure.map Mmap ((ν²).prod (ρ ν))) := by rw [← haar_eq ν hG]
-    _ = (cG.toReal : ℂ) * ∫ z, Ψ (Mmap z) ∂((ν²).prod (ρ ν)) := by
-        rw [integral_smul_measure, integral_map measurable_Mmap.aemeasurable hΨm.aestronglyMeasurable,
-          Complex.real_smul]
 
 theorem lintegral_enorm_haar (hG : GHyp ν cG) {Ψ : G → ℂ} (hΨm : Measurable Ψ) :
     ∫⁻ x, ‖Ψ x‖ₑ ∂(AutomorphicForm.semiLocalHaar K L v) = cG * ∫⁻ q, ∫⁻ p, ‖Ψ (uGL p * sGL q)‖ₑ ∂(ρ ν) ∂ν² := by
@@ -924,13 +837,6 @@ theorem isInvInvariant_of_isHaarMeasure (hab : a ≠ b) (hγ : (γ : Matrix (Fin
     { (inferInstance : Group A) with mul_comm := mul_comm_of_mem hab hγ }
   haveI : τ.Regular := Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure τ
   exact Measure.IsHaarMeasure.isInvInvariant_of_regular τ
-
-theorem continuous_act_A (p : Q) : Continuous fun t : A => act (K := K) (L := L) (t : GF) p :=
-  continuous_act.comp (continuous_subtype_val.prodMk continuous_const)
-
-theorem measurable_act_uncurry :
-    Measurable fun z : Q × A => act (K := K) (L := L) (z.2 : GF) z.1 :=
-  (continuous_act.comp ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)).measurable
 
 @[reducible] def mulActionA (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b]) : MulAction A Q where
   smul t p := act (K := K) (L := L) (t : GF) p
@@ -1087,12 +993,6 @@ def Φf (δ : G) (φ : G → ℂ) (q p : Q) : ℂ :=
 
 theorem measurable_twConj : Measurable fun x : G => x⁻¹ * δ * AutomorphicForm.sigmaGL K L F σ x :=
   (measurable_inv.mul_const δ).mul (measurable_sigmaGL σ)
-
-theorem measurable_Φf_uncurry {φ : G → ℂ} (hφm : Measurable φ) :
-    Measurable fun z : Q × Q => Φf σ δ φ z.1 z.2 := by
-  have hx : Measurable fun z : Q × Q => uGL z.2 * sGL z.1 :=
-    (measurable_uGL.comp measurable_snd).mul (measurable_sGL.comp measurable_fst)
-  exact hφm.comp ((measurable_twConj σ).comp hx)
 
 theorem measurable_Φf {φ : G → ℂ} (hφm : Measurable φ) (q : Q) : Measurable (Φf σ δ φ q) := by
   show Measurable fun p : Q => φ ((uGL p * sGL q)⁻¹ * δ * AutomorphicForm.sigmaGL K L F σ (uGL p * sGL q))

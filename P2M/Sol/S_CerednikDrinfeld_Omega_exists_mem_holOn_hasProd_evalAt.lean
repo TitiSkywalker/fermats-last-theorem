@@ -44,10 +44,6 @@ theorem v_prod_sub_one_lt (s : Finset ι) (x : ι → K) {g : Γ₀} (hg : g ≤
     rw [Valuation.map_mul, h2, mul_one]
     exact h3
 
-theorem v_prod_eq_one (s : Finset ι) (x : ι → K) {g : Γ₀} (hg : g ≤ 1) (hg0 : g ≠ 0)
-    (h : ∀ i ∈ s, v (x i - 1) < g) : v (∏ i ∈ s, x i) = 1 :=
-  v_eq_one_of_sub_one_lt hg (v_prod_sub_one_lt s x hg hg0 h)
-
 end Ultra
 
 section RatPairProd

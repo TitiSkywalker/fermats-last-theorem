@@ -63,9 +63,6 @@ theorem eθ_mul_conj (θ : ℝ) :
   linear_combination (norm := ring_nf) h'
   all_goals (simp [Complex.I_sq]; try ring)
 
-theorem eθ_ne_zero (θ : ℝ) : (((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ)) ≠ 0 := by
-  intro h; have := eθ_mul_conj θ; rw [h, zero_mul] at this; exact zero_ne_one this
-
 theorem archWeightOneℝ_rotGL (θ : ℝ) :
     ((archWeightOneℝ ⟨rotGL θ, rotGL_mem θ⟩ : ℂˣ) : ℂ) = ((Real.cos θ : ℝ) : ℂ) - Complex.I * ((Real.sin θ : ℝ) : ℂ) := by
   show firstRowℂ (rotGL θ) = _
@@ -220,38 +217,11 @@ theorem continuousOn_Wr (WA : GL (Fin 2) ℝ → ℂ) (hWAc : Continuous WA) (Wr
   rw [heq]
   exact hWAc.comp (continuous_diagOneGL.comp hφc)
 
-theorem archWeightCharℝ_zero (r : rowIsometrySubgroup₀ ℝ) : ((archWeightCharℝ 0 r : ℂˣ) : ℂ) = 1 := by
-  show ((((archWeightOneℝ r) ^ (0 : ℤ)) : ℂˣ) : ℂ) = 1
-  rw [zpow_zero, Units.val_one]
-
-theorem zmod2_eq_add_one_of_ne {a c : ZMod 2} (h : a ≠ c) : a = c + 1 := by
-  revert a c; decide
-
-theorem zmod2_ne_add (c : ZMod 2) : c + 1 ≠ c := by
-  revert c; decide
-
-theorem zmod2_add_self (c : ZMod 2) : c + c = 0 := CharTwo.add_self_eq_zero c
-
-theorem zmod2_or_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) (c : ZMod 2) : e₁ = c ∨ e₂ = c := by
-  revert e₁ e₂ c; decide
-
-theorem zmod2_any_of_ne {x y : ZMod 2} (h : x ≠ y) (b : ZMod 2) : b = x ∨ b = y := by
-  revert x y b; decide
-
 theorem zmod2_sum_one_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) : e₁ + e₂ = 1 := by
   revert e₁ e₂; decide
 
 theorem zmod2_any (b p : ZMod 2) : b = p ∨ b = p + 1 := by
   revert b p; decide
-
-theorem zmod2_eq_add_one_of_ne' {a c : ZMod 2} (h : a ≠ c) : c = a + 1 := by
-  revert a c; decide
-
-theorem archFactor_principal_swap (u₁ u₂ : ℂ) (a₁ a₂ b : ZMod 2) (s : ℂ) :
-    ((RealArchParam.principal u₂ a₂ u₁ a₁).twist 0 b).archFactor s =
-      ((RealArchParam.principal u₁ a₁ u₂ a₂).twist 0 b).archFactor s := by
-  simp only [RealArchParam.twist, RealArchParam.archFactor, RealArchParam.gammaR, RealArchParam.gammaC]
-  rw [Multiset.pair_comm]
 
 end Ws23K7kit2
 

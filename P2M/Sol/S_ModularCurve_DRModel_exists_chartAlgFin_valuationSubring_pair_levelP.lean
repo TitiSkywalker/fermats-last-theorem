@@ -99,13 +99,6 @@ theorem mem_nonunits_iff' (A : ValuationSubring K) (a : K) :
         rw [this] at hu; exact not_isUnit_zero hu
       exact hinv ((isUnit_iff_inv_mem A ha ha0).mp hu)
 
-theorem mem_of_mem_nonunits (A : ValuationSubring K) {a : K} (h : a ∈ A.nonunits) : a ∈ A :=
-  ((mem_nonunits_iff' A a).mp h).1
-
-theorem not_mem_nonunits_of_inv_mem (A : ValuationSubring K) {a : K} (ha0 : a ≠ 0)
-    (h : a⁻¹ ∈ A) : a ∉ A.nonunits := fun hn =>
-  ((mem_nonunits_iff' A a).mp hn).2.elim ha0 (fun h' => h' h)
-
 end ValHelpers
 
 section LevelOneMul

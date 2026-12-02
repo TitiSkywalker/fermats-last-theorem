@@ -88,25 +88,6 @@ theorem isIntegralQExp_inv_smul {a : ℤ} {f : ModularForm Γᴳ(M, H) a} {p' : 
     PowerSeries.smul_eq_C_mul, ← mul_assoc, ← map_mul, Complex.ofReal_inv, Complex.ofReal_intCast,
     inv_mul_cancel₀ (Int.cast_ne_zero.mpr hn), map_one, one_mul]
 
-theorem hasSum_qExpansion' [NeZero M] {a : ℤ} (f : ModularForm Γᴳ(M, H) a) (τ : ℍ) :
-    HasSum (fun m : ℕ => (qExpansion 1 (⇑f)).coeff m • Periodic.qParam 1 τ ^ m) (f τ) :=
-  hasSum_qExpansion one_pos
-    (SlashInvariantFormClass.periodic_comp_ofComplex f (one_mem_strictPeriods M H))
-    f.holo' (ModularFormClass.bdd_at_infty f) τ
-
-theorem coe_eq_of_isIntegralQExp [NeZero M] {a b : ℤ} {f : ModularForm Γᴳ(M, H) a} {g : ModularForm Γᴳ(M, H) b}
-    {p : PowerSeries ℤ} (hf : IsIntegralQExp f p) (hg : IsIntegralQExp g p) :
-    (⇑f : ℍ → ℂ) = ⇑g := by
-  have h' : qExpansion 1 (⇑f) = qExpansion 1 (⇑g) := by rw [← hf, ← hg]
-  funext τ
-  have h1 := hasSum_qExpansion' f τ
-  rw [h'] at h1
-  exact h1.unique (hasSum_qExpansion' g τ)
-
-theorem eq_of_isIntegralQExp [NeZero M] {a : ℤ} {f g : ModularForm Γᴳ(M, H) a} {p : PowerSeries ℤ}
-    (hf : IsIntegralQExp f p) (hg : IsIntegralQExp g p) : f = g :=
-  DFunLike.ext' (coe_eq_of_isIntegralQExp hf hg)
-
 theorem isIntegralQExp_coe_zero {a : ℤ} : IsIntegralQExp (⇑(0 : ModularForm Γᴳ(M, H) a)) 0 := by
   rw [ModularForm.coe_zero]; exact isIntegralQExp_zero
 
@@ -121,8 +102,6 @@ variable (ℓ : ℕ) [Fact ℓ.Prime]
 
 def red : PowerSeries ℤ →+* LaurentSeries (ZMod ℓ) :=
   (HahnSeries.ofPowerSeries ℤ (ZMod ℓ)).comp (PowerSeries.map (Int.castRingHom (ZMod ℓ)))
-
-theorem red_apply (p : PowerSeries ℤ) : red ℓ p = intSeriesC (ZMod ℓ) p := rfl
 
 theorem red_eq_zero_iff (p : PowerSeries ℤ) : red ℓ p = 0 ↔ ∃ p' : PowerSeries ℤ, p = PowerSeries.C (ℓ : ℤ) * p' := by
   constructor
@@ -189,9 +168,6 @@ theorem coe_dSlashM (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (n : ℕ) (f : Mod
   simp only [Pi.smul_apply, smul_eq_mul, Complex.real_smul]
   push_cast
   ring
-
-theorem slash_inv_slash (F : ℍ → ℂ) (γ : SL(2, ℤ)) : (F ∣[k] γ⁻¹) ∣[k] γ = F := by
-  rw [← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one]
 
 theorem slash_slash_inv (F : ℍ → ℂ) (γ : SL(2, ℤ)) : (F ∣[k] γ) ∣[k] γ⁻¹ = F := by
   rw [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one]
@@ -293,9 +269,6 @@ def IsRatio (z : LaurentSeries (ZMod ℓ)) : Prop :=
 
 variable {ℓ M H}
 
-theorem isRatio_iff_mem (z : LaurentSeries (ZMod ℓ)) :
-    IsRatio ℓ M H z ↔ z ∈ intFormRatiosC (ZMod ℓ) (CohCarrier.GammaH M H) := Iff.rfl
-
 theorem red_one_ne_zero : red ℓ 1 ≠ 0 := by rw [map_one]; exact one_ne_zero
 
 theorem isRatio_zero : IsRatio ℓ M H 0 :=
@@ -346,8 +319,6 @@ def ratioField : Subfield (LaurentSeries (ZMod ℓ)) where
   zero_mem' := isRatio_zero
   neg_mem' := IsRatio.neg
   inv_mem' _ := IsRatio.inv
-
-theorem mem_ratioField {x : LaurentSeries (ZMod ℓ)} : x ∈ ratioField ℓ M H ↔ IsRatio ℓ M H x := Iff.rfl
 
 theorem algebraMap_mem_ratioField (c : ZMod ℓ) :
     algebraMap (ZMod ℓ) (LaurentSeries (ZMod ℓ)) c ∈ ratioField ℓ M H := by

@@ -79,18 +79,6 @@ theorem free_tensor_kaehlerDifferential [IsLocalRing R] (e : A →ₐ[R] R)
   refine ⟨Module.Free.of_equiv i.symm, ?_⟩
   rw [i.finrank_eq, Module.finrank_baseChange, hfin]
 
-theorem free_cotangent_ker [IsLocalRing R] [Algebra.FormallySmooth R A] (e : A →ₐ[R] R)
-    (hloc : RingHom.Locally (fun f => RingHom.IsStandardSmoothOfRelativeDimension 1 f) (algebraMap R A)) :
-    Module.Free R (RingHom.ker e.toRingHom).Cotangent ∧
-      Module.finrank R (RingHom.ker e.toRingHom).Cotangent = 1 := by
-  letI : Algebra A R := e.toRingHom.toAlgebra
-  haveI : IsScalarTower R A R := IsScalarTower.of_algebraMap_eq' e.comp_algebraMap.symm
-  obtain ⟨hfree, hrank⟩ := free_tensor_kaehlerDifferential e hloc
-  let f : (RingHom.ker e.toRingHom).Cotangent ≃ₗ[R] R ⊗[A] Ω[A⁄R] :=
-    (LinearEquiv.ofBijective (KaehlerDifferential.kerCotangentToTensor R A R)
-      (kerCotangentToTensor_bijective e)).restrictScalars R
-  exact ⟨Module.Free.of_equiv f.symm, f.finrank_eq.trans hrank⟩
-
 end P2Body.CotSec
 
 namespace P2Body
@@ -129,40 +117,6 @@ open TensorProduct
   ((X.presheaf.germ ⊤ x trivial).hom.comp (c.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)).toAlgebra
 
 p2m_export "P2Body" "stalkAlgebra"
-
-theorem Lpi {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}} (c : X ⟶ Spec (CommRingCat.of R))
-    (σ : Spec (CommRingCat.of R) ⟶ X) (hσ : σ ≫ c = 𝟙 _)
-    (s : Spec (CommRingCat.of R)) (hs : IsClosed ({s} : Set (Spec (CommRingCat.of R)))) :
-    letI := stalkAlgebra c (σ.base s)
-    ∃ π : X.presheaf.stalk (σ.base s) →ₐ[R] R, RingHom.ker (Scheme.Hom.stalkMap σ s).hom ≤ RingHom.ker π := by
-
-  have hs' : s = IsLocalRing.closedPoint R :=
-    PrimeSpectrum.ext (IsLocalRing.eq_maximalIdeal ((PrimeSpectrum.isClosed_singleton_iff_isMaximal s).mp hs))
-  subst hs'
-  letI := stalkAlgebra c (σ.base (IsLocalRing.closedPoint R))
-
-  have key : (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ c.appTop ≫
-      X.presheaf.germ ⊤ (σ.base (IsLocalRing.closedPoint R)) trivial ≫ Scheme.stalkClosedPointTo σ = 𝟙 _ := by
-    rw [Scheme.germ_stalkClosedPointTo σ ⊤ trivial]
-    have h1 : c.appTop ≫ σ.appTop = 𝟙 _ := by
-      rw [← Scheme.Hom.comp_appTop, hσ, Scheme.Hom.id_appTop]
-    erw [reassoc_of% h1]
-    simp
-  refine ⟨{ (Scheme.stalkClosedPointTo σ).hom with
-      commutes' := fun r => ?_ }, ?_⟩
-  ·
-    show (Scheme.stalkClosedPointTo σ).hom
-        ((X.presheaf.germ ⊤ (σ.base (IsLocalRing.closedPoint R)) trivial).hom
-          (c.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))) = r
-    have := congrArg (fun φ => φ.hom r) key
-    simpa using this
-  ·
-    intro x hx
-    rw [RingHom.mem_ker] at hx ⊢
-    show (Scheme.stalkClosedPointTo σ).hom x = 0
-    rw [Scheme.stalkClosedPointTo, CommRingCat.comp_apply]
-    erw [hx]
-    exact map_zero _
 
 theorem LS' {R : Type u} [CommRing R] [IsLocalRing R] {X : Scheme.{u}} (c : X ⟶ Spec (CommRingCat.of R))
     [SmoothOfRelativeDimension 1 c] (V : X.Opens) (hV : IsAffineOpen V) (y : V) :
@@ -263,15 +217,6 @@ end P2Body
 
 namespace SecParam
 
-theorem eq_of_retraction_of_ker_le {A S : Type*} [CommRing A] [CommRing S] (ι : A →+* S) (π π' : S →+* A)
-    (hπ : ∀ a, π (ι a) = a) (hπ' : ∀ a, π' (ι a) = a) (h : RingHom.ker π' ≤ RingHom.ker π) : π = π' := by
-  ext z
-  have hz : z - ι (π' z) ∈ RingHom.ker π' := by
-    rw [RingHom.mem_ker, map_sub, hπ', sub_self]
-  have hz' := h hz
-  rw [RingHom.mem_ker, map_sub, hπ] at hz'
-  exact sub_eq_zero.mp hz'
-
 theorem eq_span_of_le_span_sup_sq {S : Type*} [CommRing S] [IsLocalRing S] {I : Ideal S} (hfg : I.FG)
     (hI : I ≤ maximalIdeal S) {t : S} (ht : t ∈ I) (hle : I ≤ Ideal.span {t} ⊔ I ^ 2) : I = Ideal.span {t} := by
   apply le_antisymm _ ((Ideal.span_singleton_le_iff_mem _).mpr ht)
@@ -305,20 +250,6 @@ theorem maximalIdeal_eq_ker_sup_map {A S : Type*} [CommRing A] [IsLocalRing A] [
     rw [Ideal.mem_comap]
     exact (IsLocalRing.mem_maximalIdeal _).mpr fun h =>
       (IsLocalRing.mem_maximalIdeal _).mp ha (by simpa [hπ] using h.map π)
-
-theorem bijective_toStalk_closedPoint (A : Type u) [CommRing A] [IsLocalRing A] :
-    Function.Bijective (StructureSheaf.toStalk A (closedPoint A)).hom := by
-  letI : Algebra A ((Spec.structureSheaf A).presheaf.stalk (closedPoint A)) := StructureSheaf.stalkAlgebra A (closedPoint A)
-  haveI : IsLocalization.AtPrime ((Spec.structureSheaf A).presheaf.stalk (closedPoint A)) (closedPoint A).asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk A (closedPoint A)
-  have hM : (closedPoint A).asIdeal.primeCompl ≤ nonZeroDivisors A := fun u hu =>
-    (show IsUnit u from not_not.mp hu).mem_nonZeroDivisors
-  change Function.Bijective (algebraMap A ((Spec.structureSheaf A).presheaf.stalk (closedPoint A)))
-  refine ⟨IsLocalization.injective _ hM, fun z => ?_⟩
-  obtain ⟨⟨a, u⟩, rfl⟩ := IsLocalization.mk'_surjective (closedPoint A).asIdeal.primeCompl z
-  have hu : IsUnit (u : A) := not_not.mp u.2
-  refine ⟨a * ↑hu.unit⁻¹, ?_⟩
-  rw [IsLocalization.eq_mk'_iff_mul_eq, ← map_mul, mul_assoc, IsUnit.val_inv_mul, mul_one]
 
 theorem fg_ker_algHom_stalk {A : Type u} [CommRing A] {X : Scheme.{u}} (c : X ⟶ Spec (CommRingCat.of A))
     [LocallyOfFinitePresentation c] (x : X)

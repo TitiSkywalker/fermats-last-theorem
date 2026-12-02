@@ -63,9 +63,6 @@ theorem hasFDerivAt_D1 (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) {p : E × E} (hp :
   (((contDiffOn_D1 hF2).differentiableOn one_ne_zero).differentiableAt
     ((isOpen_S ρ).mem_nhds hp)).hasFDerivAt
 
-theorem continuousOn_D1 (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) : ContinuousOn (D1 F) (S ρ) :=
-  (contDiffOn_D1 hF2).continuousOn
-
 theorem hasFDerivAt_right (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) {x y : E}
     (hx : x ∈ ball (0 : E) ρ) (hy : y ∈ ball (0 : E) ρ) :
     HasFDerivAt (fun y' => F x y') (P2 F (x, y)) y := by
@@ -133,10 +130,6 @@ theorem Φ_mul_ω {u : E} (hu : IsUnit (Φ F u)) : Φ F u * ω F u = 1 :=
 
 theorem Φ_ω_apply {u : E} (hu : IsUnit (Φ F u)) (a : E) : Φ F u (ω F u a) = a := by
   have := congrArg (fun T : E →L[ℂ] E => T a) (Φ_mul_ω hu)
-  simpa using this
-
-theorem ω_Φ_apply {u : E} (hu : IsUnit (Φ F u)) (a : E) : ω F u (Φ F u a) = a := by
-  have := congrArg (fun T : E →L[ℂ] E => T a) (ω_mul_Φ hu)
   simpa using this
 
 theorem ω_zero (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))

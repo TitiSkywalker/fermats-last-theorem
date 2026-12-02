@@ -22,9 +22,6 @@ theorem carry_zero_left (k : Fin t → ZMod n) : carry u 0 k = 1 := by
   refine Finset.prod_eq_one fun i _ => ?_
   rw [Pi.zero_apply, ZMod.val_zero, zero_add, Nat.div_eq_of_lt (ZMod.val_lt (k i)), pow_zero]
 
-theorem carry_zero_right (k : Fin t → ZMod n) : carry u k 0 = 1 := by
-  rw [carry_comm, carry_zero_left]
-
 theorem inv_pow_div_pow_mul (v : Oˣ) (a b : ZMod n) :
     (v⁻¹ ^ ((a.val + b.val) / n)) ^ n * (v ^ a.val * v ^ b.val) = v ^ (a + b).val := by
   rw [← pow_add, ZMod.val_add]

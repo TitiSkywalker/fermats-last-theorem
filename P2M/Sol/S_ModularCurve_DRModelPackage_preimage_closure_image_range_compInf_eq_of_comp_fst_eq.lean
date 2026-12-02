@@ -139,10 +139,6 @@ theorem xptP_mem_range_fk (hmin : (Ideal.span {(p : A p)}).minimalPrimes = {P 0,
     (k : Type) [Field k] [CharP k p] : xpt p ⟨P i, hP i⟩ ∈ Set.range (fk p k).base :=
   (mem_range_fk_iff p k _).mpr (xpt_mem_T_of_mem_minimalPrimes p (mem_minimalPrimes_of_hmin p hmin i))
 
-theorem le_of_xptP_specializes (j : Fin 2) (𝔮 : PrimeSpectrum (A p)) (h : xpt p ⟨P j, hP j⟩ ⤳ xpt p 𝔮) :
-    P j ≤ 𝔮.asIdeal :=
-  le_of_xpt_specializes p h
-
 end TwoPoints
 
 theorem match_two {F X : Type*} [TopologicalSpace F] [TopologicalSpace X] (f : F → X) (hf : Continuous f)
@@ -195,29 +191,7 @@ theorem fk_ρ_apply (y : ↥(Fk p k)) : (fk p K).base ((ρ p σ).base y) = (fk p
   change (ρ p σ ≫ fk p K) y = _
   rw [ρ_fst]
 
-theorem sectionFibre_ρ (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℤ))) (DRModel.toBase p)) :
-    DRModel.sectionFibre ε (algebraMap ℤ k) ≫ ρ p σ =
-      Spec.map (CommRingCat.ofHom σ) ≫ DRModel.sectionFibre ε (algebraMap ℤ K) := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, ρ_fst, DRModel.sectionFibre, DRModel.sectionFibre, pullback.lift_fst, Category.assoc,
-      pullback.lift_fst, ← Category.assoc, specMap_σ_comp]
-  · rw [Category.assoc, ρ_snd, DRModel.sectionFibre, DRModel.sectionFibre, pullback.lift_snd_assoc, Category.assoc,
-      pullback.lift_snd, Category.id_comp, Category.comp_id]
-
-theorem ρ_sectionFibre_apply (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of ℤ))) (DRModel.toBase p))
-    (z : ↥(Spec (CommRingCat.of k))) (z' : ↥(Spec (CommRingCat.of K))) :
-    (ρ p σ).base ((DRModel.sectionFibre ε (algebraMap ℤ k)).base z) =
-      (DRModel.sectionFibre ε (algebraMap ℤ K)).base z' := by
-  change (DRModel.sectionFibre ε (algebraMap ℤ k) ≫ ρ p σ) z = _
-  rw [sectionFibre_ρ, Scheme.Hom.comp_apply]
-  congr 1
-  exact Subsingleton.elim _ _
-
 end Rho
-
-noncomputable def σ₀ (k : Type) [Field k] [CharP k p] [IsAlgClosed k] : AlgebraicClosure (ZMod p) →+* k :=
-  letI := ZMod.algebra k p
-  (IsAlgClosed.lift (R := ZMod p) (M := k) (S := AlgebraicClosure (ZMod p))).toRingHom
 
 section Upstairs
 
@@ -228,9 +202,6 @@ noncomputable def ηInf (k : Type) [Field k] [CharP k p] [IsAlgClosed k] : ↥(F
 
 noncomputable def ηZero (k : Type) [Field k] [CharP k p] [IsAlgClosed k] : ↥(Fk p k) :=
   (𝔛.compZero k).base (genericPoint ↥((𝔛.ratModel k).C))
-
-noncomputable def ePt (k : Type) [Field k] : ↥(Fk p k) :=
-  (DRModel.sectionFibre 𝔛.εinf (algebraMap ℤ k)).base (IsLocalRing.closedPoint k)
 
 theorem mem_range_iff_specializes_of_isClosed {C Y : Type*} [TopologicalSpace C] [TopologicalSpace Y]
     [QuasiSober C] [IrreducibleSpace C] (g : C → Y) (hg : Continuous g) (hcl : IsClosed (Set.range g)) (y : Y) :
@@ -260,27 +231,6 @@ theorem cover (y : ↥(Fk p k)) : ηInf p 𝔛 k ⤳ y ∨ ηZero p 𝔛 k ⤳ y
   · exact Or.inl ((mem_range_compInf_iff p 𝔛 k y).mp h)
   · exact Or.inr ((mem_range_compZero_iff p 𝔛 k y).mp h)
 
-theorem ηInf_specializes_ePt : ηInf p 𝔛 k ⤳ ePt p 𝔛 k :=
-  (mem_range_compInf_iff p 𝔛 k _).mp (𝔛.εinf_mem_compInf k ⟨IsLocalRing.closedPoint k, rfl⟩)
-
-omit [CharP k p] [IsAlgClosed k] in
-
-theorem fk_ePt_mem_smoothLocus : (fk p k).base (ePt p 𝔛 k) ∈ 𝔛.smoothLocus := by
-  apply 𝔛.εinf_mem_smoothLocus
-  refine ⟨(Spec.map (CommRingCat.ofHom (algebraMap ℤ k))).base (IsLocalRing.closedPoint k), ?_⟩
-  have h : DRModel.sectionFibre 𝔛.εinf (algebraMap ℤ k) ≫ fk p k =
-      Spec.map (CommRingCat.ofHom (algebraMap ℤ k)) ≫ 𝔛.εinf.1 := pullback.lift_fst _ _ _
-  rw [ePt, ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, h]
-
-theorem not_ηZero_specializes_ePt : ¬ ηZero p 𝔛 k ⤳ ePt p 𝔛 k := by
-  intro h0
-  have hsm : ePt p 𝔛 k ∈ (pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k))) ⁻¹ᵁ 𝔛.smoothLocus) :=
-    fk_ePt_mem_smoothLocus p 𝔛 k
-  exact (ModularCurve.DRModelPackage.mem_preimage_smoothLocus_iff_not_mem_range_compInf_inter_range_compZero
-    p 𝔛 k (ePt p 𝔛 k)).mp hsm
-    ⟨(mem_range_compInf_iff p 𝔛 k _).mpr (ηInf_specializes_ePt p 𝔛 k),
-      (mem_range_compZero_iff p 𝔛 k _).mpr h0⟩
-
 end U
 
 section K
@@ -298,45 +248,6 @@ theorem exists_index (hmin : (Ideal.span {(p : A p)}).minimalPrimes = {P 0, P 1}
   · refine ⟨1, h1, fun j hj => ?_⟩
     obtain rfl : j = 0 := by fin_cases j <;> simp_all
     exact h0
-
-include hP in
-
-theorem fk_ηInf_eq (hmin : (Ideal.span {(p : A p)}).minimalPrimes = {P 0, P 1}) (hne : P 0 ≠ P 1)
-    (k : Type) [Field k] [CharP k p] [IsAlgClosed k] :
-    (fk p k).base (ηInf p 𝔛 k) =
-      (fk p (AlgebraicClosure (ZMod p))).base (ηInf p 𝔛 (AlgebraicClosure (ZMod p))) := by
-
-  have h1 : (ρ p (σ₀ p k)).base (ηInf p 𝔛 k) ⤳ ePt p 𝔛 (AlgebraicClosure (ZMod p)) := by
-    have := (ηInf_specializes_ePt p 𝔛 k).map (ρ p (σ₀ p k)).continuous
-    rwa [ePt, ρ_sectionFibre_apply p (σ₀ p k) 𝔛.εinf (IsLocalRing.closedPoint k)
-      (IsLocalRing.closedPoint (AlgebraicClosure (ZMod p)))] at this
-
-  have h2 : ηInf p 𝔛 (AlgebraicClosure (ZMod p)) ⤳ (ρ p (σ₀ p k)).base (ηInf p 𝔛 k) := by
-    rcases cover p 𝔛 (AlgebraicClosure (ZMod p)) ((ρ p (σ₀ p k)).base (ηInf p 𝔛 k)) with h | h
-    · exact h
-    · exact absurd (h.trans h1) (not_ηZero_specializes_ePt p 𝔛 (AlgebraicClosure (ZMod p)))
-
-  have h3 : (fk p (AlgebraicClosure (ZMod p))).base (ηInf p 𝔛 (AlgebraicClosure (ZMod p))) ⤳
-      (fk p k).base (ηInf p 𝔛 k) := by
-    have := h2.map (fk p (AlgebraicClosure (ZMod p))).continuous
-    rwa [fk_ρ_apply] at this
-  obtain ⟨i, hi, -⟩ := exists_index p 𝔛 (hP := hP) hmin hne k
-  rw [hi] at h3 ⊢
-  exact (eq_xptP_of_specializes p hmin i (fk_mem_T p (AlgebraicClosure (ZMod p)) _) h3).symm
-
-theorem goal_of_index (i : Fin 2) (k : Type) [Field k] [CharP k p] [IsAlgClosed k]
-    (hi : ∀ j, j ≠ i → (fk p k).base (ηZero p 𝔛 k) = xpt p ⟨P j, hP j⟩)
-    (y : ↥(Fk p k)) (𝔮 : PrimeSpectrum (A p)) (hy : (fk p k).base y = xpt p 𝔮)
-    (h𝔮 : ∀ j : Fin 2, j ≠ i → ¬ P j ≤ 𝔮.asIdeal) :
-    y ∈ Set.range (𝔛.compInf k).base ∧ y ∉ Set.range (𝔛.compZero k).base := by
-  obtain ⟨j, hj⟩ : ∃ j : Fin 2, j ≠ i := ⟨i + 1, by fin_cases i <;> decide⟩
-  have hy0 : y ∉ Set.range (𝔛.compZero k).base := by
-    intro hy0
-    have hsp : (fk p k).base (ηZero p 𝔛 k) ⤳ (fk p k).base y :=
-      ((mem_range_compZero_iff p 𝔛 k y).mp hy0).map (fk p k).continuous
-    rw [hi j hj, hy] at hsp
-    exact h𝔮 j hj (le_of_xptP_specializes p j 𝔮 hsp)
-  exact ⟨(𝔛.comp_jointly_surjective k y).resolve_right hy0, hy0⟩
 
 end K
 

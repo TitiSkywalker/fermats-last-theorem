@@ -207,12 +207,6 @@ theorem ker_brQuot : RingHom.ker (brQuot π hπ w hw) = Ideal.span {const (π ^ 
   rw [h1, ker_brHom_eq_span _ π hker, Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
   rfl
 
-include hπ hw in
-
-theorem isPrime_span_const_U : (Ideal.span {const (π ^ w) π, U (π ^ w)} : Ideal (UVCrossingModel W (π ^ w))).IsPrime := by
-  rw [← ker_brQuot π hπ w hw]
-  exact RingHom.ker_isPrime _
-
 end Crossing
 
 end L1BUV

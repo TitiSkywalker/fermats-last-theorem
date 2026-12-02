@@ -213,68 +213,8 @@ theorem pushPt_nsmulPt_sectionAt_liftP_comp_g (P : SchemeHomOver (𝟙 (Spec (Co
   simp only [mapPt_coe]
   rw [e2, e3]
 
-include hmul hact in
-
-theorem lin_liftP {ℓ : ℕ} (K : E.ExtraLevel ℓ) (K' : E'.ExtraLevel ℓ)
-    (hlevK : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' E'.f),
-      FactorsThrough K'.levK P → ∃ P₀ : T ⟶ K.K, P₀ ≫ K.levK = P.1 ≫ g)
-    (L₀ : Submodule ℤ ℍ[ℚ, a, b]) (m : ℕ) (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f)
-    (hlin : ∀ (k : Type) [Field k] [IsAlgClosed k] (sk : S →+* k) (Q : SchemeHomOver (geomPoint k sk) E.f),
-      FactorsThrough K.levK Q ↔
-        ∃ x : ↥Λ, (x : ℍ[ℚ, a, b]) ∈ L₀ ∧
-          pushPt (E.act x) (E.act_over x) (nsmulPt E.L (geomPoint k sk) (m / ℓ) (FakeEllipticCurve.sectionAt P k sk)) = Q) :
-    ∀ (k : Type) [Field k] [IsAlgClosed k] (sk : S' →+* k) (Q : SchemeHomOver (geomPoint k sk) E'.f),
-      FactorsThrough K'.levK Q ↔
-        ∃ x : ↥Λ, (x : ℍ[ℚ, a, b]) ∈ L₀ ∧
-          pushPt (E'.act x) (E'.act_over x)
-            (nsmulPt E'.L (geomPoint k sk) (m / ℓ) (FakeEllipticCurve.sectionAt (WFL8.liftP hg P) k sk)) = Q := by
-  intro k _ _ sk Q
-  let Qg : SchemeHomOver (geomPoint k (sk.comp φ)) E.f :=
-    ⟨Q.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, Q.2, WFL8.hgeom]⟩
-  have hconv := CerednikDrinfeld.QM.FakeEllipticCurve.factorsThrough_levK_of_exists_comp_eq_of_isPullback φ
-    (⟨E, K⟩ : FakeEllipticCurve.WithExtraLevel Λ N ℓ S) ⟨E', K'⟩ g hg (fun t' P h => hlevK t' P h) (geomPoint k sk) Q
-  have h1 : FactorsThrough K'.levK Q ↔ FactorsThrough K.levK Qg :=
-    ⟨fun h => hlevK _ Q h, fun h => hconv h⟩
-  rw [h1, hlin k (sk.comp φ) Qg]
-  refine exists_congr (fun x => and_congr_right (fun _ => ?_))
-  constructor
-  · intro h
-    apply WFL8.ginj hg
-    rw [pushPt_nsmulPt_sectionAt_liftP_comp_g hg hmul hact P k sk x (m / ℓ)]
-    exact congrArg Subtype.val h
-  · intro h
-    apply Subtype.ext
-    change _ = Q.1 ≫ g
-    rw [← pushPt_nsmulPt_sectionAt_liftP_comp_g hg hmul hact P k sk x (m / ℓ), h]
-
 end Lin
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback_extraLevel_forall_geomPoint_iff.TriplePB12.WFL8"
-
-theorem triple_pb {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (m ℓ : ℕ) (L₀ : Submodule ℤ ℍ[ℚ, a, b])
-    {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')
-    (w : FakeEllipticCurve.WithFullLevel Λ N m S) (K : w.1.ExtraLevel ℓ) :
-    ∃ (w' : FakeEllipticCurve.WithFullLevel Λ N m S') (K' : w'.1.ExtraLevel ℓ),
-      FakeEllipticCurve.WithFullLevel.IsPullback φ w w' ∧
-      FakeEllipticCurve.WithExtraLevel.IsPullback φ (⟨w.1, K⟩ : FakeEllipticCurve.WithExtraLevel Λ N ℓ S) ⟨w'.1, K'⟩ ∧
-      ((∀ (k : Type) [Field k] [IsAlgClosed k] (sk : S →+* k) (Q : SchemeHomOver (geomPoint k sk) w.1.f),
-        FactorsThrough K.levK Q ↔
-          ∃ x : ↥Λ, (x : ℍ[ℚ, a, b]) ∈ L₀ ∧
-            pushPt (w.1.act x) (w.1.act_over x)
-              (nsmulPt w.1.L (geomPoint k sk) (m / ℓ) (FakeEllipticCurve.sectionAt w.2.P k sk)) = Q) →
-        ∀ (k : Type) [Field k] [IsAlgClosed k] (sk : S' →+* k) (Q : SchemeHomOver (geomPoint k sk) w'.1.f),
-        FactorsThrough K'.levK Q ↔
-          ∃ x : ↥Λ, (x : ℍ[ℚ, a, b]) ∈ L₀ ∧
-            pushPt (w'.1.act x) (w'.1.act_over x)
-              (nsmulPt w'.1.L (geomPoint k sk) (m / ℓ) (FakeEllipticCurve.sectionAt w'.2.P k sk)) = Q) := by
-  obtain ⟨u', g, hg, hmul, hact, hlevs⟩ :=
-    CerednikDrinfeld.QM.FakeEllipticCurve.WithExtraLevel.exists_isPullback φ
-      (⟨w.1, K⟩ : FakeEllipticCurve.WithExtraLevel Λ N ℓ S)
-  let PL : u'.1.FullLevel m :=
-    ⟨WFL8.liftP hg w.2.P, WFL8.torsion hg hmul m w.2, WFL8.generates hg hmul hact m w.2,
-      WFL8.annihilator hg hmul hact m w.2⟩
-  refine ⟨⟨u'.1, PL⟩, u'.2, ⟨g, hg, hmul, hact, fun t' P h => (hlevs t' P).1 h, WFL8.liftP_g hg w.2.P⟩,
-    ⟨g, hg, hmul, hact, hlevs⟩, fun hlin => ?_⟩
-  exact lin_liftP hg hmul hact K u'.2 (fun t' P h => (hlevs t' P).2 h) L₀ m w.2.P hlin
 
 end TriplePB12
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback_extraLevel_forall_geomPoint_iff.TriplePB12.WFL8 P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_isPullback_extraLevel_forall_geomPoint_iff.TriplePB12"

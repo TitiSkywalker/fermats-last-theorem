@@ -47,11 +47,6 @@ theorem mem_piece {n : ℕ} {f : CartierModule p Φ.F} :
     f ∈ piece Φ n ↔ f ∈ Φ.toFormalODModule.gradedPiece j n := Iff.rfl
 
 omit [CharP k p] [PerfectRing k p] in
-theorem piece_add_two (n : ℕ) : piece Φ (n + 2) = piece Φ n := by
-  ext f
-  rw [mem_piece, mem_piece, gradedPiece_add_two]
-
-omit [CharP k p] [PerfectRing k p] in
 theorem piece_eq_piece_mod_two (n : ℕ) : piece Φ n = piece Φ (n % 2) := by
   ext f
   rw [mem_piece, mem_piece]

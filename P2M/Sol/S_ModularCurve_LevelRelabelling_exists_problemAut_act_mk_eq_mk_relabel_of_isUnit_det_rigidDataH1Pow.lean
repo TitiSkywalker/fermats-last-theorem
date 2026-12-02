@@ -68,10 +68,6 @@ noncomputable def relabelRaw {T : Type} [CommRing T] [Algebra A T] (x : (rigidDa
     exact IsDrinfeldBasis.zlinComb_zlinComb_of_isUnit_det (𝒢 T x.level.2.2.curve hΔ)
       (hcomm T x.level.2.2.curve hΔ) q x.level.2.2.P x.level.2.2.Q hB g hg
 
-theorem relabelRaw_level_snd_snd {T : Type} [CommRing T] [Algebra A T] (x : (rigidDataH1Pow A ℓg M' q hℓ hM hL 𝒢 𝒯).Raw T)
-    (hΔ : IsUnit x.level.2.2.curve.Δ) :
-    (relabelRaw g hg hcomm x).level.2.2 = RawDrinfeldPair.relabel 𝒢 g x.level.2.2 hΔ := rfl
-
 variable (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity) (h𝒯 : 𝒯.IsSectionTransport)
     (hVC : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve.Projective T) (C : WeierstrassCurve.VariableChange T),
       ∃ (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (C • W))

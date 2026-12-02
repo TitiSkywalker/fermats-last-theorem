@@ -73,28 +73,6 @@ theorem ModularCurve.solution_aux_inv_mem {q : ℕ} [Fact q.Prime] {A : Valuatio
     Subtype.ext (mul_inv_cancel₀ hg0)
   rw [this, map_one]
 
-p2m_open_scoped "ModularCurve" in
-
-theorem ModularCurve.solution_aux_ord_pos {k F : Type*} [Field k] [Field F] [Algebra k F] {v : Place k F} {g : F}
-    (hg : g ≠ 0) (h : v.HasValue g 0) : 0 < v.ord g := by
-  obtain ⟨hmem, hres⟩ := h
-  rw [map_zero, IsLocalRing.residue_eq_zero_iff, v.mem_maximalIdeal_iff_adicValuation_lt_one ⟨g, hmem⟩] at hres
-  have hne : v.ord g ≠ 0 := fun h0 => by
-    have := (v.ord_eq_zero_iff_adicValuation_eq_one hg).mp h0
-    exact (lt_irrefl _) (this ▸ hres)
-
-  have hnn : 0 ≤ v.ord g := by
-    obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-    obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨g, hmem⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hg) hπ
-    have hcoe : g = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-      have h := congrArg (Subtype.val) hu
-      push_cast at h
-      rw [zpow_natCast]; exact h
-    rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-    exact Int.natCast_nonneg n
-  omega
-
 theorem solution
     {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
     {k : Type*} [Field k] [CharP k q] [DecidableEq k] (red : A →+* k)

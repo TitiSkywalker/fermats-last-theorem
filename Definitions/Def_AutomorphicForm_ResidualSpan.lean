@@ -21,11 +21,4 @@ theorem chiDet_mem_residualSpan {Z : Subgroup (AdeleRing R K)ˣ} {ξ : Z →* �
     chiDet R K χ ∈ residualSpan R K Z ξ :=
   Submodule.subset_span ⟨χ, h, rfl⟩
 
-theorem residualSpan_eq_bot_of_forall_not {Z : Subgroup (AdeleRing R K)ˣ} {ξ : Z →* ℂˣ}
-    (h : ∀ χ : (AdeleRing R K)ˣ →* ℂˣ, ¬ SquaresToXi R K Z ξ χ) :
-    residualSpan R K Z ξ = ⊥ := by
-  refine Submodule.span_eq_bot.mpr ?_
-  rintro φ ⟨χ, hχ, -⟩
-  exact absurd hχ (h χ)
-
 end AutomorphicForm

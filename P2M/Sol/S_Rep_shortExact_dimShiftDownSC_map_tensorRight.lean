@@ -50,31 +50,6 @@ variable [DecidableEq G]
 def e (A : Rep.{u} k G) : (A.indBot : Type u) ≃ₗ[k] ((G →₀ k) ⊗[k] A) :=
   (E (G := G) (Rep.res (⊥ : Subgroup G).subtype A).ρ).symm.trans (finsuppScalarLeft k A G).symm
 
-lemma e_indBotMk (A : Rep.{u} k G) (g : G) (a : A) : e A (A.indBotMk g a) = Finsupp.single g (1 : k) ⊗ₜ[k] a := by
-  have h : E (G := G) (Rep.res (⊥ : Subgroup G).subtype A).ρ (Finsupp.single g a) = A.indBotMk g a := by
-    rw [E_single]; rfl
-  rw [e, LinearEquiv.trans_apply, show (E (G := G) (Rep.res (⊥ : Subgroup G).subtype A).ρ).symm (A.indBotMk g a)
-    = Finsupp.single g a from (LinearEquiv.symm_apply_eq _).2 h.symm, finsuppScalarLeft_symm_apply_single]
-
-lemma indBot_induction (A : Rep.{u} k G) {P : A.indBot → Prop} (h0 : P 0)
-    (hadd : ∀ x y, P x → P y → P (x + y)) (hmk : ∀ (g : G) (a : A), P (A.indBotMk g a)) (x : A.indBot) : P x := by
-  obtain ⟨f, rfl⟩ := (E (G := G) (Rep.res (⊥ : Subgroup G).subtype A).ρ).surjective x
-  induction f using Finsupp.induction_linear with
-  | zero => rw [map_zero]; exact h0
-  | add f f' hf hf' => rw [map_add]; exact hadd _ _ hf hf'
-  | single g a => rw [E_single]; exact hmk g a
-
-lemma e_square {A B : Rep.{u} k G} (φ : A ⟶ B) :
-    LinearMap.lTensor (G →₀ k) φ.hom.toLinearMap ∘ₗ (e A).toLinearMap = (e B).toLinearMap ∘ₗ (Rep.indBotMap φ).hom.toLinearMap := by
-  refine LinearMap.ext fun x => ?_
-  induction x using indBot_induction A with
-  | h0 => simp
-  | hadd x y hx hy => rw [map_add, map_add, hx, hy]
-  | hmk g a =>
-    change LinearMap.lTensor (G →₀ k) φ.hom.toLinearMap (e A (A.indBotMk g a)) = e B ((Rep.indBotMap φ).hom (A.indBotMk g a))
-    rw [e_indBotMk, LinearMap.lTensor_tmul, Rep.indBotMap_indBotMk, e_indBotMk]
-    rfl
-
 omit [DecidableEq G] in
 
 lemma exact_of_shortExact {T : ShortComplex (Rep.{u} k G)} (hT : T.ShortExact) :

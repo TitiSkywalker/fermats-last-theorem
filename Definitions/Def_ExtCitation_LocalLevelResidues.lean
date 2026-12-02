@@ -532,20 +532,6 @@ theorem rD_smul_residue_eq_pow (w : GG q) (e : ℕ)
   rw [hcoe]
   exact key
 
-theorem isFrobeniusAt_of_local (σ : GG q)
-    (hσ : ∀ x : OO q, ((σ • x - x ^ q : OO q) : PadicAlgCl q) ∈ (padicIntegers q).nonunits) :
-    (padicPlace q).IsFrobeniusAt (localGaloisToGlobal q σ) q :=
-  ⟨localGaloisToGlobal_mem_decompositionSubgroup q σ, fun y => by
-    obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective y
-    exact rD_smul_residue_eq_pow q σ q hσ a⟩
-
-theorem rD_pow_smul (ψ : GG q) (hψ : (padicPlace q).IsFrobeniusAt (localGaloisToGlobal q ψ) q)
-    (k : ℕ) (y : IsLocalRing.ResidueField ↥(padicPlace q)) : rD q (ψ ^ k) • y = y ^ (q ^ k) := by
-  induction k generalizing y with
-  | zero => rw [pow_zero, map_one, one_smul, pow_zero, pow_one]
-  | succ k ih =>
-    rw [pow_succ, map_mul, mul_smul, (show rD q ψ • y = y ^ q from hψ.smul_residue_eq y), smul_pow', ih, ← pow_mul, ← pow_succ]
-
 theorem mem_inertiaPullback_iff_nat (g : GG q) :
     g ∈ ((padicPlace q).inertiaSubgroupIn ℚ).comap (localGaloisToGlobal q) ↔
       ∀ x : IsLocalRing.ResidueField ↥(padicPlace q), rD q g • x = x := by
@@ -587,34 +573,6 @@ end ResidueMap
 section Commute
 
 variable (q : ℕ) [Fact q.Prime]
-
-theorem exists_mem_kM (z : kbar q) : ∃ M : ℕ, 0 < M ∧ z ∈ kM q M := by
-  obtain ⟨x, rfl⟩ := IsLocalRing.residue_surjective z
-
-  have hxint : IsIntegral ℚ_[q] (x : PadicAlgCl q) := (Algebra.IsAlgebraic.isAlgebraic (x : PadicAlgCl q)).isIntegral
-  let Kw : IntermediateField ℚ_[q] (PadicAlgCl q) := IntermediateField.adjoin ℚ_[q] {(x : PadicAlgCl q)}
-  haveI : FiniteDimensional ℚ_[q] Kw := IntermediateField.adjoin.finiteDimensional hxint
-  have hxK : (x : PadicAlgCl q) ∈ Kw := IntermediateField.mem_adjoin_simple_self ℚ_[q] _
-  let xr : Rw q Kw := ⟨⟨(x : PadicAlgCl q), hxK⟩, show algebraMap Kw (PadicAlgCl q) ⟨(x : PadicAlgCl q), hxK⟩ ∈ padicIntegers q from x.2⟩
-  refine ⟨(Module.finrank ℚ_[q] Kw).factorial, Nat.factorial_pos _, ?_⟩
-  have := residue_mem_kM q Kw xr
-  convert this using 2
-  exact Subtype.ext rfl
-
-theorem smul_smul_comm_kbar (g h : GG q) (z : kbar q) : g • (h • z) = h • (g • z) := by
-  obtain ⟨M, hM, hz⟩ := exists_mem_kM q z
-  obtain ⟨a, ha⟩ := exists_smul_eq_pow q M hM g
-  obtain ⟨b, hb⟩ := exists_smul_eq_pow q M hM h
-  have hzg : g • z ∈ kM q M := by rw [mem_kM_iff] at hz ⊢; rw [← smul_pow', hz]
-  have hzh : h • z ∈ kM q M := by rw [mem_kM_iff] at hz ⊢; rw [← smul_pow', hz]
-  rw [ha _ hzh, hb _ hz, hb _ hzg, ha _ hz, ← pow_mul, ← pow_mul, mul_comm]
-
-theorem commutator_smul_sub_mem (g h : GG q) (x : OO q) :
-    (((g * h * g⁻¹ * h⁻¹) • x - x ^ 1 : OO q) : PadicAlgCl q) ∈ (padicIntegers q).nonunits := by
-  rw [ValuationSubring.coe_mem_nonunits_iff, ← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero, pow_one,
-    IsLocalRing.ResidueField.residue_smul]
-  set z := IsLocalRing.residue (OO q) x
-  rw [mul_smul, mul_smul, mul_smul, smul_smul_comm_kbar q g⁻¹ h⁻¹ z, smul_inv_smul, smul_inv_smul]
 
 end Commute
 

@@ -308,31 +308,6 @@ lemma dual_expansion_cv (g : WithConv (H →ₗ[B] B)) :
   rw [LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun i _ => rfl
 
-lemma conv_eq_sum_coord (g f : WithConv (H →ₗ[B] B)) :
-    g * f = ∑ i, g (b i) • (cv b i * f) := by
-  refine withConv_ext' fun x => ?_
-  obtain 𝓡 := Coalgebra.Repr.arbitrary B x
-  rw [𝓡.convMul_apply]
-  have rhs : (∑ i, g (b i) • (cv b i * f) : WithConv (H →ₗ[B] B)) x
-      = ∑ i, g (b i) * ((cv b i * f) x) := by
-    rw [sum_apply']
-    exact Finset.sum_congr rfl fun i _ => by rw [smul_apply', smul_eq_mul]
-  rw [rhs]
-  simp_rw [𝓡.convMul_apply, Finset.mul_sum]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun j _ => Eq.symm ?_
-  calc ∑ i, g (b i) * (b.coord i (𝓡.left j) * f (𝓡.right j))
-      = (∑ i, b.coord i (𝓡.left j) * g (b i)) * f (𝓡.right j) := by
-        rw [Finset.sum_mul]; exact Finset.sum_congr rfl fun i _ => by ring
-    _ = g (𝓡.left j) * f (𝓡.right j) := by
-        congr 1
-        calc ∑ i, b.coord i (𝓡.left j) * g (b i)
-            = g (∑ i, b.coord i (𝓡.left j) • b i) := by
-              rw [map_sum]
-              exact Finset.sum_congr rfl fun i _ => by
-                rw [← smul_eq_mul, ← map_smul g.ofConv]
-          _ = g (𝓡.left j) := by rw [basis_expansion]
-
 lemma rsh_cv_expansion (i : ι) (a : H) :
     rsh (cv b i) a = ∑ k, b.coord i (b k * a) • cv b k := by
   refine withConv_ext' fun x => ?_
@@ -840,12 +815,6 @@ noncomputable def Pmap : WithConv (H →ₗ[B] B) →ₗ[B] WithConv (H →ₗ[B
   map_smul' := P_smul b
 
 @[scoped simp] lemma Pmap_apply (f : WithConv (H →ₗ[B] B)) : Pmap b f = P b f := rfl
-
-include hSco in
-
-lemma isProj_Pmap : LinearMap.IsProj (intSpace' (B := B) (H := H)) (Pmap b) where
-  map_mem f := fun g => conv_P b hSco g f
-  map_id l hl := P_integral b l hl
 
 private lemma basis_sum_eq_zero_coeff {R M ι' : Type} [CommRing R] [AddCommMonoid M]
     [Module R M] [Fintype ι'] (bb : Module.Basis ι' R M) (c : ι' → R)

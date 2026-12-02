@@ -31,17 +31,9 @@ def mapRingHom (φ : R →+* S) : LaurentSeries R →+* LaurentSeries S where
 theorem coeff_mapRingHom (φ : R →+* S) (x : LaurentSeries R) (n : ℤ) :
     (mapRingHom φ x).coeff n = φ (x.coeff n) := rfl
 
-theorem mapRingHom_injective {φ : R →+* S} (hφ : Function.Injective φ) :
-    Function.Injective (mapRingHom φ) := by
-  intro x y h
-  ext n
-  exact hφ (congrArg (fun z => z.coeff n) h)
 end MapRingHom
 
 def intLaurentEmb : LaurentSeries ℤ →+* LaurentSeries ℚ := mapRingHom (Int.castRingHom ℚ)
-
-theorem intLaurentEmb_injective : Function.Injective intLaurentEmb :=
-  mapRingHom_injective Int.cast_injective
 
 @[scoped simp]
 theorem coeff_intLaurentEmb (f : LaurentSeries ℤ) (n : ℤ) :
@@ -96,37 +88,6 @@ theorem intLaurentEmb_modularUnitSeriesZ (p : ℕ) [NeZero p] :
     ← one_mul (deltaSeriesN p)⁻¹, ← hinv, mul_assoc,
     mul_inv_cancel₀ (deltaSeriesN_ne_zero p), mul_one, mul_comm]
 
-theorem modularUnitSeriesZ_ne_zero (p : ℕ) [NeZero p] : modularUnitSeriesZ p ≠ 0 := fun h0 => by
-  have h := coeff_modularUnitSeries_self p
-  rw [← intLaurentEmb_modularUnitSeriesZ, h0, map_zero, HahnSeries.coeff_zero] at h
-  exact zero_ne_one h
-
-theorem coeff_modularUnitSeriesZ_self (p : ℕ) [NeZero p] :
-    (modularUnitSeriesZ p).coeff (1 - (p : ℤ)) = 1 := by
-  have h := coeff_modularUnitSeries_self p
-  rw [← intLaurentEmb_modularUnitSeriesZ, coeff_intLaurentEmb] at h
-  exact_mod_cast h
-
-theorem coeff_modularUnitSeriesZ_of_lt (p : ℕ) [NeZero p] {k : ℤ} (hk : k < 1 - (p : ℤ)) :
-    (modularUnitSeriesZ p).coeff k = 0 := by
-  have h := coeff_modularUnitSeries_of_lt p hk
-  rw [← intLaurentEmb_modularUnitSeriesZ, coeff_intLaurentEmb] at h
-  exact_mod_cast h
-
-theorem coeff_map_modularUnitSeriesZ_self {S : Type*} [Semiring S] (φ : ℤ →+* S) (p : ℕ) [NeZero p] :
-    (mapRingHom φ (modularUnitSeriesZ p)).coeff (1 - (p : ℤ)) = 1 := by
-  rw [coeff_mapRingHom, coeff_modularUnitSeriesZ_self, map_one]
-
-theorem coeff_map_modularUnitSeriesZ_of_lt {S : Type*} [Semiring S] (φ : ℤ →+* S) (p : ℕ) [NeZero p]
-    {k : ℤ} (hk : k < 1 - (p : ℤ)) : (mapRingHom φ (modularUnitSeriesZ p)).coeff k = 0 := by
-  rw [coeff_mapRingHom, coeff_modularUnitSeriesZ_of_lt p hk, map_zero]
-
-theorem modularUnitSeriesZ_mul_qExpand_deltaSeriesZ (p : ℕ) [NeZero p] :
-    modularUnitSeriesZ p * qExpand ℤ p deltaSeriesZ = deltaSeriesZ := by
-  have hinv : qExpand ℤ p deltaSeriesZInv * qExpand ℤ p deltaSeriesZ = 1 := by
-    rw [← map_mul, mul_comm, deltaSeriesZ_mul_inv, map_one]
-  rw [modularUnitSeriesZ, mul_assoc, hinv, mul_one]
-
 def modularUnitSeriesA (A : ValuationSubring (AlgebraicClosure ℚ)) (p : ℕ) [NeZero p] : LaurentSeries A :=
   mapRingHom (Int.castRingHom A) (modularUnitSeriesZ p)
 
@@ -136,14 +97,6 @@ theorem coeffMap_subtype_modularUnitSeriesA (A : ValuationSubring (AlgebraicClos
   rw [coeffMap_coeff, coeffEmb_coeff, ← intLaurentEmb_modularUnitSeriesZ, coeff_intLaurentEmb,
     modularUnitSeriesA, coeff_mapRingHom, map_intCast]
   simp
-
-theorem coeff_modularUnitSeriesA_self (A : ValuationSubring (AlgebraicClosure ℚ)) (p : ℕ) [NeZero p] :
-    (modularUnitSeriesA A p).coeff (1 - (p : ℤ)) = 1 :=
-  coeff_map_modularUnitSeriesZ_self _ p
-
-theorem coeff_modularUnitSeriesA_of_lt (A : ValuationSubring (AlgebraicClosure ℚ)) (p : ℕ) [NeZero p]
-    {k : ℤ} (hk : k < 1 - (p : ℤ)) : (modularUnitSeriesA A p).coeff k = 0 :=
-  coeff_map_modularUnitSeriesZ_of_lt _ p hk
 
 end Ws14Port
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_coeffEmb_modularUnitSeries_mem_integersFst.Ws14Port"

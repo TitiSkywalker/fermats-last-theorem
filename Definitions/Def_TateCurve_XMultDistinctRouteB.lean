@@ -731,10 +731,6 @@ theorem eq_zpow_mul_of_pointXY_eq (hyps : SymAddHyps q) (hq0 : q ≠ 0) (hq : �
       WeierstrassCurve.Δ_sq_eq_zero_of_eval_eq_zero (W := curve q) hΦ hΨ
     exact pow_ne_zero 2 (Δ_ne_zero hq0 hq) hΔ
 
-lemma pointXY_eq_of_zpow_mul (hq0 : q ≠ 0) (k : ℤ) :
-    pointX q (q ^ k * u) = pointX q u ∧ pointY q (q ^ k * u) = pointY q u :=
-  ⟨pointX_zpow_mul hq0 k, pointY_zpow_mul hq0 k⟩
-
 end Consumers
 
 end TateCurve
@@ -1307,22 +1303,6 @@ theorem two_mul_pointY_add_pointX_sq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 
   have h := equation_pointX_pointY hq0 hq hu0 hu
   linear_combination 4 * h
 
-theorem two_mul_pointY_add_pointX_sq_eq_eval_Ψ₂Sq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0)
-    (hu : OffLattice q u) :
-    (2 * pointY q u + pointX q u) ^ 2 = ((curve q).Ψ₂Sq).eval (pointX q u) := by
-  have hΨ : ((curve q).Ψ₂Sq).eval (pointX q u) =
-      4 * pointX q u ^ 3 + pointX q u ^ 2 + 4 * a₄ q * pointX q u + 4 * a₆ q := by
-    rw [WeierstrassCurve.Affine.eval_Ψ₂Sq, curve_b₂, curve_b₄, curve_b₆]; ring
-  rw [hΨ]
-  exact two_mul_pointY_add_pointX_sq hq0 hq hu0 hu
-
-theorem symSumNum_sq_sub_quartic_mul_quartic (q x₁ x₂ : K) :
-    symSumNum q x₁ x₂ ^ 2 -
-        (4 * x₁ ^ 3 + x₁ ^ 2 + 4 * a₄ q * x₁ + 4 * a₆ q) *
-          (4 * x₂ ^ 3 + x₂ ^ 2 + 4 * a₄ q * x₂ + 4 * a₆ q) =
-      4 * (x₁ - x₂) ^ 2 * symProdNum q x₁ x₂ := by
-  simp only [symSumNum, symProdNum]; ring
-
 section PerPair
 
 theorem symAdd_prod_of_sum_of_diff_sq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
@@ -1365,87 +1345,9 @@ theorem symAdd_prod_of_sum_of_diff (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
       symProdNum q (pointX q u) (pointX q v) :=
   symAdd_prod_of_sum_of_diff_sq hq0 hq hu0 hu hv0 hv hne hsum (by rw [hdiff]; ring)
 
-theorem symAdd_prod_of_sum_of_diff' (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    (hu0 : u ≠ 0) (hu : OffLattice q u) (hv0 : v ≠ 0) (hv : OffLattice q v)
-    (hne : pointX q u ≠ pointX q v)
-    (hsum : (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v))
-    (hdiff : (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      (2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :
-    pointX q (u * v) * pointX q (u * v⁻¹) * (pointX q u - pointX q v) ^ 2 =
-      symProdNum q (pointX q u) (pointX q v) :=
-  symAdd_prod_of_sum_of_diff_sq hq0 hq hu0 hu hv0 hv hne hsum (by rw [hdiff])
-
 end PerPair
 
 section Forall
-
-theorem symAdd_prod_of_sum_diff_forall (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    (hsum : ∀ u v : K, AddParams q u v →
-      (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-        symSumNum q (pointX q u) (pointX q v))
-    (hdiff : ∀ u v : K, AddParams q u v →
-      (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-        -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)))
-    (hsep : ∀ u v : K, AddParams q u v →
-      2 * pointY q u + pointX q u = 0 → 2 * pointY q v + pointX q v = 0 →
-      pointX q u ≠ pointX q v) :
-    ∀ u v : K, AddParams q u v →
-      pointX q (u * v) * pointX q (u * v⁻¹) * (pointX q u - pointX q v) ^ 2 =
-        symProdNum q (pointX q u) (pointX q v) := by
-  intro u v h
-  by_cases hne : pointX q u = pointX q v
-  ·
-
-    exfalso
-    have hS1 := hsum u v h
-    have hQ1 := two_mul_pointY_add_pointX_sq hq0 hq h.u_ne_zero h.offLattice_u
-    have hQ2 := two_mul_pointY_add_pointX_sq hq0 hq h.v_ne_zero h.offLattice_v
-    have hzero : symSumNum q (pointX q u) (pointX q u) = 0 := by
-      have h2 : (pointX q u - pointX q v) ^ 2 = 0 := by rw [hne]; ring
-      calc symSumNum q (pointX q u) (pointX q u)
-          = symSumNum q (pointX q u) (pointX q v) := by rw [hne]
-        _ = (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 := hS1.symm
-        _ = 0 := by rw [h2, mul_zero]
-    have hpsiu : 2 * pointY q u + pointX q u = 0 := by
-      have hsq : (2 * pointY q u + pointX q u) ^ 2 = 0 := by
-        rw [hQ1]
-        simp only [symSumNum] at hzero
-        linear_combination hzero
-      exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsq
-    have hpsiv : 2 * pointY q v + pointX q v = 0 := by
-      have hsq : (2 * pointY q v + pointX q v) ^ 2 = 0 := by
-        rw [hQ2, ← hne]
-        simp only [symSumNum] at hzero
-        linear_combination hzero
-      exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp hsq
-    exact hsep u v h hpsiu hpsiv hne
-  · exact symAdd_prod_of_sum_of_diff hq0 hq h.u_ne_zero h.offLattice_u h.v_ne_zero
-      h.offLattice_v hne (hsum u v h) (hdiff u v h)
-
-theorem symAddHyps_of_sum_diff (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    (hsum : ∀ u v : K, AddParams q u v →
-      (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-        symSumNum q (pointX q u) (pointX q v))
-    (hdiff : ∀ u v : K, AddParams q u v →
-      (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-        -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)))
-    (hsep : ∀ u v : K, AddParams q u v →
-      2 * pointY q u + pointX q u = 0 → 2 * pointY q v + pointX q v = 0 →
-      pointX q u ≠ pointX q v) :
-    SymAddHyps q :=
-  symAddHyps_of_sum_prod hq0 hq hsum (symAdd_prod_of_sum_diff_forall hq0 hq hsum hdiff hsep)
-
-theorem symAddHyps_of_sum_diff_of_ne (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    (hsum : ∀ u v : K, AddParams q u v →
-      (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-        symSumNum q (pointX q u) (pointX q v))
-    (hdiff : ∀ u v : K, AddParams q u v →
-      (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-        -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)))
-    (hne : ∀ u v : K, AddParams q u v → pointX q u ≠ pointX q v) :
-    SymAddHyps q :=
-  symAddHyps_of_sum_diff hq0 hq hsum hdiff (fun u v h _ _ => hne u v h)
 
 end Forall
 

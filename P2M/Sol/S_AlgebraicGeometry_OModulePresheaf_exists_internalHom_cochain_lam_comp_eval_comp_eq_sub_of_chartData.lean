@@ -56,9 +56,6 @@ noncomputable def evalTop (U : P.affineOpens) :
     congr 1
     simp
 
-theorem evalTop_apply (U : P.affineOpens) (φ : (internalHom F G).obj U.1) (x : F.obj U.1) :
-    evalTop F G U φ x = φ.1 ⟨U, le_rfl⟩ x := rfl
-
 variable {F G} [IsLocallyNoetherian P]
 
 theorem evalTop_bijective (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
@@ -132,28 +129,6 @@ theorem pow_smul_top_eq_bot
     rw [Submodule.map_top, LinearMap.range_eq_top.mpr (hφs k U)]
   rw [htop, ← Submodule.map_smul'', ← hφk k U]
   exact Submodule.map_le_iff_le_comap.mpr (fun x hx => by simpa using hx) |>.antisymm bot_le
-
-noncomputable def phiIter (W : P.affineOpens) (n : ℕ) : ∀ C : ℕ, (F (n + C)).obj W.1 →ₗ[A] (F n).obj W.1
-  | 0 => LinearMap.id
-  | C + 1 => (phiIter W n C).comp ((φ (n + C)).app W)
-
-theorem phiIter_lam
-    (hlamc : ∀ (k : ℕ) (U : P.affineOpens), (φ k).app U ∘ₗ (lam (k + 1)).app U = (lam k).app U)
-    (W : P.affineOpens) (n : ℕ) : ∀ (C : ℕ) (x : GK.obj W.1),
-      phiIter F φ W n C ((lam (n + C)).app W x) = (lam n).app W x
-  | 0, x => rfl
-  | C + 1, x => by
-    show phiIter F φ W n C ((φ (n + C)).app W ((lam (n + C + 1)).app W x)) = (lam n).app W x
-    rw [← LinearMap.comp_apply ((φ (n + C)).app W), hlamc (n + C) W, phiIter_lam hlamc W n C x]
-
-theorem phiIter_θF
-    (hc1 : ∀ (i : K.ι) (k : ℕ) (U : {U : P.affineOpens // U.1 ≤ K.U i}), (φ k).app U.1 ∘ₗ θF i (k + 1) U = θF i k U)
-    (i : K.ι) (U : {U : P.affineOpens // U.1 ≤ K.U i}) (n : ℕ) : ∀ (C : ℕ) (x : M i U),
-      phiIter F φ U.1 n C (θF i (n + C) U x) = θF i n U x
-  | 0, x => rfl
-  | C + 1, x => by
-    show phiIter F φ U.1 n C ((φ (n + C)).app U.1 (θF i (n + C + 1) U x)) = θF i n U x
-    rw [← LinearMap.comp_apply ((φ (n + C)).app U.1), hc1 i (n + C) U, phiIter_θF hc1 i U n C x]
 
 theorem exists_top
     (hFc : ∀ k, (F k).IsCoherent) (hFq : ∀ k, (F k).IsQuasicoherent)

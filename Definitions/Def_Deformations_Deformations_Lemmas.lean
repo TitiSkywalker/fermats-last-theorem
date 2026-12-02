@@ -92,12 +92,6 @@ lemma RingHom.continuous_iff_isOpen_ker {α β : Type*} [TopologicalSpace α] [T
     Continuous f ↔ IsOpen (X := α) (RingHom.ker f) :=
   AddMonoidHom.continuous_iff_isOpen_ker (f := f.toAddMonoidHom)
 
-open Topology in
-lemma continuousAt_discrete_rng {α β : Type*} [TopologicalSpace α] [TopologicalSpace β]
-    {f : α → β} {x : α} [DiscreteTopology β] :
-    ContinuousAt f x ↔ ∀ᶠ y in 𝓝 x, f y = f x := by
-  simp [ContinuousAt]
-
 nonrec
 instance ContinuousAlgHom.isLocalHom_id {R A : Type*}
     [CommSemiring R] [Semiring A] [Algebra R A] [TopologicalSpace A] :
@@ -167,30 +161,6 @@ lemma AlgebraicClosure.map_algebraMap {K L : Type*} [Field K] [Field L] (f : K �
     letI := f.toAlgebra
     (IsAlgClosed.lift : AlgebraicClosure K →ₐ[K] AlgebraicClosure L).commutes _
 
-nonrec
-lemma IsModuleTopology.continuous_det {A : Type*} [CommRing A] [TopologicalSpace A]
-    [IsTopologicalRing A] {M : Type*} [AddCommGroup M] [Module A M]
-    [TopologicalSpace (Module.End A M)] [IsModuleTopology A (Module.End A M)] :
-    Continuous (LinearMap.det : Module.End A M →* A) := by
-  classical
-  by_cases H : ∃ s : Finset M, Nonempty (Module.Basis s A M)
-  · obtain ⟨s, ⟨b⟩⟩ := H
-    have : IsModuleTopology A (Matrix s s A) := IsModuleTopology.instPi
-    have : ContinuousAdd (Module.End A M) := IsModuleTopology.toContinuousAdd A _
-    letI e : Module.End A M ≃A[A] Matrix s s A :=
-    { __ := algEquivMatrix b,
-      continuous_toFun := continuous_of_linearMap (algEquivMatrix b).toLinearMap,
-      continuous_invFun := continuous_of_linearMap (algEquivMatrix b).symm.toLinearMap }
-    rw [e.symm.isQuotientMap.continuous_iff]
-    convert continuous_id.matrix_det (R := A) (n := s) using 1
-    funext M
-    exact LinearMap.det_toLin b M
-  rw [LinearMap.det, dif_neg H]
-  exact continuous_of_const fun x ↦ congrFun rfl
-
-def Module.endSelf {A : Type*} [CommSemiring A] : Module.End A A ≃ₐ[A] A :=
-  AlgEquiv.ofLinearEquiv (LinearMap.ringLmapEquivSelf A A A) (by simp) (by simp)
-
 @[simps!]
 def ContinuousMonoidHom.toHomUnits {G M : Type*} [Group G] [Monoid M] [TopologicalSpace G]
     [IsTopologicalGroup G] [TopologicalSpace M] (f : G →ₜ* M) : G →ₜ* Mˣ :=
@@ -204,18 +174,6 @@ def Units.coeHomₜ (M : Type*) [Monoid M] [TopologicalSpace M] : Mˣ →ₜ* M 
 instance {A n m : Type*} [CommRing A] [TopologicalSpace A]
     [Finite n] [Finite m] [IsTopologicalRing A] :
     IsModuleTopology A (Matrix n m A) := IsModuleTopology.instPi
-
-def ContinuousAlgEquiv.ofIsModuleTopology {R A B : Type*} [CommSemiring R] [Semiring A]
-    [Semiring B] [Algebra R A] [Algebra R B] [TopologicalSpace A] [TopologicalSpace B]
-    [TopologicalSpace R] [IsModuleTopology R A] [IsModuleTopology R B] (e : A ≃ₐ[R] B) :
-    A ≃A[R] B where
-  __ := e
-  continuous_toFun :=
-    letI := IsModuleTopology.toContinuousAdd R B
-    IsModuleTopology.continuous_of_linearMap e.toLinearMap
-  continuous_invFun :=
-    letI := IsModuleTopology.toContinuousAdd R A
-    IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap
 
 @[simp]
 lemma ContinuousMonoidHom.mk_toMonoidHom {M N : Type*} [Monoid M] [Monoid N] [TopologicalSpace M]
@@ -249,9 +207,6 @@ instance {G K : Type*} [Field K] [Monoid G] [MulSemiringAction G K] :
   smul_one _ := Subtype.ext (smul_one _)
   smul_mul _ _ _ := Subtype.ext (MulSemiringAction.smul_mul _ _ _)
 
-lemma Subring.algebraMap_def {R : Type*} [CommRing R] (S : Subring R) :
-    algebraMap S R = S.subtype := rfl
-
 instance {K A : Type*} [Field K] [CommRing A] [Algebra K A] (R : ValuationSubring K)
     [FaithfulSMul K A] : FaithfulSMul R A :=
   Subsemiring.instFaithfulSMulSubtypeMem R
@@ -281,22 +236,6 @@ theorem Subgroup.index_op {G : Type*} [Group G] (H : Subgroup G) :
 
 instance {G : Type*} [Group G] (H : Subgroup G) [H.FiniteIndex] :
     H.op.FiniteIndex := ⟨by rw [Subgroup.index_op]; exact Subgroup.FiniteIndex.index_ne_zero⟩
-
-lemma IsTopologicalGroup.totallyBounded {G : Type*} [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] (H : ∀ s ∈ nhds (1 : G), ∃ H : Subgroup G, H.FiniteIndex ∧ ↑H ⊆ s) :
-    letI := IsTopologicalGroup.rightUniformSpace G
-    TotallyBounded (Set.univ : Set G) := by
-  letI := IsTopologicalGroup.rightUniformSpace G
-  rintro s ⟨t, ht1, hts⟩
-  obtain ⟨H, hH, hHs⟩ := H _ ht1
-  have : Finite (Gᵐᵒᵖ ⧸ H.op) := Subgroup.finite_quotient_of_finiteIndex
-  refine ⟨Set.range (MulOpposite.unop ∘ Quotient.out : Gᵐᵒᵖ ⧸ H.op → G),
-    Set.finite_range _, fun x _ ↦
-      Set.mem_iUnion₂_of_mem ⟨QuotientGroup.mk (.op x), rfl⟩ (hts (hHs ?_))⟩
-  dsimp only
-  rw [Function.comp_apply, SetLike.mem_coe, ← MulOpposite.unop_op (x⁻¹),
-    ← MulOpposite.unop_mul, ← Subgroup.mem_op, MulOpposite.op_inv, ← QuotientGroup.eq]
-  simp
 
 noncomputable
 instance Additive.instDistrbMulAction

@@ -354,10 +354,6 @@ theorem distribHaarChar_archCentralUnit (a : (w.Completion)ˣ) :
   rw [archCentralUnit_smul_archBox]
   exact key.symm
 
-theorem distribHaarChar_archUnitHom (a : (w.Completion)ˣ) :
-    distribHaarChar (AdeleRing (𝓞 F) F) (archUnitHom w a) = distribHaarChar (w.Completion) a :=
-  distribHaarChar_archCentralUnit w a
-
 end LGArch
 p2m_reactivate "P2MW.S_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq.NumberField P2MW.S_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq.NumberField.TateGlobal"
 
@@ -769,23 +765,6 @@ namespace FujisakiC3
 
 variable {F : Type} [Field F] [NumberField F]
 
-variable (F) in
-
-def ideleNormU : (AdeleRing (𝓞 F) F)ˣ →* ℝ≥0ˣ :=
-  (distribHaarChar (AdeleRing (𝓞 F) F)).toHomUnits
-
-theorem val_ideleNormU (x : (AdeleRing (𝓞 F) F)ˣ) :
-    ((ideleNormU F x : ℝ≥0ˣ) : ℝ≥0) = distribHaarChar (AdeleRing (𝓞 F) F) x := rfl
-
-theorem coe_val_ideleNormU (x : (AdeleRing (𝓞 F) F)ˣ) :
-    (((ideleNormU F x : ℝ≥0ˣ) : ℝ≥0) : ℝ) = ideleNorm F x := rfl
-
-theorem ideleNormU_eq_one_iff (x : (AdeleRing (𝓞 F) F)ˣ) : ideleNormU F x = 1 ↔ x ∈ normOneIdeles F := by
-  rw [← Units.val_eq_one, val_ideleNormU, normOneIdeles, MonoidHom.mem_ker]
-
-theorem ideleNormU_of_mem {x : (AdeleRing (𝓞 F) F)ˣ} (hx : x ∈ normOneIdeles F) : ideleNormU F x = 1 :=
-  (ideleNormU_eq_one_iff x).mpr hx
-
 section LocalSection
 
 variable {w : InfinitePlace F}
@@ -873,9 +852,6 @@ theorem continuous_normSectionAt : Continuous (normSectionAt (F := F) w) :=
 
 theorem ideleNorm_normSectionAt (r : ℝ≥0ˣ) : ideleNorm F (normSectionAt w r) = ((r : ℝ≥0) : ℝ) := by
   rw [normSectionAt_apply, ideleNorm_archUnitHom, norm_localSection_pow_mult]
-
-theorem ideleNormU_normSectionAt (r : ℝ≥0ˣ) : ideleNormU F (normSectionAt w r) = r :=
-  Units.ext (NNReal.coe_injective (ideleNorm_normSectionAt w r))
 
 end LocalSection
 p2m_reactivate "P2MW.S_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq.NumberField P2MW.S_NumberField_TateGlobal_exists_continuous_monoidHom_ideleNorm_apply_eq.NumberField.TateGlobal"

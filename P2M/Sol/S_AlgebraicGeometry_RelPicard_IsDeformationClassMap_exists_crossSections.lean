@@ -111,11 +111,6 @@ theorem map_map_ring {U V W : X.Opens} (h1 : V ≤ U) (h2 : W ≤ V) (r : Γ(X, 
   rw [← CommRingCat.comp_apply, ← X.presheaf.map_comp]
   rfl
 
-theorem map_homOfLE_refl {U : X.Opens} (s : Γ(M, U)) : M.presheaf.map (homOfLE (le_refl U)).op s = s := by
-  have : (homOfLE (le_refl U)).op = 𝟙 (op U) := rfl
-  rw [this, M.presheaf.map_id]
-  rfl
-
 theorem restrict_smul_eq {U U' W T : X.Opens} (hWU : W ≤ U) (hWU' : W ≤ U') (hTW : T ≤ W)
     {s : Γ(M, U)} {t : Γ(M, U')} {u : Γ(X, W)}
     (h : u • M.presheaf.map (homOfLE hWU).op s = M.presheaf.map (homOfLE hWU').op t) :

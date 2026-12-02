@@ -72,14 +72,6 @@ theorem J_one_ne_top [Nontrivial R] : J σ R 1 ≠ ⊤ := by
   rw [mem_J_one_iff] at this
   simp at this
 
-theorem monomial_mem_J [DecidableEq σ] (d : σ →₀ ℕ) (a : R) : monomial d a ∈ J σ R d.degree := by
-  rw [mem_J]
-  intro e he
-  rw [coeff_monomial]
-  split_ifs with h
-  · subst h; exact absurd he (lt_irrefl _)
-  · rfl
-
 end general
 
 section two

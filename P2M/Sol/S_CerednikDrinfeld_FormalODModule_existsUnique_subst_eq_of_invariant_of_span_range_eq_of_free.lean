@@ -393,30 +393,6 @@ theorem δbar_subst_eq_algebraMap (u : Fin 2 → A B) (hu0 : ∀ j, constantCoef
 
 def N : Submodule (A B) (M C) := Submodule.span (A B) (Set.range (δbar H F))
 
-theorem mul_mem_N {x y : M C} (hx : x ∈ N H F) (hy : y ∈ N H F) : x * y ∈ N H F := by
-  induction hx using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨a, rfl⟩ := hx
-    induction hy using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨b, rfl⟩ := hy
-      rw [← map_mul]
-      exact Submodule.subset_span ⟨a * b, rfl⟩
-    | zero => simp
-    | add y z _ _ hy hz => rw [mul_add]; exact Submodule.add_mem _ hy hz
-    | smul r y _ hy => rw [mul_smul_comm]; exact Submodule.smul_mem _ r hy
-  | zero => simp
-  | add x z _ _ hx hz => rw [add_mul]; exact Submodule.add_mem _ hx hz
-  | smul r x _ hx => rw [smul_mul_assoc]; exact Submodule.smul_mem _ r hx
-
-theorem one_mem_N : (1 : M C) ∈ N H F := by
-  have : δbar H F 1 = 1 := map_one _
-  exact this ▸ Submodule.subset_span ⟨1, rfl⟩
-
-theorem algebraMap_mem_N (a : A B) : algebraMap (A B) (M C) a ∈ N H F := by
-  have := Submodule.smul_mem (N H F) a (one_mem_N H F)
-  rwa [Algebra.smul_def, mul_one] at this
-
 theorem top_le_N_sup :
     (⊤ : Submodule (A B) (M C)) ≤
       N H F ⊔ Ideal.span (Set.range (X : Fin 2 → A B)) • (⊤ : Submodule (A B) (M C)) := by

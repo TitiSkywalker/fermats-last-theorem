@@ -20,8 +20,6 @@ theorem mem_of_pow_mem (hred : IsReduced (S ⧸ Ideal.span {(p : S)})) {a : S} {
 
     exact h
 
-theorem pow_le_pow_pow (N : ℕ) : N ≤ p ^ N := (Nat.lt_pow_self (Nat.Prime.one_lt Fact.out)).le
-
 theorem main (hp : (p : S) ∈ nonZeroDivisors S) (hred : IsReduced (S ⧸ Ideal.span {(p : S)})) :
     ∀ (N : ℕ) (z : ℕ → S),
       (∑ j ∈ Finset.range N, (p : S) ^ j * z j ^ p ^ (N - 1 - j)) ∈ Ideal.span {(p : S) ^ N} →

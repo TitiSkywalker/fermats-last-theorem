@@ -44,44 +44,7 @@ namespace IdealSheafData
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "support_comap one_eq_top support_pow_succ mk map top_mul vanishingIdeal comap_top ker_fst_of_isClosedImmersion support_top ideal support_sup support_eq_bot_iff comap ofIdealTop support module invModule IsInvertible isInvertible_top IsInvertible.mul IsInvertible.pow comap_mul comap_ofIdealTop isInvertible_and_isInvertible_of_mul_of_sup_eq_top IsInvertible.comap_of_isIntegral ideal_comap_of_le IsInvertible.nonempty_mul_module_iso_tensor IsInvertible.nonempty_mul_invModule_iso_tensor IsInvertible.isInvertible_module nonempty_invModule_prod_pow_iso_tensorUnit_of_prod_pow_eq_zeroSchemeIdeal nonempty_invModule_prod_pow_tensor_module_prod_pow_iso_tensorUnit_of_arithProg"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme AlgebraicGeometry"
 
-theorem mem_nonZeroDivisors_of_isSMulRegular {S : Type*} [CommRing S] {s : S} (h : IsSMulRegular S s) :
-    s ∈ nonZeroDivisors S := by
-  rw [mem_nonZeroDivisors_iff]
-  refine ⟨fun x hx => h ?_, fun x hx => h ?_⟩
-  · show s • x = s • 0
-    rw [smul_eq_mul, smul_eq_mul, mul_zero]; exact hx
-  · show s • x = s • 0
-    rw [smul_eq_mul, smul_eq_mul, mul_zero, mul_comm]; exact hx
-
-theorem map_mem_nonZeroDivisors_of_flat {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.Flat)
-    {a : R} (ha : a ∈ nonZeroDivisors R) : φ a ∈ nonZeroDivisors S := by
-  letI := φ.toAlgebra
-  haveI : Module.Flat R S := hφ
-  have reg : IsSMulRegular R a := (isRegular_iff_mem_nonZeroDivisors.mpr ha).left
-  exact mem_nonZeroDivisors_of_isSMulRegular reg.of_flat
-
 namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible" "mul pow comap_of_isIntegral nonempty_mul_module_iso_tensor nonempty_mul_invModule_iso_tensor isInvertible_module" end IsInvertible
-p2m_open_scoped "AlgebraicGeometry.Scheme.IdealSheafData.IsInvertible" in
-
-theorem IsInvertible.comap_of_flat {X Y : Scheme.{u}} {I : Y.IdealSheafData} (hI : I.IsInvertible)
-    (g : X ⟶ Y) [Flat g] : (I.comap g).IsInvertible := by
-  intro x
-  obtain ⟨U, f, hxf, a, ha, hIa⟩ := hI (g.base x)
-  obtain ⟨_, ⟨V, hV, rfl⟩, hxV, hVle⟩ := X.isBasis_affineOpens.exists_subset_of_mem_open
-    (show x ∈ (g ⁻¹ᵁ Y.basicOpen f : X.Opens) from hxf) (g ⁻¹ᵁ Y.basicOpen f).isOpen
-  let V' : X.affineOpens := ⟨V, hV⟩
-  refine ⟨V', 1, by simpa using hxV, ?_⟩
-  have hVle' : (V' : X.Opens) ≤ g ⁻¹ᵁ (Y.affineBasicOpen f : Y.Opens) := hVle
-  have hle : (X.affineBasicOpen (1 : Γ(X, V')) : X.Opens) ≤ g ⁻¹ᵁ (Y.affineBasicOpen f : Y.Opens) :=
-    (X.basicOpen_le (1 : Γ(X, V'))).trans hVle'
-  have key := Scheme.IdealSheafData.ideal_comap_of_le I g (Y.affineBasicOpen f)
-    (X.affineBasicOpen (1 : Γ(X, V'))) hle
-  rw [hIa, Ideal.map_span, Set.image_singleton] at key
-  refine ⟨(g.appLE _ _ hle).hom a, ?_, key⟩
-  have hflat : RingHom.Flat (g.appLE (Y.affineBasicOpen f) (X.affineBasicOpen (1 : Γ(X, V'))) hle).hom :=
-    HasRingHomProperty.appLE @Flat g inferInstance _ _ hle
-  exact map_mem_nonZeroDivisors_of_flat _ hflat ha
-
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace AlgebraicGeometry
@@ -90,39 +53,11 @@ namespace Layer0
 namespace DescLoc
 p2m_open "AlgebraicGeometry"
 
-def princ {B : Type u} [CommRing B] (b : B) : (Spec (CommRingCat.of B)).IdealSheafData :=
-  (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {b})))).ker
-
 def twist {Z : Scheme.{u}} (I : Z.IdealSheafData) (pos neg : ℕ) : Z.Modules :=
   (I ^ pos).invModule ⊗ (I ^ neg).module
 
-def vertTwist {Z : Scheme.{u}} {n : ℕ} (I : Fin n → Z.IdealSheafData) (pos neg : Fin n → ℕ) : Z.Modules :=
-  (List.finRange n).foldr (fun k M => twist (I k) (pos k) (neg k) ⊗ M) (𝟙_ Z.Modules)
-
 def Principal {Z : Scheme.{u}} (J : Z.IdealSheafData) : Prop :=
   ∃ t : 𝟙_ Z.Modules ⟶ 𝟙_ Z.Modules, J = Scheme.Modules.zeroSchemeIdeal t
-
-theorem eq_add_mul_of_second_diff_eq_zero (e : ℕ) (a : ℕ → ℤ)
-    (h : ∀ k, 0 < k → k < e → a (k - 1) - 2 * a k + a (k + 1) = 0) :
-    ∀ k ≤ e, a k = a 0 + k * (a 1 - a 0) := by
-  intro k
-  induction k using Nat.strong_induction_on with
-  | _ k ih =>
-    intro hk
-    match k with
-    | 0 => simp
-    | 1 => simp
-    | (n + 2) =>
-      have h1 := ih (n + 1) (by omega) (by omega)
-      have h0 := ih n (by omega) (by omega)
-      have hh := h (n + 1) (by omega) (by omega)
-      simp only [Nat.add_sub_cancel] at hh
-      push_cast at h0 h1 ⊢
-      linear_combination hh + 2 * h1 - h0
-
-theorem isOpenImmersion_and_isClosedImmersion_of_comp_eq_id' {Z T : Scheme.{u}} (p : Z ⟶ T) [Etale p] [IsSeparated p]
-    (s : T ⟶ Z) (hs : s ≫ p = 𝟙 T) : IsOpenImmersion s ∧ IsClosedImmersion s :=
-  AlgebraicGeometry.isOpenImmersion_and_isClosedImmersion_of_comp_eq_id p s hs
 
 theorem exists_comap_ker_eq_ker_mul {Y M T : Scheme.{u}} (πY : Y ⟶ T) (πM : M ⟶ T) (g : Y ⟶ M) (hg : g ≫ πM = πY)
     [LocallyOfFiniteType g] [FormallyUnramified g] [IsSeparated πY] (t : T ⟶ M) (ht : t ≫ πM = 𝟙 T) [IsClosedImmersion t]
@@ -321,11 +256,6 @@ theorem nonempty_invModule_mul_tensor_module_mul_iso (A B C : X.IdealSheafData)
     Nonempty ((A * C).invModule ⊗ (B * C).module ≅ A.invModule ⊗ B.module) := by
   refine ⟨(mulInvModuleIso hA hC ⊗ᵢ mulModuleIso hB hC) ≪≫ shuffle _ _ _ _ ≪≫
     whiskerLeftIso _ (invModuleTensorModuleIso hC) ≪≫ ρ_ _⟩
-
-theorem nonempty_invModule_mul_tensor_module_mul_iso_tensor (A A' B B' : X.IdealSheafData)
-    (hA : A.IsInvertible) (hA' : A'.IsInvertible) (hB : B.IsInvertible) (hB' : B'.IsInvertible) :
-    Nonempty ((A * A').invModule ⊗ (B * B').module ≅ (A.invModule ⊗ B.module) ⊗ (A'.invModule ⊗ B'.module)) :=
-  ⟨splitIso hA hA' hB hB'⟩
 
 theorem nonempty_foldr_tensor_iso_prod {m : ℕ} (A B : Fin m → X.IdealSheafData)
     (hA : ∀ j, (A j).IsInvertible) (hB : ∀ j, (B j).IsInvertible) (p n : Fin m → ℕ) (M : X.Modules) :

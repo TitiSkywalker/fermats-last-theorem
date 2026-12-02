@@ -41,8 +41,6 @@ def ξhom : (AdeleRing (𝓞 L) L)ˣ →* ℂ where
         ⟨s, Subgroup.mem_top s⟩ * ⟨t, Subgroup.mem_top t⟩ := rfl
     rw [this, map_mul, Units.val_mul]
 
-theorem ξhom_apply (t : (AdeleRing (𝓞 L) L)ˣ) : ξhom ξL t = ((ξL ⟨t, Subgroup.mem_top t⟩ : ℂˣ) : ℂ) := rfl
-
 variable (K L)
 variable (v : HeightOneSpectrum (𝓞 K))
 
@@ -133,11 +131,6 @@ theorem snd_val_mul_apply (a b : (AdeleRing (𝓞 L) L)ˣ) (w : HeightOneSpectru
     ((a * b : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).2 w =
       (a : AdeleRing (𝓞 L) L).2 w * (b : AdeleRing (𝓞 L) L).2 w :=
   rfl
-
-omit [NumberField K] in
-theorem fst_val_mul_inv (t : (AdeleRing (𝓞 L) L)ˣ) :
-    (t : AdeleRing (𝓞 L) L).1 * ((t⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).1 = 1 := by
-  rw [← fst_val_mul, mul_inv_cancel]; rfl
 
 omit [NumberField K] in
 theorem snd_val_mul_inv_apply (t : (AdeleRing (𝓞 L) L)ˣ) (w : HeightOneSpectrum (𝓞 L)) :
@@ -291,10 +284,6 @@ def finOf (x : ∀ w : HeightOneSpectrum (𝓞 L), w.adicCompletionIntegers L) :
   ⟨fun w => (x w : w.adicCompletion L), Filter.Eventually.of_forall fun w => (x w).2⟩
 
 omit [NumberField K] in
-theorem finOf_apply (x : ∀ w : HeightOneSpectrum (𝓞 L), w.adicCompletionIntegers L) (w : HeightOneSpectrum (𝓞 L)) :
-    finOf L x w = (x w : w.adicCompletion L) := rfl
-
-omit [NumberField K] in
 theorem finOf_one : finOf L 1 = 1 := FiniteAdeleRing.ext L fun _ => rfl
 
 omit [NumberField K] in
@@ -335,16 +324,6 @@ def unitIdele : UnitPi L →* (AdeleRing (𝓞 L) L)ˣ where
         exact Units.inv_mul (u w))⟩
   map_one' := Units.ext (Prod.ext rfl (FiniteAdeleRing.ext L fun _ => rfl))
   map_mul' _ _ := Units.ext (Prod.ext (one_mul _).symm (FiniteAdeleRing.ext L fun _ => rfl))
-
-omit [NumberField K] in
-theorem val_unitIdele_fst (u : UnitPi L) : ((unitIdele L u : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).1 = 1 :=
-  rfl
-
-omit [NumberField K] in
-theorem val_unitIdele_snd_apply (u : UnitPi L) (w : HeightOneSpectrum (𝓞 L)) :
-    ((unitIdele L u : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).2 w = ((u w : w.adicCompletionIntegers L) :
-      w.adicCompletion L) :=
-  rfl
 
 omit [NumberField K] in
 

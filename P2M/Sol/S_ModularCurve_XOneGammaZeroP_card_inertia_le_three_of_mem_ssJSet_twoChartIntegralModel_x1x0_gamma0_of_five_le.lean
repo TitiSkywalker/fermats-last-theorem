@@ -201,10 +201,6 @@ theorem transcendental_of_coe_eq_jqModC (J : ↥(x1FunctionFieldC κ M))
   rw [← hJ, hc, HahnSeries.C_apply, HahnSeries.coeff_single_of_ne (by decide)] at h1
   exact zero_ne_one h1
 
-theorem transcendental_coe_of_coe_eq_jqModC (J : ↥(x1FunctionFieldC κ M))
-    (hJ : (J : LaurentSeries κ) = jqModC κ) : Transcendental κ (J : LaurentSeries κ) := fun h =>
-  transcendental_of_coe_eq_jqModC κ M J hJ (IntermediateField.isAlgebraic_iff.mpr h)
-
 end P6
 
 universe uG in

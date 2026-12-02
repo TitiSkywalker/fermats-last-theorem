@@ -53,11 +53,6 @@ theorem toGRJ_nsmul {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (Co
     show (toGRJ G).mul t ((toGRJ G).nsmul t n x) x = G.mul t (G.nsmul t n x) x
     rw [ih]; rfl
 
-theorem toGRJ_schemeNsmul {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (G : WeierstrassProjModel.RelativeGroupLaw R f) (n : ℕ) : (toGRJ G).schemeNsmul n = G.schemeNsmul n := by
-  show ((toGRJ G).nsmul f n _).1 = (G.nsmul f n _).1
-  rw [toGRJ_nsmul]
-
 end KTRing.TorsionReduced
 
 open KTRing.TorsionReduced in

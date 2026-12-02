@@ -50,12 +50,6 @@ theorem isIntegral_adjoin_singleton_trans {K L : Type*} [Field K] [Field L] [Alg
   obtain ⟨a, rfl⟩ := hmem
   exact a.2
 
-theorem isIntegral_adjoin_singleton_of_mem {K L : Type*} [Field K] [Field L] [Algebra K L] {j y x : L}
-    (hy : y ∈ Algebra.adjoin K ({j} : Set L)) (hx : IsIntegral (Algebra.adjoin K ({y} : Set L)) x) :
-    IsIntegral (Algebra.adjoin K ({j} : Set L)) x :=
-  isIntegral_adjoin_singleton_trans (isIntegral_algebraMap (R := Algebra.adjoin K ({j} : Set L))
-    (A := L) (x := ⟨y, hy⟩)) hx
-
 theorem isIntegral_adjoin_jq_jqN {N : ℕ} [NeZero N] (data : ModularPolynomialData N) :
     IsIntegral (Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ))) (jqN N) := by
   set R := Algebra.adjoin ℚ ({jq} : Set (LaurentSeries ℚ)) with hR
@@ -152,8 +146,6 @@ variable (N : ℕ) [NeZero N]
 
 def jBarN : modularFunctionFieldBar N := ⟨coeffEmb 𝕂 jq, coeffEmb_mem_laurentBaseChange 𝕂 (jq_mem_full N)⟩
 
-theorem coe_jBarN : (jBarN N : LaurentSeries 𝕂) = coeffEmb 𝕂 jq := rfl
-
 def coeffEmbRatAlgHom : LaurentSeries ℚ →ₐ[ℚ] LaurentSeries 𝕂 := (coeffEmb 𝕂).toRatAlgHom
 
 theorem coeffEmbRatAlgHom_apply (x : LaurentSeries ℚ) : coeffEmbRatAlgHom x = coeffEmb 𝕂 x := rfl
@@ -189,16 +181,6 @@ theorem ord_coeffEmb_eq_zero_of_not_isCusp_of_isIntegral {x : LaurentSeries ℚ}
     Subtype.ext (by simp [map_inv₀])
   rw [e] at hint'
   exact Place.ord_eq_zero_of_isIntegral_adjoin w hw hint hint'
-
-theorem ord_coeffEmb_modularUnitSeries_of_not_isCusp_of_prime (ℓ : ℕ) [Fact ℓ.Prime]
-    (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull N)
-    (w : Place 𝕂 (modularFunctionFieldBar N))
-    (hw : ¬ IsCusp (⟨coeffEmb 𝕂 jq, coeffEmb_mem_laurentBaseChange 𝕂 (jq_mem_full N)⟩ :
-      modularFunctionFieldBar N) w) :
-    w.ord (⟨coeffEmb 𝕂 (modularUnitSeries ℓ), coeffEmb_mem_laurentBaseChange 𝕂 hmem⟩ :
-      modularFunctionFieldBar N) = 0 :=
-  ord_coeffEmb_eq_zero_of_not_isCusp_of_isIntegral N (isIntegral_adjoin_jq_modularUnitSeries ℓ)
-    (isIntegral_adjoin_jq_modularUnitSeries_inv ℓ) _ w hw
 
 end ModularCurve
 

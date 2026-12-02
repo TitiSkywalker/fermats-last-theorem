@@ -507,10 +507,6 @@ theorem coe_eOne (γ : ↥(GammaH (M * q) ⊤)) :
     ((eOne h1 γ : ↥((iotaDeg M (M * q) ⊤ ⊤ 1 h1).range)) : ↥(GammaH M ⊤)) =
       iotaDeg M (M * q) ⊤ ⊤ 1 h1 γ := rfl
 
-theorem coe_eQ (γ : ↥(GammaH (M * q) ⊤)) :
-    ((eQ hq' γ : ↥((iotaDeg M (M * q) ⊤ ⊤ q hq').range)) : ↥(GammaH M ⊤)) =
-      iotaDeg M (M * q) ⊤ ⊤ q hq' γ := rfl
-
 theorem iotaDeg_eQ_symm (y : ↥((iotaDeg M (M * q) ⊤ ⊤ q hq').range)) :
     iotaDeg M (M * q) ⊤ ⊤ q hq' ((eQ hq').symm y) = y :=
   MonoidHom.apply_ofInjective_symm (iotaDeg_injective M (M * q) ⊤ ⊤ q hq') y
@@ -564,15 +560,6 @@ noncomputable def P (φ : H1 (M * q) ⊤ A) : H1 (M * q) ⊤ A :=
 
 theorem P_apply (φ : H1 (M * q) ⊤ A) (γ : ↥(GammaH (M * q) ⊤)) :
     P u v huv h1 hq' φ (Additive.ofMul γ) = φ (Additive.ofMul (cW u v huv h1 hq' γ)) := rfl
-
-theorem P_add (φ ψ : H1 (M * q) ⊤ A) : P u v huv h1 hq' (φ + ψ) = P u v huv h1 hq' φ + P u v huv h1 hq' ψ := by
-  ext; rfl
-
-theorem P_neg (φ : H1 (M * q) ⊤ A) : P u v huv h1 hq' (-φ) = -P u v huv h1 hq' φ := by
-  ext; rfl
-
-theorem P_zero : P u v huv h1 hq' (0 : H1 (M * q) ⊤ A) = 0 := by
-  ext; rfl
 
 theorem char_conjL_eq (φ : H1 (M * q) ⊤ A) :
     (AddMonoidHom.toMultiplicativeRight φ).comp (conjL (M * q) ⊤ q) =

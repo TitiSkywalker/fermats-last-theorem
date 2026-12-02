@@ -16,9 +16,6 @@ noncomputable def vcInvHom (W : WeierstrassCurve L) : W.toAffine.Point â†’+ (C â
   map_zero' := rfl
   map_add' := Point.vcInvFun_add C W
 
-theorem vcInvHom_apply (W : WeierstrassCurve L) (P : W.toAffine.Point) :
-    vcInvHom C W P = Point.vcInvFun C W P := rfl
-
 theorem vcFun_vcInvHom (W : WeierstrassCurve L) (P : W.toAffine.Point) :
     Point.vcFun C W (vcInvHom C W P) = P := Point.vcFun_rightInverse P
 

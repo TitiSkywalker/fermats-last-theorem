@@ -129,8 +129,6 @@ def ord : Additive (↥(K A))ˣ →+ ℤ where
     show ordFun hA (Additive.toMul (k + k')) = ordFun hA (Additive.toMul k) + ordFun hA (Additive.toMul k')
     rw [toMul_add, ordFun_mul]
 
-theorem ord_apply (k : (↥(K A))ˣ) : ord hA (Additive.ofMul k) = ordFun hA k := rfl
-
 theorem ord_spec (k : (↥(K A))ˣ) :
     Valued.v (((k : ↥(K A)) : C)) = Valued.v ((r : ℕ) : C) ^ (ord hA (Additive.ofMul k)) :=
   ordFun_spec hA k

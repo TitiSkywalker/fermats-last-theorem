@@ -66,18 +66,6 @@ theorem dlog_mul [NeZero p] (hζ : IsPrimitiveRoot ζ p) {u v : K} (hu : u ^ p =
   rw [ZMod.val_add]
   exact hζ.pow_inj (ZMod.val_lt _) (Nat.mod_lt _ hp0) key
 
-theorem eq_one_of_dlog_eq_zero [NeZero p] (hζ : IsPrimitiveRoot ζ p) {u : K} (hu : u ^ p = 1)
-    (h : dlog hζ u = 0) : u = 1 := by
-  rw [← pow_dlog_val hζ hu, h, ZMod.val_zero, pow_zero]
-
-theorem dlog_one [NeZero p] (hζ : IsPrimitiveRoot ζ p) : dlog hζ (1 : K) = 0 := by
-  have h := dlog_mul hζ (one_pow p) (one_pow p)
-  rw [mul_one] at h
-
-  have := congrArg (· - dlog hζ 1) h
-  simp at this
-  exact this.symm
-
 end Dlog
 
 section Shared

@@ -28,12 +28,6 @@ theorem exists_eq_C_mul_of_map_residue_eq_zero {ϖ : A} (hϖ : IsLocalRing.maxim
     exact hn
   exact h
 
-theorem map_residue_ne_zero_of_not_dvd {ϖ : A} (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
-    (P : A[X]) (h : ¬ C ϖ ∣ P) : P.map (IsLocalRing.residue A) ≠ 0 := by
-  intro h0
-  obtain ⟨P', rfl⟩ := exists_eq_C_mul_of_map_residue_eq_zero hϖ P h0
-  exact h (dvd_mul_right _ _)
-
 theorem exists_eq_C_pow_mul {ϖ : A} (hirr : Irreducible ϖ) (P : A[X]) (hP : P ≠ 0) :
     ∃ (k : ℕ) (P₁ : A[X]), P = C (ϖ ^ k) * P₁ ∧ P₁.map (IsLocalRing.residue A) ≠ 0 := by
   have hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ} :=

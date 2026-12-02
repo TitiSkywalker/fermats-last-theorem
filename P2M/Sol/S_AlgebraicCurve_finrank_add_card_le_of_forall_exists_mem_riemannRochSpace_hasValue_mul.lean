@@ -16,10 +16,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ≠ 0) (h : f ∈ v.toValuationSubring) :
-    0 ≤ v.ord f :=
-  ((v.adicValuation_le_one_iff).mp (v.adicValuation_le_one_of_mem h)).resolve_left hf
-
 theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
     f ∈ v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
@@ -27,26 +23,6 @@ theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.or
   obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h
   rw [hu, hn, zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem π.2 n)
-
-theorem hasValue_zero_of_ord_pos (v : Place K F) {f : F} (h : f = 0 ∨ 0 < v.ord f) :
-    v.HasValue f 0 := by
-  rcases h with rfl | h
-  · simpa using Place.hasValue_algebraMap v (0 : K)
-  · have hf : f ≠ 0 := by
-      rintro rfl
-      simp at h
-    have hlt : v.adicValuation f < 1 := by
-      rw [v.adicValuation_eq_exp_neg_ord hf, ← WithZero.exp_zero, WithZero.exp_lt_exp]
-      omega
-    have hmem : f ∈ v.toValuationSubring := v.mem_iff_adicValuation_le_one.mpr hlt.le
-    refine ⟨hmem, ?_⟩
-    have hmax : (⟨f, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal _ :=
-      (v.mem_maximalIdeal_iff_adicValuation_lt_one _).mpr hlt
-    rw [map_zero, IsLocalRing.residue_eq_zero_iff]
-    exact hmax
-
-theorem hasValue_zero (v : Place K F) : v.HasValue (0 : F) 0 :=
-  hasValue_zero_of_ord_pos v (Or.inl rfl)
 
 theorem hvAdd {v : Place K F} {f g : F} {a b : K} (hf : v.HasValue f a) (hg : v.HasValue g b) :
     v.HasValue (f + g) (a + b) := by
@@ -60,55 +36,6 @@ theorem hvSmul {v : Place K F} {f : F} {a : K} (c : K) (hf : v.HasValue f a) :
     v.HasValue (c • f) (c * a) := by
   rw [Algebra.smul_def]
   exact (Place.hasValue_algebraMap v c).mul hf
-
-theorem hvSum {v : Place K F} {ι : Type*} (s : Finset ι) (f : ι → F) (b : ι → K)
-    (h : ∀ j ∈ s, v.HasValue (f j) (b j)) :
-    v.HasValue (∑ j ∈ s, f j) (∑ j ∈ s, b j) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using hasValue_zero v
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact hvAdd (h a (Finset.mem_insert_self a s)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
-theorem riemannRochSpace_mono {D D' : Divisor K F} (h : D ≤ D') :
-    riemannRochSpace D ≤ riemannRochSpace D' := by
-  intro f hf
-  rw [mem_riemannRochSpace_iff] at hf ⊢
-  intro v
-  rcases hf v with h0 | h0
-  · exact Or.inl h0
-  · exact Or.inr ((neg_le_neg (Finsupp.le_def.mp h v)).trans h0)
-
-theorem ne_zero_and_ord_add_eq_zero {D : Divisor K F} {f : F} {w : Place K F}
-    (hf : f ∈ riemannRochSpace D) (hf' : f ∉ riemannRochSpace (D - Finsupp.single w 1)) :
-    f ≠ 0 ∧ w.ord f + D w = 0 := by
-  rw [mem_riemannRochSpace_iff] at hf hf'
-  push Not at hf'
-  obtain ⟨v, hf0, hv⟩ := hf'
-  have hvw : v = w := by
-    by_contra hne
-    have h1 : (D - Finsupp.single w 1 : Divisor K F) v = D v := by
-      rw [Finsupp.sub_apply, Finsupp.single_eq_of_ne hne, sub_zero]
-    rcases hf v with h | h
-    · exact hf0 h
-    · rw [h1] at hv
-      exact absurd h (not_le.mpr hv)
-  subst hvw
-  refine ⟨hf0, ?_⟩
-  rcases hf v with h | h
-  · exact absurd h hf0
-  · rw [Finsupp.sub_apply, Finsupp.single_eq_same] at hv
-    omega
-
-theorem exists_mem_riemannRochSpace_not_mem_of_finrank_lt {D D' : Divisor K F}
-    [FiniteDimensional K ↥(riemannRochSpace D')]
-    (h : Module.finrank K ↥(riemannRochSpace D') < Module.finrank K ↥(riemannRochSpace D)) :
-    ∃ p ∈ riemannRochSpace D, p ∉ riemannRochSpace D' := by
-  by_contra hcon
-  push Not at hcon
-  have hle : riemannRochSpace D ≤ riemannRochSpace D' := fun p hp => hcon p hp
-  exact absurd (LinearMap.finrank_le_finrank_of_injective (Submodule.inclusion_injective hle)) (not_le.mpr h)
 
 theorem twist_mul_mem {E : Divisor K F} {v : Place K F} {t p : F} (ht0 : t ≠ 0) (ht : v.ord t = E v)
     (hp : p ∈ riemannRochSpace E) : t * p ∈ v.toValuationSubring := by

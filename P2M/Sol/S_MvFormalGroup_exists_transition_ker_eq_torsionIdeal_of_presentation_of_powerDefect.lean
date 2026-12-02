@@ -202,10 +202,6 @@ theorem apply_mem_torsionIdeal_of_forall_coeff_mem [IsNoetherianRing A]
   rw [he] at hj
   exact hj
 
-theorem isNoetherianRing_of_module_finite (E : Type*) [CommRing E] [Algebra 𝓞 E] [IsNoetherianRing 𝓞]
-    [Module.Finite 𝓞 E] : IsNoetherianRing E :=
-  IsNoetherianRing.of_finite 𝓞 E
-
 end CoeffTorsion
 
 section AlgHomExt

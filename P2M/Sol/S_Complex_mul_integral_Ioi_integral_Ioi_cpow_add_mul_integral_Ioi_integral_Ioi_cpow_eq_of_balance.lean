@@ -21,10 +21,6 @@ theorem ae_pos_μ0 : ∀ᵐ x ∂μ0, 0 < x := ae_restrict_mem measurableSet_Ioi
 theorem norm_ofReal_cpow {x : ℝ} (hx : 0 < x) (r : ℂ) : ‖(x : ℂ) ^ r‖ = x ^ r.re :=
   norm_cpow_eq_rpow_re_of_pos hx r
 
-theorem cpow_add_ofReal {x : ℝ} (hx : 0 < x) (r s : ℂ) :
-    (x : ℂ) ^ r * (x : ℂ) ^ s = (x : ℂ) ^ (r + s) :=
-  (cpow_add _ _ (ofReal_ne_zero.mpr hx.ne')).symm
-
 theorem ofReal_mul_cpow {x : ℝ} (hx : 0 < x) (r : ℂ) : (x : ℂ) * (x : ℂ) ^ r = (x : ℂ) ^ (r + 1) := by
   rw [cpow_add _ _ (ofReal_ne_zero.mpr hx.ne'), cpow_one, mul_comm]
 

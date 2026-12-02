@@ -114,60 +114,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP F ℓ]
 variable {φ : F →ₐ[K] F}
 
-theorem IsFrobeniusEndo.norm_eq_frobNorm (h : IsFrobeniusEndo ℓ φ)
-    (hrank : finrankAlong K φ = ℓ) (f : F) :
-    (letI := algebraAlong φ; Algebra.norm F f) = h.frobNorm f := by
-  letI := algebraAlong φ
-  have hpow : (Algebra.norm F f) ^ ℓ = (h.frobNorm f) ^ ℓ := by
-    have h3 : Algebra.norm F (algebraMap F F (h.frobNorm f))
-        = h.frobNorm f ^ finrankAlong K φ :=
-      Algebra.norm_algebraMap (h.frobNorm f)
-    calc (Algebra.norm F f) ^ ℓ
-        = Algebra.norm F (f ^ ℓ) := (map_pow (Algebra.norm F) f ℓ).symm
-      _ = Algebra.norm F (algebraMap F F (h.frobNorm f)) := by
-          rw [show algebraMap F F (h.frobNorm f) = φ (h.frobNorm f) from rfl,
-            h.map_frobNorm f]
-      _ = h.frobNorm f ^ finrankAlong K φ := h3
-      _ = h.frobNorm f ^ ℓ := by rw [hrank]
-  exact frobenius_inj F ℓ hpow
-
-theorem IsFrobeniusEndo.normFormulaAlong (h : IsFrobeniusEndo ℓ φ)
-    (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ)
-    (hrank : finrankAlong K φ = ℓ)
-    (hsurj : Function.Surjective (Place.restrictAlong φ hφ))
-    (hf1 : ∀ w : Place K F, Place.inertiaDegAlong φ hφ w = 1) :
-    NormFormulaAlong K φ hfin := by
-  have hℓ : ℓ ≠ 0 := (Fact.out : ℓ.Prime).ne_zero
-  letI := algebraAlong φ
-  haveI := isScalarTower_along φ
-  haveI := isIntegral_along φ hφ
-  intro f hf D hD v
-  classical
-
-  obtain ⟨w₀, hw₀⟩ := hsurj v
-
-  rw [Divisor.pushforward_apply]
-  have hw₀' : Place.restrict F w₀ = v := hw₀
-  have hf1' : (Place.inertiaDeg F w₀ : ℤ) = 1 := by
-    have := hf1 w₀
-    exact_mod_cast (show Place.inertiaDeg F w₀ = 1 from this)
-  have hcollapse : (∑ w ∈ D.support,
-      if Place.restrict F w = v then D w * (Place.inertiaDeg F w : ℤ) else 0)
-        = D w₀ * (Place.inertiaDeg F w₀ : ℤ) := by
-    refine (Finset.sum_eq_single w₀ ?_ ?_).trans (if_pos hw₀')
-    · intro w _ hwne
-      rw [if_neg]
-      intro hwv
-      exact hwne (h.restrictAlong_injective hℓ hφ
-        ((show Place.restrictAlong φ hφ w = v from hwv).trans hw₀.symm))
-    · intro hw₀mem
-      rw [Finsupp.notMem_support_iff.mp hw₀mem, zero_mul, ite_self]
-  rw [hcollapse, hD w₀, hf1', mul_one]
-
-  rw [h.norm_eq_frobNorm hrank f]
-  rw [show v = w₀.restrictAlong φ hφ from hw₀.symm]
-  exact (h.ord_restrictAlong_frobNorm hℓ hφ w₀ f).symm
-
 end NormFormula
 
 section Descent
@@ -188,38 +134,6 @@ theorem coe_frobeniusPushforwardDegZero (hφ : φ.toRingHom.IsIntegral)
     (frobeniusPushforwardDegZero φ hφ D : Divisor K F)
       = Divisor.pushforwardAlong φ hφ (D : Divisor K F) :=
   rfl
-
-def IsFrobeniusEndo.pushforwardPic0 (h : IsFrobeniusEndo ℓ φ)
-    (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ)
-    (hrank : finrankAlong K φ = ℓ)
-    (hsurj : Function.Surjective (Place.restrictAlong φ hφ))
-    (hf1 : ∀ w : Place K F, Place.inertiaDegAlong φ hφ w = 1) :
-    Pic0 K F →+ Pic0 K F :=
-  QuotientAddGroup.map _ _ (frobeniusPushforwardDegZero φ hφ) (by
-    rintro ⟨D, hD0⟩ hD
-    simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
-    exact Divisor.isPrincipal_pushforwardAlong φ hφ hfin
-      (h.normFormulaAlong hφ hfin hrank hsurj hf1) hD)
-
-theorem IsFrobeniusEndo.pushforwardPic0_mk (h : IsFrobeniusEndo ℓ φ)
-    (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ)
-    (hrank : finrankAlong K φ = ℓ)
-    (hsurj : Function.Surjective (Place.restrictAlong φ hφ))
-    (hf1 : ∀ w : Place K F, Place.inertiaDegAlong φ hφ w = 1)
-    (D : Divisor.degZero (K := K) (F := F)) :
-    (h.pushforwardPic0 φ hφ hfin hrank hsurj hf1) (Pic0.mk D)
-      = Pic0.mk (frobeniusPushforwardDegZero φ hφ D) := by
-  rfl
-
-theorem IsFrobeniusEndo.isPrincipal_pushforwardAlong (h : IsFrobeniusEndo ℓ φ)
-    (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ)
-    (hrank : finrankAlong K φ = ℓ)
-    (hsurj : Function.Surjective (Place.restrictAlong φ hφ))
-    (hf1 : ∀ w : Place K F, Place.inertiaDegAlong φ hφ w = 1)
-    {D : Divisor K F} (hD : D.IsPrincipal) :
-    (Divisor.pushforwardAlong φ hφ D).IsPrincipal :=
-  Divisor.isPrincipal_pushforwardAlong φ hφ hfin
-    (h.normFormulaAlong hφ hfin hrank hsurj hf1) hD
 
 end Descent
 
@@ -296,25 +210,6 @@ theorem IsFrobeniusEndo.coe_frobeniusPullbackDegZero (h : IsFrobeniusEndo ℓ φ
     (D : Divisor.degZero (K := K) (F := F)) :
     (h.frobeniusPullbackDegZero hφ hrank hsurj hf1 D : Divisor K F)
       = Divisor.pullbackAlong φ hφ (D : Divisor K F) :=
-  rfl
-
-def IsFrobeniusEndo.pullbackPic0 (h : IsFrobeniusEndo ℓ φ)
-    (hφ : φ.toRingHom.IsIntegral) (hrank : finrankAlong K φ = ℓ)
-    (hsurj : Function.Surjective (Place.restrictAlong φ hφ))
-    (hf1 : ∀ w : Place K F, Place.inertiaDegAlong φ hφ w = 1) :
-    Pic0 K F →+ Pic0 K F :=
-  QuotientAddGroup.map _ _ (h.frobeniusPullbackDegZero hφ hrank hsurj hf1) (by
-    rintro ⟨D, hD0⟩ hD
-    simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
-    exact Divisor.isPrincipal_pullbackAlong φ hφ hD)
-
-theorem IsFrobeniusEndo.pullbackPic0_mk (h : IsFrobeniusEndo ℓ φ)
-    (hφ : φ.toRingHom.IsIntegral) (hrank : finrankAlong K φ = ℓ)
-    (hsurj : Function.Surjective (Place.restrictAlong φ hφ))
-    (hf1 : ∀ w : Place K F, Place.inertiaDegAlong φ hφ w = 1)
-    (D : Divisor.degZero (K := K) (F := F)) :
-    h.pullbackPic0 hφ hrank hsurj hf1 (Pic0.mk D)
-      = Pic0.mk (h.frobeniusPullbackDegZero hφ hrank hsurj hf1 D) := by
   rfl
 
 end PullbackDescent

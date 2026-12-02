@@ -65,13 +65,6 @@ theorem coord_smul (b : B) (z : B ⊗[A] T) (i : ι) :
 theorem coord_one (i : ι) : coord β i (1 : B ⊗[A] T) = algebraMap A T (β.repr 1 i) := by
   rw [Algebra.TensorProduct.one_def, coord_tmul, Algebra.algebraMap_eq_smul_one]
 
-theorem coord_map {T' : Type u} [CommRing T'] [Algebra A T'] (u : T →ₐ[A] T') (z : B ⊗[A] T) (i : ι) :
-    coord β i ((map (AlgHom.id B B) u) z) = u (coord β i z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul b t => simp [map_tmul, coord_tmul]
-  | add x y hx hy => simp only [map_add, hx, hy]
-
 end coords
 
 section points
@@ -233,8 +226,6 @@ theorem ofPoint_gen (φ : H →ₐ[B] B ⊗[A] T) (h : H) (i : ι) : ofPoint β 
   show Ideal.Quotient.lift (relIdeal β H) _ _ (Ideal.Quotient.mk (relIdeal β H) (X (h, i))) = _
   rw [Ideal.Quotient.lift_mk]
   exact aeval_X _ _
-
-theorem toPoint_apply (f : WR β H →ₐ[A] T) (h : H) : toPoint β f h = ∑ i, β i ⊗ₜ[A] f (gen β h i) := rfl
 
 theorem pointOfCoords_congr {x x' : H → ι → T} (hx : IsCoords β x) (hx' : IsCoords β x') (e : x = x') :
     pointOfCoords β x hx = pointOfCoords β x' hx' := by

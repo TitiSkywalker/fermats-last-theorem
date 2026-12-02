@@ -263,17 +263,8 @@ theorem hα (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
     haveI := neZero_prime ℓ; HeckeAlphaBarIntegral ℚ̄ N ℓ := (hin ℓ).fst
 theorem hβ (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
     haveI := neZero_prime ℓ; HeckeBetaBarIntegral ℚ̄ N ℓ := (hin ℓ).snd.fst
-theorem hP (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
-    HasPrincipalDivisors ℚ̄ (modularFunctionFieldBar (N * ℓ)) := (hin ℓ).snd.snd.fst
 theorem hfin (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
     haveI := neZero_prime ℓ; FiniteAlong ℚ̄ (heckeAlphaBar ℚ̄ N ℓ) := (hin ℓ).snd.snd.snd.fst
-theorem hFI (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
-    haveI := neZero_prime ℓ; haveI := hP hin ℓ
-    FundamentalIdentityAlong ℚ̄ (heckeBetaBar ℚ̄ N ℓ) (hβ hin ℓ) := (hin ℓ).snd.snd.snd.snd.1
-theorem hNF (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
-    haveI := neZero_prime ℓ
-    NormFormulaAlong ℚ̄ (heckeAlphaBar ℚ̄ N ℓ) (hfin hin ℓ) := (hin ℓ).snd.snd.snd.snd.2
-
 abbrev Fup (N : ℕ) (ℓ : Nat.Primes) : Type := ↥(modularFunctionFieldBar (N * ℓ))
 
 abbrev legβ (N : ℕ) [NeZero N] (ℓ : Nat.Primes) : modularFunctionFieldBar N →ₐ[ℚ̄] Fup N ℓ :=
@@ -281,21 +272,6 @@ abbrev legβ (N : ℕ) [NeZero N] (ℓ : Nat.Primes) : modularFunctionFieldBar N
 
 abbrev legα (N : ℕ) [NeZero N] (ℓ : Nat.Primes) : modularFunctionFieldBar N →ₐ[ℚ̄] Fup N ℓ :=
   haveI := neZero_prime ℓ; heckeAlphaBar ℚ̄ N ℓ
-
-theorem heckeOperatorBar_eq_correspondence (hin : HeckeInputsAll N) :
-    heckeOperatorBar N = fun ℓ =>
-      (haveI := hP hin ℓ
-       (Pic0.correspondence (legβ N ℓ) (legα N ℓ) (hβ hin ℓ) (hα hin ℓ) (hFI hin ℓ) (hfin hin ℓ)
-          (hNF hin ℓ)).toIntLinearMap) := by
-  funext ℓ
-  haveI := neZero_prime ℓ
-  haveI := hP hin ℓ
-  show (heckeOperatorAlong ℚ̄ N ℓ).toIntLinearMap = _
-  rw [heckeOperatorAlong_eq (hα hin ℓ) (hβ hin ℓ) (hFI hin ℓ) (hfin hin ℓ) (hNF hin ℓ)]
-  rfl
-
-theorem heckeDiffBar_eq_correspondence :
-    heckeDiffBar N = fun ℓ => Differential.correspondence (legβ N ℓ) (legα N ℓ) := rfl
 
 theorem heckeDiffBar_mem (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
     ∀ ω ∈ regularDifferentialsBar N, heckeDiffBar N ℓ ω ∈ regularDifferentialsBar N := by

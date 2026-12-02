@@ -52,12 +52,6 @@ theorem frobSeries_comp_frobSeries {p : ℕ} [Fact p.Prime] (S : Type) [CommRing
   show ((X i : MvPowerSeries (Fin 2) S) ^ (p ^ k)) ^ (p ^ j) = _
   rw [← pow_mul, ← pow_add, add_comm]
 
-theorem frobSeries_zero {p : ℕ} [Fact p.Prime] (S : Type) [CommRing S] :
-    CerednikDrinfeld.SpecialFormal.Rigidified.frobSeries (p := p) S 0 = CerednikDrinfeld.SpecialFormal.Series.id S := by
-  funext i
-  show (X i : MvPowerSeries (Fin 2) S) ^ (p ^ 0) = X i
-  rw [pow_zero, pow_one]
-
 end ParityAux
 
 open ParityAux in

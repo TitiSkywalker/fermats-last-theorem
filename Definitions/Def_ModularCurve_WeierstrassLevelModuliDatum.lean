@@ -55,9 +55,6 @@ theorem Rel.trans {T : Type u} [CommRing T] [Algebra A T] {x y z : R.Raw T} (h :
   obtain ⟨C, rfl⟩ := h; obtain ⟨C', rfl⟩ := h'
   exact ⟨C' * C, (R.act_mul C' C x).symm⟩
 
-theorem smul_curve_eq (T : Type u) [CommRing T] (C C' : WeierstrassCurve.VariableChange T) (W : WeierstrassCurve T) :
-    (C * C') • W = C • (C' • W) := mul_smul C C' W
-
 def Pt (T : Type u) [CommRing T] [Algebra A T] : Type u := Quot (R.Rel (T := T))
 
 def map {T T' : Type u} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T') :

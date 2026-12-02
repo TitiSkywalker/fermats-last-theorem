@@ -43,23 +43,6 @@ theorem gauss_pos {P : K[X]} (hP : P ≠ 0) : 0 < gauss P := by
 
 theorem gauss_ne_zero {P : K[X]} (hP : P ≠ 0) : gauss P ≠ 0 := (gauss_pos hP).ne'
 
-theorem gauss_lt {P : K[X]} {γ : Γ₀} (hγ : γ ≠ 0) (h : ∀ i, v (P.coeff i) < γ) : gauss P < γ := by
-  by_cases hP : P = 0
-  · rw [hP, gauss_zero]; exact zero_lt_iff.2 hγ
-  · obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-    rw [← hi]; exact h i
-
-theorem gauss_C_mul (a : K) (P : K[X]) : gauss (C a * P) = v a * gauss P := by
-  apply le_antisymm
-  · exact gauss_le fun i => by rw [coeff_C_mul, map_mul]; exact mul_le_mul' le_rfl (v_coeff_le_gauss P i)
-  · by_cases ha : a = 0
-    · rw [ha, map_zero, zero_mul]; exact zero_le'
-    by_cases hP : P = 0
-    · rw [hP, gauss_zero, mul_zero]; exact zero_le'
-    obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-    calc v a * gauss P = v ((C a * P).coeff i) := by rw [coeff_C_mul, map_mul, hi]
-      _ ≤ gauss (C a * P) := v_coeff_le_gauss _ _
-
 theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
   apply le_antisymm
   · exact gauss_le fun i => by
@@ -67,27 +50,6 @@ theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
       · exact le_rfl
       · rw [map_zero]; exact zero_le'
   · simpa using v_coeff_le_gauss (C a) 0
-
-theorem gauss_one : gauss (1 : K[X]) = 1 := by rw [← C_1, gauss_C, map_one]
-
-theorem gauss_add_le (P Q : K[X]) : gauss (P + Q) ≤ max (gauss P) (gauss Q) :=
-  gauss_le fun i => by
-    rw [coeff_add]
-    exact (Valuation.map_add _ _ _).trans (max_le_max (v_coeff_le_gauss P i) (v_coeff_le_gauss Q i))
-
-theorem gauss_neg (P : K[X]) : gauss (-P) = gauss P := by
-  simp only [gauss, support_neg, coeff_neg, Valuation.map_neg]
-
-theorem gauss_sub_le (P Q : K[X]) : gauss (P - Q) ≤ max (gauss P) (gauss Q) := by
-  rw [sub_eq_add_neg, ← gauss_neg Q]; exact gauss_add_le P (-Q)
-
-theorem gauss_add_eq_of_lt {P Q : K[X]} (h : gauss Q < gauss P) : gauss (P + Q) = gauss P := by
-  apply le_antisymm ((gauss_add_le P Q).trans (max_le le_rfl h.le))
-  have hP : P ≠ 0 := by rintro rfl; rw [gauss_zero] at h; exact not_lt_of_ge zero_le' h
-  obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-  have hlt : v (Q.coeff i) < v (P.coeff i) := (v_coeff_le_gauss Q i).trans_lt (hi ▸ h)
-  calc gauss P = v ((P + Q).coeff i) := by rw [coeff_add, Valuation.map_add_eq_of_lt_left _ hlt, hi]
-    _ ≤ gauss (P + Q) := v_coeff_le_gauss _ _
 
 theorem v_eval_le_gauss (P : K[X]) {y : K} (hy : v y ≤ 1) : v (P.eval y) ≤ gauss P := by
   rw [eval_eq_sum_range]
@@ -198,12 +160,6 @@ theorem v_eval_eq_gauss (P : K[X]) {y : K} (hy : v y ≤ 1)
   · rw [max_eq_right h.le]
     exact Valuation.map_sub_eq_of_lt_right _ (hy.trans_lt h)
 
-theorem gauss_eq_coeff_zero_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, 1 ≤ v α) : gauss Q = v (Q.coeff 0) := by
-  rw [(IsAlgClosed.splits Q).coeff_zero_eq_leadingCoeff_mul_prod_roots, map_mul, map_mul, map_pow,
-    Valuation.map_neg, map_one, one_pow, one_mul, gauss_eq_prod_roots, map_multiset_prod]
-  congr 1
-  refine congrArg Multiset.prod (Multiset.map_congr rfl fun α hα => max_eq_right (h α hα))
-
 theorem exists_generic (B : Multiset K) : ∃ y : K, v y ≤ 1 ∧ ∀ b ∈ B, v b ≤ 1 → 1 ≤ v (y - b) := by
   classical
   let L : Multiset K := (0 : K) ::ₘ B.filter fun b => v b ≤ 1
@@ -272,17 +228,6 @@ variable {K : Type} [Field K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ�
 
 local notation "v" => (Valued.v (R := K) (Γ₀ := Γ₀))
 
-def aff (c π : K) (r : RatPair K) : RatPair K := ⟨r.num.comp (C π * X + C c), r.den.comp (C π * X + C c)⟩
-
-theorem aff_den_eval (c π : K) (r : RatPair K) (y : K) : (aff c π r).den.eval y = r.den.eval (π * y + c) := by
-  simp [aff, eval_comp]
-
-theorem aff_num_eval (c π : K) (r : RatPair K) (y : K) : (aff c π r).num.eval y = r.num.eval (π * y + c) := by
-  simp [aff, eval_comp]
-
-theorem aff_evalAt (c π : K) (r : RatPair K) (y : K) : (aff c π r).evalAt y = r.evalAt (π * y + c) := by
-  rw [RatPair.evalAt, RatPair.evalAt, aff_den_eval, aff_num_eval]
-
 section AlgClosed
 
 variable [IsAlgClosed K]
@@ -300,31 +245,6 @@ theorem orth_outer (PA QA PB QB : K[X]) (hQA : QA ≠ 0) (hQB : QB ≠ 0) (hdeg 
     (hA : ∀ α ∈ QA.roots, v α < 1) (hB : ∀ β ∈ QB.roots, 1 ≤ v β) :
     gauss (PA * QB + PB * QA) = max (gauss (PA * QB)) (gauss (PB * QA)) :=
   CerednikDrinfeld.Omega.gaussNorm_add_eq_max_of_separated_poles K PA QA PB QB hQA hQB hdeg (Or.inl ⟨hA, hB⟩)
-
-theorem orth_inner (PA QA PB QB : K[X]) (hQA : QA ≠ 0) (hQB : QB ≠ 0) (hdeg : PA.degree < QA.degree)
-    (hA : ∀ α ∈ QA.roots, v α ≤ 1) (hB : ∀ β ∈ QB.roots, 1 < v β) :
-    gauss (PA * QB + PB * QA) = max (gauss (PA * QB)) (gauss (PB * QA)) :=
-  CerednikDrinfeld.Omega.gaussNorm_add_eq_max_of_separated_poles K PA QA PB QB hQA hQB hdeg (Or.inr ⟨hA, hB⟩)
-
-theorem L0 (S : Set K) (r : ℕ → RatPair K) (hpf : ∀ k, (r k).IsPoleFreeOn S)
-    (Z : Finset K) (hZ : ∀ ζ ∈ Z, 1 ≤ v ζ)
-    (hS : ∀ y : K, v y ≤ 1 → (∀ ζ ∈ Z, 1 ≤ v (y - ζ)) → y ∈ S)
-    (hC : ∀ e : K, e ≠ 0 → ∃ N : ℕ, ∀ k ≥ N, ∀ j ≥ N, ∀ y ∈ S, v ((r k).evalAt y - (r j).evalAt y) < v e)
-    (δ : K) (hδ : δ ≠ 0)
-    (h0 : ∀ e : K, e ≠ 0 → ∃ N : ℕ, ∀ k ≥ N, ∀ y ∈ S, v y ≤ v δ → v ((r k).evalAt y) < v e) :
-    ∀ e : K, e ≠ 0 → ∃ N : ℕ, ∀ k ≥ N, ∀ y ∈ S, v y ≤ 1 → (∀ ζ ∈ Z, 1 ≤ v (y - ζ)) →
-      v ((r k).evalAt y) < v e := by
-  have h := CerednikDrinfeld.Omega.RatPair.identityPrinciple_disc K S r hpf 0 1 one_ne_zero Z
-    (fun ζ hζ => by rw [map_one, zero_sub, Valuation.map_neg]; exact hZ ζ hζ)
-    (fun y hy hyZ => hS y (by rw [sub_zero, map_one] at hy; exact hy)
-      (fun ζ hζ => by have := hyZ ζ hζ; rwa [map_one] at this))
-    hC δ hδ (fun e he => by
-      obtain ⟨N, hN⟩ := h0 e he
-      exact ⟨N, fun k hk y hy hyδ => hN k hk y hy (by rw [sub_zero] at hyδ; exact hyδ)⟩)
-  intro e he
-  obtain ⟨N, hN⟩ := h e he
-  exact ⟨N, fun k hk y _ hy hyZ => hN k hk y (by rw [sub_zero, map_one]; exact hy)
-    (fun ζ hζ => by rw [map_one]; exact hyZ ζ hζ)⟩
 
 end AlgClosed
 
@@ -345,106 +265,6 @@ variable [IsAlgClosed K] (σ : Γ₀)
 
 open scoped Classical
 
-def inRoots (Q : K[X]) : Multiset K := Q.roots.filter fun α => v α ≤ σ
-
-def outRoots (Q : K[X]) : Multiset K := Q.roots.filter fun α => ¬ v α ≤ σ
-
-def Qin (Q : K[X]) : K[X] := ((inRoots σ Q).map fun α => X - C α).prod
-
-def Qout (Q : K[X]) : K[X] := C Q.leadingCoeff * ((outRoots σ Q).map fun α => X - C α).prod
-
-omit [IsAlgClosed K] in
-theorem Qin_monic (Q : K[X]) : (Qin σ Q).Monic := monic_multiset_prod_of_monic _ _ fun α _ => monic_X_sub_C α
-
-omit [IsAlgClosed K] in
-theorem Qin_ne_zero (Q : K[X]) : Qin σ Q ≠ 0 := (Qin_monic σ Q).ne_zero
-
-theorem Qin_mul_Qout (Q : K[X]) : Qin σ Q * Qout σ Q = Q := by
-  rw [Qin, Qout, mul_left_comm, ← Multiset.prod_add, ← Multiset.map_add, inRoots, outRoots, Multiset.filter_add_not]
-  exact (eq_C_mul_prod Q).symm
-
-theorem Qout_ne_zero {Q : K[X]} (hQ : Q ≠ 0) : Qout σ Q ≠ 0 := fun h => hQ (by rw [← Qin_mul_Qout σ Q, h, mul_zero])
-
-omit [IsAlgClosed K] in
-theorem roots_Qin (Q : K[X]) : (Qin σ Q).roots = inRoots σ Q := roots_multiset_prod_X_sub_C _
-
-omit [IsAlgClosed K] in
-theorem mem_roots_Qin {Q : K[X]} {α : K} : α ∈ (Qin σ Q).roots ↔ α ∈ Q.roots ∧ v α ≤ σ := by
-  rw [roots_Qin, inRoots, Multiset.mem_filter]
-
-omit [IsAlgClosed K] in
-theorem roots_Qout {Q : K[X]} (hQ : Q ≠ 0) : (Qout σ Q).roots = outRoots σ Q := by
-  rw [Qout, roots_C_mul _ (leadingCoeff_ne_zero.2 hQ), roots_multiset_prod_X_sub_C]
-
-omit [IsAlgClosed K] in
-theorem mem_roots_Qout {Q : K[X]} (hQ : Q ≠ 0) {α : K} : α ∈ (Qout σ Q).roots ↔ α ∈ Q.roots ∧ σ < v α := by
-  rw [roots_Qout σ hQ, outRoots, Multiset.mem_filter, not_le]
-
-omit [IsAlgClosed K] in
-theorem natDegree_Qin (Q : K[X]) : (Qin σ Q).natDegree = Multiset.card (inRoots σ Q) := by
-  rw [Qin, natDegree_multiset_prod_X_sub_C_eq_card]
-
-theorem isCoprime_Qin_Qout (Q : K[X]) : IsCoprime (Qin σ Q) (Qout σ Q) := by
-  rw [isCoprime_iff_aeval_ne_zero_of_isAlgClosed K K]
-  intro a
-  simp only [coe_aeval_eq_eval]
-  by_cases hQ : Q = 0
-  · left
-    have : inRoots σ Q = 0 := by rw [inRoots, hQ, roots_zero, Multiset.filter_zero]
-    rw [Qin, this, Multiset.map_zero, Multiset.prod_zero, eval_one]; exact one_ne_zero
-  by_cases ha : v a ≤ σ
-  · right
-    intro h
-    have hmem : a ∈ (Qout σ Q).roots := (mem_roots (Qout_ne_zero σ hQ)).2 h
-    exact (not_le.2 ((mem_roots_Qout σ hQ).1 hmem).2) ha
-  · left
-    intro h
-    have hmem : a ∈ (Qin σ Q).roots := (mem_roots (Qin_ne_zero σ Q)).2 h
-    exact ha ((mem_roots_Qin σ).1 hmem).2
-
-def bezA (Q : K[X]) : K[X] := Classical.choose (isCoprime_Qin_Qout σ Q)
-
-def bezB (Q : K[X]) : K[X] := Classical.choose (Classical.choose_spec (isCoprime_Qin_Qout σ Q))
-
-theorem bez_spec (Q : K[X]) : bezA σ Q * Qin σ Q + bezB σ Q * Qout σ Q = 1 :=
-  Classical.choose_spec (Classical.choose_spec (isCoprime_Qin_Qout σ Q))
-
-def inNum (P Q : K[X]) : K[X] := (P * bezB σ Q) %ₘ Qin σ Q
-
-def outNum (P Q : K[X]) : K[X] := (P * bezB σ Q) /ₘ Qin σ Q * Qout σ Q + P * bezA σ Q
-
-theorem split_eq (P Q : K[X]) : inNum σ P Q * Qout σ Q + outNum σ P Q * Qin σ Q = P := by
-  have h1 := modByMonic_add_div (P * bezB σ Q) (Qin σ Q)
-  have h2 := bez_spec σ Q
-  rw [outNum, add_mul, inNum]
-  calc (P * bezB σ Q) %ₘ Qin σ Q * Qout σ Q + ((P * bezB σ Q) /ₘ Qin σ Q * Qout σ Q * Qin σ Q + P * bezA σ Q * Qin σ Q)
-        = ((P * bezB σ Q) %ₘ Qin σ Q + Qin σ Q * ((P * bezB σ Q) /ₘ Qin σ Q)) * Qout σ Q + P * bezA σ Q * Qin σ Q := by
-          ring
-    _ = P * (bezA σ Q * Qin σ Q + bezB σ Q * Qout σ Q) := by rw [h1]; ring
-    _ = P := by rw [h2, mul_one]
-
-theorem degree_inNum_lt (P Q : K[X]) : (inNum σ P Q).degree < (Qin σ Q).degree :=
-  degree_modByMonic_lt _ (Qin_monic σ Q)
-
-theorem natDegree_inNum_le (P Q : K[X]) : (inNum σ P Q).natDegree ≤ (Qin σ Q).natDegree := by
-  by_cases h : inNum σ P Q = 0
-  · rw [h, natDegree_zero]; exact Nat.zero_le _
-  · exact (natDegree_lt_natDegree h (degree_inNum_lt σ P Q)).le
-
-theorem eval_split (P Q : K[X]) {y : K} (hy : Q.eval y ≠ 0) :
-    (Qin σ Q).eval y ≠ 0 ∧ (Qout σ Q).eval y ≠ 0 ∧
-      P.eval y / Q.eval y = (inNum σ P Q).eval y / (Qin σ Q).eval y + (outNum σ P Q).eval y / (Qout σ Q).eval y := by
-  have hQ : Q.eval y = (Qin σ Q).eval y * (Qout σ Q).eval y := by rw [← eval_mul, Qin_mul_Qout]
-  rw [hQ] at hy
-  have h1 : (Qin σ Q).eval y ≠ 0 := left_ne_zero_of_mul hy
-  have h2 : (Qout σ Q).eval y ≠ 0 := right_ne_zero_of_mul hy
-  refine ⟨h1, h2, ?_⟩
-  rw [div_add_div _ _ h1 h2, hQ]
-  congr 1
-  conv_lhs => rw [← split_eq σ P Q]
-  simp only [eval_add, eval_mul]
-  ring
-
 end Split
 
 theorem v_eval_le_gauss_mul_pow (P : K[X]) {y : K} (hy : 1 ≤ v y) : v (P.eval y) ≤ gauss P * v y ^ P.natDegree := by
@@ -457,113 +277,7 @@ section AlgClosed
 
 variable [IsAlgClosed K]
 
-theorem v_div_le_out (P Q : K[X]) {y : K} (hy : v y ≤ 1)
-    (hgen : ∀ α ∈ Q.roots, v α ≤ 1 → 1 ≤ v (y - α)) :
-    v (P.eval y / Q.eval y) ≤ gauss P / gauss Q := by
-  rw [map_div₀, v_eval_eq_gauss Q hy hgen]
-  exact div_le_div_of_nonneg_right (v_eval_le_gauss P hy) zero_le'
-
-theorem v_div_le_in (σ₀ : K) (hσ : σ₀ ≠ 0) (P Q : K[X]) (hQ : Q ≠ 0) (hdeg : P.natDegree ≤ Q.natDegree)
-    (hroots : ∀ α ∈ Q.roots, v α ≤ v σ₀) {y : K} (hy : v σ₀ ≤ v y)
-    (hgen : ∀ α ∈ Q.roots, v σ₀ ≤ v (y - α)) :
-    v (P.eval y / Q.eval y) ≤ gauss (P.comp (C σ₀ * X)) / gauss (Q.comp (C σ₀ * X)) := by
-  have hvσ : 0 < v σ₀ := (Valuation.pos_iff _).2 hσ
-  set P' := P.comp (C σ₀ * X) with hP'
-  set Q' := Q.comp (C σ₀ * X) with hQ'
-  set y' := y / σ₀ with hy'
-  have hyy : σ₀ * y' = y := by rw [hy']; field_simp
-  have hvy' : 1 ≤ v y' := by rw [hy', map_div₀, le_div_iff₀ hvσ, one_mul]; exact hy
-  have hvy'0 : 0 < v y' := zero_lt_one.trans_le hvy'
-  have hPe : P.eval y = P'.eval y' := by rw [hP', eval_comp, eval_mul, eval_C, eval_X, hyy]
-  have hQe : Q.eval y = Q'.eval y' := by rw [hQ', eval_comp, eval_mul, eval_C, eval_X, hyy]
-  have hQ'ne : Q' ≠ 0 := by
-    rw [hQ', Ne, comp_C_mul_X_eq_zero_iff (mem_nonZeroDivisors_of_ne_zero hσ)]; exact hQ
-  have hroots' : ∀ α' ∈ Q'.roots, v α' ≤ 1 := fun α' hα' => by
-    have h : Q.eval (σ₀ * α') = 0 := by
-      have := (mem_roots hQ'ne).1 hα'
-      rwa [IsRoot.def, hQ', eval_comp, eval_mul, eval_C, eval_X] at this
-    have hmem : σ₀ * α' ∈ Q.roots := (mem_roots hQ).2 h
-    have := hroots _ hmem
-    rw [map_mul] at this
-    calc v α' = (v σ₀)⁻¹ * (v σ₀ * v α') := by rw [← mul_assoc, inv_mul_cancel₀ hvσ.ne', one_mul]
-      _ ≤ (v σ₀)⁻¹ * v σ₀ := mul_le_mul' le_rfl this
-      _ = 1 := inv_mul_cancel₀ hvσ.ne'
-  have hgen' : ∀ α' ∈ Q'.roots, v y' ≤ v (y' - α') := fun α' hα' => by
-    have h : Q.eval (σ₀ * α') = 0 := by
-      have := (mem_roots hQ'ne).1 hα'
-      rwa [IsRoot.def, hQ', eval_comp, eval_mul, eval_C, eval_X] at this
-    have hmem : σ₀ * α' ∈ Q.roots := (mem_roots hQ).2 h
-    rcases eq_or_lt_of_le hvy' with h1 | h1
-    ·
-      have := hgen _ hmem
-      rw [← hyy, ← mul_sub, map_mul] at this
-      rw [← h1]
-      calc (1 : Γ₀) = (v σ₀)⁻¹ * v σ₀ := (inv_mul_cancel₀ hvσ.ne').symm
-        _ ≤ (v σ₀)⁻¹ * (v σ₀ * v (y' - α')) := mul_le_mul' le_rfl this
-        _ = v (y' - α') := by rw [← mul_assoc, inv_mul_cancel₀ hvσ.ne', one_mul]
-    ·
-      rw [Valuation.map_sub_eq_of_lt_left _ ((hroots' α' hα').trans_lt h1)]
-
-  have hQlow : gauss Q' * v y' ^ Q'.natDegree ≤ v (Q'.eval y') := by
-    conv_rhs => rw [eq_C_mul_prod Q']
-    rw [eval_mul, eval_C, eval_multiset_prod, Multiset.map_map, map_mul, map_multiset_prod, Multiset.map_map,
-      gauss_eq_lc_of_roots Q' hroots', natDegree_eq_card_roots' Q']
-    refine mul_le_mul' le_rfl ?_
-    have : v y' ^ Multiset.card Q'.roots = (Q'.roots.map fun _ => v y').prod := by
-      rw [Multiset.map_const', Multiset.prod_replicate]
-    rw [this]
-    refine Multiset.prod_map_le_prod_map _ _ fun α' hα' => ?_
-    simp only [Function.comp_apply, eval_sub, eval_X, eval_C]
-    exact hgen' α' hα'
-  have hPup : v (P'.eval y') ≤ gauss P' * v y' ^ Q'.natDegree := by
-    refine (v_eval_le_gauss_mul_pow P' hvy').trans (mul_le_mul' le_rfl (pow_le_pow_right₀ hvy' ?_))
-    have h1 : P'.natDegree = P.natDegree := by rw [hP', natDegree_comp, natDegree_C_mul_X _ hσ, mul_one]
-    have h2 : Q'.natDegree = Q.natDegree := by rw [hQ', natDegree_comp, natDegree_C_mul_X _ hσ, mul_one]
-    rw [h1, h2]; exact hdeg
-  have hQ'pos : 0 < v (Q'.eval y') := by
-    rw [← hQe, Valuation.pos_iff]
-    intro h
-    have hmem : y ∈ Q.roots := (mem_roots hQ).2 h
-    have := hgen y hmem
-    rw [sub_self, map_zero] at this
-    exact hvσ.not_ge this
-  rw [hPe, hQe, map_div₀, div_le_div_iff₀ hQ'pos (gauss_pos hQ'ne)]
-  calc v (P'.eval y') * gauss Q' ≤ gauss P' * v y' ^ Q'.natDegree * gauss Q' := mul_le_mul' hPup le_rfl
-    _ = gauss P' * (gauss Q' * v y' ^ Q'.natDegree) := by rw [mul_assoc, mul_comm (gauss Q')]
-    _ ≤ gauss P' * v (Q'.eval y') := mul_le_mul' le_rfl hQlow
-
 end AlgClosed
-
-def winv (σ₀ : K) (D : ℕ) (P Q : K[X]) : RatPair K :=
-  ⟨RatPair.homog 0 σ₀ 1 0 D P, RatPair.homog 0 σ₀ 1 0 D Q⟩
-
-theorem homog_eval_ne_zero {σ₀ : K} {D : ℕ} {P : K[X]} (hD : P.natDegree ≤ D) {w : K} (hw : w ≠ 0) :
-    (RatPair.homog 0 σ₀ 1 0 D P).eval w = w ^ D * P.eval (σ₀ / w) := by
-  rw [RatPair.eval_homog hD w (by rwa [one_mul, add_zero])]
-  simp
-
-theorem homog_eval_zero (σ₀ : K) (D : ℕ) (P : K[X]) : (RatPair.homog 0 σ₀ 1 0 D P).eval 0 = P.coeff D * σ₀ ^ D := by
-  rw [RatPair.homog, eval_finsetSum, Finset.sum_eq_single D]
-  · simp
-  · intro i hi hiD
-    have hlt : i < D := lt_of_le_of_ne (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi)) hiD
-    simp [zero_pow (Nat.sub_ne_zero_of_lt hlt)]
-  · intro h; exact absurd (Finset.mem_range.2 (Nat.lt_succ_self D)) h
-
-theorem winv_evalAt {σ₀ : K} {D : ℕ} {P Q : K[X]} (hP : P.natDegree ≤ D) (hQ : Q.natDegree ≤ D) {w : K} (hw : w ≠ 0) :
-    (winv σ₀ D P Q).evalAt w = P.eval (σ₀ / w) / Q.eval (σ₀ / w) := by
-  rw [RatPair.evalAt, winv, homog_eval_ne_zero hP hw, homog_eval_ne_zero hQ hw,
-    mul_div_mul_left _ _ (pow_ne_zero D hw)]
-
-theorem winv_den_eval {σ₀ : K} {D : ℕ} {P Q : K[X]} (hQ : Q.natDegree ≤ D) {w : K} (hw : w ≠ 0) :
-    (winv σ₀ D P Q).den.eval w = w ^ D * Q.eval (σ₀ / w) := by
-  rw [winv]; exact homog_eval_ne_zero hQ hw
-
-theorem winv_den_eval_zero (σ₀ : K) (P Q : K[X]) : (winv σ₀ Q.natDegree P Q).den.eval 0 = Q.leadingCoeff * σ₀ ^ Q.natDegree := by
-  rw [winv]; exact homog_eval_zero σ₀ _ Q
-
-theorem winv_evalAt_zero (σ₀ : K) {P Q : K[X]} (hP : P.natDegree < Q.natDegree) : (winv σ₀ Q.natDegree P Q).evalAt 0 = 0 := by
-  rw [RatPair.evalAt, winv, homog_eval_zero, coeff_eq_zero_of_natDegree_lt hP, zero_mul, zero_div]
 
 end IdAnn
 
@@ -621,52 +335,6 @@ theorem roots_comp_C_mul_X {P : K[X]} (hP : P ≠ 0) {σ₀ : K} (hσ : σ₀ �
   have := (mem_roots hne).1 h
   rw [IsRoot.def, eval_comp_C_mul_X] at this
   exact (mem_roots hP).2 this
-
-theorem core_inner (σ₀ : K) (hσ0 : σ₀ ≠ 0) (hσ1 : v σ₀ < 1)
-    (NA DA NB DB : K[X]) (hDA : DA ≠ 0) (hDB : DB ≠ 0) (hdeg : NA.degree < DA.degree)
-    (hA : ∀ α ∈ DA.roots, v α ≤ v σ₀) (hB : ∀ β ∈ DB.roots, 1 ≤ v β)
-    (Bad : Multiset K) {ε : Γ₀}
-    (hbound : ∀ y : K, v y = v σ₀ → (∀ b ∈ Bad, v b ≤ v σ₀ → v σ₀ ≤ v (y - b)) →
-      v ((NA * DB + NB * DA).eval y / (DA.eval y * DB.eval y)) < ε) :
-    gauss (NA.comp (C σ₀ * X)) < ε * gauss (DA.comp (C σ₀ * X)) ∧
-      gauss (NB.comp (C σ₀ * X)) < ε * gauss (DB.comp (C σ₀ * X)) := by
-  have hvσ : 0 < v σ₀ := (Valuation.pos_iff _).2 hσ0
-  have hnz : σ₀ ∈ nonZeroDivisors K := mem_nonZeroDivisors_of_ne_zero hσ0
-  set q : K[X] := C σ₀ * X with hq
-  have hDA' : DA.comp q ≠ 0 := by rw [hq, Ne, comp_C_mul_X_eq_zero_iff hnz]; exact hDA
-  have hDB' : DB.comp q ≠ 0 := by rw [hq, Ne, comp_C_mul_X_eq_zero_iff hnz]; exact hDB
-  have hdegq : q.degree = 1 := by rw [hq]; exact degree_C_mul_X hσ0
-  have hdeg' : (NA.comp q).degree < (DA.comp q).degree := by
-    rw [degree_comp (by rw [hdegq]; exact zero_lt_one), degree_comp (by rw [hdegq]; exact zero_lt_one), hdegq,
-      mul_one, mul_one]
-    exact hdeg
-  have hA' : ∀ α ∈ (DA.comp q).roots, v α ≤ 1 := fun α hα => by
-    have := hA _ (roots_comp_C_mul_X hDA hσ0 (hq ▸ hα))
-    rw [map_mul] at this
-    calc v α = (v σ₀)⁻¹ * (v σ₀ * v α) := by rw [← mul_assoc, inv_mul_cancel₀ hvσ.ne', one_mul]
-      _ ≤ (v σ₀)⁻¹ * v σ₀ := mul_le_mul' le_rfl this
-      _ = 1 := inv_mul_cancel₀ hvσ.ne'
-  have hB' : ∀ β ∈ (DB.comp q).roots, 1 < v β := fun β hβ => by
-    have := hB _ (roots_comp_C_mul_X hDB hσ0 (hq ▸ hβ))
-    rw [map_mul] at this
-    by_contra hle
-    push Not at hle
-    have : v σ₀ * v β < 1 := (mul_le_mul' le_rfl hle).trans_lt (by rwa [mul_one])
-    exact absurd ‹1 ≤ v σ₀ * v β› this.not_ge
-  have horth := orth_inner (NA.comp q) (DA.comp q) (NB.comp q) (DB.comp q) hDA' hDB' hdeg' hA' hB'
-  refine core1 (NA.comp q) (DA.comp q) (NB.comp q) (DB.comp q) hDA' hDB' horth (Bad.map fun b => b / σ₀) ?_
-  intro y' hy' hgen'
-  have key : (NA.comp q * DB.comp q + NB.comp q * DA.comp q).eval y' / ((DA.comp q).eval y' * (DB.comp q).eval y') =
-      (NA * DB + NB * DA).eval (σ₀ * y') / (DA.eval (σ₀ * y') * DB.eval (σ₀ * y')) := by
-    simp only [hq, eval_add, eval_mul, eval_comp_C_mul_X]
-  rw [key]
-  refine hbound (σ₀ * y') (by rw [map_mul, hy', mul_one]) fun b hb hbσ => ?_
-  have h1 : 1 ≤ v (y' - b / σ₀) := by
-    refine hgen' _ (Multiset.mem_map_of_mem _ hb) ?_
-    rw [map_div₀, div_le_iff₀ hvσ, one_mul]; exact hbσ
-  have : σ₀ * y' - b = σ₀ * (y' - b / σ₀) := by field_simp
-  rw [this, map_mul]
-  exact le_mul_of_one_le_right' h1
 
 end Core
 
@@ -780,8 +448,6 @@ theorem v_sub_eq_left {x y : K} (h : Valued.v y < Valued.v x) : Valued.v (x - y)
 
 theorem v_sub_eq_right {x y : K} (h : Valued.v x < Valued.v y) : Valued.v (x - y) = Valued.v y := by
   rw [Valuation.map_sub_swap]; exact v_sub_eq_left h
-
-theorem v_sub_comm (x y : K) : Valued.v (x - y) = Valued.v (y - x) := Valuation.map_sub_swap _ x y
 
 theorem p_pow_le_one (m : ℕ) : Valued.v (algebraMap K₀ K ϖ.ϖ) ^ m ≤ 1 := pow_le_one₀ zero_le' ϖ.lt_one.le
 
@@ -1076,10 +742,6 @@ omit [IsAlgClosed K] in
 theorem mem_roots_QoutP {Q : K[X]} (hQ : Q ≠ 0) {α : K} : α ∈ (QoutP p Q).roots ↔ α ∈ Q.roots ∧ ¬ p α := by
   rw [roots_QoutP p hQ, outRootsP, Multiset.mem_filter]
 
-omit [IsAlgClosed K] in
-theorem natDegree_QinP (Q : K[X]) : (QinP p Q).natDegree = Multiset.card (inRootsP p Q) := by
-  rw [QinP, natDegree_multiset_prod_X_sub_C_eq_card]
-
 theorem isCoprime_QinP_QoutP (Q : K[X]) : IsCoprime (QinP p Q) (QoutP p Q) := by
   rw [isCoprime_iff_aeval_ne_zero_of_isAlgClosed K K]
   intro a
@@ -1124,11 +786,6 @@ theorem split_eqP (P Q : K[X]) : inNumP p P Q * QoutP p Q + outNumP p P Q * QinP
 theorem degree_inNumP_lt (P Q : K[X]) : (inNumP p P Q).degree < (QinP p Q).degree :=
   degree_modByMonic_lt _ (QinP_monic p Q)
 
-theorem natDegree_inNumP_le (P Q : K[X]) : (inNumP p P Q).natDegree ≤ (QinP p Q).natDegree := by
-  by_cases h : inNumP p P Q = 0
-  · rw [h, natDegree_zero]; exact Nat.zero_le _
-  · exact (natDegree_lt_natDegree h (degree_inNumP_lt p P Q)).le
-
 theorem eval_splitP (P Q : K[X]) {y : K} (hy : Q.eval y ≠ 0) :
     (QinP p Q).eval y ≠ 0 ∧ (QoutP p Q).eval y ≠ 0 ∧
       P.eval y / Q.eval y = (inNumP p P Q).eval y / (QinP p Q).eval y + (outNumP p P Q).eval y / (QoutP p Q).eval y := by
@@ -1152,10 +809,6 @@ theorem card_filter_roots_QoutP' [IsAlgClosed K] {Q : K[X]} (hQ : Q ≠ 0) (q : 
     ((QoutP p Q).roots.filter q).card + ((QinP p Q).roots.filter q).card = (Q.roots.filter q).card := by
   rw [← roots_QinP_add_roots_QoutP p hQ, Multiset.filter_add, Multiset.card_add, add_comm]
 
-theorem card_filter_roots_QoutP {Q : K[X]} (hQ : Q ≠ 0) (q : K → Prop) :
-    ((QoutP p Q).roots.filter q).card + ((QinP p Q).roots.filter q).card = (Q.roots.filter q).card := by
-  rw [← roots_QinP_add_roots_QoutP p hQ, Multiset.filter_add, Multiset.card_add, add_comm]
-
 end SplitP
 
 section Affine
@@ -1165,12 +818,6 @@ theorem eval_comp_lin (P : K[X]) (π c y : K) : (P.comp (C π * X + C c)).eval y
 
 theorem natDegree_lin {π : K} (hπ : π ≠ 0) (c : K) : (C π * X + C c : K[X]).natDegree = 1 := by
   rw [natDegree_add_C, natDegree_C_mul_X π hπ]
-
-theorem lin_ne_zero {π : K} (hπ : π ≠ 0) (c : K) : (C π * X + C c : K[X]) ≠ 0 := by
-  intro h
-  have := natDegree_lin hπ c
-  rw [h, natDegree_zero] at this
-  exact zero_ne_one this
 
 theorem natDegree_comp_lin (P : K[X]) {π : K} (hπ : π ≠ 0) (c : K) :
     (P.comp (C π * X + C c)).natDegree = P.natDegree := by
@@ -1198,11 +845,6 @@ theorem mem_roots_of_mem_roots_comp_lin {P : K[X]} (hP : P ≠ 0) {π : K} (hπ 
   have := (mem_roots (comp_lin_ne_zero hP hπ c)).1 h
   rw [IsRoot.def, eval_comp_lin] at this
   exact (mem_roots hP).2 this
-
-theorem mem_roots_comp_lin_of_mem_roots {P : K[X]} (hP : P ≠ 0) {π : K} (hπ : π ≠ 0) (c : K) {α : K}
-    (h : α ∈ P.roots) : (α - c) / π ∈ (P.comp (C π * X + C c)).roots := by
-  rw [mem_roots (comp_lin_ne_zero hP hπ c), IsRoot.def, eval_comp_lin, mul_div_cancel₀ _ hπ, sub_add_cancel]
-  exact (mem_roots hP).1 h
 
 end Affine
 

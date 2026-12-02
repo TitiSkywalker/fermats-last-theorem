@@ -46,8 +46,6 @@ noncomputable def ann : Ideal (CartierDual k H) where
     refine Finset.sum_eq_zero fun i _ => ?_
     rw [TensorProduct.dualDistrib_apply, CartierDual.toDual_apply, CartierDual.toDual_apply, hφ, mul_zero]
 
-theorem mem_ann (φ : CartierDual k H) : φ ∈ ann k p H ↔ ∀ a : H, φ (a ^ p) = 0 := Iff.rfl
-
 theorem span_le_ann (hp : PDivisibleGroup.Hopf.nsmulAlgHom k H p = (Algebra.ofId k H).comp (Bialgebra.counitAlgHom k H)) :
     Ideal.span ((fun φ : CartierDual k H => φ ^ p) ''
         (RingHom.ker (Bialgebra.counitAlgHom k (CartierDual k H)) : Set (CartierDual k H))) ≤ ann k p H := by

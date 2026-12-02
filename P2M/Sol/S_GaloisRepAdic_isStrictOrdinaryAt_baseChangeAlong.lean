@@ -16,11 +16,6 @@ noncomputable def tm (b : B) (v : ρ.V) : (ρ.baseChangeAlong φ hφ).V :=
   letI : Algebra A B := φ.toAlgebra
   b ⊗ₜ[A] v
 
-theorem tm_add (b : B) (v w : ρ.V) : tm φ hφ ρ b (v + w) = tm φ hφ ρ b v + tm φ hφ ρ b w := by
-  letI : Algebra A B := φ.toAlgebra
-  show b ⊗ₜ[A] (v + w) = b ⊗ₜ[A] v + b ⊗ₜ[A] w
-  exact TensorProduct.tmul_add b v w
-
 theorem tm_sub (b : B) (v w : ρ.V) : tm φ hφ ρ b (v - w) = tm φ hφ ρ b v - tm φ hφ ρ b w := by
   letI : Algebra A B := φ.toAlgebra
   show b ⊗ₜ[A] (v - w) = b ⊗ₜ[A] v - b ⊗ₜ[A] w

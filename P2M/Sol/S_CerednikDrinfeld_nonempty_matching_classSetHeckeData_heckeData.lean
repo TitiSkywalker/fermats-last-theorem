@@ -29,11 +29,6 @@ theorem classSetForget_mk {U U' : Subgroup (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleR
   obtain ⟨δ, rfl⟩ := MonoidHom.mem_range.mp hc
   rw [mul_assoc, ClassSet.mk_diagonal_mul, ClassSet.mk_mul_of_mem _ _ (h hk)]
 
-theorem classSetForget_self {U : Subgroup (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ} (x : ClassSet U) :
-    classSetForget U U x = x := by
-  obtain ⟨y, rfl⟩ := ClassSet.mk_surjective x
-  exact classSetForget_mk le_rfl y
-
 theorem classSetDegeneracyData_b_eq_a_classSetShift (R : Submodule ℤ ℍ[ℚ, a, b])
     (n : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
     (hU : Submodule.finiteIdeleStabilizer (meetOrder R n) ≤ Submodule.finiteIdeleStabilizer R)

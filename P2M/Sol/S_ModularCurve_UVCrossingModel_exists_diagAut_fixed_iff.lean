@@ -26,9 +26,6 @@ theorem ij_injective' {a b a' b' : ℕ} (h : ij a b = ij a' b') : a = a' ∧ b =
   simp only [ij_zero, ij_one] at h0 h1
   exact ⟨h0, h1⟩
 
-theorem smul_ij (e a b : ℕ) : e • ij a b = ij (e * a) (e * b) := by
-  ext i; fin_cases i <;> simp [ij]
-
 theorem ij_le_ij_iff {a b a' b' : ℕ} : ij a b ≤ ij a' b' ↔ a ≤ a' ∧ b ≤ b' := by
   constructor
   · intro h; exact ⟨by simpa using h 0, by simpa using h 1⟩
@@ -113,13 +110,6 @@ theorem S_eq_add_mul_S (w : ℕ → W) : S π w = w 0 + π * S π (fun m => w (m
   | succ k =>
     rw [ps_succ', add_sub_add_left_eq_sub, ← mul_sub, pow_succ']
     exact mul_dvd_mul_left π (S_spec π _ k)
-
-include hsep in
-theorem S_zero' (w : ℕ → W) (hw : ∀ m, w m = 0) : S π w = 0 := by
-  apply eq_of_forall_dvd_sub π hsep w (S_spec π w)
-  intro k
-  rw [zero_sub, dvd_neg, ps]
-  exact Finset.dvd_sum fun m _ => by rw [hw m, zero_mul]; exact dvd_zero _
 
 end Sums
 
@@ -271,9 +261,6 @@ noncomputable def rescaleAlgEquiv : MvPowerSeries (Fin 2) W ≃ₐ[W] MvPowerSer
       (by rw [← rescale_mul, cvec'_mul_cvec ζ ζ' hζζ', rescale_one])
       (by rw [← rescale_mul, cvec_mul_cvec' ζ ζ' hζζ', rescale_one]))
     (fun w => rescale_C' _ w)
-
-theorem rescaleAlgEquiv_apply (F : MvPowerSeries (Fin 2) W) :
-    rescaleAlgEquiv ζ ζ' hζζ' F = rescale (cvec ζ ζ') F := rfl
 
 include hζζ' in
 theorem rescale_crossing (π : W) : rescale (cvec ζ ζ') (crossing π) = crossing π := by

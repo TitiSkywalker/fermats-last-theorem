@@ -313,22 +313,6 @@ theorem Ws33.Core.core_two
     obtain ⟨-, h, hu⟩ := hTu ⟨(f : F), hNT f f.2⟩
     exact ⟨h, (IsLocalRing.mem_maximalIdeal _).mpr fun hunit => (hu.mp hunit) (hG1 f hf)⟩
 
-theorem Ws33.Core.core_two_fid
-    {L F : Type*} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
-    (N₀ : Subring F) [IsLocalRing ↥N₀] (C' : Subring L) (hC'A : ∀ c : L, c ∈ C' → c ∈ A)
-    (hC'N : ∀ c : L, c ∈ C' → algebraMap L F c ∈ N₀)
-    (hconst : ∀ g : ↥N₀, ∃ (o : ↥C') (h : algebraMap L F (o : L) ∈ N₀), ¬ IsUnit (g - ⟨_, h⟩))
-    (T : Subring F) (hT : T = Subring.closure ((N₀ : Set F) ∪ Set.range (fun a : ↥A => algebraMap L F (a : L))))
-    (𝔭 : Ideal ↥T)
-    (h𝔭 : 𝔭 = Ideal.span ({t : ↥T | ∃ f : ↥N₀, ¬ IsUnit f ∧ (t : F) = (f : F)} ∪
-      {t : ↥T | ∃ a : ↥A, a ∈ maximalIdeal ↥A ∧ (t : F) = algebraMap L F (a : L)}))
-    (P : Place L F) (hP : P.IsRational) :
-    ((∀ f : F, f ∈ N₀ → f ∈ P.toValuationSubring) ∧
-      (∀ f : ↥N₀, ¬ IsUnit f → ∃ h : P.evalAt (f : F) ∈ A, (⟨P.evalAt (f : F), h⟩ : ↥A) ∈ maximalIdeal ↥A)) ↔
-    (∀ t : ↥T, (t : F) ∈ P.toValuationSubring ∧
-        ∃ h : P.evalAt (t : F) ∈ A, (IsUnit (⟨P.evalAt (t : F), h⟩ : ↥A) ↔ t ∉ 𝔭)) :=
-  Ws33.Core.core_two A N₀ C' hC'A hconst T hT 𝔭 h𝔭 P hP
-
 theorem Ws33.Core.core_composed
     {L F : Type*} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
     (N₀ : Subring F) [IsLocalRing ↥N₀] (C' : Subring L) (hC'A : ∀ c : L, c ∈ C' → c ∈ A)

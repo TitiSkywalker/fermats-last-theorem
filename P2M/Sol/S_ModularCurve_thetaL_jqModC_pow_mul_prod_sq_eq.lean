@@ -47,58 +47,6 @@ theorem coeff_single_one_mul_derivative (f : LaurentSeries R) (n : ℤ) :
 theorem coeff_thetaR (f : LaurentSeries R) (n : ℤ) : (thetaR f).coeff n = (n : R) * f.coeff n :=
   coeff_single_one_mul_derivative f n
 
-theorem thetaR_add (f g : LaurentSeries R) : thetaR (f + g) = thetaR f + thetaR g := by
-  ext n; simp [coeff_thetaR, mul_add]
-
-theorem thetaR_sub (f g : LaurentSeries R) : thetaR (f - g) = thetaR f - thetaR g := by
-  ext n; simp [coeff_thetaR, mul_sub]
-
-theorem thetaR_natCast_mul (m : ℕ) (f : LaurentSeries R) :
-    thetaR ((m : LaurentSeries R) * f) = (m : LaurentSeries R) * thetaR f := by
-  ext n
-  rw [← map_natCast (HahnSeries.C (Γ := ℤ) (R := R)) m, HahnSeries.C_mul_eq_smul,
-    HahnSeries.C_mul_eq_smul, coeff_thetaR, HahnSeries.coeff_smul, HahnSeries.coeff_smul,
-    coeff_thetaR, smul_eq_mul, smul_eq_mul]
-  ring
-
-theorem support_thetaR_subset (f : LaurentSeries R) : (thetaR f).support ⊆ f.support := by
-  intro n hn
-  rw [HahnSeries.mem_support, coeff_thetaR] at hn
-  rw [HahnSeries.mem_support]
-  exact right_ne_zero_of_mul hn
-
-theorem thetaR_mul (f g : LaurentSeries R) : thetaR (f * g) = thetaR f * g + f * thetaR g := by
-  ext n
-  rw [HahnSeries.coeff_add, coeff_thetaR, HahnSeries.coeff_mul,
-    HahnSeries.coeff_mul_left' f.isPWO_support (support_thetaR_subset f),
-    HahnSeries.coeff_mul_right' g.isPWO_support (support_thetaR_subset g),
-    Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun ij hij => ?_
-  rw [Finset.mem_antidiagonal] at hij
-  obtain ⟨-, -, hsum⟩ := hij
-  rw [coeff_thetaR, coeff_thetaR, ← hsum, Int.cast_add]
-  ring
-
-theorem thetaR_pow (f : LaurentSeries R) (m : ℕ) :
-    thetaR (f ^ (m + 1)) = ((m + 1 : ℕ) : LaurentSeries R) * (f ^ m * thetaR f) := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [pow_succ, thetaR_mul, ih]
-    push_cast
-    ring
-
-theorem thetaR_qExpand (N : ℕ) [NeZero N] (f : LaurentSeries R) :
-    thetaR (qExpand R N f) = (N : LaurentSeries R) * qExpand R N (thetaR f) := by
-  ext n
-  rw [← map_natCast (HahnSeries.C (Γ := ℤ) (R := R)) N, HahnSeries.C_mul_eq_smul,
-    HahnSeries.coeff_smul, smul_eq_mul, coeff_thetaR]
-  by_cases hn : (N : ℤ) ∣ n
-  · obtain ⟨m, rfl⟩ := hn
-    rw [qExpand_coeff_mul, qExpand_coeff_mul, coeff_thetaR, Int.cast_mul, Int.cast_natCast]
-    ring
-  · rw [qExpand_coeff_of_not_dvd N _ hn, qExpand_coeff_of_not_dvd N _ hn, mul_zero, mul_zero]
-
 theorem laurentMap_thetaR {k : Type*} [Field k] (φ : R →+* k) (f : LaurentSeries R) :
     laurentMap φ (thetaR f) = thetaL k (laurentMap φ f) := by
   ext n

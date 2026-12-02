@@ -69,14 +69,6 @@ theorem valued_le_one_of_mem_integralSubgroup {k : G}
     change Valued.v ((((y⁻¹ : GL (Fin 2) O) : Matrix (Fin 2) (Fin 2) O) i j : O) : F) ≤ 1
     exact (((y⁻¹ : GL (Fin 2) O) : Matrix (Fin 2) (Fin 2) O) i j).2
 
-theorem mem_integers_of_mem_integralSubgroup {k : G}
-    (hk : k ∈ LocalGL2.integralSubgroup O F) (i j : Fin 2) :
-    (k : Matrix (Fin 2) (Fin 2) F) i j ∈ HeightOneSpectrum.adicCompletionIntegers ℚ p ∧
-      ((k⁻¹ : G) : Matrix (Fin 2) (Fin 2) F) i j ∈ HeightOneSpectrum.adicCompletionIntegers ℚ p := by
-  have h := valued_le_one_of_mem_integralSubgroup p hk i j
-  exact ⟨(HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr h.1,
-    (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr h.2⟩
-
 theorem conj_entry_sub (k : G) (d : Fin 2 → (F)ˣ) (i j : Fin 2) :
     ((k⁻¹ * diagonal2 p d * k : G) : Matrix (Fin 2) (Fin 2) F) i j - (1 : Matrix (Fin 2) (Fin 2) F) i j =
       ∑ a : Fin 2, ((k⁻¹ : G) : Matrix (Fin 2) (Fin 2) F) i a * (((d a : F) - 1) *

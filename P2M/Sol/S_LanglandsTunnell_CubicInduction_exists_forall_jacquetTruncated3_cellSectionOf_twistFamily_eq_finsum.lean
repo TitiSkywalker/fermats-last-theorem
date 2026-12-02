@@ -162,14 +162,6 @@ theorem jacquetTruncated3_eq_setIntegral_jacquetIntegrand (c : ℤ) (F : LocalGL
       = (letI := localBorel ℚ v; ∫ q in unipotentBall3 v c, jacquetIntegrand v F q ∂(jacquetHaar3 v)) :=
   rfl
 
-theorem isClosed_valued_le (n : ℤ) :
-    IsClosed {x : v.adicCompletion ℚ | Valued.v x ≤ WithZero.exp n} := by
-  have h : {x : v.adicCompletion ℚ | Valued.v x ≤ WithZero.exp n}
-      = {x : v.adicCompletion ℚ | Valued.v (x - 0) ≤ WithZero.exp (- -n)} := by
-    simp only [sub_zero, neg_neg]
-  rw [h]
-  exact (isClopen_setOf_valued_sub_le v 0 (-n)).isClosed
-
 theorem isCompact_valued_le (n : ℤ) :
     IsCompact {x : v.adicCompletion ℚ | Valued.v x ≤ WithZero.exp n} := by
   have h : {x : v.adicCompletion ℚ | Valued.v x ≤ WithZero.exp n}

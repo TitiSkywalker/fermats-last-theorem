@@ -71,16 +71,6 @@ lemma βapp_tmul (V : (Y.Opens)ᵒᵖ) (s : ((ι Y).obj L).obj V) (t : ((ι Y).o
     (βapp L M P B V).hom (s ⊗ₜ t) = Bι L M P B V s t :=
   TensorProduct.lift.tmul s t
 
-omit B in
-
-lemma ιtensor_map_tmul {V W : (Y.Opens)ᵒᵖ} (i : V ⟶ W) (s : ((ι Y).obj L).obj V) (t : ((ι Y).obj M).obj V) :
-    DFunLike.coe (α := (((ι Y).obj L).obj V ⊗ ((ι Y).obj M).obj V :))
-      (β := fun _ => (ModuleCat.restrictScalars ((Y.sheaf.obj ⋙ forget₂ CommRingCat RingCat).map i).hom).obj
-        (((ι Y).obj L).obj W ⊗ ((ι Y).obj M).obj W))
-      (ModuleCat.Hom.hom (((ι Y).obj L ⊗ (ι Y).obj M).map i)) (s ⊗ₜ t)
-      = ((ι Y).obj L).map i s ⊗ₜ ((ι Y).obj M).map i t :=
-  PresheafOfModules.Monoidal.tensorObj_map_tmul i s t
-
 variable (hB : ∀ {U V : Y.Opens} (i : V ⟶ U) (s : Γ(L, U)) (t : Γ(M, U)),
       P.presheaf.map i.op (B U s t) = B V (L.presheaf.map i.op s) (M.presheaf.map i.op t))
 

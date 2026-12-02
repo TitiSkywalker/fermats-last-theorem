@@ -62,13 +62,6 @@ theorem frobenius_pow_comp_eq (k : Type) [Field k] [CharP k p] [PerfectRing k p]
     rw [pow_succ', RingHom.mul_def, RingHom.comp_apply, ih, pow_succ', RingHom.mul_def, RingHom.comp_apply,
       WittVector.ringHom_map_frobenius_of_finite]
 
-theorem structureMap_comp_frobenius_pow_two_mul (k : Type) [Field k] [CharP k p] [PerfectRing k p]
-    (ι : Zp2 p →+* WittVector p k) {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (j : ℕ) :
-    structureMap ι (ψ.comp ((WittVector.frobenius : WittVector p k →+* WittVector p k) ^ (2 * j))) = structureMap ι ψ := by
-  refine RingHom.ext fun x => ?_
-  show ψ (((WittVector.frobenius : WittVector p k →+* WittVector p k) ^ (2 * j)) (ι x)) = ψ (ι x)
-  rw [frobenius_pow_comp_eq, frobenius_pow_two_mul_zp2]
-
 theorem structureMap_comp_frobenius_pow_two_mul_add_one (k : Type) [Field k] [CharP k p] [PerfectRing k p]
     (ι : Zp2 p →+* WittVector p k) {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (j : ℕ) :
     structureMap ι (ψ.comp ((WittVector.frobenius : WittVector p k →+* WittVector p k) ^ (2 * j + 1))) =
@@ -91,43 +84,6 @@ variable (ι : Zp2 p →+* O) {Φ : FormalODModule p (O ⧸ pIdeal p O)}
   (rΦ : (Fin 2 → ℤ_[p]) →+ (Φ.toGradedCartierModuleData (Rigidified.jbar ι) hcΦ).NMod)
   {B : Type} [CommRing B] (ψ : O →+* B) (t : Rigidified p Φ B)
   (hOD : IsODHom (t.Φbar ψ) t.Xbar t.ρ) {S : Type} [CommRing S] (g : B →+* S)
-
-def PresJ (jB : Zp2 p →+* B) (i : Fin 2) (v : Fin 2 → ℚ_[p]) : Prop :=
-  ∃ (hc : IsCompl ((t.XS g).gradedPiece (g.comp jB) 0) ((t.XS g).gradedPiece (g.comp jB) 1))
-    (hcb : IsCompl ((t.XbarS g).gradedPiece ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) 0)
-      ((t.XbarS g).gradedPiece ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) 1))
-    (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).M →+
-      ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).IsCanonicalLMap L),
-    ∃ z : ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod,
-      z ∈ ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).etaPiece L hL.isCartierLMap.map_verschiebung i ∧
-      Rigidified.LatticeRel ((t.XbarS g).toGradedCartierModuleData
-          ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) hcb) t.n
-        ((((Rigidified.PhibarS (Φ := Φ) ψ g).toGradedCartierModuleData (Rigidified.jPhiS ι ψ g) hcΦg).nMap
-            ((t.XbarS g).toGradedCartierModuleData ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) hcb)
-            (Rigidified.rhoC ψ t hOD.1 g) (Rigidified.rhoC_verschiebungInt ψ t hOD.1 g)
-            (Rigidified.rhoC_endAct_varpiEnd ψ t hOD g)).comp
-          (((Φ.toGradedCartierModuleData (Rigidified.jbar ι) hcΦ).nMap
-              ((Rigidified.PhibarS (Φ := Φ) ψ g).toGradedCartierModuleData (Rigidified.jPhiS ι ψ g) hcΦg)
-              (Rigidified.bcPhi (Φ := Φ) ψ g) (Rigidified.bcPhi_verschiebungInt (Φ := Φ) ψ g)
-              (Rigidified.bcPhi_endAct_varpiEnd (Φ := Φ) ψ g)).comp rΦ))
-        (((t.XS g).toGradedCartierModuleData (g.comp jB) hc).nMap
-          ((t.XbarS g).toGradedCartierModuleData ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) hcb)
-          (t.redC g) (t.redC_verschiebungInt g) (t.redC_endAct_varpiEnd g)
-          (((((t.XS g).toGradedCartierModuleData (g.comp jB) hc).nVarpi :
-              ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod →ₗ[WittVector p S]
-                ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod) ^ (i : ℕ)) z))
-        ((p : ℚ_[p]) ^ (i : ℕ) • v)
-
-theorem exists_isEtaSection_iff_presJ (jB : Zp2 p →+* B) (hjB : structureMap ι ψ = jB)
-    (i : Fin 2) (v : Fin 2 → ℚ_[p]) :
-    (∃ (hc : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g) (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
-        (L : _) (hL : ((t.XS g).toGradedCartierModuleData _ hc).IsCanonicalLMap L),
-        ∃ z, t.IsEtaSection ι hcΦ rΦ ψ hOD g hc hcb hcΦg L hL i z v) ↔
-      PresJ ι hcΦ rΦ ψ t hOD g jB i v := by
-  subst hjB
-  exact Iff.rfl
 
 end
 
@@ -182,15 +138,6 @@ theorem nMap_nVarpi {B' : Type} [CommRing B'] {j' : Zp2 p →+* B'} (D' : Graded
   obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
   rw [nVarpi_nMk, nMap_nMk, nMap_nMk, nVarpi_nMk, hPi, hPi]
 
-theorem nMap_nVarpi_pow {B' : Type} [CommRing B'] {j' : Zp2 p →+* B'} (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x)) (n : ℕ) (z : D.NMod) :
-    D.nMap D' f hV hPi ((D.nVarpi ^ n) z) = (⇑D'.nVarpi)^[n] (D.nMap D' f hV hPi z) := by
-  induction n generalizing z with
-  | zero => rfl
-  | succ n ih =>
-    rw [pow_succ, Module.End.mul_apply, ih, nMap_nVarpi, Function.iterate_succ_apply]
-
 omit hp in
 theorem iterate_map_nsmul {M : Type} [AddCommMonoid M] {F : Type} [FunLike F M M] [AddMonoidHomClass F M M]
     (f : F) (n k : ℕ) (x : M) : (⇑f)^[n] (k • x) = k • (⇑f)^[n] x := by
@@ -213,24 +160,6 @@ theorem nuF_iterate_nu_iterate (hVF : ∀ x : D.M, D.verschiebung (D.frobenius x
   | succ n ih =>
     rw [Function.iterate_succ_apply, Function.iterate_succ_apply', nuF_nu, iterate_map_nsmul, ih, smul_smul,
       ← pow_succ']
-
-theorem key (hVF : ∀ x : D.M, D.verschiebung (D.frobenius x) = (p : ℕ) • x)
-    (L : D.M →+ D.NMod) (hL : D.IsCartierLMap L) (y : D.NMod)
-    (hy : (p : ℕ) • y ∈ D.eta L hL.map_verschiebung) (j i : ℕ) :
-    p ^ 2 • (⇑(nu D))^[2 * j] ((⇑D.nVarpi)^[i] y) = p ^ (2 + j) • (⇑D.nVarpi)^[i] y := by
-  have h := CerednikDrinfeld.GradedCartierModuleData.nsmul_iterate_nMap_verschiebung_eq_nsmul_iterate_nVarpi_of_mem_eta
-    p D hVF L hL (nu D) (fun x y => rfl) (2 * j) ((p : ℕ) • y) hy
-  rw [iterate_map_nsmul, iterate_map_nsmul, nVarpi_iterate_two_mul, smul_smul, smul_smul, smul_smul,
-    ← pow_two] at h
-
-  rw [(commute_nu_nVarpi D).iterate_iterate (2 * j) i y,
-    ← iterate_map_nsmul D.nVarpi i (p ^ 2) ((⇑(nu D))^[2 * j] y), h, iterate_map_nsmul, ← pow_add]
-
-theorem nVarpi_pow_nMk (n : ℕ) (m m' : D.M) :
-    (D.nVarpi ^ n) (D.nMk (m, m')) = D.nMk ((⇑D.varpi)^[n] m, (⇑D.varpi)^[n] m') := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ', Module.End.mul_apply, ih, nVarpi_nMk, Function.iterate_succ_apply', Function.iterate_succ_apply']
 
 theorem keyOdd (hVF : ∀ x : D.M, D.verschiebung (D.frobenius x) = (p : ℕ) • x)
     (L : D.M →+ D.NMod) (hL : D.IsCartierLMap L) (y : D.NMod)
@@ -295,18 +224,6 @@ theorem coe_mulVec (A : Matrix (Fin 2) (Fin 2) ℤ_[p]) (w : Fin 2 → ℤ_[p]) 
     (fun i => (((A *ᵥ w) i : ℤ_[p]) : ℚ_[p])) = (A.map ((↑) : ℤ_[p] → ℚ_[p])) *ᵥ fun i => ((w i : ℤ_[p]) : ℚ_[p]) := by
   funext i
   exact RingHom.map_mulVec PadicInt.Coe.ringHom A w i
-
-omit hp in
-
-theorem mem_latticeMap_iff_inv_mulVec_mem {R K : Type} [CommRing R] [Field K] [Algebra R K]
-    (h : Matrix.GeneralLinearGroup (Fin 2) K) (N : Submodule R (Fin 2 → K)) (v : Fin 2 → K) :
-    v ∈ latticeMap h N ↔ ((h⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) *ᵥ v ∈ N := by
-  rw [mem_latticeMap]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    rwa [Matrix.mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mulVec]
-  · intro hv
-    exact ⟨_, hv, by rw [Matrix.mulVec_mulVec, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.one_mulVec]⟩
 
 omit hp in
 theorem scalarGL_inv {K : Type} [Field K] (c : Kˣ) :
@@ -479,15 +396,6 @@ open MvFormalGroup MvFormalGroup.CartierModule
 
 variable {p : ℕ} [hp : Fact p.Prime] {C : Type} [CommRing C]
 
-theorem nVarpi_nMk' {B : Type} [CommRing B] {j : Zp2 p →+* B} (D : GradedCartierModuleData p B j) (m m' : D.M) :
-    D.nVarpi (D.nMk (m, m')) = D.nMk (D.varpi m, D.varpi m') := rfl
-
-theorem coe_toGCMD {C' : Type} [CommRing C'] (X : FormalODModule p C) (j : Zp2 p →+* C)
-    (hc : IsCompl (X.gradedPiece j 0) (X.gradedPiece j 1)) (Y : FormalODModule p C') (k : Zp2 p →+* C')
-    (hk : IsCompl (Y.gradedPiece k 0) (Y.gradedPiece k 1)) (f : CartierModule p X.F →+ CartierModule p Y.F)
-    (a : CartierModule p X.F) :
-    @DFunLike.coe ((X.toGradedCartierModuleData j hc).M →+ (Y.toGradedCartierModuleData k hk).M) _ _ _ f a = f a := rfl
-
 noncomputable def relabelN (X : FormalODModule p C) (j₁ j₂ : Zp2 p →+* C)
     (hc₁ : IsCompl (X.gradedPiece j₁ 0) (X.gradedPiece j₁ 1)) (hc₂ : IsCompl (X.gradedPiece j₂ 0) (X.gradedPiece j₂ 1)) :
     (X.toGradedCartierModuleData j₁ hc₁).NMod →+ (X.toGradedCartierModuleData j₂ hc₂).NMod :=
@@ -556,17 +464,6 @@ theorem sigmaShift (X : FormalODModule p C) (j₁ j₂ : Zp2 p →+* C)
   exact CerednikDrinfeld.FormalODModule.nMap_id_bijective_and_nPiece_and_eta_and_isCanonicalLMap_comp_frobenius p X j₁
     hc₁ hc₂ (relabelN X j₁ _ hc₁ hc₂) (relabelN_nMk X j₁ _ hc₁ hc₂)
 
-theorem relabelN_nVarpi_iterate (X : FormalODModule p C) (j₁ j₂ : Zp2 p →+* C)
-    (h : j₁.comp (WittVector.frobenius : Zp2 p →+* Zp2 p) = j₂)
-    (hc₁ : IsCompl (X.gradedPiece j₁ 0) (X.gradedPiece j₁ 1)) (hc₂ : IsCompl (X.gradedPiece j₂ 0) (X.gradedPiece j₂ 1))
-    (n : ℕ) (z : (X.toGradedCartierModuleData j₁ hc₁).NMod) :
-    relabelN X j₁ j₂ hc₁ hc₂ ((⇑(X.toGradedCartierModuleData j₁ hc₁).nVarpi)^[n] z) =
-      (⇑(X.toGradedCartierModuleData j₂ hc₂).nVarpi)^[n] (relabelN X j₁ j₂ hc₁ hc₂ z) := by
-  induction n generalizing z with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', (sigmaShift X j₁ j₂ h hc₁ hc₂).2.1, ih]
-
 theorem latticeRel_transport {S : Type} [CommRing S] {j₁ j₂ : Zp2 p →+* S}
     (E₁ : GradedCartierModuleData p S j₁) (E₂ : GradedCartierModuleData p S j₂) (I : E₁.NMod →+ E₂.NMod) (n : ℕ)
     (r₁ : (Fin 2 → ℤ_[p]) →+ E₁.NMod) (r₂ : (Fin 2 → ℤ_[p]) →+ E₂.NMod) (hr : ∀ w, I (r₁ w) = r₂ w)
@@ -586,12 +483,6 @@ theorem gl_inv_mulVec_mulVec {p : ℕ} [Fact p.Prime] (M : Matrix.GeneralLinearG
     ((M⁻¹ : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) *ᵥ
       (((M : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) *ᵥ w) = w := by
   rw [Matrix.mulVec_mulVec, ← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel, Matrix.GeneralLinearGroup.coe_one,
-    Matrix.one_mulVec]
-
-theorem gl_mulVec_inv_mulVec {p : ℕ} [Fact p.Prime] (M : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) (w : Fin 2 → ℚ_[p]) :
-    (((M : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])) *ᵥ
-      (((M⁻¹ : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) *ᵥ w) = w := by
-  rw [Matrix.mulVec_mulVec, ← Matrix.GeneralLinearGroup.coe_mul, mul_inv_cancel, Matrix.GeneralLinearGroup.coe_one,
     Matrix.one_mulVec]
 
 theorem units_inv_smul_mulVec_scalarGL_mul_inv_mulVec {p : ℕ} [Fact p.Prime] (c : ℚ_[p]ˣ)

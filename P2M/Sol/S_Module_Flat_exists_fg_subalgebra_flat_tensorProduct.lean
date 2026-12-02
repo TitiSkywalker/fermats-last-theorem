@@ -154,12 +154,6 @@ lemma tr_tr {E E' E'' : Subalgebra R₀ R} (h : E ≤ E') (h' : E' ≤ E'') (x :
     tr h' (tr h x) = tr (h.trans h') x := by
   rw [← AlgHom.comp_apply, tr_comp_tr]
 
-lemma tr_refl (E : Subalgebra R₀ R) (x : ↥E ⊗[R₀] B₀) : tr (le_refl E) x = x := by
-  have : tr (B₀ := B₀) (le_refl E) = AlgHom.id R₀ _ := by
-    rw [tr, ← Algebra.TensorProduct.map_id]
-    rfl
-  rw [this]; rfl
-
 def U (E : Subalgebra R₀ R) : Set (PrimeSpectrum (↥E ⊗[R₀] B₀)) :=
   {Q | Module.Flat E (Localization.AtPrime Q.asIdeal)}
 

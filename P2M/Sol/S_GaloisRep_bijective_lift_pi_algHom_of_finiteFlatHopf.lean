@@ -123,32 +123,9 @@ theorem ev_bijective : Function.Bijective (ev q H) := by
     (ev_surjective q H)
   exact this
 
-def evEquiv : ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H ≃ₐ[ℚ̄] (Pts q H → ℚ̄) :=
-  AlgEquiv.ofBijective (ev q H) (ev_bijective q H)
-
-theorem evEquiv_apply (x : ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H) : evEquiv q H x = ev q H x := rfl
-
-theorem evEquiv_tmul (t : ℚ̄) (h : H) (φ : Pts q H) :
-    evEquiv q H (t ⊗ₜ[GaloisRep.ratLocalizedAt q] h) φ = t * (WithConv.ofConv φ) h := ev_tmul q H t h φ
-
 def resR (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) : ℚ̄ →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄ := (σ : ℚ̄ →ₐ[ℚ] ℚ̄).restrictScalars _
 
 @[scoped simp] theorem resR_apply (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (t : ℚ̄) : resR q σ t = σ t := rfl
-
-def galT (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) : ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H :=
-  Algebra.TensorProduct.map (resR q σ) (AlgHom.id _ H)
-
-theorem galT_tmul (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (t : ℚ̄) (h : H) :
-    galT q H σ (t ⊗ₜ[GaloisRep.ratLocalizedAt q] h) = σ t ⊗ₜ[GaloisRep.ratLocalizedAt q] h := by
-  first
-    | rfl
-    | (show (Algebra.TensorProduct.map (resR q σ) (AlgHom.id _ H)) (t ⊗ₜ[GaloisRep.ratLocalizedAt q] h) = _
-       erw [Algebra.TensorProduct.map_tmul]; rfl)
-
-theorem gal_algebraMap (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (r : GaloisRep.ratLocalizedAt q) :
-    σ (algebraMap (GaloisRep.ratLocalizedAt q) ℚ̄ r) = algebraMap (GaloisRep.ratLocalizedAt q) ℚ̄ r := by
-  rw [IsScalarTower.algebraMap_apply (GaloisRep.ratLocalizedAt q) ℚ ℚ̄ r]
-  exact σ.commutes _
 
 def galPt (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (φ : Pts q H) : Pts q H := WithConv.toConv ((resR q σ).comp (WithConv.ofConv φ))
 
@@ -159,53 +136,10 @@ theorem galPt_mul (σ τ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (φ : Pts q H) : galPt q H (
 
 theorem galPt_one (φ : Pts q H) : galPt q H 1 φ = φ := rfl
 
-theorem ev_galT (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (x : ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H) (φ : Pts q H) :
-    ev q H (galT q H σ x) φ = σ (ev q H x (galPt q H σ⁻¹ φ)) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul t h =>
-      rw [galT_tmul, ev_tmul, ev_tmul, map_mul, ofConv_galPt_apply, ← AlgEquiv.mul_apply, mul_inv_cancel,
-        AlgEquiv.one_apply]
-  | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
-
-theorem ev_galT' (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (x : ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H) (φ : Pts q H) :
-    ev q H (galT q H σ x) (galPt q H σ φ) = σ (ev q H x φ) := by
-  rw [ev_galT, ← galPt_mul, inv_mul_cancel, galPt_one]
-
-theorem basis_repr_galT {ι : Type} (b : Module.Basis ι (GaloisRep.ratLocalizedAt q) H) (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄)
-    (x : ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H) (i : ι) :
-    (Algebra.TensorProduct.basis ℚ̄ b).repr (galT q H σ x) i = σ ((Algebra.TensorProduct.basis ℚ̄ b).repr x i) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero, Finsupp.zero_apply]
-  | tmul t h =>
-      rw [galT_tmul, Algebra.TensorProduct.basis_repr_tmul, Algebra.TensorProduct.basis_repr_tmul,
-        Finsupp.smul_apply, Finsupp.smul_apply, Finsupp.mapRange_apply, smul_eq_mul, smul_eq_mul, map_mul,
-        gal_algebraMap]
-  | add x y hx hy => simp only [map_add, Finsupp.add_apply, hx, hy]
-
-theorem galT_eq_self_iff_repr_mem {ι : Type} (b : Module.Basis ι (GaloisRep.ratLocalizedAt q) H)
-    (D : Subgroup (ℚ̄ ≃ₐ[ℚ] ℚ̄)) (x : ℚ̄ ⊗[GaloisRep.ratLocalizedAt q] H) :
-    (∀ σ ∈ D, galT q H σ x = x) ↔
-      ∀ i, (Algebra.TensorProduct.basis ℚ̄ b).repr x i ∈ IntermediateField.fixedField D := by
-  constructor
-  · intro h i
-    rw [IntermediateField.mem_fixedField_iff]
-    intro σ hσ
-    have := congrArg (fun y => (Algebra.TensorProduct.basis ℚ̄ b).repr y i) (h σ hσ)
-    simp only [basis_repr_galT] at this
-    exact this
-  · intro h σ hσ
-    apply (Algebra.TensorProduct.basis ℚ̄ b).repr.injective
-    ext i
-    rw [basis_repr_galT]
-    exact (IntermediateField.mem_fixedField_iff D _).mp (h i) σ hσ
-
 scoped instance instMulActionPts : MulAction (ℚ̄ ≃ₐ[ℚ] ℚ̄) (Pts q H) where
   smul := galPt q H
   one_smul := galPt_one q H
   mul_smul := galPt_mul q H
-
-theorem smul_pts_def (σ : ℚ̄ ≃ₐ[ℚ] ℚ̄) (φ : Pts q H) : σ • φ = galPt q H σ φ := rfl
 
 theorem isAlgebraic_qbar : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := by
   convert AlgebraicClosure.isAlgebraic ℚ
@@ -216,46 +150,6 @@ theorem isAlgClosure_qbar : IsAlgClosure ℚ (AlgebraicClosure ℚ) :=
   (isAlgClosure_iff ℚ (AlgebraicClosure ℚ)).mpr ⟨inferInstance, isAlgebraic_qbar⟩
 
 scoped instance normal_qbar : Normal ℚ ℚ̄ := @IsAlgClosure.normal ℚ ℚ̄ _ _ _ (isAlgClosure_qbar)
-
-theorem exists_level : ∃ E : IntermediateField ℚ ℚ̄, FiniteDimensional ℚ E ∧ Normal ℚ E ∧
-    ∀ σ : ℚ̄ ≃ₐ[ℚ] ℚ̄, (∀ e : ℚ̄, e ∈ E → σ e = e) → ∀ φ : Pts q H, σ • φ = φ := by
-  classical
-  haveI := finite_pts q H
-  haveI : Fintype (Pts q H) := Fintype.ofFinite _
-  obtain ⟨s, hs⟩ : (⊤ : Submodule (GaloisRep.ratLocalizedAt q) H).FG := Module.finite_def.mp inferInstance
-
-  let V : Finset ℚ̄ := (Finset.univ ×ˢ s).image fun p : Pts q H × H => (WithConv.ofConv p.1) p.2
-  have hVint : ∀ x ∈ (V : Set ℚ̄), IsIntegral ℚ x := fun x _ => (isAlgebraic_qbar.isAlgebraic x).isIntegral
-  haveI : Finite (↑(V : Set ℚ̄)) := Finite.of_fintype _
-  let K : IntermediateField ℚ ℚ̄ := IntermediateField.adjoin ℚ (V : Set ℚ̄)
-  haveI hKfd : FiniteDimensional ℚ K := IntermediateField.finiteDimensional_adjoin hVint
-  let E : IntermediateField ℚ ℚ̄ := IntermediateField.normalClosure ℚ K ℚ̄
-  refine ⟨E, normalClosure.is_finiteDimensional ℚ K ℚ̄, normalClosure.normal ℚ K ℚ̄, ?_⟩
-  intro σ hσ φ
-  have hKE : K ≤ E := IntermediateField.le_normalClosure K
-
-  have hfix : ∀ h ∈ s, σ ((WithConv.ofConv φ) h) = (WithConv.ofConv φ) h := by
-    intro h hh
-    apply hσ
-    apply hKE
-    apply IntermediateField.subset_adjoin
-    exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨(φ, h), Finset.mem_product.mpr ⟨Finset.mem_univ _, hh⟩, rfl⟩)
-
-  have hall : ∀ h : H, σ ((WithConv.ofConv φ) h) = (WithConv.ofConv φ) h := by
-    intro h
-    have hmem : h ∈ Submodule.span (GaloisRep.ratLocalizedAt q) (s : Set H) := by rw [hs]; trivial
-    induction hmem using Submodule.span_induction with
-    | mem y hy => exact hfix y hy
-    | zero => simp
-    | add y z _ _ hy hz => rw [map_add, map_add, hy, hz]
-    | smul r y _ hy =>
-        show σ ((WithConv.ofConv φ) (r • y)) = (WithConv.ofConv φ) (r • y)
-        rw [Algebra.smul_def, map_mul, AlgHom.commutes, map_mul, gal_algebraMap, hy]
-
-  rw [smul_pts_def]
-  show WithConv.toConv ((resR q σ).comp (WithConv.ofConv φ)) = φ
-  have : (resR q σ).comp (WithConv.ofConv φ) = WithConv.ofConv φ := AlgHom.ext fun h => hall h
-  rw [this]
 
 end P2MMultEv
 p2m_reactivate "P2MW.S_GaloisRep_bijective_lift_pi_algHom_of_finiteFlatHopf.P2MMultEv"

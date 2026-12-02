@@ -94,8 +94,6 @@ noncomputable def gens : Algebra.Generators R (Q h) (V ι m) where
     rw [hev]
     rfl
 
-theorem gens_val (v : V ι m) : (gens h).val v = Ideal.Quotient.mk (I h) (X v) := rfl
-
 theorem gens_ker : (gens h).ker = I h := by
   change RingHom.ker (algebraMap (MvPolynomial (V ι m) R) (Q h)) = I h
   exact Ideal.mk_ker

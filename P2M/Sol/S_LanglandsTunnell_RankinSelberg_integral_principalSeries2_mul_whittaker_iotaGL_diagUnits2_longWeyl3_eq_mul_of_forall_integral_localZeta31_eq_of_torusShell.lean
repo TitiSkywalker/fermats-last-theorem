@@ -173,11 +173,6 @@ theorem modulus_cpow_sub_one (u : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (S
       (((modulus (u : F) : ℝ≥0) : ℝ) : ℂ)⁻¹ * ((Ideal.absNorm p.asIdeal : ℂ) ^ (-S)) ^ (ordU p u) := by
   rw [Complex.cpow_sub _ _ (modulus_units_ne_zero u), Complex.cpow_one, modulus_cpow, div_eq_inv_mul]
 
-theorem modulus_cpow_neg_sub_one (u : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (S : ℂ) :
-    (((modulus (u : F) : ℝ≥0) : ℝ) : ℂ) ^ (-S - 1) =
-      (((modulus (u : F) : ℝ≥0) : ℝ) : ℂ)⁻¹ * ((Ideal.absNorm p.asIdeal : ℂ) ^ S) ^ (ordU p u) := by
-  rw [modulus_cpow_sub_one, neg_neg]
-
 theorem measurable_ordU : Measurable (ordU p) := by
   refine measurable_to_countable' fun n => ?_
   have hset : ordU p ⁻¹' {n} = Units.val ⁻¹' Metric.sphere (0 : F) ((Ideal.absNorm p.asIdeal : ℝ) ^ (-n)) := by

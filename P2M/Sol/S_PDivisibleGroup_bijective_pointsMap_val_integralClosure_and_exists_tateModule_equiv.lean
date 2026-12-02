@@ -22,9 +22,6 @@ theorem apply_mem_integralClosure (v : ℕ) (f : G.level v →ₐ[R] L) (a : G.l
 noncomputable def cores (v : ℕ) (f : G.level v →ₐ[R] L) : G.level v →ₐ[R] O R L :=
   f.codRestrict (O R L) (apply_mem_integralClosure G L v f)
 
-theorem val_comp_cores (v : ℕ) (f : G.level v →ₐ[R] L) : (O R L).val.comp (cores G L v f) = f :=
-  AlgHom.ext fun _ => rfl
-
 theorem pointMap_val_surjective (v : ℕ) : Function.Surjective (G.pointMap (O R L).val v) := by
   intro f
   refine ⟨Point.ofAlgHom (cores G L v (Point.toAlgHom f)), Point.ext fun a => ?_⟩

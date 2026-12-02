@@ -102,12 +102,6 @@ namespace KLB
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
 
-theorem ann_eq_of_evalAt_eq (An : Annulus A F) (P Q : Place L F) (hP : P ∈ An.dom) (hQ : Q ∈ An.dom)
-    (h : P.evalAt An.param = Q.evalAt An.param) : P = Q := by
-  obtain ⟨-, -, ⟨hA, hmax⟩, hne, hmod⟩ := An.mem_dom P hP
-  obtain ⟨R, -, huniq⟩ := An.existsUnique_evalAt_eq ⟨P.evalAt An.param, hA⟩ hmax hne hmod
-  rw [huniq P ⟨hP, rfl⟩, huniq Q ⟨hQ, h.symm⟩]
-
 theorem ann_evalAt_smul (An : Annulus A F) (z : F) (s : SemilinearAut L F)
     (hdom : ∀ P ∈ An.dom, s • P ∈ An.dom) (hpar : s • z = z)
     (P : Place L F) (hP : P ∈ An.dom) :
@@ -116,35 +110,6 @@ theorem ann_evalAt_smul (An : Annulus A F) (z : F) (s : SemilinearAut L F)
   have h0 : P.IsRational := (An.mem_dom P hP).1
   have := AlgebraicCurve.Place.evalAt_smul_smul_eq_baseAut_evalAt s P h0 h1 z
   rwa [hpar] at this
-
-theorem annulus_shift (A : ValuationSubring L)
-    (π : A) (hπ : π ∈ IsLocalRing.maximalIdeal A) (hπ0 : π ≠ 0)
-    (hrk : ∀ x : L, x ≠ 0 → ∀ y : A, y ∈ IsLocalRing.maximalIdeal A →
-      ∃ n : ℕ, A.valuation ((y : L) ^ n) ≤ A.valuation x)
-    (An : Annulus A F) (z' : F) (s : SemilinearAut L F)
-    (hA : ∀ a : L, a ∈ A ↔ SemilinearAut.baseAut s a ∈ A) (hsπ : SemilinearAut.baseAut s (π : L) = (π : L))
-    (hdom : ∀ P ∈ An.dom, s • P ∈ An.dom) (hpar : s • An.param = An.param) (hpar' : s • z' = z')
-    (Q : Place L F) (hQ : Q ∈ An.dom) :
-    s • Q ∈ An.dom ∧
-      (s • Q).evalAt An.param = SemilinearAut.baseAut s (Q.evalAt An.param) ∧
-      (s • Q).evalAt z' = SemilinearAut.baseAut s (Q.evalAt z') ∧
-      (∃ u : Aˣ, SemilinearAut.baseAut s (Q.evalAt An.param) = ((u : A) : L) * Q.evalAt An.param) ∧
-      (∀ Q' ∈ An.dom,
-        Q'.evalAt An.param = SemilinearAut.baseAut s (Q.evalAt An.param) → s • Q = Q') ∧
-      (∀ Q' : Place L F,
-        s • ((Finsupp.single Q' 1 : Divisor L F) - Finsupp.single Q 1) =
-          (Finsupp.single (s • Q') 1 : Divisor L F) - Finsupp.single (s • Q) 1) := by
-  have hz : (s • Q).evalAt An.param = SemilinearAut.baseAut s (Q.evalAt An.param) :=
-    ann_evalAt_smul An An.param s hdom hpar Q hQ
-  refine ⟨hdom Q hQ, hz, ann_evalAt_smul An z' s hdom hpar' Q hQ, ?_, ?_, ?_⟩
-  · have hne : Q.evalAt An.param ≠ 0 := (An.mem_dom Q hQ).2.2.2.1
-    obtain ⟨u, hu⟩ := ValuationSubring.exists_unit_apply_eq_mul_of_mem_iff_apply_mem_of_rankOne A π hπ hπ0 hrk
-      (SemilinearAut.baseAut s) hA hsπ (Q.evalAt An.param) hne
-    exact ⟨u, hu⟩
-  · intro Q' hQ' hval
-    exact ann_eq_of_evalAt_eq An (s • Q) Q' (hdom Q hQ) hQ' (by rw [hz, hval])
-  · intro Q'
-    rw [smul_sub, SemilinearAut.smul_single, SemilinearAut.smul_single]
 
 end KLB
 

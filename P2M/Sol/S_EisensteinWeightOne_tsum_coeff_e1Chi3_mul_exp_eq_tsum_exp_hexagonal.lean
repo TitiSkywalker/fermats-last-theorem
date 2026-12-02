@@ -22,14 +22,6 @@ def chiNegThree (n : ℕ) : ℤ :=
 
 @[scoped simp] theorem chiNegThree_three : chiNegThree 3 = 0 := rfl
 
-theorem chiNegThree_mod (n : ℕ) : chiNegThree (n % 3) = chiNegThree n := by
-  simp only [chiNegThree, Nat.mod_mod_of_dvd n (dvd_refl 3)]
-
-theorem chiNegThree_eq_zero_iff {n : ℕ} : chiNegThree n = 0 ↔ 3 ∣ n := by
-  simp only [chiNegThree]
-  have h3 : n % 3 = 0 ∨ n % 3 = 1 ∨ n % 3 = 2 := by omega
-  rcases h3 with h | h | h <;> simp [h] <;> omega
-
 theorem chiNegThree_mul (m n : ℕ) : chiNegThree (m * n) = chiNegThree m * chiNegThree n := by
   simp only [chiNegThree]
   rw [Nat.mul_mod]
@@ -91,22 +83,7 @@ theorem sigmaChi_mul_of_coprime (m n : ℕ) (h : Nat.Coprime m n) :
   simp only [sigmaChi_eq_mul_apply]
   exact isMultiplicative_zetaInt_mul_chi.map_mul_of_coprime h
 
-theorem sigmaChi_prime {p : ℕ} (hp : p.Prime) : sigmaChi p = 1 + chiNegThree p := by
-  rw [sigmaChi, Nat.Prime.divisors hp, Finset.sum_pair hp.one_lt.ne, chiNegThree_one]
-
 theorem sigmaChi_one : sigmaChi 1 = 1 := by decide
-
-theorem sigmaChi_two : sigmaChi 2 = 0 := by decide
-
-theorem sigmaChi_three : sigmaChi 3 = 1 := by decide
-
-theorem sigmaChi_four : sigmaChi 4 = 1 := by decide
-
-theorem sigmaChi_five : sigmaChi 5 = 0 := by decide
-
-theorem sigmaChi_six : sigmaChi 6 = 0 := by decide
-
-theorem sigmaChi_seven : sigmaChi 7 = 2 := by decide
 
 def e1Chi3 : PowerSeries ℤ :=
   PowerSeries.mk fun n => if n = 0 then 1 else 6 * sigmaChi n
@@ -127,44 +104,6 @@ theorem coeff_one_e1Chi3 : PowerSeries.coeff 1 e1Chi3 = 6 := by
   rw [coeff_e1Chi3]
   norm_num [sigmaChi_one]
 
-theorem coeff_two_e1Chi3 : PowerSeries.coeff 2 e1Chi3 = 0 := by
-  rw [coeff_e1Chi3]
-  norm_num [sigmaChi_two]
-
-theorem coeff_three_e1Chi3 : PowerSeries.coeff 3 e1Chi3 = 6 := by
-  rw [coeff_e1Chi3]
-  norm_num [sigmaChi_three]
-
-theorem coeff_four_e1Chi3 : PowerSeries.coeff 4 e1Chi3 = 6 := by
-  rw [coeff_e1Chi3]
-  norm_num [sigmaChi_four]
-
-theorem coeff_seven_e1Chi3 : PowerSeries.coeff 7 e1Chi3 = 12 := by
-  rw [coeff_e1Chi3]
-  norm_num [sigmaChi_seven]
-
-theorem six_dvd_coeff_e1Chi3_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
-    (6 : ℤ) ∣ PowerSeries.coeff n e1Chi3 :=
-  ⟨sigmaChi n, coeff_e1Chi3_of_ne_zero hn⟩
-
-theorem three_dvd_coeff_e1Chi3_of_ne_zero {n : ℕ} (hn : n ≠ 0) :
-    (3 : ℤ) ∣ PowerSeries.coeff n e1Chi3 :=
-  dvd_trans (by norm_num) (six_dvd_coeff_e1Chi3_of_ne_zero hn)
-
-theorem three_dvd_coeff_e1Chi3_sub_one (n : ℕ) :
-    (3 : ℤ) ∣ PowerSeries.coeff n (e1Chi3 - 1) := by
-  rw [map_sub, PowerSeries.coeff_one]
-  rcases eq_or_ne n 0 with rfl | hn
-  · simp [coeff_e1Chi3]
-  · rw [if_neg hn, sub_zero]
-    exact three_dvd_coeff_e1Chi3_of_ne_zero hn
-
-def E1Chi3IsModular : Prop :=
-  ∃ f : ModularForm (Gamma1 3) 1, ∀ z : UpperHalfPlane,
-    f z = ∑' n : ℕ,
-      ((PowerSeries.coeff n e1Chi3 : ℤ) : ℂ) *
-        Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (z : ℂ))
-
 end FLT.EisensteinWeightOne
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne"
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT"
@@ -184,10 +123,6 @@ def hexForm (v : ℤ × ℤ) : ℤ :=
   v.1 ^ 2 + v.1 * v.2 + v.2 ^ 2
 
 @[scoped simp] lemma hexForm_mk (m n : ℤ) : hexForm (m, n) = m ^ 2 + m * n + n ^ 2 := rfl
-
-lemma two_mul_hexForm (v : ℤ × ℤ) :
-    2 * hexForm v = (v.1 + v.2) ^ 2 + v.1 ^ 2 + v.2 ^ 2 := by
-  simp only [hexForm]; ring
 
 lemma hexForm_nonneg (v : ℤ × ℤ) : 0 ≤ hexForm v := by
   obtain ⟨a, b⟩ := v
@@ -260,32 +195,8 @@ lemma summable_gaussian_prod {t : ℝ} (ht : 0 < t) :
 theorem summable_latticeTerm {τ : ℂ} (hτ : 0 < τ.im) : Summable (latticeTerm τ) :=
   (summable_gaussian_prod hτ).of_norm_bounded (norm_latticeTerm_le_of_le_im hτ le_rfl)
 
-theorem not_summable_latticeTerm_zero : ¬ Summable (latticeTerm 0) := by
-  have h : latticeTerm 0 = fun _ ↦ (1 : ℂ) := by
-    funext v; simp [latticeTerm]
-  rw [h, summable_const_iff]
-  exact one_ne_zero
-
 noncomputable def latticeSum (τ : ℂ) : ℂ :=
   ∑' v : ℤ × ℤ, latticeTerm τ v
-
-lemma finite_fiber_hexFormNat (n : ℕ) : (hexFormNat ⁻¹' {n}).Finite := by
-  apply Set.Finite.subset
-    ((Finset.Icc (-(2 * n : ℤ)) (2 * n) ×ˢ Finset.Icc (-(2 * n : ℤ)) (2 * n)).finite_toSet)
-  rintro ⟨a, b⟩ hv
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, hexFormNat_eq_iff] at hv
-  have hbox : a ^ 2 + b ^ 2 ≤ 2 * (n : ℤ) := by
-    have := sq_add_sq_le_two_mul_hexForm (a, b)
-    simp only [hexForm_mk] at this hv
-    omega
-  have ha2 : a ^ 2 ≤ 2 * (n : ℤ) := by nlinarith [sq_nonneg b]
-  have hb2 : b ^ 2 ≤ 2 * (n : ℤ) := by nlinarith [sq_nonneg a]
-  simp only [Finset.coe_product, Set.mem_prod, Finset.mem_coe, Finset.mem_Icc]
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
-  · nlinarith [Int.le_self_sq (-a)]
-  · nlinarith [Int.le_self_sq a]
-  · nlinarith [Int.le_self_sq (-b)]
-  · nlinarith [Int.le_self_sq b]
 
 noncomputable def repCount (n : ℕ) : ℕ :=
   (hexFormNat ⁻¹' {n}).ncard
@@ -296,27 +207,6 @@ noncomputable def repCount (n : ℕ) : ℕ :=
     simp only [Set.mem_preimage, Set.mem_singleton_iff, hexFormNat_eq_iff, Int.natCast_zero,
       hexForm_eq_zero_iff]
   rw [repCount, h, Set.ncard_singleton]
-
-theorem repCount_one : repCount 1 = 6 := by
-  have h : hexFormNat ⁻¹' {1} =
-      (↑({((1 : ℤ), (0 : ℤ)), (-1, 0), (0, 1), (0, -1), (1, -1), (-1, 1)} :
-        Finset (ℤ × ℤ)) : Set (ℤ × ℤ)) := by
-    ext ⟨a, b⟩
-    simp only [Set.mem_preimage, Set.mem_singleton_iff, hexFormNat_eq_iff, Int.natCast_one,
-      hexForm_mk, Finset.coe_insert, Set.mem_insert_iff, Finset.coe_singleton,
-      Set.mem_singleton_iff, Prod.mk.injEq]
-    constructor
-    · intro hab
-      have hbox : a ^ 2 + b ^ 2 ≤ 2 := by nlinarith [sq_nonneg (a + b)]
-      obtain ⟨ha1, ha2⟩ : -1 ≤ a ∧ a ≤ 1 := by
-        constructor <;> nlinarith [Int.le_self_sq (-a), Int.le_self_sq a, sq_nonneg b]
-      obtain ⟨hb1, hb2⟩ : -1 ≤ b ∧ b ≤ 1 := by
-        constructor <;> nlinarith [Int.le_self_sq (-b), Int.le_self_sq b, sq_nonneg a]
-      interval_cases a <;> interval_cases b <;> omega
-    · rintro (⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩) <;>
-        decide
-  rw [repCount, h, Set.ncard_coe_finset]
-  decide
 
 lemma tsum_fiber_eq (τ : ℂ) (n : ℕ) :
     ∑' v : (hexFormNat ⁻¹' {n}), latticeTerm τ v
@@ -347,16 +237,6 @@ def RepresentationCountAgrees : Prop :=
 
 open FLT.EisensteinWeightOne in
 
-theorem representationCountAgrees_zero : (repCount 0 : ℤ) = PowerSeries.coeff 0 e1Chi3 := by
-  simp [repCount_zero, coeff_e1Chi3]
-
-open FLT.EisensteinWeightOne in
-
-theorem representationCountAgrees_one : (repCount 1 : ℤ) = PowerSeries.coeff 1 e1Chi3 := by
-  rw [repCount_one, coeff_one_e1Chi3]; rfl
-
-open FLT.EisensteinWeightOne in
-
 theorem latticeSum_eq_e1Chi3_qSeries (hW1 : RepresentationCountAgrees) (z : UpperHalfPlane) :
     latticeSum z
       = ∑' n : ℕ, ((PowerSeries.coeff n e1Chi3 : ℤ) : ℂ) *
@@ -367,16 +247,6 @@ theorem latticeSum_eq_e1Chi3_qSeries (hW1 : RepresentationCountAgrees) (z : Uppe
   rw [← hW1 n]
   push_cast
   rfl
-
-theorem repCount_zero_summand (τ : ℂ) :
-    (repCount 0 : ℂ) * Complex.exp (2 * (π : ℂ) * Complex.I * (0 : ℂ) * τ) = 1 := by
-  simp [repCount_zero]
-
-theorem repCount_one_summand (τ : ℂ) :
-    (repCount 1 : ℂ) * Complex.exp (2 * (π : ℂ) * Complex.I * (1 : ℂ) * τ)
-      = 6 * Complex.exp (2 * (π : ℂ) * Complex.I * τ) := by
-  rw [repCount_one]
-  norm_num
 
 end FLT.AnalyticCore.LatticeSum
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum"
@@ -418,9 +288,6 @@ theorem hexForm_eq_zero_iff {x y : ℤ} : hexForm x y = 0 ↔ x = 0 ∧ y = 0 :=
 theorem hexForm_swap (x y : ℤ) : hexForm y x = hexForm x y := by
   unfold hexForm; ring
 
-theorem hexForm_neg (x y : ℤ) : hexForm (-x) (-y) = hexForm x y := by
-  unfold hexForm; ring
-
 noncomputable def reprBox (n : ℕ) : Finset (ℤ × ℤ) :=
   Finset.Icc (-(n : ℤ)) (n : ℤ) ×ˢ Finset.Icc (-(n : ℤ)) (n : ℤ)
 
@@ -454,166 +321,9 @@ theorem mem_reprSols_iff {p : ℤ × ℤ} {n : ℕ} :
   · intro hp
     exact Finset.mem_filter.mpr ⟨by simpa using mem_reprBox_of_hexForm_eq hp, hp⟩
 
-def unitRot (p : ℤ × ℤ) : ℤ × ℤ := (-p.2, p.1 + p.2)
-
-theorem hexForm_unitRot (p : ℤ × ℤ) :
-    hexForm (unitRot p).1 (unitRot p).2 = hexForm p.1 p.2 := by
-  obtain ⟨x, y⟩ := p
-  simp only [unitRot, hexForm]
-  ring
-
-theorem unitRot_sq (p : ℤ × ℤ) : unitRot (unitRot p) = (-p.1 - p.2, p.1) := by
-  obtain ⟨x, y⟩ := p
-  simp only [unitRot, Prod.mk.injEq]
-  exact ⟨by ring, by ring⟩
-
-theorem unitRot_cube (p : ℤ × ℤ) :
-    unitRot (unitRot (unitRot p)) = (-p.1, -p.2) := by
-  obtain ⟨x, y⟩ := p
-  simp only [unitRot, Prod.mk.injEq]
-  exact ⟨by ring, by ring⟩
-
-theorem unitRot_six_iterate (p : ℤ × ℤ) :
-    unitRot (unitRot (unitRot (unitRot (unitRot (unitRot p))))) = p := by
-  obtain ⟨x, y⟩ := p
-  simp only [unitRot, Prod.mk.injEq]
-  exact ⟨by ring, by ring⟩
-
-theorem unitRot_injective : Function.Injective unitRot := by
-  intro p q h
-  obtain ⟨x, y⟩ := p
-  obtain ⟨a, b⟩ := q
-  simp only [unitRot, Prod.mk.injEq] at h
-  exact Prod.ext (by omega) (by omega)
-
-theorem eq_zero_of_unitRot_eq_self {p : ℤ × ℤ} (h : unitRot p = p) : p = (0, 0) := by
-  obtain ⟨x, y⟩ := p
-  simp only [unitRot, Prod.mk.injEq] at h ⊢
-  omega
-
-theorem eq_zero_of_unitRot_sq_eq_self {p : ℤ × ℤ} (h : unitRot (unitRot p) = p) :
-    p = (0, 0) := by
-  obtain ⟨x, y⟩ := p
-  rw [unitRot_sq] at h
-  simp only [Prod.mk.injEq] at h ⊢
-  omega
-
-theorem eq_zero_of_unitRot_cube_eq_self {p : ℤ × ℤ}
-    (h : unitRot (unitRot (unitRot p)) = p) : p = (0, 0) := by
-  obtain ⟨x, y⟩ := p
-  rw [unitRot_cube] at h
-  simp only [Prod.mk.injEq] at h ⊢
-  omega
-
-def unitRotOrbit (p : ℤ × ℤ) : Finset (ℤ × ℤ) :=
-  {p, unitRot p, unitRot (unitRot p), unitRot (unitRot (unitRot p)),
-    unitRot (unitRot (unitRot (unitRot p))),
-    unitRot (unitRot (unitRot (unitRot (unitRot p))))}
-
-theorem mem_unitRotOrbit_self (p : ℤ × ℤ) : p ∈ unitRotOrbit p := by
-  simp [unitRotOrbit]
-
-theorem unitRot_mem_unitRotOrbit {p q : ℤ × ℤ} (hq : q ∈ unitRotOrbit p) :
-    unitRot q ∈ unitRotOrbit p := by
-  simp only [unitRotOrbit, Finset.mem_insert, Finset.mem_singleton] at hq ⊢
-  rcases hq with rfl | rfl | rfl | rfl | rfl | rfl
-  · tauto
-  · tauto
-  · tauto
-  · tauto
-  · tauto
-  ·
-    exact Or.inl (unitRot_six_iterate p)
-
-theorem mem_unitRotOrbit_of_unitRot_mem {p q : ℤ × ℤ} (hq : unitRot q ∈ unitRotOrbit p) :
-    q ∈ unitRotOrbit p := by
-
-  have h5 : ∀ r ∈ unitRotOrbit p,
-      unitRot (unitRot (unitRot (unitRot (unitRot r)))) ∈ unitRotOrbit p := fun r hr =>
-    unitRot_mem_unitRotOrbit (unitRot_mem_unitRotOrbit (unitRot_mem_unitRotOrbit
-      (unitRot_mem_unitRotOrbit (unitRot_mem_unitRotOrbit hr))))
-  have := h5 _ hq
-  rwa [unitRot_six_iterate] at this
-
-theorem card_unitRotOrbit {p : ℤ × ℤ} (hp : p ≠ (0, 0)) : (unitRotOrbit p).card = 6 := by
-  obtain ⟨x, y⟩ := p
-  have hxy : ¬(x = 0 ∧ y = 0) := by
-    intro ⟨hx, hy⟩; exact hp (by simp [hx, hy])
-
-  simp only [unitRotOrbit, unitRot]
-  rw [Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-    Finset.card_insert_of_notMem, Finset.card_insert_of_notMem,
-    Finset.card_insert_of_notMem, Finset.card_singleton]
-  all_goals try simp only [Finset.mem_insert, Finset.mem_singleton, Prod.mk.injEq, not_or]
-  all_goals omega
-
-theorem six_dvd_card_of_unitRot_invariant :
-    ∀ s : Finset (ℤ × ℤ), ((0 : ℤ), (0 : ℤ)) ∉ s → (∀ p ∈ s, unitRot p ∈ s) →
-      6 ∣ s.card := by
-  intro s
-  induction s using Finset.strongInduction with
-  | _ s ih =>
-    intro h0 hinv
-    rcases s.eq_empty_or_nonempty with rfl | ⟨p, hp⟩
-    · simp
-    · have hpne : p ≠ (0, 0) := fun h => h0 (h ▸ hp)
-
-      have horb_sub : unitRotOrbit p ⊆ s := by
-        intro q hq
-        simp only [unitRotOrbit, Finset.mem_insert, Finset.mem_singleton] at hq
-        rcases hq with rfl | rfl | rfl | rfl | rfl | rfl
-        · exact hp
-        · exact hinv _ hp
-        · exact hinv _ (hinv _ hp)
-        · exact hinv _ (hinv _ (hinv _ hp))
-        · exact hinv _ (hinv _ (hinv _ (hinv _ hp)))
-        · exact hinv _ (hinv _ (hinv _ (hinv _ (hinv _ hp))))
-
-      have hssub : s \ unitRotOrbit p ⊂ s :=
-        Finset.sdiff_ssubset horb_sub ⟨p, mem_unitRotOrbit_self p⟩
-      have h0' : ((0 : ℤ), (0 : ℤ)) ∉ s \ unitRotOrbit p := fun h =>
-        h0 (Finset.mem_sdiff.mp h).1
-      have hinv' : ∀ q ∈ s \ unitRotOrbit p, unitRot q ∈ s \ unitRotOrbit p := by
-        intro q hq
-        rw [Finset.mem_sdiff] at hq ⊢
-        exact ⟨hinv _ hq.1, fun hmem => hq.2 (mem_unitRotOrbit_of_unitRot_mem hmem)⟩
-      have hrec := ih _ hssub h0' hinv'
-      have hcard : (s \ unitRotOrbit p).card + (unitRotOrbit p).card = s.card :=
-        Finset.card_sdiff_add_card_eq_card horb_sub
-      rw [card_unitRotOrbit hpne] at hcard
-      omega
-
-theorem six_dvd_reprCount {n : ℕ} (hn : n ≠ 0) : 6 ∣ reprCount n := by
-  apply six_dvd_card_of_unitRot_invariant
-  ·
-    intro h
-    have := mem_reprSols_iff.mp h
-    simp only [hexForm] at this
-    omega
-  ·
-
-    intro p hp
-    have hQ : hexForm (unitRot p).1 (unitRot p).2 = (n : ℤ) := by
-      rw [hexForm_unitRot]; exact mem_reprSols_iff.mp hp
-    exact mem_reprSols_iff.mpr hQ
-
 theorem reprCount_zero : reprCount 0 = 1 := by decide
 
 theorem reprCount_one : reprCount 1 = 6 := by decide
-
-theorem reprCount_two : reprCount 2 = 0 := by decide
-
-theorem reprCount_three : reprCount 3 = 6 := by decide
-
-theorem reprCount_four : reprCount 4 = 6 := by decide
-
-theorem reprCount_five : reprCount 5 = 0 := by decide
-
-theorem reprCount_six : reprCount 6 = 0 := by decide
-
-theorem reprCount_seven : reprCount 7 = 12 := by decide
-
-theorem reprCount_thirteen : reprCount 13 = 12 := by decide
 
 theorem reprCount_eq_coeff_e1Chi3_zero :
     (reprCount 0 : ℤ) = PowerSeries.coeff 0 e1Chi3 := by
@@ -623,60 +333,8 @@ theorem reprCount_eq_coeff_e1Chi3_one :
     (reprCount 1 : ℤ) = PowerSeries.coeff 1 e1Chi3 := by
   rw [reprCount_one, coeff_one_e1Chi3]; norm_num
 
-theorem reprCount_eq_coeff_e1Chi3_two :
-    (reprCount 2 : ℤ) = PowerSeries.coeff 2 e1Chi3 := by
-  rw [reprCount_two, coeff_two_e1Chi3]; norm_num
-
-theorem reprCount_eq_coeff_e1Chi3_three :
-    (reprCount 3 : ℤ) = PowerSeries.coeff 3 e1Chi3 := by
-  rw [reprCount_three, coeff_three_e1Chi3]; norm_num
-
-theorem reprCount_eq_coeff_e1Chi3_four :
-    (reprCount 4 : ℤ) = PowerSeries.coeff 4 e1Chi3 := by
-  rw [reprCount_four, coeff_four_e1Chi3]; norm_num
-
-theorem reprCount_eq_coeff_e1Chi3_seven :
-    (reprCount 7 : ℤ) = PowerSeries.coeff 7 e1Chi3 := by
-  rw [reprCount_seven, coeff_seven_e1Chi3]; norm_num
-
-theorem reprCount_eq_coeff_e1Chi3_thirteen :
-    (reprCount 13 : ℤ) = PowerSeries.coeff 13 e1Chi3 := by
-  rw [reprCount_thirteen, coeff_e1Chi3_of_ne_zero (by norm_num)]
-  have : sigmaChi 13 = 2 := by decide
-  rw [this]; norm_num
-
 def ReprCountEqCoeffE1Chi3 : Prop :=
   ∀ n : ℕ, (reprCount n : ℤ) = PowerSeries.coeff n e1Chi3
-
-noncomputable def thetaHexQExpansion : PowerSeries ℤ :=
-  PowerSeries.mk fun n => (reprCount n : ℤ)
-
-theorem thetaHexQExpansion_eq_e1Chi3 (h : ReprCountEqCoeffE1Chi3) :
-    thetaHexQExpansion = e1Chi3 := by
-  ext n
-  rw [thetaHexQExpansion, PowerSeries.coeff_mk]
-  exact h n
-
-theorem reprCountEqCoeffE1Chi3_on_table :
-    ∀ n ∈ ({0, 1, 2, 3, 4, 7, 13} : Finset ℕ),
-      (reprCount n : ℤ) = PowerSeries.coeff n e1Chi3 := by
-  intro n hn
-  fin_cases hn
-  · exact reprCount_eq_coeff_e1Chi3_zero
-  · exact reprCount_eq_coeff_e1Chi3_one
-  · exact reprCount_eq_coeff_e1Chi3_two
-  · exact reprCount_eq_coeff_e1Chi3_three
-  · exact reprCount_eq_coeff_e1Chi3_four
-  · exact reprCount_eq_coeff_e1Chi3_seven
-  · exact reprCount_eq_coeff_e1Chi3_thirteen
-
-noncomputable def gaussianCountThree : ℕ :=
-  ((reprBox 3).filter fun p => p.1 * p.1 + p.2 * p.2 = (3 : ℤ)).card
-
-theorem gaussianCountThree_ne : gaussianCountThree ≠ reprCount 3 := by decide
-
-theorem multiplier_six_load_bearing : (reprCount 1 : ℤ) ≠ sigmaChi 1 := by
-  rw [reprCount_one, sigmaChi_one]; norm_num
 
 end FLT.AnalyticCore
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum"
@@ -688,21 +346,6 @@ p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp
 section File_FLT_ModularCurve_Numerics_NuThree
 
 namespace ModularCurve
-
-noncomputable def nuThree (N : ℕ) : ℕ := Nat.card {x : ZMod N // x ^ 2 + x + 1 = 0}
-
-theorem not_sq_add_self_add_one_eq_zero_zmod_nine (y : ZMod 9) : y ^ 2 + y + 1 ≠ 0 := by
-  revert y
-  decide
-
-theorem nuThree_eq_zero_of_nine_dvd {N : ℕ} (h : 9 ∣ N) : nuThree N = 0 := by
-  have hempty : IsEmpty {x : ZMod N // x ^ 2 + x + 1 = 0} := by
-    refine ⟨fun z => ?_⟩
-    obtain ⟨x, hx⟩ := z
-    refine not_sq_add_self_add_one_eq_zero_zmod_nine (ZMod.castHom h (ZMod 9) x) ?_
-    have hx9 := congrArg (ZMod.castHom h (ZMod 9)) hx
-    simpa only [map_add, map_pow, map_one, map_zero] using hx9
-  exact @Nat.card_of_isEmpty _ hempty
 
 section Prime
 
@@ -734,28 +377,6 @@ theorem sq_add_self_add_one_eq_zero_iff_orderOf_eq_three (hp : p.Prime) (hp3 : p
     · exact absurd (by linear_combination h : x = 1) hx1
     · exact h
 
-theorem sq_add_self_add_one_eq_zero_iff_of_prime (hp : p.Prime) {ζ x : ZMod p}
-    (hζ : ζ ^ 2 + ζ + 1 = 0) : x ^ 2 + x + 1 = 0 ↔ x = ζ ∨ x = -1 - ζ := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  constructor
-  · intro hx
-    have hfac : (x - ζ) * (x + ζ + 1) = 0 := by linear_combination hx - hζ
-    rcases mul_eq_zero.mp hfac with hd | hd
-    · exact Or.inl (by linear_combination hd)
-    · exact Or.inr (by linear_combination hd)
-  · rintro (rfl | rfl)
-    · exact hζ
-    · linear_combination hζ
-
-theorem ne_neg_one_sub_of_sq_add_self_add_one_eq_zero (hp : p.Prime) (hp3 : p ≠ 3)
-    {ζ : ZMod p} (hζ : ζ ^ 2 + ζ + 1 = 0) : ζ ≠ -1 - ζ := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  intro hcontra
-  have h3 : (3 : ZMod p) = 0 := by linear_combination 4 * hζ - (2 * ζ + 1) * hcontra
-  have hcast : ((3 : ℕ) : ZMod p) = 0 := by exact_mod_cast h3
-  have hdvd : p ∣ 3 := (CharP.cast_eq_zero_iff (ZMod p) p 3).mp hcast
-  exact hp3 ((Nat.prime_dvd_prime_iff_eq hp Nat.prime_three).mp hdvd)
-
 theorem exists_orderOf_eq_three (hp : p.Prime) (h1 : p % 3 = 1) :
     ∃ x : ZMod p, orderOf x = 3 := by
   haveI : Fact p.Prime := ⟨hp⟩
@@ -767,139 +388,15 @@ theorem exists_orderOf_eq_three (hp : p.Prime) (h1 : p % 3 = 1) :
   obtain ⟨u, hu⟩ := exists_prime_orderOf_dvd_card 3 hdvd
   exact ⟨(u : ZMod p), by rw [orderOf_units]; exact hu⟩
 
-theorem nuThree_prime (hp : p.Prime) (hp3 : p ≠ 3) :
-    nuThree p = if p % 3 = 1 then 2 else 0 := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  by_cases h1 : p % 3 = 1
-  ·
-
-    rw [if_pos h1]
-    obtain ⟨ζ, hζord⟩ := exists_orderOf_eq_three hp h1
-    have hζ : ζ ^ 2 + ζ + 1 = 0 :=
-      (sq_add_self_add_one_eq_zero_iff_orderOf_eq_three hp hp3 ζ).mpr hζord
-    have hζ' : (-1 - ζ) ^ 2 + (-1 - ζ) + 1 = 0 := by linear_combination hζ
-    have hne : ζ ≠ -1 - ζ := ne_neg_one_sub_of_sq_add_self_add_one_eq_zero hp hp3 hζ
-    show Nat.card {x : ZMod p // x ^ 2 + x + 1 = 0} = 2
-    rw [Nat.card_eq_two_iff]
-    refine ⟨⟨ζ, hζ⟩, ⟨-1 - ζ, hζ'⟩, ?_, ?_⟩
-    · simp only [ne_eq, Subtype.mk.injEq]
-      exact hne
-    · rw [Set.eq_univ_iff_forall]
-      rintro ⟨x, hx⟩
-      simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Subtype.mk.injEq]
-      exact (sq_add_self_add_one_eq_zero_iff_of_prime hp hζ).mp hx
-  ·
-
-    rw [if_neg h1]
-    have hempty : IsEmpty {x : ZMod p // x ^ 2 + x + 1 = 0} := by
-      refine ⟨fun z => ?_⟩
-      obtain ⟨x, hx⟩ := z
-      have hord : orderOf x = 3 :=
-        (sq_add_self_add_one_eq_zero_iff_orderOf_eq_three hp hp3 x).mp hx
-      have hx0 : x ≠ 0 := by
-        rintro rfl
-        exact one_ne_zero (α := ZMod p) (by linear_combination hx)
-      have hdvd : (3 : ℕ) ∣ p - 1 := by
-        rw [← hord]
-        exact ZMod.orderOf_dvd_card_sub_one hx0
-      have := hp.two_le
-      omega
-    exact @Nat.card_of_isEmpty _ hempty
-
-theorem nuThree_eq_zero_of_mod_three_eq_two (hp : p.Prime) (h2 : p % 3 = 2) :
-    nuThree p = 0 := by
-  have hp3 : p ≠ 3 := by rintro rfl; omega
-  have hne1 : ¬p % 3 = 1 := by omega
-  rw [nuThree_prime hp hp3, if_neg hne1]
-
-theorem nuThree_eq_two_of_mod_three_eq_one (hp : p.Prime) (h1 : p % 3 = 1) :
-    nuThree p = 2 := by
-  have hp3 : p ≠ 3 := by rintro rfl; omega
-  rw [nuThree_prime hp hp3, if_pos h1]
-
 end Prime
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum"
-
-theorem nuThree_three : nuThree 3 = 1 := by
-  have hcard : nuThree 3 = Fintype.card {x : ZMod 3 // x ^ 2 + x + 1 = 0} :=
-    Nat.card_eq_fintype_card
-  rw [hcard]
-  decide
 
 section Multiplicative
 
 variable {A B : Type*} [Ring A] [Ring B]
 
-theorem fst_sq_add_self_add_one (y : A × B) : (y ^ 2 + y + 1).1 = y.1 ^ 2 + y.1 + 1 := by
-  rw [pow_two, pow_two, Prod.fst_add, Prod.fst_add, Prod.fst_mul, Prod.fst_one]
-
-theorem snd_sq_add_self_add_one (y : A × B) : (y ^ 2 + y + 1).2 = y.2 ^ 2 + y.2 + 1 := by
-  rw [pow_two, pow_two, Prod.snd_add, Prod.snd_add, Prod.snd_mul, Prod.snd_one]
-
-theorem sq_add_self_add_one_eq_zero_prod_iff (y : A × B) :
-    y ^ 2 + y + 1 = 0 ↔ y.1 ^ 2 + y.1 + 1 = 0 ∧ y.2 ^ 2 + y.2 + 1 = 0 := by
-  constructor
-  · intro hy
-    refine ⟨?_, ?_⟩
-    · rw [← fst_sq_add_self_add_one, hy, Prod.fst_zero]
-    · rw [← snd_sq_add_self_add_one, hy, Prod.snd_zero]
-  · rintro ⟨h1, h2⟩
-    calc y ^ 2 + y + 1 = ((y ^ 2 + y + 1).1, (y ^ 2 + y + 1).2) := rfl
-      _ = ((0 : A), (0 : B)) := by
-          rw [fst_sq_add_self_add_one, snd_sq_add_self_add_one, h1, h2]
-      _ = (0 : A × B) := rfl
-
-theorem sq_add_self_add_one_eq_zero_iff_map {R S : Type*} [Ring R] [Ring S] (f : R ≃+* S)
-    (x : R) : x ^ 2 + x + 1 = 0 ↔ f x ^ 2 + f x + 1 = 0 := by
-  constructor
-  · intro hx
-    have hmap := congrArg f hx
-    simpa only [map_add, map_pow, map_one, map_zero] using hmap
-  · intro hx
-    have hmap := congrArg f.symm hx
-    simpa only [map_add, map_pow, map_one, map_zero, RingEquiv.symm_apply_apply] using hmap
-
 end Multiplicative
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum"
-
-theorem nuThree_mul_of_coprime {M N : ℕ} (h : Nat.Coprime M N) :
-    nuThree (M * N) = nuThree M * nuThree N := by
-  have key : ∀ x : ZMod (M * N),
-      x ^ 2 + x + 1 = 0 ↔
-        ((ZMod.chineseRemainder h) x).1 ^ 2 + ((ZMod.chineseRemainder h) x).1 + 1 = 0 ∧
-          ((ZMod.chineseRemainder h) x).2 ^ 2 + ((ZMod.chineseRemainder h) x).2 + 1 = 0 := by
-    intro x
-    rw [sq_add_self_add_one_eq_zero_iff_map (ZMod.chineseRemainder h) x,
-      sq_add_self_add_one_eq_zero_prod_iff]
-  have e₁ : {x : ZMod (M * N) // x ^ 2 + x + 1 = 0} ≃
-      {c : ZMod M × ZMod N // c.1 ^ 2 + c.1 + 1 = 0 ∧ c.2 ^ 2 + c.2 + 1 = 0} :=
-    Equiv.subtypeEquiv (ZMod.chineseRemainder h).toEquiv key
-  have e₂ : {c : ZMod M × ZMod N // c.1 ^ 2 + c.1 + 1 = 0 ∧ c.2 ^ 2 + c.2 + 1 = 0} ≃
-      {a : ZMod M // a ^ 2 + a + 1 = 0} × {b : ZMod N // b ^ 2 + b + 1 = 0} :=
-    Equiv.subtypeProdEquivProd
-      (p := fun a : ZMod M => a ^ 2 + a + 1 = 0)
-      (q := fun b : ZMod N => b ^ 2 + b + 1 = 0)
-  show Nat.card {x : ZMod (M * N) // x ^ 2 + x + 1 = 0} =
-    Nat.card {a : ZMod M // a ^ 2 + a + 1 = 0} * Nat.card {b : ZMod N // b ^ 2 + b + 1 = 0}
-  rw [Nat.card_congr (e₁.trans e₂), Nat.card_prod]
-
-theorem nuThree_one : nuThree 1 = 1 := by
-  have hcard : nuThree 1 = Fintype.card {x : ZMod 1 // x ^ 2 + x + 1 = 0} :=
-    Nat.card_eq_fintype_card
-  rw [hcard]
-  decide
-
-theorem nuThree_seven : nuThree 7 = 2 :=
-  nuThree_eq_two_of_mod_three_eq_one (by norm_num) (by norm_num)
-
-theorem nuThree_eleven : nuThree 11 = 0 :=
-  nuThree_eq_zero_of_mod_three_eq_two (by norm_num) (by norm_num)
-
-theorem nuThree_thirteen : nuThree 13 = 2 :=
-  nuThree_eq_two_of_mod_three_eq_one (by norm_num) (by norm_num)
-
-theorem nuThree_nineteen : nuThree 19 = 2 :=
-  nuThree_eq_two_of_mod_three_eq_one (by norm_num) (by norm_num)
 
 end ModularCurve
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum"
@@ -917,8 +414,6 @@ open Finset FLT.EisensteinWeightOne
 theorem hexForm_mul (a b c d : ℤ) :
     hexForm a b * hexForm c d = hexForm (a * c - b * d) (a * d + b * c + b * d) := by
   simp only [hexForm]; ring
-
-theorem hexForm_two_neg_one : hexForm 2 (-1) = 3 := by decide
 
 theorem hexForm_smul (c x y : ℤ) : hexForm (c * x) (c * y) = c ^ 2 * hexForm x y := by
   simp only [hexForm]; ring
@@ -977,37 +472,6 @@ theorem reprCount_eq_zero_of_inert (hp : p.Prime) (h2 : p % 3 = 2) :
   have hple : (p : ℤ) ^ 2 ≤ (p : ℤ) := Int.le_of_dvd (by exact_mod_cast hp.pos) hsq
   have hp2 : (2 : ℤ) ≤ (p : ℤ) := by exact_mod_cast hp.two_le
   nlinarith
-
-theorem reprCount_eq_zero_of_inert_dvd_of_not_sq_dvd (hp : p.Prime) (h2 : p % 3 = 2)
-    {n : ℕ} (hdvd : p ∣ n) (hnsq : ¬p ^ 2 ∣ n) : reprCount n = 0 := by
-  rw [reprCount, Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
-  rintro ⟨x, y⟩ hxy
-  have hQ : hexForm x y = (n : ℤ) := mem_reprSols_iff.mp hxy
-  have hpd : (p : ℤ) ∣ hexForm x y := by rw [hQ]; exact_mod_cast hdvd
-  have hsq : (p : ℤ) ^ 2 ∣ (n : ℤ) := by
-    have h' := inert_sq_dvd_of_dvd_hexForm hp h2 hpd
-    rwa [hQ] at h'
-  refine hnsq ?_
-  have : ((p ^ 2 : ℕ) : ℤ) ∣ (n : ℤ) := by push_cast; exact hsq
-  exact_mod_cast this
-
-theorem sigmaChi_eq_zero_of_inert_dvd_of_not_sq_dvd (hp : p.Prime) (h2 : p % 3 = 2)
-    {n : ℕ} (hdvd : p ∣ n) (hnsq : ¬p ^ 2 ∣ n) : sigmaChi n = 0 := by
-  obtain ⟨m, rfl⟩ := hdvd
-  have hpm : ¬p ∣ m := fun hm => hnsq (by obtain ⟨m', rfl⟩ := hm; exact ⟨m', by ring⟩)
-  have hcop : Nat.Coprime p m := (Nat.Prime.coprime_iff_not_dvd hp).mpr hpm
-  rw [sigmaChi_mul_of_coprime p m hcop, sigmaChi_prime hp]
-  have hchi : chiNegThree p = -1 := by
-    simp [chiNegThree, h2]
-  rw [hchi]; ring
-
-theorem reprCount_eq_coeff_of_inert_exactly_dvd (hp : p.Prime) (h2 : p % 3 = 2)
-    {n : ℕ} (hn : n ≠ 0) (hdvd : p ∣ n) (hnsq : ¬p ^ 2 ∣ n) :
-    (reprCount n : ℤ) = PowerSeries.coeff n e1Chi3 := by
-  rw [reprCount_eq_zero_of_inert_dvd_of_not_sq_dvd hp h2 hdvd hnsq,
-    coeff_e1Chi3_of_ne_zero hn,
-    sigmaChi_eq_zero_of_inert_dvd_of_not_sq_dvd hp h2 hdvd hnsq]
-  ring
 
 theorem reprSols_sq_mul_of_inert (hp : p.Prime) (h2 : p % 3 = 2) (m : ℕ) :
     reprSols (p ^ 2 * m)
@@ -1123,19 +587,6 @@ theorem reprCount_inert_pow {p : ℕ} (hp : p.Prime) (h2 : p % 3 = 2) (k : ℕ) 
   · obtain ⟨j, hj⟩ := hk
     rw [if_neg (Nat.not_even_iff_odd.mpr ⟨j, hj⟩), hj, hodd]
 
-theorem exists_dvd_hexForm_of_split {p : ℕ} (hp : p.Prime) (h1 : p % 3 = 1) :
-    ∃ a : ℤ, (p : ℤ) ∣ hexForm a 1 := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  have hp3 : p ≠ 3 := by rintro rfl; omega
-  obtain ⟨t, ht⟩ := ModularCurve.exists_orderOf_eq_three hp h1
-  have hroot : t ^ 2 + t + 1 = 0 :=
-    (ModularCurve.sq_add_self_add_one_eq_zero_iff_orderOf_eq_three hp hp3 t).mpr ht
-  obtain ⟨a, rfl⟩ := ZMod.intCast_surjective t
-  refine ⟨a, ?_⟩
-  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-  push_cast [hexForm]
-  linear_combination hroot
-
 def OrbitCountMultiplicative : Prop :=
   ∀ m n : ℕ, Nat.Coprime m n → 6 * reprCount (m * n) = reprCount m * reprCount n
 
@@ -1190,34 +641,6 @@ theorem reprCountEqCoeffE1Chi3_of_residuals
     rw [hkey, iha, ihb, coeff_e1Chi3_of_ne_zero ha0, coeff_e1Chi3_of_ne_zero hb0,
       coeff_e1Chi3_of_ne_zero hab0, sigmaChi_mul_of_coprime a b hab]
     ring
-
-theorem reprCount_twelve : reprCount 12 = 6 := by decide
-
-theorem reprCount_nine : reprCount 9 = 6 := by decide
-
-theorem reprCount_ten : reprCount 10 = 0 := by decide
-
-theorem orbitCountMultiplicative_three_four :
-    6 * reprCount (3 * 4) = reprCount 3 * reprCount 4 := by
-  norm_num [reprCount_twelve, reprCount_three, reprCount_four]
-
-theorem orbitCountMultiplicative_not_without_coprime :
-    ¬(∀ m n : ℕ, 6 * reprCount (m * n) = reprCount m * reprCount n) := by
-  intro h
-  have h22 := h 2 2
-  rw [reprCount_two] at h22
-  norm_num [show (2 : ℕ) * 2 = 4 from rfl, reprCount_four] at h22
-
-theorem splitPrimePowCount_at_seven : reprCount (7 ^ 1) = 6 * (1 + 1) := by
-  norm_num [reprCount_seven]
-
-theorem splitPrimePowCount_not_at_inert : reprCount (2 ^ 1) ≠ 6 * (1 + 1) := by
-  norm_num [reprCount_two]
-
-theorem residuals_jointly_satisfiable_on_table :
-    (6 * reprCount (3 * 4) = reprCount 3 * reprCount 4) ∧
-      (reprCount (7 ^ 1) = 6 * (1 + 1)) :=
-  ⟨orbitCountMultiplicative_three_four, splitPrimePowCount_at_seven⟩
 
 end FLT.AnalyticCore
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum"
@@ -1326,8 +749,6 @@ def conj (z : HexInt) : HexInt := ⟨z.re + z.im, -z.im⟩
 @[scoped simp] theorem conj_zero : (0 : HexInt).conj = 0 := by ext <;> simp [conj]
 
 def norm (z : HexInt) : ℤ := hexForm z.re z.im
-
-theorem norm_def (z : HexInt) : z.norm = z.re * z.re + z.re * z.im + z.im * z.im := rfl
 
 @[scoped simp] theorem norm_mk (a b : ℤ) : norm ⟨a, b⟩ = hexForm a b := rfl
 
@@ -1492,12 +913,6 @@ theorem norm_eq_one_iff_mem {z : HexInt} : z.norm = 1 ↔ z ∈ unitFinset := by
     interval_cases a <;> interval_cases b <;> revert h <;> decide
   · intro h
     fin_cases h <;> decide
-
-theorem isUnit_iff_mem {z : HexInt} : IsUnit z ↔ z ∈ unitFinset := by
-  rw [isUnit_iff_norm_eq_one, norm_eq_one_iff_mem]
-
-theorem conj_mem_unitFinset {u : HexInt} (hu : u ∈ unitFinset) : u.conj ∈ unitFinset := by
-  fin_cases hu <;> decide
 
 private theorem exists_nat_prime_dvd_of_dvd_natCast {π : HexInt} (hπ : Prime π) :
     ∀ k : ℕ, k ≠ 0 → π ∣ (k : HexInt) → ∃ q : ℕ, q.Prime ∧ π ∣ (q : HexInt) := by
@@ -1820,33 +1235,6 @@ theorem orbitCountMultiplicative_holds : OrbitCountMultiplicative := by
 end HexInt
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.HexInt"
 
-open HexInt in
-
-theorem reprCountEqCoeffE1Chi3_of_splitPrimePowCount (hsplit : SplitPrimePowCount) :
-    ReprCountEqCoeffE1Chi3 :=
-  reprCountEqCoeffE1Chi3_of_residuals orbitCountMultiplicative_holds hsplit
-
-set_option maxRecDepth 16384 in
-
-theorem reprCount_twentyone : reprCount 21 = 12 := by decide
-
-theorem orbitCount_at_three_seven :
-    6 * reprCount (3 * 7) = reprCount 3 * reprCount 7 :=
-  HexInt.orbitCountMultiplicative_holds 3 7 (by norm_num)
-
-theorem orbitCount_at_three_four :
-    6 * reprCount (3 * 4) = reprCount 3 * reprCount 4 :=
-  HexInt.orbitCountMultiplicative_holds 3 4 (by norm_num)
-
-theorem orbitCount_three_seven_consistency :
-    6 * reprCount 21 = reprCount 3 * reprCount 7 := by
-  rw [reprCount_twentyone, reprCount_three, reprCount_seven]
-
-theorem orbitCount_coprimality_load_bearing :
-    OrbitCountMultiplicative ∧
-      ¬(∀ m n : ℕ, 6 * reprCount (m * n) = reprCount m * reprCount n) :=
-  ⟨HexInt.orbitCountMultiplicative_holds, orbitCountMultiplicative_not_without_coprime⟩
-
 end FLT.AnalyticCore
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.HexInt"
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.HexInt"
@@ -1888,38 +1276,6 @@ theorem representationCountAgrees_iff_reprCountEqCoeffE1Chi3 :
 theorem representationCountAgrees_of_reprCountEqCoeffE1Chi3
     (h : ReprCountEqCoeffE1Chi3) : LatticeSum.RepresentationCountAgrees :=
   representationCountAgrees_iff_reprCountEqCoeffE1Chi3.mpr h
-
-theorem representationCountAgrees_of_splitPrimePowCount
-    (hsplit : SplitPrimePowCount) : LatticeSum.RepresentationCountAgrees :=
-  representationCountAgrees_of_reprCountEqCoeffE1Chi3
-    (reprCountEqCoeffE1Chi3_of_splitPrimePowCount hsplit)
-
-theorem latticeSum_eq_e1Chi3_qSeries_of_reprCount
-    (h : ReprCountEqCoeffE1Chi3) (z : UpperHalfPlane) :
-    LatticeSum.latticeSum z
-      = ∑' n : ℕ, ((PowerSeries.coeff n e1Chi3 : ℤ) : ℂ) *
-          Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (z : ℂ)) :=
-  LatticeSum.latticeSum_eq_e1Chi3_qSeries
-    (representationCountAgrees_of_reprCountEqCoeffE1Chi3 h) z
-
-theorem repCount_one_two_routes :
-    LatticeSum.repCount 1 = reprCount 1 ∧ LatticeSum.repCount 1 = 6 ∧ reprCount 1 = 6 :=
-  ⟨repCount_eq_reprCount 1, LatticeSum.repCount_one, reprCount_one⟩
-
-theorem latticeSum_repCount_seven : LatticeSum.repCount 7 = 12 := by
-  rw [repCount_eq_reprCount]
-  exact reprCount_seven
-
-theorem latticeSum_repCount_thirteen : LatticeSum.repCount 13 = 12 := by
-  rw [repCount_eq_reprCount]
-  exact reprCount_thirteen
-
-theorem representationCountAgrees_on_table :
-    ∀ n ∈ ({0, 1, 2, 3, 4, 7, 13} : Finset ℕ),
-      (LatticeSum.repCount n : ℤ) = PowerSeries.coeff n e1Chi3 := by
-  intro n hn
-  rw [repCount_eq_reprCount]
-  exact reprCountEqCoeffE1Chi3_on_table n hn
 
 end FLT.AnalyticCore
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.HexInt"
@@ -2409,22 +1765,6 @@ theorem splitPrimePowCount : SplitPrimePowCount := by
 theorem reprCountEqCoeffE1Chi3 : ReprCountEqCoeffE1Chi3 :=
   reprCountEqCoeffE1Chi3_of_residuals HexInt.orbitCountMultiplicative_holds
     splitPrimePowCount
-
-theorem reprCount_seven_of_split : reprCount 7 = 12 :=
-  reprCount_eq_twelve_of_split (by norm_num) (by norm_num)
-
-theorem reprCount_thirteen_of_split : reprCount 13 = 12 :=
-  reprCount_eq_twelve_of_split (by norm_num) (by norm_num)
-
-theorem hexForm_two_one : hexForm 2 1 = 7 := by decide
-
-theorem not_exists_hexForm_eq_two : ¬∃ x y : ℤ, hexForm x y = ((2 : ℕ) : ℤ) := by
-  rintro ⟨x, y, hxy⟩
-  have hmem : ((x : ℤ), (y : ℤ)) ∈ reprSols 2 := mem_reprSols_iff.mpr hxy
-  have h2 : (reprSols 2).card = 0 := reprCount_two
-  rw [Finset.card_eq_zero] at h2
-  rw [h2] at hmem
-  exact absurd hmem (Finset.notMem_empty _)
 
 end FLT.AnalyticCore
 p2m_reactivate "P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.EisensteinWeightOne P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.LatticeSum P2MW.S_EisensteinWeightOne_tsum_coeff_e1Chi3_mul_exp_eq_tsum_exp_hexagonal.S17E1.FLT.AnalyticCore.HexInt"

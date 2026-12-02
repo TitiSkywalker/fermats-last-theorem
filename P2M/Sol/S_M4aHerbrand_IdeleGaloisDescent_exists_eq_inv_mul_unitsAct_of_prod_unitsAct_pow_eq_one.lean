@@ -208,10 +208,6 @@ noncomputable def prFin (w : HeightOneSpectrum (𝓞 L)) :
           τ • ((Additive.toMul x : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).2 w
         rw [act_snd_apply_of_mem L E D' w τ τ.2, PlaceDecomp.smul_def] }
 
-theorem prFin_apply (w : HeightOneSpectrum (𝓞 L)) (x : (AdeleRing (𝓞 L) L)ˣ) :
-    letI := ideleAction L E D'
-    (prFin L E D' w).hom (Additive.ofMul x) = Additive.ofMul (finPart w x) := rfl
-
 noncomputable def prInf (v : InfinitePlace L) :
     letI := ideleAction L E D'
     (Rep.res (InfPlaceDecomp.decomp E L v).subtype (Rep.ofMulDistribMulAction (L ≃ₐ[E] L) (AdeleRing (𝓞 L) L)ˣ) ⟶
@@ -229,11 +225,6 @@ noncomputable def prInf (v : InfinitePlace L) :
         show ((D'.act τ (Additive.toMul x : (AdeleRing (𝓞 L) L)ˣ)).1 v : v.Completion) =
           τ • ((Additive.toMul x : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).1 v
         rw [act_fst_apply_of_mem L E D' v τ τ.2, InfPlaceDecomp.smul_def] }
-
-theorem prInf_apply (v : InfinitePlace L) (x : (AdeleRing (𝓞 L) L)ˣ) :
-    letI := ideleAction L E D'
-    (prInf L E D' v).hom (Additive.ofMul x) =
-      Additive.ofMul (Units.map (Pi.evalMonoidHom (fun u : InfinitePlace L => u.Completion) v) (infPart x)) := rfl
 
 theorem subsingleton_H1_ideles [IsGalois E L] :
     letI := ideleAction L E D'
@@ -267,10 +258,6 @@ noncomputable def restrictDescent (E : Type) [Field E] [Algebra E L] (φ : (L �
     show D.act (φ τ) (algebraMap L _ x) = _
     rw [D.compat, hφ]
   continuous_act τ := D.continuous_act (φ τ)
-
-theorem restrictDescent_unitsAct (E : Type) [Field E] [Algebra E L] (φ : (L ≃ₐ[E] L) →* (L ≃ₐ[K] L))
-    (hφ : ∀ τ x, (φ τ) x = τ x) (τ : L ≃ₐ[E] L) (x : (AdeleRing (𝓞 L) L)ˣ) :
-    (restrictDescent K L D E φ hφ).unitsAct τ x = D.unitsAct (φ τ) x := rfl
 
 theorem main (u : (AdeleRing (𝓞 L) L)ˣ)
     (hu : ∏ k ∈ Finset.range (orderOf σ), D.unitsAct (σ ^ k) u = 1) :

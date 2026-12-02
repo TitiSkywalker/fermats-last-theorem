@@ -120,10 +120,6 @@ def dmod (v : HeightOneSpectrum (𝓞 ℚ)) (g : GL (Fin 2) (v.adicCompletion �
 theorem dmod_nonneg (v : HeightOneSpectrum (𝓞 ℚ)) (g : GL (Fin 2) (v.adicCompletion ℚ)) : 0 ≤ dmod v g :=
   NNReal.coe_nonneg _
 
-theorem dmod_pos (v : HeightOneSpectrum (𝓞 ℚ)) (g : GL (Fin 2) (v.adicCompletion ℚ)) : 0 < dmod v g := by
-  unfold dmod
-  exact_mod_cast modulus_pos (Units.ne_zero _)
-
 theorem dmod_mul (v : HeightOneSpectrum (𝓞 ℚ)) (g h : GL (Fin 2) (v.adicCompletion ℚ)) :
     dmod v (g * h) = dmod v g * dmod v h := by
   unfold dmod

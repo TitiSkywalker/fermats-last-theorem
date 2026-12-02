@@ -46,13 +46,6 @@ scoped instance lc_GL : LocallyCompactSpace (GL (Fin 2) ℂ) := by
     inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → ℂ))
   exact Units.isClosedEmbedding_embedProduct.locallyCompactSpace
 
-theorem continuous_glEntry (i j : Fin 2) :
-    Continuous fun g : GL (Fin 2) ℂ => (g : Matrix (Fin 2) (Fin 2) ℂ) i j :=
-  isEmbedding_glVal.continuous.matrix_elem i j
-
-theorem continuous_glDet : Continuous fun g : GL (Fin 2) ℂ => (g : Matrix (Fin 2) (Fin 2) ℂ).det :=
-  isEmbedding_glVal.continuous.matrix_det
-
 def glOf (A : Fin 2 → Fin 2 → ℂ) : GL (Fin 2) ℂ :=
   if h : (Matrix.of A).det ≠ 0 then Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of A) h else 1
 
@@ -146,10 +139,6 @@ def ridLinv : ℂ →ₗ[ℝ] (ℂ ⊗[ℝ] ℝ) where
 theorem ridE_ridLinv (z : ℂ) : ridE (ridLinv z) = z := by
   show ridE (z ⊗ₜ[ℝ] (1 : ℝ)) = z
   rw [ridE_tmul, one_smul]
-
-theorem ridLinv_ridE (x : ℂ ⊗[ℝ] ℝ) : ridLinv (ridE x) = x := by
-  apply ridE.injective
-  rw [ridE_ridLinv]
 
 theorem continuous_ridE : Continuous ridE := by
   haveI : ContinuousSMul ℝ ℂ := inferInstance
@@ -295,14 +284,6 @@ theorem norm_exp_mul_I (ξ : ℝ) : ‖Complex.exp (ξ * Complex.I)‖ = 1 := Co
 
 theorem normSq_exp_mul_I (ξ : ℝ) : Complex.normSq (Complex.exp (ξ * Complex.I)) = 1 := by
   rw [Complex.normSq_eq_norm_sq, norm_exp_mul_I, one_pow]
-
-theorem normSq_det_unitaryElt (ψ η ξ₁ ξ₂ : ℝ) :
-    Complex.normSq ((unitaryElt ψ η ξ₁ ξ₂ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
-  rw [det_unitaryElt, map_pow, normSq_exp_mul_I, one_pow]
-
-theorem norm_det_unitaryElt (ψ η ξ₁ ξ₂ : ℝ) :
-    ‖((unitaryElt ψ η ξ₁ ξ₂ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ).det‖ = 1 := by
-  rw [det_unitaryElt, norm_pow, norm_exp_mul_I, one_pow]
 
 theorem coe_twistedSplitElt (a₁ a₂ : ℝ) (v : ℂ) (h : 0 < a₁ ∧ 0 < a₂) :
     ((twistedSplitElt a₁ a₂ v h : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) =

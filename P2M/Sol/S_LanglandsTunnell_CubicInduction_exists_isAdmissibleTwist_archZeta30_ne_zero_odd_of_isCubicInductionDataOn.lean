@@ -130,21 +130,11 @@ private theorem _root_.LanglandsTunnell.CubicInduction.ArchNonvanishing.ofReal_o
   rw [map_one]
 
 p2m_export "LanglandsTunnell.CubicInduction.ArchNonvanishing" "ofReal_one"
-theorem realCoord_ofReal (r : ℝ) : realCoord (ofReal r) = r := by
-  rw [realCoord_apply]
-  show InfinitePlace.Completion.extensionEmbeddingOfIsReal Rat.isReal_infinitePlace
-      ((InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal Rat.infinitePlace)).symm r) = r
-  exact (InfinitePlace.Completion.ringEquivRealOfIsReal _).apply_symm_apply r
-
 def unitOfReal (y : ℝ) (hy : y ≠ 0) : (InfiniteAdeleRing ℚ)ˣ where
   val := ofReal y
   inv := ofReal y⁻¹
   val_inv := by rw [← ofReal_mul, mul_inv_cancel₀ hy, ofReal_one]
   inv_val := by rw [← ofReal_mul, inv_mul_cancel₀ hy, ofReal_one]
-
-theorem unitOfReal_realCoord (z : (InfiniteAdeleRing ℚ)ˣ) :
-    unitOfReal (realCoord (z : InfiniteAdeleRing ℚ)) ((z.isUnit.map realCoord).ne_zero) = z :=
-  Units.ext (ofReal_realCoord _)
 
 end LanglandsTunnell.CubicInduction.ArchNonvanishing
 
@@ -226,15 +216,6 @@ theorem continuous_iotaGL_diagUnitGL2 {A : Type*} [CommRing A] [TopologicalSpace
 theorem continuousOn_lineFn (hW : Continuous W) : ContinuousOn (lineFn W g) ({0}ᶜ : Set ℝ) :=
   (hW.comp ((continuous_iotaGL_diagUnitGL2.mul continuous_const))).continuousOn.comp
     continuousOn_unitOfReal' (mapsTo_univ _ _)
-
-theorem continuousAt_lineFn (hW : Continuous W) {y : ℝ} (hy : y ≠ 0) : ContinuousAt (lineFn W g) y :=
-  (continuousOn_lineFn W g hW).continuousAt (isOpen_compl_singleton.mem_nhds hy)
-
-def evenFn (t : ℝ) : ℂ := lineFn W g t + lineFn W g (-t)
-
-theorem continuousAt_evenFn (hW : Continuous W) {t : ℝ} (ht : 0 < t) : ContinuousAt (evenFn W g) t :=
-  (continuousAt_lineFn W g hW ht.ne').add
-    ((continuousAt_lineFn W g hW (neg_ne_zero.mpr ht.ne')).comp (continuous_neg.continuousAt))
 
 def sgnC (y : ℝ) : ℂ := ((y : ℝ) : ℂ) / ((|y| : ℝ) : ℂ)
 

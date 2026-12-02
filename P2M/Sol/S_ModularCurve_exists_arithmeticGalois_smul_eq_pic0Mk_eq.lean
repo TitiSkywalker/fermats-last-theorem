@@ -346,8 +346,6 @@ def fixAut (σ : ↥I) : Fix N I H ≃+* Fix N I H where
   map_mul' x y := Subtype.ext (smul_mul' _ _ _)
   map_add' x y := Subtype.ext (smul_add _ _ _)
 
-theorem fixAut_apply (σ : ↥I) (x : Fix N I H) : ((fixAut N I H σ x : Fix N I H) : Fb N) = gal N (σ : Gal) • (x : Fb N) := rfl
-
 def psi : ↥I →* (Fix N I H ≃+* Fix N I H) where
   toFun := fixAut N I H
   map_one' := RingEquiv.ext fun x => Subtype.ext (by
@@ -371,8 +369,6 @@ theorem finite_range_psi [H.FiniteIndex] : Finite (psi N I H).range := by
 abbrev Q : Subgroup (Fix N I H ≃+* Fix N I H) := (psi N I H).range
 
 abbrev Kf : Subfield (Fix N I H) := FixedPoints.subfield ↥(Q N I H) (Fix N I H)
-
-theorem Q_smul_def (γ : ↥(Q N I H)) (x : Fix N I H) : γ • x = (γ : Fix N I H ≃+* Fix N I H) x := rfl
 
 def artin [H.FiniteIndex] :
     haveI := finite_range_psi N I H

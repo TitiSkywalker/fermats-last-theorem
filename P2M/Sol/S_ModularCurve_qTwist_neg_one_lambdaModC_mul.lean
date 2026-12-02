@@ -28,15 +28,6 @@ variable {n a b : ℤ} {x y : LaurentSeries R}
 
 theorem mono {m : ℤ} (h : m ≤ n) (hx : SuppGE n x) : SuppGE m x := fun k hk => hx k (lt_of_lt_of_le hk h)
 
-theorem add (hx : SuppGE n x) (hy : SuppGE n y) : SuppGE n (x + y) :=
-  fun k hk => by rw [HahnSeries.coeff_add, hx k hk, hy k hk, add_zero]
-
-theorem neg (hx : SuppGE n x) : SuppGE n (-x) :=
-  fun k hk => by rw [HahnSeries.coeff_neg, hx k hk, neg_zero]
-
-theorem sub (hx : SuppGE n x) (hy : SuppGE n y) : SuppGE n (x - y) := by
-  rw [sub_eq_add_neg]; exact hx.add hy.neg
-
 theorem single' (m : ℤ) (r : R) : SuppGE m (HahnSeries.single m r) :=
   fun k hk => HahnSeries.coeff_single_of_ne (ne_of_lt hk)
 
@@ -128,9 +119,6 @@ theorem coeff_C_zero (r : R) : (HahnSeries.C r : LaurentSeries R).coeff 0 = r :=
 theorem coeff_one_zero : (1 : LaurentSeries R).coeff 0 = 1 := by
   have h := coeff_C_zero (1 : R); rwa [map_one] at h
 
-theorem coeff_ofNat_zero (m : ℕ) [m.AtLeastTwo] : (OfNat.ofNat m : LaurentSeries R).coeff 0 = (OfNat.ofNat m : R) := by
-  have h := coeff_C_zero (R := R) (OfNat.ofNat m); rwa [map_ofNat] at h
-
 theorem coeff_zero_of_suppGE_one {x : LaurentSeries R} (hx : SuppGE 1 x) : x.coeff 0 = 0 := hx 0 zero_lt_one
 
 end Supp
@@ -185,48 +173,9 @@ theorem coeff_mu_one : (lambdaModC ℚ).coeff 1 = 1 := by
   show (laurentMap (Int.castRingHom ℚ) lambdaInt).coeff 1 = 1
   rw [laurentMap_coeff, suppGE_lambdaInt_and_coeff.2, map_one]
 
-theorem coeff_mu_zero : (lambdaModC ℚ).coeff 0 = 0 := suppGE_mu 0 zero_lt_one
-
 end Expansions
 
 section MuPowers
-
-theorem coeff_pow_of_suppGE {R : Type*} [CommRing R] {a : ℤ} {x : LaurentSeries R} (hx : SuppGE a x) :
-    ∀ m : ℕ, (x ^ m).coeff (m * a) = (x.coeff a) ^ m
-  | 0 => by
-      rw [pow_zero, pow_zero, Nat.cast_zero, zero_mul]
-      exact coeff_one_zero
-  | m + 1 => by
-      rw [pow_succ, pow_succ, ← coeff_pow_of_suppGE hx m, Nat.cast_succ, add_mul, one_mul]
-      exact coeff_mul_of_suppGE (hx.pow m) hx
-
-theorem suppGE_mu_pow (i : ℕ) : SuppGE (i : ℤ) (lambdaModC ℚ ^ i) := by
-  simpa using suppGE_mu.pow i
-
-theorem coeff_mu_pow_self (i : ℕ) : (lambdaModC ℚ ^ i).coeff (i : ℤ) = 1 := by
-  have h := coeff_pow_of_suppGE suppGE_mu i
-  rw [mul_one] at h
-  rw [h, coeff_mu_one, one_pow]
-
-theorem coeff_mu_pow_int (i : ℕ) (n : ℤ) : (lambdaModC ℚ ^ i).coeff n = ((lambdaInt ^ i).coeff n : ℚ) := by
-  rw [lambdaModC, ← map_pow, laurentMap_coeff]
-  rfl
-
-theorem algebraMap_laurentSeries_eq_single (c : ℚ) :
-    algebraMap ℚ (LaurentSeries ℚ) c = HahnSeries.single 0 c := by
-  have h1 : algebraMap ℚ (PowerSeries ℚ) c = PowerSeries.C c := by simp
-  rw [HahnSeries.algebraMap_apply', h1, HahnSeries.ofPowerSeries_C]
-  rfl
-
-theorem coeff_aeval_mu (P : Polynomial ℚ) (k : ℕ) :
-    (Polynomial.aeval (lambdaModC ℚ) P).coeff (k : ℤ)
-      = ∑ i ∈ Finset.range (P.natDegree + 1), P.coeff i * (lambdaModC ℚ ^ i).coeff (k : ℤ) := by
-  rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum_range, HahnSeries.coeff_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_zero_mul]
-
-theorem coeff_mu_pow_of_lt {i : ℕ} {k : ℤ} (hk : k < i) : (lambdaModC ℚ ^ i).coeff k = 0 :=
-  suppGE_mu_pow i k hk
 
 end MuPowers
 

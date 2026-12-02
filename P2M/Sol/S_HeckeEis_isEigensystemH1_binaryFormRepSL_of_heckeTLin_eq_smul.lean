@@ -68,20 +68,6 @@ theorem heckeH1_mk (ha : IsCompat N ℓ ρ a) (z : ↥(coeffCocycles ρ)) :
 theorem isCoeffHeckeOnH1_heckeH1 (ha : IsCompat N ℓ ρ a) : IsCoeffHeckeOnH1 N ℓ ρ a (heckeH1 ha) :=
   fun z => ⟨heckeZ1 ha z, rfl, rfl⟩
 
-theorem unique_of_isCoeffHeckeOnH1 {T T' : coeffH1 ρ →ₗ[K] coeffH1 ρ} (hT : IsCoeffHeckeOnH1 N ℓ ρ a T)
-    (hT' : IsCoeffHeckeOnH1 N ℓ ρ a T') : T = T' := by
-  refine LinearMap.ext fun x => ?_
-  obtain ⟨z, rfl⟩ := coeffH1Mk_surjective ρ x
-  obtain ⟨w, hw, hTw⟩ := hT z
-  obtain ⟨w', hw', hTw'⟩ := hT' z
-  rw [hTw, hTw']
-  congr 1
-  exact Subtype.ext (hw.trans hw'.symm)
-
-theorem eq_heckeH1_of_isCoeffHeckeOnH1 (ha : IsCompat N ℓ ρ a) {T : coeffH1 ρ →ₗ[K] coeffH1 ρ}
-    (hT : IsCoeffHeckeOnH1 N ℓ ρ a T) : T = heckeH1 ha :=
-  unique_of_isCoeffHeckeOnH1 hT (isCoeffHeckeOnH1_heckeH1 ha)
-
 theorem coeffH1Mk_eq_iff (z w : ↥(coeffCocycles ρ)) :
     coeffH1Mk ρ z = coeffH1Mk ρ w ↔ (z : Gamma0 N → V) - w ∈ coeffCoboundaries ρ :=
   (Submodule.Quotient.eq _).trans Submodule.mem_comap

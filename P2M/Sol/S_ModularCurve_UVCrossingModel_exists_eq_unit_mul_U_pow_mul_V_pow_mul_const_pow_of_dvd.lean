@@ -41,9 +41,6 @@ theorem α_rel (c : D) : α c ^ 2 - ι c PowerSeries.X * α c + ι c (PowerSerie
   rw [AdjoinRoot.mk_self, aeval_CLQ, AdjoinRoot.algebraMap_eq] at h
   exact h
 
-theorem α_sq (c : D) : α c ^ 2 = ι c PowerSeries.X * α c - ι c (PowerSeries.C c) := by
-  have := α_rel c; linear_combination this
-
 theorem α_mul_conj (c : D) : α c * (ι c PowerSeries.X - α c) = ι c (PowerSeries.C c) := by
   have := α_rel c; linear_combination -this
 
@@ -112,9 +109,6 @@ noncomputable abbrev bar (ϖ : D) : PowerSeries D →+* PowerSeries (D ⧸ Ideal
 
 theorem bar_C (ϖ : D) : bar ϖ (PowerSeries.C ϖ) = 0 := by
   rw [PowerSeries.map_C, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self ϖ), map_zero]
-
-theorem bar_C_pow (ϖ : D) {e : ℕ} (he : 1 ≤ e) : bar ϖ (PowerSeries.C (ϖ ^ e)) = 0 := by
-  rw [map_pow, map_pow, bar_C, zero_pow (by omega)]
 
 theorem bar_X (ϖ : D) : bar ϖ PowerSeries.X = PowerSeries.X := PowerSeries.map_X _
 

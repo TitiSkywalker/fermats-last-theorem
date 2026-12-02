@@ -41,13 +41,6 @@ theorem mem_fixedField_zpowers {F E : Type*} [Field F] [Field E] [Algebra F E] (
     have : (g⁻¹ : E ≃ₐ[F] E) x = x := hsymm
     rw [this]; exact ih
 
-theorem coeffEmb_injective (L : Type*) [Field L] [Algebra ℚ L] : Function.Injective (coeffEmb L) := by
-  intro x y h
-  ext k
-  have := congrArg (fun s : LaurentSeries L => s.coeff k) h
-  simp only [coeffEmb_coeff] at this
-  exact (algebraMap ℚ L).injective this
-
 theorem coeffMap_qExpand {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (N : ℕ) [NeZero N] (x : LaurentSeries R) :
     coeffMap f (qExpand R N x) = qExpand S N (coeffMap f x) := by
   ext k

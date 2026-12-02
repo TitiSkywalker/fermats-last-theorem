@@ -52,20 +52,10 @@ theorem dens_eq (δ : (AdeleRing (𝓞 K) K)ˣ) :
   unfold dens NumberField.TateGlobal.ideleNorm
   rw [← NNReal.coe_inv, ENNReal.ofReal_coe_nnreal, ENNReal.coe_inv hpos]
 
-theorem dens_ne_top (δ : (AdeleRing (𝓞 K) K)ˣ) : dens K δ ≠ ⊤ := ENNReal.ofReal_ne_top
-
-theorem dens_ne_zero (δ : (AdeleRing (𝓞 K) K)ˣ) : dens K δ ≠ 0 := by
-  rw [dens_eq]; exact ENNReal.inv_ne_zero.mpr ENNReal.coe_ne_top
-
 theorem dens_mul (d δ : (AdeleRing (𝓞 K) K)ˣ) :
     dens K (d * δ) = ((distribHaarChar (AdeleRing (𝓞 K) K) d : ℝ≥0) : ℝ≥0∞)⁻¹ * dens K δ := by
   rw [dens_eq, dens_eq, map_mul, ENNReal.coe_mul,
     ENNReal.mul_inv (Or.inr ENNReal.coe_ne_top) (Or.inl ENNReal.coe_ne_top)]
-
-theorem measurable_dens : Measurable (dens K) := by
-  unfold dens
-  exact ENNReal.measurable_ofReal.comp
-    (NumberField.TateGlobal.continuous_ideleNorm K).measurable.inv
 
 theorem map_mul_left_withDensity (ν : Measure (AdeleRing (𝓞 K) K)ˣ) [ν.IsHaarMeasure]
     (d : (AdeleRing (𝓞 K) K)ˣ) :

@@ -49,13 +49,6 @@ section OldNew
 
 variable (N q : ℕ) [NeZero N] [NeZero q] (p : ℕ) [Fact p.Prime]
 
-def vpDegeneracyPush (i : Fin 2) :
-    RationalTateModule p (JZero (N * q)) →ₗ[ℚ_[p]] RationalTateModule p (JZero N) :=
-  vpMap p (degeneracyPushforwardPair N q i)
-
-def newPartVp : Submodule ℚ_[p] (RationalTateModule p (JZero (N * q))) :=
-  LinearMap.ker (vpDegeneracyPush N q p 0) ⊓ LinearMap.ker (vpDegeneracyPush N q p 1)
-
 end OldNew
 
 section OldNewPull
@@ -93,54 +86,6 @@ def degeneracyPullbackPair : Fin 2 → (JZero N →+ JZero (N * q)) :=
         h.snd.snd.snd.2
       Pic0.pullbackHom _]
   else 0
-
-def HeckeTransposeInputsAlong : Prop :=
-  ∃ (hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q)
-    (_ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q)
-    (_ : HasPrincipalDivisors (AlgebraicClosure ℚ)
-      (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull (N * q))))
-    (hfin : FiniteAlong (AlgebraicClosure ℚ) (heckeBetaBar (AlgebraicClosure ℚ) N q)),
-    FundamentalIdentityAlong (AlgebraicClosure ℚ) (heckeAlphaBar (AlgebraicClosure ℚ) N q) hα ∧
-      NormFormulaAlong (AlgebraicClosure ℚ) (heckeBetaBar (AlgebraicClosure ℚ) N q) hfin
-
-open Classical in
-
-def heckeOperatorTransposeAlong : JZero N →+ JZero N :=
-  if h : HeckeTransposeInputsAlong N q then
-    haveI := h.snd.snd.fst
-    heckePic0BarTranspose h.fst h.snd.fst h.snd.snd.snd.snd.1 h.snd.snd.snd.fst
-      h.snd.snd.snd.snd.2
-  else 0
-
-def vpDegeneracyPull (i : Fin 2) :
-    RationalTateModule p (JZero N) →ₗ[ℚ_[p]] RationalTateModule p (JZero (N * q)) :=
-  vpMap p (degeneracyPullbackPair N q i)
-
-def vpJointPush :
-    RationalTateModule p (JZero (N * q)) →ₗ[ℚ_[p]]
-      RationalTateModule p (JZero N) × RationalTateModule p (JZero N) :=
-  LinearMap.prod (vpDegeneracyPush N q p 0) (vpDegeneracyPush N q p 1)
-
-def vpJointPull :
-    RationalTateModule p (JZero N) × RationalTateModule p (JZero N) →ₗ[ℚ_[p]]
-      RationalTateModule p (JZero (N * q)) :=
-  LinearMap.coprod (vpDegeneracyPull N q p 0) (vpDegeneracyPull N q p 1)
-
-def oldPartVp : Submodule ℚ_[p] (RationalTateModule p (JZero (N * q))) :=
-  LinearMap.range (vpJointPull N q p)
-
-def oldNewGramVp :
-    Module.End ℚ_[p]
-      (RationalTateModule p (JZero N) × RationalTateModule p (JZero N)) :=
-  (vpJointPush N q p).comp (vpJointPull N q p)
-
-theorem ker_vpJointPush : LinearMap.ker (vpJointPush N q p) = newPartVp N q p :=
-  LinearMap.ker_prod _ _
-
-theorem oldPartVp_eq_sup :
-    oldPartVp N q p =
-      LinearMap.range (vpDegeneracyPull N q p 0) ⊔ LinearMap.range (vpDegeneracyPull N q p 1) :=
-  LinearMap.range_coprod _ _
 
 end OldNewPull
 

@@ -66,26 +66,6 @@ theorem isPrincipal_of_isPrincipal_pow_of_coprime
     refine ⟨?_, orderOf_dvd_card⟩
     rwa [orderOf_dvd_iff_pow_eq_one, ← map_pow, SubmonoidClass.mk_pow]
 
-set_option backward.isDefEq.respectTransparency false in
-
-theorem isRegularPrime_three :
-    haveI : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
-    IsRegularPrime 3 := by
-  rw [IsRegularPrime, IsRegularNumber]
-  convert coprime_one_right _
-  exact classNumber_eq_one_iff.2
-    (IsCyclotomicExtension.Rat.three_pid (CyclotomicField _ ℚ))
-
-set_option backward.isDefEq.respectTransparency false in
-
-theorem isRegularPrime_five :
-    haveI : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
-    IsRegularPrime 5 := by
-  rw [IsRegularPrime, IsRegularNumber]
-  convert coprime_one_right _
-  exact classNumber_eq_one_iff.2
-    (IsCyclotomicExtension.Rat.five_pid (CyclotomicField _ ℚ))
-
 end Port_FLT_Deep_RegularPrimes_lean
 
 section Port_FLT_Deep_Regular_FinpFarm_lean

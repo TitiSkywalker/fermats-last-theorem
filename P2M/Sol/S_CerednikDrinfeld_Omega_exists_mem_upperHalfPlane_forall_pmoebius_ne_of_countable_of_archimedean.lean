@@ -40,18 +40,6 @@ theorem v_term_le (ϖ : PseudoUniformizer K₀ K) (ε ε' : ℕ → Bool) (k : �
       Valued.v (algebraMap K₀ K ϖ.ϖ) ^ k := by
   split_ifs <;> simp [map_pow]
 
-theorem v_u_sub_u_le (ϖ : PseudoUniformizer K₀ K) (ε ε' : ℕ → Bool) {m n : ℕ} (hmn : m ≤ n)
-    (h : ∀ k < m, ε k = ε' k) :
-    Valued.v (u ϖ ε n - u ϖ ε' n) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ^ m := by
-  unfold u
-  rw [← Finset.sum_sub_distrib, ← Finset.sum_range_add_sum_Ico _ hmn]
-  have h0 : ∑ k ∈ Finset.range m, ((if ε k then algebraMap K₀ K ϖ.ϖ ^ k else 0) -
-      (if ε' k then algebraMap K₀ K ϖ.ϖ ^ k else 0)) = 0 :=
-    Finset.sum_eq_zero fun k hk => by rw [h k (Finset.mem_range.1 hk), sub_self]
-  rw [h0, zero_add]
-  refine Valuation.map_sum_le _ fun k hk => (v_term_le ϖ ε ε' k).trans ?_
-  exact pow_le_pow_right_of_le_one' ϖ.lt_one.le (Finset.mem_Ico.1 hk).1
-
 theorem v_u_sub_u_self_le (ϖ : PseudoUniformizer K₀ K) (ε : ℕ → Bool) {m n : ℕ} (hmn : m ≤ n) :
     Valued.v (u ϖ ε n - u ϖ ε m) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ^ m := by
   unfold u

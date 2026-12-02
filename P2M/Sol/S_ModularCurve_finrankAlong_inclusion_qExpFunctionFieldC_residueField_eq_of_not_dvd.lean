@@ -329,9 +329,6 @@ def qExpAlg (K : Type*) [Field K] (n : ℕ) [NeZero n] : LaurentSeries K →ₐ[
     show qExpand K n (algebraMap K (LaurentSeries K) c) = algebraMap K (LaurentSeries K) c
     rw [algebraMap_laurentSeries_eq_single, qExpand_single, mul_zero]
 
-theorem qExpAlg_apply (K : Type*) [Field K] (n : ℕ) [NeZero n] (f : LaurentSeries K) :
-    qExpAlg K n f = qExpand K n f := rfl
-
 theorem map_qExpand_le : (Fb : IntermediateField kP (LaurentSeries kP)).map (qExpAlg kP ℓ) ≤ Eb := by
   haveI : (CongruenceSubgroup.Gamma1 M).FiniteIndex := inferInstance
   have hsub := ModularCurve.qExpand_image_intFormRatiosC_subset kP (T_mem_Gamma1 M) ℓ (cocycle M ℓ)

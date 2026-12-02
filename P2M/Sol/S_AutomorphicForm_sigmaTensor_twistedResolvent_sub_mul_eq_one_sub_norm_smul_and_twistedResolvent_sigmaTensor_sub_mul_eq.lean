@@ -27,8 +27,6 @@ def gLin (g : L ≃ₐ[K] L) : (L ⊗[K] A) →ₗ[A] (L ⊗[K] A) where
       rw [Algebra.TensorProduct.map_tmul, map_one]; rfl
     simp only [Algebra.smul_def, TensorProduct.RightActions.algebraMap_eval, RingHom.id_apply, map_mul, h1]
 
-theorem gLin_apply (g : L ≃ₐ[K] L) (y : L ⊗[K] A) : gLin K L A g y = AutomorphicForm.sigmaTensor K L A g y := rfl
-
 theorem sigmaTensor_mul (g h : L ≃ₐ[K] L) (y : L ⊗[K] A) :
     AutomorphicForm.sigmaTensor K L A g (AutomorphicForm.sigmaTensor K L A h y) =
       AutomorphicForm.sigmaTensor K L A (g * h) y := by

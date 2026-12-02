@@ -204,41 +204,6 @@ theorem pole_mass_eq (x : F) (hx : Transcendental K x)
   rw [← hPdeg, hPdeg']
   exact Finset.sum_congr rfl fun v _ => by rw [hD v]
 
-omit [IsAlgClosed K] [IsCurveOver K F] in
-theorem degree_eq_sum (D : Divisor K F) (hdeg1 : ∀ v : Place K F, v.deg = 1) :
-    Divisor.degree D = ∑ P ∈ D.support, D P := by
-  classical
-  have : D = ∑ P ∈ D.support, Finsupp.single P (D P) := (Finsupp.sum_single D).symm
-  conv_lhs => rw [this]
-  simp only [map_sum, Divisor.degree_single, hdeg1, Nat.cast_one, mul_one]
-
-theorem zero_mass_eq (D : Divisor K F) (hdeg : Divisor.degree D = 0) :
-    ∑ P ∈ D.support with 0 < D P, D P = ∑ P ∈ D.support with D P < 0, (-D P) := by
-  classical
-  have hdeg1 : ∀ v : Place K F, v.deg = 1 := IsCurveOver.forall_deg_eq_one_of_isAlgClosed
-  rw [degree_eq_sum D hdeg1] at hdeg
-  have hsplit : ∑ P ∈ D.support, D P =
-      ∑ P ∈ D.support with 0 < D P, D P + ∑ P ∈ D.support with D P < 0, D P := by
-    rw [← Finset.sum_union]
-    · refine Finset.sum_congr ?_ fun _ _ => rfl
-      ext P
-      simp only [Finset.mem_union, Finset.mem_filter, Finsupp.mem_support_iff]
-      constructor
-      · intro hP
-        rcases lt_trichotomy (D P) 0 with h | h | h
-        · exact Or.inr ⟨hP, h⟩
-        · exact absurd h hP
-        · exact Or.inl ⟨hP, h⟩
-      · rintro (⟨hP, _⟩ | ⟨hP, _⟩) <;> exact hP
-    · rw [Finset.disjoint_left]
-      intro P h1 h2
-      have a := (Finset.mem_filter.mp h1).2
-      have b := (Finset.mem_filter.mp h2).2
-      omega
-  rw [hsplit] at hdeg
-  rw [Finset.sum_neg_distrib]
-  omega
-
 end Mass
 
 end RedInt

@@ -19,8 +19,6 @@ p2m_open "CerednikDrinfeld.Mumford CerednikDrinfeld"
 
 variable {H : Type} [Group H] (K : Subgroup H) {Y : Type} [MulAction H Y]
 
-theorem subgroup_smul (k : ↥K) (y : Y) : k • y = (k : H) • y := rfl
-
 def psi (y₀ : Y) : H ⧸ K → orbitRel.Quotient K Y :=
   Quotient.lift (s := QuotientGroup.leftRel K)
     (fun h : H => (Quotient.mk (orbitRel K Y) (h⁻¹ • y₀) : orbitRel.Quotient K Y))
@@ -206,77 +204,7 @@ theorem width_eq_mul (e' : QuotEdge (↥Γ') 𝒯) (hfin : Finite (stabilizer G 
 section InstA
 variable (d₀ : 𝒯.Dart)
 
-theorem stabilizer_orbitElem (y : ↥(orbit G d₀)) : stabilizer G y = stabilizer G (y : 𝒯.Dart) := by
-  ext g
-  simp only [mem_stabilizer_iff, Subtype.ext_iff, orbit.coe_smul]
-
-variable (Γ') in
-
-def phiA : orbitRel.Quotient (↥Γ') ↥(orbit G d₀) → QuotEdge (↥Γ') 𝒯 :=
-  Quotient.map' (fun y => (y : 𝒯.Dart)) (fun a b h => by
-    obtain ⟨γ, h⟩ := h
-    exact ⟨γ, by rw [← h]; rfl⟩)
-
-theorem phiA_mk (y : ↥(orbit G d₀)) :
-    phiA Γ' d₀ (Quotient.mk (orbitRel (↥Γ') ↥(orbit G d₀)) y) = Quotient.mk (orbitRel (↥Γ') 𝒯.Dart) (y : 𝒯.Dart) := rfl
-
-theorem piq_phiA (O : orbitRel.Quotient (↥Γ') ↥(orbit G d₀)) :
-    piq G Γ' (phiA Γ' d₀ O) = Quotient.mk (orbitRel G 𝒯.Dart) d₀ := by
-  induction O using Quotient.inductionOn with
-  | h y =>
-  rw [phiA_mk, piq_mk]
-  exact Quotient.sound (orbitRel_apply.mpr y.2)
-
-theorem phiA_injective : Function.Injective (phiA Γ' d₀) := by
-  intro O O' h
-  induction O using Quotient.inductionOn with
-  | h y =>
-  induction O' using Quotient.inductionOn with
-  | h y' =>
-  rw [phiA_mk, phiA_mk] at h
-  obtain ⟨γ, hγ⟩ := Quotient.exact h
-  apply Quotient.sound
-  refine ⟨γ, ?_⟩
-  apply Subtype.ext
-  exact hγ
-
-theorem phiA_surjOn [DecidableEq (QuotEdge G 𝒯)] (e' : QuotEdge (↥Γ') 𝒯)
-    (he' : piq G Γ' e' = Quotient.mk (orbitRel G 𝒯.Dart) d₀) :
-    ∃ O, phiA Γ' d₀ O = e' := by
-  have hmem : e'.out ∈ orbit G d₀ := by
-    rw [piq_eq_mk_out] at he'
-    exact orbitRel_apply.mp (Quotient.exact he')
-  refine ⟨Quotient.mk _ ⟨e'.out, hmem⟩, ?_⟩
-  rw [phiA_mk]
-  exact Quotient.out_eq e'
-
 end InstA
-
-theorem sum_nq_fibre_eq_index [Γ'.FiniteIndex] [Fintype (QuotEdge (↥Γ') 𝒯)] [DecidableEq (QuotEdge G 𝒯)]
-    (hfinD : ∀ d : 𝒯.Dart, Finite (stabilizer G d)) (e : QuotEdge G 𝒯) :
-    (∑ e' ∈ Finset.univ.filter (fun e' : QuotEdge (↥Γ') 𝒯 => piq G Γ' e' = e), nq G Γ' e') = Γ'.index := by
-  classical
-
-  have he : e = Quotient.mk (orbitRel G 𝒯.Dart) e.out := (Quotient.out_eq e).symm
-  rw [he]
-  haveI : Fintype (orbitRel.Quotient (↥Γ') ↥(orbit G e.out)) := Fintype.ofInjective _ (phiA_injective e.out)
-  rw [Finset.sum_subtype (Finset.univ.filter (fun e' : QuotEdge (↥Γ') 𝒯 => piq G Γ' e' = Quotient.mk (orbitRel G 𝒯.Dart) e.out))
-      (p := fun e' => piq G Γ' e' = Quotient.mk (orbitRel G 𝒯.Dart) e.out) (fun e' => by simp)]
-  rw [← Fintype.sum_bijective (fun O => (⟨phiA Γ' e.out O, piq_phiA e.out O⟩ :
-        {e' : QuotEdge (↥Γ') 𝒯 // piq G Γ' e' = Quotient.mk (orbitRel G 𝒯.Dart) e.out}))
-      ⟨fun O O' h => phiA_injective e.out (congrArg Subtype.val h),
-       fun t => by
-        obtain ⟨O, hO⟩ := phiA_surjOn e.out t.1 t.2
-        exact ⟨O, Subtype.ext hO⟩⟩
-      (fun O => Γ'.relIndex (stabilizer G O.out)) (fun t => nq G Γ' t.1) ?_]
-  · exact OrbitCount.sum_relIndex_stabilizer_eq_index Γ' ⟨e.out, mem_orbit_self e.out⟩
-      (fun y => by
-        obtain ⟨g, hg⟩ := mem_orbit_iff.mp y.2
-        exact ⟨g, Subtype.ext hg⟩)
-  · intro O
-    show Γ'.relIndex (stabilizer G O.out) = nq G Γ' (phiA Γ' e.out O)
-    conv_rhs => rw [← Quotient.out_eq O, phiA_mk]
-    rw [nq_mk _ (hfinD _), stabilizer_orbitElem]
 
 section InstB
 variable (p : 𝒯.Dart →[G] W) (vt : W) (d₀ : 𝒯.Dart)
@@ -290,8 +218,6 @@ scoped instance mulActionYB : MulAction ↥(stabilizer G vt) (YB p vt d₀) wher
     exact mem_orbit_iff.mpr ⟨(s : G) * g, by rw [mul_smul, hg]⟩⟩
   one_smul y := Subtype.ext (one_smul G y.1)
   mul_smul s t y := Subtype.ext (mul_smul (s : G) (t : G) y.1)
-
-theorem coe_smul_YB (s : ↥(stabilizer G vt)) (y : YB p vt d₀) : ((s • y : YB p vt d₀).1 : 𝒯.Dart) = (s : G) • y.1 := rfl
 
 theorem stabilizer_le_of_YB (y : YB p vt d₀) : stabilizer G y.1 ≤ stabilizer G vt := by
   intro g hg
@@ -562,12 +488,6 @@ def iota [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)]
     ↥(ribbonKernel (quotientDegeneracyData G 𝒯)) →ₗ[ℤ] ↥(ribbonKernel (quotientDegeneracyData (↥Γ') 𝒯)) :=
   ((iota₀ G Γ').domRestrict (ribbonKernel (quotientDegeneracyData G 𝒯))).codRestrict
     (ribbonKernel (quotientDegeneracyData (↥Γ') 𝒯)) (fun x => iota₀_mem hfinV hfinD x)
-
-theorem coe_iota_apply [Fintype (QuotEdge (↥Γ') 𝒯)] [Fintype (QuotEdge G 𝒯)]
-    [DecidableEq (QuotVert G W)] [DecidableEq (QuotVert (↥Γ') W)]
-    (hfinV : ∀ v : W, Finite (stabilizer G v)) (hfinD : ∀ d : 𝒯.Dart, Finite (stabilizer G d))
-    (x : ↥(ribbonKernel (quotientDegeneracyData G 𝒯))) (e' : QuotEdge (↥Γ') 𝒯) :
-    (iota G Γ' hfinV hfinD x : QuotEdge (↥Γ') 𝒯 → ℤ) e' = (nq G Γ' e' : ℤ) * (x : QuotEdge G 𝒯 → ℤ) (piq G Γ' e') := rfl
 
 end I4a
 p2m_reactivate "P2MW.S_CerednikDrinfeld_Mumford_exists_finiteHom_quotientDegeneracyData_of_subgroup.CerednikDrinfeld.Mumford.I4a"

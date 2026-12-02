@@ -36,14 +36,6 @@ noncomputable def classHom (D : IdeleGaloisDescent (𝓞 K) E K)
       rw [hactIK, hactC]
       rfl⟩
 
-theorem classHom_hom_apply (D : IdeleGaloisDescent (𝓞 K) E K)
-    [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ]
-    (hactIK : ∀ (g : K ≃ₐ[E] K) (x : (AdeleRing (𝓞 K) K)ˣ), g • x = D.unitsAct g x)
-    [MulDistribMulAction (K ≃ₐ[E] K) (IdeleClassGroup (𝓞 K) K)]
-    (hactC : ∀ (g : K ≃ₐ[E] K) (c : IdeleClassGroup (𝓞 K) K), g • c = D.classAct g c)
-    (x : (AdeleRing (𝓞 K) K)ˣ) :
-    (classHom D hactIK hactC).hom (Additive.ofMul x) = Additive.ofMul (QuotientGroup.mk x : IdeleClassGroup (𝓞 K) K) := rfl
-
 theorem classHom_hom_jK_hom (D : IdeleGaloisDescent (𝓞 K) E K)
     [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ]
     (hactIK : ∀ (g : K ≃ₐ[E] K) (x : (AdeleRing (𝓞 K) K)ˣ), g • x = D.unitsAct g x)

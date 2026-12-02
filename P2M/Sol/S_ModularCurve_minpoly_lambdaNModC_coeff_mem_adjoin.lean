@@ -140,9 +140,6 @@ theorem coeff_C_zero (r : R) : (HahnSeries.C r : LaurentSeries R).coeff 0 = r :=
 theorem coeff_one_zero : (1 : LaurentSeries R).coeff 0 = 1 := by
   have h := coeff_C_zero (1 : R); rwa [map_one] at h
 
-theorem coeff_ofNat_zero (m : ℕ) [m.AtLeastTwo] : (OfNat.ofNat m : LaurentSeries R).coeff 0 = (OfNat.ofNat m : R) := by
-  have h := coeff_C_zero (R := R) (OfNat.ofNat m); rwa [map_ofNat] at h
-
 theorem coeff_zero_of_suppGE_one {x : LaurentSeries R} (hx : SuppGE 1 x) : x.coeff 0 = 0 := hx 0 zero_lt_one
 
 end Supp
@@ -190,12 +187,6 @@ theorem suppGE_lambdaInt_and_coeff : SuppGE 1 lambdaInt ∧ lambdaInt.coeff 1 = 
 
 theorem suppGE_mu : SuppGE 1 (lambdaModC ℚ) :=
   suppGE_lambdaInt_and_coeff.1.laurentMap' _
-
-theorem coeff_mu_one : (lambdaModC ℚ).coeff 1 = 1 := by
-  show (laurentMap (Int.castRingHom ℚ) lambdaInt).coeff 1 = 1
-  rw [laurentMap_coeff, suppGE_lambdaInt_and_coeff.2, map_one]
-
-theorem coeff_mu_zero : (lambdaModC ℚ).coeff 0 = 0 := suppGE_mu 0 zero_lt_one
 
 theorem suppGE_one_sub : SuppGE 0 (1 - 16 * lambdaModC ℚ) :=
   SuppGE.one'.sub (((SuppGE.ofNat' 16).mul suppGE_mu).mono (by norm_num))

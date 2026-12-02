@@ -187,18 +187,6 @@ scoped instance instBialgebra : Bialgebra R (H ⧸ I) :=
   Bialgebra.ofAlgHom (comul R I) (counit R I) (coassoc R I) (rTensor_counit_comul R I)
     (lTensor_counit_comul R I)
 
-theorem comulAlgHom_eq : comulAlgHom R (H ⧸ I) = comul R I := rfl
-
-theorem counitAlgHom_eq : counitAlgHom R (H ⧸ I) = counit R I := rfl
-
-theorem coalgebra_comul_mk (x : H) :
-    Coalgebra.comul (R := R) (Ideal.Quotient.mk I x) =
-      Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)
-        (Coalgebra.comul (R := R) x) := rfl
-
-theorem coalgebra_counit_mk (x : H) :
-    Coalgebra.counit (R := R) (Ideal.Quotient.mk I x) = Coalgebra.counit (R := R) x := rfl
-
 end HopfIdealQuotient
 p2m_reactivate "P2MW.S_HopfAlgebra_mem_ker_counit_sq_of_map_mem_sq_of_injective_of_forall_pow_prime_eq_zero.Ideal P2MW.S_HopfAlgebra_mem_ker_counit_sq_of_map_mem_sq_of_injective_of_forall_pow_prime_eq_zero.HopfAlgebra.HopfIdealQuotient"
 
@@ -265,16 +253,6 @@ def reprMap {c : C} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr k c ι𝓡) : Coalge
     simp only [TensorProduct.map_tmul]
     rfl
 
-theorem uu_mul_vv : uu ι * vv ι = 1 := by
-  refine WithConv.ext (LinearMap.ext fun c => ?_)
-  let 𝓡 := Coalgebra.Repr.arbitrary k c
-  have h := HopfAlgebra.sum_mul_antipode_eq_algebraMap_counit (reprMap ι 𝓡)
-  show (uu ι * vv ι) c = (1 : E) c
-  rw [Coalgebra.Repr.convMul_apply 𝓡, LinearMap.convOne_apply]
-  simp only [uu_apply, vv_apply]
-  rw [← CoalgHomClass.counit_comp_apply ι c]
-  exact h
-
 theorem vv_mul_uu : vv ι * uu ι = 1 := by
   refine WithConv.ext (LinearMap.ext fun c => ?_)
   let 𝓡 := Coalgebra.Repr.arbitrary k c
@@ -296,8 +274,6 @@ def VV : Submodule k E where
   smul_mem' a f hf c := by
     rw [WithConv.ofConv_smul, LinearMap.smul_apply]
     exact Subalgebra.smul_mem _ (hf c) a
-
-theorem mem_VV_iff (f : E) : f ∈ VV ι ↔ ∀ c, f c ∈ K ι := Iff.rfl
 
 theorem one_mem_VV : (1 : E) ∈ VV ι := fun c => by
   rw [LinearMap.convOne_apply]

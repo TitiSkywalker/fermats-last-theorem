@@ -87,10 +87,6 @@ theorem walk_of_len_le {a b l : ℕ} (h : len a b ≤ l) : walk a b l = b := by
   unfold walk len at *; split_ifs <;> omega
 theorem walk_le (a b l : ℕ) : walk a b l ≤ max a b := by unfold walk; split_ifs <;> omega
 theorem len_le (a b : ℕ) : len a b ≤ max a b := by unfold len; omega
-theorem walk_step (a b l : ℕ) :
-    walk a b l ≤ walk a b (l + 1) + 1 ∧ walk a b (l + 1) ≤ walk a b l + 1 := by
-  unfold walk; split_ifs <;> omega
-
 theorem abs_cast_sub_le_one {p q : ℕ} (h : p ≤ q + 1 ∧ q ≤ p + 1) : |(p : ℝ) - q| ≤ 1 := by
   rw [abs_sub_le_iff]; constructor
   · have : (p : ℝ) ≤ q + 1 := by exact_mod_cast h.1

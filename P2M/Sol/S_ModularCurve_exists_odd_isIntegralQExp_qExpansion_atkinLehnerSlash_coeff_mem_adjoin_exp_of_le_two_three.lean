@@ -23,43 +23,6 @@ theorem one_mem_strictPeriods_Γ1 {N : ℕ} : (1 : ℝ) ∈ (Γ1 N).strictPeriod
 theorem Γ1_le_of_dvd {N N' : ℕ} (h : N ∣ N') : Γ1 N' ≤ Γ1 N :=
   Subgroup.map_mono (ModularCurve.Gamma1_le_of_dvd h)
 
-theorem coeff_mem_of_mul_eq {S : Subfield ℂ} {x a b : PowerSeries ℂ}
-    (hb : ∀ n, b.coeff n ∈ S) (hb0 : b ≠ 0) (ha : ∀ n, a.coeff n ∈ S) (h : x * b = a) :
-    ∀ n, x.coeff n ∈ S := by
-  classical
-  have hex : ∃ r, b.coeff r ≠ 0 := by
-    by_contra hno
-    push Not at hno
-    exact hb0 (PowerSeries.ext fun n => by simpa using hno n)
-  let r := Nat.find hex
-  have hr : b.coeff r ≠ 0 := Nat.find_spec hex
-  have hlt : ∀ j, j < r → b.coeff j = 0 := fun j hj => by
-    have := Nat.find_min hex hj; simpa using this
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    have hn := congrArg (fun s : PowerSeries ℂ => s.coeff (n + r)) h
-    simp only [PowerSeries.coeff_mul] at hn
-    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk] at hn
-    have hsplit : ∑ i ∈ Finset.range (n + r + 1), x.coeff i * b.coeff (n + r - i)
-        = ∑ i ∈ Finset.range (n + 1), x.coeff i * b.coeff (n + r - i) := by
-      have hsub : Finset.range (n + 1) ⊆ Finset.range (n + r + 1) := Finset.range_subset_range.mpr (by omega)
-      rw [← Finset.sum_subset hsub]
-      intro i hi hi'
-      simp only [Finset.mem_range] at hi hi'
-      rw [hlt (n + r - i) (by omega), mul_zero]
-    rw [hsplit, Finset.sum_range_succ, Nat.add_sub_cancel_left] at hn
-    have hxn : x.coeff n = (a.coeff (n + r) - ∑ i ∈ Finset.range n, x.coeff i * b.coeff (n + r - i)) / b.coeff r := by
-      rw [eq_div_iff hr, ← hn]; ring
-    rw [hxn]
-    refine div_mem (sub_mem (ha _) (sum_mem fun i hi => mul_mem (ih i (Finset.mem_range.mp hi)) (hb _))) (hb r)
-
-theorem isIntegralQExp_mul {N : ℕ} {k k' : ℤ} {f : ModularForm (Γ1 N) k} {h : ModularForm (Γ1 N) k'}
-    {r s : PowerSeries ℤ} (hf : ModularCurve.IsIntegralQExp f r) (hh : ModularCurve.IsIntegralQExp h s) :
-    ModularCurve.IsIntegralQExp (f.mul h) (r * s) := by
-  unfold ModularCurve.IsIntegralQExp at *
-  rw [ModularForm.coe_mul, ← ModularForm.coe_mul, ModularForm.qExpansion_mul one_pos one_mem_strictPeriods_Γ1, map_mul, hf, hh]
-
 theorem exists_E1 : ∃ E : ModularForm (Γ1 3) 1, ModularCurve.IsIntegralQExp (⇑E) EisensteinWeightOne.e1Chi3 ∧
     ∀ z : ℍ, E z = ∑' n : ℕ, ((PowerSeries.coeff n EisensteinWeightOne.e1Chi3 : ℤ) : ℂ) *
       Complex.exp (2 * (Real.pi : ℂ) * Complex.I * (n : ℂ) * (z : ℂ)) := by

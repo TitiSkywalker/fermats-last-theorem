@@ -144,12 +144,6 @@ theorem coe_psiGL (g : GL (Fin 2) (L ⊗[K] A)) (i : Fin (Module.finrank K L)) :
 abbrev sigM : Matrix (Fin 2) (Fin 2) (L ⊗[K] A) →+* Matrix (Fin 2) (Fin 2) (L ⊗[K] A) :=
   (sigmaTensor K L A σ).mapMatrix
 
-theorem sigM_apply (X : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) : sigM A σ X = X.map (sigmaTensor K L A σ) := rfl
-
-theorem coe_sigmaGL (g : GL (Fin 2) (L ⊗[K] A)) :
-    ((sigmaGL K L A σ g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
-      sigM A σ (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := rfl
-
 theorem psiM_sigM (X : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) (i : Fin (Module.finrank K L)) :
     psiM A σ ι hdeg hσ (sigM A σ X) i = psiM A σ ι hdeg hσ X (finRotate _ i) := by
   ext p q
@@ -201,14 +195,6 @@ theorem sigM_eq_self_iff (X : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :
     exact (eq_i0_of_forall_finRotate hdeg T hshift i).symm
   · rintro ⟨Y, rfl⟩
     exact sigM_iotaM A σ Y
-
-include σ ι hdeg hσ in
-
-theorem iotaM_injective : Function.Injective (iotaM (K := K) (L := L) A) := by
-  intro Y Y' h
-  have := congrArg (psiM A σ ι hdeg hσ) h
-  rw [psiM_iotaM, psiM_iotaM] at this
-  exact congrFun this (i0 hdeg)
 
 theorem coe_toTensorGL (g : GL (Fin 2) A) :
     ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =

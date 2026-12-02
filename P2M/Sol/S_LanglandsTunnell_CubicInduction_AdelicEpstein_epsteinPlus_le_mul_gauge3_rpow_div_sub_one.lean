@@ -20,12 +20,6 @@ local notation "𝔸" => AdeleRing (𝓞 ℚ) ℚ
 local notation "𝔸f" => IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "Ẑˣ" => IsDedekindDomain.FiniteAdeleRing.unitIdeles (𝓞 ℚ) ℚ
 
-theorem natCast_mul_apply (N : ℕ) (y : 𝔸f) (w : HeightOneSpectrum (𝓞 ℚ)) :
-    ((N : 𝔸f) * y) w = (N : w.adicCompletion ℚ) * y w := by
-  have h := map_mul (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ w) (N : 𝔸f) y
-  rw [map_natCast] at h
-  exact h
-
 theorem mul_apply' (x y : 𝔸f) (w : HeightOneSpectrum (𝓞 ℚ)) : (x * y) w = x w * y w :=
   map_mul (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ w) x y
 
@@ -46,11 +40,6 @@ def levelSubgroup (N : ℕ) : AddSubgroup (Fin 3 → 𝔸f) where
     change (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ w) (-((N : 𝔸f) * a i)) ∈ _
     rw [map_neg]
     exact neg_mem (ha i w)
-
-theorem mem_levelSubgroup_iff (N : ℕ) (z : Fin 3 → 𝔸f) :
-    z ∈ levelSubgroup N ↔ ∀ (i : Fin 3) (w : HeightOneSpectrum (𝓞 ℚ)),
-      ((N : 𝔸f) * z i) w ∈ w.adicCompletionIntegers ℚ :=
-  Iff.rfl
 
 theorem unit_mul_mem_levelSubgroup (N : ℕ) (u : Ẑˣ) (z : Fin 3 → 𝔸f) (hz : z ∈ levelSubgroup N) :
     (fun i => ((u : 𝔸fˣ) : 𝔸f) * z i) ∈ levelSubgroup N := by

@@ -151,20 +151,6 @@ variable (M : RigidifiedLineBundle c ε t)
 lemma isInvertible_G (r : ℕ) : IsInvertible (M.L ⊗ sectionTwist c ε t r) :=
   M.isInvertible.tensor ((isInvertible_sectionIdeal k c ε t).pow r).isInvertible_invModule
 
-theorem lf [LocallyOfFiniteType t] (r n : ℕ) (hn : n ≠ 0) :
-    IsLocallyFreeOfRank n
-      ((Scheme.Modules.pushforward (pullback.snd c t)).obj
-        ((Scheme.Modules.pushforward ((sectionIdeal c ε t ^ n).subschemeι)).obj
-          ((Scheme.Modules.pullback ((sectionIdeal c ε t ^ n).subschemeι)).obj (M.L ⊗ sectionTwist c ε t r)))) := by
-  obtain ⟨hfin, hrk, hflat, hlfp⟩ := pker k c ε t n
-  haveI := hfin; haveI := hflat; haveI := hlfp
-  have hN := locallyTrivialOver ((sectionIdeal c ε t ^ n).subschemeι ≫ pullback.snd c t)
-    (injective_q k c ε t n hn) (surjective_q k c ε t n hn) _
-    ((isInvertible_G k c ε t M r).pullback ((sectionIdeal c ε t ^ n).subschemeι))
-  have h := Scheme.Modules.isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver ((sectionIdeal c ε t ^ n).subschemeι ≫ pullback.snd c t) n hrk _ hN
-  exact IsLocallyFreeOfRank.of_iso
-    ((pushforwardComp ((sectionIdeal c ε t ^ n).subschemeι) (pullback.snd c t)).app _).symm h
-
 end setting
 
 end Ws31ThetaF

@@ -174,9 +174,6 @@ theorem bchar_one (χ₁ χ₂ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) : bchar K 
   have h1 : (⟨1, one_mem _⟩ : ↥(adelicBorel (𝓞 K) K)) = 1 := rfl
   rw [h1, map_one, map_one, map_one, map_one, Units.val_one, mul_one]
 
-theorem bchar_ne_zero (χ₁ χ₂ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (b : AdelicGL2 (𝓞 K) K) (hb : b ∈ adelicBorel (𝓞 K) K) :
-    bchar K χ₁ χ₂ b hb ≠ 0 := mul_ne_zero (Units.ne_zero _) (Units.ne_zero _)
-
 theorem isInducedSection_iff (χ₁ χ₂ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (f : AdelicGL2 (𝓞 K) K → ℂ) :
     IsInducedSection (𝓞 K) K χ₁ χ₂ f ↔ ∀ (b : AdelicGL2 (𝓞 K) K) (hb : b ∈ adelicBorel (𝓞 K) K) (g : AdelicGL2 (𝓞 K) K),
       f (b * g) = bchar K χ₁ χ₂ b hb * f g := Iff.rfl

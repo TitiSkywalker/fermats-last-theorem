@@ -176,8 +176,6 @@ noncomputable def qBialgHom : letI := bialgebra H; A →ₐc[R] C :=
       rw [comulAlgHom_q_eq_sum H a repr, ← repr.eq, map_sum]
       simp only [Algebra.TensorProduct.map_tmul])
 
-theorem qBialgHom_apply (a : A) : (letI := bialgebra H; qBialgHom H a) = q a := rfl
-
 noncomputable def iBialgHom : letI := bialgebra H; C →ₐc[R] A :=
   letI := bialgebra H
   BialgHom.ofAlgHom i rfl
@@ -187,8 +185,6 @@ noncomputable def iBialgHom : letI := bialgebra H; C →ₐc[R] A :=
       change Algebra.TensorProduct.map i i (comulAlgHom q i c) = Coalgebra.comul (R := R) (i c)
       rw [comulAlgHom_eq_sum' c (reprI H c), map_sum, ← (reprI H c).eq]
       simp only [Algebra.TensorProduct.map_tmul, i_q_left H, i_q_right H])
-
-theorem iBialgHom_apply (c : C) : (letI := bialgebra H; iBialgHom H c) = i c := rfl
 
 end HopfRetract
 

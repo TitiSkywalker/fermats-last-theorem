@@ -31,19 +31,8 @@ theorem cd_add_apply (φ ψ : CartierDual R X) (x : X) : (φ + ψ) x = φ x + ψ
 theorem cd_zero_apply (x : X) : (0 : CartierDual R X) x = 0 := by
   rw [← CartierDual.toDual_apply (0 : CartierDual R X), map_zero, LinearMap.zero_apply]
 
-theorem cd_smul_apply (c : R) (φ : CartierDual R X) (x : X) : (c • φ) x = c * φ x := by
-  rw [← CartierDual.toDual_apply (c • φ), LinearEquiv.map_smul, LinearMap.smul_apply, smul_eq_mul,
-    CartierDual.toDual_apply]
-
 theorem cd_one_apply (x : X) : (1 : CartierDual R X) x = counit (R := R) x := by
   rw [CartierDual.one_def, CartierDual.ofDual_apply]
-
-theorem cd_sum_apply {ι : Type*} (s : Finset ι) (φ : ι → CartierDual R X) (x : X) :
-    (∑ i ∈ s, φ i) x = ∑ i ∈ s, φ i x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, cd_zero_apply]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, cd_add_apply, ih]
 
 theorem cd_mul_apply_repr [Module.Finite R X] [Module.Free R X] (φ ψ : CartierDual R X) {x : X} {ιrr : Type*} (rr : Coalgebra.Repr R x ιrr) :
     (φ * ψ) x = ∑ i ∈ rr.index, φ (rr.left i) * ψ (rr.right i) := by

@@ -80,19 +80,6 @@ variable (N : ℕ) [NeZero N] (S : Set ℕ)
   (TM : ModularCurve.HeckeAlg →+* Module.End 𝒪' M)
   (χ : CuspForm.heckeAlgebra N 2 S →+* 𝒪')
 
-def ESOneAt : Prop :=
-  ∃ W : Submodule K (K ⊗[𝒪'] M),
-    Module.finrank K W = 2 ∧
-    ∃ hW : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, ∀ w ∈ W, (ρM σ).baseChange K w ∈ W,
-      (∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (hℓS : ℓ ∉ S), ∀ w ∈ W,
-        (TM (ModularCurve.heckeGen ⟨ℓ, hℓ⟩)).baseChange K w =
-          algebraMap 𝒪' K (χ (CuspForm.heckeAlgebra.T hℓ hℓN hℓS)) • w) ∧
-      (∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (hℓS : ℓ ∉ S),
-        ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-          ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt σ ℓ →
-            LinearMap.trace K W (((ρM σ).baseChange K).restrict (hW σ)) =
-              algebraMap 𝒪' K (χ (CuspForm.heckeAlgebra.T hℓ hℓN hℓS)))
-
 end ESOne
 
 p2m_open "ModularCurve~baseChangeHom AlgebraicCurve"
@@ -128,33 +115,6 @@ theorem padicSmulRaw_mem (a : ℤ_[p]) {x : ℕ → J} (hx : x ∈ ModularCurve.
       (PadicInt.toZModPow n a).val • x n
     rw [smul_comm, hx.2 n, nsmul_mod (ModularCurve.TateModule.pow_smul_apply hx n),
       ← toZModPow_val_succ_mod p a n]
-
-omit [Fact p.Prime] in
-
-theorem pow_smul_tateModule_eq_vanishing (n : ℕ) {x : ℕ → J} (hx : x ∈ ModularCurve.TateModule p J) :
-    (∃ y ∈ ModularCurve.TateModule p J, (p ^ n : ℕ) • y = x) ↔ x n = 0 := by
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    show (p ^ n : ℕ) • y n = 0
-    exact ModularCurve.TateModule.pow_smul_apply hy n
-  · intro hxn
-
-    have key : ∀ k m, x m = p ^ k • x (m + k) := by
-      intro k
-      induction k with
-      | zero => intro m; simp
-      | succ k ih =>
-        intro m
-        calc x m = p ^ k • x (m + k) := ih m
-          _ = p ^ k • (p • x (m + k + 1)) := by rw [hx.2 (m + k)]
-          _ = (p ^ k * p) • x (m + k + 1) := by rw [mul_smul]
-          _ = p ^ (k + 1) • x (m + (k + 1)) := by rw [← pow_succ, ← Nat.add_assoc]
-    refine ⟨fun m => x (m + n), ⟨?_, fun m => ?_⟩, ?_⟩
-    · simpa using hxn
-    · have := hx.2 (m + n)
-      simpa [Nat.add_right_comm m 1 n] using this
-    · funext m
-      exact (key n m).symm
 
 scoped instance : Module ℤ_[p] (ModularCurve.TateModule p J) where
   smul a x := ⟨padicSmulRaw p J a ↑x, padicSmulRaw_mem a x.2⟩
@@ -568,9 +528,6 @@ def ρbc :
       Module.End 𝒪'' (𝒪'' ⊗[ℤ_[p]] ModularCurve.TateModule p J) :=
   (Module.End.baseChangeHom ℤ_[p] 𝒪'' (ModularCurve.TateModule p J)).toRingHom.toMonoidHom.comp (galTate hsmul)
 
-lemma ρbc_apply (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ρbc hsmul 𝒪'' σ = (galTateEnd hsmul σ).baseChange 𝒪'' := rfl
-
 @[scoped simp] lemma ρbc_tmul (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (a : 𝒪'')
     (x : ModularCurve.TateModule p J) : ρbc hsmul 𝒪'' σ (a ⊗ₜ x) = a ⊗ₜ galTateEnd hsmul σ x := rfl
 
@@ -601,14 +558,6 @@ theorem cont_baseChange [IsLocalRing 𝒪''] (hp : (p : 𝒪'') ∈ IsLocalRing.
       rw [map_add]; abel
     rw [this]
     exact Submodule.add_mem _ h₁ h₂
-
-omit [DistribMulAction (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) J] in
-
-lemma finite_free_baseChange [Module.Finite ℤ_[p] (ModularCurve.TateModule p J)]
-    [Module.Free ℤ_[p] (ModularCurve.TateModule p J)] :
-    Module.Finite 𝒪'' (𝒪'' ⊗[ℤ_[p]] ModularCurve.TateModule p J) ∧
-      Module.Free 𝒪'' (𝒪'' ⊗[ℤ_[p]] ModularCurve.TateModule p J) :=
-  ⟨inferInstance, inferInstance⟩
 
 variable [SMulCommClass HeckeAlg ℤ_[p] (ModularCurve.TateModule p J)]
 

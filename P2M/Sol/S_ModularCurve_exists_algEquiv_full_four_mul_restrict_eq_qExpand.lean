@@ -33,18 +33,6 @@ abbrev evX {R : Type*} [CommRing R] (x : R) : Polynomial ℤ →+* R :=
 abbrev ev {R : Type*} [CommRing R] (Ψ : Polynomial (Polynomial ℤ)) (x y : R) : R :=
   Ψ.eval₂ (evX x) y
 
-theorem ringHom_comp_evX {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) (x : R) :
-    g.comp (evX x) = evX (g x) :=
-  Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp [evX])
-
-theorem map_ev {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S)
-    (Ψ : Polynomial (Polynomial ℤ)) (x y : R) : g (ev Ψ x y) = ev Ψ (g x) (g y) := by
-  rw [ev, Polynomial.hom_eval₂, ringHom_comp_evX]
-
-theorem map_ev' {R S F : Type*} [CommRing R] [CommRing S] [FunLike F R S] [RingHomClass F R S] (g : F)
-    (Ψ : Polynomial (Polynomial ℤ)) (x y : R) : g (ev Ψ x y) = ev Ψ (g x) (g y) :=
-  map_ev (g : R →+* S) Ψ x y
-
 def ratAlgHom {A B : Type*} [DivisionRing A] [DivisionRing B] {_instA : Algebra ℚ A} {_instB : Algebra ℚ B}
     (φ : A →+* B) : A →ₐ[ℚ] B :=
   { φ with
@@ -54,15 +42,6 @@ def ratAlgHom {A B : Type*} [DivisionRing A] [DivisionRing B] {_instA : Algebra 
 
 theorem ratAlgHom_apply {A B : Type*} [DivisionRing A] [DivisionRing B] {_instA : Algebra ℚ A} {_instB : Algebra ℚ B}
     (φ : A →+* B) (x : A) : ratAlgHom (_instA := _instA) (_instB := _instB) φ x = φ x := rfl
-
-theorem ev_data {q : ℕ} [NeZero q] (data : LambdaModularPolynomialData q) :
-    ev data.Ψ (lambdaModC ℚ) (lambdaNModC ℚ q) = 0 := by
-  have h : (laurentMap (Int.castRingHom ℚ)).comp evalAtLambdaInt = evX (lambdaModC ℚ) :=
-    Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by
-      rw [RingHom.comp_apply, evalAtLambdaInt_X]
-      simp [evX, lambdaModC])
-  have := data.eval_eq_zero
-  rwa [h] at this
 
 scoped instance : NeZero (4 : ℕ) := ⟨by norm_num⟩
 
@@ -133,9 +112,6 @@ theorem sigma_sigma (hq2 : q ≠ 2) (x : F q) : σ (σ x) = x := by
   simpa using this
 
 end Wq
-
-omit hq in
-theorem lambdaModC_mem_F4 : lambdaModC ℚ ∈ F4 := lambdaModC_mem_modularFunctionFieldFull_four
 
 end LambdaAutWqSol
 p2m_reactivate "P2MW.S_ModularCurve_exists_algEquiv_full_four_mul_restrict_eq_qExpand.LambdaAutWqSol"

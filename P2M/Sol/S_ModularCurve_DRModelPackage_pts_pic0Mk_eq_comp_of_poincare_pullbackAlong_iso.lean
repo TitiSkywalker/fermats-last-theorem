@@ -86,9 +86,6 @@ theorem cl_congr {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {M N : Rig
 theorem cl_tensor {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (M N : RigidifiedLineBundle c ε t) :
     cl (M.tensor N) = cl M * cl N := rfl
 
-theorem cl_unit {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    cl (RigidifiedLineBundle.unit (c := c) (ε := ε) t) = 1 := rfl
-
 theorem cl_eq_one_of_mul_self {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x : Cl c ε t)
     (h : x * x = x) : x = 1 :=
   mul_left_cancel (a := x) (h.trans (mul_one x).symm)
@@ -149,12 +146,6 @@ theorem pcl_injective (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : 
     {x y : SchemeHomOver t D.toBase} (hxy : pcl h x = pcl h y) : x = y :=
   h.ext_of_iso t x y ((cl_eq_iff _ _).1 hxy)
 
-def pclHom (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    letI := h.relativeGroupLaw.pointGroup t
-    SchemeHomOver t D.toBase →* Cl c ε t :=
-  letI := h.relativeGroupLaw.pointGroup t
-  MonoidHom.mk' (pcl h) (pcl_mul h t)
-
 end ClassGroup
 
 section Rig
@@ -191,14 +182,6 @@ theorem cl_rig_tensor' {L M : (pullback c t).Modules} (hL : Scheme.Modules.IsInv
 
 theorem cl_rig_unit' (h : Scheme.Modules.IsInvertible (𝟙_ (pullback c t).Modules)) : cl (rig ε t (𝟙_ _) h) = 1 :=
   cl_congr ⟨Iso.refl _⟩
-
-theorem cl_rig_irrel {L : (pullback c t).Modules} (h h' : Scheme.Modules.IsInvertible L) : cl (rig ε t L h) = cl (rig ε t L h') := rfl
-
-theorem isInvertible_of_iso {X : Scheme.{u}} {L M : X.Modules} (e : L ≅ M) (hL : Scheme.Modules.IsInvertible L) :
-    Scheme.Modules.IsInvertible M := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hxU, ⟨eU⟩⟩ := hL.1 x
-  exact ⟨U, hxU, ⟨(Scheme.Modules.pullback U.ι).mapIso e.symm ≪≫ eU⟩⟩
 
 variable (ε t) in
 

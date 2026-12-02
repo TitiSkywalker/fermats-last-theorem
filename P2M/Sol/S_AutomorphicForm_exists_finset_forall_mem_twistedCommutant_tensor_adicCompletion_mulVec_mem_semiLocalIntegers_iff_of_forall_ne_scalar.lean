@@ -76,16 +76,6 @@ theorem isInt_smul (v : HeightOneSpectrum (𝓞 K)) {a : v.adicCompletion K}
   rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
   exact mul_mem ha (hy i)
 
-theorem isInt_sum (v : HeightOneSpectrum (𝓞 K)) {κ : Type} (s : Finset κ)
-    (f : κ → L ⊗[K] v.adicCompletion K) (hf : ∀ k ∈ s, IsInt K L β v (f k)) :
-    IsInt K L β v (∑ k ∈ s, f k) := by
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact isInt_zero K L β v
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha]
-      exact isInt_add K L β v (hf a (Finset.mem_insert_self a s))
-        (ih fun k hk => hf k (Finset.mem_insert_of_mem hk))
-
 theorem isInt_tmul_one_iff (v : HeightOneSpectrum (𝓞 K)) (l : L) :
     IsInt K L β v (l ⊗ₜ[K] 1) ↔
       ∀ i, algebraMap K (v.adicCompletion K) (β.repr l i) ∈ v.adicCompletionIntegers K := by

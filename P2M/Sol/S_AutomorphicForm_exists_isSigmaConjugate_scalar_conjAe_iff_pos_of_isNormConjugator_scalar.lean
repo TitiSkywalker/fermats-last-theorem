@@ -28,16 +28,6 @@ def iotaE (a : ℝ) : Ecx := (1 : ℂ) ⊗ₜ[ℝ] a
 theorem ridE_iotaE (a : ℝ) : ridE (iotaE a) = (a : ℂ) := by
   rw [iotaE, ridE_tmul, Complex.real_smul, mul_one]
 
-theorem ridE_symm_ofReal (a : ℝ) : ridE.symm (a : ℂ) = iotaE a := by
-  rw [← ridE_iotaE, RingEquiv.symm_apply_apply]
-
-theorem iotaE_eq_algebraMap (a : ℝ) : iotaE a = algebraMap ℝ Ecx a := rfl
-
-theorem iotaE_mul (a b : ℝ) : iotaE (a * b) = iotaE a * iotaE b := by
-  rw [iotaE_eq_algebraMap, iotaE_eq_algebraMap, iotaE_eq_algebraMap, map_mul]
-
-theorem iotaE_one : iotaE 1 = 1 := rfl
-
 theorem real_smul_eq (r : ℝ) (e : Ecx) : r • e = iotaE r * e := Algebra.smul_def r e
 
 scoped instance instIsScalarTowerEcx : IsScalarTower ℝ Ecx Ecx :=
@@ -69,17 +59,6 @@ theorem sigE_sigE (e : Ecx) : sigE (sigE e) = e := by
   apply ridE.injective
   rw [ridE_sigE, ridE_sigE, Complex.conj_conj]
 
-theorem sigE_eq_self_iff (e : Ecx) : sigE e = e ↔ ∃ a : ℝ, e = iotaE a := by
-  constructor
-  · intro h
-    have h1 : conj (ridE e) = ridE e := by rw [← ridE_sigE, h]
-    refine ⟨(ridE e).re, ?_⟩
-    apply ridE.injective
-    rw [ridE_iotaE]
-    exact (Complex.conj_eq_iff_re.mp h1).symm
-  · rintro ⟨a, rfl⟩
-    exact sigE_iotaE a
-
 def lamE (l : ℂ) : Ecx := l ⊗ₜ[ℝ] (1 : ℝ)
 
 theorem ridE_lamE (l : ℂ) : ridE (lamE l) = l := by
@@ -99,20 +78,7 @@ theorem isUnit_iff_ridE_ne_zero (e : Ecx) : IsUnit e ↔ ridE e ≠ 0 := by
     have := hu.map ridE.symm
     rwa [RingEquiv.symm_apply_apply] at this
 
-theorem smul_mul_M (r : ℝ) (X Y : Mcx) : (r • X) * Y = r • (X * Y) := by
-  ext i j
-  simp only [Matrix.mul_apply, Matrix.smul_apply, real_smul_eq, Finset.mul_sum, mul_assoc]
-
-theorem mul_smul_M (r : ℝ) (X Y : Mcx) : X * (r • Y) = r • (X * Y) := by
-  ext i j
-  simp only [Matrix.mul_apply, Matrix.smul_apply, real_smul_eq, Finset.mul_sum, mul_left_comm]
-
-theorem trace_smul_M (r : ℝ) (X : Mcx) : Matrix.trace (r • X) = r • Matrix.trace X := by
-  simp only [Matrix.trace, Matrix.diag_apply, Matrix.smul_apply, real_smul_eq, Finset.mul_sum]
-
 abbrev sigM : Mcx →+* Mcx := (sigE).mapMatrix
-
-theorem sigM_apply (X : Mcx) : sigM X = X.map sigE := rfl
 
 theorem sigM_sigM (X : Mcx) : sigM (sigM X) = X := by
   ext i j
@@ -124,20 +90,6 @@ theorem coe_sigmaGL (g : Gcx) :
 def iotaM (Y : Matrix (Fin 2) (Fin 2) ℝ) : Mcx := Y.map fun x : ℝ => ((1 : ℂ) ⊗ₜ[ℝ] x : ℂ ⊗[ℝ] ℝ)
 
 theorem iotaM_apply (Y : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin 2) : iotaM Y i j = iotaE (Y i j) := rfl
-
-theorem sigM_eq_self_iff (X : Mcx) : sigM X = X ↔ X ∈ Set.range iotaM := by
-  constructor
-  · intro h
-    have h' : ∀ i j, sigE (X i j) = X i j := fun i j => by
-      have := congrFun (congrFun h i) j
-      simpa using this
-    choose a ha using fun i j => (sigE_eq_self_iff (X i j)).mp (h' i j)
-    refine ⟨Matrix.of fun i j => a i j, ?_⟩
-    ext i j
-    rw [iotaM_apply, Matrix.of_apply, ← ha]
-  · rintro ⟨Y, rfl⟩
-    ext i j
-    simp [iotaM_apply, sigE_iotaE]
 
 def lamM (l : ℂ) : Mcx := Matrix.diagonal fun _ => lamE l
 
@@ -193,8 +145,6 @@ def scM (a : Ecx) : Mcx := Matrix.diagonal fun _ => a
 theorem scM_eq_smul_one (a : Ecx) : scM a = a • (1 : Mcx) :=
   (Matrix.smul_one_eq_diagonal a).symm
 
-theorem lamM_eq_scM (l : ℂ) : lamM l = scM (lamE l) := rfl
-
 theorem scM_comm (a : Ecx) (X : Mcx) : scM a * X = X * scM a := by
   rw [scM_eq_smul_one]
   calc a • (1 : Mcx) * X = a • ((1 : Mcx) * X) := Matrix.smul_mul a 1 X
@@ -229,9 +179,6 @@ theorem sigmaGL_Zof (u : ℝˣ) : sigmaGL ℝ ℂ ℝ Complex.conjAe (Zof u) = Z
 
 theorem Zof_mul (u v : ℝˣ) : Zof (u * v) = Zof u * Zof v := by
   rw [Zof, Zof, Zof, map_mul, map_mul]
-
-theorem coe_Zof_mul_scM (u : ℝˣ) (X : Mcx) : ((Zof u : Gcx) : Mcx) * X = X * ((Zof u : Gcx) : Mcx) := by
-  rw [coe_Zof]; exact scM_comm _ _
 
 theorem coe_mul_sigma (δ : Gcx) :
     ((δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ : Gcx) : Mcx) = (δ : Mcx) * sigM (δ : Mcx) := rfl
@@ -294,84 +241,6 @@ theorem hilbert90 (c : ℝˣ) (hc : 0 < (c : ℝ)) (δ : Gcx)
     _ = ux * (σ ux)⁻¹ * Zof r := by rw [h3]
     _ = ux * Zof r * (σ ux)⁻¹ := by rw [mul_assoc, ← Zof_comm, ← mul_assoc]
     _ = (ux⁻¹)⁻¹ * Zof r * σ ux⁻¹ := by rw [inv_inv, map_inv]
-
-theorem conj_criterion {R : Type*} [Monoid R] (σ : R →* R) (x z s : Rˣ)
-    (hz : ∀ A : R, (z : R) * A = A * z) (hs : σ (x : R) = s) (hsi : σ ((x⁻¹ : Rˣ) : R) = ((s⁻¹ : Rˣ) : R))
-    (X : R) :
-    X * ((x⁻¹ : Rˣ) * z * s : R) = ((x⁻¹ : Rˣ) * z * s : R) * σ X ↔
-      σ ((x : R) * X * (x⁻¹ : Rˣ)) = (x : R) * X * (x⁻¹ : Rˣ) := by
-  have eσ : σ ((x : R) * X * (x⁻¹ : Rˣ)) = (s : R) * σ X * (s⁻¹ : Rˣ) := by
-    rw [map_mul, map_mul, hs, hsi]
-  rw [eσ]
-  constructor
-  · intro h
-
-    have h2 : (x : R) * X * (x⁻¹ : Rˣ) * z * s = (z : R) * s * σ X := by
-      calc (x : R) * X * (x⁻¹ : Rˣ) * z * s = (x : R) * (X * ((x⁻¹ : Rˣ) * z * s)) := by
-            simp only [mul_assoc]
-        _ = (x : R) * ((x⁻¹ : Rˣ) * z * s * σ X) := by rw [h]
-        _ = (z : R) * s * σ X := by
-            simp only [mul_assoc, Units.mul_inv_cancel_left]
-    have h3 : (x : R) * X * (x⁻¹ : Rˣ) * z = (z : R) * s * σ X * (s⁻¹ : Rˣ) := by
-      calc (x : R) * X * (x⁻¹ : Rˣ) * z = (x : R) * X * (x⁻¹ : Rˣ) * z * s * (s⁻¹ : Rˣ) := by
-            rw [Units.mul_inv_cancel_right]
-        _ = (z : R) * s * σ X * (s⁻¹ : Rˣ) := by rw [h2]
-    rw [← hz] at h3
-    have h4 : (z : R) * ((x : R) * X * (x⁻¹ : Rˣ)) = (z : R) * ((s : R) * σ X * (s⁻¹ : Rˣ)) := by
-      simpa only [mul_assoc] using h3
-    exact ((Units.mul_right_inj z).1 h4).symm
-  · intro h
-
-    have h4 : (z : R) * ((x : R) * X * (x⁻¹ : Rˣ)) = (z : R) * ((s : R) * σ X * (s⁻¹ : Rˣ)) := by rw [h]
-    have h3 : (x : R) * X * (x⁻¹ : Rˣ) * z = (z : R) * s * σ X * (s⁻¹ : Rˣ) := by
-      rw [← hz]; simpa only [mul_assoc] using h4
-    have h2 : (x : R) * X * (x⁻¹ : Rˣ) * z * s = (z : R) * s * σ X := by
-      have := congrArg (fun A : R => A * s) h3
-      simpa only [mul_assoc, Units.inv_mul, mul_one] using this
-    have h5 : (x : R) * (X * ((x⁻¹ : Rˣ) * z * s)) = (x : R) * ((x⁻¹ : Rˣ) * z * s * σ X) := by
-      calc (x : R) * (X * ((x⁻¹ : Rˣ) * z * s)) = (x : R) * X * (x⁻¹ : Rˣ) * z * s := by
-            simp only [mul_assoc]
-        _ = (z : R) * s * σ X := h2
-        _ = (x : R) * ((x⁻¹ : Rˣ) * z * s * σ X) := by
-            simp only [mul_assoc, Units.mul_inv_cancel_left]
-    exact (Units.mul_right_inj x).1 h5
-
-def twAlg (δ : Gcx) : Set Mcx :=
-  {X | X * (δ : Matrix (Fin 2) (Fin 2) (ℂ ⊗[ℝ] ℝ)) =
-    (δ : Matrix (Fin 2) (Fin 2) (ℂ ⊗[ℝ] ℝ)) * X.map (sigmaTensor ℝ ℂ ℝ Complex.conjAe)}
-
-def conjM (x : Gcx) (X : Mcx) : Mcx := (x : Mcx) * X * ((x⁻¹ : Gcx) : Mcx)
-
-theorem mem_twAlg_iff (r : ℝˣ) (x δ : Gcx) (hδ : δ = x⁻¹ * Zof r * sigmaGL ℝ ℂ ℝ Complex.conjAe x)
-    (X : Mcx) : X ∈ twAlg δ ↔ conjM x X ∈ Set.range iotaM := by
-  rw [← sigM_eq_self_iff]
-  have hcoe : (δ : Mcx) = ((x⁻¹ : Gcx) : Mcx) * ((Zof r : Gcx) : Mcx) *
-      ((sigmaGL ℝ ℂ ℝ Complex.conjAe x : Gcx) : Mcx) := by
-    rw [hδ, Units.val_mul, Units.val_mul]
-  have hsi : sigM ((x⁻¹ : Gcx) : Mcx) = (((sigmaGL ℝ ℂ ℝ Complex.conjAe x)⁻¹ : Gcx) : Mcx) := by
-    rw [← map_inv]; rfl
-  have key := conj_criterion (sigM : Mcx →+* Mcx).toMonoidHom x (Zof r) (sigmaGL ℝ ℂ ℝ Complex.conjAe x)
-    (coe_Zof_mul_scM r) rfl hsi X
-  rw [twAlg, Set.mem_setOf_eq, hcoe]
-  exact key
-
-theorem conjM_injective (x : Gcx) : Function.Injective (conjM x) := by
-  intro X Y h
-  have h1 := (Units.mul_left_inj x⁻¹).1 h
-  exact (Units.mul_right_inj x).1 h1
-
-theorem image_conjM_twAlg (r : ℝˣ) (x δ : Gcx) (hδ : δ = x⁻¹ * Zof r * sigmaGL ℝ ℂ ℝ Complex.conjAe x) :
-    conjM x '' twAlg δ = Set.range iotaM := by
-  ext U
-  constructor
-  · rintro ⟨X, hX, rfl⟩
-    exact (mem_twAlg_iff r x δ hδ X).1 hX
-  · intro hU
-    refine ⟨((x⁻¹ : Gcx) : Mcx) * U * (x : Mcx), ?_, ?_⟩
-    · rw [mem_twAlg_iff r x δ hδ]
-      convert hU using 1
-      simp only [conjM, mul_assoc, Units.mul_inv, mul_one, Units.mul_inv_cancel_left]
-    · simp only [conjM, mul_assoc, Units.mul_inv, mul_one, Units.mul_inv_cancel_left]
 
 theorem normString_two (δ : Gcx) :
     normString ℝ ℂ ℝ Complex.conjAe δ = δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ := by

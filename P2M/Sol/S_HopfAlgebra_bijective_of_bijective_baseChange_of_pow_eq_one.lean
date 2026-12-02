@@ -105,11 +105,6 @@ private noncomputable def _root_.HopfAlgebra.RaynaudConservative.HopfIdealQuotie
     exact hI.antipode_mem x hx)
 
 p2m_export "HopfAlgebra.RaynaudConservative.HopfIdealQuotient" "antipode"
-theorem antipode_comp_mkₐ :
-    (antipode R I).comp (Ideal.Quotient.mkₐ R I) =
-      (Ideal.Quotient.mkₐ R I).comp (antipodeAlgHom' R H) :=
-  Ideal.Quotient.liftₐ_comp _ _ _
-
 @[scoped simp] theorem antipode_mk (x : H) :
     antipode R I (Ideal.Quotient.mk I x) = Ideal.Quotient.mk I (HopfAlgebra.antipode R x) := rfl
 
@@ -225,9 +220,6 @@ theorem coalgebra_comul_mk (x : H) :
       Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)
         (Coalgebra.comul (R := R) x) := rfl
 
-theorem coalgebra_counit_mk (x : H) :
-    Coalgebra.counit (R := R) (Ideal.Quotient.mk I x) = Coalgebra.counit (R := R) x := rfl
-
 private theorem lift_antipode_id_comp_map :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
         (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)) =
@@ -306,9 +298,6 @@ noncomputable def quotientBialgHom : H →ₐc[R] H ⧸ I :=
 
 @[scoped simp] theorem quotientBialgHom_apply (x : H) :
     quotientBialgHom R I x = Ideal.Quotient.mk I x := rfl
-
-theorem quotientBialgHom_toAlgHom :
-    (quotientBialgHom R I : H →ₐ[R] H ⧸ I) = Ideal.Quotient.mkₐ R I := rfl
 
 theorem quotientBialgHom_surjective : Function.Surjective (quotientBialgHom R I) :=
   Ideal.Quotient.mk_surjective

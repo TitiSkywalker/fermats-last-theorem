@@ -102,10 +102,6 @@ theorem LowCoeffs.invOfUnit {u : R⟦X⟧} {L V : List R} (hu : LowCoeffs u L) (
   rw [← this]
   exact hVpL i hi
 
-theorem LowCoeffs.pow_succ {f : R⟦X⟧} {L M : List R} {n : ℕ} (hn : LowCoeffs (f ^ n) M) (hf : LowCoeffs f L) :
-    LowCoeffs (f ^ (n + 1)) (conv M L) := by
-  rw [_root_.pow_succ]; exact hn.mul hf
-
 end JCoeff
 
 open JCoeff

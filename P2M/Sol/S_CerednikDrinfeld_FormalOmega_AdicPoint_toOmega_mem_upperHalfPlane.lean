@@ -104,13 +104,6 @@ theorem one_tmul_mem_sup_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f
       · show T (a + b) ∈ _
         rw [map_add]; exact add_mem ha hb
 
-theorem vertexNondegAt_map_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f) (d : DeligneDatum (K := K) π B)
-    (𝔭' : Ideal B') (M : FullLattice 𝒪 K) :
-    (d.map π f).VertexNondegAt π 𝔭' M ↔ d.VertexNondegAt π (Ideal.comap f 𝔭') M := by
-  unfold DeligneDatum.VertexNondegAt
-  refine forall_congr' fun v => imp_congr_right fun _ => not_congr ?_
-  exact one_tmul_mem_sup_iff f hf M (d.line M) 𝔭' v
-
 theorem edgeNondegAt_map_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f) (d : DeligneDatum (K := K) π B)
     (𝔭' : Ideal B') (M' M : FullLattice 𝒪 K) :
     (d.map π f).EdgeNondegAt π 𝔭' M' M ↔ d.EdgeNondegAt π (Ideal.comap f 𝔭') M' M := by
@@ -156,28 +149,6 @@ theorem map_red_pt (x : AdicPoint K π R) (n : ℕ) : DeligneDatum.map π (red �
     change DeligneDatum.map π ((red π n).comp (modPowTransition π R n)) (x.pt (n + 1)) =
       DeligneDatum.map π (red π n) (DeligneDatum.map π (modPowTransition π R n) (x.pt (n + 1))) at hc
     rw [hc, x.compat n, ih]
-
-theorem ker_red_le (π : 𝒪) (n : ℕ) (𝔮 : Ideal (modPow π R n)) [𝔮.IsPrime] :
-    RingHom.ker (red (R := R) π n) ≤ 𝔮 := by
-  intro b hb
-  obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective b
-  rw [RingHom.mem_ker] at hb
-  change Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 R π ^ (0 + 1)}) r = 0 at hb
-  rw [Ideal.Quotient.eq_zero_iff_mem, zero_add, pow_one, Ideal.mem_span_singleton] at hb
-  obtain ⟨s, rfl⟩ := hb
-  apply Ideal.IsPrime.mem_of_pow_mem ‹_› (n + 1)
-  have h0 : (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 R π ^ (n + 1)}) (algebraMap 𝒪 R π * s)) ^ (n + 1) = 0 := by
-    rw [← map_pow (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 R π ^ (n + 1)})) (algebraMap 𝒪 R π * s) (n + 1),
-      Ideal.Quotient.eq_zero_iff_mem, mul_pow]
-    exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_singleton _))
-  rw [h0]
-  exact zero_mem _
-
-theorem comap_map_red (π : 𝒪) (n : ℕ) (𝔮 : Ideal (modPow π R n)) [𝔮.IsPrime] :
-    Ideal.comap (red (R := R) π n) (Ideal.map (red (R := R) π n) 𝔮) = 𝔮 := by
-  rw [Ideal.comap_map_of_surjective _ (red_surjective π n), sup_eq_left]
-  intro b hb
-  exact ker_red_le π n 𝔮 ((RingHom.mem_ker).mpr (by simpa [Ideal.mem_comap] using hb))
 
 end CerednikDrinfeld.FormalOmega.LevelAux
 

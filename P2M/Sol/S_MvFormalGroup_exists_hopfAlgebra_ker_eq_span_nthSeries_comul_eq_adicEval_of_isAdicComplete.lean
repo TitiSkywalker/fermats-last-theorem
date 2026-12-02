@@ -188,10 +188,6 @@ noncomputable def πL : MvPowerSeries (Fin d) 𝓞 →ₐ[𝓞] Lev Φ n :=
 noncomputable def xL : Fin d → Lev Φ n := fun i => πL Φ n (X i)
 
 omit [Φ.IsComm] in
-theorem πL_apply (G : MvPowerSeries (Fin d) 𝓞) :
-    πL Φ n G = (Ideal.Quotient.mk (Ideal.span (Set.range (Φ.nthSeries n))) G : Lev Φ n) := rfl
-
-omit [Φ.IsComm] in
 theorem πL_eq_zero_iff (G : MvPowerSeries (Fin d) 𝓞) :
     πL Φ n G = 0 ↔ G ∈ Ideal.span (Set.range (Φ.nthSeries n)) :=
   Ideal.Quotient.eq_zero_iff_mem

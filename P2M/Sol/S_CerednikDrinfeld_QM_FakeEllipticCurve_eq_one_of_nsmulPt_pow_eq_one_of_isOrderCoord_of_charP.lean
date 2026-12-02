@@ -47,12 +47,6 @@ theorem frobenius_mem_qPow {k : ℕ} {x : Zp2 q} (hx : x ∈ qPow q k) : WittVec
   rw [map_mul, map_pow, map_natCast]
   exact Ideal.mem_span_singleton'.mpr ⟨_, rfl⟩
 
-theorem natCast_mul_mem_qPow_succ {k : ℕ} {x : Zp2 q} (hx : x ∈ qPow q k) :
-    ((q : ℕ) : Zp2 q) * x ∈ qPow q (k + 1) := by
-  rcases Ideal.mem_span_singleton'.mp hx with ⟨c, rfl⟩
-  refine Ideal.mem_span_singleton'.mpr ⟨c, ?_⟩
-  ring
-
 private noncomputable def _root_.R4X5Heart.tmul (v w : Zp2 q × Zp2 q) : Zp2 q × Zp2 q :=
   (v.1 * w.1 + ((q : ℕ) : Zp2 q) * (v.2 * WittVector.frobenius w.2), v.1 * w.2 + v.2 * WittVector.frobenius w.1)
 
@@ -149,10 +143,6 @@ end LatAct
 section Torsion
 
 variable {G : Type*} [AddCommGroup G]
-
-theorem nsmul_eq_zero_of_dvd {x : G} {n m : ℕ} (h : n ∣ m) (hx : n • x = 0) : m • x = 0 := by
-  rcases h with ⟨c, rfl⟩
-  rw [mul_comm, mul_nsmul', hx, nsmul_zero]
 
 omit [Fact q.Prime] in
 

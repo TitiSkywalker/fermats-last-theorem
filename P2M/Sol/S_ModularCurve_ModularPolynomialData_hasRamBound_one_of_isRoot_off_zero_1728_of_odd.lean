@@ -46,40 +46,8 @@ def hahnExpMul (n : ℕ) (hn : 0 < n) : HahnSeries ℚ K →+* HahnSeries ℚ K 
     (hahnExpMul n hn r).coeff (q * n) = r.coeff q :=
   HahnSeries.embDomain_coeff
 
-theorem hasRamBound_one_hahnExpMul_iff (n : ℕ) (hn : 0 < n) (r : HahnSeries ℚ K) :
-    HasRamBound 1 (hahnExpMul n hn r) ↔ HasRamBound n r := by
-  have hnQ : (n : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hn.ne'
-  constructor
-  · intro h q hq
-    have hnq : q * n ∈ (hahnExpMul n hn r).support := by
-      rw [HahnSeries.mem_support, hahnExpMul_coeff_mul]; exact hq
-    obtain ⟨k, hk⟩ := h hnq
-    refine ⟨k, ?_⟩
-    simp only [Nat.cast_one, div_one] at hk
-    field_simp
-    linarith
-  · intro h q hq
-    obtain ⟨p, rfl⟩ : ∃ p : ℚ, p * n = q := ⟨q / n, div_mul_cancel₀ q hnQ⟩
-    have hp : p ∈ r.support := by
-      rw [HahnSeries.mem_support, ← hahnExpMul_coeff_mul n hn]; exact hq
-    obtain ⟨k, hk⟩ := h hp
-    refine ⟨k, ?_⟩
-    simp only [Nat.cast_one, div_one]
-    field_simp at hk
-    linarith [hk]
-
 abbrev spec (Φ : Polynomial (Polynomial ℤ)) (j₀ : HahnSeries ℚ K) : Polynomial (HahnSeries ℚ K) :=
   Φ.map (Polynomial.eval₂RingHom (Int.castRingHom (HahnSeries ℚ K)) j₀)
-
-theorem hahnExpMul_comp_eval (n : ℕ) (hn : 0 < n) (j₀ : HahnSeries ℚ K) :
-    (hahnExpMul n hn).comp (Polynomial.eval₂RingHom (Int.castRingHom (HahnSeries ℚ K)) j₀)
-      = Polynomial.eval₂RingHom (Int.castRingHom (HahnSeries ℚ K)) (hahnExpMul n hn j₀) := by
-  refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-  simp [Polynomial.eval₂RingHom]
-
-theorem spec_hahnExpMul (n : ℕ) (hn : 0 < n) (Φ : Polynomial (Polynomial ℤ)) (j₀ : HahnSeries ℚ K) :
-    spec Φ (hahnExpMul n hn j₀) = (spec Φ j₀).map (hahnExpMul n hn) := by
-  rw [spec, spec, Polynomial.map_map, hahnExpMul_comp_eval]
 
 theorem hasRamBound_one_ofPowerSeries (p : PowerSeries K) :
     HasRamBound 1 (HahnSeries.ofPowerSeries ℚ K p) := by
@@ -125,74 +93,6 @@ theorem transcendental_rat_of_qbar (x : 𝕂) (h : Transcendental ℚ̄ x) : Tra
     Subsingleton.elim ((algebraMap ℚ̄ 𝕂).comp (algebraMap ℚ ℚ̄)) (algebraMap ℚ 𝕂),
     ← Polynomial.aeval_def]
   exact hpx
-
-theorem transcendental_single_three : Transcendental ℚ (HahnSeries.single (3 : ℚ) (1 : ℚ̄) : 𝕂) := by
-  refine transcendental_rat_of_qbar _ (fun halg => ?_)
-  refine transcendental_single_one (K := ℚ̄) (IsAlgebraic.of_pow (n := 3) (by norm_num) ?_)
-  rw [HahnSeries.single_pow, one_pow]
-  have h3 : (3 : ℕ) • (1 : ℚ) = 3 := by norm_num
-  rwa [h3]
-
-theorem transcendental_1728_add_single_two :
-    Transcendental ℚ ((1728 : 𝕂) + HahnSeries.single (2 : ℚ) (1 : ℚ̄)) := by
-  refine transcendental_rat_of_qbar _ (fun halg => ?_)
-  have h1728 : IsAlgebraic ℚ̄ ((1728 : ℕ) : 𝕂) := isAlgebraic_nat 1728
-  rw [Nat.cast_ofNat] at h1728
-  have hsq : IsAlgebraic ℚ̄ (HahnSeries.single (2 : ℚ) (1 : ℚ̄) : 𝕂) := by
-    have := (IsIntegral.sub halg.isIntegral h1728.isIntegral).isAlgebraic
-    simpa using this
-  refine transcendental_single_one (K := ℚ̄) (IsAlgebraic.of_pow (n := 2) (by norm_num) ?_)
-  rw [HahnSeries.single_pow, one_pow]
-  have h2 : (2 : ℕ) • (1 : ℚ) = 2 := by norm_num
-  rwa [h2]
-
-theorem j_eq_single_three_one (𝓔 : WeierstrassCurve (PowerSeries K)) (hΔ : IsUnit 𝓔.Δ)
-    (hc4 : 𝓔.c₄ ^ 3 = 𝓔.Δ * PowerSeries.X ^ 3) :
-    haveI : 𝓔.IsElliptic := ⟨hΔ⟩
-    (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).j = HahnSeries.single (3 : ℚ) (1 : K) := by
-  haveI : 𝓔.IsElliptic := ⟨hΔ⟩
-  have hWΔ : IsUnit (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).Δ := by
-    rw [WeierstrassCurve.map_Δ]; exact hΔ.map _
-  have hΔj : (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).Δ *
-      (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).j
-      = (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).c₄ ^ 3 := by
-    rw [WeierstrassCurve.j, ← WeierstrassCurve.coe_Δ', ← mul_assoc, ← Units.val_mul,
-      mul_inv_cancel, Units.val_one, one_mul]
-  have hc4' : (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).c₄ ^ 3
-      = (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).Δ * HahnSeries.single (3 : ℚ) (1 : K) := by
-    rw [WeierstrassCurve.map_c₄, ← map_pow, hc4, map_mul, map_pow, HahnSeries.ofPowerSeries_X,
-      HahnSeries.single_pow, one_pow, WeierstrassCurve.map_Δ]
-    congr 2
-    simp [nsmul_eq_mul]
-  exact hWΔ.mul_left_cancel (hΔj.trans hc4')
-
-theorem j_eq_1728_add_single_two_one (𝓔 : WeierstrassCurve (PowerSeries K)) (hΔ : IsUnit 𝓔.Δ)
-    (hc6 : 𝓔.c₆ ^ 2 = 𝓔.Δ * PowerSeries.X ^ 2) :
-    haveI : 𝓔.IsElliptic := ⟨hΔ⟩
-    (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).j
-      = (1728 : HahnSeries ℚ K) + HahnSeries.single (2 : ℚ) (1 : K) := by
-  haveI : 𝓔.IsElliptic := ⟨hΔ⟩
-  have hWΔ : IsUnit (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).Δ := by
-    rw [WeierstrassCurve.map_Δ]; exact hΔ.map _
-  have hΔj : (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).Δ *
-      (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).j
-      = (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).c₄ ^ 3 := by
-    rw [WeierstrassCurve.j, ← WeierstrassCurve.coe_Δ', ← mul_assoc, ← Units.val_mul,
-      mul_inv_cancel, Units.val_one, one_mul]
-  have hc4c6 : 𝓔.c₄ ^ 3 - 𝓔.c₆ ^ 2 = 1728 * 𝓔.Δ := by
-    simp only [WeierstrassCurve.c₄, WeierstrassCurve.c₆, WeierstrassCurve.Δ,
-      WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈]
-    ring
-  have hc4' : (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).c₄ ^ 3
-      = (𝓔.map (HahnSeries.ofPowerSeries ℚ K)).Δ
-        * ((1728 : HahnSeries ℚ K) + HahnSeries.single (2 : ℚ) (1 : K)) := by
-    have hc4'' : 𝓔.c₄ ^ 3 = 𝓔.Δ * (1728 + PowerSeries.X ^ 2) := by
-      have := hc4c6; linear_combination this + hc6
-    rw [WeierstrassCurve.map_c₄, ← map_pow, hc4'', map_mul, WeierstrassCurve.map_Δ,
-      map_add, map_ofNat, map_pow, HahnSeries.ofPowerSeries_X, HahnSeries.single_pow, one_pow]
-    congr 3
-    simp [nsmul_eq_mul]
-  exact hWΔ.mul_left_cancel (hΔj.trans hc4')
 
 end P2MWs13.Wire
 p2m_reactivate "P2MW.S_ModularCurve_ModularPolynomialData_hasRamBound_one_of_isRoot_off_zero_1728_of_odd.P2MWs13 P2MW.S_ModularCurve_ModularPolynomialData_hasRamBound_one_of_isRoot_off_zero_1728_of_odd.P2MWs13.Wire"

@@ -108,59 +108,22 @@ theorem exists_mem_notMem_of_finrank_ne (D : Divisor K F) (w : Place K F)
   obtain ⟨f, hf, hnf⟩ := SetLike.exists_of_lt (lt_of_le_of_ne hle hne)
   exact ⟨f, hf, hnf⟩
 
-theorem exists_family_span_eq (D : Divisor K F) [FiniteDimensional K (riemannRochSpace D)] :
-    ∃ (c : ℕ) (t : Fin c → F), (∀ i, t i ≠ 0) ∧ Submodule.span K (Set.range t) = riemannRochSpace D ∧
-      c = Module.finrank K (riemannRochSpace D) := by
-  let bs := Module.finBasis K (riemannRochSpace D)
-  refine ⟨_, fun i => (bs i : F), fun i => ?_, ?_, rfl⟩
-  · intro h0
-    apply bs.ne_zero i
-    exact Subtype.ext h0
-  · have hr : Set.range (fun i => (bs i : F)) = (riemannRochSpace D).subtype '' Set.range bs := by
-      rw [← Set.range_comp]; rfl
-    rw [hr, Submodule.span_image, bs.span_eq, Submodule.map_top, Submodule.range_subtype]
-
 end Generic
 
 section Families
 
 variable {F : Type} [Field F] [Algebra (AlgebraicClosure ℚ) F]
 
-def psz (a : ℕ) : ℕ → ℕ
-  | 0 => a
-  | k + 1 => psz a k * a
-
-theorem psz_pos {a : ℕ} (ha : 0 < a) : ∀ k, 0 < psz a k
-  | 0 => ha
-  | k + 1 => Nat.mul_pos (psz_pos ha k) ha
-
 def mulFam {a b : ℕ} (s : Fin a → F) (t : Fin b → F) : Fin (a * b) → F :=
   fun k => s (finProdFinEquiv.symm k).1 * t (finProdFinEquiv.symm k).2
-
-def powFam {a : ℕ} (s : Fin a → F) : (k : ℕ) → Fin (psz a k) → F
-  | 0 => s
-  | k + 1 => mulFam (powFam s k) s
 
 omit [Algebra (AlgebraicClosure ℚ) F] in
 theorem mulFam_ne_zero {a b : ℕ} {s : Fin a → F} {t : Fin b → F} (hs : ∀ i, s i ≠ 0) (ht : ∀ j, t j ≠ 0) :
     ∀ k, mulFam s t k ≠ 0 := fun _ => mul_ne_zero (hs _) (ht _)
 
-theorem powFam_ne_zero {a : ℕ} {s : Fin a → F} (hs : ∀ i, s i ≠ 0) : ∀ k idx, powFam s k idx ≠ 0
-  | 0 => hs
-  | k + 1 => mulFam_ne_zero (powFam_ne_zero hs k) hs
-
 theorem mulFam_mem {a b : ℕ} {s : Fin a → F} {t : Fin b → F}
     {A B : Divisor (AlgebraicClosure ℚ) F} (hs : ∀ i, s i ∈ riemannRochSpace A) (ht : ∀ j, t j ∈ riemannRochSpace B) :
     ∀ k, mulFam s t k ∈ riemannRochSpace (A + B) := fun _ => mul_mem_rr_add (hs _) (ht _)
-
-theorem powFam_mem {a : ℕ} {s : Fin a → F} {D : Divisor (AlgebraicClosure ℚ) F}
-    (hs : ∀ i, s i ∈ riemannRochSpace D) : ∀ k idx, powFam s k idx ∈ riemannRochSpace ((k + 1) • D)
-  | 0 => by simp at hs ⊢; exact hs
-  | k + 1 => by
-    intro idx
-    have := mulFam_mem (powFam_mem hs k) hs idx
-    rw [succ_nsmul]
-    exact this
 
 theorem mulFam_bpf {a b : ℕ} {s : Fin a → F} {t : Fin b → F} (hs0 : ∀ i, s i ≠ 0) (ht0 : ∀ j, t j ≠ 0)
     {A B : Divisor (AlgebraicClosure ℚ) F}
@@ -174,39 +137,6 @@ theorem mulFam_bpf {a b : ℕ} {s : Fin a → F} {t : Fin b → F} (hs0 : ∀ i,
   simp only [mulFam, Equiv.symm_apply_apply]
   rw [Place.ord_mul _ (hs0 i) (ht0 j), Finsupp.add_apply]
   linarith
-
-theorem powFam_bpf {a : ℕ} {s : Fin a → F} (hs0 : ∀ i, s i ≠ 0) {D : Divisor (AlgebraicClosure ℚ) F}
-    (hs : ∀ w : Place (AlgebraicClosure ℚ) F, ∃ i, w.ord (s i) + D w = 0) :
-    ∀ (k) (w : Place (AlgebraicClosure ℚ) F), ∃ idx, w.ord (powFam s k idx) + ((k + 1) • D) w = 0
-  | 0 => by simp at hs ⊢; exact hs
-  | k + 1 => by
-    intro w
-    have := mulFam_bpf (powFam_ne_zero hs0 k) hs0 (powFam_bpf hs0 hs k) hs w
-    rw [succ_nsmul]
-    exact this
-
-theorem pointHt_powFam {a : ℕ} (ha : 0 < a) (s : Fin a → F) (hs : ∀ i, s i ≠ 0)
-    (v : Place (AlgebraicClosure ℚ) F) (hv : v.IsRational) :
-    ∀ k, pointHt (powFam s k) v = (k + 1) * pointHt s v
-  | 0 => by
-    have h0 : pointHt (powFam s 0) v = pointHt s v := rfl
-    rw [h0]
-    push_cast
-    ring
-  | k + 1 => by
-    have h := pointHt_mul_eq_add (psz_pos ha k) ha (powFam s k) s (powFam_ne_zero hs k) hs v hv
-    have h' : pointHt (powFam s (k + 1)) v = pointHt (powFam s k) v + pointHt s v := h
-    rw [h', pointHt_powFam ha s hs v hv k]
-    push_cast
-    ring
-
-theorem absLogHeight_nonneg' {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure ℚ) : 0 ≤ absLogHeight x := by
-  haveI := finiteDimensional_adjoin_range x
-  unfold absLogHeight
-  exact mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (Height.logHeight_nonneg _)
-
-theorem pointHt_nonneg {r : ℕ} (s : Fin r → F) (v : Place (AlgebraicClosure ℚ) F) : 0 ≤ pointHt s v :=
-  absLogHeight_nonneg' _
 
 end Families
 

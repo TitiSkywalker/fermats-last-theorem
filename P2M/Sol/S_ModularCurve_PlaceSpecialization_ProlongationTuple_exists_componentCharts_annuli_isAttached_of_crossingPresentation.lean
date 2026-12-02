@@ -64,15 +64,6 @@ theorem abv_lt_one_iff_mem_maximalIdeal {a : L} (haA : a ∈ A) (ha : a ≠ 0) :
   · intro h hinv
     exact h ⟨⟨⟨a, haA⟩, ⟨a⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ ha), Subtype.ext (inv_mul_cancel₀ ha)⟩, rfl⟩
 
-theorem abv_le_abv_iff_div_mem {b c : L} (hc : c ≠ 0) : μ b ≤ μ c ↔ b / c ∈ A := by
-  rw [hμA, map_div₀, div_le_one (μ.pos hc)]
-
-theorem abv_zpow_le_iff {x c : L} (hc : c ≠ 0) (n : ℤ) : μ x ^ n ≤ μ c ↔ x ^ n / c ∈ A := by
-  rw [← map_zpow₀, abv_le_abv_iff_div_mem A μ hμA hc]
-
-theorem abv_le_zpow_iff {x c : L} (hx : x ≠ 0) (n : ℤ) : μ c ≤ μ x ^ n ↔ c / x ^ n ∈ A := by
-  rw [← map_zpow₀, abv_le_abv_iff_div_mem A μ hμA (zpow_ne_zero n hx)]
-
 end ChartOkAbv
 
 namespace C4Skel

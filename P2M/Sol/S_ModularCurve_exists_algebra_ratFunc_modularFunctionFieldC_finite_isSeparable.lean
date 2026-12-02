@@ -33,10 +33,6 @@ noncomputable def e : RatFunc K ≃ₐ[K] ↥(E K N) := RatFunc.algEquivOfTransc
 @[reducible] noncomputable def alg : Algebra (RatFunc K) ↥(modularFunctionFieldC K N) :=
   ((algebraMap ↥(E K N) ↥(modularFunctionFieldC K N)).comp (e K N : RatFunc K →+* ↥(E K N))).toAlgebra
 
-theorem algebraMap_eq :
-    (letI := alg K N; algebraMap (RatFunc K) ↥(modularFunctionFieldC K N)) =
-      (algebraMap ↥(E K N) ↥(modularFunctionFieldC K N)).comp (e K N : RatFunc K →+* ↥(E K N)) := rfl
-
 end RatFuncTowerC
 
 open RatFuncTowerC in

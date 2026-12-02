@@ -67,26 +67,6 @@ theorem thetaPS_iterate_eq_self_of_forall_coeff_mul_eq_zero (p : ℕ) (hp : p.Pr
       simpa using this
     rw [h2, one_mul]
 
-theorem forall_coeff_mul_eq_zero_of_heckePS_eq_zero (p : ℕ)
-    (F : Type) [Field F] [CharP F p] (k : ℤ) (hk : k ≠ 1) (φ : PowerSeries F)
-    (h : heckePS k p φ = 0) (n : ℕ) :
-    coeff (p * n) φ = 0 := by
-  have hpF : (p : F) = 0 := CharP.cast_eq_zero F p
-  have hk' : k - 1 ≠ 0 := sub_ne_zero.mpr hk
-  have := congrArg (coeff n) h
-  rw [heckePS, coeff_mk, map_zero, hpF, zero_zpow _ hk'] at this
-  simpa [mul_comm p n] using this
-
-theorem heckePS_eq_zero_of_forall_coeff_mul_eq_zero (p : ℕ)
-    (F : Type) [Field F] [CharP F p] (k : ℤ) (hk : k ≠ 1) (φ : PowerSeries F)
-    (h : ∀ n : ℕ, coeff (p * n) φ = 0) :
-    heckePS k p φ = 0 := by
-  have hpF : (p : F) = 0 := CharP.cast_eq_zero F p
-  have hk' : k - 1 ≠ 0 := sub_ne_zero.mpr hk
-  ext n
-  rw [heckePS, coeff_mk, map_zero, hpF, zero_zpow _ hk', mul_comm n p, h n]
-  simp
-
 end ModPForms
 
 p2m_open "ModPForms P2MW.S_ModPForms_mem_modPMod_two_of_mem_modPMod_of_forall_coeff_mul_eq_zero.ModPForms"

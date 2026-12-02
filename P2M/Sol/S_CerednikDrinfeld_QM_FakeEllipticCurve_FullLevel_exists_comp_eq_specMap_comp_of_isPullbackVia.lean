@@ -49,13 +49,6 @@ theorem imPt_injective (hpb : CategoryTheory.IsPullback g E'.f E.f (Spec.map (Co
     (h : imPt hpb.w ht R₁ = imPt hpb.w ht R₂) : R₁ = R₂ :=
   Subtype.ext (hpb.hom_ext (congrArg Subtype.val h) (by rw [R₁.2, R₂.2]))
 
-theorem imPt_surjective (hpb : CategoryTheory.IsPullback g E'.f E.f (Spec.map (CommRingCat.ofHom φ)))
-    {T : Scheme.{0}} {t' : T ⟶ Spec (CommRingCat.of S')} {t : T ⟶ Spec (CommRingCat.of S)}
-    (ht : t' ≫ Spec.map (CommRingCat.ofHom φ) = t) (R₀ : SchemeHomOver t E.f) :
-    ∃ R : SchemeHomOver t' E'.f, imPt hpb.w ht R = R₀ := by
-  subst ht
-  exact ⟨⟨hpb.lift R₀.1 t' R₀.2, hpb.lift_snd _ _ _⟩, Subtype.ext (hpb.lift_fst _ _ _)⟩
-
 theorem imPt_mul (hpb : CategoryTheory.IsPullback g E'.f E.f (Spec.map (CommRingCat.ofHom φ)))
     (hmul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' E'.f),
       (E'.L.mul t' P Q).1 ≫ g =
@@ -106,11 +99,6 @@ theorem imPt_act (hw : g ≫ E.f = E'.f ≫ Spec.map (CommRingCat.ofHom φ))
     (ht : t' ≫ Spec.map (CommRingCat.ofHom φ) = t) (x : ↥Λ) (R : SchemeHomOver t' E'.f) :
     imPt hw ht (pushPt (E'.act x) (E'.act_over x) R) = pushPt (E.act x) (E.act_over x) (imPt hw ht R) :=
   Subtype.ext (by simp only [imPt_coe, pushPt, mapPt_coe, Category.assoc, hact])
-
-theorem act_comp {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : ↥Λ) (R : SchemeHomOver t E.f) :
-    schemeHomOverComp ψ hψ (pushPt (E.act x) (E.act_over x) R) = pushPt (E.act x) (E.act_over x) (schemeHomOverComp ψ hψ R) :=
-  Subtype.ext (by simp only [schemeHomOverComp_coe, pushPt, mapPt_coe, Category.assoc])
 
 end CerednikDrinfeld.QM.FakeEllipticCurve.PullbackFullLevelAux
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_comp_eq_specMap_comp_of_isPullbackVia.CerednikDrinfeld P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_comp_eq_specMap_comp_of_isPullbackVia.CerednikDrinfeld.QM P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_comp_eq_specMap_comp_of_isPullbackVia.CerednikDrinfeld.QM.FakeEllipticCurve P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_FullLevel_exists_comp_eq_specMap_comp_of_isPullbackVia.CerednikDrinfeld.QM.FakeEllipticCurve.PullbackFullLevelAux"

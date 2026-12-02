@@ -11,13 +11,3 @@ set_option maxHeartbeats 800000
 
 open AlgebraicCurve ModularCurve IsLocalRing
 
-theorem ModularCurve.PlaceSpecialization.LevelOneProlongationPair.residueFst_ne_zero_iff_exists_quotient
-    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type*} [Field k] [CharP k q] {red : A →+* k}
-    {data : ModularPolynomialData q} {hKr : KroneckerCongruence q data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 q} {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 q}
-    {P : PlaceSpecialization A q 1 data hKr k red hα hβ} (R : P.LevelOneProlongationPair)
-    (f : ↥(modularFunctionFieldBar (1 * q))) :
-    (∃ h : f ∈ R.R₁.integers, R.residue₁ ⟨f, h⟩ ≠ 0) ↔
-      ∃ x y : LaurentSeries A, coeffMap red x ≠ 0 ∧ coeffMap red y ≠ 0 ∧
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_residueFst_ne_zero_iff_exists_quotient.solution

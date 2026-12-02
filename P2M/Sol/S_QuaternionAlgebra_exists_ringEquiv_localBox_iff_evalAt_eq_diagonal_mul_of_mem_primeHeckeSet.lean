@@ -99,13 +99,6 @@ theorem pr_ne_zero' : ((pr v : ℕ) : 𝕂) ≠ 0 := by
   rw [h, map_zero] at this
   exact WithZero.zero_ne_coe this
 
-theorem natCast_mem_integers (n : ℕ) : ((n : ℕ) : 𝕂) ∈ 𝓞v := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, ← algebraMap_natCast, valued_algebraMap,
-    show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
-  exact HeightOneSpectrum.valuation_le_one v _
-
-theorem pr_mem_integers : ((pr v : ℕ) : 𝕂) ∈ 𝓞v := natCast_mem_integers v _
-
 theorem valued_natCast_eq_one {n : ℕ} (w : HeightOneSpectrum (𝓞 ℚ)) (hn : (n : 𝓞 ℚ) ∉ w.asIdeal) :
     Valued.v (n : w.adicCompletion ℚ) = 1 := by
   have h := HeightOneSpectrum.valuedAdicCompletion_eq_valuation (K := ℚ) w (n : 𝓞 ℚ)
@@ -137,15 +130,6 @@ theorem tmul_mem_localBox {z : D} (hz : z ∈ Λ) {c : 𝕂} (hc : c ∈ 𝓞v) 
     z ⊗ₜ[ℚ] c ∈ Submodule.localBox Λ v :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
 
-theorem tmul_one_mem_localBox {z : D} (hz : z ∈ Λ) :
-    z ⊗ₜ[ℚ] (1 : 𝕂) ∈ Submodule.localBox Λ v :=
-  tmul_mem_localBox Λ v hz (one_mem _)
-
-omit Λ in
-theorem localBox_mono {Λ Λ' : Submodule ℤ D} (h : Λ ≤ Λ') :
-    Submodule.localBox Λ v ≤ Submodule.localBox Λ' v :=
-  AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, hx⟩ => ⟨z, h hz, c, hc, hx⟩
-
 theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) {c : 𝕂}
     (hc : c ∈ 𝓞v) : ((1 : D) ⊗ₜ[ℚ] c) * x ∈ Submodule.localBox Λ v := by
   induction hx using AddSubgroup.closure_induction with
@@ -157,24 +141,6 @@ theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.lo
   | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
   | neg x _ hx => exact (mul_neg _ x).symm ▸ neg_mem hx
 
-theorem mul_mem_localBox (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ)
-    {x y : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
-    x * y ∈ Submodule.localBox Λ v := by
-  induction hy using AddSubgroup.closure_induction with
-  | mem y' hy' =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hy'
-    induction hx using AddSubgroup.closure_induction with
-    | mem x' hx' =>
-      obtain ⟨z', hz', c', hc', rfl⟩ := hx'
-      rw [Algebra.TensorProduct.tmul_mul_tmul]
-      exact tmul_mem_localBox Λ v (hmul _ _ hz' hz) (mul_mem hc' hc)
-    | zero => rw [zero_mul]; exact zero_mem _
-    | add x y _ _ hx hy => rw [add_mul]; exact add_mem hx hy
-    | neg x _ hx => exact (neg_mul x _).symm ▸ neg_mem hx
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add x' y' _ _ hx' hy' => rw [mul_add]; exact add_mem hx' hy'
-  | neg x' _ hx' => exact (mul_neg _ x').symm ▸ neg_mem hx'
-
 omit Λ in
 theorem ratCast_smul_eq_one_tmul_mul (r : ℚ) (x : D ⊗[ℚ] 𝕂) :
     r • x = ((1 : D) ⊗ₜ[ℚ] (algebraMap ℚ 𝕂 r)) * x := by
@@ -184,19 +150,6 @@ theorem ratCast_smul_eq_one_tmul_mul (r : ℚ) (x : D ⊗[ℚ] 𝕂) :
     rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, TensorProduct.smul_tmul', TensorProduct.smul_tmul,
       Algebra.smul_def]
   | add x y hx hy => rw [smul_add, mul_add, hx, hy]
-
-theorem localBox_le_of_nsmul_mem {Λ Λ' : Submodule ℤ D} {m : ℕ} (hm : (m : 𝓞 ℚ) ∉ v.asIdeal)
-    (h : ∀ z ∈ Λ', (m : ℤ) • z ∈ Λ) :
-    Submodule.localBox Λ' v ≤ Submodule.localBox Λ v := by
-  unfold Submodule.localBox
-  rw [AddSubgroup.closure_le]
-  rintro _ ⟨z, hz, c, hc, rfl⟩
-  have hm0 := natCast_ne_zero_of_notMem v hm
-  have : z ⊗ₜ[ℚ] c = ((m : ℤ) • z) ⊗ₜ[ℚ] ((m : 𝕂)⁻¹ * c) := by
-    rw [← Int.cast_smul_eq_zsmul ℚ, TensorProduct.smul_tmul, Int.cast_natCast, Algebra.smul_def,
-      map_natCast, ← mul_assoc, mul_inv_cancel₀ hm0, one_mul]
-  rw [this]
-  exact AddSubgroup.subset_closure ⟨(m : ℤ) • z, h z hz, _, mul_mem (natCast_inv_mem_integers v hm) hc, rfl⟩
 
 end Box
 
@@ -221,21 +174,12 @@ def intMat : Subring M₂ where
   zero_mem' i j := by rw [Matrix.zero_apply]; exact zero_mem _
   neg_mem' {A} hA i j := by rw [Matrix.neg_apply]; exact neg_mem (hA i j)
 
-theorem mem_intMat_iff (M : M₂) : M ∈ intMat v ↔ ∀ i j, M i j ∈ 𝓞v := Iff.rfl
-
-theorem smul_mem_intMat {c : 𝕂} (hc : c ∈ 𝓞v) {M : M₂} (hM : M ∈ intMat v) : c • M ∈ intMat v :=
-  fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hc (hM i j)
-
 def tM : M₂ := !![1, 0; 0, ϖ]
 
 def tMi : M₂ := !![1, 0; 0, ϖ⁻¹]
 theorem tM_mul_tMi : tM v * tMi v = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ (pr_ne_zero' v)]
-
-theorem tMi_mul_tM : tMi v * tM v = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ (pr_ne_zero' v)]
 
 theorem exists_eq_mul_tM_mul {Y Yi : M₂} (h1 : Y * Yi = 1) (h2 : Yi * Y = 1) (hY : Y ∈ intMat v)
     (hpYi : ϖ • Yi ∈ intMat v) (hYi : Yi ∉ intMat v) (hpY : ϖ⁻¹ • Y ∉ intMat v) :

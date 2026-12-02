@@ -111,11 +111,6 @@ theorem delta_slash_SL (ρ : SL(2, ℤ)) :
   have := SlashInvariantFormClass.slash_action_eq CuspForm.discriminant (Matrix.SpecialLinearGroup.mapGL ℝ ρ) ⟨ρ, rfl⟩
   simpa only [CuspForm.coe_discriminant] using this
 
-theorem deltaT_slash_of_dvd (d : ℕ) (hd : d ≠ 0) (ρ : SL(2, ℤ)) (h : (d : ℤ) ∣ (ρ 1 0 : ℤ)) :
-    (ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d) ∣[(12 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ ρ) =
-      ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d := by
-  rw [← SlashAction.slash_mul, heckeDiag_mul_coe_eq d hd ρ h, SlashAction.slash_mul, delta_slash_SL]
-
 theorem one_mem_strictPeriods_conj (d : ℕ) (hd : d ≠ 0) :
     (1 : ℝ) ∈ (ConjAct.toConjAct (ModularForm.heckeDiagMatrix d)⁻¹ • (𝒮ℒ : Subgroup (GL (Fin 2) ℝ))).strictPeriods := by
   rw [Subgroup.mem_strictPeriods_iff, Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, inv_inv,

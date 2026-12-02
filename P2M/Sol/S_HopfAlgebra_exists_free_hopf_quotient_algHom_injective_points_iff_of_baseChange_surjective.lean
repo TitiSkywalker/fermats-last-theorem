@@ -48,10 +48,6 @@ def ι (πK : K ⊗[𝒪] A →ₐc[K] C) : Closure πK →ₐ[𝒪] C := Ideal.
     ι πK (Ideal.Quotient.mk (closureIdeal πK) a) = πK ((1 : K) ⊗ₜ[𝒪] a) :=
   Ideal.kerLiftAlg_mk _ _
 
-theorem ι_comp_mkₐ (πK : K ⊗[𝒪] A →ₐc[K] C) :
-    (ι πK).comp (Ideal.Quotient.mkₐ 𝒪 (closureIdeal πK)) = toGen πK :=
-  AlgHom.ext fun a => ι_mk πK a
-
 theorem ι_injective (πK : K ⊗[𝒪] A →ₐc[K] C) : Function.Injective (ι πK) :=
   Ideal.kerLiftAlg_injective _
 

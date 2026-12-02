@@ -52,10 +52,6 @@ theorem glArch_placeEmbed (v : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (v.
   simp [RingHom.mapMatrix_apply, Matrix.map_apply] at this
   exact this
 
-theorem placeEmbed_mem (v : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (v.adicCompletion ℚ)) :
-    placeEmbed ℚ v x ∈ finiteAdelicGL2Subgroup ℚ :=
-  (mem_finiteAdelicGL2Subgroup_iff ℚ _).mpr (glArch_placeEmbed v x)
-
 section Continuity
 
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]

@@ -245,8 +245,6 @@ def piE (κ : Kc) : E →ₗ[ℂ] E where
   map_add' v w := by ext x; rfl
   map_smul' c v := by ext x; rfl
 
-theorem piE_apply (κ : Kc) (v : E) (x : G) : (piE ι E hE κ v : G → ℂ) x = (v : G → ℂ) (x * ι κ) := rfl
-
 theorem piE_one : piE ι E hE 1 = LinearMap.id := by
   ext v x
   show (v : G → ℂ) (x * ι 1) = (v : G → ℂ) x
@@ -268,9 +266,6 @@ theorem Pm_one : Pm ι E hE 1 = 1 := by
 theorem Pm_mul (κ κ' : Kc) : Pm ι E hE (κ * κ') = Pm ι E hE κ * Pm ι E hE κ' := by
   rw [Pm, piE_mul, LinearMap.toMatrix_comp (Module.finBasis ℂ E) (Module.finBasis ℂ E)]
   rfl
-
-theorem Pm_inv_mul (κ : Kc) : Pm ι E hE κ⁻¹ * Pm ι E hE κ = 1 := by
-  rw [← Pm_mul, inv_mul_cancel, Pm_one]
 
 theorem Pm_mul_inv (κ : Kc) : Pm ι E hE κ * Pm ι E hE κ⁻¹ = 1 := by
   rw [← Pm_mul, mul_inv_cancel, Pm_one]

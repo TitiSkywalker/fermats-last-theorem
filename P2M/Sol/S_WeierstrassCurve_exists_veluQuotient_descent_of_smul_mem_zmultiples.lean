@@ -93,22 +93,6 @@ lemma nsmul_eq_of_X_eq (hp : p.Prime) (hp2 : p ≠ 2) (hord : addOrderOf Q = p)
     exact not_dvd_add_of_le_half hp hp2 hk1 hkn hk'1 hk'n
       (hord ▸ (addOrderOf_dvd_iff_nsmul_eq_zero).mpr hsum)
 
-lemma nsmul_injOn (hp : p.Prime) (hord : addOrderOf Q = p) {k k' : ℕ}
-    (hk1 : 1 ≤ k) (hkn : k ≤ (p - 1) / 2) (hk'1 : 1 ≤ k') (hk'n : k' ≤ (p - 1) / 2)
-    (heq : k • Q = k' • Q) : k = k' := by
-  have hp1 : 2 ≤ p := hp.two_le
-  have hhalf : (p - 1) / 2 ≤ p - 1 := Nat.div_le_self _ _
-  wlog hle : k ≤ k' generalizing k k'
-  · exact (this hk'1 hk'n hk1 hkn heq.symm (by omega)).symm
-  have hsub : (k' - k) • Q = 0 := by
-    have : (k' - k) • Q + k • Q = k • Q := by
-      rw [← add_nsmul, Nat.sub_add_cancel hle, heq]
-    exact add_right_cancel (this.trans (zero_add _).symm)
-  have hdvd : p ∣ k' - k := hord ▸ (addOrderOf_dvd_iff_nsmul_eq_zero).mpr hsub
-  rcases Nat.eq_zero_or_pos (k' - k) with h0 | h0
-  · omega
-  · exact absurd hdvd (Nat.not_dvd_of_pos_of_lt h0 (by omega))
-
 lemma exists_nsmul_of_mem_oddOrderSummingSet (hp : p.Prime) (hp2 : p ≠ 2)
     (hord : addOrderOf Q = p) {n : ℕ} (hn : n ≤ (p - 1) / 2) {P : F × F}
     (hP : P ∈ W.oddOrderSummingSet Q n) :

@@ -100,9 +100,6 @@ theorem card_slotFibre (N : ℕ) [NeZero N] {α : Type*} [DecidableEq α] (P : (
     · cases s with
       | mk a b => simp only at ha ⊢; subst ha; rfl
 
-theorem gcd_gcd_swap (a b c : ℕ) : Nat.gcd (Nat.gcd a b) c = Nat.gcd (Nat.gcd a c) b := by
-  rw [Nat.gcd_assoc, Nat.gcd_comm b c, ← Nat.gcd_assoc]
-
 end Numerics
 
 section Laurent

@@ -259,11 +259,6 @@ theorem algebraMap_resEquiv (W : AlgebraicCurve.Place k' F') (hW : W.IsRational)
   (RingEquiv.ofBijective (algebraMap k' W.ResidueField)
     ⟨W.algebraMap_residueField_injective, hW⟩).apply_symm_apply x
 
-theorem resEquiv_algebraMap (W : AlgebraicCurve.Place k' F') (hW : W.IsRational) (c : k') :
-    resEquiv W hW (algebraMap k' W.ResidueField c) = c :=
-  (RingEquiv.ofBijective (algebraMap k' W.ResidueField)
-    ⟨W.algebraMap_residueField_injective, hW⟩).symm_apply_apply c
-
 theorem evalAt_eq_resEquiv_residue (W : AlgebraicCurve.Place k' F') (hW : W.IsRational)
     {f : F'} (hf : f ∈ W.toValuationSubring) :
     W.evalAt f = resEquiv W hW (IsLocalRing.residue ↥W.toValuationSubring ⟨f, hf⟩) := by
@@ -308,12 +303,6 @@ theorem evalAt_eq_resHom (ι : F →+* F') (O : ValuationSubring F)
   rw [evalAt_eq_resEquiv_residue W hW hf, resHom_apply]
   rfl
 
-theorem evalAt_eq_resHom' (ι : F →+* F') (O : ValuationSubring F)
-    (W : AlgebraicCurve.Place k' F') (hW : W.IsRational)
-    (hBO : W.toValuationSubring.comap ι = O) (f : F) (hf : f ∈ O) :
-    W.evalAt (ι f) = resHom ι O W hW hBO ⟨f, hf⟩ :=
-  evalAt_eq_resHom ι O W hW hBO ⟨f, hf⟩
-
 theorem exists_ringHom_ker_eq_and_evalAt_eq (ι : F →+* F') (O : ValuationSubring F)
     (W : AlgebraicCurve.Place k' F') (hW : W.IsRational)
     (hBO : W.toValuationSubring.comap ι = O)
@@ -334,11 +323,6 @@ def placeOf {K F : Type*} [Field K] [Field F] [Algebra K F] (x : F)
   algebraMap_mem' := hK
   ne_top' := hO
   isPrincipalIdealRing' := ValuationSubring.isPrincipalIdealRing_of_finiteDimensional_adjoin x O hK hO
-
-theorem placeOf_toValuationSubring {K F : Type*} [Field K] [Field F] [Algebra K F] (x : F)
-    [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F]
-    (O : ValuationSubring F) (hK : ∀ a : K, algebraMap K F a ∈ O) (hO : O ≠ ⊤) :
-    (placeOf x O hK hO).toValuationSubring = O := rfl
 
 theorem map_mem_valuationSubring_of_isIntegral {K K' F : Type*} [Field K] [Field K'] [Field F]
     [Algebra K K'] (g : K' →+* F)

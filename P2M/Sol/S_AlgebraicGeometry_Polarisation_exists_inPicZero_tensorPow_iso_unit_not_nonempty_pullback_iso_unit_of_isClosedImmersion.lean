@@ -236,8 +236,6 @@ noncomputable def jAlg : LY.AlgPoints hcY k →+ L.AlgPoints hc k :=
     apply Subtype.ext
     exact hj _ _ _ _)
 
-theorem toPoint_jAlg_coe (P : LY.AlgPoints hcY k) : (toPoint (jAlg f L hc fY j hjf LY hcY hj P)).1 = (toPoint P).1 ≫ j := rfl
-
 theorem translation_comp_j (P : LY.AlgPoints hcY k) :
     translation fY LY (toPoint P) ≫ j = j ≫ translation f L (toPoint (jAlg f L hc fY j hjf LY hcY hj P)) := by
   have h1 := hj Y fY RelativeGroupLaw.idPoint (constPt fY (toPoint P))

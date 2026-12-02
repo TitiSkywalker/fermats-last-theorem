@@ -27,13 +27,6 @@ theorem mapPt_comp {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {
     mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) := by
   apply Subtype.ext; simp [mapPt, Category.assoc]
 
-theorem nsmulPt_eq_nsmul {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f) :
-    nsmulPt L t n P = L.nsmul t n P := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [GoodReductionJacobian.RelativeGroupLaw.nsmul_succ, ← ih]; rfl
-
 def IsHom {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
     (LX : RelativeGroupLaw R gX) (LY : RelativeGroupLaw R gY) (α : SchemeHomOver gX gY) : Prop :=
   ∀ ⦃T : Scheme.{u}⦄ (t : T ⟶ Spec (CommRingCat.of R)) (u v : SchemeHomOver t gX),
@@ -55,23 +48,6 @@ theorem IsHom.map_one {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {g
   have := congrArg (LY.mul t (LY.inv t (mapPt α.1 α.2 (LX.one t)))) h
   rw [← LY.mul_assoc, LY.inv_mul_cancel, LY.one_mul] at this
   exact this.symm
-
-theorem IsHom.map_nsmulPt {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : SchemeHomOver gX gY} (hα : IsHom LX LY α)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t gX) :
-    mapPt α.1 α.2 (nsmulPt LX t n P) = nsmulPt LY t n (mapPt α.1 α.2 P) := by
-  induction n with
-  | zero => exact hα.map_one t
-  | succ n ih => simp only [nsmulPt]; rw [hα, ih]
-
-theorem IsHom.map_inv {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : SchemeHomOver gX gY} (hα : IsHom LX LY α)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t gX) :
-    mapPt α.1 α.2 (LX.inv t P) = LY.inv t (mapPt α.1 α.2 P) := by
-  letI := LY.pointGroup t
-  have h := hα t (LX.inv t P) P
-  rw [LX.inv_mul_cancel, hα.map_one] at h
-  exact (inv_eq_of_mul_eq_one_left h.symm).symm
 
 end C1asm
 

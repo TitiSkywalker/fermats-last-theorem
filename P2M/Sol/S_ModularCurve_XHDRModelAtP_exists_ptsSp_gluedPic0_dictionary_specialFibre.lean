@@ -195,11 +195,6 @@ theorem κ_hom_snd_assoc (c : C ⟶ Spec (CommRingCat.of R)) {T : Scheme.{v}} (t
     (κ c R' t').hom ≫ pullback.snd c (t' ≫ specMap R R') ≫ h = pullback.snd (baseChange R c R') t' ≫ h := by
   rw [← Category.assoc, κ_hom_snd]
 
-theorem κ_hom_fst_assoc (c : C ⟶ Spec (CommRingCat.of R)) {T : Scheme.{v}} (t' : T ⟶ Spec (CommRingCat.of R'))
-    {Z : Scheme.{v}} (h : C ⟶ Z) :
-    (κ c R' t').hom ≫ pullback.fst c (t' ≫ specMap R R') ≫ h = pullback.fst (baseChange R c R') t' ≫ pullback.fst c (specMap R R') ≫ h := by
-  rw [← Category.assoc, κ_hom_fst, Category.assoc]
-
 theorem smoothOfRelativeDimension_one_of_iso {S X Y : Scheme.{v}} {f : X ⟶ S} {g : Y ⟶ S} (e : X ≅ Y)
     (he : e.inv ≫ f = g) [SmoothOfRelativeDimension 1 f] : SmoothOfRelativeDimension 1 g := by
   rw [← he]

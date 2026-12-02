@@ -294,9 +294,6 @@ def gInt : C.integers ≃+* C'.integers where
 
 def residue' : C.integers →+* Fbar' := C'.residue.comp (gInt C C' g hint).toRingHom
 
-theorem residue'_apply (f : F) (h : f ∈ C.integers) (h' : g • f ∈ C'.integers) :
-    residue' C C' g hint ⟨f, h⟩ = C'.residue ⟨g • f, h'⟩ := rfl
-
 theorem residue'_surjective : Function.Surjective (residue' C C' g hint) :=
   C'.residue_surjective.comp (gInt C C' g hint).surjective
 

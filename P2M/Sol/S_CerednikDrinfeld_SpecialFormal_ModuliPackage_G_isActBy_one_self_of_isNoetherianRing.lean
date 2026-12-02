@@ -50,8 +50,6 @@ noncomputable def ccAlgHom : MvPowerSeries (Fin 2) R →ₐ[R] R :=
       rw [← c_eq_algebraMap]
       exact constantCoeff_C r }
 
-theorem ccAlgHom_apply (f : MvPowerSeries (Fin 2) R) : ccAlgHom f = constantCoeff f := rfl
-
 theorem ccAlgHom_surjective : Function.Surjective (ccAlgHom (R := R)) :=
   fun r => ⟨C r, constantCoeff_C r⟩
 

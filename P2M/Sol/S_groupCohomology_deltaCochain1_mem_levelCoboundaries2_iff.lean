@@ -35,41 +35,14 @@ theorem lc_sub₁ {X : Type*} [AddGroup X] {f f' : G → X} (hf : IsLevelConstan
   rw [h g s (IntermediateField.fixingSubgroup_antitone le_sup_left hs),
     h' g s (IntermediateField.fixingSubgroup_antitone le_sup_right hs)]
 
-theorem lc_sub₂ {X : Type*} [AddGroup X] {f f' : G × G → X} (hf : IsLevelConstant₂ r f) (hf' : IsLevelConstant₂ r f') :
-    IsLevelConstant₂ r (f - f') := by
-  obtain ⟨F, hF, h⟩ := hf
-  obtain ⟨F', hF', h'⟩ := hf'
-  haveI := hF; haveI := hF'
-  refine ⟨F ⊔ F', inferInstance, fun g g' s s' hs hs' => ?_⟩
-  simp only [Pi.sub_apply]
-  rw [h g g' s s' (IntermediateField.fixingSubgroup_antitone le_sup_left hs)
-      (IntermediateField.fixingSubgroup_antitone le_sup_left hs'),
-    h' g g' s s' (IntermediateField.fixingSubgroup_antitone le_sup_right hs)
-      (IntermediateField.fixingSubgroup_antitone le_sup_right hs')]
-
 theorem d₁₂_comp (e : G → A) : (d₁₂ B).hom (φ.hom ∘ e) = φ.hom ∘ (d₁₂ A).hom e := by
   funext ⟨g, h⟩
   simp only [d₁₂_hom_apply, Function.comp_apply, map_add, map_sub, Rep.hom_comm_apply]
 
-theorem d₂₃_comp (e : G × G → A) : (d₂₃ B).hom (φ.hom ∘ e) = φ.hom ∘ (d₂₃ A).hom e := by
-  funext ⟨g, h, j⟩
-  simp only [d₂₃_hom_apply, Function.comp_apply, map_add, map_sub, Rep.hom_comm_apply]
-
 theorem d₁₂_d₀₁ (m : B) : (d₁₂ B).hom ((d₀₁ B).hom m) = 0 :=
   LinearMap.mem_ker.1 (coboundaries₁_le_cocycles₁ B ⟨m, rfl⟩)
 
-theorem d₂₃_d₁₂ (y : G → B) : (d₂₃ B).hom ((d₁₂ B).hom y) = 0 :=
-  LinearMap.mem_ker.1 (coboundaries₂_le_cocycles₂ B ⟨y, rfl⟩)
-
 theorem d₁₂_cocycles₁ (b : cocycles₁ B) : (d₁₂ B).hom b = 0 := LinearMap.mem_ker.1 b.2
-
-theorem d₂₃_cocycles₂ {b : G × G → B} (hb : b ∈ cocycles₂ B) : (d₂₃ B).hom b = 0 := LinearMap.mem_ker.1 hb
-
-theorem isLevelConstant₁_preimageFun_comp {y : G → B} (hy : IsLevelConstant₁ r y) :
-    IsLevelConstant₁ r (preimageFun φ ∘ y) := hy.comp _
-
-theorem isLevelConstant₂_preimageFun_comp {y : G × G → B} (hy : IsLevelConstant₂ r y) :
-    IsLevelConstant₂ r (preimageFun φ ∘ y) := hy.comp _
 
 end P2mS26U6b
 

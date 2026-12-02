@@ -9,33 +9,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Good
 
 namespace C7QM
 
-open _root_.AlgebraicGeometry.Scheme.Modules in
-
-noncomputable def pbCompObj {X Y Z : Scheme.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modules) :
-    (Scheme.Modules.pullback (f ≫ g)).obj M ≅ (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj M) :=
-  ((pullbackComp f g).symm).app M
-
-theorem mul_fst_congr' {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
-    (L : RelativeGroupLaw S f) {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (ht : t₁ = t₂)
-    {x₁ y₁ : SchemeHomOver t₁ f} {x₂ y₂ : SchemeHomOver t₂ f} (hx : x₁.1 = x₂.1) (hy : y₁.1 = y₂.1) :
-    (L.mul t₁ x₁ y₁).1 = (L.mul t₂ x₂ y₂).1 := by
-  subst ht
-  rw [Subtype.ext hx, Subtype.ext hy]
-
-theorem specMap_ofHom_comp {S S' S'' : Type} [CommRing S] [CommRing S'] [CommRing S'']
-    (φ : S →+* S') (ψ : S' →+* S'') :
-    Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φ) := by
-  rw [CommRingCat.ofHom_comp, Spec.map_comp]
-
-open _root_.AlgebraicGeometry.Scheme.Modules in
-
-noncomputable def transportIso {X Y Z : Scheme.{0}} (a : X ⟶ Z) (b : Y ⟶ Z) (ε : X ⟶ Y) (h : ε ≫ b = a)
-    {M N : Z.Modules} (φ : (Scheme.Modules.pullback b).obj M ≅ (Scheme.Modules.pullback b).obj N) :
-    (Scheme.Modules.pullback a).obj M ≅ (Scheme.Modules.pullback a).obj N :=
-  (pullbackCongr h.symm).app M ≪≫ ((pullbackComp ε b).symm).app M ≪≫ (Scheme.Modules.pullback ε).mapIso φ ≪≫
-    (pullbackComp ε b).app N ≪≫ (pullbackCongr h).app N
-
 end C7QM
 
 open C7QM in

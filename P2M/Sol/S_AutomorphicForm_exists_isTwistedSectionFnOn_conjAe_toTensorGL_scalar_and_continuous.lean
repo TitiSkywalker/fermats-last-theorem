@@ -33,26 +33,9 @@ theorem eRing_tmul (z : ℂ) (a : ℝ) : eRing (z ⊗ₜ[ℝ] a) = (a : ℂ) * z
 
 def rGL : GLCR →* GL (Fin 2) ℂ := Matrix.GeneralLinearGroup.map (eRing).toRingHom
 
-theorem rGL_val (x : GLCR) (i j : Fin 2) :
-    ((rGL x : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) i j = eRing ((x : Matrix (Fin 2) (Fin 2) (ℂ ⊗[ℝ] ℝ)) i j) :=
-  rfl
-
 abbrev σGL : GLCR →* GLCR := sigmaGL ℝ ℂ ℝ Complex.conjAe
 
 abbrev ιGL : GL (Fin 2) ℝ →* GLCR := toTensorGL ℝ ℂ ℝ
-
-def jGL : GL (Fin 2) ℝ →* GL (Fin 2) ℂ := Matrix.GeneralLinearGroup.map (algebraMap ℝ ℂ)
-
-theorem jGL_val (g : GL (Fin 2) ℝ) (i j : Fin 2) :
-    ((jGL g : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) i j = ((g : Matrix (Fin 2) (Fin 2) ℝ) i j : ℂ) :=
-  rfl
-
-theorem rGL_ιGL (g : GL (Fin 2) ℝ) : rGL (ιGL g) = jGL g := by
-  apply Units.ext
-  ext i j
-  rw [jGL_val, rGL_val]
-  show eRing ((1 : ℂ) ⊗ₜ[ℝ] ((g : Matrix (Fin 2) (Fin 2) ℝ) i j)) = _
-  rw [eRing_tmul, mul_one]
 
 theorem smul_tmul_eq (r : ℝ) (z : ℂ) (a : ℝ) : r • (z ⊗ₜ[ℝ] a) = z ⊗ₜ[ℝ] (r * a) := by
   rw [TensorProduct.RightActions.smul_def]
@@ -79,36 +62,10 @@ def eLin : (ℂ ⊗[ℝ] ℝ) →ₗ[ℝ] ℂ where
 theorem continuous_eRing : Continuous (eRing : ℂ ⊗[ℝ] ℝ → ℂ) :=
   IsModuleTopology.continuous_of_linearMap eLin
 
-theorem sigmaTensor_tmul (z : ℂ) (a : ℝ) :
-    sigmaTensor ℝ ℂ ℝ Complex.conjAe (z ⊗ₜ[ℝ] a) = (Complex.conjAe z) ⊗ₜ[ℝ] a := by
-  show (Algebra.TensorProduct.map (Complex.conjAe : ℂ ≃ₐ[ℝ] ℂ).toAlgHom (AlgHom.id ℝ ℝ)) (z ⊗ₜ[ℝ] a) = _
-  rw [Algebra.TensorProduct.map_tmul]
-  rfl
-
-def σLin : (ℂ ⊗[ℝ] ℝ) →ₗ[ℝ] (ℂ ⊗[ℝ] ℝ) where
-  toFun := sigmaTensor ℝ ℂ ℝ Complex.conjAe
-  map_add' := fun x y => map_add _ x y
-  map_smul' := by
-    intro r x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | tmul z a =>
-        rw [smul_tmul_eq, sigmaTensor_tmul, sigmaTensor_tmul, RingHom.id_apply, smul_tmul_eq]
-    | add x y hx hy =>
-        rw [smul_add_CR, map_add, hx, hy, map_add, smul_add_CR]
-
-theorem continuous_sigmaTensor : Continuous (sigmaTensor ℝ ℂ ℝ Complex.conjAe : ℂ ⊗[ℝ] ℝ → ℂ ⊗[ℝ] ℝ) :=
-  IsModuleTopology.continuous_of_linearMap σLin
-
 theorem continuous_rGL : Continuous (rGL : GLCR → GL (Fin 2) ℂ) := by
   refine Continuous.units_map _ ?_
   change Continuous fun M : Matrix (Fin 2) (Fin 2) (ℂ ⊗[ℝ] ℝ) => M.map eRing
   exact continuous_id.matrix_map continuous_eRing
-
-theorem continuous_σGL : Continuous (σGL : GLCR → GLCR) := by
-  refine Continuous.units_map _ ?_
-  change Continuous fun M : Matrix (Fin 2) (Fin 2) (ℂ ⊗[ℝ] ℝ) => M.map (sigmaTensor ℝ ℂ ℝ Complex.conjAe)
-  exact continuous_id.matrix_map continuous_sigmaTensor
 
 scoped instance instT2GLR : T2Space (GL (Fin 2) ℝ) := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) ℝ) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → ℝ))

@@ -202,9 +202,6 @@ def intMat : AddSubgroup (Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) where
   add_mem' := fun {m m'} hm hm' i j => by simp only [Matrix.add_apply]; exact add_mem (hm i j) (hm' i j)
   neg_mem' := fun {m} hm i j => by simp only [Matrix.neg_apply]; exact neg_mem (hm i j)
 
-theorem mem_intMat_iff (m : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) :
-    m ∈ intMat v ↔ ∀ i j, m i j ∈ v.adicCompletionIntegers ℚ := Iff.rfl
-
 theorem intMat_mul_mem {m m' : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)} (hm : m ∈ intMat v) (hm' : m' ∈ intMat v) :
     m * m' ∈ intMat v := by
   intro i j
@@ -217,22 +214,6 @@ theorem one_mem_intMat : (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) ∈
   split_ifs
   · exact one_mem _
   · exact zero_mem _
-
-theorem mul_diagonal_mem_intMat_iff (n : v.adicCompletion ℚ) (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) :
-    X * Matrix.diagonal ![(1 : v.adicCompletion ℚ), n] ∈ intMat v ↔
-      (∀ i, X i 0 ∈ v.adicCompletionIntegers ℚ) ∧ (∀ i, X i 1 * n ∈ v.adicCompletionIntegers ℚ) := by
-  rw [mem_intMat_iff]
-  have h0 : ∀ i, (X * Matrix.diagonal ![(1 : v.adicCompletion ℚ), n]) i 0 = X i 0 := fun i => by
-    rw [Matrix.mul_diagonal]; simp
-  have h1 : ∀ i, (X * Matrix.diagonal ![(1 : v.adicCompletion ℚ), n]) i 1 = X i 1 * n := fun i => by
-    rw [Matrix.mul_diagonal]; simp
-  constructor
-  · intro H
-    exact ⟨fun i => by rw [← h0 i]; exact H i 0, fun i => by rw [← h1 i]; exact H i 1⟩
-  · rintro ⟨H0, H1⟩ i j
-    fin_cases j
-    · exact (h0 i).symm ▸ H0 i
-    · exact (h1 i).symm ▸ H1 i
 
 theorem mem_span_iff {n : v.adicCompletion ℚ} (hn : n ≠ 0) (nR : v.adicCompletionIntegers ℚ)
     (hnR : (nR : v.adicCompletion ℚ) = n) (r : v.adicCompletionIntegers ℚ) :

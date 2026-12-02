@@ -53,14 +53,6 @@ def ubar (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ) : modul
 theorem coe_ubar (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ) :
     (ubar ℓ hmem : LaurentSeries 𝕂) = coeffEmb 𝕂 (modularUnitSeries ℓ) := rfl
 
-theorem coeffEmb_modularUnitSeries_ne_zero : coeffEmb 𝕂 (modularUnitSeries ℓ) ≠ 0 := by
-  intro h
-  exact modularUnitSeries_ne_zero ℓ (coeffEmb_injective 𝕂 (by rw [h, map_zero]))
-
-theorem ubar_ne_zero (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ) : ubar ℓ hmem ≠ 0 := by
-  intro h
-  exact coeffEmb_modularUnitSeries_ne_zero ℓ (by rw [← coe_ubar ℓ hmem, h]; rfl)
-
 theorem ord_inf (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ) :
     (cuspInftyBar ℓ).ord (ubar ℓ hmem) = 1 - (ℓ : ℤ) := by
   rw [ord_cuspInftyBar, coe_ubar, order_coeffEmb, order_modularUnitSeries]
@@ -116,15 +108,6 @@ def jb : modularFunctionFieldBar ℓ := ⟨coeffEmb 𝕂 jq, coeffEmb_mem_lauren
 
 theorem coe_jb : (jb ℓ : LaurentSeries 𝕂) = coeffEmb 𝕂 jq := rfl
 
-theorem isCusp_inf : IsCusp (jb ℓ) (cuspInftyBar ℓ) := isCusp_cuspInftyBar ℓ
-
-theorem isCusp_zero : IsCusp (jb ℓ) (cuspZeroBar ℓ) :=
-  isCusp_cuspZeroBar ℓ (isFrickeAutFull_frickeInvolutionFull_prime ℓ)
-
-def coeffEmbₐ : LaurentSeries ℚ →ₐ[ℚ] LaurentSeries 𝕂 := (coeffEmb 𝕂).toRatAlgHom
-
-theorem coeffEmbₐ_apply (x : LaurentSeries ℚ) : coeffEmbₐ x = coeffEmb 𝕂 x := rfl
-
 theorem isScalarTower_rat :
     @IsScalarTower ℚ 𝕂 (LaurentSeries 𝕂) Algebra.toSMul Algebra.toSMul Algebra.toSMul :=
   IsScalarTower.of_algebraMap_eq fun r =>
@@ -132,63 +115,6 @@ theorem isScalarTower_rat :
       ((algebraMap 𝕂 (LaurentSeries 𝕂)).comp (algebraMap ℚ 𝕂))) r
 
 attribute [local instance] isScalarTower_rat
-
-theorem isIntegral_ubar (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ) :
-    IsIntegral (Algebra.adjoin 𝕂 {jb ℓ}) (ubar ℓ hmem) := by
-  have h1 := isIntegral_adjoin_map_algHom coeffEmbₐ (isIntegral_adjoin_jq_modularUnitSeries ℓ)
-  rw [coeffEmbₐ_apply, coeffEmbₐ_apply] at h1
-  have h2 := isIntegral_adjoin_of_isScalarTower (L := 𝕂) h1
-  exact isIntegral_adjoin_intermediateField_mk (modularFunctionFieldBar ℓ) _ _ h2
-
-theorem isIntegral_ubar_inv (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ) :
-    IsIntegral (Algebra.adjoin 𝕂 {jb ℓ}) (ubar ℓ hmem)⁻¹ := by
-  have h1 := isIntegral_adjoin_map_algHom coeffEmbₐ (isIntegral_adjoin_jq_modularUnitSeries_inv ℓ)
-  rw [coeffEmbₐ_apply, coeffEmbₐ_apply, map_inv₀] at h1
-  have h2 := isIntegral_adjoin_of_isScalarTower (L := 𝕂) h1
-  have hxi : (coeffEmb 𝕂 (modularUnitSeries ℓ))⁻¹ ∈ modularFunctionFieldBar ℓ :=
-    inv_mem (coeffEmb_mem_laurentBaseChange 𝕂 hmem)
-  have h3 := isIntegral_adjoin_intermediateField_mk (modularFunctionFieldBar ℓ) (jb ℓ).2 hxi h2
-  have e : (⟨(coeffEmb 𝕂 (modularUnitSeries ℓ))⁻¹, hxi⟩ : modularFunctionFieldBar ℓ) = (ubar ℓ hmem)⁻¹ :=
-    Subtype.ext rfl
-  rw [e] at h3
-  exact h3
-
-theorem ord_of_not_isCusp (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ)
-    (w : Place 𝕂 (modularFunctionFieldBar ℓ)) (hw : ¬ IsCusp (jb ℓ) w) : w.ord (ubar ℓ hmem) = 0 := by
-  rw [isCusp_iff, not_not] at hw
-  exact Place.ord_eq_zero_of_isIntegral_adjoin w hw (isIntegral_ubar ℓ hmem) (isIntegral_ubar_inv ℓ hmem)
-
-theorem smul_cuspidalDivisor_apply (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ)
-    (v : Place 𝕂 (modularFunctionFieldBar ℓ)) :
-    (((ℓ : ℤ) - 1) • cuspidalDivisor ℓ) v = v.ord (ubar ℓ hmem) := by
-  classical
-  have hℓ : ℓ.Prime := Fact.out
-  have hne : cuspZeroBar ℓ ≠ cuspInftyBar ℓ :=
-    cuspZeroBar_ne_cuspInftyBar ℓ (isFrickeAutFull_frickeInvolutionFull_prime ℓ) hℓ.one_lt
-  simp only [cuspidalDivisor_def, Finsupp.smul_apply, Finsupp.sub_apply, Finsupp.single_apply, smul_eq_mul]
-  by_cases hc : IsCusp (jb ℓ) v
-  · rcases eq_cuspInftyBar_or_eq_cuspZeroBar ℓ v hc with rfl | rfl
-    · rw [if_neg hne, if_pos rfl, ord_inf]; ring
-    · rw [if_pos rfl, if_neg hne.symm, ord_zero]; ring
-  · have h1 : cuspZeroBar ℓ ≠ v := fun h => hc (h ▸ isCusp_zero ℓ)
-    have h2 : cuspInftyBar ℓ ≠ v := fun h => hc (h ▸ isCusp_inf ℓ)
-    rw [if_neg h1, if_neg h2, ord_of_not_isCusp ℓ hmem v hc]; ring
-
-theorem isPrincipal_smul_cuspidalDivisor : Divisor.IsPrincipal (((ℓ : ℤ) - 1) • cuspidalDivisor ℓ) :=
-  ⟨ubar ℓ (modularUnitSeries_mem_modularFunctionFieldFull ℓ), ubar_ne_zero ℓ _,
-    smul_cuspidalDivisor_apply ℓ _⟩
-
-theorem smul_cuspidalClass_eq_zero : ((ℓ : ℤ) - 1) • cuspidalClass ℓ = 0 := by
-  rw [cuspidalClass_def]
-  exact Pic0.zsmul_mk_eq_zero_of_isPrincipal _ _
-    (by rw [coe_cuspidalDivisor₀]; exact isPrincipal_smul_cuspidalDivisor ℓ)
-
-theorem addOrderOf_cuspidalClass_dvd : addOrderOf (cuspidalClass ℓ) ∣ ℓ - 1 := by
-  have hℓ : ℓ.Prime := Fact.out
-  rw [cuspidalClass_def]
-  refine Pic0.addOrderOf_mk_dvd_of_isPrincipal _ _ ?_
-  rw [coe_cuspidalDivisor₀, ← natCast_zsmul, Nat.cast_sub hℓ.one_le, Nat.cast_one]
-  exact isPrincipal_smul_cuspidalDivisor ℓ
 
 theorem bar_eq_restrictScalars :
     modularFunctionFieldBar ℓ =
@@ -246,14 +172,6 @@ theorem finiteDimensional_adjoin_jb :
 end DivUSol
 
 namespace BridgeSol
-
-theorem transcendental_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] (N : ℕ) [NeZero N] :
-    Transcendental L (⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L (jq_mem_full N)⟩ :
-      laurentBaseChange L (modularFunctionFieldFull N)) := by
-  intro h
-  apply transcendental_jqModC L
-  rw [← coeffEmb_jq]
-  exact h.algebraMap (A := LaurentSeries L)
 
 end BridgeSol
 

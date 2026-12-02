@@ -14,27 +14,6 @@ namespace Polynomial
 p2m_export "Polynomial" "C C_comp X mul_comp coeff ofNat_comp natDegree_cubic_le monomial eval_finsetSum degree factor C_pow map eval_zero comp pow_comp X_comp natDegree as_sum_range' natDegree_pow_le add_comp C_mul_X_pow_eq_monomial coeff_X_pow_mul coeff_X_add_C_pow coeff_one C_neg coeff_C_mul finsetSum_coeff sum_comp coeff_eq_zero_of_natDegree_lt mod ring coeff_mul eval deuringPolynomial"
 p2m_open "Polynomial"
 
-theorem coeff_X_sub_one_mul_X_sub_C_pow_self {R : Type*} [CommRing R] (t : R) (m : ℕ) :
-    (((X - C 1) * (X - C t)) ^ m).coeff m
-      = (-1) ^ m * ∑ i ∈ Finset.range (m + 1), ((m.choose i : R) ^ 2) * t ^ i := by
-  rw [mul_pow, coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi' : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-  simp only [sub_eq_add_neg, ← C_neg, coeff_X_add_C_pow]
-  rw [Nat.choose_symm hi', Nat.sub_sub_self hi']
-  have : (-1 : R) ^ m = (-1) ^ (m - i) * (-1) ^ i := by rw [← pow_add, Nat.sub_add_cancel hi']
-  rw [this, neg_pow t]
-  ring
-
-theorem coeff_C_mul_X_pow_mul' {R : Type*} [CommRing R] (c : R) (p : R[X]) (m d : ℕ) :
-    (C c * X ^ m * p).coeff (d + m) = c * p.coeff d := by
-  rw [mul_assoc, coeff_C_mul, coeff_X_pow_mul]
-
-theorem eval_map_deuringPolynomial {R : Type*} [CommRing R] (q : ℕ) (t : R) :
-    ((deuringPolynomial q).map (Int.castRingHom R)).eval t
-      = ∑ i ∈ Finset.range ((q - 1) / 2 + 1), ((((q - 1) / 2).choose i : R)) ^ 2 * t ^ i := by
-  simp [deuringPolynomial, Polynomial.map_sum, eval_finsetSum]
-
 theorem natCast_choose_prime_sub_one_eq_zero {R : Type*} [CommRing R] {q : ℕ} [hp : Fact q.Prime]
     [CharP R q] {k : ℕ} (h1 : q - 1 < k) (h2 : k ≤ 2 * q - 2) :
     ((k.choose (q - 1) : ℕ) : R) = 0 := by
@@ -64,31 +43,6 @@ theorem coeff_comp_C_mul_X_sub_C_of_charP {R : Type*} [CommRing R] {q : ℕ} [hp
       · have : P.coeff i = 0 := P.coeff_eq_zero_of_natDegree_lt (by omega)
         rw [this]; simp
   · intro h; exact absurd (Finset.mem_range.mpr (by omega)) h
-
-theorem eval_zero_map_deuringPolynomial' {R : Type*} [CommRing R] (q : ℕ) :
-    ((deuringPolynomial q).map (Int.castRingHom R)).eval 0 = 1 := by
-  rw [eval_map_deuringPolynomial, Finset.sum_range_succ']
-  simp
-
-theorem map_deuringPolynomial_ne_zero' {R : Type*} [CommRing R] [Nontrivial R] (q : ℕ) :
-    (deuringPolynomial q).map (Int.castRingHom R) ≠ 0 := fun h => by
-  have := eval_zero_map_deuringPolynomial' (R := R) q
-  rw [h, eval_zero] at this
-  exact zero_ne_one this
-
-theorem eval_one_map_deuringPolynomial_ne_zero' {K : Type*} [Field K] (q : ℕ) [hp : Fact q.Prime]
-    [CharP K q] : ((deuringPolynomial q).map (Int.castRingHom K)).eval 1 ≠ 0 := by
-  rw [eval_map_deuringPolynomial]
-  simp only [one_pow, mul_one, ← Nat.cast_pow, ← Nat.cast_sum, Nat.sum_range_choose_sq, Ne,
-    CharP.cast_eq_zero_iff K q]
-  intro h
-  have hq := hp.out.two_le
-  set m := (q - 1) / 2 with hm
-  have hdvd : (2 * m).choose m ∣ (2 * m).factorial :=
-    ⟨m.factorial * (2 * m - m).factorial, by
-      rw [← mul_assoc]; exact (Nat.choose_mul_factorial_mul_factorial (by omega)).symm⟩
-  have := (hp.out.dvd_factorial).mp (h.trans hdvd)
-  omega
 
 end Polynomial
 
@@ -135,12 +89,6 @@ theorem hasseInvariant_variableChange' {R : Type*} [CommRing R] {q : ℕ} [hp : 
       _ = ui ^ (4 * m) * (ui ^ (2 * m) * (W.twoTorsionPolynomial.toPoly ^ m).coeff (2 * m)) := by
           ring
   exact (Units.mul_right_inj _).mp key'
-
-theorem hasseInvariant_variableChange_eq_zero_iff {K : Type*} [Field K] {q : ℕ} [Fact q.Prime]
-    [CharP K q] (W : WeierstrassCurve K) (v : VariableChange K) :
-    (v • W).hasseInvariant q = 0 ↔ W.hasseInvariant q = 0 := by
-  rw [hasseInvariant_variableChange', mul_eq_zero, or_iff_right]
-  exact pow_ne_zero _ (v.u⁻¹).ne_zero
 
 end WeierstrassCurve
 

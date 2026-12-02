@@ -65,11 +65,6 @@ theorem fieldOver_le_modularFunctionFieldBar :
 instance algebraFieldOverBar : Algebra (fieldOver N K) (modularFunctionFieldBar N) :=
   (Subring.inclusion (fieldOver_le_modularFunctionFieldBar N K)).toAlgebra
 
-theorem algebraMap_fieldOver_bar_coe (x : fieldOver N K) :
-    ((algebraMap (fieldOver N K) (modularFunctionFieldBar N) x : modularFunctionFieldBar N)
-      : LaurentSeries (AlgebraicClosure ℚ)) = x :=
-  rfl
-
 instance isScalarTower_fieldOver_bar_laurent :
     IsScalarTower (fieldOver N K) (modularFunctionFieldBar N) (LaurentSeries (AlgebraicClosure ℚ)) :=
   IsScalarTower.of_algebraMap_eq (R := fieldOver N K) (S := modularFunctionFieldBar N)

@@ -104,9 +104,6 @@ theorem ρ_mul_apply (σ τ : GK) (w : W p Pt) : ρ p K Pt (σ * τ) w = ρ p K 
 theorem ρ_one_apply (w : W p Pt) : ρ p K Pt 1 w = w := by
   rw [ρ_one]; rfl
 
-theorem ρ_inv_self_apply (σ : GK) (w : W p Pt) : ρ p K Pt σ⁻¹ (ρ p K Pt σ w) = w := by
-  rw [← ρ_mul_apply, inv_mul_cancel, ρ_one]; rfl
-
 theorem ρ_self_inv_apply (σ : GK) (w : W p Pt) : ρ p K Pt σ (ρ p K Pt σ⁻¹ w) = w := by
   rw [← ρ_mul_apply, mul_inv_cancel, ρ_one]; rfl
 
@@ -159,8 +156,6 @@ theorem χC_coe (σ : Γp) :
       algebraMap ℚ_[p] ℂ_[p]
         (((cyclotomicCharacter (PadicAlgCl p) p
             (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p).toRingEquiv : ℤ_[p]ˣ) : ℤ_[p]) : ℚ_[p]) := rfl
-
-theorem χC_coe_eq_ιC (σ : Γp) : ((χC p σ : ℂ_[p]ˣ) : ℂ_[p]) = ιC p (χZ p σ) := rfl
 
 theorem smul_χC (σ τ : Γp) : σ • ((χC p τ : ℂ_[p]ˣ) : ℂ_[p]) = χC p τ := by
   rw [χC_coe, PadicComplex.smul_algebraMap]
@@ -512,9 +507,6 @@ theorem ρm_one (w : W p Pt) : ρm (1 : GK) w = w := by
 
 theorem ρm_inv_self_apply (σ : GK) (w : W p Pt) : ρm σ⁻¹ (ρm σ w) = w := by
   rw [← ρm_mul, inv_mul_cancel, ρm_one]
-
-theorem ρm_self_inv_apply (σ : GK) (w : W p Pt) : ρm σ (ρm σ⁻¹ w) = w := by
-  rw [← ρm_mul, mul_inv_cancel, ρm_one]
 
 theorem continuous_apply_ρm (hstab : OpenStab p K Pt)
     {ι : Type*} [Fintype ι] (bT : Module.Basis ι ℤ_[p] (T p Pt))

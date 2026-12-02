@@ -46,10 +46,6 @@ namespace Transport
 
 variable {S T : Type*} [CommRing S] [CommRing T]
 
-theorem map_span_singleton (e : S ≃+* T) (s : S) :
-    Ideal.map (e : S →+* T) (Ideal.span {s}) = Ideal.span {e s} := by
-  rw [Ideal.map_span, Set.image_singleton]; rfl
-
 theorem map_span_pair (e : S ≃+* T) (s₁ s₂ : S) :
     Ideal.map (e : S →+* T) (Ideal.span {s₁, s₂}) = Ideal.span {e s₁, e s₂} := by
   rw [Ideal.map_span, Set.image_pair]; rfl
@@ -78,23 +74,6 @@ theorem mem_map_iff (e : S ≃+* T) (I : Ideal S) (t : T) :
     t ∈ Ideal.map (e : S →+* T) I ↔ e.symm t ∈ I := by
   rw [map_eq_comap_symm, Ideal.mem_comap]; rfl
 
-theorem apply_mem_map_iff (e : S ≃+* T) (I : Ideal S) (s : S) :
-    e s ∈ Ideal.map (e : S →+* T) I ↔ s ∈ I := by
-  rw [mem_map_iff, RingEquiv.symm_apply_apply]
-
-theorem apply_not_mem_map_iff (e : S ≃+* T) (I : Ideal S) (s : S) :
-    e s ∉ Ideal.map (e : S →+* T) I ↔ s ∉ I :=
-  (apply_mem_map_iff e I s).not
-
-theorem isPrime_map_iff (e : S ≃+* T) (I : Ideal S) :
-    (Ideal.map (e : S →+* T) I).IsPrime ↔ I.IsPrime := by
-  constructor
-  · intro h
-    have := Ideal.comap_isPrime (e : S →+* T) (Ideal.map (e : S →+* T) I)
-    rwa [Ideal.comap_map_of_bijective (e : S →+* T) e.bijective] at this
-  · intro h
-    exact Ideal.map_isPrime_of_equiv e
-
 theorem isMaximal_map_iff (e : S ≃+* T) (I : Ideal S) :
     (Ideal.map (e : S →+* T) I).IsMaximal ↔ I.IsMaximal := by
   constructor
@@ -116,10 +95,6 @@ theorem eq_map_symm_of_isMaximal_of_maximalIdeal_eq [IsLocalRing T] (e : S ≃+*
     (hI : IsLocalRing.maximalIdeal T = I) (M : Ideal S) (hM : M.IsMaximal) :
     M = Ideal.map (e.symm : T →+* S) I := by
   rw [← hI]; exact eq_map_symm_maximalIdeal_of_isMaximal e M hM
-
-theorem isMaximal_map_symm_maximalIdeal [IsLocalRing T] (e : S ≃+* T) :
-    (Ideal.map (e.symm : T →+* S) (IsLocalRing.maximalIdeal T)).IsMaximal :=
-  (isMaximal_map_iff e.symm _).mpr (IsLocalRing.maximalIdeal.isMaximal T)
 
 theorem isUnit_symm_iff (e : S ≃+* T) (t : T) : IsUnit (e.symm t) ↔ IsUnit t :=
   ⟨fun h => by simpa using h.map e, fun h => h.map e.symm⟩

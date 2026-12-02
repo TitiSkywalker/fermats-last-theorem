@@ -45,9 +45,6 @@ noncomputable def homOfModules {N N' : V.Modules} (φ : N ⟶ N') :
     have := ConcreteCategory.congr_hom nat x
     simpa only [ConcreteCategory.comp_apply] using this
 
-theorem homOfModules_app {N N' : V.Modules} (φ : N ⟶ N') (U : V.Opens) (x : (ofModules π N).obj U) :
-    (homOfModules π φ).app U x = φ.app U x := rfl
-
 variable [IsSeparated π] (K : V.OrderedAffineCover)
 
 theorem cochainMap_comp_apply {N N' N'' : V.Modules} (φ : N ⟶ N') (ψ : N' ⟶ N'') (i : ℕ) (c : (ofModules π N).cochain K i) :

@@ -32,10 +32,6 @@ noncomputable def toResidueValuationSubring (A S : ValuationSubring L) (h : A �
 
 variable (A S : ValuationSubring L) (h : A ≤ S)
 
-theorem mem_residueValuationSubring_iff {x : ResidueField S} :
-    x ∈ A.residueValuationSubring S h ↔ ∃ a : A, residue S (A.inclusion S h a) = x :=
-  Iff.rfl
-
 @[simp]
 theorem coe_toResidueValuationSubring (a : A) :
     (A.toResidueValuationSubring S h a : ResidueField S) = residue S (A.inclusion S h a) :=

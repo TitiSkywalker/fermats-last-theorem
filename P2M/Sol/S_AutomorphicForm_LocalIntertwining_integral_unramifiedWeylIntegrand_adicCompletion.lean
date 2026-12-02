@@ -165,17 +165,6 @@ theorem ord_ofMul_mk0_of_irreducible {ϖ : A} (hϖ : Irreducible ϖ)
     Subtype.ext rfl
   rw [hmk, pow_one, ← hϖ.maximalIdeal_eq]
 
-theorem ord_surjective : Function.Surjective (ord A) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible A
-  have h0 : ((ϖ : A) : L) ≠ 0 := by
-    intro h
-    exact hϖ.ne_zero (Subtype.ext h)
-  intro k
-  refine ⟨.ofMul ((Units.mk0 ((ϖ : A) : L) h0) ^ k), ?_⟩
-  rw [show Additive.ofMul ((Units.mk0 ((ϖ : A) : L) h0) ^ k)
-        = k • Additive.ofMul (Units.mk0 ((ϖ : A) : L) h0) from rfl,
-    map_zsmul, ord_ofMul_mk0_of_irreducible A hϖ h0, smul_eq_mul, mul_one]
-
 theorem ord_eq_zero_iff (x : Lˣ) :
     ord A (.ofMul x) = 0 ↔ x ∈ (Units.map (A.subtype.toMonoidHom)).range := by
   constructor
@@ -248,27 +237,6 @@ private theorem ordA_ringEquiv (e : A ≃+* A) {a : A} (ha : a ≠ 0) :
     rw [Ideal.map_span, Set.image_singleton]
     rfl
   rw [this, ordA_span A ha, Ideal.map_pow, map_maximalIdeal_ringEquiv A e]
-
-theorem ord_units_map_of_mem_decompositionSubgroup {K : Type*} [Field K] [Algebra K L]
-    {d : L ≃ₐ[K] L} (hd : d ∈ A.decompositionSubgroup K) (x : Lˣ) :
-    ord A (.ofMul (Units.map d.toAlgHom.toRingHom.toMonoidHom x)) = ord A (.ofMul x) := by
-  obtain ⟨a, b, ha, hb, hx⟩ := exists_rep A x
-  set e : A ≃+* A :=
-    MulSemiringAction.toRingEquiv (A.decompositionSubgroup K) A (⟨d, hd⟩ : A.decompositionSubgroup K)
-    with he
-  have hcoe : ∀ c : A, ((e c : A) : L) = d (c : L) := fun c => rfl
-  have hea : e a ≠ 0 := fun h0 => ha (by simpa using congrArg e.symm h0)
-  have heb : e b ≠ 0 := fun h0 => hb (by simpa using congrArg e.symm h0)
-  have hrep : ((Units.map d.toAlgHom.toRingHom.toMonoidHom x : Lˣ) : L) * ((e b : A) : L)
-      = ((e a : A) : L) := by
-    rw [hcoe, hcoe]
-    have := congrArg d hx
-    rw [map_mul] at this
-    simpa using this
-  have h1 := ordZ_spec A hea heb hrep
-  have h2 := ordZ_spec A ha hb hx
-  show ordZ A (Units.map d.toAlgHom.toRingHom.toMonoidHom x) = ordZ A x
-  rw [h1, h2, ordA_ringEquiv A e ha, ordA_ringEquiv A e hb]
 
 end ValuationOrd
 end M4aP2DGK.FinGK
@@ -591,12 +559,6 @@ variable {F : Type} [Field F] [NumberField F] {v : HeightOneSpectrum (𝓞 F)}
 
 abbrev normQ (v : HeightOneSpectrum (𝓞 F)) : ℝ≥0 := (Ideal.absNorm v.asIdeal : ℝ≥0)
 
-theorem modulus_coe_units_adicCompletion (u : (v.adicCompletion F)ˣ) :
-    modulus (u : v.adicCompletion F) = normQ v ^ (-(ValuationOrd.ord (v.adicCompletionIntegers F)
-      (Additive.ofMul u))) := by
-  rw [modulus_coe_units]
-  exact LocalHaarModulus.distribHaarChar_adicCompletion u
-
 theorem modulus_of_ne_zero_adicCompletion {x : v.adicCompletion F} (hx : x ≠ 0) :
     modulus x = normQ v ^ (-(ValuationOrd.ord (v.adicCompletionIntegers F)
       (Additive.ofMul (Units.mk0 x hx)))) := by
@@ -672,14 +634,6 @@ theorem smul_integers_succ_subset (hϖ : Irreducible ϖ) (k : ℕ) :
   rw [← hy]
   push_cast [pow_succ, piUnit_val]
   ring
-
-theorem shellSet_subset_integers (hϖ : Irreducible ϖ) (k : ℕ) :
-    shellSet hϖ k ⊆ (v.adicCompletionIntegers F : Set (v.adicCompletion F)) := by
-  intro x hx
-  obtain ⟨y, hy⟩ := mem_smul_integers_iff.mp hx.1
-  rw [← hy]
-  push_cast [piUnit_val]
-  exact mul_mem (pow_mem ϖ.2 k) y.2
 
 theorem zero_notMem_shellSet (hϖ : Irreducible ϖ) (k : ℕ) : (0 : v.adicCompletion F) ∉ shellSet hϖ k := by
   intro h
@@ -769,43 +723,6 @@ theorem mem_shellSet_iff_ord_eq (hϖ : Irreducible ϖ) (k : ℕ) {x : v.adicComp
       have hunit : IsUnit ((ϖ : v.adicCompletionIntegers F) * z) := huwO ▸ uw.isUnit
       exact hϖ.not_isUnit (isUnit_of_mul_isUnit_left hunit)
 
-theorem shellSet_subset_compl_zero (hϖ : Irreducible ϖ) (k : ℕ) :
-    shellSet hϖ k ⊆ ({0}ᶜ : Set (v.adicCompletion F)) :=
-  fun _ hx hx0 => zero_notMem_shellSet hϖ k ((Set.mem_singleton_iff.mp hx0) ▸ hx)
-
-theorem shellSet_disjoint (hϖ : Irreducible ϖ) :
-    Pairwise (Function.onFun Disjoint (shellSet hϖ)) := by
-  intro k k' hkk'
-  refine Set.disjoint_left.mpr fun x hx hx' => hkk' ?_
-  have hx0 : x ≠ 0 := fun h => zero_notMem_shellSet hϖ k (h ▸ hx)
-  have h1 := (mem_shellSet_iff_ord_eq hϖ k hx0).mp hx
-  have h2 := (mem_shellSet_iff_ord_eq hϖ k' hx0).mp hx'
-  have h12 := h1.symm.trans h2
-  exact_mod_cast h12
-
-set_option synthInstance.maxHeartbeats 320000 in
-
-theorem integers_diff_zero_eq_iUnion (hϖ : Irreducible ϖ) :
-    ((v.adicCompletionIntegers F : Set (v.adicCompletion F)) \ {0}) = ⋃ k : ℕ, shellSet hϖ k := by
-  ext x
-  constructor
-  · rintro ⟨hxO, hx0⟩
-    have hx : x ≠ 0 := hx0
-    obtain ⟨n, hn⟩ := IsDiscreteValuationRing.associated_pow_irreducible
-      (x := (⟨x, hxO⟩ : v.adicCompletionIntegers F)) (fun h => hx (by
-        simpa using congrArg (Subtype.val) h)) hϖ
-    have hspan : Ideal.span {(⟨x, hxO⟩ : v.adicCompletionIntegers F)}
-        = maximalIdeal (v.adicCompletionIntegers F) ^ n := by
-      rw [hϖ.maximalIdeal_eq, Ideal.span_singleton_pow,
-        Ideal.span_singleton_eq_span_singleton.mpr hn.symm]
-    have hord := ValuationOrd.ord_ofMul_of_mem (v.adicCompletionIntegers F)
-      (x := Units.mk0 x hx) hxO hspan
-    exact mem_iUnion.mpr ⟨n, (mem_shellSet_iff_ord_eq hϖ n hx).mpr hord⟩
-  · intro hx
-    obtain ⟨k, hk⟩ := mem_iUnion.mp hx
-    exact ⟨shellSet_subset_integers hϖ k hk,
-      fun h => zero_notMem_shellSet hϖ k (h ▸ hk)⟩
-
 end Shells
 
 theorem one_le_normQ : (1 : ℝ≥0) ≤ normQ v := by
@@ -857,34 +774,6 @@ section Integrand
 
 variable {ϖ : v.adicCompletionIntegers F}
 
-theorem modulus_of_mem_shellSet (hϖ : Irreducible ϖ) {k : ℕ} {x : v.adicCompletion F}
-    (hx : x ∈ shellSet hϖ k) :
-    modulus x = (normQ v ^ (-(k : ℤ)) : ℝ≥0) := by
-  have hx0 : x ≠ 0 := fun h => zero_notMem_shellSet hϖ k (h ▸ hx)
-  rw [modulus_of_ne_zero_adicCompletion hx0,
-    (mem_shellSet_iff_ord_eq hϖ k hx0).mp hx]
-
-theorem charExt_of_mem_shellSet (hϖ : Irreducible ϖ)
-    {χ : (v.adicCompletion F)ˣ →* ℂˣ}
-    (hχ : ∀ w : (v.adicCompletion F)ˣ,
-      w ∈ (Units.map ((v.adicCompletionIntegers F).subtype.toMonoidHom)).range → χ w = 1)
-    {k : ℕ} {x : v.adicCompletion F} (hx : x ∈ shellSet hϖ k) :
-    charExt χ x = (charExt χ ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)) ^ k := by
-  have hx0 : x ≠ 0 := fun h => zero_notMem_shellSet hϖ k (h ▸ hx)
-  have hord := (mem_shellSet_iff_ord_eq hϖ k hx0).mp hx
-  set w : (v.adicCompletion F)ˣ := Units.mk0 x hx0 * (piUnit hϖ ^ k)⁻¹ with hwdef
-  have hword : ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul w) = 0 := by
-    have hsub : Additive.ofMul w = Additive.ofMul (Units.mk0 x hx0)
-        - Additive.ofMul (piUnit hϖ ^ k) := rfl
-    rw [hsub, map_sub, hord, ord_piUnit_pow, sub_self]
-  have hχw : χ w = 1 := hχ w ((ValuationOrd.ord_eq_zero_iff _ _).mp hword)
-  have hfac : Units.mk0 x hx0 = piUnit hϖ ^ k * w := by
-    rw [hwdef, mul_comm (Units.mk0 x hx0) ((piUnit hϖ ^ k)⁻¹), mul_inv_cancel_left]
-  rw [charExt_of_ne_zero χ hx0, hfac, map_mul, hχw, mul_one, map_pow]
-  have hϖ0 := coe_ne_zero_of_irreducible hϖ
-  rw [charExt_of_ne_zero χ hϖ0]
-  norm_cast
-
 theorem ofReal_pow_cpow {a : ℝ} (ha : 0 ≤ a) (s : ℂ) (k : ℕ) :
     (((a ^ k : ℝ)) : ℂ) ^ s = (((a : ℝ) : ℂ) ^ s) ^ k := by
   induction k with
@@ -893,23 +782,6 @@ theorem ofReal_pow_cpow {a : ℝ} (ha : 0 ≤ a) (s : ℂ) (k : ℕ) :
       rw [pow_succ, Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg (pow_nonneg ha n) ha, ih,
         pow_succ]
 
-theorem cpow_qpow_bridge (s : ℂ) (k : ℕ) :
-    ((((normQ v) ^ (-(k : ℤ)) : ℝ≥0) : ℝ) : ℂ) ^ s
-      = ((((normQ v : ℝ≥0) : ℝ) : ℂ) ^ (-s)) ^ k := by
-  have hq1 : (1 : ℝ≥0) ≤ normQ v := one_le_normQ
-  have hq0 : (0 : ℝ) < ((normQ v : ℝ≥0) : ℝ) := by exact_mod_cast lt_of_lt_of_le one_pos hq1
-  have hinv : ((((normQ v) ^ (-(k : ℤ)) : ℝ≥0) : ℝ)) = (((normQ v : ℝ≥0) : ℝ))⁻¹ ^ k := by
-    push_cast
-    rw [zpow_neg, zpow_natCast, inv_pow]
-  rw [show ((((normQ v) ^ (-(k : ℤ)) : ℝ≥0) : ℝ) : ℂ)
-        = (((((normQ v : ℝ≥0) : ℝ))⁻¹ ^ k : ℝ) : ℂ) by exact_mod_cast congrArg Complex.ofReal hinv]
-  rw [ofReal_pow_cpow (inv_nonneg.mpr hq0.le) s k]
-  congr 1
-  push_cast
-  rw [Complex.inv_cpow _ _
-      (by rw [Complex.natCast_arg]; exact Ne.symm Real.pi_ne_zero),
-    ← Complex.cpow_neg]
-
 end Integrand
 
 section Zeta
@@ -917,213 +789,6 @@ section Zeta
 variable [MeasurableSpace (v.adicCompletion F)] [BorelSpace (v.adicCompletion F)]
 variable {ϖ : v.adicCompletionIntegers F}
 variable (μ : Measure (v.adicCompletion F)) [μ.IsAddHaarMeasure] [μ.Regular]
-
-def eulerVar (ϖ : v.adicCompletionIntegers F) (χ : (v.adicCompletion F)ˣ →* ℂˣ) (s : ℂ) : ℂ :=
-  charExt χ ((ϖ : v.adicCompletionIntegers F) : v.adicCompletion F)
-    * ((((normQ v : ℝ≥0) : ℝ) : ℂ)) ^ (-s)
-
-omit [μ.IsAddHaarMeasure] [μ.Regular] in
-
-theorem mulMeasure_restrict_shellSet (hϖ : Irreducible ϖ) (k : ℕ) :
-    (mulMeasure μ).restrict (shellSet hϖ k)
-      = ((normQ v ^ (k : ℤ) : ℝ≥0) : ℝ≥0∞) • μ.restrict (shellSet hϖ k) := by
-  have hq1 : (1 : ℝ≥0) ≤ normQ v := one_le_normQ
-  have hqne : (normQ v : ℝ≥0) ≠ 0 := (lt_of_lt_of_le one_pos hq1).ne'
-  have hS := measurableSet_shellSet (F := F) (v := v) hϖ k
-  rw [mulMeasure, restrict_withDensity hS, Measure.restrict_restrict hS,
-    Set.inter_eq_left.mpr (shellSet_subset_compl_zero hϖ k)]
-  rw [withDensity_congr_ae (f := fun x => ((modulus x : ℝ≥0∞))⁻¹)
-    (g := fun _ => ((normQ v ^ (k : ℤ) : ℝ≥0) : ℝ≥0∞))
-    (by
-      rw [Filter.EventuallyEq, ae_restrict_iff' hS]
-      refine Filter.Eventually.of_forall fun x hx => ?_
-      rw [modulus_of_mem_shellSet hϖ hx, ← ENNReal.coe_inv (by positivity), ← zpow_neg,
-        neg_neg])]
-  rw [withDensity_const]
-
-theorem setIntegral_shellSet_const (hϖ : Irreducible ϖ) (k : ℕ)
-    {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
-    (A : v.adicCompletion F → E) (c : E)
-    (hA : Set.EqOn A (fun _ => c) (shellSet hϖ k)) :
-    ∫ x in shellSet hϖ k, A x ∂(mulMeasure μ)
-      = ((((1 - (normQ v)⁻¹ : ℝ≥0) : ℝ) * μ.real (v.adicCompletionIntegers F :
-          Set (v.adicCompletion F)))) • c := by
-  have hq1 : (1 : ℝ≥0) ≤ normQ v := one_le_normQ
-  have hqne : (normQ v : ℝ≥0) ≠ 0 := (lt_of_lt_of_le one_pos hq1).ne'
-  have hS := measurableSet_shellSet (F := F) (v := v) hϖ k
-  rw [show (∫ x in shellSet hϖ k, A x ∂(mulMeasure μ))
-        = ∫ x, A x ∂((mulMeasure μ).restrict (shellSet hϖ k)) from rfl,
-    mulMeasure_restrict_shellSet μ hϖ k, integral_smul_measure]
-  rw [show (∫ x, A x ∂(μ.restrict (shellSet hϖ k)))
-        = ∫ x in shellSet hϖ k, A x ∂μ from rfl,
-    setIntegral_congr_fun hS hA, setIntegral_const, smul_smul]
-  congr 1
-  have hsh : μ.real (shellSet hϖ k)
-      = (((normQ v ^ (-(k : ℤ)) * (1 - (normQ v)⁻¹) : ℝ≥0)) : ℝ)
-        * μ.real (v.adicCompletionIntegers F : Set (v.adicCompletion F)) := by
-    show (μ (shellSet hϖ k)).toReal = _
-    rw [measure_shellSet μ hϖ k, ENNReal.toReal_mul, ENNReal.coe_toReal]
-    rfl
-  rw [hsh, ENNReal.coe_toReal, NNReal.coe_mul, NNReal.coe_zpow, NNReal.coe_zpow]
-  rw [show ((normQ v : ℝ≥0) : ℝ) ^ (k : ℤ)
-        * (((normQ v : ℝ≥0) : ℝ) ^ (-(k : ℤ)) * (((1 - (normQ v)⁻¹ : ℝ≥0)) : ℝ)
-          * μ.real (v.adicCompletionIntegers F : Set (v.adicCompletion F)))
-      = (((normQ v : ℝ≥0) : ℝ) ^ (k : ℤ) * ((normQ v : ℝ≥0) : ℝ) ^ (-(k : ℤ)))
-        * ((((1 - (normQ v)⁻¹ : ℝ≥0)) : ℝ)
-          * μ.real (v.adicCompletionIntegers F : Set (v.adicCompletion F))) from by ring]
-  rw [← zpow_add₀ (by positivity : ((normQ v : ℝ≥0) : ℝ) ≠ 0)]
-  simp
-
-omit [μ.Regular] in
-
-theorem mulMeasure_shellSet_lt_top (hϖ : Irreducible ϖ) (k : ℕ) :
-    mulMeasure μ (shellSet hϖ k) < ∞ := by
-  have hS := measurableSet_shellSet (F := F) (v := v) hϖ k
-  have h1 : mulMeasure μ (shellSet hϖ k)
-      = ((mulMeasure μ).restrict (shellSet hϖ k)) (shellSet hϖ k) := by
-    rw [Measure.restrict_apply hS, Set.inter_self]
-  rw [h1, mulMeasure_restrict_shellSet μ hϖ k, Measure.smul_apply, smul_eq_mul,
-    Measure.restrict_apply hS, Set.inter_self]
-  exact ENNReal.mul_lt_top ENNReal.coe_lt_top
-    (lt_of_le_of_lt (measure_mono (shellSet_subset_integers hϖ k)) (measure_integers_lt_top μ))
-
-omit [MeasurableSpace (v.adicCompletion F)] [BorelSpace (v.adicCompletion F)] in
-
-theorem indicator_integrand (χ : (v.adicCompletion F)ˣ →* ℂˣ) (s : ℂ)
-    (x : v.adicCompletion F) :
-    (Set.indicator (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-        (fun _ => (1 : ℂ)) x) * charExt χ x * (((modulus x : ℝ)) : ℂ) ^ s
-      = Set.indicator (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-          (fun y => charExt χ y * (((modulus y : ℝ)) : ℂ) ^ s) x := by
-  by_cases hx : x ∈ (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-  · rw [Set.indicator_of_mem hx, Set.indicator_of_mem hx, one_mul]
-  · rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem hx, zero_mul, zero_mul]
-
-omit [MeasurableSpace (v.adicCompletion F)] [BorelSpace (v.adicCompletion F)] in
-
-theorem eqOn_integrand_shellSet (hϖ : Irreducible ϖ)
-    {χ : (v.adicCompletion F)ˣ →* ℂˣ}
-    (hχ : ∀ w : (v.adicCompletion F)ˣ,
-      w ∈ (Units.map ((v.adicCompletionIntegers F).subtype.toMonoidHom)).range → χ w = 1)
-    (s : ℂ) (k : ℕ) :
-    Set.EqOn (fun y => charExt χ y * (((modulus y : ℝ)) : ℂ) ^ s)
-      (fun _ => eulerVar ϖ χ s ^ k) (shellSet hϖ k) := by
-  intro x hx
-  have h1 := charExt_of_mem_shellSet hϖ hχ hx
-  have h2 := modulus_of_mem_shellSet hϖ hx
-  simp only
-  rw [h1, h2, cpow_qpow_bridge s k, eulerVar, mul_pow]
-
-theorem hasSum_localZeta_indicator (hϖ : Irreducible ϖ)
-    {χ : (v.adicCompletion F)ˣ →* ℂˣ}
-    (hχ : ∀ w : (v.adicCompletion F)ˣ,
-      w ∈ (Units.map ((v.adicCompletionIntegers F).subtype.toMonoidHom)).range → χ w = 1)
-    (s : ℂ) (hconv : ‖eulerVar ϖ χ s‖ < 1) :
-    HasSum (fun k : ℕ => eulerVar ϖ χ s ^ k
-        * (((((1 - (normQ v)⁻¹ : ℝ≥0) : ℝ)
-            * μ.real (v.adicCompletionIntegers F : Set (v.adicCompletion F)) : ℝ)) : ℂ))
-      (localZeta μ (Set.indicator (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-        (fun _ => (1 : ℂ))) χ s) := by
-  have hq1 : (1 : ℝ≥0) ≤ normQ v := one_le_normQ
-  set g : v.adicCompletion F → ℂ :=
-    fun y => charExt χ y * (((modulus y : ℝ)) : ℂ) ^ s with hg
-  set C : ℝ := (((1 - (normQ v)⁻¹ : ℝ≥0) : ℝ))
-    * μ.real (v.adicCompletionIntegers F : Set (v.adicCompletion F)) with hC
-  have hOmeas : MeasurableSet (v.adicCompletionIntegers F : Set (v.adicCompletion F)) :=
-    (isCompact_integers (F := F) (v := v)).isClosed.measurableSet
-
-  have hze : mulMeasure μ ({0} : Set (v.adicCompletion F)) = 0 := by
-    rw [mulMeasure, withDensity_apply _ (measurableSet_singleton (0 : v.adicCompletion F)),
-      Measure.restrict_restrict (measurableSet_singleton (0 : v.adicCompletion F)),
-      Set.inter_compl_self, Measure.restrict_empty, lintegral_zero_measure]
-  have hae : (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-      =ᵐ[mulMeasure μ]
-        (((v.adicCompletionIntegers F : Set (v.adicCompletion F)) \ {0} :
-          Set (v.adicCompletion F))) := by
-    rw [MeasureTheory.ae_eq_set]
-    constructor
-    · refine measure_mono_null (fun x hx => ?_) hze
-      by_contra hx0
-      exact hx.2 ⟨hx.1, hx0⟩
-    · have h0 : ((v.adicCompletionIntegers F : Set (v.adicCompletion F)) \ {0})
-          \ (v.adicCompletionIntegers F : Set (v.adicCompletion F)) = ∅ :=
-        Set.diff_eq_empty.mpr Set.diff_subset
-      rw [h0]
-      exact measure_empty
-  have hloc : localZeta μ (Set.indicator
-        (v.adicCompletionIntegers F : Set (v.adicCompletion F)) (fun _ => (1 : ℂ))) χ s
-      = ∫ x in (⋃ k : ℕ, shellSet hϖ k), g x ∂(mulMeasure μ) := by
-    rw [localZeta]
-    rw [show (∫ x, Set.indicator (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-          (fun _ => (1 : ℂ)) x * charExt χ x * (((modulus x : ℝ)) : ℂ) ^ s ∂(mulMeasure μ))
-        = ∫ x, Set.indicator (v.adicCompletionIntegers F : Set (v.adicCompletion F)) g x
-            ∂(mulMeasure μ) from
-      integral_congr_ae (Filter.Eventually.of_forall fun x => indicator_integrand χ s x)]
-    rw [MeasureTheory.integral_indicator hOmeas,
-      show ((mulMeasure μ).restrict (v.adicCompletionIntegers F :
-          Set (v.adicCompletion F)))
-        = ((mulMeasure μ).restrict ((v.adicCompletionIntegers F :
-          Set (v.adicCompletion F)) \ {0})) from Measure.restrict_congr_set hae,
-      integers_diff_zero_eq_iUnion hϖ]
-
-  have hiOn : ∀ k : ℕ, IntegrableOn g (shellSet hϖ k) (mulMeasure μ) := by
-    intro k
-    refine (integrableOn_congr_fun (eqOn_integrand_shellSet hϖ hχ s k)
-      (measurableSet_shellSet hϖ k)).mpr ?_
-    exact integrableOn_const ((mulMeasure_shellSet_lt_top μ hϖ k).ne)
-  have hnorm : ∀ k : ℕ,
-      (∫ x in shellSet hϖ k, ‖g x‖ ∂(mulMeasure μ)) = ‖eulerVar ϖ χ s‖ ^ k * C := by
-    intro k
-    have heq : Set.EqOn (fun y => ‖g y‖) (fun _ => ‖eulerVar ϖ χ s ^ k‖)
-        (shellSet hϖ k) := fun x hx => by
-      have h' : charExt χ x * (((modulus x : ℝ)) : ℂ) ^ s = eulerVar ϖ χ s ^ k :=
-        eqOn_integrand_shellSet hϖ hχ s k hx
-      simp only [hg]
-      rw [h']
-    rw [setIntegral_shellSet_const μ hϖ k _ _ heq, smul_eq_mul, norm_pow, mul_comm]
-  have hsummable : Summable fun k : ℕ => ∫ x in shellSet hϖ k, ‖g x‖ ∂(mulMeasure μ) := by
-    rw [show (fun k : ℕ => ∫ x in shellSet hϖ k, ‖g x‖ ∂(mulMeasure μ))
-        = fun k : ℕ => ‖eulerVar ϖ χ s‖ ^ k * C from funext hnorm]
-    exact (summable_geometric_of_lt_one (norm_nonneg _) hconv).mul_right C
-  have hInt : IntegrableOn g (⋃ k : ℕ, shellSet hϖ k) (mulMeasure μ) :=
-    MeasureTheory.integrableOn_iUnion_of_summable_integral_norm hiOn hsummable
-  have hshellval : ∀ k : ℕ,
-      (∫ x in shellSet hϖ k, g x ∂(mulMeasure μ)) = eulerVar ϖ χ s ^ k * (C : ℂ) := by
-    intro k
-    rw [setIntegral_shellSet_const μ hϖ k _ _ (eqOn_integrand_shellSet hϖ hχ s k)]
-    rw [Complex.real_smul, mul_comm]
-  have hsum := MeasureTheory.hasSum_integral_iUnion
-    (fun k => measurableSet_shellSet hϖ k)
-    (shellSet_disjoint hϖ) hInt
-  rw [show (fun k : ℕ => ∫ x in shellSet hϖ k, g x ∂(mulMeasure μ))
-      = fun k : ℕ => eulerVar ϖ χ s ^ k * (C : ℂ) from funext hshellval] at hsum
-  rw [hloc]
-  exact hsum
-
-theorem localZeta_indicator_integers (hϖ : Irreducible ϖ)
-    {χ : (v.adicCompletion F)ˣ →* ℂˣ}
-    (hχ : ∀ w : (v.adicCompletion F)ˣ,
-      w ∈ (Units.map ((v.adicCompletionIntegers F).subtype.toMonoidHom)).range → χ w = 1)
-    (s : ℂ) (hconv : ‖eulerVar ϖ χ s‖ < 1) :
-    localZeta μ (Set.indicator (v.adicCompletionIntegers F : Set (v.adicCompletion F))
-        (fun _ => (1 : ℂ))) χ s
-      = ((μ.real (v.adicCompletionIntegers F : Set (v.adicCompletion F)) : ℝ) : ℂ)
-        * (1 - ((((normQ v : ℝ≥0) : ℝ)) : ℂ)⁻¹) * (1 - eulerVar ϖ χ s)⁻¹ := by
-  have hq1 : (1 : ℝ≥0) ≤ normQ v := one_le_normQ
-  have h := (hasSum_localZeta_indicator μ hϖ hχ s hconv).tsum_eq
-  rw [← h, tsum_mul_right, tsum_geometric_of_norm_lt_one hconv]
-  have hqR : (1 : ℝ) ≤ ((normQ v : ℝ≥0) : ℝ) := by exact_mod_cast hq1
-  have hsub : (((1 - (normQ v)⁻¹ : ℝ≥0) : ℝ))
-      = 1 - (((normQ v : ℝ≥0) : ℝ))⁻¹ := by
-    rw [NNReal.coe_sub (by
-      rw [inv_le_one_iff₀]
-      right
-      exact hq1)]
-    push_cast
-    ring
-  rw [hsub]
-  push_cast
-  ring
 
 end Zeta
 
@@ -1155,22 +820,6 @@ open LocalZetaUnramified
 
 variable {F : Type} [Field F] [NumberField F] {v : HeightOneSpectrum (𝓞 F)}
 
-theorem isOpenEmbedding_val :
-    Topology.IsOpenEmbedding (Units.val : (v.adicCompletion F)ˣ → v.adicCompletion F) := by
-  refine ⟨Units.isEmbedding_val₀, ?_⟩
-  have hr : Set.range (Units.val : (v.adicCompletion F)ˣ → v.adicCompletion F)
-      = {(0 : v.adicCompletion F)}ᶜ := by
-    ext x
-    simp only [Set.mem_range, Set.mem_compl_iff, Set.mem_singleton_iff]
-    exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
-  rw [hr]
-  exact isClosed_singleton.isOpen_compl
-
-theorem image_val_subset_compl_zero (A : Set (v.adicCompletion F)ˣ) :
-    (Units.val '' A) ⊆ {(0 : v.adicCompletion F)}ᶜ := by
-  rintro x ⟨u, _, rfl⟩
-  exact u.ne_zero
-
 theorem smul_set_eq_preimage {c : v.adicCompletion F} (hc : c ≠ 0)
     (S : Set (v.adicCompletion F)) :
     c • S = (fun y => c⁻¹ * y) ⁻¹' S := by
@@ -1181,40 +830,7 @@ theorem smul_set_eq_preimage {c : v.adicCompletion F} (hc : c ≠ 0)
   · intro hx
     exact ⟨c⁻¹ * x, hx, by simp [smul_eq_mul, mul_inv_cancel_left₀ hc]⟩
 
-theorem isOpen_smul_set {c : v.adicCompletion F} (hc : c ≠ 0)
-    {S : Set (v.adicCompletion F)} (hS : IsOpen S) :
-    IsOpen (c • S) := by
-  have h : c • S = (Homeomorph.mulLeft₀ c hc) '' S := by
-    ext x
-    simp [Homeomorph.coe_mulLeft₀, Set.mem_smul_set, smul_eq_mul, Set.mem_image]
-  rw [h]
-  exact (Homeomorph.mulLeft₀ c hc).isOpenMap _ hS
-
-theorem image_val_smul (g : (v.adicCompletion F)ˣ) (A : Set (v.adicCompletion F)ˣ) :
-    Units.val '' (g • A) = (g : v.adicCompletion F) • (Units.val '' A) := by
-  ext x
-  constructor
-  · rintro ⟨u, ⟨a, ha, rfl⟩, rfl⟩
-    exact ⟨(a : v.adicCompletion F), ⟨a, ha, rfl⟩, by simp [smul_eq_mul]⟩
-  · rintro ⟨y, ⟨a, ha, rfl⟩, rfl⟩
-    exact ⟨g * a, ⟨a, ha, rfl⟩, by simp [smul_eq_mul]⟩
-
 variable {ϖ : v.adicCompletionIntegers F}
-
-theorem isOpen_shellSet (hϖ : Irreducible ϖ) (k : ℕ) : IsOpen (shellSet hϖ k) := by
-  unfold shellSet
-  refine IsOpen.sdiff (isOpen_smul_set (Units.ne_zero _) ?_) ?_
-  · exact Valued.isOpen_valuationSubring _
-  · rw [smul_set_eq_preimage (Units.ne_zero _)]
-    exact (Valued.isClosed_valuationSubring _).preimage (continuous_const_mul _)
-
-theorem one_mem_shellSet_zero (hϖ : Irreducible ϖ) :
-    (1 : v.adicCompletion F) ∈ shellSet hϖ 0 := by
-  have h10 : (1 : v.adicCompletion F) ≠ 0 := one_ne_zero
-  rw [mem_shellSet_iff_ord_eq hϖ 0 h10]
-  have h1 : Units.mk0 (1 : v.adicCompletion F) h10 = 1 := Units.ext (by simp)
-  rw [h1]
-  simp
 
 theorem ord_ofMul_mul (u w : (v.adicCompletion F)ˣ) :
     ValuationOrd.ord (v.adicCompletionIntegers F) (Additive.ofMul (u * w))
@@ -1294,200 +910,13 @@ theorem measurableSet_genShell (hϖ : Irreducible ϖ) (k : ℤ) :
 
 variable (μ : Measure (v.adicCompletion F)) [μ.IsAddHaarMeasure] [μ.Regular]
 
-omit [BorelSpace (v.adicCompletion F)] [μ.IsAddHaarMeasure] [μ.Regular] in
-
-theorem mulMeasure_eq_of_subset_smul_shell (hϖ : Irreducible ϖ)
-    (w : (v.adicCompletion F)ˣ) {S : Set (v.adicCompletion F)} (hS : MeasurableSet S)
-    (hsub : S ⊆ (w : v.adicCompletion F) • shellSet hϖ 0) :
-    mulMeasure μ S = ((modulus (w : v.adicCompletion F) : ℝ≥0∞))⁻¹ * μ S := by
-  have hmod : ∀ x ∈ S, modulus x = modulus (w : v.adicCompletion F) := by
-    intro x hx
-    rcases hsub hx with ⟨y, hy, rfl⟩
-    have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
-    show modulus ((w : v.adicCompletion F) • y) = modulus (w : v.adicCompletion F)
-    have hval : (w : v.adicCompletion F) • y
-        = ((w * Units.mk0 y hy0 : (v.adicCompletion F)ˣ) : v.adicCompletion F) := by
-      simp [smul_eq_mul]
-    rw [hval, modulus_coe_units, map_mul]
-    have h1 : distribHaarChar (v.adicCompletion F) (Units.mk0 y hy0) = 1 := by
-      rw [LocalHaarModulus.distribHaarChar_adicCompletion,
-        (mem_shellSet_iff_ord_eq hϖ 0 hy0).mp hy]
-      simp
-    rw [h1, mul_one, ← modulus_coe_units]
-  have hS0 : S ⊆ {(0 : v.adicCompletion F)}ᶜ := by
-    intro x hx
-    rcases hsub hx with ⟨y, hy, rfl⟩
-    have hy0 : y ≠ 0 := fun h => zero_notMem_shellSet hϖ 0 (h ▸ hy)
-    simp only [Set.mem_compl_iff, Set.mem_singleton_iff, smul_eq_mul]
-    exact mul_ne_zero w.ne_zero hy0
-  rw [mulMeasure, withDensity_apply _ hS, Measure.restrict_restrict hS,
-    Set.inter_eq_left.mpr hS0,
-    setLIntegral_congr_fun hS (fun x hx => by rw [hmod x hx]),
-    setLIntegral_const]
-
 theorem measure_units_smul (u : (v.adicCompletion F)ˣ) (S : Set (v.adicCompletion F)) :
     μ ((u : v.adicCompletion F) • S)
       = (distribHaarChar (v.adicCompletion F) u : ℝ≥0∞) * μ S := by
   rw [distribHaarChar_mul]
   rfl
 
-theorem mulMeasure_units_smul (hϖ : Irreducible ϖ) (u : (v.adicCompletion F)ˣ)
-    {T : Set (v.adicCompletion F)} (hT : MeasurableSet T)
-    (hT0 : T ⊆ {(0 : v.adicCompletion F)}ᶜ) :
-    mulMeasure μ ((u : v.adicCompletion F) • T) = mulMeasure μ T := by
-  classical
-  have hTdec : T = ⋃ k : ℤ, T ∩ genShell hϖ k := by
-    rw [← Set.inter_iUnion, iUnion_genShell hϖ, Set.inter_eq_left.mpr hT0]
-  have hmeasT : ∀ k : ℤ, MeasurableSet (T ∩ genShell hϖ k) :=
-    fun k => hT.inter (measurableSet_genShell hϖ k)
-  have hdisT : Pairwise (Function.onFun Disjoint (fun k => T ∩ genShell hϖ k)) :=
-    fun _ _ hkl => ((genShell_disjoint hϖ hkl).mono inter_subset_right inter_subset_right)
-  have hudec : (u : v.adicCompletion F) • T
-      = ⋃ k : ℤ, (u : v.adicCompletion F) • (T ∩ genShell hϖ k) := by
-    conv_lhs => rw [hTdec]
-    rw [Set.smul_set_iUnion]
-  have hmeasU : ∀ k : ℤ, MeasurableSet ((u : v.adicCompletion F) • (T ∩ genShell hϖ k)) :=
-    fun k => measurableSet_smul_set u.ne_zero (hmeasT k)
-  have hdisU : Pairwise
-      (Function.onFun Disjoint (fun k => (u : v.adicCompletion F) • (T ∩ genShell hϖ k))) := by
-    intro k l hkl
-    rw [Function.onFun, smul_set_eq_preimage u.ne_zero, smul_set_eq_preimage u.ne_zero]
-    exact (hdisT hkl).preimage _
-  have hper : ∀ k : ℤ, mulMeasure μ ((u : v.adicCompletion F) • (T ∩ genShell hϖ k))
-      = mulMeasure μ (T ∩ genShell hϖ k) := by
-    intro k
-    set w : (v.adicCompletion F)ˣ := piUnit hϖ ^ k with hw
-    have hsub₁ : T ∩ genShell hϖ k ⊆ (w : v.adicCompletion F) • shellSet hϖ 0 :=
-      fun x hx => hx.2
-    have hsub₂ : (u : v.adicCompletion F) • (T ∩ genShell hϖ k)
-        ⊆ ((u * w : (v.adicCompletion F)ˣ) : v.adicCompletion F) • shellSet hϖ 0 := by
-      rintro x ⟨y, hy, rfl⟩
-      rcases hsub₁ hy with ⟨z, hz, rfl⟩
-      exact ⟨z, hz, by simp [smul_eq_mul, mul_assoc]⟩
-    rw [mulMeasure_eq_of_subset_smul_shell μ hϖ (u * w) (hmeasU k) hsub₂,
-      mulMeasure_eq_of_subset_smul_shell μ hϖ w (hmeasT k) hsub₁,
-      measure_units_smul μ u]
-    rw [modulus_coe_units, modulus_coe_units, map_mul]
-    have hu0 : (distribHaarChar (v.adicCompletion F) u : ℝ≥0∞) ≠ 0 :=
-      ENNReal.coe_ne_zero.mpr distribHaarChar_pos.ne'
-    have huT : (distribHaarChar (v.adicCompletion F) u : ℝ≥0∞) ≠ ⊤ := ENNReal.coe_ne_top
-    rw [ENNReal.coe_mul, ENNReal.mul_inv (Or.inl hu0) (Or.inl huT)]
-    calc (distribHaarChar (v.adicCompletion F) u : ℝ≥0∞)⁻¹
-          * (distribHaarChar (v.adicCompletion F) w : ℝ≥0∞)⁻¹
-          * ((distribHaarChar (v.adicCompletion F) u : ℝ≥0∞) * μ (T ∩ genShell hϖ k))
-        = (distribHaarChar (v.adicCompletion F) w : ℝ≥0∞)⁻¹
-          * ((distribHaarChar (v.adicCompletion F) u : ℝ≥0∞)⁻¹
-            * (distribHaarChar (v.adicCompletion F) u : ℝ≥0∞)) * μ (T ∩ genShell hϖ k) := by
-          ring
-      _ = (distribHaarChar (v.adicCompletion F) w : ℝ≥0∞)⁻¹ * μ (T ∩ genShell hϖ k) := by
-          rw [ENNReal.inv_mul_cancel hu0 huT, mul_one]
-  rw [hudec, measure_iUnion hdisU hmeasU]
-  conv_rhs => rw [hTdec, measure_iUnion hdisT hmeasT]
-  exact tsum_congr hper
-
 variable [MeasurableSpace ((v.adicCompletion F)ˣ)] [BorelSpace ((v.adicCompletion F)ˣ)]
-
-theorem measurableEmbedding_val :
-    MeasurableEmbedding (Units.val : (v.adicCompletion F)ˣ → v.adicCompletion F) :=
-  isOpenEmbedding_val.measurableEmbedding
-
-def mulHaar : Measure (v.adicCompletion F)ˣ :=
-  Measure.comap Units.val (mulMeasure μ)
-
-omit [μ.IsAddHaarMeasure] [μ.Regular] in
-theorem mulHaar_apply {A : Set (v.adicCompletion F)ˣ} (hA : MeasurableSet A) :
-    mulHaar μ A = mulMeasure μ (Units.val '' A) :=
-  Measure.comap_apply _ (fun _ _ h => Units.ext h)
-    (fun _ hs => measurableEmbedding_val.measurableSet_image' hs) _ hA
-
-theorem isMulLeftInvariant_mulHaar (hϖ : Irreducible ϖ) :
-    (mulHaar μ).IsMulLeftInvariant := by
-  rw [← forall_measure_preimage_mul_iff]
-  intro g A hA
-  have hpre : (fun h => g * h) ⁻¹' A = g⁻¹ • A := by
-    ext a
-    simp [Set.mem_smul_set_iff_inv_smul_mem, smul_eq_mul]
-  have hApre : MeasurableSet ((fun h => g * h) ⁻¹' A) :=
-    hA.preimage (measurable_const_mul g)
-  rw [hpre] at hApre ⊢
-  rw [mulHaar_apply μ hApre, mulHaar_apply μ hA, image_val_smul]
-  exact mulMeasure_units_smul μ hϖ g⁻¹ (measurableEmbedding_val.measurableSet_image' hA)
-    (image_val_subset_compl_zero A)
-
-theorem isFiniteMeasureOnCompacts_mulHaar (hϖ : Irreducible ϖ) :
-    IsFiniteMeasureOnCompacts (mulHaar μ) := by
-  haveI hT2 : T2Space ((v.adicCompletion F)ˣ) := Units.isEmbedding_val₀.t2Space
-  constructor
-  intro C hC
-  have hCm : MeasurableSet C := hC.isClosed.measurableSet
-  rw [mulHaar_apply μ hCm]
-  have hC' : IsCompact (Units.val '' C) := hC.image Units.isEmbedding_val₀.continuous
-  have hC'0 : (Units.val '' C) ⊆ {(0 : v.adicCompletion F)}ᶜ := image_val_subset_compl_zero C
-  have hcov : (Units.val '' C) ⊆ ⋃ x : Units.val '' C,
-      ((Units.mk0 (x : v.adicCompletion F) (hC'0 x.2) : (v.adicCompletion F)ˣ)
-        : v.adicCompletion F) • shellSet hϖ 0 := by
-    intro x hx
-    refine Set.mem_iUnion.mpr ⟨⟨x, hx⟩, 1, one_mem_shellSet_zero hϖ, ?_⟩
-    simp [smul_eq_mul]
-  have hopen : ∀ x : Units.val '' C, IsOpen
-      (((Units.mk0 (x : v.adicCompletion F) (hC'0 x.2) : (v.adicCompletion F)ˣ)
-        : v.adicCompletion F) • shellSet hϖ 0) :=
-    fun _ => isOpen_smul_set (Units.ne_zero _) (isOpen_shellSet hϖ 0)
-  obtain ⟨t, ht⟩ := hC'.elim_finite_subcover _ hopen hcov
-  calc mulMeasure μ (Units.val '' C)
-      ≤ mulMeasure μ (⋃ x ∈ t,
-          (Units.val '' C) ∩ (((Units.mk0 (x : v.adicCompletion F) (hC'0 x.2)
-            : (v.adicCompletion F)ˣ) : v.adicCompletion F) • shellSet hϖ 0)) := by
-        refine measure_mono fun y hy => ?_
-        rcases Set.mem_iUnion₂.mp (ht hy) with ⟨x, hxt, hyx⟩
-        exact Set.mem_iUnion₂.mpr ⟨x, hxt, hy, hyx⟩
-    _ ≤ ∑ x ∈ t, mulMeasure μ ((Units.val '' C)
-          ∩ (((Units.mk0 (x : v.adicCompletion F) (hC'0 x.2)
-            : (v.adicCompletion F)ˣ) : v.adicCompletion F) • shellSet hϖ 0)) :=
-        measure_biUnion_finset_le _ _
-    _ < ⊤ := by
-        refine ENNReal.sum_lt_top.mpr fun x _ => ?_
-        have hmeas : MeasurableSet ((Units.val '' C)
-            ∩ (((Units.mk0 (x : v.adicCompletion F) (hC'0 x.2)
-              : (v.adicCompletion F)ˣ) : v.adicCompletion F) • shellSet hϖ 0)) :=
-          (hC'.isClosed.measurableSet).inter
-            (measurableSet_smul_set (Units.ne_zero _) (measurableSet_shellSet hϖ 0))
-        rw [mulMeasure_eq_of_subset_smul_shell μ hϖ _ hmeas inter_subset_right]
-        refine ENNReal.mul_lt_top (ENNReal.inv_lt_top.mpr ?_) ?_
-        · rw [modulus_coe_units]
-          exact ENNReal.coe_pos.mpr distribHaarChar_pos
-        · refine lt_of_le_of_lt (measure_mono (inter_subset_right.trans
-            (Set.smul_set_mono (shellSet_subset_integers hϖ 0)))) ?_
-          rw [LocalHaarModulus.measure_smul_integers μ]
-          exact ENNReal.mul_lt_top ENNReal.coe_lt_top (measure_integers_lt_top μ)
-
-omit [μ.Regular] in
-
-theorem isOpenPosMeasure_mulHaar (hϖ : Irreducible ϖ) :
-    (mulHaar μ).IsOpenPosMeasure := by
-  constructor
-  intro U hU hUne
-  rw [mulHaar_apply μ hU.measurableSet]
-  obtain ⟨u₀, hu₀⟩ := hUne
-  have hUim : IsOpen (Units.val '' U) := isOpenEmbedding_val.isOpenMap _ hU
-  have hWopen : IsOpen ((Units.val '' U)
-      ∩ ((u₀ : v.adicCompletion F) • shellSet hϖ 0)) :=
-    hUim.inter (isOpen_smul_set (Units.ne_zero _) (isOpen_shellSet hϖ 0))
-  have hWne : ((Units.val '' U)
-      ∩ ((u₀ : v.adicCompletion F) • shellSet hϖ 0)).Nonempty := by
-    refine ⟨(u₀ : v.adicCompletion F), ⟨u₀, hu₀, rfl⟩, 1, one_mem_shellSet_zero hϖ, ?_⟩
-    simp [smul_eq_mul]
-  have hWpos : 0 < mulMeasure μ ((Units.val '' U)
-      ∩ ((u₀ : v.adicCompletion F) • shellSet hϖ 0)) := by
-    rw [mulMeasure_eq_of_subset_smul_shell μ hϖ u₀ hWopen.measurableSet inter_subset_right]
-    refine ENNReal.mul_pos ?_ (hWopen.measure_pos μ hWne).ne'
-    exact ENNReal.inv_ne_zero.mpr ENNReal.coe_ne_top
-  exact (hWpos.trans_le (measure_mono inter_subset_left)).ne'
-
-theorem isHaarMeasure_mulHaar (hϖ : Irreducible ϖ) : (mulHaar μ).IsHaarMeasure :=
-  { toIsFiniteMeasureOnCompacts := isFiniteMeasureOnCompacts_mulHaar μ hϖ
-    toIsMulLeftInvariant := isMulLeftInvariant_mulHaar μ hϖ
-    toIsOpenPosMeasure := isOpenPosMeasure_mulHaar μ hϖ }
 
 end MulHaarFromAdditive
 p2m_reactivate "P2MW.S_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion.M4aP2DGK.FinGK.LocalZetaUnramified P2MW.S_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion.M4aP2DGK P2MW.S_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion.M4aP2DGK.FinGK"
@@ -1524,10 +953,6 @@ theorem valued_ne_zero_of_ne_zero {x : v.adicCompletion F} (hx : x ≠ 0) :
     rw [← map_mul, mul_inv_cancel₀ hx, map_one]
   rw [h0, zero_mul] at h1
   exact zero_ne_one h1
-
-theorem valued_coe_ne_zero (x : (v.adicCompletion F)ˣ) :
-    Valued.v ((x : (v.adicCompletion F)ˣ) : v.adicCompletion F) ≠ 0 :=
-  valued_ne_zero_of_ne_zero x.ne_zero
 
 theorem valued_le_one_of_mem {x : v.adicCompletion F} (hx : x ∈ v.adicCompletionIntegers F) :
     Valued.v x ≤ 1 :=
@@ -1701,11 +1126,6 @@ theorem coe_mem_integers_iff_ord_nonneg (x : (v.adicCompletion F)ˣ) :
   rw [mem_adicCompletionIntegers, valued_coe_units_eq_exp_neg_ord, ← WithZero.exp_zero,
     WithZero.exp_le_exp]
   omega
-
-theorem valued_zpow_piUnit (hϖ : Irreducible ϖ) (k : ℤ) :
-    Valued.v (((piUnit hϖ ^ k : (v.adicCompletion F)ˣ)) : v.adicCompletion F)
-      = WithZero.exp (-k) := by
-  rw [valued_coe_units_eq_exp_neg_ord, ord_ofMul_zpow_piUnit hϖ]
 
 end ValuedOrdBridge
 p2m_reactivate "P2MW.S_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion.M4aP2DGK.FinGK.LocalZetaUnramified P2MW.S_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion.M4aP2DGK P2MW.S_AutomorphicForm_LocalIntertwining_integral_unramifiedWeylIntegrand_adicCompletion.M4aP2DGK.FinGK"

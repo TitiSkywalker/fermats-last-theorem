@@ -161,8 +161,6 @@ def sig : (α × β) × γ ≃ᵐ (α × γ) × β :=
   (MeasurableEquiv.prodAssoc.trans ((MeasurableEquiv.refl α).prodCongr MeasurableEquiv.prodComm)).trans
     MeasurableEquiv.prodAssoc.symm
 
-theorem sig_apply (p : (α × β) × γ) : (sig p : (α × γ) × β) = ((p.1.1, p.2), p.1.2) := rfl
-
 theorem measurePreserving_sig (μ : Measure α) (ν : Measure β) (ρ : Measure γ)
     [SFinite μ] [SFinite ν] [SFinite ρ] :
     MeasurePreserving (sig : (α × β) × γ ≃ᵐ (α × γ) × β) ((μ.prod ν).prod ρ) ((μ.prod ρ).prod ν) := by
@@ -178,8 +176,6 @@ theorem measurePreserving_sig (μ : Measure α) (ν : Measure β) (ρ : Measure 
 def tau : α × β × γ ≃ᵐ (α × γ) × β :=
   ((MeasurableEquiv.refl α).prodCongr (MeasurableEquiv.prodComm : β × γ ≃ᵐ γ × β)).trans
     MeasurableEquiv.prodAssoc.symm
-
-theorem tau_apply (p : α × β × γ) : (tau p : (α × γ) × β) = ((p.1, p.2.2), p.2.1) := rfl
 
 theorem measurePreserving_tau (μ : Measure α) (ν : Measure β) (ρ : Measure γ)
     [SFinite μ] [SFinite ν] [SFinite ρ] :
@@ -268,8 +264,6 @@ def assoc4 : X × Y × Z × T ≃ᵐ (X × Y × Z) × T :=
   ((MeasurableEquiv.refl X).prodCongr (MeasurableEquiv.prodAssoc.symm : Y × Z × T ≃ᵐ (Y × Z) × T)).trans
     (MeasurableEquiv.prodAssoc.symm : X × (Y × Z) × T ≃ᵐ (X × Y × Z) × T)
 
-theorem assoc4_symm_apply (p : (X × Y × Z) × T) : ((assoc4).symm p : X × Y × Z × T) = (p.1.1, p.1.2.1, p.1.2.2, p.2) := rfl
-
 theorem measurePreserving_assoc4 (μ : Measure X) (ν : Measure Y) (ρ : Measure Z) (τ : Measure T)
     [SFinite μ] [SFinite ν] [SFinite ρ] [SFinite τ] :
     MeasurePreserving (assoc4 : X × Y × Z × T ≃ᵐ (X × Y × Z) × T)
@@ -351,27 +345,6 @@ theorem measurable_H3 (α' β' γ' : ℂ) (m : ℕ) (G : ℝ → ℂ) (hG : Meas
     hG.comp ((measurable_fst.mul (measurable_fst.comp measurable_snd).abs).div (measurable_snd.comp measurable_snd))
   have m7 : Measurable fun p : ℝ × ℝ × ℝ => Zi m (br p) := (measurable_Zi m).comp hbr
   exact (((((m1.mul m2).mul m3).mul m4).mul m5).mul m6).mul m7
-
-theorem measurable_Phi (A₁ β γ w : ℂ) (m n : ℕ) (S g : ℝ → ℂ) (hS : Measurable S) (hg : Measurable g) :
-    Measurable (Phi A₁ β γ w m n S g) := by
-  unfold Phi
-  have cR : Measurable (fun x : ℝ => (x : ℂ)) := Complex.measurable_ofReal
-  have mt : Measurable fun q : ℝ × ℝ × ℝ => q.1 := measurable_fst
-  have mY : Measurable fun q : ℝ × ℝ × ℝ => q.2.1 := measurable_fst.comp measurable_snd
-  have mu : Measurable fun q : ℝ × ℝ × ℝ => q.2.2 := measurable_snd.comp measurable_snd
-  have m0 : Measurable fun q : ℝ × ℝ × ℝ => (((|q.2.2| : ℝ) : ℂ)) ^ (w + 1) := (cR.comp mu.abs).pow_const _
-  have m1 : Measurable fun q : ℝ × ℝ × ℝ => (((|q.1| : ℝ) : ℂ)) ^ A₁ := (cR.comp mt.abs).pow_const _
-  have m2 : Measurable fun q : ℝ × ℝ × ℝ => ((Real.exp (-(2 * Real.pi * |q.1|)) : ℝ) : ℂ) := cR.comp (by fun_prop)
-  have m3 : Measurable fun q : ℝ × ℝ × ℝ => (((q.2.2⁻¹ : ℝ) : ℂ)) ^ n := (cR.comp mu.inv).pow_const _
-  have m4 : Measurable fun q : ℝ × ℝ × ℝ => S q.2.2 := hS.comp mu
-  have m5 : Measurable fun q : ℝ × ℝ × ℝ => (((|q.2.2| : ℝ) : ℂ)) ^ β := (cR.comp mu.abs).pow_const _
-  have m6 : Measurable fun q : ℝ × ℝ × ℝ => (((q.2.1 : ℝ) : ℂ)) ^ γ := (cR.comp mY).pow_const _
-  have m7 : Measurable fun q : ℝ × ℝ × ℝ =>
-      ((Real.exp (-(Real.pi * ((q.2.1 ^ 2)⁻¹ + q.1 ^ 2 * q.2.1 ^ 2 + q.2.2 ^ 2))) : ℝ) : ℂ) := cR.comp (by fun_prop)
-  have m8 : Measurable fun q : ℝ × ℝ × ℝ => g (q.2.2 / q.2.1) := hg.comp (mu.div mY)
-  have m9 : Measurable fun q : ℝ × ℝ × ℝ => Zi m (q.1 * q.2.1 - q.2.1⁻¹ + q.2.2) :=
-    (measurable_Zi m).comp (((mt.mul mY).sub mY.inv).add mu)
-  exact m0.mul ((((((m1.mul m2).mul (((m3.mul m4).mul m5).mul m6)).mul m7).mul m8).mul m9))
 
 end K9F2
 end

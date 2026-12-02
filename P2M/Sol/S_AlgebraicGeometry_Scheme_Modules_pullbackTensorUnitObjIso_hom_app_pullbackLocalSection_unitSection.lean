@@ -97,58 +97,6 @@ lemma e_inv_app_shUnit (P : Y.PresheafOfModules) (V : Y.Opens) (s : P.obj (op V)
   rw [Iso.hom_inv_id_app]
   rfl
 
-lemma pb₀_δ_eq (P Q : Y.PresheafOfModules) :
-    δ (pullback₀ f) P Q = ((adj₀ f).homEquiv _ _).symm
-      (((adj₀ f).unit.app P ⊗ₘ (adj₀ f).unit.app Q) ≫ μ (pf f) _ _) := by
-  exact Adjunction.leftAdjointOplaxMonoidal_δ (adj₀ f) P Q
-
-lemma pb₀_δ_app_pb₀Section_tmul (P Q : Y.PresheafOfModules) (V : Y.Opens) (x : P.obj (op V)) (y : Q.obj (op V)) :
-    (δ (pullback₀ f) P Q).app (op (f ⁻¹ᵁ V)) (pb₀Section f (P ⊗ Q) V (x ⊗ₜ[Γ(Y, V)] y)) =
-      (pb₀Section f P V x ⊗ₜ[Γ(X, f ⁻¹ᵁ V)] pb₀Section f Q V y :
-        (((pullback₀ f).obj P).obj (op (f ⁻¹ᵁ V)) ⊗ ((pullback₀ f).obj Q).obj (op (f ⁻¹ᵁ V)) :)) := by
-  rw [pb₀_δ_eq]
-  refine (homEquiv_symm_app_pb₀Section f
-    (((adj₀ f).unit.app P ⊗ₘ (adj₀ f).unit.app Q) ≫ μ (pf f) _ _) V (x ⊗ₜ[Γ(Y, V)] y)).trans ?_
-  change (μ (pf f) ((pullback₀ f).obj P) ((pullback₀ f).obj Q)).app (op V)
-    ((((adj₀ f).unit.app P ⊗ₘ (adj₀ f).unit.app Q)).app (op V) (x ⊗ₜ[Γ(Y, V)] y)) = _
-  erw [PresheafOfModules.PullbackMonoidal.tensorHom_app_tmul]
-  erw [PresheafOfModules.PullbackMonoidal.pf_μ_app_tmul]
-  rfl
-
-lemma sheafify_δ_app_shUnit_tmul (A B : X.PresheafOfModules) (W : X.Opens) (a : A.obj (op W)) (b : B.obj (op W)) :
-    (δ (Modules.sheafify X) A B).app W (shUnit (A ⊗ B) W (a ⊗ₜ[Γ(X, W)] b)) =
-      Modules.tensorSections (L := (Modules.sheafify X).obj A) (M := (Modules.sheafify X).obj B)
-        (shUnit A W a) (shUnit B W b) := by
-  have h := Modules.sheafify_mu_app_tensorSections A B a b
-  have h2 := congr($(Functor.Monoidal.μ_δ (Modules.sheafify X) A B).app W
-    (Modules.tensorSections (L := (Modules.sheafify X).obj A) (M := (Modules.sheafify X).obj B)
-      (shUnit A W a) (shUnit B W b)))
-  rw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app] at h2
-  change (δ (Modules.sheafify X) A B).app W ((μ (Modules.sheafify X) A B).app W _) = _ at h2
-  erw [h] at h2
-  exact h2
-
-lemma e_hom_app_tensor_comp_δ (P Q : Y.PresheafOfModules) :
-    (e f).hom.app (P ⊗ Q) ≫ δ (pullback₀ f ⋙ Modules.sheafify X) P Q =
-      δ (Modules.sheafify Y ⋙ Modules.pullback f) P Q ≫ ((e f).hom.app P ⊗ₘ (e f).hom.app Q) := by
-  letI := SheafOfModules.presheafW_isMonoidal Y.sheaf.obj Y.ringCatSheaf.property
-  haveI hmon : NatTrans.IsMonoidal (F₁ := Modules.sheafify Y ⋙ Modules.pullback f)
-      (F₂ := pullback₀ f ⋙ Modules.sheafify X) (e f).hom :=
-    Localization.Monoidal.lifting_isMonoidal (Modules.sheafify Y)
-      (SheafOfModules.presheafW (Opens.grothendieckTopology Y) Y.sheaf.obj)
-      (Modules.pullback f) (pullback₀ f ⋙ Modules.sheafify X)
-  have T := hmon.tensor P Q
-  calc (e f).hom.app (P ⊗ Q) ≫ δ (pullback₀ f ⋙ Modules.sheafify X) P Q
-      = (δ (Modules.sheafify Y ⋙ Modules.pullback f) P Q ≫ μ (Modules.sheafify Y ⋙ Modules.pullback f) P Q) ≫
-          (e f).hom.app (P ⊗ Q) ≫ δ (pullback₀ f ⋙ Modules.sheafify X) P Q := by
-        rw [Functor.Monoidal.δ_μ, Category.id_comp]
-    _ = δ (Modules.sheafify Y ⋙ Modules.pullback f) P Q ≫
-          (((e f).hom.app P ⊗ₘ (e f).hom.app Q) ≫ μ (pullback₀ f ⋙ Modules.sheafify X) P Q) ≫
-            δ (pullback₀ f ⋙ Modules.sheafify X) P Q := by
-        rw [← T]; simp only [Category.assoc]
-    _ = δ (Modules.sheafify Y ⋙ Modules.pullback f) P Q ≫ ((e f).hom.app P ⊗ₘ (e f).hom.app Q) := by
-        rw [Category.assoc, Functor.Monoidal.μ_δ, Category.comp_id]
-
 lemma pf_ε_app (V : Y.Opens) (g : (𝟙_ Y.PresheafOfModules).obj (op V)) :
     (ε (pf f)).app (op V) g = (f.app V (show Γ(Y, V) from g) :
       ((pf f).obj (𝟙_ X.PresheafOfModules)).obj (op V)) := by
@@ -235,23 +183,6 @@ theorem pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection (V : Y
     (f ⁻¹ᵁ V) (Modules.unitSection (f ⁻¹ᵁ V)) = _
   rw [Functor.Monoidal.εIso_inv, Functor.Monoidal.ε_η]
   rfl
-
-theorem pullbackTensorUnitObjIso_hom_app_pullbackLocalSection' (V : Y.Opens) (g : Γ(𝟙_ Y.Modules, V)) :
-    ((pullbackTensorUnitObjIso f).hom.app (f ⁻¹ᵁ V)) (pullbackLocalSection f g) =
-      (show Γ(𝟙_ X.Modules, f ⁻¹ᵁ V) from f.app V (show Γ(Y, V) from g)) := by
-  have hg : (show Γ(Y, V) from g) • Modules.unitSection V = g := by
-    change (show Γ(Y, V) from g) * 1 = (show Γ(Y, V) from g)
-    exact mul_one _
-  have key : ((pullbackTensorUnitObjIso f).hom.app (f ⁻¹ᵁ V))
-      (pullbackLocalSection f ((show Γ(Y, V) from g) • Modules.unitSection V)) =
-        (show Γ(𝟙_ X.Modules, f ⁻¹ᵁ V) from f.app V (show Γ(Y, V) from g)) := by
-    rw [pullbackLocalSection_smul, Scheme.Modules.Hom.app_smul,
-      pullbackTensorUnitObjIso_hom_app_pullbackLocalSection_unitSection]
-    change f.app V (show Γ(Y, V) from g) * 1 = _
-    rw [mul_one]
-    all_goals rfl
-  rw [hg] at key
-  exact key
 
 end PullbackTensorSections
 

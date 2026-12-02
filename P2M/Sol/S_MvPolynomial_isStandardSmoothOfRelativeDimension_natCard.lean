@@ -56,10 +56,6 @@ theorem isStandardSmoothOfRelativeDimension_mvPolynomial [Finite ι] :
   (polySubmersive S ι).isStandardSmoothOfRelativeDimension (by
     simp [Algebra.Presentation.dimension])
 
-theorem isStandardSmoothOfRelativeDimension_mvPolynomial_fin (d : ℕ) :
-    Algebra.IsStandardSmoothOfRelativeDimension d S (MvPolynomial (Fin d) S) := by
-  simpa using isStandardSmoothOfRelativeDimension_mvPolynomial S (Fin d)
-
 end MvPolynomialSmoothEngine
 
 theorem solution

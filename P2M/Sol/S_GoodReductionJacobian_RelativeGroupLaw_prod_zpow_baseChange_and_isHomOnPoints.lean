@@ -33,10 +33,6 @@ noncomputable def transHom (hc : L.IsCommutative) {T T' : Scheme.{u}} (t : T ⟶
     map_one' := L.one_natural t t' g hg
     map_mul' := fun x y => L.mul_natural t t' g hg x y }
 
-theorem transHom_apply (hc : L.IsCommutative) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (t' : T' ⟶ Spec (CommRingCat.of R)) (g : T' ⟶ T) (hg : g ≫ t = t') (x : SchemeHomOver t f) :
-    (transHom L hc t t' g hg x).1 = g ≫ x.1 := rfl
-
 end HomPts
 
 theorem solution

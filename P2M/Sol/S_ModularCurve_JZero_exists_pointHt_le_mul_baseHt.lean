@@ -68,13 +68,6 @@ theorem evalVec_pivot (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
     (v : Place (AlgebraicClosure ℚ) F) : evalVec s v (pivotIndex s v hr) = 1 := by
   rw [evalVec_apply hr, mul_inv_cancel₀ (hs _), Place.evalAt_one]
 
-theorem evalVec_ne_zero (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
-    (v : Place (AlgebraicClosure ℚ) F) : evalVec s v ≠ 0 := by
-  intro h
-  have := congrFun h (pivotIndex s v hr)
-  rw [evalVec_pivot hr s hs v] at this
-  exact one_ne_zero this
-
 theorem ratio_pivot_mem (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
     (v : Place (AlgebraicClosure ℚ) F) (i : Fin r) :
     s i * (s (pivotIndex s v hr))⁻¹ ∈ v.toValuationSubring :=
@@ -118,32 +111,6 @@ theorem absLogHeight_smul {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure 
   all_goals first
     | exact fun h0 => hc (by simpa using congrArg Subtype.val h0)
     | (funext i; apply Subtype.ext; simp [Pi.smul_apply, smul_eq_mul])
-
-theorem absLogHeight_mul_eq_add {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ]
-    (x : ι → AlgebraicClosure ℚ) (y : κ → AlgebraicClosure ℚ) (hx : x ≠ 0) (hy : y ≠ 0)
-    (e : μ ≃ ι × κ) :
-    absLogHeight (fun m => x (e m).1 * y (e m).2) = absLogHeight x + absLogHeight y := by
-  set E' : IntermediateField ℚ (AlgebraicClosure ℚ) :=
-    IntermediateField.adjoin ℚ (Set.range x ∪ Set.range y) with hE'
-  haveI : FiniteDimensional ℚ E' :=
-    IntermediateField.finiteDimensional_adjoin fun z _ =>
-      ((AlgebraicClosure.isAlgebraic ℚ).isAlgebraic z).isIntegral
-  have hxE : ∀ i, x i ∈ E' := fun i => IntermediateField.subset_adjoin ℚ _ (Or.inl ⟨i, rfl⟩)
-  have hyE : ∀ j, y j ∈ E' := fun j => IntermediateField.subset_adjoin ℚ _ (Or.inr ⟨j, rfl⟩)
-  have hpE : ∀ m, x (e m).1 * y (e m).2 ∈ E' := fun m => mul_mem (hxE _) (hyE _)
-  rw [absLogHeight_eq_of_mem _ E' hpE, absLogHeight_eq_of_mem x E' hxE, absLogHeight_eq_of_mem y E' hyE,
-    ← mul_add]
-  congr 1
-  have hx' : (fun i => (⟨x i, hxE i⟩ : E')) ≠ 0 := by
-    intro h; apply hx; funext i; simpa using congrArg Subtype.val (congrFun h i)
-  have hy' : (fun j => (⟨y j, hyE j⟩ : E')) ≠ 0 := by
-    intro h; apply hy; funext j; simpa using congrArg Subtype.val (congrFun h j)
-  have hfun : (fun m => (⟨x (e m).1 * y (e m).2, hpE m⟩ : E'))
-      = (fun q : ι × κ => (⟨x q.1, hxE q.1⟩ : E') * (⟨y q.2, hyE q.2⟩ : E')) ∘ e := by
-    funext m
-    apply Subtype.ext
-    rfl
-  rw [hfun, Height.logHeight_comp_equiv e, Height.logHeight_fun_mul_eq hx' hy']
 
 end AbsHeight
 
@@ -227,11 +194,6 @@ theorem absLogHeight_linear_le {ι κ : Type} [Fintype ι] [Fintype κ] [Nonempt
           + (Module.finrank ℚ E' : ℝ)⁻¹ * Height.logHeight (fun i => (⟨x i, hxE i⟩ : E')) := by
         field_simp
 
-theorem absLogHeight_nonneg {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure ℚ) : 0 ≤ absLogHeight x := by
-  haveI := finiteDimensional_adjoin_range x
-  unfold absLogHeight
-  exact mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (Height.logHeight_nonneg _)
-
 end Linear
 
 section Orders
@@ -246,38 +208,6 @@ theorem ord_pivot_eq {r : ℕ} (hr : 0 < r) (f : Fin r → F) (hf : ∀ i, f i �
   apply le_antisymm
   · have := ord_pivot_le hr f v i; linarith
   · have := (mem_riemannRochSpace_iff.mp (hfD _) v).resolve_left (hf (pivotIndex f v hr)); linarith
-
-theorem exists_ord_add_eq_zero_of_span {a b : ℕ} (s : Fin a → F) (u : Fin b → F) (hu : ∀ j, u j ≠ 0)
-    (D : Divisor (AlgebraicClosure ℚ) F)
-    (hsD : Submodule.span (AlgebraicClosure ℚ) (Set.range s) = riemannRochSpace D)
-    (huD : ∀ j, u j ∈ riemannRochSpace D)
-    (v : Place (AlgebraicClosure ℚ) F) (hbpf : ∃ j, v.ord (u j) + D v = 0) :
-    ∃ i, v.ord (s i) + D v = 0 := by
-  classical
-  by_contra hnone
-  push Not at hnone
-
-  have hsub : ∀ i, s i ∈ riemannRochSpace (D - Finsupp.single v 1) := by
-    intro i
-    rw [mem_riemannRochSpace_iff]
-    intro w
-    rcases eq_or_ne (s i) 0 with h0 | h0
-    · exact Or.inl h0
-    right
-    have hsi : s i ∈ riemannRochSpace D := by rw [← hsD]; exact Submodule.subset_span ⟨i, rfl⟩
-    have hge := (mem_riemannRochSpace_iff.mp hsi w).resolve_left h0
-    rw [Finsupp.sub_apply, Finsupp.single_apply]
-    split_ifs with hvw
-    · subst hvw; have := hnone i; omega
-    · rw [sub_zero]; exact hge
-  have hle : Submodule.span (AlgebraicClosure ℚ) (Set.range s) ≤ riemannRochSpace (D - Finsupp.single v 1) := by
-    rw [Submodule.span_le]; rintro _ ⟨i, rfl⟩; exact hsub i
-  obtain ⟨j, hj⟩ := hbpf
-  have huj : u j ∈ riemannRochSpace (D - Finsupp.single v 1) := by
-    apply hle; rw [hsD]; exact huD j
-  have := (mem_riemannRochSpace_iff.mp huj v).resolve_left (hu j)
-  rw [Finsupp.sub_apply, Finsupp.single_eq_same] at this
-  omega
 
 end Orders
 
@@ -321,15 +251,6 @@ theorem evalVec_eq_smul_linear (ha : 0 < a) (hb : 0 < b) (s : Fin a → F) (u : 
   rw [hsplit, v.evalAt_mul_of_mem hv (hus_mem j) hwmem, ← hc, hus j, evalAt_sum_smul_of_mem _ v hv _ hrs, mul_comm]
   congr 1
   exact Finset.sum_congr rfl fun i _ => by rw [evalVec_apply ha s v i, ← hk]
-
-theorem pointHt_le_of_linear (ha : 0 < a) (hb : 0 < b) (s : Fin a → F) (u : Fin b → F)
-    (M : Fin b → Fin a → AlgebraicClosure ℚ) (v : Place (AlgebraicClosure ℚ) F)
-    {c : AlgebraicClosure ℚ} (hc : c ≠ 0) (hev : evalVec u v = c • fun j => ∑ i, M j i * evalVec s v i) :
-    pointHt u v ≤ Real.log (Fintype.card (Fin a)) + absLogHeight (fun q : Fin b × Fin a => M q.1 q.2) + pointHt s v := by
-  show absLogHeight (evalVec u v) ≤ _ + _ + absLogHeight (evalVec s v)
-  rw [hev, absLogHeight_smul _ hc]
-  haveI : Nonempty (Fin a) := ⟨⟨0, ha⟩⟩
-  exact absLogHeight_linear_le M (evalVec s v)
 
 end EasyLin
 

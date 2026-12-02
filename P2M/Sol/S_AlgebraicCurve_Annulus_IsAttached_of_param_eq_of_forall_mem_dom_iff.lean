@@ -14,22 +14,6 @@ variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [A
 
 theorem val_ne_zero_of_ne {x : L} (hx : x ≠ 0) : A.valuation x ≠ 0 := (map_ne_zero A.valuation).mpr hx
 
-theorem val_pos_of_ne {x : L} (hx : x ≠ 0) : 0 < A.valuation x :=
-  lt_of_le_of_ne zero_le' (val_ne_zero_of_ne hx).symm
-
-theorem val_inv_mul_lt_one {x y : L} (hy : y ≠ 0) (h : A.valuation x < A.valuation y) :
-    A.valuation (y⁻¹ * x) < 1 := by
-  rw [map_mul, map_inv₀, inv_mul_lt_iff₀ (val_pos_of_ne hy), mul_one]
-  exact h
-
-theorem exists_mem_maximalIdeal_of_val_lt_one {x : L} (h : A.valuation x < 1) :
-    ∃ hx : x ∈ A, (⟨x, hx⟩ : A) ∈ IsLocalRing.maximalIdeal A :=
-  ⟨(A.valuation_le_one_iff x).mp h.le, (A.valuation_lt_one_iff ⟨x, _⟩).mpr h⟩
-
-theorem evalAt_inv_const_mul (P : Place L F) (hP : P.IsRational) (c : L) {z : F} (hz : z ∈ P.toValuationSubring) :
-    P.evalAt ((algebraMap L F c)⁻¹ * z) = c⁻¹ * P.evalAt z := by
-  rw [← map_inv₀, evalAt_mul_of_mem P hP (P.algebraMap_mem' _) hz, evalAt_algebraMap_const P hP]
-
 theorem ord_eq_zero_of_mem_of_evalAt_ne_zero (P : Place L F) {f : F} (hf : f ∈ P.toValuationSubring)
     (hf0 : f ≠ 0) (h : P.evalAt f ≠ 0) : P.ord f = 0 := by
   have h0 := ord_nonneg_of_mem_gen P hf hf0
@@ -81,33 +65,12 @@ theorem zpow_mem_of_ord_eq_zero (P : Place L F) {f : F} (hf0 : f ≠ 0) (h : P.o
     f ^ n ∈ P.toValuationSubring :=
   mem_of_ord_nonneg_gen P (zpow_ne_zero n hf0) (by rw [Place.ord_zpow, h, mul_zero])
 
-theorem prod_zpow_eq_zpow_sum {ι : Type*} (x : L) (hx : x ≠ 0) (s : Finset ι) (e : ι → ℤ) :
-    ∏ i ∈ s, x ^ e i = x ^ ∑ i ∈ s, e i := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, zpow_add₀ hx]
-
 theorem val_sub_eq_left {x y : L} (h : A.valuation y < A.valuation x) : A.valuation (x - y) = A.valuation x := by
   rw [sub_eq_add_neg]
   exact Valuation.map_add_eq_of_lt_left _ (by rwa [Valuation.map_neg])
 
-theorem val_sub_eq_right {x y : L} (h : A.valuation x < A.valuation y) : A.valuation (x - y) = A.valuation y := by
-  rw [sub_eq_add_neg, ← Valuation.map_neg _ y]
-  exact Valuation.map_add_eq_of_lt_right _ (by rwa [Valuation.map_neg])
-
 theorem val_eq_one_of_isUnit {x : L} (hx : x ∈ A) (h : IsUnit (⟨x, hx⟩ : A)) : A.valuation x = 1 :=
   (A.valuation_eq_one_iff ⟨x, hx⟩).mp h
-
-theorem key_identity (fP a c zP Pin Pout Zout : L) (k S : ℤ)
-    (ha : a ≠ 0) (hc : c ≠ 0) (hz : zP ≠ 0) (hPin : Pin ≠ 0) (hPout : Pout ≠ 0) (hZ : Zout ≠ 0) :
-    fP * (a * Zout * c ^ (k + S))⁻¹ * (c⁻¹ * zP) ^ (-(k + S)) =
-      (fP * (Pin * Pout)⁻¹ * a⁻¹ * zP ^ (-k)) * (Pin * zP ^ (-S)) * (Pout * Zout⁻¹) := by
-  rw [mul_zpow, inv_zpow', neg_neg, show -(k + S) = -k + -S by ring, zpow_add₀ hz]
-  have h1 : c ^ (k + S) ≠ 0 := zpow_ne_zero _ hc
-  have h2 : zP ^ (-k) ≠ 0 := zpow_ne_zero _ hz
-  have h3 : zP ^ (-S) ≠ 0 := zpow_ne_zero _ hz
-  field_simp
 
 section Ann
 

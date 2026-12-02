@@ -74,7 +74,6 @@ theorem θ_apply (s : AdeleRing (𝓞 L) L) : θ D σ s = (D.act σ : RingAut (A
 
 theorem θ_mul (s t : AdeleRing (𝓞 L) L) : θ D σ (s * t) = θ D σ s * θ D σ t := map_mul _ s t
 theorem θ_add (s t : AdeleRing (𝓞 L) L) : θ D σ (s + t) = θ D σ s + θ D σ t := map_add _ s t
-theorem θ_sub (s t : AdeleRing (𝓞 L) L) : θ D σ (s - t) = θ D σ s - θ D σ t := map_sub _ s t
 theorem θ_one : θ D σ 1 = 1 := map_one _
 theorem θ_zero : θ D σ 0 = 0 := map_zero _
 
@@ -84,13 +83,6 @@ theorem θ_algebraMap (x : L) :
 theorem continuous_θ : Continuous (θ D σ) := D.continuous_act σ
 
 theorem coe_unitsAct (z : (AdeleRing (𝓞 L) L)ˣ) : ((D.unitsAct σ z : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = θ D σ z := rfl
-
-theorem coe_unitsAct_inv (z : (AdeleRing (𝓞 L) L)ˣ) :
-    (((D.unitsAct σ z)⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = θ D σ ((z⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) := by
-  rw [← map_inv]; rfl
-
-theorem continuous_unitsAct : Continuous (D.unitsAct σ : (AdeleRing (𝓞 L) L)ˣ → (AdeleRing (𝓞 L) L)ˣ) :=
-  Continuous.units_map _ (D.continuous_act σ)
 
 theorem act_pow_apply (k : ℕ) (s : AdeleRing (𝓞 L) L) :
     (D.act (σ ^ k) : RingAut (AdeleRing (𝓞 L) L)) s = (θ D σ)^[k] s := by
@@ -110,11 +102,6 @@ theorem iterate_θ_mul (k : ℕ) (s t : AdeleRing (𝓞 L) L) :
 
 theorem iterate_θ_one (k : ℕ) : (θ D σ)^[k] 1 = 1 := by
   rw [← act_pow_apply, map_one]
-
-theorem iterate_θ_prod (k : ℕ) {ι' : Type*} (s : Finset ι') (f : ι' → AdeleRing (𝓞 L) L) :
-    (θ D σ)^[k] (∏ i ∈ s, f i) = ∏ i ∈ s, (θ D σ)^[k] (f i) := by
-  rw [← act_pow_apply, map_prod]
-  exact Finset.prod_congr rfl fun i _ => act_pow_apply D σ k (f i)
 
 theorem iterate_θ_algebraMap (x : L) (k : ℕ) :
     (θ D σ)^[k] (algebraMap L (AdeleRing (𝓞 L) L) x) = algebraMap L (AdeleRing (𝓞 L) L) ((⇑σ)^[k] x) := by

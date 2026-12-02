@@ -250,14 +250,6 @@ theorem vr3_evalAt_restrictAlong [HasPrincipalDivisors K F'] (φ : F →ₐ[K] F
   haveI := isIntegral_along φ hφ
   exact Place.evalAt_algebraMap_eq_evalAt_restrict w hv hg
 
-theorem vr3_ord_restrictAlong_pos [HasPrincipalDivisors K F'] (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
-    (w : Place K F') (f : F) (h : 0 < (w.restrictAlong φ hφ).ord f) : 0 < w.ord (φ f) := by
-  rw [Place.ord_restrictAlong φ hφ w f]
-  letI := algebraAlong φ
-  haveI := isScalarTower_along φ
-  haveI := isIntegral_along φ hφ
-  exact mul_pos (by exact_mod_cast w.ramificationIndex_pos (F := F)) h
-
 private theorem _root_.vr3_powerSeries_map_eq_zero_iff {A k : Type*} [CommRing A] [IsLocalRing A] [Field k] (f : A →+* k)
     (hf : RingHom.ker f = IsLocalRing.maximalIdeal A) (x : PowerSeries A) :
     x.map f = 0 ↔ x.map (IsLocalRing.residue A) = 0 := by

@@ -51,19 +51,6 @@ theorem eval_binarySubst_inv (n : ℕ) (γ : SL(2, ℤ)) (τ : ℍ) (P : ↥(Hec
   rw [eval_binarySubst, row_vecMul_inv,
     HeckeEis.eval_smul_of_isHomogeneous ((MvPolynomial.mem_homogeneousSubmodule n _).mp P.2)]
 
-theorem eval_eq_jFactor_pow_mul_eval_binaryFormRepSL (n : ℕ) (γ : SL(2, ℤ)) (τ : ℍ)
-    (P : ↥(HeckeEis.BinaryForm ℂ n)) :
-    MvPolynomial.eval ![(1 : ℂ), -(τ : ℂ)] (P : MvPolynomial (Fin 2) ℂ)
-      = HeckeEis.jFactor γ τ ^ n *
-        MvPolynomial.eval ![(1 : ℂ), -(((γ • τ : ℍ)) : ℂ)]
-          ((HeckeEis.binaryFormRepSL ℂ n γ P : ↥(HeckeEis.BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ) := by
-  rw [← eval_binarySubst_inv n γ τ (HeckeEis.binaryFormRepSL ℂ n γ P)]
-  congr 1
-  have : (HeckeEis.binaryFormRepSL ℂ n γ⁻¹ (HeckeEis.binaryFormRepSL ℂ n γ P) : ↥(HeckeEis.BinaryForm ℂ n)) = P := by
-    rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
-  conv_lhs => rw [← this]
-  rfl
-
 theorem jFactor_eq_denom' (γ : SL(2, ℤ)) (τ : ℍ) : HeckeEis.jFactor γ τ = denom (γ : GL (Fin 2) ℝ) τ := by
   rw [HeckeEis.jFactor_eq_denom]; rfl
 

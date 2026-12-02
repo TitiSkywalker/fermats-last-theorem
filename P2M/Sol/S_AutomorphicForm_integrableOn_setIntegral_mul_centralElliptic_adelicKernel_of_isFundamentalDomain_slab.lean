@@ -105,12 +105,6 @@ theorem ideleNorm_principal (a : Kˣ) :
     (borelSpace_adeleBorel (𝓞 K) K) a]
   simp
 
-theorem ideleNorm_of_mem_range {p : (AdeleRing (𝓞 K) K)ˣ}
-    (hp : p ∈ (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K)).range) :
-    ideleNorm K p = 1 := by
-  obtain ⟨a, rfl⟩ := hp
-  exact ideleNorm_principal a
-
 theorem ideleNorm_det_globalPoints (γ : GL (Fin 2) K) :
     ideleNorm K (Matrix.GeneralLinearGroup.det (globalPoints (𝓞 K) K γ)) = 1 := by
   rw [det_globalPoints, ideleNorm_principal]
@@ -143,8 +137,6 @@ theorem coe_ratScalar (a : Kˣ) :
   simp [Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.one_apply]
 
 theorem ratScalar_mul (a b : Kˣ) : ratScalar (a * b) = ratScalar a * ratScalar b := map_mul _ a b
-
-theorem ratScalar_inv (a : Kˣ) : ratScalar a⁻¹ = (ratScalar a)⁻¹ := map_inv _ a
 
 theorem globalPoints_ratScalar (a : Kˣ) :
     globalPoints (𝓞 K) K (ratScalar a) =
@@ -225,12 +217,6 @@ theorem ScalarStable.bijOn {𝒞 : Set (GL (Fin 2) K)} (h𝒞 : ScalarStable �
 def cellSum (𝒞 : Set (GL (Fin 2) K)) {E : Type*} [AddCommMonoid E] (h : AdelicGL2 (𝓞 K) K → E)
     (x y : AdelicGL2 (𝓞 K) K) : E :=
   ∑ᶠ γ ∈ 𝒞, h (x⁻¹ * globalPoints (𝓞 K) K γ * y)
-
-theorem adelicKernelCentralPart_eq_cellSum {E : Type*} [AddCommMonoid E] (h : AdelicGL2 (𝓞 K) K → E)
-    (x y : AdelicGL2 (𝓞 K) K) : adelicKernelCentralPart K h x y = cellSum (centralCell K) h x y := rfl
-
-theorem adelicKernelEllipticPart_eq_cellSum {E : Type*} [AddCommMonoid E] (h : AdelicGL2 (𝓞 K) K → E)
-    (x y : AdelicGL2 (𝓞 K) K) : adelicKernelEllipticPart K h x y = cellSum (ellipticCell K) h x y := rfl
 
 theorem finite_conj_mem {C : Set (AdelicGL2 (𝓞 K) K)} (hC : IsCompact C) (x y : AdelicGL2 (𝓞 K) K) :
     {γ : GL (Fin 2) K | x⁻¹ * globalPoints (𝓞 K) K γ * y ∈ C}.Finite :=
@@ -385,10 +371,6 @@ theorem continuous_ray (w : InfinitePlace K) : Continuous (ray (K := K) w) := by
 
 theorem ideleNorm_inv (z : (AdeleRing (𝓞 K) K)ˣ) : ideleNorm K z⁻¹ = (ideleNorm K z)⁻¹ := by
   unfold ideleNorm; rw [map_inv, NNReal.coe_inv]
-
-theorem principalIdeles_eq :
-    M4aHerbrand.principalIdeles (𝓞 K) K =
-      (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K)).range := rfl
 
 theorem exists_isCompact_band_repr {a b : ℝ} (ha : 0 < a) :
     ∃ Z₀ : Set (AdeleRing (𝓞 K) K)ˣ, IsCompact Z₀ ∧ ∀ z : (AdeleRing (𝓞 K) K)ˣ,

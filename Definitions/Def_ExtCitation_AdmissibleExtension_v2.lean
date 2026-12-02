@@ -24,12 +24,4 @@ def ExtVanishingCts : Prop :=
     (C : Submodule (ZMod p) V),
     IsAdmissibleExtensionCts p V C → SplitsGlobally C
 
-def ExtVanishingCtsAll : Prop :=
-  ∀ p : ℕ, (hp : p.Prime) → 3 ≤ p → @ExtVanishingCts p ⟨hp⟩
-
-variable {p V} in
-
-theorem extVanishingCts_of_extVanishing (h : ExtVanishing p) : ExtVanishingCts p :=
-  fun V _ _ _ _ C hadm => h V C hadm.toIsAdmissibleExtension
-
 end ExtCitation

@@ -192,39 +192,6 @@ p2m_export "AlgebraicGeometry" "Scheme.Hom.resLE_comp_ι Scheme.Hom.preimage_smo
 namespace SmoothLocusBC
 p2m_open "AlgebraicGeometry"
 
-theorem formallySmooth_localRingHom_iff {A B : Type u} [CommRing A] [CommRing B] (φ : A →+* B)
-    (q : Ideal B) [q.IsPrime] :
-    (Localization.localRingHom (q.comap φ) q φ rfl).FormallySmooth ↔
-      letI := φ.toAlgebra; Algebra.FormallySmooth A (Localization.AtPrime q) := by
-  letI := φ.toAlgebra
-  letI alg1 : Algebra (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q) :=
-    (Localization.localRingHom (q.comap φ) q φ rfl).toAlgebra
-  haveI : IsScalarTower A (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q) := by
-    apply IsScalarTower.of_algebraMap_eq
-    intro a
-    rw [RingHom.algebraMap_toAlgebra, IsScalarTower.algebraMap_apply A B (Localization.AtPrime q),
-      Localization.localRingHom_to_map]
-    rfl
-  show Algebra.FormallySmooth (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q) ↔
-    Algebra.FormallySmooth A (Localization.AtPrime q)
-  constructor
-  · intro h
-    haveI : Algebra.FormallySmooth A (Localization.AtPrime (q.comap φ)) :=
-      Algebra.FormallySmooth.of_isLocalization (q.comap φ).primeCompl
-    exact Algebra.FormallySmooth.comp A (Localization.AtPrime (q.comap φ)) (Localization.AtPrime q)
-  · intro h
-    exact Algebra.FormallySmooth.localization_base (q.comap φ).primeCompl
-
-theorem mem_smoothLocus_SpecMap_iff {A B : CommRingCat.{u}} (φ : A ⟶ B)
-    [LocallyOfFinitePresentation (Spec.map φ)] (q : PrimeSpectrum B) :
-    (q : ↥(Spec B)) ∈ (Spec.map φ).smoothLocus ↔ letI := φ.hom.toAlgebra; Algebra.IsSmoothAt A q.asIdeal := by
-  haveI : (RingHom.toMorphismProperty (fun f => RingHom.FormallySmooth f)).RespectsIso :=
-    RingHom.toMorphismProperty_respectsIso_iff.mp RingHom.FormallySmooth.respectsIso
-  refine Scheme.Hom.mem_smoothLocus.trans ?_
-  refine ((RingHom.toMorphismProperty (fun f => RingHom.FormallySmooth f)).arrow_mk_iso_iff
-    (Scheme.arrowStalkMapSpecIso φ q)).trans ?_
-  exact formallySmooth_localRingHom_iff φ.hom q.asIdeal
-
 end AlgebraicGeometry.SmoothLocusBC
 
 namespace AlgebraicGeometry

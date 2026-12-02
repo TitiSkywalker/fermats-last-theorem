@@ -81,12 +81,6 @@ noncomputable def zmodTensorAlgEquivQuotient (n : ℕ) (B : Type*) [CommRing B] 
     rw [AlgEquiv.symm_apply_eq, Algebra.TensorProduct.quotIdealMapEquivQuotTensor_mk]
   simp [zmodTensorAlgEquivQuotient, zmodAlgEquivIntQuotient, h1]
 
-theorem zmodTensorAlgEquivQuotient_tmul (n : ℕ) (B : Type*) [CommRing B] (a : ZMod n) (b : B) :
-    zmodTensorAlgEquivQuotient n B (a ⊗ₜ b) = Ideal.Quotient.mk _ ((a.cast : ℤ) • b) := by
-  have : a ⊗ₜ[ℤ] b = ((a.cast : ℤ) : ZMod n) ⊗ₜ[ℤ] b := by rw [ZMod.intCast_zmod_cast]
-  rw [this, ← zsmul_one ((a.cast : ℤ)), TensorProduct.smul_tmul]
-  exact zmodTensorAlgEquivQuotient_one_tmul n B _
-
 namespace D1
 
 universe u

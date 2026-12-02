@@ -14,77 +14,9 @@ open scoped MatrixGroups TensorProduct
 
 namespace PiFibre
 
-theorem unramified_sections_eq
-    {X Y : Scheme.{u}} (f : X ⟶ Y) [FormallyUnramified f] [LocallyOfFiniteType f]
-    {O : Type u} [CommRing O] [IsLocalRing O]
-    (a b : Spec (CommRingCat.of O) ⟶ X) (hf : a ≫ f = b ≫ f)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of O))
-    (ht : IsLocalRing.closedPoint O ∈ Set.range t.base)
-    (hab : t ≫ a = t ≫ b) : a = b := by
-
-  set c : Spec (CommRingCat.of O) ⟶ pullback f f := pullback.lift a b hf with hc
-  set E := pullback c (pullback.diagonal f)
-  have hE : IsOpenImmersion (pullback.fst c (pullback.diagonal f)) := inferInstance
-
-  have htc : t ≫ c = (t ≫ a) ≫ pullback.diagonal f := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, hc, pullback.lift_fst, Category.assoc, pullback.diagonal_fst, Category.comp_id]
-    · rw [Category.assoc, hc, pullback.lift_snd, Category.assoc, pullback.diagonal_snd, Category.comp_id, hab]
-  have hrange : Set.range (pullback.fst c (pullback.diagonal f)).base = Set.univ := by
-    obtain ⟨t₀, ht₀⟩ := ht
-    have hmem : IsLocalRing.closedPoint O ∈ Set.range (pullback.fst c (pullback.diagonal f)).base := by
-      refine ⟨(pullback.lift t (t ≫ a) htc).base t₀, ?_⟩
-      rw [← Scheme.Hom.comp_apply, pullback.lift_fst, ht₀]
-    apply Set.eq_univ_of_forall
-    intro x
-    exact (IsLocalRing.specializes_closedPoint x).mem_open
-      (pullback.fst c (pullback.diagonal f)).isOpenEmbedding.isOpen_range hmem
-  have hepi : Epi (pullback.fst c (pullback.diagonal f)).base := by
-    rw [TopCat.epi_iff_surjective]
-    exact Set.range_eq_univ.mp hrange
-  have hiso : IsIso (pullback.fst c (pullback.diagonal f)) := IsOpenImmersion.isIso _
-
-  have hfac : c = (inv (pullback.fst c (pullback.diagonal f)) ≫ pullback.snd c (pullback.diagonal f)) ≫
-      pullback.diagonal f := by
-    rw [Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]
-  have ha : a = inv (pullback.fst c (pullback.diagonal f)) ≫ pullback.snd c (pullback.diagonal f) := by
-    have := congrArg (· ≫ pullback.fst f f) hfac
-    simp only [hc, pullback.lift_fst, Category.assoc, pullback.diagonal_fst, Category.comp_id] at this
-    exact this
-  have hb : b = inv (pullback.fst c (pullback.diagonal f)) ≫ pullback.snd c (pullback.diagonal f) := by
-    have := congrArg (· ≫ pullback.snd f f) hfac
-    simp only [hc, pullback.lift_snd, Category.assoc, pullback.diagonal_snd, Category.comp_id] at this
-    exact this
-  rw [ha, hb]
-
 end PiFibre
 
 namespace PiFibre
-
-theorem valuative_section
-    {R : Type u} [CommRing R] [IsDomain R] [ValuationRing R]
-    {K : Type u} [Field K] [Algebra R K] [IsFractionRing R K]
-    {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [UniversallyClosed f] [IsSeparated f]
-    (x : Spec (CommRingCat.of K) ⟶ X)
-    (hx : x ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R K))) :
-    ∃! σ : Spec (CommRingCat.of R) ⟶ X,
-      σ ≫ f = 𝟙 _ ∧ Spec.map (CommRingCat.ofHom (algebraMap R K)) ≫ σ = x := by
-  let S : ValuativeCommSq f := ValuativeCommSq.mk R K x (𝟙 _) ⟨by rw [Category.comp_id]; exact hx⟩
-  have hE : S.commSq.HasLift := by
-    have h := UniversallyClosed.eq_valuativeCriterion
-    have : (ValuativeCriterion.Existence ⊓ @QuasiCompact) f := h ▸ (inferInstance : UniversallyClosed f)
-    exact this.1 S
-  have hU : Subsingleton S.commSq.LiftStruct := IsSeparated.valuativeCriterion f S
-  refine ⟨S.commSq.lift, ⟨S.commSq.fac_right, S.commSq.fac_left⟩, ?_⟩
-  rintro σ ⟨h1, h2⟩
-  let l₁ : S.commSq.LiftStruct := ⟨σ, h2, h1⟩
-  let l₂ : S.commSq.LiftStruct := ⟨S.commSq.lift, S.commSq.fac_left, S.commSq.fac_right⟩
-  exact congrArg CommSq.LiftStruct.l (Subsingleton.elim l₁ l₂)
-
-theorem smooth_smoothLocus_ι_comp {X Y : Scheme.{u}} (f : X ⟶ Y) [LocallyOfFinitePresentation f] :
-    Smooth (f.smoothLocus.ι ≫ f) := by
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq]
-  exact Scheme.Opens.ι_preimage_self _
 
 end PiFibre
 namespace PiFibre
@@ -350,9 +282,6 @@ def offComp1 : (fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).com
   ⟨(Set.range (𝔛.comp A hA ρ hρ 1).base)ᶜ,
     (𝔛.comp_isClosedImmersion A hA ρ hρ 1).base_closed.isClosed_range.isOpen_compl⟩
 
-theorem mem_offComp1_iff (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) :
-    z ∈ offComp1 𝔛 A hA ρ hρ ↔ z ∉ Set.range (𝔛.comp A hA ρ hρ 1).base := Iff.rfl
-
 theorem isOpenImmersion_offComp1_ι_fibreMap_pi :
     IsOpenImmersion ((offComp1 𝔛 A hA ρ hρ).ι ≫
       XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓN p M H hpM) 𝔛.π ((IsLocalRing.residue ↥A).comp ρ)) := by
@@ -449,55 +378,6 @@ theorem exists_opens_formallyUnramified_pi
       rw [← Category.assoc, hwe]
     rw [key]
     exact MorphismProperty.comp_mem _ _ _ inferInstance hFU
-
-theorem schemeHomOver_eq_of_comp_pi_eq
-    (u u' : SchemeHomOver (Spec.map (CommRingCat.ofHom ρ)) (toBase p (ΓM M H) hj))
-    (hπ : u.1 ≫ 𝔛.π.1 = u'.1 ≫ 𝔛.π.1)
-    (hsp : Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) ≫ u.1 = Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) ≫ u'.1)
-    (uκ : Spec (CommRingCat.of (ResidueField ↥A)) ⟶ fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))
-    (huκ₁ : uκ ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A)) ≫ u.1)
-    (hz : uκ.base (IsLocalRing.closedPoint (ResidueField ↥A)) ∉ Set.range (𝔛.comp A hA ρ hρ 1).base) :
-    u = u' := by
-  obtain ⟨V, hV, hFU⟩ := exists_opens_formallyUnramified_pi 𝔛 A hA ρ hρ _ hz
-
-  have hx₀ : (pullback.fst (toBase p (ΓM M H) hj) (Spec.map (CommRingCat.ofHom ((IsLocalRing.residue ↥A).comp ρ)))).base
-      (uκ.base (IsLocalRing.closedPoint (ResidueField ↥A))) = u.1.base (IsLocalRing.closedPoint ↥A) := by
-    rw [← Scheme.Hom.comp_apply, huκ₁, Scheme.Hom.comp_apply]
-    congr 1
-    exact IsLocalRing.comap_closedPoint (IsLocalRing.residue ↥A)
-  rw [hx₀] at hV
-  have hV' : u'.1.base (IsLocalRing.closedPoint ↥A) ∈ V := by
-    have : u'.1.base (IsLocalRing.closedPoint ↥A) = u.1.base (IsLocalRing.closedPoint ↥A) := by
-      have h := congrArg (fun g => g.base (IsLocalRing.closedPoint (ResidueField ↥A))) hsp
-      have hcp : (Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A))).base (IsLocalRing.closedPoint (ResidueField ↥A)) =
-          IsLocalRing.closedPoint ↥A := IsLocalRing.comap_closedPoint (IsLocalRing.residue ↥A)
-      simp only [Scheme.Hom.comp_apply] at h
-      rw [hcp] at h
-      exact h.symm
-    rw [this]; exact hV
-
-  have hsubset : ∀ (v : Spec (CommRingCat.of ↥A) ⟶ X p (ΓM M H) hj), v.base (IsLocalRing.closedPoint ↥A) ∈ V →
-      Set.range v.base ⊆ Set.range V.ι.base := fun v hv => by
-    rw [Scheme.Opens.range_ι]
-    rintro _ ⟨t, rfl⟩
-    exact ((IsLocalRing.specializes_closedPoint t).map v.base.hom.continuous).mem_open V.2 hv
-  let a := IsOpenImmersion.lift V.ι u.1 (hsubset u.1 hV)
-  let b := IsOpenImmersion.lift V.ι u'.1 (hsubset u'.1 hV')
-  have ha : a ≫ V.ι = u.1 := IsOpenImmersion.lift_fac _ _ _
-  have hb : b ≫ V.ι = u'.1 := IsOpenImmersion.lift_fac _ _ _
-  haveI := 𝔛.lfp
-  haveI : LocallyOfFiniteType 𝔛.π.1 := by
-    have : LocallyOfFiniteType (𝔛.π.1 ≫ toBase p (ΓN p M H hpM) hj) := by rw [𝔛.π.2]; infer_instance
-    exact locallyOfFiniteType_of_comp _ (toBase p (ΓN p M H hpM) hj)
-  haveI : FormallyUnramified (V.ι ≫ 𝔛.π.1) := hFU
-  have hab : a = b := by
-    refine unramified_sections_eq (V.ι ≫ 𝔛.π.1) a b ?_
-      (Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥A))) ?_ ?_
-    · rw [← Category.assoc, ha, ← Category.assoc, hb, hπ]
-    · exact ⟨IsLocalRing.closedPoint _, IsLocalRing.comap_closedPoint (IsLocalRing.residue ↥A)⟩
-    · rw [← cancel_mono V.ι, Category.assoc, ha, Category.assoc, hb, hsp]
-  apply Subtype.ext
-  rw [← ha, ← hb, hab]
 
 end PiFibre
 

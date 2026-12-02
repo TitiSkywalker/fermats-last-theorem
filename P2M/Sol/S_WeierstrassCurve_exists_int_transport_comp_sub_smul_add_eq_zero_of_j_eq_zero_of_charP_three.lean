@@ -25,9 +25,6 @@ theorem heq_iff_castPt_eq {V V' : WeierstrassCurve.Affine K} (h : V = V') (P : V
 theorem castPt_add {V V' : WeierstrassCurve.Affine K} (h : V = V') (P Q : V.Point) :
     castPt h (P + Q) = castPt h P + castPt h Q := by subst h; rfl
 
-theorem castPt_neg {V V' : WeierstrassCurve.Affine K} (h : V = V') (P : V.Point) :
-    castPt h (-P) = -castPt h P := by subst h; rfl
-
 omit [DecidableEq K] in
 theorem castPt_injective {V V' : WeierstrassCurve.Affine K} (h : V = V') : Function.Injective (castPt h) := by
   subst h; exact fun _ _ h => h
@@ -49,10 +46,6 @@ theorem equivOfVariableChangeEq_symm_eq_act {V : WeierstrassCurve.Affine K} (γ 
 
 theorem heq_act_iff {V : WeierstrassCurve.Affine K} (γ : VariableChange K) (hγ : γ • V = V) (T Q : V.Point) :
     HEq (Point.vcInvFun γ V T) Q ↔ act γ V hγ T = Q := heq_iff_castPt_eq hγ _ Q
-
-theorem act_add {V : WeierstrassCurve.Affine K} (γ : VariableChange K) (hγ : γ • V = V) (T Q : V.Point) :
-    act γ V hγ (T + Q) = act γ V hγ T + act γ V hγ Q := by
-  unfold act; rw [Point.vcInvFun_add, castPt_add]
 
 theorem castPt_act {V V' : WeierstrassCurve.Affine K} (h : V = V') (γ : VariableChange K)
     (hγ : γ • V = V) (hγ' : γ • V' = V') (T : V.Point) :

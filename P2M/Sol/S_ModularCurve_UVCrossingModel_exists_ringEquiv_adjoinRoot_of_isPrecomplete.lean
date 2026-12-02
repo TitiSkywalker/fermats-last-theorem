@@ -76,12 +76,6 @@ theorem eq_zero_of_mul_X_zero_sub_X_one_eq_zero (h : MvPowerSeries (Fin 2) W)
   rw [map_zero]
   exact key j i
 
-theorem X_zero_sub_X_one_mem_nonZeroDivisors :
-    (X 0 - X 1 : MvPowerSeries (Fin 2) W) ∈ nonZeroDivisors (MvPowerSeries (Fin 2) W) := by
-  rw [mem_nonZeroDivisors_iff_right]
-  intro h hh
-  exact eq_zero_of_mul_X_zero_sub_X_one_eq_zero h hh
-
 theorem eq_of_rename_swap_add_mul_X_eq {A B A' B' : MvPowerSeries (Fin 2) W}
     (hA : rename (⇑(Equiv.swap (0 : Fin 2) 1)) A = A) (hB : rename (⇑(Equiv.swap (0 : Fin 2) 1)) B = B)
     (hA' : rename (⇑(Equiv.swap (0 : Fin 2) 1)) A' = A') (hB' : rename (⇑(Equiv.swap (0 : Fin 2) 1)) B' = B')

@@ -52,10 +52,6 @@ theorem localAt_apply (g : AdelicGL2 (𝓞 ℚ) ℚ) (i j : Fin 2) :
     (localAt ℚ p g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i j =
       ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2 p := rfl
 
-theorem localAt_placeEmbed (x : GL (Fin 2) (p.adicCompletion ℚ)) : localAt ℚ p (placeEmbed ℚ p x) = x := by
-  show finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = x
-  rw [glFin_finEmbed, finComponent_localEmbed_self]
-
 theorem localAt_placeEmbed_of_ne {q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
     localAt ℚ q (placeEmbed ℚ p x) = 1 := by
   show finComponent (𝓞 ℚ) ℚ q (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = 1
@@ -192,16 +188,6 @@ theorem secondCountableTopology_localGL : SecondCountableTopology (GL (Fin 2) (p
 theorem coe_modulus_eq_norm (x : p.adicCompletion ℚ) : ((LanglandsTunnell.TateLocal.modulus x : ℝ≥0) : ℝ) = ‖x‖ := by
   rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ p x, coe_nnnorm]
 
-theorem continuous_modulus_det_ofReal : Continuous fun y : GL (Fin 2) (p.adicCompletion ℚ) =>
-    ((LanglandsTunnell.TateLocal.modulus ((Matrix.GeneralLinearGroup.det y : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) := by
-  have : (fun y : GL (Fin 2) (p.adicCompletion ℚ) => ((LanglandsTunnell.TateLocal.modulus
-      ((Matrix.GeneralLinearGroup.det y : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ)) =
-      fun y : GL (Fin 2) (p.adicCompletion ℚ) => ((‖(y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)).det‖ : ℝ) : ℂ) := by
-    funext y
-    rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
-  rw [this]
-  exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
-
 theorem norm_eq_one_iff (x : p.adicCompletion ℚ) : ‖x‖ = 1 ↔ Valued.v x = 1 := by
   rw [NumberField.FinitePlace.norm_def, ← NNReal.coe_one, NNReal.coe_inj]
   exact WithZeroMulInt.toNNReal_eq_one_iff _ (NumberField.HeightOneSpectrum.absNorm_ne_zero p)
@@ -266,14 +252,6 @@ theorem mem_Kf_of_forall (k : finiteAdelicGL2Subgroup ℚ) (hk : ∀ p : HeightO
   · have h := ((mem_kzero_iff v _).1 (hk v)).2 i j
     rw [← map_inv, localAt_apply] at h
     exact h
-
-theorem localAt_mem_kzero_of_mem_Kf {k : finiteAdelicGL2Subgroup ℚ} (hk : k ∈ Kf) (p : HeightOneSpectrum (𝓞 ℚ)) :
-    localAt ℚ p (k : AdelicGL2 (𝓞 ℚ) ℚ) ∈ kzero p := by
-  rw [mem_Kf_iff, mem_finiteIntegralGL2_iff] at hk
-  rw [mem_kzero_iff]
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [localAt_apply]; exact hk.1 i j p
-  · rw [← map_inv, localAt_apply]; exact hk.2 i j p
 
 theorem isOpen_Kf : IsOpen ((Kf : Subgroup ↥(finiteAdelicGL2Subgroup ℚ)) : Set ↥(finiteAdelicGL2Subgroup ℚ)) :=
   (isOpen_finiteLevelZero (𝓞 ℚ) ℚ (N := ⊤) (by simp)).preimage ((continuous_glFin (𝓞 ℚ) ℚ).comp continuous_subtype_val)

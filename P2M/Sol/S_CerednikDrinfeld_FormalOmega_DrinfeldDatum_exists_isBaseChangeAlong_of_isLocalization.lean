@@ -26,11 +26,6 @@ def τB {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
       show algebraMap B C b • τ t = b • τ t
       exact algebraMap_smul C b (τ t) }
 
-theorem τB_apply {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
-    {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (T : Type) [AddCommGroup T] [Module B T] [Module.Invertible B T]
-    (T' : Type) [AddCommGroup T'] [Module C T'] [Module.Invertible C T'] [Module B T'] [IsScalarTower B C T']
-    (τ : T →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B C : B →ₐ[𝒪] C) : B →+* C)] T') (t : T) : τB T T' τ t = τ t := rfl
-
 theorem isBaseChange_τB {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
     {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (T : Type) [AddCommGroup T] [Module B T] [Module.Invertible B T]
     (T' : Type) [AddCommGroup T'] [Module C T'] [Module.Invertible C T'] [Module B T'] [IsScalarTower B C T']
@@ -117,9 +112,6 @@ noncomputable def ιB (A : Type) [CommRing A] [Algebra 𝒪 A] [Algebra B A] [Is
       rw [rTensor_smul_left (IsScalarTower.toAlgHom 𝒪 B A) N b p, IsScalarTower.toAlgHom_apply, algebraMap_smul]
       rfl }
 
-theorem ιB_apply (N : FullLattice 𝒪 K) (p : latticeBaseChange 𝒪 K B N) :
-    ιB A N p = LinearMap.rTensor (↥N.1) (IsScalarTower.toAlgHom 𝒪 B A).toLinearMap p := rfl
-
 theorem ιB_one_tmul (N : FullLattice 𝒪 K) (v : ↥N.1) : ιB A N ((1 : B) ⊗ₜ[𝒪] v) = (1 : A) ⊗ₜ[𝒪] v :=
   rTensor_one_tmul _ N v
 
@@ -128,26 +120,6 @@ theorem isLocalizedModule_ιB (S : Submonoid B) [IsLocalization S A] (N : FullLa
   (isLocalizedModule_iff_isBaseChange S A _).mpr
     (IsBaseChange.of_equiv (TensorProduct.AlgebraTensorModule.cancelBaseChange 𝒪 B A A (↥N.1))
       (fun p => cancelBaseChange_one_tmul (IsScalarTower.toAlgHom 𝒪 B A) (fun _ => rfl) N p))
-
-theorem ιB_mem_lineBaseChange_iff (S : Submonoid B) [IsLocalization S A] (N : FullLattice 𝒪 K)
-    (D : Submodule B (latticeBaseChange 𝒪 K B N)) (p : latticeBaseChange 𝒪 K B N) :
-    ιB A N p ∈ lineBaseChange (IsScalarTower.toAlgHom 𝒪 B A) N D ↔ ∃ s ∈ S, s • p ∈ D := by
-  haveI := isLocalizedModule_ιB (𝒪 := 𝒪) (A := A) S N
-  have hspan : lineBaseChange (IsScalarTower.toAlgHom 𝒪 B A) N D = D.localized' A S (ιB A N) := by
-    rw [Submodule.localized'_eq_span]; rfl
-  rw [hspan, Submodule.mem_localized']
-  constructor
-  · rintro ⟨m, hm, s, hms⟩
-    rw [IsLocalizedModule.mk'_eq_iff, Submonoid.smul_def, ← map_smul] at hms
-    obtain ⟨c, hc⟩ := (IsLocalizedModule.eq_iff_exists S (ιB A N)).mp hms
-    refine ⟨c * s, mul_mem c.2 s.2, ?_⟩
-    rw [mul_smul]
-    have hc' : (c : B) • ((s : B) • p) = (c : B) • m := by
-      rw [← Submonoid.smul_def, ← Submonoid.smul_def c m, hc]
-    rw [hc']
-    exact D.smul_mem _ hm
-  · rintro ⟨s, hs, hsp⟩
-    exact ⟨s • p, hsp, ⟨s, hs⟩, by rw [IsLocalizedModule.mk'_eq_iff, Submonoid.smul_def, map_smul]⟩
 
 end Loc
 
@@ -200,9 +172,6 @@ noncomputable def τbc (T : Type) [AddCommGroup T] [Module B T] :
     map_smul' := fun b t => by
       show (1 : C) ⊗ₜ[B] (b • t) = (algebraMap B C b) • ((1 : C) ⊗ₜ[B] t)
       rw [TensorProduct.smul_tmul', ← TensorProduct.smul_tmul, algebraMap_smul] }
-
-theorem τbc_apply (T : Type) [AddCommGroup T] [Module B T] (t : T) :
-    τbc (𝒪 := 𝒪) (B := B) (C := C) T t = (1 : C) ⊗ₜ[B] t := rfl
 
 theorem span_range_τbc (T : Type) [AddCommGroup T] [Module B T] :
     Submodule.span C (Set.range (τbc (𝒪 := 𝒪) (B := B) (C := C) T)) = ⊤ := by
@@ -627,9 +596,6 @@ noncomputable def bcDatum : DrinfeldDatum (K := K) π C :=
     injective₁ := fun x' v h => Q.injective₁ _ v (inj₁Q S Q x' v h)
     hasDetIndex₀ := fun x' h => Q.hasDetIndex₀ _ ((range_baseChange_le_iff Q.Pi₀ x').mp h)
     hasDetIndex₁ := fun x' h => Q.hasDetIndex₁ _ ((range_baseChange_le_iff Q.Pi₁ x').mp h) }
-
-theorem bcDatum_u₀ (x' : PrimeSpectrum C) : (bcDatum S Q).u₀ x' = u₀Q S Q x' := rfl
-theorem bcDatum_u₁ (x' : PrimeSpectrum C) : (bcDatum S Q).u₁ x' = u₁Q S Q x' := rfl
 
 end Datum
 end B24BC

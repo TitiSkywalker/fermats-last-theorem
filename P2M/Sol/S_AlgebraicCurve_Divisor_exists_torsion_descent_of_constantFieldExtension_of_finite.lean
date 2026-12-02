@@ -61,10 +61,6 @@ theorem degree_divOf [HasPrincipalDivisors K F] (f : F) :
   · rw [divOf, dif_neg hf]
     exact (HasPrincipalDivisors.exists_divisor (K := K) f hf).choose_spec.2
 
-theorem divOf_mem_principal [HasPrincipalDivisors K F] {f : F} (hf : f ≠ 0) :
-    divOf (K := K) f ∈ Divisor.principal :=
-  ⟨f, hf, fun v => divOf_apply hf v⟩
-
 theorem isPrincipal_iff_eq_divOf [HasPrincipalDivisors K F] {D : Divisor K F} :
     D.IsPrincipal ↔ ∃ f : F, f ≠ 0 ∧ D = divOf f := by
   constructor
@@ -115,14 +111,6 @@ theorem divOf_smul_const [HasPrincipalDivisors K F] {c : K} (hc : c ≠ 0) (f : 
   · subst hf; simp
   ext v
   rw [divOf_apply (smul_ne_zero hc hf), divOf_apply hf, Place.ord_smul_of_ne_zero v hc]
-
-theorem divOf_algebraMap [HasPrincipalDivisors K F] (c : K) :
-    divOf (K := K) (algebraMap K F c) = 0 := by
-  by_cases hc : c = 0
-  · subst hc; simp
-  ext v
-  rw [divOf_apply (by simpa using hc), Place.ord_algebraMap]
-  rfl
 
 theorem ord_smul_eq (g : SemilinearAut K F) (w : Place K F) (f : F) :
     w.ord (g • f) = (g⁻¹ • w).ord f := by
@@ -176,13 +164,6 @@ theorem smul_mem_lSpace_iff (g : SemilinearAut K F) {D : Divisor K F} {y : F} :
     rwa [SemilinearAut.divisor_smul_apply_smul, SemilinearAut.ord_smul] at this
   · rw [SemilinearAut.divisor_smul_apply, ord_smul_eq]
     exact h _
-
-theorem divOf_add_mem_lSpace [HasPrincipalDivisors K F] {D : Divisor K F} {f : F} (hf0 : f ≠ 0)
-    (hf : f ∈ LSpace D) : 0 ≤ D + divOf f := by
-  intro v
-  have := ((mem_lSpace_iff_ord.mp hf).resolve_left hf0) v
-  simp only [Finsupp.coe_zero, Pi.zero_apply, Finsupp.coe_add, Pi.add_apply, divOf_apply hf0]
-  linarith
 
 theorem constantsAreBase_of_isAlgClosed [IsAlgClosed K] [IsCurveOver K F]
     (j : F) (hj : Transcendental K j)
@@ -359,10 +340,6 @@ theorem comap_smul (hg : FixesF F g) (w' : Place K' F') :
 theorem liesOver_smul_iff (hg : FixesF F g) {w' : Place K' F'} {v : Place K F} :
     LiesOver (g • w') v ↔ LiesOver w' v := by
   rw [LiesOver, LiesOver, hg.comap_smul]
-
-theorem isGeneric_smul_iff (hg : FixesF F g) {w' : Place K' F'} :
-    IsGeneric K F (g • w') ↔ IsGeneric K F w' := by
-  simp only [IsGeneric, hg.liesOver_smul_iff]
 
 theorem smul_eq_of_liesOver (hg : FixesF F g)
     (hU : ∀ (v : Place K F) (w₁ w₂ : Place K' F'), LiesOver w₁ v → LiesOver w₂ v → w₁ = w₂)

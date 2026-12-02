@@ -38,8 +38,6 @@ noncomputable def theta : G ≃* G where
   right_inv := transposeInvN_transposeInvN (Fin 2)
   map_mul' := transposeInvN_mul (Fin 2)
 
-theorem theta_apply (g : G) : theta p g = transposeInvN (Fin 2) g := rfl
-
 theorem continuous_transposeInvN : Continuous (fun g : G => transposeInvN (Fin 2) g) := by
   rw [Units.continuous_iff]
   refine ⟨?_, ?_⟩
@@ -54,8 +52,6 @@ noncomputable def thetaC : G ≃ₜ* G :=
   { theta p with
     continuous_toFun := continuous_transposeInvN p
     continuous_invFun := continuous_transposeInvN p }
-
-theorem thetaC_apply (g : G) : thetaC p g = transposeInvN (Fin 2) g := rfl
 
 theorem coe_thetaC : (⇑(thetaC p) : G → G) = fun g => transposeInvN (Fin 2) g := rfl
 

@@ -114,9 +114,6 @@ omit [IsAlgClosed k] in
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.ClosedImage.jacobsonSpace : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace p
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw.ClosedImage" "jacobsonSpace"
-theorem isClosed_pt (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) p) : IsClosed {pt p x} :=
-  ((pointEquivClosedPoint p) ⟨x.1, x.2⟩).2
-
 theorem exists_pt_eq_of_isClosed {c : X} (hc : IsClosed {c}) :
     ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) p, pt p x = c := by
   refine ⟨⟨((pointEquivClosedPoint p).symm ⟨c, hc⟩).1,
@@ -236,9 +233,6 @@ theorem image_transIso_hom_range (a : SchemeHomOver (𝟙 (Spec (CommRingCat.of 
     have hz : (transIso L a).hom ((transIso L a).inv z) = z := by
       rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id]; rfl
     rw [← apply_transIso_hom M L φ hφ a, hz]
-
-theorem pt_schemeHomOverComp (a : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
-    pt g (NeronModelInfra.schemeHomOverComp a φ) = φ.1 (pt f a) := rfl
 
 end Translations
 

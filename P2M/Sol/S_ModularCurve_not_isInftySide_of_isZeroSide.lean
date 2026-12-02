@@ -171,34 +171,6 @@ p2m_export "ModularCurve.PlaceSpecialization" "jFun jqFun tInfty tZero IsInftySi
 p2m_open "ModularCurve.PlaceSpecialization"
 variable {q : ℕ} [Fact q.Prime]
 
-theorem hasValue_of_ord_sub_algebraMap_pos (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
-    (g : modularFunctionFieldBar (1 * q)) (c : AlgebraicClosure ℚ)
-    (h : 0 < W.ord (g - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) c)) :
-    W.HasValue g c := by
-  have hne : g - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) c ≠ 0 := by
-    intro h0; rw [h0, Place.ord_zero] at h; exact lt_irrefl _ h
-  have hm : g - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) c ∈ W.toValuationSubring :=
-    W.mem_of_ord_nonneg hne h.le
-  have hgm : g ∈ W.toValuationSubring := by
-    have := add_mem hm (W.algebraMap_mem' c)
-    simpa using this
-  refine ⟨hgm, ?_⟩
-
-  have hmax : (⟨_, hm⟩ : W.toValuationSubring) ∈ IsLocalRing.maximalIdeal W.toValuationSubring := by
-    rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-    intro hu
-    have h0 := W.ord_coe_unit hu.unit
-    rw [IsUnit.unit_spec] at h0
-    change W.ord (g - _) = 0 at h0
-    omega
-  have hres : IsLocalRing.residue W.toValuationSubring ⟨_, hm⟩ = 0 :=
-    (IsLocalRing.residue_eq_zero_iff _).mpr hmax
-  have hsplit : (⟨_, hm⟩ : W.toValuationSubring) = ⟨g, hgm⟩ - algebraMap (AlgebraicClosure ℚ) W.toValuationSubring c :=
-    Subtype.ext rfl
-  have h2 : IsLocalRing.residue W.toValuationSubring ⟨g, hgm⟩ - algebraMap (AlgebraicClosure ℚ) W.ResidueField c = 0 := by
-    rw [← Place.residue_algebraMap, ← map_sub, ← hsplit, hres]
-  exact sub_eq_zero.mp h2
-
 theorem ord_sub_algebraMap_pos_of_hasValue (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
     (g : modularFunctionFieldBar (1 * q)) (c : AlgebraicClosure ℚ) (h : W.HasValue g c)
     (hne : g - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) c ≠ 0) :

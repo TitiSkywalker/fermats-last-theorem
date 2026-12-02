@@ -104,13 +104,6 @@ section Splitting
 variable {K : Type*} [Field K] [Algebra ℚ K] {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)]
 variable (ζ : Kˣ) {c : ℕ → LaurentSeries ℚ}
 
-theorem splits_of_coeff_evalAtJ_eq (hc : PhiGenDescends ℓ ζ c)
-    (data : ModularPolynomialData ℓ)
-    (hcoeff : ∀ k, evalAtJ (data.Φ.coeff k) = c k) :
-    data.Φ.map (((coeffEmb K).comp (qExpand ℚ ℓ)).comp evalAtJ) = phiProd ℓ (conj ℓ ζ) := by
-  refine Polynomial.ext fun k => ?_
-  rw [Polynomial.coeff_map, RingHom.comp_apply, RingHom.comp_apply, hcoeff k, hc k]
-
 end Splitting
 
 section StrongExistence

@@ -226,21 +226,6 @@ theorem apply_vadd_one (τ : ℍ) : ω ((1 : ℝ) +ᵥ τ) = ω τ := by
   rw [← modular_T_smul, apply_smul hΓ]
   simp [ModularGroup.denom_apply, ModularGroup.T]
 
-theorem apply_vadd_int (n : ℤ) (τ : ℍ) : ω ((n : ℝ) +ᵥ τ) = ω τ := by
-  rw [← modular_T_zpow_smul]
-  set γ : SL(2, ℤ) := ModularGroup.T ^ n with hγdef
-  rw [apply_smul hΓ]
-  have h1 : denom γ τ = 1 := by
-    rw [ModularGroup.denom_apply]
-    have h10 : γ 1 0 = 0 := by
-      change (ModularGroup.T ^ n).1 1 0 = 0
-      rw [ModularGroup.coe_T_zpow]; simp
-    have h11 : γ 1 1 = 1 := by
-      change (ModularGroup.T ^ n).1 1 1 = 1
-      rw [ModularGroup.coe_T_zpow]; simp
-    rw [h10, h11]; simp
-  rw [h1]; simp
-
 theorem residue_smul {c : ℍ → ℂ}
     (hloc : ∀ τ : ℍ, ∃ g : ℂ → ℂ, AnalyticAt ℂ g (τ : ℂ) ∧
       ∀ᶠ z in 𝓝[≠] (τ : ℂ), ω (ofComplex z) = c τ / (z - τ) + g z)
@@ -293,11 +278,6 @@ theorem pOne_contDiff : ContDiff ℝ 1 pOne :=
 theorem pOne_nonneg (x : ℝ) : 0 ≤ pOne x :=
   sub_nonneg.2 (Real.smoothTransition.monotone (by linarith))
 
-theorem pOne_le_one (x : ℝ) : pOne x ≤ 1 := by
-  have := Real.smoothTransition.le_one (x + 1)
-  have := Real.smoothTransition.nonneg x
-  unfold pOne; linarith
-
 theorem pOne_eq_zero_of_le {x : ℝ} (hx : x ≤ -1) : pOne x = 0 := by
   simp [pOne, Real.smoothTransition.zero_of_nonpos (show x + 1 ≤ 0 by linarith),
     Real.smoothTransition.zero_of_nonpos (show x ≤ 0 by linarith)]
@@ -347,13 +327,6 @@ theorem pOne_floor_add (x : ℝ) : pOne (x + ⌊-x⌋) + pOne (x + ((⌊-x⌋ + 
   convert this using 2
   push_cast; ring_nf
 
-theorem finsum_pOne (x : ℝ) : ∑ᶠ n : ℤ, pOne (x + n) = 1 := by
-  rw [finsum_eq_sum_of_support_subset (s := {⌊-x⌋, ⌊-x⌋ + 1})]
-  · rw [Finset.sum_pair (by omega)]
-    exact_mod_cast pOne_floor_add x
-  · intro n hn
-    rcases eq_floor_of_pOne_ne_zero x n hn with h | h <;> simp [h]
-
 def pTwo (T y : ℝ) : ℝ := st (8 * y - 5) * st (T + 4 - y)
 
 theorem pTwo_contDiff (T : ℝ) : ContDiff ℝ 1 (pTwo T) :=
@@ -362,10 +335,6 @@ theorem pTwo_contDiff (T : ℝ) : ContDiff ℝ 1 (pTwo T) :=
 
 theorem pTwo_nonneg (T y : ℝ) : 0 ≤ pTwo T y :=
   mul_nonneg (Real.smoothTransition.nonneg _) (Real.smoothTransition.nonneg _)
-
-theorem pTwo_le_one (T y : ℝ) : pTwo T y ≤ 1 :=
-  mul_le_one₀ (Real.smoothTransition.le_one _) (Real.smoothTransition.nonneg _)
-    (Real.smoothTransition.le_one _)
 
 theorem pTwo_eq_zero_of_le {T y : ℝ} (hy : y ≤ 5 / 8) : pTwo T y = 0 := by
   simp [pTwo, Real.smoothTransition.zero_of_nonpos (show 8 * y - 5 ≤ 0 by linarith)]
@@ -388,9 +357,6 @@ theorem bump_contDiff (T : ℝ) : ContDiff ℝ 1 (bump T) :=
   (pOne_contDiff.comp Complex.reCLM.contDiff).mul ((pTwo_contDiff T).comp Complex.imCLM.contDiff)
 
 theorem bump_nonneg (T : ℝ) (z : ℂ) : 0 ≤ bump T z := mul_nonneg (pOne_nonneg _) (pTwo_nonneg _ _)
-
-theorem bump_le_one (T : ℝ) (z : ℂ) : bump T z ≤ 1 :=
-  mul_le_one₀ (pOne_le_one _) (pTwo_nonneg _ _) (pTwo_le_one _ _)
 
 theorem mem_of_bump_ne_zero {T : ℝ} {z : ℂ} (h : bump T z ≠ 0) :
     (-1 < z.re ∧ z.re < 1) ∧ (5 / 8 < z.im ∧ z.im < T + 4) :=
@@ -494,8 +460,6 @@ theorem hasFiniteSupport_bump_mob (T : ℝ) (τ : ℍ) :
   rw [coe_smul]
   exact support_bump_subset T hγ
 
-theorem cover_nonneg (T : ℝ) (z : ℂ) : 0 ≤ cover T z := finsum_nonneg fun _ => bump_nonneg _ _
-
 theorem bump_le_cover (T : ℝ) (τ : ℍ) (γ : SL(2, ℤ)) : bump T (mob γ τ) ≤ cover T τ :=
   single_le_finsum γ (hasFiniteSupport_bump_mob T τ) fun _ => bump_nonneg _ _
 
@@ -531,10 +495,6 @@ theorem support_pu_subset (T : ℝ) : Function.support (pu T) ⊆ Function.suppo
 
 theorem tsupport_pu_subset (T : ℝ) : tsupport (pu T) ⊆ box T :=
   (closure_mono (support_pu_subset T)).trans (tsupport_bump_subset T)
-
-theorem hasFiniteSupport_pu_mob (T : ℝ) (τ : ℍ) :
-    Function.HasFiniteSupport fun γ : SL(2, ℤ) => pu T (mob γ τ) :=
-  (hasFiniteSupport_bump_mob T τ).subset fun _ hγ => support_pu_subset T hγ
 
 theorem cover_eventuallyEq_sum (T : ℝ) {z₀ : ℂ} (hz₀ : 0 < z₀.im) :
     ∃ s : Finset SL(2, ℤ), cover T =ᶠ[𝓝 z₀] fun z => ∑ γ ∈ s, bump T (mob γ z) := by
@@ -822,9 +782,6 @@ theorem mob_inv_mob (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) : mob γ⁻¹ (m
   have := mob_mob γ⁻¹ γ ⟨z, hz⟩
   rw [inv_mul_cancel, mob_one] at this
   exact this
-
-theorem im_mob_pos (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) : 0 < (mob γ z).im := by
-  rw [← coe_smul γ ⟨z, hz⟩]; exact UpperHalfPlane.im_pos _
 
 theorem integral_comp_mob (γ : SL(2, ℤ)) (f : ℂ → ℂ) :
     (∫ z in 𝕌, f z) = ∫ z in 𝕌, (‖denom γ z‖ ^ 4)⁻¹ • f (mob γ z) ∧

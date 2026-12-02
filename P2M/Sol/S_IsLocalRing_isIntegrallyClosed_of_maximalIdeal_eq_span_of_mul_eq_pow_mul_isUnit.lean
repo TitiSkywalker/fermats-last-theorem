@@ -322,17 +322,6 @@ theorem PowerSeries.liftOfIsAdicComplete_X {A S : Type*} [CommRing A] [CommRing 
     PowerSeries.liftOfIsAdicComplete J θ x hx PowerSeries.X = x := by
   rw [← Polynomial.coe_X, PowerSeries.liftOfIsAdicComplete_coe, Polynomial.eval₂_X]
 
-p2m_open_scoped "PowerSeries" in
-
-theorem PowerSeries.eq_liftOfIsAdicComplete {A S : Type*} [CommRing A] [CommRing S]
-    (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J) (φ : PowerSeries A →+* S)
-    (hC : ∀ a, φ (PowerSeries.C a) = θ a) (hX : φ PowerSeries.X = x)
-    (hcont : ∀ F n, φ F - (Finset.range n).sum (fun i => θ (PowerSeries.coeff i F) * x ^ i) ∈ J ^ n) :
-    φ = PowerSeries.liftOfIsAdicComplete J θ x hx := by
-  have := And.intro hC hX; clear this
-  refine RingHom.ext fun F => PowerSeries.liftOfIsAdicComplete_eq_of_forall_sub_mem J fun n => ?_
-  simpa using sub_mem (hcont F n) (PowerSeries.liftOfIsAdicComplete_sub_sum_mem J θ x hx F n)
-
 namespace IsIntegrallyClosed p2m_export "IsIntegrallyClosed" "isIntegral_iff of_equiv" end IsIntegrallyClosed
 p2m_open_scoped "IsIntegrallyClosed" in
 theorem IsIntegrallyClosed.of_faithfullyFlat (A B : Type*) [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
@@ -518,11 +507,6 @@ scoped instance : Module.Flat R (Rh R) := AdicCompletion.flat_of_isNoetherian _
 
 theorem algebraMap_Rh_apply (r : R) : algebraMap R (Rh R) r = AdicCompletion.of (maximalIdeal R) R r := by
   rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
-
-theorem algebraMap_Rh_injective : Function.Injective (algebraMap R (Rh R)) := by
-  intro a b hab
-  rw [algebraMap_Rh_apply, algebraMap_Rh_apply] at hab
-  exact AdicCompletion.of_injective (maximalIdeal R) R hab
 
 theorem exists_sub_algebraMap_mem (n : ℕ) (x : Rh R) :
     ∃ r : R, x - algebraMap R (Rh R) r ∈ ((maximalIdeal R) ^ n • ⊤ : Submodule R (Rh R)) := by

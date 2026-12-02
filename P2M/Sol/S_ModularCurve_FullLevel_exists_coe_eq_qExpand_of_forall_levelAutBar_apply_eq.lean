@@ -41,9 +41,6 @@ noncomputable def qExpandAlg (L : Type*) [Field L] (N : ℕ) [NeZero N] :
       show qExpand L N (algebraMap L (LaurentSeries L) c) = algebraMap L (LaurentSeries L) c
       rw [algebraMap_laurentSeries_eq_single, qExpand_single, mul_zero] }
 
-theorem qExpandAlg_apply (L : Type*) [Field L] (N : ℕ) [NeZero N] (f : LaurentSeries L) :
-    qExpandAlg L N f = qExpand L N f := rfl
-
 theorem mem_adjoin_qExpand_image_iff (L : Type*) [Field L] (N : ℕ) [NeZero N]
     (K : IntermediateField L (LaurentSeries L)) (x : LaurentSeries L) :
     x ∈ IntermediateField.adjoin L (qExpand L N '' (K : Set (LaurentSeries L))) ↔

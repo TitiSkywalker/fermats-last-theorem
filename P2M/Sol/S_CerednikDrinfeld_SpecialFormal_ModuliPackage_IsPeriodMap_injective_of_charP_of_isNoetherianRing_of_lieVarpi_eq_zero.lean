@@ -115,14 +115,6 @@ def ofNilp {B : Type} [CommRing B] [Algebra k₀ B] (y : (Scheme.nilpPoints πY)
 theorem toNilp_injective {B : Type} [CommRing B] [Algebra k₀ B] : Function.Injective (toNilp p k Y πY (B := B)) :=
   fun a b h => by rw [← ofNilp_toNilp p k Y πY a, h, ofNilp_toNilp]
 
-omit [CharP k p] [IsAlgClosed k] in
-
-theorem exists_algebra_of_hom {Z : Scheme.{0}} (fZ : Z ⟶ Spec (CommRingCat.of k₀)) {T : Type} [CommRing T]
-    (x : Spec (CommRingCat.of T) ⟶ Z) :
-    ∃ inst : Algebra k₀ T, x ≫ fZ = @Scheme.specOver k₀ _ T _ inst :=
-  ⟨(Spec.preimage (x ≫ fZ)).hom.toAlgebra, by
-    simp only [Scheme.specOver, RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, Spec.map_preimage]⟩
-
 def eK : k ≃+* k₀ := Classical.choice (WittVector.nonempty_ringEquiv_quotient_pIdeal_of_perfectRing p k)
 
 theorem isField_k₀ : IsField k₀ := (eK p k).symm.toMulEquiv.isField (Field.toIsField k)
@@ -272,17 +264,6 @@ theorem ξ_comp_πY : ξ! ≫ πY = fX := (existsUnique_ξ p k ι Φ hΦ hΦ4 h0
 theorem τ_val (B : Type) [CommRing B] [Algebra k₀ B] [IsNoetherianRing B] (φ : (Scheme.nilpPoints fX).obj B) :
     (τ! B φ).1 = φ.1 ≫ ξ! :=
   (existsUnique_ξ p k ι Φ hΦ hΦ4 h0Φ M hM η hη hcΦ rΦ hrΦ θ hθ Y πY eY heY n m X fX e he mP ιP hιP hcomp).exists.choose_spec.2 B φ
-
-theorem locallyOfFiniteType_ξ : LocallyOfFiniteType ξ! := by
-  haveI : LocallyOfFiniteType fX := by rw [← hcomp]; infer_instance
-  have : LocallyOfFiniteType (ξ! ≫ πY) := by rw [ξ_comp_πY p k ι Φ hΦ hΦ4 h0Φ M hM η hη hcΦ rΦ hrΦ θ hθ Y πY eY heY n m X fX e he mP ιP hιP hcomp]; infer_instance
-  exact locallyOfFiniteType_of_comp _ πY
-
-theorem isProper_ξ : IsProper ξ! := by
-  haveI := hιP
-  haveI : IsProper fX := by rw [← hcomp]; infer_instance
-  have : IsProper (ξ! ≫ πY) := by rw [ξ_comp_πY p k ι Φ hΦ hΦ4 h0Φ M hM η hη hcΦ rΦ hrΦ θ hθ Y πY eY heY n m X fX e he mP ιP hιP hcomp]; infer_instance
-  exact IsProper.of_comp _ πY
 
 theorem injective_θ_dualNumber :
     letI : Field k₀ := fieldK₀ p k

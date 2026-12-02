@@ -37,9 +37,6 @@ variable {K F}
 
 abbrev mk (D : Divisor K F) : H1Gm K F := QuotientAddGroup.mk D
 
-theorem mk_surjective : Function.Surjective (mk (K := K) (F := F)) :=
-  QuotientAddGroup.mk_surjective
-
 variable (K F)
 
 def ofPic0 : Pic0 K F →+ H1Gm K F :=
@@ -50,16 +47,6 @@ variable {K F} in
 @[simp]
 theorem ofPic0_mk (D : Divisor.degZero (K := K) (F := F)) :
     ofPic0 K F (Pic0.mk D) = mk (D : Divisor K F) := rfl
-
-theorem ofPic0_injective : Function.Injective (ofPic0 K F) := by
-  rw [injective_iff_map_eq_zero]
-  intro x hx
-  obtain ⟨D, rfl⟩ := Pic0.mk_surjective x
-  rw [ofPic0_mk] at hx
-
-  have hD : (D : Divisor K F) ∈ Divisor.principal (K := K) (F := F) :=
-    (QuotientAddGroup.eq_zero_iff (D : Divisor K F)).mp hx
-  exact (QuotientAddGroup.eq_zero_iff D).mpr hD
 
 variable [HasPrincipalDivisors K F]
 
@@ -75,44 +62,13 @@ theorem degree_ofPic0 (x : Pic0 K F) : degree K F (ofPic0 K F x) = 0 := by
   obtain ⟨D, rfl⟩ := Pic0.mk_surjective x
   exact D.2
 
-theorem exact_ofPic0_degree :
-    (ofPic0 K F).range = (degree K F).ker := by
-  ext x
-  constructor
-  · rintro ⟨y, rfl⟩
-    exact degree_ofPic0 K F y
-  · intro hx
-    obtain ⟨D, rfl⟩ := mk_surjective x
-    exact ⟨Pic0.mk ⟨D, hx⟩, rfl⟩
-
-def ofPic0Equiv : Pic0 K F ≃+ (degree K F).ker :=
-  AddEquiv.ofBijective
-    ((ofPic0 K F).codRestrict (degree K F).ker fun x =>
-      (exact_ofPic0_degree K F).le ⟨x, rfl⟩)
-    ⟨fun a b h => ofPic0_injective K F (Subtype.ext_iff.mp h),
-     fun y => by
-      obtain ⟨x, hx⟩ := (exact_ofPic0_degree K F).ge y.2
-      exact ⟨x, Subtype.ext hx⟩⟩
-
 end H1Gm
-
-abbrev H1mu (n : ℕ) : Type _ := Pic0.torsion K F n
 
 namespace H1mu
 
 variable {K F}
 
-theorem mem_iff {n : ℕ} {x : Pic0 K F} :
-    x ∈ Pic0.torsion K F n ↔ (n : ℤ) • x = 0 :=
-  Pic0.mem_torsion
-
 variable (K F)
-
-theorem ofPic0_nsmul_eq_zero_iff {n : ℕ} (x : Pic0 K F) :
-    (n : ℤ) • H1Gm.ofPic0 K F x = 0 ↔ (n : ℤ) • x = 0 := by
-  rw [← map_zsmul]
-  exact ⟨fun h => H1Gm.ofPic0_injective K F (h.trans (map_zero _).symm),
-         fun h => h ▸ map_zero _⟩
 
 end H1mu
 
@@ -149,20 +105,9 @@ theorem map_one {F' : Type*} [Field F'] [Algebra K F'] {n : ℕ}
     map f (1 : HomPic0Gm K F' n) = 1 := by
   ext x; rfl
 
-theorem map_mul {F' : Type*} [Field F'] [Algebra K F'] {n : ℕ}
-    (f : Pic0.torsion K F n →+ Pic0.torsion K F' n) (χ χ' : HomPic0Gm K F' n) :
-    map f (χ * χ') = map f χ * map f χ' := by
-  ext x; rfl
-
 @[simp]
 theorem map_id {n : ℕ} (χ : HomPic0Gm K F n) :
     map (AddMonoidHom.id (Pic0.torsion K F n)) χ = χ := by
-  ext x; rfl
-
-theorem map_comp {F' F'' : Type*} [Field F'] [Field F''] [Algebra K F'] [Algebra K F''] {n : ℕ}
-    (f : Pic0.torsion K F n →+ Pic0.torsion K F' n)
-    (g : Pic0.torsion K F' n →+ Pic0.torsion K F'' n) (χ : HomPic0Gm K F'' n) :
-    map (g.comp f) χ = map f (map (F := F') g χ) := by
   ext x; rfl
 
 end HomPic0Gm
@@ -180,25 +125,10 @@ variable {K F}
 def eval {n : ℕ} (e : WeilPairingData K F n) (x y : Pic0.torsion K F n) : K :=
   (Additive.toMul (e.toHom x)) y
 
-theorem eval_pow_eq_one {n : ℕ} (e : WeilPairingData K F n) (x y : Pic0.torsion K F n) :
-    e.eval x y ^ n = 1 :=
-  HomPic0Gm.apply_pow_eq_one _ y
-
 theorem eval_add_left {n : ℕ} (e : WeilPairingData K F n) (x x' y : Pic0.torsion K F n) :
     e.eval (x + x') y = e.eval x y * e.eval x' y := by
   unfold eval
   rw [map_add, toMul_add, AddChar.mul_apply]
-
-theorem eval_add_right {n : ℕ} (e : WeilPairingData K F n) (x y y' : Pic0.torsion K F n) :
-    e.eval x (y + y') = e.eval x y * e.eval x y' :=
-  (Additive.toMul (e.toHom x)).map_add_eq_mul y y'
-
-theorem eq_zero_of_forall_eval_eq_one {n : ℕ} (e : WeilPairingData K F n)
-    {x : Pic0.torsion K F n} (h : ∀ y, e.eval x y = 1) : x = 0 := by
-  apply e.bijective.injective
-  rw [map_zero]
-  ext y
-  exact h y
 
 end WeilPairingData
 
@@ -219,13 +149,6 @@ def autodualityEquiv : Pic0.torsion K F n ≃+ Additive (HomPic0Gm K F n) :=
 theorem autodualityEquiv_apply (x : Pic0.torsion K F n) :
     e.autodualityEquiv x = e.toHom x := rfl
 
-theorem toMul_autodualityEquiv_apply (x y : Pic0.torsion K F n) :
-    Additive.toMul (e.autodualityEquiv x) y = e.eval x y := rfl
-
-theorem autodualityEquiv_symm_apply (χ : Additive (HomPic0Gm K F n)) :
-    e.toHom (e.autodualityEquiv.symm χ) = χ :=
-  e.autodualityEquiv.apply_symm_apply χ
-
 @[simp]
 theorem eval_zero_left (y : Pic0.torsion K F n) : e.eval 0 y = 1 := by
   unfold eval; rw [map_zero]; rfl
@@ -244,31 +167,11 @@ theorem eval_neg_right (x y : Pic0.torsion K F n) :
     e.eval x (-y) = (e.eval x y)⁻¹ :=
   (Additive.toMul (e.toHom x)).map_neg_eq_inv y
 
-theorem eval_nsmul_left (k : ℕ) (x y : Pic0.torsion K F n) :
-    e.eval (k • x) y = e.eval x y ^ k := by
-  unfold eval; rw [map_nsmul, toMul_nsmul]; rfl
-
-theorem eval_nsmul_right (k : ℕ) (x y : Pic0.torsion K F n) :
-    e.eval x (k • y) = e.eval x y ^ k :=
-  (Additive.toMul (e.toHom x)).map_nsmul_eq_pow k y
-
-theorem eval_zsmul_left (k : ℤ) (x y : Pic0.torsion K F n) :
-    e.eval (k • x) y = e.eval x y ^ k := by
-  unfold eval; rw [map_zsmul, toMul_zsmul, AddChar.zpow_apply]
-
-theorem eval_zsmul_right (k : ℤ) (x y : Pic0.torsion K F n) :
-    e.eval x (k • y) = e.eval x y ^ k :=
-  (Additive.toMul (e.toHom x)).map_zsmul_eq_zpow k y
-
 @[simps]
 def evalAddChar (y : Pic0.torsion K F n) : AddChar (Pic0.torsion K F n) K where
   toFun x := e.eval x y
   map_zero_eq_one' := e.eval_zero_left y
   map_add_eq_mul' x x' := e.eval_add_left x x' y
-
-theorem evalAddChar_add (y y' : Pic0.torsion K F n) :
-    e.evalAddChar (y + y') = e.evalAddChar y * e.evalAddChar y' := by
-  ext x; exact e.eval_add_right x y y'
 
 @[simp]
 theorem evalAddChar_zero : e.evalAddChar 0 = 1 := by

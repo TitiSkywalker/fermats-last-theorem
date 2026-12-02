@@ -339,20 +339,6 @@ theorem LanglandsTunnell.index_detKer (e : (L ≃ₐ[ℚ] L) ≃* Matrix.General
   rw [hr, Subgroup.card_top, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
   decide
 
-p2m_open_scoped "LanglandsTunnell" in
-
-theorem LanglandsTunnell.finrank_fixFld_sylowH [IsGalois ℚ L]
-    (e : (L ≃ₐ[ℚ] L) ≃* Matrix.GeneralLinearGroup (Fin 2) (ZMod 3)) :
-    Module.finrank ℚ ↥(fixFld (sylowH e)) = 3 := by
-  have h16 : Module.finrank ↥(fixFld (sylowH e)) L = 16 := by
-    rw [show fixFld (sylowH e) = IntermediateField.fixedField (sylowH e) from rfl,
-      IntermediateField.finrank_fixedField_eq_card, card_sylowH]
-  have h48 : Module.finrank ℚ L = 48 := by
-    rw [← IsGalois.card_aut_eq_finrank, Nat.card_congr e.toEquiv, card_GL2_F3]
-  have htower := Module.finrank_mul_finrank ℚ ↥(fixFld (sylowH e)) L
-  rw [h16, h48] at htower
-  omega
-
 end Indices
 
 p2m_open_scoped "LanglandsTunnell" in

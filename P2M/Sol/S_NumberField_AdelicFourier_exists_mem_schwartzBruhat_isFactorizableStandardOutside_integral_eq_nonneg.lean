@@ -206,9 +206,6 @@ theorem rawOf_eventually (z : (v : ↥S) → (v : HeightOneSpectrum (𝓞 F)).ad
 def finOf (z : (v : ↥S) → (v : HeightOneSpectrum (𝓞 F)).adicCompletion F) : FiniteAdeleRing (𝓞 F) F :=
   ⟨rawOf F S z, rawOf_eventually F S z⟩
 
-theorem finOf_apply (z : (v : ↥S) → (v : HeightOneSpectrum (𝓞 F)).adicCompletion F) (v : HeightOneSpectrum (𝓞 F)) :
-    (finOf F S z : (v : HeightOneSpectrum (𝓞 F)) → v.adicCompletion F) v = rawOf F S z v := rfl
-
 theorem continuous_finOf : Continuous (finOf F S) := by
   set T : Set (HeightOneSpectrum (𝓞 F)) := (↑S : Set (HeightOneSpectrum (𝓞 F)))ᶜ with hTdef
   have hT : Filter.cofinite ≤ Filter.principal T :=

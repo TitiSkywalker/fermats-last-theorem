@@ -124,41 +124,6 @@ theorem integrableOn_norm_rpow_sub_one {a : ℝ} (ha : 0 < a) :
           rw [hqpow, pow_succ, mul_inv]
           field_simp
 
-theorem integrableOn_norm_rpow_mul_inv {a : ℝ} (ha : 0 < a) {S : Set (v.adicCompletion K)}
-    (hS : IsCompact S) :
-    IntegrableOn (fun x : v.adicCompletion K => ‖x‖ ^ a * ‖x‖⁻¹) S μ := by
-  obtain ⟨R, hR⟩ := hS.isBounded.exists_norm_le
-  have hmeas : Measurable fun x : v.adicCompletion K => ‖x‖ ^ a * ‖x‖⁻¹ :=
-    (measurable_norm.pow_const _).mul measurable_norm.inv
-
-  have h0 : IntegrableOn (fun x : v.adicCompletion K => ‖x‖ ^ a * ‖x‖⁻¹) {0} μ :=
-    integrableOn_singleton (hx := isCompact_singleton.measure_lt_top)
-  have h1 : IntegrableOn (fun x : v.adicCompletion K => ‖x‖ ^ a * ‖x‖⁻¹)
-      {x : v.adicCompletion K | 0 < ‖x‖ ∧ ‖x‖ ≤ 1} μ := by
-    refine (integrableOn_norm_rpow_sub_one v μ ha).congr_fun (fun x hx => ?_)
-      ((measurableSet_lt measurable_const measurable_norm).inter
-        (measurableSet_le measurable_norm measurable_const))
-    beta_reduce
-    rw [Real.rpow_sub_one hx.1.ne', div_eq_mul_inv]
-  have h2 : IntegrableOn (fun x : v.adicCompletion K => ‖x‖ ^ a * ‖x‖⁻¹)
-      (S ∩ {x : v.adicCompletion K | 1 ≤ ‖x‖}) μ := by
-    refine Measure.integrableOn_of_bounded (M := (max R 1) ^ a)
-      (lt_of_le_of_lt (measure_mono Set.inter_subset_left) hS.measure_lt_top).ne hmeas.aestronglyMeasurable
-      ((ae_restrict_mem (hS.measurableSet.inter (measurableSet_le measurable_const measurable_norm))).mono
-        fun x hx => ?_)
-    rw [Real.norm_of_nonneg (mul_nonneg (Real.rpow_nonneg (norm_nonneg _) _) (inv_nonneg.mpr (norm_nonneg _)))]
-    calc ‖x‖ ^ a * ‖x‖⁻¹ ≤ (max R 1) ^ a * 1 :=
-          mul_le_mul (Real.rpow_le_rpow (norm_nonneg _) ((hR x hx.1).trans (le_max_left _ _)) ha.le)
-            (inv_le_one_of_one_le₀ hx.2) (inv_nonneg.mpr (norm_nonneg _))
-            (Real.rpow_nonneg (le_trans zero_le_one (le_max_right _ _)) _)
-      _ = (max R 1) ^ a := mul_one _
-  refine ((h0.union h1).union h2).mono_set fun x hx => ?_
-  by_cases hx0 : x = 0
-  · exact Or.inl (Or.inl hx0)
-  · by_cases hx1 : ‖x‖ ≤ 1
-    · exact Or.inl (Or.inr ⟨norm_pos_iff.mpr hx0, hx1⟩)
-    · exact Or.inr ⟨hx, le_of_not_ge hx1⟩
-
 theorem integrableOn_log_norm {S : Set (v.adicCompletion K)} (hS : IsCompact S) :
     IntegrableOn (fun x : v.adicCompletion K => Real.log ‖x‖) S μ := by
   obtain ⟨R, hR⟩ := hS.isBounded.exists_norm_le

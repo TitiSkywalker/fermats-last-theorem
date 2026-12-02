@@ -38,10 +38,6 @@ def restrictSections (c : X ⟶ Spec (.of R)) (M : X.Modules) {U V : X.Opens} (h
       congr 1
       exact (restrictAlgHom c h).commutes r }
 
-theorem restrictSections_apply (c : X ⟶ Spec (.of R)) (M : X.Modules) {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) :
-    letI := moduleSectionsOfHom c M U; letI := moduleSectionsOfHom c M V
-    restrictSections c M h x = M.presheaf.map (homOfLE h).op x := rfl
-
 variable (𝒱 : X.TwoAffineOpenCover) (c : X ⟶ Spec (.of R)) (M : X.Modules)
 
 def sectionsOf : TwoChartCech.Sections (𝒱.cover c) :=
@@ -65,9 +61,6 @@ def sectionsOf : TwoChartCech.Sections (𝒱.cover c) :=
     r1_smul := fun a m => by
       exact Scheme.Modules.map_smul M (homOfLE (inf_le_right : 𝒱.U0 ⊓ 𝒱.U1 ≤ 𝒱.U1)) a m }
 
-theorem sectionsOf_M0 : (𝒱.sectionsOf c M).M0 = Γ(M, 𝒱.U0) := rfl
-theorem sectionsOf_M1 : (𝒱.sectionsOf c M).M1 = Γ(M, 𝒱.U1) := rfl
-theorem sectionsOf_M01 : (𝒱.sectionsOf c M).M01 = Γ(M, 𝒱.U0 ⊓ 𝒱.U1) := rfl
 theorem sectionsOf_r0_apply (x : Γ(M, 𝒱.U0)) :
     (𝒱.sectionsOf c M).r0 (show (𝒱.sectionsOf c M).M0 from x)
       = M.presheaf.map (homOfLE (inf_le_left : 𝒱.U0 ⊓ 𝒱.U1 ≤ 𝒱.U0)).op x := rfl

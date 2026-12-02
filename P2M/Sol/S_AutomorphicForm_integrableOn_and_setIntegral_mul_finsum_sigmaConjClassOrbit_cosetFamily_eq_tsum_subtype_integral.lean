@@ -214,16 +214,6 @@ theorem param_eq_cosImg_mul (p : ι × Lˣ) :
     param K L σ δ₀ r p = cosImg K L σ δ₀ r p.1 * Matrix.GeneralLinearGroup.scalar (Fin 2) p.2 := by
   simp only [param, cosImg, mul_assoc, scalar_comm L p.2]
 
-include hI in
-theorem param_mem (p : ι × Lˣ) : param K L σ δ₀ r p ∈ I := by
-  rw [hI]
-  refine ⟨r p.1, ?_⟩
-  have : (r p.1)⁻¹ * param K L σ δ₀ r p * σG K L σ (r p.1) =
-      δ₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) p.2 := by
-    simp only [param, mul_assoc, inv_mul_cancel_left, inv_mul_cancel, mul_one]
-  rw [this, inv_mul_cancel_left]
-  exact scalar_mem_center L p.2
-
 include hΛ hr in
 
 theorem eq_of_cosImg_eq_mul_scalar {i j : ι} {u : Lˣ}
@@ -256,48 +246,6 @@ theorem param_injective : Function.Injective (param K L σ δ₀ r) := by
   have huv : Matrix.GeneralLinearGroup.scalar (Fin 2) u = Matrix.GeneralLinearGroup.scalar (Fin 2) v :=
     mul_left_cancel h
   rw [scalar_injective L huv]
-
-include hI hΛ hr in
-theorem param_surjOn : Set.SurjOn (param K L σ δ₀ r) Set.univ I := by
-  intro δ hδ
-  rw [hI] at hδ
-  obtain ⟨g, hg⟩ := hδ
-  obtain ⟨u, hu⟩ := exists_scalar_of_mem_center L hg
-
-  obtain ⟨i, hiΛ, -⟩ := hr g
-  set lam : GL (Fin 2) L := (r i)⁻¹ * g with hlam
-  have hlam' : g = r i * lam := by rw [hlam, mul_inv_cancel_left]
-  have hlamΛ := hiΛ
-  rw [hΛ] at hlamΛ
-  obtain ⟨u', hu'⟩ := exists_scalar_of_mem_center L hlamΛ
-  refine ⟨(i, u' * u), Set.mem_univ _, ?_⟩
-
-  have hδ : δ = g * δ₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) u * (σG K L σ g)⁻¹ := by
-    have : g⁻¹ * δ * σG K L σ g = δ₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
-      rw [← hu, mul_inv_cancel_left]
-    calc δ = g * (g⁻¹ * δ * σG K L σ g) * (σG K L σ g)⁻¹ := by group
-      _ = _ := by rw [this, ← mul_assoc]
-
-  have hlamδ : lam * δ₀ * (σG K L σ lam)⁻¹ = δ₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) u' := by
-    rw [← hu', mul_inv_cancel_left]
-  show r i * δ₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) (u' * u) * (σG K L σ (r i))⁻¹ = δ
-  rw [hδ, hlam', map_mul (σG K L σ) (r i) lam, mul_inv_rev, map_mul (Matrix.GeneralLinearGroup.scalar (Fin 2)) u' u]
-  calc r i * δ₀ * (Matrix.GeneralLinearGroup.scalar (Fin 2) u' * Matrix.GeneralLinearGroup.scalar (Fin 2) u) *
-        (σG K L σ (r i))⁻¹
-      = r i * (δ₀ * Matrix.GeneralLinearGroup.scalar (Fin 2) u') * Matrix.GeneralLinearGroup.scalar (Fin 2) u *
-          (σG K L σ (r i))⁻¹ := by simp only [mul_assoc]
-    _ = r i * (lam * δ₀ * (σG K L σ lam)⁻¹) * Matrix.GeneralLinearGroup.scalar (Fin 2) u *
-          (σG K L σ (r i))⁻¹ := by rw [hlamδ]
-    _ = r i * lam * δ₀ * ((σG K L σ lam)⁻¹ * Matrix.GeneralLinearGroup.scalar (Fin 2) u) *
-          (σG K L σ (r i))⁻¹ := by simp only [mul_assoc]
-    _ = r i * lam * δ₀ * (Matrix.GeneralLinearGroup.scalar (Fin 2) u * (σG K L σ lam)⁻¹) *
-          (σG K L σ (r i))⁻¹ := by rw [← scalar_comm L u ((σG K L σ lam)⁻¹)]
-    _ = _ := by simp only [mul_assoc]
-
-include hI hΛ hr in
-theorem param_bijOn : Set.BijOn (param K L σ δ₀ r) Set.univ I :=
-  ⟨fun p _ => param_mem K L σ δ₀ I hI r p, (param_injective K L σ δ₀ Λ hΛ r hr).injOn,
-    param_surjOn K L σ δ₀ I hI Λ hΛ r hr⟩
 
 def famSet (S : Set ι) : Set (GL (Fin 2) L) :=
   {δ : GL (Fin 2) L | ∃ i ∈ S,
@@ -358,12 +306,6 @@ theorem actU_inv_apply (w : (AdeleRing (𝓞 L) L)ˣ) : actU K L D σ⁻¹ (actU
   rw [← RingAut.mul_apply, ← map_mul, inv_mul_cancel, map_one]
   rfl
 
-theorem actU_apply_inv (w : (AdeleRing (𝓞 L) L)ˣ) : actU K L D σ (actU K L D σ⁻¹ w) = w := by
-  refine Units.ext ?_
-  show (D.act σ : RingAut (AdeleRing (𝓞 L) L)) ((D.act σ⁻¹ : RingAut (AdeleRing (𝓞 L) L)) (w : AdeleRing (𝓞 L) L)) = w
-  rw [← RingAut.mul_apply, ← map_mul, mul_inv_cancel, map_one]
-  rfl
-
 theorem isCompact_preimage_centralScalar {C : Set (AutomorphicForm.AdelicGL2 (𝓞 L) L)} (hC : IsCompact C) :
     IsCompact (AutomorphicForm.centralScalar (𝓞 L) L ⁻¹' C) := by
   set Φ : AutomorphicForm.AdelicGL2 (𝓞 L) L → AdeleRing (𝓞 L) L × (AdeleRing (𝓞 L) L)ᵐᵒᵖ := fun g =>
@@ -394,25 +336,6 @@ theorem isCompact_preimage_actU {C : Set (AdeleRing (𝓞 L) L)ˣ} (hC : IsCompa
   refine himg.of_isClosed_subset (hC.isClosed.preimage (continuous_actU K L D σ)) ?_
   intro w hw
   exact ⟨actU K L D σ w, hw, actU_inv_apply K L D σ w⟩
-
-theorem finite_setOf_globalPoints_mem {C : Set (AutomorphicForm.AdelicGL2 (𝓞 L) L)} (hC : IsCompact C) :
-    {γ : GL (Fin 2) L | AutomorphicForm.globalPoints (𝓞 L) L γ ∈ C}.Finite := by
-
-  have hent : ∀ a b : Fin 2, {t : L | algebraMap L (AdeleRing (𝓞 L) L) t ∈
-      (fun g : AutomorphicForm.AdelicGL2 (𝓞 L) L => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) a b) '' C}.Finite :=
-    fun a b => NumberField.AdeleRing.finite_setOf_algebraMap_mem_of_isCompact L
-      (hC.image (Units.continuous_val.matrix_elem a b))
-  have hpi : (Set.univ.pi fun p : Fin 2 × Fin 2 => {t : L | algebraMap L (AdeleRing (𝓞 L) L) t ∈
-      (fun g : AutomorphicForm.AdelicGL2 (𝓞 L) L => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) p.1 p.2) '' C}).Finite :=
-    Set.Finite.pi fun p => hent p.1 p.2
-  refine (hpi.preimage (f := fun γ : GL (Fin 2) L => fun p : Fin 2 × Fin 2 =>
-    (γ : Matrix (Fin 2) (Fin 2) L) p.1 p.2) ?_).subset ?_
-  · intro γ _ γ' _ h
-    refine Matrix.GeneralLinearGroup.ext fun a b => ?_
-    exact congrFun h (a, b)
-  · intro γ hγ
-    refine Set.mem_preimage.mpr (Set.mem_univ_pi.mpr fun p => ?_)
-    exact ⟨AutomorphicForm.globalPoints (𝓞 L) L γ, hγ, rfl⟩
 
 theorem finite_setOf_princ_mem {C : Set (AdeleRing (𝓞 L) L)ˣ} (hC : IsCompact C) :
     {u : Lˣ | princ L u ∈ C}.Finite := by
@@ -598,8 +521,6 @@ theorem princ_injective : Function.Injective (princ L) := by
   exact Units.ext (NumberField.AdeleRing.algebraMap_injective (𝓞 L) L this)
 
 def princEquiv : Lˣ ≃ (princ L).range := (MonoidHom.ofInjective (princ_injective L)).toEquiv
-
-theorem princEquiv_smul (u : Lˣ) (z : (AdeleRing (𝓞 L) L)ˣ) : (princEquiv L u) • z = princ L u * z := rfl
 
 theorem finsum_eq_tsum_range (g : (AdeleRing (𝓞 L) L)ˣ → ℂ) (z : (AdeleRing (𝓞 L) L)ˣ)
     (hfin : (support fun u : Lˣ => g (princ L u * z)).Finite) :

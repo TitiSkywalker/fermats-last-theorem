@@ -36,36 +36,6 @@ theorem continuousOn_Fp : ContinuousOn (Fp D) {τ : ℝ | τ ≠ 0} := by
 theorem measurable_Fp : Measurable (Fp D) :=
   measurable_of_continuousOn_compl_singleton 0 (by rw [Set.compl_singleton_eq]; exact continuousOn_Fp D)
 
-theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : ℝ, τ ≠ 0 → ‖Fp D τ‖ ≤ CF * (1 + |τ| ^ (-σF)) := by
-  obtain ⟨C₁, hC₁⟩ := D.decay_top 0 0
-  obtain ⟨C₂, σ₂, hC₂⟩ := D.decay_zero 0
-  have hK1 : ArchR.IsK (1 : Matrix (Fin 2) (Fin 2) ℝ) := Submonoid.one_mem _
-  have key : ∀ y : ℝ, ‖iteratedFDerivWithin ℝ 0 (ArchR.asPi D.W) ArchR.glSet (ArchR.diagOneMulCoords y 1)‖ = ‖Fp D y‖ := by
-    intro y; rw [norm_iteratedFDerivWithin_zero]; simp [ArchR.asPi, ArchR.diagOneMulCoords, Fp]
-  have h1 : ∀ y : ℝ, 1 ≤ |y| → ‖Fp D y‖ ≤ C₁ := by
-    intro y hy; have := hC₁ y 1 hK1 hy; rw [key] at this; simpa using this
-  have h2 : ∀ y : ℝ, y ≠ 0 → |y| ≤ 1 → ‖Fp D y‖ ≤ C₂ * |y| ^ (-σ₂) := by
-    intro y hy hy1; have := hC₂ y 1 hK1 hy hy1; rwa [key] at this
-  have hC₁0 : 0 ≤ C₁ := le_trans (norm_nonneg _) (h1 1 (by simp))
-  have hC₂0 : 0 ≤ C₂ := by
-    have := h2 1 one_ne_zero (by simp)
-    simp only [abs_one, Real.one_rpow, mul_one] at this
-    exact le_trans (norm_nonneg _) this
-  refine ⟨max C₁ C₂, max σ₂ 0, hC₁0.trans (le_max_left _ _), le_max_right _ _, fun τ hτ => ?_⟩
-  have hM : 0 ≤ max C₁ C₂ := hC₁0.trans (le_max_left _ _)
-  have hτp : 0 < |τ| := abs_pos.2 hτ
-  have hr : 0 ≤ |τ| ^ (-max σ₂ 0) := Real.rpow_nonneg hτp.le _
-  by_cases h : 1 ≤ |τ|
-  · calc ‖Fp D τ‖ ≤ C₁ := h1 τ h
-      _ ≤ max C₁ C₂ := le_max_left _ _
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := le_mul_of_one_le_right hM (by linarith)
-  · push Not at h
-    calc ‖Fp D τ‖ ≤ C₂ * |τ| ^ (-σ₂) := h2 τ hτ h.le
-      _ ≤ max C₁ C₂ * |τ| ^ (-max σ₂ 0) := by
-          refine mul_le_mul (le_max_right _ _) ?_ (Real.rpow_nonneg hτp.le _) hM
-          exact Real.rpow_le_rpow_of_exponent_ge hτp h.le (neg_le_neg (le_max_left _ _))
-      _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
-
 end Profile
 
 theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
@@ -90,51 +60,6 @@ theorem measurable_W_of_oneSided (W : ℝ → ℂ) (Q : ℂ)
   refine Measurable.ite measurableSet_Ioi ?_ (Measurable.ite measurableSet_Iio measurable_const measurable_const)
   exact (measurable_const.mul (Complex.measurable_ofReal.pow_const Q)).mul
     (Complex.measurable_ofReal.comp (by fun_prop))
-
-theorem one_add_pow_le (m : ℕ) {u : ℝ} (hu : 0 ≤ u) : (1 + u) ^ m ≤ 2 ^ m * (1 + u ^ m) := by
-  have h1 : 1 + u ≤ 2 * max 1 u := by
-    rcases le_total u 1 with h | h
-    · rw [max_eq_left h]; linarith
-    · rw [max_eq_right h]; linarith
-  have h2 : (max 1 u) ^ m ≤ 1 + u ^ m := by
-    rcases le_total u 1 with h | h
-    · rw [max_eq_left h, one_pow]; linarith [pow_nonneg hu m]
-    · rw [max_eq_right h]; linarith
-  calc (1 + u) ^ m ≤ (2 * max 1 u) ^ m := pow_le_pow_left₀ (by linarith) h1 m
-    _ = 2 ^ m * (max 1 u) ^ m := mul_pow _ _ _
-    _ ≤ 2 ^ m * (1 + u ^ m) := mul_le_mul_of_nonneg_left h2 (by positivity)
-
-theorem integrable_Xm {y₁ : ℝ} (hy₁ : y₁ ≠ 0) (c₀ c₁ : ℂ) (m : ℕ) :
-    Integrable (fun x : ℝ => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (c₀ + c₁ * Complex.I * (x : ℂ)) ^ m) := by
-  have hb : 0 < Real.pi / y₁ ^ 2 := by positivity
-  have hG : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℝ) = Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := by
-    intro x; congr 1; ring
-  set K : ℝ := (‖c₀‖ + ‖c₁‖) ^ m * 2 ^ m with hK
-  have hm : (-1 : ℝ) < (m : ℝ) := by
-    have : (0 : ℝ) ≤ (m : ℝ) := Nat.cast_nonneg m
-    linarith
-  have iG := integrable_exp_neg_mul_sq hb
-  have iM := (integrable_rpow_mul_exp_neg_mul_sq hb hm).norm
-  refine Integrable.mono' ((iG.add iM).const_mul K) ?_ (ae_of_all _ fun x => ?_)
-  · exact ((Complex.continuous_ofReal.comp (by fun_prop)).mul (by fun_prop)).aestronglyMeasurable
-  · simp only [Pi.add_apply]
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _), hG, norm_pow,
-      Real.norm_eq_abs, abs_mul, abs_of_nonneg (Real.exp_nonneg _), Real.rpow_natCast, abs_pow]
-    have hE : 0 ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := Real.exp_nonneg _
-    have h1x : ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ≤ (‖c₀‖ + ‖c₁‖) * (1 + |x|) := by
-      calc ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ≤ ‖c₀‖ + ‖c₁ * Complex.I * (x : ℂ)‖ := norm_add_le _ _
-        _ = ‖c₀‖ + ‖c₁‖ * |x| := by rw [norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
-        _ ≤ (‖c₀‖ + ‖c₁‖) * (1 + |x|) := by nlinarith [norm_nonneg c₀, norm_nonneg c₁, abs_nonneg x]
-    have h2x : ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ^ m ≤ K * (1 + |x| ^ m) := by
-      calc ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ^ m ≤ ((‖c₀‖ + ‖c₁‖) * (1 + |x|)) ^ m :=
-            pow_le_pow_left₀ (norm_nonneg _) h1x m
-        _ = (‖c₀‖ + ‖c₁‖) ^ m * (1 + |x|) ^ m := mul_pow _ _ _
-        _ ≤ (‖c₀‖ + ‖c₁‖) ^ m * (2 ^ m * (1 + |x| ^ m)) :=
-            mul_le_mul_of_nonneg_left (one_add_pow_le m (abs_nonneg x)) (by positivity)
-        _ = K * (1 + |x| ^ m) := by rw [hK]; ring
-    calc Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ^ m
-        ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * (K * (1 + |x| ^ m)) := mul_le_mul_of_nonneg_left h2x hE
-      _ = K * (Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) + |x| ^ m * Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2)) := by ring
 
 theorem integrableOn_rpow_mul_exp_neg_two_pi {A : ℝ} (hA : -1 < A) :
     IntegrableOn (fun t : ℝ => t ^ A * Real.exp (-(2 * Real.pi * t))) (Ioi 0) := by
@@ -355,10 +280,6 @@ theorem integrable_of_dilate {Z : Type*} [MeasurableSpace Z] (ν : Measure Z) [S
     rw [e1, integral_const_mul, hsub, smul_eq_mul, abs_inv, ← mul_assoc, mul_inv_cancel₀ (abs_ne_zero.2 hcz), one_mul]
 
 theorem integrable_U0 : Integrable (fun u : ℝ => rexp (-π * u ^ 2)) := integrable_exp_neg_mul_sq Real.pi_pos
-
-theorem integrable_U1 : Integrable (fun u : ℝ => |u| * rexp (-π * u ^ 2)) := by
-  refine (integrable_mul_exp_neg_mul_sq Real.pi_pos).norm.congr (ae_of_all _ fun u => ?_)
-  simp only [Real.norm_eq_abs, abs_mul, Real.abs_exp]
 
 theorem ae_good4 : ∀ᵐ p : ℝ × ((ℝ × ℝ) × ℝ) ∂((volume : Measure ℝ).prod (Measure.prod νY (volume : Measure ℝ))),
     p.2.1.1 ≠ 0 ∧ 0 < p.2.1.2 ∧ p.2.2 ≠ 0 :=

@@ -43,12 +43,6 @@ theorem inv_natural' {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (t'
 
   exact (eq_inv_of_mul_eq_one_left h.symm : _)
 
-noncomputable def mulMor : pullback f f ⟶ J :=
-  (L.mul (pullback.fst f f ≫ f) ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩).1
-
-theorem mulMor_over : mulMor L ≫ f = pullback.fst f f ≫ f :=
-  (L.mul (pullback.fst f f ≫ f) ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩).2
-
 noncomputable def pair {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x y : SchemeHomOver t f) : T ⟶ pullback f f :=
   pullback.lift x.1 y.1 (x.2.trans y.2.symm)
 
@@ -56,18 +50,6 @@ noncomputable def pair {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x y
     pair x y ≫ pullback.fst f f = x.1 := pullback.lift_fst _ _ _
 @[scoped simp] theorem pair_snd {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x y : SchemeHomOver t f) :
     pair x y ≫ pullback.snd f f = y.1 := pullback.lift_snd _ _ _
-
-theorem mul_eq_pair_mulMor {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t f) :
-    (L.mul t x y).1 = pair x y ≫ mulMor L := by
-  have h := L.mul_natural (pullback.fst f f ≫ f) t (pair x y) (by rw [← Category.assoc, pair_fst, x.2])
-    ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩
-  have hx : GoodReductionJacobian.schemeHomOverComp (pair x y) (by rw [← Category.assoc, pair_fst, x.2])
-      (⟨pullback.fst f f, rfl⟩ : SchemeHomOver (pullback.fst f f ≫ f) f) = x := Subtype.ext (pair_fst x y)
-  have hy : GoodReductionJacobian.schemeHomOverComp (pair x y) (by rw [← Category.assoc, pair_fst, x.2])
-      (⟨pullback.snd f f, pullback.condition.symm⟩ : SchemeHomOver (pullback.fst f f ≫ f) f) = y :=
-    Subtype.ext (pair_snd x y)
-  rw [hx, hy] at h
-  rw [← h]; rfl
 
 noncomputable def invMor : J ⟶ J := (L.inv f ⟨𝟙 J, Category.id_comp f⟩).1
 
@@ -153,10 +135,6 @@ noncomputable def imageιOver : SchemeHomOver (σ.1.imageι ≫ f) f := ⟨σ.1.
 
 @[scoped simp] theorem toImageOver_coe : (toImageOver σ).1 = σ.1.toImage := rfl
 @[scoped simp] theorem imageιOver_coe : (imageιOver σ).1 = σ.1.imageι := rfl
-
-theorem comp_toImageOver_imageιOver :
-    NeronModelInfra.schemeHomOverComp (toImageOver σ) (imageιOver σ) = σ :=
-  Subtype.ext σ.1.toImage_imageι
 
 include hσ in
 

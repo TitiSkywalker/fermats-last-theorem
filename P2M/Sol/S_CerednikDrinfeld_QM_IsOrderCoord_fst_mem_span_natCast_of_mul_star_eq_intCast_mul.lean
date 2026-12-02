@@ -41,10 +41,6 @@ theorem mem_span_of_mul_frobenius_eq (α c : WittVector p k)
   rw [h] at hw
   exact (WittVector.irreducible p).not_isUnit (isUnit_of_mul_isUnit_left hw)
 
-theorem intCast_mem_span_iff (n : ℤ) :
-    (n : WittVector p k) ∈ Ideal.span {(p : WittVector p k)} ↔ (p : ℤ) ∣ n := by
-  rw [← WittVector.ker_constantCoeff, RingHom.mem_ker, map_intCast, CharP.intCast_eq_zero_iff k p]
-
 end Witt
 
 section Coord
@@ -138,11 +134,6 @@ theorem exists_trd_int (hΛ : IsOrder Λ) (m : ↥Λ) :
   obtain ⟨-, t, -, ht, -⟩ := hΛ.star_mem_and_exists_int_trd_nrd m.2
   exact ⟨t, by rw [add_star_eq_coe_trd, ht]⟩
 
-theorem exists_nrd_int (hΛ : IsOrder Λ) (m : ↥Λ) :
-    ∃ N : ℤ, (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = ((N : ℚ) : ℍ[ℚ, a, b]) := by
-  obtain ⟨-, -, N, -, hN⟩ := hΛ.star_mem_and_exists_int_trd_nrd m.2
-  exact ⟨N, by rw [mul_star_eq_coe_nrd, hN]⟩
-
 theorem normCoord (hΛ : IsOrder Λ) (hcoord : IsOrderCoord Λ q coord) (m : ↥Λ) (n : ℤ)
     (hm : (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = (((q : ℤ) * n : ℚ) : ℍ[ℚ, a, b])) :
     (coord m).1 ∈ Ideal.span {((q : ℕ) : Zp2 q)} := by
@@ -150,42 +141,6 @@ theorem normCoord (hΛ : IsOrder Λ) (hcoord : IsOrderCoord Λ q coord) (m : ↥
   have hm' : (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = ((((q : ℤ) * n : ℤ) : ℚ) : ℍ[ℚ, a, b]) := by
     rw [hm, Int.cast_mul]
   exact fst_mem_span_of_mul_star_eq hcoord hΛ.one_mem m t ht (star_mem hΛ m) n hm'
-
-theorem exists_mul_star_eq_of_fst_mem_span (hΛ : IsOrder Λ) (hcoord : IsOrderCoord Λ q coord) (m : ↥Λ)
-    (h1 : (coord m).1 ∈ Ideal.span {((q : ℕ) : Zp2 q)}) :
-    ∃ n : ℤ, (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = (((q : ℤ) * n : ℚ) : ℍ[ℚ, a, b]) := by
-  obtain ⟨N, hN⟩ := exists_nrd_int hΛ m
-  obtain ⟨t, ht⟩ := exists_trd_int hΛ m
-  have hm : (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [hN, QuaternionAlgebra.coe_intCast, ← zsmul_one]
-    exact Λ.smul_mem _ hΛ.one_mem
-  have hf := coord_mul_star_fst hcoord hΛ.one_mem m t ht (star_mem hΛ m) hm
-  have hc : ((N : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by rw [← hN]; exact hm
-  have he : (⟨(m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]), hm⟩ : ↥Λ) = ⟨_, hc⟩ := Subtype.ext hN
-  rw [he, coord_intCast hcoord hΛ.one_mem] at hf
-  simp only at hf
-  have hmem : (N : Zp2 q) ∈ Ideal.span {(q : Zp2 q)} := by
-    rw [hf]
-    exact Ideal.sub_mem _ (Ideal.mul_mem_right _ _ h1) (Ideal.mul_mem_right _ _ (Ideal.subset_span rfl))
-  obtain ⟨n, hn⟩ := (intCast_mem_span_iff N).mp hmem
-  exact ⟨n, by rw [hN, hn, Int.cast_mul]⟩
-
-theorem primeElt (hΛ : IsOrder Λ) (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (hcoord : IsOrderCoord Λ q coord) (k : ℕ) :
-    ∃ m : ↥Λ, (∃ n : ℤ, (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = (((q : ℤ) * n : ℚ) : ℍ[ℚ, a, b])) ∧
-      (coord m).1 ∈ Ideal.span {((q : ℕ) : Zp2 q) ^ k} ∧ (coord m).2 - 1 ∈ Ideal.span {((q : ℕ) : Zp2 q) ^ k} := by
-  rcases Nat.eq_zero_or_pos k with hk | hk
-  ·
-    subst hk
-    simp only [pow_zero, Ideal.span_singleton_one, Submodule.mem_top, and_true]
-    refine ⟨⟨(((q : ℤ) : ℚ) : ℍ[ℚ, a, b]), hΛℤ q⟩, q, ?_⟩
-    show (((q : ℤ) : ℚ) : ℍ[ℚ, a, b]) * star (((q : ℤ) : ℚ) : ℍ[ℚ, a, b]) = _
-    rw [QuaternionAlgebra.star_coe, ← QuaternionAlgebra.coe_mul]
-  · obtain ⟨m, h1, h2⟩ := hcoord.dense k 0 1
-    rw [sub_zero] at h1
-    refine ⟨m, ?_, h1, h2⟩
-    apply exists_mul_star_eq_of_fst_mem_span hΛ hcoord m
-    exact Ideal.span_singleton_le_span_singleton.2 (dvd_pow_self _ hk.ne') h1
 
 end Order
 

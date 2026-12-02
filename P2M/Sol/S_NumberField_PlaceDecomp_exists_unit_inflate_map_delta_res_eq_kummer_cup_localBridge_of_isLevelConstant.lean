@@ -301,11 +301,6 @@ section RootsGeneric
 variable {K : Type} [Field K] {p : ℕ} [Fact p.Prime] {z : K} (hz : IsPrimitiveRoot z p)
 
 include hz in
-lemma pow_val_mul' (a b : ZMod p) : z ^ (a.val * b.val) = z ^ (a * b).val := by
-  rw [ZMod.val_mul]
-  conv_lhs => rw [← Nat.mod_add_div (a.val * b.val) p, pow_add, pow_mul, hz.pow_eq_one, one_pow, mul_one]
-
-include hz in
 lemma zmod_eq_of_pow_val_eq' {a b : ZMod p} (h : z ^ a.val = z ^ b.val) : a = b := by
   haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
   exact ZMod.val_injective p (hz.pow_inj (ZMod.val_lt a) (ZMod.val_lt b) h)
@@ -658,10 +653,6 @@ def toIntLinearMapOfModules {V W : Type} [AddCommGroup V] [AddCommGroup W] (inst
     letI := instV
     letI := instW
     exact map_intCast_smul u ℤ ℤ c m)
-
-theorem toIntLinearMapOfModules_apply {V W : Type} [AddCommGroup V] [AddCommGroup W] (instV : Module ℤ V) (instW : Module ℤ W)
-    (u : V →+ W) (m : V) : @DFunLike.coe _ _ _ (@LinearMap.instFunLike ℤ ℤ V W _ _ _ _ instV instW (RingHom.id ℤ))
-      (toIntLinearMapOfModules instV instW u) m = u m := rfl
 
 end BridgeCup
 p2m_reactivate "P2MW.S_NumberField_PlaceDecomp_exists_unit_inflate_map_delta_res_eq_kummer_cup_localBridge_of_isLevelConstant.BridgeCup"

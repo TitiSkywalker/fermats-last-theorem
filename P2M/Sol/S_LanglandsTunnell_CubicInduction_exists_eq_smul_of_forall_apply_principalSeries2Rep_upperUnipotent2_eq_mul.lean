@@ -99,10 +99,6 @@ theorem continuous_diagonal2 : Continuous (diagonal2 p) := by
     exact Continuous.matrix_diagonal
       (continuous_pi fun i => Units.continuous_coe_inv.comp (continuous_apply i))
 
-theorem diagonal2_one : diagonal2 p 1 = 1 := by
-  ext i j
-  simp [diagonal2, Matrix.one_apply]
-
 theorem diagonal2_coe' (a : Fin 2 → Fˣ) :
     ((diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F) = !![(a 0 : F), 0; 0, (a 1 : F)] := by
   ext i j
@@ -207,27 +203,13 @@ theorem law_one {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) (x : F) (a : 
     f (upperUnipotent2 p x * diagonal2 p a) = torusChar2 p χ a * halfModulus2 p a * f 1 := by
   rw [← law p χ hf x a 1, mul_one]
 
-theorem rho_coe (g : G) (f : ↥(principalSeries2 p χ)) :
-    ((principalSeries2Rep χ g f : ↥(principalSeries2 p χ)) : G → ℂ) = fun h => (f : G → ℂ) (h * g) := rfl
-
 theorem rho_apply (g : G) (f : ↥(principalSeries2 p χ)) (h : G) :
     ((principalSeries2Rep χ g f : ↥(principalSeries2 p χ)) : G → ℂ) h = (f : G → ℂ) (h * g) := rfl
-
-theorem rho_mul (g g' : G) (f : ↥(principalSeries2 p χ)) :
-    principalSeries2Rep χ (g * g') f = principalSeries2Rep χ g (principalSeries2Rep χ g' f) := by
-  rw [map_mul]
-  rfl
-
-theorem rho_one (f : ↥(principalSeries2 p χ)) : principalSeries2Rep χ (1 : G) f = f := by
-  rw [map_one]
-  rfl
 
 def evalOne : ↥(principalSeries2 p χ) →ₗ[ℂ] ℂ where
   toFun f := (f : G → ℂ) 1
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-theorem evalOne_apply (f : ↥(principalSeries2 p χ)) : evalOne p χ f = (f : G → ℂ) 1 := rfl
 
 def V0 : Submodule ℂ ↥(principalSeries2 p χ) := LinearMap.ker (evalOne p χ)
 
@@ -236,8 +218,6 @@ theorem mem_V0_iff (f : ↥(principalSeries2 p χ)) : f ∈ V0 p χ ↔ (f : G �
 
 def phi (f : ↥(principalSeries2 p χ)) (y : F) : ℂ :=
   (f : G → ℂ) (antidiagonal2 p * upperUnipotent2 p y)
-
-theorem phi_add (f g : ↥(principalSeries2 p χ)) (y : F) : phi p χ (f + g) y = phi p χ f y + phi p χ g y := rfl
 
 theorem phi_sub (f g : ↥(principalSeries2 p χ)) (y : F) : phi p χ (f - g) y = phi p χ f y - phi p χ g y := rfl
 
@@ -564,10 +544,6 @@ theorem cellSection2_weyl_upper (y : F) :
       Real.sqrt_one, Complex.ofReal_one, mul_one]
   · rw [if_neg hy, cellSection2, Set.indicator_of_notMem (fun h => hy (hmem.mp h))]
 
-theorem phi_sVec (y : F) :
-    phi p χ (sVec p χ hχ) y = if Valued.v y ≤ 1 then (((χ 0 (-1) : ℂˣ) : ℂ)) else 0 :=
-  cellSection2_weyl_upper p χ y
-
 def dElt (k : ℤ) : G := diagonal2 p ![1, varpi p ^ (-k)]
 
 def eVec (k : ℤ) : ↥(principalSeries2 p χ) := principalSeries2Rep χ (dElt p k) (sVec p χ hχ)
@@ -608,10 +584,6 @@ theorem phi_ind (a : F) (k : ℤ) (y : F) :
     phi p χ (ind p χ hχ a k) y = if ‖y - a‖ ≤ qR p ^ (-k) then 1 else 0 := by
   unfold ind
   rw [phi_rho_upper, phi_ind0, ← sub_eq_add_neg]
-
-theorem ind_zero (k : ℤ) : ind p χ hχ 0 k = ind0 p χ hχ k := by
-  unfold ind
-  rw [neg_zero, upperUnipotent2_zero, rho_one]
 
 theorem cellSection2_one : cellSection2 p χ (1 : G) = 0 := by
   rw [cellSection2, Set.indicator_of_notMem]

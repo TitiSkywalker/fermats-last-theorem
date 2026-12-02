@@ -213,10 +213,6 @@ theorem map_map_int {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (u :
       (congrFun (congrArg DFunLike.coe (PowerSeries.map_comp (Int.castRingHom R) f)) u).symm,
     RingHom.ext_int (f.comp (Int.castRingHom R)) (Int.castRingHom S)]
 
-theorem map_map' {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] (f : R →+* S) (g : S →+* T) (u : PowerSeries R) :
-    (u.map f).map g = u.map (g.comp f) :=
-  (congrFun (congrArg DFunLike.coe (PowerSeries.map_comp f g)) u).symm
-
 theorem jqModC_mul_X (R : Type*) [CommRing R] :
     ModularCurve.jqModC R * ofPowerSeries ℤ R PowerSeries.X = ofPowerSeries ℤ R (ModularCurve.jNum.map (Int.castRingHom R)) := by
   rw [ModularCurve.jqModC, ofPowerSeries_X, mul_comm, ← mul_assoc, single_mul_single]

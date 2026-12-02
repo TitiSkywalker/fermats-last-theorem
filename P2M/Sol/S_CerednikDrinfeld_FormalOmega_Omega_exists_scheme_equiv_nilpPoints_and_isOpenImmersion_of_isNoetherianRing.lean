@@ -118,11 +118,6 @@ noncomputable def Fmap (A B : Type) [CommRing A] [CommRing B] [Algebra C A] [Alg
     F p C A → F p C B :=
   @DeligneDatum.map ℤ_[p] _ ℚ_[p] _ _ (p : ℤ_[p]) A _ (compAlg p C A) B _ (compAlg p C B) (res p C φ)
 
-theorem Fmap_eq {A B : Type} [CommRing A] [CommRing B] [Algebra C A] [Algebra C B] (φ : A →ₐ[C] B) (s : F p C A) :
-    Fmap p C A B φ s =
-      (letI := compAlg p C A; letI := compAlg p C B; haveI := compTower p C A; haveI := compTower p C B
-       (Omega ℚ_[p] (p : ℤ_[p])).map (φ.restrictScalars ℤ_[p]) s) := rfl
-
 theorem Fmap_id (A : Type) [CommRing A] [Algebra C A] (s : F p C A) : Fmap p C A A (AlgHom.id C A) s = s := by
   letI := compAlg p C A
   have : res p C (AlgHom.id C A) = AlgHom.id ℤ_[p] A := AlgHom.ext fun _ => rfl
@@ -336,12 +331,6 @@ noncomputable def chartPts [IsNoetherianRing C] (hC : IsNilpotent (algebraMap �
      fun (s : {s : F p C A // P γ A s}) => by
         obtain ⟨y, hy⟩ := ((ιm_spec p C hC γ).2.2 A s.1).mp s.2
         exact ⟨y, Subtype.ext hy⟩⟩
-
-theorem chartPts_apply_val [IsNoetherianRing C] (hC : IsNilpotent (algebraMap ℤ_[p] C p))
-    (γ : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) (A : Type) [CommRing A] [Algebra C A]
-    (y : (Scheme.nilpPoints (Spec.map (CommRingCat.ofHom
-      (Algebra.TensorProduct.includeLeftRingHom : C →+* Se (p := p) (C := C))))).obj A) :
-    (chartPts p C hC γ A y).1 = (letI := compAlg p C A; haveI := compTower p C A; ιm p C hC γ A y) := rfl
 
 noncomputable def chartH [IsNoetherianRing C] (hC : IsNilpotent (algebraMap ℤ_[p] C p)) :
     ∀ (γ : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) (A : Type) [CommRing A] [Algebra C A],

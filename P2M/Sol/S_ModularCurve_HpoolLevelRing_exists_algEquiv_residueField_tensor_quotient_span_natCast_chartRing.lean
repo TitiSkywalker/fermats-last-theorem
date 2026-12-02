@@ -49,8 +49,6 @@ noncomputable def toC : B →+* K ⊗[Z] M :=
   (Algebra.TensorProduct.includeRight (R := Z) (A := K) (B := M)).toRingHom.comp
     (e₂.toAlgHom.toRingHom.comp (Algebra.TensorProduct.includeRight (R := ℤ) (A := Z) (B := B)).toRingHom)
 
-theorem toC_apply (b : B) : toC K Z B M e₂ b = (1 : K) ⊗ₜ[Z] e₂ ((1 : Z) ⊗ₜ[ℤ] b) := rfl
-
 theorem toC_natCast_ell : toC K Z B M e₂ ((ℓ : ℕ) : B) = 0 := by
   rw [map_natCast, ← map_natCast (algebraMap K (K ⊗[Z] M)) ℓ, CharP.cast_eq_zero K ℓ, map_zero]
 
@@ -60,9 +58,6 @@ theorem toC_vanishes (b : B) (hb : b ∈ Ideal.span {((ℓ : ℕ) : B)}) : toC K
 
 noncomputable def quotToC₀ : (B ⧸ Ideal.span {((ℓ : ℕ) : B)}) →+* K ⊗[Z] M :=
   Ideal.Quotient.lift (Ideal.span {((ℓ : ℕ) : B)}) (toC K Z B M e₂) (toC_vanishes ℓ K Z B M e₂)
-
-theorem quotToC₀_mk (b : B) :
-    quotToC₀ ℓ K Z B M e₂ (Ideal.Quotient.mk _ b) = (1 : K) ⊗ₜ[Z] e₂ ((1 : Z) ⊗ₜ[ℤ] b) := rfl
 
 noncomputable def quotToC : (B ⧸ Ideal.span {((ℓ : ℕ) : B)}) →ₐ[ZMod ℓ] K ⊗[Z] M where
   toRingHom := quotToC₀ ℓ K Z B M e₂

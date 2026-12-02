@@ -73,14 +73,6 @@ lemma some_ext {W' : Affine F} {x₁ x₂ y₁ y₂ : F} {h₁ : W'.Nonsingular 
 
 omit [DecidableEq F] in
 
-lemma eq_negY_of_veluGy_eq_zero {W : WeierstrassCurve F} {x y : F} (h : W.veluGy x y = 0) :
-    y = W.toAffine.negY x y := by
-  rw [veluGy, neg_eq_zero] at h
-  rw [Affine.negY]
-  linear_combination h
-
-omit [DecidableEq F] in
-
 lemma negY_of_isShortNF {W : WeierstrassCurve F} [W.IsShortNF] (x y : F) :
     W.toAffine.negY x y = -y := by
   rw [Affine.negY, a₁_of_isShortNF, a₃_of_isShortNF]
@@ -149,12 +141,6 @@ theorem doubleQuotient_a₆ :
   linear_combination -63 * he
 
 def scalingHalf (h2 : (2 : F) ≠ 0) : VariableChange F := ⟨(Units.mk0 2 h2)⁻¹, 0, 0, 0⟩
-
-lemma scalingHalf_u (h2 : (2 : F) ≠ 0) : (((scalingHalf h2).u : Fˣ) : F) = 2⁻¹ := by
-  simp only [scalingHalf, Units.val_inv_eq_inv_val, Units.val_mk0]
-
-lemma scalingHalf_u_inv (h2 : (2 : F) ≠ 0) : (((scalingHalf h2).u⁻¹ : Fˣ) : F) = 2 := by
-  simp only [scalingHalf, inv_inv, Units.val_mk0]
 
 include he in
 

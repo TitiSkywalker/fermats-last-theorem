@@ -26,19 +26,6 @@ theorem mapA_add (c : R →+ R') (P Q : MvPolynomial (Fin 2) R) : mapA c (P + Q)
   refine MvPolynomial.ext _ _ fun m => ?_
   simp only [coeff_mapA, coeff_add, map_add]
 
-theorem mapA_sub (c : R →+ R') (P Q : MvPolynomial (Fin 2) R) : mapA c (P - Q) = mapA c P - mapA c Q := by
-  refine MvPolynomial.ext _ _ fun m => ?_
-  simp only [coeff_mapA, coeff_sub, map_sub]
-
-theorem mapA_zero (c : R →+ R') : mapA c (0 : MvPolynomial (Fin 2) R) = 0 := by
-  refine MvPolynomial.ext _ _ fun m => ?_
-  simp only [coeff_mapA, coeff_zero, map_zero]
-
-theorem mapA_sum (c : R →+ R') {ι : Type*} (s : Finset ι) (P : ι → MvPolynomial (Fin 2) R) :
-    mapA c (∑ i ∈ s, P i) = ∑ i ∈ s, mapA c (P i) := by
-  refine MvPolynomial.ext _ _ fun m => ?_
-  simp only [coeff_mapA, coeff_sum, map_sum]
-
 theorem mapA_ringHom (φ : R →+* R') (P : MvPolynomial (Fin 2) R) : mapA φ.toAddMonoidHom P = map φ P := by
   refine MvPolynomial.ext _ _ fun m => ?_
   rw [coeff_mapA, coeff_map]
@@ -123,17 +110,6 @@ theorem cmap_mem_coeffCocycles (c : R →+ R') {z : Gamma0 N → ↥(BinaryForm 
   apply Subtype.ext
   rw [Submodule.coe_add, coe_cmap, coe_cmap, coe_ρSym_apply, coe_cmap, hz g h, Submodule.coe_add, mapA_add,
     coe_ρSym_apply, mapA_binarySubst]
-
-theorem cmap_mem_coeffCoboundaries (c : R →+ R') {z : Gamma0 N → ↥(BinaryForm R n)}
-    (hz : z ∈ coeffCoboundaries (ρSym R N n)) : cmap c z ∈ coeffCoboundaries (ρSym R' N n) := by
-  rw [mem_coeffCoboundaries_iff] at hz ⊢
-  obtain ⟨v, rfl⟩ := hz
-  refine ⟨⟨mapA c (v : MvPolynomial (Fin 2) R), mapA_mem c v.2⟩, funext fun g => Subtype.ext ?_⟩
-  rw [coe_cmap, Submodule.coe_sub, Submodule.coe_sub, coe_ρSym_apply, coe_ρSym_apply, mapA_sub, mapA_binarySubst]
-
-theorem cmap_add (c : R →+ R') (z w : Gamma0 N → ↥(BinaryForm R n)) : cmap c (z + w) = cmap c z + cmap c w := by
-  funext g; apply Subtype.ext
-  simp only [coe_cmap, Pi.add_apply, Submodule.coe_add, mapA_add]
 
 theorem coe_cmap_ringHom (φ : R →+* R') (z : Gamma0 N → ↥(BinaryForm R n)) (g : Gamma0 N) :
     ((cmap φ.toAddMonoidHom z g : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = map φ (z g : MvPolynomial (Fin 2) R) := by

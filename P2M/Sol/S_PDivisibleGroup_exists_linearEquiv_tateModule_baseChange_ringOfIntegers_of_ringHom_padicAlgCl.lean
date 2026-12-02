@@ -35,9 +35,6 @@ theorem bcAlgHom_tmul (v : ℕ) (g : H.level v →ₐ[O] L') (s : S) (a : H.leve
 def bcFun (v : ℕ) (x : H.Point L v) : (H.baseChange S).Point L' v :=
   Point.ofAlgHom (bcAlgHom H S L' v (ι.comp (Point.toAlgHom x)))
 
-theorem toAlgHom_bcFun (v : ℕ) (x : H.Point L v) :
-    Point.toAlgHom (bcFun H S L' ι v x) = bcAlgHom H S L' v (ι.comp (Point.toAlgHom x)) := rfl
-
 theorem bcFun_tmul (v : ℕ) (x : H.Point L v) (s : S) (a : H.level v) :
     Point.toAlgHom (bcFun H S L' ι v x) (s ⊗ₜ[O] a) = algebraMap S L' s * ι (Point.toAlgHom x a) :=
   Algebra.TensorProduct.lift_tmul (Algebra.ofId S L') (ι.comp (Point.toAlgHom x)) (fun _ _ => Commute.all _ _) s a
@@ -72,8 +69,6 @@ theorem bcFun_mul (v : ℕ) (x y : H.Point L v) :
 
 def bcPoint (v : ℕ) : H.Point L v →* (H.baseChange S).Point L' v :=
   MonoidHom.mk' (bcFun H S L' ι v) (bcFun_mul H S L' ι v)
-
-theorem bcPoint_apply (v : ℕ) (x : H.Point L v) : bcPoint H S L' ι v x = bcFun H S L' ι v x := rfl
 
 theorem bcPoint_tmul (v : ℕ) (x : H.Point L v) (s : S) (a : H.level v) :
     Point.toAlgHom (bcPoint H S L' ι v x) (s ⊗ₜ[O] a) = algebraMap S L' s * ι (Point.toAlgHom x a) :=

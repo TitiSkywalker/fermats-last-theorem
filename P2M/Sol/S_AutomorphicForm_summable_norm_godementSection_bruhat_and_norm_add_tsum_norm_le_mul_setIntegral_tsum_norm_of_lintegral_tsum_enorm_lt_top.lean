@@ -36,24 +36,12 @@ theorem coe_prin (a : Fˣ) : ((prin a : (𝔸)ˣ) : 𝔸) = algebraMap F 𝔸 (a
 def prinEquiv : Fˣ ≃ ↥(Γ F) :=
   (MonoidHom.ofInjective (f := (Units.map (algebraMap F 𝔸 : F →* 𝔸))) prin_injective).toEquiv
 
-theorem coe_prinEquiv (a : Fˣ) : ((prinEquiv a : ↥(Γ F)) : (𝔸)ˣ) = prin a := rfl
-
 theorem ideleNorm_prin (a : Fˣ) : ideleNorm F (prin a) = 1 := by
   unfold ideleNorm
   letI : MeasurableSpace 𝔸 := borel _
   haveI : BorelSpace 𝔸 := ⟨rfl⟩
   have h := NumberField.AdeleRing.distribHaarChar_algebraMap F a
   exact_mod_cast h
-
-theorem chi_prin {μ ν : (𝔸)ˣ →* ℂˣ} (hμ : IsIdeleClassChar (𝓞 F) F μ) (hν : IsIdeleClassChar (𝓞 F) F ν) (a : Fˣ) :
-    (μ * ν⁻¹) (prin a) = 1 := by
-  rw [MonoidHom.mul_apply, MonoidHom.inv_apply, hμ a, hν a, inv_one, one_mul]
-
-theorem map_neg_one_of_isIdeleClassChar {χ : (𝔸)ˣ →* ℂˣ} (hχ : IsIdeleClassChar (𝓞 F) F χ) : χ (-1) = 1 := by
-  have h := hχ (-1)
-  have e : Units.map (algebraMap F 𝔸 : F →* 𝔸) (-1) = -1 := by
-    apply Units.ext; simp
-  rwa [e] at h
 
 theorem map_neg_one_eq_one_of_pos (α : (𝔸)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) : α (-1) = 1 := by
   have h2 : ((α (-1) : ℝˣ) : ℝ) * ((α (-1) : ℝˣ) : ℝ) = 1 := by
@@ -156,11 +144,6 @@ def orbEquiv : (Unit ⊕ F) × Fˣ ≃ {ξ : Fin 2 → F // ξ ≠ 0} where
 
 theorem orbEquiv_apply_val (o : Unit ⊕ F) (a : Fˣ) : ((orbEquiv (o, a) : {ξ : Fin 2 → F // ξ ≠ 0}) : Fin 2 → F)
     = (a : F) • vrep o := rfl
-
-theorem orb_injective_snd (o : Unit ⊕ F) : Function.Injective fun a : Fˣ => orbEquiv (F := F) (o, a) := by
-  intro a b h
-  have := orbEquiv.injective h
-  exact (Prod.mk.inj this).2
 
 theorem continuous_rho (g : AdelicGL2 (𝓞 F) F) (v : Fin 2 → F) : Continuous (rho g v) := by
   unfold rho

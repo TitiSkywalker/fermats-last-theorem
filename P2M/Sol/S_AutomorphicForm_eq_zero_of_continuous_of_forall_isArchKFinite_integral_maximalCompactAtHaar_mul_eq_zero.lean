@@ -31,14 +31,6 @@ theorem rtsf_add (K : Subgroup G) {f g : G → ℂ} (hf : RightTranslatesSpanFin
   exact Submodule.add_mem _ (Submodule.span_mono Set.subset_union_left (hs k hk))
     (Submodule.span_mono Set.subset_union_right (ht k hk))
 
-theorem rtsf_smul (K : Subgroup G) (c : ℂ) {f : G → ℂ} (hf : RightTranslatesSpanFinite K f) :
-    RightTranslatesSpanFinite K (c • f) := by
-  obtain ⟨s, hs⟩ := hf
-  refine ⟨s, fun k hk => ?_⟩
-  have heq : (fun x => (c • f) (x * k)) = c • fun x => f (x * k) := rfl
-  rw [heq]
-  exact Submodule.smul_mem _ _ (hs k hk)
-
 theorem rtsf_mul (K : Subgroup G) {f g : G → ℂ} (hf : RightTranslatesSpanFinite K f)
     (hg : RightTranslatesSpanFinite K g) : RightTranslatesSpanFinite K (f * g) := by
   classical
@@ -80,9 +72,6 @@ theorem isArchKFinite_add {f g : AdelicGL2 (𝓞 F) F → ℂ} (hf : IsArchKFini
 
 theorem isArchKFinite_mul {f g : AdelicGL2 (𝓞 F) F → ℂ} (hf : IsArchKFinite F f) (hg : IsArchKFinite F g) :
     IsArchKFinite F (f * g) := fun w => rtsf_mul _ (hf w) (hg w)
-
-theorem isArchKFinite_smul (c : ℂ) {f : AdelicGL2 (𝓞 F) F → ℂ} (hf : IsArchKFinite F f) :
-    IsArchKFinite F (c • f) := fun w => rtsf_smul _ c (hf w)
 
 theorem isArchKFinite_star {f : AdelicGL2 (𝓞 F) F → ℂ} (hf : IsArchKFinite F f) :
     IsArchKFinite F (star f) := fun w => rtsf_star _ (hf w)

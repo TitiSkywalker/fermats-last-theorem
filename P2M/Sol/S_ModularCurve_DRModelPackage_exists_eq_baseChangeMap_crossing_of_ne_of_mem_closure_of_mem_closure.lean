@@ -252,40 +252,6 @@ variable (p : ℕ) [Fact p.Prime] (𝔛 : DRModelPackage p) (O : Type) [CommRing
   (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
   (κ : Type) [Field κ] [CharP κ p] [IsAlgClosed κ] (toκ : O →+* κ)
 
-include hϖ in
-omit [IsAlgClosed κ] in
-
-theorem exists_baseChangeMap_eq
-    (y : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (hy : y ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens)) :
-    ∃ z, (DRModel.baseChangeMap (p := p) toκ).base z = y := by
-  obtain ⟨y₀, rfl⟩ := exists_baseChangeMap_residue_eq p O hϖ y hy
-
-  haveI : Surjective (DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)) :=
-    MorphismProperty.of_isPullback (isPullback_baseChangeMap p (ι p O hϖ κ toκ)).flip inferInstance
-  obtain ⟨z, rfl⟩ := (Surjective.surj (f := DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ))) y₀
-  refine ⟨z, ?_⟩
-  rw [baseChangeMap_eq_comp p O hϖ κ toκ]
-  rfl
-
-include hϖ in
-
-theorem specializes_or_specializes
-    (y : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (hy : y ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens)) :
-    (𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ⤳ y ∨
-    (𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ⤳ y := by
-  obtain ⟨z, rfl⟩ := exists_baseChangeMap_eq p O hϖ κ toκ y hy
-  rcases 𝔛.comp_jointly_surjective κ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · left
-    exact ((genericPoint_specializes c).map (𝔛.compInf κ).base.hom.continuous).map
-      (DRModel.baseChangeMap toκ).base.hom.continuous
-  · right
-    exact ((genericPoint_specializes c).map (𝔛.compZero κ).base.hom.continuous).map
-      (DRModel.baseChangeMap toκ).base.hom.continuous
-
 end Coverage
 
 section StrictMeet

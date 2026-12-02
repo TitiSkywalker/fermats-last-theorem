@@ -50,10 +50,6 @@ theorem isAdicTopology (R : ProartinianCat 𝓞) [IsNoetherianRing R] : IsLocalR
   · intro n _
     exact ⟨maximalIdeal R ^ n, isOpen_maximalIdeal_pow R n, le_rfl⟩
 
-theorem isAdicComplete (R : ProartinianCat 𝓞) [IsNoetherianRing R] : IsAdicComplete (maximalIdeal R) R := by
-  haveI := isAdicTopology R
-  exact {}
-
 end Deformation.ProartinianCat.SolAuxC7b
 
 theorem solution

@@ -37,17 +37,6 @@ theorem cocycle_add (hF : IsEquivariantPrimitiveWith ρ F) (hG : IsEquivariantPr
   rw [Pi.add_apply, Pi.add_apply, map_add]
   abel
 
-theorem smul (hF : IsEquivariantPrimitiveWith ρ F) (c : K) :
-    IsEquivariantPrimitiveWith ρ (c • F) := fun γ =>
-  ⟨c • hF.cocycle γ, fun τ => by
-    rw [Pi.smul_apply, Pi.smul_apply, map_smul, ← hF.sub_eq_cocycle γ τ, smul_sub]⟩
-
-theorem cocycle_smul (hF : IsEquivariantPrimitiveWith ρ F) (c : K) :
-    (smul hF c).cocycle = c • hF.cocycle := by
-  funext γ
-  change (c • F) ((γ : SL(2, ℤ)) • I) - ρ γ ((c • F) I) = c • (F _ - ρ γ (F I))
-  rw [Pi.smul_apply, Pi.smul_apply, map_smul, smul_sub]
-
 end EichlerLinAux
 
 open EichlerLinAux in

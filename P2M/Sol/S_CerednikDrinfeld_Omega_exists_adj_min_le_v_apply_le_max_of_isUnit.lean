@@ -395,10 +395,6 @@ theorem v_le_one_of_mem_edgeRegion {p : Γ₀} (hp1 : p ≤ 1) {y : K} (hy : y �
   · exact h1.le
   · rw [h1]; exact hp1
 
-theorem v_ne_zero_of_mem_edgeRegion {p : Γ₀} (hp0 : 0 < p) (hp1 : p ≤ 1) {y : K}
-    (hy : y ∈ edgeRegion K₀ (K := K) p) : Valued.v y ≠ 0 :=
-  (hp0.trans_le (p_le_v_of_mem_edgeRegion hp1 hy)).ne'
-
 theorem mem_edgeRegion_of_mem_affinoid_zero (ϖ₁ : PseudoUniformizer K₀ K) (p : Γ₀) {w : K}
     (hw : w ∈ affinoid ϖ₁ 0) : w ∈ edgeRegion K₀ (K := K) p := by
   rw [mem_affinoid_iff'] at hw

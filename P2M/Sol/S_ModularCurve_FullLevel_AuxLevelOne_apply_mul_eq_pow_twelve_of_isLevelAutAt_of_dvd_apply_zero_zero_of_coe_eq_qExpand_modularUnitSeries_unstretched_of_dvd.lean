@@ -111,11 +111,6 @@ theorem delta_slash_SL (ρ : SL(2, ℤ)) :
   have := SlashInvariantFormClass.slash_action_eq CuspForm.discriminant (Matrix.SpecialLinearGroup.mapGL ℝ ρ) ⟨ρ, rfl⟩
   simpa only [CuspForm.coe_discriminant] using this
 
-theorem deltaT_slash_of_dvd (d : ℕ) (hd : d ≠ 0) (ρ : SL(2, ℤ)) (h : (d : ℤ) ∣ (ρ 1 0 : ℤ)) :
-    (ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d) ∣[(12 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ ρ) =
-      ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d := by
-  rw [← SlashAction.slash_mul, heckeDiag_mul_coe_eq d hd ρ h, SlashAction.slash_mul, delta_slash_SL]
-
 theorem one_mem_strictPeriods_conj (d : ℕ) (hd : d ≠ 0) :
     (1 : ℝ) ∈ (ConjAct.toConjAct (ModularForm.heckeDiagMatrix d)⁻¹ • (𝒮ℒ : Subgroup (GL (Fin 2) ℝ))).strictPeriods := by
   rw [Subgroup.mem_strictPeriods_iff, Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, inv_inv,
@@ -372,15 +367,6 @@ theorem denom_Dmq (m q : ℕ) (hm : m ≠ 0) (hq : q ≠ 0) (τ : ℍ) :
     UpperHalfPlane.denom (Dmq m q hm hq) τ = (q : ℂ) := by
   simp [UpperHalfPlane.denom, val_Dmq]
 
-theorem Dmq_smul (q ℓ : ℕ) (hq : q ≠ 0) (hℓ : ℓ ≠ 0) (hm : q * ℓ ≠ 0) (τ : ℍ) :
-    Dmq (q * ℓ) q hm hq • τ = ModularForm.heckeDiagMatrix ℓ • τ := by
-  apply UpperHalfPlane.ext
-  rw [UpperHalfPlane.coe_smul_of_det_pos (det_Dmq_pos _ _ hm hq), ModularForm.coe_heckeDiagMatrix_smul hℓ]
-  simp only [UpperHalfPlane.num, UpperHalfPlane.denom, val_Dmq]
-  have hq' : (q : ℂ) ≠ 0 := by exact_mod_cast hq
-  simp
-  field_simp
-
 def weylLift (q : ℕ) (ρ : SL(2, ℤ)) (h : (q : ℤ) ∣ (ρ 1 1 : ℤ)) (hq : q ≠ 0) : SL(2, ℤ) :=
   ⟨!![(q : ℤ) * (ρ 0 0 : ℤ), (ρ 0 1 : ℤ); (ρ 1 0 : ℤ), (ρ 1 1 : ℤ) / (q : ℤ)], by
     have hdet := Matrix.SpecialLinearGroup.det_coe ρ
@@ -391,66 +377,7 @@ def weylLift (q : ℕ) (ρ : SL(2, ℤ)) (h : (q : ℤ) ∣ (ρ 1 1 : ℤ)) (hq 
     rw [hc] at hdet
     linear_combination hdet⟩
 
-theorem weyl_identity (q ℓ : ℕ) (hq : q ≠ 0) (hm : q * ℓ ≠ 0) (ρ : SL(2, ℤ)) (h : (q : ℤ) ∣ (ρ 1 1 : ℤ)) :
-    ModularForm.heckeDiagMatrix q * Matrix.SpecialLinearGroup.mapGL ℝ ρ * ModularForm.heckeDiagMatrix (q * ℓ) =
-      Matrix.SpecialLinearGroup.mapGL ℝ (weylLift q ρ h hq) * Dmq (q * ℓ) q hm hq := by
-  obtain ⟨c, hc⟩ := h
-  have hcd : ((ρ 1 1 : ℤ) / (q : ℤ) : ℤ) = c := by rw [hc, Int.mul_ediv_cancel_left _ (by exact_mod_cast hq)]
-  have e00 : ((weylLift q ρ ⟨c, hc⟩ hq : SL(2, ℤ)) 0 0 : ℤ) = q * ρ 0 0 := rfl
-  have e01 : ((weylLift q ρ ⟨c, hc⟩ hq : SL(2, ℤ)) 0 1 : ℤ) = ρ 0 1 := rfl
-  have e10 : ((weylLift q ρ ⟨c, hc⟩ hq : SL(2, ℤ)) 1 0 : ℤ) = ρ 1 0 := rfl
-  have e11 : ((weylLift q ρ ⟨c, hc⟩ hq : SL(2, ℤ)) 1 1 : ℤ) = c := hcd
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul,
-    Matrix.mul_apply, Matrix.mul_apply]
-  simp only [Fin.sum_univ_two, Matrix.mul_apply, ModularForm.val_heckeDiagMatrix hq, ModularForm.val_heckeDiagMatrix hm,
-    mapGL_apply, val_Dmq]
-  fin_cases i <;> fin_cases j <;> simp [e00, e01, e10, e11, hc] <;> push_cast <;> ring
-
-theorem delta_slash_Dmq (q ℓ : ℕ) (hq : q ≠ 0) (hℓ : ℓ ≠ 0) (hm : q * ℓ ≠ 0) :
-    ModularForm.discriminant ∣[(12 : ℤ)] Dmq (q * ℓ) q hm hq =
-      ((q : ℂ) ^ 10) • (ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix ℓ) := by
-  funext τ
-  rw [Pi.smul_apply, smul_eq_mul, ModularForm.slash_heckeDiagMatrix_apply _ hℓ, ModularForm.slash_apply,
-    UpperHalfPlane.σ, if_pos (det_Dmq_pos _ _ hm hq), det_Dmq, denom_Dmq, Dmq_smul q ℓ hq hℓ hm]
-  simp only [ContinuousAlgEquiv.refl_apply, Nat.abs_cast, Complex.ofReal_natCast]
-  have hqC : (q : ℂ) ≠ 0 := by exact_mod_cast hq
-  rw [zpow_twelve_sub_one, zpow_twelve_sub_one, zpow_neg, zpow_ofNat]
-  push_cast
-  field_simp
-
-theorem analyticAt_delta_slash_heckeDiag (d : ℕ) (hd : d ≠ 0) :
-    AnalyticAt ℂ (cuspFunction 1 (ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d)) 0 := by
-  have := ModularFormClass.analyticAt_cuspFunction_zero (ModularForm.translate DeltaMF (ModularForm.heckeDiagMatrix d))
-    one_pos (one_mem_strictPeriods_conj d hd)
-  simpa only [ModularForm.coe_translate, coe_DeltaMF] using this
-
 noncomputable def DeltaC : LaurentSeries ℂ := HahnSeries.ofPowerSeries ℤ ℂ (PowerSeries.map (Int.castRingHom ℂ) dX)
-
-theorem ofPowerSeries_qExpansion_delta_slash_heckeDiag (d : ℕ) (hd : d ≠ 0) [NeZero d] :
-    HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (ModularForm.discriminant ∣[(12 : ℤ)] ModularForm.heckeDiagMatrix d)) =
-      HahnSeries.C ((d : ℂ) ^ 11) * ModularCurve.qExpand ℂ d DeltaC := by
-  ext k
-  rw [HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul]
-  rcases le_or_gt 0 k with hk | hk
-  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    rw [HahnSeries.ofPowerSeries_apply_coeff, coeff_qExpansion_one_delta_slash_heckeDiag d hd, DeltaC,
-      coeff_qExpand_ofPowerSeries]
-    split_ifs <;> simp [PowerSeries.coeff_map]
-  · rw [HahnSeries.ofPowerSeries_apply, HahnSeries.embDomain_notin_range]
-    · symm; rw [mul_eq_zero]; right
-      by_cases hN : (d : ℤ) ∣ k
-      · obtain ⟨j, rfl⟩ := hN
-        rw [ModularCurve.qExpand_coeff_mul, DeltaC, HahnSeries.ofPowerSeries_apply, HahnSeries.embDomain_notin_range]
-        intro hmem; obtain ⟨i, hi⟩ := hmem
-        simp only [Nat.castOrderEmbedding_apply] at hi
-        have hdpos : (0 : ℤ) < d := by exact_mod_cast Nat.pos_of_ne_zero hd
-        nlinarith
-      · exact ModularCurve.qExpand_coeff_of_not_dvd _ _ hN
-    · intro hmem; obtain ⟨j, hj⟩ := hmem
-      simp only [Nat.castOrderEmbedding_apply] at hj
-      omega
 
 theorem coeffMap_coeffEmb_deltaSeries {L : Type*} [Field L] [CharZero L] (ι : L →+* ℂ) :
     ModularCurve.coeffMap ι (ModularCurve.coeffEmb L ModularCurve.deltaSeries) = DeltaC := by

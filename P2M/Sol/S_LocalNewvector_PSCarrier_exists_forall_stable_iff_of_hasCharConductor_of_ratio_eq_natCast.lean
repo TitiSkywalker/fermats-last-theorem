@@ -107,16 +107,9 @@ variable (μ₁ : ℚ_[p]ˣ →* ℂˣ)
 def Tfn (g : GL (Fin 2) ℚ_[p]) : ℂ :=
   (μ₁ (Matrix.GeneralLinearGroup.det g) : ℂ) * halfModulus p (Matrix.GeneralLinearGroup.det g) 1
 
-theorem Tfn_apply (g : GL (Fin 2) ℚ_[p]) :
-    Tfn p μ₁ g = (μ₁ (Matrix.GeneralLinearGroup.det g) : ℂ) * halfModulus p (Matrix.GeneralLinearGroup.det g) 1 :=
-  rfl
-
 theorem Tfn_mul (g h : GL (Fin 2) ℚ_[p]) : Tfn p μ₁ (g * h) = Tfn p μ₁ g * Tfn p μ₁ h := by
   simp only [Tfn, map_mul, Units.val_mul, halfModulus_mul_one]
   ring
-
-theorem Tfn_one : Tfn p μ₁ 1 = 1 := by
-  simp [Tfn]
 
 theorem Tfn_ne_zero (g : GL (Fin 2) ℚ_[p]) : Tfn p μ₁ g ≠ 0 :=
   mul_ne_zero (Units.ne_zero _) (halfModulus_ne_zero p _ _)
@@ -270,10 +263,6 @@ theorem span_Tps_stable (hT : Tfn p μ₁ ∈ principalSeries p μ₁ μ₂) (h 
   obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hv
   rw [smul_comm, smul_Tps, smul_smul]
   exact Submodule.mem_span_singleton.mpr ⟨c * Tfn p μ₁ h, rfl⟩
-
-theorem twLin_Tps (hT : Tfn p μ₁ ∈ principalSeries p μ₁ μ₂) (g : GL (Fin 2) ℚ_[p]) :
-    twLin p μ₁ μ₂ (Tps p hT) g = 1 := by
-  rw [twLin_apply, toFn_Tps, inv_mul_cancel₀ (Tfn_ne_zero p μ₁ g)]
 
 theorem mem_span_Tps_of_forall_twLin_eq (hT : Tfn p μ₁ ∈ principalSeries p μ₁ μ₂) (w : PSCarrier p μ₁ μ₂)
     (hw : ∀ g, twLin p μ₁ μ₂ w g = twLin p μ₁ μ₂ w 1) : w ∈ Submodule.span ℂ {Tps p hT} := by

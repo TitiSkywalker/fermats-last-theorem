@@ -361,21 +361,12 @@ noncomputable def resRingHom :
       ← Classical.choose_spec (exists_restrict M H S H' 𝒪 _ s.2)]
     rfl
 
-omit [IsDomain 𝒪] in
-theorem iotaM_resRingHom (t : ↥(CohCarrier.heckeDiamondRing M H S H' 𝒪)) (ψ : CohCarrier.H1 M H ℤ) :
-    iotaM M H 𝒪 (resRingHom M H S H' 𝒪 t ψ) = (t : Module.End 𝒪 (CohCarrier.H1 M H 𝒪)) (iotaM M H 𝒪 ψ) :=
-  (Classical.choose_spec (exists_restrict M H S H' 𝒪 t.1 t.2) ψ).symm
-
 noncomputable def res :
     ↥(CohCarrier.heckeDiamondRing M H S H' 𝒪) →ₐ[ℤ] Module.End ℤ (CohCarrier.H1 M H ℤ) :=
   { resRingHom M H S H' 𝒪 with
     commutes' := fun n => by
       show resRingHom M H S H' 𝒪 (algebraMap ℤ _ n) = algebraMap ℤ _ n
       rw [eq_intCast, eq_intCast, map_intCast] }
-
-omit [IsDomain 𝒪] in
-theorem res_apply (t : ↥(CohCarrier.heckeDiamondRing M H S H' 𝒪)) :
-    res M H S H' 𝒪 t = resRingHom M H S H' 𝒪 t := rfl
 
 omit [IsDomain 𝒪] in
 

@@ -121,20 +121,6 @@ theorem natCast_inv_mem_integers_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : 
     ((q : ℕ) : w.adicCompletion ℚ)⁻¹ ∈ w.adicCompletionIntegers ℚ := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, valued_natCast_eq_one_of_ne q hq w hw, inv_one]
 
-theorem valued_zpow (m : ℤ) : Valued.v (((q : ℕ) : 𝕂) ^ m) = WithZero.exp (-m) := by
-  rw [map_zpow₀, valued_q, ← WithZero.exp_zsmul]
-  congr 1
-  simp
-
-theorem exists_zpow_mul_valued_eq_one {c : 𝕂} (hc : c ≠ 0) :
-    ∃ m : ℤ, Valued.v (((q : ℕ) : 𝕂) ^ m * c) = 1 := by
-  obtain ⟨k, hk⟩ : ∃ k : ℤ, Valued.v c = WithZero.exp k :=
-    ⟨WithZero.log (Valued.v c), (WithZero.exp_log ((Valuation.ne_zero_iff _).2 hc)).symm⟩
-  refine ⟨k, ?_⟩
-  rw [map_mul, valued_zpow, hk, ← WithZero.exp_add, ← WithZero.exp_zero]
-  congr 1
-  omega
-
 end Places
 
 section Box
@@ -183,18 +169,6 @@ theorem valued_le_one_of_mem {x : 𝕂} (hx : x ∈ 𝓞v) : Valued.v x ≤ 1 :=
 theorem mem_integers_of_valued_le_one {x : 𝕂} (hx : Valued.v x ≤ 1) : x ∈ 𝓞v :=
   (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ v).2 hx
 
-theorem inv_mem_integers_of_valued_eq_one {x : 𝕂} (h : Valued.v x = 1) : x⁻¹ ∈ 𝓞v := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, h, inv_one]
-
-theorem div_mem_integers {x y : 𝕂} (hy : y ≠ 0) (h : Valued.v x ≤ Valued.v y) : x / y ∈ 𝓞v := by
-  apply mem_integers_of_valued_le_one
-  have hy' : Valued.v y ≠ 0 := (Valuation.ne_zero_iff _).2 hy
-  rw [map_div₀]
-  calc Valued.v x / Valued.v y ≤ Valued.v y / Valued.v y := by
-        rw [div_eq_mul_inv, div_eq_mul_inv]
-        exact mul_le_mul_left h _
-    _ = 1 := div_self hy'
-
 def intMat : Subring M₂ where
   carrier := {M | ∀ i j, M i j ∈ 𝓞v}
   mul_mem' {A B} hA hB i j := by
@@ -209,15 +183,6 @@ def intMat : Subring M₂ where
 
 theorem mem_intMat_iff (M : M₂) : M ∈ intMat v ↔ ∀ i j, M i j ∈ 𝓞v := Iff.rfl
 
-theorem of_mem_intMat {a b c d : 𝕂} (ha : a ∈ 𝓞v) (hb : b ∈ 𝓞v) (hc : c ∈ 𝓞v) (hd : d ∈ 𝓞v) :
-    !![a, b; c, d] ∈ intMat v := by
-  intro i j
-  fin_cases i <;> fin_cases j
-  · simpa using ha
-  · simpa using hb
-  · simpa using hc
-  · simpa using hd
-
 def K0 : Subgroup (M₂)ˣ where
   carrier := {g | (g : M₂) ∈ intMat v ∧ ((g⁻¹ : (M₂)ˣ) : M₂) ∈ intMat v}
   one_mem' := ⟨by rw [Units.val_one]; exact one_mem _, by rw [inv_one, Units.val_one]; exact one_mem _⟩
@@ -228,12 +193,6 @@ def K0 : Subgroup (M₂)ˣ where
 
 theorem mem_K0_iff (g : (M₂)ˣ) :
     g ∈ K0 v ↔ (g : M₂) ∈ intMat v ∧ ((g⁻¹ : (M₂)ˣ) : M₂) ∈ intMat v := Iff.rfl
-
-theorem det_coe_ne_zero (X : (M₂)ˣ) : (X : M₂).det ≠ 0 := by
-  intro h
-  have := congrArg Matrix.det X.mul_inv
-  rw [Matrix.det_mul, h, zero_mul, Matrix.det_one] at this
-  exact zero_ne_one this
 
 end LocalMatrix
 
@@ -271,18 +230,6 @@ theorem ev_units_mul_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
 omit hr in
 theorem ev_units_inv_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
     ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) * ev w (g : 𝔹) = 1 := by rw [← map_mul, Units.inv_mul, map_one]
-
-omit hr in
-
-theorem coe_units_map_ev (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    ((Units.map (ev w).toRingHom.toMonoidHom g : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = ev w (g : 𝔹) := rfl
-
-omit hr in
-theorem coe_units_map_ev_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    (((Units.map (ev w).toRingHom.toMonoidHom g)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) := by
-  rw [← map_inv]; rfl
 
 theorem one_tmul_natCast_inv_mul_cancel (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳)
     (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
@@ -379,10 +326,6 @@ theorem mem_K0_of_latticeMap_stdLattice_eq {g : (M₂)ˣ}
   have h := latticeMap_inv_latticeMap g (stdLattice 𝓞v 𝕂)
   rw [hg] at h
   exact h.le
-
-theorem mem_K0_iff_latticeMap_stdLattice_eq (g : (M₂)ˣ) :
-    g ∈ K0 v ↔ latticeMap g (stdLattice 𝓞v 𝕂) = stdLattice 𝓞v 𝕂 :=
-  ⟨latticeMap_stdLattice_eq_of_mem_K0 v, mem_K0_of_latticeMap_stdLattice_eq v⟩
 
 theorem smul_stdVertex_of_mem_K0 {g : (M₂)ˣ} (hg : g ∈ K0 v) :
     g • stdVertex 𝓞v 𝕂 = stdVertex 𝓞v 𝕂 := by
@@ -590,8 +533,6 @@ local notation "ψ" => (Units.map (RingEquiv.toRingHom φ).toMonoidHom :
   (CerednikDrinfeld.CosetGraph.Loc a b (place r hr))ˣ →* (Matrix (Fin 2) (Fin 2) ((place r hr).adicCompletion ℚ))ˣ)
 
 p2m_open "QuaternionAlgebra CerednikDrinfeld P2MW.S_CerednikDrinfeld_CosetGraph_exists_iso_tree_apply_coe_eq_smul_stdVertex.CerednikDrinfeld LT.LatticeTree CerednikDrinfeld.BruhatTits"
-
-theorem coe_ψ (g : (Lv)ˣ) : ((ψ g : (M₂)ˣ) : M₂) = φ (g : Lv) := rfl
 
 theorem ψ_surjective (X : (M₂)ˣ) : ∃ g : (Lv)ˣ, ψ g = X :=
   ⟨Units.map (RingEquiv.toRingHom φ.symm).toMonoidHom X, Units.ext (φ.apply_symm_apply _)⟩
@@ -825,26 +766,3 @@ theorem solution
   exact main r Fact.out n R φ hR hφ hφR hn
 
 namespace CerednikDrinfeld p2m_export "CerednikDrinfeld" "CosetGraph.Loc CosetGraph.scalarUnits CosetGraph.level CosetGraph.Vert CosetGraph.graph gl_smul_def gl_smul_mk adjacentLattice_latticeMap VertRel tree tree_adj_iff BruhatTits.tree" namespace CosetGraph p2m_export "CerednikDrinfeld.CosetGraph" "Loc scalarUnits level Vert graph" end CerednikDrinfeld.CosetGraph
-p2m_open_scoped "CerednikDrinfeld CerednikDrinfeld.CosetGraph" in
-
-theorem CerednikDrinfeld.CosetGraph.exists_iso_tree_apply_coe_eq_smul_stdVertex
-    {a b : ℚ} {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R)
-    {r : ℕ} [Fact r.Prime] (v : HeightOneSpectrum (𝓞 ℚ)) (hv : ((r : ℕ) : 𝓞 ℚ) ∈ v.asIdeal)
-    (φ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ ≃+* Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))
-    (hφ : ∀ t : v.adicCompletion ℚ,
-      φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] t) = t • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)))
-    (hφR : ∀ x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ,
-      x ∈ Submodule.localBox R v ↔ ∀ i j, φ x i j ∈ v.adicCompletionIntegers ℚ)
-    {n : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R r) :
-    ∃ e : CerednikDrinfeld.CosetGraph.graph R v
-          (Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v).toRingHom.toMonoidHom n) ≃g
-        CerednikDrinfeld.BruhatTits.tree (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ),
-      (∀ g : (CerednikDrinfeld.CosetGraph.Loc a b v)ˣ,
-        e ((g : (CerednikDrinfeld.CosetGraph.Loc a b v)ˣ) : CerednikDrinfeld.CosetGraph.Vert R v) =
-          (Units.map φ.toRingHom.toMonoidHom g : GL (Fin 2) (v.adicCompletion ℚ)) •
-            LT.LatticeTree.stdVertex (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ)) ∧
-      (∀ γ g : (CerednikDrinfeld.CosetGraph.Loc a b v)ˣ,
-        e ((γ * g : (CerednikDrinfeld.CosetGraph.Loc a b v)ˣ) : CerednikDrinfeld.CosetGraph.Vert R v) =
-          (Units.map φ.toRingHom.toMonoidHom γ : GL (Fin 2) (v.adicCompletion ℚ)) •
-            e ((g : (CerednikDrinfeld.CosetGraph.Loc a b v)ˣ) : CerednikDrinfeld.CosetGraph.Vert R v)) :=
-  solution hR v hv φ hφ hφR hn

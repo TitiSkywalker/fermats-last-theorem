@@ -40,9 +40,6 @@ def bc {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver
     SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) fY :=
   ⟨P.1 ≫ g, by rw [Category.assoc, sq.w, ← Category.assoc, P.2]⟩
 
-theorem bc_coe {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' fX) :
-    (bc g sq P).1 = P.1 ≫ g := rfl
-
 theorem bc_injective {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} {P Q : SchemeHomOver t' fX}
     (h : bc g sq P = bc g sq Q) : P = Q := by
   apply Subtype.ext
@@ -68,16 +65,6 @@ theorem bc_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) : bc g sq 
   exact h2.symm
 
 include hmul in
-theorem bc_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' fX) :
-    bc g sq (LX.inv t' P) = LY.inv _ (bc g sq P) := by
-  have h := bc_mul g sq LX LY hmul t' (LX.inv t' P) P
-  rw [LX.inv_mul_cancel, bc_one g sq LX LY hmul] at h
-
-  have h2 := congrArg (fun z => LY.mul _ z (LY.inv _ (bc g sq P))) h
-  rw [LY.one_mul, LY.mul_assoc, RelativeGroupLaw.mul_inv_cancel, LY.mul_one] at h2
-  exact h2.symm
-
-include hmul in
 theorem bc_nsmul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (n : ℕ) (P : SchemeHomOver t' fX) :
     bc g sq (nsmulPt LX t' n P) = nsmulPt LY _ n (bc g sq P) := by
   induction n with
@@ -85,13 +72,6 @@ theorem bc_nsmul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (n : ℕ
   | succ n ih =>
     show bc g sq (LX.mul t' (nsmulPt LX t' n P) P) = LY.mul _ (nsmulPt LY _ n (bc g sq P)) (bc g sq P)
     rw [bc_mul g sq LX LY hmul, ih]
-
-omit sq in
-
-theorem factorsThrough_of_val_eq {C : Scheme.{u}} (lev : C ⟶ Y) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)}
-    (P : SchemeHomOver t₁ fY) (Q : SchemeHomOver t₂ fY) (h : P.1 = Q.1) :
-    FactorsThrough lev P → FactorsThrough lev Q := by
-  rintro ⟨P₀, hP₀⟩; exact ⟨P₀, hP₀.trans h⟩
 
 end BC
 

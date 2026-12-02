@@ -113,75 +113,15 @@ section IntegralSubgroup
 
 variable {A : Type*} [CommRing A]
 
-theorem mul_mem_integralUnitsSet (U : Subring A) {g h : GL (Fin 2) A}
-    (hg : g ∈ integralUnitsSet (U : Set A)) (hh : h ∈ integralUnitsSet (U : Set A)) :
-    g * h ∈ integralUnitsSet (U : Set A) := by
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Units.val_mul, Matrix.mul_apply]
-    exact U.sum_mem fun k _ => U.mul_mem (hg.1 i k) (hh.1 k j)
-  · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply]
-    exact U.sum_mem fun k _ => U.mul_mem (hh.2 i k) (hg.2 k j)
-
-theorem inv_mem_integralUnitsSet (U : Set A) {g : GL (Fin 2) A} (hg : g ∈ integralUnitsSet U) :
-    g⁻¹ ∈ integralUnitsSet U :=
-  ⟨hg.2, by rw [inv_inv]; exact hg.1⟩
-
 end IntegralSubgroup
-
-def semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) : Subring (SL K L v) :=
-  (HeightOneSpectrum.tensorAdicCompletionIntegersTo K L (𝓞 L) v).toRingHom.range
-
-theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
-    (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
-  ext x
-  simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
-
-theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
-    (hg : g ∈ semiLocalIntegralSet K L v) (hh : h ∈ semiLocalIntegralSet K L v) :
-    g * h ∈ semiLocalIntegralSet K L v := by
-  have h' := mul_mem_integralUnitsSet (semiLocalSubring (K := K) (L := L) v)
-    (by rw [coe_semiLocalSubring]; exact hg) (by rw [coe_semiLocalSubring]; exact hh)
-  rwa [coe_semiLocalSubring] at h'
-
-theorem inv_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g : Gsl K L v}
-    (hg : g ∈ semiLocalIntegralSet K L v) : g⁻¹ ∈ semiLocalIntegralSet K L v :=
-  inv_mem_integralUnitsSet _ hg
 
 section Dictionary
 
 variable (v : HeightOneSpectrum (𝓞 K))
 
-theorem semiLocalEval_mem_semiLocalIntegers_iff (a : FiniteAdeleRing (𝓞 L) L) :
-    semiLocalEval K L v a ∈ semiLocalIntegers K L v ↔
-      ∀ w : v.Extension (𝓞 L), a w.1 ∈ w.1.adicCompletionIntegers L := by
-  rw [semiLocalIntegers_eq_preimage, Set.mem_preimage, semiLocalHomeomorph_eq, semiLocalEval_eq,
-    AlgEquiv.apply_symm_apply, piIntegers, Set.mem_univ_pi]
-  rfl
-
 theorem semiLocalComponent_apply (h : Gfin L) (i j : Fin 2) :
     (semiLocalComponent K L v h : Matrix (Fin 2) (Fin 2) (SL K L v)) i j =
       semiLocalEval K L v ((h : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) i j) := rfl
-
-theorem semiLocalComponent_mem_iff (h : Gfin L) :
-    semiLocalComponent K L v h ∈ semiLocalIntegralSet K L v ↔
-      ∀ w : v.Extension (𝓞 L), finComponent (𝓞 L) L w.1 h ∈ localIntegralSet L w.1 := by
-  simp only [semiLocalIntegralSet, mem_integralUnitsSet, ← map_inv, semiLocalComponent_apply,
-    semiLocalEval_mem_semiLocalIntegers_iff, mem_localIntegralSet, finComponent_apply]
-  constructor
-  · rintro ⟨h1, h2⟩ w
-    exact ⟨fun i j => h1 i j w, fun i j => h2 i j w⟩
-  · intro hw
-    exact ⟨fun i j w => (hw w).1 i j, fun i j w => (hw w).2 i j⟩
-
-theorem forall_semiLocalComponent_mem_iff (h : Gfin L) :
-    (∀ v : HeightOneSpectrum (𝓞 K), semiLocalComponent K L v h ∈ semiLocalIntegralSet K L v) ↔
-      h ∈ unitFinSet L := by
-  constructor
-  · intro hh w
-    exact (semiLocalComponent_mem_iff (HeightOneSpectrum.under (𝓞 K) w) h).1 (hh _) ⟨w, rfl⟩
-  · intro hh v
-    exact (semiLocalComponent_mem_iff v h).2 fun w => hh w.1
 
 end Dictionary
 
@@ -375,9 +315,6 @@ theorem glArch_pairGL (x : Garch L × Gfin L) : glArch (𝓞 L) L (pairGL x) = x
   Matrix.GeneralLinearGroup.ext fun _ _ => rfl
 
 theorem glFin_pairGL (x : Garch L × Gfin L) : glFin (𝓞 L) L (pairGL x) = x.2 :=
-  Matrix.GeneralLinearGroup.ext fun _ _ => rfl
-
-theorem pairGL_glArch_glFin (g : Gad L) : pairGL (glArch (𝓞 L) L g, glFin (𝓞 L) L g) = g :=
   Matrix.GeneralLinearGroup.ext fun _ _ => rfl
 
 abbrev bcG : Gt K L ≃ₜ* Gad L := baseChangeGLEquiv K L

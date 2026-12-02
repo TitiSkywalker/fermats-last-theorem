@@ -58,23 +58,10 @@ theorem coordEquiv_stdBasisVec (j i : Fin 2) :
 
 def stdBasis : Module.Basis (Fin 2) 𝒪 ↥(stdFullLattice (𝒪 := 𝒪) K).1 := Module.Basis.ofEquivFun coordEquiv
 
-theorem stdBasis_repr (w : ↥(stdFullLattice (𝒪 := 𝒪) K).1) (i : Fin 2) : stdBasis.repr w i = coordEquiv w i := by
-  show (Module.Basis.ofEquivFun coordEquiv).repr w i = _
-  rw [Module.Basis.ofEquivFun_repr_apply]
-
-theorem stdBasis_apply (i : Fin 2) : stdBasis i = stdBasisVec (𝒪 := 𝒪) K i := by
-  apply stdBasis.repr.injective
-  ext j
-  rw [Module.Basis.repr_self, stdBasis_repr, coordEquiv_stdBasisVec, Finsupp.single_apply, Pi.single_apply]
-  simp only [eq_comm]
-
 variable (B : Type) [CommRing B] [Algebra 𝒪 B]
 
 def tensorBasis : Module.Basis (Fin 2) B (latticeBaseChange 𝒪 K B (stdFullLattice (𝒪 := 𝒪) K)) :=
   Algebra.TensorProduct.basis B stdBasis
-
-theorem tensorBasis_apply (i : Fin 2) : tensorBasis B i = (1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K i := by
-  rw [tensorBasis, Algebra.TensorProduct.basis_apply, stdBasis_apply]
 
 private def _root_.F2AlphaEdge.coord (i : Fin 2) : latticeBaseChange 𝒪 K B (stdFullLattice (𝒪 := 𝒪) K) →ₗ[B] B := (tensorBasis B).coord i
 
@@ -92,32 +79,6 @@ theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
   rcases eq_or_ne i j with rfl | h
   · simp
   · simp [h]
-
-omit B in
-theorem coordEquiv_smul_stdBasisVec (r : 𝒪) (j i : Fin 2) :
-    coordEquiv (r • stdBasisVec (𝒪 := 𝒪) K j) i = r * (Pi.single j 1 : Fin 2 → 𝒪) i := by
-  apply coordEquiv_eq_of
-  show r • ((Pi.single j (1 : K) : Fin 2 → K) i) = algebraMap 𝒪 K (r * (Pi.single j (1 : 𝒪) : Fin 2 → 𝒪) i)
-  rcases eq_or_ne i j with rfl | h
-  · rw [Pi.single_eq_same, Pi.single_eq_same, mul_one, Algebra.smul_def, mul_one]
-  · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne h, smul_zero, mul_zero, map_zero]
-
-theorem coord_tmul_smul_stdBasisVec (i j : Fin 2) (b : B) (r : 𝒪) :
-    coord B i (b ⊗ₜ[𝒪] (r • stdBasisVec (𝒪 := 𝒪) K j)) = if i = j then b * algebraMap 𝒪 B r else 0 := by
-  rw [coord_tmul, coordEquiv_smul_stdBasisVec]
-  rcases eq_or_ne i j with rfl | h
-  · simp
-  · simp [h]
-
-theorem eq_sum_coord (x : latticeBaseChange 𝒪 K B (stdFullLattice (𝒪 := 𝒪) K)) :
-    x = coord B 0 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0) + coord B 1 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 1) := by
-  have h := (tensorBasis B).sum_repr x
-  rw [Fin.sum_univ_two, tensorBasis_apply, tensorBasis_apply] at h
-  exact h.symm
-
-theorem inclBaseChange_tmul {M₁ M₂ : FullLattice 𝒪 K} (h : M₁.1 ≤ M₂.1) (b : B) (v : ↥M₁.1) :
-    inclBaseChange B h (b ⊗ₜ[𝒪] v) = b ⊗ₜ[𝒪] (⟨v, h v.2⟩ : ↥M₂.1) :=
-  rfl
 
 theorem eq_of_span_tmul_add_one_tmul_eq (a a' : B)
     (h : Submodule.span B {a ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 1} =
@@ -794,19 +755,6 @@ theorem point_facts (π : 𝒪) (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 
 
 omit [Fact r.Prime] [IsDomain 𝒪] in
 
-theorem algHom_ext_An (π : 𝒪) (n : ℕ) {C : Type} [CommRing C] [Algebra 𝒪 C] (f g : An 𝒪 π r n →ₐ[𝒪] C)
-    (hξ : f (xiA 𝒪 π r n) = g (xiA 𝒪 π r n)) (hη : f (etaA 𝒪 π r n) = g (etaA 𝒪 π r n)) : f = g := by
-  apply Ideal.Quotient.algHom_ext
-  apply IsLocalization.algHom_ext (Submonoid.powers (edgeQuot.discr 𝒪 π r))
-  apply Ideal.Quotient.algHom_ext
-  apply MvPolynomial.algHom_ext
-  intro i
-  fin_cases i
-  · exact hξ
-  · exact hη
-
-omit [Fact r.Prime] [IsDomain 𝒪] in
-
 def liftE (π : 𝒪) (n : ℕ) (p : (chartE 𝒪 π r).obj (An 𝒪 π r n)) : An 𝒪 π r n →ₐ[𝒪] An 𝒪 π r n :=
   Ideal.Quotient.liftₐ (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) (chartERing.lift p) (by
     intro a ha
@@ -1165,57 +1113,9 @@ theorem isPullback_of_TP (g : GL (Fin 2) K) (ξ' η' : An 𝒪 π r n) (h1 : ξ'
   exact DeligneDatum.isPullback_pullback π B g⁻¹ d
 
 omit [Fact r.Prime] [IsDomain 𝒪] [IsFractionRing 𝒪 K] in
-theorem gact_mul (B : Type) [CommRing B] [Algebra 𝒪 B] (g h : GL (Fin 2) K) (d : DeligneDatum (K := K) π B) :
-    DeligneDatum.pullback π B (g * h)⁻¹ d = DeligneDatum.pullback π B g⁻¹ (DeligneDatum.pullback π B h⁻¹ d) :=
-  (Omega.action K π).act_mul B g h d
-
-omit [Fact r.Prime] [IsDomain 𝒪] [IsFractionRing 𝒪 K] in
-theorem gact_one (B : Type) [CommRing B] [Algebra 𝒪 B] (d : DeligneDatum (K := K) π B) :
-    DeligneDatum.pullback π B (1 : GL (Fin 2) K)⁻¹ d = d :=
-  (Omega.action K π).act_one B d
-
-omit [Fact r.Prime] [IsDomain 𝒪] [IsFractionRing 𝒪 K] in
 theorem eq_gact_of_isPullback (B : Type) [CommRing B] [Algebra 𝒪 B] (g : GL (Fin 2) K) (d d' : DeligneDatum (K := K) π B)
     (h : DeligneDatum.IsPullback (K := K) (π := π) B g⁻¹ d d') : d' = DeligneDatum.pullback π B g⁻¹ d :=
   DeligneDatum.ext' (funext fun M => h M)
-
-include hdvr hπ hres hg₁ in
-
-theorem comp_eq_id_of_TP (g g' : GL (Fin 2) K) (hgg' : g' = g⁻¹)
-    (u v : An 𝒪 π r n →ₐ[𝒪] An 𝒪 π r n)
-    (hu : ∀ (B : Type) [CommRing B] [Algebra 𝒪 B] (x : An 𝒪 π r n →ₐ[𝒪] B) (d d' : DeligneDatum (K := K) π B),
-      IsECH π g₁ n d x → IsECH π g₁ n d' (x.comp u) → DeligneDatum.IsPullback (K := K) (π := π) B g⁻¹ d d')
-    (hv : ∀ (B : Type) [CommRing B] [Algebra 𝒪 B] (x : An 𝒪 π r n →ₐ[𝒪] B) (d d' : DeligneDatum (K := K) π B),
-      IsECH π g₁ n d x → IsECH π g₁ n d' (x.comp v) → DeligneDatum.IsPullback (K := K) (π := π) B g'⁻¹ d d') :
-    v.comp u = AlgHom.id 𝒪 (An 𝒪 π r n) := by
-  obtain ⟨d₀, hd₀⟩ := exists_isECH (K := K) π g₁ n hdvr hπ hres hg₁ (AlgHom.id 𝒪 (An 𝒪 π r n))
-  obtain ⟨d₁, hd₁⟩ := exists_isECH (K := K) π g₁ n hdvr hπ hres hg₁ v
-  obtain ⟨d₂, hd₂⟩ := exists_isECH (K := K) π g₁ n hdvr hπ hres hg₁ (v.comp u)
-  have h1 := eq_gact_of_isPullback π _ g' d₀ d₁ (hv _ (AlgHom.id 𝒪 _) d₀ d₁ hd₀ hd₁)
-  have h2 := eq_gact_of_isPullback π _ g d₁ d₂ (hu _ v d₁ d₂ hd₁ hd₂)
-  have h3 : d₂ = d₀ := by rw [h2, h1, ← gact_mul, hgg', mul_inv_cancel, gact_one]
-  rw [h3] at hd₂
-  obtain ⟨eξ, eη⟩ := point_eq_of_isECH hd₂ hd₀
-  exact algHom_ext_An π n _ _ eξ eη
-
-omit [IsDomain 𝒪] [IsFractionRing 𝒪 K] in
-theorem vertex_act_inv (g : GL (Fin 2) K) {v w : Vertex 𝒪 K} (h : Vertex.act g v = w) : Vertex.act g⁻¹ w = v := by
-  rw [← h, ← Vertex.act_mul, inv_mul_cancel, Vertex.act_one]
-
-include hdvr hπ hres hg₁ in
-
-theorem exists_TP (g : GL (Fin 2) K)
-    (hg : (Vertex.act g (stdVertex 𝒪 K) = stdVertex 𝒪 K ∧
-        Vertex.act g (Vertex.act g₁ (stdVertex 𝒪 K)) = Vertex.act g₁ (stdVertex 𝒪 K)) ∨
-      (Vertex.act g (stdVertex 𝒪 K) = Vertex.act g₁ (stdVertex 𝒪 K) ∧
-        Vertex.act g (Vertex.act g₁ (stdVertex 𝒪 K)) = stdVertex 𝒪 K)) :
-    ∃ ξ' η' : An 𝒪 π r n, ξ' * η' = algebraMap 𝒪 (An 𝒪 π r n) π ∧ IsUnit (ξ' ^ (r - 1) - 1) ∧ IsUnit (η' ^ (r - 1) - 1) ∧
-      TP π g₁ n g ξ' η' := by
-  rcases hg with hA | hB
-  · obtain ⟨ξ', η', h1, h2, h3, h4, -, -⟩ := transportPoint_A hdvr π hπ hres g₁ hg₁ n g hA
-    exact ⟨ξ', η', h1, h2, h3, h4⟩
-  · obtain ⟨ξ', η', h1, h2, h3, h4, -, -⟩ := transportPoint_B hdvr π hπ hres g₁ hg₁ n g hB
-    exact ⟨ξ', η', h1, h2, h3, h4⟩
 
 include hdvr hπ hres hg₁ in
 

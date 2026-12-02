@@ -167,15 +167,6 @@ theorem twistObjOfFun_val (h : Γ(X, U ⊓ pullbackChart φ i₀)) (i : Fin (N +
     (twistObjOfFun φ π m hU h).val i
       = restrictFun inf_le_right (frameUnit φ i i₀) ^ m * restrictFun (le_inf inf_le_left (le_trans inf_le_left hU)) h := rfl
 
-theorem twistObjOfFun_val_eq (g : twistObj π φ m U) : twistObjOfFun φ π m hU (g.val i₀) = g :=
-  twistObj_eq_of_val_eq φ π m hU (twistObjOfFun_val_self φ π m hU _)
-
-theorem val_self_injective : Function.Injective fun g : twistObj π φ m U => g.val i₀ :=
-  fun _ _ h => twistObj_eq_of_val_eq φ π m hU h
-
-theorem val_self_surjective : Function.Surjective fun g : twistObj π φ m U => g.val i₀ :=
-  fun h => ⟨twistObjOfFun φ π m hU h, twistObjOfFun_val_self φ π m hU h⟩
-
 theorem twistObjOfFun_add (h h' : Γ(X, U ⊓ pullbackChart φ i₀)) :
     twistObjOfFun φ π m hU (h + h') = twistObjOfFun φ π m hU h + twistObjOfFun φ π m hU h' :=
   twistObj_eq_of_val_eq φ π m hU (by rw [twistObjOfFun_val_self, twistObj.add_val, Pi.add_apply, twistObjOfFun_val_self,
@@ -234,17 +225,6 @@ theorem interI_eq_basicOpen {I : Finset (Fin (N + 1))} {i₀ : Fin (N + 1)} (hi�
     interI φ I = X.basicOpen (frameProd φ I i₀) := by
   rw [← pullbackChart_inf_interI_eq_basicOpen, eq_comm, inf_eq_right]
   exact interI_le φ hi₀
-
-theorem interI_le_basicOpen {I : Finset (Fin (N + 1))} {i₀ : Fin (N + 1)} (hi₀ : i₀ ∈ I) :
-    interI φ I ≤ X.basicOpen (frameProd φ I i₀) := le_of_eq (interI_eq_basicOpen φ hi₀)
-
-theorem basicOpen_le_interI {I : Finset (Fin (N + 1))} {i₀ : Fin (N + 1)} (hi₀ : i₀ ∈ I) :
-    X.basicOpen (frameProd φ I i₀) ≤ interI φ I := le_of_eq (interI_eq_basicOpen φ hi₀).symm
-
-theorem isAffineOpen_interI [IsAffineHom φ] {I : Finset (Fin (N + 1))} {i₀ : Fin (N + 1)} (hi₀ : i₀ ∈ I) :
-    IsAffineOpen (interI φ I) := by
-  rw [interI_eq_basicOpen φ hi₀]
-  exact (isAffineOpen_pullbackChart φ i₀).basicOpen _
 
 end AlgebraicGeometry.ProjSpace.GMSec
 
@@ -352,11 +332,6 @@ theorem dirProd_mul_invProd (a : Fin (N + 1) → ℕ) : dirProd φ I i₀ a * in
 
 theorem invProd_add (a b : Fin (N + 1) → ℕ) : invProd φ I i₀ (a + b) = invProd φ I i₀ a * invProd φ I i₀ b := by
   unfold invProd
-  rw [← Finset.prod_mul_distrib]
-  exact Finset.prod_congr rfl fun j _ => by rw [Pi.add_apply, pow_add]
-
-theorem dirProd_add (a b : Fin (N + 1) → ℕ) : dirProd φ I i₀ (a + b) = dirProd φ I i₀ a * dirProd φ I i₀ b := by
-  unfold dirProd
   rw [← Finset.prod_mul_distrib]
   exact Finset.prod_congr rfl fun j _ => by rw [Pi.add_apply, pow_add]
 
@@ -504,9 +479,6 @@ variable {I : Finset (Fin (N + 1))} {i₀ : Fin (N + 1)} (hi₀ : i₀ ∈ I)
 def PsiFun : ProjSpaceCech.GradedModule.sec ((twistGradedModule φ π).shift (m : ℤ)) I → Γ(X, Wop φ I i₀) :=
   Quotient.lift (PsiNum φ π m (i₀ := i₀)) fun _ _ h => PsiNum_eq_of_rel φ π m h
 
-theorem PsiFun_mk (x : ProjSpaceCech.GradedModule.Frac ((twistGradedModule φ π).shift (m : ℤ)) I) :
-    PsiFun φ π m (i₀ := i₀) (ProjSpaceCech.GradedModule.sec.mk _ I x) = PsiNum φ π m x := rfl
-
 theorem PsiFun_add (s t : ProjSpaceCech.GradedModule.sec ((twistGradedModule φ π).shift (m : ℤ)) I) :
     PsiFun φ π m (i₀ := i₀) (s + t) = PsiFun φ π m s + PsiFun φ π m t := by
   induction s using Quotient.inductionOn with
@@ -528,10 +500,6 @@ def Psi : ProjSpaceCech.GradedModule.sec ((twistGradedModule φ π).shift (m : �
     rw [PsiFun_smul, RingHom.id_apply, twistObj.algebraMap_smul, ← twistObjOfFun_smul]
     congr 1
     rw [restrictFun_algebraMap' π]
-
-theorem Psi_val_self (s : ProjSpaceCech.GradedModule.sec ((twistGradedModule φ π).shift (m : ℤ)) I) :
-    (Psi φ π m hi₀ s).val i₀ = PsiFun φ π m s :=
-  twistObjOfFun_val_self φ π m _ _
 
 theorem Psi_mk_val_self (x : ProjSpaceCech.GradedModule.Frac ((twistGradedModule φ π).shift (m : ℤ)) I) :
     (Psi φ π m hi₀ (ProjSpaceCech.GradedModule.sec.mk _ I x)).val i₀ = PsiNum φ π m x :=

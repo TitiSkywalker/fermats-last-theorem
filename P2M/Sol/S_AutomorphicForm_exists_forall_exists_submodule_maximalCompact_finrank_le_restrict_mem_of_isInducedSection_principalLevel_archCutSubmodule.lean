@@ -61,8 +61,6 @@ def invSubmodule (U : Subgroup (AdelicGL2 (𝓞 K) K)) : Submodule ℂ ((AdelicG
 
 def restr : ((AdelicGL2 (𝓞 K) K) → ℂ) →ₗ[ℂ] ((adelicMaximalCompact K) → ℂ) := LinearMap.funLeft ℂ ℂ (fun k : (adelicMaximalCompact K) => (k : (AdelicGL2 (𝓞 K) K)))
 
-theorem restr_apply (f : (AdelicGL2 (𝓞 K) K) → ℂ) (k : (adelicMaximalCompact K)) : restr f k = f (k : (AdelicGL2 (𝓞 K) K)) := rfl
-
 def T (r : (adelicMaximalCompact K)) : ((adelicMaximalCompact K) → ℂ) →ₗ[ℂ] ((adelicMaximalCompact K) → ℂ) := LinearMap.funLeft ℂ ℂ (fun x : (adelicMaximalCompact K) => x * r)
 
 theorem T_apply (r : (adelicMaximalCompact K)) (f : (adelicMaximalCompact K) → ℂ) (x : (adelicMaximalCompact K)) : T r f x = f (x * r) := rfl
@@ -151,8 +149,6 @@ def contK : Submodule ℂ ((adelicMaximalCompact K) → ℂ) where
   smul_mem' := fun _ _ hf => continuous_const.mul hf
 
 variable {K}
-
-theorem mem_contK {f : (adelicMaximalCompact K) → ℂ} : f ∈ contK K ↔ Continuous f := Iff.rfl
 
 theorem integrable_of_continuous {f : (adelicMaximalCompact K) → ℂ} (hf : Continuous f) : Integrable f (maximalCompactHaar K) := by
   haveI := NumberField.AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 K) K

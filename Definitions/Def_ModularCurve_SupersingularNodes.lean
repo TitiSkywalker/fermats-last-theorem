@@ -60,9 +60,6 @@ theorem jOfNode_mem (q : ℕ) (S : Finset K) (s : ↥(nodePairsOf q S)) : jOfNod
     jOfNode q S ⟨frobNodePair q a, frobNodePair_mem_nodePairsOf q ha⟩ = a :=
   frobNodePair_injective q (frobNodePair_jOfNode q S _)
 
-theorem jOfNode_injective (q : ℕ) (S : Finset K) : Function.Injective (jOfNode q S) :=
-  fun s t h => Subtype.ext (by rw [← frobNodePair_jOfNode q S s, ← frobNodePair_jOfNode q S t, h])
-
 def nodeEquiv (q : ℕ) (S : Finset K) : ↥S ≃ ↥(nodePairsOf q S) where
   toFun a := ⟨frobNodePair q a, frobNodePair_mem_nodePairsOf q a.2⟩
   invFun s := ⟨jOfNode q S s, jOfNode_mem q S s⟩
@@ -86,10 +83,6 @@ theorem widthOf_apply (q : ℕ) (S : Finset K) (e : K → ℕ) (s : ↥(nodePair
 @[simp] theorem widthOf_mk (q : ℕ) {S : Finset K} (e : K → ℕ) {a : K} (ha : a ∈ S) :
     widthOf q S e ⟨frobNodePair q a, frobNodePair_mem_nodePairsOf q ha⟩ = e a := by
   rw [widthOf_apply, jOfNode_mk q ha]
-
-theorem widthOf_nodeEquiv (q : ℕ) (S : Finset K) (e : K → ℕ) (a : ↥S) :
-    widthOf q S e (nodeEquiv q S a) = e a :=
-  widthOf_mk q e a.2
 
 end ModularCurve
 

@@ -150,17 +150,6 @@ theorem exists_heightOneSpectrum_natCast_mem (r : ℕ) (hr : r.Prime) :
     exact hr.ne_zero (by exact_mod_cast hrM)
   exact ⟨⟨M, hM.isPrime, hMbot⟩, hrM⟩
 
-theorem HeckeTower.AwayPrime.not_dvd_mul {N q q' : ℕ} [Fact q.Prime] [Fact q'.Prime]
-    (ℓ : CerednikDrinfeld.HeckeTower.AwayPrime q q') (hℓN : ¬ (ℓ.1 : ℕ) ∣ N) :
-    ¬ (ℓ.1 : ℕ) ∣ N * q * q' := by
-  have hℓ : (ℓ.1 : ℕ).Prime := ℓ.1.prop
-  intro h
-  rcases (hℓ.dvd_mul).mp h with h1 | h1
-  · rcases (hℓ.dvd_mul).mp h1 with h2 | h2
-    · exact hℓN h2
-    · exact ℓ.2.1 ((Nat.prime_dvd_prime_iff_eq hℓ (Fact.out : q.Prime)).mp h2)
-  · exact ℓ.2.2 ((Nat.prime_dvd_prime_iff_eq hℓ (Fact.out : q'.Prime)).mp h1)
-
 theorem not_dvd_mul_of_prime {ℓ N p₁ p₂ : ℕ} (hp : ℓ.Prime) (h1 : p₁.Prime) (h2 : p₂.Prime)
     (hN : ¬ ℓ ∣ N) (hne1 : ℓ ≠ p₁) (hne2 : ℓ ≠ p₂) : ¬ ℓ ∣ N * p₁ * p₂ := by
   intro h

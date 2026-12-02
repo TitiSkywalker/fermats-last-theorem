@@ -22,13 +22,6 @@ variable (K : V.OrderedAffineCover)
 
 abbrev rO {U W : V.Opens} (hle : W ≤ U) (x : Γ(V, U)) : Γ(V, W) := (V.presheaf.map (homOfLE hle).op).hom x
 
-omit [CommRing R] in
-theorem rO_rO {U U' W : V.Opens} (h₁ : W ≤ U') (h₂ : U' ≤ U) (x : Γ(V, U)) :
-    rO (V := V) h₁ (rO h₂ x) = rO (h₁.trans h₂) x := by
-  simp only [rO]
-  rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]
-  rfl
-
 def Aval {m : ℕ} (s : K.OIdx m) {c : ℕ} (u : K.OIdx c) (hu : K.ointer s ≤ K.ointer u)
     (γ : (OModulePresheaf.unit π).ocochain K c) : Γ(V, K.ointer s) :=
   rO hu (γ u)

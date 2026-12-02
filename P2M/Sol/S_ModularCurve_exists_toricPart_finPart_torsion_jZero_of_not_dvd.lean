@@ -124,9 +124,6 @@ def nTorsion (M : Type*) [AddCommGroup M] (m : ℕ) : AddSubgroup M where
     change m • (-x) = 0
     rw [neg_nsmul, hx, neg_zero]
 
-theorem mem_nTorsion {M : Type*} [AddCommGroup M] {m : ℕ} {x : M} : x ∈ nTorsion M m ↔ m • x = 0 :=
-  Iff.rfl
-
 theorem nsmul_smul_eq_zero {G M : Type*} [Monoid G] [AddCommGroup M] [DistribMulAction G M]
     (σ : G) {m : ℕ} {x : M} (hx : m • x = 0) : m • (σ • x) = 0 := by
   have h := map_nsmul (DistribSMul.toAddMonoidHom M σ) m x
@@ -283,15 +280,6 @@ def toricLocus (D : JZeroSemistableSpecialization A N q hq) : Submodule HeckeAlg
   zero_mem' := zero_mem_toricLocusSet D
   add_mem' := add_mem_toricLocusSet D
   smul_mem' := smul_mem_toricLocusSet D
-
-theorem mem_finLocus_iff (D : JZeroSemistableSpecialization A N q hq) (y : JZero (N * q)) :
-    y ∈ finLocus D ↔ PrimeToTorsion q y ∧ ∃ h : y ∈ inertiaInvariants A (N * q), D.comp ⟨y, h⟩ = 0 :=
-  Iff.rfl
-
-theorem mem_toricLocus_iff (D : JZeroSemistableSpecialization A N q hq) (y : JZero (N * q)) :
-    y ∈ toricLocus D ↔ PrimeToTorsion q y ∧ ∃ h : y ∈ inertiaInvariants A (N * q),
-      D.comp ⟨y, h⟩ = 0 ∧ GluedPic0.toPic0Pair D.nodes (D.sp ⟨y, h⟩) = 0 :=
-  Iff.rfl
 
 theorem toricLocus_le_finLocus (D : JZeroSemistableSpecialization A N q hq) :
     toricLocus D ≤ finLocus D := fun _ hy => toricLocusSet_subset_finLocusSet D hy

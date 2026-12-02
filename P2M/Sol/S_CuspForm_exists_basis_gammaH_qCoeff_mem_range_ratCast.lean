@@ -28,18 +28,6 @@ section Groups
 
 variable (N H)
 
-theorem translation_mem_GammaH : ModularGroup.T ∈ ΓH := by
-  rw [CohCarrier.mem_GammaH_iff]
-  have hT0 : ModularGroup.T ∈ Gamma0 N := by
-    rw [Gamma0_mem]
-    simp [ModularGroup.T]
-  refine ⟨hT0, ?_⟩
-  have : CohCarrier.gamma0Units N ⟨ModularGroup.T, hT0⟩ = 1 := by
-    ext
-    simp [CohCarrier.gamma0Units, Gamma0Map, ModularGroup.T]
-  rw [this]
-  exact one_mem H
-
 theorem Gamma1_le_GammaH : Gamma1 N ≤ ΓH := by
   intro A hA
   rw [Gamma1_mem] at hA
@@ -70,10 +58,6 @@ theorem GammaH_le_Gamma0' : (ΓH) ≤ Gamma0 N := CohCarrier.GammaH_le_Gamma0 H
 
 scoped instance isFiniteRelIndex_G1_GH [NeZero N] : (Γ₁ℝ).IsFiniteRelIndex ΓHℝ :=
   Subgroup.isFiniteRelIndex_of_le_right (Γ₁ℝ) (coe_le_SL (ΓH))
-
-theorem one_mem_strictPeriods_GH : (1 : ℝ) ∈ (ΓHℝ).strictPeriods := by
-  rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (translation_mem_GammaH N H)]
-  exact AddSubgroup.mem_zmultiples _
 
 omit H in
 theorem one_mem_strictPeriods_G1 : (1 : ℝ) ∈ (Γ₁ℝ).strictPeriods := by

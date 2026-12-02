@@ -94,8 +94,6 @@ def extLin : (↥(adelicMaximalCompact F) → ℂ) →ₗ[ℂ] (AdelicGL2 (𝓞 
   map_add' u u' := by funext g; simp only [ext_apply, Pi.add_apply]; ring
   map_smul' c u := by funext g; simp only [ext_apply, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
-theorem extLin_apply (u : ↥(adelicMaximalCompact F) → ℂ) : extLin F α hα s μ ν u = ext F α hα s μ ν u := rfl
-
 theorem ext_eq (u : ↥(adelicMaximalCompact F) → ℂ) (hu : Equivariant F α hα s μ ν u)
     (g b : AdelicGL2 (𝓞 F) F) (hb : b ∈ adelicBorel (𝓞 F) F) (k : ↥(adelicMaximalCompact F))
     (e : g = b * (k : AdelicGL2 (𝓞 F) F)) :

@@ -110,10 +110,6 @@ theorem continuous_and_hasCompactSupport_of_isFactorizableTestFn_impl (F : Type)
     Continuous f ∧ HasCompactSupport f :=
   ⟨continuous_of_isFactorizableTestFn F hf, hasCompactSupport_of_isFactorizableTestFn F hf⟩
 
-theorem gate_zero : Continuous (fun _ : GL (Fin 2) (AdeleRing (𝓞 F) F) => (0 : ℂ)) ∧
-    HasCompactSupport (fun _ : GL (Fin 2) (AdeleRing (𝓞 F) F) => (0 : ℂ)) :=
-  continuous_and_hasCompactSupport_of_isFactorizableTestFn_impl F _ (isFactorizableTestFn_zero F)
-
 end M4aP3B.Rows.TestFnTop
 
 end

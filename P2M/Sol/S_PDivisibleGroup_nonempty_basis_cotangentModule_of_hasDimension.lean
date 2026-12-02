@@ -213,8 +213,6 @@ noncomputable def phi : (v : ℕ) → ((Fin n → R) →ₗ[R] G.Cotangent v)
   | 1 => phiOne G hn
   | v + 2 => lift G (v + 1) (phi (v + 1))
 
-theorem phi_zero : phi G hn 0 = 0 := rfl
-theorem phi_one : phi G hn 1 = phiOne G hn := rfl
 theorem phi_succ_succ (v : ℕ) : phi G hn (v + 2) = lift G (v + 1) (phi G hn (v + 1)) := rfl
 
 theorem cotangentMap_comp_phi (v : ℕ) : (G.cotangentMap v).comp (phi G hn (v + 1)) = phi G hn v := by

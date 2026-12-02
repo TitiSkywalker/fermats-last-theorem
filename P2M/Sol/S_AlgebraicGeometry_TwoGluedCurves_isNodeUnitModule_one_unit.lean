@@ -409,16 +409,6 @@ theorem ker_le_vanishingIdeal_closure_range {T Y : Scheme.{u}} (f : T ⟶ Y) :
   ext1
   simp only [Closeds.coe_closure, Closeds.coe_top, Set.image_univ]
 
-theorem ker_le_ker_of_range_subset {T Z Y : Scheme.{u}} [IsReduced T] (i : Z ⟶ Y) [IsClosedImmersion i]
-    (f : T ⟶ Y) (hf : Set.range f.base ⊆ Set.range i.base) : i.ker ≤ f.ker := by
-  rw [ker_eq_vanishingIdeal_closure_range f]
-  refine le_trans ?_ (Scheme.IdealSheafData.vanishingIdeal_antimono
-    (T := ⟨Set.range i.base, i.isClosedEmbedding.isClosed_range⟩) ?_)
-  · rw [← Scheme.IdealSheafData.le_support_iff_le_vanishingIdeal]
-    exact i.range_subset_ker_support
-  · change closure (Set.range f.base) ⊆ Set.range i.base
-    exact closure_minimal hf i.isClosedEmbedding.isClosed_range
-
 section Setting
 
 variable {κ : Type u} [Field κ] [IsAlgClosed κ]
@@ -578,9 +568,6 @@ lemma presheaf_map_injective_of_eq {Y : Scheme.{u}} {U U' : Y.Opens} (e : U = U'
   rw [this, op_id, Y.presheaf.map_id]
   exact fun a b hab => hab
 
-lemma ker_hom_toAlgebra_flat {A R : Type u} [CommRing A] [CommRing R] (φ : A →+* R) (hφ : φ.Flat) :
-    letI := φ.toAlgebra; Module.Flat A R := hφ
-
 section OverT
 
 variable {κ : Type u} [Field κ] [IsAlgClosed κ]
@@ -625,10 +612,6 @@ noncomputable def jFst : @Quiver.Hom (pullback x h).Modules _
     ((Scheme.Modules.pushforward (curveChange i₁.1 i₁.2 h)).obj
       (SheafOfModules.unit (pullback c₁ h).ringCatSheaf)) :=
   SheafOfModules.unitToPushforwardObjUnit (curveChange i₁.1 i₁.2 h).toRingCatSheafHom
-
-omit [IsAlgClosed κ] in
-theorem jFst_app (W : (pullback x h).Opens) (m : Γ(pullback x h, W)) :
-    (jFst x i₁ h).app W m = (curveChange i₁.1 i₁.2 h).app W m := rfl
 
 theorem nodeCondition_one_iff (W : (pullback x h).Opens) (i : ι)
     (f : Γ(pullback c₁ h, (curveChange i₁.1 i₁.2 h) ⁻¹ᵁ W))

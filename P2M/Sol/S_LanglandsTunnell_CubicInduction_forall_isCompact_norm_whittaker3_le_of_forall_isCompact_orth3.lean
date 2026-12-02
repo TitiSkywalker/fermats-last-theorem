@@ -22,8 +22,6 @@ abbrev G : Type := AdelicGL 3 (𝓞 ℚ) ℚ
 noncomputable def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v => (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = ofReal r := rfl
-
 theorem realCoord_ofRealHom (r : ℝ) : realCoord (ofRealHom r) = r :=
   (InfinitePlace.Completion.ringEquivRealOfIsReal _).apply_symm_apply r
 
@@ -64,10 +62,6 @@ noncomputable def zIdele (t : ℝ) (ht : t ≠ 0) : Aˣ where
 
 noncomputable def liftMat : Matrix (Fin 3) (Fin 3) ℝ →* Matrix (Fin 3) (Fin 3) A :=
   (archMatrixInclHomN (Fin 3) ℚ).comp (ofRealHom.mapMatrix : Matrix (Fin 3) (Fin 3) ℝ →+* _).toMonoidHom
-
-theorem liftMat_apply (M : Matrix (Fin 3) (Fin 3) ℝ) (i j : Fin 3) :
-    liftMat M i j = ((ofRealHom (M i j), (1 : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j) :
-      InfiniteAdeleRing ℚ × FiniteAdeleRing (𝓞 ℚ) ℚ) := rfl
 
 noncomputable def Ψ : GL (Fin 3) ℝ →* G := Units.map liftMat
 

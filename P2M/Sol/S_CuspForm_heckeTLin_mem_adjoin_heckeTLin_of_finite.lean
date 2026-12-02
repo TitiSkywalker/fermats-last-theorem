@@ -65,23 +65,6 @@ theorem iSupIndep_Esp : iSupIndep (fun μ : I N S → ℂ => Esp S μ) := by
   refine h.mono fun μ => ?_
   exact iInf_mono fun ℓ => Module.End.eigenspace_le_maxGenEigenspace
 
-theorem exists_scalar (μ : I N S → ℂ) (x : Module.End ℂ (CuspForm (CongruenceSubgroup.Gamma0 N) 2))
-    (hx : x ∈ A₀ (N := N) S) : ∃ c : ℂ, ∀ f ∈ Esp S μ, x f = c • f := by
-  induction hx using Algebra.adjoin_induction with
-  | mem x hx =>
-    obtain ⟨ℓ, rfl⟩ := hx
-    exact ⟨μ ℓ, fun f hf => (mem_Esp S).mp hf ℓ⟩
-  | algebraMap r => exact ⟨r, fun f _ => rfl⟩
-  | add x y _ _ hx hy =>
-    obtain ⟨c, hc⟩ := hx
-    obtain ⟨d, hd⟩ := hy
-    exact ⟨c + d, fun f hf => by rw [LinearMap.add_apply, hc f hf, hd f hf, add_smul]⟩
-  | mul x y _ _ hx hy =>
-    obtain ⟨c, hc⟩ := hx
-    obtain ⟨d, hd⟩ := hy
-    refine ⟨c * d, fun f hf => ?_⟩
-    rw [Module.End.mul_apply, hd f hf, map_smul, hc f hf, smul_smul, mul_comm]
-
 abbrev P : Type := {μ : I N S → ℂ // Esp S μ ≠ ⊥}
 
 scoped instance fintypeP : Fintype (P (N := N) S) := by

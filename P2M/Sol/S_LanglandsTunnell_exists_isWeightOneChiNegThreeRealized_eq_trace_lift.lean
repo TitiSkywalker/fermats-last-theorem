@@ -118,12 +118,6 @@ theorem eq_sqrtd_or_of_sq_eq (t : R) (ht : t * t = -2) :
     rw [hb] at hre
     nlinarith [mul_self_nonneg t.re]
 
-theorem eq_one_or_of_sq_eq_one (t : R) (ht : t * t = 1) : t = 1 ∨ t = -1 := by
-  have hu : IsUnit t := isUnit_iff_exists_inv.mpr ⟨t, ht⟩
-  rcases units_coe_eq_one_or hu.unit with h | h
-  · exact Or.inl (by simpa using h)
-  · exact Or.inr (by simpa using h)
-
 section red
 
 variable (red : R →+* ZMod 3)

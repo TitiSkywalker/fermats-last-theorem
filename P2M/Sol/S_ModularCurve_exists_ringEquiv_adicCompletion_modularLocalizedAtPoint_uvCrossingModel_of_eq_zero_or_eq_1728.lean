@@ -70,21 +70,9 @@ def anh (i : Fin 6) (t : F) : F :=
   | 4 => t * (16 * t - 1)⁻¹
   | 5 => (16 * t - 1) * (256 * t)⁻¹
 
-def τs : Fin 6 → Fin 6
-  | 0 => 1 | 1 => 0 | 2 => 3 | 3 => 2 | 4 => 5 | 5 => 4
-
-def τi : Fin 6 → Fin 6
-  | 0 => 2 | 1 => 5 | 2 => 0 | 3 => 4 | 4 => 3 | 5 => 1
-
-def jexpr (t : F) : F := (256 * t ^ 2 - 16 * t + 1) ^ 3 / (t ^ 2 * (16 * t - 1) ^ 2)
-
 theorem map_anh {F' φ : Type*} [Field F'] [FunLike φ F F'] [RingHomClass φ F F']
     (f : φ) (i : Fin 6) (t : F) : f (anh i t) = anh i (f t) := by
   fin_cases i <;> simp [anh, map_sub, map_inv₀, map_mul, map_ofNat, map_one]
-
-theorem map_jexpr {F' φ : Type*} [Field F'] [FunLike φ F F'] [RingHomClass φ F F']
-    (f : φ) (t : F) : f (jexpr t) = jexpr (f t) := by
-  simp [jexpr, map_sub, map_div₀, map_mul, map_ofNat, map_one, map_pow, map_add]
 
 variable [CharZero F] {t : F}
 
@@ -336,30 +324,6 @@ theorem iterate_eq_self_of_restrict {S : Subring LQ} {K : IntermediateField ℚ 
       exact Subtype.ext (ih z)
   exact Subtype.ext ((hn e z).trans (by rw [hσe]))
 
-omit [Fact q.Prime] [CharP k q] in
-
-theorem level_two_value_cases_1728 (hq : 5 ≤ q) [Fact q.Prime] [CharP k q] (l : k)
-    (hla : (1728 : k) * ((16 * l) ^ 2 * (16 * l - 1) ^ 2) = 256 * ((16 * l) ^ 2 - 16 * l + 1) ^ 3) :
-    16 * l = -1 ∨ 32 * l = 1 ∨ 8 * l = 1 := by
-  have h2 : (2 : k) ≠ 0 := by
-    rw [show (2 : k) = ((2 : ℕ) : k) by norm_cast, Ne, CharP.cast_eq_zero_iff k q]
-    intro h; have := Nat.le_of_dvd (by norm_num) h; omega
-  have key : (64 : k) * ((16 * l + 1) ^ 2 * ((16 * l - 2) ^ 2 * (32 * l - 1) ^ 2)) = 0 := by
-    linear_combination (-1 : k) * hla
-  have h64 : (64 : k) ≠ 0 := by
-    have : (64 : k) = 2 ^ 6 := by norm_num
-    rw [this]; exact pow_ne_zero _ h2
-  rcases mul_eq_zero.mp key with h | h
-  · exact absurd h h64
-  rcases mul_eq_zero.mp h with h | h
-  · left; linear_combination (pow_eq_zero_iff (n := 2) (by norm_num)).mp h
-  rcases mul_eq_zero.mp h with h | h
-  · right; right
-    have h' := (pow_eq_zero_iff (n := 2) (by norm_num)).mp h
-    have : (2 : k) * (8 * l - 1) = 0 := by linear_combination h'
-    exact sub_eq_zero.mp ((mul_eq_zero.mp this).resolve_left h2)
-  · right; left; linear_combination (pow_eq_zero_iff (n := 2) (by norm_num)).mp h
-
 end Order
 
 section Eigen
@@ -589,33 +553,6 @@ theorem stepA_dvr (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fa
     rw [map_natCast, CharP.cast_eq_zero]
   · exact h
 
-theorem stepA_uniformizer (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fact q.Prime] [CharP k q]
-    [FiniteDimensional ℚ K] :
-    ∃ ϖ : ↥(coeffSubring A K), Irreducible ϖ ∧ (∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d) ∧
-      ∃ (e : ℕ) (ε : ↥(coeffSubring A K)), 1 ≤ e ∧ IsUnit ε ∧ ((q : ℕ) : ↥(coeffSubring A K)) = ϖ ^ e * ε := by
-  classical
-  haveI := stepA_dvr red K q
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible ↥(coeffSubring A K)
-  have hker : ∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d := by
-    intro c
-    have h1 : redRestrict red K c = 0 ↔ ¬ IsUnit c := by
-      rw [isUnit_coeffSubring_iff red K q c, not_not]
-    rw [h1, ← mem_nonunits_iff, ← IsLocalRing.mem_maximalIdeal, hϖ.maximalIdeal_eq, Ideal.mem_span_singleton]
-    exact Iff.rfl
-  refine ⟨ϖ, hϖ, hker, ?_⟩
-  have hq0 : ((q : ℕ) : ↥(coeffSubring A K)) ≠ 0 := by
-    intro h
-    have := congrArg (fun z : ↥(coeffSubring A K) => (z : Qb)) h
-    push_cast at this
-    exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-  obtain ⟨n, u, hn⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hq0 hϖ
-  refine ⟨n, u, ?_, u.isUnit, by rw [hn, mul_comm]⟩
-  by_contra hlt
-  have hn0 : n = 0 := by omega
-  rw [hn0, pow_zero, mul_one] at hn
-  have hu : IsUnit ((q : ℕ) : ↥(coeffSubring A K)) := hn ▸ u.isUnit
-  exact ((isUnit_coeffSubring_iff red K q _).mp hu) (by rw [map_natCast, CharP.cast_eq_zero])
-
 end RedLemmas
 p2m_reactivate "P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocalizedAtPoint_uvCrossingModel_of_eq_zero_or_eq_1728.ModularCurve.Ws30HeadGlue P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocalizedAtPoint_uvCrossingModel_of_eq_zero_or_eq_1728.ModularCurve"
 
@@ -668,73 +605,7 @@ p2m_reactivate "P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocal
 section Crossing
 variable {W : Type*} [CommRing W] [IsLocalRing W] (π : W)
 
-omit [IsLocalRing W] in
-theorem const_eq_algebraMap' (w : W) : const π w = algebraMap W (UVCrossingModel W π) w := rfl
-
-omit [IsLocalRing W] in
-theorem const_sub' (a b : W) : const π (a - b) = const π a - const π b := map_sub (UVCrossingModel.constHom π) a b
-
-theorem exists_residueHom (hπu : ¬ IsUnit π) :
-    ∃ ρ : UVCrossingModel W π →+* ResidueField W,
-      (∀ w, ρ (const π w) = residue W w) ∧ ρ (U π) = 0 ∧ ρ (V π) = 0 := by
-  have hker : ∀ f ∈ uvCrossingIdeal W π, ((residue W).comp MvPowerSeries.constantCoeff) f = 0 := by
-    intro f hf
-    obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.mp hf
-    have hP : MvPowerSeries.constantCoeff (MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C π :
-        MvPowerSeries (Fin 2) W) = -π := by
-      rw [map_sub, map_mul, MvPowerSeries.constantCoeff_X, zero_mul, MvPowerSeries.constantCoeff_C, zero_sub]
-    rw [RingHom.comp_apply, map_mul, hP, map_mul, map_neg, (residue_eq_zero_iff π).mpr
-      ((mem_maximalIdeal π).mpr hπu), neg_zero, mul_zero]
-  refine ⟨Ideal.Quotient.lift _ _ hker, fun w => ?_, ?_, ?_⟩
-  · show Ideal.Quotient.lift _ _ hker (Ideal.Quotient.mk _ (MvPowerSeries.C w)) = _
-    rw [Ideal.Quotient.lift_mk, RingHom.comp_apply, MvPowerSeries.constantCoeff_C]
-  · show Ideal.Quotient.lift _ _ hker (Ideal.Quotient.mk _ (MvPowerSeries.X 0)) = _
-    rw [Ideal.Quotient.lift_mk, RingHom.comp_apply, MvPowerSeries.constantCoeff_X, map_zero]
-  · show Ideal.Quotient.lift _ _ hker (Ideal.Quotient.mk _ (MvPowerSeries.X 1)) = _
-    rw [Ideal.Quotient.lift_mk, RingHom.comp_apply, MvPowerSeries.constantCoeff_X, map_zero]
-
 variable [IsLocalRing (UVCrossingModel W π)]
-
-theorem mem_maximalIdeal_iff_of_residueHom (ρ : UVCrossingModel W π →+* ResidueField W)
-    (hρ : ∀ w, ρ (const π w) = residue W w) (z : UVCrossingModel W π) :
-    z ∈ maximalIdeal (UVCrossingModel W π) ↔ ρ z = 0 := by
-  have hsurj : Function.Surjective ρ := by
-    intro r
-    obtain ⟨w, rfl⟩ := residue_surjective r
-    exact ⟨const π w, hρ w⟩
-  have hmax : (RingHom.ker ρ).IsMaximal := RingHom.ker_isMaximal_of_surjective ρ hsurj
-  rw [← eq_maximalIdeal hmax, RingHom.mem_ker]
-
-theorem U_mem_maximalIdeal (hπu : ¬ IsUnit π) : U π ∈ maximalIdeal (UVCrossingModel W π) := by
-  obtain ⟨ρ, hρ, hU, -⟩ := exists_residueHom π hπu
-  exact (mem_maximalIdeal_iff_of_residueHom π ρ hρ _).mpr hU
-
-theorem V_mem_maximalIdeal (hπu : ¬ IsUnit π) : V π ∈ maximalIdeal (UVCrossingModel W π) := by
-  obtain ⟨ρ, hρ, -, hV⟩ := exists_residueHom π hπu
-  exact (mem_maximalIdeal_iff_of_residueHom π ρ hρ _).mpr hV
-
-theorem const_mem_maximalIdeal_iff (hπu : ¬ IsUnit π) (w : W) :
-    const π w ∈ maximalIdeal (UVCrossingModel W π) ↔ w ∈ maximalIdeal W := by
-  obtain ⟨ρ, hρ, -, -⟩ := exists_residueHom π hπu
-  rw [mem_maximalIdeal_iff_of_residueHom π ρ hρ, hρ, residue_eq_zero_iff]
-
-theorem exists_sub_const_mem_maximalIdeal (hπu : ¬ IsUnit π) (z : UVCrossingModel W π) :
-    ∃ w : W, z - const π w ∈ maximalIdeal (UVCrossingModel W π) := by
-  obtain ⟨ρ, hρ, -, -⟩ := exists_residueHom π hπu
-  obtain ⟨w, hw⟩ := residue_surjective (ρ z)
-  exact ⟨w, (mem_maximalIdeal_iff_of_residueHom π ρ hρ _).mpr (by rw [map_sub, hρ, hw, sub_self])⟩
-
-theorem map_sub_self_mem_maximalIdeal (hπu : ¬ IsUnit π) (τ : UVCrossingModel W π ≃+* UVCrossingModel W π)
-    (hτ : ∀ w, τ (const π w) = const π w) (z : UVCrossingModel W π) :
-    τ z - z ∈ maximalIdeal (UVCrossingModel W π) := by
-  obtain ⟨w, hw⟩ := exists_sub_const_mem_maximalIdeal π hπu z
-  have h1 : τ (z - const π w) ∈ maximalIdeal (UVCrossingModel W π) := by
-    rw [mem_maximalIdeal, mem_nonunits_iff] at hw ⊢
-    exact fun h => hw ((isUnit_map_iff (τ : UVCrossingModel W π →+* UVCrossingModel W π) _).mp
-      (by exact h))
-  have : τ z - z = τ (z - const π w) - (z - const π w) := by rw [map_sub, hτ]; ring
-  rw [this]
-  exact sub_mem h1 hw
 
 end Crossing
 p2m_reactivate "P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocalizedAtPoint_uvCrossingModel_of_eq_zero_or_eq_1728.ModularCurve.Ws30HeadGlue P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocalizedAtPoint_uvCrossingModel_of_eq_zero_or_eq_1728.ModularCurve"
@@ -742,38 +613,12 @@ p2m_reactivate "P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocal
 section Adic
 variable {R : Type*} [CommRing R] (I : Ideal R)
 
-theorem not_isUnit_of_of_mem (hI : I ≠ ⊤) {s : R} (hs : s ∈ I) : ¬ IsUnit (AdicCompletion.of I R s) := by
-  intro hu
-  have h1 := hu.map (AdicCompletion.evalₐ I 1)
-  rw [AdicCompletion.evalₐ_of, Ideal.Quotient.eq_zero_iff_mem.mpr (by rwa [pow_one]), isUnit_zero_iff,
-    Ideal.Quotient.zero_eq_one_iff, pow_one] at h1
-  exact hI h1
-
-theorem evalₐ_iterate_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → AdicCompletion I R)
-    (hĝ : ∀ (n : ℕ) (x : AdicCompletion I R) (z : R), Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x →
-      AdicCompletion.evalₐ I n (ĝ x) = Ideal.Quotient.mk (I ^ n) (g z))
-    (m n : ℕ) (x : AdicCompletion I R) (z : R) (hz : Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x) :
-    AdicCompletion.evalₐ I n (ĝ^[m] x) = Ideal.Quotient.mk (I ^ n) (g^[m] z) := by
-  induction m with
-  | zero => simpa using hz.symm
-  | succ m ih =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-    exact hĝ n _ _ ih.symm
-
 theorem of_eq_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → AdicCompletion I R)
     (hĝ : ∀ (n : ℕ) (x : AdicCompletion I R) (z : R), Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x →
       AdicCompletion.evalₐ I n (ĝ x) = Ideal.Quotient.mk (I ^ n) (g z)) (s : R) :
     ĝ (AdicCompletion.of I R s) = AdicCompletion.of I R (g s) :=
   AdicCompletion.ext_evalₐ fun n => by
     rw [hĝ n _ s (AdicCompletion.evalₐ_of I n s).symm, AdicCompletion.evalₐ_of]
-
-theorem iterate_eq_self_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → AdicCompletion I R)
-    (hĝ : ∀ (n : ℕ) (x : AdicCompletion I R) (z : R), Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x →
-      AdicCompletion.evalₐ I n (ĝ x) = Ideal.Quotient.mk (I ^ n) (g z))
-    (e : ℕ) (hge : ∀ z, g^[e] z = z) (x : AdicCompletion I R) : ĝ^[e] x = x :=
-  AdicCompletion.ext_evalₐ fun n => by
-    obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ I n x)
-    rw [evalₐ_iterate_of_levelwise I g ĝ hĝ e n x z hz, hge, hz]
 
 end Adic
 p2m_reactivate "P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocalizedAtPoint_uvCrossingModel_of_eq_zero_or_eq_1728.ModularCurve.Ws30HeadGlue P2MW.S_ModularCurve_exists_ringEquiv_adicCompletion_modularLocalizedAtPoint_uvCrossingModel_of_eq_zero_or_eq_1728.ModularCurve"

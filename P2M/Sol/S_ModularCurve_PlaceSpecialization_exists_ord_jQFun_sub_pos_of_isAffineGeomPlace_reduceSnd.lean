@@ -29,9 +29,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring 𝕂}
 noncomputable def jBarN (N : ℕ) [NeZero N] : modularFunctionFieldBar N :=
   ⟨coeffEmb 𝕂 jq, coeffEmb_mem_laurentBaseChange 𝕂 (modularFunctionField_le_full N (jq_mem N))⟩
 
-theorem heckeAlphaBar_jBarN : heckeAlphaBar 𝕂 N q (jBarN N) = jFun N q :=
-  Subtype.ext (coe_heckeAlphaBar N q _)
-
 theorem heckeBetaBar_jBarN : heckeBetaBar 𝕂 N q (jBarN N) = jQFun N q := by
   apply Subtype.ext
   rw [coe_heckeBetaBar]

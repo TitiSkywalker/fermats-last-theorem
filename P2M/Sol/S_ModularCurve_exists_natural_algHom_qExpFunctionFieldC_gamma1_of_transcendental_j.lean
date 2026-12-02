@@ -119,13 +119,6 @@ theorem natCard_torsion_of_isAlgClosed {k Ω : Type*} [Field k] [Field Ω] [Alge
   change N • Q = 0 ↔ ((N : ℤ)) • Q = 0
   rw [natCast_zsmul]
 
-theorem natCard_torsion_eq_of_addEquiv {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-    (e : A ≃+ B) (N : ℕ) : Nat.card {P : A // N • P = 0} = Nat.card {Q : B // N • Q = 0} := by
-  refine Nat.card_congr ⟨fun P => ⟨e P.1, by rw [← map_nsmul, P.2, map_zero]⟩,
-    fun Q => ⟨e.symm Q.1, by rw [← map_nsmul, Q.2, map_zero]⟩, fun P => ?_, fun Q => ?_⟩
-  · exact Subtype.ext (e.symm_apply_apply P.1)
-  · exact Subtype.ext (e.apply_symm_apply Q.1)
-
 theorem mem_range_of_fixed {Ω : Type u} [Field Ω] {L : Type v} [Field L] [Algebra Ω L]
     [IsAlgClosure Ω L] (α : L) (p : Polynomial Ω) (hsep : p.Separable)
     (hroot : (p.map (algebraMap Ω L)).IsRoot α)
@@ -229,12 +222,6 @@ theorem map_symm_map (σ : Ω ≃ₐ[k] Ω) (P : (E.baseChange Ω).toAffine.Poin
     Point.map ((σ.symm : Ω ≃ₐ[k] Ω) : Ω →ₐ[k] Ω) (Point.map (σ : Ω →ₐ[k] Ω) P) = P := by
   rw [Point.map_map]
   exact map_eq_self_of_forall (fun z => σ.symm_apply_apply z) P
-
-omit [IsScalarTower K k Ω] in
-theorem map_map_symm (σ : Ω ≃ₐ[k] Ω) (P : (E.baseChange Ω).toAffine.Point) :
-    Point.map (σ : Ω →ₐ[k] Ω) (Point.map ((σ.symm : Ω ≃ₐ[k] Ω) : Ω →ₐ[k] Ω) P) = P := by
-  rw [Point.map_map]
-  exact map_eq_self_of_forall (fun z => σ.apply_symm_apply z) P
 
 include hP₀ hstab htrans in
 

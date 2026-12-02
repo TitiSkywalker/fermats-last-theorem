@@ -80,28 +80,6 @@ theorem ker_le_of_pow_smul {𝓞 : Type u} [CommRing 𝓞] {M D A : Type*} [AddC
   obtain ⟨y, rfl⟩ := (hπker x).1 hx
   exact hη y
 
-theorem algHom_eq_of_eval_comp_eq (p : ℕ) [Fact p.Prime] {B C S M : Type*} [CommRing B]
-    [Bialgebra (ZMod p) B] [CommRing C] [Bialgebra (ZMod p) C] [CommRing S] [Algebra (ZMod p) S]
-    [AddCommGroup M]
-    (hinj : ∀ f g : B →ₐ[ZMod p] S,
-      Deformation.DieudonneModule.eval (ZMod p) p f = Deformation.DieudonneModule.eval (ZMod p) p g →
-        f = g)
-    (q : B →ₐc[ZMod p] C) (hq : Surjective q)
-    (π : M →+ Deformation.DieudonneModule (ZMod p) p B) (hπ : Surjective π)
-    (f f' : C →ₐ[ZMod p] S)
-    (h : (Deformation.DieudonneModule.eval (ZMod p) p (f.comp (q : B →ₐ[ZMod p] C))).comp π =
-      (Deformation.DieudonneModule.eval (ZMod p) p (f'.comp (q : B →ₐ[ZMod p] C))).comp π) :
-    f = f' := by
-  have h1 : Deformation.DieudonneModule.eval (ZMod p) p (f.comp (q : B →ₐ[ZMod p] C)) =
-      Deformation.DieudonneModule.eval (ZMod p) p (f'.comp (q : B →ₐ[ZMod p] C)) := by
-    refine AddMonoidHom.ext fun z => ?_
-    obtain ⟨x, rfl⟩ := hπ z
-    exact DFunLike.congr_fun h x
-  have h2 := hinj _ _ h1
-  refine AlgHom.ext fun c => ?_
-  obtain ⟨b, rfl⟩ := hq c
-  exact DFunLike.congr_fun h2 b
-
 theorem eval_comp_level_succ (p : ℕ) [Fact p.Prime] {S M : Type*} [CommRing S] [Algebra (ZMod p) S]
     [AddCommGroup M]
     (G Gc : ℕ → Type v) [∀ v, CommRing (G v)] [∀ v, Bialgebra (ZMod p) (G v)]

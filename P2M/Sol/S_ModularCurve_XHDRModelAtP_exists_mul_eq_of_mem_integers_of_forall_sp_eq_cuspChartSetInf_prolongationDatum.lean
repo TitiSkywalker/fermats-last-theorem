@@ -61,35 +61,6 @@ private theorem _root_.Ws47.OrderH1.residue_eq_zero_iff (R : RegularProlongation
 
 p2m_export "Ws47.OrderH1" "residue_eq_zero_iff"
 
-theorem integers_eq_of_le {Fb₂ : Type*} [Field Fb₂] [Algebra (ResidueField A) Fb₂]
-    (S : RegularProlongation A F Fb) (T : RegularProlongation A F Fb₂)
-    (h : S.integers ≤ T.integers) : S.integers = T.integers := by
-  refine le_antisymm h ?_
-  intro y hyT
-  by_contra hyS
-  have hy0 : y ≠ 0 := fun h0 => hyS (h0 ▸ zero_mem _)
-  have hyiS : y⁻¹ ∈ S.integers := (S.integers.mem_or_inv_mem y).resolve_left hyS
-  obtain ⟨c, hcy, hres⟩ := S.exists_smul_mem y hy0
-  have hc0 : c ≠ 0 := S.smul_const_ne_zero hcy hres
-  have hcy0 : c • y ≠ 0 := smul_ne_zero hc0 hy0
-  have hunit : IsUnit (⟨c • y, hcy⟩ : S.integers) := S.isUnit_of_residue_ne_zero hres
-  have hcyiS : (c • y)⁻¹ ∈ S.integers := (isUnit_mk_iff S.integers hcy hcy0).mp hunit
-  have hcS : algebraMap L F c ∈ S.integers := by
-    have e : algebraMap L F c = (c • y) * y⁻¹ := by
-      rw [Algebra.smul_def, mul_assoc, mul_inv_cancel₀ hy0, mul_one]
-    rw [e]; exact mul_mem hcy hyiS
-  have hcA : c ∈ A := (S.algebraMap_mem_iff c).mp hcS
-  have hciT : algebraMap L F c⁻¹ ∈ T.integers := by
-    have e : algebraMap L F c⁻¹ = y * (c • y)⁻¹ := by
-      rw [Algebra.smul_def, mul_inv, ← mul_assoc, mul_comm y, mul_assoc, mul_inv_cancel₀ hy0, mul_one, map_inv₀]
-    rw [e]; exact mul_mem hyT (h hcyiS)
-  have hciA : c⁻¹ ∈ A := (T.algebraMap_mem_iff c⁻¹).mp hciT
-  have hciS : algebraMap L F c⁻¹ ∈ S.integers := (S.algebraMap_mem_iff c⁻¹).mpr hciA
-  apply hyS
-  have e : y = algebraMap L F c⁻¹ * (c • y) := by
-    rw [Algebra.smul_def, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hc0, map_one, one_mul]
-  rw [e]; exact mul_mem hciS hcy
-
 end Ws47.OrderH1
 
 namespace Ws47
@@ -143,50 +114,6 @@ theorem mem_of_monic {E : Type*} [Field E] (O : ValuationSubring E) {T : Type*} 
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
   rw [← hy]
   exact y.2
-
-theorem residue_mem_of_monic {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fb : Type*} [Field Fb] [Algebra (ResidueField A) Fb] {k : Type*} [Field k] [Algebra k Fb]
-    (R : RegularProlongation A F Fb) (v : Place k Fb) {T : Type*} [CommRing T] (g : T →+* F)
-    (hgI : ∀ t, g t ∈ R.integers) (hgv : ∀ t, (R.residue ⟨g t, hgI t⟩ : Fb) ∈ v.toValuationSubring)
-    {x : F} (hx : x ∈ R.integers) {p : Polynomial T} (hp : p.Monic) (hroot : Polynomial.eval₂ g x p = 0) :
-    (R.residue ⟨x, hx⟩ : Fb) ∈ v.toValuationSubring := by
-  let g₁ : T →+* R.integers := g.codRestrict R.integers hgI
-  have h2 : (R.integers.subtype).comp g₁ = g := RingHom.ext fun t => rfl
-  have h1 : Polynomial.eval₂ g₁ ⟨x, hx⟩ p = 0 := by
-    apply Subtype.ext
-    show R.integers.subtype (Polynomial.eval₂ g₁ ⟨x, hx⟩ p) = 0
-    rw [Polynomial.hom_eval₂, h2]
-    exact hroot
-  have h3 : Polynomial.eval₂ (R.residue.comp g₁) (R.residue ⟨x, hx⟩) p = 0 := by
-    rw [← Polynomial.hom_eval₂, h1, map_zero]
-  exact mem_of_monic v.toValuationSubring (R.residue.comp g₁) hgv hp h3
-
-theorem inv_mem_of_ord_le_zero {K F : Type*} [Field K] [Field F] [Algebra K F] (W : Place K F) {x : F}
-    (hx0 : x ≠ 0) (h : W.ord x ≤ 0) : x⁻¹ ∈ W.toValuationSubring := by
-  rcases W.toValuationSubring.mem_or_inv_mem x with hx | hx
-  ·
-    have hle : W.adicValuation x ≤ 1 := by
-      rw [show x = ((⟨x, hx⟩ : W.toValuationSubring) : F) from rfl, W.adicValuation_coe]
-      exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _
-    have hne : W.adicValuation x ≠ 0 := W.adicValuation_ne_zero hx0
-    have hge : 0 ≤ W.ord x := by
-      unfold Place.ord
-      have : WithZero.log (W.adicValuation x) ≤ 0 := by
-        rw [WithZero.log_le_iff_le_exp hne, WithZero.exp_zero]; exact hle
-      omega
-    have h0 : W.ord x = 0 := le_antisymm h hge
-    have hval : W.adicValuation x = 1 := by
-      unfold Place.ord at h0
-      have hlog : WithZero.log (W.adicValuation x) = 0 := by omega
-      rw [← WithZero.exp_log hne, hlog, WithZero.exp_zero]
-    have hu : IsUnit (⟨x, hx⟩ : W.toValuationSubring) := (W.adicValuation_coe_eq_one_iff ⟨x, hx⟩).mp hval
-    obtain ⟨b, hb⟩ := hu.exists_right_inv
-    have hb' : x * (b : F) = 1 := by
-      have := congrArg (fun t : W.toValuationSubring => (t : F)) hb
-      simpa using this
-    rw [← eq_inv_of_mul_eq_one_right hb']
-    exact b.2
-  · exact hx
 
 end Ws47.D3a
 
@@ -263,27 +190,6 @@ theorem hasValue_pow {K F : Type*} [Field K] [Field F] [Algebra K F] (u : Place 
   | zero => rw [pow_zero, pow_zero]; exact u.hasValue_one
   | succ n ih => rw [pow_succ, pow_succ]; exact ih.mul h
 
-theorem exists_hasValue (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ)
-    (W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) {g : ↥(xHFunctionFieldBar M H)}
-    (hg : g ∈ W.toValuationSubring) : ∃ c : AlgebraicClosure ℚ, W.HasValue g c := by
-  haveI : IsCurveOver (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) :=
-    (ModularCurve.isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField (AlgebraicClosure ℚ) M H).1
-  have h1 : Module.finrank (AlgebraicClosure ℚ) W.ResidueField = 1 := IsCurveOver.deg_eq_one_of_isAlgClosed W
-  have hsurj : Function.Surjective (algebraMap (AlgebraicClosure ℚ) W.ResidueField) := by
-    intro x
-    obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (1 : W.ResidueField) one_ne_zero).mp h1 x
-    exact ⟨c, by rw [Algebra.algebraMap_eq_smul_one]; exact hc⟩
-  obtain ⟨c, hc, -⟩ := W.exists_hasValue_of_surjective hsurj hg
-  exact ⟨c, hc⟩
-
-theorem coeffMap_qExpand {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (N : ℕ) [NeZero N]
-    (g : LaurentSeries R) : coeffMap f (qExpand R N g) = qExpand S N (coeffMap f g) := by
-  ext k
-  by_cases hk : (N : ℤ) ∣ k
-  · obtain ⟨m, rfl⟩ := hk
-    rw [coeffMap_coeff, qExpand_coeff_mul, qExpand_coeff_mul, coeffMap_coeff]
-  · rw [coeffMap_coeff, qExpand_coeff_of_not_dvd (N := N) g hk, qExpand_coeff_of_not_dvd (N := N) (coeffMap f g) hk, map_zero]
-
 end Ws47.D3dH
 namespace Ws47
 namespace D3d
@@ -298,17 +204,8 @@ variable {A : ValuationSubring (AlgebraicClosure ℚ)}
 
 attribute [local instance] instA
 
-theorem mem_ipc_iff (x' b : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) :
-    b ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x') ↔ IsIntegral ↥(Algebra.adjoin ↥A ({x'⁻¹} : Set ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)))) b := Iff.rfl
-
 theorem ipc_mul {x' b c : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))} (hb : b ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x')) (hc : c ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x')) : b * c ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x') :=
   IsIntegral.mul hb hc
-
-theorem ipc_sub {x' b c : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))} (hb : b ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x')) (hc : c ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x')) : b - c ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x') :=
-  IsIntegral.sub hb hc
-
-theorem ipc_pow {x' b : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))} (hb : b ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x')) (n : ℕ) : b ^ n ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x') :=
-  IsIntegral.pow hb n
 
 theorem ipc_zero (x' : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : (0 : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x') := isIntegral_zero
 

@@ -709,10 +709,6 @@ theorem map_val_liftI (P : PowerSeries ℂ) (h : ∀ n, IsIntegral ℤ (P.coeff 
     (liftI P h).map (algebraMap ℤ̄ ℂ) = P := by
   ext n; rw [PowerSeries.coeff_map, liftI, PowerSeries.coeff_mk]; rfl
 
-theorem coeff_liftI (P : PowerSeries ℂ) (h : ∀ n, IsIntegral ℤ (P.coeff n)) (n : ℕ) :
-    ((PowerSeries.coeff n (liftI P h) : ℤ̄) : ℂ) = P.coeff n := by
-  rw [liftI, PowerSeries.coeff_mk]
-
 def liftT (c u : ℤ̄) (r : ℕ) (F : PowerSeries ℤ̄) : PowerSeries ℤ̄ :=
   PowerSeries.mk fun n => c * u ^ (r * n) * PowerSeries.coeff n F
 

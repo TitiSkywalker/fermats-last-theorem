@@ -33,10 +33,6 @@ theorem algebraMap_smul_mem (L : Submodule R (Fin 2 → K)) {x : Fin 2 → K} (h
 def T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) : Matrix (Fin 2) (Fin 2) K :=
   algebraMap R K ϖ ^ i • Y.map (algebraMap R K)
 
-theorem T_eq_map (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
-    T (K := K) ϖ Y i = (ϖ ^ i • Y).map (algebraMap R K) := by
-  ext a b; simp [T, Matrix.map_apply, Matrix.smul_apply, map_mul, map_pow]
-
 theorem trace_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
     (T (K := K) ϖ Y i).trace = algebraMap R K (ϖ ^ i * Y.trace) := by
   simp only [T, Matrix.trace_fin_two, Matrix.smul_apply, Matrix.map_apply, map_add, map_mul, map_pow, smul_eq_mul]
@@ -47,10 +43,6 @@ theorem det_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
   simp only [T, Matrix.det_fin_two, Matrix.smul_apply, Matrix.map_apply, map_sub, map_mul, map_pow, smul_eq_mul]
   ring
 
-theorem T_succ (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
-    T (K := K) ϖ Y (i + 1) = algebraMap R K ϖ • T ϖ Y i := by
-  simp only [T, pow_succ, smul_smul, mul_comm]
-
 def dOne (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) : R := 1 + ϖ ^ i * Y.trace + ϖ ^ (2 * i) * Y.det
 
 theorem det_one_add_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
@@ -59,11 +51,6 @@ theorem det_one_add_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
     Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0),
     Matrix.trace_fin_two, map_add, map_mul, map_pow, map_sub, map_one, smul_eq_mul]
   ring
-
-theorem T_mulVec_T_mulVec_mem (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) (L : Submodule R (Fin 2 → K))
-    {x : Fin 2 → K} (hx : x ∈ L) (hTx : T ϖ Y i *ᵥ x ∈ L) : T ϖ Y i *ᵥ (T (K := K) ϖ Y i *ᵥ x) ∈ L := by
-  rw [mulVec_mulVec_self, trace_T, det_T]
-  exact L.sub_mem (algebraMap_smul_mem L hTx _) (algebraMap_smul_mem L hx _)
 
 end General
 

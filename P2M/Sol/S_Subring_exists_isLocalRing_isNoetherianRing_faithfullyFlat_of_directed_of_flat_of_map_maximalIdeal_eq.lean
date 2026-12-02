@@ -144,9 +144,6 @@ def initIdeal (h𝔪 : Ideal.span (Set.range t) = 𝔪) : Ideal (MvPolynomial σ
   zero_mem' := InitProp.zero
   smul_mem' c _ hQ := InitProp.mul h𝔪 c hQ
 
-lemma mem_initIdeal_iff (h𝔪 : Ideal.span (Set.range t) = 𝔪) (Q : MvPolynomial σ (A ⧸ 𝔪)) :
-    Q ∈ initIdeal 𝔪 t I h𝔪 ↔ InitProp 𝔪 t I Q := Iff.rfl
-
 lemma map_mem_initIdeal (h𝔪 : Ideal.span (Set.range t) = 𝔪) {G : MvPolynomial σ A} {m : ℕ}
     (hG : G.IsHomogeneous m) (hev : eval t G ∈ I ⊔ 𝔪 ^ (m + 1)) :
     MvPolynomial.map (Ideal.Quotient.mk 𝔪) G ∈ initIdeal 𝔪 t I h𝔪 := by
@@ -357,9 +354,6 @@ def towerSubmodule {i j : ι} (h : i ≤ j) : Submodule (S i) A where
   add_mem' := (S j).add_mem
   zero_mem' := (S j).zero_mem
   smul_mem' r _ ha := (S j).mul_mem (hS h r.2) ha
-
-lemma mem_towerSubmodule {i j : ι} (h : i ≤ j) (x : A) :
-    x ∈ towerSubmodule S hS h ↔ x ∈ S j := Iff.rfl
 
 lemma flat_towerSubmodule {i j : ι} (h : i ≤ j) (hflat : (Subring.inclusion (hS h)).Flat) :
     Module.Flat (S i) (towerSubmodule S hS h) := by

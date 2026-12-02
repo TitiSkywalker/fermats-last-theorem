@@ -19,7 +19,6 @@ noncomputable section
 namespace W1xLA
 variable (m : ℕ) [NeZero m]
 
-theorem mpos : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
 theorem mne : (m : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne m
 theorem mneZ : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
 
@@ -46,9 +45,6 @@ theorem conjElemN_mul (γ δ : SL(2, ℤ)) : conjElemN m (γ * δ) = conjElemN m
 
 theorem conjElemN_one : conjElemN m 1 = 1 := by
   simp only [conjElemN_eq, map_one]; group
-
-theorem conjElemN_inv (γ : SL(2, ℤ)) : conjElemN m γ⁻¹ = (conjElemN m γ)⁻¹ := by
-  simp only [conjElemN_eq, map_inv]; group
 
 theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
   ext
@@ -145,14 +141,6 @@ theorem SLq_eq_one_iff (A : SL(2, ℤ)) : SLq m A = 1 ↔
     rw [SLq_apply]
     fin_cases i <;> fin_cases j <;> simp [h1, h2, h3, h4]
 
-theorem SLq_eq_iff (A B : SL(2, ℤ)) : SLq m A = SLq m B ↔ ∀ i j, ((A i j : ℤ) : ZMod m) = ((B i j : ℤ) : ZMod m) := by
-  constructor
-  · intro h i j
-    rw [← SLq_apply, ← SLq_apply, h]
-  · intro h
-    ext i j
-    rw [SLq_apply, SLq_apply, h]
-
 theorem intCast_zmod_of_dvd {a b : ℕ} (h : a ∣ b) {x : ℤ} {y : ℤ} (hxy : ((x : ℤ) : ZMod b) = (y : ZMod b)) :
     ((x : ℤ) : ZMod a) = (y : ZMod a) := by
   have := congrArg (ZMod.castHom h (ZMod a)) hxy
@@ -183,11 +171,6 @@ include hqM'
 theorem isCoprime_q_M' : IsCoprime (m : ℤ) (M' : ℤ) := by
   rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_natCast_natCast]
   exact hqM'.cop
-
-theorem coprime_q_M' : Nat.Coprime m M' := hqM'.cop
-
-omit [NeZero m] in
-theorem M'_ne_zero [NeZero M'] : M' ≠ 0 := NeZero.ne M'
 
 omit [NeZero m] in
 theorem ℓg_dvd_level : ℓg ∣ m ^ 2 * M' := Dvd.dvd.mul_left hqM'.dvd (m ^ 2)
@@ -397,10 +380,6 @@ theorem sl_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f g : Modul
     sl hmM' γ hγ (f + g) = sl hmM' γ hγ f + sl hmM' γ hγ g := by
   ext τ
   simp only [coe_sl, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply, ModularForm.add_apply]
-
-theorem sl_smul {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) (f : ModularForm (Γ m M' H₁) k) :
-    ⇑(sl hmM' γ hγ (c • f)) = c • ⇑(sl hmM' γ hγ f) := by
-  simp only [coe_sl, ModularForm.IsGLPos.coe_smul, ModularForm.smul_slash, σ_conjElemN_apply]
 
 theorem sl_neg {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ m M' H₁) k) :
     ⇑(sl hmM' γ hγ (-f)) = -⇑(sl hmM' γ hγ f) := by
@@ -1049,8 +1028,6 @@ def ΦHom : KL L m M' H₁ →+* KL L m M' H₁ where
     simp only [AddMemClass.coe_add, map_add]
     exact (isImgC_Φfun hmM' ξ ι₀ hι₀ γ hγ X).add (isImgC_Φfun hmM' ξ ι₀ hι₀ γ hγ Y)))
 
-theorem ΦHom_apply (X : KL L m M' H₁) : ΦHom hmM' ξ ι₀ hι₀ γ hγ X = Φfun hmM' ξ ι₀ hι₀ γ hγ X := rfl
-
 theorem isImgC_ΦHom (X : KL L m M' H₁) :
     IsImgC hmM' γ hγ (ιB ι₀ (X : LaurentSeries L)) (ιB ι₀ (ΦHom hmM' ξ ι₀ hι₀ γ hγ X)) :=
   isImgC_Φfun hmM' ξ ι₀ hι₀ γ hγ X
@@ -1111,21 +1088,6 @@ p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_finite_subgroup_forall_mem_
 section Emb0
 
 variable (L : Type) [Field L] [CharZero L]
-
-theorem exists_emb [IsCyclotomicExtension {m} ℚ L] (ξ : L) (hξ : IsPrimitiveRoot ξ m) :
-    ∃ ι₀ : L →+* ℂ, ι₀ ξ = eq m := by
-  haveI : Module.Finite ℚ L := IsCyclotomicExtension.finite_of_singleton (n := m) ℚ L
-  haveI : Algebra.IsAlgebraic ℚ L := Algebra.IsAlgebraic.of_finite ℚ L
-  have hmin : minpoly ℚ ξ = Polynomial.cyclotomic m ℚ :=
-    (Polynomial.cyclotomic_eq_minpoly_rat hξ (mpos m)).symm
-  have hroot : eq m ∈ (minpoly ℚ ξ).rootSet ℂ := by
-    rw [hmin, Polynomial.mem_rootSet]
-    refine ⟨Polynomial.cyclotomic_ne_zero m ℚ, ?_⟩
-    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map, Polynomial.map_cyclotomic]
-    exact (Polynomial.isRoot_cyclotomic_iff.mpr (Complex.isPrimitiveRoot_exp m (NeZero.ne m))).eq_zero
-  rw [← Algebra.IsAlgebraic.range_eval_eq_rootSet_minpoly ℂ ξ] at hroot
-  obtain ⟨ψ, hψ⟩ := hroot
-  exact ⟨ψ.toRingHom, hψ⟩
 
 end Emb0
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_finite_subgroup_forall_mem_iff_exists_isLevelAutAt_of_exists_ringHom_of_eq_levelH_inf_ker.W1xLA"

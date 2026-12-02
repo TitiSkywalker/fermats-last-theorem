@@ -118,13 +118,6 @@ def toIdx {i : ℕ} (s : (𝔘 ι).Idx i) : ProjSpaceCech.Idx r i := ⟨c s, fun
 
 def ofIdx {i : ℕ} (σ : ProjSpaceCech.Idx r i) : (𝔘 ι).Idx i := ⟨fun v => ULift.up (σ.1 v), fun _ _ h => σ.2 h⟩
 
-theorem toIdx_ofIdx {i : ℕ} (σ : ProjSpaceCech.Idx r i) : toIdx (ofIdx (ι := ι) σ) = σ := rfl
-theorem ofIdx_toIdx {i : ℕ} (s : (𝔘 ι).Idx i) : ofIdx (toIdx s) = s := rfl
-theorem toIdx_face {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2)) :
-    toIdx ((𝔘 ι).face s t) = ProjSpaceCech.Idx.face r (toIdx s) t := rfl
-theorem ofIdx_face {i : ℕ} (σ : ProjSpaceCech.Idx r (i + 1)) (t : Fin (i + 2)) :
-    ofIdx (ι := ι) (ProjSpaceCech.Idx.face r σ t) = (𝔘 ι).face (ofIdx σ) t := rfl
-
 abbrev I {i : ℕ} (s : (𝔘 ι).Idx i) : Finset (Fin (r + 1)) := ProjSpaceCech.Idx.img r (toIdx s)
 
 theorem mem_I_iff {i : ℕ} (s : (𝔘 ι).Idx i) (l : Fin (r + 1)) : l ∈ I s ↔ ∃ v, c s v = l := by
@@ -137,8 +130,6 @@ theorem ch_mem_I {i : ℕ} (s : (𝔘 ι).Idx i) : ch s ∈ I s := c_mem_I s 0
 theorem card_I {i : ℕ} (s : (𝔘 ι).Idx i) : (I s).card = i + 1 := ProjSpaceCech.Idx.card_img r (toIdx s)
 
 abbrev W {i : ℕ} (s : (𝔘 ι).Idx i) : P.Opens := ⨅ v, pullbackChart ι (c s v)
-
-theorem inter_eq {i : ℕ} (s : (𝔘 ι).Idx i) : (𝔘 ι).inter s = W s := rfl
 
 theorem W_le {i : ℕ} (s : (𝔘 ι).Idx i) (v : Fin (i + 1)) : W s ≤ pullbackChart ι (c s v) := iInf_le _ v
 
@@ -161,18 +152,12 @@ theorem isUnit_uW {i : ℕ} (s : (𝔘 ι).Idx i) {l : Fin (r + 1)} (hl : l ∈ 
   have h := (isUnit_restrictFun_frameUnit ι (ch s) l).map (restrictFun (W_le_overlap s hl))
   rwa [restrictFun_restrictFun] at h
 
-theorem uW_self {i : ℕ} (s : (𝔘 ι).Idx i) : uW s (ch s) = 1 := by
-  rw [uW, frameUnit_self, map_one]
-
 variable (ι) in
 
 def uprod (j : Fin (r + 1)) (a : Fin (r + 1) → ℕ) : Γ(P, pullbackChart ι j) := ∏ l, frameUnit ι j l ^ a l
 
 theorem uprod_add (j : Fin (r + 1)) (a b : Fin (r + 1) → ℕ) : uprod ι j (a + b) = uprod ι j a * uprod ι j b := by
   simp only [uprod, Pi.add_apply, pow_add, Finset.prod_mul_distrib]
-
-theorem uprod_zero (j : Fin (r + 1)) : uprod ι j 0 = 1 := by
-  simp only [uprod, Pi.zero_apply, pow_zero, Finset.prod_const_one]
 
 def uPow {i : ℕ} (s : (𝔘 ι).Idx i) (a : Fin (r + 1) → ℕ) : Γ(P, W s) := ∏ l, uW s l ^ a l
 
@@ -429,16 +414,10 @@ def β {i : ℕ} (s : (𝔘 ι).Idx i) : GradedModule.sec (Md ι hθ d) (I s) �
     rintro ⟨x⟩ ⟨y⟩
     exact βraw_add s x y)
 
-theorem β_mk {i : ℕ} (s : (𝔘 ι).Idx i) (x : GradedModule.Frac (Md ι hθ d) (I s)) :
-    β hθ d k s (GradedModule.sec.mk _ _ x) = βraw hθ d k s x := rfl
-
 theorem uPow_smul_β_mk {i : ℕ} (s : (𝔘 ι).Idx i) (a : Fin (r + 1) → ℕ) (ha : ∀ l ∉ I s, a l = 0)
     (f : (Md ι hθ d).M) (hf : f ∈ (Md ι hθ d).grade (∑ l, (a l : ℤ))) :
     uPow s a ⨳ β hθ d k s (GradedModule.sec.mk _ _ ⟨a, ha, f, hf⟩) = (G k).res (W_le_ch s) (f (degZ d a) k (ch s)) :=
   uPow_smul_βraw s ⟨a, ha, f, hf⟩
-
-theorem c_face {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2)) (v : Fin (i + 1)) :
-    c ((𝔘 ι).face s t) v = c s (t.succAbove v) := rfl
 
 theorem I_face_subset {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2)) : I ((𝔘 ι).face s t) ⊆ I s :=
   ProjSpaceCech.Idx.img_face_subset r (toIdx s) t
@@ -717,17 +696,9 @@ theorem AE_add (hq : (G k).IsQuasicoherent) {i : ℕ} (s : (𝔘 ι).Idx i) (y y
     AE hθ d k hq s (y + y') = AE hθ d k hq s y + AE hθ d k hq s y' :=
   (congrArg (α hθ d k hq s) (map_add (E q d (G k) (ch s) (W s) (W_le_ch s)) y y')).trans (map_add _ _ _)
 
-theorem AE_zsmul (hq : (G k).IsQuasicoherent) {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℤ) (y : (GT ι G d k).obj (W s)) :
-    AE hθ d k hq s (n ⨳ y) = n ⨳ AE hθ d k hq s y :=
-  (congrArg (α hθ d k hq s) (map_zsmul (E q d (G k) (ch s) (W s) (W_le_ch s)) n y)).trans (map_zsmul _ _ _)
-
 theorem BE_add {i : ℕ} (s : (𝔘 ι).Idx i) (w w' : GradedModule.sec (Md ι hθ d) (I s)) :
     BE hθ d k s (w + w') = BE hθ d k s w + BE hθ d k s w' :=
   (congrArg (E q d (G k) (ch s) (W s) (W_le_ch s)).symm (map_add (β hθ d k s) w w')).trans (map_add _ _ _)
-
-theorem BE_zsmul {i : ℕ} (s : (𝔘 ι).Idx i) (n : ℤ) (w : GradedModule.sec (Md ι hθ d) (I s)) :
-    BE hθ d k s (n ⨳ w) = n ⨳ BE hθ d k s w :=
-  (congrArg (E q d (G k) (ch s) (W s) (W_le_ch s)).symm (map_zsmul (β hθ d k s) n w)).trans (map_zsmul _ _ _)
 
 theorem AE_face (hq : (G k).IsQuasicoherent) {i : ℕ} (s : (𝔘 ι).Idx (i + 1)) (t : Fin (i + 2))
     (y : (GT ι G d k).obj (W ((𝔘 ι).face s t))) :

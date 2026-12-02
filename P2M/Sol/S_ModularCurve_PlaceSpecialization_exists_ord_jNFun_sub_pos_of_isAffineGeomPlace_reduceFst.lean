@@ -31,18 +31,8 @@ noncomputable def jNBarN (N : ℕ) [NeZero N] : modularFunctionFieldBar N :=
 noncomputable def jNFun (N q : ℕ) [NeZero N] [NeZero q] : modularFunctionFieldBar (N * q) :=
   ⟨coeffEmb 𝕂 (qExpand ℚ N jq), coeffEmb_mem_laurentBaseChange 𝕂 (jqd_mem_full (N * q) (dvd_mul_right N q))⟩
 
-noncomputable def jNQFun (N q : ℕ) [NeZero N] [NeZero q] : modularFunctionFieldBar (N * q) :=
-  ⟨coeffEmb 𝕂 (qExpand ℚ (N * q) jq), coeffEmb_mem_laurentBaseChange 𝕂 (jqd_mem_full (N * q) (dvd_refl (N * q)))⟩
-
 theorem heckeAlphaBar_jNBarN : heckeAlphaBar 𝕂 N q (jNBarN N) = jNFun N q :=
   Subtype.ext (coe_heckeAlphaBar N q _)
-
-theorem heckeBetaBar_jNBarN : heckeBetaBar 𝕂 N q (jNBarN N) = jNQFun N q := by
-  apply Subtype.ext
-  rw [coe_heckeBetaBar]
-  show qExpand 𝕂 q (coeffEmb 𝕂 (qExpand ℚ N jq)) = coeffEmb 𝕂 (qExpand ℚ (N * q) jq)
-  rw [coeffEmb, ModularCurve.coeffMap_qExpand, ModularCurve.coeffMap_qExpand, qExpand_qExpand,
-    qExpand_congr (mul_comm q N)]
 
 theorem exists_ord_jNBarN_sub_pos_of_jNGeomGen_mem (P : PlaceSpecialization A q N data hKr k red hα hβ)
     (w : Place 𝕂 (modularFunctionFieldBar N))

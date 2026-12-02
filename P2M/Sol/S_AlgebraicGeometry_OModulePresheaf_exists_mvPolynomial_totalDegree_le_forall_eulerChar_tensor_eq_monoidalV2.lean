@@ -237,8 +237,6 @@ def unitOf {N : V.Modules} (hN : Scheme.Modules.IsInvertible N) : (Skeleton V.Mo
     rw [cls_tensor, cls_unit] at h
     exact IsUnit.of_mul_eq_one _ h).unit
 
-theorem unitOf_val {N : V.Modules} (hN : Scheme.Modules.IsInvertible N) : (unitOf hN).val = toSkeleton N := rfl
-
 theorem unitOf_mem {N : V.Modules} (hN : Scheme.Modules.IsInvertible N) : unitOf hN ∈ picSubgroup V :=
   ⟨N, hN, rfl⟩
 

@@ -174,8 +174,6 @@ private def _root_.ModularCurve.JZeroNeronObjectAtP.extPts : AddSubgroup (JZero 
   neg_mem' := fun hx => O.ext_neg hx
 
 p2m_export "ModularCurve.JZeroNeronObjectAtP" "extPts"
-theorem mem_extPts {x : JZero (N₀ * p)} : x ∈ O.extPts ↔ ExtendsToPlace A Λ.σA (O.pts x) := Iff.rfl
-
 private theorem _root_.ModularCurve.JZeroNeronObjectAtP.finPts_eq (m : ℕ) : O.finPts m = jZeroTorsion (N₀ * p) m ⊓ O.extPts := by
   rw [finPts]
   exact (jZeroTorsion (N₀ * p) m ⊓ O.extPts).closure_eq
@@ -447,8 +445,6 @@ private def _root_.ModularCurve.JZeroNeronObjectAtP.NeronExtension.extPts : AddS
     exact ⟨F.LN.inv (shPt A) s, by rw [ptsN_neg, hs, law_inv_natural]⟩
 
 p2m_export "ModularCurve.JZeroNeronObjectAtP.NeronExtension" "extPts"
-theorem mem_extPts {x : JZero (N₀ * p)} : x ∈ F.extPts ↔ F.ExtN x := Iff.rfl
-
 private theorem _root_.ModularCurve.JZeroNeronObjectAtP.NeronExtension.finPts_eq (m : ℕ) : F.finPts m = jZeroTorsion (N₀ * p) m ⊓ F.extPts := by
   rw [NeronExtension.finPts]
   exact (jZeroTorsion (N₀ * p) m ⊓ F.extPts).closure_eq
@@ -537,14 +533,6 @@ private def _root_.ModularCurve.JZeroNeronObjectAtP.NeronExtension.spN : ↥F.ex
     conv_lhs => rw [hx, hy]
 
 p2m_export "ModularCurve.JZeroNeronObjectAtP.NeronExtension" "spN"
-theorem spN_eq_specN (x : ↥F.extPts) (s : SchemeHomOver (shPt A) F.gN)
-    (hs : (F.ptsN (x : JZero (N₀ * p))).1 = barPt A ≫ s.1) : F.spN hsep x = F.specN s := by
-  change F.specN _ = _
-  congr 1
-  apply F.ext_of_barPt hsep
-  rw [← hs]
-  exact x.2.choose_spec.symm
-
 private theorem _root_.ModularCurve.JZeroNeronObjectAtP.NeronExtension.spN_eq_comp (x : ↥F.extPts) (hx : (x : JZero (N₀ * p)) ∈ inertiaInvariants A (N₀ * p)) :
     F.spN hsep x = O.comp ⟨x, hx⟩ := by
   have h : (F.ptsN (x : JZero (N₀ * p))).1 = barPt A ≫ (x.2.choose).1 := x.2.choose_spec
@@ -619,10 +607,6 @@ theorem coe_heckeEndInv (A : ValuationSubring (AlgebraicClosure ℚ)) (M : ℕ) 
 scoped instance instSMulInv (A : ValuationSubring (AlgebraicClosure ℚ)) (M : ℕ) [NeZero M] : SMul HeckeAlg ↥(inertiaInvariants A M) :=
   ⟨fun t x => heckeEndInv A M t x⟩
 
-theorem coe_smul_inertiaInvariants (A : ValuationSubring (AlgebraicClosure ℚ)) {M : ℕ} [NeZero M] (t : HeckeAlg)
-    (x : ↥(inertiaInvariants A M)) : ((t • x : ↥(inertiaInvariants A M)) : JZero M) = (letI := heckeModuleBar M; t • (x : JZero M)) :=
-  rfl
-
 scoped instance instModuleInv (A : ValuationSubring (AlgebraicClosure ℚ)) (M : ℕ) [NeZero M] : Module HeckeAlg ↥(inertiaInvariants A M) :=
   letI := heckeModuleBar M
   Function.Injective.module HeckeAlg (inertiaInvariants A M).subtype Subtype.val_injective (fun _ _ => rfl)
@@ -632,9 +616,6 @@ def kerExt (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : AddSubgroup ↥(ine
 
 theorem mem_kerExt (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (x : ↥(inertiaInvariants A (N₀ * p))) :
     x ∈ kerExt O ↔ (x : JZero (N₀ * p)) ∈ O.extPts := Iff.rfl
-
-theorem mem_kerExt_iff_comp (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (x : ↥(inertiaInvariants A (N₀ * p))) :
-    x ∈ kerExt O ↔ O.comp x = 0 := (O.comp_eq_zero_iff x).symm
 
 abbrev Φq (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : Type := ↥(inertiaInvariants A (N₀ * p)) ⧸ kerExt O
 
@@ -671,9 +652,6 @@ def heckeEndΦ (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (t : HeckeAlg) : 
     rw [AddSubgroup.mem_comap, mem_kerExt, coe_heckeEndInv]
     exact O.smul_mem_extPts t ((mem_kerExt O x).mp hx))
 
-theorem heckeEndΦ_toΦq (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (t : HeckeAlg) (y : ↥(inertiaInvariants A (N₀ * p))) :
-    heckeEndΦ O t (toΦq O y) = toΦq O (heckeEndInv A (N₀ * p) t y) := rfl
-
 scoped instance instSMulΦq (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : SMul HeckeAlg (Φq O) :=
   ⟨fun t φ => heckeEndΦ O t φ⟩
 
@@ -694,9 +672,6 @@ def liftΦ (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : componentGroup O.wi
     exact (O.comp_surjective (φ + ψ)).choose_spec.trans
       ((congrArg₂ (· + ·) (O.comp_surjective φ).choose_spec (O.comp_surjective ψ).choose_spec).symm.trans
         (map_add O.comp _ _).symm)
-
-theorem liftΦ_apply (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (φ : componentGroup O.width) :
-    liftΦ O φ = toΦq O (O.comp_surjective φ).choose := rfl
 
 theorem liftΦ_comp (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (y : ↥(inertiaInvariants A (N₀ * p))) :
     liftΦ O (O.comp y) = toΦq O y :=

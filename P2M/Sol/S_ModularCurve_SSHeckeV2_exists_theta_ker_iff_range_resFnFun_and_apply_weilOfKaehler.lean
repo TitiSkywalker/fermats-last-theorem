@@ -71,8 +71,6 @@ theorem hasFloor_iff_adicValuation_le (v : Place K F) (a : ℤ) (f : F) :
     HasFloor v a f ↔ v.adicValuation f ≤ WithZero.exp a := by
   rw [HasFloor, v.adicValuation_le_exp_iff]
 
-theorem HasFloor.zero (v : Place K F) (a : ℤ) : HasFloor v a (0 : F) := Or.inl rfl
-
 theorem HasFloor.add {v : Place K F} {a : ℤ} {f g : F} (hf : HasFloor v a f) (hg : HasFloor v a g) :
     HasFloor v a (f + g) := by
   rw [hasFloor_iff_adicValuation_le] at *
@@ -205,12 +203,6 @@ noncomputable def thetaOf {V : Type*} [AddCommGroup V] [Module K V] (D : Divisor
   map_smul' c v := by
     ext μ
     exact omega_eval_eq_smul μ (R (c • v)) (R v) c (hsmul c v)
-
-theorem thetaOf_apply {V : Type*} [AddCommGroup V] [Module K V] (D : Divisor K F) (R : V → ↥(adeleSpace K F))
-    (hadd : ∀ v w, ((R (v + w) : Place K F → F) - R v - R w) ∈ adeleBdd D)
-    (hsmul : ∀ (c : K) v, ((R (c • v) : Place K F → F) - c • (R v : Place K F → F)) ∈ adeleBdd D)
-    (v : V) (μ : ↥(omegaSpace (K := K) (F := F) D)) :
-    thetaOf D R hadd hsmul v μ = (μ : Module.Dual K ↥(adeleSpace K F)) (R v) := rfl
 
 end Generic
 

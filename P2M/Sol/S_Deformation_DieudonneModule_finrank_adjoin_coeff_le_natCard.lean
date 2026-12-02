@@ -141,10 +141,6 @@ variable (k p C) in
 
 def D (N : AddSubgroup (DieudonneModule k p C)) : Subalgebra k C := Algebra.adjoin k (coordSet k p C N)
 
-theorem coordSet_mono {N N' : AddSubgroup (DieudonneModule k p C)} (h : N ≤ N') :
-    coordSet k p C N ⊆ coordSet k p C N' := by
-  rintro _ ⟨n, x, i, hx, rfl⟩; exact ⟨n, x, i, h hx, rfl⟩
-
 theorem coeff_last_eq_of_of_eq {n m : ℕ} (x : wittHom k p (n + 1) C) (y : wittHom k p (m + 1) C)
     (h : of k p C (n + 1) x = of k p C (m + 1) y) :
     (x : TruncatedWittVector p (n + 1) C).coeff (Fin.last n) =

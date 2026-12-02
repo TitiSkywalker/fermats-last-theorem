@@ -147,38 +147,7 @@ def evalCusp (F : KatzLevelPForm R₀ p k) (R : Type u) [CommRing R] [Algebra R�
 variable (F : KatzLevelPForm R₀ p k) (R : Type u) [CommRing R] [Algebra R₀ R] (ζ : Rˣ)
   (v w : Fin 2 → ZMod p)
 
-theorem evalCusp_eq (h : IsLevelPStructure (tateBase R p) p (cuspData R p ζ v w)) :
-    F.evalCusp R ζ v w = F.toFun (tateBase R p) (isUnit_Δ_tateBase R p) (cuspData R p ζ v w) h :=
-  dif_pos h
-
-theorem evalCusp_of_not (h : ¬ IsLevelPStructure (tateBase R p) p (cuspData R p ζ v w)) :
-    F.evalCusp R ζ v w = 0 :=
-  dif_neg h
-
-theorem evalCusp_eq_zero_iff :
-    F.evalCusp R ζ v w = 0 ↔ ∀ h : IsLevelPStructure (tateBase R p) p (cuspData R p ζ v w),
-      F.toFun (tateBase R p) (isUnit_Δ_tateBase R p) (cuspData R p ζ v w) h = 0 := by
-  constructor
-  · intro h0 h; rwa [evalCusp_eq F R ζ v w h] at h0
-  · intro H
-    by_cases h : IsLevelPStructure (tateBase R p) p (cuspData R p ζ v w)
-    · rw [evalCusp_eq F R ζ v w h]; exact H h
-    · exact evalCusp_of_not F R ζ v w h
-
-theorem evalCusp_eq_iff (f : LaurentSeries R)
-    (h : IsLevelPStructure (tateBase R p) p (cuspData R p ζ v w)) :
-    F.evalCusp R ζ v w = f ↔
-      F.toFun (tateBase R p) (isUnit_Δ_tateBase R p) (cuspData R p ζ v w) h = f := by
-  rw [evalCusp_eq F R ζ v w h]
-
 end KatzLevelPForm
-
-theorem evalCusp_pullbackLevelP {R₀ : Type u} [CommRing R₀] {p : ℕ} [NeZero p] {k : ℤ}
-    (g : KatzModularForm R₀ k) (R : Type u) [CommRing R] [Algebra R₀ R] (ζ : Rˣ)
-    (v w : Fin 2 → ZMod p) (h : IsLevelPStructure (tateBase R p) p (cuspData R p ζ v w)) :
-    (g.pullbackLevelP p).evalCusp R ζ v w = g.toFun (tateBase R p) (isUnit_Δ_tateBase R p) := by
-  rw [KatzLevelPForm.evalCusp_eq _ R ζ v w h]
-  rfl
 
 section Cycl
 
@@ -225,10 +194,6 @@ variable {R₀ : Type u} [CommRing R₀] {p : ℕ} [NeZero p] {k : ℤ}
 
 def qExpansion (φ : KatzGamma0Form R₀ p k) : LaurentSeries (cyclRing R₀ p) :=
   φ.toKatzLevelPForm.evalCusp (cyclRing R₀ p) (cyclZeta R₀ p) ![1, 0] ![0, 1]
-
-theorem qExpansion_def (φ : KatzGamma0Form R₀ p k) :
-    φ.qExpansion = φ.toKatzLevelPForm.evalCusp (cyclRing R₀ p) (cyclZeta R₀ p) ![1, 0] ![0, 1] :=
-  rfl
 
 end KatzGamma0Form
 

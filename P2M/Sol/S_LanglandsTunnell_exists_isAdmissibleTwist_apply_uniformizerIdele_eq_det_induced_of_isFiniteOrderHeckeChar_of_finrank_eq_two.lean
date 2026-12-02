@@ -108,8 +108,6 @@ theorem theta_apply (h2 : Module.finrank F L = 2) (σ : L ≃ₐ[F] L) :
   unfold theta
   simp only [MonoidHom.coe_mk, OneHom.coe_mk]
 
-theorem theta_one (h2 : Module.finrank F L = 2) : theta h2 1 = 1 := map_one _
-
 theorem theta_of_ne_one (h2 : Module.finrank F L = 2) {σ : L ≃ₐ[F] L} (hσ : σ ≠ 1) :
     theta h2 σ = -1 := by
   classical

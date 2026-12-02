@@ -120,56 +120,12 @@ theorem outerVal_ne_zero {F : K[X]} (hF : F ≠ 0) (t₀ : K) {ρ : Γ₀} (hρ 
   rw [Multiset.mem_filter, not_lt] at hφ
   exact (hρ.trans_le hφ.2).ne' h0
 
-theorem insideCount_eq_natDegree_of_forall [IsAlgClosed K] {F : K[X]} (t₀ : K) {ρ : Γ₀}
-    (h : ∀ φ ∈ F.roots, v (φ - t₀) < ρ) : insideCount F t₀ ρ = F.natDegree := by
-  classical
-  unfold insideCount
-  rw [Multiset.filter_eq_self.mpr h, IsAlgClosed.card_roots_eq_natDegree]
-
-theorem outerVal_of_forall {F : K[X]} (t₀ : K) {ρ : Γ₀}
-    (h : ∀ φ ∈ F.roots, v (φ - t₀) < ρ) : outerVal F t₀ ρ = v F.leadingCoeff := by
-  classical
-  unfold outerVal
-  rw [Multiset.filter_eq_nil.mpr (fun φ hφ => not_not.mpr (h φ hφ)), Multiset.map_zero, Multiset.prod_zero, mul_one]
-
 theorem insideCount_eq_zero_of_forall {F : K[X]} (t₀ : K) {ρ : Γ₀}
     (h : ∀ φ ∈ F.roots, ρ ≤ v (φ - t₀)) : insideCount F t₀ ρ = 0 := by
   classical
   unfold insideCount
   rw [Multiset.card_eq_zero, Multiset.filter_eq_nil]
   exact fun φ hφ => not_lt.mpr (h φ hφ)
-
-theorem insideCount_mul {F G : K[X]} (hFG : F * G ≠ 0) (t₀ : K) (ρ : Γ₀) :
-    insideCount (F * G) t₀ ρ = insideCount F t₀ ρ + insideCount G t₀ ρ := by
-  classical
-  unfold insideCount
-  rw [roots_mul hFG, Multiset.filter_add, Multiset.card_add]
-
-theorem insideCount_neg (F : K[X]) (t₀ : K) (ρ : Γ₀) : insideCount (-F) t₀ ρ = insideCount F t₀ ρ := by
-  unfold insideCount; rw [roots_neg]
-
-theorem insideCount_le_natDegree [IsAlgClosed K] (F : K[X]) (t₀ : K) (ρ : Γ₀) : insideCount F t₀ ρ ≤ F.natDegree := by
-  classical
-  unfold insideCount
-  exact (Multiset.card_le_card (Multiset.filter_le _ _)).trans (IsAlgClosed.card_roots_eq_natDegree (p := F)).le
-
-theorem exists_v_between [IsAlgClosed K] (u π₀ : K) (hu : u ≠ 0) (hlt : v u < v π₀) :
-    ∃ x : K, v u < v x ∧ v x < v π₀ := by
-  obtain ⟨x, hx⟩ := IsAlgClosed.exists_pow_nat_eq (π₀ * u) two_pos
-  have hvx : v x ^ 2 = v π₀ * v u := by rw [← map_pow, hx, map_mul]
-  have hu0 : 0 < v u := (Valuation.pos_iff _).mpr hu
-  refine ⟨x, ?_, ?_⟩
-  · by_contra hle
-    rw [not_lt] at hle
-    have : v x ^ 2 ≤ v u * v u := by rw [pow_two]; exact mul_le_mul' hle hle
-    rw [hvx] at this
-    exact absurd (lt_of_mul_lt_mul_right (this.trans_lt (mul_lt_mul_of_pos_right hlt hu0)) zero_le') (lt_irrefl _)
-  · by_contra hle
-    rw [not_lt] at hle
-    have : v π₀ * v π₀ ≤ v x ^ 2 := by rw [pow_two]; exact mul_le_mul' hle hle
-    rw [hvx] at this
-    have hπ : 0 < v π₀ := hu0.trans hlt
-    exact absurd (lt_of_mul_lt_mul_left (( mul_lt_mul_of_pos_left hlt hπ).trans_le this) zero_le') (lt_irrefl _)
 
 end CerednikDrinfeld.Omega.SplitAux
 

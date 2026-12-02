@@ -58,17 +58,6 @@ theorem eq_of_natCast_prime_mem {p : ℕ} (hp : p.Prime) {v v' : HeightOneSpectr
     (hmax.eq_of_le v'.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv')).symm
   exact HeightOneSpectrum.ext (h1.trans h2.symm)
 
-theorem natCast_not_mem_of_ne {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) {v : HeightOneSpectrum (𝓞 ℚ)}
-    (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) : (q : 𝓞 ℚ) ∉ v.asIdeal := by
-  intro hqv
-  have hcop : IsCoprime (p : 𝓞 ℚ) (q : 𝓞 ℚ) := by
-    have := (Nat.isCoprime_iff_coprime.mpr ((Nat.coprime_primes hp hq).mpr hpq) : IsCoprime (p : ℤ) (q : ℤ))
-    simpa using this.map (Int.castRingHom (𝓞 ℚ))
-  obtain ⟨x, y, hxy⟩ := hcop
-  apply v.isPrime.ne_top
-  rw [Ideal.eq_top_iff_one, ← hxy]
-  exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hv) (Ideal.mul_mem_left _ _ hqv)
-
 theorem v_algebraMap_natCast_eq_one {r : ℕ} {w : HeightOneSpectrum (𝓞 ℚ)} (hw : ((r : ℕ) : 𝓞 ℚ) ∉ w.asIdeal) :
     Valued.v (algebraMap ℚ (w.adicCompletion ℚ) (r : ℚ)) = 1 := by
   rw [show Valued.v (algebraMap ℚ (w.adicCompletion ℚ) (r : ℚ)) = w.valuation ℚ (r : ℚ) from
@@ -108,51 +97,6 @@ theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAl
   | zero => rw [mul_zero]; exact zero_mem _
   | add y₁ y₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
   | smul m y₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
-
-def localUnits {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (w : HeightOneSpectrum (𝓞 ℚ)) :
-    Subgroup (Loc a b w)ˣ where
-  carrier := Submodule.localBoxUnits Λ w
-  one_mem' := by
-    have h1 : ((1 : (Loc a b w)ˣ) : Loc a b w) ∈ (Submodule.localBox Λ w : Set (Loc a b w)) := by
-      rw [Units.val_one]
-      exact AddSubgroup.subset_closure ⟨1, hΛ.one_mem, 1, one_mem _, rfl⟩
-    exact ⟨h1, by rw [inv_one]; exact h1⟩
-  mul_mem' := by
-    intro x y hx hy
-    refine ⟨?_, ?_⟩
-    · rw [Units.val_mul]; exact localBox_mul_mem hΛ w hx.1 hy.1
-    · rw [mul_inv_rev, Units.val_mul]; exact localBox_mul_mem hΛ w hy.2 hx.2
-  inv_mem' := by
-    intro x hx
-    exact ⟨hx.2, by rw [inv_inv]; exact hx.1⟩
-
-theorem mem_awayUnits_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (v : HeightOneSpectrum (𝓞 ℚ))
-    (γ : (ℍ[ℚ, a, b])ˣ) :
-    γ ∈ awayUnits R v ↔ ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → toLoc w γ ∈ Submodule.localBoxUnits R w := by
-  have hcl : ∀ w, Subgroup.closure (Submodule.localBoxUnits R w) = localUnits hR w := fun w => (localUnits hR w).closure_eq
-  simp only [awayUnits, Subgroup.mem_iInf, Subgroup.mem_comap, hcl]
-  rfl
-
-theorem unitsMap_finiteAdeleEvalAt_diagonal (w : HeightOneSpectrum (𝓞 ℚ)) (γ : (ℍ[ℚ, a, b])ˣ) :
-    Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w).toRingHom.toMonoidHom (Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] γ) =
-      toLoc w γ := by
-  apply Units.ext
-  rw [Units.coe_map]
-  show (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w) ((Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] γ : (𝔸ℍ)ˣ) : 𝔸ℍ) =
-    Algebra.TensorProduct.includeLeft (γ : ℍ[ℚ, a, b])
-  rw [Submodule.val_finiteIdeleDiagonal_apply, Submodule.finiteAdeleEvalAt_tmul, Algebra.TensorProduct.includeLeft_apply]
-  rfl
-
-theorem evU_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : (𝔸ℍ)ˣ) :
-    Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w).toRingHom.toMonoidHom (x * y) =
-      Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w).toRingHom.toMonoidHom x *
-        Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w).toRingHom.toMonoidHom y :=
-  MonoidHom.map_mul _ x y
-
-theorem evU_inv (w : HeightOneSpectrum (𝓞 ℚ)) (x : (𝔸ℍ)ˣ) :
-    Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w).toRingHom.toMonoidHom x⁻¹ =
-      (Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w).toRingHom.toMonoidHom x)⁻¹ :=
-  MonoidHom.map_inv _ x
 
 theorem diag_mul (x y : (ℍ[ℚ, a, b])ˣ) :
     Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] (x * y) =
@@ -225,55 +169,6 @@ theorem coord_formula (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) (r
   rw [QuaternionAlgebra.baseChangeRight_tmul]
   ext <;> simp [smul_eq_mul]
 
-def locNrd (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : w.adicCompletion ℚ :=
-  QuaternionAlgebra.nrd (coord w x)
-
-theorem nrd_mul' {K : Type*} [CommRing K] {a' b' : K} (x y : ℍ[K, a', b']) :
-    QuaternionAlgebra.nrd (x * y) = QuaternionAlgebra.nrd x * QuaternionAlgebra.nrd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, QuaternionAlgebra.nrd_mk]
-  ring
-
-theorem locNrd_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    locNrd w (x * y) = locNrd w x * locNrd w y := by
-  unfold locNrd
-  rw [(coord w).map_mul, nrd_mul']
-
-theorem locNrd_one (w : HeightOneSpectrum (𝓞 ℚ)) : locNrd w (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = 1 := by
-  unfold locNrd
-  have h1 : coord w (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = 1 := map_one (coord w)
-  rw [h1, QuaternionAlgebra.nrd_one]
-
-theorem locNrd_tmul_one (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) :
-    locNrd w (z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = algebraMap ℚ (w.adicCompletion ℚ) (QuaternionAlgebra.nrd z) := by
-  unfold locNrd
-  rw [coord_formula, one_smul, QuaternionAlgebra.nrd_mk, QuaternionAlgebra.nrd]
-  simp only [map_sub, map_add, map_mul, map_pow]
-
-theorem locNrd_one_tmul (w : HeightOneSpectrum (𝓞 ℚ)) (t : w.adicCompletion ℚ) :
-    locNrd w ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] t) = t ^ 2 := by
-  unfold locNrd
-  rw [coord_formula, QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk]
-  simp only [show (1 : ℍ[ℚ, a, b]).re = 1 from rfl, show (1 : ℍ[ℚ, a, b]).imI = 0 from rfl,
-    show (1 : ℍ[ℚ, a, b]).imJ = 0 from rfl, show (1 : ℍ[ℚ, a, b]).imK = 0 from rfl, map_one, map_zero,
-    smul_eq_mul, mul_one, mul_zero]
-  ring
-
-theorem ratSmul_eq (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    c • x = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (w.adicCompletion ℚ) c) * x := by
-  have e1 : ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (w.adicCompletion ℚ) c) = c • (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) := by
-    rw [Algebra.TensorProduct.one_def, TensorProduct.smul_tmul', TensorProduct.smul_tmul, Algebra.smul_def, mul_one]
-  rw [e1, smul_mul_assoc, one_mul]
-
-theorem locNrd_ratSmul (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    locNrd w (c • x) = algebraMap ℚ (w.adicCompletion ℚ) c ^ 2 * locNrd w x := by
-  rw [ratSmul_eq, locNrd_mul, locNrd_one_tmul]
-
-theorem locNrd_conj (w : HeightOneSpectrum (𝓞 ℚ)) {g gi : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ} (hg : gi * g = 1)
-    (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : locNrd w (gi * x * g) = locNrd w x := by
-  rw [locNrd_mul, locNrd_mul, mul_comm (locNrd w gi), mul_assoc, ← locNrd_mul, hg, locNrd_one, mul_one]
-
 section idele
 
 open Classical in
@@ -299,31 +194,6 @@ def placeOfPrime (p : ℕ) (hp : p.Prime) : HeightOneSpectrum (𝓞 ℚ) :=
 
 theorem natCast_mem_placeOfPrime (p : ℕ) (hp : p.Prime) : ((p : ℕ) : 𝓞 ℚ) ∈ (placeOfPrime p hp).asIdeal :=
   Ideal.subset_span (Set.mem_singleton _)
-
-theorem conj_mem_localBox_iff_of_mem_localBoxUnits {O : Submodule ℤ ℍ[ℚ, a, b]} (hO : QuaternionAlgebra.IsOrder O)
-    (w : HeightOneSpectrum (𝓞 ℚ)) {t : (Loc a b w)ˣ} (ht : t ∈ Submodule.localBoxUnits O w) (x : Loc a b w) :
-    ((t⁻¹ : (Loc a b w)ˣ) : Loc a b w) * x * (t : Loc a b w) ∈ Submodule.localBox O w ↔ x ∈ Submodule.localBox O w := by
-  obtain ⟨h1, h2⟩ := ht
-  constructor
-  · intro h
-    have e : x = (t : Loc a b w) * (((t⁻¹ : (Loc a b w)ˣ) : Loc a b w) * x * (t : Loc a b w)) *
-        ((t⁻¹ : (Loc a b w)ˣ) : Loc a b w) := by
-      rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
-    rw [e]
-    exact localBox_mul_mem hO w (localBox_mul_mem hO w h1 h) h2
-  · intro h
-    exact localBox_mul_mem hO w (localBox_mul_mem hO w h2 h) h1
-
-theorem localBox_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') (w : HeightOneSpectrum (𝓞 ℚ)) :
-    Submodule.localBox Λ w ≤ Submodule.localBox Λ' w := by
-  unfold Submodule.localBox
-  refine AddSubgroup.closure_mono ?_
-  rintro x ⟨z, hz, c, hc, rfl⟩
-  exact ⟨z, h hz, c, hc, rfl⟩
-
-theorem localBoxUnits_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') (w : HeightOneSpectrum (𝓞 ℚ))
-    {t : (Loc a b w)ˣ} (ht : t ∈ Submodule.localBoxUnits Λ w) : t ∈ Submodule.localBoxUnits Λ' w :=
-  ⟨localBox_mono h w ht.1, localBox_mono h w ht.2⟩
 
 theorem main {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime]
     (hB : QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt a b q q')

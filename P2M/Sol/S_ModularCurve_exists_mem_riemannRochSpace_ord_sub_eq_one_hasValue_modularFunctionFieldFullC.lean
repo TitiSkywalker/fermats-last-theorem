@@ -183,15 +183,6 @@ theorem hasValue_of_ord_sub_pos (v : Place K F) {g : F} {b : K}
   rw [hx, map_add, (IsLocalRing.residue_eq_zero_iff _).mpr hmax, zero_add]
   exact v.residue_algebraMap b
 
-theorem ord_sub_pos_of_hasValue (v : Place K F) {g : F} {b : K}
-    (h : v.HasValue g b) (hne : g - algebraMap K F b ≠ 0) : 0 < v.ord (g - algebraMap K F b) := by
-  have h' := h.sub (v.hasValue_algebraMap b)
-  rw [sub_self] at h'
-  exact ord_pos_of_hasValue_zero v hne h'
-
-theorem ord_pos_of_hasValue_zero' (v : Place K F) {g : F} (h : v.HasValue g 0) (hne : g ≠ 0) :
-    0 < v.ord g := ord_pos_of_hasValue_zero v hne h
-
 theorem ord_nonneg_of_mem_riemannRochSpace {D : Divisor K F} {g : F} (hg : g ∈ riemannRochSpace D)
     (v : Place K F) (hv : D v = 0) : g = 0 ∨ 0 ≤ v.ord g := by
   have h := (mem_riemannRochSpace_iff.mp hg) v

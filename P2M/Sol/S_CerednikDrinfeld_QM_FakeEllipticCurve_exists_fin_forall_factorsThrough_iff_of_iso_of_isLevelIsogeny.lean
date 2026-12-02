@@ -171,11 +171,6 @@ theorem mul_inv_cancel (x : SchemeHomOver t f) : L.mul t x (L.inv t x) = L.one t
   have := L.inv_mul_cancel t (L.inv t x)
   rwa [inv_inv] at this
 
-theorem eq_of_mul_inv_eq_one {x y : SchemeHomOver t f} (h : L.mul t x (L.inv t y) = L.one t) : x = y := by
-  have := congrArg (fun z => L.mul t z y) h
-  rw [L.mul_assoc, L.inv_mul_cancel, L.mul_one, L.one_mul] at this
-  exact this
-
 theorem nsmulPt_add (n m : ℕ) (P : SchemeHomOver t f) :
     nsmulPt L t (n + m) P = L.mul t (nsmulPt L t n P) (nsmulPt L t m P) := by
   induction m with

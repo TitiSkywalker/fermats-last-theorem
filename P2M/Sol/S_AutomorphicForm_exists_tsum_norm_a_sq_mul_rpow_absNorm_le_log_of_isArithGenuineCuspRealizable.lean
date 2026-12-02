@@ -81,11 +81,6 @@ theorem lseries_eq_ofReal_tsum (d : ℕ → ℝ) (σ : ℝ) :
   rw [LSeries, Complex.ofReal_tsum]
   exact tsum_congr (term_eq_rterm d σ)
 
-theorem rterm_nonneg {d : ℕ → ℝ} (hd : ∀ n, 0 ≤ d n) (σ : ℝ) (n : ℕ) : 0 ≤ rterm d σ n := by
-  unfold rterm; split_ifs
-  · exact le_rfl
-  · exact div_nonneg (hd n) (Real.rpow_nonneg (Nat.cast_nonneg n) σ)
-
 theorem rterm_anti {d : ℕ → ℝ} (hd : ∀ n, 0 ≤ d n) {σ σ' : ℝ} (hσ : σ' ≤ σ) (n : ℕ) :
     rterm d σ n ≤ rterm d σ' n := by
   unfold rterm; split_ifs with h

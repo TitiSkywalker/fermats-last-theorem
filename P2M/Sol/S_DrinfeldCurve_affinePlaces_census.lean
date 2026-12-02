@@ -110,10 +110,6 @@ theorem wFF_pow : wFF q k ^ (q + 1) = uFF q k - uFF q k ^ q := by
     _ = xF q k * (yF q k ^ q * (yF q k)⁻¹ ^ (q + 1)) - xF q k ^ q * (yF q k * (yF q k)⁻¹ ^ (q + 1)) := by ring
     _ = uFF q k - uFF q k ^ q := by rw [h1, h2, uFF_def, div_eq_mul_inv, mul_pow]
 
-theorem uFF_sub_pow_ne_zero : uFF q k - uFF q k ^ q ≠ 0 := by
-  rw [← wFF_pow]
-  exact pow_ne_zero _ (wFF_ne_zero q k)
-
 theorem q_add_one_le_totalDegree : q + 1 ≤ (drinfeldPoly q k - 1).totalDegree := by
   classical
   have hq1 : q ≠ 1 := (Fact.out : q.Prime).one_lt.ne'
@@ -201,9 +197,6 @@ noncomputable def phi : RatFunc k →ₐ[k] drinfeldFunctionField q k :=
   RatFunc.liftAlgHom (Polynomial.aeval (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k))
 
-theorem phi_injective : Function.Injective (phi q k) :=
-  RatFunc.liftAlgHom_injective _ (aeval_uFF_injective q k)
-
 theorem phi_algebraMap (p : k[X]) : phi q k (algebraMap k[X] (RatFunc k) p) = Polynomial.aeval (uFF q k) p := by
   have h := RatFunc.liftAlgHom_apply_div (Polynomial.aeval (R := k) (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k)) p 1
@@ -221,14 +214,10 @@ theorem phi_X_sub_X_pow : phi q k (RatFunc.X - RatFunc.X ^ q) = wFF q k ^ (q + 1
 
 noncomputable scoped instance algRatFunc : Algebra (RatFunc k) (drinfeldFunctionField q k) := (phi q k).toRingHom.toAlgebra
 
-theorem algebraMap_ratFunc_eq : algebraMap (RatFunc k) (drinfeldFunctionField q k) = (phi q k).toRingHom := rfl
-
 theorem algebraMap_ratFunc_apply (f : RatFunc k) : algebraMap (RatFunc k) (drinfeldFunctionField q k) f = phi q k f := rfl
 
 scoped instance isScalarTower_ratFunc : IsScalarTower k (RatFunc k) (drinfeldFunctionField q k) :=
   AlgebraicCurve.isScalarTower_along (phi q k)
-
-theorem algebraAlong_phi_eq : AlgebraicCurve.algebraAlong (phi q k) = algRatFunc q k := rfl
 
 theorem algebraMap_coordRing_mem_adjoin (a : CoordRing q k) :
     algebraMap (CoordRing q k) (drinfeldFunctionField q k) a ∈
@@ -268,11 +257,6 @@ theorem adjoin_wFF_eq_top :
   intro z _
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := CoordRing q k) z
   exact IntermediateField.div_mem _ (algebraMap_coordRing_mem_adjoin q k a) (algebraMap_coordRing_mem_adjoin q k b)
-
-theorem closure_range_phi_eq_top : Subfield.closure (Set.range (phi q k) ∪ {wFF q k}) = ⊤ := by
-  have h := congrArg IntermediateField.toSubfield (adjoin_wFF_eq_top q k)
-  rw [IntermediateField.adjoin_toSubfield] at h
-  exact h
 
 theorem X_sub_X_pow_ne_zero : (RatFunc.X - RatFunc.X ^ q : RatFunc k) ≠ 0 := by
   intro h
@@ -368,25 +352,6 @@ theorem card_fiber_eq_one_of_forall_ramificationIndex_eq
   have hcard : ((v.fiber F').card : ℤ) = 1 := Int.eq_one_of_mul_eq_self_left hpos.ne' hsum'
   exact_mod_cast hcard
 
-theorem finsum_eq_sum_sum_fiber
-    {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [Algebra F F']
-    [IsScalarTower K F F'] [Algebra.IsIntegral F F'] [HasPrincipalDivisors K F']
-    (S : Finset (Place K F)) (g : Place K F' → ℤ) (hg : ∀ w, w.restrict F ∉ S → g w = 0) :
-    ∑ᶠ w, g w = ∑ v ∈ S, ∑ w ∈ v.fiber F', g w := by
-  classical
-  have hsupp : Function.support g ⊆ ↑(S.biUnion fun v => v.fiber F') := by
-    intro w hw
-    rw [Function.mem_support] at hw
-    rw [Finset.mem_coe, Finset.mem_biUnion]
-    refine ⟨w.restrict F, ?_, Place.restrict_mem_fiber w⟩
-    by_contra h
-    exact hw (hg w h)
-  rw [finsum_eq_sum_of_support_subset g hsupp, Finset.sum_biUnion]
-  intro v₁ _ v₂ _ hne
-  show Disjoint (v₁.fiber F') (v₂.fiber F')
-  rw [Finset.disjoint_left]
-  intro w h1 h2
-  exact hne ((Place.mem_fiber.mp h1).symm.trans (Place.mem_fiber.mp h2))
 end Generic
 
 section Count
@@ -430,18 +395,10 @@ theorem rootMultiplicity_P0_of_isRoot {a : k} (ha : (P0 q k).IsRoot a) : rootMul
 theorem rootMultiplicity_P0_of_not_isRoot {a : k} (ha : ¬ (P0 q k).IsRoot a) : rootMultiplicity a (P0 q k) = 0 :=
   rootMultiplicity_eq_zero ha
 
-theorem card_roots_P0 : (P0 q k).roots.toFinset.card = q := by
-  rw [Multiset.toFinset_card_of_nodup (nodup_roots (separable_P0 q k)),
-    ← (IsAlgClosed.splits (P0 q k)).natDegree_eq_card_roots, natDegree_P0]
-
 noncomputable def u0 : RatFunc k := algebraMap k[X] (RatFunc k) (P0 q k)
 
 theorem u0_eq : u0 q k = RatFunc.X - RatFunc.X ^ q := by
   rw [u0, P0, map_sub, map_pow, RatFunc.algebraMap_X]
-
-theorem u0_ne_zero : u0 q k ≠ 0 := by
-  rw [u0]
-  exact (map_ne_zero_iff _ (IsFractionRing.injective k[X] (RatFunc k))).mpr (P0_ne_zero q k)
 
 theorem ord_placeOfPoint_u0 (a : k) :
     (placeOfPoint k a).ord (u0 q k) = rootMultiplicity a (P0 q k) :=
@@ -460,12 +417,6 @@ theorem placeOfPoint_ne_placeInfty (a : k) : placeOfPoint k a ≠ placeInfty k :
 
 noncomputable def S : Finset (Place k (RatFunc k)) :=
   insert (placeInfty k) ((P0 q k).roots.toFinset.image (placeOfPoint k))
-
-theorem card_S : (S q k).card = q + 1 := by
-  rw [S, Finset.card_insert_of_notMem, Finset.card_image_of_injective _ (placeOfPoint_injective k), card_roots_P0]
-  simp only [Finset.mem_image, Multiset.mem_toFinset, not_exists, not_and]
-  intro a _ h
-  exact placeOfPoint_ne_placeInfty k a h
 
 theorem placeInfty_mem_S : placeInfty k ∈ S q k := Finset.mem_insert_self _ _
 
@@ -496,11 +447,6 @@ scoped instance isCurveOver_inst : IsCurveOver k (drinfeldFunctionField q k) := 
 theorem phi_u0 : phi q k (u0 q k) = wFF q k ^ (q + 1) := by
   rw [u0_eq, map_sub, map_pow, phi_X, wFF_pow]
 
-theorem natCast_q_add_one_ne_zero : ((q + 1 : ℕ) : k) ≠ 0 := by
-  haveI := charP_of_galoisField q k
-  rw [Nat.cast_add, CharP.cast_eq_zero k q, zero_add, Nat.cast_one]
-  exact one_ne_zero
-
 theorem isCoprime_neg_q : IsCoprime (-(q : ℤ)) ((q + 1 : ℕ) : ℤ) :=
   ⟨1, 1, by push_cast; ring⟩
 
@@ -516,29 +462,6 @@ theorem ramificationIndex_eq_of_mem (w : Place k (drinfeldFunctionField q k))
     exact isCoprime_one_left
   · rw [h, ord_placeInfty_u0]
     exact isCoprime_neg_q q
-
-theorem ramificationIndex_eq_of_not_mem (w : Place k (drinfeldFunctionField q k))
-    (hw : w.restrict (RatFunc k) ∉ S q k) : w.ramificationIndex (RatFunc k) = 1 := by
-  have hrat : (w.restrict (RatFunc k)).IsRational := Place.isRational_of_isAlgClosed _
-  rcases eq_placeOfPoint_or_eq_placeInfty k (w.restrict (RatFunc k)) with ⟨a, ha⟩ | h
-  · have hroot : ¬ (P0 q k).IsRoot a := fun hr => hw (ha ▸ (placeOfPoint_mem_S_iff q k a).mpr hr)
-    have hord : (w.restrict (RatFunc k)).ord (u0 q k) = 0 := by
-      rw [ha, ord_placeOfPoint_u0, rootMultiplicity_P0_of_not_isRoot q k hroot, Nat.cast_zero]
-    have hmem : u0 q k ∈ (w.restrict (RatFunc k)).toValuationSubring ∧
-        (u0 q k)⁻¹ ∈ (w.restrict (RatFunc k)).toValuationSubring := by
-      constructor
-      · exact (Place.mem_iff_ord_nonneg _ (u0_ne_zero q k)).mpr (by rw [hord])
-      · exact (Place.mem_iff_ord_nonneg _ (inv_ne_zero (u0_ne_zero q k))).mpr
-          (by rw [Place.ord_inv, hord, neg_zero])
-    exact Place.ramificationIndexAlong_eq_one_of_pow_eq_of_mem_of_inv_mem (phi q k) (phi_isIntegral q k) (q + 1)
-      (natCast_q_add_one_ne_zero q k) (wFF q k) (closure_range_phi_eq_top q k) (u0 q k) (phi_u0 q k) w hrat hmem
-  · exact absurd (h ▸ placeInfty_mem_S q k) hw
-
-theorem natCast_ramificationIndex_ne_zero (w : Place k (drinfeldFunctionField q k)) :
-    ((w.ramificationIndex (RatFunc k) : ℕ) : k) ≠ 0 := by
-  by_cases hw : w.restrict (RatFunc k) ∈ S q k
-  · rw [ramificationIndex_eq_of_mem q k w hw]; exact natCast_q_add_one_ne_zero q k
-  · rw [ramificationIndex_eq_of_not_mem q k w hw, Nat.cast_one]; exact one_ne_zero
 
 theorem card_fiber_eq_one {v : Place k (RatFunc k)} (hv : v ∈ S q k) :
     (v.fiber (drinfeldFunctionField q k)).card = 1 := by
@@ -701,24 +624,6 @@ theorem not_mem_or_not_mem_iff_mem_S (v : Place k (drinfeldFunctionField q k)) :
       push_cast
       omega
 
-theorem natCard_setOf_not_mem_or_not_mem :
-    Nat.card {v : Place k (drinfeldFunctionField q k) //
-      xF q k ∉ v.toValuationSubring ∨ yF q k ∉ v.toValuationSubring} = q + 1 := by
-  have hset : ∀ v : Place k (drinfeldFunctionField q k),
-      (xF q k ∉ v.toValuationSubring ∨ yF q k ∉ v.toValuationSubring) ↔
-        v ∈ (S q k).biUnion (fun s => s.fiber (drinfeldFunctionField q k)) := by
-    intro v
-    rw [not_mem_or_not_mem_iff_mem_S, Finset.mem_biUnion]
-    constructor
-    · intro h; exact ⟨_, h, Place.restrict_mem_fiber v⟩
-    · rintro ⟨s, hs, hv⟩; rwa [Place.mem_fiber.mp hv]
-  rw [Nat.card_congr (Equiv.subtypeEquivRight hset), Nat.card_eq_finsetCard, Finset.card_biUnion]
-  · rw [Finset.sum_congr rfl (fun s hs => card_fiber_eq_one q k hs), Finset.sum_const, card_S, smul_eq_mul, mul_one]
-  · intro s _ t _ hst
-    rw [Function.onFun, Finset.disjoint_left]
-    intro w hw hw'
-    exact hst ((Place.mem_fiber.mp hw).symm.trans (Place.mem_fiber.mp hw'))
-
 theorem existsUnique_ord_uFF_sub_pos {a : k} (ha : a ^ q = a) :
     ∃! v : Place k (drinfeldFunctionField q k), 0 < v.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a) := by
   have hmem : placeOfPoint k a ∈ S q k := (placeOfPoint_mem_S_iff q k a).mpr ((isRoot_P0_iff q k a).mpr ha)
@@ -740,23 +645,6 @@ theorem existsUnique_uFF_not_mem :
   rw [hv] at this
   exact Finset.mem_singleton.mp this
 
-theorem not_mem_or_not_mem_iff_direction (v : Place k (drinfeldFunctionField q k)) :
-    (xF q k ∉ v.toValuationSubring ∨ yF q k ∉ v.toValuationSubring) ↔
-      (uFF q k ∉ v.toValuationSubring ∨
-        ∃ a : k, a ^ q = a ∧ 0 < v.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a)) := by
-  rw [not_mem_or_not_mem_iff_mem_S, uFF_not_mem_iff]
-  constructor
-  · intro hv
-    rcases eq_placeOfPoint_or_eq_placeInfty k (v.restrict (RatFunc k)) with ⟨a, ha⟩ | hinf
-    · right
-      exact ⟨a, (isRoot_P0_iff q k a).mp ((placeOfPoint_mem_S_iff q k a).mp (ha ▸ hv)),
-        (ord_uFF_sub_pos_iff q k v a).mpr ha⟩
-    · left; exact hinf
-  · rintro (hinf | ⟨a, ha, hpos⟩)
-    · rw [hinf]; exact placeInfty_mem_S q k
-    · rw [(ord_uFF_sub_pos_iff q k v a).mp hpos]
-      exact (placeOfPoint_mem_S_iff q k a).mpr ((isRoot_P0_iff q k a).mpr ha)
-
 end InftyCensus2
 
 section InftyCensus3
@@ -765,15 +653,6 @@ open scoped Classical
 set_option linter.unusedSectionVars false
 variable (q : ℕ) [hq : Fact q.Prime] (k : Type) [Field k] [Algebra (GaloisField q 2) k] [IsAlgClosed k]
   [IsDomain (CoordRing q k)]
-
-theorem eq_of_ord_uFF_sub_pos {a : k} (ha : a ^ q = a) {v w : Place k (drinfeldFunctionField q k)}
-    (hv : 0 < v.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a))
-    (hw : 0 < w.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a)) : v = w :=
-  (existsUnique_ord_uFF_sub_pos q k ha).unique hv hw
-
-theorem eq_of_uFF_not_mem {v w : Place k (drinfeldFunctionField q k)}
-    (hv : uFF q k ∉ v.toValuationSubring) (hw : uFF q k ∉ w.toValuationSubring) : v = w :=
-  (existsUnique_uFF_not_mem q k).unique hv hw
 
 end InftyCensus3
 

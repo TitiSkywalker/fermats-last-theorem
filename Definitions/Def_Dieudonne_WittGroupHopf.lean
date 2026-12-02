@@ -272,8 +272,6 @@ theorem comulAlgHom_eq : Bialgebra.comulAlgHom R (Coord R p n J) = comul R p n J
 theorem counitAlgHom_eq : Bialgebra.counitAlgHom R (Coord R p n J) = counit R p n J :=
   AlgHom.ext fun _ => rfl
 
-theorem comul_def (x : Coord R p n J) : Coalgebra.comul (R := R) x = comul R p n J x := rfl
-
 theorem counit_def (x : Coord R p n J) : Coalgebra.counit (R := R) x = counit R p n J x := rfl
 
 theorem antipode_rTensor_comul :
@@ -368,52 +366,8 @@ noncomputable def pointsEquiv : (Coord R p n J →ₐ[R] A) ≃ (J → Truncated
     rw [TruncatedWittVector.coeff_mk, lift_X]
 
 omit hp in
-theorem pointsEquiv_apply (φ : Coord R p n J →ₐ[R] A) (j : J) :
-    pointsEquiv φ j = TruncatedWittVector.mk p fun i => φ (X j i) := rfl
-
-omit hp in
-theorem coeff_pointsEquiv (φ : Coord R p n J →ₐ[R] A) (j : J) (i : Fin n) :
-    (pointsEquiv φ j).coeff i = φ (X j i) := TruncatedWittVector.coeff_mk _ _
-
-theorem pointsEquiv_eq_map_univ (φ : Coord R p n J →ₐ[R] A) (j : J) :
-    pointsEquiv φ j = TruncWitt.map (p := p) φ.toRingHom (univ R p n j) := (map_univ φ.toRingHom j).symm
-
-omit hp in
 @[simp] theorem pointsEquiv_symm_apply_X (x : J → TruncatedWittVector p n A) (j : J) (i : Fin n) :
     pointsEquiv.symm x (X j i : Coord R p n J) = (x j).coeff i := lift_X _ j i
-
-theorem pointsEquiv_mul (φ ψ : WithConv (Coord R p n J →ₐ[R] A)) :
-    pointsEquiv (φ * ψ).ofConv = pointsEquiv φ.ofConv + pointsEquiv ψ.ofConv := by
-  funext j
-  rw [Pi.add_apply, pointsEquiv_apply, pointsEquiv_apply, pointsEquiv_apply]
-  have key : ∀ i, (φ * ψ).ofConv (X j i) =
-      (Algebra.TensorProduct.lift φ.ofConv ψ.ofConv (fun _ _ => Commute.all _ _)).toRingHom
-        (comul R p n J (X j i)) := by
-    intro i
-    rw [AlgHom.convMul_apply, comul_def]
-    rfl
-  simp only [key]
-  rw [mk_ringHom_comul]
-  congr 1
-  · refine congrArg _ (funext fun i => ?_)
-    change Algebra.TensorProduct.lift φ.ofConv ψ.ofConv _ (X j i ⊗ₜ[R] (1 : Coord R p n J)) = _
-    rw [Algebra.TensorProduct.lift_tmul, map_one, mul_one]
-  · refine congrArg _ (funext fun i => ?_)
-    change Algebra.TensorProduct.lift φ.ofConv ψ.ofConv _ ((1 : Coord R p n J) ⊗ₜ[R] X j i) = _
-    rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
-
-theorem pointsEquiv_one : pointsEquiv (1 : WithConv (Coord R p n J →ₐ[R] A)).ofConv = 0 := by
-  funext j
-  rw [Pi.zero_apply, pointsEquiv_apply]
-  refine TruncatedWittVector.ext fun i => ?_
-  rw [TruncatedWittVector.coeff_mk, TruncatedWittVector.coeff_zero, AlgHom.convOne_apply, counit_def,
-    counit_X, map_zero]
-
-theorem pointsEquiv_comp_antipode (φ : Coord R p n J →ₐ[R] A) :
-    pointsEquiv (φ.comp (antipode R p n J)) = -pointsEquiv φ := by
-  funext j
-  rw [Pi.neg_apply, pointsEquiv_apply, pointsEquiv_apply]
-  exact mk_ringHom_antipode φ.toRingHom j
 
 end Points
 
@@ -430,11 +384,6 @@ noncomputable def univHom (j : J) : wittHom R p n (Coord R p n J) := ⟨univ R p
 
 @[simp] theorem coe_univHom (j : J) : (univHom (R := R) (p := p) (n := n) j : TruncatedWittVector p n (Coord R p n J)) =
     univ R p n j := rfl
-
-omit hp in
-
-theorem X_ne_zero [Nontrivial R] (j : J) (i : Fin n) : (X j i : Coord R p n J) ≠ 0 :=
-  MvPolynomial.X_ne_zero (R := R) (j, i)
 
 end WittGroup
 

@@ -61,16 +61,6 @@ def levelOneGlueData
     GluingData k (modularFunctionFieldC k 1) S :=
   (Finsupp.mapDomain P.redFst (P.fstPart D), Finsupp.mapDomain P.redSnd (P.sndPart D), 0)
 
-def IsLevelOneGluedSpecialization
-    (S : Finset (Place k (modularFunctionFieldC k 1) × Place k (modularFunctionFieldC k 1)))
-    (sp : ↥(inertiaInvariants A (1 * q)) →+ GluedPic0 k (modularFunctionFieldC k 1) S) : Prop :=
-  ∀ (D : ↥(Divisor.degZero (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar (1 * q)))))
-    (hH : Pic0.mk D ∈ inertiaInvariants A (1 * q))
-    (x : ↥(GluingData.admissible S)),
-    P.IsGoodDivisor (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) →
-    (x : GluingData k (modularFunctionFieldC k 1) S) = P.levelOneGlueData S D →
-      sp ⟨Pic0.mk D, hH⟩ = GluedPic0.mk S x
-
 end PlaceSpecialization
 
 end ModularCurve

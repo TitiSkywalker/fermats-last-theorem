@@ -29,12 +29,6 @@ def eqRes {U U' : Y.Opens} (h : U = U') : G.obj U' ≃ₗ[R] G.obj U :=
     (by rw [← G.res_comp h.le h.ge]; exact G.res_refl U)
     (by rw [← G.res_comp h.ge h.le]; exact G.res_refl U')
 
-theorem eqRes_apply {U U' : Y.Opens} (h : U = U') (x : G.obj U') : eqRes G h x = G.res h.le x := rfl
-
-theorem res_res_eq_res_res {U V V' W : Y.Opens} (h₁ : U ≤ V) (h₂ : V ≤ W) (h₃ : U ≤ V') (h₄ : V' ≤ W) (x : G.obj W) :
-    G.res h₁ (G.res h₂ x) = G.res h₃ (G.res h₄ x) := by
-  rw [G.res_res, G.res_res]
-
 end EqRes
 
 section Affine

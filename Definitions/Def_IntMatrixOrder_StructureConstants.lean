@@ -42,25 +42,11 @@ theorem cstar_add_right (a b b' : Fin K → R') : cstar c R' a (b + b') = cstar 
 theorem cstar_smul_right (z : R') (a b : Fin K → R') : cstar c R' a (z • b) = z • cstar c R' a b := by
   rw [← Lm_mulVec, ← Lm_mulVec, Matrix.mulVec_smul]
 
-theorem cstar_add_left (a a' b : Fin K → R') : cstar c R' (a + a') b = cstar c R' a b + cstar c R' a' b := by
-  funext m
-  simp only [cstar, Pi.add_apply, add_mul, Finset.sum_add_distrib]
-
-theorem cstar_smul_left (z : R') (a b : Fin K → R') : cstar c R' (z • a) b = z • cstar c R' a b := by
-  funext m
-  simp only [cstar, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
-
 theorem elemM_single (k : Fin K) : elemM u R' (Pi.single k 1) = uC u R' k := by
   rw [elemM, Finset.sum_eq_single k]
   · rw [Pi.single_eq_same, one_smul]
   · intro l _ hl; rw [Pi.single_eq_of_ne hl, zero_smul]
   · intro h; exact absurd (Finset.mem_univ k) h
-
-theorem elemM_add (a b : Fin K → R') : elemM u R' (a + b) = elemM u R' a + elemM u R' b := by
-  simp only [elemM, Pi.add_apply, add_smul, Finset.sum_add_distrib]
-
-theorem elemM_smul (z : R') (a : Fin K → R') : elemM u R' (z • a) = z • elemM u R' a := by
-  simp only [elemM, Pi.smul_apply, smul_eq_mul, Finset.smul_sum, smul_smul]
 
 theorem elemM_map {R'' : Type*} [CommRing R''] (f : R' →+* R'') (a : Fin K → R') :
     (elemM u R' a).map f = elemM u R'' (f ∘ a) := by
@@ -76,14 +62,6 @@ theorem Lm_map {R'' : Type*} [CommRing R''] (f : R' →+* R'') (a : Fin K → R'
     (Lm c R' a).map f = Lm c R'' (f ∘ a) := by
   ext m l
   simp [Lm, Matrix.map_apply, map_sum]
-
-theorem uC_map {R'' : Type*} [CommRing R''] (f : R' →+* R'') (k : Fin K) :
-    (uC u R' k).map f = uC u R'' k := by
-  ext i j; simp [Matrix.map_apply]
-
-theorem TC_map {R'' : Type*} [CommRing R''] (f : R' →+* R'') (g : G) :
-    (TC T R' g).map f = TC T R'' g := by
-  ext i j; simp [Matrix.map_apply]
 
 variable (hu_mul : ∀ k l : Fin K, u k * u l = ∑ m, c k l m • u m) (hu_one : ∑ m, c₁ m • u m = 1)
   (hu_T : ∀ g : G, ∑ m, cT g m • u m = T g)

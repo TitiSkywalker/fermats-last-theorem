@@ -228,11 +228,6 @@ def centralizerCongr (γ : AutomorphicForm.AdelicGL2 (𝓞 F) F) (z : (AdeleRing
         (⟨(t : AutomorphicForm.AdelicGL2 (𝓞 F) F), (centralizer_mul_centralScalar_eq F γ z).symm ▸ t.2⟩ :
           Subgroup.centralizer ({γ} : Set _))) }
 
-theorem coe_centralizerCongr (γ : AutomorphicForm.AdelicGL2 (𝓞 F) F) (z : (AdeleRing (𝓞 F) F)ˣ)
-    (t : Subgroup.centralizer ({γ} : Set (AutomorphicForm.AdelicGL2 (𝓞 F) F))) :
-    ((centralizerCongr F γ z t : Subgroup.centralizer ({γ * AutomorphicForm.centralScalar (𝓞 F) F z} : Set _)) :
-      AutomorphicForm.AdelicGL2 (𝓞 F) F) = t := rfl
-
 theorem isOrbitalIntegralOn_mul_centralScalar_of_comp
     (μ : Measure (AutomorphicForm.AdelicGL2 (𝓞 F) F))
     (γ : AutomorphicForm.AdelicGL2 (𝓞 F) F) (z : (AdeleRing (𝓞 F) F)ˣ)

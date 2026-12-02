@@ -55,15 +55,6 @@ lemma res_congr {X : Scheme.{u}} {I : Type*} (O : I → X.Opens) (u : ∀ s, X.p
     (X.presheaf.map (homOfLE h).op).hom (u s) = (X.presheaf.map (homOfLE h').op).hom (u s') := by
   subst e; rfl
 
-lemma res_algebraMap {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    {U U' : X.Opens} (h : U' ≤ U) (b : R) :
-    letI := algebraOfHom f U
-    letI := algebraOfHom f U'
-    (X.presheaf.map (homOfLE h).op).hom (algebraMap R Γ(X, U) b) = algebraMap R Γ(X, U') b := by
-  show ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U le_top ≫ X.presheaf.map (homOfLE h).op).hom b =
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U' le_top).hom b
-  rw [Scheme.Hom.appLE_map]
-
 lemma exists_lift_unit {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (hφ : Function.Surjective φ)
     (hker : ∀ x y : A, φ x = 0 → φ y = 0 → x * y = 0) (t : B) (ht : IsUnit t) :
     ∃ ab : A × A, φ ab.1 = t ∧ ab.1 * ab.2 = 1 := by

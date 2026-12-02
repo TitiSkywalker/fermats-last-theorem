@@ -925,9 +925,6 @@ theorem IsSupportedOn.mul {h h' : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn 
     IsSupportedOn SQ (h * h') :=
   ⟨by rw [map_mul, hh.1, hh'.1, mul_one], fun q hq => by rw [map_mul, hh.2 q hq, hh'.2 q hq, mul_one]⟩
 
-theorem IsSupportedOn.inv {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) : IsSupportedOn SQ h⁻¹ :=
-  ⟨by rw [map_inv, hh.1, inv_one], fun q hq => by rw [map_inv, hh.2 q hq, inv_one]⟩
-
 variable {SQ}
 
 variable (SQ)
@@ -1051,24 +1048,12 @@ namespace Ws23SwapStep
 
 open LanglandsTunnell.CubicInduction RSCarrier NumberField.AdelicLevel AdelicDock
 
-theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (G : AdelicGL2 (𝓞 ℚ) ℚ) :
-    componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ G) = iotaGL (localAt ℚ v G) := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  change ((finAdeleEval (𝓞 ℚ) ℚ v).comp (adeleFin (𝓞 ℚ) ℚ))
-      (embedMat2 ((G : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j) =
-    embedMat2 (fun i j => (finAdeleEval (𝓞 ℚ) ℚ v) ((adeleFin (𝓞 ℚ) ℚ)
-      (((G : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j))) i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
-
 private theorem _root_.Ws23SwapStep.localAt_placeEmbed_of_ne {p q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
     localAt ℚ q (placeEmbed ℚ p x) = 1 := by
   show finComponent (𝓞 ℚ) ℚ q (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = 1
   rw [glFin_finEmbed, finComponent_localEmbed_of_ne (𝓞 ℚ) ℚ p x hq]
 
 p2m_export "Ws23SwapStep" "localAt_placeEmbed_of_ne"
-
-theorem coe_finFactor (G : AdelicGL2 (𝓞 ℚ) ℚ) : (finFactor G : AdelicGL2 (𝓞 ℚ) ℚ) =
-    (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (LanglandsTunnell.ratArchGL2 G))⁻¹ * G := rfl
 
 end Ws23SwapStep
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_whittaker_iota_eq_mul_pSlot_of_finiteFamily_arch_explicit.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_whittaker_iota_eq_mul_pSlot_of_finiteFamily_arch_explicit.Ws23Fam5"

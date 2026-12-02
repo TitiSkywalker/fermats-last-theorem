@@ -80,8 +80,3 @@ end AlgebraicCurve
 
 end
 
-open _root_.AlgebraicCurve _root_.P2MW.S_AlgebraicCurve_Place_mem_comap_iff_ord_nonneg.AlgebraicCurve in
-theorem solution {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F'] [Algebra F F'] {w : Place K F'} {f : F} (hf : f ≠ 0) :
-    f ∈ w.toValuationSubring.comap (algebraMap F F') ↔
-      0 ≤ w.ord (algebraMap F F' f) :=
-  AlgebraicCurve.Place.rowMain hf

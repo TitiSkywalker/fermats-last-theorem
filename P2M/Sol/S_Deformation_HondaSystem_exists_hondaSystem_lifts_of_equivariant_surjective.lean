@@ -209,8 +209,6 @@ def qmap (hP : ∀ (a : A) (x : X), a ∈ maximalIdeal A → a • x ∈ P) : X 
 variable {P}
 variable (hP : ∀ (a : A) (x : X), a ∈ maximalIdeal A → a • x ∈ P)
 
-theorem qmap_apply_coe (x : X) : (qmap P hP x : X ⧸ P) = P.mkQ x := rfl
-
 theorem qmap_surjective : Function.Surjective (qmap P hP) := by
   intro y
   obtain ⟨x, hx⟩ := P.mkQ_surjective (y : X ⧸ P)
@@ -326,12 +324,6 @@ theorem hondaOfLift_L (hV : Function.Injective M.V) {ι : Type*} (rep : ι → X
     (hind : LinearIndependent (A ⧸ maximalIdeal A) (qF hℓ M ∘ rep))
     (hspan : Submodule.span (A ⧸ maximalIdeal A) (Set.range (qF hℓ M ∘ rep)) = ⊤) :
     (hondaOfLift hℓ M hV rep hind hspan).L = Submodule.span A (Set.range rep) :=
-  rfl
-
-theorem hondaOfLift_toDieudonneDatum (hV : Function.Injective M.V) {ι : Type*} (rep : ι → X)
-    (hind : LinearIndependent (A ⧸ maximalIdeal A) (qF hℓ M ∘ rep))
-    (hspan : Submodule.span (A ⧸ maximalIdeal A) (Set.range (qF hℓ M ∘ rep)) = ⊤) :
-    (hondaOfLift hℓ M hV rep hind hspan).toDieudonneDatum = M :=
   rfl
 
 end Cover

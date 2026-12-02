@@ -38,8 +38,6 @@ noncomputable abbrev jF : FF p := IgusaScheme.jFull p
 
 abbrev Bq : Type := ↥(chartAlg ℚ (FF p) {jF p})
 
-noncomputable abbrev jA : Afin p := jChartFin ℤ (FF p) (jF p)
-
 noncomputable abbrev jB : Bq p := jChartFin ℚ (FF p) (jF p)
 
 noncomputable abbrev Kj : IntermediateField ℚ (FF p) := IntermediateField.adjoin ℚ ({jF p} : Set (FF p))
@@ -117,10 +115,6 @@ theorem algebraMap_QXF_injective : Function.Injective (algebraMap ℚ[X] (FF p))
 theorem algebraMap_QXB_injective : Function.Injective (algebraMap ℚ[X] (Bq p)) := fun f g h => by
   apply algebraMap_QXF_injective p
   rw [IsScalarTower.algebraMap_apply ℚ[X] (Bq p) (FF p), h, ← IsScalarTower.algebraMap_apply]
-
-theorem algebraMap_QXK_injective : Function.Injective (algebraMap ℚ[X] ↥(Kj p)) := fun f g h => by
-  apply algebraMap_QXF_injective p
-  rw [IsScalarTower.algebraMap_apply ℚ[X] ↥(Kj p) (FF p), h, ← IsScalarTower.algebraMap_apply]
 
 scoped instance : Module.IsTorsionFree ℚ[X] (FF p) where
   isSMulRegular r hr := by

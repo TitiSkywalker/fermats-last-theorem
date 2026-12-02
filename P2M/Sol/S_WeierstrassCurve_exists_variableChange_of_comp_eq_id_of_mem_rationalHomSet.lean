@@ -343,12 +343,6 @@ section BaseChange
 
 variable (W : WeierstrassCurve F)
 
-theorem baseChange_a₁ : (W.baseChange k).a₁ = ι W.a₁ := rfl
-theorem baseChange_a₂ : (W.baseChange k).a₂ = ι W.a₂ := rfl
-theorem baseChange_a₃ : (W.baseChange k).a₃ = ι W.a₃ := rfl
-theorem baseChange_a₄ : (W.baseChange k).a₄ = ι W.a₄ := rfl
-theorem baseChange_a₆ : (W.baseChange k).a₆ = ι W.a₆ := rfl
-
 theorem baseChange_polynomial :
     (W.baseChange k).toAffine.polynomial = W.toAffine.polynomial.map (mapRingHom ι) :=
   Affine.map_polynomial W.toAffine (algebraMap F k)

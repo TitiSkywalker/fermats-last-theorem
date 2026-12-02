@@ -72,16 +72,6 @@ def chartEquiv (e₀ : R ≃+* R') (e : F ≃+* F')
   map_mul' x y := Subtype.ext (by simp)
   map_add' x y := Subtype.ext (by simp)
 
-theorem coe_chartEquiv (e₀ : R ≃+* R') (e : F ≃+* F')
-    (he₀ : ∀ r : R, e (algebraMap R F r) = algebraMap R' F' (e₀ r))
-    (S : Set F) (S' : Set F') (hS : e '' S = S') (x : ↥(chartAlg R F S)) :
-    ((chartEquiv e₀ e he₀ S S' hS x : ↥(chartAlg R' F' S')) : F') = e x := rfl
-
-theorem coe_chartEquiv_symm (e₀ : R ≃+* R') (e : F ≃+* F')
-    (he₀ : ∀ r : R, e (algebraMap R F r) = algebraMap R' F' (e₀ r))
-    (S : Set F) (S' : Set F') (hS : e '' S = S') (y : ↥(chartAlg R' F' S')) :
-    (((chartEquiv e₀ e he₀ S S' hS).symm y : ↥(chartAlg R F S)) : F) = e.symm y := rfl
-
 end Alg
 
 noncomputable def specCongr {A B : Type u} [CommRing A] [CommRing B] (ε : A ≃+* B) :

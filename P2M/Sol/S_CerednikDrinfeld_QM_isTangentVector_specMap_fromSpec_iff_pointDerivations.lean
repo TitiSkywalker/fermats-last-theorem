@@ -20,25 +20,6 @@ section Plumbing
 
 variable {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U)
 
-theorem appLE_specMap_fromSpec {S : CommRingCat.{u}} (θ : Γ(X, U) ⟶ S)
-    (h : ⊤ ≤ (Spec.map θ ≫ hU.fromSpec) ⁻¹ᵁ U) :
-    (Spec.map θ ≫ hU.fromSpec).appLE U ⊤ h ≫ (Scheme.ΓSpecIso S).hom = θ := by
-  have h1 : ⊤ ≤ hU.fromSpec ⁻¹ᵁ U := by rw [IsAffineOpen.fromSpec_preimage_self]
-  rw [← Scheme.Hom.appLE_comp_appLE (Spec.map θ) hU.fromSpec U ⊤ ⊤ h1 le_top]
-  have h2 : hU.fromSpec.appLE U ⊤ h1 = (Scheme.ΓSpecIso Γ(X, U)).inv := by
-    rw [Scheme.Hom.appLE, IsAffineOpen.fromSpec_app_self, Category.assoc, ← Functor.map_comp]
-    convert Category.comp_id _
-    rfl
-  have h3 : (Spec.map θ).appLE ⊤ ⊤ le_top = (Spec.map θ).appTop := by
-    rw [Scheme.Hom.appTop, Scheme.Hom.app_eq_appLE]
-    rfl
-  rw [h2, h3, Category.assoc, Scheme.ΓSpecIso_naturality, Iso.inv_hom_id_assoc]
-
-theorem le_preimage_specMap_fromSpec {S : CommRingCat.{u}} (θ : Γ(X, U) ⟶ S) :
-    ⊤ ≤ (Spec.map θ ≫ hU.fromSpec) ⁻¹ᵁ U := by
-  rw [Scheme.Hom.comp_preimage, IsAffineOpen.fromSpec_preimage_self]
-  exact le_top
-
 end Plumbing
 
 section RingMap

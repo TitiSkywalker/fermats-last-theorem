@@ -1148,30 +1148,12 @@ theorem valSubringKaehlerSpanTop_of_kaehlerFinite_of_isSeparable
   valSubringKaehlerSpanTop_of_polynomialFormallyUnramified
     (valSubringPolynomialFormallyUnramified_of_kaehlerFinite_of_isSeparable hfin)
 
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringKaehlerFinite_of_isSeparable
-    [∀ v : Place K F, Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)]
-    (hfin : ValSubringKaehlerFinite K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringKaehlerSpanTop
-    (valSubringKaehlerSpanTop_of_kaehlerFinite_of_isSeparable hfin) v
-
 end IsSeparableEngines
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.AlgebraicCurve"
 
 section PerfectFieldEngines
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringKaehlerFinite_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hfin : ValSubringKaehlerFinite K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  haveI : ∀ v : Place K F,
-      Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring) :=
-    isSeparable_residueField_forall_of_perfectField
-  Place.dCoordGenerates_of_valSubringKaehlerFinite_of_isSeparable hfin v
 
 end PerfectFieldEngines
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.AlgebraicCurve"
@@ -1188,30 +1170,6 @@ p2m_open "AlgebraicCurve"
 section S12ChainWires
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringFiniteTypeModel_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hmodel : ValSubringFiniteTypeModel K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringKaehlerFinite_of_perfectField
-    (valSubringKaehlerFinite_of_finiteTypeModel hmodel) v
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringDedekindModel_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hmodel : ValSubringDedekindModel K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringFiniteTypeModel_of_perfectField
-    (valSubringFiniteTypeModel_of_dedekindModel hmodel) v
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_hasSeparatingTranscendental_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hsep : HasSeparatingTranscendental K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringDedekindModel_of_perfectField
-    (valSubringDedekindModel_of_hasSeparatingTranscendental hsep) v
 
 open _root_.IntermediateField _root_.P2MW.S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.IntermediateField in
 theorem hasSeparatingTranscendental_of_isCurveOver_of_perfectField
@@ -1388,22 +1346,6 @@ theorem exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver_s12
   have hspan := valSubringKaehlerSpanTop_of_isCurveOver_of_perfectField_s12 (K := K) (F := F)
   haveI : v.DCoordGenerates := Place.dCoordGenerates_of_valSubringKaehlerSpanTop hspan v
   exact v.exists_ord_eq_zero_D_eq_smul_D_s12 hspan π π' hπ hπ'
-
-theorem exists_mem_D_eq_smul_D_of_isCurveOver_s12
-    [PerfectField K] [Algebra.EssFiniteType K F] [IsCurveOver K F]
-    (v : Place K F) {π : F} (hπ : v.ord π = 1) {x : F} (hx : x ∈ v.toValuationSubring) :
-    ∃ c : F, c ∈ v.toValuationSubring ∧ KaehlerDifferential.D K F x = c • KaehlerDifferential.D K F π := by
-  have hspan := valSubringKaehlerSpanTop_of_isCurveOver_of_perfectField_s12 (K := K) (F := F)
-  haveI : v.DCoordGenerates := Place.dCoordGenerates_of_valSubringKaehlerSpanTop hspan v
-  obtain ⟨c, hc, hDx⟩ := v.exists_mem_D_eq_smul_dCoord_s12 hspan hx
-  obtain ⟨w, hw0, hw, hDπ⟩ := v.exists_unit_D_eq_smul_dCoord_s12 hspan hπ
-  refine ⟨c / w, ?_, ?_⟩
-  · rcases eq_or_ne c 0 with rfl | hc0
-    · rw [zero_div]; exact zero_mem _
-    · exact v.mem_of_ord_nonneg_s12 (div_ne_zero hc0 hw0) (by
-        rw [div_eq_mul_inv, v.ord_mul hc0 (inv_ne_zero hw0), v.ord_inv, hw, neg_zero, add_zero]
-        exact v.ord_nonneg_of_mem_s12 hc)
-  · rw [hDx, hDπ, smul_smul, div_mul_cancel₀ _ hw0]
 
 end S12WellDefined
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver.AlgebraicCurve"

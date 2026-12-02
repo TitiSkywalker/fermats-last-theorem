@@ -26,8 +26,6 @@ section S2
 variable {J₀}
 variable (X : C₀ᵒᵖ ⥤ AddCommGrpCat.{u+1}) [∀ c : C₀ᵒᵖ, Small.{u} (X.obj c)]
 
-noncomputable def shrinkObj (c : C₀ᵒᵖ) : AddCommGrpCat.{u} := AddCommGrpCat.of (Shrink.{u} (X.obj c))
-
 noncomputable def shrinkEquiv (c : C₀ᵒᵖ) : X.obj c ≃+ Shrink.{u} (X.obj c) := Shrink.addEquiv.symm
 
 noncomputable def shrinkPresheaf : C₀ᵒᵖ ⥤ AddCommGrpCat.{u} where
@@ -354,10 +352,6 @@ private noncomputable def _root_.AlgebraicGeometry.Scheme.AffineFppf.smallSheafE
 
 end AffineFppf
 p2m_export "AlgebraicGeometry.Scheme" "AffineFppf.smallSheafEquiv"
-
-noncomputable def smallFppfSheafEquiv (S : Scheme.{u}) :
-    Sheaf (AffineFppf.smallTopology S) Ab.{u + 1} ≌ Sheaf (smallFppfTopology S) Ab.{u + 1} :=
-  (AffineFppf.smallSheafEquiv S).trans (AffineFppf.sheafEquiv S)
 
 end AlgebraicGeometry.Scheme
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.RSmall P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry.Scheme.AffineFppf P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry P2MW.S_AlgebraicGeometry_Scheme_small_fppfCohomology_one_specInt_of_small_sections.AlgebraicGeometry.Scheme"

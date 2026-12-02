@@ -64,23 +64,9 @@ theorem hasSubst_slotFamily (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j 
   · show PowerSeries.constantCoeff (PowerSeries.C ((c⁻¹ : Kˣ) : K) * PowerSeries.X ^ (p - j)) = 0
     rw [map_mul, map_pow, PowerSeries.constantCoeff_X, zero_pow (Nat.sub_ne_zero_of_lt hjp), mul_zero]
 
-def slotHom (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
-    MvPowerSeries (Fin 2) ℤ →+* LaurentSeries K :=
-  (HahnSeries.ofPowerSeries ℤ K).comp
-    (MvPowerSeries.substAlgHom (hasSubst_slotFamily K p c j hj hjp)).toRingHom
-
-theorem slotHom_apply (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
-    (f : MvPowerSeries (Fin 2) ℤ) :
-    slotHom K p c j hj hjp f = HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j f) := by
-  simp only [slotHom, slotSubst, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    MvPowerSeries.substAlgHom_apply]
-
 end SlotSubstAPI
 
 section SpecS0
-
-def reidxLineSet (a b N : ℕ) : Finset (ℕ × ℕ) :=
-  (Finset.range (N+1) ×ˢ Finset.range (N+1)).filter fun e => a * e.1 + b * e.2 = N
 
 def toFin2 (e : ℕ × ℕ) : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![e.1, e.2]
 
@@ -88,75 +74,9 @@ def toFin2 (e : ℕ × ℕ) : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm 
 
 @[scoped simp] theorem toFin2_apply_one (e : ℕ × ℕ) : toFin2 e 1 = e.2 := by simp [toFin2]
 
-theorem toFin2_injective : Function.Injective toFin2 := by
-  intro x y h
-  have h0 := DFunLike.congr_fun h 0
-  have h1 := DFunLike.congr_fun h 1
-  simp only [toFin2_apply_zero, toFin2_apply_one] at h0 h1
-  exact Prod.ext h0 h1
-
-theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
-  ext i
-  fin_cases i
-  · exact toFin2_apply_zero _
-  · exact toFin2_apply_one _
-
-theorem mem_reidxLineSet {a b N : ℕ} (ha : 0 < a) (hb : 0 < b) {e : ℕ × ℕ} :
-    e ∈ reidxLineSet a b N ↔ a * e.1 + b * e.2 = N := by
-  simp only [reidxLineSet, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
-    and_iff_right_iff_imp]
-  intro h
-  have h1 : e.1 ≤ a * e.1 := Nat.le_mul_of_pos_left _ ha
-  have h2 : e.2 ≤ b * e.2 := Nat.le_mul_of_pos_left _ hb
-  exact ⟨Nat.lt_succ_of_le (h1.trans (le_of_le_of_eq (Nat.le_add_right _ _) h)),
-    Nat.lt_succ_of_le (h2.trans (le_of_le_of_eq (Nat.le_add_left _ _) h))⟩
-
 end SpecS0
 
 section SpecS1
-
-theorem prod_pow_fin_two {M : Type*} [CommMonoid M] (a : Fin 2 → M) (d : Fin 2 →₀ ℕ) :
-    (d.prod fun s n => a s ^ n) = a 0 ^ (d 0) * a 1 ^ (d 1) := by
-  rw [Finsupp.prod_fintype d (fun s n => a s ^ n) fun _ => pow_zero _, Fin.prod_univ_two]
-
-theorem coeff_subst_pair {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
-    (A B : PowerSeries S) (hA : PowerSeries.constantCoeff A = 0)
-    (hB : PowerSeries.constantCoeff B = 0) (f : MvPowerSeries (Fin 2) R) (N : ℕ) :
-    PowerSeries.coeff N (MvPowerSeries.subst ![A, B] f : PowerSeries S) =
-      ∑ e ∈ Finset.range (N + 1) ×ˢ Finset.range (N + 1),
-        MvPowerSeries.coeff (toFin2 e) f • PowerSeries.coeff N (A ^ e.1 * B ^ e.2) := by
-  have ha : MvPowerSeries.HasSubst (![A, B] : Fin 2 → PowerSeries S) :=
-    MvPowerSeries.hasSubst_of_constantCoeff_zero fun s => by
-      fin_cases s
-      · exact hA
-      · exact hB
-  have key : ∀ d : Fin 2 →₀ ℕ, ¬(d 0 ≤ N ∧ d 1 ≤ N) →
-      PowerSeries.coeff N (A ^ (d 0) * B ^ (d 1)) = 0 := by
-    intro d hd
-    obtain ⟨A', hA'⟩ := PowerSeries.X_dvd_iff.mpr hA
-    obtain ⟨B', hB'⟩ := PowerSeries.X_dvd_iff.mpr hB
-    rw [hA', hB', mul_pow, mul_pow, mul_mul_mul_comm, ← _root_.pow_add, PowerSeries.coeff_X_pow_mul',
-      if_neg (by omega)]
-  change MvPowerSeries.coeff (Finsupp.single () N) (MvPowerSeries.subst ![A, B] f) = _
-  rw [MvPowerSeries.coeff_subst ha,
-    finsum_eq_sum_of_support_subset _
-      (s := (Finset.range (N + 1) ×ˢ Finset.range (N + 1)).image toFin2)]
-  · rw [Finset.sum_image fun x _ y _ h => toFin2_injective h]
-    refine Finset.sum_congr rfl fun e _ => ?_
-    rw [prod_pow_fin_two]
-    change MvPowerSeries.coeff (toFin2 e) f •
-        PowerSeries.coeff N (A ^ (toFin2 e 0) * B ^ (toFin2 e 1)) = _
-    rw [toFin2_apply_zero, toFin2_apply_one]
-  · intro d hd
-    rw [Function.mem_support] at hd
-    rw [Finset.coe_image, Set.mem_image]
-    refine ⟨(d 0, d 1), ?_, toFin2_pair d⟩
-    rw [Finset.mem_coe, Finset.mem_product, Finset.mem_range, Finset.mem_range]
-    by_contra hbox
-    apply hd
-    rw [prod_pow_fin_two]
-    change MvPowerSeries.coeff d f • PowerSeries.coeff N (A ^ (d 0) * B ^ (d 1)) = 0
-    rw [key d (by omega), smul_zero]
 
 end SpecS1
 
@@ -164,122 +84,17 @@ section SpecS2
 
 variable (K : Type*) [CommRing K]
 
-theorem coeff_slotSubst (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
-    (f : MvPowerSeries (Fin 2) ℤ) (N : ℕ) :
-    PowerSeries.coeff N (slotSubst K p c j f) =
-      ∑ e ∈ reidxLineSet j (p - j) N,
-        ((f (toFin2 e) : ℤ) : K) * ((c ^ e.1 * c⁻¹ ^ e.2 : Kˣ) : K) := by
-  have hA : PowerSeries.constantCoeff (PowerSeries.C (c : K) * PowerSeries.X ^ j) = 0 := by
-    rw [map_mul, map_pow, PowerSeries.constantCoeff_X, zero_pow hj.ne', mul_zero]
-  have hB : PowerSeries.constantCoeff
-      (PowerSeries.C ((c⁻¹ : Kˣ) : K) * PowerSeries.X ^ (p - j)) = 0 := by
-    rw [map_mul, map_pow, PowerSeries.constantCoeff_X, zero_pow (Nat.sub_ne_zero_of_lt hjp),
-      mul_zero]
-  rw [slotSubst, slotFamily, coeff_subst_pair _ _ hA hB, reidxLineSet, Finset.sum_filter]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [mul_pow, mul_pow, ← map_pow, ← map_pow, ← pow_mul, ← pow_mul, mul_mul_mul_comm, ← map_mul,
-    ← _root_.pow_add, PowerSeries.coeff_C_mul_X_pow]
-  by_cases h : j * e.1 + (p - j) * e.2 = N
-  · rw [if_pos h.symm, if_pos h, Algebra.smul_def, eq_intCast, MvPowerSeries.coeff_apply,
-      Units.val_mul, Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val]
-  · rw [if_neg (Ne.symm h), if_neg h, smul_zero]
-
 end SpecS2
 
 section SpecS3
 
 variable (K : Type*) [CommRing K]
 
-theorem coeff_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
-    (f : MvPowerSeries (Fin 2) ℤ) (g : PowerSeries ℤ)
-    (hf : ∀ e : Fin 2 →₀ ℕ, f e = if e 0 = e 1 then PowerSeries.coeff (e 0) g else 0) (N : ℕ) :
-    PowerSeries.coeff N (slotSubst K p c j f) =
-      if p ∣ N then ((PowerSeries.coeff (N / p) g : ℤ) : K) else 0 := by
-  have hpj : 0 < p - j := Nat.sub_pos_of_lt hjp
-  have hline : ∀ m : ℕ, j * m + (p - j) * m = p * m := fun m => by
-    rw [← add_mul, Nat.add_sub_cancel' hjp.le]
-  rw [coeff_slotSubst K p c j hj hjp]
-  by_cases hN : p ∣ N
-  · obtain ⟨m, rfl⟩ := hN
-    rw [if_pos (dvd_mul_right p m), Nat.mul_div_cancel_left m (NeZero.pos p),
-      Finset.sum_eq_single_of_mem (m, m) ((mem_reidxLineSet hj hpj).mpr (hline m))]
-    · rw [hf, toFin2_apply_zero, toFin2_apply_one, if_pos rfl, ← mul_pow, mul_inv_cancel, one_pow,
-        Units.val_one, mul_one]
-    · intro e he hne
-      have h := (mem_reidxLineSet hj hpj).mp he
-      rw [hf, toFin2_apply_zero, toFin2_apply_one]
-      by_cases h01 : e.1 = e.2
-      · exfalso
-        refine hne (Prod.ext ?_ ?_)
-        · change e.1 = m
-          rw [h01, hline e.2] at h
-          exact h01.trans (Nat.eq_of_mul_eq_mul_left (NeZero.pos p) h)
-        · change e.2 = m
-          rw [h01, hline e.2] at h
-          exact Nat.eq_of_mul_eq_mul_left (NeZero.pos p) h
-      · rw [if_neg h01, Int.cast_zero, zero_mul]
-  · rw [if_neg hN]
-    refine Finset.sum_eq_zero fun e he => ?_
-    have h := (mem_reidxLineSet hj hpj).mp he
-    rw [hf, toFin2_apply_zero, toFin2_apply_one]
-    by_cases h01 : e.1 = e.2
-    · exfalso
-      rw [h01, hline e.2] at h
-      exact hN ⟨e.2, h.symm⟩
-    · rw [if_neg h01, Int.cast_zero, zero_mul]
-
-theorem ofPowerSeries_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
-    (hjp : j < p) (f : MvPowerSeries (Fin 2) ℤ) (g : PowerSeries ℤ)
-    (hf : ∀ e : Fin 2 →₀ ℕ, f e = if e 0 = e 1 then PowerSeries.coeff (e 0) g else 0) :
-    HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j f) = qExpand K p (laurentOfInt K g) := by
-  ext n
-  by_cases hpn : (p : ℤ) ∣ n
-  · obtain ⟨k, rfl⟩ := hpn
-    rw [qExpand_coeff_mul, laurentOfInt_apply]
-    rcases lt_or_ge k 0 with hk | hk
-    · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _
-        (mul_neg_of_pos_of_neg (by exact_mod_cast NeZero.pos p) hk)]
-    · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-      rw [show (p : ℤ) * (m : ℤ) = ((p * m : ℕ) : ℤ) by push_cast; rfl,
-        HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff,
-        PowerSeries.coeff_map, coeff_slotSubst_diag K p c j hj hjp f g hf,
-        if_pos (dvd_mul_right p m), Nat.mul_div_cancel_left m (NeZero.pos p), eq_intCast]
-  · rw [qExpand_coeff_of_not_dvd p _ hpn]
-    rcases lt_or_ge n 0 with hn | hn
-    · exact ofPowerSeries_coeff_of_neg _ hn
-    · obtain ⟨N, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-      rw [HahnSeries.ofPowerSeries_apply_coeff, coeff_slotSubst_diag K p c j hj hjp f g hf,
-        if_neg (fun h => hpn (Int.natCast_dvd_natCast.mpr h))]
-
-theorem ofPowerSeries_slotSubst_tateUnivA4 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
-    (hjp : j < p) :
-    HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j tateUnivA4) = (tateBase K p).a₄ :=
-  (ofPowerSeries_slotSubst_diag K p c j hj hjp tateUnivA4 tateA4 fun _ => rfl).trans rfl
-
-theorem ofPowerSeries_slotSubst_tateUnivA6 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
-    (hjp : j < p) :
-    HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j tateUnivA6) = (tateBase K p).a₆ :=
-  (ofPowerSeries_slotSubst_diag K p c j hj hjp tateUnivA6 tateA6 fun _ => rfl).trans rfl
-
 end SpecS3
 
 section SpecS4
 
 variable (K : Type*) [CommRing K]
-
-theorem tateUnivCurve_map_slotHom (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
-    (hjp : j < p) : tateUnivCurve.map (slotHom K p c j hj hjp) = tateBase K p := by
-  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · change slotHom K p c j hj hjp 1 = qExpand K p (laurentOfInt K 1)
-    simp only [map_one]
-  · change slotHom K p c j hj hjp 0 = qExpand K p (laurentOfInt K 0)
-    simp only [map_zero]
-  · change slotHom K p c j hj hjp 0 = qExpand K p (laurentOfInt K 0)
-    simp only [map_zero]
-  · change slotHom K p c j hj hjp tateUnivA4 = (tateBase K p).a₄
-    rw [slotHom_apply, ofPowerSeries_slotSubst_tateUnivA4 K p c j hj hjp]
-  · change slotHom K p c j hj hjp tateUnivA6 = (tateBase K p).a₆
-    rw [slotHom_apply, ofPowerSeries_slotSubst_tateUnivA6 K p c j hj hjp]
 
 end SpecS4
 
@@ -304,76 +119,7 @@ variable (K : Type*) [Field K]
 abbrev w4bNormed : NontriviallyNormedField (LaurentSeries K) :=
   @Valued.toNontriviallyNormedField (LaurentSeries K) _ (WithZero (Multiplicative ℤ)) _ _ (rankOneLaurent K)
 
-def tateQ (p : ℕ) : LaurentSeries K := HahnSeries.single (p : ℤ) (1 : K)
-
 variable {K}
-
-theorem valued_single_zero_of_ne_zero {c : K} (hc : c ≠ 0) :
-    Valued.v (HahnSeries.single (0 : ℤ) c : LaurentSeries K) = 1 := by
-  have hle : ∀ {d : K}, Valued.v (HahnSeries.single (0 : ℤ) d : LaurentSeries K) ≤ 1 := by
-    intro d
-    have h := (LaurentSeries.valuation_le_iff_coeff_lt_eq_zero K (D := 0)
-      (f := (HahnSeries.single (0 : ℤ) d : LaurentSeries K))).mpr
-      (fun n hn => HahnSeries.coeff_single_of_ne hn.ne)
-    simpa using h
-  have hmul : (HahnSeries.single (0 : ℤ) c : LaurentSeries K) * HahnSeries.single (0 : ℤ) c⁻¹ = 1 := by
-    rw [HahnSeries.single_mul_single, add_zero, mul_inv_cancel₀ hc]
-    rfl
-  have h1 : Valued.v (HahnSeries.single (0 : ℤ) c : LaurentSeries K) *
-      Valued.v (HahnSeries.single (0 : ℤ) c⁻¹ : LaurentSeries K) = 1 := by
-    rw [← map_mul, hmul, map_one]
-  refine le_antisymm hle ?_
-  by_contra hlt
-  push Not at hlt
-  have : Valued.v (HahnSeries.single (0 : ℤ) c : LaurentSeries K) *
-      Valued.v (HahnSeries.single (0 : ℤ) c⁻¹ : LaurentSeries K) < 1 :=
-    calc _ ≤ Valued.v (HahnSeries.single (0 : ℤ) c : LaurentSeries K) * 1 := mul_le_mul_right hle _
-      _ = _ := mul_one _
-      _ < 1 := hlt
-  exact absurd h1 this.ne
-
-theorem valued_single_of_ne_zero (n : ℤ) {c : K} (hc : c ≠ 0) :
-    Valued.v (HahnSeries.single n c : LaurentSeries K) = WithZero.exp (-n) := by
-  have h : (HahnSeries.single n c : LaurentSeries K) =
-      HahnSeries.single n (1 : K) * HahnSeries.single (0 : ℤ) c := by
-    rw [HahnSeries.single_mul_single, add_zero, one_mul]
-  rw [h, map_mul, LaurentSeries.valuation_single_zpow, valued_single_zero_of_ne_zero hc, mul_one]
-
-theorem tateQ_ne_zero (p : ℕ) : tateQ K p ≠ 0 := HahnSeries.single_ne_zero one_ne_zero
-
-theorem valued_tateQ (p : ℕ) : Valued.v (tateQ K p) = WithZero.exp (-(p : ℤ)) :=
-  LaurentSeries.valuation_single_zpow K (p : ℤ)
-
-theorem valued_tateQ_zpow_mul_single (p : ℕ) (n j : ℤ) {c : K} (hc : c ≠ 0) :
-    Valued.v (tateQ K p ^ n * HahnSeries.single j c) = WithZero.exp (-((p : ℤ) * n + j)) := by
-  rw [map_mul, map_zpow₀, valued_tateQ, valued_single_of_ne_zero j hc, ← WithZero.exp_zsmul, ← WithZero.exp_add]
-  congr 1
-  simp only [smul_eq_mul]
-  ring
-
-theorem tateQ_zpow_mul_single_ne_one_of_pos {p j : ℕ} (hj : 0 < j) (hjp : j < p) {c : K} (hc : c ≠ 0)
-    (n : ℤ) : tateQ K p ^ n * HahnSeries.single (j : ℤ) c ≠ 1 := by
-  intro h
-  have hv := valued_tateQ_zpow_mul_single p n (j : ℤ) hc
-  rw [h, map_one, eq_comm, WithZero.exp_eq_one, neg_eq_zero] at hv
-  rcases le_or_gt 0 n with hn | hn
-  · have : (0 : ℤ) ≤ (p : ℤ) * n := mul_nonneg (by positivity) hn
-    omega
-  · have : (p : ℤ) * n ≤ -(p : ℤ) := by nlinarith
-    omega
-
-theorem tateQ_zpow_mul_single_zero_ne_one {p : ℕ} [NeZero p] {c : K} (hc0 : c ≠ 0) (hc1 : c ≠ 1) (n : ℤ) :
-    tateQ K p ^ n * HahnSeries.single (0 : ℤ) c ≠ 1 := by
-  intro h
-  have hv := valued_tateQ_zpow_mul_single p n 0 hc0
-  rw [h, map_one, eq_comm, WithZero.exp_eq_one, neg_eq_zero, add_zero, mul_eq_zero] at hv
-  rcases hv with hp | hn
-  · exact (NeZero.ne p) (by exact_mod_cast hp)
-  · subst hn
-    rw [zpow_zero, one_mul] at h
-    apply hc1
-    have := congrArg (fun f : LaurentSeries K => f.coeff (0 : ℤ)) h
-    simpa using this
 
 end Kit
 
@@ -382,37 +128,6 @@ section Platform
 attribute [local instance] rankOneLaurent w4bNormed
 
 variable {K : Type*} [Field K]
-
-theorem charZero_laurentSeries [CharZero K] : CharZero (LaurentSeries K) :=
-  charZero_of_injective_algebraMap (algebraMap K (LaurentSeries K)).injective
-
-theorem nnnorm_lt_one_iff_valued (x : LaurentSeries K) : ‖x‖₊ < 1 ↔ Valued.v x < 1 := by
-  rw [← NNReal.coe_lt_coe, coe_nnnorm, NNReal.coe_one]
-  exact Valued.toNormedField.norm_lt_one_iff
-
-theorem exp_neg_lt_one {m : ℤ} (hm : 0 < m) : WithZero.exp (-m) < (1 : WithZero (Multiplicative ℤ)) := by
-  rw [← WithZero.exp_zero, WithZero.exp_lt_exp]
-  omega
-
-theorem nnnorm_tateQ_lt_one (p : ℕ) [NeZero p] : ‖tateQ K p‖₊ < 1 := by
-  rw [nnnorm_lt_one_iff_valued, valued_tateQ]
-  exact exp_neg_lt_one (by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p))
-
-theorem nnnorm_tateQ_mul_single_lt_one (p : ℕ) [NeZero p] (j : ℕ) {c : K} (hc : c ≠ 0) :
-    ‖tateQ K p * HahnSeries.single (j : ℤ) c‖₊ < 1 := by
-  rw [nnnorm_lt_one_iff_valued]
-  have := valued_tateQ_zpow_mul_single (K := K) p 1 (j : ℤ) hc
-  rw [zpow_one] at this
-  rw [this]
-  exact exp_neg_lt_one (by have := Nat.pos_of_ne_zero (NeZero.ne p); omega)
-
-theorem nnnorm_tateQ_mul_single_inv_lt_one (p : ℕ) [NeZero p] {j : ℕ} (hjp : j < p) {c : K} (hc : c ≠ 0) :
-    ‖tateQ K p * (HahnSeries.single (j : ℤ) c)⁻¹‖₊ < 1 := by
-  rw [nnnorm_lt_one_iff_valued, HahnSeries.inv_single]
-  have := valued_tateQ_zpow_mul_single (K := K) p 1 (-(j : ℤ)) (inv_ne_zero hc)
-  rw [zpow_one] at this
-  rw [this]
-  exact exp_neg_lt_one (by omega)
 
 end Platform
 
@@ -457,14 +172,6 @@ theorem hasSum_of_coeff_lt_eq_zero {δ : ℕ} (hδ : 0 < δ)
   refine Filter.eventually_atTop.mpr ⟨Finset.range (k + 1), fun s hs => ?_⟩
   simp only [Set.mem_setOf_eq, Valuation.restrict_lt_iff_lt_embedding]
   exact (key k s hs).trans_lt hk
-
-theorem summable_of_coeff_lt_eq_zero {δ : ℕ} (hδ : 0 < δ)
-    (f : ℕ → LaurentSeries K)
-    (hf : ∀ N : ℕ, ∀ m : ℤ, m < (N : ℤ) * (δ : ℤ) → (f N).coeff m = 0)
-    (g : LaurentSeries K)
-    (hg : ∀ m : ℤ, g.coeff m = ∑ N ∈ Finset.range (m.toNat / δ + 1), (f N).coeff m) :
-    Summable f :=
-  ⟨g, hasSum_of_coeff_lt_eq_zero hδ f hf g hg⟩
 
 #synth T2Space (LaurentSeries ℚ)
 
@@ -741,22 +448,6 @@ section OfPowerSeriesInt
 
 variable (K : Type*) [Field K]
 
-theorem ofPowerSeries_coeff_neg (f : PowerSeries K) (m : ℤ) (hm : m < 0) :
-    (HahnSeries.ofPowerSeries ℤ K f).coeff m = 0 := by
-  rw [HahnSeries.ofPowerSeries_apply]
-  refine HahnSeries.embDomain_notin_range ?_
-  rintro ⟨n, hn⟩
-  have : (n : ℤ) = m := hn
-  omega
-
-theorem ofPowerSeries_coeff_int (f : PowerSeries K) (m : ℤ) :
-    (HahnSeries.ofPowerSeries ℤ K f).coeff m
-      = if 0 ≤ m then PowerSeries.coeff m.toNat f else 0 := by
-  split_ifs with h
-  · conv_lhs => rw [show m = ((m.toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm]
-    exact HahnSeries.ofPowerSeries_apply_coeff f m.toNat
-  · exact ofPowerSeries_coeff_neg K f m (not_le.mp h)
-
 end OfPowerSeriesInt
 p2m_reactivate "P2MW.S_ModularCurve_single_div_one_sub_sq.ModularCurve"
 
@@ -902,10 +593,6 @@ theorem support_coeff_slotSubst_two (n : ℕ) :
   rw [hfun]
   exact MvPowerSeries.coeff_subst_finite (hasSubst_slotFamily_two c) φ (Finsupp.single () n)
 
-theorem slotSubst_two_zero : slotSubst K 2 c 1 (0 : MvPowerSeries (Fin 2) ℤ) = 0 := by
-  simp only [slotSubst]
-  rw [← MvPowerSeries.coe_substAlgHom (hasSubst_slotFamily_two c), map_zero]
-
 end Abstract
 p2m_reactivate "P2MW.S_ModularCurve_single_div_one_sub_sq.ModularCurve"
 
@@ -957,15 +644,6 @@ private theorem slotSubst_gen_injective :
     (fun F => ((PowerSeries.coeff (d 0 + d 1)) F).coeff ((d 0 : ℤ) - (d 1 : ℤ))) h
   simp only [coeff_coeff_slotSubst_gen] at h2
   exact_mod_cast h2
-
-theorem slotSubst_gen_eq_zero_iff (φ : MvPowerSeries (Fin 2) ℤ) :
-    slotSubst (LaurentSeries ℚ) 2 genR 1 φ = 0 ↔ φ = 0 := by
-  constructor
-  · intro h
-    apply slotSubst_gen_injective
-    rw [h, slotSubst_two_zero]
-  · rintro rfl
-    exact slotSubst_two_zero genR
 
 end W4Bdev
 p2m_reactivate "P2MW.S_ModularCurve_single_div_one_sub_sq.ModularCurve P2MW.S_ModularCurve_single_div_one_sub_sq.ModularCurve.W4Bdev"
@@ -1588,16 +1266,6 @@ private theorem single_sq_div_one_sub_cube (j : ℕ) (hj : 0 < j) (c : K) :
       HahnSeries.ofPowerSeries ℤ K (headY K j c) := by
   rw [div_eq_iff (pow_ne_zero 3 (one_sub_single_ne_zero K j hj c)), one_sub_single_eq_ofPowerSeries,
     single_eq_ofPowerSeries, ← map_pow, ← map_pow, ← map_mul, headY_mul_eq K j hj c]
-
-theorem single_div_one_sub_sq_coeff (j : ℕ) (hj : 0 < j) (c : K) (n : ℕ) :
-    (HahnSeries.single (j : ℤ) c / ((1 : LaurentSeries K) - HahnSeries.single (j : ℤ) c) ^ 2).coeff (n : ℤ) =
-      if j ∣ n then ((n / j : ℕ) : K) * c ^ (n / j) else 0 := by
-  rw [single_div_one_sub_sq K j hj c, HahnSeries.ofPowerSeries_apply_coeff, coeff_headX]
-
-theorem single_sq_div_one_sub_cube_coeff (j : ℕ) (hj : 0 < j) (c : K) (n : ℕ) :
-    (HahnSeries.single (j : ℤ) c ^ 2 / ((1 : LaurentSeries K) - HahnSeries.single (j : ℤ) c) ^ 3).coeff (n : ℤ) =
-      if j ∣ n then (((n / j).choose 2 : ℕ) : K) * c ^ (n / j) else 0 := by
-  rw [single_sq_div_one_sub_cube K j hj c, HahnSeries.ofPowerSeries_apply_coeff, coeff_headY]
 
 end Laurent
 p2m_reactivate "P2MW.S_ModularCurve_single_div_one_sub_sq.ModularCurve P2MW.S_ModularCurve_single_div_one_sub_sq.ModularCurve.W4Bdev"

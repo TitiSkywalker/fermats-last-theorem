@@ -34,15 +34,6 @@ variable (R) in
 noncomputable def dehomogenizeZ : MvPolynomial (Fin 3) R →ₐ[R] Polynomial (Polynomial R) :=
   aeval ![Polynomial.C Polynomial.X, Polynomial.X, 1]
 
-theorem dehomogenizeZ_X_zero : dehomogenizeZ R (X 0) = Polynomial.C Polynomial.X := by
-  simp [dehomogenizeZ]
-
-theorem dehomogenizeZ_X_one : dehomogenizeZ R (X 1) = Polynomial.X := by
-  simp [dehomogenizeZ]
-
-theorem dehomogenizeZ_X_two : dehomogenizeZ R (X 2) = 1 := by
-  simp [dehomogenizeZ]
-
 theorem dehomogenizeZ_C (r : R) :
     dehomogenizeZ R (C r) = Polynomial.C (Polynomial.C r) := by
   simp [dehomogenizeZ]

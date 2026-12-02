@@ -87,11 +87,6 @@ theorem theta_sub (X Y : MA K L A) :
     theta K L A σ δ (X - Y) = theta K L A σ δ X - theta K L A σ δ Y := by
   rw [sub_eq_add_neg, theta_add, theta_neg, ← sub_eq_add_neg]
 
-theorem theta_mul (X Y : MA K L A) :
-    theta K L A σ δ (X * Y) = theta K L A σ δ X * theta K L A σ δ Y := by
-  simp only [theta, map_mul_sT, mul_assoc]
-  rw [← mul_assoc ((δ⁻¹ : GL (Fin 2) (L ⊗[K] A)) : MA K L A) (δ : MA K L A), coe_inv_mul_coe, one_mul]
-
 theorem theta_one : theta K L A σ δ 1 = 1 := by
   rw [theta, map_one_sT, mul_one, coe_mul_coe_inv]
 
@@ -298,9 +293,6 @@ def phi : (RR K L A σ δ × RR K L A σ δ) ≃ₜ+ MA K L A where
     · exact ((continuous_id.fun_add hθ).fun_const_smul _).subtype_mk _
     · exact ((continuous_id.fun_sub hθ).fun_const_smul _).subtype_mk _
 
-theorem phi_apply (p : RR K L A σ δ × RR K L A σ δ) :
-    phi d p = (p.1 : MA K L A) + (d.lam : L ⊗[K] A) • (p.2 : MA K L A) := rfl
-
 variable (K L A σ δ)
 
 def rhoM (g : GL (Fin 2) (L ⊗[K] A)) : MA K L A ≃ₜ+ MA K L A where
@@ -455,9 +447,6 @@ def rowMul (g : GL (Fin 2) AL) : (Fin 2 → AL) ≃ₜ+ (Fin 2 → AL) where
     refine continuous_pi fun j => ?_
     simp only [Matrix.vecMul, dotProduct]
     exact continuous_finsetSum _ fun i _ => (continuous_apply i).mul continuous_const
-
-theorem rowMul_apply (g : GL (Fin 2) AL) (x : Fin 2 → AL) :
-    rowMul L g x = Matrix.vecMul x (g : Matrix (Fin 2) (Fin 2) AL) := rfl
 
 theorem addEquivAddHaarChar_rowMul [MeasurableSpace AL] [BorelSpace AL] (g : GL (Fin 2) AL) :
     addEquivAddHaarChar (rowMul L g) =

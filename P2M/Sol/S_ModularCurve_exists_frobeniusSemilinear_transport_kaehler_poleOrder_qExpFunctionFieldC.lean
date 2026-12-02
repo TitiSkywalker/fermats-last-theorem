@@ -28,21 +28,6 @@ namespace CartierLocalPen12
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
 theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) : f ∈ v.toValuationSubring := by
   rcases eq_or_ne f 0 with rfl | hf
   · exact zero_mem _
@@ -52,115 +37,9 @@ theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) : f ∈ v.
     zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
 
-theorem ord_pos_of_mem_maximalIdeal (v : Place K F) {f : F} (hf : f ≠ 0) (hmem : f ∈ v.toValuationSubring)
-    (hmax : (⟨f, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring) : 0 < v.ord f := by
-  have h0 : 0 ≤ v.ord f := ord_nonneg_of_mem v hmem
-  rcases h0.lt_or_eq with h | h
-  · exact h
-  · exfalso
-
-    obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-    obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-    rw [← h, zpow_zero, mul_one] at hu
-    have : (⟨f, hmem⟩ : v.toValuationSubring) = (u : v.toValuationSubring) := Subtype.ext hu
-    rw [this] at hmax
-    exact (IsLocalRing.mem_maximalIdeal _).mp hmax u.isUnit
-
-theorem mem_maximalIdeal_of_ord_pos (v : Place K F) {f : F} (h : 0 < v.ord f) (hmem : f ∈ v.toValuationSubring) :
-    (⟨f, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  have := v.ord_coe_unit hu.unit
-  rw [IsUnit.unit_spec] at this
-  change v.ord f = 0 at this
-  omega
-
-theorem ord_algebraMap (v : Place K F) {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 := by
-  let u : v.toValuationSubringˣ :=
-    ⟨⟨algebraMap K F c, v.algebraMap_mem' c⟩, ⟨algebraMap K F c⁻¹, v.algebraMap_mem' c⁻¹⟩,
-      Subtype.ext (by simp [hc]), Subtype.ext (by simp [hc])⟩
-  exact v.ord_coe_unit u
-
-theorem coeff_unique {t : F} (hDt : D K F t ≠ 0) {g g' : F} (h : g • D K F t = g' • D K F t) : g = g' := by
-  have h' : (g - g') • D K F t = 0 := by rw [sub_smul, h, sub_self]
-  rcases smul_eq_zero.mp h' with h1 | h1
-  · exact sub_eq_zero.mp h1
-  · exact absurd h1 hDt
-
 theorem exists_coeff [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) (ω : Ω[F⁄K]) : ∃ c : F, ω = c • D K F t := by
   obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (D K F t) hDt).mp IsCurveOver.finrank_kaehler ω
   exact ⟨c, hc.symm⟩
-
-noncomputable def deriv [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) (h : F) : F :=
-  (exists_coeff hDt (D K F h)).choose
-
-theorem D_eq_deriv_smul [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) (h : F) :
-    D K F h = deriv hDt h • D K F t :=
-  (exists_coeff hDt (D K F h)).choose_spec
-
-theorem deriv_eq_of_D_eq [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) {h g : F} (hg : D K F h = g • D K F t) :
-    deriv hDt h = g :=
-  coeff_unique hDt ((D_eq_deriv_smul hDt h).symm.trans hg)
-
-theorem deriv_add [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) (h h' : F) :
-    deriv hDt (h + h') = deriv hDt h + deriv hDt h' :=
-  deriv_eq_of_D_eq hDt (by rw [map_add, D_eq_deriv_smul hDt h, D_eq_deriv_smul hDt h', add_smul])
-
-theorem deriv_zero [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) : deriv hDt (0 : F) = 0 :=
-  deriv_eq_of_D_eq hDt (by rw [map_zero, zero_smul])
-
-theorem deriv_sum [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) {ι : Type*} (s : Finset ι) (f : ι → F) :
-    deriv hDt (∑ i ∈ s, f i) = ∑ i ∈ s, deriv hDt (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, deriv_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, deriv_add, ih]
-
-theorem deriv_pow_char_mul [IsCurveOver K F] (p : ℕ) [Fact p.Prime] [CharP F p] {t : F} (hDt : D K F t ≠ 0)
-    (a h : F) : deriv hDt (a ^ p * h) = a ^ p * deriv hDt h := by
-  apply deriv_eq_of_D_eq hDt
-  have hDap : D K F (a ^ p) = 0 := by
-    rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul F p, CharP.cast_eq_zero F p, zero_smul]
-  rw [Derivation.leibniz, hDap, smul_zero, add_zero, D_eq_deriv_smul hDt h, smul_smul]
-
-theorem deriv_natCast_mul [IsCurveOver K F] (p : ℕ) [Fact p.Prime] [CharP F p] {t : F} (hDt : D K F t ≠ 0)
-    (m : ℕ) (h : F) : deriv hDt ((m : F) * h) = m * deriv hDt h := by
-  have hm : ((m : F)) ^ p = m := by rw [← frobenius_def, map_natCast]
-  rw [← hm, deriv_pow_char_mul p hDt, hm]
-
-theorem deriv_t_pow [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) (n : ℕ) :
-    deriv hDt (t ^ n) = n * t ^ (n - 1) := by
-  apply deriv_eq_of_D_eq hDt
-  rw [Derivation.leibniz_pow, ← Nat.cast_smul_eq_nsmul F n, smul_smul]
-
-theorem deriv_iterate_pow_char_mul_t_pow [IsCurveOver K F] (p : ℕ) [Fact p.Prime] [CharP F p] {t : F} (hDt : D K F t ≠ 0)
-    (a : F) (k n : ℕ) :
-    (deriv hDt)^[k] (a ^ p * t ^ n) = a ^ p * ((Nat.descFactorial n k : F) * t ^ (n - k)) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Function.iterate_succ_apply', ih, deriv_pow_char_mul p hDt, deriv_natCast_mul p hDt,
-      deriv_t_pow hDt, Nat.descFactorial_succ, Nat.sub_sub, Nat.cast_mul]
-    ring
-
-theorem iterate_deriv_sum [IsCurveOver K F] {t : F} (hDt : D K F t ≠ 0) (k : ℕ) {ι : Type*} (s : Finset ι)
-    (f : ι → F) : (deriv hDt)^[k] (∑ i ∈ s, f i) = ∑ i ∈ s, (deriv hDt)^[k] (f i) := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-    rw [Function.iterate_succ_apply', ih, deriv_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← Function.iterate_succ_apply' (deriv hDt)]
-
-theorem ord_iterate_deriv_nonneg [IsCurveOver K F] [PerfectField K] (x : F)
-    [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F]
-    (v : Place K F) {t : F} (ht : v.ord t = 1) (hDt : D K F t ≠ 0) (k : ℕ) {h : F}
-    (hh : 0 ≤ v.ord h) : 0 ≤ v.ord ((deriv hDt)^[k] h) := by
-  induction k with
-  | zero => simpa using hh
-  | succ k ih =>
-    rw [Function.iterate_succ_apply']
-    exact AlgebraicCurve.Place.ord_nonneg_of_D_eq_smul_D_of_ord_eq_one x v ht ih (D_eq_deriv_smul hDt _)
 
 end CartierLocalPen12
 
@@ -205,8 +84,6 @@ def twistD (hστ : ∀ a : K, σ (algebraMap K F a) = algebraMap K F (τ a)) : 
     show toTw (K := K) σ (D K F (σ (f * g))) =
       f • toTw (K := K) σ (D K F (σ g)) + g • toTw (K := K) σ (D K F (σ f))
     rw [map_mul, Derivation.leibniz, smulF_def, smulF_def, ← map_add]
-
-theorem twistD_apply (f : F) : twistD σ τ hστ f = toTw (K := K) σ (D K F (σ f)) := rfl
 
 def transport : Ω[F⁄K] →+ Ω[F⁄K] :=
   ((toTw (K := K) σ).symm.toAddMonoidHom).comp ((twistD σ τ hστ).liftKaehlerDifferential).toAddMonoidHom
@@ -341,24 +218,6 @@ theorem frob_eq_smul (w : Place K (qExpFunctionFieldC K Γ)) :
   Place.restrictAlong_eq_smul_of_forall_eq_inv_smul_pow p (Fact.out : p.Prime).ne_zero
     (qExpArithFrobC p K Γ) (qExpFrobeniusModL K Γ p) (qExpFrobeniusModL_isIntegral K Γ p)
     (qExpFrobeniusModL_eq_inv_smul_pow K p Γ) w
-
-omit [Fact p.Prime] [CharP K p] [PerfectField K] in
-theorem hasValue_smul {F : Type*} [Field F] [Algebra K F] (g : SemilinearAut K F) (v : Place K F)
-    {x : F} {a : K} (h : v.HasValue x a) : (g • v).HasValue (g • x) (SemilinearAut.baseAut g a) := by
-  obtain ⟨hx, hres⟩ := h
-  have hmem : g • x ∈ (g • v).toValuationSubring := by
-    rw [SemilinearAut.smul_toValuationSubring]
-    exact ValuationSubring.smul_mem_pointwise_smul g x v.toValuationSubring hx
-  refine ⟨hmem, ?_⟩
-  have key : IsLocalRing.residue (g • v).toValuationSubring
-      (SemilinearAut.smulValuationSubringEquiv g v.toValuationSubring ⟨x, hx⟩) =
-      SemilinearAut.smulResidueRingEquiv g v (IsLocalRing.residue v.toValuationSubring ⟨x, hx⟩) := by
-    rw [SemilinearAut.smulResidueRingEquiv, IsLocalRing.ResidueField.mapEquiv_apply,
-      IsLocalRing.ResidueField.map_residue]
-    rfl
-  have hx' : (⟨g • x, hmem⟩ : (g • v).toValuationSubring) =
-      SemilinearAut.smulValuationSubringEquiv g v.toValuationSubring ⟨x, hx⟩ := rfl
-  rw [hx', key, hres, SemilinearAut.smulResidueRingEquiv_algebraMap]
 
 omit [Fact p.Prime] [CharP K p] [PerfectField K] in
 theorem smul_mem_smul {F : Type*} [Field F] [Algebra K F] (g : SemilinearAut K F) (v : Place K F)

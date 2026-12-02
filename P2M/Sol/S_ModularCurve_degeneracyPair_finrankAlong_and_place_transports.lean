@@ -36,22 +36,6 @@ section Transport
 
 variable {k L : Type*} [Field k] [Field L] [Algebra k L]
 
-theorem algHom_eq_of_coe_eq {A E : IntermediateField k L} (ψ ψ' : ↥A →ₐ[k] ↥E)
-    (h : ∀ x, (ψ x : L) = (ψ' x : L)) : ψ = ψ' :=
-  AlgHom.ext fun x => Subtype.ext (h x)
-
-theorem finiteAlong_transport {A E₁ E₂ : IntermediateField k L} (hE : E₁ = E₂)
-    (ψ₁ : ↥A →ₐ[k] ↥E₁) (ψ₂ : ↥A →ₐ[k] ↥E₂) (h : ∀ x, (ψ₁ x : L) = (ψ₂ x : L))
-    (hf : FiniteAlong k ψ₁) : FiniteAlong k ψ₂ := by
-  subst hE
-  rw [← algHom_eq_of_coe_eq ψ₁ ψ₂ h]; exact hf
-
-theorem separableAlong_transport {A E₁ E₂ : IntermediateField k L} (hE : E₁ = E₂)
-    (ψ₁ : ↥A →ₐ[k] ↥E₁) (ψ₂ : ↥A →ₐ[k] ↥E₂) (h : ∀ x, (ψ₁ x : L) = (ψ₂ x : L))
-    (hf : SeparableAlong k ψ₁) : SeparableAlong k ψ₂ := by
-  subst hE
-  rw [← algHom_eq_of_coe_eq ψ₁ ψ₂ h]; exact hf
-
 end Transport
 
 section Places
@@ -97,40 +81,6 @@ include hφα in
 theorem map_jGeomGen : φ₀ (jGeomGen k M) = jGeomGen k (M * s) :=
   Subtype.ext (by rw [hφα]; rfl)
 
-include hφα in
-
-theorem ssPlaces_alpha (p : Place k ↥(modularFunctionFieldC k (M * s))) :
-    p ∈ ssPlaces q' (M * s) k ↔ Place.restrictAlong φ₀ hφ₀ p ∈ ssPlaces q' M k := by
-  letI := algebraAlong φ₀
-  haveI := isScalarTower_along φ₀
-  haveI := isIntegral_along φ₀ hφ₀
-  have hres : Place.restrictAlong φ₀ hφ₀ p = p.restrict ↥(modularFunctionFieldC k M) := rfl
-  have hratM := isRational k M (Place.restrictAlong φ₀ hφ₀ p)
-  have hratMs := isRational k (M * s) p
-
-  have hjmem : jGeomGen k M ∈ (Place.restrictAlong φ₀ hφ₀ p).toValuationSubring ↔
-      jGeomGen k (M * s) ∈ p.toValuationSubring := by
-    rw [hres, Place.mem_restrict_iff, show algebraMap _ _ (jGeomGen k M) = φ₀ (jGeomGen k M) from rfl,
-      map_jGeomGen M s φ₀ hφα]
-
-  have hval : jGeomGen k (M * s) ∈ p.toValuationSubring →
-      (Place.restrictAlong φ₀ hφ₀ p).evalAt (jGeomGen k M) = p.evalAt (jGeomGen k (M * s)) := by
-    intro hmem
-    rw [hres, ← map_jGeomGen M s φ₀ hφα, show φ₀ (jGeomGen k M) = algebraMap _ _ (jGeomGen k M) from rfl]
-    refine (Place.evalAt_algebraMap_eq_evalAt_restrict p (hres ▸ hratM) ?_).symm
-    rw [Place.mem_restrict_iff, show algebraMap _ _ (jGeomGen k M) = φ₀ (jGeomGen k M) from rfl,
-      map_jGeomGen M s φ₀ hφα]
-    exact hmem
-  rw [mem_ssPlaces_iff, mem_ssPlaces_iff, isSupersingularPlace_iff, isSupersingularPlace_iff]
-  constructor
-  · rintro ⟨-, haff, hss⟩
-    refine ⟨hratM, isAffineGeomPlace_of_mem k M _ (hjmem.2 haff.1), ?_⟩
-    rw [hval haff.1]; exact hss
-  · rintro ⟨-, haff, hss⟩
-    have hj : jGeomGen k (M * s) ∈ p.toValuationSubring := hjmem.1 haff.1
-    refine ⟨hratMs, isAffineGeomPlace_of_mem k (M * s) _ hj, ?_⟩
-    rw [← hval hj]; exact hss
-
 end Alpha
 
 section FinSep
@@ -138,43 +88,6 @@ section FinSep
 variable (M s q' : ℕ) [NeZero M] [NeZero s] (hs : s.Prime) [Fact q'.Prime]
   (hsq' : s ≠ q') (hq'M : ¬ q' ∣ M)
   {k : Type*} [Field k] [CharP k q'] [IsAlgClosed k]
-
-include hs hsq' hq'M in
-theorem not_dvd_mul : ¬ q' ∣ M * s := by
-  intro h
-  rcases (Nat.Prime.dvd_mul (Fact.out)).mp h with h1 | h2
-  · exact hq'M h1
-  · exact hsq' ((Nat.prime_dvd_prime_iff_eq (Fact.out) hs).mp h2).symm
-
-include hs hsq' hq'M in
-
-theorem roof_eq [NeZero (M * s)] : charLDegeneracyRoof k M s = modularFunctionFieldC k (M * s) := by
-  haveI : NeZero q' := ⟨(Fact.out : q'.Prime).ne_zero⟩
-  rw [charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul k q' M s (not_dvd_mul M s q' hs hsq' hq'M),
-    modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charP_pos k q' (M * s) (not_dvd_mul M s q' hs hsq' hq'M)]
-
-include hs hsq' hq'M in
-theorem finite_separable [NeZero (M * s)]
-    (φ : Fin 2 → (↥(modularFunctionFieldC k M) →ₐ[k] ↥(modularFunctionFieldC k (M * s))))
-    (hφα : ∀ x, ((φ 0 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) = x)
-    (hφβ : ∀ x, ((φ 1 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) = qExpand k s x) :
-    (∀ i, FiniteAlong k (φ i)) ∧ (∀ i, SeparableAlong k (φ i)) := by
-  haveI : Fact s.Prime := ⟨hs⟩
-  have hR := roof_eq M s q' hs hsq' hq'M (k := k)
-  have hcoeα : ∀ x, ((heckeAlphaC k M s x : ↥(charLDegeneracyRoof k M s)) : LaurentSeries k) =
-      ((φ 0 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) := fun x => by
-    rw [coe_heckeAlphaC, hφα]
-  have hcoeβ : ∀ x, ((heckeBetaC k M s x : ↥(charLDegeneracyRoof k M s)) : LaurentSeries k) =
-      ((φ 1 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) := fun x => by
-    rw [coe_heckeBetaC, hφβ]
-  obtain ⟨hsepα, hsepβ⟩ := separableAlong_heckeAlphaC_heckeBetaC k (ℓ := q') M s (not_dvd_mul M s q' hs hsq' hq'M)
-  refine ⟨?_, ?_⟩
-  · refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
-    · exact finiteAlong_transport hR _ _ hcoeα (finiteAlong_heckeAlphaC k M s)
-    · exact finiteAlong_transport hR _ _ hcoeβ (finiteAlong_heckeBetaC k M s)
-  · refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
-    · exact separableAlong_transport hR _ _ hcoeα hsepα
-    · exact separableAlong_transport hR _ _ hcoeβ hsepβ
 
 end FinSep
 
@@ -527,23 +440,6 @@ theorem finrankAlong_beta (M s q' : ℕ) [NeZero M] [NeZero s] [NeZero (M * s)]
     _ = IntermediateField.relfinrank ((modularFunctionFieldC k M).map (qExpandAlgHomC k s))
           (modularFunctionFieldC k (M * s)) := by rw [hrange]
     _ = s + 1 := (relfinrank_eq_succ_and M s q' hs hsq' hq'M hsM k).2
-
-theorem degeneracyPair_finrankAlong_eq_succ
-    (M s q' : ℕ) [NeZero M] [NeZero s] (hs : s.Prime) [Fact q'.Prime]
-    (hsq' : s ≠ q') (hq'M : ¬ q' ∣ M) (hsM : ¬ s ∣ M)
-    {k : Type*} [Field k] [CharP k q'] [IsAlgClosed k] [DecidableEq k] :
-    haveI : NeZero (M * s) := ⟨Nat.mul_ne_zero (NeZero.ne M) (NeZero.ne s)⟩
-    ∀ (φ : Fin 2 → (↥(modularFunctionFieldC k M) →ₐ[k] ↥(modularFunctionFieldC k (M * s))))
-      (_hφ : ∀ i, (φ i).toRingHom.IsIntegral)
-      (_hφα : ∀ x, ((φ 0 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) = x)
-      (_hφβ : ∀ x, ((φ 1 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k)
-        = qExpand k s x),
-    ∀ i, finrankAlong k (φ i) = s + 1 := by
-  haveI : NeZero (M * s) := ⟨Nat.mul_ne_zero (NeZero.ne M) (NeZero.ne s)⟩
-  intro φ _ hφα hφβ i
-  fin_cases i
-  · exact finrankAlong_alpha M s q' hs hsq' hq'M hsM (φ 0) hφα
-  · exact finrankAlong_beta M s q' hs hsq' hq'M hsM (φ 1) hφβ
 
 end DegPairDeg
 

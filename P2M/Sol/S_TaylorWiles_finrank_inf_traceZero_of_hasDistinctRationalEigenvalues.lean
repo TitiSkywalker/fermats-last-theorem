@@ -21,78 +21,20 @@ variable {k : Type*} [Field k]
 
 local notation "M₂ " k => Matrix (Fin 2) (Fin 2) k
 
-lemma disc_eq_sq_sub {M : M₂ k} {α β : k} (htr : M.trace = α + β) (hdet : M.det = α * β) :
-    disc M = (α - β) ^ 2 := by
-  rw [disc, htr, hdet]; ring
-
 lemma adAction_one (M : M₂ k) : adAction M 1 = 0 := by
   simp
 
 lemma adAction_self (M : M₂ k) : adAction M M = 0 := by
   simp
 
-lemma trace_adAction (M X : M₂ k) : (adAction M X).trace = 0 := by
-  rw [adAction_apply, Matrix.trace_sub, Matrix.trace_mul_comm, sub_self]
-
 private lemma pow_three_apply (f : Module.End k (M₂ k)) (X : M₂ k) :
     (f ^ 3) X = f (f (f X)) := by
   rw [pow_succ, pow_succ, pow_one]
   rfl
 
-theorem cube_adAction (M : M₂ k) : adAction M ^ 3 = disc M • adAction M := by
-  apply LinearMap.ext
-  intro X
-  rw [pow_three_apply, ← Matrix.ext_iff]
-  simp only [Fin.forall_fin_two, LinearMap.smul_apply, adAction_apply, disc,
-    Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.smul_apply, smul_eq_mul,
-    Matrix.sub_apply, Matrix.mul_apply, Fin.sum_univ_two]
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> ring
-
 section Decomposition
 
 variable {M : M₂ k} (hM : disc M ≠ 0)
-
-include hM in
-
-theorem ker_adAction_sq (X : M₂ k) (h : adAction M (adAction M X) = 0) :
-    adAction M X = 0 := by
-  have h3 : (adAction M ^ 3) X = 0 := by
-    rw [pow_three_apply, h, map_zero]
-  rw [cube_adAction, LinearMap.smul_apply] at h3
-  exact (smul_eq_zero.mp h3).resolve_left hM
-
-include hM in
-
-theorem disjoint_ker_range_adAction :
-    LinearMap.ker (adAction M) ⊓ LinearMap.range (adAction M) = ⊥ := by
-  rw [Submodule.eq_bot_iff]
-  rintro Y ⟨hker, X, rfl⟩
-  exact ker_adAction_sq hM X hker
-
-include hM in
-
-theorem sup_ker_range_adAction :
-    LinearMap.ker (adAction M) ⊔ LinearMap.range (adAction M) = ⊤ := by
-  rw [eq_top_iff]
-  intro X _
-  have hdecomp : X = (X - (disc M)⁻¹ • adAction M (adAction M X)) +
-      (disc M)⁻¹ • adAction M (adAction M X) := by abel
-  rw [hdecomp]
-  refine Submodule.add_mem_sup ?_ ?_
-  ·
-    rw [LinearMap.mem_ker, map_sub, map_smul]
-    have h3 : adAction M (adAction M (adAction M X)) = disc M • adAction M X := by
-      rw [← pow_three_apply, cube_adAction, LinearMap.smul_apply]
-    rw [h3, smul_smul, inv_mul_cancel₀ hM, one_smul, sub_self]
-  ·
-    exact Submodule.smul_mem _ _ ⟨adAction M X, rfl⟩
-
-include hM in
-
-theorem isCompl_ker_range_adAction :
-    IsCompl (LinearMap.ker (adAction M)) (LinearMap.range (adAction M)) :=
-  ⟨disjoint_iff.mpr (disjoint_ker_range_adAction hM),
-    codisjoint_iff.mpr (sup_ker_range_adAction hM)⟩
 
 end Decomposition
 
@@ -219,10 +161,6 @@ lemma span_le_ker_adAction :
   rw [Submodule.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
   exact ⟨one_mem_ker_adAction M, self_mem_ker_adAction M⟩
 
-lemma finrank_matrix_fin_two : finrank k (M₂ k) = 4 := by
-  rw [Module.finrank_matrix]
-  simp
-
 theorem finrank_ker_adAction (hM : disc M ≠ 0) :
     finrank k (LinearMap.ker (adAction M)) = 2 := by
   have hentries := entries_of_disc_ne_zero hM
@@ -264,29 +202,9 @@ theorem finrank_ker_adAction (hM : disc M ≠ 0) :
       _ = 2 := Module.finrank_fin_fun k
   omega
 
-theorem finrank_range_adAction (hM : disc M ≠ 0) :
-    finrank k (LinearMap.range (adAction M)) = 2 := by
-  have h := LinearMap.finrank_range_add_finrank_ker (adAction M)
-  rw [finrank_ker_adAction hM, finrank_matrix_fin_two] at h
-  omega
-
 end Centralizer
 
 section TraceZero
-
-lemma finrank_traceZero : finrank k (traceZero k) = 3 := by
-  have hsurj : Function.Surjective (Matrix.traceLinearMap (Fin 2) k k) := fun c =>
-    ⟨!![c, 0; 0, 0], by simp [Matrix.trace_fin_two]⟩
-  have h := LinearMap.finrank_range_add_finrank_ker (Matrix.traceLinearMap (Fin 2) k k)
-  rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, Module.finrank_self,
-    finrank_matrix_fin_two] at h
-  show finrank k (LinearMap.ker (Matrix.traceLinearMap (Fin 2) k k)) = 3
-  omega
-
-lemma range_adAction_le_traceZero (M : M₂ k) :
-    LinearMap.range (adAction M) ≤ traceZero k := by
-  rintro Y ⟨X, rfl⟩
-  exact trace_adAction M X
 
 variable {M : M₂ k}
 
@@ -355,70 +273,11 @@ theorem finrank_inf_traceZero (h2 : (2 : k) ≠ 0) (hM : disc M ≠ 0) :
   rw [finrank_ker_adAction hM] at hle
   omega
 
-lemma disjoint_inf_traceZero_range (hM : disc M ≠ 0) :
-    (LinearMap.ker (adAction M) ⊓ traceZero k) ⊓ LinearMap.range (adAction M) = ⊥ := by
-  rw [← le_bot_iff]
-  calc (LinearMap.ker (adAction M) ⊓ traceZero k) ⊓ LinearMap.range (adAction M) ≤
-      LinearMap.ker (adAction M) ⊓ LinearMap.range (adAction M) :=
-        inf_le_inf_right _ inf_le_left
-    _ = ⊥ := disjoint_ker_range_adAction hM
-
-theorem sup_inf_traceZero_range (h2 : (2 : k) ≠ 0) (hM : disc M ≠ 0) :
-    (LinearMap.ker (adAction M) ⊓ traceZero k) ⊔ LinearMap.range (adAction M) =
-      traceZero k := by
-
-  have hle : (LinearMap.ker (adAction M) ⊓ traceZero k) ⊔ LinearMap.range (adAction M) ≤
-      traceZero k := sup_le inf_le_right (range_adAction_le_traceZero M)
-
-  refine Submodule.eq_of_le_of_finrank_le hle ?_
-  have hsum := Submodule.finrank_sup_add_finrank_inf_eq
-    (LinearMap.ker (adAction M) ⊓ traceZero k) (LinearMap.range (adAction M))
-  rw [disjoint_inf_traceZero_range hM, finrank_inf_traceZero h2 hM,
-    finrank_range_adAction hM] at hsum
-  rw [finrank_traceZero]
-  simp only [finrank_bot] at hsum
-  omega
-
-theorem range_lt_traceZero (hM : disc M ≠ 0) :
-    LinearMap.range (adAction M) < traceZero k := by
-  refine lt_of_le_of_ne (range_adAction_le_traceZero M) fun hcontra => ?_
-  have h2' := finrank_range_adAction hM
-  rw [hcontra, finrank_traceZero] at h2'
-  omega
-
-theorem exists_notMem_range_adAction (h2 : (2 : k) ≠ 0) (hM : disc M ≠ 0) :
-    ∃ X ∈ traceZero k, X ≠ 0 ∧ X ∉ LinearMap.range (adAction M) := by
-  refine ⟨M.trace • (1 : M₂ k) - (2 : k) • M, (traceless_part_mem M).2,
-    traceless_part_ne_zero h2 (entries_of_disc_ne_zero hM), fun hmem => ?_⟩
-  have hboth : M.trace • (1 : M₂ k) - (2 : k) • M ∈
-      LinearMap.ker (adAction M) ⊓ LinearMap.range (adAction M) :=
-    ⟨(traceless_part_mem M).1, hmem⟩
-  rw [disjoint_ker_range_adAction hM, Submodule.mem_bot] at hboth
-  exact traceless_part_ne_zero h2 (entries_of_disc_ne_zero hM) hboth
-
 end TraceZero
 
 section Conjugation
 
 variable {N N' : M₂ k}
-
-theorem conj_eq_self_iff_commute (hNN' : N * N' = 1) (hN'N : N' * N = 1) (X : M₂ k) :
-    N * X * N' = X ↔ adAction N X = 0 := by
-  rw [adAction_apply, sub_eq_zero]
-  constructor
-  · intro h
-    calc N * X = N * X * (N' * N) := by rw [hN'N, mul_one]
-      _ = N * X * N' * N := by rw [← mul_assoc]
-      _ = X * N := by rw [h]
-  · intro h
-    calc N * X * N' = X * N * N' := by rw [h]
-      _ = X := by rw [mul_assoc, hNN', mul_one]
-
-theorem conj_sub_self_eq_adAction_mul (hN'N : N' * N = 1) (X : M₂ k) :
-    N * X * N' - X = adAction N (X * N') := by
-  rw [adAction_apply, mul_assoc]
-  congr 1
-  rw [mul_assoc, hN'N, mul_one]
 
 end Conjugation
 end Ws14Port.TaylorWiles

@@ -613,11 +613,6 @@ open AutomorphicForm IsDedekindDomain
 
 variable (L : Type) [Field L] [NumberField L]
 
-theorem countable_gl : Countable (GL (Fin 2) L) := by
-  haveI : Countable L := Function.Injective.countable (Module.finBasis ℚ L).equivFun.injective
-  haveI : Countable (Matrix (Fin 2) (Fin 2) L) := inferInstanceAs (Countable (Fin 2 → Fin 2 → L))
-  exact Units.val_injective.countable
-
 theorem countable_units : Countable Lˣ := by
   haveI : Countable L := countable_numberField L
   exact Units.val_injective.countable

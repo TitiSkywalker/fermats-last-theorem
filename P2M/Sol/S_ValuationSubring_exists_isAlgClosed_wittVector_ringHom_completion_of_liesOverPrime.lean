@@ -59,12 +59,6 @@ theorem mem_maximalIdeal_iff (x : ↥(OA A)) :
   rw [IsLocalRing.mem_maximalIdeal, _root_.mem_nonunits_iff, isUnit_iff_v_eq_one]
   exact ⟨fun h => lt_of_le_of_ne (v_coe_le_one A x) h, fun h => h.ne⟩
 
-theorem coe_natCast_completion (n : ℕ) :
-    ((n : AlgebraicClosure ℚ) : CA A) = (n : CA A) := by
-  show (UniformSpace.Completion.coeRingHom : WithVal A.valuation →+* A.valuation.Completion)
-      ((WithVal.equiv A.valuation).symm (n : AlgebraicClosure ℚ)) = _
-  rw [map_natCast, map_natCast]
-
 theorem v_coe_algClosure (a : AlgebraicClosure ℚ) :
     Valued.v ((a : AlgebraicClosure ℚ) : CA A) = A.valuation a := by
   rw [Valued.valuedCompletion_apply]

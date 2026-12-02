@@ -408,11 +408,6 @@ def raise {L : ℕ} (q : ℕ) {S : Set ℕ} (θbar : Gen L S → k) : Gen (L * q
       exact if h : ℓ ∣ L then θbar (.U ℓ hℓ h) else 0
   | .dia d => 1
 
-theorem raise_T {L : ℕ} (q : ℕ) {S : Set ℕ} (θbar : Gen L S → k)
-    (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S) (hℓM : ¬ ℓ ∣ L * q ^ 2) :
-    raise k q θbar (.T ℓ hℓ hℓS hℓM) = θbar (.T ℓ hℓ hℓS (fun h => hℓM (Dvd.dvd.mul_right h (q ^ 2)))) :=
-  rfl
-
 theorem raise_U_of_dvd {L : ℕ} (q : ℕ) {S : Set ℕ} (θbar : Gen L S → k)
     (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓM : ℓ ∣ L * q ^ 2) (hℓL : ℓ ∣ L) :
     raise k q θbar (.U ℓ hℓ hℓM) = θbar (.U ℓ hℓ hℓL) := by
@@ -426,9 +421,6 @@ theorem raise_U_of_not_dvd {L : ℕ} (q : ℕ) {S : Set ℕ} (θbar : Gen L S �
   classical
   show (if h : ℓ ∣ L then θbar (.U ℓ hℓ h) else 0) = _
   rw [dif_neg hℓL]
-
-theorem raise_dia {L : ℕ} (q : ℕ) {S : Set ℕ} (θbar : Gen L S → k) (d : (ZMod (L * q ^ 2))ˣ) :
-    raise k q θbar (.dia d) = 1 := rfl
 
 end CornerBasics
 
@@ -483,10 +475,6 @@ variable {𝒪 : Type} [CommRing 𝒪] (A : Type) [AddCommGroup A] [Module 𝒪 
 def levelCast {M₁ M₂ : ℕ} (h : M₁ = M₂) : H1 M₁ ⊤ A →ₗ[𝒪] H1 M₂ ⊤ A := by
   cases h
   exact LinearMap.id
-
-theorem levelCast_injective {M₁ M₂ : ℕ} (h : M₁ = M₂) : Function.Injective (levelCast (𝒪 := 𝒪) A h) := by
-  cases h
-  exact fun _ _ h => h
 
 theorem levelCast_iDeg' {M M₁ M₂ d : ℕ} [NeZero d] (h : M₁ = M₂)
     (h₁ : LevelLE M M₁ ⊤ ⊤ d) (h₂ : LevelLE M M₂ ⊤ ⊤ d) (φ : H1 M ⊤ A) :
@@ -656,17 +644,6 @@ theorem apply_e_mul_mul_e (b : ↥(hdata L ⊤ S 𝒪 (ResidueField 𝒪) hcomm 
   rw [this]
   show ((b * Sp.e i₀ : ↥(hdata L ⊤ S 𝒪 (ResidueField 𝒪) hcomm θbar).opSubalgebra)) • (m : H1 L ⊤ 𝒪) = _
   rw [mul_smul, hm]
-  rfl
-
-theorem coe_toCornerRing_smul (b : ↥(hdata L ⊤ S 𝒪 (ResidueField 𝒪) hcomm θbar).opSubalgebra)
-    (m : ↥(cornerSubmodule (M := H1 L ⊤ 𝒪) (Sp.e i₀))) :
-    (((Sp.toCornerRing i₀ b) • m : ↥(cornerSubmodule (M := H1 L ⊤ 𝒪) (Sp.e i₀))) : H1 L ⊤ 𝒪) =
-      (b : Module.End 𝒪 (H1 L ⊤ 𝒪)) (m : H1 L ⊤ 𝒪) := by
-  rw [IdempotentSplitting.coe_cornerSmul, IdempotentSplitting.coe_toCornerRing]
-  have hm : Sp.e i₀ • (m : H1 L ⊤ 𝒪) = m := Sp.e_smul_coe i₀ m
-  have : (Sp.e i₀ * b * Sp.e i₀) = b * Sp.e i₀ := by
-    rw [mul_comm (Sp.e i₀) b, mul_assoc, (Sp.idem i₀).eq]
-  rw [this, mul_smul, hm]
   rfl
 
 end CornerModule

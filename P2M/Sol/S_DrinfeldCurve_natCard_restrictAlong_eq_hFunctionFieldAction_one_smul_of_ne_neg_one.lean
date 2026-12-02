@@ -51,20 +51,6 @@ theorem mem_nonunits_smul_iff (σ : F ≃ₐ[K] F) (A : ValuationSubring F) (g :
     map_inv₀, EmbeddingLike.map_eq_zero_iff]
   rfl
 
-theorem mul_mem_nonunits (A : ValuationSubring F) {a g : F} (ha : a ∈ A) (hg : g ∈ A.nonunits) : a * g ∈ A.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff] at hg ⊢
-  rw [← ValuationSubring.valuation_le_one_iff] at ha
-  calc A.valuation (a * g) = A.valuation a * A.valuation g := map_mul _ _ _
-    _ ≤ 1 * A.valuation g := mul_le_mul_left ha _
-    _ = A.valuation g := one_mul _
-    _ < 1 := hg
-
-theorem pow_mem_nonunits (A : ValuationSubring F) {g : F} (hg : g ∈ A.nonunits) {n : ℕ} (hn : n ≠ 0) : g ^ n ∈ A.nonunits := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  rw [pow_succ]
-  have hgA : g ∈ A := A.nonunits_le hg
-  exact mul_mem_nonunits A (pow_mem hgA m) hg
-
 theorem sub_mem_nonunits (A : ValuationSubring F) {g g' : F} (hg : g ∈ A.nonunits) (hg' : g' ∈ A.nonunits) : g - g' ∈ A.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff] at hg hg' ⊢
   exact lt_of_le_of_lt (A.valuation.map_sub g g') (max_lt hg hg')

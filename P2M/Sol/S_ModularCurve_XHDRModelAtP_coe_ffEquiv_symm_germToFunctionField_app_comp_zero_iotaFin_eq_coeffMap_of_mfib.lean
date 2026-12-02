@@ -75,16 +75,6 @@ noncomputable def red {κ : Type*} [CommRing κ] (τ : R p →+* κ) : ↥(chart
   map_zero' := by rw [lift_zero, map_zero]
   map_add' b c := by rw [lift_add, map_add]
 
-theorem red_eq_of_coeffMap_eq {κ : Type*} [CommRing κ] (τ : R p →+* κ) (b : ↥(chartAlgInf p Γ hj)) (y : LaurentSeries (R p))
-    (hy : coeffMap (algebraMap (R p) ℚ) y = ((b : ↥(qExpFunctionFieldC ℚ Γ)) : LaurentSeries ℚ)) :
-    red p Γ hj τ b = coeffMap τ y := by
-  show coeffMap τ (lift p Γ hj b) = _
-  rw [lift_eq_of_coeffMap_eq p Γ hj b y hy]
-
-theorem red_coeff_mem_range {κ : Type*} [CommRing κ] (τ : R p →+* κ) (b : ↥(chartAlgInf p Γ hj)) (n : ℤ) :
-    (red p Γ hj τ b).coeff n ∈ Set.range τ :=
-  ⟨_, rfl⟩
-
 end ReadChartInfM
 
 namespace ReadChartInf
@@ -107,20 +97,6 @@ theorem appLE_appIso_inv_eq {S₁ S₂ X₁ X₂ : Scheme.{u}} (ι₁ : S₁ ⟶
     rw [show ∀ e', σ.appLE ⊤ ⊤ e' = σ.appTop from fun _ => Scheme.Hom.appLE_eq_app _]
   rw [CommRingCat.id_apply]
   exact hgen _ hsq _
-
-theorem germToFunctionField_app_eq_of_appLE_eq {M X₁ X₂ : Scheme.{u}} [IrreducibleSpace M]
-    (g : M ⟶ X₁) (π : X₁ ⟶ X₂) (f' : M ⟶ X₂) (hf' : f' = g ≫ π)
-    (V₁ : X₁.Opens) (V₂ : X₂.Opens) (hV : V₁ ≤ π ⁻¹ᵁ V₂)
-    (s₁ : Γ(X₁, V₁)) (s₂ : Γ(X₂, V₂)) (hs : (π.appLE V₂ V₁ hV).hom s₂ = s₁)
-    [h₁ : Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ V₁))] [h₂ : Nonempty (Scheme.Opens.toScheme (f' ⁻¹ᵁ V₂))] :
-    M.germToFunctionField (g ⁻¹ᵁ V₁) ((g.app V₁).hom s₁) = M.germToFunctionField (f' ⁻¹ᵁ V₂) ((f'.app V₂).hom s₂) := by
-  subst hf'
-  have hUle : g ⁻¹ᵁ V₁ ≤ (g ≫ π) ⁻¹ᵁ V₂ := fun x hx => hV hx
-  have h1 : ((g ≫ π).appLE V₂ (g ⁻¹ᵁ V₁) hUle).hom s₂ = (g.app V₁).hom s₁ := by
-    rw [← Scheme.Hom.appLE_comp_appLE g π V₂ V₁ (g ⁻¹ᵁ V₁) hV le_rfl, CommRingCat.comp_apply, hs,
-      Scheme.Hom.appLE_eq_app]
-  rw [← h1, Scheme.Hom.appLE, CommRingCat.comp_apply]
-  exact TopCat.Presheaf.germ_res_apply M.presheaf (homOfLE hUle) _ _ _
 
 theorem germToFunctionField_app_eq_of_le {M X : Scheme.{u}} [IrreducibleSpace M]
     (g : M ⟶ X) (V V' : X.Opens) (h : V' ≤ V) (s : Γ(X, V))

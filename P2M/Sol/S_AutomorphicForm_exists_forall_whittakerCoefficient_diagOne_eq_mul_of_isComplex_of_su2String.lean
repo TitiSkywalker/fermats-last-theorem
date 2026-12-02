@@ -30,44 +30,11 @@ p2m_export "AutomorphicForm" "productionPinsOf AdelicGL2 globalPoints centralSca
 namespace UCplxFn35
 p2m_open "AutomorphicForm"
 
-theorem exists_forall_exists_eq_mul_of_twist_of_pairwise_dependent
-    {B P T : Type} (good : B → Prop) (adm : T → Prop) (r : T → ℝ) (hr : ∀ t, adm t → 0 < r t)
-    (Tfun : B → P → T → ℂ) (f : B → P → ℝ → ℂ) (μ : P → T → ℂ)
-    (htw : ∀ b, good b → ∀ p t, adm t → Tfun b p t = μ p t * f b p (r t))
-    (hdep : ∀ b b', good b → good b' →
-      ∃ c : ℂ × ℂ, c ≠ 0 ∧ ∀ p (y : ℝ), 0 < y → c.1 * f b p y + c.2 * f b' p y = 0) :
-    ∃ φ : P → T → ℂ, ∀ b, good b → ∃ cb : ℂ, ∀ p t, adm t → Tfun b p t = cb * φ p t := by
-  classical
-  by_cases hex : ∃ b₀, good b₀ ∧ ∃ p, ∃ y : ℝ, 0 < y ∧ f b₀ p y ≠ 0
-  · obtain ⟨b₀, hb₀, p₀, y₀, hy₀, hne⟩ := hex
-    refine ⟨fun p t => μ p t * f b₀ p (r t), fun b hb => ?_⟩
-    obtain ⟨c, hc, hrel⟩ := hdep b b₀ hb hb₀
-    have hc1 : c.1 ≠ 0 := by
-      intro h1
-      have h2 : c.2 ≠ 0 := fun h2 => hc (Prod.ext h1 h2)
-      have := hrel p₀ y₀ hy₀
-      rw [h1, zero_mul, zero_add] at this
-      exact hne ((mul_eq_zero.mp this).resolve_left h2)
-    refine ⟨-(c.2 / c.1), fun p t ht => ?_⟩
-    have key := hrel p (r t) (hr t ht)
-    have hf : f b p (r t) = -(c.2 / c.1) * f b₀ p (r t) := by
-      field_simp
-      linear_combination key
-    rw [htw b hb p t ht, hf]
-    ring
-  · push_neg at hex
-    refine ⟨fun _ _ => 0, fun b hb => ⟨0, fun p t ht => ?_⟩⟩
-    rw [htw b hb p t ht, hex b hb p (r t) (hr t ht)]
-    simp
-
 open NumberField.TateGlobal NumberField.AdeleRing NumberField.InfinitePlace.Completion
 
 variable {K : Type} [Field K] [NumberField K]
 
 abbrev eC {w : InfinitePlace K} (hw : w.IsComplex) : w.Completion ≃+* ℂ := ringEquivComplexOfIsComplex hw
-
-def iotaW {w : InfinitePlace K} (hw : w.IsComplex) : ℂˣ →* (AdeleRing (𝓞 K) K)ˣ :=
-  (archUnitHom w).comp (Units.map (eC hw).symm.toRingHom.toMonoidHom)
 
 def bprime (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K)ˣ :=
   b * (archUnitHom w (infiniteUnitsComponent (𝓞 K) K w b))⁻¹
@@ -82,14 +49,6 @@ abbrev W (D : Set (AdelicGL2 (𝓞 K) K)) (φ : AdelicGL2 (𝓞 K) K → ℂ) (g
 def Fstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
     {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (h : GL (Fin 2) ℂ) : ℂ :=
   W D (x p) (g0 w b * archComplexGLAt hw h)
-
-def DFstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (d : ArchDirComplex) (h : GL (Fin 2) ℂ) : ℂ :=
-  W D (archDerivAtComplex hw d (x p)) (g0 w b * archComplexGLAt hw h)
-
-def DDstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (d' d : ArchDirComplex) (h : GL (Fin 2) ℂ) : ℂ :=
-  W D (archDerivAtComplex hw d' (archDerivAtComplex hw d (x p))) (g0 w b * archComplexGLAt hw h)
 
 def fstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
     {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (m : ℕ) (y : ℝ) : ℂ :=
@@ -136,31 +95,6 @@ theorem bprime_snd (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) :
   rw [mul_one]
 
 variable (K)
-
-theorem glInf_ext {a b : GL (Fin 2) (InfiniteAdeleRing K)}
-    (h : ∀ v : InfinitePlace K, archComponent K v a = archComponent K v b) : a = b := by
-  apply Units.ext
-  ext i j
-  funext v
-  have := congrFun (congrFun (congrArg (fun m : GL (Fin 2) (v.Completion) =>
-    (m : Matrix (Fin 2) (Fin 2) (v.Completion))) (h v)) i) j
-  beta_reduce at this
-  rwa [archComponent_apply, archComponent_apply] at this
-
-theorem archComplexGLAt_mul_comm_of_archComponent_eq_one {w : InfinitePlace K} (hw : w.IsComplex) (m : GL (Fin 2) ℂ)
-    {k : AdelicGL2 (𝓞 K) K} (hk : archComponent K w (glArch (𝓞 K) K k) = 1) :
-    archComplexGLAt hw m * k = k * archComplexGLAt hw m := by
-  have hfin : glFin (𝓞 K) K (archComplexGLAt hw m) = 1 := glFin_adelicArchGLIncl K _
-  have harch : glArch (𝓞 K) K (archComplexGLAt hw m) =
-      archGLIncl K w (glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw).symm m) := glArch_adelicArchGLIncl K _
-  refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
-  · rw [map_mul, map_mul, harch]
-    refine glInf_ext K fun v => ?_
-    rw [map_mul, map_mul]
-    by_cases hv : v = w
-    · subst hv; rw [hk, mul_one, one_mul, archComponent_archGLIncl_self]
-    · rw [archComponent_archGLIncl_of_ne K hv, one_mul, mul_one]
-  · rw [map_mul, map_mul, hfin, mul_one, one_mul]
 
 theorem archComponent_glArch_g0 (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) :
     archComponent K w (glArch (𝓞 K) K (g0 w b)) = 1 := by
@@ -229,9 +163,6 @@ theorem exists_norm_W_diagOne_le_norm_rpow_of_gr (D : Set (AdelicGL2 (𝓞 K) K)
           (Real.rpow_nonneg hr0.le _)
         exact Finset.single_le_sum (fun q _ => abs_nonneg (C₀ q)) (Finset.mem_univ p)
 
-theorem mult_eq_two_of_isComplex {w : InfinitePlace K} (hw : w.IsComplex) : w.mult = 2 :=
-  NumberField.InfinitePlace.mult_isComplex ⟨w, hw⟩
-
 theorem norm_eC {w : InfinitePlace K} (hw : w.IsComplex) (x : w.Completion) : ‖eC hw x‖ = ‖x‖ := by
   show ‖ringEquivComplexOfIsComplex hw x‖ = ‖x‖
   rw [ringEquivComplexOfIsComplex_apply]
@@ -240,10 +171,6 @@ theorem norm_eC {w : InfinitePlace K} (hw : w.IsComplex) (x : w.Completion) : �
 theorem norm_eC_symm {w : InfinitePlace K} (hw : w.IsComplex) (z : ℂ) : ‖(eC hw).symm z‖ = ‖z‖ := by
   conv_rhs => rw [← (eC hw).apply_symm_apply z]
   rw [norm_eC]
-
-theorem rpow_eq_rpow_mult {w : InfinitePlace K} (hw : w.IsComplex) (r w₀ : ℝ) :
-    r ^ w₀ = r ^ ((w.mult : ℝ) * w₀ / 2) := by
-  rw [mult_eq_two_of_isComplex K hw]; congr 1; push_cast; ring
 
 omit [Field K] [NumberField K] in
 theorem exists_forall_exists_eq_mul_of_twist_of_pairwise_dependent'

@@ -95,16 +95,8 @@ set_option maxHeartbeats 6400000 in
 def Dq (g : PowerSeries ℤ) : PowerSeries ℤ := PowerSeries.X * PowerSeries.derivative ℤ g
 
 set_option maxHeartbeats 6400000 in
-theorem Dq_add (f g : PowerSeries ℤ) : Dq (f + g) = Dq f + Dq g := by
-  unfold Dq; rw [map_add, mul_add]
-
-set_option maxHeartbeats 6400000 in
 theorem Dq_sub (f g : PowerSeries ℤ) : Dq (f - g) = Dq f - Dq g := by
   unfold Dq; rw [map_sub, mul_sub]
-
-set_option maxHeartbeats 6400000 in
-theorem Dq_neg (f : PowerSeries ℤ) : Dq (-f) = -Dq f := by
-  unfold Dq; rw [map_neg, mul_neg]
 
 set_option maxHeartbeats 6400000 in
 theorem Dq_mul (f g : PowerSeries ℤ) : Dq (f * g) = Dq f * g + f * Dq g := by
@@ -202,55 +194,9 @@ theorem T₀_mul_Δ' : T₀ * Δ' = -(PowerSeries.X * eisenstein4 ^ 2 * R) := by
   rw [sub_mul, h3, jNum_mul_Δ']; ring
 
 set_option maxHeartbeats 6400000 in
-theorem six_mul_Dq_T₀_mul_Δ' :
-    6 * (Dq T₀ * Δ') =
-      -6 * (PowerSeries.X * eisenstein4 ^ 2 * R)
-        - 4 * (PowerSeries.X * eisenstein4 * R) * (P * eisenstein4 - R)
-        - 3 * (PowerSeries.X * eisenstein4 ^ 2) * (P * R - eisenstein4 ^ 2)
-        + 6 * P * (PowerSeries.X * eisenstein4 ^ 2 * R) := by
-  obtain ⟨hQ, hR⟩ := ramanujan
-  have h1 : Dq (T₀ * Δ') = Dq T₀ * Δ' + P * (T₀ * Δ') := by
-    rw [Dq_mul, Dq_Δ']; ring
-  have h2 : 6 * Dq (PowerSeries.X * eisenstein4 ^ 2 * R) =
-      6 * (PowerSeries.X * eisenstein4 ^ 2 * R)
-        + 4 * (PowerSeries.X * eisenstein4 * R) * (3 * Dq eisenstein4)
-        + 3 * (PowerSeries.X * eisenstein4 ^ 2) * (2 * Dq R) := by
-    rw [Dq_mul, Dq_mul, Dq_X, Dq_pow]; push_cast; ring
-  have h3 : 6 * Dq (T₀ * Δ') = -(6 * Dq (PowerSeries.X * eisenstein4 ^ 2 * R)) := by
-    rw [T₀_mul_Δ', Dq_neg]; ring
-  rw [h2, hQ, hR, h1, T₀_mul_Δ'] at h3
-  linear_combination h3
-
-set_option maxHeartbeats 6400000 in
 theorem jNum_sub_mul_Δ' :
     (jNum - 1728 * PowerSeries.X) * Δ' = PowerSeries.X * R ^ 2 := by
   linear_combination jNum_mul_Δ' - PowerSeries.X * disc
-
-set_option maxHeartbeats 6400000 in
-theorem seven_jNum_sub_mul_Δ' :
-    (7 * jNum - 6912 * PowerSeries.X) * Δ' =
-      3 * (PowerSeries.X * eisenstein4 ^ 3) + 4 * (PowerSeries.X * R ^ 2) := by
-  linear_combination 7 * jNum_mul_Δ' - 4 * PowerSeries.X * disc
-
-set_option maxHeartbeats 6400000 in
-
-theorem integer_identity :
-    P * T₀ * jNum * (jNum - 1728 * PowerSeries.X) =
-      6 * (Dq T₀ - T₀) * jNum * (jNum - 1728 * PowerSeries.X)
-        - T₀ ^ 2 * (7 * jNum - 6912 * PowerSeries.X) := by
-  refine mul_left_cancel₀ (pow_ne_zero 3 Δ'_ne_zero) ?_
-  have eL : Δ' ^ 3 * (P * T₀ * jNum * (jNum - 1728 * PowerSeries.X)) =
-      P * (T₀ * Δ') * (jNum * Δ') * ((jNum - 1728 * PowerSeries.X) * Δ') := by ring
-  have eR : Δ' ^ 3 * (6 * (Dq T₀ - T₀) * jNum * (jNum - 1728 * PowerSeries.X)
-        - T₀ ^ 2 * (7 * jNum - 6912 * PowerSeries.X)) =
-      (6 * (Dq T₀ * Δ') - 6 * (T₀ * Δ')) * (jNum * Δ') * ((jNum - 1728 * PowerSeries.X) * Δ')
-        - (T₀ * Δ') ^ 2 * ((7 * jNum - 6912 * PowerSeries.X) * Δ') := by ring
-  rw [eL, eR, six_mul_Dq_T₀_mul_Δ', T₀_mul_Δ', jNum_mul_Δ', jNum_sub_mul_Δ', seven_jNum_sub_mul_Δ']
-  ring
-
-set_option maxHeartbeats 6400000 in
-
-theorem jNum_sub_mul_Δ'' : (jNum - 1728 * PowerSeries.X) * Δ' = PowerSeries.X * R ^ 2 := jNum_sub_mul_Δ'
 
 set_option maxHeartbeats 6400000 in
 
@@ -326,9 +272,6 @@ set_option maxHeartbeats 6400000 in
 theorem jqModC_eq : jqModC K = HahnSeries.single (-1 : ℤ) (1 : K) * ι K jNum := rfl
 
 set_option maxHeartbeats 6400000 in
-theorem ofPowerSeries_qP : HahnSeries.ofPowerSeries ℤ K (SwdAlgebra.qP K) = ι K P := rfl
-
-set_option maxHeartbeats 6400000 in
 
 theorem thetaL_jqModC : thetaL K (jqModC K) = HahnSeries.single (-1 : ℤ) (1 : K) * ι K T₀ := by
   rw [jqModC_eq, show thetaL K (HahnSeries.single (-1 : ℤ) (1 : K) * ι K jNum) =
@@ -336,27 +279,6 @@ theorem thetaL_jqModC : thetaL K (jqModC K) = HahnSeries.single (-1 : ℤ) (1 : 
         thetaL K (HahnSeries.single (-1 : ℤ) (1 : K)) from ModularCurve.theta_mul _ _,
     thetaL_ι, thetaL_single_neg_one, T₀, map_sub]
   ring
-
-set_option maxHeartbeats 6400000 in
-
-theorem thetaL_thetaL_jqModC :
-    thetaL K (thetaL K (jqModC K)) =
-      HahnSeries.single (-1 : ℤ) (1 : K) * (ι K (Dq T₀) - ι K T₀) := by
-  rw [thetaL_jqModC, show thetaL K (HahnSeries.single (-1 : ℤ) (1 : K) * ι K T₀) =
-      HahnSeries.single (-1 : ℤ) (1 : K) * thetaL K (ι K T₀) + ι K T₀ *
-        thetaL K (HahnSeries.single (-1 : ℤ) (1 : K)) from ModularCurve.theta_mul _ _,
-    thetaL_ι, thetaL_single_neg_one]
-  ring
-
-set_option maxHeartbeats 6400000 in
-
-theorem identity_K :
-    ι K P * ι K T₀ * ι K jNum * (ι K jNum - 1728 * ι K PowerSeries.X) =
-      6 * (ι K (Dq T₀) - ι K T₀) * ι K jNum * (ι K jNum - 1728 * ι K PowerSeries.X)
-        - ι K T₀ ^ 2 * (7 * ι K jNum - 6912 * ι K PowerSeries.X) := by
-  have h := congrArg (ι K) integer_identity
-  simp only [map_mul, map_sub, map_pow, map_ofNat] at h
-  exact h
 
 set_option maxHeartbeats 6400000 in
 
@@ -727,73 +649,9 @@ section Values
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 set_option maxHeartbeats 6400000 in
-theorem ord_pos_of_mem_maximalIdeal (v : Place K F) {a : v.toValuationSubring}
-    (ha : a ∈ maximalIdeal v.toValuationSubring) (ha0 : (a : F) ≠ 0) : 0 < v.ord (a : F) := by
-  by_contra hle
-  push Not at hle
-  have h0 : 0 ≤ v.ord (a : F) := v.ord_nonneg_of_mem a.2
-  have heq : v.ord (a : F) = 0 := le_antisymm hle h0
-  have hinv : (a : F)⁻¹ ∈ v.toValuationSubring := by
-    rw [v.mem_iff_ord_nonneg (inv_ne_zero ha0), v.ord_inv, heq, neg_zero]
-  have hunit : IsUnit a := by
-    refine isUnit_iff_exists_inv.mpr ⟨⟨(a : F)⁻¹, hinv⟩, ?_⟩
-    ext
-    simp [mul_inv_cancel₀ ha0]
-  exact (mem_maximalIdeal _).mp ha hunit
-
-set_option maxHeartbeats 6400000 in
-theorem sub_algebraMap_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) (c : K) :
-    f - algebraMap K F c ∈ v.toValuationSubring :=
-  sub_mem hf (v.algebraMap_mem' c)
-
-set_option maxHeartbeats 12800000 in
-theorem residue_sub_algebraMap (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (c : K) :
-    residue v.toValuationSubring ⟨f - algebraMap K F c, sub_algebraMap_mem v hf c⟩
-      = algebraMap K v.ResidueField (v.evalAt f) - algebraMap K v.ResidueField c := by
-  have hsplit : (⟨f - algebraMap K F c, sub_algebraMap_mem v hf c⟩ : v.toValuationSubring)
-      = ⟨f, hf⟩ - algebraMap K v.toValuationSubring c := by
-    apply Subtype.ext
-    push_cast
-    rw [v.coe_algebraMap]
-  rw [hsplit, map_sub, v.algebraMap_evalAt hv hf]
-  congr 1
-
-set_option maxHeartbeats 12800000 in
-theorem ord_sub_algebraMap_evalAt_pos (v : Place K F) (hv : v.IsRational) {f : F}
-    (hf : f ∈ v.toValuationSubring) (hne : f - algebraMap K F (v.evalAt f) ≠ 0) :
-    0 < v.ord (f - algebraMap K F (v.evalAt f)) := by
-  have hmem : (⟨f - algebraMap K F (v.evalAt f), sub_algebraMap_mem v hf _⟩ : v.toValuationSubring)
-      ∈ maximalIdeal v.toValuationSubring := by
-    rw [← residue_eq_zero_iff, residue_sub_algebraMap v hv hf, sub_self]
-  exact ord_pos_of_mem_maximalIdeal v hmem hne
-
-set_option maxHeartbeats 12800000 in
-theorem ord_sub_algebraMap_eq_zero_of_ne (v : Place K F) (hv : v.IsRational) {f : F}
-    (hf : f ∈ v.toValuationSubring) {c : K} (hc : c ≠ v.evalAt f) :
-    v.ord (f - algebraMap K F c) = 0 := by
-  have hnot : (⟨f - algebraMap K F c, sub_algebraMap_mem v hf c⟩ : v.toValuationSubring)
-      ∉ maximalIdeal v.toValuationSubring := by
-    rw [← residue_eq_zero_iff, residue_sub_algebraMap v hv hf, sub_eq_zero]
-    exact fun h => hc (v.algebraMap_residueField_injective h).symm
-  have hunit : IsUnit (⟨f - algebraMap K F c, sub_algebraMap_mem v hf c⟩ : v.toValuationSubring) := by
-    by_contra h
-    exact hnot ((mem_maximalIdeal _).mpr h)
-  obtain ⟨u, hu⟩ := hunit
-  have := v.ord_coe_unit u
-  rw [hu] at this
-  exact this
-
-set_option maxHeartbeats 6400000 in
 theorem isCurveOver_cast {L : Type*} [Field L] [Algebra K L]
     {E E' : IntermediateField K L} (h : E = E') (hE : IsCurveOver K ↥E) : IsCurveOver K ↥E' := by
   subst h; exact hE
-
-set_option maxHeartbeats 6400000 in
-theorem cast_ne_zero_of_lt (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [CharP K p] {n : ℕ} (h0 : n ≠ 0) (hn : n < p) :
-    ((n : ℕ) : K) ≠ 0 := by
-  intro h
-  rw [CharP.cast_eq_zero_iff K p] at h
-  exact absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero h0) h) (not_le.mpr hn)
 
 end Values
 
@@ -875,16 +733,6 @@ theorem jGeomGen_mem_of_jNGeomGen_mem (x : Place K ↥(modularFunctionFieldC K N
   · have h1 : N = 1 := le_antisymm hN (Nat.one_le_iff_ne_zero.mpr (NeZero.ne N))
     subst h1
     rwa [jNGeomGen_one] at hj
-
-set_option maxHeartbeats 6400000 in
-theorem toNat_ord_sub_evalAt_eq_zero (x : Place K ↥(modularFunctionFieldC K N)) (f : ↥(modularFunctionFieldC K N))
-    (hf0 : f ≠ 0) (hf : f ∉ x.toValuationSubring) :
-    (x.ord (f - algebraMap K ↥(modularFunctionFieldC K N) (x.evalAt f))).toNat = 0 := by
-  have he : x.evalAt f = 0 := by
-    rw [Place.evalAt, dif_neg hf]
-  rw [he, map_zero, sub_zero]
-  have : ¬ 0 ≤ x.ord f := fun h => hf ((x.mem_iff_ord_nonneg hf0).mpr h)
-  exact Int.toNat_eq_zero.mpr (by omega)
 
 end LevelN
 

@@ -140,11 +140,6 @@ section GenericFinite
 
 variable {p : ℕ}
 
-theorem toFibrePt_coe {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
-    {ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} {f : X ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver ι f) :
-    (toFibrePt x).1 = pullback.lift x.1 (𝟙 _) (by rw [Category.id_comp]; exact x.2) := rfl
-
 def fibrePtEquiv {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
     (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)) (f : X ⟶ Spec (CommRingCat.of R)) :
     SchemeHomOver ι f ≃ SchemeHomOver (𝟙 _) (RelativeGroupLaw.baseChangeStr ι f) where

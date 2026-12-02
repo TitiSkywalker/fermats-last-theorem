@@ -301,17 +301,10 @@ def lamA (R : ℂ) (r d : ℕ) (e : Fin 2 →₀ ℕ) : ℂ :=
     (if e 0 = r then R ^ r * ω R * AG R d else (R ^ (r + d) - R ^ (min (e 0) (e 1))) / 2)
   else 0
 
-def lamB (R : ℂ) (ra rb : ℕ) (e : Fin 2 →₀ ℕ) : ℂ :=
-  if e 0 + e 1 = ra + rb then (R ^ ra - R ^ (min (min (e 0) (e 1)) ra)) / 2 else 0
-
 theorem lamA_ev (R : ℂ) (r d u w : ℕ) : lamA R r d (ev u w) =
     if u + w = 2 * r then (if u = r then R ^ r * ω R * AG R d else (R ^ (r + d) - R ^ (min u w)) / 2)
     else 0 := by
   simp [lamA]
-
-theorem lamB_ev (R : ℂ) (ra rb u w : ℕ) : lamB R ra rb (ev u w) =
-    if u + w = ra + rb then (R ^ ra - R ^ (min (min u w) ra)) / 2 else 0 := by
-  simp [lamB]
 
 theorem Hsum_lamA_off (R : ℂ) (r d a s : ℕ) (h : 2 * a + s ≠ 2 * r) : Hsum (lamA R r d) a s = 0 := by
   unfold Hsum
@@ -319,45 +312,6 @@ theorem Hsum_lamA_off (R : ℂ) (r d a s : ℕ) (h : 2 * a + s ≠ 2 * r) : Hsum
   intro i hi
   have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
   rw [lamA_ev, if_neg (by omega)]
-
-theorem Hsum_lamB_off (R : ℂ) (ra rb a s : ℕ) (h : 2 * a + s ≠ ra + rb) : Hsum (lamB R ra rb) a s = 0 := by
-  unfold Hsum
-  apply sum_eq_zero
-  intro i hi
-  have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
-  rw [lamB_ev, if_neg (by omega)]
-
-theorem Hsum_lamB_high (R : ℂ) (ra rb a s : ℕ) (h : ra ≤ a) : Hsum (lamB R ra rb) a s = 0 := by
-  unfold Hsum
-  apply sum_eq_zero
-  intro i hi
-  have hi' : i ≤ s := by simpa [Nat.lt_succ_iff] using hi
-  rw [lamB_ev]
-  split_ifs with h1
-  · have : min (min (a + i) (a + s - i)) ra = ra := by omega
-    rw [this, sub_self, zero_div]
-  · rfl
-
-theorem Hsum_lamB_diag (R : ℂ) (ra rb : ℕ) (hlt : ra < rb) :
-    ∀ N a s : ℕ, a + N = ra → 2 * a + s = ra + rb →
-      Hsum (lamB R ra rb) a s = (N : ℂ) * R ^ ra - R ^ a * ∑ i ∈ range N, R ^ i := by
-  intro N
-  induction N with
-  | zero =>
-    intro a s ha hs
-    rw [Hsum_lamB_high R ra rb a s (by omega)]
-    simp
-  | succ N ih =>
-    intro a s ha hs
-    obtain ⟨s', rfl⟩ : ∃ s', s = s' + 2 := ⟨s - 2, by omega⟩
-    rw [Hsum_add_two, ih (a + 1) s' (by omega) (by omega), lamB_ev, lamB_ev,
-      if_pos (by omega), if_pos (by omega)]
-    have m1 : min (min a (a + s' + 2)) ra = a := by omega
-    have m2 : min (min (a + s' + 2) a) ra = a := by omega
-    rw [m1, m2, sum_range_succ', pow_zero]
-    simp only [pow_succ, ← sum_mul]
-    push_cast
-    ring
 
 theorem Hsum_lamA_diag (R : ℂ) (r d : ℕ) :
     ∀ n a : ℕ, a + n = r →
@@ -396,19 +350,9 @@ theorem lamA_ev_on (R : ℂ) (r d u w : ℕ) (h : u + w = 2 * r) (hu : u ≠ r) 
     lamA R r d (ev u w) = (R ^ (r + d) - R ^ (min u w)) / 2 := by
   rw [lamA_ev, if_pos h, if_neg hu]
 
-theorem lamB_ev_off (R : ℂ) (ra rb u w : ℕ) (h : u + w ≠ ra + rb) : lamB R ra rb (ev u w) = 0 := by
-  rw [lamB_ev, if_neg h]
-
-theorem lamB_ev_on (R : ℂ) (ra rb u w : ℕ) (h : u + w = ra + rb) :
-    lamB R ra rb (ev u w) = (R ^ ra - R ^ (min (min u w) ra)) / 2 := by
-  rw [lamB_ev, if_pos h]
-
 def JδA (R : ℂ) (r d a s : ℕ) : ℂ :=
   if s = 0 ∧ a = r then ω R * AG R d
   else if 2 * a + s = 2 * r ∧ 2 ≤ s then ((d + s / 2 : ℕ) : ℂ) * R ^ (d + s / 2) * ω R else 0
-
-def JδB (R : ℂ) (ra rb a s : ℕ) : ℂ :=
-  if 2 * a + s = ra + rb ∧ a < ra then ((ra - a : ℕ) : ℂ) * R ^ (ra - a) * ω R else 0
 
 theorem JδA_diag (R : ℂ) (r d : ℕ) : JδA R r d r 0 = ω R * AG R d := by
   simp [JδA]
@@ -422,64 +366,8 @@ theorem JδA_off (R : ℂ) (r d a s : ℕ) (h1 : ¬ (s = 0 ∧ a = r)) (h2 : ¬ 
     JδA R r d a s = 0 := by
   rw [JδA, if_neg h1, if_neg h2]
 
-theorem JδB_on (R : ℂ) (ra rb a s : ℕ) (h1 : 2 * a + s = ra + rb) (h2 : a < ra) :
-    JδB R ra rb a s = ((ra - a : ℕ) : ℂ) * R ^ (ra - a) * ω R := by
-  rw [JδB, if_pos ⟨h1, h2⟩]
-
-theorem JδB_off (R : ℂ) (ra rb a s : ℕ) (h : ¬ (2 * a + s = ra + rb ∧ a < ra)) : JδB R ra rb a s = 0 := by
-  rw [JδB, if_neg h]
-
 theorem inv_pow_mul_pow (R : ℂ) (hR : R ≠ 0) (a : ℕ) : R⁻¹ ^ a * R ^ a = 1 := by
   rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero a hR)]
-
-theorem evalB (R : ℂ) (hR : R ≠ 0) (ra rb : ℕ) (hlt : ra < rb) (c : ℂ) (a s : ℕ) :
-    Λ (lamB R ra rb) (C c * zS R ^ a * tS R s) = c * JδB R ra rb a s := by
-  rcases s with _ | _ | s
-  · rw [Λ_zS_pow_mul_tS_zero]
-    by_cases h : a + a = ra + rb
-    · have : min (min a a) ra = ra := by omega
-      rw [lamB_ev_on R ra rb a a h, this, sub_self, zero_div, JδB_off R ra rb a 0 (by omega)]; ring
-    · rw [lamB_ev_off R ra rb a a h, JδB_off R ra rb a 0 (by omega)]; ring
-  · rw [Λ_zS_pow_mul_tS_one]
-    by_cases h : a + (a + 1) = ra + rb
-    · have m1 : min (min a (a + 1)) ra = ra := by omega
-      have m2 : min (min (a + 1) a) ra = ra := by omega
-      rw [lamB_ev_on R ra rb _ _ h, lamB_ev_on R ra rb _ _ (by omega), m1, m2,
-        JδB_off R ra rb a 1 (by omega)]; ring
-    · rw [lamB_ev_off R ra rb _ _ h, lamB_ev_off R ra rb _ _ (by omega), JδB_off R ra rb a 1 (by omega)]
-      ring
-  · rw [Λ_zS_pow_mul_tS_add_two]
-    by_cases h : a + (a + s + 2) = ra + rb
-    · by_cases ha : a < ra
-      · obtain ⟨N, hN⟩ : ∃ N, a + 1 + N = ra := ⟨ra - a - 1, by omega⟩
-        rw [Hsum_lamB_diag R ra rb hlt N (a + 1) s hN (by omega), lamB_ev_on R ra rb _ _ h,
-          lamB_ev_on R ra rb _ _ (by omega), JδB_on R ra rb a (s + 2) (by omega) ha]
-        have m1 : min (min a (a + s + 2)) ra = a := by omega
-        have m2 : min (min (a + s + 2) a) ra = a := by omega
-        rw [m1, m2]
-        set S := ∑ i ∈ range N, R ^ i with hS
-        have key : S * (R - 1) = R ^ N - 1 := geom_sum_mul R N
-        have e1 := omega_mul_pow_succ R hR a
-        have e2 : (1 - R⁻¹) * ((N : ℂ) * R ^ ra - R ^ (a + 1) * S) =
-            (1 - R⁻¹) * (N : ℂ) * R ^ ra - R ^ a * (R ^ N - 1) := by
-          rw [← key]; linear_combination (-S) * e1
-        rw [e2]
-        have hra : ra = a + (N + 1) := by omega
-        have hsub : ra - a = N + 1 := by omega
-        rw [hsub, hra]
-        unfold ω
-        rw [inv_pow]
-        push_cast
-        field_simp
-        ring
-      · rw [Hsum_lamB_high R ra rb (a + 1) s (by omega), lamB_ev_on R ra rb _ _ h,
-          lamB_ev_on R ra rb _ _ (by omega), JδB_off R ra rb a (s + 2) (by omega)]
-        have m1 : min (min a (a + s + 2)) ra = ra := by omega
-        have m2 : min (min (a + s + 2) a) ra = ra := by omega
-        rw [m1, m2]; ring
-    · rw [lamB_ev_off R ra rb _ _ h, lamB_ev_off R ra rb _ _ (by omega),
-        Hsum_lamB_off R ra rb (a + 1) s (by omega), JδB_off R ra rb a (s + 2) (by omega)]
-      ring
 
 theorem evalA (R : ℂ) (hR : R ≠ 0) (r d : ℕ) (c : ℂ) (a s : ℕ) :
     Λ (lamA R r d) (C c * zS R ^ a * tS R s) = c * JδA R r d a s := by
@@ -547,88 +435,9 @@ theorem Λ_word (lam : (Fin 2 →₀ ℕ) → ℂ) (J : ℕ → ℕ → ℂ)
       C ((W n s : ℕ) : ℂ) * zS P ^ (m + (n - s) / 2) * tS P s by rw [pow_add]; ring]
   exact heval _ _ _
 
-def JBform (P : ℂ) (ra t : ℕ) (h : ℤ → ℕ → ℂ) : ℂ :=
-  ∑ i ∈ Icc 1 ra, (i : ℂ) * P ^ i * (1 - P⁻¹) * h ((ra : ℤ) - i) (t + 2 * i)
-
 def JAform (P : ℂ) (r d : ℕ) (h : ℤ → ℕ → ℂ) : ℂ :=
   h r 0 * ∑ s ∈ Icc 1 d, (s : ℂ) * P ^ s * (1 - P⁻¹) +
     ∑ i ∈ Icc 1 r, ((d + i : ℕ) : ℂ) * P ^ (d + i) * (1 - P⁻¹) * h ((r : ℤ) - i) (2 * i)
-
-include hP hP0 h00 h0s hroot hstep in
-
-theorem perWordB (n m : ℕ) (cell : ℤ → ℕ → ℂ)
-    (hcell : ∀ (a : ℤ) (s : ℕ), cell a s = if 2 * a + s = (n : ℤ) + 2 * (m : ℤ) then (W n s : ℂ) else 0)
-    (ra rb t : ℕ) (hlt : ra < rb) (ht : ra + t = rb) :
-    JBform P ra t cell = Λ (lamB P ra rb) ((PX + PY) ^ n * zS P ^ m) := by
-  rw [Λ_word p P hP hP0 W h00 h0s hroot hstep _ _ (evalB P hP0 ra rb hlt) n m, JBform]
-  have hind : ∀ i : ℕ, (2 * ((ra : ℤ) - (i : ℤ)) + ((t + 2 * i : ℕ) : ℤ) = (n : ℤ) + 2 * (m : ℤ)) ↔
-      (ra + rb = n + 2 * m) := by
-    intro i; push_cast; omega
-  simp_rw [hcell, hind]
-  by_cases hc : ra + rb = n + 2 * m
-  · simp only [hc, if_true]
-    symm
-    apply Finset.sum_bij_ne_zero (fun s _ _ => (s - t) / 2)
-    · intro s hs hne
-      have hs' : s ≤ n := by simpa [Nat.lt_succ_iff] using hs
-      have hW : W n s ≠ 0 := fun h => by simp [h] at hne
-      have hJ : JδB P ra rb (m + (n - s) / 2) s ≠ 0 := fun h => by simp [h] at hne
-      have hpar : (n + s) % 2 = 0 := by
-        by_contra hodd; exact hW (W_eq_zero_of_odd p W h0s hroot hstep n s (by omega))
-      have hc2 : 2 * (m + (n - s) / 2) + s = ra + rb ∧ m + (n - s) / 2 < ra := by
-        by_contra hno; exact hJ (JδB_off P ra rb _ _ hno)
-      simp only [mem_Icc]; omega
-    · intro s1 hs1 hne1 s2 hs2 hne2 heq
-      have hs1' : s1 ≤ n := by simpa [Nat.lt_succ_iff] using hs1
-      have hs2' : s2 ≤ n := by simpa [Nat.lt_succ_iff] using hs2
-      have hW1 : W n s1 ≠ 0 := fun h => by simp [h] at hne1
-      have hW2 : W n s2 ≠ 0 := fun h => by simp [h] at hne2
-      have hJ1 : JδB P ra rb (m + (n - s1) / 2) s1 ≠ 0 := fun h => by simp [h] at hne1
-      have hJ2 : JδB P ra rb (m + (n - s2) / 2) s2 ≠ 0 := fun h => by simp [h] at hne2
-      have hp1 : (n + s1) % 2 = 0 := by
-        by_contra hodd; exact hW1 (W_eq_zero_of_odd p W h0s hroot hstep n s1 (by omega))
-      have hp2 : (n + s2) % 2 = 0 := by
-        by_contra hodd; exact hW2 (W_eq_zero_of_odd p W h0s hroot hstep n s2 (by omega))
-      have hc1 : 2 * (m + (n - s1) / 2) + s1 = ra + rb ∧ m + (n - s1) / 2 < ra := by
-        by_contra hno; exact hJ1 (JδB_off P ra rb _ _ hno)
-      have hc2' : 2 * (m + (n - s2) / 2) + s2 = ra + rb ∧ m + (n - s2) / 2 < ra := by
-        by_contra hno; exact hJ2 (JδB_off P ra rb _ _ hno)
-      omega
-    · intro i hi hne
-      have hi' : 1 ≤ i ∧ i ≤ ra := by simpa [mem_Icc] using hi
-      have hW : W n (t + 2 * i) ≠ 0 := fun h => by simp [h] at hne
-      have hle : t + 2 * i ≤ n := by
-        by_contra hlt'; exact hW (W_eq_zero_of_lt p W h0s hstep n _ (by omega))
-      refine ⟨t + 2 * i, by simpa [Nat.lt_succ_iff] using hle, ?_, by omega⟩
-      rw [JδB_on P ra rb (m + (n - (t + 2 * i)) / 2) (t + 2 * i) (by omega) (by omega)]
-      have e1 : ra - (m + (n - (t + 2 * i)) / 2) = i := by omega
-      rw [e1]
-      intro h0
-      apply hne
-      unfold ω at h0
-      linear_combination h0
-    · intro s hs hne
-      have hs' : s ≤ n := by simpa [Nat.lt_succ_iff] using hs
-      have hW : W n s ≠ 0 := fun h => by simp [h] at hne
-      have hJ : JδB P ra rb (m + (n - s) / 2) s ≠ 0 := fun h => by simp [h] at hne
-      have hpar : (n + s) % 2 = 0 := by
-        by_contra hodd; exact hW (W_eq_zero_of_odd p W h0s hroot hstep n s (by omega))
-      have hc2 : 2 * (m + (n - s) / 2) + s = ra + rb ∧ m + (n - s) / 2 < ra := by
-        by_contra hno; exact hJ (JδB_off P ra rb _ _ hno)
-      rw [JδB_on P ra rb _ _ hc2.1 hc2.2]
-      have e1 : t + 2 * ((s - t) / 2) = s := by omega
-      have e2 : ra - (m + (n - s) / 2) = (s - t) / 2 := by omega
-      rw [e1, e2]
-      unfold ω
-      ring
-  · simp only [hc, if_false, mul_zero, sum_const_zero]
-    symm
-    apply sum_eq_zero
-    intro s hs
-    have hs' : s ≤ n := by simpa [Nat.lt_succ_iff] using hs
-    by_cases hpar : (n + s) % 2 = 1
-    · rw [W_eq_zero_of_odd p W h0s hroot hstep n s hpar]; simp
-    · rw [JδB_off P ra rb _ _ (by omega)]; simp
 
 include hP hP0 h00 h0s hroot hstep in
 
@@ -829,17 +638,6 @@ theorem min_mul_left' (ℓ u w : ℕ) : min (ℓ * u) (ℓ * w) = ℓ * min u w 
   · rw [min_eq_left (Nat.mul_le_mul_left ℓ h), min_eq_left h]
   · rw [min_eq_right (Nat.mul_le_mul_left ℓ h), min_eq_right h]
 
-theorem lamB_scale (q : ℂ) (ℓ ρa ρb : ℕ) (hℓ : 1 ≤ ℓ) (m : Fin 2 →₀ ℕ) :
-    lamB q (ℓ * ρa) (ℓ * ρb) (ℓ • m) = lamB (q ^ ℓ) ρa ρb m := by
-  rw [eq_ev m, ev_smul, lamB_ev, lamB_ev]
-  by_cases h : m 0 + m 1 = ρa + ρb
-  · rw [if_pos (by rw [← Nat.mul_add, ← Nat.mul_add, h]), if_pos h, min_mul_left', min_mul_left',
-      ← pow_mul, ← pow_mul]
-  · rw [if_neg, if_neg h]
-    intro h'
-    rw [← Nat.mul_add, ← Nat.mul_add] at h'
-    exact h (Nat.eq_of_mul_eq_mul_left (by omega) h')
-
 theorem tele (Pf G : ℕ → ℂ) (d : ℕ) :
     ∑ i ∈ range (d + 1), (Pf i - Pf (i + 1)) * G i =
       Pf 0 * G 0 - Pf (d + 1) * G d + ∑ i ∈ range d, Pf (i + 1) * (G (i + 1) - G i) := by
@@ -965,24 +763,9 @@ theorem ΛA_expand (ρ : ℕ) (F : MvPolynomial (Fin 2) ℂ) :
 
 end Shell
 
-theorem ΛB_expand (q : ℂ) (ℓ ρa ρb : ℕ) (hℓ : 1 ≤ ℓ) (F : MvPolynomial (Fin 2) ℂ) :
-    Λ (lamB q (ℓ * ρa) (ℓ * ρb)) (expand ℓ F) = Λ (lamB (q ^ ℓ) ρa ρb) F := by
-  rw [Λ_expand]
-  congr 2
-  exact funext (lamB_scale q ℓ ρa ρb hℓ)
-
 end BaseChange
 
 section Assembly
-
-theorem JBform_sum {ι : Type*} (S : Finset ι) (c : ι → ℂ) (g : ι → ℤ → ℕ → ℂ) (P : ℂ) (ra t : ℕ) :
-    JBform P ra t (fun a s => ∑ e ∈ S, c e * g e a s) = ∑ e ∈ S, c e * JBform P ra t (g e) := by
-  unfold JBform
-  simp only [mul_sum]
-  rw [sum_comm]
-  apply sum_congr rfl; intro e _
-  apply sum_congr rfl; intro i _
-  ring
 
 theorem JAform_sum {ι : Type*} (S : Finset ι) (c : ι → ℂ) (g : ι → ℤ → ℕ → ℂ) (P : ℂ) (r d : ℕ) :
     JAform P r d (fun a s => ∑ e ∈ S, c e * g e a s) = ∑ e ∈ S, c e * JAform P r d (g e) := by

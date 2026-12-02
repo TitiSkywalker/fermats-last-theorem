@@ -235,8 +235,6 @@ def ψ (W : ModularForm.AtkinLehnerDatum M p) : letI := modA p; L →ₗ[A] Powe
     map_add' := fun y y' => by rw [expZ_add, map_add]
     map_smul' := fun a y => psi_aux_smul p M H W a y }
 
-theorem ψ_apply (W : ModularForm.AtkinLehnerDatum M p) (y : L) : letI := modA p; ψ p M H W y = (expZ p M H W y).map (Int.castRingHom (ZMod p)) := rfl
-
 theorem smul_top_le_ker_ψ (W : ModularForm.AtkinLehnerDatum M p) : letI := modA p;
     (CuspForm.intIdeal p • ⊤ : Submodule A L) ≤ LinearMap.ker (ψ p M H W) := by
   letI := modA p

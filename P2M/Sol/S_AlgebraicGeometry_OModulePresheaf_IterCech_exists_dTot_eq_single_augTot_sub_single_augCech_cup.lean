@@ -208,10 +208,6 @@ theorem map_map_app_eq_aval (p : ℕ) (α : (unit πX).cochain 𝔘 p) (s : 𝔘
       = aval f 𝔘 p α s.1 W (i.trans e) := by
   rw [map_app_eq_appLE, map_appLE, aval_val]
 
-omit 𝔘 in
-theorem tuple_one_eq (ι : Type*) (u : Fin 1 → ι) : u = fun _ => u 0 :=
-  funext fun j => congrArg u (Fin.eq_zero j)
-
 theorem aval_zero_eq (α : (unit πX).cochain 𝔘 0) (hα : (unit πX).d 𝔘 0 α = 0) (u v : Fin 1 → 𝔘.ι)
     (O : P.Opens) (hu : O ≤ f ⁻¹ᵁ 𝔘.ointer u) (hv : O ≤ f ⁻¹ᵁ 𝔘.ointer v) :
     aval f 𝔘 0 α u O hu = aval f 𝔘 0 α v O hv := by
@@ -266,11 +262,6 @@ theorem avalD_eq (p : ℕ) (α : (unit πX).cochain 𝔘 p) (u : Fin (p + 1) →
   unfold avalD
   rw [dif_pos h]
 
-theorem map_avalD (p : ℕ) (α : (unit πX).cochain 𝔘 p) (u : Fin (p + 1) → 𝔘.ι) {O O' : P.Opens} (i : O' ≤ O)
-    (h : O ≤ f ⁻¹ᵁ 𝔘.ointer u) :
-    (P.presheaf.map (homOfLE i).op).hom (avalD f 𝔘 p α u O) = avalD f 𝔘 p α u O' := by
-  rw [avalD_eq f 𝔘 p α u O h, avalD_eq f 𝔘 p α u O' (i.trans h), map_aval]
-
 theorem sum_avalD_oface (p : ℕ) (α : (unit πX).cochain 𝔘 p) (hα : (unit πX).d 𝔘 p α = 0)
     (u : Fin (p + 2) → 𝔘.ι) (O : P.Opens) (h : O ≤ f ⁻¹ᵁ 𝔘.ointer u) :
     ∑ l : Fin (p + 2), ((-1 : ℤ) ^ (l : ℕ)) • avalD f 𝔘 p α (u ∘ Fin.succAbove l) O = 0 := by
@@ -284,10 +275,6 @@ theorem avalD_zero_eq (α : (unit πX).cochain 𝔘 0) (hα : (unit πX).d 𝔘 
     avalD f 𝔘 0 α u O = avalD f 𝔘 0 α v O := by
   rw [avalD_eq f 𝔘 0 α u O hu, avalD_eq f 𝔘 0 α v O hv]
   exact aval_zero_eq f 𝔘 α hα u v O hu hv
-
-theorem avalD_val (p : ℕ) (α : (unit πX).cochain 𝔘 p) (s : 𝔘.Idx p) (O : P.Opens) (h : O ≤ f ⁻¹ᵁ 𝔘.inter s) :
-    avalD f 𝔘 p α s.1 O = (f.appLE (𝔘.inter s) O h).hom (α s) := by
-  rw [avalD_eq f 𝔘 p α s.1 O h, aval_val]
 
 end BridgesD
 

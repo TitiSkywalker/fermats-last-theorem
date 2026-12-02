@@ -37,13 +37,6 @@ abbrev Gt (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Alge
 abbrev Ht (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] : Type :=
   GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)
 
-abbrev SProd (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (S : Finset (HeightOneSpectrum (𝓞 K))) : Type :=
-  (v : S) → Gsl K L v.1
-
-abbrev LocProd (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (S : Finset (HeightOneSpectrum (𝓞 K))) : Type :=
-  Ht K L × SProd K L S
 section Instances
 
 scoped instance instSecondCountableCompletion (w : InfinitePlace L) : SecondCountableTopology w.Completion :=
@@ -122,10 +115,6 @@ theorem mul_mem_integralUnitsSet (U : Subring A) {g h : GL (Fin 2) A}
   · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply]
     exact U.sum_mem fun k _ => U.mul_mem (hh.2 i k) (hg.2 k j)
 
-theorem inv_mem_integralUnitsSet (U : Set A) {g : GL (Fin 2) A} (hg : g ∈ integralUnitsSet U) :
-    g⁻¹ ∈ integralUnitsSet U :=
-  ⟨hg.2, by rw [inv_inv]; exact hg.1⟩
-
 end IntegralSubgroup
 
 def semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) : Subring (SL K L v) :=
@@ -143,10 +132,6 @@ theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl
   have h' := mul_mem_integralUnitsSet (semiLocalSubring (K := K) (L := L) v)
     (by rw [coe_semiLocalSubring]; exact hg) (by rw [coe_semiLocalSubring]; exact hh)
   rwa [coe_semiLocalSubring] at h'
-
-theorem inv_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g : Gsl K L v}
-    (hg : g ∈ semiLocalIntegralSet K L v) : g⁻¹ ∈ semiLocalIntegralSet K L v :=
-  inv_mem_integralUnitsSet _ hg
 
 section Dictionary
 
@@ -187,17 +172,9 @@ end Dictionary
 
 abbrev bcG : Gt K L ≃ₜ* Gad L := baseChangeGLEquiv K L
 
-abbrev bcH : Ht K L ≃ₜ* Garch L := archIdentGLEquiv K L
-
-theorem glArch_bcG (x : Gt K L) : glArch (𝓞 L) L (bcG x) = bcH (tensorArch K L x) :=
-  glArch_baseChangeGL K L x
-
 theorem semiLocalComponent_glFin_bcG (v : HeightOneSpectrum (𝓞 K)) (x : Gt K L) :
     semiLocalComponent K L v (glFin (𝓞 L) L (bcG x)) = tensorPlace K L v x :=
   semiLocalComponent_glFin_baseChangeGL K L v x
-
-theorem tensorArch_eq (x : Gt K L) : tensorArch K L x = (bcH (K := K) (L := L)).symm (glArch (𝓞 L) L (bcG x)) := by
-  rw [eq_comm, ContinuousMulEquiv.symm_apply_eq, glArch_bcG]
 
 theorem tensorPlace_eq (v : HeightOneSpectrum (𝓞 K)) (x : Gt K L) :
     tensorPlace K L v x = semiLocalComponent K L v (glFin (𝓞 L) L (bcG x)) :=

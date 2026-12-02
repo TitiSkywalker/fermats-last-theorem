@@ -281,13 +281,6 @@ theorem toConv_id_pow_eq_one_of_injective (h : A₁ →ₐc[R] A₂) (hinj : Fun
   exact (DFunLike.congr_fun (convOne_comp_bialgHom (A := A₂) h) a).trans
     (DFunLike.congr_fun (algHom_comp_convOne (C := A₁) (h : A₁ →ₐ[R] A₂)) a).symm
 
-theorem toConv_id_pow_eq_one_of_surjective (h : A₁ →ₐc[R] A₂) (hsurj : Function.Surjective h) (n : ℕ)
-    (h₁ : (toConv (AlgHom.id R A₁)) ^ n = 1) : (toConv (AlgHom.id R A₂)) ^ n = 1 := by
-  apply WithConv.ext
-  apply eq_of_comp_eq (h : A₁ →ₐ[R] A₂) hsurj
-  rw [← comp_id_pow_eq_id_pow_comp h n, h₁]
-  exact (algHom_comp_convOne (C := A₁) (h : A₁ →ₐ[R] A₂)).trans (convOne_comp_bialgHom (A := A₂) h).symm
-
 end Transfer
 
 section PiCriterion
@@ -406,9 +399,6 @@ variable {R₀ F H L}
 
 theorem ptsEquiv_apply_tmul (f : WithConv (H →ₐ[R₀] L)) (c : F) (h : H) :
     ptsEquiv R₀ F H L f (c ⊗ₜ[R₀] h) = c • f h := rfl
-
-theorem ptsEquiv_symm_apply (ν : WithConv (F ⊗[R₀] H →ₐ[F] L)) (h : H) :
-    (ptsEquiv R₀ F H L).symm ν h = ν ((1 : F) ⊗ₜ[R₀] h) := rfl
 
 theorem ptsEquiv_comp (τ : L →ₐ[F] L) (f : WithConv (H →ₐ[R₀] L)) :
     ptsEquiv R₀ F H L (toConv ((τ.restrictScalars R₀).comp f.ofConv))
@@ -1417,8 +1407,6 @@ scoped instance instIsScalarTower_ratLocalizedAt :
       algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ) (algebraMap ℚ ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (x : ℚ))
     rw [← IsScalarTower.algebraMap_apply])
 
-theorem charZero_R : CharZero ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) := inferInstance
-
 theorem natCast_mem_nonunits_of_irreducible (hirr : Irreducible ((p : ℕ) : ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))))) :
     ((p : ℕ) : AlgebraicClosure ℚ) ∈ P.nonunits := by
 
@@ -1482,13 +1470,6 @@ theorem coe_ratLocalizedAt_mem (hp : p.Prime) (hirr : Irreducible ((p : ℕ) : �
   rw [hx, ← hcoe]
   exact P.mul_mem _ _ (intCast_mem P _) (SetLike.coe_mem _)
 
-theorem exists_coe_eq_algebraMap (hp : p.Prime) (hirr : Irreducible ((p : ℕ) : ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))))
-    (x : ↥(GaloisRep.ratLocalizedAt p)) :
-    ∃ y : ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))), (y : ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ))) = algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) x := by
-  refine ⟨⟨algebraMap ℚ ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (x : ℚ), ?_⟩, rfl⟩
-  rw [ValuationSubring.mem_comap, ← IsScalarTower.algebraMap_apply]
-  exact_mod_cast coe_ratLocalizedAt_mem P hp hirr x
-
 noncomputable def fixedAlgHom (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : σ ∈ P.inertiaSubgroupIn ℚ) :
     AlgebraicClosure ℚ →ₐ[↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ))] AlgebraicClosure ℚ :=
   { (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ).toRingEquiv.toRingHom with
@@ -1551,12 +1532,6 @@ noncomputable def valSubalgEquiv
 @[scoped simp] theorem coe_valSubalgEquiv_symm
     (hiP : ∀ x : ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))), ((algebraMap ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) ↥P x : ↥P) : AlgebraicClosure ℚ) = ((x : ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ))) : AlgebraicClosure ℚ))
     (y : ↥P) : (((valSubalgEquiv P hiP).symm y : ↥(valSubalg P)) : AlgebraicClosure ℚ) = (y : AlgebraicClosure ℚ) := rfl
-
-theorem natCard_algHom_congr
-    (hiP : ∀ x : ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))), ((algebraMap ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) ↥P x : ↥P) : AlgebraicClosure ℚ) = ((x : ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ))) : AlgebraicClosure ℚ))
-    (B : Type) [CommRing B] [Algebra ↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ))) B] :
-    Nat.card (B →ₐ[↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))] ↥P) = Nat.card (B →ₐ[↥(P.comap (algebraMap ↥(IntermediateField.fixedField (P.inertiaSubgroupIn ℚ)) (AlgebraicClosure ℚ)))] ↥(valSubalg P)) :=
-  Nat.card_congr (AlgEquiv.arrowCongr AlgEquiv.refl (valSubalgEquiv P hiP).symm)
 
 end HopfAlgebra.StepOrder
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_model_points_genericFibre_of_finite_flat_of_inertiaStable_step.HopfAlgebra P2MW.S_HopfAlgebra_exists_model_points_genericFibre_of_finite_flat_of_inertiaStable_step.HopfAlgebra.StepOrder"

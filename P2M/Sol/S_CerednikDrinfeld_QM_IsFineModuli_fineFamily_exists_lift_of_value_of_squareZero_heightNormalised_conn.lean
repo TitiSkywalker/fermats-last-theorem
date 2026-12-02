@@ -73,13 +73,6 @@ theorem locRed_algebraMap (p : B →ₐ[𝒪] B₀) (c : B) (b : B) :
     locRed p c (algebraMap B (Localization.Away c) b) = algebraMap B₀ (Localization.Away (p c)) (p b) := by
   rw [locRed, IsLocalization.Away.mapₐ_apply, IsLocalization.Away.map, IsLocalization.map_eq]; rfl
 
-theorem locRed_comp_toAlgHom (p : B →ₐ[𝒪] B₀) (c : B) :
-    (locRed p c).comp (IsScalarTower.toAlgHom 𝒪 B (Localization.Away c)) =
-      (IsScalarTower.toAlgHom 𝒪 B₀ (Localization.Away (p c))).comp p := by
-  apply AlgHom.ext; intro b
-  rw [AlgHom.comp_apply, AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, IsScalarTower.toAlgHom_apply,
-    locRed_algebraMap]
-
 theorem locRed_surjective (p : B →ₐ[𝒪] B₀) (hp : Function.Surjective p) (c : B) :
     Function.Surjective (locRed p c) :=
   IsLocalization.Away.mapₐ_surjective_of_surjective c hp

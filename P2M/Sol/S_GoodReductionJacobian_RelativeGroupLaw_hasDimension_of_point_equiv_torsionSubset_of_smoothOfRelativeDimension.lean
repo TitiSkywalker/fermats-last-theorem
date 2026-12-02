@@ -95,10 +95,6 @@ theorem schemeHomOverComp_congr {T T' : Scheme.{0}} {t : T ⟶ Spec (CommRingCat
     schemeHomOverComp ψ hψ x = schemeHomOverComp ψ' hψ' x := by
   subst h; rfl
 
-theorem schemeHomOverComp_id {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (h : 𝟙 T ≫ t = t) (x : SchemeHomOver t f) : schemeHomOverComp (𝟙 T) h x = x :=
-  Subtype.ext (Category.id_comp _)
-
 end Points
 
 section Tangent

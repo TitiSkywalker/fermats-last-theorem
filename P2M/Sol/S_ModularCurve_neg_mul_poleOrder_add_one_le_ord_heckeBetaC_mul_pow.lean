@@ -40,12 +40,6 @@ theorem jWidth_le_three {K : Type*} [Field K] [DecidableEq K] (j : K) : jWidth j
 theorem one_le_jWidth {K : Type*} [Field K] [DecidableEq K] (j : K) : 1 ≤ jWidth j := by
   unfold jWidth; split_ifs <;> omega
 
-theorem evalAt_eq_zero_of_pos {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    {f : F} (hf0 : f ≠ 0) (hpos : 0 < v.ord f) : v.evalAt f = 0 := by
-  have hmem : f ∈ v.toValuationSubring := Place.mem_of_ord_nonneg v hf0 hpos.le
-  rw [Place.evalAt_congr v hmem (zero_mem _) (Or.inr (by rwa [sub_zero])),
-    show (0 : F) = algebraMap K F 0 from (map_zero _).symm, Place.evalAt_algebraMap]
-
 theorem ineq_index (ux uz ea eb r s m a az O : ℤ) (hux : 0 < ux) (huz : 0 < uz) (heb : 1 ≤ eb)
     (h1 : uz * az = m * (uz * s - 1)) (h2 : ux * a = m * (ux * r - 1)) (h3 : ea * uz = eb * ux)
     (hO : 1 - az ≤ O) :

@@ -443,9 +443,6 @@ theorem sph_upperUnipotent3_mul_diagonal3 (x y z : v.adicCompletion ℚ) (a : Fi
 
 theorem cNormQ_eq : cNormQ v = ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) := rfl
 
-theorem cNormQ_ne_zero : cNormQ v ≠ 0 := by
-  rw [cNormQ_eq]; exact_mod_cast (absNorm_pos (v := v)).ne'
-
 include hχ in
 
 theorem sum_heckeGen1Reps :

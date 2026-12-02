@@ -18,9 +18,6 @@ variable {K : Type*} [NormedField K]
 def entrySq (M : Matrix (Fin 2) (Fin 2) K) : ℝ :=
   ‖M 0 0‖ ^ 2 + ‖M 0 1‖ ^ 2 + ‖M 1 0‖ ^ 2 + ‖M 1 1‖ ^ 2
 
-theorem entrySq_nonneg (M : Matrix (Fin 2) (Fin 2) K) : 0 ≤ entrySq M := by
-  unfold entrySq; positivity
-
 theorem entrySq_pos (g : GL (Fin 2) K) : 0 < entrySq (g : Matrix (Fin 2) (Fin 2) K) := by
   have h := rowNormSq_pos g
   unfold rowNormSq at h

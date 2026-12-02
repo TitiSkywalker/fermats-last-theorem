@@ -71,12 +71,6 @@ theorem isUnit_of_isUnit_algebraMap {a : A}
   exact (maximalIdeal.isMaximal A).ne_top
     ((pow_one (maximalIdeal A)).symm.trans (Ideal.Quotient.zero_eq_one_iff.mp h1))
 
-theorem isUnit_one_add_of_mem_map_maximalIdeal (h𝔪 : (maximalIdeal A).FG)
-    {x : AdicCompletion (maximalIdeal A) A}
-    (hx : x ∈ (maximalIdeal A).map (algebraMap A (AdicCompletion (maximalIdeal A) A))) :
-    IsUnit (1 + x) :=
-  isUnit_one_add_of_mem_map _ h𝔪 hx
-
 variable [IsNoetherianRing A]
 
 theorem maximalIdeal_fg : (maximalIdeal A).FG := IsNoetherian.noetherian _
@@ -100,43 +94,6 @@ section Scalars
 
 variable (k : Type*) [CommRing k] [Algebra k A]
 
-noncomputable def quotientMaximalIdealPowAlgHom (n : ℕ) :
-    (AdicCompletion (maximalIdeal A) A ⧸ maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n)
-      →ₐ[k] A ⧸ maximalIdeal A ^ n :=
-  Ideal.Quotient.liftₐ _ ((evalₐ (maximalIdeal A) n).restrictScalars k) fun x hx => by
-    rwa [maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker] at hx
-
-theorem quotientMaximalIdealPowAlgHom_mk (n : ℕ) (x : AdicCompletion (maximalIdeal A) A) :
-    quotientMaximalIdealPowAlgHom k n (Ideal.Quotient.mk _ x) = evalₐ (maximalIdeal A) n x :=
-  rfl
-
-theorem quotientMaximalIdealPowAlgHom_bijective (n : ℕ) :
-    Function.Bijective (quotientMaximalIdealPowAlgHom (A := A) k n) := by
-  constructor
-  · intro x y hxy
-    obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
-    rw [quotientMaximalIdealPowAlgHom_mk, quotientMaximalIdealPowAlgHom_mk] at hxy
-    refine Ideal.Quotient.eq.mpr ?_
-    rw [maximalIdeal_pow_eq_ker_evalₐ, RingHom.mem_ker, map_sub, hxy, sub_self]
-  · intro z
-    obtain ⟨x, rfl⟩ := surjective_evalₐ (maximalIdeal A) n z
-    exact ⟨Ideal.Quotient.mk _ x, rfl⟩
-
-noncomputable def quotientMaximalIdealPowAlgEquiv (n : ℕ) :
-    (AdicCompletion (maximalIdeal A) A ⧸ maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n)
-      ≃ₐ[k] A ⧸ maximalIdeal A ^ n :=
-  AlgEquiv.ofBijective _ (quotientMaximalIdealPowAlgHom_bijective k n)
-
-theorem quotientMaximalIdealPowAlgEquiv_mk (n : ℕ) (x : AdicCompletion (maximalIdeal A) A) :
-    quotientMaximalIdealPowAlgEquiv k n (Ideal.Quotient.mk _ x) = evalₐ (maximalIdeal A) n x :=
-  rfl
-
-theorem quotientMaximalIdealPowAlgEquiv_mk_algebraMap (n : ℕ) (a : A) :
-    quotientMaximalIdealPowAlgEquiv k n (Ideal.Quotient.mk _ (algebraMap A _ a))
-      = Ideal.Quotient.mk _ a := by
-  rw [quotientMaximalIdealPowAlgEquiv_mk, evalₐ_algebraMap]
-
 end Scalars
 
 end Local
@@ -146,54 +103,6 @@ section Transport
 variable [IsLocalRing A] [IsNoetherianRing A]
 variable {k : Type*} [CommRing k] [Algebra k A] {B : Type*} [CommRing B] [IsLocalRing B] [Algebra k B]
 variable (Φ : AdicCompletion (maximalIdeal A) A ≃ₐ[k] B)
-
-omit [IsNoetherianRing A] [IsLocalRing B] in
-theorem isUnit_algEquiv_iff (x : AdicCompletion (maximalIdeal A) A) : IsUnit (Φ x) ↔ IsUnit x :=
-  ⟨fun h => by simpa using h.map Φ.symm, fun h => h.map Φ⟩
-
-theorem comap_maximalIdeal_algEquiv :
-    (maximalIdeal B).comap (Φ : AdicCompletion (maximalIdeal A) A →+* B)
-      = maximalIdeal (AdicCompletion (maximalIdeal A) A) := by
-  ext x
-  show Φ x ∈ maximalIdeal B ↔ x ∈ maximalIdeal _
-  rw [mem_maximalIdeal, mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff, isUnit_algEquiv_iff]
-
-theorem map_maximalIdeal_algEquiv :
-    (maximalIdeal (AdicCompletion (maximalIdeal A) A)).map
-        (Φ : AdicCompletion (maximalIdeal A) A →+* B) = maximalIdeal B := by
-  rw [← comap_maximalIdeal_algEquiv Φ]
-  exact Ideal.map_comap_of_surjective _ Φ.surjective _
-
-theorem maximalIdeal_eq_map_algEquiv :
-    maximalIdeal B = (maximalIdeal A).map
-      ((Φ : AdicCompletion (maximalIdeal A) A →+* B).comp
-        (algebraMap A (AdicCompletion (maximalIdeal A) A))) := by
-  rw [← Ideal.map_map, ← maximalIdeal_eq_map, map_maximalIdeal_algEquiv]
-
-theorem maximalIdeal_pow_eq_map_algEquiv (n : ℕ) :
-    maximalIdeal B ^ n = (maximalIdeal A ^ n).map
-      ((Φ : AdicCompletion (maximalIdeal A) A →+* B).comp
-        (algebraMap A (AdicCompletion (maximalIdeal A) A))) := by
-  rw [Ideal.map_pow, ← maximalIdeal_eq_map_algEquiv]
-
-theorem algEquiv_algebraMap_mem_maximalIdeal {a : A} (ha : a ∈ maximalIdeal A) :
-    Φ (algebraMap A _ a) ∈ maximalIdeal B := by
-  rw [maximalIdeal_eq_map_algEquiv Φ]
-  exact Ideal.mem_map_of_mem _ ha
-
-noncomputable def quotientMaximalIdealPowAlgEquivOfAlgEquiv (n : ℕ) :
-    (B ⧸ maximalIdeal B ^ n) ≃ₐ[k] A ⧸ maximalIdeal A ^ n :=
-  (Ideal.quotientEquivAlg (maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n) (maximalIdeal B ^ n)
-    Φ (by rw [Ideal.map_pow, map_maximalIdeal_algEquiv])).symm.trans
-    (quotientMaximalIdealPowAlgEquiv k n)
-
-theorem quotientMaximalIdealPowAlgEquivOfAlgEquiv_mk (n : ℕ) (a : A) :
-    quotientMaximalIdealPowAlgEquivOfAlgEquiv Φ n (Ideal.Quotient.mk _ (Φ (algebraMap A _ a)))
-      = Ideal.Quotient.mk _ a := by
-  rw [quotientMaximalIdealPowAlgEquivOfAlgEquiv, AlgEquiv.trans_apply,
-    ← Ideal.quotientEquivAlg_mk (I := maximalIdeal (AdicCompletion (maximalIdeal A) A) ^ n)
-      (J := maximalIdeal B ^ n) (f := Φ) (hIJ := by rw [Ideal.map_pow, map_maximalIdeal_algEquiv]),
-    AlgEquiv.symm_apply_apply, quotientMaximalIdealPowAlgEquiv_mk_algebraMap]
 
 end Transport
 

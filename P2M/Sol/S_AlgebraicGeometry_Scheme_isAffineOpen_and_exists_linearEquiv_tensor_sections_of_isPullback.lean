@@ -13,10 +13,6 @@ universe u
 
 namespace E163G5A
 
-theorem appLE_congr_hom {X Y : Scheme.{u}} {f g : X ⟶ Y} (hfg : f = g) (U : Y.Opens) (V : X.Opens)
-    (h : V ≤ f ⁻¹ᵁ U) (h' : V ≤ g ⁻¹ᵁ U) : f.appLE U V h = g.appLE U V h' := by
-  subst hfg; rfl
-
 theorem appLE_self_of_eq_id {X : Scheme.{u}} {k : X ⟶ X} (hk : k = 𝟙 X) (W : X.Opens)
     (h : W ≤ k ⁻¹ᵁ W) : k.appLE W W h = 𝟙 _ := by
   subst hk

@@ -121,20 +121,6 @@ theorem frac_smul (d : ℕ) (c : k) (p : ↥(MvPolynomial.homogeneousSubmodule (
   congr 1
   rw [Submodule.coe_smul, MvPolynomial.smul_eq_C_mul]
 
-theorem awayMap_frac_eq (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i j : Fin (n + 1)) :
-    awayMap 𝒜 (ProjSpace.X_mem_one k n j) rfl (frac d p i)
-      = awayMap 𝒜 (ProjSpace.X_mem_one k n j) rfl (ProjSpace.ratio k n i j) ^ d
-          * awayMap 𝒜 (ProjSpace.X_mem_one k n i)
-              (mul_comm (X i) (X j) : (X i * X j : MvPolynomial (Fin (n + 1)) k) = X j * X i) (frac d p j) := by
-  apply HomogeneousLocalization.val_injective
-  rw [val_mul, val_pow]
-  rw [frac, val_awayMap_mk, frac, val_awayMap_mk,
-    ProjSpace.val_awayMap_ratio k n i j j (ProjSpace.X_mem_one k n j) rfl _ (X j) (by rw [ProjSpace.ratio, Away.val_mk]),
-    Localization.mk_pow, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, SubmonoidClass.coe_pow]
-  ring
-
 end Frac
 
 section Comp
@@ -147,9 +133,6 @@ local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 noncomputable def pullAway (i : Fin (n + 1)) (a : Away 𝒜 (X i)) : Γ(Z, ProjSpace.pullbackChart φ i) :=
   (φ.app (Proj.basicOpen 𝒜 (X i))).hom ((Proj.awayToSection 𝒜 (X i)).hom a)
 
-theorem pullAway_eq (i : Fin (n + 1)) (a : Away 𝒜 (X i)) :
-    pullAway φ i a = (φ.app (Proj.basicOpen 𝒜 (X i))) (Proj.awayToSection 𝒜 (X i) a) := rfl
-
 theorem pullAway_add (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
     pullAway φ i (a + b) = pullAway φ i a + pullAway φ i b :=
   map_add ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
@@ -157,53 +140,6 @@ theorem pullAway_add (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
 theorem pullAway_mul (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
     pullAway φ i (a * b) = pullAway φ i a * pullAway φ i b :=
   map_mul ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
-
-theorem pullAway_zero (i : Fin (n + 1)) : pullAway φ i 0 = 0 :=
-  map_zero ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom)
-
-theorem restrictFun_pullAway_left (i j : Fin (n + 1)) (a : Away 𝒜 (X i)) :
-    ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left φ i j) (pullAway φ i a)
-      = (φ.app (Proj.basicOpen 𝒜 (X i * X j))).hom
-          ((Proj.awayToSection 𝒜 (X i * X j)).hom (awayMap 𝒜 (ProjSpace.X_mem_one k n j) rfl a)) := by
-  have h1 := congrArg (fun (ψ : CommRingCat.of (Away 𝒜 (X i)) ⟶ _) => ψ.hom a)
-    (Proj.awayMap_awayToSection 𝒜 (ProjSpace.X_mem_one k n j)
-      (rfl : (X i * X j : MvPolynomial (Fin (n + 1)) k) = X i * X j))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h1
-  rw [h1]
-  have h2 := congrArg (fun ψ => ψ.hom ((Proj.awayToSection 𝒜 (X i)).hom a))
-    (φ.naturality (homOfLE (show Proj.basicOpen 𝒜 (X i * X j) ≤ Proj.basicOpen 𝒜 (X i) from by
-      rw [Proj.basicOpen_mul]; exact inf_le_left)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
-  rw [h2]
-  rfl
-
-theorem restrictFun_pullAway_right (i j : Fin (n + 1)) (a : Away 𝒜 (X j)) :
-    ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_right φ i j) (pullAway φ j a)
-      = (φ.app (Proj.basicOpen 𝒜 (X i * X j))).hom
-          ((Proj.awayToSection 𝒜 (X i * X j)).hom (awayMap 𝒜 (ProjSpace.X_mem_one k n i)
-            (mul_comm (X i) (X j) : (X i * X j : MvPolynomial (Fin (n + 1)) k) = X j * X i) a)) := by
-  have h1 := congrArg (fun (ψ : CommRingCat.of (Away 𝒜 (X j)) ⟶ _) => ψ.hom a)
-    (Proj.awayMap_awayToSection 𝒜 (ProjSpace.X_mem_one k n i)
-      (mul_comm (X i) (X j) : (X i * X j : MvPolynomial (Fin (n + 1)) k) = X j * X i))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h1
-  rw [h1]
-  have h2 := congrArg (fun ψ => ψ.hom ((Proj.awayToSection 𝒜 (X j)).hom a))
-    (φ.naturality (homOfLE (show Proj.basicOpen 𝒜 (X i * X j) ≤ Proj.basicOpen 𝒜 (X j) from by
-      rw [Proj.basicOpen_mul]; exact inf_le_right)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
-  rw [h2]
-  rfl
-
-theorem restrictFun_pullAway_frac (d : ℕ) (p : ↥(MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k d)) (i j : Fin (n + 1)) :
-    ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left φ i j) (pullAway φ i (frac d p i))
-      = ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left φ i j) (ProjSpace.frameUnit φ i j) ^ d
-          * ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_right φ i j) (pullAway φ j (frac d p j)) := by
-  rw [restrictFun_pullAway_left, restrictFun_pullAway_right, ProjSpace.restrictFun_frameUnit_left]
-  let f := (φ.app (Proj.basicOpen 𝒜 (X i * X j))).hom.comp (Proj.awayToSection 𝒜 (X i * X j)).hom
-  have hf : ∀ a, f a = (φ.app (Proj.basicOpen 𝒜 (X i * X j))).hom ((Proj.awayToSection 𝒜 (X i * X j)).hom a) :=
-    fun _ => rfl
-  rw [← hf, ← hf, ← hf, awayMap_frac_eq, map_mul, map_pow]
-  rfl
 
 theorem pullAway_algebraMap (i : Fin (n + 1)) (c : k) {W : Z.Opens} (hW : W ≤ ProjSpace.pullbackChart φ i) :
     ProjSpace.restrictFun hW (pullAway φ i (algebraMap k (Away 𝒜 (X i)) c))
@@ -247,86 +183,9 @@ theorem xMul_pow_apply (j : Fin (n + 1)) (k : ℕ) (f : ProjSpace.twistFam (ι �
     push_cast
     ring
 
-theorem exists_eq_pullAway_mk [IsClosedImmersion ι] (j : Fin (n + 1)) (z : Γ(Z, ProjSpace.pullbackChart ι j)) :
-    ∃ (a : ℕ) (G : MvPolynomial (Fin (n + 1)) A) (hG : G ∈ 𝒜 a),
-      z = pullAway ι j (Away.mk 𝒜 (ProjSpace.X_mem_one A n j) a G (by simpa using hG)) := by
-  have hsurjι : Function.Surjective (ι.app (Proj.basicOpen 𝒜 (X j))) :=
-    ι.app_surjective _ (Proj.isAffineOpen_basicOpen 𝒜 (X j) (ProjSpace.X_mem_one A n j) one_pos)
-  have hsurjA : Function.Surjective (Proj.awayToSection 𝒜 (X j)).hom := by
-    let e := Proj.basicOpenIsoAway 𝒜 (X j) (ProjSpace.X_mem_one A n j) one_pos
-    intro s
-    refine ⟨e.inv.hom s, ?_⟩
-    change (e.inv ≫ e.hom).hom s = s
-    rw [e.inv_hom_id]
-    rfl
-  obtain ⟨s, rfl⟩ := hsurjι z
-  obtain ⟨q, rfl⟩ := hsurjA s
-  obtain ⟨a, G, hG', rfl⟩ := HomogeneousLocalization.Away.mk_surjective 𝒜 (ProjSpace.X_mem_one A n j) q
-  exact ⟨a, G, by simpa using hG', rfl⟩
-
-theorem basicOpen_frameUnit_le (i j : Fin (n + 1)) :
-    Z.basicOpen (ProjSpace.frameUnit ι i j) ≤ ProjSpace.pullbackChart ι j := by
-
-  have hXi := ProjSpace.X_mem_one A n i
-  have hXj := ProjSpace.X_mem_one A n j
-  let D : (Proj 𝒜).Opens := Proj.basicOpen 𝒜 (X i)
-  let s : Γ(Proj 𝒜, D) := (Proj.awayToSection 𝒜 (X i)).hom (ProjSpace.ratio A n i j)
-  have h1 : Z.basicOpen (ProjSpace.frameUnit ι i j) = ι ⁻¹ᵁ (Proj 𝒜).basicOpen s :=
-    (Scheme.preimage_basicOpen ι s).symm
-  rw [h1]
-  suffices hP : (Proj 𝒜).basicOpen s ≤ Proj.basicOpen 𝒜 (X j) from fun x hx => hP hx
-
-  let e := Proj.basicOpenIsoSpec 𝒜 (X i) hXi one_pos
-  have ht : ProjSpace.ratio A n i j = Away.isLocalizationElem hXi hXj := by
-    apply HomogeneousLocalization.val_injective
-    simp [ProjSpace.ratio, Away.isLocalizationElem, HomogeneousLocalization.Away.val_mk, pow_one]
-
-  have ha : Proj.awayι 𝒜 (X i) hXi one_pos ⁻¹ᵁ Proj.basicOpen 𝒜 (X j) =
-      PrimeSpectrum.basicOpen (Away.isLocalizationElem hXi hXj) :=
-    Proj.awayι_preimage_basicOpen 𝒜 hXi one_pos hXj one_pos
-  have hb : D.ι ⁻¹ᵁ Proj.basicOpen 𝒜 (X j) = e.hom ⁻¹ᵁ PrimeSpectrum.basicOpen (Away.isLocalizationElem hXi hXj) := by
-    rw [← ha, ← Proj.basicOpenIsoSpec_inv_ι, Scheme.Hom.comp_preimage, ← Scheme.Hom.comp_preimage, e.hom_inv_id]
-    rfl
-
-  have hc : D.ι ⁻¹ᵁ (Proj 𝒜).basicOpen s = e.hom ⁻¹ᵁ PrimeSpectrum.basicOpen (ProjSpace.ratio A n i j) := by
-    rw [← Scheme.Opens.toSpecΓ_preimage_basicOpen]
-    change D.toSpecΓ ⁻¹ᵁ PrimeSpectrum.basicOpen s =
-      (Proj.basicOpenIsoSpec 𝒜 (X i) hXi one_pos).hom ⁻¹ᵁ PrimeSpectrum.basicOpen (ProjSpace.ratio A n i j)
-    rw [Proj.basicOpenIsoSpec_hom, Proj.basicOpenToSpec, Scheme.Hom.comp_preimage]
-    congr 1
-  intro y hy
-  have hyD : y ∈ D := (Proj 𝒜).basicOpen_le s hy
-  have : (⟨y, hyD⟩ : D.toScheme) ∈ D.ι ⁻¹ᵁ (Proj 𝒜).basicOpen s := by
-    show D.ι.base ⟨y, hyD⟩ ∈ (Proj 𝒜).basicOpen s
-    simpa using hy
-  rw [hc, ht, ← hb] at this
-  simp at this ⊢
-  exact this
-
-theorem exists_pow_mul_eq_zero [IsClosedImmersion ι] (i j : Fin (n + 1)) (δ : Γ(Z, ProjSpace.pullbackChart ι i))
-    (hδ : ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left ι i j) δ = 0) :
-    ∃ N : ℕ, ProjSpace.frameUnit ι i j ^ N * δ = 0 := by
-  have hU : IsAffineOpen (ProjSpace.pullbackChart ι i) := ProjSpace.isAffineOpen_pullbackChart ι i
-  set u := ProjSpace.frameUnit ι i j with hu
-  haveI := hU.isLocalization_basicOpen u
-  have hle : Z.basicOpen u ≤ ProjSpace.pullbackOverlap ι i j := by
-    rw [ProjSpace.pullbackOverlap_eq_inf]
-    exact le_inf (Z.basicOpen_le u) (basicOpen_frameUnit_le ι i j)
-  have h0 : algebraMap Γ(Z, ProjSpace.pullbackChart ι i) Γ(Z, Z.basicOpen u) δ = 0 := by
-    have : algebraMap Γ(Z, ProjSpace.pullbackChart ι i) Γ(Z, Z.basicOpen u) δ =
-        ProjSpace.restrictFun hle (ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left ι i j) δ) := by
-      rw [ProjSpace.restrictFun_restrictFun]; rfl
-    rw [this, hδ, map_zero]
-  obtain ⟨⟨_, N, rfl⟩, hN⟩ := (IsLocalization.map_eq_zero_iff (Submonoid.powers u) _ δ).mp h0
-  exact ⟨N, hN⟩
-
 theorem pullAway_pow (i : Fin (n + 1)) (a : Away 𝒜 (X i)) (N : ℕ) :
     pullAway ι i (a ^ N) = pullAway ι i a ^ N :=
   map_pow ((ι.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a N
-
-theorem frac_congr {d₁ d₂ : ℕ} (h : d₁ = d₂) (p : ↥(𝒜 d₁)) (i : Fin (n + 1)) :
-    frac d₁ p i = frac d₂ ⟨p.1, h ▸ p.2⟩ i := by
-  subst h; rfl
 
 theorem frameUnit_pow_mul_pullAway_frac (i j : Fin (n + 1)) (N d : ℕ) (p : ↥(𝒜 d)) :
     ProjSpace.frameUnit ι i j ^ N * pullAway ι i (frac d p i) =
@@ -354,9 +213,6 @@ local notation "MM" => ProjSpace.twistGradedModule φ (φ ≫ ProjSpace.π A n)
 
 def unitFam (d : ℕ) (p : ↥(𝒜 d)) : ProjSpace.twistFam (φ ≫ ProjSpace.π A n) φ :=
   ProjSpace.objToTwistFam φ (φ ≫ ProjSpace.π A n) d ((AlgebraicGeometry.ProjSpace.exists_linearMap_homogeneousSubmodule_twistObj_top_val_eq φ d).choose p)
-
-theorem unitFam_mem (d : ℕ) (p : ↥(𝒜 d)) : unitFam φ d p ∈ (MM).grade (d : ℤ) :=
-  ProjSpace.objToTwistFam_mem φ (φ ≫ ProjSpace.π A n) d _
 
 theorem unitFam_apply_self (d : ℕ) (p : ↥(𝒜 d)) (i : Fin (n + 1)) :
     unitFam φ d p (d : ℤ) i = ProjSpace.restrictFun (inf_le_right : (⊤ : Z.Opens) ⊓ ProjSpace.pullbackChart φ i ≤ ProjSpace.pullbackChart φ i)
@@ -654,11 +510,6 @@ def globCocycle (x : D.M) (hx : x ∈ D.grade (∑ j : Fin (n + 1), (((0 : Fin (
     rw [secIncl_globSec, secIncl_globSec]
     simp⟩
 
-theorem globCocycle_val (x : D.M) (hx : x ∈ D.grade (∑ j : Fin (n + 1), (((0 : Fin (n + 1) → ℕ) j : ℕ) : ℤ)))
-    (s : ProjSpaceCech.Idx n 0) :
-    (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d D 0)) from globCocycle D x hx).1 s =
-      globSec D (ProjSpaceCech.Idx.img n s) x hx := rfl
-
 end Glob
 
 section Extract
@@ -698,12 +549,6 @@ theorem secMap_mk (h : ProjSpaceCech.GradedModule.Hom D₁ D₂) (I : Finset (Fi
     (x : ProjSpaceCech.GradedModule.Frac D₁ I) :
     ProjSpaceCech.GradedModule.Hom.secMap h I (ProjSpaceCech.GradedModule.sec.mk D₁ I x) =
       ProjSpaceCech.GradedModule.sec.mk D₂ I ⟨x.denExp, x.hden, h.toLinearMap x.num, h.mem_grade _ _ x.hnum⟩ := rfl
-
-theorem HMap_zero_val (h : ProjSpaceCech.GradedModule.Hom D₁ D₂) (c : ProjSpaceCech.GradedModule.H D₁ 0)
-    (s : ProjSpaceCech.Idx n 0) :
-    (show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d D₂ 0)) from ProjSpaceCech.GradedModule.Hom.HMap h 0 c).1 s =
-      ProjSpaceCech.GradedModule.Hom.secMap h (ProjSpaceCech.Idx.img n s)
-        ((show ↥(LinearMap.ker (ProjSpaceCech.GradedModule.d D₁ 0)) from c).1 s) := rfl
 
 theorem sat_shift {M' M : ProjSpaceCech.GradedModule A n} (ψ : ProjSpaceCech.GradedModule.Hom M' M)
     (hsat : ∀ (j : Fin (n + 1)) (e : ℤ), ∀ x ∈ M.grade e,

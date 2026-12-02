@@ -120,9 +120,6 @@ def genSet : Set (ℍ → ℂ) := insert jf {g : ℍ → ℂ | ∃ v : Fin 2 →
 def evK (R : MvPolynomial (Idx N) K) : ℍ → ℂ :=
   MvPolynomial.aeval (gen fricke jf) (MvPolynomial.map (algebraMap K ℂ) R)
 
-theorem evK_def (R : MvPolynomial (Idx N) K) :
-    evK fricke jf K R = MvPolynomial.aeval (gen fricke jf) (MvPolynomial.map (algebraMap K ℂ) R) := rfl
-
 theorem evK_add (R S : MvPolynomial (Idx N) K) : evK fricke jf K (R + S) = evK fricke jf K R + evK fricke jf K S := by
   simp [evK]
 
@@ -198,10 +195,7 @@ def cwAlgHom (α : SL(2, ℤ)) : (ℍ → ℂ) →ₐ[ℂ] (ℍ → ℂ) where
 @[scoped simp] theorem cwAlgHom_apply (α : SL(2, ℤ)) (G : ℍ → ℂ) : cwAlgHom α G = cw G α := rfl
 
 theorem cw_mul_fun (G G' : ℍ → ℂ) (α : SL(2, ℤ)) : cw (G * G') α = cw G α * cw G' α := rfl
-theorem cw_add_fun (G G' : ℍ → ℂ) (α : SL(2, ℤ)) : cw (G + G') α = cw G α + cw G' α := rfl
 theorem cw_smul_fun (c : ℂ) (G : ℍ → ℂ) (α : SL(2, ℤ)) : cw (c • G) α = c • cw G α := rfl
-theorem cw_sub_fun (G G' : ℍ → ℂ) (α : SL(2, ℤ)) : cw (G - G') α = cw G α - cw G' α := rfl
-
 theorem cw_sum {ι : Type*} (s : Finset ι) (G : ι → ℍ → ℂ) (α : SL(2, ℤ)) :
     cw (∑ i ∈ s, G i) α = ∑ i ∈ s, cw (G i) α := map_sum (cwAlgHom α) G s
 
@@ -213,12 +207,6 @@ theorem mem_SL (A : SL(2, ℤ)) : (A : GL (Fin 2) ℝ) ∈ 𝒮ℒ := ⟨A, rfl�
 theorem E₄_smul (A : SL(2, ℤ)) (τ : ℍ) :
     E₄ (A • τ) = denom (A : GL (Fin 2) ℝ) τ ^ (4 : ℤ) * E₄ τ := by
   have := SlashInvariantForm.slash_action_eqn'' E₄ (Γ := 𝒮ℒ) (γ := (A : GL (Fin 2) ℝ)) (mem_SL A) τ
-  rw [← ModularGroup.sl_moeb] at this
-  exact_mod_cast this
-
-theorem E₆_smul (A : SL(2, ℤ)) (τ : ℍ) :
-    E₆ (A • τ) = denom (A : GL (Fin 2) ℝ) τ ^ (6 : ℤ) * E₆ τ := by
-  have := SlashInvariantForm.slash_action_eqn'' E₆ (Γ := 𝒮ℒ) (γ := (A : GL (Fin 2) ℝ)) (mem_SL A) τ
   rw [← ModularGroup.sl_moeb] at this
   exact_mod_cast this
 
@@ -513,8 +501,6 @@ def M : Submodule K (ℍ → ℂ) where
   zero_mem' := isFQ_zero fricke jf K
   smul_mem' c _ hG := IsFQ.smul fricke jf K hG c
 
-theorem mem_M {G : ℍ → ℂ} : G ∈ M L hL W hW fricke hfricke jf hjf K ↔ IsFQ fricke jf K G := Iff.rfl
-
 section Width
 
 variable (N)
@@ -640,12 +626,6 @@ theorem Nice.succ {m : ℕ} {g : ℍ → ℂ} (h : Nice N m g) : Nice N (m + 1) 
     rw [pow_succ, ← mul_assoc]
     exact periodic_mul h.periodic (periodic_ofComplex_natCast periodic_disc_one N)
   bdd := by rw [pow_succ, ← mul_assoc]; exact h.bdd.mul isBoundedAtImInfty_disc
-
-theorem Nice.of_le {m m' : ℕ} (hm : m ≤ m') {g : ℍ → ℂ} (h : Nice N m g) : Nice N m' g := by
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hm
-  induction d with
-  | zero => simpa using h
-  | succ d ih => exact (ih (Nat.le_add_right m d)).succ
 
 theorem Nice.add {m : ℕ} {g g' : ℍ → ℂ} (h : Nice N m g) (h' : Nice N m g') : Nice N m (g + g') where
   mdiff := h.mdiff.add h'.mdiff
@@ -827,29 +807,6 @@ theorem Tw_mem_span {u : ℍ → ℂ} (hu : u ∈ Submodule.span ℂ (𝕄 : Set
   obtain ⟨n, c, e, he, rfl⟩ := exists_rep hu
   rw [Tw_rep hK σ c e he]
   exact sum_smul_mem_span _ e he
-
-theorem Tw_add {u v : ℍ → ℂ} (hu : u ∈ Submodule.span ℂ (𝕄 : Set (ℍ → ℂ)))
-    (hv : v ∈ Submodule.span ℂ (𝕄 : Set (ℍ → ℂ))) :
-    𝕋 (u + v) =
-      𝕋 u + 𝕋 v := by
-  obtain ⟨n, c, e, he, rfl⟩ := exists_rep hu
-  obtain ⟨n', c', e', he', rfl⟩ := exists_rep hv
-  have hsum : (∑ i, c i • e i) + (∑ i, c' i • e' i) =
-      ∑ i : Fin n ⊕ Fin n', Sum.elim c c' i • Sum.elim e e' i := by
-    rw [Fintype.sum_sum_type]; rfl
-  rw [hsum, Tw_rep hK σ _ _ (fun i => by cases i <;> simp [he, he']),
-    Tw_rep hK σ c e he, Tw_rep hK σ c' e' he',
-    Fintype.sum_sum_type]
-  rfl
-
-theorem Tw_smul (a : ℂ) {u : ℍ → ℂ} (hu : u ∈ Submodule.span ℂ (𝕄 : Set (ℍ → ℂ))) :
-    𝕋 (a • u) = σ a • 𝕋 u := by
-  obtain ⟨n, c, e, he, rfl⟩ := exists_rep hu
-  have hsum : a • (∑ i, c i • e i) = ∑ i, (a * c i) • e i := by
-    rw [Finset.smul_sum]; simp_rw [smul_smul]
-  rw [hsum, Tw_rep hK σ _ e he, Tw_rep hK σ c e he,
-    Finset.smul_sum]
-  simp_rw [map_mul, smul_smul]
 
 theorem Tw_mul {u v : ℍ → ℂ} (hu : u ∈ Submodule.span ℂ (𝕄 : Set (ℍ → ℂ)))
     (hv : v ∈ Submodule.span ℂ (𝕄 : Set (ℍ → ℂ))) :

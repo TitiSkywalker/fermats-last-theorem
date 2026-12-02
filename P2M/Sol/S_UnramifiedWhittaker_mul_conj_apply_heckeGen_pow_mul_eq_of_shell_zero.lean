@@ -83,11 +83,6 @@ theorem scalarPi_eq_scalarHom (π : F) (hπ : π ≠ 0) : scalarPi π hπ = scal
   rw [scalarHom_coe_apply]
   fin_cases i <;> fin_cases j <;> simp [scalarPi]
 
-theorem scalarHom_commute (t : Fˣ) (g : GL (Fin 2) F) : scalarHom t * g = g * scalarHom t := by
-  refine Units.ext ?_
-  simp only [Units.val_mul]
-  exact (Matrix.scalar_commute (t : F) (fun r' => Commute.all _ _) (g : Matrix (Fin 2) (Fin 2) F)).eq
-
 theorem unipotent_coe_apply (x : F) (i j : Fin 2) :
     ((unipotent x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j = !![1, x; 0, 1] i j := rfl
 
@@ -402,11 +397,6 @@ theorem mul_placeEmbed_comm_of_cpt_eq_one (h : GL (Fin 2) (AdeleRing R K)) (h1 :
   refine (placeEmbed_mul_eq_mul_of_commute K v X h ?_).symm
   rw [h1, Units.val_one, mul_one, one_mul]
 
-theorem placeEmbed_scalarHom_mul_comm (t : (v.adicCompletion K)ˣ) (h : GL (Fin 2) (AdeleRing R K)) :
-    placeEmbed K v (scalarHom t) * h = h * placeEmbed K v (scalarHom t) :=
-  placeEmbed_mul_eq_mul_of_commute K v _ h
-    (Matrix.scalar_commute (t : v.adicCompletion K) (fun _ => Commute.all _ _) _).eq
-
 theorem cpt_inv_placeEmbed_cpt_mul (g : GL (Fin 2) (AdeleRing R K)) :
     cpt K v ((placeEmbed K v (cpt K v g))⁻¹ * g) = 1 := by
   rw [map_mul, map_inv, cpt_placeEmbed, inv_mul_cancel]
@@ -438,10 +428,6 @@ theorem diagZ_mul_unipotent' {F : Type*} [Field F] (π : F) (hπ : π ≠ 0) (m 
   refine GeneralLinearGroup.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp [diagZ, unipotent, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem unipotent_scalarHom_comm {F : Type*} [Field F] (x : F) (t : Fˣ) :
-    scalarHom t * unipotent x = unipotent x * scalarHom t :=
-  scalarHom_commute t _
 
 section Key
 

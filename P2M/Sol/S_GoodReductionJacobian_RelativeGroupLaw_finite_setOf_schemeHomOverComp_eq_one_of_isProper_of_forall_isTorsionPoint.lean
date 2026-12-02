@@ -79,31 +79,6 @@ theorem hom_inv (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
   letI := LH.pointGroup t
   exact (pointHom LG LH u hu t).map_inv x
 
-theorem hom_nsmul (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
-    (u : SchemeHomOver gG gH)
-    (hu : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t gG),
-      NeronModelInfra.schemeHomOverComp (LG.mul t x y) u =
-        LH.mul t (NeronModelInfra.schemeHomOverComp x u)
-          (NeronModelInfra.schemeHomOverComp y u))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t gG) :
-    NeronModelInfra.schemeHomOverComp (LG.nsmul t n x) u =
-      LH.nsmul t n (NeronModelInfra.schemeHomOverComp x u) := by
-  induction n with
-  | zero => exact hom_one LG LH u hu t
-  | succ n ih => rw [LG.nsmul_succ, LH.nsmul_succ, hu, ih]
-
-theorem isTorsionPoint_hom (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
-    (u : SchemeHomOver gG gH)
-    (hu : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t gG),
-      NeronModelInfra.schemeHomOverComp (LG.mul t x y) u =
-        LH.mul t (NeronModelInfra.schemeHomOverComp x u)
-          (NeronModelInfra.schemeHomOverComp y u))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) {x : SchemeHomOver t gG}
-    (hx : LG.IsTorsionPoint t n x) :
-    LH.IsTorsionPoint t n (NeronModelInfra.schemeHomOverComp x u) := by
-  show LH.nsmul t n _ = LH.one t
-  rw [← hom_nsmul LG LH u hu, hx, hom_one LG LH u hu]
-
 end Hom
 
 section Kernel
@@ -243,19 +218,6 @@ theorem toG_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
 theorem toG_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     toG LH u ((kerLaw LG LH u hu).one t) = LG.one t :=
   toG_ofG LH u _ (hom_one LG LH u hu t)
-
-theorem toG_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (y : SchemeHomOver t (kerStr LH u)) :
-    toG LH u ((kerLaw LG LH u hu).nsmul t n y) = LG.nsmul t n (toG LH u y) := by
-  induction n with
-  | zero => exact toG_one LG LH u hu t
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, RelativeGroupLaw.nsmul_succ, toG_mul, ih]
-
-include hu in
-theorem isCommutative_kerLaw (hGc : LG.IsCommutative) : (kerLaw LG LH u hu).IsCommutative := by
-  intro T t x y
-  apply toG_injective LH u
-  rw [toG_mul, toG_mul, hGc]
 
 end Kernel
 

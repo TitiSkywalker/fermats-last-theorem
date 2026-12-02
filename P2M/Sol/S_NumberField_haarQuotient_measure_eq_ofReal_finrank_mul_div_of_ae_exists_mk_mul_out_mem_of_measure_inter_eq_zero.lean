@@ -62,20 +62,6 @@ theorem apply_out_mk {β : Type*} (F : G → β)
   obtain ⟨n, hn⟩ := hrel
   rw [← hn, Subgroup.smul_def, smul_eq_mul, hFinv]
 
-omit hNc in
-omit [LocallyCompactSpace G] [SecondCountableTopology G] [IsTopologicalGroup G] [BorelSpace G]
-  [TopologicalSpace G] in
-
-theorem measurable_comp_out {β : Type*} [MeasurableSpace β] (F : G → β) (hF : Measurable F)
-    (hFinv : ∀ (n : N) (x : G), F ((n : G) * x) = F x) :
-    Measurable (fun q : MulAction.orbitRel.Quotient N G => F q.out) := by
-  rw [measurable_from_quotient]
-  have : ((fun q : MulAction.orbitRel.Quotient N G => F q.out) ∘ Quotient.mk'') = F := by
-    funext w
-    exact apply_out_mk N F hFinv w
-  rw [this]
-  exact hF
-
 include hNc in
 
 theorem measure_eq_lintegral_slice {B : Set G} (hB : MeasurableSet B) :
@@ -255,11 +241,6 @@ omit [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [Second
 theorem trQ_inv_trQ (g : G) (q : MulAction.orbitRel.Quotient A G) : trQ A g⁻¹ (trQ A g q) = q := by
   rw [trQ_trQ, inv_mul_cancel, trQ_one]
 
-omit [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G]
-  [MeasurableSpace G] [BorelSpace G] in
-theorem trQ_trQ_inv (g : G) (q : MulAction.orbitRel.Quotient A G) : trQ A g (trQ A g⁻¹ q) = q := by
-  rw [trQ_trQ, mul_inv_cancel, trQ_one]
-
 omit [LocallyCompactSpace G] [SecondCountableTopology G] in
 theorem measurable_trQ (g : G) : Measurable (trQ A g) := by
   rw [measurable_from_quotient]
@@ -299,11 +280,6 @@ theorem map_trQ (g : G) :
     rw [hf, indicator_one_preimage, Quotient.out_eq']
   simp_rw [hL, hR, lintegral_indicator_one ((measurable_trQ A g) hB), lintegral_indicator_one hB] at key
   exact key
-
-include hAc in
-theorem measurePreserving_trQ (g : G) :
-    MeasurePreserving (trQ A g) (HaarQuotient.measure μ A μA) (HaarQuotient.measure μ A μA) :=
-  ⟨measurable_trQ A g, map_trQ μ A hAc μA g⟩
 
 include hAc in
 theorem lintegral_comp_trQ (g : G) (Ψ : MulAction.orbitRel.Quotient A G → ℝ≥0∞) (hΨ : Measurable Ψ) :
@@ -889,9 +865,6 @@ theorem secondCountableTopology_ideles : SecondCountableTopology (AdeleRing (�
   haveI : SecondCountableTopology (AdeleRing (𝓞 L) L)ᵐᵒᵖ :=
     (MulOpposite.opHomeomorph (M := AdeleRing (𝓞 L) L)).symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
-
-omit [FiniteDimensional K L] [IsGalois K L] in
-theorem t2Space_ideles : T2Space (AdeleRing (𝓞 L) L)ˣ := inferInstance
 
 omit [FiniteDimensional K L] [IsGalois K L] in
 theorem locallyCompactSpace_ideles : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ :=

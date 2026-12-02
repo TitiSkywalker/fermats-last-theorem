@@ -13,11 +13,6 @@ noncomputable section
 
 namespace LTOddTwist
 
-theorem natGenerator_padicPlace (p : ℕ) [Fact p.Prime] :
-    Rat.HeightOneSpectrum.natGenerator (padicPlace p) = p := by
-  show (Rat.HeightOneSpectrum.primesEquiv (padicPlace p) : ℕ) = p
-  rw [padicPlace, Equiv.apply_symm_apply]
-
 theorem natCast_mem_asIdeal_iff (v : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
     ((n : ℕ) : 𝓞 ℚ) ∈ v.asIdeal ↔ Rat.HeightOneSpectrum.natGenerator v ∣ n := by
   rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,

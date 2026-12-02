@@ -153,10 +153,6 @@ def goodIdeal {n : ℕ} (r c : Fin n → B) : Ideal B where
     · simp only [smul_eq_mul, mul_assoc, hu, Finset.mul_sum]
       exact Finset.sum_congr rfl fun l _ => by ring
 
-lemma mem_goodIdeal_iff {n : ℕ} (r c : Fin n → B) (u : B) :
-    u ∈ goodIdeal r c ↔ ∃ d : Fin n → Fin n → B, IsAlt d ∧ ∀ j, u * c j = ∑ l, r l * d j l :=
-  Iff.rfl
-
 lemma self_mem_goodIdeal {n : ℕ} (r c : Fin n → B) (hc : ∑ j, r j * c j = 0) (l : Fin n) :
     r l ∈ goodIdeal r c := by
   classical

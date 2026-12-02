@@ -38,9 +38,6 @@ section Generic
 
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-theorem isUnitaryChar_one : IsUnitaryChar R K (1 : (AdeleRing R K)ˣ →* ℂˣ) := by
-  intro x; simp
-
 theorem isInducedSection_finset_sum {ι : Type*} (t : Finset ι) {χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ}
     (c : ι → ℂ) (f : ι → AdelicGL2 R K → ℂ) (hf : ∀ i ∈ t, IsInducedSection R K χ₁ χ₂ (f i)) :
     IsInducedSection R K χ₁ χ₂ (fun x => ∑ i ∈ t, c i * f i x) := by
@@ -447,11 +444,6 @@ theorem isK_mul {k k' : AdelicGL2 (𝓞 F) F} (hk : IsK F k) (hk' : IsK F k') : 
   refine ⟨?_, fun w => ?_⟩
   · rw [map_mul]; exact (finiteIntegralGL2 (𝓞 F) F).mul_mem hk.1 hk'.1
   · rw [map_mul, map_mul]; exact (hk.2 w).mul (hk'.2 w)
-
-theorem isK_one : IsK F 1 := by
-  refine ⟨?_, fun w => ?_⟩
-  · rw [map_one]; exact (finiteIntegralGL2 (𝓞 F) F).one_mem
-  · rw [map_one, map_one]; exact isRowIsometry_one
 
 theorem eq_of_isInducedSection_of_eqOn_K {χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
     {f f' : AdelicGL2 (𝓞 F) F → ℂ}

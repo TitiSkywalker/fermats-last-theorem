@@ -49,11 +49,6 @@ theorem min_ord_le_ord_add {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (hfg : f + g 
   · have h2 := (WithZero.log_le_log (v.adicValuation_ne_zero hfg) (v.adicValuation_ne_zero hg)).mpr h'
     exact (min_le_right _ _).trans (neg_le_neg h2)
 
-theorem ord_add_pos {f g : F} (hf : 0 < v.ord f) (hg : 0 < v.ord g) (hfg : f + g ≠ 0) : 0 < v.ord (f + g) := by
-  have hf0 : f ≠ 0 := by rintro rfl; rw [Place.ord_zero] at hf; exact lt_irrefl 0 hf
-  have hg0 : g ≠ 0 := by rintro rfl; rw [Place.ord_zero] at hg; exact lt_irrefl 0 hg
-  exact lt_of_lt_of_le (lt_min hf hg) (min_ord_le_ord_add v hf0 hg0 hfg)
-
 theorem ord_neg' (f : F) : v.ord (-f) = v.ord f := by
   change -(WithZero.log (v.adicValuation (-f))) = -(WithZero.log (v.adicValuation f))
   rw [Valuation.map_neg]
@@ -66,22 +61,6 @@ theorem ord_algebraMap_eq_zero {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c)
   obtain ⟨u, hu⟩ := hu
   have h := v.ord_coe_unit u
   rwa [hu] at h
-
-theorem algebraMap_eq_of_ord_sub_pos (g : F) {a a' : K} (h : 0 < v.ord (g - algebraMap K F a))
-    (h' : 0 < v.ord (g - algebraMap K F a')) : a = a' := by
-  by_contra hne
-  have hd : algebraMap K F (a' - a) ≠ 0 :=
-    (_root_.map_ne_zero _).mpr (sub_ne_zero.mpr (Ne.symm hne))
-  have heq : (g - algebraMap K F a) + (-(g - algebraMap K F a')) = algebraMap K F (a' - a) := by
-    rw [map_sub]; ring
-  have hpos := ord_add_pos v h (by rw [ord_neg']; exact h') (by rw [heq]; exact hd)
-  rw [heq, ord_algebraMap_eq_zero v (sub_ne_zero.mpr (Ne.symm hne))] at hpos
-  exact lt_irrefl 0 hpos
-
-theorem ord_const_mul_pos {c : K} (hc : c ≠ 0) {f : F} (hf : 0 < v.ord f) : 0 < v.ord (algebraMap K F c * f) := by
-  have hf0 : f ≠ 0 := by rintro rfl; rw [Place.ord_zero] at hf; exact lt_irrefl 0 hf
-  rw [v.ord_mul ((_root_.map_ne_zero _).mpr hc) hf0, ord_algebraMap_eq_zero v hc, zero_add]
-  exact hf
 
 end GaussPencil.B6
 
@@ -278,14 +257,6 @@ theorem transcendental_gLine : Transcendental (AlgebraicClosure ℚ) (gLine (q :
   Place.transcendental_of_ord_ne_zero (cuspZeroBar (1 * q))
     (by rw [ord_cuspZeroBar_gLine c hc0]; exact neg_ne_zero.mpr (by exact_mod_cast (Fact.out : q.Prime).ne_zero))
 
-include hc0 in
-theorem finiteDimensional_adjoin_gLine :
-    FiniteDimensional ↥(IntermediateField.adjoin (AlgebraicClosure ℚ) ({gLine (q := q) c} : Set ↥(modularFunctionFieldBar (1 * q))))
-      (modularFunctionFieldBar (1 * q)) := by
-  obtain ⟨x, -, hfin⟩ := ModularCurve.exists_transcendental_finiteDimensional_modularFunctionFieldBar (1 * q)
-  haveI := hfin
-  exact AlgebraicCurve.finiteDimensional_adjoin_of_transcendental x (transcendental_gLine c hc0)
-
 end PencilLine
 
 end ModularCurve.PlaceSpecialization
@@ -359,9 +330,6 @@ scoped instance finiteDimensional_KLine :
 
 noncomputable def genLine : ↥(KLine (q := q) c) :=
   IntermediateField.AdjoinSimple.gen (AlgebraicClosure ℚ) (gLine (q := q) c)
-
-theorem coe_genLine :
-    ((genLine (q := q) c : ↥(KLine (q := q) c)) : ↥(modularFunctionFieldBar (1 * q))) = gLine (q := q) c := rfl
 
 theorem algebraMap_genLine :
     algebraMap ↥(KLine (q := q) c) ↥(modularFunctionFieldBar (1 * q)) (genLine (q := q) c) = gLine (q := q) c := rfl

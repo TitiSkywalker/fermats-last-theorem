@@ -228,9 +228,6 @@ theorem resPt_lift (χ₀ : C →ₐ[R] L) :
   intro c
   simp [resPt_apply, Algebra.TensorProduct.lift_tmul]
 
-theorem coe_resPt (η : S ⊗[R] C →ₐ[S] L) :
-    (resPt η : C →+* L) = (η : S ⊗[R] C →+* L).comp (Algebra.TensorProduct.includeRight.toRingHom : C →+* S ⊗[R] C) := rfl
-
 end CONV
 
 section QUOT
@@ -505,13 +502,6 @@ namespace T1Geom
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 
-noncomputable def bialgEquivBaseChange {R : Type*} [CommRing R] (S : Type*) [CommRing S] [Algebra R S]
-    {C D : Type*} [CommRing C] [CommRing D] [Bialgebra R C] [Bialgebra R D] (e : C ≃ₐc[R] D) :
-    S ⊗[R] C ≃ₐc[S] S ⊗[R] D :=
-  BialgEquiv.ofBijective (Bialgebra.TensorProduct.map (BialgHom.id S S) (e : C →ₐc[R] D)) (by
-    change Function.Bijective (Algebra.TensorProduct.congr (AlgEquiv.refl : S ≃ₐ[S] S) (e : C ≃ₐ[R] D))
-    exact (Algebra.TensorProduct.congr (AlgEquiv.refl : S ≃ₐ[S] S) (e : C ≃ₐ[R] D)).bijective)
-
 section RESIDUE
 
 variable {p : ℕ} [Fact p.Prime] {Pl : ValuationSubring (AlgebraicClosure ℚ)}
@@ -545,12 +535,6 @@ namespace N1a
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 
-theorem ringHom_eq_of_specMap_comp_eq {A B : Type} [CommRing A] [CommRing B] {Y : Scheme.{0}}
-    (ι : Spec (CommRingCat.of A) ⟶ Y) [Mono ι] (f g : A →+* B)
-    (h : Spec.map (CommRingCat.ofHom f) ≫ ι = Spec.map (CommRingCat.ofHom g) ≫ ι) : f = g := by
-  rw [cancel_mono] at h
-  simpa using congr_arg CommRingCat.Hom.hom (Spec.map_injective h)
-
 theorem specMap_ofHom_comp {X Y Z : Type} [CommRing X] [CommRing Y] [CommRing Z] (f : X →+* Y) (g : Y →+* Z) :
     Spec.map (CommRingCat.ofHom (g.comp f)) = Spec.map (CommRingCat.ofHom g) ≫ Spec.map (CommRingCat.ofHom f) := by
   rw [CommRingCat.ofHom_comp, Spec.map_comp]
@@ -568,67 +552,6 @@ variable {R : Type} [CommRing R] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.o
       Spec.map (CommRingCat.ofHom (algebraMap R B))),
     Spec.map (CommRingCat.ofHom ((PDivisibleGroup.Point.toAlgHom (x * y) : G.level w →ₐ[R] B) : G.level w →+* B)) ≫ ι =
       (L.mul (Spec.map (CommRingCat.ofHom (algebraMap R B))) ⟨_, hx⟩ ⟨_, hy⟩).1)
-
-def tautPt : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R (G.level w)))) f := ⟨ι, hιbase⟩
-
-noncomputable def univPt : G.Point (G.level w) w := PDivisibleGroup.Point.ofAlgHom (AlgHom.id R (G.level w))
-
-theorem specMap_univPt_pow (n : ℕ) :
-    Spec.map (CommRingCat.ofHom ((PDivisibleGroup.Point.toAlgHom (univPt G w ^ n) : G.level w →ₐ[R] G.level w) :
-      G.level w →+* G.level w)) = Spec.map (CommRingCat.ofHom (PDivisibleGroup.Hopf.nsmulAlgHom R (G.level w) n : G.level w →+* G.level w)) := by
-  rw [PDivisibleGroup.Point.toAlgHom_pow, univPt, PDivisibleGroup.Point.toAlgHom_ofAlgHom, AlgHom.id_comp]
-
-include hιmul in
-
-theorem nsmul_tautPt_val (n : ℕ) :
-    (L.nsmul _ (n + 1) (tautPt G w ι hιbase)).1 =
-      Spec.map (CommRingCat.ofHom (PDivisibleGroup.Hopf.nsmulAlgHom R (G.level w) (n + 1) : G.level w →+* G.level w)) ≫ ι := by
-  induction n with
-  | zero =>
-      rw [L.nsmul_one_apply, PDivisibleGroup.Hopf.nsmulAlgHom_one]
-      change ι = Spec.map (CommRingCat.ofHom (RingHom.id _)) ≫ ι
-      rw [CommRingCat.ofHom_id]; erw [Spec.map_id]; rw [Category.id_comp]
-  | succ n ih =>
-      rw [L.nsmul_succ]
-      have hover : ∀ m : ℕ, (Spec.map (CommRingCat.ofHom ((PDivisibleGroup.Point.toAlgHom (univPt G w ^ m) :
-          G.level w →ₐ[R] G.level w) : G.level w →+* G.level w)) ≫ ι) ≫ f =
-          Spec.map (CommRingCat.ofHom (algebraMap R (G.level w))) := by
-        intro m
-        rw [Category.assoc, hιbase, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-        congr 2
-        exact (PDivisibleGroup.Point.toAlgHom (univPt G w ^ m)).comp_algebraMap
-      have H := hιmul (G.level w) (univPt G w ^ (n + 1)) (univPt G w) (hover (n + 1)) (by simpa using hover 1)
-      rw [← pow_succ, specMap_univPt_pow] at H
-      rw [H]
-      have hid : Spec.map (CommRingCat.ofHom ((PDivisibleGroup.Point.toAlgHom (univPt G w) : G.level w →ₐ[R] G.level w) :
-          G.level w →+* G.level w)) = 𝟙 _ := by
-        rw [univPt, PDivisibleGroup.Point.toAlgHom_ofAlgHom]
-        change Spec.map (CommRingCat.ofHom (RingHom.id _)) = _
-        rw [CommRingCat.ofHom_id]; exact Spec.map_id _
-      congr 2
-      · apply Subtype.ext
-        show (L.nsmul _ (n + 1) (tautPt G w ι hιbase)).1 =
-          Spec.map (CommRingCat.ofHom ((PDivisibleGroup.Point.toAlgHom (univPt G w ^ (n + 1)) : G.level w →ₐ[R] G.level w) :
-            G.level w →+* G.level w)) ≫ ι
-        rw [ih, specMap_univPt_pow]
-      · apply Subtype.ext
-        show ι = Spec.map (CommRingCat.ofHom ((PDivisibleGroup.Point.toAlgHom (univPt G w) : G.level w →ₐ[R] G.level w) :
-            G.level w →+* G.level w)) ≫ ι
-        rw [hid, Category.id_comp]
-
-include hιbase hιmul in
-
-theorem comp_schemeNsmul (n : ℕ) :
-    ι ≫ L.schemeNsmul (n + 1) =
-      Spec.map (CommRingCat.ofHom (PDivisibleGroup.Hopf.nsmulAlgHom R (G.level w) (n + 1) : G.level w →+* G.level w)) ≫ ι := by
-  rw [← nsmul_tautPt_val L G w ι hιbase hιmul n, RelativeGroupLaw.schemeNsmul]
-  have hnat := L.nsmul_natural f (Spec.map (CommRingCat.ofHom (algebraMap R (G.level w)))) ι hιbase (n + 1)
-    RelativeGroupLaw.idPoint
-  have hpt : GoodReductionJacobian.schemeHomOverComp ι hιbase (RelativeGroupLaw.idPoint (f := f)) = tautPt G w ι hιbase :=
-    Subtype.ext (Category.comp_id ι)
-  rw [hpt] at hnat
-  rw [← hnat]
-  rfl
 
 end NSMUL
 p2m_reactivate "P2MW.S_ModularCurve_specMap_cokernel_comp_levelBaseChange_comp_abq_eq_one_of_finPtsWitness.T1Geom"
@@ -676,23 +599,6 @@ theorem specMap_one_comp (B : Type) [CommRing B] [Algebra R B] :
   rw [mul_eq_left] at HP
   exact congr_arg Subtype.val HP
 
-include hιbase hιmul in
-
-theorem comp_schemeNsmul_pow_eq_one [Fact p.Prime] :
-    ι ≫ L.schemeNsmul (p ^ w) = (ι ≫ f) ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  obtain ⟨n, hn⟩ : ∃ n, p ^ w = n + 1 := ⟨p ^ w - 1, (Nat.succ_pred_eq_of_pos (pow_pos (Nat.Prime.pos Fact.out) w)).symm⟩
-  rw [hn, comp_schemeNsmul L G w ι hιbase hιmul n, ← hn]
-
-  have hpow : (PDivisibleGroup.Hopf.nsmulAlgHom R (G.level w) (p ^ w) : G.level w →+* G.level w) =
-      ((PDivisibleGroup.Point.toAlgHom (1 : G.Point (G.level w) w) : G.level w →ₐ[R] G.level w) : G.level w →+* G.level w) := by
-    rw [G.nsmulAlgHom_pow_level w]
-    rfl
-  rw [hpow, specMap_one_comp L G w ι hιbase hιmul (G.level w), hιbase]
-  have := L.one_natural (𝟙 (Spec (CommRingCat.of R))) (Spec.map (CommRingCat.ofHom (algebraMap R (G.level w))))
-    (Spec.map (CommRingCat.ofHom (algebraMap R (G.level w)))) (Category.comp_id _)
-  rw [← this]
-  rfl
-
 end HOMPT
 p2m_reactivate "P2MW.S_ModularCurve_specMap_cokernel_comp_levelBaseChange_comp_abq_eq_one_of_finPtsWitness.T1Geom"
 
@@ -704,31 +610,6 @@ namespace N1a
 section CONV
 
 variable {R : Type} [CommRing R] {p h : ℕ} (G : PDivisibleGroup R p h) (w : ℕ)
-
-theorem toAlgHom_includeLeft_mul_includeRight :
-    PDivisibleGroup.Point.toAlgHom ((PDivisibleGroup.Point.ofAlgHom (Algebra.TensorProduct.includeLeft :
-        G.level w →ₐ[R] G.level w ⊗[R] G.level w) : G.Point (G.level w ⊗[R] G.level w) w) *
-      PDivisibleGroup.Point.ofAlgHom Algebra.TensorProduct.includeRight) =
-      Bialgebra.comulAlgHom R (G.level w) := by
-  apply AlgHom.ext
-  intro a
-  rw [PDivisibleGroup.Point.mul_apply, PDivisibleGroup.Point.toAlgHom_ofAlgHom, PDivisibleGroup.Point.toAlgHom_ofAlgHom,
-    Algebra.TensorProduct.lift_includeLeft_includeRight, Bialgebra.comulAlgHom_apply, AlgHom.id_apply]
-
-theorem toAlgHom_includeLeft_comp_mul_includeRight_comp {p' h' : ℕ} (G' : PDivisibleGroup R p' h') (w' : ℕ)
-    (ρ : G'.level w' →ₐ[R] G.level w) :
-    PDivisibleGroup.Point.toAlgHom ((PDivisibleGroup.Point.ofAlgHom ((Algebra.TensorProduct.includeLeft :
-        G.level w →ₐ[R] G.level w ⊗[R] G.level w).comp ρ) : G'.Point (G.level w ⊗[R] G.level w) w') *
-      PDivisibleGroup.Point.ofAlgHom ((Algebra.TensorProduct.includeRight : G.level w →ₐ[R] G.level w ⊗[R] G.level w).comp ρ)) =
-      (Algebra.TensorProduct.map ρ ρ).comp (Bialgebra.comulAlgHom R (G'.level w')) := by
-  apply AlgHom.ext
-  intro a
-  rw [PDivisibleGroup.Point.mul_apply, PDivisibleGroup.Point.toAlgHom_ofAlgHom, PDivisibleGroup.Point.toAlgHom_ofAlgHom,
-    AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
-  congr 1
-  apply Algebra.TensorProduct.ext'
-  intro x y
-  simp [Algebra.TensorProduct.lift_tmul]
 
 end CONV
 p2m_reactivate "P2MW.S_ModularCurve_specMap_cokernel_comp_levelBaseChange_comp_abq_eq_one_of_finPtsWitness.T1Geom"

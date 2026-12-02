@@ -35,15 +35,6 @@ theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
   rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
     ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
 
-theorem intCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℤ) :
-    (z : 𝓞 ℚ) ∈ w.asIdeal ↔ (Rat.HeightOneSpectrum.natGenerator w : ℤ) ∣ z := by
-  rw [Int.natCast_dvd, ← natCast_mem_asIdeal_iff]
-  rcases Int.natAbs_eq z with h | h
-  · conv_lhs => rw [h]
-    simp
-  · conv_lhs => rw [h]
-    simp
-
 theorem asIdeal_eq_span_natGenerator (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.asIdeal = Ideal.span {((Rat.HeightOneSpectrum.natGenerator w : ℕ) : 𝓞 ℚ)} := by
   set e := Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)
@@ -60,17 +51,6 @@ theorem valuation_natGenerator_self (w : HeightOneSpectrum (𝓞 ℚ)) :
     HeightOneSpectrum.valuation_of_algebraMap]
   refine HeightOneSpectrum.intValuation_singleton w ?_ (asIdeal_eq_span_natGenerator w)
   exact_mod_cast (Rat.HeightOneSpectrum.prime_natGenerator w).ne_zero
-
-theorem valuation_intCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℤ)
-    (hz : ¬ (Rat.HeightOneSpectrum.natGenerator w : ℤ) ∣ z) : w.valuation ℚ (z : ℚ) = 1 := by
-  rw [show (z : ℚ) = algebraMap (𝓞 ℚ) ℚ z from (map_intCast _ _).symm]
-  refine (HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w) (r := (z : 𝓞 ℚ))).2 ?_
-  rwa [intCast_mem_asIdeal_iff]
-
-theorem valuation_natCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ)
-    (hn : ¬ Rat.HeightOneSpectrum.natGenerator w ∣ n) : w.valuation ℚ (n : ℚ) = 1 := by
-  have := valuation_intCast_eq_one_of_not_dvd w n (by rwa [Int.natCast_dvd_natCast])
-  simpa using this
 
 theorem valued_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) :
     Valued.v (algebraMap ℚ (w.adicCompletion ℚ) r) = w.valuation ℚ r := by
@@ -110,53 +90,6 @@ theorem not_isSquare_of_valuation_odd (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.
   rw [map_mul, ← hs, ← WithZero.exp_add, WithZero.exp_inj] at hx
   obtain ⟨k, hk⟩ := hn
   omega
-
-theorem padic_isSquare_zmod_of_isSquare {p : ℕ} [Fact p.Prime] (u : ℤ) (hu : ¬ (p : ℤ) ∣ u)
-    (h : IsSquare ((u : ℚ) : ℚ_[p])) : IsSquare ((u : ℤ) : ZMod p) := by
-  obtain ⟨s, hs⟩ := h
-  have hcast : ((u : ℚ) : ℚ_[p]) = ((u : ℤ) : ℚ_[p]) := by push_cast; rfl
-  rw [hcast] at hs
-  have hu1 : ‖((u : ℤ) : ℚ_[p])‖ = 1 := by
-    have h1 : ‖((u : ℤ) : ℚ_[p])‖ ≤ 1 := Padic.norm_int_le_one u
-    have h2 : ¬ ‖((u : ℤ) : ℚ_[p])‖ < 1 := by rwa [Padic.norm_intCast_lt_one_iff]
-    push Not at h2
-    exact le_antisymm h1 h2
-  have hs1 : ‖s‖ = 1 := by
-    have hmul : ‖s‖ * ‖s‖ = 1 := by rw [← norm_mul, ← hs, hu1]
-    rcases mul_self_eq_one_iff.1 hmul with h | h
-    · exact h
-    · linarith [norm_nonneg s]
-  let S : ℤ_[p] := ⟨s, hs1.le⟩
-  have hS : ((u : ℤ) : ℤ_[p]) = S * S := by
-    apply Subtype.ext
-    rw [PadicInt.coe_intCast, PadicInt.coe_mul, hs]
-  have := congrArg (PadicInt.toZMod (p := p)) hS
-  rw [map_intCast, map_mul] at this
-  exact ⟨_, this⟩
-
-theorem isSquare_zmod_of_isSquare_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (u : ℤ)
-    (hu : ¬ (Rat.HeightOneSpectrum.natGenerator w : ℤ) ∣ u)
-    (h : IsSquare (algebraMap ℚ (w.adicCompletion ℚ) (u : ℚ))) :
-    IsSquare ((u : ℤ) : ZMod (Rat.HeightOneSpectrum.natGenerator w)) := by
-  haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.natGenerator w)) :=
-    ⟨Rat.HeightOneSpectrum.prime_natGenerator w⟩
-  haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) w : ℕ)) :=
-    ⟨Rat.HeightOneSpectrum.prime_natGenerator w⟩
-  let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv (R := 𝓞 ℚ) w
-  have h' : IsSquare (e (algebraMap ℚ (w.adicCompletion ℚ) (u : ℚ))) := h.map e
-  have he : e (algebraMap ℚ (w.adicCompletion ℚ) (u : ℚ)) =
-      ((u : ℚ) : ℚ_[(Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) w : ℕ)]) := by
-    rw [AlgHomClass.commutes]
-    simp
-  rw [he] at h'
-  exact padic_isSquare_zmod_of_isSquare u hu h'
-
-theorem isSquare_of_isSquare_sq_mul {K : Type*} [Field K] {s r : K} (hs : s ≠ 0)
-    (h : IsSquare (s ^ 2 * r)) : IsSquare r := by
-  obtain ⟨t, ht⟩ := h
-  refine ⟨t / s, ?_⟩
-  field_simp
-  linear_combination ht
 
 end NonSquare
 
@@ -349,29 +282,6 @@ theorem real_repr (hind : 0 < a ∨ 0 < b) (ha : a ≠ 0) (hb : b ≠ 0) (c : �
         exact sx (div_nonneg hc.le (by linarith))
       · have : (0 : ℝ) < a := by exact_mod_cast ha'
         exact sz (div_nonneg hc.le (mul_pos this hb'').le)
-
-theorem exists_nrd_eq_of_forall_not_isSquare {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime]
-    (hB : QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt a b q q') (c : ℚ) (hc : c ≠ 0)
-    (hns : ∀ v : HeightOneSpectrum (𝓞 ℚ), ((q : 𝓞 ℚ) ∈ v.asIdeal ∨ (q' : 𝓞 ℚ) ∈ v.asIdeal) →
-      ¬ IsSquare (-(algebraMap ℚ (v.adicCompletion ℚ) c))) :
-    ∃ γ : ℍ[ℚ, a, b], QuaternionAlgebra.nrd γ = c := by
-  have hqP : q.Prime := Fact.out
-  obtain ⟨ha0, hb0⟩ := ne_zero_and_ne_zero_of_forall_isUnit (a := a) (b := b) (place q hqP)
-    ((hB.2 (place q hqP)).2 (Or.inl (natCast_mem_asIdeal_place q hqP)))
-  have hv : ∀ v : HeightOneSpectrum (𝓞 ℚ), ∃ x y z : v.adicCompletion ℚ,
-      -(algebraMap ℚ (v.adicCompletion ℚ) a) * x ^ 2 - (algebraMap ℚ (v.adicCompletion ℚ) b) * y ^ 2
-        + (algebraMap ℚ (v.adicCompletion ℚ) a) * (algebraMap ℚ (v.adicCompletion ℚ) b) * z ^ 2
-        = algebraMap ℚ (v.adicCompletion ℚ) c := by
-    intro v
-    by_cases hram : (q : 𝓞 ℚ) ∈ v.asIdeal ∨ (q' : 𝓞 ℚ) ∈ v.asIdeal
-    · have hdiv := (hB.2 v).2 hram
-      exact QuadraticForm.exists_ternary_pureNrd_eq_adicCompletion_of_not_isSquare_neg_of_not_split a b ha0 hb0
-        v (not_nonempty_algEquiv_matrix_of_forall_isUnit v hdiv) _ (hns v hram)
-    · exact exists_pureNrd_eq_of_not_forall_isUnit ha0 hb0 v (fun h => hram ((hB.2 v).1 h)) _
-  have hR := real_repr hB.1 ha0 hb0 c
-  obtain ⟨x, y, z, hxyz⟩ :=
-    QuadraticForm.exists_rat_ternary_pureNrd_eq_of_forall_adicCompletion_of_real a b ha0 hb0 c hc hv hR
-  exact ⟨⟨0, x, y, z⟩, by rw [QuaternionAlgebra.nrd_mk]; linear_combination hxyz⟩
 
 theorem not_isSquare_neg_algebraMap_of_odd (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (n : ℤ) (hn : Odd n)
     (h : w.valuation ℚ c = WithZero.exp n) : ¬ IsSquare (-(algebraMap ℚ (w.adicCompletion ℚ) c)) := by

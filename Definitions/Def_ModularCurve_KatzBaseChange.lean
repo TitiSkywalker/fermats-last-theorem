@@ -49,16 +49,6 @@ def baseChange (g : KatzModularForm R₀ k) (R₁ : Type u) [CommRing R₁] [Alg
 
 variable (R₁ : Type u) [CommRing R₁] [Algebra R₀ R₁]
 
-theorem baseChange_toFun' (g : KatzModularForm R₀ k) {A : Type u} [CommRing A] [Algebra R₁ A]
-    (W : WeierstrassCurve A) (hW : IsUnit W.Δ) :
-    (g.baseChange R₁).toFun W hW =
-      @KatzModularForm.toFun R₀ _ k g A _ (algebraThrough R₀ R₁ A) W hW := rfl
-
-theorem baseChange_toFun (g : KatzModularForm R₀ k) {A : Type u} [CommRing A] [Algebra R₀ A]
-    [Algebra R₁ A] [IsScalarTower R₀ R₁ A] (W : WeierstrassCurve A) (hW : IsUnit W.Δ) :
-    (g.baseChange R₁).toFun W hW = g.toFun W hW := by
-  rw [baseChange_toFun', algebraThrough_eq R₀ R₁ A]
-
 @[simp] theorem baseChange_zero : (0 : KatzModularForm R₀ k).baseChange R₁ = 0 := rfl
 
 @[simp] theorem baseChange_add (g h : KatzModularForm R₀ k) :
@@ -147,15 +137,6 @@ theorem DependsOnlyOnSndLine.baseChange {F : KatzLevelPForm R₀ p k} (h : F.Dep
   fun A _ _ W hW D D' hD hD' hQ =>
     @h A _ (algebraThrough R₀ R₁ A) W hW D D' hD hD' hQ
 
-theorem DependsOnlyOnLines.baseChange {F : KatzLevelPForm R₀ p k} (h : F.DependsOnlyOnLines) :
-    (F.baseChange R₁).DependsOnlyOnLines :=
-  fun A _ _ W hW D D' hD hD' hP hQ =>
-    @h A _ (algebraThrough R₀ R₁ A) W hW D D' hD hD' hP hQ
-
-theorem SwapInvariant.baseChange {F : KatzLevelPForm R₀ p k} (h : F.SwapInvariant) :
-    (F.baseChange R₁).SwapInvariant :=
-  fun A _ _ W hW D hD => @h A _ (algebraThrough R₀ R₁ A) W hW D hD
-
 end KatzLevelPForm
 
 namespace KatzGamma0Form
@@ -193,12 +174,6 @@ end ModularCurve
 namespace KatzModularForm
 
 variable {R₀ : Type u} [CommRing R₀] {k : ℤ} (R₁ : Type u) [CommRing R₁] [Algebra R₀ R₁]
-
-theorem pullbackLevelP_baseChange (g : KatzModularForm R₀ k) (p : ℕ) :
-    (g.baseChange R₁).pullbackLevelP p = (g.pullbackLevelP p).baseChange R₁ := rfl
-
-theorem pullbackGamma0_baseChange (g : KatzModularForm R₀ k) (p : ℕ) :
-    (g.baseChange R₁).pullbackGamma0 p = (g.pullbackGamma0 p).baseChange R₁ := rfl
 
 end KatzModularForm
 

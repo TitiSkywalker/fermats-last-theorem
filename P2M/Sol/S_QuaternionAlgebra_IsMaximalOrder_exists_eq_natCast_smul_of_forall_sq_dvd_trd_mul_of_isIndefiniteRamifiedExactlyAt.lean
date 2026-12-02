@@ -21,18 +21,6 @@ open QuaternionAlgebra
 
 variable {a b : ℚ}
 
-theorem trd_add' (x y : ℍ[ℚ, a, b]) : trd (x + y) = trd x + trd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_add_mk, trd_mk]
-  ring
-
-theorem trd_zero' : trd (0 : ℍ[ℚ, a, b]) = 0 := by
-  simp [trd]
-
-theorem trd_one' : trd (1 : ℍ[ℚ, a, b]) = 2 := by
-  simp [trd]
-
 theorem trd_smul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd (c • x) = c * trd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   simp only [QuaternionAlgebra.smul_mk, trd_mk, smul_eq_mul]
@@ -40,12 +28,6 @@ theorem trd_smul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd (c • x) = c * trd x := 
 
 theorem trd_zsmul' (n : ℤ) (x : ℍ[ℚ, a, b]) : trd (n • x) = (n : ℚ) * trd x := by
   rw [← Int.cast_smul_eq_zsmul ℚ, trd_smul']
-
-theorem trd_mul_comm' (x y : ℍ[ℚ, a, b]) : trd (x * y) = trd (y * x) := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, trd_mk]
-  ring
 
 theorem trd_coe_mul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd ((c : ℍ[ℚ, a, b]) * x) = c * trd x := by
   rw [QuaternionAlgebra.coe_mul_eq_smul, trd_smul']

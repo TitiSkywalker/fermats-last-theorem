@@ -174,9 +174,6 @@ variable {B : Type} [CommRing B] {C : Type} [CommRing C] [Algebra B C]
 
 def ap (n : ℕ) (ψ : Series B) (x : Fin 2 → C) : Fin 2 → C := fun i => MvFormalGroup.nilEval n (ψ i) x
 
-theorem ap_apply (n : ℕ) (ψ : Series B) (x : Fin 2 → C) (i : Fin 2) :
-    ap n ψ x i = MvFormalGroup.nilEval n (ψ i) x := rfl
-
 variable (J : Ideal C) (n : ℕ)
 
 theorem ap_mem (ψ : Series B) (hψ : ∀ i, constantCoeff (ψ i) = 0) (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) (i : Fin 2) :

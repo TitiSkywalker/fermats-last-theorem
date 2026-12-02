@@ -86,10 +86,6 @@ theorem sum_single_apply_eq_zero' {γ ι : Type*} [Fintype ι] (Q : ι → γ) (
 theorem degFM (V : Place (AlgebraicClosure ℚ) FM) : V.deg = 1 := ModularCurve.place_deg_eq_one_laurentBaseChange_qExpFunctionFieldC
     (AlgebraicClosure ℚ) (CohCarrier.GammaH M H) (ModularCurve.translation_mem_GammaH M H) (xHFunctionField M H) rfl V
 
-theorem exists_divisor_degree_eq_zero {f : FM} (hf : f ≠ 0) :
-    ∃ Df : Divisor (AlgebraicClosure ℚ) FM, (∀ V, Df V = V.ord f) ∧ Df.degree = 0 :=
-  (ModularCurve.hasPrincipalDivisors_xHFunctionFieldBar M H).exists_divisor f hf
-
 theorem isGoodDiv_and_glueData_eq_zero_of_reduce_eq
     (Psp : JHPlaceSpecialization p M H hpM A)
     (α β : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral) (hβ : β.IsIntegral) (δ : Place κ Fb → Place κ Fb)

@@ -52,44 +52,6 @@ theorem exists_notMem_mul_eq_zero (𝔪 : Ideal A) (h𝔪 : 𝔪.IsMaximal) :
 
 variable (ρ : A →ₐ[K] Module.End K V)
 
-omit [Module.Finite K A] in
-theorem exists_forall_mem_apply_eq_zero_of_pow (𝔪 : Ideal A) :
-    ∀ (j : ℕ) (w : V), w ≠ 0 → (∀ T ∈ 𝔪 ^ j, ρ T w = 0) →
-      ∃ u : V, u ≠ 0 ∧ ∀ S ∈ 𝔪, ρ S u = 0 := by
-  intro j
-  induction j with
-  | zero =>
-    intro w hw hjw
-    refine absurd ?_ hw
-    simpa using hjw 1 (by simp)
-  | succ j ih =>
-    intro w hw hjw
-    by_cases hsoc : ∀ S ∈ 𝔪, ρ S w = 0
-    · exact ⟨w, hw, hsoc⟩
-    · obtain ⟨S, hS⟩ := not_forall.mp hsoc
-      obtain ⟨hS𝔪, hSw⟩ := _root_.not_imp.mp hS
-      refine ih (ρ S w) hSw fun T hT => ?_
-      have hTS : T * S ∈ 𝔪 ^ (j + 1) := by
-        rw [pow_succ]
-        exact Ideal.mul_mem_mul hT hS𝔪
-      have hcomp : ρ T (ρ S w) = ρ (T * S) w := by rw [map_mul]; rfl
-      rw [hcomp]
-      exact hjw _ hTS
-
-theorem exists_forall_mem_apply_eq_zero (hρ : Function.Injective ρ)
-    (𝔪 : Ideal A) (h𝔪 : 𝔪.IsMaximal) :
-    ∃ v : V, v ≠ 0 ∧ ∀ T ∈ 𝔪, ρ T v = 0 := by
-  obtain ⟨ε, n, _, hε𝔪, hε⟩ := exists_notMem_mul_eq_zero (K := K) 𝔪 h𝔪
-  have hε0 : ε ≠ 0 := fun h => hε𝔪 (h ▸ 𝔪.zero_mem)
-  have hρε : ρ ε ≠ 0 := fun h => hε0 (hρ (by rw [h, map_zero]))
-  obtain ⟨v, hv⟩ : ∃ v : V, ρ ε v ≠ 0 := by
-    by_contra h
-    exact hρε (LinearMap.ext fun v => not_not.mp fun hv => h ⟨v, hv⟩)
-  refine exists_forall_mem_apply_eq_zero_of_pow ρ 𝔪 n (ρ ε v) hv fun T hT => ?_
-  have hcomp : ρ T (ρ ε v) = ρ (T * ε) v := by rw [map_mul]; rfl
-  rw [hcomp, mul_comm, hε T hT, map_zero]
-  rfl
-
 end Socle
 
 open CuspForm ModularForm ModularFormClass
@@ -229,28 +191,6 @@ theorem exists_isNormalizedEigenform_smul_eq
     rw [ModularForm.coeffHeckeU_apply, one_mul, hf1, mul_one] at hc1
     rw [hc, ← hc1]
 
-theorem exists_isNormalizedEigenform_of_isMaximal (𝔪 : Ideal (fullC N)) (h𝔪 : 𝔪.IsMaximal) :
-    ∃ f : S2 N, f.IsNormalizedEigenform ∧ ∀ T ∈ 𝔪, ((fullC N).val T) f = 0 := by
-  obtain ⟨g, hg0, hg⟩ := exists_forall_mem_apply_eq_zero (K := ℂ) (fullC N).val Subtype.val_injective 𝔪 h𝔪
-  have heigen : ∀ T : fullC N, ∃ c : ℂ, ((fullC N).val T) g = c • g := by
-    intro T
-    obtain ⟨c, hc⟩ := exists_sub_algebraMap_mem 𝔪 h𝔪 T
-    refine ⟨c, ?_⟩
-    have h0 : ((fullC N).val (T - algebraMap ℂ (fullC N) c)) g = 0 := hg _ hc
-    rw [map_sub, AlgHom.commutes, LinearMap.sub_apply, sub_eq_zero, Module.algebraMap_end_apply] at h0
-    exact h0
-  have hTgen : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N), ∃ c : ℂ, CuspForm.heckeTLin 2 hℓ hℓN g = c • g := by
-    intro ℓ hℓ hℓN
-    exact heigen ⟨CuspForm.heckeTLin 2 hℓ hℓN, Algebra.subset_adjoin
-      (CuspForm.heckeTLin_mem_heckeGenerators hℓ hℓN (by simp))⟩
-  have hUgen : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N), ∃ c : ℂ, CuspForm.heckeULin 2 hℓN g = c • g := by
-    intro ℓ hℓ hℓN
-    exact heigen ⟨CuspForm.heckeULin 2 hℓN, Algebra.subset_adjoin
-      (CuspForm.heckeULin_mem_heckeGenerators hℓ hℓN (by simp))⟩
-  obtain ⟨f, hf, a, ha0, hfa⟩ := exists_isNormalizedEigenform_smul_eq hTgen hUgen hg0
-  refine ⟨f, hf, fun T hT => ?_⟩
-  rw [hfa, map_smul, hg T hT, smul_zero]
-
 theorem coe_mem_fullC (S : Set ℕ) (t : CuspForm.heckeAlgebra N 2 S) :
     (t : Module.End ℂ (S2 N)) ∈ fullC N := by
   have hle : CuspForm.heckeAlgebra N 2 S ≤ (fullC N).restrictScalars ℤ := by
@@ -258,26 +198,6 @@ theorem coe_mem_fullC (S : Set ℕ) (t : CuspForm.heckeAlgebra N 2 S) :
     intro T hT
     exact Algebra.subset_adjoin (CuspForm.heckeGenerators_mono (Set.empty_subset S) hT)
   exact hle t.2
-
-theorem isNilpotent_of_forall_apply_eq_zero
-    (F : ∀ 𝔪 : Ideal (fullC N), 𝔪.IsMaximal → S2 N)
-    (hF0 : ∀ 𝔪 h𝔪, F 𝔪 h𝔪 ≠ 0)
-    (hF : ∀ 𝔪 h𝔪, ∀ T ∈ 𝔪, ((fullC N).val T) (F 𝔪 h𝔪) = 0)
-    (x : fullC N) (hx : ∀ 𝔪 h𝔪, ((fullC N).val x) (F 𝔪 h𝔪) = 0) :
-    IsNilpotent x := by
-  haveI : IsArtinianRing (fullC N) := IsArtinianRing.of_finite ℂ _
-  rw [← mem_nilradical, nilradical_eq_sInf]
-  refine Submodule.mem_sInf.mpr fun 𝔮 h𝔮 => ?_
-  haveI : Ideal.IsPrime 𝔮 := h𝔮
-  have h𝔮max : Ideal.IsMaximal 𝔮 := IsArtinianRing.isMaximal_of_isPrime 𝔮
-  by_contra hx𝔮
-  obtain ⟨z, m, hm, hzm⟩ := h𝔮max.exists_inv hx𝔮
-  have happ : ((fullC N).val (z * x + m)) (F 𝔮 h𝔮max) = F 𝔮 h𝔮max := by
-    rw [hzm]
-    rfl
-  rw [map_add, map_mul, LinearMap.add_apply, Module.End.mul_apply, hx 𝔮 h𝔮max, map_zero,
-    zero_add, hF 𝔮 h𝔮max m hm] at happ
-  exact hF0 𝔮 h𝔮max happ.symm
 
 end Hecke
 p2m_reactivate "P2MW.S_CuspForm_exists_isNormalizedEigenform_mem_annihilator_le_of_isPrime.P2mS17SubspaceER.fullC"
@@ -353,10 +273,6 @@ def stableAnnihilator (W : Submodule ℂ (S2 N)) : Ideal (fullC N) where
     intro S T hT f hf
     simp only [Set.mem_setOf_eq] at hT
     rw [smul_eq_mul, map_mul, Module.End.mul_apply, hT f hf, map_zero]
-
-lemma mem_stableAnnihilator {W : Submodule ℂ (S2 N)} {T : fullC N} :
-    T ∈ stableAnnihilator W ↔ ∀ f ∈ W, ((fullC N).val T) f = 0 :=
-  Iff.rfl
 
 theorem fullC_stable_of_generators (W : Submodule ℂ (S2 N))
     (hWT : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N), ∀ f ∈ W, CuspForm.heckeTLin 2 hℓ hℓN f ∈ W)

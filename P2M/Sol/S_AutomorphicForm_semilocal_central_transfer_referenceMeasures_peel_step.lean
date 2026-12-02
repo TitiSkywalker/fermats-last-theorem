@@ -58,22 +58,6 @@ section Bridges
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] (σ : L ≃ₐ[K] L)
 
-theorem isTwistedSectionFnOn_iff (δ : GL (Fin 2) (L ⊗[K] A))
-    (τ' : @Measure (AutomorphicForm.twistedCentralizer K L A σ δ) (AutomorphicForm.twistedCentralizerBorel K L A σ δ))
-    (φ : GL (Fin 2) (L ⊗[K] A) → ℂ) (w : GL (Fin 2) (L ⊗[K] A) → ℝ) :
-    AutomorphicForm.IsTwistedSectionFnOn K L A σ δ τ' φ w ↔
-      IsSection (AutomorphicForm.sigmaGL K L A σ) δ τ' φ w :=
-  Iff.rfl
-
-theorem isTwistedOrbitalIntegralOn_iff
-    (μ : @Measure (GL (Fin 2) (L ⊗[K] A)) (AutomorphicForm.glBorelOf (L ⊗[K] A)))
-    (δ : GL (Fin 2) (L ⊗[K] A))
-    (τ' : @Measure (AutomorphicForm.twistedCentralizer K L A σ δ) (AutomorphicForm.twistedCentralizerBorel K L A σ δ))
-    (φ : GL (Fin 2) (L ⊗[K] A) → ℂ) (I' : ℂ) :
-    AutomorphicForm.IsTwistedOrbitalIntegralOn K L A σ μ δ τ' φ I' ↔
-      IsValue (AutomorphicForm.sigmaGL K L A σ) μ δ τ' φ I' :=
-  Iff.rfl
-
 end Bridges
 
 section Transport
@@ -177,8 +161,6 @@ variable {ι : Type} [DecidableEq ι] (G : ι → Type) [∀ j, Group (G j)] [�
 def piSplitEquiv : (∀ j, G j) ≃ₜ* G i₀ × (∀ j : {j // j ≠ i₀}, G j) :=
   { Homeomorph.piSplitAt i₀ G with map_mul' := fun _ _ => rfl }
 
-theorem piSplitEquiv_apply (x : ∀ j, G j) : piSplitEquiv G i₀ x = (x i₀, fun j : {j // j ≠ i₀} => x j) := rfl
-
 theorem piSplitEquiv_symm_apply_self (a : G i₀) (b : ∀ j : {j // j ≠ i₀}, G j) :
     (piSplitEquiv G i₀).symm (a, b) i₀ = a := by
   show (Equiv.piSplitAt i₀ G).symm (a, b) i₀ = a
@@ -216,9 +198,6 @@ def piTwist' : (∀ j : {j // j ≠ i₀}, G j) →* (∀ j : {j // j ≠ i₀},
 
 @[scoped simp] theorem piTwist'_apply (x : ∀ j : {j // j ≠ i₀}, G j) (j : {j // j ≠ i₀}) :
     piTwist' G i₀ θ x j = θ j (x j) := rfl
-
-theorem piSplitEquiv_twist (x : ∀ j, G j) :
-    piSplitEquiv G i₀ (piTwist G θ x) = ((θ i₀).prodMap (piTwist' G i₀ θ)) (piSplitEquiv G i₀ x) := rfl
 
 end PeelTwist
 
@@ -440,12 +419,6 @@ theorem locallyCompactSpace_gl [IsTopologicalRing A] [T2Space A] [LocallyCompact
     inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → A))
   exact Units.isClosedEmbedding_embedProduct.locallyCompactSpace
 
-theorem sigmaCompactSpace_gl [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A]
-    [SecondCountableTopology A] : SigmaCompactSpace (GL (Fin 2) A) := by
-  haveI := locallyCompactSpace_gl A
-  haveI := secondCountableTopology_gl A
-  exact sigmaCompactSpace_of_locallyCompact_secondCountable
-
 private theorem _root_.S30SemilocalCent.Carriers.OrbitalCarriers.isClosed_centralizer [IsTopologicalRing A] [T2Space A] (γ : GL (Fin 2) A) :
     IsClosed ((Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) : Subgroup (GL (Fin 2) A)) :
       Set (GL (Fin 2) A)) := by
@@ -467,19 +440,6 @@ section TwistedClosed
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A]
   (σ : L ≃ₐ[K] L)
-
-theorem isClosed_twistedCentralizer (hσc : Continuous (sigmaGL K L A σ))
-    (δ : GL (Fin 2) (L ⊗[K] A)) :
-    IsClosed ((twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A))) := by
-  haveI := isTopologicalRing_tensor K L A
-  haveI := t2Space_tensorGL K L A
-  have h : ((twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A))) = {t | t * δ * (sigmaGL K L A σ t)⁻¹ = δ} := by
-    ext t
-    exact mem_sigmaCentralizer_iff
-  rw [h]
-  exact isClosed_eq ((continuous_id.mul continuous_const).mul hσc.inv) continuous_const
 
 end TwistedClosed
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -516,31 +476,12 @@ theorem isInvInvariant_of_isHaarMeasure_of_isClosed (T : Subgroup G) (hT : IsClo
   haveI := regular_of_isHaarMeasure_of_isClosed T hT τ hτ
   exact Measure.IsHaarMeasure.isInvInvariant_of_regular τ
 
-omit [IsTopologicalGroup G] in
-theorem sfinite_of_isHaarMeasure_of_isClosed (T : Subgroup G) (hT : IsClosed (T : Set G))
-    (τ : @Measure T (borel T)) (hτ : @Measure.IsHaarMeasure T _ _ (borel T) τ) :
-    @SFinite T (borel T) τ := by
-  letI : MeasurableSpace T := borel T
-  haveI : BorelSpace T := ⟨rfl⟩
-  haveI : LocallyCompactSpace T := hT.locallyCompactSpace
-  haveI : SecondCountableTopology T := Topology.IsEmbedding.subtypeVal.secondCountableTopology
-  haveI : SigmaCompactSpace T := sigmaCompactSpace_of_locallyCompact_secondCountable
-  haveI := hτ
-  infer_instance
-
 end Torus
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
 section PiBorel
 
 variable (A : Type) [CommRing A] [TopologicalSpace A] [SecondCountableTopology A]
-
-theorem borelSpace_pi_gl (m : ℕ) :
-    @BorelSpace (Fin m → GL (Fin 2) A) _ (@MeasurableSpace.pi _ _ fun _ => glBorelOf A) := by
-  letI : MeasurableSpace (GL (Fin 2) A) := glBorelOf A
-  haveI := borelSpace_glBorelOf A
-  haveI := secondCountableTopology_gl A
-  infer_instance
 
 end PiBorel
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -563,14 +504,6 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Meas
 variable {ι : Type*} [Fintype ι] {H : ι → Type*} [∀ i, Group (H i)] [∀ i, TopologicalSpace (H i)]
   [∀ i, IsTopologicalGroup (H i)] [∀ i, MeasurableSpace (H i)] [∀ i, BorelSpace (H i)]
   [∀ i, LocallyCompactSpace (H i)] [∀ i, SecondCountableTopology (H i)]
-
-theorem exists_map_eq_smul_pi (μ : Measure G) [μ.IsHaarMeasure] (ν : ∀ i, Measure (H i))
-    [∀ i, (ν i).IsHaarMeasure] (Θ : G ≃* (∀ i, H i)) (hΘ : Continuous Θ) (hΘs : Continuous Θ.symm) :
-    ∃ c : NNReal, c ≠ 0 ∧ Measure.map Θ μ = c • Measure.pi ν := by
-  haveI : (Measure.map Θ μ).IsHaarMeasure := Θ.isHaarMeasure_map μ hΘ hΘs
-  exact ⟨Measure.haarScalarFactor (Measure.map Θ μ) (Measure.pi ν),
-    (Measure.haarScalarFactor_pos_of_isHaarMeasure _ _).ne',
-    Measure.isMulLeftInvariant_eq_smul _ _⟩
 
 end Generic
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -618,41 +551,12 @@ theorem continuous_toTensorGL : Continuous (toTensorGL K L A) := by
     rw [h]
     exact Units.continuous_coe_inv.matrix_map (continuous_algebraMap_tensor K L A)
 
-theorem measurable_toTensorGL :
-    @Measurable _ _ (glBorelOf A) (glBorelOf (L ⊗[K] A)) (toTensorGL K L A) := by
-  letI := glBorelOf A
-  letI := glBorelOf (L ⊗[K] A)
-  haveI := borelSpace_glBorelOf A
-  haveI := borelSpace_glBorelOf (L ⊗[K] A)
-  exact (continuous_toTensorGL K L A).measurable
-
-theorem measurableEmbedding_conj (y : GL (Fin 2) (L ⊗[K] A)) :
-    @MeasurableEmbedding _ _ (glBorelOf (L ⊗[K] A)) (glBorelOf (L ⊗[K] A))
-      (fun t : GL (Fin 2) (L ⊗[K] A) => y⁻¹ * t * y) := by
-  letI := glBorelOf (L ⊗[K] A)
-  haveI := borelSpace_glBorelOf (L ⊗[K] A)
-  haveI := isTopologicalGroup_tensorGL K L A
-  exact ((Homeomorph.mulLeft y⁻¹).trans (Homeomorph.mulRight y)).measurableEmbedding
-
 end Embed
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
 section Tori
 
 variable (A : Type) [CommRing A] [TopologicalSpace A]
-
-theorem measurableEmbedding_centralizer_val (γ : GL (Fin 2) A)
-    (hc : IsClosed ((Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) : Subgroup (GL (Fin 2) A)) :
-      Set (GL (Fin 2) A))) :
-    @MeasurableEmbedding _ _ (centralizerBorel A γ) (glBorelOf A)
-      ((↑) : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) → GL (Fin 2) A) := by
-  letI := glBorelOf A
-  letI := centralizerBorel A γ
-  haveI := borelSpace_glBorelOf A
-  haveI : BorelSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) := ⟨rfl⟩
-  have he : IsClosedEmbedding ((↑) : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) → GL (Fin 2) A) :=
-    hc.isClosedEmbedding_subtypeVal
-  exact he.measurableEmbedding
 
 end Tori
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -661,19 +565,6 @@ section TwistedTori
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] (σ : L ≃ₐ[K] L)
-
-theorem measurableEmbedding_twistedCentralizer_val (δ : GL (Fin 2) (L ⊗[K] A))
-    (hc : IsClosed ((twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A)))) :
-    @MeasurableEmbedding _ _ (twistedCentralizerBorel K L A σ δ) (glBorelOf (L ⊗[K] A))
-      ((↑) : twistedCentralizer K L A σ δ → GL (Fin 2) (L ⊗[K] A)) := by
-  letI := glBorelOf (L ⊗[K] A)
-  letI := twistedCentralizerBorel K L A σ δ
-  haveI := borelSpace_glBorelOf (L ⊗[K] A)
-  haveI : BorelSpace (twistedCentralizer K L A σ δ) := ⟨rfl⟩
-  have he : IsClosedEmbedding ((↑) : twistedCentralizer K L A σ δ → GL (Fin 2) (L ⊗[K] A)) :=
-    hc.isClosedEmbedding_subtypeVal
-  exact he.measurableEmbedding
 
 end TwistedTori
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -697,40 +588,6 @@ section Main
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A] (σ : L ≃ₐ[K] L)
-
-open AutomorphicForm in
-
-theorem map_conj_eq_map_val_of_coupled (γ : GL (Fin 2) A) (δ y : GL (Fin 2) (L ⊗[K] A))
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ))
-    (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ))
-    (hc : Coupled K L A σ γ δ y τ τ')
-    (ρ : GL (Fin 2) (L ⊗[K] A) → GL (Fin 2) A)
-    (hρ : @Measurable _ _ (glBorelOf (L ⊗[K] A)) (glBorelOf A) ρ)
-    (hρi : ∀ s : GL (Fin 2) A, ρ (toTensorGL K L A s) = s)
-    (hρy : ∀ g, ρ (y⁻¹ * g * y) = (ρ y)⁻¹ * ρ g * ρ y)
-    (hval' : @Measurable _ _ (twistedCentralizerBorel K L A σ δ) (glBorelOf (L ⊗[K] A))
-      (fun t : twistedCentralizer K L A σ δ => (t : GL (Fin 2) (L ⊗[K] A))))
-    (hval : @Measurable _ _ (centralizerBorel A γ) (glBorelOf A)
-      (fun s : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) => (s : GL (Fin 2) A)))
-    (htor : @Measurable _ _ (glBorelOf A) (glBorelOf (L ⊗[K] A)) (toTensorGL K L A)) :
-    @Measure.map _ _ (twistedCentralizerBorel K L A σ δ) (glBorelOf A)
-        (fun t : twistedCentralizer K L A σ δ => (ρ y)⁻¹ * ρ (t : GL (Fin 2) (L ⊗[K] A)) * ρ y) τ' =
-      @Measure.map _ _ (centralizerBorel A γ) (glBorelOf A)
-        (fun s : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) => (s : GL (Fin 2) A)) τ := by
-  letI := glBorelOf (L ⊗[K] A)
-  letI := glBorelOf A
-  letI := centralizerBorel A γ
-  letI := twistedCentralizerBorel K L A σ δ
-  haveI : BorelSpace (GL (Fin 2) (L ⊗[K] A)) := borelSpace_glBorelOf (L ⊗[K] A)
-  haveI := isTopologicalGroup_tensorGL K L A
-  have hconj : Measurable (fun t : twistedCentralizer K L A σ δ => y⁻¹ * (t : GL (Fin 2) (L ⊗[K] A)) * y) :=
-    (hval'.const_mul y⁻¹).mul_const y
-  dsimp only [Coupled] at hc
-  have h := congrArg (Measure.map ρ) hc
-  have hts : Measurable (fun s : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) =>
-      toTensorGL K L A (s : GL (Fin 2) A)) := htor.comp hval
-  rw [Measure.map_map hρ hconj, Measure.map_map hρ hts] at h
-  convert h using 2 <;> funext t <;> simp only [Function.comp_def, hρy, hρi]
 
 end Main
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -809,21 +666,6 @@ namespace Cutoff
 variable {G : Type} [TopologicalSpace G] [T2Space G] [SecondCountableTopology G] [MeasurableSpace G]
   [OpensMeasurableSpace G] (μ : Measure G)
 
-theorem exists_cutoff {n : ℕ} (Φ : (Fin (n + 1) → G) → ℂ) (hc : HasCompactSupport Φ)
-    [IsFiniteMeasureOnCompacts (Measure.pi fun _ : Fin n => μ)] :
-    ∃ β : (Fin n → G) → ℝ, (∀ c, 0 ≤ β c) ∧ Measurable β ∧
-      Integrable β (Measure.pi fun _ => μ) ∧ ∀ c h, Φ (Fin.snoc c h) ≠ 0 → β c = 1 := by
-  set S : Set (Fin n → G) := (fun x : Fin (n + 1) → G => (Fin.init x : Fin n → G)) '' tsupport Φ
-    with hS_def
-  have hScompact : IsCompact S := hc.image (continuous_pi fun i => continuous_apply _)
-  have hSm : MeasurableSet S := hScompact.isClosed.measurableSet
-  refine ⟨S.indicator fun _ => (1 : ℝ), fun c => Set.indicator_nonneg (fun _ _ => zero_le_one) c,
-    measurable_const.indicator hSm, ?_, fun c h hne => ?_⟩
-  · rw [integrable_indicator_iff hSm]
-    exact integrableOn_const hScompact.measure_lt_top.ne
-  · have hcS : c ∈ S := ⟨Fin.snoc c h, subset_tsupport Φ hne, Fin.init_snoc _ _⟩
-    exact Set.indicator_of_mem hcS _
-
 end Cutoff
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
@@ -869,24 +711,6 @@ theorem integral_map_centEquiv (γ : G) (τ : @Measure (Subgroup.centralizer ({�
   have hmap : @Measure.map _ _ (borel _) (borel _) (centEquiv γ) τ =
       Measure.map ((centEquiv γ).toHomeomorph.toMeasurableEquiv) τ := rfl
   rw [hmap, integral_map_equiv]
-  rfl
-
-theorem map_comp_coe_centEquiv {X : Type} [MeasurableSpace X] (γ : G)
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set G)) (borel _)) (f : G → X) (hf : Measurable[borel G] f) :
-    @Measure.map _ _ (borel _) _ (fun t : sigmaCentralizer (MonoidHom.id G) γ => f (t : G))
-        (@Measure.map _ _ (borel _) (borel _) (centEquiv γ) τ) =
-      @Measure.map _ _ (borel _) _ (fun s : Subgroup.centralizer ({γ} : Set G) => f (s : G)) τ := by
-  letI : MeasurableSpace G := borel G
-  haveI : BorelSpace G := ⟨rfl⟩
-  letI : MeasurableSpace (Subgroup.centralizer ({γ} : Set G)) := borel _
-  haveI : BorelSpace (Subgroup.centralizer ({γ} : Set G)) := ⟨rfl⟩
-  letI : MeasurableSpace (sigmaCentralizer (MonoidHom.id G) γ) := borel _
-  haveI : BorelSpace (sigmaCentralizer (MonoidHom.id G) γ) := ⟨rfl⟩
-  have h1 : Measurable (fun t : sigmaCentralizer (MonoidHom.id G) γ => f (t : G)) :=
-    hf.comp continuous_subtype_val.measurable
-  have h2 : Measurable (centEquiv γ : Subgroup.centralizer ({γ} : Set G) → sigmaCentralizer (MonoidHom.id G) γ) :=
-    (centEquiv γ).continuous.measurable
-  rw [Measure.map_map h1 h2]
   rfl
 
 variable [IsTopologicalGroup G]
@@ -936,80 +760,6 @@ section ClosedEmb
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A]
 
-omit [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A] in
-theorem rightActions_smul_tmul (a : A) (x : L) (b : A) : a • (x ⊗ₜ[K] b : L ⊗[K] A) = x ⊗ₜ (a * b) := by
-  simp only [TensorProduct.RightActions.smul_def, TensorProduct.comm_tmul]
-  rw [TensorProduct.smul_tmul']
-  simp only [smul_eq_mul, TensorProduct.comm_symm_tmul]
-
-theorem exists_continuous_leftInverse_algebraMap_tensor :
-    ∃ r : L ⊗[K] A → A, Continuous r ∧ Function.LeftInverse r (algebraMap A (L ⊗[K] A)) := by
-  have hinj : Function.Injective (Algebra.linearMap K L) := (algebraMap K L).injective
-  obtain ⟨ℓ, hℓ⟩ := LinearMap.exists_leftInverse_of_injective (Algebra.linearMap K L) (LinearMap.ker_eq_bot.2 hinj)
-  have hℓ1 : ℓ 1 = 1 := by
-    have := LinearMap.congr_fun hℓ (1 : K)
-    simpa using this
-  let r₀ : L ⊗[K] A →ₗ[K] A := (TensorProduct.lid K A).toLinearMap ∘ₗ TensorProduct.map ℓ LinearMap.id
-  have hr₀ : ∀ (x : L) (a : A), r₀ (x ⊗ₜ a) = ℓ x • a := fun x a => by
-    simp [r₀, TensorProduct.map_tmul, TensorProduct.lid_tmul]
-
-  let r : L ⊗[K] A →ₗ[A] A :=
-    { toFun := r₀
-      map_add' := fun x y => map_add r₀ x y
-      map_smul' := fun a z => by
-        rw [RingHom.id_apply]
-        induction z with
-        | zero => rw [smul_zero, map_zero, smul_zero]
-        | tmul x b => rw [rightActions_smul_tmul K L A, hr₀, hr₀, smul_eq_mul, Algebra.smul_def, Algebra.smul_def,
-            mul_left_comm]
-        | add y w hy hw => rw [smul_add, map_add, map_add, smul_add, hy, hw] }
-  refine ⟨r, IsModuleTopology.continuous_of_linearMap r, fun a => ?_⟩
-  show r₀ (algebraMap A (L ⊗[K] A) a) = a
-  have ha : algebraMap A (L ⊗[K] A) a = (1 : L) ⊗ₜ[K] a := by
-    first
-      | rfl
-      | simp [TensorProduct.RightActions.algebraMap_eval]
-  rw [ha, hr₀, hℓ1, one_smul]
-
-theorem isClosedEmbedding_algebraMap_tensor : IsClosedEmbedding (algebraMap A (L ⊗[K] A)) := by
-  haveI := isTopologicalRing_tensor K L A
-  haveI := t2Space_tensor K L A
-  obtain ⟨r, hr, hl⟩ := exists_continuous_leftInverse_algebraMap_tensor K L A
-  exact hl.isClosedEmbedding hr (Carriers.CentralizerEmbedding.continuous_algebraMap_tensor K L A)
-
-theorem isClosedEmbedding_toTensorGL : IsClosedEmbedding (toTensorGL K L A) := by
-  haveI := isTopologicalRing_tensor K L A
-  haveI := t2Space_tensor K L A
-  set ι := algebraMap A (L ⊗[K] A) with hι
-  have hι' : IsClosedEmbedding ι := isClosedEmbedding_algebraMap_tensor K L A
-
-  set mapM : Matrix (Fin 2) (Fin 2) A → Matrix (Fin 2) (Fin 2) (L ⊗[K] A) := fun M => M.map ι with hmapM
-  have hM : IsClosedEmbedding mapM := by
-    have : mapM = Pi.map (fun _ : Fin 2 => Pi.map (fun _ : Fin 2 => ι)) := by
-      funext M i j; rfl
-    rw [this]
-    exact IsClosedEmbedding.piMap fun _ => IsClosedEmbedding.piMap fun _ => hι'
-  have hMop : IsClosedEmbedding (fun z : (Matrix (Fin 2) (Fin 2) A)ᵐᵒᵖ =>
-      MulOpposite.op (mapM (MulOpposite.unop z))) :=
-    MulOpposite.opHomeomorph.isClosedEmbedding.comp (hM.comp MulOpposite.opHomeomorph.symm.isClosedEmbedding)
-  haveI : T2Space (Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → L ⊗[K] A))
-  haveI : T2Space (Matrix (Fin 2) (Fin 2) A) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → A))
-  have h1 : IsClosedEmbedding (Units.embedProduct (Matrix (Fin 2) (Fin 2) (L ⊗[K] A))) :=
-    Units.isClosedEmbedding_embedProduct
-  rw [← IsClosedEmbedding.of_comp_iff h1]
-  have hcomp : (Units.embedProduct (Matrix (Fin 2) (Fin 2) (L ⊗[K] A))) ∘ (toTensorGL K L A) =
-      (Prod.map mapM (fun z : (Matrix (Fin 2) (Fin 2) A)ᵐᵒᵖ => MulOpposite.op (mapM (MulOpposite.unop z)))) ∘
-        (Units.embedProduct (Matrix (Fin 2) (Fin 2) A)) := by
-    funext g
-    simp only [Function.comp_apply, Units.embedProduct_apply, Prod.map_apply, MulOpposite.unop_op]
-    refine Prod.ext ?_ ?_
-    · exact Carriers.CentralizerEmbedding.coe_toTensorGL K L A g
-    · simp only
-      rw [← map_inv]
-      exact congrArg MulOpposite.op (Carriers.CentralizerEmbedding.coe_toTensorGL K L A g⁻¹)
-  rw [hcomp]
-  exact (hM.prodMap hMop).comp Units.isClosedEmbedding_embedProduct
-
 end ClosedEmb
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
@@ -1028,41 +778,6 @@ variable {H : Type} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 theorem eq_of_map_eq_of_measurableEmbedding {S X : Type} [MeasurableSpace S] [MeasurableSpace X] {f : S → X}
     (hf : MeasurableEmbedding f) {μ ν : Measure S} (h : Measure.map f μ = Measure.map f ν) : μ = ν := by
   rw [← hf.comap_map μ, ← hf.comap_map ν, h]
-
-theorem measurableEmbedding_conj_subtype [MeasurableSpace H] [BorelSpace H] (T : Subgroup H)
-    (hT : IsClosed (T : Set H)) [MeasurableSpace T] [BorelSpace T] (y : H) :
-    MeasurableEmbedding (fun t : T => y⁻¹ * (t : H) * y) := by
-  have h1 : IsClosedEmbedding (Subtype.val : T → H) := hT.isClosedEmbedding_subtypeVal
-  have h2 : IsClosedEmbedding (fun z : H => y⁻¹ * z * y) := by
-    have e := ((Homeomorph.mulRight y).trans (Homeomorph.mulLeft y⁻¹)).isClosedEmbedding
-    convert e using 1
-    funext z
-    simp only [Homeomorph.trans_apply, Homeomorph.coe_mulLeft, Homeomorph.coe_mulRight, mul_assoc]
-  exact (h2.comp h1).measurableEmbedding
-
-theorem isInvInvariant_of_map_conj_eq [MeasurableSpace H] [BorelSpace H] (T : Subgroup H)
-    (hT : IsClosed (T : Set H)) [MeasurableSpace T] [BorelSpace T] (y : H) (τ' : Measure T) (ν : Measure H)
-    (hν : Measure.map (Inv.inv : H → H) ν = ν)
-    (h : Measure.map (fun t : T => y⁻¹ * (t : H) * y) τ' = ν) : τ'.IsInvInvariant := by
-  have hjm : Measurable (fun t : T => y⁻¹ * (t : H) * y) :=
-    ((continuous_const.mul continuous_subtype_val).mul continuous_const).measurable
-  refine ⟨eq_of_map_eq_of_measurableEmbedding (measurableEmbedding_conj_subtype T hT y) ?_⟩
-  change Measure.map (fun t : T => y⁻¹ * (t : H) * y) (Measure.map Inv.inv τ') = _
-  rw [Measure.map_map hjm measurable_inv]
-  have h1 : ((fun t : T => y⁻¹ * (t : H) * y) ∘ Inv.inv) = (Inv.inv : H → H) ∘ (fun t : T => y⁻¹ * (t : H) * y) := by
-    funext t
-    simp only [Function.comp_apply, Subgroup.coe_inv, mul_inv_rev, inv_inv, mul_assoc]
-  rw [h1, ← Measure.map_map measurable_inv hjm, h, hν]
-
-theorem map_inv_map_hom_coe {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G]
-    [BorelSpace G] [MeasurableSpace H] [BorelSpace H] (S : Subgroup G) [MeasurableSpace S] [BorelSpace S]
-    (φ : G →* H) (hφ : Continuous φ) (τ : Measure S) [τ.IsInvInvariant] :
-    Measure.map (Inv.inv : H → H) (Measure.map (fun s : S => φ (s : G)) τ) = Measure.map (fun s : S => φ (s : G)) τ := by
-  have hm : Measurable (fun s : S => φ (s : G)) := (hφ.comp continuous_subtype_val).measurable
-  rw [Measure.map_map measurable_inv hm]
-  have : ((Inv.inv : H → H) ∘ fun s : S => φ (s : G)) = (fun s : S => φ (s : G)) ∘ Inv.inv := by
-    funext s; simp only [Function.comp_apply, Subgroup.coe_inv, map_inv]
-  rw [this, ← Measure.map_map hm measurable_inv, Measure.map_inv_eq_self]
 
 end InvAbstract
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -1379,11 +1094,6 @@ def prodCentEquiv (γ₁ : G₁) (γ₂ : G₂) :
       ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
         ((continuous_snd.comp continuous_subtype_val).subtype_mk _) }
 
-theorem prodCentEquiv_apply_coe (γ₁ : G₁) (γ₂ : G₂)
-    (t : Subgroup.centralizer ({γ₁} : Set G₁) × Subgroup.centralizer ({γ₂} : Set G₂)) :
-    ((prodCentEquiv γ₁ γ₂ t : Subgroup.centralizer ({(γ₁, γ₂)} : Set (G₁ × G₂))) : G₁ × G₂) =
-      ((t.1 : G₁), (t.2 : G₂)) := rfl
-
 def prodTorusEquiv (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂) :
     sigmaCentralizer θ₁ δ₁ × sigmaCentralizer θ₂ δ₂ ≃ₜ* sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂) :=
   { toMulEquiv := prodTorusMulEquiv θ₁ θ₂ δ₁ δ₂
@@ -1392,11 +1102,6 @@ def prodTorusEquiv (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G�
     continuous_invFun :=
       ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
         ((continuous_snd.comp continuous_subtype_val).subtype_mk _) }
-
-theorem prodTorusEquiv_apply_coe (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂)
-    (t : sigmaCentralizer θ₁ δ₁ × sigmaCentralizer θ₂ δ₂) :
-    ((prodTorusEquiv θ₁ θ₂ δ₁ δ₂ t : sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂)) : G₁ × G₂) =
-      ((t.1 : G₁), (t.2 : G₂)) := rfl
 
 theorem isClosed_sigmaCentralizer {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
     {θ : G →* G} (hθ : Continuous θ) (δ : G) :
@@ -1550,43 +1255,6 @@ section Cutoff
 
 variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-theorem exists_contDiff_one_of_isCompact {K : Set E} (hK : IsCompact K) :
-    ∃ χ : E → ℝ, ContDiff ℝ (⊤ : ℕ∞) χ ∧ HasCompactSupport χ ∧ ∀ x ∈ K, χ x = 1 := by
-  classical
-  by_cases hKe : K = ∅
-  · exact ⟨0, contDiff_const, HasCompactSupport.zero, by simp [hKe]⟩
-  have hKne : K.Nonempty := Set.nonempty_iff_ne_empty.mpr hKe
-  haveI : ProperSpace E := FiniteDimensional.proper ℝ E
-
-  set U : Set E := Metric.thickening 1 K with hU
-  have hUo : IsOpen U := Metric.isOpen_thickening
-  have hKU : K ⊆ U := Metric.self_subset_thickening one_pos K
-  have hUb : Bornology.IsBounded U := hK.isBounded.thickening
-  obtain ⟨f, hfsupp, hfs, hfr⟩ := hUo.exists_contDiff_support_eq (n := ⊤)
-  have hfc : Continuous f := hfs.continuous
-
-  have hfpos : ∀ x ∈ K, 0 < f x := by
-    intro x hx
-    have hx' : x ∈ Function.support f := hfsupp.symm ▸ hKU hx
-    have h0 : 0 ≤ f x := (hfr ⟨x, rfl⟩).1
-    exact lt_of_le_of_ne h0 (Ne.symm hx')
-  obtain ⟨x₀, hx₀K, hx₀⟩ := hK.exists_isMinOn hKne hfc.continuousOn
-  set m : ℝ := f x₀ with hm
-  have hm0 : 0 < m := hfpos x₀ hx₀K
-  refine ⟨fun x => Real.smoothTransition (f x / m), ?_, ?_, ?_⟩
-  · exact Real.smoothTransition.contDiff.comp (hfs.div_const m)
-  · refine HasCompactSupport.intro' (K := closure U) (hUb.isCompact_closure) isClosed_closure ?_
-    intro x hx
-    have hxU : x ∉ U := fun h => hx (subset_closure h)
-    have : f x = 0 := by
-      have : x ∉ Function.support f := hfsupp.symm ▸ hxU
-      simpa [Function.mem_support] using this
-    simp [this, Real.smoothTransition.zero_of_nonpos (le_refl 0)]
-  · intro x hx
-    apply Real.smoothTransition.one_of_one_le
-    rw [le_div_iff₀ hm0, one_mul]
-    exact hx₀ hx
-
 end Cutoff
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
@@ -1596,41 +1264,6 @@ variable {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [OpensMeasurableSp
   [SecondCountableTopology X] (μ : Measure X) [IsFiniteMeasureOnCompacts μ]
   {M P : Type} [NormedAddCommGroup M] [NormedSpace ℝ M] [FiniteDimensional ℝ M]
   [NormedAddCommGroup P] [NormedSpace ℝ P] [FiniteDimensional ℝ P]
-
-theorem contDiff_integral_smul_comp' (c : X → M) (hc : Continuous c) (w : X → ℝ) (hw : Continuous w)
-    (hwc : HasCompactSupport w) (Ψ : M × P → ℂ) (hΨ : ContDiff ℝ (⊤ : ℕ∞) Ψ) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun p : P => ∫ x, w x • Ψ (c x, p) ∂μ) := by
-  haveI : CompleteSpace ℂ := inferInstance
-  refine contDiff_iff_contDiffAt.2 fun p₀ => ?_
-
-  obtain ⟨χ₁, hχ₁s, hχ₁c, hχ₁1⟩ := exists_contDiff_one_of_isCompact (E := M) (hwc.isCompact.image hc)
-  obtain ⟨χ₂, hχ₂s, hχ₂c, hχ₂1⟩ :=
-    exists_contDiff_one_of_isCompact (E := P) (isCompact_closedBall p₀ 1)
-  set Ψ' : M × P → ℂ := fun q => ((χ₁ q.1 * χ₂ q.2 : ℝ) : ℂ) * Ψ q with hΨ'
-  have hΨ's : ContDiff ℝ (⊤ : ℕ∞) Ψ' := by
-    refine ContDiff.mul ?_ hΨ
-    exact (Complex.ofRealCLM.contDiff.comp ((hχ₁s.comp contDiff_fst).mul (hχ₂s.comp contDiff_snd)))
-  have hΨ'c : HasCompactSupport Ψ' := by
-    refine HasCompactSupport.mul_right ?_
-    refine (HasCompactSupport.intro (hχ₁c.isCompact.prod hχ₂c.isCompact) fun q hq => ?_)
-    simp only [Set.mem_prod, not_and_or] at hq
-    rcases hq with h | h
-    · simp [image_eq_zero_of_notMem_tsupport h]
-    · simp [image_eq_zero_of_notMem_tsupport h]
-  have hsm : ContDiff ℝ (⊤ : ℕ∞) (fun p : P => ∫ x, w x • Ψ' (c x, p) ∂μ) :=
-    MeasureTheory.contDiff_integral_smul_comp_of_contDiff_of_hasCompactSupport μ c hc w hw hwc Ψ' hΨ's hΨ'c
-
-  have heq : ∀ p ∈ Metric.ball p₀ 1, (∫ x, w x • Ψ' (c x, p) ∂μ) = ∫ x, w x • Ψ (c x, p) ∂μ := by
-    intro p hp
-    refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-    by_cases hx : x ∈ tsupport w
-    · have h1 : χ₁ (c x) = 1 := hχ₁1 _ ⟨x, hx, rfl⟩
-      have h2 : χ₂ p = 1 := hχ₂1 _ (Metric.ball_subset_closedBall hp)
-      simp only [hΨ', h1, h2, mul_one, Complex.ofReal_one, one_mul]
-    · simp only [image_eq_zero_of_notMem_tsupport hx, zero_smul]
-  have hev : (fun p : P => ∫ x, w x • Ψ' (c x, p) ∂μ) =ᶠ[nhds p₀] fun p => ∫ x, w x • Ψ (c x, p) ∂μ :=
-    Filter.eventuallyEq_of_mem (Metric.isOpen_ball.mem_nhds (Metric.mem_ball_self one_pos)) heq
-  exact (hsm.contDiffAt).congr_of_eventuallyEq hev.symm
 
 end PartialSmooth
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -1698,15 +1331,6 @@ theorem eH_etaPi (x : ∀ i, Hi K L A i) :
 theorem eH_PhiPi (g : ∀ i, Gi A i) :
     eH K L A i₀ (PhiPi K L A g) = ((φfam K L A i₀).prodMap (Φ' K L A i₀)) (eG A i₀ g) := rfl
 
-theorem isClosedEmbedding_φfam (i : ι) : IsClosedEmbedding (φfam K L A i) := isClosedEmbedding_toTensorGL K L (A i)
-
-theorem isClosedEmbedding_Φ' : IsClosedEmbedding (Φ' K L A i₀) := by
-  have : ((Φ' K L A i₀) : (∀ j : {j // j ≠ i₀}, Gi A j) → ∀ j : {j // j ≠ i₀}, Hi K L A j) =
-      Pi.map (fun j : {j // j ≠ i₀} => (φfam K L A j : Gi A j → Hi K L A j)) := by
-    funext g j; rfl
-  rw [this]
-  exact IsClosedEmbedding.piMap fun j => isClosedEmbedding_φfam K L A j
-
 theorem continuous_PhiPi : Continuous (PhiPi K L A) :=
   continuous_pi fun i => (continuous_φfam K L A i).comp (continuous_apply i)
 theorem continuous_Φ' : Continuous (Φ' K L A i₀) :=
@@ -1737,77 +1361,6 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
   (A : ι → Type) [∀ i, CommRing (A i)] [∀ i, Algebra K (A i)] [∀ i, TopologicalSpace (A i)]
   [∀ i, IsTopologicalRing (A i)] [∀ i, T2Space (A i)] [∀ i, LocallyCompactSpace (A i)]
   [∀ i, SecondCountableTopology (A i)] (i₀ : ι)
-
-set_option maxHeartbeats 3200000 in
-
-theorem step_split (γ : ∀ i, Gi A i) (δ y : ∀ i, Hi K L A i)
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (∀ i, Gi A i))) (borel _))
-    (τ' : @Measure (sigmaCentralizer (etaPi K L σ A) δ) (borel _))
-    (hτ : @Measure.IsHaarMeasure _ _ _ (borel _) τ) (hτ' : @Measure.IsHaarMeasure _ _ _ (borel _) τ')
-    (hcpl : @Measure.map _ _ (borel _) (borel (∀ i, Hi K L A i))
-        (fun t : sigmaCentralizer (etaPi K L σ A) δ => y⁻¹ * (t : ∀ i, Hi K L A i) * y) τ' =
-      @Measure.map _ _ (borel _) (borel (∀ i, Hi K L A i))
-        (fun s : Subgroup.centralizer ({γ} : Set (∀ i, Gi A i)) => PhiPi K L A (s : ∀ i, Gi A i)) τ) :
-    ∃ (τ₁ : @Measure (Subgroup.centralizer ({γ i₀} : Set (Gi A i₀))) (borel _))
-      (τ₂ : @Measure (Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => γ j)} : Set (∀ j : {j // j ≠ i₀}, Gi A j)))
-        (borel _))
-      (τ₁' : @Measure (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) (borel _))
-      (τ₂' : @Measure (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) (borel _)),
-      @Measure.IsHaarMeasure _ _ _ (borel _) τ₁ ∧ @Measure.IsHaarMeasure _ _ _ (borel _) τ₂ ∧
-      @Measure.IsHaarMeasure _ _ _ (borel _) τ₁' ∧ @Measure.IsHaarMeasure _ _ _ (borel _) τ₂' ∧
-      @Measure.map _ _ (borel _) (borel _) (GroupOrbital.centTransport (eG A i₀) γ) τ =
-        @Measure.map _ _ (@Prod.instMeasurableSpace _ _ (borel _) (borel _)) (borel _)
-          (GroupOrbital.prodCentEquiv (γ i₀) (fun j : {j // j ≠ i₀} => γ j))
-          (@Measure.prod _ _ (borel _) (borel _) τ₁ τ₂) ∧
-      @Measure.map _ _ (borel _) (borel _) (GroupOrbital.torusEquiv (eH K L A i₀) (eH_etaPi K L σ A i₀) δ) τ' =
-        @Measure.map _ _ (@Prod.instMeasurableSpace _ _ (borel _) (borel _)) (borel _)
-          (GroupOrbital.prodTorusEquiv (θfam K L σ A i₀) (η' K L σ A i₀) (δ i₀) (fun j : {j // j ≠ i₀} => δ j))
-          (@Measure.prod _ _ (borel _) (borel _) τ₁' τ₂') ∧
-      @Measure.map _ _ (borel _) (borel (Hi K L A i₀))
-          (fun t : sigmaCentralizer (θfam K L σ A i₀) (δ i₀) => (y i₀)⁻¹ * (t : Hi K L A i₀) * y i₀) τ₁' =
-        @Measure.map _ _ (borel _) (borel (Hi K L A i₀))
-          (fun s : Subgroup.centralizer ({γ i₀} : Set (Gi A i₀)) => φfam K L A i₀ (s : Gi A i₀)) τ₁ ∧
-      @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-          (fun t : sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j) =>
-            (fun j : {j // j ≠ i₀} => y j)⁻¹ * (t : ∀ j : {j // j ≠ i₀}, Hi K L A j) * (fun j : {j // j ≠ i₀} => y j)) τ₂' =
-        @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-          (fun s : Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => γ j)} : Set (∀ j : {j // j ≠ i₀}, Gi A j)) =>
-            Φ' K L A i₀ (s : ∀ j : {j // j ≠ i₀}, Gi A j)) τ₂ := by
-  haveI := fun i => locallyCompactSpace_Gi A i
-  haveI := fun i => secondCountableTopology_Gi A i
-  haveI := fun i => isTopologicalGroup_Hi K L A i
-  haveI := fun i => t2Space_Hi K L A i
-  haveI := fun i => locallyCompactSpace_Hi K L A i
-  haveI := fun i => secondCountableTopology_Hi K L A i
-
-  have hcplb := GroupOrbital.coupling_transport (eG A i₀) (eH K L A i₀) (PhiPi K L A)
-    ((φfam K L A i₀).prodMap (Φ' K L A i₀)) (continuous_PhiPi K L A) (continuous_prodMap_φ K L A i₀)
-    (eH_PhiPi K L A i₀) (eH_etaPi K L σ A i₀) γ δ y τ τ' hcpl
-  have hτb : @Measure.IsHaarMeasure _ _ _ (borel _)
-      (@Measure.map _ _ (borel _) (borel _) (GroupOrbital.centTransport (eG A i₀) γ) τ) := by
-    letI m1 : MeasurableSpace (Subgroup.centralizer ({γ} : Set (∀ i, Gi A i))) := borel _
-    haveI : BorelSpace (Subgroup.centralizer ({γ} : Set (∀ i, Gi A i))) := ⟨rfl⟩
-    letI m2 : MeasurableSpace (Subgroup.centralizer ({eG A i₀ γ} : Set (Gi A i₀ × ∀ j : {j // j ≠ i₀}, Gi A j))) :=
-      borel _
-    haveI : BorelSpace (Subgroup.centralizer ({eG A i₀ γ} : Set (Gi A i₀ × ∀ j : {j // j ≠ i₀}, Gi A j))) := ⟨rfl⟩
-    haveI := hτ
-    exact (GroupOrbital.centTransport (eG A i₀) γ).isHaarMeasure_map τ
-  have hτb' : @Measure.IsHaarMeasure _ _ _ (borel _)
-      (@Measure.map _ _ (borel _) (borel _) (GroupOrbital.torusEquiv (eH K L A i₀) (eH_etaPi K L σ A i₀) δ) τ') := by
-    letI m1 : MeasurableSpace (sigmaCentralizer (etaPi K L σ A) δ) := borel _
-    haveI : BorelSpace (sigmaCentralizer (etaPi K L σ A) δ) := ⟨rfl⟩
-    letI m2 : MeasurableSpace
-        (sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (eH K L A i₀ δ)) := borel _
-    haveI : BorelSpace (sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (eH K L A i₀ δ)) := ⟨rfl⟩
-    haveI := hτ'
-    exact (GroupOrbital.torusEquiv (eH K L A i₀) (eH_etaPi K L σ A i₀) δ).isHaarMeasure_map τ'
-  exact AutomorphicForm.exists_prod_eq_and_coupled_of_coupled_prod (φfam K L A i₀) (isClosedEmbedding_φfam K L A i₀)
-    (Φ' K L A i₀) (isClosedEmbedding_Φ' K L A i₀) (θfam K L σ A i₀) (continuous_θfam K L σ A i₀)
-    (η' K L σ A i₀) (continuous_η' K L σ A i₀) (γ i₀) (fun j : {j // j ≠ i₀} => γ j) (δ i₀) (y i₀)
-    (fun j : {j // j ≠ i₀} => δ j) (fun j : {j // j ≠ i₀} => y j)
-    (GroupOrbital.prodCentEquiv (γ i₀) (fun j : {j // j ≠ i₀} => γ j)) (fun p => rfl)
-    (GroupOrbital.prodTorusEquiv (θfam K L σ A i₀) (η' K L σ A i₀) (δ i₀) (fun j : {j // j ≠ i₀} => δ j))
-    (fun p => rfl) _ hτb _ hτb' hcplb
 
 end StepSplit
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -1926,66 +1479,6 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
   (hμr : ∀ i, @Measure.IsMulRightInvariant _ (glBorelOf (A i)) _ (μ i))
 
 include μ hμ hμr
-
-theorem step_inv_head (c₀ : (A i₀)ˣ) (δ₀ y₀ : Hi K L A i₀)
-    (τ₁ : @Measure (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) c₀} : Set (Gi A i₀))) (borel _))
-    (τ₁' : @Measure (sigmaCentralizer (θfam K L σ A i₀) δ₀) (borel _))
-    (hτ₁ : @Measure.IsHaarMeasure _ _ _ (borel _) τ₁)
-    (hc₁ : @Measure.map _ _ (borel _) (borel (Hi K L A i₀))
-        (fun t : sigmaCentralizer (θfam K L σ A i₀) δ₀ => y₀⁻¹ * (t : Hi K L A i₀) * y₀) τ₁' =
-      @Measure.map _ _ (borel _) (borel (Hi K L A i₀))
-        (fun s : Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) c₀} : Set (Gi A i₀)) =>
-          φfam K L A i₀ (s : Gi A i₀)) τ₁) :
-    @Measure.IsInvInvariant _ (borel _) _ τ₁ ∧ @Measure.IsInvInvariant _ (borel _) _ τ₁' := by
-  letI m0 : MeasurableSpace (Gi A i₀) := glBorelOf (A i₀)
-  haveI : BorelSpace (Gi A i₀) := borelSpace_glBorelOf (A i₀)
-  haveI := locallyCompactSpace_Gi A i₀
-  haveI := secondCountableTopology_Gi A i₀
-  letI m1 : MeasurableSpace
-      (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) c₀} : Set (Gi A i₀))) := borel _
-  haveI : BorelSpace (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) c₀} : Set (Gi A i₀))) := ⟨rfl⟩
-  haveI := hμ i₀; haveI := hμr i₀; haveI := hτ₁
-  have h1 : @Measure.IsInvInvariant _ (borel _) _ τ₁ :=
-    isInvInvariant_centralizer_of_central _ (fun g => scalar_central c₀ g) (μ i₀) τ₁
-  exact ⟨h1, AutomorphicForm.isInvInvariant_of_coupled_of_isInvInvariant K L σ (A i₀)
-    (Matrix.GeneralLinearGroup.scalar (Fin 2) c₀) δ₀ y₀ τ₁ τ₁' hc₁ h1⟩
-
-theorem step_inv_tail (c : ∀ i, (A i)ˣ) (δ' y' : ∀ j : {j // j ≠ i₀}, Hi K L A j)
-    (τ₂ : @Measure (Subgroup.centralizer
-      ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : ∀ j : {j // j ≠ i₀}, Gi A j)} :
-        Set (∀ j : {j // j ≠ i₀}, Gi A j))) (borel _))
-    (τ₂' : @Measure (sigmaCentralizer (η' K L σ A i₀) δ') (borel _))
-    (hτ₂ : @Measure.IsHaarMeasure _ _ _ (borel _) τ₂)
-    (hc₂ : @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-        (fun t : sigmaCentralizer (η' K L σ A i₀) δ' => y'⁻¹ * (t : ∀ j : {j // j ≠ i₀}, Hi K L A j) * y') τ₂' =
-      @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-        (fun s : Subgroup.centralizer
-            ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : ∀ j : {j // j ≠ i₀}, Gi A j)} :
-              Set (∀ j : {j // j ≠ i₀}, Gi A j)) => Φ' K L A i₀ (s : ∀ j : {j // j ≠ i₀}, Gi A j)) τ₂) :
-    @Measure.IsInvInvariant _ (borel _) _ τ₂ ∧ @Measure.IsInvInvariant _ (borel _) _ τ₂' := by
-  haveI := fun i => isTopologicalGroup_Hi K L A i
-  haveI := fun i => t2Space_Hi K L A i
-  have h2 : @Measure.IsInvInvariant _ (borel _) _ τ₂ :=
-    isInvInvariant_centralizer_scalar_family (fun j : {j // j ≠ i₀} => A j) (fun j => μ j) (fun j => hμ j)
-      (fun j => hμr j) (fun j => c j) τ₂ hτ₂
-  refine ⟨h2, ?_⟩
-  letI mG : MeasurableSpace (∀ j : {j // j ≠ i₀}, Gi A j) := borel _
-  haveI : BorelSpace (∀ j : {j // j ≠ i₀}, Gi A j) := ⟨rfl⟩
-  letI mH : MeasurableSpace (∀ j : {j // j ≠ i₀}, Hi K L A j) := borel _
-  haveI : BorelSpace (∀ j : {j // j ≠ i₀}, Hi K L A j) := ⟨rfl⟩
-  letI mC : MeasurableSpace (Subgroup.centralizer
-      ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : ∀ j : {j // j ≠ i₀}, Gi A j)} :
-        Set (∀ j : {j // j ≠ i₀}, Gi A j))) := borel _
-  haveI : BorelSpace (Subgroup.centralizer
-      ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : ∀ j : {j // j ≠ i₀}, Gi A j)} :
-        Set (∀ j : {j // j ≠ i₀}, Gi A j))) := ⟨rfl⟩
-  letI mT : MeasurableSpace (sigmaCentralizer (η' K L σ A i₀) δ') := borel _
-  haveI : BorelSpace (sigmaCentralizer (η' K L σ A i₀) δ') := ⟨rfl⟩
-  haveI := h2
-  have hT : IsClosed ((sigmaCentralizer (η' K L σ A i₀) δ' : Subgroup _) : Set (∀ j : {j // j ≠ i₀}, Hi K L A j)) :=
-    GroupOrbital.isClosed_sigmaCentralizer (continuous_η' K L σ A i₀) δ'
-  exact isInvInvariant_of_map_conj_eq _ hT y' τ₂' _
-    (map_inv_map_hom_coe _ (Φ' K L A i₀) (continuous_Φ' K L A i₀) τ₂) hc₂
 
 end StepInv2
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -2547,11 +2040,6 @@ private def _root_.S30SemilocalCent.Env.prodCentEquiv (γ₁ : G₁) (γ₂ : G�
         ((continuous_snd.comp continuous_subtype_val).subtype_mk _) }
 
 p2m_export "S30SemilocalCent.Env" "prodCentEquiv"
-theorem prodCentEquiv_apply_coe (γ₁ : G₁) (γ₂ : G₂)
-    (t : Subgroup.centralizer ({γ₁} : Set G₁) × Subgroup.centralizer ({γ₂} : Set G₂)) :
-    ((prodCentEquiv γ₁ γ₂ t : Subgroup.centralizer ({(γ₁, γ₂)} : Set (G₁ × G₂))) : G₁ × G₂) =
-      ((t.1 : G₁), (t.2 : G₂)) := rfl
-
 private def _root_.S30SemilocalCent.Env.prodTorusEquiv (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂) :
     sigmaCentralizer θ₁ δ₁ × sigmaCentralizer θ₂ δ₂ ≃ₜ* sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂) :=
   { toMulEquiv := prodTorusMulEquiv θ₁ θ₂ δ₁ δ₂
@@ -2562,11 +2050,6 @@ private def _root_.S30SemilocalCent.Env.prodTorusEquiv (θ₁ : G₁ →* G₁) 
         ((continuous_snd.comp continuous_subtype_val).subtype_mk _) }
 
 p2m_export "S30SemilocalCent.Env" "prodTorusEquiv"
-theorem prodTorusEquiv_apply_coe (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂)
-    (t : sigmaCentralizer θ₁ δ₁ × sigmaCentralizer θ₂ δ₂) :
-    ((prodTorusEquiv θ₁ θ₂ δ₁ δ₂ t : sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂)) : G₁ × G₂) =
-      ((t.1 : G₁), (t.2 : G₂)) := rfl
-
 private theorem _root_.S30SemilocalCent.Env.isClosed_sigmaCentralizer {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
     {θ : G →* G} (hθ : Continuous θ) (δ : G) :
     IsClosed (sigmaCentralizer θ δ : Set G) := by
@@ -3019,31 +2502,6 @@ theorem section_pullback (e : G ≃ₜ* H) {θ : G →* G} {θ' : H →* H} (he 
   show W (e ((t : G) * x)) = W ((e t : H) * e x)
   rw [map_mul]
 
-theorem sectionC_pullback (e : G ≃ₜ* H) (γ : G)
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set G)) (borel _)) (Ψ : G → ℂ) (w : H → ℝ)
-    (hw : ∀ z : H, Ψ (e.symm (z⁻¹ * e γ * z)) ≠ 0 →
-      @integral _ ℝ _ _ (borel _) (@Measure.map _ _ (borel _) (borel _) (centTransport e γ) τ)
-        (fun t => w ((t : H) * z)) = 1)
-    (x : G) (hx : Ψ (x⁻¹ * γ * x) ≠ 0) :
-    @integral _ ℝ _ _ (borel _) τ (fun t => w (e ((t : G) * x))) = 1 := by
-  letI : MeasurableSpace G := borel G; haveI : BorelSpace G := ⟨rfl⟩
-  letI : MeasurableSpace H := borel H; haveI : BorelSpace H := ⟨rfl⟩
-  letI : MeasurableSpace (Subgroup.centralizer ({γ} : Set G)) := borel _
-  haveI : BorelSpace (Subgroup.centralizer ({γ} : Set G)) := ⟨rfl⟩
-  letI : MeasurableSpace (Subgroup.centralizer ({e γ} : Set H)) := borel _
-  haveI : BorelSpace (Subgroup.centralizer ({e γ} : Set H)) := ⟨rfl⟩
-  have hx' : Ψ (e.symm ((e x)⁻¹ * e γ * (e x))) ≠ 0 := by
-    have : e.symm ((e x)⁻¹ * e γ * (e x)) = x⁻¹ * γ * x := by
-      rw [← map_inv, ← map_mul, ← map_mul, e.symm_apply_apply]
-    rwa [this]
-  have key := hw (e x) hx'
-  have hmap : @Measure.map _ _ (borel _) (borel _) (centTransport e γ) τ =
-      Measure.map ((centTransport e γ).toHomeomorph.toMeasurableEquiv) τ := rfl
-  rw [hmap, integral_map_equiv] at key
-  refine Eq.trans (integral_congr_ae (Filter.Eventually.of_forall fun t => ?_)) key
-  show w (e ((t : G) * x)) = w ((e t : H) * e x)
-  rw [map_mul]
-
 end GroupOrbital
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
@@ -3067,139 +2525,6 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
   (hμr : ∀ i, @Measure.IsMulRightInvariant _ (glBorelOf (A i)) _ (μ i))
 
 include μ hμ hμr
-
-set_option maxHeartbeats 6400000 in
-theorem step_B
-    (hsecL₀ : ∀ δ₀ : Hi K L A i₀,
-      (IsRegularSemisimple (normString K L (A i₀) σ δ₀) ∨
-        ∃ d : (L ⊗[K] A i₀)ˣ, IsSigmaConjugate K L (A i₀) σ δ₀ (Matrix.GeneralLinearGroup.scalar (Fin 2) d)) →
-      ∀ τ' : @Measure (twistedCentralizer K L (A i₀) σ δ₀) (twistedCentralizerBorel K L (A i₀) σ δ₀),
-        @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L (A i₀) σ δ₀) τ' →
-        @Measure.IsInvInvariant _ (twistedCentralizerBorel K L (A i₀) σ δ₀) _ τ' →
-      ∀ φ : Hi K L A i₀ → ℂ, Continuous φ → HasCompactSupport φ →
-        ∃ W : Hi K L A i₀ → ℝ, IsTwistedSectionFnOn K L (A i₀) σ δ₀ τ' φ W ∧ Continuous W)
-    (ihB : ∀ (δ' y' : (∀ j : {j // j ≠ i₀}, Hi K L A j)),
-      (∀ j : {j // j ≠ i₀}, IsNormConjugator K L (A j) σ (Matrix.GeneralLinearGroup.scalar (Fin 2) (c j)) (δ' j) (y' j)) →
-      ∀ (τ₂ : @Measure (Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j))) (borel _))
-        (τ₂' : @Measure (sigmaCentralizer (η' K L σ A i₀) δ') (borel _)),
-        @Measure.IsHaarMeasure _ _ _ (borel _) τ₂ → @Measure.IsHaarMeasure _ _ _ (borel _) τ₂' →
-        @Measure.IsInvInvariant _ (borel _) _ τ₂' →
-        @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-            (fun t : sigmaCentralizer (η' K L σ A i₀) δ' => y'⁻¹ * (t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * y') τ₂' =
-          @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-            (fun s : Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j)) => Φ' K L A i₀ (s : (∀ j : {j // j ≠ i₀}, Gi A j))) τ₂ →
-        ∀ Ψ : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℂ, Continuous Ψ → HasCompactSupport Ψ →
-          ∃ W : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℝ, Continuous W ∧ (∀ x, 0 ≤ W x) ∧ HasCompactSupport W ∧
-            ∀ x : (∀ j : {j // j ≠ i₀}, Hi K L A j), Ψ (x⁻¹ * δ' * (η' K L σ A i₀) x) ≠ 0 →
-              @integral _ ℝ _ _ (borel _) τ₂' (fun t => W ((t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * x)) = 1)
-    (δ y : (∀ i, Hi K L A i))
-    (hnc : ∀ i, IsNormConjugator K L (A i) σ (Matrix.GeneralLinearGroup.scalar (Fin 2) (c i)) (δ i) (y i))
-    (τ : @Measure (Subgroup.centralizer ({(fun i => Matrix.GeneralLinearGroup.scalar (Fin 2) (c i) : (∀ i, Gi A i))} : Set (∀ i, Gi A i))) (borel _))
-    (τ' : @Measure (sigmaCentralizer (etaPi K L σ A) δ) (borel _))
-    (hτ : @Measure.IsHaarMeasure _ _ _ (borel _) τ) (hτ' : @Measure.IsHaarMeasure _ _ _ (borel _) τ')
-    (hτ'i : @Measure.IsInvInvariant _ (borel _) _ τ')
-    (hcpl : @Measure.map _ _ (borel _) (borel (∀ i, Hi K L A i))
-        (fun t : sigmaCentralizer (etaPi K L σ A) δ => y⁻¹ * (t : (∀ i, Hi K L A i)) * y) τ' =
-      @Measure.map _ _ (borel _) (borel (∀ i, Hi K L A i))
-        (fun s : Subgroup.centralizer ({(fun i => Matrix.GeneralLinearGroup.scalar (Fin 2) (c i) : (∀ i, Gi A i))} : Set (∀ i, Gi A i)) => PhiPi K L A (s : (∀ i, Gi A i))) τ)
-    (Ψ : (∀ i, Hi K L A i) → ℂ) (hΨ : Continuous Ψ) (hΨc : HasCompactSupport Ψ) :
-    ∃ W : (∀ i, Hi K L A i) → ℝ, Continuous W ∧ (∀ x, 0 ≤ W x) ∧ HasCompactSupport W ∧
-      ∀ x : (∀ i, Hi K L A i), Ψ (x⁻¹ * δ * (etaPi K L σ A) x) ≠ 0 →
-        @integral _ ℝ _ _ (borel _) τ' (fun t => W ((t : (∀ i, Hi K L A i)) * x)) = 1 := by
-  haveI := fun i => locallyCompactSpace_Gi A i
-  haveI := fun i => secondCountableTopology_Gi A i
-  haveI := fun i => isTopologicalGroup_Hi K L A i
-  haveI := fun i => t2Space_Hi K L A i
-  haveI := fun i => locallyCompactSpace_Hi K L A i
-  haveI := fun i => secondCountableTopology_Hi K L A i
-
-  obtain ⟨τ₁, τ₂, τ₁', τ₂', hτ₁, hτ₂, hτ₁', hτ₂', hτbeq, hτb'eq, hc₁, hc₂⟩ :=
-    step_split K L σ A i₀ _ δ y τ τ' hτ hτ' hcpl
-
-  have hinv1 := (step_inv_head K L σ A i₀ μ hμ hμr (c i₀) (δ i₀) (y i₀) τ₁ τ₁' hτ₁ hc₁).2
-  have hinv2 := (step_inv_tail K L σ A i₀ μ hμ hμr c (fun j => δ j) (fun j => y j) τ₂ τ₂' hτ₂ hc₂).2
-
-  letI mT₁ : MeasurableSpace (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) := borel _
-  haveI : BorelSpace (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) := ⟨rfl⟩
-  letI mT₂ : MeasurableSpace (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) := borel _
-  haveI : BorelSpace (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) := ⟨rfl⟩
-  letI mC₂ : MeasurableSpace (Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j))) := borel _
-  haveI : BorelSpace (Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j))) := ⟨rfl⟩
-  have hT₁c := GroupOrbital.isClosed_sigmaCentralizer (continuous_θfam K L σ A i₀) (δ i₀)
-  have hT₂c := GroupOrbital.isClosed_sigmaCentralizer (continuous_η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)
-  haveI : LocallyCompactSpace (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) := hT₁c.locallyCompactSpace
-  haveI : LocallyCompactSpace (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) := hT₂c.locallyCompactSpace
-  haveI : SecondCountableTopology (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) :=
-    TopologicalSpace.secondCountableTopology_induced _ _ Subtype.val
-  haveI : SecondCountableTopology (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) :=
-    TopologicalSpace.secondCountableTopology_induced _ _ Subtype.val
-  haveI := hτ₁'; haveI := hτ₂'; haveI := hinv1; haveI := hinv2; haveI := hτ₂
-  have hinv₁ : ∀ τ₁'' : @Measure (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) (borel _),
-      @Measure.IsHaarMeasure _ _ _ (borel _) τ₁'' → @Measure.IsInvInvariant _ (borel _) _ τ₁'' := by
-    intro τ₁'' h; haveI := h; exact isInvInvariant_of_exists τ₁' τ₁''
-  have hinv₂ : ∀ τ₂'' : @Measure (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) (borel _),
-      @Measure.IsHaarMeasure _ _ _ (borel _) τ₂'' → @Measure.IsInvInvariant _ (borel _) _ τ₂'' := by
-    intro τ₂'' h; haveI := h; exact isInvInvariant_of_exists τ₂' τ₂''
-
-  have hsc : ∃ d : (L ⊗[K] A i₀)ˣ, IsSigmaConjugate K L (A i₀) σ (δ i₀) (Matrix.GeneralLinearGroup.scalar (Fin 2) d) := by
-    letI mC₁ : MeasurableSpace
-        (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)} : Set (Gi A i₀))) := borel _
-    haveI : BorelSpace (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)} : Set (Gi A i₀))) := ⟨rfl⟩
-    haveI := hτ₁
-    exact AutomorphicForm.exists_isSigmaConjugate_scalar_of_coupled K L σ (A i₀)
-      (Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)) ⟨c i₀, rfl⟩ (δ i₀) (y i₀) τ₁ τ₁' inferInstance hc₁
-
-  have hsec₁ : ∀ τ₁'' : @Measure (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) (borel _),
-      @Measure.IsHaarMeasure _ _ _ (borel _) τ₁'' → @Measure.IsInvInvariant _ (borel _) _ τ₁'' →
-      ∀ ψ : Hi K L A i₀ → ℂ, Continuous ψ → HasCompactSupport ψ →
-        ∃ W₁ : Hi K L A i₀ → ℝ, Continuous W₁ ∧ (∀ x, 0 ≤ W₁ x) ∧ HasCompactSupport W₁ ∧
-          ∀ x₁ : Hi K L A i₀, ψ (x₁⁻¹ * δ i₀ * (θfam K L σ A i₀) x₁) ≠ 0 →
-            @integral _ ℝ _ _ (borel _) τ₁'' (fun t => W₁ ((t : Hi K L A i₀) * x₁)) = 1 := by
-    intro τ₁'' h1 h2 ψ hψ hψc
-    obtain ⟨W₁, ⟨h0, -, hcs, hn⟩, hW₁c⟩ := hsecL₀ (δ i₀) (Or.inr hsc) τ₁'' h1 h2 ψ hψ hψc
-    exact ⟨W₁, hW₁c, h0, hcs, hn⟩
-
-  have hsec₂ : ∀ τ₂'' : @Measure (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) (borel _),
-      @Measure.IsHaarMeasure _ _ _ (borel _) τ₂'' → @Measure.IsInvInvariant _ (borel _) _ τ₂'' →
-      ∀ ψ : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℂ, Continuous ψ → HasCompactSupport ψ →
-        ∃ W₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℝ, Continuous W₂ ∧ (∀ x, 0 ≤ W₂ x) ∧ HasCompactSupport W₂ ∧
-          ∀ x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j), ψ (x₂⁻¹ * (fun j : {j // j ≠ i₀} => δ j) * (η' K L σ A i₀) x₂) ≠ 0 →
-            @integral _ ℝ _ _ (borel _) τ₂'' (fun t => W₂ ((t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * x₂)) = 1 := by
-    intro τ₂'' h1 h2 ψ hψ hψc
-    haveI := h1
-    set s : ℝ≥0 := Measure.haarScalarFactor τ₂'' τ₂' with hs
-    have hs0 : s ≠ 0 := (Measure.haarScalarFactor_pos_of_isHaarMeasure τ₂'' τ₂').ne'
-    have heq : τ₂'' = s • τ₂' := Measure.isMulLeftInvariant_eq_smul τ₂'' τ₂'
-    have hτ₂s : @Measure.IsHaarMeasure _ _ _ (borel _) ((s : ℝ≥0∞) • τ₂) :=
-      Measure.IsHaarMeasure.smul τ₂ (by exact_mod_cast hs0) ENNReal.coe_ne_top
-    have hc₂s : @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-        (fun t : sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j) =>
-          (fun j : {j // j ≠ i₀} => y j)⁻¹ * (t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * (fun j : {j // j ≠ i₀} => y j)) τ₂'' =
-      @Measure.map _ _ (borel _) (borel (∀ j : {j // j ≠ i₀}, Hi K L A j))
-        (fun s' : Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j)) => Φ' K L A i₀ (s' : (∀ j : {j // j ≠ i₀}, Gi A j)))
-          ((s : ℝ≥0∞) • τ₂) := by
-      rw [heq, Measure.map_smul, Measure.map_smul, hc₂]
-      rfl
-    exact ihB (fun j => δ j) (fun j => y j) (fun j => hnc j) ((s : ℝ≥0∞) • τ₂) τ₂'' hτ₂s h1 h2 hc₂s ψ hψ hψc
-
-  have hτb' : @Measure.IsHaarMeasure _ _ _ (borel _)
-      (@Measure.map _ _ (borel _) (borel _) (GroupOrbital.torusEquiv (eH K L A i₀) (eH_etaPi K L σ A i₀) δ) τ') := by
-    letI m1 : MeasurableSpace (sigmaCentralizer (etaPi K L σ A) δ) := borel _
-    haveI : BorelSpace (sigmaCentralizer (etaPi K L σ A) δ) := ⟨rfl⟩
-    letI m2 : MeasurableSpace
-        (sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (eH K L A i₀ δ)) := borel _
-    haveI : BorelSpace (sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (eH K L A i₀ δ)) := ⟨rfl⟩
-    haveI := hτ'
-    exact (GroupOrbital.torusEquiv (eH K L A i₀) (eH_etaPi K L σ A i₀) δ).isHaarMeasure_map τ'
-  have hΨb : Continuous (Ψ ∘ (eH K L A i₀).symm) := hΨ.comp (eH K L A i₀).symm.continuous
-  have hΨbc : HasCompactSupport (Ψ ∘ (eH K L A i₀).symm) :=
-    hΨc.comp_isClosedEmbedding (eH K L A i₀).symm.toHomeomorph.isClosedEmbedding
-  obtain ⟨Wb, hWbc, hWb0, hWbs, hWb1⟩ := S30SemilocalCent.Env.envelope_section_prod (θfam K L σ A i₀)
-    (continuous_θfam K L σ A i₀) (η' K L σ A i₀) (continuous_η' K L σ A i₀) (δ i₀) (fun j : {j // j ≠ i₀} => δ j)
-    _ hτb' hinv₁ hinv₂ hsec₁ hsec₂ (Ψ ∘ (eH K L A i₀).symm) hΨb hΨbc
-  refine ⟨Wb ∘ eH K L A i₀, hWbc.comp (eH K L A i₀).continuous, fun x => hWb0 _,
-    hWbs.comp_isClosedEmbedding (eH K L A i₀).toHomeomorph.isClosedEmbedding, fun x hx => ?_⟩
-  exact GroupOrbital.section_pullback (eH K L A i₀) (eH_etaPi K L σ A i₀) δ τ' Ψ Wb hWb1 x hx
 
 end StepB
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -3391,88 +2716,6 @@ theorem step_CK
   rw [map_mul]
   rfl
 
-theorem step_CL
-    (hsecL₀ : ∀ δ₀ : Hi K L A i₀,
-      (IsRegularSemisimple (normString K L (A i₀) σ δ₀) ∨
-        ∃ d : (L ⊗[K] A i₀)ˣ, IsSigmaConjugate K L (A i₀) σ δ₀ (Matrix.GeneralLinearGroup.scalar (Fin 2) d)) →
-      ∀ τ' : @Measure (twistedCentralizer K L (A i₀) σ δ₀) (twistedCentralizerBorel K L (A i₀) σ δ₀),
-        @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L (A i₀) σ δ₀) τ' →
-        @Measure.IsInvInvariant _ (twistedCentralizerBorel K L (A i₀) σ δ₀) _ τ' →
-      ∀ φ : Hi K L A i₀ → ℂ, Continuous φ → HasCompactSupport φ →
-        ∃ W : Hi K L A i₀ → ℝ, IsTwistedSectionFnOn K L (A i₀) σ δ₀ τ' φ W ∧ Continuous W)
-    (ihCL : ∀ (δ' : (∀ j : {j // j ≠ i₀}, Hi K L A j)), (∀ j : {j // j ≠ i₀}, IsRegularSemisimple (normString K L (A j) σ (δ' j))) →
-      ∀ (τ' : @Measure (sigmaCentralizer (η' K L σ A i₀) δ') (borel _)),
-        @Measure.IsHaarMeasure _ _ _ (borel _) τ' → @Measure.IsInvInvariant _ (borel _) _ τ' →
-        ∀ Ψ : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℂ, Continuous Ψ → HasCompactSupport Ψ →
-          ∃ W : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℝ, Continuous W ∧ (∀ x, 0 ≤ W x) ∧ HasCompactSupport W ∧
-            ∀ x : (∀ j : {j // j ≠ i₀}, Hi K L A j), Ψ (x⁻¹ * δ' * (η' K L σ A i₀) x) ≠ 0 →
-              @integral _ ℝ _ _ (borel _) τ' (fun t => W ((t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * x)) = 1)
-    (δ : (∀ i, Hi K L A i)) (hδ : ∀ i, IsRegularSemisimple (normString K L (A i) σ (δ i)))
-    (τ' : @Measure (sigmaCentralizer (etaPi K L σ A) δ) (borel _)) (hτ' : @Measure.IsHaarMeasure _ _ _ (borel _) τ')
-    (hτ'i : @Measure.IsInvInvariant _ (borel _) _ τ')
-    (Ψ : (∀ i, Hi K L A i) → ℂ) (hΨ : Continuous Ψ) (hΨc : HasCompactSupport Ψ) :
-    ∃ W : (∀ i, Hi K L A i) → ℝ, Continuous W ∧ (∀ x, 0 ≤ W x) ∧ HasCompactSupport W ∧
-      ∀ x : (∀ i, Hi K L A i), Ψ (x⁻¹ * δ * (etaPi K L σ A) x) ≠ 0 →
-        @integral _ ℝ _ _ (borel _) τ' (fun t => W ((t : (∀ i, Hi K L A i)) * x)) = 1 := by
-  classical
-  haveI := fun i => isTopologicalGroup_Hi K L A i
-  haveI := fun i => t2Space_Hi K L A i
-  haveI := fun i => locallyCompactSpace_Hi K L A i
-  haveI := fun i => secondCountableTopology_Hi K L A i
-
-  letI m0 : MeasurableSpace (sigmaCentralizer (etaPi K L σ A) δ) := borel _
-  haveI : BorelSpace (sigmaCentralizer (etaPi K L σ A) δ) := ⟨rfl⟩
-  letI mb' : MeasurableSpace
-      (sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (δ i₀, fun j : {j // j ≠ i₀} => δ j)) := borel _
-  haveI : BorelSpace
-      (sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (δ i₀, fun j : {j // j ≠ i₀} => δ j)) := ⟨rfl⟩
-  haveI := hτ'
-
-  set eb : sigmaCentralizer (etaPi K L σ A) δ ≃ₜ*
-      sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (δ i₀, fun j : {j // j ≠ i₀} => δ j) :=
-    GroupOrbital.torusEquiv (eH K L A i₀) (eH_etaPi K L σ A i₀) δ with heb
-  set τb : @Measure (sigmaCentralizer ((θfam K L σ A i₀).prodMap (η' K L σ A i₀))
-      (δ i₀, fun j : {j // j ≠ i₀} => δ j)) (borel _) := Measure.map eb τ' with hτb_def
-  have hτb : Measure.IsHaarMeasure τb := eb.isHaarMeasure_map τ'
-
-  have hsec₁ : ∀ τ₁ : @Measure (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) (borel _),
-      @Measure.IsHaarMeasure _ _ _ (borel _) τ₁ → @Measure.IsInvInvariant _ (borel _) _ τ₁ →
-      ∀ ψ : Hi K L A i₀ → ℂ, Continuous ψ → HasCompactSupport ψ →
-        ∃ W₁ : Hi K L A i₀ → ℝ, Continuous W₁ ∧ (∀ x, 0 ≤ W₁ x) ∧ HasCompactSupport W₁ ∧
-          ∀ x₁ : Hi K L A i₀, ψ (x₁⁻¹ * δ i₀ * (θfam K L σ A i₀) x₁) ≠ 0 →
-            @integral _ ℝ _ _ (borel _) τ₁ (fun t => W₁ ((t : Hi K L A i₀) * x₁)) = 1 := by
-    intro τ₁ hτ₁ hi₁ ψ hψ hψc
-    obtain ⟨W, ⟨h0, -, hc, h1⟩, hW⟩ := hsecL₀ (δ i₀) (Or.inl (hδ i₀)) τ₁ hτ₁ hi₁ ψ hψ hψc
-    exact ⟨W, hW, h0, hc, h1⟩
-  obtain ⟨Wb, hWb, hWb0, hWbc, hWb1⟩ :=
-    Env.envelope_section_prod (θfam K L σ A i₀) (continuous_θfam K L σ A i₀) (η' K L σ A i₀)
-      (continuous_η' K L σ A i₀) (δ i₀) (fun j : {j // j ≠ i₀} => δ j) τb hτb
-      (fun τ₁ hτ₁ => isInvInvariant_of_regular_head K L σ A i₀ (δ i₀) (hδ i₀) τ₁ hτ₁)
-      (fun τ₂ hτ₂ => isInvInvariant_of_regular_tail K L σ A i₀ (fun j : {j // j ≠ i₀} => δ j) (fun j => hδ j) τ₂ hτ₂)
-      hsec₁ (ihCL (fun j : {j // j ≠ i₀} => δ j) (fun j => hδ j))
-      (Ψ ∘ (eH K L A i₀).symm) (hΨ.comp (eH K L A i₀).symm.continuous)
-      (hΨc.comp_homeomorph (eH K L A i₀).symm.toHomeomorph)
-  refine ⟨Wb ∘ eH K L A i₀, hWb.comp (eH K L A i₀).continuous, fun x => hWb0 _,
-    hWbc.comp_isClosedEmbedding (eH K L A i₀).toHomeomorph.isClosedEmbedding, fun x hx => ?_⟩
-
-  have hx' : (Ψ ∘ (eH K L A i₀).symm)
-      ((eH K L A i₀ x)⁻¹ * (δ i₀, fun j : {j // j ≠ i₀} => δ j) *
-        ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (eH K L A i₀ x)) ≠ 0 := by
-    have : (eH K L A i₀).symm ((eH K L A i₀ x)⁻¹ * (δ i₀, fun j : {j // j ≠ i₀} => δ j) *
-        ((θfam K L σ A i₀).prodMap (η' K L σ A i₀)) (eH K L A i₀ x)) = x⁻¹ * δ * etaPi K L σ A x := by
-      rw [show ((δ i₀, fun j : {j // j ≠ i₀} => δ j) : Hi K L A i₀ × ∀ j : {j // j ≠ i₀}, Hi K L A j) =
-          eH K L A i₀ δ from rfl, ← eH_etaPi K L σ A i₀, ← map_inv, ← map_mul, ← map_mul,
-        (eH K L A i₀).symm_apply_apply]
-    simpa only [Function.comp_apply, this] using hx
-  have key := hWb1 (eH K L A i₀ x) hx'
-  rw [show τb = Measure.map (eb.toHomeomorph.toMeasurableEquiv) τ' from rfl,
-    integral_map_equiv] at key
-  refine Eq.trans (integral_congr_ae (Filter.Eventually.of_forall fun s => ?_)) key
-  show Wb (eH K L A i₀ ((s : ∀ i, Hi K L A i) * x)) =
-    Wb ((eb s : Hi K L A i₀ × ∀ j : {j // j ≠ i₀}, Hi K L A j) * eH K L A i₀ x)
-  rw [map_mul]
-  rfl
-
 end StepSections
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
@@ -3560,166 +2803,6 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
 
 include hμ hμ'
 
-set_option maxHeartbeats 6400000 in
-
-theorem step_ASM
-    (ν : @Measure (∀ i, Gi A i) (borel _)) (hν : @Measure.IsHaarMeasure (∀ i, Gi A i) _ _ (borel _) ν)
-    (ν' : @Measure (∀ i, Hi K L A i) (borel _)) (hν' : @Measure.IsHaarMeasure (∀ i, Hi K L A i) _ _ (borel _) ν')
-    (ν₂ : @Measure (∀ j : {j // j ≠ i₀}, Gi A j) (borel _)) (hν₂ : @Measure.IsHaarMeasure (∀ j : {j // j ≠ i₀}, Gi A j) _ _ (borel _) ν₂)
-    (ν₂' : @Measure (∀ j : {j // j ≠ i₀}, Hi K L A j) (borel _)) (hν₂' : @Measure.IsHaarMeasure (∀ j : {j // j ≠ i₀}, Hi K L A j) _ _ (borel _) ν₂')
-    (cK cL : ℝ≥0) (hcK0 : 0 < cK) (hcL0 : 0 < cL)
-    (hcK : ∀ g : (Gi A i₀) × (∀ j : {j // j ≠ i₀}, Gi A j) → ℂ, Continuous g → HasCompactSupport g →
-      @integral _ ℂ _ _ (borel _) (@Measure.map _ _ (borel _) (borel _) (eG A i₀) ν) g =
-        ((cK : ℝ) : ℂ) * @integral _ ℂ _ _ (glBorelOf (A i₀)) (μ i₀) (fun x₁ =>
-          @integral _ ℂ _ _ (borel _) ν₂ (fun x₂ => g (x₁, x₂))))
-    (hcL : ∀ g : (Hi K L A i₀) × (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℂ, Continuous g → HasCompactSupport g →
-      @integral _ ℂ _ _ (borel _) (@Measure.map _ _ (borel _) (borel _) (eH K L A i₀) ν') g =
-        ((cL : ℝ) : ℂ) * @integral _ ℂ _ _ (glBorelOf (L ⊗[K] A i₀)) (μ' i₀) (fun x₁ =>
-          @integral _ ℂ _ _ (borel _) ν₂' (fun x₂ => g (x₁, x₂))))
-    (F : (∀ i, Gi A i) → ℂ) (hF : Continuous F) (hFc : HasCompactSupport F)
-    (Φ : (∀ i, Hi K L A i) → ℂ) (hΦ : Continuous Φ) (hΦc : HasCompactSupport Φ)
-    (δ : (∀ i, Hi K L A i))
-    (τ : @Measure (Subgroup.centralizer ({(fun i => Matrix.GeneralLinearGroup.scalar (Fin 2) (c i) : (∀ i, Gi A i))} : Set (∀ i, Gi A i))) (borel _))
-    (τ' : @Measure (sigmaCentralizer (etaPi K L σ A) δ) (borel _))
-    (τ₁ : @Measure (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)} : Set (Gi A i₀))) (borel _))
-    (τ₂ : @Measure (Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j))) (borel _))
-    (τ₁' : @Measure (sigmaCentralizer (θfam K L σ A i₀) (δ i₀)) (borel _))
-    (τ₂' : @Measure (sigmaCentralizer (η' K L σ A i₀) (fun j : {j // j ≠ i₀} => δ j)) (borel _))
-    (hτ₁ : @Measure.IsHaarMeasure _ _ _ (borel _) τ₁) (hτ₂ : @Measure.IsHaarMeasure _ _ _ (borel _) τ₂)
-    (hτ₁' : @Measure.IsHaarMeasure _ _ _ (borel _) τ₁') (hτ₂' : @Measure.IsHaarMeasure _ _ _ (borel _) τ₂')
-    (hτ₁i : @Measure.IsInvInvariant _ (borel _) _ τ₁) (hτ₂i : @Measure.IsInvInvariant _ (borel _) _ τ₂)
-    (hτ₁'i : @Measure.IsInvInvariant _ (borel _) _ τ₁') (hτ₂'i : @Measure.IsInvInvariant _ (borel _) _ τ₂')
-    (hτbeq : @Measure.map _ _ (borel _) (borel _) (GroupOrbital.centTransport (eG A i₀) (fun i => Matrix.GeneralLinearGroup.scalar (Fin 2) (c i) : (∀ i, Gi A i))) τ =
-      @Measure.map _ _ (@Prod.instMeasurableSpace _ _ (borel _) (borel _)) (borel _)
-        (GroupOrbital.prodCentEquiv (Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)) (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)))
-        (@Measure.prod _ _ (borel _) (borel _) τ₁ τ₂))
-    (hτb'eq : @Measure.map _ _ (borel _) (borel _) (GroupOrbital.torusEquiv (eH K L A i₀) (eH_etaPi K L σ A i₀) δ) τ' =
-      @Measure.map _ _ (@Prod.instMeasurableSpace _ _ (borel _) (borel _)) (borel _)
-        (GroupOrbital.prodTorusEquiv (θfam K L σ A i₀) (η' K L σ A i₀) (δ i₀) (fun j : {j // j ≠ i₀} => δ j))
-        (@Measure.prod _ _ (borel _) (borel _) τ₁' τ₂'))
-
-    (ω₀ : (Gi A i₀) → ℝ) (hω₀c : Continuous ω₀) (hω₀0 : ∀ x, 0 ≤ ω₀ x) (hω₀s : HasCompactSupport ω₀)
-    (hω₀1 : ∀ x₁ : (Gi A i₀), @integral _ ℝ _ _ (borel _) τ₁ (fun t => ω₀ ((t : (Gi A i₀)) * x₁)) = 1)
-    (ω' : (∀ j : {j // j ≠ i₀}, Gi A j) → ℝ) (hω'c : Continuous ω') (hω'0 : ∀ x, 0 ≤ ω' x) (hω's : HasCompactSupport ω')
-    (hω'1 : ∀ x₂ : (∀ j : {j // j ≠ i₀}, Gi A j), @integral _ ℝ _ _ (borel _) τ₂ (fun t => ω' ((t : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) = 1)
-    (W₀ : (Hi K L A i₀) → ℝ) (hW₀c : Continuous W₀) (hW₀0 : ∀ x, 0 ≤ W₀ x) (hW₀s : HasCompactSupport W₀)
-    (hW₀1 : ∀ x₁ : (Hi K L A i₀), (∃ z : (∀ j : {j // j ≠ i₀}, Hi K L A j), Φ ((eH K L A i₀).symm (x₁⁻¹ * δ i₀ * (θfam K L σ A i₀) x₁, z)) ≠ 0) →
-      @integral _ ℝ _ _ (borel _) τ₁' (fun t => W₀ ((t : (Hi K L A i₀)) * x₁)) = 1)
-    (W' : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℝ) (hW'c : Continuous W') (hW'0 : ∀ x, 0 ≤ W' x) (hW's : HasCompactSupport W')
-    (hW'1 : ∀ x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j), (∃ z : (Hi K L A i₀),
-        Φ ((eH K L A i₀).symm (z, x₂⁻¹ * (fun j : {j // j ≠ i₀} => δ j) * (η' K L σ A i₀) x₂)) ≠ 0) →
-      @integral _ ℝ _ _ (borel _) τ₂' (fun t => W' ((t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * x₂)) = 1)
-
-    (hone : ∀ J J' : ℂ,
-      IsTwistedOrbitalIntegralOn K L (A i₀) σ (μ' i₀) (δ i₀) τ₁'
-        (fun h : (Hi K L A i₀) => @integral _ ℂ _ _ (borel _) ν₂' (fun x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j) =>
-          Φ ((eH K L A i₀).symm (h, x₂⁻¹ * (fun j : {j // j ≠ i₀} => δ j) * (η' K L σ A i₀) x₂)) * (W' x₂ : ℂ))) J' →
-      IsOrbitalIntegralOn (A i₀) (μ i₀) (Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)) τ₁
-        (fun g : (Gi A i₀) => (((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * @integral _ ℂ _ _ (borel _) ν₂ (fun x₂ : (∀ j : {j // j ≠ i₀}, Gi A j) =>
-          F ((eG A i₀).symm (g, x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) * (ω' x₂ : ℂ))) J →
-      J' = J)
-    (I I' : ℂ) (hI' : GroupOrbital.IsValue (etaPi K L σ A) ν' δ τ' Φ I')
-    (hI : GroupOrbital.IsValueC ν (fun i => Matrix.GeneralLinearGroup.scalar (Fin 2) (c i) : (∀ i, Gi A i)) τ F I) :
-    I' = I := by
-  haveI := fun i => locallyCompactSpace_Gi A i
-  haveI := fun i => secondCountableTopology_Gi A i
-  haveI := fun i => isTopologicalGroup_Hi K L A i
-  haveI := fun i => t2Space_Hi K L A i
-  haveI := fun i => locallyCompactSpace_Hi K L A i
-  haveI := fun i => secondCountableTopology_Hi K L A i
-  have hcL0' : ((cL : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hcL0.ne'
-  have hcK0' : ((cK : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hcK0.ne'
-
-  have hI'b := GroupOrbital.IsValue.map (eH K L A i₀) (eH_etaPi K L σ A i₀) ν' δ τ' Φ I' hI'
-  rw [hτb'eq] at hI'b
-  have hνb' : @Measure.IsHaarMeasure _ _ _ (borel _) (@Measure.map _ _ (borel _) (borel _) (eH K L A i₀) ν') := by
-    letI : MeasurableSpace (∀ i, Hi K L A i) := borel _; haveI : BorelSpace (∀ i, Hi K L A i) := ⟨rfl⟩
-    letI : MeasurableSpace ((Hi K L A i₀) × (∀ j : {j // j ≠ i₀}, Hi K L A j)) := borel _; haveI : BorelSpace ((Hi K L A i₀) × (∀ j : {j // j ≠ i₀}, Hi K L A j)) := ⟨rfl⟩
-    haveI := hν'
-    exact (eH K L A i₀).isHaarMeasure_map ν'
-  have hΦb : Continuous (Φ ∘ (eH K L A i₀).symm) := hΦ.comp (eH K L A i₀).symm.continuous
-  have hΦbc : HasCompactSupport (Φ ∘ (eH K L A i₀).symm) :=
-    hΦc.comp_isClosedEmbedding (eH K L A i₀).symm.toHomeomorph.isClosedEmbedding
-  have hnL : ∀ (x₁ : (Hi K L A i₀)) (x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j)),
-      (Φ ∘ (eH K L A i₀).symm) (x₁⁻¹ * δ i₀ * (θfam K L σ A i₀) x₁,
-        x₂⁻¹ * (fun j : {j // j ≠ i₀} => δ j) * (η' K L σ A i₀) x₂) ≠ 0 →
-      @integral _ ℝ _ _ (borel _) τ₁' (fun t => W₀ ((t : (Hi K L A i₀)) * x₁)) = 1 ∧
-      @integral _ ℝ _ _ (borel _) τ₂' (fun t => W' ((t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * x₂)) = 1 :=
-    fun x₁ x₂ h => ⟨hW₀1 x₁ ⟨_, h⟩, hW'1 x₂ ⟨_, h⟩⟩
-  have eqL := GroupOrbital.value_eq_mul_iterated (θfam K L σ A i₀) (continuous_θfam K L σ A i₀)
-    (η' K L σ A i₀) (continuous_η' K L σ A i₀) (δ i₀) (fun j : {j // j ≠ i₀} => δ j) _ hνb'
-    (μ' i₀) (hμ' i₀) ν₂' hν₂' cL hcL τ₁' hτ₁' hτ₁'i τ₂' hτ₂' hτ₂'i (Φ ∘ (eH K L A i₀).symm) hΦb hΦbc
-    W₀ W' hW₀c hW₀0 hW₀s hW'c hW'0 hW's hnL I' hI'b
-
-  have hIb := GroupOrbital.IsValueC.map (eG A i₀) ν (fun i => Matrix.GeneralLinearGroup.scalar (Fin 2) (c i) : (∀ i, Gi A i)) τ F I hI
-  rw [hτbeq] at hIb
-  have hνb : @Measure.IsHaarMeasure _ _ _ (borel _) (@Measure.map _ _ (borel _) (borel _) (eG A i₀) ν) := by
-    letI : MeasurableSpace (∀ i, Gi A i) := borel _; haveI : BorelSpace (∀ i, Gi A i) := ⟨rfl⟩
-    letI : MeasurableSpace ((Gi A i₀) × (∀ j : {j // j ≠ i₀}, Gi A j)) := borel _; haveI : BorelSpace ((Gi A i₀) × (∀ j : {j // j ≠ i₀}, Gi A j)) := ⟨rfl⟩
-    haveI := hν
-    exact (eG A i₀).isHaarMeasure_map ν
-  have hFb : Continuous (F ∘ (eG A i₀).symm) := hF.comp (eG A i₀).symm.continuous
-  have hFbc : HasCompactSupport (F ∘ (eG A i₀).symm) :=
-    hFc.comp_isClosedEmbedding (eG A i₀).symm.toHomeomorph.isClosedEmbedding
-  have hnK : ∀ (x₁ : (Gi A i₀)) (x₂ : (∀ j : {j // j ≠ i₀}, Gi A j)),
-      (F ∘ (eG A i₀).symm) (x₁⁻¹ * Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀) * x₁, x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂) ≠ 0 →
-      @integral _ ℝ _ _ (borel _) τ₁ (fun t => ω₀ ((t : (Gi A i₀)) * x₁)) = 1 ∧
-      @integral _ ℝ _ _ (borel _) τ₂ (fun t => ω' ((t : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) = 1 :=
-    fun x₁ x₂ _ => ⟨hω₀1 x₁, hω'1 x₂⟩
-  have eqK := GroupOrbital.valueC_eq_mul_iterated (Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)) (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) _ hνb
-    (μ i₀) (hμ i₀) ν₂ hν₂ cK hcK τ₁ hτ₁ hτ₁i τ₂ hτ₂ hτ₂i (F ∘ (eG A i₀).symm) hFb hFbc
-    ω₀ ω' hω₀c hω₀0 hω₀s hω'c hω'0 hω's hnK I hIb
-
-  set Φ₀ : (Hi K L A i₀) → ℂ := fun h => @integral _ ℂ _ _ (borel _) ν₂' (fun x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j) =>
-      Φ ((eH K L A i₀).symm (h, x₂⁻¹ * (fun j : {j // j ≠ i₀} => δ j) * (η' K L σ A i₀) x₂)) * (W' x₂ : ℂ)) with hΦ₀
-  set F₀ : (Gi A i₀) → ℂ := fun g => (((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * @integral _ ℂ _ _ (borel _) ν₂ (fun x₂ : (∀ j : {j // j ≠ i₀}, Gi A j) =>
-      F ((eG A i₀).symm (g, x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) * (ω' x₂ : ℂ)) with hF₀
-  set J' : ℂ := @integral _ ℂ _ _ (glBorelOf (L ⊗[K] A i₀)) (μ' i₀)
-      (fun x₁ => Φ₀ (x₁⁻¹ * δ i₀ * (θfam K L σ A i₀) x₁) * (W₀ x₁ : ℂ)) with hJ'
-  set J : ℂ := @integral _ ℂ _ _ (glBorelOf (A i₀)) (μ i₀)
-      (fun x₁ => F₀ (x₁⁻¹ * Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀) * x₁) * (ω₀ x₁ : ℂ)) with hJ
-
-  have hI'J : I' = ((cL : ℝ) : ℂ) * J' := by
-    rw [eqL, hJ']
-    congr 1
-    refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-    show (∫ x₂, (Φ ∘ (eH K L A i₀).symm) (x₁⁻¹ * δ i₀ * (θfam K L σ A i₀) x₁,
-        x₂⁻¹ * (fun j : {j // j ≠ i₀} => δ j) * (η' K L σ A i₀) x₂) * ((W₀ x₁ * W' x₂ : ℝ) : ℂ) ∂ν₂') =
-      Φ₀ (x₁⁻¹ * δ i₀ * (θfam K L σ A i₀) x₁) * (W₀ x₁ : ℂ)
-    rw [hΦ₀, ← integral_mul_const]
-    refine integral_congr_ae (Filter.Eventually.of_forall fun x₂ => ?_)
-    simp only [Function.comp_apply, Complex.ofReal_mul]
-    ring
-
-  have hIJ : I = ((cL : ℝ) : ℂ) * J := by
-    rw [eqK, hJ, ← integral_const_mul, ← integral_const_mul]
-    refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-    have hin : (∫ x₂, (F ∘ (eG A i₀).symm) (x₁⁻¹ * Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀) * x₁,
-          x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂) * ((ω₀ x₁ * ω' x₂ : ℝ) : ℂ) ∂ν₂) =
-        (ω₀ x₁ : ℂ) * ∫ x₂, F ((eG A i₀).symm (x₁⁻¹ * Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀) * x₁,
-          x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) * (ω' x₂ : ℂ) ∂ν₂ := by
-      rw [← integral_const_mul]
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x₂ => ?_)
-      simp only [Function.comp_apply, Complex.ofReal_mul]
-      ring
-    show ((cK : ℝ) : ℂ) * _ = ((cL : ℝ) : ℂ) * (F₀ _ * _)
-    rw [hin, hF₀]
-    field_simp
-
-  have hW₀m : Measurable[borel (Hi K L A i₀)] W₀ := by
-    letI : MeasurableSpace (Hi K L A i₀) := borel _; haveI : BorelSpace (Hi K L A i₀) := ⟨rfl⟩
-    exact hW₀c.measurable
-  have hω₀m : Measurable[borel (Gi A i₀)] ω₀ := by
-    letI : MeasurableSpace (Gi A i₀) := borel _; haveI : BorelSpace (Gi A i₀) := ⟨rfl⟩
-    exact hω₀c.measurable
-  have hJ'val : IsTwistedOrbitalIntegralOn K L (A i₀) σ (μ' i₀) (δ i₀) τ₁' Φ₀ J' := by
-    refine ⟨W₀, ⟨hW₀0, hW₀m, hW₀s, fun x₁ hx => hW₀1 x₁ ?_⟩, rfl⟩
-    obtain ⟨x₂, hx₂⟩ := @integral_ne_zero_exists _ (borel _) ν₂' _ hx
-    exact ⟨_, fun h0 => hx₂ (by rw [h0, zero_mul])⟩
-  have hJval : IsOrbitalIntegralOn (A i₀) (μ i₀) (Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)) τ₁ F₀ J :=
-    ⟨ω₀, ⟨hω₀0, hω₀m, hω₀s, fun x₁ _ => hω₀1 x₁⟩, rfl⟩
-  rw [hI'J, hIJ, hone J J' hJ'val hJval]
-
 end StepASM
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
 
@@ -3744,238 +2827,6 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
   (hμ' : ∀ i, @Measure.IsHaarMeasure _ _ _ (glBorelOf (L ⊗[K] A i)) (μ' i))
 
 include hμ hμ'
-
-set_option maxHeartbeats 6400000 in
-
-theorem step_ONE
-    (ν₂ : @Measure (∀ j : {j // j ≠ i₀}, Gi A j) (borel _)) (hν₂ : @Measure.IsHaarMeasure (∀ j : {j // j ≠ i₀}, Gi A j) _ _ (borel _) ν₂)
-    (ν₂' : @Measure (∀ j : {j // j ≠ i₀}, Hi K L A j) (borel _)) (hν₂' : @Measure.IsHaarMeasure (∀ j : {j // j ≠ i₀}, Hi K L A j) _ _ (borel _) ν₂')
-    (cK cL : ℝ≥0)
-    (F : (∀ i, Gi A i) → ℂ) (hF : Continuous F) (hFc : HasCompactSupport F)
-    (Φ : (∀ i, Hi K L A i) → ℂ) (hΦ : Continuous Φ) (hΦc : HasCompactSupport Φ)
-    (hsecK₀ : ∀ γ₀ : Gi A i₀, IsRegularSemisimple γ₀ →
-      ∀ τ : @Measure (Subgroup.centralizer ({γ₀} : Set (Gi A i₀))) (centralizerBorel (A i₀) γ₀),
-        @Measure.IsHaarMeasure _ _ _ (centralizerBorel (A i₀) γ₀) τ →
-      ∀ f : Gi A i₀ → ℂ, Continuous f → HasCompactSupport f →
-        ∃ w : Gi A i₀ → ℝ, IsSectionFnOn (A i₀) γ₀ τ f w ∧ Continuous w)
-    (hsecL₀ : ∀ δ₀ : Hi K L A i₀,
-      (IsRegularSemisimple (normString K L (A i₀) σ δ₀) ∨
-        ∃ d : (L ⊗[K] A i₀)ˣ, IsSigmaConjugate K L (A i₀) σ δ₀ (Matrix.GeneralLinearGroup.scalar (Fin 2) d)) →
-      ∀ τ' : @Measure (twistedCentralizer K L (A i₀) σ δ₀) (twistedCentralizerBorel K L (A i₀) σ δ₀),
-        @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L (A i₀) σ δ₀) τ' →
-        @Measure.IsInvInvariant _ (twistedCentralizerBorel K L (A i₀) σ δ₀) _ τ' →
-      ∀ φ : Hi K L A i₀ → ℂ, Continuous φ → HasCompactSupport φ →
-        ∃ W : Hi K L A i₀ → ℝ, IsTwistedSectionFnOn K L (A i₀) σ δ₀ τ' φ W ∧ Continuous W)
-
-    (δ' : (∀ j : {j // j ≠ i₀}, Hi K L A j))
-    (τ₂ : @Measure (Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j))) (borel _))
-    (τ₂' : @Measure (sigmaCentralizer (η' K L σ A i₀) δ') (borel _))
-    (ω' : (∀ j : {j // j ≠ i₀}, Gi A j) → ℝ) (hω'c : Continuous ω') (hω'0 : ∀ x, 0 ≤ ω' x) (hω's : HasCompactSupport ω')
-    (hω'm : Measurable[borel (∀ j : {j // j ≠ i₀}, Gi A j)] ω')
-    (hω'1 : ∀ x₂ : (∀ j : {j // j ≠ i₀}, Gi A j), @integral _ ℝ _ _ (borel _) τ₂ (fun t => ω' ((t : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) = 1)
-    (W' : (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℝ) (hW'c : Continuous W') (hW'0 : ∀ x, 0 ≤ W' x) (hW's : HasCompactSupport W')
-    (hW'm : Measurable[borel (∀ j : {j // j ≠ i₀}, Hi K L A j)] W')
-    (hW'1 : ∀ x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j), (∃ z : (Hi K L A i₀),
-        Φ ((eH K L A i₀).symm (z, x₂⁻¹ * δ' * (η' K L σ A i₀) x₂)) ≠ 0) →
-      @integral _ ℝ _ _ (borel _) τ₂' (fun t => W' ((t : (∀ j : {j // j ≠ i₀}, Hi K L A j)) * x₂)) = 1)
-
-    (hcent : ∀ (γ₀ : (Gi A i₀)) (δ₀ y₀ : (Hi K L A i₀)), IsRegularSemisimple γ₀ →
-      IsRegularSemisimple (normString K L (A i₀) σ δ₀) → IsNormConjugator K L (A i₀) σ γ₀ δ₀ y₀ →
-      ∀ (τ₀ : @Measure (Subgroup.centralizer ({γ₀} : Set (Gi A i₀))) (borel _))
-        (τ₀' : @Measure (sigmaCentralizer (θfam K L σ A i₀) δ₀) (borel _)),
-        @Measure.IsHaarMeasure _ _ _ (borel _) τ₀ → @Measure.IsHaarMeasure _ _ _ (borel _) τ₀' →
-        @Measure.map _ _ (borel _) (borel (Hi K L A i₀))
-            (fun t : sigmaCentralizer (θfam K L σ A i₀) δ₀ => y₀⁻¹ * (t : (Hi K L A i₀)) * y₀) τ₀' =
-          @Measure.map _ _ (borel _) (borel (Hi K L A i₀))
-            (fun s : Subgroup.centralizer ({γ₀} : Set (Gi A i₀)) => φfam K L A i₀ (s : (Gi A i₀))) τ₀ →
-      ∀ (ω₀ : (Gi A i₀) → ℝ) (W₀ : (Hi K L A i₀) → ℝ),
-      Continuous ω₀ → (∀ x, 0 ≤ ω₀ x) → HasCompactSupport ω₀ →
-      (∀ (x₁ : (Gi A i₀)) (x₂ : (∀ j : {j // j ≠ i₀}, Gi A j)), F ((eG A i₀).symm (x₁⁻¹ * γ₀ * x₁, x₂)) ≠ 0 →
-        @integral _ ℝ _ _ (borel _) τ₀ (fun t => ω₀ ((t : (Gi A i₀)) * x₁)) = 1) →
-      Continuous W₀ → (∀ x, 0 ≤ W₀ x) → HasCompactSupport W₀ →
-      (∀ (x₁ : (Hi K L A i₀)) (x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j)), Φ ((eH K L A i₀).symm (x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁, x₂)) ≠ 0 →
-        @integral _ ℝ _ _ (borel _) τ₀' (fun t => W₀ ((t : (Hi K L A i₀)) * x₁)) = 1) →
-      ∀ J J' : ℂ,
-        GroupOrbital.IsValue (η' K L σ A i₀) ν₂' δ' τ₂'
-          (fun h' : (∀ j : {j // j ≠ i₀}, Hi K L A j) => @integral _ ℂ _ _ (glBorelOf (L ⊗[K] A i₀)) (μ' i₀) (fun x₁ =>
-            Φ ((eH K L A i₀).symm (x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁, h')) * (W₀ x₁ : ℂ))) J' →
-        GroupOrbital.IsValueC ν₂ (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) τ₂
-          (fun g' : (∀ j : {j // j ≠ i₀}, Gi A j) => (((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) *
-            @integral _ ℂ _ _ (glBorelOf (A i₀)) (μ i₀) (fun x₁ =>
-              F ((eG A i₀).symm (x₁⁻¹ * γ₀ * x₁, g')) * (ω₀ x₁ : ℂ))) J →
-        J' = J)
-
-    (hΦ₀c : Continuous (fun h : (Hi K L A i₀) => @integral _ ℂ _ _ (borel _) ν₂' (fun x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j) =>
-          Φ ((eH K L A i₀).symm (h, x₂⁻¹ * δ' * (η' K L σ A i₀) x₂)) * (W' x₂ : ℂ))))
-    (hF₀c : Continuous (fun g : (Gi A i₀) => (((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * @integral _ ℂ _ _ (borel _) ν₂ (fun x₂ : (∀ j : {j // j ≠ i₀}, Gi A j) =>
-          F ((eG A i₀).symm (g, x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) * (ω' x₂ : ℂ)))) :
-    ∀ δ₀ : (Hi K L A i₀), IsRegularSemisimple (normString K L (A i₀) σ δ₀) →
-    ∀ γ₀ ∈ (Set.univ : Set (Gi A i₀)), IsRegularSemisimple γ₀ →
-    ∀ y₀ : (Hi K L A i₀), IsNormConjugator K L (A i₀) σ γ₀ δ₀ y₀ →
-    ∀ (τ₀ : @Measure (Subgroup.centralizer ({γ₀} : Set (Gi A i₀))) (centralizerBorel (A i₀) γ₀))
-      (τ₀' : @Measure (twistedCentralizer K L (A i₀) σ δ₀) (twistedCentralizerBorel K L (A i₀) σ δ₀)),
-      @Measure.IsHaarMeasure _ _ _ (centralizerBorel (A i₀) γ₀) τ₀ →
-      @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L (A i₀) σ δ₀) τ₀' →
-      Coupled K L (A i₀) σ γ₀ δ₀ y₀ τ₀ τ₀' →
-      ∀ I₀ I₀' : ℂ,
-        IsTwistedOrbitalIntegralOn K L (A i₀) σ (μ' i₀) δ₀ τ₀'
-          (fun h : (Hi K L A i₀) => @integral _ ℂ _ _ (borel _) ν₂' (fun x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j) =>
-            Φ ((eH K L A i₀).symm (h, x₂⁻¹ * δ' * (η' K L σ A i₀) x₂)) * (W' x₂ : ℂ))) I₀' →
-        IsOrbitalIntegralOn (A i₀) (μ i₀) γ₀ τ₀
-          (fun g : (Gi A i₀) => (((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * @integral _ ℂ _ _ (borel _) ν₂ (fun x₂ : (∀ j : {j // j ≠ i₀}, Gi A j) =>
-            F ((eG A i₀).symm (g, x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) * (ω' x₂ : ℂ))) I₀ →
-        I₀' = I₀ := by
-  intro δ₀ hδ₀ γ₀ _ hγ₀ y₀ hy₀ τ₀ τ₀' hτ₀ hτ₀' hcpl₀ I₀ I₀' hI₀' hI₀
-  haveI := fun i => locallyCompactSpace_Gi A i
-  haveI := fun i => secondCountableTopology_Gi A i
-  haveI := fun i => isTopologicalGroup_Hi K L A i
-  haveI := fun i => t2Space_Hi K L A i
-  haveI := fun i => locallyCompactSpace_Hi K L A i
-  haveI := fun i => secondCountableTopology_Hi K L A i
-  letI mG₀ : MeasurableSpace (Gi A i₀) := glBorelOf (A i₀); haveI : BorelSpace (Gi A i₀) := borelSpace_glBorelOf _
-  letI mH₀ : MeasurableSpace (Hi K L A i₀) := glBorelOf (L ⊗[K] A i₀); haveI : BorelSpace (Hi K L A i₀) := borelSpace_glBorelOf _
-  letI mG' : MeasurableSpace (∀ j : {j // j ≠ i₀}, Gi A j) := borel _; haveI : BorelSpace (∀ j : {j // j ≠ i₀}, Gi A j) := ⟨rfl⟩
-  letI mH' : MeasurableSpace (∀ j : {j // j ≠ i₀}, Hi K L A j) := borel _; haveI : BorelSpace (∀ j : {j // j ≠ i₀}, Hi K L A j) := ⟨rfl⟩
-  haveI := hμ i₀; haveI := hμ' i₀; haveI := hν₂; haveI := hν₂'
-
-  obtain ⟨W₀, ⟨hW₀0, hW₀m, hW₀s, hW₀1⟩, rfl⟩ := hI₀'
-  obtain ⟨ω₀, ⟨hω₀0, hω₀m, hω₀s, hω₀1⟩, rfl⟩ := hI₀
-
-  have hτ₀'i := isInvInvariant_of_regular_head K L σ A i₀ δ₀ hδ₀ τ₀' hτ₀'
-  have hτ₀i : @Measure.IsInvInvariant _ (borel _) _ τ₀ :=
-    Carriers.OrbitalCarriers.isInvInvariant_of_isHaarMeasure_of_isClosed _
-      (Carriers.OrbitalCarriers.isClosed_centralizer (A i₀) γ₀)
-      (Carriers.RegularCentralizer.isMulCommutative_centralizer_of_isRegularSemisimple hγ₀) τ₀ hτ₀
-
-  set kL : (Hi K L A i₀) → (∀ j : {j // j ≠ i₀}, Hi K L A j) → ℂ := fun h x₂ =>
-    Φ ((eH K L A i₀).symm (h, x₂⁻¹ * δ' * (η' K L σ A i₀) x₂)) * (W' x₂ : ℂ) with hkL
-  set kK : (Gi A i₀) → (∀ j : {j // j ≠ i₀}, Gi A j) → ℂ := fun g x₂ =>
-    F ((eG A i₀).symm (g, x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) * (ω' x₂ : ℂ) with hkK
-
-  have hΦb : Continuous (Φ ∘ (eH K L A i₀).symm) := hΦ.comp (eH K L A i₀).symm.continuous
-  have hΦbc : HasCompactSupport (Φ ∘ (eH K L A i₀).symm) :=
-    hΦc.comp_isClosedEmbedding (eH K L A i₀).symm.toHomeomorph.isClosedEmbedding
-  have hFb : Continuous (F ∘ (eG A i₀).symm) := hF.comp (eG A i₀).symm.continuous
-  have hFbc : HasCompactSupport (F ∘ (eG A i₀).symm) :=
-    hFc.comp_isClosedEmbedding (eG A i₀).symm.toHomeomorph.isClosedEmbedding
-  obtain ⟨ψL, hψLc, hψLs, hψL1⟩ := S30SemilocalCent.Env.exists_bump_eq_one (hΦbc.isCompact.image continuous_fst)
-  obtain ⟨ψK, hψKc, hψKs, hψK1⟩ := S30SemilocalCent.Env.exists_bump_eq_one (hFbc.isCompact.image continuous_fst)
-  obtain ⟨W₀ₑ, ⟨hW₀ₑ0, hW₀ₑm, hW₀ₑs, hW₀ₑ1⟩, hW₀ₑc⟩ := hsecL₀ δ₀ (Or.inl hδ₀) τ₀' hτ₀' hτ₀'i ψL hψLc hψLs
-  obtain ⟨ω₀ₑ, ⟨hω₀ₑ0, hω₀ₑm, hω₀ₑs, hω₀ₑ1⟩, hω₀ₑc⟩ := hsecK₀ γ₀ hγ₀ τ₀ hτ₀ ψK hψKc hψKs
-  have hW₀ₑE : ∀ (x₁ : (Hi K L A i₀)) (z : (∀ j : {j // j ≠ i₀}, Hi K L A j)),
-      Φ ((eH K L A i₀).symm (x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁, z)) ≠ 0 →
-      @integral _ ℝ _ _ (borel _) τ₀' (fun t => W₀ₑ ((t : (Hi K L A i₀)) * x₁)) = 1 := by
-    intro x₁ z hz
-    apply hW₀ₑ1 x₁
-    rw [hψL1 _ ⟨(x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁, z), subset_tsupport _ hz, rfl⟩]
-    exact one_ne_zero
-  have hω₀ₑE : ∀ (x₁ : (Gi A i₀)) (z : (∀ j : {j // j ≠ i₀}, Gi A j)),
-      F ((eG A i₀).symm (x₁⁻¹ * γ₀ * x₁, z)) ≠ 0 →
-      @integral _ ℝ _ _ (borel _) τ₀ (fun t => ω₀ₑ ((t : (Gi A i₀)) * x₁)) = 1 := by
-    intro x₁ z hz
-    apply hω₀ₑ1 x₁
-    rw [hψK1 _ ⟨(x₁⁻¹ * γ₀ * x₁, z), subset_tsupport _ hz, rfl⟩]
-    exact one_ne_zero
-
-  have hswL := GroupOrbital.integral_twistedConj_mul_eq_of_sections (θfam K L σ A i₀) (continuous_θfam K L σ A i₀)
-    (μ' i₀) (hμ' i₀) δ₀ τ₀' hτ₀' hτ₀'i (fun h => ∫ x₂, kL h x₂ ∂ν₂') hΦ₀c W₀ W₀ₑ hW₀0 hW₀ₑ0 hW₀m hW₀ₑm hW₀1
-    (fun x₁ hx => by
-      beta_reduce at hx
-      obtain ⟨x₂, hx₂⟩ := @integral_ne_zero_exists _ (borel _) ν₂' _ hx
-      exact hW₀ₑE x₁ _ (fun h0 => hx₂ (by simp only [hkL]; rw [h0, zero_mul])))
-  have hswK := GroupOrbital.integral_conj_mul_eq_of_sections (μ i₀) (hμ i₀) γ₀ τ₀ hτ₀ hτ₀i
-    (fun g => (((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * ∫ x₂, kK g x₂ ∂ν₂) hF₀c ω₀ ω₀ₑ hω₀0 hω₀ₑ0 hω₀m hω₀ₑm hω₀1
-    (fun x₁ hx => by
-      beta_reduce at hx
-      have hx' : (∫ x₂, kK (x₁⁻¹ * γ₀ * x₁) x₂ ∂ν₂) ≠ 0 := fun h0 => hx (by rw [h0, mul_zero])
-      obtain ⟨x₂, hx₂⟩ := @integral_ne_zero_exists _ (borel _) ν₂ _ hx'
-      exact hω₀ₑE x₁ _ (fun h0 => hx₂ (by simp only [hkK]; rw [h0, zero_mul])))
-  rw [hswL, hswK]
-
-  set J' : ℂ := @integral _ ℂ _ _ (borel _) ν₂' (fun x₂ : (∀ j : {j // j ≠ i₀}, Hi K L A j) =>
-      (@integral _ ℂ _ _ (glBorelOf (L ⊗[K] A i₀)) (μ' i₀) (fun x₁ =>
-        Φ ((eH K L A i₀).symm (x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁, x₂⁻¹ * δ' * (η' K L σ A i₀) x₂)) * (W₀ₑ x₁ : ℂ))) *
-      (W' x₂ : ℂ)) with hJ'
-  set J : ℂ := @integral _ ℂ _ _ (borel _) ν₂ (fun x₂ : (∀ j : {j // j ≠ i₀}, Gi A j) =>
-      ((((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * @integral _ ℂ _ _ (glBorelOf (A i₀)) (μ i₀) (fun x₁ =>
-        F ((eG A i₀).symm (x₁⁻¹ * γ₀ * x₁, x₂⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * x₂)) * (ω₀ₑ x₁ : ℂ))) *
-      (ω' x₂ : ℂ)) with hJ
-
-  haveI : BorelSpace ((Hi K L A i₀) × (∀ j : {j // j ≠ i₀}, Hi K L A j)) := Prod.borelSpace
-  haveI : BorelSpace ((Gi A i₀) × (∀ j : {j // j ≠ i₀}, Gi A j)) := Prod.borelSpace
-  have hθc := continuous_θfam K L σ A i₀
-  have hη'c := continuous_η' K L σ A i₀
-  have hgL : Continuous (fun p : (Hi K L A i₀) × (∀ j : {j // j ≠ i₀}, Hi K L A j) =>
-      Φ ((eH K L A i₀).symm (p.1⁻¹ * δ₀ * (θfam K L σ A i₀) p.1, p.2⁻¹ * δ' * (η' K L σ A i₀) p.2)) *
-        (W' p.2 : ℂ) * (W₀ₑ p.1 : ℂ)) := by
-    refine ((hΦ.comp ((eH K L A i₀).symm.continuous.comp ?_)).mul
-      (Complex.continuous_ofReal.comp (hW'c.comp continuous_snd))).mul
-      (Complex.continuous_ofReal.comp (hW₀ₑc.comp continuous_fst))
-    exact (((continuous_fst.inv).mul continuous_const).mul (hθc.comp continuous_fst)).prodMk
-      (((continuous_snd.inv).mul continuous_const).mul (hη'c.comp continuous_snd))
-  have hprodcs : ∀ {P Q : Type} [TopologicalSpace P] [TopologicalSpace Q] (u : P → ℝ) (v : Q → ℝ)
-      (hu : HasCompactSupport u) (hv : HasCompactSupport v) (g : P × Q → ℂ),
-      HasCompactSupport (fun p : P × Q => g p * (v p.2 : ℂ) * (u p.1 : ℂ)) := by
-    intro P Q _ _ u v hu hv g
-    refine HasCompactSupport.intro' (hu.prod hv) ((isClosed_tsupport _).prod (isClosed_tsupport _)) ?_
-    intro p hp
-    rw [Set.mem_prod, not_and_or] at hp
-    rcases hp with h | h
-    · rw [image_eq_zero_of_notMem_tsupport h, Complex.ofReal_zero, mul_zero]
-    · rw [image_eq_zero_of_notMem_tsupport h, Complex.ofReal_zero, mul_zero, zero_mul]
-  have hgLs := hprodcs W₀ₑ W' hW₀ₑs hW's (fun p : (Hi K L A i₀) × (∀ j : {j // j ≠ i₀}, Hi K L A j) =>
-      Φ ((eH K L A i₀).symm (p.1⁻¹ * δ₀ * (θfam K L σ A i₀) p.1, p.2⁻¹ * δ' * (η' K L σ A i₀) p.2)))
-  have hgK : Continuous (fun p : (Gi A i₀) × (∀ j : {j // j ≠ i₀}, Gi A j) =>
-      F ((eG A i₀).symm (p.1⁻¹ * γ₀ * p.1, p.2⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * p.2)) * (ω' p.2 : ℂ) * (ω₀ₑ p.1 : ℂ)) := by
-    refine ((hF.comp ((eG A i₀).symm.continuous.comp ?_)).mul
-      (Complex.continuous_ofReal.comp (hω'c.comp continuous_snd))).mul
-      (Complex.continuous_ofReal.comp (hω₀ₑc.comp continuous_fst))
-    exact (((continuous_fst.inv).mul continuous_const).mul continuous_fst).prodMk
-      (((continuous_snd.inv).mul continuous_const).mul continuous_snd)
-  have hgKs := hprodcs ω₀ₑ ω' hω₀ₑs hω's (fun p : (Gi A i₀) × (∀ j : {j // j ≠ i₀}, Gi A j) =>
-      F ((eG A i₀).symm (p.1⁻¹ * γ₀ * p.1, p.2⁻¹ * (fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j)) * p.2)))
-
-  have hL : (∫ x₁, (∫ x₂, kL (x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁) x₂ ∂ν₂') * (W₀ₑ x₁ : ℂ) ∂(μ' i₀)) = J' := by
-    have h1 : ∀ x₁, (∫ x₂, kL (x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁) x₂ ∂ν₂') * (W₀ₑ x₁ : ℂ) =
-        ∫ x₂, kL (x₁⁻¹ * δ₀ * (θfam K L σ A i₀) x₁) x₂ * (W₀ₑ x₁ : ℂ) ∂ν₂' := fun x₁ => by
-      rw [← integral_mul_const]
-    simp_rw [h1]
-    rw [integral_integral_swap ((hgL.integrable_of_hasCompactSupport hgLs).congr ?_)]
-    · rw [hJ']
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x₂ => ?_)
-      beta_reduce
-      rw [← integral_mul_const]
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-      simp only [hkL]
-      ring
-    · exact Filter.Eventually.of_forall fun p => by
-        obtain ⟨a, b⟩ := p
-        simp only [hkL, Function.uncurry_apply_pair]
-  have hK : (∫ x₁, ((((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * ∫ x₂, kK (x₁⁻¹ * γ₀ * x₁) x₂ ∂ν₂) * (ω₀ₑ x₁ : ℂ) ∂(μ i₀)) = J := by
-    have h1 : ∀ x₁, ((((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * ∫ x₂, kK (x₁⁻¹ * γ₀ * x₁) x₂ ∂ν₂) * (ω₀ₑ x₁ : ℂ) =
-        (((cK : ℝ) : ℂ) / ((cL : ℝ) : ℂ)) * ∫ x₂, kK (x₁⁻¹ * γ₀ * x₁) x₂ * (ω₀ₑ x₁ : ℂ) ∂ν₂ := fun x₁ => by
-      rw [mul_assoc, ← integral_mul_const]
-    simp_rw [h1]
-    rw [integral_const_mul, integral_integral_swap ((hgK.integrable_of_hasCompactSupport hgKs).congr ?_)]
-    · rw [hJ, ← integral_const_mul]
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x₂ => ?_)
-      beta_reduce
-      rw [mul_assoc, ← integral_mul_const]
-      congr 1
-      refine integral_congr_ae (Filter.Eventually.of_forall fun x₁ => ?_)
-      simp only [hkK]
-      ring
-    · exact Filter.Eventually.of_forall fun p => by
-        obtain ⟨a, b⟩ := p
-        simp only [hkK, Function.uncurry_apply_pair]
-  rw [hL, hK]
-
-  refine hcent γ₀ δ₀ y₀ hγ₀ hδ₀ hy₀ τ₀ τ₀' hτ₀ hτ₀' hcpl₀ ω₀ₑ W₀ₑ hω₀ₑc hω₀ₑ0 hω₀ₑs hω₀ₑE hW₀ₑc hW₀ₑ0 hW₀ₑs hW₀ₑE
-    J J' ?_ ?_
-  · refine ⟨W', ⟨hW'0, hW'm, hW's, fun x₂ hx => hW'1 x₂ ?_⟩, by rw [hJ']⟩
-    obtain ⟨x₁, hx₁⟩ := @integral_ne_zero_exists _ (glBorelOf (L ⊗[K] A i₀)) (μ' i₀) _ hx
-    exact ⟨_, fun h0 => hx₁ (by rw [h0, zero_mul])⟩
-  · refine ⟨ω', ⟨hω'0, hω'm, hω's, fun x₂ _ => hω'1 x₂⟩, by rw [hJ]⟩
 
 end StepONE
 p2m_reactivate "P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent.GroupOrbital P2MW.S_AutomorphicForm_semilocal_central_transfer_referenceMeasures_peel_step.S30SemilocalCent"
@@ -4972,21 +3823,6 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] 
   (hμr : ∀ i, @Measure.IsMulRightInvariant _ (glBorelOf (A i)) _ (μ i))
 
 include μ hμ hμr
-
-theorem step_inv_K (c : ∀ i, (A i)ˣ)
-    (τ₁ : @Measure (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)} : Set (Gi A i₀))) (borel _)) (τ₂ : @Measure (Subgroup.centralizer ({(fun j : {j // j ≠ i₀} => Matrix.GeneralLinearGroup.scalar (Fin 2) (c j) : (∀ j : {j // j ≠ i₀}, Gi A j))} : Set (∀ j : {j // j ≠ i₀}, Gi A j))) (borel _))
-    (hτ₁ : @Measure.IsHaarMeasure _ _ _ (borel _) τ₁) (hτ₂ : @Measure.IsHaarMeasure _ _ _ (borel _) τ₂) :
-    @Measure.IsInvInvariant _ (borel _) _ τ₁ ∧ @Measure.IsInvInvariant _ (borel _) _ τ₂ := by
-  letI m0 : MeasurableSpace (Gi A i₀) := glBorelOf (A i₀)
-  haveI : BorelSpace (Gi A i₀) := borelSpace_glBorelOf (A i₀)
-  haveI := locallyCompactSpace_Gi A i₀
-  haveI := secondCountableTopology_Gi A i₀
-  letI m1 : MeasurableSpace (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)} : Set (Gi A i₀))) := borel _
-  haveI : BorelSpace (Subgroup.centralizer ({Matrix.GeneralLinearGroup.scalar (Fin 2) (c i₀)} : Set (Gi A i₀))) := ⟨rfl⟩
-  haveI := hμ i₀; haveI := hμr i₀; haveI := hτ₁
-  exact ⟨isInvInvariant_centralizer_of_central _ (fun g => scalar_central (c i₀) g) (μ i₀) τ₁,
-    isInvInvariant_centralizer_scalar_family (fun j : {j // j ≠ i₀} => A j) (fun j => μ j) (fun j => hμ j)
-      (fun j => hμr j) (fun j => c j) τ₂ hτ₂⟩
 
 omit μ hμ hμr in
 

@@ -60,19 +60,10 @@ theorem trd_neg' (x : ℍ[K, A, B]) : trd (-x) = -trd x := by
 
 theorem coe_eq_mk (c : K) : ((c : K) : ℍ[K, A, B]) = ⟨c, 0, 0, 0⟩ := rfl
 
-theorem trd_coe' (c : K) : trd ((c : K) : ℍ[K, A, B]) = 2 * c := by
-  rw [coe_eq_mk, trd_mk]
-
-theorem nrd_coe' (c : K) : nrd ((c : K) : ℍ[K, A, B]) = c ^ 2 := by
-  rw [coe_eq_mk, nrd_mk]; ring
-
 theorem trd_coe_mul' (c : K) (x : ℍ[K, A, B]) : trd ((c : ℍ[K, A, B]) * x) = c * trd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   rw [coe_eq_mk, QuaternionAlgebra.mk_mul_mk, trd_mk, trd_mk]
   ring
-
-theorem nrd_coe_mul' (c : K) (x : ℍ[K, A, B]) : nrd ((c : ℍ[K, A, B]) * x) = c ^ 2 * nrd x := by
-  rw [nrd_mul', nrd_coe']
 
 theorem star_coe' (c : K) : star ((c : K) : ℍ[K, A, B]) = c := by
   rw [coe_eq_mk, QuaternionAlgebra.star_mk]; ext <;> simp
@@ -105,10 +96,6 @@ theorem nrd_ne_zero_of_ne_zero {x : ℍ[K, A, B]} (hx : x ≠ 0) : nrd x ≠ 0 :
   apply hx
   have := congrArg star hs
   rwa [star_star, star_zero] at this
-
-theorem eq_zero_of_nrd_eq_zero {x : ℍ[K, A, B]} (h : nrd x = 0) : x = 0 := by
-  by_contra hx
-  exact nrd_ne_zero_of_ne_zero hD hx h
 
 theorem eq_zero_or_eq_zero_of_mul_eq_zero {x y : ℍ[K, A, B]} (h : x * y = 0) : x = 0 ∨ y = 0 := by
   by_cases hx : x = 0
@@ -177,10 +164,6 @@ theorem ell_mul_theta (c d : K) : ell θ c d * θ = θ * ell θ c d := by
   obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
   ext <;> simp [ell, coe_eq_mk] <;> ring
 
-theorem ell_comm (c d c' d' : K) : ell θ c d * ell θ c' d' = ell θ c' d' * ell θ c d := by
-  obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
-  ext <;> simp [ell, coe_eq_mk] <;> ring
-
 theorem ellBar_mul_theta (c d : K) : ellBar t θ c d * θ = θ * ellBar t θ c d := by
   obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
   ext <;> simp [ellBar, coe_eq_mk] <;> ring
@@ -188,23 +171,6 @@ theorem ellBar_mul_theta (c d : K) : ellBar t θ c d * θ = θ * ellBar t θ c d
 theorem ell_mul_ellBar_comm (c d c' d' : K) : ell θ c d * ellBar t θ c' d' = ellBar t θ c' d' * ell θ c d := by
   obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
   ext <;> simp [ell, ellBar, coe_eq_mk] <;> ring
-
-theorem ellBar_comm (c d c' d' : K) : ellBar t θ c d * ellBar t θ c' d' = ellBar t θ c' d' * ellBar t θ c d := by
-  obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
-  ext <;> simp [ellBar, coe_eq_mk] <;> ring
-
-theorem ell_add (c d c' d' : K) : ell θ c d + ell θ c' d' = ell θ (c + c') (d + d') := by
-  simp only [ell, QuaternionAlgebra.coe_add, add_mul]; abel
-
-theorem coe_mul_ell (s c d : K) : ((s : K) : ℍ[K, A, B]) * ell θ c d = ell θ (s * c) (s * d) := by
-  simp only [ell, QuaternionAlgebra.coe_mul, mul_add, mul_assoc]
-
-theorem coe_mul_ellBar (s c d : K) : ((s : K) : ℍ[K, A, B]) * ellBar t θ c d = ellBar t θ (s * c) (s * d) := by
-  simp only [ellBar, QuaternionAlgebra.coe_mul, mul_add, mul_assoc]
-
-theorem ell_zero_zero : ell θ 0 0 = 0 := by simp [ell]
-
-theorem ell_one_zero : ell θ 1 0 = 1 := by simp [ell]
 
 theorem ell_mul_ellBar (hsq : θ * θ = ((t : K) : ℍ[K, A, B]) * θ - ((n : K) : ℍ[K, A, B])) (c d : K) :
     ell θ c d * ellBar t θ c d = (((c ^ 2 + t * c * d + n * d ^ 2 : K)) : ℍ[K, A, B]) := by
@@ -319,13 +285,6 @@ variable {t n : ℤ} (hirr : ∀ x : ZMod p, x ^ 2 - (t : ZMod p) * x + (n : ZMo
 variable {θ : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]} (hθ : θ * θ - (t : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) * θ + (n : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) = 0)
 
 include hD in
-theorem a_ne_zero' : (a : ℚ_[p]) ≠ 0 := by
-  intro ha
-  have h : (⟨0, 1, 0, 0⟩ : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) * ⟨0, 1, 0, 0⟩ = 0 := by ext <;> simp [ha]
-  rcases eq_zero_or_eq_zero_of_mul_eq_zero hD h with h1 | h1 <;>
-    exact absurd (congrArg QuaternionAlgebra.imI h1) (by simp)
-
-include hD in
 theorem b_ne_zero' : (b : ℚ_[p]) ≠ 0 := by
   intro hb
   have h : (⟨0, 0, 1, 0⟩ : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) * ⟨0, 0, 1, 0⟩ = 0 := by ext <;> simp [hb]
@@ -390,12 +349,6 @@ theorem eq_zero_of_comm_of_anticomm {y : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p
       _ = ((((2 : ℚ_[p])⁻¹ : ℚ_[p])) : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) * (((t : ℚ_[p])) : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) := by rw [h4]
       _ = ((((t : ℚ_[p]) / 2 : ℚ_[p])) : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) := by rw [← QuaternionAlgebra.coe_mul]; congr 1; ring
   · exact h
-
-theorem varpi0_mul_ell {ϖ₀ : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]} (h1 : ϖ₀ * θ = ((((t : ℚ_[p])) : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) - θ) * ϖ₀) (c d : ℚ_[p]) :
-    ϖ₀ * ell θ c d = ellBar (t : ℚ_[p]) θ c d * ϖ₀ := by
-  simp only [ell, ellBar, mul_add, add_mul]
-  rw [← QuaternionAlgebra.coe_commutes c ϖ₀, ← mul_assoc, ← QuaternionAlgebra.coe_commutes d ϖ₀, mul_assoc, h1,
-    mul_assoc]
 
 theorem varpi0_mul_ellBar {ϖ₀ : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]} (h1 : ϖ₀ * θ = ((((t : ℚ_[p])) : ℍ[ℚ_[p], (a : ℚ_[p]), (b : ℚ_[p])]) - θ) * ϖ₀) (c d : ℚ_[p]) :
     ϖ₀ * ellBar (t : ℚ_[p]) θ c d = ell θ c d * ϖ₀ := by
@@ -657,11 +610,6 @@ end Basis
 section PadicHelpers
 
 variable {p : ℕ} [Fact p.Prime]
-
-theorem norm_lt_one_of_toZMod_eq_zero {x : ℤ_[p]} (hx : PadicInt.toZMod x = 0) : ‖x‖ < 1 := by
-  have : x ∈ RingHom.ker (PadicInt.toZMod : ℤ_[p] →+* ZMod p) := hx
-  rw [PadicInt.ker_toZMod, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, PadicInt.isUnit_iff] at this
-  exact lt_of_le_of_ne (PadicInt.norm_le_one x) this
 
 theorem norm_eq_one_of_toZMod_ne_zero {x : ℤ_[p]} (hx : PadicInt.toZMod x ≠ 0) : ‖x‖ = 1 := by
   by_contra h

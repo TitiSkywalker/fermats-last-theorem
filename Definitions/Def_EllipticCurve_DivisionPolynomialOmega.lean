@@ -89,29 +89,6 @@ def ω (n : ℤ) : R[X][Y] :=
 lemma ψ_mul_ψDbl (n : ℤ) : W.ψ n * W.ψDbl n = W.ψ (2 * n) :=
   normEDS_mul_complEDS₂ ..
 
-lemma ψDbl_zero : W.ψDbl 0 = 2 :=
-  complEDS₂_zero ..
-
-lemma ψDbl_one : W.ψDbl 1 = W.ψ₂ :=
-  complEDS₂_one ..
-
-lemma ψDbl_neg (n : ℤ) : W.ψDbl (-n) = W.ψDbl n :=
-  complEDS₂_neg ..
-
-lemma twoω_zero : W.twoω 0 = 2 := by
-  rw [twoω, ψDbl_zero, ψ_zero]
-  ring
-
-lemma twoω_one : W.twoω 1 = 2 * Y := by
-  rw [twoω, ψDbl_one, ψ_one, φ_one, ψ₂, Affine.polynomialY]
-  simp only [map_add, map_mul, map_ofNat]
-  ring
-
-lemma twoω_neg (n : ℤ) :
-    W.twoω (-n) = W.twoω n + 2 * (W.ψ n * (C (C W.a₁) * W.φ n + C (C W.a₃) * W.ψ n ^ 2)) := by
-  rw [twoω, twoω, ψDbl_neg, ψ_neg, φ_neg]
-  ring
-
 section Map
 
 variable {S : Type*} [CommRing S] (f : R →+* S)
@@ -130,9 +107,6 @@ lemma ω_eq_map_of_twoω_eq {n : ℤ} {q : Universal.Poly[X][Y]}
     (hq : Universal.curve.twoω n = 2 * q) :
     W.ω n = q.map (mapRingHom (Universal.specialize W)) := by
   rw [ω, hq, Universal.halve_two_mul]
-
-lemma ω_one : W.ω 1 = Y := by
-  rw [ω, twoω_one, Universal.halve_two_mul, Polynomial.map_X]
 
 theorem two_mul_ω_of_twoω_universal_eq {n : ℤ} {q : Universal.Poly[X][Y]}
     (hq : Universal.curve.twoω n = 2 * q) : 2 * W.ω n = W.twoω n := by

@@ -36,12 +36,6 @@ theorem q7_valuation_intCast_le_one (v : HOS) (m : ℤ) : v.valuation ℚ (m : �
     IsDedekindDomain.HeightOneSpectrum.valuation_le_one (K := ℚ) v (m : 𝓞 ℚ)
   rwa [map_intCast] at h
 
-theorem q7_algebraMap_natCast_apply_mem_integers (n : ℕ) (v : HOS) :
-    (algebraMap ℚ 𝔸f (n : ℚ)) v ∈ v.adicCompletionIntegers ℚ := by
-  rw [q7_algebraMap_apply_mem_integers_iff]
-  have h := q7_valuation_intCast_le_one v (n : ℤ)
-  rwa [Int.cast_natCast] at h
-
 theorem q7_exists_intCast_eq (r : 𝓞 ℚ) : ∃ m : ℤ, ((r : ℚ)) = (m : ℚ) := by
   refine ⟨Rat.ringOfIntegersEquiv r, ?_⟩
   have h0 := Rat.ringOfIntegersEquiv.symm_apply_apply r

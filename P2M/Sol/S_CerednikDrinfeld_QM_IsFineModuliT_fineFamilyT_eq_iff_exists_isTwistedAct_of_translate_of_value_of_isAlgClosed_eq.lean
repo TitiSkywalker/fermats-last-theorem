@@ -61,10 +61,6 @@ open LT.LatticeTree CerednikDrinfeld.QM CerednikDrinfeld.QM.FakeEllipticCurve
 section points
 variable {R : Type} [CommRing R]
 
-theorem mapPt_id' {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (h : 𝟙 A ≫ f = f)
-    {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) : mapPt (𝟙 A) h P = P :=
-  Subtype.ext (Category.comp_id _)
-
 theorem mapPt_refl {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (h : (Iso.refl A).hom ≫ f = f)
     {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) : mapPt (Iso.refl A).hom h P = P :=
   Subtype.ext (Category.comp_id _)

@@ -43,11 +43,6 @@ theorem comp_rTensor_apply_tmul (σ : S →ₐ[R] T) {P N : Type*} [AddCommGroup
   rw [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearMap.rTensor_tmul,
     AlgHom.toLinearMap_apply, hb, ξ.map_smul]
 
-theorem rTensor_liftBaseChange_tmul (σ : S →ₐ[R] T) {P Q : Type*} [AddCommGroup P] [Module R P]
-    [AddCommGroup Q] [Module R Q] (u : P →ₗ[R] S ⊗[R] Q) (b : S) (p : P) :
-    σ.toLinearMap.rTensor Q (u.liftBaseChange S (b ⊗ₜ p)) = σ b • σ.toLinearMap.rTensor Q (u p) := by
-  rw [LinearMap.liftBaseChange_tmul, rTensor_algHom_smul]
-
 theorem finitePresentation_tensorProduct (M N : Type*) [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] [Module.FinitePresentation R M] [Module.FinitePresentation R N] :
     Module.FinitePresentation R (M ⊗[R] N) := by
@@ -271,24 +266,6 @@ theorem hom_inj [Module.Finite B₀ P] (i : ι) (φ φ' : B i ⊗[B₀] P →ₗ
   rw [rTensor_comp_apply_tmul, rTensor_comp_apply_tmul]
   congr 1
   exact LinearMap.congr_fun hj p
-
-include hg hsurj hzero in
-
-theorem hom_surj [Module.FinitePresentation B₀ P] (φ : Bω ⊗[B₀] P →ₗ[Bω] Bω ⊗[B₀] Q) :
-    ∃ (i : ι) (φᵢ : B i ⊗[B₀] P →ₗ[B i] B i ⊗[B₀] Q),
-      φ.restrictScalars B₀ ∘ₗ (g i).toLinearMap.rTensor P =
-        (g i).toLinearMap.rTensor Q ∘ₗ φᵢ.restrictScalars B₀ := by
-  have := directedSystem_linear B τ
-  let w : P →ₗ[B₀] Bω ⊗[B₀] Q := φ.restrictScalars B₀ ∘ₗ TensorProduct.mk B₀ Bω P 1
-  obtain ⟨i, u, hu⟩ := exists_factor_of_finitePresentation (G := fun k => B k ⊗[B₀] Q)
-    (fun k l h => (τ k l h).toLinearMap.rTensor Q) (fun k => (g k).toLinearMap.rTensor Q)
-    (gQ_compat B τ Bω g hg Q) (gQ_surj B τ Bω g hg hsurj Q) (gQ_zero B τ Bω g hg hsurj hzero Q) w
-  refine ⟨i, u.liftBaseChange (B i), ?_⟩
-  apply TensorProduct.ext'
-  intro b p
-  rw [comp_rTensor_apply_tmul, rTensor_comp_apply_tmul, LinearMap.liftBaseChange_tmul, one_smul]
-  congr 1
-  exact (LinearMap.congr_fun hu p).symm
 
 include hg hsurj hzero in
 
@@ -525,40 +502,6 @@ theorem iso_desc_stage {i : ι} (M N : Type*) [AddCommGroup M] [Module (B i) M]
       exact ⟨⟨k, j.2.trans hjk⟩, hjk, hk⟩
   obtain ⟨j, eⱼ, -⟩ := iso_desc B' τ' Bω g' hg' hsurj' hzero' M N e
   exact ⟨j.1, j.2, ⟨eⱼ⟩⟩
-
-include hg hsurj hzero in
-
-theorem inv_desc [Module.FinitePresentation B₀ P] [Module.Invertible Bω (Bω ⊗[B₀] P)] :
-    ∃ i : ι, Module.Invertible (B i) (B i ⊗[B₀] P) := by
-  haveI : Module.FinitePresentation Bω (Module.Dual Bω (Bω ⊗[B₀] P)) :=
-    Module.finitePresentation_of_projective _ _
-  obtain ⟨i, D, _, _, hD, ⟨eD⟩⟩ := obj B τ Bω g hg hsurj (Module.Dual Bω (Bω ⊗[B₀] P))
-  letI algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
-    change algebraMap B₀ Bω x = g i (algebraMap B₀ (B i) x)
-    simp
-  haveI := hD
-  haveI := finitePresentation_tensorProduct (R := B i) (B i ⊗[B₀] P) D
-  let e1 := TensorProduct.AlgebraTensorModule.distribBaseChange (B i) Bω (B i ⊗[B₀] P) D
-  let e2 : Bω ⊗[B i] (B i ⊗[B₀] P) ≃ₗ[Bω] Bω ⊗[B₀] P :=
-    TensorProduct.AlgebraTensorModule.cancelBaseChange B₀ (B i) Bω Bω P
-  let e3 : (Bω ⊗[B₀] P) ⊗[Bω] Module.Dual Bω (Bω ⊗[B₀] P) ≃ₗ[Bω] Bω :=
-    TensorProduct.comm _ _ _ ≪≫ₗ Module.Invertible.linearEquiv Bω _
-  let e4 : Bω ≃ₗ[Bω] Bω ⊗[B i] B i := (TensorProduct.AlgebraTensorModule.rid (B i) Bω Bω).symm
-  let e : Bω ⊗[B i] ((B i ⊗[B₀] P) ⊗[B i] D) ≃ₗ[Bω] Bω ⊗[B i] B i :=
-    e1 ≪≫ₗ TensorProduct.congr e2 eD ≪≫ₗ e3 ≪≫ₗ e4
-  obtain ⟨j, hij, ⟨eⱼ⟩⟩ := iso_desc_stage B τ Bω g hg hsurj hzero ((B i ⊗[B₀] P) ⊗[B i] D) (B i) e
-  letI algj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) (B j) := IsScalarTower.of_algebraMap_eq fun x => by
-    change algebraMap B₀ (B j) x = τ i j hij (algebraMap B₀ (B i) x)
-    simp
-  let f : (B j ⊗[B₀] P) ⊗[B j] (B j ⊗[B i] D) ≃ₗ[B j] B j :=
-    (TensorProduct.congr
-        (TensorProduct.AlgebraTensorModule.cancelBaseChange B₀ (B i) (B j) (B j) P)
-        (LinearEquiv.refl (B j) _)).symm ≪≫ₗ
-      (TensorProduct.AlgebraTensorModule.distribBaseChange (B i) (B j) (B i ⊗[B₀] P) D).symm ≪≫ₗ
-      eⱼ ≪≫ₗ TensorProduct.AlgebraTensorModule.rid (B i) (B j) (B j)
-  exact ⟨j, Module.Invertible.left f⟩
 
 include hg hsurj hzero in
 

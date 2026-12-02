@@ -160,23 +160,13 @@ theorem projLineAlphaAdj_apply (ℓ : ℕ) (f : ProjectiveLine (ZMod N) → K) (
 
 end Rep
 
-noncomputable def projLineFixedCard (N : ℕ) (M : Matrix (Fin 2) (Fin 2) ℤ) : ℕ :=
-  Nat.card {P : ProjectiveLine (ZMod N) // projLineAct N M P = P}
-
 def projLineCuspSetoid (N : ℕ) : Setoid (ProjectiveLine (ZMod N)) :=
   Relation.EqvGen.setoid fun P Q => projLineAct N !![1, 1; 0, 1] P = Q
 
 def ProjLineCusps (N : ℕ) : Type _ :=
   Quotient (projLineCuspSetoid N)
 
-def projLineCuspMk (N : ℕ) (P : ProjectiveLine (ZMod N)) : ProjLineCusps N :=
-  Quotient.mk (projLineCuspSetoid N) P
-
 instance instFiniteProjLineCusps (N : ℕ) [NeZero N] : Finite (ProjLineCusps N) :=
   Quotient.finite _
-
-noncomputable def fixedCuspCount (N : ℕ) (M : Matrix (Fin 2) (Fin 2) ℤ) : ℕ :=
-  Nat.card {c : ProjLineCusps N //
-    ∀ P : ProjectiveLine (ZMod N), projLineCuspMk N P = c → projLineCuspMk N (projLineAct N M P) = c}
 
 end HeckeEis

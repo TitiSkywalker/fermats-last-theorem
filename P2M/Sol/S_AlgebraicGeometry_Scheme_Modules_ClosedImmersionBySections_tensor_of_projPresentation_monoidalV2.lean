@@ -370,20 +370,6 @@ theorem chart_segre_le (𝔖 : (L ⊗ M).ProjPresentation f (KK N N')) (hσ : �
 
 variable (𝔓 𝔔)
 
-theorem isSeparated_of_isFinite (hφ : IsFinite 𝔓.toProj) : IsSeparated f := by
-  rw [← 𝔓.toProj_π]
-  infer_instance
-
-theorem isProper_of_isFinite (hφ : IsFinite 𝔓.toProj) : IsProper f := by
-  rw [← 𝔓.toProj_π]
-  infer_instance
-
-theorem isAffineOpen_inf (hφ : IsFinite 𝔓.toProj) {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
-    IsAffineOpen (U ⊓ V) := by
-  haveI := isSeparated_of_isFinite 𝔓 hφ
-  have hd : IsAffineHom (pullback.diagonal f) := inferInstance
-  exact isAffineHom_diagonal_iff.mp hd ⊤ (isAffineOpen_top _) U le_top V le_top hU hV
-
 theorem isAffineOpen_DD (R : Type u) [CommRing R] (N : ℕ) (i : Fin (N + 1)) : IsAffineOpen (DD R N i) :=
   Proj.isAffineOpen_basicOpen _ (MvPolynomial.X i) (ProjSpace.X_mem_one R N i) one_pos
 
@@ -402,25 +388,6 @@ theorem isAffineOpen_chart_inf_chart (hφ : IsFinite 𝔓.toProj) (i : Fin (N + 
   have heq : (chart 𝔓 i).ι ''ᵁ (((chart 𝔓 i).ι ≫ 𝔔.toProj) ⁻¹ᵁ DD R N' j) = chart 𝔓 i ⊓ chart 𝔔 j := by
     rw [Scheme.Hom.comp_preimage, Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
   rwa [heq] at h2
-
-theorem finiteBySections_tensor (𝔔 : M.ProjPresentation f N') (hφ : IsFinite 𝔓.toProj) :
-    (L ⊗ M).FiniteBySections f := by
-  obtain ⟨𝔖, hσ, hW⟩ := exists_segre 𝔓 𝔔
-  refine ⟨_, 𝔖, ?_⟩
-  rw [IsFinite.iff_isProper_and_isAffineHom]
-  constructor
-  · haveI : IsProper (𝔖.toProj ≫ ProjSpace.π R (KK N N')) := by
-      rw [𝔖.toProj_π]
-      exact isProper_of_isFinite 𝔓 hφ
-    exact IsProper.of_comp 𝔖.toProj (ProjSpace.π R (KK N N'))
-  · rw [HasAffineProperty.iff_of_iSup_eq_top (P := @IsAffineHom)
-      (fun k => (⟨DD R (KK N N') k, isAffineOpen_DD R (KK N N') k⟩ : (PP R (KK N N')).affineOpens))
-      (iSup_DD (R := R) (N := KK N N'))]
-    intro k
-    change IsAffineOpen (chart 𝔖 k)
-    have heq : chart 𝔖 k = WW 𝔓 𝔔 k := le_antisymm (chart_segre_le 𝔖 hσ hW k) (hW k)
-    rw [heq]
-    exact isAffineOpen_chart_inf_chart 𝔓 𝔔 hφ _ _
 
 theorem rfun_segre_eq (𝔖 : (L ⊗ M).ProjPresentation f (KK N N')) (hσ : 𝔖.σ = ρ 𝔓 𝔔)
     (hW : ∀ k, WW 𝔓 𝔔 k ≤ chart 𝔖 k) (k : Fin (KK N N' + 1)) (i' : Fin (N + 1)) (j' : Fin (N' + 1)) :

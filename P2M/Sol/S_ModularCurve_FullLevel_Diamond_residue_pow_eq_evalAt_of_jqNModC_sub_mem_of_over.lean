@@ -288,14 +288,6 @@ theorem coeffEmb_qExpand (L : Type*) [Field L] [Algebra ℚ L] (n : ℕ) [NeZero
 theorem coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] : coeffEmb L jq = jqModC L :=
   coeffMap_jqModC (algebraMap ℚ L)
 
-theorem qExpand_coeffEmb_jq_mem (L : Type*) [Field L] [Algebra ℚ L] (N ℓ : ℕ) [NeZero N] [NeZero ℓ]
-    (hℓ : ℓ ∣ N) (H : Subgroup (ZMod N)ˣ) :
-    qExpand L ℓ (coeffEmb L jq) ∈ laurentBaseChange L (xHFunctionField N H) := by
-  rw [← coeffEmb_qExpand]
-  refine coeffEmb_mem_laurentBaseChange L ?_
-  have h1 : qExpand ℚ ℓ jq ∈ modularFunctionFieldFullC ℚ N := jqModCd_mem_full ℚ N hℓ
-  exact x0_le_xHFunctionFieldC ℚ N H (modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0 ℚ N h1)
-
 end QExp
 
 end FrobPinSol

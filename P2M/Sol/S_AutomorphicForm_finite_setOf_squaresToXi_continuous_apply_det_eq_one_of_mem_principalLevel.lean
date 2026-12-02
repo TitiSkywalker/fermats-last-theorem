@@ -99,12 +99,6 @@ def finPart (x : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K)ˣ where
 theorem archPart_mul_finPart (x : (AdeleRing (𝓞 K) K)ˣ) : archPart K x * finPart K x = x :=
   Units.ext (Prod.ext (mul_one _) (one_mul _))
 
-theorem coe_archPart_fst (x : (AdeleRing (𝓞 K) K)ˣ) :
-    ((archPart K x : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = (x : AdeleRing (𝓞 K) K).1 := rfl
-
-theorem coe_archPart_snd (x : (AdeleRing (𝓞 K) K)ˣ) :
-    ((archPart K x : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = 1 := rfl
-
 theorem coe_finPart_fst (x : (AdeleRing (𝓞 K) K)ˣ) :
     ((finPart K x : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = 1 := rfl
 

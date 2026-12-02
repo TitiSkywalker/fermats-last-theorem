@@ -207,10 +207,6 @@ theorem redSec_mul (s₀ s₁ : SchemeHomOver Λ.σA Λ.f) :
     redSec Λ (Λ.L.mul Λ.σA s₀ s₁) = Λ.L.mul (resPt A ≫ Λ.σA) (redSec Λ s₀) (redSec Λ s₁) :=
   Λ.L.mul_natural Λ.σA (resPt A ≫ Λ.σA) (resPt A) rfl s₀ s₁
 
-theorem redSec_nsmul (k : ℕ) (s : SchemeHomOver Λ.σA Λ.f) :
-    redSec Λ (Λ.L.nsmul Λ.σA k s) = Λ.L.nsmul (resPt A ≫ Λ.σA) k (redSec Λ s) :=
-  Λ.L.nsmul_natural Λ.σA (resPt A ≫ Λ.σA) (resPt A) rfl k s
-
 theorem redSec_one : redSec Λ (Λ.L.one Λ.σA) = Λ.L.one (resPt A ≫ Λ.σA) :=
   Λ.L.one_natural Λ.σA (resPt A ≫ Λ.σA) (resPt A) rfl
 
@@ -419,16 +415,9 @@ theorem one_castOver {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
     castOver h (G.one t) = G.one t' := by
   subst h; rfl
 
-theorem nsmul_castOver {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (k : ℕ) (x : SchemeHomOver t f) :
-    G.nsmul t' k (castOver h x) = castOver h (G.nsmul t k x) := by
-  subst h; rfl
-
 theorem isTorsionPoint_castOver_iff {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (k : ℕ)
     (x : SchemeHomOver t f) : G.IsTorsionPoint t' k (castOver h x) ↔ G.IsTorsionPoint t k x := by
   subst h; exact Iff.rfl
-
-theorem castOver_castOver_symm {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (x : SchemeHomOver t' f) :
-    castOver h (castOver h.symm x) = x := rfl
 
 theorem pow_eq_nsmul (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) (k : ℕ) :
     (letI := G.pointGroup t; x ^ k) = G.nsmul t k x := by

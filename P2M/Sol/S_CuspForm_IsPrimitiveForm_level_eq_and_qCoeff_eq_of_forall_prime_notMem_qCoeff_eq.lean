@@ -218,10 +218,6 @@ theorem qCoeff_zero_fun (n : ℕ) : qCoeff (0 : ℍ → ℂ) n = 0 := by
 theorem qCoeff_zero (n : ℕ) : qCoeff (⇑(0 : CuspForm (Γ₁ℝ L) k)) n = 0 := by
   rw [CuspForm.coe_zero, qCoeff_zero_fun]
 
-theorem qCoeff_smul (c : ℂ) (f : CuspForm (Γ₁ℝ L) k) (n : ℕ) :
-    qCoeff (⇑(c • f)) n = c * qCoeff (⇑f) n := by
-  rw [qCoeff, qCoeff, CuspForm.IsGLPos.coe_smul, qExpansion_smul (analytic f), map_smul, smul_eq_mul]
-
 theorem qCoeff_sub (f g : CuspForm (Γ₁ℝ L) k) (n : ℕ) :
     qCoeff (⇑(f - g)) n = qCoeff (⇑f) n - qCoeff (⇑g) n := by
   rw [qCoeff, qCoeff, qCoeff, CuspForm.coe_sub, qExpansion_sub (analytic f) (analytic g), map_sub]

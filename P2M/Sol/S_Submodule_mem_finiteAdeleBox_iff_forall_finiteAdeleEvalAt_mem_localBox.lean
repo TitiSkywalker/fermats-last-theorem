@@ -31,9 +31,6 @@ def la_Zhat : Subring 𝔸f where
     have : (-a) v = -(a v) := rfl
     rw [this]; exact neg_mem (ha v)
 
-theorem la_mem_Zhat_iff (a : 𝔸f) : a ∈ la_Zhat ↔ ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ :=
-  Iff.rfl
-
 section Coord
 
 variable {K : Type*} [Ring K] [Algebra ℚ K]
@@ -94,20 +91,6 @@ theorem la_mem_closure_iff_coord {ι : Type*} [Fintype ι] (b : Module.Basis ι 
     refine AddSubgroup.sum_mem _ fun i _ => ?_
     exact AddSubgroup.subset_closure
       ⟨b i, Submodule.subset_span (Set.mem_range_self i), la_coord S b i t, h i, rfl⟩
-
-theorem la_mem_closure_iff_exists {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ K) (R : Subring S)
-    (t : K ⊗[ℚ] S) :
-    t ∈ AddSubgroup.closure
-        {x : K ⊗[ℚ] S | ∃ z ∈ Submodule.span ℤ (Set.range b), ∃ s : S, s ∈ R ∧ x = z ⊗ₜ[ℚ] s}
-      ↔ ∃ c : ι → S, (∀ i, c i ∈ R) ∧ t = ∑ i, b i ⊗ₜ[ℚ] c i := by
-  constructor
-  · intro ht
-    refine ⟨fun i => la_coord S b i t, (la_mem_closure_iff_coord S b R t).mp ht, ?_⟩
-    exact (la_sum_tmul_coord S b t).symm
-  · rintro ⟨c, hc, rfl⟩
-    refine AddSubgroup.sum_mem _ fun i _ => ?_
-    exact AddSubgroup.subset_closure
-      ⟨b i, Submodule.subset_span (Set.mem_range_self i), c i, hc i, rfl⟩
 
 end Coord
 
@@ -197,63 +180,6 @@ theorem la_L1 (Λ : Submodule ℤ D) (hfg : Λ.FG) (hspan : Submodule.span ℚ (
   · intro h i v
     have hv := (la_mem_localBox_iff_coord b v _).mp (h v) i
     rwa [la_coord_finiteAdeleEvalAt] at hv
-
-theorem la_L1c {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ D) (Λ : Submodule ℤ D)
-    (hb : Submodule.span ℤ (Set.range b) = Λ) (v : HOS) (x : D ⊗[ℚ] v.adicCompletion ℚ) :
-    x ∈ Submodule.localBox Λ v ↔
-      ∃ c : ι → v.adicCompletion ℚ, (∀ i, c i ∈ v.adicCompletionIntegers ℚ) ∧ x = ∑ i, b i ⊗ₜ[ℚ] c i := by
-  rw [← hb, la_localBox_eq_closure]
-  exact la_mem_closure_iff_exists (v.adicCompletion ℚ) b (v.adicCompletionIntegers ℚ).toSubring x
-
-theorem la_L1d {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ D) (Λ : Submodule ℤ D)
-    (hb : Submodule.span ℤ (Set.range b) = Λ) (x : D ⊗[ℚ] 𝔸f) :
-    x ∈ Submodule.finiteAdeleBox Λ ↔
-      ∃ a : ι → 𝔸f, (∀ i, ∀ v : HOS, a i v ∈ v.adicCompletionIntegers ℚ) ∧ x = ∑ i, b i ⊗ₜ[ℚ] a i := by
-  rw [← hb, la_finiteAdeleBox_eq_closure]
-  exact la_mem_closure_iff_exists 𝔸f b la_Zhat x
-
-theorem la_L4a [Module.Finite ℚ D] (x y : D ⊗[ℚ] 𝔸f)
-    (h : ∀ v : HOS, Submodule.finiteAdeleEvalAt D v x = Submodule.finiteAdeleEvalAt D v y) : x = y := by
-  let b := Module.finBasis ℚ D
-  rw [← la_sum_tmul_coord 𝔸f b x, ← la_sum_tmul_coord 𝔸f b y]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  congr 1
-  refine RestrictedProduct.ext _ _ fun v => ?_
-  have hx := la_coord_finiteAdeleEvalAt b i v x
-  have hy := la_coord_finiteAdeleEvalAt b i v y
-  rw [h v] at hx
-  exact hx.symm.trans hy
-
-theorem la_L4b (Λ : Submodule ℤ D) (hfg : Λ.FG) (hspan : Submodule.span ℚ (Λ : Set D) = ⊤)
-    (x : (v : HOS) → D ⊗[ℚ] v.adicCompletion ℚ)
-    (hx : ∀ᶠ v in Filter.cofinite, x v ∈ Submodule.localBox Λ v) :
-    ∃ y : D ⊗[ℚ] 𝔸f, ∀ v : HOS, Submodule.finiteAdeleEvalAt D v y = x v := by
-  obtain ⟨n, b, hb⟩ := la_exists_basis Λ hfg hspan
-  let c : Fin n → (v : HOS) → v.adicCompletion ℚ := fun i v => la_coord (v.adicCompletion ℚ) b i (x v)
-  have hc : ∀ i, ∀ᶠ v in Filter.cofinite, c i v ∈ v.adicCompletionIntegers ℚ := by
-    intro i
-    refine hx.mono fun v hv => ?_
-    rw [← hb] at hv
-    exact (la_mem_localBox_iff_coord b v (x v)).mp hv i
-  let a : Fin n → 𝔸f := fun i => ⟨c i, hc i⟩
-  refine ⟨∑ i, b i ⊗ₜ[ℚ] a i, fun v => ?_⟩
-  rw [map_sum]
-  simp only [Submodule.finiteAdeleEvalAt_tmul]
-  exact la_sum_tmul_coord (v.adicCompletion ℚ) b (x v)
-
-theorem la_L4c (Λ : Submodule ℤ D) (hfg : Λ.FG) (hspan : Submodule.span ℚ (Λ : Set D) = ⊤)
-    (x : D ⊗[ℚ] 𝔸f) :
-    ∀ᶠ v in Filter.cofinite, Submodule.finiteAdeleEvalAt D v x ∈ Submodule.localBox Λ v := by
-  obtain ⟨n, b, hb⟩ := la_exists_basis Λ hfg hspan
-  have h : ∀ i : Fin n, ∀ᶠ v in Filter.cofinite, (la_coord 𝔸f b i x) v ∈ v.adicCompletionIntegers ℚ :=
-    fun i => (la_coord 𝔸f b i x).2
-  have h' : ∀ᶠ v in Filter.cofinite, ∀ i : Fin n, (la_coord 𝔸f b i x) v ∈ v.adicCompletionIntegers ℚ :=
-    Filter.eventually_all.mpr h
-  refine h'.mono fun v hv => ?_
-  rw [← hb, la_mem_localBox_iff_coord]
-  intro i
-  rw [la_coord_finiteAdeleEvalAt]
-  exact hv i
 
 end Main
 

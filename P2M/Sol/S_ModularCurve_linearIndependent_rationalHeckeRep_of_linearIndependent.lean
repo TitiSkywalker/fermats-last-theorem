@@ -81,12 +81,8 @@ variable {n : ℕ} (bΛ : Module.Basis (Fin n) ℤ Λ)
 def M : HeckeAlg →+* Matrix (Fin n) (Fin n) ℤ :=
   (LinearMap.toMatrixAlgEquiv bΛ).toRingEquiv.toRingHom.comp ρΛ
 
-theorem M_apply (t : HeckeAlg) : M ρΛ bΛ t = LinearMap.toMatrix bΛ bΛ (ρΛ t) := rfl
-
 def Mp : HeckeAlg →+* Matrix (Fin n) (Fin n) ℚ_[p] :=
   ((Int.castRingHom ℚ_[p]).mapMatrix).comp (M ρΛ bΛ)
-
-theorem Mp_apply (t : HeckeAlg) : Mp p ρΛ bΛ t = (M ρΛ bΛ t).map (Int.cast : ℤ → ℚ_[p]) := rfl
 
 variable (e₁ : TateModule p J ≃ₗ[ℤ_[p]] ℤ_[p] ⊗[ℤ] Λ)
 

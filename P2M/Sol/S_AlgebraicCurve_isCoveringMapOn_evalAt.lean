@@ -305,10 +305,6 @@ noncomputable def towerHom {F : Type*} [Field F] [Algebra ℂ F] {f : F}
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _
       (transcendental_iff_injective.mp hf))
 
-theorem towerHom_injective {F : Type*} [Field F] [Algebra ℂ F] {f : F}
-    (hf : Transcendental ℂ f) : Function.Injective (towerHom hf) :=
-  (towerHom hf).injective
-
 theorem towerHom_X {F : Type*} [Field F] [Algebra ℂ F] {f : F}
     (hf : Transcendental ℂ f) : towerHom hf RatFunc.X = f := by
   rw [← RatFunc.algebraMap_X, ← div_one ((algebraMap ℂ[X] (RatFunc ℂ)) Polynomial.X),
@@ -382,10 +378,6 @@ namespace ChartTransition
 
 variable {F : Type*} [Field F] [Algebra ℂ F]
 variable [TopologicalSpace (Place ℂ F)] [ChartedSpace ℂ (Place ℂ F)]
-
-theorem read_apply (v : Place ℂ F) (f : F) (z : ℂ) :
-    (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f) z =
-      Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f := rfl
 
 theorem eventually_read_eq_read_comp (v w : Place ℂ F)
     (hw : w ∈ (extChartAt 𝓘(ℂ, ℂ) v).source) :
@@ -492,23 +484,6 @@ theorem meromorphicAt_read_of_meromorphicAt (v w : Place ℂ F)
   simp only [Function.comp_apply, hτ]
   exact (hz f).symm
 
-theorem analyticAt_read_of_analyticAt (v w : Place ℂ F)
-    (hw : w ∈ (extChartAt 𝓘(ℂ, ℂ) v).source) (f : F)
-    (h : AnalyticAt ℂ (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) w).symm z) f)
-      (extChartAt 𝓘(ℂ, ℂ) w w)) :
-    AnalyticAt ℂ (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f)
-      (extChartAt 𝓘(ℂ, ℂ) v w) := by
-  set τ := extChartAt 𝓘(ℂ, ℂ) w ∘ (extChartAt 𝓘(ℂ, ℂ) v).symm with hτ
-  have hτa : AnalyticAt ℂ τ (extChartAt 𝓘(ℂ, ℂ) v w) :=
-    analyticAt_coordChange v w w hw (mem_extChartAt_source w)
-  have hτw : τ (extChartAt 𝓘(ℂ, ℂ) v w) = extChartAt 𝓘(ℂ, ℂ) w w := by
-    simp only [hτ, Function.comp_apply, (extChartAt 𝓘(ℂ, ℂ) v).left_inv hw]
-  have hcomp := h.comp_of_eq hτa hτw
-  refine hcomp.congr ?_
-  filter_upwards [eventually_read_eq_read_comp v w hw] with z hz
-  simp only [Function.comp_apply, hτ]
-  exact (hz f).symm
-
 section Compatible
 
 variable (hF : ∀ f : F, f ≠ 0 → ∀ v : Place ℂ F,
@@ -529,13 +504,6 @@ theorem meromorphicAt_read (v w : Place ℂ F) (hw : w ∈ (extChartAt 𝓘(ℂ,
     (meromorphicOrderAt_read_eq v w hw f).trans (hF f hf w).2⟩
 
 variable [IsCurveOver ℂ F] [T2Space (Place ℂ F)]
-
-theorem analyticAt_read_of_mem (v w : Place ℂ F) (hw : w ∈ (extChartAt 𝓘(ℂ, ℂ) v).source)
-    {f : F} (hf : f ∈ w.toValuationSubring) :
-    AnalyticAt ℂ (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f)
-      (extChartAt 𝓘(ℂ, ℂ) v w) :=
-  analyticAt_read_of_analyticAt v w hw f
-    (AlgebraicCurve.Place.analyticAt_evalAt_extChartAt_symm_of_mem F hF w hf)
 
 end Compatible
 

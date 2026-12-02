@@ -97,12 +97,6 @@ end AnyRing
 
 def elem (a : Fin K → ℤ) : A := ∑ k, a k • u k
 
-theorem elem_single (k : Fin K) : elem u (Pi.single k 1) = u k := by
-  rw [elem, Finset.sum_eq_single k]
-  · rw [Pi.single_eq_same, one_smul]
-  · intro l _ hl; rw [Pi.single_eq_of_ne hl, zero_smul]
-  · intro h; exact absurd (Finset.mem_univ k) h
-
 theorem elem_sub (a b : Fin K → ℤ) : elem u (a - b) = elem u a - elem u b := by
   simp only [elem, Pi.sub_apply, sub_smul, Finset.sum_sub_distrib]
 

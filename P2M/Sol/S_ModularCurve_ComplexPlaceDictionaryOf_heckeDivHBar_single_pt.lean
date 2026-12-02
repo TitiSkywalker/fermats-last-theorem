@@ -239,8 +239,6 @@ local notation "Γ" => CohCarrier.GammaH M H
 local notation "U" => CohCarrier.GammaHUpper M H ℓ
 
 theorem hℓ0 : ℓ ≠ 0 := (Fact.out : ℓ.Prime).ne_zero
-theorem hℓ0' : (ℓ : ℤ) ≠ 0 := by exact_mod_cast hℓ0 ℓ
-
 omit [NeZero M] in
 
 theorem mem_GammaH_of_apply_11_eq_one {A : SL(2, ℤ)} (h0 : A ∈ CongruenceSubgroup.Gamma0 M) (h11 : ((A 1 1 : ℤ) : ZMod M) = 1) :
@@ -318,10 +316,6 @@ omit [NeZero M] [Fact ℓ.Prime] in
 
 omit [NeZero M] [Fact ℓ.Prime] in
 @[scoped simp] theorem none_mem_idxSet : none ∈ idxSet M ℓ ↔ ¬ ℓ ∣ M := by
-  simp [idxSet]
-
-omit [NeZero M] [Fact ℓ.Prime] in
-theorem mem_idxSet_iff (i : Option (Fin ℓ)) : i ∈ idxSet M ℓ ↔ (i.isSome ∨ ¬ ℓ ∣ M) := by
   simp [idxSet]
 
 omit [NeZero M] in
@@ -827,10 +821,6 @@ theorem T_mem_top : ModularGroup.T ∈ (ΓT) := by
   rw [CongruenceSubgroup.Gamma0_mem]
   simp [ModularGroup.T]
 
-theorem jX'_mem_pt (D' : ComplexPlaceDictionaryOf (ΓT) (xHTopFunctionFieldC ℚ M H (M * ℓ))) (τ : ℍ) :
-    jX' M H ℓ ∈ (D'.pt τ).toValuationSubring :=
-  (D'.mem_pt_iff τ (jX' M H ℓ)).mpr (isBoundedUnder_realizeOf_coeffEmb_jq (T_mem_top M H ℓ) τ)
-
 theorem coeffEmb_qExpand_eq (d : ℕ) [NeZero d] (x : LaurentSeries ℚ) :
     coeffEmb ℂ (qExpand ℚ d x) = qExpand ℂ d (coeffEmb ℂ x) := by
   ext k
@@ -906,13 +896,6 @@ scoped instance top_finiteIndex : (Γ').FiniteIndex := by
   haveI : NeZero (M * ℓ) := ⟨mul_ne_zero (NeZero.ne M) (NeZero.ne ℓ)⟩
   haveI : (CohCarrier.GammaH M H).FiniteIndex := inferInstance
   infer_instance
-
-omit [NeZero M] [NeZero ℓ] in
-
-theorem neg_one_mem_top_iff : (-1 : SL(2, ℤ)) ∈ Γ' ↔ (-1 : SL(2, ℤ)) ∈ Γ := by
-  rw [Subgroup.mem_inf]
-  refine ⟨fun h => h.1, fun h => ⟨h, ?_⟩⟩
-  rw [CongruenceSubgroup.Gamma0_mem]; simp
 
 theorem pt_eq_pt_iff_of_eq_gammaH {Δ : Subgroup SL(2, ℤ)} {F : IntermediateField ℚ (LaurentSeries ℚ)}
     (N : ℕ) [NeZero N] (K : Subgroup (ZMod N)ˣ) (hΔ : Δ = CohCarrier.GammaH N K)

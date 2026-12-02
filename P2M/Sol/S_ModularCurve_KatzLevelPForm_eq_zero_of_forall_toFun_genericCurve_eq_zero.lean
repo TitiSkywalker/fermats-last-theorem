@@ -63,10 +63,6 @@ theorem natDegree_quad [Nontrivial A] (W : WeierstrassCurve A) (x : A) :
   rw [degree_X_pow]
   exact degree_quad_tail_lt W x
 
-theorem coeff_quad_one (W : WeierstrassCurve A) (x : A) : (quad W x).coeff 1 = W.a₁ * x + W.a₃ := by
-  simp only [quad, coeff_sub, coeff_add, coeff_X_pow, coeff_C_mul, coeff_X_one, coeff_C_succ]
-  norm_num
-
 theorem quad_map (f : A →+* B) (W : WeierstrassCurve A) (x : A) :
     (quad W x).map f = quad (W.map f) (f x) := by
   simp [quad, Polynomial.map_sub, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
@@ -469,8 +465,6 @@ variable {K : Type u} [Field K] {p : ℕ}
 local notation "P5" => MvPolynomial (Fin 5) K
 local notation "Ω" => Generic.Closure K
 
-theorem WA_closure : WA K (Generic.Closure K) = Generic.curve K := rfl
-
 theorem natCast_closure_ne_zero (hp : (p : K) ≠ 0) : (p : Ω) ≠ 0 := by
   rw [← map_natCast (algebraMap K Ω)]
   exact (_root_.map_ne_zero _).mpr hp
@@ -606,14 +600,6 @@ def pairData (i : Pt K p × Pt K p) : PtPair K p (Generic.Closure K) where
   ψQ := i.2.eval_ψ_x
 
 theorem pairData_D (i : Pt K p × Pt K p) : (pairData i).D = ⟨i.1.x, i.1.y, i.2.x, i.2.y⟩ := rfl
-
-theorem pairData_injective : Function.Injective (pairData (K := K) (p := p)) := by
-  rintro ⟨a, b⟩ ⟨a', b'⟩ h
-  have hD := congr_arg PtPair.D h
-  rw [pairData_D, pairData_D, LevelPData.mk.injEq] at hD
-  obtain ⟨h1, h2, h3, h4⟩ := hD
-  dsimp only at h1 h2 h3 h4
-  rw [Pt.ext' h1 h2, Pt.ext' h3 h4]
 
 end Points
 

@@ -49,8 +49,6 @@ theorem map_kleinV (u : R) : f (kleinV u) = kleinV (f u) := by simp [kleinV, map
 theorem map_kleinH (u : R) : f (kleinH u) = kleinH (f u) := by simp [kleinH, map_ofNat]
 theorem map_kleinT (u : R) : f (kleinT u) = kleinT (f u) := by simp [kleinT, map_ofNat]
 theorem map_kleinVHom (n d : R) : f (kleinVHom n d) = kleinVHom (f n) (f d) := by simp [kleinVHom, map_ofNat]
-theorem map_kleinHHom (n d : R) : f (kleinHHom n d) = kleinHHom (f n) (f d) := by simp [kleinHHom, map_ofNat]
-theorem map_kleinTHom (n d : R) : f (kleinTHom n d) = kleinTHom (f n) (f d) := by simp [kleinTHom, map_ofNat]
 end maps
 
 section fieldmaps
@@ -60,18 +58,6 @@ theorem map_rsBeta (u : K) : f (rsBeta u) = rsBeta (f u) := by
   simp [rsBeta, map_div₀, map_kleinT, map_ofNat]
 theorem map_rsGamma (u : K) : f (rsGamma u) = rsGamma (f u) := by
   simp [rsGamma, map_div₀, map_kleinT, map_ofNat]
-theorem map_rsNum (u₀ l t : K) : f (rsNum u₀ l t) = rsNum (f u₀) (f l) (f t) := by
-  simp [rsNum, map_rsBeta]
-theorem map_rsDen (u₀ l t : K) : f (rsDen u₀ l t) = rsDen (f u₀) (f l) (f t) := by
-  simp [rsDen, map_rsGamma]
-theorem map_rsFamilyA (a u₀ l t : K) : f (rsFamilyA a u₀ l t) = rsFamilyA (f a) (f u₀) (f l) (f t) := by
-  simp [rsFamilyA, map_div₀, map_kleinHHom, map_kleinH, map_rsNum, map_rsDen]
-theorem map_rsFamilyB (b u₀ l t : K) : f (rsFamilyB b u₀ l t) = rsFamilyB (f b) (f u₀) (f l) (f t) := by
-  simp [rsFamilyB, map_div₀, map_kleinTHom, map_kleinT, map_rsNum, map_rsDen]
-theorem map_rsMember (a b u₀ l t : K) :
-    (rsMember a b u₀ l t).map f = rsMember (f a) (f b) (f u₀) (f l) (f t) := by
-  ext <;> simp [rsMember, map_rsFamilyA, map_rsFamilyB]
-
 theorem kd_map {a b u₀ : K} (h : IsKleinDatum a b u₀) : IsKleinDatum (f a) (f b) (f u₀) := by
   refine ⟨?_, ?_⟩
   · have := congrArg f h.1
@@ -82,11 +68,6 @@ end fieldmaps
 
 section datum
 variable {K : Type*} [Field K] [CharZero K]
-
-omit [CharZero K] in
-theorem kleinHHom_one (n : K) : kleinHHom n 1 = kleinH n := by simp [kleinHHom, kleinH]
-omit [CharZero K] in
-theorem kleinTHom_one (n : K) : kleinTHom n 1 = kleinT n := by simp [kleinTHom, kleinT]
 
 end datum
 

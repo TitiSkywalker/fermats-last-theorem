@@ -58,12 +58,6 @@ theorem transEquiv_weilFun [IsAlgClosed K] [W.IsElliptic] {n : ℤ} {S T : (W⁄
   rw [weilPairing0, dif_pos h]
   exact h.choose_spec
 
-theorem weilPairing0_of_not [IsAlgClosed K] [W.IsElliptic] {n : ℤ} {S T : (W⁄K).Point}
-    (h : ¬ ∃ c : Kˣ, transEquiv W K S (weilFun W K n T) =
-      algebraMap K (W⁄K).FunctionField (c : K) * weilFun W K n T) :
-    weilPairing0 W K n S T = 1 := by
-  rw [weilPairing0, dif_neg h]
-
 end WeilPairingDefs
 
 end WeierstrassCurve.Affine

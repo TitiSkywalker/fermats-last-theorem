@@ -56,11 +56,6 @@ theorem red_mul (a b : SL(2, ℤ)) : red M (a * b) = red M a * red M b := by
 theorem red_one : red M 1 = 1 := by
   rw [red, Matrix.SpecialLinearGroup.coe_one, Matrix.map_one _ (map_zero _) (map_one _)]
 
-theorem red_pow (a : SL(2, ℤ)) (n : ℕ) : red M (a ^ n) = red M a ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, red_one]
-  | succ n ih => rw [pow_succ, pow_succ, red_mul, ih]
-
 theorem row_apply (a : SL(2, ℤ)) (i : Fin 2) : row M a i = red M a 1 i := rfl
 
 theorem row_mul (a b : SL(2, ℤ)) : row M (a * b) = Matrix.vecMul (row M a) (red M b) := by
@@ -84,11 +79,6 @@ theorem coe_dU (γ : Gamma0 M) :
 
 theorem dU_conj (γ γ₁ : Gamma0 M) : dU M (γ₁⁻¹ * γ * γ₁) = dU M γ := by
   rw [dU, dU, map_mul, map_mul, mul_right_comm, map_inv, inv_mul_cancel, one_mul]
-
-theorem inv_apply_zero_zero (γ : SL(2, ℤ)) :
-    ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 = (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 1 := by
-  rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
-  rfl
 
 theorem coe_dU_inv (γ : Gamma0 M) :
     ((dU M γ⁻¹ : (ZMod M)ˣ) : ZMod M) = ((((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod M) := by
@@ -147,17 +137,9 @@ theorem val_neg_nsmul {P : A} (hP : M • P = 0) (u : ZMod M) : (-u).val • P =
   rw [val_add_nsmul hP] at h
   exact eq_neg_of_add_eq_zero_left h
 
-theorem val_sub_nsmul {P : A} (hP : M • P = 0) (u v : ZMod M) :
-    (u - v).val • P = u.val • P - v.val • P := by
-  rw [sub_eq_add_neg, val_add_nsmul hP, val_neg_nsmul hP, sub_eq_add_neg]
-
 theorem val_one_nsmul {P : A} (hP : M • P = 0) : (1 : ZMod M).val • P = P := by
   have := val_natCast_nsmul hP 1
   rwa [Nat.cast_one, one_nsmul] at this
-
-theorem zmod_smul_eq_val_nsmul {P : A} (hP : M • P = 0) (u : ZMod M) (n : ℕ) (hn : (n : ZMod M) = u) :
-    n • P = u.val • P := by
-  rw [← hn, val_natCast_nsmul hP]
 
 theorem nsmul_of_addOrderOf_eq {P : A} (hP : addOrderOf P = M) : M • P = 0 := by
   rw [← hP]; exact addOrderOf_nsmul_eq_zero P
@@ -245,8 +227,6 @@ def PM {A : Type*} [AddCommGroup A] (a b : A) : Prop := a = b ∨ a = -b
 namespace PM
 
 variable {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-
-theorem rfl' (a : A) : PM a a := Or.inl rfl
 
 theorem trans {a b c : A} (h₁ : PM a b) (h₂ : PM b c) : PM a c := by
   rcases h₁ with rfl | rfl <;> rcases h₂ with rfl | rfl
@@ -338,9 +318,6 @@ theorem act_injective (σ : G) : Function.Injective (S.act σ) := by
 theorem act_inv_act (σ : G) (P : Pt) : S.act σ⁻¹ (S.act σ P) = P := by
   rw [← S.act_mul, inv_mul_cancel, S.act_one]
 
-theorem act_act_inv (σ : G) (P : Pt) : S.act σ (S.act σ⁻¹ P) = P := by
-  rw [← S.act_mul, mul_inv_cancel, S.act_one]
-
 def mkU (u : (ZMod M)ˣ) (R : OrdM M Pt) : OrdM M Pt := ⟨(u : ZMod M).val • R.1, addOrderOf_units_nsmul R.2 u⟩
 
 def mkA (σ : G) (R : OrdM M Pt) : OrdM M Pt :=
@@ -357,8 +334,6 @@ theorem tors (R : OrdM M Pt) : M • R.1 = 0 := nsmul_of_addOrderOf_eq R.2
 theorem Ψ_mkA (σ : G) (R : OrdM M Pt) : S.Ψ (S.mkA σ R) = S.actX σ (S.Ψ R) := S.Ψnat σ R _ rfl
 
 theorem res_Ψ_mkU (u : (ZMod M)ˣ) (R : OrdM M Pt) : S.res (S.Ψ (mkU u R)) = S.res (S.Ψ R) := S.Ψres u R _ rfl
-
-theorem Ψ_mkN (R : OrdM M Pt) : S.Ψ (mkN R) = S.Ψ R := S.Ψneg R _ rfl
 
 theorem Ψ_eq_of_PM {R R' : OrdM M Pt} {T : Pt} (hT : PM R'.1 T) (u : (ZMod M)ˣ) (hu : T = (u : ZMod M).val • R.1) :
     S.res (S.Ψ R') = S.res (S.Ψ R) := by

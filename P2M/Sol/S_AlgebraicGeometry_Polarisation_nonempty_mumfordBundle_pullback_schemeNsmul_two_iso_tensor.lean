@@ -44,13 +44,6 @@ namespace LambdaTwo
 section Monoidal
 variable {C : Type*} [Category C] [MonoidalCategory C] [SymmetricCategory C]
 
-def swapMiddle (X₁ X₂ Y₁ Y₂ : C) : (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) ≅ (X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂) :=
-  calc (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) ≅ X₁ ⊗ (X₂ ⊗ (Y₁ ⊗ Y₂)) := α_ _ _ _
-    _ ≅ X₁ ⊗ ((X₂ ⊗ Y₁) ⊗ Y₂) := whiskerLeftIso _ (α_ _ _ _).symm
-    _ ≅ X₁ ⊗ ((Y₁ ⊗ X₂) ⊗ Y₂) := whiskerLeftIso _ (whiskerRightIso (β_ _ _) _)
-    _ ≅ X₁ ⊗ (Y₁ ⊗ (X₂ ⊗ Y₂)) := whiskerLeftIso _ (α_ _ _ _)
-    _ ≅ (X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂) := (α_ _ _ _).symm
-
 def isoOfInv {X P Q : C} (eP : X ⊗ P ≅ 𝟙_ C) (eQ : X ⊗ Q ≅ 𝟙_ C) : P ≅ Q :=
   calc P ≅ P ⊗ 𝟙_ C := (ρ_ _).symm
     _ ≅ P ⊗ (X ⊗ Q) := whiskerLeftIso _ eQ.symm
@@ -58,12 +51,6 @@ def isoOfInv {X P Q : C} (eP : X ⊗ P ≅ 𝟙_ C) (eQ : X ⊗ Q ≅ 𝟙_ C) :
     _ ≅ (X ⊗ P) ⊗ Q := whiskerRightIso (β_ _ _) _
     _ ≅ 𝟙_ C ⊗ Q := whiskerRightIso eP _
     _ ≅ Q := λ_ _
-
-def tensorInvIso {Am Bm A' B' : C} (eA : Am ⊗ A' ≅ 𝟙_ C) (eB : Bm ⊗ B' ≅ 𝟙_ C) : (Am ⊗ Bm) ⊗ (A' ⊗ B') ≅ 𝟙_ C :=
-  swapMiddle Am Bm A' B' ≪≫ (eA ⊗ᵢ eB) ≪≫ λ_ _
-
-def isoOfTensorDual {X Y D : C} (e : X ⊗ D ≅ 𝟙_ C) (eY : Y ⊗ D ≅ 𝟙_ C) : X ≅ Y :=
-  isoOfInv ((β_ _ _) ≪≫ e) ((β_ _ _) ≪≫ eY)
 
 end Monoidal
 

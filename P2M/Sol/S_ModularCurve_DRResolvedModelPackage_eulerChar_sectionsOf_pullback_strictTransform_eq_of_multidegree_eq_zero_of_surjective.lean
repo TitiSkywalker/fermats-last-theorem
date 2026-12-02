@@ -164,21 +164,6 @@ theorem exists_preimage_cover_forall_eulerChar_pullback_eq (x : X ⟶ Spec (Comm
   obtain rfl : 𝒱₂ = 𝒱 := TwoAffineOpenCover.ext' (h0'.trans h0.symm) (h1'.trans h1.symm)
   rw [f0.finrank_eq, f1.finrank_eq]
 
-theorem eulerChar_eq_iff_of_preimage_cover (x : X ⟶ Spec (CommRingCat.of R)) (x' : X' ⟶ Spec (CommRingCat.of R))
-    (φ : X ≅ X') (𝒱 : X.TwoAffineOpenCover) (𝒱' : X'.TwoAffineOpenCover)
-    (h : ∀ M' : X'.Modules,
-        (Module.finrank R (𝒱.sectionsOf x ((Scheme.Modules.pullback φ.hom).obj M')).H0 : ℤ) -
-            Module.finrank R (𝒱.sectionsOf x ((Scheme.Modules.pullback φ.hom).obj M')).H1 =
-          (Module.finrank R (𝒱'.sectionsOf x' M').H0 : ℤ) - Module.finrank R (𝒱'.sectionsOf x' M').H1)
-    (M' N' : X'.Modules) :
-    ((Module.finrank R (𝒱'.sectionsOf x' M').H0 : ℤ) - Module.finrank R (𝒱'.sectionsOf x' M').H1 =
-        (Module.finrank R (𝒱'.sectionsOf x' N').H0 : ℤ) - Module.finrank R (𝒱'.sectionsOf x' N').H1) ↔
-      ((Module.finrank R (𝒱.sectionsOf x ((Scheme.Modules.pullback φ.hom).obj M')).H0 : ℤ) -
-            Module.finrank R (𝒱.sectionsOf x ((Scheme.Modules.pullback φ.hom).obj M')).H1 =
-        (Module.finrank R (𝒱.sectionsOf x ((Scheme.Modules.pullback φ.hom).obj N')).H0 : ℤ) -
-            Module.finrank R (𝒱.sectionsOf x ((Scheme.Modules.pullback φ.hom).obj N')).H1) := by
-  rw [h M', h N']
-
 theorem eulerChar_tensorUnit_eq_of_preimage_cover (x : X ⟶ Spec (CommRingCat.of R)) (x' : X' ⟶ Spec (CommRingCat.of R))
     (φ : X ≅ X') (𝒱 : X.TwoAffineOpenCover) (𝒱' : X'.TwoAffineOpenCover)
     (h : ∀ M' : X'.Modules,
@@ -719,11 +704,6 @@ def yComp (w : X0MqComponents 𝔛reg.width) : (𝔛reg.comp w).subscheme ⟶ Sp
   haveI := isIso_fst_comp hϖ 𝔛reg htoκ w
   inv (pullback.fst ((𝔛reg.comp w).subschemeι ≫ 𝔛reg.toBase) (Spec.map (CommRingCat.ofHom toκ))) ≫ pullback.snd _ _
 
-theorem yComp_specMap (w : X0MqComponents 𝔛reg.width) :
-    yComp hϖ 𝔛reg htoκ w ≫ Spec.map (CommRingCat.ofHom toκ) = (𝔛reg.comp w).subschemeι ≫ 𝔛reg.toBase := by
-  haveI := isIso_fst_comp hϖ 𝔛reg htoκ w
-  rw [yComp, Category.assoc, ← pullback.condition, IsIso.inv_hom_id_assoc]
-
 theorem fst_yComp (w : X0MqComponents 𝔛reg.width) :
     pullback.fst ((𝔛reg.comp w).subschemeι ≫ 𝔛reg.toBase) (Spec.map (CommRingCat.ofHom toκ)) ≫ yComp hϖ 𝔛reg htoκ w =
       pullback.snd _ _ := by
@@ -861,11 +841,6 @@ noncomputable def foldrTensorIso {C : Type*} [Category C] [MonoidalCategory C] {
   | j :: l => whiskerLeftIso (A j) (whiskerLeftIso (B j) (foldrTensorIso A B V l)) ≪≫
       (α_ (A j) (B j) _).symm ≪≫ (α_ (A j ⊗ B j) _ V).symm
 
-theorem foldr_tensor_iso_foldr_tensorUnit_tensor {C : Type*} [Category C] [MonoidalCategory C] {ι : Type*}
-    (A B : ι → C) (V : C) (l : List ι) :
-    Nonempty (l.foldr (fun j N => A j ⊗ B j ⊗ N) V ≅ (l.foldr (fun j M => (A j ⊗ B j) ⊗ M) (𝟙_ C)) ⊗ V) :=
-  ⟨foldrTensorIso A B V l⟩
-
 noncomputable def pullbackFoldrIso {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} (A B : ι → Y.Modules) (A' B' : ι → X.Modules)
     (eA : ∀ j, (Scheme.Modules.pullback f).obj (A j) ≅ A' j) (eB : ∀ j, (Scheme.Modules.pullback f).obj (B j) ≅ B' j) :
     ∀ l : List ι, (Scheme.Modules.pullback f).obj (l.foldr (fun j M => (A j ⊗ B j) ⊗ M) (𝟙_ Y.Modules)) ≅
@@ -873,12 +848,6 @@ noncomputable def pullbackFoldrIso {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
   | [] => Scheme.Modules.pullbackTensorUnitObjIso f
   | j :: l => Scheme.Modules.pullbackTensorObjIso f _ _ ≪≫
       tensorIso (Scheme.Modules.pullbackTensorObjIso f _ _ ≪≫ tensorIso (eA j) (eB j)) (pullbackFoldrIso f A B A' B' eA eB l)
-
-theorem nonempty_pullback_foldr_iso {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} (A B : ι → Y.Modules) (A' B' : ι → X.Modules)
-    (eA : ∀ j, (Scheme.Modules.pullback f).obj (A j) ≅ A' j) (eB : ∀ j, (Scheme.Modules.pullback f).obj (B j) ≅ B' j) (l : List ι) :
-    Nonempty ((Scheme.Modules.pullback f).obj (l.foldr (fun j M => (A j ⊗ B j) ⊗ M) (𝟙_ Y.Modules)) ≅
-      l.foldr (fun j M => (A' j ⊗ B' j) ⊗ M) (𝟙_ X.Modules)) :=
-  ⟨pullbackFoldrIso f A B A' B' eA eB l⟩
 
 end K4MON
 p2m_reactivate "P2MW.S_ModularCurve_DRResolvedModelPackage_eulerChar_sectionsOf_pullback_strictTransform_eq_of_multidegree_eq_zero_of_surjective.ModularCurve P2MW.S_ModularCurve_DRResolvedModelPackage_eulerChar_sectionsOf_pullback_strictTransform_eq_of_multidegree_eq_zero_of_surjective.ModularCurve.K5bii"

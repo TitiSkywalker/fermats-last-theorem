@@ -49,12 +49,6 @@ theorem exists_root_quotient {Onr : Type} [CommRing Onr] (I : Ideal Onr) [Nontri
   rw [Polynomial.IsRoot, ← hPmap, Polynomial.eval_map, Polynomial.eval₂_at_apply]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr hx
 
-theorem idem_field {k : Type} [Field k] (x : k) (hx : IsIdempotentElem x) : x = 0 ∨ x = 1 := by
-  have h : x * (x - 1) = 0 := by rw [mul_sub, mul_one, hx.eq, sub_self]
-  rcases mul_eq_zero.mp h with h | h
-  · exact Or.inl h
-  · exact Or.inr (sub_eq_zero.mp h)
-
 theorem not_pow_of_prime_factor {r q : ℕ} (hr : r.Prime) (hq : q.Prime) (hqr : q ≠ r) (e i t : ℕ) :
     ¬ ((((r ^ e * q : ℕ) : ℤ) : ℚ) * ((r : ℚ) ^ i) = (r : ℚ) ^ t ∨
        (((r ^ e * q : ℕ) : ℤ) : ℚ) * ((r : ℚ) ^ i) = -((r : ℚ) ^ t)) := by

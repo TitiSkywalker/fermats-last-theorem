@@ -140,10 +140,6 @@ theorem spanFinrank_maximalIdeal_quotient_le_sub_one [IsLocalRing R] [IsNoetheri
     (Ideal.Quotient.mk (Ideal.span {x})) Ideal.Quotient.mk_surjective]
   exact spanFinrank_map_quotientMk_le_sub_one R hx hx2
 
-theorem ringKrullDim_lt_top_of_isNoetherianRing_of_isLocalRing
-    [IsNoetherianRing R] [IsLocalRing R] : ringKrullDim R < ⊤ :=
-  ringKrullDim_lt_top
-
 theorem exists_ringKrullDim_eq_natCast [IsNoetherianRing R] [IsLocalRing R] :
     ∃ d : ℕ, ringKrullDim R = (d : WithBot ℕ∞) := by
   have h1 : ringKrullDim R ≠ ⊤ := ringKrullDim_ne_top
@@ -210,11 +206,6 @@ theorem isRegularLocalRing_quotient_span_singleton [IsRegularLocalRing R]
     {x : R} (hx : x ∈ maximalIdeal R) (hx2 : x ∉ maximalIdeal R ^ 2) :
     IsRegularLocalRing (R ⧸ Ideal.span {x}) :=
   (isRegularLocalRing_quotient_and_ringKrullDim_succ_eq R hx hx2).1
-
-theorem ringKrullDim_quotient_span_singleton_succ_eq [IsRegularLocalRing R]
-    {x : R} (hx : x ∈ maximalIdeal R) (hx2 : x ∉ maximalIdeal R ^ 2) :
-    ringKrullDim (R ⧸ Ideal.span {x}) + 1 = ringKrullDim R :=
-  (isRegularLocalRing_quotient_and_ringKrullDim_succ_eq R hx hx2).2
 
 theorem spanFinrank_maximalIdeal_quotient_succ_eq [IsRegularLocalRing R]
     {x : R} [IsLocalRing (R ⧸ Ideal.span {x})]

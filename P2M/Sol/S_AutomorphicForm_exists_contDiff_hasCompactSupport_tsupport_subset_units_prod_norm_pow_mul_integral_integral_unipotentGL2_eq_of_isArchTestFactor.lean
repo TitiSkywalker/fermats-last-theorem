@@ -399,9 +399,6 @@ def invK (x : Kinf) : Kinf :=
   show ((w : InfinitePlace K) → w.Completion) from fun w => (x w)⁻¹
 
 omit [NumberField K] in
-theorem invK_apply (x : Kinf) (w : InfinitePlace K) : invK K x w = (x w)⁻¹ := rfl
-
-omit [NumberField K] in
 theorem continuousOn_invK : ContinuousOn (invK K) {x : Kinf | ∀ w : InfinitePlace K, x w ≠ 0} := by
   intro x hx
   have h : ∀ w : InfinitePlace K, ContinuousWithinAt (fun y : Kinf => invK K y w) {x : Kinf | ∀ w, x w ≠ 0} x := by
@@ -413,9 +410,6 @@ theorem continuousOn_invK : ContinuousOn (invK K) {x : Kinf | ∀ w : InfinitePl
 
 def unitOf (x : Kinf) (hx : ∀ w : InfinitePlace K, x w ≠ 0) : (Kinf)ˣ :=
   ⟨x, invK K x, funext fun w => mul_inv_cancel₀ (hx w), funext fun w => inv_mul_cancel₀ (hx w)⟩
-
-omit [NumberField K] in
-theorem val_unitOf (x : Kinf) (hx : ∀ w : InfinitePlace K, x w ≠ 0) : (unitOf K x hx : Kinf) = x := rfl
 
 theorem ne_zero_of_mem_Uunits₀ (q : ↥(Uunits K)) (w : InfinitePlace K) :
     (InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (q.1 0) w ≠ 0 :=

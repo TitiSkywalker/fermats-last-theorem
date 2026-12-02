@@ -58,11 +58,6 @@ def transport : (Additive ↥(Gamma0 N) →+ ℂ) ≃ₗ[ℂ] CohCarrier.H1 N �
     rw [MulEquiv.symm_apply_apply]
     rfl
 
-theorem transport_apply (ψ : Additive ↥(Gamma0 N) →+ ℂ) (γ : ↥(CohCarrier.GammaH N ⊤)) :
-    transport N ψ (Additive.ofMul γ) =
-      ψ (Additive.ofMul ⟨(γ : SL(2, ℤ)), CohCarrier.GammaH_le_Gamma0 ⊤ γ.2⟩) :=
-  rfl
-
 theorem transport_symm_apply (φ : CohCarrier.H1 N ⊤ ℂ) (γ : ↥(Gamma0 N)) :
     (transport N).symm φ (Additive.ofMul γ) = φ (Additive.ofMul ((eqv N).symm γ)) :=
   rfl

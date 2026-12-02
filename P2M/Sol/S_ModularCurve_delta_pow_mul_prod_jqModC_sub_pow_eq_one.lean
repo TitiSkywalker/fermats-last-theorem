@@ -39,16 +39,6 @@ theorem hasseInvariant_map (q : ℕ) (W : WeierstrassCurve R) (φ : R →+* S) :
     simp only [twoTorsionPolynomial, Cubic.map, map_b₂, map_b₄, map_b₆, map_ofNat, map_mul]
   rw [h, ← Polynomial.map_pow, Polynomial.coeff_map]
 
-theorem jFamily_map_eval {k : Type*} [Field k] (t₀ : k) :
-    (⟨1, 0, 0, -36 * Polynomial.X, -Polynomial.X⟩ : WeierstrassCurve (Polynomial k)).map (Polynomial.evalRingHom t₀) =
-      (⟨1, 0, 0, -36 * t₀, -t₀⟩ : WeierstrassCurve k) := by
-  simp [WeierstrassCurve.map]
-
-theorem eval_hasse_jFamily {k : Type*} [Field k] (q : ℕ) (t₀ : k) :
-    (WeierstrassCurve.hasseInvariant q (⟨1, 0, 0, -36 * Polynomial.X, -Polynomial.X⟩ : WeierstrassCurve (Polynomial k))).eval t₀ =
-      WeierstrassCurve.hasseInvariant q (⟨1, 0, 0, -36 * t₀, -t₀⟩ : WeierstrassCurve k) := by
-  rw [← Polynomial.coe_evalRingHom, ← hasseInvariant_map, jFamily_map_eval]
-
 theorem c₄_fibre {k : Type*} [Field k] (t₀ : k) :
     (⟨1, 0, 0, -36 * t₀, -t₀⟩ : WeierstrassCurve k).c₄ = 1 + 1728 * t₀ := by
   simp only [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]; ring

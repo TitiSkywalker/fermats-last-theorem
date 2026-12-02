@@ -114,9 +114,6 @@ def bForm : LinearMap.BilinForm (ZMod p) (T M H p) :=
   (((AddMonoidHom.toZModLinearMapEquiv p).toAddMonoidHom).comp (blogAdd hζ B hB1 hBL hBR)).toZModLinearMap p
 
 omit [NeZero M] in
-theorem bForm_apply (x y : T M H p) : bForm hζ B hB1 hBL hBR x y = blog hζ B hB1 x y := rfl
-
-omit [NeZero M] in
 theorem chi_bForm (x y : T M H p) : chi ζ (bForm hζ B hB1 hBL hBR x y) = B x y :=
   chi_blog hζ B hB1 x y
 

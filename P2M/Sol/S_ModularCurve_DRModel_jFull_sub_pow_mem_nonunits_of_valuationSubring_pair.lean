@@ -53,11 +53,6 @@ theorem coe_eval₂ {K : Type*} [Field K] (W : ValuationSubring K) (x : ↥W) (P
   rw [RingHom.ext_int (W.subtype.comp (algebraMap ℤ ↥W)) (algebraMap ℤ K)] at h
   exact h
 
-theorem residue_eval₂ {K : Type*} [Field K] (W : ValuationSubring K) (x : ↥W) (P : ℤ[X]) :
-    IsLocalRing.residue ↥W (eval₂ (algebraMap ℤ ↥W) x P) =
-      eval₂ (algebraMap ℤ (IsLocalRing.ResidueField ↥W)) (IsLocalRing.residue ↥W x) P := by
-  rw [Polynomial.hom_eval₂, RingHom.ext_int ((IsLocalRing.residue ↥W).comp (algebraMap ℤ ↥W)) (algebraMap ℤ _)]
-
 theorem residue_eval₂_eq_aeval {K : Type*} [Field K] (W : ValuationSubring K) (p : ℕ)
     [Algebra (ZMod p) (IsLocalRing.ResidueField ↥W)] (x : ↥W) (P : ℤ[X]) :
     IsLocalRing.residue ↥W (eval₂ (algebraMap ℤ ↥W) x P) =
@@ -65,10 +60,6 @@ theorem residue_eval₂_eq_aeval {K : Type*} [Field K] (W : ValuationSubring K) 
   rw [Polynomial.hom_eval₂, aeval_def, eval₂_map]
   exact congrArg (fun f : ℤ →+* IsLocalRing.ResidueField ↥W => eval₂ f (IsLocalRing.residue ↥W x) P)
     (RingHom.ext_int _ _)
-
-theorem eval₂_eq_aeval_map {κ : Type*} [CommRing κ] (p : ℕ) [Algebra (ZMod p) κ] (y : κ) (P : ℤ[X]) :
-    eval₂ (algebraMap ℤ κ) y P = aeval y (P.map (Int.castRingHom (ZMod p))) := by
-  rw [aeval_def, eval₂_map, RingHom.ext_int ((algebraMap (ZMod p) κ).comp (Int.castRingHom (ZMod p))) (algebraMap ℤ κ)]
 
 end ModularCurve.DRModel.KroneckerAux
 

@@ -329,40 +329,6 @@ theorem cuspPoint_fst_level_mul (ζ : Rˣ) :
   rw [h0, h0', val_cast_m ℓ m, ZMod.val_one, pow_one]
   exact tateToricPoint_level_mul ℓ m (ζ ^ m)
 
-theorem cuspPoint_snd_level_mul (ζ : Rˣ) :
-    cuspPoint R (m * ℓ) ζ ![0, (m : ZMod (m * ℓ))] =
-      (qExpand R m (cuspPoint R ℓ (ζ ^ m) ![0, 1]).1, qExpand R m (cuspPoint R ℓ (ζ ^ m) ![0, 1]).2) := by
-  have h1 : (![0, (m : ZMod (m * ℓ))] : Fin 2 → ZMod (m * ℓ)) 1 = (m : ZMod (m * ℓ)) := rfl
-  have h1' : (![0, (1 : ZMod ℓ)] : Fin 2 → ZMod ℓ) 1 = 1 := rfl
-  have hne : (![0, (m : ZMod (m * ℓ))] : Fin 2 → ZMod (m * ℓ)) 1 ≠ 0 := by
-    rw [h1]; exact cast_m_ne_zero ℓ m
-  have hne' : (![0, (1 : ZMod ℓ)] : Fin 2 → ZMod ℓ) 1 ≠ 0 := by rw [h1']; exact one_ne_zero
-  rw [cuspPoint_of_ne_zero ζ hne, cuspPoint_of_ne_zero (ζ ^ m) hne']
-  have h0 : (![0, (m : ZMod (m * ℓ))] : Fin 2 → ZMod (m * ℓ)) 0 = 0 := rfl
-  have h0' : (![0, (1 : ZMod ℓ)] : Fin 2 → ZMod ℓ) 0 = 0 := rfl
-  rw [h0, h0', h1, h1', ZMod.val_zero, ZMod.val_zero, pow_zero, pow_zero, val_cast_m ℓ m, ZMod.val_one]
-  have := nonToricPoint_level_mul (R := R) ℓ 1 1 m one_pos (Fact.out : ℓ.Prime).one_lt
-  rwa [mul_one] at this
-
-theorem cuspData_level_mul (ζ : Rˣ) :
-    cuspData R (m * ℓ) ζ ![(m : ZMod (m * ℓ)), 0] ![0, (m : ZMod (m * ℓ))] =
-      (cuspData R ℓ (ζ ^ m) ![1, 0] ![0, 1]).map (qExpand R m) := by
-  ext
-  · rw [cuspData_xP, LevelPData.map_xP, cuspData_xP, cuspPoint_fst_level_mul]
-  · rw [cuspData_yP, LevelPData.map_yP, cuspData_yP, cuspPoint_fst_level_mul]
-  · rw [cuspData_xQ, LevelPData.map_xQ, cuspData_xQ, cuspPoint_snd_level_mul]
-  · rw [cuspData_yQ, LevelPData.map_yQ, cuspData_yQ, cuspPoint_snd_level_mul]
-
-theorem main (hℓ2 : ℓ ≠ 2) (hℓ : IsUnit (ℓ : R)) (ζ : Rˣ)
-    (hζ : ∑ i ∈ Finset.range ℓ, ((ζ : R) ^ m) ^ i = 0) :
-    IsLevelPStructure (tateBase R (m * ℓ)) ℓ
-      (cuspData R (m * ℓ) ζ ![(m : ZMod (m * ℓ)), 0] ![0, (m : ZMod (m * ℓ))]) := by
-  have hζ' : ∑ i ∈ Finset.range ℓ, ((ζ ^ m : Rˣ) : R) ^ i = 0 := by
-    simpa only [Units.val_pow_eq_pow_val] using hζ
-  have base := isLevelPStructure_tateBase_cuspData_mazurCusp (R := R) (p := ℓ) hℓ2 hℓ (ζ ^ m) hζ' 1 one_ne_zero
-  rw [tateBase_level_mul, cuspData_level_mul]
-  exact base.map (qExpand R m)
-
 end Assembly
 
 section Twist

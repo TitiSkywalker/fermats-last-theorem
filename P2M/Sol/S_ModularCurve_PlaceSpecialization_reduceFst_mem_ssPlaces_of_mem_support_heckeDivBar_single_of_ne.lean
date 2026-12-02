@@ -91,30 +91,6 @@ theorem ord_algebraMap' (w : Place K F) {c : K} (hc : c ≠ 0) :
   have := w.ord_coe_unit u
   rwa [hu] at this
 
-theorem eq_of_ord_sub_algebraMap_pos (w : Place K F) (f : F) {c₁ c₂ : K}
-    (h₁ : 0 < w.ord (f - algebraMap K F c₁)) (h₂ : 0 < w.ord (f - algebraMap K F c₂)) :
-    c₁ = c₂ := by
-  by_contra hne
-  have hm₁ := (w.mem_maximalIdeal_iff_ord_pos (ne_zero_of_ord_pos w h₁)
-    (mem_of_ord_pos' w h₁)).mpr h₁
-  have hm₂ := (w.mem_maximalIdeal_iff_ord_pos (ne_zero_of_ord_pos w h₂)
-    (mem_of_ord_pos' w h₂)).mpr h₂
-  have hsub := Ideal.sub_mem _ hm₂ hm₁
-  have hc : c₁ - c₂ ≠ 0 := sub_ne_zero.mpr hne
-  have hval : ((⟨f - algebraMap K F c₂, mem_of_ord_pos' w h₂⟩ : w.toValuationSubring)
-        - ⟨f - algebraMap K F c₁, mem_of_ord_pos' w h₁⟩)
-      = ⟨algebraMap K F (c₁ - c₂), w.algebraMap_mem' (c₁ - c₂)⟩ := by
-    apply Subtype.ext
-    simp only [AddSubgroupClass.coe_sub, map_sub]
-    ring
-  rw [hval] at hsub
-  have hunit : IsUnit (⟨algebraMap K F (c₁ - c₂), w.algebraMap_mem' (c₁ - c₂)⟩ :
-      w.toValuationSubring) :=
-    ⟨⟨⟨algebraMap K F (c₁ - c₂), w.algebraMap_mem' _⟩, ⟨algebraMap K F (c₁ - c₂)⁻¹, w.algebraMap_mem' _⟩,
-      Subtype.ext (by simpa using mul_inv_cancel₀ ((map_ne_zero (algebraMap K F)).mpr hc)),
-      Subtype.ext (by simpa using inv_mul_cancel₀ ((map_ne_zero (algebraMap K F)).mpr hc))⟩, rfl⟩
-  exact (mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal _).mp hsub)) hunit
-
 theorem ord_pos_iff_ord_restrictAlong_pos (φ : F →ₐ[K] F')
     (hφ : φ.toRingHom.IsIntegral) (w : Place K F') (f : F) :
     0 < w.ord (φ f) ↔ 0 < (w.restrictAlong φ hφ).ord f := by

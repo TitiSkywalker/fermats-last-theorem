@@ -21,9 +21,6 @@ abbrev Pts (H : Type) [CommRing H] [HopfAlgebra ℤ_[p] H] : Type := WithConv (H
 noncomputable def pre (g : H →ₐc[ℤ_[p]] H) (f : Pts p H) : Pts p H :=
   WithConv.toConv ((WithConv.ofConv f).comp (g : H →ₐ[ℤ_[p]] H))
 
-theorem pre_def (g : H →ₐc[ℤ_[p]] H) (f : Pts p H) :
-    pre p g f = WithConv.toConv ((WithConv.ofConv f).comp (g : H →ₐ[ℤ_[p]] H)) := rfl
-
 theorem pre_comp (g g' : H →ₐc[ℤ_[p]] H) (f : Pts p H) : pre p (g.comp g') f = pre p g' (pre p g f) :=
   WithConv.ext (AlgHom.ext fun _ => rfl)
 

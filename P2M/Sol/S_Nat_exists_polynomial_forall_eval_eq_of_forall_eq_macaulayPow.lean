@@ -32,8 +32,6 @@ theorem sub_le_choose (d : ℕ) : ∀ k : ℕ, k - d ≤ k.choose (d + 1)
 theorem choose_top_le (d a : ℕ) : (top d a).choose (d + 1) ≤ a :=
   Nat.findGreatest_spec (P := fun k => k.choose (d + 1) ≤ a) (Nat.zero_le _) (by simp)
 
-theorem top_le (d a : ℕ) : top d a ≤ a + d + 1 := Nat.findGreatest_le _
-
 theorem lt_choose_of_top_lt (d a : ℕ) {k : ℕ} (hk : top d a < k) : a < k.choose (d + 1) := by
   rcases le_or_gt k (a + d + 1) with h | h
   · have := Nat.findGreatest_is_greatest (P := fun k => k.choose (d + 1) ≤ a) hk h
@@ -76,10 +74,6 @@ theorem d_le_top (d a : ℕ) : d ≤ top d a :=
 theorem top_zero_right (d : ℕ) : top d 0 = d :=
   top_eq_of d 0 d (by simp) (by simp)
 
-theorem d_lt_top_of_pos (d a : ℕ) (ha : 0 < a) : d < top d a := by
-  have := le_top_of_choose_le d a (d + 1) (by simp; omega)
-  omega
-
 theorem top_zero_left (a : ℕ) : top 0 a = a :=
   top_eq_of 0 a a (by simp) (by simp)
 
@@ -93,9 +87,6 @@ theorem rem_lt (d a : ℕ) : rem d a < (top d a).choose d := by
   have h := lt_choose_top_succ d a
   rw [Nat.choose_succ_succ'] at h
   unfold rem; have := choose_top_le d a; omega
-
-theorem top_mono (d : ℕ) {a b : ℕ} (h : a ≤ b) : top d a ≤ top d b :=
-  le_top_of_choose_le d b _ ((choose_top_le d a).trans h)
 
 theorem macaulayPow_lt_choose : ∀ (d m r : ℕ), r < m.choose d →
     Nat.macaulayPow d r < (m + 1).choose (d + 1)
@@ -145,10 +136,6 @@ def G (d a : ℕ) : ℕ → ℕ
 theorem G_zero (d a : ℕ) : G d a 0 = a := rfl
 theorem G_succ (d a j : ℕ) : G d a (j + 1) = Nat.macaulayPow (d + j + 1) (G d a j) := rfl
 
-theorem G_zero_mid : ∀ (d j : ℕ), G d 0 j = 0
-  | d, 0 => rfl
-  | d, j + 1 => by rw [G_succ, G_zero_mid d j, macaulayPow_zero_right]
-
 theorem top_G (d a : ℕ) : ∀ j : ℕ, top (d + j) (G d a j) = top d a + j
   | 0 => rfl
   | j + 1 => by
@@ -192,9 +179,6 @@ theorem exists_poly_choose (t d : ℕ) (ht : d ≤ t) :
     have hf : (c.factorial : ℚ) ≠ 0 := by exact_mod_cast c.factorial_ne_zero
     push_cast
     field_simp
-
-theorem exists_poly_tail_zero (r : ℕ) : ∃ P : Polynomial ℚ, ∀ j : ℕ, ((tail 0 r j : ℕ) : ℚ) = P.eval (j : ℚ) :=
-  ⟨0, fun j => by simp [tail]⟩
 
 theorem exists_poly_G : ∀ (d a : ℕ), ∃ P : Polynomial ℚ, ∀ j : ℕ, ((G d a j : ℕ) : ℚ) = P.eval (j : ℚ)
   | 0, a => by

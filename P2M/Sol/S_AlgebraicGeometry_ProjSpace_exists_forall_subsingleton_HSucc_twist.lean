@@ -118,9 +118,6 @@ theorem chainEquiv_apply (i : ℕ) (f : ProjSpaceCech.GradedModule.cochain ((Pro
     chainEquiv φ π m i f s = ProjSpace.twistRes π φ m (inter_eq φ i s).le
       ((AlgebraicGeometry.ProjSpace.exists_sec_shift_twistGradedModule_equiv φ π m).choose (ProjSpaceCech.Idx.img N (idxEquiv φ i s)) (img_nonempty _) (f (idxEquiv φ i s))) := rfl
 
-theorem idxEquiv_face (i : ℕ) (s : (ProjSpace.stdCoverPullback φ).Idx (i + 1)) (j : Fin (i + 2)) :
-    idxEquiv φ i ((ProjSpace.stdCoverPullback φ).face s j) = ProjSpaceCech.Idx.face N (idxEquiv φ (i + 1) s) j := rfl
-
 theorem chainEquiv_comm (i : ℕ) (f : ProjSpaceCech.GradedModule.cochain ((ProjSpace.twistGradedModule φ π).shift (m : ℤ)) i) :
     chainEquiv φ π m (i + 1) (ProjSpaceCech.GradedModule.d _ i f)
       = (ProjSpace.twist π φ m).d (ProjSpace.stdCoverPullback φ) i (chainEquiv φ π m i f) := by

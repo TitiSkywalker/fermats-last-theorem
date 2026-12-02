@@ -29,7 +29,6 @@ namespace FFH1
 
 variable (m : ℕ) [NeZero m]
 
-theorem mpos : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
 theorem mne : (m : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne m
 theorem mneZ : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
 

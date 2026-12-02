@@ -37,10 +37,6 @@ theorem mem_inertia_smul_iff (I : Ideal R) (g σ : M) : σ ∈ (g • I).inertia
     rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, ← mul_smul]
     simpa [mul_smul, mul_assoc] using this
 
-theorem mem_stabilizer_smul_iff (I : Ideal R) (g σ : M) :
-    σ ∈ MulAction.stabilizer M (g • I) ↔ g⁻¹ * σ * g ∈ MulAction.stabilizer M I := by
-  rw [MulAction.mem_stabilizer_iff, MulAction.mem_stabilizer_iff, mul_smul, mul_smul, inv_smul_eq_iff]
-
 end inertia_smul
 
 section transfer
@@ -51,9 +47,6 @@ theorem restrictScalars_smul (σ' : F ≃ₐ[↥K] F) (x : 𝓞 F) : σ'.restric
 
 theorem mem_inertia_iff_restrictScalars (Q : Ideal (𝓞 F)) (σ' : F ≃ₐ[↥K] F) :
     σ' ∈ Q.inertia (F ≃ₐ[↥K] F) ↔ σ'.restrictScalars ℚ ∈ Q.inertia (F ≃ₐ[ℚ] F) := Iff.rfl
-
-theorem mem_stabilizer_iff_restrictScalars (Q : Ideal (𝓞 F)) (σ' : F ≃ₐ[↥K] F) :
-    σ' ∈ MulAction.stabilizer (F ≃ₐ[↥K] F) Q ↔ σ'.restrictScalars ℚ ∈ MulAction.stabilizer (F ≃ₐ[ℚ] F) Q := Iff.rfl
 
 variable [IsGalois ℚ F]
 

@@ -4457,105 +4457,11 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rot
 open LanglandsTunnell LanglandsTunnell.CubicInduction
 open IsDedekindDomain NumberField AutomorphicForm
 
-open scoped LanglandsTunnell.CubicInduction.WhittakerBlock in
-theorem solution_invariants
-    (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hfin : WhittakerBlock.IsOrthFinite f)
-    (hcentre : ∀ φ ∈ WhittakerBlock.orthSpan f, WhittakerBlock.IsCentreFinite φ)
-    (hrot : ∀ i j : Fin 3, ∀ φ : WhittakerBlock.smoothFunctions3,
-      (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) ∈ WhittakerBlock.orthSpan f →
-        WhittakerBlock.derivAction3 (Matrix.single i j (1 : ℂ) - Matrix.single j i 1) φ = 0)
-    (B : WhittakerBlock.smoothFunctions3 → WhittakerBlock.smoothFunctions3 → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ WhittakerBlock.gKSpan f, ∀ w₂ ∈ WhittakerBlock.gKSpan f, ∀ w' ∈ WhittakerBlock.gKSpan f,
-      B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hsymm : ∀ w ∈ WhittakerBlock.gKSpan f, ∀ w' ∈ WhittakerBlock.gKSpan f, B w' w = (starRingEnd ℂ) (B w w'))
-    (hpos : ∀ w ∈ WhittakerBlock.gKSpan f, w ≠ 0 → 0 < (B w w).re)
-    (hskew : ∀ i j : Fin 3, ∀ x ∈ WhittakerBlock.gKSpan f, ∀ y ∈ WhittakerBlock.gKSpan f,
-      B (WhittakerBlock.derivAction3 (Matrix.single i j (1 : ℂ) - Matrix.single j i 1) x) y =
-        -B x (WhittakerBlock.derivAction3 (Matrix.single i j (1 : ℂ) - Matrix.single j i 1) y)) :
-    FiniteDimensional ℂ ↥((WhittakerBlock.gKSpan f).restrictScalars ℂ ⊓
-      ⨅ i : Fin 3, ⨅ j : Fin 3,
-        LinearMap.ker (WhittakerBlock.derivAction3 (Matrix.single i j (1 : ℂ) - Matrix.single j i 1))) := by
-  rw [← Leg1Layer.admInv_eq f]
-  have hQ := Leg1Layer.qall_eq f
-  haveI : FiniteDimensional ℂ (Leg1Layer.bottomSp f) := Leg1Layer.finiteDimensional_bottomSp hfin
-  refine Adm0Assembly.finiteDimensional_Inv_of_centreFinite B ?_ ?_ ?_ ?_
-    (EnvBridge.admRel_agen WhittakerBlock.derivAction3_lie) ?_ (Leg1Layer.rel_of_isCentreFinite hcentre)
-  · intro z w₁ hw₁ w₂ hw₂ w' hw'
-    rw [hQ] at hw₁ hw₂ hw'
-    exact hlin z w₁ hw₁ w₂ hw₂ w' hw'
-  · intro w hw w' hw'
-    rw [hQ] at hw hw'
-    exact hsymm w hw w' hw'
-  · intro w hw hw0
-    rw [hQ] at hw
-    exact hpos w hw hw0
-  · rintro ⟨i, j⟩ x hx y hy
-    rw [hQ] at hx hy
-    rw [EnvBridge.letters_agen_inr]
-    exact hskew i j x hx y hy
-  · rintro ⟨i, j⟩ φ hφ
-    rw [EnvBridge.letters_agen_inr]
-    exact hrot i j φ (Leg1Layer.mem_bottomSp.1 hφ)
 end
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.FischerForm P2MW.S_LanglandsTunnell_CubicInduction_finiteDimensional_ker_rotationCasimir_add_two_gKSpan_of_isCentreFinite.S5Split"
 
 open LanglandsTunnell LanglandsTunnell.CubicInduction
 open IsDedekindDomain NumberField AutomorphicForm
-
-open scoped LanglandsTunnell.CubicInduction.WhittakerBlock in
-theorem solution1_skeleton_unused
-    (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hfin : WhittakerBlock.IsOrthFinite f)
-    (hcentre : ∀ φ ∈ WhittakerBlock.orthSpan f, WhittakerBlock.IsCentreFinite φ)
-    (hrot : ∀ φ : WhittakerBlock.smoothFunctions3,
-      (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) ∈ WhittakerBlock.orthSpan f →
-        (WhittakerBlock.derivAction3 (Matrix.single 0 1 (1 : ℂ) - Matrix.single 1 0 1) * WhittakerBlock.derivAction3 (Matrix.single 0 1 (1 : ℂ) - Matrix.single 1 0 1) +
-          WhittakerBlock.derivAction3 (Matrix.single 0 2 (1 : ℂ) - Matrix.single 2 0 1) * WhittakerBlock.derivAction3 (Matrix.single 0 2 (1 : ℂ) - Matrix.single 2 0 1) +
-          WhittakerBlock.derivAction3 (Matrix.single 1 2 (1 : ℂ) - Matrix.single 2 1 1) * WhittakerBlock.derivAction3 (Matrix.single 1 2 (1 : ℂ) - Matrix.single 2 1 1) +
-          (2 : ℂ) • (1 : Module.End ℂ WhittakerBlock.smoothFunctions3)) φ = 0)
-    (hK : ∀ i j : Fin 3, ∀ φ : WhittakerBlock.smoothFunctions3,
-      (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) ∈ WhittakerBlock.orthSpan f →
-        ((WhittakerBlock.derivAction3 (Matrix.single i j (1 : ℂ) - Matrix.single j i 1) φ :
-          WhittakerBlock.smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) ∈ WhittakerBlock.orthSpan f)
-    (B : WhittakerBlock.smoothFunctions3 → WhittakerBlock.smoothFunctions3 → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ WhittakerBlock.gKSpan f, ∀ w₂ ∈ WhittakerBlock.gKSpan f, ∀ w' ∈ WhittakerBlock.gKSpan f,
-      B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hsymm : ∀ w ∈ WhittakerBlock.gKSpan f, ∀ w' ∈ WhittakerBlock.gKSpan f, B w' w = (starRingEnd ℂ) (B w w'))
-    (hpos : ∀ w ∈ WhittakerBlock.gKSpan f, w ≠ 0 → 0 < (B w w).re)
-    (hskew : ∀ i j : Fin 3, ∀ x ∈ WhittakerBlock.gKSpan f, ∀ y ∈ WhittakerBlock.gKSpan f,
-      B (WhittakerBlock.derivAction3 (Matrix.single i j (1 : ℂ) - Matrix.single j i 1) x) y =
-        -B x (WhittakerBlock.derivAction3 (Matrix.single i j (1 : ℂ) - Matrix.single j i 1) y))
-    (hsplit : Adm0Assembly.SymbolSplit (EnvBridge.agen WhittakerBlock.derivAction3) (Leg1Layer.bottomSp f))
-    :
-    FiniteDimensional ℂ ↥((WhittakerBlock.gKSpan f).restrictScalars ℂ ⊓
-      LinearMap.ker
-        (WhittakerBlock.derivAction3 (Matrix.single 0 1 (1 : ℂ) - Matrix.single 1 0 1) * WhittakerBlock.derivAction3 (Matrix.single 0 1 (1 : ℂ) - Matrix.single 1 0 1) +
-          WhittakerBlock.derivAction3 (Matrix.single 0 2 (1 : ℂ) - Matrix.single 2 0 1) * WhittakerBlock.derivAction3 (Matrix.single 0 2 (1 : ℂ) - Matrix.single 2 0 1) +
-          WhittakerBlock.derivAction3 (Matrix.single 1 2 (1 : ℂ) - Matrix.single 2 1 1) * WhittakerBlock.derivAction3 (Matrix.single 1 2 (1 : ℂ) - Matrix.single 2 1 1) +
-          (2 : ℂ) • (1 : Module.End ℂ WhittakerBlock.smoothFunctions3))) := by
-  rw [← Leg1Layer.admKer1_eq f]
-  have hQ := Leg1Layer.qall_eq f
-  haveI : FiniteDimensional ℂ (Leg1Layer.bottomSp f) := Leg1Layer.finiteDimensional_bottomSp hfin
-  refine Adm0Assembly.finiteDimensional_Ker1_of_symbolSplit B ?_ ?_ ?_ ?_
-    (EnvBridge.admRel_agen WhittakerBlock.derivAction3_lie) ?_ ?_ (Leg1Layer.rel_of_isCentreFinite hcentre) hsplit
-  · intro z w₁ hw₁ w₂ hw₂ w' hw'
-    rw [hQ] at hw₁ hw₂ hw'
-    exact hlin z w₁ hw₁ w₂ hw₂ w' hw'
-  · intro w hw w' hw'
-    rw [hQ] at hw hw'
-    exact hsymm w hw w' hw'
-  · intro w hw hw0
-    rw [hQ] at hw
-    exact hpos w hw hw0
-  · rintro ⟨i, j⟩ x hx y hy
-    rw [hQ] at hx hy
-    rw [EnvBridge.letters_agen_inr]
-    exact hskew i j x hx y hy
-  · rintro ⟨i, j⟩ φ hφ
-    rw [EnvBridge.letters_agen_inr]
-    exact Leg1Layer.mem_bottomSp.2 (hK i j φ (Leg1Layer.mem_bottomSp.1 hφ))
-  · intro φ hφ
-    rw [Leg1Layer.rotT_eq]
-    exact hrot φ (Leg1Layer.mem_bottomSp.1 hφ)
 
 theorem splitL1_card : Adm1Bridge.SplitL1.{0} :=
   LanglandsTunnell.CubicInduction.tmul_mem_span_invariant_mul_sup_span_diagCasimir_of_isHomogeneous

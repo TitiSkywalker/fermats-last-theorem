@@ -50,12 +50,6 @@ theorem algebraMap_not_mem_nonunits (O : ValuationSubring F) (hO : ∀ a : K, al
   rw [not_not, ← map_inv₀]
   exact hO _
 
-theorem mem_of_sub_algebraMap_mem_nonunits (O : ValuationSubring F) (hO : ∀ a : K, algebraMap K F a ∈ O)
-    {x : F} {c : K} (h : x - algebraMap K F c ∈ O.nonunits) : x ∈ O := by
-  have hx : x = (x - algebraMap K F c) + algebraMap K F c := by ring
-  rw [hx]
-  exact add_mem (O.nonunits_subset h) (hO c)
-
 theorem mem_nonunits_iff_eq_zero_of_sub_algebraMap_mem (O : ValuationSubring F)
     (hO : ∀ a : K, algebraMap K F a ∈ O) {x : F} {c : K}
     (h : x - algebraMap K F c ∈ O.nonunits) : (x ∈ O.nonunits ↔ c = 0) := by

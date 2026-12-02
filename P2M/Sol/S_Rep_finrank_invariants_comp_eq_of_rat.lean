@@ -15,8 +15,6 @@ def invAddSubgroup (X : Rep k G) : AddSubgroup X where
   add_mem' {x y} hx hy g := by rw [map_add, hx g, hy g]
   neg_mem' {x} hx g := by rw [map_neg, hx g]
 
-lemma mem_invAddSubgroup_iff (X : Rep k G) (x : X) : x ∈ invAddSubgroup X ↔ ∀ g : G, X.ρ g x = x := Iff.rfl
-
 noncomputable def gcZeroAddEquiv (X : Rep k G) : groupCohomology X 0 ≃+ invAddSubgroup X :=
   (groupCohomology.H0Iso X).toLinearEquiv.toAddEquiv.trans
     { toFun := fun x => ⟨x.1, fun g => (X.ρ.mem_invariants x.1).1 x.2 g⟩

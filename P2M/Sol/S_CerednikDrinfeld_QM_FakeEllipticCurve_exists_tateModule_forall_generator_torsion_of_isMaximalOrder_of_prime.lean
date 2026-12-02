@@ -93,13 +93,6 @@ theorem actP_mul_elem (x y : ↥Λ) (hxy : (x : ℍ[ℚ, a, b]) * y ∈ Λ) (P :
   rw [this]
   exact mapPt_comp (E.act y) (E.act_over y) (E.act x) (E.act_over x) hover P
 
-omit [IsAlgClosed K] in
-
-theorem actP_congr {x y : ↥Λ} (h : (x : ℍ[ℚ, a, b]) = y) (P : SchemeHomOver (tK K) E.f) :
-    actP E x P = actP E y P := by
-  have : x = y := Subtype.ext h
-  subst this; rfl
-
 abbrev actM (E : FakeEllipticCurve Λ N K) (m : ↥Λ) (x : E.L.AlgPoints E.comm K) : E.L.AlgPoints E.comm K :=
   RelativeGroupLaw.AlgPoints.ofPoint (hc := E.comm) (actP E m (RelativeGroupLaw.AlgPoints.toPoint (hc := E.comm) x))
 

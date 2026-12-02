@@ -39,10 +39,6 @@ theorem mem_coe_iff {Γ : Subgroup SL(2, ℤ)} (γ : SL(2, ℤ)) :
     rwa [← mapGL_injective hgg]
   · exact fun h => Subgroup.mem_map_of_mem _ h
 
-theorem coe_mono {Γ Γ' : Subgroup SL(2, ℤ)} (h : Γ ≤ Γ') :
-    (Γ : Subgroup (GL (Fin 2) ℝ)) ≤ (Γ' : Subgroup (GL (Fin 2) ℝ)) :=
-  Subgroup.map_mono h
-
 theorem det_eq (g : SL(2, ℤ)) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
   have h := g.det_coe
   rwa [Matrix.det_fin_two] at h
@@ -239,21 +235,6 @@ theorem apply_eq_of_qExpansion_eq {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} {k k' : �
   rw [h] at hf
   exact hf.unique (hasSum_qExpansion_of_mf g hΓ' τ)
 
-theorem qExpansion_coe_prod {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetPlusMinusOne]
-    (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) {k : ℤ} (F : ℕ → ModularForm Γ k) (s : Finset ℕ) :
-    qExpansion 1 (∏ i ∈ s, (⇑(F i) : ℍ → ℂ)) = ∏ i ∈ s, qExpansion 1 (⇑(F i)) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [qExpansion_one]
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha, ← ih]
-    have hs : (∏ i ∈ s, (⇑(F i) : ℍ → ℂ)) =
-        ⇑(ModularForm.prod (s := s) (k := fun _ => k) (s.card * k) (by simp) F) := by
-      rw [ModularForm.coe_prod]
-    have han : AnalyticAt ℂ (cuspFunction 1 (∏ i ∈ s, (⇑(F i) : ℍ → ℂ))) 0 := by
-      rw [hs]; exact ModularFormClass.analyticAt_cuspFunction_zero _ one_pos hΓ
-    exact qExpansion_mul (ModularFormClass.analyticAt_cuspFunction_zero (F a) one_pos hΓ) han
-
 theorem qParam_heckeDiagMatrix_smul (N : ℕ) (hN : N ≠ 0) (τ : ℍ) :
     𝕢 1 ((ModularForm.heckeDiagMatrix N • τ : ℍ) : ℂ) = 𝕢 1 (τ : ℂ) ^ N := by
   rw [Function.Periodic.qParam, Function.Periodic.qParam, ModularForm.coe_heckeDiagMatrix_smul hN,
@@ -401,66 +382,10 @@ end Toric
 
 section Fold
 
-def fold (M r : ℕ) : ℕ := if r % M ≤ (M - 1) / 2 then r % M else M - r % M
-
 variable {M : ℕ}
-
-theorem fold_cast (hM : 0 < M) (r : ℕ) :
-    ((fold M r : ℕ) : ZMod M) = (r : ZMod M) ∨ ((fold M r : ℕ) : ZMod M) = -(r : ZMod M) := by
-  unfold fold
-  split_ifs with h
-  · left
-    exact ZMod.natCast_mod r M
-  · right
-    rw [Nat.cast_sub (Nat.mod_lt r hM).le, ZMod.natCast_self, ZMod.natCast_mod, zero_sub]
 
 variable (hMeq : M = 2 * ((M - 1) / 2) + 1)
 include hMeq
-
-theorem fold_mem {s : ℕ} (hs : Nat.Coprime M s) {k : ℕ} (hk : k ∈ Finset.Icc 1 ((M - 1) / 2)) :
-    fold M (s * k) ∈ Finset.Icc 1 ((M - 1) / 2) := by
-  rw [Finset.mem_Icc] at hk ⊢
-  have hM : 0 < M := by omega
-  have hlt : (s * k) % M < M := Nat.mod_lt _ hM
-  have hne : (s * k) % M ≠ 0 := by
-    intro h
-    have hdvd : M ∣ s * k := Nat.dvd_of_mod_eq_zero h
-    have : M ∣ k := hs.dvd_of_dvd_mul_left hdvd
-    have := Nat.le_of_dvd (by omega) this
-    omega
-  unfold fold
-  split_ifs with h
-  · exact ⟨Nat.pos_of_ne_zero hne, h⟩
-  · constructor <;> omega
-
-theorem fold_inj {s : ℕ} (hs : Nat.Coprime M s) {k₁ k₂ : ℕ} (hk₁ : k₁ ∈ Finset.Icc 1 ((M - 1) / 2))
-    (hk₂ : k₂ ∈ Finset.Icc 1 ((M - 1) / 2)) (h : fold M (s * k₁) = fold M (s * k₂)) : k₁ = k₂ := by
-  rw [Finset.mem_Icc] at hk₁ hk₂
-  have hM : 0 < M := by omega
-  have hlt₁ : (s * k₁) % M < M := Nat.mod_lt _ hM
-  have hlt₂ : (s * k₂) % M < M := Nat.mod_lt _ hM
-  have hcases : (s * k₁) % M = (s * k₂) % M ∨ (s * k₁) % M + (s * k₂) % M = M := by
-    unfold fold at h
-    split_ifs at h with h₁ h₂ h₂ <;> omega
-  rcases hcases with heq | hsum
-  · have hmod : k₁ ≡ k₂ [MOD M] := Nat.ModEq.cancel_left_of_coprime hs heq
-    exact Nat.ModEq.eq_of_lt_of_lt hmod (by omega) (by omega)
-  · exfalso
-    have hdvd : M ∣ s * (k₁ + k₂) := by
-      rw [mul_add, Nat.dvd_iff_mod_eq_zero, Nat.add_mod, hsum, Nat.mod_self]
-    have : M ∣ k₁ + k₂ := hs.dvd_of_dvd_mul_left hdvd
-    have := Nat.le_of_dvd (by omega) this
-    omega
-
-theorem prod_fold_eq {α : Type*} [CommMonoid α] (g : ℕ → α) {s : ℕ} (hs : Nat.Coprime M s) :
-    ∏ k ∈ Finset.Icc 1 ((M - 1) / 2), g (fold M (s * k)) = ∏ k ∈ Finset.Icc 1 ((M - 1) / 2), g k := by
-  refine Finset.prod_nbij (fun k => fold M (s * k)) (fun k hk => fold_mem hMeq hs hk)
-    (fun k₁ hk₁ k₂ hk₂ h => fold_inj hMeq hs hk₁ hk₂ h) ?_ (fun _ _ => rfl)
-  intro b hb
-  obtain ⟨a, ha, hab⟩ := Finset.surj_on_of_inj_on_of_card_le (s := Finset.Icc 1 ((M - 1) / 2))
-    (t := Finset.Icc 1 ((M - 1) / 2)) (fun k _ => fold M (s * k)) (fun k hk => fold_mem hMeq hs hk)
-    (fun k₁ k₂ hk₁ hk₂ h => fold_inj hMeq hs hk₁ hk₂ h) le_rfl b hb
-  exact ⟨a, ha, hab.symm⟩
 
 end Fold
 
@@ -512,12 +437,6 @@ theorem W_neg_apply (t : ZMod n) (τ : ℍ) : W (-t) τ = W t τ := by
     apply apply_eq_of_qExpansion_eq (W (-t)) (W t) hΓ hΓ
     rw [qExpansion_W W hq (-t) (neg_ne_zero.mpr ht), qExpansion_W W hq t ht,
       X₁_pow_neg_val _ (rootOfUnity_pow_self n)]
-
-include hq in
-
-theorem coe_W_neg_natCast (r : ℕ) : (⇑(W (-(r : ZMod n))) : ℍ → ℂ) = ⇑(W (r : ZMod n)) := by
-  ext τ
-  exact W_neg_apply W hq _ τ
 
 include hq in
 

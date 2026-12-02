@@ -46,27 +46,6 @@ theorem pullbackSnd_comp_pullbackStr {B B' B'' : Type} [CommRing B] [CommRing B'
     (h : φ'.comp ψ' = φ''.comp ψ'') : (pullbackSnd φ' φ'').comp (pullbackStr φ' φ'' ψ' ψ'' h) = ψ'' :=
   RingHom.ext fun _ => rfl
 
-def IsFPExact (F : ModuliPackage.{0, 0} p O) : Prop :=
-  ∀ (B B' B'' : Type) [CommRing B] [CommRing B'] [CommRing B'']
-    (ψ : O →+* B) (ψ' : O →+* B') (ψ'' : O →+* B'')
-    (hB : IsNilpotent (p : B)) (hB' : IsNilpotent (p : B')) (hB'' : IsNilpotent (p : B''))
-    (φ' : B' →+* B) (φ'' : B'' →+* B) (hφ' : φ'.comp ψ' = ψ) (hφ'' : φ''.comp ψ'' = ψ)
-    (_ : Function.Surjective φ') (_ : Function.Surjective φ'')
-    (_ : IsNilpotent (RingHom.ker φ')) (_ : IsNilpotent (RingHom.ker φ''))
-    (hP : IsNilpotent (p : pullbackRing φ' φ'')),
-    ∀ (x' : F.obj B' ψ' hB') (x'' : F.obj B'' ψ'' hB''),
-      F.map hB' hB φ' hφ' x' = F.map hB'' hB φ'' hφ'' x'' →
-      ∃! z : F.obj (pullbackRing φ' φ'') (pullbackStr φ' φ'' ψ' ψ'' (hφ'.trans hφ''.symm)) hP,
-        F.map hP hB' (pullbackFst φ' φ'') (pullbackFst_comp_pullbackStr φ' φ'' ψ' ψ'' _) z = x' ∧
-        F.map hP hB'' (pullbackSnd φ' φ'') (pullbackSnd_comp_pullbackStr φ' φ'' ψ' ψ'' _) z = x''
-
-def LiftsAlong {G H : ModuliPackage.{0, 0} p O} (ξ : Hom G H) : Prop :=
-  ∀ (B B' : Type) [CommRing B] [CommRing B'] (ψ : O →+* B) (ψ' : O →+* B')
-    (hB : IsNilpotent (p : B)) (hB' : IsNilpotent (p : B'))
-    (φ : B' →+* B) (hφ : φ.comp ψ' = ψ) (_ : Function.Surjective φ)
-    (_ : RingHom.ker φ * RingHom.ker φ = ⊥) (x : G.obj B ψ hB),
-    (H.fibre hB' hB φ hφ (ξ.app B ψ hB x)).Nonempty → (G.fibre hB' hB φ hφ x).Nonempty
-
 end ModuliPackage
 
 end SpecialFormal

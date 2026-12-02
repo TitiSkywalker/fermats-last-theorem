@@ -35,11 +35,6 @@ def xco {W : WeierstrassCurve.Affine K} : W.Point → K
 @[scoped simp] theorem xco_some {W : WeierstrassCurve.Affine K} (x y : K) (h : W.Nonsingular x y) :
     xco (Point.some x y h) = x := rfl
 
-theorem xco_neg {W : WeierstrassCurve.Affine K} (P : W.Point) : xco (-P) = xco P := by
-  rcases P with _ | ⟨x, y, h⟩
-  · rfl
-  · rw [Point.neg_some]; rfl
-
 theorem eq_or_eq_neg_of_xco_eq {W : WeierstrassCurve.Affine K} {P Q : W.Point} (hP : P ≠ 0) (hQ : Q ≠ 0)
     (h : xco P = xco Q) : Q = P ∨ Q = -P := by
   rcases P with _ | ⟨x₁, y₁, h₁⟩
@@ -142,76 +137,6 @@ theorem eq_prod_of_monic_of_roots (h : K[X]) (hm : h.Monic) (T : Finset K) (hT :
     rw [natDegree_prod_of_monic _ _ fun t _ => monic_X_sub_C t]
     simp
   exact eq_of_monic_of_dvd_of_natDegree_le hmon hm hdvd (by rw [hnat]; exact hdeg)
-
-theorem cyclicGenKernel_unique {p k : ℕ} (hpk : 2 < p ^ k) {h₁ h₂ : K[X]}
-    (hh₁ : W.IsCyclicGenKernel p k h₁) (hh₂ : W.IsCyclicGenKernel p k h₂)
-    (P : W.toAffine.Point) (hP : addOrderOf P = p ^ k)
-    (H₁ : ∀ n : ℕ, (p ^ k).Coprime n → h₁.IsRoot (xco (n • P)))
-    (H₂ : ∀ n : ℕ, (p ^ k).Coprime n → h₂.IsRoot (xco (n • P))) : h₁ = h₂ := by
-  classical
-  set T := ((Finset.range (p ^ k)).filter (fun n => (p ^ k).Coprime n)).image (fun n => xco (n • P)) with hT
-  have hcard : (p ^ k).totient ≤ 2 * T.card := totient_le_two_mul_card_image P (by omega) hP
-  obtain ⟨e, he⟩ := Nat.totient_even hpk
-  have hd : (p ^ k).totient / 2 ≤ T.card := by omega
-  have hroots : ∀ (h : K[X]), (∀ n : ℕ, (p ^ k).Coprime n → h.IsRoot (xco (n • P))) → ∀ t ∈ T, h.IsRoot t := by
-    intro h H t ht
-    simp only [hT, Finset.mem_image, Finset.mem_filter, Finset.mem_range] at ht
-    obtain ⟨n, ⟨-, hn⟩, rfl⟩ := ht
-    exact H n hn
-  have hdeg₁ := natDegree_eq_of_le_of_coeff_eq_one hh₁.natDegree_le hh₁.coeff_eq_one
-  have hdeg₂ := natDegree_eq_of_le_of_coeff_eq_one hh₂.natDegree_le hh₂.coeff_eq_one
-  rw [eq_prod_of_monic_of_roots h₁ (hh₁.monic W) T (hroots h₁ H₁) (by rw [hdeg₁]; exact hd),
-    eq_prod_of_monic_of_roots h₂ (hh₂.monic W) T (hroots h₂ H₂) (by rw [hdeg₂]; exact hd)]
-
-theorem twoKernel_unique {h₁ h₂ : K[X]} (hh₁ : W.IsTwoKernel h₁) (hh₂ : W.IsTwoKernel h₂) (a : K)
-    (H₁ : h₁.IsRoot a) (H₂ : h₂.IsRoot a) : h₁ = h₂ := by
-  have e₁ := eq_X_add_C_of_natDegree_le_one hh₁.natDegree_le
-  have e₂ := eq_X_add_C_of_natDegree_le_one hh₂.natDegree_le
-  rw [hh₁.coeff_eq_one, map_one, one_mul] at e₁
-  rw [hh₂.coeff_eq_one, map_one, one_mul] at e₂
-  have r₁ : h₁.coeff 0 = -a := by
-    have := H₁; rw [e₁, IsRoot, eval_add, eval_X, eval_C] at this; linear_combination this
-  have r₂ : h₂.coeff 0 = -a := by
-    have := H₂; rw [e₂, IsRoot, eval_add, eval_X, eval_C] at this; linear_combination this
-  rw [e₁, e₂, r₁, r₂]
-
-theorem gamma0PowAt_unique {p k M : ℕ} (hp : p.Prime) (hk : 0 < k) (hM : M ≠ 0) (hdvd : p ^ k ∣ M) {h₁ h₂ : K[X]}
-    (hh₁ : IsGamma0PowAt W p k h₁) (hh₂ : IsGamma0PowAt W p k h₂)
-    (g : W.toAffine.Point) (hg : addOrderOf g = M)
-    (H₁ : ∀ (n : ℕ) (x₁ y₁ : K) (hxy : W.toAffine.Nonsingular x₁ y₁),
-      n • g = Point.some x₁ y₁ hxy → addOrderOf (n • g) = p ^ k → h₁.IsRoot x₁)
-    (H₂ : ∀ (n : ℕ) (x₁ y₁ : K) (hxy : W.toAffine.Nonsingular x₁ y₁),
-      n • g = Point.some x₁ y₁ hxy → addOrderOf (n • g) = p ^ k → h₂.IsRoot x₁) : h₁ = h₂ := by
-  classical
-
-  set P : W.toAffine.Point := (M / p ^ k) • g with hPdef
-  have hP : addOrderOf P = p ^ k := by
-    rw [hPdef, ← hg]
-    exact addOrderOf_nsmul_addOrderOf_sub (by rw [hg]; exact hM) (by rw [hg]; exact hdvd)
-  have hpk1 : 1 < p ^ k := Nat.one_lt_pow hk.ne' hp.one_lt
-
-  have key : ∀ (h : K[X]), (∀ (n : ℕ) (x₁ y₁ : K) (hxy : W.toAffine.Nonsingular x₁ y₁),
-      n • g = Point.some x₁ y₁ hxy → addOrderOf (n • g) = p ^ k → h.IsRoot x₁) →
-      ∀ n : ℕ, (p ^ k).Coprime n → h.IsRoot (xco (n • P)) := by
-    intro h H n hn
-    have hord : addOrderOf (n • P) = p ^ k := by
-      rw [← hP] at hn ⊢; exact hn.addOrderOf_nsmul
-    have hne : n • P ≠ 0 := nsmul_ne_zero_of_coprime P hpk1 hP hn
-    have hmul : n • P = (n * (M / p ^ k)) • g := by rw [hPdef, mul_nsmul']
-    rcases hQ : n • P with _ | ⟨x₁, y₁, hxy⟩
-    · exact absurd hQ hne
-    · rw [xco_some]
-      refine H (n * (M / p ^ k)) x₁ y₁ hxy (by rw [← hmul, hQ]) ?_
-      rw [← hmul, hord]
-  by_cases h2 : p ^ k = 2
-  · rw [isGamma0PowAt_of_pow_eq_two W h2] at hh₁ hh₂
-    have c1 : (p ^ k).Coprime 1 := Nat.coprime_one_right _
-    have r₁ := key h₁ H₁ 1 c1
-    have r₂ := key h₂ H₂ 1 c1
-    exact twoKernel_unique hh₁ hh₂ _ r₁ r₂
-  · rw [isGamma0PowAt_of_pow_ne_two W h2] at hh₁ hh₂
-    have hpk : 2 < p ^ k := by omega
-    exact cyclicGenKernel_unique hpk hh₁ hh₂ P hP (key h₁ H₁) (key h₂ H₂)
 
 end Unique
 

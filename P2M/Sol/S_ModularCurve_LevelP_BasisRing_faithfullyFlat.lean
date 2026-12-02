@@ -49,18 +49,7 @@ p2m_open "ModularCurve.LevelP"
 
 variable {B : Type u} [CommRing B] (W : WeierstrassCurve B) {p : ℕ}
 
-theorem one_lt_of_odd_of_ne_one (hp : Odd p) (hp1 : p ≠ 1) : 1 < p := by
-  rcases hp with ⟨k, rfl⟩
-  omega
-
 namespace TorsionPointRing p2m_export "ModularCurve.LevelP.TorsionPointRing" "ofBase algebraMap_eq free_and_finrank_eq" end TorsionPointRing
-p2m_open_scoped "ModularCurve.LevelP.TorsionPointRing" in
-theorem TorsionPointRing.nontrivial [Nontrivial B] (hp : Odd p) (hp1 : p ≠ 1)
-    (hpu : IsUnit (p : B)) : Nontrivial (TorsionPointRing W p) :=
-  Module.nontrivial_of_finrank_pos (R := B) (by
-    rw [(TorsionPointRing.free_and_finrank_eq W hp hp1 hpu).2]
-    exact Nat.sub_pos_of_lt (Nat.one_lt_pow two_ne_zero (one_lt_of_odd_of_ne_one hp hp1)))
-
 namespace TorsionPointRing
 p2m_open_scoped "ModularCurve.LevelP.TorsionPointRing" in
 private theorem _root_.ModularCurve.LevelP.TorsionPointRing.flat (hp : Odd p) (hp1 : p ≠ 1) (hpu : IsUnit (p : B)) :

@@ -19,8 +19,6 @@ noncomputable def cut (ε t : ℝ) : ℝ := Real.smoothTransition (2 - 2 * t / �
 
 theorem cut_nonneg (ε t : ℝ) : 0 ≤ cut ε t := Real.smoothTransition.nonneg _
 
-theorem cut_le_one (ε t : ℝ) : cut ε t ≤ 1 := Real.smoothTransition.le_one _
-
 theorem cut_zero {ε t : ℝ} (hε : 0 < ε) (ht : ε ≤ t) : cut ε t = 0 := by
   apply Real.smoothTransition.zero_of_nonpos
   have : 2 * t / ε ≥ 2 := by rw [ge_iff_le, le_div_iff₀ hε]; linarith
@@ -761,9 +759,6 @@ theorem properSpace_completion' (v : InfinitePlace F) : ProperSpace v.Completion
     exact (Completion.isometryEquivComplexOfIsComplex hc).symm.isometry.antilipschitz.properSpace
       (Completion.isometryEquivComplexOfIsComplex hc).symm.continuous
       (Completion.isometryEquivComplexOfIsComplex hc).symm.surjective
-
-omit [NumberField F] in
-theorem archEntries_eq_Ent (g : G∞) : archEntries F g = Ent F (g : Mat) := rfl
 
 theorem mapMatrix_mul_conjTranspose_eq_one {L : Type*} [NormedField L] {𝕜 : Type*} [RCLike 𝕜]
     (φ : L →+* 𝕜) (hφ : ∀ x, ‖φ x‖ = ‖x‖) (hsurj : Function.Surjective φ)

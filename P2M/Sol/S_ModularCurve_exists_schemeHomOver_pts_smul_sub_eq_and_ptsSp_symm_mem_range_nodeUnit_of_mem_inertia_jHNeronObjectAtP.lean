@@ -104,10 +104,6 @@ theorem isoOfIso_inv_over (e : C ≅ C') (he : e.hom ≫ c' = c) (hε : ε.1 ≫
     (isoOfIso e he hε h h').inv ≫ D.toBase = D'.toBase :=
   (RepresentsRelSubPic.pullbackHom e.hom he hε h' h).2
 
-theorem isoOfIso_hom_eq (e : C ≅ C') (he : e.hom ≫ c' = c) (hε : ε.1 ≫ e.hom = ε'.1)
-    (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) (h' : RepresentsRelSubPic c' ε' (algEquivZeroCut c' ε') D') :
-    (isoOfIso e he hε h h').hom = (RepresentsRelSubPic.pullbackHom e.inv (inv_over e he) (inv_section e hε) h h').1 := rfl
-
 section PullbackHomMul
 
 open scoped CategoryTheory.MonObj
@@ -181,15 +177,6 @@ section laws
 
 variable {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)}
 
-theorem mul_eq_mul_of_pts (L Lc : RelativeGroupLaw R g) {V : Type} [Add V] {s : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ _}
-    (pts : V ≃ SchemeHomOver s g)
-    (hL : ∀ v w : V, pts (v + w) = L.mul _ (pts v) (pts w)) (hLc : ∀ v w : V, pts (v + w) = Lc.mul _ (pts v) (pts w)) :
-    ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b := by
-  intro a b
-  obtain ⟨v, rfl⟩ := pts.surjective a
-  obtain ⟨w, rfl⟩ := pts.surjective b
-  rw [← hL, hLc]
-
 end laws
 
 section Main
@@ -237,12 +224,6 @@ theorem psi_mul {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of (R p))) (a b : 
   RepIso.postComp_pullbackHom_mul (Iso.refl _).inv (RepIso.inv_over (Iso.refl _) (Category.id_comp _))
     (RepIso.inv_section (Iso.refl _) (Category.comp_id _)) hD hD' t a b
 
-include hpts_law in
-
-theorem law_agree : ∀ a b : SchemeHomOver (genPt p) O.g,
-    O.L.mul _ a b = (RepresentsRelSubPic.relativeGroupLaw (P := algEquivZeroGroupCut _ _) hD).mul _ a b :=
-  mul_eq_mul_of_pts O.L _ O.pts O.pts_add hpts_law
-
 def psiPt (x : SchemeHomOver (genPt p) O.g) : SchemeHomOver (genPt p) O'.g :=
   NeronModelInfra.schemeHomOverComp x (psi p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD')
 
@@ -287,10 +268,6 @@ include hpts_law hpts_law' in
 def e : JH M H ≃+ JH M H :=
   { eEquiv p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' with
     map_add' := eEquiv_add p M H hpM hj 𝔛 A hA Λ O hD hpts_law Λ' O' hD' hpts_law' }
-
-include hpts_law hpts_law' in
-theorem e_apply (x : JH M H) : e p M H hpM hj 𝔛 A hA Λ O hD hpts_law Λ' O' hD' hpts_law' x =
-    O'.pts.symm (psiPt p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' (O.pts x)) := rfl
 
 include hpts_law hpts_law' in
 
@@ -439,15 +416,6 @@ theorem mul_eq_mul_of_eq {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spe
     (h : s' = s) (hs : ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b) :
     ∀ a b : SchemeHomOver s' g, L.mul s' a b = Lc.mul s' a b := by
   subst h; exact hs
-
-theorem mul_val_congr {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R g) {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s')
-    (a b : SchemeHomOver s g) (a' b' : SchemeHomOver s' g) (ha : a.1 = a'.1) (hb : b.1 = b'.1) :
-    (L.mul s a b).1 = (L.mul s' a' b').1 := by
-  subst h
-  obtain rfl : a = a' := Subtype.ext ha
-  obtain rfl : b = b' := Subtype.ext hb
-  rfl
 
 theorem mul_eq_all (L₂ : RelativeGroupLaw (baseRing p) O.g)
     (hone : ∀ {T : Scheme.{0}} (s : T ⟶ base p), (L₂.one s).1 = (O.L.one s).1)
@@ -612,14 +580,6 @@ theorem pts_smul_sub_val (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure
   have hx : σ • x - x = e (σ • e.symm x - e.symm x) := by
     rw [map_sub, OT.e_galois, AddEquiv.apply_symm_apply]
   rw [hx, he, OT.pts'_e]
-
-include hpts_law hpts_law' in
-
-theorem pts_smul_sub_val' (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (y : JH M H) :
-    (O'.pts (σ • OT.e p M H hpM hj 𝔛 A hA Λ O hD hpts_law Λ' O' hD' hpts_law' y -
-        OT.e p M H hpM hj 𝔛 A hA Λ O hD hpts_law Λ' O' hD' hpts_law' y)).1 =
-      (O.pts (σ • y - y)).1 ≫ (OT.psi p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD').1 := by
-  rw [← OT.e_galois, ← map_sub, OT.pts'_e]
 
 end genericPt
 p2m_reactivate "P2MW.S_ModularCurve_exists_schemeHomOver_pts_smul_sub_eq_and_ptsSp_symm_mem_range_nodeUnit_of_mem_inertia_jHNeronObjectAtP.OT P2MW.S_ModularCurve_exists_schemeHomOver_pts_smul_sub_eq_and_ptsSp_symm_mem_range_nodeUnit_of_mem_inertia_jHNeronObjectAtP.TR.LawEq P2MW.S_ModularCurve_exists_schemeHomOver_pts_smul_sub_eq_and_ptsSp_symm_mem_range_nodeUnit_of_mem_inertia_jHNeronObjectAtP.TR"

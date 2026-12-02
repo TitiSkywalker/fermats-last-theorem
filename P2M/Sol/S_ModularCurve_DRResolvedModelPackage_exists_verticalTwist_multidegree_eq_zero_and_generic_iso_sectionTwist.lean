@@ -61,11 +61,6 @@ noncomputable def foldrTensorIso {C : Type*} [Category C] [MonoidalCategory C] {
   | j :: l => whiskerLeftIso (A j) (whiskerLeftIso (B j) (foldrTensorIso A B V l)) ≪≫
       (α_ (A j) (B j) _).symm ≪≫ (α_ (A j ⊗ B j) _ V).symm
 
-theorem foldr_tensor_iso_foldr_tensorUnit_tensor {C : Type*} [Category C] [MonoidalCategory C] {ι : Type*}
-    (A B : ι → C) (V : C) (l : List ι) :
-    Nonempty (l.foldr (fun j N => A j ⊗ B j ⊗ N) V ≅ (l.foldr (fun j M => (A j ⊗ B j) ⊗ M) (𝟙_ C)) ⊗ V) :=
-  ⟨foldrTensorIso A B V l⟩
-
 noncomputable def pullbackFoldrIso {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} (A B : ι → Y.Modules) (A' B' : ι → X.Modules)
     (eA : ∀ j, (Scheme.Modules.pullback f).obj (A j) ≅ A' j) (eB : ∀ j, (Scheme.Modules.pullback f).obj (B j) ≅ B' j) :
     ∀ l : List ι, (Scheme.Modules.pullback f).obj (l.foldr (fun j M => (A j ⊗ B j) ⊗ M) (𝟙_ Y.Modules)) ≅
@@ -73,12 +68,6 @@ noncomputable def pullbackFoldrIso {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*}
   | [] => Scheme.Modules.pullbackTensorUnitObjIso f
   | j :: l => Scheme.Modules.pullbackTensorObjIso f _ _ ≪≫
       tensorIso (Scheme.Modules.pullbackTensorObjIso f _ _ ≪≫ tensorIso (eA j) (eB j)) (pullbackFoldrIso f A B A' B' eA eB l)
-
-theorem nonempty_pullback_foldr_iso {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} (A B : ι → Y.Modules) (A' B' : ι → X.Modules)
-    (eA : ∀ j, (Scheme.Modules.pullback f).obj (A j) ≅ A' j) (eB : ∀ j, (Scheme.Modules.pullback f).obj (B j) ≅ B' j) (l : List ι) :
-    Nonempty ((Scheme.Modules.pullback f).obj (l.foldr (fun j M => (A j ⊗ B j) ⊗ M) (𝟙_ Y.Modules)) ≅
-      l.foldr (fun j M => (A' j ⊗ B' j) ⊗ M) (𝟙_ X.Modules)) :=
-  ⟨pullbackFoldrIso f A B A' B' eA eB l⟩
 
 end K4MON
 

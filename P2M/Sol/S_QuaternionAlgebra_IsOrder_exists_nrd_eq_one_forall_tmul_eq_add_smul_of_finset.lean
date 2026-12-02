@@ -78,11 +78,6 @@ theorem nrd_one_sub (y : ℍ[K, a', b']) :
 
 noncomputable def cay (x : ℍ[K, a', b']) : ℍ[K, a', b'] := (QuaternionAlgebra.nrd x)⁻¹ • (x * x)
 
-theorem nrd_cay {x : ℍ[K, a', b']} (hx : QuaternionAlgebra.nrd x ≠ 0) :
-    QuaternionAlgebra.nrd (cay x) = 1 := by
-  rw [cay, nrd_smul', nrd_mul']
-  field_simp
-
 theorem cay_one_add {y : ℍ[K, a', b']} (hy : QuaternionAlgebra.nrd y = 1)
     (ht : QuaternionAlgebra.nrd (1 + y) ≠ 0) : cay (1 + y) = y := by
   have hsq : (1 + y) * (1 + y) = QuaternionAlgebra.nrd (1 + y) • y := by
@@ -128,12 +123,6 @@ theorem IsInt.sub {q r : ℍ[K, a', b']} (hq : IsInt 𝒪 q) (hr : IsInt 𝒪 r)
 
 theorem IsInt.neg {q : ℍ[K, a', b']} (hq : IsInt 𝒪 q) : IsInt 𝒪 (-q) :=
   ⟨𝒪.neg_mem hq.1, 𝒪.neg_mem hq.2.1, 𝒪.neg_mem hq.2.2.1, 𝒪.neg_mem hq.2.2.2⟩
-
-theorem isInt_zero : IsInt 𝒪 (0 : ℍ[K, a', b']) :=
-  ⟨𝒪.zero_mem, 𝒪.zero_mem, 𝒪.zero_mem, 𝒪.zero_mem⟩
-
-theorem isInt_one : IsInt 𝒪 (1 : ℍ[K, a', b']) :=
-  ⟨𝒪.one_mem, 𝒪.zero_mem, 𝒪.zero_mem, 𝒪.zero_mem⟩
 
 theorem IsInt.smul {q : ℍ[K, a', b']} {c : K} (hc : c ∈ 𝒪) (hq : IsInt 𝒪 q) : IsInt 𝒪 (c • q) := by
   obtain ⟨q₀, q₁, q₂, q₃⟩ := q
@@ -299,11 +288,6 @@ section Places
 
 noncomputable abbrev pgen (w : HeightOneSpectrum (𝓞 ℚ)) : ℕ := Rat.HeightOneSpectrum.natGenerator w
 
-theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
-    (n : 𝓞 ℚ) ∈ w.asIdeal ↔ pgen w ∣ n := by
-  rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
-    ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
-
 theorem asIdeal_eq_span_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.asIdeal = Ideal.span {((pgen w : ℕ) : 𝓞 ℚ)} := by
   set e := Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)
@@ -330,10 +314,6 @@ theorem valued_pgen_pow (w : HeightOneSpectrum (𝓞 ℚ)) (k : ℕ) :
   rw [map_pow, show ((pgen w : ℕ) : w.adicCompletion ℚ) = algebraMap ℚ (w.adicCompletion ℚ) ((pgen w : ℕ) : ℚ)
     from (map_natCast _ _).symm, valued_algebraMap, valuation_pgen, ← WithZero.exp_nsmul]
   simp
-
-theorem pgen_injective {w w' : HeightOneSpectrum (𝓞 ℚ)} (h : pgen w = pgen w') : w = w' := by
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  exact Subtype.ext h
 
 noncomputable abbrev Ow (w : HeightOneSpectrum (𝓞 ℚ)) : Subring (w.adicCompletion ℚ) :=
   (w.adicCompletionIntegers ℚ).toSubring
@@ -450,18 +430,6 @@ theorem hatQ_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℍ[ℚ, a, b]) :
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
   ext <;> simp [hatQ, map_add, map_sub, map_mul]
 
-theorem hatQ_add (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℍ[ℚ, a, b]) :
-    hatQ w (x + y) = hatQ w x + hatQ w y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  ext <;> simp [hatQ, map_add]
-
-theorem hatQ_sub (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℍ[ℚ, a, b]) :
-    hatQ w (x - y) = hatQ w x - hatQ w y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  ext <;> simp [hatQ, map_sub]
-
 theorem hatQ_neg (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : hatQ w (-x) = -hatQ w x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   ext <;> simp [hatQ, map_neg]
@@ -500,9 +468,6 @@ theorem hatQ_cayQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
     hatQ w (cayQ x) = cay (hatQ w x) := by
   rw [cayQ, cay, hatQ_smul, hatQ_mul, nrd_hatQ,
     show cst w (QuaternionAlgebra.nrd x)⁻¹ = (cst w (QuaternionAlgebra.nrd x))⁻¹ from map_inv₀ _ _]
-
-theorem nrd_neg' {K : Type*} [CommRing K] {c₁ c₃ : K} (x : ℍ[K, c₁, c₃]) :
-    QuaternionAlgebra.nrd (-x) = QuaternionAlgebra.nrd x := QuaternionAlgebra.nrd_neg x
 
 end Hat
 

@@ -19,9 +19,6 @@ namespace FreyPackage
 
 open ModularCurve
 
-def MazurJZeroPTorsionFiniteFamily (P : FreyPackage) (q : ℕ) [NeZero q] : Prop :=
-  ∀ (N : ℕ) [NeZero N], ¬ q ∣ N → JZeroTorsionFinite (N * q) P.p
-
 end FreyPackage
 
 end

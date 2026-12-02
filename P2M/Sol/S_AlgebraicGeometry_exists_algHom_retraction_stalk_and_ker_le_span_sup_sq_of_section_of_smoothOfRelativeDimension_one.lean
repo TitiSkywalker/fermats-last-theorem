@@ -77,18 +77,6 @@ theorem free_tensor_kaehlerDifferential [IsLocalRing R] (e : A →ₐ[R] R)
   refine ⟨Module.Free.of_equiv i.symm, ?_⟩
   rw [i.finrank_eq, Module.finrank_baseChange, hfin]
 
-theorem free_cotangent_ker [IsLocalRing R] [Algebra.FormallySmooth R A] (e : A →ₐ[R] R)
-    (hloc : RingHom.Locally (fun f => RingHom.IsStandardSmoothOfRelativeDimension 1 f) (algebraMap R A)) :
-    Module.Free R (RingHom.ker e.toRingHom).Cotangent ∧
-      Module.finrank R (RingHom.ker e.toRingHom).Cotangent = 1 := by
-  letI : Algebra A R := e.toRingHom.toAlgebra
-  haveI : IsScalarTower R A R := IsScalarTower.of_algebraMap_eq' e.comp_algebraMap.symm
-  obtain ⟨hfree, hrank⟩ := free_tensor_kaehlerDifferential e hloc
-  let f : (RingHom.ker e.toRingHom).Cotangent ≃ₗ[R] R ⊗[A] Ω[A⁄R] :=
-    (LinearEquiv.ofBijective (KaehlerDifferential.kerCotangentToTensor R A R)
-      (kerCotangentToTensor_bijective e)).restrictScalars R
-  exact ⟨Module.Free.of_equiv f.symm, f.finrank_eq.trans hrank⟩
-
 end P2Body.CotSec
 
 namespace P2Body

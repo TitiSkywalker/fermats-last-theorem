@@ -48,9 +48,6 @@ theorem valuation_le_iff {a b : L} (hb : b ≠ 0) : A.valuation a ≤ A.valuatio
 theorem valuation_eq_iff {a b : L} (ha : a ≠ 0) (hb : b ≠ 0) : A.valuation a = A.valuation b ↔ μ a = μ b := by
   rw [le_antisymm_iff, le_antisymm_iff, valuation_le_iff A μ hμA hb, valuation_le_iff A μ hμA ha]
 
-theorem valuation_lt_iff {a b : L} (ha : a ≠ 0) (hb : b ≠ 0) : A.valuation a < A.valuation b ↔ μ a < μ b := by
-  rw [lt_iff_le_not_ge, lt_iff_le_not_ge, valuation_le_iff A μ hμA hb, valuation_le_iff A μ hμA ha]
-
 end CptMu
 
 namespace CptAnn

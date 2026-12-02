@@ -317,25 +317,6 @@ section cot
 variable {R : Type*} [CommRing R] {A B : Type*} [CommRing A] [CommRing B]
   [Algebra R A] [Algebra R B]
 
-theorem mapCotangent_congr (I : Ideal A) (J : Ideal B) (f g : A →ₐ[R] B)
-    (hf : I ≤ J.comap f) (hg : I ≤ J.comap g) (hfg : ∀ a, f a = g a) (x : I.Cotangent) :
-    Ideal.mapCotangent I J f hf x = Ideal.mapCotangent I J g hg x := by
-  obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective I x
-  rw [Ideal.mapCotangent_toCotangent, Ideal.mapCotangent_toCotangent]
-  congr 1
-  exact Subtype.ext (hfg x)
-
-theorem mapCotangent_comp_apply {C : Type*} [CommRing C] [Algebra R C]
-    (I : Ideal A) (J : Ideal B) (K : Ideal C) (f : A →ₐ[R] B) (g : B →ₐ[R] C)
-    (hf : I ≤ J.comap f) (hg : J ≤ K.comap g) (hgf : I ≤ K.comap (g.comp f))
-    (x : I.Cotangent) :
-    Ideal.mapCotangent J K g hg (Ideal.mapCotangent I J f hf x) =
-      Ideal.mapCotangent I K (g.comp f) hgf x := by
-  obtain ⟨x, rfl⟩ := Ideal.toCotangent_surjective I x
-  rw [Ideal.mapCotangent_toCotangent, Ideal.mapCotangent_toCotangent,
-    Ideal.mapCotangent_toCotangent]
-  rfl
-
 variable (ι : A ≃ₐ[R] B) (I : Ideal A) (J : Ideal B)
   (hIJ : I ≤ J.comap (ι : A →ₐ[R] B)) (hJI : J ≤ I.comap (ι.symm : B →ₐ[R] A))
 
@@ -620,62 +601,6 @@ theorem dualisation
     LinearEquiv.exists_equiv_forall_dual_eq_comp_symm_and_comp_eq_of_dual_equiv_forall_comp_eq
       k k (k ⊗[R] Ω₀) (k ⊗[ℤ] S₀) (fun t => (a t).baseChange k) (fun t => (s t).baseChange k) τ hτ
   exact ⟨θ, hθ⟩
-
-theorem dualEquiv_of_tangentDictionary
-    (R : Type) [CommRing R] (k : Type) [CommRing k] [Algebra R k]
-    (H : Type) [CommRing H] [Bialgebra R H]
-    {T : Type} (φ : T → (H →ₐ[R] H)) (hφ : ∀ t : T, (augIdeal R H) ≤ (augIdeal R H).comap (φ t))
-    (S₀ : Type) [AddCommGroup S₀] (s : T → (S₀ →ₗ[ℤ] S₀))
-    (Tdict : TangentAtUnit k (k ⊗[R] H) ≃ Module.Dual k (k ⊗[ℤ] S₀))
-    (hT_add : ∀ D₁ D₂ D₃ : TangentAtUnit k (k ⊗[R] H),
-      D₃.1 = WithConv.ofConv (WithConv.toConv D₁.1 * WithConv.toConv D₂.1) → Tdict D₃ = Tdict D₁ + Tdict D₂)
-    (hT_smul : ∀ (c : k) (D D' : TangentAtUnit k (k ⊗[R] H)),
-      (∀ b : k ⊗[R] H, TrivSqZeroExt.snd (D'.1 b) = c * TrivSqZeroExt.snd (D.1 b)) → Tdict D' = c • Tdict D)
-    (hT_nat : ∀ (t : T) (D D' : TangentAtUnit k (k ⊗[R] H)),
-      (∀ b : k ⊗[R] H, D'.1 b = D.1 (Algebra.TensorProduct.map (AlgHom.id k k) (φ t) b)) →
-        Tdict D' = (Tdict D) ∘ₗ (s t).baseChange k) :
-    ∃ τ : Module.Dual k (k ⊗[R] (augIdeal R H).Cotangent) ≃ₗ[k] Module.Dual k (k ⊗[ℤ] S₀),
-      ∀ (t : T) (D : Module.Dual k (k ⊗[R] (augIdeal R H).Cotangent)),
-        τ (D ∘ₗ ((augIdeal R H).mapCotangent (augIdeal R H) (φ t) (hφ t)).baseChange k) =
-          (τ D) ∘ₗ (s t).baseChange k := by
-  obtain ⟨Γ, -, hΓadd, hΓsmul, hΓnat⟩ := cotangentDualAsTangent R k H φ hφ
-  refine ⟨{ toFun := fun ℓ => Tdict (Γ ℓ)
-            invFun := fun μ => Γ.symm (Tdict.symm μ)
-            map_add' := ?_
-            map_smul' := ?_
-            left_inv := ?_
-            right_inv := ?_ }, ?_⟩
-  · intro ℓ₁ ℓ₂
-    exact hT_add (Γ ℓ₁) (Γ ℓ₂) (Γ (ℓ₁ + ℓ₂)) (hΓadd ℓ₁ ℓ₂)
-  · intro c ℓ
-    simpa using hT_smul c (Γ ℓ) (Γ (c • ℓ)) (hΓsmul c ℓ)
-  · intro ℓ
-    simp
-  · intro μ
-    simp
-  · intro t D
-    exact hT_nat t (Γ D) (Γ (D ∘ₗ ((augIdeal R H).mapCotangent (augIdeal R H) (φ t) (hφ t)).baseChange k)) (hΓnat t D)
-
-theorem conclusion_of_tangentDictionary
-    (R : Type) [CommRing R] (k : Type) [Field k] [Algebra R k]
-    (H : Type) [CommRing H] [Bialgebra R H] [Module.Finite R (augIdeal R H).Cotangent]
-    {T : Type} (φ : T → (H →ₐ[R] H)) (hφ : ∀ t : T, (augIdeal R H) ≤ (augIdeal R H).comap (φ t))
-    (S₀ : Type) [AddCommGroup S₀] [Module.Finite ℤ S₀] [Module.Free ℤ S₀] (s : T → (S₀ →ₗ[ℤ] S₀))
-    (Tdict : TangentAtUnit k (k ⊗[R] H) ≃ Module.Dual k (k ⊗[ℤ] S₀))
-    (hT_add : ∀ D₁ D₂ D₃ : TangentAtUnit k (k ⊗[R] H),
-      D₃.1 = WithConv.ofConv (WithConv.toConv D₁.1 * WithConv.toConv D₂.1) → Tdict D₃ = Tdict D₁ + Tdict D₂)
-    (hT_smul : ∀ (c : k) (D D' : TangentAtUnit k (k ⊗[R] H)),
-      (∀ b : k ⊗[R] H, TrivSqZeroExt.snd (D'.1 b) = c * TrivSqZeroExt.snd (D.1 b)) → Tdict D' = c • Tdict D)
-    (hT_nat : ∀ (t : T) (D D' : TangentAtUnit k (k ⊗[R] H)),
-      (∀ b : k ⊗[R] H, D'.1 b = D.1 (Algebra.TensorProduct.map (AlgHom.id k k) (φ t) b)) →
-        Tdict D' = (Tdict D) ∘ₗ (s t).baseChange k) :
-    ∃ Ξ : k ⊗[R] (augIdeal R H).Cotangent ≃ₗ[k] k ⊗[ℤ] S₀,
-      ∀ t : T, (Ξ : k ⊗[R] (augIdeal R H).Cotangent →ₗ[k] k ⊗[ℤ] S₀) ∘ₗ
-          ((augIdeal R H).mapCotangent (augIdeal R H) (φ t) (hφ t)).baseChange k =
-        (s t).baseChange k ∘ₗ (Ξ : k ⊗[R] (augIdeal R H).Cotangent →ₗ[k] k ⊗[ℤ] S₀) := by
-  obtain ⟨τ, hτ⟩ := dualEquiv_of_tangentDictionary R k H φ hφ S₀ s Tdict hT_add hT_smul hT_nat
-  exact dualisation R k (augIdeal R H).Cotangent S₀
-    (fun t => (augIdeal R H).mapCotangent (augIdeal R H) (φ t) (hφ t)) s τ hτ
 
 end K2Hopf
 

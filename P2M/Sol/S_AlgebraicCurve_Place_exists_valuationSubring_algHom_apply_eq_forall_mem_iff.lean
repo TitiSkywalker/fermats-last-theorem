@@ -209,25 +209,6 @@ theorem exists_algHom_adjoin_simple (t : M) (ht : Transcendental K t)
   change ((RatFunc.algEquivOfTranscendental j hj (RatFunc.X : RatFunc K) : K⟮j⟯) : Ω') = j
   exact RatFunc.algEquivOfTranscendental_X j hj
 
-theorem mem_nonunits_of_ord_pos {F : Type*} [Field F] [Algebra K F] (v : Place K F) {f : F}
-    (h : 0 < v.ord f) : f ∈ v.toValuationSubring.nonunits := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact (v.toValuationSubring.nonunits).zero_mem
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf0 hπ
-  have hmem : f ∈ v.toValuationSubring := by
-    rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h.le).symm,
-      zpow_natCast]
-    exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-  rw [ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal]
-  refine ⟨hmem, ?_⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hunit
-  have h0 := v.ord_coe_unit hunit.unit
-  rw [IsUnit.unit_spec] at h0
-  change v.ord f = 0 at h0
-  omega
-
 theorem exists_valuationSubring_algHom (t : M) (ht : Transcendental K t)
     [FiniteDimensional K⟮t⟯ M] [IsGalois K⟮t⟯ M]
     (W₀ : Place K M) (j₀ : K) (hW₀ : t - algebraMap K M j₀ ∈ W₀.toValuationSubring.nonunits)

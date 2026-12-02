@@ -330,57 +330,6 @@ theorem natAbs_discr_eq_prod_absNorm_pow_addCharLevel (T : Finset (HeightOneSpec
   push_cast
   rfl
 
-theorem psiLocal_eq_one_of_mem_integers_of_addCharLevel_eq_zero (v : HeightOneSpectrum (𝓞 K))
-    (hv : addCharLevel (psiLocal K v) = 0) (z : v.adicCompletion K) (hz : z ∈ v.adicCompletionIntegers K) :
-    psiLocal K v z = 1 :=
-  LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers K v z hz
-
-theorem forall_psiLocal_mul_eq_one_iff_of_addCharLevel_eq_zero (v : HeightOneSpectrum (𝓞 K))
-    (hv : addCharLevel (psiLocal K v) = 0) (w : v.adicCompletion K) :
-    (∀ z : v.adicCompletion K, z ∈ v.adicCompletionIntegers K → psiLocal K v (z * w) = 1) ↔
-      w ∈ v.adicCompletionIntegers K := by
-  constructor
-  · intro h
-    by_contra hw
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers, not_le] at hw
-
-    have hw0 : w ≠ 0 := by intro h0; rw [h0, map_zero] at hw; exact not_lt_zero hw
-    have hvw0 : Valued.v w ≠ 0 := (Valuation.ne_zero_iff _).2 hw0
-    have hexp1 : WithZero.exp 1 ≤ Valued.v w := by
-      rw [← WithZero.exp_log hvw0] at hw ⊢
-      rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at hw
-      exact WithZero.exp_le_exp.2 (by omega)
-
-    set S : Set ℤ := {n : ℤ | ∀ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp n → psiLocal K v x = 1} with hS
-    have hlev : addCharLevel (psiLocal K v) = sSup S := rfl
-
-    have h1 : (1 : ℤ) ∈ S := by
-      intro x hx
-      have hz : x * w⁻¹ ∈ v.adicCompletionIntegers K := by
-        rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, map_inv₀]
-        calc Valued.v x * (Valued.v w)⁻¹ ≤ WithZero.exp 1 * (Valued.v w)⁻¹ := mul_le_mul_left hx _
-          _ ≤ Valued.v w * (Valued.v w)⁻¹ := mul_le_mul_left hexp1 _
-          _ = 1 := mul_inv_cancel₀ hvw0
-      have := h (x * w⁻¹) hz
-      rwa [inv_mul_cancel_right₀ hw0] at this
-
-    have hbdd : BddAbove S := by
-      obtain ⟨x₀, hx₀⟩ := AddChar.ne_one_iff.1 (LanglandsTunnell.TateLocal.psiLocal_ne_one K v)
-      have hx₀0 : x₀ ≠ 0 := by intro h0; apply hx₀; rw [h0, AddChar.map_zero_eq_one]
-      have hvx₀ : Valued.v x₀ ≠ 0 := (Valuation.ne_zero_iff _).2 hx₀0
-      refine ⟨WithZero.log (Valued.v x₀), fun n hn => ?_⟩
-      by_contra hlt
-      rw [not_le] at hlt
-      apply hx₀
-      apply hn x₀
-      rw [← WithZero.exp_log hvx₀]
-      exact WithZero.exp_le_exp.2 hlt.le
-    have : (1 : ℤ) ≤ addCharLevel (psiLocal K v) := by rw [hlev]; exact le_csSup hbdd h1
-    rw [hv] at this
-    exact absurd this (by norm_num)
-  · intro hw z hz
-    exact LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers K v (z * w) (mul_mem hz hw)
-
 end LevelProduct
 
 end F1Z

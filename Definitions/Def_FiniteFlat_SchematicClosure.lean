@@ -49,9 +49,6 @@ lemma mem_flatClosure_iff {B : Subalgebra F (F ⊗[R] G)} {g : G} :
 lemma flatClosure_mono {B B' : Subalgebra F (F ⊗[R] G)} (h : B ≤ B') :
     flatClosure B ≤ flatClosure B' := fun _ hg => h hg
 
-lemma le_flatClosure_iff {B : Subalgebra F (F ⊗[R] G)} {S : Subalgebra R G} :
-    S ≤ flatClosure B ↔ ∀ g ∈ S, (1 : F) ⊗ₜ[R] g ∈ B := Iff.rfl
-
 theorem flatClosure_finite [IsNoetherianRing R] [Module.Finite R G]
     (B : Subalgebra F (F ⊗[R] G)) : Module.Finite R (flatClosure B) := by
   haveI : IsNoetherian R G := isNoetherian_of_isNoetherianRing_of_finite R G

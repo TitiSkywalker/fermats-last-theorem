@@ -261,13 +261,6 @@ theorem exists_mul_eq_one_of_isUnit {F : Type*} [Field F] (N : Subring F) (u : N
   rw [hv] at this
   simpa using this
 
-theorem coe_mul_eq_of_eq_pow_mul {F : Type*} [Field F] (N : Subring F) (xn yn u : N) (c : F) (h : c ∈ N) (w : ℕ)
-    (key : xn * yn = ⟨c, h⟩ ^ w * u) : (yn : F) * (xn : F) = c ^ w * (u : F) := by
-  have := congrArg Subtype.val key
-  simp only [Subring.coe_mul, SubmonoidClass.coe_pow] at this
-  rw [mul_comm]
-  exact this
-
 theorem residue_ne_zero_of_ord_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) (g : F)
     (h : v.ord g = 1) : g ≠ 0 := by
   rintro rfl
@@ -428,60 +421,6 @@ theorem exists_mem_of_isResidueDisc {L : Type*} [Field L] {A : ValuationSubring 
   obtain ⟨-, hz, -, hbij, -, -⟩ := h.1
   obtain ⟨P, hP, -⟩ := hbij 0 (by rw [map_zero]; exact zero_lt_one)
   exact ⟨P, hP.1⟩
-
-theorem not_reads_of_mem_nodes_of_forall_not_package
-    {L : Type} [Field L] [IsAlgClosed L] (A : ValuationSubring L)
-    (hrk : ∀ a b : ↥A, a ∈ maximalIdeal ↥A → b ≠ 0 → ∃ n : ℕ, b ∣ a ^ n)
-    (hA : (A : Set L) ≠ Set.univ)
-    [HenselianLocalRing ↥A]
-    {F : Type} [Field F] [Algebra L F] [IsCurveOver L F] [Algebra.EssFiniteType L F]
-    (X : Scheme.{0}) (toBase : X ⟶ Spec (CommRingCat.of ↥A))
-    [IsIntegral X] [IsProper toBase] [Flat toBase] [LocallyOfFinitePresentation toBase]
-    (φ : F ≃+* X.functionField)
-    (hφ : ∀ a : ↥A, φ (algebraMap L F (a : L)) = SemistableModel.baseToFunctionField toBase a)
-    (η : X) (hη : toBase.base η = closedPoint ↥A)
-    {Fbar : Type} [Field Fbar] [Algebra (ResidueField ↥A) Fbar]
-    (R : RegularProlongation A F Fbar)
-    (hR : R.integers.toSubring = SemistableModel.localRing X φ η)
-    (Nn : Finset (Place (ResidueField ↥A) Fbar))
-    (hNoPkg : ∀ Q ∈ Nn, ∀ (S : Subring F) (φT : Polynomial ↥A →+* ↥S) (χ₀ : ↥S →+* ResidueField ↥A) (Dp : Set (Place L F)),
-      ¬ (
-            (∀ a : ↥A, algebraMap L F (a : L) ∈ S) ∧
-            (φT).FormallySmooth ∧ (φT).FormallyUnramified ∧
-            (∀ a : ↥A, ((φT (Polynomial.C a) : ↥(S)) : F) = algebraMap L F (a : L)) ∧
-            (∀ a : ↥A, χ₀ (φT (Polynomial.C a)) = IsLocalRing.residue ↥A a) ∧
-            χ₀ (φT Polynomial.X) = 0 ∧
-            (∀ c : ↥A, IsLocalRing.residue ↥A c = 0 →
-              ∃! χ : ↥(S) →+* ↥A, (∀ a : ↥A, χ (φT (Polynomial.C a)) = a) ∧
-                (∀ f : ↥(S), IsLocalRing.residue ↥A (χ f) = χ₀ f) ∧ χ (φT Polynomial.X) = c) ∧
-            (∀ f : ↥(S), ∃ hR : (f : F) ∈ R.integers, ∃ hm : R.residue ⟨(f : F), hR⟩ ∈ Q.toValuationSubring,
-              IsLocalRing.residue ↥Q.toValuationSubring ⟨R.residue ⟨(f : F), hR⟩, hm⟩ =
-                algebraMap (ResidueField ↥A) Q.ResidueField (χ₀ f)) ∧
-            (∃ hR : ((φT Polynomial.X : ↥(S)) : F) ∈ R.integers,
-              Q.ord (R.residue ⟨((φT Polynomial.X : ↥(S)) : F), hR⟩) = 1) ∧
-            (∀ P, P ∈ Dp ↔ (P.IsRational ∧ (∀ f : ↥(S), (f : F) ∈ P.toValuationSubring ∧ P.evalAt (f : F) ∈ A) ∧
-              (∀ f : ↥(S), A.valuation (P.evalAt (f : F)) < 1 ↔ χ₀ f = 0))) ∧
-            (∀ χ : ↥(S) →+* ↥A, (∀ a : ↥A, χ (φT (Polynomial.C a)) = a) →
-              (∀ f : ↥(S), IsLocalRing.residue ↥A (χ f) = χ₀ f) →
-              ∃! P, P ∈ Dp ∧ ∀ f : ↥(S), P.evalAt (f : F) = ((χ f : ↥A) : L)) ∧
-            (∀ P ∈ Dp, ∀ f : F, f ∈ P.toValuationSubring ↔
-              ∃ g h : ↥(S), P.evalAt (h : F) ≠ 0 ∧ f * (h : F) = (g : F)) ∧
-            (∀ f : F, f ≠ 0 → (∀ P ∈ Dp, P.ord f = 0) →
-              ∃ (c : L) (u : (↥(S))ˣ), c ≠ 0 ∧ algebraMap L F c * f = ((u : ↥(S)) : F)) ∧
-            (∀ f : F, f ∈ R.integers → (∀ P ∈ Dp, f ∈ P.toValuationSubring) → f ∈ S)))
-    (Q : Place (ResidueField ↥A) Fbar) (hQ : Q ∈ Nn)
-    (y : X) (hy : toBase.base y = closedPoint ↥A) (hyc : ∀ y' : X, y ⤳ y' → y' = y) (hηy : η ⤳ y) (hne : η ≠ y)
-    (hys : y ∈ toBase.smoothLocus) :
-    ¬ (∀ (f : F) (hf : f ∈ R.integers), f ∈ SemistableModel.localRing X φ y → R.residue ⟨f, hf⟩ ∈ Q.toValuationSubring) := by
-  intro hread
-  obtain ⟨Qy, φT, χ₀, Dp, _hrat, huq, hpk⟩ :=
-    AlgebraicCurve.exists_smoothPointPackage_localRing_of_mem_smoothLocus_of_isProper A hrk hA X toBase φ hφ y hy hyc hys
-      η hηy hne hη R hR
-  have hQ' : Q = Qy := huq Q (fun f => by
-    obtain ⟨hRf, -, -⟩ := hpk.2.2.2.2.2.2.2.1 f
-    exact ⟨hRf, hread (f : F) hRf f.2⟩)
-  subst hQ'
-  exact hNoPkg Q hQ (SemistableModel.localRing X φ y) φT χ₀ Dp hpk
 
 theorem residue_place_algebraMap {K Fbar : Type*} [Field K] [Field Fbar] [Algebra K Fbar]
     (Q : Place K Fbar) (c : K) :

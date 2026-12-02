@@ -183,12 +183,6 @@ theorem diagUnits2_val (a b : (InfiniteAdeleRing K)ˣ) :
   rw [LanglandsTunnell.CubicInduction.coe_diagUnits2]
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 
-theorem diagUnits2_val' (a b : (InfiniteAdeleRing K)ˣ) :
-    ((diagUnits2 a b : GL (Fin 2) (InfiniteAdeleRing K)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) =
-      !![(a : InfiniteAdeleRing K), 0; 0, (b : InfiniteAdeleRing K)] := by
-  rw [diagUnits2_val]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
 theorem continuous_diagUnits2 :
     Continuous (fun p : (InfiniteAdeleRing K)ˣ × (InfiniteAdeleRing K)ˣ => (diagUnits2 p.1 p.2 : GL (Fin 2) (InfiniteAdeleRing K))) := by
   have hval : Continuous fun p : (InfiniteAdeleRing K)ˣ × (InfiniteAdeleRing K)ˣ =>

@@ -17,8 +17,6 @@ noncomputable abbrev obj : Rep.{u} k G :=
 
 noncomputable def π : Y ⟶ obj f := Rep.ofHom ⟨Submodule.mkQ _, fun _ => rfl⟩
 
-theorem π_hom_apply (y : Y) : (π f).hom y = Submodule.Quotient.mk y := rfl
-
 theorem π_hom_surjective : Function.Surjective (π f).hom := Submodule.mkQ_surjective _
 
 theorem π_hom_apply_eq_zero_iff (y : Y) : (π f).hom y = 0 ↔ y ∈ LinearMap.range f.hom.toLinearMap :=

@@ -25,9 +25,6 @@ noncomputable def mulHom : D ⊗[S] D →ₐ[D] D :=
 @[scoped simp] theorem mulHom_tmul (x y : D) : mulHom S D (x ⊗ₜ y) = x * y := by
   simp [mulHom, Algebra.TensorProduct.lift_tmul]
 
-theorem mulHom_surjective : Function.Surjective (mulHom S D) :=
-  fun x => ⟨x ⊗ₜ 1, by rw [mulHom_tmul, mul_one]⟩
-
 theorem ker_mulHom_eq : RingHom.ker (mulHom S D) = KaehlerDifferential.ideal S D := by
   ext x
   rw [RingHom.mem_ker, KaehlerDifferential.ideal, RingHom.mem_ker]

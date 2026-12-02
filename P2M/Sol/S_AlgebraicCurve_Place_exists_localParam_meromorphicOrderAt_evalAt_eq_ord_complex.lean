@@ -521,8 +521,6 @@ def Rfield : IntermediateField ℂ F where
   algebraMap_mem' := algebraMap_mem_RSet
   inv_mem' := fun _ => inv_mem_RSet hb
 
-theorem mem_Rfield {f : F} : f ∈ Rfield ρ hb ↔ f ∈ RSet φ ρ := Iff.rfl
-
 theorem Rfield_eq_top {n : ℕ}
     (b : Module.Basis (Fin n) (IntermediateField.adjoin ℂ ({t} : Set F)) F)
     (htm : t ∈ RSet φ ρ) (hbi : ∀ i, b i ∈ RSet φ ρ) : Rfield ρ hb = ⊤ := by
@@ -739,11 +737,6 @@ theorem τ_le_one_iff {a : WithTop ℤ} : τ a ≤ 1 ↔ 0 ≤ a := by
   | coe a =>
     rw [τ_coe, ← exp_zero, exp_le_exp, WithTop.coe_nonneg]
     omega
-
-theorem τ_eq_zero_iff {a : WithTop ℤ} : τ a = 0 ↔ a = ⊤ := by
-  induction a with
-  | top => simp
-  | coe a => simp [τ_coe, exp_ne_zero]
 
 end Tau
 p2m_reactivate "P2MW.S_AlgebraicCurve_Place_exists_localParam_meromorphicOrderAt_evalAt_eq_ord_complex.AlgebraicCurve P2MW.S_AlgebraicCurve_Place_exists_localParam_meromorphicOrderAt_evalAt_eq_ord_complex.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_Place_exists_localParam_meromorphicOrderAt_evalAt_eq_ord_complex.AlgebraicCurve.Place.MeroRealize"

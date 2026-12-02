@@ -62,16 +62,6 @@ private theorem _root_.AlgebraicCurve.Place.evalAt_sum_of_mem (hv : v.IsRational
 
 p2m_export "AlgebraicCurve.Place" "evalAt_sum_of_mem"
 
-theorem evalAt_inv_of_ord_eq_zero (hv : v.IsRational) {f : F} (hf : f ≠ 0) (h : v.ord f = 0) :
-    v.evalAt f⁻¹ = (v.evalAt f)⁻¹ := by
-  have hmem : f ∈ v.toValuationSubring := v.mem_toValuationSubring_of_ord_nonneg_alt hf h.ge
-  have hmem' : f⁻¹ ∈ v.toValuationSubring :=
-    v.mem_toValuationSubring_of_ord_nonneg_alt (inv_ne_zero hf) (by rw [v.ord_inv, h, neg_zero])
-  have hne : v.evalAt f ≠ 0 := v.evalAt_ne_zero_of_ord_eq_zero hv hf h
-  have hmul : v.evalAt f * v.evalAt f⁻¹ = 1 := by
-    rw [← v.evalAt_mul_of_mem hv hmem hmem', mul_inv_cancel₀ hf, v.evalAt_one]
-  exact (eq_inv_of_mul_eq_one_right hmul)
-
 end Place
 
 section Pivot
@@ -387,15 +377,6 @@ def ModularCurve.instFiniteDimensionalRatFuncBar (N : ℕ) [NeZero N] :
 namespace ModularCurve
 p2m_export "ModularCurve" "embDegree embDivisor IsEmbBasis jq_mem_full jq modularFunctionFieldBar JZero coeffEmb coeffEmb_mem_laurentBaseChange transcendental_coeffEmb_jq exists_rational_presentation_modularFunctionFieldBar hasPrincipalDivisors_modularFunctionFieldBar_unconditional exists_adapted_family_modularFunctionFieldBar"
 p2m_open "ModularCurve"
-
-theorem exists_isEmbBasis (N : ℕ) [NeZero N] :
-    ∃ (r : ℕ) (s : Fin r → modularFunctionFieldBar N), IsEmbBasis N s := by
-  obtain ⟨n, f, o, -, -, -, hrr⟩ :=
-    ModularCurve.exists_adapted_family_modularFunctionFieldBar N (embDegree N)
-  obtain ⟨hlin, hspan⟩ := hrr (embDegree N) le_rfl
-  exact ⟨_, (fun i : {i // o i ≤ embDegree N} => f i) ∘ (Fintype.equivFin _).symm,
-    hlin.comp _ (Fintype.equivFin _).symm.injective,
-    by rw [Set.range_comp, Equiv.range_eq_univ, Set.image_univ]; exact hspan⟩
 
 end ModularCurve
 

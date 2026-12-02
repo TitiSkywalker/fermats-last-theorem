@@ -21,8 +21,6 @@ def inv (r : RatPair K) : RatPair K := ⟨r.den, r.num⟩
 theorem inv_evalAt (r : RatPair K) (z : K) : (inv r).evalAt z = (r.evalAt z)⁻¹ := by
   simp [inv, RatPair.evalAt, inv_div]
 
-theorem inv_den (r : RatPair K) : (inv r).den = r.num := rfl
-
 theorem eventually_v_sub_lt {α : Type} {F : ℕ → α → K} {f : α → K} (h : TendstoUniformly F f atTop)
     (y : K) (hy : y ≠ 0) : ∀ᶠ k in atTop, ∀ z, Valued.v (F k z - f z) < Valued.v y := by
   rw [tendstoUniformly_iff_vRestrict] at h

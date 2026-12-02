@@ -39,28 +39,9 @@ theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ 
   subst hP; subst hQ
   rfl
 
-theorem inv_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of S)} (hs : s = s')
-    (P : SchemeHomOver s f) (Q : SchemeHomOver s' f) (hPQ : P.1 = Q.1) : (L.inv s P).1 = (L.inv s' Q).1 := by
-  subst hs; cases Subtype.ext hPQ; rfl
-
 theorem locIsoOnBase_of_iso {R : Type u} [CommRing R] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of R))
     {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' :=
   fun _ => ⟨⊤, trivial, ⟨(Scheme.Modules.pullback (g ⁻¹ᵁ ⊤).ι).mapIso e⟩⟩
-
-def transitionHom (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') :
-    letI := G.pointGroup t; letI := G.pointGroup t''; SchemeHomOver t f →* SchemeHomOver t'' f :=
-  letI := G.pointGroup t; letI := G.pointGroup t''
-  { toFun := GoodReductionJacobian.schemeHomOverComp ψ hψ
-    map_one' := G.one_natural t t'' ψ hψ
-    map_mul' := fun x y => G.mul_natural t t'' ψ hψ x y }
-
-theorem inv_natural (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) =
-      G.inv t'' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t; letI := G.pointGroup t''
-  exact map_inv (transitionHom G t t'' ψ hψ) x
 
 variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of S')}
 
@@ -81,51 +62,6 @@ variable (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
       (L.mul (t' ≫ ψ)
         ⟨P.1 ≫ u, by rw [Category.assoc, hu, ← Category.assoc, P.2]⟩
         ⟨Q.1 ≫ u, by rw [Category.assoc, hu, ← Category.assoc, Q.2]⟩).1)
-
-def pushHom {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    letI := L'.pointGroup t'
-    letI := L.pointGroup (t' ≫ ψ)
-    SchemeHomOver t' f' →* SchemeHomOver (t' ≫ ψ) f :=
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  MonoidHom.mk' (fun P => pushAlong ψ u hu t' P) (fun P Q => Subtype.ext (hom T t' P Q))
-
-include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
-include hom in
-theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  exact map_one (pushHom L L' ψ u hu hom t')
-
-include hom in
-theorem pushAlong_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.inv t' P) = L.inv (t' ≫ ψ) (pushAlong ψ u hu t' P) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  exact map_inv (pushHom L L' ψ u hu hom t') P
-
-include hom in
-
-theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 :=
-  congrArg Subtype.val (pushAlong_one L L' ψ u hu hom t')
-
-include hom in
-
-theorem negMor_comp : negMor f' L' ≫ u = u ≫ negMor f L := by
-  have h1 : negMor f' L' ≫ u = (L.inv _ (pushAlong ψ u hu f' (idPt f'))).1 := by
-    change (pushAlong ψ u hu f' (L'.inv f' (idPt f'))).1 = _
-    rw [pushAlong_inv L L' ψ u hu hom]
-  have h2 : u ≫ negMor f L = (L.inv (u ≫ f) (GoodReductionJacobian.schemeHomOverComp u rfl (idPt f))).1 := by
-    change (GoodReductionJacobian.schemeHomOverComp u rfl (L.inv f (idPt f))).1 = _
-    rw [inv_natural]
-  rw [h1, h2]
-  exact inv_val_congr L hu.symm _ _ (by simp [idPt])
 
 include hom in
 

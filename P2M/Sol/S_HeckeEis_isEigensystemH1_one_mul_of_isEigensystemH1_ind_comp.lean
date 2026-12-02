@@ -62,48 +62,6 @@ section Twist
 variable {K : Type*} [CommRing K] {V : Type*} [AddCommGroup V] [Module K V]
 variable (N : ℕ) (ρ : Representation K (Gamma0 N) V)
 
-theorem coeffHeckeFun_smul (ℓ : ℕ) [NeZero ℓ] (c : K) (a : V →ₗ[K] V) (z : Gamma0 N → V) :
-    coeffHeckeFun N ℓ ρ (c • a) z = c • coeffHeckeFun N ℓ ρ a z := by
-  letI := (heckeUpper N ℓ).fintypeQuotientOfFiniteIndex
-  ext g
-  simp only [coeffHeckeFun_apply, Pi.smul_apply, LinearMap.smul_apply, map_smul, Finset.smul_sum]
-
-theorem smul_isCoeffHeckeOnH1 (ℓ : ℕ) [NeZero ℓ] (c : K) (a : V →ₗ[K] V)
-    {T : coeffH1 ρ →ₗ[K] coeffH1 ρ} (hT : IsCoeffHeckeOnH1 N ℓ ρ a T) :
-    IsCoeffHeckeOnH1 N ℓ ρ (c • a) (c • T) := by
-  intro z
-  obtain ⟨w, hw, hTw⟩ := hT z
-  refine ⟨c • w, ?_, ?_⟩
-  · rw [Submodule.coe_smul, hw, coeffHeckeFun_smul]
-  · rw [LinearMap.smul_apply, hTw, map_smul]
-
-theorem isEigensystemH1_of_smul (a a' : ℕ → (V →ₗ[K] V)) (χ : ℕ → K) (S₀ : Set ℕ) (lam : ℕ → K)
-    (haa' : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ N → ℓ ∉ S₀ → a' ℓ = χ ℓ • a ℓ)
-    (h : IsEigensystemH1 N ρ a S₀ lam) :
-    IsEigensystemH1 N ρ a' S₀ (fun ℓ => χ ℓ * lam ℓ) := by
-  obtain ⟨x, hx, heig⟩ := h
-  refine ⟨x, hx, fun ℓ hℓ hℓN hℓS => ?_⟩
-  obtain ⟨T, hT, hTx⟩ := heig ℓ hℓ hℓN hℓS
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  refine ⟨χ ℓ • T, ?_, ?_⟩
-  · have := smul_isCoeffHeckeOnH1 N ρ ℓ (χ ℓ) (a ℓ) hT
-    rw [← haa' ℓ hℓ hℓN hℓS] at this
-    exact this
-  · rw [LinearMap.smul_apply, hTx, smul_smul]
-
-theorem isEigensystemH1_congr (a : ℕ → (V →ₗ[K] V)) (S₀ : Set ℕ) {lam lam' : ℕ → K}
-    (hll : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ N → ℓ ∉ S₀ → lam ℓ = lam' ℓ) (h : IsEigensystemH1 N ρ a S₀ lam) :
-    IsEigensystemH1 N ρ a S₀ lam' := by
-  obtain ⟨x, hx, heig⟩ := h
-  refine ⟨x, hx, fun ℓ hℓ hℓN hℓS => ?_⟩
-  obtain ⟨T, hT, hTx⟩ := heig ℓ hℓ hℓN hℓS
-  exact ⟨T, hT, by rw [hTx, hll ℓ hℓ hℓN hℓS]⟩
-
-theorem isEigensystemH1_mono (a : ℕ → (V →ₗ[K] V)) {S₀ S₁ : Set ℕ} (hS : S₀ ⊆ S₁) {lam : ℕ → K}
-    (h : IsEigensystemH1 N ρ a S₀ lam) : IsEigensystemH1 N ρ a S₁ lam := by
-  obtain ⟨x, hx, heig⟩ := h
-  exact ⟨x, hx, fun ℓ hℓ hℓN hℓS => heig ℓ hℓ hℓN fun h' => hℓS (hS h')⟩
-
 end Twist
 
 section PermModule

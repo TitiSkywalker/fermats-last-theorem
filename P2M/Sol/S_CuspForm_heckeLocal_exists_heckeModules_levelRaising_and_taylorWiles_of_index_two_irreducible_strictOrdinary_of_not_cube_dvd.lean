@@ -199,26 +199,6 @@ theorem iharaHypAt (𝒪 : Type) [CommRing 𝒪] (q : ℕ) (hqp : q.Prime) : Iha
       fun x z' hxz => CohCarrier.exists_isEis_of_iDeg_add_eq_zero_of_prime 𝒪 A ℓ₀ M q h₁ hq h₁' hq'
         hqp hqM hA' hℓ hℓMq x z' hxz⟩
 
-theorem child_of_five_le
-    (R : Type*) [CommRing R] (A : Type) [AddCommGroup A] [Module R A] (ℓ₀ : ℕ) [NeZero ℓ₀]
-    (N q : ℕ) [NeZero q]
-    (h₁ : LevelLE N (N * q) ⊤ ⊤ 1) (hq : LevelLE N (N * q) ⊤ ⊤ q)
-    (h₁' : LevelLE (N * q) (N * q * q) ⊤ ⊤ 1) (hq' : LevelLE (N * q) (N * q * q) ⊤ ⊤ q)
-    (hqp : q.Prime) (hqN : ¬ q ∣ N) (hq5 : 5 ≤ q) (hA : ∀ a : A, q • a = 0 → a = 0)
-    (hℓ : ℓ₀.Prime) (hℓNq : ¬ ℓ₀ ∣ N * q) (x z' : H1 (N * q) ⊤ A)
-    (hxz : iDeg' (N * q) (N * q * q) ⊤ ⊤ 1 A h₁' x + iDeg' (N * q) (N * q * q) ⊤ ⊤ q A hq' z' = 0) :
-    ∃ w : H1 N ⊤ A, IsEis R A (N * q) ⊤ ℓ₀ (z' - iDeg' N (N * q) ⊤ ⊤ 1 A h₁ w) ∧
-      IsEis R A (N * q) ⊤ ℓ₀ (x + iDeg' N (N * q) ⊤ ⊤ q A hq w) := by
-  have hperf : commutator (SL(2, ZMod q)) = ⊤ := by
-    have hP : Group.IsPerfect (SL(2, ZMod (q ^ 1))) :=
-      Ihara.isPerfect_SL2_ZMod_prime_pow hqp hq5 one_ne_zero
-    rw [pow_one] at hP
-    exact hP.commutator_eq_top
-  have hstem : Ihara.HasTrivialSchurMultiplier (SL(2, ZMod q)) :=
-    Ihara.hasTrivialSchurMultiplier_SL2_ZMod_prime hqp hq5
-  exact CohCarrier.exists_isEis_of_iDeg_add_eq_zero R A ℓ₀ N q h₁ hq h₁' hq' hqp hqN hA hperf
-    hstem hℓ hℓNq x z' hxz
-
 theorem five_le_of_prime_of_odd_prime_dvd_sub_one {p q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
     (hq : q.Prime) (h : p ∣ q - 1) : 5 ≤ q := by
   have hp3 : 3 ≤ p := by

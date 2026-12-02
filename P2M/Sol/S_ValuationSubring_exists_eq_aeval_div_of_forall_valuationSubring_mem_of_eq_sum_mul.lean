@@ -15,18 +15,6 @@ theorem ACoeff.zero : ACoeff A (0 : L[X]) := fun j => by simp [A.zero_mem]
 theorem ACoeff.one : ACoeff A (1 : L[X]) := fun j => by
   rw [coeff_one]; split_ifs <;> simp [A.one_mem, A.zero_mem]
 
-theorem ACoeff.C {a : L} (ha : a ∈ A) : ACoeff A (C a) := fun j => by
-  rw [coeff_C]; split_ifs <;> simp [ha, A.zero_mem]
-
-theorem ACoeff.X : ACoeff A (X : L[X]) := fun j => by
-  rw [coeff_X]; split_ifs <;> simp [A.one_mem, A.zero_mem]
-
-theorem ACoeff.add {p q : L[X]} (hp : ACoeff A p) (hq : ACoeff A q) : ACoeff A (p + q) :=
-  fun j => by rw [coeff_add]; exact add_mem (hp j) (hq j)
-
-theorem ACoeff.neg {p : L[X]} (hp : ACoeff A p) : ACoeff A (-p) :=
-  fun j => by rw [coeff_neg]; exact neg_mem (hp j)
-
 theorem ACoeff.sub {p q : L[X]} (hp : ACoeff A p) (hq : ACoeff A q) : ACoeff A (p - q) :=
   fun j => by rw [coeff_sub]; exact sub_mem (hp j) (hq j)
 
@@ -35,25 +23,6 @@ theorem ACoeff.mul {p q : L[X]} (hp : ACoeff A p) (hq : ACoeff A q) : ACoeff A (
   rw [coeff_mul]
   refine sum_mem fun x _ => ?_
   exact mul_mem (hp _) (hq _)
-
-theorem ACoeff.prod {ι : Type*} (s : Finset ι) (g : ι → L[X]) (hg : ∀ i ∈ s, ACoeff A (g i)) :
-    ACoeff A (∏ i ∈ s, g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using ACoeff.one A
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha]
-    exact ACoeff.mul A (hg a (Finset.mem_insert_self _ _))
-      (ih fun i hi => hg i (Finset.mem_insert_of_mem hi))
-
-theorem ACoeff.multiset_prod {ι : Type*} (s : Multiset ι) (g : ι → L[X])
-    (hg : ∀ i ∈ s, ACoeff A (g i)) : ACoeff A (s.map g).prod := by
-  induction s using Multiset.induction_on with
-  | empty => simpa using ACoeff.one A
-  | cons a s ih =>
-    rw [Multiset.map_cons, Multiset.prod_cons]
-    exact ACoeff.mul A (hg a (Multiset.mem_cons_self _ _))
-      (ih fun i hi => hg i (Multiset.mem_cons_of_mem hi))
 
 theorem ACoeff.valuation_le {p : L[X]} (hp : ACoeff A p) (j : ℕ) :
     A.valuation (p.coeff j) ≤ 1 :=
@@ -142,9 +111,6 @@ theorem IsPrim.ne_zero {p : L[X]} (hp : IsPrim A p) : p ≠ 0 := by
 theorem IsPrim.acoeff {p : L[X]} (hp : IsPrim A p) : ACoeff A p :=
   acoeff_of_valuation_le A hp.1
 
-theorem IsGood.isPrim {t : L[X]} (ht : IsGood A t) : IsPrim A t :=
-  ⟨ht.valuation_le A, 0, ht.1⟩
-
 theorem IsPrim.mul {p q : L[X]} (hp : IsPrim A p) (hq : IsPrim A q) : IsPrim A (p * q) := by
   classical
   refine ⟨(ACoeff.mul A hp.acoeff hq.acoeff).valuation_le A, ?_⟩
@@ -210,16 +176,6 @@ theorem IsPrim.mul {p q : L[X]} (hp : IsPrim A p) (hq : IsPrim A q) : IsPrim A (
           ≤ 1 * A.valuation (q.coeff x.2) := by gcongr; exact hp.1 _
         _ < 1 := by rw [one_mul]; exact hqj _ h2
   rw [Valuation.map_add_eq_of_lt_left _ (by rw [hmain]; exact hrest), hmain]
-
-theorem IsPrim.prod {ι : Type*} (s : Finset ι) (g : ι → L[X]) (hg : ∀ i ∈ s, IsPrim A (g i)) :
-    IsPrim A (∏ i ∈ s, g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (IsGood.one A).isPrim A
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha]
-    exact IsPrim.mul A (hg a (Finset.mem_insert_self _ _))
-      (ih fun i hi => hg i (Finset.mem_insert_of_mem hi))
 
 theorem isPrim_X_sub_C {α : L} (hα : A.valuation α ≤ 1) : IsPrim A (X - C α : L[X]) := by
   refine ⟨fun j => ?_, 1, ?_⟩
@@ -365,10 +321,6 @@ def InT (f y : F) : Prop :=
   ∀ V : ValuationSubring F, (∀ c : L, algebraMap L F c ∈ V) → f ∈ V → y ∈ V
 
 omit A in
-theorem InT.add {f x y : F} (hx : InT L f x) (hy : InT L f y) : InT L f (x + y) :=
-  fun V hV hf => add_mem (hx V hV hf) (hy V hV hf)
-
-omit A in
 theorem InT.sub {f x y : F} (hx : InT L f x) (hy : InT L f y) : InT L f (x - y) :=
   fun V hV hf => sub_mem (hx V hV hf) (hy V hV hf)
 
@@ -378,9 +330,6 @@ theorem InT.mul {f x y : F} (hx : InT L f x) (hy : InT L f y) : InT L f (x * y) 
 
 omit A in
 theorem InT.algebraMap (f : F) (c : L) : InT L f (algebraMap L F c) := fun _ hV _ => hV c
-
-omit A in
-theorem InT.self (f : F) : InT L f f := fun _ _ hf => hf
 
 omit A in
 theorem InT.aeval (f : F) (p : L[X]) : InT L f (aeval f p) := by

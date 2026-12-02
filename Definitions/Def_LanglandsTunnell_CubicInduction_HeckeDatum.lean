@@ -69,11 +69,6 @@ def IsInducedSphericalAt (c : HeightOneSpectrum (𝓞 K) → ℂ) (v : HeightOne
   IsCosetEigenfunction U (heckeGen2 v) W (cNormQ v * inducedE2 ℚ c v) ∧
   ∀ g : LocalGL3 v, W (centralGen v * g) = inducedE3 ℚ c v * W g
 
-theorem isInducedSphericalAt_zero (c : HeightOneSpectrum (𝓞 K) → ℂ) (v : HeightOneSpectrum (𝓞 ℚ))
-    (U : Subgroup (LocalGL3 v)) : IsInducedSphericalAt c v U (fun _ => (0 : ℂ)) :=
-  ⟨fun _ _ _ => rfl, isCosetEigenfunction_zero _ _ _, isCosetEigenfunction_zero _ _ _,
-    fun _ => by simp⟩
-
 end Datum
 
 section BadPlaces
@@ -101,14 +96,6 @@ end BadPlaces
 section UniformizerInverse
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
-
-theorem varpi_inv_not_mem_integers : (varpi v)⁻¹ ∉ v.adicCompletionIntegers ℚ := by
-  intro h
-  rw [IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀,
-    valued_uniformizerUnit ℚ v] at h
-  simp at h
-  have h' : WithZero.exp (1 : ℤ) ≤ WithZero.exp (0 : ℤ) := h
-  exact absurd (WithZero.exp_le_exp.mp h') (by omega)
 
 end UniformizerInverse
 

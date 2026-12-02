@@ -59,99 +59,9 @@ theorem coeffEmb_rat (x : LaurentSeries ℚ) : coeffEmb ℚ x = x := by
   rw [coeffEmb_coeff]
   rfl
 
-theorem ofPowerSeries_coeff_of_neg' {R : Type*} [Semiring R] (f : PowerSeries R) {k : ℤ}
-    (hk : k < 0) : (HahnSeries.ofPowerSeries ℤ R f).coeff k = 0 := by
-  rw [HahnSeries.ofPowerSeries_apply]
-  refine HahnSeries.embDomain_notin_range ?_
-  rintro ⟨m, rfl⟩
-  exact absurd hk (not_lt.mpr (Int.natCast_nonneg m))
-
-theorem coeffMap_ofPowerSeries {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (Y : PowerSeries A) :
-    coeffMap f (HahnSeries.ofPowerSeries ℤ A Y) = HahnSeries.ofPowerSeries ℤ B (Y.map f) := by
-  ext k
-  rw [coeffMap_coeff]
-  rcases lt_or_ge k 0 with hk | hk
-  · rw [ofPowerSeries_coeff_of_neg' Y hk, ofPowerSeries_coeff_of_neg' (Y.map f) hk, map_zero]
-  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
-
-theorem exists_powerSeries_of_forall_coeff_neg_eq_zero {A : Type*} [CommRing A] (y : LaurentSeries A)
-    (hy : ∀ n : ℤ, n < 0 → y.coeff n = 0) :
-    ∃ Y : PowerSeries A, HahnSeries.ofPowerSeries ℤ A Y = y := by
-  refine ⟨PowerSeries.mk fun n => y.coeff n, HahnSeries.ext (funext fun k => ?_)⟩
-  rcases lt_or_ge k 0 with hk | hk
-  · rw [hy k hk]
-    exact ofPowerSeries_coeff_of_neg' (PowerSeries.mk fun n => y.coeff n) hk
-  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_mk]
-
-theorem exists_single_mul_coeff_neg_eq_zero {A : Type*} [CommRing A] (y : LaurentSeries A) :
-    ∃ N : ℕ, ∀ n : ℤ, n < 0 → (HahnSeries.single (N : ℤ) (1 : A) * y).coeff n = 0 := by
-  rcases eq_or_ne y 0 with rfl | hy
-  · exact ⟨0, fun n _ => by rw [mul_zero, HahnSeries.coeff_zero]⟩
-  refine ⟨(-y.order).toNat, fun n hn => ?_⟩
-  rw [HahnSeries.coeff_single_mul, one_mul]
-  apply HahnSeries.coeff_eq_zero_of_lt_order
-  omega
-
-theorem exists_single_mul_coeff_neg_eq_zero₂ {A : Type*} [CommRing A] (a b : LaurentSeries A) :
-    ∃ N : ℕ, (∀ n : ℤ, n < 0 → (HahnSeries.single (N : ℤ) (1 : A) * a).coeff n = 0) ∧
-      (∀ n : ℤ, n < 0 → (HahnSeries.single (N : ℤ) (1 : A) * b).coeff n = 0) := by
-  obtain ⟨Na, ha⟩ := exists_single_mul_coeff_neg_eq_zero a
-  obtain ⟨Nb, hb⟩ := exists_single_mul_coeff_neg_eq_zero b
-  refine ⟨Na + Nb, fun n hn => ?_, fun n hn => ?_⟩
-  · rw [show ((Na + Nb : ℕ) : ℤ) = (Nb : ℤ) + (Na : ℤ) from by push_cast; ring,
-      ← show HahnSeries.single (Nb : ℤ) (1 : A) * HahnSeries.single (Na : ℤ) 1 = HahnSeries.single ((Nb : ℤ) + Na) 1 from by
-        rw [HahnSeries.single_mul_single, mul_one], mul_assoc, HahnSeries.coeff_single_mul, one_mul]
-    exact ha _ (by omega)
-  · rw [show ((Na + Nb : ℕ) : ℤ) = (Na : ℤ) + (Nb : ℤ) from by push_cast; ring,
-      ← show HahnSeries.single (Na : ℤ) (1 : A) * HahnSeries.single (Nb : ℤ) 1 = HahnSeries.single ((Na : ℤ) + Nb) 1 from by
-        rw [HahnSeries.single_mul_single, mul_one], mul_assoc, HahnSeries.coeff_single_mul, one_mul]
-    exact hb _ (by omega)
-
 section Main
 
 variable (p : ℕ) [hp : Fact p.Prime] (Γ : Subgroup SL(2, ℤ)) (hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ)))
-
-theorem laurent_of_powerSeries (x : LaurentSeries ℚ) (a a' : PowerSeries (↥(GaloisRep.ratLocalizedAt p)))
-    (ha' : a'.map (IsLocalRing.residue (↥(GaloisRep.ratLocalizedAt p))) ≠ 0)
-    (h : x * HahnSeries.ofPowerSeries ℤ ℚ (a'.map (algebraMap (↥(GaloisRep.ratLocalizedAt p)) ℚ)) = HahnSeries.ofPowerSeries ℤ ℚ (a.map (algebraMap (↥(GaloisRep.ratLocalizedAt p)) ℚ))) :
-    ∃ c b : LaurentSeries (↥(GaloisRep.ratLocalizedAt p)), coeffMap (GaloisRep.ratLocalizedAtResidue p) b ≠ 0 ∧
-      x * coeffMap (GaloisRep.ratLocalizedAt p).subtype b = coeffMap (GaloisRep.ratLocalizedAt p).subtype c := by
-  refine ⟨HahnSeries.ofPowerSeries ℤ (↥(GaloisRep.ratLocalizedAt p)) a, HahnSeries.ofPowerSeries ℤ (↥(GaloisRep.ratLocalizedAt p)) a', ?_, ?_⟩
-  · rw [coeffMap_ofPowerSeries]
-    intro h0
-    apply ha'
-    rw [map_residue_eq_zero_iff]
-    exact HahnSeries.ofPowerSeries_injective (h0.trans (map_zero _).symm)
-  · rw [coeffMap_ofPowerSeries, coeffMap_ofPowerSeries]
-    exact h
-
-theorem powerSeries_of_laurent (x : LaurentSeries ℚ) (c b : LaurentSeries (↥(GaloisRep.ratLocalizedAt p)))
-    (hb : coeffMap (GaloisRep.ratLocalizedAtResidue p) b ≠ 0)
-    (h : x * coeffMap (GaloisRep.ratLocalizedAt p).subtype b = coeffMap (GaloisRep.ratLocalizedAt p).subtype c) :
-    ∃ a a' : PowerSeries (↥(GaloisRep.ratLocalizedAt p)), a'.map (IsLocalRing.residue (↥(GaloisRep.ratLocalizedAt p))) ≠ 0 ∧
-      x * HahnSeries.ofPowerSeries ℤ ℚ (a'.map (algebraMap (↥(GaloisRep.ratLocalizedAt p)) ℚ)) = HahnSeries.ofPowerSeries ℤ ℚ (a.map (algebraMap (↥(GaloisRep.ratLocalizedAt p)) ℚ)) := by
-  obtain ⟨N, hc, hb'⟩ := exists_single_mul_coeff_neg_eq_zero₂ c b
-  obtain ⟨a, ha⟩ := exists_powerSeries_of_forall_coeff_neg_eq_zero _ hc
-  obtain ⟨a', ha'⟩ := exists_powerSeries_of_forall_coeff_neg_eq_zero _ hb'
-  refine ⟨a, a', ?_, ?_⟩
-  · rw [ne_eq, map_residue_eq_zero_iff]
-    intro h0
-    apply hb
-    have h1 : coeffMap (GaloisRep.ratLocalizedAtResidue p) (HahnSeries.single (N : ℤ) (1 : (↥(GaloisRep.ratLocalizedAt p))) * b) = 0 := by
-      rw [← ha', coeffMap_ofPowerSeries, h0, map_zero]
-    rw [map_mul, coeffMap_single, map_one] at h1
-    rcases mul_eq_zero.mp h1 with h2 | h2
-    · exact absurd h2 (by rw [HahnSeries.single_eq_zero_iff]; exact one_ne_zero)
-    · exact h2
-  · have e1 : HahnSeries.ofPowerSeries ℤ ℚ (a'.map (algebraMap (↥(GaloisRep.ratLocalizedAt p)) ℚ)) =
-        HahnSeries.single (N : ℤ) (1 : ℚ) * coeffMap (GaloisRep.ratLocalizedAt p).subtype b := by
-      rw [← coeffMap_ofPowerSeries, ha', map_mul, coeffMap_single, map_one]; rfl
-    have e2 : HahnSeries.ofPowerSeries ℤ ℚ (a.map (algebraMap (↥(GaloisRep.ratLocalizedAt p)) ℚ)) =
-        HahnSeries.single (N : ℤ) (1 : ℚ) * coeffMap (GaloisRep.ratLocalizedAt p).subtype c := by
-      rw [← coeffMap_ofPowerSeries, ha, map_mul, coeffMap_single, map_one]; rfl
-    rw [e1, e2, mul_left_comm, h]
 
 attribute [-instance] DivisionRing.toRatAlgebra in
 theorem main :

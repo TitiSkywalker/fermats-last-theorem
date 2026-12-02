@@ -93,11 +93,6 @@ theorem isUnit_algebraMap (v : Place K F) {c : K} (hc : c ≠ 0) :
   · ext; simp [hc]
   · ext; simp [hc]
 
-theorem ord_algebraMap (v : Place K F) (c : K) : v.ord (algebraMap K F c) = 0 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp
-  exact v.ord_coe_unit (isUnit_algebraMap v hc).unit
-
 theorem mem_maximalIdeal_of_ord_pos (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring)
     (h : 0 < v.ord f) :
     (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by

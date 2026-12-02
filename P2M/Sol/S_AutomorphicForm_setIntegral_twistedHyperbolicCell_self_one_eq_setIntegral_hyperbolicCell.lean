@@ -43,25 +43,6 @@ theorem sigmaAdelicAct_one (D : M4aHerbrand.IdeleGaloisDescent (𝓞 K) K K) (g 
   ext i j
   rfl
 
-theorem isCentralType_conj_iff (P : GL (Fin 2) K) (M : Matrix (Fin 2) (Fin 2) K) :
-    IsCentralType ((P : Matrix (Fin 2) (Fin 2) K) * M * ((P⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) ↔
-      IsCentralType M := by
-  have hPP : ((P⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) * (P : Matrix (Fin 2) (Fin 2) K) = 1 := by
-    rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-  have hPP' : (P : Matrix (Fin 2) (Fin 2) K) * ((P⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = 1 := by
-    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
-  constructor
-  · rintro ⟨c, hc⟩
-    refine ⟨c, ?_⟩
-    have : M = ((P⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) *
-        ((P : Matrix (Fin 2) (Fin 2) K) * M * ((P⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) *
-        (P : Matrix (Fin 2) (Fin 2) K) := by
-      rw [← mul_assoc, ← mul_assoc, hPP, one_mul, mul_assoc, hPP, mul_one]
-    rw [this, hc, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hPP]
-  · rintro ⟨c, hc⟩
-    refine ⟨c, ?_⟩
-    rw [hc, Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hPP']
-
 theorem isHyperbolicType_conj_iff (P : GL (Fin 2) K) (M : Matrix (Fin 2) (Fin 2) K) :
     IsHyperbolicType ((P : Matrix (Fin 2) (Fin 2) K) * M * ((P⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) ↔
       IsHyperbolicType M := by

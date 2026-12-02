@@ -73,17 +73,6 @@ theorem mem_kit {Φ₀ : Set (AdelicGL2 (𝓞 K) K)} {ξ : (⊤ : Subgroup (Adel
           (fun v => heckeGen (𝓞 K) K v) (adelicBox K)).ν unipotentGL2 φ ∧ Continuous φ :=
   ⟨h.1.1.1, ((isAutomorphicFnAt_fdPins_iff K Φ₀ ξ φ).1 h.1.1.1).2, h.1.1.2, h.2⟩
 
-theorem memLp_two_of_isAutomorphicFnAt {Φ₀ : Set (AdelicGL2 (𝓞 K) K)} {ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ}
-    {φ : AdelicGL2 (𝓞 K) K → ℂ}
-    (h : IsAutomorphicFnAt K (productionPinsOf K Φ₀ (fun M => principalLevel (𝓞 K) K M ⊓ finiteAdelicGL2Subgroup K)
-        (fun v => heckeGen (𝓞 K) K v) (adelicBox K)) ξ φ) :
-    MemLp φ 2 ((adelicGLHaar (Fin 2) (𝓞 K) K).restrict Φ₀) :=
-  ((isAutomorphicFnAt_fdPins_iff K Φ₀ ξ φ).1 h).2
-
-theorem integrable_mul_conj {μ : Measure (AdelicGL2 (𝓞 K) K)} {a c : AdelicGL2 (𝓞 K) K → ℂ}
-    (ha : MemLp a 2 μ) (hc : MemLp c 2 μ) : Integrable (fun g => a g * conj (c g)) μ :=
-  ha.integrable_mul hc.star
-
 end CuspMemberKit
 
 section

@@ -141,10 +141,6 @@ theorem coe_tameChar_apply [NeZero p] (hp : (p : L) ∉ A.nonunits) (hx : x ^ p 
     (σ : ↥(A.inertiaSubgroupIn K)) : ((tameChar A hp hx hx0 σ : Lˣ) : L) = σ.1 x / x :=
   rootsOfUnity.coe_mkOfPowEq _
 
-theorem apply_eq_tameChar_mul [NeZero p] (hp : (p : L) ∉ A.nonunits) (hx : x ^ p = algebraMap K L r) (hx0 : x ≠ 0)
-    (σ : ↥(A.inertiaSubgroupIn K)) : σ.1 x = ((tameChar A hp hx hx0 σ : Lˣ) : L) * x := by
-  rw [coe_tameChar_apply, div_mul_cancel₀ _ hx0]
-
 end Kummer
 
 end TameChar

@@ -312,9 +312,6 @@ noncomputable def emb (M : ℕ) : ↥(modularFunctionFieldFull M) →+* ↥(modu
   map_zero' := Subtype.ext (by simp)
   map_add' x y := Subtype.ext (by simp)
 
-theorem coe_emb (M : ℕ) (x : ↥(modularFunctionFieldFull M)) :
-    ((emb M x : ↥(modularFunctionFieldBar M)) : LaurentSeries (AlgebraicClosure ℚ)) = coeffEmb (AlgebraicClosure ℚ) (x : LaurentSeries ℚ) := rfl
-
 theorem emb_eq (M : ℕ) (x : ↥(modularFunctionFieldFull M)) :
     emb M x = ⟨coeffEmb (AlgebraicClosure ℚ) (x : LaurentSeries ℚ), coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) x.2⟩ := rfl
 

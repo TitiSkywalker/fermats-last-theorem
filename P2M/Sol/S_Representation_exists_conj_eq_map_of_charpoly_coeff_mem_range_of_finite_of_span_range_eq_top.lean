@@ -51,12 +51,6 @@ private theorem _root_.Matrix.charpolyRev_map (M : Matrix n n R) (f : R →+* S)
 
 p2m_alias "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix.charpolyRev_map" "Matrix.charpolyRev_map"
 
-theorem charpolyRev_map_eq_of_coeff_fixed (M : Matrix n n R) (σ : R →+* R)
-    (hfix : ∀ i, σ (M.charpolyRev.coeff i) = M.charpolyRev.coeff i) :
-    (M.map σ).charpolyRev = M.charpolyRev := by
-  rw [Matrix.charpolyRev_map]
-  exact Polynomial.ext fun i => by rw [coeff_map]; exact hfix i
-
 theorem charpoly_map_eq_of_coeff_fixed (M : Matrix n n R) (σ : R →+* R)
     (hfix : ∀ i, σ (M.charpoly.coeff i) = M.charpoly.coeff i) :
     (M.map σ).charpoly = M.charpoly := by
@@ -70,25 +64,6 @@ section Clause6121
 
 variable {k' : Type*} [CommRing k'] {n : Type*} [DecidableEq n] [Fintype n]
 variable {G : Type*} [Group G]
-
-def CharpolyCoeffsInSubfield (φ : G →* GeneralLinearGroup n k') (k : Subring k') : Prop :=
-  ∀ g : G, ∀ i : ℕ, ((φ g : Matrix n n k').charpolyRev.coeff i) ∈ k
-
-theorem charpolyCoeffsInSubfield_of_frobeniusCoverage
-    (φ : G →* GeneralLinearGroup n k') (k : Subring k') (S : Set G)
-    (hcov : ∀ g : G, ∃ s ∈ S, (φ g : Matrix n n k') = (φ s : Matrix n n k'))
-    (hS : ∀ s ∈ S, ∀ i : ℕ, ((φ s : Matrix n n k').charpolyRev.coeff i) ∈ k) :
-    CharpolyCoeffsInSubfield φ k := by
-  intro g i
-  obtain ⟨s, hs, heq⟩ := hcov g
-  rw [heq]
-  exact hS s hs i
-
-theorem charpolyRev_galoisTwist_eq_of_coeffsInSubfield
-    (φ : G →* GeneralLinearGroup n k') (k : Subring k')
-    (h : CharpolyCoeffsInSubfield φ k) (σ : k' →+* k') (hσ : ∀ x ∈ k, σ x = x) (g : G) :
-    ((φ g : Matrix n n k').map σ).charpolyRev = (φ g : Matrix n n k').charpolyRev :=
-  charpolyRev_map_eq_of_coeff_fixed _ σ (fun i => hσ _ (h g i))
 
 theorem charpoly_galoisTwist_eq_of_coeffsInSubfield
     (φ : G →* GeneralLinearGroup n k') (k : Subring k')
@@ -275,16 +250,6 @@ theorem noSchurIndex_of_descentConjugatorSupply (hsupply : DescentConjugatorSupp
   obtain ⟨Q, hQ⟩ := hsupply hconj
   exact noSchurIndex_of_conjugatorIntoSubring φ k Q hQ
 
-theorem subfieldDescentInputs_of_supply
-    (hBN : ∀ σ : k' →+* k', (∀ x ∈ k, σ x = x) →
-      (∀ g, ((φ g : Matrix n n k').map σ).charpoly = (φ g : Matrix n n k').charpoly) →
-      ∃ Q : GeneralLinearGroup n k', ∀ g,
-        (Q⁻¹ * φ g * Q : Matrix n n k') = (φ g : Matrix n n k').map σ)
-    (hsupply : DescentConjugatorSupply φ k) :
-    SubfieldDescentInputs φ k where
-  brauerNesbitt := hBN
-  noSchurIndex := noSchurIndex_of_descentConjugatorSupply φ k hsupply
-
 end Carrier
 p2m_reactivate "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Deformation P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix"
 
@@ -336,14 +301,6 @@ omit [FiniteDimensional K L] in
   show (g : Matrix n n L).map ((1 : L ≃ₐ[K] L) : L →+* L) = (g : Matrix n n L)
   ext i j; simp
 
-omit [FiniteDimensional K L] in
-theorem mapGLn_mul (σ τ : L ≃ₐ[K] L) (g : GeneralLinearGroup n L) :
-    mapGLn (σ * τ) g = mapGLn σ (mapGLn τ g) := by
-  apply Units.ext
-  show (g : Matrix n n L).map ((σ * τ : L ≃ₐ[K] L) : L →+* L) =
-    ((g : Matrix n n L).map ((τ : L ≃ₐ[K] L) : L →+* L)).map ((σ : L ≃ₐ[K] L) : L →+* L)
-  ext i j; simp
-
 def IsGLnCocycle (c : (L ≃ₐ[K] L) → GeneralLinearGroup n L) : Prop :=
   ∀ σ τ, c (σ * τ) = c σ * mapGLn σ (c τ)
 
@@ -357,14 +314,6 @@ theorem isGLnCocycle_one_eq_one {c : (L ≃ₐ[K] L) → GeneralLinearGroup n L}
   rw [mul_one, mapGLn_one] at h
   nth_rewrite 1 [← one_mul (c 1)] at h
   exact (mul_right_cancel h).symm
-
-omit [FiniteDimensional K L] in
-theorem IsGLnCoboundary.isGLnCocycle {c : (L ≃ₐ[K] L) → GeneralLinearGroup n L}
-    (hc : IsGLnCoboundary c) : IsGLnCocycle c := by
-  obtain ⟨B, hB⟩ := hc
-  intro σ τ
-  rw [hB, hB, hB, map_mul, map_inv, mapGLn_mul]
-  group
 
 end Cocycle
 p2m_reactivate "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Deformation P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.DeligneSerre"
@@ -600,11 +549,6 @@ theorem exists_isGLnCoboundary_of_isGLnCocycle
   rw [eq_mul_inv_iff_mul_eq]
   exact hmul
 
-theorem isGLnCocycle_iff_isGLnCoboundary
-    (c : (L ≃ₐ[K] L) → GeneralLinearGroup n L) :
-    IsGLnCocycle c ↔ IsGLnCoboundary c :=
-  ⟨exists_isGLnCoboundary_of_isGLnCocycle c, IsGLnCoboundary.isGLnCocycle⟩
-
 end Hilbert90
 p2m_reactivate "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Deformation P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.DeligneSerre"
 
@@ -670,38 +614,6 @@ private theorem scalarGL_mul_comm (μ : Lˣ) (Q : GeneralLinearGroup n L) :
   show ((μ : L) • (1 : Matrix n n L)) * (Q : Matrix n n L)
     = (Q : Matrix n n L) * ((μ : L) • (1 : Matrix n n L))
   rw [smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
-
-theorem glnTwistedNorm_scalarGL (σ : L →+* L) (d : ℕ) (μ : Lˣ) :
-    glnTwistedNorm (n := n) σ d (scalarGL μ)
-      = scalarGL (∏ k ∈ Finset.range d, (Units.map (σ : L →* L))^[k] μ) := by
-  induction d with
-  | zero => simp [scalarGL_one]
-  | succ d ih =>
-    rw [glnTwistedNorm_succ, Finset.prod_range_succ, ih, iterate_map_scalarGL, scalarGL_mul]
-
-theorem glnTwistedNorm_scalarAdjust (σ : L →+* L) (d : ℕ) (Q : GeneralLinearGroup n L)
-    (lam μ : Lˣ) (hQ : glnTwistedNorm σ d Q = scalarGL lam)
-    (hμ : ∏ k ∈ Finset.range d, (Units.map (σ : L →* L))^[k] μ = lam) :
-    glnTwistedNorm σ d (scalarGL μ⁻¹ * Q) = 1 := by
-
-  have hsplit : ∀ d, glnTwistedNorm σ d (scalarGL μ⁻¹ * Q)
-      = glnTwistedNorm (n := n) σ d (scalarGL μ⁻¹) * glnTwistedNorm σ d Q := by
-    intro e
-    induction e with
-    | zero => simp
-    | succ e ih =>
-      simp only [glnTwistedNorm_succ]
-      rw [ih, iterate_map_mul, mul_assoc, mul_assoc]
-      congr 1
-      rw [← mul_assoc, ← mul_assoc]
-      congr 1
-      rw [iterate_map_scalarGL, scalarGL_mul_comm]
-  rw [hsplit, glnTwistedNorm_scalarGL, hQ]
-  have hinv : (∏ k ∈ Finset.range d, (Units.map (σ : L →* L))^[k] μ⁻¹) = lam⁻¹ := by
-    rw [← hμ, ← Finset.prod_inv_distrib]
-    refine Finset.prod_congr rfl fun k _ => ?_
-    simp
-  rw [hinv, scalarGL_mul, inv_mul_cancel, scalarGL_one]
 
 end PGLnAdjust
 p2m_reactivate "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Deformation P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.DeligneSerre"
@@ -803,24 +715,6 @@ theorem exists_scalar_of_commute_span_top {S : Set (Matrix n n L)}
   obtain ⟨c, hc⟩ := hctr
   exact ⟨c, hc.symm⟩
 
-theorem exists_scalar_of_conjRep_eq (φ : G →* GeneralLinearGroup n L)
-    (hspan : Submodule.span L (Set.range fun g => (φ g : Matrix n n L)) = ⊤)
-    (Q Q' : GeneralLinearGroup n L)
-    (h : ∀ g, Q⁻¹ * φ g * Q = Q'⁻¹ * φ g * Q') :
-    ∃ c : Lˣ, Q' = GeneralLinearGroup.scalar n c * Q := by
-
-  have hcomm : ∀ g, (Q' * Q⁻¹) * φ g = φ g * (Q' * Q⁻¹) := fun g => by
-    calc Q' * Q⁻¹ * φ g
-        = Q' * (Q⁻¹ * φ g * Q) * Q⁻¹ := by group
-      _ = Q' * (Q'⁻¹ * φ g * Q') * Q⁻¹ := by rw [h g]
-      _ = φ g * (Q' * Q⁻¹) := by group
-
-  obtain ⟨c, hc⟩ := exists_scalar_of_commute_span_top hspan (Q' * Q⁻¹)
-    (fun X ⟨g, hg⟩ => hg ▸ by
-      have := congrArg Units.val (hcomm g).symm
-      simpa only [Units.val_mul] using this)
-  exact ⟨c, by rw [← hc]; group⟩
-
 end SchurUniqueness
 p2m_reactivate "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Deformation P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.DeligneSerre"
 
@@ -829,32 +723,6 @@ section PGLnCocycle
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 variable {n : Type*} [DecidableEq n] [Fintype n]
 variable {G : Type*} [Group G]
-
-def IsConjugatorFamily (φ : G →* GeneralLinearGroup n L)
-    (Q : (L ≃ₐ[K] L) → GeneralLinearGroup n L) : Prop :=
-  ∀ σ g, ((Q σ)⁻¹ * φ g * Q σ : Matrix n n L) = (φ g : Matrix n n L).map (σ : L →+* L)
-
-theorem isConjugatorFamily_gln {φ : G →* GeneralLinearGroup n L}
-    {Q : (L ≃ₐ[K] L) → GeneralLinearGroup n L} (hQ : IsConjugatorFamily φ Q) (σ : L ≃ₐ[K] L)
-    (g : G) : (Q σ)⁻¹ * φ g * Q σ = mapGLn σ (φ g) :=
-  Units.ext (hQ σ g)
-
-theorem conjugatorFamily_twoFactor (φ : G →* GeneralLinearGroup n L)
-    (Q : (L ≃ₐ[K] L) → GeneralLinearGroup n L) (hQ : IsConjugatorFamily φ Q) (σ τ : L ≃ₐ[K] L)
-    (g : G) :
-    (Q σ * mapGLn σ (Q τ))⁻¹ * φ g * (Q σ * mapGLn σ (Q τ)) = mapGLn (σ * τ) (φ g) := by
-  rw [mapGLn_mul, ← isConjugatorFamily_gln hQ τ g, map_mul, map_mul, map_inv,
-    ← isConjugatorFamily_gln hQ σ g]
-  group
-
-theorem exists_scalar_conjugatorCocycleDefect (φ : G →* GeneralLinearGroup n L)
-    (hspan : Submodule.span L (Set.range fun g => (φ g : Matrix n n L)) = ⊤)
-    (Q : (L ≃ₐ[K] L) → GeneralLinearGroup n L) (hQ : IsConjugatorFamily φ Q)
-    (σ τ : L ≃ₐ[K] L) :
-    ∃ c : Lˣ, Q (σ * τ) = GeneralLinearGroup.scalar n c * (Q σ * mapGLn σ (Q τ)) := by
-  refine exists_scalar_of_conjRep_eq φ hspan (Q σ * mapGLn σ (Q τ)) (Q (σ * τ)) (fun g => ?_)
-
-  rw [conjugatorFamily_twoFactor φ Q hQ σ τ g, isConjugatorFamily_gln hQ (σ * τ) g]
 
 end PGLnCocycle
 p2m_reactivate "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Deformation P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.DeligneSerre"
@@ -918,10 +786,6 @@ theorem trace_eq_of_charpoly_eq (A B : Matrix n n R) (h : A.charpoly = B.charpol
   rcases isEmpty_or_nonempty n with hn | hn
   · simp [Matrix.trace]
   · rw [Matrix.trace_eq_neg_charpoly_coeff, Matrix.trace_eq_neg_charpoly_coeff, h]
-
-theorem det_eq_of_charpoly_eq (A B : Matrix n n R) (h : A.charpoly = B.charpoly) :
-    A.det = B.det := by
-  rw [Matrix.det_eq_sign_charpoly_coeff, Matrix.det_eq_sign_charpoly_coeff, h]
 
 theorem trace_eq_of_forall_charpoly_eq {G : Type*} {k : Type*} [CommRing k]
     (ρ₁ ρ₂ : G → Matrix n n k)
@@ -1019,41 +883,6 @@ theorem exists_conj_eq_of_span_eq_top_of_charpoly_eq [Nonempty n]
   have hQval : (Q.val : Matrix n n k) = E := rfl
   have hQinv : ((Q⁻¹).val : Matrix n n k) = E' := rfl
   rw [hQval, hQinv, mul_assoc, ← hcomm, ← mul_assoc, hE'E, one_mul]
-
-theorem exists_conj_eq_of_span_eq_top_of_trace_eq' [Nonempty n]
-    (ρ₁ ρ₂ : G →* GL n k)
-    (hspan₁ : Submodule.span k (Set.range fun g => (ρ₁ g).val) = ⊤)
-    (hspan₂ : Submodule.span k (Set.range fun g => (ρ₂ g).val) = ⊤)
-    (htr : ∀ g, Matrix.trace ((ρ₁ g).val : Matrix n n k) = Matrix.trace (ρ₂ g).val) :
-    ∃ Q : GL n k, ∀ g, (Q⁻¹ * ρ₂ g * Q).val = (ρ₁ g).val := by
-  classical
-  have hspan₁' := span_range_matrixRepresentation_eq_top ρ₁ hspan₁
-  have hspan₂' := span_range_matrixRepresentation_eq_top ρ₂ hspan₂
-  have htr' : ∀ g, LinearMap.trace k (n → k) (matrixRepresentation ρ₁ g)
-      = LinearMap.trace k (n → k) (matrixRepresentation ρ₂ g) := fun g => by
-    rw [trace_matrixRepresentation', trace_matrixRepresentation', htr]
-  haveI : Nontrivial (n → k) := Function.nontrivial
-  obtain ⟨e, he⟩ := exists_linearEquiv_of_span_range_eq_top_of_trace_eq
-    (matrixRepresentation ρ₁) (matrixRepresentation ρ₂) hspan₁' hspan₂' htr'
-  set E : Matrix n n k := LinearMap.toMatrix' (e : (n → k) →ₗ[k] (n → k)) with hE
-  set E' : Matrix n n k := LinearMap.toMatrix' (e.symm : (n → k) →ₗ[k] (n → k)) with hE'
-  have hEE' : E * E' = 1 := by
-    rw [hE, hE', ← LinearMap.toMatrix'_comp]; simp [LinearMap.toMatrix'_id]
-  have hE'E : E' * E = 1 := by
-    rw [hE, hE', ← LinearMap.toMatrix'_comp]; simp [LinearMap.toMatrix'_id]
-  set Q : GL n k := ⟨E, E', hEE', hE'E⟩
-  refine ⟨Q, fun g => ?_⟩
-  have hcomm : E * (ρ₁ g).val = (ρ₂ g).val * E := by
-    have hcomp : (e : (n → k) →ₗ[k] (n → k)) ∘ₗ matrixRepresentation ρ₁ g
-        = matrixRepresentation ρ₂ g ∘ₗ (e : (n → k) →ₗ[k] (n → k)) :=
-      LinearMap.ext fun v => he g v
-    have := congrArg LinearMap.toMatrix' hcomp
-    rwa [LinearMap.toMatrix'_comp, LinearMap.toMatrix'_comp, matrixRepresentation_apply,
-      matrixRepresentation_apply, ← Matrix.toLin'_apply', LinearMap.toMatrix'_toLin',
-      ← Matrix.toLin'_apply', LinearMap.toMatrix'_toLin'] at this
-  show ((Q⁻¹).val * (ρ₂ g).val * Q.val : Matrix n n k) = (ρ₁ g).val
-  rw [show (Q.val : Matrix n n k) = E from rfl,
-    show ((Q⁻¹).val : Matrix n n k) = E' from rfl, mul_assoc, ← hcomm, ← mul_assoc, hE'E, one_mul]
 
 end BrauerNesbitt
 p2m_reactivate "P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Deformation P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.Matrix P2MW.S_Representation_exists_conj_eq_map_of_charpoly_coeff_mem_range_of_finite_of_span_range_eq_top.DeligneSerre"
@@ -1332,13 +1161,6 @@ noncomputable def cyclicConjugatorCocycle (σ₀ : L ≃ₐ[K] L)
     (L ≃ₐ[K] L) → GeneralLinearGroup n L :=
   fun τ => glnTwistedNorm ((σ₀ : L ≃ₐ[K] L) : L →+* L) (Classical.choose (hgen τ)) Q
 
-theorem cyclicConjugatorCocycle_apply (σ₀ : L ≃ₐ[K] L)
-    (hgen : ∀ τ : L ≃ₐ[K] L, ∃ a : ℕ, σ₀ ^ a = τ) (Q : GeneralLinearGroup n L)
-    (τ : L ≃ₐ[K] L) :
-    cyclicConjugatorCocycle σ₀ hgen Q τ
-      = glnTwistedNorm ((σ₀ : L ≃ₐ[K] L) : L →+* L) (Classical.choose (hgen τ)) Q :=
-  rfl
-
 theorem isGLnCocycle_cyclicConjugatorCocycle (σ₀ : L ≃ₐ[K] L)
     (hgen : ∀ τ : L ≃ₐ[K] L, ∃ a : ℕ, σ₀ ^ a = τ) (Q : GeneralLinearGroup n L)
     (hQnorm : glnTwistedNorm ((σ₀ : L ≃ₐ[K] L) : L →+* L) (orderOf σ₀) Q = 1) :
@@ -1598,29 +1420,6 @@ theorem brauerNesbittClause_of_finite_of_spanTop
   obtain ⟨Q, hQ⟩ := BrauerNesbitt.exists_conj_eq_galoisTwist_of_span_eq_top φ σ hσbij hspan
     hfixcoeff
   exact ⟨Q, fun g => by simpa only [Units.val_mul] using hQ g⟩
-
-theorem exists_isConjugatorCocycle_of_finite_of_spanTop
-    (φ : G →* GeneralLinearGroup n L)
-    (hspan : Submodule.span L (Set.range fun g => (φ g : Matrix n n L)) = ⊤)
-    (hcoeff : ∀ g i, (φ g : Matrix n n L).charpoly.coeff i ∈ (algebraMap K L).range) :
-    ∃ c : (L ≃ₐ[K] L) → GeneralLinearGroup n L, IsConjugatorCocycle φ c := by
-  obtain ⟨σ₀, hgen, hbij⟩ := exists_galGenerator_of_finite (K := K) (L := L)
-  have hσbij : Function.Bijective ⇑((σ₀ : L ≃ₐ[K] L) : L →+* L) := σ₀.bijective
-  have hfixcoeff : ∀ g i, ((σ₀ : L ≃ₐ[K] L) : L →+* L) ((φ g : Matrix n n L).charpoly.coeff i)
-      = (φ g : Matrix n n L).charpoly.coeff i := by
-    intro g i
-    obtain ⟨a, ha⟩ := hcoeff g i
-    rw [← ha]
-    exact σ₀.commutes a
-  obtain ⟨Q₁, hQ₁⟩ := BrauerNesbitt.exists_conj_eq_galoisTwist_of_span_eq_top φ
-    ((σ₀ : L ≃ₐ[K] L) : L →+* L) hσbij hspan hfixcoeff
-  have hconj : ∀ g, Q₁⁻¹ * φ g * Q₁
-      = Matrix.GeneralLinearGroup.map ((σ₀ : L ≃ₐ[K] L) : L →+* L) (φ g) := by
-    intro g
-    apply Units.ext
-    rw [coe_glnMap]
-    simpa only [Units.val_mul] using hQ₁ g
-  exact exists_isConjugatorCocycle_of_conjugator_at_generator σ₀ hgen hbij φ hspan Q₁ hconj
 
 theorem noSchurIndexClause_of_finite_of_spanTop
     (φ : G →* GeneralLinearGroup n L)

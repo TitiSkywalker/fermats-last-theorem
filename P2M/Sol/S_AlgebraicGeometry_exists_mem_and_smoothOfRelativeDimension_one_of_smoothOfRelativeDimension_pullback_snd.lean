@@ -83,44 +83,11 @@ theorem iso_hom_comp_sndLeg :
     pullback.lift_snd, Category.comp_id, pullbackRightPullbackFstIso_hom_snd,
     pullbackSymmetry_hom_comp_snd_assoc, pullbackRestrictIsoRestrict_inv_fst_assoc]
 
-theorem iso_hom_comp_fstLeg :
-    letI := algebraOfHom c U
-    (pullbackAffineOpenIsoSpecTensor c A U hU).hom
-        ≫ Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : Γ(X, U) →+* Γ(X, U) ⊗[R] A))
-      = ((fst c A) ∣_ U) ≫ hU.isoSpec.hom := by
-  letI := algebraOfHom c U
-  rw [pullbackAffineOpenIsoSpecTensor, ← pullbackSpecIso_inv_fst R Γ(X, U) A]
-  simp only [Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
-    pullback.lift_fst, pullbackRightPullbackFstIso_hom_fst_assoc, pullbackSymmetry_hom_comp_fst_assoc]
-  rfl
-
 omit [CommRing R] in
 theorem opens_ι_appTop_topIso_hom {Y : Scheme.{u}} (V : Y.Opens) :
     V.ι.appTop ≫ V.topIso.hom = Y.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op := by
   rw [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_hom]
   exact (Y.presheaf.map_comp _ _).symm.trans (congrArg Y.presheaf.map (Subsingleton.elim _ _))
-
-omit [CommRing R] in
-theorem topIso_morphismRestrict_appTop_topIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (W : Z.Opens) :
-    W.topIso.inv ≫ (g ∣_ W).appTop ≫ (g ⁻¹ᵁ W).topIso.hom = g.app W := by
-  simp only [Scheme.Opens.topIso_inv, eqToHom_op, TopologicalSpace.Opens.map_top,
-    Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE, morphismRestrict_appLE]
-  erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
-
-theorem sigma_tmul_one (s : Γ(X, U)) :
-    letI := algebraOfHom c U
-    sigma c A U hU (s ⊗ₜ[R] (1 : A)) = ((fst c A).app U).hom s := by
-  letI := algebraOfHom c U
-  rw [sigma_apply]
-  have hiL : s ⊗ₜ[R] (1 : A)
-      = (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : Γ(X, U) →+* Γ(X, U) ⊗[R] A)).hom s := rfl
-  rw [hiL, ← CommRingCat.comp_apply, ← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-    ← Category.assoc _ _ (((fst c A) ⁻¹ᵁ U).topIso.hom), ← Scheme.Hom.comp_appTop,
-    iso_hom_comp_fstLeg c A U hU, Scheme.Hom.comp_appTop, IsAffineOpen.isoSpec_hom_appTop]
-  have hΓ : (Scheme.ΓSpecIso (CommRingCat.of Γ(X, U))).inv ≫ (Scheme.ΓSpecIso Γ(X, U)).hom = 𝟙 _ :=
-    Iso.inv_hom_id _
-  simp only [← Category.assoc]
-  rw [hΓ, Category.id_comp, Category.assoc, topIso_morphismRestrict_appTop_topIso]
 
 theorem sigma_one_tmul (a : A) :
     letI := algebraOfHom c U
@@ -156,13 +123,6 @@ private def _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover.AffineBaseChange.
         Algebra.TensorProduct.comm_tmul, sigma_one_tmul, algebraMap_sndAlgebra])
 
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover.AffineBaseChange" "algEquiv"
-theorem algEquiv_one_tmul (s : Γ(X, U)) :
-    letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
-    algEquiv c A U hU ((1 : A) ⊗ₜ[R] s) = ((fst c A).app U).hom s := by
-  letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
-  show sigma c A U hU ((Algebra.TensorProduct.comm R A Γ(X, U)) ((1 : A) ⊗ₜ[R] s)) = _
-  rw [Algebra.TensorProduct.comm_tmul, sigma_tmul_one]
-
 end AffineBaseChange
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover
 
@@ -262,46 +222,6 @@ theorem comap_ΓSpecIso_inv_primeIdealOf_top (p : ↥(Spec (CommRingCat.of R))) 
 
 variable [Flat c] [LocallyOfFinitePresentation c]
 
-theorem mem_smoothLocus_of_smooth_snd (hsm : Smooth (snd c k)) (z : ↥(XA c k)) :
-    (fst c k).base z ∈ c.smoothLocus := by
-  classical
-  obtain ⟨V, hV, hyV, -⟩ := exists_isAffineOpen_mem_and_subset (show (fst c k).base z ∈ (⊤ : X.Opens) from trivial)
-  rw [Scheme.Hom.mem_smoothLocus, formallySmooth_stalkMap_iff ⊤ (isAffineOpen_top _) V hV le_top hyV]
-  letI instR' : Algebra Γ(Spec (.of R), ⊤) Γ(X, V) := (c.appLE ⊤ V le_top).hom.toAlgebra
-  change Algebra.IsSmoothAt Γ(Spec (.of R), ⊤) (hV.primeIdealOf ⟨_, hyV⟩).asIdeal
-
-  letI := algebraOfHom c V
-  have hbij : Function.Bijective (Scheme.ΓSpecIso (.of R)).inv.hom :=
-    (Scheme.ΓSpecIso (.of R)).commRingCatIsoToRingEquiv.symm.bijective
-  haveI : Module.Flat R Γ(X, V) := by
-    have h : ((Scheme.ΓSpecIso (.of R)).inv ≫ c.appLE ⊤ V le_top).hom.Flat := by
-      rw [CommRingCat.hom_comp]
-      exact RingHom.Flat.comp (RingHom.Flat.of_bijective hbij) (Flat.flat_appLE c (isAffineOpen_top _) hV le_top)
-    exact h
-  haveI : Algebra.FinitePresentation R Γ(X, V) := by
-    have h : ((Scheme.ΓSpecIso (.of R)).inv ≫ c.appLE ⊤ V le_top).hom.FinitePresentation := by
-      rw [CommRingCat.hom_comp]
-      exact RingHom.FinitePresentation.comp
-        (LocallyOfFinitePresentation.finitePresentation_appLE c (isAffineOpen_top _) hV le_top)
-        (RingHom.FinitePresentation.of_bijective hbij)
-    exact h
-  haveI : Algebra.Smooth k (k ⊗[R] Γ(X, V)) := smooth_tensor_of_smooth_snd c k V hV hsm
-
-  have hq : (hV.primeIdealOf ⟨_, hyV⟩).asIdeal.under R = RingHom.ker (algebraMap R k) := by
-    rw [Ideal.under_def, show algebraMap R Γ(X, V) = (c.appLE ⊤ V le_top).hom.comp (Scheme.ΓSpecIso (.of R)).inv.hom
-      from by rw [← CommRingCat.hom_comp]; rfl, ← Ideal.comap_comap, ← PrimeSpectrum.comap_asIdeal,
-      IsAffineOpen.comap_primeIdealOf_appLE ⊤ (isAffineOpen_top _) V hV le_top hyV,
-      comap_ΓSpecIso_inv_primeIdealOf_top, base_fst_asIdeal]
-  have hR : Algebra.IsSmoothAt R (hV.primeIdealOf ⟨_, hyV⟩).asIdeal :=
-    Algebra.isSmoothAt_of_smooth_tensorProduct_field _ hq
-
-  letI : Algebra R Γ(Spec (.of R), ⊤) := (Scheme.ΓSpecIso (.of R)).inv.hom.toAlgebra
-  haveI : IsScalarTower R Γ(Spec (.of R), ⊤) Γ(X, V) := IsScalarTower.of_algebraMap_eq (fun r => rfl)
-  haveI : Algebra.FormallyUnramified R Γ(Spec (.of R), ⊤) :=
-    Algebra.FormallyUnramified.of_surjective (Algebra.ofId R Γ(Spec (.of R), ⊤)) hbij.2
-  exact Algebra.FormallySmooth.of_restrictScalars R Γ(Spec (.of R), ⊤)
-    (Localization.AtPrime (hV.primeIdealOf ⟨_, hyV⟩).asIdeal)
-
 end AlgebraicGeometry.SmoothFibre
 p2m_reactivate "P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry.SmoothFibre"
 p2m_reactivate "P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry.SmoothFibre"
@@ -312,29 +232,6 @@ namespace SmoothFibre
 p2m_open "AlgebraicGeometry"
 
 p2m_open "AlgebraicGeometry P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry AlgebraicGeometry.Scheme.TwoAffineOpenCover P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry.Scheme.TwoAffineOpenCover P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry.Scheme.TwoAffineOpenCover.AffineBaseChange"
-
-theorem exists_mem_and_smooth_of_smooth_pullback_snd
-    {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    [Flat c] [LocallyOfFinitePresentation c]
-    {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-    (hsm : Smooth (pullback.snd c x)) :
-    ∀ y ∈ Set.range (pullback.fst c x).base, ∃ W : C.Opens, y ∈ W ∧ Smooth (W.ι ≫ c) := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective x
-  letI : Algebra R k := φ.hom.toAlgebra
-  rintro y ⟨z, rfl⟩
-  refine ⟨c.smoothLocus, mem_smoothLocus_of_smooth_snd c k hsm z, ?_⟩
-  rw [← Scheme.Hom.smoothLocus_eq_top_iff, ← Scheme.Hom.preimage_smoothLocus_eq, Scheme.Opens.ι_preimage_self]
-
-theorem mem_smoothLocus_of_smooth_pullback_snd
-    {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    [Flat c] [LocallyOfFinitePresentation c]
-    {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-    (hsm : Smooth (pullback.snd c x)) :
-    ∀ y ∈ Set.range (pullback.fst c x).base, y ∈ c.smoothLocus := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective x
-  letI : Algebra R k := φ.hom.toAlgebra
-  rintro y ⟨z, rfl⟩
-  exact mem_smoothLocus_of_smooth_snd c k hsm z
 
 end AlgebraicGeometry.SmoothFibre
 p2m_reactivate "P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry P2MW.S_AlgebraicGeometry_exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd.AlgebraicGeometry.SmoothFibre"
@@ -348,30 +245,6 @@ theorem Algebra.IsStandardSmooth.exists_isStandardSmoothOfRelativeDimension
     ∃ d : ℕ, Algebra.IsStandardSmoothOfRelativeDimension d R A := by
   obtain ⟨ι, σ, _, _, ⟨P⟩⟩ := Algebra.IsStandardSmooth.out (R := R) (S := A)
   exact ⟨P.dimension, P.isStandardSmoothOfRelativeDimension rfl⟩
-
-p2m_open_scoped "Algebra" in
-
-theorem Algebra.isStandardSmoothOfRelativeDimension_of_baseChange_localization
-    {R A k : Type u} [CommRing R] [CommRing A] [Algebra R A] [Algebra.IsStandardSmooth R A]
-    [Field k] [Algebra R k] (h : k ⊗[R] A) [Nontrivial (Localization.Away h)] (n : ℕ)
-    [Algebra.IsStandardSmoothOfRelativeDimension n k (Localization.Away h)] :
-    Algebra.IsStandardSmoothOfRelativeDimension n R A := by
-  obtain ⟨d, hd⟩ := Algebra.IsStandardSmooth.exists_isStandardSmoothOfRelativeDimension R A
-
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension d k (k ⊗[R] A) :=
-    Algebra.IsStandardSmoothOfRelativeDimension.baseChange d k
-  haveI : Algebra.IsStandardSmoothOfRelativeDimension 0 (k ⊗[R] A) (Localization.Away h) :=
-    Algebra.IsStandardSmoothOfRelativeDimension.localization_away h
-  haveI hd' : Algebra.IsStandardSmoothOfRelativeDimension (0 + d) k (Localization.Away h) :=
-    Algebra.IsStandardSmoothOfRelativeDimension.trans d 0 k (k ⊗[R] A) (Localization.Away h)
-  rw [zero_add] at hd'
-
-  have h1 := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := k) (S := Localization.Away h) n
-  have h2 := Algebra.IsStandardSmoothOfRelativeDimension.rank_kaehlerDifferential (R := k) (S := Localization.Away h) d
-  rw [h1] at h2
-  have : n = d := by exact_mod_cast h2
-  subst this
-  exact hd
 
 p2m_open_scoped "Algebra" in
 

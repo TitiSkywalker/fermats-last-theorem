@@ -182,13 +182,6 @@ theorem redM_ℓ_smul {A : Matrix (Fin 2) (Fin 2) ((Kv w))} (hA : IsInt w A)
     simp [Matrix.smul_apply]
   rw [this, map_mul, red_natCast_ℓ, zero_mul]
 
-theorem redM_smul {A : Matrix (Fin 2) (Fin 2) ((Kv w))} (hA : IsInt w A) {c : (Kv w)} (hc : c ∈ (Ov w)) :
-    redM w (c • A) (hA.smul w hc) = red w ⟨c, hc⟩ • redM w A hA := by
-  ext i j
-  simp only [redM_apply, Matrix.smul_apply, smul_eq_mul]
-  rw [← map_mul]
-  congr 1
-
 theorem exists_eq_ℓ_smul_of_redM_eq_zero {A : Matrix (Fin 2) (Fin 2) ((Kv w))} (hA : IsInt w A)
     (h : redM w A hA = 0) : ∃ B : Matrix (Fin 2) (Fin 2) ((Kv w)), IsInt w B ∧ A = ((ℓ w : ℕ) : (Kv w)) • B := by
   have key : ∀ i j, ∃ t : (Ov w), (⟨A i j, hA i j⟩ : (Ov w)) = (ℓ w : (Ov w)) * t := fun i j =>
@@ -603,35 +596,6 @@ theorem exists_tmul_add_mul (u : ℍ[ℚ, a, b] ⊗[ℚ] (Kv S.w)) (hu : u ∈ S
         ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] ((ℓ S.w : ℕ) : Kv S.w)) * t = 0 := by
       rw [← mul_add, neg_add_cancel, mul_zero]
     rw [Submodule.coe_neg, TensorProduct.neg_tmul, eq_neg_of_add_eq_zero_left h1, neg_add]
-
-theorem θbar_surjective : Function.Surjective S.θbar := by
-  classical
-  intro X
-  have hl : ∀ i j, ∃ c : Ov S.w, red S.w c = X i j := fun i j => red_surjective S.w _
-  choose M hM using hl
-  let MO : Matrix (Fin 2) (Fin 2) (Ov S.w) := Matrix.of fun i j => M i j
-  let A : Matrix (Fin 2) (Fin 2) (Kv S.w) := MO.map (algebraMap (Ov S.w) (Kv S.w))
-  have hAint : IsInt S.w A := isInt_map S.w MO
-  have hAred : redM S.w A hAint = X := by
-    rw [show redM S.w A hAint = MO.map (red S.w) from redM_map S.w MO]
-    ext i j; simp [MO, hM]
-  let u : ℍ[ℚ, a, b] ⊗[ℚ] (Kv S.w) := S.φw.symm ((S.h : Matrix (Fin 2) (Fin 2) (Kv S.w)) * A *
-    ((S.h⁻¹ : GL (Fin 2) (Kv S.w)) : Matrix (Fin 2) (Fin 2) (Kv S.w)))
-  have hframe : frame S.w S.φw S.h u = A := by
-    simp only [frame, u, RingEquiv.apply_symm_apply, mul_assoc, Units.inv_mul_cancel_left, Units.inv_mul, mul_one]
-  have hu : u ∈ Submodule.localBox S.R S.w := by rw [S.hRw, hframe]; exact hAint
-  obtain ⟨z, t, ht, hzt⟩ := S.exists_tmul_add_mul u hu
-  refine ⟨z, ?_⟩
-  have htint : IsInt S.w (frame S.w S.φw S.h t) := (S.hRw t).1 ht
-  have htint' : IsInt S.w (((ℓ S.w : ℕ) : Kv S.w) • frame S.w S.φw S.h t) := htint.smul S.w S.ℓK_mem
-  have hB : IsInt S.w (S.θK z + ((ℓ S.w : ℕ) : Kv S.w) • frame S.w S.φw S.h t) := (S.isInt_θK z).add S.w htint'
-  have e : A = S.θK z + ((ℓ S.w : ℕ) : Kv S.w) • frame S.w S.φw S.h t := by
-    rw [← hframe, hzt, frame_add, frame_one_tmul_mul S.w S.φw S.h S.hφw]; rfl
-  have h1 : redM S.w A hAint = redM S.w _ hB := redM_congr S.w hAint hB e
-  have h2 : redM S.w _ hB = redM S.w (S.θK z) (S.isInt_θK z) + redM S.w _ htint' := redM_add S.w _ _
-  have h3 : redM S.w _ htint' = 0 := redM_ℓ_smul S.w htint htint'
-  rw [← hAred, h1, h2, h3, add_zero]
-  rfl
 
 theorem φbar_surjective : Function.Surjective S.φbar := by
   classical

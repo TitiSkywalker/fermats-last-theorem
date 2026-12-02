@@ -79,12 +79,6 @@ theorem piv_dot {a b : F} (h : ¬ (a = 0 ∧ b = 0)) : (piv a b).1 * a + (piv a 
       intro hb; apply hle; simp [hb]
     simp [hb]
 
-theorem norm_piv_fst_le (a b : F) : ‖(piv a b).1‖ ≤ ‖a‖⁻¹ := by
-  unfold piv; split_ifs <;> simp
-
-theorem norm_piv_snd_le (a b : F) : ‖(piv a b).2‖ ≤ ‖b‖⁻¹ := by
-  unfold piv; split_ifs <;> simp
-
 theorem norm_piv_le_one {a b : F} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (h : ¬ (‖a‖ < 1 ∧ ‖b‖ < 1)) :
     ‖(piv a b).1‖ ≤ 1 ∧ ‖(piv a b).2‖ ≤ 1 := by
   unfold piv
@@ -221,19 +215,6 @@ theorem proj_mul (h g : Gp) : proj K (h * g) = act K h (proj K g) := by
   · funext i
     simp only [proj, act, Units.val_mul, Matrix.mul_apply, Matrix.mulVec, dotProduct]
   · simp only [proj, act, map_mul]
-
-theorem act_mul (h h' : Gp) (p : Xp) : act K (h * h') p = act K h (act K h' p) := by
-  refine Prod.ext ?_ ?_
-  · simp only [act, Units.val_mul, Matrix.mulVec_mulVec]
-  · simp only [act, map_mul, mul_assoc]
-
-theorem act_one (p : Xp) : act K 1 p = p := by
-  refine Prod.ext ?_ ?_
-  · simp only [act, Units.val_one, Matrix.one_mulVec]
-  · simp only [act, map_one, one_mul]
-
-theorem act_inv_act (h : Gp) (p : Xp) : act K h⁻¹ (act K h p) = p := by
-  rw [← act_mul, inv_mul_cancel, act_one]
 
 theorem eq_mul_unipotentGL2_of_proj_eq {g g' : Gp} (hgg : proj K g = proj K g') :
     g' = g * unipotentGL2 (((g⁻¹ * g' : Gp) : Matrix (Fin 2) (Fin 2) 𝔸) 0 1) := by
@@ -530,9 +511,6 @@ theorem measurable_units_val : Measurable fun u : (AdeleRing (𝓞 K) K)ˣ => (u
 
 theorem measurable_units_inv_val : Measurable fun u : (AdeleRing (𝓞 K) K)ˣ => ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸) :=
   (Units.continuous_val.comp continuous_inv).measurable
-
-theorem measurable_GL_val : Measurable fun g : Gp => ((g : Gp) : Matrix (Fin 2) (Fin 2) 𝔸) :=
-  Units.continuous_val.measurable
 
 theorem measurable_GL_entry (i j : Fin 2) : Measurable fun g : Gp => ((g : Gp) : Matrix (Fin 2) (Fin 2) 𝔸) i j :=
   (Units.continuous_val.matrix_elem i j).measurable

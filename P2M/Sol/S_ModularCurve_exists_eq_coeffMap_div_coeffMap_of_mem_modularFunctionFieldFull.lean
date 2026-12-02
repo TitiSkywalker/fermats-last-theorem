@@ -23,20 +23,6 @@ theorem qExpand_jq_mem_range (d : ℕ) [NeZero d] :
     qExpand ℚ d jq ∈ (coeffMap (Int.castRingHom ℚ)).range :=
   ⟨qExpand ℤ d (jqModC ℤ), by rw [jq_eq_coeffMap, qExpand_coeffMap]⟩
 
-theorem adjoin_jq_le_range {x : LaurentSeries ℚ} (hx : x ∈ Algebra.adjoin ℤ ({jq} : Set (LaurentSeries ℚ))) :
-    x ∈ (coeffMap (Int.castRingHom ℚ)).range := by
-  induction hx using Algebra.adjoin_induction with
-  | mem x hx =>
-    rw [Set.mem_singleton_iff] at hx
-    subst hx
-    have := qExpand_jq_mem_range 1
-    rwa [qExpand_one_apply] at this
-  | algebraMap r =>
-    refine ⟨(r : LaurentSeries ℤ), ?_⟩
-    rw [map_intCast, eq_intCast]
-  | add x y _ _ hx hy => exact add_mem hx hy
-  | mul x y _ _ hx hy => exact mul_mem hx hy
-
 end CuspDiscFR
 
 open ModularCurve in

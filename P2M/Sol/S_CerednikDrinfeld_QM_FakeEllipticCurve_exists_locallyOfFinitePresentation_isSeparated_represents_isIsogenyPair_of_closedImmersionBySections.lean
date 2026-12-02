@@ -428,12 +428,6 @@ theorem presIso_inv_snd {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ
     (presIso E E' gE hgE).inv ≫ E'.f = pullback.snd E.f (Spec.map (CommRingCat.ofHom (algebraMap S T))) := by
   rw [← cancel_epi (presIso E E' gE hgE).hom, Iso.hom_inv_id_assoc, presIso_hom_snd]
 
-theorem presIso_inv_fst {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-    (E : FakeEllipticCurve Λ N S) {T : Type} [CommRing T] [Algebra S T] (E' : FakeEllipticCurve Λ N T)
-    (gE : E'.A ⟶ E.A) (hgE : FakeEllipticCurve.IsPullbackVia (algebraMap S T) E E' gE) :
-    (presIso E E' gE hgE).inv ≫ gE = pullback.fst E.f (Spec.map (CommRingCat.ofHom (algebraMap S T))) := by
-  rw [← cancel_epi (presIso E E' gE hgE).hom, Iso.hom_inv_id_assoc, presIso_hom_fst]
-
 theorem trh_over {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
     (E A : FakeEllipticCurve Λ N S) {T : Type} [CommRing T] [Algebra S T] (E' A' : FakeEllipticCurve Λ N T)
     (gE : E'.A ⟶ E.A) (hgE : FakeEllipticCurve.IsPullbackVia (algebraMap S T) E E' gE)

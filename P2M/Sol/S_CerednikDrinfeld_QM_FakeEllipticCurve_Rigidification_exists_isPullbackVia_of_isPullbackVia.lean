@@ -18,12 +18,6 @@ universe u
 variable {R : Type u} [CommRing R] {A A' A'' : Scheme.{u}}
   {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)} {f'' : A'' ⟶ Spec (CommRingCat.of R)}
 
-theorem mapPt_mapPt (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
-    (h : (φ ≫ ψ) ≫ f'' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
-    mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) h P := by
-  apply Subtype.ext
-  simp only [mapPt_coe, Category.assoc]
-
 variable (L : GoodReductionJacobian.RelativeGroupLaw R f)
 
 theorem mul_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (ht : t = t')

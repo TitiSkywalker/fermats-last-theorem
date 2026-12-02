@@ -16,17 +16,11 @@ variable {k : Type} [CommRing k] {H : Type} [Group H] {D : Type} [Group D] (π :
 
 def homAdd {V W : Rep.{0} k D} (χ : V ⟶ W) : V →+ W := χ.hom.toLinearMap.toAddMonoidHom
 
-lemma homAdd_apply {V W : Rep.{0} k D} (χ : V ⟶ W) (v : V) : homAdd χ v = χ.hom v := rfl
-
 def homOfLinear {V W : Rep.{0} k D} (L : V →ₗ[k] W) (hL : ∀ (d : D) (v : V), L (V.ρ d v) = W.ρ d (L v)) : V ⟶ W :=
   Rep.ofHom ⟨L, fun d => LinearMap.ext (hL d)⟩
 
-lemma homOfLinear_hom_apply {V W : Rep.{0} k D} (L : V →ₗ[k] W) (hL : ∀ (d : D) (v : V), L (V.ρ d v) = W.ρ d (L v)) (v : V) :
-    (homOfLinear L hL).hom v = L v := rfl
-
 def ev (ψ : (ihom (Rep.res π P)).obj A) : P →+ A := LinearMap.toAddMonoidHom (show P →ₗ[k] A from ψ)
 
-lemma ev_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ + ψ') x = ev π ψ x + ev π ψ' x := rfl
 lemma ev_sub (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ - ψ') x = ev π ψ x - ev π ψ' x := rfl
 
 noncomputable def cob (ψ : (ihom (Rep.res π P)).obj A) (h : H) : P →+ A := ev π ((d₀₁ ((ihom (Rep.res π P)).obj A)).hom ψ h)
@@ -36,9 +30,6 @@ lemma cob_apply (ψ : (ihom (Rep.res π P)).obj A) (h : H) (x : P) :
   change ev π (((ihom (Rep.res π P)).obj A).ρ h ψ - ψ) x = _
   rw [ev_sub]
   congr 1
-
-lemma cob_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (h : H) (x : P) : cob π (ψ + ψ') h x = cob π ψ h x + cob π ψ' h x := by
-  simp only [cob, map_add, Pi.add_apply, ev_add]
 
 lemma cob_sub (ψ ψ' : (ihom (Rep.res π P)).obj A) (h : H) (x : P) : cob π (ψ - ψ') h x = cob π ψ h x - cob π ψ' h x := by
   simp only [cob, map_sub, Pi.sub_apply, ev_sub]
@@ -119,18 +110,6 @@ lemma mem_cocycles₁_of_forall_κ (ψ : (ihom (Rep.res π P)).obj A) (n : H →
   simp only [cob_apply, map_mul, mul_inv_rev, Module.End.mul_apply, map_sub]
   abel
 
-include hg hκ hκeq in
-
-lemma sub_mem_coboundaries₁ (ψ ψ' : (ihom (Rep.res π P)).obj A) (n n' : H → M)
-    (hn : ∀ (h : H) (x : P), κ (g.hom x) (n h) = cob π ψ h x) (hn' : ∀ (h : H) (x : P), κ (g.hom x) (n' h) = cob π ψ' h x)
-    (m₀ : M) (hm₀ : ∀ x : P, κ (g.hom x) m₀ = ev π (ψ - ψ') x) : n - n' ∈ coboundaries₁ M := by
-  refine ⟨m₀, funext fun h => ?_⟩
-  apply κ_inj κ hκ
-  intro b
-  obtain ⟨x, rfl⟩ := hg b
-  rw [d₀₁_hom_apply, Pi.sub_apply, map_sub, map_sub, hn, hn', κ_ρ π κ hκeq, ← Rep.hom_comm_apply g, hm₀, hm₀, ← cob_sub,
-    cob_apply]
-
 include hιeq in
 
 lemma cob_eq_zero_of_hom (χ : P ⟶ X) (ψ : (ihom (Rep.res π P)).obj A) (hψ : ∀ x : P, ev π ψ x = ι (χ.hom x)) (h : H) (x : P) :
@@ -161,10 +140,6 @@ def toIntLinearMapOfModules {V W : Type} [AddCommGroup V] [AddCommGroup W] (inst
     letI := instV
     letI := instW
     exact map_intCast_smul u ℤ ℤ c m)
-
-theorem toIntLinearMapOfModules_apply {V W : Type} [AddCommGroup V] [AddCommGroup W] (instV : Module ℤ V) (instW : Module ℤ W)
-    (u : V →+ W) (m : V) : @DFunLike.coe _ _ _ (@LinearMap.instFunLike ℤ ℤ V W _ _ _ _ instV instW (RingHom.id ℤ))
-      (toIntLinearMapOfModules instV instW u) m = u m := rfl
 
 end LB1EX
 

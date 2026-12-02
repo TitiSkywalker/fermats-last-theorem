@@ -437,11 +437,6 @@ theorem locIsoOnBase_trans {M M' M'' : Y.Modules} (h₁ : LocIsoOnBase q M M') (
   obtain ⟨U₂, hs₂, ⟨e₂⟩⟩ := h₂ s
   refine ⟨U₁ ⊓ U₂, ⟨hs₁, hs₂⟩, ⟨restrictIso (preimage_mono q inf_le_left) e₁ ≪≫ restrictIso (preimage_mono q inf_le_right) e₂⟩⟩
 
-theorem locIsoOnBase_symm {M M' : Y.Modules} (h : LocIsoOnBase q M M') : LocIsoOnBase q M' M := by
-  intro s
-  obtain ⟨U, hs, ⟨e⟩⟩ := h s
-  exact ⟨U, hs, ⟨e.symm⟩⟩
-
 theorem locIsoOnBase_tensor {M M' N N' : Y.Modules} (h : LocIsoOnBase q M N) (h' : LocIsoOnBase q M' N') :
     LocIsoOnBase q (M ⊗ M') (N ⊗ N') := by
   intro s

@@ -38,12 +38,6 @@ section General
 
 variable {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-theorem nsmulPt_eq_nsmul (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
-    (n : ℕ) (P : SchemeHomOver t f) : nsmulPt L t n P = L.nsmul t n P := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ← ih]; rfl
-
 theorem mul_val_congr (L : RelativeGroupLaw R f) {T : Scheme.{0}} {u u' : T ⟶ Spec (CommRingCat.of R)}
     (h : u = u') (P Q : SchemeHomOver u f) :
     (L.mul u P Q).1 = (L.mul u' ⟨P.1, by rw [← h]; exact P.2⟩ ⟨Q.1, by rw [← h]; exact Q.2⟩).1 := by
@@ -91,12 +85,6 @@ theorem bwd_fwd (P : SchemeHomOver (tΩ Ω) E.f) : bwd E₀ E g hg (fwd E₀ E g
   · simp only [bwd, fwd_coe, IsPullback.lift_fst]
   · simp only [bwd, IsPullback.lift_snd]; exact P.2.symm
 
-def ptEquiv : SchemeHomOver (tΩ Ω) E.f ≃ SchemeHomOver (tK K Ω) E₀.f where
-  toFun := fwd E₀ E g hg
-  invFun := bwd E₀ E g hg
-  left_inv := bwd_fwd E₀ E g hg
-  right_inv := fwd_bwd E₀ E g hg
-
 variable
   (hmul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of Ω)) (P Q : SchemeHomOver t' E.f),
     (E.L.mul t' P Q).1 ≫ g =
@@ -130,22 +118,7 @@ def algPointsEquiv : E.L.AlgPoints E.comm Ω ≃+ E₀.L.AlgPoints E₀.comm Ω 
     rw [RelativeGroupLaw.AlgPoints.toPoint_add]
     exact fwd_mul E₀ E g hg hmul _ _
 
-theorem toPoint_algPointsEquiv (x : E.L.AlgPoints E.comm Ω) :
-    RelativeGroupLaw.AlgPoints.toPoint (algPointsEquiv E₀ E g hg hmul x) =
-      fwd E₀ E g hg (RelativeGroupLaw.AlgPoints.toPoint x) := rfl
-
-theorem toPoint_algPointsEquiv_coe (x : E.L.AlgPoints E.comm Ω) :
-    (RelativeGroupLaw.AlgPoints.toPoint (algPointsEquiv E₀ E g hg hmul x)).1 =
-      (RelativeGroupLaw.AlgPoints.toPoint x).1 ≫ g := rfl
-
 variable (hact : ∀ x : ↥Λ, E.act x ≫ g = g ≫ E₀.act x)
-
-include hact in
-
-theorem fwd_pushPt (m : ↥Λ) (P : SchemeHomOver (tΩ Ω) E.f) :
-    fwd E₀ E g hg (pushPt (E.act m) (E.act_over m) P) = pushPt (E₀.act m) (E₀.act_over m) (fwd E₀ E g hg P) := by
-  apply Subtype.ext
-  simp only [fwd_coe, mapPt_coe, Category.assoc, hact m]
 
 end Transport
 

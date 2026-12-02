@@ -184,24 +184,6 @@ theorem eisProj_idem (h : Tower p te) (x : _root_.TateModule 2 (JZero p)) :
     eisProj h (eisProj h x) = eisProj h x :=
   eisProj_eq_self h _ (isEis_eisProj h x)
 
-theorem eisProj_comm_tateHeckeRep (h : Tower p te) (t : HeckeAlg) (x : _root_.TateModule 2 (JZero p)) :
-    letI := heckeModuleBar p
-    eisProj h (tateHeckeRep 2 (JZero p) t x) = tateHeckeRep 2 (JZero p) t (eisProj h x) := by
-  letI := heckeModuleBar p
-  refine Subtype.ext (funext fun n => ?_)
-  rw [eisProj_apply, coe_tateHeckeRep_apply_apply, coe_tateHeckeRep_apply_apply, eisProj_apply,
-    ← mul_smul, ← mul_smul, mul_comm]
-
-theorem eisProj_comm_rep (h : Tower p te)
-    [letI := heckeModuleBar p; SMulCommClass (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) HeckeAlg (JZero p)]
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : _root_.TateModule 2 (JZero p)) :
-    eisProj h (_root_.TateModule.rep 2 (JZero p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) σ x) =
-      _root_.TateModule.rep 2 (JZero p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) σ (eisProj h x) := by
-  letI := heckeModuleBar p
-  haveI : SMulCommClass HeckeAlg (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (JZero p) := SMulCommClass.symm _ _ _
-  refine Subtype.ext (funext fun n => ?_)
-  rw [eisProj_apply, _root_.TateModule.rep_apply, _root_.TateModule.rep_apply, eisProj_apply, smul_comm]
-
 theorem exists_linearMap_eq_smul {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M]
     [NoZeroSMulDivisors R M] (c : R) (hc : c ≠ 0) (D : M →ₗ[R] M)
     (h : ∀ x : M, ∃ y : M, D x = c • y) : ∃ F : M →ₗ[R] M, D = c • F := by
@@ -363,35 +345,6 @@ theorem equivPi_apply_eq_mk (a : A) (I : MaximalSpectrum A) :
   rw [AlgEquiv.commutes]
   rfl
 
-theorem exists_isIdempotentElem_and_span_singleton_eq (a : A) :
-    ∃ e : A, IsIdempotentElem e ∧ Ideal.span {a} = Ideal.span {e} := by
-  classical
-
-  have hreg : ∀ I : MaximalSpectrum A, ∃ y : A ⧸ I.asIdeal, equivPi A a I * y * equivPi A a I = equivPi A a I := by
-    intro I
-    letI : Field (A ⧸ I.asIdeal) := Ideal.Quotient.field I.asIdeal
-    by_cases h0 : equivPi A a I = 0
-    · exact ⟨0, by simp [h0]⟩
-    · exact ⟨(equivPi A a I)⁻¹, by rw [mul_inv_cancel₀ h0, one_mul]⟩
-  choose y hy using hreg
-  let x : A := (equivPi A).symm y
-  have hx : a * x * a = a := by
-    apply (equivPi A).injective
-    funext I
-    rw [map_mul, map_mul]
-    change equivPi A a I * (equivPi A ((equivPi A).symm y)) I * equivPi A a I = equivPi A a I
-    rw [AlgEquiv.apply_symm_apply]
-    exact hy I
-  refine ⟨a * x, ?_, ?_⟩
-  ·
-    change a * x * (a * x) = a * x
-    rw [← mul_assoc, hx]
-  · apply le_antisymm
-    · rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_span_singleton']
-      exact ⟨a, by rw [← mul_assoc, mul_right_comm, hx]⟩
-    · rw [Ideal.span_singleton_le_iff_mem, Ideal.mem_span_singleton']
-      exact ⟨x, by rw [mul_comm]⟩
-
 theorem exists_isIdempotentElem_notMem_and_forall_mem (𝔪 : MaximalSpectrum A) :
     ∃ e : A, IsIdempotentElem e ∧ e ∉ 𝔪.asIdeal ∧ ∀ 𝔪' : MaximalSpectrum A, 𝔪' ≠ 𝔪 → e ∈ 𝔪'.asIdeal := by
   classical
@@ -482,44 +435,6 @@ theorem rationalGaloisRep_smul_comm
       rw [Module.End.mul_apply, Module.End.mul_apply, hg, hg']
 
 end withModule
-
-theorem eisensteinTorsionBar_mono {M M' : ℕ} (h : M ≤ M') :
-    haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-    eisensteinTorsionBar p 2 M ≤ eisensteinTorsionBar p 2 M' := by
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  letI := heckeModuleBar p
-  intro x hx
-  exact Submodule.torsionBySet_le_torsionBySet_of_subset (Ideal.pow_le_pow_right h) hx
-
-theorem isEis_of_mem_adjoin {α : Module.End ℤ_[2] (_root_.TateModule 2 (JZero p))}
-    (hα : letI := heckeModuleBar p
-      α ∈ Algebra.adjoin ℤ_[2] (Set.range fun t : HeckeAlg => tateHeckeRep 2 (JZero p) t))
-    {x : _root_.TateModule 2 (JZero p)} (hx : IsEis p x) : IsEis p (α x) := by
-  letI := heckeModuleBar p
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  induction hα using Algebra.adjoin_induction generalizing x with
-  | mem g hg =>
-      obtain ⟨t, rfl⟩ := hg
-      intro n
-      obtain ⟨M, hM⟩ := hx n
-      exact ⟨M, by rw [coe_tateHeckeRep_apply_apply]; exact Submodule.smul_mem _ t hM⟩
-  | algebraMap r =>
-      intro n
-      obtain ⟨M, hM⟩ := hx n
-      refine ⟨M, ?_⟩
-      rw [Module.algebraMap_end_apply, _root_.TateModule.smul_apply]
-      exact AddSubgroup.zsmul_mem _ hM _
-  | add g g' _ _ hg hg' =>
-      intro n
-      obtain ⟨M, hM⟩ := hg hx n
-      obtain ⟨M', hM'⟩ := hg' hx n
-      refine ⟨max M M', ?_⟩
-      rw [LinearMap.add_apply, _root_.TateModule.coe_add, Pi.add_apply]
-      exact AddSubgroup.add_mem _ (eisensteinTorsionBar_mono p (le_max_left M M') hM)
-        (eisensteinTorsionBar_mono p (le_max_right M M') hM')
-  | mul g g' _ _ hg hg' =>
-      intro n
-      exact hg (hg' hx) n
 
 end ModularCurve.NonTriv
 

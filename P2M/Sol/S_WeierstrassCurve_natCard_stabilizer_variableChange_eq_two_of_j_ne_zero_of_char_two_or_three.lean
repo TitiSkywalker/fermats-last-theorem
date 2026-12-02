@@ -15,9 +15,6 @@ def ofUnit (u : Fˣ) : VariableChange F := ⟨u, 0, 0, 0⟩
 @[scoped simp] lemma ofUnit_s (u : Fˣ) : (ofUnit u).s = 0 := rfl
 @[scoped simp] lemma ofUnit_t (u : Fˣ) : (ofUnit u).t = 0 := rfl
 
-lemma ofUnit_one : (ofUnit 1 : VariableChange F) = 1 := by
-  rw [VariableChange.one_def]; rfl
-
 lemma mem_stab_iff (C : VariableChange F) (W : WeierstrassCurve F) :
     C ∈ MulAction.stabilizer (VariableChange F) W ↔ C • W = W :=
   MulAction.mem_stabilizer_iff

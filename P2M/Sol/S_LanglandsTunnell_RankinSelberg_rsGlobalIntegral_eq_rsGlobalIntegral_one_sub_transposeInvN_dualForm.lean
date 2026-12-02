@@ -46,9 +46,6 @@ theorem coe_tauCME_toHomeomorph : ⇑tauCME.toHomeomorph = (transposeInvN (Fin 2
 
 noncomputable def tauME : G2 ≃ᵐ G2 := tauCME.toHomeomorph.toMeasurableEquiv
 
-theorem coe_tauME : ⇑tauME = (transposeInvN (Fin 2) : G2 → G2) := rfl
-theorem coe_tauME_symm : ⇑tauME.symm = (transposeInvN (Fin 2) : G2 → G2) := rfl
-
 scoped instance isHaarMeasure_adelicGLHaar' : (NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ).IsHaarMeasure :=
   NumberField.AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ
 

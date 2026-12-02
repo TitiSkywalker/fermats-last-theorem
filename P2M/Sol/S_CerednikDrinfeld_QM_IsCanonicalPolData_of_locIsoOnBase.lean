@@ -21,10 +21,6 @@ namespace Z3Body
 
 variable {S : Type u} [CommRing S]
 
-theorem locIsoOnBase_of_iso {S' : Type u} [CommRing S'] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of S'))
-    {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' :=
-  fun _ => ⟨⊤, trivial, ⟨(Scheme.Modules.pullback _).mapIso e⟩⟩
-
 noncomputable def dualIso {X : Scheme.{u}} {M M' : X.Modules} (e : M ≅ M') :
     Scheme.Modules.dual M ≅ Scheme.Modules.dual M' :=
   ((MonoidalClosed.internalHom (C := X.Modules)).mapIso e.op.symm).app (𝟙_ X.Modules)

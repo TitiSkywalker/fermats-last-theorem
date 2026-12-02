@@ -22,9 +22,6 @@ variable {F : Type*} [Field F] [Algebra ℂ F] [TopologicalSpace (Place ℂ F)]
 
 private def _root_.AlgebraicCurve.Cell.U (C : Cell F) : Set ℂ := C.ζ.target
 p2m_export "AlgebraicCurve.Cell" "U"
-theorem hU (C : Cell F) : IsOpen C.U := C.ζ.open_target
-theorem hKU (C : Cell F) : C.R.K ⊆ C.U := C.hKt
-theorem hUt (C : Cell F) : C.U ⊆ C.ζ.target := fun _ h => h
 end AlgebraicCurve.Cell
 
 section Part_coeff

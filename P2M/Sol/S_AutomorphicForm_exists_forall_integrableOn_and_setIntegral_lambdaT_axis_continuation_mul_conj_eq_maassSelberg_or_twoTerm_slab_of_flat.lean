@@ -40,18 +40,6 @@ attribute [local instance] NumberField.AdelicHaar.borelSpace_glBorel
 noncomputable section
 namespace UnitAux
 
-theorem eq_zero_of_continuousAt_of_norm_le_mul_abs_sub {N : ℝ → ℂ} {t M : ℝ}
-    (hN : ContinuousAt N t) (hle : ∀ᶠ t' in nhdsWithin t {t}ᶜ, ‖N t'‖ ≤ M * |t' - t|) : N t = 0 := by
-  have h1 : Filter.Tendsto (fun t' => ‖N t'‖) (nhdsWithin t {t}ᶜ) (nhds ‖N t‖) :=
-    (hN.norm.tendsto).mono_left nhdsWithin_le_nhds
-  have h2 : Filter.Tendsto (fun t' : ℝ => M * |t' - t|) (nhdsWithin t {t}ᶜ) (nhds 0) := by
-    have : Filter.Tendsto (fun t' : ℝ => M * |t' - t|) (nhds t) (nhds (M * |t - t|)) :=
-      ((continuous_const.mul ((continuous_id.sub continuous_const).abs)).tendsto t)
-    rw [sub_self, abs_zero, mul_zero] at this
-    exact this.mono_left nhdsWithin_le_nhds
-  have h3 : ‖N t‖ ≤ 0 := le_of_tendsto_of_tendsto h1 h2 hle
-  exact norm_le_zero_iff.mp h3
-
 theorem continuous_integral_of_continuous {Y : Type*} [TopologicalSpace Y] [CompactSpace Y] [MeasurableSpace Y]
     [OpensMeasurableSpace Y] (μ : MeasureTheory.Measure Y) [MeasureTheory.IsFiniteMeasure μ]
     {f : ℝ → Y → ℂ} (hf : Continuous fun p : ℝ × Y => f p.1 p.2) :

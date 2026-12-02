@@ -26,9 +26,6 @@ theorem pair_add_left (y y' ℓ : logSpace K) : pair K (y + y') ℓ = pair K y �
 theorem pair_neg_left (y ℓ : logSpace K) : pair K (-y) ℓ = -pair K y ℓ := by
   simp only [pair, Pi.neg_apply, neg_mul, Finset.sum_neg_distrib]
 
-theorem pair_sub_left (y y' ℓ : logSpace K) : pair K (y - y') ℓ = pair K y ℓ - pair K y' ℓ := by
-  simp only [pair, Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]
-
 theorem pair_add_right (y ℓ ℓ' : logSpace K) : pair K y (ℓ + ℓ') = pair K y ℓ + pair K y ℓ' := by
   simp only [pair, Pi.add_apply, mul_add, Finset.sum_add_distrib]
 

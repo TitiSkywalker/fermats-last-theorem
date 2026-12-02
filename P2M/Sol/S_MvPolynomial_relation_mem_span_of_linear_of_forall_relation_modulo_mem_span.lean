@@ -149,14 +149,6 @@ theorem exists_eq_sum_X_mul (k : ℕ) (g : MvPolynomial (Fin (n + 1)) K) (hg : g
       rw [smul_eq_C_mul, Finset.mul_sum]
       exact Finset.sum_congr rfl fun i _ => by rw [mul_left_comm]
 
-theorem mem_of_forall_mem (I : Ideal (MvPolynomial (Fin (n + 1)) K)) {m : ℕ}
-    (h : ∀ f : MvPolynomial (Fin (n + 1)) K, f.IsHomogeneous m → f ∈ I) :
-    ∀ (j : ℕ) (f : MvPolynomial (Fin (n + 1)) K), f.IsHomogeneous (m + j) → f ∈ I
-  | 0, f, hf => h f hf
-  | j + 1, f, hf => by
-      obtain ⟨q, hq, rfl⟩ := exists_eq_sum_X_mul (m + j) f hf
-      exact I.sum_mem fun i _ => I.mul_mem_left _ (mem_of_forall_mem I h j (q i) (hq i))
-
 theorem sum_mul_mem_span {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     (c : Fin g → MvPolynomial (Fin (n + 1)) K) : ∑ i, c i * F i ∈ Ideal.span (Set.range F) :=
   Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, rfl⟩)
@@ -169,9 +161,6 @@ noncomputable def ev {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K) :
   map_smul' r v := by
     rw [RingHom.id_apply, smul_eq_mul, Finset.mul_sum]
     exact Finset.sum_congr rfl fun i _ => by rw [Pi.smul_apply, smul_eq_mul, mul_assoc]
-
-theorem ev_apply {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K) (v : Fin g → MvPolynomial (Fin (n + 1)) K) :
-    ev F v = ∑ i, v i * F i := rfl
 
 theorem ev_eq_zero_of_mem_span {g : ℕ} (F : Fin g → MvPolynomial (Fin (n + 1)) K)
     {v : Fin g → MvPolynomial (Fin (n + 1)) K}

@@ -28,11 +28,6 @@ def restrictAction {G : Type} [Group G] {A K : Type} [CommRing A] [Field K] [Alg
   smul_one g := Subtype.ext (smul_one g)
   smul_mul g a b := Subtype.ext (MulSemiringAction.smul_mul g (a : K) (b : K))
 
-theorem restrictAction_smul_coe {G : Type} [Group G] {A K : Type} [CommRing A] [Field K] [Algebra A K] [MulSemiringAction G K]
-    (B : Subalgebra A K) (hstab : ∀ (g : G) (b : K), b ∈ B → g • b ∈ B) (g : G) (b : ↥B) :
-    letI := restrictAction B hstab
-    ((g • b : ↥B) : K) = g • (b : K) := rfl
-
 theorem exists_conj_of_agree_on_fixed {G : Type} [Group G] [Fintype G] {B : Type} [CommRing B] [MulSemiringAction G B]
     (y y' : Ideal B) [y.IsPrime] [y'.IsPrime]
     (hagree : ∀ b : B, (∀ g : G, g • b = b) → (b ∈ y ↔ b ∈ y')) :

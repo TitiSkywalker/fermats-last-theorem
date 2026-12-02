@@ -100,9 +100,6 @@ def equivOfIso (e : X ≅ Y) : Y.functionField ≃+* X.functionField :=
 theorem equivOfIso_apply (e : X ≅ Y) (a : Y.functionField) :
     equivOfIso e a = pull e.hom (specializes_of_iso e) a := rfl
 
-theorem equivOfIso_symm_apply (e : X ≅ Y) (a : X.functionField) :
-    (equivOfIso e).symm a = pull e.inv (specializes_of_iso_inv e) a := rfl
-
 theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
     (algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range.map
         (equivOfIso e).toRingHom =
@@ -144,12 +141,6 @@ theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     X.presheaf.germ ⊤ (genericPoint X) trivial _
   rw [pull_germ]
   rfl
-
-theorem equivOfIso_baseToFunctionField {K : Type u} [Field K] (e : X ≅ Y)
-    (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K))
-    (hf : e.hom ≫ cY = cX) (a : K) :
-    equivOfIso e (baseToFunctionField cY a) = baseToFunctionField cX a :=
-  pull_baseToFunctionField e.hom _ cX cY hf a
 
 end FunctionFieldPull
 
@@ -532,15 +523,6 @@ def twist (σ : k ≃+* k) (hσ : Spec.map (CommRingCat.ofHom (σ : k →+* k)) 
     twist πX s σ hσ ≫ pullback.snd πX s = pullback.snd πX s ≫ Spec.map (CommRingCat.ofHom (σ : k →+* k)) :=
   pullback.lift_snd _ _ _
 
-theorem twist_comp (σ τ : k ≃+* k) (hσ : Spec.map (CommRingCat.ofHom (σ : k →+* k)) ≫ s = s)
-    (hτ : Spec.map (CommRingCat.ofHom (τ : k →+* k)) ≫ s = s)
-    (hστ : Spec.map (CommRingCat.ofHom ((τ.trans σ : k ≃+* k) : k →+* k)) ≫ s = s) :
-    twist πX s σ hσ ≫ twist πX s τ hτ = twist πX s (τ.trans σ) hστ := by
-  apply pullback.hom_ext
-  · rw [twist_fst, Category.assoc, twist_fst, twist_fst]
-  · rw [twist_snd, Category.assoc, twist_snd, ← Category.assoc, twist_snd, Category.assoc, ← Spec.map_comp]
-    rfl
-
 theorem twist_symm_comp (σ : k ≃+* k) (hσ : Spec.map (CommRingCat.ofHom (σ : k →+* k)) ≫ s = s)
     (hσ' : Spec.map (CommRingCat.ofHom (σ.symm : k →+* k)) ≫ s = s) :
     twist πX s σ.symm hσ' ≫ twist πX s σ hσ = 𝟙 _ := by
@@ -573,23 +555,6 @@ def galAut (σ : k ≃+* k) (hσ : Spec.map (CommRingCat.ofHom (σ : k →+* k))
   ⟨(equivOfIso (twistIso πX s σ hσ hσ'), σ), fun a =>
     pull_baseToFunctionField_twist (twist πX s σ hσ) (specializes_of_iso (twistIso πX s σ hσ hσ'))
       (pullback.snd πX s) (pullback.snd πX s) σ (twist_snd πX s σ hσ) a⟩
-
-theorem galAut_smul (σ : k ≃+* k) (hσ : Spec.map (CommRingCat.ofHom (σ : k →+* k)) ≫ s = s)
-    (hσ' : Spec.map (CommRingCat.ofHom (σ.symm : k →+* k)) ≫ s = s) (z : ↥(pullback πX s).functionField) :
-    letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
-    galAut πX s σ hσ hσ' • z = pull (twist πX s σ hσ) (specializes_of_iso (twistIso πX s σ hσ hσ')) z := rfl
-
-theorem baseAut_galAut (σ : k ≃+* k) (hσ : Spec.map (CommRingCat.ofHom (σ : k →+* k)) ≫ s = s)
-    (hσ' : Spec.map (CommRingCat.ofHom (σ.symm : k →+* k)) ≫ s = s) :
-    letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
-    SemilinearAut.baseAut (galAut πX s σ hσ hσ') = σ := rfl
-
-omit [IsIntegral X] [IsIntegral ↑(pullback πX s)] in
-theorem pull_congr {Z : Scheme.{0}} [IrreducibleSpace ↥Z] [IrreducibleSpace ↥(pullback πX s)]
-    (f g : Z ⟶ pullback πX s) (h : f = g)
-    (hf : f.base (genericPoint Z) ⤳ genericPoint ↑(pullback πX s)) (hg : g.base (genericPoint Z) ⤳ genericPoint ↑(pullback πX s))
-    (z : ↥(pullback πX s).functionField) : pull f hf z = pull g hg z := by
-  subst h; rfl
 
 theorem galAut_smul_toBarMap (hinj : Function.Injective (Spec.preimage s).hom) (σ : k ≃+* k)
     (hσ : Spec.map (CommRingCat.ofHom (σ : k →+* k)) ≫ s = s)
@@ -628,8 +593,6 @@ def twistG (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) : pu
 def twistGIso (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) : pullback πX s ≅ pullback πX s :=
   twistIso πX s (σ : (AlgebraicClosure ℚ) ≃+* (AlgebraicClosure ℚ)) (specMap_comp_eq s _) (specMap_comp_eq s _)
 
-theorem twistGIso_hom (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) : (twistGIso πX s σ).hom = twistG πX s σ := rfl
-
 @[scoped simp] theorem twistG_fst (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) : twistG πX s σ ≫ pullback.fst πX s = pullback.fst πX s :=
   twist_fst πX s _ _
 
@@ -652,14 +615,6 @@ def galElt (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) :
     SemilinearAut (AlgebraicClosure ℚ) ↥(pullback πX s).functionField :=
   galAut πX s (σ : (AlgebraicClosure ℚ) ≃+* (AlgebraicClosure ℚ)) (specMap_comp_eq s _) (specMap_comp_eq s _)
 
-theorem galElt_smul (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) (z : ↥(pullback πX s).functionField) :
-    letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
-    galElt πX s σ • z = pull (twistG πX s σ) (specializes_twistG πX s σ) z := rfl
-
-theorem galElt_toRingAut_apply (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) (z : ↥(pullback πX s).functionField) :
-    letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
-    (galElt πX s σ).1.1 z = pull (twistG πX s σ) (specializes_twistG πX s σ) z := rfl
-
 theorem galElt_mul (σ τ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) :
     letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
     galElt πX s (σ * τ) = galElt πX s σ * galElt πX s τ := by
@@ -675,14 +630,6 @@ def galHom : letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
     ((AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) →* SemilinearAut (AlgebraicClosure ℚ) ↥(pullback πX s).functionField :=
   letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
   MonoidHom.mk' (galElt πX s) (galElt_mul πX s)
-
-theorem galHom_apply (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) :
-    letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
-    galHom πX s σ = galElt πX s σ := rfl
-
-theorem baseAut_galHom (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) :
-    letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra
-    SemilinearAut.baseAut (galHom πX s σ) = (σ : (AlgebraicClosure ℚ) ≃+* (AlgebraicClosure ℚ)) := rfl
 
 theorem galHom_smul_toBarMap (hinj : Function.Injective (Spec.preimage s).hom) (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) (x : X.functionField) :
     letI := (baseToFunctionField (pullback.snd πX s)).toAlgebra

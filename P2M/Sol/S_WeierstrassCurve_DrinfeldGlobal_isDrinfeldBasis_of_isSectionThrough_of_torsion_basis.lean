@@ -55,9 +55,6 @@ variable (G : RelativeGroupLaw T (projModelStrCR W))
 lemma τ_mul (X Y : Section W) : τ W (G.mul (𝟙 _) X Y) = G.mul tT (τ W X) (τ W Y) :=
   G.mul_natural _ _ _ hψ X Y
 
-lemma τ_nsmul (n : ℕ) (X : Section W) : τ W (G.nsmul (𝟙 _) n X) = G.nsmul tT n (τ W X) :=
-  G.nsmul_natural _ _ _ hψ n X
-
 lemma τ_one : τ W (G.one (𝟙 _)) = G.one tT :=
   G.one_natural _ _ _ hψ
 

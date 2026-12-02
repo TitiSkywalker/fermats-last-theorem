@@ -46,26 +46,6 @@ def toGRJ {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
     GoodReductionJacobian.RelativeGroupLaw R f :=
   ⟨G.mul, G.one, G.inv, G.mul_assoc, G.one_mul, G.mul_one, G.inv_mul_cancel, G.mul_natural⟩
 
-theorem toGRJ_nsmul {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
-    (G : WeierstrassProjModel.RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (.of R))
-    (n : ℕ) (x : SchemeHomOver t f) :
-    (toGRJ G).nsmul t n x = G.nsmul t n x := by
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-      rw [GoodReductionJacobian.RelativeGroupLaw.nsmul_succ,
-        WeierstrassProjModel.RelativeGroupLaw.nsmul_succ, ih]
-      rfl
-
-theorem toGRJ_schemeNsmul {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
-    (G : WeierstrassProjModel.RelativeGroupLaw R f) (n : ℕ) :
-    (toGRJ G).schemeNsmul n = G.schemeNsmul n :=
-  congrArg Subtype.val (toGRJ_nsmul G f n _)
-
-theorem toGRJ_one {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)}
-    (G : WeierstrassProjModel.RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (.of R)) :
-    (toGRJ G).one t = G.one t := rfl
-
 section KerBC
 
 variable {R : Type u} [CommRing R] {R' : Type u} [CommRing R']

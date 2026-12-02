@@ -91,16 +91,6 @@ noncomputable def V : (pullback q gN).Opens :=
           (hcand gN L q g (pullback.fst q gN) (pullback.snd q gN) pullback.condition.symm)).1.base z ∈ j.opensRange},
     (isOpen_setOf_hcand_mem gN L R' q hq j g).inter (isOpen_setOf_c2Term_mem gN L R' q hq j g)⟩
 
-theorem mem_V_iff (y : ↥(pullback q gN)) :
-    y ∈ V gN L R' q hq j g ↔
-      (∀ z : ↥(pullback q (pullback.fst q gN ≫ q)), (pullback.snd q (pullback.fst q gN ≫ q)).base z = y →
-        (hcand gN L q g (pullback.fst q gN) (pullback.snd q gN) pullback.condition.symm).1.base z ∈ j.opensRange) ∧
-      (∀ z : ↥(pullback (pullback.fst q q ≫ q) (pullback.fst q gN ≫ q)),
-        (pullback.snd (pullback.fst q q ≫ q) (pullback.fst q gN ≫ q)).base z = y →
-        (c2Term gN L q g (pullback.fst q gN ≫ q)
-          (hcand gN L q g (pullback.fst q gN) (pullback.snd q gN) pullback.condition.symm)).1.base z ∈ j.opensRange) :=
-  Iff.rfl
-
 end OpenImage
 
 end PushTrivSmooth

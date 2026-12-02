@@ -27,15 +27,9 @@ def ball (j : ℤ) : Set (Fv v) := {y : Fv v | Valued.v y ≤ WithZero.exp j}
 
 theorem mem_ball {j : ℤ} {y : Fv v} : y ∈ ball v j ↔ Valued.v y ≤ WithZero.exp j := Iff.rfl
 
-theorem zero_mem_ball (j : ℤ) : (0 : Fv v) ∈ ball v j := by
-  rw [mem_ball, map_zero]; exact zero_le'
-
 theorem add_mem_ball {j : ℤ} {a b : Fv v} (ha : a ∈ ball v j) (hb : b ∈ ball v j) : a + b ∈ ball v j := by
   show Valued.v (a + b) ≤ WithZero.exp j
   exact (Valuation.map_add _ _ _).trans (max_le ha hb)
-
-theorem ball_mono {i j : ℤ} (h : i ≤ j) : ball v i ⊆ ball v j :=
-  fun _ hy => hy.trans (WithZero.exp_le_exp.mpr h)
 
 abbrev ϖu : (Fv v)ˣ := uniformizerUnit ℚ v
 

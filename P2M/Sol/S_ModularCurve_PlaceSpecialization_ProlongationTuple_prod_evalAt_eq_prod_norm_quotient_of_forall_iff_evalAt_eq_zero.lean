@@ -170,15 +170,6 @@ theorem comap_ker_eq_bot {ϖ : Ô} (hϖ : Irreducible ϖ) (hCϖ : algebraMap Ô 
   rw [Ideal.mem_bot]
   exact algebraMap_eq_zero_imp hϖ hCϖ ha
 
-theorem algebraMap_quotient_ker_injective {ϖ : Ô} (hϖ : Irreducible ϖ) (hCϖ : algebraMap Ô C ϖ ≠ 0)
-    (φ : S →ₐ[Ô] C) : Function.Injective (algebraMap Ô (S ⧸ RingHom.ker φ.toRingHom)) := by
-  rw [injective_iff_map_eq_zero]
-  intro a ha
-  rw [IsScalarTower.algebraMap_apply Ô S (S ⧸ RingHom.ker φ.toRingHom), Ideal.Quotient.algebraMap_eq,
-    Ideal.Quotient.eq_zero_iff_mem] at ha
-  have : a ∈ (RingHom.ker φ.toRingHom).comap (algebraMap Ô S) := ha
-  rwa [comap_ker_eq_bot hϖ hCϖ φ, Ideal.mem_bot] at this
-
 theorem ker_mem_minimalPrimes [Module.Finite Ô S] {ϖ : Ô} (hϖ : Irreducible ϖ) (hCϖ : algebraMap Ô C ϖ ≠ 0)
     (φ : S →ₐ[Ô] C) : RingHom.ker φ.toRingHom ∈ minimalPrimes S := by
   set P := RingHom.ker φ.toRingHom with hP

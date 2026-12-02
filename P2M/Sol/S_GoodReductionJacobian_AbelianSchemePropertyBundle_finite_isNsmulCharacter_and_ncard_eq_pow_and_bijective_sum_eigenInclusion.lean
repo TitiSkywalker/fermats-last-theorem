@@ -211,9 +211,6 @@ noncomputable def torsionSubgroup (n : ℕ) : letI := commGroupPt L hc; Subgroup
       rw [mem_torsionSubset_iff_pow L hc] at hx ⊢
       rw [inv_pow, hx, inv_one] }
 
-theorem mem_torsionSubgroup_iff (n : ℕ) (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) :
-    letI := commGroupPt L hc; x ∈ torsionSubgroup L hc n ↔ x ∈ L.torsionSubset (𝟙 _) n := Iff.rfl
-
 noncomputable def cst (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f) : SchemeHomOver f f :=
   ⟨f ≫ x.1, by rw [Category.assoc, x.2, Category.comp_id]⟩
 

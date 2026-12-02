@@ -22,8 +22,6 @@ p2m_open "ModularCurve"
 
 local notation "𝕌" => UpperHalfPlane.upperHalfPlaneSet
 
-theorem mem_U {z : ℂ} : z ∈ 𝕌 ↔ 0 < z.im := Iff.rfl
-
 theorem isOpen_U : IsOpen (𝕌 : Set ℂ) := UpperHalfPlane.isOpen_upperHalfPlaneSet
 
 theorem coe_ofComplex {z : ℂ} (hz : 0 < z.im) : ((ofComplex z : ℍ) : ℂ) = z := by

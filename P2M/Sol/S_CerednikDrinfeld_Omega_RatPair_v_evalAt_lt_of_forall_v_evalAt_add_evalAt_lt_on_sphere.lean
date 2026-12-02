@@ -213,12 +213,6 @@ theorem scl_ne_zero (c : K) {R : K} (hR : R ≠ 0) {P : K[X]} (hP : P ≠ 0) : s
 theorem natDegree_scl (c : K) {R : K} (hR : R ≠ 0) (P : K[X]) : (scl c R P).natDegree = P.natDegree := by
   rw [scl, natDegree_comp, natDegree_linear hR, mul_one]
 
-theorem scl_mul (c R : K) (P Q : K[X]) : scl c R (P * Q) = scl c R P * scl c R Q := by
-  simp [scl, mul_comp]
-
-theorem scl_add (c R : K) (P Q : K[X]) : scl c R (P + Q) = scl c R P + scl c R Q := by
-  simp [scl, add_comp]
-
 theorem v_hat (c : K) {R : K} (hR : R ≠ 0) (z : K) : v ((z - c) / R) = v (z - c) / v R := map_div₀ _ _ _
 
 theorem eq_one_of_prod_eq_one {s : Multiset Γ₀} (hle : ∀ x ∈ s, x ≤ 1) (hprod : s.prod = 1) :

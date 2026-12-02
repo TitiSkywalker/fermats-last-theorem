@@ -42,9 +42,6 @@ variable {G G₁ G₂ : ℍ → ℂ}
 theorem analyticAt (hG : Good h G) (hh : 0 < h) : AnalyticAt ℂ (cuspFunction h G) 0 :=
   analyticAt_cuspFunction_zero hh hG.periodic hG.mdiff hG.bdd
 
-theorem continuousAt (hG : Good h G) (hh : 0 < h) : ContinuousAt (cuspFunction h G) 0 :=
-  (hG.analyticAt hh).continuousAt
-
 theorem mul (h₁ : Good h G₁) (h₂ : Good h G₂) : Good h (G₁ * G₂) where
   periodic := by
     have : (G₁ * G₂) ∘ ofComplex = (G₁ ∘ ofComplex) * (G₂ ∘ ofComplex) := rfl
@@ -52,14 +49,6 @@ theorem mul (h₁ : Good h G₁) (h₂ : Good h G₂) : Good h (G₁ * G₂) whe
     exact h₁.periodic.mul h₂.periodic
   mdiff := h₁.mdiff.mul h₂.mdiff
   bdd := h₁.bdd.mul h₂.bdd
-
-theorem add (h₁ : Good h G₁) (h₂ : Good h G₂) : Good h (G₁ + G₂) where
-  periodic := by
-    have : (G₁ + G₂) ∘ ofComplex = (G₁ ∘ ofComplex) + (G₂ ∘ ofComplex) := rfl
-    rw [this]
-    exact h₁.periodic.add h₂.periodic
-  mdiff := h₁.mdiff.add h₂.mdiff
-  bdd := h₁.bdd.add h₂.bdd
 
 theorem const (h : ℝ) (c : ℂ) : Good h (fun _ : ℍ => c) where
   periodic := fun _ => rfl
@@ -75,14 +64,6 @@ theorem pow (hG : Good h G) : ∀ n : ℕ, Good h (G ^ n)
 end Good
 
 variable {G G₁ G₂ : ℍ → ℂ}
-
-theorem cuspFunction_mul_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) :
-    cuspFunction h (G₁ * G₂) = cuspFunction h G₁ * cuspFunction h G₂ :=
-  cuspFunction_mul (h₁.continuousAt hh) (h₂.continuousAt hh)
-
-theorem cuspFunction_add_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) :
-    cuspFunction h (G₁ + G₂) = cuspFunction h G₁ + cuspFunction h G₂ :=
-  cuspFunction_add (h₁.continuousAt hh) (h₂.continuousAt hh)
 
 theorem qExpansion_mul_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) :
     qExpansion h (G₁ * G₂) = qExpansion h G₁ * qExpansion h G₂ :=
@@ -162,12 +143,6 @@ theorem discriminant_ne_zero' : (Δ : ℍ → ℂ) ≠ 0 := by
   have := congrFun h0 UpperHalfPlane.I
   exact ModularForm.discriminant_ne_zero _ this
 
-theorem discriminant_pow_ne_zero (m : ℕ) : ((Δ : ℍ → ℂ) ^ m) ≠ 0 := by
-  intro h0
-  have := congrFun h0 UpperHalfPlane.I
-  simp only [Pi.pow_apply, Pi.zero_apply, pow_eq_zero_iff', ne_eq] at this
-  exact ModularForm.discriminant_ne_zero _ this.1
-
 theorem mul_discriminant_pow_eq_zero_iff (F : ℍ → ℂ) (m : ℕ) :
     F * (Δ : ℍ → ℂ) ^ m = 0 ↔ F = 0 := by
   constructor
@@ -199,15 +174,6 @@ theorem mdifferentiable_of_mem {F : ℍ → ℂ} (hF : F ∈ ring N) : MDifferen
   have h := WLight.levelN_structure_package N PeriodPair.ofTau (fun τ => ⟨rfl, rfl⟩) (wp N)
     (fun v τ => rfl) (fricke N) (fun v τ => rfl) jAnalytic (fun τ => rfl)
   exact h.2.2.2.2.1 F hF
-
-theorem eq_zero_or_eq_zero_of_mul_eq_zero {a b : ℍ → ℂ} (ha : a ∈ ring N) (hb : b ∈ ring N)
-    (hab : a * b = 0) : a = 0 ∨ b = 0 := by
-  have h := WLight.levelN_structure_package N PeriodPair.ofTau (fun τ => ⟨rfl, rfl⟩) (wp N)
-    (fun v τ => rfl) (fricke N) (fun v τ => rfl) jAnalytic (fun τ => rfl)
-  exact h.2.2.2.2.2 a b ha hb hab
-
-abbrev redMat (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod N) :=
-  (γ : Matrix (Fin 2) (Fin 2) ℤ).map ((↑) : ℤ → ZMod N)
 
 theorem fricke_smul_of_mem (v : Fin 2 → ZMod N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma N) (τ : ℍ) : fricke N v (γ • τ) = fricke N v τ :=
@@ -413,8 +379,6 @@ def qexpA : ring N →+* LaurentSeries ℂ where
       ← qexpFun_mul_pow N G hG] at h
     apply mul_right_cancel₀ (pow_ne_zero m hΔ0)
     rw [h]; ring
-
-theorem qexpA_apply (F : ring N) : qexpA N F = qexpFun N F := rfl
 
 theorem qexpA_mul_pow (F : ℍ → ℂ) (hF : F ∈ ring N) {m : ℕ} (hm : IsBoundedAtImInfty (F * (Δ : ℍ → ℂ) ^ m)) :
     qexpA N ⟨F, hF⟩ * Q N (Δ : ℍ → ℂ) ^ m = Q N (F * (Δ : ℍ → ℂ) ^ m) :=

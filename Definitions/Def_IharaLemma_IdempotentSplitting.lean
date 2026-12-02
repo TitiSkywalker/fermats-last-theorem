@@ -86,8 +86,6 @@ abbrev CornerRing : Type := (S.idem i).Corner
 
 instance coeOutCornerRing : CoeOut (S.CornerRing i) B := ⟨Subtype.val⟩
 
-theorem coe_mk_cornerRing (x : B) (hx) : ((⟨x, hx⟩ : S.CornerRing i) : B) = x := rfl
-
 @[ext] theorem ext_cornerRing {z w : S.CornerRing i} (h : (z : B) = w) : z = w := Subtype.ext h
 
 theorem coe_one_cornerRing : ((1 : S.CornerRing i) : B) = S.e i := rfl

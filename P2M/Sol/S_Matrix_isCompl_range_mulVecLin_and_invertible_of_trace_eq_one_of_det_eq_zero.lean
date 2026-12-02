@@ -145,8 +145,6 @@ def det₂ : (Fin 2 → R) →ₗ[R] (Fin 2 → R) →ₗ[R] R :=
     (fun v w w' => by simp only [Pi.add_apply]; ring)
     (fun c v w => by simp only [Pi.smul_apply, smul_eq_mul]; ring)
 
-theorem det₂_apply (v w : Fin 2 → R) : det₂ (R := R) v w = v 0 * w 1 - v 1 * w 0 := rfl
-
 def δ : ↥(P e) ⊗[R] ↥(Q e) →ₗ[R] R :=
   TensorProduct.lift (((det₂ (R := R)).comp (P e).subtype).compl₂ (Q e).subtype)
 

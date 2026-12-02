@@ -44,38 +44,9 @@ theorem differentiableAt_etaProductEleven {z : ℂ} (hz : z ∈ ℍₒ) :
   · exact (((differentiableAt_eta_of_mem_upperHalfPlaneSet
       (mem_upperHalfPlaneSet_eleven_mul hz)).comp z (by fun_prop)).pow 2)
 
-lemma qParam_24_sq_mul_qParam_24_eleven_sq (z : ℂ) :
-    (𝕢 24 z) ^ 2 * (𝕢 24 ((11 : ℂ) * z)) ^ 2 = 𝕢 1 z := by
-  simp only [Periodic.qParam, ← Complex.exp_nat_mul, ← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
-theorem etaProductEleven_eq_q_prod (z : ℂ) :
-    etaProductEleven z =
-      𝕢 1 z * ((∏' n, (1 - eta_q n z)) ^ 2 * (∏' n, (1 - eta_q n ((11 : ℂ) * z))) ^ 2) := by
-  simp only [etaProductEleven, ModularForm.eta]
-  rw [show ∀ a b c d : ℂ, (a * b) ^ 2 * (c * d) ^ 2 = a ^ 2 * c ^ 2 * (b ^ 2 * d ^ 2) by
-    intros; ring]
-  rw [qParam_24_sq_mul_qParam_24_eleven_sq]
-
 theorem etaProductEleven_T_invariant (z : ℂ) :
     etaProductEleven (z + 1) = etaProductEleven z :=
   ModularForm.etaProductEleven_add_one z
-
-def EtaProductIsCuspForm : Prop :=
-  ∃ f : CuspForm (Gamma0 11) 2, ∀ z : ℍ, f z = etaProductEleven z
-
-theorem exists_cuspForm_ne_zero_of_etaProduct (h : EtaProductIsCuspForm) :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 := by
-  obtain ⟨f, hf⟩ := h
-  refine ⟨f, fun hzero => ?_⟩
-  have hI : (Complex.I : ℂ) ∈ ℍₒ := by
-    show (0 : ℝ) < (Complex.I).im
-    simp
-  have := hf ⟨Complex.I, hI⟩
-  rw [hzero] at this
-  exact etaProductEleven_ne_zero hI (by simpa using this.symm)
 
 end ModularCurve
 
@@ -134,48 +105,9 @@ def deltaGamma0 : CuspForm (Gamma0 1) 12 :=
 
 private lemma eleven_mul_one_dvd : 11 * 1 ∣ 11 := by norm_num
 
-def deltaEleven : CuspForm (Gamma0 11) 12 :=
-  (CuspForm.exists_degeneracy_Gamma0 (N := 11) eleven_mul_one_dvd deltaGamma0).choose
-
-lemma deltaEleven_coe :
-    ⇑deltaEleven = fun τ : ℍ => deltaGamma0 (ModularForm.heckeDiagMatrix 11 • τ) :=
-  (CuspForm.exists_degeneracy_Gamma0 (N := 11) eleven_mul_one_dvd deltaGamma0).choose_spec
-
-def deltaElevenFun : ℍ → ℂ := ⇑deltaEleven
-
-lemma deltaElevenFun_apply (τ : ℍ) :
-    deltaElevenFun τ = η ((11 : ℂ) * τ) ^ 24 := by
-  show deltaEleven τ = _
-  rw [deltaEleven_coe]
-  simp only [deltaGamma0_coe, ModularForm.discriminant]
-  rw [ModularForm.coe_heckeDiagMatrix_smul (by norm_num : (11 : ℕ) ≠ 0)]
-  norm_num
-
-lemma deltaElevenFun_slash {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
-    deltaElevenFun ∣[(12 : ℤ)] γ = deltaElevenFun := by
-  have h := deltaEleven.slash_action_eq' (Matrix.SpecialLinearGroup.mapGL ℝ γ)
-    (Subgroup.mem_map.mpr ⟨γ, hγ, rfl⟩)
-  rw [ModularForm.SL_slash]
-  exact h
-
-lemma etaProductEleven_pow_twelve (τ : ℍ) :
-    etaProductEleven (τ : ℂ) ^ 12 = ModularForm.discriminant τ * deltaElevenFun τ := by
-  rw [deltaElevenFun_apply, etaProductEleven]
-  show (η (τ : ℂ) ^ 2 * η ((11 : ℂ) * τ) ^ 2) ^ 12 = η (τ : ℂ) ^ 24 * η ((11 : ℂ) * τ) ^ 24
-  ring
-
 private lemma mem_Gamma0_one (γ : SL(2, ℤ)) : γ ∈ Gamma0 1 := by
   rw [Gamma0_mem]
   exact Subsingleton.elim _ _
-
-lemma discriminant_smul (γ : SL(2, ℤ)) (τ : ℍ) :
-    ModularForm.discriminant (γ • τ) = denom γ τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
-  have h := SlashInvariantForm.slash_action_eqn_SL'' deltaGamma0 (mem_Gamma0_one γ) τ
-  rwa [deltaGamma0_coe] at h
-
-lemma deltaElevenFun_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
-    deltaElevenFun (γ • τ) = denom γ τ ^ (12 : ℤ) * deltaElevenFun τ :=
-  SlashInvariantForm.slash_action_eqn_SL'' deltaEleven hγ τ
 
 private theorem _root_.ModularCurve.etaProductEleven_pow_twelve_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
     etaProductEleven ((γ • τ : ℍ) : ℂ) ^ 12
@@ -241,13 +173,6 @@ private lemma etaRatio_eq_etaMultiplier {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 1
     (fun u _ => ?_) (mem_univ τ) (mem_univ UpperHalfPlane.I)
   exact etaRatio_pow_twelve hγ u
 
-theorem etaMultiplier_pow_twelve {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
-    etaMultiplier γ ^ 12 = 1 :=
-  etaRatio_pow_twelve hγ UpperHalfPlane.I
-
-theorem etaMultiplier_ne_zero {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) : etaMultiplier γ ≠ 0 :=
-  fun h => one_ne_zero (by rw [← etaMultiplier_pow_twelve hγ, h]; norm_num)
-
 theorem etaProductEleven_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
     etaProductEleven ((γ • τ : ℍ) : ℂ)
       = etaMultiplier γ * (denom γ τ ^ (2 : ℤ) * etaProductEleven (τ : ℂ)) := by
@@ -311,49 +236,10 @@ theorem etaProductEleven_smul_of_trivial (h : EtaMultiplierTrivial) {γ : SL(2, 
     etaProductEleven ((γ • τ : ℍ) : ℂ) = denom γ τ ^ (2 : ℤ) * etaProductEleven (τ : ℂ) := by
   rw [etaProductEleven_smul hγ τ, h γ hγ, one_mul]
 
-theorem slashInvariant_of_etaMultiplierTrivial (h : EtaMultiplierTrivial) {γ : SL(2, ℤ)}
-    (hγ : γ ∈ Gamma0 11) :
-    (fun τ : ℍ => etaProductEleven (τ : ℂ)) ∣[(2 : ℤ)] γ
-      = fun τ : ℍ => etaProductEleven (τ : ℂ) := by
-  ext τ
-  rw [SL_slash_apply, etaProductEleven_smul_of_trivial h hγ τ, zpow_neg, mul_comm,
-    inv_mul_cancel_left₀ (zpow_ne_zero _ (denom_ne_zero _ τ))]
-
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_transform.ModularCurve"
 
 namespace ModularCurve
-
-theorem etaProductEleven_pow_twelve_classical (τ : ℍ) :
-    etaProductEleven (τ : ℂ) ^ 12 = ModularForm.discriminant τ * deltaEleven τ :=
-  etaProductEleven_pow_twelve τ
-
-theorem mdifferentiable_etaProductEleven :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun τ : ℍ => etaProductEleven (τ : ℂ)) := by
-  rw [UpperHalfPlane.mdifferentiable_iff]
-  refine DifferentiableOn.congr (f := etaProductEleven)
-    (fun z hz => (differentiableAt_etaProductEleven hz).differentiableWithinAt)
-    (fun z hz => ?_)
-  simp [Function.comp_apply, ofComplex_apply_of_im_pos hz]
-
-def EtaProductVanishesAtCusps : Prop :=
-  ∀ ⦃c : OnePoint ℝ⦄, IsCusp c ((Gamma0 11 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) →
-    OnePoint.IsZeroAt c (fun τ : ℍ => etaProductEleven (τ : ℂ)) 2
-
-theorem etaProductIsCuspForm_of_trivial (h : EtaMultiplierTrivial)
-    (hcusp : EtaProductVanishesAtCusps) : EtaProductIsCuspForm := by
-  refine ⟨{ toFun := fun τ : ℍ => etaProductEleven (τ : ℂ)
-            slash_action_eq' := ?_
-            holo' := mdifferentiable_etaProductEleven
-            zero_at_cusps' := fun {c} hc => hcusp hc }, fun z => rfl⟩
-  intro g hg
-  obtain ⟨γ, hγ, rfl⟩ := Subgroup.mem_map.mp hg
-  exact slashInvariant_of_etaMultiplierTrivial h hγ
-
-theorem exists_cuspForm_ne_zero_of_trivial (h : EtaMultiplierTrivial)
-    (hcusp : EtaProductVanishesAtCusps) :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 :=
-  exists_cuspForm_ne_zero_of_etaProduct (etaProductIsCuspForm_of_trivial h hcusp)
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_transform.ModularCurve"
@@ -561,11 +447,6 @@ private lemma neg_eq_neg_one_mul (g : SL(2, ℤ)) : -g = -1 * g := by
 private lemma neg_mem_Gamma0 {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) : -g ∈ Gamma0 11 := by
   rw [neg_eq_neg_one_mul]
   exact mul_mem neg_one_mem_Gamma0 hg
-
-theorem etaMultiplier_neg {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) :
-    etaMultiplier (-g) = etaMultiplier g := by
-  rw [neg_eq_neg_one_mul, etaMultiplier_mul neg_one_mem_Gamma0 hg, etaMultiplier_neg_one,
-    one_mul]
 
 section Fricke
 
@@ -777,19 +658,6 @@ theorem etaProductEleven_transform {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (�
       = UpperHalfPlane.denom γ τ ^ (2 : ℤ) * etaProductEleven (τ : ℂ) :=
   etaProductEleven_smul_of_trivial etaMultiplier_trivial hγ τ
 
-theorem etaProductEleven_slash_invariant {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
-    (fun τ : ℍ => etaProductEleven (τ : ℂ)) ∣[(2 : ℤ)] γ
-      = fun τ : ℍ => etaProductEleven (τ : ℂ) :=
-  slashInvariant_of_etaMultiplierTrivial etaMultiplier_trivial hγ
-
-theorem etaProductIsCuspForm_of_vanishesAtCusps (hcusp : EtaProductVanishesAtCusps) :
-    EtaProductIsCuspForm :=
-  etaProductIsCuspForm_of_trivial etaMultiplier_trivial hcusp
-
-theorem exists_cuspForm_ne_zero_of_vanishesAtCusps (hcusp : EtaProductVanishesAtCusps) :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 :=
-  exists_cuspForm_ne_zero_of_trivial etaMultiplier_trivial hcusp
-
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_transform.ModularCurve P2MW.S_ModularForm_etaProductEleven_transform.ModularCurve.Gamma0Eleven"
 
@@ -797,71 +665,10 @@ namespace ModularCurve
 
 open OnePoint Matrix.SpecialLinearGroup
 
-lemma tendsto_zero_of_pow_tendsto_zero {α : Type*} {l : Filter α} {g : α → ℂ} {n : ℕ}
-    (h : Tendsto (fun x => g x ^ n) l (𝓝 0)) : Tendsto g l (𝓝 0) := by
-  rw [NormedAddGroup.tendsto_nhds_zero] at h ⊢
-  intro ε hε
-  filter_upwards [h (ε ^ n) (by positivity)] with x hx
-  rw [norm_pow] at hx
-  exact lt_of_pow_lt_pow_left₀ n hε.le hx
-
-lemma discriminant_slash_isZeroAtImInfty (γ : SL(2, ℤ)) :
-    IsZeroAtImInfty (ModularForm.discriminant ∣[(12 : ℤ)] γ) := by
-  rw [SlashInvariantForm.slash_action_generators_SL2Z ModularForm.discriminant_S_invariant
-    ModularForm.discriminant_T_invariant γ]
-  exact ModularForm.discriminant_isZeroAtImInfty
-
-lemma isCusp_mapGL_smul_infty_Gamma0 (γ : SL(2, ℤ)) :
-    IsCusp (mapGL ℝ γ • (∞ : OnePoint ℝ))
-      ((Gamma0 11 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) := by
-  rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z]
-  exact isCusp_SL2Z_iff'.mpr ⟨γ, rfl⟩
-
-lemma discriminantRescale_slash_isZeroAtImInfty (γ : SL(2, ℤ)) :
-    IsZeroAtImInfty
-      ((⇑(deltaEleven) : ℍ → ℂ) ∣[(12 : ℤ)] γ) :=
-  (deltaEleven).zero_at_cusps' (isCusp_mapGL_smul_infty_Gamma0 γ)
-    (mapGL ℝ γ) rfl
-
 private lemma zpow_neg_two_pow_twelve {x : ℂ} (hx : x ≠ 0) :
     (x ^ (-2 : ℤ)) ^ (12 : ℕ) = x ^ (-12 : ℤ) * x ^ (-12 : ℤ) := by
   rw [← zpow_natCast (x ^ (-2 : ℤ)) 12, ← zpow_mul, ← zpow_add₀ hx]
   norm_num
-
-lemma etaProductEleven_slash_pow_twelve (γ : SL(2, ℤ)) (τ : ℍ) :
-    (((fun w : ℍ => etaProductEleven (w : ℂ)) ∣[(2 : ℤ)] γ) τ) ^ (12 : ℕ)
-      = (ModularForm.discriminant ∣[(12 : ℤ)] γ) τ
-        * ((⇑(deltaEleven) : ℍ → ℂ) ∣[(12 : ℤ)] γ) τ := by
-  have hd : denom γ τ ≠ 0 := denom_ne_zero _ τ
-  simp only [SL_slash_apply]
-  rw [mul_pow, etaProductEleven_pow_twelve_classical (γ • τ), zpow_neg_two_pow_twelve hd]
-  ring
-
-theorem etaProductEleven_slash_isZeroAtImInfty (γ : SL(2, ℤ)) :
-    IsZeroAtImInfty ((fun w : ℍ => etaProductEleven (w : ℂ)) ∣[(2 : ℤ)] γ) := by
-  refine tendsto_zero_of_pow_tendsto_zero (n := 12) ?_
-  have hprod : Tendsto
-      (fun τ : ℍ => (ModularForm.discriminant ∣[(12 : ℤ)] γ) τ
-        * ((⇑(deltaEleven) : ℍ → ℂ) ∣[(12 : ℤ)] γ) τ)
-      atImInfty (𝓝 0) := by
-    rw [show (0 : ℂ) = 0 * 0 by ring]
-    exact (discriminant_slash_isZeroAtImInfty γ).mul
-      (discriminantRescale_slash_isZeroAtImInfty γ)
-  exact hprod.congr fun τ => (etaProductEleven_slash_pow_twelve γ τ).symm
-
-theorem etaProductVanishesAtCusps : EtaProductVanishesAtCusps := by
-  intro c hc
-  rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z] at hc
-  obtain ⟨γ, rfl⟩ := isCusp_SL2Z_iff'.mp hc
-  exact (OnePoint.isZeroAt_iff_exists_SL2Z (isCusp_SL2Z_iff'.mpr ⟨γ, rfl⟩)).mpr
-    ⟨γ, rfl, etaProductEleven_slash_isZeroAtImInfty γ⟩
-
-theorem etaProductIsCuspForm : EtaProductIsCuspForm :=
-  etaProductIsCuspForm_of_vanishesAtCusps etaProductVanishesAtCusps
-
-theorem exists_cuspForm_ne_zero_S2_Gamma0_eleven :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 :=
-  exists_cuspForm_ne_zero_of_etaProduct etaProductIsCuspForm
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_transform.ModularCurve P2MW.S_ModularForm_etaProductEleven_transform.ModularCurve.Gamma0Eleven"

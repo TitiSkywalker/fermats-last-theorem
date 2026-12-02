@@ -20,8 +20,6 @@ p2m_open "Algebra TensorProduct.Algebra CategoryTheory.Algebra Algebra.PointDeri
 variable {k : Type u} [Field k] {A : Type u} [CommRing A] [Algebra k A]
   (ev : A →+* k)
 
-def mK : Submodule k A := (RingHom.ker ev).restrictScalars k
-
 def W : Submodule k A := (Submodule.span k {(1 : A)}) ⊔ ((RingHom.ker ev) ^ 2 : Ideal A).restrictScalars k
 
 abbrev T : Type u := A ⧸ W ev
@@ -57,9 +55,6 @@ def res (M : Type u) [AddCommGroup M] [Module k M] :
   toFun D := (W ev).liftQ (D : A →ₗ[k] M) (le_ker ev D)
   map_add' D D' := by ext a; rfl
   map_smul' c D := by ext a; rfl
-
-theorem res_apply_mk {M : Type u} [AddCommGroup M] [Module k M] (D : ↥(PointDerivations k A ev M)) (a : A) :
-    res ev M D (Submodule.Quotient.mk a) = (D : A →ₗ[k] M) a := rfl
 
 theorem mk_mul (hev : ev.comp (algebraMap k A) = RingHom.id k) (a b : A) :
     (Submodule.Quotient.mk (a * b) : T ev) = ev a • Submodule.Quotient.mk b + ev b • Submodule.Quotient.mk a := by

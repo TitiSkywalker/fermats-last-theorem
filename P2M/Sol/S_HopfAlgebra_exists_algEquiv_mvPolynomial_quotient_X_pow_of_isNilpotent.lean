@@ -433,8 +433,6 @@ theorem cl_algebraMap (c : k) : cl k H (algebraMap k H c) = 0 := by
   rw [coe_πI, counit_algebraMap, sub_self]
   rfl
 
-theorem cl_one : cl k H 1 = 0 := by rw [← map_one (algebraMap k H)]; exact cl_algebraMap 1
-
 theorem cl_eq_zero_iff_of_mem {h : H} (hh : h ∈ augI k H) : cl k H h = 0 ↔ h ∈ augI k H ^ 2 := by
   rw [cl_of_mem hh, Ideal.toCotangent_eq_zero]
 

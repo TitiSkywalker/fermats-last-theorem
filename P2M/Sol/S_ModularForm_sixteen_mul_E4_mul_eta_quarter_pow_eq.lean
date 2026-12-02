@@ -134,16 +134,6 @@ theorem hasSum_etaProduct (a b c e : ℕ) (he : a + 2 * b + 4 * c = 24 * e) (z :
   rw [← qParam24_prefactor (z : ℂ) a b c e he]
   ring
 
-theorem qExpansion_coeff_eq {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 4) k) (a b c e : ℕ)
-    (he : a + 2 * b + 4 * c = 24 * e)
-    (hf : ∀ z : UpperHalfPlane, f z = ModularForm.eta (z : ℂ) ^ a * ModularForm.eta (2 * (z : ℂ)) ^ b *
-      ModularForm.eta (4 * (z : ℂ)) ^ c) (m : ℕ) :
-    (UpperHalfPlane.qExpansion 1 f).coeff m = ((PowerSeries.coeff m (S a b c e) : ℤ) : ℂ) := by
-  symm
-  refine ModularFormClass.qExpansion_coeff_unique one_pos (one_mem_strictPeriods_Gamma0 4) (f := f)
-    (c := fun m => ((PowerSeries.coeff m (S a b c e) : ℤ) : ℂ)) (fun τ => ?_) m
-  simpa only [smul_eq_mul, hf] using hasSum_etaProduct a b c e he τ
-
 def Rep (N : ℕ) (L : List ℤ) (F : PowerSeries ℤ) : Prop := ∀ m, m < N → L.getD m 0 = PowerSeries.coeff m F
 
 def oneL (N : ℕ) : List ℤ := (List.range N).map fun m => if m = 0 then 1 else 0
@@ -300,9 +290,6 @@ theorem Rep.eisenstein4 : Rep 13 e4L eisenstein4 := by
   intro m hm
   rw [ModularCurve.eisenstein4, PowerSeries.coeff_mk]
   interval_cases m <;> decide
-
-theorem QS_eisenstein4 : QS (eisenstein4.map (Int.castRingHom ℂ)) (fun τ => ModularForm.E₄ τ) := fun τ => by
-  simpa [PowerSeries.coeff_map] using ModularCurve.hasSum_coeff_eisenstein4_qParam τ
 
 theorem QS_S (a b c e : ℕ) (he : a + 2 * b + 4 * c = 24 * e) :
     QS ((S a b c e).map (Int.castRingHom ℂ)) (fun τ => ModularForm.eta (τ : ℂ) ^ a *

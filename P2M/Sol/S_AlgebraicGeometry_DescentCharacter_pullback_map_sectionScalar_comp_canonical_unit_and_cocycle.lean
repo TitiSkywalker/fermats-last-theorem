@@ -18,10 +18,6 @@ variable {X Y Z W : Scheme.{u}}
 
 theorem sa {V : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ V) : (f ≫ g) ≫ h = f ≫ g ≫ h := rfl
 
-theorem pullbackCongr_hom_app {f g : X ⟶ Y} (h : f = g) (M : Y.Modules) :
-    (Scheme.Modules.pullbackCongr h).hom.app M = eqToHom (by rw [h]) := by
-  subst h; simp [Scheme.Modules.pullbackCongr]
-
 theorem assoc_app (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) (M : W.Modules) :
     (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackComp g h).hom.app M) ≫
         (Scheme.Modules.pullbackComp f (g ≫ h)).hom.app M =
@@ -90,13 +86,6 @@ theorem comp_inv_eqToHom_comp_hom (s : X ⟶ Y) {g g' : Y ⟶ Z} (hg : g = g') (
   subst hg
   erw [eqToHom_refl, Category.id_comp, ← NatTrans.comp_app, Iso.inv_hom_id, NatTrans.id_app]
   exact (eqToHom_refl _ _).symm
-
-theorem eqToHom_comp_hom (a : Y ⟶ Z) {f f' : X ⟶ Y} (hf : f = f') (L : Z.Modules) :
-    eqToHom (show (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback a).obj L) =
-        (Scheme.Modules.pullback f').obj ((Scheme.Modules.pullback a).obj L) by rw [hf]) ≫
-        (Scheme.Modules.pullbackComp f' a).hom.app L =
-      (Scheme.Modules.pullbackComp f a).hom.app L ≫ eqToHom (by rw [hf]) := by
-  subst hf; simp
 
 end FRC
 

@@ -22,27 +22,6 @@ namespace EvalMatch
 
 universe u
 
-theorem stalkClosedPointTo_germ_const {O : Type u} [CommRing O] [IsLocalRing O]
-    {Y : Scheme.{u}} (u : Y ⟶ Spec (CommRingCat.of O)) (t : Spec (CommRingCat.of O) ⟶ Y) (ht : t ≫ u = 𝟙 _) (a : O) :
-    (Scheme.stalkClosedPointTo t).hom ((Y.presheaf.germ ⊤ (t.base (IsLocalRing.closedPoint O)) trivial).hom
-      (u.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom a))) = a := by
-  have hsec : ∀ y : Γ(Spec (CommRingCat.of O), ⊤), (t.app ⊤).hom (u.appTop.hom y) = y := by
-    intro y
-    have h := Scheme.Hom.comp_appTop t u
-    rw [ht] at h
-    have h2 := congrArg (fun φ : Γ(Spec (CommRingCat.of O), ⊤) ⟶ Γ(Spec (CommRingCat.of O), ⊤) => φ.hom y) h
-    simp at h2
-    exact h2.symm
-  show ((Y.presheaf.germ ⊤ (t.base (IsLocalRing.closedPoint O)) trivial) ≫
-    Scheme.stalkClosedPointTo t).hom (u.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom a)) = a
-  rw [Scheme.germ_stalkClosedPointTo t ⊤ trivial]
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Iso.trans_hom, Functor.mapIso_hom,
-    Iso.op_hom, eqToIso.hom, hsec]
-  try simp only [RingHom.id_apply]
-  change ((Scheme.ΓSpecIso (CommRingCat.of O)).inv ≫ (Scheme.ΓSpecIso (CommRingCat.of O)).hom).hom a = a
-  rw [Iso.inv_hom_id]
-  rfl
-
 theorem stalkClosedPointTo_comp_germ {R : CommRingCat.{u}} [IsLocalRing R] {X Y : Scheme.{u}}
     (q : Spec R ⟶ X) (g : X ⟶ Y) (U : Y.Opens) (hU : (q ≫ g).base (IsLocalRing.closedPoint R) ∈ U) (f : Γ(Y, U)) :
     (Scheme.stalkClosedPointTo (q ≫ g)).hom ((Y.presheaf.germ U _ hU).hom f) =
@@ -88,26 +67,6 @@ theorem algebraMap_germ_eq_germToFunctionField {X : Scheme.{u}} [IsIntegral X] (
     algebraMap (X.presheaf.stalk x) X.functionField ((X.presheaf.germ U x hx).hom f) = (X.germToFunctionField U).hom f := by
   change ((X.presheaf.germ U x hx) ≫ X.presheaf.stalkSpecializes _).hom f = _
   rw [TopCat.Presheaf.germ_stalkSpecializes]
-
-theorem isUnit_valuationSubring_mk_iff {F : Type*} [Field F] (A : ValuationSubring F) (g : F) (hg : g ∈ A) :
-    IsUnit (⟨g, hg⟩ : A) ↔ g ≠ 0 ∧ g⁻¹ ∈ A := by
-  constructor
-  · rintro ⟨u, hu⟩
-    have hmul : g * ((u⁻¹ : Aˣ) : A).1 = 1 := by
-      have := congrArg (fun w : A => (w : F)) u.mul_inv
-      simpa [hu] using this
-    have hg0 : g ≠ 0 := fun h => by simp [h] at hmul
-    refine ⟨hg0, ?_⟩
-    have : g⁻¹ = ((u⁻¹ : Aˣ) : A).1 := by
-      rw [inv_eq_of_mul_eq_one_right hmul]
-    rw [this]; exact ((u⁻¹ : Aˣ) : A).2
-  · rintro ⟨hg0, hinv⟩
-    exact ⟨⟨⟨g, hg⟩, ⟨g⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hg0), Subtype.ext (inv_mul_cancel₀ hg0)⟩, rfl⟩
-
-theorem residue_eq_algebraMap_iff {K S : Type*} [Field K] [CommRing S] [IsLocalRing S] [Algebra K S] (x : S) (c : K) :
-    IsLocalRing.residue S x = algebraMap K (IsLocalRing.ResidueField S) c ↔ ¬ IsUnit (x - algebraMap K S c) := by
-  rw [show algebraMap K (IsLocalRing.ResidueField S) c = IsLocalRing.residue S (algebraMap K S c) from rfl,
-    ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
 
 end EvalMatch
 

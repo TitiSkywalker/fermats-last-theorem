@@ -53,12 +53,6 @@ theorem ratLocalized_integers (l : ℕ) (hl : l.Prime) :
   map_le_one x := ((ratVS l hl).valuation_le_one_iff _).mpr x.2
   exists_of_le_one {r} hr := ⟨⟨r, ((ratVS l hl).valuation_le_one_iff _).mp hr⟩, rfl⟩
 
-theorem ratVS_integers (l : ℕ) (hl : l.Prime) :
-    (ratVS l hl).valuation.Integers ↥(ratVS l hl) where
-  hom_inj := Subtype.coe_injective
-  map_le_one x := ((ratVS l hl).valuation_le_one_iff _).mpr x.2
-  exists_of_le_one {r} hr := ⟨⟨r, ((ratVS l hl).valuation_le_one_iff _).mp hr⟩, rfl⟩
-
 theorem den_coprime_of_isIntegral (l : ℕ) (hl : l.Prime) {x : ℚ}
     (hx : _root_.IsIntegral ↥(GaloisRep.ratLocalizedAt l) x) : x.den.Coprime l := by
   have h1 : x ∈ (ratVS l hl).valuation.integer :=

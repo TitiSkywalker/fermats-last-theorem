@@ -45,9 +45,6 @@ theorem gauss_pos {P : K[X]} (hP : P ≠ 0) : 0 < gauss P := by
 
 theorem gauss_ne_zero {P : K[X]} (hP : P ≠ 0) : gauss P ≠ 0 := (gauss_pos hP).ne'
 
-theorem gauss_eq_zero_iff {P : K[X]} : gauss P = 0 ↔ P = 0 :=
-  ⟨fun h => by_contra fun hP => gauss_ne_zero hP h, fun h => by rw [h, gauss_zero]⟩
-
 theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
   apply le_antisymm
   · exact gauss_le fun i => by
@@ -145,15 +142,6 @@ theorem gauss_eq_prod_roots (P : K[X]) :
   conv_lhs => rw [eq_C_mul_prod P]
   rw [gauss_mul_prod_X_sub_C, gauss_C]
 
-theorem gauss_mul (P Q : K[X]) : gauss (P * Q) = gauss P * gauss Q := by
-  by_cases hP : P = 0
-  · rw [hP, zero_mul, gauss_zero, zero_mul]
-  by_cases hQ : Q = 0
-  · rw [hQ, mul_zero, gauss_zero, mul_zero]
-  rw [gauss_eq_prod_roots, gauss_eq_prod_roots P, gauss_eq_prod_roots Q, leadingCoeff_mul, map_mul,
-    roots_mul (mul_ne_zero hP hQ), Multiset.map_add, Multiset.prod_add]
-  exact mul_mul_mul_comm _ _ _ _
-
 theorem v_eval_eq_gauss (P : K[X]) {y : K} (hy : v y ≤ 1)
     (hgen : ∀ α ∈ P.roots, v α ≤ 1 → 1 ≤ v (y - α)) : v (P.eval y) = gauss P := by
   conv_lhs => rw [eq_C_mul_prod P]
@@ -215,12 +203,6 @@ theorem rouche {P g : K[X]} (hP : P ≠ 0) (hg : gauss g < gauss P) :
 
 end Rouche
 
-theorem Nle_mul {P Q : K[X]} (h : P * Q ≠ 0) : Nle (P * Q) = Nle P + Nle Q := by
-  rw [Nle, roots_mul h, Multiset.countP_add]; rfl
-
-theorem Nlt_mul {P Q : K[X]} (h : P * Q ≠ 0) : Nlt (P * Q) = Nlt P + Nlt Q := by
-  rw [Nlt, roots_mul h, Multiset.countP_add]; rfl
-
 def scl (c R : K) (P : K[X]) : K[X] := P.comp (C c + C R * X)
 
 theorem eval_scl (c R : K) (P : K[X]) (y : K) : (scl c R P).eval y = P.eval (c + R * y) := by
@@ -231,9 +213,6 @@ theorem eval_scl_hat (c : K) {R : K} (hR : R ≠ 0) (P : K[X]) (z : K) :
   rw [eval_scl, mul_div_cancel₀ _ hR, add_sub_cancel]
 
 theorem scl_add (c R : K) (P Q : K[X]) : scl c R (P + Q) = scl c R P + scl c R Q := add_comp
-theorem scl_sub (c R : K) (P Q : K[X]) : scl c R (P - Q) = scl c R P - scl c R Q := sub_comp
-theorem scl_mul (c R : K) (P Q : K[X]) : scl c R (P * Q) = scl c R P * scl c R Q := mul_comp _ _ _
-
 def hat (c R : K) (α : K) : K := (α - c) / R
 
 theorem X_sub_C_comp (c : K) {R : K} (hR : R ≠ 0) (α : K) :

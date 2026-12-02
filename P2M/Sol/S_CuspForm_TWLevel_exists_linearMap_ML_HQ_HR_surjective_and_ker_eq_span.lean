@@ -93,14 +93,6 @@ theorem diamondRaw_eq_self_of_mem (σ : Gamma0 M) (hσ : (σ : SL(2, ℤ)) ∈ C
   rw [hsplit, map_add, map_add, map_neg, ofMul_toMul]
   abel
 
-theorem diamondL_eq_self_of_mem [NeZero M] (𝒪 : Type) [CommRing 𝒪] (u : (ZMod M)ˣ) (hu : u ∈ H)
-    (φ : CohCarrier.H1 M H 𝒪) : CohCarrier.diamondL M H 𝒪 u φ = φ := by
-  obtain ⟨σ, hσ⟩ := CohCarrier.gamma0Units_surjective M u
-  rw [CohCarrier.diamondL_eq_diamondRaw M H 𝒪 u σ hσ]
-  refine diamondRaw_eq_self_of_mem M H 𝒪 σ ?_ φ
-  rw [CohCarrier.mem_GammaH_iff]
-  exact ⟨σ.2, by rw [Subtype.coe_eta, hσ]; exact hu⟩
-
 end Diamond
 
 section Main

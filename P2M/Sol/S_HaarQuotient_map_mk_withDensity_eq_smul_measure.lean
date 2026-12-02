@@ -127,20 +127,6 @@ theorem map_mk_withDensity_eq_smul_measure_core
   exact lintegral_mul_eq_const_mul_lintegral_mul_density μ H hH μH ρ hρ c hρc _
     (measurable_one.indicator hA') hinv hD
 
-theorem integral_comp_mk_withDensity_eq_smul {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
-    (H : Subgroup G) (hH : IsClosed (H : Set G))
-    (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
-    (ρ : G → ℝ≥0∞) (hρ : Measurable ρ) (c : ℝ≥0∞) (hρc : ∀ g : G, ∫⁻ x : H, ρ ((x : G) * g) ∂μH = c)
-    (hD : Measurable (density H μH))
-    [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
-    (Φ : MulAction.orbitRel.Quotient H G → E) (hΦ : Measurable Φ) :
-    ∫ g, Φ (Quotient.mk'' g) ∂(μ.withDensity ρ) = c.toReal • ∫ g, Φ (Quotient.mk'' g) ∂(μ.withDensity (density H μH)) := by
-  rw [← integral_map measurable_quotient_mk''.aemeasurable hΦ.stronglyMeasurable.aestronglyMeasurable,
-    ← integral_map measurable_quotient_mk''.aemeasurable hΦ.stronglyMeasurable.aestronglyMeasurable,
-    map_mk_withDensity_eq_smul_measure_core μ H hH μH ρ hρ c hρc hD, integral_smul_measure]
-  rfl
-
 theorem map_mk_withDensity_eq_smul_measure'
     (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
     (H : Subgroup G) (hH : IsClosed (H : Set G))

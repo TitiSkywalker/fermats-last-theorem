@@ -17,11 +17,6 @@ section GenericSite
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
   [HasSheafify J AddCommGrpCat.{w}] [HasExt.{w'} (Sheaf J AddCommGrpCat.{w})]
 
-theorem natCard_cohomology_eq_one_of_isZero {Z : Sheaf J AddCommGrpCat.{w}} (hZ : IsZero Z)
-    (n : ℕ) : Nat.card (Z.H n) = 1 := by
-  haveI := Sheaf.subsingleton_H_of_isZero hZ n
-  exact Nat.card_of_subsingleton 0
-
 theorem cohomologyδ_injective_of_subsingleton {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
     (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (hvanish : Subsingleton (S.X₂.H n₀)) :
@@ -43,16 +38,6 @@ theorem cohomologyδ_bijective_of_subsingleton {S : ShortComplex (Sheaf J AddCom
   ⟨cohomologyδ_injective_of_subsingleton hS n₀ n₁ h h₀,
     cohomologyδ_surjective_of_subsingleton hS n₀ n₁ h h₁⟩
 
-theorem cohomologyδ_ker_eq_range {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
-    (cohomologyδ hS n₀ n₁ h).ker = (cohomologyMap S.g n₀).range :=
-  (cohomology_exact_three hS n₀ n₁ h).addMonoidHom_ker_eq
-
-theorem cohomologyMap_ker_eq_cohomologyδ_range {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
-    (cohomologyMap S.f n₁).ker = (cohomologyδ hS n₀ n₁ h).range :=
-  (cohomology_exact_one hS n₀ n₁ h).addMonoidHom_ker_eq
-
 noncomputable def cohomologyDimensionShiftEquiv {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
     (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
     (h₀ : Subsingleton (S.X₂.H n₀)) (h₁ : Subsingleton (S.X₂.H n₁)) :
@@ -66,86 +51,6 @@ lemma cohomologyDimensionShiftEquiv_apply {S : ShortComplex (Sheaf J AddCommGrpC
     (h₀ : Subsingleton (S.X₂.H n₀)) (h₁ : Subsingleton (S.X₂.H n₁)) (x : S.X₃.H n₀) :
     cohomologyDimensionShiftEquiv hS n₀ n₁ h h₀ h₁ x = cohomologyδ hS n₀ n₁ h x := rfl
 
-theorem natCard_cohomology_eq_of_subsingleton {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (h₀ : Subsingleton (S.X₂.H n₀)) (h₁ : Subsingleton (S.X₂.H n₁)) :
-    Nat.card (S.X₃.H n₀) = Nat.card (S.X₁.H n₁) :=
-  Nat.card_eq_of_bijective _ (cohomologyδ_bijective_of_subsingleton hS n₀ n₁ h h₀ h₁)
-
-theorem natCard_cohomology_le_lower {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₀)) [Finite (S.X₁.H n₁)] :
-    Nat.card (S.X₃.H n₀) ≤ Nat.card (S.X₁.H n₁) :=
-  Nat.card_le_card_of_injective _ (cohomologyδ_injective_of_subsingleton hS n₀ n₁ h hvanish)
-
-theorem natCard_cohomology_le_upper {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₁)) [Finite (S.X₃.H n₀)] :
-    Nat.card (S.X₁.H n₁) ≤ Nat.card (S.X₃.H n₀) :=
-  Nat.card_le_card_of_surjective _ (cohomologyδ_surjective_of_subsingleton hS n₀ n₁ h hvanish)
-
-noncomputable def cohomologyCokerEquiv {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₁)) :
-    (S.X₃.H n₀ ⧸ (cohomologyMap S.g n₀).range) ≃+ S.X₁.H n₁ :=
-  (QuotientAddGroup.quotientAddEquivOfEq (cohomologyδ_ker_eq_range hS n₀ n₁ h).symm).trans
-    (QuotientAddGroup.quotientKerEquivOfSurjective _
-      (cohomologyδ_surjective_of_subsingleton hS n₀ n₁ h hvanish))
-
-lemma cohomologyCokerEquiv_mk {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₁)) (x : S.X₃.H n₀) :
-    cohomologyCokerEquiv hS n₀ n₁ h hvanish (QuotientAddGroup.mk x) =
-      cohomologyδ hS n₀ n₁ h x := rfl
-
-noncomputable def cohomologyKerEquiv {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₀)) :
-    S.X₃.H n₀ ≃+ (cohomologyMap S.f n₁).ker :=
-  (AddMonoidHom.ofInjective (cohomologyδ_injective_of_subsingleton hS n₀ n₁ h hvanish)).trans
-    (AddEquiv.addSubgroupCongr (cohomologyMap_ker_eq_cohomologyδ_range hS n₀ n₁ h).symm)
-
-lemma cohomologyKerEquiv_apply_coe {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₀)) (x : S.X₃.H n₀) :
-    (cohomologyKerEquiv hS n₀ n₁ h hvanish x : S.X₁.H n₁) = cohomologyδ hS n₀ n₁ h x := rfl
-
-theorem cohomology_subsingleton_dimensionShift {S : ShortComplex (Sheaf J AddCommGrpCat.{w})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (h₀ : Subsingleton (S.X₂.H n₀)) (h₁ : Subsingleton (S.X₂.H n₁))
-    (h₃ : Subsingleton (S.X₃.H n₀)) :
-    Subsingleton (S.X₁.H n₁) :=
-  haveI := h₃
-  (cohomologyDimensionShiftEquiv hS n₀ n₁ h h₀ h₁).symm.toEquiv.subsingleton
-
-open ZeroObject in
-
-theorem satGate_zeroSES_delta_bijective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
-    Function.Bijective
-      (cohomologyδ (biprodSES_shortExact (0 : Sheaf J AddCommGrpCat.{w}) 0) n₀ n₁ h) :=
-  cohomologyδ_bijective_of_subsingleton _ n₀ n₁ h
-    (Sheaf.subsingleton_H_of_isZero
-      ((biprod_isZero_iff _ _).mpr ⟨isZero_zero _, isZero_zero _⟩) n₀)
-    (Sheaf.subsingleton_H_of_isZero
-      ((biprod_isZero_iff _ _).mpr ⟨isZero_zero _, isZero_zero _⟩) n₁)
-
-open ZeroObject in
-
-theorem satGate_zeroSES_natCard_eq (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
-    Nat.card ((biprodSES (0 : Sheaf J AddCommGrpCat.{w}) 0).X₃.H n₀) =
-      Nat.card ((biprodSES (0 : Sheaf J AddCommGrpCat.{w}) 0).X₁.H n₁) :=
-  Nat.card_eq_of_bijective _ (satGate_zeroSES_delta_bijective n₀ n₁ h)
-
-open ZeroObject in
-
-theorem satGate_zeroSES_consistency (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
-    Function.Bijective
-        (cohomologyδ (biprodSES_shortExact (0 : Sheaf J AddCommGrpCat.{w}) 0) n₀ n₁ h) ∧
-      ∀ x : (biprodSES (0 : Sheaf J AddCommGrpCat.{w}) 0).X₃.H n₀,
-        cohomologyδ (biprodSES_shortExact (0 : Sheaf J AddCommGrpCat.{w}) 0) n₀ n₁ h x = 0 :=
-  ⟨satGate_zeroSES_delta_bijective n₀ n₁ h,
-    fun x => biprodSES_delta_apply_eq_zero 0 0 n₀ n₁ h x⟩
-
 end GenericSite
 
 section FppfSite
@@ -157,77 +62,6 @@ section WithLocalInstances
 variable [HasSheafify Scheme.fppfTopology.{u} Ab.{u + 1}]
   [HasExt.{u + 1} (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})]
 
-theorem fppf_delta_injective_of_subsingleton
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₀)) :
-    Function.Injective (cohomologyδ hS n₀ n₁ h) :=
-  cohomologyδ_injective_of_subsingleton hS n₀ n₁ h hvanish
-
-theorem fppf_delta_surjective_of_subsingleton
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₁)) :
-    Function.Surjective (cohomologyδ hS n₀ n₁ h) :=
-  cohomologyδ_surjective_of_subsingleton hS n₀ n₁ h hvanish
-
-theorem fppf_delta_bijective_of_subsingleton
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (h₀ : Subsingleton (S.X₂.H n₀)) (h₁ : Subsingleton (S.X₂.H n₁)) :
-    Function.Bijective (cohomologyδ hS n₀ n₁ h) :=
-  cohomologyδ_bijective_of_subsingleton hS n₀ n₁ h h₀ h₁
-
-noncomputable def fppfDimensionShiftEquiv
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (h₀ : Subsingleton (S.X₂.H n₀)) (h₁ : Subsingleton (S.X₂.H n₁)) :
-    S.X₃.H n₀ ≃+ S.X₁.H n₁ :=
-  cohomologyDimensionShiftEquiv hS n₀ n₁ h h₀ h₁
-
-theorem fppf_natCard_eq_of_subsingleton
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (h₀ : Subsingleton (S.X₂.H n₀)) (h₁ : Subsingleton (S.X₂.H n₁)) :
-    Nat.card (S.X₃.H n₀) = Nat.card (S.X₁.H n₁) :=
-  natCard_cohomology_eq_of_subsingleton hS n₀ n₁ h h₀ h₁
-
-theorem fppf_natCard_le_lower
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₀)) [Finite (S.X₁.H n₁)] :
-    Nat.card (S.X₃.H n₀) ≤ Nat.card (S.X₁.H n₁) :=
-  natCard_cohomology_le_lower hS n₀ n₁ h hvanish
-
-theorem fppf_natCard_le_upper
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₁)) [Finite (S.X₃.H n₀)] :
-    Nat.card (S.X₁.H n₁) ≤ Nat.card (S.X₃.H n₀) :=
-  natCard_cohomology_le_upper hS n₀ n₁ h hvanish
-
-noncomputable def fppfCokerEquiv
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₁)) :
-    (S.X₃.H n₀ ⧸ (cohomologyMap S.g n₀).range) ≃+ S.X₁.H n₁ :=
-  cohomologyCokerEquiv hS n₀ n₁ h hvanish
-
-noncomputable def fppfKerEquiv
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})}
-    (hS : S.ShortExact) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (hvanish : Subsingleton (S.X₂.H n₀)) :
-    S.X₃.H n₀ ≃+ (cohomologyMap S.f n₁).ker :=
-  cohomologyKerEquiv hS n₀ n₁ h hvanish
-
-open ZeroObject in
-
-theorem fppf_satGate_zeroSES_delta_bijective (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
-    Function.Bijective
-      (cohomologyδ
-        (biprodSES_shortExact (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) 0) n₀ n₁ h) :=
-  satGate_zeroSES_delta_bijective n₀ n₁ h
-
 end WithLocalInstances
 
 end FppfSite
@@ -237,30 +71,6 @@ section KummerConsumer
 open AlgebraicGeometry FppfKummerSES
 
 variable (p : ℕ)
-
-theorem kummer_delta_surjective_of_pic_trivial (hp : p ≠ 0)
-    (hH1Gm : Subsingleton (FppfH GmAbelianSheafLifted.{u} 1)) :
-    Function.Surjective (cohomologyδ (kummerSES_shortExact.{u} p hp) 0 1 rfl) :=
-  fppf_delta_surjective_of_subsingleton (kummerSES_shortExact.{u} p hp) 0 1 rfl hH1Gm
-
-noncomputable def kummerH1CokerEquiv (hp : p ≠ 0)
-    (hH1Gm : Subsingleton (FppfH GmAbelianSheafLifted.{u} 1)) :
-    (FppfH GmAbelianSheafLifted.{u} 0 ⧸ (cohomologyMap (gmPowSelf.{u} p) 0).range) ≃+
-      FppfH (muPAbelianSheafLifted.{u} p) 1 :=
-  fppfCokerEquiv (kummerSES_shortExact.{u} p hp) 0 1 rfl hH1Gm
-
-theorem kummer_natCard_h1_eq_coker (hp : p ≠ 0)
-    (hH1Gm : Subsingleton (FppfH GmAbelianSheafLifted.{u} 1)) :
-    Nat.card (FppfH (muPAbelianSheafLifted.{u} p) 1) =
-      Nat.card
-        (FppfH GmAbelianSheafLifted.{u} 0 ⧸ (cohomologyMap (gmPowSelf.{u} p) 0).range) :=
-  (Nat.card_congr (kummerH1CokerEquiv p hp hH1Gm).toEquiv).symm
-
-theorem kummer_subsingleton_of_gm_subsingleton (hp : p ≠ 0) (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁)
-    (h₀ : Subsingleton (FppfH GmAbelianSheafLifted.{u} n₀))
-    (h₁ : Subsingleton (FppfH GmAbelianSheafLifted.{u} n₁)) :
-    Subsingleton (FppfH (muPAbelianSheafLifted.{u} p) n₁) :=
-  cohomology_subsingleton_dimensionShift (kummerSES_shortExact.{u} p hp) n₀ n₁ h h₀ h₁ h₀
 
 end KummerConsumer
 
@@ -299,14 +109,6 @@ theorem sheafHZeroSectionsAddEquiv_naturality {T : C} (hT : IsTerminal T)
     cohomologyZeroAddEquivHom_naturality φ x, Adjunction.homAddEquiv_naturality_right]
   exact Scheme.homULiftIntAddEquiv_naturality _ _
 
-theorem sheafHZeroSectionsAddEquiv_symm_naturality {T : C} (hT : IsTerminal T)
-    {F G : Sheaf J AddCommGrpCat.{w}} (φ : F ⟶ G) (s : F.obj.obj (op T)) :
-    (EtaleCohomologyLES.sheafHZeroSectionsAddEquiv hT G).symm (φ.hom.app (op T) s) =
-      cohomologyMap φ 0 ((EtaleCohomologyLES.sheafHZeroSectionsAddEquiv hT F).symm s) := by
-  apply (EtaleCohomologyLES.sheafHZeroSectionsAddEquiv hT G).injective
-  rw [AddEquiv.apply_symm_apply, sheafHZeroSectionsAddEquiv_naturality,
-    AddEquiv.apply_symm_apply]
-
 end GenericSiteNaturality
 
 section FppfBigSite
@@ -333,13 +135,6 @@ theorem bigSiteH0SectionsAddEquiv_naturality
     bigSiteH0SectionsAddEquiv G (cohomologyMap φ 0 x) =
       φ.hom.app (op (Spec (CommRingCat.of ℤ))) (bigSiteH0SectionsAddEquiv F x) :=
   fppfHZeroSectionsAddEquiv_naturality specZIsTerminal φ x
-
-theorem bigSiteH0SectionsAddEquiv_symm_naturality
-    {F G : Sheaf Scheme.fppfTopology.{0} Ab.{1}} (φ : F ⟶ G)
-    (s : F.obj.obj (op (Spec (CommRingCat.of ℤ)))) :
-    (bigSiteH0SectionsAddEquiv G).symm (φ.hom.app (op (Spec (CommRingCat.of ℤ))) s) =
-      cohomologyMap φ 0 ((bigSiteH0SectionsAddEquiv F).symm s) :=
-  sheafHZeroSectionsAddEquiv_symm_naturality specZIsTerminal φ s
 
 end FppfBigSite
 
@@ -368,12 +163,6 @@ theorem natCard_gmH0_eq_two : Nat.card (FppfH GmAbelianSheafLifted.{0} 0) = 2 :=
 
 theorem natCard_gmH0_ne_zero : Nat.card (FppfH GmAbelianSheafLifted.{0} 0) ≠ 0 := by
   rw [natCard_gmH0_eq_two]; omega
-
-theorem gate_gmH0_nontrivial : Nontrivial (FppfH GmAbelianSheafLifted.{0} 0) := by
-  haveI : Nontrivial (Additive ℤˣ) :=
-    ⟨Additive.ofMul 1, Additive.ofMul (-1), fun h =>
-      absurd (Additive.ofMul.injective h) (by decide)⟩
-  exact gmH0AddEquivIntUnits.toEquiv.nontrivial
 
 end GmInstantiation
 
@@ -431,26 +220,10 @@ def muPH0EquivIntUnitsPthTorsion (p : ℕ) (hp : p ≠ 0) :
             (Additive.ofMul (u : ℤˣ)))) = (u : ℤˣ)
         rw [AddEquiv.apply_symm_apply, toMul_ofMul]) }
 
-theorem muPH0EquivIntUnitsPthTorsion_coe (p : ℕ) (hp : p ≠ 0)
-    (x : FppfH (muPAbelianSheafLifted.{0} p) 0) :
-    (muPH0EquivIntUnitsPthTorsion p hp x : ℤˣ) =
-      (gmH0AddEquivIntUnits (cohomologyMap (kummerSES.{0} p).f 0 x)).toMul := by
-  have h : (muPH0EquivIntUnitsPthTorsion p hp x : ℤˣ) =
-      (gmH0AddEquivIntUnits ((kummerKernelH0AddEquiv.{0} p hp x :
-        (cohomologyMap (gmPowSelf.{0} p) 0).ker) :
-          FppfH GmAbelianSheafLifted.{0} 0)).toMul := rfl
-  rw [h, kummerKernelH0AddEquiv_apply_coe]
-
 theorem natCard_muPH0 (p : ℕ) (hp : p.Prime) :
     Nat.card (FppfH (muPAbelianSheafLifted.{0} p) 0) = if p = 2 then 2 else 1 := by
   rw [Nat.card_congr (muPH0EquivIntUnitsPthTorsion p hp.ne_zero)]
   exact natCard_intUnits_pthTorsion p hp
-
-theorem gate_muPH0_two : Nat.card (FppfH (muPAbelianSheafLifted.{0} 2) 0) = 2 := by
-  rw [natCard_muPH0 2 Nat.prime_two]; norm_num
-
-theorem gate_muPH0_three : Nat.card (FppfH (muPAbelianSheafLifted.{0} 3) 0) = 1 := by
-  rw [natCard_muPH0 3 Nat.prime_three]; norm_num
 
 end MuPInstantiation
 
@@ -467,13 +240,6 @@ theorem kummer_h1_card_value_of_pic_trivial (p : ℕ) (hp : p.Prime)
     Nat.card (FppfH (muPAbelianSheafLifted.{0} p) 1) = if p = 2 then 2 else 1 := by
   rw [kummer_h1_card_eq_h0_card_of_pic_trivial_specZ p hp.ne_zero hH1Gm]
   exact natCard_muPH0 p hp
-
-theorem kummer_h1_card_eq_card_intUnits_modPthPowers_of_pic_trivial (p : ℕ) (hp : p.Prime)
-    (hH1Gm : Nat.card (FppfH GmAbelianSheafLifted.{0} 1) = 1) :
-    Nat.card (FppfH (muPAbelianSheafLifted.{0} p) 1) =
-      Nat.card (ℤˣ ⧸ (powMonoidHom p : ℤˣ →* ℤˣ).range) := by
-  rw [kummer_h1_card_value_of_pic_trivial p hp hH1Gm,
-    natCard_intUnits_modPthPowers p hp]
 
 end MazurGates
 

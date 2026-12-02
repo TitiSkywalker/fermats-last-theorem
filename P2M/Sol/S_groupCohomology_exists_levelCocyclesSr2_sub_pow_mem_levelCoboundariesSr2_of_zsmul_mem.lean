@@ -45,8 +45,6 @@ private lemma _root_.P2MKglob.val_injective : Function.Injective (val S) := fun 
 p2m_export "P2MKglob" "val_injective"
 private lemma _root_.P2MKglob.val_add (x y : SU S) : val S (x + y) = val S x * val S y := rfl
 p2m_export "P2MKglob" "val_add"
-lemma val_sub (x y : SU S) : val S (x - y) = val S x / val S y := by
-  simp only [val, toMul_sub, Subgroup.coe_div]
 lemma val_zsmul (n : ℤ) (x : SU S) : val S (n • x) = val S x ^ n := by
   simp only [val, toMul_zsmul, Subgroup.coe_zpow]
 lemma val_zero : val S 0 = 1 := rfl
@@ -85,8 +83,6 @@ def chi : ZMod p →+ SU S :=
     change ζ ^ (a + b).val = ζ ^ a.val * ζ ^ b.val
     rw [← pow_add, ZMod.val_add, zeta_pow_mod p ζ hζ]
 
-lemma chi_apply (n : ZMod p) : chi p S ζ hζ hζS n = Additive.ofMul (⟨ζ ^ n.val, Subgroup.pow_mem _ hζS _⟩ : ↥(galoisSUnits S)) := rfl
-
 lemma val_chi (n : ZMod p) : val S (chi p S ζ hζ hζS n) = ζ ^ n.val := rfl
 
 lemma chi_injective : Function.Injective (chi p S ζ hζ hζS) := by
@@ -113,9 +109,6 @@ lemma exists_chi_eq {x : SU S} (hx : (p : ℤ) • x = 0) : ∃ n : ZMod p, chi 
   rw [val_chi, ZMod.val_natCast, Nat.mod_eq_of_lt hi, Units.val_pow_eq_pow_val, hζi]
 
 def expo (z : ↥U × ↥U → ZMod p) : ↥U × ↥U → SU S := chi p S ζ hζ hζS ∘ z
-
-lemma expo_eq (z : ↥U × ↥U → ZMod p) :
-    expo p S U ζ hζ hζS z = fun g => Additive.ofMul (⟨ζ ^ (z g).val, Subgroup.pow_mem _ hζS _⟩ : ↥(galoisSUnits S)) := rfl
 
 include hU in
 lemma expo_mem_cocycles₂_iff (z : ↥U × ↥U → ZMod p) : expo p S U ζ hζ hζS z ∈ cocycles₂ (SUn S U) ↔ z ∈ cocycles₂ (Tr p U) := by

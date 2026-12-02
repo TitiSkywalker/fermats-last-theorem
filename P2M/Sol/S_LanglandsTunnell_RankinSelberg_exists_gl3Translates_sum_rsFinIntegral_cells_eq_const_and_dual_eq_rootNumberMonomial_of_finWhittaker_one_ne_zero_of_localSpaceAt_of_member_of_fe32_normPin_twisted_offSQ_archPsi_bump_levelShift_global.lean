@@ -341,10 +341,6 @@ theorem componentAt3_famProd_self (x : ∀ p : ↥SQ, LocalGL3 (p : HeightOneSpe
         (fun h => Finset.ne_of_mem_erase hq (Subtype.ext h).symm)),
     one_pow, one_mul, componentAt3_placeEmbed3_self]
 
-theorem componentAt3_famProd_of_mem (x : ∀ p : ↥SQ, LocalGL3 (p : HeightOneSpectrum (𝓞 ℚ)))
-    {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∈ SQ) : componentAt3 (𝓞 ℚ) ℚ v (famProd SQ x) = x ⟨v, hv⟩ :=
-  componentAt3_famProd_self SQ x ⟨v, hv⟩
-
 theorem transposeInv3_famProd (x : ∀ p : ↥SQ, LocalGL3 (p : HeightOneSpectrum (𝓞 ℚ))) :
     transposeInv3 (famProd SQ x) = famProd SQ (fun p => transposeInv3 (x p)) := by
   unfold famProd
@@ -361,14 +357,6 @@ def famK (k : ∀ p : ↥SQ, Fin (m p) → LocalGL3 (p : HeightOneSpectrum (𝓞
     AdelicGL 3 (𝓞 ℚ) ℚ :=
   famProd SQ fun p => k p (j p)
 
-def famCoef (c : ∀ p : ↥SQ, Fin (m p) → ℂ) (j : FamIdx SQ m) : ℂ :=
-  ∏ p : ↥SQ, c p (j p)
-
-theorem famCoef_apply (c : ∀ p : ↥SQ, Fin (m p) → ℂ) (j : FamIdx SQ m) : famCoef c j = ∏ p : ↥SQ, c p (j p) := rfl
-
-theorem famK_apply (k : ∀ p : ↥SQ, Fin (m p) → LocalGL3 (p : HeightOneSpectrum (𝓞 ℚ))) (j : FamIdx SQ m) :
-    famK k j = famProd SQ (fun p => k p (j p)) := rfl
-
 theorem archComponent3_famK (k : ∀ p : ↥SQ, Fin (m p) → LocalGL3 (p : HeightOneSpectrum (𝓞 ℚ)))
     (j : FamIdx SQ m) : archComponent3 (𝓞 ℚ) ℚ (famK k j) = 1 :=
   archComponent3_famProd SQ _
@@ -384,17 +372,6 @@ theorem componentAt3_famK_self (k : ∀ p : ↥SQ, Fin (m p) → LocalGL3 (p : H
 theorem transposeInv3_famK (k : ∀ p : ↥SQ, Fin (m p) → LocalGL3 (p : HeightOneSpectrum (𝓞 ℚ))) (j : FamIdx SQ m) :
     transposeInv3 (famK k j) = famK (fun p i => transposeInv3 (k p i)) j :=
   transposeInv3_famProd SQ _
-
-theorem famK_spec (k : ∀ p : ↥SQ, Fin (m p) → LocalGL3 (p : HeightOneSpectrum (𝓞 ℚ))) (j : FamIdx SQ m) :
-    archComponent3 (𝓞 ℚ) ℚ (famK k j) = 1 ∧
-      ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ SQ → componentAt3 (𝓞 ℚ) ℚ v (famK k j) = 1 :=
-  ⟨archComponent3_famK k j, fun _ hv => componentAt3_famK_of_not_mem k j hv⟩
-
-open scoped Classical in
-
-theorem sum_reindex {M : Type*} [AddCommMonoid M] {n : ℕ} (e : Fin n ≃ FamIdx SQ m) (f : FamIdx SQ m → M) :
-    ∑ i : Fin n, f (e i) = ∑ j, f j :=
-  Equiv.sum_comp e f
 
 end Family
 
@@ -545,20 +522,9 @@ private theorem _root_.Ws23Fam5.componentAt3_iota (v : HeightOneSpectrum (𝓞 �
   exact map_iotaGL _ g
 
 p2m_export "Ws23Fam5" "componentAt3_iota"
-theorem archComponent3_iota (g : G2) :
-    archComponent3 (𝓞 ℚ) ℚ (iota (𝓞 ℚ) ℚ g) = iotaGL (glArch (𝓞 ℚ) ℚ g) :=
-  map_iotaGL _ g
-
 theorem coe_finFactor (g : G2) :
     (RSCarrier.finFactor g : G2) =
       (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
-
-theorem glArch_archRealGLAt_ratArchGL2 (g : G2) :
-    glArch (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g)) =
-      glArch (𝓞 ℚ) ℚ g := by
-  have h := (RSCarrier.finFactor g).2
-  rw [mem_finiteAdelicGL2Subgroup_iff, coe_finFactor, map_mul, map_inv, inv_mul_eq_one] at h
-  exact h
 
 theorem glFin_archRealGLAt (m : GL (Fin 2) ℝ) :
     glFin (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) m) = 1 :=
@@ -1511,19 +1477,6 @@ theorem placeEmbed_mem_finiteAdelicGL2Subgroup (x : GL (Fin 2) (p.adicCompletion
 noncomputable def offPlace (g : AdelicGL2 (𝓞 ℚ) ℚ) : AdelicGL2 (𝓞 ℚ) ℚ :=
   (placeEmbed ℚ p (localAt ℚ p g))⁻¹ * g
 
-theorem placeEmbed_localAt_mul_offPlace (g : AdelicGL2 (𝓞 ℚ) ℚ) : placeEmbed ℚ p (localAt ℚ p g) * offPlace p g = g := by
-  unfold offPlace
-  rw [mul_inv_cancel_left]
-
-theorem localAt_offPlace_self (g : AdelicGL2 (𝓞 ℚ) ℚ) : localAt ℚ p (offPlace p g) = 1 := by
-  unfold offPlace
-  rw [map_mul, map_inv, localAt_placeEmbed, inv_mul_cancel]
-
-theorem localAt_offPlace_of_ne (g : AdelicGL2 (𝓞 ℚ) ℚ) {q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) :
-    localAt ℚ q (offPlace p g) = localAt ℚ q g := by
-  unfold offPlace
-  rw [map_mul, map_inv, localAt_placeEmbed_of_ne p _ hq, inv_one, one_mul]
-
 theorem glArch_offPlace (g : AdelicGL2 (𝓞 ℚ) ℚ) : glArch (𝓞 ℚ) ℚ (offPlace p g) = glArch (𝓞 ℚ) ℚ g := by
   unfold offPlace
   rw [map_mul, map_inv, glArch_placeEmbed, inv_one, one_mul]
@@ -1538,26 +1491,6 @@ noncomputable def offPlaceSub (g : finiteAdelicGL2Subgroup ℚ) : finiteAdelicGL
 
 @[scoped simp] theorem coe_offPlaceSub (g : finiteAdelicGL2Subgroup ℚ) :
     ((offPlaceSub p g : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) = offPlace p (g : AdelicGL2 (𝓞 ℚ) ℚ) := rfl
-
-theorem ideleNorm_det_placeEmbed_mul (x : GL (Fin 2) (p.adicCompletion ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    ideleNorm ℚ (Matrix.GeneralLinearGroup.det (placeEmbed ℚ p x * g)) =
-      (LanglandsTunnell.TateLocal.modulus
-          ((Matrix.GeneralLinearGroup.det x : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) *
-        ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) := by
-  rw [map_mul, ideleNorm_mul, NumberField.TateGlobal.ideleNorm_det_placeEmbed]
-
-theorem ideleNorm_det_eq_modulus_mul_offPlace (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    ideleNorm ℚ (Matrix.GeneralLinearGroup.det g) =
-      (LanglandsTunnell.TateLocal.modulus
-          ((Matrix.GeneralLinearGroup.det (localAt ℚ p g) : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) *
-        ideleNorm ℚ (Matrix.GeneralLinearGroup.det (offPlace p g)) := by
-  conv_lhs => rw [← placeEmbed_localAt_mul_offPlace p g]
-  exact ideleNorm_det_placeEmbed_mul p _ _
-
-theorem offPlace_placeEmbed_mul (x : GL (Fin 2) (p.adicCompletion ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    offPlace p (placeEmbed ℚ p x * g) = offPlace p g := by
-  unfold offPlace
-  rw [map_mul, localAt_placeEmbed, map_mul, _root_.mul_inv_rev, mul_assoc, inv_mul_cancel_left]
 
 end OffPlace
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5"
@@ -1790,23 +1723,6 @@ theorem offPlaces_mul_placeEmbed (g : AdelicGL2 (𝓞 ℚ) ℚ) {p : HeightOneSp
     · rw [localAt_offPlaces_of_not_mem T _ hq, localAt_offPlaces_of_not_mem T _ hq, map_mul,
         localAt_placeEmbed_of_ne p x (fun h : q = p => hq (by rw [h]; exact hp)), mul_one]
 
-theorem offPlaces_placeEmbed_mul (g : AdelicGL2 (𝓞 ℚ) ℚ) {p : HeightOneSpectrum (𝓞 ℚ)} (hp : p ∈ T)
-    (x : GL (Fin 2) (p.adicCompletion ℚ)) : offPlaces T (placeEmbed ℚ p x * g) = offPlaces T g := by
-  refine ext2 ?_ fun q => ?_
-  · rw [glArch_offPlaces, glArch_offPlaces, map_mul, glArch_placeEmbed, one_mul]
-  · by_cases hq : q ∈ T
-    · rw [localAt_offPlaces_of_mem T _ hq, localAt_offPlaces_of_mem T _ hq]
-    · rw [localAt_offPlaces_of_not_mem T _ hq, localAt_offPlaces_of_not_mem T _ hq, map_mul,
-        localAt_placeEmbed_of_ne p x (fun h : q = p => hq (by rw [h]; exact hp)), one_mul]
-
-theorem offPlaces_mul_of_localAt_eq_one (g h : AdelicGL2 (𝓞 ℚ) ℚ) (harch : glArch (𝓞 ℚ) ℚ h = 1)
-    (hh : ∀ q, q ∉ T → localAt ℚ q h = 1) : offPlaces T (g * h) = offPlaces T g := by
-  refine ext2 ?_ fun q => ?_
-  · rw [glArch_offPlaces, glArch_offPlaces, map_mul, harch, mul_one]
-  · by_cases hq : q ∈ T
-    · rw [localAt_offPlaces_of_mem T _ hq, localAt_offPlaces_of_mem T _ hq]
-    · rw [localAt_offPlaces_of_not_mem T _ hq, localAt_offPlaces_of_not_mem T _ hq, map_mul, hh q hq, mul_one]
-
 noncomputable def ideleNormHom : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℝ where
   toFun := ideleNorm ℚ
   map_one' := by
@@ -1858,65 +1774,6 @@ theorem finFactor_coe_sub (g : finiteAdelicGL2Subgroup ℚ) : RSCarrier.finFacto
     rw [(mem_finiteAdelicGL2Subgroup_iff ℚ _).1 g.2, map_one, map_one]
   simp only [RSCarrier.finFactor, h1, map_one, inv_one, one_mul]
 
-theorem dual_expand (SQ : Finset (HeightOneSpectrum (𝓞 ℚ))) {m : ℕ}
-    (wS : ∀ p : ↥SQ, Fin m → GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ) → ℂ)
-    (WS : Fin m → AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
-    (hWSinv : ∀ (α : Fin m) (p : ↥SQ) (x : GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ))
-      (g : AdelicGL2 (𝓞 ℚ) ℚ), WS α (g * placeEmbed ℚ (p : HeightOneSpectrum (𝓞 ℚ)) x) = WS α g)
-    (Wf Wfd : finiteAdelicGL2Subgroup ℚ → ℂ)
-    (hWfsplit : ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-      Wf (RSCarrier.finFactor g) = ∑ α : Fin m, (∏ p : ↥SQ, wS p α (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) g)) * WS α g)
-    (w₀ : GL (Fin 2) ℚ)
-    (hWfd : ∀ gf : finiteAdelicGL2Subgroup ℚ,
-      Wfd gf = ((ideleNorm ℚ (Matrix.GeneralLinearGroup.det (gf : AdelicGL2 (𝓞 ℚ) ℚ)) : ℝ) : ℂ) *
-        Wf (RSCarrier.finFactor (globalPoints (𝓞 ℚ) ℚ w₀ * transposeInvN (Fin 2) (gf : AdelicGL2 (𝓞 ℚ) ℚ))))
-    (hμf : finiteAdelicGL2Subgroup ℚ)
-    (hHMU : ∀ p ∈ SQ, localAt ℚ p (hμf : AdelicGL2 (𝓞 ℚ) ℚ) = 1)
-    (wdS : ∀ p : ↥SQ, Fin m → GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ) → ℂ)
-    (hwdS : ∀ (p : ↥SQ) (α : Fin m) (y : GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ)),
-      wdS p α y = ((LanglandsTunnell.TateLocal.modulus ((Matrix.GeneralLinearGroup.det y :
-          ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ)ˣ) : (p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ) : ℝ) : ℂ) *
-        wS p α (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (globalPoints (𝓞 ℚ) ℚ w₀) * transposeInvN (Fin 2) y)) :
-    ∃ RS : Fin m → AdelicGL2 (𝓞 ℚ) ℚ → ℂ,
-      (∀ (α : Fin m) (p : ↥SQ) (x : GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ))
-          (g : AdelicGL2 (𝓞 ℚ) ℚ), RS α (g * placeEmbed ℚ (p : HeightOneSpectrum (𝓞 ℚ)) x) = RS α g) ∧
-      ∀ g : finiteAdelicGL2Subgroup ℚ, Wfd (RSCarrier.finFactor (g : AdelicGL2 (𝓞 ℚ) ℚ) * hμf) =
-        ∑ α : Fin m, (∏ p : ↥SQ, wdS p α (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ))) *
-          RS α (g : AdelicGL2 (𝓞 ℚ) ℚ) := by
-
-  refine ⟨fun α G => ((ideleNorm ℚ (Matrix.GeneralLinearGroup.det (offPlaces SQ G)) *
-        ideleNorm ℚ (Matrix.GeneralLinearGroup.det (hμf : AdelicGL2 (𝓞 ℚ) ℚ)) : ℝ) : ℂ) *
-      WS α (globalPoints (𝓞 ℚ) ℚ w₀ * transposeInvN (Fin 2) (G * (hμf : AdelicGL2 (𝓞 ℚ) ℚ))), ?_, ?_⟩
-  ·
-    intro α p x G
-    simp only []
-    rw [offPlaces_mul_placeEmbed SQ G p.2 x]
-    congr 1
-    have hcomm : placeEmbed ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (transposeInvN (Fin 2) x) *
-          transposeInvN (Fin 2) (hμf : AdelicGL2 (𝓞 ℚ) ℚ) =
-        transposeInvN (Fin 2) (hμf : AdelicGL2 (𝓞 ℚ) ℚ) * placeEmbed ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (transposeInvN (Fin 2) x) :=
-      placeEmbed_mul_comm_of_localAt_eq_one _ _ (by rw [localAt_transposeInvN, hHMU _ p.2, transposeInvN_one'])
-    rw [transposeInvN_mul, transposeInvN_mul, transposeInvN_placeEmbed, mul_assoc (transposeInvN (Fin 2) G), hcomm,
-      ← mul_assoc (transposeInvN (Fin 2) G), ← transposeInvN_mul, ← mul_assoc, hWSinv]
-  ·
-    intro g
-    have hfc : ((RSCarrier.finFactor (g : AdelicGL2 (𝓞 ℚ) ℚ) * hμf : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) =
-        (g : AdelicGL2 (𝓞 ℚ) ℚ) * (hμf : AdelicGL2 (𝓞 ℚ) ℚ) := by
-      rw [Subgroup.coe_mul, finFactor_coe_sub]
-    have hslot : ∀ p : ↥SQ,
-        localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ))
-            (globalPoints (𝓞 ℚ) ℚ w₀ * transposeInvN (Fin 2) ((g : AdelicGL2 (𝓞 ℚ) ℚ) * (hμf : AdelicGL2 (𝓞 ℚ) ℚ))) =
-          localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (globalPoints (𝓞 ℚ) ℚ w₀) *
-            transposeInvN (Fin 2) (localAt ℚ (p : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ)) := fun p => by
-      rw [map_mul, localAt_transposeInvN, map_mul, hHMU _ p.2, mul_one]
-    rw [hWfd, hfc, hWfsplit, map_mul, ideleNorm_mul, ideleNorm_det_eq_prod_modulus_mul_offPlaces SQ (g : AdelicGL2 (𝓞 ℚ) ℚ),
-      ← Finset.prod_coe_sort SQ]
-    simp_rw [hslot, hwdS, Finset.prod_mul_distrib]
-    rw [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun α _ => ?_
-    push_cast
-    ring
-
 end Ws23Fam5Holes
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5Holes"
 
@@ -1941,13 +1798,8 @@ section Place
 variable (p : HeightOneSpectrum (𝓞 ℚ))
 
 abbrev Kp : Type := p.adicCompletion ℚ
-abbrev Op : Type := p.adicCompletionIntegers ℚ
-
 theorem placeEmbed_eq (x : GL (Fin 2) (Kp p)) :
     placeEmbed ℚ p x = AdelicDock.finEmbed (𝓞 ℚ) ℚ (AdelicDock.localEmbed (𝓞 ℚ) ℚ p x) := rfl
-
-theorem placeEmbed_mem_fin (x : GL (Fin 2) (Kp p)) : placeEmbed ℚ p x ∈ finiteAdelicGL2Subgroup ℚ := by
-  rw [mem_finiteAdelicGL2Subgroup_iff, placeEmbed_eq, AdelicDock.glArch_finEmbed]
 
 private theorem _root_.Ws23HeckeLocalDualPort.localAt_placeEmbed (x : GL (Fin 2) (Kp p)) : localAt ℚ p (placeEmbed ℚ p x) = x := by
   show AdelicLevel.finComponent (𝓞 ℚ) ℚ p (AdelicLevel.glFin (𝓞 ℚ) ℚ
@@ -1961,15 +1813,6 @@ abbrev archM (g : G2) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ) :=
 abbrev finM (w : HeightOneSpectrum (𝓞 ℚ)) (g : G2) : Matrix (Fin 2) (Fin 2) (w.adicCompletion ℚ) :=
   (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ w).mapMatrix
     ((AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸))
-
-theorem archM_mul (g h : G2) : archM (g * h) = archM g * archM h := (RingHom.mapMatrix _).map_mul _ _
-theorem finM_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g h : G2) : finM w (g * h) = finM w g * finM w h := by
-  show (RingHom.mapMatrix _) ((RingHom.mapMatrix _) (_ * _)) = _
-  rw [map_mul, map_mul]
-
-theorem eq_of_components {g h : G2} (ha : archM g = archM h) (hf : ∀ w, finM w g = finM w h) : g = h :=
-  Units.ext (AdelicDock.matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 ℚ) ℚ ha
-    (AdelicDock.matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 ℚ) ℚ hf))
 
 theorem archM_placeEmbed (x : GL (Fin 2) (Kp p)) : archM (placeEmbed ℚ p x) = 1 := by
   show (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix _ = 1
@@ -2388,10 +2231,6 @@ private noncomputable def _root_.Ws23Tw.twist (χA : (AdeleRing (𝓞 ℚ) ℚ)�
   fun x => ((NumberField.TateGlobal.localChar χA v (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ) * W x
 
 p2m_export "Ws23Tw" "twist"
-theorem twist_apply (χA : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (v : HeightOneSpectrum (𝓞 ℚ)) (W : LocalGL3 v → ℂ)
-    (x : LocalGL3 v) :
-    twist χA v W x = ((NumberField.TateGlobal.localChar χA v (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ) * W x := rfl
-
 open LanglandsTunnell.TateLocal in
 
 def GammaHyp (p : HeightOneSpectrum (𝓞 ℚ)) (W₃base : LocalGL3 p → ℂ)
@@ -2894,21 +2733,9 @@ variable (SQ : Finset (HeightOneSpectrum (𝓞 ℚ)))
 def IsSupportedOn (h : AdelicGL2 (𝓞 ℚ) ℚ) : Prop :=
   glArch (𝓞 ℚ) ℚ h = 1 ∧ ∀ q : HeightOneSpectrum (𝓞 ℚ), q ∉ SQ → localAt ℚ q h = 1
 
-theorem isSupportedOn_placeEmbed {p : HeightOneSpectrum (𝓞 ℚ)} (hp : p ∈ SQ) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
-    IsSupportedOn SQ (placeEmbed ℚ p x) :=
-  ⟨glArch_placeEmbed p x, fun q hq => localAt_placeEmbed_of_ne p x (fun h => hq (h ▸ hp))⟩
-
 theorem IsSupportedOn.mul {h h' : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) (hh' : IsSupportedOn SQ h') :
     IsSupportedOn SQ (h * h') :=
   ⟨by rw [map_mul, hh.1, hh'.1, mul_one], fun q hq => by rw [map_mul, hh.2 q hq, hh'.2 q hq, mul_one]⟩
-
-theorem IsSupportedOn.inv {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) : IsSupportedOn SQ h⁻¹ :=
-  ⟨by rw [map_inv, hh.1, inv_one], fun q hq => by rw [map_inv, hh.2 q hq, inv_one]⟩
-
-theorem IsSupportedOn.conj {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    IsSupportedOn SQ (g⁻¹ * h * g) :=
-  ⟨by rw [map_mul, map_mul, map_inv, hh.1, mul_one, inv_mul_cancel],
-    fun q hq => by rw [map_mul, map_mul, map_inv, hh.2 q hq, mul_one, inv_mul_cancel]⟩
 
 theorem IsSupportedOn.eq_placesProd {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) : h = placesProd SQ h := by
   refine ext2 ?_ fun q => ?_
@@ -2916,9 +2743,6 @@ theorem IsSupportedOn.eq_placesProd {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSuppo
   · by_cases hq : q ∈ SQ
     · rw [localAt_placesProd_of_mem SQ h hq]
     · rw [hh.2 q hq, localAt_placesProd_of_not_mem SQ h hq]
-
-theorem isSupportedOn_placesProd (g : AdelicGL2 (𝓞 ℚ) ℚ) : IsSupportedOn SQ (placesProd SQ g) :=
-  ⟨glArch_placesProd SQ g, fun _ hq => localAt_placesProd_of_not_mem SQ g hq⟩
 
 theorem isSupportedOn_inv_mul {g g' : AdelicGL2 (𝓞 ℚ) ℚ} (harch : glArch (𝓞 ℚ) ℚ g = glArch (𝓞 ℚ) ℚ g')
     (hoff : ∀ q : HeightOneSpectrum (𝓞 ℚ), q ∉ SQ → localAt ℚ q g = localAt ℚ q g') : IsSupportedOn SQ (g⁻¹ * g') :=
@@ -2946,14 +2770,6 @@ theorem congr_of_placeEmbed_invariant {X : Type*} (f : AdelicGL2 (𝓞 ℚ) ℚ 
     (hoff : ∀ q : HeightOneSpectrum (𝓞 ℚ), q ∉ SQ → localAt ℚ q g = localAt ℚ q g') : f g = f g' := by
   have h := mul_eq_of_placeEmbed_invariant f hf (isSupportedOn_inv_mul SQ harch hoff) g
   rwa [mul_inv_cancel_left, eq_comm] at h
-
-theorem mul_left_eq_of_placeEmbed_invariant {X : Type*} (f : AdelicGL2 (𝓞 ℚ) ℚ → X)
-    (hf : ∀ (p : ↥SQ) (x : GL (Fin 2) ((p : HeightOneSpectrum (𝓞 ℚ)).adicCompletion ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ),
-      f (g * placeEmbed ℚ (p : HeightOneSpectrum (𝓞 ℚ)) x) = f g)
-    {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) (g : AdelicGL2 (𝓞 ℚ) ℚ) : f (h * g) = f g := by
-  have h1 : h * g = g * (g⁻¹ * h * g) := by group
-  rw [h1]
-  exact mul_eq_of_placeEmbed_invariant f hf (hh.conj SQ g) g
 
 variable (SQ)
 
@@ -3285,12 +3101,6 @@ theorem localAt_Zpt_unipotent_mul (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) ℚ) =
   simp only [map_mul, localAt_transposeInvN]
   rw [localAt_unipotentGL2, antidiag_mul_transposeInvN_unipotentGL2 _ (localAt_globalPoints_antidiag w₀ hw₀ v), mul_assoc]
 
-theorem glArch_Zpt_unipotent_mul (b : FiniteAdeleRing (𝓞 ℚ) ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    glArch (𝓞 ℚ) ℚ (Zpt w₀ H ((unipotentGL2 (((0 : InfiniteAdeleRing ℚ), b) : AdeleRing (𝓞 ℚ) ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) * g)) =
-      glArch (𝓞 ℚ) ℚ (Zpt w₀ H g) := by
-  unfold Zpt
-  rw [map_mul, map_mul, glArch_transposeInvN, glArch_transposeInvN, map_mul, map_mul, map_mul, glArch_unipotentGL2_fin, one_mul]
-
 theorem Mpt_unipotent_mul (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) ℚ) = !![0, 1; 1, 0])
     (b : FiniteAdeleRing (𝓞 ℚ) ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     Mpt SQ w₀ H ((unipotentGL2 (((0 : InfiniteAdeleRing ℚ), b) : AdeleRing (𝓞 ℚ) ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) * g) =
@@ -3507,14 +3317,6 @@ theorem localAt_toList_prod_placeEmbed (T : Finset (HeightOneSpectrum (𝓞 ℚ)
   split_ifs with hr
   · rw [List.count_eq_one_of_mem (Finset.nodup_toList T) (Finset.mem_toList.2 hr), pow_one]
   · rw [List.count_eq_zero.2 (fun h => hr (Finset.mem_toList.1 h)), pow_zero]
-
-theorem glArch_toList_prod_placeEmbed (T : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (x : ∀ q : HeightOneSpectrum (𝓞 ℚ), GL (Fin 2) (q.adicCompletion ℚ)) :
-    glArch (𝓞 ℚ) ℚ ((T.toList.map fun q => placeEmbed ℚ q (x q)).prod) = 1 := by
-  rw [map_list_prod, List.map_map]
-  refine List.prod_eq_one fun y hy => ?_
-  obtain ⟨q, -, rfl⟩ := List.mem_map.1 hy
-  exact glArch_placeEmbed q _
 
 theorem localAt_finFactor (r : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     localAt ℚ r (RSCarrier.finFactor g : AdelicGL2 (𝓞 ℚ) ℚ) = localAt ℚ r g := by
@@ -4092,21 +3894,12 @@ theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (G : AdelicGL2 (�
       (((G : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j))) i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
-theorem localAt_placeEmbed_self (p : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
-    localAt ℚ p (placeEmbed ℚ p x) = x := by
-  show finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = x
-  rw [glFin_finEmbed, finComponent_localEmbed_self]
-
 private theorem _root_.Ws23SwapStep.localAt_placeEmbed_of_ne {p q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
     localAt ℚ q (placeEmbed ℚ p x) = 1 := by
   show finComponent (𝓞 ℚ) ℚ q (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = 1
   rw [glFin_finEmbed, finComponent_localEmbed_of_ne (𝓞 ℚ) ℚ p x hq]
 
 p2m_export "Ws23SwapStep" "localAt_placeEmbed_of_ne"
-theorem placeEmbed_mem (p : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
-    placeEmbed ℚ p x ∈ finiteAdelicGL2Subgroup ℚ :=
-  (mem_finiteAdelicGL2Subgroup_iff ℚ _).2 (glArch_finEmbed (𝓞 ℚ) ℚ _)
-
 theorem placeEmbed_mul_comm (p : HeightOneSpectrum (𝓞 ℚ)) {g : AdelicGL2 (𝓞 ℚ) ℚ} (hg : localAt ℚ p g = 1)
     (x : GL (Fin 2) (p.adicCompletion ℚ)) : placeEmbed ℚ p x * g = g * placeEmbed ℚ p x := by
   have hgp : (finAdeleEval (𝓞 ℚ) ℚ p).mapMatrix ((adeleFin (𝓞 ℚ) ℚ).mapMatrix
@@ -4644,18 +4437,6 @@ theorem rsLocalIntegral_cpow_mul_right {G : Type*} [Group G] [TopologicalSpace G
   rw [show s + a - 1 / 2 = a + (s - 1 / 2) from by ring, Complex.cpow_add _ _ h0]
   ring
 
-theorem rsLocalIntegral_cpow_mul_left {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
-    (μ : MeasureTheory.Measure G) (H : Subgroup G) (μH : MeasureTheory.Measure H) (δ : G → ℝ) (hδ : ∀ g, 0 < δ g)
-    (s a : ℂ) (W F : G → ℂ) :
-    RSCarrier.rsLocalIntegral μ H μH δ s (fun g => ((δ g : ℝ) : ℂ) ^ a * W g) F =
-      RSCarrier.rsLocalIntegral μ H μH δ (s + a) W F := by
-  unfold RSCarrier.rsLocalIntegral
-  congr 1
-  funext g
-  have h0 : ((δ g : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (hδ g).ne'
-  rw [show s + a - 1 / 2 = a + (s - 1 / 2) from by ring, Complex.cpow_add _ _ h0]
-  ring
-
 theorem modulus_det_pos (p : HeightOneSpectrum (𝓞 ℚ)) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
     0 < modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) :=
   modulus_pos (Units.ne_zero _)
@@ -4786,13 +4567,6 @@ end Ws23SwapStep
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5Holes"
 
 namespace Ws23SwapStep
-
-theorem exists_pow_dvd_not_pow_succ_dvd {R : Type*} [CommRing R] [IsDedekindDomain R] (N : Ideal R) (hN : N ≠ ⊥)
-    (p : HeightOneSpectrum R) : ∃ b : ℕ, p.asIdeal ^ b ∣ N ∧ ¬ p.asIdeal ^ (b + 1) ∣ N := by
-  have hfin : FiniteMultiplicity p.asIdeal N :=
-    FiniteMultiplicity.of_not_isUnit (by rw [Ideal.isUnit_iff]; exact p.isPrime.ne_top)
-      (fun h => hN (h.trans Submodule.zero_eq_bot))
-  exact ⟨multiplicity p.asIdeal N, pow_multiplicity_dvd _ _, hfin.not_pow_dvd_of_multiplicity_lt (Nat.lt_succ_self _)⟩
 
 theorem exists_local_uniformizer (p : HeightOneSpectrum (𝓞 ℚ)) :
     ∃ ϖ : p.adicCompletionIntegers ℚ, algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ ≠ 0 ∧
@@ -5384,17 +5158,6 @@ theorem gl3CyclicSubspace_le_of_mem {W m : LocalGL3 v → ℂ} (hm : m ∈ gl3Cy
   rintro _ ⟨h, rfl⟩
   exact translate_mem_gl3CyclicSubspace hm h
 
-theorem gl3CyclicSubspace_eq_of_irreducible {W₃ m : LocalGL3 v → ℂ}
-    (hirr : ∀ W ∈ gl3CyclicSubspace W₃, W ≠ 0 → W₃ ∈ gl3CyclicSubspace W)
-    (hm : m ∈ gl3CyclicSubspace W₃) (hm0 : m ≠ 0) : gl3CyclicSubspace m = gl3CyclicSubspace W₃ :=
-  le_antisymm (gl3CyclicSubspace_le_of_mem hm) (gl3CyclicSubspace_le_of_mem (hirr m hm hm0))
-
-theorem irreducible_of_mem {W₃ m : LocalGL3 v → ℂ}
-    (hirr : ∀ W ∈ gl3CyclicSubspace W₃, W ≠ 0 → W₃ ∈ gl3CyclicSubspace W)
-    (hm : m ∈ gl3CyclicSubspace W₃) (hm0 : m ≠ 0) :
-    ∀ W ∈ gl3CyclicSubspace m, W ≠ 0 → m ∈ gl3CyclicSubspace W := fun W hW hW0 =>
-  gl3CyclicSubspace_le_of_mem (hirr W (gl3CyclicSubspace_le_of_mem hm hW) hW0) hm
-
 theorem smooth_of_mem {W₃ m : LocalGL3 v → ℂ}
     (hsm : ∃ Uv : Subgroup (LocalGL3 v), IsOpen (Uv : Set (LocalGL3 v)) ∧ ∀ k ∈ Uv, ∀ g : LocalGL3 v, W₃ (g * k) = W₃ g)
     (hm : m ∈ gl3CyclicSubspace W₃) :
@@ -5452,17 +5215,6 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_r
 namespace Ws23Cubic
 
 p2m_open "IsDedekindDomain NumberField LanglandsTunnell.CubicInduction~isGL3PsiWhittakerFn_dualWhittakerFn3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.LanglandsTunnell.CubicInduction"
-
-theorem scalar_law_of_mem_whittakerLoc'
-    (K : Type) [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
-    (pins : AutomorphicForm.CarrierPins ℚ) (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (hbad : {v : HeightOneSpectrum (𝓞 ℚ) | IsBadPlace K μ v}.Finite)
-    (F : CubicInductionForm K pins ψ μ) (hF : F.form ≠ 0)
-    (p : HeightOneSpectrum (𝓞 ℚ)) {m : LocalGL3 p → ℂ} (hm : m ∈ gl3CyclicSubspace (F.whittakerLoc p)) :
-    ∀ (t : (p.adicCompletion ℚ)ˣ) (h : LocalGL3 p), m (Matrix.GeneralLinearGroup.scalar (Fin 3) t * h) =
-      ((NumberField.TateGlobal.localChar F.centralChar p t : ℂˣ) : ℂ) * m h :=
-  scalar_law_of_mem _ (LanglandsTunnell.CubicInduction.CubicInductionForm.whittakerLoc_scalar_mul_eq_localChar_centralChar_mul
-    K pins ψ μ hbad F hF p) hm
 
 end Ws23Cubic
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5Holes"
@@ -8047,124 +7799,6 @@ namespace Ws23Cubic
 
 p2m_open "IsDedekindDomain NumberField AutomorphicForm~whittakerCoefficient_unipotentGL2_mul LanglandsTunnell.RankinSelberg P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.LanglandsTunnell.RankinSelberg MeasureTheory LanglandsTunnell.TateLocal NumberField.TateGlobal UnramifiedWhittaker LanglandsTunnell.Converse LanglandsTunnell.CubicInduction~isGL3PsiWhittakerFn_dualWhittakerFn3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.LanglandsTunnell.CubicInduction"
 
-open scoped Classical in
-
-theorem beta_of_hcs
-    (v : HeightOneSpectrum (𝓞 ℚ))
-    (W : LocalGL3 v → ℂ)
-    {ϖ : v.adicCompletionIntegers ℚ}
-    (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0)
-    (b : ℕ)
-    (hcs : ∀ g : LocalGL3 v, ∃ S : Finset (ℤ × ℤ), ∀ n : ℤ × ℤ, n ∉ S →
-      ∀ k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v, ∀ u : (v.adicCompletion ℚ)ˣ, Valued.v (u : v.adicCompletion ℚ) = 1 →
-        W (iotaGL (UnramifiedWhittaker.scalarPi
-                (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-              diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                ^ n.1 * u)) * k * g) = 0 ∧
-        dualWhittakerFn3 W (iotaGL (UnramifiedWhittaker.scalarPi
-                (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-              diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                ^ n.1 * u)) * k * g) = 0) :
-    ∀ (g₃ : LocalGL3 v) (k₀ : GL (Fin 2) (v.adicCompletion ℚ)) (η : (v.adicCompletion ℚ)ˣ →* ℂˣ)
-    (c : ℕ),
-    LanglandsTunnell.TateLocal.HasConductorExponentAt ℚ v η c → c ≤ b →
-    letI := localBorel ℚ v
-    letI := localGLBorel ℚ v
-    haveI := borelSpace_localGLBorel ℚ v
-    ∀ (μ₂ : Measure (GL (Fin 2) (v.adicCompletion ℚ))) [μ₂.IsHaarMeasure],
-      ∃ T : Finset (ℤ × ℤ), ∀ n : ℤ × ℤ, n ∉ T →
-        (∫ u in {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1},
-            (∫ k in ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ v (v.asIdeal ^ b) :
-                  Subgroup (GL (Fin 2) (v.adicCompletion ℚ))) : Set (GL (Fin 2) (v.adicCompletion ℚ))),
-                W (iotaGL (UnramifiedWhittaker.scalarPi
-                      (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-                    diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                      ^ n.1 * u) * (k₀ * k)) * g₃) ∂μ₂) * ((η u : ℂˣ) : ℂ)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v)))) = 0 ∧
-        (∫ u in {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1},
-            (∫ k in ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ v (v.asIdeal ^ b) :
-                  Subgroup (GL (Fin 2) (v.adicCompletion ℚ))) : Set (GL (Fin 2) (v.adicCompletion ℚ))),
-                dualWhittakerFn3 (fun x => W (x * g₃)) (iotaGL (UnramifiedWhittaker.scalarPi
-                      (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-                    diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                      ^ n.1 * u) * (k₀ * AutomorphicForm.transposeInvN (Fin 2) k))) ∂μ₂) * ((η u : ℂˣ) : ℂ)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v)))) = 0 :=
-  LanglandsTunnell.CubicInduction.exists_finset_typeIntegral_eq_zero_of_forall_exists_finset_eq_zero_betaFinCS
-    v W hπ b hcs
-
-open scoped Classical in
-
-theorem lbeta_dock
-    (K : Type) [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
-    (v : HeightOneSpectrum (𝓞 ℚ))
-    (W : LocalGL3 v → ℂ)
-    {ϖ : v.adicCompletionIntegers ℚ}
-    (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0)
-    (hϖ : Valued.v (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ))
-    (b : ℕ)
-
-    (hPS : Nonempty (Fin 3 ≃ primeFibre ℚ K v) →
-      ∃ (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (a : Fin 3 → ℕ),
-        (∀ i, LanglandsTunnell.TateLocal.HasConductorExponentAt ℚ v (χ i) (a i)) ∧
-        (∃ (Λ : ↥(principalSeries3 v χ) →ₗ[ℂ] ℂ) (f : ↥(principalSeries3 v χ)),
-          IsWhittakerFunctional3 (NumberField.StandardAddChar.psiLocal ℚ v)⁻¹ Λ ∧ W = coefficientFn Λ f) ∧
-        (∀ i, 2 * b + 1 ≤ a i))
-
-    (hNS : ¬ Nonempty (Fin 3 ≃ primeFibre ℚ K v) →
-    ∀ (g₃ : LocalGL3 v) (k₀ : GL (Fin 2) (v.adicCompletion ℚ)) (η : (v.adicCompletion ℚ)ˣ →* ℂˣ)
-    (c : ℕ),
-    LanglandsTunnell.TateLocal.HasConductorExponentAt ℚ v η c → c ≤ b →
-    letI := localBorel ℚ v
-    letI := localGLBorel ℚ v
-    haveI := borelSpace_localGLBorel ℚ v
-    ∀ (μ₂ : Measure (GL (Fin 2) (v.adicCompletion ℚ))) [μ₂.IsHaarMeasure],
-      ∃ T : Finset (ℤ × ℤ), ∀ n : ℤ × ℤ, n ∉ T →
-        (∫ u in {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1},
-            (∫ k in ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ v (v.asIdeal ^ b) :
-                  Subgroup (GL (Fin 2) (v.adicCompletion ℚ))) : Set (GL (Fin 2) (v.adicCompletion ℚ))),
-                W (iotaGL (UnramifiedWhittaker.scalarPi
-                      (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-                    diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                      ^ n.1 * u) * (k₀ * k)) * g₃) ∂μ₂) * ((η u : ℂˣ) : ℂ)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v)))) = 0 ∧
-        (∫ u in {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1},
-            (∫ k in ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ v (v.asIdeal ^ b) :
-                  Subgroup (GL (Fin 2) (v.adicCompletion ℚ))) : Set (GL (Fin 2) (v.adicCompletion ℚ))),
-                dualWhittakerFn3 (fun x => W (x * g₃)) (iotaGL (UnramifiedWhittaker.scalarPi
-                      (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-                    diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                      ^ n.1 * u) * (k₀ * AutomorphicForm.transposeInvN (Fin 2) k))) ∂μ₂) * ((η u : ℂˣ) : ℂ)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v)))) = 0) :
-    ∀ (g₃ : LocalGL3 v) (k₀ : GL (Fin 2) (v.adicCompletion ℚ)) (η : (v.adicCompletion ℚ)ˣ →* ℂˣ)
-    (c : ℕ),
-    LanglandsTunnell.TateLocal.HasConductorExponentAt ℚ v η c → c ≤ b →
-    letI := localBorel ℚ v
-    letI := localGLBorel ℚ v
-    haveI := borelSpace_localGLBorel ℚ v
-    ∀ (μ₂ : Measure (GL (Fin 2) (v.adicCompletion ℚ))) [μ₂.IsHaarMeasure],
-      ∃ T : Finset (ℤ × ℤ), ∀ n : ℤ × ℤ, n ∉ T →
-        (∫ u in {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1},
-            (∫ k in ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ v (v.asIdeal ^ b) :
-                  Subgroup (GL (Fin 2) (v.adicCompletion ℚ))) : Set (GL (Fin 2) (v.adicCompletion ℚ))),
-                W (iotaGL (UnramifiedWhittaker.scalarPi
-                      (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-                    diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                      ^ n.1 * u) * (k₀ * k)) * g₃) ∂μ₂) * ((η u : ℂˣ) : ℂ)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v)))) = 0 ∧
-        (∫ u in {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1},
-            (∫ k in ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ v (v.asIdeal ^ b) :
-                  Subgroup (GL (Fin 2) (v.adicCompletion ℚ))) : Set (GL (Fin 2) (v.adicCompletion ℚ))),
-                dualWhittakerFn3 (fun x => W (x * g₃)) (iotaGL (UnramifiedWhittaker.scalarPi
-                      (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-                    diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ
-                      ^ n.1 * u) * (k₀ * AutomorphicForm.transposeInvN (Fin 2) k))) ∂μ₂) * ((η u : ℂˣ) : ℂ)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v)))) = 0 := by
-  by_cases hs : Nonempty (Fin 3 ≃ primeFibre ℚ K v)
-  · obtain ⟨χ, a, ha, hmem, hfloorb⟩ := hPS hs
-    exact LanglandsTunnell.CubicInduction.exists_finset_typeIntegral_eq_zero_of_eq_coefficientFn_of_le_conductorExponentAt
-      v _ rfl χ a ha W hmem hπ hϖ b hfloorb
-  · exact hNS hs
-
 end Ws23Cubic
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5Holes"
 
@@ -8315,27 +7949,6 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_r
 namespace Ws23Cubic
 
 open IsDedekindDomain NumberField MeasureTheory
-
-theorem exists_mul_toReal_adelicBox_eq_one :
-    ∃ c : ℂ, c * ((NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ (AdelicBox.adelicBox ℚ)).toReal : ℂ) = 1 := by
-  have hne : (((NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ (AdelicBox.adelicBox ℚ)).toReal : ℝ) : ℂ) ≠ 0 :=
-    Complex.ofReal_ne_zero.2 (ENNReal.toReal_pos (NumberField.AdelicBox.adelicAddHaar_adelicBox_pos ℚ).ne'
-      (NumberField.AdelicBox.adelicAddHaar_adelicBox_lt_top ℚ).ne).ne'
-  exact ⟨_, inv_mul_cancel₀ hne⟩
-
-theorem exists_infSection : ∃ E : (InfiniteAdeleRing ℚ)ˣ →* (AdeleRing (𝓞 ℚ) ℚ)ˣ,
-    ∀ u : (InfiniteAdeleRing ℚ)ˣ, M4aHerbrand.infPart (E u) = u ∧ RatIdele.finPart (E u) = 1 :=
-  ⟨Units.map ((MonoidHom.inl (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ) :
-      InfiniteAdeleRing ℚ →* InfiniteAdeleRing ℚ × FiniteAdeleRing (𝓞 ℚ) ℚ) : InfiniteAdeleRing ℚ →* AdeleRing (𝓞 ℚ) ℚ),
-    fun u => ⟨Units.ext rfl, Units.ext rfl⟩⟩
-
-theorem exists_isHaarMeasure_infiniteIdele :
-    letI mT : MeasurableSpace (InfiniteAdeleRing ℚ)ˣ := borel _
-    haveI : BorelSpace (InfiniteAdeleRing ℚ)ˣ := ⟨rfl⟩
-    ∃ ν_mul : MeasureTheory.Measure (InfiniteAdeleRing ℚ)ˣ, ν_mul.IsHaarMeasure := by
-  letI mT : MeasurableSpace (InfiniteAdeleRing ℚ)ˣ := borel _
-  haveI : BorelSpace (InfiniteAdeleRing ℚ)ˣ := ⟨rfl⟩
-  exact ⟨Measure.haar, inferInstance⟩
 
 end Ws23Cubic
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5Holes"
@@ -8929,12 +8542,6 @@ end Ws23Jpss
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23PlaceEmbed3 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5 P2MW.S_LanglandsTunnell_RankinSelberg_exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global.Ws23Fam5Holes"
 
 namespace Ws23Fam5
-
-theorem common_abscissa_par {ι : Type*} [Finite ι] (σ : ι → ℝ) {m : ι → ℕ} (P : ∀ i : ι, Fin (m i) → ℂ → Prop)
-    (h : ∀ (i : ι) (α : Fin (m i)) (s' : ℂ), σ i < s'.re → P i α s') :
-    ∃ σt : ℝ, ∀ (i : ι) (α : Fin (m i)) (s' : ℂ), σt < s'.re → P i α s' := by
-  obtain ⟨σt, hσt⟩ := (Set.finite_range σ).bddAbove
-  exact ⟨σt, fun i α s' hs' => h i α s' (lt_of_le_of_lt (hσt ⟨i, rfl⟩) hs')⟩
 
 theorem common_abscissa4 {ι : Type*} [Finite ι] {m : ι → ℕ} (SQ : Finset (HeightOneSpectrum (𝓞 ℚ)))
     (P : ∀ i : ι, Fin (m i) → ↥SQ → Finset (HeightOneSpectrum (𝓞 ℚ)) → ℂ → Prop)

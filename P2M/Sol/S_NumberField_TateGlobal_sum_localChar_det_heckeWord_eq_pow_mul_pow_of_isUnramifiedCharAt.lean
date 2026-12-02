@@ -46,33 +46,6 @@ variable {v : HeightOneSpectrum (𝓞 K)}
 local notation "𝓞v" => HeightOneSpectrum.adicCompletionIntegers K v
 local notation "Kv" => HeightOneSpectrum.adicCompletion K v
 
-theorem mul_mem_localIntegralSet {g h : GL (Fin 2) (Kv)} (hg : g ∈ localIntegralSet K v)
-    (hh : h ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v := by
-  rw [mem_localIntegralSet] at hg hh ⊢
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Units.val_mul, Matrix.mul_apply]
-    exact Subring.sum_mem _ fun k _ => Subring.mul_mem _ (hg.1 i k) (hh.1 k j)
-  · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply]
-    exact Subring.sum_mem _ fun k _ => Subring.mul_mem _ (hh.2 i k) (hg.2 k j)
-
-theorem inv_mem_localIntegralSet {g : GL (Fin 2) (Kv)} (hg : g ∈ localIntegralSet K v) :
-    g⁻¹ ∈ localIntegralSet K v := by
-  rw [mem_localIntegralSet] at hg ⊢
-  rw [inv_inv]
-  exact ⟨hg.2, hg.1⟩
-
-theorem mul_mem_localIntegralSet_iff_left {g h : GL (Fin 2) (Kv)} (hg : g ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet hg hh⟩
-  have := mul_mem_localIntegralSet (inv_mem_localIntegralSet hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
-theorem mul_mem_localIntegralSet_iff_right {g h : GL (Fin 2) (Kv)} (hh : h ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hg => mul_mem_localIntegralSet hg hh⟩
-  have := mul_mem_localIntegralSet hgh (inv_mem_localIntegralSet hh)
-  rwa [mul_inv_cancel_right] at this
-
 theorem mem_localIntegralSet_of_mem_integralSubgroup {u : GL (Fin 2) (Kv)}
     (hu : u ∈ integralSubgroup (𝓞v) (Kv)) : u ∈ localIntegralSet K v := by
   obtain ⟨y, rfl⟩ := hu
@@ -180,11 +153,6 @@ theorem cosetSum_eq_of_isHeckeCosetSystem {ι₀ ι₁ : Type*} [Fintype ι₀] 
   have hu : (reps₀ i)⁻¹ * reps₁ (e i) ∈ U := QuotientGroup.eq.1 (he i)
   have eq : reps₁ (e i) = reps₀ i * ((reps₀ i)⁻¹ * reps₁ (e i)) := by group
   rw [eq, hFU _ _ hu]
-
-theorem nonempty_of_isHeckeCosetSystem {ι : Type*} {reps : ι → G}
-    (h : HeckeIntegralSeam.IsHeckeCosetSystem U g₀ reps) : Nonempty ι := by
-  obtain ⟨i, -⟩ := h.covers g₀ (HeckePair.self_mem_doubleCoset g₀)
-  exact ⟨i⟩
 
 end CosetSystem
 
@@ -299,8 +267,6 @@ variable {v}
 
 theorem psi_apply (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (y : GL (Fin 2) (Kv)) :
     psi v χ y = ((χ (idl K v (Matrix.GeneralLinearGroup.det y)) : ℂˣ) : ℂ) := rfl
-
-theorem chiHat_ne_zero (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) : chiHat v χ ≠ 0 := Units.ne_zero _
 
 theorem psi_eq_chiHat_of_isUnramifiedCharAt {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ}
     (hχ : TateGlobal.IsUnramifiedCharAt χ v) {y : GL (Fin 2) (Kv)}

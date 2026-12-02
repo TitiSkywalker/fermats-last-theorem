@@ -28,14 +28,6 @@ noncomputable def op {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec 
   inv_mul_cancel t x := L.mul_inv_cancel t x
   mul_natural t t' ψ hψ x y := L.mul_natural t t' ψ hψ y x
 
-theorem op_mul {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f) :
-    (op L).mul t x y = L.mul t y x := rfl
-
-theorem op_one {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    (op L).one t = L.one t := rfl
-
 end CommLambda
 
 theorem solution

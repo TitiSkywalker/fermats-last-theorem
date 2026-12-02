@@ -61,11 +61,6 @@ theorem mem_restrictAlong_iff {K F F' : Type*} [Field K] [Field F] [Field F'] [A
     f ∈ (w.restrictAlong φ hφ).toValuationSubring ↔ φ f ∈ w.toValuationSubring :=
   Iff.rfl
 
-theorem restrictAlong_eq_self_of_forall_eq {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (φ : F →ₐ[K] F) (hφ : φ.toRingHom.IsIntegral) (hid : ∀ x, φ x = x) (w : Place K F) :
-    w.restrictAlong φ hφ = w :=
-  Place.ext (SetLike.ext fun x => by rw [mem_restrictAlong_iff, hid])
-
 theorem isIntegral_inclusion_of_le {K E : Type*} [Field K] [Field E] [Algebra K E]
     {S T : IntermediateField K E} (hST : S ≤ T) (hTS : T ≤ S) :
     (IntermediateField.inclusion hST).toRingHom.IsIntegral :=

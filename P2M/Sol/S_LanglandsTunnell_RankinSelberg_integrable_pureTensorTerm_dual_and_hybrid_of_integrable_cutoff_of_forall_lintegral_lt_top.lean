@@ -79,31 +79,12 @@ theorem transposeInv3_one : transposeInv3 (1 : GL (Fin 3) A) = 1 :=
     show (((1 : GL (Fin 3) A)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ = 1
     rw [inv_one, Units.val_one, Matrix.transpose_one])
 
-theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transposeInv3 g) = g :=
-  Units.ext (by
-    show ((((transposeInv3 g)⁻¹ : GL (Fin 3) A)) : Matrix (Fin 3) (Fin 3) A)ᵀ = g
-    show (((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ)ᵀ = g
-    rw [Matrix.transpose_transpose])
-
-theorem transposeInv3_inv (g : GL (Fin 3) A) : transposeInv3 g⁻¹ = (transposeInv3 g)⁻¹ := by
-  have h : transposeInv3 g⁻¹ * transposeInv3 g = 1 := by rw [← transposeInv3_mul, inv_mul_cancel, transposeInv3_one]
-  exact eq_inv_of_mul_eq_one_left h
-
 def transposeInv3Hom : GL (Fin 3) A →* GL (Fin 3) A where
   toFun := transposeInv3
   map_one' := transposeInv3_one
   map_mul' := transposeInv3_mul
 
 @[scoped simp] theorem transposeInv3Hom_apply (g : GL (Fin 3) A) : transposeInv3Hom g = transposeInv3 g := rfl
-
-theorem transposeInv3_map {B : Type*} [CommRing B] (f : A →+* B) (g : GL (Fin 3) A) :
-    transposeInv3 (Matrix.GeneralLinearGroup.map f g) = Matrix.GeneralLinearGroup.map f (transposeInv3 g) := by
-  refine Units.ext ?_
-  show (((Matrix.GeneralLinearGroup.map f g)⁻¹ : GL (Fin 3) B) : Matrix (Fin 3) (Fin 3) B)ᵀ =
-    f.mapMatrix (((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ)
-  rw [← map_inv]
-  show (f.mapMatrix ((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ = _
-  rw [RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, Matrix.transpose_map]
 
 theorem longWeyl3_mul_transposeInv3_iotaGL_unipotent {F : Type*} [Field F] (x : F) :
     (longWeyl3 : GL (Fin 3) F) * transposeInv3 (iotaGL (unipotent x)) = upperUnipotent3 0 (-x) 0 * longWeyl3 := by
@@ -136,58 +117,17 @@ theorem weyl2_mul_transposeInvN_unipotent {F : Type*} [Field F] (w₀ : GL (Fin 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [unipotent, Matrix.mul_apply]
 
-theorem weyl2_mul_transposeInvN_unipotentGL2 (w₀ : GL (Fin 2) A)
-    (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) A) = !![0, 1; 1, 0]) (x : A) :
-    w₀ * transposeInvN (Fin 2) (unipotentGL2 x) = unipotentGL2 (-x) * w₀ := by
-  refine Units.ext ?_
-  have hinv : ((unipotentGL2 x)⁻¹ : GL (Fin 2) A) = unipotentGL2 (-x) := by
-    refine inv_eq_of_mul_eq_one_right ?_
-    rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero]
-  show (w₀ : Matrix (Fin 2) (Fin 2) A) * (((unipotentGL2 x)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)ᵀ =
-    (unipotentGL2 (-x) : Matrix (Fin 2) (Fin 2) A) * w₀
-  rw [hinv, hw₀]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
-
 theorem unipotent_eq_unipotentGL2 {F : Type*} [Field F] (x : F) : unipotent x = unipotentGL2 x :=
   Units.ext rfl
 
 theorem det_unipotentGL2 (x : A) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 :=
   Units.ext (by simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of])
 
-theorem transposeInvN_map {B : Type*} [CommRing B] (f : A →+* B) (g : GL (Fin 2) A) :
-    transposeInvN (Fin 2) (Matrix.GeneralLinearGroup.map f g) = Matrix.GeneralLinearGroup.map f (transposeInvN (Fin 2) g) := by
-  refine Units.ext ?_
-  rw [coe_transposeInvN, ← map_inv]
-  show ((f.mapMatrix ((g⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)))ᵀ = f.mapMatrix (((g⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)ᵀ)
-  rw [RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, Matrix.transpose_map]
-
 end MatrixFurniture
 
 section AddChars
 
-theorem norm_psiPadicFun {p : ℕ} [Fact p.Prime] (x : ℚ_[p]) : ‖psiPadicFun x‖ = 1 := by
-  unfold psiPadicFun
-  set a : ℤ := (exists_pPow_approx x).choose
-  set k : ℕ := (exists_pPow_approx x).choose_spec.choose
-  have h : -(2 * (Real.pi : ℂ) * Complex.I) * ((a : ℂ) / (p : ℂ) ^ k) =
-      ((-(2 * Real.pi * ((a : ℝ) / (p : ℝ) ^ k)) : ℝ) : ℂ) * Complex.I := by
-    push_cast
-    ring
-  rw [h, Complex.norm_exp_ofReal_mul_I]
-
 local instance (q : Nat.Primes) : Fact q.1.Prime := ⟨q.2⟩ in
-theorem norm_psiV (v : HeightOneSpectrum (𝓞 ℚ)) (x : v.adicCompletion ℚ) : ‖psiV v x‖ = 1 := by
-  rw [psiV_apply, psiPadic_apply, norm_psiPadicFun]
-
-theorem norm_psiFin (t : FiniteAdeleRing (𝓞 ℚ) ℚ) : ‖psiFin t‖ = 1 := by
-  rw [psiFin_apply, finprod_eq_prod_of_mulSupport_subset _ (s := (mulSupport_psiV_finite t).toFinset)
-    (by simp), norm_prod]
-  exact Finset.prod_eq_one fun v _ => norm_psiV v _
-
-theorem norm_psiQ_of_fst_eq_zero (t : AdeleRing (𝓞 ℚ) ℚ) (ht : t.1 = 0) : ‖psiQ t‖ = 1 := by
-  rw [psiQ_apply, ht, AddChar.map_zero_eq_one, one_mul, norm_psiFin]
-
 theorem psiQ_adeleSingleAt (v : HeightOneSpectrum (𝓞 ℚ)) (x : v.adicCompletion ℚ) :
     psiQ (adeleSingleAt ℚ v x) = psiV v x := by
   rw [adeleSingleAt_apply, psiQ_apply, AddChar.map_zero_eq_one, one_mul, psiFin_apply]
@@ -201,18 +141,6 @@ theorem psiLoc_eq_of_inv_eq_psiQ {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (
   have hψ : ψ = psiQ⁻¹ := by rw [← hψQ, inv_inv]
   show ψ (adeleSingleAt ℚ v x) = _
   rw [hψ, AddChar.inv_apply, ← map_neg, psiQ_adeleSingleAt]
-
-theorem psiLoc_eq_psiLocal_inv {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (hψQ : ψ⁻¹ = psiQ)
-    (v : HeightOneSpectrum (𝓞 ℚ)) : psiLoc ψ v = (psiLocal ℚ v)⁻¹ := by
-  refine DFunLike.ext _ _ fun (x : v.adicCompletion ℚ) => ?_
-  rw [psiLoc_eq_of_inv_eq_psiQ hψQ, AddChar.inv_apply, psiLocal_rat_eq_psiV]
-
-theorem norm_psiLocal (v : HeightOneSpectrum (𝓞 ℚ)) (x : v.adicCompletion ℚ) : ‖psiLocal ℚ v x‖ = 1 := by
-  rw [psiLocal_rat_eq_psiV, norm_psiV]
-
-theorem norm_psiLoc {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (hψQ : ψ⁻¹ = psiQ)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (x : v.adicCompletion ℚ) : ‖psiLoc ψ v x‖ = 1 := by
-  rw [psiLoc_eq_of_inv_eq_psiQ hψQ, norm_psiV]
 
 end AddChars
 
@@ -250,18 +178,8 @@ theorem localAt_placeEmbed_of_ne {q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ 
   show finComponent (𝓞 ℚ) ℚ q (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = 1
   rw [glFin_finEmbed, finComponent_localEmbed_of_ne (𝓞 ℚ) ℚ p x hq]
 
-theorem glArch_placeEmbed (x : GL (Fin 2) (p.adicCompletion ℚ)) : glArch (𝓞 ℚ) ℚ (placeEmbed ℚ p x) = 1 :=
-  glArch_finEmbed (𝓞 ℚ) ℚ _
-
 @[scoped simp] theorem projAt_embAt (x : GL (Fin 2) (p.adicCompletion ℚ)) : projAt p (embAt p x) = x :=
   localAt_placeEmbed p x
-
-theorem ext_of_glArch_localAt {g h : AdelicGL2 (𝓞 ℚ) ℚ} (harch : glArch (𝓞 ℚ) ℚ g = glArch (𝓞 ℚ) ℚ h)
-    (hfin : ∀ v : HeightOneSpectrum (𝓞 ℚ), localAt ℚ v g = localAt ℚ v h) : g = h := by
-  refine Units.ext (matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 ℚ) ℚ ?_ ?_)
-  · exact congrArg Units.val harch
-  · refine matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 ℚ) ℚ fun w => ?_
-    exact congrArg Units.val (hfin w)
 
 theorem continuous_placeEmbed' : Continuous (placeEmbed ℚ p) := by
 
@@ -304,53 +222,11 @@ theorem continuous_placeEmbed' : Continuous (placeEmbed ℚ p) := by
 theorem continuous_embAt : Continuous (embAt p) :=
   (continuous_placeEmbed' p).subtype_mk _
 
-theorem conj_placeEmbed (Y : AdelicGL2 (𝓞 ℚ) ℚ) (u : GL (Fin 2) (p.adicCompletion ℚ)) :
-    Y⁻¹ * placeEmbed ℚ p u * Y = placeEmbed ℚ p ((localAt ℚ p Y)⁻¹ * u * localAt ℚ p Y) := by
-  refine ext_of_glArch_localAt ?_ fun v => ?_
-  · rw [map_mul, map_mul, glArch_placeEmbed, glArch_placeEmbed, mul_one, map_inv, inv_mul_cancel]
-  · by_cases hv : v = p
-    · subst hv
-      rw [map_mul, map_mul, localAt_placeEmbed, localAt_placeEmbed, map_inv]
-    · rw [map_mul, map_mul, localAt_placeEmbed_of_ne p hv, localAt_placeEmbed_of_ne p hv, mul_one, map_inv,
-        inv_mul_cancel]
-
-theorem placeEmbed_mul_comm {g : AdelicGL2 (𝓞 ℚ) ℚ} (hg : localAt ℚ p g = 1)
-    (x : GL (Fin 2) (p.adicCompletion ℚ)) : placeEmbed ℚ p x * g = g * placeEmbed ℚ p x := by
-  have h := conj_placeEmbed p g x
-  rw [hg, inv_one, one_mul, mul_one] at h
-  calc placeEmbed ℚ p x * g = g * (g⁻¹ * placeEmbed ℚ p x * g) := by group
-    _ = g * placeEmbed ℚ p x := by rw [h]
-
-theorem commute_placeEmbed_of_ne {q : HeightOneSpectrum (𝓞 ℚ)} (hpq : p ≠ q)
-    (x : GL (Fin 2) (p.adicCompletion ℚ)) (y : GL (Fin 2) (q.adicCompletion ℚ)) :
-    Commute (placeEmbed ℚ p x) (placeEmbed ℚ q y) :=
-  placeEmbed_mul_comm p (localAt_placeEmbed_of_ne q hpq y) x
-
 theorem localAt_unipotentGL2 (t : AdeleRing (𝓞 ℚ) ℚ) (v : HeightOneSpectrum (𝓞 ℚ)) :
     localAt ℚ v (unipotentGL2 t) = unipotentGL2 (t.2 v) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [localAt_apply]
   fin_cases i <;> fin_cases j <;> rfl
-
-theorem glArch_unipotentGL2 (t : AdeleRing (𝓞 ℚ) ℚ) : glArch (𝓞 ℚ) ℚ (unipotentGL2 t) = unipotentGL2 t.1 := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [glArch_apply]
-  fin_cases i <;> fin_cases j <;> rfl
-
-theorem unipotentGL2_adeleSingleAt (v : HeightOneSpectrum (𝓞 ℚ)) (x : v.adicCompletion ℚ) :
-    unipotentGL2 (adeleSingleAt ℚ v x) = placeEmbed ℚ v (unipotentGL2 x) := by
-  refine ext_of_glArch_localAt ?_ fun w => ?_
-  · rw [glArch_unipotentGL2, glArch_placeEmbed, adeleSingleAt_apply]
-    exact unipotentGL2_zero
-  · rw [localAt_unipotentGL2, adeleSingleAt_apply]
-    by_cases hw : w = v
-    · subst hw
-      rw [localAt_placeEmbed]
-      show unipotentGL2 (finAdeleSingleAt ℚ w x w) = _
-      rw [finAdeleSingleAt_apply_self]
-    · rw [localAt_placeEmbed_of_ne v hw]
-      show unipotentGL2 (finAdeleSingleAt ℚ v x w) = 1
-      rw [finAdeleSingleAt_apply_of_ne ℚ v x hw, unipotentGL2_zero]
 
 end AdelicGL2
 
@@ -360,19 +236,6 @@ theorem eq_unipotentGL2_of_mem_adelicUnipotent {n : AdelicGL2 (𝓞 ℚ) ℚ} (h
     ∃ t : AdeleRing (𝓞 ℚ) ℚ, n = unipotentGL2 t := by
   obtain ⟨a, rfl⟩ := hn
   exact ⟨a.toAdd, rfl⟩
-
-theorem fst_eq_zero_of_unipotentGL2_mem {t : AdeleRing (𝓞 ℚ) ℚ} (ht : unipotentGL2 t ∈ finiteAdelicGL2Subgroup ℚ) :
-    t.1 = 0 := by
-  have h := (mem_finiteAdelicGL2Subgroup_iff ℚ _).1 ht
-  rw [glArch_unipotentGL2] at h
-  have h01 := congrArg (fun u : GL (Fin 2) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ)) 0 1) h
-  simpa using h01
-
-theorem apply_eq_zero_of_localAt_unipotentGL2_eq_one {t : AdeleRing (𝓞 ℚ) ℚ} {v : HeightOneSpectrum (𝓞 ℚ)}
-    (h : localAt ℚ v (unipotentGL2 t) = 1) : t.2 v = 0 := by
-  rw [localAt_unipotentGL2] at h
-  have h01 := congrArg (fun u : GL (Fin 2) (v.adicCompletion ℚ) => (u : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 0 1) h
-  simpa using h01
 
 end FinFactor
 
@@ -405,10 +268,6 @@ theorem IsLocallyConstant.add' {M : Type*} [Add M] {X : Type*} [TopologicalSpace
 theorem IsLocallyConstant.smul' {R M : Type*} [SMul R M] {X : Type*} [TopologicalSpace X] {f : X → M}
     (hf : IsLocallyConstant f) (c : R) : IsLocallyConstant (c • f) :=
   hf.comp fun m => c • m
-
-theorem IsLocallyConstant.mul' {M : Type*} [Mul M] {X : Type*} [TopologicalSpace X] {f g : X → M}
-    (hf : IsLocallyConstant f) (hg : IsLocallyConstant g) : IsLocallyConstant (f * g) :=
-  (hf.prodMk hg).comp fun q : M × M => q.1 * q.2
 
 def locallyConstantSubmodule (X : Type*) [TopologicalSpace X] : Submodule ℂ (X → ℂ) where
   carrier := {f | IsLocallyConstant f}
@@ -589,9 +448,6 @@ theorem cellWt_unipotent_mul {n : AdelicGL2 (𝓞 ℚ) ℚ} (hn : n ∈ adelicUn
     cellWt SQ (n * X) = cellWt SQ X := by
   unfold cellWt; rw [isBigCell_unipotent_mul SQ hn]
 
-theorem norm_cellWt_le_one (X : AdelicGL2 (𝓞 ℚ) ℚ) : ‖cellWt SQ X‖ ≤ 1 := by
-  unfold cellWt; split_ifs <;> simp
-
 theorem indicator_bigCell_eq (f : finiteAdelicGL2Subgroup ℚ → ℂ) (g : finiteAdelicGL2Subgroup ℚ) :
     (bigCell SQ).indicator f g = cellWt SQ (g : AdelicGL2 (𝓞 ℚ) ℚ) * f g := by
   classical
@@ -706,45 +562,10 @@ theorem finprod_hybrid_split (Wb : ∀ p : ↥SQ, LocalGL3 p.1 → ℂ) (X : fin
 
 end EulerSplit
 
-theorem localAt_listProd_eq_one {ι : Type*} (L : List ι) (f : ι → AdelicGL2 (𝓞 ℚ) ℚ) (p : HeightOneSpectrum (𝓞 ℚ))
-    (h : ∀ q, localAt ℚ p (f q) = 1) : localAt ℚ p (L.map f).prod = 1 := by
-  rw [map_list_prod, List.map_map]
-  exact List.prod_eq_one fun x hx => by
-    obtain ⟨q, _, rfl⟩ := List.mem_map.1 hx
-    exact h q
-
 section IsolationIntegrable
 
 def cw (s' : ℂ) (g : finiteAdelicGL2Subgroup ℚ) : ℂ :=
   ((ideleNorm ℚ (Matrix.GeneralLinearGroup.det (g : AdelicGL2 (𝓞 ℚ) ℚ)) : ℝ) : ℂ) ^ (s' - 1 / 2)
-
-theorem continuous_det_adelic : Continuous fun g : AdelicGL2 (𝓞 ℚ) ℚ => Matrix.GeneralLinearGroup.det g :=
-  Units.continuous_iff.2 ⟨(Units.continuous_val.matrix_det :
-      Continuous fun g : AdelicGL2 (𝓞 ℚ) ℚ => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)).det),
-    (Units.continuous_coe_inv.matrix_det :
-      Continuous fun g : AdelicGL2 (𝓞 ℚ) ℚ => ((g⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)).det)⟩
-
-theorem continuous_ideleNorm_det_coe :
-    Continuous fun g : finiteAdelicGL2Subgroup ℚ => ideleNorm ℚ (Matrix.GeneralLinearGroup.det (g : AdelicGL2 (𝓞 ℚ) ℚ)) :=
-  ((NumberField.TateGlobal.continuous_ideleNorm ℚ).comp continuous_det_adelic).comp continuous_subtype_val
-
-theorem measurable_cw (s' : ℂ) : Measurable (cw s') :=
-  (Complex.continuous_ofReal.comp continuous_ideleNorm_det_coe).measurable.pow_const _
-
-theorem cw_mul (s' : ℂ) (g h : finiteAdelicGL2Subgroup ℚ) : cw s' (g * h) = cw s' g * cw s' h := by
-  simp only [cw, Subgroup.coe_mul, map_mul, ideleNorm_mul]
-  push_cast
-  exact Complex.mul_cpow_ofReal_nonneg (ideleNorm_pos _).le (ideleNorm_pos _).le _
-
-theorem cw_ne_zero (s' : ℂ) (g : finiteAdelicGL2Subgroup ℚ) : cw s' g ≠ 0 := by
-  rw [cw, Complex.cpow_def_of_ne_zero]
-  · exact Complex.exp_ne_zero _
-  · exact_mod_cast (ideleNorm_pos _).ne'
-
-theorem cw_unipotent_mul (s' : ℂ) {n : finiteAdelicGL2Subgroup ℚ} (hn : (n : AdelicGL2 (𝓞 ℚ) ℚ) ∈ adelicUnipotent ℚ)
-    (g : finiteAdelicGL2Subgroup ℚ) : cw s' (n * g) = cw s' g := by
-  obtain ⟨t, ht⟩ := eq_unipotentGL2_of_mem_adelicUnipotent hn
-  simp only [cw, Subgroup.coe_mul, map_mul, ht, det_unipotentGL2, one_mul]
 
 theorem mem_range_unipotentGL2Hom_iff {A : Type*} [CommRing A] (g : GL (Fin 2) A) :
     g ∈ (unipotentGL2Hom (R := A)).range ↔
@@ -773,22 +594,8 @@ theorem isClosed_range_unipotentGL2Hom {A : Type*} [CommRing A] [TopologicalSpac
   exact ((isClosed_singleton.preimage (hc 0 0)).inter (isClosed_singleton.preimage (hc 1 0))).inter
     (isClosed_singleton.preimage (hc 1 1))
 
-theorem isClosed_finUnipotent :
-    IsClosed ((RSCarrier.finUnipotent : Subgroup ↥(finiteAdelicGL2Subgroup ℚ)) : Set ↥(finiteAdelicGL2Subgroup ℚ)) := by
-  rw [show ((RSCarrier.finUnipotent : Subgroup ↥(finiteAdelicGL2Subgroup ℚ)) : Set ↥(finiteAdelicGL2Subgroup ℚ)) =
-      Subtype.val ⁻¹' ((adelicUnipotent ℚ : Subgroup (AdelicGL2 (𝓞 ℚ) ℚ)) : Set (AdelicGL2 (𝓞 ℚ) ℚ)) from rfl]
-  exact isClosed_range_unipotentGL2Hom.preimage continuous_subtype_val
-
 theorem coe_finUnipotent_mem (n : (RSCarrier.finUnipotent : Subgroup ↥(finiteAdelicGL2Subgroup ℚ))) :
     ((n : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) ∈ adelicUnipotent ℚ := n.2
-
-theorem finUnipotent_comm (a b : (RSCarrier.finUnipotent : Subgroup ↥(finiteAdelicGL2Subgroup ℚ))) : a * b = b * a := by
-  obtain ⟨s, hs⟩ := eq_unipotentGL2_of_mem_adelicUnipotent (coe_finUnipotent_mem a)
-  obtain ⟨t, ht⟩ := eq_unipotentGL2_of_mem_adelicUnipotent (coe_finUnipotent_mem b)
-  refine Subtype.ext (Subtype.ext ?_)
-  show ((a : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) * ((b : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) =
-    ((b : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) * ((a : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ)
-  rw [hs, ht, ← unipotentGL2_add, ← unipotentGL2_add, add_comm]
 
 theorem isMulRightInvariant_of_comm {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
     (μ' : Measure G) [μ'.IsMulLeftInvariant] (hcomm : ∀ a b : G, a * b = b * a) : μ'.IsMulRightInvariant :=

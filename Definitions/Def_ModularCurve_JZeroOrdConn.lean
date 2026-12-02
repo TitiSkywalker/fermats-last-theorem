@@ -93,25 +93,6 @@ theorem baseChange_sub_mem_specKernel
         rw [map_sub, D.inertia_comm σ hσ, sub_self],
       fun a => hρ σ x ⟨σ • (x : ℕ → JZero N), ModularCurve.TateModule.smul_mem σ x.2⟩ rfl a⟩) w
 
-theorem JZeroOrdConn.of_finrank_le_one
-    (W : Submodule K (K ⊗[O''] (O'' ⊗[ℤ_[ℓ]] TateModule ℓ (JZero N)))) [Module.Finite K W]
-    (hW : Module.finrank K W ≤ 1) : JZeroOrdConn D W :=
-  ⟨le_trans (Submodule.finrank_mono (inf_le_left : W ⊓ specKernel D O'' K ≤ W)) hW⟩
-
-theorem not_jZeroOrdConn_top_of_two_le_finrank_specKernel [Module.Finite K (specKernel D O'' K)]
-    (h : 2 ≤ Module.finrank K (specKernel D O'' K)) :
-    ¬ JZeroOrdConn D (⊤ : Submodule K (K ⊗[O''] (O'' ⊗[ℤ_[ℓ]] TateModule ℓ (JZero N)))) := by
-  intro hc
-  have h1 := hc.finrank_inf_specKernel_le_one
-  haveI : IsNoetherian K ↥(specKernel D O'' K) :=
-    isNoetherian_of_isNoetherianRing_of_finite K ↥(specKernel D O'' K)
-  haveI : Module.Finite K ↥((⊤ : Submodule K (K ⊗[O''] (O'' ⊗[ℤ_[ℓ]] TateModule ℓ (JZero N)))) ⊓
-      specKernel D O'' K) :=
-    Module.Finite.of_injective (Submodule.inclusion inf_le_right) (Submodule.inclusion_injective _)
-  have h2 := Submodule.finrank_mono (le_inf le_top le_rfl : specKernel D O'' K ≤
-    (⊤ : Submodule K (K ⊗[O''] (O'' ⊗[ℤ_[ℓ]] TateModule ℓ (JZero N)))) ⊓ specKernel D O'' K)
-  omega
-
 end OrdConn
 
 end ModularCurve

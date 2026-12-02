@@ -610,13 +610,6 @@ theorem WP_map_eval₂Hom {T : Type} [CommRing T] (f : R →+* T) (x : Fin 5 →
       WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP_a₁, WP_a₂, WP_a₃, WP_a₄, WP_a₆,
       MvPolynomial.eval₂Hom_X']
 
-theorem WP_map_map {S : Type} [CommRing S] (f : R →+* S) :
-    (WP R).map (MvPolynomial.map f) = WP S := by
-  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
-    simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
-      WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP_a₁, WP_a₂, WP_a₃, WP_a₄, WP_a₆,
-      MvPolynomial.map_X]
-
 theorem C3_map {T : Type} [CommRing T] (φ : B3 R →+* T) :
     (C3 R).map φ = ⟨1, φ (MvPolynomial.X 0), φ (MvPolynomial.X 1), φ (MvPolynomial.X 2)⟩ := by
   rw [show (C3 R).map φ = ⟨Units.map (φ : B3 R →* T) 1, φ (MvPolynomial.X 0),
@@ -772,12 +765,6 @@ theorem isUnit_qr_a1 :
   have h := isUnit_qr_a1Du
   rw [map_mul] at h
   exact isUnit_of_mul_isUnit_left h
-
-theorem isUnit_qr_Du :
-    IsUnit (algebraMap (MvPolynomial (Fin 5) (ZMod 2)) Qr (Du (ZMod 2))) := by
-  have h := isUnit_qr_a1Du
-  rw [map_mul] at h
-  exact isUnit_of_mul_isUnit_right h
 
 theorem algebraMap_qr_injective :
     Function.Injective (algebraMap (MvPolynomial (Fin 5) (ZMod 2)) Qr) :=

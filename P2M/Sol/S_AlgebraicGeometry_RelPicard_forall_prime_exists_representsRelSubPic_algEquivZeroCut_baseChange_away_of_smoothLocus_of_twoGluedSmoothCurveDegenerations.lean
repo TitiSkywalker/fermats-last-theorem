@@ -161,27 +161,6 @@ theorem hg_baseChange (g : ℕ)
   rw [← e1.finrank_eq]
   exact hg k (x' ≫ specMap R A) 𝒱
 
-theorem h0_baseChange (n : ℕ)
-    (h0 : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-      (𝒲 : (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).TwoAffineOpenCover),
-      Module.finrank k ↥(𝒲.sectionsOf (fibreAt c (𝟙 _) x)
-        (SheafOfModules.unit (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).ringCatSheaf)).H0 = n) :
-    ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x' : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A))
-      (𝒲 : (pullback (pullback.snd (baseChange R c A) (𝟙 (Spec (CommRingCat.of A)))) x').TwoAffineOpenCover),
-      Module.finrank k ↥(𝒲.sectionsOf (fibreAt (baseChange R c A) (𝟙 _) x')
-        (SheafOfModules.unit (pullback (pullback.snd (baseChange R c A) (𝟙 (Spec (CommRingCat.of A)))) x').ringCatSheaf)).H0 = n := by
-  intro k _ _ x' 𝒲
-  obtain ⟨φ, hφ⟩ := exists_cutFibreIso_baseChange c A x'
-  obtain ⟨𝒱, -, -, ⟨e0⟩, -⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
-    (fibreAt c (𝟙 _) (x' ≫ specMap R A)) (fibreAt (baseChange R c A) (𝟙 _) x') φ hφ 𝒲
-    (𝟙_ _) (𝟙_ _)
-    (Scheme.Modules.pullbackTensorUnitObjIso φ.hom).symm
-  change Module.finrank k ↥(𝒲.sectionsOf (fibreAt (baseChange R c A) (𝟙 _) x') (𝟙_ _)).H0 = n
-  rw [← e0.finrank_eq]
-  exact h0 k (x' ≫ specMap R A) 𝒱
-
 theorem smooth_U_baseChange (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)] :
     SmoothOfRelativeDimension 1 ((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A) := by
 
@@ -402,15 +381,6 @@ theorem A3_hχ [IsProper c]
   · intro 𝒲'
     exact hg_baseChange c A g hg k x 𝒲'
 
-noncomputable def twoAffineOpenCoverOfIso {X Y : Scheme.{u}} (φ : X ≅ Y) (𝒲 : Y.TwoAffineOpenCover) :
-    X.TwoAffineOpenCover :=
-  { U0 := φ.hom ⁻¹ᵁ 𝒲.U0
-    U1 := φ.hom ⁻¹ᵁ 𝒲.U1
-    isAffineOpen_U0 := 𝒲.isAffineOpen_U0.preimage_of_isIso φ.hom
-    isAffineOpen_U1 := 𝒲.isAffineOpen_U1.preimage_of_isIso φ.hom
-    sup_eq_top := by rw [← Scheme.Hom.preimage_sup, 𝒲.sup_eq_top]; rfl
-    isAffineOpen_inf := by rw [← Scheme.Hom.preimage_inf]; exact 𝒲.isAffineOpen_inf.preimage_of_isIso φ.hom }
-
 theorem hbad_baseChange (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (U : C.Opens)
     (hbad : ∀ (k : Type u) [Field k] [IsAlgClosed k]
       (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)), ¬ Smooth (pullback.snd c s) →
@@ -459,15 +429,6 @@ theorem hbad_baseChange (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) 
         (∃ W₂ : (pullback (baseChange R c A) s').Opens, (W₂ : Set ↥(pullback (baseChange R c A) s')) = (Set.range i₁.1.base)ᶜ ∧
           IsOpenImmersion ((i₂.1 ⁻¹ᵁ W₂).ι ≫ i₂.1)) :=
   AlgebraicGeometry.RelPicard.twoGluedSmoothCurveDegenerations_baseChange c A ε U hbad
-
-theorem hgoodU_of_hUmax [Flat c] [LocallyOfFinitePresentation c] (U : C.Opens)
-    (hUmax : ∀ W : C.Opens, SmoothOfRelativeDimension 1 (W.ι ≫ c) → W ≤ U)
-    {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-    (hsm : SmoothOfRelativeDimension 1 (pullback.snd c x)) :
-    Set.range (pullback.fst c x).base ⊆ (U : Set C) := by
-  intro y hy
-  obtain ⟨W, hyW, hW⟩ := exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd c x hsm y hy
-  exact hUmax W hW hyW
 
 theorem hgoodU_baseChange (U : C.Opens)
     (hgoodU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)),

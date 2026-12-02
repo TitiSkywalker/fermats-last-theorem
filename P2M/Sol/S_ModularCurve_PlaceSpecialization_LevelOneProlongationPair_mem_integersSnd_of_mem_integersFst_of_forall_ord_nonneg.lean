@@ -50,25 +50,6 @@ p2m_open "ModularCurve.PlaceSpecialization.LevelOneProlongationPair ModularCurve
 
 variable {q : ℕ} [Fact q.Prime] {k : Type*} [Field k]
 
-theorem mapDomain_filter_apply_nonneg
-    (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
-    (p : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) → Prop) [DecidablePred p]
-    (g : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) → Place k ↥(modularFunctionFieldC k 1))
-    (b : Place k ↥(modularFunctionFieldC k 1))
-    (h : ∀ W, p W → g W = b → 0 ≤ D W) :
-    0 ≤ Finsupp.mapDomain g (D.filter p) b := by
-  classical
-  rw [Finsupp.mapDomain, Finsupp.sum_apply, Finsupp.sum]
-  apply Finset.sum_nonneg
-  intro W _
-  rw [Finsupp.single_apply]
-  split_ifs with hWb
-  · rw [Finsupp.filter_apply]
-    split_ifs with hpW
-    · exact h W hpW hWb
-    · exact le_rfl
-  · exact le_rfl
-
 end ModularCurve.PlaceSpecialization.LevelOneProlongationPair.RegB
 
 open _root_.ModularCurve.PlaceSpecialization _root_.P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_mem_integersSnd_of_mem_integersFst_of_forall_ord_nonneg.ModularCurve.PlaceSpecialization _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair _root_.P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_mem_integersSnd_of_mem_integersFst_of_forall_ord_nonneg.ModularCurve.PlaceSpecialization.LevelOneProlongationPair ModularCurve.PlaceSpecialization.LevelOneProlongationPair.RegB in

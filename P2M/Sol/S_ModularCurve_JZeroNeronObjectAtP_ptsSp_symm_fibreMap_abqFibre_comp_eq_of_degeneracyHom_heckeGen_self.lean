@@ -126,22 +126,6 @@ theorem Tbar_reductionModL (hpN₀ : ¬ p ∣ N₀) (hA : A.LiesOverPrime p) (h�
     Tbar Λ φ' (reductionModL A N₀ y) = reductionModL A N₀ (letI := heckeModuleBar N₀; t' • y) :=
   (LevelData.reductionModL_smul_eq_ptsSp_symm_schemeHomOverComp N₀ p hpN₀ A hA Λ hΛ t' φ' hφ't y).symm
 
-theorem Tbar_add (hpN₀ : ¬ p ∣ N₀) (hA : A.LiesOverPrime p) (hΛ : Λ.IsJacobian) (t' : HeckeAlg) (φ' : SchemeHomOver Λ.f Λ.f)
-    (hφ't : letI := heckeModuleBar N₀; ∀ x : JZero N₀, (Λ.pts (t' • x)).1 = (Λ.pts x).1 ≫ φ'.1)
-    (u v : JZeroC (ResidueField ↥A) N₀) : Tbar Λ φ' (u + v) = Tbar Λ φ' u + Tbar Λ φ' v := by
-  letI := heckeModuleBar N₀
-  obtain ⟨y, rfl⟩ := reductionModL_surjective N₀ hpN₀ A hA u
-  obtain ⟨y', rfl⟩ := reductionModL_surjective N₀ hpN₀ A hA v
-  rw [← map_add, Tbar_reductionModL hpN₀ hA hΛ t' φ' hφ't, Tbar_reductionModL hpN₀ hA hΛ t' φ' hφ't,
-    Tbar_reductionModL hpN₀ hA hΛ t' φ' hφ't, smul_add, map_add]
-
-theorem Tbar_zero (hpN₀ : ¬ p ∣ N₀) (hA : A.LiesOverPrime p) (hΛ : Λ.IsJacobian) (t' : HeckeAlg) (φ' : SchemeHomOver Λ.f Λ.f)
-    (hφ't : letI := heckeModuleBar N₀; ∀ x : JZero N₀, (Λ.pts (t' • x)).1 = (Λ.pts x).1 ≫ φ'.1) :
-    Tbar Λ φ' 0 = 0 := by
-  have h := Tbar_add hpN₀ hA hΛ t' φ' hφ't 0 0
-  rw [add_zero] at h
-  exact left_eq_add.mp h
-
 theorem exists_nsmul_eq (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (n : ℕ) (hn : 0 < n) (z : SchemeHomOver (resPt A ≫ Λ.σA) O.g) :
     ∃ z' : SchemeHomOver (resPt A ≫ Λ.σA) O.g, O.L.nsmul _ n z' = z := by
   haveI : IsAlgClosed (ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A

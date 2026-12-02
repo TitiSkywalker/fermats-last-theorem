@@ -288,32 +288,15 @@ theorem norm_nC_cpow_neg_le_half {s : ℂ} (hs : 1 ≤ s.re) (v : HeightOneSpect
         exact inv_anti₀ (by norm_num) h2
     _ = 1 / 2 := by rw [Real.rpow_neg (by norm_num), Real.rpow_one, one_div]
 
-theorem norm_nC_cpow_neg_le {s : ℂ} (hs : -1 / 2 ≤ s.re) (v : HeightOneSpectrum (𝓞 K)) :
-    ‖nC v ^ (-s)‖ ≤ (Ideal.absNorm v.asIdeal : ℝ) ^ (1 / 2 : ℝ) := by
-  rw [norm_nC_cpow_neg]
-  exact Real.rpow_le_rpow_of_exponent_le (one_le_nR v) (by linarith)
-
 open scoped Classical in
 
 def coef (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : HeightOneSpectrum (𝓞 K)) : ℂ :=
   if IsUnramifiedCharAt χ v then ((χ (uniformizerIdele K v) : ℂˣ) : ℂ) else 0
 
-open scoped Classical in
-
-def coefD (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : HeightOneSpectrum (𝓞 K)) : ℂ :=
-  if IsUnramifiedCharAt χ v then (((χ (uniformizerIdele K v))⁻¹ : ℂˣ) : ℂ) else 0
-
 theorem norm_coef_le_one {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} (hχu : IsUnitaryChar (𝓞 K) K χ)
     (v : HeightOneSpectrum (𝓞 K)) : ‖coef χ v‖ ≤ 1 := by
   unfold coef; split_ifs
   · exact (hχu _).le
-  · simp
-
-theorem norm_coefD_le_one {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} (hχu : IsUnitaryChar (𝓞 K) K χ)
-    (v : HeightOneSpectrum (𝓞 K)) : ‖coefD χ v‖ ≤ 1 := by
-  unfold coefD; split_ifs
-  · have h := hχu (uniformizerIdele K v)
-    rw [Units.val_inv_eq_inv_val, norm_inv, h, inv_one]
   · simp
 
 def corr (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (T : Finset (HeightOneSpectrum (𝓞 K))) (s : ℂ) : ℂ :=
@@ -327,26 +310,6 @@ theorem differentiable_corr (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (T : Fins
   refine Differentiable.const_cpow differentiable_neg (Or.inl ?_)
   unfold nC
   exact_mod_cast (nC_pos v).ne'
-
-def PT (T : Finset (HeightOneSpectrum (𝓞 K))) : ℝ :=
-  ∏ v ∈ T, (1 + (Ideal.absNorm v.asIdeal : ℝ) ^ (1 / 2 : ℝ))
-
-theorem PT_pos (T : Finset (HeightOneSpectrum (𝓞 K))) : 0 < PT (K := K) T := by
-  unfold PT
-  exact Finset.prod_pos fun v _ => by positivity
-
-theorem norm_corr_le {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} (hχu : IsUnitaryChar (𝓞 K) K χ)
-    (T : Finset (HeightOneSpectrum (𝓞 K))) {s : ℂ} (hs : -1 / 2 ≤ s.re) :
-    ‖corr χ T s‖ ≤ PT (K := K) T := by
-  unfold corr PT
-  refine (Finset.norm_prod_le _ _).trans (Finset.prod_le_prod (fun v _ => norm_nonneg _) fun v _ => ?_)
-  calc ‖(1 : ℂ) - coef χ v * nC v ^ (-s)‖ ≤ ‖(1 : ℂ)‖ + ‖coef χ v * nC v ^ (-s)‖ := norm_sub_le _ _
-    _ ≤ 1 + 1 * (Ideal.absNorm v.asIdeal : ℝ) ^ (1 / 2 : ℝ) := by
-        rw [norm_one, norm_mul]
-        gcongr
-        · exact norm_coef_le_one hχu v
-        · exact norm_nC_cpow_neg_le hs v
-    _ = 1 + (Ideal.absNorm v.asIdeal : ℝ) ^ (1 / 2 : ℝ) := by rw [one_mul]
 
 theorem norm_term_le_half {c : HeightOneSpectrum (𝓞 K) → ℂ} (hc : ∀ v, ‖c v‖ ≤ 1) {s : ℂ}
     (hs : 1 ≤ s.re) (v : HeightOneSpectrum (𝓞 K)) : ‖c v * nC v ^ (-s)‖ ≤ 1 / 2 := by
@@ -428,26 +391,12 @@ theorem euler_eval (v : HeightOneSpectrum (𝓞 K)) (q : ℂ) :
   simp only [heckeDatum, coef]
   split_ifs <;> simp
 
-theorem dual_eval (v : HeightOneSpectrum (𝓞 K)) (q : ℂ) :
-    ((heckeDatum K χ uR aR uC kC).dual v).eval q = 1 - coefD χ v * q := by
-  classical
-  simp only [heckeDatum, coefD]
-  split_ifs <;> simp
-
 theorem LFun_eq (s : ℂ) :
     (heckeDatum K χ uR aR uC kC).LFun s =
       ∏' v : HeightOneSpectrum (𝓞 K), (1 - coef χ v * nC v ^ (-s))⁻¹ := by
   unfold LDatum.LFun
   refine tprod_congr fun v => ?_
   rw [euler_eval]
-  rfl
-
-theorem LFunDual_eq (s : ℂ) :
-    (heckeDatum K χ uR aR uC kC).LFunDual s =
-      ∏' v : HeightOneSpectrum (𝓞 K), (1 - coefD χ v * nC v ^ (-s))⁻¹ := by
-  unfold LDatum.LFunDual
-  refine tprod_congr fun v => ?_
-  rw [dual_eval]
   rfl
 
 def μR (w : {w : InfinitePlace K // w.IsReal}) : ℂ := uR w.1 w.2 + signShift (aR w.1 w.2)
@@ -469,14 +418,6 @@ theorem archFactor_eq (s : ℂ) :
   simp only [LDatum.archFactor, heckeDatum]
   rw [prod_map_sum_singleton, prod_map_sum_singleton]
   rfl
-
-theorem archFactorDual_eq (s : ℂ) :
-    (heckeDatum K χ uR aR uC kC).archFactorDual s =
-      (∏ w : {w : InfinitePlace K // w.IsReal}, Gammaℝ (s + (-uR w.1 w.2 + signShift (aR w.1 w.2)))) *
-        ∏ w : {w : InfinitePlace K // w.IsComplex},
-          Gammaℂ (s + (-uC w.1 w.2 + ((-kC w.1 w.2).natAbs : ℂ) / 2)) := by
-  simp only [LDatum.archFactorDual, heckeDatum]
-  rw [prod_map_sum_singleton, prod_map_sum_singleton]
 
 def invArch (s : ℂ) : ℂ :=
   (∏ w : {w : InfinitePlace K // w.IsReal}, (Gammaℝ (s + μR uR aR w))⁻¹) *

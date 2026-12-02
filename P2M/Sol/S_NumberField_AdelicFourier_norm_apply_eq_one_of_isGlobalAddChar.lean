@@ -54,24 +54,6 @@ theorem norm_apply_eq_one_of_isGlobalAddChar_impl {ψ : AddChar 𝔸 ℂ} (hψ :
     _ ≤ 1 * ‖ψ x‖ := mul_le_mul_of_nonneg_right hneg (norm_nonneg _)
     _ = ‖ψ x‖ := one_mul _
 
-def toCircleAddChar {ψ : AddChar 𝔸 ℂ} (hψ : IsGlobalAddChar F ψ) : AddChar 𝔸 Circle where
-  toFun x := ⟨ψ x, mem_sphere_zero_iff_norm.2 (norm_apply_eq_one_of_isGlobalAddChar_impl F hψ x)⟩
-  map_zero_eq_one' := by
-    ext
-    simp only [AddChar.map_zero_eq_one]
-    rfl
-  map_add_eq_mul' a b := by
-    ext
-    simp only [AddChar.map_add_eq_mul]
-    rfl
-
-theorem coe_toCircleAddChar_apply {ψ : AddChar 𝔸 ℂ} (hψ : IsGlobalAddChar F ψ) (x : 𝔸) :
-    ((toCircleAddChar F hψ x : Circle) : ℂ) = ψ x := rfl
-
-theorem exists_compAddChar_eq_of_isGlobalAddChar_impl {ψ : AddChar 𝔸 ℂ} (hψ : IsGlobalAddChar F ψ) :
-    ∃ e : AddChar 𝔸 Circle, Circle.coeHom.compAddChar e = ψ :=
-  ⟨toCircleAddChar F hψ, by ext x; rfl⟩
-
 end NumberField.AdelicFourier
 
 end

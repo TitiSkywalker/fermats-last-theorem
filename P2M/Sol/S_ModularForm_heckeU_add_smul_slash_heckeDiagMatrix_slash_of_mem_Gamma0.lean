@@ -124,11 +124,6 @@ def heckeRep (p : ℕ) (x : OnePoint (ZMod p)) : GL (Fin 2) ℝ :=
 
 @[scoped simp] theorem heckeRep_coe (j : ZMod p) : heckeRep p j = heckeMatrix p j.val := rfl
 
-theorem heckeT_eq_sum_onePoint [NeZero p] (k : ℤ) (f : ℍ → ℂ) :
-    heckeT k p f = ∑ x : OnePoint (ZMod p), f ∣[k] heckeRep p x := by
-  rw [heckeT_eq_heckeU_add, heckeU_eq_sum_zmod, add_comm]
-  exact (Fintype.sum_option (fun x : OnePoint (ZMod p) ↦ f ∣[k] heckeRep p x)).symm
-
 variable [Fact p.Prime]
 
 variable (p) in
@@ -294,24 +289,6 @@ theorem d_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ CongruenceSubgroup.Ga
     (((γ₁ * γ₂) 1 1 : ℤ) : ZMod N) = ((γ₁ 1 1 : ℤ) : ZMod N) * ((γ₂ 1 1 : ℤ) : ZMod N) := by
   have := map_mul (CongruenceSubgroup.Gamma0Map N) ⟨γ₁, h₁⟩ ⟨γ₂, h₂⟩
   exact this
-
-theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 N) :
-    ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using CongruenceSubgroup.Gamma0_mem.mp hγ
-  have := congrArg (Int.cast : ℤ → ZMod N) (det_eq γ)
-  push_cast at this
-  rw [hc] at this
-  linear_combination this
-
-theorem mem_Gamma1_of_d_eq_one {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 N)
-    (hd : ((γ 1 1 : ℤ) : ZMod N) = 1) : γ ∈ CongruenceSubgroup.Gamma1 N := by
-  rw [CongruenceSubgroup.Gamma1_mem]
-  have ha : ((γ 0 0 : ℤ) : ZMod N) = 1 := by
-    have := det_mod γ hγ; rw [hd, mul_one] at this; exact this
-  exact ⟨by simpa using ha, by simpa using hd, by simpa using CongruenceSubgroup.Gamma0_mem.mp hγ⟩
-
-theorem isUnit_p (hpN : ¬ p ∣ N) : IsUnit (p : ZMod N) :=
-  ZMod.isUnit_prime_of_not_dvd Fact.out hpN
 
 theorem σ_mapGL (γ : SL(2, ℤ)) (c : ℂ) : UpperHalfPlane.σ (mapGL ℝ γ : GL (Fin 2) ℝ) c = c := by
   rw [UpperHalfPlane.σ, if_pos (by simp)]

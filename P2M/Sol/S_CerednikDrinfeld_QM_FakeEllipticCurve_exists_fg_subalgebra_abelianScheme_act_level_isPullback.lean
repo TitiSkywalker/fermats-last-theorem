@@ -48,13 +48,6 @@ def q {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ :
     q f φ ≫ pullback.snd f (ι A) = pullback.snd f (ι B) ≫ Spec.map (CommRingCat.ofHom φ.toRingHom) :=
   pullback.lift_snd _ _ _
 
-theorem q_comp {A B C : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [CommRing C] [Algebra R C]
-    (φ : A →ₐ[R] B) (ψ : B →ₐ[R] C) : q f ψ ≫ q f φ = q f (ψ.comp φ) := by
-  apply pullback.hom_ext
-  · simp only [q, Category.assoc, pullback.lift_fst]
-  · simp only [q, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
-    rw [← Spec.map_comp]; rfl
-
 def restage {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
     (a : pullback f (ι A) ⟶ pullback g (ι A)) (ha : a ≫ pullback.snd g (ι A) = pullback.snd f (ι A)) :
     pullback f (ι B) ⟶ pullback g (ι B) :=
@@ -69,40 +62,6 @@ def restage {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
 @[scoped simp] theorem restage_snd {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
     (a : pullback f (ι A) ⟶ pullback g (ι A)) (ha : a ≫ pullback.snd g (ι A) = pullback.snd f (ι A)) :
     restage f g φ a ha ≫ pullback.snd g (ι B) = pullback.snd f (ι B) := pullback.lift_snd _ _ _
-
-theorem restage_q {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
-    (a : pullback f (ι A) ⟶ pullback g (ι A)) (ha : a ≫ pullback.snd g (ι A) = pullback.snd f (ι A)) :
-    restage f g φ a ha ≫ q g φ = q f φ ≫ a := by
-  apply pullback.hom_ext
-  · simp only [Category.assoc, q_fst, restage_fst]
-  · rw [Category.assoc, q_snd, ← Category.assoc, restage_snd, Category.assoc, ha, q_snd]
-
-theorem eq_restage {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ : A →ₐ[R] B)
-    (a : pullback f (ι A) ⟶ pullback g (ι A)) (ha : a ≫ pullback.snd g (ι A) = pullback.snd f (ι A))
-    (α : pullback f (ι B) ⟶ pullback g (ι B)) (hα : α ≫ pullback.snd g (ι B) = pullback.snd f (ι B))
-    (h : α ≫ q g φ = q f φ ≫ a) : α = restage f g φ a ha := by
-  apply pullback.hom_ext
-  · rw [restage_fst, ← Category.assoc, ← h, Category.assoc, q_fst]
-  · rw [restage_snd, hα]
-
-theorem restage_id {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (φ : A →ₐ[R] B) :
-    restage f f φ (𝟙 _) (Category.id_comp _) = 𝟙 _ :=
-  (eq_restage f f φ _ _ _ (Category.id_comp _) (by simp)).symm
-
-theorem restage_comp (h : Z ⟶ Spec (CommRingCat.of R)) {A B : Type u} [CommRing A] [Algebra R A] [CommRing B]
-    [Algebra R B] (φ : A →ₐ[R] B)
-    (a : pullback f (ι A) ⟶ pullback g (ι A)) (ha : a ≫ pullback.snd g (ι A) = pullback.snd f (ι A))
-    (b : pullback g (ι A) ⟶ pullback h (ι A)) (hb : b ≫ pullback.snd h (ι A) = pullback.snd g (ι A)) :
-    restage f h φ (a ≫ b) (by rw [Category.assoc, hb, ha]) = restage f g φ a ha ≫ restage g h φ b hb :=
-  (eq_restage f h φ _ _ _ (by rw [Category.assoc, restage_snd, restage_snd])
-    (by rw [Category.assoc, restage_q, ← Category.assoc, restage_q, Category.assoc])).symm
-
-theorem restage_restage {A B C : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [CommRing C]
-    [Algebra R C] (φ : A →ₐ[R] B) (ψ : B →ₐ[R] C)
-    (a : pullback f (ι A) ⟶ pullback g (ι A)) (ha : a ≫ pullback.snd g (ι A) = pullback.snd f (ι A)) :
-    restage f g ψ (restage f g φ a ha) (restage_snd f g φ a ha) = restage f g (ψ.comp φ) a ha :=
-  eq_restage f g (ψ.comp φ) _ _ _ (restage_snd _ _ _ _ _)
-    (by rw [← q_comp, ← q_comp, ← Category.assoc, restage_q, Category.assoc, restage_q, Category.assoc])
 
 theorem exists_fg_restage_eq {L : Type u} [CommRing L] [Algebra R L] (T₁ : Subalgebra R L) (hT₁ : T₁.FG)
     [QuasiCompact f] [LocallyOfFiniteType g]
@@ -652,17 +611,6 @@ theorem mul_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T
   obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
   rfl
 
-theorem one_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) : (G.one t₁).1 = (G.one t₂).1 := by
-  subst h; rfl
-
-theorem inv_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) (P₁ : SchemeHomOver t₁ f) (P₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) :
-    (G.inv t₁ P₁).1 = (G.inv t₂ P₂).1 := by
-  subst h
-  obtain rfl : P₁ = P₂ := Subtype.ext hP
-  rfl
-
 theorem toBase_injective {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     Function.Injective
       (baseChangePointToBase ι : SchemeHomOver t' (baseChangeStr ι f) → SchemeHomOver (t' ≫ ι) f) :=
@@ -685,10 +633,6 @@ theorem bcEndo_snd : bcEndo ι φ hφ ≫ pullback.snd f ι = pullback.snd f ι 
 
 theorem bcEndo_over : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f :=
   pullback.lift_snd _ _ _
-
-theorem bcEndo_congr {φ ψ : A ⟶ A} (h : φ = ψ) (hφ : φ ≫ f = f) (hψ : ψ ≫ f = f) :
-    bcEndo ι φ hφ = bcEndo ι ψ hψ := by
-  subst h; rfl
 
 theorem bcEndo_eq_id {φ : A ⟶ A} (h : φ = 𝟙 A) (hφ : φ ≫ f = f) : bcEndo ι φ hφ = 𝟙 _ := by
   subst h
@@ -798,47 +742,6 @@ theorem toBase_nsmulPt (G : RelativeGroupLaw R f) {T : Scheme.{u}} (t' : T ⟶ S
   induction n with
   | zero => exact baseChangePointToBase_one ι G t'
   | succ n ih => simp only [nsmulPt, baseChangePointToBase_mul, ih]
-
-theorem lev_sub_bc (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      FactorsThrough lev P → FactorsThrough lev Q → FactorsThrough lev (G.mul t P Q) ∧ FactorsThrough lev (G.inv t P))
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → FactorsThrough (bcLev ι f lev) Q →
-      FactorsThrough (bcLev ι f lev) ((G.baseChange ι).mul t' P Q) ∧
-        FactorsThrough (bcLev ι f lev) ((G.baseChange ι).inv t' P) := by
-  intro hP hQ
-  rw [factorsThrough_bcLev_iff] at hP hQ
-  rw [factorsThrough_bcLev_iff, factorsThrough_bcLev_iff, baseChangePointToBase_mul, baseChangePointToBase_inv]
-  exact H _ _ _ hP hQ
-
-theorem lev_one_bc (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)), FactorsThrough lev (G.one t))
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
-    FactorsThrough (bcLev ι f lev) ((G.baseChange ι).one t') := by
-  rw [factorsThrough_bcLev_iff, baseChangePointToBase_one]
-  exact H _
-
-theorem lev_torsion_bc (G : RelativeGroupLaw R f) (N : ℕ)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      FactorsThrough lev P → nsmulPt G t N P = G.one t)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → nsmulPt (G.baseChange ι) t' N P = (G.baseChange ι).one t' := by
-  intro hP
-  rw [factorsThrough_bcLev_iff] at hP
-  apply toBase_injective ι t'
-  rw [toBase_nsmulPt, baseChangePointToBase_one]
-  exact H _ _ hP
-
-theorem lev_stable_bc (φ : A ⟶ A) (hφ : φ ≫ f = f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      FactorsThrough lev P → FactorsThrough lev (pushPt φ hφ P))
-    (h' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → FactorsThrough (bcLev ι f lev) (pushPt (bcEndo ι φ hφ) h' P) := by
-  intro hP
-  rw [factorsThrough_bcLev_iff] at hP
-  rw [factorsThrough_bcLev_iff, toBase_pushPt]
-  exact H _ _ hP
 
 end Lev
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_fg_subalgebra_abelianScheme_act_level_isPullback.PkgDesc18 P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_fg_subalgebra_abelianScheme_act_level_isPullback.LevDesc21"

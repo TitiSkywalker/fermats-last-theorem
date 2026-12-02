@@ -81,17 +81,6 @@ theorem IsFixed.add [CharP k p] {H H' : LaurentSeries k} (h : IsFixed p H) (h' :
 theorem mul_natCast_ne_zero {n : ℤ} (hn : n ≠ 0) : n * (p : ℤ) ≠ 0 :=
   mul_ne_zero hn (by exact_mod_cast hp.out.ne_zero)
 
-theorem isFixed_C_intCast [CharP k p] (m : ℤ) : IsFixed p (HahnSeries.C ((m : ℤ) : k) : LaurentSeries k) := by
-  intro n
-  rw [C_apply, coeff_single, coeff_single]
-  by_cases hn : n = 0
-  · subst hn
-    simp only [zero_mul, if_true]
-    have h := map_intCast (frobenius k p) m
-    rw [frobenius_def] at h
-    exact h.symm
-  · rw [if_neg (mul_natCast_ne_zero hn), if_neg hn, zero_pow hp.out.ne_zero]
-
 theorem one_sub_single_mul_geom (a : k) :
     (1 - single 1 a : LaurentSeries k) *
         ((PowerSeries.mk fun n => a ^ n : PowerSeries k) : LaurentSeries k) = 1 := by
@@ -253,11 +242,6 @@ theorem IsPS.sub {x y : LaurentSeries k} (hx : IsPS x) (hy : IsPS y) : IsPS (x -
 
 theorem IsPS.mul {x y : LaurentSeries k} (hx : IsPS x) (hy : IsPS y) : IsPS (x * y) := by
   obtain ⟨P, rfl⟩ := hx; obtain ⟨Q, rfl⟩ := hy; exact ⟨P * Q, map_mul _ _ _⟩
-
-theorem IsPS.smul {x : LaurentSeries k} (hx : IsPS x) (c : k) : IsPS (c • x) := by
-  obtain ⟨P, rfl⟩ := hx
-  refine ⟨PowerSeries.C c * P, ?_⟩
-  rw [PowerSeries.coe_mul, ofPowerSeries_C, C_mul_eq_smul]
 
 theorem IsPS.thetaL {x : LaurentSeries k} (hx : IsPS x) : IsPS (thetaL k x) := by
   obtain ⟨u, rfl⟩ := hx

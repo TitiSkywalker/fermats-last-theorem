@@ -274,9 +274,6 @@ theorem hasCompactSupport_Deh {h : E × ℝ → ℂ} (hhc : HasCompactSupport h)
   (hhc.fderiv (𝕜 := ℝ)).comp_left (g := fun L : E × ℝ →L[ℝ] ℂ => L.comp (ContinuousLinearMap.inl ℝ E ℝ))
     (ContinuousLinearMap.zero_comp _)
 
-theorem Deh_apply (h : E × ℝ → ℂ) (q : E × ℝ) (u : E) : Deh h q u = fderiv ℝ h q ((u, 0) : E × ℝ) := by
-  simp [Deh]
-
 def deh (h : E × ℝ → ℂ) (u : E) : E × ℝ → ℂ := fun q => fderiv ℝ h q ((u, 0) : E × ℝ)
 
 theorem contDiff_deh {h : E × ℝ → ℂ} (hh : ContDiff ℝ (⊤ : ℕ∞) h) (u : E) : ContDiff ℝ (⊤ : ℕ∞) (deh h u) :=
@@ -415,12 +412,6 @@ variable {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def sndC : E × ℝ →L[ℝ] ℂ := Complex.ofRealCLM.comp (ContinuousLinearMap.snd ℝ E ℝ)
 
 theorem sndC_apply (v : E × ℝ) : (sndC : E × ℝ →L[ℝ] ℂ) v = (v.2 : ℂ) := rfl
-
-theorem norm_sndC_le : ‖(sndC : E × ℝ →L[ℝ] ℂ)‖ ≤ 1 := by
-  refine ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun v => ?_
-  rw [sndC_apply, one_mul, Complex.norm_real, Real.norm_eq_abs]
-  calc |v.2| = ‖v.2‖ := rfl
-    _ ≤ ‖v‖ := norm_snd_le v
 
 theorem hasFDerivAt_op (K dK : ℝ → ℝ → ℝ) {ρ₀ : ℝ} (hρ₀ : 0 < ρ₀)
     (hKc : ∀ ρ : ℝ, 0 < ρ → Continuous fun a : ℝ => K a ρ)

@@ -62,13 +62,6 @@ def adjOne (𝔣 : Ideal (𝓞 K)) : Subgroup (AdeleRing (𝓞 K) K)ˣ where
 
 variable {K}
 
-theorem mem_adjOne_iff {𝔣 : Ideal (𝓞 K)} {u : (AdeleRing (𝓞 K) K)ˣ} :
-    u ∈ adjOne K 𝔣 ↔ (∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ 𝔣 →
-      Valued.v (((projFin K u : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v) = 1 ∧
-      Valued.v (((projFin K u : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v - 1)
-        ≤ WithZero.exp (-((Associates.mk v.asIdeal).count (Associates.mk 𝔣).factors : ℤ))) ∧
-    ∀ τ : K →+* ℝ, archSign K τ u := Iff.rfl
-
 theorem isAdjuster_iff_mem_adjOne {𝔣 : Ideal (𝓞 K)} {u : (AdeleRing (𝓞 K) K)ˣ} {α : Kˣ} :
     IsAdjuster K 𝔣 u α ↔ u * (pr K α)⁻¹ ∈ adjOne K 𝔣 :=
   ⟨fun h => ⟨h.cong, h.sign⟩, fun h => ⟨h.1, h.2⟩⟩

@@ -86,8 +86,6 @@ theorem toHom_add (f g : ArgDual 𝒪 A Q) : toHom (f + g) = toHom f + toHom g :
 theorem toHom_zero : toHom (0 : ArgDual 𝒪 A Q) = 0 := rfl
 theorem toHom_smul_base (c : 𝒪) (f : ArgDual 𝒪 A Q) : toHom (c • f) = c • toHom f := rfl
 theorem ofHom_add (f g : A →ₗ[𝒪] Q) : ofHom (f + g) = ofHom f + ofHom g := rfl
-theorem ofHom_smul_base (c : 𝒪) (f : A →ₗ[𝒪] Q) : ofHom (c • f) = c • ofHom f := rfl
-
 @[scoped ext] theorem ext {f g : ArgDual 𝒪 A Q} (h : ∀ t, toHom f t = toHom g t) : f = g :=
   LinearMap.ext h
 

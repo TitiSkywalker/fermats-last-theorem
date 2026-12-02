@@ -48,8 +48,6 @@ noncomputable def hom (hΓ : IsGraph Γ) : dom Γ →+* Ω where
   map_zero' := hΓ.fn_spec Γ.zero_mem
   map_add' x y := hΓ.fn_spec (by simpa using Γ.add_mem (mem_of_mem_dom x.2) (mem_of_mem_dom y.2))
 
-theorem hom_apply (hΓ : IsGraph Γ) (x : dom Γ) : hΓ.hom x = fn Γ x := rfl
-
 theorem hom_eq_of_mem (hΓ : IsGraph Γ) {x : L} {a : Ω} (h : (x, a) ∈ Γ) :
     hΓ.hom ⟨x, mem_dom.mpr ⟨a, h⟩⟩ = a := hΓ.fn_spec h
 

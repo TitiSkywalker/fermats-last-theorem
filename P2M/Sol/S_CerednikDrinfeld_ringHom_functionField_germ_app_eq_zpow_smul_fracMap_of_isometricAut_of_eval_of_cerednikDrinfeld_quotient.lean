@@ -223,18 +223,6 @@ theorem exists_cPoint
   rw [Category.assoc, hP, Category.id_comp, hsC, Scheme.specOver, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
     ← IsScalarTower.algebraMap_eq, ← IsScalarTower.algebraMap_eq]
 
-theorem hom_eq_of_forall_modPow {𝒪 : Type} [CommRing 𝒪] (π : 𝒪) {R : Type} [CommRing R] [Algebra 𝒪 R] [IsLocalRing R]
-    (hR : IsAdicComplete (Ideal.span {algebraMap 𝒪 R π}) R) {X : Scheme.{0}} {y₁ y₂ : Spec (CommRingCat.of R) ⟶ X}
-    (h : ∀ n : ℕ, Spec.map (CommRingCat.ofHom (algebraMap R (modPow π R n))) ≫ y₁ =
-      Spec.map (CommRingCat.ofHom (algebraMap R (modPow π R n))) ≫ y₂) :
-    y₁ = y₂ := by
-  have htr : ∀ n : ℕ, (modPowTransition π R n).toRingHom.comp (algebraMap R (modPow π R (n + 1))) =
-      algebraMap R (modPow π R n) := fun n => RingHom.ext fun _ => rfl
-  obtain ⟨y, -, huniq⟩ := existsUnique_hom_comp_eq_of_compatible_modPow π R hR
-    (fun n => Spec.map (CommRingCat.ofHom (algebraMap R (modPow π R n))) ≫ y₂) (fun n => by
-      rw [← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, htr])
-  exact (huniq y₁ h).trans (huniq y₂ fun _ => rfl).symm
-
 end SchemeSide
 
 end KcEvalRiderKitGal
@@ -246,19 +234,6 @@ universe u
 noncomputable def ev {C : Type u} [CommRing C] {X : Scheme.{u}} (q : Spec (CommRingCat.of C) ⟶ X)
     (O : X.Opens) (h : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ q ⁻¹ᵁ O) : Γ(X, O) →+* C :=
   ((q.appLE O ⊤ h) ≫ (Scheme.ΓSpecIso (CommRingCat.of C)).hom).hom
-
-theorem ev_apply {C : Type u} [CommRing C] {X : Scheme.{u}} (q : Spec (CommRingCat.of C) ⟶ X)
-    (O : X.Opens) (h : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ q ⁻¹ᵁ O) (t : Γ(X, O)) :
-    ev q O h t = (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom
-      (((Spec (CommRingCat.of C)).presheaf.map (homOfLE h).op).hom ((q.app O).hom t)) := rfl
-
-theorem ev_res {C : Type u} [CommRing C] {X : Scheme.{u}} (q : Spec (CommRingCat.of C) ⟶ X)
-    {O O' : X.Opens} (hO : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ q ⁻¹ᵁ O) (hO' : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ q ⁻¹ᵁ O')
-    (e : O' ≤ O) (t : Γ(X, O)) :
-    ev q O' hO' ((X.presheaf.map (homOfLE e).op).hom t) = ev q O hO t := by
-  show (X.presheaf.map (homOfLE e).op ≫ q.appLE O' ⊤ hO' ≫ (Scheme.ΓSpecIso (CommRingCat.of C)).hom).hom t = _
-  rw [Scheme.Hom.map_appLE_assoc]
-  rfl
 
 theorem ev_comp {C : Type u} [CommRing C] {X Y : Scheme.{u}} (q : Spec (CommRingCat.of C) ⟶ X) (φ : X ⟶ Y)
     (O : Y.Opens) (O' : X.Opens) (hO' : O' ≤ φ ⁻¹ᵁ O) (h : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ q ⁻¹ᵁ O')
@@ -281,17 +256,6 @@ theorem ev_specMap {R C : Type u} [CommRing R] [CommRing C] (φ : R →+* C) (t 
   change ((Spec.map (CommRingCat.ofHom φ)).appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of C)).hom).hom t = _
   rw [Scheme.ΓSpecIso_naturality]
   rfl
-
-theorem ev_id {C : Type u} [CommRing C] (t : Γ(Spec (CommRingCat.of C), ⊤))
-    (h : (⊤ : (Spec (CommRingCat.of C)).Opens) ≤ (𝟙 (Spec (CommRingCat.of C))) ⁻¹ᵁ ⊤) :
-    ev (𝟙 (Spec (CommRingCat.of C))) ⊤ h t = (Scheme.ΓSpecIso (CommRingCat.of C)).hom.hom t := by
-  show ((𝟙 (Spec (CommRingCat.of C)) : Spec (CommRingCat.of C) ⟶ _).app ⊤ ≫
-      (Spec (CommRingCat.of C)).presheaf.map (homOfLE h).op ≫ (Scheme.ΓSpecIso (CommRingCat.of C)).hom).hom t = _
-  have : (Spec (CommRingCat.of C)).presheaf.map (homOfLE h).op = 𝟙 _ := by
-    have : homOfLE h = 𝟙 _ := rfl
-    rw [this]; exact (Spec (CommRingCat.of C)).presheaf.map_id _
-  rw [this, AlgebraicGeometry.Scheme.Hom.id_app]
-  erw [Category.id_comp, Category.id_comp]
 
 end GalEv
 

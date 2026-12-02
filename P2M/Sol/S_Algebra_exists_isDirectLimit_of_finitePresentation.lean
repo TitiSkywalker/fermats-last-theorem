@@ -30,13 +30,6 @@ noncomputable def ev : MvPolynomial A R →ₐ[R] A := aeval (R := R) id
 
 def incl {s s' : Finset A} (h : s ⊆ s') : ↥s → ↥s' := fun x => ⟨x.1, h x.2⟩
 
-theorem res_ext (s : Finset A) (g : MvPolynomial ↥s R) : res (R := R) s (ext s g) = g := by
-  have : (res (R := R) s).comp (ext s) = AlgHom.id R _ := by
-    apply algHom_ext
-    intro x
-    rw [AlgHom.comp_apply, ext, rename_X, res, aeval_X, dif_pos x.2, AlgHom.id_apply]
-  exact congrArg (fun f : MvPolynomial ↥s R →ₐ[R] MvPolynomial ↥s R => f g) this
-
 theorem res_ext_of_subset {s s' : Finset A} (h : s ⊆ s') (g : MvPolynomial ↥s R) :
     res (R := R) s' (ext s g) = rename (incl h) g := by
   have : (res (R := R) s').comp (ext s) = rename (incl h) := by
@@ -62,10 +55,6 @@ theorem supp_mono {s s' : Finset A} (h : s ⊆ s') {f : MvPolynomial A R} (hf : 
   unfold Supp at hf ⊢
   conv_lhs => rw [← hf]
   rw [res_ext_of_subset h, ext_rename_incl, hf]
-
-theorem supp_ext (s : Finset A) (g : MvPolynomial ↥s R) : Supp (R := R) s (ext s g) := by
-  unfold Supp
-  rw [res_ext]
 
 def Idx (R : Type u) [CommRing R] (A : Type u) [CommRing A] [Algebra R A] : Type u :=
   {p : Finset A × Finset (MvPolynomial A R) // ∀ f ∈ p.2, Supp p.1 f ∧ ev f = 0}

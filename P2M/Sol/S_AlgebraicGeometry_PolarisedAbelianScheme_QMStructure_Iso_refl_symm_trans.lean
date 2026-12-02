@@ -54,20 +54,6 @@ theorem ePt_mul {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : Sche
   rw [hPt_ePt, hPt_ePt] at h
   rw [← h, ePt_hPt]
 
-include hmul in
-
-theorem hPt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : hPt e he (L.one t) = L'.one t := by
-  letI := L'.pointGroup t
-  have h := hPt_mul L L' e he hmul t (L.one t) (L.one t)
-  rw [L.one_mul] at h
-  have h2 : hPt e he (L.one t) * hPt e he (L.one t) = hPt e he (L.one t) * 1 := by
-    rw [mul_one]; exact h.symm
-  exact mul_left_cancel h2
-
-include hmul in
-theorem ePt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : ePt e he (L'.one t) = L.one t := by
-  rw [← hPt_one L L' e he hmul, ePt_hPt]
-
 omit L L' he in
 
 noncomputable def pullbackInvHomIso (P' : A'.Modules) :

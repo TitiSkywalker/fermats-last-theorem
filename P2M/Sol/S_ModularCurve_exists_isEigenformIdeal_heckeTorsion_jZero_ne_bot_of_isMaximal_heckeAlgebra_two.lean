@@ -50,9 +50,6 @@ def stab (g : V M) : Subalgebra ℤ (Module.End ℂ (V M)) where
       rw [Algebra.algebraMap_eq_smul_one, LinearMap.smul_apply, Module.End.one_apply,
         Int.cast_smul_eq_zsmul]⟩
 
-lemma mem_stab {g : V M} {t : Module.End ℂ (V M)} : t ∈ stab g ↔ ∃ a : ℂ, t g = a • g :=
-  Iff.rfl
-
 lemma heckeAlgebra_le_stab [NeZero M] {g : V M} (hg : g.IsNormalizedEigenform) (S : Set ℕ) :
     heckeAlgebra M 2 S ≤ stab g := by
   refine Algebra.adjoin_le ?_
@@ -95,10 +92,6 @@ noncomputable def theta : heckeAlgebra M 2 (∅ : Set ℕ) →+* ℂ where
   map_add' s t := by
     apply eig_eq_of_apply_eq hg
     rw [Subalgebra.coe_add, LinearMap.add_apply, eig_spec hg s, eig_spec hg t, add_smul]
-
-lemma theta_spec (t : heckeAlgebra M 2 (∅ : Set ℕ)) :
-    (t : Module.End ℂ (V M)) g = theta hg t • g :=
-  eig_spec hg t
 
 lemma theta_eq_of_apply_eq (t : heckeAlgebra M 2 (∅ : Set ℕ)) {a : ℂ}
     (h : (t : Module.End ℂ (V M)) g = a • g) : theta hg t = a :=

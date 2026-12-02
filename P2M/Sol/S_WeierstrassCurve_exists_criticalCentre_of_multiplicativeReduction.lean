@@ -195,13 +195,6 @@ lemma val_F_mul_F :
     v (F W (cx W s) (cy W s)) * v (F W (cx W (-s)) (cy W (-s))) = v W.Δ * (v (432 : L))⁻¹ := by
   rw [← Valuation.map_mul, F_mul_F W hs, map_div₀, Valuation.map_neg, div_eq_mul_inv]
 
-include hΔ hs in
-lemma F_ne_zero : F W (cx W s) (cy W s) ≠ 0 := by
-  have h0 : (432 : L) ≠ 0 := by norm_num
-  have h : F W (cx W s) (cy W s) * F W (cx W (-s)) (cy W (-s)) ≠ 0 := by
-    rw [F_mul_F W hs]; exact div_ne_zero (neg_ne_zero.mpr hΔ) h0
-  exact left_ne_zero_of_mul h
-
 variable (hle : A.valuation (F W (cx W s) (cy W s)) ≤ A.valuation (F W (cx W (-s)) (cy W (-s))))
 
 include hc₄ hs hle in
@@ -340,63 +333,6 @@ theorem exists_criticalCentre [IsAlgClosed L] (h₁ : W.a₁ ∈ A) (h₂ : W.a�
   · rw [b₂_add_twelve_cx]; exact val_s A W hc₄ hs
   · intro σ hσv _ e₁ e₂ e₃ e₄ e₆
     exact fix_center A W hvΔ hc₄ hs hle σ hσv e₁ e₂ e₃ e₄ e₆
-
-theorem critical_center [IsAlgClosed L] {S : Type*} [CommRing S] [Algebra S L]
-    (h₁ : W.a₁ ∈ A) (h₂ : W.a₂ ∈ A) (h₃ : W.a₃ ∈ A) (h₄ : W.a₄ ∈ A) (h₆ : W.a₆ ∈ A)
-    (hΔ : W.Δ ≠ 0) (hvΔ : v W.Δ < 1) (hc₄ : v W.c₄ = 1) :
-    ∃ xc yc α β : L, xc ∈ A ∧ yc ∈ A ∧ α ∈ A ∧ β ∈ A ∧
-      2 * yc + W.a₁ * xc + W.a₃ = 0 ∧
-      W.a₁ * yc - (3 * xc ^ 2 + 2 * W.a₂ * xc + W.a₄) = 0 ∧
-      α + β = -W.a₁ ∧ α * β = -(W.a₂ + 3 * xc) ∧ v (α - β) = 1 ∧
-      yc ^ 2 + W.a₁ * xc * yc + W.a₃ * yc - (xc ^ 3 + W.a₂ * xc ^ 2 + W.a₄ * xc + W.a₆) ≠ 0 ∧
-      v (yc ^ 2 + W.a₁ * xc * yc + W.a₃ * yc - (xc ^ 3 + W.a₂ * xc ^ 2 + W.a₄ * xc + W.a₆)) < 1 ∧
-      ∀ σ : L ≃ₐ[S] L, (∀ z, v (σ z) = v z) → (∀ a ∈ A, v (σ a - a) < 1) →
-        σ W.a₁ = W.a₁ → σ W.a₂ = W.a₂ → σ W.a₃ = W.a₃ → σ W.a₄ = W.a₄ → σ W.a₆ = W.a₆ →
-        σ xc = xc ∧ σ yc = yc ∧ σ α = α ∧ σ β = β := by
-  obtain ⟨s, hs, hle⟩ := exists_sign A W
-  have hx := cx_mem A W hvΔ hc₄ hs hle h₁ h₂ h₃ h₄ h₆
-  have hy := cy_mem A W hvΔ hc₄ hs hle h₁ h₂ h₃ h₄ h₆
-
-  obtain ⟨r, hr⟩ := IsAlgClosed.exists_eq_mul_self s
-  have hvr : v r = 1 := by
-    apply val_eq_one_of_mul_self A
-    rw [← Valuation.map_mul, ← hr]; exact val_s A W hc₄ hs
-  have h12 := twelve_cx W s
-  set α : L := (-W.a₁ + r) / 2 with hα
-  set β : L := (-W.a₁ - r) / 2 with hβ
-  have hsum : α + β = -W.a₁ := by rw [hα, hβ]; field_simp; ring
-  have hαβ : α - β = r := by rw [hα, hβ]; field_simp; ring
-  have hprod : α * β = -(W.a₂ + 3 * cx W s) := by
-    have hb : W.b₂ = W.a₁ ^ 2 + 4 * W.a₂ := rfl
-    rw [hα, hβ]
-    linear_combination (1 / 4 : L) * hr + (1 / 4 : L) * h12 - (1 / 4 : L) * hb
-  have hαroot : α * α + W.a₁ * α + -(W.a₂ + 3 * cx W s) = 0 := by
-    linear_combination α * hsum - hprod
-  have hαA : α ∈ A :=
-    mem_of_monic_quadratic A h₁ (neg_mem (add_mem h₂ (mul_mem (ofNat_mem A 3) hx))) hαroot
-  have hβA : β ∈ A := by
-    have : β = -W.a₁ - α := by linear_combination hsum
-    rw [this]; exact sub_mem (neg_mem h₁) hαA
-  refine ⟨cx W s, cy W s, α, β, hx, hy, hαA, hβA, FY_c W s, FX_c W hs, hsum, hprod, ?_,
-    F_ne_zero W hΔ hs, val_F_lt_one A W hvΔ hc₄ hs hle, ?_⟩
-  · rw [hαβ]; exact hvr
-  · intro σ hσv hσr e₁ e₂ e₃ e₄ e₆
-    obtain ⟨ex, ey⟩ := fix_center A W hvΔ hc₄ hs hle (σ : L ≃+* L) hσv e₁ e₂ e₃ e₄ e₆
-    have es : σ s = s := fix_s A W hvΔ hc₄ hs hle (σ : L ≃+* L) hσv e₁ e₂ e₃ e₄ e₆
-
-    have hrr : σ r * σ r = r * r := by rw [← map_mul, ← hr]; exact es
-    have er : σ r = r := by
-      rcases mul_self_eq_mul_self_iff.mp hrr with h | h
-      · exact h
-      · exfalso
-        have hσα : σ α = β := by
-          rw [hα, hβ, map_div₀, map_add, map_neg, e₁, h, map_ofNat]; ring
-        have h1 := hσr α hαA
-        rw [hσα, ← neg_sub, Valuation.map_neg, hαβ, hvr] at h1
-        exact lt_irrefl _ h1
-    refine ⟨ex, ey, ?_, ?_⟩
-    · rw [hα, map_div₀, map_add, map_neg, e₁, er, map_ofNat]
-    · rw [hβ, map_div₀, map_sub, map_neg, e₁, er, map_ofNat]
 
 end Main
 

@@ -199,14 +199,6 @@ theorem bcBasis_apply (e : Module.Basis ι A ρ.V) (i : ι) :
   show Algebra.TensorProduct.basis B e i = (1 : B) ⊗ₜ[A] e i
   exact Algebra.TensorProduct.basis_apply e i
 
-theorem bcBasis_repr_tm (e : Module.Basis ι A ρ.V) (b : B) (v : ρ.V) (i : ι) :
-    (bcBasis φ hφ ρ e).repr (tm φ hφ ρ b v) i = b * φ (e.repr v i) := by
-  letI : Algebra A B := φ.toAlgebra
-  show (Algebra.TensorProduct.basis B e).repr (b ⊗ₜ[A] v) i = b * φ (e.repr v i)
-  rw [Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply, Finsupp.mapRange_apply,
-    smul_eq_mul]
-  rfl
-
 end BC
 
 section Descent

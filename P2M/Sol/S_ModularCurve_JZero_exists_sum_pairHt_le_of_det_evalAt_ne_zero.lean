@@ -140,11 +140,6 @@ variable (N : ℕ) [NeZero N]
 theorem isRational_bar (v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) : v.IsRational :=
   (Place.isRational_iff_deg_eq_one v).mpr (ModularCurve.deg_eq_one_modularFunctionFieldBar N v)
 
-theorem embDivisor_apply_of_ne {v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)}
-    (hv : v ≠ cuspInftyBar N) : embDivisor N v = 0 := by
-  classical
-  simp [embDivisor, Finsupp.single_apply, Ne.symm hv]
-
 theorem mem_toValuationSubring_of_mem_riemannRochSpace
     {D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)} {f : modularFunctionFieldBar N}
     (hf : f ∈ riemannRochSpace D) {v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)}

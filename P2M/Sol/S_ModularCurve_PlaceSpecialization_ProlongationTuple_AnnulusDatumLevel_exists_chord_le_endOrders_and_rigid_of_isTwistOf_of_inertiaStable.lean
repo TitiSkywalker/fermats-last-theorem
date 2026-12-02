@@ -66,28 +66,6 @@ theorem not_strict_of_reduceFst_mem (P : PlaceSpecialization A q N data hKr k re
     have h4 : P.reduceSnd V = arithFrobC q k N • w := hinj (by simp only; rw [h3, hfix2 w hw])
     rw [h3, h4]
 
-theorem divf_eq_neg_over (P : PlaceSpecialization A q N data hKr k red hα hβ) (hqN : ¬ q ∣ N)
-    {W : Finset (Place k ↥(modularFunctionFieldC k N))} (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q N k)
-    {d₁ d₂ : ℕ} (Q₁ : Fin d₁ → Place Qb ↥(modularFunctionFieldBar (N * q))) (Q₂ : Fin d₂ → Place Qb ↥(modularFunctionFieldBar (N * q)))
-    (hQ₁ : ∀ i, P.IsStrictFst (Q₁ i)) (hQ₂ : ∀ j, P.IsStrictSnd (Q₂ j))
-    (E D : Divisor Qb ↥(modularFunctionFieldBar (N * q))) {w : Place k ↥(modularFunctionFieldC k N)} (hw : w ∈ W)
-    (hEw : ∀ V : Place Qb ↥(modularFunctionFieldBar (N * q)), P.reduceFst V = w → E V = 0)
-    (V : Place Qb ↥(modularFunctionFieldBar (N * q))) (hV : P.reduceFst V = w) :
-    (E - (∑ i, Finsupp.single (Q₁ i) (1 : ℤ) + ∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) - D) V = -(D V) := by
-  have hns := not_strict_of_reduceFst_mem P hqN hW V hw hV
-  have h1 : (∑ i, Finsupp.single (Q₁ i) (1 : ℤ)) V = 0 := by
-    rw [Finsupp.finset_sum_apply]
-    refine Finset.sum_eq_zero fun i _ => ?_
-    rw [Finsupp.single_apply, if_neg]
-    rintro rfl; exact hns.1 (hQ₁ i)
-  have h2 : (∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) V = 0 := by
-    rw [Finsupp.finset_sum_apply]
-    refine Finset.sum_eq_zero fun j _ => ?_
-    rw [Finsupp.single_apply, if_neg]
-    rintro rfl; exact hns.2 (hQ₂ j)
-  rw [Finsupp.sub_apply, Finsupp.sub_apply, Finsupp.add_apply, h1, h2, hEw V hV]
-  ring
-
 theorem sum_second_diff (a : ℕ → ℤ) (n : ℕ) :
     ∑ d ∈ Finset.Ico 1 (n + 1), (a (d - 1) - 2 * a d + a (d + 1)) = a 0 - a 1 - a n + a (n + 1) := by
   induction n with
@@ -330,22 +308,6 @@ open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.NodeLocalized ModularC
 
 local notation "Qb" => AlgebraicClosure ℚ
 
-theorem fieldOver_mono (N : ℕ) [NeZero N] {K K' : IntermediateField ℚ Qb} (h : K ≤ K') :
-    fieldOver N K ≤ fieldOver N K' := by
-  unfold fieldOver
-  refine Subfield.closure_mono (Set.union_subset_union_left _ ?_)
-  rintro _ ⟨c, rfl⟩
-  exact ⟨⟨(c : Qb), h c.2⟩, rfl⟩
-
-theorem coeffSubring_mono (A : ValuationSubring Qb) {K K' : IntermediateField ℚ Qb} (h : K ≤ K') :
-    coeffSubring A K ≤ coeffSubring A K' := by
-  intro c hc
-  exact ⟨hc.1, h hc.2⟩
-
-theorem redRestrict_inclusion (A : ValuationSubring Qb) {k : Type*} [Field k] (red : A →+* k)
-    {K K' : IntermediateField ℚ Qb} (h : K ≤ K') (c : ↥(coeffSubring A K)) :
-    redRestrict red K' (Subring.inclusion (coeffSubring_mono A h) c) = redRestrict red K c := rfl
-
 theorem redRestrict_eq_zero_iff_not_isUnit (A : ValuationSubring Qb) {k : Type*} [Field k] (red : A →+* k)
     (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
     (K : IntermediateField ℚ Qb) (c : ↥(coeffSubring A K)) :
@@ -505,50 +467,6 @@ theorem valuation_prod_mul_eq_one {P : PlaceSpecialization A q N data hKr k red 
     (fun V => A.valuation (V.evalAt (((dat.coord w hw).y : ↥(modularFunctionFieldBar (N * q)))))) _ hvq0 e dat.depthQ
     (fun V hV => (hdepthQ V (hS V hV).1 (hS V hV).2.1 (hS V hV).2.2).1.le)
     (fun V hV => (hdepthQ V (hS V hV).1 (hS V hV).2.1 (hS V hV).2.2).2.2) m hm
-
-theorem exists_mem_red_ne_zero {P : PlaceSpecialization A q N data hKr k red hα hβ} {R : ProlongationTuple P}
-    {W : Finset (Place k ↥(modularFunctionFieldC k N))} (dat : R.AnnulusDatumLevel W)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
-    {w : Place k ↥(modularFunctionFieldC k N)} (hw : w ∈ W)
-    (hdepthQ : ∀ (V : Place Qb ↥(modularFunctionFieldBar (N * q))),
-        P.reduceFst V = w → ¬ P.IsStrictFst V → ¬ P.IsStrictSnd V →
-          0 < dat.depthQ V ∧ dat.depthQ V < dat.width w ∧ (dat.coord w hw).yDepth V ^ (dat.depthQ V).den =
-            A.valuation (((q : ℕ) : Qb)) ^ (dat.depthQ V).num.toNat)
-    (S : Finset (Place Qb ↥(modularFunctionFieldBar (N * q))))
-    (hS : ∀ V ∈ S, P.reduceFst V = w ∧ ¬ P.IsStrictFst V ∧ ¬ P.IsStrictSnd V)
-    (e : Place Qb ↥(modularFunctionFieldBar (N * q)) → ℤ) (m : ℤ) (hm : ∑ V ∈ S, (e V : ℚ) * dat.depthQ V = m) :
-    ∃ hmem : (∏ V ∈ S, V.evalAt (((dat.coord w hw).y : ↥(modularFunctionFieldBar (N * q)))) ^ (-(e V))) *
-        ((q : ℕ) : Qb) ^ m ∈ A, red ⟨_, hmem⟩ ≠ 0 := by
-  have hval := valuation_prod_mul_eq_one dat hw hdepthQ S hS e m hm
-  have hmem : (∏ V ∈ S, V.evalAt (((dat.coord w hw).y : ↥(modularFunctionFieldBar (N * q)))) ^ (-(e V))) *
-      ((q : ℕ) : Qb) ^ m ∈ A := (A.valuation_le_one_iff _).mp hval.le
-  have hunit : IsUnit (⟨_, hmem⟩ : A) := (A.valuation_eq_one_iff _).mpr hval
-  exact ⟨hmem, fun h0 => (IsLocalRing.mem_maximalIdeal _ |>.mp ((hker _).mp h0)) hunit⟩
-
-theorem angFactor_spec {P : PlaceSpecialization A q N data hKr k red hα hβ} {R : ProlongationTuple P}
-    {W : Finset (Place k ↥(modularFunctionFieldC k N))} (dat : R.AnnulusDatumLevel W)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
-    {w : Place k ↥(modularFunctionFieldC k N)} (hw : w ∈ W)
-    (hdepthQ : ∀ (V : Place Qb ↥(modularFunctionFieldBar (N * q))),
-        P.reduceFst V = w → ¬ P.IsStrictFst V → ¬ P.IsStrictSnd V →
-          0 < dat.depthQ V ∧ dat.depthQ V < dat.width w ∧ (dat.coord w hw).yDepth V ^ (dat.depthQ V).den =
-            A.valuation (((q : ℕ) : Qb)) ^ (dat.depthQ V).num.toNat)
-    (D : Divisor Qb ↥(modularFunctionFieldBar (N * q))) (hdm : (dat.depthMoment D w).den = 1) :
-    ∃ hmem : (∏ V ∈ D.support with (P.reduceFst V = w ∧ ¬ P.IsStrictFst V ∧ ¬ P.IsStrictSnd V),
-          V.evalAt (((dat.coord w hw).y : ↥(modularFunctionFieldBar (N * q)))) ^ (-(D V))) *
-        ((q : ℕ) : Qb) ^ (dat.depthMoment D w).num ∈ A,
-      red ⟨_, hmem⟩ ≠ 0 ∧ (dat.angFactor w hw D : k) = red ⟨_, hmem⟩ := by
-  have hm : ∑ V ∈ D.support with (P.reduceFst V = w ∧ ¬ P.IsStrictFst V ∧ ¬ P.IsStrictSnd V),
-      ((D V : ℤ) : ℚ) * dat.depthQ V = (dat.depthMoment D w).num := by
-    rw [Rat.coe_int_num_of_den_eq_one hdm]
-    unfold AnnulusDatumLevel.depthMoment
-    rfl
-  obtain ⟨hmem, hred0⟩ := exists_mem_red_ne_zero dat hker hw hdepthQ _ (fun V hV => (Finset.mem_filter.mp hV).2)
-    (fun V => D V) _ hm
-  refine ⟨hmem, hred0, ?_⟩
-  unfold AnnulusDatumLevel.angFactor
-  rw [dif_pos ⟨hdm, hmem, hred0⟩]
-  rfl
 
 end CvqAng
 

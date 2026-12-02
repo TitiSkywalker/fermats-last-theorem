@@ -35,19 +35,6 @@ lemma antipode_convMul (g : B →ₐ[R] A) :
   rw [← g.commutes, ← HopfAlgebra.sum_antipode_mul_eq_algebraMap_counit ℛ, map_sum]
   simp only [map_mul]
 
-lemma convMul_antipode (g : B →ₐ[R] A) :
-    toConv g * toConv (g.comp (antipodeAlgHom (R := R) B)) = 1 := by
-  refine WithConv.ext (AlgHom.ext fun c => ?_)
-  change (toConv g * toConv (g.comp (antipodeAlgHom (R := R) B))) c =
-    (1 : WithConv (B →ₐ[R] A)) c
-  rw [AlgHom.convMul_apply, AlgHom.convOne_apply]
-  let ℛ := Coalgebra.Repr.arbitrary R c
-  rw [← ℛ.eq, map_sum]
-  simp only [Algebra.TensorProduct.lift_tmul, AlgHom.coe_comp,
-    Function.comp_apply, antipodeAlgHom_apply]
-  rw [← g.commutes, ← HopfAlgebra.sum_mul_antipode_eq_algebraMap_counit ℛ, map_sum]
-  simp only [map_mul]
-
 variable (A) in
 
 noncomputable def precomp (π : H →ₐc[R] B) : WithConv (B →ₐ[R] A) →* WithConv (H →ₐ[R] A) where

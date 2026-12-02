@@ -376,8 +376,6 @@ def Omega : AlgFunctor 𝒪 where
       | add a b _ _ ha hb => rw [map_add]; exact add_mem ha hb
       | smul b' a _ ha => rw [rTensor_smul_left]; exact Submodule.smul_mem _ _ ha
 
-theorem Omega_obj (B : Type) [CommRing B] [Algebra 𝒪 B] : (Omega K π).obj B = OmegaObj (K := K) π B := rfl
-
 theorem act_one_inv_val (M : FullLattice 𝒪 K) :
     M.1 = (FullLattice.act (1 : Matrix.GeneralLinearGroup (Fin 2) K)⁻¹ M).1 := by
   show M.1 = latticeMap (1 : Matrix.GeneralLinearGroup (Fin 2) K)⁻¹ M.1

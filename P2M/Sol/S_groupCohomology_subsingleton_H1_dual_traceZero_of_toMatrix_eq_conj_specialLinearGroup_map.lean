@@ -61,20 +61,6 @@ noncomputable def ad (s : S) (X : slV k V) : slV k V := ⟨σ s * X * σ s⁻¹,
 
 @[scoped simp] lemma ad_coe (s : S) (X : slV k V) : ((ad σ s X : slV k V) : Module.End k V) = σ s * X * σ s⁻¹ := rfl
 
-lemma ad_add (s : S) (X Y : slV k V) : ad σ s (X + Y) = ad σ s X + ad σ s Y := by
-  apply Subtype.ext; simp [mul_add, add_mul]
-
-lemma ad_sub (s : S) (X Y : slV k V) : ad σ s (X - Y) = ad σ s X - ad σ s Y := by
-  apply Subtype.ext; simp [mul_sub, sub_mul]
-
-lemma ad_mul (s t : S) (X : slV k V) : ad σ (s * t) X = ad σ s (ad σ t X) := by
-  apply Subtype.ext
-  simp only [ad_coe, map_mul, _root_.mul_inv_rev]
-  simp only [mul_assoc]
-
-lemma ad_one (X : slV k V) : ad σ 1 X = X := by
-  apply Subtype.ext; simp
-
 variable [CharP k 3]
 
 noncomputable def Φ [Module (ZMod 3) (slV k V)] : slV k V →ₗ[ZMod 3] Module.Dual (ZMod 3) (slV k V) :=
@@ -248,17 +234,10 @@ variable {k : Type} [Field k] (F : Subfield k)
 noncomputable abbrev sl2k : Submodule F (Matrix (Fin 2) (Fin 2) k) :=
   (LinearMap.ker (Matrix.traceLinearMap (Fin 2) k k)).restrictScalars F
 
-lemma Mk_eq_map (m : SL(2, F)) : Mk F m = (m : Matrix (Fin 2) (Fin 2) F).map (algebraMap F k) := rfl
-
 lemma Mk_inv_mul (m : SL(2, F)) :
     (Matrix.SpecialLinearGroup.map F.subtype m⁻¹ : Matrix (Fin 2) (Fin 2) k) *
       (Matrix.SpecialLinearGroup.map F.subtype m : Matrix (Fin 2) (Fin 2) k) = 1 := by
   rw [← Mk_mul, inv_mul_cancel, map_one, Matrix.SpecialLinearGroup.coe_one]
-
-lemma Mk_mul_inv (m : SL(2, F)) :
-    (Matrix.SpecialLinearGroup.map F.subtype m : Matrix (Fin 2) (Fin 2) k) *
-      (Matrix.SpecialLinearGroup.map F.subtype m⁻¹ : Matrix (Fin 2) (Fin 2) k) = 1 := by
-  rw [← Mk_mul, mul_inv_cancel, map_one, Matrix.SpecialLinearGroup.coe_one]
 
 lemma conjK_mem (m : SL(2, F)) (N : Matrix (Fin 2) (Fin 2) k) (hN : N ∈ sl2k F) :
     Mk F m * N * Mk F m⁻¹ ∈ sl2k F := by

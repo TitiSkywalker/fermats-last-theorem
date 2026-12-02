@@ -249,88 +249,6 @@ theorem finrank_residueField_localization_eq_finrank_quotient_aux
 
 attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
-theorem finrank_quotient_tensor_eq_finrank_quotient
-    (W : Type u) [CommRing W] [IsDomain W] (B : Type u) [CommRing B] [Algebra W B]
-    (𝔪 : Ideal ((FractionRing W) ⊗[W] B)) [𝔪.IsMaximal]
-    [Module.Free W (B ⧸ 𝔪.comap (algebraMap B ((FractionRing W) ⊗[W] B)))] :
-    Module.finrank (FractionRing W) (((FractionRing W) ⊗[W] B) ⧸ 𝔪) =
-      Module.finrank W (B ⧸ 𝔪.comap (algebraMap B ((FractionRing W) ⊗[W] B))) := by
-  set Q : Ideal B := 𝔪.comap (algebraMap B (FractionRing W ⊗[W] B)) with hQ
-  have halg : ∀ b : B, algebraMap B (FractionRing W ⊗[W] B) b = (1 : FractionRing W) ⊗ₜ[W] b := fun b => rfl
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid B (nonZeroDivisors W)) (FractionRing W ⊗[W] B) :=
-    IsLocalization.tensorRight (FractionRing W) (nonZeroDivisors W)
-  have h𝔪 : 𝔪 = Q.map (algebraMap B (FractionRing W ⊗[W] B)) :=
-    (IsLocalization.map_comap (Algebra.algebraMapSubmonoid B (nonZeroDivisors W)) (FractionRing W ⊗[W] B) 𝔪).symm
-  let Q' : Submodule W B := Q.restrictScalars W
-  let f : (FractionRing W) ⊗[W] Q' →ₗ[FractionRing W] (FractionRing W ⊗[W] B) := (Q'.subtype).baseChange (FractionRing W)
-  let g : (FractionRing W ⊗[W] B) →ₗ[FractionRing W] (FractionRing W) ⊗[W] (B ⧸ Q') := (Q'.mkQ).baseChange (FractionRing W)
-  have hftmul : ∀ (k : FractionRing W) (q : Q'), f (k ⊗ₜ q) = k ⊗ₜ (q : B) := fun k q => by
-    simp only [f, LinearMap.baseChange_tmul, Submodule.subtype_apply]
-  have hgsurj : Function.Surjective g := by
-    change Function.Surjective ((Q'.mkQ).baseChange (FractionRing W))
-    rw [LinearMap.baseChange_eq_ltensor]
-    exact LinearMap.lTensor_surjective _ (Submodule.mkQ_surjective Q')
-  have hexact : Function.Exact f g := by
-    change Function.Exact ((Q'.subtype).baseChange (FractionRing W)) ((Q'.mkQ).baseChange (FractionRing W))
-    rw [LinearMap.baseChange_eq_ltensor, LinearMap.baseChange_eq_ltensor]
-    exact lTensor_exact (FractionRing W) (LinearMap.exact_subtype_mkQ Q') (Submodule.mkQ_surjective Q')
-  have hrange : LinearMap.range f = 𝔪.restrictScalars (FractionRing W) := by
-    apply le_antisymm
-    · rintro _ ⟨z, rfl⟩
-      induction z using TensorProduct.induction_on with
-      | zero => rw [map_zero]; exact Submodule.zero_mem _
-      | tmul k q =>
-        rw [hftmul, Submodule.restrictScalars_mem]
-        have : (k ⊗ₜ[W] (q : B) : FractionRing W ⊗[W] B) =
-            (k ⊗ₜ[W] (1 : B)) * algebraMap B (FractionRing W ⊗[W] B) q := by
-          rw [halg, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-        rw [this]
-        exact 𝔪.mul_mem_left _ (Ideal.mem_comap.mp q.2)
-      | add x y hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
-    · intro x hx
-      rw [Submodule.restrictScalars_mem, h𝔪] at hx
-      refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
-      · rintro _ ⟨q, hq, rfl⟩
-        exact ⟨1 ⊗ₜ ⟨q, hq⟩, by rw [hftmul, halg]⟩
-      · exact Submodule.zero_mem _
-      · intro y z _ _ hy hz; exact Submodule.add_mem _ hy hz
-      · intro a y hymem hy
-        obtain ⟨z, rfl⟩ := hy
-        clear hymem
-        rw [smul_eq_mul]
-        induction a using TensorProduct.induction_on with
-        | zero => rw [zero_mul]; exact Submodule.zero_mem _
-        | tmul k b =>
-          induction z using TensorProduct.induction_on with
-          | zero => rw [map_zero, mul_zero]; exact Submodule.zero_mem _
-          | tmul k' q =>
-            refine ⟨(k * k') ⊗ₜ ⟨b * q, Q.mul_mem_left b q.2⟩, ?_⟩
-            rw [hftmul, hftmul, Algebra.TensorProduct.tmul_mul_tmul]
-          | add z₁ z₂ h₁ h₂ => rw [map_add, mul_add]; exact Submodule.add_mem _ h₁ h₂
-        | add a₁ a₂ h₁ h₂ => rw [add_mul]; exact Submodule.add_mem _ h₁ h₂
-  let e₁ : ((FractionRing W ⊗[W] B) ⧸ 𝔪) ≃ₗ[FractionRing W] ((FractionRing W ⊗[W] B) ⧸ 𝔪.restrictScalars (FractionRing W)) :=
-    (Submodule.Quotient.restrictScalarsEquiv (FractionRing W) 𝔪).symm
-  let e₂ : ((FractionRing W ⊗[W] B) ⧸ 𝔪.restrictScalars (FractionRing W)) ≃ₗ[FractionRing W]
-      ((FractionRing W ⊗[W] B) ⧸ LinearMap.ker g) :=
-    Submodule.quotEquivOfEq _ _ (by rw [← hrange, hexact.linearMap_ker_eq])
-  let e₃ : ((FractionRing W ⊗[W] B) ⧸ LinearMap.ker g) ≃ₗ[FractionRing W] (FractionRing W) ⊗[W] (B ⧸ Q') :=
-    g.quotKerEquivOfSurjective hgsurj
-  let e₄ : (B ⧸ Q') ≃ₗ[W] (B ⧸ Q) := Submodule.Quotient.restrictScalarsEquiv W Q
-  haveI : Module.Free W (B ⧸ Q') := Module.Free.of_equiv e₄.symm
-  rw [(e₁.trans (e₂.trans e₃)).finrank_eq, Module.finrank_baseChange, e₄.finrank_eq]
-
-theorem finrank_residueField_localization_eq_finrank_quotient
-    (W : Type u) [CommRing W] [IsDomain W] (B : Type u) [CommRing B] [Algebra W B]
-    [Module.Finite (FractionRing W) ((FractionRing W) ⊗[W] B)]
-    (𝔪 : MaximalSpectrum ((FractionRing W) ⊗[W] B))
-    [Module.Free W (B ⧸ 𝔪.asIdeal.comap (algebraMap B ((FractionRing W) ⊗[W] B)))]
-    [Module.Finite W (B ⧸ 𝔪.asIdeal.comap (algebraMap B ((FractionRing W) ⊗[W] B)))] :
-    Module.finrank (FractionRing W) (ResidueField (Localization.AtPrime 𝔪.asIdeal)) =
-      Module.finrank W (B ⧸ 𝔪.asIdeal.comap (algebraMap B ((FractionRing W) ⊗[W] B))) := by
-  haveI : 𝔪.asIdeal.IsMaximal := 𝔪.isMaximal
-  rw [finrank_residueField_localization_eq_finrank_quotient_aux (FractionRing W) _ 𝔪.asIdeal]
-  exact finrank_quotient_tensor_eq_finrank_quotient W B 𝔪.asIdeal
-
 end P1Arch
 
 namespace P1Arch
@@ -341,141 +259,6 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 section GenericH1
 variable {W : Type u} [CommRing W] [IsDomain W]
 variable (R : Type u) [CommRing R] [Algebra W R] (I : Ideal R)
-
-noncomputable def primeOfMax (𝔪 : MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I))) : PrimeSpectrum R :=
-  ⟨(𝔪.asIdeal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))).comap (Ideal.Quotient.mk I), by
-    haveI := 𝔪.isMaximal.isPrime
-    exact inferInstance⟩
-
-theorem primeOfMax_asIdeal (𝔪 : MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I))) :
-    (primeOfMax R I 𝔪).asIdeal =
-      (𝔪.asIdeal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))).comap (Ideal.Quotient.mk I) := rfl
-
-theorem primeOfMax_injective : Function.Injective (primeOfMax (W := W) R I) := by
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W)) ((FractionRing W) ⊗[W] (R ⧸ I)) :=
-    IsLocalization.tensorRight (FractionRing W) (nonZeroDivisors W)
-  intro 𝔪₁ 𝔪₂ h
-  have h1 := congrArg (fun P : PrimeSpectrum R => (P.asIdeal.map (Ideal.Quotient.mk I)).map
-    (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))) h
-  simp only [primeOfMax_asIdeal, Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective,
-    IsLocalization.map_under (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W))] at h1
-  cases 𝔪₁; cases 𝔪₂; simp only at h1; subst h1; rfl
-
-theorem le_primeOfMax (𝔪 : MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I))) : I ≤ (primeOfMax R I 𝔪).asIdeal := by
-  intro y hy
-  rw [primeOfMax_asIdeal, Ideal.mem_comap, Ideal.Quotient.eq_zero_iff_mem.mpr hy]
-  exact Ideal.zero_mem _
-
-theorem disjoint_primeOfMax (𝔪 : MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I))) :
-    Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑(primeOfMax R I 𝔪).asIdeal := by
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W)) ((FractionRing W) ⊗[W] (R ⧸ I)) :=
-    IsLocalization.tensorRight (FractionRing W) (nonZeroDivisors W)
-  rw [Set.disjoint_left]
-  intro r hr hrP
-  obtain ⟨w, hw, rfl⟩ := Submonoid.mem_map.mp hr
-  rw [SetLike.mem_coe, primeOfMax_asIdeal, Ideal.mem_comap, Ideal.mem_comap, Ideal.Quotient.mk_algebraMap] at hrP
-  have hu : IsUnit (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)) (algebraMap W (R ⧸ I) w)) :=
-    IsLocalization.map_units ((FractionRing W) ⊗[W] (R ⧸ I))
-      ⟨algebraMap W (R ⧸ I) w, Algebra.mem_algebraMapSubmonoid_of_mem ⟨w, hw⟩⟩
-  exact 𝔪.isMaximal.ne_top (Ideal.eq_top_of_isUnit_mem _ hrP hu)
-
-theorem mem_range_primeOfMax [Module.Finite (FractionRing W) ((FractionRing W) ⊗[W] (R ⧸ I))]
-    (P : PrimeSpectrum R) (hIP : I ≤ P.asIdeal)
-    (hdisj : Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal) :
-    P ∈ Set.range (primeOfMax (W := W) R I) := by
-  classical
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W)) ((FractionRing W) ⊗[W] (R ⧸ I)) :=
-    IsLocalization.tensorRight (FractionRing W) (nonZeroDivisors W)
-  haveI : IsArtinianRing ((FractionRing W) ⊗[W] (R ⧸ I)) := IsArtinianRing.of_finite (FractionRing W) _
-  have hker : RingHom.ker (Ideal.Quotient.mk I) ≤ P.asIdeal := by rw [Ideal.mk_ker]; exact hIP
-  haveI hPbar : (P.asIdeal.map (Ideal.Quotient.mk I)).IsPrime :=
-    Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective hker
-  have hback : (P.asIdeal.map (Ideal.Quotient.mk I)).comap (Ideal.Quotient.mk I) = P.asIdeal := by
-    rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
-    exact sup_eq_left.mpr hIP
-  have hdisj' : Disjoint (↑(Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W)) : Set (R ⧸ I))
-      ↑(P.asIdeal.map (Ideal.Quotient.mk I)) := by
-    rw [Set.disjoint_left]
-    intro b hb hbP
-    obtain ⟨w, hw, rfl⟩ := Submonoid.mem_map.mp hb
-    rw [SetLike.mem_coe, ← Ideal.Quotient.mk_algebraMap, ← Ideal.mem_comap, hback] at hbP
-    exact Set.disjoint_left.mp hdisj (Algebra.mem_algebraMapSubmonoid_of_mem ⟨w, hw⟩) hbP
-  set 𝔪 : Ideal ((FractionRing W) ⊗[W] (R ⧸ I)) :=
-    (P.asIdeal.map (Ideal.Quotient.mk I)).map (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I))) with h𝔪
-  haveI h𝔪p : 𝔪.IsPrime := IsLocalization.isPrime_of_isPrime_disjoint _ _ _ hPbar hdisj'
-  haveI h𝔪m : 𝔪.IsMaximal := IsArtinianRing.isMaximal_of_isPrime 𝔪
-  refine ⟨⟨𝔪, h𝔪m⟩, ?_⟩
-  ext1
-  rw [primeOfMax_asIdeal]
-  change (Ideal.comap (algebraMap (R ⧸ I) _) 𝔪).comap _ = _
-  have hunder : Ideal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I))) 𝔪 = P.asIdeal.map (Ideal.Quotient.mk I) :=
-    IsLocalization.under_map_of_isPrime_disjoint (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W)) _ hPbar hdisj'
-  rw [hunder, hback]
-
-noncomputable def quotQuotEquiv (𝔪 : MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I))) :
-    ((R ⧸ I) ⧸ 𝔪.asIdeal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))) ≃ₗ[W]
-      R ⧸ (primeOfMax R I 𝔪).asIdeal := by
-  refine ((Ideal.quotientEquivAlgOfEq W ?_).trans (DoubleQuot.quotQuotEquivQuotOfLEₐ W (le_primeOfMax R I 𝔪))).toLinearEquiv
-
-  rw [primeOfMax_asIdeal]
-  have h1 : Ideal.map (Ideal.Quotient.mkₐ W I)
-      ((𝔪.asIdeal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))).comap (Ideal.Quotient.mk I)) =
-      Ideal.map (Ideal.Quotient.mk I)
-      ((𝔪.asIdeal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))).comap (Ideal.Quotient.mk I)) := by
-    simp only [Ideal.map, Ideal.Quotient.mkₐ_eq_mk]
-  rw [h1, Ideal.map_comap_of_surjective _ Ideal.Quotient.mk_surjective]
-
-theorem finrank_localization_atPrime_eq [Module.Finite (FractionRing W) ((FractionRing W) ⊗[W] (R ⧸ I))]
-    (𝔪 : MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I)))
-    (hfin : Module.Finite W (R ⧸ (primeOfMax R I 𝔪).asIdeal)) (hfree : Module.Free W (R ⧸ (primeOfMax R I 𝔪).asIdeal)) :
-    (Module.finrank (FractionRing W) (Localization.AtPrime 𝔪.asIdeal) : ℕ∞) =
-      (Module.finrank W (R ⧸ (primeOfMax R I 𝔪).asIdeal) : ℕ∞) *
-        Module.length (Localization.AtPrime (primeOfMax R I 𝔪).asIdeal)
-          (LocalizedModule (primeOfMax R I 𝔪).asIdeal.primeCompl (R ⧸ I)) := by
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W)) ((FractionRing W) ⊗[W] (R ⧸ I)) :=
-    IsLocalization.tensorRight (FractionRing W) (nonZeroDivisors W)
-  haveI := 𝔪.isMaximal.isPrime
-  haveI : Module.Finite (FractionRing W) (Localization.AtPrime 𝔪.asIdeal) :=
-    moduleFinite_localization_atPrime_of_moduleFinite (FractionRing W) _ 𝔪
-  haveI : Module.Finite W ((R ⧸ I) ⧸ 𝔪.asIdeal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))) :=
-    Module.Finite.equiv (quotQuotEquiv R I 𝔪).symm
-  haveI : Module.Free W ((R ⧸ I) ⧸ 𝔪.asIdeal.comap (algebraMap (R ⧸ I) ((FractionRing W) ⊗[W] (R ⧸ I)))) :=
-    Module.Free.of_equiv (quotQuotEquiv R I 𝔪).symm
-  rw [finrank_eq_finrank_residueField_mul_length (FractionRing W) (Localization.AtPrime 𝔪.asIdeal)
-      (Localization.AtPrime 𝔪.asIdeal),
-    finrank_residueField_localization_eq_finrank_quotient W (R ⧸ I) 𝔪,
-    (quotQuotEquiv R I 𝔪).finrank_eq,
-    length_localization_atPrime_eq_of_isLocalization (R ⧸ I) (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W))
-      ((FractionRing W) ⊗[W] (R ⧸ I)) 𝔪.asIdeal]
-  congr 1
-  exact (length_localizedModule_quotient_eq_length_localization R I _).symm
-
-theorem finrank_tensor_quotient_eq_finsum_generic [Module.Finite (FractionRing W) ((FractionRing W) ⊗[W] (R ⧸ I))]
-    (hff : ∀ P : PrimeSpectrum R, I ≤ P.asIdeal →
-      Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal →
-        Module.Finite W (R ⧸ P.asIdeal) ∧ Module.Free W (R ⧸ P.asIdeal)) :
-    (Module.finrank (FractionRing W) ((FractionRing W) ⊗[W] (R ⧸ I)) : ℕ∞) =
-      ∑ᶠ (P : PrimeSpectrum R) (_ : P ∈ {P : PrimeSpectrum R | I ≤ P.asIdeal ∧
-          Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal}),
-        (Module.finrank W (R ⧸ P.asIdeal) : ℕ∞) *
-          Module.length (Localization.AtPrime P.asIdeal) (LocalizedModule P.asIdeal.primeCompl (R ⧸ I)) := by
-  classical
-  haveI : IsArtinianRing ((FractionRing W) ⊗[W] (R ⧸ I)) := IsArtinianRing.of_finite (FractionRing W) _
-  haveI : Finite (MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I))) := IsArtinianRing.instFiniteMaximalSpectrum _
-  letI : Fintype (MaximalSpectrum ((FractionRing W) ⊗[W] (R ⧸ I))) := Fintype.ofFinite _
-  have hrange : Set.range (primeOfMax (W := W) R I) = {P : PrimeSpectrum R | I ≤ P.asIdeal ∧
-      Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal} := by
-    ext P
-    constructor
-    · rintro ⟨𝔪, rfl⟩
-      exact ⟨le_primeOfMax R I 𝔪, disjoint_primeOfMax R I 𝔪⟩
-    · rintro ⟨h1, h2⟩
-      exact mem_range_primeOfMax R I P h1 h2
-  rw [← hrange, finsum_mem_range (primeOfMax_injective R I), finsum_eq_sum_of_fintype,
-    finrank_eq_sum_finrank_localization_atPrime (FractionRing W) ((FractionRing W) ⊗[W] (R ⧸ I)), Nat.cast_sum]
-  refine Finset.sum_congr rfl fun 𝔪 _ => ?_
-  obtain ⟨hfin, hfree⟩ := hff (primeOfMax R I 𝔪) (le_primeOfMax R I 𝔪) (disjoint_primeOfMax R I 𝔪)
-  exact finrank_localization_atPrime_eq R I 𝔪 hfin hfree
 
 end GenericH1
 end P1Arch
@@ -557,15 +340,6 @@ theorem IsPureSlope.pow {r : ℕ} {n : W} {d : ℕ} {f : Polynomial W} (hf : IsP
   induction ℓ with
   | zero => rw [mul_zero, pow_zero]; exact isPureSlope_one r n
   | succ ℓ ih => rw [pow_succ, Nat.mul_succ]; exact ih.mul hf
-
-theorem IsPureSlope.prod {r : ℕ} {n : W} {ι : Type*} (s : Finset ι) (d : ι → ℕ) (f : ι → Polynomial W)
-    (h : ∀ i ∈ s, IsPureSlope r n (d i) (f i)) : IsPureSlope r n (∑ i ∈ s, d i) (∏ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.prod_empty]; exact isPureSlope_one r n
-  | insert a s has ih =>
-    rw [Finset.sum_insert has, Finset.prod_insert has]
-    exact (h a (Finset.mem_insert_self a s)).mul (ih (fun i hi => h i (Finset.mem_insert_of_mem hi)))
 
 end P1Arch
 
@@ -1081,33 +855,6 @@ theorem finrank_localization_atPrime_eqK [Module.Finite K (K ⊗[W] (R ⧸ I))]
   congr 1
   exact (length_localizedModule_quotient_eq_length_localization R I _).symm
 
-theorem finrank_tensor_quotient_eq_finsum_genericK [Module.Finite K (K ⊗[W] (R ⧸ I))]
-    (hff : ∀ P : PrimeSpectrum R, I ≤ P.asIdeal →
-      Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal →
-        Module.Finite W (R ⧸ P.asIdeal) ∧ Module.Free W (R ⧸ P.asIdeal)) :
-    (Module.finrank K (K ⊗[W] (R ⧸ I)) : ℕ∞) =
-      ∑ᶠ (P : PrimeSpectrum R) (_ : P ∈ {P : PrimeSpectrum R | I ≤ P.asIdeal ∧
-          Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal}),
-        (Module.finrank W (R ⧸ P.asIdeal) : ℕ∞) *
-          Module.length (Localization.AtPrime P.asIdeal) (LocalizedModule P.asIdeal.primeCompl (R ⧸ I)) := by
-  classical
-  haveI : IsArtinianRing (K ⊗[W] (R ⧸ I)) := IsArtinianRing.of_finite K _
-  haveI : Finite (MaximalSpectrum (K ⊗[W] (R ⧸ I))) := IsArtinianRing.instFiniteMaximalSpectrum _
-  letI : Fintype (MaximalSpectrum (K ⊗[W] (R ⧸ I))) := Fintype.ofFinite _
-  have hrange : Set.range (primeOfMaxK (W := W) K R I) = {P : PrimeSpectrum R | I ≤ P.asIdeal ∧
-      Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal} := by
-    ext P
-    constructor
-    · rintro ⟨𝔪, rfl⟩
-      exact ⟨le_primeOfMaxK K R I 𝔪, disjoint_primeOfMaxK K R I 𝔪⟩
-    · rintro ⟨h1, h2⟩
-      exact mem_range_primeOfMaxK K R I P h1 h2
-  rw [← hrange, finsum_mem_range (primeOfMaxK_injective K R I), finsum_eq_sum_of_fintype,
-    finrank_eq_sum_finrank_localization_atPrime K (K ⊗[W] (R ⧸ I)), Nat.cast_sum]
-  refine Finset.sum_congr rfl fun 𝔪 _ => ?_
-  obtain ⟨hfin, hfree⟩ := hff (primeOfMaxK K R I 𝔪) (le_primeOfMaxK K R I 𝔪) (disjoint_primeOfMaxK K R I 𝔪)
-  exact finrank_localization_atPrime_eqK K R I 𝔪 hfin hfree
-
 end GenericH1K
 p2m_reactivate "P2MW.S_IsDiscreteValuationRing_charpoly_mulLeft_quotient_eq_finprod_single_slope.P1Arch"
 section ResidueAlgEquiv
@@ -1498,28 +1245,6 @@ theorem charpoly_mulLeft_eq_finprod_pureSlopeK (K : Type u) [Field K] [Algebra W
     rw [length_localization_atPrime_eq_of_isLocalization (R ⧸ I)
       (Algebra.algebraMapSubmonoid (R ⧸ I) (nonZeroDivisors W)) (K ⊗[W] (R ⧸ I)) 𝔪.asIdeal]
     exact length_localizedModule_quotient_eq_length_localization R I _
-
-theorem length_localizedModule_quotient_lt_top [Module.Finite W (R ⧸ Ideal.span {x})] (P : PrimeSpectrum R)
-    (hxP : Ideal.span {x} ≤ P.asIdeal)
-    (hdisj : Disjoint (↑(Algebra.algebraMapSubmonoid R (nonZeroDivisors W)) : Set R) ↑P.asIdeal) :
-    Module.length (Localization.AtPrime P.asIdeal) (LocalizedModule P.asIdeal.primeCompl (R ⧸ Ideal.span {x})) < ⊤ := by
-  haveI : Module.Finite (FractionRing W) ((FractionRing W) ⊗[W] (R ⧸ Ideal.span {x})) :=
-    Module.Finite.base_change W (FractionRing W) (R ⧸ Ideal.span {x})
-  obtain ⟨𝔪, h𝔪⟩ := mem_range_primeOfMaxK (FractionRing W) R (Ideal.span {x}) P hxP hdisj
-  subst h𝔪
-  letI : Algebra (R ⧸ Ideal.span {x}) ((FractionRing W) ⊗[W] (R ⧸ Ideal.span {x})) := Algebra.TensorProduct.rightAlgebra
-  haveI : IsLocalization (Algebra.algebraMapSubmonoid (R ⧸ Ideal.span {x}) (nonZeroDivisors W))
-      ((FractionRing W) ⊗[W] (R ⧸ Ideal.span {x})) := IsLocalization.tensorRight (FractionRing W) (nonZeroDivisors W)
-  haveI := 𝔪.isMaximal.isPrime
-  haveI : IsArtinianRing ((FractionRing W) ⊗[W] (R ⧸ Ideal.span {x})) := IsArtinianRing.of_finite (FractionRing W) _
-  have h2 : Module.length (Localization.AtPrime (primeOfMaxK (FractionRing W) R (Ideal.span {x}) 𝔪).asIdeal)
-      (LocalizedModule (primeOfMaxK (FractionRing W) R (Ideal.span {x}) 𝔪).asIdeal.primeCompl (R ⧸ Ideal.span {x})) =
-      Module.length (Localization.AtPrime 𝔪.asIdeal) (Localization.AtPrime 𝔪.asIdeal) := by
-    rw [length_localization_atPrime_eq_of_isLocalization (R ⧸ Ideal.span {x})
-      (Algebra.algebraMapSubmonoid (R ⧸ Ideal.span {x}) (nonZeroDivisors W)) ((FractionRing W) ⊗[W] (R ⧸ Ideal.span {x})) 𝔪.asIdeal]
-    exact length_localizedModule_quotient_eq_length_localization R (Ideal.span {x}) _
-  rw [h2, lt_top_iff_ne_top]
-  exact Module.length_ne_top (R := Localization.AtPrime 𝔪.asIdeal) (M := Localization.AtPrime 𝔪.asIdeal)
 
 theorem charpoly_mulLeft_eq_finprod_pureSlope [IsAdicComplete (maximalIdeal W) W]
     [Module.Free W (R ⧸ Ideal.span {x})] [Module.Finite W (R ⧸ Ideal.span {x})]

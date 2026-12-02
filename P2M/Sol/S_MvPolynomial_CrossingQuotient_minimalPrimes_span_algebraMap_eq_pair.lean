@@ -86,21 +86,6 @@ theorem branchX_aeval_U (hs : s ∈ I) (p : Polynomial W) :
     branchX s I hs (Polynomial.aeval (U s) p) = p.map (algebraMap W (W ⧸ I)) := by
   rw [← Polynomial.aeval_algHom_apply, branchX_U, Polynomial.aeval_X_left_eq_map]
 
-theorem branchX_aeval_V (hs : s ∈ I) (q : Polynomial W) : branchX s I hs (Polynomial.aeval (V s) q) =
-    Polynomial.C (algebraMap W (W ⧸ I) (q.coeff 0)) := by
-  rw [← Polynomial.aeval_algHom_apply, branchX_V, ← Polynomial.coeff_zero_eq_aeval_zero',
-    Polynomial.algebraMap_apply]
-
-theorem branchY_surjective (hs : s ∈ I) : Function.Surjective (branchY s I hs) := fun g => by
-  obtain ⟨G, hG⟩ := Polynomial.map_surjective (algebraMap W (W ⧸ I))
-    Ideal.Quotient.mk_surjective g
-  exact ⟨Polynomial.aeval (V s) G, by rw [branchY_aeval_V, hG]⟩
-
-theorem branchX_surjective (hs : s ∈ I) : Function.Surjective (branchX s I hs) := fun g => by
-  obtain ⟨G, hG⟩ := Polynomial.map_surjective (algebraMap W (W ⧸ I))
-    Ideal.Quotient.mk_surjective g
-  exact ⟨Polynomial.aeval (U s) G, by rw [branchX_aeval_U, hG]⟩
-
 theorem aeval_mem_map_of_map_eq_zero {A : Type*} [CommRing A] [Algebra W A] (a : A)
     {q : Polynomial W} (hq : q.map (algebraMap W (W ⧸ I)) = 0) :
     Polynomial.aeval a q ∈ I.map (algebraMap W A) := by
@@ -109,12 +94,6 @@ theorem aeval_mem_map_of_map_eq_zero {A : Type*} [CommRing A] [Algebra W A] (a :
   rw [Polynomial.aeval_def, Polynomial.eval₂_eq_sum_range]
   refine Ideal.sum_mem _ (fun n _ => Ideal.mul_mem_right _ _ (Ideal.mem_map_of_mem _ ?_))
   exact (Ideal.mem_map_C_iff.mp hmem) n
-
-theorem coeff_zero_mem_of_map_eq_zero {q : Polynomial W} (hq : q.map (algebraMap W (W ⧸ I)) = 0) :
-    q.coeff 0 ∈ I := by
-  have := congrArg (fun g => Polynomial.coeff g 0) hq
-  simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at this
-  rwa [Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem] at this
 
 theorem ker_branchY (hs : s ∈ I) : RingHom.ker (branchY s I hs) =
     Ideal.span {U s} ⊔ I.map (algebraMap W (CrossingQuotient W s)) := by

@@ -183,11 +183,6 @@ theorem eq_add_of_map_sub_sub_eq_zero {A B : Type*} [AddCommGroup A] [AddCommGro
   rw [map_sub, map_sub, sub_sub, sub_eq_zero] at h
   exact h
 
-theorem eq_of_map_sub_eq_zero {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-    (f : A →+ B) {a b : A} (h : f (a - b) = 0) : f a = f b := by
-  rw [map_sub, sub_eq_zero] at h
-  exact h
-
 theorem natCard_ker_le_of_lift {Kt Lt Q J : Type*} [AddCommGroup Kt] [AddCommGroup Lt]
     [AddCommGroup Q] [AddCommGroup J]
     (Φ : Lt →+ Q) (ι : Kt →+ Q) (π : Lt →+ J) (emb : Kt → J) (sl : Kt → Lt) (c : ℤ)

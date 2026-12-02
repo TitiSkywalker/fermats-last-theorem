@@ -43,8 +43,6 @@ abbrev D1 (d : Dir K) (φ : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (𝓞 K) K
 abbrev Wd (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (𝓞 K) K → ℂ :=
   l.foldr (fun d φ => Sum.elim (fun d => archDerivAt d.2.1 d.2.2 φ) (fun d => archDerivAtComplex d.2.1 d.2.2 φ) d) b
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem archDerivAtComplex_comp_mul_left {w : InfinitePlace K} (hw : w.IsComplex) (d : ArchDirComplex)
@@ -127,9 +125,6 @@ def zC {w : InfinitePlace K} (hw : w.IsComplex) : ℂˣ →* (AdeleRing (𝓞 K)
 theorem archUnitHom_val_fst (w : InfinitePlace K) (a : (w.Completion)ˣ) :
     ((NumberField.TateGlobal.archUnitHom w a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 =
       Function.update (1 : InfiniteAdeleRing K) w (a : w.Completion) := rfl
-
-theorem archUnitHom_val_snd (w : InfinitePlace K) (a : (w.Completion)ˣ) :
-    ((NumberField.TateGlobal.archUnitHom w a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = 1 := rfl
 
 theorem glFin_centralScalar_archUnitHom (w : InfinitePlace K) (a : (w.Completion)ˣ) :
     glFin (𝓞 K) K (centralScalar (𝓞 K) K (NumberField.TateGlobal.archUnitHom w a)) = 1 := by

@@ -23,16 +23,6 @@ section FieldMap
 
 variable {X Y Z : Scheme.{u}} [IsIntegral X] [IsIntegral Y] [IsIntegral Z]
 
-theorem apply_genericPoint_eq (f : X ⟶ Y) [Flat f] : f.base (genericPoint X) = genericPoint Y := by
-  obtain ⟨a, ha, hfa⟩ := Flat.generalizingMap f (genericPoint_specializes (f.base (genericPoint X)))
-  have hgen : IsGenericPoint a (Set.univ : Set X) := by
-    rw [isGenericPoint_iff_specializes]
-    intro y
-    simp only [Set.mem_univ, iff_true]
-    exact ha.trans (genericPoint_specializes y)
-  have : a = genericPoint X := hgen.eq (genericPoint_spec X)
-  rw [← this]; exact hfa
-
 noncomputable def fieldMap (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y) :
     Y.functionField →+* X.functionField :=
   (f.stalkMap (genericPoint X)).hom.comp
@@ -42,16 +32,6 @@ theorem fieldMap_eq (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
     CommRingCat.ofHom (fieldMap f h) =
       Y.presheaf.stalkSpecializes (specializes_of_eq h : f.base (genericPoint X) ⤳ genericPoint Y) ≫
         f.stalkMap (genericPoint X) := rfl
-
-theorem algebraMap_stalkMap (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
-    (p : X) (s : Y.presheaf.stalk (f.base p)) :
-    algebraMap _ X.functionField (f.stalkMap p s) = fieldMap f h (algebraMap _ Y.functionField s) := by
-  change (X.presheaf.stalkSpecializes (genericPoint_specializes p)).hom (f.stalkMap p s) =
-    (f.stalkMap (genericPoint X)).hom ((Y.presheaf.stalkSpecializes _).hom
-      ((Y.presheaf.stalkSpecializes (genericPoint_specializes (f.base p))).hom s))
-  rw [← Scheme.Hom.stalkSpecializes_stalkMap_apply f (genericPoint X) p (genericPoint_specializes p) s]
-  congr 1
-  rw [← CommRingCat.comp_apply, TopCat.Presheaf.stalkSpecializes_comp]
 
 theorem fieldMap_germToFunctionField (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
     (U : Y.Opens) [hU : Nonempty (U : Scheme.{u})] [hU' : Nonempty ((f ⁻¹ᵁ U : X.Opens) : Scheme.{u})]
@@ -65,81 +45,10 @@ theorem fieldMap_germToFunctionField (f : X ⟶ Y) (h : f.base (genericPoint X) 
       ((Y.presheaf.germ U (genericPoint Y) _).hom s)) = (X.presheaf.germ (f ⁻¹ᵁ U) (genericPoint X) _).hom (f.app U s)
   rw [TopCat.Presheaf.germ_stalkSpecializes_apply, Scheme.Hom.germ_stalkMap_apply]
 
-theorem fieldMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : f.base (genericPoint X) = genericPoint Y)
-    (hg : g.base (genericPoint Y) = genericPoint Z) (hfg : (f ≫ g).base (genericPoint X) = genericPoint Z) :
-    fieldMap (f ≫ g) hfg = (fieldMap f hf).comp (fieldMap g hg) := by
-  apply RingHom.ext
-  intro t
-
-  obtain ⟨U, hU, s, rfl⟩ := TopCat.Presheaf.germ_exist (F := Z.presheaf) (x := genericPoint Z) t
-  haveI : Nonempty (U : Scheme.{u}) := ⟨⟨_, hU⟩⟩
-  have hηY : g.base (genericPoint Y) ∈ U := by rw [hg]; exact hU
-  haveI : Nonempty ((g ⁻¹ᵁ U : Y.Opens) : Scheme.{u}) := ⟨⟨_, hηY⟩⟩
-  have hηX : (f ≫ g).base (genericPoint X) ∈ U := by rw [hfg]; exact hU
-  haveI : Nonempty (((f ≫ g) ⁻¹ᵁ U : X.Opens) : Scheme.{u}) := ⟨⟨_, hηX⟩⟩
-  have hηX' : f.base (genericPoint X) ∈ g ⁻¹ᵁ U := by
-    show (f ≫ g).base (genericPoint X) ∈ U; exact hηX
-  haveI : Nonempty ((f ⁻¹ᵁ (g ⁻¹ᵁ U) : X.Opens) : Scheme.{u}) := ⟨⟨_, hηX'⟩⟩
-  have e1 := fieldMap_germToFunctionField (f ≫ g) hfg U s
-  have e2 := fieldMap_germToFunctionField g hg U s
-  have e3 := fieldMap_germToFunctionField f hf (g ⁻¹ᵁ U) (g.app U s)
-  change fieldMap (f ≫ g) hfg (Z.germToFunctionField U s) = fieldMap f hf (fieldMap g hg (Z.germToFunctionField U s))
-  rw [e1, e2, e3]
-  rfl
-
-theorem fieldMap_eq_of_fromSpecStalk_comp_eq (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
-    (c : Y.functionField →+* X.functionField)
-    (hc : X.fromSpecStalk (genericPoint X) ≫ f = Spec.map (CommRingCat.ofHom c) ≫ Y.fromSpecStalk (genericPoint Y)) :
-    fieldMap f h = c := by
-  have key : Spec.map (CommRingCat.ofHom (fieldMap f h)) ≫ Y.fromSpecStalk (genericPoint Y) =
-      Spec.map (CommRingCat.ofHom c) ≫ Y.fromSpecStalk (genericPoint Y) := by
-    rw [← hc, fieldMap_eq, Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk,
-      Scheme.SpecMap_stalkMap_fromSpecStalk]
-  have := (cancel_mono (Y.fromSpecStalk (genericPoint Y))).mp key
-  have := Spec.map_injective this
-  exact congrArg CommRingCat.Hom.hom this
-
 end FieldMap
 
 section MoreFieldMap
 variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
-
-theorem fieldMap_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
-    (x : X ⟶ Spec (CommRingCat.of K)) (y : Y ⟶ Spec (CommRingCat.of K)) (hf : f ≫ y = x) (a : K) :
-    fieldMap f h (baseToFunctionField y a) = baseToFunctionField x a := by
-  change (f.stalkMap (genericPoint X)).hom ((Y.presheaf.stalkSpecializes _).hom
-      ((Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom
-        (y.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)))) =
-    (X.presheaf.germ ⊤ (genericPoint X) trivial).hom
-      (x.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a))
-  rw [TopCat.Presheaf.germ_stalkSpecializes_apply, Scheme.Hom.germ_stalkMap_apply]
-  have happ : (f.app ⊤).hom (y.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
-      x.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a) := by
-    rw [← hf]; rfl
-  rw [happ]; rfl
-
-theorem fieldMap_id : fieldMap (𝟙 X) rfl = RingHom.id X.functionField := by
-  apply RingHom.ext; intro t
-  change ((𝟙 X : X ⟶ X).stalkMap (genericPoint X)).hom ((X.presheaf.stalkSpecializes _).hom t) = t
-  rw [Scheme.Hom.stalkMap_id]
-  change (X.presheaf.stalkSpecializes _ ≫ 𝟙 _).hom t = t
-  rw [Category.comp_id, TopCat.Presheaf.stalkSpecializes_refl]; rfl
-
-noncomputable def fieldMapEquiv (e : X ⟶ Y) [IsIso e] : Y.functionField ≃+* X.functionField :=
-  RingEquiv.ofRingHom (fieldMap e (apply_genericPoint_eq e)) (fieldMap (inv e) (apply_genericPoint_eq (inv e)))
-    (by rw [← fieldMap_comp _ _ (apply_genericPoint_eq e) (apply_genericPoint_eq (inv e))
-          (apply_genericPoint_eq (e ≫ inv e))]
-        have : fieldMap (e ≫ inv e) (apply_genericPoint_eq (e ≫ inv e)) = fieldMap (𝟙 X) rfl := by
-          congr 1 <;> simp
-        rw [this, fieldMap_id])
-    (by rw [← fieldMap_comp _ _ (apply_genericPoint_eq (inv e)) (apply_genericPoint_eq e)
-          (apply_genericPoint_eq (inv e ≫ e))]
-        have : fieldMap (inv e ≫ e) (apply_genericPoint_eq (inv e ≫ e)) = fieldMap (𝟙 Y) rfl := by
-          congr 1 <;> simp
-        rw [this, fieldMap_id])
-
-theorem fieldMapEquiv_apply (e : X ⟶ Y) [IsIso e] (t : Y.functionField) :
-    fieldMapEquiv e t = fieldMap e (apply_genericPoint_eq e) t := rfl
 
 end MoreFieldMap
 
@@ -190,22 +99,6 @@ theorem ModularCurve.FGMBody.appIso_hom_res_app_appIso_inv_apply
   simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
   rfl
 
-p2m_open_scoped "ModularCurve" in
-
-theorem ModularCurve.FGMBody.map_app_eq_of_eq_comp_comp {X Y Z T : Scheme.{u}} (e' : X ⟶ T) (e : X ⟶ Y) (g : Y ⟶ Z)
-    (f : Z ⟶ T) (h : e' = e ≫ g ≫ f)
-    (W : T.Opens) (V : Z.Opens) (hV : V ≤ f ⁻¹ᵁ W)
-    (hU : (e ≫ g) ⁻¹ᵁ V ≤ e' ⁻¹ᵁ W) (t : Γ(T, W)) :
-    X.presheaf.map (homOfLE hU).op ((e'.app W).hom t) =
-      ((e ≫ g).app V).hom ((Z.presheaf.map (homOfLE hV).op) ((f.app W).hom t)) := by
-  subst h
-  have nat := CategoryTheory.ConcreteCategory.congr_hom ((e ≫ g).naturality (homOfLE hV).op) ((f.app W).hom t)
-  simp only [CategoryTheory.comp_apply] at nat
-  rw [nat]
-  simp only [Scheme.Hom.comp_app, CategoryTheory.comp_apply]
-  simp only [← CategoryTheory.comp_apply, ← Functor.map_comp]
-  rfl
-
 namespace ModularCurve
 p2m_export "ModularCurve" "qExpFunctionFieldC coeffMap coeffMap_coeff coeffMap_coeffMap coeffEmb qExpand_eq_pow_of_coeff_fixed qExpFrobeniusModL coe_qExpFrobeniusModL jqModC exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC"
 namespace FGMBody
@@ -248,48 +141,6 @@ theorem base_genericPoint_eq_of_chart {X Y : Scheme.{u}} [IsIntegral X] [IsInteg
   rw [← h𝔮, h𝔮bot]
   exact genericPoint_eq_of_isOpenImmersion G
 
-theorem germ_app_appIso_inv_chart {X Y Z : Scheme.{u}} (f : X ⟶ Y) {A B : CommRingCat.{u}} (ι : Spec A ⟶ Z) [IsOpenImmersion ι]
-    (G : Spec B ⟶ Y) [IsOpenImmersion G] (π : Y ⟶ Z) (θ : A ⟶ B) (hfac : G ≫ π = Spec.map θ ≫ ι)
-    (hWle : G ''ᵁ ⊤ ≤ π ⁻¹ᵁ (ι ''ᵁ ⊤)) (ξ : X) (hξW : f.base ξ ∈ G ''ᵁ ⊤) (U' : X.Opens) (hξU : ξ ∈ U')
-    (hUU₀ : U' ≤ f ⁻¹ᵁ (π ⁻¹ᵁ (ι ''ᵁ ⊤))) (a : A) :
-    X.presheaf.germ (f ⁻¹ᵁ (G ''ᵁ ⊤)) ξ hξW (f.app _ ((G.appIso ⊤).inv ((Scheme.ΓSpecIso B).inv (θ a)))) =
-      X.presheaf.germ U' ξ hξU (X.presheaf.map (homOfLE hUU₀).op
-        (f.app _ (π.app (ι ''ᵁ ⊤) ((ι.appIso ⊤).inv ((Scheme.ΓSpecIso A).inv a))))) := by
-  have hA := appIso_hom_res_app_appIso_inv_apply π ι G θ hfac a ⊤ hWle
-  have htop : (homOfLE le_top : (⊤ : (Spec B).Opens) ⟶ ⊤) = 𝟙 _ := Subsingleton.elim _ _
-  rw [htop, op_id, CategoryTheory.Functor.map_id, CommRingCat.id_apply] at hA
-  have hA' := congrArg (G.appIso ⊤).inv hA
-  rw [Iso.hom_inv_id_apply] at hA'
-  rw [← hA']
-  have hnat := CategoryTheory.ConcreteCategory.congr_hom (f.naturality (homOfLE hWle).op)
-    (π.app (ι ''ᵁ ⊤) ((ι.appIso ⊤).inv ((Scheme.ΓSpecIso A).inv a)))
-  rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at hnat
-  erw [hnat]
-  rw [TopCat.Presheaf.germ_res_apply, TopCat.Presheaf.germ_res_apply]
-
-theorem germ_app_appIso_inv_appTop {X Y S T : Scheme.{u}} (f : X ⟶ Y) (G : S ⟶ Y) [IsOpenImmersion G]
-    (y : Y ⟶ T) (x : X ⟶ T) (hfx : f ≫ y = x) (ξ : X) (hξW : f.base ξ ∈ G ''ᵁ ⊤) (c : Γ(T, ⊤)) :
-    X.presheaf.germ (f ⁻¹ᵁ (G ''ᵁ ⊤)) ξ hξW (f.app _ ((G.appIso ⊤).inv ((G ≫ y).appTop c))) =
-      X.presheaf.germ ⊤ ξ trivial (x.appTop c) := by
-  rw [Scheme.Hom.comp_appTop, CategoryTheory.comp_apply]
-  have h2k := CategoryTheory.ConcreteCategory.congr_hom (G.app_appIso_inv ⊤) (y.appTop c)
-  rw [CategoryTheory.comp_apply] at h2k
-  erw [h2k]
-  have hnat := CategoryTheory.ConcreteCategory.congr_hom (f.naturality (homOfLE (le_top : G ''ᵁ ⊤ ≤ ⊤)).op) (y.appTop c)
-  rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at hnat
-  erw [hnat]
-  rw [TopCat.Presheaf.germ_res_apply, ← hfx, Scheme.Hom.comp_appTop, CategoryTheory.comp_apply]
-  rfl
-
-theorem ΓSpecIso_inv_one_tmul (R A O : Type u) [CommRing R] [CommRing A] [Algebra R A] [CommRing O] [Algebra R O] (k : O) :
-    (Scheme.ΓSpecIso (CommRingCat.of (A ⊗[R] O))).inv ((1 : A) ⊗ₜ k) =
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := O)).toRingHom)).appTop
-        ((Scheme.ΓSpecIso (CommRingCat.of O)).inv k) := by
-  have e6 := CategoryTheory.ConcreteCategory.congr_hom (Scheme.ΓSpecIso_inv_naturality
-    (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := A) (B := O)).toRingHom)) k
-  rw [CategoryTheory.comp_apply, CategoryTheory.comp_apply] at e6
-  exact e6
-
 section ChartExt
 
 variable {X Y Z : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
@@ -323,59 +174,6 @@ theorem germToFunctionField_appIso_inv_base {B : CommRingCat.{u}} (G : Spec B �
   erw [TopCat.Presheaf.germ_res_apply]
   rfl
 
-theorem fieldMap_eq_of_chart (f : X ⟶ Y) (hξ : f.base (genericPoint X) = genericPoint Y)
-    {A B : CommRingCat.{u}} (ι : Spec A ⟶ Z) [IsOpenImmersion ι]
-    (G : Spec B ⟶ Y) [IsOpenImmersion G] (π : Y ⟶ Z) (θ : A ⟶ B) (hfac : G ≫ π = Spec.map θ ≫ ι)
-    (hWle : G ''ᵁ ⊤ ≤ π ⁻¹ᵁ (ι ''ᵁ ⊤))
-    {K : Type u} [Field K] (y : Y ⟶ Spec (CommRingCat.of K)) (x : X ⟶ Spec (CommRingCat.of K)) (hfx : f ≫ y = x)
-    (c : CommRingCat.of K ⟶ B) (hc : G ≫ y = Spec.map c)
-    (hgen : ∀ (χ χ' : (B : Type u) →+* (X.functionField : Type u)),
-      (∀ a : A, χ (θ a) = χ' (θ a)) → (∀ k : K, χ (c k) = χ' (c k)) → χ = χ')
-    (hB : Nontrivial B)
-    (U' : X.Opens) (hU'ne : Nonempty (U' : Scheme.{u})) (hU' : U' ≤ f ⁻¹ᵁ (π ⁻¹ᵁ (ι ''ᵁ ⊤)))
-    (hVne : Nonempty ((π ⁻¹ᵁ (ι ''ᵁ ⊤) : Y.Opens) : Scheme.{u}))
-    (ψ : (Y.functionField : Type u) →+* (X.functionField : Type u))
-    (h₁ : ∀ a : A, X.germToFunctionField U' (X.presheaf.map (homOfLE hU').op
-        ((f.app _).hom ((π.app (ι ''ᵁ ⊤)).hom (((ι.appIso ⊤).inv) ((Scheme.ΓSpecIso A).inv a))))) =
-      ψ (Y.germToFunctionField (π ⁻¹ᵁ (ι ''ᵁ ⊤))
-        ((π.app (ι ''ᵁ ⊤)).hom (((ι.appIso ⊤).inv) ((Scheme.ΓSpecIso A).inv a)))))
-    (h₂ : ∀ k : K, baseToFunctionField x k = ψ (baseToFunctionField y k)) :
-    fieldMap f hξ = ψ := by
-  classical
-  haveI := hB
-
-  haveI : Nonempty (Spec B) := (inferInstance : Nonempty (PrimeSpectrum B))
-  haveI : Nonempty ((G ''ᵁ ⊤ : Y.Opens) : Scheme.{u}) :=
-    ⟨⟨G.base (Classical.arbitrary (Spec B)), ⟨_, trivial, rfl⟩⟩⟩
-  haveI : Nonempty ((f ⁻¹ᵁ (π ⁻¹ᵁ (ι ''ᵁ ⊤)) : X.Opens) : Scheme.{u}) :=
-    ⟨⟨(Classical.arbitrary (U' : Scheme.{u})).1, hU' (Classical.arbitrary (U' : Scheme.{u})).2⟩⟩
-  have hWaff : IsAffineOpen (G ''ᵁ ⊤) := by
-    rw [Scheme.Hom.image_top_eq_opensRange]; exact isAffineOpen_opensRange G
-  haveI := AlgebraicGeometry.functionField_isFractionRing_of_isAffineOpen Y (G ''ᵁ ⊤) hWaff
-
-  obtain ⟨r, hr⟩ : ∃ r : (B : Type u) →+* (Y.functionField : Type u),
-      ∀ b, r b = Y.germToFunctionField (G ''ᵁ ⊤) ((G.appIso ⊤).inv ((Scheme.ΓSpecIso B).inv b)) :=
-    ⟨(Y.germToFunctionField (G ''ᵁ ⊤)).hom.comp ((G.appIso ⊤).inv.hom.comp (Scheme.ΓSpecIso B).inv.hom), fun _ => rfl⟩
-  have key : (fieldMap f hξ).comp r = ψ.comp r := by
-    apply hgen
-    · intro a
-      rw [RingHom.comp_apply, RingHom.comp_apply, hr, germToFunctionField_appIso_inv_chart ι G π θ hfac hWle a,
-        fieldMap_germToFunctionField, ← h₁ a]
-      exact (TopCat.Presheaf.germ_res_apply X.presheaf (homOfLE hU') _ _ _).symm
-    · intro k
-      rw [RingHom.comp_apply, RingHom.comp_apply, hr, germToFunctionField_appIso_inv_base G y c hc k,
-        fieldMap_baseToFunctionField f hξ x y hfx k, h₂ k]
-
-  apply IsLocalization.ringHom_ext (nonZeroDivisors Γ(Y, G ''ᵁ ⊤))
-  apply RingHom.ext
-  intro s
-  obtain ⟨b, rfl⟩ : ∃ b : B, (G.appIso ⊤).inv ((Scheme.ΓSpecIso B).inv b) = s :=
-    ⟨(Scheme.ΓSpecIso B).hom ((G.appIso ⊤).hom s), by rw [Iso.hom_inv_id_apply, Iso.hom_inv_id_apply]⟩
-  have := RingHom.congr_fun key b
-  rw [RingHom.comp_apply, RingHom.comp_apply, hr] at this
-  rw [RingHom.comp_apply, RingHom.comp_apply]
-  exact this
-
 theorem fromSpecStalk_comp_eq_of_fieldMap_eq (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
     (c : Y.functionField →+* X.functionField) (hc : fieldMap f h = c) :
     X.fromSpecStalk (genericPoint X) ≫ f = Spec.map (CommRingCat.ofHom c) ≫ Y.fromSpecStalk (genericPoint Y) := by
@@ -384,18 +182,6 @@ theorem fromSpecStalk_comp_eq_of_fieldMap_eq (f : X ⟶ Y) (h : f.base (genericP
     Scheme.SpecMap_stalkMap_fromSpecStalk]
 
 end ChartExt
-
-theorem ringHom_ext_tensor {R A O L : Type*} [CommRing R] [CommRing A] [Algebra R A] [CommRing O] [Algebra R O]
-    [Semiring L] (χ χ' : A ⊗[R] O →+* L)
-    (h1 : ∀ a, χ (a ⊗ₜ 1) = χ' (a ⊗ₜ 1)) (h2 : ∀ k, χ (1 ⊗ₜ k) = χ' (1 ⊗ₜ k)) : χ = χ' := by
-  apply RingHom.ext
-  intro z
-  induction z using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero]
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-  | tmul a k =>
-    rw [show a ⊗ₜ[R] k = (a ⊗ₜ[R] (1 : O)) * ((1 : A) ⊗ₜ[R] k) by
-      rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul], map_mul, map_mul, h1, h2]
 
 theorem chartFin_baseChange (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
     (O : Type u) [CommRing O] [Algebra R O] :

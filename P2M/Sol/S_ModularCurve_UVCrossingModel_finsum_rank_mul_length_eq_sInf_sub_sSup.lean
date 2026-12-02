@@ -188,12 +188,6 @@ theorem exists_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       Nat.sub_add_cancel (by omega), hrec]
     ring
 
-theorem inU_sub (a a' : PowerSeries W) : inU (a - a') = inU a - inU a' := by
-  ext d; simp only [coeff_inU, map_sub]; split_ifs <;> simp
-
-theorem inV_sub (b b' : PowerSeries W) : inV (b - b') = inV b - inV b' := by
-  ext d; simp only [coeff_inV, map_sub]; split_ifs <;> simp
-
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
     (a b a' b' : PowerSeries W) (hb : PowerSeries.constantCoeff b = 0) (hb' : PowerSeries.constantCoeff b' = 0)
     (h : mk (ϖ ^ e) (inU a + inV b) = mk (ϖ ^ e) (inU a' + inV b')) : a = a' ∧ b = b' := by
@@ -253,16 +247,6 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
         if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
       exact sub_eq_zero.mp h
 
-theorem existsUnique_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) :
-    ∃! ab : PowerSeries W × PowerSeries W,
-      PowerSeries.constantCoeff ab.2 = 0 ∧ mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x := by
-  obtain ⟨ab, hb, hx⟩ := exists_normalForm ϖ e he x
-  refine ⟨ab, ⟨hb, hx⟩, ?_⟩
-  rintro ⟨a', b'⟩ ⟨hb', hx'⟩
-  obtain ⟨ha, hbb⟩ := normalForm_unique ϖ e he a' b' ab.1 ab.2 hb' hb (hx'.trans hx.symm)
-  exact Prod.ext ha hbb
-
 end AnnulusNF
 
 namespace AnnulusG1
@@ -283,48 +267,6 @@ theorem le_map_sum_add (v : AddValuation W ℕ∞) {ι : Type*} (s : Finset ι) 
       calc n ≤ min (v (a x)) (v (∑ k ∈ s, a k)) + w := by
             rw [← min_add_add_right]; exact le_min h1 h2
         _ ≤ v (a x + ∑ k ∈ s, a k) + w := add_le_add (v.map_add _ _) le_rfl
-
-theorem annulusWeight_add (e t : ℕ) (p q : Fin 2 →₀ ℕ) :
-    annulusWeight e t (p + q) = annulusWeight e t p + annulusWeight e t q := by
-  simp only [annulusWeight, Finsupp.add_apply]
-  ring
-
-theorem repGaussOrder_add_le_mul (v : AddValuation W ℕ∞) (e t : ℕ) (F G : MvPowerSeries (Fin 2) W) :
-    repGaussOrder v e t F + repGaussOrder v e t G ≤ repGaussOrder v e t (F * G) := by
-  classical
-  rw [le_repGaussOrder_iff]
-  intro d
-  rw [MvPowerSeries.coeff_mul]
-  apply le_map_sum_add
-  rintro ⟨p, q⟩ hpq
-  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hpq
-  have hF := repGaussOrder_le v e t F p
-  have hG := repGaussOrder_le v e t G q
-  calc repGaussOrder v e t F + repGaussOrder v e t G
-      ≤ (v (MvPowerSeries.coeff p F) + (annulusWeight e t p : ℕ∞)) +
-          (v (MvPowerSeries.coeff q G) + (annulusWeight e t q : ℕ∞)) := add_le_add hF hG
-    _ = v (MvPowerSeries.coeff p F * MvPowerSeries.coeff q G) + (annulusWeight e t d : ℕ∞) := by
-          rw [v.map_mul, ← hpq, annulusWeight_add, Nat.cast_add]
-          simp only [add_assoc, add_left_comm, add_comm]
-
-theorem gaussOrder_eq_iSup_subtype (v : W → ℕ∞) (π : W) (e t : ℕ) (x : UVCrossingModel W π) :
-    gaussOrder v π e t x = ⨆ F : {F : MvPowerSeries (Fin 2) W // mk π F = x}, repGaussOrder v e t F.1 := by
-  rw [gaussOrder]
-  exact iSup_subtype'
-
-theorem gaussOrder_add_le_gaussOrder_mul (v : AddValuation W ℕ∞) (π : W) (e t : ℕ)
-    (x y : UVCrossingModel W π) :
-    gaussOrder v π e t x + gaussOrder v π e t y ≤ gaussOrder v π e t (x * y) := by
-  rw [gaussOrder_eq_iSup_subtype, gaussOrder_eq_iSup_subtype]
-  haveI : Nonempty {F : MvPowerSeries (Fin 2) W // mk π F = x} :=
-    let ⟨F, hF⟩ := mk_surjective π x; ⟨⟨F, hF⟩⟩
-  haveI : Nonempty {F : MvPowerSeries (Fin 2) W // mk π F = y} :=
-    let ⟨F, hF⟩ := mk_surjective π y; ⟨⟨F, hF⟩⟩
-  refine ENat.iSup_add_iSup_le fun F G => ?_
-  calc repGaussOrder v e t F.1 + repGaussOrder v e t G.1
-      ≤ repGaussOrder v e t (F.1 * G.1) := repGaussOrder_add_le_mul v e t F.1 G.1
-    _ ≤ gaussOrder v π e t (mk π (F.1 * G.1)) := repGaussOrder_le_gaussOrder v π e t _
-    _ = gaussOrder v π e t (x * y) := by rw [map_mul, F.2, G.2]
 
 end AnnulusG1
 
@@ -530,53 +472,6 @@ set_option autoImplicit false
 
 namespace AnnulusSlope
 
-theorem iInf_midpoint_concave {ι : Type*} (F : ι → ℕ → ℕ∞) (t : ℕ)
-    (hF : ∀ i, F i (t - 1) + F i (t + 1) = F i t + F i t) :
-    (⨅ i, F i (t - 1)) + (⨅ i, F i (t + 1)) ≤ (⨅ i, F i t) + (⨅ i, F i t) := by
-  rcases isEmpty_or_nonempty ι with hι | hι
-  · simp only [iInf_of_empty]
-    exact le_rfl
-  ·
-    obtain ⟨i₀, hi₀⟩ : ∃ i₀, F i₀ t = ⨅ i, F i t := by
-      have hmem := csInf_mem (Set.range_nonempty fun i => F i t)
-      obtain ⟨i₀, hi₀⟩ := hmem
-      exact ⟨i₀, hi₀⟩
-    rw [← hi₀, ← hF i₀]
-    exact add_le_add (iInf_le _ i₀) (iInf_le _ i₀)
-
-noncomputable def gaussOrder (e : ℕ) (α β : ℕ → ℕ∞) (t : ℕ) : ℕ∞ :=
-  (⨅ i : ℕ, α i + ((i * t : ℕ) : ℕ∞)) ⊓ (⨅ j : ℕ, β j + (((j + 1) * (e - t) : ℕ) : ℕ∞))
-
-theorem gaussOrder_midpoint_concave (e : ℕ) (α β : ℕ → ℕ∞) (t : ℕ) (ht1 : 1 ≤ t) (hte : t + 1 ≤ e) :
-    gaussOrder e α β (t - 1) + gaussOrder e α β (t + 1) ≤ gaussOrder e α β t + gaussOrder e α β t := by
-
-  let F : ℕ ⊕ ℕ → ℕ → ℕ∞ := fun k s => match k with
-    | Sum.inl i => α i + ((i * s : ℕ) : ℕ∞)
-    | Sum.inr j => β j + (((j + 1) * (e - s) : ℕ) : ℕ∞)
-  have hg : ∀ s, gaussOrder e α β s = ⨅ k, F k s := by
-    intro s
-    rw [gaussOrder, iInf_sum]
-  rw [hg, hg, hg]
-  apply iInf_midpoint_concave
-  rintro (i | j)
-  · show α i + ((i * (t - 1) : ℕ) : ℕ∞) + (α i + ((i * (t + 1) : ℕ) : ℕ∞)) =
-      α i + ((i * t : ℕ) : ℕ∞) + (α i + ((i * t : ℕ) : ℕ∞))
-    have h : i * (t - 1) + i * (t + 1) = i * t + i * t := by
-      have : t - 1 + (t + 1) = t + t := by omega
-      rw [← mul_add, ← mul_add, this]
-    rw [add_add_add_comm, ← Nat.cast_add, h, Nat.cast_add, add_add_add_comm]
-  · show β j + (((j + 1) * (e - (t - 1)) : ℕ) : ℕ∞) + (β j + (((j + 1) * (e - (t + 1)) : ℕ) : ℕ∞)) =
-      β j + (((j + 1) * (e - t) : ℕ) : ℕ∞) + (β j + (((j + 1) * (e - t) : ℕ) : ℕ∞))
-    have h : (j + 1) * (e - (t - 1)) + (j + 1) * (e - (t + 1)) = (j + 1) * (e - t) + (j + 1) * (e - t) := by
-      have : e - (t - 1) + (e - (t + 1)) = (e - t) + (e - t) := by omega
-      rw [← mul_add, ← mul_add, this]
-    rw [add_add_add_comm, ← Nat.cast_add, h, Nat.cast_add, add_add_add_comm]
-
-theorem gaussOrder_forward_diff_antitone (e : ℕ) (α β : ℕ → ℕ∞) (t : ℕ) (ht1 : 1 ≤ t) (hte : t + 1 ≤ e) :
-    gaussOrder e α β (t + 1) + gaussOrder e α β (t - 1) ≤ gaussOrder e α β t + gaussOrder e α β t := by
-  rw [add_comm]
-  exact gaussOrder_midpoint_concave e α β t ht1 hte
-
 end AnnulusSlope
 
 namespace AnnulusStepA
@@ -584,73 +479,6 @@ namespace AnnulusStepA
 p2m_open "ModularCurve~UVCrossingModel.repGaussOrder_normalForm_eq_iInf_termOrder~UVCrossingModel.dominantIndices_scale P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.ModularCurve ModularCurve.UVCrossingModel~repGaussOrder_normalForm_eq_iInf_termOrder~dominantIndices_scale~gaussOrder_scaled_eq_repGaussOrder_normalForm~gaussOrder_succ_sub_eq_sInf_dominantIndices~gaussOrder_sub_pred_eq_sSup_dominantIndices~U_mul_V P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.ModularCurve.UVCrossingModel Finset P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.AnnulusNF P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.AnnulusG1"
 
 variable {W : Type*} [CommRing W]
-
-theorem exists_normalForm_gaussOrder_eq (v : AddValuation W ℕ∞) (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W]
-    (e : ℕ) (he : 1 ≤ e) (hπ : ((e : ℕ) : ℕ∞) ≤ v (ϖ ^ e)) (x : UVCrossingModel W (ϖ ^ e)) :
-    ∃ ab : PowerSeries W × PowerSeries W,
-      PowerSeries.constantCoeff ab.2 = 0 ∧ mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x ∧
-      ∀ t, t ≤ e → gaussOrder v (ϖ ^ e) e t x = repGaussOrder v e t (inU ab.1 + inV ab.2) := by
-  classical
-  obtain ⟨F₀, rfl⟩ := mk_surjective (ϖ ^ e) x
-  obtain ⟨H, hH, hmk⟩ := exists_normalForm_rec ϖ e he F₀
-  set a : PowerSeries W := PowerSeries.mk fun i => H i 0 with ha
-  set b : PowerSeries W := PowerSeries.mk fun j => if j = 0 then 0 else H 0 j with hb
-  have hb0 : PowerSeries.constantCoeff b = 0 := by simp [hb]
-  refine ⟨(a, b), hb0, hmk, fun t ht => le_antisymm ?_ ?_⟩
-  · rw [gaussOrder_le_iff]
-    intro F hF
-    obtain ⟨H', hH', hmk'⟩ := exists_normalForm_rec ϖ e he F
-    have huniq := normalForm_unique ϖ e he (PowerSeries.mk fun i => H' i 0)
-      (PowerSeries.mk fun j => if j = 0 then 0 else H' 0 j) a b (by simp) hb0
-      (by rw [hmk', hF, ← hmk])
-    have hle := repGaussOrder_le_normalForm v (ϖ ^ e) e t he ht hπ F hH'
-    rw [huniq.1, huniq.2] at hle
-    exact hle
-  · have := repGaussOrder_le_gaussOrder v (ϖ ^ e) e t (inU a + inV b)
-    rwa [hmk] at this
-
-theorem annulusWeight_midpoint (e t : ℕ) (ht1 : 1 ≤ t) (hte : t + 1 ≤ e) (d : Fin 2 →₀ ℕ) :
-    annulusWeight e (t - 1) d + annulusWeight e (t + 1) d = annulusWeight e t d + annulusWeight e t d := by
-  simp only [annulusWeight]
-  have h1 : t - 1 + (t + 1) = t + t := by omega
-  have h2 : e - (t - 1) + (e - (t + 1)) = (e - t) + (e - t) := by omega
-  calc d 0 * (t - 1) + d 1 * (e - (t - 1)) + (d 0 * (t + 1) + d 1 * (e - (t + 1)))
-      = d 0 * (t - 1 + (t + 1)) + d 1 * (e - (t - 1) + (e - (t + 1))) := by ring
-    _ = d 0 * (t + t) + d 1 * ((e - t) + (e - t)) := by rw [h1, h2]
-    _ = _ := by ring
-
-theorem repGaussOrder_midpoint_concave (v : W → ℕ∞) (e t : ℕ) (ht1 : 1 ≤ t) (hte : t + 1 ≤ e)
-    (F : MvPowerSeries (Fin 2) W) :
-    repGaussOrder v e (t - 1) F + repGaussOrder v e (t + 1) F ≤ repGaussOrder v e t F + repGaussOrder v e t F := by
-  unfold repGaussOrder
-  apply AnnulusSlope.iInf_midpoint_concave (fun d s => v (MvPowerSeries.coeff d F) + (annulusWeight e s d : ℕ∞)) t
-  intro d
-  rw [add_add_add_comm, ← Nat.cast_add, annulusWeight_midpoint e t ht1 hte d, Nat.cast_add, add_add_add_comm]
-
-theorem gaussOrder_midpoint_concave' (v : AddValuation W ℕ∞) (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W]
-    (e : ℕ) (he : 1 ≤ e) (hπ : ((e : ℕ) : ℕ∞) ≤ v (ϖ ^ e)) (t : ℕ) (ht1 : 1 ≤ t) (hte : t + 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) :
-    gaussOrder v (ϖ ^ e) e (t - 1) x + gaussOrder v (ϖ ^ e) e (t + 1) x ≤
-      gaussOrder v (ϖ ^ e) e t x + gaussOrder v (ϖ ^ e) e t x := by
-  obtain ⟨ab, -, -, hg⟩ := exists_normalForm_gaussOrder_eq v ϖ e he hπ x
-  rw [hg (t - 1) (by omega), hg (t + 1) hte, hg t (by omega)]
-  exact repGaussOrder_midpoint_concave v e t ht1 hte _
-
-theorem gaussOrder_midpoint_concave
-    {W : Type*} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
-    [IsAdicComplete (IsLocalRing.maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e t : ℕ) (ht1 : 1 ≤ t) (hte : t + 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) :
-    gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e (t - 1) x +
-        gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e (t + 1) x ≤
-      gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t x +
-        gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t x := by
-  have hmax : IsLocalRing.maximalIdeal W = Ideal.span {ϖ} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ
-  haveI : IsAdicComplete (Ideal.span {ϖ}) W := hmax ▸ (inferInstance : IsAdicComplete (IsLocalRing.maximalIdeal W) W)
-  have hπ : ((e : ℕ) : ℕ∞) ≤ IsDiscreteValuationRing.addVal W (ϖ ^ e) := by
-    rw [IsDiscreteValuationRing.addVal_pow, IsDiscreteValuationRing.addVal_uniformizer hϖ, nsmul_eq_mul, mul_one]
-  exact gaussOrder_midpoint_concave' _ ϖ e (by omega) hπ t ht1 hte x
 
 end AnnulusStepA
 
@@ -1526,66 +1354,6 @@ theorem termOrder_add_eq_of_eq_coe (v : W → ℕ∞) (E t k : ℕ) (htk : t + k
   have hz : (b : ℤ) + k * ((-n).toNat : ℤ) = a + k * (n.toNat : ℤ) := by exact_mod_cast hnat
   have hnn : (n.toNat : ℤ) - ((-n).toNat : ℤ) = n := Int.toNat_sub_toNat_neg n
   linear_combination hz + (k : ℤ) * hnn
-
-theorem eq_of_mem_dominantIndices_of_mem_of_mem (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E P k l : ℕ)
-    (hk : 1 ≤ k) (hl : 1 ≤ l) (hPE : P + k + l ≤ E)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hfin : (⨅ n, termOrder v E P ab n) < ⊤) (m : ℤ)
-    (hmP : m ∈ dominantIndices v E P ab) (hmQ : m ∈ dominantIndices v E (P + k + l) ab)
-    (n : ℤ) (hn : n ∈ dominantIndices v E (P + k) ab) : n = m := by
-  have hmeq : termOrder v E P ab m = ⨅ n, termOrder v E P ab n := (mem_dominantIndices_iff v hv0 E P ab hb m).mp hmP
-  rw [mem_dominantIndices_iff_forall_le v hv0 _ _ ab hb] at hmP hmQ hn
-
-  have hTm : termOrder v E P ab m < ⊤ := by rw [hmeq]; exact hfin
-  obtain ⟨a, ha⟩ := ENat.ne_top_iff_exists.mp hTm.ne
-  have ha' : termOrder v E P ab m = a := ha.symm
-
-  obtain ⟨c, hc, hcz⟩ := termOrder_add_eq_of_eq_coe v E P k (by omega) ab m a ha'
-  obtain ⟨e', he', hez⟩ := termOrder_add_eq_of_eq_coe v E (P + k) l hPE ab m c hc
-
-  have hbne : termOrder v E P ab n ≠ ⊤ := by
-    apply termOrder_ne_top_of_add v E P k (by omega) ab n
-    have := hn m
-    rw [hc] at this
-    exact ne_top_of_le_ne_top (ENat.coe_ne_top c) this
-  obtain ⟨b, hbb⟩ := ENat.ne_top_iff_exists.mp hbne
-  have hb' : termOrder v E P ab n = b := hbb.symm
-  obtain ⟨d, hd, hdz⟩ := termOrder_add_eq_of_eq_coe v E P k (by omega) ab n b hb'
-  obtain ⟨f, hf, hfz⟩ := termOrder_add_eq_of_eq_coe v E (P + k) l hPE ab n d hd
-
-  have h1 : a ≤ b := by have := hmP n; rw [ha', hb'] at this; exact_mod_cast this
-  have h2 : d ≤ c := by have := hn m; rw [hd, hc] at this; exact_mod_cast this
-  have h3 : e' ≤ f := by have := hmQ n; rw [he', hf] at this; exact_mod_cast this
-  have h1z : (a : ℤ) ≤ b := by exact_mod_cast h1
-  have h2z : (d : ℤ) ≤ c := by exact_mod_cast h2
-  have h3z : (e' : ℤ) ≤ f := by exact_mod_cast h3
-  have hkpos : (0 : ℤ) < k := by exact_mod_cast hk
-  have hlpos : (0 : ℤ) < l := by exact_mod_cast hl
-  have hA : (k : ℤ) * n - k * m ≤ 0 := by linarith
-  have hB : 0 ≤ (l : ℤ) * n - l * m := by linarith
-  rcases lt_trichotomy n m with hlt | heq | hgt
-  · exfalso
-    have := mul_lt_mul_of_pos_left hlt hlpos
-    linarith
-  · exact heq
-  · exfalso
-    have := mul_lt_mul_of_pos_left hgt hkpos
-    linarith
-
-theorem enat_le_of_mul_le_mul {r : ℕ} (hr : 1 ≤ r) {a b : ℕ∞} (h : (r : ℕ∞) * a ≤ (r : ℕ∞) * b) : a ≤ b := by
-  induction b using ENat.recTopCoe with
-  | top => exact le_top
-  | coe b =>
-    induction a using ENat.recTopCoe with
-    | top =>
-      exfalso
-      have hrt : (r : ℕ∞) * ⊤ = ⊤ := WithTop.mul_top (Nat.cast_ne_zero.mpr (show r ≠ 0 by omega))
-      rw [hrt] at h
-      have hfin : ((r : ℕ∞) * (b : ℕ∞)) ≠ ⊤ := by rw [← Nat.cast_mul]; exact ENat.coe_ne_top _
-      exact hfin (top_le_iff.mp h)
-    | coe a =>
-      have : r * a ≤ r * b := by exact_mod_cast h
-      exact_mod_cast Nat.le_of_mul_le_mul_left this (by omega)
 
 end KinkGeneral
 p2m_reactivate "P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.ModularCurve P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.ModularCurve.UVCrossingModel"
@@ -2759,12 +2527,6 @@ theorem moduleFinite_quotient_of_mem_of_isSMulRegular (ϖ : W) (hϖ : Irreducibl
   haveI : Module.Finite W (PowerSeries W ⧸ P) := Module.Finite.equiv eQ.symm
   exact Module.Finite.of_surjective Φ hΦ
 
-theorem moduleFinite_quotient_of_isSMulRegular' (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (hϖreg : IsSMulRegular (UVCrossingModel W (ϖ ^ e) ⧸ Ideal.span {x}) ϖ) :
-    Module.Finite W (UVCrossingModel W (ϖ ^ e) ⧸ Ideal.span {x}) :=
-  moduleFinite_quotient_of_mem_of_isSMulRegular ϖ hϖ e he x hx _ (Ideal.subset_span rfl) hϖreg
-
 omit [IsDomain W] [IsDiscreteValuationRing W] [IsAdicComplete (maximalIdeal W) W] in
 
 theorem isSMulRegular_quotient_of_const_not_mem (ϖ : W) (e : ℕ) (P : Ideal (UVCrossingModel W (ϖ ^ e))) [P.IsPrime]
@@ -3376,14 +3138,6 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
     rw [nfExponent_negSucc, nfCoeff_negSucc, coeff_inU_add_inV]
     simp [Finsupp.single_apply]
 
-theorem termOrder_natCast (v : W → ℕ∞) (E t : ℕ) (ab : PowerSeries W × PowerSeries W) (i : ℕ) :
-    termOrder v E t ab (i : ℤ) = v (PowerSeries.coeff i ab.1) + ((i * t : ℕ) : ℕ∞) := by
-  simp [termOrder, annulusWeight]
-
-theorem termOrder_negSucc (v : W → ℕ∞) (E t : ℕ) (ab : PowerSeries W × PowerSeries W) (j : ℕ) :
-    termOrder v E t ab (Int.negSucc j) = v (PowerSeries.coeff (j + 1) ab.2) + (((j + 1) * (E - t) : ℕ) : ℕ∞) := by
-  simp [termOrder, annulusWeight]
-
 theorem repGaussOrder_normalForm_eq_iInf_termOrder
     (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
     (hb : PowerSeries.constantCoeff ab.2 = 0) :
@@ -3412,88 +3166,6 @@ theorem repGaussOrder_normalForm_eq_iInf_termOrder
     · rw [coeff_inU_add_inV, if_neg h1, if_neg h0, add_zero, hv0, top_add]
       exact le_top
 
-theorem termOrder_succ_add (v : W → ℕ∞) (E t : ℕ) (hte : t + 1 ≤ E) (ab : PowerSeries W × PowerSeries W) (n : ℤ) :
-    termOrder v E (t + 1) ab n + ((-n).toNat : ℕ∞) = termOrder v E t ab n + (n.toNat : ℕ∞) := by
-  cases n with
-  | ofNat i =>
-    simp only [Int.ofNat_eq_natCast, termOrder_natCast, Int.toNat_natCast]
-    have : (-(i : ℤ)).toNat = 0 := by simp
-    rw [this, Nat.cast_zero, add_zero, add_assoc, ← Nat.cast_add, Nat.mul_succ]
-  | negSucc j =>
-    have hn : (-(Int.negSucc j)).toNat = j + 1 := by simp
-    rw [termOrder_negSucc, termOrder_negSucc, hn, Int.toNat_negSucc, Nat.cast_zero, add_zero,
-      add_assoc, ← Nat.cast_add]
-    have h1 : E - t = (E - (t + 1)) + 1 := by omega
-    have h2 : (j + 1) * (E - (t + 1)) + (j + 1) = (j + 1) * (E - t) := by rw [h1]; ring
-    rw [h2]
-
-theorem mem_dominantIndices_iff (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
-    (hb : PowerSeries.constantCoeff ab.2 = 0) (n : ℤ) :
-    n ∈ dominantIndices v E t ab ↔ termOrder v E t ab n = ⨅ m : ℤ, termOrder v E t ab m := by
-  rw [dominantIndices, Set.mem_setOf_eq, repGaussOrder_normalForm_eq_iInf_termOrder v hv0 E t ab hb]
-
-theorem dominantIndices_nonempty (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
-    (hb : PowerSeries.constantCoeff ab.2 = 0) : (dominantIndices v E t ab).Nonempty := by
-  obtain ⟨n, hn⟩ := ciInf_mem (fun n : ℤ => termOrder v E t ab n)
-  exact ⟨n, (mem_dominantIndices_iff v hv0 E t ab hb n).mpr hn⟩
-
-theorem dominantIndices_bddBelow (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (hte : t < E)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hfin : (⨅ m : ℤ, termOrder v E t ab m) < ⊤) : BddBelow (dominantIndices v E t ab) := by
-  obtain ⟨g, hg⟩ := ENat.ne_top_iff_exists.mp hfin.ne
-  refine ⟨-(g : ℤ) - 1, fun n hn => ?_⟩
-  rw [mem_dominantIndices_iff v hv0 E t ab hb] at hn
-  by_contra hlt
-  push Not at hlt
-  obtain ⟨j, rfl⟩ : ∃ j : ℕ, n = Int.negSucc j := Int.eq_negSucc_of_lt_zero (by omega)
-  have hj : g + 1 ≤ j + 1 := by
-    have : (Int.negSucc j : ℤ) = -(j : ℤ) - 1 := by rw [Int.negSucc_eq]; ring
-    omega
-  have h1 : (((j + 1) * (E - t) : ℕ) : ℕ∞) ≤ termOrder v E t ab (Int.negSucc j) := by
-    rw [termOrder_negSucc]; exact le_add_self
-  rw [hn, ← hg] at h1
-  have : (j + 1) * (E - t) ≤ g := by exact_mod_cast h1
-  have het : 1 ≤ E - t := by omega
-  nlinarith
-
-theorem dominantIndices_bddAbove (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ht0 : 0 < t)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hfin : (⨅ m : ℤ, termOrder v E t ab m) < ⊤) : BddAbove (dominantIndices v E t ab) := by
-  obtain ⟨g, hg⟩ := ENat.ne_top_iff_exists.mp hfin.ne
-  refine ⟨(g : ℤ), fun n hn => ?_⟩
-  rw [mem_dominantIndices_iff v hv0 E t ab hb] at hn
-  by_contra hlt
-  push Not at hlt
-  obtain ⟨i, rfl⟩ : ∃ i : ℕ, n = (i : ℤ) := ⟨n.toNat, (Int.toNat_of_nonneg (by omega)).symm⟩
-  have hi : g + 1 ≤ i := by omega
-  have h1 : ((i * t : ℕ) : ℕ∞) ≤ termOrder v E t ab i := by rw [termOrder_natCast]; exact le_add_self
-  rw [hn, ← hg] at h1
-  have : i * t ≤ g := by exact_mod_cast h1
-  nlinarith
-
-theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 0) (π : W) (E t : ℕ)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hx : mk π (inU ab.1 + inV ab.2) ≠ 0) : (⨅ n : ℤ, termOrder v E t ab n) < ⊤ := by
-  rw [lt_top_iff_ne_top]
-  intro htop
-  apply hx
-  have hall : ∀ n, termOrder v E t ab n = ⊤ := fun n => top_le_iff.mp (htop ▸ iInf_le _ n)
-  have hcoef : ∀ n, nfCoeff ab n = 0 := fun n => by
-    apply hv
-    have := hall n
-    rw [termOrder] at this
-    exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
-  have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
-  have hb' : ab.2 = 0 := by
-    ext j
-    cases j with
-    | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
-  have h0 : inU ab.1 + inV ab.2 = 0 := by
-    ext d; rw [coeff_inU_add_inV, ha, hb']; simp
-  rw [h0, map_zero]
-
 section Scaled
 variable [IsDomain W] [IsDiscreteValuationRing W]
 
@@ -3504,12 +3176,6 @@ theorem vq_zero (q : ℕ) (hq : 1 ≤ q) : vq W q 0 = ⊤ := by
   simp only [vq, AddValuation.map_zero]
   exact WithTop.mul_top (Nat.cast_ne_zero.mpr (by omega))
 
-theorem vq_eq_top (q : ℕ) (c : W) (h : vq W q c = ⊤) : c = 0 := by
-  simp only [vq] at h
-  rcases WithTop.mul_eq_top_iff.mp h with ⟨-, h2⟩ | ⟨h1, -⟩
-  · exact IsDiscreteValuationRing.addVal_eq_top_iff.mp h2
-  · exact absurd h1 (ENat.coe_ne_top q)
-
 noncomputable def vqAddVal (W : Type u) [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] (q : ℕ) (hq : 1 ≤ q) :
     AddValuation W ℕ∞ :=
   AddValuation.of (vq W q) (vq_zero q hq) (by simp [vq])
@@ -3518,10 +3184,6 @@ noncomputable def vqAddVal (W : Type u) [CommRing W] [IsDomain W] [IsDiscreteVal
       rw [← mul_min]
       exact mul_le_mul_right (AddValuation.map_add _ x y) _)
     (fun x y => by simp only [vq, AddValuation.map_mul, mul_add])
-
-theorem vqAddVal_apply (q : ℕ) (hq : 1 ≤ q) (w : W) : vqAddVal W q hq w = vq W q w := rfl
-
-theorem coe_vqAddVal (q : ℕ) (hq : 1 ≤ q) : (vqAddVal W q hq : W → ℕ∞) = vq W q := rfl
 
 theorem gaussOrder_scaled_eq_repGaussOrder_normalForm [IsAdicComplete (maximalIdeal W) W]
     (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) (q : ℕ) (hq : 1 ≤ q)
@@ -3562,106 +3224,6 @@ theorem gaussOrder_scaled_eq_iInf_termOrder [IsAdicComplete (maximalIdeal W) W]
   rw [show vq W q = fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w from rfl,
     gaussOrder_scaled_eq_repGaussOrder_normalForm ϖ hϖ e he q hq x ab hb habx p hp,
     repGaussOrder_normalForm_eq_iInf_termOrder _ (vq_zero q hq) _ p ab hb]
-
-theorem dominantIndices_finite_nonempty [IsAdicComplete (maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) (q : ℕ) (hq : 1 ≤ q)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x) (p : ℕ) (hp1 : 1 ≤ p) (hpe : p + 1 ≤ q * e) :
-    (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab).Finite ∧
-      (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab).Nonempty := by
-  change (dominantIndices (vq W q) (q * e) p ab).Finite ∧ (dominantIndices (vq W q) (q * e) p ab).Nonempty
-  have hx' : mk (ϖ ^ e) (inU ab.1 + inV ab.2) ≠ 0 := habx ▸ hx
-  have hfin := iInf_termOrder_lt_top (vq W q) (vq_eq_top q) (ϖ ^ e) (q * e) p ab hb hx'
-  obtain ⟨lb, hlb⟩ := dominantIndices_bddBelow (vq W q) (vq_zero q hq) (q * e) p (by omega) ab hb hfin
-  obtain ⟨ub, hub⟩ := dominantIndices_bddAbove (vq W q) (vq_zero q hq) (q * e) p (by omega) ab hb hfin
-  exact ⟨(Set.finite_Icc lb ub).subset fun n hn => ⟨hlb hn, hub hn⟩,
-    dominantIndices_nonempty _ (vq_zero q hq) _ p ab hb⟩
-
-omit [IsDomain W] [IsDiscreteValuationRing W] in
-theorem toNat_sub_toNat_of_add_eq {A B : ℕ∞} (hA : A < ⊤) (hB : B < ⊤) {m n : ℕ}
-    (h : A + (m : ℕ∞) = B + (n : ℕ∞)) : (A.toNat : ℤ) - B.toNat = n - m := by
-  obtain ⟨a, rfl⟩ := ENat.ne_top_iff_exists.mp hA.ne
-  obtain ⟨b, rfl⟩ := ENat.ne_top_iff_exists.mp hB.ne
-  have : a + m = b + n := by exact_mod_cast h
-  simp only [ENat.toNat_coe]
-  omega
-
-theorem gaussOrder_succ_sub_eq_sInf_dominantIndices [IsAdicComplete (maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) (q : ℕ) (hq : 1 ≤ q)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x) (p : ℕ) (hpe : p + 1 ≤ q * e)
-    (hright : sInf (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab) ∈
-      dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) (p + 1) ab) :
-    ((gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) (p + 1) x).toNat : ℤ) -
-        (gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) p x).toNat =
-      sInf (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab) := by
-  change ((gaussOrder (vq W q) (ϖ ^ e) (q * e) (p + 1) x).toNat : ℤ) - (gaussOrder (vq W q) (ϖ ^ e) (q * e) p x).toNat
-    = sInf (dominantIndices (vq W q) (q * e) p ab)
-  change sInf (dominantIndices (vq W q) (q * e) p ab) ∈ dominantIndices (vq W q) (q * e) (p + 1) ab at hright
-  set m := sInf (dominantIndices (vq W q) (q * e) p ab)
-  have hx' : mk (ϖ ^ e) (inU ab.1 + inV ab.2) ≠ 0 := habx ▸ hx
-  have h0 := vq_zero (W := W) q hq
-  have hfin_t := iInf_termOrder_lt_top (vq W q) (vq_eq_top q) (ϖ ^ e) (q * e) p ab hb hx'
-  have hfin_s := iInf_termOrder_lt_top (vq W q) (vq_eq_top q) (ϖ ^ e) (q * e) (p + 1) ab hb hx'
-  have hm : m ∈ dominantIndices (vq W q) (q * e) p ab :=
-    Int.csInf_mem (dominantIndices_nonempty _ h0 _ p ab hb) (dominantIndices_bddBelow _ h0 _ p (by omega) ab hb hfin_t)
-  rw [mem_dominantIndices_iff _ h0 _ _ ab hb] at hm hright
-  rw [gaussOrder_scaled_eq_iInf_termOrder ϖ hϖ e he q hq x ab hb habx (p + 1) hpe,
-    gaussOrder_scaled_eq_iInf_termOrder ϖ hϖ e he q hq x ab hb habx p (by omega), ← hm, ← hright]
-  have hslope := termOrder_succ_add (vq W q) (q * e) p hpe ab m
-  have := toNat_sub_toNat_of_add_eq (hright ▸ hfin_s) (hm ▸ hfin_t) hslope
-  rw [this]; omega
-
-theorem gaussOrder_sub_pred_eq_sSup_dominantIndices [IsAdicComplete (maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) (q : ℕ) (hq : 1 ≤ q)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x) (p : ℕ) (hp1 : 1 ≤ p) (hpe : p ≤ q * e)
-    (hleft : sSup (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab) ∈
-      dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) (p - 1) ab) :
-    ((gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) p x).toNat : ℤ) -
-        (gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) (p - 1) x).toNat =
-      sSup (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab) := by
-  change ((gaussOrder (vq W q) (ϖ ^ e) (q * e) p x).toNat : ℤ) - (gaussOrder (vq W q) (ϖ ^ e) (q * e) (p - 1) x).toNat
-    = sSup (dominantIndices (vq W q) (q * e) p ab)
-  change sSup (dominantIndices (vq W q) (q * e) p ab) ∈ dominantIndices (vq W q) (q * e) (p - 1) ab at hleft
-  set M := sSup (dominantIndices (vq W q) (q * e) p ab)
-  have hx' : mk (ϖ ^ e) (inU ab.1 + inV ab.2) ≠ 0 := habx ▸ hx
-  have h0 := vq_zero (W := W) q hq
-  have hfin_t := iInf_termOrder_lt_top (vq W q) (vq_eq_top q) (ϖ ^ e) (q * e) p ab hb hx'
-  have hfin_p := iInf_termOrder_lt_top (vq W q) (vq_eq_top q) (ϖ ^ e) (q * e) (p - 1) ab hb hx'
-  have hM : M ∈ dominantIndices (vq W q) (q * e) p ab :=
-    Int.csSup_mem (dominantIndices_nonempty _ h0 _ p ab hb) (dominantIndices_bddAbove _ h0 _ p (by omega) ab hb hfin_t)
-  rw [mem_dominantIndices_iff _ h0 _ _ ab hb] at hM hleft
-  rw [gaussOrder_scaled_eq_iInf_termOrder ϖ hϖ e he q hq x ab hb habx p hpe,
-    gaussOrder_scaled_eq_iInf_termOrder ϖ hϖ e he q hq x ab hb habx (p - 1) (by omega), ← hM, ← hleft]
-  have hp' : p - 1 + 1 = p := by omega
-  have hslope := termOrder_succ_add (vq W q) (q * e) (p - 1) (by omega) ab M
-  rw [hp'] at hslope
-  have := toNat_sub_toNat_of_add_eq (hM ▸ hfin_t) (hleft ▸ hfin_p) hslope
-  rw [this]; omega
-
-theorem gaussOrder_slopeDrop_eq_circleIndexDrop [IsAdicComplete (maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) (q : ℕ) (hq : 1 ≤ q)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x) (p : ℕ) (hp1 : 1 ≤ p) (hpe : p + 1 ≤ q * e)
-    (hright : sInf (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab) ∈
-      dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) (p + 1) ab)
-    (hleft : sSup (dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab) ∈
-      dominantIndices (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) (p - 1) ab) :
-    (((gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) p x).toNat : ℤ) -
-          (gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) (p - 1) x).toNat) -
-        (((gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) (p + 1) x).toNat : ℤ) -
-          (gaussOrder (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (ϖ ^ e) (q * e) p x).toNat) =
-      circleIndexDrop (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w) (q * e) p ab := by
-  rw [gaussOrder_sub_pred_eq_sSup_dominantIndices ϖ hϖ e he q hq x hx ab hb habx p hp1 (by omega) hleft,
-    gaussOrder_succ_sub_eq_sInf_dominantIndices ϖ hϖ e he q hq x hx ab hb habx p hpe hright, circleIndexDrop]
-  obtain ⟨hfin, m, hm⟩ := dominantIndices_finite_nonempty ϖ hϖ e he q hq x hx ab hb habx p hp1 hpe
-  have hle := le_trans (csInf_le hfin.bddBelow hm) (le_csSup hfin.bddAbove hm)
-  omega
 
 end Scaled
 p2m_reactivate "P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.ModularCurve P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.ModularCurve.UVCrossingModel P2MW.S_ModularCurve_UVCrossingModel_finsum_rank_mul_length_eq_sInf_sub_sSup.P1Branch"

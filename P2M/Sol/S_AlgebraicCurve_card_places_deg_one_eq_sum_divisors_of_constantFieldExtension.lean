@@ -53,9 +53,6 @@ def constHom (v : Place k F) : k' →+* integralClosureAt F' v :=
 @[scoped simp] theorem coe_constHom (v : Place k F) (a : k') :
     ((constHom (F' := F') v a : integralClosureAt F' v) : F') = algebraMap k' F' a := rfl
 
-theorem algebraMap_constHom (v : Place k F) (a : k') :
-    algebraMap (integralClosureAt F' v) F' (constHom v a) = algebraMap k' F' a := rfl
-
 theorem algebraMap_algebraMap_eq_constHom (v : Place k F) (a : k) :
     algebraMap v.toValuationSubring (integralClosureAt F' v) (algebraMap k v.toValuationSubring a)
       = constHom v (algebraMap k k' a) := by

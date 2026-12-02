@@ -126,8 +126,6 @@ variable [IsDomain (CoordRing q k)]
 def Φ : SemilinearAut k D :=
   ⟨((FrD q k : D ≃+* D), σ q k), fun a => FrD_algebraMap_base q k a⟩
 
-theorem Φ_smul (x : D) : Φ q k • x = FrD q k x := rfl
-
 variable {q k} in
 theorem Φ_mul_ofAlgAut (g : Matrix.GeneralLinearGroup (Fin 2) (ZMod q)) (α : (GaloisField q 2)ˣ)
     (h : (g, α) ∈ hSubgroup q) (h' : (g, α ^ q) ∈ hSubgroup q) :
@@ -143,30 +141,6 @@ theorem Φ_mul_ofAlgAut (g : Matrix.GeneralLinearGroup (Fin 2) (ZMod q)) (α : (
 section Tate
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
-
-theorem ofAlgAut_smul_place (τ : F ≃ₐ[K] F) (v : Place K F) :
-    SemilinearAut.ofAlgAut τ • v = τ • v := by
-  apply Place.ext
-  ext x
-  rw [SemilinearAut.smul_toValuationSubring, Place.smul_toValuationSubring,
-    ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem,
-    ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv]
-  exact Iff.rfl
-
-theorem ofAlgAut_smul_divisor (τ : F ≃ₐ[K] F) (E : Divisor K F) :
-    SemilinearAut.ofAlgAut τ • E = τ • E :=
-  have hh : (fun v : Place K F => SemilinearAut.ofAlgAut τ • v) = fun v => τ • v :=
-    funext fun v => ofAlgAut_smul_place τ v
-  (SemilinearAut.divisor_smul_def _ E).trans
-    ((congrArg (Finsupp.mapDomain · E) hh).trans (Divisor.smul_def τ E).symm)
-
-theorem ofAlgAut_smul_pic0 (τ : F ≃ₐ[K] F) (x : Pic0 K F) :
-    SemilinearAut.ofAlgAut τ • x = τ • x := by
-  obtain ⟨E, rfl⟩ := Pic0.mk_surjective x
-  rw [SemilinearAut.pic0_smul_mk, Pic0.smul_mk]
-  refine congrArg Pic0.mk (Subtype.ext ?_)
-  rw [SemilinearAut.coe_degZeroSMulHom, Pic0.coe_degZeroSMulHom]
-  exact ofAlgAut_smul_divisor τ _
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 

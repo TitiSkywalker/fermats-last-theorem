@@ -72,10 +72,6 @@ def trivSubgroup (V : Submodule ℂ ↥(principalSeries2 p θ))
     rw [e]
     exact V.neg_mem (hV _ _ (hg f))
 
-theorem mem_trivSubgroup {V : Submodule ℂ ↥(principalSeries2 p θ)}
-    {hV : ∀ (g : G), ∀ v ∈ V, principalSeries2Rep θ g v ∈ V} {g : G} :
-    g ∈ trivSubgroup θ V hV ↔ ∀ f : ↥(principalSeries2 p θ), principalSeries2Rep θ g f - f ∈ V := Iff.rfl
-
 theorem conj_mem_trivSubgroup {V : Submodule ℂ ↥(principalSeries2 p θ)}
     {hV : ∀ (g : G), ∀ v ∈ V, principalSeries2Rep θ g v ∈ V} {n : G} (hn : n ∈ trivSubgroup θ V hV) (h : G) :
     h * n * h⁻¹ ∈ trivSubgroup θ V hV := by

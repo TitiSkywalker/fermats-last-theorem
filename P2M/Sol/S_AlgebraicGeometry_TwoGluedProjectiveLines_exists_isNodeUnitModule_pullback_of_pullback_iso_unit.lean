@@ -77,32 +77,10 @@ theorem node_mem_W_iff (i j : Fin s) : node M₁ i₁ a j ∈ W M₁ i₁ a i �
 
 theorem node_not_mem_W0 (i : Fin s) : node M₁ i₁ a i ∉ W0 M₁ i₁ a := fun hh => hh ⟨i, trivial, rfl⟩
 
-include ha in
-theorem W0_sup_iSup_W_eq_top : W0 M₁ i₁ a ⊔ ⨆ i, W M₁ i₁ a i = ⊤ := by
-  apply eq_top_iff.mpr
-  intro p _
-  by_cases hp : p ∈ node M₁ i₁ a '' Set.univ
-  · obtain ⟨i, -, rfl⟩ := hp
-    apply TopologicalSpace.Opens.mem_sup.mpr
-    exact Or.inr (TopologicalSpace.Opens.mem_iSup.mpr ⟨i, (node_mem_W_iff M₁ i₁ a ha i i).mpr rfl⟩)
-  · exact TopologicalSpace.Opens.mem_sup.mpr (Or.inl hp)
-
 noncomputable abbrev p : pullback x h ⟶ X := pullback.fst x h
 
 noncomputable def U0 : (pullback x h).Opens := (p x h) ⁻¹ᵁ (W0 M₁ i₁ a)
 noncomputable def U (i : Fin s) : (pullback x h).Opens := (p x h) ⁻¹ᵁ (W M₁ i₁ a i)
-
-include ha in
-
-theorem cover_T : U0 x M₁ i₁ a h ⊔ ⨆ i, U x M₁ i₁ a h i = ⊤ := by
-  apply eq_top_iff.mpr
-  intro t _
-  have ht : (p x h).base t ∈ (W0 M₁ i₁ a ⊔ ⨆ i, W M₁ i₁ a i : X.Opens) := by
-    rw [W0_sup_iSup_W_eq_top M₁ i₁ a ha]; trivial
-  rcases TopologicalSpace.Opens.mem_sup.mp ht with h0 | h1
-  · exact TopologicalSpace.Opens.mem_sup.mpr (Or.inl h0)
-  · obtain ⟨i, hi⟩ := TopologicalSpace.Opens.mem_iSup.mp h1
-    exact TopologicalSpace.Opens.mem_sup.mpr (Or.inr (TopologicalSpace.Opens.mem_iSup.mpr ⟨i, hi⟩))
 
 theorem pointAt_base_closedPoint (M : CurveModel κ (RatFunc κ)) (c : κ) :
     (pointAt M c).1.base (IsLocalRing.closedPoint κ) =
@@ -190,67 +168,12 @@ variable {Y : Scheme.{u}} {P₁ P₂ : Y.Modules}
 section Pair
 variable {M : Y.Modules} (j₁ : M ⟶ P₁) (j₂ : M ⟶ P₂)
 
-def pair (W : Y.Opens) (m : Γ(M, W)) : Γ(P₁, W) × Γ(P₂, W) := (j₁.app W m, j₂.app W m)
-
-lemma pair_smul (W : Y.Opens) (r : Γ(Y, W)) (m : Γ(M, W)) :
-    pair j₁ j₂ W (r • m) = r • pair j₁ j₂ W m := by
-  simp only [pair, Scheme.Modules.Hom.app_smul, Prod.smul_mk]
-
 lemma app_map {N N' : Y.Modules} (φ : N ⟶ N') {W W' : Y.Opens} (i : W' ⟶ W) (n : Γ(N, W)) :
     φ.app W' (N.presheaf.map i.op n) = N'.presheaf.map i.op (φ.app W n) := by
   have h := φ.mapPresheaf.naturality i.op
   exact ConcreteCategory.congr_hom h n
 
-lemma pair_map {W W' : Y.Opens} (i : W' ⟶ W) (m : Γ(M, W)) :
-    pair j₁ j₂ W' (M.presheaf.map i.op m) =
-      (P₁.presheaf.map i.op (pair j₁ j₂ W m).1, P₂.presheaf.map i.op (pair j₁ j₂ W m).2) := by
-  simp only [pair, app_map]
-
 end Pair
-
-def resPair {W W' : Y.Opens} (i : W' ⟶ W) (p : Γ(P₁, W) × Γ(P₂, W)) : Γ(P₁, W') × Γ(P₂, W') :=
-  (P₁.presheaf.map i.op p.1, P₂.presheaf.map i.op p.2)
-
-theorem isFrameOn_of_pair_embeddings {O M : Y.Modules}
-    (k₁ : O ⟶ P₁) (k₂ : O ⟶ P₂) (j₁ : M ⟶ P₁) (j₂ : M ⟶ P₂)
-    {U : Y.Opens} (e₀ : Γ(O, U)) (he₀ : Scheme.Modules.IsFrameOn e₀ U)
-    (S S' : ∀ W : Y.Opens, Set (Γ(P₁, W) × Γ(P₂, W)))
-    (hk : ∀ W : Y.Opens, W ≤ U → Function.Injective (pair k₁ k₂ W) ∧ Set.range (pair k₁ k₂ W) = S W)
-    (hj : ∀ W : Y.Opens, W ≤ U → Function.Injective (pair j₁ j₂ W) ∧ Set.range (pair j₁ j₂ W) = S' W)
-    (τ : ∀ W : Y.Opens, W ≤ U → (Γ(P₁, W) × Γ(P₂, W)) → (Γ(P₁, W) × Γ(P₂, W)))
-    (hτlin : ∀ (W : Y.Opens) (hW : W ≤ U) (g : Γ(Y, W)) (p : Γ(P₁, W) × Γ(P₂, W)), τ W hW (g • p) = g • τ W hW p)
-    (hτnat : ∀ (W W' : Y.Opens) (hW : W ≤ U) (i : W' ⟶ W) (p : Γ(P₁, W) × Γ(P₂, W)),
-      τ W' (i.le.trans hW) (resPair i p) = resPair i (τ W hW p))
-    (hτ : ∀ (W : Y.Opens) (hW : W ≤ U), Set.BijOn (τ W hW) (S W) (S' W))
-    (s : Γ(M, U)) (hs : pair j₁ j₂ U s = τ U le_rfl (pair k₁ k₂ U e₀)) :
-    Scheme.Modules.IsFrameOn s U := by
-  intro W hWU hWV
-
-  have key : ∀ g : Γ(Y, W), pair j₁ j₂ W (g • M.presheaf.map (homOfLE hWU).op s) =
-      τ W hWU (pair k₁ k₂ W (g • O.presheaf.map (homOfLE hWU).op e₀)) := by
-    intro g
-    rw [pair_smul, pair_map, hs, pair_smul, pair_map, hτlin]
-    congr 1
-    exact (hτnat U W le_rfl (homOfLE hWU) (pair k₁ k₂ U e₀)).symm
-  obtain ⟨hkinj, hkran⟩ := hk W hWU
-  obtain ⟨hjinj, hjran⟩ := hj W hWU
-  have hbτ := hτ W hWU
-  have hbe := he₀ hWU hWV
-  constructor
-  · intro g g' hgg'
-    have h1 := congrArg (pair j₁ j₂ W) hgg'
-    rw [key, key] at h1
-    have h2 : pair k₁ k₂ W (g • O.presheaf.map (homOfLE hWU).op e₀) = pair k₁ k₂ W (g' • O.presheaf.map (homOfLE hWU).op e₀) :=
-      hbτ.injOn (by rw [← hkran]; exact ⟨_, rfl⟩) (by rw [← hkran]; exact ⟨_, rfl⟩) h1
-    exact hbe.1 (hkinj h2)
-  · intro m
-    have hm : pair j₁ j₂ W m ∈ S' W := by rw [← hjran]; exact ⟨m, rfl⟩
-    obtain ⟨p, hp, hpm⟩ := hbτ.surjOn hm
-    obtain ⟨o, rfl⟩ : p ∈ Set.range (pair k₁ k₂ W) := by rw [hkran]; exact hp
-    obtain ⟨g, rfl⟩ := hbe.2 o
-    refine ⟨g, hjinj ?_⟩
-    rw [key]
-    exact hpm
 
 end Ws30Frame
 
@@ -268,36 +191,6 @@ variable {κ : Type u} [Field κ] [IsAlgClosed κ]
 def uSec (i : Fin s) (W : (pullback x h).Opens) : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W) :=
   (pullback.snd M₁.toBase h).appLE ⊤ ((curveChange i₁ hi₁ h) ⁻¹ᵁ W) le_top (u i : Γ(T, ⊤))
 
-lemma isUnit_uSec (i : Fin s) (W : (pullback x h).Opens) : IsUnit (uSec x M₁ i₁ hi₁ h u i W) :=
-  (u i).isUnit.map _
-
-lemma map_uSec (i : Fin s) {W W' : (pullback x h).Opens} (e : W' ⟶ W) :
-    (pullback M₁.toBase h).presheaf.map ((TopologicalSpace.Opens.map (curveChange i₁ hi₁ h).base).map e).op (uSec x M₁ i₁ hi₁ h u i W) =
-      uSec x M₁ i₁ hi₁ h u i W' := by
-  unfold uSec
-  exact ConcreteCategory.congr_hom ((pullback.snd M₁.toBase h).appLE_map (U := ⊤) le_top
-    ((TopologicalSpace.Opens.map (curveChange i₁ hi₁ h).base).map e).op) (u i : Γ(T, ⊤))
-
-lemma nodeSectionFst_appLE_uSec (i : Fin s) (W : (pullback x h).Opens) :
-    (nodeSectionFst M₁ a h i).appLE ((curveChange i₁ hi₁ h) ⁻¹ᵁ W) (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W)
-        inf_le_left (uSec x M₁ i₁ hi₁ h u i W) =
-      T.presheaf.map (homOfLE le_top).op (u i : Γ(T, ⊤)) := by
-  unfold uSec
-  have hsec : nodeSectionFst M₁ a h i ≫ pullback.snd M₁.toBase h = 𝟙 T := by
-    unfold nodeSectionFst rigSection; exact pullback.lift_snd _ _ _
-  have := Scheme.Hom.appLE_comp_appLE (nodeSectionFst M₁ a h i) (pullback.snd M₁.toBase h) ⊤
-    ((curveChange i₁ hi₁ h) ⁻¹ᵁ W) (nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W) le_top inf_le_left
-  rw [hsec] at this
-  have h2 := ConcreteCategory.congr_hom this (u i : Γ(T, ⊤))
-  simp only [CommRingCat.comp_apply] at h2
-  rw [h2]
-  simp [Scheme.Hom.appLE]
-
-abbrev condPairs (v : Fin s → Γ(T, ⊤)ˣ) (W : (pullback x h).Opens) :
-    Set (Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) ×
-      Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) :=
-  {fg | ∀ j : Fin s, NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h v W j fg.1 fg.2}
-
 def toR₁ (W : (pullback x h).Opens) (f : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W)) : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W) := f
 def ofR₁ (W : (pullback x h).Opens) (f : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W)) : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) := f
 def toR₂ (W : (pullback x h).Opens) (g : Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) : Γ(pullback M₂.toBase h, (curveChange i₂ hi₂ h) ⁻¹ᵁ W) := g
@@ -308,138 +201,8 @@ lemma toR₁_injective (W : (pullback x h).Opens) : Function.Injective (toR₁ x
 def twist (i : Fin s) (W : (pullback x h).Opens) (p : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W) :=
   (ofR₁ x M₁ i₁ hi₁ h W (uSec x M₁ i₁ hi₁ h u i W * toR₁ x M₁ i₁ hi₁ h W p.1), p.2)
 
-lemma toR₁_twist_fst (i : Fin s) (W : (pullback x h).Opens) (p : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) :
-    toR₁ x M₁ i₁ hi₁ h W (twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W p).1 = uSec x M₁ i₁ hi₁ h u i W * toR₁ x M₁ i₁ hi₁ h W p.1 := rfl
-lemma twist_snd (i : Fin s) (W : (pullback x h).Opens) (p : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) :
-    (twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W p).2 = p.2 := rfl
-
 lemma toR₁_smul (W : (pullback x h).Opens) (r : Γ(pullback x h, W)) (f : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W)) :
     toR₁ x M₁ i₁ hi₁ h W (r • f) = (curveChange i₁ hi₁ h).app W r * toR₁ x M₁ i₁ hi₁ h W f := rfl
-
-lemma twist_lin (i : Fin s) (W : (pullback x h).Opens) (r : Γ(pullback x h, W)) (p : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) :
-    twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W (r • p) = r • twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W p := by
-  obtain ⟨f, g⟩ := p
-  refine Prod.ext (toR₁_injective x M₁ i₁ hi₁ h W ?_) rfl
-  rw [Prod.smul_fst, toR₁_smul, toR₁_twist_fst, Prod.smul_mk, toR₁_twist_fst, toR₁_smul]
-  ring
-
-lemma toR₁_map {W W' : (pullback x h).Opens} (e : W' ⟶ W) (f : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W)) :
-    toR₁ x M₁ i₁ hi₁ h W' (((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf)).presheaf.map e.op f) =
-      (pullback M₁.toBase h).presheaf.map ((TopologicalSpace.Opens.map (curveChange i₁ hi₁ h).base).map e).op (toR₁ x M₁ i₁ hi₁ h W f) := rfl
-
-lemma twist_nat (i : Fin s) {W W' : (pullback x h).Opens} (e : W' ⟶ W) (p : Γ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf), W) × Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) :
-    twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W' (resPair e p) = resPair e (twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W p) := by
-  obtain ⟨f, g⟩ := p
-  refine Prod.ext (toR₁_injective x M₁ i₁ hi₁ h W' ?_) rfl
-  show toR₁ x M₁ i₁ hi₁ h W' (twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W' (resPair e (f, g))).1 =
-    toR₁ x M₁ i₁ hi₁ h W' (((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf)).presheaf.map e.op (twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W (f, g)).1)
-  rw [toR₁_twist_fst, toR₁_map, toR₁_twist_fst, map_mul, map_uSec]
-  rfl
-
-lemma nodeCondition_twist_iff (i : Fin s) (W : (pullback x h).Opens) (f : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W)) (g : Γ(pullback M₂.toBase h, (curveChange i₂ hi₂ h) ⁻¹ᵁ W)) :
-    NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i (uSec x M₁ i₁ hi₁ h u i W * f) g ↔ NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h 1 W i f g := by
-  unfold NodeCondition
-  rw [map_mul, nodeSectionFst_appLE_uSec]
-  have hu : IsUnit (T.presheaf.map (homOfLE (le_top : nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W ≤ ⊤)).op (u i : Γ(T, ⊤))) := (u i).isUnit.map _
-  have h1 : T.presheaf.map (homOfLE (le_top : nodeLocus x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h i W ≤ ⊤)).op ((1 : Fin s → Γ(T, ⊤)ˣ) i : Γ(T, ⊤)) = 1 := by
-    rw [Pi.one_apply, Units.val_one, map_one]
-  rw [h1, one_mul]
-  exact hu.mul_right_inj
-
-include ha in
-lemma twist_bijOn (i : Fin s) (W : (pullback x h).Opens) (hW : W ≤ U x M₁ i₁ a h i) :
-    Set.BijOn (twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W) (condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h 1 W)
-      (condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W) := by
-  have hvac : ∀ (v : Fin s → Γ(T, ⊤)ˣ) (j : Fin s), j ≠ i → ∀ f' g', NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h v W j f' g' := fun v j hj f' g' =>
-    nodeCondition_of_nodeLocus_eq_bot x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h v W j
-      (nodeLocus_eq_bot_of_le_U x M₁ M₂ i₁ i₂ hi₁ hi₂ a b ha h hj hW) f' g'
-  obtain ⟨w, hw⟩ := isUnit_uSec x M₁ i₁ hi₁ h u i W
-  refine ⟨?_, ?_, ?_⟩
-  · intro p hp j
-    by_cases hj : j = i
-    · subst hj
-      exact (nodeCondition_twist_iff x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u j W (toR₁ x M₁ i₁ hi₁ h W p.1) (toR₂ x M₂ i₂ hi₂ h W p.2)).mpr (hp j)
-    · exact hvac u j hj _ _
-  · intro p _ q _ hpq
-    have h1 := congrArg (fun r => toR₁ x M₁ i₁ hi₁ h W r.1) hpq
-    have h2 := congrArg Prod.snd hpq
-    simp only [toR₁_twist_fst, twist_snd] at h1 h2
-    exact Prod.ext (toR₁_injective x M₁ i₁ hi₁ h W ((isUnit_uSec x M₁ i₁ hi₁ h u i W).mul_right_injective h1)) h2
-  · intro q hq
-    refine ⟨(ofR₁ x M₁ i₁ hi₁ h W ((↑w⁻¹ : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W)) * toR₁ x M₁ i₁ hi₁ h W q.1), q.2), ?_, ?_⟩
-    · intro j
-      by_cases hj : j = i
-      · subst hj
-        apply (nodeCondition_twist_iff x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u j W _ (toR₂ x M₂ i₂ hi₂ h W q.2)).mp
-        show NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W j (uSec x M₁ i₁ hi₁ h u j W * (↑w⁻¹ * toR₁ x M₁ i₁ hi₁ h W q.1)) (toR₂ x M₂ i₂ hi₂ h W q.2)
-        rw [← hw, ← mul_assoc, Units.mul_inv, one_mul]
-        exact hq j
-      · exact hvac 1 j hj _ _
-    · refine Prod.ext (toR₁_injective x M₁ i₁ hi₁ h W ?_) rfl
-      rw [toR₁_twist_fst]
-      show uSec x M₁ i₁ hi₁ h u i W * (↑w⁻¹ * toR₁ x M₁ i₁ hi₁ h W q.1) = toR₁ x M₁ i₁ hi₁ h W q.1
-      rw [← hw, ← mul_assoc, Units.mul_inv, one_mul]
-
-lemma isFrameOn_one_unit {Y : Scheme.{u}} (U : Y.Opens) :
-    Scheme.Modules.IsFrameOn (M := (SheafOfModules.unit Y.ringCatSheaf : Y.Modules)) (1 : Γ(Y, U)) U := by
-  intro W hWU _
-  have h1 : (Scheme.Modules.presheaf (SheafOfModules.unit Y.ringCatSheaf : Y.Modules)).map (homOfLE hWU).op (1 : Γ(Y, U)) = (1 : Γ(Y, W)) := by
-    show (Y.presheaf.map (homOfLE hWU).op).hom 1 = 1
-    exact map_one _
-  have : (fun g : Γ(Y, W) => g • ((Scheme.Modules.presheaf (SheafOfModules.unit Y.ringCatSheaf : Y.Modules)).map (homOfLE hWU).op (1 : Γ(Y, U)))) = id := by
-    funext g; rw [h1]; exact mul_one g
-  rw [this]
-  exact Function.bijective_id
-
-include ha in
-
-theorem isInvertible_of_isNodeUnitModule [IsReduced X]
-    (hcover : Set.range i₁.base ∪ Set.range i₂.base = Set.univ)
-    (hnode : ∀ i, i₁.base (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint κ (a i : κ))).1
-                = i₂.base (M₂.placeEquiv.symm (RationalFunctionField.placeOfPoint κ (b i : κ))).1)
-    (hinter : ∀ p q, i₁.base p = i₂.base q →
-      ∃ i, p = (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint κ (a i))).1 ∧
-        q = (M₂.placeEquiv.symm (RationalFunctionField.placeOfPoint κ (b i))).1)
-    (htrans : IsReduced (pullback i₁ i₂))
-    (M : (pullback x h).Modules) (hM : IsNodeUnitModule x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u M) :
-    Scheme.Modules.IsInvertible M := by
-  classical
-  obtain ⟨j₁, j₂, hj⟩ := hM
-  obtain ⟨k₁, k₂, hk⟩ := AlgebraicGeometry.TwoGluedProjectiveLines.isNodeUnitModule_one_unit κ x M₁ M₂ i₁ i₂ hi₁ hi₂
-    hcover a b ha hnode hinter htrans h
-  refine AlgebraicGeometry.Scheme.Modules.isInvertible_of_forall_exists_isFrameOn fun y => ?_
-  have hy : y ∈ (U0 x M₁ i₁ a h ⊔ ⨆ i, U x M₁ i₁ a h i) := by
-    rw [cover_T (x := x) (M₁ := M₁) (i₁ := i₁) (a := a) (ha := ha) (h := h)]; trivial
-  rcases TopologicalSpace.Opens.mem_sup.mp hy with hy0 | hyU
-  ·
-    have hvac : ∀ (v : Fin s → Γ(T, ⊤)ˣ) (W : (pullback x h).Opens), W ≤ U0 x M₁ i₁ a h → ∀ j f' g', NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h v W j f' g' :=
-      fun v W hW j f' g' => nodeCondition_of_nodeLocus_eq_bot x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h v W j
-        (nodeLocus_eq_bot_of_le_U0 x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h j hW) f' g'
-    have heq : ∀ W : (pullback x h).Opens, W ≤ U0 x M₁ i₁ a h →
-        condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h 1 W = condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W := by
-      intro W hW; ext p; exact ⟨fun _ j => hvac u W hW j _ _, fun _ j => hvac 1 W hW j _ _⟩
-    obtain ⟨s₀, hs₀⟩ : pair k₁ k₂ (U0 x M₁ i₁ a h) (1 : Γ(pullback x h, U0 x M₁ i₁ a h)) ∈ Set.range (pair j₁ j₂ (U0 x M₁ i₁ a h)) := by
-      show _ ∈ Set.range (fun m => (j₁.app _ m, j₂.app _ m))
-      rw [(hj _).2]; exact fun j => hvac u _ le_rfl j _ _
-    refine ⟨U0 x M₁ i₁ a h, s₀, hy0, isFrameOn_of_pair_embeddings k₁ k₂ j₁ j₂ (1 : Γ(pullback x h, U0 x M₁ i₁ a h))
-      (isFrameOn_one_unit _) (condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h 1) (condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u)
-      (fun W _ => hk W) (fun W _ => hj W) (fun W _ => id) (fun _ _ _ _ => rfl) (fun _ _ _ _ _ => rfl)
-      (fun W hW => by rw [heq W hW]; exact Set.bijOn_id _) s₀ hs₀⟩
-  · obtain ⟨i, hyi⟩ := TopologicalSpace.Opens.mem_iSup.mp hyU
-    obtain ⟨sᵢ, hsᵢ⟩ : twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i (U x M₁ i₁ a h i)
-        (pair k₁ k₂ (U x M₁ i₁ a h i) (1 : Γ(pullback x h, U x M₁ i₁ a h i))) ∈ Set.range (pair j₁ j₂ (U x M₁ i₁ a h i)) := by
-      show _ ∈ Set.range (fun m => (j₁.app _ m, j₂.app _ m))
-      rw [(hj _).2]
-      refine (twist_bijOn x M₁ M₂ i₁ i₂ hi₁ hi₂ a b ha h u i _ le_rfl).mapsTo ?_
-      show _ ∈ condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h 1 _
-      rw [show condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h 1 (U x M₁ i₁ a h i) = Set.range (fun m => (k₁.app _ m, k₂.app _ m)) from (hk _).2.symm]
-      exact ⟨_, rfl⟩
-    exact ⟨U x M₁ i₁ a h i, sᵢ, hyi, isFrameOn_of_pair_embeddings k₁ k₂ j₁ j₂ (1 : Γ(pullback x h, U x M₁ i₁ a h i))
-      (isFrameOn_one_unit _) (condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h 1) (condPairs x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u)
-      (fun W _ => hk W) (fun W _ => hj W) (fun W _ => twist x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W)
-      (fun W _ g p => twist_lin x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i W g p)
-      (fun W W' _ e p => twist_nat x M₁ M₂ i₁ i₂ hi₁ hi₂ h u i e p)
-      (fun W hW => twist_bijOn x M₁ M₂ i₁ i₂ hi₁ hi₂ a b ha h u i W hW) sᵢ hsᵢ⟩
 
 end C2Frames
 p2m_reactivate "P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_isNodeUnitModule_pullback_of_pullback_iso_unit.C2Frames"
@@ -568,12 +331,6 @@ private theorem _root_.AlgebraicGeometry.TwoGluedProjectiveLines.C5lam.nodeSecti
 
 p2m_export "AlgebraicGeometry.TwoGluedProjectiveLines.C5lam" "nodeSection_comp_curveChange"
 
-theorem opens_Spec_field_eq_top {V : (Spec (CommRingCat.of κ)).Opens} (hV : IsLocalRing.closedPoint κ ∈ V) : V = ⊤ := by
-  apply eq_top_iff.mpr
-  intro z _
-  rw [Subsingleton.elim z (IsLocalRing.closedPoint κ)]
-  exact hV
-
 include hnode in
 
 theorem nodeLocus_eq_top {T' : Scheme.{u}} [Subsingleton T'] (h' : T' ⟶ Spec (.of κ)) (i : Fin s)
@@ -594,10 +351,6 @@ theorem nodeLocus_eq_top {T' : Scheme.{u}} [Subsingleton T'] (h' : T' ⟶ Spec (
 theorem ΓSpecIso_inv_hom_apply (r : Γ(Spec (CommRingCat.of κ), ⊤)) :
     (Scheme.ΓSpecIso (.of κ)).inv.hom ((Scheme.ΓSpecIso (.of κ)).hom.hom r) = r :=
   CategoryTheory.Iso.hom_inv_id_apply (Scheme.ΓSpecIso (.of κ)) r
-
-theorem ΓSpecIso_hom_inv_apply (c : κ) :
-    (Scheme.ΓSpecIso (.of κ)).hom.hom ((Scheme.ΓSpecIso (.of κ)).inv.hom c) = c :=
-  CategoryTheory.Iso.inv_hom_id_apply (Scheme.ΓSpecIso (.of κ)) c
 
 noncomputable def lamOf {α₁ α₂ : Γ(Spec (CommRingCat.of κ), ⊤)} (h₁ : IsUnit α₁) (h₂ : IsUnit α₂) : κˣ :=
   Units.map (Scheme.ΓSpecIso (.of κ)).hom.hom.toMonoidHom (h₁.unit * h₂.unit⁻¹)
@@ -666,7 +419,6 @@ variable {κ : Type u} [Field κ] [IsAlgClosed κ]
 def ofR₂ (W : (pullback x h).Opens) (g : Γ(pullback M₂.toBase h, (curveChange i₂ hi₂ h) ⁻¹ᵁ W)) : Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W) := g
 @[scoped simp] lemma toR₂_ofR₂ (W : (pullback x h).Opens) (g : Γ(pullback M₂.toBase h, (curveChange i₂ hi₂ h) ⁻¹ᵁ W)) : toR₂ x M₂ i₂ hi₂ h W (ofR₂ x M₂ i₂ hi₂ h W g) = g := rfl
 @[scoped simp] lemma ofR₂_toR₂ (W : (pullback x h).Opens) (g : Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) : ofR₂ x M₂ i₂ hi₂ h W (toR₂ x M₂ i₂ hi₂ h W g) = g := rfl
-lemma toR₂_injective (W : (pullback x h).Opens) : Function.Injective (toR₂ x M₂ i₂ hi₂ h W) := fun _ _ e => e
 lemma toR₂_smul (W : (pullback x h).Opens) (r : Γ(pullback x h, W)) (g : Γ((Scheme.Modules.pushforward (curveChange i₂ hi₂ h)).obj (SheafOfModules.unit (pullback M₂.toBase h).ringCatSheaf), W)) :
     toR₂ x M₂ i₂ hi₂ h W (r • g) = (curveChange i₂ hi₂ h).app W r * toR₂ x M₂ i₂ hi₂ h W g := rfl
 
@@ -870,12 +622,6 @@ noncomputable def j
       (Scheme.Modules.pushforward (curveChange i hi h)).obj (SheafOfModules.unit (pullback c h).ringCatSheaf) :=
   ((pullbackPushforwardAdjunction (curveChange i hi h)).homEquiv _ _) (pullbackTrivIso x c i hi h L e).hom
 
-theorem homEquiv_symm_j
-    (e : (Scheme.Modules.pullback i).obj L ≅ (Scheme.Modules.pullback i).obj (SheafOfModules.unit X.ringCatSheaf)) :
-    ((pullbackPushforwardAdjunction (curveChange i hi h)).homEquiv _ _).symm (j x c i hi h L e) =
-      (pullbackTrivIso x c i hi h L e).hom := by
-  simp only [j, Equiv.symm_apply_apply]
-
 theorem isUnit_of_isFrameOn_unit {Z : Scheme.{u}} {V : Z.Opens}
     (v : Γ((SheafOfModules.unit Z.ringCatSheaf : Z.Modules), V)) (hv : Scheme.Modules.IsFrameOn v V) :
     IsUnit (show Γ(Z, V) from v) := by
@@ -922,27 +668,6 @@ variable {κ : Type u} [Field κ] [IsAlgClosed κ]
   (hi₁ : i₁ ≫ x = M₁.toBase) (hi₂ : i₂ ≫ x = M₂.toBase)
   {s : ℕ} (a b : Fin s → κˣ)
   {T : Scheme.{u}} (h : T ⟶ Spec (.of κ)) (u : Fin s → Γ(T, ⊤)ˣ)
-
-theorem add (W : (pullback x h).Opens) (i : Fin s)
-    (f f' : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W))
-    (g g' : Γ(pullback M₂.toBase h, (curveChange i₂ hi₂ h) ⁻¹ᵁ W))
-    (hfg : NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i f g)
-    (hfg' : NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i f' g') :
-    NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i (f + f') (g + g') := by
-  unfold NodeCondition at *
-  rw [map_add, map_add, hfg, hfg', mul_add]
-
-theorem zero (W : (pullback x h).Opens) (i : Fin s) :
-    NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i 0 0 := by
-  unfold NodeCondition; rw [map_zero, map_zero, mul_zero]
-
-theorem neg (W : (pullback x h).Opens) (i : Fin s)
-    (f : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W))
-    (g : Γ(pullback M₂.toBase h, (curveChange i₂ hi₂ h) ⁻¹ᵁ W))
-    (hfg : NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i f g) :
-    NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i (-f) (-g) := by
-  unfold NodeCondition at *
-  rw [map_neg, map_neg, hfg, mul_neg]
 
 theorem mul (W : (pullback x h).Opens) (i : Fin s)
     (hK : nodeSectionFst M₁ a h i ≫ curveChange i₁ hi₁ h = nodeSectionSnd M₂ b h i ≫ curveChange i₂ hi₂ h)

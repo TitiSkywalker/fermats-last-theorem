@@ -28,10 +28,6 @@ theorem schemeHomOverComp_inv {T T' : Scheme} (t : T ⟶ Spec (CommRingCat.of S)
     MonoidHom.mk' (fun x => schemeHomOverComp ψ hψ x) (fun x y => L.mul_natural t t' ψ hψ x y)
   exact map_inv Φ x
 
-theorem schemeHomOverComp_idPt (g : A ⟶ A) (hg : g ≫ f = f) :
-    schemeHomOverComp g hg (idPt f) = ⟨g, hg⟩ := by
-  apply Subtype.ext; simp [schemeHomOverComp, idPt]
-
 theorem comp_negMor {T : Scheme} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver t f) :
     x.1 ≫ negMor f L = (L.inv t x).1 := by
   have h := schemeHomOverComp_inv f L f t x.1 x.2 (idPt f)

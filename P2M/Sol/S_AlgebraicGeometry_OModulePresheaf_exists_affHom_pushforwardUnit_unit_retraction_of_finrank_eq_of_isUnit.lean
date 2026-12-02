@@ -283,11 +283,6 @@ def retraction (γ : W ⟶ V) [IsFinite γ] [Flat γ] [LocallyOfFinitePresentati
   app_smul U a b := rfun_secHom_mul π γ hdu U a b
   naturality {U U'} h := LinearMap.ext fun b => rfun_res π γ hdu h b
 
-theorem retraction_app (γ : W ⟶ V) [IsFinite γ] [Flat γ] [LocallyOfFinitePresentation γ]
-    {d : ℕ} (hdu : IsUnit ((d : ℕ) : R)) (U : V.affineOpens) (b : Γ(W, γ ⁻¹ᵁ U.1)) :
-    (retraction π γ hdu).app U (show (pushforwardUnit π γ).obj U.1 from b)
-      = (show (unit π).obj U.1 from rfun π γ hdu U b) := rfl
-
 theorem retraction_secHom (γ : W ⟶ V) [IsFinite γ] [Flat γ] [LocallyOfFinitePresentation γ]
     {d : ℕ} (hd : ∀ x : V, γ.finrank x = d) (hdu : IsUnit ((d : ℕ) : R)) (U : V.affineOpens) (a : Γ(V, U.1)) :
     (retraction π γ hdu).app U (show (pushforwardUnit π γ).obj U.1 from secHom γ U.1 a)

@@ -67,10 +67,6 @@ variable {R : Type u} [CommRing R] {Y : Scheme.{u}} (sY : Y ⟶ Spec (CommRingCa
 abbrev fn (U : Y.Opens) (r : R) : Γ(Y, U) :=
   ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ sY.appLE ⊤ U le_top).hom r
 
-theorem fn_eq_algebraMap (U : Y.Opens) (r : R) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom sY U
-    fn sY U r = algebraMap R Γ(Y, U) r := rfl
-
 theorem map_fn {U U' : Y.Opens} (h : U ≤ U') (r : R) :
     (Y.presheaf.map (homOfLE h).op).hom (fn sY U' r) = fn sY U r := by
   show ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ sY.appLE ⊤ U' le_top ≫ Y.presheaf.map (homOfLE h).op).hom r = _

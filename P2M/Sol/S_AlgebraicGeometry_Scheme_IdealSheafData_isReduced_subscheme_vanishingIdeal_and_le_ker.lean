@@ -30,11 +30,6 @@ theorem isReduced_subscheme_vanishingIdeal (Z : Closeds X) :
     infer_instance
   exact IsReduced.of_openCover _ I.subschemeCover.openCover
 
-theorem range_subschemeι_vanishingIdeal (Z : Closeds X) :
-    Set.range (vanishingIdeal Z).subschemeι = (Z : Set X) := by
-  rw [range_subschemeι]
-  rfl
-
 theorem basicOpen_inter_eq_empty_of_mem_vanishingIdeal (Z : Closeds X) (U : X.affineOpens)
     {s : Γ(X, U)} (hs : s ∈ (vanishingIdeal Z).ideal U) :
     (X.basicOpen s : Set X) ∩ Z = ∅ := by
@@ -65,16 +60,6 @@ theorem vanishingIdeal_le_ker {T : Scheme.{u}} [IsReduced T] (Z : Closeds X) (f 
     rw [basicOpen_inter_eq_empty_of_mem_vanishingIdeal Z U hs] at hmem
     exact hmem
   exact (basicOpen_eq_bot_iff _).mp hb
-
-theorem exists_lift_subschemeι_vanishingIdeal {T : Scheme.{u}} [IsReduced T] (Z : Closeds X)
-    (f : T ⟶ X) (hf : Set.range f ⊆ Z) :
-    ∃! g : T ⟶ (vanishingIdeal Z).subscheme, g ≫ (vanishingIdeal Z).subschemeι = f := by
-  refine ⟨IsClosedImmersion.lift (vanishingIdeal Z).subschemeι f ?_,
-    IsClosedImmersion.lift_fac _ _ _, ?_⟩
-  · rw [ker_subschemeι]
-    exact vanishingIdeal_le_ker Z f hf
-  · intro g hg
-    rw [← cancel_mono (vanishingIdeal Z).subschemeι, hg, IsClosedImmersion.lift_fac]
 
 end P2mReducedInduced
 

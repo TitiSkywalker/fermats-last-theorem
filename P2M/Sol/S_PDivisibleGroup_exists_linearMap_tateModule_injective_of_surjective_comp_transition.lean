@@ -22,14 +22,8 @@ local notation "Qb" => AlgebraicClosure ℚ
 
 def q (w : ℕ) : H₁.Point Qb w →* H.Point Qb w := Hopf.convCompMonoidHom Qb (π w)
 
-theorem toAlgHom_q (w : ℕ) (f₁ : H₁.Point Qb w) :
-    Point.toAlgHom (q H H₁ π w f₁) = (Point.toAlgHom f₁).comp (π w : H.level w →ₐ[O] H₁.level w) := rfl
-
 @[scoped simp] theorem q_apply (w : ℕ) (f₁ : H₁.Point Qb w) (a : H.level w) :
     Point.toAlgHom (q H H₁ π w f₁) a = Point.toAlgHom f₁ (π w a) := rfl
-
-theorem q_eq_ofAlgHom (w : ℕ) (f₁ : H₁.Point Qb w) :
-    q H H₁ π w f₁ = Point.ofAlgHom ((Point.toAlgHom f₁).comp (π w : H.level w →ₐ[O] H₁.level w)) := rfl
 
 variable {H H₁ π}
 
@@ -147,9 +141,6 @@ theorem exists_q_eq (hπ : ∀ v, Function.Surjective (π v)) (w : ℕ) (f : H.P
   exact hg a
 
 variable (P : ValuationSubring Qb)
-
-def Red {G : PDivisibleGroup O p h} {w : ℕ} (f : G.Point Qb w) : Prop :=
-  ∀ a, P.valuation (Point.toAlgHom f a - algebraMap O Qb (counit a)) < 1
 
 omit [Fact p.Prime] in
 theorem red_pointIncl {hh : ℕ} {G : PDivisibleGroup O p hh} {v : ℕ} {f : G.Point Qb v}

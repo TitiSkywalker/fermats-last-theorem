@@ -31,49 +31,6 @@ noncomputable section
 
 namespace CrossingChart
 
-theorem exists_of_crossing {A B : Type u} [CommRing A] [CommRing B] {X Y : Scheme.{u}} (comp₀ comp₁ : Y ⟶ X)
-    (c : Spec (CommRingCat.of A) ⟶ X) [IsOpenImmersion c] (c₀ : Spec (CommRingCat.of B) ⟶ Y)
-    (σ₀ σ₁ : A →+* B)
-    (hsq₀ : c₀ ≫ comp₀ = Spec.map (CommRingCat.ofHom σ₀) ≫ c)
-    (hsq₁ : c₀ ≫ comp₁ = Spec.map (CommRingCat.ofHom σ₁) ≫ c)
-    (n : ↥(pullback comp₀ comp₁)) (z₀ z₁ : ↥(Spec (CommRingCat.of B)))
-    (hz₀ : c₀.base z₀ = (pullback.fst comp₀ comp₁).base n) (hz₁ : c₀.base z₁ = (pullback.snd comp₀ comp₁).base n) :
-    ∃ 𝔓 : ↥(Spec (CommRingCat.of A)),
-      c.base 𝔓 = (pullback.fst comp₀ comp₁ ≫ comp₀).base n ∧
-      𝔓 = (Spec.map (CommRingCat.ofHom σ₀)).base z₀ ∧ 𝔓 = (Spec.map (CommRingCat.ofHom σ₁)).base z₁ ∧
-      RingHom.ker σ₀ ⊔ RingHom.ker σ₁ ≤ 𝔓.asIdeal := by
-
-  have h0 : c.base ((Spec.map (CommRingCat.ofHom σ₀)).base z₀) = (pullback.fst comp₀ comp₁ ≫ comp₀).base n := by
-    rw [← Scheme.Hom.comp_apply, ← hsq₀, Scheme.Hom.comp_apply, hz₀, ← Scheme.Hom.comp_apply]
-  have h1 : c.base ((Spec.map (CommRingCat.ofHom σ₁)).base z₁) = (pullback.fst comp₀ comp₁ ≫ comp₀).base n := by
-    rw [← Scheme.Hom.comp_apply, ← hsq₁, Scheme.Hom.comp_apply, hz₁, ← Scheme.Hom.comp_apply, pullback.condition]
-  have heq : (Spec.map (CommRingCat.ofHom σ₀)).base z₀ = (Spec.map (CommRingCat.ofHom σ₁)).base z₁ :=
-    c.isOpenEmbedding.injective (h0.trans h1.symm)
-  refine ⟨(Spec.map (CommRingCat.ofHom σ₀)).base z₀, h0, rfl, heq, sup_le ?_ ?_⟩
-  ·
-    intro a ha
-    show a ∈ (PrimeSpectrum.comap σ₀ z₀).asIdeal
-    rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, RingHom.mem_ker.mp ha]
-    exact Ideal.zero_mem _
-  · rw [heq]
-    intro a ha
-    show a ∈ (PrimeSpectrum.comap σ₁ z₁).asIdeal
-    rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, RingHom.mem_ker.mp ha]
-    exact Ideal.zero_mem _
-
-theorem apply_mem_of_mem_ker_of_crossing {A B : Type u} [CommRing A] [CommRing B] {X Y : Scheme.{u}} (comp₀ comp₁ : Y ⟶ X)
-    (c : Spec (CommRingCat.of A) ⟶ X) [IsOpenImmersion c] (c₀ : Spec (CommRingCat.of B) ⟶ Y)
-    (σ₀ σ₁ : A →+* B)
-    (hsq₀ : c₀ ≫ comp₀ = Spec.map (CommRingCat.ofHom σ₀) ≫ c)
-    (hsq₁ : c₀ ≫ comp₁ = Spec.map (CommRingCat.ofHom σ₁) ≫ c)
-    (n : ↥(pullback comp₀ comp₁)) (z₀ z₁ : ↥(Spec (CommRingCat.of B)))
-    (hz₀ : c₀.base z₀ = (pullback.fst comp₀ comp₁).base n) (hz₁ : c₀.base z₁ = (pullback.snd comp₀ comp₁).base n)
-    (a : A) (ha : a ∈ RingHom.ker σ₁) : σ₀ a ∈ z₀.asIdeal := by
-  obtain ⟨𝔓, -, h𝔓0, -, hle⟩ := exists_of_crossing comp₀ comp₁ c c₀ σ₀ σ₁ hsq₀ hsq₁ n z₀ z₁ hz₀ hz₁
-  have : a ∈ 𝔓.asIdeal := hle (Ideal.mem_sup_right ha)
-  rw [h𝔓0] at this
-  exact this
-
 end CrossingChart
 
 namespace ModularCurve

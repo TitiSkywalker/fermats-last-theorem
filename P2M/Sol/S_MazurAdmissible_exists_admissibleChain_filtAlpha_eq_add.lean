@@ -90,11 +90,6 @@ private def _root_.MazurAdmissible.OpenAction.toSub (Φ : OpenAction M) (S : Add
 end OpenAction
 p2m_export "MazurAdmissible" "OpenAction.toSub"
 p2m_open_scoped "MazurAdmissible.OpenAction" in
-theorem OpenAction.mem_toSub (Φ : OpenAction M) (S : AddSubgroup M)
-    (hS : ∀ σ : Gal, ∀ x ∈ S, Φ.φ σ x ∈ S) (v : Φ.V) :
-    v ∈ Φ.toSub S hS ↔ (show M from v) ∈ S := Iff.rfl
-
-p2m_open_scoped "MazurAdmissible.OpenAction" in
 theorem OpenAction.toSub_toAddSubgroup (Φ : OpenAction M) (S : AddSubgroup M)
     (hS : ∀ σ : Gal, ∀ x ∈ S, Φ.φ σ x ∈ S) :
     (Φ.toSub S hS).toAddSubgroup = S := SetLike.coe_injective rfl
@@ -107,12 +102,6 @@ private theorem _root_.MazurAdmissible.OpenAction.toSub_mono (Φ : OpenAction M)
 
 end OpenAction
 p2m_export "MazurAdmissible" "OpenAction.toSub_mono"
-p2m_open_scoped "MazurAdmissible.OpenAction" in
-theorem OpenAction.toSub_congr (Φ : OpenAction M) {S T : AddSubgroup M}
-    (hS : ∀ σ : Gal, ∀ x ∈ S, Φ.φ σ x ∈ S) (hT : ∀ σ : Gal, ∀ x ∈ T, Φ.φ σ x ∈ T) (h : S = T) :
-    Φ.toSub S hS = Φ.toSub T hT := by
-  subst h; rfl
-
 namespace OpenAction
 p2m_open_scoped "MazurAdmissible.OpenAction" in
 
@@ -126,26 +115,6 @@ private theorem _root_.MazurAdmissible.OpenAction.natCard_toSub_quot (Φ : OpenA
 
 end OpenAction
 p2m_export "MazurAdmissible" "OpenAction.natCard_toSub_quot"
-
-theorem isSimpleModule_of_natCard_prime {R N : Type*} [Ring R] [AddCommGroup N] [Module R N]
-    {q : ℕ} (hq : q.Prime) (h : Nat.card N = q) : IsSimpleModule R N := by
-  haveI : Finite N := Nat.finite_of_card_ne_zero (h ▸ hq.ne_zero)
-  haveI : Nontrivial N := Finite.one_lt_card_iff_nontrivial.mp (h ▸ hq.one_lt)
-  have key : ∀ P : Submodule R N, P = ⊥ ∨ P = ⊤ := fun P => by
-    have hdvd : Nat.card P ∣ q := h ▸ P.toAddSubgroup.card_addSubgroup_dvd_card
-    rcases (Nat.dvd_prime hq).mp hdvd with h1 | hP
-    · left
-      rw [eq_bot_iff]
-      intro x hx
-      have hs : Subsingleton P := (Nat.card_eq_one_iff_unique.mp h1).1
-      have : (⟨x, hx⟩ : P) = 0 := Subsingleton.elim _ _
-      simpa using congrArg Subtype.val this
-    · right
-      apply Submodule.toAddSubgroup_injective
-      rw [Submodule.top_toAddSubgroup]
-      exact AddSubgroup.eq_top_of_card_eq _ (hP.trans h.symm)
-  haveI : IsSimpleOrder (Submodule R N) := ⟨key⟩
-  exact ⟨⟩
 
 namespace AdmissibleChain p2m_export "MazurAdmissible.AdmissibleChain" "tag hmono step n mk hact htop hbot hcard" end AdmissibleChain
 namespace AdmissibleChain
@@ -177,64 +146,6 @@ private theorem _root_.MazurAdmissible.AdmissibleChain.step_stable {q : ℕ} (hq
 
 end AdmissibleChain
 p2m_export "MazurAdmissible" "AdmissibleChain.step_stable"
-p2m_open_scoped "MazurAdmissible.AdmissibleChain" in
-
-def AdmissibleChain.toCompositionSeries {q : ℕ} (hq : q.Prime) {Φ : OpenAction M} (c : AdmissibleChain q Φ) :
-    CompositionSeries (Submodule (MonoidAlgebra ℤ Gal) Φ.V) where
-  length := c.n
-  toFun i := Φ.toSub (c.step i) (c.step_stable hq i)
-  step i := by
-    show Φ.toSub (c.step i.castSucc) (c.step_stable hq _) ⋖ Φ.toSub (c.step i.succ) (c.step_stable hq _)
-    rw [covBy_iff_quot_is_simple (Φ.toSub_mono _ _ (c.hmono i))]
-    exact isSimpleModule_of_natCard_prime hq ((Φ.natCard_toSub_quot _ _).trans (c.hcard i))
-
-def TrivQuot (Φ : OpenAction M) (X Y : Submodule (MonoidAlgebra ℤ Gal) Φ.V) : Prop :=
-  ∀ g : Gal, ∀ v ∈ Y, MonoidAlgebra.of ℤ Gal g • v - v ∈ X
-
-theorem trivQuot_toSub_iff (Φ : OpenAction M) {S T : AddSubgroup M}
-    (hS : ∀ σ : Gal, ∀ x ∈ S, Φ.φ σ x ∈ S) (hT : ∀ σ : Gal, ∀ x ∈ T, Φ.φ σ x ∈ T) :
-    TrivQuot Φ (Φ.toSub S hS) (Φ.toSub T hT) ↔ IsTrivialStep Φ S T := by
-  constructor
-  · intro h σ x hx
-    have h' := h σ x hx
-    rw [OpenAction.of_smul] at h'
-    exact h'
-  · intro h g v hv
-    rw [OpenAction.of_smul]
-    exact h g _ hv
-
-theorem trivQuot_iff_quotient (Φ : OpenAction M) {X Y : Submodule (MonoidAlgebra ℤ Gal) Φ.V} :
-    TrivQuot Φ X Y ↔ ∀ g : Gal, ∀ z : ↥Y ⧸ Submodule.comap Y.subtype X,
-      MonoidAlgebra.of ℤ Gal g • z = z := by
-  constructor
-  · intro h g z
-    obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ z
-    rw [← Submodule.Quotient.mk_smul, eq_comm, Submodule.Quotient.eq, Submodule.mem_comap,
-      Submodule.subtype_apply, Submodule.coe_sub, Submodule.coe_smul]
-    have := X.neg_mem (h g y y.2)
-    rwa [neg_sub] at this
-  · intro h g v hv
-    have h' := h g (Submodule.Quotient.mk ⟨v, hv⟩)
-    rw [← Submodule.Quotient.mk_smul, eq_comm, Submodule.Quotient.eq, Submodule.mem_comap,
-      Submodule.subtype_apply, Submodule.coe_sub, Submodule.coe_smul] at h'
-    have := X.neg_mem h'
-    rwa [neg_sub] at this
-
-theorem trivQuot_iff_of_iso (Φ : OpenAction M) {X₁ Y₁ X₂ Y₂ : Submodule (MonoidAlgebra ℤ Gal) Φ.V}
-    (h : JordanHolderLattice.Iso (X₁, Y₁) (X₂, Y₂)) : TrivQuot Φ X₁ Y₁ ↔ TrivQuot Φ X₂ Y₂ := by
-  obtain ⟨e⟩ : Nonempty ((↥Y₁ ⧸ Submodule.comap Y₁.subtype X₁) ≃ₗ[MonoidAlgebra ℤ Gal]
-      (↥Y₂ ⧸ Submodule.comap Y₂.subtype X₂)) := ⟨JordanHolderLattice.Iso.linearEquiv h⟩
-  rw [trivQuot_iff_quotient, trivQuot_iff_quotient]
-  constructor
-  · intro H g z
-    apply e.symm.injective
-    rw [LinearEquiv.map_smul]
-    exact H g (e.symm z)
-  · intro H g z
-    apply e.injective
-    rw [LinearEquiv.map_smul]
-    exact H g (e z)
-
 end JH
 p2m_reactivate "P2MW.S_MazurAdmissible_exists_admissibleChain_filtAlpha_eq_add.MazurAdmissible.OpenAction"
 

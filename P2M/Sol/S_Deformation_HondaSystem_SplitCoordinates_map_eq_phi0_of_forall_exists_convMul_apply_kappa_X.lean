@@ -202,98 +202,6 @@ theorem adicEval_span_natCast_eq_adicEval_bot_of_isNilpotent
   exact adicEval_eq_adicEval_bot_of_forall_prod_eq_zero _
     (isHausdorff_span_natCast_of_free (𝓞 := 𝓞) p g) w F T hT
 
-theorem eq_zero_or_eq_single_of_degree_lt_two {τ : Type*} (d : τ →₀ ℕ) (hd : d.degree < 2) :
-    d = 0 ∨ ∃ t, d = Finsupp.single t 1 := by
-  classical
-  by_cases h0 : d = 0
-  · exact Or.inl h0
-  obtain ⟨t, ht⟩ := Finsupp.support_nonempty_iff.2 h0
-  have ht' : d t ≠ 0 := Finsupp.mem_support_iff.1 ht
-  refine Or.inr ⟨t, Finsupp.ext fun s => ?_⟩
-  by_cases hs : s = t
-  · subst hs
-    have := Finsupp.le_degree s d
-    rw [Finsupp.single_eq_same]
-    omega
-  · rw [Finsupp.single_eq_of_ne hs]
-    by_contra hds
-    have hsub : ({s, t} : Finset τ) ⊆ d.support := by
-      intro i hi
-      rcases Finset.mem_insert.1 hi with rfl | hi
-      · exact Finsupp.mem_support_iff.2 hds
-      · rw [Finset.mem_singleton.1 hi]; exact ht
-    have h2 : d s + d t ≤ d.degree := by
-      rw [Finsupp.degree_apply, ← Finset.sum_pair hs]
-      exact Finset.sum_le_sum_of_subset hsub
-    omega
-
-theorem adicEval_bot_eq_of_linear
-    {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {τ σ : Type*} [Fintype τ] [DecidableEq σ]
-    (ι : τ → σ) (hι : Function.Injective ι) (v : τ → A)
-    (hv : ∀ m : τ →₀ ℕ, 2 ≤ m.degree → m.prod (fun t e => v t ^ e) = 0)
-    (w : σ → A) (hwι : ∀ t, w (ι t) = v t) (hw0 : ∀ s, s ∉ Set.range ι → w s = 0)
-    (F : MvPowerSeries σ R) :
-    adicEval ⊥ w F = algebraMap R A (MvPowerSeries.coeff (0 : σ →₀ ℕ) F)
-      + ∑ t, MvPowerSeries.coeff (Finsupp.single (ι t) 1) F • v t := by
-  classical
-
-  let T : Finset (σ →₀ ℕ) := insert 0 (Finset.univ.image fun t => Finsupp.single (ι t) 1)
-  have hT : ∀ m, m ∉ T → m.prod (fun s e => w s ^ e) = 0 := by
-    intro m hm
-    by_cases hsupp : ∃ s ∈ m.support, s ∉ Set.range ι
-    · obtain ⟨s, hs, hsι⟩ := hsupp
-      refine Finset.prod_eq_zero hs ?_
-      change w s ^ m s = 0
-      rw [hw0 s hsι, zero_pow (Finsupp.mem_support_iff.1 hs)]
-    · push Not at hsupp
-      have hsub : ↑m.support ⊆ Set.range ι := fun s hs => hsupp s hs
-      set m' : τ →₀ ℕ := Finsupp.comapDomain ι m hι.injOn with hm'
-      have hmm' : Finsupp.mapDomain ι m' = m := Finsupp.mapDomain_comapDomain ι hι m hsub
-      have hprod : m.prod (fun s e => w s ^ e) = m'.prod (fun t e => v t ^ e) := by
-        conv_lhs => rw [← hmm']
-        rw [Finsupp.prod_mapDomain_index_inj hι]
-        exact Finset.prod_congr rfl fun t _ => by simp only [hwι]
-      rw [hprod]
-      by_cases hdeg : 2 ≤ m'.degree
-      · exact hv m' hdeg
-      · exfalso
-        rcases eq_zero_or_eq_single_of_degree_lt_two m' (not_le.1 hdeg) with h | ⟨t, h⟩
-        · apply hm
-          rw [← hmm', h, Finsupp.mapDomain_zero]
-          exact Finset.mem_insert_self _ _
-        · apply hm
-          rw [← hmm', h, Finsupp.mapDomain_single]
-          exact Finset.mem_insert_of_mem (Finset.mem_image_of_mem _ (Finset.mem_univ t))
-
-  let q : MvPolynomial σ R := MvPolynomial.C (MvPowerSeries.coeff (0 : σ →₀ ℕ) F) +
-    ∑ t, MvPolynomial.C (MvPowerSeries.coeff (Finsupp.single (ι t) 1) F) * MvPolynomial.X (ι t)
-  have hq0 : MvPolynomial.coeff 0 q = MvPowerSeries.coeff (0 : σ →₀ ℕ) F := by
-    simp only [q, MvPolynomial.coeff_add, MvPolynomial.coeff_C, if_true, MvPolynomial.coeff_sum,
-      MvPolynomial.coeff_C_mul, MvPolynomial.coeff_zero_X, mul_zero, Finset.sum_const_zero, add_zero]
-  have hq1 : ∀ t, MvPolynomial.coeff (Finsupp.single (ι t) 1) q =
-      MvPowerSeries.coeff (Finsupp.single (ι t) 1) F := by
-    intro t
-    have hne : (0 : σ →₀ ℕ) ≠ Finsupp.single (ι t) 1 :=
-      (Finsupp.single_ne_zero.2 one_ne_zero).symm
-    simp only [q, MvPolynomial.coeff_add, MvPolynomial.coeff_C, if_neg hne, zero_add,
-      MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X']
-    rw [Finset.sum_eq_single t]
-    · rw [if_pos rfl, mul_one]
-    · intro t' _ ht'
-      rw [if_neg, mul_zero]
-      intro h
-      exact ht' (hι ((Finsupp.single_left_inj one_ne_zero).1 h))
-    · intro h; exact absurd (Finset.mem_univ t) h
-  have hq : ∀ m ∈ T, MvPolynomial.coeff m q = MvPowerSeries.coeff m F := by
-    intro m hm
-    rcases Finset.mem_insert.1 hm with rfl | hm
-    · exact hq0
-    · obtain ⟨t, -, rfl⟩ := Finset.mem_image.1 hm
-      exact hq1 t
-  rw [adicEval_eq_aeval_of_forall_prod_eq_zero ⊥ inferInstance w F q T hT hq]
-  simp only [q, map_add, map_sum, map_mul, MvPolynomial.aeval_C, MvPolynomial.aeval_X, hwι,
-    Algebra.smul_def]
-
 end Packaged
 
 end MvFormalGroup.LiftLaw
@@ -420,12 +328,6 @@ variable (R) in
 
 abbrev tX (N : ℕ) (s : σ) : TruncAlg σ R N := Ideal.Quotient.mk _ (MvPolynomial.X s)
 
-theorem mk_eq_mk_iff {N : ℕ} {f g : MvPolynomial σ R} :
-    Ideal.Quotient.mk (truncIdeal σ R N) f = Ideal.Quotient.mk _ g ↔
-      ∀ m : σ →₀ ℕ, m.degree < N → MvPolynomial.coeff m f = MvPolynomial.coeff m g := by
-  rw [Ideal.Quotient.eq, mem_truncIdeal]
-  simp only [MvPolynomial.coeff_sub, sub_eq_zero]
-
 theorem monomial_mem_truncIdeal {N : ℕ} {m : σ →₀ ℕ} (hm : N ≤ m.degree) (r : R) :
     MvPolynomial.monomial m r ∈ truncIdeal σ R N := fun n hn => by
   classical
@@ -483,27 +385,6 @@ theorem lift_tX (N : ℕ) (w : σ → S)
     lift N w hw (tX R N s) = w s := by
   rw [lift_mk, MvPolynomial.aeval_X]
 
-theorem read_linear [Fintype σ] [DecidableEq σ] (c₀ : R) (c : σ → R) (i : σ)
-    (h : algebraMap R (TruncAlg σ R 2) c₀ + ∑ j, c j • tX R 2 j = tX R 2 i) :
-    c₀ = 0 ∧ ∀ j, c j = if i = j then 1 else 0 := by
-  have h0 : Finsupp.degree (0 : σ →₀ ℕ) < 2 := by rw [map_zero]; exact two_pos
-  have h1 : ∀ j : σ, (Finsupp.single j 1).degree < 2 := fun j => by
-    rw [Finsupp.degree_single]; exact one_lt_two
-  have halg : algebraMap R (TruncAlg σ R 2) c₀ = Ideal.Quotient.mk _ (MvPolynomial.C c₀) := rfl
-  have key : ∀ m : DegLT σ 2, coord σ R 2 (algebraMap R (TruncAlg σ R 2) c₀ + ∑ j, c j • tX R 2 j) m =
-      coord σ R 2 (tX R 2 i) m := fun m => by rw [h]
-  simp only [map_add, map_sum, map_smul, Pi.add_apply, Finset.sum_apply, Pi.smul_apply,
-    smul_eq_mul, halg, coord_mk] at key
-  constructor
-  · have k := key ⟨0, h0⟩
-    simp only [MvPolynomial.coeff_C, MvPolynomial.coeff_X', if_true] at k
-    simpa [Finsupp.single_eq_zero] using k
-  · intro j
-    have k := key ⟨Finsupp.single j 1, h1 j⟩
-    simp only [MvPolynomial.coeff_C, MvPolynomial.coeff_X', Finsupp.single_left_inj one_ne_zero,
-      mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, if_true] at k
-    simpa [eq_comm, Ne.symm (Finsupp.single_ne_zero.2 one_ne_zero)] using k
-
 end Trunc
 
 end MvFormalGroup.LiftLaw.NaturalLaw
@@ -526,21 +407,10 @@ section BotEval
 
 variable {σ : Type*} {R : Type*} [CommRing R]
 
-theorem mem_radical_of_isNilpotent {S : Type*} [CommSemiring S] {I : Ideal S} {x : S}
-    (hx : IsNilpotent x) : x ∈ I.radical := by
-  obtain ⟨n, hn⟩ := hx
-  exact ⟨n, by rw [hn]; exact I.zero_mem⟩
-
 theorem isNilpotent_of_mem_radical_bot {S : Type*} [CommSemiring S] {x : S}
     (hx : x ∈ (⊥ : Ideal S).radical) : IsNilpotent x := by
   obtain ⟨n, hn⟩ := hx
   exact ⟨n, (Ideal.mem_bot).1 hn⟩
-
-theorem isNilpotent_adicEval_bot {S : Type*} [CommRing S] [Algebra R S] [Finite σ] {w : σ → S}
-    (hw : ∀ s, IsNilpotent (w s)) {F : MvPowerSeries σ R} (hF : F.constantCoeff = 0) :
-    IsNilpotent (adicEval ⊥ w F) :=
-  isNilpotent_of_mem_radical_bot
-    (adicEval_mem_radical ⊥ (fun s => mem_radical_of_isNilpotent (hw s)) hF)
 
 def truncPoly [Finite σ] (N : ℕ) (F : MvPowerSeries σ R) : MvPolynomial σ R :=
   ∑ n ∈ (Finsupp.finite_of_degree_lt (σ := σ) N).toFinset,
@@ -597,18 +467,6 @@ section Construction
 variable (𝓞 : Type u) [CommRing 𝓞] (d : ℕ)
 
 abbrev testAlg (N : ℕ) : Type u := TruncAlg (Fin d ⊕ Fin d) 𝓞 N
-
-def genX (N : ℕ) : Fin d → testAlg 𝓞 d N := fun j => tX 𝓞 N (Sum.inl j)
-
-def genY (N : ℕ) : Fin d → testAlg 𝓞 d N := fun j => tX 𝓞 N (Sum.inr j)
-
-theorem sumElim_genX_genY (N : ℕ) : Sum.elim (genX 𝓞 d N) (genY 𝓞 d N) = tX 𝓞 N := by
-  funext s
-  rcases s with j | j <;> rfl
-
-theorem isNilpotent_genX (N : ℕ) (j : Fin d) : IsNilpotent (genX 𝓞 d N j) := isNilpotent_tX N _
-
-theorem isNilpotent_genY (N : ℕ) (j : Fin d) : IsNilpotent (genY 𝓞 d N j) := isNilpotent_tX N _
 
 end Construction
 p2m_reactivate "P2MW.S_Deformation_HondaSystem_SplitCoordinates_map_eq_phi0_of_forall_exists_convMul_apply_kappa_X.MvFormalGroup P2MW.S_Deformation_HondaSystem_SplitCoordinates_map_eq_phi0_of_forall_exists_convMul_apply_kappa_X.MvFormalGroup.LiftLaw P2MW.S_Deformation_HondaSystem_SplitCoordinates_map_eq_phi0_of_forall_exists_convMul_apply_kappa_X.MvFormalGroup.LiftLaw.NaturalLaw"

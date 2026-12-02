@@ -78,11 +78,6 @@ theorem mem_spanPow_of_coeff_eq_zero [Fintype σ] [DecidableEq σ] (e : σ → �
   rw [hr]
   exact Ideal.sum_mem _ fun s _ => Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨s, rfl⟩)
 
-theorem smul_mem_ideal {k : Type*} [Field k] [Algebra k R] (I : Ideal R) (c : k) {x : R} (hx : x ∈ I) :
-    c • x ∈ I := by
-  rw [Algebra.smul_def]
-  exact Ideal.mul_mem_left _ _ hx
-
 end MonIdeal
 
 section Degree
@@ -277,19 +272,6 @@ theorem addCoboundary_sub (F : MvFormalGroup 2 k) (g h : MvPowerSeries (Fin 2) k
   rw [subst_sub F.hasSubst_toPowerSeries, subst_sub hasSubst_XL, subst_sub hasSubst_XR]
   ring
 
-theorem addCoboundary_add (F : MvFormalGroup 2 k) (g h : MvPowerSeries (Fin 2) k) :
-    F.addCoboundary (g + h) = F.addCoboundary g + F.addCoboundary h := by
-  show subst F.toPowerSeries (g + h) - subst XL (g + h) - subst XR (g + h)
-    = (subst F.toPowerSeries g - subst XL g - subst XR g) + (subst F.toPowerSeries h - subst XL h - subst XR h)
-  rw [subst_add F.hasSubst_toPowerSeries, subst_add hasSubst_XL, subst_add hasSubst_XR]
-  ring
-
-theorem addCoboundary_smul (F : MvFormalGroup 2 k) (c : k) (g : MvPowerSeries (Fin 2) k) :
-    F.addCoboundary (c • g) = c • F.addCoboundary g := by
-  show subst F.toPowerSeries (c • g) - subst XL (c • g) - subst XR (c • g)
-    = c • (subst F.toPowerSeries g - subst XL g - subst XR g)
-  rw [subst_smul F.hasSubst_toPowerSeries, subst_smul hasSubst_XL, subst_smul hasSubst_XR, smul_sub, smul_sub]
-
 end Red
 
 section Deg
@@ -329,11 +311,6 @@ theorem X_add_X_pow (s : Fin 2) (e : ℕ) :
   simp [mn, Finsupp.single_apply]
 @[scoped simp] theorem mn_inr_self (s : Fin 2) (i j : ℕ) : mn s i j (Sum.inr s) = j := by
   simp [mn, Finsupp.single_apply]
-theorem mn_inl_ne {s t : Fin 2} (h : t ≠ s) (i j : ℕ) : mn s i j (Sum.inl t) = 0 := by
-  simp [mn, Finsupp.single_apply, h, Ne.symm h]
-theorem mn_inr_ne {s t : Fin 2} (h : t ≠ s) (i j : ℕ) : mn s i j (Sum.inr t) = 0 := by
-  simp [mn, Finsupp.single_apply, h, Ne.symm h]
-
 theorem ext4 {μ ν : Fin 2 ⊕ Fin 2 →₀ ℕ} (h0 : μ (Sum.inl 0) = ν (Sum.inl 0)) (h1 : μ (Sum.inl 1) = ν (Sum.inl 1))
     (h2 : μ (Sum.inr 0) = ν (Sum.inr 0)) (h3 : μ (Sum.inr 1) = ν (Sum.inr 1)) : μ = ν := by
   ext t

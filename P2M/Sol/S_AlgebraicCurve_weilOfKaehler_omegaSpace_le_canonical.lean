@@ -123,17 +123,6 @@ theorem simplePoleProbe_mem_adeleBdd {ω : Ω[F⁄K]} (hω : ω ≠ 0) (v : Plac
 end SimplePoleProbe
 
 namespace Place p2m_export "AlgebraicCurve.Place" "localResidue localResidue_simplePole differentialCoeff_ne_zero uniformizer ord_uniformizer uniformizer_ne_zero DCoordGenerates differentialCoeff ordDifferential ext ResidueField ord ord_mul ord_inv ord_unit_smul_zpow toValuationSubring adicValuation_eq_exp_neg_ord" end Place
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-theorem Place.exists_trace_residue_ne_zero [HasSeparableResidue K F] (v : Place K F) :
-    ∃ c : v.toValuationSubring,
-      Algebra.trace K v.ResidueField (IsLocalRing.residue _ c) ≠ 0 := by
-  have htr := HasSeparableResidue.trace_ne_zero (K := K) (F := F) v
-  rw [ne_eq, LinearMap.ext_iff, not_forall] at htr
-  obtain ⟨x, hx⟩ := htr
-  obtain ⟨c, rfl⟩ := IsLocalRing.residue_surjective x
-  exact ⟨c, by simpa using hx⟩
-
 section Maximality
 
 variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)]

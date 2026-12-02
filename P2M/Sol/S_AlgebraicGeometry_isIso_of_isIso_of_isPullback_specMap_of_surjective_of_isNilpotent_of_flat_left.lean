@@ -164,17 +164,6 @@ theorem appTop_comp_appTop : fX.appTop ≫ iX.appTop = (Spec.map (CommRingCat.of
 
 include hiX in
 
-theorem strMap_comp_stalkMap₁ (x' : X') :
-    strMap fX (iX.base x') ≫ iX.stalkMap x' =
-      CommRingCat.ofHom π ≫ strMap fX' x' := by
-  rw [strMap_eq, strMap_eq]
-  simp only [Category.assoc, Scheme.Hom.germ_stalkMap]
-  erw [appTop_comp_appTop_assoc π fX fX' iX hiX]
-  rw [Scheme.ΓSpecIso_inv_naturality_assoc]
-  rfl
-
-include hiX in
-
 theorem strMap_comp_stalkMap₂ (x' : X') :
     strMap fX (iX.base x') ≫ iX.stalkMap x' =
       CommRingCat.ofHom π ≫ strMap fX' x' := by

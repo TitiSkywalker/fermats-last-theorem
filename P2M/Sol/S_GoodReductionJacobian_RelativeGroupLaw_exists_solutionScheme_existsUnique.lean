@@ -16,17 +16,6 @@ set_option backward.isDefEq.respectTransparency false
 
 noncomputable section
 
-theorem comp_congr {B T T' X : Scheme.{0}} {t : T ⟶ B} {t' : T' ⟶ B} {f : X ⟶ B} {ψ ψ' : T' ⟶ T} (hψ : ψ ≫ t = t')
-    (hψ' : ψ' ≫ t = t') (h : ψ = ψ') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ x = GoodReductionJacobian.schemeHomOverComp ψ' hψ' x := by
-  subst h; rfl
-
-theorem comp_comp {B T T' T'' X : Scheme.{0}} {t : T ⟶ B} {t' : T' ⟶ B} {t'' : T'' ⟶ B} {f : X ⟶ B}
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (ψ' : T'' ⟶ T') (hψ' : ψ' ≫ t' = t'') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ' hψ' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) =
-      GoodReductionJacobian.schemeHomOverComp (ψ' ≫ ψ) (by rw [Category.assoc, hψ, hψ']) x :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
 theorem range_comp_subset {X Y Z : Scheme.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) : Set.range (f ≫ g).base ⊆ Set.range g.base := by
   rintro _ ⟨z, rfl⟩
   exact ⟨f.base z, (Scheme.Hom.comp_apply f g z).symm⟩

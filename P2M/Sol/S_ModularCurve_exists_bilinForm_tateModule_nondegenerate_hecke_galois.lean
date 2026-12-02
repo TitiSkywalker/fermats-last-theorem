@@ -138,14 +138,6 @@ theorem dlog_congr (hζ : IsPrimitiveRoot ζ n) {u v : L} (hu : u ^ n = 1) (hv :
     dlog hζ u hu = dlog hζ v hv := by
   subst h; rfl
 
-theorem cast_dlog_eq {ℓ : ℕ} {ζ' : L} [NeZero (n * ℓ)] (hζ : IsPrimitiveRoot ζ n) (hζ' : IsPrimitiveRoot ζ' (n * ℓ))
-    (hpow : ζ' ^ ℓ = ζ) {v : L} (hv : v ^ (n * ℓ) = 1) (hvℓ : (v ^ ℓ) ^ n = 1) :
-    (ZMod.castHom (dvd_mul_right n ℓ) (ZMod n)) (dlog hζ' v hv) = dlog hζ (v ^ ℓ) hvℓ := by
-  rw [ZMod.castHom_apply, ← ZMod.natCast_val]
-  symm
-  apply dlog_unique
-  rw [← hpow, ← pow_mul, mul_comm, pow_mul, pow_dlog]
-
 end DLog
 
 section Main
@@ -336,8 +328,6 @@ theorem val_smul_right (c : ℤ_[ℓ]) (x y : TateModule ℓ (JZero p)) :
 def Bf : TateModule ℓ (JZero p) →ₗ[ℤ_[ℓ]] TateModule ℓ (JZero p) →ₗ[ℤ_[ℓ]] ℤ_[ℓ] :=
   LinearMap.mk₂ ℤ_[ℓ] (val hζ hζc h1 h3 h8) (val_add_left hζ hζc h1 h2 h3 h8) (val_smul_left hζ hζc h1 h2 h3 h8)
     (val_add_right hζ hζc h1 h2 h3 h8) (val_smul_right hζ hζc h1 h2 h3 h8)
-
-theorem Bf_apply (x y : TateModule ℓ (JZero p)) : Bf hζ hζc h1 h2 h3 h8 x y = val hζ hζc h1 h3 h8 x y := rfl
 
 theorem toZModPow_Bf (k : ℕ) (x y : TateModule ℓ (JZero p)) :
     PadicInt.toZModPow k (Bf hζ hζc h1 h2 h3 h8 x y) = A hζ h1 k x y :=

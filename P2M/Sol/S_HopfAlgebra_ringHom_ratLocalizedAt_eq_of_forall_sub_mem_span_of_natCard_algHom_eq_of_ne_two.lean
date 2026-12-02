@@ -170,10 +170,6 @@ def Cong (ψ ψ' : Pt K) : Prop :=
 
 theorem cong_refl (ψ : Pt K) : Cong hrat ℓ ψ ψ := fun k => ⟨0, zero_mem _, by simp⟩
 
-theorem cong_symm {ψ ψ' : Pt K} (h : Cong hrat ℓ ψ ψ') : Cong hrat ℓ ψ' ψ := fun k => by
-  obtain ⟨w, hw, h⟩ := h k
-  exact ⟨-w, neg_mem hw, by rw [mul_neg, ← h]; ring⟩
-
 theorem cong_trans {ψ ψ' ψ'' : Pt K} (h : Cong hrat ℓ ψ ψ') (h' : Cong hrat ℓ ψ' ψ'') :
     Cong hrat ℓ ψ ψ'' := fun k => by
   obtain ⟨w, hw, h⟩ := h k

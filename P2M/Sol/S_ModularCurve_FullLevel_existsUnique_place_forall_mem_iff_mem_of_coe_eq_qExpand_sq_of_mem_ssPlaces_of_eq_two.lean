@@ -98,11 +98,6 @@ noncomputable def coeffEquiv (φ : R ≃+* R) : LaurentSeries R ≃+* LaurentSer
   map_mul' x y := map_mul _ _ _
   map_add' x y := map_add _ _ _
 
-theorem coeffEquiv_apply (φ : R ≃+* R) (x : LaurentSeries R) : coeffEquiv φ x = coeffMap φ.toRingHom x := rfl
-
-theorem coeffEquiv_symm_apply (φ : R ≃+* R) (x : LaurentSeries R) :
-    (coeffEquiv φ).symm x = coeffMap φ.symm.toRingHom x := rfl
-
 variable (κ : Type*) [Field κ] (p : ℕ) [Fact p.Prime] [CharP κ p]
 
 theorem pow_eq_coeffMap_frobenius_qExpand (x : LaurentSeries κ) :
@@ -208,8 +203,6 @@ noncomputable def θ₀ : ↥(modularFunctionFieldC κ N) ≃+* ↥(modularFunct
   right_inv y := Subtype.ext ((θ κ p).apply_symm_apply (y : LaurentSeries κ))
   map_mul' x y := Subtype.ext (map_mul (θ κ p) _ _)
   map_add' x y := Subtype.ext (map_add (θ κ p) _ _)
-
-theorem coe_θ₀ (x : ↥(modularFunctionFieldC κ N)) : ((θ₀ κ p N x : ↥(modularFunctionFieldC κ N)) : LaurentSeries κ) = (θ κ p) x := rfl
 
 theorem coe_θ₀_symm (x : ↥(modularFunctionFieldC κ N)) :
     (((θ₀ κ p N).symm x : ↥(modularFunctionFieldC κ N)) : LaurentSeries κ) = (θ κ p).symm x := rfl

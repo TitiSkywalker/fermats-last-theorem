@@ -101,6 +101,4 @@ structure Seed (S : Finset ℕ) where
 
   congruent : ∀ ℓ : ℕ, ℓ ∉ S → RealizesCyclicAt L σ ℓ → ℓ ≡ 1 [MOD p ^ n]
 
-def SeedExists (S : Finset ℕ) : Prop := Nonempty (Seed ρ p n S)
-
 end TaylorWiles

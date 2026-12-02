@@ -53,10 +53,6 @@ theorem eq_of_pl_eq {w w' : HeightOneSpectrum (𝓞 ℚ)} (h : pl w = pl w') : w
 theorem exists_pl_eq (p : ℕ) (hp : p.Prime) : ∃ w : HeightOneSpectrum (𝓞 ℚ), pl w = p :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨p, hp⟩, by rw [pl, Equiv.apply_symm_apply]⟩
 
-theorem natCast_notMem_of_prime_mem {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
-    (hqw : (q : 𝓞 ℚ) ∈ w.asIdeal) : (p : 𝓞 ℚ) ∉ w.asIdeal := fun hpw =>
-  hpq ((pl_eq_of_prime_mem w hp hpw).symm.trans (pl_eq_of_prime_mem w hq hqw))
-
 theorem valued_algebraMap (q : ℚ) : Valued.v (algebraMap ℚ (Kv w) q) = w.valuation ℚ q := by
   rw [HeightOneSpectrum.algebraMap_adicCompletion]
   exact HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w q
@@ -116,10 +112,6 @@ theorem mul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hmul : ∀ x y : �
     exact h1 z' hz' c' hc' hX
   exact h2 hY
 
-theorem smul_tmul_one_eq' (q : ℚ) (m : ℍ[ℚ, a, b]) :
-    (q • m) ⊗ₜ[ℚ] (1 : Kv w) = m ⊗ₜ[ℚ] algebraMap ℚ (Kv w) q := by
-  rw [TensorProduct.smul_tmul, Algebra.algebraMap_eq_smul_one]
-
 theorem smul_tmul_one_eq (q : ℚ) (m : ℍ[ℚ, a, b]) :
     (q • m) ⊗ₜ[ℚ] (1 : Kv w) = (m ⊗ₜ[ℚ] (1 : Kv w)) * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (Kv w) q) := by
   rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, TensorProduct.smul_tmul, Algebra.algebraMap_eq_smul_one]
@@ -167,58 +159,11 @@ theorem local_of_global (Λ R : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ)
   refine hne K _ hK ?_
   rw [hq, smul_smul, mul_comm, ← smul_smul, smul_inv_smul₀ (Nat.cast_ne_zero.mpr hℓ.ne_zero)]
 
-theorem global_of_local (Λ : Submodule ℤ ℍ[ℚ, a, b])
-    (r : ℕ) (hr : r.Prime) (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓr : ℓ ≠ r)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hℓv : ((ℓ : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) (t : ℍ[ℚ, a, b])
-    (hloc : ((ℓ : ℚ)⁻¹ • t) ⊗ₜ[ℚ] (1 : Kv v) ∉ Submodule.localBox Λ v) :
-    ∀ (c : ℕ) (y : ℍ[ℚ, a, b]), y ∈ Λ → ((r ^ c : ℕ) : ℚ) • t ≠ (ℓ : ℚ) • y := by
-  intro c y hy heq
-  apply hloc
-  have hrc : ((r ^ c : ℕ) : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (pow_ne_zero c hr.ne_zero)
-  have hℓ0 : (ℓ : ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hℓ.ne_zero
-  have h1 : t = ((r ^ c : ℕ) : ℚ)⁻¹ • ((ℓ : ℚ) • y) := by rw [← heq, inv_smul_smul₀ hrc]
-  have ht : (ℓ : ℚ)⁻¹ • t = ((r ^ c : ℕ) : ℚ)⁻¹ • y := by
-    rw [h1, smul_comm ((ℓ : ℚ)⁻¹), inv_smul_smul₀ hℓ0]
-  rw [ht, smul_tmul_one_eq']
-  have hrv : ((r ^ c : ℕ) : 𝓞 ℚ) ∉ v.asIdeal := by
-    intro h
-    rw [natCast_mem_asIdeal_iff] at h
-    have h1 := (Nat.prime_dvd_prime_iff_eq (pl_prime v) hr).mp ((pl_prime v).dvd_of_dvd_pow h)
-    exact hℓr ((pl_eq_of_prime_mem v hℓ hℓv).symm.trans h1)
-  exact tmul_mem_localBox v hy (algebraMap_inv_natCast_mem_integers v hrv)
-
 end globalToLocal
 
 section density
 
 variable {a b : ℚ}
-
-theorem exists_global_of_local (R Λ' : Submodule ℤ ℍ[ℚ, a, b]) (hR : IsOrder R) (hΛ' : IsOrder Λ') (hRΛ' : R ≤ Λ')
-    (ℓ : ℕ) (hℓ : ℓ.Prime) (v : HeightOneSpectrum (𝓞 ℚ)) (hℓv : ((ℓ : ℕ) : 𝓞 ℚ) ∈ v.asIdeal)
-    (s : ℍ[ℚ, a, b]) (hs : s ⊗ₜ[ℚ] (1 : Kv v) ∈ Submodule.localBox R v)
-    (hs' : star s ⊗ₜ[ℚ] (1 : Kv v) ∈ Submodule.localBox R v)
-    (X : ℍ[ℚ, a, b] ⊗[ℚ] Kv v) (hX : X ∈ Submodule.localBox R v)
-    (hXne : (((ℓ : ℚ)⁻¹ • star s) ⊗ₜ[ℚ] (1 : Kv v)) * X * (s ⊗ₜ[ℚ] (1 : Kv v)) ∉ Submodule.localBox Λ' v) :
-    ∃ x ∈ R, ((ℓ : ℚ)⁻¹ • (star s * x * s)) ⊗ₜ[ℚ] (1 : Kv v) ∉ Submodule.localBox Λ' v := by
-  obtain ⟨z, hz, E, hE, hXeq⟩ :=
-    Submodule.exists_mem_add_one_tmul_pow_mul_of_mem_localBox R hR.fg hR.spanTop ℓ hℓ v hℓv 1 hX
-  refine ⟨z, hz, fun hmem => hXne ?_⟩
-  have hℓ0 : ((ℓ : Kv v)) ≠ 0 := natCast_ne_zero_Kv v hℓ.ne_zero
-  have hℓinv : algebraMap ℚ (Kv v) ((ℓ : ℚ)⁻¹) = ((ℓ : Kv v))⁻¹ := by rw [map_inv₀, map_natCast]
-
-  have h1 : (((ℓ : ℚ)⁻¹ • star s) ⊗ₜ[ℚ] (1 : Kv v)) * (z ⊗ₜ[ℚ] (1 : Kv v)) * (s ⊗ₜ[ℚ] (1 : Kv v)) =
-      ((ℓ : ℚ)⁻¹ • (star s * z * s)) ⊗ₜ[ℚ] (1 : Kv v) := by
-    rw [smul_tmul_one_eq', smul_tmul_one_eq', Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul,
-      mul_one, mul_one]
-
-  have h2 : (((ℓ : ℚ)⁻¹ • star s) ⊗ₜ[ℚ] (1 : Kv v)) * (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] ((ℓ : Kv v) ^ 1)) * E) *
-      (s ⊗ₜ[ℚ] (1 : Kv v)) = (star s ⊗ₜ[ℚ] (1 : Kv v)) * E * (s ⊗ₜ[ℚ] (1 : Kv v)) := by
-    rw [smul_tmul_one_eq', hℓinv, pow_one, ← mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, mul_one,
-      inv_mul_cancel₀ hℓ0]
-  rw [hXeq, mul_add, add_mul, h1, h2]
-  refine AddSubgroup.add_mem _ hmem ?_
-  exact mul_mem_localBox v hΛ'.mul_mem
-    (mul_mem_localBox v hΛ'.mul_mem (localBox_mono v hRΛ' hs') (localBox_mono v hRΛ' hE)) (localBox_mono v hRΛ' hs)
 
 end density
 
@@ -273,11 +218,6 @@ include hφ in
 theorem M_smul_tmul_one (q : ℚ) (m : ℍ[ℚ, a, b]) :
     M v φ h ((q • m) ⊗ₜ[ℚ] (1 : Kv v)) = algebraMap ℚ (Kv v) q • M v φ h (m ⊗ₜ[ℚ] (1 : Kv v)) := by
   rw [smul_tmul_one_eq, M_mul, M_one_tmul v φ hφ h, Matrix.mul_smul, Matrix.mul_one]
-
-theorem M_symm (X : Matrix (Fin 2) (Fin 2) (Kv v)) :
-    M v φ h (φ.symm ((h : Matrix (Fin 2) (Fin 2) (Kv v)) * X * ((h⁻¹ : GL (Fin 2) (Kv v)) : Matrix (Fin 2) (Fin 2) (Kv v)))) = X := by
-  simp only [M, RingEquiv.apply_symm_apply, Matrix.mul_assoc]
-  rw [Units.inv_mul, Matrix.mul_one, ← Matrix.mul_assoc, Units.inv_mul, Matrix.one_mul]
 
 theorem conjDiag_apply (ℓ : Kv v) (A : Matrix (Fin 2) (Fin 2) (Kv v)) (i j : Fin 2) :
     (Matrix.diagonal ![(1 : Kv v), ℓ⁻¹] * A * Matrix.diagonal ![(1 : Kv v), ℓ]) i j = ![(1 : Kv v), ℓ⁻¹] i * A i j * ![(1 : Kv v), ℓ] j := by

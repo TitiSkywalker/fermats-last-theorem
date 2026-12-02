@@ -43,17 +43,8 @@ lemma map_map {M : X.Modules} {U V V' : X.Opens} (i : V ⟶ U) (j : V' ⟶ V) (s
   rw [← CategoryTheory.comp_apply, ← M.presheaf.map_comp]
   rfl
 
-lemma map_congr {M : X.Modules} {U V : X.Opens} (i j : V ⟶ U) (s : Γ(M, U)) :
-    M.presheaf.map i.op s = M.presheaf.map j.op s := by
-  rw [Subsingleton.elim i j]
-
 lemma map_id' {M : X.Modules} {U : X.Opens} (i : U ⟶ U) (s : Γ(M, U)) : M.presheaf.map i.op s = s := by
   rw [Subsingleton.elim i (𝟙 U), op_id, M.presheaf.map_id]
-  rfl
-
-lemma iso_hom_inv_app_apply {M N : X.Modules} (e : M ≅ N) (U : X.Opens) (x : Γ(M, U)) :
-    e.inv.app U (e.hom.app U x) = x := by
-  rw [← CategoryTheory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app]
   rfl
 
 lemma iso_inv_hom_app_apply {M N : X.Modules} (e : M ≅ N) (U : X.Opens) (x : Γ(N, U)) :
@@ -84,9 +75,6 @@ scoped instance (U : X.Opens) : PreservesLimitsOfShape WalkingCospan (secFunctor
       (Scheme.Modules.toPresheaf X ⋙ (CategoryTheory.evaluation (Opens X)ᵒᵖ Ab.{u}).obj (op U)) :=
     @comp_preservesLimitsOfShape _ _ _ _ _ _ _ _ _ _ i1 i2
   exact @comp_preservesLimitsOfShape _ _ _ _ _ _ _ _ _ _ i12 i3
-
-lemma secFunctor_map {M N : X.Modules} (f : M ⟶ N) (U : X.Opens) (s : Γ(M, U)) :
-    (secFunctor U).map f s = f.app U s := rfl
 
 section FibreProduct
 
@@ -392,9 +380,6 @@ variable {W V₁ V₂ Z : Scheme.{u}} {i₁ : V₁ ⟶ W} {i₂ : V₂ ⟶ W} {j
 def trFun (U : W.Opens) (g : Γ(Z, j₁ ⁻¹ᵁ (i₁ ⁻¹ᵁ U))) : Γ(Z, j₂ ⁻¹ᵁ (i₂ ⁻¹ᵁ U)) :=
   Z.presheaf.map (eqToHom (preimage_eq hsq U)).op g
 
-lemma trFun_def (U : W.Opens) (g : Γ(Z, j₁ ⁻¹ᵁ (i₁ ⁻¹ᵁ U))) :
-    trFun hsq U g = Z.presheaf.map (eqToHom (preimage_eq hsq U)).op g := rfl
-
 def ψ (U : W.Opens) (s₁ : Γ(L₁, i₁ ⁻¹ᵁ U)) : Γ((Modules.pullback j₂).obj L₂, j₂ ⁻¹ᵁ (i₂ ⁻¹ᵁ U)) :=
   tr hsq _ U (φ.hom.app _ (pullbackLocalSection j₁ s₁))
 
@@ -406,10 +391,6 @@ lemma ψ_smul (U : W.Opens) (g : Γ(V₁, i₁ ⁻¹ᵁ U)) (s₁ : Γ(L₁, i�
   rw [ψ_def, ψ_def, pullbackLocalSection_smul, Scheme.Modules.Hom.app_smul, tr_def, tr_def,
     Scheme.Modules.map_smul]
   rfl
-
-lemma ψ_add (U : W.Opens) (s₁ s₁' : Γ(L₁, i₁ ⁻¹ᵁ U)) :
-    ψ hsq L₂ φ U (s₁ + s₁') = ψ hsq L₂ φ U s₁ + ψ hsq L₂ φ U s₁' := by
-  rw [ψ_def, ψ_def, ψ_def, pullbackLocalSection_add, map_add, tr_def, tr_def, tr_def, map_add]
 
 lemma ψ_map {U V : W.Opens} (hVU : V ≤ U) (s₁ : Γ(L₁, i₁ ⁻¹ᵁ U)) :
     ψ hsq L₂ φ V (L₁.presheaf.map (homOfLE (i₁.preimage_mono hVU)).op s₁) =
@@ -430,13 +411,6 @@ lemma ψ_map_of_eq' {U V : W.Opens} (hVU : V ≤ U) {s₁ : Γ(L₁, i₁ ⁻¹�
     ψ hsq L₂ φ V (L₁.presheaf.map (homOfLE (i₁.preimage_mono hVU)).op s₁) =
       pullbackLocalSection j₂ (L₂.presheaf.map (homOfLE (i₂.preimage_mono hVU)).op s₂) := by
   rw [ψ_map hsq L₂ φ hVU, h, map_homOfLE_pullbackLocalSection]
-
-lemma trFun_map {U V : W.Opens} (hVU : V ≤ U) (g : Γ(Z, j₁ ⁻¹ᵁ (i₁ ⁻¹ᵁ U))) :
-    trFun hsq V (Z.presheaf.map (homOfLE (j₁.preimage_mono (i₁.preimage_mono hVU))).op g) =
-      Z.presheaf.map (homOfLE (j₂.preimage_mono (i₂.preimage_mono hVU))).op (trFun hsq U g) := by
-  rw [trFun_def, trFun_def, ← CategoryTheory.comp_apply, ← Functor.map_comp, ← CategoryTheory.comp_apply,
-    ← Functor.map_comp]
-  rfl
 
 variable {L₂ φ}
 

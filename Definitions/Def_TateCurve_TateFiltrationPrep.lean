@@ -9,10 +9,6 @@ namespace TateCurve
 
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-theorem isometry_of_forall_nnnorm {σ : K →+* K} (h : ∀ x, ‖σ x‖₊ = ‖x‖₊) : Isometry ⇑σ :=
-  Isometry.of_dist_eq fun x y => by
-    rw [dist_eq_norm, dist_eq_norm, ← map_sub, ← coe_nnnorm, ← coe_nnnorm, h]
-
 theorem map_tsum_of_summable {ι : Type*} (σ : K →+* K) (hσ : Isometry ⇑σ) {f : ι → K}
     (hf : Summable f) : σ (∑' i, f i) = ∑' i, σ (f i) := by
   have h := hf.hasSum.map σ hσ.continuous
@@ -49,21 +45,6 @@ theorem map_s₁ (σ : K →+* K) (hσ : Isometry ⇑σ) {q : K} (hσq : σ q = 
     σ (s₁ q) = s₁ q := by
   simp only [s₁]
   exact map_coeffSum σ hσ hσq _ (summable_term _ hq)
-
-theorem map_a₄ (σ : K →+* K) (hσ : Isometry ⇑σ) {q : K} (hσq : σ q = q) (hq : ‖q‖₊ < 1) :
-    σ (a₄ q) = a₄ q := by
-  simp only [a₄, map_neg]
-  exact congrArg Neg.neg (map_coeffSum σ hσ hσq _ (summable_term _ hq))
-
-theorem map_a₆ (σ : K →+* K) (hσ : Isometry ⇑σ) {q : K} (hσq : σ q = q) (hq : ‖q‖₊ < 1) :
-    σ (a₆ q) = a₆ q := by
-  simp only [a₆, map_neg]
-  exact congrArg Neg.neg (map_coeffSum σ hσ hσq _ (summable_term _ hq))
-
-theorem map_curve (σ : K →+* K) (hσ : Isometry ⇑σ) {q : K} (hσq : σ q = q) (hq : ‖q‖₊ < 1) :
-    (curve q).map σ = curve q := by
-  ext <;>
-    simp [curve, WeierstrassCurve.map, map_a₄ σ hσ hσq hq, map_a₆ σ hσ hσq hq]
 
 theorem map_pointX (σ : K →+* K) (hσ : Isometry ⇑σ) {q u : K} (hσq : σ q = q)
     (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0) :

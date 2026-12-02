@@ -111,31 +111,6 @@ scoped instance isLocalizationAtPrime : IsLocalization.AtPrime Zl (Pl ℓ) := by
 scoped instance isDVR : IsDiscreteValuationRing Zl :=
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain ℤ (Pl_ne_bot ℓ) Zl
 
-omit hℓ in
-lemma natCast_eq_algebraMap : (ℓ : Zl) = algebraMap ℤ Zl (ℓ : ℤ) := by simp
-
-lemma maximalIdeal_eq : maximalIdeal Zl = Ideal.span {(ℓ : Zl)} := by
-  apply le_antisymm
-  · intro y hy
-    obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Pl ℓ).primeCompl y
-    have ha : a ∈ Pl ℓ := (IsLocalization.AtPrime.mk'_mem_maximal_iff Zl (Pl ℓ) a s).mp hy
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton.mp ha
-    rw [Ideal.mem_span_singleton]
-    refine ⟨IsLocalization.mk' Zl c s, ?_⟩
-    rw [natCast_eq_algebraMap, IsLocalization.mul_mk'_eq_mk'_of_mul]
-  · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, natCast_eq_algebraMap]
-    exact (IsLocalization.AtPrime.to_map_mem_maximal_iff Zl (Pl ℓ) _).mpr
-      (Ideal.mem_span_singleton_self _)
-
-lemma natCast_ne_zero : (ℓ : Zl) ≠ 0 := by
-  exact_mod_cast hℓ.out.ne_zero
-
-lemma irreducible_natCast : Irreducible (ℓ : Zl) :=
-  IsDiscreteValuationRing.irreducible_of_span_eq_maximalIdeal (ℓ : Zl) (natCast_ne_zero ℓ) (maximalIdeal_eq ℓ)
-
-lemma mem_maximalIdeal_iff_dvd {x : Zl} : x ∈ maximalIdeal Zl ↔ (ℓ : Zl) ∣ x := by
-  rw [maximalIdeal_eq, Ideal.mem_span_singleton]
-
 end ZlFacts
 
 section Points

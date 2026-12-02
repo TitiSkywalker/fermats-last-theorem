@@ -98,13 +98,6 @@ theorem exists_lift_of_isSmoothAt
   refine ⟨ψf.comp (IsScalarTower.toAlgHom R S (Localization.Away f)), fun s => ?_⟩
   rw [AlgHom.comp_apply, IsScalarTower.coe_toAlgHom', hψf, hφf]
 
-theorem exists_lift_of_smooth
-    (S : Type u) [CommRing S] [Algebra R S] [Algebra.Smooth R S]
-    (φ : S →ₐ[R] ResidueField R) :
-    ∃ ψ : S →ₐ[R] R, ∀ s, algebraMap R (ResidueField R) (ψ s) = φ s := by
-  haveI := RingHom.ker_isPrime φ
-  exact exists_lift_of_isSmoothAt S φ
-
 end HenselSmoothLift
 
 theorem solution

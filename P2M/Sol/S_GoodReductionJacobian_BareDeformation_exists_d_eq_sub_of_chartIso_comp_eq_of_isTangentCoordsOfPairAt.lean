@@ -39,39 +39,6 @@ p2m_open "GoodReductionJacobian"
 
 universe u
 
-def idx0 {X : Scheme.{u}} (K : X.OrderedAffineCover) (i : K.ι) : K.Idx 0 :=
-  ⟨fun _ => i, fun a b hab => by
-    exfalso; have ha := a.isLt; have hb := b.isLt; have := Fin.lt_def.mp hab; omega⟩
-
-theorem inter_idx0 {X : Scheme.{u}} (K : X.OrderedAffineCover) (i : K.ι) : K.inter (idx0 K i) = K.U i :=
-  le_antisymm (iInf_le _ 0) (le_iInf fun _ => le_rfl)
-
-theorem face_zero_eq {X : Scheme.{u}} (K : X.OrderedAffineCover) (s : K.Idx 1) : K.face s 0 = idx0 K (s.1 1) := by
-  apply Subtype.ext; funext x
-  have hx : x = 0 := Fin.ext (by have := x.isLt; omega)
-  subst hx
-  show s.1 (Fin.succAbove 0 0) = s.1 1
-  rfl
-
-theorem face_one_eq {X : Scheme.{u}} (K : X.OrderedAffineCover) (s : K.Idx 1) : K.face s 1 = idx0 K (s.1 0) := by
-  apply Subtype.ext; funext x
-  have hx : x = 0 := Fin.ext (by have := x.isLt; omega)
-  subst hx
-  show s.1 (Fin.succAbove 1 0) = s.1 0
-  rfl
-
-theorem res_congr_idx {R : Type u} [CommRing R] {X : Scheme.{u}} {π : X ⟶ Spec (.of R)} (F : OModulePresheaf π)
-    (K : X.OrderedAffineCover) {t t' : K.Idx 0} (e : t = t') {W : X.Opens} (h : W ≤ K.inter t) (h' : W ≤ K.inter t')
-    (b : F.cochain K 0) : F.res h (b t) = F.res h' (b t') := by
-  subst e; rfl
-
-theorem transport_iso {S X Y : Scheme.{u}} (f : X ⟶ S) (g : Y ⟶ X) {U W : X.Opens} (e : W = U)
-    (αW : (W : Scheme.{u}) ≅ W) (h2 : αW.hom ≫ W.ι ≫ f = W.ι ≫ f) (h3 : (g ∣_ W) ≫ αW.hom = g ∣_ W) :
-    ∃ αU : (U : Scheme.{u}) ≅ U, αU.hom ≫ U.ι ≫ f = U.ι ≫ f ∧ (g ∣_ U) ≫ αU.hom = g ∣_ U ∧
-      X.homOfLE e.le ≫ αU.hom = αW.hom ≫ X.homOfLE e.le := by
-  subst e
-  exact ⟨αW, h2, h3, by rw [Scheme.homOfLE_rfl, Category.id_comp, Category.comp_id]⟩
-
 theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) {U : X.Opens}
     (hU : IsAffineOpen U) :
     letI := algebraOfHom f U
@@ -130,29 +97,6 @@ theorem specMap_mk_comp_eq_of_isTangentOfPair {T' : Type u} [CommRing T'] [IsLoc
   apply RingHom.ext
   intro x
   exact x.2
-
-theorem tensorMap_eq_id_of_congr {B : Type u} [CommRing B] [IsLocalRing B] (I : Ideal B) (hI : I ≤ maximalIdeal B)
-    {C : Type u} [CommRing C] [Algebra B C] (ψ : C →ₐ[B] C)
-    (hψ : ∀ c, Ideal.Quotient.mk (I.map (algebraMap B C)) (ψ c) = Ideal.Quotient.mk (I.map (algebraMap B C)) c) :
-    Algebra.TensorProduct.map (AlgHom.id (ResidueField B) (ResidueField B)) ψ = AlgHom.id (ResidueField B) _ := by
-  apply Algebra.TensorProduct.ext'
-  intro a c
-  rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgHom.id_apply]
-  have hmem : ψ c - c ∈ I.map (algebraMap B C) := by
-    rw [← Ideal.Quotient.eq]; exact hψ c
-  have key : ∀ y ∈ I.map (algebraMap B C), a ⊗ₜ[B] y = (0 : ResidueField B ⊗[B] C) := by
-    intro y hy
-    refine Submodule.span_induction (p := fun y _ => a ⊗ₜ[B] y = (0 : ResidueField B ⊗[B] C)) ?_ ?_ ?_ ?_ hy
-    · rintro _ ⟨b, hb, rfl⟩
-      rw [Algebra.algebraMap_eq_smul_one, ← TensorProduct.smul_tmul, Algebra.smul_def, IsLocalRing.ResidueField.algebraMap_eq,
-        (IsLocalRing.residue_eq_zero_iff b).mpr (hI hb), zero_mul, TensorProduct.zero_tmul]
-    · exact TensorProduct.tmul_zero _ _
-    · intro x y _ _ hx hy; rw [TensorProduct.tmul_add, hx, hy, add_zero]
-    · intro r x _ hx
-      rw [smul_eq_mul, show a ⊗ₜ[B] (r * x) = ((1 : ResidueField B) ⊗ₜ[B] r) * (a ⊗ₜ[B] x) by
-        rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul], hx, mul_zero]
-  have : a ⊗ₜ[B] ψ c - a ⊗ₜ[B] c = 0 := by rw [← TensorProduct.tmul_sub]; exact key _ hmem
-  exact sub_eq_zero.mp this
 
 end GoodReductionJacobian.P2mChartAutos
 

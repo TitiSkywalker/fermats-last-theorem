@@ -144,25 +144,6 @@ theorem bcPhi_eq_baseChangeEq {Φ : FormalODModule p (O ⧸ pIdeal p O)} {B : Ty
   intro m
   exact baseChangeEq_baseChangeEq (residueMap ψ) (reduceMap g) rfl rfl _ m
 
-open Reindex in
-
-theorem isEtaSection_iff_genEta (ι : Zp2 p →+* O) {Φ : FormalODModule p (O ⧸ pIdeal p O)}
-    (hcΦ : IsCompl (Φ.gradedPiece (jbar ι) 0) (Φ.gradedPiece (jbar ι) 1))
-    (rΦ : (Fin 2 → ℤ_[p]) →+ (Φ.toGradedCartierModuleData (jbar ι) hcΦ).NMod)
-    {B : Type} [CommRing B] (ψ : O →+* B) (t : Rigidified p Φ B) (hOD : IsODHom (t.Φbar ψ) t.Xbar t.ρ)
-    {S : Type} [CommRing S] (g : B →+* S)
-    (hc : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g) (hcΦg : IsGradedPhiS (Φ := Φ) ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (jS ι ψ g) hc).M →+ ((t.XS g).toGradedCartierModuleData (jS ι ψ g) hc).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (jS ι ψ g) hc).IsCanonicalLMap L)
-    (i : Fin 2) (z : ((t.XS g).toGradedCartierModuleData (jS ι ψ g) hc).NMod) (v : Fin 2 → ℚ_[p]) :
-    t.IsEtaSection ι hcΦ rΦ ψ hOD g hc hcb hcΦg L hL i z v ↔
-      GenEta ι hcΦ rΦ (jS ι ψ g) (jSbar ι ψ g) (jPhiS ι ψ g) (t.XS g) (t.XbarS g) (PhibarS (Φ := Φ) ψ g)
-        (t.redC g) (t.redC_verschiebungInt g) (t.redC_endAct_varpiEnd g)
-        (rhoC ψ t hOD.1 g) (rhoC_verschiebungInt ψ t hOD.1 g) (rhoC_endAct_varpiEnd ψ t hOD g)
-        (bcPhi (Φ := Φ) ψ g) (bcPhi_verschiebungInt (Φ := Φ) ψ g) (bcPhi_endAct_varpiEnd (Φ := Φ) ψ g)
-        t.n hc hcb hcΦg L hL i z v :=
-  Iff.rfl
-
 end CerednikDrinfeld.SpecialFormal.Rigidified
 
 open _root_.CerednikDrinfeld.SpecialFormal.Rigidified _root_.P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_isEtaSection_map_iff_exists_isEtaSection_comp.CerednikDrinfeld.SpecialFormal.Rigidified CerednikDrinfeld.SpecialFormal.Rigidified.Reindex CerednikDrinfeld.FormalODModule MvFormalGroup MvFormalGroup.CartierModule CerednikDrinfeld.GradedCartierModuleData in

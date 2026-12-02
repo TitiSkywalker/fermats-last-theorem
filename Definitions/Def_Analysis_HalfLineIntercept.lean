@@ -34,27 +34,6 @@ theorem intercept_eq_of_forall_le_eq_add_mul {F : ℝ → ℂ} {μ ν : ℂ}
   rw [hs, hR R hRle]
   ring
 
-theorem eq_and_eq_of_forall_le_eq_add_mul {F : ℝ → ℂ} {μ ν μ' ν' : ℂ}
-    (h : ∃ R₀ : ℝ, ∀ R : ℝ, R₀ ≤ R → F R = (R : ℂ) * ν + μ)
-    (h' : ∃ R₀ : ℝ, ∀ R : ℝ, R₀ ≤ R → F R = (R : ℂ) * ν' + μ') : μ = μ' ∧ ν = ν' :=
-  ⟨(intercept_eq_of_forall_le_eq_add_mul h).symm.trans (intercept_eq_of_forall_le_eq_add_mul h'),
-    (slope_eq_of_forall_le_eq_add_mul h).symm.trans (slope_eq_of_forall_le_eq_add_mul h')⟩
-
-def affineExample (R : ℝ) : ℂ :=
-  if R < 5 then 37 else (R : ℂ) * 3 + 7
-
-theorem affineExample_eq (R : ℝ) (hR : 5 ≤ R) : affineExample R = (R : ℂ) * 3 + 7 := by
-  simp [affineExample, not_lt.mpr hR]
-
-theorem slope_affineExample : slope affineExample = 3 :=
-  slope_eq_of_forall_le_eq_add_mul ⟨5, affineExample_eq⟩
-
-theorem intercept_affineExample : intercept affineExample = 7 :=
-  intercept_eq_of_forall_le_eq_add_mul ⟨5, affineExample_eq⟩
-
-theorem affineExample_zero : affineExample 0 = 37 := by
-  norm_num [affineExample]
-
 end HalfLine
 
 end

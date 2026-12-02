@@ -130,16 +130,6 @@ theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] 
     have := hf (x⁻¹ * y) hy x
     rwa [mul_inv_cancel_left] at this
 
-theorem continuous_modulus_det :
-    Continuous fun g : G =>
-      ((modulus ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) : ℝ) : ℂ) := by
-  have : (fun g : G => ((modulus ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) :
-      ℝ) : ℂ)) = fun g : G => ((‖(g : Mat).det‖ : ℝ) : ℂ) := by
-    funext g
-    rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
-  rw [this]
-  exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
-
 end Kit
 
 section TI
@@ -308,8 +298,6 @@ def stab (W : G₃ → ℂ) : Subgroup G where
     have := ha (g * iotaGL a⁻¹)
     rw [mul_assoc, ← map_mul, inv_mul_cancel, map_one, mul_one] at this
     exact this.symm
-
-theorem mem_stab_iff (W : G₃ → ℂ) (k : G) : k ∈ stab p W ↔ ∀ g : G₃, W (g * iotaGL k) = W g := Iff.rfl
 
 theorem isOpen_stab {W : G₃ → ℂ}
     (hsm : ∃ Uv : Subgroup G₃, IsOpen (Uv : Set G₃) ∧ ∀ k ∈ Uv, ∀ g : G₃, W (g * k) = W g) :

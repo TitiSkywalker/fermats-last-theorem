@@ -24,12 +24,6 @@ namespace IsEquivariantPrimitive
 p2m_export "ModularCurve.Period.IsEquivariantPrimitive" "period sub_eq_period period_one period_mul periodHom"
 p2m_open "ModularCurve.Period.IsEquivariantPrimitive"
 
-theorem period_inv (hF : IsEquivariantPrimitive Γ F) (γ : Γ) :
-    hF.period γ⁻¹ = -hF.period γ := by
-  have h := hF.period_mul γ⁻¹ γ
-  rw [inv_mul_cancel, period_one] at h
-  exact eq_neg_of_add_eq_zero_left h.symm
-
 private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.period_pow (hF : IsEquivariantPrimitive Γ F) (γ : Γ) (n : ℕ) :
     hF.period (γ ^ n) = (n : ℂ) * hF.period γ := by
   induction n with
@@ -37,14 +31,6 @@ private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.period_pow (hF
   | succ n ih => rw [pow_succ, period_mul, ih]; push_cast; ring
 
 p2m_export "ModularCurve.Period.IsEquivariantPrimitive" "period_pow"
-
-theorem period_congr {F' : ℍ → ℂ} (hF : IsEquivariantPrimitive Γ F)
-    (hF' : IsEquivariantPrimitive Γ F') (c : ℂ) (h : ∀ z, F z - F' z = c) (γ : Γ) :
-    hF.period γ = hF'.period γ := by
-  rw [← hF.sub_eq_period γ UpperHalfPlane.I, ← hF'.sub_eq_period γ UpperHalfPlane.I]
-  have h1 := h ((γ : SL(2, ℤ)) • UpperHalfPlane.I)
-  have h2 := h UpperHalfPlane.I
-  linear_combination h1 - h2
 
 private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.add {F' : ℍ → ℂ} (hF : IsEquivariantPrimitive Γ F)
     (hF' : IsEquivariantPrimitive Γ F') : IsEquivariantPrimitive Γ (F + F') := by
@@ -57,15 +43,6 @@ private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.add {F' : ℍ 
 
 p2m_export "ModularCurve.Period.IsEquivariantPrimitive" "add"
 
-theorem period_add {F' : ℍ → ℂ} (hF : IsEquivariantPrimitive Γ F)
-    (hF' : IsEquivariantPrimitive Γ F') (γ : Γ) :
-    (hF.add hF').period γ = hF.period γ + hF'.period γ := by
-  rw [← (hF.add hF').sub_eq_period γ UpperHalfPlane.I]
-  have h1 := hF.sub_eq_period γ UpperHalfPlane.I
-  have h2 := hF'.sub_eq_period γ UpperHalfPlane.I
-  simp only [Pi.add_apply]
-  linear_combination h1 + h2
-
 private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.smul (a : ℂ) (hF : IsEquivariantPrimitive Γ F) :
     IsEquivariantPrimitive Γ (a • F) := by
   intro γ
@@ -75,29 +52,6 @@ private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.smul (a : ℂ)
   linear_combination a * h
 
 p2m_export "ModularCurve.Period.IsEquivariantPrimitive" "smul"
-
-theorem period_smul (a : ℂ) (hF : IsEquivariantPrimitive Γ F) (γ : Γ) :
-    (hF.smul a).period γ = a * hF.period γ := by
-  rw [← (hF.smul a).sub_eq_period γ UpperHalfPlane.I]
-  have h := hF.sub_eq_period γ UpperHalfPlane.I
-  simp only [Pi.smul_apply, smul_eq_mul]
-  linear_combination a * h
-
-theorem period_eq_zero_of_isOfFinOrder (hF : IsEquivariantPrimitive Γ F) {γ : Γ}
-    (h : IsOfFinOrder γ) : hF.period γ = 0 := by
-  have hpos : 0 < orderOf γ := h.orderOf_pos
-  have hpow := hF.period_pow γ (orderOf γ)
-  rw [pow_orderOf_eq_one, period_one] at hpow
-  exact (mul_eq_zero.mp hpow.symm).resolve_left
-    (Nat.cast_ne_zero.mpr hpos.ne')
-
-theorem period_neg_one (hF : IsEquivariantPrimitive Γ F) (h : (-1 : SL(2, ℤ)) ∈ Γ) :
-    hF.period ⟨-1, h⟩ = 0 := by
-  rw [← hF.sub_eq_period ⟨-1, h⟩ UpperHalfPlane.I]
-  have h1 : ((⟨-1, h⟩ : Γ) : SL(2, ℤ)) • UpperHalfPlane.I = UpperHalfPlane.I := by
-    show (-(1 : SL(2, ℤ))) • UpperHalfPlane.I = UpperHalfPlane.I
-    rw [ModularGroup.SL_neg_smul, one_smul]
-  rw [h1, sub_self]
 
 theorem tendsto_vadd_atImInfty (x : ℝ) :
     Tendsto (fun z : ℍ => x +ᵥ z) atImInfty atImInfty := by
@@ -110,19 +64,6 @@ private theorem const_eq_zero_of_tendsto_sub {α : Type*} {l : Filter α} [l.NeB
   have hsub : Tendsto (fun a => g a - h a) l (𝓝 (L - L)) := hg.sub hh
   rw [sub_self] at hsub
   exact tendsto_nhds_unique (tendsto_const_nhds.congr fun a => (hc a).symm) hsub
-
-theorem period_T_zpow_eq_zero (hF : IsEquivariantPrimitive Γ F) {L : ℂ}
-    (hlim : Tendsto F atImInfty (𝓝 L)) (n : ℤ) (hT : ModularGroup.T ^ n ∈ Γ) :
-    hF.period ⟨ModularGroup.T ^ n, hT⟩ = 0 := by
-  refine const_eq_zero_of_tendsto_sub
-    (g := fun z : ℍ => F (ModularGroup.T ^ n • z)) (h := F) (L := L) ?_ hlim
-    fun z => hF.sub_eq_period ⟨ModularGroup.T ^ n, hT⟩ z
-  have hfun : (fun z : ℍ => F (ModularGroup.T ^ n • z))
-      = F ∘ fun z : ℍ => ((n : ℤ) : ℝ) +ᵥ z := by
-    funext z
-    simp only [Function.comp_apply, UpperHalfPlane.modular_T_zpow_smul]
-  rw [hfun]
-  exact hlim.comp (tendsto_vadd_atImInfty ((n : ℤ) : ℝ))
 
 private theorem _root_.ModularCurve.Period.IsEquivariantPrimitive.period_conj_T_zpow_eq_zero (hF : IsEquivariantPrimitive Γ F) (δ : SL(2, ℤ)) {L : ℂ}
     (hlim : Tendsto (fun w : ℍ => F (δ • w)) atImInfty (𝓝 L)) (n : ℤ) (ε : SL(2, ℤ))
@@ -309,15 +250,6 @@ theorem parabolicConjugacyClassification : ParabolicConjugacyClassification := b
     obtain ⟨δ, n, hδ⟩ := exists_conj_T_zpow_of_trace_eq_two htrneg
     refine ⟨-1, δ, n, Or.inr rfl, ?_⟩
     rw [neg_one_mul, ← hδ, neg_neg]
-
-p2m_open_scoped "ModularCurve.Period.IsEquivariantPrimitive" in
-
-theorem IsEquivariantPrimitive.period_parabolic {Γ : Subgroup SL(2, ℤ)} {F : ℍ → ℂ}
-    (hF : IsEquivariantPrimitive Γ F)
-    (hlim : ∀ δ : SL(2, ℤ), ∃ L : ℂ, Tendsto (fun w : ℍ => F (δ • w)) atImInfty (𝓝 L))
-    (γ : Γ) (hγ : ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4) :
-    hF.period γ = 0 :=
-  hF.period_parabolic_of_classification parabolicConjugacyClassification hlim γ hγ
 
 end ModularCurve.Period
 

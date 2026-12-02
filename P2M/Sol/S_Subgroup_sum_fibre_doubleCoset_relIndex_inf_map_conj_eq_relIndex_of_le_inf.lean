@@ -226,46 +226,6 @@ theorem relIndex_eq_card_orbit (k : K) [Finite (K ⧸ K'.subgroupOf K)] :
     Subgroup.comap_map_eq_self_of_injective (Subgroup.subtype_injective _), index_stabilizer,
     ← Nat.card_coe_set_eq]
 
-omit hK in
-
-theorem card_eq_sum_card_orbits [Fintype (K ⧸ K'.subgroupOf K)]
-    [Fintype (orbitRel.Quotient (stabH H K x) (K ⧸ K'.subgroupOf K))] :
-    Fintype.card (K ⧸ K'.subgroupOf K) =
-      ∑ O : orbitRel.Quotient (stabH H K x) (K ⧸ K'.subgroupOf K), Nat.card (orbit (stabH H K x) O.out) := by
-  classical
-  rw [Fintype.card_congr (selfEquivSigmaOrbits (stabH H K x) (K ⧸ K'.subgroupOf K)), Fintype.card_sigma]
-  refine Finset.sum_congr rfl fun O _ => ?_
-  rw [Nat.card_eq_fintype_card]
-
-theorem sum_fibre_relIndex_stabH_eq_relIndex [K'.IsFiniteRelIndex K]
-    [Fintype (Fibre H K K' x)] :
-    ∑ c : Fibre H K K' x, (stabH H K' c.1.out).relIndex (stabH H K c.1.out) = K'.relIndex K := by
-  classical
-  haveI : Finite (K ⧸ K'.subgroupOf K) := Subgroup.finite_quotient_of_finiteIndex
-  haveI : Fintype (K ⧸ K'.subgroupOf K) := Fintype.ofFinite _
-  haveI : Fintype (orbitRel.Quotient (stabH H K x) (K ⧸ K'.subgroupOf K)) :=
-    Fintype.ofEquiv _ (orbitEquiv H K K' hK x).symm
-
-  rw [← Fintype.sum_equiv (orbitEquiv H K K' hK x)
-    (fun O => Nat.card (orbit (stabH H K x) O.out))
-    (fun c => (stabH H K' c.1.out).relIndex (stabH H K c.1.out)) ?_]
-  · rw [← card_eq_sum_card_orbits H K K' x, Subgroup.relIndex, Subgroup.index, Nat.card_eq_fintype_card]
-  · intro O
-    induction O using Quotient.inductionOn with
-    | h y =>
-    induction y using QuotientGroup.induction_on with
-    | H k =>
-    show Nat.card (orbit (stabH H K x)
-        (Quotient.mk (orbitRel (stabH H K x) (K ⧸ K'.subgroupOf K)) (QuotientGroup.mk k : K ⧸ K'.subgroupOf K)).out) =
-      (stabH H K' (DoubleCoset.mk H K' (x * (k : G))).out).relIndex (stabH H K (DoubleCoset.mk H K' (x * (k : G))).out)
-    obtain ⟨h₀, hh₀⟩ : ∃ h₀ : stabH H K x, h₀ • (QuotientGroup.mk k : K ⧸ K'.subgroupOf K) =
-        (Quotient.mk (orbitRel (stabH H K x) (K ⧸ K'.subgroupOf K)) (QuotientGroup.mk k : K ⧸ K'.subgroupOf K)).out :=
-      orbitRel_apply.mp (Quotient.mk_out (s := orbitRel (stabH H K x) (K ⧸ K'.subgroupOf K))
-        (QuotientGroup.mk k : K ⧸ K'.subgroupOf K))
-    rw [← hh₀, orbit_smul, ← relIndex_eq_card_orbit H K K' hK x k]
-    obtain ⟨h, k', hh, hk', he⟩ := DoubleCoset.mk_out_eq_mul H K' (x * k)
-    rw [he, relIndex_stabH_mul H K K' hK (x * k) h k' hh hk', stabH_mul_right H K x k k.2]
-
 end PartOne
 
 theorem sum_filter_card_orbit_eq_card {M α : Type*} [Group M] [MulAction M α] [Fintype α]

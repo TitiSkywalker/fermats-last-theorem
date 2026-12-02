@@ -29,17 +29,9 @@ abbrev M : Type := mixedEmbedding.mixedSpace K
 
 abbrev e : R K ≃+* M K := InfiniteAdeleRing.ringEquiv_mixedSpace K
 
-theorem e_apply_fst (x : R K) (w : {w : InfinitePlace K // w.IsReal}) :
-    (e K x).1 w = Completion.extensionEmbeddingOfIsReal w.2 (x w.1) := rfl
-
-theorem e_apply_snd (x : R K) (w : {w : InfinitePlace K // w.IsComplex}) :
-    (e K x).2 w = Completion.extensionEmbedding w.1 (x w.1) := rfl
-
 abbrev Rpi : Type := (v : InfinitePlace K) → v.Completion
 
 def ePi : Rpi K ≃+* M K := e K
-
-theorem ePi_apply (x : Rpi K) : ePi K x = e K x := rfl
 
 theorem norm_ePi (x : Rpi K) : ‖ePi K x‖ = ‖x‖ := by
   have h1 : ∀ w : {w : InfinitePlace K // w.IsReal}, ‖(ePi K x).1 w‖ = ‖x w.1‖ := fun w =>
@@ -80,12 +72,6 @@ def archIdele : (R K)ˣ →* (AdeleRing (𝓞 K) K)ˣ := Units.map (inlHom K)
 theorem archIdele_val (x : (R K)ˣ) : ((archIdele K x : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) = ((x : R K), 1) := rfl
 
 def fstUnit : (AdeleRing (𝓞 K) K)ˣ →* (R K)ˣ := Units.map (MonoidHom.fst (R K) (FiniteAdeleRing (𝓞 K) K))
-
-theorem fstUnit_val (a : (AdeleRing (𝓞 K) K)ˣ) : ((fstUnit K a : (R K)ˣ) : R K) = (a : AdeleRing (𝓞 K) K).1 := rfl
-
-theorem archIdele_fstUnit {a : (AdeleRing (𝓞 K) K)ˣ} (ha : ((a : AdeleRing (𝓞 K) K)).2 = 1) :
-    archIdele K (fstUnit K a) = a :=
-  Units.ext (Prod.ext rfl ha.symm)
 
 def sec (z : M K) : (AdeleRing (𝓞 K) K)ˣ :=
   if hz : IsUnit ((e K).symm z) then archIdele K hz.unit else 1

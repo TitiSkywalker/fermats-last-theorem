@@ -91,41 +91,6 @@ section HolRingCofinal
 variable {K₀ : Type} [Field K₀] {K : Type} [Field K] [Algebra K₀ K]
 variable {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
 
-theorem IsHolOn.comp_inclusion {S S' : Set K} (h : S' ⊆ S) {f : ↥S → K} (hf : IsHolOn K S f) :
-    IsHolOn K S' (f ∘ Set.inclusion h) := by
-  obtain ⟨r, hr, ⟨b, hb⟩, hlim⟩ := hf
-  exact ⟨r, fun k z hz => hr k z (h hz), ⟨b, fun k z => hb k (Set.inclusion h z)⟩, hlim.comp (Set.inclusion h)⟩
-
-theorem PseudoUniformizer.ϖ_ne_zero (ϖ : PseudoUniformizer K₀ K) : ϖ.ϖ ≠ 0 := by
-  intro h
-  have := ϖ.pos
-  rw [h, map_zero, Valuation.map_zero] at this
-  exact lt_irrefl _ this
-
-theorem exists_affinoid_subset_affinoid (ϖ ϖ' : PseudoUniformizer K₀ K) (n : ℕ) :
-    ∃ m : ℕ, affinoid ϖ' n ⊆ affinoid ϖ m := by
-  obtain ⟨N, hN, -⟩ := ϖ.scale (ϖ'.ϖ ^ n) (pow_ne_zero n (PseudoUniformizer.ϖ_ne_zero ϖ'))
-  rw [map_pow, Valuation.map_pow] at hN
-
-  have hinv : (Valued.v (algebraMap K₀ K ϖ'.ϖ))⁻¹ ^ n ≤ (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ N := by
-    rw [inv_pow, inv_pow]
-    exact inv_anti₀ (pow_pos ϖ.pos N) hN
-  refine ⟨N, fun z hz => ?_⟩
-  rw [mem_affinoid_iff'] at hz ⊢
-  exact ⟨hz.1.trans hinv, fun a => hN.trans (hz.2 a)⟩
-
-theorem holRing_le_holRing (ϖ ϖ' : PseudoUniformizer K₀ K) : holRing ϖ ≤ holRing ϖ' := by
-  intro f hf n
-  obtain ⟨m, hm⟩ := exists_affinoid_subset_affinoid ϖ ϖ' n
-  exact IsHolOn.comp_inclusion hm (hf m)
-
-theorem holRing_eq_holRing (ϖ ϖ' : PseudoUniformizer K₀ K) : holRing ϖ = holRing ϖ' :=
-  le_antisymm (holRing_le_holRing ϖ ϖ') (holRing_le_holRing ϖ' ϖ)
-
-theorem affinoid_zero_eq (ϖa ϖb : PseudoUniformizer K₀ K) : affinoid ϖa 0 = affinoid ϖb 0 := by
-  ext z
-  simp only [affinoid, pow_zero, Set.mem_setOf_eq]
-
 theorem v_apply_eq_of_isUnit [DecidableEq K] [IsAlgClosed K] (Q : PseudoUniformizer K₀ K) (F : ↥(holRing Q))
     (hF : IsUnit F) {w w' : K} (hw : w ∈ affinoid Q 0) (hw' : w' ∈ affinoid Q 0) :
     Valued.v ((F : ↥(upperHalfPlane K₀ K) → K) ⟨w, affinoid_subset_upperHalfPlane Q 0 hw⟩) =

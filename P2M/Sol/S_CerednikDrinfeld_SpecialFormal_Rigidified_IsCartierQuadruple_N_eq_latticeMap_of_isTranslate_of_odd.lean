@@ -57,13 +57,6 @@ theorem frobenius_pow_comp_eq (k : Type) [Field k] [CharP k p] [PerfectRing k p]
     rw [pow_succ', RingHom.mul_def, RingHom.comp_apply, ih, pow_succ', RingHom.mul_def, RingHom.comp_apply,
       WittVector.ringHom_map_frobenius_of_finite]
 
-theorem structureMap_comp_frobenius_pow_two_mul (k : Type) [Field k] [CharP k p] [PerfectRing k p]
-    (ι : Zp2 p →+* WittVector p k) {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (j : ℕ) :
-    structureMap ι (ψ.comp ((WittVector.frobenius : WittVector p k →+* WittVector p k) ^ (2 * j))) = structureMap ι ψ := by
-  refine RingHom.ext fun x => ?_
-  show ψ (((WittVector.frobenius : WittVector p k →+* WittVector p k) ^ (2 * j)) (ι x)) = ψ (ι x)
-  rw [frobenius_pow_comp_eq, frobenius_pow_two_mul_zp2]
-
 theorem structureMap_comp_frobenius_pow_two_mul_add_one (k : Type) [Field k] [CharP k p] [PerfectRing k p]
     (ι : Zp2 p →+* WittVector p k) {B : Type} [CommRing B] (ψ : WittVector p k →+* B) (j : ℕ) :
     structureMap ι (ψ.comp ((WittVector.frobenius : WittVector p k →+* WittVector p k) ^ (2 * j + 1))) =

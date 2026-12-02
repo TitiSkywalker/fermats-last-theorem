@@ -159,33 +159,6 @@ theorem tmul_one_mem_localBox {Λ : Submodule ℤ D} {z : D} (hz : z ∈ Λ) (w 
     z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w :=
   AddSubgroup.subset_closure ⟨z, hz, 1, (w.adicCompletionIntegers ℚ).one_mem, rfl⟩
 
-theorem gen_mul_mem_localBox (Λ : Submodule ℤ D)
-    (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ) (w : HOS)
-    {z : D} (hz : z ∈ Λ) {c : w.adicCompletion ℚ} (hc : c ∈ w.adicCompletionIntegers ℚ)
-    {y : D ⊗[ℚ] w.adicCompletion ℚ} (hy : y ∈ Submodule.localBox Λ w) :
-    (z ⊗ₜ[ℚ] c) * y ∈ Submodule.localBox Λ w := by
-  unfold Submodule.localBox at hy ⊢
-  refine AddSubgroup.closure_induction (p := fun y _ => (z ⊗ₜ[ℚ] c) * y ∈ _) ?_ ?_ ?_ ?_ hy
-  · rintro _ ⟨z', hz', c', hc', rfl⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul]
-    exact AddSubgroup.subset_closure ⟨z * z', hmul z z' hz hz', c * c', mul_mem hc hc', rfl⟩
-  · show z ⊗ₜ[ℚ] c * 0 ∈ _
-    rw [mul_zero]; exact AddSubgroup.zero_mem _
-  · intro x y _ _ hx hy
-    rw [mul_add]; exact AddSubgroup.add_mem _ hx hy
-  · intro x _ hx
-    convert AddSubgroup.neg_mem _ hx using 1
-    exact mul_neg (z ⊗ₜ[ℚ] c) x
-
-theorem rat_smul_eq_one_tmul_mul (w : HOS) (q : ℚ) (x : D ⊗[ℚ] w.adicCompletion ℚ) :
-    q • x = ((1 : D) ⊗ₜ[ℚ] (algebraMap ℚ (w.adicCompletion ℚ) q)) * x := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [smul_zero, mul_zero]
-  | tmul z s =>
-    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, ← Algebra.smul_def, TensorProduct.smul_tmul',
-      TensorProduct.smul_tmul]
-  | add x y hx hy => rw [smul_add, mul_add, hx, hy]
-
 variable (Λ : Submodule ℤ D) (v : HeightOneSpectrum (𝓞 ℚ))
 
 local notation "𝕂" => HeightOneSpectrum.adicCompletion ℚ v
@@ -238,19 +211,6 @@ end LocalBox
 section Quaternion
 
 variable {a b : ℚ}
-
-theorem mem_iff_forall_tmul_one_mem_localBox (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (z : ℍ[ℚ, a, b]) : z ∈ Λ ↔ ∀ w : HOS, z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w := by
-  have h1 := Submodule.ofFiniteIdele_one Λ hΛ.fg hΛ.spanTop
-  constructor
-  · intro hz w; exact tmul_one_mem_localBox hz w
-  · intro hz
-    rw [← h1, Submodule.mem_ofFiniteIdele_iff]
-    refine ⟨z ⊗ₜ[ℚ] (1 : 𝔸f), ?_, by simp⟩
-    rw [SetLike.mem_coe, Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox Λ hΛ.fg hΛ.spanTop]
-    intro w
-    rw [Submodule.finiteAdeleEvalAt_tmul]
-    exact hz w
 
 theorem finiteAdeleEvalAt_tmul_one (w : HOS) (z : ℍ[ℚ, a, b]) :
     Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w (z ⊗ₜ[ℚ] (1 : 𝔸f)) = z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) := by
@@ -326,17 +286,6 @@ theorem VN_mul (x y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) : VN v φ (x
 theorem VN_one : VN v φ 1 = 1 := by
   rw [VN, map_one, nrd_one, map_one]
 
-theorem VN_units_ne_zero (u : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : VN v φ (u : _) ≠ 0 := by
-  have h : VN v φ (u : _) * VN v φ ((u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = 1 := by
-    rw [← VN_mul, Units.mul_inv, VN_one]
-  exact left_ne_zero_of_mul_eq_one h
-
-theorem VN_units_inv (u : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-    VN v φ ((u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = (VN v φ (u : _))⁻¹ := by
-  have h : VN v φ (u : _) * VN v φ ((u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = 1 := by
-    rw [← VN_mul, Units.mul_inv, VN_one]
-  exact (eq_inv_of_mul_eq_one_right h)
-
 include hφ in
 theorem VN_one_tmul (c : v.adicCompletion ℚ) : VN v φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) = (Valued.v c) ^ 2 := by
   rw [VN, nrd_φ_one_tmul v φ hφ, map_pow]
@@ -346,11 +295,6 @@ include hφ in
 theorem VN_tmul_one {q : ℕ} [Fact q.Prime] (hvq : natGenerator v = q) (z : ℍ[ℚ, a, b]) (hz : nrd z ≠ 0) :
     VN v φ (z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ)) = WithZero.exp (-padicValRat q (nrd z)) := by
   rw [VN, nrd_φ_tmul v φ hφ, one_pow, one_mul, valued_algebraMap, valuation_eq_exp_neg_padicValRat v hvq _ hz]
-
-include hφ in
-theorem VN_one_tmul_algebraMap (r : ℚ) : VN v φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (v.adicCompletion ℚ) r) =
-    (v.valuation ℚ r) ^ 2 := by
-  rw [VN_one_tmul v φ hφ, valued_algebraMap]
 
 end RamifiedPlace
 
@@ -384,10 +328,6 @@ theorem nrd_ne_zero_of_ne_zero (ha : a < 0) (hb : b < 0) {h : ℍ[ℚ, a, b]} (h
     · exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h
   subst f0; subst f1; subst f2; subst f3
   rfl
-
-theorem natCast_tmul_one {S : Type*} [CommRing S] [Algebra ℚ S] (M : ℕ) :
-    ((M : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (1 : S)) = ((M : ℕ) : ℍ[ℚ, a, b] ⊗[ℚ] S) := by
-  rw [Algebra.TensorProduct.natCast_def]
 
 theorem star_mem_of_isOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) {t : ℍ[ℚ, a, b]}
     (ht : t ∈ Λ) : star t ∈ Λ := by

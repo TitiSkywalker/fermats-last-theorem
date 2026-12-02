@@ -32,10 +32,6 @@ def mulMor {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat
     pullback f f ⟶ A :=
   (L.mul (pullback.fst f f ≫ f) ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩).1
 
-theorem mulMor_over {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f) :
-    mulMor L ≫ f = pullback.fst f f ≫ f :=
-  (L.mul (pullback.fst f f ≫ f) ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩).2
-
 theorem mul_val_eq {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
     {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t f) :
     (L.mul t P Q).1 = pullback.lift P.1 Q.1 (by rw [P.2, Q.2]) ≫ mulMor L := by
@@ -46,15 +42,6 @@ theorem mul_val_eq {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (Com
   have := L.mul_natural _ _ _ hψ ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩
   rw [hP, hQ] at this
   rw [← this]
-  rfl
-
-theorem mul_val_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
-    (L : RelativeGroupLaw S f) {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (h : t₁ = t₂)
-    (P Q : SchemeHomOver t₁ f) (P' Q' : SchemeHomOver t₂ f) (hP : P.1 = P'.1) (hQ : Q.1 = Q'.1) :
-    (L.mul t₁ P Q).1 = (L.mul t₂ P' Q').1 := by
-  subst h
-  obtain rfl : P = P' := Subtype.ext hP
-  obtain rfl : Q = Q' := Subtype.ext hQ
   rfl
 
 theorem mulMor_comp_eq {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')

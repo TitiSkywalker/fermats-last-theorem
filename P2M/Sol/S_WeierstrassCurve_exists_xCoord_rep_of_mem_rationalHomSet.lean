@@ -17,12 +17,6 @@ variable {F : Type*} [Field F] {k : Type*} [Field k] [Algebra F k]
 noncomputable def bc (x y : k) : F[X][Y] →+* k :=
   (evalEvalRingHom x y).comp (mapRingHom (mapRingHom (algebraMap F k)))
 
-theorem evalEvalBC_eq (p : F[X][Y]) (x y : k) :
-    WeierstrassCurve.evalEvalBC k p x y = bc x y p := rfl
-
-theorem bc_apply (x y : k) (p : F[X][Y]) :
-    bc x y p = (p.map (mapRingHom (algebraMap F k))).evalEval x y := rfl
-
 section OverK
 
 variable (W' : Affine k)

@@ -216,15 +216,6 @@ theorem exists_ringHom_forall_apply_algebraMap_eq (hfin : Module.Finite ↥B (�
     (fun x => Algebra.IsIntegral.isIntegral (R := ↥B) x)
     (fun b hb => algebraMap_mem_nonZeroDivisors B H hb) ψ
 
-theorem exists_ringHom_forall_sub_algebraMap_mem (hfin : Module.Finite ↥B (↥B ⊗[ℤ] H))
-    (𝔪₀ : Ideal (↥B ⊗[ℤ] H)) [𝔪₀.IsPrime] :
-    ∃ lam : (↥B ⊗[ℤ] H) →+* ↥B, (∀ b : ↥B, lam (algebraMap ↥B (↥B ⊗[ℤ] H) b) = b) ∧
-      ∀ s : ↥B ⊗[ℤ] H, s - algebraMap ↥B (↥B ⊗[ℤ] H) (lam s) ∈ 𝔪₀ := by
-  haveI : Module.Finite ↥B (↥B ⊗[ℤ] H) := hfin
-  exact exists_ringHom_forall_sub_mem B (algebraMap ↥B (↥B ⊗[ℤ] H))
-    (fun x => Algebra.IsIntegral.isIntegral (R := ↥B) x)
-    (fun b hb => algebraMap_mem_nonZeroDivisors B H hb) 𝔪₀
-
 end Tensor
 
 section Engine

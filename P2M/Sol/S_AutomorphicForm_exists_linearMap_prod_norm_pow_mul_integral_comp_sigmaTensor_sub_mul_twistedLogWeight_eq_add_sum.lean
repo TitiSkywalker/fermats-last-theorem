@@ -36,10 +36,6 @@ noncomputable def iotaL (K L : Type) [Field K] [NumberField K] [Field L] [Number
   (AutomorphicForm.archIdentHomeomorph K L).trans
     ((NumberField.InfiniteAdeleRing.isHomeomorph_ringEquiv_mixedSpace L).homeomorph _)
 
-theorem iotaL_apply (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (y : L ⊗[K] InfiniteAdeleRing K) :
-    iotaL K L y = NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y) := rfl
-
 theorem continuous_archEval_archIdent (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
     (w' : InfinitePlace L) :
     Continuous fun y : L ⊗[K] InfiniteAdeleRing K => NumberField.AdelicLevel.archEval L w' (AutomorphicForm.archIdent K L y) := by

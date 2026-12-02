@@ -54,10 +54,6 @@ lemma hev (X : Rep.{u} k U) (u : U) (c : Rep.coind U.subtype X) :
   rw [mul_one] at this
   exact this
 
-noncomputable def evHom (X : Rep.{u} k U) : Rep.res U.subtype (Rep.coind U.subtype X) ⟶ X :=
-  Rep.ofHom ((ev U X).intertwiningMap_of_isIntertwiningMap
-    (Rep.res U.subtype (Rep.coind U.subtype X)).ρ X.ρ (fun u c => hev U X u c))
-
 variable (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
 
 noncomputable def lcU (X : Rep.{u} k U) : levelCocycles₂ r (Rep.coind U.subtype X) →ₗ[k] levelCocycles₂ (r.comp U.subtype) X :=
@@ -95,89 +91,6 @@ theorem sh2_bijective (X : Rep.{u} k U)
     funext st
     rw [coe_lcU]
     exact hcb st.1 st.2
-
-lemma coe_mapCocycles₁_ev (X : Rep.{u} k U) (c : cocycles₁ (Rep.coind U.subtype X)) :
-    (mapCocycles₁ U.subtype (evHom U X) c : U → X) = fun u : U => ((c (u : G) : Rep.coind U.subtype X) : G → X) 1 := rfl
-
-lemma isLevelConstant₁_mapCocycles₁_ev (X : Rep.{u} k U) {c : cocycles₁ (Rep.coind U.subtype X)}
-    (hc : IsLevelConstant₁ r c) : IsLevelConstant₁ (r.comp U.subtype) (mapCocycles₁ U.subtype (evHom U X) c) := by
-  rw [coe_mapCocycles₁_ev]
-  obtain ⟨F, hF, h⟩ := hc
-  exact ⟨F, hF, fun g s hs => by
-    show ((c ((g * s : U) : G) : Rep.coind U.subtype X) : G → X) 1 = ((c (g : G) : Rep.coind U.subtype X) : G → X) 1
-    rw [Subgroup.coe_mul, h (g : G) (s : G) hs]⟩
-
-lemma map_mem_continuousH1 (X : Rep.{u} k U) (x : continuousH1 r (Rep.coind U.subtype X)) :
-    (map U.subtype (evHom U X) 1).hom (x : H1 (Rep.coind U.subtype X)) ∈ continuousH1 (r.comp U.subtype) X := by
-  obtain ⟨c, hc, hx⟩ := (mem_continuousH1_iff r _ _).1 x.2
-  rw [← hx, H1π_comp_map_apply]
-  exact H1π_mem_continuousH1 _ X (isLevelConstant₁_mapCocycles₁_ev U r X hc)
-
-noncomputable def sh1 (X : Rep.{u} k U) : continuousH1 r (Rep.coind U.subtype X) →ₗ[k] continuousH1 (r.comp U.subtype) X :=
-  ((map U.subtype (evHom U X) 1).hom ∘ₗ (continuousH1 r _).subtype).codRestrict _ (map_mem_continuousH1 U r X)
-
-lemma sh1_mk (X : Rep.{u} k U) (c : cocycles₁ (Rep.coind U.subtype X)) (hc : IsLevelConstant₁ r c) :
-    sh1 U r X ⟨(H1π _).hom c, H1π_mem_continuousH1 r _ hc⟩
-      = ⟨(H1π X).hom (mapCocycles₁ U.subtype (evHom U X) c),
-          H1π_mem_continuousH1 _ X (isLevelConstant₁_mapCocycles₁_ev U r X hc)⟩ :=
-  Subtype.ext (H1π_comp_map_apply U.subtype (evHom U X) c)
-
-theorem sh1_bijective (X : Rep.{u} k U)
-    (hU : ∃ F₀ : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F₀ ∧ F₀.fixingSubgroup.comap r ≤ U) :
-    Function.Bijective (sh1 U r X) := by
-  constructor
-  · rw [injective_iff_map_eq_zero]
-    intro x hx
-    obtain ⟨c, hc, hcx⟩ := (mem_continuousH1_iff r _ _).1 x.2
-    have hx0 : x = ⟨(H1π _).hom c, H1π_mem_continuousH1 r _ hc⟩ := Subtype.ext hcx.symm
-    rw [hx0, sh1_mk U r X c hc] at hx
-    have h1 : (H1π X).hom (mapCocycles₁ U.subtype (evHom U X) c) = 0 := Subtype.ext_iff.mp hx
-    rw [H1π_eq_zero_iff, coe_mapCocycles₁_ev] at h1
-    have h2 := groupCohomology.coind_cocycles1_mem_coboundaries1_of_eval_one_mem_coboundaries1 U X c h1
-    rw [hx0]
-    apply Subtype.ext
-    show (H1π _).hom c = 0
-    rw [H1π_eq_zero_iff]
-    exact h2
-  · intro y
-    obtain ⟨b, hb, hby⟩ := (mem_continuousH1_iff _ X _).1 y.2
-    obtain ⟨c, hc, hcb⟩ := groupCohomology.exists_coind_cocycles1_isLevelConstant1_eval_one_eq r U hU X b hb
-    refine ⟨⟨(H1π _).hom c, H1π_mem_continuousH1 r _ hc⟩, ?_⟩
-    rw [sh1_mk U r X c hc]
-    apply Subtype.ext
-    show (H1π X).hom (mapCocycles₁ U.subtype (evHom U X) c) = (y : H1 X)
-    rw [← hby]
-    congr 1
-    apply cocycles₁_ext
-    intro u
-    rw [coe_mapCocycles₁_ev]
-    exact hcb u
-
-lemma coind_invariant_const (X : Rep.{u} k U) (m : (Rep.coind U.subtype X).ρ.invariants) (h : G) :
-    ((m : Rep.coind U.subtype X) : G → X) h = ((m : Rep.coind U.subtype X) : G → X) 1 := by
-  have := congrArg (fun c : Rep.coind U.subtype X => (c : G → X) 1) (m.2 h)
-  simp only at this
-  rw [coind_ρ_apply, one_mul] at this
-  exact this
-
-noncomputable def sh0 (X : Rep.{u} k U) : (Rep.coind U.subtype X).ρ.invariants →ₗ[k] X.ρ.invariants :=
-  ((ev U X) ∘ₗ (Rep.coind U.subtype X).ρ.invariants.subtype).codRestrict _ fun m u => by
-    show X.ρ u (((m : Rep.coind U.subtype X) : G → X) 1) = ((m : Rep.coind U.subtype X) : G → X) 1
-    rw [← coind_mem, coind_invariant_const]
-
-lemma coe_sh0 (X : Rep.{u} k U) (m : (Rep.coind U.subtype X).ρ.invariants) :
-    (sh0 U X m : X) = ((m : Rep.coind U.subtype X) : G → X) 1 := rfl
-
-theorem sh0_bijective (X : Rep.{u} k U) : Function.Bijective (sh0 U X) := by
-  constructor
-  · intro m m' h
-    have h1 : ((m : Rep.coind U.subtype X) : G → X) 1 = ((m' : Rep.coind U.subtype X) : G → X) 1 := by
-      rw [← coe_sh0, ← coe_sh0, h]
-    apply Subtype.ext; apply Subtype.ext; funext g
-    rw [coind_invariant_const U X m, coind_invariant_const U X m', h1]
-  · intro x
-    let c : Rep.coind U.subtype X := ⟨fun _ => (x : X), fun u h => (x.2 u).symm⟩
-    refine ⟨⟨c, fun g => Subtype.ext (funext fun h => rfl)⟩, Subtype.ext rfl⟩
 
 variable {U}
 variable {NU DU : Rep.{u} k U} {Nμ : Rep.{u} k G}

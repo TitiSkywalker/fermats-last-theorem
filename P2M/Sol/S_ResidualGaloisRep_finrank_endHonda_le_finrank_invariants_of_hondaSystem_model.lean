@@ -47,9 +47,6 @@ noncomputable def toLoc :
     (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) ≃* primeLocalGaloisGroup (pPrime p) :=
   MulEquiv.refl _
 
-theorem localAut_toLoc (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
-    ResidualGaloisRep.localAut p (toLoc p σ) = σ := rfl
-
 variable {k : Type} [Field k] (ρbar : ResidualGaloisRep k)
 
 local notation "ιp" => primeLocalToGlobal (pPrime p)
@@ -66,9 +63,6 @@ local notation "ιp" => primeLocalToGlobal (pPrime p)
     rfl
   smul_zero σ := map_zero _
   smul_add σ v w := map_add _ _ _
-
-theorem galAction_smul (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) (v : ρbar.V) :
-    (letI := galAction p ρbar; σ • v) = ρbar.ρ (ιp (toLoc p σ)) v := rfl
 
 end Galois
 
@@ -95,9 +89,6 @@ theorem precomp_comp (g g' : H₁ →ₐc[ℤ_[p]] H₁) (f : Pts p H₁) :
 noncomputable def galComp (σ : primeLocalGaloisGroup (pPrime p)) (f : Pts p H₁) : Pts p H₁ :=
   WithConv.toConv
     (((ResidualGaloisRep.localAut p σ).toAlgHom.restrictScalars ℤ_[p]).comp (WithConv.ofConv f))
-
-theorem galComp_apply (σ : primeLocalGaloisGroup (pPrime p)) (f : Pts p H₁) (h : H₁) :
-    galComp p H₁ σ f h = ResidualGaloisRep.localAut p σ (f h) := rfl
 
 theorem precomp_galComp (g : H₁ →ₐc[ℤ_[p]] H₁) (σ : primeLocalGaloisGroup (pPrime p))
     (f : Pts p H₁) : precomp p H₁ g (galComp p H₁ σ f) = galComp p H₁ σ (precomp p H₁ g f) :=

@@ -45,19 +45,10 @@ end Ws23K7pt
 
 namespace Ws23K7kit
 
-theorem moment_zero (ξ : ℝ) :
-    ∫ u : ℝ, (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) =
-      (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) := by
-  have h := LanglandsTunnell.integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv 0 ξ
-  simp only [pow_zero, one_mul, iteratedDeriv_zero] at h
-  exact h
-
 end Ws23K7kit
 
 namespace Ws25Kit
 open LanglandsTunnell.Converse.ArchR Set MeasureTheory
-
-theorem Gc_def : (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) = fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := rfl
 
 theorem deriv_Gc (η : ℝ) :
     deriv (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) η = -(2 * Real.pi * η) * (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := by
@@ -262,29 +253,6 @@ namespace Ws23K7fib
 
 open LanglandsTunnell.Converse.ArchR
 
-theorem gauss_psi (a : ℝ) {w : ℝ} (hw : w ≠ 0) :
-    ∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / w ^ 2))) : ℂ) * psi (a * x) =
-      ((|w| : ℝ) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 * w ^ 2)) : ℂ) := by
-  have hwp : 0 < |w| := abs_pos.2 hw
-  set f : ℝ → ℂ := fun x => (Real.exp (-(Real.pi * (x ^ 2 / w ^ 2))) : ℂ) * psi (a * x) with hf
-  have hpt : ∀ u : ℝ, f (|w| * u) =
-      (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * ((a * |w| : ℝ) : ℂ) * (u : ℂ)) := by
-    intro u
-    have hsq : (|w| * u) ^ 2 / w ^ 2 = u ^ 2 := by rw [mul_pow, sq_abs]; field_simp
-    have hpsi : psi (a * (|w| * u)) = Complex.exp (2 * Real.pi * Complex.I * ((a * |w| : ℝ) : ℂ) * (u : ℂ)) := by
-      rw [psi]; congr 1; push_cast; ring
-    simp only [hf, hsq, hpsi]
-  have hscaled : ∫ u : ℝ, f (|w| * u) = (Real.exp (-(Real.pi * (a * |w|) ^ 2)) : ℂ) := by
-    simp_rw [hpt]; exact Ws23K7kit.moment_zero (a * |w|)
-  have hsub := Measure.integral_comp_mul_left f |w|
-  rw [abs_inv, abs_abs, hscaled, Complex.real_smul] at hsub
-  have hne : (((|w| : ℝ)) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hwp.ne'
-  have key : ∫ x, f x = ((|w| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (a * |w|) ^ 2)) : ℂ) := by
-    rw [hsub]; push_cast; field_simp
-  rw [show (∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / w ^ 2))) : ℂ) * psi (a * x)) = ∫ x, f x from rfl, key]
-  congr 1
-  rw [mul_pow, sq_abs]; push_cast; ring
-
 theorem setIntegral_Ioi_comp_inv_mul (g : ℝ → ℂ) {c : ℝ} (hc : 0 < c) :
     ∫ y in Ioi (0 : ℝ), g y = ∫ p in Ioi (0 : ℝ), (((c * p ^ 2)⁻¹ : ℝ) : ℂ) * g ((c * p)⁻¹) := by
 
@@ -392,12 +360,6 @@ open NumberField AutomorphicForm LanglandsTunnell LanglandsTunnell.Converse Meas
 
 namespace Ws25K7fibaF
 
-theorem quasiChar_of_neg (u : ℂ) (a : ZMod 2) {y : ℝ} (hy : y < 0) :
-    ArchR.quasiChar u a y = (-1 : ℂ) ^ a.val * (((-y) : ℝ) : ℂ) ^ u := by
-  have h := Ws23K7pt.quasiChar_neg u a (-y)
-  rw [neg_neg] at h
-  rw [h, Ws23K7pt.quasiChar_pos _ _ (neg_pos.2 hy)]
-
 theorem inv_cpow_pos {x : ℝ} (hx : 0 < x) (z : ℂ) : (((x⁻¹) : ℝ) : ℂ) ^ z = (((x : ℝ) : ℂ) ^ z)⁻¹ := by
   rw [Ws23K7pt.pos_cpow (inv_pos.2 hx), Ws23K7pt.pos_cpow hx, Real.log_inv, ← Complex.exp_neg]
   congr 1; push_cast; ring
@@ -413,10 +375,6 @@ theorem div_cpow_pos {x y : ℝ} (hx : 0 < x) (hy : 0 < y) (z : ℂ) :
   rw [Ws23K7pt.pos_cpow (div_pos hx hy), Ws23K7pt.pos_cpow hx, Ws23K7pt.pos_cpow hy, Real.log_div hx.ne' hy.ne',
     ← Complex.exp_neg, ← Complex.exp_add]
   congr 1; push_cast; ring
-
-theorem quasiChar_of_neg' (u : ℂ) (a : ZMod 2) {y : ℝ} (hy : 0 < y) :
-    ArchR.quasiChar u a (-y) = (-1 : ℂ) ^ a.val * ((y : ℝ) : ℂ) ^ u := by
-  rw [Ws23K7pt.quasiChar_neg, Ws23K7pt.quasiChar_pos _ _ hy]
 
 theorem alg_pp {P₂ : RealArchParam} (D : ArchDatumR P₂) (W : ℝ → ℂ) (a : ℝ) (u₀ cP : ℂ) (a₀ sP : ZMod 2) (k : ℤ) (n : ℕ) (s : ℂ)
     (a₁ a₂ : ℝ) (ha₂ : 0 < a₂) {q p : ℝ} (hp : 0 < p) (ha₁ : 0 < a₁) (hq : 0 < q) :

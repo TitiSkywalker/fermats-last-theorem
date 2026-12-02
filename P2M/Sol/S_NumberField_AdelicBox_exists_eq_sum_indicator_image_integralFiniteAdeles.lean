@@ -15,78 +15,6 @@ namespace LatKer0
 
 open IsDedekindDomain Filter Topology
 
-theorem re_sq_of_norm_eq_one {w : ℂ} (hw : ‖w‖ = 1) : (w ^ 2).re = 2 * w.re ^ 2 - 1 := by
-  have h : w.re * w.re + w.im * w.im = 1 := by
-    rw [← Complex.normSq_apply, Complex.normSq_eq_norm_sq, hw, one_pow]
-  rw [sq, Complex.mul_re]
-  nlinarith
-
-theorem norm_le_one_of_forall_pow_mem {H : Set ℂ} (hbdd : Bornology.IsBounded H) {a : ℂ}
-    (ha : ∀ n : ℕ, a ^ (n + 1) ∈ H) : ‖a‖ ≤ 1 := by
-  by_contra h
-  rw [not_le] at h
-  obtain ⟨M, hM⟩ := hbdd.exists_norm_le
-  obtain ⟨n, hn⟩ := (tendsto_pow_atTop_atTop_of_one_lt h).eventually_gt_atTop M |>.exists
-  have h1 : ‖a‖ ^ n ≤ ‖a‖ ^ (n + 1) := pow_le_pow_right₀ h.le (Nat.le_succ n)
-  have h2 : ‖a ^ (n + 1)‖ ≤ M := hM _ (ha n)
-  rw [norm_pow] at h2
-  linarith
-
-theorem eq_one_of_forall_re_pow_two_pow_gt {a : ℂ} (ha : ‖a‖ = 1)
-    (h : ∀ n : ℕ, 1 / 2 < (a ^ (2 ^ n)).re) : a = 1 := by
-
-  set c : ℕ → ℝ := fun n => (a ^ (2 ^ n)).re with hc
-  have hnorm : ∀ n : ℕ, ‖a ^ (2 ^ n)‖ = 1 := fun n => by rw [norm_pow, ha, one_pow]
-  have hrec : ∀ n : ℕ, c (n + 1) = 2 * c n ^ 2 - 1 := fun n => by
-    simp only [hc]
-    rw [pow_succ, pow_mul, re_sq_of_norm_eq_one (hnorm n)]
-  have hc0 : c 0 = a.re := by simp [hc]
-  have hgt : ∀ n, 1 / 2 < c n := fun n => h n
-
-  by_cases hre : a.re = 1
-  · apply Complex.ext
-    · simpa using hre
-    · have : a.re * a.re + a.im * a.im = 1 := by
-        rw [← Complex.normSq_apply, Complex.normSq_eq_norm_sq, ha, one_pow]
-      rw [hre] at this
-      simpa using (by nlinarith : a.im * a.im = 0)
-
-  have hre1 : a.re < 1 := lt_of_le_of_ne (by simpa [ha] using Complex.re_le_norm a) hre
-  set δ : ℝ := 2 * (1 - a.re) with hδ
-  have hδpos : 0 < δ := by rw [hδ]; linarith
-  have hstep : ∀ n : ℕ, c n ≤ c 0 - n * δ := by
-    intro n
-    induction n with
-    | zero => simp
-    | succ n ih =>
-      have h1 : 1 / 2 < c n := hgt n
-      have h2 : c n ≤ a.re := by
-        have := ih; rw [hc0] at this
-        have : (n : ℝ) * δ ≥ 0 := by positivity
-        linarith
-      rw [hrec n, Nat.cast_succ]
-      nlinarith
-  obtain ⟨n, hn⟩ := exists_nat_gt ((c 0 - 1 / 2) / δ)
-  have h1 := hstep n
-  have h2 := hgt n
-  have h3 : (c 0 - 1 / 2) < n * δ := by rwa [div_lt_iff₀ hδpos] at hn
-  linarith
-
-theorem eq_one_of_mem {H : Set ℂ} (hmul : ∀ a ∈ H, ∀ b ∈ H, a * b ∈ H) (hinv : ∀ a ∈ H, a⁻¹ ∈ H)
-    (hbdd : Bornology.IsBounded H) (hre : ∀ a ∈ H, 1 / 2 < a.re) {a : ℂ} (ha : a ∈ H) : a = 1 := by
-  have hpow : ∀ b ∈ H, ∀ n : ℕ, b ^ (n + 1) ∈ H := fun b hb n => by
-    induction n with
-    | zero => simpa using hb
-    | succ n ih => rw [pow_succ]; exact hmul _ ih _ hb
-  have ha0 : a ≠ 0 := fun h0 => by have := hre a ha; rw [h0] at this; norm_num at this
-  have hle : ‖a‖ ≤ 1 := norm_le_one_of_forall_pow_mem hbdd (hpow a ha)
-  have hge : 1 ≤ ‖a‖ := by
-    have := norm_le_one_of_forall_pow_mem hbdd (hpow a⁻¹ (hinv a ha))
-    rwa [norm_inv, inv_le_one₀ (norm_pos_iff.mpr ha0)] at this
-  refine eq_one_of_forall_re_pow_two_pow_gt (le_antisymm hle hge) fun n => hre _ ?_
-  have := hpow a ha (2 ^ n - 1)
-  rwa [Nat.sub_add_cancel Nat.one_le_two_pow] at this
-
 variable (F : Type) [Field F] [NumberField F]
 
 private def _root_.LatKer0.dBox (d : 𝓞 F) : Set (FiniteAdeleRing (𝓞 F) F) :=
@@ -102,15 +30,6 @@ theorem mul_mem_integralFiniteAdeles (a : 𝓞 F) {z : FiniteAdeleRing (𝓞 F) 
     (hz : z ∈ integralFiniteAdeles (𝓞 F) F) :
     algebraMap F (FiniteAdeleRing (𝓞 F) F) (a : F) * z ∈ integralFiniteAdeles (𝓞 F) F := fun v =>
   mul_mem (algebraMap_mem_adicCompletionIntegers (𝓞 F) F v a) (hz v)
-
-theorem add_mem_integralFiniteAdeles {z w : FiniteAdeleRing (𝓞 F) F}
-    (hz : z ∈ integralFiniteAdeles (𝓞 F) F) (hw : w ∈ integralFiniteAdeles (𝓞 F) F) :
-    z + w ∈ integralFiniteAdeles (𝓞 F) F := fun v =>
-  add_mem (hz v) (hw v)
-
-theorem neg_mem_integralFiniteAdeles {z : FiniteAdeleRing (𝓞 F) F}
-    (hz : z ∈ integralFiniteAdeles (𝓞 F) F) : -z ∈ integralFiniteAdeles (𝓞 F) F := fun v =>
-  neg_mem (hz v)
 
 theorem isCompact_dBox (d : 𝓞 F) : IsCompact (dBox F d) :=
   (isCompact_integralFiniteAdeles F).image (continuous_const.mul continuous_id)
@@ -162,37 +81,6 @@ theorem exists_dBox_subset {U : Set (FiniteAdeleRing (𝓞 F) F)} (hU : U ∈ �
       rwa [hx0])
   exact ⟨d, hd, h⟩
 
-theorem exists_ne_zero_forall_eq_one
-    {ψf : AddChar (FiniteAdeleRing (𝓞 F) F) ℂ} (hψf : Continuous ψf) :
-    ∃ d : 𝓞 F, d ≠ 0 ∧ ∀ z ∈ integralFiniteAdeles (𝓞 F) F,
-      ψf (algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F) * z) = 1 := by
-
-  set U : Set (FiniteAdeleRing (𝓞 F) F) := {x | 1 / 2 < (ψf x).re} with hU
-  have hU0 : U ∈ 𝓝 (0 : FiniteAdeleRing (𝓞 F) F) := by
-    refine (isOpen_lt continuous_const (Complex.continuous_re.comp hψf)).mem_nhds ?_
-    show 1 / 2 < (ψf 0).re
-    rw [AddChar.map_zero_eq_one, Complex.one_re]; norm_num
-  obtain ⟨d, hd, hdU⟩ := exists_dBox_subset F hU0
-  refine ⟨d, hd, fun z hz => ?_⟩
-
-  set H : Set ℂ := ψf '' dBox F d with hH
-  have hmem : ∀ {x}, x ∈ dBox F d ↔ ∃ w ∈ integralFiniteAdeles (𝓞 F) F,
-      algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F) * w = x := fun {x} => Iff.rfl
-  refine eq_one_of_mem (H := H) ?_ ?_ ?_ ?_ ⟨_, ⟨z, hz, rfl⟩, rfl⟩
-  · rintro _ ⟨x, ⟨w₁, hw₁, rfl⟩, rfl⟩ _ ⟨y, ⟨w₂, hw₂, rfl⟩, rfl⟩
-    refine ⟨_, ⟨w₁ + w₂, add_mem_integralFiniteAdeles F hw₁ hw₂, rfl⟩, ?_⟩
-    dsimp only
-    rw [mul_add, AddChar.map_add_eq_mul]
-  · rintro _ ⟨x, ⟨w, hw, rfl⟩, rfl⟩
-    refine ⟨_, ⟨-w, neg_mem_integralFiniteAdeles F hw, rfl⟩, ?_⟩
-    dsimp only
-    rw [mul_neg]
-    apply eq_inv_of_mul_eq_one_left
-    rw [← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one]
-  · exact ((isCompact_dBox F d).image hψf).isBounded
-  · rintro _ ⟨x, hx, rfl⟩
-    exact hdU hx
-
 end LatKer0
 
 namespace LatIdx
@@ -221,14 +109,6 @@ theorem mul_apply' (x y : FiniteAdeleRing (𝓞 F) F) (v : HeightOneSpectrum (�
 theorem sub_apply' (x y : FiniteAdeleRing (𝓞 F) F) (v : HeightOneSpectrum (𝓞 F)) :
     (x - y) v = x v - y v := rfl
 
-theorem algebraMap_integer_mem (a : 𝓞 F) :
-    algebraMap F (FiniteAdeleRing (𝓞 F) F) (a : F) ∈ integralFiniteAdeles (𝓞 F) F := fun v =>
-  algebraMap_mem_adicCompletionIntegers (𝓞 F) F v a
-
-theorem mul_integer_mem (a : 𝓞 F) {z : FiniteAdeleRing (𝓞 F) F} (hz : z ∈ integralFiniteAdeles (𝓞 F) F) :
-    algebraMap F (FiniteAdeleRing (𝓞 F) F) (a : F) * z ∈ integralFiniteAdeles (𝓞 F) F := fun v =>
-  mul_mem (algebraMap_mem_adicCompletionIntegers (𝓞 F) F v a) (hz v)
-
 theorem add_mem' {z w : FiniteAdeleRing (𝓞 F) F} (hz : z ∈ integralFiniteAdeles (𝓞 F) F)
     (hw : w ∈ integralFiniteAdeles (𝓞 F) F) : z + w ∈ integralFiniteAdeles (𝓞 F) F := fun v =>
   add_mem (hz v) (hw v)
@@ -242,9 +122,6 @@ theorem dBox_sub_mem {d : 𝓞 F} {y y' : FiniteAdeleRing (𝓞 F) F} (hy : y �
   obtain ⟨w, hw, rfl⟩ := hy
   obtain ⟨w', hw', rfl⟩ := hy'
   exact ⟨w - w', sub_mem' F hw hw', by simp only [mul_sub]⟩
-
-theorem isCompact_dBox (d : 𝓞 F) : IsCompact (dBox F d) :=
-  (isCompact_integralFiniteAdeles F).image (continuous_const.mul continuous_id)
 
 variable {F}
 
@@ -274,37 +151,6 @@ theorem exists_sub_mem_dBox {d : 𝓞 F} (hd : d ≠ 0) {z : FiniteAdeleRing (�
   · show algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F) * (algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F)⁻¹
       * (z - algebraMap F (FiniteAdeleRing (𝓞 F) F) (a : F))) = z - algebraMap F (FiniteAdeleRing (𝓞 F) F) (a : F)
     rw [← mul_assoc, ← map_mul, mul_inv_cancel₀ hd', map_one, one_mul]
-
-theorem sub_mem_span_of_sub_mem_dBox {d a a' : 𝓞 F} (hd : d ≠ 0)
-    (h : algebraMap F (FiniteAdeleRing (𝓞 F) F) (a : F) - algebraMap F (FiniteAdeleRing (𝓞 F) F) (a' : F)
-      ∈ dBox F d) : a - a' ∈ Ideal.span {d} := by
-  have hd' : (d : F) ≠ 0 := RingOfIntegers.coe_ne_zero_iff.mpr hd
-  obtain ⟨w, hw, hw'⟩ := h
-  set y : F := (d : F)⁻¹ * ((a : F) - (a' : F)) with hy
-  have hwy : w = algebraMap F (FiniteAdeleRing (𝓞 F) F) y := by
-    have h1 : algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F) * w
-        = algebraMap F (FiniteAdeleRing (𝓞 F) F) ((a : F) - (a' : F)) := by rw [map_sub]; exact hw'
-    calc w = algebraMap F (FiniteAdeleRing (𝓞 F) F) ((d : F)⁻¹ * (d : F)) * w := by
-            rw [inv_mul_cancel₀ hd', map_one, one_mul]
-      _ = algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F)⁻¹ * (algebraMap F (FiniteAdeleRing (𝓞 F) F) (d : F) * w) := by
-            rw [map_mul, mul_assoc]
-      _ = algebraMap F (FiniteAdeleRing (𝓞 F) F) y := by rw [h1, ← map_mul]
-  have hyint : ∀ v : HeightOneSpectrum (𝓞 F), v.valuation F y ≤ 1 := fun v => by
-    have hv : (algebraMap F (FiniteAdeleRing (𝓞 F) F) y) v ∈ v.adicCompletionIntegers F := by
-      rw [← hwy]; exact hw v
-    rwa [HeightOneSpectrum.mem_adicCompletionIntegers,
-      show (algebraMap F (FiniteAdeleRing (𝓞 F) F) y) v = (y : v.adicCompletion F) from rfl,
-      HeightOneSpectrum.valuedAdicCompletion_eq_valuation'] at hv
-  obtain ⟨b, hb⟩ := HeightOneSpectrum.mem_integers_of_valuation_le_one F y hyint
-  rw [Ideal.mem_span_singleton']
-  refine ⟨b, RingOfIntegers.coe_injective ?_⟩
-  have hb' : (b : F) = y := hb
-  show ((b * d : 𝓞 F) : F) = ((a - a' : 𝓞 F) : F)
-  have e1 : ((b * d : 𝓞 F) : F) = (b : F) * (d : F) := by
-    simp only [RingOfIntegers.coe_eq_algebraMap, map_mul]
-  have e2 : ((a - a' : 𝓞 F) : F) = (a : F) - (a' : F) := by
-    simp only [RingOfIntegers.coe_eq_algebraMap, map_sub]
-  rw [e1, e2, hb', hy, mul_comm, ← mul_assoc, mul_inv_cancel₀ hd', one_mul]
 
 end LatIdx
 

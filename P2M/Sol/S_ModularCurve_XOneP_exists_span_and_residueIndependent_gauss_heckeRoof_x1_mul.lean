@@ -239,15 +239,6 @@ theorem red_jNum_pow (i : ℕ) :
   rw [red_apply, map_pow, ← RingHom.comp_apply (PowerSeries.map (IsLocalRing.residue A)) (PowerSeries.map (Int.castRingHom A)),
     ← PowerSeries.map_comp, RingHom.ext_int ((IsLocalRing.residue A).comp (Int.castRingHom A)) (Int.castRingHom _)]
 
-theorem map_jNum_pow_ne_zero (i : ℕ) : ((ModularCurve.jNum.map (Int.castRingHom A)) ^ i).map (IsLocalRing.residue A) ≠ 0 := by
-  rw [map_pow, ← RingHom.comp_apply (PowerSeries.map (IsLocalRing.residue A)) (PowerSeries.map (Int.castRingHom A)),
-    ← PowerSeries.map_comp, RingHom.ext_int ((IsLocalRing.residue A).comp (Int.castRingHom A)) (Int.castRingHom _)]
-  apply pow_ne_zero
-  intro h
-  have := congrArg (PowerSeries.coeff 0) h
-  rw [PowerSeries.coeff_map, PowerSeries.coeff_zero_eq_constantCoeff_apply, ModularCurve.constantCoeff_jNum, map_one, map_zero] at this
-  exact one_ne_zero this
-
 theorem map_X_pow_ne_zero [Nontrivial (IsLocalRing.ResidueField A)] (k : ℕ) : ((PowerSeries.X : PowerSeries A) ^ k).map (IsLocalRing.residue A) ≠ 0 := by
   rw [map_pow, PowerSeries.map_X]; exact pow_ne_zero _ PowerSeries.X_ne_zero
 

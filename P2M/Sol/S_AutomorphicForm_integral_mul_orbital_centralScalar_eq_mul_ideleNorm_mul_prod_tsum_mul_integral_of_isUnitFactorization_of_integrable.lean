@@ -209,16 +209,6 @@ theorem isRegularSemisimple_finComponent_gammaPrime (hu1 : (u : K) ≠ 1) (w : (
     AutomorphicForm.IsRegularSemisimple (finComponent (𝓞 K) K v (glFin (𝓞 K) K (gammaPrime K u w))) :=
   isRegularSemisimple_map _ _ (isRegularSemisimple_map _ _ (isRegularSemisimple_gammaPrime K u hu1 w))
 
-theorem glArch_gammaPrime_partAt (S : Finset (HeightOneSpectrum (𝓞 K))) (w : (AdeleRing (𝓞 K) K)ˣ) :
-    glArch (𝓞 K) K (gammaPrime K u (NumberField.Idele.partAt K S w)) = glArch (𝓞 K) K (gammaPrime K u w) := by
-  apply Units.ext
-  ext i j
-  show (((gammaPrime K u (NumberField.Idele.partAt K S w) : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
-      Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).1 =
-    (((gammaPrime K u w : GL (Fin 2) (AdeleRing (𝓞 K) K)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).1
-  rw [coe_gammaPrime, coe_gammaPrime]
-  fin_cases i <;> fin_cases j <;> simp <;> rfl
-
 theorem exists_measure_transport (v : HeightOneSpectrum (𝓞 K)) (g₀ t : GL (Fin 2) (v.adicCompletion K))
     (hZ : AutomorphicForm.localCentralizer K v g₀ = AutomorphicForm.localCentralizer K v t)
     (τ : @Measure (AutomorphicForm.localCentralizer K v g₀) (AutomorphicForm.localCentralizerBorel K v g₀))

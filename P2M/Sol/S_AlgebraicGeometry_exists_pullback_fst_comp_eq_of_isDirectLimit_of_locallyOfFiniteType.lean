@@ -153,8 +153,6 @@ abbrev spS (j : ι) : (Spec (CommRingCat.of R) : Scheme.{u}) ⟶ Spec (CommRingC
 
 theorem stageDiag_obj (X : J i) : (stageDiag φ i w).obj X = pullback (trS φ X) w := rfl
 
-theorem stageCone_pt : (stageCone φ g hR i w).pt = pullback (spS g i) w := rfl
-
 theorem stageDiag_map_fst {X Y : J i} (f : X ⟶ Y) :
     (stageDiag φ i w).map f ≫ pullback.fst (trS φ Y) w =
       pullback.fst (trS φ X) w ≫ Spec.map (CommRingCat.ofHom (φ (idx Y) (idx X) f.left.unop.le)) := by
@@ -165,11 +163,6 @@ theorem stageDiag_map_snd {X Y : J i} (f : X ⟶ Y) :
     (stageDiag φ i w).map f ≫ pullback.snd (trS φ Y) w = pullback.snd (trS φ X) w := by
   simp only [stageDiag, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
   exact pullback.lift_snd _ _ _
-
-theorem stageCone_π_app_fst (X : J i) :
-    (stageCone φ g hR i w).π.app X ≫ pullback.fst (trS φ X) w = pullback.fst (spS g i) w ≫ spS g (idx X) := by
-  simp only [stageCone, Functor.mapCone_π_app, Functor.comp_map, Over.forget_map, Over.pullback_map_left]
-  exact pullback.lift_fst _ _ _
 
 theorem stageCone_π_app_snd (X : J i) :
     (stageCone φ g hR i w).π.app X ≫ pullback.snd (trS φ X) w = pullback.snd (spS g i) w := by

@@ -79,19 +79,7 @@ theorem modulus_of_valued {x : (v.adicCompletion K)} {m : ℤ} (hx : Valued.v x 
     modulus x = (Ideal.absNorm v.asIdeal : ℝ≥0) ^ m := by
   rw [← NNReal.coe_inj, coe_modulus_of_valued v hx, NNReal.coe_zpow, NNReal.coe_natCast]
 
-theorem absNorm_pos : (0 : ℝ) < (Ideal.absNorm v.asIdeal : ℝ) := by
-  have : Ideal.absNorm v.asIdeal ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot
-  positivity
-
 theorem one_lt_absNorm : (1 : ℝ) < (Ideal.absNorm v.asIdeal : ℝ) := by
-  have h2 : 2 ≤ Ideal.absNorm v.asIdeal := by
-    have hne1 : Ideal.absNorm v.asIdeal ≠ 1 := by
-      rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
-    have hne0 : Ideal.absNorm v.asIdeal ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot
-    omega
-  exact_mod_cast h2
-
-theorem two_le_absNorm : (2 : ℝ) ≤ (Ideal.absNorm v.asIdeal : ℝ) := by
   have h2 : 2 ≤ Ideal.absNorm v.asIdeal := by
     have hne1 : Ideal.absNorm v.asIdeal ≠ 1 := by
       rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
@@ -186,94 +174,6 @@ theorem isOpen_shell (n : ℤ) : IsOpen (shell v n) :=
 
 theorem isOpen_USet : IsOpen (USet v) := by rw [← shell_zero]; exact isOpen_shell v 0
 
-theorem pairwise_disjoint_shell : Pairwise (Function.onFun Disjoint (shell v)) := by
-  intro m n hmn
-  rw [Function.onFun, Set.disjoint_left]
-  intro y hym hyn
-  simp only [shell, Set.mem_setOf_eq] at hym hyn
-  rw [hym] at hyn
-  exact hmn (by have := WithZero.exp_injective hyn; omega)
-
-theorem iUnion_shell : (⋃ n, shell v n) = Set.univ := by
-  ext y
-  simp only [Set.mem_iUnion, shell, Set.mem_setOf_eq, Set.mem_univ, iff_true]
-  have hne : Valued.v (y : (v.adicCompletion K)) ≠ 0 := (Valuation.ne_zero_iff _).mpr y.ne_zero
-  obtain ⟨m, hm⟩ : ∃ m : ℤ, Valued.v (y : (v.adicCompletion K)) = WithZero.exp m :=
-    ⟨_, (WithZero.exp_log hne).symm⟩
-  exact ⟨-m, by rw [hm, neg_neg]⟩
-
-theorem exists_valued_eq_exp (y : (v.adicCompletion K)ˣ) :
-    ∃ m : ℤ, Valued.v (y : (v.adicCompletion K)) = WithZero.exp m := by
-  have hne : Valued.v (y : (v.adicCompletion K)) ≠ 0 := (Valuation.ne_zero_iff _).mpr y.ne_zero
-  exact ⟨_, (WithZero.exp_log hne).symm⟩
-
-theorem preimage_shell (n : ℤ) :
-    (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u) ⁻¹' shell v n = USet v := by
-  ext u
-  simp only [Set.mem_preimage, shell, USet, Set.mem_setOf_eq, Units.val_mul, map_mul,
-    valued_uniformizerUnit_zpow]
-  constructor
-  · intro h
-    have hne : (WithZero.exp (-n) : WithZero (Multiplicative ℤ)) ≠ 0 := WithZero.exp_ne_zero
-    calc Valued.v (u : (v.adicCompletion K))
-        = (WithZero.exp (-n))⁻¹ * (WithZero.exp (-n) * Valued.v (u : (v.adicCompletion K))) := by
-          rw [← mul_assoc, inv_mul_cancel₀ hne, one_mul]
-      _ = 1 := by rw [h, inv_mul_cancel₀ hne]
-  · intro h
-    rw [h, mul_one]
-
-theorem mul_mem_shell (n : ℤ) {u : (v.adicCompletion K)ˣ} (hu : u ∈ USet v) :
-    uniformizerUnit K v ^ n * u ∈ shell v n := by
-  have := preimage_shell v n
-  rw [Set.ext_iff] at this
-  exact (this u).mpr hu
-
-theorem preimage_mul_left_shell (n : ℤ) {u₀ : (v.adicCompletion K)ˣ} (hu₀ : u₀ ∈ USet v) :
-    (fun y : (v.adicCompletion K)ˣ => u₀ * y) ⁻¹' shell v n = shell v n := by
-  ext y
-  have hu₀' : Valued.v (u₀ : (v.adicCompletion K)) = 1 := hu₀
-  simp only [Set.mem_preimage, shell, Set.mem_setOf_eq, Units.val_mul, map_mul, hu₀', one_mul]
-
-theorem modulus_shell {n : ℤ} {y : (v.adicCompletion K)ˣ} (hy : y ∈ shell v n) :
-    modulus (y : (v.adicCompletion K)) = (Ideal.absNorm v.asIdeal : ℝ≥0) ^ (-n) :=
-  modulus_of_valued v hy
-
-theorem modulus_uniformizer_zpow_mul {n : ℤ} {u : (v.adicCompletion K)ˣ} (hu : u ∈ USet v) :
-    modulus ((uniformizerUnit K v ^ n * u : (v.adicCompletion K)ˣ) : (v.adicCompletion K))
-      = (Ideal.absNorm v.asIdeal : ℝ≥0) ^ (-n) :=
-  modulus_shell v (n := n) (mul_mem_shell v n hu)
-
-theorem isLocallyConstant_of_forall_mul {X : Type*} (f : (v.adicCompletion K)ˣ → X)
-    (W : Set (v.adicCompletion K)ˣ) (hW : IsOpen W) (h1 : (1 : (v.adicCompletion K)ˣ) ∈ W)
-    (h : ∀ y, ∀ u ∈ W, f (y * u) = f y) : IsLocallyConstant f := by
-  rw [IsLocallyConstant.iff_eventually_eq]
-  intro y
-  have hopen : IsOpen ((fun u => y * u) '' W) := isOpenMap_mul_left y W hW
-  have hmem : y ∈ (fun u => y * u) '' W := ⟨1, h1, mul_one y⟩
-  filter_upwards [hopen.mem_nhds hmem] with z hz
-  obtain ⟨u, hu, rfl⟩ := hz
-  exact h y u hu
-
-theorem isOpen_setOf_valued_sub_one_le (k : ℤ) :
-    IsOpen {u : (v.adicCompletion K)ˣ | Valued.v ((u : v.adicCompletion K) - 1) ≤ WithZero.exp k} := by
-  have hc : Continuous fun u : (v.adicCompletion K)ˣ => (u : v.adicCompletion K) - 1 :=
-    Units.continuous_val.sub continuous_const
-  exact (isOpen_ball v k).preimage hc
-
-theorem valued_eq_one_of_valued_sub_one_lt {x : v.adicCompletion K} (hx : Valued.v (x - 1) < 1) :
-    Valued.v x = 1 := by
-  have := Valuation.map_one_add_of_lt Valued.v hx
-  rwa [show (1 : v.adicCompletion K) + (x - 1) = x by ring] at this
-
-theorem valued_sub_one_le_one_of_valued_eq_one {x : v.adicCompletion K} (hx : Valued.v x = 1) :
-    Valued.v (x - 1) ≤ 1 := by
-  refine (Valuation.map_sub Valued.v x 1).trans ?_
-  rw [hx, Valuation.map_one, max_self]
-
-theorem exists_bound_USet (f : (v.adicCompletion K)ˣ → ℂ) (hf : IsLocallyConstant f) :
-    ∃ B : ℝ, ∀ u ∈ USet v, ‖f u‖ ≤ B :=
-  (isCompact_USet v).exists_bound_of_continuousOn hf.continuous.continuousOn
-
 private theorem _root_.TorusShellSumEngine.continuous_diagOne :
     Continuous (diagOne : (v.adicCompletion K)ˣ → GL (Fin 2) (v.adicCompletion K)) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
@@ -308,47 +208,6 @@ def mulHaar : Measure (v.adicCompletion K)ˣ := Measure.comap Units.val (mulMeas
 scoped instance isHaarMeasure_mulHaar : (mulHaar v μ).IsHaarMeasure :=
   isHaarMeasure_comap_val_mulMeasure K v μ
 
-theorem mulHaar_USet_lt_top : mulHaar v μ (USet v) < ⊤ := (isCompact_USet v).measure_lt_top
-
-theorem setIntegral_shell_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℤ)
-    (f : (v.adicCompletion K)ˣ → E) :
-    ∫ y in shell v n, f y ∂(mulHaar v μ)
-      = ∫ u in USet v, f (uniformizerUnit K v ^ n * u) ∂(mulHaar v μ) := by
-  have h₁ : MeasurePreserving (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u)
-      (mulHaar v μ) (mulHaar v μ) :=
-    measurePreserving_mul_left (mulHaar v μ) _
-  have h₂ : MeasurableEmbedding (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u) :=
-    (MeasurableEquiv.mulLeft (uniformizerUnit K v ^ n)).measurableEmbedding
-  rw [← h₁.setIntegral_preimage_emb h₂ f (shell v n), preimage_shell]
-
-theorem setIntegral_shell_mul_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℤ)
-    {u₀ : (v.adicCompletion K)ˣ} (hu₀ : u₀ ∈ USet v) (f : (v.adicCompletion K)ˣ → E) :
-    ∫ y in shell v n, f (u₀ * y) ∂(mulHaar v μ) = ∫ y in shell v n, f y ∂(mulHaar v μ) := by
-  have h₁ : MeasurePreserving (fun y : (v.adicCompletion K)ˣ => u₀ * y) (mulHaar v μ) (mulHaar v μ) :=
-    measurePreserving_mul_left (mulHaar v μ) _
-  have h₂ : MeasurableEmbedding (fun y : (v.adicCompletion K)ˣ => u₀ * y) :=
-    (MeasurableEquiv.mulLeft u₀).measurableEmbedding
-  rw [← h₁.setIntegral_preimage_emb h₂ f (shell v n), preimage_mul_left_shell v n hu₀]
-
-theorem integrableOn_shell_iff {E : Type*} [NormedAddCommGroup E] (n : ℤ) (f : (v.adicCompletion K)ˣ → E) :
-    IntegrableOn f (shell v n) (mulHaar v μ) ↔
-      IntegrableOn (fun u => f (uniformizerUnit K v ^ n * u)) (USet v) (mulHaar v μ) := by
-  have h₁ : MeasurePreserving (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u)
-      (mulHaar v μ) (mulHaar v μ) :=
-    measurePreserving_mul_left (mulHaar v μ) _
-  have h₂ : MeasurableEmbedding (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u) :=
-    (MeasurableEquiv.mulLeft (uniformizerUnit K v ^ n)).measurableEmbedding
-  rw [← h₁.integrableOn_comp_preimage h₂ (f := f) (s := shell v n), preimage_shell]
-  rfl
-
-theorem integrableOn_USet_of_bound (g : (v.adicCompletion K)ˣ → ℂ) (hg : Measurable g) (R : ℝ)
-    (hR : ∀ u ∈ USet v, ‖g u‖ ≤ R) : IntegrableOn g (USet v) (mulHaar v μ) := by
-  have hfin : mulHaar v μ (USet v) < ⊤ := mulHaar_USet_lt_top v μ
-  haveI : IsFiniteMeasure ((mulHaar v μ).restrict (USet v)) := ⟨by rwa [Measure.restrict_apply_univ]⟩
-  refine Integrable.mono' (integrable_const R) hg.aestronglyMeasurable ?_
-  rw [ae_restrict_iff' (measurableSet_USet v)]
-  exact Filter.Eventually.of_forall hR
-
 end Kv
 
 theorem isAddHaarMeasure_selfDualHaarAt (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
@@ -379,24 +238,6 @@ variable {G : Type*} [Group G]
 
 abbrev cyc (W₀ : G → ℂ) : Submodule ℂ (G → ℂ) :=
   Submodule.span ℂ (Set.range fun h : G => fun g : G => W₀ (g * h))
-
-theorem translate_mem_cyc (W₀ : G → ℂ) {W : G → ℂ} (hW : W ∈ cyc W₀) (h : G) :
-    (fun g => W (g * h)) ∈ cyc W₀ := by
-  induction hW using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨h', rfl⟩ := hx
-    refine Submodule.subset_span ⟨h * h', ?_⟩
-    funext g
-    simp only [mul_assoc]
-  | zero => exact Submodule.zero_mem _
-  | add x y _ _ ihx ihy =>
-    have : (fun g => (x + y) (g * h)) = (fun g => x (g * h)) + fun g => y (g * h) := rfl
-    rw [this]
-    exact Submodule.add_mem _ ihx ihy
-  | smul a x _ ihx =>
-    have : (fun g => (a • x) (g * h)) = a • fun g => x (g * h) := rfl
-    rw [this]
-    exact Submodule.smul_mem _ a ihx
 
 theorem self_translate_mem_cyc (W₀ : G → ℂ) (h : G) : (fun g => W₀ (g * h)) ∈ cyc W₀ :=
   Submodule.subset_span ⟨h, rfl⟩
@@ -538,25 +379,6 @@ def varpi : F := algebraMap ℚ F ((natGenerator p : ℕ) : ℚ)
 theorem valued_varpi : Valued.v (varpi p) = WithZero.exp (-1 : ℤ) := by
   rw [varpi, RatIdele.valued_algebraMap_rat, RatIdele.valuation_natGenerator]
 
-theorem varpi_ne_zero : varpi p ≠ 0 := by
-  intro h
-  have := valued_varpi p
-  rw [h, Valuation.map_zero] at this
-  exact WithZero.zero_ne_coe this
-
-theorem valued_varpi_zpow (m : ℤ) : Valued.v (varpi p ^ m) = WithZero.exp (-m) := by
-  rw [map_zpow₀, valued_varpi, ← WithZero.exp_zsmul]
-  congr 1
-  simp
-
-theorem valued_varpi_pow (n : ℕ) : Valued.v (varpi p ^ n) = WithZero.exp (-(n : ℤ)) := by
-  rw [← zpow_natCast, valued_varpi_zpow]
-
-theorem natCast_natGenerator : ((natGenerator p : ℕ) : F) = varpi p := by
-  rw [varpi, map_natCast]
-
-theorem primesEquiv_val : ((primesEquiv p : Nat.Primes) : ℕ) = natGenerator p := rfl
-
 theorem psiLocal_eq_one_iff (s : F) :
     NumberField.StandardAddChar.psiLocal ℚ p s = 1 ↔ Valued.v s ≤ 1 := by
   haveI : Fact (primesEquiv p : Nat.Primes).1.Prime := ⟨(primesEquiv p).2⟩
@@ -626,24 +448,6 @@ theorem exists_ball_subset_of_mem_nhds {x₀ : F} {s : Set F} (hs : s ∈ 𝓝 x
   have : -m ≤ ((-m).toNat : ℤ) := Int.self_le_toNat (-m)
   push_cast
   omega
-
-theorem exists_ball_subset_of_mem_nhds_units {s : Set Fˣ} (hs : s ∈ 𝓝 (1 : Fˣ)) :
-    ∃ n : ℕ, ∀ u : Fˣ, Valued.v ((u : F) - 1) ≤ WithZero.exp (-(n : ℤ)) → u ∈ s := by
-  rw [Units.isEmbedding_val₀.isInducing.nhds_eq_comap, Filter.mem_comap] at hs
-  obtain ⟨t, ht, hts⟩ := hs
-  rw [Units.val_one] at ht
-  obtain ⟨n, hn⟩ := exists_ball_subset_of_mem_nhds p ht
-  exact ⟨n, fun u hu => hts (hn u hu)⟩
-
-theorem valued_eq_one_of_valued_sub_one_lt {x : F} (hx : Valued.v (x - 1) < 1) : Valued.v x = 1 := by
-  have := Valuation.map_one_add_of_lt Valued.v hx
-  rwa [show (1 : F) + (x - 1) = x by ring] at this
-
-theorem exp_neg_natCast_lt_one {n : ℕ} (hn : 1 ≤ n) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) < 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-
-theorem exp_neg_natCast_le_one (n : ℕ) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) ≤ 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
 
 end Local
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_le_setIntegral_localLevelOne_dualJacquet_mul_partner_mul_eq_zero_of_dualTorusZeta_polynomial.TorusShellSumEngine"
@@ -747,12 +551,6 @@ theorem isLocallyConstant_of_rightSmooth {X : Type*} (A : G₂ → X)
   obtain ⟨u, hu, rfl⟩ := hz
   exact hU u hu g
 
-theorem diagZ_eq_diagOne (x : F) (hx : x ≠ 0) (n : ℤ) : diagZ x hx n = diagOne ((Units.mk0 x hx) ^ n) := by
-  apply Units.ext
-  change (!![x ^ n, 0; 0, 1] : Matrix (Fin 2) (Fin 2) F) = Matrix.diagonal ![(((Units.mk0 x hx) ^ n : Fˣ) : F), 1]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, Units.val_zpow_eq_zpow_val]
-
 end K0
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_le_setIntegral_localLevelOne_dualJacquet_mul_partner_mul_eq_zero_of_dualTorusZeta_polynomial.TorusShellSumEngine"
 
@@ -783,10 +581,6 @@ theorem scal_mul_comm (z : Fˣ) (g : G) : scal z * g = g * scal z := by
   rw [coe_scal]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal] <;> ring
-
-theorem transposeInvN_scal (z : Fˣ) : transposeInvN (Fin 2) (scal z) = scal z⁻¹ := by
-  refine Units.ext ?_
-  rw [coe_transposeInvN, ← map_inv, coe_scal, Matrix.diagonal_transpose]
 
 theorem transposeInvN_diagOne (y : Fˣ) : transposeInvN (Fin 2) (diagOne y : G) = diagOne y⁻¹ := by
   refine Units.ext ?_

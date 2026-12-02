@@ -78,14 +78,6 @@ noncomputable def jmap : N →+* R := ι.toRingHom.comp (algebraMap N (AdicCompl
 omit [IsNoetherianRing N] [IsLocalRing R] in
 theorem jmap_apply (x : N) : jmap ι x = ι (algebraMap N _ x) := rfl
 
-omit [IsLocalRing R] in
-theorem jmap_injective : Function.Injective (jmap ι) := by
-  intro a b hab
-  rw [jmap_apply, jmap_apply] at hab
-  have h := ι.injective hab
-  rw [AdicCompletion.algebraMap_apply, AdicCompletion.algebraMap_apply] at h
-  exact AdicCompletion.of_injective (maximalIdeal N) N h
-
 omit [IsNoetherianRing N] [IsLocalRing R] in
 
 theorem not_isUnit_jmap {m : N} (hm : m ∈ maximalIdeal N) : ¬ IsUnit (jmap ι m) := by
@@ -139,18 +131,6 @@ theorem map_maximalIdeal_eq : (maximalIdeal N).map (jmap ι) = maximalIdeal R :=
 theorem exists_sub_jmap_mem_maximalIdeal (r : R) : ∃ a : N, r - jmap ι a ∈ maximalIdeal R := by
   obtain ⟨a, ha⟩ := exists_sub_jmap_mem ι r
   exact ⟨a, map_maximalIdeal_le ι ha⟩
-
-omit [IsNoetherianRing N] in
-
-theorem comap_maximalIdeal_eq : (maximalIdeal R).comap (jmap ι) = maximalIdeal N := by
-  refine le_antisymm ?_ ?_
-  · intro a ha
-    rw [Ideal.mem_comap] at ha
-    rw [IsLocalRing.mem_maximalIdeal]
-    intro hu
-    exact (IsLocalRing.mem_maximalIdeal _).mp ha (hu.map _)
-  · rw [← Ideal.map_le_iff_le_comap]
-    exact map_maximalIdeal_le ι
 
 end Frame
 

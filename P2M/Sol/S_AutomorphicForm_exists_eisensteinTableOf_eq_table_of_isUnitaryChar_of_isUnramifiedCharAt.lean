@@ -55,9 +55,6 @@ theorem idl_snd_of_ne (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)
   show ((localUnit (𝓞 K) K v t : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) w = 1
   exact localUnit_apply_of_ne (𝓞 K) K v t hw
 
-theorem localChar_eq_idl (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : HeightOneSpectrum (𝓞 K))
-    (t : (v.adicCompletion K)ˣ) : TateGlobal.localChar χ v t = χ (idl K v t) := rfl
-
 theorem distribHaarChar_idl_of_valued_eq_one (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ)
     (ht : Valued.v (t : v.adicCompletion K) = 1) :
     ((distribHaarChar (AdeleRing (𝓞 K) K) (idl K v t) : ℝ≥0) : ℝ) = 1 := by

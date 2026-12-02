@@ -119,10 +119,6 @@ theorem nonempty_pkg (hqN : ¬ q ∣ N) (hA : A.LiesOverPrime q) : Nonempty (Pkg
 
 variable {N q A}
 
-theorem Pkg.inertia_toric (𝒟 : Pkg N q A) (m : ℕ) : ∀ σ ∈ A.inertiaSubgroupIn ℚ,
-    ∀ x ∈ 𝒟.toric m, σ • x = x := fun σ hσ x hx =>
-  (mem_inertiaInvariants.mp (𝒟.fin_inertia m x (𝒟.toric_le_fin m hx))) σ hσ
-
 theorem galois_nsmul_comm {M : ℕ} (σ : Γ) (k : ℕ) (x : JZero M) : σ • (k • x) = k • (σ • x) :=
   map_nsmul (DistribSMul.toAddMonoidHom (JZero M) σ) k x
 
@@ -144,18 +140,6 @@ section Span
 
 variable {K V : Type} [CommRing K] [AddCommGroup V] [Module K V]
 
-theorem end_eq_id_on_span (g : Module.End K V) {s : Set V}
-    (h : ∀ v ∈ s, g v = v) {v : V} (hv : v ∈ Submodule.span K s) : g v = v := by
-  have hle : Submodule.span K s ≤ LinearMap.eqLocus g LinearMap.id :=
-    Submodule.span_le.mpr fun x hx => h x hx
-  exact hle hv
-
-theorem end_eq_end_on_span (g g' : Module.End K V) {s : Set V}
-    (h : ∀ v ∈ s, g v = g' v) {v : V} (hv : v ∈ Submodule.span K s) : g v = g' v := by
-  have hle : Submodule.span K s ≤ LinearMap.eqLocus g g' :=
-    Submodule.span_le.mpr fun x hx => h x hx
-  exact hle hv
-
 theorem end_comp_self_eq_smul_on_span (g : Module.End K V) (c : K) {s : Set V}
     (h : ∀ v ∈ s, g (g v) = c • v) {v : V} (hv : v ∈ Submodule.span K s) :
     g (g v) = c • v := by
@@ -163,17 +147,6 @@ theorem end_comp_self_eq_smul_on_span (g : Module.End K V) (c : K) {s : Set V}
     Submodule.span_le.mpr fun x hx => by
       simpa [LinearMap.comp_apply, LinearMap.smul_apply] using h x hx
   simpa [LinearMap.comp_apply, LinearMap.smul_apply] using hle hv
-
-theorem end_sub_id_mem_span_of_span_eq_top (g : Module.End K V) {s s₀ : Set V}
-    (hTop : Submodule.span K s = ⊤)
-    (h : ∀ v ∈ s, g v - v ∈ Submodule.span K s₀) (v : V) :
-    g v - v ∈ Submodule.span K s₀ := by
-  have hle : Submodule.span K s ≤
-      Submodule.comap (g - LinearMap.id) (Submodule.span K s₀) :=
-    Submodule.span_le.mpr fun x hx => by
-      simpa [LinearMap.sub_apply] using h x hx
-  have hv : v ∈ Submodule.span K s := by rw [hTop]; exact Submodule.mem_top
-  simpa [LinearMap.sub_apply] using hle hv
 
 end Span
 
@@ -190,43 +163,6 @@ def tensorUnitG : M →+ T ⊗[S] (S ⊗[R] M) :=
 @[scoped simp] theorem tensorUnitG_apply (m : M) :
     (tensorUnitG (T := T) (S := S) (R := R) m) = (1 : T) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] m) :=
   rfl
-
-theorem one_tmul_mem_span_range_tensorUnitG (y : S ⊗[R] M) :
-    (1 : T) ⊗ₜ[S] y ∈
-      Submodule.span T (Set.range (tensorUnitG (T := T) (S := S) (R := R) (M := M))) := by
-  induction y using TensorProduct.induction_on with
-  | zero =>
-    rw [TensorProduct.tmul_zero]
-    exact Submodule.zero_mem _
-  | add w₁ w₂ hw₁ hw₂ =>
-    rw [TensorProduct.tmul_add]
-    exact Submodule.add_mem _ hw₁ hw₂
-  | tmul a x =>
-    have h1 : a ⊗ₜ[R] x = a • ((1 : S) ⊗ₜ[R] x) := by
-      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    have h2 : (1 : T) ⊗ₜ[S] (a • ((1 : S) ⊗ₜ[R] x))
-        = (a • (1 : T)) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] x) :=
-      (TensorProduct.smul_tmul a (1 : T) ((1 : S) ⊗ₜ[R] x)).symm
-    have h3 : (a • (1 : T)) = algebraMap S T a := by
-      rw [Algebra.smul_def, mul_one]
-    have h4 : (algebraMap S T a) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] x)
-        = algebraMap S T a • (((1 : T)) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] x)) := by
-      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    rw [h1, h2, h3, h4]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, rfl⟩)
-
-theorem span_range_tensorUnitG_eq_top :
-    Submodule.span T (Set.range (tensorUnitG (T := T) (S := S) (R := R) (M := M))) = ⊤ := by
-  rw [Submodule.eq_top_iff']
-  intro v
-  induction v using TensorProduct.induction_on with
-  | zero => exact Submodule.zero_mem _
-  | add v w hv hw => exact Submodule.add_mem _ hv hw
-  | tmul c w =>
-    have hc : c ⊗ₜ[S] w = c • ((1 : T) ⊗ₜ[S] w) := by
-      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    rw [hc]
-    exact Submodule.smul_mem _ _ (one_tmul_mem_span_range_tensorUnitG w)
 
 end TensorSpan
 
@@ -251,10 +187,6 @@ theorem mem_tateToric_iff {x : ↥(ModularCurve.TateModule lam (JZero (N * q)))}
     x ∈ tateToric lam D ↔ ∀ n : ℕ, (x : ℕ → JZero (N * q)) n ∈ D.toric (lam ^ n) :=
   Iff.rfl
 
-theorem apply_nsmul_eq_zero (x : ↥(ModularCurve.TateModule lam (JZero (N * q)))) (n : ℕ) :
-    lam ^ n • (x : ℕ → JZero (N * q)) n = 0 :=
-  ModularCurve.TateModule.pow_smul_apply x.2 n
-
 def galSmul (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
     (x : ↥(ModularCurve.TateModule lam (JZero (N * q)))) : ↥(ModularCurve.TateModule lam (JZero (N * q))) :=
   ⟨σ • (x : ℕ → JZero (N * q)), ModularCurve.TateModule.smul_mem σ x.2⟩
@@ -263,35 +195,6 @@ def galSmul (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
     (x : ↥(ModularCurve.TateModule lam (JZero (N * q)))) :
     (galSmul lam σ x : ℕ → JZero (N * q)) = σ • (x : ℕ → JZero (N * q)) :=
   rfl
-
-theorem galSmul_eq_self_of_mem_tateToric
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.inertiaSubgroupIn ℚ)
-    {x : ↥(ModularCurve.TateModule lam (JZero (N * q)))} (hx : x ∈ tateToric lam D) :
-    galSmul lam σ x = x := by
-  refine Subtype.ext (funext fun n => ?_)
-  have := D.inertia_toric (lam ^ n) σ hσ _ ((mem_tateToric_iff lam D).mp hx n)
-  simpa using this
-
-theorem galSmul_sub_self_mem_tateToric
-    [Fact lam.Prime] (hlq : lam ≠ q)
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.inertiaSubgroupIn ℚ)
-    (x : ↥(ModularCurve.TateModule lam (JZero (N * q)))) :
-    galSmul lam σ x - x ∈ tateToric lam D := by
-  refine (mem_tateToric_iff lam D).mpr fun n => ?_
-  have hcop : (lam ^ n).Coprime q :=
-    Nat.Coprime.pow_left _ ((Nat.coprime_primes Fact.out Fact.out).mpr hlq)
-  have h := D.inertia_unipotent (lam ^ n) hcop σ hσ _ (apply_nsmul_eq_zero lam x n)
-  simpa using h
-
-theorem galSmul_eq_nsmul_heckeGen_smul_of_isFrobeniusAt
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : A.IsFrobeniusAt σ q)
-    {x : ↥(ModularCurve.TateModule lam (JZero (N * q)))} (hx : x ∈ tateToric lam D) :
-    galSmul lam σ x = q • ((heckeGen ⟨q, Fact.out⟩ • x : ↥(ModularCurve.TateModule lam (JZero (N * q))))) := by
-  refine Subtype.ext (funext fun n => ?_)
-  have h := D.toric_frobU (lam ^ n) σ hσ _ ((mem_tateToric_iff lam D).mp hx n)
-  calc (galSmul lam σ x : ℕ → JZero (N * q)) n = σ • (x : ℕ → JZero (N * q)) n := rfl
-    _ = q • (heckeGen ⟨q, Fact.out⟩ • (x : ℕ → JZero (N * q)) n) := h
-    _ = _ := rfl
 
 theorem galSmul_galSmul_eq_nsmul_of_isFrobeniusAt
     {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : A.IsFrobeniusAt σ q)
@@ -329,10 +232,6 @@ def tensorUnit : ↥(ModularCurve.TateModule lam (JZero (N * q))) →+
 
 variable (D : Ws24RamPlane.Pkg N q A)
 
-theorem span_range_tensorUnit_eq_top :
-    Submodule.span K (Set.range (tensorUnit (N := N) (q := q) lam O'' K)) = ⊤ :=
-  span_range_tensorUnitG_eq_top
-
 def vToric : Submodule K (K ⊗[O''] (O'' ⊗[ℤ_[lam]] ↥(ModularCurve.TateModule lam (JZero (N * q))))) :=
   Submodule.span K (tensorUnit lam O'' K '' (tateToric lam D : Set ↥(ModularCurve.TateModule lam (JZero (N * q)))))
 
@@ -358,35 +257,6 @@ theorem baseChange_tensorUnit (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicCl
       = (1 : K) ⊗ₜ[O''] ((1 : O'') ⊗ₜ[ℤ_[lam]] (galSmul lam σ x))
   rw [LinearMap.baseChange_tmul]
   rw [hρ σ x (galSmul lam σ x) rfl (1 : O'')]
-
-include hρ in
-
-theorem baseChange_eq_self_of_mem_vToric
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.inertiaSubgroupIn ℚ)
-    {v : K ⊗[O''] (O'' ⊗[ℤ_[lam]] ↥(ModularCurve.TateModule lam (JZero (N * q))))}
-    (hv : v ∈ vToric lam O'' K D) :
-    (ρM σ).baseChange K v = v := by
-  refine end_eq_id_on_span ((ρM σ).baseChange K) (fun w hw => ?_) hv
-  obtain ⟨x, hx, rfl⟩ := hw
-  rw [baseChange_tensorUnit lam O'' K ρM hρ σ x,
-    galSmul_eq_self_of_mem_tateToric lam D hσ hx]
-
-include hρ in
-
-theorem baseChange_sub_self_mem_vToric
-    (hlq : lam ≠ q)
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.inertiaSubgroupIn ℚ)
-    (v : K ⊗[O''] (O'' ⊗[ℤ_[lam]] ↥(ModularCurve.TateModule lam (JZero (N * q))))) :
-    (ρM σ).baseChange K v - v ∈ vToric lam O'' K D := by
-  refine end_sub_id_mem_span_of_span_eq_top ((ρM σ).baseChange K)
-    (span_range_tensorUnit_eq_top lam O'' K) (fun w hw => ?_) v
-  exact Set.mem_range.mp hw |>.elim fun x hxw =>
-    Eq.mp (congrArg (fun z => (ρM σ).baseChange K z - z ∈ vToric lam O'' K D) hxw)
-      (Eq.mp (congrArg (fun z => z - tensorUnit lam O'' K x ∈ vToric lam O'' K D)
-          (baseChange_tensorUnit lam O'' K ρM hρ σ x).symm)
-        (Eq.mp (congrArg (fun z => z ∈ vToric lam O'' K D)
-            (map_sub (tensorUnit lam O'' K (N := N) (q := q)) (galSmul lam σ x) x))
-          (tensorUnit_mem_vToric lam O'' K D (galSmul_sub_self_mem_tateToric lam D hlq hσ x))))
 
 include hρ in
 
@@ -419,42 +289,6 @@ theorem baseChange_baseChange_eq_smul_of_mem_vToric
 variable (TM : HeckeAlg →+* Module.End O'' (O'' ⊗[ℤ_[lam]] ↥(ModularCurve.TateModule lam (JZero (N * q)))))
   (hT : ∀ (t : HeckeAlg) (a : O'') (x : ↥(ModularCurve.TateModule lam (JZero (N * q)))),
     TM t (a ⊗ₜ[ℤ_[lam]] x) = a ⊗ₜ[ℤ_[lam]] (t • x))
-
-include hT in
-
-theorem baseChange_TM_tensorUnit (t : HeckeAlg) (x : ↥(ModularCurve.TateModule lam (JZero (N * q)))) :
-    (TM t).baseChange K (tensorUnit lam O'' K x) = tensorUnit lam O'' K (t • x) := by
-  show (TM t).baseChange K ((1 : K) ⊗ₜ[O''] ((1 : O'') ⊗ₜ[ℤ_[lam]] x))
-      = (1 : K) ⊗ₜ[O''] ((1 : O'') ⊗ₜ[ℤ_[lam]] (t • x))
-  rw [LinearMap.baseChange_tmul, hT t (1 : O'') x]
-
-set_option maxSynthPendingDepth 3 in
-include hρ hT in
-
-theorem baseChange_tensorUnit_eq_smul_of_isFrobeniusAt
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : A.IsFrobeniusAt σ q)
-    {x : ↥(ModularCurve.TateModule lam (JZero (N * q)))} (hx : x ∈ tateToric lam D) :
-    (ρM σ).baseChange K (tensorUnit lam O'' K x)
-      = (q : K) • (TM (heckeGen ⟨q, Fact.out⟩)).baseChange K (tensorUnit lam O'' K x) := by
-  exact (baseChange_tensorUnit lam O'' K ρM hρ σ x).trans
-    ((congrArg (fun y => tensorUnit lam O'' K y)
-        (galSmul_eq_nsmul_heckeGen_smul_of_isFrobeniusAt lam D hσ hx)).trans
-      ((map_nsmul (tensorUnit lam O'' K (N := N) (q := q)) q _).trans
-        ((Nat.cast_smul_eq_nsmul K q (tensorUnit lam O'' K _)).symm.trans
-          (congrArg (fun z => (q : K) • z) (baseChange_TM_tensorUnit lam O'' K TM hT _ x).symm))))
-
-set_option maxSynthPendingDepth 3 in
-include hρ hT in
-
-theorem baseChange_eq_smul_of_mem_vToric
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : A.IsFrobeniusAt σ q)
-    {v : K ⊗[O''] (O'' ⊗[ℤ_[lam]] ↥(ModularCurve.TateModule lam (JZero (N * q))))}
-    (hv : v ∈ vToric lam O'' K D) :
-    (ρM σ).baseChange K v = (q : K) • (TM (heckeGen ⟨q, Fact.out⟩)).baseChange K v := by
-  refine end_eq_end_on_span ((ρM σ).baseChange K)
-    ((q : K) • (TM (heckeGen ⟨q, Fact.out⟩)).baseChange K) (fun w hw => ?_) hv
-  obtain ⟨x, hx, rfl⟩ := hw
-  exact baseChange_tensorUnit_eq_smul_of_isFrobeniusAt lam O'' K D ρM hρ TM hT hσ hx
 
 end Rho
 

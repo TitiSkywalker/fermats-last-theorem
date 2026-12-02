@@ -143,10 +143,6 @@ def splitEquiv : GL n (AdeleRing (𝓞 K) K) ≃ₜ* GL n (InfiniteAdeleRing K) 
     continuous_toFun := continuous_fwd n K
     continuous_invFun := continuous_bwd n K }
 
-theorem splitEquiv_apply (x : GL n (AdeleRing (𝓞 K) K)) :
-    splitEquiv n K x = (Matrix.GeneralLinearGroup.map (adeleArch (𝓞 K) K) x,
-      Matrix.GeneralLinearGroup.map (adeleFin (𝓞 K) K) x) := rfl
-
 end Split
 
 section Main

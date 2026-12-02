@@ -56,18 +56,6 @@ theorem valued_zpow (ϖ : Fˣ) (hϖ : Valued.v (ϖ : F) = WithZero.exp (-1 : ℤ
   congr 1
   ring
 
-theorem ball_eq_setOf_le_valued {k : ℤ} {t : F} (hvt : Valued.v t = WithZero.exp k) :
-    ball p k = {y : F | Valued.v y ≤ Valued.v t} := by
-  rw [hvt]; rfl
-
-theorem isClosed_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsClosed (ball p k) := by
-  rw [ball_eq_setOf_le_valued p hvt]
-  exact AdelicLevel.isClosed_setOf_valued_le p t ht
-
-theorem isOpen_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsOpen (ball p k) := by
-  rw [ball_eq_setOf_le_valued p hvt]
-  exact AdelicLevel.isOpen_setOf_valued_le p t ht
-
 theorem ball_eq_smul {k : ℤ} (t : Fˣ) (hvt : Valued.v (t : F) = WithZero.exp k) :
     ball p k = t • ((HeightOneSpectrum.adicCompletionIntegers ℚ p : Set F)) := by
   ext y

@@ -72,55 +72,6 @@ variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
 variable (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
 variable (hfam : IsCurveOverModularFunctionFieldCFamily K)
 
-theorem forall_eichlerShimura_special_fibre_pic0_of_curveOverFamily :
-    ∀ (N : ℕ) [NeZero N],
-      letI := hfam N
-      ∀ x : Pic0 K (modularFunctionFieldC K N),
-        frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr
-            (frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x)
-          - heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr
-              (frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x)
-          + (ℓ : ℤ) • x = 0 := by
-  intro N _
-  letI := hfam N
-  exact eichlerShimura_special_fibre_pic0_level_of_isCurveOver K N data hKr
-
-theorem forall_heckeFibreGeomLevelPic0_eq_add_of_curveOverFamily :
-    ∀ (N : ℕ) [NeZero N],
-      letI := hfam N
-      ∀ x : Pic0 K (modularFunctionFieldC K N),
-        heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr x
-          = frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x
-            + frobeniusPullbackGeomLevelPic0OfIsCurveOver K N data hKr x := by
-  intro N _
-  letI := hfam N
-  exact heckeFibreGeomLevelPic0OfIsCurveOver_eq_add K N data hKr
-
-theorem forall_frobeniusPullbackPushforwardGeomLevelPic0_of_curveOverFamily :
-    ∀ (N : ℕ) [NeZero N],
-      letI := hfam N
-      ∀ x : Pic0 K (modularFunctionFieldC K N),
-        frobeniusPullbackGeomLevelPic0OfIsCurveOver K N data hKr
-            (frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr x)
-          = (ℓ : ℤ) • x := by
-  intro N _
-  letI := hfam N
-  exact frobeniusPullbackPushforwardGeomLevelPic0OfIsCurveOver K N data hKr
-
-theorem forall_specialFibreRelation_pic0_of_curveOverFamily_of_matchFamily
-    (instfam : ∀ (N : ℕ) [NeZero N],
-      letI := hfam N; Module HeckeAlg (Pic0 K (modularFunctionFieldC K N)))
-    (hmatchfam : ∀ (N : ℕ) [NeZero N],
-      letI := hfam N; SpecialFibreHeckeModuleMatch K N data hKr (instfam N)) :
-    ∀ (N : ℕ) [NeZero N],
-      letI := hfam N; letI := instfam N
-      SpecialFibreRelation (Pic0 K (modularFunctionFieldC K N)) ℓ (Fact.out)
-        (frobeniusPushforwardGeomLevelPic0OfIsCurveOver K N data hKr) := by
-  intro N _
-  letI := hfam N
-  exact specialFibreRelation_pic0_level_of_isCurveOver_of_match K N data hKr
-    (instfam N) (hmatchfam N)
-
 end ForallM
 
 end ModularCurve

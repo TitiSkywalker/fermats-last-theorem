@@ -97,10 +97,6 @@ noncomputable def actAdd (γ : ↥(MulAction.stabilizer (VariableChange K) E)) :
 
 theorem actAdd_apply (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (T : E.toAffine.Point) : actAdd E γ T = γ • T := rfl
 
-theorem smul_nsmul' (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (k : ℕ) (T : E.toAffine.Point) :
-    γ • (k • T) = k • (γ • T) := by
-  rw [← actAdd_apply, map_nsmul, actAdd_apply]
-
 theorem smul_neg'' (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (T : E.toAffine.Point) :
     γ • (-T) = -(γ • T) := by
   rw [← actAdd_apply, map_neg, actAdd_apply]
@@ -186,9 +182,6 @@ noncomputable def actX (hM : 2 ≤ M) (γ : ↥(MulAction.stabilizer (VariableCh
     obtain ⟨P, hP, hs⟩ := s.2
     refine ⟨γ • P, by rw [addOrderOf_smul, hP], ?_⟩
     rw [hs, image_levelSet E M hM γ P hP]⟩
-
-theorem actX_val (hM : 2 ≤ M) (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (s) :
-    (actX E M hM γ s).1 = (fun T => γ • T) '' s.1 := rfl
 
 noncomputable def levelAction (hM : 2 ≤ M) :
     MulAction ↥(MulAction.stabilizer (VariableChange K) E)

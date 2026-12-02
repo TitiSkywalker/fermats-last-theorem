@@ -217,17 +217,6 @@ theorem isSectionFn_zero (γ : GL (Fin 2) (v.adicCompletion K))
     IsSectionFn K v γ τ (fun _ => 0) (fun _ => 0) :=
   ⟨fun _ => le_rfl, measurable_const, HasCompactSupport.zero, fun _ h => absurd rfl h⟩
 
-theorem isOrbitalIntegral_zero (γ : GL (Fin 2) (v.adicCompletion K))
-    (τ : @Measure (localCentralizer K v γ) (localCentralizerBorel K v γ)) :
-    IsOrbitalIntegral K v γ τ (fun _ => 0) 0 :=
-  ⟨fun _ => 0, isSectionFn_zero K v γ τ, by simp⟩
-
-theorem not_isOrbitalIntegral_zero_one (γ : GL (Fin 2) (v.adicCompletion K))
-    (τ : @Measure (localCentralizer K v γ) (localCentralizerBorel K v γ)) :
-    ¬ IsOrbitalIntegral K v γ τ (fun _ => 0) 1 := by
-  rintro ⟨w, -, h⟩
-  simp at h
-
 end OrbitalIntegral
 
 section UnitFactor
@@ -324,16 +313,6 @@ def IsUnitFactorizableAt (U : Subgroup (GL (Fin 2) (AdeleRing (𝓞 K) K)))
       (∃ v ∉ S, AdelicLevel.finComponent (𝓞 K) K v h ∉ localIntegralSet K v) → ff h = 0) ∧
     ∀ g, f g = fa (AdelicLevel.glArch (𝓞 K) K g) * ff (AdelicLevel.glFin (𝓞 K) K g)
 
-theorem IsUnitFactorizableAt.mono {U V : Subgroup (GL (Fin 2) (AdeleRing (𝓞 K) K))} (hUV : U ≤ V)
-    {S : Finset (HeightOneSpectrum (𝓞 K))} {f : GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ}
-    (hf : IsUnitFactorizableAt K V S f) : IsUnitFactorizableAt K U S f :=
-  ⟨hf.1.mono K hUV, hf.2⟩
-
-theorem IsUnitFactorizableAt.isBiInvariantUnder {U : Subgroup (GL (Fin 2) (AdeleRing (𝓞 K) K))}
-    {S : Finset (HeightOneSpectrum (𝓞 K))} {f : GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ}
-    (hf : IsUnitFactorizableAt K U S f) : IsBiInvariantUnder K U f :=
-  hf.1
-
 theorem IsUnitFactorizableAt.isFactorizableTestFn {U : Subgroup (GL (Fin 2) (AdeleRing (𝓞 K) K))}
     {S : Finset (HeightOneSpectrum (𝓞 K))} {f : GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ}
     (hf : IsUnitFactorizableAt K U S f) : IsFactorizableTestFn K f := by
@@ -348,14 +327,6 @@ theorem isIntegralLevel_bot : IsIntegralLevel K ⊥ := by
   intro u hu
   rw [Subgroup.mem_bot.1 hu, map_one, map_one]
   exact ⟨rfl, one_mem _⟩
-
-theorem isIntegralLevel_levelOne_inf_ker (N : Ideal (𝓞 K)) :
-    IsIntegralLevel K (AdelicLevel.levelOne (𝓞 K) K N ⊓ (AdelicLevel.glArch (𝓞 K) K).ker) := by
-  intro u hu
-  obtain ⟨hlev, harch⟩ := Subgroup.mem_inf.1 hu
-  refine ⟨MonoidHom.mem_ker.1 harch, ?_⟩
-  have h0 := AdelicLevel.finiteLevelOne_le_finiteLevelZero (𝓞 K) K N (AdelicLevel.mem_levelOne_iff.1 hlev)
-  exact AdelicLevel.mem_finiteIntegralGL2_iff.2 ⟨h0.1.integral, h0.2.integral⟩
 
 theorem isUnitFactorizableAt_mul_indicator_unitFinSet {fa : GL (Fin 2) (InfiniteAdeleRing K) → ℂ}
     (hfa : IsArchTestFactor K fa) {U : Subgroup (GL (Fin 2) (AdeleRing (𝓞 K) K))}

@@ -66,18 +66,6 @@ theorem not_isUnit_algebraMap_pi (hF : IsAdicFrame π ϖ R) : ¬ IsUnit (algebra
   rw [← v_lt_one_iff_not_isUnit hF, ← IsScalarTower.algebraMap_apply]
   exact hF.v_algebraMap_lt_one
 
-theorem exists_v_pi_pow_lt (hF : IsAdicFrame π ϖ R)
-    (hrk : ∀ x y : C, Valued.v x < 1 → y ≠ 0 → ∃ n : ℕ, Valued.v x ^ n ≤ Valued.v y)
-    (y : C) (hy : y ≠ 0) : ∃ n : ℕ, Valued.v (algebraMap 𝒪 C π) ^ n < Valued.v y := by
-  have hπ0 : algebraMap 𝒪 C π ≠ 0 := fun h => by
-    have := hF.v_algebraMap_pos; rw [h, map_zero] at this; exact lt_irrefl _ this
-  obtain ⟨n, hn⟩ := hrk (algebraMap 𝒪 C π) (y * algebraMap 𝒪 C π) hF.v_algebraMap_lt_one (mul_ne_zero hy hπ0)
-  refine ⟨n, lt_of_le_of_lt hn ?_⟩
-  rw [map_mul]
-  have hy' : 0 < Valued.v y := (Valuation.pos_iff _).2 hy
-  calc Valued.v y * Valued.v (algebraMap 𝒪 C π) < Valued.v y * 1 := mul_lt_mul_of_pos_left hF.v_algebraMap_lt_one hy'
-    _ = Valued.v y := mul_one _
-
 end Frame
 end EDB
 
@@ -103,10 +91,6 @@ theorem isPullback_inv_iff (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d d' : 
     exact h M
   · rintro rfl
     exact DeligneDatum.isPullback_pullback π B g⁻¹ d
-
-theorem isPullback_inv_tr (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d : DeligneDatum (K := K₀) π B) :
-    DeligneDatum.IsPullback (K := K₀) (π := π) B g⁻¹ d (tr π g d) :=
-  (isPullback_inv_iff π g d _).2 rfl
 
 end Translate
 
@@ -186,22 +170,6 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
     coord B i (b ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K j) = if i = j then b else 0 := by
   rw [coord_tmul, coordEquiv_stdBasisVec]
-  rcases eq_or_ne i j with rfl | h
-  · simp
-  · simp [h]
-
-omit B in
-theorem coordEquiv_smul_stdBasisVec (r : 𝒪) (j i : Fin 2) :
-    coordEquiv (r • stdBasisVec (𝒪 := 𝒪) K j) i = r * (Pi.single j 1 : Fin 2 → 𝒪) i := by
-  apply coordEquiv_eq_of
-  show r • ((Pi.single j (1 : K) : Fin 2 → K) i) = algebraMap 𝒪 K (r * (Pi.single j (1 : 𝒪) : Fin 2 → 𝒪) i)
-  rcases eq_or_ne i j with rfl | h
-  · rw [Pi.single_eq_same, Pi.single_eq_same, mul_one, Algebra.smul_def, mul_one]
-  · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne h, smul_zero, mul_zero, map_zero]
-
-theorem coord_tmul_smul_stdBasisVec (i j : Fin 2) (b : B) (r : 𝒪) :
-    coord B i (b ⊗ₜ[𝒪] (r • stdBasisVec (𝒪 := 𝒪) K j)) = if i = j then b * algebraMap 𝒪 B r else 0 := by
-  rw [coord_tmul, coordEquiv_smul_stdBasisVec]
   rcases eq_or_ne i j with rfl | h
   · simp
   · simp [h]

@@ -28,15 +28,6 @@ def zeroSatakeEigensystem : HeckeEigensystem ℚ ℂ where
 @[simp] theorem zeroSatakeEigensystem_b (v : HeightOneSpectrum (𝓞 ℚ)) :
     zeroSatakeEigensystem.b v = 0 := rfl
 
-def principalShapeEigensystem : HeckeEigensystem ℚ ℂ where
-  level := ⊤
-  level_ne_bot := by
-    intro h
-    have h1 : (1 : 𝓞 ℚ) ∈ (⊥ : Ideal (𝓞 ℚ)) := h ▸ Submodule.mem_top
-    exact one_ne_zero (Ideal.mem_bot.mp h1)
-  a := fun _ => 2
-  b := fun _ => 1
-
 end AutomorphicForm
 
 end

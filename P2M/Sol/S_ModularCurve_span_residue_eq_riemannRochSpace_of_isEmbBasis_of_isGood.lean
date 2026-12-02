@@ -34,13 +34,6 @@ namespace P2MG2
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem deg_eq_one_of_isRational (v : Place K F) (hv : v.IsRational) : v.deg = 1 := by
-  have hb : Function.Bijective (algebraMap K v.ResidueField) :=
-    ⟨v.algebraMap_residueField_injective, hv⟩
-  let e : K ≃ₐ[K] v.ResidueField := AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hb
-  show Module.finrank K v.ResidueField = 1
-  rw [← e.toLinearEquiv.finrank_eq, Module.finrank_self]
-
 theorem ell_eq_bar (N : ℕ) [NeZero N] (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
     (hD : 2 * (genusFF (AlgebraicClosure ℚ) (modularFunctionFieldBar N) : ℤ) - 1 ≤ Divisor.degree D) :
     (ell D : ℤ) = Divisor.degree D + 1 - (genusFF (AlgebraicClosure ℚ) (modularFunctionFieldBar N) : ℤ) := by

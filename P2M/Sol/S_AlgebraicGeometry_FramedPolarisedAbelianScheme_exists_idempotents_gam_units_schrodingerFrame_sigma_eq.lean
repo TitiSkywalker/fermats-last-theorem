@@ -30,10 +30,6 @@ variable {S O V : Type*} [CommRing S] [CommRing O] [AddCommGroup V] [Module O V]
 def Φ (c : ι → S) : V := ∑ i, bs (c i) • σ i
 
 omit [DecidableEq ι] in
-theorem Φ_add (a b : ι → S) : Φ bs σ (a + b) = Φ bs σ a + Φ bs σ b := by
-  simp only [Φ, Pi.add_apply, map_add, add_smul, Finset.sum_add_distrib]
-
-omit [DecidableEq ι] in
 theorem Φ_smul (r : S) (a : ι → S) : Φ bs σ (r • a) = bs r • Φ bs σ a := by
   simp only [Φ, Pi.smul_apply, smul_eq_mul, map_mul, Finset.smul_sum, smul_smul]
 
@@ -62,20 +58,6 @@ theorem map_Φ (U : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (
   congr 2
   simp only [Matrix.mulVec, dotProduct, mul_comm]
 
-omit [Fintype ι] [DecidableEq ι] in
-
-theorem map_lincomb (U : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (r : S) (v : V), U (bs r • v) = bs r • U v)
-    {κ : Type*} (s : Finset κ) (a : κ → S) (v : κ → V) :
-    U (∑ i ∈ s, bs (a i) • v i) = ∑ i ∈ s, bs (a i) • U (v i) := by
-  have hU0 : U 0 = 0 := by
-    have h := hUa 0 0
-    rw [add_zero] at h
-    simpa using h
-  let Uh : V →+ V := { toFun := U, map_zero' := hU0, map_add' := hUa }
-  have : U (∑ i ∈ s, bs (a i) • v i) = ∑ i ∈ s, U (bs (a i) • v i) := map_sum Uh _ _
-  rw [this]
-  exact Finset.sum_congr rfl fun i _ => hUs _ _
-
 variable (hσ : Function.Bijective (Φ bs σ))
 
 noncomputable def mat (U : V → V) : Matrix ι ι S := fun y x => (hσ.2 (U (σ x))).choose y
@@ -83,46 +65,6 @@ noncomputable def mat (U : V → V) : Matrix ι ι S := fun y x => (hσ.2 (U (σ
 omit [DecidableEq ι] in
 theorem Φ_mat (U : V → V) (x : ι) : Φ bs σ (fun y => mat bs σ hσ U y x) = U (σ x) :=
   (hσ.2 (U (σ x))).choose_spec
-
-omit [DecidableEq ι] in
-theorem sum_mat_smul (U : V → V) (x : ι) : ∑ y, bs (mat bs σ hσ U y x) • σ y = U (σ x) := Φ_mat bs σ hσ U x
-
-omit [DecidableEq ι] in
-theorem mat_comp (U U' : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (r : S) (v : V), U (bs r • v) = bs r • U v) :
-    mat bs σ hσ (U ∘ U') = mat bs σ hσ U * mat bs σ hσ U' := by
-  funext y x
-  have h1 : Φ bs σ (fun y => mat bs σ hσ (U ∘ U') y x) = U (U' (σ x)) := Φ_mat bs σ hσ (U ∘ U') x
-  have h2 : U (U' (σ x)) = Φ bs σ ((mat bs σ hσ U).mulVec fun z => mat bs σ hσ U' z x) := by
-    rw [← Φ_mat bs σ hσ U' x]
-    exact map_Φ bs σ U hUa hUs (mat bs σ hσ U) (fun z => (Φ_mat bs σ hσ U z).symm) _
-  have := congrFun (hσ.1 (h1.trans h2)) y
-  rw [this]
-  simp only [Matrix.mulVec, dotProduct, Matrix.mul_apply]
-
-theorem mat_id : mat bs σ hσ id = 1 := by
-  funext y x
-  have h1 : Φ bs σ (fun y => mat bs σ hσ id y x) = σ x := Φ_mat bs σ hσ id x
-  have h2 : Φ bs σ (fun y => (1 : Matrix ι ι S) y x) = σ x := by
-    simp only [Matrix.one_apply]
-    rw [Φ_single, map_one, one_smul]
-  exact congrFun (hσ.1 (h1.trans h2.symm)) y
-
-omit [DecidableEq ι] in
-
-theorem mat_eq_of_cols (U : V → V) (M : Matrix ι ι S) (h : ∀ x, Φ bs σ (fun y => M y x) = U (σ x)) :
-    mat bs σ hσ U = M := by
-  funext y x
-  exact congrFun (hσ.1 ((Φ_mat bs σ hσ U x).trans (h x).symm)) y
-
-omit [DecidableEq ι] in
-
-theorem mat_smul (U : V → V) (c : S) : mat bs σ hσ (fun v => bs c • U v) = c • mat bs σ hσ U := by
-  funext y x
-  have h1 := Φ_mat bs σ hσ (fun v => bs c • U v) x
-  have h2 : Φ bs σ (fun y => (c • mat bs σ hσ U) y x) = bs c • U (σ x) := by
-    rw [← Φ_mat bs σ hσ U x, ← Φ_smul]
-    rfl
-  exact congrFun (hσ.1 (h1.trans h2.symm)) y
 
 omit hσ [DecidableEq ι] in
 

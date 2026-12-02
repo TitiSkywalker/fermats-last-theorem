@@ -97,12 +97,6 @@ theorem finiteDimensional' (hgen : Algebra.adjoin F (Set.range (algebraMap K' F'
     FiniteDimensional F F' :=
   (pbF hgen (Field.powerBasisOfFiniteOfSeparable K K')).finite
 
-theorem finrank_eq' (hgen : Algebra.adjoin F (Set.range (algebraMap K' F')) = ⊤)
-    (hconst : ∀ y : F, IsAlgebraic K y → y ∈ (algebraMap K F).range) :
-    Module.finrank F F' = Module.finrank K K' := by
-  rw [(pbF hgen (Field.powerBasisOfFiniteOfSeparable K K')).finrank, pbF_dim hgen hconst,
-    (Field.powerBasisOfFiniteOfSeparable K K').finrank]
-
 theorem isSeparable' (hgen : Algebra.adjoin F (Set.range (algebraMap K' F')) = ⊤)
     (hconst : ∀ y : F, IsAlgebraic K y → y ∈ (algebraMap K F).range) :
     Algebra.IsSeparable F F' := by

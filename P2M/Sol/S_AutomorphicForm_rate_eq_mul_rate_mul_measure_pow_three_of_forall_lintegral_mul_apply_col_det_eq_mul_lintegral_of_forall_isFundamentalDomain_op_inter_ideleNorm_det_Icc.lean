@@ -134,12 +134,6 @@ theorem coe_scalar (u : Rˣ) :
   rw [Units.coe_map]
   exact Matrix.scalar_apply (u : R)
 
-theorem scalar_mul_comm (u : Rˣ) (g : GL (Fin 2) R) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) u * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, coe_scalar, ← Matrix.scalar_apply]
-  exact (Matrix.scalar_commute (u : R) (fun r' => Commute.all _ _) _).eq
-
 theorem det_scalar_two (u : Rˣ) :
     Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.scalar (Fin 2) u) = u ^ 2 := by
   rw [Matrix.GeneralLinearGroup.det_scalar, Fintype.card_fin]
@@ -167,9 +161,6 @@ def iota : GL (Fin 2) R ≃* GL (Fin 2) R where
   left_inv := iotaFun_iotaFun
   right_inv := iotaFun_iotaFun
   map_mul' := iotaFun_mul
-
-theorem iota_apply (g : GL (Fin 2) R) :
-    iota g = Matrix.GeneralLinearGroup.scalar (Fin 2) (Matrix.GeneralLinearGroup.det g)⁻¹ * g := rfl
 
 theorem iota_iota (g : GL (Fin 2) R) : iota (iota g) = g := iotaFun_iotaFun g
 

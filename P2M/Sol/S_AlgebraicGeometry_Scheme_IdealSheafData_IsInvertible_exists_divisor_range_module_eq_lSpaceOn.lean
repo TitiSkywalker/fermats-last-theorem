@@ -66,19 +66,8 @@ theorem rO_self {V : X.Opens} (h : V ≤ V) (g : Γ(X, V)) : rO h g = g := by
 theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
     rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
 
-theorem rM_add {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
-    rM M h (y + y') = rM M h y + rM M h y' := map_add _ _ _
-
-theorem rM_zero {V W : X.Opens} (h : V ≤ W) : rM M h (0 : Γ(M, W)) = 0 := map_zero _
-
-theorem rM_sub {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
-    rM M h (y - y') = rM M h y - rM M h y' := map_sub _ _ _
-
 omit M in
 theorem rO_one {V W : X.Opens} (h : V ≤ W) : rO h (1 : Γ(X, W)) = 1 := map_one _
-
-omit M in
-theorem rO_mul {V W : X.Opens} (h : V ≤ W) (a b : Γ(X, W)) : rO h (a * b) = rO h a * rO h b := map_mul _ _ _
 
 omit M in
 theorem rO_zero {V W : X.Opens} (h : V ≤ W) : rO h (0 : Γ(X, W)) = 0 := map_zero _
@@ -108,12 +97,6 @@ theorem eApp_eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eApp M
   rw [← Hom.comp_app, e.inv_hom_id, Hom.id_app]; rfl
 
 theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_zero
-
-theorem eApp_add (W : X.Opens) (m m' : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    eApp M V e W (m + m') = eApp M V e W m + eApp M V e W m' := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_add m m'
-
-theorem eApp_injective (W : X.Opens) : Function.Injective (eApp M V e W) :=
-  Function.LeftInverse.injective (eInv_eApp M V e W)
 
 theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
     (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
@@ -176,12 +159,6 @@ theorem ψ_zero {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV 0 = 0 := by
   show rO (le_hat V hWV) (eApp M V e W ((M.presheaf.map _) 0)) = 0
   rw [map_zero, eApp_zero]; exact map_zero _
 
-theorem ψ_add {W : X.Opens} (hWV : W ≤ V) (m m' : Γ(M, W)) :
-    ψ M V e hWV (m + m') = ψ M V e hWV m + ψ M V e hWV m' := by
-  simp only [ψ]
-  rw [rM_add, eApp_add]
-  exact map_add _ _ _
-
 theorem ψ_smul {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) (m : Γ(M, W)) :
     ψ M V e hWV (a • m) = a * ψ M V e hWV m := by
   simp only [ψ]
@@ -220,13 +197,6 @@ section Integral
 variable [IsIntegral X]
 
 omit M in
-theorem nonempty_inf (U W : X.Opens) [hU : Nonempty U] [hW : Nonempty W] : Nonempty (U ⊓ W : X.Opens) := by
-  obtain ⟨⟨u, hu⟩⟩ := hU
-  obtain ⟨⟨w, hw⟩⟩ := hW
-  obtain ⟨z, hz⟩ := nonempty_preirreducible_inter U.isOpen W.isOpen ⟨u, hu⟩ ⟨w, hw⟩
-  exact ⟨⟨z, hz⟩⟩
-
-omit M in
 
 noncomputable abbrev alg (U : X.Opens) [Nonempty U] (a : Γ(X, U)) : X.functionField :=
   (X.germToFunctionField U).hom a
@@ -241,16 +211,6 @@ theorem alg_rO {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) (a : Γ(X
 omit M in
 theorem alg_injective (U : X.Opens) [Nonempty U] : Function.Injective (alg (X := X) U) :=
   Scheme.germToFunctionField_injective X U
-
-omit M in
-theorem rO_injective {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) :
-    Function.Injective (rO (X := X) h) := by
-  intro a b hab
-  apply alg_injective U
-  rw [← alg_rO h, ← alg_rO h, hab]
-
-omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : alg U (1 : Γ(X, U)) = 1 := map_one _
 
 omit M in
 theorem alg_zero (U : X.Opens) [Nonempty U] : alg U (0 : Γ(X, U)) = 0 := map_zero _

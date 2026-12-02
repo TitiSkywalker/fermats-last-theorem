@@ -143,9 +143,6 @@ theorem disjoint_ball_shell_succ (m : ℤ) : Disjoint (ball p m) (shell p (m + 1
   rw [hy', WithZero.exp_le_exp] at hy
   omega
 
-theorem ne_zero_of_mem_shell {m : ℤ} {y : F} (hy : y ∈ shell p m) : y ≠ 0 := by
-  intro h; rw [mem_shell, h, map_zero] at hy; exact WithZero.exp_ne_zero hy.symm
-
 def lowerUnip (y : F) : G where
   val := !![1, 0; y, 1]
   inv := !![1, 0; -y, 1]
@@ -214,9 +211,6 @@ theorem weyl_upper_eq (y : F) (hy : y ≠ 0) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
 
-theorem upperUnipotent2_add (x y : F) : upperUnipotent2 p (x + y) = upperUnipotent2 p x * upperUnipotent2 p y :=
-  (upperUnipotent2_mul p x y).symm
-
 variable (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ))
 
 theorem law {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) (x : F) (a : Fin 2 → Fˣ) (g : G) :
@@ -256,8 +250,6 @@ theorem hgt_upper (x : F) (g : G) : hgt p (upperUnipotent2 p x * g) = hgt p g :=
 
 theorem hgt_diag (a : Fin 2 → Fˣ) (g : G) : hgt p (diagonal2 p a * g) = ‖(a 0 : F)‖ / ‖(a 1 : F)‖ * hgt p g :=
   (hgt_laws p).2.1 a g
-
-theorem hgt_pos (g : G) : 0 < hgt p g := (hgt_laws p).2.2.2 g
 
 theorem isLocallyConstant_hgt : IsLocallyConstant (hgt p) := by
   have hU : IsOpen ((AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ : Subgroup G) : Set G) :=

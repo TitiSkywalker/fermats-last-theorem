@@ -30,11 +30,6 @@ p2m_open "ModularCurve~coeffEmb_qExpand"
 
 variable (L : Type*) [Field L] [Algebra ℚ L]
 
-theorem coeffEmb_lambdaModC : coeffEmb L (lambdaModC ℚ) = lambdaModC L := by
-  ext k
-  simp only [coeffEmb, coeffMap_coeff, lambdaModC, laurentMap_coeff]
-  simp
-
 abbrev K : IntermediateField L (LaurentSeries L) := IntermediateField.adjoin L ({lambdaModC L} : Set (LaurentSeries L))
 
 abbrev J : IntermediateField L (LaurentSeries L) := IntermediateField.adjoin L ({coeffEmb L jq} : Set (LaurentSeries L))
@@ -42,9 +37,6 @@ abbrev J : IntermediateField L (LaurentSeries L) := IntermediateField.adjoin L (
 abbrev E : IntermediateField L (LaurentSeries L) := laurentBaseChange L (modularFunctionFieldFull 4)
 
 theorem mu_mem_K : lambdaModC L ∈ K L := IntermediateField.mem_adjoin_simple_self L _
-
-theorem coeffEmb_qExpand (n : ℕ) [NeZero n] (x : LaurentSeries ℚ) :
-    coeffEmb L (qExpand ℚ n x) = qExpand L n (coeffEmb L x) := coeffMap_qExpand _ n x
 
 theorem J_le_E : J L ≤ E L := by
   rw [J, IntermediateField.adjoin_simple_le_iff]

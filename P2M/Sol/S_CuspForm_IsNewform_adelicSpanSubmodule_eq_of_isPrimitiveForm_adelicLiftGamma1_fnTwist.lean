@@ -47,8 +47,6 @@ namespace B4Reduce
 
 abbrev P : CarrierPins ℚ := productionPinsGeneral ℚ
 
-abbrev tys₂ : ArchTypeFamily ℚ := ArchTypeFamily.ofChar ℚ (archWeightCharFamily ℚ 2)
-
 theorem hcov : CoversModCentre ℚ (⋃ x ∈ classRepTranslates ℚ, (· * x) '' centreCutSiegelSet ℚ (1/2 : ℝ) 1 (1/2) 2) := by
   refine CoversModCentre.mono ?_ (AutomorphicForm.SiegelCovering.centreCutSiegelSet_coversModCentre_rat (c := (1/2 : ℝ)) (u := 1) (d₁ := (1/2 : ℝ)) (d₂ := 2)
     (by

@@ -562,17 +562,6 @@ theorem law_transfer_baseChange {R' : Type} [CommRing R'] (ι ι' : Spec (CommRi
   · simp only [NeronModelInfra.schemeHomOverComp_coe, RelativeGroupLaw.baseChangePointToBase_coe, Category.assoc, hΨ]
   · simp only [NeronModelInfra.schemeHomOverComp_coe, RelativeGroupLaw.baseChangePointToBase_coe, Category.assoc, hΨ]
 
-include hD hD' hψmul in
-
-theorem law_transfer_A :
-    ∀ x y : SchemeHomOver (𝟙 (Spec (CommRingCat.of ↥A))) (RelativeGroupLaw.baseChangeStr Λ.σA O.g),
-      NeronModelInfra.schemeHomOverComp ((O.L.baseChange Λ.σA).mul _ x y) (psiA p M H hpM A hA Λ O Λ' O' ψ) =
-        (O'.L.baseChange Λ'.σA).mul _
-          (NeronModelInfra.schemeHomOverComp x (psiA p M H hpM A hA Λ O Λ' O' ψ))
-          (NeronModelInfra.schemeHomOverComp y (psiA p M H hpM A hA Λ O Λ' O' ψ)) :=
-  fun x y => law_transfer_baseChange p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' ψ hψmul Λ.σA Λ'.σA
-    (sigmaA_eq p M H hpM A Λ Λ') (psiA p M H hpM A hA Λ O Λ' O' ψ) (psiA_fst p M H hpM A hA Λ O Λ' O' ψ) (𝟙 _) x y
-
 def xT : SchemeHomOver (torusStr (ResidueField ↥A) O.toricRank) (RelativeGroupLaw.baseChangeStr (resPt A ≫ Λ'.σA) O'.g) :=
   NeronModelInfra.schemeHomOverComp O.torusFibre (psiκ p M H hpM A hA Λ O Λ' O' ψ)
 
@@ -800,18 +789,6 @@ theorem torus_transport_bijective :
   refine ⟨M₀, hbij, ?_⟩
   rw [← Category.assoc, ← hM₀, xT_val, Category.assoc, psiκ_fst]
 
-include hΛ' hψ₁ hψ₂ in
-include hΛ' hψ₁ hψ₂ in
-include hj 𝔛 hD hD' hψmul in
-
-theorem torus_transport_fst :
-    ∃ M₀ : (Fin O'.toricRank → ℤ) →+ (Fin O.toricRank → ℤ),
-      Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom (ResidueField ↥A) M₀)) ≫ O'.torusFibre.1 ≫
-          pullback.fst O'.g (resPt A ≫ Λ'.σA) =
-        O.torusFibre.1 ≫ pullback.fst O.g (resPt A ≫ Λ.σA) ≫ ψ.1 := by
-  obtain ⟨M₀, -, h⟩ := torus_transport_bijective p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' hΛ' ψ ψinv hψ₁ hψ₂ hψmul
-  exact ⟨M₀, h⟩
-
 include hj 𝔛 hD hD' hψmul in
 include hΛ' hψ₁ hψ₂ in
 
@@ -859,51 +836,6 @@ private theorem _root_.TR.lift_transport (m : ℕ) (hm : 0 < m) :
   exact (Fintype.bijective_iff_surjective_and_card Mbar).mpr ⟨hsurj, hcard⟩
 
 p2m_export "TR" "lift_transport"
-
-def charEquiv {m : ℕ} (Mbar : (Fin O'.toricRank → ZMod m) →+ (Fin O.toricRank → ZMod m)) (hbij : Function.Bijective Mbar) :
-    (muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) ≃ (muCoord ↥A O'.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) where
-  toFun χ := χ.comp (AddMonoidAlgebra.domCongr ↥A ↥A (AddEquiv.ofBijective Mbar hbij)).toAlgHom
-  invFun χ' := χ'.comp (AddMonoidAlgebra.domCongr ↥A ↥A (AddEquiv.ofBijective Mbar hbij)).symm.toAlgHom
-  left_inv χ := by ext; simp
-  right_inv χ' := by
-    have h2 : ∀ v, (AddEquiv.ofBijective Mbar hbij).symm (Mbar v) = v := fun v => (AddEquiv.symm_apply_eq _).mpr rfl
-    ext i x
-    simp [h2]
-
-theorem charEquiv_toRingHom {m : ℕ} (Mbar : (Fin O'.toricRank → ZMod m) →+ (Fin O.toricRank → ZMod m)) (hbij : Function.Bijective Mbar)
-    (χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) :
-    (charEquiv p M H hpM A hA Λ O Λ' O' Mbar hbij χ).toRingHom = χ.toRingHom.comp (AddMonoidAlgebra.mapDomainRingHom ↥A Mbar) := by
-  refine AddMonoidAlgebra.ringHom_ext (fun a => ?_) (fun v => ?_)
-  · simp [charEquiv, AddMonoidAlgebra.mapDomainRingHom_apply]
-  · simp [charEquiv, AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.coeff_domCongr,
-      AddMonoidAlgebra.domCongr_single, AddMonoidAlgebra.mapDomain_single]
-
-theorem pts_toricPoint_val (m : ℕ) (hm : 0 < m) (χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) :
-    (O.pts (O.toricPoint m hm χ)).1 = (muPt A O.toricRank m χ).1 ≫ (O.toricLift m hm).1 ≫ pullback.fst O.g Λ.σA := by
-  simp only [JHNeronObjectAtP.toricPoint, Equiv.apply_symm_apply, genOfBaseChangePt, castOver,
-    RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe, Category.assoc]
-
-theorem pts_toricPoint_val' (m : ℕ) (hm : 0 < m) (χ' : muCoord ↥A O'.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) :
-    (O'.pts (O'.toricPoint m hm χ')).1 = (muPt A O'.toricRank m χ').1 ≫ (O'.toricLift m hm).1 ≫ pullback.fst O'.g Λ'.σA := by
-  simp only [JHNeronObjectAtP.toricPoint, Equiv.apply_symm_apply, genOfBaseChangePt, castOver,
-    RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe, Category.assoc]
-
-theorem muPt_charEquiv_val {m : ℕ} (Mbar : (Fin O'.toricRank → ZMod m) →+ (Fin O.toricRank → ZMod m)) (hbij : Function.Bijective Mbar)
-    (χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) :
-    (muPt A O'.toricRank m (charEquiv p M H hpM A hA Λ O Λ' O' Mbar hbij χ)).1 =
-      (muPt A O.toricRank m χ).1 ≫ Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom ↥A Mbar)) := by
-  change Spec.map _ = Spec.map _ ≫ Spec.map _
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← charEquiv_toRingHom]
-
-include hpM2 hj 𝔛 hD hpts_law hD' hΛ' hpts_law' ψinv hψ₁ hψ₂ hψmul in
-
-theorem toricLift_transport (m : ℕ) (hm : 0 < m) :
-    ∃ a : (muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) ≃ (muCoord ↥A O'.toricRank m →ₐ[↥A] AlgebraicClosure ℚ),
-      ∀ χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ,
-        (O'.pts (O'.toricPoint m hm (a χ))).1 = (O.pts (O.toricPoint m hm χ)).1 ≫ ψ.1 := by
-  obtain ⟨Mbar, hbij, h⟩ := lift_transport p M H hpM hpM2 hj 𝔛 A hA Λ O hD hpts_law Λ' O' hD' hΛ' hpts_law' ψ ψinv hψ₁ hψ₂ hψmul m hm
-  refine ⟨charEquiv p M H hpM A hA Λ O Λ' O' Mbar hbij, fun χ => ?_⟩
-  rw [pts_toricPoint_val', pts_toricPoint_val, muPt_charEquiv_val, Category.assoc, Category.assoc, Category.assoc, h]
 
 end Main
 p2m_reactivate "P2MW.S_ModularCurve_JHNeronObjectAtP_exists_baseChange_comp_fst_eq_and_torusFibre_comp_eq_mapDomain_of_iso_of_representsRelSubPic_of_abelianScheme.TRL3 P2MW.S_ModularCurve_JHNeronObjectAtP_exists_baseChange_comp_fst_eq_and_torusFibre_comp_eq_mapDomain_of_iso_of_representsRelSubPic_of_abelianScheme.TR.LawEq"

@@ -84,16 +84,6 @@ namespace NewformMultLevelSelf
 section Toolkit
 variable {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
 
-theorem free_H1 (N : ℕ) [NeZero N] : Module.Free 𝒪 (CohCarrier.H1 N ⊤ 𝒪) := by
-  haveI : Module.Finite 𝒪 (CohCarrier.H1 N ⊤ 𝒪) := CohCarrier.H1_moduleFinite N ⊤ 𝒪 𝒪
-  haveI : Module.IsTorsionFree 𝒪 (CohCarrier.H1 N ⊤ 𝒪) := by
-    refine ⟨fun r hr φ ψ h => ?_⟩
-    ext x
-    have := congrArg (fun (χ : CohCarrier.H1 N ⊤ 𝒪) => χ x) h
-    simp only [AddMonoidHom.smul_apply, smul_eq_mul] at this
-    exact hr.left this
-  infer_instance
-
 end Toolkit
 
 set_option synthInstance.maxHeartbeats 1600000 in

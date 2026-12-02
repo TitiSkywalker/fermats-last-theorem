@@ -152,24 +152,6 @@ theorem isUnit_of_not_mem {x : B̂} (hx : x ∉ (J).map (algebraMap B B̂)) : Is
   rw [add_sub_cancel] at hu
   exact isUnit_of_mul_isUnit_left hu
 
-omit [Module.Finite B C] in
-theorem map_ne_top : (J).map (algebraMap B B̂) ≠ ⊤ := by
-  intro h
-  rw [map_eq_ker B 𝔫, Ideal.eq_top_iff_one, RingHom.mem_ker, map_one, eq_comm,
-    Ideal.Quotient.zero_eq_one_iff, pow_one, Ideal.comap_eq_top_iff] at h
-  exact (Ideal.IsMaximal.ne_top ‹𝔫.IsMaximal›) h
-
-theorem isLocalRing_hat : IsLocalRing B̂ := by
-  haveI : Nontrivial B̂ := by
-    refine ⟨⟨0, 1, fun h => map_ne_top B 𝔫 ?_⟩⟩
-    rw [Ideal.eq_top_iff_one, ← h]; exact Ideal.zero_mem _
-  refine IsLocalRing.of_isUnit_or_isUnit_one_sub_self fun a => ?_
-  by_cases ha : a ∈ (J).map (algebraMap B B̂)
-  · right
-    have hu := isUnit_one_add_of_mem_map (J) (fg_J B 𝔫) (Submodule.neg_mem _ ha)
-    rwa [← sub_eq_add_neg] at hu
-  · left; exact isUnit_of_not_mem B 𝔫 ha
-
 theorem le_map_of_ne_top {I : Ideal B̂} (hI : I ≠ ⊤) : I ≤ (J).map (algebraMap B B̂) := by
   intro x hx
   by_contra hxm

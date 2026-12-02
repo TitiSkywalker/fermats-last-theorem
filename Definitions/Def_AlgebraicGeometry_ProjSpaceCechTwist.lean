@@ -48,10 +48,6 @@ theorem Twist.Mon.incl_injective (d : ℤ) {I J : Finset (Fin (n + 1))}
   rintro ⟨a, ha⟩ ⟨b, hb⟩ h
   exact Subtype.ext (Subtype.mk.inj h)
 
-theorem Twist.Mon.incl_val (d : ℤ) {I J : Finset (Fin (n + 1))} (hIJ : I ⊆ J)
-    (a : Twist.Mon n d I) :
-    (Twist.Mon.incl n d hIJ a).1 = a.1 := rfl
-
 abbrev Twist.Sec (R : Type u) [CommRing R] (n : ℕ) (d : ℤ)
     (I : Finset (Fin (n + 1))) : Type u :=
   Twist.Mon n d I →₀ R

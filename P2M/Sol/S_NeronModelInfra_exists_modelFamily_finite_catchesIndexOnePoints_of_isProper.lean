@@ -218,12 +218,6 @@ theorem eq_specMap_evalHom_comp_fromSpec {L : Type u} [CommRing L] (a : Spec (Co
   rw [ofHom_evalHom, Spec.map_comp, Category.assoc, h1, ← Spec.map_comp_assoc, Iso.inv_hom_id,
     Spec.map_id, Category.id_comp]
 
-theorem top_le_preimage_of_mem {L : Type u} [CommRing L] [IsLocalRing L] (a : Spec (CommRingCat.of L) ⟶ AK)
-    {V : AK.Opens} (h : a.base (IsLocalRing.closedPoint L) ∈ V) : ⊤ ≤ a ⁻¹ᵁ V := by
-  rintro x -
-  change a.base x ∈ V
-  exact ((IsLocalRing.specializes_closedPoint x).map a.base.hom.continuous).mem_open V.2 h
-
 end Coordinates
 
 section Family
@@ -290,9 +284,6 @@ def memberChart (i : ι) :
   ⟨(isPullback_member hs hc i).isoPullback.inv ≫ (hU i).fromSpec, by
     rw [Category.assoc, fromSpec_comp_eq K gK (hU i)]
     exact (isPullback_member hs hc i).isoPullback_inv_snd⟩
-
-omit [IsDomain R] [IsFractionRing R K] in
-theorem coordStr_eq (i : ι) : Spec.map (CommRingCat.ofHom (algK K gK (U i))) = coordStr K gK U i := rfl
 
 scoped instance isOpenImmersion_memberChart (i : ι) : IsOpenImmersion (memberChart hU hs hc i).1 := by
   change IsOpenImmersion ((isPullback_member hs hc i).isoPullback.inv ≫ (hU i).fromSpec)

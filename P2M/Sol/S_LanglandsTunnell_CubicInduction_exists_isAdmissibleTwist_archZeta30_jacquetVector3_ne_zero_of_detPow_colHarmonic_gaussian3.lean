@@ -139,11 +139,6 @@ theorem rpow_le_tw {x : ℝ} (hx : 0 < x) {t B : ℝ} (ht : |t| ≤ B) : x ^ t �
   · calc x ^ t ≤ x ^ (-B) := Real.rpow_le_rpow_of_exponent_ge hx h.le hB2
       _ ≤ x ^ B + x ^ (-B) := le_add_of_nonneg_left (Real.rpow_nonneg hx.le _)
 
-theorem tw_le_tw {x : ℝ} (hx : 0 < x) {A B : ℝ} (hA : 0 ≤ A) (hAB : A ≤ B) : tw x A ≤ 2 * tw x B := by
-  have h1 : x ^ A ≤ tw x B := rpow_le_tw hx (by rw [abs_of_nonneg hA]; exact hAB)
-  have h2 : x ^ (-A) ≤ tw x B := rpow_le_tw hx (by rw [abs_neg, abs_of_nonneg hA]; exact hAB)
-  unfold tw at *; linarith
-
 theorem tw_mul_tw_le {x : ℝ} (hx : 0 < x) {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) :
     tw x A * tw x B ≤ 3 * tw x (A + B) := by
   have e1 : x ^ A * x ^ B = x ^ (A + B) := by rw [← Real.rpow_add hx]
@@ -307,11 +302,6 @@ end Ws46K6b0
 namespace Ws46K6b0
 
 open LanglandsTunnell.Converse.ArchR Set Complex
-
-theorem neg_neg_one_pow_cases (a₃ : ZMod 2) : (-(-1 : ℂ) ^ a₃.val) = 1 ∨ (-(-1 : ℂ) ^ a₃.val) = -1 := by
-  rcases (by decide : ∀ b : ZMod 2, b = 0 ∨ b = 1) a₃ with rfl | rfl
-  · right; rw [show (0 : ZMod 2).val = 0 from rfl]; norm_num
-  · left; rw [show (1 : ZMod 2).val = 1 from rfl]; norm_num
 
 open scoped Classical in
 theorem main

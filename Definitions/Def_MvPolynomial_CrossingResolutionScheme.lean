@@ -102,11 +102,6 @@ theorem twist_tinv (a b : TorusRing t) (hab : a * b = 1) : twist t a b hab (tinv
         rw [tT_mul_tinv, mul_one]
     _ = tinv t := by rw [← mul_assoc, h1, one_mul]
 
-theorem twist_comp_algebraMap (a b : TorusRing t) (hab : a * b = 1) :
-    (twist t a b hab).comp (IsScalarTower.toAlgHom W (CrossingQuotient W t) (TorusRing t)) =
-      twist₀ t a b hab :=
-  AlgHom.ext fun c => twist_algebraMap a b hab c
-
 theorem algHom_ext_torus {A : Type*} [CommRing A] [Algebra W A] {f g : TorusRing t →ₐ[W] A}
     (hx : f (xT t) = g (xT t)) (hy : f (yT t) = g (yT t)) : f = g := by
   have key : f.comp (IsScalarTower.toAlgHom W (CrossingQuotient W t) (TorusRing t)) =
@@ -509,9 +504,6 @@ def glueDiagram : GlueIndex e ⥤ Scheme.{u} where
 
 @[simp] theorem glueDiagram_obj (a : GlueIndex e) : (glueDiagram t e).obj a = glueObj t e a := rfl
 
-theorem glueDiagram_map {a b : GlueIndex e} (f : a ⟶ b) :
-    (glueDiagram t e).map f = glueMap t e a b f.le := rfl
-
 instance isOpenImmersion_glueMap (a b : GlueIndex e) (hab : a ≤ b) :
     IsOpenImmersion (glueMap t e a b hab) := by
   cases a <;> cases b <;>
@@ -828,19 +820,6 @@ theorem ι_toSpec (i : Fin e) :
     ι t e i ≫ toSpec t e = Spec.map (CommRingCat.ofHom (algebraMap W (CrossingQuotient W t))) := by
   rw [toSpec, ι_toCrossing_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   exact congrArg (fun φ => Spec.map (CommRingCat.ofHom φ)) (resolutionChart t e i).comp_algebraMap
-
-theorem hom_ext {X : Scheme.{u}} {f g : Resolution t e ⟶ X} (h : ∀ i, ι t e i ≫ f = ι t e i ≫ g) :
-    f = g := by
-  apply colimit.hom_ext
-  intro a
-  cases a with
-  | chart i => exact h i
-  | overlap i hi =>
-    change ιOverlap t e i hi ≫ f = ιOverlap t e i hi ≫ g
-    rw [← overlapToChartLeft_ι, Category.assoc, Category.assoc, h i]
-  | torus h0 =>
-    change ιTorus t e h0 ≫ f = ιTorus t e h0 ≫ g
-    rw [← torusToChart_ι t e ⟨0, h0⟩, Category.assoc, Category.assoc, h]
 
 end Resolution
 

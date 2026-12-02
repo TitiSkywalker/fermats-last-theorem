@@ -31,16 +31,6 @@ variable {X₀ X₁ X₂ X₃ : Scheme.{u}}
 noncomputable def τ (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (m : X₀ ⟶ X₂) (e : f ≫ g = m) : pullback g ⋙ pullback f ≅ pullback m :=
   pullbackComp f g ≪≫ pullbackCongr e
 
-theorem τ_hom_app (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (m : X₀ ⟶ X₂) (e : f ≫ g = m) (M : X₂.Modules) :
-    (τ f g m e).hom.app M = (pullbackComp f g).hom.app M ≫ eqToHom (by rw [e]) := by
-  subst e
-  simp [τ, pullbackCongr]
-
-theorem τ_inv_app (f : X₀ ⟶ X₁) (g : X₁ ⟶ X₂) (m : X₀ ⟶ X₂) (e : f ≫ g = m) (M : X₂.Modules) :
-    (τ f g m e).inv.app M = eqToHom (by rw [e]) ≫ (pullbackComp f g).inv.app M := by
-  subst e
-  simp [τ, pullbackCongr]
-
 noncomputable def sqIso {W X Y Z : Scheme.{u}} {f : W ⟶ X} {g : X ⟶ Z} {h : W ⟶ Y} {k : Y ⟶ Z}
     (e : f ≫ g = h ≫ k) : pullback g ⋙ pullback f ≅ pullback k ⋙ pullback h :=
   pullbackComp f g ≪≫ pullbackCongr e ≪≫ (pullbackComp h k).symm
@@ -301,41 +291,11 @@ variable {c ε} {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
 def Compat (A B : RigData c ε t) (φ : A.L ⟶ B.L) : Prop :=
   (Scheme.Modules.pullback (rigSection c t ε)).map φ ≫ B.α.hom = A.α.hom
 
-lemma Compat.id (A : RigData c ε t) : Compat A A (𝟙 A.L) := by
-  simp [Compat]
-
-lemma Compat.comp {A B D : RigData c ε t} {φ : A.L ⟶ B.L} {ψ : B.L ⟶ D.L} (hφ : Compat A B φ)
-    (hψ : Compat B D ψ) : Compat A D (φ ≫ ψ) := by
-  simp only [Compat, Functor.map_comp, Category.assoc] at *
-  rw [hψ, hφ]
-
 lemma compat_iff_mapIso (A B : RigData c ε t) (φ : A.L ≅ B.L) :
     Compat A B φ.hom ↔ (Scheme.Modules.pullback (rigSection c t ε)).mapIso φ ≪≫ B.α = A.α := by
   constructor
   · intro h; ext : 1; first | exact h | simpa using h | simpa [Compat] using h
   · intro h; first | exact congrArg Iso.hom h | simpa using congrArg Iso.hom h | simpa [Compat] using congrArg Iso.hom h
-
-lemma Compat.inv {A B : RigData c ε t} {φ : A.L ≅ B.L} (h : Compat A B φ.hom) : Compat B A φ.inv := by
-  simp only [Compat] at *
-  rw [← h, ← Category.assoc, ← Functor.map_comp, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
-
-def ofIso (A : RigData c ε t) (L' : (Limits.pullback c t).Modules) (e : L' ≅ A.L)
-    (hL' : Scheme.Modules.IsInvertible L') : RigData c ε t where
-  L := L'
-  isInvertible := hL'
-  α := (Scheme.Modules.pullback (rigSection c t ε)).mapIso e ≪≫ A.α
-
-lemma ofIso_compat_iff {A B : RigData c ε t} {LA LB : (Limits.pullback c t).Modules} (eA : LA ≅ A.L) (eB : LB ≅ B.L)
-    (hA : Scheme.Modules.IsInvertible LA) (hB : Scheme.Modules.IsInvertible LB) (φ : LA ⟶ LB) :
-    Compat (A.ofIso LA eA hA) (B.ofIso LB eB hB) φ ↔ Compat A B (eA.inv ≫ φ ≫ eB.hom) := by
-  simp only [Compat, ofIso, Iso.trans_hom, Functor.mapIso_hom, Functor.map_comp, Category.assoc]
-  constructor
-  · intro h
-    rw [h, ← Functor.map_comp_assoc, Iso.inv_hom_id, CategoryTheory.Functor.map_id, Category.id_comp]
-  · intro h
-    rw [← cancel_epi ((Scheme.Modules.pullback (rigSection c t ε)).map eA.inv), ← Category.assoc,
-      ← Functor.map_comp] at *
-    simpa using h
 
 def rigNatIso {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : SchemeHomOver t' t) :
     Scheme.Modules.pullback (baseChangeSnd c ψ) ⋙ Scheme.Modules.pullback (rigSection c t' ε) ≅
@@ -352,20 +312,6 @@ def pb (A : RigData c ε t) {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of 
 
 @[scoped simp] lemma pb_L (A : RigData c ε t) {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of R)}
     (ψ : SchemeHomOver t' t) : (A.pb ψ).L = (Scheme.Modules.pullback (baseChangeSnd c ψ)).obj A.L := rfl
-
-lemma Compat.pb {A B : RigData c ε t} {φ : A.L ⟶ B.L} (h : Compat A B φ) {T' : Scheme.{u}}
-    {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : SchemeHomOver t' t) :
-    Compat (A.pb ψ) (B.pb ψ) ((Scheme.Modules.pullback (baseChangeSnd c ψ)).map φ) := by
-  simp only [Compat, RigData.pb, Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom] at h ⊢
-  have hn := (rigNatIso (c := c) (ε := ε) ψ).hom.naturality φ
-  simp only [Functor.comp_map] at hn
-  have hn' := hn =≫ ((Scheme.Modules.pullback ψ.1).map B.α.hom ≫ (Scheme.Modules.pullbackUnitIso ψ.1).hom)
-  simp only [Category.assoc] at hn'
-  refine hn'.trans ?_
-  have h2 := congrArg (fun k => (rigNatIso (c := c) (ε := ε) ψ).hom.app A.L ≫
-    (Scheme.Modules.pullback ψ.1).map k ≫ (Scheme.Modules.pullbackUnitIso ψ.1).hom) h
-  simp only [Functor.map_comp, Category.assoc] at h2
-  exact h2
 
 end RigData
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry.RelPicard P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux.RigData"
@@ -405,24 +351,6 @@ lemma exists_compat_iso (A B : RigData c ε t) (h : Nonempty (A.L ≅ B.L)) :
     R c ε t A.toRLB B.toRLB A.α B.α h.some
   exact ⟨φ, (compat_iff_mapIso A B φ).mpr hφ⟩
 
-lemma compat_iso_unique
-    (hH0 : ∀ (A : Type u) [CommRing A] [Algebra R A],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
-      Function.Bijective (algebraMap A Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A), ⊤)))
-    (A B : RigData c ε t) (φ ψ : A.L ≅ B.L) (hφ : Compat A B φ.hom) (hψ : Compat A B ψ.hom) : φ = ψ :=
-  AlgebraicGeometry.RelPicard.RigidifiedLineBundle.iso_eq_of_map_pullback_rigSection_comp_eq R c ε hH0 t
-    A.toRLB B.toRLB A.α B.α φ ψ ((compat_iff_mapIso A B φ).mp hφ) ((compat_iff_mapIso A B ψ).mp hψ)
-
-lemma compat_hom_unique
-    (hH0 : ∀ (A : Type u) [CommRing A] [Algebra R A],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
-      Function.Bijective (algebraMap A Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A), ⊤)))
-    (A B : RigData c ε t) (φ ψ : A.L ⟶ B.L) [IsIso φ] [IsIso ψ] (hφ : Compat A B φ) (hψ : Compat A B ψ) :
-    φ = ψ :=
-  congrArg Iso.hom (compat_iso_unique hH0 A B (asIso φ) (asIso ψ) hφ hψ)
-
 end RigData
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry.RelPicard P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty_iso_of_pullback_finite_faithfullyFlat_of_bijective_sections.AlgebraicGeometry.RelPicard.DescentAux.RigData"
 
@@ -430,67 +358,6 @@ p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RigidifiedLineBundle_nonempty
     {t₁ : T₁ ⟶ Spec (CommRingCat.of R)} {t₂ : T₂ ⟶ Spec (CommRingCat.of R)}
     (ψ₁ : SchemeHomOver t₁ t) (ψ₂ : SchemeHomOver t₂ t) :
     (chosenPullback c ψ₁ ψ₂).p = baseChangeSnd c (postComp ψ₁ (pr₁ ψ₁ ψ₂)) := rfl
-
-def chosenPullback₃' {T T₁ T₂ T₃ : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    {t₁ : T₁ ⟶ Spec (CommRingCat.of R)} {t₂ : T₂ ⟶ Spec (CommRingCat.of R)} {t₃ : T₃ ⟶ Spec (CommRingCat.of R)}
-    (ψ₁ : SchemeHomOver t₁ t) (ψ₂ : SchemeHomOver t₂ t) (ψ₃ : SchemeHomOver t₃ t) :
-    ChosenPullback₃ (chosenPullback c ψ₁ ψ₂) (chosenPullback c ψ₂ ψ₃) (chosenPullback c ψ₁ ψ₃) where
-  chosenPullback := chosenPullback c (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)
-  p := baseChangeSnd c (postComp (postComp ψ₁ (pr₁ ψ₁ ψ₂)) (pr₁ (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)))
-  p₁ := baseChangeSnd c (postComp (pr₁ ψ₁ ψ₂) (pr₁ (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)))
-  p₃ := baseChangeSnd c (postComp (pr₂ ψ₂ ψ₃) (pr₂ (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)))
-  l :=
-    { f := baseChangeSnd c
-        ⟨pullback.lift ((pr₁ (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)).1 ≫ (pr₁ ψ₁ ψ₂).1)
-            ((pr₂ (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)).1 ≫ (pr₂ ψ₂ ψ₃).1)
-          (by
-            have h₁₂ : pullback.fst ψ₁.1 ψ₂.1 ≫ ψ₁.1 = pullback.snd ψ₁.1 ψ₂.1 ≫ ψ₂.1 := pullback.condition
-            have h₂₃ : pullback.fst ψ₂.1 ψ₃.1 ≫ ψ₂.1 = pullback.snd ψ₂.1 ψ₃.1 ≫ ψ₃.1 := pullback.condition
-            have h' : pullback.fst (pullback.snd ψ₁.1 ψ₂.1) (pullback.fst ψ₂.1 ψ₃.1) ≫ pullback.snd ψ₁.1 ψ₂.1 =
-                pullback.snd (pullback.snd ψ₁.1 ψ₂.1) (pullback.fst ψ₂.1 ψ₃.1) ≫ pullback.fst ψ₂.1 ψ₃.1 :=
-              pullback.condition
-            simp only [pr₁_val, pr₂_val, Category.assoc]
-            rw [h₁₂, ← Category.assoc, h', Category.assoc, h₂₃]),
-         by
-          simp only [pr₁_val, pr₂_val]
-          rw [← Category.assoc, pullback.lift_fst, Category.assoc]
-          rfl⟩
-      f_p₁ := by
-        change baseChangeSnd c _ ≫ baseChangeSnd c (pr₁ ψ₁ ψ₃) = _
-        erw [baseChangeSnd_comp]; congr 1; exact Subtype.ext (pullback.lift_fst _ _ _)
-      f_p₂ := by
-        change baseChangeSnd c _ ≫ baseChangeSnd c (pr₂ ψ₁ ψ₃) = _
-        erw [baseChangeSnd_comp]; congr 1; exact Subtype.ext (pullback.lift_snd _ _ _)
-      f_p := by
-        change baseChangeSnd c _ ≫ baseChangeSnd c (postComp ψ₁ (pr₁ ψ₁ ψ₃)) = _
-        erw [baseChangeSnd_comp]; congr 1
-        exact Subtype.ext (by
-          change pullback.lift _ _ _ ≫ pullback.fst _ _ ≫ ψ₁.1 = (pullback.fst _ _ ≫ pullback.fst _ _) ≫ ψ₁.1
-          rw [pullback.lift_fst_assoc, Category.assoc]
-          rfl) }
-  hp₁ := by
-    change baseChangeSnd c (pr₁ (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)) ≫ baseChangeSnd c (pr₁ ψ₁ ψ₂) = _
-    erw [baseChangeSnd_comp]
-  hp₃ := by
-    change baseChangeSnd c (pr₂ (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)) ≫ baseChangeSnd c (pr₂ ψ₂ ψ₃) = _
-    erw [baseChangeSnd_comp]
-
-lemma exists_mem_range_baseChangeSnd {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    {ι : Type u} {U : ι → Scheme.{u}} {uS : ∀ i, U i ⟶ Spec (CommRingCat.of R)} (f : ∀ i, SchemeHomOver (uS i) t)
-    (hf : ∀ x : T, ∃ i, x ∈ Set.range (f i).1.base) (y : ↥(Limits.pullback c t)) :
-    ∃ i, y ∈ Set.range (baseChangeSnd c (f i)).base := by
-  obtain ⟨i, z, hz⟩ := hf ((pullback.snd c t).base y)
-  refine ⟨i, ?_⟩
-  have H := isPullback_baseChangeSnd_snd c (f i)
-  have hy : y ∈ Set.range (pullback.fst (pullback.snd c t) (f i).1).base := by
-    have h := Scheme.Pullback.range_fst (pullback.snd c t) (f i).1
-    have hy' : y ∈ (pullback.snd c t).base ⁻¹' Set.range (f i).1.base := ⟨z, hz⟩
-    rw [← h] at hy'
-    exact hy'
-  obtain ⟨w, hw⟩ := hy
-  refine ⟨H.isoPullback.inv.base w, ?_⟩
-  rw [← hw, ← H.isoPullback_inv_fst]
-  rfl
 
 section MODsec
 
@@ -561,12 +428,6 @@ section bridge
 variable {c ε}
 variable {T T₁ T₂ : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t₁ : T₁ ⟶ Spec (CommRingCat.of R)}
   {t₂ : T₂ ⟶ Spec (CommRingCat.of R)} (ψ₁ : SchemeHomOver t₁ t) (ψ₂ : SchemeHomOver t₂ t)
-
-lemma bc_pr₁_comp : baseChangeSnd c (pr₁ ψ₁ ψ₂) ≫ baseChangeSnd c ψ₁ = baseChangeSnd c (postComp ψ₁ (pr₁ ψ₁ ψ₂)) :=
-  baseChangeSnd_comp c _ _
-
-lemma bc_pr₂_comp : baseChangeSnd c (pr₂ ψ₁ ψ₂) ≫ baseChangeSnd c ψ₂ = baseChangeSnd c (postComp ψ₁ (pr₁ ψ₁ ψ₂)) := by
-  rw [baseChangeSnd_comp, ← postComp_pr₁_eq_postComp_pr₂]
 
 lemma pr₁_comp_val : (pr₁ ψ₁ ψ₂).1 ≫ ψ₁.1 = (postComp ψ₁ (pr₁ ψ₁ ψ₂)).1 := rfl
 

@@ -21,11 +21,6 @@ open AutomorphicForm AdelicDock UnramifiedWhittaker
 
 variable (F : Type) [Field F] [NumberField F]
 
-theorem globalPoints_unipotentGL2 (β : F) :
-    globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [globalPoints, unipotentGL2]
-
 theorem map_unipotentGL2_integers (v : HeightOneSpectrum (𝓞 F)) (r : v.adicCompletionIntegers F) :
     Matrix.GeneralLinearGroup.map (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F)) (unipotentGL2 r) =
       unipotentGL2 (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) r) := by

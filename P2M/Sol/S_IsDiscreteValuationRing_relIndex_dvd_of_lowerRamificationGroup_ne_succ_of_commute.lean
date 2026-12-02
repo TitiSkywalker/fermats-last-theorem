@@ -172,16 +172,6 @@ theorem smul_sub_dvd_smul_sub_of_mem_lowerRamificationGroup_zero
   rw [← hdecomp] at h12
   exact (lt_min h1 h2).not_ge h12
 
-theorem mem_lowerRamificationGroup_iff_smul_uniformizer_sub_mem_pow
-    {ϖ : R} (hϖ : Irreducible ϖ) {s : G} (hs : s ∈ lowerRamificationGroup R G 0) (i : ℕ) :
-    s ∈ lowerRamificationGroup R G i ↔ s • ϖ - ϖ ∈ IsLocalRing.maximalIdeal R ^ (i + 1) := by
-  refine ⟨fun h => (mem_lowerRamificationGroup.mp h) ϖ, fun h => ?_⟩
-  rw [mem_lowerRamificationGroup]
-  intro x
-  obtain ⟨c, hc⟩ := smul_sub_dvd_smul_sub_of_mem_lowerRamificationGroup_zero hϖ hs x
-  rw [hc]
-  exact Ideal.mul_mem_right _ _ h
-
 end Core
 
 theorem core_fin [Finite G] [PerfectField (ResidueField R)] {ϖ : R} (hϖ : Irreducible ϖ) {s : G}

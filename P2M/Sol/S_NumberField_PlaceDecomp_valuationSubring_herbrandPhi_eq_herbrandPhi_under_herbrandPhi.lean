@@ -70,13 +70,6 @@ theorem herbrandPhi_eq_of_equiv (e : R ≃+* R') (f : G ≃* G') (hef : ∀ (g :
   unfold herbrandPhi
   simp only [lowerRamificationCard_eq_of_equiv e f hef]
 
-theorem lowerRamificationGroup_map_equiv (e : R ≃+* R') (f : G ≃* G') (hef : ∀ (g : G) (x : R), e (g • x) = f g • e x) (i : ℕ) :
-    (lowerRamificationGroup R G i).map f.toMonoidHom = lowerRamificationGroup R' G' i := by
-  ext g'
-  constructor
-  · rintro ⟨g, hg, rfl⟩; exact (mem_lowerRamificationGroup_iff_of_equiv e f hef g i).1 hg
-  · intro hg'; refine ⟨f.symm g', (mem_lowerRamificationGroup_iff_of_equiv e f hef _ i).2 (by simpa using hg'), by simp⟩
-
 end inv
 
 end XCSTAR.Herb

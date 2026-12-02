@@ -50,14 +50,6 @@ theorem ringHom_ext_zp {P : Type*} [Semiring P] (f g : ℤp →+* P) : f = g := 
   haveI : IsLocalization.AtPrime ℤp (Ideal.span {(p : ℤ)}) := GaloisRep.isLocalization_ratLocalizedAt Fact.out
   exact IsLocalization.ringHom_ext (Ideal.span {(p : ℤ)}).primeCompl (RingHom.ext_int _ _)
 
-def algHomOfRingHom {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤp A] [Algebra ℤp B] (f : A →+* B) :
-    A →ₐ[ℤp] B :=
-  { f with
-    commutes' := fun c => RingHom.congr_fun (ringHom_ext_zp (p := p) (f.comp (algebraMap ℤp A)) (algebraMap ℤp B)) c }
-
-theorem algHomOfRingHom_apply {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤp A] [Algebra ℤp B]
-    (f : A →+* B) (a : A) : algHomOfRingHom (p := p) f a = f a := rfl
-
 def tensorAddHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
     (F : A →+* L) (G : M →+* L) : A ⊗[ℤp] M →+ L :=
   TensorProduct.liftAddHom
@@ -165,32 +157,6 @@ theorem map_ker_mul_map_ker_le
   refine (Ideal.map_mono ?_).trans (Ideal.map_le_iff_le_comap.mpr hrad)
   rw [← Ideal.sInf_minimalPrimes, hmin, sInf_pair]
   exact Ideal.mul_le_inf
-
-theorem case_zero
-    (ι : ↥(chartAlgFin p (ΓN p M H hpM) hj) →ₐ[ℤp] ↥(chartAlgFin p (ΓM M H) hj))
-    (w : ↥(chartAlgFin p (ΓM M H) hj) ≃ₐ[ℤp] ↥(chartAlgFin p (ΓM M H) hj))
-    {L : Type*} [CommRing L] (θ₀ : ↥(chartAlgFin p (ΓM M H) hj) →+* L)
-    (hfrob : ∀ b : ↥(chartAlgFin p (ΓN p M H hpM) hj), θ₀ (w (ι b)) = θ₀ (ι b) ^ p)
-    (σ : Fin 2 → (κ ⊗[ℤp] ↥(chartAlgFin p (ΓM M H) hj) →ₐ[κ] κ ⊗[ℤp] ↥(chartAlgFin p (ΓN p M H hpM) hj)))
-    (h0 : ∀ z, σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) ι z) = z)
-    (h1 : ∀ z, σ 1 z = σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) w.toAlgHom z))
-    (hI0 : Ideal.map (Algebra.TensorProduct.includeRight : ↥(chartAlgFin p (ΓM M H) hj) →ₐ[ℤp] κ ⊗[ℤp] ↥(chartAlgFin p (ΓM M H) hj))
-        (RingHom.ker θ₀) ≤ RingHom.ker (σ 0).toRingHom)
-    (b : ↥(chartAlgFin p (ΓN p M H hpM) hj)) :
-    σ 1 ((1 : κ) ⊗ₜ[ℤp] ι b) = ((1 : κ) ⊗ₜ[ℤp] b) ^ p := by
-  have hu : (1 : κ) ⊗ₜ[ℤp] (w (ι b) - (ι b) ^ p) ∈ RingHom.ker (σ 0).toRingHom :=
-    hI0 (Ideal.mem_map_of_mem _ (by rw [RingHom.mem_ker, map_sub, map_pow, hfrob b, sub_self]))
-  have hu' : σ 0 ((1 : κ) ⊗ₜ[ℤp] w (ι b)) = σ 0 ((1 : κ) ⊗ₜ[ℤp] ((ι b) ^ p)) := by
-    rw [← sub_eq_zero, ← map_sub, ← TensorProduct.tmul_sub]
-    exact hu
-  calc σ 1 ((1 : κ) ⊗ₜ[ℤp] ι b)
-      = σ 0 ((1 : κ) ⊗ₜ[ℤp] w (ι b)) := by
-        rw [h1, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgEquiv.toAlgHom_apply]
-    _ = σ 0 ((1 : κ) ⊗ₜ[ℤp] ((ι b) ^ p)) := hu'
-    _ = σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) ι (((1 : κ) ⊗ₜ[ℤp] b) ^ p)) := by
-        rw [map_pow (Algebra.TensorProduct.map (AlgHom.id κ κ) ι), Algebra.TensorProduct.map_tmul, AlgHom.id_apply,
-          Algebra.TensorProduct.tmul_pow, one_pow]
-    _ = ((1 : κ) ⊗ₜ[ℤp] b) ^ p := h0 _
 
 theorem one_tmul_j_eq_pow_of_case_one
     (ι : ↥(chartAlgFin p (ΓN p M H hpM) hj) →ₐ[ℤp] ↥(chartAlgFin p (ΓM M H) hj)) (hιj : ι (jChartFin p (ΓN p M H hpM) hj) = jChartFin p (ΓM M H) hj)
@@ -347,24 +313,6 @@ theorem ιFin_eq_ιInf_iff (x₀ : ↥(XFin R F j)) (xi : ↥(XInf R F j)) :
   · rintro ⟨m, rfl, rfl⟩
     change (fFin R F j ≫ ιFin R F j).base m = (fInf R F j ≫ ιInf R F j).base m
     rw [glue_condition]
-
-theorem range_fInf :
-    Set.range (fInf R F j).base =
-      ((PrimeSpectrum.basicOpen (jInvChartInf R F j) : TopologicalSpace.Opens (PrimeSpectrum ↥(chartAlgInf R F j))) :
-        Set (PrimeSpectrum ↥(chartAlgInf R F j))) := by
-  letI := (inclInf R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclInf R F j
-  exact PrimeSpectrum.localization_away_comap_range ↥(chartAlgMid R F j) (jInvChartInf R F j)
-
-theorem ιInf_mem_range_ιFin_iff (xi : ↥(XInf R F j)) :
-    (ιInf R F j).base xi ∈ Set.range (ιFin R F j).base ↔ jInvChartInf R F j ∉ xi.asIdeal := by
-  rw [← PrimeSpectrum.mem_basicOpen, ← SetLike.mem_coe, ← range_fInf, Set.mem_range]
-  constructor
-  · rintro ⟨x₀, h⟩
-    obtain ⟨m, -, hm⟩ := (ιFin_eq_ιInf_iff R F j x₀ xi).mp h
-    exact ⟨m, hm⟩
-  · rintro ⟨m, rfl⟩
-    exact ⟨(fFin R F j).base m, (ιFin_eq_ιInf_iff R F j _ _).mpr ⟨m, rfl, rfl⟩⟩
 
 end Generic
 

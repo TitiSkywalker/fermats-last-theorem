@@ -68,14 +68,6 @@ theorem locIsoOnBase_of_iso' {S' : Type} [CommRing S'] {X : Scheme.{0}} (g : X �
     {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' :=
   fun _ => ⟨⊤, trivial, ⟨(Scheme.Modules.pullback _).mapIso e⟩⟩
 
-theorem kernelTrivial_of_iso {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k)) (L : RelativeGroupLaw k f)
-    (𝓛 𝓛' : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛) (h𝓛' : Scheme.Modules.IsInvertible 𝓛')
-    (e : 𝓛 ≅ 𝓛') (h : KernelTrivial f L 𝓛) : KernelTrivial f L 𝓛' := by
-  obtain ⟨eΛ⟩ := nonempty_mumfordBundle_iso_of_iso f L 𝓛 𝓛' h𝓛 h𝓛' e
-  intro R _ t x hx
-  apply h R t x
-  exact (LocIsoOnBase.equivalence _).trans (locIsoOnBase_of_iso' _ ((Scheme.Modules.pullback (sliceAt f x)).mapIso eΛ)) hx
-
 theorem rosatiCompatible_of_iso {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k)) (L : RelativeGroupLaw k f)
     {I : Type} (act : I → (A ⟶ A)) (act_over : ∀ x : I, act x ≫ f = f) (star : I → I)
     (𝓛 𝓛' : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛) (h𝓛' : Scheme.Modules.IsInvertible 𝓛')

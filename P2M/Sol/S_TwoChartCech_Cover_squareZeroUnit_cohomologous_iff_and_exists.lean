@@ -62,10 +62,6 @@ theorem red_includeRight (b : B) :
     red K V B (Algebra.TensorProduct.includeRight (R := K) (A := TrivSqZeroExt K V) b) = b := by
   simp [Algebra.TensorProduct.includeRight_apply]
 
-theorem σ_includeRight (b : B) :
-    σ K V B (Algebra.TensorProduct.includeRight (R := K) (A := TrivSqZeroExt K V) b) = 0 := by
-  simp [Algebra.TensorProduct.includeRight_apply]
-
 omit [IsCentralScalar K V] in
 theorem σ_one : σ K V B 1 = 0 := by
   rw [Algebra.TensorProduct.one_def, σ_tmul, TrivSqZeroExt.snd_one, TensorProduct.tmul_zero]
@@ -100,15 +96,6 @@ theorem incl_mul_incl (w w' : B ⊗[K] V) : incl K V B w * incl K V B w' = 0 := 
             TensorProduct.zero_tmul]
       | add x y hx hy => rw [map_add, mul_add, hx, hy, add_zero]
   | add x y hx hy => rw [map_add, add_mul, hx, hy, add_zero]
-
-theorem includeRight_mul_incl (b : B) (w : B ⊗[K] V) :
-    Algebra.TensorProduct.includeRight (R := K) (A := TrivSqZeroExt K V) b * incl K V B w = incl K V B (b • w) := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp
-  | tmul b' v =>
-      rw [Algebra.TensorProduct.includeRight_apply, incl_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
-        TensorProduct.smul_tmul', incl_tmul, smul_eq_mul]
-  | add x y hx hy => rw [map_add, mul_add, hx, hy, smul_add, map_add]
 
 def unitOf (w : B ⊗[K] V) : (TrivSqZeroExt K V ⊗[K] B)ˣ where
   val := 1 + incl K V B w
@@ -174,13 +161,6 @@ theorem map_incl (w : B ⊗[K] V) :
 
 theorem red_map (z : TrivSqZeroExt K V ⊗[K] B) :
     red K V C (Algebra.TensorProduct.map (AlgHom.id K (TrivSqZeroExt K V)) ρ z) = ρ (red K V B z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul a b => simp [Algebra.TensorProduct.map_tmul]
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
-
-theorem σ_map (z : TrivSqZeroExt K V ⊗[K] B) :
-    σ K V C (Algebra.TensorProduct.map (AlgHom.id K (TrivSqZeroExt K V)) ρ z) = ρ.toLinearMap.rTensor V (σ K V B z) := by
   induction z using TensorProduct.induction_on with
   | zero => simp
   | tmul a b => simp [Algebra.TensorProduct.map_tmul]

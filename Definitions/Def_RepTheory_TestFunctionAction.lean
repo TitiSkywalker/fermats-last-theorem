@@ -22,50 +22,6 @@ abbrev HasOpenStabilizer (G : Type*) {M : Type*} [Group G] [TopologicalSpace G] 
 
 variable [MulAction G M]
 
-theorem hasOpenStabilizer_iff_exists_isOpen_subgroup [ContinuousMul G] {v : M} :
-    HasOpenStabilizer G v ↔ ∃ U : Subgroup G, IsOpen (U : Set G) ∧ ∀ u ∈ U, u • v = v := by
-  constructor
-  · intro hv
-    exact ⟨MulAction.stabilizer G v, hv, fun u hu => MulAction.mem_stabilizer_iff.mp hu⟩
-  · rintro ⟨U, hUo, hUv⟩
-    exact Subgroup.isOpen_mono (fun u hu => MulAction.mem_stabilizer_iff.mpr (hUv u hu)) hUo
-
-theorem hasOpenStabilizer_iff_exists_isCompact_isOpen_subgroup [ContinuousMul G]
-    (hex : ∃ K : Subgroup G, IsCompact (K : Set G) ∧ IsOpen (K : Set G)) {v : M} :
-    HasOpenStabilizer G v ↔
-      ∃ K : Subgroup G, IsCompact (K : Set G) ∧ IsOpen (K : Set G) ∧ ∀ u ∈ K, u • v = v := by
-  constructor
-  · intro hv
-    obtain ⟨K₀, hK₀c, hK₀o⟩ := hex
-    refine ⟨K₀ ⊓ MulAction.stabilizer G v, ?_, ?_, ?_⟩
-    · rw [Subgroup.coe_inf]
-      exact hK₀c.inter_right (Subgroup.isClosed_of_isOpen _ hv)
-    · rw [Subgroup.coe_inf]
-      exact hK₀o.inter hv
-    · intro u hu
-      exact MulAction.mem_stabilizer_iff.mp (Subgroup.mem_inf.mp hu).2
-  · rintro ⟨K, -, hKo, hKv⟩
-    exact hasOpenStabilizer_iff_exists_isOpen_subgroup.mpr ⟨K, hKo, hKv⟩
-
-theorem HasOpenStabilizer.smul [ContinuousMul G] {v : M} (hv : HasOpenStabilizer G v) (g : G) :
-    HasOpenStabilizer G (g • v) := by
-  have hset : ((MulAction.stabilizer G (g • v) : Subgroup G) : Set G)
-      = (fun h : G => g⁻¹ * h * g) ⁻¹' ((MulAction.stabilizer G v : Subgroup G) : Set G) := by
-    ext h
-    simp only [SetLike.mem_coe, Set.mem_preimage, MulAction.mem_stabilizer_iff]
-    constructor
-    · intro hh
-      calc (g⁻¹ * h * g) • v = g⁻¹ • h • g • v := by rw [mul_smul, mul_smul]
-        _ = g⁻¹ • g • v := by rw [hh]
-        _ = v := inv_smul_smul g v
-    · intro hh
-      calc h • g • v = g • g⁻¹ • h • g • v := (smul_inv_smul g _).symm
-        _ = g • (g⁻¹ * h * g) • v := by rw [mul_smul, mul_smul]
-        _ = g • v := by rw [hh]
-  show IsOpen ((MulAction.stabilizer G (g • v) : Subgroup G) : Set G)
-  rw [hset]
-  exact hv.preimage (by fun_prop)
-
 theorem HasOpenStabilizer.const_smul [ContinuousMul G] {R : Type*} [SMul R M] [SMulCommClass G R M]
     {v : M} (hv : HasOpenStabilizer G v) (r : R) : HasOpenStabilizer G (r • v) := by
   refine Subgroup.isOpen_mono (H₁ := MulAction.stabilizer G v) (fun g hg => ?_) hv
@@ -86,27 +42,6 @@ theorem isLocallyConstant_indicator_const_of_isClopen {X : Type*} [TopologicalSp
 end OpenStabilizer
 
 section Witness
-
-theorem hasOpenStabilizer_one_int_real_prod_units :
-    letI : MulAction (Multiplicative ℝ × ℤˣ) ℤ :=
-      MulAction.compHom ℤ (MonoidHom.snd (Multiplicative ℝ) ℤˣ)
-    HasOpenStabilizer (Multiplicative ℝ × ℤˣ) (1 : ℤ) ∧
-      MulAction.stabilizer (Multiplicative ℝ × ℤˣ) (1 : ℤ) ≠ ⊤ := by
-  letI : MulAction (Multiplicative ℝ × ℤˣ) ℤ :=
-    MulAction.compHom ℤ (MonoidHom.snd (Multiplicative ℝ) ℤˣ)
-  refine ⟨?_, fun htop => ?_⟩
-  · have hcont : Continuous fun p : Multiplicative ℝ × ℤˣ => ((p.2 : ℤˣ) : ℤ) :=
-      Units.continuous_val.comp continuous_snd
-    have hopen : IsOpen ((fun p : Multiplicative ℝ × ℤˣ => ((p.2 : ℤˣ) : ℤ)) ⁻¹' {1}) :=
-      (isOpen_discrete _).preimage hcont
-    unfold HasOpenStabilizer
-    convert hopen using 1
-    ext p
-    simp [MulAction.mem_stabilizer_iff, MulAction.compHom_smul_def, Units.smul_def]
-  · have hmem : ((1 : Multiplicative ℝ), (-1 : ℤˣ)) ∈
-        MulAction.stabilizer (Multiplicative ℝ × ℤˣ) (1 : ℤ) := by
-      rw [htop]; exact Subgroup.mem_top _
-    simp [MulAction.mem_stabilizer_iff, MulAction.compHom_smul_def, Units.smul_def] at hmem
 
 end Witness
 
@@ -524,13 +459,6 @@ theorem heckeSmul_zero_vector (μ : Measure G) (f : G → 𝕜) :
 variable [TopologicalSpace G] [ContinuousMul G]
 
 omit [SMulCommClass G 𝕜 V] in
-theorem heckeSmul_eq_sum (μ : Measure G) {f : G → 𝕜} (hf : IsLocallyConstant f)
-    (hf' : HasCompactSupport f) {v : V} (hv : HasOpenStabilizer G v) {T : Finset V}
-    (hT : ∀ g : G, f g • g • v ≠ 0 → f g • g • v ∈ T) :
-    heckeSmul μ f v = ∑ w ∈ T, measureCoeff 𝕜 μ ((fun g => f g • g • v) ⁻¹' {w}) • w :=
-  finiteRangeIntegral_eq_sum 𝕜 μ (finite_range_heckeIntegrand hf hf' hv) hT
-
-omit [SMulCommClass G 𝕜 V] in
 theorem heckeSmul_add_right [OpensMeasurableSpace G] (μ : Measure G)
     [IsFiniteMeasureOnCompacts μ] {f : G → 𝕜} (hf : IsLocallyConstant f)
     (hf' : HasCompactSupport f) {v w : V} (hv : HasOpenStabilizer G v) (hw : HasOpenStabilizer G w) :
@@ -556,23 +484,6 @@ theorem heckeSmul_smul_right [OpensMeasurableSpace G] (μ : Measure G)
   exact finiteRangeIntegral_const_smul 𝕜 μ (finite_range_heckeIntegrand hf hf' hv)
     (measurableSet_fiber_heckeIntegrand hf hv)
     (fun x hx => measure_fiber_heckeIntegrand_ne_top μ hf' v hx) c
-
-theorem heckeSmul_neg_right [OpensMeasurableSpace G] (μ : Measure G)
-    [IsFiniteMeasureOnCompacts μ] {f : G → 𝕜} (hf : IsLocallyConstant f)
-    (hf' : HasCompactSupport f) {w : V} (hw : HasOpenStabilizer G w) :
-    heckeSmul μ f (-w) = -heckeSmul μ f w := by
-  have h := heckeSmul_smul_right μ hf hf' hw (-1 : 𝕜)
-  rwa [neg_one_smul, neg_one_smul] at h
-
-theorem heckeSmul_sub_right [OpensMeasurableSpace G] (μ : Measure G)
-    [IsFiniteMeasureOnCompacts μ] {f : G → 𝕜} (hf : IsLocallyConstant f)
-    (hf' : HasCompactSupport f) {v w : V} (hv : HasOpenStabilizer G v) (hw : HasOpenStabilizer G w) :
-    heckeSmul μ f (v - w) = heckeSmul μ f v - heckeSmul μ f w := by
-  have hneg : HasOpenStabilizer G (-w) := by
-    have h := hw.const_smul (-1 : 𝕜)
-    rwa [neg_one_smul] at h
-  rw [sub_eq_add_neg, heckeSmul_add_right μ hf hf' hv hneg,
-    heckeSmul_neg_right μ hf hf' hw, ← sub_eq_add_neg]
 
 omit [SMulCommClass G 𝕜 V] in
 theorem heckeSmul_add_left [OpensMeasurableSpace G] (μ : Measure G)
@@ -713,22 +624,6 @@ theorem heckeSmul_heckeIdempotent_of_forall_smul_eq (μ : Measure G) {K : Set G}
 
 variable [TopologicalSpace G] [ContinuousMul G]
 
-omit [SMulCommClass G 𝕜 V] in
-theorem exists_isLocallyConstant_hasCompactSupport_heckeSmul_eq_self
-    (μ : Measure G) [μ.IsOpenPosMeasure] [IsFiniteMeasureOnCompacts μ]
-    (hex : ∃ K : Subgroup G, IsCompact (K : Set G) ∧ IsOpen (K : Set G)) {v : V}
-    (hv : HasOpenStabilizer G v) :
-    ∃ f : G → 𝕜, IsLocallyConstant f ∧ HasCompactSupport f ∧ heckeSmul μ f v = v := by
-  obtain ⟨K, hKc, hKo, hKfix⟩ :=
-    (hasOpenStabilizer_iff_exists_isCompact_isOpen_subgroup hex).mp hv
-  have hKne : μ (K : Set G) ≠ 0 := hKo.measure_ne_zero μ ⟨1, K.one_mem⟩
-  have hKfin : μ (K : Set G) ≠ ⊤ := hKc.measure_lt_top.ne
-  refine ⟨heckeIdempotent 𝕜 μ (K : Set G), ?_, ?_, ?_⟩
-  · exact isLocallyConstant_heckeIdempotent 𝕜 μ ⟨Subgroup.isClosed_of_isOpen _ hKo, hKo⟩
-  · exact hasCompactSupport_heckeIdempotent 𝕜 μ hKc (Subgroup.isClosed_of_isOpen _ hKo)
-  · exact heckeSmul_heckeIdempotent_of_forall_smul_eq μ hKne hKfin
-      (fun k hk => hKfix k hk)
-
 end Idempotent
 
 section Projection
@@ -762,12 +657,6 @@ theorem smul_sub_self_mem_augmentationSubmodule {K : Subgroup G} {k : G} (hk : k
     k • u - u ∈ augmentationSubmodule 𝕜 K :=
   Submodule.subset_span ⟨k, hk, u, rfl⟩
 
-omit [Algebra ℝ 𝕜] [MeasurableSpace G] in
-theorem hasOpenStabilizer_of_mem_fixedPointsSubmodule {K : Subgroup G}
-    (hKo : IsOpen (K : Set G)) {v : V} (hv : v ∈ fixedPointsSubmodule 𝕜 K) :
-    HasOpenStabilizer G v :=
-  (hasOpenStabilizer_iff_exists_isOpen_subgroup).mpr ⟨K, hKo, hv⟩
-
 theorem heckeSmul_heckeIdempotent_mem_fixedPoints [OpensMeasurableSpace G] [MeasurableMul G]
     (μ : Measure G) [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ] {K : Subgroup G}
     (hKo : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) {w : V} (hw : HasOpenStabilizer G w) :
@@ -788,17 +677,6 @@ theorem heckeSmul_heckeIdempotent_mem_fixedPoints [OpensMeasurableSpace G] [Meas
         (by exact fun hmem => hh ((mul_mem_cancel_left (K.inv_mem hk)).mp hmem))]
   rw [hinv] at htrans
   exact htrans.symm
-
-theorem heckeSmul_heckeIdempotent_idem [OpensMeasurableSpace G] [MeasurableMul G]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ] {K : Subgroup G}
-    (hKo : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) (hKne : μ (K : Set G) ≠ 0)
-    {w : V} (hw : HasOpenStabilizer G w) :
-    heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G))
-        (heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) w)
-      = heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) w :=
-  heckeSmul_heckeIdempotent_of_forall_smul_eq μ hKne hKc.measure_lt_top.ne
-    (fun k hk => (mem_fixedPointsSubmodule_iff.mp
-      (heckeSmul_heckeIdempotent_mem_fixedPoints μ hKo hKc hw)) k hk)
 
 omit [SMulCommClass G 𝕜 V] in
 theorem measureCoeff_smul_sub_heckeSmul_indicator_mem_augmentation [OpensMeasurableSpace G]
@@ -926,87 +804,6 @@ theorem sub_heckeSmul_heckeIdempotent_mem_augmentation [OpensMeasurableSpace G]
   rw [h2] at h3
   rw [h1]
   exact h3
-
-theorem fixedPoints_sup_augmentation_eq_top [OpensMeasurableSpace G] [MeasurableMul G]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [IsFiniteMeasureOnCompacts μ]
-    (hsm : ∀ v : V, HasOpenStabilizer G v) {K : Subgroup G}
-    (hKo : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) (hKne : μ (K : Set G) ≠ 0) :
-    (fixedPointsSubmodule 𝕜 K) ⊔ (augmentationSubmodule 𝕜 K) = (⊤ : Submodule 𝕜 V) := by
-  rw [Submodule.eq_top_iff']
-  intro w
-  have hw : HasOpenStabilizer G w := hsm w
-  have hsplit : w = heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) w
-      + (w - heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) w) := by
-    abel
-  rw [hsplit]
-  exact Submodule.add_mem _
-    (Submodule.mem_sup_left (heckeSmul_heckeIdempotent_mem_fixedPoints μ hKo hKc hw))
-    (Submodule.mem_sup_right (sub_heckeSmul_heckeIdempotent_mem_augmentation μ hKo hKc hKne hw))
-
-theorem heckeSmul_heckeIdempotent_eq_zero_of_mem_augmentation [OpensMeasurableSpace G]
-    [MeasurableMul G] (μ : Measure G) [μ.IsMulRightInvariant] [IsFiniteMeasureOnCompacts μ]
-    (hsm : ∀ v : V, HasOpenStabilizer G v) {K : Subgroup G}
-    (hKo : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) {x : V}
-    (hx : x ∈ augmentationSubmodule 𝕜 K) :
-    heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) x = 0 := by
-  have hlc : IsLocallyConstant (heckeIdempotent 𝕜 μ (K : Set G)) :=
-    isLocallyConstant_heckeIdempotent 𝕜 μ ⟨Subgroup.isClosed_of_isOpen _ hKo, hKo⟩
-  have hcs : HasCompactSupport (heckeIdempotent 𝕜 μ (K : Set G)) :=
-    hasCompactSupport_heckeIdempotent 𝕜 μ hKc (Subgroup.isClosed_of_isOpen _ hKo)
-  refine Submodule.span_induction
-    (p := fun y _ => heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) y = 0) ?_ ?_ ?_ ?_ hx
-  ·
-    rintro _ ⟨k, hk, u, rfl⟩
-    have hu : HasOpenStabilizer G u := hsm u
-    have hku : HasOpenStabilizer G (k • u) := hu.smul k
-    rw [heckeSmul_sub_right μ hlc hcs hku hu]
-    have hρ := heckeSmul_smul_vector μ hlc hcs hu k
-    have hinv : (fun h => heckeIdempotent 𝕜 μ (K : Set G) (h * k⁻¹))
-        = heckeIdempotent 𝕜 μ (K : Set G) := by
-      funext h
-      by_cases hh : h ∈ (K : Set G)
-      · rw [heckeIdempotent_apply_of_mem 𝕜 μ hh, heckeIdempotent_apply_of_mem 𝕜 μ
-          (by exact (mul_mem_cancel_right (K.inv_mem hk)).mpr hh)]
-      · rw [heckeIdempotent_apply_of_notMem 𝕜 μ hh, heckeIdempotent_apply_of_notMem 𝕜 μ
-          (by exact fun hmem => hh ((mul_mem_cancel_right (K.inv_mem hk)).mp hmem))]
-    rw [hinv] at hρ
-    rw [hρ, sub_self]
-  ·
-    exact heckeSmul_zero_vector μ _
-  ·
-    intro y z _ _ hy hz
-    have hys : HasOpenStabilizer G y := hsm y
-    have hzs : HasOpenStabilizer G z := hsm z
-    rw [heckeSmul_add_right μ hlc hcs hys hzs, hy, hz, add_zero]
-  ·
-    intro a y _ hy
-    have hys : HasOpenStabilizer G y := hsm y
-    rw [heckeSmul_smul_right μ hlc hcs hys a, hy, smul_zero]
-
-theorem disjoint_fixedPoints_augmentation [OpensMeasurableSpace G] [MeasurableMul G]
-    (μ : Measure G) [μ.IsMulRightInvariant] [IsFiniteMeasureOnCompacts μ]
-    (hsm : ∀ v : V, HasOpenStabilizer G v) {K : Subgroup G}
-    (hKo : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) (hKne : μ (K : Set G) ≠ 0) :
-    Disjoint (fixedPointsSubmodule 𝕜 K) (augmentationSubmodule 𝕜 K : Submodule 𝕜 V) := by
-  rw [Submodule.disjoint_def]
-  intro x hxfix hxaug
-  have h1 : heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) x = x :=
-    heckeSmul_heckeIdempotent_of_forall_smul_eq μ hKne hKc.measure_lt_top.ne
-      (fun k hk => (mem_fixedPointsSubmodule_iff.mp hxfix) k hk)
-  have h2 : heckeSmul μ (heckeIdempotent 𝕜 μ (K : Set G)) x = 0 :=
-    heckeSmul_heckeIdempotent_eq_zero_of_mem_augmentation μ hsm hKo hKc hxaug
-  rw [h1] at h2
-  exact h2
-
-theorem isCompl_fixedPoints_augmentation [OpensMeasurableSpace G] [MeasurableMul G]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [μ.IsMulRightInvariant]
-    [IsFiniteMeasureOnCompacts μ] (hsm : ∀ v : V, HasOpenStabilizer G v) {K : Subgroup G}
-    (hKo : IsOpen (K : Set G)) (hKc : IsCompact (K : Set G)) (hKne : μ (K : Set G) ≠ 0) :
-    IsCompl (fixedPointsSubmodule 𝕜 K) (augmentationSubmodule 𝕜 K : Submodule 𝕜 V) := by
-  constructor
-  · exact disjoint_fixedPoints_augmentation μ hsm hKo hKc hKne
-  · rw [codisjoint_iff]
-    exact fixedPoints_sup_augmentation_eq_top μ hsm hKo hKc hKne
 
 end Projection
 

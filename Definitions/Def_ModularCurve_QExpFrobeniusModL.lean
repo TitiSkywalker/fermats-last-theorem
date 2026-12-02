@@ -151,10 +151,6 @@ theorem qExpFrobeniusDivPushforwardModL_single (w : Place K (qExpFunctionFieldC 
         (n * w.inertiaDegAlong (qExpFrobeniusModL K Γ ℓ) (qExpFrobeniusModL_isIntegral K Γ ℓ)) :=
   Divisor.pushforwardAlong_single (qExpFrobeniusModL K Γ ℓ) (qExpFrobeniusModL_isIntegral K Γ ℓ) w n
 
-theorem degree_qExpFrobeniusDivPushforwardModL (D : Divisor K (qExpFunctionFieldC K Γ)) :
-    Divisor.degree (qExpFrobeniusDivPushforwardModL K Γ ℓ D) = Divisor.degree D :=
-  Divisor.degree_pushforwardAlong (qExpFrobeniusModL K Γ ℓ) (qExpFrobeniusModL_isIntegral K Γ ℓ) D
-
 end PlacesDivisors
 
 section Jacobian
@@ -215,13 +211,6 @@ def qExpFrobeniusPic0PushforwardModL (hfin : FiniteAlong K (qExpFrobeniusModL K 
     exact Divisor.isPrincipal_pushforwardAlong (qExpFrobeniusModL K Γ ℓ)
       (qExpFrobeniusModL_isIntegral K Γ ℓ) hfin hN hD)
 
-theorem qExpFrobeniusPic0PushforwardModL_mk (hfin : FiniteAlong K (qExpFrobeniusModL K Γ ℓ))
-    (hN : NormFormulaAlong K (qExpFrobeniusModL K Γ ℓ) hfin)
-    (D : Divisor.degZero (K := K) (F := qExpFunctionFieldC K Γ)) :
-    qExpFrobeniusPic0PushforwardModL K Γ ℓ hfin hN (Pic0.mk D) =
-      Pic0.mk (qExpFrobeniusDegZeroPushforwardModL K Γ ℓ D) :=
-  rfl
-
 def qExpFrobeniusPic0PullbackModL [HasPrincipalDivisors K (qExpFunctionFieldC K Γ)]
     (hFI : FundamentalIdentityAlong K (qExpFrobeniusModL K Γ ℓ) (qExpFrobeniusModL_isIntegral K Γ ℓ)) :
     Pic0 K (qExpFunctionFieldC K Γ) →+ Pic0 K (qExpFunctionFieldC K Γ) :=
@@ -230,13 +219,6 @@ def qExpFrobeniusPic0PullbackModL [HasPrincipalDivisors K (qExpFunctionFieldC K 
     simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
     exact Divisor.isPrincipal_pullbackAlong (qExpFrobeniusModL K Γ ℓ)
       (qExpFrobeniusModL_isIntegral K Γ ℓ) hD)
-
-theorem qExpFrobeniusPic0PullbackModL_mk [HasPrincipalDivisors K (qExpFunctionFieldC K Γ)]
-    (hFI : FundamentalIdentityAlong K (qExpFrobeniusModL K Γ ℓ) (qExpFrobeniusModL_isIntegral K Γ ℓ))
-    (D : Divisor.degZero (K := K) (F := qExpFunctionFieldC K Γ)) :
-    qExpFrobeniusPic0PullbackModL K Γ ℓ hFI (Pic0.mk D) =
-      Pic0.mk (qExpFrobeniusDegZeroPullbackModL K Γ ℓ hFI D) :=
-  rfl
 
 open Classical in
 
@@ -292,10 +274,6 @@ theorem qExpFrobeniusPullbackModL_mk [HasPrincipalDivisors K (qExpFunctionFieldC
     qExpFrobeniusPullbackModL K Γ ℓ (Pic0.mk D) = Pic0.mk (qExpFrobeniusDegZeroPullbackModL K Γ ℓ hFI D) := by
   rw [qExpFrobeniusPullbackModL_eq hfin hFI hN]
   rfl
-
-theorem qExpFrobeniusPullbackModL_of_not (h : ¬ QExpFrobeniusInputsModL K Γ ℓ) :
-    qExpFrobeniusPullbackModL K Γ ℓ = 0 := by
-  rw [qExpFrobeniusPullbackModL, dif_neg h]
 
 end Jacobian
 

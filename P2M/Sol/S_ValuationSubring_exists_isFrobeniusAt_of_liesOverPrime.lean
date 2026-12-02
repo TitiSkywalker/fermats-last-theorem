@@ -98,48 +98,6 @@ theorem isAlgebraic_Qbar : Algebra.IsAlgebraic ℚ ℚ̄ := by
 
 end Bundle
 
-theorem exists_smul_center_eq {q : ℕ} (hq : q.Prime) {A A₀ : ValuationSubring ℚ̄}
-    (hA : A.LiesOverPrime q) (hA₀ : A₀.LiesOverPrime q) :
-    ∃ g : ℚ̄ ≃ₐ[ℚ] ℚ̄, center A₀ = g • center A := by
-  classical
-  haveI := isGalois_Qbar
-  haveI := isAlgebraic_Qbar
-  haveI : Algebra.IsIntegral ℚ ℚ̄ := Algebra.isAlgebraic_iff_isIntegral.mp inferInstance
-  letI : TopologicalSpace ℤ̄ := ⊥
-  haveI : DiscreteTopology ℤ̄ := ⟨rfl⟩
-  haveI : ContinuousSMul (ℚ̄ ≃ₐ[ℚ] ℚ̄) ℤ̄ := by
-    refine continuousSMul_iff_stabilizer_isOpen.mpr fun b => ?_
-    haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {(b : ℚ̄)}) :=
-      IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral (b : ℚ̄))
-    refine Subgroup.isOpen_mono ?_
-      (IntermediateField.fixingSubgroup_isOpen (IntermediateField.adjoin ℚ {(b : ℚ̄)}))
-    intro g hg
-    rw [MulAction.mem_stabilizer_iff]
-    apply Subtype.ext
-    change g • (b : ℚ̄) = b
-    rw [IntermediateField.mem_fixingSubgroup_iff] at hg
-    exact hg _ (IntermediateField.mem_adjoin_simple_self ℚ (b : ℚ̄))
-  haveI : Algebra.IsInvariant ℤ ℤ̄ (ℚ̄ ≃ₐ[ℚ] ℚ̄) := ⟨fun b hb => by
-    have hb' : (b : ℚ̄) ∈ Set.range (algebraMap ℚ ℚ̄) := by
-      rw [InfiniteGalois.mem_range_algebraMap_iff_fixed]
-      intro g
-      exact congrArg (fun z : ℤ̄ => (z : ℚ̄)) (hb g)
-    obtain ⟨r, hr⟩ := hb'
-    have hrint : IsIntegral ℤ r := by
-      have h := b.2
-      rw [mem_integralClosure_iff, ← hr] at h
-      exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom ℤ ℚ ℚ̄)
-        (algebraMap ℚ ℚ̄).injective).mp h
-    obtain ⟨n, hn⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ℤ) (K := ℚ)).mp hrint
-    refine ⟨n, Subtype.ext ?_⟩
-    show ((algebraMap ℤ ℤ̄ n : ℤ̄) : ℚ̄) = b
-    rw [← hr, ← hn]
-    simp⟩
-  have hu : (center A).under ℤ = (center A₀).under ℤ := by
-    rw [center_under hq hA, center_under hq hA₀]
-  exact Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite
-    (A := ℤ) (G := ℚ̄ ≃ₐ[ℚ] ℚ̄) (center A) (center A₀) hu
-
 end PlaceTransitivity
 p2m_reactivate "P2MW.S_ValuationSubring_exists_isFrobeniusAt_of_liesOverPrime.PlaceTransitivity"
 

@@ -665,44 +665,6 @@ theorem exists_outside (hp : p.Prime) (H : Subgroup (ZMod M)ˣ)
             zero_at_cusps' := fun hc => hzero _ hc }, ?_⟩
   rfl
 
-theorem coe_diamondLinH_inv_diamondLinH (H : Subgroup (ZMod M)ˣ) (k : ℤ) (d' : (ZMod M)ˣ)
-    (F : CuspForm (CohCarrier.GammaH M H) k) :
-    ⇑(CuspForm.diamondLinH k d'⁻¹ (CuspForm.diamondLinH k d' F)) = ⇑F := by
-  have hD := CuspForm.stableD M H k
-  rw [CuspForm.coe_diamondLinH_apply k hD, CuspForm.coe_diamondLinH_apply k hD, ← SlashAction.slash_mul,
-    ← map_mul]
-  have hmem : ((CuspForm.gammaLift M d' : Gamma0 M) : SL(2, ℤ)) * ((CuspForm.gammaLift M d'⁻¹ : Gamma0 M) : SL(2, ℤ))
-      ∈ CohCarrier.GammaH M H := by
-    refine CohCarrier.mem_GammaH_iff.mpr ⟨(Gamma0 M).mul_mem (CuspForm.gammaLift M d').2 (CuspForm.gammaLift M d'⁻¹).2, ?_⟩
-    have : CohCarrier.gamma0Units M ⟨((CuspForm.gammaLift M d' : Gamma0 M) : SL(2, ℤ)) *
-        ((CuspForm.gammaLift M d'⁻¹ : Gamma0 M) : SL(2, ℤ)), (Gamma0 M).mul_mem (CuspForm.gammaLift M d').2
-          (CuspForm.gammaLift M d'⁻¹).2⟩ =
-        CohCarrier.gamma0Units M (CuspForm.gammaLift M d') * CohCarrier.gamma0Units M (CuspForm.gammaLift M d'⁻¹) := by
-      rw [← map_mul]; rfl
-    rw [this, CuspForm.gamma0Units_gammaLift, CuspForm.gamma0Units_gammaLift, mul_inv_cancel]
-    exact one_mem H
-  exact SlashInvariantFormClass.slash_action_eq F _ (Subgroup.mem_map.mpr ⟨_, hmem, rfl⟩)
-
-theorem exists_inside (hp : p.Prime) (H : Subgroup (ZMod M)ˣ)
-    (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Dvd.intro_left p W.hM.symm) u = 1 → u ∈ H)
-    (k : ℤ) (F : CuspForm (CohCarrier.GammaH M H) k)
-    (d' : (ZMod M)ˣ)
-    (hd' : (ZMod.unitsMap (Dvd.intro_left p W.hM.symm) d' : ZMod W.R) * (p : ZMod W.R) = 1) :
-    ∃ G : CuspForm (CohCarrier.GammaH W.R (H.map (ZMod.unitsMap (Dvd.intro_left p W.hM.symm)))) k,
-      ⇑G = ⇑F + (p : ℂ) ^ (2 - k) •
-        ModularForm.heckeU k p (ModularForm.alSlash W k ⇑(CuspForm.diamondLinH k d' F)) := by
-  have hd : (ZMod.unitsMap (Dvd.intro_left p W.hM.symm) d'⁻¹ : ZMod W.R) = (p : ZMod W.R) := by
-    rw [map_inv]
-    have hu := Units.inv_mul (ZMod.unitsMap (Dvd.intro_left p W.hM.symm) d')
-
-    calc ((ZMod.unitsMap (Dvd.intro_left p W.hM.symm) d')⁻¹ : (ZMod W.R)ˣ).val
-        = ((ZMod.unitsMap (Dvd.intro_left p W.hM.symm) d')⁻¹ : (ZMod W.R)ˣ).val *
-            ((ZMod.unitsMap (Dvd.intro_left p W.hM.symm) d' : ZMod W.R) * (p : ZMod W.R)) := by rw [hd', mul_one]
-      _ = (p : ZMod W.R) := by rw [← mul_assoc, hu, one_mul]
-  obtain ⟨G, hG⟩ := exists_outside W hp H hHp k (CuspForm.diamondLinH k d' F) d'⁻¹ hd
-  refine ⟨G, ?_⟩
-  rw [hG, coe_diamondLinH_inv_diamondLinH]
-
 end AlTrHk2
 p2m_reactivate "P2MW.S_CuspForm_exists_GammaH_coe_eq_diamondLinH_add_smul_heckeU_alSlash.AlTrHk P2MW.S_CuspForm_exists_GammaH_coe_eq_diamondLinH_add_smul_heckeU_alSlash.AlTrHk2"
 

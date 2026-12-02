@@ -54,10 +54,8 @@ theorem τ_frob (w : 𝕎) : τ (WittVector.frobenius w) = w := by
   exact (WittVector.frobeniusEquiv p κ).symm_apply_apply w
 
 theorem τ_add (w w' : 𝕎) : τ (w + w') = τ w + τ w' := map_add _ _ _
-theorem τ_sub (w w' : 𝕎) : τ (w - w') = τ w - τ w' := map_sub _ _ _
 theorem τ_mul (w w' : 𝕎) : τ (w * w') = τ w * τ w' := map_mul _ _ _
 theorem τ_zero : τ (0 : 𝕎) = 0 := map_zero _
-theorem τ_natCast (n : ℕ) : τ (n : 𝕎) = n := map_natCast _ n
 theorem τ_p_pow (n : ℕ) : τ ((p : 𝕎) ^ n) = (p : 𝕎) ^ n := by
   show (WittVector.frobeniusEquiv p κ).symm ((p : 𝕎) ^ n) = (p : 𝕎) ^ n
   rw [map_pow, map_natCast]
@@ -79,21 +77,6 @@ theorem V_iter_sub (n : ℕ) (f g : M) : (⇑V)^[n] (f - g) = (⇑V)^[n] f - (�
   have h := V_iter_add (X := X) n (f - g) g
   rw [sub_add_cancel] at h
   rw [h, add_sub_cancel_right]
-
-theorem V_iter_smul (n : ℕ) (w : 𝕎) (f : M) :
-    (⇑V)^[n] (w • f) = (τ^[n] w) • (⇑V)^[n] f := by
-  induction n generalizing w f with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply, Function.iterate_succ_apply, Function.iterate_succ_apply, V_smul, ih]
-
-theorem smul_V_iter (n : ℕ) (w : 𝕎) (f : M) :
-    w • (⇑V)^[n] f = (⇑V)^[n] (((⇑(WittVector.frobenius (p := p) (R := κ)))^[n] w) • f) := by
-  induction n generalizing w f with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', smul_verschiebungInt, ih, ← Function.iterate_succ_apply' (⇑V),
-      ← Function.iterate_succ_apply (⇑(WittVector.frobenius (p := p) (R := κ)))]
 
 theorem p_smul_eq (f : M) : (p : 𝕎) • f = V (frobenius f) := by
   rw [verschiebungInt_apply_eq_verschiebung, verschiebung_frobenius_eq_smul]

@@ -265,14 +265,6 @@ theorem natCast (n : ℕ) : IsRat W (fun _ _ => (n : k)) :=
   (const (W := W) (n : F)).of_eq fun _ _ => by simp
 
 omit [DecidableEq k] in
-theorem fst : IsRat W (fun (x : k) (_ : k) => x) :=
-  ⟨C X, 1, ∅, Set.finite_empty, fun x y _ _ => by simp⟩
-
-omit [DecidableEq k] in
-theorem snd : IsRat W (fun (_ : k) (y : k) => y) :=
-  ⟨Y, 1, ∅, Set.finite_empty, fun x y _ _ => by simp⟩
-
-omit [DecidableEq k] in
 theorem add (hf : IsRat W f) (hg : IsRat W g) : IsRat W (fun x y => f x y + g x y) := by
   obtain ⟨n₁, d₁, B₁, hB₁, h₁⟩ := hf
   obtain ⟨n₂, d₂, B₂, hB₂, h₂⟩ := hg

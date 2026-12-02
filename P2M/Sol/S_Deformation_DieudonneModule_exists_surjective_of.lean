@@ -39,12 +39,6 @@ theorem ρ_zero (f : U p) : ρ p 0 f = f := by
   have : (⇑(τ p 0) : Var p → Var p) = id := funext fun v => by simp
   simp [ρ, this, rename_id]
 
-theorem ρ_ρ (r s : ZMod p) (f : U p) : ρ p r (ρ p s f) = ρ p (s + r) f := by
-  simp only [ρ, rename_rename]
-  have : (⇑(τ p r) ∘ ⇑(τ p s) : Var p → Var p) = ⇑(τ p (s + r)) := funext fun v => by
-    simp [add_assoc]
-  rw [this]
-
 noncomputable def sh (r : ZMod p) (d : Var p →₀ ℕ) : Var p →₀ ℕ := d.mapDomain (τ p r)
 
 theorem sh_apply (r : ZMod p) (d : Var p →₀ ℕ) (j : ZMod p) (l : ℕ) :
@@ -71,10 +65,6 @@ theorem coeff_ρ (r : ZMod p) (d : Var p →₀ ℕ) (f : U p) :
   exact coeff_rename_mapDomain _ (τ p r).injective _ _
 
 def IsFixed (d : Var p →₀ ℕ) : Prop := ∀ (j : ZMod p) (l : ℕ), d (j, l) = d (0, l)
-
-theorem sh_eq_self_of_isFixed {d : Var p →₀ ℕ} (hd : IsFixed p d) (r : ZMod p) : sh p r d = d := by
-  ext ⟨j, l⟩
-  rw [sh_apply, hd (j - r) l, hd j l]
 
 theorem isFixed_of_sh_one {d : Var p →₀ ℕ} (hd : sh p 1 d = d) : IsFixed p d := by
   have step : ∀ (j : ZMod p) (l : ℕ), d (j, l) = d (j - 1, l) := fun j l => by

@@ -20,10 +20,6 @@ theorem comp_rev_comp_rev {n : ℕ} (t : K.OIdx n) : (t ∘ Fin.rev) ∘ Fin.rev
 theorem ointer_le_ointer_comp_rev {n : ℕ} (t : K.OIdx n) : K.ointer t ≤ K.ointer (t ∘ Fin.rev) :=
   le_iInf fun j => iInf_le _ (Fin.rev j)
 
-theorem ointer_comp_rev_le_ointer {n : ℕ} (t : K.OIdx n) : K.ointer (t ∘ Fin.rev) ≤ K.ointer t :=
-  le_iInf fun j => (iInf_le (fun i => K.U ((t ∘ Fin.rev) i)) (Fin.rev j)).trans
-    (le_of_eq (congrArg (fun i => K.U (t i)) (Fin.rev_rev j)))
-
 end Scheme.OrderedAffineCover
 
 namespace OModulePresheaf

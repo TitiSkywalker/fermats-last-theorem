@@ -10,16 +10,6 @@ namespace FLT.ModularFundamentalDomain
 open FLT.HyperbolicMeasure FLT.Gamma0ExactVolume FLT.FundamentalDomainExactVolume
 open FLT.L2ProductionInstance
 
-theorem neg_one_smul_eq (z : ℍ) : (-1 : SL(2, ℤ)) • z = z := by
-  rw [show (-1 : SL(2, ℤ)) = -(1 : SL(2, ℤ)) from rfl, SL_neg_smul, one_smul]
-
-theorem neg_one_smul_set_eq (s : Set ℍ) : (-1 : SL(2, ℤ)) • s = s := by
-  ext z
-  simp only [Set.mem_smul_set]
-  constructor
-  · rintro ⟨w, hw, rfl⟩; rwa [neg_one_smul_eq]
-  · exact fun hz => ⟨z, hz, neg_one_smul_eq z⟩
-
 theorem one_ne_neg_one : (1 : SL(2, ℤ)) ≠ -1 := by
   intro h
   have h00 := congrArg (fun A : SL(2, ℤ) => (A : Matrix (Fin 2) (Fin 2) ℤ) 0 0) h
@@ -28,9 +18,6 @@ theorem one_ne_neg_one : (1 : SL(2, ℤ)) ≠ -1 := by
 theorem inv_neg_eq (γ : SL(2, ℤ)) : (-γ)⁻¹ = -γ⁻¹ :=
   (eq_inv_of_mul_eq_one_left (by rw [neg_mul_neg, inv_mul_cancel])).symm
 
-theorem inv_neg_one : (-1 : SL(2, ℤ))⁻¹ = -1 := by
-  rw [inv_neg_eq, inv_one]
-
 theorem ne_neg_self (γ : SL(2, ℤ)) : γ ≠ -γ := by
   intro h
   apply one_ne_neg_one
@@ -38,28 +25,6 @@ theorem ne_neg_self (γ : SL(2, ℤ)) : γ ≠ -γ := by
     _ = γ⁻¹ * (-γ) := by rw [← h]
     _ = -(γ⁻¹ * γ) := by rw [mul_neg]
     _ = -1 := by rw [inv_mul_cancel]
-
-theorem smul_fd_inter_fd_subset {γ : SL(2, ℤ)} (h1 : γ ≠ 1) (h2 : γ ≠ -1) :
-    γ • (𝒟 : Set ℍ) ∩ 𝒟 ⊆ (𝒟 : Set ℍ) \ 𝒟ᵒ := by
-  rintro z ⟨hzγ, hz⟩
-  refine ⟨hz, fun hzo => ?_⟩
-  rw [Set.mem_smul_set_iff_inv_smul_mem] at hzγ
-  rcases ModularGroup.eq_one_or_neg_one_of_mem_fdo_mem_fd hzo hzγ with h | h
-  · exact h1 (by rw [← inv_inv γ, h, inv_one])
-  · exact h2 (by rw [← inv_inv γ, h, inv_neg_one])
-
-theorem volume_smul_fd_inter_fd {γ : SL(2, ℤ)} (h1 : γ ≠ 1) (h2 : γ ≠ -1) :
-    volume (γ • (𝒟 : Set ℍ) ∩ 𝒟) = 0 :=
-  measure_mono_null (smul_fd_inter_fd_subset h1 h2) volume_fd_diff_fdo
-
-theorem gate_not_isFundamentalDomain_sl2z :
-    ¬ MeasureTheory.IsFundamentalDomain SL(2, ℤ) (𝒟 : Set ℍ) volume := by
-  intro h
-  have hae : MeasureTheory.AEDisjoint volume
-      ((1 : SL(2, ℤ)) • (𝒟 : Set ℍ)) ((-1 : SL(2, ℤ)) • (𝒟 : Set ℍ)) :=
-    h.aedisjoint one_ne_neg_one
-  rw [MeasureTheory.AEDisjoint, one_smul, neg_one_smul_set_eq, Set.inter_self] at hae
-  exact FLT.FundamentalDomainExactVolume.gate_volume_ne_zero hae
 
 def goodSet : Set ℍ := {z | ∃ γ : SL(2, ℤ), γ • z ∈ (𝒟ᵒ : Set ℍ)}
 
@@ -179,39 +144,5 @@ theorem tsum_setLIntegral_fd_smul (F : ℍ → ℝ≥0∞) (hF : Measurable F) :
               ENNReal.tsum_mul_right
           _ = 2 * F z := by rw [tsum_indicator_smul_fd hz]
     _ = 2 * ∫⁻ z, F z ∂volume := lintegral_const_mul 2 hF
-
-theorem setLIntegral_fd_tsum_smul (F : ℍ → ℝ≥0∞) (hF : Measurable F) :
-    ∫⁻ w in (𝒟 : Set ℍ), (∑' γ : SL(2, ℤ), F (γ • w)) ∂volume =
-      2 * ∫⁻ z, F z ∂volume := by
-  rw [← tsum_setLIntegral_fd_smul F hF]
-  exact lintegral_tsum fun γ =>
-    (hF.comp (Homeomorph.smul γ (α := ℍ)).measurable).aemeasurable.restrict
-
-theorem gate_two_routes :
-    ∑' γ : SL(2, ℤ), ∫⁻ w in (𝒟 : Set ℍ),
-        (𝒟ᵒ : Set ℍ).indicator (fun _ => (1 : ℝ≥0∞)) (γ • w) ∂volume =
-      2 * ENNReal.ofReal (Real.pi / 3) := by
-  rw [tsum_setLIntegral_fd_smul _ (measurable_const.indicator ModularGroup.isOpen_fdo.measurableSet),
-    lintegral_indicator ModularGroup.isOpen_fdo.measurableSet, setLIntegral_one,
-    volume_fdo_eq_volume_fd, volume_fd_eq]
-
-theorem gate_factor_two_load_bearing :
-    (2 : ℝ≥0∞) * ENNReal.ofReal (Real.pi / 3) ≠ ENNReal.ofReal (Real.pi / 3) := by
-  intro h
-  have hne : ENNReal.ofReal (Real.pi / 3) ≠ 0 := by
-    rw [← volume_fd_eq]
-    exact FLT.FundamentalDomainExactVolume.gate_volume_ne_zero
-  have hlt : ENNReal.ofReal (Real.pi / 3) ≠ ⊤ := ENNReal.ofReal_ne_top
-  have := (ENNReal.mul_eq_right hne hlt).mp h
-  norm_num at this
-
-theorem gate_two_routes_ne_zero_ne_top :
-    (2 : ℝ≥0∞) * ENNReal.ofReal (Real.pi / 3) ≠ 0 ∧
-      (2 : ℝ≥0∞) * ENNReal.ofReal (Real.pi / 3) ≠ ⊤ := by
-  constructor
-  · refine mul_ne_zero (by norm_num) ?_
-    rw [← volume_fd_eq]
-    exact FLT.FundamentalDomainExactVolume.gate_volume_ne_zero
-  · exact ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top
 
 end FLT.ModularFundamentalDomain

@@ -274,12 +274,6 @@ def pairing : LinearMap.BilinForm ℤ_[p] T :=
 
 @[scoped simp] theorem pairing_apply (x y : T) : E.pairing x y = E.pair x y := rfl
 
-theorem pair_eq_of_forall {x y x' y' : T}
-    (h : ∀ k, E.e k ((x' : ℕ → J) k) ((y' : ℕ → J) k) = E.e k ((x : ℕ → J) k) ((y : ℕ → J) k)) :
-    E.pair x' y' = E.pair x y := by
-  refine PadicInt.ext_of_toZModPow.1 fun k => ?_
-  rw [toZModPow_pair, toZModPow_pair, h k]
-
 theorem pair_eq_cyc_mul [∀ i : ℕ, HasEnoughRootsOfUnity K (p ^ i)] (τ : K ≃+* K) {x y x' y' : T}
     (h : ∀ k, E.e k ((x' : ℕ → J) k) ((y' : ℕ → J) k) = τ (E.e k ((x : ℕ → J) k) ((y : ℕ → J) k))) :
     E.pair x' y' = ((cyclotomicCharacter K p τ : ℤ_[p]ˣ) : ℤ_[p]) * E.pair x y := by
@@ -312,10 +306,6 @@ def BV (P : LinearMap.BilinForm R T) : LinearMap.BilinForm K (K ⊗[R] T) := P.b
 
 theorem BV_tmul (P : LinearMap.BilinForm R T) (c c' : K) (x y : T) :
     BV K P (c ⊗ₜ x) (c' ⊗ₜ y) = (P x y) • (c * c') := rfl
-
-theorem tmul_eq_smul_one_tmul (c : K) (x : T) :
-    c ⊗ₜ[R] x = c • ((1 : K) ⊗ₜ[R] x) := by
-  rw [smul_tmul', smul_eq_mul, mul_one]
 
 theorem BV_adjoint (P : LinearMap.BilinForm R T) (φ φ' : T →ₗ[R] T)
     (h : ∀ x y, P (φ x) y = P x (φ' y)) (v w : K ⊗[R] T) :
@@ -413,15 +403,6 @@ theorem BV_separating {ι : Type*} [Fintype ι] [DecidableEq ι] [IsDomain R]
     by_contra hne
     have hc0 : bK.equivFun v ≠ 0 := fun h0 => hne (bK.equivFun.injective (by rw [h0, map_zero]))
     exact hdetK (Matrix.exists_vecMul_eq_zero_iff.mp ⟨_, hc0, hc⟩)
-
-theorem mem_span_one_tmul (v : K ⊗[R] T) :
-    v ∈ Submodule.span K ((fun x : T => (1 : K) ⊗ₜ[R] x) '' Set.univ) := by
-  induction v using TensorProduct.induction_on with
-  | zero => exact Submodule.zero_mem _
-  | tmul c x =>
-    rw [tmul_eq_smul_one_tmul]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, Set.mem_univ _, rfl⟩)
-  | add v w hv hw => exact Submodule.add_mem _ hv hw
 
 end BC
 p2m_reactivate "P2MW.S_ModularCurve_exists_bilinForm_tateModule_jOne_hecke_selfAdjoint_rep_eq_cyclotomicCharacter_mul_of_forall_pow_eq_one.WeilCycOne.LevelPairing"

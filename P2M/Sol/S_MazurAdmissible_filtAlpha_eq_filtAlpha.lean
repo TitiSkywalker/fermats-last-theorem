@@ -90,11 +90,6 @@ private def _root_.MazurAdmissible.OpenAction.toSub (Φ : OpenAction M) (S : Add
 end OpenAction
 p2m_export "MazurAdmissible" "OpenAction.toSub"
 p2m_open_scoped "MazurAdmissible.OpenAction" in
-theorem OpenAction.mem_toSub (Φ : OpenAction M) (S : AddSubgroup M)
-    (hS : ∀ σ : Gal, ∀ x ∈ S, Φ.φ σ x ∈ S) (v : Φ.V) :
-    v ∈ Φ.toSub S hS ↔ (show M from v) ∈ S := Iff.rfl
-
-p2m_open_scoped "MazurAdmissible.OpenAction" in
 theorem OpenAction.toSub_toAddSubgroup (Φ : OpenAction M) (S : AddSubgroup M)
     (hS : ∀ σ : Gal, ∀ x ∈ S, Φ.φ σ x ∈ S) :
     (Φ.toSub S hS).toAddSubgroup = S := SetLike.coe_injective rfl
@@ -253,50 +248,7 @@ variable {q : ℕ} {Φ : OpenAction M} {N : AddSubgroup M}
   {ΦN : OpenAction ↥N} {ΦQ : OpenAction (M ⧸ N)}
   (cN : AdmissibleChain q ΦN) (cQ : AdmissibleChain q ΦQ)
 
-def spliceStep (i : Fin (cN.n + cQ.n + 1)) : AddSubgroup M :=
-  if h : (i : ℕ) ≤ cN.n then (cN.step ⟨i, by omega⟩).map N.subtype
-  else (cQ.step ⟨i - cN.n, by omega⟩).comap (QuotientAddGroup.mk' N)
-
-def spliceTag (i : Fin (cN.n + cQ.n)) : Bool :=
-  if h : (i : ℕ) + 1 ≤ cN.n then cN.tag ⟨i, by omega⟩ else cQ.tag ⟨i - cN.n, by omega⟩
-
 variable {cN cQ}
-
-theorem spliceStep_of_le (i : Fin (cN.n + cQ.n + 1)) (h : (i : ℕ) ≤ cN.n) :
-    spliceStep cN cQ i = (cN.step ⟨i, by omega⟩).map N.subtype := by
-  rw [spliceStep, dif_pos h]
-
-theorem spliceStep_of_ge (i : Fin (cN.n + cQ.n + 1)) (h : cN.n ≤ (i : ℕ)) :
-    spliceStep cN cQ i = (cQ.step ⟨i - cN.n, by omega⟩).comap (QuotientAddGroup.mk' N) := by
-  by_cases h' : (i : ℕ) ≤ cN.n
-  ·
-    have hi : (i : ℕ) = cN.n := le_antisymm h' h
-    rw [spliceStep, dif_pos h']
-    have h1 : (⟨i, by omega⟩ : Fin (cN.n + 1)) = Fin.last cN.n := Fin.ext hi
-    have h2 : (⟨i - cN.n, by omega⟩ : Fin (cQ.n + 1)) = 0 := Fin.ext (by simp [hi])
-    rw [h1, h2, cN.htop, cQ.hbot, AddMonoidHom.comap_bot, QuotientAddGroup.ker_mk',
-      ← AddMonoidHom.range_eq_map, AddSubgroup.range_subtype]
-  · rw [spliceStep, dif_neg h']
-
-theorem relIndex_spliceStep (hq : q.Prime) (i : Fin (cN.n + cQ.n)) :
-    (spliceStep cN cQ i.castSucc).relIndex (spliceStep cN cQ i.succ) = q := by
-  by_cases h : (i : ℕ) + 1 ≤ cN.n
-  · rw [spliceStep_of_le i.castSucc (by simp; omega), spliceStep_of_le i.succ (by simpa using h),
-      ← AddSubgroup.relIndex_comap,
-      AddSubgroup.comap_map_eq_self_of_injective N.subtype_injective]
-    have := cN.hcard ⟨i, by omega⟩
-    exact this
-  · rw [not_le] at h
-    rw [spliceStep_of_ge i.castSucc (by simp; omega), spliceStep_of_ge i.succ (by simp; omega),
-      AddSubgroup.relIndex_comap,
-      AddSubgroup.map_comap_eq_self_of_surjective (QuotientAddGroup.mk'_surjective N)]
-    have e1 : (⟨i - cN.n, by omega⟩ : Fin cQ.n).castSucc = ⟨(i.castSucc : ℕ) - cN.n, by simp; omega⟩ :=
-      Fin.ext (by simp)
-    have e2 : (⟨i - cN.n, by omega⟩ : Fin cQ.n).succ = ⟨(i.succ : ℕ) - cN.n, by simp; omega⟩ :=
-      Fin.ext (by simp; omega)
-    have := cQ.hcard ⟨i - cN.n, by omega⟩
-    rw [e1, e2] at this
-    exact this
 
 end Splice
 p2m_reactivate "P2MW.S_MazurAdmissible_filtAlpha_eq_filtAlpha.MazurAdmissible.OpenAction"
@@ -308,114 +260,10 @@ local notation "Gal" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
 variable {q : ℕ} {Φ : OpenAction M} {N : AddSubgroup M}
   {ΦN : OpenAction ↥N} {ΦQ : OpenAction (M ⧸ N)}
 
-theorem isTrivialStep_map (hΦN : ∀ (σ : Gal) (x : ↥N), (ΦN.φ σ x : M) = Φ.φ σ x)
-    {A B : AddSubgroup ↥N} (h : IsTrivialStep ΦN A B) :
-    IsTrivialStep Φ (A.map N.subtype) (B.map N.subtype) := by
-  intro σ x hx
-  obtain ⟨y, hy, rfl⟩ := AddSubgroup.mem_map.mp hx
-  refine AddSubgroup.mem_map.mpr ⟨ΦN.φ σ y - y, h σ y hy, ?_⟩
-  simp [hΦN]
-
-theorem isCyclotomicStep_map (hΦN : ∀ (σ : Gal) (x : ↥N), (ΦN.φ σ x : M) = Φ.φ σ x)
-    {A B : AddSubgroup ↥N} (h : IsCyclotomicStep q ΦN A B) :
-    IsCyclotomicStep q Φ (A.map N.subtype) (B.map N.subtype) := by
-  intro σ ζ hζ a ha x hx
-  obtain ⟨y, hy, rfl⟩ := AddSubgroup.mem_map.mp hx
-  refine AddSubgroup.mem_map.mpr ⟨ΦN.φ σ y - a • y, h σ ζ hζ a ha y hy, ?_⟩
-  simp [hΦN]
-
-theorem isTrivialStep_comap
-    (hΦQ : ∀ (σ : Gal) (x : M), ΦQ.φ σ (QuotientAddGroup.mk x) = QuotientAddGroup.mk (Φ.φ σ x))
-    {A B : AddSubgroup (M ⧸ N)} (h : IsTrivialStep ΦQ A B) :
-    IsTrivialStep Φ (A.comap (QuotientAddGroup.mk' N)) (B.comap (QuotientAddGroup.mk' N)) := by
-  intro σ x hx
-  rw [AddSubgroup.mem_comap, QuotientAddGroup.mk'_apply] at hx ⊢
-  have := h σ _ hx
-  rwa [hΦQ, ← QuotientAddGroup.mk_sub] at this
-
-theorem isCyclotomicStep_comap
-    (hΦQ : ∀ (σ : Gal) (x : M), ΦQ.φ σ (QuotientAddGroup.mk x) = QuotientAddGroup.mk (Φ.φ σ x))
-    {A B : AddSubgroup (M ⧸ N)} (h : IsCyclotomicStep q ΦQ A B) :
-    IsCyclotomicStep q Φ (A.comap (QuotientAddGroup.mk' N)) (B.comap (QuotientAddGroup.mk' N)) := by
-  intro σ ζ hζ a ha x hx
-  rw [AddSubgroup.mem_comap, QuotientAddGroup.mk'_apply] at hx ⊢
-  have := h σ ζ hζ a ha _ hx
-  rwa [hΦQ, ← QuotientAddGroup.mk_nsmul, ← QuotientAddGroup.mk_sub] at this
-
 variable (hq : q.Prime)
   (hΦN : ∀ (σ : Gal) (x : ↥N), (ΦN.φ σ x : M) = Φ.φ σ x)
   (hΦQ : ∀ (σ : Gal) (x : M), ΦQ.φ σ (QuotientAddGroup.mk x) = QuotientAddGroup.mk (Φ.φ σ x))
   (cN : AdmissibleChain q ΦN) (cQ : AdmissibleChain q ΦQ)
-
-def spliceChain : AdmissibleChain q Φ where
-  n := cN.n + cQ.n
-  step := spliceStep cN cQ
-  hbot := by
-    rw [spliceStep_of_le _ (Nat.zero_le _)]
-    have : (⟨((0 : Fin (cN.n + cQ.n + 1)) : ℕ), by simp⟩ : Fin (cN.n + 1)) = 0 := Fin.ext rfl
-    rw [this, cN.hbot, AddSubgroup.map_bot]
-  htop := by
-    rw [spliceStep_of_ge _ (by simp)]
-    have : (⟨((Fin.last (cN.n + cQ.n)) : ℕ) - cN.n, by simp⟩ : Fin (cQ.n + 1)) = Fin.last cQ.n :=
-      Fin.ext (by simp)
-    rw [this, cQ.htop, AddSubgroup.comap_top]
-  hmono i := by
-    by_cases h : (i : ℕ) + 1 ≤ cN.n
-    · rw [spliceStep_of_le i.castSucc (by simp; omega), spliceStep_of_le i.succ (by simpa using h)]
-      exact AddSubgroup.map_mono (by
-        have := cN.hmono ⟨i, by omega⟩
-        exact this)
-    · rw [not_le] at h
-      rw [spliceStep_of_ge i.castSucc (by simp; omega), spliceStep_of_ge i.succ (by simp; omega)]
-      refine AddSubgroup.comap_mono ?_
-      have := cQ.hmono ⟨i - cN.n, by omega⟩
-      convert this using 2 <;> simp <;> omega
-  tag := spliceTag cN cQ
-  hcard i := relIndex_spliceStep hq i
-  hact i := by
-    by_cases h : (i : ℕ) + 1 ≤ cN.n
-    · rw [spliceTag, dif_pos h, spliceStep_of_le i.castSucc (by simp; omega),
-        spliceStep_of_le i.succ (by simpa using h)]
-      have hact := cN.hact ⟨i, by omega⟩
-      split_ifs with ht
-      · rw [if_pos ht] at hact; exact isTrivialStep_map hΦN hact
-      · rw [if_neg ht] at hact; exact isCyclotomicStep_map hΦN hact
-    · rw [not_le] at h
-      rw [spliceTag, dif_neg (by omega), spliceStep_of_ge i.castSucc (by simp; omega),
-        spliceStep_of_ge i.succ (by simp; omega)]
-      have hact := cQ.hact ⟨i - cN.n, by omega⟩
-      have e1 : (⟨i - cN.n, by omega⟩ : Fin cQ.n).castSucc = ⟨(i.castSucc : ℕ) - cN.n, by simp; omega⟩ :=
-        Fin.ext (by simp)
-      have e2 : (⟨i - cN.n, by omega⟩ : Fin cQ.n).succ = ⟨(i.succ : ℕ) - cN.n, by simp; omega⟩ :=
-        Fin.ext (by simp; omega)
-      rw [e1, e2] at hact
-      split_ifs with ht
-      · rw [if_pos ht] at hact; exact isTrivialStep_comap hΦQ hact
-      · rw [if_neg ht] at hact; exact isCyclotomicStep_comap hΦQ hact
-
-theorem filtLength_spliceChain : filtLength (spliceChain hq hΦN hΦQ cN cQ) = filtLength cN + filtLength cQ :=
-  rfl
-
-theorem filtAlpha_spliceChain :
-    filtAlpha (spliceChain hq hΦN hΦQ cN cQ) = filtAlpha cN + filtAlpha cQ := by
-  classical
-  unfold filtAlpha
-  simp only [Finset.card_filter]
-  show (∑ i : Fin (cN.n + cQ.n), if spliceTag cN cQ i = true then 1 else 0) = _
-  rw [Fin.sum_univ_add]
-  congr 1
-  · refine Finset.sum_congr rfl fun i _ => ?_
-    have h : ((Fin.castAdd cQ.n i : Fin (cN.n + cQ.n)) : ℕ) + 1 ≤ cN.n := by
-      rw [Fin.val_castAdd]; exact i.2
-    rw [spliceTag, dif_pos h]
-    rcases i with ⟨i, hi⟩
-    rfl
-  · refine Finset.sum_congr rfl fun j _ => ?_
-    have h : ¬ ((Fin.natAdd cN.n j : Fin (cN.n + cQ.n)) : ℕ) + 1 ≤ cN.n := by simp
-    rw [spliceTag, dif_neg h]
-    have : (⟨((Fin.natAdd cN.n j : Fin (cN.n + cQ.n)) : ℕ) - cN.n, by simp⟩ : Fin cQ.n) = j :=
-      Fin.ext (by simp)
-    rw [this]
 
 end Splice2
 p2m_reactivate "P2MW.S_MazurAdmissible_filtAlpha_eq_filtAlpha.MazurAdmissible.OpenAction"

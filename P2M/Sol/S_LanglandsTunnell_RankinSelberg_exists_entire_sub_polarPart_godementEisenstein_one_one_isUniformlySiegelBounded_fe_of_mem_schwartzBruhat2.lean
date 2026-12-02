@@ -54,16 +54,6 @@ theorem ideleNorm_ne_zero (t : (AdeleRing (𝓞 F) F)ˣ) : ideleNorm F t ≠ 0 :
 theorem ofReal_ideleNorm_ne_zero (t : (AdeleRing (𝓞 F) F)ˣ) : ((ideleNorm F t : ℝ) : ℂ) ≠ 0 :=
   ofReal_ne_zero.mpr (ideleNorm_ne_zero t)
 
-theorem ideleNorm_principal (u : Fˣ) :
-    ideleNorm F (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F) u) = 1 := by
-  letI : MeasurableSpace (AdeleRing (𝓞 F) F) := borel _
-  haveI : BorelSpace (AdeleRing (𝓞 F) F) := ⟨rfl⟩
-  have h := NumberField.AdeleRing.distribHaarChar_algebraMap F u
-  unfold ideleNorm
-  have h' : distribHaarChar (AdeleRing (𝓞 F) F)
-      (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F) u) = 1 := h
-  rw [h']; rfl
-
 theorem norm_norm_cpow (t : (AdeleRing (𝓞 F) F)ˣ) (w : ℂ) :
     ‖((ideleNorm F t : ℝ) : ℂ) ^ w‖ = (ideleNorm F t) ^ w.re :=
   norm_cpow_eq_rpow_re_of_pos (ideleNorm_pos t) w
@@ -649,10 +639,6 @@ omit [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSpace (AdeleRing (𝓞 F) 
 
 theorem tsum_mul_mul {ι : Type*} (f : ι → ℂ) (c d : ℂ) : ∑' i, f i * c * d = (∑' i, f i) * c * d := by
   rw [← tsum_mul_right, ← tsum_mul_right]
-
-omit [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSpace (AdeleRing (𝓞 F) F)ˣ]
-  [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)] in
-theorem ne_zero_of_re_pos {z : ℂ} (hz : 0 < z.re) : z ≠ 0 := fun h => by rw [h, zero_re] at hz; exact lt_irrefl _ hz
 
 omit [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSpace (AdeleRing (𝓞 F) F)ˣ]
   [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)] in

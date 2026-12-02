@@ -52,17 +52,6 @@ theorem placeMemOfOrdNonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.
 theorem ord_pow' (v : Place K F) (f : F) (n : ℕ) : v.ord (f ^ n) = n * v.ord f := by
   rw [← zpow_natCast, v.ord_zpow]
 
-theorem ord_algebraMap' (v : Place K F) (c : K) : v.ord (algebraMap K F c) = 0 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp
-  have hmem : algebraMap K F c ∈ v.toValuationSubring := v.algebraMap_mem' c
-  have hmem' : (algebraMap K F c)⁻¹ ∈ v.toValuationSubring := by
-    rw [← map_inv₀]; exact v.algebraMap_mem' _
-  have h1 := placeOrdNonnegOfMem v hmem
-  have h2 := placeOrdNonnegOfMem v hmem'
-  rw [v.ord_inv] at h2
-  omega
-
 end PlaceFacts
 
 section Orders

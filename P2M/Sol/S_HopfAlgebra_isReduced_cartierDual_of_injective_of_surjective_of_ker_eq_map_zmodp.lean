@@ -35,17 +35,6 @@ section Gen
 
 variable {F : Type} [Field F]
 
-theorem map_injective_of_surjective
-    {A : Type v} [CommRing A] [Bialgebra F A] [Module.Finite F A]
-    {B : Type v} [CommRing B] [Bialgebra F B] [Module.Finite F B]
-    (f : A →ₐc[F] B) (hf : Function.Surjective f) : Function.Injective (CartierDual.map f) := by
-  intro φ ψ h
-  apply CartierDual.ext
-  intro b
-  obtain ⟨a, rfl⟩ := hf b
-  have := congrArg (fun χ : CartierDual F A => χ a) h
-  simpa only [CartierDual.map_apply] using this
-
 theorem map_surjective_of_injective
     {A : Type v} [CommRing A] [Bialgebra F A] [Module.Finite F A]
     {B : Type v} [CommRing B] [Bialgebra F B] [Module.Finite F B]

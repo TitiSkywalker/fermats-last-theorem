@@ -58,9 +58,6 @@ theorem isIrreducible_of_span_eq_top (ρ : ResidualGaloisRep k) (h : Submodule.s
   have h2 := W.smul_mem (φ v)⁻¹ h1
   rwa [smul_smul, inv_mul_cancel₀ hφ, one_smul] at h2
 
-theorem baseChange_ρ_apply (K : Type) [Field K] [Algebra k K] (ρ : ResidualGaloisRep k) (σ : Γℚ) :
-    (ρ.baseChange K).ρ σ = (ρ.ρ σ).baseChange K := rfl
-
 theorem range_baseChange_ρ (K : Type) [Field K] [Algebra k K] (ρ : ResidualGaloisRep k) :
     Set.range ⇑(ρ.baseChange K).ρ = Set.range fun σ => (ρ.ρ σ).baseChange K := rfl
 

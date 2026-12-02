@@ -39,12 +39,6 @@ theorem qCoeff_coe_nsmul (m : ℕ) (f : CuspForm (GammaH M H) 2) (n : ℕ) :
   | zero => rw [zero_smul, CuspForm.coe_zero, qCoeff_zero, Nat.cast_zero, zero_mul]
   | succ m ih => rw [add_smul, one_smul, qCoeff_coe_add, ih, Nat.cast_succ]; ring
 
-theorem qCoeff_coe_zsmul (m : ℤ) (f : CuspForm (GammaH M H) 2) (n : ℕ) :
-    qCoeff (⇑(m • f)) n = (m : ℂ) * qCoeff (⇑f) n := by
-  rcases Int.eq_nat_or_neg m with ⟨k, rfl | rfl⟩
-  · rw [natCast_zsmul, qCoeff_coe_nsmul, Int.cast_natCast]
-  · rw [neg_smul, natCast_zsmul, qCoeff_coe_neg, qCoeff_coe_nsmul, Int.cast_neg, Int.cast_natCast]; ring
-
 section WSlash
 
 variable (hW : ∀ (W : ModularForm.AtkinLehnerDatum M p) (f : CuspForm (GammaH M H) 2),

@@ -118,8 +118,6 @@ def ΦH : Matrix (Fin 2) (Fin 2) (EK K L) ≃ₜ Matrix (Fin 2) (Fin 2) (EP K L)
   continuous_toFun := continuous_id.matrix_map hΞ
   continuous_invFun := continuous_id.matrix_map hΞ'
 
-theorem ΦH_apply (X : Matrix (Fin 2) (Fin 2) (EK K L)) : ΦH K L Ξ hΞ hΞ' X = X.map Ξ := rfl
-
 include hΞr in
 theorem map_linComb {n : ℕ} (e : Fin n → Matrix (Fin 2) (Fin 2) (EK K L)) (c : Fin n → ℝ) :
     (∑ i, c i • e i).map Ξ = ∑ i, c i • (e i).map Ξ := by

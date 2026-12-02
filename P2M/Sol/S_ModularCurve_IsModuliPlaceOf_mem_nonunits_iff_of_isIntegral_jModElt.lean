@@ -172,10 +172,6 @@ theorem castHom_castHom_symm {W W' : WeierstrassCurve K'} (h : W = W') (P : W'.t
 theorem castHom_symm_castHom {W W' : WeierstrassCurve K'} (h : W = W') (P : W.toAffine.Point) :
     castHom h.symm (castHom h P) = P := by subst h; rfl
 
-theorem eq_castHom_of_heq {W W' : WeierstrassCurve K'} (h : W = W') {P : W.toAffine.Point}
-    {P' : W'.toAffine.Point} (hP : HEq P' P) : P' = castHom h P := by
-  subst h; exact eq_of_heq hP
-
 theorem addOrderOf_castHom {W W' : WeierstrassCurve K'} (h : W = W') (P : W.toAffine.Point) :
     addOrderOf (castHom h P) = addOrderOf P :=
   addOrderOf_injective (castHom h) (castHom_injective h) P
@@ -275,10 +271,6 @@ def vcHom (C : VariableChange F) (W : WeierstrassCurve.Affine F) :
 theorem vcFun_nsmul (C : VariableChange F) (W : WeierstrassCurve.Affine F) (n : ℕ)
     (P : (C • W).toAffine.Point) : Point.vcFun C W (n • P) = n • Point.vcFun C W P :=
   map_nsmul (vcHom C W) n P
-
-theorem vcInvFun_nsmul (C : VariableChange F) (W : WeierstrassCurve.Affine F) (n : ℕ) (P : W.Point) :
-    Point.vcInvFun C W (n • P) = n • Point.vcInvFun C W P :=
-  map_nsmul (vcInvHom C W) n P
 
 theorem addOrderOf_vcInvFun (C : VariableChange F) (W : WeierstrassCurve.Affine F) (P : W.Point) :
     addOrderOf (Point.vcInvFun C W P) = addOrderOf P :=

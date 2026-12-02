@@ -23,11 +23,6 @@ set_option maxHeartbeats 12800000
 
 section
 namespace IsLocalRing p2m_export "IsLocalRing" "ResidueField maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal residue_surjective of_injective residue" end IsLocalRing
-p2m_open_scoped "IsLocalRing" in
-theorem IsLocalRing.maximalIdeal_le {R : Type*} [CommSemiring R] [IsLocalRing R] {J : Ideal R}
-    (hJ : J ≠ ⊤) (h : IsLocalRing.maximalIdeal R ≤ J) :
-    J.IsMaximal :=
-  (IsLocalRing.maximalIdeal.isMaximal R).eq_of_le hJ h ▸ IsLocalRing.maximalIdeal.isMaximal R
 end
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.FiniteResidue Place.ord Divisor HasPrincipalDivisors Pic0 Place.FiniteResidue.finite IsCurveOver HasCanonicalLocalResidueKStar kwHgfV352_algebraMap_mem_adicCompletionIntegers_iff kwHgfV352_exists_sub_mem_adicCompletionIntegers kwHgfV352_localResidueCompletion completionSection_nonempty_generic localResidue_eq_resStar"

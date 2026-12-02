@@ -62,8 +62,6 @@ theorem Wfun_eq (t : ZMod M) : Wfun M t = cst • Wraw M ![0, t] := by
 abbrev redN (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod M) :=
   ((γ : SL(2, ZMod M)) : Matrix (Fin 2) (Fin 2) (ZMod M))
 
-theorem redN_apply (γ : SL(2, ℤ)) (i j : Fin 2) : redN M γ i j = ((γ i j : ℤ) : ZMod M) := rfl
-
 theorem K1 (t : ZMod M) :
     (∃ F : ModularForm Γ(M) 2, ⇑F = Wraw M ![0, t]) ∧
     (∀ γ : SL(2, ℤ), Wraw M ![0, t] ∣[(2 : ℤ)] γ = Wraw M (![0, t] ᵥ* redN M γ)) := by

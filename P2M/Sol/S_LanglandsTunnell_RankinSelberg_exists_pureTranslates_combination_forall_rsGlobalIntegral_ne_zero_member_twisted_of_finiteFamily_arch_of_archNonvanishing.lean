@@ -164,24 +164,6 @@ theorem componentAt3_archEmbed3 (v : HeightOneSpectrum (𝓞 ℚ)) (a : GL (Fin 
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
 
-theorem rsLocalIntegral_const_mul_right (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ) (s : ℂ)
-    (c : ℂ) (W F : G → ℂ) :
-    RSCarrier.rsLocalIntegral μ H μH δ s W (fun g => c * F g) = c * RSCarrier.rsLocalIntegral μ H μH δ s W F := by
-  unfold RSCarrier.rsLocalIntegral
-  rw [← integral_const_mul]
-  congr 1
-  funext g
-  ring
-
-theorem rsLocalIntegral_const_mul_left (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ) (s : ℂ)
-    (c : ℂ) (W F : G → ℂ) :
-    RSCarrier.rsLocalIntegral μ H μH δ s (fun g => c * W g) F = c * RSCarrier.rsLocalIntegral μ H μH δ s W F := by
-  unfold RSCarrier.rsLocalIntegral
-  rw [← integral_const_mul]
-  congr 1
-  funext g
-  ring
-
 theorem away_assembly (Z ΨA ΨF : ℂ → ℂ) (c : ℂ) (hc : c ≠ 0) (σZ σA : ℝ)
     (hZfac : ∀ s : ℂ, σZ < s.re → Z s = c * ΨA s * ΨF s)
     (hent : Differentiable ℂ Z)

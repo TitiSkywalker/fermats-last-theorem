@@ -197,10 +197,6 @@ theorem epair_add (v : ℕ) (ψ : G'.Point S v) (φ φ' : G.level v →ₗ[R] S)
     epair D S v ψ (φ + φ') = epair D S v ψ φ + epair D S v ψ φ' := by
   simp only [epair, LinearMap.add_apply, add_mul, Finset.sum_add_distrib]
 
-theorem epair_smul (v : ℕ) (ψ : G'.Point S v) (s : S) (φ : G.level v →ₗ[R] S) :
-    epair D S v ψ (s • φ) = s * epair D S v ψ φ := by
-  simp only [epair, LinearMap.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
-
 theorem epair_smul_base (v : ℕ) (ψ : G'.Point S v) (r : R) (φ : G.level v →ₗ[R] S) :
     epair D S v ψ (r • φ) = algebraMap R S r * epair D S v ψ φ := by
   simp only [epair, LinearMap.smul_apply, Finset.mul_sum, Algebra.smul_def, mul_assoc]

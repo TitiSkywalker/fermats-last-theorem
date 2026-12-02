@@ -21,13 +21,7 @@ def Xmat (ϖ : F) : Matrix (Fin 2) (Fin 2) F := !![0, 1; ϖ, 0]
 
 def torusMat (ϖ p r : F) : Matrix (Fin 2) (Fin 2) F := !![p, r; ϖ * r, p]
 
-theorem det_torusMat (ϖ p r : F) : (torusMat ϖ p r).det = p ^ 2 - ϖ * r ^ 2 := by
-  simp [torusMat, Matrix.det_fin_two]; ring
-
 def sMat (α β : F) : Matrix (Fin 2) (Fin 2) F := !![1, 0; α, β]
-
-theorem det_sMat (α β : F) : (sMat α β).det = β := by
-  simp [sMat, Matrix.det_fin_two]
 
 def sGL (α : F) (β : Fˣ) : GL (Fin 2) F where
   val := sMat α β
@@ -46,11 +40,6 @@ theorem sGL_mul (α α' : F) (β β' : Fˣ) : sGL α β * sGL α' β' = sGL (α 
   apply Units.ext
   simp only [Units.val_mul, sGL_coe, sMat, Units.val_mul]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem sGL_zero_one : sGL (0 : F) 1 = 1 := by
-  apply Units.ext
-  simp only [sGL_coe, sMat, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 def torusGL (ϖ p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) : GL (Fin 2) F where
   val := torusMat ϖ p r
@@ -111,17 +100,6 @@ theorem mem_centralizer_XGL_iff (ϖ : F) (hϖ : ϖ ≠ 0) (g : GL (Fin 2) F) :
     apply Units.ext
     simp only [Units.val_mul, XGL_coe]
     exact h
-
-theorem sGL_mem_centralizer_iff (ϖ : F) (hϖ : ϖ ≠ 0) (α : F) (β : Fˣ) :
-    sGL α β ∈ Subgroup.centralizer ({XGL ϖ hϖ} : Set (GL (Fin 2) F)) ↔ α = 0 ∧ β = 1 := by
-  rw [mem_centralizer_XGL_iff, sGL_coe, commute_Xmat_iff]
-  simp only [sMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Matrix.empty_val']
-  constructor
-  · rintro ⟨h1, h2⟩
-    refine ⟨?_, Units.ext (by simpa using h1)⟩
-    simpa using h2
-  · rintro ⟨rfl, rfl⟩; simp
 
 end Algebra
 
@@ -429,9 +407,6 @@ def sHomeo : Fˣ × F ≃ₜ (Ssub : Subgroup (GL (Fin 2) F)) where
         (((g : GL (Fin 2) F)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 1
       exact (continuous_entry 1 1).comp (continuous_subtype_val.inv)
 
-theorem sHomeo_apply (β : Fˣ) (α : F) : ((sHomeo (β, α) : (Ssub : Subgroup (GL (Fin 2) F))) : GL (Fin 2) F) = sGL α β :=
-  rfl
-
 end TopologyPart
 
 section Elements
@@ -449,11 +424,6 @@ theorem coe_scalar_mul (c : Fˣ) (g : GL (Fin 2) F) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) c * g : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
       (c : F) • (g : Matrix (Fin 2) (Fin 2) F) := by
   rw [Units.val_mul, coe_scalar, Matrix.smul_mul, Matrix.one_mul]
-
-theorem scalar_mul_comm (c : Fˣ) (g : GL (Fin 2) F) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) c * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
-  refine Units.ext ?_
-  rw [coe_scalar_mul, Units.val_mul, coe_scalar, Matrix.mul_smul, Matrix.mul_one]
 
 theorem torusMat_eq_smul_add (ϖ p r : F) : torusMat ϖ p r = p • (1 : Matrix (Fin 2) (Fin 2) F) + r • Xmat ϖ := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [torusMat, Xmat, mul_comm]

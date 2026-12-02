@@ -106,9 +106,6 @@ def nilp (V₁ : Submodule K V) : Submodule K (Module.End K V) where
 theorem mem_nilp_iff (V₁ : Submodule K V) (f : Module.End K V) :
     f ∈ nilp V₁ ↔ (∀ v, f v ∈ V₁) ∧ ∀ v ∈ V₁, f v = 0 := Iff.rfl
 
-theorem nilp_le_borel (V₁ : Submodule K V) : nilp V₁ ≤ borel V₁ :=
-  fun _ hf v _ => hf.1 v
-
 variable (b : Module.Basis (Fin 2) K V) (V₁ : Submodule K V)
   (hV : ∀ v, v ∈ V₁ ↔ b.repr v 1 = 0)
 
@@ -173,17 +170,6 @@ theorem nilp_iff (f : Module.End K V) :
       LinearMap.toMatrix b b f 1 1 = 0 := by
   rw [mem_nilp_iff, mapsInto_iff b V₁ hV, kills_iff b V₁ hV]
   tauto
-
-theorem entry00_of_scalar (f : Module.End K V) (c : K) (h : ∀ v ∈ V₁, f v = c • v) :
-    LinearMap.toMatrix b b f 0 0 = c := by
-  simp [LinearMap.toMatrix_apply, h _ (b0_mem b V₁ hV)]
-
-theorem of_disp (f : Module.End K V) (h : ∀ v, f v - v ∈ V₁) :
-    LinearMap.toMatrix b b f 1 0 = 0 ∧ LinearMap.toMatrix b b f 1 1 = 1 := by
-  have h' : ∀ v, (f - 1) v ∈ V₁ := fun v => by simpa using h v
-  have := (mapsInto_iff b V₁ hV (f - 1)).mp h'
-  rw [map_sub, LinearMap.toMatrix_one] at this
-  simpa [Matrix.one_apply, sub_eq_zero] using this
 
 theorem three_le_finrank_borel : 3 ≤ Module.finrank K (borel V₁) := by
   haveI : FiniteDimensional K V := b.finiteDimensional_of_finite
@@ -300,8 +286,6 @@ abbrev inI (σ : Gp p) : Prop :=
 omit [Field k] in
 theorem inI_inv {σ : Gp p} (h : inI p σ) : inI p σ⁻¹ := Subgroup.inv_mem _ h
 
-theorem ρL_apply (g : Gp p) : ρL p ρbar g = ρbar.ρ (primeLocalToGlobal (pPrime p) g) := rfl
-
 theorem ρL_mul_inv (g : Gp p) : ρL p ρbar g * ρL p ρbar g⁻¹ = 1 := by
   rw [← map_mul, mul_inv_cancel, map_one]
 
@@ -404,9 +388,6 @@ def ordSub : Submodule k (cocycles₁ (AdL p ρbar)) where
       rw [(ha2 σ hσ).2 v hv, smul_zero]
 
 def ZW : Submodule k (cocycles₁ (AdL p ρbar)) := ordSub p ρbar V₁ ⊓ finLevelUnit p (AdL p ρbar)
-
-theorem mem_ZW_iff (c : cocycles₁ (AdL p ρbar)) :
-    c ∈ ZW p ρbar V₁ ↔ ρbar.IsOrdinaryUnitCocycleAd p V₁ c := Iff.rfl
 
 theorem nilp_le_comap (hstab : HStab p ρbar V₁) (g : Gp p) :
     nilp V₁ ≤ (nilp V₁).comap ((AdL p ρbar).ρ g) := by

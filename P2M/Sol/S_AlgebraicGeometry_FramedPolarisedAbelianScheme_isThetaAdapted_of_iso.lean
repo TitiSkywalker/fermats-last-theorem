@@ -30,15 +30,6 @@ theorem hom_inv_app_apply {X : Scheme.{0}} {M N : X.Modules} (Φ : M ≅ N) (U :
     Φ.inv.app U (Φ.hom.app U x) = x := by
   rw [← comp_app_apply, Iso.hom_inv_id, Scheme.Modules.Hom.id_app]; rfl
 
-theorem inv_hom_app_apply {X : Scheme.{0}} {M N : X.Modules} (Φ : M ≅ N) (U : X.Opens) (x : Γ(N, U)) :
-    Φ.hom.app U (Φ.inv.app U x) = x := by
-  rw [← comp_app_apply, Iso.inv_hom_id, Scheme.Modules.Hom.id_app]; rfl
-
-theorem map_app {X : Scheme.{0}} {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : V ⟶ U) (x : Γ(M, U)) :
-    N.presheaf.map i.op (φ.app U x) = φ.app V (M.presheaf.map i.op x) := by
-  have h := φ.mapPresheaf.naturality i.op
-  exact (congrFun (congrArg (fun k => (ConcreteCategory.hom k : Γ(M, U) → Γ(N, V))) h) x).symm
-
 theorem pullbackComp_hom_app_top {X Y Z : Scheme.{0}} (a₁ : X ⟶ Y) (a₂ : Y ⟶ Z) (M : Z.Modules) (s : Γ(M, ⊤)) :
     ((pullbackComp a₁ a₂).hom.app M).app ⊤
         (pullbackLocalSection a₁ (pullbackLocalSection a₂ s : Γ((Scheme.Modules.pullback a₂).obj M, ⊤)) :
@@ -173,11 +164,6 @@ theorem T_frame (σ : Γ(𝓛, ⊤)) :
           (((pullbackComp (eT t e he).inv (pullback.fst f t)).hom.app 𝓛).app ⊤
             ((pullbackLocalSection (eT t e he).inv (pullbackLocalSection (pullback.fst f t) σ : Γ(((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛), ⊤)) : Γ(((Scheme.Modules.pullback (eT t e he).inv).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛)), ⊤)))))) = _
   rw [pullbackComp_hom_app_top, pullbackCongr_hom_app_top, pullbackComp_inv_app_top, pullback_map_app_top₂]
-
-theorem T_add (s s' : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
-    T t e he 𝓛 𝓛' Φ (s + s') = T t e he 𝓛 𝓛' Φ s + T t e he 𝓛 𝓛' Φ s' := by
-  simp only [T, pullbackLocalSection_add]
-  exact map_add _ _ _
 
 theorem T_smul (r : R) (s : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
     T t e he 𝓛 𝓛' Φ (baseScalar f t r • s) = baseScalar f' t r • T t e he 𝓛 𝓛' Φ s := by

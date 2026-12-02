@@ -136,13 +136,6 @@ theorem integral_comp_out (μ : Measure G) (H : Subgroup G) (μH : Measure H) (g
     (measurable_comp_out H g hgm hg).stronglyMeasurable.aestronglyMeasurable]
   exact congrArg (fun f => ∫ y, f y ∂(μ.withDensity (HaarQuotient.density H μH))) (comp_out_comp_mk H g hg)
 
-theorem integrable_comp_out_iff (μ : Measure G) (H : Subgroup G) (μH : Measure H) (g : G → ℂ) (hgm : Measurable g)
-    (hg : ∀ (h : H) (y : G), g ((h : G) * y) = g y) :
-    Integrable (fun q : MulAction.orbitRel.Quotient H G => g q.out) (HaarQuotient.measure μ H μH) ↔
-      Integrable g (μ.withDensity (HaarQuotient.density H μH)) := by
-  rw [HaarQuotient.measure, integrable_map_measure (measurable_comp_out H g hgm hg).stronglyMeasurable.aestronglyMeasurable
-    (measurable_quotient_mk'' (s := MulAction.orbitRel H G)).aemeasurable, comp_out_comp_mk H g hg]
-
 theorem mk_mul_eq_mk (H : Subgroup G) (h : H) (k : G) :
     (Quotient.mk'' ((h : G) * k) : MulAction.orbitRel.Quotient H G) = Quotient.mk'' k :=
   Quotient.sound (MulAction.orbitRel_apply.mpr (MulAction.mem_orbit k h))

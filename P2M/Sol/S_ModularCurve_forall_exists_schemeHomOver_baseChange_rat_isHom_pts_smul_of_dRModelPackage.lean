@@ -278,19 +278,6 @@ theorem stepB {Xℚ : Scheme.{0}} (bℚ : Xℚ ⟶ Spec (CommRingCat.of ℚ))
   · intro y; rw [finrank_comp_iso, hαrk]
   · intro y; rw [finrank_comp_iso, hβrk]
 
-include htrans₀ hfd₀ hfd_inv₀ in
-
-theorem stepB_obtain {Xℚ : Scheme.{0}} (bℚ : Xℚ ⟶ Spec (CommRingCat.of ℚ))
-    (M₀ : CurveModel ℚ ↥(modularFunctionFieldFull p))
-    (e₀ : M₀.C ⟶ Xℚ) [IsIso e₀] (he₀ : e₀ ≫ bℚ = M₀.toBase) :
-    ∃ (Y : Scheme.{0}) (cY : Y ⟶ Spec (CommRingCat.of ℚ)) (πα πβ : Y ⟶ Xℚ),
-      πα ≫ bℚ = cY ∧ πβ ≫ bℚ = cY ∧
-      ∃ d : ℕ, IsFinite πα ∧ Flat πα ∧ LocallyOfFinitePresentation πα ∧ (∀ y, πα.finrank y = d) ∧
-        IsFinite πβ ∧ Flat πβ ∧ LocallyOfFinitePresentation πβ := by
-  obtain ⟨πα₀, πβ₀, -, -, hα, hβ, h1, h2, h3, h4, h5, h6, h7, -⟩ :=
-    stepB p q htrans₀ bℚ M₀ e₀ he₀
-  exact ⟨_, _, πα₀ ≫ e₀, πβ₀ ≫ e₀, hα, hβ, _, h1, h2, h3, h4, h5, h6, h7⟩
-
 end Main
 
 section Inputs
@@ -404,86 +391,10 @@ p2m_reactivate "P2MW.S_ModularCurve_forall_exists_schemeHomOver_baseChange_rat_i
 
 namespace LpGlue
 
-theorem ringHom_apply_eq_ratCast {S : Subring ℚ} {R : Type*} [DivisionRing R] [CharZero R]
-    (f : ↥S →+* R) (q : ↥S) : f q = ((q : ℚ) : R) := by
-  have hd : (((q : ℚ).den : ℕ) : R) ≠ 0 := Nat.cast_ne_zero.mpr (q : ℚ).den_ne_zero
-  have hmul : f q * (((q : ℚ).den : ℕ) : R) = (((q : ℚ).num : ℤ) : R) := by
-    rw [← map_natCast f, ← map_intCast f, ← map_mul]
-    congr 1
-    apply Subtype.ext
-    push_cast
-    exact Rat.mul_den_eq_num (q : ℚ)
-  rw [Rat.cast_def, eq_div_iff hd, hmul]
-
-theorem algebraMap_subring_eq_comp (S : Subring ℚ) (R : Type*) [DivisionRing R] [CharZero R]
-    [Algebra ↥S R] [Algebra ℚ R] [Algebra ↥S ℚ] :
-    algebraMap ↥S R = (algebraMap ℚ R).comp (algebraMap ↥S ℚ) :=
-  RingHom.ext fun q => by
-    rw [ringHom_apply_eq_ratCast, RingHom.comp_apply, ringHom_apply_eq_ratCast (algebraMap ↥S ℚ) q,
-      Rat.cast_id, eq_ratCast]
-
-theorem SpecMap_algebraMap_subring_eq_comp (S : Subring ℚ) (R : Type) [Field R] [CharZero R]
-    [Algebra ↥S R] [Algebra ℚ R] [Algebra ↥S ℚ] :
-    Spec.map (CommRingCat.ofHom (algebraMap ↥S R))
-      = Spec.map (CommRingCat.ofHom (algebraMap ℚ R)) ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥S ℚ)) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← algebraMap_subring_eq_comp S R]
-
 end LpGlue
 p2m_reactivate "P2MW.S_ModularCurve_forall_exists_schemeHomOver_baseChange_rat_isHom_pts_smul_of_dRModelPackage.ModularCurve P2MW.S_ModularCurve_forall_exists_schemeHomOver_baseChange_rat_isHom_pts_smul_of_dRModelPackage.ModularCurve.HeckeGenQStepB"
 
 namespace ModularCurve p2m_export "ModularCurve" "DRModel DRModel.toBase DRModelPackage qExpand modularFunctionFieldFull full_degeneracy_le full_degeneracy_map_le IgusaScheme.jFull IgusaScheme baseChangeEquiv baseChangeEquiv_one_tmul coeffMap_id coeffMap_congr coeffEmb laurentBaseChange coeffEmb_mem_laurentBaseChange arithmeticGalois modularFunctionFieldBar JZero heckeOperatorBar heckeModuleBar heckeModuleBar_heckeGen_smul heckeModuleBar_C_smul heckeAlphaBar coe_heckeAlphaBar heckeBetaBar coe_heckeBetaBar HeckeAlphaBarIntegral HeckeBetaBarIntegral HeckeAlg heckeAlphaBarIntegral_of_prime heckeBetaBarIntegral_of_prime finiteAlong_heckeAlphaBar_of_prime finiteAlong_heckeBetaBar_of_prime transcendental_jq finiteDimensional_adjoin_jFull_modularFunctionFieldFull jqModC coeffMap_qExpand CharPModel.jBar pointEquivPlace_comp_eq_restrictAlong_of_baseChange exists_ofGenerator_baseChangeIso_chartPin_and_placeCompat transcendental_jqModC coeffEmb_jq isCurveOver_modularFunctionFieldBar essFiniteType_modularFunctionFieldBar heckeOperatorsCommuteBar heckeOperatorBar_points_eq_comp_of_transform_rat geometricallyIntegral_baseChangeToBase_twoChartIntegralModel_rat" end ModularCurve
-p2m_open_scoped "ModularCurve" in
-
-theorem ModularCurve.SpecMap_algebraMap_ratLocalizedAt_eq_comp (ℓ : ℕ) :
-    Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) (AlgebraicClosure ℚ)))
-      = Spec.map (CommRingCat.ofHom (algebraMap ℚ (AlgebraicClosure ℚ)))
-        ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ℚ)) :=
-  LpGlue.SpecMap_algebraMap_subring_eq_comp (GaloisRep.ratLocalizedAt ℓ) (AlgebraicClosure ℚ)
-
-p2m_open_scoped "ModularCurve" in
-set_option maxHeartbeats 3200000 in
-
-theorem ModularCurve.exists_baseChangeIso_rat_of_baseChangeIso_ratLocalizedAt
-    (ℓ : ℕ) [Fact ℓ.Prime] (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
-    {X : Scheme.{0}} (c : X ⟶ Spec (CommRingCat.of ↥(GaloisRep.ratLocalizedAt ℓ)))
-    (Mη : CurveModel (AlgebraicClosure ℚ) ↥(laurentBaseChange (AlgebraicClosure ℚ) F₀))
-    (eη : Mη.C ⟶ pullback c (Spec.map (CommRingCat.ofHom
-      (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) (AlgebraicClosure ℚ))))) [IsIso eη]
-    (heη : eη ≫ pullback.snd c _ = Mη.toBase)
-    (M₀ : CurveModel ℚ ↥F₀)
-    (e₀ : M₀.C ⟶ pullback c (Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ℚ)))) [IsIso e₀]
-    (he₀ : e₀ ≫ pullback.snd c _ = M₀.toBase)
-    (hcompat : ∀ (x : {q : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _})
-        (y : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶
-          pullback c (Spec.map (CommRingCat.ofHom (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ℚ))))
-        (x₀ : closedPoints M₀.C),
-      y ≫ pullback.fst c _ = x.1 ≫ eη ≫ pullback.fst c _ →
-      (y ≫ inv e₀).base (IsLocalRing.closedPoint (AlgebraicClosure ℚ)) = x₀.1 →
-      ((Mη.pointEquivPlace x).toValuationSubring.toSubring.comap
-          ((baseChangeEquiv (AlgebraicClosure ℚ) F₀).toAlgHom.toRingHom.comp
-            (Algebra.TensorProduct.includeRight (R := ℚ) (A := AlgebraicClosure ℚ) (B := ↥F₀)).toRingHom) =
-        (M₀.placeOfPoint x₀).toValuationSubring.toSubring)) :
-    ∃ (eηℚ : Mη.C ⟶ pullback M₀.toBase (Spec.map (CommRingCat.ofHom (algebraMap ℚ (AlgebraicClosure ℚ)))))
-      (_ : IsIso eηℚ),
-      eηℚ ≫ pullback.snd _ _ = Mη.toBase ∧
-      eηℚ ≫ pullback.fst _ _ ≫ e₀ ≫ pullback.fst c _ = eη ≫ pullback.fst c _ ∧
-      ∀ (x : {q : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _})
-        (x₀ : closedPoints M₀.C),
-      (x.1 ≫ eηℚ ≫ pullback.fst _ _).base (IsLocalRing.closedPoint (AlgebraicClosure ℚ)) = x₀.1 →
-      ((Mη.pointEquivPlace x).toValuationSubring.toSubring.comap
-          ((baseChangeEquiv (AlgebraicClosure ℚ) F₀).toAlgHom.toRingHom.comp
-            (Algebra.TensorProduct.includeRight (R := ℚ) (A := AlgebraicClosure ℚ) (B := ↥F₀)).toRingHom) =
-        (M₀.placeOfPoint x₀).toValuationSubring.toSubring) := by
-  obtain ⟨e, he, h1, h2⟩ := Lp.exists_iso_pullback_of_iso_pullback_comp c _ _ _
-    (ModularCurve.SpecMap_algebraMap_ratLocalizedAt_eq_comp ℓ) Mη.toBase eη heη M₀.toBase e₀ he₀
-  refine ⟨e, he, h1, h2, fun x x₀ hx => hcompat x (x.1 ≫ e ≫ pullback.fst _ _ ≫ e₀) x₀ ?_ ?_⟩
-  ·
-    simp only [Category.assoc]
-    rw [h2]
-  ·
-    simp only [Category.assoc, IsIso.hom_inv_id, Category.comp_id]
-    exact hx
-
 namespace HGQSeams
 
 section CurveChange
@@ -557,18 +468,6 @@ noncomputable def Phi {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : 
   RigidifiedLineBundle.ofInvertible (ε := ε)
     (Scheme.Modules.normModule (curveChange πα hα t) d ((Scheme.Modules.pullback (curveChange πβ hβ t)).obj M.L))
     (hinv πα πβ hα hβ d hd t M)
-
-theorem Phi_L {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : RigidifiedLineBundle c ε t) :
-    (Phi πα πβ hα hβ d hd t M).L = (RigidifiedLineBundle.ofInvertible (ε := ε)
-      (Scheme.Modules.normModule (curveChange πα hα t) d ((Scheme.Modules.pullback (curveChange πβ hβ t)).obj M.L))
-      (hinv πα πβ hα hβ d hd t M)).L := rfl
-
-theorem Phi_L_iso {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : RigidifiedLineBundle c ε t) :
-    Nonempty ((Phi πα πβ hα hβ d hd t M).L ≅
-      Scheme.Modules.rigidify (rigSection c t ε) (pullback.snd c t)
-        (Scheme.Modules.normModule (curveChange πα hα t) d
-          ((Scheme.Modules.pullback (curveChange πβ hβ t)).obj M.L))) :=
-  ⟨Iso.refl _⟩
 
 theorem hcongr {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M M' : RigidifiedLineBundle c ε t)
     (h : Nonempty (M.L ≅ M'.L)) :
@@ -861,16 +760,6 @@ theorem mul_mul_mul_comm' (L : RelativeGroupLaw R g) (hc : L.IsCommutative) {T :
   letI : CommGroup (SchemeHomOver s g) := { L.pointGroup s with mul_comm := hc s }
   exact mul_mul_mul_comm a b c d
 
-theorem inv_mul' (L : RelativeGroupLaw R g) (hc : L.IsCommutative) {T : Scheme.{u}}
-    (s : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver s g) :
-    L.inv s (L.mul s a b) = L.mul s (L.inv s a) (L.inv s b) := by
-  letI : CommGroup (SchemeHomOver s g) := { L.pointGroup s with mul_comm := hc s }
-  exact mul_inv a b
-
-theorem isHom_idEnd (L : RelativeGroupLaw R g) : IsHom L (idEnd g) := by
-  intro T s x y
-  simp only [comp_idEnd]
-
 theorem isHom_comp (L : RelativeGroupLaw R g) {φ ψ : SchemeHomOver g g} (hφ : IsHom L φ) (hψ : IsHom L ψ) :
     IsHom L (NeronModelInfra.schemeHomOverComp φ ψ) := by
   intro T s x y
@@ -881,34 +770,6 @@ theorem isHom_mul (L : RelativeGroupLaw R g) (hc : L.IsCommutative) {φ ψ : Sch
   intro T s x y
   rw [comp_mul, hφ, hψ, comp_mul, comp_mul]
   exact mul_mul_mul_comm' L hc s _ _ _ _
-
-theorem isHom_inv (L : RelativeGroupLaw R g) (hc : L.IsCommutative) {φ : SchemeHomOver g g}
-    (hφ : IsHom L φ) : IsHom L (L.inv g φ) := by
-  intro T s x y
-  letI := fun {T : Scheme.{u}} (s : T ⟶ Spec (CommRingCat.of R)) => L.pointGroup s
-
-  have hev : ∀ {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (z : SchemeHomOver s g),
-      NeronModelInfra.schemeHomOverComp z (L.inv g φ) = L.inv s (NeronModelInfra.schemeHomOverComp z φ) := by
-    intro T s z
-    letI := L.pointGroup s
-    letI := L.pointGroup g
-    have h1 : NeronModelInfra.schemeHomOverComp z (L.mul g (L.inv g φ) φ) =
-        L.mul s (NeronModelInfra.schemeHomOverComp z (L.inv g φ)) (NeronModelInfra.schemeHomOverComp z φ) :=
-      comp_mul L z _ _
-    rw [L.inv_mul_cancel] at h1
-
-    have h2 : NeronModelInfra.schemeHomOverComp z (L.one g) = L.one s := by
-      have h3 := comp_mul L z (L.one g) (L.one g)
-      rw [L.one_mul] at h3
-
-      have : (NeronModelInfra.schemeHomOverComp z (L.one g) : SchemeHomOver s g) =
-          (NeronModelInfra.schemeHomOverComp z (L.one g)) * (NeronModelInfra.schemeHomOverComp z (L.one g)) := h3
-      exact left_eq_mul.mp this |>.symm ▸ rfl
-    rw [h2] at h1
-
-    exact eq_inv_of_mul_eq_one_left h1.symm
-  rw [hev, hev, hev, hφ]
-  exact inv_mul' L hc s _ _
 
 noncomputable def evalHom (L : RelativeGroupLaw R g) {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)}
     (x : SchemeHomOver s g) :

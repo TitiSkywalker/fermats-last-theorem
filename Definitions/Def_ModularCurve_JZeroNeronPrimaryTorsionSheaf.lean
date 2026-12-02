@@ -38,24 +38,6 @@ abbrev eisensteinQuotientRationalLocalized (p q : ℕ) [NeZero p] [Fact q.Prime]
   LocalizedModule (eisensteinMaximalIdeal p q).primeCompl
     ↥(Submodule.span HeckeAlg (eisensteinQuotientRational p (heckeModuleBar p)))
 
-theorem torsionBySet_eisensteinMaximalIdeal_pow_le_eisensteinPrimaryTorsionBar
-    (p q m : ℕ) [NeZero p] :
-    letI := heckeModuleBar p
-    (Submodule.torsionBySet HeckeAlg (JZero p)
-      (↑((eisensteinMaximalIdeal p q) ^ m) : Set HeckeAlg)).toAddSubgroup
-      ≤ eisensteinPrimaryTorsionBar p q m := by
-  letI := heckeModuleBar p
-  intro x hx
-  refine ⟨?_, ?_⟩
-  · have hq : ((q : HeckeAlg) ^ m) ∈ (eisensteinMaximalIdeal p q) ^ m := by
-      apply Ideal.pow_mem_pow
-      simp [eisensteinMaximalIdeal, Ideal.mem_comap]
-    have hx' : ((q : HeckeAlg) ^ m) • x = 0 := (Submodule.mem_torsionBySet_iff _ _).mp hx ⟨_, hq⟩
-    change ((q : ℤ) ^ m) • x = 0
-    rw [← Int.cast_smul_eq_zsmul HeckeAlg]
-    simpa [Int.cast_pow, Int.cast_natCast] using hx'
-  · exact AddSubgroup.mem_iSup_of_mem m hx
-
 structure JZeroNeronPrimaryTorsionCore (p q : ℕ) [Fact p.Prime] [Fact q.Prime]
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p) where
   𝒥 : ℕ → Sheaf (smallFppfTopology specInt) Ab.{1}

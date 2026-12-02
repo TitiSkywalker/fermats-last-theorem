@@ -27,18 +27,6 @@ theorem height_eq_ringKrullDim_of_isMaximal (k : Type u) [Field k] {A : Type v} 
     exact ringKrullDim_eq_zero_of_field (A ⧸ m)
   rwa [h0, add_zero] at h
 
-theorem exists_ringKrullDim_eq_natCast (k : Type u) {A : Type v} [Field k] [CommRing A]
-    [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] : ∃ n : ℕ, ringKrullDim A = n := by
-  haveI : IsNoetherianRing A := Algebra.FiniteType.isNoetherianRing k A
-  obtain ⟨m, hm⟩ := Ideal.exists_maximal A
-  have hfin : m.height ≠ ⊤ := by
-    haveI : m.FiniteHeight := inferInstance
-    exact Ideal.height_ne_top hm.ne_top
-  obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp hfin
-  refine ⟨n, ?_⟩
-  rw [← height_eq_ringKrullDim_of_isMaximal k m, ← hn]
-  rfl
-
 theorem ringKrullDim_le_ringKrullDim_localization (k : Type u) [Field k] {A : Type v} [CommRing A]
     [IsDomain A] [Algebra k A] [Algebra.FiniteType k A] {g : A} (hg : g ≠ 0)
     (L : Type v) [CommRing L] [Algebra A L] [IsLocalization.Away g L] :

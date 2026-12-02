@@ -155,14 +155,6 @@ theorem psi_zero_eq_zero (g : ZMod N → ℝ)
 
 noncomputable def Zres (M : ℕ) (c : ZMod M) : ℝ := ∑' m : ℕ, 1 / ((c.val + M * m : ℕ) : ℝ) ^ 2
 
-theorem summable_Zres (M : ℕ) [NeZero M] (c : ZMod M) :
-    Summable fun m : ℕ => 1 / ((c.val + M * m : ℕ) : ℝ) ^ 2 := by
-  have hinj : Function.Injective fun m : ℕ => c.val + M * m := by
-    intro a b h
-    have hM : 0 < M := Nat.pos_of_ne_zero (NeZero.ne M)
-    simpa [Nat.add_left_cancel_iff, Nat.mul_left_cancel_iff hM] using h
-  exact (summable_one_div_nat_pow.mpr one_lt_two).comp_injective hinj
-
 omit [NeZero N] in
 
 theorem natCast_mul_eq_of_mod (k : ZMod N) (x : ℕ) :
@@ -438,8 +430,6 @@ def evenSub (N : ℕ) [NeZero N] : Submodule ℚ (ZMod N → ℚ) where
   add_mem' ha hb r := by simp [Pi.add_apply, ha r, hb r]
   zero_mem' r := rfl
   smul_mem' c φ hφ r := by simp [Pi.smul_apply, hφ r]
-
-theorem mem_evenSub {φ : ZMod N → ℚ} : φ ∈ evenSub N ↔ ∀ r : ZMod N, φ (-r) = φ r := Iff.rfl
 
 theorem T_eq_zero_imp (c : ZMod N → ℚ) (hc : ∀ r : ZMod N, c (-r) = c r) (hT : T c = 0) : c = 0 := by
   set g : ZMod N → ℝ := fun r => (c r : ℝ) with hg

@@ -24,23 +24,12 @@ abbrev M3 : Type := Matrix (Fin 3) (Fin 3) ℝ
 def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v => (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = ofReal r := rfl
-
-theorem realCoord_ofReal (r : ℝ) : realCoord (ofReal r) = r :=
-  (InfinitePlace.Completion.ringEquivRealOfIsReal Rat.isReal_infinitePlace).apply_symm_apply r
-
 def liftR : GL (Fin 3) ℝ →* GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Units.map (ofRealHom.mapMatrix (m := Fin 3)).toMonoidHom
 
 theorem liftR_apply (g : GL (Fin 3) ℝ) (i j : Fin 3) :
     ((liftR g : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) i j =
       ofReal ((g : M3) i j) := rfl
-
-theorem realGL_liftR (g : GL (Fin 3) ℝ) : realGL (liftR g) = g := by
-  refine Units.ext ?_
-  ext i j
-  change realCoord (ofReal ((g : M3) i j)) = (g : M3) i j
-  exact realCoord_ofReal _
 
 theorem liftR_realGL (x : GL (Fin 3) (InfiniteAdeleRing ℚ)) : liftR (realGL x) = x := by
   refine Units.ext ?_
@@ -49,11 +38,6 @@ theorem liftR_realGL (x : GL (Fin 3) (InfiniteAdeleRing ℚ)) : liftR (realGL x)
   exact ofReal_realCoord _
 
 def E : GL (Fin 3) ℝ →* G3 := (archInclN (Fin 3) ℚ).comp liftR
-
-theorem E_apply (g : GL (Fin 3) ℝ) (i j : Fin 3) :
-    ((E g : G3) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) i j =
-      ((ofReal ((g : M3) i j), (1 : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j) :
-          InfiniteAdeleRing ℚ × FiniteAdeleRing (𝓞 ℚ) ℚ) := rfl
 
 theorem archComponent3_E (g : GL (Fin 3) ℝ) : archComponent3 (𝓞 ℚ) ℚ (E g) = liftR g :=
   archComponentN_archInclN (Fin 3) ℚ (liftR g)
@@ -93,12 +77,6 @@ theorem archRealLift3_mul (e e' : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).de
   exact Units.ext rfl
 
 abbrev AM3 : Type := Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)
-
-theorem archInclN_coe_apply (x : GL (Fin 3) (InfiniteAdeleRing ℚ)) (i j : Fin 3) :
-    ((archInclN (Fin 3) ℚ x : G3) : AM3) i j =
-      (((x : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) i j,
-        (1 : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j) :
-          InfiniteAdeleRing ℚ × FiniteAdeleRing (𝓞 ℚ) ℚ) := rfl
 
 theorem archInclN_mul_comm_of_archComponent3_eq_one (x : GL (Fin 3) (InfiniteAdeleRing ℚ)) (h : G3)
     (hh : archComponent3 (𝓞 ℚ) ℚ h = 1) : archInclN (Fin 3) ℚ x * h = h * archInclN (Fin 3) ℚ x := by
@@ -148,9 +126,6 @@ theorem det_idA : (Matrix.of idA).det ≠ 0 := by rw [of_idA, Matrix.det_one]; e
 theorem sgl_eq (i j : Fin 3) (s : ℝ) : sgl i j s = idA + s • El i j := by
   funext a b
   simp only [sgl, idA, El, Pi.add_apply, Pi.smul_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
-
-theorem sgl_zero (i j : Fin 3) : sgl i j 0 = idA := by
-  rw [sgl_eq, zero_smul, add_zero]
 
 theorem mulA_idA (e : Arr) : mulA e idA = e := by
   have : Matrix.of (mulA e idA) = Matrix.of e := by rw [of_mulA, of_idA, Matrix.mul_one]
@@ -226,10 +201,6 @@ theorem isOpen_U3 : IsOpen U3 :=
 
 theorem idA_mem_U3 : idA ∈ U3 := det_idA
 
-theorem mulA_mem_U3 {e e' : Arr} (h : e ∈ U3) (h' : e' ∈ U3) : mulA e e' ∈ U3 := by
-  change (Matrix.of (mulA e e')).det ≠ 0
-  rw [of_mulA, Matrix.det_mul]; exact mul_ne_zero h h'
-
 theorem det_sgl (i j : Fin 3) (s : ℝ) : (Matrix.of (sgl i j s)).det = if i = j then 1 + s else 1 := by
   fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_three, sgl]
 
@@ -249,9 +220,6 @@ theorem eventually_sgl_mem_U3 (i j : Fin 3) : ∀ᶠ s in nhds (0 : ℝ), sgl i 
 def Φ (φ : G3 → ℂ) (g : G3) : Arr → ℂ := fun e => φ (g * archRealLift3 e)
 
 theorem archRealLift3_idA : archRealLift3 idA = 1 := archRealLift3_one'
-
-theorem Φ_idA (φ : G3 → ℂ) (g : G3) : Φ φ g idA = φ g := by
-  simp only [Φ, archRealLift3_idA, mul_one]
 
 theorem archDeriv_def (i j : Fin 3) (φ : G3 → ℂ) (g : G3) :
     archDeriv i j φ g = deriv (fun s : ℝ => φ (g * archRealLift3 (sgl i j s))) 0 := rfl

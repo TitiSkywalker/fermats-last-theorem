@@ -132,13 +132,6 @@ theorem span_range_varpi_le
   rw [hψ i]
   exact subst_mem_span_of_constantCoeff (hasSubst_of_constantCoeff_zero fun j => constantCoeff_X_pow j) (hψ0 i)
 
-theorem varpi_mem_span_X_pow
-    (hnode₀ : ∀ m ∈ X₀.toFormalODModule.lieZero j₀, Matrix.mulVecLin (MvFormalGroup.linearPart X₀.varpi) m = 0)
-    (hnode₁ : ∀ m ∈ X₀.toFormalODModule.lieOne j₀, Matrix.mulVecLin (MvFormalGroup.linearPart X₀.varpi) m = 0)
-    (i : Fin 2) :
-    X₀.varpi i ∈ Ideal.span (Set.range fun i : Fin 2 => (MvPowerSeries.X i : MvPowerSeries (Fin 2) k) ^ q) :=
-  span_range_varpi_le X₀ hnode₀ hnode₁ (Ideal.subset_span ⟨i, rfl⟩)
-
 end main
 
 end NodeIdeal

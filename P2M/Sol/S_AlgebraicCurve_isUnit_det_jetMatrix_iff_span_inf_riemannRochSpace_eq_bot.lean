@@ -19,18 +19,6 @@ namespace J2Sub
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
   {M : ℕ} {P : Fin M → Place K F} {t : Fin M → F} {e : Fin M → ℕ}
 
-theorem jetMult_eq_zero_of_forall_ne {v : Place K F} (h : ∀ i, P i ≠ v) : jetMult P v = 0 := by
-  classical
-  unfold jetMult
-  rw [Finset.card_eq_zero, Finset.filter_eq_empty_iff]
-  intro i _; exact h i
-
-theorem jetMult_pos (i : Fin M) : 0 < jetMult P (P i) := by
-  classical
-  unfold jetMult
-  rw [Finset.card_pos]
-  exact ⟨i, Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩⟩
-
 theorem exists_row_of_lt_jetMult' (hP : IsConfluentPattern P t e) (i : Fin M) (q : ℕ)
     (hq : q < jetMult P (P i)) : ∃ i', P i' = P i ∧ e i' = q := by
   classical

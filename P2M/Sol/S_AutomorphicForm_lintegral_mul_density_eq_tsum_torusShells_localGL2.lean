@@ -24,14 +24,6 @@ section Algebra
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 
-theorem apply_out_mk {α : Type*} {f : G → α} (hfH : ∀ x ∈ H, ∀ g : G, f (x * g) = f g) (g : G) :
-    f (Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out = f g := by
-  have h : (MulAction.orbitRel H G) (Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out g :=
-    Quotient.exact (Quotient.out_eq _)
-  obtain ⟨x, hx⟩ := MulAction.orbitRel_apply.1 h
-  rw [← hx]
-  exact hfH x x.2 g
-
 theorem apply_coe_mul {α : Type*} {f : G → α} (hfH : ∀ x ∈ H, ∀ g : G, f (x * g) = f g)
     (x : H) (g : G) : f ((x : G) * g) = f g :=
   hfH x x.2 g
@@ -59,17 +51,6 @@ theorem measurable_density [IsTopologicalGroup G] [SecondCountableTopology G] [B
     hw.comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst).measurable
   unfold HaarQuotient.density
   exact hw.div h2.lintegral_prod_right'
-
-omit [TopologicalSpace G] in
-
-theorem measurable_comp_out {α : Type*} [MeasurableSpace α] {H : Subgroup G} {f : G → α}
-    (hf : Measurable f) (hfH : ∀ x ∈ H, ∀ g : G, f (x * g) = f g) :
-    Measurable fun q : MulAction.orbitRel.Quotient H G => f q.out := by
-  refine measurable_from_quotient.2 ?_
-  have : (fun q : MulAction.orbitRel.Quotient H G => f q.out) ∘ Quotient.mk'' = f :=
-    funext fun g => apply_out_mk hfH g
-  rw [this]
-  exact hf
 
 end Measurability
 
@@ -196,46 +177,6 @@ theorem lintegral_mul_density_eq_tsum_mul_setLIntegral_of_tsum_eq_one {ι : Type
   refine lintegral_congr fun q => ?_
   rw [hcov, mul_one]
 
-theorem lintegral_mul_density_le_tsum_mul_setLIntegral_of_one_le_tsum {ι : Type*} [Countable ι]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
-    (H : Subgroup G) (hH : IsClosed (H : Set G))
-    (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
-    (A : ι → Set G) (hA : ∀ i, MeasurableSet (A i)) (c : ι → ℝ≥0∞)
-    (hcov : ∀ g : G, 1 ≤ ∑' i, c i * μH {x : H | (x : G) * g ∈ A i})
-    (f : G → ℝ≥0∞) (hf : Measurable f) (hfH : ∀ x ∈ H, ∀ g : G, f (x * g) = f g) :
-    ∫⁻ g, f g * HaarQuotient.density H μH g ∂μ ≤ ∑' i, c i * ∫⁻ g in A i, f g ∂μ := by
-  rw [lintegral_mul_density_eq_lintegral_out μ H hH μH f hf hfH,
-    tsum_mul_setLIntegral_eq_lintegral_mul_cellDensity μ A hA c f hf,
-    lintegral_mul_cellDensity_eq_lintegral_out μ H hH μH A hA c f hf hfH]
-  refine lintegral_mono fun q => ?_
-  calc f q.out = f q.out * 1 := (mul_one _).symm
-    _ ≤ f q.out * ∑' i, c i * μH {x : H | (x : G) * q.out ∈ A i} := by gcongr; exact hcov _
-
-theorem integrable_withDensity_density_of_norm_le {ι : Type*} [Countable ι]
-    {E : Type*} [NormedAddCommGroup E]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
-    (H : Subgroup G) (hH : IsClosed (H : Set G))
-    (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
-    (A : ι → Set G) (hA : ∀ i, MeasurableSet (A i)) (c : ι → ℝ≥0∞)
-    (hcov : ∀ g : G, 1 ≤ ∑' i, c i * μH {x : H | (x : G) * g ∈ A i})
-    (Φ : G → ℝ≥0∞) (hΦ : Measurable Φ) (hΦH : ∀ x ∈ H, ∀ g : G, Φ (x * g) = Φ g)
-    (hfin : ∑' i, c i * ∫⁻ g in A i, Φ g ∂μ ≠ ∞)
-    (F : G → E) (hFm : AEStronglyMeasurable F μ) (hFΦ : ∀ g, (‖F g‖₊ : ℝ≥0∞) ≤ Φ g) :
-    Integrable F (μ.withDensity (HaarQuotient.density H μH)) := by
-  haveI := sFinite_of_isClosed H hH μH
-  have hD := measurable_density H μH
-  refine ⟨hFm.mono_ac (withDensity_absolutelyContinuous μ _), ?_⟩
-  rw [HasFiniteIntegral, lintegral_withDensity_eq_lintegral_mul₀ hD.aemeasurable hFm.enorm]
-  calc ∫⁻ g, (HaarQuotient.density H μH * fun g => ‖F g‖ₑ) g ∂μ
-      ≤ ∫⁻ g, Φ g * HaarQuotient.density H μH g ∂μ := by
-        refine lintegral_mono fun g => ?_
-        rw [Pi.mul_apply, mul_comm]
-        gcongr
-        exact hFΦ g
-    _ ≤ ∑' i, c i * ∫⁻ g in A i, Φ g ∂μ :=
-        lintegral_mul_density_le_tsum_mul_setLIntegral_of_one_le_tsum μ H hH μH A hA c hcov Φ hΦ hΦH
-    _ < ∞ := lt_top_iff_ne_top.mpr hfin
-
 def shellCell (K₀ : Subgroup G) (a : G) : Set G := {g : G | a⁻¹ * g ∈ K₀}
 
 def shellSlice (H K₀ : Subgroup G) (a : G) : Set H := {x : H | a⁻¹ * (x : G) * a ∈ K₀}
@@ -244,11 +185,6 @@ omit [LocallyCompactSpace G] [SecondCountableTopology G] in
 theorem measurableSet_shellCell (K₀ : Subgroup G) (hK : MeasurableSet (K₀ : Set G)) (a : G) :
     MeasurableSet (shellCell K₀ a) :=
   hK.preimage (continuous_const.mul continuous_id).measurable
-
-omit [LocallyCompactSpace G] [SecondCountableTopology G] in
-theorem measurableSet_shellSlice (H K₀ : Subgroup G) (hK : MeasurableSet (K₀ : Set G)) (a : G) :
-    MeasurableSet (shellSlice H K₀ a) :=
-  hK.preimage ((continuous_const.mul continuous_subtype_val).mul continuous_const).measurable
 
 omit [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G]
   [MeasurableSpace G] [BorelSpace G] in

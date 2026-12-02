@@ -50,13 +50,6 @@ section Relative
 variable {𝓞 A}
 variable {B : Type*} [CommRing B] [Algebra 𝓞 B] [IsLocalRing B] [IsResidueAlgebra 𝓞 B]
 
-omit [IsLocalRing A] [IsResidueAlgebra 𝓞 A] in
-lemma of_restrictScalars [Algebra A B] [IsScalarTower 𝓞 A B] : IsResidueAlgebra A B where
-  isSurjective' := by
-    refine .of_comp (g := algebraMap 𝓞 A) ?_
-    rw [← RingHom.coe_comp, ← IsScalarTower.algebraMap_eq]
-    exact IsResidueAlgebra.algebraMap_surjective _ _
-
 end Relative
 
 open IsLocalRing
@@ -77,13 +70,5 @@ lemma preimage_spec (r : A) : r - algebraMap 𝓞 A (preimage 𝓞 r) ∈ maxima
 
 lemma residue_preimage (r : A) : residue _ (algebraMap _ _ (preimage 𝓞 r)) = residue _ r :=
   (Ideal.Quotient.eq.mpr (preimage_spec 𝓞 r)).symm
-
-variable [IsLocalRing 𝓞] [IsLocalHom (algebraMap 𝓞 A)] in
-lemma residue_preimage_eq_iff {r : A} {a} :
-    residue _ (preimage 𝓞 r) = a ↔ residue _ r = ResidueField.map (algebraMap 𝓞 A) a := by
-  rw [← (IsResidueAlgebra.algebraMap_bijective 𝓞 A).1.eq_iff]
-  erw [ResidueField.map_residue]
-  rw [residue_preimage]
-  rfl
 
 end IsResidueAlgebra

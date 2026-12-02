@@ -60,27 +60,6 @@ def sigmaCentralizerCongr (e : G ≃ₜ* H) (θ : G →* G) (θ' : H →* H)
 
 variable [IsTopologicalGroup G] [IsTopologicalGroup H] [MeasurableSpace H] [BorelSpace H]
 
-theorem exists_isHaarMeasure_sigmaCentralizer_map_eq (e : G ≃ₜ* H) (θ : G →* G) (θ' : H →* H)
-    (hθ : ∀ g, e (θ g) = θ' (e g)) (δ : G) (δ' : H) (hδ : e δ = δ')
-    [MeasurableSpace (sigmaCentralizer θ δ)] [BorelSpace (sigmaCentralizer θ δ)]
-    [MeasurableSpace (sigmaCentralizer θ' δ')] [BorelSpace (sigmaCentralizer θ' δ')]
-    (τ' : Measure (sigmaCentralizer θ' δ')) [τ'.IsHaarMeasure] :
-    ∃ τ : Measure (sigmaCentralizer θ δ), τ.IsHaarMeasure ∧
-      Measure.map (fun t' : sigmaCentralizer θ' δ' => (t' : H)) τ' =
-        Measure.map (fun t : sigmaCentralizer θ δ => e (t : G)) τ := by
-  subst hδ
-  refine ⟨Measure.map (sigmaCentralizerCongr e θ θ' hθ δ).symm τ',
-    (sigmaCentralizerCongr e θ θ' hθ δ).symm.isHaarMeasure_map τ', ?_⟩
-  have hm1 : Measurable (fun t : sigmaCentralizer θ δ => e (t : G)) :=
-    (e.continuous.comp continuous_subtype_val).measurable
-  have hm2 : Measurable
-      ((sigmaCentralizerCongr e θ θ' hθ δ).symm : sigmaCentralizer θ' (e δ) → sigmaCentralizer θ δ) :=
-    (sigmaCentralizerCongr e θ θ' hθ δ).symm.continuous.measurable
-  rw [Measure.map_map hm1 hm2]
-  congr 1
-  funext t'
-  simp
-
 end Generic
 
 section GLTwo

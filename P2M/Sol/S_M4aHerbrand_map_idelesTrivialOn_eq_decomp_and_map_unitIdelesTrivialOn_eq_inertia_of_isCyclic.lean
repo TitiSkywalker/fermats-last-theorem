@@ -174,20 +174,6 @@ noncomputable def localArtinHom
     idelicArtinMap_mem_decomp E F 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v a (singleIdele E v a)
       (singleIdele_mem_idelesTrivialOn a) (finPart_singleIdele_self a) w hw
 
-theorem coe_localArtinHom_apply
-    (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    [IsMulCommutative (F ≃ₐ[E] F)]
-    (𝔣 : Ideal (𝓞 E)) (hadm : NumberField.NormIndex.IsAdmissibleModulusOfDegree E F (Module.finrank E F) 𝔣)
-    (r : (AdeleRing (𝓞 E) E)ˣ →* (F ≃ₐ[E] F))
-    (hr₁ : principalIdeles (𝓞 E) E ≤ r.ker)
-    (hr₂ : r.ker = principalIdeles (𝓞 E) E ⊔ (genuineBaseChange E F).idelicNorm.range)
-    (hr₃ : Function.Surjective r)
-    (hr₄ : ∀ u : (AdeleRing (𝓞 E) E)ˣ, IsAdjuster E 𝔣 u 1 →
-      r u = ∏ᶠ v : HeightOneSpectrum (𝓞 E), artinFrob E F v ^ placeOrd E (projFin E u) v)
-    (v : HeightOneSpectrum (𝓞 E)) (w : HeightOneSpectrum (𝓞 F)) (hw : w.under (𝓞 E) = v) (a : (v.adicCompletion E)ˣ) :
-    ((localArtinHom E F 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v w hw a : ↥(NumberField.PlaceDecomp.decomp E F w)) : F ≃ₐ[E] F)
-      = r (singleIdele E v a) := rfl
-
 end M4aHerbrand.ArtInv
 
 end EngP1D3

@@ -21,11 +21,6 @@ def toF (v : Fin (n + 1) → ℕ) : Fin (n + 1) →₀ ℕ := ∑ j, Finsupp.sin
 @[scoped simp] theorem toF_apply (v : Fin (n + 1) → ℕ) (i : Fin (n + 1)) : toF v i = v i := by
   simp [toF, Finsupp.finsetSum_apply, Finsupp.single_apply]
 
-theorem toF_add (v w : Fin (n + 1) → ℕ) : toF (v + w) = toF v + toF w := by
-  ext i; simp [Pi.add_apply]
-
-theorem toF_zero : toF (0 : Fin (n + 1) → ℕ) = 0 := by ext i; simp
-
 theorem prod_X_pow_eq (v : Fin (n + 1) → ℕ) :
     (∏ j, (X j : MvPolynomial (Fin (n + 1)) R) ^ v j) = monomial (toF v) 1 := by
   rw [toF, monomial_sum_one]
@@ -52,9 +47,6 @@ theorem pi_monMul_apply {ι : Type} [Fintype ι] (Dk : ι → GradedModule R n) 
     rw [Finset.noncommProd_insert_of_notMem _ _ _ _ hj, Finset.noncommProd_insert_of_notMem _ _ _ _ hj,
       Module.End.mul_apply, Module.End.mul_apply, hpow,
       ih (hc.mono (by simp [Finset.subset_insert])) (hc'.mono (by simp [Finset.subset_insert]))]
-
-theorem shift_monMul (D : GradedModule R n) (d₀ : ℤ) (v : Fin (n + 1) → ℕ) (m : D.M) :
-    GradedModule.monMul (GradedModule.shift D d₀) v m = GradedModule.monMul D v m := rfl
 
 variable {ι : Type} [Fintype ι] (e : ι → ℤ) (d : ℤ)
 

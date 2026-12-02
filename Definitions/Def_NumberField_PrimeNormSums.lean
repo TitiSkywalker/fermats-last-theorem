@@ -245,8 +245,6 @@ theorem summable_T (a : ZMod m) {s : ℝ} (hs : 1 < s) :
     Summable fun v : HeightOneSpectrum (𝓞 F) => if (Ideal.absNorm v.asIdeal : ZMod m) = a then pw F s v else 0 :=
   (summable_pw hs).of_nonneg_of_le (T_term_nonneg a s) (T_term_le a s)
 
-theorem T_nonneg (a : ZMod m) (s : ℝ) : 0 ≤ T F m a s := tsum_nonneg (T_term_nonneg a s)
-
 theorem P0_term_nonneg (s : ℝ) (v : HeightOneSpectrum (𝓞 F)) :
     0 ≤ (if (m : 𝓞 F) ∈ v.asIdeal then 0 else pw F s v) := by
   split_ifs

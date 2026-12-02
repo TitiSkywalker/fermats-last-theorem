@@ -264,9 +264,6 @@ theorem fromSpec_specθ (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
     (isAffineOpen_U c ιB hιB e).fromSpec (Spec.map (θ c ιB hιB e).hom 𝔮') = gChart c ιB hιB e 𝔮' := by
   rw [← Scheme.Hom.comp_apply, specθ_comp_fromSpec]
 
-theorem specθ_asIdeal (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
-    (Spec.map (θ c ιB hιB e).hom 𝔮').asIdeal = 𝔮'.asIdeal.comap (θ c ιB hιB e).hom.hom := rfl
-
 end Generic
 
 section ChartA
@@ -343,23 +340,6 @@ theorem germToFunctionField_app_app_of_comp_eq {M X Y : Scheme.{0}} [Irreducible
   rfl
 
 namespace ScalarReadAux
-
-theorem germ_top_appTop_congr {Y X : Scheme.{0}} [IsIntegral Y] {φ ψ : Y ⟶ X} (h : φ = ψ) (x : Γ(X, ⊤)) :
-    (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom (φ.appTop.hom x) =
-      (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom (ψ.appTop.hom x) := by
-  subst h
-  rfl
-
-theorem germToFunctionField_preimage_top_eq {Y X : Scheme.{0}} [IsIntegral Y] (φ : Y ⟶ X)
-    [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ ⊤))] (x : Γ(X, ⊤)) :
-    Y.germToFunctionField (φ ⁻¹ᵁ ⊤) ((φ.app ⊤).hom x) = (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom (φ.appTop.hom x) := by
-  rfl
-
-theorem germToFunctionField_app_appTop_eq_germ_comp_appTop {Y X Z : Scheme.{0}} [IsIntegral Y] (φ : Y ⟶ X) (χ : X ⟶ Z)
-    [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ ⊤))] (x : Γ(Z, ⊤)) :
-    Y.germToFunctionField (φ ⁻¹ᵁ ⊤) ((φ.app ⊤).hom (χ.appTop.hom x)) =
-      (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom ((φ ≫ χ).appTop.hom x) := by
-  rfl
 
 theorem germToFunctionField_app_appTop_eq_of_comp_eq {Y X S : Scheme.{0}} [IsIntegral Y] (φ : Y ⟶ X) (snd : X ⟶ S) (ψ : Y ⟶ S)
     (hc : φ ≫ snd = ψ) [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ ⊤))] (x : Γ(S, ⊤)) :
@@ -763,12 +743,6 @@ def toSubringHom' {T F : Type*} [CommRing T] [Field F] (γ : T →+* F) (V : Val
   map_mul' a b := Subtype.ext (map_mul γ a b)
   map_zero' := Subtype.ext (map_zero γ)
   map_add' a b := Subtype.ext (map_add γ a b)
-
-theorem germToFunctionField_app_congr {Y X : Scheme.{0}} [IsIntegral Y] {φ ψ : Y ⟶ X} (h : φ = ψ) (O : X.Opens)
-    [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ O))] [Nonempty (Scheme.Opens.toScheme (ψ ⁻¹ᵁ O))] (x : Γ(X, O)) :
-    Y.germToFunctionField (φ ⁻¹ᵁ O) ((φ.app O).hom x) = Y.germToFunctionField (ψ ⁻¹ᵁ O) ((ψ.app O).hom x) := by
-  subst h
-  rfl
 
 theorem efib_comp0_bc_fst_w_eq
     (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M)
@@ -1984,10 +1958,6 @@ theorem wA_fst : wA p M H hj 𝔛 A ≫ pullback.fst _ _ = pullback.fst _ _ ≫ 
 @[reassoc]
 theorem wA_snd : wA p M H hj 𝔛 A ≫ pullback.snd _ _ = pullback.snd _ _ := (pullback.lift_snd _ _ _).trans (Category.comp_id _)
 
-abbrev wbar : fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp (algebraMap (R p) ↥A)) ⟶
-    fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp (algebraMap (R p) ↥A)) :=
-  fibreMap (overOfIso 𝔛.w 𝔛.w_over) ((IsLocalRing.residue ↥A).comp (algebraMap (R p) ↥A))
-
 omit [Fact p.Prime] [NeZero M] in
 @[reassoc]
 theorem fibreMap_fst {Γ Γ' : Subgroup SL(2, ℤ)} (φ : SchemeHomOver (toBase p Γ hj) (toBase p Γ' hj))
@@ -2003,11 +1973,6 @@ theorem fibreMap_snd {Γ Γ' : Subgroup SL(2, ℤ)} (φ : SchemeHomOver (toBase 
     fibreMap φ toκ ≫ pullback.snd _ _ = pullback.snd _ _ := by
   delta XHDRLevel.fibreMap
   exact (pullback.lift_snd _ _ _).trans (Category.comp_id _)
-
-theorem bc_wA : bc p M H hj A ≫ wA p M H hj 𝔛 A = wbar p M H hj 𝔛 A ≫ bc p M H hj A := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, wA_fst, bc_fst_assoc, Category.assoc, bc_fst, fibreMap_fst]; rfl
-  · rw [Category.assoc, wA_snd, bc_snd, Category.assoc, bc_snd, fibreMap_snd_assoc]
 
 end Maps
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_snd_branch_prime_of_crossing_prime_of_regularProlongation.BranchReadSkel"

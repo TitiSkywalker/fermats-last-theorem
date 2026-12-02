@@ -211,118 +211,11 @@ section Higher
 variable {B : Type u} [CommRing B] {G : Type v} [Group G] [MulSemiringAction G B]
 variable (𝔓 : Ideal B)
 
-theorem smul_sub_pow_mul_mem_pow_succ {σ : G} (hσ : σ ∈ 𝔓.inertia G) {t : B}
-    (h1 : ∀ x ∈ 𝔓, σ • x - t * x ∈ 𝔓 ^ 2) (k : ℕ) :
-    ∀ x ∈ 𝔓 ^ k, σ • x - t ^ k * x ∈ 𝔓 ^ (k + 1) := by
-  induction k with
-  | zero =>
-    intro x hx
-    rw [pow_zero, one_mul, zero_add, pow_one]
-    exact hσ x
-  | succ k ih =>
-    intro x hx
-    rw [pow_succ] at hx
-    refine Submodule.mul_induction_on hx (fun a ha b hb => ?_) (fun y z hy hz => ?_)
-    ·
-      have e : σ • (a * b) - t ^ (k + 1) * (a * b) = (σ • a - t ^ k * a) * (σ • b) + t ^ k * a * (σ • b - t * b) := by
-        rw [smul_mul']; ring
-      rw [e]
-      refine (𝔓 ^ (k + 1 + 1)).add_mem ?_ ?_
-      · rw [pow_succ]
-        exact Ideal.mul_mem_mul (ih a ha) (smul_mem_of_mem_inertia 𝔓 hσ hb)
-      · have : t ^ k * a * (σ • b - t * b) ∈ 𝔓 ^ k * 𝔓 ^ 2 :=
-          Ideal.mul_mem_mul (Ideal.mul_mem_left _ _ ha) (h1 b hb)
-        rw [← pow_add] at this
-        exact this
-    · have e : σ • (y + z) - t ^ (k + 1) * (y + z) = (σ • y - t ^ (k + 1) * y) + (σ • z - t ^ (k + 1) * z) := by
-        rw [smul_add]; ring
-      rw [e]; exact (𝔓 ^ (k + 1 + 1)).add_mem hy hz
-
-theorem smul_sub_mem_pow_succ_of_forall {σ : G} (hσ : σ ∈ 𝔓.inertia G) (h1 : ∀ x : B, σ • x - x ∈ 𝔓 ^ 2)
-    (k : ℕ) {x : B} (hx : x ∈ 𝔓 ^ k) : σ • x - x ∈ 𝔓 ^ (k + 1) := by
-  have := smul_sub_pow_mul_mem_pow_succ 𝔓 hσ (t := 1) (fun x _ => by rw [one_mul]; exact h1 x) k x hx
-  rwa [one_pow, one_mul] at this
-
-theorem smul_sub_tameCoeff_mul_mem_sq [𝔓.IsMaximal] {ϖ : B} (hϖP : ϖ ∈ 𝔓)
-    (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G)
-    {x : B} (hx : x ∈ 𝔓) : σ • x - tameCoeff 𝔓 hϖP hgen hσ * x ∈ 𝔓 ^ 2 := by
-  set t := tameCoeff 𝔓 hϖP hgen hσ with ht
-  have hs : σ • ϖ - ϖ * t ∈ 𝔓 ^ 2 := tameCoeff_spec 𝔓 hϖP hgen hσ
-  obtain ⟨y, hy⟩ := hgen x hx
-
-  set p₂ := x - ϖ * y with hp
-  have hx' : x = ϖ * y + p₂ := by rw [hp]; ring
-  have e : σ • x - t * x = (σ • ϖ - ϖ * t) * (σ • y) + t * ϖ * (σ • y - y) + (σ • p₂ - t * p₂) := by
-    conv_lhs => rw [hx']
-    rw [smul_add, smul_mul']; ring
-  rw [e]
-  refine (𝔓 ^ 2).add_mem ((𝔓 ^ 2).add_mem (Ideal.mul_mem_right _ _ hs) ?_) ?_
-  · rw [pow_two]; exact Ideal.mul_mem_mul (Ideal.mul_mem_left _ _ hϖP) (hσ y)
-  · exact (𝔓 ^ 2).sub_mem (smul_mem_sq_of_mem_inertia 𝔓 hσ hy) (Ideal.mul_mem_left _ _ hy)
-
-theorem tameChar_pow_eq_one_of_smul_eq [𝔓.IsMaximal] {ϖ : B} (hϖP : ϖ ∈ 𝔓)
-    (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓)
-    (σ : 𝔓.inertia G) {k : ℕ} {α : B} (hαk : α ∈ 𝔓 ^ k) (hαreg : ∀ c : B, c * α ∈ 𝔓 ^ (k + 1) → c ∈ 𝔓)
-    (hfix : (σ : G) • α = α) : tameChar 𝔓 hϖP hgen hreg σ ^ k = 1 := by
-  letI : Field (B ⧸ 𝔓) := Ideal.Quotient.field 𝔓
-  set t := tameCoeff 𝔓 hϖP hgen σ.2 with ht
-  have h := smul_sub_pow_mul_mem_pow_succ 𝔓 σ.2 (t := t)
-    (fun x hx => smul_sub_tameCoeff_mul_mem_sq 𝔓 hϖP hgen σ.2 hx) k α hαk
-  rw [hfix] at h
-  have e1 : (1 - t ^ k) * α = α - t ^ k * α := by ring
-  have h2 : (1 - t ^ k) ∈ 𝔓 := hαreg _ (by rw [e1]; exact h)
-  apply Units.ext
-  rw [Units.val_pow_eq_pow_val, tameChar_apply, Units.val_one, ← map_pow, ← map_one (Ideal.Quotient.mk 𝔓),
-    eq_comm, Ideal.Quotient.eq]
-  exact h2
-
 end Higher
 
 section FrobeniusRelation
 variable {B : Type u} [CommRing B] {G : Type v} [Group G] [MulSemiringAction G B]
 variable (𝔓 : Ideal B)
-
-theorem smul_sub_mul_mem_sq_of_uniformizer {ϖ : B} (hϖP : ϖ ∈ 𝔓)
-    (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G) {t : B}
-    (ht : σ • ϖ - ϖ * t ∈ 𝔓 ^ 2) {x : B} (hx : x ∈ 𝔓) : σ • x - t * x ∈ 𝔓 ^ 2 := by
-  obtain ⟨y, hy⟩ := hgen x hx
-  set p₂ := x - ϖ * y with hp
-  have hx' : x = ϖ * y + p₂ := by rw [hp]; ring
-  have e : σ • x - t * x = (σ • ϖ - ϖ * t) * (σ • y) + t * ϖ * (σ • y - y) + (σ • p₂ - t * p₂) := by
-    conv_lhs => rw [hx']
-    rw [smul_add, smul_mul']; ring
-  rw [e]
-  refine (𝔓 ^ 2).add_mem ((𝔓 ^ 2).add_mem (Ideal.mul_mem_right _ _ ht) ?_) ?_
-  · rw [pow_two]; exact Ideal.mul_mem_mul (Ideal.mul_mem_left _ _ hϖP) (hσ y)
-  · exact (𝔓 ^ 2).sub_mem (smul_mem_sq_of_mem_inertia 𝔓 hσ hy) (Ideal.mul_mem_left _ _ hy)
-
-theorem smul_mem_sq_of_forall_smul_mem {φ : G} (hφP : ∀ x ∈ 𝔓, φ • x ∈ 𝔓) {z : B} (hz : z ∈ 𝔓 ^ 2) :
-    φ • z ∈ 𝔓 ^ 2 := by
-  let f : B →+* B := MulSemiringAction.toRingHom G B φ
-  have hmap : 𝔓.map f ≤ 𝔓 := by
-    rw [Ideal.map_le_iff_le_comap]; intro x hx; exact hφP x hx
-  have h2 : (𝔓 ^ 2).map f ≤ 𝔓 ^ 2 := by rw [Ideal.map_pow]; exact Ideal.pow_right_mono hmap 2
-  exact h2 (Ideal.mem_map_of_mem f hz)
-
-theorem conj_smul_sub_mul_pow_mem_sq {ϖ : B} (hϖP : ϖ ∈ 𝔓)
-    (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G) {t : B}
-    (ht : σ • ϖ - ϖ * t ∈ 𝔓 ^ 2) {q : ℕ} {φ : G} (hφ : ∀ x : B, φ • x - x ^ q ∈ 𝔓)
-    (hφP : ∀ x ∈ 𝔓, φ • x ∈ 𝔓) (hφP' : ∀ x ∈ 𝔓, φ⁻¹ • x ∈ 𝔓) :
-    (φ * σ * φ⁻¹) • ϖ - ϖ * t ^ q ∈ 𝔓 ^ 2 := by
-  set ϖ₁ := φ⁻¹ • ϖ with hϖ₁
-  have hϖ₁P : ϖ₁ ∈ 𝔓 := hφP' ϖ hϖP
-  have h1 : σ • ϖ₁ - t * ϖ₁ ∈ 𝔓 ^ 2 := smul_sub_mul_mem_sq_of_uniformizer 𝔓 hϖP hgen hσ ht hϖ₁P
-  have h2 : φ • (σ • ϖ₁ - t * ϖ₁) ∈ 𝔓 ^ 2 := smul_mem_sq_of_forall_smul_mem 𝔓 hφP h1
-  have e1 : (φ * σ * φ⁻¹) • ϖ = φ • (σ • ϖ₁) := by rw [hϖ₁, mul_smul, mul_smul]
-  have e2 : φ • (σ • ϖ₁ - t * ϖ₁) = (φ * σ * φ⁻¹) • ϖ - (φ • t) * ϖ := by
-    rw [smul_sub, smul_mul', e1, hϖ₁, smul_inv_smul]
-  rw [e2] at h2
-
-  have h3 : (φ • t) * ϖ - ϖ * t ^ q ∈ 𝔓 ^ 2 := by
-    have : (φ • t) * ϖ - ϖ * t ^ q = (φ • t - t ^ q) * ϖ := by ring
-    rw [this, pow_two]; exact Ideal.mul_mem_mul (hφ t) hϖP
-  have : (φ * σ * φ⁻¹) • ϖ - ϖ * t ^ q = ((φ * σ * φ⁻¹) • ϖ - (φ • t) * ϖ) + ((φ • t) * ϖ - ϖ * t ^ q) := by ring
-  rw [this]; exact (𝔓 ^ 2).add_mem h2 h3
 
 theorem exists_tameChar [𝔓.IsMaximal] [Finite (B ⧸ 𝔓)] {ϖ : B} (hϖP : ϖ ∈ 𝔓)
     (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓) :

@@ -274,10 +274,6 @@ theorem IsCoord.one_tmul (hφ : IsCoord a b w φ) (c : w.adicCompletion ℚ) :
   rw [hφ.tmul, hatQ_one]
   ext <;> simp
 
-theorem IsCoord.symm_coe (hφ : IsCoord a b w φ) (c : w.adicCompletion ℚ) :
-    φ.symm (c : ℍ[w.adicCompletion ℚ, cst w a, cst w b]) = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c := by
-  rw [← hφ.one_tmul, RingEquiv.symm_apply_apply]
-
 theorem isCoord_unique
     {φ' : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+*
       ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b]}
@@ -482,9 +478,6 @@ def boxUnits (hO : IsOrder O) (w : HeightOneSpectrum (𝓞 ℚ)) :
     · rw [Units.val_mul]; exact mul_mem_localBox hO w hx.1 hy.1
     · rw [mul_inv_rev, Units.val_mul]; exact mul_mem_localBox hO w hy.2 hx.2
   inv_mem' {x} hx := ⟨hx.2, by rw [inv_inv]; exact hx.1⟩
-
-theorem mem_boxUnits_iff (hO : IsOrder O) (w : HeightOneSpectrum (𝓞 ℚ)) (u : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
-    u ∈ boxUnits hO w ↔ u ∈ Submodule.localBoxUnits O w := Iff.rfl
 
 theorem closure_localBoxUnits (hO : IsOrder O) (w : HeightOneSpectrum (𝓞 ℚ)) :
     Subgroup.closure (Submodule.localBoxUnits O w) = boxUnits hO w :=

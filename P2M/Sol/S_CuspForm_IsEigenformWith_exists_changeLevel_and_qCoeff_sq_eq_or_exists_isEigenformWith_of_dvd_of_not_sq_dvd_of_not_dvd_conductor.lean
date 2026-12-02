@@ -34,18 +34,6 @@ local notation "Γ₀ℝ" M => ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL 
 
 section API
 
-theorem mapGL_coe_eq (s : SL(2, ℤ)) :
-    ((Matrix.SpecialLinearGroup.mapGL ℝ s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
-      = (s : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) := rfl
-
-theorem map_int_mul (A P : Matrix (Fin 2) (Fin 2) ℤ) :
-    (A * P).map (algebraMap ℤ ℝ) = A.map (algebraMap ℤ ℝ) * P.map (algebraMap ℤ ℝ) := by
-  rw [← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, map_mul]
-
-theorem det_entries (γ : SL(2, ℤ)) : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-  have h := γ.det_coe
-  rwa [Matrix.det_fin_two] at h
-
 theorem SL_slash_apply' (k : ℤ) (F : ℍ → ℂ) (γ : SL(2, ℤ)) (τ : ℍ) :
     (F ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ)) τ
       = F (γ • τ) * (((γ 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((γ 1 1 : ℤ) : ℂ)) ^ (-k) := by
@@ -57,14 +45,6 @@ theorem denom_SL_ne_zero (γ : SL(2, ℤ)) (τ : ℍ) :
     ((γ 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((γ 1 1 : ℤ) : ℂ) ≠ 0 := by
   rw [← ModularGroup.denom_apply]
   exact denom_ne_zero _ τ
-
-theorem isUnit_entry {N : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) :
-    IsUnit ((γ 1 1 : ℤ) : ZMod N) := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
-  have := congrArg (Int.cast : ℤ → ZMod N) (det_entries γ)
-  push_cast at this
-  rw [hc, mul_zero, sub_zero] at this
-  exact IsUnit.of_mul_eq_one _ (by rw [mul_comm]; exact this)
 
 end API
 
@@ -282,34 +262,12 @@ theorem phi_props (hp : p ≠ 0) (c : ℂ) :
   simp only [qCoeff] at h1 h2 ⊢
   rw [h1, h2, mul_assoc]
 
-theorem phi_eq_smul_of_qCoeff (hp : p ≠ 0) (c lam : ℂ)
-    (hrel : ∀ n : ℕ, qCoeff (⇑F) (p * n) + c * (p : ℂ) ^ (k - 1) *
-        (if p ∣ n then qCoeff (⇑F) (n / p) else 0) = lam * qCoeff (⇑F) n) :
-    phi k p c ⇑F = lam • (⇑F : ℍ → ℂ) := by
-  obtain ⟨hper, hhol, hbdd, hq⟩ := phi_props F hp c
-  have hFhol : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) (⇑F) := F.holo'
-  refine UpperHalfPlane.eq_of_forall_qCoeff_eq hper hhol hbdd (periodic_smul (cusp_periodic F) lam)
-    (hFhol.const_smul lam) ((cusp_bdd F).smul lam) (fun n => ?_)
-  rw [hq n, hrel n, qCoeff_smul]
-
 theorem qCoeff_of_phi_eq_smul (hp : p ≠ 0) (c μ : ℂ) (hfun : phi k p c ⇑F = μ • (⇑F : ℍ → ℂ))
     (n : ℕ) :
     qCoeff (⇑F) (p * n) + c * (p : ℂ) ^ (k - 1) *
         (if p ∣ n then qCoeff (⇑F) (n / p) else 0) = μ * qCoeff (⇑F) n := by
   obtain ⟨-, -, -, hq⟩ := phi_props F hp c
   rw [← hq n, hfun, qCoeff_smul]
-
-theorem heckeU_eq_smul_of_qCoeff {ℓ : ℕ} (hℓ : ℓ ≠ 0) (a : ℂ)
-    (ha : ∀ n : ℕ, qCoeff (⇑F) (ℓ * n) = a * qCoeff (⇑F) n) :
-    heckeU k ℓ ⇑F = a • (⇑F : ℍ → ℂ) := by
-  have hFper := cusp_periodic F
-  have hFhol : MDifferentiable (modelWithCornersSelf ℂ ℂ) (modelWithCornersSelf ℂ ℂ) (⇑F) := F.holo'
-  have hFbdd := cusp_bdd F
-  refine UpperHalfPlane.eq_of_forall_qCoeff_eq (ModularForm.periodic_heckeU_comp_ofComplex hFper k ℓ)
-    (ModularForm.mdifferentiable_heckeU hFhol k ℓ) (isBoundedAtImInfty_heckeU hℓ hFbdd)
-    (periodic_smul hFper a) (hFhol.const_smul a) (hFbdd.smul a) (fun n => ?_)
-  rw [UpperHalfPlane.qCoeff_heckeU hFper hFhol hFbdd k hℓ n, coeffHeckeU_apply, mul_comm n ℓ, ha n,
-    qCoeff_smul]
 
 end Phi
 
@@ -450,13 +408,6 @@ def packet (ε' : DirichletCharacter ℂ N) (M : ℕ) (lam : ℕ → ℂ) :
     simpa only [qCoeff_smul'] using this n
 
 variable {N k}
-
-theorem mem_packet_iff {ε' : DirichletCharacter ℂ N} {M : ℕ} {lam : ℕ → ℂ}
-    {F : CuspForm (Γ₁ℝ N) k} :
-    F ∈ packet N k ε' M lam ↔ CuspForm.HasNebentypus ε' F ∧
-      ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M →
-        Rel ℓ (ε' (ℓ : ZMod N) * (ℓ : ℂ) ^ (k - 1)) (lam ℓ) (fun n => qCoeff (⇑F) n) :=
-  Iff.rfl
 
 variable [NeZero N]
 

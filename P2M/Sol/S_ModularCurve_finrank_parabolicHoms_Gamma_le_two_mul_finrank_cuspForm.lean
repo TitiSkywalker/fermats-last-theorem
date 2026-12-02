@@ -44,8 +44,6 @@ theorem toGammaOne_mul (g h : SL(2, ℤ)) : toGammaOne (g * h) = toGammaOne g * 
 
 theorem toGammaOne_one : toGammaOne 1 = 1 := rfl
 
-theorem toGammaOne_inv (g : SL(2, ℤ)) : toGammaOne g⁻¹ = (toGammaOne g)⁻¹ := rfl
-
 theorem toGammaOne_coe (γ : Gamma 1) : toGammaOne (γ : SL(2, ℤ)) = γ := by
   ext; rfl
 

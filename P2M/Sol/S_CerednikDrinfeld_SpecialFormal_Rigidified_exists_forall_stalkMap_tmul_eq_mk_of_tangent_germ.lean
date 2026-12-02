@@ -26,60 +26,6 @@ section Datum
 
 variable {p : ℕ} [Fact p.Prime] {B : Type} [CommRing B] {j : Zp2 p →+* B}
 
-theorem nVarpi_nMk (D : GradedCartierModuleData p B j) (m m' : D.M) :
-    D.nVarpi (D.nMk (m, m')) = D.nMk (D.varpi m, D.varpi m') := rfl
-
-theorem nsmul_nMk (D : GradedCartierModuleData p B j) (k : ℕ) (m m' : D.M) :
-    k • D.nMk (m, m') = D.nMk (k • m, k • m') := by
-  rw [← map_nsmul]; rfl
-
-theorem nVarpi_nVarpi (D : GradedCartierModuleData p B j) (z : D.NMod) :
-    D.nVarpi (D.nVarpi z) = (p : ℕ) • z := by
-  obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
-  rw [nVarpi_nMk, nVarpi_nMk, D.varpi_varpi, D.varpi_varpi, nsmul_nMk]
-
-theorem toLieQuot_nMk (D : GradedCartierModuleData p B j) (m m' : D.M) :
-    D.toLieQuot (D.nMk (m, m')) = D.vRange.mkQ m := rfl
-
-theorem nVarpi_mem_etaPiece (D : GradedCartierModuleData p B j) (hD : D.IsSpecialCartierModule)
-    (L : D.M →+ D.NMod) (hL : D.IsCanonicalLMap L) (i : Fin 2) (z : D.NMod)
-    (hz : z ∈ D.etaPiece L hL.isCartierLMap.map_verschiebung i) :
-    D.nVarpi z ∈ D.etaPiece L hL.isCartierLMap.map_verschiebung (i + 1) := by
-  obtain ⟨hfix, hpiece⟩ := AddSubgroup.mem_inf.mp hz
-  obtain ⟨⟨a, b⟩, hab, rfl⟩ := AddSubgroup.mem_map.mp hpiece
-  obtain ⟨ha, hb⟩ := AddSubgroup.mem_prod.mp hab
-  refine AddSubgroup.mem_inf.mpr ⟨?_, ?_⟩
-  · rw [mem_eta_iff] at hfix ⊢
-    rw [nVarpi_nMk, phi_nMk,
-      CerednikDrinfeld.GradedCartierModuleData.IsCanonicalLMap.map_varpi p j D hD L hL a]
-    have h0 : D.nMk (D.varpi b, 0) = D.nVarpi (D.nMk (b, 0)) := by rw [nVarpi_nMk, map_zero]
-    rw [h0, ← map_add, ← phi_nMk D L hL.isCartierLMap.map_verschiebung a b, hfix, nVarpi_nMk]
-  · rw [nVarpi_nMk]
-    exact AddSubgroup.mem_map.mpr ⟨(D.varpi a, D.varpi b),
-      AddSubgroup.mem_prod.mpr ⟨D.varpi_mem i a ha, D.varpi_mem i b hb⟩, rfl⟩
-
-theorem mkQ_varpi_eq_toLieQuot_nVarpi (D : GradedCartierModuleData p B j) (z : D.NMod) (m : D.M)
-    (hm : D.vRange.mkQ m = D.toLieQuot z) :
-    D.vRange.mkQ (D.varpi m) = D.toLieQuot (D.nVarpi z) := by
-  obtain ⟨⟨a, b⟩, rfl⟩ := D.nMk_surjective z
-  rw [toLieQuot_nMk] at hm
-  rw [nVarpi_nMk, toLieQuot_nMk]
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] at hm ⊢
-  obtain ⟨y, hy⟩ := (D.mem_vRange_iff _).mp hm
-  exact (D.mem_vRange_iff _).mpr ⟨D.varpi y, by rw [← D.varpi_verschiebung, hy, map_sub]⟩
-
-theorem latticeRel_nsmul (D : GradedCartierModuleData p B j) {n : ℕ} {r : (Fin 2 → ℤ_[p]) →+ D.NMod}
-    {zbar : D.NMod} {v : Fin 2 → ℚ_[p]} (h : Rigidified.LatticeRel D n r zbar v) :
-    Rigidified.LatticeRel D n r ((p : ℕ) • zbar) ((p : ℚ_[p]) • v) := by
-  obtain ⟨m, k, w, hw, hrel⟩ := h
-  refine ⟨m, k, (p : ℕ) • w, ?_, ?_⟩
-  · rw [smul_comm, hw]
-    funext i
-    simp only [Pi.smul_apply, nsmul_eq_mul, PadicInt.coe_mul, PadicInt.coe_natCast]
-    rfl
-  · rw [map_nsmul, smul_comm (p ^ k), hrel]
-    exact smul_comm _ _ _
-
 end Datum
 
 section Tangent
@@ -98,57 +44,9 @@ theorem tangent_eq_of_mkQ_eq {S : Type} [CommRing S] (X : FormalODModule p S) (j
     exact tangent_verschiebungInt y
   rwa [map_sub, sub_eq_zero] at this
 
-theorem tangent_varpi {B S : Type} [CommRing B] [CommRing S] (X : FormalODModule p B) (g : B →+* S)
-    (m : CartierModule p (X.map g).F) :
-    tangent (endAct (X.map g).varpiEnd m) = ((linearPart X.varpi).map g).mulVec (tangent m) := by
-  have hL : linearPart (X.map g).varpiEnd.toPowerSeries = (linearPart X.varpi).map g := by
-    ext i k
-    simp only [linearPart, Matrix.of_apply, Matrix.map_apply]
-    exact MvPowerSeries.coeff_map _ _ _
-  rw [endAct_apply, tangent_map, hL]
-
 end Tangent
 
 section Loc
-
-theorem mk_eq_map_mk {B : Type} [CommRing B] (x : PrimeSpectrum B) (f : B) (hf : f ∉ x.asIdeal)
-    (P Q : Submodule B (Fin 2 → B)) (Pi : ↥P →ₗ[B] ↥Q) (A : Matrix (Fin 2) (Fin 2) B)
-    (hPi : ∀ s : ↥P, ((Pi s : ↥Q) : Fin 2 → B) = A.mulVec (s : Fin 2 → B))
-    (s : ↥P) (b : x.asIdeal.primeCompl) (τ : Fin 2 → Rigidified.Baway f)
-    (hs : ∀ i, Rigidified.locHom x ((s : Fin 2 → B) i) = Rigidified.locHom x (b : B) * Rigidified.awayToLoc x f hf (τ i))
-    (s' : ↥Q) (b' : x.asIdeal.primeCompl)
-    (hs' : ∀ i, Rigidified.locHom x ((s' : Fin 2 → B) i) =
-      Rigidified.locHom x (b' : B) * Rigidified.awayToLoc x f hf ((A.map (Rigidified.awayHom f)).mulVec τ i)) :
-    LocalizedModule.mk s' b' = LocalizedModule.map x.asIdeal.primeCompl Pi (LocalizedModule.mk s b) := by
-  rw [LocalizedModule.map_mk, LocalizedModule.mk_eq]
-
-  have key : ∀ i, Rigidified.locHom x ((b : B) * (s' : Fin 2 → B) i) =
-      Rigidified.locHom x ((b' : B) * ((Pi s : ↥Q) : Fin 2 → B) i) := by
-    intro i
-    have hA : Rigidified.locHom x (A.mulVec (s : Fin 2 → B) i) =
-        Rigidified.locHom x (b : B) * Rigidified.awayToLoc x f hf ((A.map (Rigidified.awayHom f)).mulVec τ i) := by
-      simp only [Matrix.mulVec, dotProduct, Matrix.map_apply, map_sum, map_mul, hs, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun k _ => ?_
-      have hk : Rigidified.awayToLoc x f hf (Rigidified.awayHom f (A i k)) = Rigidified.locHom x (A i k) := by
-        unfold Rigidified.awayToLoc
-        exact IsLocalization.Away.lift_eq f _ (A i k)
-      rw [hk]; ring
-    rw [map_mul, map_mul, hs', hPi, hA]; ring
-  have key' : ∀ i, ∃ c : x.asIdeal.primeCompl,
-      (c : B) * ((b : B) * (s' : Fin 2 → B) i) = (c : B) * ((b' : B) * ((Pi s : ↥Q) : Fin 2 → B) i) :=
-    fun i => (IsLocalization.eq_iff_exists x.asIdeal.primeCompl (Localization.AtPrime x.asIdeal)).mp (key i)
-  obtain ⟨c₀, hc₀⟩ := key' 0
-  obtain ⟨c₁, hc₁⟩ := key' 1
-  refine ⟨c₀ * c₁, ?_⟩
-  apply Subtype.ext
-  funext i
-  change ((c₀ : B) * c₁) * ((b : B) * (s' : Fin 2 → B) i) =
-    ((c₀ : B) * c₁) * ((b' : B) * ((Pi s : ↥Q) : Fin 2 → B) i)
-  fin_cases i
-  · simp only [Fin.zero_eta]
-    linear_combination (c₁ : B) * hc₀
-  · simp only [Fin.mk_one]
-    linear_combination (c₀ : B) * hc₁
 
 end Loc
 

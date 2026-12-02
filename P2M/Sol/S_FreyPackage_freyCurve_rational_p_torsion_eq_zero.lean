@@ -19,8 +19,6 @@ local notation "v" => padicValRat 2
 private def _root_.S04.I (n : ℤ) (q : ℚ) : Prop := q = 0 ∨ n ≤ v q
 
 p2m_export "S04" "I"
-lemma I_zero (n : ℤ) : I n 0 := Or.inl rfl
-
 lemma I_of_le {n m : ℤ} {q : ℚ} (h : I m q) (hnm : n ≤ m) : I n q := by
   rcases h with h | h
   · exact Or.inl h
@@ -61,9 +59,6 @@ lemma I_int (z : ℤ) : I 0 (z : ℚ) := by
   by_cases hz : (z : ℚ) = 0
   · exact Or.inl hz
   · exact Or.inr (by rw [padicValRat.of_int]; exact_mod_cast Nat.zero_le _)
-
-lemma I_nat (k : ℕ) : I 0 (k : ℚ) := by
-  have := I_int (k : ℤ); simpa using this
 
 lemma I_two : I 1 (2 : ℚ) := by
   right; rw [show (2 : ℚ) = ((2 : ℕ) : ℚ) by norm_num, padicValRat.of_nat]; simp
@@ -165,8 +160,6 @@ lemma I_one_sub_one_of_unit {q : ℚ} (hq : E 0 q) : I 1 (q - 1) := by
   push_cast
   omega
 
-lemma unit_add_I {q r : ℚ} (hq : E 0 q) (hr : I 1 r) : E 0 (q + r) := E_add_I hq hr (by norm_num)
-
 lemma I_one_add_of_units {q r : ℚ} (hq : E 0 q) (hr : E 0 r) : I 1 (q + r) := by
   have h1 := I_one_sub_one_of_unit hq
   have h2 := I_one_sub_one_of_unit hr
@@ -205,8 +198,6 @@ lemma I_div_E {n m : ℤ} {q r : ℚ} (hq : I n q) (hr : E m r) : I (n - m) (q /
   by_cases hq0 : q = 0
   · exact Or.inl (by rw [hq0, zero_div])
   exact Or.inr (by rw [padicValRat.div hq0 hr.1, hr.2]; omega)
-
-lemma E.ne {n : ℤ} {q : ℚ} (h : E n q) : q ≠ 0 := h.1
 
 lemma E_of_v {q : ℚ} (hq : q ≠ 0) : E (v q) q := ⟨hq, rfl⟩
 
@@ -731,8 +722,6 @@ variable {P : FreyPackage}
 def gam (P : FreyPackage) : ℤ := (P.p : ℤ) * (padicValInt 2 P.b : ℤ) - 4
 
 lemma frey_E_a₄' (P : FreyPackage) : E (gam P) (P.freyCurve⁄ℚ).a₄ := frey_E_a₄ P
-
-lemma gam_pos (P : FreyPackage) : 1 ≤ gam P := frey_gamma_ge P
 
 lemma frey_a₂_dichotomy (P : FreyPackage) :
     I 1 (P.freyCurve⁄ℚ).a₂ ∨ E 0 (P.freyCurve⁄ℚ).a₂ := by
@@ -1353,15 +1342,6 @@ theorem frey_no_rational_p_torsion (P : FreyPackage) (Q : (P.freyCurve⁄ℚ).Po
   exact arith_core P.p hp5 (gam P) e A B A₁ hbd hA₁spec h2
     (fun k hk2 hkp => (pkg k hk2 hkp).2.1) (fun k hk2 hkp => (pkg k hk2 hkp).2.2)
     (fun k hk2 hkp => (pkg k hk2 hkp).1) hend hdiv
-
-theorem freyCurve_padicValRat_two_X_pos_of_smul_eq_zero (P : FreyPackage)
-    (Q : (P.freyCurve⁄ℚ).Point) (hQ : P.p • Q = 0) {x y : ℚ}
-    {h : (P.freyCurve⁄ℚ).Nonsingular x y} (hxy : Q = .some x y h) :
-    1 ≤ padicValRat 2 x := by
-  haveI : Fact P.p.Prime := ⟨P.pp⟩
-  have hne : Q ≠ 0 := by rw [hxy]; exact some_ne_zero h
-  have hord : addOrderOf Q = P.p := addOrderOf_eq_prime hQ hne
-  exact frey_deep_of_order Q hord hxy
 
 end S04
 p2m_reactivate "P2MW.S_FreyPackage_freyCurve_rational_p_torsion_eq_zero.S04"

@@ -354,12 +354,6 @@ def torsorFam : Fin n → B :=
 theorem hasSubst_torsorFam : HasSubst (torsorFam F I) :=
   HasSubst.comp F.hasSubst_toPowerSeries (hasSubst_evFam I)
 
-omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
-theorem algebraMap_eq (a : A) : algebraMap A B a = map (algebraMap k (A ⧸ I)) a := rfl
-
-omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
-theorem smul_def' (a : A) (G : B) : a • G = map (algebraMap k (A ⧸ I)) a * G := Algebra.smul_def a G
-
 theorem subst_evFam_subst_inl (f : A) :
     subst (evFam I) (subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) k)) f) =
       map (algebraMap k (A ⧸ I)) f := by

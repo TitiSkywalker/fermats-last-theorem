@@ -32,8 +32,6 @@ def qTors : Submodule T G where
     rintro t x ⟨n, hn⟩
     exact ⟨n, by rw [smul_comm, hn, smul_zero]⟩
 
-theorem mem_qTors_iff (x : G) : x ∈ qTors T G q ↔ ∃ n : ℕ, q ^ n • x = 0 := Iff.rfl
-
 theorem toZModPow_val_modEq (l : ℤ_[q]) {n m : ℕ} (h : n ≤ m) :
     (PadicInt.toZModPow m l).val ≡ (PadicInt.toZModPow n l).val [MOD q ^ n] := by
   haveI : NeZero (q ^ m) := ⟨pow_ne_zero _ hq.out.ne_zero⟩
@@ -416,9 +414,6 @@ theorem range_ρ_comm : ∀ a ∈ Set.range (ρ (T := T) (q := q) (Y := Y)), ∀
 
 scoped instance instIsMulCommutativeRsub : IsMulCommutative (Rsub (T := T) (q := q) (Y := Y)) :=
   Algebra.isMulCommutative_adjoin ℤ_[q] (range_ρ_comm (T := T) (q := q) (Y := Y))
-
-theorem Rsub_smul_def (r : Rsub (T := T) (q := q) (Y := Y)) (y : Y) :
-    r • y = (r : Module.End ℤ_[q] Y) y := rfl
 
 scoped instance instIST1 : IsScalarTower ℤ_[q] (Rsub (T := T) (q := q) (Y := Y)) Y := ⟨fun _ _ _ => rfl⟩
 

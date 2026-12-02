@@ -138,14 +138,6 @@ def toKL (B : GL' N H q) : GammaHLower N H q :=
 @[scoped simp] theorem coe_toKU (A : GU N H q) : ((toKU A : GammaH N H) : SL(2, ℤ)) = A := rfl
 @[scoped simp] theorem coe_toKL (B : GL' N H q) : ((toKL B : GammaH N H) : SL(2, ℤ)) = B := rfl
 
-theorem toKU_mk (k : GammaHUpper N H q) :
-    toKU (⟨((k : GammaH N H) : SL(2, ℤ)), Subgroup.mem_map_of_mem (GammaH N H).subtype k.2⟩ :
-      GU N H q) = k := rfl
-
-theorem toKL_mk (k : GammaHLower N H q) :
-    toKL (⟨((k : GammaH N H) : SL(2, ℤ)), Subgroup.mem_map_of_mem (GammaH N H).subtype k.2⟩ :
-      GL' N H q) = k := rfl
-
 @[scoped simp] theorem conjLowerMat_apply_01 (d : ℕ) (A : SL(2, ℤ)) (h : (d : ℤ) ∣ A 1 0) :
     (conjLowerMat d A h) 0 1 = A 0 1 * d := by
   simp [conjLowerMat]

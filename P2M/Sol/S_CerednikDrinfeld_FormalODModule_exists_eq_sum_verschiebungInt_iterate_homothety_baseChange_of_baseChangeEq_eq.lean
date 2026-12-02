@@ -59,10 +59,6 @@ theorem baseChangeEq_baseChange_eq (X₀ : FormalODModule q k)
   exact (baseChangeEq_baseChangeEq (algebraMap k (DualNumber k)) (TrivSqZeroExt.fstHom k k k).toRingHom rfl hF h'' m).trans
     (baseChangeEq_of_eq_id _ fst_comp_inl h'' m)
 
-theorem dualNumber_eq (x : DualNumber k) : x = algebraMap k (DualNumber k) (TrivSqZeroExt.fst x) + TrivSqZeroExt.snd x • DualNumber.eps := by
-  rw [← DualNumber.inr_eq_smul_eps]
-  exact (TrivSqZeroExt.inl_fst_add_inr_snd_eq x).symm
-
 theorem triv_expansion {B : Type u} [CommRing B] [CharP B q] {X : FormalODModule q B}
     (γ : Fin 2 → MvFormalGroup.CartierModule q X.F) (i : Fin 2) (n : ℕ) :
     γ i = (∑ m : Fin (n + 1), (⇑(verschiebung (p := q) (Φ := X.F)))^[(m : ℕ)]

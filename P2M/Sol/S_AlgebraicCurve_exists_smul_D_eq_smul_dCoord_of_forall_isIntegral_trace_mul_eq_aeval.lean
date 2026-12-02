@@ -82,9 +82,6 @@ theorem ord_neg (v : Place K F) (a : F) : v.ord (-a) = v.ord a := by
   rw [neg_eq_neg_one_mul, v.ord_mul (by norm_num) ha,
     show (-1 : F) = algebraMap K F (-1) by simp, ord_algebraMap, zero_add]
 
-theorem ord_pow (v : Place K F) (a : F) (n : ℕ) : v.ord (a ^ n) = n * v.ord a := by
-  rw [← zpow_natCast, v.ord_zpow]
-
 theorem ord_add_eq_of_lt (v : Place K F) {a b : F} (ha : a ≠ 0) (hb : b ≠ 0)
     (h : v.ord a < v.ord b) : a + b ≠ 0 ∧ v.ord (a + b) = v.ord a := by
   have hab : a + b ≠ 0 := by
@@ -176,10 +173,6 @@ theorem sub_algebraMap_ne_zero (c : K) : t - algebraMap K F c ≠ 0 := by
   rw [sub_eq_zero] at h
   rw [h]; exact isAlgebraic_algebraMap c
 
-theorem aeval_ne_zero {p : K[X]} (hp : p ≠ 0) : aeval t p ≠ 0 := by
-  intro h
-  exact hp (transcendental_iff_injective.mp ht (by rw [h, map_zero]))
-
 omit [Field F] [Algebra K F] ht in
 
 theorem exists_eq_pow_mul (c₀ : K) {r : K[X]} (hr : r ≠ 0) :
@@ -261,9 +254,6 @@ theorem D_t_ne_zero : D K F t ≠ 0 := KaehlerDifferential.D_ne_zero_of_transcen
 theorem tD_eq_of_eq {y c : F} (h : D K F y = c • D K F t) : tD t ht y = c :=
   smul_left_injective F (D_t_ne_zero t ht) ((D_eq_tD_smul t ht y).symm.trans h)
 
-theorem tD_add (y z : F) : tD t ht (y + z) = tD t ht y + tD t ht z :=
-  tD_eq_of_eq t ht (by rw [map_add, D_eq_tD_smul t ht y, D_eq_tD_smul t ht z, add_smul])
-
 theorem tD_mul (y z : F) : tD t ht (y * z) = y * tD t ht z + z * tD t ht y :=
   tD_eq_of_eq t ht (by
     rw [Derivation.leibniz]
@@ -292,9 +282,6 @@ theorem tD_sum {ι : Type*} (s : Finset ι) (f : ι → F) :
   tD_eq_of_eq t ht (by
     rw [map_sum, Finset.sum_smul]
     exact Finset.sum_congr rfl fun i _ => D_eq_tD_smul t ht (f i))
-
-theorem tD_algebraMap_mul (c : K) (y : F) : tD t ht (algebraMap K F c * y) = algebraMap K F c * tD t ht y := by
-  rw [tD_mul, tD_algebraMap, mul_zero, add_zero]
 
 theorem tD_mem (w : Place K F) {c₀ : K} (h1 : 1 ≤ w.ord (t - algebraMap K F c₀))
     {a : F} (ha : a ∈ IntermediateField.adjoin K ({t} : Set F)) (haw : a ∈ w.toValuationSubring) :

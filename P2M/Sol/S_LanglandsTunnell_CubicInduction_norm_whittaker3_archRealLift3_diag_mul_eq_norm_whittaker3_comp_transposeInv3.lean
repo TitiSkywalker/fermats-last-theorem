@@ -42,10 +42,6 @@ theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transpos
   apply Units.ext
   rw [coe_transposeInv3, coe_inv_transposeInv3, Matrix.transpose_transpose]
 
-theorem transposeInv3_one : transposeInv3 (1 : GL (Fin 3) A) = 1 := by
-  apply Units.ext
-  simp [coe_transposeInv3]
-
 theorem coe_inv_upperUnipotent3 (x y z : A) :
     (((upperUnipotent3 x y z)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) =
       !![1, -x, x * y - z; 0, 1, -y; 0, 0, 1] := rfl
@@ -119,8 +115,6 @@ section Arch
 def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v => (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 theorem realCoord_ofReal (r : ℝ) : StandardKernel.realCoord (StandardKernel.ofReal r) = r := by
   show (InfinitePlace.Completion.ringEquivRealOfIsReal Rat.isReal_infinitePlace)
     ((InfinitePlace.Completion.ringEquivRealOfIsReal _).symm r) = r
@@ -130,9 +124,6 @@ def rho : Matrix (Fin 3) (Fin 3) ℝ →+* Matrix (Fin 3) (Fin 3) (InfiniteAdele
 
 def psi : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ) →+* Matrix (Fin 3) (Fin 3) ℝ :=
   (StandardKernel.realCoord.comp (AdelicLevel.adeleArch (𝓞 ℚ) ℚ)).mapMatrix
-
-theorem archRealMat3_eq (e : Matrix (Fin 3) (Fin 3) ℝ) :
-    WhittakerBlock.archRealMat3 e = archMatrixInclN (Fin 3) ℚ (rho e) := rfl
 
 theorem psi_archRealMat3 (e : Matrix (Fin 3) (Fin 3) ℝ) : psi (WhittakerBlock.archRealMat3 e) = e := by
   ext i j
@@ -386,11 +377,6 @@ theorem integral_comp_sub {f : AdeleRing (𝓞 ℚ) ℚ → ℂ}
     exact this
   rw [h1]
   exact integral_comp_add hf a
-
-theorem integrable_of_continuous (φ : AdeleRing (𝓞 ℚ) ℚ → ℂ) (hφ : Continuous φ) : Integrable φ ν0 := by
-  obtain ⟨C, hC, hνC⟩ := exists_compact_ae
-  obtain ⟨M, hM⟩ := hC.exists_bound_of_continuousOn hφ.continuousOn
-  exact Integrable.of_bound hφ.aestronglyMeasurable M (hνC.mono fun y hy => hM y hy)
 
 theorem continuous_integral_of_continuous
     {P : Type*} [TopologicalSpace P] [LocallyCompactSpace P] [FirstCountableTopology P]

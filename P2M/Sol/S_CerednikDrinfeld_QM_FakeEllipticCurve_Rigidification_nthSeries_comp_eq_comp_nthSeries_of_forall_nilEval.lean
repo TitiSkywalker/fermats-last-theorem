@@ -34,12 +34,6 @@ theorem act_comp_of_isPullbackVia {S S' : Type} [CommRing S] [CommRing S'] {φ :
   obtain ⟨_, -, hact, -⟩ := h
   exact hact x
 
-theorem isPullback_of_isPullbackVia {S S' : Type} [CommRing S] [CommRing S'] {φ : S →+* S'}
-    {E : FakeEllipticCurve Λ N S} {E' : FakeEllipticCurve Λ N S'} {g : E'.A ⟶ E.A}
-    (h : FakeEllipticCurve.IsPullbackVia φ E E' g) : IsPullback g E'.f E.f (Spec.map (CommRingCat.ofHom φ)) := by
-  obtain ⟨hg, -⟩ := h
-  exact hg
-
 theorem exists_point_Ab_of_coords {r : ℕ} {𝒪 : Type} [CommRing 𝒪] (π : 𝒪) {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr]
     {A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π})}
     {B : Type} [CommRing B] [Algebra 𝒪 B] {ψ : Onr →ₐ[𝒪] B} {E : FakeEllipticCurve Λ N B}

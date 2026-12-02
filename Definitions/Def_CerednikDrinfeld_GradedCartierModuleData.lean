@@ -97,16 +97,6 @@ theorem verschiebung_frobenius (D : GradedCartierModuleData p B j) (x : D.M) :
     D.verschiebung (D.frobenius x) = WittVector.verschiebung (1 : WittVector p B) • x := by
   rw [← D.verschiebung_smul_frobenius 1 x, one_smul]
 
-theorem natCast_smul_eq_frobenius_verschiebung (D : GradedCartierModuleData p B j) (x : D.M) :
-    (p : ℕ) • x = D.frobenius (D.verschiebung x) := (D.frobenius_verschiebung x).symm
-
-theorem hasStructureConstants_order_zero (D : GradedCartierModuleData p B j) (γ : Fin 2 → D.M)
-    (a : ℕ → Fin 2 → B) (i : Fin 2) :
-    ∃ h : D.M, D.varpi (γ i) =
-      (∑ m : Fin 0, (⇑D.verschiebung)^[(m : ℕ)]
-        (WittVector.teichmuller p (a m i) • γ (piIndex m i))) + (⇑D.verschiebung)^[0] h :=
-  ⟨D.varpi (γ i), by simp⟩
-
 theorem IsHomogeneousVBasis.verschiebung_injective {D : GradedCartierModuleData p B j}
     {γ : Fin 2 → D.M} (h : D.IsHomogeneousVBasis γ) : Function.Injective D.verschiebung := by
   intro y y' hyy

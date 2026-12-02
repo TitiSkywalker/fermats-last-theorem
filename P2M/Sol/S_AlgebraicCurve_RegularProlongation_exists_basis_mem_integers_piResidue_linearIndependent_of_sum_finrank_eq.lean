@@ -39,10 +39,6 @@ private theorem _root_.E78MVfree.residue_eq_zero_iff (R : RegularProlongation A 
   change w ∈ RingHom.ker R.residue ↔ _; rw [R.ker_residue]
 
 p2m_export "E78MVfree" "residue_eq_zero_iff"
-theorem residue_eq_zero_of_mem_nonunits (R : RegularProlongation A F Fbar) {w : F}
-    (hw : w ∈ R.integers) (hn : w ∈ R.integers.nonunits) : R.residue ⟨w, hw⟩ = 0 :=
-  (residue_eq_zero_iff R _).mpr
-    ((R.integers.valuation_lt_one_iff ⟨w, hw⟩).mpr ((R.integers.mem_nonunits_iff).mp hn))
 end single
 
 variable (A) in

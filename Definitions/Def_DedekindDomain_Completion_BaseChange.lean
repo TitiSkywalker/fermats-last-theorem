@@ -57,16 +57,6 @@ theorem Pi.semialgHomPi_apply {I J : Type*} {R S : Type*} (f : I → Type*)
     (a : (j : J) → g j) (i : I) :
     Pi.semialgHomPi _ _ p a i = p i (a (r i)) := rfl
 
-def AlgEquiv.piCongrFiberwise {α : Type*} {β : Type*} {R : Type*} {γ₁ : α → Type*} {γ₂ : β → Type*}
-    {f : α → β} [CommSemiring R] [(a : α) → Semiring (γ₁ a)] [(b : β) → Semiring (γ₂ b)]
-    [(a : α) → Algebra R (γ₁ a)] [(b : β) → Algebra R (γ₂ b)]
-    (e : (b : β) → ((x : { x : α // f x = b }) → γ₁ x.1) ≃ₐ[R] γ₂ b) :
-    ((a : α) → γ₁ a) ≃ₐ[R] ((b : β) → γ₂ b) where
-  __ := Equiv.piCongrFiberwise fun _ => (e _).toEquiv
-  map_add' _ _ := by funext b; simp [← Pi.add_def]
-  map_mul' _ _ := by funext b; simp [← Pi.mul_def]
-  commutes' r := by funext b; simp [← (e b).commutes' r, Pi.algebraMap_def]
-
 section
 open scoped TensorProduct
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] {φ : R →+* S}
@@ -421,14 +411,6 @@ noncomputable def adicCompletionSemialgHom :
   map_mul' x y := by
     apply adicCompletion.ext
     simp only [adicCompletion.toCompletion_mul, map_mul, adicCompletion.toCompletion_ofCompletion]
-
-lemma adicCompletionSemialgHom_apply (x : v.adicCompletion K) :
-    w.adicCompletionSemialgHom K L x =
-      .ofCompletion (adicCompletionSemialgHomCompletion K L w x.toCompletion) := rfl
-
-lemma toCompletion_adicCompletionSemialgHom (x : v.adicCompletion K) :
-    (w.adicCompletionSemialgHom K L x).toCompletion =
-      adicCompletionSemialgHomCompletion K L w x.toCompletion := rfl
 
 lemma adicCompletionSemialgHom_coe (x : WithVal (v.valuation K)) :
     w.adicCompletionSemialgHom K L x = algebraMap K L x.ofVal :=

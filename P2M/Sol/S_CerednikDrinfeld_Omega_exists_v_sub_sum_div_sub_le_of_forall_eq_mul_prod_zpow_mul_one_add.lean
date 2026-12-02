@@ -31,11 +31,6 @@ lemma v_one_add_le_one {x : K} {s : Γ₀} (hs : s ≤ 1) (hx : Valued.v x ≤ s
     Valued.v (1 + x) ≤ 1 :=
   Valuation.map_add_le _ (by simp) (hx.trans hs)
 
-lemma v_prod_one_add_le_one {ι : Type} (T : Finset ι) (x : ι → K) {s : Γ₀} (hs : s ≤ 1)
-    (hx : ∀ i ∈ T, Valued.v (x i) ≤ s) : Valued.v (∏ i ∈ T, (1 + x i)) ≤ 1 := by
-  rw [map_prod]
-  exact Finset.prod_le_one' (fun i hi => v_one_add_le_one hs (hx i hi))
-
 lemma v_prod_one_add_sub_one_le {ι : Type} [DecidableEq ι] (T : Finset ι) (x : ι → K) {s : Γ₀} (hs : s ≤ 1)
     (hx : ∀ i ∈ T, Valued.v (x i) ≤ s) : Valued.v (∏ i ∈ T, (1 + x i) - 1) ≤ s := by
   induction T using Finset.induction_on with

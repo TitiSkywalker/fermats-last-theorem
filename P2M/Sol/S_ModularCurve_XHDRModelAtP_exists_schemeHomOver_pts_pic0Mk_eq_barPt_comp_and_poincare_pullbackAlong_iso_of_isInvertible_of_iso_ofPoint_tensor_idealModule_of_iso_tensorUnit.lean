@@ -69,15 +69,6 @@ noncomputable section
 
 namespace R1Kit
 
-theorem mul_val_congr {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (ht : t₁ = t₂)
-    (x₁ y₁ : SchemeHomOver t₁ f) (x₂ y₂ : SchemeHomOver t₂ f) (hx : x₁.1 = x₂.1) (hy : y₁.1 = y₂.1) :
-    (L.mul t₁ x₁ y₁).1 = (L.mul t₂ x₂ y₂).1 := by
-  subst ht
-  obtain rfl : x₁ = x₂ := Subtype.ext hx
-  obtain rfl : y₁ = y₂ := Subtype.ext hy
-  rfl
-
 def monoidalCancel {C : Type*} [Category C] [MonoidalCategory C] {M M' N N' : C}
     (eN : N ⊗ N' ≅ 𝟙_ C) (e : M ⊗ N ≅ M' ⊗ N) : M ≅ M' :=
   (ρ_ M).symm ≪≫ (whiskerLeftIso M eN.symm) ≪≫ (α_ M N N').symm ≪≫ (whiskerRightIso e N') ≪≫ α_ M' N N' ≪≫
@@ -162,148 +153,11 @@ theorem comap_ker_eq_ker_of_isPullback {X₀ X T Z : Scheme.{u}} {iX : Z ⟶ X�
   rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, ← H.isoPullback_hom_fst,
     Scheme.Hom.ker_comp_of_isIso]
 
-theorem exists_schemeHomOver_poincare_pullbackAlong_iso_ofPoint_tensor_ofPoint
-    {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    [IsProper c] [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c] [IsSeparated c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-    {D : RelativePic0Designation R c} (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D)
-    {A : Type u} [CommRing A] [IsLocalRing A] (tA : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R))
-    (v₁ v₂ : SchemeHomOver tA c) :
-    ∃ s₀ : SchemeHomOver tA D.toBase, Nonempty ((h.poincare.pullbackAlong s₀).L ≅
-      (RelEffCartierDiv.ofPoint c v₁.1 v₁.2).lineBundle ⊗ (RelEffCartierDiv.ofPoint c v₂.1 v₂.2).idealModule) := by
-  classical
-
-  let σ : Fin 2 → SchemeHomOver tA c := ![v₁, v₂]
-  let pos : Fin 2 → ℕ := ![1, 0]
-  let neg : Fin 2 → ℕ := ![0, 1]
-  have hdeg : (∑ i, ((pos i : ℤ) - (neg i : ℤ))) = 0 := by decide
-  let K : Fin 2 → (pullback c tA).IdealSheafData := fun i => (RelEffCartierDiv.ofPoint c (σ i).1 (σ i).2).I
-
-  have hKinv : ∀ i, (K i).IsInvertible := fun i =>
-    Scheme.Hom.isInvertible_ker_of_comp_eq_id (p := pullback.snd c tA) (graphOver c (σ i).1 (σ i).2) (graphOver_snd _ _ _)
-  let Lv : (pullback c tA).Modules :=
-    (RelEffCartierDiv.ofPoint c v₁.1 v₁.2).lineBundle ⊗ (RelEffCartierDiv.ofPoint c v₂.1 v₂.2).idealModule
-  have hLv : Scheme.Modules.IsInvertible Lv := (hKinv 0).isInvertible_invModule.tensor (hKinv 1).isInvertible_module
-  let Mr : RigidifiedLineBundle c ε tA :=
-    { L := Lv
-      isInvertible := hLv
-      rigidified := (hLv.pullback (rigSection c tA ε)).nonempty_iso_tensorUnit_of_isLocalRing }
-
-  have eT : (List.finRange 2).foldr (twistStep K pos neg) (𝟙_ (pullback c tA).Modules) ≅ Lv := by
-    have hfr : List.finRange 2 = [(0 : Fin 2), 1] := rfl
-    rw [hfr]
-    show (K 0 ^ 1).invModule ⊗ ((K 0 ^ 0).module ⊗ ((K 1 ^ 0).invModule ⊗ ((K 1 ^ 1).module ⊗ 𝟙_ _))) ≅
-      (K 0).invModule ⊗ (K 1).module
-    refine (eqToIso (by rw [pow_one]) ⊗ᵢ ((eqToIso (by rw [pow_zero, Scheme.IdealSheafData.one_eq_top]) ≪≫ topModuleIso) ⊗ᵢ
-      ((eqToIso (by rw [pow_zero, Scheme.IdealSheafData.one_eq_top]) ≪≫ topInvModuleIso) ⊗ᵢ
-        (eqToIso (by rw [pow_one]) ⊗ᵢ Iso.refl _)))) ≪≫ ?_
-    exact whiskerLeftIso _ (λ_ _ ≪≫ λ_ _ ≪≫ ρ_ _)
-
-  have hAEZ : FibrewiseAlgEquivZero Mr := by
-    intro k _ _ sk
-    show IsAlgEquivZero (fibreAt c tA sk) ((Scheme.Modules.pullback (pullback.fst (pullback.snd c tA) sk)).obj Lv)
-    let ψ : SchemeHomOver (sk ≫ tA) tA := ⟨sk, rfl⟩
-    let c' := pullback.snd c (sk ≫ tA)
-    let x : Fin 2 → (Spec (CommRingCat.of k) ⟶ pullback c (sk ≫ tA)) := fun i =>
-      graphOver c (ψ.1 ≫ (σ i).1) (by rw [Category.assoc, (σ i).2, ψ.2])
-    have hx : ∀ i, x i ≫ c' = 𝟙 _ := fun i => graphOver_snd _ _ _
-    let Φ₂ : pullback c (sk ≫ tA) ⟶ pullback c tA := baseChangeSnd c ψ
-    let pr : pullback c' (𝟙 (Spec (CommRingCat.of k))) ⟶ _ := pullback.fst c' (𝟙 (Spec (CommRingCat.of k)))
-    let Φ := pr ≫ Φ₂
-    let K' : Fin 2 → (pullback c' (𝟙 (Spec (CommRingCat.of k)))).IdealSheafData := fun i =>
-      (RelEffCartierDiv.ofPoint c' (x i) (hx i)).I
-    have hab : ∀ i, (K i).comap Φ₂ = (x i).ker := fun i =>
-      congrArg RelEffCartierDiv.I (RelEffCartierDiv.pullbackAlong_ofPoint c (σ i).1 (σ i).2 ψ.1 ψ.2)
-    have hgeo : ∀ i, (x i).ker.comap pr = K' i := by
-      intro i
-      have sq : CommSq (graphOver c' (x i) (hx i)) (𝟙 _) pr (x i) := ⟨by rw [Category.id_comp]; exact graphOver_fst _ _ _⟩
-      exact comap_ker_eq_ker_of_isPullback (IsPullback.of_vert_isIso sq)
-    have hKΦ : ∀ i, (K i).comap Φ = K' i := by
-      intro i
-      rw [Scheme.IdealSheafData.comap_comp, hab, hgeo i]
-    have hK'inv : ∀ i, ((K i).comap Φ).IsInvertible := by
-      intro i
-      rw [hKΦ i]
-      exact Scheme.Hom.isInvertible_ker_of_comp_eq_id (p := pullback.snd c' (𝟙 _)) (graphOver c' (x i) (hx i)) (graphOver_snd _ _ _)
-    have h1inv : ∀ (Z : Scheme.{u}), (1 : Z.IdealSheafData).IsInvertible := fun Z => by
-      rw [Scheme.IdealSheafData.one_eq_top]; exact Scheme.IdealSheafData.isInvertible_top
-    let C0 : Fin 0 → (pullback c tA).IdealSheafData := fun _ => ⊤
-    let a0 : Fin 0 → ℕ := fun _ => 0
-    have hprod : (∏ F, C0 F ^ a0 F) = 1 := Fintype.prod_empty _
-    have hprod' : (∏ F, (C0 F).comap Φ ^ a0 F) = 1 := Fintype.prod_empty _
-    obtain ⟨eB⟩ : Nonempty ((∏ F, C0 F ^ a0 F).invModule ⊗ (∏ F, C0 F ^ a0 F).module ≅ 𝟙_ _) := by
-      rw [hprod]; exact (h1inv _).nonempty_module_tensor_invModule_iso.2
-    obtain ⟨eB'⟩ : Nonempty ((∏ F, (C0 F).comap Φ ^ a0 F).invModule ⊗ (∏ F, (C0 F).comap Φ ^ a0 F).module ≅ 𝟙_ _) := by
-      rw [hprod']; exact (h1inv _).nonempty_module_tensor_invModule_iso.2
-    obtain ⟨e4⟩ := Scheme.Modules.nonempty_pullback_foldr_twist_iso Φ K pos neg C0 a0 a0 hKinv
-      (fun F => F.elim0) hK'inv (fun F => F.elim0)
-    let c0 : Fin 2 → Fin 1 := fun _ => 0
-    have eN : (Scheme.Modules.pullback Φ).obj ((List.finRange 2).foldr (twistStep K pos neg) (𝟙_ _)) ≅
-        (List.finRange 2).foldr (fun i N => if c0 i = 0 then twistStep K' pos neg i N else N) (𝟙_ _) :=
-      (Scheme.Modules.pullback Φ).mapIso (foldrTwistCongr K pos neg _ eB.symm) ≪≫ e4 ≪≫
-        foldrTwistCongr _ pos neg _ eB' ≪≫
-        foldrTwistSelectIso c0 0 (fun i => (K i).comap Φ) K' pos neg (fun i _ => hKΦ i) (fun i h => absurd rfl h) _ (Iso.refl _)
-    have hdeg' : (∑ i ∈ Finset.univ.filter (fun i => c0 i = 0), ((pos i : ℤ) - (neg i : ℤ))) = 0 := by
-      rw [Finset.filter_true_of_mem (fun _ _ => rfl)]; exact hdeg
-    have hS := AlgebraicGeometry.RelPicard.isAlgEquivZero_foldr_ofPoint_of_sum_filter_eq_zero c' x hx (fun i => c0 i = 0) pos neg hdeg'
-    have hY : IsAlgEquivZero (pullback.snd c' (𝟙 _)) ((Scheme.Modules.pullback Φ).obj Lv) :=
-      (hS.of_iso eN.symm).of_iso ((Scheme.Modules.pullback Φ).mapIso eT)
-
-    have comm₁ : (pullback.fst (pullback.snd c tA) sk ≫ pullback.fst c tA) ≫ c =
-        pullback.snd (pullback.snd c tA) sk ≫ sk ≫ tA := by
-      simp only [Category.assoc, pullback.condition, pullback.condition_assoc]
-    let g₁ : pullback (pullback.snd c tA) sk ⟶ pullback c (sk ≫ tA) := pullback.lift _ _ comm₁
-    let g : pullback (pullback.snd c tA) sk ⟶ pullback c' (𝟙 (Spec (CommRingCat.of k))) :=
-      pullback.lift g₁ (pullback.snd _ sk) (by rw [Category.comp_id]; exact pullback.lift_snd _ _ _)
-    have hg : g ≫ pullback.snd c' (𝟙 _) = fibreAt c tA sk := pullback.lift_snd _ _ _
-    have hgΦ : g ≫ Φ = pullback.fst (pullback.snd c tA) sk := by
-      dsimp only [g, g₁, Φ, Φ₂, pr, ψ]
-      apply pullback.hom_ext
-      · rw [Category.assoc, Category.assoc, BaseChange.baseChangeSnd_fst', pullback.lift_fst_assoc, pullback.lift_fst]
-      · rw [Category.assoc, Category.assoc, BaseChange.baseChangeSnd_snd', pullback.lift_fst_assoc, pullback.lift_snd_assoc,
-          pullback.condition]
-    have hF := hY.pullback g hg
-    exact hF.of_iso ((Scheme.Modules.pullbackComp g Φ).app _ ≪≫ (Scheme.Modules.pullbackCongr hgΦ).app _)
-
-  obtain ⟨s₀, hs₀, -⟩ := h.univ tA Mr hAEZ
-  exact ⟨s₀, hs₀⟩
-
 end R1Kit
 
 end
 
 namespace R1Kit
-
-def castOver' {B T X : Scheme.{u}} {ι ι' : T ⟶ B} {f : X ⟶ B} (h : ι = ι') (x : SchemeHomOver ι f) :
-    SchemeHomOver ι' f :=
-  ⟨x.1, x.2.trans h⟩
-
-theorem castOver'_val {B T X : Scheme.{u}} {ι ι' : T ⟶ B} {f : X ⟶ B} (h : ι = ι') (x : SchemeHomOver ι f) :
-    (castOver' h x).1 = x.1 := rfl
-
-def castOverEquiv' {B T X : Scheme.{u}} {ι ι' : T ⟶ B} {f : X ⟶ B} (h : ι = ι') :
-    SchemeHomOver ι f ≃ SchemeHomOver ι' f where
-  toFun := castOver' h
-  invFun := castOver' h.symm
-  left_inv _ := Subtype.ext rfl
-  right_inv _ := Subtype.ext rfl
-
-theorem castOverEquiv'_apply {B T X : Scheme.{u}} {ι ι' : T ⟶ B} {f : X ⟶ B} (h : ι = ι') (x : SchemeHomOver ι f) :
-    castOverEquiv' h x = castOver' h x := rfl
-
-theorem val_ofFibrePt_baseChange_mul {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
-    {f : X ⟶ Spec (CommRingCat.of R)} (Lw : RelativeGroupLaw R f)
-    {ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (x y : SchemeHomOver ι f) :
-    (ofFibrePt ((Lw.baseChange ι).mul (𝟙 _) (toFibrePt x) (toFibrePt y))).1 = (Lw.mul ι x y).1 := by
-  simp only [ofFibrePt, toFibrePt, overId, RelativeGroupLaw.baseChange_mul, RelativeGroupLaw.baseChangePointToBase_ofBase]
-  exact mul_val_congr _ (Category.id_comp _) _ _ _ _ rfl rfl
-
-theorem val_ofFibrePt_baseChange_mul_castOver {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
-    {f : X ⟶ Spec (CommRingCat.of R)} (Lw : RelativeGroupLaw R f)
-    {ι ι' : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (h : ι = ι') (x y : SchemeHomOver ι f) :
-    (ofFibrePt ((Lw.baseChange ι').mul (𝟙 _) (toFibrePt (castOver' h x)) (toFibrePt (castOver' h y)))).1 = (Lw.mul ι x y).1 := by
-  subst h
-  exact val_ofFibrePt_baseChange_mul Lw x y
 
 end R1Kit
 

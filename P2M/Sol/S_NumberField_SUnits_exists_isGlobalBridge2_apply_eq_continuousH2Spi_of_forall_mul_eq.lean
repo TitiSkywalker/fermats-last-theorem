@@ -42,8 +42,6 @@ noncomputable def mkIhom (f : B →+ E) : (ihom B).obj E where
   map_add' := f.map_add
   map_smul' n b := by simpa using map_intCast_smul f ℤ ℤ n b
 
-theorem mkIhom_apply (f : B →+ E) (b : B) : LinearMap.toAddMonoidHom (mkIhom B E f) b = f b := rfl
-
 end ihomEl
 
 section les

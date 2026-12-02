@@ -92,10 +92,6 @@ def shellIdele (S : Finset (HeightOneSpectrum (𝓞 K))) (z : ∀ v : HeightOneS
     (AdeleRing (𝓞 K) K)ˣ :=
   ∏ v ∈ S, Units.map (finIncl (𝓞 K) K) (localUnit (𝓞 K) K v (unitOf (z v)))
 
-theorem finAdele_prod_apply {ι : Type*} (s : Finset ι) (f : ι → FiniteAdeleRing (𝓞 K) K)
-    (w : HeightOneSpectrum (𝓞 K)) : (∏ i ∈ s, f i) w = ∏ i ∈ s, f i w :=
-  map_prod (finAdeleEval (𝓞 K) K w) f s
-
 theorem shellIdele_fst (S : Finset (HeightOneSpectrum (𝓞 K))) (z : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletion K) :
     ((shellIdele K S z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = 1 := by
   rw [shellIdele, Units.coe_prod]

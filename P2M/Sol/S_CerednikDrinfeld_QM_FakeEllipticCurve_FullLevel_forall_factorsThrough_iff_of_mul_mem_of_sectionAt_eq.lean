@@ -51,15 +51,6 @@ theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' 
     mapPt φ hφ P = mapPt φ' hφ' P := by
   subst h; rfl
 
-theorem mapPt_injective_of_isIso {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (φ : A ⟶ A') (hφ : φ ≫ f' = f) [IsIso φ]
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {P Q : SchemeHomOver t f} (h : mapPt φ hφ P = mapPt φ hφ Q) :
-    P = Q := by
-  apply Subtype.ext
-  have := congrArg Subtype.val h
-  simp only [mapPt] at this
-  exact (cancel_mono φ).1 this
-
 end GLUEaux
 
 namespace GLUEact
@@ -112,21 +103,6 @@ namespace GLUEgrp
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
 
-theorem inv_inv (x : SchemeHomOver t f) : L.inv t (L.inv t x) = x := by
-  calc L.inv t (L.inv t x) = L.mul t (L.inv t (L.inv t x)) (L.one t) := (L.mul_one t _).symm
-    _ = L.mul t (L.inv t (L.inv t x)) (L.mul t (L.inv t x) x) := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.mul t (L.inv t (L.inv t x)) (L.inv t x)) x := by rw [L.mul_assoc]
-    _ = x := by rw [L.inv_mul_cancel, L.one_mul]
-
-theorem mul_inv_cancel (x : SchemeHomOver t f) : L.mul t x (L.inv t x) = L.one t := by
-  have := L.inv_mul_cancel t (L.inv t x)
-  rwa [inv_inv] at this
-
-theorem eq_of_mul_inv_eq_one {x y : SchemeHomOver t f} (h : L.mul t x (L.inv t y) = L.one t) : x = y := by
-  have := congrArg (fun z => L.mul t z y) h
-  rw [L.mul_assoc, L.inv_mul_cancel, L.mul_one, L.one_mul] at this
-  exact this
-
 theorem nsmulPt_add (n m : ℕ) (P : SchemeHomOver t f) :
     nsmulPt L t (n + m) P = L.mul t (nsmulPt L t n P) (nsmulPt L t m P) := by
   induction m with
@@ -143,24 +119,6 @@ theorem nsmulPt_mul (n m : ℕ) (P : SchemeHomOver t f) :
   induction n with
   | zero => simp [nsmulPt]
   | succ n ih => rw [Nat.succ_mul, nsmulPt_add, ih]; simp only [nsmulPt]
-
-theorem nsmulPt_mod_eq_one {n m : ℕ} (P : SchemeHomOver t f)
-    (hn : nsmulPt L t n P = L.one t) (hm : nsmulPt L t m P = L.one t) : nsmulPt L t (n % m) P = L.one t := by
-  have e : n = n / m * m + n % m := (Nat.div_add_mod' n m).symm
-  have := hn
-  rw [e, nsmulPt_add, nsmulPt_mul, hm, nsmulPt_one_pt, L.one_mul] at this
-  exact this
-
-theorem eq_one_of_nsmulPt_eq_one_of_coprime {r N : ℕ} (hc : Nat.Coprime r N) (P : SchemeHomOver t f)
-    (hr : nsmulPt L t r P = L.one t) (hN : nsmulPt L t N P = L.one t) : P = L.one t := by
-  have key : ∀ a b : ℕ, nsmulPt L t a P = L.one t → nsmulPt L t b P = L.one t → nsmulPt L t (Nat.gcd a b) P = L.one t := by
-    intro a b
-    refine Nat.gcd.induction a b (fun n _ hn => by simpa using hn) (fun m n _ ih hm hn => ?_)
-    rw [Nat.gcd_rec]
-    exact ih (nsmulPt_mod_eq_one L t P hn hm) hm
-  have := key r N hr hN
-  rw [hc] at this
-  simpa [nsmulPt, L.one_mul] using this
 
 end GLUEgrp
 

@@ -36,17 +36,6 @@ theorem restrictAlong_comp {F' F'' : Type*} [Field F'] [Field F''] [Algebra K F'
     w.restrictAlong (χ.comp φ) hχφ = (w.restrictAlong χ hχ).restrictAlong φ hφ :=
   Place.ext (SetLike.ext fun _ => Iff.rfl)
 
-theorem ramificationIndexAlong_id (w : Place K F) :
-    Place.ramificationIndexAlong (AlgHom.id K F) w = 1 := by
-  unfold Place.ramificationIndexAlong Place.ramificationIndex
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
-  have hπF : (π : F) ≠ 0 := by simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  have h1 : (1 : ℕ) ∈ {n : ℕ | 0 < n ∧ ∃ f : F, f ≠ 0 ∧
-      w.ord (algebraMap F F (self := (algebraAlong (AlgHom.id K F))) f) = n} :=
-    ⟨one_pos, π, hπF, by exact_mod_cast w.ord_coe_irreducible hπ⟩
-  refine le_antisymm (Nat.sInf_le h1) ?_
-  exact (Nat.sInf_mem ⟨1, h1⟩).1
-
 theorem inertiaDegAlong_id (hid : (AlgHom.id K F).toRingHom.IsIntegral) (w : Place K F) :
     Place.inertiaDegAlong (AlgHom.id K F) hid w = 1 := by
   letI := algebraAlong (AlgHom.id K F)

@@ -70,10 +70,6 @@ def centEquiv : Subgroup.centralizer ({γ} : Set (AdelicGL2 (𝓞 K) K)) ≃ₜ*
   continuous_toFun := continuous_subtype_val
   continuous_invFun := Continuous.subtype_mk continuous_id _
 
-theorem centEquiv_apply (t : Subgroup.centralizer ({γ} : Set (AdelicGL2 (𝓞 K) K))) : centEquiv K γ hγ t = (t : (AdelicGL2 (𝓞 K) K)) := rfl
-
-theorem centEquiv_symm_apply (g : (AdelicGL2 (𝓞 K) K)) : ((centEquiv K γ hγ).symm g : (AdelicGL2 (𝓞 K) K)) = g := rfl
-
 abbrev ΓZ : Subgroup (Subgroup.centralizer ({γ} : Set (AdelicGL2 (𝓞 K) K))) :=
   ((globalPoints (𝓞 K) K).range).subgroupOf (Subgroup.centralizer ({γ} : Set (AdelicGL2 (𝓞 K) K)))
 

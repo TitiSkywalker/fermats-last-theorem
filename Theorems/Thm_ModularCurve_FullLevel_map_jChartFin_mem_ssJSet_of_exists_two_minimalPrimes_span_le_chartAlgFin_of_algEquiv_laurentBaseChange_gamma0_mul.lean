@@ -26,26 +26,3 @@ set_option autoImplicit false
 
 open CategoryTheory AlgebraicGeometry
 
-theorem ModularCurve.FullLevel.map_jChartFin_mem_ssJSet_of_exists_two_minimalPrimes_span_le_chartAlgFin_of_algEquiv_laurentBaseChange_gamma0_mul
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')
-    (L : Type) [Field L] [CharZero L]
-
-    (K₀ : IntermediateField L (LaurentSeries L))
-    (e : ↥K₀ ≃ₐ[L] ↥(ModularCurve.laurentBaseChange L
-      (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma0 (M' * q)))))
-    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
-    (hAq : (q : A) ∈ IsLocalRing.maximalIdeal A)
-    [Algebra A ↥K₀] [IsScalarTower A L ↥K₀]
-    (j : ↥K₀)
-    (hj : ((e j : ↥(ModularCurve.laurentBaseChange L
-      (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma0 (M' * q))))) : LaurentSeries L) =
-        ModularCurve.coeffEmb L ModularCurve.jq) [Fact (j ≠ 0)]
-    (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
-    (y : Ideal ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K₀) j)) [y.IsPrime]
-    (hyϖ : algebraMap A ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K₀) j) ϖ ∈ y)
-    (htwo : ∃ 𝔭 ∈ (Ideal.span {algebraMap A ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K₀) j) ϖ}).minimalPrimes,
-        ∃ 𝔭' ∈ (Ideal.span {algebraMap A ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K₀) j) ϖ}).minimalPrimes,
-          𝔭 ≠ 𝔭' ∧ 𝔭 ≤ y ∧ 𝔭' ≤ y)
-    (Ω : Type) [Field Ω] [CharP Ω q] [IsAlgClosed Ω] [DecidableEq Ω]
-    (φ : ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlgFin A (↥K₀) j) →+* Ω) (hφ : RingHom.ker φ = y) :
-    φ (AlgebraicCurve.TwoChartIntegralModel.jChartFin A (↥K₀) j) ∈ ModularCurve.ssJSet q Ω := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_FullLevel_map_jChartFin_mem_ssJSet_of_exists_two_minimalPrimes_span_le_chartAlgFin_of_algEquiv_laurentBaseChange_gamma0_mul.solution

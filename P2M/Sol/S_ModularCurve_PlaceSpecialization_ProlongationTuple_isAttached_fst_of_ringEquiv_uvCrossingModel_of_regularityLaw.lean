@@ -222,32 +222,6 @@ theorem ord_residue₁_pos_of_residue₂_eq_zero [IsAlgClosed k] [DecidableEq k]
   · exact absurd (by simpa using h) hne
   · simpa using h
 
-theorem residue₁_unit [IsAlgClosed k] [DecidableEq k]
-    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ K]
-    (W₀ : Finset (Place k (modularFunctionFieldC k N))) {w : Place k (modularFunctionFieldC k N)} (hwW₀ : w ∈ W₀)
-    (hreg : R.RegularityLaw W₀) (v : ↥(R.nodeIntegersOver K w)) (hv : IsUnit v) :
-    R.nodeResidue₁ w ⟨v, v.2.1⟩ ≠ 0 ∧ w.ord (R.nodeResidue₁ w ⟨v, v.2.1⟩) = 0 := by
-  have key := ModularCurve.PlaceSpecialization.ProlongationTuple.ord_nodeResidue_nonneg_of_regularityLaw
-    R W₀ hreg K w hwW₀
-  obtain ⟨vu, hvu⟩ := hv
-  have hmul : v * (↑(vu⁻¹) : ↥(R.nodeIntegersOver K w)) = 1 := by rw [← hvu]; exact vu.mul_inv
-  have hmul' : (⟨(v : ↥(modularFunctionFieldBar (N * q))), v.2.1⟩ : ↥(R.nodeIntegers w)) *
-      ⟨((↑(vu⁻¹) : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))), (↑(vu⁻¹) : ↥(R.nodeIntegersOver K w)).2.1⟩ = 1 := by
-    apply Subtype.ext
-    have := congrArg (fun t : ↥(R.nodeIntegersOver K w) => (t : ↥(modularFunctionFieldBar (N * q)))) hmul
-    simpa using this
-  have hres : R.nodeResidue₁ w ⟨v, v.2.1⟩ *
-      R.nodeResidue₁ w ⟨((↑(vu⁻¹) : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))), (↑(vu⁻¹) : ↥(R.nodeIntegersOver K w)).2.1⟩ = 1 := by
-    rw [← map_mul, hmul', map_one]
-  have hne : R.nodeResidue₁ w ⟨v, v.2.1⟩ ≠ 0 := left_ne_zero_of_mul_eq_one hres
-  have hne' := right_ne_zero_of_mul_eq_one hres
-  refine ⟨hne, ?_⟩
-  have hsum := Place.ord_mul w hne hne'
-  rw [hres, Place.ord_one] at hsum
-  have h1 := (key v).1
-  have h2 := (key (↑(vu⁻¹) : ↥(R.nodeIntegersOver K w))).1
-  omega
-
 theorem isUnit_evalAt_mul_zpow [IsAlgClosed k] [DecidableEq k]
     (w : Place k (modularFunctionFieldC k N))
     (hvalA : R.ValueIntegralityLaw w)

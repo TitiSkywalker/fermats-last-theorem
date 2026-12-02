@@ -164,19 +164,6 @@ theorem convPow_ofConv_apply_of_comul_eq_tmul_self {R : Type*} [CommRing R] {C T
   | succ n ih =>
       rw [pow_succ, pow_succ, AlgHom.convMul_apply, hΔ, Algebra.TensorProduct.lift_tmul, ih]
 
-theorem comul_counit_pow_of_bialgEquiv_symm_single {R : Type*} [CommRing R] {H : Type*} [CommRing H] [Bialgebra R H]
-    (n : ℕ) [NeZero n] (φ : H ≃ₐc[R] MonoidAlgebra R (Multiplicative (ZMod n)))
-    (y : H) (hy : y = φ.symm (MonoidAlgebra.single (Multiplicative.ofAdd (1 : ZMod n)) 1)) :
-    Coalgebra.comul (R := R) y = y ⊗ₜ[R] y ∧ Coalgebra.counit (R := R) y = 1 ∧ y ^ n = 1 := by
-  subst hy
-  refine ⟨?_, ?_, ?_⟩
-  · rw [← CoalgHomClass.map_comp_comul_apply, MonoidAlgebra.comul_single, CommSemiring.comul_apply,
-      TensorProduct.map_tmul, TensorProduct.map_tmul]
-    rfl
-  · rw [CoalgHomClass.counit_comp_apply, MonoidAlgebra.counit_single, CommSemiring.counit_apply]
-  · rw [← map_pow, MonoidAlgebra.single_pow, one_pow, ← ofAdd_nsmul, nsmul_eq_mul, mul_one,
-      ZMod.natCast_self, ofAdd_zero, ← MonoidAlgebra.one_def, map_one]
-
 theorem exists_basis_pow_of_algEquiv_monoidAlgebra {R : Type*} [CommRing R] {H : Type*} [CommRing H] [Algebra R H]
     (n : ℕ) [NeZero n] (φ : H ≃ₐ[R] MonoidAlgebra R (Multiplicative (ZMod n)))
     (y : H) (hy : y = φ.symm (MonoidAlgebra.single (Multiplicative.ofAdd (1 : ZMod n)) 1)) :

@@ -41,16 +41,6 @@ abbrev ι : LaurentSeries A →+* LaurentSeries L := coeffMap A.subtype
 abbrev ϖ : LaurentSeries A →+* LaurentSeries (IsLocalRing.ResidueField A) :=
   coeffMap (IsLocalRing.residue A)
 
-theorem ι_injective : Function.Injective (ι A) := by
-  intro x y h
-  ext n
-  have h1 := congrArg (fun s : LaurentSeries L => s.coeff n) h
-  simp only [coeffMap_coeff] at h1
-  exact h1
-
-theorem ι_eq_zero_iff (x : LaurentSeries A) : ι A x = 0 ↔ x = 0 := by
-  rw [← map_zero (ι A)]; exact (ι_injective A).eq_iff
-
 theorem ι_qExpand_jqModC (d : ℕ) [NeZero d] :
     ι A (qExpand A d (jqModC A)) = qExpand L d (jqModC L) := by
   rw [coeffMap_qExpand, coeffMap_jqModC]

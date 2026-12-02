@@ -101,21 +101,6 @@ theorem mul_eq_zero_of_finite_away_of_map_maximalIdeal_eq_top {e f : H}
     rw [hx, hy]
   exact eq_zero_of_subsingleton_away hg L
 
-theorem finitePartIdempotent_unique (e e' : H) (he : IsIdempotentElem e) (he' : IsIdempotentElem e')
-    (hfin : Module.Finite R (Localization.Away e)) (hfin' : Module.Finite R (Localization.Away e'))
-    (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (maximalIdeal R) = ⊤)
-    (hgen' : Ideal.map (algebraMap R (Localization.Away (1 - e'))) (maximalIdeal R) = ⊤) :
-    e = e' := by
-  have h1 : e * (1 - e') = 0 :=
-    mul_eq_zero_of_finite_away_of_map_maximalIdeal_eq_top he he'.one_sub hfin hgen'
-  have h2 : e' * (1 - e) = 0 :=
-    mul_eq_zero_of_finite_away_of_map_maximalIdeal_eq_top he' he.one_sub hfin' hgen
-  have h1' : e = e * e' := by
-    have := h1; rw [mul_sub, mul_one, sub_eq_zero] at this; exact this
-  have h2' : e' = e' * e := by
-    have := h2; rw [mul_sub, mul_one, sub_eq_zero] at this; exact this
-  rw [h1', mul_comm, ← h2']
-
 end Local
 
 end FinitePart
@@ -123,38 +108,6 @@ end FinitePart
 section Counit
 open IsLocalRing
 variable {R : Type*} [CommRing R] [IsLocalRing R] {H : Type*} [CommRing H] [HopfAlgebra R H]
-
-theorem FinitePart.counit_eq_one {e : H} (he : IsIdempotentElem e)
-    (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (maximalIdeal R) = ⊤) :
-    Coalgebra.counit (R := R) e = 1 := by
-
-  set c : R := Coalgebra.counit (R := R) e with hc
-  have hcid : IsIdempotentElem c := by
-    change c * c = c
-    rw [hc, ← Bialgebra.counitAlgHom_apply, ← map_mul, he.eq]
-  rcases IsLocalRing.isUnit_or_isUnit_one_sub_self c with hu | hu
-  ·
-    exact hu.mul_left_cancel (by rw [hcid.eq, mul_one])
-  ·
-    exfalso
-    have hc0 : c = 0 := by
-      have h := hu.mul_left_cancel (show (1 - c) * c = (1 - c) * 0 by
-        rw [mul_zero, sub_mul, one_mul, hcid.eq, sub_self])
-      exact h
-
-    have hunit : IsUnit (Bialgebra.counitAlgHom R H (1 - e)) := by
-      rw [map_sub, map_one, Bialgebra.counitAlgHom_apply, ← hc, hc0, sub_zero]
-      exact isUnit_one
-    let ε' : Localization.Away (1 - e) →+* R :=
-      IsLocalization.Away.lift (1 - e) (g := (Bialgebra.counitAlgHom R H : H →+* R)) hunit
-    have hε' : ∀ r : R, ε' (algebraMap R (Localization.Away (1 - e)) r) = r := fun r => by
-      rw [IsScalarTower.algebraMap_apply R H (Localization.Away (1 - e)), IsLocalization.Away.lift_eq]
-      exact (Bialgebra.counitAlgHom R H).commutes r
-    have h1 : Ideal.map ε' (Ideal.map (algebraMap R (Localization.Away (1 - e))) (maximalIdeal R)) = ⊤ := by
-      rw [hgen, Ideal.map_top]
-    rw [Ideal.map_map, show ε'.comp (algebraMap R (Localization.Away (1 - e))) = RingHom.id R from RingHom.ext hε',
-      Ideal.map_id] at h1
-    exact (maximalIdeal.isMaximal R).ne_top h1
 
 end Counit
 
@@ -238,59 +191,7 @@ theorem FinitePart.toConv_id_mul_toConv_antipode :
   rw [this]
   exact HopfAlgebra.mul_antipode_lTensor_comul_apply (R := R) a
 
-theorem FinitePart.toConv_antipode_mul_toConv_antipode_comp :
-    WithConv.toConv (FinitePart.antipodeAlgHom (R := R) (H := H))
-      * WithConv.toConv ((FinitePart.antipodeAlgHom (R := R) (H := H)).comp FinitePart.antipodeAlgHom) = 1 := by
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro a
-  rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv, AlgHom.convOne_apply]
-  have key : ∀ z : H ⊗[R] H,
-      Algebra.TensorProduct.lift (FinitePart.antipodeAlgHom (R := R) (H := H))
-          ((FinitePart.antipodeAlgHom (R := R) (H := H)).comp FinitePart.antipodeAlgHom) (fun _ _ => Commute.all _ _) z
-        = FinitePart.antipodeAlgHom (R := R)
-          (Algebra.TensorProduct.lift (AlgHom.id R H) FinitePart.antipodeAlgHom (fun _ _ => Commute.all _ _) z) := by
-    intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp only [map_zero]
-    | tmul x y => rw [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lift_tmul, map_mul]; rfl
-    | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
-  rw [key]
-  have h1 := FinitePart.toConv_id_mul_toConv_antipode (R := R) (H := H)
-  have h1a := congrArg (fun ψ : WithConv (H →ₐ[R] H) => ψ.ofConv a) h1
-  rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv, AlgHom.convOne_apply] at h1a
-  rw [h1a, AlgHom.commutes]
-
-theorem FinitePart.antipode_antipode (a : H) :
-    HopfAlgebraStruct.antipode R (HopfAlgebraStruct.antipode R a) = a := by
-  have h1 := FinitePart.toConv_id_mul_toConv_antipode (R := R) (H := H)
-  have h2 := FinitePart.toConv_antipode_mul_toConv_antipode_comp (R := R) (H := H)
-  have h3 : WithConv.toConv ((FinitePart.antipodeAlgHom (R := R) (H := H)).comp FinitePart.antipodeAlgHom)
-      = WithConv.toConv (AlgHom.id R H) := by
-    calc WithConv.toConv ((FinitePart.antipodeAlgHom (R := R) (H := H)).comp FinitePart.antipodeAlgHom)
-        = (WithConv.toConv (AlgHom.id R H) * WithConv.toConv (FinitePart.antipodeAlgHom (R := R) (H := H)))
-            * WithConv.toConv ((FinitePart.antipodeAlgHom (R := R) (H := H)).comp FinitePart.antipodeAlgHom) := by
-          rw [h1, one_mul]
-      _ = WithConv.toConv (AlgHom.id R H) := by rw [mul_assoc, h2, mul_one]
-  have h4 := congrArg (fun ψ : WithConv (H →ₐ[R] H) => ψ.ofConv a) h3
-  simpa using h4
-
-theorem FinitePart.antipode_surjective : Function.Surjective (HopfAlgebraStruct.antipode R (A := H)) :=
-  fun a => ⟨HopfAlgebraStruct.antipode R a, FinitePart.antipode_antipode a⟩
-
 variable [IsLocalRing R]
-
-theorem FinitePart.antipode_eq_self {e : H} (he : IsIdempotentElem e)
-    (hfin : Module.Finite R (Localization.Away e))
-    (hgen : Ideal.map (algebraMap R (Localization.Away (1 - e))) (maximalIdeal R) = ⊤) :
-    HopfAlgebraStruct.antipode R e = e := by
-  let S : H →ₐ[R] H := FinitePart.antipodeAlgHom
-  have hS : Function.Surjective S := FinitePart.antipode_surjective
-  have h1 : Module.Finite R (Localization.Away (S e)) := FinitePart.finite_away_map S hS he hfin
-  have h2 : Ideal.map (algebraMap R (Localization.Away (1 - S e))) (maximalIdeal R) = ⊤ := by
-    have := FinitePart.map_maximalIdeal_away_map S (1 - e) hgen
-    rwa [map_sub, map_one] at this
-  exact FinitePart.finitePartIdempotent_unique _ _ (he.map S) he h1 hfin h2 hgen
 
 end Antipode
 p2m_reactivate "P2MW.S_HopfAlgebra_comul_finitePartIdempotent_mul.FinitePart"

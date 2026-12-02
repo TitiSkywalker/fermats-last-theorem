@@ -93,9 +93,6 @@ theorem km_add (a b : R) : km n ρ (a + b) = km n ρ a + km n ρ b := by
   rw [kmι, Preadditive.add_comp, kmι, kmι, map_add]
   exact Preadditive.comp_add _ _ _ _ _ _
 
-theorem km_sub (a b : R) : km n ρ (a - b) = km n ρ a - km n ρ b := by
-  rw [eq_sub_iff_add_eq, ← km_add, sub_add_cancel]
-
 theorem kernel_map_eq_km (t : R) (w : (n • 𝟙 𝒢) ≫ ρ t = ρ t ≫ (n • 𝟙 𝒢)) :
     kernel.map (n • 𝟙 𝒢) (n • 𝟙 𝒢) (ρ t) (ρ t) w = km n ρ t := rfl
 

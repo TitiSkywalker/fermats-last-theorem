@@ -48,9 +48,6 @@ theorem iterate_step_subset (S : Set X) (n : ℕ) : (step f)^[n] S ⊆ S := by
   | zero => exact subset_rfl
   | succ n ih => rw [Function.iterate_succ_apply']; exact (step_subset f _).trans ih
 
-theorem iterate_step_succ_subset (S : Set X) (n : ℕ) : (step f)^[n + 1] S ⊆ (step f)^[n] S := by
-  rw [Function.iterate_succ_apply']; exact step_subset f _
-
 end Partition29
 
 open Partition29

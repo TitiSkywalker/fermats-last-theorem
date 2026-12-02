@@ -23,19 +23,10 @@ theorem mk_sum_smul [Fintype ι] (e : ι → M) (a : ι → A) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [Submodule.mkQ_apply, Module.Quotient.mk_smul_mk, Submodule.Quotient.mk_smul]
 
-theorem pow_smul_mem (n : ℕ) (m : M) :
-    π ^ n • m ∈ (Ideal.span {π} ^ n • ⊤ : Submodule A M) :=
-  Submodule.smul_mem_smul (Ideal.pow_mem_pow (Ideal.mem_span_singleton_self π) n) mem_top
-
 theorem mem_pow_smul_top_of_dvd {n : ℕ} {a : A} (h : π ^ n ∣ a) :
     a ∈ (Ideal.span {π} ^ n • ⊤ : Submodule A A) := by
   rw [smul_eq_mul, Ideal.mul_top, Ideal.span_singleton_pow]
   exact Ideal.mem_span_singleton.mpr h
-
-theorem dvd_of_mem_pow_smul_top {n : ℕ} {a : A}
-    (h : a ∈ (Ideal.span {π} ^ n • ⊤ : Submodule A A)) : π ^ n ∣ a := by
-  rw [smul_eq_mul, Ideal.mul_top, Ideal.span_singleton_pow] at h
-  exact Ideal.mem_span_singleton.mp h
 
 section Basis
 

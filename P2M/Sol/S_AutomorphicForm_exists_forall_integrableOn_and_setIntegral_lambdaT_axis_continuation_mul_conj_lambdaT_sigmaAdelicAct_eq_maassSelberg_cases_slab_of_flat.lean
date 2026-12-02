@@ -40,11 +40,6 @@ theorem cpowChar_val_add (hα : ∀ x, 0 < ((αL x : ℝˣ) : ℝ)) (s₁ s₂ :
   rw [cpowChar_apply_val, cpowChar_apply_val, cpowChar_apply_val]
   exact Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (hα z).ne')
 
-theorem cpowChar_mul_cpowChar (hα : ∀ x, 0 < ((αL x : ℝˣ) : ℝ)) (a b : ℂ) :
-    cpowChar αL hα a * cpowChar αL hα b = cpowChar αL hα (a + b) := by
-  apply MonoidHom.ext; intro z; apply Units.ext
-  rw [MonoidHom.mul_apply, Units.val_mul, cpowChar_val_add]
-
 theorem mul_cpowChar_mul_cpowChar (hα : ∀ x, 0 < ((αL x : ℝˣ) : ℝ)) (χ : (AdeleRing (𝓞 L) L)ˣ →* ℂˣ)
     (a b : ℂ) : χ * cpowChar αL hα a * cpowChar αL hα b = χ * cpowChar αL hα (a + b) := by
   apply MonoidHom.ext; intro z; apply Units.ext

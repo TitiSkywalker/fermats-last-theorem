@@ -57,12 +57,6 @@ theorem transposeInv3_iotaGL (h : GL (Fin 2) A) :
   refine Units.ext ?_
   rw [transposeInv3_coe, ← map_inv, coe_iotaGL, coe_iotaGL, coe_transposeInvN, embedMat2_transpose]
 
-theorem det_transposeInvN (h : GL (Fin 2) A) :
-    Matrix.GeneralLinearGroup.det (transposeInvN (Fin 2) h) = (Matrix.GeneralLinearGroup.det h)⁻¹ := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_transposeInvN, Matrix.det_transpose,
-    ← Matrix.GeneralLinearGroup.val_det_apply, map_inv]
-
 theorem transposeInv3_upperUnipotent3 (x : A) :
     transposeInv3 (upperUnipotent3 x 0 0 : GL (Fin 3) A) = lowerUnipotent21 (-x) := by
   have h := transposeInv3_lowerUnipotent21 (A := A) (-x)
@@ -135,11 +129,6 @@ theorem continuous_transposeInvN : Continuous (transposeInvN (Fin 2) : G₂ → 
     exact Units.continuous_coe_inv.matrix_transpose
   · change Continuous fun g : G₂ => ((g : G₂) : Mat)ᵀ
     exact Units.continuous_val.matrix_transpose
-
-def tauHomeo : G₂ ≃ₜ G₂ where
-  toEquiv := (tau : G₂ ≃* G₂).toEquiv
-  continuous_toFun := continuous_transposeInvN K v
-  continuous_invFun := continuous_transposeInvN K v
 
 theorem map_transposeInvN_eq (μ : Measure G₂) [μ.IsHaarMeasure] : Measure.map (transposeInvN (Fin 2)) μ = μ := by
   have hcont := continuous_transposeInvN K v

@@ -39,10 +39,6 @@ section Instances
 
 variable (L : Type) [Field L] [NumberField L]
 
-theorem countable_units : Countable Lˣ := by
-  haveI : Countable L := (Module.Free.chooseBasis ℚ L).equivFun.toEquiv.countable_iff.2 inferInstance
-  exact Function.Injective.countable (f := (Units.val : Lˣ → L)) Units.val_injective
-
 end Instances
 
 section Algebra
@@ -301,11 +297,6 @@ theorem continuous_kernelAlong {P : Type*} [TopologicalSpace P] [LocallyCompactS
   exact hcont.continuousAt.congr_of_eventuallyEq
     ((Filter.eventuallyEq_of_mem hNp heq).symm)
 
-theorem kernel_eq_zero_of_forall {x y : AdelicGL2 (𝓞 L) L} {φ : AdelicGL2 (𝓞 L) L → ℂ}
-    (h : ∀ γ : GL (Fin 2) L, φ (x⁻¹ * globalPoints (𝓞 L) L γ * y) = 0) :
-    ∑ᶠ γ : GL (Fin 2) L, φ (x⁻¹ * globalPoints (𝓞 L) L γ * y) = 0 :=
-  finsum_eq_zero_of_forall_eq_zero h
-
 end Kernel
 
 section Galois
@@ -425,73 +416,11 @@ theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 L) L)ˣ) (g : Adeli
     · rw [finComponent_apply, glFin_apply]; rfl
     · rw [finComponent_apply, glFin_apply]; rfl
 
-theorem archHeight_unipotentGL2_mul (t : AdeleRing (𝓞 L) L) (x : AdelicGL2 (𝓞 L) L) :
-    archHeight L (glArch (𝓞 L) L (unipotentGL2 t * x)) = archHeight L (glArch (𝓞 L) L x) := by
-  rw [map_mul]
-  unfold archHeight
-  refine Finset.prod_congr rfl fun v _ => ?_
-  rw [map_mul]
-  congr 1
-  have h00 : (archComponent L v (glArch (𝓞 L) L (unipotentGL2 t)) :
-      Matrix (Fin 2) (Fin 2) v.Completion) 0 0 = 1 := rfl
-  have h10 : (archComponent L v (glArch (𝓞 L) L (unipotentGL2 t)) :
-      Matrix (Fin 2) (Fin 2) v.Completion) 1 0 = 0 := rfl
-  have h11 : (archComponent L v (glArch (𝓞 L) L (unipotentGL2 t)) :
-      Matrix (Fin 2) (Fin 2) v.Completion) 1 1 = 1 := rfl
-  have h := SiegelCoordinates.localHeight_upper_entries_mul one_ne_zero h00 h10 h11
-    (archComponent L v (glArch (𝓞 L) L x))
-  simpa using h
-
-theorem glFin_unipotentGL2_mem {t : AdeleRing (𝓞 L) L} (ht : t ∈ AdelicBox.adelicBox L) :
-    glFin (𝓞 L) L (unipotentGL2 t) ∈ finiteIntegralGL2 (𝓞 L) L := by
-  have h2 : t.2 ∈ integralFiniteAdeles (𝓞 L) L := ht.2
-  have hneg : (-t).2 ∈ integralFiniteAdeles (𝓞 L) L := by
-    have := sub_mem_integralFiniteAdeles zero_mem_integralFiniteAdeles h2
-    simp at this
-    exact this
-  rw [mem_finiteIntegralGL2_iff, ← map_inv]
-  have e00 : (glFin (𝓞 L) L (unipotentGL2 t) :
-      Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 L) L)) 0 0 = 1 := rfl
-  have e01 : (glFin (𝓞 L) L (unipotentGL2 t) :
-      Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 L) L)) 0 1 = t.2 := rfl
-  have e10 : (glFin (𝓞 L) L (unipotentGL2 t) :
-      Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 L) L)) 1 0 = 0 := rfl
-  have e11 : (glFin (𝓞 L) L (unipotentGL2 t) :
-      Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 L) L)) 1 1 = 1 := rfl
-  have hinv : (((unipotentGL2 t)⁻¹ : AdelicGL2 (𝓞 L) L) :
-      Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = !![1, -t; 0, 1] := rfl
-  have hM : (glFin (𝓞 L) L (unipotentGL2 t)⁻¹ :
-      Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 L) L)) = !![1, (-t).2; 0, 1] := by
-    ext i j
-    rw [glFin_apply, hinv]
-    fin_cases i <;> fin_cases j <;> rfl
-  refine ⟨?_, ?_⟩
-  swap
-  · rw [hM]
-    intro i j
-    fin_cases i <;> fin_cases j
-    · exact one_mem_integralFiniteAdeles
-    · exact hneg
-    · exact zero_mem_integralFiniteAdeles
-    · exact one_mem_integralFiniteAdeles
-  · intro i j
-    fin_cases i <;> fin_cases j
-    · simpa [e00] using (one_mem_integralFiniteAdeles :
-        (1 : IsDedekindDomain.FiniteAdeleRing (𝓞 L) L) ∈ integralFiniteAdeles (𝓞 L) L)
-    · simpa [e01] using h2
-    · simpa [e10] using (zero_mem_integralFiniteAdeles :
-        (0 : IsDedekindDomain.FiniteAdeleRing (𝓞 L) L) ∈ integralFiniteAdeles (𝓞 L) L)
-    · simpa [e11] using (one_mem_integralFiniteAdeles :
-        (1 : IsDedekindDomain.FiniteAdeleRing (𝓞 L) L) ∈ integralFiniteAdeles (𝓞 L) L)
-
 end Heights
 
 section KernelAlgebra
 
 variable (L : Type) [Field L] [NumberField L]
-
-theorem adelicKernel_def (φ : AdelicGL2 (𝓞 L) L → ℂ) (a b : AdelicGL2 (𝓞 L) L) :
-    adelicKernel L φ a b = ∑ᶠ γ : GL (Fin 2) L, φ (a⁻¹ * globalPoints (𝓞 L) L γ * b) := rfl
 
 theorem centralScalar_mul_globalPoints_mul (w : (AdeleRing (𝓞 L) L)ˣ) (γ : GL (Fin 2) L) (h : AdelicGL2 (𝓞 L) L) :
     centralScalar (𝓞 L) L w * (globalPoints (𝓞 L) L γ * h) = globalPoints (𝓞 L) L γ * (centralScalar (𝓞 L) L w * h) := by
@@ -508,21 +437,11 @@ theorem adelicKernel_globalPoints_centralScalar_mul (φ : AdelicGL2 (𝓞 L) L �
   congr 1
   simp only [map_mul, mul_inv_rev, ← map_inv, mul_assoc, centralScalar_mul_globalPoints_mul]
 
-theorem adelicKernel_globalPoints_mul_left (φ : AdelicGL2 (𝓞 L) L → ℂ) (γ₁ : GL (Fin 2) L)
-    (a b : AdelicGL2 (𝓞 L) L) :
-    adelicKernel L φ (globalPoints (𝓞 L) L γ₁ * a) b = adelicKernel L φ a b := by
-  have h := adelicKernel_globalPoints_centralScalar_mul L φ γ₁ 1 1 1 a b
-  simpa using h
-
 theorem adelicKernel_globalPoints_mul_right (φ : AdelicGL2 (𝓞 L) L → ℂ) (γ₂ : GL (Fin 2) L)
     (a b : AdelicGL2 (𝓞 L) L) :
     adelicKernel L φ a (globalPoints (𝓞 L) L γ₂ * b) = adelicKernel L φ a b := by
   have h := adelicKernel_globalPoints_centralScalar_mul L φ 1 γ₂ 1 1 a b
   simpa using h
-
-theorem continuous_adelicKernel₂ {φ : AdelicGL2 (𝓞 L) L → ℂ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
-    Continuous fun p : AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L => adelicKernel L φ p.1 p.2 :=
-  continuous_kernelAlong L continuous_fst continuous_snd hφ hφc
 
 end KernelAlgebra
 
@@ -620,16 +539,6 @@ theorem sq_ideleNorm_mem_of_ne_zero (x w : AdelicGL2 (𝓞 L) L) (γ : GL (Fin 2
   refine ⟨_, subset_tsupport _ hne, ?_⟩
   show ideleNorm L (Matrix.GeneralLinearGroup.det _) = _
   rw [ideleNorm_det_karg L (sigmaAdelicAct K L D σ) (ideleNorm_det_sigmaAdelicAct K L D σ), hw, one_mul]
-
-theorem Afun_eq_zero_of_not_mem {x : AdelicGL2 (𝓞 L) L} {z : (AdeleRing (𝓞 L) L)ˣ}
-    (hz : ideleNorm L z ^ 2 ∉ (fun g : AdelicGL2 (𝓞 L) L => ideleNorm L (Matrix.GeneralLinearGroup.det g)) '' tsupport φ) :
-    Afun K L D σ φ x z = 0 := by
-  unfold Afun adelicKernel
-  refine finsum_eq_zero_of_forall_eq_zero fun γ => ?_
-  by_contra hne
-  have h1 : φ (x⁻¹ * globalPoints (𝓞 L) L γ * sigmaAdelicAct K L D σ (1 * (centralScalar (𝓞 L) L z * x))) ≠ 0 := by
-    rwa [one_mul]
-  exact hz (sq_ideleNorm_mem_of_ne_zero K L D σ φ x 1 γ z (by rw [map_one, ideleNorm_one]) h1)
 
 theorem AIfun_eq_zero_of_not_mem (I : Set (GL (Fin 2) L)) {x : AdelicGL2 (𝓞 L) L} {z : (AdeleRing (𝓞 L) L)ˣ}
     (hz : ideleNorm L z ^ 2 ∉ (fun g : AdelicGL2 (𝓞 L) L => ideleNorm L (Matrix.GeneralLinearGroup.det g)) '' tsupport φ) :

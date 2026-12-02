@@ -63,10 +63,6 @@ theorem map_norm_eq_norm_map [FiniteDimensional K L] (φ : A →ₐ[K] B) (T : A
     Algebra.norm_eq_matrix_det (Algebra.TensorProduct.basis B b), leftMulMatrix_map]
   exact RingHom.map_det (φ : A →+* B) _
 
-theorem eq_of_forall_repr_eq {ι : Type*} [Fintype ι] (b : Module.Basis ι K L) {T T' : A ⊗[K] L}
-    (h : ∀ i, (Algebra.TensorProduct.basis A b).repr T i = (Algebra.TensorProduct.basis A b).repr T' i) : T = T' :=
-  (Algebra.TensorProduct.basis A b).repr.injective (Finsupp.ext h)
-
 end NormBaseChange
 
 section Eval
@@ -88,79 +84,12 @@ theorem evF_apply (v : HeightOneSpectrum (𝓞 K)) (x : AdeleRing (𝓞 K) K) : 
 
 theorem evI_apply (w : InfinitePlace K) (x : AdeleRing (𝓞 K) K) : evI K w x = x.1 w := rfl
 
-theorem AdeleRing.ext' {x y : AdeleRing (𝓞 K) K} (hI : ∀ w, x.1 w = y.1 w) (hF : ∀ v, x.2 v = y.2 v) : x = y :=
-  Prod.ext (funext hI) (FiniteAdeleRing.ext K hF)
-
-def finSingle (v : HeightOneSpectrum (𝓞 K)) (c : v.adicCompletion K) : FiniteAdeleRing (𝓞 K) K :=
-  ⟨Pi.single v c, Filter.eventually_cofinite.2 ((Set.finite_singleton v).subset fun w hw => by
-    by_contra hwv
-    exact hw (by rw [Pi.single_eq_of_ne hwv]; exact zero_mem _))⟩
-
-theorem finSingle_apply_self (v : HeightOneSpectrum (𝓞 K)) (c : v.adicCompletion K) : finSingle K v c v = c := by
-  show (Pi.single v c : ∀ w : HeightOneSpectrum (𝓞 K), w.adicCompletion K) v = c
-  simp
-
-theorem finSingle_apply_of_ne (v : HeightOneSpectrum (𝓞 K)) (c : v.adicCompletion K) {w : HeightOneSpectrum (𝓞 K)}
-    (h : w ≠ v) : finSingle K v c w = 0 := by
-  show (Pi.single v c : ∀ w : HeightOneSpectrum (𝓞 K), w.adicCompletion K) w = 0
-  rw [Pi.single_eq_of_ne h]
-
-def inclF (v : HeightOneSpectrum (𝓞 K)) : v.adicCompletion K →ₗ[K] AdeleRing (𝓞 K) K where
-  toFun c := (0, finSingle K v c)
-  map_add' c d := AdeleRing.ext' K (fun _ => (add_zero _).symm) fun w => by
-    show finSingle K v (c + d) w = finSingle K v c w + finSingle K v d w
-    by_cases h : w = v
-    · subst h; rw [finSingle_apply_self, finSingle_apply_self, finSingle_apply_self]
-    · rw [finSingle_apply_of_ne K v _ h, finSingle_apply_of_ne K v _ h, finSingle_apply_of_ne K v _ h, add_zero]
-  map_smul' k c := by
-    show ((0 : InfiniteAdeleRing K), finSingle K v (k • c)) = k • ((0 : InfiniteAdeleRing K), finSingle K v c)
-    refine Prod.ext ?_ ?_
-    · rw [Prod.smul_fst, smul_zero]
-    · rw [Prod.smul_snd]
-      refine FiniteAdeleRing.ext K fun w => ?_
-      rw [Algebra.smul_def k (finSingle K v c)]
-      rw [show (algebraMap K (FiniteAdeleRing (𝓞 K) K) k * finSingle K v c) w =
-        (algebraMap K (FiniteAdeleRing (𝓞 K) K) k) w * finSingle K v c w from rfl]
-      by_cases h : w = v
-      · subst h
-        rw [finSingle_apply_self, finSingle_apply_self, Algebra.smul_def]
-        rfl
-      · rw [finSingle_apply_of_ne K v _ h, finSingle_apply_of_ne K v _ h, mul_zero]
-
-theorem evF_inclF_self (v : HeightOneSpectrum (𝓞 K)) (c : v.adicCompletion K) : evF K v (inclF K v c) = c :=
-  finSingle_apply_self K v c
-
-theorem evF_inclF_of_ne (v : HeightOneSpectrum (𝓞 K)) (c : v.adicCompletion K) {w : HeightOneSpectrum (𝓞 K)}
-    (h : w ≠ v) : evF K w (inclF K v c) = 0 :=
-  finSingle_apply_of_ne K v c h
-
-theorem evI_inclF (v : HeightOneSpectrum (𝓞 K)) (c : v.adicCompletion K) (w : InfinitePlace K) :
-    evI K w (inclF K v c) = 0 := rfl
-
-def inclI (w : InfinitePlace K) : w.Completion →ₗ[K] AdeleRing (𝓞 K) K :=
-  (LinearMap.inl K (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)).comp (LinearMap.single K (fun w : InfinitePlace K => w.Completion) w)
-
-theorem evI_inclI_self (w : InfinitePlace K) (c : w.Completion) : evI K w (inclI K w c) = c := by
-  show (Pi.single w c : InfiniteAdeleRing K) w = c
-  simp
-
-theorem evI_inclI_of_ne (w : InfinitePlace K) (c : w.Completion) {w' : InfinitePlace K} (h : w' ≠ w) :
-    evI K w' (inclI K w c) = 0 := by
-  show (Pi.single w c : InfiniteAdeleRing K) w' = 0
-  rw [Pi.single_eq_of_ne h]
-
-theorem evF_inclI (w : InfinitePlace K) (c : w.Completion) (v : HeightOneSpectrum (𝓞 K)) :
-    evF K v (inclI K w c) = 0 := rfl
-
 end Eval
 
 variable (K : Type) [Field K] [NumberField K]
 
 def localIdele (v : HeightOneSpectrum (𝓞 K)) : (v.adicCompletion K)ˣ →* (AdeleRing (𝓞 K) K)ˣ :=
   (Units.map (finIncl (𝓞 K) K)).comp (localUnit (𝓞 K) K v)
-
-theorem localIdele_apply (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ) :
-    localIdele K v t = Units.map (finIncl (𝓞 K) K) (localUnit (𝓞 K) K v t) := rfl
 
 theorem fst_prod {ι : Type*} (s : Finset ι) (f : ι → AdeleRing (𝓞 K) K) :
     (∏ i ∈ s, f i).1 = ∏ i ∈ s, (f i).1 :=
@@ -268,9 +197,6 @@ abbrev UnitPi (K : Type) [Field K] [NumberField K] : Type :=
 def finOf (x : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) : FiniteAdeleRing (𝓞 K) K :=
   ⟨fun v => (x v : v.adicCompletion K), Filter.Eventually.of_forall fun v => (x v).2⟩
 
-theorem finOf_apply (x : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) (v : HeightOneSpectrum (𝓞 K)) :
-    finOf K x v = (x v : v.adicCompletion K) := rfl
-
 theorem finOf_one : finOf K 1 = 1 := FiniteAdeleRing.ext K fun _ => rfl
 
 theorem finOf_mul (x y : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) :
@@ -308,14 +234,6 @@ def unitIdele : UnitPi K →* (AdeleRing (𝓞 K) K)ˣ where
         exact Units.inv_mul (u v))⟩
   map_one' := Units.ext (Prod.ext rfl (FiniteAdeleRing.ext K fun _ => rfl))
   map_mul' _ _ := Units.ext (Prod.ext (one_mul _).symm (FiniteAdeleRing.ext K fun _ => rfl))
-
-theorem val_unitIdele_fst (u : UnitPi K) : ((unitIdele K u : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = 1 :=
-  rfl
-
-theorem val_unitIdele_snd_apply (u : UnitPi K) (v : HeightOneSpectrum (𝓞 K)) :
-    ((unitIdele K u : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = ((u v : v.adicCompletionIntegers K) :
-      v.adicCompletion K) :=
-  rfl
 
 theorem continuous_unitIdele : Continuous (unitIdele K) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
@@ -376,27 +294,6 @@ theorem apply_eq_one_of_integral {T : Finset (HeightOneSpectrum (𝓞 K))}
   have h : ηC η (unitIdele K u) = 1 := apply_unitIdele_eq_one η hT u fun v hv => Units.ext (Subtype.ext (hT' v hv))
   rw [hru, ηC_apply] at h
   exact Units.val_eq_one.mp h
-
-theorem apply_localIdele (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ) :
-    η (localIdele K v t) = localChar η v t := rfl
-
-theorem localChar_eq_one_of_not_mem {T : Finset (HeightOneSpectrum (𝓞 K))}
-    (hT : ∀ u : UnitPi K, (∀ v ∈ T, u v = 1) → ‖ηC η (unitIdele K u) - 1‖ < 1 / 2)
-    {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ T) (t : (v.adicCompletion K)ˣ)
-    (ht : (t : v.adicCompletion K) ∈ v.adicCompletionIntegers K)
-    (ht' : ((t⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ v.adicCompletionIntegers K) :
-    localChar η v t = 1 := by
-  rw [← apply_localIdele]
-  have hinv : (localIdele K v t)⁻¹ = localIdele K v t⁻¹ := (map_inv _ _).symm
-  refine apply_eq_one_of_integral η hT _ (val_localIdele_fst K v t) (fun w => ?_) (fun w hw => ?_)
-  · by_cases hw : w = v
-    · subst hw
-      rw [hinv, val_localIdele_snd_self, val_localIdele_snd_self]
-      exact ⟨ht, ht'⟩
-    · rw [hinv, val_localIdele_snd_of_ne K v t hw, val_localIdele_snd_of_ne K v _ hw]
-      exact ⟨one_mem _, one_mem _⟩
-  · have hw' : w ≠ v := fun h => hv (h ▸ hw)
-    exact val_localIdele_snd_of_ne K v t hw'
 
 theorem prod_archCentralUnit_eq (x : ∀ w : InfinitePlace K, (w.Completion)ˣ) :
     ((∏ w : InfinitePlace K, archCentralUnit K w (x w) : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) =

@@ -27,23 +27,6 @@ theorem det_unipotentGL2 {A : Type*} [CommRing A] (x : A) :
   rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
   simp
 
-theorem continuous_unipotentGL2 (A : Type*) [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] :
-    Continuous (fun x : A => (unipotentGL2 x : GL (Fin 2) A)) := by
-  have hmat : ∀ s : A → A, Continuous s → Continuous (fun x : A => (!![1, s x; 0, 1] : Matrix (Fin 2) (Fin 2) A)) := by
-    intro s hs
-    refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp [hs, continuous_const]
-  rw [Units.continuous_iff]
-  constructor
-  · have h__af := hmat id continuous_id
-    simp [unipotentGL2_coe] at h__af
-    exact h__af
-  · have hinv : ∀ x : A, ((unipotentGL2 x : GL (Fin 2) A)⁻¹ : GL (Fin 2) A) = unipotentGL2 (-x) := by
-      intro x
-      rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
-    simp only [hinv]
-    simpa [unipotentGL2_coe] using hmat Neg.neg continuous_neg
-
 end RS11WB
 
 theorem solution

@@ -22,15 +22,10 @@ private def _root_.WsE.IP.ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
     (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
 p2m_export "WsE.IP" "ofRealHom"
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 def realM (e : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ) := e.map ofRealHom
 
 theorem archRealMat3_eq (e : Fin 3 → Fin 3 → ℝ) :
     WhittakerBlock.archRealMat3 e = archMatrixInclN (Fin 3) ℚ (realM e) := rfl
-
-theorem realM_mul (e f : Matrix (Fin 3) (Fin 3) ℝ) : realM (e * f) = realM e * realM f :=
-  Matrix.map_mul
 
 theorem isUnit_of_det_ne_zero (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) : IsUnit e :=
   (Matrix.isUnit_iff_isUnit_det e).mpr (isUnit_iff_ne_zero.mpr h)
@@ -51,24 +46,11 @@ theorem val_lift (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
 def unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) : GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Matrix.GeneralLinearGroup.map ofRealHom (e.nonsingInvUnit (isUnit_iff_ne_zero.mpr h))
 
-theorem val_unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) :
-    ((unitInf e h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) = realM e :=
-  rfl
-
 theorem lift_eq_archInclN (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
     WhittakerBlock.archRealLift3 e = archInclN (Fin 3) ℚ (unitInf (Matrix.of e) h) := by
   refine Units.ext ?_
   rw [val_lift e h]
   rfl
-
-theorem lift_mul (e f : Matrix (Fin 3) (Fin 3) ℝ) (he : e.det ≠ 0) (hf : f.det ≠ 0) :
-    WhittakerBlock.archRealLift3 (e * f) = WhittakerBlock.archRealLift3 e * WhittakerBlock.archRealLift3 f := by
-  have hef : (Matrix.of (e * f)).det ≠ 0 := by
-    change (e * f).det ≠ 0
-    rw [Matrix.det_mul]; exact mul_ne_zero he hf
-  refine Units.ext ?_
-  rw [Units.val_mul, val_lift _ hef, val_lift _ he, val_lift _ hf, archRealMat3_eq, archRealMat3_eq,
-    archRealMat3_eq, ← archMatrixInclN_mul, ← realM_mul]
 
 theorem componentAt3_lift (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.det ≠ 0) (q : HeightOneSpectrum (𝓞 ℚ)) :
     componentAt3 (𝓞 ℚ) ℚ q (WhittakerBlock.archRealLift3 f) = 1 := by
@@ -83,25 +65,6 @@ theorem archComponent3_lift_mem_orth3 (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.de
   change (realM f).transpose * realM f = 1
   rw [realM, ← Matrix.transpose_map, ← Matrix.map_mul, horth,
     Matrix.map_one ofRealHom (map_zero _) (map_one _)]
-
-theorem lift_mul_comm_of_archComponent3_eq_one (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.det ≠ 0)
-    (k₁ : AdelicGL 3 (𝓞 ℚ) ℚ) (hk₁ : archComponent3 (𝓞 ℚ) ℚ k₁ = 1) :
-    WhittakerBlock.archRealLift3 f * k₁ = k₁ * WhittakerBlock.archRealLift3 f := by
-  have hK : ∀ l j : Fin 3, AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) l j) =
-      (1 : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) l j := fun l j =>
-    congrArg (fun u : GL (Fin 3) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) l j) hk₁
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, val_lift f h, archRealMat3_eq]
-  ext i j
-  refine Prod.ext ?_ ?_
-  · change AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((archMatrixInclN (Fin 3) ℚ (realM f) * (k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ))) i j) =
-      AdelicLevel.adeleArch (𝓞 ℚ) ℚ (((k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * archMatrixInclN (Fin 3) ℚ (realM f)) i j)
-    simp only [Matrix.mul_apply, map_sum, map_mul, adeleArch_archMatrixInclN, hK]
-    rw [← Matrix.mul_apply, ← Matrix.mul_apply, Matrix.mul_one, Matrix.one_mul]
-  · change AdelicLevel.adeleFin (𝓞 ℚ) ℚ ((archMatrixInclN (Fin 3) ℚ (realM f) * (k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ))) i j) =
-      AdelicLevel.adeleFin (𝓞 ℚ) ℚ (((k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * archMatrixInclN (Fin 3) ℚ (realM f)) i j)
-    simp only [Matrix.mul_apply, map_sum, map_mul, adeleFin_archMatrixInclN]
-    simp [Matrix.one_apply]
 
 end
 
@@ -256,16 +219,6 @@ theorem rot_mem_Vspan {u : Fn} (hu : u ∈ X) {v : Fn} (hv : v ∈ Vspan u) (i j
 
 end R1
 
-def negId : Fin 3 → Fin 3 → ℝ := fun a b => if a = b then (-1 : ℝ) else 0
-
-theorem negId_eq : (Matrix.of negId : Matrix (Fin 3) (Fin 3) ℝ) = -1 := by
-  ext a b
-  simp only [Matrix.of_apply, negId, Matrix.neg_apply, Matrix.one_apply]
-  split_ifs <;> simp
-
-theorem det_negId : (Matrix.of negId).det ≠ 0 := by
-  rw [negId_eq, Matrix.det_neg, Matrix.det_one, Fintype.card_fin]; norm_num
-
 theorem lift_one : WhittakerBlock.archRealLift3 (1 : Matrix (Fin 3) (Fin 3) ℝ) = 1 := by
   refine Units.ext ?_
   have hdet : (Matrix.of (1 : Matrix (Fin 3) (Fin 3) ℝ)).det ≠ 0 := by
@@ -274,41 +227,6 @@ theorem lift_one : WhittakerBlock.archRealLift3 (1 : Matrix (Fin 3) (Fin 3) ℝ)
   have : realM (1 : Matrix (Fin 3) (Fin 3) ℝ) = 1 := by
     rw [realM, Matrix.map_one ofRealHom (map_zero _) (map_one _)]
   exact (congrArg (archMatrixInclN (Fin 3) ℚ) this).trans (archMatrixInclN_one (Fin 3) ℚ)
-
-theorem negId_lift_mul_self :
-    WhittakerBlock.archRealLift3 negId * WhittakerBlock.archRealLift3 negId = 1 := by
-  have hln : WhittakerBlock.archRealLift3 negId = WhittakerBlock.archRealLift3 (Matrix.of negId) := rfl
-  rw [hln, ← lift_mul (Matrix.of negId) (Matrix.of negId) det_negId det_negId, negId_eq, neg_mul_neg, one_mul,
-    lift_one]
-
-theorem transl_negId_transl_negId (w : Fn) :
-    (fun g => (fun g' => w (g' * WhittakerBlock.archRealLift3 negId)) (g * WhittakerBlock.archRealLift3 negId)) = w := by
-  funext g
-  simp only [mul_assoc, negId_lift_mul_self, mul_one]
-
-theorem archDeriv_transl_negId (w : Fn) (i j : Fin 3) :
-    WhittakerBlock.archDeriv i j (fun g => w (g * WhittakerBlock.archRealLift3 negId)) =
-      fun g => WhittakerBlock.archDeriv i j w (g * WhittakerBlock.archRealLift3 negId) := by
-  funext g
-  simp only [WhittakerBlock.archDeriv]
-  apply Filter.EventuallyEq.deriv_eq
-  filter_upwards [Ioi_mem_nhds (show (-1 : ℝ) < 0 by norm_num)] with s hs
-  set Fl : Matrix (Fin 3) (Fin 3) ℝ :=
-    Matrix.of (fun a b : Fin 3 => (if a = b then (1 : ℝ) else 0) + if a = i ∧ b = j then s else 0) with hFl
-  have hlf : WhittakerBlock.archRealLift3 (fun a b : Fin 3 => (if a = b then (1 : ℝ) else 0) + if a = i ∧ b = j then s else 0) =
-      WhittakerBlock.archRealLift3 Fl := rfl
-  have hdf : Fl.det ≠ 0 := by
-    have : Fl.det = if i = j then 1 + s else 1 := by
-      rcases fin3_cases i with h1 | h1 | h1 <;> rcases fin3_cases j with h2 | h2 | h2 <;> subst h1 h2 <;>
-        simp [hFl, Matrix.det_fin_three] <;> ring
-    rw [this]; split_ifs
-    · have : (-1 : ℝ) < s := hs; linarith
-    · exact one_ne_zero
-  have hln : WhittakerBlock.archRealLift3 negId = WhittakerBlock.archRealLift3 (Matrix.of negId) := rfl
-  show w (g * WhittakerBlock.archRealLift3 _ * WhittakerBlock.archRealLift3 negId) =
-    w (g * WhittakerBlock.archRealLift3 negId * WhittakerBlock.archRealLift3 _)
-  rw [hlf, hln, mul_assoc, mul_assoc, ← lift_mul Fl (Matrix.of negId) hdf det_negId,
-    ← lift_mul (Matrix.of negId) Fl det_negId hdf, negId_eq, mul_neg_one, neg_one_mul]
 
 def Om (f : Fn) : Fn :=
   (WhittakerBlock.archDeriv 0 1 (WhittakerBlock.archDeriv 0 1 f - WhittakerBlock.archDeriv 1 0 f) -
@@ -446,10 +364,6 @@ theorem rotArr_zero (c₁ c₂ : Fin 3) (hne : c₁ ≠ c₂) : rotArr c₁ c₂
     · rfl
     · rfl
 
-theorem mulArr_one (o : Fin 3 → Fin 3 → ℝ) : mulArr o (fun i j => if i = j then (1 : ℝ) else 0) = o := by
-  funext i j
-  simp [mulArr, Finset.sum_ite_eq', Finset.sum_ite_eq]
-
 theorem rotArr_add_01 (s t : ℝ) :
     rotArr 0 1 (s + t) = mulArr (rotArr 0 1 s) (rotArr 0 1 t) := by
   funext i j
@@ -484,13 +398,6 @@ theorem lift_one' : WhittakerBlock.archRealLift3 (fun i j : Fin 3 => if i = j th
   have : (fun i j : Fin 3 => if i = j then (1 : ℝ) else 0) = ((1 : Matrix (Fin 3) (Fin 3) ℝ) : Fin 3 → Fin 3 → ℝ) := by
     funext i j; rw [Matrix.one_apply]
   rw [this]; exact lift_one
-
-theorem lift_rotArr_add {c₁ c₂ : Fin 3} (h : IsPlane c₁ c₂) (s t : ℝ) :
-    WhittakerBlock.archRealLift3 (rotArr c₁ c₂ (s + t)) =
-      WhittakerBlock.archRealLift3 (rotArr c₁ c₂ s) * WhittakerBlock.archRealLift3 (rotArr c₁ c₂ t) := by
-  rw [rotArr_add h, mulArr_eq]
-  exact lift_mul (Matrix.of (rotArr c₁ c₂ s)) (Matrix.of (rotArr c₁ c₂ t))
-    (det_ne_zero_of_colOrth _ (colOrth_rotArr h.ne s)) (det_ne_zero_of_colOrth _ (colOrth_rotArr h.ne t))
 
 section Transport
 
@@ -926,10 +833,6 @@ theorem proj_apply_self (T : V →ₗ[ℂ] V) (h : ⨆ μ : ℂ, Module.End.eige
     (hv : v ∈ Module.End.eigenspace T μ) : proj T h μ v = v := by
   rw [proj_apply_of_mem T h μ μ v hv, if_pos rfl]
 
-theorem proj_apply_other (T : V →ₗ[ℂ] V) (h : ⨆ μ : ℂ, Module.End.eigenspace T μ = ⊤) {μ ν : ℂ} (hne : μ ≠ ν)
-    (v : V) (hv : v ∈ Module.End.eigenspace T ν) : proj T h μ v = 0 := by
-  rw [proj_apply_of_mem T h μ ν v hv, if_neg hne]
-
 private theorem _root_.EigenProj.proj_idem (T : V →ₗ[ℂ] V) (h : ⨆ μ : ℂ, Module.End.eigenspace T μ = ⊤) (μ : ℂ) (v : V) :
     proj T h μ (proj T h μ v) = proj T h μ v :=
   proj_apply_self T h μ _ (proj_mem T h μ v)
@@ -1083,9 +986,6 @@ theorem Setup.proj_idem (h : Setup T B) (μ : ℂ) (v : V) : h.proj μ (h.proj �
 
 theorem Setup.apply_proj (h : Setup T B) (μ : ℂ) (v : V) : T (h.proj μ v) = μ • h.proj μ v :=
   EigenProj.apply_proj T _ μ v
-
-theorem Setup.proj_mem (h : Setup T B) (μ : ℂ) (v : V) : h.proj μ v ∈ eigenspace T μ :=
-  EigenProj.proj_mem T _ μ v
 
 theorem Setup.proj_apply_of_mem (h : Setup T B) (μ ν : ℂ) (v : V) (hv : v ∈ eigenspace T ν) :
     h.proj μ v = if μ = ν then v else 0 :=

@@ -36,28 +36,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
 
 local notation "LQ" => LaurentSeries (AlgebraicClosure ℚ)
 
-theorem modularLocalizedAtPoint_coeffSubring_le (red : A →+* k) (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (a b : k) :
-    modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a b
-      ≤ modularLocalizedAtPoint (1 * q) A.toSubring red a b := by
-  rintro x ⟨r, s, hs, hxs⟩
-  let ι : ↥(coeffSubring A K) →+* ↥A.toSubring := Subring.inclusion inf_le_left
-  refine ⟨MvPolynomial.map ι r, MvPolynomial.map ι s, ?_, ?_⟩
-  ·
-    have : ∀ p : MvPolynomial (Fin 2) ↥(coeffSubring A K),
-        pointEval A.toSubring red a b (MvPolynomial.map ι p) = pointEval (coeffSubring A K) (redRestrict red K) a b p := fun p => by
-      rw [pointEval, pointEval, MvPolynomial.eval₂Hom_map_hom]; rfl
-    rw [this]; exact hs
-  · have : ∀ p : MvPolynomial (Fin 2) ↥(coeffSubring A K),
-        modularEval (1 * q) A.toSubring (MvPolynomial.map ι p) = modularEval (1 * q) (coeffSubring A K) p := fun p => by
-      rw [modularEval, modularEval, MvPolynomial.eval₂Hom_map_hom]; rfl
-    rw [this, this]; exact hxs
-
-theorem isIntegral_of_subring_le {R₀ R : Subring LQ} (h : R₀ ≤ R) {x : LQ} (hx : IsIntegral ↥R₀ x) : IsIntegral ↥R x := by
-  obtain ⟨p, hp, hpx⟩ := hx
-  refine ⟨p.map (Subring.inclusion h), hp.map _, ?_⟩
-  rw [Polynomial.eval₂_map]
-  exact hpx
-
 end Assembly
 
 section PerPrime

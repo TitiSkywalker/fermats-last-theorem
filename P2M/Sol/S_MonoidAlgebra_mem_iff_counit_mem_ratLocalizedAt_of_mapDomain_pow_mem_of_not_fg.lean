@@ -84,18 +84,6 @@ end Algebra.FiniteTypeLocal
 section IntModuleTransport
 
 namespace Module p2m_export "Module" "mk Finite.iff_fg IsPrincipal Finite.of_exists_smul_isIntegral_maximal Finite.of_finite_baseChange_localization_maximal" namespace Finite p2m_export "Module.Finite" "left trans map iff_fg self of_exists_smul_isIntegral_maximal of_finite_baseChange_localization_maximal" end Module.Finite
-p2m_open_scoped "Module Module.Finite" in
-theorem Module.Finite.of_intModule_eq (K : Type*) [AddCommGroup K] (i₁ i₂ : Module ℤ K)
-    (h : @Module.Finite ℤ K _ _ i₁) : @Module.Finite ℤ K _ _ i₂ := by
-  cases Subsingleton.elim i₁ i₂; exact h
-
-p2m_open_scoped "Module Module.Finite" in
-theorem Module.Finite.baseChange_of_intModule_eq (S : Type*) [CommRing S] (K : Type*) [AddCommGroup K]
-    (i₁ i₂ : Module ℤ K)
-    (h : by letI := i₁; exact Module.Finite S (TensorProduct ℤ S K)) :
-    by letI := i₂; exact Module.Finite S (TensorProduct ℤ S K) := by
-  cases Subsingleton.elim i₁ i₂; exact h
-
 end IntModuleTransport
 
 open TensorProduct
@@ -149,40 +137,7 @@ section AnyIntAlgebra
 
 attribute [-instance] AddCommGroup.toIntModule LieRing.instLieAlgebra
 
-p2m_open_scoped "Module Module.Finite" in
-open _root_.GaloisRep _root_.P2MW.S_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg.GaloisRep in
-
-theorem Module.Finite.of_finite_baseChange_ratLocalizedAt (K : Type*) [CommRing K] [Algebra ℤ K]
-    [Algebra.FiniteType ℤ K]
-    (hff : ∀ ℓ : ℕ, ℓ.Prime → Module.Finite (ratLocalizedAt ℓ) ((ratLocalizedAt ℓ) ⊗[ℤ] K)) :
-    Module.Finite ℤ K := by
-  refine Module.Finite.of_exists_smul_isIntegral_maximal (R := ℤ) (K := K) fun m hm x => ?_
-  obtain ⟨g, hg⟩ : ∃ g : ℤ, m = Ideal.span {g} :=
-    ⟨_, (Submodule.IsPrincipal.span_singleton_generator m).symm⟩
-  have hg0 : g ≠ 0 := by
-    rintro rfl
-    exact Ring.ne_bot_of_isMaximal_of_not_isField hm Int.not_isField (by simpa using hg)
-  have hgp : Prime g := (Ideal.span_singleton_prime hg0).1 (hg ▸ hm.isPrime)
-  haveI : Fact g.natAbs.Prime := ⟨Int.prime_iff_natAbs_prime.1 hgp⟩
-  have hspan : m = Ideal.span {(g.natAbs : ℤ)} := by rw [hg, Int.span_natAbs]
-  haveI := hff g.natAbs Fact.out
-  obtain ⟨s, hs, hsx⟩ := Algebra.FiniteTypeLocal.exists_smul_isIntegral_of_finite_baseChange
-    (Ideal.span {(g.natAbs : ℤ)}) (ratLocalizedAt g.natAbs) x
-  refine ⟨s, ?_, hsx⟩
-  rw [Ideal.mem_primeCompl_iff] at hs ⊢
-  rwa [hspan]
-
 namespace Nat p2m_export "Nat" "exists_eq_succ_of_ne_zero Coprime.eq_one_of_dvd Prime.coprime_iff_not_dvd succ Coprime Coprime.coprime_dvd_left Coprime.symm cast_eq_zero coprime_comm lt_succ_self Prime prime_iff_prime_int any cast_inj succ_sub_one all zero" end Nat
-p2m_open_scoped "Nat" in
-open _root_.GaloisRep _root_.P2MW.S_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg.GaloisRep in
-
-theorem Nat.prime_of_finite_baseChange_ratLocalizedAt_of_ne_of_not_finite (p : ℕ)
-    (K : Type*) [CommRing K] [Algebra ℤ K] [Algebra.FiniteType ℤ K]
-    (hff : ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ p → Module.Finite (ratLocalizedAt ℓ) ((ratLocalizedAt ℓ) ⊗[ℤ] K))
-    (hK : ¬ Module.Finite ℤ K) : p.Prime := by
-  by_contra hp
-  exact hK (Module.Finite.of_finite_baseChange_ratLocalizedAt K fun ℓ hℓ => hff ℓ hℓ (fun h => hp (h ▸ hℓ)))
-
 end AnyIntAlgebra
 p2m_reactivate "P2MW.S_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg.GaloisRep"
 
@@ -200,16 +155,6 @@ scoped instance isDiscreteValuationRing_ratLocalizedAt : IsDiscreteValuationRing
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain ℤ (P := Ideal.span {(ℓ : ℤ)})
     (by simpa using (Int.natCast_ne_zero.2 hℓ.out.ne_zero)) (ratLocalizedAt ℓ)
 
-theorem maximalIdeal_ratLocalizedAt :
-    IsLocalRing.maximalIdeal (ratLocalizedAt ℓ) = Ideal.span {(ℓ : ratLocalizedAt ℓ)} := by
-  rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (Ideal.span {(ℓ : ℤ)}) (ratLocalizedAt ℓ),
-    Ideal.map_span, Set.image_singleton, map_natCast]
-
-theorem irreducible_natCast_ratLocalizedAt' : Irreducible (ℓ : ratLocalizedAt ℓ) := by
-  have h := (IsDiscreteValuationRing.irreducible_iff_uniformizer (ℓ : ratLocalizedAt ℓ)).2
-    (maximalIdeal_ratLocalizedAt ℓ)
-  exact h
-
 end GaloisRep
 p2m_reactivate "P2MW.S_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg.GaloisRep"
 
@@ -222,9 +167,6 @@ variable {p : ℕ}
 theorem mem_ratLocalizedAt_iff' {x : ℚ} : x ∈ ratLocalizedAt p ↔ x.den.Coprime p := Iff.rfl
 
 theorem natCast_mem_ratLocalizedAt (n : ℕ) : (n : ℚ) ∈ ratLocalizedAt p := by
-  simp
-
-theorem intCast_mem_ratLocalizedAt (n : ℤ) : (n : ℚ) ∈ ratLocalizedAt p := by
   simp
 
 variable [hp : Fact p.Prime]
@@ -309,14 +251,6 @@ theorem MonoidAlgebra.of_mul_normElem (g : G) :
   exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ (fun h => rfl)
 
 p2m_open_scoped "MonoidAlgebra" in
-theorem MonoidAlgebra.single_mul_normElem (g : G) (r : R) :
-    MonoidAlgebra.single g r * MonoidAlgebra.normElem R G = r • MonoidAlgebra.normElem R G := by
-  classical
-  have : MonoidAlgebra.single g r = r • MonoidAlgebra.of R G g := by
-    rw [MonoidAlgebra.of_apply, MonoidAlgebra.smul_single', mul_one]
-  rw [this, smul_mul_assoc, MonoidAlgebra.of_mul_normElem]
-
-p2m_open_scoped "MonoidAlgebra" in
 
 theorem MonoidAlgebra.mul_normElem_eq_counit_smul (x : MonoidAlgebra R G) :
     x * MonoidAlgebra.normElem R G = (Coalgebra.counit (R := R) x) • MonoidAlgebra.normElem R G := by
@@ -339,37 +273,6 @@ p2m_open_scoped "MonoidAlgebra" in
 theorem MonoidAlgebra.normElem_mul_normElem :
     MonoidAlgebra.normElem R G * MonoidAlgebra.normElem R G = (Fintype.card G : R) • MonoidAlgebra.normElem R G := by
   rw [MonoidAlgebra.mul_normElem_eq_counit_smul, MonoidAlgebra.counit_normElem]
-
-p2m_open_scoped "MonoidAlgebra" in
-theorem MonoidAlgebra.normElem_mul_of (g : G) :
-    MonoidAlgebra.normElem R G * MonoidAlgebra.of R G g = MonoidAlgebra.normElem R G := by
-  classical
-  unfold MonoidAlgebra.normElem
-  rw [Finset.sum_mul]
-  simp_rw [← map_mul]
-  exact Fintype.sum_equiv (Equiv.mulRight g) _ _ (fun h => rfl)
-
-p2m_open_scoped "MonoidAlgebra" in
-
-theorem MonoidAlgebra.normElem_mul_eq_counit_smul (x : MonoidAlgebra R G) :
-    MonoidAlgebra.normElem R G * x = (Coalgebra.counit (R := R) x) • MonoidAlgebra.normElem R G := by
-  classical
-  induction x using MonoidAlgebra.induction_on with
-  | of g => rw [MonoidAlgebra.normElem_mul_of, MonoidAlgebra.of_apply, MonoidAlgebra.counit_single,
-      CommSemiring.counit_apply, one_smul]
-  | add x y hx hy => rw [mul_add, hx, hy, map_add, add_smul]
-  | smul r x hx => rw [mul_smul_comm, hx, map_smul, smul_eq_mul, mul_smul]
-
-p2m_open_scoped "MonoidAlgebra" in
-
-theorem MonoidAlgebra.normElem_mul_sub_algebraMap_counit (x : MonoidAlgebra R G) :
-    MonoidAlgebra.normElem R G * (x - algebraMap R (MonoidAlgebra R G) (Coalgebra.counit (R := R) x)) = 0 := by
-  rw [mul_sub, MonoidAlgebra.normElem_mul_eq_counit_smul, ← Algebra.commutes, ← Algebra.smul_def, sub_self]
-
-p2m_open_scoped "MonoidAlgebra" in
-theorem MonoidAlgebra.sub_algebraMap_counit_mul_normElem (x : MonoidAlgebra R G) :
-    (x - algebraMap R (MonoidAlgebra R G) (Coalgebra.counit (R := R) x)) * MonoidAlgebra.normElem R G = 0 := by
-  rw [sub_mul, MonoidAlgebra.mul_normElem_eq_counit_smul, ← Algebra.smul_def, sub_self]
 
 end NORM
 p2m_reactivate "P2MW.S_MonoidAlgebra_mem_iff_counit_mem_ratLocalizedAt_of_mapDomain_pow_mem_of_not_fg.GaloisRep"

@@ -42,15 +42,6 @@ theorem unitOrbitalCount_scalarGL_mul (c : Kˣ) (g : Matrix.GeneralLinearGroup (
     unitOrbitalCount R (scalarGL c * g) = unitOrbitalCount R g := by
   rw [unitOrbitalCount, unitOrbitalCount, fixedVertexSet_scalarGL_mul]
 
-theorem unitOrbitalCount_conj' (g x : Matrix.GeneralLinearGroup (Fin 2) K) :
-    unitOrbitalCount R (x * g * x⁻¹) = unitOrbitalCount R g :=
-  unitOrbitalCount_conj g x
-
-theorem fixedVertexSet_congr {g g' : Matrix.GeneralLinearGroup (Fin 2) K}
-    (h : (g : Matrix (Fin 2) (Fin 2) K) = (g' : Matrix (Fin 2) (Fin 2) K)) :
-    fixedVertexSet (R := R) g = fixedVertexSet (R := R) g' := by
-  rw [Units.ext h]
-
 theorem finite_and_card_setOf_exists_isWithin_one (ϖ : R) (hϖ : Irreducible ϖ) [Finite (R ⧸ Ideal.span {ϖ})]
     (h : Matrix.GeneralLinearGroup (Fin 2) K)
     (hfin : (fixedVertexSet (R := R) h).Finite) (hne : (fixedVertexSet (R := R) h).Nonempty) :
@@ -114,10 +105,6 @@ noncomputable def glOf (M : Matrix (Fin 2) (Fin 2) R) (hM : IsUnit M.det) : Matr
   Matrix.GeneralLinearGroup.mkOfDetNeZero (M.map (algebraMap R K)) (by
     rw [← RingHom.mapMatrix_apply, ← RingHom.map_det]
     exact (hM.map (algebraMap R K)).ne_zero)
-
-theorem coe_glOf (M : Matrix (Fin 2) (Fin 2) R) (hM : IsUnit M.det) :
-    ((glOf (K := K) M hM : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = M.map (algebraMap R K) :=
-  rfl
 
 theorem map_one_add_pow_smul (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (j : ℕ) :
     ((1 : Matrix (Fin 2) (Fin 2) R) + ϖ ^ j • Y).map (algebraMap R K) =

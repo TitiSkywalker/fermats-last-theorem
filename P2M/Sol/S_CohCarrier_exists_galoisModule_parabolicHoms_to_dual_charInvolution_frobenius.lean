@@ -272,9 +272,6 @@ theorem opFamily_comp_coeff {R' : Type} [CommRing R'] (f : R →+ R') (g : Gen M
     show diamondL M H R' d (f.comp φ) = f.comp (diamondL M H R d φ)
     rfl
 
-theorem charInvolution_comp_coeff {R' : Type} [CommRing R'] (f : R →+ R') (φ : H1 M H R) :
-    charInvolution M H R' R' (f.comp φ) = f.comp (charInvolution M H R R φ) := rfl
-
 end LevelOps
 
 section Proj
@@ -333,12 +330,6 @@ section TateRaw
 p2m_open "ModularCurve~baseChangeHom"
 
 variable (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (S : Set ℕ) (p : ℕ) [Fact p.Prime]
-
-theorem tateGenOpH_mul_tateGaloisRep (g : Gen M S) (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    tateGenOpH M H S p g * JH.tateGaloisRep M H p τ = JH.tateGaloisRep M H p τ * tateGenOpH M H S p g := by
-  refine LinearMap.ext fun x => Subtype.ext (funext fun n => ?_)
-  show genOpH M H S g (τ • (x : ℕ → JH M H) n) = τ • genOpH M H S g ((x : ℕ → JH M H) n)
-  exact (galois_smul_genOpH_comm M H S τ g _).symm
 
 theorem frobenius_end_raw (hin : HeckeDiamondInputsHAll M H) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S)
     (hℓM : ¬ ℓ ∣ M) (hℓp : ℓ ≠ p) (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime ℓ)

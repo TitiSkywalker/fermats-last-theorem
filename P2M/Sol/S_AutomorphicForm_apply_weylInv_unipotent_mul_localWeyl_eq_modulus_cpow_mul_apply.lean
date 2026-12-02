@@ -48,13 +48,6 @@ theorem coe_weylInv_mul_unipotent (x : AdeleRing (𝓞 F) F) :
   rw [hw]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem archComponent_weylUnip (x : AdeleRing (𝓞 F) F) (w : InfinitePlace F) :
-    ((archComponent F w (glArch (𝓞 F) F ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x)) : GL (Fin 2) w.Completion) :
-        Matrix (Fin 2) (Fin 2) w.Completion) = !![0, 1; 1, x.1 w] := by
-  ext i j
-  rw [archComponent_apply, glArch_apply, coe_weylInv_mul_unipotent]
-  fin_cases i <;> fin_cases j <;> rfl
-
 theorem finComponent_weylUnip (x : AdeleRing (𝓞 F) F) (u : HeightOneSpectrum (𝓞 F)) :
     ((finComponent (𝓞 F) F u (glFin (𝓞 F) F ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x)) : GL (Fin 2) (u.adicCompletion F)) :
         Matrix (Fin 2) (Fin 2) (u.adicCompletion F)) = !![0, 1; 1, x.2 u] := by
@@ -102,7 +95,6 @@ theorem atPlace_beta_mem (t : v.adicCompletion F) (ht : t ≠ 0) : atPlace F v (
 
 def spl (x : AdeleRing (𝓞 F) F) : AdeleRing (𝓞 F) F := (x.1, AdelicDock.splice (𝓞 F) F v x.2 (x.2 v)⁻¹)
 
-theorem spl_fst (x : AdeleRing (𝓞 F) F) : (spl F v x).1 = x.1 := rfl
 theorem spl_snd_self (x : AdeleRing (𝓞 F) F) : (spl F v x).2 v = (x.2 v)⁻¹ := AdelicDock.splice_apply_self _ _ _ _ _
 theorem spl_snd_of_ne (x : AdeleRing (𝓞 F) F) {u : HeightOneSpectrum (𝓞 F)} (hu : u ≠ v) : (spl F v x).2 u = x.2 u :=
   AdelicDock.splice_apply_of_ne _ _ _ _ _ hu

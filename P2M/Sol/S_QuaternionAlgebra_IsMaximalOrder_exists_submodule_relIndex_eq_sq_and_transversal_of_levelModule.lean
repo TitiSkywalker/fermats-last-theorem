@@ -194,9 +194,6 @@ def colMap (ℓ : ℕ) (k : Fin 2) : Matrix (Fin 2) (Fin 2) (ZMod ℓ) →ₗ[�
   map_add' A B := by ext i; rfl
   map_smul' n A := by ext i; simp [Matrix.smul_apply]
 
-theorem colMap_apply {ℓ : ℕ} (k : Fin 2) (A : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (i : Fin 2) :
-    colMap ℓ k A i = A i k := rfl
-
 def annCol (ℓ : ℕ) (k : Fin 2) : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) where
   carrier := {A | ∀ i, A i k = 0}
   zero_mem' := fun i => rfl
@@ -204,9 +201,6 @@ def annCol (ℓ : ℕ) (k : Fin 2) : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ
   smul_mem' := fun X A hA i => by
     rw [smul_eq_mul, Matrix.mul_apply]
     exact Finset.sum_eq_zero fun j _ => by rw [hA j, mul_zero]
-
-theorem mem_annCol {ℓ : ℕ} {k : Fin 2} {A : Matrix (Fin 2) (Fin 2) (ZMod ℓ)} : A ∈ annCol ℓ k ↔ ∀ i, A i k = 0 :=
-  Iff.rfl
 
 theorem annCol_ne_bot (ℓ : ℕ) [Fact ℓ.Prime] (k : Fin 2) : annCol ℓ k ≠ ⊥ := by
   rw [Submodule.ne_bot_iff]

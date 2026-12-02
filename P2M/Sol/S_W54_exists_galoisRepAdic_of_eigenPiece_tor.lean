@@ -31,19 +31,6 @@ variable (N : ℕ) [NeZero N] (S : Set ℕ)
   (TM : ModularCurve.HeckeAlg →+* Module.End 𝒪' M)
   (χ : CuspForm.heckeAlgebra N 2 S →+* 𝒪')
 
-def ESOneAt : Prop :=
-  ∃ W : Submodule K (K ⊗[𝒪'] M),
-    Module.finrank K W = 2 ∧
-    ∃ hW : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, ∀ w ∈ W, (ρM σ).baseChange K w ∈ W,
-      (∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (hℓS : ℓ ∉ S), ∀ w ∈ W,
-        (TM (ModularCurve.heckeGen ⟨ℓ, hℓ⟩)).baseChange K w =
-          algebraMap 𝒪' K (χ (CuspForm.heckeAlgebra.T hℓ hℓN hℓS)) • w) ∧
-      (∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (hℓS : ℓ ∉ S),
-        ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-          ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt σ ℓ →
-            LinearMap.trace K W (((ρM σ).baseChange K).restrict (hW σ)) =
-              algebraMap 𝒪' K (χ (CuspForm.heckeAlgebra.T hℓ hℓN hℓS)))
-
 end ESOne
 
 namespace DCut
@@ -417,13 +404,6 @@ def TorLineAt (W : Submodule K (K ⊗[𝒪'] M))
         (∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, A.IsFrobeniusAt σ q →
           ∀ w ∈ W, (ρM σ).baseChange K w - a • w ∈ L)
 
-def NonUnipWitnessAt (W : Submodule K (K ⊗[𝒪'] M))
-    (ρM : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* Module.End 𝒪' M) (q : ℕ) : Prop :=
-  ∃ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime q ∧
-    ∃ σ ∈ A.inertiaSubgroupIn ℚ, ∃ w ∈ W,
-      (ρM σ).baseChange K ((ρM σ).baseChange K w)
-        - (2 : K) • (ρM σ).baseChange K w + w ≠ 0
-
 end LocPredicates
 p2m_reactivate "P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_tor.GAlgTorSol.DCut"
 
@@ -531,34 +511,6 @@ theorem charpoly_restrictRep_of_torLine (hW2 : Module.finrank K W = 2) {q : ℕ}
     rw [h1, h2, map_neg, neg_mul, sub_neg_eq_add]
     simp [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow]
 
-theorem baseChange_sq_sub_eq_zero_of_charpoly
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (h : LinearMap.charpoly (restrictRep K W ρM hW σ) = (X - 1) ^ 2)
-    (w : K ⊗[𝒪'] M) (hw : w ∈ W) :
-    (ρM σ).baseChange K ((ρM σ).baseChange K w) - (2 : K) • (ρM σ).baseChange K w + w = 0 := by
-
-  have hK : LinearMap.charpoly (planeEnd K W ρM hW σ) = (X - 1) ^ 2 := by
-    rw [← charpoly_restrictRep_map K W ρM hW σ, h]
-    simp [Polynomial.map_sub, Polynomial.map_pow]
-
-  have hCH : (planeEnd K W ρM hW σ - 1) ^ 2 = 0 := by
-    have := LinearMap.aeval_self_charpoly (planeEnd K W ρM hW σ)
-    rw [hK] at this
-    simpa [map_pow, map_sub, aeval_X, map_one] using this
-
-  set g := planeEnd K W ρM hW σ with hg
-  have hv : (g - 1) ((g - 1) ⟨w, hw⟩) = 0 := by
-    have := LinearMap.congr_fun hCH ⟨w, hw⟩
-    rwa [sq, Module.End.mul_apply, LinearMap.zero_apply] at this
-  have hv2 : g (g ⟨w, hw⟩ - ⟨w, hw⟩) - (g ⟨w, hw⟩ - ⟨w, hw⟩) = 0 := hv
-  rw [map_sub] at hv2
-  have hv3 := congrArg Subtype.val hv2
-  simp only [hg, planeEnd, Submodule.coe_sub, LinearMap.coe_restrict_apply,
-    Submodule.coe_zero] at hv3
-
-  rw [two_smul, ← hv3]
-  abel
-
 end Local
 p2m_reactivate "P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_tor.GAlgTorSol.DCut"
 
@@ -582,14 +534,6 @@ theorem galoisRepOfEigenPiece_charpoly_tor
       LinearMap.charpoly ((galoisRepOfEigenPiece K ρM W hW2 hW hcont).ρ σ) =
         X ^ 2 + C ((q : 𝒪') + 1) * X + C ((q : 𝒪')) :=
   charpoly_restrictRep_of_torLine K W ρM hW hW2 (htor q hq hqp hqN hq2) A hA σ hσ
-
-theorem galoisRepOfEigenPiece_not_isUnipotentOnInertiaAt
-    (hnu : ∀ (q : ℕ) (_ : q.Prime), q ≠ p → q ^ 2 ∣ N → NonUnipWitnessAt K W ρM q)
-    (q : ℕ) (hq : q.Prime) (hqp : q ≠ p) (hq2 : q ^ 2 ∣ N) :
-    ¬ (galoisRepOfEigenPiece K ρM W hW2 hW hcont).IsUnipotentOnInertiaAt q := by
-  intro hU
-  obtain ⟨A, hA, σ, hσI, w, hw, hne⟩ := hnu q hq hqp hq2
-  exact hne (baseChange_sq_sub_eq_zero_of_charpoly K W ρM hW σ (hU A hA σ hσI) w hw)
 
 end Assembly
 p2m_reactivate "P2MW.S_W54_exists_galoisRepAdic_of_eigenPiece_tor.GAlgTorSol.DCut"

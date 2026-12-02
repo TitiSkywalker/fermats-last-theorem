@@ -21,52 +21,6 @@ section Algebra
 
 variable {A : Type*} [CommRing A]
 
-theorem entries_of_commute (g X : Matrix (Fin 2) (Fin 2) A) (h : X * g = g * X) (u : A)
-    (hu : u * ((g 0 0 - g 1 1) ^ 2 + 4 * g 0 1 * g 1 0) = 1) :
-    X 0 1 = u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1)) * g 0 1 ∧
-    X 1 0 = u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1)) * g 1 0 ∧
-    X 0 0 - X 1 1 = u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1)) * (g 0 0 - g 1 1) := by
-  have e00 := congr_fun (congr_fun h 0) 0
-  have e01 := congr_fun (congr_fun h 0) 1
-  have e10 := congr_fun (congr_fun h 1) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at e00 e01 e10
-  refine ⟨?_, ?_, ?_⟩
-  · linear_combination (-(X 0 1)) * hu + (-(u * (g 0 0 - g 1 1))) * e01
-  · linear_combination (-(X 1 0)) * hu + (u * (g 0 0 - g 1 1)) * e10 +
-      (-(4 * u * g 1 0)) * e00
-  · linear_combination (-(X 0 0 - X 1 1)) * hu + (4 * u * g 1 0) * e01
-
-theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : AutomorphicForm.IsRegularSemisimple γ)
-    {s t : GL (Fin 2) A} (hs : s ∈ Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)))
-    (ht : t ∈ Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) : s * t = t * s := by
-  rw [Subgroup.mem_centralizer_singleton_iff] at hs ht
-  obtain ⟨u, hu⟩ := IsUnit.exists_left_inv hγ
-  set g : Matrix (Fin 2) (Fin 2) A := (γ : Matrix (Fin 2) (Fin 2) A) with hg
-  have hu' : u * ((g 0 0 - g 1 1) ^ 2 + 4 * g 0 1 * g 1 0) = 1 := by
-    rw [Matrix.trace_fin_two, Matrix.det_fin_two] at hu
-    linear_combination hu
-  have hsX : (s : Matrix (Fin 2) (Fin 2) A) * g = g * s := by
-    simpa [hg] using congrArg Units.val hs
-  have htX : (t : Matrix (Fin 2) (Fin 2) A) * g = g * t := by
-    simpa [hg] using congrArg Units.val ht
-  obtain ⟨a1, a2, a3⟩ := entries_of_commute g s hsX u hu'
-  obtain ⟨b1, b2, b3⟩ := entries_of_commute g t htX u hu'
-  set X : Matrix (Fin 2) (Fin 2) A := (s : Matrix (Fin 2) (Fin 2) A)
-  set Y : Matrix (Fin 2) (Fin 2) A := (t : Matrix (Fin 2) (Fin 2) A)
-  set p := u * (4 * g 1 0 * X 0 1 + (g 0 0 - g 1 1) * (X 0 0 - X 1 1))
-  set q := u * (4 * g 1 0 * Y 0 1 + (g 0 0 - g 1 1) * (Y 0 0 - Y 1 1))
-  apply Units.ext
-  change X * Y = Y * X
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp only [Matrix.mul_apply, Fin.sum_univ_two, Fin.zero_eta,
-    Fin.mk_one]
-  · linear_combination (Y 1 0) * a1 + (p * g 0 1) * b2 - (X 1 0) * b1 - (q * g 0 1) * a2
-  · linear_combination (X 0 0 - X 1 1) * b1 + (q * g 0 1) * a3 - (Y 0 0 - Y 1 1) * a1 -
-      (p * g 0 1) * b3
-  · linear_combination (Y 0 0 - Y 1 1) * a2 + (p * g 1 0) * b3 - (X 0 0 - X 1 1) * b2 -
-      (q * g 1 0) * a3
-  · linear_combination (Y 0 1) * a2 + (p * g 1 0) * b1 - (X 0 1) * b2 - (q * g 1 0) * a1
-
 theorem isRegularSemisimple_map {B : Type*} [CommRing B] (f : A →+* B) {γ : GL (Fin 2) A}
     (hγ : AutomorphicForm.IsRegularSemisimple γ) :
     AutomorphicForm.IsRegularSemisimple (Matrix.GeneralLinearGroup.map (n := Fin 2) f γ) := by
@@ -136,34 +90,6 @@ theorem sigmaGL_iterate_inv (k : ℕ) (x : GL (Fin 2) (L ⊗[K] A)) :
   | zero => rfl
   | succ k ih => simp only [Function.iterate_succ_apply', ih, map_inv]
 
-theorem twistedCentralizer_le_centralizer_normString (hσ : σ ^ Module.finrank K L = 1)
-    (δ : GL (Fin 2) (L ⊗[K] A)) :
-    AutomorphicForm.twistedCentralizer K L A σ δ ≤
-      Subgroup.centralizer ({AutomorphicForm.normString K L A σ δ} : Set (GL (Fin 2) (L ⊗[K] A))) := by
-  intro t ht
-  set s := AutomorphicForm.sigmaGL K L A σ with hs
-  have htδ : t * δ = δ * s t := by
-    have h := (AutomorphicForm.mem_sigmaCentralizer_iff).1 ht
-    rw [← hs] at h
-    exact mul_inv_eq_iff_eq_mul.1 h
-  have hmul : ∀ (k : ℕ) (x y : GL (Fin 2) (L ⊗[K] A)), s^[k] (x * y) = s^[k] x * s^[k] y :=
-    fun k x y => sigmaGL_iterate_mul K L A σ k x y
-  have hP : ∀ k : ℕ, t * ((List.range k).map fun i => s^[i] δ).prod =
-      ((List.range k).map fun i => s^[i] δ).prod * s^[k] t := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-        rw [List.range_succ, List.map_append, List.prod_append, List.map_singleton,
-          List.prod_singleton, ← mul_assoc, ih, mul_assoc, mul_assoc]
-        congr 1
-        have h1 : s^[k] t * s^[k] δ = s^[k] (t * δ) := (hmul k t δ).symm
-        rw [h1, htδ, hmul, ← Function.iterate_succ_apply s k t]
-  rw [Subgroup.mem_centralizer_singleton_iff]
-  have h := hP (Module.finrank K L)
-  rw [sigmaGL_iterate_finrank K L A σ hσ] at h
-  exact h
-
 def pnorm (k : ℕ) (y : GL (Fin 2) (L ⊗[K] A)) : GL (Fin 2) (L ⊗[K] A) :=
   ((List.range k).map fun i => (AutomorphicForm.sigmaGL K L A σ)^[i] y).prod
 
@@ -212,14 +138,6 @@ theorem t2Space_GL [T2Space A] : T2Space (GL (Fin 2) A) := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) A) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → A))
   exact Units.isEmbedding_embedProduct.t2Space
 
-theorem secondCountableTopology_GL [SecondCountableTopology A] :
-    SecondCountableTopology (GL (Fin 2) A) := by
-  haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) A) :=
-    inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → A))
-  haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) A)ᵐᵒᵖ :=
-    MulOpposite.opHomeomorph.symm.isInducing.secondCountableTopology
-  exact Units.isEmbedding_embedProduct.isInducing.secondCountableTopology
-
 theorem locallyCompactSpace_GL [T2Space A] [LocallyCompactSpace A] :
     LocallyCompactSpace (GL (Fin 2) A) := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) A) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → A))
@@ -233,19 +151,6 @@ section TensorTopology
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A]
-
-theorem secondCountableTopology_tensor [SecondCountableTopology A] :
-    SecondCountableTopology (L ⊗[K] A) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L A
-  let ι := Module.Free.ChooseBasisIndex A (L ⊗[K] A)
-  haveI : Fintype ι := Module.Free.ChooseBasisIndex.fintype A (L ⊗[K] A)
-  let b : Module.Basis ι A (L ⊗[K] A) := Module.Free.chooseBasis A (L ⊗[K] A)
-  let e : (L ⊗[K] A) ≃ₗ[A] (ι → A) := b.equivFun
-  have h1 : Continuous e := IsModuleTopology.continuous_of_linearMap e.toLinearMap
-  have h2 : Continuous e.symm := IsModuleTopology.continuous_of_linearMap e.symm.toLinearMap
-  let eh : (L ⊗[K] A) ≃ₜ (ι → A) :=
-    { toEquiv := e.toEquiv, continuous_toFun := h1, continuous_invFun := h2 }
-  exact eh.isInducing.secondCountableTopology
 
 theorem continuous_sigmaTensor (σ : L ≃ₐ[K] L) : Continuous (AutomorphicForm.sigmaTensor K L A σ) := by
   haveI := AutomorphicForm.isTopologicalRing_tensor K L A
@@ -288,22 +193,6 @@ theorem continuous_normString (σ : L ≃ₐ[K] L) : Continuous (AutomorphicForm
     funext fun y => normString_eq_pnorm K L A σ y
   rw [h]
   exact continuous_pnorm K L A σ _
-
-theorem isClosed_twistedCentralizer [T2Space A] (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] A)) :
-    IsClosed ((AutomorphicForm.twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A))) := by
-  haveI := AutomorphicForm.isTopologicalGroup_tensorGL K L A
-  haveI := AutomorphicForm.t2Space_tensorGL K L A
-  have hc : Continuous fun t : GL (Fin 2) (L ⊗[K] A) =>
-      t * δ * (AutomorphicForm.sigmaGL K L A σ t)⁻¹ :=
-    (continuous_id.mul continuous_const).mul (continuous_sigmaGL K L A σ).inv
-  have : ((AutomorphicForm.twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A))) =
-      (fun t : GL (Fin 2) (L ⊗[K] A) => t * δ * (AutomorphicForm.sigmaGL K L A σ t)⁻¹) ⁻¹' {δ} := by
-    ext t
-    exact AutomorphicForm.mem_sigmaCentralizer_iff
-  rw [this]
-  exact (isClosed_singleton).preimage hc
 
 end TensorTopology
 

@@ -77,10 +77,6 @@ theorem VanBelow.mono {d e : ℕ} (hde : e ≤ d) {F : MvPowerSeries (Fin 2) κ}
 theorem VanBelow.zero_left (F : MvPowerSeries (Fin 2) κ) : VanBelow 0 F := by
   unfold VanBelow; simp
 
-theorem VanBelow.mul_right {d : ℕ} {F : MvPowerSeries (Fin 2) κ} (hF : VanBelow d F) (G : MvPowerSeries (Fin 2) κ) :
-    VanBelow d (F * G) := by
-  simpa using hF.mul (VanBelow.zero_left G)
-
 theorem VanBelow.mul_left {d : ℕ} {F : MvPowerSeries (Fin 2) κ} (G : MvPowerSeries (Fin 2) κ) (hF : VanBelow d F) :
     VanBelow d (G * F) := by
   simpa using (VanBelow.zero_left G).mul hF
@@ -363,8 +359,6 @@ include S
 
 def R₀ (_ : Setup q a ϖ π f u v πK rg x y w) : Subring K := Subring.closure (rg ∪ {x, w})
 
-theorem R₀_def : S.R₀ = Subring.closure (rg ∪ {x, w}) := rfl
-
 theorem πK_mem (m : MvPowerSeries (Fin 2) O) : πK m ∈ S.R₀ :=
   Subring.subset_closure (Or.inl (by rw [S.hrg]; exact ⟨m, rfl⟩))
 
@@ -379,23 +373,11 @@ theorem y_mem : y ∈ S.R₀ := by
 
 theorem c_mem (o : O) : πK (C o) ∈ S.R₀ := S.πK_mem _
 
-theorem πK_C_ϖ_ne_zero : πK (C ϖ) ≠ 0 := S.hϖK
-
 theorem π_mem : π ∈ maximalIdeal O := S.hmax ▸ Ideal.mem_span_singleton_self π
 
 theorem exists_ϖ_eq : ∃ ϖ' : O, ϖ = π * ϖ' := by
   have := S.hϖ; rw [S.hmax, Ideal.mem_span_singleton'] at this
   obtain ⟨c, hc⟩ := this; exact ⟨c, by rw [← hc, mul_comm]⟩
-
-theorem x_ne_zero : x ≠ 0 := by
-  intro h0
-  apply S.πK_C_ϖ_ne_zero
-  rw [← S.hxy, h0, zero_mul]
-
-theorem y_ne_zero : y ≠ 0 := by
-  intro h0
-  apply S.πK_C_ϖ_ne_zero
-  rw [← S.hxy, h0, mul_zero]
 
 def RepAt (_ : Setup q a ϖ π f u v πK rg x y w) (n : ℕ) (r : K) : Prop :=
   ∃ m : MvPowerSeries (Fin 2) O, VanBelow n (bar m) ∧ r * y ^ n = πK m
@@ -589,21 +571,10 @@ theorem isMaximal_𝔫 : S.𝔫.IsMaximal := by
     (RingHom.quotientKerEquivOfSurjective S.resO_surjective).symm.trans (Ideal.quotEquivOfEq S.ker_resO)
   exact MulEquiv.isField (Ideal.Quotient.field (maximalIdeal O)).toIsField e.toMulEquiv
 
-theorem mem_𝔫_iff_of_cR (o : O) : S.cR o ∈ S.𝔫 ↔ o ∈ maximalIdeal O := by
-  rw [← S.ker_resO, RingHom.mem_ker]
-  change _ ↔ Ideal.Quotient.mk S.𝔫 (S.cR o) = 0
-  rw [Ideal.Quotient.eq_zero_iff_mem]
-
 theorem isPrime_𝔫 : S.𝔫.IsPrime := S.isMaximal_𝔫.isPrime
 
 theorem notMem_of_notMem_of_notMem {h h' : S.R₀} (hh : h ∉ S.𝔫) (hh' : h' ∉ S.𝔫) : h * h' ∉ S.𝔫 :=
   fun hm => (S.isPrime_𝔫.mem_or_mem hm).elim hh hh'
-
-theorem ne_zero_of_notMem {h : S.R₀} (hh : h ∉ S.𝔫) : (h : K) ≠ 0 := by
-  intro h0
-  apply hh
-  have : h = 0 := Subtype.ext h0
-  rw [this]; exact Ideal.zero_mem _
 
 scoped instance instIsPrime𝔫 : S.𝔫.IsPrime := S.isPrime_𝔫
 
@@ -630,9 +601,6 @@ theorem isNoetherianRing_N : IsNoetherianRing S.N :=
 theorem toN_mem_maximalIdeal {r : S.R₀} (hr : r ∈ S.𝔫) : S.toN r ∈ maximalIdeal S.N := by
   rw [← Localization.AtPrime.map_eq_maximalIdeal]
   exact Ideal.mem_map_of_mem _ hr
-
-theorem toN_mem_maximalIdeal_iff (r : S.R₀) : S.toN r ∈ maximalIdeal S.N ↔ r ∈ S.𝔫 :=
-  IsLocalization.AtPrime.to_map_mem_maximal_iff S.N S.𝔫 r
 
 theorem isUnit_toN_of_notMem {h : S.R₀} (hh : h ∉ S.𝔫) : IsUnit (S.toN h) :=
   IsLocalization.map_units S.N (⟨h, hh⟩ : S.𝔫.primeCompl)
@@ -741,10 +709,6 @@ theorem maximalIdeal_eq : maximalIdeal S.N = Ideal.span {S.cN π, S.NX, S.NY} :=
     · exact S.toN_mem_maximalIdeal S.X'_mem
     · exact S.toN_mem_maximalIdeal S.Y'_mem
 
-theorem NW_sub_mem_maximalIdeal : S.NW - S.cN a ∈ maximalIdeal S.N := by
-  have : S.NW - S.cN a = S.toN (S.W' - S.cR a) := by rw [map_sub]; rfl
-  rw [this]; exact S.toN_mem_maximalIdeal S.W'_sub_mem
-
 theorem toN_W'_sub_mem_maximalIdeal : S.toN (S.W' - S.cR a) ∈ maximalIdeal S.N :=
   S.toN_mem_maximalIdeal S.W'_sub_mem
 
@@ -779,19 +743,6 @@ theorem exists_sub_cN_mem (g : S.N) : ∃ o : O, g - S.cN o ∈ maximalIdeal S.N
         rw [map_mul, e1]; ring
     _ = Ideal.Quotient.mk J (S.cN (oᵣ * oi)) := by
         rw [e3', e2, ← map_mul, ← map_mul]
-
-theorem NX_ne_zero : S.NX ≠ 0 := by
-  intro h0
-  have h1 : S.toN S.X' = 0 := h0
-  rw [IsLocalization.map_eq_zero_iff S.𝔫.primeCompl] at h1
-  obtain ⟨s, hs⟩ := h1
-  have : (s : S.R₀) = 0 := by
-    apply Subtype.ext
-    apply S.hϖreg
-    have := congrArg (fun z : S.R₀ => (z : K) * y) hs
-    simp only [Subring.coe_mul, coe_X', ZeroMemClass.coe_zero, zero_mul] at this
-    rw [← S.hxy]; linear_combination this
-  exact s.2 (this ▸ Ideal.zero_mem _)
 
 theorem NY_pow_notMem (k : ℕ) : S.NY ^ k ∉ Ideal.span {S.NX} := by
   intro hk
@@ -1114,9 +1065,6 @@ theorem isUnit_yL : IsUnit (yL pr) :=
 omit [IsDiscreteValuationRing O] in
 theorem ι_mem_R₀L (s : pr.Ring) : ιL pr s ∈ R₀L pr :=
   Subring.subset_closure (Or.inl ⟨s, rfl⟩)
-
-omit [IsDiscreteValuationRing O] in
-theorem tL_mem_R₀L : tL pr ∈ R₀L pr := Subring.subset_closure (Or.inr (Or.inl rfl))
 
 omit [IsDiscreteValuationRing O] in
 theorem wL_mem_R₀L : wL pr ∈ R₀L pr := Subring.subset_closure (Or.inr (Or.inr rfl))

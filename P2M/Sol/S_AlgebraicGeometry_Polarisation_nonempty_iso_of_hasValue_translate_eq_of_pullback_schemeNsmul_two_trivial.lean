@@ -41,11 +41,6 @@ theorem pullbackCongr_hom_app {q₁ q₂ : X ⟶ Y} (e : q₁ = q₂) (M : Y.Mod
   subst e
   simp [Scheme.Modules.pullbackCongr]
 
-theorem pullbackCongr_inv_app {q₁ q₂ : X ⟶ Y} (e : q₁ = q₂) (M : Y.Modules) :
-    (Scheme.Modules.pullbackCongr e).inv.app M = eqToHom (by rw [e]) := by
-  subst e
-  simp [Scheme.Modules.pullbackCongr]
-
 theorem pullbackComp_hom_app_eqToHom {r₁ r₂ : X ⟶ Y'} (e : r₁ = r₂) (s : Y' ⟶ Y) (M : Y.Modules) :
     (Scheme.Modules.pullbackComp r₁ s).hom.app M ≫
         eqToHom (show (Scheme.Modules.pullback (r₁ ≫ s)).obj M = (Scheme.Modules.pullback (r₂ ≫ s)).obj M by rw [e]) =

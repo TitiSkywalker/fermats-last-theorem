@@ -129,12 +129,6 @@ theorem continuous_archProdIncl : Continuous (archProdIncl F) := by
   exact continuous_finset_noncommProd _ (fun w (k : ArchIsometryProd F) => rowIsometryInclAt₀ F w (k w))
     (fun w => (continuous_rowIsometryInclAt₀ F w).comp (continuous_apply w)) _
 
-theorem isCompact_iSup_range_rowIsometryInclAt₀ :
-    IsCompact ((⨆ w : InfinitePlace F, (rowIsometryInclAt₀ F w).range : Subgroup (AdelicGL2 (𝓞 F) F)) :
-      Set (AdelicGL2 (𝓞 F) F)) := by
-  rw [← archProdIncl_range, MonoidHom.coe_range]
-  exact isCompact_range (continuous_archProdIncl F)
-
 section FdSemisimple
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
@@ -216,15 +210,6 @@ theorem orbitSpan_le_of_mem {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (h : ψ ∈ o
   rintro _ ⟨k, rfl⟩
   exact archRep_mem_orbitSpan F φ k ψ h
 
-theorem continuous_of_mem_orbitSpan {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) :
-    ∀ ψ ∈ orbitSpan F φ, Continuous ψ := by
-  intro ψ hψ
-  refine Submodule.span_induction ?_ ?_ ?_ ?_ hψ
-  · rintro _ ⟨k, rfl⟩; exact continuous_archRep F hφ k
-  · exact continuous_const
-  · intro a b _ _ ha hb; exact ha.add hb
-  · intro c a _ ha; exact ha.const_smul c
-
 def Ecf : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) where
   carrier := {φ | Continuous φ ∧ FiniteDimensional ℂ (orbitSpan F φ)}
   zero_mem' := by
@@ -255,21 +240,12 @@ def Ecf : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) where
       exact Submodule.smul_mem _ c (mem_orbitSpan_self F a |> archRep_mem_orbitSpan F a k _)
     exact Submodule.finiteDimensional_of_le this
 
-theorem mem_Ecf {φ : AdelicGL2 (𝓞 F) F → ℂ} :
-    φ ∈ Ecf F ↔ Continuous φ ∧ FiniteDimensional ℂ (orbitSpan F φ) := Iff.rfl
-
 theorem archRep_mem_Ecf (k : ArchIsometryProd F) {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : φ ∈ Ecf F) :
     archRep F k φ ∈ Ecf F := by
   refine ⟨continuous_archRep F hφ.1 k, ?_⟩
   haveI := hφ.2
   exact Submodule.finiteDimensional_of_le
     (orbitSpan_le_of_mem F (archRep_mem_orbitSpan F φ k φ (mem_orbitSpan_self F φ)))
-
-theorem orbitSpan_le_Ecf {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : φ ∈ Ecf F) : orbitSpan F φ ≤ Ecf F := by
-  intro ψ hψ
-  refine ⟨continuous_of_mem_orbitSpan F hφ.1 ψ hψ, ?_⟩
-  haveI := hφ.2
-  exact Submodule.finiteDimensional_of_le (orbitSpan_le_of_mem F hψ)
 
 def ρc : Representation ℂ (ArchIsometryProd F) (Ecf F) where
   toFun k := (archRep F k).restrict fun φ hφ => archRep_mem_Ecf F k hφ
@@ -456,12 +432,6 @@ theorem rightTranslate_mem_of_mem_iSup_range' (Z : Submodule ℂ (AdelicGL2 (�
 
 def placeOrbitSpan (w : InfinitePlace F) (φ : AdelicGL2 (𝓞 F) F → ℂ) : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) :=
   Submodule.span ℂ (Set.range fun k : rowIsometrySubgroup₀ w.Completion => rightTranslate F (rowIsometryInclAt₀ F w k) φ)
-
-theorem placeOrbitSpan_mono_of_mem {w : InfinitePlace F} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}
-    (Z : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ))
-    (hZ : ∀ k : rowIsometrySubgroup₀ w.Completion, ∀ z ∈ Z, rightTranslate F (rowIsometryInclAt₀ F w k) z ∈ Z)
-    (hψ : ψ ∈ Z) : placeOrbitSpan F w ψ ≤ Z :=
-  Submodule.span_le.mpr (by rintro _ ⟨k, rfl⟩; exact hZ k ψ hψ)
 
 theorem finiteDimensional_placeOrbitSpan_of_mem_archTypeSubmoduleAt (w : InfinitePlace F) (τ : ArchRepAt F w)
     {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : φ ∈ archTypeSubmoduleAt F w τ) :
@@ -1028,9 +998,6 @@ theorem comp_mul_rowIsometryInclAt₀_mem_archDualCutSubmodule {tys : ArchTypeFa
   · exact fun _ _ hu hw => Submodule.add_mem _ hu hw
 
 def cutDc (tys : ArchTypeFamily F) : Submodule ℂ (Ecf F) := (archDualCutSubmodule F tys).comap (Ecf F).subtype
-
-theorem mem_cutDc {tys : ArchTypeFamily F} {φ : Ecf F} :
-    φ ∈ cutDc F tys ↔ (φ : AdelicGL2 (𝓞 F) F → ℂ) ∈ archDualCutSubmodule F tys := Iff.rfl
 
 theorem cutDc_mem_invtSubmodule (tys : ArchTypeFamily F) : cutDc F tys ∈ (ρc F).invtSubmodule := by
   rw [Representation.mem_invtSubmodule]

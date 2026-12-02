@@ -23,10 +23,6 @@ def restrictAct {V : Type*} [AddCommGroup V] [Module K V] (ρ : B →ₐ[K] Modu
     ext ⟨v, hv⟩
     simp [LinearMap.restrict_apply, Algebra.algebraMap_eq_smul_one]
 
-theorem restrictAct_apply {V : Type*} [AddCommGroup V] [Module K V] (ρ : B →ₐ[K] Module.End K V) (W : Submodule K V)
-    (hW : ∀ (b : B) (v : V), v ∈ W → ρ b v ∈ W) (b : B) (w : W) :
-    ((restrictAct ρ W hW b w : W) : V) = ρ b (w : V) := rfl
-
 theorem exists_mul_sub_one_mem_ker {V : Type*} [AddCommGroup V] [Module K V] [FiniteDimensional K V]
     (ρ : B →ₐ[K] Module.End K V) (b : B) (hb : Function.Bijective (ρ b)) : ∃ c : B, ρ (b * c - 1) = 0 := by
 

@@ -103,10 +103,6 @@ theorem chart_le_inter (s : (stdCoverPullback ι).Idx 0) : pullbackChart ι (ch 
     obtain rfl : j = 0 := Fin.eq_zero j
     exact le_rfl
 
-theorem inter_le_chart' {n : ℕ} (s : (stdCoverPullback ι).Idx n) (k : Fin (n + 1)) :
-    (stdCoverPullback ι).inter s ≤ pullbackChart ι (s.1 k).down :=
-  (stdCoverPullback ι).inter_le s k
-
 variable {ι}
 variable (q d F)
 

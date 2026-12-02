@@ -44,11 +44,6 @@ section ModuleTools
 
 variable {Y : Scheme.{u}}
 
-lemma app_map {N N' : Y.Modules} (φ : N ⟶ N') {W W' : Y.Opens} (i : W' ⟶ W) (n : Γ(N, W)) :
-    φ.app W' (N.presheaf.map i.op n) = N'.presheaf.map i.op (φ.app W n) := by
-  have h := φ.mapPresheaf.naturality i.op
-  exact ConcreteCategory.congr_hom h n
-
 lemma inv_app_hom_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N, W)) :
     e.inv.app W (e.hom.app W n) = n := by
   change (e.hom.app W ≫ e.inv.app W) n = n

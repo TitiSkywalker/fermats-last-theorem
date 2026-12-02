@@ -30,14 +30,6 @@ def ev (ψ : (ihom (Rep.res π P)).obj A) : P →+ A := LinearMap.toAddMonoidHom
 lemma ev_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ + ψ') x = ev π ψ x + ev π ψ' x := rfl
 lemma ev_sub (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ - ψ') x = ev π ψ x - ev π ψ' x := rfl
 
-noncomputable def cob (ψ : (ihom (Rep.res π P)).obj A) (h : H) : P →+ A := ev π ((d₀₁ ((ihom (Rep.res π P)).obj A)).hom ψ h)
-
-lemma cob_apply (ψ : (ihom (Rep.res π P)).obj A) (h : H) (x : P) :
-    cob π ψ h x = A.ρ h (ev π ψ (P.ρ (π h⁻¹) x)) - ev π ψ x := by
-  change ev π (((ihom (Rep.res π P)).obj A).ρ h ψ - ψ) x = _
-  rw [ev_sub]
-  congr 1
-
 lemma ρ_ρ_inv {V : Rep.{0} k D} (d : D) (v : V) : V.ρ d (V.ρ d⁻¹ v) = v := by
   rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
 
@@ -74,39 +66,9 @@ lemma exists_forall_κ_eq (c : P →+ A) (hc : ∀ x : R, c (f.hom x) = 0) : ∃
   obtain ⟨m, hm, -⟩ := hκ cB
   exact ⟨m, fun x => by rw [hm]; exact hker _ _ (hs _)⟩
 
-include hιeq in
-lemma cob_apply_f (φ : R ⟶ X) (ψ : (ihom (Rep.res π P)).obj A)
-    (hψ : ∀ x : R, ev π ψ (f.hom x) = ι (φ.hom x)) (h : H) (x : R) : cob π ψ h (f.hom x) = 0 := by
-  rw [cob_apply, ← Rep.hom_comm_apply f, hψ, hψ, Rep.hom_comm_apply φ, ← hιeq, map_inv, ρ_ρ_inv, sub_self]
-
 include hκeq in
 lemma κ_ρ (h : H) (b : B) (m : M) : κ b (M.ρ h m) = A.ρ h (κ (B.ρ (π h⁻¹) b) m) := by
   rw [← hκeq, map_inv, ρ_ρ_inv]
-
-noncomputable def nOf (ψ : (ihom (Rep.res π P)).obj A) (h : H) : M := by
-  classical
-  exact if hex : ∃ m : M, ∀ x : P, κ (g.hom x) m = cob π ψ h x then hex.choose else 0
-
-include hfg hg hκ hιeq in
-lemma κ_nOf (φ : R ⟶ X) (ψ : (ihom (Rep.res π P)).obj A) (hψ : ∀ x : R, ev π ψ (f.hom x) = ι (φ.hom x)) (h : H) (x : P) :
-    κ (g.hom x) (nOf π g κ ψ h) = cob π ψ h x := by
-  classical
-  have hex : ∃ m : M, ∀ x : P, κ (g.hom x) m = cob π ψ h x :=
-    exists_forall_κ_eq f g κ hfg hg hκ (cob π ψ h) (cob_apply_f π f ι hιeq φ ψ hψ h)
-  simp only [nOf, dif_pos hex]
-  exact hex.choose_spec x
-
-include hg hκ hκeq in
-lemma mem_cocycles₁_of_forall_κ (ψ : (ihom (Rep.res π P)).obj A) (n : H → M)
-    (hn : ∀ (h : H) (x : P), κ (g.hom x) (n h) = cob π ψ h x) : n ∈ cocycles₁ M := by
-  rw [mem_cocycles₁_iff]
-  intro h₁ h₂
-  apply κ_inj κ hκ
-  intro b
-  obtain ⟨x, rfl⟩ := hg b
-  rw [map_add, hn, κ_ρ π κ hκeq, ← Rep.hom_comm_apply g, hn, hn]
-  simp only [cob_apply, map_mul, mul_inv_rev, Module.End.mul_apply, map_sub]
-  abel
 
 end hyps
 
@@ -142,9 +104,6 @@ noncomputable scoped instance divisibleBy_additive_units : DivisibleBy (Additive
 scoped instance moduleInjective_additive_units : Module.Injective ℤ (Additive (AlgebraicClosure ℚ)ˣ) :=
   (Module.Baer.of_divisible _).injective
 
-theorem hsmul_int_eq_zsmul {V : Type} [AddCommGroup V] (h : Module ℤ V) (n : ℤ) (x : V) :
-    @HSMul.hSMul ℤ V V (@instHSMul ℤ V h.toSMul) n x = n • x := int_smul_eq_zsmul h n x
-
 theorem map_int_smul' {V W : Type} [AddCommGroup V] [AddCommGroup W] {mV : Module ℤ V} {mW : Module ℤ W}
     (ψ : V →+ W) (c : ℤ) (x : V) :
     ψ (@HSMul.hSMul ℤ V V (@instHSMul ℤ V ((@Module.toDistribMulAction ℤ V _ _ mV).toDistribSMul.toSMul)) c x) =
@@ -155,18 +114,9 @@ theorem map_int_smul' {V W : Type} [AddCommGroup V] [AddCommGroup W] {mV : Modul
   subst e2
   exact map_zsmul ψ c x
 
-theorem exists_extension {M N Q : Type} [AddCommGroup M] [AddCommGroup N] [AddCommGroup Q] [Module.Injective ℤ Q]
-    (f : M →+ N) (hf : Function.Injective f) (χ : M →+ Q) : ∃ ψ : N →+ Q, ∀ x, ψ (f x) = χ x := by
-  obtain ⟨h, hh⟩ := Module.Injective.out (R := ℤ) (Q := Q) f.toIntLinearMap hf χ.toIntLinearMap
-  exact ⟨h.toAddMonoidHom, hh⟩
-
 def liftHom {k : Type} [CommRing k] {H D : Type} [Group H] [Group D] (π : H →* D) (P : Rep.{0} k D) (A : Rep.{0} k H)
     (ψa : P →+ A) (hs : ∀ (c : k) (x : P), ψa (c • x) = c • ψa x) : (ihom (Rep.res π P)).obj A :=
   { toFun := fun x => ψa x, map_add' := fun x y => ψa.map_add x y, map_smul' := fun c x => hs c x }
-
-theorem ev_liftHom {k : Type} [CommRing k] {H D : Type} [Group H] [Group D] (π : H →* D) (P : Rep.{0} k D) (A : Rep.{0} k H)
-    (ψa : P →+ A) (hs : ∀ (c : k) (x : P), ψa (c • x) = c • ψa x) (x : P) :
-    LB1EX.ev π (liftHom π P A ψa hs) x = ψa x := rfl
 
 end LB1
 p2m_reactivate "P2MW.S_NumberField_SUnits_locRes2S_isGlobalBridge2_apply_eq_of_finite.LB1"

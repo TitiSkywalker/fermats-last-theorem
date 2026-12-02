@@ -168,18 +168,8 @@ theorem det_conjElemN_val (m : ℕ) [NeZero m] (γ : SL(2, ℤ)) :
   field_simp
   linear_combination hdet
 
-open scoped MatrixGroups ModularForm in
-theorem σ_conjElemN_apply (m : ℕ) [NeZero m] (γ : SL(2, ℤ)) (z : ℂ) :
-    UpperHalfPlane.σ (ModularCurve.FullLevel.conjElemN m γ) z = z := by
-  rw [UpperHalfPlane.σ, if_pos (by rw [det_conjElemN_val]; exact one_pos)]
-  rfl
-
 open scoped MatrixGroups in
 theorem inv_apply_11 (γ : SL(2, ℤ)) : (γ⁻¹ : SL(2, ℤ)) 1 1 = γ 0 0 := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
-
-open scoped MatrixGroups in
-theorem inv_apply_10 (γ : SL(2, ℤ)) : (γ⁻¹ : SL(2, ℤ)) 1 0 = -γ 1 0 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
 
 end H1Curve
@@ -187,37 +177,6 @@ end H1Curve
 namespace H2G
 
 p2m_open "Polynomial AlgebraicGeometry.Polynomial"
-
-theorem coeffMap_C {R S : Type} [Field R] [Field S] (f : R →+* S) (a : R) :
-    ModularCurve.coeffMap f (HahnSeries.C a) = HahnSeries.C (f a) := by
-  rw [HahnSeries.C_apply, HahnSeries.C_apply, ModularCurve.coeffMap_single]
-
-theorem natDegree_le_and_coeff {T : Type} [CommRing T] {W : WeierstrassCurve T} {p k : ℕ} {h : T[X]}
-    (hh : ModularCurve.IsGamma0PowAt W p k h) :
-    h.natDegree ≤ ModularCurve.gamma0PowDeg p k ∧ h.coeff (ModularCurve.gamma0PowDeg p k) = 1 := by
-  by_cases hpk : p ^ k = 2
-  · rw [ModularCurve.isGamma0PowAt_of_pow_eq_two _ hpk] at hh
-    simp only [ModularCurve.gamma0PowDeg, hpk, if_true]
-    exact ⟨hh.natDegree_le, hh.coeff_eq_one⟩
-  · rw [ModularCurve.isGamma0PowAt_of_pow_ne_two _ hpk] at hh
-    simp only [ModularCurve.gamma0PowDeg, hpk, if_false]
-    exact ⟨hh.natDegree_le, hh.coeff_eq_one⟩
-
-theorem coeff_kernelVariableChangeDeg {T : Type} [CommRing T] (C : WeierstrassCurve.VariableChange T) (d : ℕ) (P : T[X])
-    (j : ℕ) :
-    (ModularCurve.kernelVariableChangeDeg C d P).coeff j =
-      ((C.u⁻¹ : Tˣ) : T) ^ (2 * d) * ((P.comp (X + Polynomial.C C.r)).coeff j * (((C.u : Tˣ) : T) ^ 2) ^ j) := by
-  have hc : Polynomial.C (((C.u : Tˣ) : T) ^ 2) * X + Polynomial.C C.r =
-      (X + Polynomial.C C.r).comp (Polynomial.C (((C.u : Tˣ) : T) ^ 2) * X) := by
-    rw [add_comp, X_comp, C_comp]
-  rw [ModularCurve.kernelVariableChangeDeg, coeff_C_mul, ← Polynomial.C_pow, hc, ← comp_assoc, comp_C_mul_X_coeff]
-
-theorem prod_X_sub_C_comp_X_add_C {T : Type} [CommRing T] {ι' : Type} (s : Finset ι') (x : ι' → T) (b : T) :
-    (∏ a ∈ s, (X - Polynomial.C (x a))).comp (X + Polynomial.C b) = ∏ a ∈ s, (X - Polynomial.C (x a - b)) := by
-  rw [Polynomial.prod_comp]
-  refine Finset.prod_congr rfl fun a _ => ?_
-  rw [sub_comp, X_comp, C_comp, map_sub]
-  ring
 
 end H2G
 

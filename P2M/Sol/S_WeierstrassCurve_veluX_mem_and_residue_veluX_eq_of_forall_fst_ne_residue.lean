@@ -29,19 +29,6 @@ theorem exists_eq_some_of_ne_zero {P : W.toAffine.Point} (hP : P ≠ 0) :
   · exact absurd rfl hP
   · exact ⟨x, y, h, rfl⟩
 
-theorem eq_or_eq_neg_of_fst_eq {x y y' : F} (h : W.toAffine.Nonsingular x y)
-    (h' : W.toAffine.Nonsingular x y') :
-    Affine.Point.some x y' h' = Affine.Point.some x y h ∨
-      Affine.Point.some x y' h' = -Affine.Point.some x y h := by
-  by_cases hy : y' = W.toAffine.negY x y
-  · right
-    rw [Affine.Point.neg_some]
-    simp only [hy]
-  · left
-    have := Affine.Y_eq_of_Y_ne h'.left h.left rfl hy
-    subst this
-    rfl
-
 variable (W)
 
 theorem injOn_coordsOrZero_nsmul (Q : W.toAffine.Point) (n : ℕ)

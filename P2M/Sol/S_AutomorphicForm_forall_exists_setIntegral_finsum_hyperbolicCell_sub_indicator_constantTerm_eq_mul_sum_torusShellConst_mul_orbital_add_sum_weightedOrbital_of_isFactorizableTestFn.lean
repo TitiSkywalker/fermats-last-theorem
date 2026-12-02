@@ -143,39 +143,6 @@ end AutomorphicForm.ReduceEX4
 p2m_reactivate "P2MW.S_AutomorphicForm_forall_exists_setIntegral_finsum_hyperbolicCell_sub_indicator_constantTerm_eq_mul_sum_torusShellConst_mul_orbital_add_sum_weightedOrbital_of_isFactorizableTestFn.AutomorphicForm P2MW.S_AutomorphicForm_forall_exists_setIntegral_finsum_hyperbolicCell_sub_indicator_constantTerm_eq_mul_sum_torusShellConst_mul_orbital_add_sum_weightedOrbital_of_isFactorizableTestFn.AutomorphicForm.ReduceEX4"
 p2m_reactivate "P2MW.S_AutomorphicForm_forall_exists_setIntegral_finsum_hyperbolicCell_sub_indicator_constantTerm_eq_mul_sum_torusShellConst_mul_orbital_add_sum_weightedOrbital_of_isFactorizableTestFn.AutomorphicForm"
 
-theorem C1p_kappa_nonneg_aux {X : Type*} [MeasurableSpace X] (μ : MeasureTheory.Measure X) (f : X → ℂ) (κ B : ℝ)
-    (h1 : ∫⁻ x, ‖f x‖ₑ ∂μ = ENNReal.ofReal (κ * |B|)) (h2 : ∫ x, f x ∂μ = ((κ * B : ℝ) : ℂ)) (hB : B ≠ 0) :
-    0 ≤ κ := by
-  by_contra hκ
-  push_neg at hκ
-  have hBpos : 0 < |B| := abs_pos.2 hB
-  have hle : κ * |B| ≤ 0 := by nlinarith
-  have h0 : ∫⁻ x, ‖f x‖ₑ ∂μ = 0 := by rw [h1, ENNReal.ofReal_of_nonpos hle]
-  have hint : ∫ x, f x ∂μ = 0 := by
-    have := enorm_integral_le_lintegral_enorm f (μ := μ)
-    rw [h0, nonpos_iff_eq_zero, enorm_eq_zero] at this
-    exact this
-  rw [hint, eq_comm, Complex.ofReal_eq_zero, mul_eq_zero] at h2
-  rcases h2 with h | h
-  · exact (lt_irrefl (0 : ℝ)) (h ▸ hκ)
-  · exact hB h
-
-theorem C1p_exists_R (a b P : ℝ) : ∃ R : ℝ, P ≤ Real.exp (2 * R) ∧ 2 * R - a - b ≠ 0 := by
-  refine ⟨Real.log (max P 1) / 2 + |a| + |b| + 1, ?_, ?_⟩
-  · have hmax : 0 < max P 1 := lt_of_lt_of_le one_pos (le_max_right P 1)
-    have hlog : 0 ≤ Real.log (max P 1) := Real.log_nonneg (le_max_right P 1)
-    calc P ≤ max P 1 := le_max_left _ _
-      _ = Real.exp (Real.log (max P 1)) := (Real.exp_log hmax).symm
-      _ ≤ Real.exp (2 * (Real.log (max P 1) / 2 + |a| + |b| + 1)) :=
-          Real.exp_le_exp.2 (by nlinarith [abs_nonneg a, abs_nonneg b])
-  · have hlog : 0 ≤ Real.log (max P 1) := Real.log_nonneg (le_max_right P 1)
-    have ha := le_abs_self a
-    have hb := le_abs_self b
-    have ha' := abs_nonneg a
-    have hb' := abs_nonneg b
-    intro h
-    linarith
-
 open MeasureTheory NumberField NumberField.AdelicLevel NumberField.AdelicBox NumberField.AdelicHaar
 open IsDedekindDomain
 open scoped TensorProduct Pointwise ComplexConjugate

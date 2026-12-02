@@ -114,20 +114,6 @@ section Kernel
 variable {B : Type} [CommRing B] [Algebra 𝒪 B]
 variable (γ h : GL (Fin 2) K) (hγh : γ * h = 1) (x : PrimeSpectrum B)
 
-omit hγh in
-
-theorem ext_one_tmul {C : Type} [CommRing C] [Algebra 𝒪 C] {M : FullLattice 𝒪 K} {P : Type} [AddCommGroup P] [Module C P]
-    (u u' : latticeBaseChange 𝒪 K C M →ₗ[C] P) (huu' : ∀ v : ↥M.1, u ((1 : C) ⊗ₜ[𝒪] v) = u' ((1 : C) ⊗ₜ[𝒪] v)) : u = u' := by
-  apply LinearMap.ext
-  intro z
-  induction z using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero]
-  | add a b ha hb => rw [map_add, map_add, ha, hb]
-  | tmul c v =>
-    have hc : (c ⊗ₜ[𝒪] v : latticeBaseChange 𝒪 K C M) = c • ((1 : C) ⊗ₜ[𝒪] v) := by
-      rw [smul_tmul', smul_eq_mul, mul_one]
-    rw [hc, map_smul, map_smul, huu']
-
 include hγh in
 
 theorem ker_transfer (L L' : FullLattice 𝒪 K) (hL' : L' = FullLattice.act h L)

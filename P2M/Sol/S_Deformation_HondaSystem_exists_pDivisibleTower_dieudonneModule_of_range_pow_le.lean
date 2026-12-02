@@ -32,10 +32,6 @@ section Transport
 variable {A : Type v} {B : Type w} [CommRing A] [CommRing B]
   [Bialgebra (ZMod p) A] [Bialgebra (ZMod p) B]
 
-theorem coe_ofBijective_eq (e : A →ₐc[ZMod p] B) (he : Bijective e) :
-    ((BialgEquiv.ofBijective e he : A ≃ₐc[ZMod p] B) : A →ₐc[ZMod p] B) = e :=
-  BialgHom.ext fun _ => rfl
-
 theorem symm_comp_eq_id (e : A →ₐc[ZMod p] B) (he : Bijective e) :
     ((BialgEquiv.ofBijective e he).symm : B →ₐc[ZMod p] A).comp e = BialgHom.id (ZMod p) A :=
   BialgHom.ext fun x => (BialgEquiv.ofBijective e he).symm_apply_apply x

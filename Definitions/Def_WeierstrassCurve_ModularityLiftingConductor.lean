@@ -20,14 +20,6 @@ namespace IsModularModelOfExactConductorLevel
 
 end IsModularModelOfExactConductorLevel
 
-abbrev ModularityLiftingAtConductor (p : ℕ) : Prop :=
-  Mlc1ModularityLiftingAtConductor p
-
-def ModularityLiftingAtConductorOrdinary (p : ℕ) : Prop :=
-  ∀ W : WeierstrassCurve ℤ, W.Δ ≠ 0 → W.IsSemistableModel → W.ModRepIsIrreducible p →
-    (¬ W.IsGoodPrimeFor p ∨ ¬ (p : ℤ) ∣ W.apOfModel p) →
-    W.IsResiduallyModular p → W.IsModularModelOfExactConductorLevel
-
 end WeierstrassCurve
 
 namespace FreyPackage

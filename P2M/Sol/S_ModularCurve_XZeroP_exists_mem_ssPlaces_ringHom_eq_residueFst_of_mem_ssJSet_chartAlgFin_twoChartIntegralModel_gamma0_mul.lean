@@ -286,13 +286,6 @@ theorem isRational_place_modularFunctionFieldC
 
 end FF
 
-theorem mem_of_isIntegral_of_forall_algebraMap_mem {R K : Type*} [CommRing R] [Field K] [Algebra R K]
-    (W : ValuationSubring K) (hR : ∀ r : R, algebraMap R K r ∈ W) {x : K} (hx : IsIntegral R x) : x ∈ W := by
-  let φ : R →+* ↥W := (algebraMap R K).codRestrict W hR
-  have hx' : IsIntegral ↥W x := hx.map_of_comp_eq φ (RingHom.id K) (by ext r; rfl)
-  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hx'
-  rw [← hy]; exact y.2
-
 theorem mem_nonunits_iff' {F : Type*} [Field F] (A : ValuationSubring F) (x : F) :
     x ∈ A.nonunits ↔ x ∈ A ∧ (x = 0 ∨ x⁻¹ ∉ A) := by
   rw [ValuationSubring.mem_nonunits_iff]

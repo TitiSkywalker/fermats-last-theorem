@@ -364,16 +364,6 @@ theorem dense_of_forall_ringKrullDim_le_one {X : Scheme.{u}} (V : X.Opens)
   obtain ⟨ξ, hξx, hξ⟩ := exists_specializes_ringKrullDim_stalk_le_one x
   exact ⟨ξ, hξx.mem_open hO hx, hV ξ hξ⟩
 
-theorem dense_inf_preimage_of_dense {R : Type u} [CommRing R] {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) [UniversallyOpen t] (V : T.Opens) (hV : Dense (V : Set T)) :
-    Dense ((((pullback.fst t t) ⁻¹ᵁ V ⊓ (pullback.snd t t) ⁻¹ᵁ V : (pullback t t).Opens)) : Set ↑(pullback t t)) := by
-  have h1 : Dense (((pullback.fst t t) ⁻¹ᵁ V : (pullback t t).Opens) : Set ↑(pullback t t)) :=
-    hV.preimage (Scheme.Hom.isOpenMap (pullback.fst t t))
-  have h2 : Dense (((pullback.snd t t) ⁻¹ᵁ V : (pullback t t).Opens) : Set ↑(pullback t t)) :=
-    hV.preimage (Scheme.Hom.isOpenMap (pullback.snd t t))
-  rw [TopologicalSpace.Opens.coe_inf]
-  exact h1.inter_of_isOpen_left h2 ((pullback.fst t t) ⁻¹ᵁ V).2
-
 end GoodReductionJacobian.RelativeGroupLaw.WeilExtField.DIAG
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one.GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one.GoodReductionJacobian.RelativeGroupLaw P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one.GoodReductionJacobian.RelativeGroupLaw.WeilExtField P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one.GoodReductionJacobian.RelativeGroupLaw.WeilExtField.DIAG"
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one.GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one.GoodReductionJacobian.RelativeGroupLaw P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_opens_diagonal_difference_extension_of_forall_ringKrullDim_le_one.GoodReductionJacobian.RelativeGroupLaw.WeilExtField"

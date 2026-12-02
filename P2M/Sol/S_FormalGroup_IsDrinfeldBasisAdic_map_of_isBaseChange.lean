@@ -65,44 +65,6 @@ theorem evalNSMul_mem {T : Type*} [CommRing T] (I : Ideal T) [IsAdicComplete I T
   | zero => rw [FormalGroup.evalNSMul_zero]; exact I.zero_mem
   | succ n ih => rw [FormalGroup.evalNSMul_succ]; exact eval_mem I F _ _ ih hx
 
-theorem linCombAdic_mem {T : Type*} [CommRing T] (I : Ideal T) [IsAdicComplete I T] (F : FormalGroup T)
-    (x₀ x₁ : T) (hx₀ : x₀ ∈ I) (hx₁ : x₁ ∈ I) (a b : ℕ) :
-    F.linCombAdic I x₀ x₁ a b ∈ I := by
-  unfold FormalGroup.linCombAdic FormalGroup.linComb
-  exact eval_mem I F _ _ (evalNSMul_mem I F a x₀ hx₀) (evalNSMul_mem I F b x₁ hx₁)
-
-theorem coeff_one_mul_X {T : Type*} [CommRing T] (p : PowerSeries T) :
-    PowerSeries.coeff 1 (p * PowerSeries.X) = PowerSeries.coeff 0 p := by
-  simpa using PowerSeries.coeff_succ_mul_X 0 p
-
-theorem coeff_mul_prod_mem {T : Type*} [CommRing T] (I : Ideal T) {ι : Type*} (s : Finset ι) (c : ι → T)
-    (hc : ∀ i ∈ s, c i ∈ I) (u : PowerSeries T) :
-    PowerSeries.coeff 0 (u * ∏ i ∈ s, (PowerSeries.X - PowerSeries.C (c i))) ∈ I ^ s.card ∧
-    PowerSeries.coeff 1 (u * ∏ i ∈ s, (PowerSeries.X - PowerSeries.C (c i))) ∈ I ^ (s.card - 1) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s his ih =>
-    have hci : c i ∈ I := hc i (Finset.mem_insert_self i s)
-    have hcs : ∀ j ∈ s, c j ∈ I := fun j hj => hc j (Finset.mem_insert_of_mem hj)
-    obtain ⟨h0, h1⟩ := ih hcs
-    rw [Finset.prod_insert his, Finset.card_insert_of_notMem his]
-    have hrw : u * ((PowerSeries.X - PowerSeries.C (c i)) * ∏ j ∈ s, (PowerSeries.X - PowerSeries.C (c j)))
-        = (u * ∏ j ∈ s, (PowerSeries.X - PowerSeries.C (c j))) * PowerSeries.X
-          - (u * ∏ j ∈ s, (PowerSeries.X - PowerSeries.C (c j))) * PowerSeries.C (c i) := by ring
-    rw [hrw]
-    constructor
-    · rw [map_sub, PowerSeries.coeff_zero_mul_X, PowerSeries.coeff_mul_C, zero_sub, pow_succ]
-      exact Submodule.neg_mem _ (Ideal.mul_mem_mul h0 hci)
-    · rw [map_sub, coeff_one_mul_X, PowerSeries.coeff_mul_C, Nat.add_sub_cancel]
-      refine (I ^ s.card).sub_mem ?_ ?_
-      · exact h0
-      · have hmul : PowerSeries.coeff 1 (u * ∏ j ∈ s, (PowerSeries.X - PowerSeries.C (c j))) * c i
-            ∈ I ^ (s.card - 1) * I := Ideal.mul_mem_mul h1 hci
-        have hle : I ^ (s.card - 1) * I ≤ I ^ s.card := by
-          rw [← pow_succ]; exact Ideal.pow_le_pow_right (by omega)
-        exact hle hmul
-
 end QuotIsoAux
 
 namespace QuotIsoAux

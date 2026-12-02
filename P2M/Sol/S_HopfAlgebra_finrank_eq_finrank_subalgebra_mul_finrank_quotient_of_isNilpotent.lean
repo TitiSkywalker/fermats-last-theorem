@@ -38,18 +38,9 @@ def εS : ↥S →ₐ[k] k := (Bialgebra.counitAlgHom k H).comp S.val
 
 theorem εS_apply (x : ↥S) : εS S x = Coalgebra.counit (R := k) (x : H) := rfl
 
-theorem εS_surjective : Surjective (εS S) := fun c =>
-  ⟨algebraMap k (↥S) c, by rw [εS_apply, Subalgebra.coe_algebraMap, counit_algebraMap]⟩
-
 def mS : Ideal ↥S := RingHom.ker (εS S)
 
 theorem mem_mS {x : ↥S} : x ∈ mS S ↔ Coalgebra.counit (R := k) (x : H) = 0 := RingHom.mem_ker
-
-theorem mS_ne_top : mS S ≠ ⊤ := by
-  intro h
-  have : (1 : ↥S) ∈ mS S := by rw [h]; exact Submodule.mem_top
-  rw [mem_mS, OneMemClass.coe_one, Bialgebra.counit_one] at this
-  exact one_ne_zero this
 
 theorem map_mS_eq :
     (mS S).map (algebraMap (↥S) H) =
@@ -81,10 +72,6 @@ theorem isLocalRing_S : IsLocalRing ↥S := by
       (isUnit_iff_ne_zero.2 hx).map _
     have := hn.isUnit_add_left_of_commute hu (Commute.all _ _)
     rwa [add_sub_cancel] at this
-
-theorem finrank_quotient_mS : Module.finrank k (↥S ⧸ mS S) = 1 :=
-  (Ideal.quotientKerAlgEquivOfSurjective (εS_surjective S)).toLinearEquiv.finrank_eq.trans
-    (Module.finrank_self k)
 
 theorem finrank_quotient_eq_card {ι : Type*} [Fintype ι] (b : Module.Basis ι (↥S) H) :
     Module.finrank k (H ⧸ Ideal.span {x : H | x ∈ S ∧ Coalgebra.counit (R := k) x = 0}) =

@@ -57,9 +57,6 @@ noncomputable def evalTop (U : P.affineOpens) :
     congr 1
     simp
 
-theorem evalTop_apply (U : P.affineOpens) (φ : (internalHom F G).obj U.1) (x : F.obj U.1) :
-    evalTop F G U φ x = φ.1 ⟨U, le_rfl⟩ x := rfl
-
 variable {F G} [IsLocallyNoetherian P]
 
 theorem evalTop_bijective (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)

@@ -55,9 +55,6 @@ theorem cosum_const_mul (c : ℂ) (Φ : ℍ → ℂ) :
     cosum (Γ := Γ) (fun x => c * Φ x) = fun x => c * cosum (Γ := Γ) Φ x := by
   funext x; simp [cosum, Finset.mul_sum]
 
-theorem measurable_smul_SL (γ : SL(2, ℤ)) : Measurable (fun x : ℍ => γ • x) :=
-  (continuous_const_smul γ).measurable
-
 theorem continuous_cosum {Φ : ℍ → ℂ} (hΦ : Continuous Φ) : Continuous (cosum (Γ := Γ) Φ) :=
   continuous_finsetSum _ fun _ _ => hΦ.comp (continuous_const_smul _)
 

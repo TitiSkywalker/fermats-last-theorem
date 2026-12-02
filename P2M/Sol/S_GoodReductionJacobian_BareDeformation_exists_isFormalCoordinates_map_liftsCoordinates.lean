@@ -64,76 +64,6 @@ section Nil
 
 variable {C : Type} [CommRing C]
 
-theorem exists_pow_succ_eq_bot {J : Ideal C} (hJ : IsNilpotent J) : ∃ n : ℕ, J ^ (n + 1) = ⊥ := by
-  obtain ⟨n, hn⟩ := hJ
-  exact ⟨n, by rw [pow_succ, hn, zero_mul]; rfl⟩
-
-theorem isNilpotent_of_mem {J : Ideal C} (hJ : IsNilpotent J) {x : C} (hx : x ∈ J) : IsNilpotent x := by
-  obtain ⟨n, hn⟩ := hJ
-  refine ⟨n, ?_⟩
-  have : x ^ n ∈ J ^ n := Ideal.pow_mem_pow hx n
-  rw [hn] at this
-  exact (Submodule.mem_bot C).1 this
-
-theorem isNilpotent_span_range {n : ℕ} (s : Fin n → C) (hs : ∀ i, IsNilpotent (s i)) :
-    IsNilpotent (Ideal.span (Set.range s)) := by
-  classical
-  have hle : Ideal.span (Set.range s) ≤ (⊥ : Ideal C).radical := by
-    rw [Ideal.span_le]
-    rintro _ ⟨i, rfl⟩
-    obtain ⟨k, hk⟩ := hs i
-    exact ⟨k, by rw [hk]; exact Submodule.zero_mem _⟩
-  obtain ⟨k, hk⟩ := Ideal.exists_pow_le_of_le_radical_of_fg hle
-    (Submodule.fg_span (Set.finite_range s))
-  exact ⟨k, le_bot_iff.1 hk⟩
-
-theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdicComplete J C := by
-  obtain ⟨n, hn⟩ := hJ
-  haveI : IsHausdorff J C := ⟨fun x hx => by
-    have := hx n
-    rw [hn] at this
-    simpa [SModEq.zero] using this⟩
-  haveI : IsPrecomplete J C := ⟨fun {f} hf => ⟨f n, fun m => by
-    by_cases hm : m ≤ n
-    · exact hf hm
-    · push Not at hm
-      have h1 : f n ≡ f m [SMOD (J ^ n • ⊤ : Submodule C C)] := hf hm.le
-      have h2 : (J ^ m • ⊤ : Submodule C C) = ⊥ := by
-        rw [show m = n + (m - n) by omega, pow_add, hn, zero_mul]; simp
-      have h3 : (J ^ n • ⊤ : Submodule C C) = ⊥ := by rw [hn]; simp
-      rw [h2]; rw [h3] at h1
-      exact h1.symm⟩⟩
-  exact ⟨⟩
-
-theorem aeval_mem_of_coeff_zero {S : Type} [CommRing S] [Algebra S C] {σ : Type} (J : Ideal C)
-    (p : MvPolynomial σ S) (hp : p.coeff 0 = 0) (a : σ → C) (ha : ∀ i, a i ∈ J) : MvPolynomial.aeval a p ∈ J := by
-  classical
-  rw [p.as_sum, map_sum]
-  refine Ideal.sum_mem _ fun d _ => ?_
-  rw [MvPolynomial.aeval_monomial]
-  by_cases hd0 : d = 0
-  · subst hd0
-    rw [hp, map_zero, zero_mul]
-    exact J.zero_mem
-  · obtain ⟨s, hs⟩ : ∃ s, d s ≠ 0 := by
-      by_contra h
-      push Not at h
-      exact hd0 (Finsupp.ext fun s => by simpa using h s)
-    refine Ideal.mul_mem_left _ _ ?_
-    rw [Finsupp.prod, ← Finset.mul_prod_erase _ _ (Finsupp.mem_support_iff.mpr hs)]
-    refine Ideal.mul_mem_right _ _ ?_
-    obtain ⟨k, hk⟩ := Nat.exists_eq_succ_of_ne_zero hs
-    rw [hk, pow_succ]
-    exact Ideal.mul_mem_left _ _ (ha s)
-
-theorem nilEval_mem {S : Type} [CommRing S] [Algebra S C] {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal C)
-    (n : ℕ) (φ : MvPowerSeries σ S) (hφ : MvPowerSeries.constantCoeff φ = 0) (a : σ → C) (ha : ∀ i, a i ∈ J) :
-    MvFormalGroup.nilEval n φ a ∈ J := by
-  unfold MvFormalGroup.nilEval
-  refine aeval_mem_of_coeff_zero J _ ?_ a ha
-  rw [MvPowerSeries.coeff_trunc', if_pos (Finsupp.le_def.2 fun _ => Nat.zero_le _),
-    MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hφ]
-
 end Nil
 
 section Transport
@@ -161,10 +91,6 @@ def up {C : Type} [CommRing C] [Algebra R' C] (P : SchemeHomOver (paBase φ C) f
     (up φ g hg P).1 ≫ g = P.1 :=
   hg.lift_fst _ _ _
 
-theorem up_down {C : Type} [CommRing C] [Algebra R' C] (P : SchemeHomOver (Scheme.specOver (𝒪 := R') C) f') :
-    up φ g hg (down φ g hg P) = P :=
-  ext_of_comp_eq φ g hg _ _ (by rw [up_val_comp, down_val])
-
 variable (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R' f')
 
 def IsMulCompat : Prop :=
@@ -185,11 +111,6 @@ theorem one_val_comp (hmul : IsMulCompat φ g hg L L') {T : Scheme.{0}} (t' : T 
       SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) f)
     (Subtype.ext h.symm)
   exact congrArg Subtype.val hx
-
-theorem quotBase_eq (C : Type) [CommRing C] [Algebra R' C] (J : Ideal C) :
-    Spec.map (CommRingCat.ofHom ((Ideal.Quotient.mk J).comp ((algebraMap R' C).comp φ))) =
-      Scheme.specOver (𝒪 := R') (C ⧸ J) ≫ Spec.map (CommRingCat.ofHom φ) := by
-  rw [specOver_comp]
 
 end Transport
 

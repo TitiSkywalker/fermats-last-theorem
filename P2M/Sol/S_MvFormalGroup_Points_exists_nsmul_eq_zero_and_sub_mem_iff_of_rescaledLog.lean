@@ -461,37 +461,6 @@ theorem exists_box_poly (n : ℕ) (S : MvPowerSeries (Fin d) 𝓞) :
   rw [Finset.sum_ite_eq']
   simp only [mem_box]
 
-include hp in
-theorem eq_zero_of_pow_mul_eq_zero : ∀ (k : ℕ) {a : Y}, (p : Y) ^ k * a = 0 → a = 0
-  | 0, a, h => by simpa using h
-  | k + 1, a, h => by
-    rw [pow_succ, mul_assoc] at h
-    exact eq_zero_of_p_mul_eq_zero p hp (eq_zero_of_pow_mul_eq_zero k h)
-
-omit [Module.Finite 𝓞 Y] [Module.Free 𝓞 Y] in
-theorem eq_zero_of_coprime_mul_eq_zero {m : ℕ} (hm : ¬ p ∣ m) {a : Y} (h : (m : Y) * a = 0) : a = 0 := by
-  refine eq_of_forall_sub_mem p hYi fun N => ?_
-  rw [sub_zero]
-  have hcop : Nat.Coprime (p ^ N) m := (Nat.Coprime.pow_left N ((Nat.Prime.coprime_iff_not_dvd Fact.out).2 hm))
-  obtain ⟨u, v, huv⟩ : IsCoprime ((p : ℤ) ^ N) (m : ℤ) := by
-    have := Nat.isCoprime_iff_coprime.2 hcop
-    simpa using this
-  have h1 : (u : Y) * (p : Y) ^ N + (v : Y) * (m : Y) = 1 := by
-    have := congrArg (Int.cast : ℤ → Y) huv
-    simpa using this
-  have : a = (p : Y) ^ N * ((u : Y) * a) := by
-    calc a = ((u : Y) * (p : Y) ^ N + (v : Y) * (m : Y)) * a := by rw [h1, one_mul]
-      _ = (p : Y) ^ N * ((u : Y) * a) + (v : Y) * ((m : Y) * a) := by ring
-      _ = (p : Y) ^ N * ((u : Y) * a) := by rw [h, mul_zero, add_zero]
-  rw [this]
-  exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)
-
-include hp in
-theorem eq_zero_of_natCast_mul_eq_zero {n : ℕ} (hn : n ≠ 0) {a : Y} (h : (n : Y) * a = 0) : a = 0 := by
-  obtain ⟨k, m, hm, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn p (Nat.Prime.ne_one Fact.out)
-  rw [Nat.cast_mul, Nat.cast_pow, mul_assoc] at h
-  exact eq_zero_of_coprime_mul_eq_zero p hm (eq_zero_of_pow_mul_eq_zero p hp k h)
-
 include hp hFp hFp0 hφ0 hψ0 hφT hψT hφF hψφ hφψ in
 theorem mainA (y : MvFormalGroup.Points F Y J) (v : ℕ) (w' : Fin d → Y)
     (hw' : ∀ i, (p ^ v • y).val i = (p : Y) * w' i) :
@@ -556,24 +525,6 @@ theorem mainA (y : MvFormalGroup.Points F Y J) (v : ℕ) (w' : Fin d → Y)
     · intro i
       rw [show y - H u = y + H (-u) by rw [map_neg, sub_eq_add_neg], hH]
       exact val_add_sub_val_mem p F y _ (fun j => Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _)) i
-
-include hp hφ0 hψ0 hφT hψT hφF hψφ hφψ hFp hFp0 in
-theorem mainB (z : MvFormalGroup.Points F Y J) (hz : ∀ i, z.val i ∈ J) (n : ℕ) (hn : n ≠ 0) :
-    n • z = 0 ↔ z = 0 := by
-  refine ⟨fun h => ?_, fun h => by rw [h, nsmul_zero]⟩
-  choose t ht using fun i => exists_eq_p_mul p (hz i)
-  have hz' : z = ptOf p F ψ hYi (Phi p φ hYi t) := eq_ptOf_Phi p F φ ψ hφ0 hφT hψT hψφ z t ht
-  let H := ptOfHom p hp F Fp hFp hFp0 φ ψ hφ0 hψ0 hφT hψT hφF hψφ hφψ hYi
-  have hH : ∀ u, H u = ptOf p F ψ hYi u := fun u => rfl
-  have h1 : ptOf p F ψ hYi (n • Phi p φ hYi t) = ptOf p F ψ hYi 0 := by
-    rw [← hH, map_nsmul, hH, ← hz', h, ← hH, map_zero]
-  have h2 := ptOf_injective p hp F φ ψ hψ0 hφT hψT hφψ h1
-  have h3 : Phi p φ hYi t = 0 := by
-    funext i
-    have := congrFun h2 i
-    rw [Pi.smul_apply, nsmul_eq_mul, Pi.zero_apply] at this
-    exact eq_zero_of_natCast_mul_eq_zero p hp hn this
-  rw [hz', h3, ← hH, map_zero]
 
 end Main
 

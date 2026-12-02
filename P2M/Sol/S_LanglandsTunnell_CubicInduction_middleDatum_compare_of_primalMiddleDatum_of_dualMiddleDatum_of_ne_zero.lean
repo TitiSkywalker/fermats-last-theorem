@@ -59,21 +59,6 @@ theorem qs_mul_x (s : ℂ) : (q : ℂ) ^ s * (q : ℂ) ^ (-s) = 1 := by
 theorem q_one_sub (s : ℂ) : (q : ℂ) ^ (1 - s) = (q : ℂ) * (q : ℂ) ^ (-s) := by
   rw [sub_eq_add_neg, Complex.cpow_add _ _ (qC_ne_zero hq), Complex.cpow_one]
 
-theorem q_neg_add (a s : ℂ) : (q : ℂ) ^ (-(s + a)) = (q : ℂ) ^ (-a) * (q : ℂ) ^ (-s) := by
-  rw [show -(s + a) = -a + -s by ring, Complex.cpow_add _ _ (qC_ne_zero hq)]
-
-theorem q_neg_sub (a s : ℂ) : (q : ℂ) ^ (-(a - s)) = (q : ℂ) ^ (-a) * ((q : ℂ) ^ (-s))⁻¹ := by
-  rw [show -(a - s) = -a + s by ring, Complex.cpow_add _ _ (qC_ne_zero hq)]
-  congr 1
-  exact qs_eq_inv hq s
-
-theorem q_natMul_sub (n : ℕ) (a s : ℂ) :
-    (q : ℂ) ^ ((n : ℂ) * (a - s)) = ((q : ℂ) ^ a) ^ n * ((q : ℂ) ^ (-s)) ^ n := by
-  rw [Complex.cpow_nat_mul, sub_eq_add_neg, Complex.cpow_add _ _ (qC_ne_zero hq), mul_pow]
-
-theorem qs_pow (j : ℕ) (s : ℂ) : ((q : ℂ) ^ s) ^ j = (q : ℂ) ^ ((j : ℂ) * s) := by
-  rw [Complex.cpow_nat_mul]
-
 end Atoms
 
 section Closure
@@ -138,37 +123,9 @@ theorem sum {ι : Type*} (T : Finset ι) {f : ι → ℂ → ℂ} (hf : ∀ i �
     refine congr hq (fun s => by rw [Finset.sum_insert ha]) (add hq (hf a (Finset.mem_insert_self a T)) ?_)
     exact ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
 
-theorem prod {ι : Type*} (T : Finset ι) {f : ι → ℂ → ℂ} (hf : ∀ i ∈ T, LRep1 q (f i)) :
-    LRep1 q (fun s => ∏ i ∈ T, f i s) := by
-  classical
-  induction T using Finset.induction_on with
-  | empty => exact congr hq (fun s => by rw [Finset.prod_empty]) (const hq 1)
-  | insert a T ha ih =>
-    refine congr hq (fun s => by rw [Finset.prod_insert ha]) (mul hq (hf a (Finset.mem_insert_self a T)) ?_)
-    exact ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
-
 theorem polyEval (D : Polynomial ℂ) {g : ℂ → ℂ} (hg : LRep1 q g) : LRep1 q (fun s => D.eval (g s)) := by
   refine congr hq (fun s => (Polynomial.eval_eq_sum_range (g s)).symm) ?_
   exact sum hq _ fun i _ => smul hq _ (pow hq hg i)
-
-theorem mvEval₂ (P : MvPolynomial (Fin 2) ℂ) {g₁ g₂ : ℂ → ℂ} (hg₁ : LRep1 q g₁) (hg₂ : LRep1 q g₂) :
-    LRep1 q (fun s => MvPolynomial.eval ![g₁ s, g₂ s] P) := by
-  induction P using MvPolynomial.induction_on with
-  | C a => exact congr hq (fun s => (MvPolynomial.eval_C a).symm) (const hq a)
-  | add p r hp hr => exact congr hq (fun s => (map_add _ p r).symm) (add hq hp hr)
-  | mul_X p i hp =>
-    refine congr hq (fun s => (by rw [map_mul, MvPolynomial.eval_X])) (mul hq hp ?_)
-    fin_cases i
-    · exact congr hq (fun s => by simp) hg₁
-    · exact congr hq (fun s => by simp) hg₂
-
-theorem cx_zpow (c : ℂ) (hc : c ≠ 0) (N : ℤ) : LRep1 q (fun s => (c * (q : ℂ) ^ (-s)) ^ N) := by
-  rcases Int.eq_nat_or_neg N with ⟨n, rfl | rfl⟩
-  · exact congr hq (fun s => by rw [zpow_natCast]) (pow hq (smul hq c (x hq)) n)
-  · refine ⟨Polynomial.C (c⁻¹ ^ n), n, fun s => ?_⟩
-    show (c * (q : ℂ) ^ (-s)) ^ (-(n : ℤ)) * ((q : ℂ) ^ (-s)) ^ n = Polynomial.eval ((q : ℂ) ^ (-s)) (Polynomial.C (c⁻¹ ^ n))
-    rw [zpow_neg, zpow_natCast, Polynomial.eval_C, mul_pow, mul_inv, mul_assoc,
-      inv_mul_cancel₀ (pow_ne_zero _ (x_ne_zero hq s)), mul_one, inv_pow]
 
 theorem cxinv_zpow (c : ℂ) (hc : c ≠ 0) (N : ℤ) : LRep1 q (fun s => (c * ((q : ℂ) ^ (-s))⁻¹) ^ N) := by
   rcases Int.eq_nat_or_neg N with ⟨n, rfl | rfl⟩
@@ -179,49 +136,12 @@ theorem cxinv_zpow (c : ℂ) (hc : c ≠ 0) (N : ℤ) : LRep1 q (fun s => (c * (
 theorem q_one_sub' : LRep1 q (fun s => (q : ℂ) ^ (1 - s)) :=
   congr hq (fun s => (q_one_sub hq s).symm) (smul hq _ (x hq))
 
-theorem q_neg_add' (a : ℂ) : LRep1 q (fun s => (q : ℂ) ^ (-(s + a))) :=
-  congr hq (fun s => (q_neg_add hq a s).symm) (smul hq _ (x hq))
-
-theorem q_neg_sub' (a : ℂ) : LRep1 q (fun s => (q : ℂ) ^ (-(a - s))) :=
-  congr hq (fun s => (q_neg_sub hq a s).symm) (smul hq _ (xinv' hq))
-
-theorem q_natMul_sub' (n : ℕ) (a : ℂ) : LRep1 q (fun s => (q : ℂ) ^ ((n : ℂ) * (a - s))) :=
-  congr hq (fun s => (q_natMul_sub hq n a s).symm) (smul hq _ (pow hq (x hq) n))
-
 end Closure
 
 section Extract
 
 variable {q : ℕ} (hq : 1 < q)
 include hq
-
-theorem exists_poly {f : ℂ → ℂ} (hf : LRep1 q f) :
-    ∃ (m : Polynomial ℂ) (M : ℕ), ∀ s : ℂ, m.eval ((q : ℂ) ^ (-s)) = ((q : ℂ) ^ (-s)) ^ M * f s := by
-  obtain ⟨P, M, h⟩ := hf
-  exact ⟨P, M, fun s => by rw [← h s, mul_comm]⟩
-
-theorem exists_poly_zpow {f : ℂ → ℂ} (hf : LRep1 q f) (M : ℕ) :
-    ∃ (m : Polynomial ℂ) (k : ℤ), ∀ s : ℂ,
-      m.eval ((q : ℂ) ^ (-s)) * (q : ℂ) ^ ((k : ℂ) * s) = ((q : ℂ) ^ (-s)) ^ M * f s := by
-  obtain ⟨P, Mf, h⟩ := hf
-  rcases Nat.lt_or_ge M Mf with hlt | hle
-  swap
-  · refine ⟨P * Polynomial.X ^ (M - Mf), 0, fun s => ?_⟩
-    rw [Int.cast_zero, zero_mul, Complex.cpow_zero, mul_one, Polynomial.eval_mul, Polynomial.eval_pow,
-      Polynomial.eval_X, ← h s, mul_assoc, ← pow_add, Nat.add_sub_cancel' hle, mul_comm]
-  · refine ⟨P, ((Mf - M : ℕ) : ℤ), fun s => ?_⟩
-    rw [Int.cast_natCast, ← qs_pow hq, ← h s]
-    have hx := x_ne_zero hq s
-    have : ((q : ℂ) ^ (-s)) ^ Mf = ((q : ℂ) ^ (-s)) ^ M * ((q : ℂ) ^ (-s)) ^ (Mf - M) := by
-      rw [← pow_add, Nat.add_sub_cancel' hlt.le]
-    rw [this, qs_eq_inv hq s, inv_pow, mul_assoc, mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ hx), mul_one, mul_comm]
-
-theorem poly_ne_zero {f : ℂ → ℂ} {m : Polynomial ℂ} {M : ℕ}
-    (h : ∀ s : ℂ, m.eval ((q : ℂ) ^ (-s)) = ((q : ℂ) ^ (-s)) ^ M * f s) {s₀ : ℂ} (hs₀ : f s₀ ≠ 0) : m ≠ 0 := by
-  intro hm
-  have := h s₀
-  rw [hm, Polynomial.eval_zero] at this
-  exact (mul_ne_zero (pow_ne_zero _ (x_ne_zero hq s₀)) hs₀) this.symm
 
 end Extract
 
@@ -351,12 +271,6 @@ theorem cancel {f H : ℂ → ℂ} (hf : LRep1 q f) (hH : LRep1 q H) {s₀ : ℂ
     exact (mul_eq_zero.mp this).resolve_right (pow_ne_zero _ (x_ne_zero hq s))
   · exact absurd h hPH0
 
-theorem cancel_eq {f g H : ℂ → ℂ} (hf : LRep1 q f) (hg : LRep1 q g) (hH : LRep1 q H) {s₀ : ℂ} (hH0 : H s₀ ≠ 0)
-    (hfgH : ∀ s : ℂ, f s * H s = g s * H s) : ∀ s : ℂ, f s = g s := by
-  have := cancel hq (sub hq hf hg) hH hH0 (fun s => by rw [sub_mul, hfgH s, sub_self])
-  intro s
-  exact sub_eq_zero.mp (this s)
-
 end Cancel
 
 end Ws1.Middle.Laurent1
@@ -378,21 +292,6 @@ theorem weylPrime3_mul_iotaGL_diagUnits2 (α β : Kˣ) :
   fin_cases i <;> fin_cases j <;>
     simp [embedMat2, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three, Matrix.GeneralLinearGroup.scalar, h2]
   field_simp
-
-theorem longWeyl3_mul_scalar (z : Kˣ) :
-    (longWeyl3 : GL (Fin 3) K) * Matrix.GeneralLinearGroup.scalar (Fin 3) z =
-      Matrix.GeneralLinearGroup.scalar (Fin 3) z * longWeyl3 := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [longWeyl3, Matrix.mul_apply, Fin.sum_univ_three, Matrix.GeneralLinearGroup.scalar]
-
-theorem longWeyl3_mul_iotaGL_diagUnits2_one (β : Kˣ) :
-    (longWeyl3 : GL (Fin 3) K) * iotaGL (diagUnits2 1 β) = iotaGL (diagUnits2 1 β) * longWeyl3 := by
-  apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnits2, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, longWeyl3, Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem iotaGL_mul_scalar (g : GL (Fin 2) K) (z : Kˣ) :
     iotaGL g * Matrix.GeneralLinearGroup.scalar (Fin 3) z = Matrix.GeneralLinearGroup.scalar (Fin 3) z * iotaGL g := by
@@ -452,39 +351,6 @@ theorem torus_weylPrime3_scalarPi_zpow (π : K) (hπ : π ≠ 0) (n₁ n₂ ℓ 
   congr 2
   · congr 1 <;> ring_nf
 
-theorem torus_mul_diagUnits2_one_inv (π : K) (hπ : π ≠ 0) (n₁ n₂ ℓ : ℤ) :
-    iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * iotaGL (diagUnits2 1 (Units.mk0 π hπ ^ ℓ)⁻¹) =
-      iotaGL (scalarPi π hπ ^ (n₂ - ℓ) * diagUnitGL2 (Units.mk0 π hπ ^ (n₁ + ℓ))) := by
-  rw [← map_mul, torus_eq, torus_eq, diagUnits2_mul, mul_one, ← zpow_neg, ← zpow_add]
-  congr 2
-  · congr 1 <;> ring_nf
-
-theorem torus_longWeyl3_weylPrime3_scalarPi_zpow (π : K) (hπ : π ≠ 0) (n₁ n₂ ℓ : ℤ) :
-    iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * ((longWeyl3 : GL (Fin 3) K) * weylPrime3) *
-        iotaGL (scalarPi π hπ ^ ℓ) =
-      Matrix.GeneralLinearGroup.scalar (Fin 3) (Units.mk0 π hπ ^ ℓ) *
-        iotaGL (scalarPi π hπ ^ (n₂ - ℓ) * diagUnitGL2 (Units.mk0 π hπ ^ (n₁ + ℓ))) * (longWeyl3 * weylPrime3) := by
-  have hB : (weylPrime3 : GL (Fin 3) K) * iotaGL (scalarPi π hπ ^ ℓ) =
-      Matrix.GeneralLinearGroup.scalar (Fin 3) (Units.mk0 π hπ ^ ℓ) * iotaGL (diagUnits2 1 (Units.mk0 π hπ ^ ℓ)⁻¹) *
-        weylPrime3 := by
-    rw [scalarPi_zpow, weylPrime3_mul_iotaGL_diagUnits2, mul_inv_cancel]
-  calc iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * ((longWeyl3 : GL (Fin 3) K) * weylPrime3) *
-        iotaGL (scalarPi π hπ ^ ℓ)
-      = iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * longWeyl3 *
-          ((weylPrime3 : GL (Fin 3) K) * iotaGL (scalarPi π hπ ^ ℓ)) := by simp only [mul_assoc]
-    _ = iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) *
-          ((longWeyl3 : GL (Fin 3) K) * Matrix.GeneralLinearGroup.scalar (Fin 3) (Units.mk0 π hπ ^ ℓ)) *
-          iotaGL (diagUnits2 1 (Units.mk0 π hπ ^ ℓ)⁻¹) * weylPrime3 := by rw [hB]; simp only [mul_assoc]
-    _ = (iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) *
-          Matrix.GeneralLinearGroup.scalar (Fin 3) (Units.mk0 π hπ ^ ℓ)) *
-          ((longWeyl3 : GL (Fin 3) K) * iotaGL (diagUnits2 1 (Units.mk0 π hπ ^ ℓ)⁻¹)) * weylPrime3 := by
-        rw [longWeyl3_mul_scalar]; simp only [mul_assoc]
-    _ = Matrix.GeneralLinearGroup.scalar (Fin 3) (Units.mk0 π hπ ^ ℓ) *
-          (iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * iotaGL (diagUnits2 1 (Units.mk0 π hπ ^ ℓ)⁻¹)) *
-          (longWeyl3 * weylPrime3) := by
-        rw [iotaGL_mul_scalar, longWeyl3_mul_iotaGL_diagUnits2_one]; simp only [mul_assoc]
-    _ = _ := by rw [torus_mul_diagUnits2_one_inv]
-
 end Matrices
 
 section Arrays
@@ -501,18 +367,6 @@ theorem apply_torus_weylPrime3_scalarPi_zpow (W : GL (Fin 3) K → ℂ) (ω : K�
       = (iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * weylPrime3 * iotaGL (scalarPi π hπ ^ ℓ)) * c by
         simp only [mul_assoc],
     torus_weylPrime3_scalarPi_zpow, mul_assoc, mul_assoc, hω, ← mul_assoc]
-
-theorem apply_torus_longWeyl3_weylPrime3_scalarPi_zpow (W : GL (Fin 3) K → ℂ) (ω : Kˣ →* ℂˣ)
-    (hω : ∀ (z : Kˣ) (g : GL (Fin 3) K), W (Matrix.GeneralLinearGroup.scalar (Fin 3) z * g) = ((ω z : ℂˣ) : ℂ) * W g)
-    (π : K) (hπ : π ≠ 0) (c : GL (Fin 3) K) (n₁ n₂ ℓ : ℤ) :
-    W (iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) *
-        (longWeyl3 * weylPrime3 * iotaGL (scalarPi π hπ ^ ℓ) * c)) =
-      ((ω (Units.mk0 π hπ ^ ℓ) : ℂˣ) : ℂ) *
-        W (iotaGL (scalarPi π hπ ^ (n₂ - ℓ) * diagUnitGL2 (Units.mk0 π hπ ^ (n₁ + ℓ))) * (longWeyl3 * weylPrime3 * c)) := by
-  rw [show iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * (longWeyl3 * weylPrime3 * iotaGL (scalarPi π hπ ^ ℓ) * c)
-      = (iotaGL (scalarPi π hπ ^ n₂ * diagUnitGL2 (Units.mk0 π hπ ^ n₁)) * (longWeyl3 * weylPrime3) * iotaGL (scalarPi π hπ ^ ℓ)) * c by
-        simp only [mul_assoc],
-    torus_longWeyl3_weylPrime3_scalarPi_zpow, mul_assoc, mul_assoc, hω, ← mul_assoc]
 
 end Arrays
 
@@ -557,34 +411,6 @@ theorem mem_K2_of_entries {k : G2 v}
   (mem_K2_iff v k).mpr ⟨fun i j => (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr (h i j),
     fun i j => (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr (h' i j)⟩
 
-def lowerUnipotentGL2 (x : Fv v) : G2 v :=
-  ⟨!![1, 0; x, 1], !![1, 0; -x, 1], by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two], by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩
-
-theorem coe_lowerUnipotentGL2 (x : Fv v) :
-    ((lowerUnipotentGL2 v x : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) = !![1, 0; x, 1] := rfl
-
-theorem coe_inv_lowerUnipotentGL2 (x : Fv v) :
-    (((lowerUnipotentGL2 v x)⁻¹ : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) = !![1, 0; -x, 1] := rfl
-
-theorem coe_inv_unipotentGL2 (x : Fv v) :
-    (((unipotentGL2 x : G2 v)⁻¹ : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) = !![1, -x; 0, 1] := rfl
-
-theorem unipotentGL2_mem_K2 {y : Fv v} (hy : Valued.v y ≤ 1) : (unipotentGL2 y : G2 v) ∈ K2 v := by
-  refine mem_K2_of_entries v (fun i j => ?_) (fun i j => ?_)
-  · rw [unipotentGL2_coe]
-    fin_cases i <;> fin_cases j <;> simp [hy]
-  · rw [coe_inv_unipotentGL2]
-    fin_cases i <;> fin_cases j <;> simp [hy, Valuation.map_neg]
-
-theorem lowerUnipotentGL2_mem_K2 {x : Fv v} (hx : Valued.v x ≤ 1) : lowerUnipotentGL2 v x ∈ K2 v := by
-  refine mem_K2_of_entries v (fun i j => ?_) (fun i j => ?_)
-  · rw [coe_lowerUnipotentGL2]
-    fin_cases i <;> fin_cases j <;> simp [hx]
-  · rw [coe_inv_lowerUnipotentGL2]
-    fin_cases i <;> fin_cases j <;> simp [hx, Valuation.map_neg]
-
 theorem w0_mem_K2 {w₀ : G2 v} (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) (Fv v)) = !![0, 1; 1, 0]) : w₀ ∈ K2 v := by
   have hinv : ((w₀⁻¹ : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) = !![0, 1; 1, 0] := by
     rw [Matrix.coe_units_inv, hw₀]
@@ -604,15 +430,6 @@ theorem coe_w0 : ((w0 v : G2 v) : Matrix (Fin 2) (Fin 2) (Fv v)) = !![0, 1; 1, 0
 section Cyc
 
 variable {v} {W₃ : LocalGL3 v → ℂ}
-
-theorem law_of_mem_gl3CyclicSubspace {θ : AddChar (Fv v) ℂ}
-    (hW₃law : IsGL3PsiWhittakerFn θ W₃) {W : LocalGL3 v → ℂ} (hW : W ∈ gl3CyclicSubspace W₃) :
-    IsGL3PsiWhittakerFn θ W := by
-  have hle : gl3CyclicSubspace W₃ ≤ gl3PsiWhittakerFnSpace (Fv v) ℂ θ := by
-    refine Submodule.span_le.mpr ?_
-    rintro _ ⟨h, rfl⟩
-    exact rightTranslate_mem_gl3PsiWhittakerFnSpace θ h ((mem_gl3PsiWhittakerFnSpace_iff θ _).mpr hW₃law)
-  exact (mem_gl3PsiWhittakerFnSpace_iff θ _).mp (hle hW)
 
 theorem central_of_mem_gl3CyclicSubspace {ω : (Fv v)ˣ →* ℂˣ}
     (hω : ∀ (z : (Fv v)ˣ) (g : LocalGL3 v),

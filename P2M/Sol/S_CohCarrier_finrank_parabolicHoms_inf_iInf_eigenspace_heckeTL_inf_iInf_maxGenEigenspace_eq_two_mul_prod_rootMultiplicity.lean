@@ -120,12 +120,6 @@ theorem mem_range_baseChange_iff {V V' : Type} [AddCommGroup V] [Module K V] [Ad
     rw [coordL_baseChange, LinearEquiv.apply_symm_apply]
     exact hpre b
 
-theorem mem_range_subtype_baseChange_iff {V : Type} [AddCommGroup V] [Module K V]
-    (P : Submodule K V) (z : Ω ⊗[K] V) :
-    z ∈ LinearMap.range (P.subtype.baseChange Ω) ↔ ∀ b, coordL V z b ∈ P := by
-  rw [mem_range_baseChange_iff P.subtype P.injective_subtype]
-  simp only [Submodule.range_subtype]
-
 theorem mem_eigenspace_baseChange_iff {V : Type} [AddCommGroup V] [Module K V]
     (f : Module.End K V) (x : K) (z : Ω ⊗[K] V) :
     z ∈ Module.End.eigenspace (f.baseChange Ω) (algebraMap K Ω x) ↔ ∀ b, coordL V z b ∈ f.eigenspace x := by
@@ -141,14 +135,6 @@ theorem mem_eigenspace_baseChange_iff {V : Type} [AddCommGroup V] [Module K V]
     rw [coordL_baseChange, coordL_algebraMap_smul]
     exact h b
 
-theorem range_subtype_baseChange_iInf_eigenspace {V : Type} [AddCommGroup V] [Module K V]
-    {I : Type} (f : I → Module.End K V) (x : I → K) :
-    LinearMap.range ((⨅ i, (f i).eigenspace (x i)).subtype.baseChange Ω) =
-      ⨅ i, Module.End.eigenspace ((f i).baseChange Ω) (algebraMap K Ω (x i)) := by
-  ext z
-  simp only [mem_range_subtype_baseChange_iff, Submodule.mem_iInf, mem_eigenspace_baseChange_iff]
-  exact forall_comm
-
 theorem baseChange_injective_of_injective {V V' : Type} [AddCommGroup V] [Module K V]
     [AddCommGroup V'] [Module K V'] (g : V' →ₗ[K] V) (hg : Function.Injective g) :
     Function.Injective (g.baseChange Ω) := by
@@ -162,10 +148,6 @@ theorem baseChange_injective_of_injective {V V' : Type} [AddCommGroup V] [Module
   simp only [coordL_baseChange, map_zero, Finsupp.coe_zero, Pi.zero_apply] at this
   rw [map_zero, Finsupp.coe_zero, Pi.zero_apply]
   exact hg (by rw [this, map_zero])
-
-theorem subtype_baseChange_injective {V : Type} [AddCommGroup V] [Module K V] (P : Submodule K V) :
-    Function.Injective (P.subtype.baseChange Ω) :=
-  baseChange_injective_of_injective P.subtype P.injective_subtype
 
 end basechange
 

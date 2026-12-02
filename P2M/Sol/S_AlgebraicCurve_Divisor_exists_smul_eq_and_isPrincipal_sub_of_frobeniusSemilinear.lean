@@ -152,9 +152,6 @@ def fixedSubmonoid (γ : SemilinearAut K F) : Submonoid F where
     rw [smul_mul', ha, hb]
   one_mem' := smul_one γ
 
-theorem mem_fixedSubmonoid_iff {γ : SemilinearAut K F} {x : F} :
-    x ∈ fixedSubmonoid γ ↔ γ • x = x := Iff.rfl
-
 theorem exists_minimal_period (β : SemilinearAut K F) {r : ℕ} (hr : 0 < r) :
     ∃ n : ℕ, 0 < n ∧ n ∣ r ∧ (∀ x ∈ fixedSubmonoid (β ^ r), β ^ n • x = x) ∧
       (∀ i j : ℕ, i < n → j < n →

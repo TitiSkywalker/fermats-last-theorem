@@ -129,68 +129,6 @@ theorem integrableOn_rpow_mul_one_add_sq_rpow_neg {p σ : ℝ} (hp : -1 < p) (h�
           mul_le_mul_of_nonneg_left hle (Real.rpow_nonneg ht0.le _)
       _ = t ^ (p - 2 * σ) := by rw [e, ← Real.rpow_add ht0]; ring_nf
 
-theorem integrableOn_rpow_mul_exp_neg_mul_add_inv {c : ℝ} (hc : 0 < c) (n : ℝ) :
-    IntegrableOn (fun t : ℝ => t ^ (n - 1) * Real.exp (-(c * (t + t⁻¹)))) (Ioi 0) := by
-  obtain ⟨k, hk⟩ := exists_nat_gt (-n)
-  have hnk : 0 < n + k := by linarith
-  have hI := (integrableOn_rpow_mul_exp_neg_mul hnk hc).const_mul ((k.factorial : ℝ) / c ^ k)
-  have hmeas : Measurable (fun t : ℝ => t ^ (n - 1) * Real.exp (-(c * (t + t⁻¹)))) :=
-    (measurable_id.pow_const _).mul (Real.measurable_exp.comp ((measurable_const.mul
-      (measurable_id.add measurable_inv)).neg))
-  refine hI.mono' hmeas.aestronglyMeasurable ?_
-  refine (ae_restrict_mem measurableSet_Ioi).mono (fun t ht => ?_)
-  have ht : 0 < t := ht
-  have hct : 0 < c / t := div_pos hc ht
-
-  have hexp : Real.exp (-(c * t⁻¹)) ≤ (k.factorial : ℝ) / c ^ k * t ^ (k : ℝ) := by
-    have h1 := Real.pow_div_factorial_le_exp (c / t) hct.le k
-    have hfac : (0 : ℝ) < k.factorial := by exact_mod_cast Nat.factorial_pos k
-    have hpos : 0 < (c / t) ^ k / k.factorial := by positivity
-    rw [show -(c * t⁻¹) = -(c / t) by ring, Real.exp_neg]
-    calc (Real.exp (c / t))⁻¹ ≤ ((c / t) ^ k / k.factorial)⁻¹ := inv_anti₀ hpos h1
-      _ = (k.factorial : ℝ) / c ^ k * t ^ (k : ℝ) := by
-          rw [Real.rpow_natCast, div_pow]; field_simp
-  rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (Real.rpow_nonneg ht.le _) (Real.exp_pos _).le)]
-  have esplit : Real.exp (-(c * (t + t⁻¹))) = Real.exp (-(c * t)) * Real.exp (-(c * t⁻¹)) := by
-    rw [← Real.exp_add]; ring_nf
-  rw [esplit]
-  calc t ^ (n - 1) * (Real.exp (-(c * t)) * Real.exp (-(c * t⁻¹)))
-      ≤ t ^ (n - 1) * (Real.exp (-(c * t)) * ((k.factorial : ℝ) / c ^ k * t ^ (k : ℝ))) := by
-        gcongr
-    _ = (k.factorial : ℝ) / c ^ k * (t ^ (n + k - 1) * Real.exp (-(c * t))) := by
-        rw [show n + (k : ℝ) - 1 = (n - 1) + k by ring, Real.rpow_add ht]; ring
-
-theorem norm_besselIntegrand (ν : ℂ) (x t : ℝ) (ht : 0 < t) :
-    ‖(Real.exp (-(x * (t + t⁻¹) / 2)) : ℂ) * ((t : ℂ) ^ (ν - 1))‖ =
-      t ^ (ν.re - 1) * Real.exp (-(x / 2 * (t + t⁻¹))) := by
-  rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _),
-    Complex.norm_cpow_eq_rpow_re_of_pos ht, Complex.sub_re, Complex.one_re, mul_comm]
-  congr 1; ring_nf
-
-theorem continuousAt_besselKernel (ν : ℂ) {x₀ : ℝ} (hx₀ : 0 < x₀) :
-    ContinuousAt (fun x : ℝ => besselKernel ν x) x₀ := by
-  unfold besselKernel
-  have hmeasF : ∀ x : ℝ, Measurable (fun t : ℝ => (Real.exp (-(x * (t + t⁻¹) / 2)) : ℂ) * ((t : ℂ) ^ (ν - 1))) :=
-    fun x => (Complex.measurable_ofReal.comp (Real.measurable_exp.comp
-      (((measurable_const.mul (measurable_id.add measurable_inv)).div_const 2).neg))).mul
-      ((Complex.measurable_ofReal.comp measurable_id).pow_const _)
-  refine continuousAt_of_dominated (bound := fun t : ℝ => t ^ (ν.re - 1) * Real.exp (-(x₀ / 4 * (t + t⁻¹))))
-    (Filter.Eventually.of_forall fun x => (hmeasF x).aestronglyMeasurable) ?_ ?_ ?_
-  ·
-    filter_upwards [Ioi_mem_nhds (show x₀ / 2 < x₀ by linarith)] with x hx
-    have hx : x₀ / 2 < x := hx
-    refine (ae_restrict_mem measurableSet_Ioi).mono (fun t ht => ?_)
-    have ht : 0 < t := ht
-    rw [norm_besselIntegrand ν x t ht]
-    have hsum : 0 < t + t⁻¹ := by positivity
-    apply mul_le_mul_of_nonneg_left _ (Real.rpow_nonneg ht.le _)
-    apply Real.exp_le_exp.mpr
-    nlinarith
-  · exact integrableOn_rpow_mul_exp_neg_mul_add_inv (by linarith) ν.re
-  · refine (ae_restrict_mem measurableSet_Ioi).mono (fun t _ => ?_)
-    exact ((Complex.continuous_ofReal.comp (Real.continuous_exp.comp
-      ((continuous_id.mul continuous_const).div_const 2).neg)).mul continuous_const).continuousAt
-
 def F (ν s : ℂ) (p : ℝ × ℝ) : ℂ :=
   (p.1 : ℂ) ^ (s - 1) * (((Real.exp (-(p.1 * (p.2 + p.2⁻¹) / 2)) : ℝ) : ℂ) * ((p.2 : ℂ) ^ (ν - 1)))
 

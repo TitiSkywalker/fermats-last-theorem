@@ -176,15 +176,6 @@ theorem range_levelGen_singleton : Set.range (levelGen F₀ ({g} : Set F₀) E) 
   · rintro rfl
     exact ⟨⟨g, rfl⟩, rfl⟩
 
-theorem laurentDescent_levelGen₁ (ι : E →+* L) : laurentDescent ι F₀ (levelGen₁ F₀ g E) = levelGen₁ F₀ g L :=
-  laurentDescent_levelGen F₀ {g} ι ⟨g, rfl⟩
-
-theorem transcendental_of_laurentDescent (ι : E →+* L) (h : Transcendental L (levelGen₁ F₀ g L)) :
-    Transcendental E (levelGen₁ F₀ g E) := by
-  refine Transcendental.of_ringHom_of_comp_eq (f := ι) (g := laurentDescent ι F₀) ?_ ι.injective ?_
-  · rwa [laurentDescent_levelGen₁]
-  · exact RingHom.ext fun c => (laurentDescent_algebraMap ι F₀ c).symm
-
 def levelEval : Polynomial 𝒪 →+* laurentBaseChange E F₀ :=
   Polynomial.eval₂RingHom (levelConst 𝒪 F₀) (levelGen₁ F₀ g E)
 
@@ -236,17 +227,9 @@ theorem levelPolynomialEquiv_C (hx : Transcendental E (levelGen₁ F₀ g E)) (a
     (levelPolynomialEquiv 𝒪 F₀ g hx (Polynomial.C a) : laurentBaseChange E F₀) = levelConst 𝒪 F₀ a :=
   levelEval_C 𝒪 F₀ g a
 
-theorem levelPolynomialEquiv_X (hx : Transcendental E (levelGen₁ F₀ g E)) :
-    (levelPolynomialEquiv 𝒪 F₀ g hx Polynomial.X : laurentBaseChange E F₀) = levelGen₁ F₀ g E :=
-  levelEval_X 𝒪 F₀ g
-
 theorem isIntegrallyClosed_levelBaseRing [IsDomain 𝒪] [IsIntegrallyClosed 𝒪]
     (hx : Transcendental E (levelGen₁ F₀ g E)) : IsIntegrallyClosed (levelBaseRing 𝒪 F₀ {g}) :=
   IsIntegrallyClosed.of_equiv (levelPolynomialEquiv 𝒪 F₀ g hx)
-
-theorem isNoetherianRing_levelBaseRing [IsNoetherianRing 𝒪] (hx : Transcendental E (levelGen₁ F₀ g E)) :
-    IsNoetherianRing (levelBaseRing 𝒪 F₀ {g}) :=
-  isNoetherianRing_of_ringEquiv _ (levelPolynomialEquiv 𝒪 F₀ g hx)
 
 theorem uniqueFactorizationMonoid_levelBaseRing [IsDomain 𝒪] [UniqueFactorizationMonoid 𝒪]
     (hx : Transcendental E (levelGen₁ F₀ g E)) : UniqueFactorizationMonoid (levelBaseRing 𝒪 F₀ {g}) :=

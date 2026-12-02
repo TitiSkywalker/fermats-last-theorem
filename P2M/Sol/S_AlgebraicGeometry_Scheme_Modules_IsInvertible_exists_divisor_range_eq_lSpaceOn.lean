@@ -62,14 +62,8 @@ theorem rM_add {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
 
 theorem rM_zero {V W : X.Opens} (h : V ≤ W) : rM M h (0 : Γ(M, W)) = 0 := map_zero _
 
-theorem rM_sub {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
-    rM M h (y - y') = rM M h y - rM M h y' := map_sub _ _ _
-
 omit M in
 theorem rO_one {V W : X.Opens} (h : V ≤ W) : rO h (1 : Γ(X, W)) = 1 := map_one _
-
-omit M in
-theorem rO_mul {V W : X.Opens} (h : V ≤ W) (a b : Γ(X, W)) : rO h (a * b) = rO h a * rO h b := map_mul _ _ _
 
 omit M in
 theorem rO_zero {V W : X.Opens} (h : V ≤ W) : rO h (0 : Γ(X, W)) = 0 := map_zero _
@@ -102,9 +96,6 @@ theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹�
 
 theorem eApp_add (W : X.Opens) (m m' : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
     eApp M V e W (m + m') = eApp M V e W m + eApp M V e W m' := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_add m m'
-
-theorem eApp_injective (W : X.Opens) : Function.Injective (eApp M V e W) :=
-  Function.LeftInverse.injective (eInv_eApp M V e W)
 
 theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
     (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
@@ -396,13 +387,6 @@ omit x [IsIntegral X] in
 theorem isGeneratorAt_frame (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
     (y : X) : IsGeneratorAt M V (frame M V e) y :=
   fun _ h _ m => ⟨ψ M V e h m, eq_smul_frame M V e h m⟩
-
-omit x [IsIntegral X] in
-theorem isGeneratorAt_rM {U W : X.Opens} (h : W ≤ U) (s : Γ(M, U)) (y : X) (hs : IsGeneratorAt M U s y) :
-    IsGeneratorAt M W (rM M h s) y := by
-  intro W' h' hyW' m
-  obtain ⟨a, ha⟩ := hs W' (h'.trans h) hyW' m
-  exact ⟨a, by rw [rM_rM]; exact ha⟩
 
 theorem adicValuation_φ_le_of_isGeneratorAt (U U' : X.Opens) (s : Γ(M, U)) (s' : Γ(M, U')) (y : X)
     (hyU : y ∈ U) (hyU' : y ∈ U') (hy : IsClosed ({y} : Set X)) (hs' : IsGeneratorAt M U' s' y)

@@ -48,9 +48,6 @@ variable (K F) in
 def IsRegularDiff (ω : Ω[F⁄K]) : Prop :=
   ∀ v : Place K F, 0 ≤ v.ordDiff ω
 
-theorem isRegularDiff_iff (ω : Ω[F⁄K]) :
-    IsRegularDiff K F ω ↔ ∀ v : Place K F, 0 ≤ v.ordDiff ω := Iff.rfl
-
 variable (K F) in
 
 def regularDiffs : Submodule K Ω[F⁄K] :=

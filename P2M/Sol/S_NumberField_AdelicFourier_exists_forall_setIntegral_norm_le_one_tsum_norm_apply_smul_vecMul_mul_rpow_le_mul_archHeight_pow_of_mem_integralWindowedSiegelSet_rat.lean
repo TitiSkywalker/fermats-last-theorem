@@ -64,15 +64,9 @@ variable (F) in
 def finPart : (AdeleRing (𝓞 F) F)ˣ →* (AdeleRing (𝓞 F) F)ˣ :=
   (Units.map (finIncl (𝓞 F) F)).comp (Units.map (adeleFin (𝓞 F) F : AdeleRing (𝓞 F) F →+* FiniteAdeleRing (𝓞 F) F).toMonoidHom)
 
-theorem archPart_fst (y : (AdeleRing (𝓞 F) F)ˣ) : ((archPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 =
-    (y : AdeleRing (𝓞 F) F).1 := rfl
-
 theorem archPart_snd (y : (AdeleRing (𝓞 F) F)ˣ) : ((archPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 = 1 := rfl
 
 theorem finPart_fst (y : (AdeleRing (𝓞 F) F)ˣ) : ((finPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 = 1 := rfl
-
-theorem finPart_snd (y : (AdeleRing (𝓞 F) F)ˣ) : ((finPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 =
-    (y : AdeleRing (𝓞 F) F).2 := rfl
 
 theorem archPart_mul_finPart (y : (AdeleRing (𝓞 F) F)ˣ) : archPart F y * finPart F y = y :=
   Units.ext (Prod.ext (mul_one _) (one_mul _))
@@ -334,94 +328,6 @@ theorem sqrt_le_one_add {H : ℝ} (hH : 0 ≤ H) : Real.sqrt H ≤ 1 + H := by
   · linarith
   · nlinarith [sq_nonneg H]
 
-theorem real_bound (C c D : ℝ) (hC : 0 ≤ C) (hc : 0 < c) (hD : 0 < D) (N : ℕ) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ (r α δ H : ℝ), 1 ≤ r → 0 < α → 0 < δ → D ≤ α * δ → α / δ = H → c ≤ H →
-      C * (1 + (r * α)⁻¹ ^ 2) * (1 + (r * δ)⁻¹ ^ 2) * (min 1 ((r * α)⁻¹ ^ N) + min 1 ((r * δ)⁻¹ ^ N))
-        ≤ B * (1 + H) ^ (N + 1) * r⁻¹ ^ N := by
-  set e : ℝ := (Real.sqrt (c * D))⁻¹ with he_def
-  set d : ℝ := (Real.sqrt D)⁻¹ with hd_def
-  have he : 0 ≤ e := inv_nonneg.2 (Real.sqrt_nonneg _)
-  have hd : 0 ≤ d := inv_nonneg.2 (Real.sqrt_nonneg _)
-  refine ⟨C * (1 + e ^ 2) * (1 + D⁻¹) * (e ^ N + d ^ N), by positivity, ?_⟩
-  intro r α δ H hr hα hδ hDαδ hHdef hcH
-  have hH : 0 < H := hc.trans_le hcH
-  have hr0 : 0 < r := one_pos.trans_le hr
-
-  have hα2 : c * D ≤ α ^ 2 := by
-    have : α ^ 2 = H * (α * δ) := by rw [← hHdef]; field_simp
-    rw [this]
-    exact mul_le_mul hcH hDαδ hD.le hH.le
-  have hαinv : α⁻¹ ≤ e := by
-    have h1 : Real.sqrt (c * D) ≤ α := by
-      have := Real.sqrt_le_sqrt hα2
-      rwa [Real.sqrt_sq hα.le] at this
-    exact inv_anti₀ (Real.sqrt_pos.2 (mul_pos hc hD)) h1
-  have hδ2 : D ≤ δ ^ 2 * H := by
-    have : δ ^ 2 * H = α * δ := by rw [← hHdef]; field_simp
-    rw [this]; exact hDαδ
-  have hδinv2 : δ⁻¹ ^ 2 ≤ H / D := by
-    rw [inv_pow, le_div_iff₀ hD, inv_mul_le_iff₀ (pow_pos hδ 2)]
-    exact hδ2
-  have hδinv : δ⁻¹ ≤ (1 + H) * d := by
-    have h1 : δ⁻¹ ≤ Real.sqrt (H / D) := by
-      rw [← Real.sqrt_sq (inv_nonneg.2 hδ.le)]
-      exact Real.sqrt_le_sqrt hδinv2
-    have h2 : Real.sqrt (H / D) = Real.sqrt H * d := by
-      rw [hd_def, Real.sqrt_div' _ hD.le, div_eq_mul_inv]
-    refine h1.trans ?_
-    rw [h2]
-    exact mul_le_mul_of_nonneg_right (sqrt_le_one_add hH.le) hd
-
-  have hrα : (r * α)⁻¹ ≤ α⁻¹ := by
-    refine inv_anti₀ hα ?_
-    calc α = 1 * α := (one_mul α).symm
-      _ ≤ r * α := mul_le_mul_of_nonneg_right hr hα.le
-  have hrδ : (r * δ)⁻¹ ≤ δ⁻¹ := by
-    refine inv_anti₀ hδ ?_
-    calc δ = 1 * δ := (one_mul δ).symm
-      _ ≤ r * δ := mul_le_mul_of_nonneg_right hr hδ.le
-  have hrαnn : 0 ≤ (r * α)⁻¹ := inv_nonneg.2 (mul_nonneg hr0.le hα.le)
-  have hrδnn : 0 ≤ (r * δ)⁻¹ := inv_nonneg.2 (mul_nonneg hr0.le hδ.le)
-  have hT1 : 1 + (r * α)⁻¹ ^ 2 ≤ 1 + e ^ 2 := by
-    have : (r * α)⁻¹ ^ 2 ≤ e ^ 2 := pow_le_pow_left₀ hrαnn (hrα.trans hαinv) 2
-    linarith
-  have hT2 : 1 + (r * δ)⁻¹ ^ 2 ≤ (1 + D⁻¹) * (1 + H) := by
-    have h1 : (r * δ)⁻¹ ^ 2 ≤ H / D := (pow_le_pow_left₀ hrδnn hrδ 2).trans hδinv2
-    have h2 : 1 + H / D ≤ (1 + D⁻¹) * (1 + H) := by
-      have : (1 + D⁻¹) * (1 + H) = 1 + H / D + (H + D⁻¹) := by rw [div_eq_mul_inv]; ring
-      rw [this]
-      linarith [inv_nonneg.2 hD.le]
-    linarith
-  have h1H : 1 ≤ 1 + H := by linarith
-  have hT3 : min 1 ((r * α)⁻¹ ^ N) + min 1 ((r * δ)⁻¹ ^ N) ≤ (1 + H) ^ N * (e ^ N + d ^ N) * r⁻¹ ^ N := by
-    have ha : min 1 ((r * α)⁻¹ ^ N) ≤ r⁻¹ ^ N * e ^ N := by
-      refine (min_le_right _ _).trans ?_
-      rw [mul_inv, mul_pow]
-      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_nonneg.2 hα.le) hαinv N)
-        (pow_nonneg (inv_nonneg.2 hr0.le) N)
-    have hb : min 1 ((r * δ)⁻¹ ^ N) ≤ r⁻¹ ^ N * ((1 + H) ^ N * d ^ N) := by
-      refine (min_le_right _ _).trans ?_
-      rw [mul_inv, mul_pow, ← mul_pow (1 + H) d N]
-      exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (inv_nonneg.2 hδ.le) hδinv N)
-        (pow_nonneg (inv_nonneg.2 hr0.le) N)
-    have hc' : e ^ N ≤ (1 + H) ^ N * e ^ N := by
-      calc e ^ N = 1 * e ^ N := (one_mul _).symm
-        _ ≤ (1 + H) ^ N * e ^ N := mul_le_mul_of_nonneg_right (one_le_pow₀ h1H) (pow_nonneg he N)
-    have hrN : 0 ≤ r⁻¹ ^ N := pow_nonneg (inv_nonneg.2 hr0.le) N
-    calc min 1 ((r * α)⁻¹ ^ N) + min 1 ((r * δ)⁻¹ ^ N)
-        ≤ r⁻¹ ^ N * e ^ N + r⁻¹ ^ N * ((1 + H) ^ N * d ^ N) := add_le_add ha hb
-      _ ≤ r⁻¹ ^ N * ((1 + H) ^ N * e ^ N) + r⁻¹ ^ N * ((1 + H) ^ N * d ^ N) := by
-          have := mul_le_mul_of_nonneg_left hc' hrN
-          linarith
-      _ = (1 + H) ^ N * (e ^ N + d ^ N) * r⁻¹ ^ N := by ring
-  have hT2nn : 0 ≤ 1 + (r * δ)⁻¹ ^ 2 := by positivity
-  have hT3nn : 0 ≤ min 1 ((r * α)⁻¹ ^ N) + min 1 ((r * δ)⁻¹ ^ N) :=
-    add_nonneg (le_min zero_le_one (pow_nonneg hrαnn N)) (le_min zero_le_one (pow_nonneg hrδnn N))
-  calc C * (1 + (r * α)⁻¹ ^ 2) * (1 + (r * δ)⁻¹ ^ 2) * (min 1 ((r * α)⁻¹ ^ N) + min 1 ((r * δ)⁻¹ ^ N))
-      ≤ C * (1 + e ^ 2) * ((1 + D⁻¹) * (1 + H)) * ((1 + H) ^ N * (e ^ N + d ^ N) * r⁻¹ ^ N) := by
-        gcongr
-    _ = C * (1 + e ^ 2) * (1 + D⁻¹) * (e ^ N + d ^ N) * (1 + H) ^ (N + 1) * r⁻¹ ^ N := by ring
-
 scoped instance countable_F : Countable F :=
   (Module.Free.chooseBasis ℚ F).equivFun.toEquiv.countable_iff.2 inferInstance
 
@@ -448,32 +354,6 @@ theorem measurable_integrand [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSp
     rfl
   rw [heq]
   exact measurable_coe_nnreal_real.comp (Measurable.tsum hterm)
-
-theorem majorant_integral [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSpace (AdeleRing (𝓞 F) F)ˣ]
-    (ν₀ : Measure (AdeleRing (𝓞 F) F)ˣ) [ν₀.IsHaarMeasure] :
-    ∃ CK : ℝ, 0 < CK ∧
-      ∀ Ω : Set (AdeleRing (𝓞 F) F)ˣ,
-        IsFundamentalDomain (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F)).range Ω ν₀ →
-        ∀ w : ℝ, 0 < w →
-          IntegrableOn (fun t : (AdeleRing (𝓞 F) F)ˣ => ideleNorm F t ^ (-w)) (Ω ∩ {t | 1 ≤ ideleNorm F t}) ν₀ ∧
-          ∫ t in Ω ∩ {t | 1 ≤ ideleNorm F t}, ideleNorm F t ^ (-w) ∂ν₀ = CK / w := by
-  obtain ⟨CK, hCK, hK4⟩ :=
-    NumberField.TateGlobal.exists_setIntegral_comp_ideleNorm_eq_mul_integral_Ioi_and_setIntegral_ideleNorm_cpow_eq_div F ν₀
-  refine ⟨CK, hCK, fun Ω hΩ w hw => ?_⟩
-  obtain ⟨-, -, hI, hE⟩ := (hK4 Ω hΩ).2.1 (w : ℂ) (by simpa using hw)
-  have hfun : (fun x : (AdeleRing (𝓞 F) F)ˣ => ((ideleNorm F x : ℝ) : ℂ) ^ (-(w : ℂ))) =
-      fun x => ((ideleNorm F x ^ (-w) : ℝ) : ℂ) := by
-    funext x
-    rw [Complex.ofReal_cpow (ideleNorm_pos x).le, Complex.ofReal_neg]
-  rw [hfun] at hI hE
-  refine ⟨?_, ?_⟩
-  · have h__ := hI.re
-    simp at h__
-    exact h__
-  · rw [integral_complex_ofReal] at hE
-    have : ((∫ t in Ω ∩ {t | 1 ≤ ideleNorm F t}, ideleNorm F t ^ (-w) ∂ν₀ : ℝ) : ℂ) = ((CK / w : ℝ) : ℂ) := by
-      rw [hE]; push_cast; rfl
-    exact_mod_cast this
 
 theorem real_bound_small (C c D : ℝ) (hC : 0 ≤ C) (hc : 0 < c) (hD : 0 < D) (N : ℕ) :
     ∃ B : ℝ, 0 ≤ B ∧ ∀ (r α δ H : ℝ), 0 < r → r ≤ 1 → 0 < α → 0 < δ → D ≤ α * δ → α / δ = H → c ≤ H →

@@ -137,14 +137,6 @@ noncomputable def bcAction (ρ : G →* Aut M₀) (hρ : ∀ g : G, (ρ g).hom �
     (bcAction i πM₀ ρ hρ g).hom ≫ pullback.snd _ _ = pullback.snd _ _ :=
   bcAut_hom_snd i πM₀ _ _
 
-theorem bcAction_hom_eq (ρ : G →* Aut M₀) (hρ : ∀ g : G, (ρ g).hom ≫ πM₀ = πM₀) (g : G) :
-    (bcAction i πM₀ ρ hρ g).hom =
-      pullback.lift (pullback.fst πM₀ (Spec.map (CommRingCat.ofHom i)) ≫ (ρ g).hom)
-        (pullback.snd πM₀ (Spec.map (CommRingCat.ofHom i))) (by rw [Category.assoc, hρ, pullback.condition]) := by
-  apply pullback.hom_ext
-  · rw [bcAction_hom_fst, pullback.lift_fst]
-  · rw [bcAction_hom_snd, pullback.lift_snd]
-
 theorem forall_exists_isAffineOpen_invariant_bc (ρ : G →* Aut M₀) (hρ : ∀ g : G, (ρ g).hom ≫ πM₀ = πM₀)
     (hadm₀ : ∀ x : M₀, ∃ U : M₀.Opens, IsAffineOpen U ∧ x ∈ U ∧ ∀ g : G, (ρ g).hom ⁻¹ᵁ U = U) :
     ∀ x : ↥(pullback πM₀ (Spec.map (CommRingCat.ofHom i))), ∃ U : (pullback πM₀ (Spec.map (CommRingCat.ofHom i))).Opens,

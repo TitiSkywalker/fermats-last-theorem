@@ -29,10 +29,6 @@ variable {p : ℕ} [Fact p.Prime]
 theorem nVarpi_nMk {B : Type} [CommRing B] {j : Zp2 p →+* B} (D : GradedCartierModuleData p B j)
     (m m' : D.M) : D.nVarpi (D.nMk (m, m')) = D.nMk (D.varpi m, D.varpi m') := rfl
 
-theorem nsmul_nMk {B : Type} [CommRing B] {j : Zp2 p →+* B} (D : GradedCartierModuleData p B j)
-    (k : ℕ) (m m' : D.M) : k • D.nMk (m, m') = D.nMk (k • m, k • m') := by
-  rw [← map_nsmul]; rfl
-
 theorem nMap_nVarpi {B B' : Type} [CommRing B] [CommRing B'] {j : Zp2 p →+* B} {j' : Zp2 p →+* B'}
     (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
     (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
@@ -110,29 +106,6 @@ theorem nMap_nMap_eq {B1 B2 B3 : Type} [CommRing B1] [CommRing B2] [CommRing B3]
   obtain ⟨⟨a, b⟩, rfl⟩ := D1.nMk_surjective z
   rw [nMap_nMk, nMap_nMk, nMap_nMk, hc, hc]
 
-theorem nsmul_nMap_nMap_eq {B1 B2 B3 : Type} [CommRing B1] [CommRing B2] [CommRing B3]
-    {j1 : Zp2 p →+* B1} {j2 : Zp2 p →+* B2} {j3 : Zp2 p →+* B3}
-    (D1 : GradedCartierModuleData p B1 j1) (D2 : GradedCartierModuleData p B2 j2)
-    (D3 : GradedCartierModuleData p B3 j3)
-    (ρ : D1.M →+ D2.M) (hρV : ∀ x, ρ (D1.verschiebung x) = D2.verschiebung (ρ x))
-    (hρPi : ∀ x, ρ (D1.varpi x) = D2.varpi (ρ x))
-    (u : D2.M →+ D3.M) (huV : ∀ x, u (D2.verschiebung x) = D3.verschiebung (u x))
-    (huPi : ∀ x, u (D2.varpi x) = D3.varpi (u x))
-    (ρ' : D1.M →+ D3.M) (hρ'V : ∀ x, ρ' (D1.verschiebung x) = D3.verschiebung (ρ' x))
-    (hρ'Pi : ∀ x, ρ' (D1.varpi x) = D3.varpi (ρ' x))
-    (e₁ e₂ : ℕ) (he : ∀ a, e₁ • u (ρ a) = e₂ • ρ' a) (y : D1.NMod) :
-    e₁ • D2.nMap D3 u huV huPi (D1.nMap D2 ρ hρV hρPi y) = e₂ • D1.nMap D3 ρ' hρ'V hρ'Pi y := by
-  obtain ⟨⟨a, b⟩, rfl⟩ := D1.nMk_surjective y
-  rw [nMap_nMk, nMap_nMk, nMap_nMk, nsmul_nMk, nsmul_nMk, he, he]
-
-theorem lattice_transport {M1 M2 M3 : Type*} [AddCommMonoid M1] [AddCommMonoid M2]
-    [AddCommMonoid M3] (Nρ : M1 →+ M2) (Nρ' : M1 →+ M3) (Nu : M2 →+ M3)
-    (q e₁ e₂ n m k : ℕ) (hK : ∀ y, q ^ e₁ • Nu (Nρ y) = q ^ e₂ • Nρ' y) (y : M1) (R : M2)
-    (hrel : q ^ k • Nρ y = q ^ (k + n + m) • R) :
-    q ^ (k + e₂) • Nρ' y = q ^ (e₁ + (k + n + m)) • Nu R := by
-  rw [pow_add, pow_add q e₁, mul_smul, mul_smul, ← hK, smul_comm (q ^ k) (q ^ e₁) (Nu (Nρ y)),
-    ← map_nsmul Nu (q ^ k) (Nρ y), hrel, map_nsmul]
-
 end Abstract
 
 section Cartier
@@ -140,11 +113,6 @@ section Cartier
 variable {p : ℕ} [Fact p.Prime]
 
 open MvFormalGroup MvFormalGroup.CartierModule
-
-theorem nsmul_map_eq_map_comp {R : Type} [CommRing R] {d : ℕ} {Φ Φ' : MvFormalGroup d R}
-    [Φ.IsComm] [Φ'.IsComm] (h : Φ.Hom Φ') (e : ℕ) (m : CartierModule p Φ) :
-    e • CartierModule.map h m = CartierModule.map ((e : MvFormalGroup.End Φ').comp h) m := by
-  rw [map_comp, ← endAct_natCast, endAct_apply]
 
 end Cartier
 

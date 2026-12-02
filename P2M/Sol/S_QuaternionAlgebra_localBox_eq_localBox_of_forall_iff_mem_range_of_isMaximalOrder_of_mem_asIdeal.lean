@@ -54,16 +54,6 @@ theorem exists_coords (w : HeightOneSpectrum (𝓞 ℚ)) :
     (AlgEquiv.refl (R := Kv w) (A₁ := ℍ[Kv w, algebraMap ℚ (Kv w) a, (0 : Kv w), algebraMap ℚ (Kv w) b]))
   exact ⟨φ, fun x r => by rw [hφ]; rfl⟩
 
-theorem coords_one_tmul (w : HeightOneSpectrum (𝓞 ℚ))
-    {φ : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) ≃+* ℍ[Kv w, algebraMap ℚ (Kv w) a, algebraMap ℚ (Kv w) b]}
-    (hφ : ∀ (x : ℍ[ℚ, a, b]) (r : Kv w),
-        φ (x ⊗ₜ[ℚ] r) = r • (⟨algebraMap ℚ (Kv w) x.re, algebraMap ℚ (Kv w) x.imI,
-          algebraMap ℚ (Kv w) x.imJ, algebraMap ℚ (Kv w) x.imK⟩ :
-            ℍ[Kv w, algebraMap ℚ (Kv w) a, algebraMap ℚ (Kv w) b]))
-    (c : Kv w) : φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) = algebraMap (Kv w) _ c := by
-  rw [hφ, QuaternionAlgebra.algebraMap_eq]
-  ext <;> simp
-
 theorem tmul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (w : HeightOneSpectrum (𝓞 ℚ))
     {c : Kv w} (hc : c ∈ Ov w) : z ⊗ₜ[ℚ] c ∈ Submodule.localBox Λ w :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
@@ -188,19 +178,6 @@ noncomputable def algHomOfCoords (w : HeightOneSpectrum (𝓞 ℚ)) {N : Type} [
     show f (φ.symm (algebraMap (Kv w) _ c)) = algebraMap (Kv w) _ c
     rw [h1, h2, ← hφ1 c, RingEquiv.symm_apply_apply, hf])
 
-theorem algHomOfCoords_apply (w : HeightOneSpectrum (𝓞 ℚ)) {N : Type} [Fintype N] [DecidableEq N]
-    (φ : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) ≃+* ℍ[Kv w, algebraMap ℚ (Kv w) a, algebraMap ℚ (Kv w) b])
-    (hφ1 : ∀ c : Kv w, φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) =
-      c • (1 : ℍ[Kv w, algebraMap ℚ (Kv w) a, algebraMap ℚ (Kv w) b]))
-    (f : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) →+* Matrix N N (Kv w))
-    (hf : ∀ c : Kv w, f ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) = c • (1 : Matrix N N (Kv w)))
-    (d : ℍ[Kv w, algebraMap ℚ (Kv w) a, algebraMap ℚ (Kv w) b]) :
-    algHomOfCoords w φ hφ1 f hf d = f (φ.symm d) := rfl
-
-theorem nrd_natCast' {K : Type*} [CommRing K] {c₁ c₃ : K} (n : ℕ) :
-    QuaternionAlgebra.nrd ((n : ℕ) : ℍ[K, c₁, c₃]) = (n : K) ^ 2 := by
-  rw [show ((n : ℕ) : ℍ[K, c₁, c₃]) = ⟨(n : K), 0, 0, 0⟩ by ext <;> simp, QuaternionAlgebra.nrd_mk]; ring
-
 noncomputable def linOfCoords (w : HeightOneSpectrum (𝓞 ℚ)) {a₁ b₁ : ℚ} {V : Type*} [AddCommGroup V] [Module (Kv w) V]
     (φH : ℍ[ℚ, a₁, b₁] ⊗[ℚ] (Kv w) ≃+* ℍ[Kv w, algebraMap ℚ (Kv w) a₁, algebraMap ℚ (Kv w) b₁])
     (hφH1 : ∀ c : Kv w, φH ((1 : ℍ[ℚ, a₁, b₁]) ⊗ₜ[ℚ] c) =
@@ -219,16 +196,6 @@ noncomputable def linOfCoords (w : HeightOneSpectrum (𝓞 ℚ)) {a₁ b₁ : �
       rw [RingEquiv.apply_symm_apply, map_mul, RingEquiv.apply_symm_apply, hφH1, Algebra.mul_smul_comm, mul_one])
     rw [this, hsmul]
 
-theorem linOfCoords_apply (w : HeightOneSpectrum (𝓞 ℚ)) {a₁ b₁ : ℚ} {V : Type*} [AddCommGroup V] [Module (Kv w) V]
-    (φH : ℍ[ℚ, a₁, b₁] ⊗[ℚ] (Kv w) ≃+* ℍ[Kv w, algebraMap ℚ (Kv w) a₁, algebraMap ℚ (Kv w) b₁])
-    (hφH1 : ∀ c : Kv w, φH ((1 : ℍ[ℚ, a₁, b₁]) ⊗ₜ[ℚ] c) =
-      c • (1 : ℍ[Kv w, algebraMap ℚ (Kv w) a₁, algebraMap ℚ (Kv w) b₁]))
-    (ξ : ℍ[ℚ, a₁, b₁] ⊗[ℚ] (Kv w) → V)
-    (hadd : ∀ x y, ξ (x + y) = ξ x + ξ y)
-    (hsmul : ∀ (x : ℍ[ℚ, a₁, b₁] ⊗[ℚ] (Kv w)) (c : Kv w), ξ (x * (1 : ℍ[ℚ, a₁, b₁]) ⊗ₜ[ℚ] c) = c • ξ x)
-    (y : ℍ[Kv w, algebraMap ℚ (Kv w) a₁, algebraMap ℚ (Kv w) b₁]) :
-    linOfCoords w φH hφH1 ξ hadd hsmul y = ξ (φH.symm y) := rfl
-
 noncomputable def mulVecHom (w : HeightOneSpectrum (𝓞 ℚ)) {N : Type} [Fintype N] [DecidableEq N]
     (f : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) →+* Matrix N N (Kv w)) (e₀ : N → Kv w) :
     ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) →+ (N → Kv w) where
@@ -236,20 +203,12 @@ noncomputable def mulVecHom (w : HeightOneSpectrum (𝓞 ℚ)) {N : Type} [Finty
   map_zero' := by simp only [f.map_zero, Matrix.zero_mulVec]
   map_add' x y := by simp only [f.map_add, Matrix.add_mulVec]
 
-theorem mulVecHom_apply (w : HeightOneSpectrum (𝓞 ℚ)) {N : Type} [Fintype N] [DecidableEq N]
-    (f : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) →+* Matrix N N (Kv w)) (e₀ : N → Kv w) (d : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w)) :
-    mulVecHom w f e₀ d = (f d).mulVec e₀ := rfl
-
 noncomputable def nrdHom (w : HeightOneSpectrum (𝓞 ℚ))
     (φ : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) ≃+* ℍ[Kv w, algebraMap ℚ (Kv w) a, algebraMap ℚ (Kv w) b]) :
     ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) →* Kv w where
   toFun y := QuaternionAlgebra.nrd (φ y)
   map_one' := by simp only [φ.map_one, nrd_one']
   map_mul' x y := by simp only [φ.map_mul, nrd_mul']
-
-theorem nrdHom_apply (w : HeightOneSpectrum (𝓞 ℚ))
-    (φ : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w) ≃+* ℍ[Kv w, algebraMap ℚ (Kv w) a, algebraMap ℚ (Kv w) b])
-    (y : ℍ[ℚ, a, b] ⊗[ℚ] (Kv w)) : nrdHom w φ y = QuaternionAlgebra.nrd (φ y) := rfl
 
 end RamTransfer
 

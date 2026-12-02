@@ -156,16 +156,6 @@ theorem padicToAdelic_mul_finEmbed_comm {a : GL (Fin 2) (FiniteAdeleRing (𝓞 �
   rw [padicToAdelic_apply, padicToFinAdelic_apply, ← map_mul, ← map_mul,
     localEmbed_mul_comm_of_finComponent_eq_one q ha]
 
-theorem idealBound_ratLevel_eq_of_ne {N N' : ℕ} (hN : N ≠ 0) (hN' : N' ≠ 0) {ℓ : ℕ} [Fact ℓ.Prime]
-    (h : ‖(N : ℚ_[ℓ])‖ = ‖(N' : ℚ_[ℓ])‖) :
-    idealBound (𝓞 ℚ) (ratLevel N) (padicPlace ℓ) = idealBound (𝓞 ℚ) (ratLevel N') (padicPlace ℓ) := by
-  rw [idealBound_ratLevel ℓ hN, idealBound_ratLevel ℓ hN']
-  have hNq : (N : ℚ_[ℓ]) ≠ 0 := by exact_mod_cast hN
-  have hN'q : (N' : ℚ_[ℓ]) ≠ 0 := by exact_mod_cast hN'
-  apply le_antisymm
-  · rw [valued_le_valued_iff ℓ _ _ hN'q, h]
-  · rw [valued_le_valued_iff ℓ _ _ hNq, h]
-
 theorem padicNorm_mul_eq_of_ne {ℓ : ℕ} [Fact ℓ.Prime] (hℓq : ℓ ≠ q) (N : ℕ) :
     ‖((q * N : ℕ) : ℚ_[ℓ])‖ = ‖(N : ℚ_[ℓ])‖ := by
   rw [Nat.cast_mul, norm_mul]
@@ -174,54 +164,7 @@ theorem padicNorm_mul_eq_of_ne {ℓ : ℕ} [Fact ℓ.Prime] (hℓq : ℓ ≠ q) 
     exact (Nat.coprime_primes Fact.out Fact.out).mpr hℓq
   rw [this, one_mul]
 
-theorem apply_eq_mapMatrix_apply (A : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) (i j : Fin 2)
-    (w : HeightOneSpectrum (𝓞 ℚ)) : (A i j) w = ((finAdeleEval (𝓞 ℚ) ℚ w).mapMatrix A) i j := by
-  rw [RingHom.mapMatrix_apply, Matrix.map_apply, finAdeleEval_apply]
-
 variable {q}
-
-theorem isLevelZeroMatrix_of_mapMatrix {N N' : ℕ} (hN : N ≠ 0) (hN' : N' ≠ 0)
-    (hNN' : ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ q → ‖(N : ℚ_[ℓ])‖ = ‖(N' : ℚ_[ℓ])‖)
-    {m A : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)}
-    (hm : IsLevelOneMatrix (𝓞 ℚ) ℚ (ratLevel N) m)
-    (hAq : (finAdeleEval (𝓞 ℚ) ℚ (padicPlace q)).mapMatrix A = 1)
-    (hAw : ∀ w, w ≠ padicPlace q → (finAdeleEval (𝓞 ℚ) ℚ w).mapMatrix A = (finAdeleEval (𝓞 ℚ) ℚ w).mapMatrix m) :
-    IsLevelZeroMatrix (𝓞 ℚ) ℚ (ratLevel N') A := by
-  refine ⟨fun i j w => ?_, fun w => ?_⟩
-  · rw [apply_eq_mapMatrix_apply]
-    by_cases hw : w = padicPlace q
-    · subst hw
-      rw [hAq, Matrix.one_apply]
-      split_ifs
-      · exact one_mem _
-      · exact zero_mem _
-    · rw [hAw w hw, ← apply_eq_mapMatrix_apply]
-      exact hm.integral i j w
-  · rw [apply_eq_mapMatrix_apply]
-    by_cases hw : w = padicPlace q
-    · subst hw
-      rw [hAq, Matrix.one_apply_ne (by decide), map_zero]
-      exact zero_le'
-    · rw [hAw w hw, ← apply_eq_mapMatrix_apply]
-      obtain ⟨ℓ, hℓ, rfl⟩ := exists_eq_padicPlace w
-      haveI : Fact ℓ.Prime := ⟨hℓ⟩
-      have hℓq : ℓ ≠ q := fun h => hw (by subst h; rfl)
-      rw [← idealBound_ratLevel_eq_of_ne hN hN' (hNN' ℓ hℓq)]
-      exact hm.lowerLeft (padicPlace ℓ)
-
-theorem awayPart_mem_finiteLevelZero {N N' : ℕ} (hN : N ≠ 0) (hN' : N' ≠ 0)
-    (hNN' : ∀ (ℓ : ℕ) [Fact ℓ.Prime], ℓ ≠ q → ‖(N : ℚ_[ℓ])‖ = ‖(N' : ℚ_[ℓ])‖)
-    {k : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)} (hk : k ∈ finiteLevelOne (𝓞 ℚ) ℚ (ratLevel N)) :
-    awayPart q k ∈ finiteLevelZero (𝓞 ℚ) ℚ (ratLevel N') := by
-  rw [mem_finiteLevelZero_iff]
-  obtain ⟨hk1, hk2⟩ := mem_finiteLevelOne_iff.mp hk
-  constructor
-  · refine isLevelZeroMatrix_of_mapMatrix hN hN' hNN' hk1 ?_ (fun w hw => mapMatrix_awayPart_of_ne q k hw)
-    rw [mapMatrix_finComponent, finComponent_awayPart, Units.val_one]
-  · refine isLevelZeroMatrix_of_mapMatrix hN hN' hNN' hk2 ?_ (fun w hw => ?_)
-    · rw [mapMatrix_finComponent, map_inv, finComponent_awayPart, inv_one, Units.val_one]
-    · rw [awayPart, mul_inv_rev, inv_inv, Units.val_mul, map_mul, coe_localEmbed,
-        mapMatrix_localMat_of_ne _ _ _ _ hw, mul_one]
 
 variable (q)
 
@@ -257,46 +200,6 @@ theorem padicToFinAdelic_qComp_mul_awayPart (k : GL (Fin 2) (FiniteAdeleRing (�
 theorem finEmbed_eq_padicToAdelic_qComp_mul (k : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
     finEmbed (𝓞 ℚ) ℚ k = padicToAdelic q (qComp q k) * finEmbed (𝓞 ℚ) ℚ (awayPart q k) := by
   rw [padicToAdelic_apply, ← map_mul, padicToFinAdelic_qComp_mul_awayPart]
-
-theorem norm_natCast_q_mul {M' : ℕ} (hqM' : ¬ q ∣ M') : ‖((q * M' : ℕ) : ℚ_[q])‖ = (q : ℝ)⁻¹ := by
-  rw [Nat.cast_mul, norm_mul, Padic.norm_p]
-  have : ‖(M' : ℚ_[q])‖ = 1 := by
-    rw [Padic.norm_natCast_eq_one_iff]
-    exact (Nat.Prime.coprime_iff_not_dvd Fact.out).mpr hqM'
-  rw [this, mul_one]
-
-theorem qComp_level {N : ℕ} (hN0 : N ≠ 0) (hNn : ‖(N : ℚ_[q])‖ = (q : ℝ)⁻¹)
-    {m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)} {c : Matrix (Fin 2) (Fin 2) ℚ_[q]}
-    (hm : IsLevelOneMatrix (𝓞 ℚ) ℚ (ratLevel N) m)
-    (hc : ∀ i j, padicRingEquiv q (c i j) = (m i j) (padicPlace q)) :
-    (∀ i j, ‖c i j‖ ≤ 1) ∧ ‖c 1 0‖ ≤ (q : ℝ)⁻¹ ∧ ‖c 1 1 - 1‖ ≤ (q : ℝ)⁻¹ := by
-  have hNq : ((N : ℕ) : ℚ_[q]) ≠ 0 := by exact_mod_cast hN0
-  refine ⟨fun i j => ?_, ?_, ?_⟩
-  · rw [norm_le_one_iff_mem, hc]
-    exact hm.integral i j (padicPlace q)
-  · have h := hm.lowerLeft (padicPlace q)
-    rw [idealBound_ratLevel q hN0, ← hc, valued_le_valued_iff q _ _ hNq, hNn] at h
-    exact h
-  · have h := hm.lowerRight (padicPlace q)
-    rw [coe_sub_apply, coe_one_apply, idealBound_ratLevel q hN0, ← hc, ← map_one (padicRingEquiv q),
-      ← map_sub, valued_le_valued_iff q _ _ hNq, hNn] at h
-    exact h
-
-theorem qComp_level' {N : ℕ} (hN0 : N ≠ 0) (hNn : ‖(N : ℚ_[q])‖ = (q : ℝ)⁻¹) {k : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)}
-    (hk : k ∈ finiteLevelOne (𝓞 ℚ) ℚ (ratLevel N)) :
-    (∀ i j, ‖(qComp q k : Matrix (Fin 2) (Fin 2) ℚ_[q]) i j‖ ≤ 1) ∧
-      ‖(qComp q k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 0‖ ≤ (q : ℝ)⁻¹ ∧
-      ‖(qComp q k : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 1 - 1‖ ≤ (q : ℝ)⁻¹ ∧
-      (∀ i j, ‖(((qComp q k)⁻¹ : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) i j‖ ≤ 1) ∧
-      ‖(((qComp q k)⁻¹ : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) 1 0‖ ≤ (q : ℝ)⁻¹ := by
-  obtain ⟨h1, h2, h3⟩ := qComp_level q hN0 hNn (mem_finiteLevelOne_iff.mp hk).1 (padicRingEquiv_qComp_apply q k)
-  have hqinv : (qComp q k)⁻¹ = qComp q k⁻¹ := by simp only [qComp, map_inv]
-  have hinv : ∀ i j, padicRingEquiv q ((((qComp q k)⁻¹ : GL (Fin 2) ℚ_[q]) : Matrix (Fin 2) (Fin 2) ℚ_[q]) i j)
-      = (((k⁻¹ : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j)
-        (padicPlace q) := fun i j => by
-    rw [hqinv, padicRingEquiv_qComp_apply]
-  obtain ⟨h4, h5, -⟩ := qComp_level q hN0 hNn (mem_finiteLevelOne_iff.mp hk).2 hinv
-  exact ⟨h1, h2, h3, h4, h5⟩
 
 theorem padicRingEquiv_algebraMap (r : ℚ) :
     padicRingEquiv q (algebraMap ℚ ℚ_[q] r) = algebraMap ℚ ((padicPlace q).adicCompletion ℚ) r := by
@@ -338,27 +241,8 @@ theorem ratArchGL2_globalPoints_apply (γ : GL (Fin 2) ℚ) (i j : Fin 2) :
         (algebraMap ℚ ((default : InfinitePlace ℚ).Completion))) ((γ : Matrix (Fin 2) (Fin 2) ℚ) i j) = _
   exact eq_ratCast _ _
 
-open LanglandsTunnell in
-theorem det_ratArchGL2_globalPoints (γ : GL (Fin 2) ℚ) :
-    ((ratArchGL2 (globalPoints (𝓞 ℚ) ℚ γ)).det : ℝ) = ((γ.det : ℚ) : ℝ) := by
-  rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two,
-    Matrix.det_fin_two]
-  simp only [ratArchGL2_globalPoints_apply]
-  push_cast
-  ring
-
-open LanglandsTunnell in
-theorem ratArchGL2_globalPoints_mul_mem_GLPos {γ : GL (Fin 2) ℚ} (hγ : (γ.det : ℚ) = 1) {h : 𝔸GL}
-    (hh : ratArchGL2 h ∈ Matrix.GLPos (Fin 2) ℝ) : ratArchGL2 (globalPoints (𝓞 ℚ) ℚ γ * h) ∈ Matrix.GLPos (Fin 2) ℝ := by
-  rw [Matrix.mem_glpos] at hh ⊢
-  rw [ratArchGL2_mul, map_mul, Units.val_mul, det_ratArchGL2_globalPoints, hγ]
-  simpa using hh
-
 theorem qComp_mul (a b : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) : qComp q (a * b) = qComp q a * qComp q b := by
   simp only [qComp, map_mul]
-
-theorem qComp_inv (a : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) : qComp q a⁻¹ = (qComp q a)⁻¹ := by
-  simp only [qComp, map_inv]
 
 theorem qComp_padicToFinAdelic (x : GL (Fin 2) ℚ_[q]) : qComp q (padicToFinAdelic q x) = x := by
   apply padicGL_injective q
@@ -664,13 +548,6 @@ theorem map_inv_coe_eq {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (
       = ((g⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map f := by
   rw [← map_inv]; rfl
 
-theorem le_exp_neg_one_of_lt_one {x : WithZero (Multiplicative ℤ)} (h : x < 1) : x ≤ WithZero.exp (-1) := by
-  by_cases hx : x = 0
-  · rw [hx]; exact zero_le'
-  · rw [← WithZero.exp_log hx] at h ⊢
-    rw [← WithZero.exp_zero, WithZero.exp_lt_exp] at h
-    rw [WithZero.exp_le_exp]; omega
-
 theorem valued_algebraMap_eq_valuation (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) :
     Valued.v (algebraMap ℚ (w.adicCompletion ℚ) r) = w.valuation ℚ r := by
   rw [HeightOneSpectrum.algebraMap_adicCompletion, Function.comp_apply,
@@ -685,10 +562,6 @@ theorem valued_algebraMap_intCast_le_one (w : HeightOneSpectrum (𝓞 ℚ)) (n :
 
 theorem mem_integers_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
     x ∈ w.adicCompletionIntegers ℚ ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
-
-theorem valued_algebraMap_integer_le_one (w : HeightOneSpectrum (𝓞 ℚ)) (s : w.adicCompletionIntegers ℚ) :
-    Valued.v (algebraMap (w.adicCompletionIntegers ℚ) (w.adicCompletion ℚ) s) ≤ 1 :=
-  (mem_integers_iff w _).mp s.2
 
 theorem ne_zero_of_v_eq_exp {w : HeightOneSpectrum (𝓞 ℚ)} {x : w.adicCompletion ℚ} {n : ℤ}
     (h : Valued.v x = WithZero.exp n) : x ≠ 0 := by
@@ -1011,43 +884,6 @@ theorem ratArchGL2_realToArch (M : GL (Fin 2) ℝ) : LanglandsTunnell.ratArchGL2
   ext i j
   simp [archComponent_apply, Matrix.GeneralLinearGroup.map_apply, realToInfAdele_apply]
 
-theorem ext_arch_fin {g h : 𝔸GL} (h₁ : glArch (𝓞 ℚ) ℚ g = glArch (𝓞 ℚ) ℚ h)
-    (h₂ : glFin (𝓞 ℚ) ℚ g = glFin (𝓞 ℚ) ℚ h) : g = h := by
-  apply Units.ext
-  apply matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 ℚ) ℚ
-  · refine Matrix.ext fun i j => ?_
-    have e := congrFun (congrFun (congrArg (fun x : GL (Fin 2) (InfiniteAdeleRing ℚ) =>
-      (x : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ))) h₁) i) j
-    simpa [glArch_apply, RingHom.mapMatrix_apply, adeleArch_apply] using e
-  · refine Matrix.ext fun i j => ?_
-    have e := congrFun (congrFun (congrArg (fun x : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) =>
-      (x : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ))) h₂) i) j
-    simpa [glFin_apply, RingHom.mapMatrix_apply, adeleFin_apply] using e
-
-theorem archEmbed_glArch_mul_finEmbed_glFin (g : 𝔸GL) :
-    archEmbed (𝓞 ℚ) ℚ (glArch (𝓞 ℚ) ℚ g) * finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ g) = g := by
-  apply ext_arch_fin
-  · rw [map_mul, glArch_archEmbed, glArch_finEmbed, mul_one]
-  · rw [map_mul, glFin_archEmbed, glFin_finEmbed, one_mul]
-
-theorem eq_realToArch_of_glFin_eq_one {h : 𝔸GL} (hh : glFin (𝓞 ℚ) ℚ h = 1) :
-    h = realToArch (LanglandsTunnell.ratArchGL2 h) := by
-  have e : h = archEmbed (𝓞 ℚ) ℚ (glArch (𝓞 ℚ) ℚ h) := by
-    conv_lhs => rw [← archEmbed_glArch_mul_finEmbed_glFin h, hh, map_one, mul_one]
-  rw [e, realToArch, MonoidHom.comp_apply]
-  congr 1
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  funext w
-  have hw : w = default := Subsingleton.elim _ _
-  subst hw
-  rw [Matrix.GeneralLinearGroup.map_apply, realToInfAdele_apply, ratArchGL2_def,
-    Matrix.GeneralLinearGroup.map_apply, archComponent_apply, glArch_archEmbed]
-  simp
-
-theorem eq_of_glFin_eq_one_of_ratArchGL2_eq {h h' : 𝔸GL} (hh : glFin (𝓞 ℚ) ℚ h = 1) (hh' : glFin (𝓞 ℚ) ℚ h' = 1)
-    (e : LanglandsTunnell.ratArchGL2 h = LanglandsTunnell.ratArchGL2 h') : h = h' := by
-  rw [eq_realToArch_of_glFin_eq_one hh, eq_realToArch_of_glFin_eq_one hh', e]
-
 theorem exists_glFin_eq_one_ratArchGL2_eq (A : GL (Fin 2) ℝ) :
     ∃ h : 𝔸GL, glFin (𝓞 ℚ) ℚ h = 1 ∧ LanglandsTunnell.ratArchGL2 h = A :=
   ⟨realToArch A, glFin_realToArch A, ratArchGL2_realToArch A⟩
@@ -1083,9 +919,6 @@ theorem padicPlace_asIdeal : (padicPlace ℓ).asIdeal = Ideal.span {((ℓ : ℕ)
   constructor
   · intro hx; have := map_dvd e.symm hx; rwa [map_natCast, RingEquiv.symm_apply_apply] at this
   · intro hx; have := map_dvd e hx; rwa [map_natCast] at this
-
-theorem natCast_mem_padicPlace : ((ℓ : ℕ) : 𝓞 ℚ) ∈ (padicPlace ℓ).asIdeal := by
-  rw [padicPlace_asIdeal]; exact Ideal.mem_span_singleton_self _
 
 theorem intCast_mem_padicPlace_iff (n : ℤ) : ((n : ℤ) : 𝓞 ℚ) ∈ (padicPlace ℓ).asIdeal ↔ (ℓ : ℤ) ∣ n := by
   rw [padicPlace_asIdeal, Ideal.mem_span_singleton]

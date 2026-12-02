@@ -21,34 +21,6 @@ p2m_open "ModularCurve"
 
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ}
 
-theorem gamma0_diag (γ : Gamma0 M) :
-    (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) * (((γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) = 1 := by
-  have hdet := Matrix.SpecialLinearGroup.det_coe (γ : SL(2, ℤ))
-  rw [Matrix.det_fin_two] at hdet
-  have h10 : (((γ : SL(2, ℤ)) 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp γ.2
-  have := congrArg (Int.cast : ℤ → ZMod M) hdet
-  push_cast at this
-  rw [h10, mul_zero, sub_zero] at this
-  exact this
-
-theorem mul_inv_mem_Gamma1 (γ γ' : Gamma0 M)
-    (h : (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) = (((γ' : SL(2, ℤ)) 0 0 : ℤ) : ZMod M)) :
-    ((γ * γ'⁻¹ : Gamma0 M) : SL(2, ℤ)) ∈ Gamma1 M := by
-  have hd := gamma0_diag γ
-  have hd' := gamma0_diag γ'
-  have h10 : (((γ : SL(2, ℤ)) 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp γ.2
-  have h10' : (((γ' : SL(2, ℤ)) 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp γ'.2
-  have hmul : ((γ * γ'⁻¹ : Gamma0 M) : SL(2, ℤ)) = (γ : SL(2, ℤ)) * (γ' : SL(2, ℤ))⁻¹ := rfl
-  rw [Gamma1_mem, hmul]
-  simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two,
-    Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
-  push_cast
-  rw [h10, h10']
-  refine ⟨?_, ?_, by ring⟩
-  · rw [h]; linear_combination hd'
-  · rw [← h]; linear_combination hd
-
 theorem Gamma1_le_GammaH : Gamma1 M ≤ CohCarrier.GammaH M H := by
   intro A hA
   have hA' := hA
@@ -65,19 +37,9 @@ theorem Gamma1_le_GammaH : Gamma1 M ≤ CohCarrier.GammaH M H := by
 theorem T_mem_GammaH : ModularGroup.T ∈ CohCarrier.GammaH M H :=
   Gamma1_le_GammaH (by rw [Gamma1_mem]; simp [ModularGroup.T])
 
-theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
-  rw [Gamma1_mem]; simp [ModularGroup.T]
-
 theorem one_mem_strictPeriods {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ) :
     (1 : ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]; exact AddSubgroup.mem_zmultiples _
-
-theorem intSeriesC_C_mul (L : Type*) [Field L] (z : ℤ) (p : PowerSeries ℤ) :
-    intSeriesC L (PowerSeries.C z * p) = (z : L) • intSeriesC L p := by
-  rw [intSeriesC_mul]
-  have : intSeriesC L (PowerSeries.C z) = HahnSeries.C (z : L) := by
-    simp [intSeriesC]
-  rw [this, HahnSeries.C_mul_eq_smul]
 
 theorem isIntegralQExp_pow_smul {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ) {w : ℤ}
     (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) w) {pf : PowerSeries ℤ} (hf : IsIntegralQExp f pf) (c : ℕ) :
@@ -92,23 +54,6 @@ theorem coe_real_pow_smul {Γ : Subgroup SL(2, ℤ)} {w : ℤ} (φ : ModularForm
   ext τ
   rw [ModularForm.coe_smul, Pi.smul_apply, Pi.smul_apply, Complex.real_smul, smul_eq_mul]
   push_cast
-  rfl
-
-theorem intSeriesC_ne_zero_of_ne_zero {w : ℤ} (φ : ModularForm (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)) w)
-    {p : PowerSeries ℤ} (hp : IsIntegralQExp φ p) (hφ : (⇑φ : UpperHalfPlane → ℂ) ≠ 0) : intSeriesC ℚ p ≠ 0 := by
-  intro h0
-  apply hφ
-  have hp0 : p = 0 := by
-    ext n
-    have := congrArg (fun s : LaurentSeries ℚ => s.coeff n) h0
-    simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, HahnSeries.coeff_zero,
-      eq_intCast, Int.cast_eq_zero] at this
-    simpa using this
-  have hq : UpperHalfPlane.qExpansion 1 ⇑φ = 0 := by
-    unfold IsIntegralQExp at hp
-    rw [← hp, hp0, map_zero]
-  have := (ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods T_mem_GammaH) φ).mp hq
-  rw [this]
   rfl
 
 theorem intSeriesC_eq_zero_of_eq_zero {w : ℤ} (φ : ModularForm (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)) w)

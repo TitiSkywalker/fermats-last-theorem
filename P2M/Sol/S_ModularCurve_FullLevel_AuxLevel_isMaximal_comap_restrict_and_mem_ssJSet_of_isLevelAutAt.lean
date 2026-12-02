@@ -43,28 +43,6 @@ open scoped MatrixGroups
 
 namespace TD1ConnAux
 
-theorem hι_cast {L : Type} [Field L] (q ℓ' : ℕ) (ξ : L)
-    (hιξ : ∃ ι : L →+* ℂ, ι ξ = Complex.exp (2 * Real.pi * Complex.I / (q * ℓ'))) :
-    ∃ ι : L →+* ℂ, ι ξ = Complex.exp (2 * Real.pi * Complex.I / ((q * ℓ' : ℕ) : ℂ)) := by
-  obtain ⟨ι, hι⟩ := hιξ
-  exact ⟨ι, by rw [hι]; push_cast; rfl⟩
-
-theorem levelAut_mem_chartAlgFin
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (ℓ' : ℕ) [Fact ℓ'.Prime]
-    (L : Type) [Field L] [CharZero L] (ξ : L)
-    (hιξ : ∃ ι : L →+* ℂ, ι ξ = Complex.exp (2 * Real.pi * Complex.I / (q * ℓ')))
-    (K : IntermediateField L (LaurentSeries L))
-    (A₀ : Type) [CommRing A₀] [Algebra A₀ L] [Algebra A₀ ↥K] [IsScalarTower A₀ L ↥K]
-    (j : ↥K) (hj : ((j : LaurentSeries L)) = ModularCurve.coeffEmb L ModularCurve.jq) [Fact (j ≠ 0)]
-    (γ : SL(2, ℤ)) (τ : ↥K ≃ₐ[L] ↥K)
-    (hτ : ModularCurve.FullLevel.IsLevelAutAt L (q * ℓ') ξ (q * ℓ') ((q * ℓ') ^ 2 * M')
-      (ModularCurve.FullLevel.levelH (q * ℓ') M') γ⁻¹ K τ) :
-    ∀ a : ↥K, a ∈ chartAlgFin A₀ (↥K) j → τ a ∈ chartAlgFin A₀ (↥K) j := by
-  haveI : NeZero (q * ℓ') := ⟨Nat.mul_ne_zero (Fact.out : q.Prime).ne_zero (Fact.out : ℓ'.Prime).ne_zero⟩
-  intro a ha
-  exact ModularCurve.FullLevel.map_mem_chartAlgFin_of_isLevelAutAt (q * ℓ') M' L (q * ℓ') ξ (hι_cast q ℓ' ξ hιξ) K A₀ j hj
-    (ModularCurve.FullLevel.levelH (q * ℓ') M') γ⁻¹ τ hτ a ha
-
 theorem isLevelAutAt_symm
     (q : ℕ) [Fact q.Prime] (hq : 5 ≤ q) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')
     (ℓ' : ℕ) [Fact ℓ'.Prime] (hℓ'3 : 3 ≤ ℓ') (hℓ'q : ℓ' ≠ q) (hℓ'M' : ¬ ℓ' ∣ M')
@@ -95,41 +73,9 @@ theorem isLevelAutAt_symm
     rw [this]; rfl
   rw [← hτ'eq]; exact hτ'
 
-theorem levelAut_symm_mem_chartAlgFin
-    (q : ℕ) [Fact q.Prime] (hq : 5 ≤ q) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')
-    (ℓ' : ℕ) [Fact ℓ'.Prime] (hℓ'3 : 3 ≤ ℓ') (hℓ'q : ℓ' ≠ q) (hℓ'M' : ¬ ℓ' ∣ M')
-    (L : Type) [Field L] [CharZero L] (ξ : L) (hξ : IsPrimitiveRoot ξ (q * ℓ'))
-    (hιξ : ∃ ι : L →+* ℂ, ι ξ = Complex.exp (2 * Real.pi * Complex.I / (q * ℓ')))
-    (K : IntermediateField L (LaurentSeries L))
-    (hK : K = ModularCurve.laurentBaseChange L
-      (ModularCurve.xHFunctionField ((q * ℓ') ^ 2 * M') (ModularCurve.FullLevel.levelH (q * ℓ') M')))
-    (A₀ : Type) [CommRing A₀] [Algebra A₀ L] [Algebra A₀ ↥K] [IsScalarTower A₀ L ↥K]
-    (j : ↥K) (hj : ((j : LaurentSeries L)) = ModularCurve.coeffEmb L ModularCurve.jq) [Fact (j ≠ 0)]
-    (γ : SL(2, ℤ)) (hγ0 : γ ∈ CongruenceSubgroup.Gamma0 M') (τ : ↥K ≃ₐ[L] ↥K)
-    (hτ : ModularCurve.FullLevel.IsLevelAutAt L (q * ℓ') ξ (q * ℓ') ((q * ℓ') ^ 2 * M')
-      (ModularCurve.FullLevel.levelH (q * ℓ') M') γ⁻¹ K τ) :
-    ∀ a : ↥K, a ∈ chartAlgFin A₀ (↥K) j → τ.symm a ∈ chartAlgFin A₀ (↥K) j := by
-  haveI : NeZero (q * ℓ') := ⟨Nat.mul_ne_zero (Fact.out : q.Prime).ne_zero (Fact.out : ℓ'.Prime).ne_zero⟩
-  have hsymm := isLevelAutAt_symm q hq M' hqM' ℓ' hℓ'3 hℓ'q hℓ'M' L ξ hξ hιξ K hK γ hγ0 τ hτ
-  have hsymm' : ModularCurve.FullLevel.IsLevelAutAt L (q * ℓ') ξ (q * ℓ') ((q * ℓ') ^ 2 * M')
-      (ModularCurve.FullLevel.levelH (q * ℓ') M') (γ⁻¹)⁻¹ K τ.symm := by rw [inv_inv]; exact hsymm
-  intro a ha
-  exact ModularCurve.FullLevel.map_mem_chartAlgFin_of_isLevelAutAt (q * ℓ') M' L (q * ℓ') ξ (hι_cast q ℓ' ξ hιξ) K A₀ j hj
-    (ModularCurve.FullLevel.levelH (q * ℓ') M') (γ⁻¹)⁻¹ τ.symm hsymm' a ha
-
 end TD1ConnAux
 
 namespace SSPermuteAux
-
-theorem map_evalPhi {R S : Type*} [CommRing R] [CommRing S] (Φ : Polynomial (Polynomial ℤ)) (ψ : R →+* S)
-    (x y : R) :
-    ψ (Φ.eval₂ (Polynomial.aeval (R := ℤ) x).toRingHom y) =
-      Φ.eval₂ (Polynomial.aeval (R := ℤ) (ψ x)).toRingHom (ψ y) := by
-  rw [Polynomial.hom_eval₂]
-  congr 1
-  apply Polynomial.ringHom_ext
-  · intro n; simp [algebraMap_int_eq]
-  · simp [Polynomial.aeval_X]
 
 theorem kronecker_eval (q : ℕ) [Fact q.Prime] (data : ModularCurve.ModularPolynomialData q)
     (Ω : Type) [CommRing Ω] [CharP Ω q] (x y : Ω)

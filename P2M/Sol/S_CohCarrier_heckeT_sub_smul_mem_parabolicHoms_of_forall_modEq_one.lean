@@ -45,10 +45,6 @@ theorem conj_T_zpow_eq_unipMat (δ : SL(2, ℤ)) (m : ℤ) :
   · ring
   · linear_combination hdet
 
-theorem trace_unipMat (p q m : ℤ) : ((unipMat p q m : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace = 2 := by
-  rw [Matrix.trace_fin_two]
-  simp [unipMat]
-
 theorem unipMat_pow (δ : SL(2, ℤ)) (h : ℤ) (n : ℕ) :
     (unipMat (δ 0 0) (δ 1 0) h) ^ n = unipMat (δ 0 0) (δ 1 0) (h * n) := by
   rw [← conj_T_zpow_eq_unipMat, ← conj_T_zpow_eq_unipMat, conj_pow, ← zpow_natCast, ← _root_.zpow_mul]

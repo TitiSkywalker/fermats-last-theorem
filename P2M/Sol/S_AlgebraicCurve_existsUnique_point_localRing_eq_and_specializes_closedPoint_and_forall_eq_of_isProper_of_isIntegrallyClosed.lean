@@ -275,11 +275,6 @@ theorem φ_locHom (z : X) (s : X.presheaf.stalk z) :
 theorem locHom_injective (z : X) : Function.Injective (locHom φ z) :=
   φ.symm.injective.comp (IsFractionRing.injective (X.presheaf.stalk z) X.functionField)
 
-theorem range_locHom (z : X) : (locHom φ z).range = SemistableModel.localRing X φ z := rfl
-
-theorem mem_localRing_iff (z : X) (f : F) :
-    f ∈ SemistableModel.localRing X φ z ↔ ∃ s, locHom φ z s = f := Iff.rfl
-
 theorem locHom_mem (z : X) (s : X.presheaf.stalk z) : locHom φ z s ∈ SemistableModel.localRing X φ z :=
   ⟨s, rfl⟩
 
@@ -319,9 +314,6 @@ noncomputable def VK (V : ValuationSubring F) : ValuationSubring X.functionField
 
 theorem mem_VK_iff (V : ValuationSubring F) (k : X.functionField) : k ∈ VK φ V ↔ φ.symm k ∈ V := Iff.rfl
 
-theorem algebraMap_mem_VK_iff (V : ValuationSubring F) (z : X) (s : X.presheaf.stalk z) :
-    algebraMap (X.presheaf.stalk z) X.functionField s ∈ VK φ V ↔ locHom φ z s ∈ V := Iff.rfl
-
 theorem mem_VK_nonunits_iff (V : ValuationSubring F) (k : X.functionField) :
     k ∈ (VK φ V).nonunits ↔ φ.symm k ∈ V.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, mem_VK_iff, map_inv₀,
@@ -346,20 +338,6 @@ end M3aGlue
 p2m_reactivate "P2MW.S_AlgebraicCurve_existsUnique_point_localRing_eq_and_specializes_closedPoint_and_forall_eq_of_isProper_of_isIntegrallyClosed.M3aGlue"
 
 namespace M3aGlue
-
-theorem eq_bot_or_eq_maximalIdeal {L : Type} [Field L] (A : ValuationSubring L)
-    (hrk : ∀ a b : ↥A, a ∈ maximalIdeal ↥A → b ≠ 0 → ∃ n : ℕ, b ∣ a ^ n)
-    (𝔭 : Ideal ↥A) [𝔭.IsPrime] : 𝔭 = ⊥ ∨ 𝔭 = maximalIdeal ↥A := by
-  classical
-  by_cases h : 𝔭 = ⊥
-  · exact Or.inl h
-  · right
-    obtain ⟨b, hb𝔭, hb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-    refine le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top ‹_›)) ?_
-    intro a ha
-    obtain ⟨n, c, hc⟩ := hrk a b ha hb0
-    have : a ^ n ∈ 𝔭 := by rw [hc]; exact Ideal.mul_mem_right _ _ hb𝔭
-    exact Ideal.IsPrime.mem_of_pow_mem ‹_› n this
 
 theorem eq_top_or_eq_of_le {L : Type} [Field L] (A : ValuationSubring L)
     (hrk : ∀ a b : ↥A, a ∈ maximalIdeal ↥A → b ≠ 0 → ∃ n : ℕ, b ∣ a ^ n)
@@ -548,12 +526,6 @@ theorem IsCentre.sub {V : ValuationSubring F} {z : X} (h : IsCentre φ V z) :
 theorem IsCentre.dom {V : ValuationSubring F} {z : X} (h : IsCentre φ V z) :
     ∀ s ∈ maximalIdeal (X.presheaf.stalk z), algebraMap (X.presheaf.stalk z) X.functionField s ∈ (VK φ V).nonunits :=
   fun s hs => (mem_VK_nonunits_iff φ V _).2 (h.2 s hs)
-
-theorem isCentre_of_VK (φ : F ≃+* X.functionField) {V : ValuationSubring F} {z : X}
-    (hsub : ∀ s : X.presheaf.stalk z, algebraMap (X.presheaf.stalk z) X.functionField s ∈ VK φ V)
-    (hdom : ∀ s ∈ maximalIdeal (X.presheaf.stalk z),
-      algebraMap (X.presheaf.stalk z) X.functionField s ∈ (VK φ V).nonunits) : IsCentre φ V z :=
-  ⟨(forall_mem_VK_iff φ V z).1 hsub, fun s hs => (mem_VK_nonunits_iff φ V _).1 (hdom s hs)⟩
 
 theorem IsCentre.mem {V : ValuationSubring F} {z : X} (h : IsCentre φ V z) (s : X.presheaf.stalk z) :
     locHom φ z s ∈ V := h.1 (locHom_mem φ z s)

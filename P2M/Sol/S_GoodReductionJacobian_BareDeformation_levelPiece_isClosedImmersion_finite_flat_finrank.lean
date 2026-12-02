@@ -61,16 +61,6 @@ p2m_export "GoodReductionJacobian.BareDeformation" "liftG"
   D.cart.lift_fst _ _ _
 
 p2m_export "GoodReductionJacobian.BareDeformation" "liftG_g"
-theorem pushG_liftG {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t' : T ⟶ Spec (CommRingCat.of B)) (ht) (P : SchemeHomOver t' D.f) :
-    D.pushG t t' ht (D.liftG t t' ht P) = P :=
-  Subtype.ext (D.liftG_g t t' ht P)
-
-theorem liftG_pushG {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t' : T ⟶ Spec (CommRingCat.of B)) (ht) (Q : SchemeHomOver t fₛ) :
-    D.liftG t t' ht (D.pushG t t' ht Q) = Q :=
-  D.ext_g _ _ (by rw [liftG_g, pushG_coe])
-
 private theorem _root_.GoodReductionJacobian.BareDeformation.mul_pushG {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
     (t' : T ⟶ Spec (CommRingCat.of B)) (ht : t' = t ≫ Spec.map (CommRingCat.ofHom (algebraMap B S)))
     (P Q : SchemeHomOver t fₛ) :
@@ -80,18 +70,6 @@ private theorem _root_.GoodReductionJacobian.BareDeformation.mul_pushG {T : Sche
   rfl
 
 p2m_export "GoodReductionJacobian.BareDeformation" "mul_pushG"
-
-theorem one_g {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t' : T ⟶ Spec (CommRingCat.of B)) (ht : t' = t ≫ Spec.map (CommRingCat.ofHom (algebraMap B S))) :
-    (Lₛ.one t).1 ≫ D.g = (D.L.one t').1 := by
-  set u := D.pushG t t' ht (Lₛ.one t) with hu
-  have h1 : D.L.mul t' u u = u := by
-    apply Subtype.ext
-    rw [hu, D.mul_pushG t t' ht, Lₛ.one_mul, pushG_coe]
-  letI := D.L.pointGroup t'
-  have h2 : u = 1 := mul_eq_left.mp h1
-  have h3 : u.1 = (D.L.one t').1 := congrArg Subtype.val h2
-  rw [← h3, hu, pushG_coe]
 
 end Lift
 
@@ -122,14 +100,6 @@ theorem comp_schemeNsmul_eq_of_torsion {R : Type u} [CommRing R] {A : Scheme.{u}
     (hP : L.nsmul t n P = L.one t) :
     P.1 ≫ L.schemeNsmul n = (P.1 ≫ f) ≫ (L.one (𝟙 _)).1 := by
   rw [← RelativeGroupLaw.coe_nsmul_eq_comp_schemeNsmul, hP, one_coe, P.2]
-
-theorem torsion_of_comp_schemeNsmul_eq {R : Type u} [CommRing R] {A : Scheme.{u}}
-    {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f)
-    (h : P.1 ≫ L.schemeNsmul n = (P.1 ≫ f) ≫ (L.one (𝟙 _)).1) :
-    L.nsmul t n P = L.one t := by
-  apply Subtype.ext
-  rw [RelativeGroupLaw.coe_nsmul_eq_comp_schemeNsmul, h, P.2, ← one_coe]
 
 theorem isClosedImmersion_oneSection {R : Type u} [CommRing R] {A : Scheme.{u}}
     {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f) [IsSeparated f] :
@@ -214,9 +184,6 @@ theorem flat_levKer_comp : Flat (levKer E₀ ≫ E₀.L.schemeKerStr N) := by
 
 theorem lfp_levKer_comp : LocallyOfFinitePresentation (levKer E₀ ≫ E₀.L.schemeKerStr N) := by
   rw [levKer_snd]; exact E₀.lev_finitePresentation
-
-theorem finite_levKer_comp : IsFinite (levKer E₀ ≫ E₀.L.schemeKerStr N) := by
-  rw [levKer_snd]; exact E₀.lev_finite
 
 end Level
 p2m_reactivate "P2MW.S_GoodReductionJacobian_BareDeformation_levelPiece_isClosedImmersion_finite_flat_finrank.GoodReductionJacobian P2MW.S_GoodReductionJacobian_BareDeformation_levelPiece_isClosedImmersion_finite_flat_finrank.GoodReductionJacobian.BareDeformation"

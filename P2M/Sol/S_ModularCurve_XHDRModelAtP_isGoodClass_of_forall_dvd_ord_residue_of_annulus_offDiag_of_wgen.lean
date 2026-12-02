@@ -124,20 +124,6 @@ theorem gu_prod {ι : Type*} (R : RegularProlongation A F Fbar) (s : Finset ι) 
     rw [Finset.prod_insert ha]
     exact gu_mul R (hx a (Finset.mem_insert_self a s)) (ih fun i hi => hx i (Finset.mem_insert_of_mem hi))
 
-theorem gu_algebraMap (R : RegularProlongation A F Fbar) {c : L} (hcA : c ∈ A) (hu : IsUnit (⟨c, hcA⟩ : A)) :
-    ∃ h : algebraMap L F c ∈ R.integers, R.residue ⟨algebraMap L F c, h⟩ ≠ 0 := by
-  have hmem : algebraMap L F c ∈ R.integers := (R.algebraMap_mem_iff c).mpr hcA
-  refine ⟨hmem, ?_⟩
-  have h := R.residue_algebraMap ⟨c, hcA⟩
-  have hx : (⟨algebraMap L F c, hmem⟩ : R.integers) =
-      ⟨algebraMap L F ((⟨c, hcA⟩ : A) : L), (R.algebraMap_mem_iff _).mpr (⟨c, hcA⟩ : A).2⟩ := rfl
-  rw [hx, h]
-  intro h0
-  have hres0 : IsLocalRing.residue A ⟨c, hcA⟩ = 0 :=
-    (algebraMap (ResidueField A) Fbar).injective (by rw [h0, map_zero])
-  rw [IsLocalRing.residue_eq_zero_iff] at hres0
-  exact (IsLocalRing.mem_maximalIdeal _).mp hres0 hu
-
 theorem ord_finset_prod {ι : Type*} (V : Place L F) (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
     V.ord (∏ i ∈ s, f i) = ∑ i ∈ s, V.ord (f i) := by
   classical

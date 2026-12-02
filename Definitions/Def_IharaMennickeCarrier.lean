@@ -158,15 +158,6 @@ section Regimes
 
 variable (q m : ℕ)
 
-def MennickeSaturated : Prop :=
-  (q ^ 2 - 1) ∣ m ∧ ∀ ℓ : ℕ, ℓ.Prime → ℓ ∣ m → ℓ ∣ (q ^ 2 - 1)
-
-def MennickeCentralityCoprime (hmq : Nat.Coprime m q) : Prop :=
-  Nat.Coprime m (q ^ 2 - 1) → mennickeZ q m hmq = ⊤
-
-def MennickeLemma22Statement : Prop :=
-  ∀ m : ℕ, ∀ hmq : Nat.Coprime m q, MennickeSaturated q m → mennickeZ q m hmq = ⊤
-
 end Regimes
 
 section Lemma21

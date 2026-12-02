@@ -46,11 +46,6 @@ def ringCocone (hRc : ∀ i j hij x, g j (φ i j hij x) = g i x) : Cocone (ringD
 
 noncomputable def specDiag : κᵒᵖ ⥤ Scheme.{u} := (ringDiag φ).op ⋙ Scheme.Spec
 
-theorem specDiag_obj (j : κᵒᵖ) : (specDiag φ).obj j = Spec (CommRingCat.of (G j.unop)) := rfl
-
-theorem specDiag_map {j k : κᵒᵖ} (h : j ⟶ k) :
-    (specDiag φ).map h = Spec.map (CommRingCat.ofHom (φ k.unop j.unop (leOfHom h.unop))) := rfl
-
 scoped instance isAffine_specDiag_obj (j : κᵒᵖ) : IsAffine ((specDiag φ).obj j) := (inferInstance : IsAffine (Spec _))
 
 scoped instance isAffineHom_specDiag_map {j k : κᵒᵖ} (h : j ⟶ k) : IsAffineHom ((specDiag φ).map h) :=
@@ -74,8 +69,6 @@ noncomputable def specCone : Cone (specDiag φ) := Scheme.Spec.mapCone (ringCoco
 
 theorem specCone_pt : (specCone φ g hR).pt = Spec (CommRingCat.of R) := rfl
 
-theorem specCone_π (j : κᵒᵖ) : (specCone φ g hR).π.app j = Spec.map (CommRingCat.ofHom (g j.unop)) := rfl
-
 noncomputable def isLimitSpecCone : IsLimit (specCone φ g hR) :=
   haveI : PreservesLimitsOfSize.{u, u} Scheme.Spec.{u} := ΓSpec.adjunction.rightAdjoint_preservesLimits
   isLimitOfPreserves Scheme.Spec (isColimitRingCocone φ g hR).op
@@ -93,8 +86,6 @@ noncomputable abbrev sφ {j k : κ} (h : j ≤ k) : Spec (CommRingCat.of (G k)) 
 
 noncomputable abbrev sg (j : κ) : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of (G j)) :=
   Spec.map (CommRingCat.ofHom (g j))
-
-theorem sφ_irrel {j k : κ} (h h' : j ≤ k) : sφ φ h = sφ φ h' := rfl
 
 theorem sg_comp (hRc : ∀ i j hij x, g j (φ i j hij x) = g i x) {j k : κ} (hjk : j ≤ k) :
     sg g k ≫ sφ φ hjk = sg g j := by
@@ -137,8 +128,6 @@ noncomputable def t : D φ b hb fX ⟶ (Functor.const _).obj (Spec (CommRingCat.
     simp only [Functor.const_obj_obj, Functor.const_obj_map, Category.comp_id, D]
     rw [← Category.assoc, pullback.lift_fst, Category.comp_id]
 
-theorem D_obj (j : κᵒᵖ) : (D φ b hb fX).obj j = pullback fX (sφ φ (hb j.unop)) := rfl
-
 theorem D_map_fst {j k : κᵒᵖ} (f : j ⟶ k) :
     (D φ b hb fX).map f ≫ pullback.fst fX (sφ φ (hb k.unop)) = pullback.fst fX (sφ φ (hb j.unop)) :=
   (pullback.lift_fst _ _ _).trans (Category.comp_id _)
@@ -147,8 +136,6 @@ theorem D_map_snd {j k : κᵒᵖ} (f : j ⟶ k) :
     (D φ b hb fX).map f ≫ pullback.snd fX (sφ φ (hb k.unop)) =
       pullback.snd fX (sφ φ (hb j.unop)) ≫ sφ φ (leOfHom f.unop) :=
   pullback.lift_snd _ _ _
-
-theorem t_app (j : κᵒᵖ) : (t φ b hb fX).app j = pullback.fst fX (sφ φ (hb j.unop)) ≫ fX := rfl
 
 theorem isPullback_D_map {j k : κᵒᵖ} (f : j ⟶ k) :
     IsPullback ((D φ b hb fX).map f) (pullback.snd fX (sφ φ (hb j.unop))) (pullback.snd fX (sφ φ (hb k.unop)))
@@ -195,8 +182,6 @@ noncomputable def c : Cone (D φ b hb fX) where
         · simp only [Category.assoc, pullback.lift_fst, Category.comp_id]
         · simp only [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
           rw [sg_comp φ g hRc] }
-
-theorem c_pt : (c φ g b hb fX hRc).pt = pullback fX (sg g b) := rfl
 
 theorem c_π_fst (j : κᵒᵖ) :
     (c φ g b hb fX hRc).π.app j ≫ pullback.fst fX (sφ φ (hb j.unop)) = pullback.fst fX (sg g b) :=
@@ -251,53 +236,10 @@ noncomputable def sndL (φ : ∀ j k : κ, j ≤ k → G j →+* G k) [DirectedS
     (D φ b hb fX).obj (op j) ⟶ Spec (CommRingCat.of (G j)) :=
   pullback.snd fX (sφ φ (hb j))
 
-theorem proj_def (j : κ) : (c φ g b hb fX hRc).π.app (op j) = proj φ g hb fX hRc j := rfl
-theorem fstL_def (j : κ) : pullback.fst fX (sφ φ (hb j)) = fstL φ hb fX j := rfl
-theorem sndL_def (j : κ) : pullback.snd fX (sφ φ (hb j)) = sndL φ hb fX j := rfl
-theorem t_appL (j : κ) : (t φ b hb fX).app (op j) = fstL φ hb fX j ≫ fX := rfl
-
-theorem hom_extL {j : κ} {W : Scheme.{u}} {a a' : W ⟶ (D φ b hb fX).obj (op j)}
-    (h₁ : a ≫ fstL φ hb fX j = a' ≫ fstL φ hb fX j) (h₂ : a ≫ sndL φ hb fX j = a' ≫ sndL φ hb fX j) : a = a' :=
-  pullback.hom_ext h₁ h₂
-
-theorem conditionL (j : κ) : fstL φ hb fX j ≫ fX = sndL φ hb fX j ≫ sφ φ (hb j) := pullback.condition
-
-noncomputable def liftL (φ : ∀ j k : κ, j ≤ k → G j →+* G k) [DirectedSystem G fun j k h => ⇑(φ j k h)]
-    (hb : ∀ j, b ≤ j) (fX : X ⟶ Spec (CommRingCat.of (G b))) (j : κ) {W : Scheme.{u}} (a : W ⟶ X)
-    (a' : W ⟶ Spec (CommRingCat.of (G j))) (w : a ≫ fX = a' ≫ sφ φ (hb j)) : W ⟶ (D φ b hb fX).obj (op j) :=
-  pullback.lift a a' w
-
-theorem liftL_fstL (j : κ) {W : Scheme.{u}} (a : W ⟶ X) (a' : W ⟶ Spec (CommRingCat.of (G j)))
-    (w : a ≫ fX = a' ≫ sφ φ (hb j)) : liftL φ hb fX j a a' w ≫ fstL φ hb fX j = a :=
-  pullback.lift_fst _ _ _
-
-theorem liftL_sndL (j : κ) {W : Scheme.{u}} (a : W ⟶ X) (a' : W ⟶ Spec (CommRingCat.of (G j)))
-    (w : a ≫ fX = a' ≫ sφ φ (hb j)) : liftL φ hb fX j a a' w ≫ sndL φ hb fX j = a' :=
-  pullback.lift_snd _ _ _
-
-theorem D_map_eq {j j' : κ} (f f' : (op j' : κᵒᵖ) ⟶ op j) : (D φ b hb fX).map f = (D φ b hb fX).map f' := by
-  rw [Subsingleton.elim f f']
-
-theorem D_map_fstL {j j' : κ} (f : (op j' : κᵒᵖ) ⟶ op j) : (D φ b hb fX).map f ≫ fstL φ hb fX j = fstL φ hb fX j' :=
-  D_map_fst φ b hb fX f
-
-theorem D_map_sndL {j j' : κ} (f : (op j' : κᵒᵖ) ⟶ op j) :
-    (D φ b hb fX).map f ≫ sndL φ hb fX j = sndL φ hb fX j' ≫ sφ φ (leOfHom f.unop) :=
-  D_map_snd φ b hb fX f
-
-theorem D_map_map {j j' j'' : κ} (f : (op j' : κᵒᵖ) ⟶ op j) (f' : (op j'' : κᵒᵖ) ⟶ op j') (f'' : (op j'' : κᵒᵖ) ⟶ op j) :
-    (D φ b hb fX).map f' ≫ (D φ b hb fX).map f = (D φ b hb fX).map f'' := by
-  rw [← Functor.map_comp, Subsingleton.elim (f' ≫ f) f'']
-
-theorem proj_map {j j' : κ} (f : (op j' : κᵒᵖ) ⟶ op j) : proj φ g hb fX hRc j' ≫ (D φ b hb fX).map f = proj φ g hb fX hRc j :=
-  (c φ g b hb fX hRc).w f
-
 theorem proj_fstL (j : κ) : proj φ g hb fX hRc j ≫ fstL φ hb fX j = pullback.fst fX (sg g b) := c_π_fst φ g b hb fX hRc _
 
 theorem proj_sndL (j : κ) : proj φ g hb fX hRc j ≫ sndL φ hb fX j = pullback.snd fX (sg g b) ≫ sg g j :=
   c_π_snd φ g b hb fX hRc _
-
-def homOp {j j' : κ} (h : j ≤ j') : (op j' : κᵒᵖ) ⟶ op j := (homOfLE h).op
 
 end API
 
@@ -309,16 +251,6 @@ variable {κ : Type u} [Preorder κ] [Nonempty κ] [IsDirectedOrder κ]
   {R : Type u} [CommRing R] (g : ∀ j, G j →+* R)
   (hR : IsDirectLimit (fun j k h => ⇑(φ j k h)) fun j => ⇑(g j))
   (b : κ) (hb : ∀ j, b ≤ j)
-
-include hR in
-
-theorem exists_open_core {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of (G b)))
-    (U : (pullback fX (sg g b)).Opens) (hU : IsCompact (U : Set ↥(pullback fX (sg g b)))) :
-    ∃ (j : κ) (V : ((D φ b hb fX).obj (op j)).Opens),
-      IsCompact (V : Set ↥((D φ b hb fX).obj (op j))) ∧ proj φ g hb fX hR.compatibility j ⁻¹ᵁ V = U := by
-  obtain ⟨j, V, hV, e⟩ := exists_preimage_eq (D φ b hb fX) (c φ g b hb fX hR.compatibility) (isLimitCone φ g b hb fX hR) U hU
-  obtain ⟨j⟩ := j
-  exact ⟨j, V, hV, e⟩
 
 end Core
 

@@ -302,10 +302,6 @@ variable {Z₀ Z₁ : Scheme.{u}} (y : Z₀ ⟶ Z₁)
   (p₁ : Z₁ ⟶ Spec (.of A')) (p₀ : Z₀ ⟶ Spec (.of A))
   (H : IsPullback y p₀ p₁ (Spec.map (CommRingCat.ofHom φ)))
 
-theorem appLE_congr_hom {X Y : Scheme.{u}} {k k' : X ⟶ Y} (e : k = k') (U : Y.Opens) (W : X.Opens)
-    (h : W ≤ k ⁻¹ᵁ U) (h' : W ≤ k' ⁻¹ᵁ U) : k.appLE U W h = k'.appLE U W h' := by
-  subst e; rfl
-
 theorem appTop_SpecMap :
     (Spec.map (CommRingCat.ofHom φ)).appTop =
       (Scheme.ΓSpecIso (.of A')).hom ≫ CommRingCat.ofHom φ ≫ (Scheme.ΓSpecIso (.of A)).inv := by
@@ -364,10 +360,6 @@ section Thick
 variable {R : Type u} [CommRing R] (I : Ideal R) {X : Scheme.{u}} (f : X ⟶ Spec (.of R))
 
 abbrev rf {A C : X.Opens} (h : C ≤ A) : Γ(X, A) →+* Γ(X, C) := (X.presheaf.map (homOfLE h).op).hom
-
-theorem rf_rf {A C D : X.Opens} (hCA : C ≤ A) (hDC : D ≤ C) (a : Γ(X, A)) : rf hDC (rf hCA a) = rf (hDC.trans hCA) a := by
-  change (X.presheaf.map (homOfLE hCA).op ≫ X.presheaf.map (homOfLE hDC).op).hom a = _
-  rw [← Functor.map_comp]; rfl
 
 abbrev algR (W : X.Opens) : R →+* Γ(X, W) := ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appLE ⊤ W le_top).hom
 

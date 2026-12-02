@@ -39,11 +39,6 @@ attribute [local instance] ModularCurve.instDecidableEqResidueFieldSemistable
 
 namespace E149T
 
-theorem mem_nonunits_comap_iff' {F F' : Type*} [Field F] [Field F'] (O : ValuationSubring F)
-    (τ : F' →+* F) (x : F') : x ∈ (O.comap τ).nonunits ↔ τ x ∈ O.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_comap,
-    map_inv₀, map_eq_zero]
-
 theorem isIntegral_adjoin_singleton_transport
     {R₁ R₂ E₁ E₂ : Type*} [CommRing R₁] [CommRing R₂] [Field E₁] [Field E₂] [Algebra R₁ E₁] [Algebra R₂ E₂]
     (Φ : E₁ ≃+* E₂) (x₁ : E₁) (x₂ : E₂) (hx : Φ x₁ = x₂)

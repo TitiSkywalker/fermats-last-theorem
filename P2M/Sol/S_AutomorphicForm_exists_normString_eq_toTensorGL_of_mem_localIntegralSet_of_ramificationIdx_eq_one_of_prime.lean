@@ -88,11 +88,6 @@ abbrev ι := HeightOneSpectrum.tensorAdicCompletionIntegersTo K L (𝓞 L) v
 
 def Osub : Subalgebra (𝓞 L) (E K L v) := (ι K L v).range
 
-theorem coe_Osub : ((Osub K L v : Subalgebra (𝓞 L) (E K L v)) : Set (E K L v)) =
-    AutomorphicForm.semiLocalIntegers K L v := rfl
-
-theorem mem_Osub_iff (x : E K L v) : x ∈ Osub K L v ↔ x ∈ AutomorphicForm.semiLocalIntegers K L v := Iff.rfl
-
 theorem ι_mem_Osub (y : 𝓞 L ⊗[𝓞 K] Ov K v) : ι K L v y ∈ Osub K L v := ⟨y, rfl⟩
 
 theorem tmul_mem_Osub (b : 𝓞 L) (a : Ov K v) : ((b : L) ⊗ₜ[K] (a : Kv K v) : E K L v) ∈ Osub K L v :=
@@ -259,14 +254,6 @@ def τEquiv (m : ℕ) (hm : 0 < m) (hσm : σ ^ m = 1) : Dq K L v t n ≃+* Dq K
 
 @[scoped simp] theorem τEquiv_apply (m : ℕ) (hm : 0 < m) (hσm : σ ^ m = 1) (z : Dq K L v t n) :
     τEquiv K L v σ t n m hm hσm z = τ K L v σ t n z := rfl
-
-theorem τEquiv_pow_apply (m : ℕ) (hm : 0 < m) (hσm : σ ^ m = 1) (i : ℕ) (z : Dq K L v t n) :
-    (τEquiv K L v σ t n m hm hσm ^ i) z = (τ K L v σ t n)^[i] z := by
-  rw [RingAut.coe_pow]
-  induction i generalizing z with
-  | zero => rfl
-  | succ i ih =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih]; rfl
 
 theorem root_mul : AdjoinRoot.root (fO K L v t n) * (AdjoinRoot.of _ (ιv K L v t) - AdjoinRoot.root _) =
     AdjoinRoot.of _ (ιv K L v n) := by

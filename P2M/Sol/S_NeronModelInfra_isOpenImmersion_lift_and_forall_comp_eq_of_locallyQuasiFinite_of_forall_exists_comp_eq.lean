@@ -47,10 +47,6 @@ theorem dense_of_forall_maximal_mem {X : Type*} [TopologicalSpace X] [QuasiSober
     exact hx'gen.eq hη
   exact ⟨η, hηo.mem_open hO ho, hW η hηmax⟩
 
-theorem dense_image_of_denseRange {X Z : Type*} [TopologicalSpace X] [TopologicalSpace Z] {f : X → Z}
-    (hf : Continuous f) (hr : DenseRange f) {S : Set X} (hS : Dense S) : Dense (f '' S) :=
-  hr.dense_image hf hS
-
 end Topology
 
 section Charts
@@ -596,11 +592,6 @@ theorem w0_Psi' :
   · rw [Category.assoc, pullback.lift_fst, hw₀m, Category.assoc, ch_fst, pullback.lift_fst_assoc]
   · rw [Category.assoc, pullback.lift_snd, reassoc_of% hw₀, ch_snd, Category.assoc, ch_snd,
       pullback.lift_snd_assoc, Category.assoc]
-
-include hw₀ in
-theorem isOpenImmersion_w0 : IsOpenImmersion w₀ := by
-  have : IsOpenImmersion (w₀ ≫ U'.ι) := by rw [hw₀]; infer_instance
-  exact IsOpenImmersion.of_comp w₀ U'.ι
 
 omit [IsOpenImmersion ι.1] in
 include hw₀ in

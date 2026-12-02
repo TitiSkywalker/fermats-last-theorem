@@ -250,10 +250,6 @@ omit N in
 theorem fmap_injective (h : M.det ≠ 0) : Function.Injective (fmap M h) := fun _ _ hxy ↦
   mob_injective M h (mul_left_cancel₀ (pow_ne_zero 10 (mden_ne_zero M h)) hxy)
 
-omit N in
-theorem pow_det_ne_zero (h : M.det ≠ 0) (n : ℕ) : (M ^ n).det ≠ 0 := by
-  rw [Matrix.det_pow]; exact pow_ne_zero n h
-
 theorem fmap_iterate (h : M.det ≠ 0) (w : K[X]) (n : ℕ) :
     (fmap M h)^[n] (ι w) = mden (M ^ n) ^ 10 * aeval (mpt (M ^ n)) w := by
   induction n with

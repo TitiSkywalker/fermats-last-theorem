@@ -25,12 +25,6 @@ lemma sqrt_re (a : ℂ) : (Complex.sqrt a).re = √((‖a‖ + a.re) / 2) := by
 lemma abs_sqrt_im (a : ℂ) : |(Complex.sqrt a).im| = √((‖a‖ - a.re) / 2) := by
   rw [Complex.sqrt]; exact abs_cpow_inv_two_im a
 
-lemma sqrt_re_pos {a : ℂ} (ha : 0 < a.re) : 0 < (Complex.sqrt a).re := by
-  rw [sqrt_re]
-  apply Real.sqrt_pos_of_pos
-  have := norm_nonneg a
-  linarith
-
 lemma abs_sqrt_im_lt_re {a : ℂ} (ha : 0 < a.re) : |(Complex.sqrt a).im| < (Complex.sqrt a).re := by
   rw [sqrt_re, abs_sqrt_im]
   apply Real.sqrt_lt_sqrt
@@ -45,8 +39,6 @@ lemma eq_of_sq_eq_sq_of_re_pos {s t : ℂ} (h : s ^ 2 = t ^ 2) (hs : 0 < s.re) (
   · exfalso
     rw [h, neg_re] at hs
     linarith
-
-lemma neg_I_mul_re (ζ : ℂ) : (-I * ζ).re = ζ.im := by simp
 
 lemma sqrt_neg_I_mul_re_pos {x : ℂ} (hx : |x.im| < x.re) : 0 < (Complex.sqrt (-I) * x).re := by
   rw [Complex.sqrt_neg_I, mul_assoc, re_ofReal_mul]

@@ -6,8 +6,3 @@ attribute [-simp] ModularCurve.qExpandAlgHomC_apply ModularCurve.coeffEmb_coeff 
 attribute [-simp] ModularForm.val_upperTriangularGL
 set_option autoImplicit false
 
-theorem ModularCurve.isIntegral_inclusion_adjoin_jqNModC
-    (K : Type*) [Field K] (p : ℕ) [Fact p.Prime]
-    (hle : IntermediateField.adjoin K ({ModularCurve.jqNModC K p} : Set (LaurentSeries K)) ≤
-      ModularCurve.modularFunctionFieldC K p) :
-    (IntermediateField.inclusion hle).toRingHom.IsIntegral := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_isIntegral_inclusion_adjoin_jqNModC.solution

@@ -19,11 +19,6 @@ theorem isEquiv_baseChangeAlong_of_apply_eq (ρ : ResidualGaloisRep k) (φ : k �
   exact ⟨⟨((TensorProduct.lid k ρ.V).symm : ρ.V ≃ₗ[k] (ρ.baseChangeAlong (RingHom.id k)).V),
     fun σ x => rfl⟩⟩
 
-theorem residueFieldMap_algebraMap_self_apply {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪]
-    (x : IsLocalRing.ResidueField 𝒪) : IsLocalRing.ResidueField.map (algebraMap 𝒪 𝒪) x = x := by
-  induction x using Quotient.inductionOn' with
-  | h a => rfl
-
 end ResidualGaloisRep.D5Sol
 
 theorem solution {k : Type} [Field k] (ρ : ResidualGaloisRep k) :

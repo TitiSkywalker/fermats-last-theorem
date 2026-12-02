@@ -185,14 +185,6 @@ theorem gluedPolarDifferentials.coe_snd_apply (S : Set (Place K F × Place K F))
     (gluedPolarDifferentials.snd K F S ω : Ω[F⁄K]) = (ω : Ω[F⁄K] × Ω[F⁄K]).2 :=
   rfl
 
-theorem prod_regularDifferentials_le_gluedPolarDifferentials_empty :
-    (regularDifferentials K F).prod (regularDifferentials K F) ≤
-      gluedPolarDifferentials K F (∅ : Set (Place K F × Place K F)) := by
-  rintro ω ⟨h1, h2⟩
-  refine mem_gluedPolarDifferentials_of_isGluedPolarPair ⟨?_, ?_, fun s hs => (Set.notMem_empty s hs).elim⟩
-  · rw [Set.image_empty, polarDifferentials_empty]; exact h1
-  · rw [Set.image_empty, polarDifferentials_empty]; exact h2
-
 end Glued
 
 end AlgebraicCurve

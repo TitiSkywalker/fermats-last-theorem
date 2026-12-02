@@ -269,15 +269,6 @@ theorem star_image_star_image (A : Set ℍ[ℚ, a, b]) : star '' (star '' A) = A
   rw [Set.image_image]
   simp only [star_star, Set.image_id']
 
-theorem aeval_star_int (μ : ℍ[ℚ, a, b]) (f : Polynomial ℤ) :
-    Polynomial.aeval (star μ) f = star (Polynomial.aeval μ f) := by
-  induction f using Polynomial.induction_on' with
-  | add p q hp hq => rw [map_add, map_add, hp, hq, star_add]
-  | monomial m c =>
-    simp only [Polynomial.aeval_monomial, algebraMap_int_eq, Int.coe_castRingHom, star_mul, star_pow,
-      star_intCast]
-    exact (Int.cast_commute c (star μ ^ m)).eq
-
 theorem monic_quad (t n : ℚ) :
     (Polynomial.X ^ 2 - Polynomial.C t * Polynomial.X + Polynomial.C n : Polynomial ℚ).Monic ∧
     (Polynomial.X ^ 2 - Polynomial.C t * Polynomial.X + Polynomial.C n : Polynomial ℚ).natDegree = 2 ∧
@@ -456,11 +447,6 @@ def kerJ (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b])
     refine ⟨c • ρ, zsmul_mem_rationalHomSet hρ c, ?_⟩
     rw [← map_zsmul θ]
     congr 1
-
-theorem mem_kerJ_iff (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b])
-    {χ : Pt κ X₀ →+ Pt κ W} (hχ : χ ∈ rationalHomSet κ X₀ W) (z : ℍ[ℚ, a, b]) :
-    z ∈ kerJ θ hχ ↔ ∃ ρ : Pt κ W →+ Pt κ X₀, ∃ hρ : ρ ∈ rationalHomSet κ W X₀, θ (homE hχ hρ) = z :=
-  Iff.rfl
 
 theorem image_kernelIdealSet (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b])
     {χ : Pt κ X₀ →+ Pt κ W} (hχ : χ ∈ rationalHomSet κ X₀ W) :

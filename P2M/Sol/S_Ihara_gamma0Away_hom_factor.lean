@@ -370,16 +370,6 @@ theorem amalgamEquiv_apply (N q : ℕ) (hq : q.Prime) (hqN : N.Coprime q) (x : i
     amalgamEquiv N q hq hqN x = amalgamToGamma0Away N q x :=
   rfl
 
-theorem coe_amalgamEquiv_vertex_zero (N q : ℕ) (hq : q.Prime) (hqN : N.Coprime q) (g : Gamma0 N) :
-    ((amalgamEquiv N q hq hqN (iharaVertex N q 0 g) : Gamma0Away N q) : SL(2, ZAway q)) =
-      vertexZero N q g := by
-  rw [amalgamEquiv_apply, coe_amalgamToGamma0Away, amalgamToAway_vertex_zero]
-
-theorem coe_amalgamEquiv_vertex_one (N q : ℕ) (hq : q.Prime) (hqN : N.Coprime q) (g : Gamma0 N) :
-    ((amalgamEquiv N q hq hqN (iharaVertex N q 1 g) : Gamma0Away N q) : SL(2, ZAway q)) =
-      vertexOne N q g := by
-  rw [amalgamEquiv_apply, coe_amalgamToGamma0Away, amalgamToAway_vertex_one]
-
 end Ihara
 p2m_reactivate "P2MW.S_Ihara_gamma0Away_hom_factor.Ihara"
 
@@ -399,9 +389,6 @@ open scoped MatrixGroups
 scoped instance : Group.FG SL(2, ℤ) :=
   Group.fg_iff.mpr ⟨{ModularGroup.S, ModularGroup.T},
     SpecialLinearGroup.SL2Z_generators, Set.toFinite _⟩
-
-theorem fg_gamma0 (N : ℕ) [NeZero N] : Group.FG (Gamma0 N) :=
-  inferInstance
 
 theorem fg_iharaAmalgam (N q : ℕ) [NeZero N] : Group.FG (iharaAmalgam N q) := by
   have h0 : (iharaVertex N q 0).range.FG :=

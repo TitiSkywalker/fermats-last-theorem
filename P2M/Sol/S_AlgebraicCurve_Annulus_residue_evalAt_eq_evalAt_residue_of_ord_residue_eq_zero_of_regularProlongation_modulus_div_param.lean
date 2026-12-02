@@ -26,10 +26,6 @@ section PlaceFacts
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem mem_of_evalAt_ne_zero (v : Place K F) {f : F} (h : v.evalAt f ≠ 0) : f ∈ v.toValuationSubring := by
-  by_contra hf
-  exact h (by rw [Place.evalAt, dif_neg hf])
-
 theorem evalAt_eq_iff (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (a : K) :
     v.evalAt f = a ↔ IsLocalRing.residue v.toValuationSubring ⟨f, hf⟩ = algebraMap K v.ResidueField a := by
   constructor

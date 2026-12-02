@@ -52,10 +52,6 @@ variable (S : Finset (HeightOneSpectrum (𝓞 F)))
 def intOutsideFin : Set (FiniteAdeleRing (𝓞 F) F) :=
   {z | ∀ v ∉ S, z v ∈ v.adicCompletionIntegers F}
 
-theorem mem_intOutsideFin_iff (z : FiniteAdeleRing (𝓞 F) F) :
-    z ∈ intOutsideFin S ↔ ∀ v ∉ S, z v ∈ v.adicCompletionIntegers F :=
-  Iff.rfl
-
 theorem isOpen_intOutsideFin : IsOpen (intOutsideFin (F := F) S) :=
   RestrictedProduct.isOpen_forall_imp_mem
     (R := fun v : HeightOneSpectrum (𝓞 F) => v.adicCompletion F)
@@ -144,8 +140,6 @@ theorem continuous_asmP : Continuous (asmP (F := F) S) := by
 def asmElt (q : Q (F := F) S) : FiniteAdeleRing (𝓞 F) F :=
   RestrictedProduct.mk (asmFun S q) (asmFun_eventually S q)
 
-theorem asmElt_apply (q : Q (F := F) S) (v : HeightOneSpectrum (𝓞 F)) : asmElt S q v = asmFun S q v := rfl
-
 def asm : Q (F := F) S →+ FiniteAdeleRing (𝓞 F) F where
   toFun := asmElt S
   map_zero' := by
@@ -162,8 +156,6 @@ def asm : Q (F := F) S →+ FiniteAdeleRing (𝓞 F) F where
     by_cases hv : v ∈ S
     · rw [asmFun_of_mem S _ hv, asmFun_of_mem S _ hv, asmFun_of_mem S _ hv]; rfl
     · rw [asmFun_of_not_mem S _ hv, asmFun_of_not_mem S _ hv, asmFun_of_not_mem S _ hv]; rfl
-
-theorem asm_apply (q : Q (F := F) S) (v : HeightOneSpectrum (𝓞 F)) : asm S q v = asmFun S q v := rfl
 
 theorem asm_apply_of_mem (q : Q (F := F) S) {v : HeightOneSpectrum (𝓞 F)} (hv : v ∈ S) :
     asm S q v = q.1 ⟨v, hv⟩ :=

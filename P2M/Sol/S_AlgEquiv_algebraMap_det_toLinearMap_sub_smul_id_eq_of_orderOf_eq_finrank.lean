@@ -48,8 +48,6 @@ theorem sub_smul_eq_comp (c : E) :
 variable (hσ : orderOf σ = finrank F E)
 include hσ
 
-theorem finrank_pos' : 0 < finrank F E := finrank_pos
-
 theorem symm_pow_finrank : σ.symm ^ finrank F E = 1 := by
   have h : σ.symm = σ⁻¹ := rfl
   rw [h, inv_pow, ← hσ, pow_orderOf_eq_one, inv_one]

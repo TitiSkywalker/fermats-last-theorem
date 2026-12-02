@@ -131,14 +131,6 @@ theorem archW_archScalar_mul (P : RealArchParam) (archC : ∀ w : InfinitePlace 
   rw [Fintype.prod_subsingleton _ w, Fintype.prod_subsingleton _ w, dif_pos hw, dif_pos hw,
     realComponent_archScalar_mul hw a g, (dR w hw).central_law _ _ ht]
 
-theorem norm_centralChar_of_pos (P : RealArchParam) {t : ℝ} (ht : 0 < t) :
-    ‖ArchR.centralChar P t‖ = t ^ (RealArchParam.centralExponent P).re := by
-  unfold ArchR.centralChar ArchR.quasiChar
-  rw [norm_mul, abs_of_pos ht, Complex.norm_cpow_eq_rpow_re_of_pos ht]
-  split_ifs
-  · rw [norm_one, mul_one]
-  · rw [sign_pos ht, SignType.coe_one, Complex.ofReal_one, norm_one, mul_one]
-
 theorem abs_mul_abs_mul_rpow (t X : ℝ) (hX : 0 ≤ X) :
     (|t| * |t| * X) ^ (-(1 / 2 : ℝ)) = |t|⁻¹ * X ^ (-(1 / 2 : ℝ)) := by
   rw [Real.mul_rpow (mul_nonneg (abs_nonneg t) (abs_nonneg t)) hX]
@@ -149,19 +141,6 @@ theorem abs_mul_abs_mul_rpow (t X : ℝ) (hX : 0 ≤ X) :
 theorem prod_archDetNorm_nonneg (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     0 ≤ ∏ v : InfinitePlace ℚ, archDetNorm v g ^ v.mult :=
   Finset.prod_nonneg fun v _ => pow_nonneg (archDetNorm_pos v g).le _
-
-theorem det_diagOne_adele (F : Type) [Field F] [NumberField F] (a : (AdeleRing (𝓞 F) F)ˣ) :
-    Matrix.GeneralLinearGroup.det (diagOne a) = a := by
-  ext
-  show (Matrix.diagonal ![((a : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F), 1]).det
-    = ((a : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)
-  rw [Matrix.det_diagonal, Fin.prod_univ_two]
-  simp
-
-theorem det_heckeGen_eq_uniformizerIdele (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F)) :
-    Matrix.GeneralLinearGroup.det (heckeGen (𝓞 F) F v) = uniformizerIdele F v := by
-  show Matrix.GeneralLinearGroup.det (diagOne (uniformizerIdele F v)) = uniformizerIdele F v
-  exact det_diagOne_adele F _
 
 include hw in
 

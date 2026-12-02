@@ -60,14 +60,6 @@ variable (G) in
 def quotientReversal : QuotEdge G 𝒯 → QuotEdge G 𝒯 :=
   Quotient.map' SimpleGraph.Dart.symm (by rintro _ b ⟨g, rfl⟩; exact ⟨g, rfl⟩)
 
-variable (G) in
-
-def formalU [Fintype (QuotEdge G 𝒯)] [DecidableEq (QuotEdge G 𝒯)] [Fintype (QuotVert G W)]
-    [DecidableEq (QuotVert G W)] :
-    Matrix (QuotEdge G 𝒯) (QuotEdge G 𝒯) ℤ :=
-  (degeneracyMatrix (quotientDegeneracyData G 𝒯).b).transpose * degeneracyMatrix (quotientDegeneracyData G 𝒯).a
-    - Matrix.of fun e e' => if quotientReversal G 𝒯 e' = e then 1 else 0
-
 structure PeriodDatum {E V : Type} [Fintype E] [DecidableEq V] (D : DegeneracyData E V)
     (K L : Type) [Field K] [Field L] [Algebra K L] (ord : Additive Kˣ →+ ℤ) where
 
@@ -109,9 +101,6 @@ def U : Submodule ℤ P.TorusPoints := (Submodule.torsion ℤ P.JacPoints).comap
 
 def π : ↥P.U →ₗ[ℤ] P.JacPoints := P.periodLattice.mkQ ∘ₗ P.U.subtype
 
-def IsTorsionOf (T : Type) [AddCommGroup T] : Prop :=
-  ∃ e : ↥P.U →+ T, (∀ t : T, IsOfFinAddOrder t → t ∈ e.range) ∧ (∀ u, IsOfFinAddOrder (e u)) ∧
-    ∀ u : ↥P.U, e u = 0 ↔ (u : P.TorusPoints) ∈ P.periodLattice
 end PeriodDatum
 
 end Mumford

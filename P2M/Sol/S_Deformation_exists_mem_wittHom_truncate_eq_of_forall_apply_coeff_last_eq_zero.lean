@@ -196,12 +196,6 @@ theorem top_injective : Injective (top (p := p) (n := n) (B := B)) := fun a b h 
   have := congrArg (TruncatedWittVector.coeff (Fin.last n)) h
   rwa [coeff_top_last, coeff_top_last] at this
 
-theorem eq_zext_add_top (y : TruncatedWittVector p (n + 1) B) :
-    y = zext (TruncatedWittVector.truncate (Nat.le_succ n) y) + top (y.coeff (Fin.last n)) := by
-  refine ext_truncate_last ?_ ?_
-  · rw [(coeff_add_top _ _).2, truncate_zext]
-  · rw [(coeff_add_top _ _).1, coeff_zext_last, zero_add]
-
 end Witt
 
 section Obstruction
@@ -590,8 +584,6 @@ def Cₐ : B →ₐ[k] ExtAlg k B γ := IsScalarTower.toAlgHom k B (ExtAlg k B �
 
 def T : ExtAlg k B γ := (Polynomial.X : Polynomial B)
 
-theorem Cₐ_apply (b : B) : Cₐ γ b = (Polynomial.C b : Polynomial B) := rfl
-
 def liftAlg {S : Type*} [CommRing S] [Algebra k S] (f : B →ₐ[k] S) (s : S) : ExtAlg k B γ →ₐ[k] S :=
   Polynomial.aevalTower f s
 
@@ -740,13 +732,7 @@ scoped instance instBialgebra : Bialgebra k (ExtAlg k B γ) :=
         simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom]
         exact counit_right_T γ))
 
-theorem comul_def (f : ExtAlg k B γ) : Coalgebra.comul (R := k) f = comul' γ f := rfl
-
-theorem counit_def (f : ExtAlg k B γ) : Coalgebra.counit (R := k) f = counit' γ f := rfl
-
 theorem comul_T : Coalgebra.comul (R := k) (T γ) = T γ ⊗ₜ[k] 1 + 1 ⊗ₜ[k] T γ + cT γ := comul'_T γ
-
-theorem counit_T : Coalgebra.counit (R := k) (T γ) = 0 := counit'_T γ
 
 def Cb : B →ₐc[k] ExtAlg k B γ :=
   BialgHom.ofAlgHom (Cₐ γ) (counit'_comp_C γ) (comul'_comp_C γ).symm

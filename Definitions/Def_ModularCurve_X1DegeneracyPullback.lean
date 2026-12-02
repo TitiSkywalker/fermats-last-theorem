@@ -55,11 +55,6 @@ theorem coe_x1LevelInclBar (h : N ∣ N') (x : laurentBaseChange L (x1FunctionFi
     (x1LevelInclBar L h x : LaurentSeries L) = (x : LaurentSeries L) :=
   IntermediateField.coe_inclusion _ x
 
-theorem x1LevelInclBar_eq_inclusion (h : N ∣ N')
-    (h' : laurentBaseChange L (x1FunctionField N) ≤ laurentBaseChange L (x1FunctionField N')) :
-    x1LevelInclBar L h = IntermediateField.inclusion h' :=
-  rfl
-
 def x1x0LevelInclBar (t : ℕ) (h : N * t ∣ N') :
     laurentBaseChange L (x1x0FunctionFieldC ℚ N (N * t)) →ₐ[L]
       laurentBaseChange L (x1FunctionField N') :=
@@ -71,12 +66,6 @@ theorem coe_x1x0LevelInclBar (t : ℕ) (h : N * t ∣ N')
     (x : laurentBaseChange L (x1x0FunctionFieldC ℚ N (N * t))) :
     (x1x0LevelInclBar L t h x : LaurentSeries L) = (x : LaurentSeries L) :=
   IntermediateField.coe_inclusion _ x
-
-theorem x1x0LevelInclBar_eq_inclusion (t : ℕ) (h : N * t ∣ N')
-    (h' : laurentBaseChange L (x1x0FunctionFieldC ℚ N (N * t)) ≤
-      laurentBaseChange L (x1FunctionField N')) :
-    x1x0LevelInclBar L t h = IntermediateField.inclusion h' :=
-  rfl
 
 def x1LevelSubstBar (t : ℕ) [NeZero t] (h : N * t ∣ N') :
     laurentBaseChange L (x1FunctionField N) →ₐ[L] laurentBaseChange L (x1FunctionField N') :=
@@ -139,13 +128,6 @@ theorem degeneracyPullbackInputs_intro (h : N * t ∣ N') (hβ : HeckeBetaOneDef
       (x1LevelSubstBar (AlgebraicClosure ℚ) t h) h₂) :
     DegeneracyPullbackInputs N N' t :=
   ⟨h, hβ, h₁, h₂, hP, hFI₁, hFI₂⟩
-
-theorem DegeneracyPullbackInputs.mul_dvd (h : DegeneracyPullbackInputs N N' t) : N * t ∣ N' :=
-  h.fst
-
-theorem DegeneracyPullbackInputs.betaOneDefined (h : DegeneracyPullbackInputs N N' t) :
-    HeckeBetaOneDefined N t :=
-  h.snd.fst
 
 theorem degeneracyPullbackPair_eq (h : N * t ∣ N') (hβ : HeckeBetaOneDefined N t)
     (h₁ : (x1LevelInclBar (AlgebraicClosure ℚ) ((dvd_mul_right N t).trans h)).toRingHom.IsIntegral)

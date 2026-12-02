@@ -114,11 +114,6 @@ theorem eq_of_forall_prime_pow_single_eq {p : ℕ} (hp : p.Prime) (N N' : (Fin t
     exact_mod_cast hℓab)
   omega
 
-theorem forall_bound_of_forall_prime_ne {p : ℕ} {P : ℕ → Prop} (h : ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ p → P ℓ) (B : ℕ) :
-    ∃ ℓ, B ≤ ℓ ∧ ℓ.Prime ∧ ℓ ≠ p ∧ P ℓ := by
-  obtain ⟨ℓ, hℓge, hℓ⟩ := Nat.exists_infinite_primes (max B (p + 1))
-  exact ⟨ℓ, le_trans (le_max_left _ _) hℓge, hℓ, by omega, h ℓ hℓ (by omega)⟩
-
 theorem mapDomainAlgHom_single (k : Type*) [CommSemiring k] {G G' : Type*} [AddMonoid G] [AddMonoid G'] (f : G →+ G') (g : G) :
     AddMonoidAlgebra.mapDomainAlgHom k k f (AddMonoidAlgebra.single g (1 : k)) = AddMonoidAlgebra.single (f g) 1 := by
   change AddMonoidAlgebra.mapDomainRingHom k f (AddMonoidAlgebra.single g 1) = _
@@ -261,44 +256,6 @@ section Avalued
 
 variable {p : ℕ} {A : ValuationSubring (AlgebraicClosure ℚ)}
 
-theorem exists_algHom_valuationSubring_of_muCoord {t m : ℕ} (hm : 0 < m)
-    (χ : muCoord ↥A t m →ₐ[↥A] AlgebraicClosure ℚ) :
-    ∃ χA : muCoord ↥A t m →ₐ[↥A] ↥A, χ = (Algebra.ofId ↥A (AlgebraicClosure ℚ)).comp χA := by
-  classical
-
-  have hroot : ∀ g : Fin t → ZMod m, (χ (AddMonoidAlgebra.single g 1)) ^ m = 1 := by
-    intro g
-    rw [← map_pow, AddMonoidAlgebra.single_pow, one_pow]
-    have hg : m • g = 0 := by
-      funext i
-      show m • g i = 0
-      rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul]
-    rw [hg]
-    exact map_one χ
-  have hmem : ∀ g : Fin t → ZMod m, χ (AddMonoidAlgebra.single g 1) ∈ A := by
-    intro g
-    have hint : IsIntegral ↥A (χ (AddMonoidAlgebra.single g 1)) := by
-      refine ⟨Polynomial.X ^ m - 1, Polynomial.monic_X_pow_sub_C 1 hm.ne', ?_⟩
-      simp only [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_one, hroot g, sub_self]
-    obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ↥A) (K := AlgebraicClosure ℚ)).mp hint
-    rw [← hy]
-    exact y.2
-
-  let φ : Multiplicative (Fin t → ZMod m) →* ↥A :=
-    { toFun := fun g => ⟨χ (AddMonoidAlgebra.single (Multiplicative.toAdd g) 1), hmem _⟩
-      map_one' := Subtype.ext (by
-        show χ (AddMonoidAlgebra.single (0 : Fin t → ZMod m) 1) = 1
-        exact map_one χ)
-      map_mul' := fun g h => Subtype.ext (by
-        show χ (AddMonoidAlgebra.single (Multiplicative.toAdd (g * h)) 1) =
-          χ (AddMonoidAlgebra.single (Multiplicative.toAdd g) 1) * χ (AddMonoidAlgebra.single (Multiplicative.toAdd h) 1)
-        rw [← map_mul, AddMonoidAlgebra.single_mul_single, one_mul]
-        rfl) }
-  refine ⟨AddMonoidAlgebra.lift ↥A ↥A (Fin t → ZMod m) φ, ?_⟩
-  refine AddMonoidAlgebra.algHom_ext (fun g => ?_) (Subsingleton.elim _ _)
-  rw [AlgHom.comp_apply, AddMonoidAlgebra.lift_single, one_smul]
-  rfl
-
 theorem comp_ofId_injective {R : Type*} [CommRing R] [Algebra ↥A R] {f g : R →ₐ[↥A] ↥A}
     (h : (Algebra.ofId ↥A (AlgebraicClosure ℚ)).comp f = (Algebra.ofId ↥A (AlgebraicClosure ℚ)).comp g) : f = g := by
   refine AlgHom.ext fun x => Subtype.ext ?_
@@ -348,13 +305,6 @@ theorem coe_mul_castOver (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) {T : Sc
     (a b : SchemeHomOver s O.g) :
     (O.L.mul s' (castOver h a) (castOver h b)).1 = (O.L.mul s a b).1 := by
   subst h
-  rfl
-
-theorem coe_pts_toricPoint (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (m : ℕ) (hm : 0 < m)
-    (χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) :
-    (O.pts (O.toricPoint m hm χ)).1 = Spec.map (CommRingCat.ofHom χ.toRingHom) ≫ (O.toricLift m hm).1 ≫ pullback.fst O.g Λ.σA := by
-  simp only [JZeroNeronObjectAtP.toricPoint, Equiv.apply_symm_apply, genOfBaseChangePt, castOver,
-    RelativeGroupLaw.baseChangePointToBase_coe, NeronModelInfra.schemeHomOverComp_coe, Category.assoc]
   rfl
 
 theorem toricPoint_injective (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (m : ℕ) (hm : 0 < m) :

@@ -56,39 +56,6 @@ section Gate
 
 variable (R : Type u) [CommRing R]
 
-theorem stalkAlgebraMap_id (p : PrimeSpectrum R) :
-    stalkAlgebraMap (𝟙 (Spec (CommRingCat.of R))) p = (StructureSheaf.toStalk R p).hom := by
-  apply RingHom.ext
-  intro r
-  simp only [stalkAlgebraMap, Scheme.Hom.id_appTop, RingHom.coe_comp, Function.comp_apply,
-    CommRingCat.hom_id, RingHom.id_apply, StructureSheaf.toStalk, CommRingCat.hom_comp,
-    Scheme.ΓSpecIso_inv, CommRingCat.hom_ofHom]
-  rfl
-
-theorem smoothnessDefect_id {R' : Type u} [CommRing R'] [IsLocalRing R']
-    (a : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)) :
-    smoothnessDefect (𝟙 (Spec (CommRingCat.of R))) a = 0 := by
-  rw [smoothnessDefect_def]
-  set p : PrimeSpectrum R := a (IsLocalRing.closedPoint R') with hp
-  letI iRB : Algebra R ((Spec (CommRingCat.of R)).presheaf.stalk p) :=
-    stalkAlgebra (𝟙 (Spec (CommRingCat.of R))) p
-  letI : Algebra ((Spec (CommRingCat.of R)).presheaf.stalk p) R' := pointAlgebra a
-  have hAlg : iRB = StructureSheaf.stalkAlgebra R p := by
-    refine Algebra.algebra_ext _ _ fun r => ?_
-    change stalkAlgebraMap (𝟙 (Spec (CommRingCat.of R))) p r = _
-    rw [stalkAlgebraMap_id]
-    rfl
-  have hunr : @Algebra.FormallyUnramified R ((Spec (CommRingCat.of R)).presheaf.stalk p) _ _ iRB := by
-    rw [hAlg]
-    exact @Algebra.FormallyUnramified.of_isLocalization _ _ _ _ p.asIdeal.primeCompl _
-      (StructureSheaf.IsLocalization.to_stalk R p)
-  haveI : Subsingleton Ω[(Spec (CommRingCat.of R)).presheaf.stalk p⁄R] :=
-    Algebra.FormallyUnramified.subsingleton_kaehlerDifferential
-  haveI : Subsingleton
-      (R' ⊗[(Spec (CommRingCat.of R)).presheaf.stalk p] Ω[(Spec (CommRingCat.of R)).presheaf.stalk p⁄R]) :=
-    inferInstance
-  exact Module.length_eq_zero
-
 end Gate
 
 end NeronModelInfra

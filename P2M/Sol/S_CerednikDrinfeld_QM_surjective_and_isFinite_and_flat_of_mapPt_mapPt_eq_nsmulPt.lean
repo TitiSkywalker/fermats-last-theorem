@@ -65,11 +65,6 @@ theorem comp_nsmul_idPoint {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)} 
   apply Subtype.ext
   simp
 
-theorem comp_schemeNsmul {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)} (L : RelativeGroupLaw k f)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t f) :
-    x.1 ≫ L.schemeNsmul n = (L.nsmul t n x).1 :=
-  congrArg Subtype.val (comp_nsmul_idPoint L t n x)
-
 section Nsmul
 
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)}

@@ -16,18 +16,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ≠ 0) (h : f ∈ v.toValuationSubring) :
-    0 ≤ v.ord f :=
-  ((v.adicValuation_le_one_iff).mp (v.adicValuation_le_one_of_mem h)).resolve_left hf
-
-theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h
-  rw [hu, hn, zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem π.2 n)
-
 theorem hasValue_zero_of_ord_pos (v : Place K F) {f : F} (h : f = 0 ∨ 0 < v.ord f) :
     v.HasValue f 0 := by
   rcases h with rfl | h
@@ -100,32 +88,6 @@ theorem ne_zero_and_ord_add_eq_zero {D : Divisor K F} {f : F} {w : Place K F}
   · exact absurd h hf0
   · rw [Finsupp.sub_apply, Finsupp.single_eq_same] at hv
     omega
-
-theorem exists_mem_riemannRochSpace_not_mem_of_finrank_lt {D D' : Divisor K F}
-    [FiniteDimensional K ↥(riemannRochSpace D')]
-    (h : Module.finrank K ↥(riemannRochSpace D') < Module.finrank K ↥(riemannRochSpace D)) :
-    ∃ p ∈ riemannRochSpace D, p ∉ riemannRochSpace D' := by
-  by_contra hcon
-  push Not at hcon
-  have hle : riemannRochSpace D ≤ riemannRochSpace D' := fun p hp => hcon p hp
-  exact absurd (LinearMap.finrank_le_finrank_of_injective (Submodule.inclusion_injective hle)) (not_le.mpr h)
-
-theorem twist_mul_mem {E : Divisor K F} {v : Place K F} {t p : F} (ht0 : t ≠ 0) (ht : v.ord t = E v)
-    (hp : p ∈ riemannRochSpace E) : t * p ∈ v.toValuationSubring := by
-  rcases eq_or_ne p 0 with rfl | hp0
-  · rw [mul_zero]; exact zero_mem _
-  · apply mem_of_ord_nonneg v (mul_ne_zero ht0 hp0)
-    rcases (mem_riemannRochSpace_iff.mp hp) v with h | h
-    · exact absurd h hp0
-    · rw [v.ord_mul ht0 hp0, ht]
-      omega
-
-theorem exists_hasValue_twist_mul {E : Divisor K F} {v : Place K F} {t p : F}
-    (hrat : Function.Surjective (algebraMap K v.ResidueField))
-    (ht0 : t ≠ 0) (ht : v.ord t = E v) (hp : p ∈ riemannRochSpace E) :
-    ∃ a : K, v.HasValue (t * p) a := by
-  obtain ⟨a, ha, -⟩ := v.exists_hasValue_of_surjective hrat (twist_mul_mem ht0 ht hp)
-  exact ⟨a, ha⟩
 
 section Closed
 

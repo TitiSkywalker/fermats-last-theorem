@@ -569,10 +569,6 @@ variable {R : Type*} {A B L : Type*} [CommRing R] [CommRing A] [CommRing B] [Com
 def efh_precomp (π : A →ₐc[R] B) (φ : WithConv (B →ₐ[R] L)) : WithConv (A →ₐ[R] L) :=
   WithConv.toConv (φ.ofConv.comp (π : A →ₐ[R] B))
 
-theorem efh_precomp_apply (π : A →ₐc[R] B) (φ : WithConv (B →ₐ[R] L)) (a : A) :
-    efh_precomp π φ a = φ (π a) :=
-  rfl
-
 theorem efh_precomp_mul (π : A →ₐc[R] B) (φ ψ : WithConv (B →ₐ[R] L)) :
     efh_precomp π (φ * ψ) = efh_precomp π φ * efh_precomp π ψ := by
   unfold efh_precomp

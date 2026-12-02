@@ -95,11 +95,6 @@ def ιData := (CohCarrier.exists_linearMap_baseChange_parabolicHoms_gamma0_range
 
 def ι : 𝒪 ⊗[ℤ] P N →ₗ[𝒪] V 𝒪 N := (ιData 𝒪 N).choose
 
-theorem ι_tmul_apply (r : 𝒪) (x : P N) (γ : ↥(CohCarrier.GammaH N ⊤)) :
-    ι 𝒪 N (r ⊗ₜ[ℤ] x) (Additive.ofMul γ) =
-      r * ((x : Additive ↥(Gamma0 N) →+ ℤ) (Additive.ofMul ⟨(γ : SL(2, ℤ)), CohCarrier.GammaH_le_Gamma0 ⊤ γ.2⟩) : 𝒪) :=
-  (ιData 𝒪 N).choose_spec.1 r x γ
-
 theorem ι_injective : Function.Injective (ι 𝒪 N) := (ιData 𝒪 N).choose_spec.2.1
 
 theorem range_ι : LinearMap.range (ι 𝒪 N) = Vpar 𝒪 N := (ιData 𝒪 N).choose_spec.2.2.1
@@ -111,8 +106,6 @@ theorem heckeT_ι (ℓ : ℕ) [NeZero ℓ] (r : 𝒪) (x y : P N)
 
 def eVpar : ↥(Vpar 𝒪 N) ≃ₗ[𝒪] 𝒪 ⊗[ℤ] P N :=
   ((LinearEquiv.ofInjective (ι 𝒪 N) (ι_injective 𝒪 N)).trans (LinearEquiv.ofEq _ _ (range_ι 𝒪 N))).symm
-
-theorem eVpar_symm_apply (z : 𝒪 ⊗[ℤ] P N) : ((eVpar 𝒪 N).symm z : V 𝒪 N) = ι 𝒪 N z := rfl
 
 def EV : P N ≃ₗ[ℤ] Module.Dual ℤ (Λ N) :=
   (exists_linearEquiv_parabolicHoms_dual_periodLattice_apply_period N).choose

@@ -118,11 +118,6 @@ noncomputable def secOf {A : Type} [CommRing A] [Algebra R A] (s : X.F A) : X.Se
 noncomputable def rd {A : Type} [CommRing A] [Algebra R A] (b : X.Sec A) (hb : b.1 = strMap R A) : X.F A :=
   (X.ev A).symm (Functor.OverTotal.toFibre (Over.mk (strMap R A)) b hb)
 
-lemma rd_secOf {A : Type} [CommRing A] [Algebra R A] (s : X.F A) : X.rd (X.secOf s) rfl = s := by
-  change (X.ev A).symm _ = s
-  rw [Equiv.symm_apply_eq]
-  exact Functor.map_op_apply_eq_self _ (by simp) _
-
 lemma secOf_rd {A : Type} [CommRing A] [Algebra R A] (b : X.Sec A) (hb : b.1 = strMap R A) :
     X.secOf (X.rd b hb) = b := by
   change (⟨strMap R A, X.ev A ((X.ev A).symm _)⟩ : X.Sec A) = b
@@ -168,10 +163,6 @@ lemma Q_secOf (i : ι) {A : Type} [CommRing A] [inst : Algebra R A] (s : X.F A) 
     exact hP
   · intro h
     exact ⟨inst, s, h, rfl⟩
-
-lemma Q_iff (i : ι) {A : Type} [CommRing A] [Algebra R A] (b : X.Sec A) (hb : b.1 = strMap R A) :
-    X.Q i b ↔ X.P i A (X.rd b hb) := by
-  rw [← X.Q_secOf, X.secOf_rd]
 
 lemma P_map (i : ι) {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B] (φ : A →ₐ[R] B)
     {s : X.F A} (hs : X.P i A s) : X.P i B (X.Fmap A B φ s) := by
@@ -284,9 +275,6 @@ lemma isOpen_setOf_mem (i : ι) {T : Scheme.{0}} (ξ : X.G.overTotal.obj (op T))
 
 def W (i : ι) {T : Scheme.{0}} (ξ : X.G.overTotal.obj (op T)) : T.Opens :=
   ⟨{x | X.mem i ξ x}, X.isOpen_setOf_mem i ξ⟩
-
-lemma mem_W_iff (i : ι) {T : Scheme.{0}} (ξ : X.G.overTotal.obj (op T)) (x : T) :
-    x ∈ X.W i ξ ↔ X.mem i ξ x := Iff.rfl
 
 noncomputable def u (i : ι) : {s : X.F (S i) // X.P i (S i) s} := (X.chart i (S i)).symm (AlgHom.id R (S i))
 

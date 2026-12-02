@@ -973,57 +973,6 @@ theorem att_of_mem_closure {k K : Type} [Field k] [Field K] [Algebra k K]
     rw [inv_inv, h3]
     exact hσ
 
-theorem exists_invariant_separator {k K : Type} [Field k] [Field K] [Algebra k K]
-    {Γ : Type} [Group Γ] (S₀ S₁ : Subgroup Γ) (Att : Γ → (K ≃ₐ[k] K) → Prop)
-    (G : Subgroup (K ≃ₐ[k] K)) (hGfin : Finite ↥G)
-    (hGatt : ∀ τ : K ≃ₐ[k] K, τ ∈ G → ∃ γ : Γ, γ ∈ S₁ ∧ γ ∈ S₀ ∧ Att γ⁻¹ τ)
-    (K₀ : IntermediateField k K) (hK₀ : K₀ = IntermediateField.fixedField G)
-    (O O' : Subring K) (f : K) (hf : f ∈ O) (hfu : ¬ IsUnit (⟨f, hf⟩ : ↥O))
-    (hsep : ∀ γ : Γ, γ ∈ S₁ → γ ∈ S₀ → ∀ τ : K ≃ₐ[k] K, Att γ⁻¹ τ →
-      τ f ∈ O ∧ ∃ hf' : τ f ∈ O', IsUnit (⟨τ f, hf'⟩ : ↥O')) :
-    ∃ (g : K) (hg : g ∈ O) (hg' : g ∈ O'), g ∈ K₀ ∧ ¬ IsUnit (⟨g, hg⟩ : ↥O) ∧ IsUnit (⟨g, hg'⟩ : ↥O') := by
-  classical
-  haveI := hGfin
-  haveI : Fintype ↥G := Fintype.ofFinite ↥G
-  have hall : ∀ σ : ↥G, (σ : K ≃ₐ[k] K) f ∈ O ∧ ∃ hf' : (σ : K ≃ₐ[k] K) f ∈ O', IsUnit (⟨(σ : K ≃ₐ[k] K) f, hf'⟩ : ↥O') := by
-    intro σ
-    have hobML25 := hGatt σ σ.2
-    obtain ⟨γ, h1, h0, hatt⟩ := hobML25
-    exact hsep γ h1 h0 σ hatt
-  refine ⟨∏ σ : ↥G, (σ : K ≃ₐ[k] K) f, ?_, ?_, ?_, ?_, ?_⟩
-  · exact prod_mem fun σ _ => (hall σ).1
-  · exact prod_mem fun σ _ => (hall σ).2.1
-  ·
-    rw [hK₀, IntermediateField.mem_fixedField_iff]
-    intro ρ hρ
-    rw [map_prod]
-    refine Fintype.prod_equiv (Equiv.mulLeft (⟨ρ, hρ⟩ : ↥G)) _ _ ?_
-    intro σ
-    simp [AlgEquiv.mul_apply]
-  ·
-    intro hu
-    apply hfu
-    have hsplit : (⟨∏ σ : ↥G, (σ : K ≃ₐ[k] K) f, prod_mem fun σ _ => (hall σ).1⟩ : ↥O) =
-        ⟨f, hf⟩ * ⟨∏ σ ∈ Finset.univ.erase (1 : ↥G), (σ : K ≃ₐ[k] K) f,
-          prod_mem fun σ _ => (hall σ).1⟩ := by
-      apply Subtype.ext
-      show (∏ σ : ↥G, (σ : K ≃ₐ[k] K) f) = f * ∏ σ ∈ Finset.univ.erase (1 : ↥G), (σ : K ≃ₐ[k] K) f
-      rw [← Finset.prod_erase_mul _ _ (Finset.mem_univ (1 : ↥G)), mul_comm]
-      simp
-    rw [hsplit] at hu
-    exact isUnit_of_mul_isUnit_left hu
-  ·
-    rw [isUnit_mk_iff]
-    have hinv : ∀ σ : ↥G, ∃ y : K, y ∈ O' ∧ (σ : K ≃ₐ[k] K) f * y = 1 := by
-      intro σ
-      have hobML26 := (hall σ).2
-      obtain ⟨hf', hu⟩ := hobML26
-      exact (isUnit_mk_iff O' _ hf').mp hu
-    choose y hy using hinv
-    refine ⟨∏ σ : ↥G, y σ, prod_mem fun σ _ => (hy σ).1, ?_⟩
-    rw [← Finset.prod_mul_distrib]
-    exact Finset.prod_eq_one fun σ _ => (hy σ).2
-
 theorem jsharp_package
     (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
     (A : ValuationSubring (AlgebraicClosure ℚ))

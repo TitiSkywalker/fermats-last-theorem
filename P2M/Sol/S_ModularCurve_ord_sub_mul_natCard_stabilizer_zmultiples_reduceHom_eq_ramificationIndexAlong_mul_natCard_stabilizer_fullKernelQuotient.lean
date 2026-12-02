@@ -85,10 +85,6 @@ theorem castPt_some {V₁ V₂ : WeierstrassCurve L} (e : V₁ = V₂) {x y : L}
     ∃ h' : V₂.toAffine.Nonsingular x y, castPt e (.some x y h) = .some x y h' := by
   subst e; exact ⟨h, rfl⟩
 
-theorem castPt_castPt {V₁ V₂ V₃ : WeierstrassCurve L} (e : V₁ = V₂) (e' : V₂ = V₃)
-    (P : V₁.toAffine.Point) : castPt e' (castPt e P) = castPt (e.trans e') P := by
-  subst e e'; rfl
-
 theorem some_congr {V : WeierstrassCurve L} {x₁ x₂ y₁ y₂ : L} (hx : x₁ = x₂) (hy : y₁ = y₂)
     (h₁ : V.toAffine.Nonsingular x₁ y₁) (h₂ : V.toAffine.Nonsingular x₂ y₂) :
     (Point.some x₁ y₁ h₁ : V.toAffine.Point) = Point.some x₂ y₂ h₂ := by
@@ -110,8 +106,6 @@ def mapPt (f : L →+* L') (V : WeierstrassCurve L) : V.toAffine.Point →+ (V.m
 
 theorem mapPt_zero (f : L →+* L') (V : WeierstrassCurve L) : mapPt f V 0 = 0 := _root_.map_zero _
 
-theorem mapPt_zero' (f : L →+* L') (V : WeierstrassCurve L) : mapPt f V .zero = 0 := _root_.map_zero _
-
 theorem mapPt_some (f : L →+* L') (V : WeierstrassCurve L) {x y : L} (h : V.toAffine.Nonsingular x y) :
     ∃ h', mapPt f V (.some x y h) = .some (f x) (f y) h' :=
   ⟨_, rfl⟩
@@ -132,29 +126,6 @@ theorem map_vcYInv (f : L →+* L') (C : VariableChange L) (x y : L) :
   simp only [vcYInv, VariableChange.map, Units.coe_map_inv, map_mul, map_pow, map_sub]
   rfl
 
-omit [DecidableEq L] in
-theorem vcXInv_mul (C C' : VariableChange L) (x : L) :
-    vcXInv (C * C') x = vcXInv C (vcXInv C' x) := by
-  have hu : (C.u : L) ≠ 0 := C.u.ne_zero
-  have hu' : (C'.u : L) ≠ 0 := C'.u.ne_zero
-  simp only [vcXInv, VariableChange.mul_def, Units.val_inv_eq_inv_val, Units.val_mul]
-  field_simp
-  ring
-
-omit [DecidableEq L] in
-theorem vcYInv_mul (C C' : VariableChange L) (x y : L) :
-    vcYInv (C * C') x y = vcYInv C (vcXInv C' x) (vcYInv C' x y) := by
-  have hu : (C.u : L) ≠ 0 := C.u.ne_zero
-  have hu' : (C'.u : L) ≠ 0 := C'.u.ne_zero
-  simp only [vcXInv, vcYInv, VariableChange.mul_def, Units.val_inv_eq_inv_val, Units.val_mul]
-  field_simp
-  ring
-
-theorem vcInvFun_some (C : VariableChange L) (V : WeierstrassCurve L) {x y : L}
-    (h : V.toAffine.Nonsingular x y) :
-    ∃ h', Point.vcInvFun C V.toAffine (.some x y h) = .some (vcXInv C x) (vcYInv C x y) h' :=
-  ⟨_, rfl⟩
-
 def autPt {V : WeierstrassCurve L} (γ : VariableChange L) (hγ : γ • V = V) :
     V.toAffine.Point →+ V.toAffine.Point :=
   (castPt hγ).toAddMonoidHom.comp
@@ -172,19 +143,6 @@ theorem autPt_some {V : WeierstrassCurve L} (γ : VariableChange L) (hγ : γ �
     ∃ h', autPt γ hγ (.some x y h) = .some (vcXInv γ x) (vcYInv γ x y) h' := by
   rw [autPt_apply]
   exact castPt_some hγ _
-
-theorem autPt_mul {V : WeierstrassCurve L} (γ γ' : VariableChange L) (hγ : γ • V = V)
-    (hγ' : γ' • V = V) (h : (γ * γ') • V = V) (P : V.toAffine.Point) :
-    autPt (γ * γ') h P = autPt γ hγ (autPt γ' hγ' P) := by
-  rcases P with _ | ⟨x, y, hxy⟩
-  · show autPt (γ * γ') h 0 = autPt γ hγ (autPt γ' hγ' 0)
-    rw [_root_.map_zero, _root_.map_zero, _root_.map_zero]
-  · obtain ⟨h₁, e₁⟩ := autPt_some (V := V) (γ * γ') h hxy
-    obtain ⟨h₂, e₂⟩ := autPt_some (V := V) γ' hγ' hxy
-    rw [e₁, e₂]
-    obtain ⟨h₃, e₃⟩ := autPt_some (V := V) γ hγ h₂
-    rw [e₃]
-    exact some_congr (vcXInv_mul γ γ' x) (vcYInv_mul γ γ' x y) _ _
 
 theorem mapPt_autPt {V : WeierstrassCurve L} (f : L →+* L') (γ : VariableChange L) (hγ : γ • V = V)
     (hγ' : (γ.map f) • V.map f = V.map f) (P : V.toAffine.Point) :
@@ -217,52 +175,6 @@ theorem pres_iff {V : WeierstrassCurve L} (γ : VariableChange L) (hγ : γ • 
   refine forall₂_congr fun T _ => ⟨?_, fun h => ⟨_, h, (autPt_eq_iff_heq γ hγ T _).mp rfl⟩⟩
   rintro ⟨T', hT', h⟩
   rwa [(autPt_eq_iff_heq γ hγ T T').mpr h]
-
-theorem natCard_stabSet_map_autPt (V : WeierstrassCurve L) (ν : VariableChange L) (hν : ν • V = V)
-    (H : AddSubgroup V.toAffine.Point) :
-    Nat.card (StabSet V (H.map (autPt ν hν))) = Nat.card (StabSet V H) := by
-
-  have hmul : ∀ {a b : VariableChange L}, a • V = V → b • V = V → (a * b) • V = V :=
-    fun ha hb => by rw [mul_smul, hb, ha]
-  have hinv : ∀ {a : VariableChange L}, a • V = V → a⁻¹ • V = V :=
-    fun {a} ha => by conv_lhs => rw [← ha]; rw [inv_smul_smul]
-  have h1 : (1 : VariableChange L) • V = V := one_smul _ _
-
-  have hcancel : ∀ (a : VariableChange L) (ha : a • V = V) (T : V.toAffine.Point),
-      autPt a⁻¹ (hinv ha) (autPt a ha T) = T := by
-    intro a ha T
-    rw [← autPt_mul a⁻¹ a (hinv ha) ha (by rw [inv_mul_cancel]; exact h1)]
-    have : ∀ (h : (a⁻¹ * a) • V = V), autPt (a⁻¹ * a) h T = T := by
-      rw [inv_mul_cancel]; intro h
-      rcases T with _ | ⟨x, y, hxy⟩
-      · exact _root_.map_zero _
-      · obtain ⟨h', e⟩ := autPt_some (V := V) 1 h hxy
-        rw [e]; exact some_congr (by simp [vcXInv, VariableChange.one_def])
-          (by simp [vcYInv, VariableChange.one_def]) _ _
-    exact this _
-
-  refine Nat.card_congr ?_
-  refine
-    { toFun := fun γ => ⟨ν⁻¹ * γ.1 * ν, hmul (hmul (hinv hν) γ.2.1) hν, ?_⟩
-      invFun := fun γ => ⟨ν * γ.1 * ν⁻¹, hmul (hmul hν γ.2.1) (hinv hν), ?_⟩
-      left_inv := fun γ => Subtype.ext (by simp [mul_assoc])
-      right_inv := fun γ => Subtype.ext (by simp [mul_assoc]) }
-  ·
-    rw [pres_iff _ (hmul (hmul (hinv hν) γ.2.1) hν)]
-    intro T hT
-    have hγ := (pres_iff γ.1 γ.2.1 _).mp γ.2.2
-    rw [autPt_mul (ν⁻¹ * γ.1) ν (hmul (hinv hν) γ.2.1) hν, autPt_mul ν⁻¹ γ.1 (hinv hν) γ.2.1]
-    have h2 : autPt γ.1 γ.2.1 (autPt ν hν T) ∈ H.map (autPt ν hν) :=
-      hγ _ (AddSubgroup.mem_map_of_mem _ hT)
-    obtain ⟨T', hT', hTT'⟩ := AddSubgroup.mem_map.mp h2
-    rw [← hTT', hcancel ν hν]
-    exact hT'
-  ·
-    rw [pres_iff _ (hmul (hmul hν γ.2.1) (hinv hν))]
-    rintro _ ⟨T, hT, rfl⟩
-    have hγ := (pres_iff γ.1 γ.2.1 _).mp γ.2.2
-    rw [autPt_mul (ν * γ.1) ν⁻¹ (hmul hν γ.2.1) (hinv hν), autPt_mul ν γ.1 hν γ.2.1, hcancel ν hν]
-    exact AddSubgroup.mem_map_of_mem _ (hγ T hT)
 
 theorem natCard_stabSet_map_ringEquiv (f : L ≃+* L') (V : WeierstrassCurve L)
     (H : AddSubgroup V.toAffine.Point) :
@@ -361,39 +273,10 @@ def resK (hdeg : W₀.deg ≠ 0) : W₀.ResidueField ≃+* K :=
   (RingEquiv.ofBijective (algebraMap K W₀.ResidueField)
     (bijective_algebraMap_residueField W₀ hdeg)).symm
 
-lemma resK_algebraMap (hdeg : W₀.deg ≠ 0) (c : K) :
-    resK W₀ hdeg (algebraMap K W₀.ResidueField c) = c :=
-  (RingEquiv.ofBijective (algebraMap K W₀.ResidueField)
-    (bijective_algebraMap_residueField W₀ hdeg)).symm_apply_apply c
-
 lemma algebraMap_resK (hdeg : W₀.deg ≠ 0) (r : W₀.ResidueField) :
     algebraMap K W₀.ResidueField (resK W₀ hdeg r) = r :=
   (RingEquiv.ofBijective (algebraMap K W₀.ResidueField)
     (bijective_algebraMap_residueField W₀ hdeg)).apply_symm_apply r
-
-lemma ringHom_residueField_ext (hdeg : W₀.deg ≠ 0) {K' : Type*} [Field K']
-    (φ φ' : W₀.ResidueField →+* K') (h : ∀ c : K, φ (algebraMap K _ c) = φ' (algebraMap K _ c)) :
-    φ = φ' := by
-  ext r
-  obtain ⟨c, rfl⟩ := (bijective_algebraMap_residueField W₀ hdeg).2 r
-  exact h c
-
-lemma mem_maximalIdeal_of_ord_pos {f : M} (hf : 0 < W₀.ord f) :
-    ∃ hfA : f ∈ W₀.toValuationSubring, (⟨f, hfA⟩ : W₀.toValuationSubring) ∈
-      IsLocalRing.maximalIdeal W₀.toValuationSubring := by
-  have hf0 : f ≠ 0 := by rintro rfl; simp at hf
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible W₀.toValuationSubring
-  obtain ⟨u, hu⟩ := W₀.exists_unit_mul_zpow hf0 hπ
-  have hn : W₀.ord f = (((W₀.ord f).toNat : ℕ) : ℤ) := (Int.toNat_of_nonneg hf.le).symm
-  have hn0 : (W₀.ord f).toNat ≠ 0 := by omega
-  set a : W₀.toValuationSubring := (u : W₀.toValuationSubring) * π ^ (W₀.ord f).toNat with ha
-  have hfa : f = (a : M) := by
-    rw [hu, hn, zpow_natCast, ha]; push_cast; rfl
-  refine ⟨hfa ▸ a.2, ?_⟩
-  have : (⟨f, hfa ▸ a.2⟩ : W₀.toValuationSubring) = a := Subtype.ext hfa
-  rw [this, ha]
-  exact Ideal.mul_mem_left _ _ (Ideal.pow_mem_of_mem _ (hπ.maximalIdeal_eq ▸
-    Ideal.mem_span_singleton_self π) _ (Nat.pos_of_ne_zero hn0))
 
 end Residue
 
@@ -670,12 +553,6 @@ theorem isIntegral_of_apply_eq {K F M : Type*} [Field K] [Field F] [Field M] [Al
 
 theorem j_congr {R : Type*} [CommRing R] {V₁ V₂ : WeierstrassCurve R} [V₁.IsElliptic] [V₂.IsElliptic]
     (h : V₁ = V₂) : V₁.j = V₂.j := by subst h; rfl
-
-theorem isAddCyclic_card_zmultiples {G : Type*} [AddCommGroup G] (g : G) {N : ℕ} (hg : addOrderOf g = N) :
-    IsAddCyclic (AddSubgroup.zmultiples g) ∧ Nat.card (AddSubgroup.zmultiples g) = N :=
-  ⟨⟨⟨g, AddSubgroup.mem_zmultiples g⟩, fun y => by
-      obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp y.2
-      exact ⟨n, Subtype.ext (by simpa using hn)⟩⟩, by rw [Nat.card_zmultiples, hg]⟩
 
 end Supplies
 

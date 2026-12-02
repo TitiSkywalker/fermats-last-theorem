@@ -30,8 +30,6 @@ theorem subsingleton_sections_of_eq_bot (W : Z.Opens) (h : W = ⊥) : Subsinglet
 
 def image : Closeds V := ⟨Set.range ι.base, ι.isClosedEmbedding.isClosed_range⟩
 
-theorem coe_image : (image ι : Set V) = Set.range ι.base := rfl
-
 theorem supportedIn : (pushforwardUnit π ι).SupportedIn (image ι) := fun U hU =>
   subsingleton_sections_of_eq_bot (ι ⁻¹ᵁ U.1) (preimage_eq_bot ι U.1 hU)
 

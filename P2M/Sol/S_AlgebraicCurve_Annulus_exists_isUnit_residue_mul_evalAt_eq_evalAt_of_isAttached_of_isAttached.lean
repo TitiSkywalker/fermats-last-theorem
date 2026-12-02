@@ -19,13 +19,6 @@ namespace R2E
 section PlaceLemmas
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_algebraMap (v : Place K F) {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 := by
-  let u : (v.toValuationSubring)ˣ :=
-    ⟨⟨algebraMap K F c, v.algebraMap_mem' c⟩, ⟨algebraMap K F c⁻¹, v.algebraMap_mem' c⁻¹⟩,
-      Subtype.ext (by simp [hc]), Subtype.ext (by simp [hc])⟩
-  have := v.ord_coe_unit u
-  simpa [u] using this
-
 theorem ord_eq_zero_of_evalAt_ne_zero (v : Place K F) (hv : v.IsRational) {f : F}
     (hf : f ∈ v.toValuationSubring) (hne : v.evalAt f ≠ 0) : v.ord f = 0 := by
   have hres : IsLocalRing.residue v.toValuationSubring ⟨f, hf⟩ ≠ 0 := by

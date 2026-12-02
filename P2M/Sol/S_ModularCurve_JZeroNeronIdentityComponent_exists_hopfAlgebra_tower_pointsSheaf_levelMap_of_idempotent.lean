@@ -86,10 +86,6 @@ abbrev toGeneric {H : Type} [CommRing H] [Algebra ℤ H] (A : ValuationSubring Q
     (φ : WithConv (H →ₐ[ℤ] ↥A)) : WithConv (H →ₐ[ℤ] Qb) :=
   WithConv.toConv ((Aemb A).comp (WithConv.ofConv φ))
 
-theorem toGeneric_apply {H : Type} [CommRing H] [Algebra ℤ H] (A : ValuationSubring Qb)
-    (φ : WithConv (H →ₐ[ℤ] ↥A)) (h : H) :
-    WithConv.ofConv (toGeneric A φ) h = A.subtype (WithConv.ofConv φ h) := rfl
-
 theorem toGeneric_injective {H : Type} [CommRing H] [Algebra ℤ H] (A : ValuationSubring Qb) :
     Function.Injective (toGeneric (H := H) A) := by
   intro φ ψ h

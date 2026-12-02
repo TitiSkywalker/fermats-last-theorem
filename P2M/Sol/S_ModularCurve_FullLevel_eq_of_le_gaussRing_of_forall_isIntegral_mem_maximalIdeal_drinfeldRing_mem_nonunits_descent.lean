@@ -83,9 +83,6 @@ noncomputable def residueImage {V U : ValuationSubring E} (hVU : V ≤ U) :
       have hmul : u * ⟨(u : E)⁻¹, hinvU⟩ = 1 := Subtype.ext (mul_inv_cancel₀ hu0)
       exact eq_inv_of_mul_eq_one_right (by rw [← map_mul, hmul, map_one])
 
-theorem mem_residueImage_iff {V U : ValuationSubring E} (hVU : V ≤ U) (r : IsLocalRing.ResidueField ↥U) :
-    r ∈ residueImage hVU ↔ ∃ w : ↥U, (w : E) ∈ V ∧ IsLocalRing.residue ↥U w = r := Iff.rfl
-
 theorem mem_iff_residue_mem {V U : ValuationSubring E} (hVU : V ≤ U) (u : ↥U) :
     (u : E) ∈ V ↔ IsLocalRing.residue ↥U u ∈ residueImage hVU := by
   refine ⟨fun h => ⟨u, h, rfl⟩, ?_⟩

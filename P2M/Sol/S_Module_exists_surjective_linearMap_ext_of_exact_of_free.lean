@@ -157,9 +157,6 @@ def kc {a b : ℕ} (h : a = b) : K a ≃ₗ[R] K b := h ▸ LinearEquiv.refl R (
     kc R K h2 (kc R K h1 x) = kc R K (h1.trans h2) x := by
   subst h1; subst h2; rfl
 
-theorem kc_symm {a b : ℕ} (h : a = b) : (kc R K h).symm = kc R K h.symm := by
-  subst h; rfl
-
 @[scoped simp] theorem kc_symm_apply {a b : ℕ} (h : a = b) (y : K b) :
     (kc R K h).symm y = kc R K h.symm y := by
   subst h; rfl
@@ -307,18 +304,6 @@ end F3cInst
 p2m_reactivate "P2MW.S_Module_exists_surjective_linearMap_ext_of_exact_of_free.F3cInst"
 
 namespace F3cBridge
-
-theorem toExt_congr {R : Type u} [CommRing R]
-    (P : ℕ → Type u) [∀ n, AddCommGroup (P n)] [∀ n, Module R (P n)]
-    (e : ∀ n, P (n + 1) →ₗ[R] P n) (hee : ∀ n, e n ∘ₗ e (n + 1) = 0)
-    (X : Type u) [AddCommGroup X] [Module R X] (π0 : P 0 →ₗ[R] X) (hπ0 : π0 ∘ₗ e 0 = 0)
-    [∀ n, Module.Projective R (P n)]
-    (hex : ∀ n, LinearMap.ker (e n) = LinearMap.range (e (n + 1)))
-    (hker : LinearMap.ker π0 = LinearMap.range (e 0)) (hsurj : Function.Surjective π0)
-    (M : Type u) [AddCommGroup M] [Module R M] (j : ℕ) {F G : P j →ₗ[R] M} (h : F = G)
-    (hF : F ∘ₗ e j = 0) (hG : G ∘ₗ e j = 0) :
-    toExt P e hee X π0 hπ0 hex hker hsurj M j F hF = toExt P e hee X π0 hπ0 hex hker hsurj M j G hG := by
-  subst h; rfl
 
 end F3cBridge
 p2m_reactivate "P2MW.S_Module_exists_surjective_linearMap_ext_of_exact_of_free.F3cInst"

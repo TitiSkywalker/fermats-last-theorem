@@ -41,10 +41,6 @@ theorem gammaH_bot_le_of_dvd {M M' : ℕ} [NeZero M] [NeZero M'] (h : M ∣ M') 
   rw [map_intCast, map_one] at this
   first | simpa using this | simpa [Gamma0Map] using this | (simp at this ⊢; exact this)
 
-theorem gammaH_mono {M : ℕ} {H H' : Subgroup (ZMod M)ˣ} (h : H ≤ H') :
-    CohCarrier.GammaH M H ≤ CohCarrier.GammaH M H' :=
-  Subgroup.map_mono (Subgroup.comap_mono h)
-
 end NonmemPen14
 
 theorem solution

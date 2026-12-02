@@ -204,25 +204,6 @@ namespace TD1Glue
 
 open IsLocalRing
 
-theorem natCast_mem_maximalIdeal_comap (q : ℕ)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)
-    (k₀ : IntermediateField ℚ (AlgebraicClosure ℚ)) :
-    ((q : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))))) ∈
-      maximalIdeal ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  obtain ⟨u, hu⟩ := hu.exists_right_inv
-  have hqA : ((q : ℕ) : AlgebraicClosure ℚ) ∈ A := natCast_mem A q
-  have huA : (((u : ↥k₀)) : AlgebraicClosure ℚ) ∈ A := ValuationSubring.mem_comap.mp u.2
-  have h1 : (⟨(q : AlgebraicClosure ℚ), hqA⟩ : ↥A) * ⟨_, huA⟩ = 1 := by
-    apply Subtype.ext
-    have := congrArg (fun z : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))) => (((z : ↥k₀)) : AlgebraicClosure ℚ)) hu
-    simpa using this
-  have hunit : IsUnit (⟨(q : AlgebraicClosure ℚ), hqA⟩ : ↥A) := isUnit_iff_exists_inv.mpr ⟨_, h1⟩
-  have hmax : (⟨(q : AlgebraicClosure ℚ), hqA⟩ : ↥A) ∈ maximalIdeal ↥A :=
-    (ValuationSubring.coe_mem_nonunits_iff).mp hA
-  exact ((IsLocalRing.mem_maximalIdeal _).mp hmax) hunit
-
 private theorem _root_.TD1Glue.charP_residueField_of_natCast_mem (R : Type*) [CommRing R] [IsLocalRing R] (q : ℕ) [hq : Fact q.Prime]
     (h : (q : R) ∈ maximalIdeal R) : CharP (ResidueField R) q := by
   have h0 : ((q : ℕ) : ResidueField R) = 0 := by
@@ -242,19 +223,6 @@ private theorem _root_.TD1Glue.isUnit_natCast_of_not_dvd (R : Type*) [CommRing R
 
 p2m_export "TD1Glue" "isUnit_natCast_of_not_dvd"
 
-theorem exists_coe_eq_of_pow_eq_one
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (k₀ : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (ξ : ↥k₀) (n : ℕ) (hn : n ≠ 0) (hξ : ξ ^ n = 1) :
-    ∃ x : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ))), (x : ↥k₀) = ξ := by
-  have hmem : ((ξ : ↥k₀) : AlgebraicClosure ℚ) ∈ A := by
-    rw [← A.valuation_le_one_iff]
-    have hpow : A.valuation ((ξ : ↥k₀) : AlgebraicClosure ℚ) ^ n = 1 := by
-      rw [← map_pow]
-      have : ((ξ : ↥k₀) : AlgebraicClosure ℚ) ^ n = (((ξ ^ n : ↥k₀)) : AlgebraicClosure ℚ) := by push_cast; rfl
-      rw [this, hξ]; simp
-    exact ((pow_eq_one_iff.mp hpow).resolve_right hn).le
-  exact ⟨⟨ξ, ValuationSubring.mem_comap.mpr hmem⟩, rfl⟩
-
 end TD1Glue
 
 namespace TD1Glue
@@ -265,41 +233,6 @@ theorem coe_map_eq_one_of_mem_Gamma (N : ℕ) (γ : SL(2, ℤ)) (h : γ ∈ Cong
   obtain ⟨h00, h01, h10, h11⟩ := h
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply, h00, h01, h10, h11]
-
-theorem coe_inv_apply_00 (γ : SL(2, ℤ)) :
-    ((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 =
-      ((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
-
-theorem coe_inv_apply_10 (γ : SL(2, ℤ)) :
-    ((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 =
-      -((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
-
-theorem coe_inv_apply_11 (γ : SL(2, ℤ)) :
-    ((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 =
-      ((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
-
-theorem dvd_inv_00_and_isCoprime_inv_10 (q : ℕ) (γ : SL(2, ℤ))
-    (h00 : ((((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod q) = 0)
-    (h11 : ((((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod q) = 0) :
-    (q : ℤ) ∣ ((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 ∧
-      IsCoprime (((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 0) (q : ℤ) := by
-  rw [coe_inv_apply_00, coe_inv_apply_10]
-  obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp h00
-  obtain ⟨m', hm'⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ q).mp h11
-  refine ⟨⟨m', hm'⟩, ?_⟩
-  have hdet := Matrix.SpecialLinearGroup.det_coe γ
-  rw [Matrix.det_fin_two] at hdet
-  refine ⟨((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 0 1,
-    m * ((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 1, ?_⟩
-  rw [hm] at hdet
-  linear_combination hdet
-
-theorem isUnit_det_coe_inv (q : ℕ) (γ : SL(2, ℤ)) :
-    IsUnit (((((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ).det : ℤ) : ZMod q)) := by
-  rw [Matrix.SpecialLinearGroup.det_coe]; simp
 
 end TD1Glue
 
@@ -457,18 +390,6 @@ theorem exists_comp_eq_comp_zChartι_of_isSectionThrough
   refine ⟨χ'.comp α, ?_, by simp [hαx, affX, ← hx], by simp [hαy, affY, ← hy]⟩
   rw [← hSS', show S'.1 = _ from hχ', Category.assoc, hα, ← Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
 
-open scoped Classical in
-open ModularCurve.LevelRelabelling in
-
-theorem relabel_xP_yP_eq_of_add_eq_some {T : Type} [Field T] (W : WeierstrassCurve T)
-    (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : g 0 0 = 1 ∧ g 1 0 = 1) (D : ModularCurve.LevelPData T) (x y : T)
-    (hxy : W.toAffine.Nonsingular x y)
-    (h : toPoint W D.xP D.yP + toPoint W D.xQ D.yQ = WeierstrassCurve.Affine.Point.some x y hxy) :
-    (LevelPData.relabel W g D).xP = x ∧ (LevelPData.relabel W g D).yP = y := by
-  have e : ofPoint W (g 0 0 • toPoint W D.xP D.yP + g 1 0 • toPoint W D.xQ D.yQ) = (x, y) := by
-    rw [hg.1, hg.2, one_smul, one_smul, h]; rfl
-  refine ⟨?_, ?_⟩ <;> simp only [LevelPData.relabel, e]
-
 end WRRead
 
 namespace WRLaws
@@ -494,12 +415,6 @@ theorem level_snd_fst_act {T : Type} [CommRing T] [Algebra A T] (C : Weierstrass
 theorem level_snd_fst_mapRing {T T' : Type} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
     (x : (rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).Raw T) :
     ((rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).mapRing f x).level.2.1 = x.level.2.1.map f.toRingHom := rfl
-theorem curve_act {T : Type} [CommRing T] [Algebra A T] (C : WeierstrassCurve.VariableChange T)
-    (x : (rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).Raw T) :
-    ((rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).act C x).curve = C • x.curve := rfl
-theorem curve_mapRing {T T' : Type} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
-    (x : (rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).Raw T) :
-    ((rigidDataPow A ℓ M q hℓ hM 𝒢 𝒯).mapRing f x).curve = x.curve.map f.toRingHom := rfl
 end
 
 end WRLaws
@@ -512,62 +427,11 @@ noncomputable def pmap {K F : Type} [Field K] [Field F] [Algebra K F] (W : Weier
     W.toAffine.Point →+ (W.map (algebraMap K F)).toAffine.Point :=
   WeierstrassCurve.Affine.Point.baseChange (W' := W) K F
 
-theorem pmap_zero {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) :
-    pmap (F := F) W 0 = 0 := map_zero _
-
 theorem pmap_some {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) {x y : K}
     (h : W.toAffine.Nonsingular x y) :
     pmap (F := F) W (WeierstrassCurve.Affine.Point.some x y h) =
       WeierstrassCurve.Affine.Point.some (algebraMap K F x) (algebraMap K F y)
         ((WeierstrassCurve.Affine.map_nonsingular W (algebraMap K F).injective x y).mpr h) := rfl
-
-theorem pmap_injective {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) :
-    Function.Injective (pmap (F := F) W) :=
-  WeierstrassCurve.Affine.Point.map_injective (W' := W) (Algebra.ofId K F)
-
-theorem toPoint_baseChange {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) (x y : K) :
-    toPoint (W.map (algebraMap K F)) (algebraMap K F x) (algebraMap K F y) = pmap W (toPoint W x y) := by
-  by_cases h : W.toAffine.Nonsingular x y
-  · have h' : (W.map (algebraMap K F)).toAffine.Nonsingular (algebraMap K F x) (algebraMap K F y) :=
-      (WeierstrassCurve.Affine.map_nonsingular W (algebraMap K F).injective x y).mpr h
-    have e1 : toPoint W x y = WeierstrassCurve.Affine.Point.some x y h := dif_pos h
-    have e2 : toPoint (W.map (algebraMap K F)) (algebraMap K F x) (algebraMap K F y) =
-        WeierstrassCurve.Affine.Point.some _ _ h' := dif_pos h'
-    rw [e1, e2]
-    rfl
-  · have h' : ¬ (W.map (algebraMap K F)).toAffine.Nonsingular (algebraMap K F x) (algebraMap K F y) :=
-      fun h' => h ((WeierstrassCurve.Affine.map_nonsingular W (algebraMap K F).injective x y).mp h')
-    have e1 : toPoint W x y = 0 := dif_neg h
-    have e2 : toPoint (W.map (algebraMap K F)) (algebraMap K F x) (algebraMap K F y) = 0 := dif_neg h'
-    rw [e1, e2, pmap_zero]
-
-theorem ofPoint_baseChange {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) (P : W.toAffine.Point) :
-    ofPoint (W.map (algebraMap K F)) (pmap W P) = (algebraMap K F (ofPoint W P).1, algebraMap K F (ofPoint W P).2) := by
-  rcases P with _ | ⟨x, y, h⟩
-  · show ofPoint (W.map (algebraMap K F)) (pmap W 0) = (algebraMap K F 0, algebraMap K F 0)
-    rw [pmap_zero, map_zero]; rfl
-  · rfl
-
-theorem relabel_map_eq {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K)
-    (g : Matrix (Fin 2) (Fin 2) ℤ) (D : LevelPData K) :
-    (LevelPData.relabel W g D).map (algebraMap K F) =
-      LevelPData.relabel (W.map (algebraMap K F)) g (D.map (algebraMap K F)) := by
-  have key : ∀ (a b : ℤ),
-      (algebraMap K F (ofPoint W (a • toPoint W D.xP D.yP + b • toPoint W D.xQ D.yQ)).1,
-        algebraMap K F (ofPoint W (a • toPoint W D.xP D.yP + b • toPoint W D.xQ D.yQ)).2) =
-      ofPoint (W.map (algebraMap K F))
-        (a • toPoint (W.map (algebraMap K F)) (algebraMap K F D.xP) (algebraMap K F D.yP) +
-          b • toPoint (W.map (algebraMap K F)) (algebraMap K F D.xQ) (algebraMap K F D.yQ)) := by
-    intro a b
-    rw [toPoint_baseChange, toPoint_baseChange, ← map_zsmul (pmap (F := F) W), ← map_zsmul (pmap (F := F) W),
-      ← map_add (pmap (F := F) W),
-      ofPoint_baseChange]
-  unfold LevelPData.relabel
-  refine LevelPData.ext ?_ ?_ ?_ ?_
-  · exact congrArg Prod.fst (key (g 0 0) (g 1 0))
-  · exact congrArg Prod.snd (key (g 0 0) (g 1 0))
-  · exact congrArg Prod.fst (key (g 0 1) (g 1 1))
-  · exact congrArg Prod.snd (key (g 0 1) (g 1 1))
 
 end H34A
 

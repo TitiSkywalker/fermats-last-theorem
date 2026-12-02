@@ -189,10 +189,6 @@ def cobScal : Subgroup (GL (Fin 2) L) where
       inv_mul_eq_iff_eq_mul.mp ha
     rw [inv_inv, map_inv, h, mul_inv_rev, ← map_inv, scalar_comm, mul_inv_cancel_left]
 
-theorem mem_cobScal_iff {s : GL (Fin 2) L} :
-    s ∈ cobScal K L σ ↔ ∃ u : Lˣ, s⁻¹ * σG K L σ s = Matrix.GeneralLinearGroup.scalar (Fin 2) u :=
-  Iff.rfl
-
 abbrev CosetQ : Type := Quotient (QuotientGroup.rightRel (cobScal K L σ))
 
 scoped instance countable_cosetQ [NumberField L] : Countable (CosetQ K L σ) := by

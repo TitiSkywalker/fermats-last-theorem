@@ -831,9 +831,6 @@ theorem signShift_cc (c : ZMod 2) : signShift (c + c) = 0 := by rw [CharTwo.add_
 theorem signShift_re_nonneg (x : ZMod 2) : 0 ≤ (signShift x).re := by
   unfold signShift; split_ifs <;> simp
 
-theorem signShift_norm_le (x : ZMod 2) : ‖signShift x‖ ≤ 1 := by
-  unfold signShift; split_ifs <;> simp
-
 theorem signShift_add_signShift_of_ne {c₁ c₂ : ZMod 2} (h : c₁ ≠ c₂) (b : ZMod 2) :
     signShift (c₁ + b) + signShift (c₂ + b) = 1 := by
   rcases zmod2_cases c₁ with rfl | rfl <;> rcases zmod2_cases c₂ with rfl | rfl <;> rcases zmod2_cases b with rfl | rfl

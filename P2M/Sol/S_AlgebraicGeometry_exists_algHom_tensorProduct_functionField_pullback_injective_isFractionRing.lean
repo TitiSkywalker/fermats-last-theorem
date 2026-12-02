@@ -87,19 +87,6 @@ theorem fracLiftRight_tmul (a : A) (l : L) :
     fracLiftRight K L A FA F (algebraMap A FA a ⊗ₜ l) = algebraMap (A ⊗[K] L) F (a ⊗ₜ l) := by
   rw [← fracMapRight_tmul, fracLiftRight_fracMapRight]
 
-theorem isFractionRing_fracLiftRight :
-    letI : Algebra (FA ⊗[K] L) F := (fracLiftRight K L A FA F).toAlgebra
-    IsFractionRing (FA ⊗[K] L) F := by
-  letI : Algebra (A ⊗[K] L) (FA ⊗[K] L) := fracAlgebraRight K L A FA
-  haveI := isLocalization_fracAlgebraRight K L A FA
-  letI : Algebra (FA ⊗[K] L) F := (fracLiftRight K L A FA F).toAlgebra
-  show IsFractionRing (FA ⊗[K] L) F
-  haveI : IsScalarTower (A ⊗[K] L) (FA ⊗[K] L) F :=
-    IsScalarTower.of_algebraMap_eq (R := A ⊗[K] L) (S := FA ⊗[K] L) (A := F) fun x =>
-      (fracLiftRight_fracMapRight K L A FA F x).symm
-  exact IsFractionRing.isFractionRing_of_isDomain_of_isLocalization
-    (Algebra.algebraMapSubmonoid (A ⊗[K] L) (A⁰)) (FA ⊗[K] L) F
-
 end RingLeft
 
 section RingLeftField
@@ -109,17 +96,6 @@ variable (K L A FA : Type*) [Field K] [Field L] [Algebra K L]
   (F : Type*) [Field F] [Algebra (A ⊗[K] L) F]
   [IsDomain A] [IsFractionRing A FA] [IsDomain (A ⊗[K] L)] [IsFractionRing (A ⊗[K] L) F]
 
-theorem fracLiftRight_bijective (hF : IsField (FA ⊗[K] L)) :
-    Function.Bijective (fracLiftRight K L A FA F) := by
-  letI : Algebra (FA ⊗[K] L) F := (fracLiftRight K L A FA F).toAlgebra
-  haveI : IsFractionRing (FA ⊗[K] L) F := isFractionRing_fracLiftRight K L A FA F
-  letI : Field (FA ⊗[K] L) := hF.toField
-  refine ⟨IsFractionRing.injective (FA ⊗[K] L) F, fun y => ?_⟩
-  obtain ⟨n, d, hd, rfl⟩ := IsFractionRing.div_surjective (A := FA ⊗[K] L) y
-  refine ⟨n * d⁻¹, ?_⟩
-  show algebraMap (FA ⊗[K] L) F (n * d⁻¹) = algebraMap _ F n / algebraMap _ F d
-  rw [map_mul, map_inv₀, div_eq_mul_inv]
-
 end RingLeftField
 
 section Domain
@@ -127,23 +103,6 @@ section Domain
 variable (K L A FA : Type*) [Field K] [Field L] [Algebra K L]
   [CommRing A] [IsDomain A] [Algebra K A]
   [CommRing FA] [Algebra A FA] [Algebra K FA] [IsScalarTower K A FA] [IsFractionRing A FA]
-
-theorem isDomain_fractionRing_tensorProduct_of_isDomain [IsDomain (A ⊗[K] L)] : IsDomain (FA ⊗[K] L) := by
-  letI : Algebra (A ⊗[K] L) (FA ⊗[K] L) := fracAlgebraRight K L A FA
-  haveI := isLocalization_fracAlgebraRight K L A FA
-  exact IsLocalization.isDomain_of_le_nonZeroDivisors (FA ⊗[K] L) (algebraMapSubmonoid_le_nonZeroDivisors K L A)
-
-theorem isDomain_tensorProduct_fractionRing_of_isDomain [IsDomain (L ⊗[K] A)] : IsDomain (L ⊗[K] FA) := by
-  haveI : IsDomain (A ⊗[K] L) :=
-    MulEquiv.isDomain (L ⊗[K] A) (Algebra.TensorProduct.comm K A L).toMulEquiv
-  haveI : IsDomain (FA ⊗[K] L) := isDomain_fractionRing_tensorProduct_of_isDomain K L A FA
-  exact MulEquiv.isDomain (FA ⊗[K] L) (Algebra.TensorProduct.comm K L FA).toMulEquiv
-
-theorem isField_tensorProduct_fractionRing_of_isDomain [Algebra.IsAlgebraic K L] [IsDomain (L ⊗[K] A)]
-    [hFA : Fact (IsField FA)] : IsField (L ⊗[K] FA) := by
-  letI : Field FA := hFA.out.toField
-  haveI := isDomain_tensorProduct_fractionRing_of_isDomain K L A FA
-  exact Algebra.TensorProduct.isField_of_isAlgebraic K L FA (Or.inl inferInstance)
 
 end Domain
 

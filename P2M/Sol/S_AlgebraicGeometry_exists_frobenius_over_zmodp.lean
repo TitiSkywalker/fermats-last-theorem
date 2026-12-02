@@ -18,15 +18,6 @@ noncomputable def powHom (p : ℕ) (hp : p.Prime) (R : Type*) [CommRing R] (h : 
     rw [add_pow_prime_eq hp, h]
     simp
 
-theorem powHom_apply (p : ℕ) (hp : p.Prime) (R : Type*) [CommRing R] (h : (p : R) = 0) (x : R) :
-    powHom p hp R h x = x ^ p := rfl
-
-theorem comp_eq_comp_of_forall_eq_pow {p : ℕ} {A C : Type*} [CommRing A] [CommRing C]
-    (u : A →+* A) (v : C →+* C) (hu : ∀ a, u a = a ^ p) (hv : ∀ c, v c = c ^ p) (θ : A →+* C) :
-    θ.comp u = v.comp θ := by
-  ext a
-  simp [hu, hv, map_pow]
-
 theorem spec_comm {p : ℕ} {A C : CommRingCat.{0}} (u : A ⟶ A) (v : C ⟶ C)
     (hu : ∀ a, u.hom a = a ^ p) (hv : ∀ c, v.hom c = c ^ p) (θ : A ⟶ C) :
     Spec.map θ ≫ Spec.map u = Spec.map v ≫ Spec.map θ := by

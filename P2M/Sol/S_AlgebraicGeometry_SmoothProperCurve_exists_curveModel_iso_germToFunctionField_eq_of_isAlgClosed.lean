@@ -47,16 +47,6 @@ theorem pull_germ (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y)
   simp only [pull, CommRingCat.comp_apply]
   rw [TopCat.Presheaf.germ_stalkSpecializes_apply, Scheme.Hom.germ_stalkMap_apply]
 
-theorem pull_algebraMap (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y) (x : X)
-    (a : Y.presheaf.stalk (f.base x)) :
-    pull f h (algebraMap (Y.presheaf.stalk (f.base x)) Y.functionField a) =
-      algebraMap (X.presheaf.stalk x) X.functionField (f.stalkMap x a) := by
-  simp only [pull, RingHom.algebraMap_toAlgebra, CommRingCat.comp_apply]
-  rw [TopCat.Presheaf.stalkSpecializes_comp_apply (Y.presheaf)]
-  have := Scheme.Hom.stalkSpecializes_stalkMap_apply f (genericPoint X) x
-    ((genericPoint_spec X).specializes trivial) a
-  convert this using 2
-
 theorem pull_id : pull (𝟙 X) (specializes_refl _) = 𝟙 _ := by
   simp [pull]
 
@@ -98,39 +88,6 @@ def equivOfIso (e : X ≅ Y) : Y.functionField ≃+* X.functionField :=
 
 theorem equivOfIso_apply (e : X ≅ Y) (a : Y.functionField) :
     equivOfIso e a = pull e.hom (specializes_of_iso e) a := rfl
-
-theorem equivOfIso_symm_apply (e : X ≅ Y) (a : X.functionField) :
-    (equivOfIso e).symm a = pull e.inv (specializes_of_iso_inv e) a := rfl
-
-theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
-    (algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range.map
-        (equivOfIso e).toRingHom =
-      (algebraMap (X.presheaf.stalk x) X.functionField).range := by
-  haveI : IsIso (e.hom.stalkMap x) := inferInstance
-  ext b
-  simp only [Subring.mem_map, RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
-  constructor
-  · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
-    exact ⟨e.hom.stalkMap x a, (pull_algebraMap e.hom (specializes_of_iso e) x a).symm⟩
-  · rintro ⟨a, rfl⟩
-    obtain ⟨a', rfl⟩ : ∃ a', e.hom.stalkMap x a' = a :=
-      ⟨inv (e.hom.stalkMap x) a, by
-        rw [← CommRingCat.comp_apply, IsIso.inv_hom_id]; rfl⟩
-    exact ⟨_, ⟨a', rfl⟩, pull_algebraMap e.hom (specializes_of_iso e) x a'⟩
-
-theorem image_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
-    (equivOfIso e) ''
-        ((algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range : Set _) =
-      ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) := by
-  have h := congrArg (fun S : Subring X.functionField => (S : Set X.functionField))
-    (map_equivOfIso_range_stalk e x)
-  simpa [Subring.coe_map] using h
-
-theorem image_equivOfIso_symm_range_stalk (e : X ≅ Y) (x : X) :
-    (equivOfIso e).symm '' ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) =
-      ((algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range : Set _) := by
-  rw [← image_equivOfIso_range_stalk e x, ← Set.image_comp]
-  simp
 
 theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (h : f.base (genericPoint X) ⤳ genericPoint Y)

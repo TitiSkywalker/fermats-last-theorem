@@ -51,9 +51,6 @@ namespace AnalyticCoord
 variable {F : Type*} [Field F] [Algebra ℂ F]
 variable [TopologicalSpace (Place ℂ F)] [ChartedSpace ℂ (Place ℂ F)]
 
-noncomputable def read (A : AnalyticCoord F) (u : F) : ℂ → ℂ :=
-  fun z => Place.evalAt (A.ζ.symm z) u
-
 end AnalyticCoord
 
 structure Cell (F : Type*) [Field F] [Algebra ℂ F]

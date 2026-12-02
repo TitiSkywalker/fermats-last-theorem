@@ -11,9 +11,6 @@ variable {A K : Type*} [CommRing A] [Field K] [Algebra A K]
 def genSet (C : Subalgebra A K) (J : Ideal ↥C) (t : A) : Set K :=
   {x : K | ∃ i ∈ J, x * algebraMap A K t = ((i : ↥C) : K)}
 
-theorem mem_genSet {C : Subalgebra A K} {J : Ideal ↥C} {t : A} {x : K} :
-    x ∈ genSet C J t ↔ ∃ i ∈ J, x * algebraMap A K t = ((i : ↥C) : K) := Iff.rfl
-
 theorem coe_mem_adjoin (C : Subalgebra A K) (S : Set K) (c : ↥C) :
     (c : K) ∈ Algebra.adjoin (↥C) S :=
   Subalgebra.algebraMap_mem (Algebra.adjoin (↥C) S) c

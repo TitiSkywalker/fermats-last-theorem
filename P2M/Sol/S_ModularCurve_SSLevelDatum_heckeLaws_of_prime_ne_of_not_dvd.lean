@@ -122,12 +122,6 @@ theorem restrictAlong_toValuationSubring (φ : F →ₐ[K] F') (hφ : φ.toRingH
 theorem mem_restrictAlong_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F') (f : F) :
     f ∈ (w.restrictAlong φ hφ).toValuationSubring ↔ φ f ∈ w.toValuationSubring := Iff.rfl
 
-theorem restrictAlong_comp (φ : F →ₐ[K] F') (χ : F' →ₐ[K] F'') (hφ : φ.toRingHom.IsIntegral)
-    (hχ : χ.toRingHom.IsIntegral) (hχφ : (χ.comp φ).toRingHom.IsIntegral) (w : Place K F'') :
-    w.restrictAlong (χ.comp φ) hχφ = (w.restrictAlong χ hχ).restrictAlong φ hφ := by
-  ext1
-  rfl
-
 theorem smul_restrictAlong_semilinear (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
     (g : SemilinearAut K F) (g' : SemilinearAut K F')
     (hint : SemilinearAut.IntertwinesAlong φ.toRingHom g g') (w : Place K F') :
@@ -401,9 +395,6 @@ theorem degeneracyMatrix_snd : CerednikDrinfeld.degeneracyMatrix X.snd = mat _ _
 
 def levelPair : Fin 2 → (↥(modularFunctionFieldC K M) →ₐ[K] ↥(modularFunctionFieldC K (M * s))) :=
   ![levelAlphaC K M s X.mem_M, levelBetaC K M s X.mem_s]
-
-theorem levelPair_zero : levelPair (X := X) 0 = levelAlphaC K M s X.mem_M := rfl
-theorem levelPair_one : levelPair (X := X) 1 = levelBetaC K M s X.mem_s := rfl
 
 theorem levelPair_integral : ∀ i, (levelPair (X := X) i).toRingHom.IsIntegral := by
   intro i

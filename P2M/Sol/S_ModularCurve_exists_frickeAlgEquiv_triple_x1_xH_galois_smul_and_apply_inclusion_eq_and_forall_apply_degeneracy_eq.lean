@@ -274,9 +274,6 @@ theorem one_mem_strictPeriods_of_T_mem {Γ : Subgroup SL(2, ℤ)} (hT : ModularG
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]
   exact AddSubgroup.mem_zmultiples _
 
-theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γ1 M).strictPeriods :=
-  one_mem_strictPeriods_of_T_mem (T_mem_Gamma1 M)
-
 theorem conj_mem_Gamma1 {γ δ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hδ : δ ∈ Gamma1 M) :
     γ * δ * γ⁻¹ ∈ Gamma1 M := by
   rw [← GammaH_bot] at hδ ⊢

@@ -18,10 +18,6 @@ theorem rank_baseChange_eq {A : Type u} (B : Type u) [CommRing A] [CommRing B] [
   let b' := Algebra.TensorProduct.basis B b
   rw [← b.mk_eq_rank'', ← b'.mk_eq_rank'']
 
-theorem rank_eq_of_equiv {A : Type u} [CommRing A] {M N : Type u} [AddCommGroup M] [Module A M]
-    [AddCommGroup N] [Module A N] (e : M ≃ₗ[A] N) : Module.rank A M = Module.rank A N :=
-  e.rank_eq
-
 section Key
 
 variable {R S T : Type u} [CommRing R] [CommRing S] [CommRing T] [Algebra R S] [Algebra R T]

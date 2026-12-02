@@ -369,10 +369,6 @@ scoped instance (k : Fin D.m) : IsOpenImmersion (D.mT k) := by unfold mT; infer_
 @[scoped simp] lemma mT_snd (k : Fin D.m) : D.mT k ≫ pullback.snd f D.prπ = pullback.snd _ _ ≫ (D.Ω k).ι :=
   pullback.lift_snd ..
 
-lemma range_mT (k : Fin D.m) : Set.range (D.mT k) =
-    pullback.fst f D.prπ ⁻¹' (D.U k : Set X) ∩ pullback.snd f D.prπ ⁻¹' (D.Ω k : Set D.PiS) := by
-  rw [mT, Scheme.Pullback.range_map, Scheme.Opens.range_ι, Scheme.Opens.range_ι]
-
 def tk (k : Fin D.m) : (D.V k : Scheme.{u}) ⟶ D.T k :=
   pullback.lift (D.πk k) (D.ιΩ k) (by
     rw [← Category.assoc, πk_ι, ← Category.assoc, ιΩ_ι, Category.assoc, Category.assoc, π_comp_f])

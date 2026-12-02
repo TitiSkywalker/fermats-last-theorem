@@ -107,18 +107,6 @@ theorem upperUnip_eq_conj_lowerUnip (y : ZAway q) :
       slToAway q mennickeB * lowerUnip q (-y) * (slToAway q mennickeB)⁻¹ := by
   rw [mennickeB_conj_lowerUnip, neg_neg]
 
-theorem mennickeB_sq : mennickeB ^ 2 = (-1 : SL(2, ℤ)) := by
-  apply Subtype.ext
-  rw [pow_two, Matrix.SpecialLinearGroup.coe_mul, mennickeB_coe, Matrix.mul_fin_two,
-    Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem mennickeB_pow_four : mennickeB ^ 4 = (1 : SL(2, ℤ)) := by
-  rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, mennickeB_sq, neg_one_sq]
-
-theorem slToAway_mennickeB_pow_four : (slToAway q mennickeB) ^ 4 = 1 := by
-  rw [← map_pow, mennickeB_pow_four, map_one]
-
 theorem slToAway_mennickeB_eq_unipotent_word :
     slToAway q mennickeB =
       lowerUnip q (-1) * upperUnip q 1 * lowerUnip q (-1) := by
@@ -376,14 +364,6 @@ theorem mennickeDiag_mem_elementarySubgroup (a d : ZAway q) (h : a * d = 1) :
     (mul_mem (mul_mem (upperUnip_mem_elementarySubgroup q (-1))
       (lowerUnip_mem_elementarySubgroup q 1))
       (upperUnip_mem_elementarySubgroup q (-1)))
-
-theorem mennickeU_eq_mennickeDiag :
-    mennickeU q = mennickeDiag q ((q : ℕ) : ZAway q) (qInv q) (natCast_q_mul_qInv q) :=
-  Subtype.ext rfl
-
-theorem mennickeU_mem_elementarySubgroup : mennickeU q ∈ elementarySubgroup q := by
-  rw [mennickeU_eq_mennickeDiag q]
-  exact mennickeDiag_mem_elementarySubgroup q _ _ _
 
 theorem slToAway_mennickeB_mem_elementarySubgroup :
     slToAway q mennickeB ∈ elementarySubgroup q := by
@@ -1620,14 +1600,6 @@ def MennickeDiophantineSolutionAt (q m u : ℕ) : Prop :=
     ∃ (r : ℕ) (y t : ℤ),
       (b + a * y) * (m : ℤ) * t = a * ((q : ℤ) ^ (2 * (r * u)) - 1) ∧
       IsCoprime t (m : ℤ)
-
-theorem mennickeDiophantineSolutionAt_one (q u : ℕ) :
-    MennickeDiophantineSolutionAt q 1 u := by
-  intro a b _ _ _ _
-  refine ⟨0, 0, 0, ?_, ?_⟩
-  · norm_num
-  · rw [Nat.cast_one]
-    exact isCoprime_one_right
 
 end DiophantineCarrier
 p2m_reactivate "P2MW.S_Ihara_mennickeZ_eq_top_of_corrected_reading_of_diophantine.Ihara"

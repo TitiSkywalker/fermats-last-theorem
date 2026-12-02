@@ -110,8 +110,6 @@ def Fr (fm : FibreModel N A ℓ k red) : Subfield k where
       apply inv_eq_of_mul_eq_one_left
       rw [← map_mul, ← hu, Units.inv_mul, map_one]
 
-theorem mem_Fr_iff (fm : FibreModel N A ℓ k red) {x : k} : x ∈ Fr fm ↔ x ∈ Set.range red := Iff.rfl
-
 def K0 (fm : FibreModel N A ℓ k red) : Subfield (LaurentSeries k) := (coeffMap (Fr fm).subtype).fieldRange
 
 theorem mem_K0_of_forall_coeff (fm : FibreModel N A ℓ k red) {x : LaurentSeries k}
@@ -125,10 +123,6 @@ theorem forall_coeff_of_mem_K0 (fm : FibreModel N A ℓ k red) {x : LaurentSerie
   obtain ⟨y, rfl⟩ := h
   rw [coeffMap_coeff]
   exact (y.coeff n).2
-
-theorem coeff_mem_Fr_ringClosed (fm : FibreModel N A ℓ k red) :
-    ∃ S : Subring (LaurentSeries k), ∀ x, x ∈ S ↔ ∀ n, x.coeff n ∈ Fr fm :=
-  ⟨(K0 fm).toSubring, fun x => ⟨fun h n => forall_coeff_of_mem_K0 fm h n, fun h => mem_K0_of_forall_coeff fm h⟩⟩
 
 theorem affineBaseFin_le_BFin (fm : FibreModel N A ℓ k red) : affineBaseFin N A ≤ fm.BFin := by
   refine Subring.closure_le.mpr ?_

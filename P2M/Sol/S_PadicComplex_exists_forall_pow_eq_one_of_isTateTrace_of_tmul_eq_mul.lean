@@ -148,11 +148,6 @@ lemma mem_towerClosure_iff (z : ℂ_[p]) :
     z ∈ PadicComplex.towerClosure p Km ↔ z ∈ (towerSubmodule p Km hmono).topologicalClosure := by
   rw [← SetLike.mem_coe, coe_towerSubmodule_topologicalClosure]
 
-lemma add_mem_towerClosure {z w : ℂ_[p]} (hz : z ∈ PadicComplex.towerClosure p Km)
-    (hw : w ∈ PadicComplex.towerClosure p Km) : z + w ∈ PadicComplex.towerClosure p Km := by
-  rw [mem_towerClosure_iff p Km hmono] at hz hw ⊢
-  exact add_mem hz hw
-
 lemma algebraMap_mul_mem_towerClosure (a : ℚ_[p]) {z : ℂ_[p]}
     (hz : z ∈ PadicComplex.towerClosure p Km) :
     algebraMap ℚ_[p] ℂ_[p] a * z ∈ PadicComplex.towerClosure p Km := by

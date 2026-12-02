@@ -163,8 +163,6 @@ theorem coeffMap_complexEmbedding_coeffEmb (z : LaurentSeries ℚ) :
   rw [coeffEmb, coeffEmb, coeffMap_coeffMap]
   exact coeffMap_congr complexEmbedding_comp_algebraMap z
 
-theorem coeffEmb_complex_eq (y : LaurentSeries ℚ) : coeffEmb ℂ y = coeffMap (algebraMap ℚ ℂ) y := rfl
-
 end Generators
 
 section Main

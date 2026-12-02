@@ -146,11 +146,6 @@ theorem chartMap_def {Y : Scheme.{0}} (b : Y ⟶ X) {N : Y.Modules} (c : (Scheme
     chartMap M b c s =
       c.hom.app ⊤ (Scheme.Modules.pullbackLocalSection (U := ⊤) b s : Γ((Scheme.Modules.pullback b).obj M, ⊤)) := rfl
 
-theorem chartMap_add {Y : Scheme.{0}} (b : Y ⟶ X) {N : Y.Modules} (c : (Scheme.Modules.pullback b).obj M ≅ N)
-    (s s' : Γ(M, ⊤)) : chartMap M b c (s + s') = chartMap M b c s + chartMap M b c s' := by
-  rw [chartMap_def, Scheme.Modules.pullbackLocalSection_add]
-  exact (c.hom.app ⊤).hom.map_add _ _
-
 theorem chartMap_sum {Y : Scheme.{0}} (b : Y ⟶ X) {N : Y.Modules} (c : (Scheme.Modules.pullback b).obj M ≅ N)
     {ι : Type} (T : Finset ι) (s : ι → Γ(M, ⊤)) :
     chartMap M b c (∑ i ∈ T, s i) = ∑ i ∈ T, chartMap M b c (s i) := by
@@ -584,12 +579,6 @@ theorem exists_monoidHom_transport :
   refine ⟨β, fun θ => ?_, h2, h3, h4⟩
   have := h1 θ
   rwa [Category.comp_id] at this
-
-theorem hr_algebraMap (R R' : Type) [CommRing R] [CommRing R'] [Algebra S R] [Algebra S R'] [Algebra R R']
-    [IsScalarTower S R R'] :
-    Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ Spec.map (CommRingCat.ofHom (algebraMap S R)) =
-      Spec.map (CommRingCat.ofHom (algebraMap S R')) := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq]
 
 end AlgebraicGeometry.Polarisation.TA
 

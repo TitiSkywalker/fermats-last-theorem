@@ -281,19 +281,6 @@ section Ker
 
 variable {C K : Type*} [CommRing C] [Field K] (e : C →+* K) (A : ValuationSubring K)
 
-noncomputable def toResidue (hA : ∀ c, e c ∈ A) : C →+* ResidueField A :=
-  (residue A).comp (e.codRestrict A hA)
-
-theorem toResidue_apply (hA : ∀ c, e c ∈ A) (c : C) :
-    toResidue e A hA c = residue A ⟨e c, hA c⟩ := rfl
-
-theorem ker_toResidue (hA : ∀ c, e c ∈ A) (I : Ideal C)
-    (hI : ∀ c, A.valuation (e c) < 1 ↔ c ∈ I) : RingHom.ker (toResidue e A hA) = I := by
-  ext c
-  rw [RingHom.mem_ker, toResidue_apply, ← hI]
-  show Ideal.Quotient.mk (maximalIdeal A) _ = 0 ↔ _
-  rw [Ideal.Quotient.eq_zero_iff_mem, ValuationSubring.valuation_lt_one_iff]
-
 end Ker
 
 end L2Aux
@@ -338,11 +325,6 @@ theorem mem_nonunits_comap_iff
     f ∈ (V.comap g.toRingHom).nonunits ↔ g f ∈ V.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_comap,
     RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, map_inv₀, map_eq_zero_iff _ g.injective]
-
-theorem mem_comap_iff'
-    {F : Type} [Field F] (V : ValuationSubring F) (g : F ≃+* F) (f : F) :
-    f ∈ V.comap g.toRingHom ↔ g f ∈ V :=
-  ValuationSubring.mem_comap
 
 end Comap
 

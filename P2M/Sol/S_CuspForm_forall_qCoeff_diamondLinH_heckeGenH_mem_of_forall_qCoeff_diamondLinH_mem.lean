@@ -44,37 +44,12 @@ section Diamond
 
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ}
 
-theorem diamondLinH_diamondLinH (k : ℤ) (a b : (ZMod M)ˣ) (f : CuspForm (CohCarrier.GammaH M H) k) :
-    CuspForm.diamondLinH k a (CuspForm.diamondLinH k b f) = CuspForm.diamondLinH k (b * a) f := by
-  have hD : CuspForm.StableD M H k := CuspForm.stableD M H k
-  apply DFunLike.ext'
-  rw [CuspForm.coe_diamondLinH_apply k hD a, CuspForm.coe_diamondLinH_apply k hD b,
-    ← SlashAction.slash_mul, ← map_mul,
-    CuspForm.coe_diamondLinH_eq_slash k hD (b * a) (CuspForm.gammaLift M b * CuspForm.gammaLift M a)
-      (by rw [map_mul, CuspForm.gamma0Units_gammaLift, CuspForm.gamma0Units_gammaLift]) f]
-  rfl
-
-theorem diamondLinH_comm (k : ℤ) (a b : (ZMod M)ˣ) (f : CuspForm (CohCarrier.GammaH M H) k) :
-    CuspForm.diamondLinH k a (CuspForm.diamondLinH k b f) = CuspForm.diamondLinH k b (CuspForm.diamondLinH k a f) := by
-  rw [diamondLinH_diamondLinH, diamondLinH_diamondLinH, mul_comm]
-
 theorem diamondLinH_one (k : ℤ) (f : CuspForm (CohCarrier.GammaH M H) k) : CuspForm.diamondLinH k 1 f = f := by
   have hD : CuspForm.StableD M H k := CuspForm.stableD M H k
   apply DFunLike.ext'
   rw [CuspForm.coe_diamondLinH_eq_slash k hD 1 1 (map_one _) f]
   show ⇑f ∣[k] ((Matrix.SpecialLinearGroup.mapGL ℝ (1 : SL(2, ℤ)) : GL (Fin 2) ℝ)) = ⇑f
   rw [map_one, SlashAction.slash_one]
-
-theorem exists_alSlash_slash_eq_alSlash_diamondLinH {p : ℕ} (W : ModularForm.AtkinLehnerDatum M p) (k : ℤ)
-    (g : Gamma0 M) :
-    ∃ δ : (ZMod M)ˣ, ∀ F : CuspForm (CohCarrier.GammaH M H) k,
-      (ModularForm.alSlash W k ⇑F) ∣[k] ((Matrix.SpecialLinearGroup.mapGL ℝ (g : SL(2, ℤ)) : GL (Fin 2) ℝ)) =
-        ModularForm.alSlash W k ⇑(CuspForm.diamondLinH k δ F) := by
-  have hD : CuspForm.StableD M H k := CuspForm.stableD M H k
-  obtain ⟨δ, hδ, hW⟩ := W.exists_mem_Gamma0_alGL_mul_eq (g := (g : SL(2, ℤ))) g.2
-  refine ⟨CohCarrier.gamma0Units M ⟨δ, hδ⟩, fun F => ?_⟩
-  rw [ModularForm.alSlash_def, ModularForm.alSlash_def, ← SlashAction.slash_mul, hW, SlashAction.slash_mul,
-    CuspForm.coe_diamondLinH_eq_slash k hD _ ⟨δ, hδ⟩ rfl F]
 
 end Diamond
 
@@ -84,51 +59,9 @@ variable (M : ℕ) [NeZero M] (p : ℕ) (hpM : p ∣ M) (H : Subgroup (ZMod M)ˣ
   (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H)
   (W : ModularForm.AtkinLehnerDatum M p)
 
-theorem exists_unitsMap_eq_natCast [Fact p.Prime] (hpM2 : ¬ p ^ 2 ∣ M) :
-    ∃ d : (ZMod M)ˣ, (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d : ZMod (M / p)) = (p : ZMod (M / p)) := by
-  have hcop : Nat.Coprime p (M / p) := by
-    rw [Nat.Prime.coprime_iff_not_dvd Fact.out]
-    intro h
-    apply hpM2
-    obtain ⟨c, hc⟩ := h
-    refine ⟨c, ?_⟩
-    calc M = p * (M / p) := (Nat.mul_div_cancel' hpM).symm
-      _ = p ^ 2 * c := by rw [hc]; ring
-  obtain ⟨d, hd⟩ := ZMod.unitsMap_surjective (Nat.div_dvd_of_dvd hpM) (ZMod.unitOfCoprime p hcop)
-  exact ⟨d, by rw [hd, ZMod.coe_unitOfCoprime]⟩
-
-include hHp in
-
-theorem exists_forall_eq_diamondLinH_of_coe_eq_alSlash_of_coe_eq_alSlash
-    (d : (ZMod M)ˣ) (hd : (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d : ZMod (M / p)) = (p : ZMod (M / p)))
-    (e : (ZMod M)ˣ) :
-    ∃ u : (ZMod M)ˣ, ∀ (f X₁ X₂ : CuspForm (CohCarrier.GammaH M H) 2),
-      ⇑X₁ = ModularForm.alSlash W 2 ⇑(CuspForm.diamondLinH 2 e f) →
-      ⇑X₂ = ModularForm.alSlash W 2 ⇑(CuspForm.diamondLinH 2 e X₁) →
-      X₂ = CuspForm.diamondLinH 2 u f := by
-  have hD : CuspForm.StableD M H 2 := CuspForm.stableD M H 2
-  obtain ⟨δ, hδ⟩ := exists_alSlash_slash_eq_alSlash_diamondLinH (H := H) W 2 (CuspForm.gammaLift M e)
-  refine ⟨e * δ * d, fun f X₁ X₂ h₁ h₂ => ?_⟩
-  apply DFunLike.ext'
-
-  have hX₁ : ⇑(CuspForm.diamondLinH 2 e X₁) =
-      ModularForm.alSlash W 2 ⇑(CuspForm.diamondLinH 2 δ (CuspForm.diamondLinH 2 e f)) := by
-    rw [CuspForm.coe_diamondLinH_apply 2 hD e X₁, h₁, hδ]
-  rw [h₂, hX₁, CuspForm.alSlash_alSlash_eq_pow_smul_diamondLinH M p hpM H hHp W 2 d hd, sub_self, zpow_zero, one_smul,
-    diamondLinH_diamondLinH, diamondLinH_diamondLinH, mul_assoc]
-
 end Square
 
 section Integral
-
-theorem diamondLinH_mem_twoCuspIntegralSet {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (k : ℤ) {p : ℕ}
-    {A : Subring ℂ} (u : (ZMod M)ˣ) {f : CuspForm (CohCarrier.GammaH M H) k}
-    (hf : f ∈ CuspForm.twoCuspIntegralSet M H k p A) :
-    CuspForm.diamondLinH k u f ∈ CuspForm.twoCuspIntegralSet M H k p A :=
-  CuspForm.heckeRingH_apply_mem_twoCuspIntegralSet
-    (by
-      have := CuspForm.heckeGenH_mem_heckeRingH (H := H) (∅ : Set ℕ) k (.dia u)
-      rwa [CuspForm.heckeGenH_dia] at this) hf
 
 end Integral
 
@@ -140,19 +73,6 @@ open ModularFormClass CohCarrier CongruenceSubgroup
 
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ}
 
-theorem gammaLift_mem_GammaH_of_mem {u : (ZMod M)ˣ} (hu : u ∈ H) :
-    ((CuspForm.gammaLift M u : Gamma0 M) : SL(2, ℤ)) ∈ GammaH M H := by
-  rw [CohCarrier.mem_GammaH_iff]
-  exact ⟨(CuspForm.gammaLift M u).2, by
-    rw [show (⟨((CuspForm.gammaLift M u : Gamma0 M) : SL(2, ℤ)), (CuspForm.gammaLift M u).2⟩ : Gamma0 M) =
-      CuspForm.gammaLift M u from rfl, CuspForm.gamma0Units_gammaLift]; exact hu⟩
-
-theorem diamondLinH_of_mem (k : ℤ) {u : (ZMod M)ˣ} (hu : u ∈ H) (g : CuspForm (GammaH M H) k) :
-    CuspForm.diamondLinH k u g = g := by
-  refine DFunLike.ext' ?_
-  rw [CuspForm.coe_diamondLinH_apply k (CuspForm.stableD M H k)]
-  exact SlashInvariantFormClass.slash_action_eq g _ (Subgroup.mem_map_of_mem _ (gammaLift_mem_GammaH_of_mem hu))
-
 theorem diamondLinH_diamondLinH (k : ℤ) (d e : (ZMod M)ˣ) (g : CuspForm (GammaH M H) k) :
     CuspForm.diamondLinH k d (CuspForm.diamondLinH k e g) = CuspForm.diamondLinH k (e * d) g := by
   have hD := CuspForm.stableD M H k
@@ -163,11 +83,6 @@ theorem diamondLinH_diamondLinH (k : ℤ) (d e : (ZMod M)ˣ) (g : CuspForm (Gamm
       ((CuspForm.gammaLift M e * CuspForm.gammaLift M d : Gamma0 M) : SL(2, ℤ)) := rfl
   rw [this, CuspForm.coe_diamondLinH_eq_slash k hD (e * d) (CuspForm.gammaLift M e * CuspForm.gammaLift M d)
     (by rw [map_mul, CuspForm.gamma0Units_gammaLift, CuspForm.gamma0Units_gammaLift])]
-
-theorem diamondLinH_inv_diamondLinH (k : ℤ) (d : (ZMod M)ˣ) (g : CuspForm (GammaH M H) k) :
-    CuspForm.diamondLinH k d⁻¹ (CuspForm.diamondLinH k d g) = g := by
-  rw [diamondLinH_diamondLinH, mul_inv_cancel]
-  exact diamondLinH_of_mem k (one_mem H) g
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -255,11 +170,6 @@ include hpM hHp
 
 def NaiveS (p : ℕ) (A : Subring ℂ) (g : CuspForm (GammaH M H) 2) : Prop :=
   ∀ d : (ZMod M)ˣ, Naive p A (CuspForm.diamondLinH 2 d g)
-
-omit hpM hHp in
-theorem NaiveS.naive {g : CuspForm (GammaH M H) 2} (hg : NaiveS p A g) : Naive p A g := by
-  have := hg 1
-  rwa [diamondLinH_of_mem 2 (one_mem H)] at this
 
 omit hpM hHp in
 
@@ -501,10 +411,6 @@ namespace CuspForm
 p2m_export "CuspForm" "smul_apply coe_sub ext coe_add heckeGenH heckeGenH_T heckeGenH_U heckeGenH_dia heckeRingH heckeGenH_mem_heckeRingH twoCuspIntegralSet heckeRingH_apply_mem_twoCuspIntegralSet gammaLift gamma0Units_gammaLift unitOfPrimeNotDvd StableD diamondLinH coe_diamondLinH_apply coe_diamondLinH_eq_slash heckeULinH coe_heckeULinH_apply heckeTLinH qCoeff_heckeTLinH_eq_qCoeff_mul_add_pow_mul_qCoeff_diamondLinH exists_GammaH_coe_eq_alSlash stableD exists_alSlash_diamondLinH_eq_diamondLinH_alSlash alSlash_coe_heckeTLinH_eq_coe_heckeTLinH heckeTLinH_heckeULinH_diamondLinH_comm exists_alSlash_alSlash_eq_pow_smul_coe_diamondLinH alSlash_coe_heckeULinH_eq_coe_heckeULinH qCoeff_heckeULinH_eq_qCoeff_mul exists_GammaH_coe_eq_diamondLinH_add_smul_heckeU_alSlash alSlash_alSlash_eq_pow_smul_diamondLinH stableU"
 namespace WTransportCL
 p2m_open "CuspForm"
-theorem diamondLinH_mem_heckeRingH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (k : ℤ) (d : (ZMod M)ˣ) :
-    (CuspForm.diamondLinH (H := H) k d) ∈ CuspForm.heckeRingH M H k := by
-  have := CuspForm.heckeGenH_mem_heckeRingH (H := H) (∅ : Set ℕ) k (.dia d)
-  rwa [CuspForm.heckeGenH_dia] at this
 end CuspForm.WTransportCL
 
 namespace CuspForm
@@ -601,41 +507,6 @@ namespace HeckeStabS
 p2m_open "CuspForm"
 
 open GenT
-
-theorem naiveD_of_coe_eq_alSlash_diamondLinH_of_mem_twoCuspIntegralSet
-    (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M] (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
-    (H : Subgroup (ZMod M)ˣ)
-    (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H)
-    (W : ModularForm.AtkinLehnerDatum M p) (e : (ZMod M)ˣ)
-    (f : CuspForm (CohCarrier.GammaH M H) 2) (hf : f ∈ CuspForm.twoCuspIntegralSet M H 2 p (⊥ : Subring ℂ))
-    (g : CuspForm (CohCarrier.GammaH M H) 2) (hg : ⇑g = ModularForm.alSlash W 2 ⇑(CuspForm.diamondLinH 2 e f)) :
-    NaiveD p g := by
-  classical
-  intro d W' n
-
-  obtain ⟨ds, hdsR, hdsp⟩ := exists_unit_crt M p hpM hpM2 (ZMod.unitsMap hpM d)⁻¹ (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d)
-  obtain ⟨d', hd'R, hd'p, hW⟩ := CuspForm.exists_alSlash_diamondLinH_eq_diamondLinH_alSlash M p hpM H hHp W 2 ds
-    (CuspForm.diamondLinH 2 e f) g hg
-  have hdsp' : ZMod.unitsMap hpM ds = (ZMod.unitsMap hpM d)⁻¹ := by
-    apply Units.ext
-    simp only [ZMod.unitsMap, Units.coe_map, MonoidHom.coe_coe]
-    exact hdsp
-  have hd' : d' = d := by
-    apply units_eq_of_unitsMap_eq M p hpM hpM2
-    · rw [hd'R, hdsR]
-    · rw [map_mul, hdsp'] at hd'p
-      exact (mul_inv_eq_one.mp hd'p)
-  rw [← hd', ← hW, coe_diamondLinH_diamondLinH 2 e ds f]
-  have hmem : (CuspForm.diamondLinH (H := H) 2 (e * ds)) ∈ CuspForm.heckeRingH M H 2 :=
-    CuspForm.WTransportCL.diamondLinH_mem_heckeRingH M H 2 (e * ds)
-  refine ⟨(hf _ hmem W n).2, ?_⟩
-  obtain ⟨δ, hδ⟩ := CuspForm.exists_alSlash_alSlash_eq_pow_smul_coe_diamondLinH M p hpM H hHp W' W 2
-    (CuspForm.diamondLinH 2 (e * ds) f)
-  rw [hδ, show ((2 : ℤ) - 2) = 0 by norm_num, zpow_zero, one_smul]
-  have hmul : (CuspForm.diamondLinH (H := H) 2 δ * CuspForm.diamondLinH 2 (e * ds)) ∈ CuspForm.heckeRingH M H 2 :=
-    (CuspForm.heckeRingH M H 2).mul_mem (CuspForm.WTransportCL.diamondLinH_mem_heckeRingH M H 2 δ) hmem
-  have := (hf _ hmul W n).1
-  rwa [Module.End.mul_apply] at this
 
 end CuspForm.HeckeStabS
 

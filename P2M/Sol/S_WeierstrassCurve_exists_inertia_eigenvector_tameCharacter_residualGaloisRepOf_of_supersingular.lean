@@ -45,9 +45,6 @@ lemma bnd_sub {a b : K} {c : Γ} (ha : v a * c ≤ 1) (hb : v b * c ≤ 1) :
   rw [sub_eq_add_neg]
   exact bnd_add v ha (by rwa [Valuation.map_neg])
 
-lemma bnd_neg {a : K} {c : Γ} (ha : v a * c ≤ 1) : v (-a) * c ≤ 1 := by
-  rwa [Valuation.map_neg]
-
 lemma bnd_weaken {a : K} {c d : Γ} (ha : v a * c ≤ 1) (hd : d ≤ 1) :
     v a * (c * d) ≤ 1 := by
   rw [← mul_assoc]; exact mul_le_one' ha hd

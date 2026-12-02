@@ -115,9 +115,6 @@ theorem rho_apply (h : G) (v : G → ℂ) (g : G) : rho p h v g = v (g * h) := r
 theorem rho_mul (a b : G) (v : G → ℂ) : rho p (a * b) v = rho p a (rho p b v) := by
   funext g; simp only [rho_apply, mul_assoc]
 
-theorem rho_one (v : G → ℂ) : rho p 1 v = v := by
-  funext g; simp only [rho_apply, mul_one]
-
 theorem rho_mem (w₂base : G → ℂ) (h : G) {v : G → ℂ} (hv : v ∈ V p w₂base) : rho p h v ∈ V p w₂base :=
   translate_mem_span w₂base h hv
 

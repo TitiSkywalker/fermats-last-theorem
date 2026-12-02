@@ -25,8 +25,6 @@ variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 def checkHomeomorph (σ : G ≃ₜ* G) : G ≃ₜ G :=
   (Homeomorph.inv G).trans σ.symm.toHomeomorph
 
-theorem checkHomeomorph_apply (σ : G ≃ₜ* G) (h : G) : checkHomeomorph σ h = σ.symm h⁻¹ := rfl
-
 noncomputable def check (σ : G ≃ₜ* G) :
     SchwartzBruhatSpace.testSpace G →ₗ[ℂ] SchwartzBruhatSpace.testSpace G where
   toFun φ := ⟨fun h => (φ : G → ℂ) (σ.symm h⁻¹),

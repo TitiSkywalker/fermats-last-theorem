@@ -115,25 +115,6 @@ theorem main (y : L) :
     rootMultiplicity_finprod_X_sub_C (finite_cycSub N data L hN E)]
   rfl
 
-include hN in
-
-theorem isRoot_iff_exists (y : L) :
-    (data.Φ.map (eval₂RingHom (Int.castRingHom L) E.j)).IsRoot y ↔
-      ∃ H : AddSubgroup E.toAffine.Point, (IsAddCyclic H ∧ Nat.card H = N) ∧ E.cyclicQuotientJ H N = y := by
-  have hp0 : data.Φ.map (eval₂RingHom (Int.castRingHom L) E.j) ≠ 0 := (data.monic.map _).ne_zero
-  haveI : Finite {H : AddSubgroup E.toAffine.Point //
-      (IsAddCyclic H ∧ Nat.card H = N) ∧ E.cyclicQuotientJ H N = y} :=
-    Set.finite_coe_iff.mpr ((finite_cycSub N data L hN E).subset fun H hH => hH.1)
-  have h1 : (data.Φ.map (eval₂RingHom (Int.castRingHom L) E.j)).IsRoot y ↔
-      0 < (data.Φ.map (eval₂RingHom (Int.castRingHom L) E.j)).rootMultiplicity y := by
-    rw [rootMultiplicity_pos']
-    exact ⟨fun h => ⟨hp0, h⟩, fun h => h.2⟩
-  rw [h1, main N data L hN E y, Nat.pos_iff_ne_zero, Ne, Nat.card_eq_zero, not_or, not_isEmpty_iff,
-    not_infinite_iff_finite]
-  constructor
-  · rintro ⟨⟨⟨H, hH⟩⟩, -⟩; exact ⟨H, hH⟩
-  · rintro ⟨H, hH⟩; exact ⟨⟨⟨H, hH⟩⟩, inferInstance⟩
-
 end Curve
 
 end WeierstrassCurve.ModPolyRootMult

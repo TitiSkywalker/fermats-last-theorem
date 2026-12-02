@@ -166,13 +166,6 @@ theorem baseChangeGL_map_inclA (g : GL (Fin 2) L) :
   exact (AutomorphicForm.map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft K L
     (M4aHerbrand.GenuineDescent.genuineDescentDatum K L)).2.2 g
 
-theorem globalPoints_injective : Function.Injective (AutomorphicForm.globalPoints (𝓞 L) L) := by
-  intro a b hab
-  ext i j
-  have := congrArg (fun g : GL (Fin 2) (AdeleRing (𝓞 L) L) =>
-    (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j) hab
-  exact NumberField.AdeleRing.algebraMap_injective (R := 𝓞 L) (K := L) this
-
 theorem discreteTopology_ΓTw (σ : L ≃ₐ[K] L) (δ₀ : GL (Fin 2) L) (c : (L ⊗[K] AK)ˣ) : DiscreteTopology (ΓTw K L σ δ₀ c) := by
   haveI := AutomorphicForm.isTopologicalRing_tensor K L AK
   haveI := AutomorphicForm.isTopologicalGroup_tensorGL K L AK

@@ -25,10 +25,4 @@ theorem mem_ssLocus_iff {p N : ℕ} {K : Type*} [Field K] [DecidableEq K]
     x ∈ ssLocus p N K ↔ x.j ∈ ssJSet p K :=
   Iff.rfl
 
-theorem isSupersingular_mk_iff {p N : ℕ} {K : Type*} [Field K] [DecidableEq K]
-    {P : Gamma0Pair N K} :
-    ModuliPoint.IsSupersingular p (Quot.mk _ P : ModuliPoint N K) ↔
-      P.toCurve.j ∈ ssJSet p K :=
-  Iff.rfl
-
 end ModularCurve

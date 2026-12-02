@@ -14,10 +14,6 @@ namespace ChartTransition
 variable {F : Type*} [Field F] [Algebra ℂ F]
 variable [TopologicalSpace (Place ℂ F)] [ChartedSpace ℂ (Place ℂ F)]
 
-theorem read_apply (v : Place ℂ F) (f : F) (z : ℂ) :
-    (fun z : ℂ => Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f) z =
-      Place.evalAt ((extChartAt 𝓘(ℂ, ℂ) v).symm z) f := rfl
-
 theorem eventually_read_eq_read_comp (v w : Place ℂ F)
     (hw : w ∈ (extChartAt 𝓘(ℂ, ℂ) v).source) :
     ∀ᶠ z in 𝓝 (extChartAt 𝓘(ℂ, ℂ) v w), ∀ f : F,

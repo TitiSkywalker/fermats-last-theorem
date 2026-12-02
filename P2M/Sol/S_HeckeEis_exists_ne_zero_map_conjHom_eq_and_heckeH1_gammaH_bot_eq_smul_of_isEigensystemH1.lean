@@ -126,57 +126,6 @@ theorem resH1_H1π (z : cocycles₁ (Rep.of ρ)) : resH1 ρ f (H1π (Rep.of ρ) 
   rw [coeffRes_coeffH1Mk, H1Equiv_coeffH1Mk]
   rfl
 
-theorem coeffRes_injective_of_normal (N : Subgroup G) [N.Normal]
-    (hinv : ∀ v : V, (∀ n ∈ N, ρ n v = v) → v = 0) :
-    Function.Injective (coeffRes ρ N.subtype) := by
-  rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
-  intro x hx
-  obtain ⟨z, rfl⟩ := HeckeEis.coeffH1Mk_surjective ρ x
-  rw [LinearMap.mem_ker, coeffRes_coeffH1Mk, HeckeEis.coeffH1Mk_eq_zero_iff, HeckeEis.mem_coeffCoboundaries_iff] at hx
-  obtain ⟨v, hv⟩ := hx
-
-  set w : G → V := fun g => (z : G → V) g - (ρ g v - v) with hw
-  have hwN : ∀ n ∈ N, w n = 0 := by
-    intro n hn
-    have := congrFun hv ⟨n, hn⟩
-    simp only [coe_coeffResCocycles, Subgroup.coe_subtype] at this
-    show (z : G → V) n - (ρ n v - v) = 0
-    rw [← this]; exact sub_self _
-  have hwc : ∀ g h : G, w (g * h) = w g + ρ g (w h) := by
-    intro g h
-    simp only [hw, z.2 g h, map_sub, map_mul, Module.End.mul_apply]
-    abel
-
-  have hw0 : ∀ g : G, w g = 0 := by
-    intro g
-    apply hinv
-    intro n hn
-
-    set m := g⁻¹ * n * g with hm
-    have hmN : m ∈ N := by
-      have := Subgroup.Normal.conj_mem inferInstance n hn g⁻¹
-      simpa [hm, mul_assoc] using this
-    have h1 : w (g * m) = w g := by rw [hwc, hwN m hmN, map_zero, add_zero]
-    have h2 : w (n * g) = ρ n (w g) := by rw [hwc, hwN n hn, zero_add]
-    have hgm : g * m = n * g := by rw [hm]; group
-    rw [← h2, ← hgm, h1]
-
-  rw [HeckeEis.coeffH1Mk_eq_zero_iff, HeckeEis.mem_coeffCoboundaries_iff]
-  refine ⟨v, ?_⟩
-  ext g
-  have := hw0 g
-  simp only [hw, sub_eq_zero] at this
-  exact this.symm
-
-theorem resH1_injective_of_normal (N : Subgroup G) [N.Normal]
-    (hinv : ∀ v : V, (∀ n ∈ N, ρ n v = v) → v = 0) :
-    Function.Injective (resH1 ρ N.subtype) := by
-  intro x y hxy
-  simp only [resH1, LinearMap.comp_apply, LinearEquiv.coe_coe] at hxy
-  have := (H1Equiv (ρ.comp N.subtype)).injective hxy
-  have := coeffRes_injective_of_normal ρ N hinv this
-  exact (H1Equiv ρ).symm.injective this
-
 end Res
 
 end D1Chi
@@ -221,16 +170,6 @@ theorem slip_mem (q : RQ K) (γ : G) : T.R q * γ * (T.R (HeckeCohomology.mulRig
 noncomputable def slip (q : RQ K) (γ : G) : K := ⟨T.R q * γ * (T.R (HeckeCohomology.mulRight K γ q))⁻¹, T.slip_mem q γ⟩
 
 @[scoped simp] theorem coe_slip (q : RQ K) (γ : G) : (T.slip q γ : G) = T.R q * γ * (T.R (HeckeCohomology.mulRight K γ q))⁻¹ := rfl
-
-theorem mulRight_mul (γ δ : G) (q : RQ K) :
-    HeckeCohomology.mulRight K (γ * δ) q = HeckeCohomology.mulRight K δ (HeckeCohomology.mulRight K γ q) := by
-  induction q using Quotient.inductionOn' with
-  | h x => exact congrArg (fun y : G => (Quotient.mk'' y : RQ K)) (mul_assoc x γ δ).symm
-
-theorem slip_mul (q : RQ K) (γ δ : G) :
-    T.slip q (γ * δ) = T.slip q γ * T.slip (HeckeCohomology.mulRight K γ q) δ := by
-  apply Subtype.ext
-  simp only [coe_slip, Subgroup.coe_mul, mulRight_mul, mul_assoc, inv_mul_cancel_left]
 
 variable (K) in
 
@@ -753,65 +692,6 @@ theorem key (ℓ : ℕ) [NeZero ℓ] (hℓp : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) 
       (w : ↥(Gamma0 N) → V) (incl N γ)
   rw [Rep.of_ρ, hD, hC, hb, map_neg, MonoidHom.comp_apply]
   abel
-
-theorem main (hqN : ¬ q ∣ N) (S₀ : Set ℕ) [FiniteDimensional κ V]
-    (hV : ∀ v : V, (∀ g : SL(2, ZMod q), ρ (Matrix.SpecialLinearGroup.toGL g) v = v) → v = 0)
-    (lam : ℕ → κ)
-    (hocc : HeckeEis.IsEigensystemH1 N (ρ.comp (red N q)) (fun ℓ : ℕ => adj q ρ ℓ) (insert q S₀) lam) :
-    ∃ hφ : ∀ i : {ℓ : ℕ // ℓ.Prime ∧ ¬ ℓ ∣ N ∧ ℓ ∉ insert q S₀},
-        HeckeCohomology.IsTwist ⊤ (CohCarrier.GammaHUpper N ⊥ i.1) (HeckeCohomology.cTop N ⊥ i.1)
-          (Rep.of ((ρ.comp (red N q)).comp (incl N))) (adj q ρ i.1),
-      ∃ y : groupCohomology.H1 (Rep.of ((ρ.comp (red N q)).comp (incl N))),
-        y ≠ 0 ∧
-        ∀ i : {ℓ : ℕ // ℓ.Prime ∧ ¬ ℓ ∣ N ∧ ℓ ∉ insert q S₀},
-          haveI : NeZero (i.1 : ℕ) := ⟨i.2.1.ne_zero⟩
-          HeckeCohomology.heckeH1 ⊤ (CohCarrier.GammaHUpper N ⊥ i.1) (HeckeCohomology.cTop N ⊥ i.1)
-            (Rep.of ((ρ.comp (red N q)).comp (incl N))) (adj q ρ i.1) (hφ i) y = lam i.1 • y := by
-
-  have hι : ∀ i : {ℓ : ℕ // ℓ.Prime ∧ ¬ ℓ ∣ N ∧ ℓ ∉ insert q S₀}, ((i.1 : ℕ) : ZMod q) ≠ 0 := by
-    intro i h
-    rw [ZMod.natCast_eq_zero_iff] at h
-    have hq : q.Prime := Fact.out
-    have : i.1 = q := ((Nat.prime_dvd_prime_iff_eq hq i.2.1).mp h).symm
-    apply i.2.2.2
-    rw [this]
-    exact Set.mem_insert q S₀
-  refine ⟨fun i => isTwist_adj N q ρ i.1 (hι i), ?_⟩
-  obtain ⟨x, hx, hT⟩ := hocc
-  obtain ⟨z, rfl⟩ := HeckeEis.coeffH1Mk_surjective (ρ.comp (red N q)) x
-  refine ⟨resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) (HeckeEis.coeffH1Mk (ρ.comp (red N q)) z)), ?_, ?_⟩
-  · intro h
-    apply hx
-    have h' : resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) (HeckeEis.coeffH1Mk (ρ.comp (red N q)) z)) =
-        resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) 0) := by rw [h, map_zero, map_zero]
-    exact (H1Equiv (ρ.comp (red N q))).injective (resH1_injective N q ρ hqN hV h')
-  · intro i
-    haveI : NeZero (i.1 : ℕ) := ⟨i.2.1.ne_zero⟩
-    obtain ⟨T, hTdef, hTx⟩ := hT i.1 i.2.1 i.2.2.1 i.2.2.2
-    obtain ⟨w, hw, hTz⟩ := hTdef z
-
-    have hwz : HeckeEis.coeffH1Mk (ρ.comp (red N q)) w = lam i.1 • HeckeEis.coeffH1Mk (ρ.comp (red N q)) z := by
-      rw [← hTz, hTx]
-
-    have step1 : resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) (HeckeEis.coeffH1Mk (ρ.comp (red N q)) z)) =
-        H1π (Rep.of ((ρ.comp (red N q)).comp (incl N)))
-          (resCocycles (ρ.comp (red N q)) (incl N) (cocyclesEquiv (ρ.comp (red N q)) z)) := by
-      rw [H1Equiv_coeffH1Mk, resH1_H1π]
-    have step2 : resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) (HeckeEis.coeffH1Mk (ρ.comp (red N q)) w)) =
-        H1π (Rep.of ((ρ.comp (red N q)).comp (incl N)))
-          (resCocycles (ρ.comp (red N q)) (incl N) (cocyclesEquiv (ρ.comp (red N q)) w)) := by
-      rw [H1Equiv_coeffH1Mk, resH1_H1π]
-    have step3 : resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) (HeckeEis.coeffH1Mk (ρ.comp (red N q)) w)) =
-        lam i.1 • resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) (HeckeEis.coeffH1Mk (ρ.comp (red N q)) z)) := by
-      rw [hwz, map_smul, map_smul]
-    have hk := key N q ρ i.1 i.2.1 i.2.2.1 (hι i) z w hw
-    show HeckeCohomology.heckeH1 ⊤ (CohCarrier.GammaHUpper N ⊥ i.1) (HeckeCohomology.cTop N ⊥ i.1)
-        (Rep.of ((ρ.comp (red N q)).comp (incl N))) (adj q ρ i.1) (isTwist_adj N q ρ i.1 (hι i))
-        (resH1 (ρ.comp (red N q)) (incl N) (H1Equiv (ρ.comp (red N q)) (HeckeEis.coeffH1Mk (ρ.comp (red N q)) z))) = _
-    rw [step1, HeckeCohomology.heckeH1_H1π]
-    refine hk.trans ?_
-    rw [← step1]
-    exact step2.symm.trans step3
 
 end Main
 p2m_reactivate "P2MW.S_HeckeEis_exists_ne_zero_map_conjHom_eq_and_heckeH1_gammaH_bot_eq_smul_of_isEigensystemH1.D1Chi P2MW.S_HeckeEis_exists_ne_zero_map_conjHom_eq_and_heckeH1_gammaH_bot_eq_smul_of_isEigensystemH1.D1Chi.Transversal"

@@ -22,22 +22,6 @@ open scoped MatrixGroups ModularForm
 namespace Ws1
 namespace CondC2
 
-theorem exists_heightOneSpectrum_mem (p : ℕ) (hp : p.Prime) :
-    ∃ v : HeightOneSpectrum (𝓞 ℚ), (p : 𝓞 ℚ) ∈ v.asIdeal := by
-  have hne : Ideal.span {(p : 𝓞 ℚ)} ≠ ⊤ := by
-    rw [Ne, Ideal.span_singleton_eq_top]
-    intro hu
-    have h1 := hu.map Rat.ringOfIntegersEquiv.toRingHom
-    rw [map_natCast, Int.isUnit_iff_natAbs_eq, Int.natAbs_natCast] at h1
-    exact hp.one_lt.ne' h1
-  obtain ⟨M, hM, hle⟩ := Ideal.exists_le_maximal _ hne
-  have hp0 : (p : 𝓞 ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
-  have hMne : M ≠ ⊥ := by
-    intro h
-    rw [h, le_bot_iff, Ideal.span_singleton_eq_bot] at hle
-    exact hp0 hle
-  exact ⟨⟨M, hM.isPrime, hMne⟩, hle (Ideal.subset_span rfl)⟩
-
 theorem absNorm_asIdeal_eq {p : ℕ} (hp : p.Prime) (v : HeightOneSpectrum (𝓞 ℚ)) (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) :
     Ideal.absNorm v.asIdeal = p := by
   have hdvd : Ideal.absNorm v.asIdeal ∣ p := by

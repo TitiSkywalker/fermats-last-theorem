@@ -354,9 +354,6 @@ theorem small_zero_iff {ρ C : ℝ} {P : L⟦X⟧} : Small ρ C 0 P ↔ Bdd C P 
 theorem Small.bdd {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hC : 0 ≤ C)
     (h : Small ρ C m P) : Bdd C P := fun k =>
   (h k).trans (mul_le_of_le_one_right hC (pow_le_one₀ hρ0 hρ1))
-theorem Small.anti {ρ C : ℝ} {m m' : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hC : 0 ≤ C)
-    (hm : m' ≤ m) (h : Small ρ C m P) : Small ρ C m' P := fun k =>
-  (h k).trans (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hρ0 hρ1 (by omega)) hC)
 theorem small_of_coeff_eq_zero {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hC : 0 ≤ C)
     (hb : Bdd C P) (hz : ∀ k < m, coeff k P = 0) : Small ρ C m P := by
   intro k
@@ -373,10 +370,6 @@ p2m_export "CuspDiscH" "T"
 @[scoped simp] theorem coeff_T (P : L⟦X⟧) (n : ℕ) : coeff n (T r P) = tcoeff r P n := by
   simp [T]
 variable {r}
-theorem T_neg (P : L⟦X⟧) : T r (-P) = -T r P := by
-  ext n
-  simp only [coeff_T, map_neg, tcoeff]
-  rw [← tsum_neg]; congr 1; ext k; ring
 @[scoped simp] theorem T_zero' : T r (0 : L⟦X⟧) = 0 := by
   ext n; simp [tcoeff]
 theorem T_coe (p : L[X]) : T r (p : L⟦X⟧) = ((taylor r p : L[X]) : L⟦X⟧) := by
@@ -400,9 +393,6 @@ theorem T_C (a : L) : T r (PowerSeries.C a : L⟦X⟧) = PowerSeries.C a := by
   simpa [taylor_C] using this
 @[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := by
   simpa using T_C (r := r) (1 : L)
-theorem constantCoeff_T (P : L⟦X⟧) : constantCoeff (T r P) = ∑' k : ℕ, coeff k P * r ^ k := by
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_T, tcoeff]
-  congr 1; ext k; simp
 end Defs
 p2m_reactivate "P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg_xH.CuspDiscH"
 section Ultra
@@ -693,8 +683,6 @@ def fracSubring : Subring F where
     · rw [map_mul, map_mul, div_mul_div_comm]
     · rw [map_mul, map_mul, PowerSeries.order_mul, PowerSeries.order_mul]
       exact add_le_add hab hcd
-omit hker in
-theorem mem_fracSubring_iff {x : F} : x ∈ fracSubring ev φ ↔ FracMem ev φ x := Iff.rfl
 omit hker in
 theorem ev_mem_fracSubring (a : R) : ev a ∈ fracSubring ev φ :=
   ⟨a, 1, by simp, by simp, by

@@ -22,15 +22,6 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
   ((Algebra.TensorProduct.includeRight : InfiniteAdeleRing K →ₐ[K] L ⊗[K] InfiniteAdeleRing K).toRingHom.comp
     (algebraMap ℝ (InfiniteAdeleRing K))).toAlgebra
 
-noncomputable def algEquivK :
-    letI : Algebra ℝ (InfiniteAdeleRing K) := algRK K
-    InfiniteAdeleRing K ≃ₐ[ℝ] mixedEmbedding.mixedSpace K :=
-  letI : Algebra ℝ (InfiniteAdeleRing K) := algRK K
-  AlgEquiv.ofRingEquiv (f := InfiniteAdeleRing.ringEquiv_mixedSpace K) (fun r => by
-    show InfiniteAdeleRing.ringEquiv_mixedSpace K
-        ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (algebraMap ℝ (mixedEmbedding.mixedSpace K) r)) = _
-    exact (InfiniteAdeleRing.ringEquiv_mixedSpace K).apply_symm_apply _)
-
 theorem distribHaarChar_eq_abs_norm {E : Type*} [CommRing E] [Algebra ℝ E] [Module.Finite ℝ E]
     [TopologicalSpace E] [IsTopologicalRing E] [T2Space E] [ContinuousSMul ℝ E] [LocallyCompactSpace E]
     (u : Eˣ) : (distribHaarChar E u : ℝ) = |Algebra.norm ℝ (u : E)| := by

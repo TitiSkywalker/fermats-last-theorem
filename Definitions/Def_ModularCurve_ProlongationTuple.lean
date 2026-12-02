@@ -267,29 +267,6 @@ def SplitDatum [PerfectField k] (W : Finset (Place k (modularFunctionFieldC k N)
           s.2.HasValue ((arithFrobC q k N • π s.1) ^ (D₂ s.2)
               * (R.residue₂ ⟨f, h₂⟩ : modularFunctionFieldC k N)) c
 
-open Classical in
-
-def SplitLaw [PerfectField k] (W Wbad : Finset (Place k (modularFunctionFieldC k N)))
-    (π : Place k (modularFunctionFieldC k N) → modularFunctionFieldC k N) : Prop :=
-  ∀ E : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)),
-    (∀ σ ∈ A.inertiaSubgroupIn ℚ,
-      arithmeticGalois (modularFunctionFieldFull (N * q)) σ • E = E) →
-    (∀ V ∈ E.support, ∀ w ∈ Wbad, ¬ (P.reduceFst V = w)) →
-    ∃ (D₁ D₂ : Divisor k (modularFunctionFieldC k N))
-      (lam : Place k (modularFunctionFieldC k N) → k), R.SplitDatum W π E D₁ D₂ lam
-
-open Classical in
-
-def SplitLawEff [PerfectField k] (W Wbad : Finset (Place k (modularFunctionFieldC k N)))
-    (π : Place k (modularFunctionFieldC k N) → modularFunctionFieldC k N) : Prop :=
-  ∀ E : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)),
-    (∀ V, 0 ≤ E V) →
-    (∀ σ ∈ A.inertiaSubgroupIn ℚ,
-      arithmeticGalois (modularFunctionFieldFull (N * q)) σ • E = E) →
-    (∀ V ∈ E.support, ∀ w ∈ Wbad, ¬ (P.reduceFst V = w)) →
-    ∃ (D₁ D₂ : Divisor k (modularFunctionFieldC k N))
-      (lam : Place k (modularFunctionFieldC k N) → k), R.SplitDatum W π E D₁ D₂ lam
-
 set_option linter.unusedVariables false in
 
 structure ExceptionalProlongations [PerfectField k] (R : ProlongationTuple P)

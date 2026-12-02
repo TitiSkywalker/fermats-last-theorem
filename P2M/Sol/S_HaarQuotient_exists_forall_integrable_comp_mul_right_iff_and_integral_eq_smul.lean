@@ -28,10 +28,6 @@ variable {G : Type*} [Group G]
 theorem invariantSigma_le (m : MeasurableSpace G) (H : Subgroup G) : invariantSigma m H ≤ m :=
   fun _ hs => hs.1
 
-theorem measurableSet_invariantSigma_iff {m : MeasurableSpace G} {H : Subgroup G} {s : Set G} :
-    MeasurableSet[invariantSigma m H] s ↔ MeasurableSet[m] s ∧ ∀ x ∈ H, (fun g => x * g) ⁻¹' s = s :=
-  Iff.rfl
-
 theorem measurable_invariantSigma {m : MeasurableSpace G} {H : Subgroup G} {β : Type*} [MeasurableSpace β]
     {Φ : G → β} (hΦ : Measurable[m] Φ) (hΦH : ∀ x ∈ H, ∀ g : G, Φ (x * g) = Φ g) :
     Measurable[invariantSigma m H] Φ := by
@@ -72,16 +68,6 @@ theorem integral_eq_of_forall_lintegral_eq {m : MeasurableSpace G} (H : Subgroup
   have hsm : StronglyMeasurable[invariantSigma m H] Φ :=
     @Measurable.stronglyMeasurable _ _ _ (invariantSigma m H) _ _ _ _ _ (measurable_invariantSigma hΦ hΦH)
   rw [integral_trim hle hsm, integral_trim hle hsm, trim_eq_trim_of_forall_lintegral_eq H μ ν hμν]
-
-omit [Group G] in
-
-theorem integrable_of_lintegral_enorm_eq {m : MeasurableSpace G} (μ ν : Measure G)
-    {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E]
-    (Φ : G → E) (hΦ : Measurable Φ) (h : ∫⁻ g, ‖Φ g‖ₑ ∂ν = ∫⁻ g, ‖Φ g‖ₑ ∂μ) (hint : Integrable Φ μ) :
-    Integrable Φ ν := by
-  refine ⟨hΦ.aestronglyMeasurable, ?_⟩
-  rw [HasFiniteIntegral, h]
-  exact hint.2
 
 end Transfer
 

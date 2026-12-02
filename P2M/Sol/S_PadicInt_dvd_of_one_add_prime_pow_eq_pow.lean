@@ -38,33 +38,6 @@ theorem toZMod_natCast_self : toZMod (p : ℤ_[p]) = 0 := by
 theorem toZModPow_natCast_self_pow (n : ℕ) : toZModPow n ((p : ℤ_[p]) ^ n) = 0 := by
   rw [map_pow, map_natCast, ← Nat.cast_pow, ZMod.natCast_self]
 
-theorem norm_eq_one_of_toZMod_ne_zero {z : ℤ_[p]} (hz : toZMod z ≠ 0) : ‖z‖ = 1 := by
-  rcases lt_or_eq_of_le (norm_le_one z) with h | h
-  · exfalso
-    apply hz
-    rw [← RingHom.mem_ker, ker_toZMod, IsLocalRing.mem_maximalIdeal, mem_nonunits]
-    exact h
-  · exact h
-
-theorem norm_eq_one_of_toZMod_eq_one {z : ℤ_[p]} (hz : toZMod z = 1) : ‖z‖ = 1 :=
-  norm_eq_one_of_toZMod_ne_zero (by rw [hz]; exact one_ne_zero)
-
-theorem exists_eq_one_add_prime_mul_of_toZMod_eq_one {z : ℤ_[p]} (hz : toZMod z = 1) :
-    ∃ b : ℤ_[p], z = 1 + p * b := by
-  have hker : z - 1 ∈ RingHom.ker (toZMod (p := p)) := by
-    rw [RingHom.mem_ker, map_sub, hz, map_one, sub_self]
-  rw [ker_toZMod, maximalIdeal_eq_span_p, Ideal.mem_span_singleton] at hker
-  obtain ⟨b, hb⟩ := hker
-  exact ⟨b, by rw [← hb]; ring⟩
-
-theorem exists_eq_one_add_prime_sq_mul_of_toZModPow_two_eq_one {u : ℤ_[p]}
-    (hu : toZModPow 2 u = 1) : ∃ b : ℤ_[p], u = 1 + (p : ℤ_[p]) ^ 2 * b := by
-  have hker : u - 1 ∈ RingHom.ker (toZModPow (p := p) 2) := by
-    rw [RingHom.mem_ker, map_sub, hu, map_one, sub_self]
-  rw [ker_toZModPow, Ideal.mem_span_singleton] at hker
-  obtain ⟨b, hb⟩ := hker
-  exact ⟨b, by rw [← hb]; ring⟩
-
 theorem toZMod_one_add_prime : toZMod (1 + p : ℤ_[p]) = 1 := by
   rw [map_add, map_one, toZMod_natCast_self, add_zero]
 

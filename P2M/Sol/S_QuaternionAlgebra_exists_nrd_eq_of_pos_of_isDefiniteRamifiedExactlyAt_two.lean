@@ -110,46 +110,6 @@ theorem not_isSquare_of_valuation_odd (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.
   obtain ⟨k, hk⟩ := hn
   omega
 
-theorem padic_isSquare_zmod_of_isSquare {p : ℕ} [Fact p.Prime] (u : ℤ) (hu : ¬ (p : ℤ) ∣ u)
-    (h : IsSquare ((u : ℚ) : ℚ_[p])) : IsSquare ((u : ℤ) : ZMod p) := by
-  obtain ⟨s, hs⟩ := h
-  have hcast : ((u : ℚ) : ℚ_[p]) = ((u : ℤ) : ℚ_[p]) := by push_cast; rfl
-  rw [hcast] at hs
-  have hu1 : ‖((u : ℤ) : ℚ_[p])‖ = 1 := by
-    have h1 : ‖((u : ℤ) : ℚ_[p])‖ ≤ 1 := Padic.norm_int_le_one u
-    have h2 : ¬ ‖((u : ℤ) : ℚ_[p])‖ < 1 := by rwa [Padic.norm_intCast_lt_one_iff]
-    push Not at h2
-    exact le_antisymm h1 h2
-  have hs1 : ‖s‖ = 1 := by
-    have hmul : ‖s‖ * ‖s‖ = 1 := by rw [← norm_mul, ← hs, hu1]
-    rcases mul_self_eq_one_iff.1 hmul with h | h
-    · exact h
-    · linarith [norm_nonneg s]
-  let S : ℤ_[p] := ⟨s, hs1.le⟩
-  have hS : ((u : ℤ) : ℤ_[p]) = S * S := by
-    apply Subtype.ext
-    rw [PadicInt.coe_intCast, PadicInt.coe_mul, hs]
-  have := congrArg (PadicInt.toZMod (p := p)) hS
-  rw [map_intCast, map_mul] at this
-  exact ⟨_, this⟩
-
-theorem isSquare_zmod_of_isSquare_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (u : ℤ)
-    (hu : ¬ (Rat.HeightOneSpectrum.natGenerator w : ℤ) ∣ u)
-    (h : IsSquare (algebraMap ℚ (w.adicCompletion ℚ) (u : ℚ))) :
-    IsSquare ((u : ℤ) : ZMod (Rat.HeightOneSpectrum.natGenerator w)) := by
-  haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.natGenerator w)) :=
-    ⟨Rat.HeightOneSpectrum.prime_natGenerator w⟩
-  haveI : Fact (Nat.Prime (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) w : ℕ)) :=
-    ⟨Rat.HeightOneSpectrum.prime_natGenerator w⟩
-  let e := Rat.HeightOneSpectrum.adicCompletion.padicEquiv (R := 𝓞 ℚ) w
-  have h' : IsSquare (e (algebraMap ℚ (w.adicCompletion ℚ) (u : ℚ))) := h.map e
-  have he : e (algebraMap ℚ (w.adicCompletion ℚ) (u : ℚ)) =
-      ((u : ℚ) : ℚ_[(Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) w : ℕ)]) := by
-    rw [AlgHomClass.commutes]
-    simp
-  rw [he] at h'
-  exact padic_isSquare_zmod_of_isSquare u hu h'
-
 theorem isSquare_of_isSquare_sq_mul {K : Type*} [Field K] {s r : K} (hs : s ≠ 0)
     (h : IsSquare (s ^ 2 * r)) : IsSquare r := by
   obtain ⟨t, ht⟩ := h

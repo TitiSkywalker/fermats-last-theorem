@@ -748,25 +748,12 @@ abbrev jMap : pullback f (specMap A (IsLocalRing.ResidueField A)) ⟶ X := pullb
 theorem g_comp_j : gMap f k hτk ≫ jMap f = pullback.fst f (specMap A k) :=
   fibreMapOfComp_fst f _ _ _ _
 
-theorem flat_stalkMap_g (y : ↥(pullback f (specMap A k))) :
-    ((gMap f k hτk).stalkMap y).hom.Flat :=
-  haveI := flat_fibreMapOfComp f (IsLocalRing.ResidueField A) k (ι k hτk) (ι_comp k hτk)
-  Flat.stalkMap _ y
-
 theorem stalkMap_j_surjective (x : ↥(pullback f (specMap A (IsLocalRing.ResidueField A)))) :
     Function.Surjective ((jMap f).stalkMap x) := by
   haveI : IsClosedImmersion (specMap A (IsLocalRing.ResidueField A)) :=
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   haveI : IsClosedImmersion (jMap f) := MorphismProperty.pullback_fst _ _ inferInstance
   exact (jMap f).stalkMap_surjective x
-
-theorem stalkMap_fst_eq (y : ↥(pullback f (specMap A k))) :
-    (pullback.fst f (specMap A k)).stalkMap y =
-      (X.presheaf.stalkCongr
-          (.of_eq (by rw [← Scheme.Hom.comp_apply, g_comp_j f k hτk]))).hom ≫
-        (jMap f).stalkMap ((gMap f k hτk).base y) ≫ (gMap f k hτk).stalkMap y := by
-  rw [Scheme.Hom.stalkMap_congr_hom _ _ (g_comp_j f k hτk).symm y, Scheme.Hom.stalkMap_comp]
-  rfl
 
 end X1TransvPlumb
 

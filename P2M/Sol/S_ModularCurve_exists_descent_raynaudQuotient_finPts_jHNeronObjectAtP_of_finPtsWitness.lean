@@ -183,10 +183,6 @@ local notation "ℚ̄" => AlgebraicClosure ℚ
 
 noncomputable def rPt : 𝒢.Point ℚ̄ v →* ℬ.Point ℚ̄ v := Hopf.convCompMonoidHom ℚ̄ ψ
 
-omit [IsDomain Rh] [FaithfulSMul Rh ℚ̄] [Fact p.Prime] in
-theorem rPt_apply (x : 𝒢.Point ℚ̄ v) :
-    rPt 𝒢 ℬ v ψ x = Point.ofAlgHom ((Point.toAlgHom x).comp (ψ : ℬ.level v →ₐ[Rh] 𝒢.level v)) := rfl
-
 noncomputable def sPt (w : 𝒢.level v →ₐc[Rh] 𝒢.level v) : 𝒢.Point ℚ̄ v →* 𝒢.Point ℚ̄ v := Hopf.convCompMonoidHom ℚ̄ w
 
 omit [IsDomain Rh] [FaithfulSMul Rh ℚ̄] [Fact p.Prime] in

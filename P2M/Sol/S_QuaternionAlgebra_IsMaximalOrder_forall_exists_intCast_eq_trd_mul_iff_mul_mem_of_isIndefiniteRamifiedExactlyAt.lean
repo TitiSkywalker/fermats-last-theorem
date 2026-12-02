@@ -21,9 +21,6 @@ namespace Codiff29
 
 variable {a b : ℚ}
 
-theorem trd_add' (x y : ℍ[ℚ, a, b]) : trd (x + y) = trd x + trd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; obtain ⟨y₀, y₁, y₂, y₃⟩ := y; simp [trd]; ring
-
 theorem trd_smul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd (c • x) = c * trd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp [trd]; ring
 
@@ -33,10 +30,6 @@ theorem trd_zsmul' (n : ℤ) (x : ℍ[ℚ, a, b]) : trd (n • x) = n * trd x :=
 theorem nrd_mul' (x y : ℍ[ℚ, a, b]) : nrd (x * y) = nrd x * nrd y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x; obtain ⟨y₀, y₁, y₂, y₃⟩ := y
   simp only [mk_mul_mk, nrd_mk]; ring
-
-theorem nrd_zsmul' (n : ℤ) (x : ℍ[ℚ, a, b]) : nrd (n • x) = (n : ℚ) ^ 2 * nrd x := by
-  rw [← Int.cast_smul_eq_zsmul ℚ]
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp [nrd]; ring
 
 theorem re_eq_zero_of_mul_self {μ : ℍ[ℚ, a, b]} {s : ℚ} (hs : s < 0) (hμ : μ * μ = s • (1 : ℍ[ℚ, a, b])) :
     μ.re = 0 := by

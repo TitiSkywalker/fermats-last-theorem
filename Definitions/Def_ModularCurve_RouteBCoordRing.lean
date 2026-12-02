@@ -23,12 +23,6 @@ def jAdjoinRingHom : ℚ⟮jq⟯ →+* modularFunctionField N where
 
 attribute [local instance] algebraIntPolyModularFunctionField
 
-abbrev routeBCoordRing : Subalgebra (Polynomial ℤ) (modularFunctionField N) :=
-  integralClosure (Polynomial ℤ) (modularFunctionField N)
-
-def routeBJValue {N : ℕ} [NeZero N] {L : Type*} [CommRing L] (φ : ↥(routeBCoordRing N) →+* L) : L :=
-  φ ⟨algebraMap (Polynomial ℤ) ↥(modularFunctionField N) Polynomial.X, Subalgebra.algebraMap_mem _ _⟩
-
 end Tower
 
 end ModularCurve

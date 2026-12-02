@@ -61,10 +61,6 @@ def coords : unitIdelesTrivialOn (𝓞 F) F T →* P (F := F) E T where
   map_one' := funext fun v => funext fun w => Units.ext (Subtype.ext (by simp))
   map_mul' x y := funext fun v => funext fun w => Units.ext (Subtype.ext (by simp))
 
-theorem coe_coe_coords (x : unitIdelesTrivialOn (𝓞 F) F T) (v : Idx (E := E) T) (w : Fib (F := F) E v.1) :
-    (((coords T x v w : (w.1.adicCompletionIntegers F)ˣ) : w.1.adicCompletionIntegers F) : w.1.adicCompletion F) =
-      ((x : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 w.1 := rfl
-
 open Classical in
 
 def finAdeleOf (u : P (F := F) E T) : FiniteAdeleRing (𝓞 F) F :=
@@ -174,11 +170,6 @@ def μ (hTst : ∀ w w' : HeightOneSpectrum (𝓞 F), w.under (𝓞 E) = w'.unde
       rw [coe_uOf, coe_ideleOf]
       change finAdeleOf T u w = _
       rw [finAdeleOf_apply_of_offT T u w hv] }
-
-theorem coe_coe_μ (hTst : ∀ w w' : HeightOneSpectrum (𝓞 F), w.under (𝓞 E) = w'.under (𝓞 E) → (w ∈ T ↔ w' ∈ T))
-    (x : unitIdelesTrivialOn (𝓞 F) F T) (v : Idx (E := E) T) (w : Fib (F := F) E v.1) :
-    (((μ hTst x v w : (w.1.adicCompletionIntegers F)ˣ) : w.1.adicCompletionIntegers F) : w.1.adicCompletion F) =
-      ((x : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 w.1 := rfl
 
 section equivariance
 

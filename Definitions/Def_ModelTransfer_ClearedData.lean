@@ -44,43 +44,9 @@ structure ClearedData (C : VariableChange ℚ) where
 
   hT : (T : ℚ) = (N : ℚ) * C.t
 
-noncomputable def clearedData (C : VariableChange ℚ) : ClearedData C := by
-  classical
-  set d₁ : ℕ := (C.u : ℚ).den with hd₁
-  set d₂ : ℕ := ((C.u : ℚ))⁻¹.den with hd₂
-  set d₃ : ℕ := C.r.den with hd₃
-  set d₄ : ℕ := C.s.den with hd₄
-  set d₅ : ℕ := C.t.den with hd₅
-  have hN : d₁ * d₂ * d₃ * d₄ * d₅ ≠ 0 :=
-    Nat.mul_ne_zero (Nat.mul_ne_zero (Nat.mul_ne_zero
-      (Nat.mul_ne_zero (C.u : ℚ).den_nz ((C.u : ℚ))⁻¹.den_nz) C.r.den_nz) C.s.den_nz)
-      C.t.den_nz
-  have hu : d₁ ∣ d₁ * d₂ * d₃ * d₄ * d₅ := ⟨d₂ * d₃ * d₄ * d₅, by ring⟩
-  have hu' : d₂ ∣ d₁ * d₂ * d₃ * d₄ * d₅ := ⟨d₁ * d₃ * d₄ * d₅, by ring⟩
-  have hr : d₃ ∣ d₁ * d₂ * d₃ * d₄ * d₅ := ⟨d₁ * d₂ * d₄ * d₅, by ring⟩
-  have hs : d₄ ∣ d₁ * d₂ * d₃ * d₄ * d₅ := ⟨d₁ * d₂ * d₃ * d₅, by ring⟩
-  have ht : d₅ ∣ d₁ * d₂ * d₃ * d₄ * d₅ := ⟨d₁ * d₂ * d₃ * d₄, by ring⟩
-  exact
-    { N := d₁ * d₂ * d₃ * d₄ * d₅
-      hN := hN
-      U := (exists_intCast_eq_natCast_mul _ hu).choose
-      U' := (exists_intCast_eq_natCast_mul _ hu').choose
-      R := (exists_intCast_eq_natCast_mul _ hr).choose
-      S := (exists_intCast_eq_natCast_mul _ hs).choose
-      T := (exists_intCast_eq_natCast_mul _ ht).choose
-      hU := (exists_intCast_eq_natCast_mul _ hu).choose_spec
-      hU' := (exists_intCast_eq_natCast_mul _ hu').choose_spec
-      hR := (exists_intCast_eq_natCast_mul _ hr).choose_spec
-      hS := (exists_intCast_eq_natCast_mul _ hs).choose_spec
-      hT := (exists_intCast_eq_natCast_mul _ ht).choose_spec }
-
 namespace ClearedData
 
 variable {C : VariableChange ℚ} (D : ClearedData C)
-
-lemma hNQ : ((D.N : ℚ)) ≠ 0 := Nat.cast_ne_zero.mpr D.hN
-
-lemma huQ : ((C.u : ℚ)) ≠ 0 := C.u.ne_zero
 
 lemma U_mul_U' : D.U * D.U' = (D.N : ℤ) ^ 2 := by
   have hu : ((C.u : ℚ)) ≠ 0 := C.u.ne_zero
@@ -218,22 +184,6 @@ variable {q : ℕ} [Fact q.Prime]
 lemma N_ne_zero_zmod (hq : ¬ q ∣ D.N) : ((D.N : ZMod q)) ≠ 0 := by
   rw [Ne, ZMod.natCast_eq_zero_iff]
   exact hq
-
-lemma U_ne_zero_zmod (hq : ¬ q ∣ D.N) : ((D.U : ZMod q)) ≠ 0 := by
-  intro h
-  have h2 : ((D.U * D.U' : ℤ) : ZMod q) = 0 := by push_cast; rw [h]; ring
-  rw [D.U_mul_U'] at h2
-  push_cast at h2
-  rw [pow_two, mul_self_eq_zero] at h2
-  exact N_ne_zero_zmod D hq h2
-
-lemma U'_ne_zero_zmod (hq : ¬ q ∣ D.N) : ((D.U' : ZMod q)) ≠ 0 := by
-  intro h
-  have h2 : ((D.U * D.U' : ℤ) : ZMod q) = 0 := by push_cast; rw [h]; ring
-  rw [D.U_mul_U'] at h2
-  push_cast at h2
-  rw [pow_two, mul_self_eq_zero] at h2
-  exact N_ne_zero_zmod D hq h2
 
 lemma U_mul_U'_zmod : ((D.U : ZMod q)) * ((D.U' : ZMod q)) = ((D.N : ZMod q)) ^ 2 := by
   have h := congrArg (fun m : ℤ => ((m : ZMod q))) D.U_mul_U'

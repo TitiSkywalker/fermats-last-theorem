@@ -63,45 +63,6 @@ def liftRingHom : ↥(laurentBaseChange L F₀) →+* ↥(laurentBaseChange Ω F
   ((coeffMap τ.toRingHom).comp (laurentBaseChange L F₀).toSubring.subtype).codRestrict
     (laurentBaseChange Ω F₀).toSubring (fun x => coeffMap_mem_laurentBaseChange' τ F₀ x.2)
 
-theorem coe_liftRingHom (x : ↥(laurentBaseChange L F₀)) :
-    ((liftRingHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
-  rfl
-
-def liftHom : letI := algebraOfLift τ F₀; ↥(laurentBaseChange L F₀) →ₐ[L] ↥(laurentBaseChange Ω F₀) :=
-  letI := algebraOfLift τ F₀
-  { liftRingHom τ F₀ with
-    commutes' := fun c => Subtype.ext (by
-      change coeffMap τ.toRingHom (algebraMap L (LaurentSeries L) c) = algebraMap Ω (LaurentSeries Ω) (τ c)
-      exact coeffMap_algebraMap' τ c) }
-
-theorem coe_liftHom (x : ↥(laurentBaseChange L F₀)) :
-    letI := algebraOfLift τ F₀; ((liftHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
-  rfl
-
-theorem liftHom_toRingHom : letI := algebraOfLift τ F₀; (liftHom τ F₀).toRingHom = liftRingHom τ F₀ := rfl
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem adjoin_range_liftRingHom_eq_top :
-    IntermediateField.adjoin Ω (Set.range (liftRingHom τ F₀)) = ⊤ := by
-  rw [eq_top_iff]
-  intro z _
-  let T : IntermediateField Ω ↥(laurentBaseChange Ω F₀) := IntermediateField.adjoin Ω (Set.range (liftRingHom τ F₀))
-  let T' : Subfield (LaurentSeries Ω) := T.toSubfield.map (laurentBaseChange Ω F₀).val.toRingHom
-  have hgens : Set.range (algebraMap Ω (LaurentSeries Ω)) ∪ (⇑(coeffEmb Ω) '' (F₀ : Set (LaurentSeries ℚ))) ⊆ T' := by
-    rintro w (⟨a, rfl⟩ | ⟨x, hx, rfl⟩)
-    · exact ⟨algebraMap Ω ↥(laurentBaseChange Ω F₀) a, T.algebraMap_mem a, rfl⟩
-    · refine ⟨liftRingHom τ F₀ ⟨coeffEmb L x, coeffEmb_mem_laurentBaseChange L hx⟩,
-        IntermediateField.subset_adjoin Ω _ ⟨_, rfl⟩, ?_⟩
-      change coeffMap τ.toRingHom (coeffEmb L x) = coeffEmb Ω x
-      exact coeffMap_coeffEmb' τ x
-  have hle : Subfield.closure (Set.range (algebraMap Ω (LaurentSeries Ω)) ∪
-      (⇑(coeffEmb Ω) '' (F₀ : Set (LaurentSeries ℚ)))) ≤ T' := Subfield.closure_le.mpr hgens
-  obtain ⟨w, hw, hwz⟩ := hle (mem_laurentBaseChange_iff.mp z.2)
-  have : w = z := Subtype.ext hwz
-  rw [← this]
-  exact hw
-
 end CoeffLift
 
 end ModularCurve.NoEllK

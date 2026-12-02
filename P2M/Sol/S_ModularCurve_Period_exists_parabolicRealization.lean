@@ -40,12 +40,6 @@ def castPost {G : Type*} [AddMonoid G] (L : Type*) [AddGroupWithOne L] (ψ : G �
 @[scoped simp] theorem castPost_apply {G : Type*} [AddMonoid G] (L : Type*) [AddGroupWithOne L] (ψ : G →+ ℤ)
     (g : G) : castPost L ψ g = ((ψ g : ℤ) : L) := rfl
 
-theorem isParabolicHom_castPost {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)} (L : Type*)
-    [CommRing L] {ψ : Additive Γ →+ ℤ} (hψ : ModularCurve.Period.IsParabolicHom Γ ψ) :
-    ModularCurve.Period.IsParabolicHom Γ (castPost L ψ) := by
-  intro γ hγ
-  rw [castPost_apply, hψ γ hγ, Int.cast_zero]
-
 theorem mem_span_castPost_parabolicHoms {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)}
     [Group.FG Γ] {L : Type*} [CommRing L] [NoZeroSMulDivisors ℤ L]
     (φ : Additive Γ →+ L) (hφ : φ ∈ ModularCurve.Period.parabolicHoms L Γ L) :
@@ -232,17 +226,6 @@ noncomputable def Mℓ (ℓ : ℕ) [NeZero ℓ] : Matrix (Fin rN) (Fin rN) ℤ :
   LinearMap.toMatrix (b N) (b N) (Tpar N ℓ)
 
 variable {N}
-
-omit [NeZero N] in
-
-theorem parCast_add {K : Type*} [CommRing K] (ψ₁ ψ₂ : parabolicHoms ℤ (Gamma0 N) ℤ) :
-    parCast K (Gamma0 N) (ψ₁ + ψ₂) = parCast K (Gamma0 N) ψ₁ + parCast K (Gamma0 N) ψ₂ :=
-  Subtype.ext (map_add (intCastK K) _ _)
-
-omit [NeZero N] in
-theorem parCast_zsmul {K : Type*} [CommRing K] (n : ℤ) (ψ : parabolicHoms ℤ (Gamma0 N) ℤ) :
-    parCast K (Gamma0 N) (n • ψ) = n • parCast K (Gamma0 N) ψ :=
-  Subtype.ext (map_zsmul (intCastK K) _ _)
 
 variable (N)
 

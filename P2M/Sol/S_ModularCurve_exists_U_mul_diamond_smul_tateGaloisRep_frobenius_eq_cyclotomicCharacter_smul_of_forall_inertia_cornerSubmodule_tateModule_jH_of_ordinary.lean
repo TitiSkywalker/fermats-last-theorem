@@ -97,9 +97,6 @@ private theorem _root_.OrdG.A2.isAlgClosed_residueField (Pl : ValuationSubring (
 
 p2m_export "OrdG.A2" "isAlgClosed_residueField"
 
-theorem neZero_div {M : ℕ} [NeZero M] (hpM : p ∣ M) : NeZero (M / p) :=
-  ⟨(Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne M)) hpM) (Fact.out : p.Prime).pos).ne'⟩
-
 theorem jqModC_mem_qExpFunctionFieldC_top :
     ModularCurve.jqModC ℚ ∈ ModularCurve.qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ)) := by
   have h0 : CongruenceSubgroup.Gamma0 1 = ⊤ := by
@@ -172,10 +169,6 @@ noncomputable def algEquivOfFixes {K R L : Type} [Field K] [CommRing R] [Field L
     (σ : L ≃ₐ[K] L) (hσ : ∀ r : R, σ (algebraMap R L r) = algebraMap R L r) : L ≃ₐ[R] L :=
   { σ.toRingEquiv with
     commutes' := fun r => hσ r }
-
-theorem algEquivOfFixes_apply {K R L : Type} [Field K] [CommRing R] [Field L] [Algebra K L] [Algebra R L]
-    (σ : L ≃ₐ[K] L) (hσ : ∀ r : R, σ (algebraMap R L r) = algebraMap R L r) (x : L) :
-    algEquivOfFixes σ hσ x = σ x := rfl
 
 theorem exists_algEquiv_apply_eq {K R L : Type} [Field K] [CommRing R] [Field L] [Algebra K L] [Algebra R L]
     (σ : L ≃ₐ[K] L) (hσ : ∀ r : R, σ (algebraMap R L r) = algebraMap R L r) :

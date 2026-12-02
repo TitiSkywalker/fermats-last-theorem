@@ -241,12 +241,6 @@ def intGL (v : HeightOneSpectrum (𝓞 K)) : Subgroup (GL (Fin 2) (v.adicComplet
     rw [inv_inv]
     exact ⟨hg.2, hg.1⟩
 
-theorem coe_intGL (v : HeightOneSpectrum (𝓞 K)) :
-    (intGL K v : Set (GL (Fin 2) (v.adicCompletion K))) = AutomorphicForm.localIntegralSet K v := rfl
-
-theorem mem_intGL (v : HeightOneSpectrum (𝓞 K)) {g : GL (Fin 2) (v.adicCompletion K)} :
-    g ∈ intGL K v ↔ g ∈ AutomorphicForm.localIntegralSet K v := Iff.rfl
-
 variable (γ : GL (Fin 2) (AdeleRing (𝓞 K) K))
 
 abbrev T : Subgroup (GL (Fin 2) (AdeleRing (𝓞 K) K)) := Subgroup.centralizer {γ}

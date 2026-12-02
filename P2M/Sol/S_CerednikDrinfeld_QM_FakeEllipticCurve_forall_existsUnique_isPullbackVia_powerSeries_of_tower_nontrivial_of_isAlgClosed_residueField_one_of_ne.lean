@@ -309,8 +309,6 @@ theorem exists_basePoint (f : B →+* B') (hf : ρ'.comp f = ρ) (x : Defm E₀ 
 def Defm.bc (f : B →+* B') (hf : ρ'.comp f = ρ) (x : Defm E₀ B ρ) : Defm E₀ B' ρ' :=
   ⟨bcE f x.E, Classical.choose (exists_basePoint f hf x), (Classical.choose_spec (exists_basePoint f hf x)).2.2.2⟩
 
-theorem Defm.bc_E (f : B →+* B') (hf : ρ'.comp f = ρ) (x : Defm E₀ B ρ) : (x.bc f hf).E = bcE f x.E := rfl
-
 theorem Defm.bc_g_comp (f : B →+* B') (hf : ρ'.comp f = ρ) (x : Defm E₀ B ρ) : (x.bc f hf).g ≫ bcK f x.E = x.g :=
   (Classical.choose_spec (exists_basePoint f hf x)).1
 
@@ -366,10 +364,6 @@ def Hobj (E₀ : FakeEllipticCurve Λ 1 (ResidueField O)) (B : Type) [CommRing B
 def Hmap {B B' : Type} [CommRing B] [CommRing B'] {ψ : O →+* B} {ψ' : O →+* B'} (f : B →+* B') (hf : f.comp ψ = ψ')
     (x : Hobj E₀ B ψ) : Hobj E₀ B' ψ' :=
   fun ρ' => Quotient.map' (fun d => Defm.bc f rfl d) (fun _ _ r => Defm.bc_rel f rfl r) (x (Adm.comap f hf ρ'))
-
-theorem Hmap_mk {B B' : Type} [CommRing B] [CommRing B'] {ψ : O →+* B} {ψ' : O →+* B'} (f : B →+* B') (hf : f.comp ψ = ψ')
-    (x : ∀ ρ : Adm B ψ, Defm E₀ B ρ.1) (ρ' : Adm B' ψ') :
-    Hmap f hf (fun ρ => (⟦x ρ⟧ : DefCl E₀ B ρ.1)) ρ' = ⟦(x (Adm.comap f hf ρ')).bc f rfl⟧ := rfl
 
 theorem Hmap_id_aux {B : Type} [CommRing B] {ψ : O →+* B} (x : Hobj E₀ B ψ) (σ ρ' : Adm B ψ) (e : σ = ρ')
     (hf : ρ'.1.comp (RingHom.id B) = σ.1) :
@@ -794,14 +788,6 @@ theorem Gpt.eq_scalePt (χ : Gpt (DualNumber (ResidueField O)) (ψ₀ O)) : ∃ 
   · show χ.1 PowerSeries.X = scaleHom _ (CompareAwayTau.tau0 O PowerSeries.X)
     rw [CompareAwayTau.tau0_X, scaleHom_eps, ← hX]
   · rw [hX, TrivSqZeroExt.inr_mul_inr]
-
-theorem scalePt_injective : Function.Injective (scalePt (O := O)) := by
-  intro c c' h
-  have := congrArg (fun χ : Gpt _ _ => (χ.1 PowerSeries.X).snd) h
-  change (((scaleHom c).comp (CompareAwayTau.tau0 O)) PowerSeries.X).snd =
-    (((scaleHom c').comp (CompareAwayTau.tau0 O)) PowerSeries.X).snd at this
-  rwa [RingHom.comp_apply, RingHom.comp_apply, CompareAwayTau.tau0_X, scaleHom_eps, scaleHom_eps,
-    TrivSqZeroExt.snd_inr, TrivSqZeroExt.snd_inr] at this
 
 theorem sq_le_ker_scalePt (c : ResidueField O) :
     maximalIdeal (PowerSeries O) ^ (1 + 1) ≤ RingHom.ker (scalePt (O := O) c).1 := fun f hf => by

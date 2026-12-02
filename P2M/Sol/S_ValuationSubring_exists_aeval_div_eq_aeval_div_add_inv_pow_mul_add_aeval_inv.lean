@@ -16,9 +16,6 @@ theorem ACoeff.zero : ACoeff A (0 : L[X]) := fun j => by simp [A.zero_mem]
 theorem ACoeff.C {a : L} (ha : a ∈ A) : ACoeff A (C a) := fun j => by
   rw [coeff_C]; split_ifs <;> simp [ha, A.zero_mem]
 
-theorem ACoeff.X : ACoeff A (X : L[X]) := fun j => by
-  rw [coeff_X]; split_ifs <;> simp [A.one_mem, A.zero_mem]
-
 theorem ACoeff.X_pow (n : ℕ) : ACoeff A ((Polynomial.X : L[X]) ^ n) := fun j => by
   rw [coeff_X_pow]; split_ifs <;> simp [A.one_mem, A.zero_mem]
 

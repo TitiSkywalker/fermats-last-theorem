@@ -68,8 +68,6 @@ noncomputable def φ : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ)
   ((ModularCurve.coeffMap ((ι K).toRingHom)).comp (ModularCurve.laurentBaseChange Kb F₀).toSubfield.subtype).codRestrict
     (ModularCurve.laurentBaseChange K F₀).toSubfield (fun x => coeffMap_mem K M x.1 x.2)
 
-theorem φ_apply_coe (x : ↥(ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M)))) : ((φ K M x : ↥(ModularCurve.laurentBaseChange K (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma1 M)))) : LaurentSeries K) = ModularCurve.coeffMap ((ι K).toRingHom) x := rfl
-
 end GenusK
 
 theorem solution

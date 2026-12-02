@@ -20,8 +20,6 @@ abbrev G3 : Type _ := AdelicGL 3 (𝓞 ℚ) ℚ
 def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v => (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 theorem realCoord_ofReal (r : ℝ) : StandardKernel.realCoord (StandardKernel.ofReal r) = r := by
   show (InfinitePlace.Completion.ringEquivRealOfIsReal Rat.isReal_infinitePlace)
     ((InfinitePlace.Completion.ringEquivRealOfIsReal _).symm r) = r
@@ -31,9 +29,6 @@ def rho : Matrix (Fin 3) (Fin 3) ℝ →+* Matrix (Fin 3) (Fin 3) (InfiniteAdele
 
 def psi : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ) →+* Matrix (Fin 3) (Fin 3) ℝ :=
   (StandardKernel.realCoord.comp (AdelicLevel.adeleArch (𝓞 ℚ) ℚ)).mapMatrix
-
-theorem archRealMat3_eq (e : Matrix (Fin 3) (Fin 3) ℝ) :
-    WhittakerBlock.archRealMat3 e = archMatrixInclN (Fin 3) ℚ (rho e) := rfl
 
 theorem psi_archRealMat3 (e : Matrix (Fin 3) (Fin 3) ℝ) : psi (WhittakerBlock.archRealMat3 e) = e := by
   ext i j

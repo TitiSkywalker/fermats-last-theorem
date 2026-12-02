@@ -108,11 +108,6 @@ theorem kerToH0_bijective : Function.Bijective E.kerToH0 := by
 def kerEquivH0 : LinearMap.ker (S.cechDiff.baseChange A) ≃ₗ[A] S'.H0 :=
   LinearEquiv.ofBijective _ E.kerToH0_bijective
 
-theorem kerEquivH0_apply_coe (x : LinearMap.ker (S.cechDiff.baseChange A)) :
-    ((E.kerEquivH0 x : S'.M0 × S'.M1)) =
-      (E.e0 (TensorProduct.prodRight R A A _ _ x.1).1, E.e1 (TensorProduct.prodRight R A A _ _ x.1).2) :=
-  rfl
-
 def cokerEquivH1 : ((A ⊗[R] S.M01) ⧸ LinearMap.range (S.cechDiff.baseChange A)) ≃ₗ[A] S'.H1 :=
   Submodule.Quotient.equiv _ _ E.e01 (by
     apply le_antisymm
@@ -125,9 +120,6 @@ def cokerEquivH1 : ((A ⊗[R] S.M01) ⧸ LinearMap.range (S.cechDiff.baseChange 
       refine ⟨(S.cechDiff.baseChange A) x, LinearMap.mem_range_self _ _, ?_⟩
       show E.e01 _ = S'.cechDiff (E.pairMap x)
       rw [pairMap_apply, e01_cechDiff_baseChange])
-
-theorem cokerEquivH1_mk (y : A ⊗[R] S.M01) :
-    E.cokerEquivH1 (Submodule.Quotient.mk y) = Submodule.Quotient.mk (E.e01 y) := rfl
 
 end BCData
 

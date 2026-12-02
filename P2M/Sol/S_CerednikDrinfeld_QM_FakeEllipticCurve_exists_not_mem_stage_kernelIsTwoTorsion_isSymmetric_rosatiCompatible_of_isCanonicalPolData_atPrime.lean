@@ -68,9 +68,6 @@ theorem kernelIsTwoTorsion_of_iso {𝓛 𝓛' : A.Modules} (h : Scheme.Modules.I
   · exact fun hl => locIsoOnBase_congr _ ((Scheme.Modules.pullback _).mapIso m).symm (Iso.refl _) hl
   · exact fun hl => locIsoOnBase_congr _ ((Scheme.Modules.pullback _).mapIso m) (Iso.refl _) hl
 
-theorem isSymmetric_of_iso {𝓛 𝓛' : A.Modules} (e : 𝓛 ≅ 𝓛') (h : IsSymmetric f L 𝓛) : IsSymmetric f L 𝓛' :=
-  locIsoOnBase_congr _ ((Scheme.Modules.pullback _).mapIso e) e h
-
 theorem rosatiCompatible_of_iso {𝓛 𝓛' : A.Modules} (h : Scheme.Modules.IsInvertible 𝓛)
     (h' : Scheme.Modules.IsInvertible 𝓛') (e : 𝓛 ≅ 𝓛')
     {I : Type} (act : I → (A ⟶ A)) (act_over : ∀ x : I, act x ≫ f = f) (star : I → I)

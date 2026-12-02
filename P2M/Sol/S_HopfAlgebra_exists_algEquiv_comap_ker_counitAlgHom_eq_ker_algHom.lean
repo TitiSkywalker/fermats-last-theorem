@@ -156,9 +156,6 @@ def rightTranslateEquiv (χ : A →ₐ[K] K) : A ≃ₐ[K] A :=
     (AlgHom.ext (rightTranslate_rightInverse χ))
     (AlgHom.ext (rightTranslate_leftInverse χ))
 
-theorem rightTranslateEquiv_apply (χ : A →ₐ[K] K) (a : A) :
-    rightTranslateEquiv χ a = rightTranslate K A χ a := rfl
-
 theorem comap_ker_counitAlgHom_rightTranslate (χ : A →ₐ[K] K) :
     (RingHom.ker (counitAlgHom K A).toRingHom).comap (rightTranslate K A χ).toRingHom
       = RingHom.ker χ.toRingHom := by

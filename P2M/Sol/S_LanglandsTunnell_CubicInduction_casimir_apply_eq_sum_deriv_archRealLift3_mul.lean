@@ -77,30 +77,6 @@ theorem rword1 (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (g : AdelicGL 3 (𝓞 �
   filter_upwards [det_dirE_eventually A] with s hs
   rw [mul_lift_dirE g A hs]
 
-theorem rword2 (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) (A B : Fin 3 → Fin 3 → ℝ) :
-    deriv (fun s : ℝ => deriv (fun t : ℝ => φ (g * WhittakerBlock.archRealLift3 (dirE A s) * WhittakerBlock.archRealLift3 (dirE B t))) 0) 0
-      = deriv (fun s : ℝ => deriv (fun t : ℝ => φ (WhittakerBlock.archRealLift3 (dirE (conjDir g A) s) *
-          (WhittakerBlock.archRealLift3 (dirE (conjDir g B) t) * g))) 0) 0 := by
-  apply Filter.EventuallyEq.deriv_eq
-  filter_upwards [det_dirE_eventually A] with s hs
-  apply Filter.EventuallyEq.deriv_eq
-  filter_upwards [det_dirE_eventually B] with t ht
-  rw [mul_lift_dirE g A hs, mul_assoc, mul_lift_dirE g B ht]
-
-theorem rword3 (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) (A B D : Fin 3 → Fin 3 → ℝ) :
-    deriv (fun s : ℝ => deriv (fun t : ℝ => deriv (fun u : ℝ => φ (g * WhittakerBlock.archRealLift3 (dirE A s) *
-        WhittakerBlock.archRealLift3 (dirE B t) * WhittakerBlock.archRealLift3 (dirE D u))) 0) 0) 0
-      = deriv (fun s : ℝ => deriv (fun t : ℝ => deriv (fun u : ℝ => φ (WhittakerBlock.archRealLift3 (dirE (conjDir g A) s) *
-          (WhittakerBlock.archRealLift3 (dirE (conjDir g B) t) * (WhittakerBlock.archRealLift3 (dirE (conjDir g D) u) * g)))) 0) 0) 0 := by
-  apply Filter.EventuallyEq.deriv_eq
-  filter_upwards [det_dirE_eventually A] with s hs
-  apply Filter.EventuallyEq.deriv_eq
-  filter_upwards [det_dirE_eventually B] with t ht
-  apply Filter.EventuallyEq.deriv_eq
-  filter_upwards [det_dirE_eventually D] with u hu
-  rw [mul_lift_dirE g A hs, mul_assoc (WhittakerBlock.archRealLift3 _) g, mul_lift_dirE g B ht,
-    mul_assoc, mul_assoc, mul_lift_dirE g D hu]
-
 theorem isOpen_inv : IsOpen {e : Fin 3 → Fin 3 → ℝ | (Matrix.of e).det ≠ 0} :=
   isOpen_ne.preimage (Continuous.matrix_det (continuous_matrix fun a b =>
     (continuous_apply b).comp (continuous_apply a)))
@@ -273,17 +249,6 @@ theorem Lop_add (X Y : Fin 3 → Fin 3 → ℝ) : Lop (X + Y) = Lop X + Lop Y :=
 theorem Lop_smul (r : ℝ) (X : Fin 3 → Fin 3 → ℝ) : Lop (r • X) = (r : ℂ) • Lop X := by
   have : r • X = fun a b => r * X a b + (0 : ℝ) * X a b := by funext a b; simp [smul_eq_mul]
   rw [this, Lop_lin]; simp
-
-theorem Lop_mul2_apply (X Y : Fin 3 → Fin 3 → ℝ) (ψ : smoothFunctions3) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
-    (((Lop Y * Lop X) ψ : smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) g =
-      deriv (fun t : ℝ => deriv (fun s : ℝ => (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
-        (WhittakerBlock.archRealLift3 (dirE X s) * (WhittakerBlock.archRealLift3 (dirE Y t) * g))) 0) 0 := rfl
-
-theorem Lop_mul3_apply (X Y Z : Fin 3 → Fin 3 → ℝ) (ψ : smoothFunctions3) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
-    (((Lop Z * (Lop Y * Lop X)) ψ : smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) g =
-      deriv (fun u : ℝ => deriv (fun t : ℝ => deriv (fun s : ℝ => (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
-        (WhittakerBlock.archRealLift3 (dirE X s) *
-          (WhittakerBlock.archRealLift3 (dirE Y t) * (WhittakerBlock.archRealLift3 (dirE Z u) * g)))) 0) 0) 0 := rfl
 
 def β2 (Φ : smoothFunctions3) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     (Fin 3 → Fin 3 → ℝ) →ₗ[ℝ] (Fin 3 → Fin 3 → ℝ) →ₗ[ℝ] ℂ :=

@@ -60,26 +60,6 @@ theorem jFun_eq :
     (PlaceSpecialization.jFun (q := q) : modularFunctionFieldBar (1 * q))
       = PlaceSpecialization.ProlongationTuple.jFun 1 q := rfl
 
-theorem tInfty_eq :
-    (PlaceSpecialization.tInfty (q := q) : modularFunctionFieldBar (1 * q))
-      = PlaceSpecialization.ProlongationTuple.tInfty 1 q := by
-  show PlaceSpecialization.jqFun (q := q) / PlaceSpecialization.jFun (q := q) ^ (1 * q)
-      = PlaceSpecialization.ProlongationTuple.jQFun 1 q / PlaceSpecialization.ProlongationTuple.jFun 1 q ^ q
-  rw [jqFun_eq, jFun_eq]
-  exact congrArg (fun n : ℕ => PlaceSpecialization.ProlongationTuple.jQFun 1 q
-      / PlaceSpecialization.ProlongationTuple.jFun 1 q ^ n) (one_mul q)
-
-theorem isInftySide_iff (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (W : Place 𝕂 (modularFunctionFieldBar (1 * q))) :
-    PlaceSpecialization.ProlongationTuple.IsInftySide P W ↔ PlaceSpecialization.IsInftySide P W := by
-  constructor
-  · rintro ⟨hc, τ, hτ, hv⟩
-    refine ⟨fun a => hc a, τ, hτ, ?_⟩
-    rw [tInfty_eq]; exact hv
-  · rintro ⟨hc, τ, hτ, hv⟩
-    refine ⟨fun a => hc a, τ, hτ, ?_⟩
-    rw [← tInfty_eq]; exact hv
-
 theorem redBar_eq {P : PlaceSpecialization A q 1 data hKr k red hα hβ}
     (R : PlaceSpecialization.ProlongationTuple P) (R' : P.LevelOneProlongationPair) :
     R'.redBar = R.redBar := by
@@ -97,85 +77,6 @@ theorem ι_eq {P : PlaceSpecialization A q 1 data hKr k red hα hβ}
 section Clauses
 
 variable {P : PlaceSpecialization A q 1 data hKr k red hα hβ}
-
-open Classical in
-
-theorem clause_strictFst (R : PlaceSpecialization.ProlongationTuple P)
-    (f : modularFunctionFieldBar (1 * q)) (h₁ : f ∈ R.R₁.integers) (hf : R.R₁.residue ⟨f, h₁⟩ ≠ 0)
-    (D : Divisor 𝕂 (modularFunctionFieldBar (1 * q))) (hD : ∀ W, D W = W.ord f)
-    (v : Place k (modularFunctionFieldC k 1))
-    (hv : frobOnPlacesGeomLevel k 1 data hKr (frobOnPlacesGeomLevel k 1 data hKr v) ≠ v) :
-    Finsupp.mapDomain P.reduceFst (D.filter P.IsStrictFst) v = v.ord (R.residue₁ ⟨f, h₁⟩) := by
-  obtain ⟨R', h1, h2⟩ := PlaceSpecialization.exists_levelOneProlongationPair_of_prolongationTuple R
-  have hι : ∀ x, R'.ι x = R.ι x := ι_eq R R'
-  revert h1 h2 hι
-  cases R' with
-  | mk redBar' hrb ι' hι' R₁' R₂' f1 f2 f3 f4 =>
-    intro h1 h2 hι
-    dsimp only at h1 h2 hι
-    subst h1 h2
-    have key := PlaceSpecialization.LevelOneProlongationPair.divisorLawFst_oneSided
-      (⟨redBar', hrb, ι', hι', R.R₁, R.R₂, f1, f2, f3, f4⟩ : P.LevelOneProlongationPair) f h₁ hf D hD v hv
-
-    have hfilter : D.filter P.IsStrictFst = D.filter P.IsStrictTypeOne := by
-      ext W
-      by_cases hW : P.IsStrictTypeOne W
-      · rw [Finsupp.filter_apply_pos _ _ hW, Finsupp.filter_apply_pos _ _ (show P.IsStrictFst W from hW)]
-      · rw [Finsupp.filter_apply_neg _ _ hW, Finsupp.filter_apply_neg _ _ (show ¬ P.IsStrictFst W from hW)]
-    have lhs : Finsupp.mapDomain P.reduceFst (D.filter P.IsStrictFst) v
-        = Finsupp.mapDomain P.redFst (D.filter P.IsStrictTypeOne) v := by
-      rw [hfilter]; rfl
-    have rhs : (R.residue₁ ⟨f, h₁⟩ : modularFunctionFieldC k 1)
-        = PlaceSpecialization.LevelOneProlongationPair.residue₁
-            (⟨redBar', hrb, ι', hι', R.R₁, R.R₂, f1, f2, f3, f4⟩ : P.LevelOneProlongationPair) ⟨f, h₁⟩ := by
-      show R.ι (R.R₁.residue ⟨f, h₁⟩) = ι' (R.R₁.residue ⟨f, h₁⟩)
-      exact (hι _).symm
-    rw [lhs, rhs]
-    exact key
-
-open Classical in
-
-theorem clause_cuspInfty (R : PlaceSpecialization.ProlongationTuple P)
-    (f : modularFunctionFieldBar (1 * q)) (h₁ : f ∈ R.R₁.integers) (hf : R.R₁.residue ⟨f, h₁⟩ ≠ 0)
-    (D : Divisor 𝕂 (modularFunctionFieldBar (1 * q))) (hD : ∀ W, D W = W.ord f)
-    (c : Place 𝕂 (modularFunctionFieldBar (1 * q)))
-    (hc : PlaceSpecialization.ProlongationTuple.IsInftySide P c) :
-    Finsupp.mapDomain P.reduceFst (D.filter (PlaceSpecialization.ProlongationTuple.IsInftySide P))
-        (P.reduceFst c) = (P.reduceFst c).ord (R.residue₁ ⟨f, h₁⟩) := by
-
-  have hred : P.reduceFst c = P.reduceFst (cuspInftyBar (1 * q)) := by
-    show P.redFst c = P.redFst (cuspInftyBar (1 * q))
-    rw [PlaceSpecialization.redFst_eq_placeInfty_of_forall_ord_le_zero P c hc.1,
-      PlaceSpecialization.redFst_cuspInftyBar P]
-  obtain ⟨R', h1, h2⟩ := PlaceSpecialization.exists_levelOneProlongationPair_of_prolongationTuple R
-  have hι : ∀ x, R'.ι x = R.ι x := ι_eq R R'
-  revert h1 h2 hι
-  cases R' with
-  | mk redBar' hrb ι' hι' R₁' R₂' f1 f2 f3 f4 =>
-    intro h1 h2 hι
-    dsimp only at h1 h2 hι
-    subst h1 h2
-    have key := PlaceSpecialization.LevelOneProlongationPair.cuspLawInfty_oneSided
-      (⟨redBar', hrb, ι', hι', R.R₁, R.R₂, f1, f2, f3, f4⟩ : P.LevelOneProlongationPair) f h₁ hf D hD
-    have hfilter : D.filter (PlaceSpecialization.ProlongationTuple.IsInftySide P)
-        = D.filter (PlaceSpecialization.IsInftySide P) := by
-      ext W
-      by_cases hW : PlaceSpecialization.IsInftySide P W
-      · rw [Finsupp.filter_apply_pos _ _ hW, Finsupp.filter_apply_pos _ _ ((isInftySide_iff P W).mpr hW)]
-      · rw [Finsupp.filter_apply_neg _ _ hW,
-          Finsupp.filter_apply_neg _ _ (fun h => hW ((isInftySide_iff P W).mp h))]
-    have lhs : Finsupp.mapDomain P.reduceFst (D.filter (PlaceSpecialization.ProlongationTuple.IsInftySide P))
-          (P.reduceFst (cuspInftyBar (1 * q)))
-        = Finsupp.mapDomain P.redFst (D.filter (PlaceSpecialization.IsInftySide P))
-          (P.redFst (cuspInftyBar (1 * q))) := by
-      rw [hfilter]; rfl
-    have rhs : (R.residue₁ ⟨f, h₁⟩ : modularFunctionFieldC k 1)
-        = PlaceSpecialization.LevelOneProlongationPair.residue₁
-            (⟨redBar', hrb, ι', hι', R.R₁, R.R₂, f1, f2, f3, f4⟩ : P.LevelOneProlongationPair) ⟨f, h₁⟩ := by
-      show R.ι (R.R₁.residue ⟨f, h₁⟩) = ι' (R.R₁.residue ⟨f, h₁⟩)
-      exact (hι _).symm
-    rw [hred, lhs, rhs]
-    exact key
 
 theorem tZero_eq :
     (PlaceSpecialization.tZero (q := q) : modularFunctionFieldBar (1 * q))
@@ -219,40 +120,6 @@ theorem reduceSnd_eq_of_isZeroSide (P : PlaceSpecialization A q 1 data hKr k red
   have h0 : PlaceSpecialization.ProlongationTuple.IsZeroSide P (cuspZeroBar (1 * q)) :=
     (isZeroSide_iff P _).mpr (ModularCurve.isZeroSide_cuspZeroBar P)
   rw [key c hc, key _ h0]
-
-open Classical in
-
-theorem clause_strictSnd (R : PlaceSpecialization.ProlongationTuple P)
-    (f : modularFunctionFieldBar (1 * q)) (h₂ : f ∈ R.R₂.integers) (hf : R.R₂.residue ⟨f, h₂⟩ ≠ 0)
-    (D : Divisor 𝕂 (modularFunctionFieldBar (1 * q))) (hD : ∀ W, D W = W.ord f)
-    (v : Place k (modularFunctionFieldC k 1))
-    (hv : frobOnPlacesGeomLevel k 1 data hKr (frobOnPlacesGeomLevel k 1 data hKr v) ≠ v) :
-    Finsupp.mapDomain P.reduceSnd (D.filter P.IsStrictSnd) v = v.ord (R.residue₂ ⟨f, h₂⟩) := by
-  obtain ⟨R', h1, h2⟩ := PlaceSpecialization.exists_levelOneProlongationPair_of_prolongationTuple R
-  have hι : ∀ x, R'.ι x = R.ι x := ι_eq R R'
-  revert h1 h2 hι
-  cases R' with
-  | mk redBar' hrb ι' hι' R₁' R₂' f1 f2 f3 f4 =>
-    intro h1 h2 hι
-    dsimp only at h1 h2 hι
-    subst h1 h2
-    have key := PlaceSpecialization.LevelOneProlongationPair.divisorLawSnd_oneSided
-      (⟨redBar', hrb, ι', hι', R.R₁, R.R₂, f1, f2, f3, f4⟩ : P.LevelOneProlongationPair) f h₂ hf D hD v hv
-    have hfilter : D.filter P.IsStrictSnd = D.filter P.IsStrictTypeTwo := by
-      ext W
-      by_cases hW : P.IsStrictTypeTwo W
-      · rw [Finsupp.filter_apply_pos _ _ hW, Finsupp.filter_apply_pos _ _ (show P.IsStrictSnd W from hW)]
-      · rw [Finsupp.filter_apply_neg _ _ hW, Finsupp.filter_apply_neg _ _ (show ¬ P.IsStrictSnd W from hW)]
-    have lhs : Finsupp.mapDomain P.reduceSnd (D.filter P.IsStrictSnd) v
-        = Finsupp.mapDomain P.redSnd (D.filter P.IsStrictTypeTwo) v := by
-      rw [hfilter]; rfl
-    have rhs : (R.residue₂ ⟨f, h₂⟩ : modularFunctionFieldC k 1)
-        = PlaceSpecialization.LevelOneProlongationPair.residue₂
-            (⟨redBar', hrb, ι', hι', R.R₁, R.R₂, f1, f2, f3, f4⟩ : P.LevelOneProlongationPair) ⟨f, h₂⟩ := by
-      show R.ι (R.R₂.residue ⟨f, h₂⟩) = ι' (R.R₂.residue ⟨f, h₂⟩)
-      exact (hι _).symm
-    rw [lhs, rhs]
-    exact key
 
 open Classical in
 

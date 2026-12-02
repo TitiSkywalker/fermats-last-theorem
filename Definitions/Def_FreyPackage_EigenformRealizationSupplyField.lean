@@ -37,9 +37,4 @@ def EigenformRealizationSupplyFieldAt (P : FreyPackage) (M : ℕ)
     [Module HeckeAlg (JZero M)] : Prop :=
   ESMasterAttachmentSupplyField P M (JZero M)
 
-theorem eigenformRealizationSupplyFieldAt_iff_eSMasterAttachmentSupplyField
-    {P : FreyPackage} {M : ℕ} [Module HeckeAlg (JZero M)] :
-    P.EigenformRealizationSupplyFieldAt M ↔ ESMasterAttachmentSupplyField P M (JZero M) :=
-  Iff.rfl
-
 end FreyPackage

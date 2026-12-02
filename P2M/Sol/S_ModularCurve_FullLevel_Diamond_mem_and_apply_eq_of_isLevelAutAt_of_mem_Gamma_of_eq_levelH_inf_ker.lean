@@ -117,9 +117,6 @@ theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb L x) = ιC x 
   rw [coeffEmb, coeffMap_coeffMap]
   exact coeffMap_congr (Subsingleton.elim _ _) x
 
-theorem C_eq_algebraMap (c : L) : (HahnSeries.C c : LaurentSeries L) = algebraMap L (LaurentSeries L) c := by
-  rw [algebraMap_laurentSeries_eq_single, HahnSeries.C_apply]
-
 theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
     ιC (intSeriesC ℚ p) = qC F := by
   rw [qC, ← h]

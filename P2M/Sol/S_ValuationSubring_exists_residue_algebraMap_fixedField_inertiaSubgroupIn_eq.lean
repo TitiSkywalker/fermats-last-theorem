@@ -23,35 +23,6 @@ theorem exists_residue_apply_eq {L : Type*} [Field L] [Algebra ℚ L] (A : Valua
   have h2 := RingEquiv.congr_fun (MonoidHom.mem_ker.mp hd) (IsLocalRing.residue ↥A a)
   simpa using h2
 
-theorem isUnit_intCast {L : Type*} [Field L] [CharZero L] (A : ValuationSubring L) {q : ℕ} (hq : q.Prime)
-    (hA : A.LiesOverPrime q) (m : ℤ) (hm : ¬ (q : ℤ) ∣ m) : IsUnit ((m : ↥A)) := by
-  rw [ValuationSubring.LiesOverPrime] at hA
-  have hqℤ : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
-  obtain ⟨s, t, hst⟩ := (Prime.coprime_iff_not_dvd hqℤ).mpr hm
-
-  by_contra hmu
-  have hmn : ((m : ↥A) : L) ∈ A.nonunits := (ValuationSubring.coe_mem_nonunits_iff).mpr
-    ((IsLocalRing.mem_maximalIdeal _).mpr hmu)
-  have h1 : ((1 : ↥A) : L) ∈ A.nonunits := by
-    have : (1 : ↥A) = (s : ↥A) * (q : ↥A) + (t : ↥A) * (m : ↥A) := by
-      apply Subtype.ext
-      push_cast
-      exact_mod_cast hst.symm
-    rw [this]
-    push_cast
-    rw [ValuationSubring.mem_nonunits_iff] at hA hmn ⊢
-    refine lt_of_le_of_lt (A.valuation.map_add _ _) (max_lt ?_ ?_)
-    · rw [map_mul]
-      calc A.valuation (s : L) * A.valuation (q : L) ≤ 1 * A.valuation (q : L) :=
-            mul_le_mul_left ((A.valuation_le_one_iff _).mpr (intCast_mem A s)) _
-        _ < 1 := by rw [one_mul]; exact hA
-    · rw [map_mul]
-      calc A.valuation (t : L) * A.valuation (m : L) ≤ 1 * A.valuation (m : L) :=
-            mul_le_mul_left ((A.valuation_le_one_iff _).mpr (intCast_mem A t)) _
-        _ < 1 := by rw [one_mul]; exact hmn
-  rw [ValuationSubring.mem_nonunits_iff, OneMemClass.coe_one, map_one] at h1
-  exact lt_irrefl _ h1
-
 theorem charP_residueField {L : Type*} [Field L] [CharZero L] (A : ValuationSubring L) {q : ℕ} (hq : q.Prime)
     (hA : A.LiesOverPrime q) : CharP (IsLocalRing.ResidueField ↥A) q := by
   refine (CharP.charP_iff_prime_eq_zero hq).mpr ?_

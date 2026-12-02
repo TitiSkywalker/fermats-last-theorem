@@ -15,15 +15,6 @@ section FiberTeeth
 variable {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
 variable (p : Ideal A) [p.IsPrime]
 
-theorem kmfloorsGlue_map_algebraMap_fiber_eq_bot :
-    p.map (algebraMap A (p.Fiber B)) = ⊥ := by
-  rw [Ideal.map_eq_bot_iff_le_ker]
-  intro a ha
-  have h0 : algebraMap A p.ResidueField a = 0 :=
-    Ideal.algebraMap_residueField_eq_zero.mpr ha
-  rw [RingHom.mem_ker, IsScalarTower.algebraMap_apply A p.ResidueField (p.Fiber B), h0,
-    map_zero]
-
 theorem kmfloorsGlue_one_tmul_eq_zero_of_mem_map
     (w : B) (hw : w ∈ p.map (algebraMap A B)) :
     (1 : p.ResidueField) ⊗ₜ[A] w = 0 := by
@@ -278,52 +269,6 @@ theorem kmfloorsGlue_isLocalization_fiberEval
     rw [mul_sub] at hc
     exact sub_eq_zero.mp hc
 
-noncomputable def kmfloorsGlue_fiberLocalizationAtPrimeQuotientEquiv
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime] [q.LiesOver p]
-    (Q : Ideal (p.Fiber B)) [Q.IsPrime]
-    (Bq : Type w) [CommRing Bq] [Algebra B Bq] [IsLocalization.AtPrime Bq q]
-    (hQq : Q.comap (Algebra.TensorProduct.includeRight
-      (R := A) (A := p.ResidueField) (B := B)).toRingHom = q) :
-    Localization.AtPrime Q ≃+*
-      Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq) :=
-  letI : Algebra (p.Fiber B)
-      (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq)) :=
-    (kmfloorsGlue_fiberEval p q Bq).toAlgebra
-  haveI := kmfloorsGlue_isLocalization_fiberEval p q Q Bq hQq
-  (IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q)
-    (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))).toRingEquiv
-
-theorem kmfloorsGlue_isRegularLocalRing_localizationQuotient_iff
-    {A : Type u} {B : Type v} [CommRing A] [CommRing B] [Algebra A B]
-    (p : Ideal A) [p.IsPrime] (q : Ideal B) [q.IsPrime] [q.LiesOver p]
-    (Q : Ideal (p.Fiber B)) [Q.IsPrime]
-    (Bq : Type w) [CommRing Bq] [Algebra B Bq] [IsLocalization.AtPrime Bq q]
-    (hQq : Q.comap (Algebra.TensorProduct.includeRight
-      (R := A) (A := p.ResidueField) (B := B)).toRingHom = q) :
-    IsRegularLocalRing (Localization.AtPrime Q) ↔
-      IsRegularLocalRing (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq)) := by
-  letI : Algebra (p.Fiber B)
-      (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq)) :=
-    (kmfloorsGlue_fiberEval p q Bq).toAlgebra
-  haveI := kmfloorsGlue_isLocalization_fiberEval p q Q Bq hQq
-  constructor
-  · intro h
-    haveI := h
-    exact IsRegularLocalRing.of_ringEquiv
-      (R := Localization.AtPrime Q)
-      (R' := Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))
-      ((IsLocalization.algEquiv Q.primeCompl (Localization.AtPrime Q)
-        (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))).toRingEquiv)
-  · intro h
-    haveI := h
-    exact IsRegularLocalRing.of_ringEquiv
-      (R := Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))
-      (R' := Localization.AtPrime Q)
-      ((IsLocalization.algEquiv Q.primeCompl
-        (Bq ⧸ (p.map (algebraMap A B)).map (algebraMap B Bq))
-        (Localization.AtPrime Q)).toRingEquiv)
-
 end Engine
 
 section Bridge
@@ -347,70 +292,11 @@ section SatGates
 
 variable {A : Type u} [CommRing A]
 
-theorem kmfloorsGlue_satGate_identityChart_isDomain (p : Ideal A) [p.IsPrime] :
-    IsDomain (p.Fiber A) :=
-  MulEquiv.isDomain p.ResidueField
-    (Algebra.TensorProduct.rid A A p.ResidueField).toRingEquiv.toMulEquiv
-
-theorem kmfloorsGlue_satGate_identityChart_comap (p : Ideal A) [p.IsPrime] :
-    (⊥ : Ideal (p.Fiber A)).comap (Algebra.TensorProduct.includeRight
-      (R := A) (A := p.ResidueField) (B := A)).toRingHom = p := by
-  ext b
-  rw [Ideal.mem_comap, Ideal.mem_bot]
-  simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    Algebra.TensorProduct.includeRight_apply]
-  constructor
-  · intro h0
-    have hrid : (Algebra.TensorProduct.rid A A p.ResidueField)
-        ((1 : p.ResidueField) ⊗ₜ[A] b) = 0 := by
-      rw [h0, map_zero]
-    rw [Algebra.TensorProduct.rid_tmul, ← Algebra.algebraMap_eq_smul_one] at hrid
-    exact Ideal.algebraMap_residueField_eq_zero.mp hrid
-  · intro hb
-    have hmem : (algebraMap A A b) ∈ p.map (algebraMap A A) := Ideal.mem_map_of_mem _ hb
-    have h := kmfloorsGlue_one_tmul_eq_zero_of_mem_map p (algebraMap A A b) hmem
-    simpa using h
-
-theorem kmfloorsGlue_satGate_identityChart (p : Ideal A) [p.IsPrime] :
-    haveI : IsDomain (p.Fiber A) := kmfloorsGlue_satGate_identityChart_isDomain p
-    haveI : (⊥ : Ideal (p.Fiber A)).IsPrime := Ideal.isPrime_bot
-    Nonempty (Localization.AtPrime (⊥ : Ideal (p.Fiber A)) ≃+*
-      Localization.AtPrime p ⧸
-        (p.map (algebraMap A A)).map (algebraMap A (Localization.AtPrime p))) := by
-  haveI : IsDomain (p.Fiber A) := kmfloorsGlue_satGate_identityChart_isDomain p
-  haveI : (⊥ : Ideal (p.Fiber A)).IsPrime := Ideal.isPrime_bot
-  haveI : p.LiesOver p := ⟨by rw [Ideal.under_def, Algebra.algebraMap_self, Ideal.comap_id]⟩
-  exact ⟨kmfloorsGlue_fiberLocalizationAtPrimeQuotientEquiv p p ⊥
-    (Localization.AtPrime p) (kmfloorsGlue_satGate_identityChart_comap p)⟩
-
 instance kmfloorsGlue_int_three_isPrime : (Ideal.span {(3 : ℤ)}).IsPrime :=
   (Ideal.span_singleton_prime (by norm_num)).mpr Int.prime_three
-
-theorem kmfloorsGlue_satGate_production_chartPair_int_three :
-    haveI : IsDomain ((Ideal.span {(3 : ℤ)}).Fiber ℤ) :=
-      kmfloorsGlue_satGate_identityChart_isDomain (Ideal.span {(3 : ℤ)})
-    haveI : (⊥ : Ideal ((Ideal.span {(3 : ℤ)}).Fiber ℤ)).IsPrime := Ideal.isPrime_bot
-    Nonempty (Localization.AtPrime (⊥ : Ideal ((Ideal.span {(3 : ℤ)}).Fiber ℤ)) ≃+*
-      Localization.AtPrime (Ideal.span {(3 : ℤ)}) ⧸
-        ((Ideal.span {(3 : ℤ)}).map (algebraMap ℤ ℤ)).map
-          (algebraMap ℤ (Localization.AtPrime (Ideal.span {(3 : ℤ)})))) :=
-  kmfloorsGlue_satGate_identityChart (Ideal.span {(3 : ℤ)})
 
 end SatGates
 
 instance kmfloorsGlue_int_bot_isPrime : (⊥ : Ideal ℤ).IsPrime := Ideal.isPrime_bot
-
-theorem kmfloorsGlue_falsifGate_wrongPrime_targetCollapses :
-    ((Ideal.span {(3 : ℤ)}).map (algebraMap ℤ ℤ)).map
-      (algebraMap ℤ (Localization.AtPrime (⊥ : Ideal ℤ))) = ⊤ := by
-  have h3 : (3 : ℤ) ∉ (⊥ : Ideal ℤ) := by simp
-  have hmem : algebraMap ℤ (Localization.AtPrime (⊥ : Ideal ℤ)) 3 ∈
-      ((Ideal.span {(3 : ℤ)}).map (algebraMap ℤ ℤ)).map
-        (algebraMap ℤ (Localization.AtPrime (⊥ : Ideal ℤ))) :=
-    Ideal.mem_map_of_mem _ (Ideal.mem_map_of_mem _ (Ideal.subset_span rfl))
-  have hunit : IsUnit (algebraMap ℤ (Localization.AtPrime (⊥ : Ideal ℤ)) 3) :=
-    IsLocalization.map_units (M := (⊥ : Ideal ℤ).primeCompl)
-      (Localization.AtPrime (⊥ : Ideal ℤ)) ⟨3, h3⟩
-  exact Ideal.eq_top_of_isUnit_mem _ hmem hunit
 
 end

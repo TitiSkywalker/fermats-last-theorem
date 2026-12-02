@@ -221,18 +221,6 @@ def B₁ : Polynomial S ≃+* Away (𝒜 S) (X1 S) := RingEquiv.ofBijective (b�
 @[scoped simp] theorem B₀_apply (p : Polynomial S) : B₀ S p = b₀ S p := rfl
 @[scoped simp] theorem B₁_apply (p : Polynomial S) : B₁ S p = b₁ S p := rfl
 
-theorem B₀_symm_eq_e₀ : (B₀ S).symm.toRingHom = e₀ S := by
-  apply RingHom.ext; intro y
-  obtain ⟨p, rfl⟩ := b₀_surjective S y
-  change (B₀ S).symm (B₀ S p) = e₀ S (b₀ S p)
-  rw [RingEquiv.symm_apply_apply, ← RingHom.comp_apply, e₀_b₀, RingHom.id_apply]
-
-theorem B₁_symm_eq_e₁ : (B₁ S).symm.toRingHom = e₁ S := by
-  apply RingHom.ext; intro y
-  obtain ⟨p, rfl⟩ := b₁_surjective S y
-  change (B₁ S).symm (B₁ S p) = e₁ S (b₁ S p)
-  rw [RingEquiv.symm_apply_apply, ← RingHom.comp_apply, e₁_b₁, RingHom.id_apply]
-
 end Equivs
 
 section Overlap
@@ -268,9 +256,6 @@ theorem B₀₁_toLaurent (p : Polynomial S) : B₀₁ S (Polynomial.toLaurent p
   haveI := isLocalization_m₀ S
   rw [← LaurentPolynomial.algebraMap_eq_toLaurent]
   exact IsLocalization.ringEquivOfRingEquiv_eq _ p
-
-theorem B₀₁_comp_toLaurent : (B₀₁ S).toRingHom.comp (Polynomial.toLaurent : Polynomial S →+* LaurentPolynomial S) =
-    (m₀ S).comp (B₀ S).toRingHom := RingHom.ext (B₀₁_toLaurent S)
 
 theorem m₀_fromZero (s : S) : m₀ S (fromZeroRingHom (𝒜 S) _ (ψ S s)) = fromZeroRingHom (𝒜 S) _ (ψ S s) :=
   awayMap_fromZeroRingHom ..

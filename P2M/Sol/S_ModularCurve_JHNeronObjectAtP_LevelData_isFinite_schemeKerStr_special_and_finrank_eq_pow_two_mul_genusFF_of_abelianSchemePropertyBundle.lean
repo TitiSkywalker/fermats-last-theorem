@@ -57,26 +57,6 @@ theorem nsmul_coe {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
   rw [← h]
   rfl
 
-theorem nsmul_add {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : ℕ)
-    (x : SchemeHomOver t f) : G.nsmul t (a + b) x = G.mul t (G.nsmul t a x) (G.nsmul t b x) := by
-  induction b with
-  | zero => rw [Nat.add_zero, RelativeGroupLaw.nsmul_zero, G.mul_one]
-  | succ b ih => rw [Nat.add_succ, RelativeGroupLaw.nsmul_succ, ih, RelativeGroupLaw.nsmul_succ, G.mul_assoc]
-
-theorem nsmul_mul {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : ℕ)
-    (x : SchemeHomOver t f) : G.nsmul t (a * b) x = G.nsmul t a (G.nsmul t b x) := by
-  induction a with
-  | zero => rw [Nat.zero_mul, RelativeGroupLaw.nsmul_zero, RelativeGroupLaw.nsmul_zero]
-  | succ a ih => rw [Nat.succ_mul, nsmul_add, ih, RelativeGroupLaw.nsmul_succ]
-
-theorem schemeNsmul_mul {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) (a b : ℕ) : G.schemeNsmul (a * b) = G.schemeNsmul b ≫ G.schemeNsmul a := by
-  show (G.nsmul f (a * b) RelativeGroupLaw.idPoint).1 = _
-  rw [nsmul_mul, nsmul_coe]
-  rfl
-
 theorem baseChangePointToBase_nsmul {R' : Type u} [CommRing R']
     (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
     {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f)
@@ -97,14 +77,6 @@ theorem schemeNsmul_baseChange_fst {R' : Type u} [CommRing R']
     RelativeGroupLaw.idPoint)
   rw [RelativeGroupLaw.baseChangePointToBase_coe, nsmul_coe, nsmul_coe, RelativeGroupLaw.baseChangePointToBase_coe] at h
   simpa using h
-
-theorem isPullback_schemeNsmul_baseChange {R' : Type u} [CommRing R']
-    (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
-    {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f) (n : ℕ) :
-    IsPullback ((G.baseChange ι).schemeNsmul n) (pullback.fst f ι) (pullback.fst f ι) (G.schemeNsmul n) := by
-  refine IsPullback.of_right ?_ (schemeNsmul_baseChange_fst ι G n) (IsPullback.of_hasPullback f ι).flip
-  rw [RelativeGroupLaw.schemeNsmul_over, G.schemeNsmul_over]
-  exact (IsPullback.of_hasPullback f ι).flip
 
 theorem fst_comp_eq_schemeKerStr {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
     (G : RelativeGroupLaw R f) (n : ℕ) :

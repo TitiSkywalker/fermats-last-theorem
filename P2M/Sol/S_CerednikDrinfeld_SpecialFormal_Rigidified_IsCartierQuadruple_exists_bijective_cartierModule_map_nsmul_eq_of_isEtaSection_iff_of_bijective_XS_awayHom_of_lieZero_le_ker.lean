@@ -120,11 +120,6 @@ theorem comp_compat {M1 M2 M3 : Type} [AddCommGroup M1] [AddCommGroup M2] [AddCo
 section bc
 variable {R S T : Type} [CommRing R] [CommRing S] [CommRing T] {d : ℕ}
 
-theorem bc_congr {Φ : MvFormalGroup d R} {Ψ : MvFormalGroup d S} [Φ.IsComm] [Ψ.IsComm]
-    {f f' : R →+* S} (hff' : f = f') (h : Φ.map f = Ψ) (h' : Φ.map f' = Ψ) (m : CartierModule p Φ) :
-    baseChangeEq (p := p) f h m = baseChangeEq f' h' m := by
-  subst hff'; rfl
-
 theorem bc_bc {Φ : MvFormalGroup d R} {Ψ : MvFormalGroup d S} {Χ : MvFormalGroup d T}
     [Φ.IsComm] [Ψ.IsComm] [Χ.IsComm]
     (f : R →+* S) (g : S →+* T) (e : R →+* T) (hgf : g.comp f = e)

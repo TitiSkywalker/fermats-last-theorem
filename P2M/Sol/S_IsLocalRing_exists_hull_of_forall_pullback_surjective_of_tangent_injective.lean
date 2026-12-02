@@ -486,13 +486,6 @@ theorem adm_self (s : Stage S d) : Admissible s s.J.I := by
   exact S.Fmap_gf_id (fac (K := s.J) (J := K) e2) (fac_compat e2) (fac (K := K) (J := s.J) e1)
     (fac_compat e1) ((fac_comp_fac e2 e1).trans (fac_refl s.J)) s.ξ
 
-theorem adm_mono (s : Stage S d) {K K' : Ideal (PS O d)} (hK : Admissible s K) (h₁ : K ≤ K') (h₂ : K' ≤ s.J.I) :
-    Admissible s K' := by
-  obtain ⟨⟨hmK, hKJ⟩, ζ, hζ⟩ := hK
-  refine ⟨⟨hmK.trans h₁, h₂⟩, S.Fmap (fac (K := sub s K ⟨hmK, hKJ⟩) (J := sub s K' ⟨hmK.trans h₁, h₂⟩) h₁)
-    (fac_compat _) ζ, ?_⟩
-  refine S.htrans _ _ _ (S.hsymm _ _ (S.Fmap_comp' _ _ _ _ _ (fac_compat _) (fac_comp_fac _ _) ζ)) hζ
-
 theorem adm_inf (s : Stage S d) {K₁ K₂ : Ideal (PS O d)} (h₁ : Admissible s K₁) (h₂ : Admissible s K₂) :
     Admissible s (K₁ ⊓ K₂) := by
   obtain ⟨⟨hmK₁, hK₁J⟩, ζ₁, hζ₁⟩ := h₁
@@ -689,8 +682,6 @@ scoped instance : IsAdicComplete (maximalIdeal S.Rh) S.Rh := by
 def resR : S.Rh →+* ResidueField O :=
   Ideal.Quotient.lift S.Jinf (resS O S.dm) fun a ha => by
     have := S.Jinf_le_max ha; rwa [← ker_resS] at this
-
-theorem resR_mk (a : PS O S.dm) : S.resR (Ideal.Quotient.mk S.Jinf a) = resS O S.dm a := rfl
 
 theorem resR_compat : S.resR.comp (algebraMap O S.Rh) = residue O := by rw [← resS_compat O S.dm]; rfl
 

@@ -342,9 +342,6 @@ def ringEquivOfSMulEq : A' ≃+* A where
 def resMap : ResidueField A' ≃+* ResidueField A :=
   IsLocalRing.ResidueField.mapEquiv (ringEquivOfSMulEq g hg)
 
-theorem resMap_residue (x : A') :
-    resMap g hg (residue A' x) = residue A (ringEquivOfSMulEq g hg x) := rfl
-
 end SMulEq
 
 end ValuationSubring.PlaceMove

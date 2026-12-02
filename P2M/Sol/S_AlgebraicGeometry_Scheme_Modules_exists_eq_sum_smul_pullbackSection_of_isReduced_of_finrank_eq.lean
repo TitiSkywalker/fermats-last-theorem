@@ -63,9 +63,6 @@ theorem d_toCochain (x : Γ(M, ⊤)) :
     OModulePresheaf.res_res]
   exact add_neg_cancel _
 
-theorem toCochain_mem (x : Γ(M, ⊤)) : toCochain π M K x ∈ (OModulePresheaf.ofModules π M).H0 K :=
-  d_toCochain π M K x
-
 theorem toCochain_injective : Function.Injective (toCochain π M K) := by
   intro x y hxy
   obtain ⟨z, -, huniq⟩ := (OModulePresheaf.d_zero_ofModules_eq_zero_iff_existsUnique π M K _).mp

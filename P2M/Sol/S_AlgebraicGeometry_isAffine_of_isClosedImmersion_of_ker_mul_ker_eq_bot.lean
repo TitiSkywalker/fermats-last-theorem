@@ -26,12 +26,6 @@ theorem res_res (X : Scheme.{u}) {U V W : X.Opens} (h : V ≤ U) (h' : W ≤ V) 
   rw [← X.presheaf.map_comp]
   rfl
 
-theorem res_self (X : Scheme.{u}) {U : X.Opens} (h : U ≤ U) (s : Γ(X, U)) : res X h s = s := by
-  change (X.presheaf.map (homOfLE h).op).hom s = s
-  have : (homOfLE h).op = 𝟙 (op U) := Subsingleton.elim _ _
-  rw [this, X.presheaf.map_id]
-  rfl
-
 def K (U : X.Opens) : Ideal Γ(X, U) := RingHom.ker (i.app U).hom
 
 theorem mem_K_iff {U : X.Opens} (z : Γ(X, U)) : z ∈ K i U ↔ (i.app U).hom z = 0 := Iff.rfl
@@ -90,9 +84,6 @@ theorem IsLift.sub_mem_K {U : X.Opens} {t : Γ(X₀, ⊤)} {u u' : Γ(X, U)}
     (hu : IsLift i U t u) (hu' : IsLift i U t u') : u - u' ∈ K i U := by
   unfold IsLift at *
   rw [mem_K_iff, map_sub, hu, hu', sub_self]
-
-theorem isLift_zero_iff {U : X.Opens} {u : Γ(X, U)} : IsLift i U 0 u ↔ u ∈ K i U := by
-  unfold IsLift; rw [map_zero]; rfl
 
 theorem exists_isLift [IsClosedImmersion i] {U : X.Opens} (hU : IsAffineOpen U) (t : Γ(X₀, ⊤)) :
     ∃ u : Γ(X, U), IsLift i U t u :=
@@ -167,12 +158,6 @@ theorem eq_of_preimage_eq (hi : Function.Surjective i.base) {U U' : X.Opens}
     (h : i ⁻¹ᵁ U = i ⁻¹ᵁ U') : U = U' := by
   ext1
   exact hi.preimage_injective congr(($h : Set X₀))
-
-theorem le_of_preimage_le (hi : Function.Surjective i.base) {U U' : X.Opens}
-    (h : i ⁻¹ᵁ U ≤ i ⁻¹ᵁ U') : U ≤ U' := by
-  intro x hx
-  obtain ⟨y, rfl⟩ := hi x
-  exact h hx
 
 theorem preimage_basicOpen_of_isLift {U : X.Opens} {t : Γ(X₀, ⊤)} {u : Γ(X, U)}
     (hu : IsLift i U t u) : i ⁻¹ᵁ X.basicOpen u = i ⁻¹ᵁ U ⊓ X₀.basicOpen t := by

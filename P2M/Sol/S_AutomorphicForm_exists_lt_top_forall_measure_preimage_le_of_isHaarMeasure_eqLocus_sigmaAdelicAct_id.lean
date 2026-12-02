@@ -54,8 +54,6 @@ theorem mem_Fσ_iff (x : L) : x ∈ Fσ K L σ ↔ σ x = x := by
 
 scoped instance : NumberField (Fσ K L σ) := inferInstance
 
-theorem algebraMap_Fσ (x : Fσ K L σ) : algebraMap (Fσ K L σ) L x = (x : L) := rfl
-
 def σF : L ≃ₐ[Fσ K L σ] L :=
   AlgEquiv.ofRingEquiv (f := (σ : L ≃+* L)) (fun x => (mem_Fσ_iff K L σ x).mp x.2)
 
@@ -301,8 +299,6 @@ theorem Φ_mem (g : GL (Fin 2) (AF K L σ)) : Φ K L σ g ∈ Gs K L σ D := by
   intro i j
   exact θ_β K L σ (g i j)
 
-theorem Φ_apply (g : GL (Fin 2) (AF K L σ)) (i j : Fin 2) : (Φ K L σ g) i j = β K L σ (g i j) := rfl
-
 attribute [local instance] algAF
 
 theorem β_ψ₀_entry (x : Gs K L σ D) (i j : Fin 2) :
@@ -364,9 +360,6 @@ def eGs : GL (Fin 2) (AF K L σ) ≃* Gs K L σ D where
   left_inv g := Ψ_Φ K L σ D g
   right_inv x := Subtype.ext (Φ_Ψ K L σ D x)
   map_mul' g h := Subtype.ext (map_mul _ g h)
-
-theorem coe_eGs (g : GL (Fin 2) (AF K L σ)) : ((eGs K L σ D g : Gs K L σ D) : GG L) = Φ K L σ g :=
-  rfl
 
 theorem continuous_Φ : Continuous (Φ K L σ) :=
   Continuous.units_map _

@@ -49,9 +49,6 @@ theorem of_forall_eventually_eq_zero {S : MvPowerSeries σ 𝓞}
   rw [hm]
   exact Ideal.zero_mem _
 
-theorem zero : Tendsto0 p (0 : MvPowerSeries σ 𝓞) :=
-  of_forall_eventually_eq_zero (Filter.Eventually.of_forall fun m => by simp)
-
 theorem coe (P : MvPolynomial σ 𝓞) : Tendsto0 p (P : MvPowerSeries σ 𝓞) := by
   apply of_forall_eventually_eq_zero
   rw [Filter.eventually_cofinite]
@@ -144,14 +141,6 @@ theorem tendsto0_X (p : ℕ) (s : σ) : Tendsto0 p (X s : MvPowerSeries σ 𝓞)
   have h := Tendsto0.coe (p := p) (MvPolynomial.X s : MvPolynomial σ 𝓞)
   rwa [MvPolynomial.coe_X] at h
 
-theorem tendsto0_C (p : ℕ) (c : 𝓞) : Tendsto0 p (C c : MvPowerSeries σ 𝓞) := by
-  have h := Tendsto0.coe (p := p) (MvPolynomial.C c : MvPolynomial σ 𝓞)
-  rwa [MvPolynomial.coe_C] at h
-
-theorem tendsto0_of_forall_coeff_mem_pow_degree [Finite σ] (p : ℕ) {S : MvPowerSeries σ 𝓞}
-    (h : ∀ m, coeff m S ∈ Ideal.span {(p : 𝓞) ^ m.degree}) : Tendsto0 p S :=
-  Tendsto0.of_degree fun N => ⟨N, fun m hm => Tendsto0.span_pow_le_span_pow (p : 𝓞) hm (h m)⟩
-
 section Eval
 
 variable (p : ℕ) {Y : Type w} [CommRing Y] [Algebra 𝓞 Y]
@@ -159,15 +148,6 @@ variable (p : ℕ) {Y : Type w} [CommRing Y] [Algebra 𝓞 Y]
 abbrev Cplt (Y : Type w) [CommRing Y] : Prop := IsAdicComplete (Ideal.span {(p : Y)}) Y
 
 def monom (x : σ → Y) (m : σ →₀ ℕ) : Y := m.prod fun s e => x s ^ e
-
-theorem monom_zero (x : σ → Y) : monom x 0 = 1 := by simp [monom]
-
-theorem monom_add (x : σ → Y) (m m' : σ →₀ ℕ) : monom x (m + m') = monom x m * monom x m' := by
-  classical
-  simp only [monom]
-  rw [Finsupp.prod_add_index']
-  · intro s; exact pow_zero _
-  · intro s a b; exact pow_add _ _ _
 
 noncomputable def psum (x : σ → Y) (T : Finset (σ →₀ ℕ)) (S : MvPowerSeries σ 𝓞) : Y :=
   ∑ m ∈ T, algebraMap 𝓞 Y (coeff m S) * monom x m
@@ -302,26 +282,9 @@ theorem evalT_smul {S : MvPowerSeries σ 𝓞} (hS : Tendsto0 p S) (c : 𝓞) (x
   rw [hU, ← mul_sub]
   exact Ideal.mul_mem_left _ _ (evalT_sub_psum_mem p hY hS x Finset.subset_union_right)
 
-theorem evalT_neg {S : MvPowerSeries σ 𝓞} (hS : Tendsto0 p S) (x : σ → Y) :
-    evalT p hY x (-S) = -evalT p hY x S := by
-  have h := evalT_smul p hY hS (-1 : 𝓞) x
-  rwa [neg_one_smul, map_neg, map_one, neg_one_mul] at h
-
-theorem evalT_sub {S T : MvPowerSeries σ 𝓞} (hS : Tendsto0 p S) (hT : Tendsto0 p T) (x : σ → Y) :
-    evalT p hY x (S - T) = evalT p hY x S - evalT p hY x T := by
-  rw [sub_eq_add_neg, evalT_add p hY hS hT.neg, evalT_neg p hY hT, sub_eq_add_neg]
-
-theorem evalT_zero (x : σ → Y) : evalT p hY x (0 : MvPowerSeries σ 𝓞) = 0 := by
-  have h := evalT_coe p hY x (0 : MvPolynomial σ 𝓞)
-  rwa [MvPolynomial.coe_zero, map_zero] at h
-
 theorem evalT_one (x : σ → Y) : evalT p hY x (1 : MvPowerSeries σ 𝓞) = 1 := by
   have h := evalT_coe p hY x (1 : MvPolynomial σ 𝓞)
   rwa [MvPolynomial.coe_one, map_one] at h
-
-theorem evalT_C (x : σ → Y) (c : 𝓞) : evalT p hY x (C c : MvPowerSeries σ 𝓞) = algebraMap 𝓞 Y c := by
-  have h := evalT_coe p hY x (MvPolynomial.C c : MvPolynomial σ 𝓞)
-  rwa [MvPolynomial.coe_C, MvPolynomial.aeval_C] at h
 
 theorem evalT_X (x : σ → Y) (s : σ) : evalT p hY x (X s : MvPowerSeries σ 𝓞) = x s := by
   have h := evalT_coe p hY x (MvPolynomial.X s : MvPolynomial σ 𝓞)
@@ -414,11 +377,6 @@ theorem evalT_mul [Finite σ] {S T : MvPowerSeries σ 𝓞} (hS : Tendsto0 p S) 
         (evalT p hY x S * evalT p hY x T - MvPolynomial.aeval x PS * MvPolynomial.aeval x PT) := by ring
   rw [this]
   exact Ideal.sub_mem _ h2 h5
-
-theorem evalT_pow [Finite σ] {S : MvPowerSeries σ 𝓞} (hS : Tendsto0 p S) (x : σ → Y) :
-    ∀ n : ℕ, evalT p hY x (S ^ n) = evalT p hY x S ^ n
-  | 0 => by rw [pow_zero, pow_zero, evalT_one]
-  | n + 1 => by rw [pow_succ, pow_succ, evalT_mul p hY (hS.pow n) hS, evalT_pow hS x n]
 
 omit hY in
 theorem tendsto0_aeval [Finite σ] {τ : Type*} (a : τ → MvPowerSeries σ 𝓞) (ha : ∀ i, Tendsto0 p (a i))

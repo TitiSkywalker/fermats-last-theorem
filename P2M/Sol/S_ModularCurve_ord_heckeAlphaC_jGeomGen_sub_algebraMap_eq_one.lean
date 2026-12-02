@@ -25,98 +25,11 @@ p2m_open "AlgebraicCurve"
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 
-def cast {E E' : IntermediateField K L} (h : E = E') (y : Place K ↥E) : Place K ↥E' := h ▸ y
-
-theorem cast_rfl {E : IntermediateField K L} (y : Place K ↥E) : cast rfl y = y := rfl
-
-theorem ord_cast {E E' : IntermediateField K L} (h : E = E') (y : Place K ↥E)
-    (x : L) (hx : x ∈ E) (hx' : x ∈ E') :
-    (cast h y).ord ⟨x, hx'⟩ = y.ord ⟨x, hx⟩ := by
-  subst h; rfl
-
-theorem ord_sub_algebraMap_cast {E E' : IntermediateField K L} (h : E = E') (y : Place K ↥E)
-    (x : L) (hx : x ∈ E) (hx' : x ∈ E') (c : K) :
-    (cast h y).ord (⟨x, hx'⟩ - algebraMap K ↥E' c) = y.ord (⟨x, hx⟩ - algebraMap K ↥E c) := by
-  subst h; rfl
-
-theorem evalAt_cast {E E' : IntermediateField K L} (h : E = E') (y : Place K ↥E)
-    (x : L) (hx : x ∈ E) (hx' : x ∈ E') :
-    (cast h y).evalAt ⟨x, hx'⟩ = y.evalAt ⟨x, hx⟩ := by
-  subst h; rfl
-
-theorem mem_toValuationSubring_cast {E E' : IntermediateField K L} (h : E = E') (y : Place K ↥E)
-    (x : L) (hx : x ∈ E) (hx' : x ∈ E') :
-    (⟨x, hx'⟩ : ↥E') ∈ (cast h y).toValuationSubring ↔ (⟨x, hx⟩ : ↥E) ∈ y.toValuationSubring := by
-  subst h; exact Iff.rfl
-
 end AlgebraicCurve.PlaceCast
 
 namespace AlphaUnram
 
 p2m_open "AlgebraicCurve P2MW.S_ModularCurve_ord_heckeAlphaC_jGeomGen_sub_algebraMap_eq_one.AlgebraicCurve ModularCurve"
 
-theorem heckeAlphaC_jGeomGen_eq (k : Type*) [Field k] (N ℓ : ℕ) [NeZero N] [NeZero ℓ] :
-    heckeAlphaC k N ℓ (jGeomGen k N)
-      = ⟨jqModC k, modularFunctionFieldC_le_charLDegeneracyRoof k N ℓ (jqModC_mem k N)⟩ :=
-  Subtype.ext (coe_heckeAlphaC k N ℓ (jGeomGen k N))
-
-theorem main
-    (q' : ℕ) [Fact q'.Prime] (k : Type*) [Field k] [CharP k q'] [IsAlgClosed k]
-    (N ℓ : ℕ) [NeZero N] [NeZero ℓ] [Fact ℓ.Prime] (hℓN : ¬ ℓ ∣ N) (hq'N : ¬ q' ∣ N) (hq'ℓ : ℓ ≠ q')
-    (y : Place k ↥(charLDegeneracyRoof k N ℓ))
-    (hy : heckeAlphaC k N ℓ (jGeomGen k N) ∈ y.toValuationSubring)
-    (a : k) (ha : y.evalAt (heckeAlphaC k N ℓ (jGeomGen k N)) = a) (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    y.ord (heckeAlphaC k N ℓ (jGeomGen k N) - algebraMap k ↥(charLDegeneracyRoof k N ℓ) a) = 1 := by
-  haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩
-  have hq' : q'.Prime := Fact.out
-  have hNℓ : ¬ q' ∣ N * ℓ := by
-    intro h
-    rcases hq'.dvd_mul.mp h with h1 | h2
-    · exact hq'N h1
-    · exact hq'ℓ ((Nat.prime_dvd_prime_iff_eq hq' Fact.out).mp h2).symm
-
-  have hroof : charLDegeneracyRoof k N ℓ = modularFunctionFieldFullC k (N * ℓ) :=
-    charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul k q' N ℓ hNℓ
-  have hC : modularFunctionFieldC k (N * ℓ) = modularFunctionFieldFullC k (N * ℓ) :=
-    modularFunctionFieldC_eq_modularFunctionFieldFullC k q' (N * ℓ) hNℓ
-  have h : charLDegeneracyRoof k N ℓ = modularFunctionFieldC k (N * ℓ) := hroof.trans hC.symm
-  have hmemR : jqModC k ∈ charLDegeneracyRoof k N ℓ :=
-    modularFunctionFieldC_le_charLDegeneracyRoof k N ℓ (jqModC_mem k N)
-
-  have hαeq := heckeAlphaC_jGeomGen_eq k N ℓ
-  have e2 : y.evalAt (⟨jqModC k, hmemR⟩ : ↥(charLDegeneracyRoof k N ℓ))
-      = y.evalAt (heckeAlphaC k N ℓ (jGeomGen k N)) := congrArg y.evalAt hαeq.symm
-  have hv : (PlaceCast.cast h y).evalAt (jGeomGen k (N * ℓ)) = a :=
-    (PlaceCast.evalAt_cast h y (jqModC k) hmemR (jqModC_mem k (N * ℓ))).trans (e2.trans ha)
-  have h1 := ord_jGeomGen_sub_algebraMap_eq_one_of_evalAt_eq q' k (N * ℓ) hNℓ (PlaceCast.cast h y) a hv h0 h1728
-  have e3 : y.ord (heckeAlphaC k N ℓ (jGeomGen k N) - algebraMap k ↥(charLDegeneracyRoof k N ℓ) a)
-      = y.ord ((⟨jqModC k, hmemR⟩ : ↥(charLDegeneracyRoof k N ℓ)) - algebraMap k ↥(charLDegeneracyRoof k N ℓ) a) :=
-    congrArg (fun z => y.ord (z - algebraMap k ↥(charLDegeneracyRoof k N ℓ) a)) hαeq
-  exact e3.trans ((PlaceCast.ord_sub_algebraMap_cast h y (jqModC k) hmemR (jqModC_mem k (N * ℓ)) a).symm.trans h1)
-
-theorem ord_jqModC_sub_algebraMap_eq_one_fullC
-    (q' : ℕ) [Fact q'.Prime] (k : Type*) [Field k] [CharP k q'] [IsAlgClosed k]
-    (M : ℕ) [NeZero M] (hq'M : ¬ q' ∣ M)
-    (v : Place k ↥(modularFunctionFieldFullC k M))
-    (a : k) (ha : v.evalAt (⟨jqModC k, jqModC_mem_full k M⟩ : ↥(modularFunctionFieldFullC k M)) = a)
-    (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    v.ord ((⟨jqModC k, jqModC_mem_full k M⟩ : ↥(modularFunctionFieldFullC k M))
-      - algebraMap k ↥(modularFunctionFieldFullC k M) a) = 1 := by
-  have hC : modularFunctionFieldFullC k M = modularFunctionFieldC k M :=
-    (modularFunctionFieldC_eq_modularFunctionFieldFullC k q' M hq'M).symm
-  have hv : (PlaceCast.cast hC v).evalAt (jGeomGen k M) = a :=
-    (PlaceCast.evalAt_cast hC v (jqModC k) (jqModC_mem_full k M) (jqModC_mem k M)).trans ha
-  have h1 := ord_jGeomGen_sub_algebraMap_eq_one_of_evalAt_eq q' k M hq'M (PlaceCast.cast hC v) a hv h0 h1728
-  exact (PlaceCast.ord_sub_algebraMap_cast hC v (jqModC k) (jqModC_mem_full k M) (jqModC_mem k M) a).symm.trans h1
-
 end AlphaUnram
 
-open _root_.AlgebraicCurve _root_.P2MW.S_ModularCurve_ord_heckeAlphaC_jGeomGen_sub_algebraMap_eq_one.AlgebraicCurve ModularCurve in
-theorem solution
-    (q' : ℕ) [Fact q'.Prime] (k : Type*) [Field k] [CharP k q'] [IsAlgClosed k]
-    (N ℓ : ℕ) [NeZero N] [NeZero ℓ] [Fact ℓ.Prime] (hℓN : ¬ ℓ ∣ N) (hq'N : ¬ q' ∣ N) (hq'ℓ : ℓ ≠ q')
-    (y : Place k ↥(charLDegeneracyRoof k N ℓ))
-    (hy : heckeAlphaC k N ℓ (jGeomGen k N) ∈ y.toValuationSubring)
-    (a : k) (ha : y.evalAt (heckeAlphaC k N ℓ (jGeomGen k N)) = a) (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    y.ord (heckeAlphaC k N ℓ (jGeomGen k N) - algebraMap k ↥(charLDegeneracyRoof k N ℓ) a) = 1 :=
-  AlphaUnram.main q' k N ℓ hℓN hq'N hq'ℓ y hy a ha h0 h1728

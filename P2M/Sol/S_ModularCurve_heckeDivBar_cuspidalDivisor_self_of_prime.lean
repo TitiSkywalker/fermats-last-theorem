@@ -150,8 +150,6 @@ def betaQRingHom : modularFunctionFieldFull p →+* modularFunctionFieldFull (p 
 
 def betaQ : modularFunctionFieldFull p →ₐ[ℚ] modularFunctionFieldFull (p * p) := (betaQRingHom p).toRatAlgHom
 
-theorem coe_betaQ (x : modularFunctionFieldFull p) : (betaQ p x : LaurentSeries ℚ) = qExpand ℚ p x := rfl
-
 theorem coe_fricke_sq (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) (x : modularFunctionFieldFull p) :
     ((frickeInvolutionFull p x : modularFunctionFieldFull p) : LaurentSeries ℚ)
       = ((frickeInvolutionFull (p * p) (betaQ p x) : modularFunctionFieldFull (p * p)) : LaurentSeries ℚ) := by

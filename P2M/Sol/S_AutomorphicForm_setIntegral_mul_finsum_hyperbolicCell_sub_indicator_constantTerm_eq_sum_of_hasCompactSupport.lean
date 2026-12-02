@@ -124,10 +124,6 @@ theorem centralScalar_principal (q : Lˣ) :
   rw [Matrix.scalar_apply, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
   split_ifs <;> simp
 
-theorem unitsAct_inv_apply (w : (AdeleRing (𝓞 L) L)ˣ) :
-    D.unitsAct σ (D.unitsAct σ⁻¹ w) = w := by
-  rw [← MulAut.mul_apply, ← map_mul, mul_inv_cancel, map_one, MulAut.one_apply]
-
 theorem unipotentGL2_inv {R : Type*} [CommRing R] (u : R) : (unipotentGL2 u)⁻¹ = unipotentGL2 (-u) := by
   refine inv_eq_of_mul_eq_one_right ?_
   rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero]
@@ -327,23 +323,6 @@ theorem exists_norm_finsum_le (φ : AdelicGL2 (𝓞 L) L → ℂ) (hφc : Contin
     _ ≤ ∑ _δ ∈ hfin.toFinset, B := Finset.sum_le_sum fun δ _ => hB _
     _ = hfin.toFinset.card * B := by simp
     _ ≤ N * B := by gcongr
-
-theorem continuous_centralScalar : Continuous (centralScalar (𝓞 L) L) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · have : (Units.val ∘ centralScalar (𝓞 L) L) =
-        fun z : (AdeleRing (𝓞 L) L)ˣ => Matrix.diagonal fun _ : Fin 2 => (z : AdeleRing (𝓞 L) L) := by
-      funext z
-      rfl
-    rw [this]
-    exact Continuous.matrix_diagonal (continuous_pi fun _ => Units.continuous_val)
-  · have : (fun z : (AdeleRing (𝓞 L) L)ˣ => ((centralScalar (𝓞 L) L z)⁻¹ : AdelicGL2 (𝓞 L) L).val) =
-        fun z : (AdeleRing (𝓞 L) L)ˣ => Matrix.diagonal fun _ : Fin 2 => ((z⁻¹ : (AdeleRing (𝓞 L) L)ˣ) :
-          AdeleRing (𝓞 L) L) := by
-      funext z
-      rw [← map_inv]
-      rfl
-    rw [this]
-    exact Continuous.matrix_diagonal (continuous_pi fun _ => Units.continuous_coe_inv)
 
 end LocalFiniteness
 

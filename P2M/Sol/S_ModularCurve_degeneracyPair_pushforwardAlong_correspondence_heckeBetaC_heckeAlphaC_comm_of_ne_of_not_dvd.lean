@@ -269,28 +269,6 @@ theorem roofMap_isIntegral (hφ : ∀ i, (φ i).toRingHom.IsIntegral)
     exact RingHom.IsIntegral.trans _ _ (hφ i) hα₁
   exact RingHom.IsIntegral.tower_top (heckeAlphaC k M ℓ).toRingHom _ h
 
-theorem comm_of_hex
-    [HasPrincipalDivisors k (charLDegeneracyRoof k (M * s) ℓ)]
-    [HasPrincipalDivisors k (charLDegeneracyRoof k M ℓ)]
-    (hφ : ∀ i, (φ i).toRingHom.IsIntegral)
-    (hα₁ : HeckeAlphaCIntegral k (M * s) ℓ) (hβ₁ : HeckeBetaCIntegral k (M * s) ℓ)
-    (hα₀ : HeckeAlphaCIntegral k M ℓ) (hβ₀ : HeckeBetaCIntegral k M ℓ)
-    (i : Fin 2)
-    (hex : ∀ D : Divisor k (modularFunctionFieldC k (M * s)),
-      Divisor.pullbackAlong (heckeBetaC k M ℓ) hβ₀ (Divisor.pushforwardAlong (φ i) (hφ i) D)
-        = Divisor.pushforwardAlong (roofMap (ℓ := ℓ) φ hφα hφβ i)
-            (roofMap_isIntegral φ hφα hφβ hφ hα₁ i)
-            (Divisor.pullbackAlong (heckeBetaC k (M * s) ℓ) hβ₁ D))
-    (D : Divisor k (modularFunctionFieldC k (M * s))) :
-    Divisor.pushforwardAlong (φ i) (hφ i)
-        (Divisor.correspondence (heckeBetaC k (M * s) ℓ) (heckeAlphaC k (M * s) ℓ) hβ₁ hα₁ D)
-      = Divisor.correspondence (heckeBetaC k M ℓ) (heckeAlphaC k M ℓ) hβ₀ hα₀
-          (Divisor.pushforwardAlong (φ i) (hφ i) D) :=
-  pushforwardAlong_correspondence_comm_of_exchange (φ i) (roofMap (ℓ := ℓ) φ hφα hφβ i)
-    (heckeAlphaC k M ℓ) (heckeBetaC k M ℓ) (heckeAlphaC k (M * s) ℓ) (heckeBetaC k (M * s) ℓ)
-    (hφ i) (roofMap_isIntegral φ hφα hφβ hφ hα₁ i) hα₀ hβ₀ hα₁ hβ₁
-    (roofMap_comp_heckeAlphaC φ hφα hφβ i) hex D
-
 theorem comm_of_linearDisjoint
     [HasPrincipalDivisors k (charLDegeneracyRoof k (M * s) ℓ)]
     [HasPrincipalDivisors k (charLDegeneracyRoof k M ℓ)]
@@ -424,11 +402,6 @@ section Degrees
 open ModularCurve IntermediateField
 
 variable (k : Type*) [Field k]
-
-theorem qExpandAlgHomC_eq_qExpandAlgC (n : ℕ) [NeZero n] : qExpandAlgHomC k n = qExpandAlgC k n := by
-  apply AlgHom.ext
-  intro x
-  rw [qExpandAlgHomC_apply, qExpandAlgC_apply]
 
 theorem finrankAlong_heckeBetaC_eq_relfinrank (N ℓ : ℕ) [NeZero N] [NeZero ℓ] :
     finrankAlong k (heckeBetaC k N ℓ)

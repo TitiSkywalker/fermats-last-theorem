@@ -26,38 +26,6 @@ theorem finrank_add_finrank_of_isCompl {C : Type} [CommRing C] [IsLocalRing C] {
   obtain ⟨hfr1, hfi1⟩ := free_of_isCompl N1 N0 h.symm
   rw [← Module.finrank_prod, LinearEquiv.finrank_eq (Submodule.prodEquivOfIsCompl N0 N1 h)]
 
-theorem exists_generator_of_finrank_eq_one {C : Type} [CommRing C] [Nontrivial C] {L : Type} [AddCommGroup L]
-    [Module C L] [Module.Free C L] [Module.Finite C L] (h : Module.finrank C L = 1) :
-    ∃ v : L, (∀ x : L, ∃ c : C, x = c • v) ∧ (∀ c : C, c • v = 0 → c = 0) := by
-  let b := Module.Free.chooseBasis C L
-  have hcard : Fintype.card (Module.Free.ChooseBasisIndex C L) = 1 := by
-    rw [← Module.finrank_eq_card_chooseBasisIndex, h]
-  obtain ⟨i0, hi0⟩ := Fintype.card_eq_one_iff.mp hcard
-  refine ⟨b i0, fun x => ⟨b.repr x i0, ?_⟩, fun c hc => ?_⟩
-  · conv_lhs => rw [← b.sum_repr x]
-    rw [Fintype.sum_eq_single i0 (fun j hj => absurd (hi0 j) hj)]
-  · have := congrArg (fun y => b.repr y i0) hc
-    simpa using this
-
-theorem basis_pair_of_isCompl {C : Type} [CommRing C] {N : Type} [AddCommGroup N] [Module C N]
-    (N0 N1 : Submodule C N) (h : IsCompl N0 N1) (v0 v1 : N) (hv0 : v0 ∈ N0) (hv1 : v1 ∈ N1)
-    (hg0 : ∀ x ∈ N0, ∃ c : C, x = c • v0) (ha0 : ∀ c : C, c • v0 = 0 → c = 0)
-    (hg1 : ∀ x ∈ N1, ∃ c : C, x = c • v1) (ha1 : ∀ c : C, c • v1 = 0 → c = 0) :
-    (∀ x : N, ∃ c d : C, x = c • v0 + d • v1) ∧ (∀ c d : C, c • v0 + d • v1 = 0 → c = 0 ∧ d = 0) := by
-  refine ⟨fun x => ?_, fun c d hcd => ?_⟩
-  · have hx : x ∈ N0 ⊔ N1 := by rw [h.sup_eq_top]; exact Submodule.mem_top
-    obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp hx
-    obtain ⟨c, rfl⟩ := hg0 y hy
-    obtain ⟨d, rfl⟩ := hg1 z hz
-    exact ⟨c, d, rfl⟩
-  · have h0 : c • v0 ∈ N0 := N0.smul_mem c hv0
-    have h1 : d • v1 ∈ N1 := N1.smul_mem d hv1
-    have hc0 : c • v0 = -(d • v1) := eq_neg_of_add_eq_zero_left hcd
-    have hmem : c • v0 ∈ N1 := by rw [hc0]; exact N1.neg_mem h1
-    have hz0 : c • v0 = 0 := Submodule.disjoint_def.mp h.disjoint _ h0 hmem
-    have hz1 : d • v1 = 0 := by rwa [hz0, zero_add] at hcd
-    exact ⟨ha0 c hz0, ha1 d hz1⟩
-
 end OrdLat.FreeLocal
 
 theorem solution

@@ -182,10 +182,6 @@ noncomputable def representableBy : F.obj.RepresentableBy (glueData hf).glued :=
   (Functor.RepresentableBy.equivUliftYonedaIso.{w} _ _).symm
     ((sheafToPresheaf _ _).mapIso (uliftYonedaIsoSheaf hf))
 
-include hf in
-theorem isRepresentable : F.obj.IsRepresentable :=
-  ⟨_, ⟨representableBy hf⟩⟩
-
 end LocalRepresentabilityULift
 
 end Scheme

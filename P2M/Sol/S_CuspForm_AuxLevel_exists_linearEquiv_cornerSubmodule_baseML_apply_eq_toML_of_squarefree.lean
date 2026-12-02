@@ -131,19 +131,6 @@ theorem ιB_smul (hsub : OpSub D D₁) (t : D.FreeAlg) (v : V) : (ιB hsub t) �
 theorem ιB_X (hsub : OpSub D D₁) (g : D.Gen) : ιB hsub (MvPolynomial.X g) = ⟨D.op g, hsub g⟩ :=
   Subtype.ext (D.opAlgHom_X g)
 
-theorem apply_smul_comm (hsub : OpSub D D₁) (b : ↥D₁.opSubalgebra) (P : D.FreeAlg) (v : V) :
-    (b : Module.End 𝒪 V) (P • v) = P • (b : Module.End 𝒪 V) v := by
-  have h := congrArg Subtype.val (mul_comm b (ιB hsub P))
-  have h' := congrArg (fun f : Module.End 𝒪 V => f v) h
-  first
-    | simpa only [Subalgebra.coe_mul] using h'
-    | simpa only [Subalgebra.coe_mul, Module.End.mul_apply] using h'
-    | (simp only [Subalgebra.coe_mul, Module.End.mul_apply] at h'; exact h')
-    | exact h'
-
-theorem bsmul_smul_comm (hsub : OpSub D D₁) (b : ↥D₁.opSubalgebra) (P : D.FreeAlg) (v : V) :
-    b • (P • v) = P • (b • v) := apply_smul_comm hsub b P v
-
 theorem toML_smul (P : D.FreeAlg) (v : V) : D.toML (P • v) = P • D.toML v := map_smul D.toML P v
 
 theorem toML_apply (v : V) : D.toML v = LocalizedModule.mk v 1 := rfl
@@ -259,9 +246,6 @@ def actCorAlg (i : Fin Sp.n) : ↥D₁.opSubalgebra →ₐ[𝒪] Module.End 𝒪
   map_add' b c := LinearMap.ext fun m => add_smul b c m
   commutes' a := LinearMap.ext fun m => by
     rw [actCor_apply, Module.algebraMap_end_apply, algebraMap_smul]
-
-theorem actCorAlg_apply (i : Fin Sp.n) (b : ↥D₁.opSubalgebra) (m : Cor Sp i) :
-    actCorAlg Sp i b m = b • m := rfl
 
 theorem exists_kills_aux [Nontrivial 𝒪] {W : Type} [AddCommGroup W] [Module 𝒪 W]
     (hW : Module.Finite 𝒪 W) (hW' : Module.Free 𝒪 W)

@@ -66,8 +66,6 @@ theorem fstHom_comp_ι₂ : (TrivSqZeroExt.fstHom κ κ (κ × κ)).toRingHom.co
   apply RingHom.ext; intro s; simp
 theorem fstHom_comp_algebraMap_B : (TrivSqZeroExt.fstHom κ κ (κ × κ)).toRingHom.comp (algebraMap κ (B κ)) = RingHom.id κ := by
   apply RingHom.ext; intro s; simp [TrivSqZeroExt.algebraMap_eq_inl]
-theorem algebraMap_dual : (algebraMap κ (DualNumber κ)).comp (RingHom.id κ) = algebraMap κ (DualNumber κ) := RingHom.comp_id _
-
 scoped instance : IsLocalRing (B κ) := by
   apply IsLocalRing.of_isUnit_or_isUnit_one_sub_self
   intro x

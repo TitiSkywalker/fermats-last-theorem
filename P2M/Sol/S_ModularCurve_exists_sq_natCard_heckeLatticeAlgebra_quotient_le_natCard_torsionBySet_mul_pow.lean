@@ -125,9 +125,6 @@ omit hφ in
 theorem mem_X {x : T} : x ∈ X 𝔍 c ↔ ∀ j ∈ 𝔍, j * x ∈ Ideal.span {(c : T)} := Iff.rfl
 
 omit hφ in
-theorem 𝔮_le_X : 𝔮 (T := T) c ≤ X 𝔍 c := fun _ hx _ _ => Ideal.mul_mem_left _ _ hx
-
-omit hφ in
 
 theorem natCard_torsionBySet_eq_relIndex :
     Nat.card ↥(Submodule.torsionBySet T (T ⧸ Ideal.span {(c : T)}) (𝔍 : Set T)) =

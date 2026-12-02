@@ -199,21 +199,11 @@ def LocalAt : Subring F where
     calc f * g * (ev φ c s * ev φ c t) = (f * ev φ c s) * (g * ev φ c t) := by ring
       _ = ev φ c r * ev φ c u := by rw [hf, hg]
 
-theorem mem_localAt {f : F} : f ∈ LocalAt φ c hc hφ χ ↔
-    ∃ r s : MvPolynomial ι A₀, ptEval φ c hc hφ χ s ≠ 0 ∧ f * ev φ c s = ev φ c r := Iff.rfl
-
 theorem ev_mem_localAt (p : MvPolynomial ι A₀) : ev φ c p ∈ LocalAt φ c hc hφ χ :=
   ⟨p, 1, by rw [map_one]; exact one_ne_zero, by rw [map_one, mul_one]⟩
 
 theorem ev_ne_zero_of_ptEval_ne_zero {s : MvPolynomial ι A₀} (hs : ptEval φ c hc hφ χ s ≠ 0) : ev φ c s ≠ 0 :=
   fun h => hs (by rw [ptEval_apply, show evO φ c hc hφ s = 0 from Subtype.ext h, map_zero])
-
-theorem localAt_le (hinv : ∀ x : O, χ x ≠ 0 → (x : F)⁻¹ ∈ O) : LocalAt φ c hc hφ χ ≤ O := by
-  rintro f ⟨r, s, hs, hf⟩
-  have hs' := ev_ne_zero_of_ptEval_ne_zero φ c hc hφ χ hs
-  have : f = ev φ c r * (ev φ c s)⁻¹ := by rw [← hf, mul_inv_cancel_right₀ hs']
-  rw [this]
-  exact O.mul_mem (ev_mem φ c hc hφ r) (hinv (evO φ c hc hφ s) hs)
 
 noncomputable abbrev T : Subring F := (ev φ c).range
 

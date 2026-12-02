@@ -42,10 +42,6 @@ theorem lowerUnip_zero : lowerUnip q 0 = 1 := by
   apply Subtype.ext
   rw [lowerUnip_coe, Matrix.SpecialLinearGroup.coe_one, Matrix.one_fin_two]
 
-theorem upperUnip_zero : upperUnip q 0 = 1 := by
-  apply Subtype.ext
-  rw [upperUnip_coe, Matrix.SpecialLinearGroup.coe_one, Matrix.one_fin_two]
-
 theorem lowerUnip_mul (x y : ZAway q) :
     lowerUnip q x * lowerUnip q y = lowerUnip q (x + y) := by
   apply Subtype.ext
@@ -53,31 +49,9 @@ theorem lowerUnip_mul (x y : ZAway q) :
     Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-theorem upperUnip_mul (y z : ZAway q) :
-    upperUnip q y * upperUnip q z = upperUnip q (y + z) := by
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul, upperUnip_coe, upperUnip_coe, upperUnip_coe,
-    Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [add_comm]
-
 theorem lowerUnip_inv (x : ZAway q) : (lowerUnip q x)⁻¹ = lowerUnip q (-x) := by
   apply inv_eq_of_mul_eq_one_right
   rw [lowerUnip_mul, add_neg_cancel, lowerUnip_zero]
-
-theorem upperUnip_inv (y : ZAway q) : (upperUnip q y)⁻¹ = upperUnip q (-y) := by
-  apply inv_eq_of_mul_eq_one_right
-  rw [upperUnip_mul, add_neg_cancel, upperUnip_zero]
-
-def elementarySubgroup : Subgroup SL(2, ZAway q) :=
-  Subgroup.closure (Set.range (lowerUnip q) ∪ Set.range (upperUnip q))
-
-theorem lowerUnip_mem_elementarySubgroup (x : ZAway q) :
-    lowerUnip q x ∈ elementarySubgroup q :=
-  Subgroup.subset_closure (Or.inl ⟨x, rfl⟩)
-
-theorem upperUnip_mem_elementarySubgroup (y : ZAway q) :
-    upperUnip q y ∈ elementarySubgroup q :=
-  Subgroup.subset_closure (Or.inr ⟨y, rfl⟩)
 
 def mennickeB : SL(2, ℤ) :=
   ⟨!![0, 1; -1, 0], by norm_num [Matrix.det_fin_two_of]⟩
@@ -122,26 +96,6 @@ theorem upperUnip_eq_conj_lowerUnip (y : ZAway q) :
     upperUnip q y =
       slToAway q mennickeB * lowerUnip q (-y) * (slToAway q mennickeB)⁻¹ := by
   rw [mennickeB_conj_lowerUnip, neg_neg]
-
-theorem mennickeB_sq : mennickeB ^ 2 = (-1 : SL(2, ℤ)) := by
-  apply Subtype.ext
-  rw [pow_two, Matrix.SpecialLinearGroup.coe_mul, mennickeB_coe, Matrix.mul_fin_two,
-    Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem mennickeB_pow_four : mennickeB ^ 4 = (1 : SL(2, ℤ)) := by
-  rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, mennickeB_sq, neg_one_sq]
-
-theorem slToAway_mennickeB_pow_four : (slToAway q mennickeB) ^ 4 = 1 := by
-  rw [← map_pow, mennickeB_pow_four, map_one]
-
-theorem slToAway_mennickeB_eq_unipotent_word :
-    slToAway q mennickeB =
-      lowerUnip q (-1) * upperUnip q 1 * lowerUnip q (-1) := by
-  apply Subtype.ext
-  simp only [Matrix.SpecialLinearGroup.coe_mul, slToAway_mennickeB_coe, lowerUnip_coe,
-    upperUnip_coe, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem mennickeU_inv_coe :
     (((mennickeU q)⁻¹ : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
@@ -200,21 +154,6 @@ theorem mennickeU_pow_conj_lowerUnip (k : ℕ) (x : ZAway q) :
     simp [natCast_q_pow_mul_qInv_pow q, qInv_pow_mul_natCast_q_pow q,
       qInv_pow_mul_mul_qInv_pow q]
 
-theorem mennickeU_pow_inv_conj_lowerUnip (k : ℕ) (x : ZAway q) :
-    (mennickeU q ^ k)⁻¹ * lowerUnip q x * mennickeU q ^ k =
-      lowerUnip q (x * ((q : ℕ) : ZAway q) ^ (2 * k)) := by
-  have h := mennickeU_pow_conj_lowerUnip q k (x * ((q : ℕ) : ZAway q) ^ (2 * k))
-  rw [mul_assoc x, natCast_q_pow_mul_qInv_pow q (2 * k), mul_one] at h
-  rw [← h]
-  simp only [mul_assoc, inv_mul_cancel, mul_one, inv_mul_cancel_left]
-
-theorem mennickeU_inv_conj_lowerUnip (x : ZAway q) :
-    (mennickeU q)⁻¹ * lowerUnip q x * mennickeU q =
-      lowerUnip q (((q : ℕ) : ZAway q) ^ 2 * x) := by
-  have h := mennickeU_pow_inv_conj_lowerUnip q 1 x
-  rw [pow_one, mul_one, mul_comm x] at h
-  exact h
-
 theorem algebraMap_natCast_q_mul_qInv :
     algebraMap ℤ (ZAway q) ((q : ℕ) : ℤ) * qInv q = 1 := by
   have h : algebraMap ℤ (ZAway q) ((q : ℕ) : ℤ) = ((q : ℕ) : ZAway q) := by
@@ -245,12 +184,6 @@ theorem exists_eq_algebraMap_mul_invSelf_pow (x : ZAway q) :
   obtain ⟨a, k, h⟩ := exists_eq_algebraMap_mul_invSelf_pow_even q x
   exact ⟨a, 2 * k, h⟩
 
-theorem slToAway_mennickeA_eq_lowerUnip_one :
-    slToAway q mennickeA = lowerUnip q 1 := by
-  apply Subtype.ext
-  rw [coe_slToAway, mennickeA_coe, lowerUnip_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
-
 theorem slToAway_mennickeA_pow_eq_lowerUnip (k : ℕ) :
     (slToAway q mennickeA) ^ k = lowerUnip q ((k : ℕ) : ZAway q) := by
   apply Subtype.ext
@@ -264,18 +197,6 @@ theorem slToAway_mennickeA_zpow_eq_lowerUnip (a : ℤ) :
     congr 1; push_cast; ring
   · rw [_root_.zpow_neg, zpow_natCast, slToAway_mennickeA_pow_eq_lowerUnip, lowerUnip_inv]
     congr 1; push_cast; ring
-
-theorem mennickeU_pow_conj_slToAway_mennickeA_zpow (k : ℕ) (a : ℤ) :
-    mennickeU q ^ k * (slToAway q mennickeA) ^ a * (mennickeU q ^ k)⁻¹ =
-      lowerUnip q (algebraMap ℤ (ZAway q) a * qInv q ^ (2 * k)) := by
-  rw [slToAway_mennickeA_zpow_eq_lowerUnip q a, mennickeU_pow_conj_lowerUnip q k]
-
-theorem lowerUnip_eq_conj_slToAway_mennickeA_zpow (x : ZAway q) :
-    ∃ (a : ℤ) (k : ℕ),
-      lowerUnip q x =
-        mennickeU q ^ k * (slToAway q mennickeA) ^ a * (mennickeU q ^ k)⁻¹ := by
-  obtain ⟨a, k, hx⟩ := exists_eq_algebraMap_mul_invSelf_pow_even q x
-  exact ⟨a, k, by rw [mennickeU_pow_conj_slToAway_mennickeA_zpow q k a, ← hx]⟩
 
 end
 
@@ -291,34 +212,6 @@ open scoped MatrixGroups
 section ScalarHelpers
 
 variable (q : ℕ)
-
-theorem natCast_q_pow_mul_invSelf_pow (k : ℕ) :
-    ((q : ℕ) : ZAway q) ^ k * IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k
-      = 1 := by
-  rw [← mul_pow, q_mul_invSelf, one_pow]
-
-theorem invSelf_pow_mul_natCast_q_pow (k : ℕ) :
-    IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k * ((q : ℕ) : ZAway q) ^ k
-      = 1 := by
-  rw [← mul_pow, invSelf_mul_q, one_pow]
-
-theorem natCast_q_pow_mul_mul_invSelf_pow_eq_self (k : ℕ) (x : ZAway q) :
-    ((q : ℕ) : ZAway q) ^ k * x
-        * IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k = x := by
-  calc ((q : ℕ) : ZAway q) ^ k * x
-          * IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k
-      = x * (((q : ℕ) : ZAway q) ^ k
-          * IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k) := by ring
-    _ = x := by rw [natCast_q_pow_mul_invSelf_pow, mul_one]
-
-theorem invSelf_pow_mul_mul_natCast_q_pow_eq_self (k : ℕ) (x : ZAway q) :
-    IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k * x
-        * ((q : ℕ) : ZAway q) ^ k = x := by
-  calc IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k * x
-          * ((q : ℕ) : ZAway q) ^ k
-      = x * (IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ) ^ k
-          * ((q : ℕ) : ZAway q) ^ k) := by ring
-    _ = x := by rw [invSelf_pow_mul_natCast_q_pow, mul_one]
 
 theorem coe_entries_det (X : SL(2, ZAway q)) :
     (X : Matrix (Fin 2) (Fin 2) (ZAway q)) 0 0 * (X : Matrix (Fin 2) (Fin 2) (ZAway q)) 1 1 -
@@ -491,12 +384,6 @@ theorem upperUnip_natCast_mul_mem_normalClosure (w : ZAway q) :
   rw [h]
   exact lowerUnip_natCast_mul_mem_normalClosure q m (-w)
 
-theorem lowerUnip_natCast_mul_mem_principalCongruenceAway (hmq : Nat.Coprime m q)
-    (w : ZAway q) :
-    lowerUnip q ((m : ZAway q) * w) ∈ principalCongruenceAway m q hmq := by
-  rw [mem_principalCongruenceAway_iff_entries q m hmq]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> rw [lowerUnip_coe] <;> simp
-
 theorem upperUnip_natCast_mul_mem_principalCongruenceAway (hmq : Nat.Coprime m q)
     (w : ZAway q) :
     upperUnip q ((m : ZAway q) * w) ∈ principalCongruenceAway m q hmq := by
@@ -540,21 +427,6 @@ theorem mul_upperUnip_coe (X : SL(2, ZAway q)) (y : ZAway q) :
       (X : Matrix (Fin 2) (Fin 2) (ZAway q)) = !![a, b; c, d] :=
     ⟨_, _, _, _, Matrix.eta_fin_two _⟩
   rw [Matrix.SpecialLinearGroup.coe_mul, upperUnip_coe, habcd, Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem mul_lowerUnip_coe (X : SL(2, ZAway q)) (w : ZAway q) :
-    ((X * lowerUnip q w : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
-      !![(X : Matrix (Fin 2) (Fin 2) (ZAway q)) 0 0 +
-           (X : Matrix (Fin 2) (Fin 2) (ZAway q)) 0 1 * w,
-         (X : Matrix (Fin 2) (Fin 2) (ZAway q)) 0 1;
-         (X : Matrix (Fin 2) (Fin 2) (ZAway q)) 1 0 +
-           (X : Matrix (Fin 2) (Fin 2) (ZAway q)) 1 1 * w,
-         (X : Matrix (Fin 2) (Fin 2) (ZAway q)) 1 1] := by
-  obtain ⟨a, b, c, d, habcd⟩ : ∃ a b c d,
-      (X : Matrix (Fin 2) (Fin 2) (ZAway q)) = !![a, b; c, d] :=
-    ⟨_, _, _, _, Matrix.eta_fin_two _⟩
-  rw [Matrix.SpecialLinearGroup.coe_mul, lowerUnip_coe, habcd, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
@@ -791,41 +663,6 @@ section GateSlice
 
 variable (q : ℕ)
 
-theorem qInv_mul_natCast_q_sq :
-    qInv q * ((q : ℕ) : ZAway q) ^ 2 = ((q : ℕ) : ZAway q) := by
-  rw [pow_two, ← mul_assoc, qInv_mul_natCast_q, one_mul]
-
-theorem slToAway_mennickeA_coe :
-    ((slToAway q mennickeA : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
-      !![1, 0; 1, 1] := by
-  rw [coe_slToAway, mennickeA_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
-
-theorem slToAway_mennickeA_pow_coe (k : ℕ) :
-    (((slToAway q mennickeA) ^ k : SL(2, ZAway q)) :
-        Matrix (Fin 2) (Fin 2) (ZAway q)) =
-      !![1, 0; ((k : ℕ) : ZAway q), 1] := by
-  rw [← map_pow, coe_slToAway, mennickeA_pow_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
-
-theorem mennickeU_mul_mennickeA_pow_sq :
-    mennickeU q * (slToAway q mennickeA) ^ (q ^ 2) =
-      slToAway q mennickeA * mennickeU q := by
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
-    slToAway_mennickeA_pow_coe, slToAway_mennickeA_coe, mennickeU_coe,
-    Matrix.mul_fin_two, Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [qInv_mul_natCast_q_sq q]
-
-theorem mennickeU_inv_mul_mennickeA_mul_mennickeU :
-    (mennickeU q)⁻¹ * slToAway q mennickeA * mennickeU q =
-      (slToAway q mennickeA) ^ (q ^ 2) := by
-  rw [mul_assoc, ← mennickeU_mul_mennickeA_pow_sq q, ← mul_assoc, inv_mul_cancel, one_mul]
-
 end GateSlice
 p2m_reactivate "P2MW.S_Ihara_mennickeLemma21.Ihara"
 
@@ -849,54 +686,6 @@ theorem mennickeLemma21_iff_commutator (hmq : Nat.Coprime m q) :
           ({(slToAway q mennickeA) ^ m} : Set SL(2, ZAway q)) :=
   mem_mennickeZ_iff q m hmq (mennickeU q)
 
-omit [NeZero q] in
-
-theorem mennickeA_pow_mem_mennickeZ (hmq : Nat.Coprime m q) :
-    (slToAway q mennickeA) ^ m ∈ mennickeZ q m hmq :=
-  mennickeQ_le_mennickeZ q m hmq
-    (Subgroup.subset_normalClosure (Set.mem_singleton _))
-
-theorem mennickeA_pow_q_sq_sub_one_mem_of_mennickeU_mem
-    (Z : Subgroup SL(2, ZAway q)) [hZN : Z.Normal] (hU : mennickeU q ∈ Z) :
-    (slToAway q mennickeA) ^ (q ^ 2 - 1) ∈ Z := by
-  have hq2 : q ^ 2 - 1 + 1 = q ^ 2 :=
-    Nat.succ_pred_eq_of_pos (pow_pos (Nat.pos_of_ne_zero (NeZero.ne q)) 2)
-  have hkey : (slToAway q mennickeA) ^ (q ^ 2 - 1) =
-      (mennickeU q)⁻¹ * (slToAway q mennickeA * mennickeU q *
-        (slToAway q mennickeA)⁻¹) := by
-    have h2 : (slToAway q mennickeA) ^ (q ^ 2 - 1) * slToAway q mennickeA =
-        (slToAway q mennickeA) ^ (q ^ 2) := by
-      rw [← pow_succ, hq2]
-    have h3 : (slToAway q mennickeA) ^ (q ^ 2 - 1) =
-        (slToAway q mennickeA) ^ (q ^ 2) * (slToAway q mennickeA)⁻¹ :=
-      eq_mul_inv_of_mul_eq h2
-    rw [h3, ← mennickeU_inv_mul_mennickeA_mul_mennickeU q]
-    simp only [mul_assoc]
-  rw [hkey]
-  exact Z.mul_mem (Z.inv_mem hU)
-    (hZN.conj_mem (mennickeU q) hU (slToAway q mennickeA))
-
-theorem mem_of_pow_mem_of_pow_mem_of_coprime {G : Type*} [Group G] (Z : Subgroup G)
-    {x : G} {a b : ℕ} (hab : Nat.Coprime a b) (ha : x ^ a ∈ Z) (hb : x ^ b ∈ Z) :
-    x ∈ Z := by
-  obtain ⟨u, v, huv⟩ := hab.isCoprime
-  have h1 : (a : ℤ) * u + (b : ℤ) * v = 1 := by
-    rw [mul_comm (a : ℤ) u, mul_comm (b : ℤ) v]; exact huv
-  have hx : x = (x ^ a) ^ u * (x ^ b) ^ v := by
-    rw [← zpow_natCast x a, ← zpow_natCast x b, ← _root_.zpow_mul, ← _root_.zpow_mul, ← _root_.zpow_add, h1,
-      zpow_one]
-  rw [hx]
-  exact Z.mul_mem (Z.zpow_mem ha u) (Z.zpow_mem hb v)
-
-theorem normalClosure_q_sq_sub_one_le_mennickeZ_of_lemma21 (hmq : Nat.Coprime m q)
-    (h21 : MennickeLemma21 q m hmq) :
-    Subgroup.normalClosure
-        ({(slToAway q mennickeA) ^ (q ^ 2 - 1)} : Set SL(2, ZAway q)) ≤
-      mennickeZ q m hmq :=
-  Subgroup.normalClosure_le_normal
-    (Set.singleton_subset_iff.mpr
-      (mennickeA_pow_q_sq_sub_one_mem_of_mennickeU_mem q (mennickeZ q m hmq) h21))
-
 theorem dirichlet_exists_odd_prime_natCast_eq (n : ℕ) [NeZero n] (a : ZMod n)
     (ha : IsUnit a) (N : ℕ) :
     ∃ p : ℕ, N < p ∧ p.Prime ∧ Odd p ∧ (p : ZMod n) = a := by
@@ -911,22 +700,6 @@ theorem dirichlet_exists_odd_prime_neg_natCast_eq (n : ℕ) [NeZero n] (a : ZMod
   obtain ⟨p, hpN, hpp, hodd, hpa⟩ :=
     dirichlet_exists_odd_prime_natCast_eq n (-a) ha.neg N
   exact ⟨p, hpN, hpp, hodd, by rw [hpa, neg_neg]⟩
-
-theorem dirichlet_exists_int_add_mul_eq_neg_prime (a : ℤ) (c : ℕ) (hc : c ≠ 0)
-    (hcop : IsCoprime a (c : ℤ)) (N : ℕ) :
-    ∃ (x : ℤ) (p : ℕ), N < p ∧ p.Prime ∧ a + (c : ℤ) * x = -(p : ℤ) := by
-  obtain ⟨p, hpN, hpp, hpe⟩ :=
-    Nat.forall_exists_prime_gt_and_zmodEq N hc hcop.neg_left
-
-  have hdvd : (c : ℤ) ∣ -a - (p : ℤ) := Int.modEq_iff_dvd.mp hpe
-  have hdvd2 : (c : ℤ) ∣ a + (p : ℤ) := by
-    have h := dvd_neg.mpr hdvd
-    have heq : -(-a - (p : ℤ)) = a + p := by ring
-    rwa [heq] at h
-  obtain ⟨k, hk⟩ := hdvd2
-  refine ⟨-k, p, hpN, hpp, ?_⟩
-  rw [show (c : ℤ) * (-k) = -((c : ℤ) * k) by ring, ← hk]
-  ring
 
 set_option maxHeartbeats 6400000 in
 theorem mennickeLemma21_impl (q m : ℕ) [NeZero q] (hmq : Nat.Coprime m q) :

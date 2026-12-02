@@ -1148,30 +1148,12 @@ theorem valSubringKaehlerSpanTop_of_kaehlerFinite_of_isSeparable
   valSubringKaehlerSpanTop_of_polynomialFormallyUnramified
     (valSubringPolynomialFormallyUnramified_of_kaehlerFinite_of_isSeparable hfin)
 
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringKaehlerFinite_of_isSeparable
-    [∀ v : Place K F, Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring)]
-    (hfin : ValSubringKaehlerFinite K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringKaehlerSpanTop
-    (valSubringKaehlerSpanTop_of_kaehlerFinite_of_isSeparable hfin) v
-
 end IsSeparableEngines
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_D_eq_smul_D_of_isCurveOver.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_exists_mem_D_eq_smul_D_of_isCurveOver.AlgebraicCurve"
 
 section PerfectFieldEngines
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringKaehlerFinite_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hfin : ValSubringKaehlerFinite K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  haveI : ∀ v : Place K F,
-      Algebra.IsSeparable K (IsLocalRing.ResidueField v.toValuationSubring) :=
-    isSeparable_residueField_forall_of_perfectField
-  Place.dCoordGenerates_of_valSubringKaehlerFinite_of_isSeparable hfin v
 
 end PerfectFieldEngines
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_D_eq_smul_D_of_isCurveOver.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_exists_mem_D_eq_smul_D_of_isCurveOver.AlgebraicCurve"
@@ -1188,30 +1170,6 @@ p2m_open "AlgebraicCurve"
 section S12ChainWires
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringFiniteTypeModel_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hmodel : ValSubringFiniteTypeModel K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringKaehlerFinite_of_perfectField
-    (valSubringKaehlerFinite_of_finiteTypeModel hmodel) v
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_valSubringDedekindModel_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hmodel : ValSubringDedekindModel K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringFiniteTypeModel_of_perfectField
-    (valSubringFiniteTypeModel_of_dedekindModel hmodel) v
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.dCoordGenerates_of_hasSeparatingTranscendental_of_perfectField
-    [PerfectField K] [∀ v : Place K F, v.FiniteResidue]
-    (hsep : HasSeparatingTranscendental K F) (v : Place K F) :
-    v.DCoordGenerates :=
-  Place.dCoordGenerates_of_valSubringDedekindModel_of_perfectField
-    (valSubringDedekindModel_of_hasSeparatingTranscendental hsep) v
 
 open _root_.IntermediateField _root_.P2MW.S_AlgebraicCurve_exists_mem_D_eq_smul_D_of_isCurveOver.IntermediateField in
 theorem hasSeparatingTranscendental_of_isCurveOver_of_perfectField
@@ -1380,14 +1338,6 @@ private theorem _root_.AlgebraicCurve.Place.exists_ord_eq_zero_D_eq_smul_D_s12 (
 p2m_export "AlgebraicCurve.Place" "exists_ord_eq_zero_D_eq_smul_D_s12"
 end Place
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_D_eq_smul_D_of_isCurveOver.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_exists_mem_D_eq_smul_D_of_isCurveOver.AlgebraicCurve"
-
-theorem exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver_s12
-    [PerfectField K] [Algebra.EssFiniteType K F] [IsCurveOver K F]
-    (v : Place K F) (π π' : F) (hπ : v.ord π = 1) (hπ' : v.ord π' = 1) :
-    ∃ u : F, v.ord u = 0 ∧ KaehlerDifferential.D K F π' = u • KaehlerDifferential.D K F π := by
-  have hspan := valSubringKaehlerSpanTop_of_isCurveOver_of_perfectField_s12 (K := K) (F := F)
-  haveI : v.DCoordGenerates := Place.dCoordGenerates_of_valSubringKaehlerSpanTop hspan v
-  exact v.exists_ord_eq_zero_D_eq_smul_D_s12 hspan π π' hπ hπ'
 
 theorem exists_mem_D_eq_smul_D_of_isCurveOver_s12
     [PerfectField K] [Algebra.EssFiniteType K F] [IsCurveOver K F]

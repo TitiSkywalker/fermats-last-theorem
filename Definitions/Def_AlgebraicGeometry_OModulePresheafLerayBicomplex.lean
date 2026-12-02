@@ -102,19 +102,6 @@ def dV (a b : ℕ) :
       (LinearMap.proj (R := R) (⟨στ.1, K'.face στ.2 j⟩ :
         BiIdx K K' a b)))
 
-theorem dH_apply (a b : ℕ) (f : biC p πZ K K' a b)
-    (στ : BiIdx K K' (a + 1) b) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    dH p πZ K K' a b f στ
-      = ∑ j : Fin (a + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-          Scheme.OrderedAffineCoverOf.res (p ≫ πZ)
-            (inf_le_inf_left _ ((Opens.map p.base).monotone
-              (K.inter_le_inter_face στ.1 j)))
-            (f ⟨K.face στ.1 j, στ.2⟩) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-  simp only [dH, LinearMap.pi_apply, LinearMap.sum_apply]
-  exact Finset.sum_congr rfl fun j _ => rfl
-
 theorem dH_apply' (a b : ℕ) (f : biC p πZ K K' a b)
     (στ : BiIdx K K' (a + 1) b) :
     dH p πZ K K' a b f στ
@@ -124,18 +111,6 @@ theorem dH_apply' (a b : ℕ) (f : biC p πZ K K' a b)
             (f ⟨K.face στ.1 j, στ.2⟩) := by
   letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   simp only [dH, LinearMap.pi_apply, LinearMap.sum_apply]
-  exact Finset.sum_congr rfl fun j _ => rfl
-
-theorem dV_apply (a b : ℕ) (f : biC p πZ K K' a b)
-    (στ : BiIdx K K' a (b + 1)) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    dV p πZ K K' a b f στ
-      = ∑ j : Fin (b + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-          Scheme.OrderedAffineCoverOf.res (p ≫ πZ)
-            (inf_le_inf_right _ (K'.inter_le_inter_face στ.2 j))
-            (f ⟨στ.1, K'.face στ.2 j⟩) := by
-  letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-  simp only [dV, LinearMap.pi_apply, LinearMap.sum_apply]
   exact Finset.sum_congr rfl fun j _ => rfl
 
 theorem dV_apply' (a b : ℕ) (f : biC p πZ K K' a b)
@@ -400,11 +375,6 @@ def relResKer {U U' : Z.Opens} (h : U ≤ U') (b : ℕ) :
   letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
   (relRes p πZ K' h b).restrict fun f hf => LinearMap.mem_ker.mpr <| by
     rw [← LinearMap.comp_apply, ← relRes_comm, LinearMap.comp_apply, LinearMap.mem_ker.mp hf, map_zero]
-
-theorem relResKer_coe {U U' : Z.Opens} (h : U ≤ U') (b : ℕ)
-    (x : letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ); ↥(LinearMap.ker (relAltd p πZ K' U' b))) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    (relResKer p πZ K' h b x : relAltC p πZ K' U b) = relRes p πZ K' h b x := rfl
 
 theorem relAltHB_res_le {U U' : Z.Opens} (h : U ≤ U') (b : ℕ) :
     letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)

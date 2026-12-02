@@ -78,18 +78,6 @@ lemma locRes₂S_continuousH2SMap {H : Type} [Group H] (f : H →* (AlgebraicClo
   obtain ⟨c, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   rfl
 
-lemma locPush_locPush_eq_zero {C : Rep k (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)}
-    (ψ' : B →ₗ[k] C) (hψ' : ∀ (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (b : B), ψ' (B.ρ g b) = C.ρ g (ψ' b))
-    (h0 : ∀ a, ψ' (ψ a) = 0)
-    {H : Type} [Group H] (f : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (y : continuousH2 f (Rep.res f A)) :
-    locPush ψ' hψ' f (locPush ψ hψ f y) = 0 := by
-  obtain ⟨c, rfl⟩ := Submodule.Quotient.mk_surjective _ y
-  change continuousH2π f _ _ = 0
-  convert (continuousH2π f (Rep.res f C)).map_zero
-  refine Subtype.ext (funext fun st => ?_)
-  exact h0 _
-
 end Push
 
 section Local

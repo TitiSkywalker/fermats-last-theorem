@@ -41,8 +41,6 @@ noncomputable def smulHom : L ⟶ L :=
     obtain ⟨U⟩ := U
     exact @smul_comm Γ(A, U) Γ(A, U) Γ(L, U) _ _ (smulCommClass_self _ _) (res w U) r m)⟩
 
-theorem smulHom_app (U : A.Opens) (x : Γ(L, U)) : (smulHom L w).app U x = res w U • x := rfl
-
 end R1Aux
 
 theorem solution

@@ -97,8 +97,6 @@ def resₗ (F : X.Modules) (U : X.Opens) :
       change res i F U ((algebraMap k Γ(X, U) r) • m) = (algebraMap k Γ(Y, i ⁻¹ᵁ U) r) • res i F U m
       rw [res_smul, algebraMap_comp] }
 
-theorem resₗ_apply (F : X.Modules) (U : X.Opens) (m : Γ(F, U)) : resₗ i x F U m = res i F U m := rfl
-
 def comap {X' Y' : Scheme.{u}} (𝒲 : Y'.TwoAffineOpenCover) (f : X' ⟶ Y') [IsAffineHom f] : X'.TwoAffineOpenCover where
   U0 := f ⁻¹ᵁ 𝒲.U0
   U1 := f ⁻¹ᵁ 𝒲.U1

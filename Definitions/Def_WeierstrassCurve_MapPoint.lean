@@ -60,26 +60,13 @@ def mapPointHom [DecidableEq F] [DecidableEq k] :
   map_zero' := rfl
   map_add' := mapPoint_add f
 
-lemma mapPointHom_injective [DecidableEq F] [DecidableEq k] :
-    Function.Injective (mapPointHom f (W₀ := W₀)) :=
-  mapPoint_injective f
-
 theorem addOrderOf_mapPoint [DecidableEq F] [DecidableEq k] (P : W₀.toAffine.Point) :
     addOrderOf (mapPoint f P) = addOrderOf P :=
   addOrderOf_injective (mapPointHom f (W₀ := W₀)) (mapPoint_injective f) P
 
-theorem addOrderOf_mapPoint_of_injective [DecidableEq F] [DecidableEq k]
-    (_hf : Function.Injective f) (P : W₀.toAffine.Point) :
-    addOrderOf (mapPoint f P) = addOrderOf P :=
-  addOrderOf_mapPoint f P
-
 theorem mapPoint_nsmul [DecidableEq F] [DecidableEq k] (n : ℕ) (P : W₀.toAffine.Point) :
     mapPoint f (n • P) = n • mapPoint f P :=
   map_nsmul (mapPointHom f (W₀ := W₀)) n P
-
-theorem mapPoint_neg [DecidableEq F] [DecidableEq k] (P : W₀.toAffine.Point) :
-    mapPoint f (-P) = -mapPoint f P :=
-  map_neg (mapPointHom f (W₀ := W₀)) P
 
 theorem Affine.Point.zero_heq_zero {V V' : Affine k} (hV : V' = V) :
     HEq (0 : V'.Point) (0 : V.Point) := by

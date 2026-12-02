@@ -45,14 +45,6 @@ theorem ιFin_eq_ιInf_iff (x₀ : XFin R F j) (xi : XInf R F j) :
     change (fFin R F j ≫ ιFin R F j).base u = (fInf R F j ≫ ιInf R F j).base u
     rw [glue_condition]
 
-theorem range_fFin : Set.range (fFin R F j).base =
-    ((PrimeSpectrum.basicOpen (jChartFin R F j) :
-        TopologicalSpace.Opens (PrimeSpectrum (chartAlgFin R F j))) :
-      Set (PrimeSpectrum (chartAlgFin R F j))) := by
-  letI := (inclFin R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclFin R F j
-  exact PrimeSpectrum.localization_away_comap_range (chartAlgMid R F j) (jChartFin R F j)
-
 theorem range_fInf : Set.range (fInf R F j).base =
     ((PrimeSpectrum.basicOpen (jInvChartInf R F j) :
         TopologicalSpace.Opens (PrimeSpectrum (chartAlgInf R F j))) :
@@ -88,11 +80,6 @@ def f : Γ(X₀, U R F j) := ((ιFin R F j).appIso ⊤).inv (sF R F j)
 
 def g : Γ(X₀, V R F j) := ((ιInf R F j).appIso ⊤).inv (sI R F j)
 
-theorem basicOpen_sF : (XFin R F j).basicOpen (sF R F j) = (fFin R F j).opensRange := by
-  apply TopologicalSpace.Opens.ext
-  rw [sF, basicOpen_eq_of_affine]
-  exact (range_fFin R F j).symm
-
 theorem basicOpen_sI : (XInf R F j).basicOpen (sI R F j) = (fInf R F j).opensRange := by
   apply TopologicalSpace.Opens.ext
   rw [sI, basicOpen_eq_of_affine]
@@ -108,9 +95,6 @@ theorem image_opensRange {A B C : Scheme.{u}} (a : A ⟶ B) (b : B ⟶ C) [IsOpe
     exact ⟨u, (Scheme.Hom.comp_apply a b u).symm⟩
   · rintro ⟨u, rfl⟩
     exact ⟨a.base u, ⟨u, rfl⟩, (Scheme.Hom.comp_apply a b u).symm⟩
-
-theorem basicOpen_f : (X₀).basicOpen (f R F j) = (ιMid R F j).opensRange := by
-  rw [f, ← Scheme.image_basicOpen, basicOpen_sF, image_opensRange]
 
 theorem opensRange_ιMid' : (fInf R F j ≫ ιInf R F j).opensRange = (ιMid R F j).opensRange := by
   apply TopologicalSpace.Opens.ext
@@ -205,14 +189,6 @@ theorem res_f_mul_res_g :
   apply hinj
   rw [map_mul, map_one, app_res_f, app_res_g, appTop_sF, appTop_sI, ← map_mul, ← map_mul,
     inclFin_j_mul_inclInf_jInv, map_one, map_one]
-
-theorem charts_aux :
-    ∃ (f' : Γ(X₀, U R F j)) (g' : Γ(X₀, V R F j)),
-      U R F j ⊓ V R F j = (X₀).basicOpen f' ∧ U R F j ⊓ V R F j = (X₀).basicOpen g' ∧
-      ((X₀).presheaf.map (homOfLE (inf_le_left : U R F j ⊓ V R F j ≤ U R F j)).op).hom f' *
-        ((X₀).presheaf.map (homOfLE (inf_le_right : U R F j ⊓ V R F j ≤ V R F j)).op).hom g' = 1 :=
-  ⟨f R F j, g R F j, (U_inf_V R F j).trans (basicOpen_f R F j).symm, (U_inf_V R F j).trans (basicOpen_g R F j).symm,
-    res_f_mul_res_g R F j⟩
 
 end AlgebraicCurve.TwoChartIntegralModel.ChartsGen
 p2m_reactivate "P2MW.S_AlgebraicCurve_TwoChartIntegralModel_mem_range_iotaFin_of_ffEquiv_symm_germ_mem_placeOfPoint.AlgebraicCurve P2MW.S_AlgebraicCurve_TwoChartIntegralModel_mem_range_iotaFin_of_ffEquiv_symm_germ_mem_placeOfPoint.AlgebraicCurve.TwoChartIntegralModel P2MW.S_AlgebraicCurve_TwoChartIntegralModel_mem_range_iotaFin_of_ffEquiv_symm_germ_mem_placeOfPoint.AlgebraicCurve.TwoChartIntegralModel.ChartsGen"

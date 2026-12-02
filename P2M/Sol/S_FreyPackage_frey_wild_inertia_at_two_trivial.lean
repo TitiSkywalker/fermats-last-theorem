@@ -30,10 +30,6 @@ lemma lt_of_mul_lt_mul_right_pos {a b c : Γ} (h : a * c < b * c) : a < b := by
   rw [mul_comm a, mul_comm b] at h
   exact lt_of_mul_lt_mul_left h zero_le'
 
-lemma le_of_mul_le_mul_right_pos {a b c : Γ} (h : a * c ≤ b * c) (hc : 0 < c) : a ≤ b := by
-  rw [mul_comm a, mul_comm b] at h
-  exact le_of_mul_le_mul_left h hc
-
 end ValueGroup
 
 section Model

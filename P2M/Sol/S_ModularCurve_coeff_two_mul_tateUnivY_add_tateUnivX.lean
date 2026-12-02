@@ -13,58 +13,12 @@ abbrev R2 := MvPowerSeries (Fin 2) ℤ
 
 def wt (e : Fin 2 →₀ ℕ) : ℤ := (e 0 : ℤ) - (e 1 : ℤ)
 
-theorem wt_add (e e' : Fin 2 →₀ ℕ) : wt (e + e') = wt e + wt e' := by
-  simp only [wt, Finsupp.add_apply, Nat.cast_add]; ring
-
 theorem wt_single (i k : ℕ) : wt (Finsupp.single 0 i + Finsupp.single 1 k) = (i : ℤ) - k := by
   simp [wt, Finsupp.add_apply, Finsupp.single_apply]
 
 def D (f : R2) : R2 := fun e => wt e * MvPowerSeries.coeff e f
 
 theorem coeff_D (e : Fin 2 →₀ ℕ) (f : R2) : MvPowerSeries.coeff e (D f) = wt e * MvPowerSeries.coeff e f := rfl
-
-theorem D_add (f g : R2) : D (f + g) = D f + D g := by
-  ext e; simp only [coeff_D, map_add]; ring
-
-theorem D_zero : D 0 = 0 := by
-  ext e; simp [coeff_D]
-
-theorem D_mul (f g : R2) : D (f * g) = D f * g + f * D g := by
-  classical
-  ext e
-  simp only [coeff_D, map_add, MvPowerSeries.coeff_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun p hp => ?_
-  have hpe : p.1 + p.2 = e := Finset.HasAntidiagonal.mem_antidiagonal.mp hp
-  rw [← hpe, wt_add]
-  ring
-
-theorem D_natCast_mul (n : ℕ) (f : R2) : D ((n : R2) * f) = (n : R2) * D f := by
-  induction n with
-  | zero => simp [D_zero]
-  | succ m ih => rw [Nat.cast_succ, add_mul, one_mul, D_add, ih, add_mul, one_mul]
-
-theorem D_sq (f : R2) : D (f ^ 2) = 2 * f * D f := by rw [sq, D_mul]; ring
-theorem D_cube (f : R2) : D (f ^ 3) = 3 * f ^ 2 * D f := by rw [pow_succ, D_mul, D_sq]; ring
-
-theorem coeff_natCast_mul (n : ℕ) (e : Fin 2 →₀ ℕ) (g : R2) :
-    MvPowerSeries.coeff e ((n : R2) * g) = n * MvPowerSeries.coeff e g := by
-  induction n with
-  | zero => simp
-  | succ m ih => rw [Nat.cast_succ, add_mul, one_mul, map_add, ih]; push_cast; ring
-
-theorem D_tateUnivA4 : D tateUnivA4 = 0 := by
-  ext e
-  rw [coeff_D, tateUnivA4_apply, MvPowerSeries.coeff_zero]
-  by_cases h : e 0 = e 1
-  · rw [if_pos h]; simp [wt, h]
-  · rw [if_neg h, mul_zero]
-
-theorem D_tateUnivA6 : D tateUnivA6 = 0 := by
-  ext e
-  rw [coeff_D, tateUnivA6_apply, MvPowerSeries.coeff_zero]
-  by_cases h : e 0 = e 1
-  · rw [if_pos h]; simp [wt, h]
-  · rw [if_neg h, mul_zero]
 
 theorem two_mul_choose_two (d : ℕ) : (2 : ℤ) * (d.choose 2 : ℕ) = (d : ℤ) * ((d : ℤ) - 1) := by
   induction d with

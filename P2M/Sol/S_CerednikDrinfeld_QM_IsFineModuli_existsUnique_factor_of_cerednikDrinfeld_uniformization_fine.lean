@@ -92,9 +92,6 @@ theorem inl_toRingHom : (inl (𝒪 := 𝒪) (B := B) A₁ A₂).toRingHom = Alge
 theorem inr_toRingHom :
     (inr (𝒪 := 𝒪) (B := B) A₁ A₂).toRingHom = (Algebra.TensorProduct.includeRight : A₂ →ₐ[B] A₁ ⊗[B] A₂).toRingHom := rfl
 
-theorem inl_apply (a : A₁) : inl (𝒪 := 𝒪) (B := B) A₁ A₂ a = a ⊗ₜ 1 := rfl
-theorem inr_apply (a : A₂) : inr (𝒪 := 𝒪) (B := B) A₁ A₂ a = 1 ⊗ₜ a := rfl
-
 theorem inl_comp_eq_inr_comp :
     (inl (𝒪 := 𝒪) (B := B) A₁ A₂).comp (IsScalarTower.toAlgHom 𝒪 B A₁) =
       (inr (𝒪 := 𝒪) (B := B) A₁ A₂).comp (IsScalarTower.toAlgHom 𝒪 B A₂) := by

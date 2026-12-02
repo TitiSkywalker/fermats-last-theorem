@@ -100,14 +100,6 @@ theorem GradedModule.d_sq' (i : ℕ) :
       (Idx.img_face_subset n _ a')
       (Idx.img_face_subset n s b.succ)
 
-p2m_open_scoped "ProjSpaceCech.GradedModule" in
-
-theorem GradedModule.range_d_le_ker (i : ℕ) :
-    LinearMap.range (GradedModule.d D i)
-      ≤ LinearMap.ker (GradedModule.d D (i + 1)) := by
-  rintro _ ⟨f, rfl⟩
-  exact LinearMap.congr_fun (GradedModule.d_sq' D i) f
-
 end GradAltdSq
 
 end ProjSpaceCech

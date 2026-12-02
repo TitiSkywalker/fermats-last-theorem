@@ -55,12 +55,6 @@ noncomputable def ofCompHomEquiv
       show e (c • v) = c • e v
       rw [← hd]; exact e.map_smul d v }
 
-theorem ofCompHomEquiv_apply
-    (e : letI := Module.compHom V φ.toRingHom; letI := Module.compHom P φ.toRingHom
-         V ≃ₗ[A ⧸ J] P) (v : V) :
-    letI := Module.compHom V φ.toRingHom; letI := Module.compHom P φ.toRingHom
-    ofCompHomEquiv φ e v = e v := rfl
-
 theorem chartQuotEquiv_exists (hJI : J = I.map (algebraMap B A))
     (eS : (B ⧸ I) ⊗[B] ML ≃ₗ[B ⧸ I] V)
     (heSs : ∀ (s : A) (m : ML), eS ((1:B⧸I) ⊗ₜ[B] (s • m)) = φ (Ideal.Quotient.mk J s) • eS ((1:B⧸I) ⊗ₜ[B] m)) :

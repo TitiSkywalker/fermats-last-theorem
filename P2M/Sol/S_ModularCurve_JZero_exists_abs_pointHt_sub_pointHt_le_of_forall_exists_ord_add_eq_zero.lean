@@ -245,17 +245,6 @@ theorem evalVec_apply (hr : 0 < r) (s : Fin r → F) (v : Place (AlgebraicClosur
   rw [evalVec]
   simp only [dif_pos hr]
 
-theorem evalVec_pivot (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
-    (v : Place (AlgebraicClosure ℚ) F) : evalVec s v (pivotIndex s v hr) = 1 := by
-  rw [evalVec_apply hr, mul_inv_cancel₀ (hs _), Place.evalAt_one]
-
-theorem evalVec_ne_zero (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
-    (v : Place (AlgebraicClosure ℚ) F) : evalVec s v ≠ 0 := by
-  intro h
-  have := congrFun h (pivotIndex s v hr)
-  rw [evalVec_pivot hr s hs v] at this
-  exact one_ne_zero this
-
 theorem ratio_pivot_mem (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
     (v : Place (AlgebraicClosure ℚ) F) (i : Fin r) :
     s i * (s (pivotIndex s v hr))⁻¹ ∈ v.toValuationSubring :=
@@ -299,32 +288,6 @@ theorem absLogHeight_smul {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure 
   all_goals first
     | exact fun h0 => hc (by simpa using congrArg Subtype.val h0)
     | (funext i; apply Subtype.ext; simp [Pi.smul_apply, smul_eq_mul])
-
-theorem absLogHeight_mul_eq_add {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ]
-    (x : ι → AlgebraicClosure ℚ) (y : κ → AlgebraicClosure ℚ) (hx : x ≠ 0) (hy : y ≠ 0)
-    (e : μ ≃ ι × κ) :
-    absLogHeight (fun m => x (e m).1 * y (e m).2) = absLogHeight x + absLogHeight y := by
-  set E' : IntermediateField ℚ (AlgebraicClosure ℚ) :=
-    IntermediateField.adjoin ℚ (Set.range x ∪ Set.range y) with hE'
-  haveI : FiniteDimensional ℚ E' :=
-    IntermediateField.finiteDimensional_adjoin fun z _ =>
-      ((AlgebraicClosure.isAlgebraic ℚ).isAlgebraic z).isIntegral
-  have hxE : ∀ i, x i ∈ E' := fun i => IntermediateField.subset_adjoin ℚ _ (Or.inl ⟨i, rfl⟩)
-  have hyE : ∀ j, y j ∈ E' := fun j => IntermediateField.subset_adjoin ℚ _ (Or.inr ⟨j, rfl⟩)
-  have hpE : ∀ m, x (e m).1 * y (e m).2 ∈ E' := fun m => mul_mem (hxE _) (hyE _)
-  rw [absLogHeight_eq_of_mem _ E' hpE, absLogHeight_eq_of_mem x E' hxE, absLogHeight_eq_of_mem y E' hyE,
-    ← mul_add]
-  congr 1
-  have hx' : (fun i => (⟨x i, hxE i⟩ : E')) ≠ 0 := by
-    intro h; apply hx; funext i; simpa using congrArg Subtype.val (congrFun h i)
-  have hy' : (fun j => (⟨y j, hyE j⟩ : E')) ≠ 0 := by
-    intro h; apply hy; funext j; simpa using congrArg Subtype.val (congrFun h j)
-  have hfun : (fun m => (⟨x (e m).1 * y (e m).2, hpE m⟩ : E'))
-      = (fun q : ι × κ => (⟨x q.1, hxE q.1⟩ : E') * (⟨y q.2, hyE q.2⟩ : E')) ∘ e := by
-    funext m
-    apply Subtype.ext
-    rfl
-  rw [hfun, Height.logHeight_comp_equiv e, Height.logHeight_fun_mul_eq hx' hy']
 
 end AbsHeight
 
@@ -408,26 +371,11 @@ theorem absLogHeight_linear_le {ι κ : Type} [Fintype ι] [Fintype κ] [Nonempt
           + (Module.finrank ℚ E' : ℝ)⁻¹ * Height.logHeight (fun i => (⟨x i, hxE i⟩ : E')) := by
         field_simp
 
-theorem absLogHeight_nonneg {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure ℚ) : 0 ≤ absLogHeight x := by
-  haveI := finiteDimensional_adjoin_range x
-  unfold absLogHeight
-  exact mul_nonneg (inv_nonneg.mpr (Nat.cast_nonneg _)) (Height.logHeight_nonneg _)
-
 end Linear
 
 end P2MBpf
 
 end
-
-theorem P2MBpf.mulHeightBound_nonneg {K : Type*} [Field K] [Height.AdmissibleAbsValues K] {ι ι' : Type*}
-    (p : ι' → MvPolynomial ι K) : 0 ≤ Height.mulHeightBound p := by
-  rw [Height.mulHeightBound_eq]
-  refine mul_nonneg (Multiset.prod_nonneg fun a ha => ?_) (finprod_nonneg fun v => ?_)
-  · obtain ⟨v, -, rfl⟩ := Multiset.mem_map.mp ha
-    exact Real.iSup_nonneg fun j => by
-      rw [MvPolynomial.sum_def]
-      exact Finset.sum_nonneg fun s _ => apply_nonneg v _
-  · exact Real.iSup_nonneg fun j => le_trans zero_le_one (le_max_right _ _)
 
 namespace P2MBpf
 

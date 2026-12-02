@@ -32,47 +32,6 @@ noncomputable def toPadicInt (p : ℕ) [Fact p.Prime] : GaloisRep.ratLocalizedAt
 @[scoped simp] theorem coe_toPadicInt (p : ℕ) [Fact p.Prime] (r : GaloisRep.ratLocalizedAt p) :
     ((toPadicInt p r : ℤ_[p]) : ℚ_[p]) = algebraMap ℚ ℚ_[p] (r : ℚ) := rfl
 
-theorem exists_padicEmbedding_eq_of_isAlgebraic (p : ℕ) [Fact p.Prime] {x : PadicAlgCl p}
-    (hx : IsAlgebraic ℚ x) : ∃ y : AlgebraicClosure ℚ, padicEmbedding p y = x := by
-  have hint : IsIntegral ℚ x := hx.isIntegral
-  set f : Polynomial ℚ := minpoly ℚ x with hf
-  have hf0 : f ≠ 0 := minpoly.ne_zero hint
-
-  set g : Polynomial (AlgebraicClosure ℚ) := f.map (algebraMap ℚ (AlgebraicClosure ℚ)) with hg
-  have hsplit : g.Splits := IsAlgClosed.splits g
-  have hroots := hsplit.roots_map (padicEmbedding p).toRingHom
-  have hgmap : g.map (padicEmbedding p).toRingHom = f.map (algebraMap ℚ (PadicAlgCl p)) := by
-    rw [hg, Polynomial.map_map]
-    congr 1
-    ext q
-    simp
-  have hmem : x ∈ (g.map (padicEmbedding p).toRingHom).roots := by
-    rw [hgmap, Polynomial.mem_roots (Polynomial.map_ne_zero hf0), Polynomial.IsRoot.def,
-      Polynomial.eval_map, ← Polynomial.aeval_def, hf, minpoly.aeval]
-  rw [hroots, Multiset.mem_map] at hmem
-  obtain ⟨y, -, hy⟩ := hmem
-  exact ⟨y, hy⟩
-
-theorem exists_padicEmbedding_comp_eq (p : ℕ) [Fact p.Prime] {R : Type*} [CommRing R] [Algebra ℚ R]
-    [Algebra.IsAlgebraic ℚ R] (φ : R →ₐ[ℚ] PadicAlgCl p) :
-    ∃ ψ : R →ₐ[ℚ] AlgebraicClosure ℚ, (padicEmbedding p).comp ψ = φ := by
-
-  have key : ∀ r : R, ∃ y : AlgebraicClosure ℚ, padicEmbedding p y = φ r := fun r =>
-    exists_padicEmbedding_eq_of_isAlgebraic p ((Algebra.IsAlgebraic.isAlgebraic r).algHom φ)
-  choose ψ₀ hψ₀ using key
-  have hinj := (padicEmbedding p).injective
-  refine ⟨{ toFun := ψ₀, map_one' := ?_, map_mul' := ?_, map_zero' := ?_, map_add' := ?_,
-            commutes' := ?_ }, ?_⟩
-  · apply hinj; show padicEmbedding p _ = padicEmbedding p _; rw [hψ₀, map_one, map_one]
-  · intro a b; apply hinj; show padicEmbedding p _ = padicEmbedding p _
-    rw [hψ₀, map_mul, map_mul, hψ₀, hψ₀]
-  · apply hinj; show padicEmbedding p _ = padicEmbedding p _; rw [hψ₀, map_zero, map_zero]
-  · intro a b; apply hinj; show padicEmbedding p _ = padicEmbedding p _
-    rw [hψ₀, map_add, map_add, hψ₀, hψ₀]
-  · intro q; apply hinj; show padicEmbedding p _ = padicEmbedding p _
-    rw [hψ₀, AlgHom.commutes, AlgHom.commutes]
-  · ext r; exact hψ₀ r
-
 open scoped TensorProduct
 
 section points
@@ -98,14 +57,6 @@ scoped instance tower : @IsScalarTower (GaloisRep.ratLocalizedAt p) ℤ_[p] (Pad
   intro r z x
   rw [Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, map_mul, mul_assoc,
     show (algebraMap (GaloisRep.ratLocalizedAt p) ℤ_[p]) r = toPadicInt p r from rfl, algebraMap_toPadicInt]
-
-theorem padicEmbedding_algebraMap (r : GaloisRep.ratLocalizedAt p) :
-    padicEmbedding p (algebraMap (GaloisRep.ratLocalizedAt p) (AlgebraicClosure ℚ) r)
-      = algebraMap (GaloisRep.ratLocalizedAt p) (PadicAlgCl p) r := by
-  have h1 : algebraMap (GaloisRep.ratLocalizedAt p) (AlgebraicClosure ℚ) r
-      = algebraMap ℚ (AlgebraicClosure ℚ) (r : ℚ) := rfl
-  have h2 : algebraMap (GaloisRep.ratLocalizedAt p) (PadicAlgCl p) r = algebraMap ℚ (PadicAlgCl p) (r : ℚ) := rfl
-  rw [h1, h2, AlgHom.commutes]
 
 variable (H : Type) [CommRing H] [HopfAlgebra (GaloisRep.ratLocalizedAt p) H]
   [Module.Finite (GaloisRep.ratLocalizedAt p) H]

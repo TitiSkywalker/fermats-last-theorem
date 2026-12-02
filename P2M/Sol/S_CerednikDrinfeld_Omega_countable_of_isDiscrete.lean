@@ -13,10 +13,6 @@ namespace Law3R2
 variable {K₀ : Type} [Field K₀] {K : Type} [Field K] [Algebra K₀ K]
   {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
 
-theorem v_sub_le (ϖ : PseudoUniformizer K₀ K) (n : ℕ) {x y : K} (hx : x ∈ affinoid ϖ n) (hy : y ∈ affinoid ϖ n) :
-    Valued.v (x - y) ≤ (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ n :=
-  (Valuation.map_sub _ x y).trans (max_le ((mem_affinoid_iff' ϖ n x).1 hx).1 ((mem_affinoid_iff' ϖ n y).1 hy).1)
-
 theorem exists_normalised (g₀ : GL (Fin 2) K₀) :
     ∃ g : GL (Fin 2) K₀, Matrix.ProjGenLinGroup.mk g = Matrix.ProjGenLinGroup.mk g₀ ∧
       (∀ i j : Fin 2, Valued.v (algebraMap K₀ K (g i j)) ≤ 1) ∧

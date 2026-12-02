@@ -339,13 +339,6 @@ def toFin2 (e : ℕ × ℕ) : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm 
 
 @[scoped simp] theorem toFin2_apply_one (e : ℕ × ℕ) : toFin2 e 1 = e.2 := by simp [toFin2]
 
-theorem toFin2_injective : Function.Injective toFin2 := by
-  intro x y h
-  have h0 := DFunLike.congr_fun h 0
-  have h1 := DFunLike.congr_fun h 1
-  simp only [toFin2_apply_zero, toFin2_apply_one] at h0 h1
-  exact Prod.ext h0 h1
-
 theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
   ext i
   fin_cases i
@@ -540,11 +533,6 @@ theorem coeff_tateIota (f : MvPowerSeries (Fin 2) ℤ) (J : ℕ) (m : ℤ) :
     (PowerSeries.coeff J (tateIota f)).coeff m =
       if 0 ≤ m + J then MvPowerSeries.coeff (toFin2 ((m + J).toNat, J)) f else 0 := by
   rw [tateIota_apply, coeff_tateIotaFun, coeff_tateIotaFiber]
-
-theorem coeff_tateIota_natCast (f : MvPowerSeries (Fin 2) ℤ) (J n : ℕ) :
-    (PowerSeries.coeff J (tateIota f)).coeff (n : ℤ) =
-      MvPowerSeries.coeff (toFin2 (n + J, J)) f := by
-  rw [coeff_tateIota, if_pos (by omega), show ((n : ℤ) + J).toNat = n + J from by omega]
 
 section AlocA1
 
@@ -1255,14 +1243,6 @@ theorem tateRatEval_coeff_ratW_of_pos (J : ℕ) (hJ : 0 < J) :
   rw [coeff_ratW_of_pos J hJ, map_sum]
   simp only [map_mul, map_add, map_pow, map_intCast, tateRatEval_ratU, tateRatEval_ratUInv]
 
-theorem tateRatEval_coeff_ratA4 (J : ℕ) :
-    tateRatEval K c hc0 hc1 (PowerSeries.coeff J ratA4) = ((PowerSeries.coeff J tateA4 : ℤ) : K) := by
-  rw [ratA4, PowerSeries.coeff_map, Int.coe_castRingHom, map_intCast]
-
-theorem tateRatEval_coeff_ratA6 (J : ℕ) :
-    tateRatEval K c hc0 hc1 (PowerSeries.coeff J ratA6) = ((PowerSeries.coeff J tateA6 : ℤ) : K) := by
-  rw [ratA6, PowerSeries.coeff_map, Int.coe_castRingHom, map_intCast]
-
 end AlocA7
 
 section ToricTransport
@@ -1409,14 +1389,6 @@ theorem toricHomOf_map_intCast (ev : A →+* K) (g : PowerSeries ℤ) :
   rw [PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_map,
     show ev ((Int.castRingHom A) (PowerSeries.coeff n g)) =
       (ev.comp (Int.castRingHom A)) (PowerSeries.coeff n g) from rfl, hcomp]
-
-theorem toricHomOf_tateA4 (ev : A →+* K) :
-    toricHomOf K p ev (PowerSeries.map (Int.castRingHom A) tateA4) = (tateBase K p).a₄ :=
-  (toricHomOf_map_intCast K p ev tateA4).trans rfl
-
-theorem toricHomOf_tateA6 (ev : A →+* K) :
-    toricHomOf K p ev (PowerSeries.map (Int.castRingHom A) tateA6) = (tateBase K p).a₆ :=
-  (toricHomOf_map_intCast K p ev tateA6).trans rfl
 
 theorem toricCurve_map_eq (ev : A →+* K) (S4 S6 : PowerSeries A)
     (hA4 : toricHomOf K p ev S4 = (tateBase K p).a₄)

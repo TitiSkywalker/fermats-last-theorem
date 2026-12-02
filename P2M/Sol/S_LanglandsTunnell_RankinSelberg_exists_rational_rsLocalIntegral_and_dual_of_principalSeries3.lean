@@ -65,9 +65,6 @@ theorem IsLaur.zero : IsLaur q (fun _ => 0) := ⟨0, 0, fun s => by simp⟩
 
 theorem IsLaur.const (c : ℂ) : IsLaur q (fun _ => c) := ⟨0, Polynomial.C c, fun s => by simp⟩
 
-theorem IsLaur.monomial (k : ℤ) : IsLaur q (fun s => q ^ ((k : ℂ) * s)) :=
-  ⟨k, 1, fun s => by simp⟩
-
 theorem IsLaur.smul {f : ℂ → ℂ} (c : ℂ) (hf : IsLaur q f) : IsLaur q (fun s => c * f s) := by
   obtain ⟨m, P, hP⟩ := hf
   refine ⟨m, Polynomial.C c * P, fun s => ?_⟩
@@ -81,10 +78,6 @@ theorem IsLaur.mul (hq : q ≠ 0) {f g : ℂ → ℂ} (hf : IsLaur q f) (hg : Is
   refine ⟨m + n, P * R, fun s => ?_⟩
   beta_reduce
   rw [hP s, hR s, Polynomial.eval_mul, Int.cast_add, add_mul, Complex.cpow_add _ _ hq]; ring
-
-theorem IsLaur.shift (hq : q ≠ 0) {f : ℂ → ℂ} (k : ℤ) (hf : IsLaur q f) :
-    IsLaur q (fun s => q ^ ((k : ℂ) * s) * f s) :=
-  IsLaur.mul hq (IsLaur.monomial k) hf
 
 theorem laur_recentre (hq : q ≠ 0) (m' m : ℤ) (hle : m' ≤ m) (P : Polynomial ℂ) (s : ℂ) :
     q ^ ((m' : ℂ) * s) * P.eval (q ^ (-s)) =
@@ -122,28 +115,6 @@ theorem IsLaur.prod (hq : q ≠ 0) {ι : Type} (S : Finset ι) (f : ι → ℂ �
   | insert a S ha ih =>
     refine IsLaur.congr (fun s => Finset.prod_insert ha) ?_
     exact IsLaur.mul hq (hf a (Finset.mem_insert_self a S)) (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
-
-theorem IsLaur.reflect (hq : q ≠ 0) {f : ℂ → ℂ} (hf : IsLaur q f) : IsLaur q (fun s => f (-s)) := by
-  obtain ⟨m, P, hP⟩ := hf
-  refine ⟨P.natDegree - m, P.reverse, fun s => ?_⟩
-  beta_reduce
-  rw [hP (-s), neg_neg]
-  have hx : q ^ s ≠ 0 := cpow_ne_zero' hq _
-  letI : Invertible (q ^ s) := invertibleOfNonzero hx
-  have hrev : P.reverse.eval (q ^ (-s)) * (q ^ s) ^ P.natDegree = P.eval (q ^ s) := by
-    have h1 := Polynomial.eval₂_reverse_mul_pow (RingHom.id ℂ) (q ^ s) P
-    rw [invOf_eq_inv, ← Complex.cpow_neg] at h1
-    exact h1
-  rw [← hrev, ← Complex.cpow_nat_mul, Int.cast_sub, Int.cast_natCast, sub_mul, Complex.cpow_sub _ _ hq,
-    show (m : ℂ) * -s = -((m : ℂ) * s) by ring, show q ^ (-((m : ℂ) * s)) = (q ^ ((m : ℂ) * s))⁻¹ from Complex.cpow_neg _ _]
-  have h2 : q ^ ((m : ℂ) * s) ≠ 0 := cpow_ne_zero' hq _
-  field_simp
-
-theorem IsLaur.rational {f g : ℂ → ℂ} (σ : ℝ) (hfg : ∀ s : ℂ, σ < s.re → g s = f s) (hf : IsLaur q f) :
-    ∃ (P Q : Polynomial ℂ) (m : ℤ), Q ≠ 0 ∧
-      ∀ s : ℂ, σ < s.re → g s * Q.eval (q ^ (-s)) = q ^ ((m : ℂ) * s) * P.eval (q ^ (-s)) := by
-  obtain ⟨m, P, hP⟩ := hf
-  exact ⟨P, 1, m, one_ne_zero, fun s hs => by rw [hfg s hs, hP s, Polynomial.eval_one, mul_one]⟩
 
 section PS
 

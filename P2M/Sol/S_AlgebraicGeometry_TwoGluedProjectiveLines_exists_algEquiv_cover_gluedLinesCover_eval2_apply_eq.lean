@@ -660,13 +660,6 @@ theorem pt_placeOfPoint_mem_of_coe_eq_compl_zero {W : M.C.Opens}
   rw [hW, Set.mem_compl_singleton_iff]
   exact fun h => hc (RationalFunctionField.placeOfPoint_injective k (pt_injective k M h))
 
-theorem pt_placeInfty_mem_of_coe_eq_compl_zero {W : M.C.Opens}
-    (hW : ((W : Set M.C)) = {pt k M (RationalFunctionField.placeOfPoint k 0)}ᶜ) :
-    pt k M (RationalFunctionField.placeInfty k) ∈ W := by
-  change pt k M _ ∈ (W : Set M.C)
-  rw [hW, Set.mem_compl_singleton_iff]
-  exact fun h => placeOfPoint_ne_placeInfty' k 0 (pt_injective k M h).symm
-
 end places
 
 end AlgebraicGeometry.TwoGluedProjectiveLines.S1a

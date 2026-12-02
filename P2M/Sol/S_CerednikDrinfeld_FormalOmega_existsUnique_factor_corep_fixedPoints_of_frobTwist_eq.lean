@@ -93,16 +93,6 @@ theorem mapInf_comp_psiInf (φ : C →ₐ[𝒪] C') (hφ : ∀ e : E, φ (algebr
   show mapInf 𝒪 E Onr C C' φ hφ (1 ⊗ₜ x) = 1 ⊗ₜ x
   rw [mapInf_tmul, map_one]
 
-theorem mapInf_comp_sig (FrS : Onr ≃ₐ[E] Onr) (φ : C →ₐ[𝒪] C') (hφ : ∀ e : E, φ (algebraMap E C e) = algebraMap E C' e) :
-    (mapInf 𝒪 E Onr C C' φ hφ).comp (sig 𝒪 E Onr C FrS) = (sig 𝒪 E Onr C' FrS).comp (mapInf 𝒪 E Onr C C' φ hφ) := by
-  apply AlgHom.ext; intro z
-  induction z using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul c x =>
-    show mapInf 𝒪 E Onr C C' φ hφ (sig 𝒪 E Onr C FrS (c ⊗ₜ x)) = sig 𝒪 E Onr C' FrS (mapInf 𝒪 E Onr C C' φ hφ (c ⊗ₜ x))
-    rw [sig_tmul, mapInf_tmul, mapInf_tmul, sig_tmul]
-  | add a b ha hb => simp only [map_add, ha, hb]
-
 theorem incl_algebraMap_eq (e : E) : incl 𝒪 E Onr C (algebraMap E C e) = psiInf 𝒪 E Onr C (algebraMap E Onr e) := by
   rw [incl_apply, psiInf_apply, Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul,
     TensorProduct.tmul_smul]

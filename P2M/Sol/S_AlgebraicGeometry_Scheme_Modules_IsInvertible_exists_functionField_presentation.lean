@@ -103,9 +103,6 @@ theorem mem_inW {U : X.Opens} {x : X} (hxW : x ∈ W) (hxU : x ∈ U) : x ∈ in
 theorem preimage_mono_of_le {U U' : X.Opens} (h : U' ≤ U) : W.ι ⁻¹ᵁ U' ≤ W.ι ⁻¹ᵁ U :=
   W.ι.preimage_mono h
 
-theorem inW_mono {U U' : X.Opens} (h : U' ≤ U) : inW W U' ≤ inW W U :=
-  W.ι.image_mono (preimage_mono_of_le W h)
-
 end InW
 
 section Generic

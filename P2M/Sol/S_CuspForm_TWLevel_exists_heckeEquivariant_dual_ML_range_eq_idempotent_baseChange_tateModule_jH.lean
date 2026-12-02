@@ -137,12 +137,6 @@ theorem tr_algebraMap (c : 𝒪) :
     tr Vp Φ hs hi (algebraMap 𝒪 (Module.End 𝒪 V) c) = algebraMap 𝒪 (Module.End 𝒪 W) c := by
   rw [Algebra.algebraMap_eq_smul_one, Algebra.algebraMap_eq_smul_one, tr_smul, tr_one]
 
-theorem tr_eq_zero_of_forall (a : Module.End 𝒪 V) (ha : ∀ v ∈ Vp, a v = 0) :
-    tr Vp Φ hs hi a = 0 := by
-  symm
-  refine eq_tr_of_adjoint Vp Φ hs hi _ _ fun v hv => ?_
-  rw [ha v hv, map_zero, LinearMap.comp_zero]
-
 theorem tr_comm (a a' : Module.End 𝒪 V) (ha : ∀ v ∈ Vp, a v ∈ Vp) (ha' : ∀ v ∈ Vp, a' v ∈ Vp)
     (h : a * a' = a' * a) :
     tr Vp Φ hs hi a * tr Vp Φ hs hi a' = tr Vp Φ hs hi a' * tr Vp Φ hs hi a := by
@@ -247,26 +241,6 @@ theorem Theta1_comp (a' : Module.End 𝒪 V) (h : a' * a = a * a') (ha' : ∀ v 
 include ha2 haVp in
 theorem tr_idem : tr Vp Φ hs hi a * tr Vp Φ hs hi a = tr Vp Φ hs hi a := by
   rw [← tr_mul Vp Φ hs hi a a (fun v _ => haVp v), ha2]
-
-omit [Module.Finite 𝒪 W] [Module.Free 𝒪 W] in
-
-theorem aeval_stable {G : Type*} (op : G → Module.End 𝒪 V) (hstab : ∀ g, ∀ v ∈ Vp, op g v ∈ Vp)
-    (ev : MvPolynomial G 𝒪 →ₐ[𝒪] Module.End 𝒪 V) (hev : ∀ g, ev (MvPolynomial.X g) = op g)
-    (P : MvPolynomial G 𝒪) : ∀ v ∈ Vp, ev P v ∈ Vp := by
-  induction P using MvPolynomial.induction_on with
-  | C c =>
-    intro v hv
-    have hC : ev (MvPolynomial.C c) = algebraMap 𝒪 _ c := ev.commutes c
-    rw [hC, Module.algebraMap_end_apply]
-    exact Vp.smul_mem c hv
-  | add P Q hP hQ =>
-    intro v hv
-    rw [map_add, LinearMap.add_apply]
-    exact Vp.add_mem (hP v hv) (hQ v hv)
-  | mul_X P g hP =>
-    intro v hv
-    rw [map_mul, hev, Module.End.mul_apply]
-    exact hP _ (hstab g v hv)
 
 theorem tr_aeval_comm {G : Type*} (op : G → Module.End 𝒪 V) (hstab : ∀ g, ∀ v ∈ Vp, op g v ∈ Vp)
     (ev : MvPolynomial G 𝒪 →ₐ[𝒪] Module.End 𝒪 V) (hev : ∀ g, ev (MvPolynomial.X g) = op g)

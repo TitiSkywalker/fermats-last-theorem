@@ -26,8 +26,6 @@ theorem coeff_rho (p : ℕ) (f : MvPowerSeries σ 𝓞) (m : σ →₀ ℕ) :
   rw [Finsupp.prod, Finset.prod_pow_eq_pow_sum, Finsupp.degree]
   rfl
 
-theorem rho_natCast (p n : ℕ) : rho (σ := σ) (𝓞 := 𝓞) p (n : MvPowerSeries σ 𝓞) = n := map_natCast _ n
-
 theorem rho_eq_subst (p : ℕ) (f : MvPowerSeries σ 𝓞) :
     rho p f = subst ((fun _ : σ => (p : 𝓞)) • (X : σ → MvPowerSeries σ 𝓞)) f :=
   rescale_eq_subst _ f
@@ -55,18 +53,6 @@ theorem coeff_eq_zero_of_coeff_rho {p : ℕ} (hp : (p : 𝓞) ∈ nonZeroDivisor
     {m : σ →₀ ℕ} (h : coeff m (rho p f) = 0) : coeff m f = 0 := by
   rw [coeff_rho] at h
   exact (mem_nonZeroDivisors_iff.1 (pow_mem hp m.degree)).1 _ h
-
-theorem subst_zero_family {τ : Type*} (f : MvPowerSeries σ 𝓞) :
-    subst (fun _ : σ => (0 : MvPowerSeries τ 𝓞)) f = C (constantCoeff f) := by
-  classical
-  ext e
-  rw [coeff_subst HasSubst.zero, finsum_eq_single _ (0 : σ →₀ ℕ)]
-  · rw [Finsupp.prod_zero_index, coeff_zero_eq_constantCoeff, smul_eq_mul, coeff_one, coeff_C]
-    split_ifs <;> simp
-  · intro d hd
-    obtain ⟨s, hs⟩ := Finsupp.support_nonempty_iff.2 hd
-    rw [Finsupp.prod, Finset.prod_eq_zero hs (by rw [zero_pow (Finsupp.mem_support_iff.1 hs)]),
-      map_zero, smul_zero]
 
 end Rescale
 

@@ -94,13 +94,6 @@ theorem lin_comm (p r : L) :
   rw [Matrix.mul_add, Matrix.add_mul, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one, Matrix.one_mul,
     Matrix.mul_smul, Matrix.smul_mul]
 
-theorem companion_sq :
-    traceDetCompanion t d * traceDetCompanion t d
-      = t • traceDetCompanion t d - d • (1 : Matrix (Fin 2) (Fin 2) L) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, traceDetCompanion] <;> ring
-
 theorem det_lin (p r : L) :
     (p • (1 : Matrix (Fin 2) (Fin 2) L) + r • traceDetCompanion t d).det = p ^ 2 + p * r * t + r ^ 2 * d := by
   simp [Matrix.det_fin_two, traceDetCompanion]; ring
@@ -253,9 +246,6 @@ theorem j_injective : Function.Injective (j t d) := by
   intro z z' h
   apply Units.ext; apply Subtype.ext
   exact congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L)) h
-
-theorem coe_j_mem (z : (Z t d)ˣ) : ((j t d z : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) ∈ Z t d :=
-  (z : Z t d).2
 
 noncomputable def liftUnit (δ : GL (Fin 2) L) (h : (δ : Matrix (Fin 2) (Fin 2) L) ∈ Z t d) : (Z t d)ˣ where
   val := ⟨δ, h⟩

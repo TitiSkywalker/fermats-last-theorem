@@ -396,9 +396,6 @@ theorem eq_image_div_of_eq_image {c₁ c₂ : ℚ} (hc₂ : c₂ ≠ 0) {T J Ix 
   refine Set.image_congr fun y _ => ?_
   rw [← mul_assoc, ← QuaternionAlgebra.coe_mul, div_eq_inv_mul]
 
-theorem star_image_star_image (S : Set ℍ[ℚ, a, b]) : star '' (star '' S) = S := by
-  rw [Set.image_image]; simp
-
 theorem star_image_inter (S T : Set ℍ[ℚ, a, b]) : star '' (S ∩ T) = star '' S ∩ star '' T :=
   Set.image_inter star_injective
 
@@ -482,10 +479,6 @@ def jointKer (X₀ : WeierstrassCurve κ) (L : Ideal ↥(rationalEndSubring κ X
   zero_mem' := fun l _ => map_zero _
   add_mem' := fun {P Q} hP hQ l hl => by rw [map_add, hP l hl, hQ l hl, add_zero]
   neg_mem' := fun {P} hP l hl => by rw [map_neg, hP l hl, neg_zero]
-
-theorem mem_jointKer_iff (X₀ : WeierstrassCurve κ) (L : Ideal ↥(rationalEndSubring κ X₀)) (P : Pt X₀) :
-    P ∈ jointKer X₀ L ↔ ∀ l ∈ L, (l : AddMonoid.End (Pt X₀)) P = 0 :=
-  Iff.rfl
 
 variable {a b : ℚ}
 

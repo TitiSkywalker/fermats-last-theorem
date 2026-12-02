@@ -38,8 +38,6 @@ scoped instance : OrderBot (NilpIdeal I) where
 
 scoped instance : Nonempty (NilpIdeal I) := ⟨⊥⟩
 
-theorem coe_le_coe {J K : NilpIdeal I} : J.1 ≤ K.1 ↔ J ≤ K := Iff.rfl
-
 variable (I)
 
 @[reducible] noncomputable def diagram : (NilpIdeal I)ᵒᵖ ⥤ Scheme.{u} where

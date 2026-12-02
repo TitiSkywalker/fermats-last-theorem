@@ -19,15 +19,6 @@ theorem unitsMap_eq_one_iff_of_eq {M a b : ℕ} (hab : a = b) (h1 : a ∣ M) (h2
     ZMod.unitsMap h1 u = 1 ↔ ZMod.unitsMap h2 u = 1 := by
   subst hab; rfl
 
-theorem coe_diamondLinH_diamondLinH {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (k : ℤ) (d e : (ZMod M)ˣ)
-    (X : CuspForm (CohCarrier.GammaH M H) k) :
-    ⇑(CuspForm.diamondLinH k e (CuspForm.diamondLinH k d X)) = ⇑(CuspForm.diamondLinH k (d * e) X) := by
-  have hD := CuspForm.stableD M H k
-  rw [CuspForm.coe_diamondLinH_apply k hD e, CuspForm.coe_diamondLinH_apply k hD d, ← SlashAction.slash_mul,
-    ← map_mul, CuspForm.coe_diamondLinH_eq_slash k hD (d * e) (CuspForm.gammaLift M d * CuspForm.gammaLift M e)
-      (by rw [map_mul, CuspForm.gamma0Units_gammaLift, CuspForm.gamma0Units_gammaLift]) X]
-  rfl
-
 theorem exists_unit_crt (M : ℕ) [NeZero M] (p : ℕ) [Fact p.Prime] (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
     (c : (ZMod p)ˣ) (e : (ZMod (M / p))ˣ) :
     ∃ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = e ∧ ZMod.castHom hpM (ZMod p) (u : ZMod M) = c := by

@@ -85,13 +85,6 @@ def qEuler : Derivation R (LaurentSeries R) (LaurentSeries R) where
 @[simp] theorem qEuler_coeff (x : LaurentSeries R) (n : ℤ) :
     (qEuler R x).coeff n = (n : R) * x.coeff n := rfl
 
-theorem qEuler_single (n : ℤ) (r : R) :
-    qEuler R (single n r) = single n ((n : R) * r) := by
-  ext m
-  by_cases h : m = n
-  · subst h; simp
-  · simp [coeff_single_of_ne h]
-
 end Euler
 
 section Shortcuts
@@ -147,11 +140,6 @@ def heckeDiffAlong :
       Ω[laurentBaseChange L (modularFunctionFieldFull N)⁄L] :=
   Differential.correspondence (heckeBetaBar L N ℓ) (heckeAlphaBar L N ℓ)
 
-theorem heckeDiffAlong_apply (ω : Ω[laurentBaseChange L (modularFunctionFieldFull N)⁄L]) :
-    heckeDiffAlong L N ℓ ω =
-      Differential.traceAlong (heckeBetaBar L N ℓ) (Differential.pullbackAlong (heckeAlphaBar L N ℓ) ω) :=
-  rfl
-
 end Hecke
 
 section Bar
@@ -164,12 +152,6 @@ def heckeDiffBar (ℓ : Nat.Primes) :
     Module.End (AlgebraicClosure ℚ) Ω[modularFunctionFieldBar N⁄AlgebraicClosure ℚ] :=
   haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
   heckeDiffAlong (AlgebraicClosure ℚ) N ℓ
-
-theorem heckeDiffBar_eq (ℓ : Nat.Primes) :
-    heckeDiffBar N ℓ = (haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩;
-      Differential.correspondence (heckeBetaBar (AlgebraicClosure ℚ) N ℓ)
-        (heckeAlphaBar (AlgebraicClosure ℚ) N ℓ)) :=
-  rfl
 
 abbrev diffQExpBar : Ω[modularFunctionFieldBar N⁄AlgebraicClosure ℚ] →ₗ[modularFunctionFieldBar N]
     LaurentSeries (AlgebraicClosure ℚ) :=

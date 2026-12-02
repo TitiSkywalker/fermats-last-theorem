@@ -200,19 +200,6 @@ theorem IsArchSmoothAtComplex.archDelBarAt {w : InfinitePlace F} {hw : w.IsCompl
   unfold AutomorphicForm.archDelBarAt
   exact ((hφ.archDerivAtComplex _).add ((hφ.archDerivAtComplex _).smul _)).smul _
 
-theorem IsArchSmoothAtComplex.archCasimirAtComplex {w : InfinitePlace F} {hw : w.IsComplex} {φ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hφ : IsArchSmoothAtComplex hw φ) : IsArchSmoothAtComplex hw (archCasimirAtComplex hw φ) := by
-  unfold AutomorphicForm.archCasimirAtComplex
-  exact (((((hφ.archDelAt .H).archDelAt .H).smul _).sub ((hφ.archDelAt .H).smul _)).add
-    ((hφ.archDelAt .Fm).archDelAt .E)).neg
-
-theorem IsArchSmoothAtComplex.archCasimirBarAtComplex {w : InfinitePlace F} {hw : w.IsComplex}
-    {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) :
-    IsArchSmoothAtComplex hw (archCasimirBarAtComplex hw φ) := by
-  unfold AutomorphicForm.archCasimirBarAtComplex
-  exact (((((hφ.archDelBarAt .H).archDelBarAt .H).smul _).sub ((hφ.archDelBarAt .H).smul _)).add
-    ((hφ.archDelBarAt .Fm).archDelBarAt .E)).neg
-
 theorem archComplexGLAt_mul_comm_of_glArch_eq_one {w : InfinitePlace F} (hw : w.IsComplex) (m : GL (Fin 2) ℂ)
     {k : AdelicGL2 (𝓞 F) F} (hk : AdelicLevel.glArch (𝓞 F) F k = 1) :
     archComplexGLAt hw m * k = k * archComplexGLAt hw m := by
@@ -315,41 +302,11 @@ theorem archComplexGLAt_glEquivOfRingEquiv {w : InfinitePlace F} (hw : w.IsCompl
   rw [glEquivOfRingEquiv_apply_entry, glEquivOfRingEquiv_apply_entry]
   exact (ringEquivComplexOfIsComplex hw).symm_apply_apply _
 
-def archComplexProjAt {w : InfinitePlace F} (hw : w.IsComplex) : AdelicGL2 (𝓞 F) F →* GL (Fin 2) ℂ :=
-  (glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw)).toMonoidHom.comp
-    ((AdelicLevel.archComponent F w).comp (AdelicLevel.glArch (𝓞 F) F))
-
-theorem archComplexProjAt_archComplexGLAt {w : InfinitePlace F} (hw : w.IsComplex) (m : GL (Fin 2) ℂ) :
-    archComplexProjAt hw (archComplexGLAt hw m) = m := by
-  have h1 : AdelicLevel.glArch (𝓞 F) F (archComplexGLAt hw m) =
-      archGLIncl F w (glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw).symm m) :=
-    glArch_adelicArchGLIncl F _
-  have h2 : AdelicLevel.archComponent F w (AdelicLevel.glArch (𝓞 F) F (archComplexGLAt hw m)) =
-      glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw).symm m := by
-    rw [h1, archComponent_archGLIncl_self]
-  show glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw)
-    (AdelicLevel.archComponent F w (AdelicLevel.glArch (𝓞 F) F (archComplexGLAt hw m))) = m
-  rw [h2]
-  ext i j
-  rw [glEquivOfRingEquiv_apply_entry, glEquivOfRingEquiv_apply_entry]
-  exact (ringEquivComplexOfIsComplex hw).apply_symm_apply _
-
 theorem circleGL2_coe (ζ : ℂˣ) : (circleGL2 ζ : Matrix (Fin 2) (Fin 2) ℂ) = !![(ζ : ℂ), 0; 0, ((ζ⁻¹ : ℂˣ) : ℂ)] :=
   rfl
 
 theorem circleGL2_one : circleGL2 1 = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [circleGL2]
-
-theorem circleGL2_mul (ζ ζ' : ℂˣ) : circleGL2 (ζ * ζ') = circleGL2 ζ * circleGL2 ζ' := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [circleGL2, Matrix.mul_apply, Fin.sum_univ_two, mul_comm]
-
-theorem archCircleAt_one {w : InfinitePlace F} (hw : w.IsComplex) : archCircleAt hw 1 = 1 := by
-  rw [archCircleAt, circleGL2_one, map_one]
-
-theorem archCircleAt_mul {w : InfinitePlace F} (hw : w.IsComplex) (ζ ζ' : ℂˣ) :
-    archCircleAt hw (ζ * ζ') = archCircleAt hw ζ * archCircleAt hw ζ' := by
-  rw [archCircleAt, circleGL2_mul, map_mul]; rfl
 
 theorem archCircleAt_mul_comm_of_glArch_eq_one {w : InfinitePlace F} (hw : w.IsComplex) (ζ : ℂˣ)
     {k : AdelicGL2 (𝓞 F) F} (hk : AdelicLevel.glArch (𝓞 F) F k = 1) :
@@ -369,12 +326,6 @@ theorem HasCircleWeightAt.add {w : InfinitePlace F} {hw : w.IsComplex} {m : ℤ}
     (hφ : HasCircleWeightAt hw m φ) (hψ : HasCircleWeightAt hw m ψ) : HasCircleWeightAt hw m (φ + ψ) := by
   intro ζ hζ g
   simp only [Pi.add_apply, hφ ζ hζ g, hψ ζ hζ g, mul_add]
-
-theorem HasCircleWeightAt.smul {w : InfinitePlace F} {hw : w.IsComplex} {m : ℤ} {φ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hφ : HasCircleWeightAt hw m φ) (c : ℂ) : HasCircleWeightAt hw m (c • φ) := by
-  intro ζ hζ g
-  simp only [Pi.smul_apply, smul_eq_mul, hφ ζ hζ g]
-  ring
 
 end AutomorphicForm
 

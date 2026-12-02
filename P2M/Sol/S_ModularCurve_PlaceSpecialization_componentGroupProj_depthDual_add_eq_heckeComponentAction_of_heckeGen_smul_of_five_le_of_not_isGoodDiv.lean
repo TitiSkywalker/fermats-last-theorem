@@ -109,14 +109,6 @@ theorem componentGroupProj_dualMap_vertex {ι : Type*} [Fintype ι]
   rw [dualMap_vertex_sub_eq_sum e B hrow hsym s₀]
   exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (LinearMap.mem_range_self _ _)
 
-theorem heckeComponentAction_proj_zsmul_vertex {ι : Type*} [Fintype ι]
-    (e : ι → ℕ) (B : Matrix ι ι ℤ) {n : ℤ} (hrow : HeckeRowSums B n) (hsym : HeckeWeightSymm e B)
-    (s₀ : ι) (m : ℤ) :
-    heckeComponentAction e B hrow hsym (componentGroupProj e (m • ((e s₀ : ℤ) • crossingCoord s₀))) =
-      (n * m) • componentGroupProj e ((e s₀ : ℤ) • crossingCoord s₀) := by
-  rw [componentGroupProj_heckeComponentAction, LinearMap.map_smul_of_tower, LinearMap.map_smul_of_tower,
-    componentGroupProj_dualMap_vertex e B hrow hsym s₀, smul_smul, mul_comm]
-
 theorem gramMap_const_mul_apply {ι : Type*} [Fintype ι] (w : ι → ℕ) (e' : ℕ)
     (γ : characterLattice ι) :
     gramMap (fun s => e' * w s) γ = (e' : ℤ) • gramMap w γ := by
@@ -145,15 +137,6 @@ theorem dualMap_crossingCoord {ι : Type*} [Fintype ι] (B : Matrix ι ι ℤ) {
   simp only [LinearMap.dualMap_apply, crossingCoord_apply, heckeCharacterAction_coe, heckeDivisorAction_apply,
     LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, smul_eq_mul]
 
-theorem mapDomain_apply_eq_sum {α β M : Type*} [AddCommMonoid M] [DecidableEq β] (f : α → β) (X : α →₀ M) (b : β) :
-    Finsupp.mapDomain f X b = ∑ a ∈ X.support, if f a = b then X a else 0 := by
-  classical
-  unfold Finsupp.mapDomain
-  rw [Finsupp.sum_apply]
-  unfold Finsupp.sum
-  refine Finset.sum_congr rfl fun a _ => ?_
-  simp only [Finsupp.single_apply]
-
 theorem annulus_algebra {ι : Type*} [Fintype ι] (w : ι → ℕ) (B : Matrix ι ι ℤ) {n : ℤ}
     (hrow : HeckeRowSums B n) (hsym : HeckeWeightSymm w B) (s₀ : ι) (e' : ℕ) (he' : 0 < e')
     (dD dD' : Module.Dual ℤ (characterLattice ι)) (a a' a₁ : ℤ)
@@ -177,21 +160,6 @@ theorem annulus_algebra {ι : Type*} [Fintype ι] (w : ι → ℕ) (B : Matrix �
   rw [componentGroupProj_eq_of_sub_mem _ hX']
   simp only [map_add, componentGroupProj_heckeComponentAction, LinearMap.map_smul_of_tower]
   rw [hc₀, componentGroupProj_dualMap_vertex w B hrow hsym s₀, smul_smul, mul_comm]
-
-theorem smul_mul_smul_rot {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (a b e : R) (x : M) :
-    a • ((e * b) • x) = e • ((a * b) • x) := by
-  module
-
-theorem smul_comb {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (a b b₁ k : R) (c : M) :
-    (a - k * b) • c = (a - k * b₁) • c - k • ((b - b₁) • c) := by
-  module
-
-theorem componentGroupProj_smul_eq_of_sub_smul_mem {ι : Type*} [Fintype ι] (e : ι → ℕ)
-    {a b : ℤ} {v : Module.Dual ℤ (characterLattice ι)} (h : (a - b) • v ∈ LinearMap.range (gramMap e)) :
-    componentGroupProj e (a • v) = b • componentGroupProj e v := by
-  rw [← LinearMap.map_smul_of_tower]
-  rw [sub_smul] at h
-  exact componentGroupProj_eq_of_sub_mem e h
 
 end Comp554
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_componentGroupProj_depthDual_add_eq_heckeComponentAction_of_heckeGen_smul_of_five_le_of_not_isGoodDiv.Comp554"
@@ -228,15 +196,6 @@ theorem sndDiv_eq_zero_of_forall_not {D : Divisor (AlgebraicClosure ℚ) (modula
   by_contra hDV
   exact h V (Finsupp.mem_support_iff.mpr hDV) hV
 
-theorem isGoodDiv_sub {D E : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
-    (hD : P.IsGoodDiv D) (hE : P.IsGoodDiv E) : P.IsGoodDiv (D - E) := by
-  classical
-  intro V hV
-  rw [sub_eq_add_neg] at hV
-  rcases Finset.mem_union.mp (Finsupp.support_add hV) with h | h
-  · exact hD V h
-  · exact hE V (by rwa [Finsupp.support_neg] at h)
-
 theorem reduceFst_notMem_of_strict {W : Finset (Place k (modularFunctionFieldC k N))}
     (hWfix : ∀ w ∈ W, frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr w) = w)
     {V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
@@ -246,19 +205,6 @@ theorem reduceFst_notMem_of_strict {W : Finset (Place k (modularFunctionFieldC k
 theorem not_isStrictSnd_of_isStrictFst {V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
     (h : P.IsStrictFst V) : ¬ P.IsStrictSnd V := fun h' =>
   h.2 (by rw [h.1, ← h'.1])
-
-theorem fstDiv_add_sndDiv_of_isGoodDiv {D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
-    (hD : P.IsGoodDiv D) : P.fstDiv D + P.sndDiv D = D := by
-  classical
-  unfold PlaceSpecialization.fstDiv PlaceSpecialization.sndDiv
-  ext V
-  rw [Finsupp.add_apply, Finsupp.filter_apply, Finsupp.filter_apply]
-  by_cases hV : V ∈ D.support
-  · rcases hD V hV with h | h
-    · rw [if_pos h, if_neg (not_isStrictSnd_of_isStrictFst P h), add_zero]
-    · rw [if_neg (fun h' => not_isStrictSnd_of_isStrictFst P h' h), if_pos h, zero_add]
-  · rw [Finsupp.notMem_support_iff.mp hV]
-    simp
 
 open Classical in
 
@@ -438,19 +384,6 @@ theorem one_le_of_eq_pow_mul_unit {R k : Type*} [CommRing R] [Field k] (f : R �
     exact absurd (hε.map f) (by rw [hx]; exact not_isUnit_zero)
   · exact hn
 
-theorem mk_eq_mk_of_isPrincipal_sub {K F : Type*} [Field K] [Field F] [Algebra K F]
-    {D D₁ : ↥(Divisor.degZero (K := K) (F := F))}
-    (h : Divisor.IsPrincipal ((D : Divisor K F) - (D₁ : Divisor K F))) : Pic0.mk D = Pic0.mk D₁ := by
-  unfold Pic0.mk
-  refine QuotientAddGroup.eq.mpr ?_
-  rw [AddSubgroup.mem_addSubgroupOf]
-  have hc : ((-D + D₁ : ↥(Divisor.degZero (K := K) (F := F))) : Divisor K F) =
-      -((D : Divisor K F) - (D₁ : Divisor K F)) := by
-    push_cast
-    abel
-  rw [hc]
-  exact neg_mem (show ((D : Divisor K F) - (D₁ : Divisor K F)) ∈ Divisor.principal from h)
-
 theorem isPrincipal_sub_of_mk_eq_mk {K F : Type*} [Field K] [Field F] [Algebra K F]
     {D D₁ : ↥(Divisor.degZero (K := K) (F := F))} (h : Pic0.mk D = Pic0.mk D₁) :
     Divisor.IsPrincipal ((D₁ : Divisor K F) - (D : Divisor K F)) := by
@@ -558,19 +491,6 @@ theorem depthDual_sub (g : SemilinearAut k (modularFunctionFieldC k N)) (W : Fin
     (D E : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) :
     P.depthDual g W depth (D - E) = P.depthDual g W depth D - P.depthDual g W depth E :=
   map_sub (depthDualHom P g W depth) D E
-
-theorem depthDual_zsmul (g : SemilinearAut k (modularFunctionFieldC k N)) (W : Finset (Place k (modularFunctionFieldC k N)))
-    (depth : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)) → ℕ)
-    (n : ℤ) (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) :
-    P.depthDual g W depth (n • D) = n • P.depthDual g W depth D :=
-  map_zsmul (depthDualHom P g W depth) n D
-
-theorem depthDual_finset_sum {ι : Type*} (s : Finset ι)
-    (g : SemilinearAut k (modularFunctionFieldC k N)) (W : Finset (Place k (modularFunctionFieldC k N)))
-    (depth : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)) → ℕ)
-    (D : ι → Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) :
-    P.depthDual g W depth (∑ i ∈ s, D i) = ∑ i ∈ s, P.depthDual g W depth (D i) :=
-  map_sum (depthDualHom P g W depth) D s
 
 theorem depthDiv_apply [DecidableEq (Place k (modularFunctionFieldC k N))]
     (depth : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)) → ℕ)

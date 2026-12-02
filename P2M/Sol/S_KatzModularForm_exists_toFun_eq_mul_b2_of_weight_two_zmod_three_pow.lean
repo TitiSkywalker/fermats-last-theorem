@@ -126,10 +126,6 @@ def Wτ [Algebra R S] (τ : S) : WeierstrassCurve S :=
 @[scoped simp] theorem Wτ_a₄ [Algebra R S] (τ : S) : (Wτ e τ).a₄ = 0 := rfl
 @[scoped simp] theorem Wτ_a₆ [Algebra R S] (τ : S) : (Wτ e τ).a₆ = algebraMap R S (i2 e) ^ 2 * τ := rfl
 
-theorem Wτ_b₂ [Algebra R S] (τ : S) : (Wτ e τ).b₂ = 1 := by
-  simp only [WeierstrassCurve.b₂, Wτ_a₁, Wτ_a₂]
-  linear_combination four_mul_i4S (S := S) e
-
 theorem Wτ_Δ [Algebra R S] (τ : S) : (Wτ e τ).Δ = -(τ * (algebraMap R S (i2 e) ^ 2 + 27 * τ)) := by
   simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
     WeierstrassCurve.b₈, Wτ_a₁, Wτ_a₂, Wτ_a₃, Wτ_a₄, Wτ_a₆]
@@ -275,9 +271,6 @@ def ofPSa : PowerSeries R →ₐ[R] LaurentSeries R :=
 
 @[scoped simp] theorem ofPSa_apply (x : PowerSeries R) :
     ofPSa e x = HahnSeries.ofPowerSeries ℤ R x := rfl
-
-theorem ofPSa_coe : ((ofPSa e : PowerSeries R →ₐ[R] LaurentSeries R) : PowerSeries R →+* _)
-    = HahnSeries.ofPowerSeries ℤ R := rfl
 
 theorem tateLaurent_eq :
     ModularCurve.tateLaurent R = (Wps e).map (HahnSeries.ofPowerSeries ℤ R) := by

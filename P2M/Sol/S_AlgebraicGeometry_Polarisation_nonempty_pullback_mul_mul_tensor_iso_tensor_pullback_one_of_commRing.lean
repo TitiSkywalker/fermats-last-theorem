@@ -65,9 +65,6 @@ theorem pcls_tensor (φ : S ⟶ T) (A B : T.Modules) :
     pcls φ (A ⊗ B) = pcls φ A * pcls φ B := by
   rw [pcls, cls_congr (Scheme.Modules.pullbackTensorObjIso φ A B), cls_tensor]
 
-theorem pcls_unit (φ : S ⟶ T) : pcls φ (𝟙_ T.Modules) = 1 := by
-  rw [pcls, cls_congr (Scheme.Modules.pullbackTensorUnitObjIso φ), cls_unit]
-
 theorem pcls_comp (φ : S ⟶ T) (ψ : T ⟶ V) (A : V.Modules) :
     pcls φ ((Scheme.Modules.pullback ψ).obj A) = pcls (φ ≫ ψ) A :=
   cls_congr ((Scheme.Modules.pullbackComp φ ψ).app A)
@@ -78,10 +75,6 @@ theorem pcls_congr_hom {φ ψ : S ⟶ T} (h : φ = ψ) (A : T.Modules) : pcls φ
 theorem pcls_congr_obj (φ : S ⟶ T) {A B : T.Modules} (h : toSkeleton A = toSkeleton B) :
     pcls φ A = pcls φ B :=
   cls_congr ((Scheme.Modules.pullback φ).mapIso (Skeleton.isoOfEq h))
-
-theorem pcls_eq_one_of_cls_eq_one (φ : S ⟶ T) {A : T.Modules} (h : toSkeleton A = 1) :
-    pcls φ A = 1 := by
-  rw [pcls_congr_obj φ (h.trans cls_unit.symm), pcls_unit]
 
 theorem cls_mul_cls_dual {A : T.Modules} (hA : Scheme.Modules.IsInvertible A) :
     toSkeleton A * toSkeleton (Scheme.Modules.dual A) = 1 := by

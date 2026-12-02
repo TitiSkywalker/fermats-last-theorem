@@ -33,11 +33,6 @@ lemma sub_one_mul_mem_pow {I : Ideal B} {n : ℕ} {x y : B} (hx : x - 1 ∈ I ^ 
   have : x * y - 1 = (x - 1) * y + (y - 1) := by ring
   rw [this]; exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ hx) hy
 
-lemma sub_mul_mem_pow_of_sub_one {I : Ideal B} {n : ℕ} {a c u : B} (hac : a - c ∈ I ^ n) (hu : u - 1 ∈ I ^ n) :
-    a - c * u ∈ I ^ n := by
-  have : a - c * u = (a - c) - c * (u - 1) := by ring
-  rw [this]; exact Ideal.sub_mem _ hac (Ideal.mul_mem_left _ _ hu)
-
 lemma exists_eq_mul_of_sub_mem_pow {I : Ideal B} {n : ℕ} {a c : B} (hc : IsUnit c) (hac : a - c ∈ I ^ n) :
     ∃ u : B, a = c * u ∧ u - 1 ∈ I ^ n := by
   obtain ⟨c, rfl⟩ := hc
@@ -55,8 +50,6 @@ lemma finprod_sub_one_mem_pow {ι : Type*} [Finite ι] {I : Ideal B} {n : ℕ} (
   | insert i s hi ih => rw [Finset.prod_insert hi]; exact sub_one_mul_mem_pow (hf i) ih
 
 variable {G : Type*} [Group G] [MulSemiringAction G B]
-
-lemma smul_eq_self_of_subgroup {H : Subgroup G} {a : B} (ha : ∀ g : G, g • a = a) (h : H) : h • a = a := ha h
 
 lemma coe_quotient_smul_fixedPoints (H : Subgroup G) [H.Normal] (g : G) (x : FixedPoints.subring B H) :
     (((QuotientGroup.mk g : G ⧸ H) • x : FixedPoints.subring B H) : B) = g • (x : B) := rfl

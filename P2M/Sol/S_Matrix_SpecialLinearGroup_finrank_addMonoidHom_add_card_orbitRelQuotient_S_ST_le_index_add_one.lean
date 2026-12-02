@@ -103,14 +103,6 @@ theorem π_ker_le (Γ : Subgroup SL(2, ℤ)) (hneg : (-1 : SL(2, ℤ)) ∈ Γ) :
   · exact one_mem Γ
   · exact hneg
 
-theorem neg_one_mem_zpowers_S : (-1 : SL(2, ℤ)) ∈ Subgroup.zpowers ModularGroup.S := by
-  have h : ModularGroup.S ^ 2 = -1 := by decide
-  rw [← h]; exact Subgroup.pow_mem _ (Subgroup.mem_zpowers _) 2
-
-theorem neg_one_mem_zpowers_ST : (-1 : SL(2, ℤ)) ∈ Subgroup.zpowers (ModularGroup.S * ModularGroup.T) := by
-  have h : (ModularGroup.S * ModularGroup.T) ^ 3 = -1 := by decide
-  rw [← h]; exact Subgroup.pow_mem _ (Subgroup.mem_zpowers _) 3
-
 theorem map_zpowers_S : (Subgroup.zpowers ModularGroup.S).map π = (Monoid.CoprodI.of (M := G23) (i := 0)).range := by
   rw [MonoidHom.map_zpowers, π_S, range_of_eq_zpowers]; rfl
 

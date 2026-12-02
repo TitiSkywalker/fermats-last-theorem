@@ -48,10 +48,6 @@ noncomputable def kerEquiv (a : M0 →ₗ[R] M1) (b : N0 →ₗ[R] N1) (Φ0 : M0
           exact LinearMap.mem_ker.mp y.2
         exact ⟨⟨x, hxk⟩, Subtype.ext hx⟩)
 
-theorem kerEquiv_apply_val (a : M0 →ₗ[R] M1) (b : N0 →ₗ[R] N1) (Φ0 : M0 →ₗ[R] N0) (Φ1 : M1 →ₗ[R] N1)
-    (hcomm : Φ1 ∘ₗ a = b ∘ₗ Φ0) (h0 : Function.Bijective Φ0) (h1 : Function.Injective Φ1)
-    (x : LinearMap.ker a) : (kerEquiv a b Φ0 Φ1 hcomm h0 h1 x).1 = Φ0 x.1 := rfl
-
 abbrev HQ (a0 : M0 →ₗ[R] M1) (a1 : M1 →ₗ[R] M2) : Type _ :=
   LinearMap.ker a1 ⧸ (LinearMap.range a0).comap (LinearMap.ker a1).subtype
 
@@ -99,16 +95,6 @@ noncomputable def HQEquiv (a0 : M0 →ₗ[R] M1) (a1 : M1 →ₗ[R] M2) (b0 : N0
     rw [Submodule.mapQ_apply]
     congr 1
     exact Subtype.ext hx
-
-theorem HQEquiv_mk (a0 : M0 →ₗ[R] M1) (a1 : M1 →ₗ[R] M2) (b0 : N0 →ₗ[R] N1) (b1 : N1 →ₗ[R] N2)
-    (Φ0 : M0 →ₗ[R] N0) (Φ1 : M1 →ₗ[R] N1) (Φ2 : M2 →ₗ[R] N2)
-    (hc0 : Φ1 ∘ₗ a0 = b0 ∘ₗ Φ0) (hc1 : Φ2 ∘ₗ a1 = b1 ∘ₗ Φ1)
-    (h0 : Function.Surjective Φ0) (h1 : Function.Bijective Φ1) (h2 : Function.Injective Φ2)
-    (x : LinearMap.ker a1) :
-    HQEquiv a0 a1 b0 b1 Φ0 Φ1 Φ2 hc0 hc1 h0 h1 h2 (Submodule.Quotient.mk x)
-      = Submodule.Quotient.mk ⟨Φ1 x.1, by
-          rw [LinearMap.mem_ker, ← LinearMap.comp_apply, ← hc1, LinearMap.comp_apply, LinearMap.mem_ker.mp x.2,
-            map_zero]⟩ := rfl
 
 end Generic
 
@@ -233,8 +219,6 @@ variable {n : ℕ} {k : Type u} [CommRing k] {Zk Z' : Scheme.{u}}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 
-theorem pullbackChart_comp (i : Fin (n + 1)) : pullbackChart (j ≫ ιk) i = j ⁻¹ᵁ pullbackChart ιk i := rfl
-
 theorem frameUnit_comp (i l : Fin (n + 1)) :
     frameUnit (j ≫ ιk) i l = (j.app (pullbackChart ιk i)).hom (frameUnit ιk i l) := rfl
 
@@ -282,12 +266,6 @@ theorem resJ_res {U U' : Zk.Opens} (h : U ≤ U') (g : (twist (ιk ≫ ProjSpace
       (twist ((j ≫ ιk) ≫ ProjSpace.π k n) (j ≫ ιk) m).res (j.preimage_mono h) (resJ ιk j m U' g) := by
   refine twistObj.ext (funext fun i => ?_)
   rw [resJ_val, twist_res_val, twist_res_val, resJ_val, app_restrictFun]
-  rfl
-
-theorem resJ_smul (U : Zk.Opens) (a : Γ(Zk, U)) (g : (twist (ιk ≫ ProjSpace.π k n) ιk m).obj U) :
-    resJ ιk j m U (a • g) = (j.app U).hom a • resJ ιk j m U g := by
-  refine twistObj.ext (funext fun i => ?_)
-  rw [resJ_val, twist_smul_val, twist_smul_val, resJ_val, map_mul, app_restrictFun]
   rfl
 
 theorem spread_compat (i₀ : Fin (n + 1)) (W : Zk.Opens) (hW : W ≤ pullbackChart ιk i₀) (y : Γ(Zk, W)) :
@@ -559,77 +537,6 @@ variable {n : ℕ} {k : Type u} [CommRing k] {Zk : Scheme.{u}}
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) k
 local notation "S" => MvPolynomial (Fin (n + 1)) k
 
-theorem restrictFun_app_awayToSection_left (i l : Fin (n + 1)) (z : Away 𝒜 (X i : S)) :
-    restrictFun (pullbackOverlap_le_left ιk i l)
-        ((ιk.app (Proj.basicOpen 𝒜 (X i))).hom ((Proj.awayToSection 𝒜 (X i)).hom z))
-      = (ιk.app (Proj.basicOpen 𝒜 (X i * X l))).hom
-          ((Proj.awayToSection 𝒜 (X i * X l)).hom (awayMap 𝒜 (X_mem_one k n l) rfl z)) := by
-  have h1 := congrArg (fun (ψ : CommRingCat.of (Away 𝒜 (X i : S)) ⟶ _) => ψ.hom z)
-    (Proj.awayMap_awayToSection 𝒜 (X_mem_one k n l) (rfl : (X i * X l : S) = X i * X l))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h1
-  rw [h1]
-  have h2 := congrArg (fun ψ => ψ.hom ((Proj.awayToSection 𝒜 (X i)).hom z))
-    (ιk.naturality (homOfLE (show Proj.basicOpen 𝒜 (X i * X l : S) ≤ Proj.basicOpen 𝒜 (X i) from by
-      rw [Proj.basicOpen_mul]; exact inf_le_left)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
-  rw [h2]
-  rfl
-
-theorem restrictFun_app_awayToSection_right (i l : Fin (n + 1)) (z : Away 𝒜 (X l : S)) :
-    restrictFun (pullbackOverlap_le_right ιk i l)
-        ((ιk.app (Proj.basicOpen 𝒜 (X l))).hom ((Proj.awayToSection 𝒜 (X l)).hom z))
-      = (ιk.app (Proj.basicOpen 𝒜 (X i * X l))).hom
-          ((Proj.awayToSection 𝒜 (X i * X l)).hom
-            (awayMap 𝒜 (X_mem_one k n i) (mul_comm (X i) (X l) : (X i * X l : S) = X l * X i) z)) := by
-  have h1 := congrArg (fun (ψ : CommRingCat.of (Away 𝒜 (X l : S)) ⟶ _) => ψ.hom z)
-    (Proj.awayMap_awayToSection 𝒜 (X_mem_one k n i) (mul_comm (X i) (X l) : (X i * X l : S) = X l * X i))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at h1
-  rw [h1]
-  have h2 := congrArg (fun ψ => ψ.hom ((Proj.awayToSection 𝒜 (X l)).hom z))
-    (ιk.naturality (homOfLE (show Proj.basicOpen 𝒜 (X i * X l : S) ≤ Proj.basicOpen 𝒜 (X l) from by
-      rw [Proj.basicOpen_mul]; exact inf_le_right)).op)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h2
-  rw [h2]
-  rfl
-
-theorem awayMap_tfrac (i l : Fin (n + 1)) :
-    awayMap 𝒜 (X_mem_one k n l) rfl (frac n k i 1 ⟨ℓ, (MvPolynomial.mem_homogeneousSubmodule 1 ℓ).mpr hℓ⟩)
-      = awayMap 𝒜 (X_mem_one k n l) rfl (ratio k n i l)
-        * awayMap 𝒜 (X_mem_one k n i) (mul_comm (X i) (X l) : (X i * X l : S) = X l * X i)
-            (frac n k l 1 ⟨ℓ, (MvPolynomial.mem_homogeneousSubmodule 1 ℓ).mpr hℓ⟩) := by
-  apply HomogeneousLocalization.val_injective
-  rw [HomogeneousLocalization.val_mul,
-    val_awayMap_ratio k n i l l (X_mem_one k n l) rfl _ ℓ (by rw [frac, HomogeneousLocalization.val_mk]),
-    val_awayMap_ratio k n i l l (X_mem_one k n l) rfl _ (X l) (by rw [ratio, Away.val_mk]),
-    val_awayMap_ratio k n i l l (X_mem_one k n i) (mul_comm (X i) (X l)) _ ℓ (by rw [frac, HomogeneousLocalization.val_mk]),
-    Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul]
-  ring
-
-theorem tℓ_cocycle (i l : Fin (n + 1)) :
-    restrictFun (inf_le_left : pullbackChart ιk i ⊓ pullbackChart ιk l ≤ pullbackChart ιk i) (tℓ ιk ℓ hℓ i)
-      = restrictFun (inf_le_left : pullbackChart ιk i ⊓ pullbackChart ιk l ≤ pullbackChart ιk i) (frameUnit ιk i l) ^ 1
-        * restrictFun (inf_le_right : pullbackChart ιk i ⊓ pullbackChart ιk l ≤ pullbackChart ιk l) (tℓ ιk ℓ hℓ l) := by
-
-  have hO : restrictFun (pullbackOverlap_le_left ιk i l) (tℓ ιk ℓ hℓ i)
-      = restrictFun (pullbackOverlap_le_left ιk i l) (frameUnit ιk i l)
-        * restrictFun (pullbackOverlap_le_right ιk i l) (tℓ ιk ℓ hℓ l) := by
-    have e1 : restrictFun (pullbackOverlap_le_left ιk i l) (tℓ ιk ℓ hℓ i) =
-        restrictFun (pullbackOverlap_le_left ιk i l) ((ιk.app (Proj.basicOpen 𝒜 (X i))).hom
-          ((Proj.awayToSection 𝒜 (X i)).hom (frac n k i 1 ⟨ℓ, (MvPolynomial.mem_homogeneousSubmodule 1 ℓ).mpr hℓ⟩))) := rfl
-    have e2 : restrictFun (pullbackOverlap_le_right ιk i l) (tℓ ιk ℓ hℓ l) =
-        restrictFun (pullbackOverlap_le_right ιk i l) ((ιk.app (Proj.basicOpen 𝒜 (X l))).hom
-          ((Proj.awayToSection 𝒜 (X l)).hom (frac n k l 1 ⟨ℓ, (MvPolynomial.mem_homogeneousSubmodule 1 ℓ).mpr hℓ⟩))) := rfl
-    rw [e1, e2, restrictFun_frameUnit_left, restrictFun_app_awayToSection_left, restrictFun_app_awayToSection_right,
-      awayMap_tfrac ℓ hℓ i l, map_mul, map_mul]
-    rfl
-  have hle : pullbackChart ιk i ⊓ pullbackChart ιk l ≤ pullbackOverlap ιk i l := (pullbackOverlap_eq_inf ιk i l).symm.le
-  have := congrArg (restrictFun hle) hO
-  rw [map_mul, restrictFun_restrictFun, restrictFun_restrictFun, restrictFun_restrictFun] at this
-  rw [pow_one]
-  exact this
-
 end TlCocycle
 
 end P2mQuotSec
@@ -759,9 +666,6 @@ noncomputable def eS (i : ℕ) : (Q).HSucc (K) i ≃ₗ[k] (F').HSucc (K') i :=
     (Φ_comm ιk j d μ resJ resJ_res resJ_μ i) (Φ_comm ιk j d μ resJ resJ_res resJ_μ (i + 1))
     (Φ_bijective ιk j d μ resJ resJ_μ hsurj hker i).2 (Φ_bijective ιk j d μ resJ resJ_μ hsurj hker (i + 1))
     (Φ_bijective ιk j d μ resJ resJ_μ hsurj hker (i + 2)).1
-
-theorem e₀_val (c : (Q).H0 (K)) (s : (K').Idx 0) :
-    (e₀ ιk j d μ resJ resJ_res resJ_μ hsurj hker c).1 s = T ιk j d μ resJ resJ_μ s (c.1 s) := rfl
 
 theorem e₀_proj_val (c : (F).cochain (K) 0) (hc : c ∈ (F).H0 (K)) (s : (K').Idx 0) (i : Fin (n + 1))
     (h : (K').inter s ⊓ pullbackChart (j ≫ ιk) i ≤ j ⁻¹ᵁ ((K).inter s) ⊓ pullbackChart (j ≫ ιk) i) :

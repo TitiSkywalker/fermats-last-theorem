@@ -494,12 +494,6 @@ def quotientSubfield (B : Subring ↥(modularFunctionFieldBar (N * q))) : Subfie
       exact_mod_cast hx0
     rw [← h, ← mul_assoc, inv_mul_cancel₀ hz, one_mul]
 
-theorem mem_quotientSubfield_iff (B : Subring ↥(modularFunctionFieldBar (N * q))) (z : LaurentSeries (AlgebraicClosure ℚ)) :
-    z ∈ quotientSubfield B ↔ ∃ x y : ↥(modularFunctionFieldBar (N * q)), x ∈ B ∧ y ∈ B ∧ y ≠ 0 ∧
-      z * ((y : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries (AlgebraicClosure ℚ)) =
-        ((x : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries (AlgebraicClosure ℚ)) :=
-  Iff.rfl
-
 theorem mem_quotientSubfield_of_mem (B : Subring ↥(modularFunctionFieldBar (N * q)))
     {x : ↥(modularFunctionFieldBar (N * q))} (hx : x ∈ B) :
     ((x : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries (AlgebraicClosure ℚ)) ∈ quotientSubfield B :=
@@ -744,48 +738,6 @@ p2m_open "ModularCurve P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple
 section Model
 variable {W : Type u} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
 
-noncomputable def residueMap (π : W) (E : ℕ) (hE : 1 ≤ E) : UVCrossingModel W (π ^ E) →+* W ⧸ Ideal.span {π} :=
-  Ideal.Quotient.lift (uvCrossingIdeal W (π ^ E))
-    ((Ideal.Quotient.mk (Ideal.span {π})).comp MvPowerSeries.constantCoeff) (by
-      intro F hF
-      refine Submodule.span_induction ?_ ?_ ?_ ?_ hF
-      · rintro _ ⟨rfl⟩
-        simp only [RingHom.comp_apply, map_sub, map_mul, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C]
-        rw [map_zero, zero_mul, zero_sub, neg_eq_zero, Ideal.Quotient.eq_zero_iff_mem]
-        exact Ideal.pow_mem_of_mem _ (Ideal.subset_span (Set.mem_singleton π)) E hE
-      · exact map_zero _
-      · intro x y _ _ hx hy; rw [map_add, hx, hy, add_zero]
-      · intro a x _ hx; rw [smul_eq_mul, map_mul, hx, mul_zero])
-
-theorem residueMap_mk (π : W) (E : ℕ) (hE : 1 ≤ E) (F : MvPowerSeries (Fin 2) W) :
-    residueMap π E hE (mk (π ^ E) F) = Ideal.Quotient.mk (Ideal.span {π}) (MvPowerSeries.constantCoeff F) := rfl
-
-theorem not_isUnit_of_residueMap_eq_zero (π : W) (hπ : Irreducible π) (E : ℕ) (hE : 1 ≤ E)
-    (x : UVCrossingModel W (π ^ E)) (hx : residueMap π E hE x = 0) : ¬ IsUnit x := by
-  intro hu
-  have hmax : (Ideal.span {π} : Ideal W).IsMaximal := by
-    rw [← (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ]; exact IsLocalRing.maximalIdeal.isMaximal W
-  haveI : Nontrivial (W ⧸ Ideal.span {π}) := Ideal.Quotient.nontrivial_iff.mpr hmax.ne_top
-  exact not_isUnit_zero (hx ▸ hu.map (residueMap π E hE))
-
-theorem V_not_isUnit (π : W) (hπ : Irreducible π) (E : ℕ) (hE : 1 ≤ E) : ¬ IsUnit (V (π ^ E)) :=
-  not_isUnit_of_residueMap_eq_zero π hπ E hE _ (by
-    change residueMap π E hE (mk (π ^ E) (MvPowerSeries.X 1)) = 0
-    rw [residueMap_mk, MvPowerSeries.constantCoeff_X, map_zero])
-
-omit [IsDomain W] [IsDiscreteValuationRing W] in
-theorem U_mul_V (π : W) (E : ℕ) : U (π ^ E) * V (π ^ E) = const (π ^ E) (π ^ E) := by
-  change mk (π ^ E) (MvPowerSeries.X 0) * mk (π ^ E) (MvPowerSeries.X 1) = mk (π ^ E) (MvPowerSeries.C (π ^ E))
-  rw [← map_mul]
-  change Ideal.Quotient.mk _ _ = Ideal.Quotient.mk _ _
-  rw [Ideal.Quotient.mk_eq_mk_iff_sub_mem]
-  exact Ideal.subset_span (Set.mem_singleton _)
-
-omit [IsDomain W] [IsDiscreteValuationRing W] in
-theorem const_pow (π : W) (E : ℕ) (w : W) (n : ℕ) : const (π ^ E) (w ^ n) = const (π ^ E) w ^ n := by
-  change mk (π ^ E) (MvPowerSeries.C (w ^ n)) = mk (π ^ E) (MvPowerSeries.C w) ^ n
-  rw [map_pow, map_pow]
-
 theorem eq_zero_of_const_eq_zero (π : W) (hπ : Irreducible π) (E : ℕ) (hE : 1 ≤ E) (w : W)
     (hw : const (π ^ E) w = 0) : w = 0 := by
   classical
@@ -862,22 +814,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
 theorem isRational_of_place (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) : V.IsRational := by
   haveI := ModularCurve.isCurveOver_modularFunctionFieldBar (N * q)
   exact (AlgebraicCurve.Place.isRational_iff_deg_eq_one V).2 (AlgebraicCurve.IsCurveOver.deg_eq_one_of_isAlgClosed V)
-
-theorem valuation_sub_evalAt_lt_one (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))
-    {f : ↥(modularFunctionFieldBar (N * q))} (hf : f ∈ V.toValuationSubring) :
-    V.toValuationSubring.valuation
-      (f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (V.evalAt f)) < 1 := by
-  have hV := isRational_of_place V
-  have hmem : f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (V.evalAt f) ∈ V.toValuationSubring :=
-    sub_mem hf (V.algebraMap_mem' _)
-  rw [show (f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (V.evalAt f)) =
-      ((⟨_, hmem⟩ : V.toValuationSubring) : ↥(modularFunctionFieldBar (N * q))) from rfl,
-    ← ValuationSubring.valuation_lt_one_iff, ← IsLocalRing.residue_eq_zero_iff]
-  have h1 := V.algebraMap_evalAt hV hf
-  have h2 := V.residue_algebraMap (V.evalAt f)
-  have : (⟨_, hmem⟩ : V.toValuationSubring) = ⟨f, hf⟩ - ⟨algebraMap (AlgebraicClosure ℚ) _ (V.evalAt f), V.algebraMap_mem' _⟩ := rfl
-  rw [this, map_sub, sub_eq_zero, ← h1]
-  exact h2.symm
 
 theorem evalAt_eq_zero_iff (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))
     {f : ↥(modularFunctionFieldBar (N * q))} (hf : f ∈ V.toValuationSubring) :

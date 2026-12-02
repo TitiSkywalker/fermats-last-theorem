@@ -280,9 +280,6 @@ theorem laurentEmb_C (f : F →+* K) (a : F) :
     laurentEmb f (HahnSeries.C a) = HahnSeries.C (f a) := by
   rw [HahnSeries.C_apply, HahnSeries.C_apply, laurentEmb_single, Int.cast_zero]
 
-theorem laurentEmb_injective (f : F →+* K) : Function.Injective (laurentEmb f) :=
-  (laurentEmb f).injective
-
 theorem le_orderTop_laurentEmb (f : F →+* K) (x : LaurentSeries F) (D : ℤ)
     (h : ∀ n : ℤ, n < D → x.coeff n = 0) :
     ((D : ℚ) : WithTop ℚ) ≤ (laurentEmb f x).orderTop := by

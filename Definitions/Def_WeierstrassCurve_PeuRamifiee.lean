@@ -14,9 +14,6 @@ end WeierstrassCurve
 
 namespace ModularCurve
 
-def peuRamifieeGuard (W : WeierstrassCurve ℚ) (p ℓ : ℕ) : Ideal HeckeAlg → Prop :=
-  fun _ => W.IsPeuRamifieeAt p ℓ
-
 end ModularCurve
 
 end

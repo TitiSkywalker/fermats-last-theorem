@@ -27,12 +27,6 @@ theorem heckeDiagMatrix_mul {d₁ d₂ : ℕ} (h₁ : d₁ ≠ 0) (h₂ : d₂ �
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-theorem heckeDiagMatrix_one : heckeDiagMatrix 1 = 1 := by
-  apply Units.ext
-  rw [val_heckeDiagMatrix one_ne_zero, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem rescaleLin_rescaleLin {R M M' d₁ d₂ : ℕ} [NeZero M] [NeZero M'] (h₁ : d₁ * R ∣ M)
     (h₂ : d₂ * M ∣ M') (h : d₁ * d₂ * R ∣ M') (k : ℤ) (f : CuspForm (CongruenceSubgroup.Gamma0 R) k) :
     FreyPackage.ModMCarrier.rescaleLin h₂ k (FreyPackage.ModMCarrier.rescaleLin h₁ k f) =
@@ -46,11 +40,6 @@ theorem rescaleLin_rescaleLin {R M M' d₁ d₂ : ℕ} [NeZero M] [NeZero M'] (h
     ⇑(FreyPackage.ModMCarrier.rescaleLin h k f)
   rw [FreyPackage.ModMCarrier.coe_rescaleLin_apply, FreyPackage.ModMCarrier.coe_rescaleLin_apply,
     FreyPackage.ModMCarrier.coe_rescaleLin_apply, ← SlashAction.slash_mul, heckeDiagMatrix_mul hd₁ hd₂]
-
-theorem rescaleLin_one_apply_coe {R M : ℕ} [NeZero M] (h : 1 * R ∣ M) (k : ℤ)
-    (f : CuspForm (CongruenceSubgroup.Gamma0 R) k) :
-    ⇑(FreyPackage.ModMCarrier.rescaleLin h k f) = ⇑f := by
-  rw [FreyPackage.ModMCarrier.coe_rescaleLin_apply, heckeDiagMatrix_one, SlashAction.slash_one]
 
 theorem rescaleLin_injective {R M d : ℕ} [NeZero M] (h : d * R ∣ M) (k : ℤ) :
     Function.Injective (FreyPackage.ModMCarrier.rescaleLin h k) := by

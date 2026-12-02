@@ -760,35 +760,6 @@ theorem comap_ιY_comp_eq
   rw [V3Asm.comp_def, ← V3Asm.chainPos'_eq]
   exact key
 
-theorem label
-    (Fc : ∀ e : ℕ, Fin (e + 1) → (MvPolynomial.CrossingQuotient.Resolution ((p : ℕ) : O) e).IdealSheafData)
-    (hF : ∀ (e : ℕ) (i : Fin e) (k : Fin (e + 1)), (Fc e k).comap (MvPolynomial.CrossingQuotient.Resolution.ι ((p : ℕ) : O) e i) =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (MvPolynomial.CrossingQuotient O ((p : ℕ) : O)))).inv.hom
-        (if (k : ℕ) = (i : ℕ) then Ideal.span {MvPolynomial.CrossingQuotient.V ((p : ℕ) : O)}
-          else if (k : ℕ) = (i : ℕ) + 1 then Ideal.span {MvPolynomial.CrossingQuotient.U ((p : ℕ) : O)} else ⊤))) :
-    ∀ (n : V3Glue.Site.Node p 𝔛 κ) (d : Fin ((V3Asm.width p 𝔛 O κ toκ hϖ H) n + 1)),
-      (V3Asm.comp p 𝔛 O κ toκ hϖ H hξ (ModularCurve.DRResolvedModelPackage.chainPos (V3Asm.width p 𝔛 O κ toκ hϖ H) n d)).comap ((V3Asm.toDR p 𝔛 O κ toκ hϖ H) ⁻¹ᵁ (V3Asm.C p 𝔛 O κ toκ hϖ H).U n).ι =
-        (Fc ((V3Asm.width p 𝔛 O κ toκ hϖ H) n) d).comap ((V3Asm.chartIso p 𝔛 O κ toκ hϖ H n).inv ≫ (V3Asm.C p 𝔛 O κ toκ hϖ H).g n) := by
-  intro n d
-  have key := comap_ιY_comp_eq p 𝔛 O hϖ κ toκ H hξ Fc hF n d
-
-  have hι : (V3Asm.D p 𝔛 O κ toκ hϖ H).ιY n = (V3Asm.chartIso p 𝔛 O κ toκ hϖ H n).hom ≫ ((V3Asm.toDR p 𝔛 O κ toκ hϖ H) ⁻¹ᵁ (V3Asm.C p 𝔛 O κ toκ hϖ H).U n).ι :=
-    (IsPullback.isoIsPullback_hom_snd _ _ _ _).symm
-  rw [hι] at key
-
-  have key2 : ((V3Asm.comp p 𝔛 O κ toκ hϖ H hξ (ModularCurve.DRResolvedModelPackage.chainPos (V3Asm.width p 𝔛 O κ toκ hϖ H) n d)).comap
-      ((V3Asm.chartIso p 𝔛 O κ toκ hϖ H n).hom ≫ ((V3Asm.toDR p 𝔛 O κ toκ hϖ H) ⁻¹ᵁ (V3Asm.C p 𝔛 O κ toκ hϖ H).U n).ι)).comap
-        (V3Asm.chartIso p 𝔛 O κ toκ hϖ H n).inv =
-      ((Fc ((V3Asm.width p 𝔛 O κ toκ hϖ H) n) d).comap ((V3Asm.C p 𝔛 O κ toκ hϖ H).g n)).comap (V3Asm.chartIso p 𝔛 O κ toκ hϖ H n).inv :=
-    congrArg (fun I => Scheme.IdealSheafData.comap I (V3Asm.chartIso p 𝔛 O κ toκ hϖ H n).inv) key
-  rw [Scheme.IdealSheafData.comap_comp]
-  first
-  | rw [← key2]
-  | erw [← key2]
-  first
-  | rw [← Scheme.IdealSheafData.comap_comp, Iso.inv_hom_id_assoc]
-  | erw [← Scheme.IdealSheafData.comap_comp, Iso.inv_hom_id_assoc]
-
 end V3Asm.Label
 p2m_reactivate "P2MW.S_V3Asm_comp_prod.L4E85"
 p2m_reactivate "P2MW.S_V3Asm_comp_prod.L4E85"
@@ -893,13 +864,6 @@ theorem prod_comp_comap_ιY [Fintype (V3Glue.Site.Node p 𝔛 κ)] (n : V3Glue.S
     (V3Asm.hgRes p 𝔛 O κ toκ hϖ H) (V3Asm.ξ p 𝔛 O κ toκ) hξ n _ F hcomp hprod
   simp only [V3Asm.comp_def]
   exact key
-
-theorem prod_comp_comap_ιY' [Fintype (V3Glue.Site.Node p 𝔛 κ)] (n : V3Glue.Site.Node p 𝔛 κ) :
-    (∏ v, V3Asm.comp p 𝔛 O κ toκ hϖ H hξ v).comap ((V3Asm.D p 𝔛 O κ toκ hϖ H).ιY n) =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.span {((V3Asm.C p 𝔛 O κ toκ hϖ H).toB n).appTop.hom
-        ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom ((p : ℕ) : O))}) := by
-  rw [prod_comp_comap_ιY, Scheme.IdealSheafData.comap_ofIdealTop, Ideal.map_span, Set.image_singleton]
-  rfl
 
 end V3Asm.Label
 p2m_reactivate "P2MW.S_V3Asm_comp_prod.L4E85"
@@ -1058,16 +1022,6 @@ private theorem _root_.V3Glue.ChartInput.compG_prod_eq_ofIdealTop_span (r : Γ(T
   rw [C.compG_prod_eq_comap hRF gRes hgRes ξ hξ b _ hX0 hY, comap_ofIdealTop, Ideal.map_span, Set.image_singleton]
 
 p2m_export "V3Glue.ChartInput" "compG_prod_eq_ofIdealTop_span"
-
-theorem compG_prod_ideal_eq_span_natCast' (p : ℕ)
-    (hX0 : (∏ v, C.compG hRF gRes hgRes ξ hξ v).comap C.toGlueInput.ιX0 =
-      (ofIdealTop (Ideal.span {((p : ℕ) : Γ(T, ⊤))})).comap (C.toGlueInput.ιX0 ≫ b))
-    (hY : ∀ n, (∏ v, C.compG hRF gRes hgRes ξ hξ v).comap (C.toGlueInput.ιY n) =
-      (ofIdealTop (Ideal.span {((p : ℕ) : Γ(T, ⊤))})).comap (C.toGlueInput.ιY n ≫ b))
-    (U : C.toGlueInput.glued.affineOpens) :
-    (∏ v, C.compG hRF gRes hgRes ξ hξ v).ideal U = Ideal.span {((p : ℕ) : Γ(C.toGlueInput.glued, U))} := by
-  rw [C.compG_prod_eq_ofIdealTop_span hRF gRes hgRes ξ hξ b _ hX0 hY, ofIdealTop_ideal, Ideal.map_span,
-    Set.image_singleton, map_natCast, map_natCast]
 
 end glue
 p2m_reactivate "P2MW.S_V3Asm_comp_prod.L4E85"

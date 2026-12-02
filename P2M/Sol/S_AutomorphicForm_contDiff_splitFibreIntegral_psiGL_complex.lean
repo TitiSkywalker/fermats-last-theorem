@@ -230,10 +230,6 @@ theorem contDiff_mmul : ContDiff ℝ ∞ (fun z : EE A × EE A => mmul A z.1 z.2
     contDiff_pi.1 (contDiff_pi.1 contDiff_snd k) j
   exact h1.mul h2
 
-theorem ent_mul (a b : GL (Fin 2) A) : ent A (a * b) = mmul A (ent A a) (ent A b) := by
-  funext i j
-  simp only [ent, mmul, Units.val_mul, Matrix.mul_apply]
-
 theorem continuous_ent : Continuous (ent A) := by
   refine continuous_pi fun i => continuous_pi fun j => ?_
   exact Continuous.matrix_elem Units.continuous_val i j

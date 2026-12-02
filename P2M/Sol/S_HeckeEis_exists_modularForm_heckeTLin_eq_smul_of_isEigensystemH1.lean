@@ -65,9 +65,6 @@ noncomputable def heckeH1 (ha : IsCompat N ℓ ρ a) : coeffH1 ρ →ₗ[K] coef
     ((coeffCoboundaries ρ).comap (coeffCocycles ρ).subtype) (heckeZ1 ha)
     fun _ hz => coeffHeckeFun_mem_coeffCoboundaries N ℓ ρ a ha hz
 
-theorem heckeH1_mk (ha : IsCompat N ℓ ρ a) (z : ↥(coeffCocycles ρ)) :
-    heckeH1 ha (coeffH1Mk ρ z) = coeffH1Mk ρ (heckeZ1 ha z) := rfl
-
 theorem isCoeffHeckeOnH1_heckeH1 (ha : IsCompat N ℓ ρ a) : IsCoeffHeckeOnH1 N ℓ ρ a (heckeH1 ha) :=
   fun z => ⟨heckeZ1 ha z, rfl, rfl⟩
 
@@ -89,9 +86,6 @@ noncomputable def heckeH1par (ha : IsCompat N ℓ ρ a) : coeffH1par ρ →ₗ[K
   ((coeffCoboundaries ρ).comap (coeffParabolicCocycles ρ).subtype).mapQ
     ((coeffCoboundaries ρ).comap (coeffParabolicCocycles ρ).subtype) (heckeZ1par ha)
     fun _ hz => coeffHeckeFun_mem_coeffCoboundaries N ℓ ρ a ha hz
-
-theorem heckeH1par_mk (ha : IsCompat N ℓ ρ a) (z : ↥(coeffParabolicCocycles ρ)) :
-    heckeH1par ha (coeffH1parMk ρ z) = coeffH1parMk ρ (heckeZ1par ha z) := rfl
 
 theorem heckeH1par_prop (ha : IsCompat N ℓ ρ a) (z : ↥(coeffParabolicCocycles ρ)) :
     ∃ w : ↥(coeffParabolicCocycles ρ), (w : Gamma0 N → V) = coeffHeckeFun N ℓ ρ a z ∧

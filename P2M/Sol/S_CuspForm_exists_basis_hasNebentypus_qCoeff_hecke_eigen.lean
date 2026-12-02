@@ -41,9 +41,6 @@ namespace IsPosDefHerm
 variable {B : W → W → ℂ} (hB : IsPosDefHerm B)
 include hB
 
-theorem add_left (x y z : W) : B (x + y) z = B x z + B y z := by
-  rw [← hB.conj_symm, hB.add_right, map_add, hB.conj_symm, hB.conj_symm]
-
 theorem smul_left (c : ℂ) (x y : W) : B (c • x) y = conj c * B x y := by
   rw [← hB.conj_symm, hB.smul_right, map_mul, hB.conj_symm]
 
@@ -143,8 +140,6 @@ theorem dd_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 N) (h₂ : γ
     dd (N := N) (γ₁ * γ₂) = dd (N := N) γ₁ * dd γ₂ := by
   have := map_mul (Gamma0Map N) ⟨γ₁, h₁⟩ ⟨γ₂, h₂⟩
   exact this
-
-theorem dd_one : dd (N := N) 1 = 1 := by simp [dd]
 
 theorem isUnit_dd {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) : IsUnit (dd (N := N) γ) :=
   IsUnit.of_mul_eq_one _ (by rw [dd, mul_comm]; exact det_mod γ hγ)
@@ -528,11 +523,6 @@ def heckeLin (hp : p.Prime) (hpN : ¬ p ∣ N) (ε : DirichletCharacter ℂ N) :
     apply DFunLike.coe_injective
     change heckeFun k ε p ⇑(c • f.1) = c • heckeFun k ε p ⇑f.1
     rw [CuspForm.IsGLPos.coe_smul, heckeFun_smul]
-
-theorem coe_heckeLin (hp : p.Prime) (hpN : ¬ p ∣ N) (ε : DirichletCharacter ℂ N)
-    (f : nebSpace N k ε) :
-    (⇑((heckeLin hp hpN ε f : nebSpace N k ε) : CuspForm Γ₁(N) k) : ℍ → ℂ) = heckeFun k ε p ⇑(f : CuspForm Γ₁(N) k) :=
-  rfl
 
 structure Reg (F : ℍ → ℂ) : Prop where
   per : Periodic (F ∘ ofComplex) 1

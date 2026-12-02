@@ -131,9 +131,6 @@ theorem smul_fullKernelQuotient_eq (γ : VariableChange K) (W : WeierstrassCurve
 def castPt {V V' : WeierstrassCurve K} (h : V = V') : V.toAffine.Point ≃+ V'.toAffine.Point := by
   subst h; exact AddEquiv.refl _
 
-theorem heq_castPt {V V' : WeierstrassCurve K} (h : V = V') (P : V.toAffine.Point) : HEq P (castPt h P) := by
-  subst h; rfl
-
 theorem castPt_eq_iff_heq {V V' : WeierstrassCurve K} (h : V = V') (P : V.toAffine.Point) (P' : V'.toAffine.Point) :
     castPt h P = P' ↔ HEq P P' := by
   subst h; simp [castPt]
@@ -574,10 +571,6 @@ theorem vcFun_ne_zero (W : WeierstrassCurve K) (P : (C • W).toAffine.Point) (h
 theorem vcFun_vcInvFun (W : WeierstrassCurve K) (P : W.toAffine.Point) :
     Point.vcFun C W.toAffine (Point.vcInvFun C W.toAffine P) = P :=
   Point.vcFun_rightInverse (C := C) (W := W.toAffine) P
-
-theorem vcInvFun_vcFun (W : WeierstrassCurve K) (P : (C • W).toAffine.Point) :
-    Point.vcInvFun C W.toAffine (Point.vcFun C W.toAffine P) = P :=
-  Point.vcFun_leftInverse (C := C) (W := W.toAffine) P
 
 end Subst
 

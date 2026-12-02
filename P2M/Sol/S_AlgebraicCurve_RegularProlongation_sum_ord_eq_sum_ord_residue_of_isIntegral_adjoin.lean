@@ -50,13 +50,6 @@ theorem mem_of_ord_pos (P : Place K F) {u : F} (hu : 0 < P.ord u) : u ∈ P.toVa
   rw [Place.ord_inv] at this
   omega
 
-theorem ord_pos_of_mem_nonunits (P : Place K F) {u : F} (hu : u ∈ P.toValuationSubring.nonunits)
-    (hu0 : u ≠ 0) : 0 < P.ord u := by
-  have hmem : u ∈ P.toValuationSubring := ValuationSubring.nonunits_subset hu
-  have : (⟨u, hmem⟩ : P.toValuationSubring) ∈ maximalIdeal _ :=
-    ValuationSubring.coe_mem_nonunits_iff.mp hu
-  exact (P.mem_maximalIdeal_iff_ord_pos hu0 hmem).mp this
-
 theorem mem_nonunits_of_ord_pos (P : Place K F) {u : F} (hu : 0 < P.ord u) :
     u ∈ P.toValuationSubring.nonunits := by
   have hmem := mem_of_ord_pos P hu

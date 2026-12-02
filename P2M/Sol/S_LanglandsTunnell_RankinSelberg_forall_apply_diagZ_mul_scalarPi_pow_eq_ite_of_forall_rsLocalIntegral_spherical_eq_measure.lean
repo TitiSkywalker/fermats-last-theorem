@@ -95,84 +95,6 @@ theorem hasSum_coeff_mk_mul_coe_mul_pow (c : ℕ → ℂ) (Q : Polynomial ℂ) (
   rw [hval, show (fun n : ℕ => G n * z ^ n) = fun n => ∑ j ∈ Finset.range (D + 1), u j n from funext hG_eq]
   exact hfin
 
-theorem tsum_mul_eval_eq_one_of_mk_mul_coe_eq_one (c : ℕ → ℂ) (Q : Polynomial ℂ) (z : ℂ)
-    (hs : Summable fun n : ℕ => c n * z ^ n) (h : PowerSeries.mk c * (Q : PowerSeries ℂ) = 1) :
-    (∑' n : ℕ, c n * z ^ n) * Q.eval z = 1 := by
-  have h1 := hasSum_coeff_mk_mul_coe_mul_pow c Q z hs
-  rw [h] at h1
-  have h2 : HasSum (fun n : ℕ => PowerSeries.coeff n (1 : PowerSeries ℂ) * z ^ n) 1 := by
-    have hfun : (fun n : ℕ => PowerSeries.coeff n (1 : PowerSeries ℂ) * z ^ n) =
-        fun n : ℕ => if n = 0 then (1 : ℂ) else 0 := by
-      funext n
-      by_cases hn : n = 0
-      · subst hn; simp
-      · simp [PowerSeries.coeff_one, hn]
-    rw [hfun]
-    simpa using hasSum_ite_eq (0 : ℕ) (1 : ℂ)
-  exact h1.unique h2
-
-theorem mk_mul_coe_eq_one_of_forall_tsum_mul_eval_eq_one (F : ℕ → ℂ) (P : Polynomial ℂ) {r : ℝ}
-    (hr : 0 < r) (hsum : ∀ z : ℂ, ‖z‖ < r → Summable fun n : ℕ => F n * z ^ n)
-    (h : ∀ z : ℂ, ‖z‖ < r → (∑' n : ℕ, F n * z ^ n) * P.eval z = 1) :
-    PowerSeries.mk F * (P : PowerSeries ℂ) = 1 := by
-
-  set G : ℕ → ℂ := fun n => PowerSeries.coeff n (PowerSeries.mk F * (P : PowerSeries ℂ)) with hG
-  have hA : ∀ z : ℂ, ‖z‖ < r → HasSum (fun n : ℕ => G n * z ^ n) ((∑' n : ℕ, F n * z ^ n) * P.eval z) :=
-    fun z hz => hasSum_coeff_mk_mul_coe_mul_pow F P z (hsum z hz)
-  have hB : ∀ z : ℂ, ‖z‖ < r → HasSum (fun n : ℕ => G n * z ^ n) 1 := fun z hz => h z hz ▸ hA z hz
-  have hC : ∀ n : ℕ, G n = if n = 0 then 1 else 0 := by
-    set Gc : ℕ → ℂ := fun n => if n = 0 then (1 : ℂ) else 0 with hGc
-
-    have hr2 : (0 : ℝ) < r / 2 := by positivity
-    have hsumG : HasSum (fun n : ℕ => G n * ((r / 2 : ℝ) : ℂ) ^ n) 1 := by
-      refine hB _ ?_
-      rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr2]
-      linarith
-    have hradG : (0 : ENNReal) < (FormalMultilinearSeries.ofScalars ℂ G).radius := by
-      refine lt_of_lt_of_le ?_
-        ((FormalMultilinearSeries.ofScalars ℂ G).le_radius_of_tendsto (r := ⟨r / 2, hr2.le⟩) (l := 0) ?_)
-      · exact ENNReal.coe_pos.mpr (by exact_mod_cast hr2)
-      · have ht := hsumG.summable.tendsto_atTop_zero
-        have ht' := ht.norm
-        simp only [norm_zero, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr2] at ht'
-        have h__ := ht'
-        try simp [FormalMultilinearSeries.ofScalars_norm] at h__
-        try simp [FormalMultilinearSeries.ofScalars_norm]
-        exact h__
-    have hradGc : (0 : ENNReal) < (FormalMultilinearSeries.ofScalars ℂ Gc).radius := by
-      refine lt_of_lt_of_le ?_
-        ((FormalMultilinearSeries.ofScalars ℂ Gc).le_radius_of_bound (C := 1) (r := 1) ?_)
-      · exact zero_lt_one
-      · intro n
-        rw [FormalMultilinearSeries.ofScalars_norm]
-        cases n <;> simp [hGc]
-
-    have h1 : HasFPowerSeriesAt (FormalMultilinearSeries.ofScalars ℂ G).sum
-        (FormalMultilinearSeries.ofScalars ℂ G) 0 :=
-      ((FormalMultilinearSeries.ofScalars ℂ G).hasFPowerSeriesOnBall hradG).hasFPowerSeriesAt
-    have h2 : HasFPowerSeriesAt (FormalMultilinearSeries.ofScalars ℂ Gc).sum
-        (FormalMultilinearSeries.ofScalars ℂ Gc) 0 :=
-      ((FormalMultilinearSeries.ofScalars ℂ Gc).hasFPowerSeriesOnBall hradGc).hasFPowerSeriesAt
-    have heq : ∀ᶠ z in 𝓝 (0 : ℂ), (FormalMultilinearSeries.ofScalars ℂ G).sum z =
-        (FormalMultilinearSeries.ofScalars ℂ Gc).sum z := by
-      filter_upwards [Metric.ball_mem_nhds (0 : ℂ) hr] with z hz
-      rw [Metric.mem_ball, dist_zero_right] at hz
-      have hGz : (FormalMultilinearSeries.ofScalars ℂ G).sum z = 1 := by
-        change FormalMultilinearSeries.ofScalarsSum G z = 1
-        rw [FormalMultilinearSeries.ofScalars_sum_eq]
-        simpa only [smul_eq_mul] using (hB z hz).tsum_eq
-      have hGcz : (FormalMultilinearSeries.ofScalars ℂ Gc).sum z = 1 := by
-        change FormalMultilinearSeries.ofScalarsSum Gc z = 1
-        rw [FormalMultilinearSeries.ofScalars_sum_eq]
-        simp [hGc]
-      rw [hGz, hGcz]
-    have hser := h1.eq_formalMultilinearSeries_of_eventually h2 heq
-    have hfun : G = Gc := FormalMultilinearSeries.ofScalars_series_injective ℂ ℂ hser
-    intro n
-    exact congrFun hfun n
-  ext n
-  simpa [hG] using hC n
-
 theorem exists_re_lt_and_cpow_neg_eq {N : ℝ} (hN : 1 < N) (σ : ℝ) {X : ℂ} (hX : X ≠ 0)
     (hXr : ‖X‖ < N ^ (-σ)) : ∃ s : ℂ, σ < s.re ∧ ((N : ℂ) ^ (-s)) = X := by
   have hN0 : (0 : ℝ) < N := by linarith
@@ -285,21 +207,6 @@ theorem coeff_zero_mul_eval_zero_eq_eval_zero_of_forall_ne_zero (F : ℕ → ℂ
   have h0 : g 0 = R.eval 0 := tendsto_nhds_unique h1 h2
   simpa only [hg, hval, tsum_mul_zero_pow] using h0
 
-theorem coeff_zero_mul_eval_zero_eq_of_forall_ne_zero (F : ℕ → ℂ) (P : Polynomial ℂ) (C : ℂ) {r : ℝ}
-    (hr : 0 < r) (hsum : ∀ z : ℂ, z ≠ 0 → ‖z‖ < r → Summable fun n : ℕ => F n * z ^ n)
-    (h : ∀ z : ℂ, z ≠ 0 → ‖z‖ < r → (∑' n : ℕ, F n * z ^ n) * P.eval z = C) :
-    F 0 * P.eval 0 = C := by
-  have := coeff_zero_mul_eval_zero_eq_eval_zero_of_forall_ne_zero F P (Polynomial.C C) hr hsum
-    fun z hz hzr => by rw [Polynomial.eval_C]; exact h z hz hzr
-  rwa [Polynomial.eval_C] at this
-
-theorem eval_mul_natCast_cpow_neg_add_half_add_half (N : ℕ) (hN : 1 < N) (E : Polynomial ℂ) (a w : ℂ) :
-    E.eval (a * (N : ℂ) ^ (-(w + 1 / 2 + 1 / 2))) =
-      (E.comp (Polynomial.C (a * (N : ℂ) ^ (-(1 : ℂ))) * Polynomial.X)).eval ((N : ℂ) ^ (-w)) := by
-  have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-  rw [Polynomial.eval_comp, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_X,
-    show -(w + 1 / 2 + 1 / 2) = -(1 : ℂ) + -w by ring, Complex.cpow_add _ _ hN0, mul_assoc]
-
 end LanglandsTunnell.CubicInduction.PuncturedDisc
 
 end ConstantTermOffPuncturedDisc
@@ -307,15 +214,6 @@ end ConstantTermOffPuncturedDisc
 section ComplexPowerIdentities
 
 namespace SphericalValuesLemmas
-
-theorem ofReal_zpow_neg_cpow {N : ℝ} (hN : 0 < N) (k : ℕ) (w : ℂ) :
-    (((N ^ (-(k : ℤ)) : ℝ) : ℂ)) ^ w = ((N : ℂ) ^ (-w)) ^ k := by
-  have h1 : (N ^ (-(k : ℤ)) : ℝ) = N ^ (-(k : ℝ)) := by
-    rw [show (-(k : ℝ)) = ((-(k : ℤ) : ℤ) : ℝ) by push_cast; ring, Real.rpow_intCast]
-  rw [h1, ← Complex.cpow_mul_ofReal_nonneg hN.le, ← Complex.cpow_nat_mul]
-  congr 1
-  push_cast
-  ring
 
 end SphericalValuesLemmas
 
@@ -332,126 +230,6 @@ p2m_open "LanglandsTunnell.CubicInduction LanglandsTunnell"
 
 noncomputable def pairComplete (x₁ x₂ : ℂ) (j : ℕ) : ℂ :=
   ∑ i ∈ Finset.range (j + 1), x₁ ^ i * x₂ ^ (j - i)
-
-def seqMinor (b : ℕ → ℂ) (k₁ : ℕ) : ℕ → ℂ
-  | 0 => b k₁ * b 0
-  | k + 1 => b k₁ * b (k + 1) - b (k₁ + 1) * b k
-
-theorem sum_seqMinor_telescope (b : ℕ → ℂ) (n : ℕ) :
-    ∀ c : ℕ, c ≤ n → ∑ k ∈ Finset.range (c + 1), seqMinor b (n - k) k = b (n - c) * b c := by
-  intro c
-  induction c with
-  | zero => intro _; simp [seqMinor]
-  | succ c ih =>
-    intro hc
-    rw [Finset.sum_range_succ, ih (Nat.le_of_succ_le hc)]
-    have h : n - (c + 1) + 1 = n - c := by omega
-    simp only [seqMinor, h]
-    ring
-
-theorem pow_mul_pairComplete_eq (x₁ x₂ : ℂ) (n k : ℕ) (hk : k ∈ Finset.range (n / 2 + 1)) :
-    (x₁ * x₂) ^ k * pairComplete x₁ x₂ (n - 2 * k) =
-      ∑ a ∈ Finset.range (n + 1), if k ≤ a ∧ a ≤ n - k then x₁ ^ a * x₂ ^ (n - a) else 0 := by
-  have hk' : 2 * k ≤ n := by
-    have := Finset.mem_range.mp hk
-    omega
-  unfold pairComplete
-  rw [Finset.mul_sum, Finset.sum_ite, Finset.sum_const_zero, add_zero]
-
-  have himage : (Finset.range (n + 1)).filter (fun a => k ≤ a ∧ a ≤ n - k) =
-      (Finset.range (n - 2 * k + 1)).map (addLeftEmbedding k) := by
-    ext a
-    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_map, addLeftEmbedding_apply]
-    constructor
-    · rintro ⟨_, hka, han⟩
-      exact ⟨a - k, by omega, by omega⟩
-    · rintro ⟨i, hi, rfl⟩
-      omega
-  simp only [himage, Finset.sum_map]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  have hi' : i ≤ n - 2 * k := by
-    have := Finset.mem_range.mp hi
-    omega
-  simp only [addLeftEmbedding_apply]
-  have e₁ : n - (k + i) = n - 2 * k - i + k := by omega
-  rw [e₁, pow_add, pow_add, mul_pow]
-  ring
-
-theorem sum_mul_pow_eq_sum_pairComplete_mul_seqMinor (b : ℕ → ℂ) (x₁ x₂ : ℂ) (n : ℕ) :
-    ∑ m ∈ Finset.range (n + 1), b m * b (n - m) * (x₁ ^ m * x₂ ^ (n - m)) =
-      ∑ k ∈ Finset.range (n / 2 + 1),
-        (x₁ * x₂) ^ k * pairComplete x₁ x₂ (n - 2 * k) * seqMinor b (n - k) k := by
-
-  have hrhs : ∀ k ∈ Finset.range (n / 2 + 1),
-      (x₁ * x₂) ^ k * pairComplete x₁ x₂ (n - 2 * k) * seqMinor b (n - k) k =
-        ∑ a ∈ Finset.range (n + 1),
-          if k ≤ a ∧ a ≤ n - k then x₁ ^ a * x₂ ^ (n - a) * seqMinor b (n - k) k else 0 := by
-    intro k hk
-    rw [pow_mul_pairComplete_eq x₁ x₂ n k hk, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun a _ => ?_
-    split_ifs <;> simp
-  rw [Finset.sum_congr rfl hrhs, Finset.sum_comm]
-  refine Finset.sum_congr rfl fun a ha => ?_
-  have ha' : a ≤ n := by
-    have := Finset.mem_range.mp ha
-    omega
-
-  set c := min a (n - a) with hc
-  have hfilter : (Finset.range (n / 2 + 1)).filter (fun k => k ≤ a ∧ a ≤ n - k) = Finset.range (c + 1) := by
-    ext k
-    simp only [Finset.mem_filter, Finset.mem_range, hc]
-    omega
-  rw [← Finset.sum_filter]
-  simp only [hfilter]
-  have hsum : ∑ k ∈ Finset.range (c + 1), x₁ ^ a * x₂ ^ (n - a) * seqMinor b (n - k) k =
-      x₁ ^ a * x₂ ^ (n - a) * ∑ k ∈ Finset.range (c + 1), seqMinor b (n - k) k := by
-    rw [Finset.mul_sum]
-  rw [hsum, sum_seqMinor_telescope b n c (by omega)]
-
-  rcases le_total a (n - a) with h | h
-  · have e : c = a := min_eq_left h
-    rw [e]
-    ring
-  · have e : c = n - a := min_eq_right h
-    have e' : n - (n - a) = a := by omega
-    rw [e, e']
-    ring
-
-theorem sum_range_add_two (f : ℕ → ℂ) (m : ℕ) :
-    ∑ k ∈ Finset.range (m + 2), f k = f 0 + f 1 + ∑ k ∈ Finset.range m, f (k + 2) := by
-  rw [Finset.sum_range_succ', Finset.sum_range_succ']
-  ring
-
-theorem sum_cut_eq_kappa_mul (b h : ℕ → ℂ) (κ : ℂ) (hh0 : h 0 = 1)
-    (hA : ∀ k : ℕ, b (k + 2) * b 2 - b (k + 3) * b 1 = κ * h k)
-    (hB : ∀ k₁ k₂ : ℕ, b (k₁ + 2) * b (k₂ + 3) - b (k₁ + 3) * b (k₂ + 2) =
-      κ * (h k₁ * h (k₂ + 1) - h (k₁ + 1) * h k₂))
-    (x₁ x₂ : ℂ) (n : ℕ) :
-    ∑ k ∈ Finset.range (n / 2 + 1),
-        (x₁ * x₂) ^ (k + 2) * pairComplete x₁ x₂ (n - 2 * k) * seqMinor b (n - k + 2) (k + 2) =
-      κ * ((x₁ * x₂) ^ 2 * ∑ k ∈ Finset.range (n / 2 + 1),
-        (x₁ * x₂) ^ k * pairComplete x₁ x₂ (n - 2 * k) * seqMinor h (n - k) k) := by
-  rw [Finset.mul_sum, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun k hk => ?_
-  have hkn : k ≤ n := by
-    have := Finset.mem_range.mp hk
-    omega
-  cases k with
-  | zero =>
-    have e := hA n
-    simp only [seqMinor, hh0, Nat.sub_zero]
-    linear_combination (x₁ * x₂) ^ (0 + 2) * pairComplete x₁ x₂ (n - 2 * 0) * e
-  | succ k =>
-    obtain ⟨k₁, rfl⟩ : ∃ k₁, n = k₁ + (k + 1) := ⟨n - (k + 1), by omega⟩
-    have e₁ : k₁ + (k + 1) - (k + 1) + 2 = k₁ + 2 := by omega
-    have e₂ : k₁ + (k + 1) - (k + 1) = k₁ := by omega
-    have e := hB k₁ k
-    rw [e₁, e₂]
-    show (x₁ * x₂) ^ (k + 1 + 2) * pairComplete x₁ x₂ (k₁ + (k + 1) - 2 * (k + 1)) *
-          (b (k₁ + 2) * b (k + 3) - b (k₁ + 3) * b (k + 2)) =
-        κ * ((x₁ * x₂) ^ 2 * ((x₁ * x₂) ^ (k + 1) * pairComplete x₁ x₂ (k₁ + (k + 1) - 2 * (k + 1)) *
-          (h k₁ * h (k + 1) - h (k₁ + 1) * h k)))
-    linear_combination ((x₁ * x₂) ^ (k + 1 + 2) * pairComplete x₁ x₂ (k₁ + (k + 1) - 2 * (k + 1))) * e
 
 end LanglandsTunnell.CubicInduction.TwoRowProduct
 
@@ -560,28 +338,6 @@ theorem eq_of_forall_hasSum_eq (a c : ℕ → ℂ) (S : ℂ → ℂ) {r : ℝ} (
     rw [haz, hcz]
   exact FormalMultilinearSeries.ofScalars_series_injective ℂ ℂ (h1.eq_formalMultilinearSeries_of_eventually h2 heq)
 
-theorem eq_seqMinor_on_cone_of_forall_hasSum (b : ℕ → ℂ) (V : ℕ → ℕ → ℂ) (S : ℂ → ℂ → ℂ → ℂ) {r : ℝ}
-    (hr : 0 < r)
-    (hV : ∀ x₁ x₂ : ℂ, x₁ * x₂ ≠ 0 → ∀ z : ℂ, ‖z‖ < r →
-      HasSum (fun n : ℕ =>
-        (∑ k ∈ Finset.range (n / 2 + 1), (x₁ * x₂) ^ k * pairComplete x₁ x₂ (n - 2 * k) * V (n - k) k) * z ^ n)
-        (S x₁ x₂ z))
-    (hb : ∀ x₁ x₂ : ℂ, x₁ * x₂ ≠ 0 → ∀ z : ℂ, ‖z‖ < r →
-      HasSum (fun n : ℕ =>
-        (∑ m ∈ Finset.range (n + 1), b m * b (n - m) * (x₁ ^ m * x₂ ^ (n - m))) * z ^ n)
-        (S x₁ x₂ z)) :
-    ∀ n k : ℕ, k ≤ n / 2 → V (n - k) k = seqMinor b (n - k) k := by
-  refine eq_on_cone_of_forall_sum_pairComplete_mul_eq V (seqMinor b) ?_
-  intro x₁ x₂ hx n
-  have hcoeff : (∑ k ∈ Finset.range (n / 2 + 1), (x₁ * x₂) ^ k * pairComplete x₁ x₂ (n - 2 * k) * V (n - k) k) =
-      ∑ m ∈ Finset.range (n + 1), b m * b (n - m) * (x₁ ^ m * x₂ ^ (n - m)) :=
-    congrFun (eq_of_forall_hasSum_eq
-      (fun n : ℕ => ∑ k ∈ Finset.range (n / 2 + 1), (x₁ * x₂) ^ k * pairComplete x₁ x₂ (n - 2 * k) * V (n - k) k)
-      (fun n : ℕ => ∑ m ∈ Finset.range (n + 1), b m * b (n - m) * (x₁ ^ m * x₂ ^ (n - m)))
-      (S x₁ x₂) hr (hV x₁ x₂ hx) (hb x₁ x₂ hx)) n
-  rw [hcoeff]
-  exact sum_mul_pow_eq_sum_pairComplete_mul_seqMinor b x₁ x₂ n
-
 end LanglandsTunnell.CubicInduction.TwoRowProduct
 
 end DualCoefficientReadOff
@@ -594,44 +350,6 @@ namespace CubicInduction
 p2m_export "LanglandsTunnell.CubicInduction" "embedMat2 iotaGL coe_iotaGL varpi eq_zero_of_forall_sum_mul_pow_mul_heckeRecursionSeq_eq_zero exists_unipotent_localLevelOne_scalarPi_diagZ_torusFactor_of_ne_zero"
 namespace FormalReadOff
 p2m_open "LanglandsTunnell.CubicInduction LanglandsTunnell"
-
-theorem rescale_mul_rescale_coe_eq_one (H : PowerSeries ℂ) (Q : Polynomial ℂ)
-    (hH : H * (Q : PowerSeries ℂ) = 1) (x : ℂ) :
-    PowerSeries.rescale x H * PowerSeries.rescale x (Q : PowerSeries ℂ) = 1 := by
-  rw [← map_mul, hH, map_one]
-
-theorem coe_comp_C_mul_X (p : Polynomial ℂ) (x : ℂ) :
-    ((p.comp (Polynomial.C x * Polynomial.X) : Polynomial ℂ) : PowerSeries ℂ) =
-      PowerSeries.rescale x (p : PowerSeries ℂ) := by
-  ext n
-  rw [Polynomial.coeff_coe, Polynomial.comp_C_mul_X_coeff, PowerSeries.coeff_rescale, Polynomial.coeff_coe,
-    mul_comm]
-
-theorem coeff_eq_sum_range_of_mul_coe_comp_eq (S H : PowerSeries ℂ) (Q U : Polynomial ℂ) (x₁ x₂ : ℂ)
-    (hH : H * (Q : PowerSeries ℂ) = 1)
-    (hS : S * ((Q.comp (Polynomial.C x₁ * Polynomial.X) * Q.comp (Polynomial.C x₂ * Polynomial.X) :
-        Polynomial ℂ) : PowerSeries ℂ) =
-      ((U.comp (Polynomial.C x₁ * Polynomial.X) * U.comp (Polynomial.C x₂ * Polynomial.X) :
-        Polynomial ℂ) : PowerSeries ℂ))
-    (n : ℕ) :
-    PowerSeries.coeff n S =
-      ∑ m ∈ Finset.range (n + 1),
-        PowerSeries.coeff m ((U : PowerSeries ℂ) * H) * PowerSeries.coeff (n - m) ((U : PowerSeries ℂ) * H) *
-          (x₁ ^ m * x₂ ^ (n - m)) := by
-  have h₁ := rescale_mul_rescale_coe_eq_one H Q hH x₁
-  have h₂ := rescale_mul_rescale_coe_eq_one H Q hH x₂
-  rw [Polynomial.coe_mul, Polynomial.coe_mul, coe_comp_C_mul_X, coe_comp_C_mul_X, coe_comp_C_mul_X,
-    coe_comp_C_mul_X] at hS
-
-  have hprod : S =
-      PowerSeries.rescale x₁ ((U : PowerSeries ℂ) * H) * PowerSeries.rescale x₂ ((U : PowerSeries ℂ) * H) := by
-    rw [map_mul, map_mul]
-    linear_combination (PowerSeries.rescale x₁ H * PowerSeries.rescale x₂ H) * hS -
-      (S * (PowerSeries.rescale x₂ H * PowerSeries.rescale x₂ (Q : PowerSeries ℂ))) * h₁ - S * h₂
-  rw [hprod, PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  simp only [PowerSeries.coeff_rescale]
-  ring
 
 end LanglandsTunnell.CubicInduction.FormalReadOff
 
@@ -759,37 +477,6 @@ private theorem _root_.LanglandsTunnell.CubicInduction.TorusValueKit.natCast_cpo
   rw [← Complex.cpow_add _ _ hN0, show (1 / 2 : ℂ) + 1 / 2 = 1 by norm_num, Complex.cpow_one]
 
 p2m_export "LanglandsTunnell.CubicInduction.TorusValueKit" "natCast_cpow_half_mul_self"
-
-theorem coeff_quadratic_mul_mk (u₀ u₁ u₂ : ℂ) (h : ℕ → ℂ) :
-    PowerSeries.coeff 0 ((PowerSeries.C u₀ + PowerSeries.C u₁ * PowerSeries.X +
-        PowerSeries.C u₂ * PowerSeries.X ^ 2) * PowerSeries.mk h) = u₀ * h 0 ∧
-      PowerSeries.coeff 1 ((PowerSeries.C u₀ + PowerSeries.C u₁ * PowerSeries.X +
-        PowerSeries.C u₂ * PowerSeries.X ^ 2) * PowerSeries.mk h) = u₀ * h 1 + u₁ * h 0 ∧
-      ∀ n : ℕ, PowerSeries.coeff (n + 2) ((PowerSeries.C u₀ + PowerSeries.C u₁ * PowerSeries.X +
-        PowerSeries.C u₂ * PowerSeries.X ^ 2) * PowerSeries.mk h) =
-          u₀ * h (n + 2) + u₁ * h (n + 1) + u₂ * h n := by
-  have key : ∀ n : ℕ, PowerSeries.coeff n ((PowerSeries.C u₀ + PowerSeries.C u₁ * PowerSeries.X +
-      PowerSeries.C u₂ * PowerSeries.X ^ 2) * PowerSeries.mk h) =
-        u₀ * h n + u₁ * (if 1 ≤ n then h (n - 1) else 0) + u₂ * (if 2 ≤ n then h (n - 2) else 0) := by
-    intro n
-    rw [show (PowerSeries.C u₀ + PowerSeries.C u₁ * PowerSeries.X + PowerSeries.C u₂ * PowerSeries.X ^ 2) *
-        PowerSeries.mk h = PowerSeries.C u₀ * PowerSeries.mk h +
-          PowerSeries.C u₁ * (PowerSeries.X ^ 1 * PowerSeries.mk h) +
-            PowerSeries.C u₂ * (PowerSeries.X ^ 2 * PowerSeries.mk h) by ring]
-    simp only [map_add, PowerSeries.coeff_C_mul, PowerSeries.coeff_X_pow_mul', PowerSeries.coeff_mk]
-  refine ⟨?_, ?_, fun n => ?_⟩
-  · rw [key]
-    simp
-  · rw [key]
-    simp
-  · rw [key]
-    simp [show n + 2 - 1 = n + 1 by omega]
-
-theorem coeff_X_pow_mul_add_and_eq_zero (B : PowerSeries ℂ) (p : ℕ) :
-    (∀ i : ℕ, PowerSeries.coeff (i + p) (PowerSeries.X ^ p * B) = PowerSeries.coeff i B) ∧
-      ∀ i : ℕ, i < p → PowerSeries.coeff i (PowerSeries.X ^ p * B) = 0 := by
-  refine ⟨fun i => PowerSeries.coeff_X_pow_mul B p i, fun i hi => ?_⟩
-  rw [PowerSeries.coeff_X_pow_mul', if_neg (by omega)]
 
 end LanglandsTunnell.CubicInduction.TorusValueKit
 
@@ -975,14 +662,6 @@ theorem diagZ_mul_scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (m n : ℤ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem iotaGL_diagZ_mul_scalarPi_zpow_coe (π : F) (hπ : π ≠ 0) (m n : ℤ) :
-    ((LanglandsTunnell.CubicInduction.iotaGL
-        (UnramifiedWhittaker.diagZ π hπ m * UnramifiedWhittaker.scalarPi π hπ ^ n) : GL (Fin 3) F) :
-      Matrix (Fin 3) (Fin 3) F) = Matrix.diagonal ![π ^ (m + n), π ^ n, 1] := by
-  rw [LanglandsTunnell.CubicInduction.coe_iotaGL, diagZ_mul_scalarPi_zpow_coe, zpow_add₀ hπ]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [LanglandsTunnell.CubicInduction.embedMat2, Matrix.diagonal]
-
 end TorusPoints
 
 section Local
@@ -993,23 +672,6 @@ theorem psiLocal_eq_one_of_valued_le_one (x : v.adicCompletion ℚ) (hx : Valued
     NumberField.StandardAddChar.psiLocal ℚ v x = 1 :=
   LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ v x
     ((IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers (NumberField.RingOfIntegers ℚ) ℚ v).2 hx)
-
-theorem valued_zpow_eq_exp_neg {π : v.adicCompletion ℚ} (hϖ : Valued.v π = WithZero.exp (-1 : ℤ)) (k : ℤ) :
-    Valued.v (π ^ k) = WithZero.exp (-k) := by
-  rw [map_zpow₀, hϖ, ← WithZero.exp_zsmul, smul_eq_mul, show k * (-1 : ℤ) = -k by ring]
-
-theorem valued_lt_of_neg_or_neg {π : v.adicCompletion ℚ} (hϖ : Valued.v π = WithZero.exp (-1 : ℤ))
-    {m n : ℤ} (h : m < 0 ∨ n < 0) :
-    Valued.v ((![π ^ (m + n), π ^ n, 1] : Fin 3 → v.adicCompletion ℚ) 1) <
-        Valued.v ((![π ^ (m + n), π ^ n, 1] : Fin 3 → v.adicCompletion ℚ) 0) ∨
-      Valued.v ((![π ^ (m + n), π ^ n, 1] : Fin 3 → v.adicCompletion ℚ) 2) <
-        Valued.v ((![π ^ (m + n), π ^ n, 1] : Fin 3 → v.adicCompletion ℚ) 1) := by
-  show Valued.v (π ^ n) < Valued.v (π ^ (m + n)) ∨ Valued.v (1 : v.adicCompletion ℚ) < Valued.v (π ^ n)
-  have h1 : Valued.v (1 : v.adicCompletion ℚ) = WithZero.exp (0 : ℤ) := by rw [map_one, WithZero.exp_zero]
-  rw [valued_zpow_eq_exp_neg v hϖ, valued_zpow_eq_exp_neg v hϖ, h1]
-  rcases h with hm | hn
-  · exact Or.inl (WithZero.exp_lt_exp.2 (by omega))
-  · exact Or.inr (WithZero.exp_lt_exp.2 (by omega))
 
 theorem modulus_det_diagZ_mul_scalarPi_zpow {π : v.adicCompletion ℚ} (hπ : π ≠ 0)
     (hnorm : ‖π‖ = ((Ideal.absNorm v.asIdeal : ℕ) : ℝ)⁻¹) (m n : ℤ) :
@@ -1362,12 +1024,6 @@ theorem natCast_cpow_half_mul_self (N : ℕ) (hN : 1 < N) :
     (N : ℂ) ^ (1 / 2 : ℂ) * (N : ℂ) ^ (1 / 2 : ℂ) = N := by
   have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
   rw [← Complex.cpow_add _ _ hN0, show (1 / 2 : ℂ) + 1 / 2 = 1 by norm_num, Complex.cpow_one]
-
-theorem cpow_half_mul_cpow_neg_add_half_mul_cpow_neg_one_sub (N : ℕ) (hN : 1 < N) (s : ℂ) :
-    (N : ℂ) ^ (1 / 2 : ℂ) * (N : ℂ) ^ (-(s + 1 / 2)) * (N : ℂ) ^ (-(1 - s)) = (N : ℂ)⁻¹ := by
-  have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.2 (by omega)
-  rw [← Complex.cpow_add _ _ hN0, ← Complex.cpow_add _ _ hN0,
-    show (1 / 2 : ℂ) + -(s + 1 / 2) + -(1 - s) = -1 by ring, Complex.cpow_neg_one]
 
 theorem cpow_neg_sub_half (N : ℕ) (hN : 1 < N) (t : ℂ) :
     (N : ℂ) ^ (-(t - 1 / 2)) = (N : ℂ) ^ (1 / 2 : ℂ) * (N : ℂ) ^ (-t) := by

@@ -62,29 +62,6 @@ theorem reduceFst_smul (Psp : JHPlaceSpecialization p M H hpM A)
       (fun x => smul_alpha α hα_coe σ x) W]
   exact Psp.d6_inertia σ hσ _
 
-theorem reduceSnd_smul (Psp : JHPlaceSpecialization p M H hpM A)
-    (θ : ↥(xHFunctionFieldBar M H) ≃ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hθgal : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (f : ↥(xHFunctionFieldBar M H)),
-      θ (arithmeticGalois (L := AlgebraicClosure ℚ) (xHFunctionField M H) σ • f) =
-        arithmeticGalois (L := AlgebraicClosure ℚ) (xHFunctionField M H) σ • θ f)
-    (α : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hβ : (θ.toAlgHom.comp α).IsIntegral)
-    (hα_coe : ∀ u, ((α u : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)))
-    (δ : Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) → Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)))
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : σ ∈ A.inertiaSubgroupIn ℚ)
-    (W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) :
-    Psp.reduceSnd (θ.toAlgHom.comp α) hβ δ (arithmeticGalois (L := AlgebraicClosure ℚ) (xHFunctionField M H) σ • W) =
-      Psp.reduceSnd (θ.toAlgHom.comp α) hβ δ W := by
-  show δ (Psp.sp ((arithmeticGalois (L := AlgebraicClosure ℚ) (xHFunctionField M H) σ • W).restrictAlong (θ.toAlgHom.comp α) hβ)) =
-    δ (Psp.sp (W.restrictAlong (θ.toAlgHom.comp α) hβ))
-  rw [restrictAlong_semilinearAut_smul (θ.toAlgHom.comp α) hβ
-      (g := arithmeticGalois (L := AlgebraicClosure ℚ) (xHFunctionField (M / p) (infSubgroup p M H hpM)) σ)
-      (g' := arithmeticGalois (L := AlgebraicClosure ℚ) (xHFunctionField M H) σ)
-      (fun x => by
-        show arithmeticGalois (L := AlgebraicClosure ℚ) (xHFunctionField M H) σ • θ (α x) = θ (α _)
-        rw [← hθgal, smul_alpha α hα_coe σ x]) W]
-  exact congrArg δ (Psp.d6_inertia σ hσ _)
-
 end CsHEqv
 
 namespace CoupledH
@@ -184,67 +161,6 @@ theorem tent_sum_mul (n : ℕ) (δ : ℚ) (h0 : 0 ≤ δ) (hn : δ ≤ n) :
 section ValueGroup
 open Classical
 variable {Γ : Type*} [LinearOrderedCommGroupWithZero Γ]
-
-theorem eq_one_of_pow_eq_one {x : Γ} {n : ℕ} (hn : n ≠ 0) (h : x ^ n = 1) : x = 1 := by
-  have hx0 : x ≠ 0 := by rintro rfl; rw [zero_pow hn] at h; exact zero_ne_one h
-  set u : Γˣ := Units.mk0 x hx0 with hu
-  have hun : u ^ n = 1 := Units.ext (by rw [Units.val_pow_eq_pow_val, hu, Units.val_mk0, h, Units.val_one])
-  have hu1 : u = 1 := by
-    rcases lt_trichotomy u 1 with hlt | heq | hgt
-    · exact absurd hun (pow_lt_one' hlt hn).ne
-    · exact heq
-    · exact absurd hun (one_lt_pow' hgt hn).ne'
-  have := congrArg (fun v : Γˣ => (v : Γ)) hu1
-  simpa [hu] using this
-
-theorem prod_zpow_eq_zpow_sum₀ {Γ : Type*} [CommGroupWithZero Γ] {ι : Type*} (s : Finset ι) (γ : Γ) (hγ : γ ≠ 0)
-    (f : ι → ℤ) : ∏ i ∈ s, γ ^ f i = γ ^ (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, ih, zpow_add₀ hγ]
-
-theorem prod_zpow_mul_zpow_eq_one {ι : Type*} (s : Finset ι) (y : ι → Γ) (g : Γ) (hg : g ≠ 0)
-    (e : ι → ℤ) (δ : ι → ℚ) (hδ : ∀ i ∈ s, 0 ≤ δ i)
-    (hy : ∀ i ∈ s, y i ^ (δ i).den = g ^ (δ i).num.toNat)
-    (m : ℤ) (hm : ∑ i ∈ s, (e i : ℚ) * δ i = m) :
-    (∏ i ∈ s, y i ^ (-(e i))) * g ^ m = 1 := by
-  classical
-  set N : ℕ := ∏ i ∈ s, (δ i).den with hN
-  have hNpos : 0 < N := Finset.prod_pos fun i _ => (δ i).den_pos
-  have hdvd : ∀ i ∈ s, (δ i).den ∣ N := fun i hi => Finset.dvd_prod_of_mem _ hi
-
-  have hterm : ∀ i ∈ s, (y i ^ (-(e i))) ^ N = g ^ ((((δ i).num.toNat * (N / (δ i).den) : ℕ) : ℤ) * (-(e i))) := by
-    intro i hi
-    obtain ⟨c, hc⟩ := hdvd i hi
-    have hNd : N / (δ i).den = c := by rw [hc, Nat.mul_div_cancel_left _ (δ i).den_pos]
-    rw [hNd]
-    calc (y i ^ (-(e i))) ^ N = ((y i) ^ N) ^ (-(e i)) := by
-            rw [← zpow_natCast, ← zpow_mul, mul_comm, zpow_mul, zpow_natCast]
-      _ = (g ^ ((δ i).num.toNat * c)) ^ (-(e i)) := by rw [hc, pow_mul, hy i hi, ← pow_mul]
-      _ = g ^ ((((δ i).num.toNat * c : ℕ) : ℤ) * (-(e i))) := by rw [← zpow_natCast, ← zpow_mul]
-
-  have hexp : (∑ i ∈ s, (((δ i).num.toNat * (N / (δ i).den) : ℕ) : ℤ) * (-(e i))) + m * N = 0 := by
-    have hi : ∀ i ∈ s, ((((δ i).num.toNat * (N / (δ i).den) : ℕ) : ℤ) : ℚ) * (-(e i : ℚ)) =
-        (N : ℚ) * (-((e i : ℚ) * δ i)) := by
-      intro i hi
-      obtain ⟨c, hc⟩ := hdvd i hi
-      have hNd : N / (δ i).den = c := by rw [hc, Nat.mul_div_cancel_left _ (δ i).den_pos]
-      have hnum' : ((δ i).num.toNat : ℚ) = (δ i).num := by
-        have : ((δ i).num.toNat : ℤ) = (δ i).num := Int.toNat_of_nonneg (Rat.num_nonneg.mpr (hδ i hi))
-        exact_mod_cast this
-      have hδeq : ((δ i).num : ℚ) = δ i * (δ i).den := (Rat.mul_den_eq_num (δ i)).symm
-      rw [hNd, Int.cast_natCast, Nat.cast_mul, hnum', hδeq, hc, Nat.cast_mul]
-      ring
-    have hq : (((∑ i ∈ s, (((δ i).num.toNat * (N / (δ i).den) : ℕ) : ℤ) * (-(e i))) + m * N : ℤ) : ℚ) = 0 := by
-      rw [Int.cast_add, Int.cast_mul, Int.cast_sum, Int.cast_natCast,
-        Finset.sum_congr rfl (fun i hi' => by rw [Int.cast_mul, Int.cast_neg, hi i hi']), ← Finset.mul_sum,
-        Finset.sum_neg_distrib, hm]
-      ring
-    exact_mod_cast hq
-  apply eq_one_of_pow_eq_one hNpos.ne'
-  rw [mul_pow, ← Finset.prod_pow, Finset.prod_congr rfl hterm, prod_zpow_eq_zpow_sum₀ s g hg, ← zpow_natCast (g ^ m),
-    ← zpow_mul, ← zpow_add₀ hg, hexp, zpow_zero]
 
 end ValueGroup
 
@@ -477,40 +393,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 theorem ne_zero_of_ord_ne_zero {v : Place K F} {g : F} (h : v.ord g ≠ 0) : g ≠ 0 := by
   rintro rfl; exact h (Place.ord_zero v)
-
-theorem prod_zpow_ne_zero (W : Finset (Place K F)) (f : Place K F → F) (n : Place K F → ℤ)
-    (hf : ∀ w ∈ W, f w ≠ 0) : ∏ w ∈ W, f w ^ n w ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun w hw => zpow_ne_zero _ (hf w hw)
-
-theorem unifFst_facts (W : Finset (Place K F)) (Rc : Place K F → (Place K F →₀ ℤ))
-    (π : Place K F → F)
-    (hunif : ∀ w' ∈ W, ∀ v : Place K F, (Finsupp.single w' (1 : ℤ) + Rc w') v = v.ord (π w'))
-    (hoff : ∀ w' ∈ W, ∀ v ∈ W, Rc w' v = 0) :
-    (∀ w' ∈ W, π w' ≠ 0) ∧
-    (∀ w ∈ W, ∀ w' ∈ W, w.ord (π w') = if w' = w then 1 else 0) := by
-  have key : ∀ w ∈ W, ∀ w' ∈ W, w.ord (π w') = if w' = w then 1 else 0 := by
-    intro w hw w' hw'
-    rw [← hunif w' hw' w, Finsupp.add_apply, hoff w' hw' w hw, add_zero, Finsupp.single_apply]
-  refine ⟨fun w' hw' => ne_zero_of_ord_ne_zero (v := w') ?_, key⟩
-  rw [key w' hw' w' hw', if_pos rfl]
-  exact one_ne_zero
-
-theorem unifSnd_facts (W : Finset (Place K F)) (Rc : Place K F → (Place K F →₀ ℤ))
-    (φ : Place K F → Place K F) (hφ : Function.Injective φ) (hφW : ∀ w ∈ W, φ w ∈ W)
-    (π' : Place K F → F)
-    (hunif : ∀ w' ∈ W, ∀ v : Place K F, (Finsupp.single (φ w') (1 : ℤ) + Rc w') v = v.ord (π' w'))
-    (hoff : ∀ w' ∈ W, ∀ v ∈ W, Rc w' v = 0) :
-    (∀ w' ∈ W, π' w' ≠ 0) ∧
-    (∀ w ∈ W, ∀ w' ∈ W, (φ w).ord (π' w') = if w' = w then 1 else 0) := by
-  have key : ∀ w ∈ W, ∀ w' ∈ W, (φ w).ord (π' w') = if w' = w then 1 else 0 := by
-    intro w hw w' hw'
-    rw [← hunif w' hw' (φ w), Finsupp.add_apply, hoff w' hw' (φ w) (hφW w hw), add_zero, Finsupp.single_apply]
-    by_cases h : w' = w
-    · subst h; simp
-    · rw [if_neg (fun h' => h (hφ h')), if_neg h]
-  refine ⟨fun w' hw' => ne_zero_of_ord_ne_zero (v := φ w') ?_, key⟩
-  rw [key w' hw' w' hw', if_pos rfl]
-  exact one_ne_zero
 
 theorem unif_facts {ι : Type*} (I : Finset ι) (node : ι → Place K F) (hnode : Set.InjOn node I)
     (Rc : ι → (Place K F →₀ ℤ)) (π : ι → F)

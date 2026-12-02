@@ -20,10 +20,6 @@ namespace R2LocIso
 
 variable {S : Type u} [CommRing S]
 
-theorem locIsoOnBase_of_iso {S' : Type u} [CommRing S'] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of S'))
-    {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' :=
-  fun _ => ⟨⊤, trivial, ⟨(Scheme.Modules.pullback _).mapIso e⟩⟩
-
 noncomputable def dualIso {X : Scheme.{u}} {M M' : X.Modules} (e : M ≅ M') :
     Scheme.Modules.dual M ≅ Scheme.Modules.dual M' :=
   ((MonoidalClosed.internalHom (C := X.Modules)).mapIso e.op.symm).app (𝟙_ X.Modules)
@@ -55,58 +51,6 @@ theorem locIsoOnBase_mumfordBundle {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat
     LocIsoOnBase.pullback_of_comp_eq (pullback.fst f f ≫ f) (pullback.snd f f) (𝟙 _)
       (by rw [Category.comp_id]; exact pullback.condition.symm) hd
   exact LocIsoOnBase.tensor h1 (LocIsoOnBase.tensor h2 h3)
-
-theorem geomFibreH0Finrank_eq_of_locIsoOnBase {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of S)) {𝓛 𝓛' : A.Modules}
-    (h : LocIsoOnBase f 𝓛 𝓛') (k : Type u) [Field k] (sk : S →+* k) :
-    Scheme.Modules.geomFibreH0Finrank f 𝓛 k sk = Scheme.Modules.geomFibreH0Finrank f 𝓛' k sk := by
-  classical
-
-  let s : ↥(Spec (CommRingCat.of S)) := (⟨RingHom.ker sk, RingHom.ker_isPrime sk⟩ : PrimeSpectrum S)
-  obtain ⟨U, hsU, ⟨e⟩⟩ := h s
-
-  obtain ⟨V, ⟨r, rfl⟩, hsV, hVU⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.1
-    (PrimeSpectrum.isBasis_basic_opens (R := S))) hsU
-  have hr : sk r ≠ 0 := by
-    have : r ∉ RingHom.ker sk := (PrimeSpectrum.mem_basicOpen r s).1 hsV
-    rwa [RingHom.mem_ker] at this
-
-  let S' : Type u := Localization.Away r
-  let φ : S →+* S' := algebraMap S S'
-  let ψ : Spec (CommRingCat.of S') ⟶ Spec (CommRingCat.of S) := Spec.map (CommRingCat.ofHom φ)
-  let c := pullback.fst f ψ
-  let f' := pullback.snd f ψ
-  have hc : IsPullback c f' f ψ := IsPullback.of_hasPullback f ψ
-
-  have hunit : IsUnit (sk r) := isUnit_iff_ne_zero.2 hr
-  let sK : S' →+* k := IsLocalization.Away.lift r hunit
-  have hsK : sK.comp φ = sk := IsLocalization.Away.lift_comp r hunit
-
-  have hrange : Set.range (c : ↥(pullback f ψ) → ↥A) ⊆ Set.range ((f ⁻¹ᵁ U).ι : ↥(f ⁻¹ᵁ U) → ↥A) := by
-    rw [Scheme.Opens.range_ι]
-    rintro _ ⟨a, rfl⟩
-    show f.base (c.base a) ∈ U
-    have h1 : f.base (c.base a) = ψ.base (f'.base a) := by
-      exact congrArg (fun g => g.base a) (pullback.condition (f := f) (g := ψ))
-    rw [h1]
-    apply hVU
-    rw [show ψ.base (f'.base a) = PrimeSpectrum.comap φ (f'.base a) by simp [ψ, Spec.map_base]; rfl]
-    rw [PrimeSpectrum.mem_basicOpen, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
-    intro hmem
-    exact (f'.base a).2.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem
-      (IsLocalization.Away.algebraMap_isUnit r))
-  let c' := IsOpenImmersion.lift (f ⁻¹ᵁ U).ι c hrange
-  have hc' : c' ≫ (f ⁻¹ᵁ U).ι = c := IsOpenImmersion.lift_fac _ _ _
-
-  have ec : (Scheme.Modules.pullback c).obj 𝓛 ≅ (Scheme.Modules.pullback c).obj 𝓛' :=
-    (Scheme.Modules.pullbackCongr hc'.symm).app 𝓛 ≪≫ ((Scheme.Modules.pullbackComp c' (f ⁻¹ᵁ U).ι).app 𝓛).symm ≪≫
-      (Scheme.Modules.pullback c').mapIso e ≪≫ (Scheme.Modules.pullbackComp c' (f ⁻¹ᵁ U).ι).app 𝓛' ≪≫
-      (Scheme.Modules.pullbackCongr hc').app 𝓛'
-  have h1 := AlgebraicGeometry.Scheme.Modules.geomFibreH0Finrank_eq_of_isPullback φ f f' c hc 𝓛
-    ((Scheme.Modules.pullback c).obj 𝓛') ec k sK
-  have h2 := AlgebraicGeometry.Scheme.Modules.geomFibreH0Finrank_eq_of_isPullback φ f f' c hc 𝓛'
-    ((Scheme.Modules.pullback c).obj 𝓛') (Iso.refl _) k sK
-  rw [hsK] at h1 h2
-  rw [← h1, h2]
 
 end R2LocIso
 

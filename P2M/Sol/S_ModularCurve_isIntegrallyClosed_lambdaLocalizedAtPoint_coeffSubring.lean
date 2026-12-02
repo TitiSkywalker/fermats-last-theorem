@@ -67,9 +67,6 @@ theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A
 def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
   (evHom q A red a K).comp MvPolynomial.C
 
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
-
 end Defs
 
 section RedLemmas

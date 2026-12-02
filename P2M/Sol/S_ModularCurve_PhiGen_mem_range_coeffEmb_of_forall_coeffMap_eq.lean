@@ -154,13 +154,6 @@ section RangeDescent
 
 variable {K : Type*} [Field K]
 
-theorem phiProd_coeff_mem_range_qExpand (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ)
-    (J : LaurentSeries K) (conj : Fin (ℓ + 1) → LaurentSeries K)
-    (hζ : IsPrimitiveRoot (ζ : K) ℓ) (hconj0 : conj 0 = qExpand K (ℓ * ℓ) J)
-    (hconjS : ∀ b : Fin ℓ, conj b.succ = qTwist (ζ ^ (b : ℕ)) J) (k : ℕ) :
-    (phiProd ℓ conj).coeff k ∈ Set.range (qExpand K ℓ) :=
-  mem_range_qExpand_of_qTwist_eq hζ (qTwist_phiProd_coeff hζ hconj0 hconjS k)
-
 end RangeDescent
 
 section GaloisMap
@@ -182,21 +175,6 @@ end GaloisMap
 section GaloisCoeff
 
 variable {K : Type*} [Field K]
-
-theorem coeffMap_phiProd_coeff (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ)
-    (J : LaurentSeries K) (conj : Fin (ℓ + 1) → LaurentSeries K) (σ : K →+* K)
-    (hσJ : coeffMap σ J = J) (e : Fin ℓ ≃ Fin ℓ)
-    (hσζ : ∀ b : Fin ℓ, σ ((ζ : K) ^ (b : ℕ)) = (ζ : K) ^ ((e b : Fin ℓ) : ℕ))
-    (hconj0 : conj 0 = qExpand K (ℓ * ℓ) J)
-    (hconjS : ∀ b : Fin ℓ, conj b.succ = qTwist (ζ ^ (b : ℕ)) J) (k : ℕ) :
-    coeffMap σ ((phiProd ℓ conj).coeff k) = (phiProd ℓ conj).coeff k := by
-  refine map_phiProd_coeff_of_perm (coeffMap σ) e ?_ ?_ k
-  · rw [hconj0, coeffMap_qExpand, hσJ]
-  · intro b
-    rw [hconjS b, hconjS (e b),
-      coeffMap_qTwist σ (ζ ^ (b : ℕ)) (ζ ^ ((e b : Fin ℓ) : ℕ))
-        (by rw [Units.val_pow_eq_pow_val, Units.val_pow_eq_pow_val, hσζ b]),
-      hσJ]
 
 end GaloisCoeff
 
@@ -231,70 +209,11 @@ section GaloisPerm
 
 variable {K : Type*} [Field K] {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)] {ζ : Kˣ}
 
-theorem exists_galoisPerm (hζ : IsPrimitiveRoot (ζ : K) ℓ) (σ : K →+* K) :
-    ∃ e : Fin ℓ ≃ Fin ℓ,
-      ∀ b : Fin ℓ, σ ((ζ : K) ^ (b : ℕ)) = (ζ : K) ^ ((e b : Fin ℓ) : ℕ) := by
-
-  have hσζ : (σ (ζ : K)) ^ ℓ = 1 := by
-    rw [← map_pow, hζ.pow_eq_one, map_one]
-  obtain ⟨a, -, ha⟩ := hζ.eq_pow_of_pow_eq_one hσζ
-
-  set e₀ : Fin ℓ → Fin ℓ := fun b => ⟨(a * (b : ℕ)) % ℓ, Nat.mod_lt _ hℓ.out.pos⟩
-
-  have hkey : ∀ b : Fin ℓ, σ ((ζ : K) ^ (b : ℕ)) = (ζ : K) ^ ((e₀ b : Fin ℓ) : ℕ) := by
-    intro b
-    show σ ((ζ : K) ^ (b : ℕ)) = (ζ : K) ^ ((a * (b : ℕ)) % ℓ)
-    rw [map_pow, ← ha, ← pow_mul]
-    exact pow_eq_pow_mod _ hζ.pow_eq_one
-
-  have hinj : Function.Injective e₀ := by
-    intro b b' hbb'
-    have h1 : σ ((ζ : K) ^ (b : ℕ)) = σ ((ζ : K) ^ ((b' : Fin ℓ) : ℕ)) := by
-      rw [hkey b, hkey b', hbb']
-    exact Fin.ext (hζ.pow_inj b.isLt b'.isLt (σ.injective h1))
-  exact ⟨Equiv.ofBijective e₀ (Finite.injective_iff_bijective.mp hinj), hkey⟩
-
 end GaloisPerm
 
 section Descent
 
 variable {K : Type*} [Field K] [Algebra ℚ K]
-
-theorem mem_range_coeffEmb_qExpand_of_mem_inter {ℓ : ℕ} [hℓ : Fact (Nat.Prime ℓ)]
-    {f : LaurentSeries K} (h1 : f ∈ Set.range (ModularCurve.qExpand K ℓ))
-    (h2 : f ∈ Set.range (coeffEmb K)) :
-    ∃ g : LaurentSeries ℚ, f = coeffEmb K (ModularCurve.qExpand ℚ ℓ g) := by
-  obtain ⟨h, hh⟩ := h2
-
-  have hsupp : ∀ m : ℤ, ¬ (ℓ : ℤ) ∣ m → h.coeff m = 0 := by
-    intro m hm
-    obtain ⟨g, hg⟩ := h1
-    refine FaithfulSMul.algebraMap_injective ℚ K ?_
-    rw [map_zero, ← coeffEmb_coeff, hh, ← hg, qExpand_coeff_of_not_dvd ℓ g hm]
-  refine ⟨qContract ℓ h, ?_⟩
-  rw [qExpand_qContract hsupp]
-  exact hh.symm
-
-theorem exists_phiGenDescends (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ)
-    [IsGalois ℚ K] [FiniteDimensional ℚ K] (hζ : IsPrimitiveRoot (ζ : K) ℓ) :
-    ∃ c : ℕ → LaurentSeries ℚ, PhiGenDescends ℓ ζ c := by
-
-  have hmem : ∀ k : ℕ, ∃ g : LaurentSeries ℚ,
-      (phiProd ℓ (conj ℓ ζ)).coeff k = coeffEmb K (ModularCurve.qExpand ℚ ℓ g) := by
-    intro k
-    refine mem_range_coeffEmb_qExpand_of_mem_inter ?_ ?_
-    ·
-      exact phiProd_coeff_mem_range_qExpand ℓ ζ (coeffEmb K jq) (conj ℓ ζ)
-        hζ (conj_zero ℓ ζ) (conj_succ ℓ ζ) k
-    ·
-      refine mem_range_coeffEmb_of_forall_coeffMap_eq
-        (fun x hx => (IsGalois.mem_range_algebraMap_iff_fixed x).mpr hx) ?_
-      intro σ
-      obtain ⟨e, he⟩ := exists_galoisPerm hζ (σ : K →+* K)
-      exact coeffMap_phiProd_coeff ℓ ζ (coeffEmb K jq) (conj ℓ ζ) (σ : K →+* K)
-        (coeffMap_coeffEmb σ jq) e he (conj_zero ℓ ζ) (conj_succ ℓ ζ) k
-  choose c hc using hmem
-  exact ⟨c, hc⟩
 
 end Descent
 

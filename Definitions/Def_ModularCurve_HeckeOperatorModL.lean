@@ -57,10 +57,6 @@ theorem coe_frobeniusDegZero_add [HasPrincipalDivisors K (modularFunctionFieldFu
       heckeDivOperatorModL K N ℓ (D : Divisor K (modularFunctionFieldFullC K N)) :=
   rfl
 
-theorem heckeOperatorModL_of_not (h : ¬ FrobeniusInputsModL K N ℓ) : heckeOperatorModL K N ℓ = 0 := by
-  rw [heckeOperatorModL, frobeniusPushforwardModL_of_not h, frobeniusPullbackModL_of_not h]
-  exact add_zero (0 : JZeroC K N →+ JZeroC K N)
-
 end Jacobian
 
 end ModularCurve

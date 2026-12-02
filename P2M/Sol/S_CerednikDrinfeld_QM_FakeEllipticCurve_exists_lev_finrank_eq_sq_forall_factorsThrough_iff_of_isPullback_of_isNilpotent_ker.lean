@@ -128,12 +128,6 @@ theorem inv_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' 
     rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural t t' ψ hψ]
   exact eq_inv_of_mul_eq_one_left h
 
-theorem nsmulPt_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) (x : SchemeHomOver t f) :
-    schemeHomOverComp ψ hψ (nsmulPt L t n x) = nsmulPt L t' n (schemeHomOverComp ψ hψ x) := by
-  rw [← nsmul_eq_nsmulPt, ← nsmul_eq_nsmulPt]
-  exact L.nsmul_natural t t' ψ hψ n x
-
 theorem coe_mul_cast {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t') (P Q : SchemeHomOver t f) :
     (L.mul t' ⟨P.1, P.2.trans h⟩ ⟨Q.1, Q.2.trans h⟩).1 = (L.mul t P Q).1 := by
   subst h; rfl
@@ -282,12 +276,6 @@ theorem gPt_one_inv_nsmulPt {T : Scheme.{0}} (t₀ : T ⟶ Spec (CommRingCat.of 
     gPt X (X.E₀.L.one t₀) = X.L.one _ ∧ (∀ x, gPt X (X.E₀.L.inv t₀ x) = X.L.inv _ (gPt X x)) ∧
       ∀ (n : ℕ) x, gPt X (nsmulPt X.E₀.L t₀ n x) = nsmulPt X.L _ n (gPt X x) :=
   map_one_inv_nsmulPt X.E₀.L X.L t₀ _ (gPt X) (gPt_mul X t₀)
-
-theorem liftPt_mul {T : Scheme.{0}} (t₀ : T ⟶ Spec (CommRingCat.of S₀))
-    (P Q : SchemeHomOver (t₀ ≫ Spec.map (CommRingCat.ofHom X.p)) X.f) :
-    liftPt X (X.L.mul _ P Q) = X.E₀.L.mul t₀ (liftPt X P) (liftPt X Q) := by
-  apply gPt_injective X t₀
-  rw [gPt_mul X, gPt_liftPt, gPt_liftPt, gPt_liftPt]
 
 theorem nsmulPt_gPt_eq_one_iff {T : Scheme.{0}} (t₀ : T ⟶ Spec (CommRingCat.of S₀)) (n : ℕ) (P : SchemeHomOver t₀ X.E₀.f) :
     nsmulPt X.L _ n (gPt X P) = X.L.one _ ↔ nsmulPt X.E₀.L t₀ n P = X.E₀.L.one t₀ := by

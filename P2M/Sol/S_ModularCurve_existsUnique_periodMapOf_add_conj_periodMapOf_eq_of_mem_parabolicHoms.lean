@@ -35,28 +35,6 @@ theorem periodMapOf_apply (f : CuspForm Γ 2) (x : Additive Γ) :
     periodMapOf Γ f x = periodOf Γ (Additive.toMul x) f :=
   periodMapOf_apply_eq_periodOf Γ f (Additive.toMul x)
 
-theorem periodMapOf_add (f g : CuspForm Γ 2) :
-    periodMapOf Γ (f + g) = periodMapOf Γ f + periodMapOf Γ g := by
-  refine AddMonoidHom.ext fun x => ?_
-  simp only [AddMonoidHom.add_apply, periodMapOf_apply, map_add]
-
-theorem periodMapOf_smul (c : ℂ) (f : CuspForm Γ 2) :
-    periodMapOf Γ (c • f) = c • periodMapOf Γ f := by
-  refine AddMonoidHom.ext fun x => ?_
-  simp only [AddMonoidHom.smul_apply, periodMapOf_apply, map_smul]
-
-theorem periodMapOf_zero : periodMapOf Γ (0 : CuspForm Γ 2) = 0 := by
-  refine AddMonoidHom.ext fun x => ?_
-  simp only [periodMapOf_apply, map_zero, AddMonoidHom.zero_apply]
-
-theorem periodMapOf_neg (f : CuspForm Γ 2) : periodMapOf Γ (-f) = -periodMapOf Γ f := by
-  refine AddMonoidHom.ext fun x => ?_
-  simp only [periodMapOf_apply, map_neg, AddMonoidHom.neg_apply]
-
-theorem periodMapOf_sub (f g : CuspForm Γ 2) :
-    periodMapOf Γ (f - g) = periodMapOf Γ f - periodMapOf Γ g := by
-  rw [sub_eq_add_neg, periodMapOf_add, periodMapOf_neg, ← sub_eq_add_neg]
-
 def rePer (f : CuspForm Γ 2) : Additive Γ →+ ℝ := reAddGroupHom.comp (periodMapOf Γ f)
 
 @[scoped simp] theorem rePer_apply (f : CuspForm Γ 2) (x : Additive Γ) :

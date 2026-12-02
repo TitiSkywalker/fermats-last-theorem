@@ -72,9 +72,6 @@ theorem valuation_natCast_eq_one_of_notMem (w : HeightOneSpectrum (𝓞 ℚ)) (n
 theorem valuation_q_eq_one_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳) : w.valuation ℚ (q : ℚ) = 1 :=
   valuation_natCast_eq_one_of_notMem w q (q_notMem_asIdeal_of_ne q hq w hw)
 
-theorem valuation_natCast_eq_one_of_not_dvd (n : ℕ) (hn : ¬ q ∣ n) : (𝔳).valuation ℚ (n : ℚ) = 1 :=
-  valuation_natCast_eq_one_of_notMem _ n (mt (natCast_mem_asIdeal_place_iff q hq n).1 hn)
-
 theorem valued_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) :
     Valued.v (algebraMap ℚ (w.adicCompletion ℚ) r) = w.valuation ℚ r := by
   rw [HeightOneSpectrum.algebraMap_adicCompletion]
@@ -96,13 +93,6 @@ theorem inv_natCast_mem_integers_of_valuation (w : HeightOneSpectrum (𝓞 ℚ))
 theorem inv_q_mem_integers_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳) :
     ((q : ℕ) : w.adicCompletion ℚ)⁻¹ ∈ w.adicCompletionIntegers ℚ :=
   inv_natCast_mem_integers_of_valuation w q (valuation_q_eq_one_of_ne q hq w hw)
-
-theorem natCast_ne_zero_of_valuation (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℕ) (hc : w.valuation ℚ (c : ℚ) = 1) :
-    ((c : ℕ) : w.adicCompletion ℚ) ≠ 0 := by
-  intro h
-  have := valued_algebraMap w (c : ℚ)
-  rw [algebraMap_natCast, h, map_zero, hc] at this
-  exact zero_ne_one this
 
 theorem asIdeal_place_eq_span : (𝔳).asIdeal = Ideal.span {(q : 𝓞 ℚ)} := by
   have h := Rat.HeightOneSpectrum.span_natGenerator (R := 𝓞 ℚ) 𝔳
@@ -139,34 +129,8 @@ theorem q_mem_integers : ((q : ℕ) : 𝕂) ∈ 𝓞v := natCast_mem_integers (�
 theorem valued_le_one_of_mem {x : 𝕂} (hx : x ∈ 𝓞v) : Valued.v x ≤ 1 :=
   (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ (𝔳)).1 hx
 
-theorem mem_integers_of_valued_le_one {x : 𝕂} (hx : Valued.v x ≤ 1) : x ∈ 𝓞v :=
-  (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ (𝔳)).2 hx
-
-theorem inv_q_notMem_integers : ((q : ℕ) : 𝕂)⁻¹ ∉ 𝓞v := by
-  intro h
-  have := valued_le_one_of_mem q hq h
-  rw [map_inv₀, valued_q, ← WithZero.exp_neg, ← WithZero.exp_zero, WithZero.exp_le_exp] at this
-  norm_num at this
-
-theorem q_inv_mul_mem_integers_iff {x : 𝕂} (hx : x ∈ 𝓞v) :
-    ((q : ℕ) : 𝕂)⁻¹ * x ∈ 𝓞v ↔ Valued.v x < 1 := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, map_inv₀, valued_q]
-  by_cases hx0 : x = 0
-  · simp [hx0]
-  · obtain ⟨m, hm⟩ : ∃ m : ℤ, Valued.v x = WithZero.exp m :=
-      ⟨WithZero.log (Valued.v x), (WithZero.exp_log ((Valuation.ne_zero_iff _).2 hx0)).symm⟩
-    rw [hm, ← WithZero.exp_neg, ← WithZero.exp_add, ← WithZero.exp_zero, WithZero.exp_le_exp,
-      WithZero.exp_lt_exp]
-    omega
-
 theorem inv_mem_integers_of_valued_eq_one {x : 𝕂} (h : Valued.v x = 1) : x⁻¹ ∈ 𝓞v := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, h, inv_one]
-
-theorem inv_mem_or_q_inv_mul_mem {x : 𝕂} (hx : x ∈ 𝓞v) :
-    x⁻¹ ∈ 𝓞v ∨ ((q : ℕ) : 𝕂)⁻¹ * x ∈ 𝓞v := by
-  rcases (valued_le_one_of_mem q hq hx).lt_or_eq with h | h
-  · exact Or.inr ((q_inv_mul_mem_integers_iff q hq hx).2 h)
-  · exact Or.inl (inv_mem_integers_of_valued_eq_one q hq h)
 
 theorem valued_eq_one_of_mul_eq_one {x y : 𝕂} (hx : x ∈ 𝓞v) (hy : y ∈ 𝓞v) (h : x * y = 1) :
     Valued.v x = 1 := by
@@ -195,18 +159,6 @@ local notation "𝔸f" => FiniteAdeleRing (𝓞 ℚ) ℚ
 theorem tmul_mem_localBox {z : D} (hz : z ∈ Λ) {c : 𝕂} (hc : c ∈ 𝓞v) :
     z ⊗ₜ[ℚ] c ∈ Submodule.localBox Λ v :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
-
-theorem tmul_one_mem_localBox {z : D} (hz : z ∈ Λ) :
-    z ⊗ₜ[ℚ] (1 : 𝕂) ∈ Submodule.localBox Λ v :=
-  tmul_mem_localBox Λ v hz (one_mem _)
-
-theorem localBox_mono {Λ Λ' : Submodule ℤ D} (h : Λ ≤ Λ') :
-    Submodule.localBox Λ v ≤ Submodule.localBox Λ' v :=
-  AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, hx⟩ => ⟨z, h hz, c, hc, hx⟩
-
-theorem localBox_le_of_forall_tmul_mem (S : AddSubgroup (D ⊗[ℚ] 𝕂))
-    (h : ∀ z ∈ Λ, ∀ c : 𝕂, c ∈ 𝓞v → z ⊗ₜ[ℚ] c ∈ S) : Submodule.localBox Λ v ≤ S :=
-  (AddSubgroup.closure_le _).2 fun _ ⟨z, hz, c, hc, hx⟩ => hx ▸ h z hz c hc
 
 theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) {c : 𝕂}
     (hc : c ∈ 𝓞v) : ((1 : D) ⊗ₜ[ℚ] c) * x ∈ Submodule.localBox Λ v := by
@@ -248,50 +200,6 @@ theorem ratCast_smul_eq_one_tmul_mul (r : ℚ) (x : D ⊗[ℚ] 𝕂) :
   | add x y hx hy => rw [smul_add, mul_add, hx, hy]
 
 omit Λ in
-
-theorem one_tmul_comm (c : 𝕂) (x : D ⊗[ℚ] 𝕂) : ((1 : D) ⊗ₜ[ℚ] c) * x = x * ((1 : D) ⊗ₜ[ℚ] c) := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [mul_zero, zero_mul]
-  | tmul z d => rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, mul_comm]
-  | add x y hx hy => rw [mul_add, add_mul, hx, hy]
-
-omit Λ in
-theorem one_tmul_mul_one_tmul (c d : 𝕂) :
-    ((1 : D) ⊗ₜ[ℚ] c) * ((1 : D) ⊗ₜ[ℚ] d) = (1 : D) ⊗ₜ[ℚ] (c * d) := by
-  rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-
-omit Λ v in
-theorem one_tmul_one_eq (w : HeightOneSpectrum (𝓞 ℚ)) :
-    ((1 : D) ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = (1 : D ⊗[ℚ] w.adicCompletion ℚ) := rfl
-
-abbrev unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ :=
-  Units.map (Submodule.finiteAdeleEvalAt D w).toRingHom.toMonoidHom g
-
-omit Λ in
-theorem coe_unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) :
-    ((unitAt w g : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ) : D ⊗[ℚ] w.adicCompletion ℚ) =
-      Submodule.finiteAdeleEvalAt D w (g : D ⊗[ℚ] 𝔸f) := rfl
-
-omit Λ in
-theorem unitAt_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g h : (D ⊗[ℚ] 𝔸f)ˣ) : unitAt w (g * h) = unitAt w g * unitAt w h :=
-  map_mul _ _ _
-
-omit Λ in
-theorem unitAt_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) : unitAt w g⁻¹ = (unitAt w g)⁻¹ :=
-  map_inv _ _
-
-omit Λ in
-theorem coe_inv_unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) :
-    ((unitAt w g)⁻¹ : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ) =
-      Submodule.finiteAdeleEvalAt D w ((g⁻¹ : (D ⊗[ℚ] 𝔸f)ˣ) : D ⊗[ℚ] 𝔸f) := by
-  rw [← map_inv]; rfl
-
-omit Λ in
-theorem ev_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) :
-    Submodule.finiteAdeleEvalAt D w ((g⁻¹ : (D ⊗[ℚ] 𝔸f)ˣ) : D ⊗[ℚ] 𝔸f) =
-      ((unitAt w g)⁻¹ : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ) := (coe_inv_unitAt w g).symm
-
-omit Λ in
 theorem ev_smul (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) (x : D ⊗[ℚ] 𝔸f) :
     Submodule.finiteAdeleEvalAt D w (r • x) =
       ((1 : D) ⊗ₜ[ℚ] algebraMap ℚ (w.adicCompletion ℚ) r) * Submodule.finiteAdeleEvalAt D w x := by
@@ -301,24 +209,6 @@ theorem mem_finiteAdeleBox_iff (hfg : Λ.FG) (hspan : Submodule.span ℚ (Λ : S
     x ∈ Submodule.finiteAdeleBox Λ ↔ ∀ w : HeightOneSpectrum (𝓞 ℚ),
       Submodule.finiteAdeleEvalAt D w x ∈ Submodule.localBox Λ w :=
   Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox Λ hfg hspan x
-
-theorem localBox_eq_of_nsmul_mem {A B : Submodule ℤ D} (hBA : B ≤ A) (c : ℕ)
-    (hcA : ∀ z ∈ A, c • z ∈ B) (w : HeightOneSpectrum (𝓞 ℚ)) (hcw : w.valuation ℚ (c : ℚ) = 1) :
-    Submodule.localBox A w = Submodule.localBox B w := by
-  refine le_antisymm ?_ (localBox_mono w hBA)
-  refine localBox_le_of_forall_tmul_mem A w _ fun z hz d hd => ?_
-  have hc0 : (c : ℚ) ≠ 0 := by
-    intro h; rw [h, map_zero] at hcw; exact zero_ne_one hcw
-  have : z ⊗ₜ[ℚ] d = (((c : ℕ) : ℚ) • z) ⊗ₜ[ℚ] (((c : ℕ) : ℚ)⁻¹ • d) := by
-    rw [TensorProduct.smul_tmul, smul_smul, mul_inv_cancel₀ hc0, one_smul]
-  rw [this, Nat.cast_smul_eq_nsmul]
-  refine tmul_mem_localBox B w (hcA z hz) ?_
-  rw [← algebraMap_smul (HeightOneSpectrum.adicCompletion ℚ w) ((c : ℚ)⁻¹) d, smul_eq_mul]
-  refine mul_mem ?_ hd
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, valued_algebraMap, map_inv₀, hcw, inv_one]
-
-theorem finiteAdeleBox_mono {A B : Submodule ℤ D} (h : A ≤ B) : Submodule.finiteAdeleBox A ≤ Submodule.finiteAdeleBox B :=
-  AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, hx⟩ => ⟨z, h hz, c, hc, hx⟩
 
 omit Λ in
 theorem ev_units_mul_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) :
@@ -434,35 +324,12 @@ theorem conj_mem_intMat_iff {P Pi Y : M₂} (hP : P ∈ intMat q hq) (hPi : Pi �
   have e : P * (Pi * Y * P) * Pi = (P * Pi) * Y * (P * Pi) := by noncomm_ring
   rwa [e, h1, one_mul, mul_one] at this
 
-theorem mul_mem_intMat_iff_left {P Pi Y : M₂} (hP : P ∈ intMat q hq) (hPi : Pi ∈ intMat q hq)
-    (h2 : Pi * P = 1) : P * Y ∈ intMat q hq ↔ Y ∈ intMat q hq := by
-  refine ⟨fun h => ?_, fun hY => (intMat q hq).mul_mem hP hY⟩
-  have := (intMat q hq).mul_mem hPi h
-  rwa [← mul_assoc, h2, one_mul] at this
-
 def tM : M₂ := !![1, 0; 0, ϖ]
 
 def tMi : M₂ := !![1, 0; 0, ϖ⁻¹]
 
 def E00 : M₂ := !![1, 0; 0, 0]
 def E01 : M₂ := !![0, 1; 0, 0]
-def E10 : M₂ := !![0, 0; 1, 0]
-def E11 : M₂ := !![0, 0; 0, 1]
-
-theorem tM_mul_tMi : tM q hq * tMi q hq = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ (q_ne_zero' q hq)]
-
-theorem tMi_mul_tM : tMi q hq * tM q hq = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ (q_ne_zero' q hq)]
-
-theorem tM_mem : tM q hq ∈ intMat q hq := by
-  rw [tM, of_mem_intMat_iff]
-  exact ⟨one_mem _, zero_mem _, zero_mem _, q_mem_integers q hq⟩
-
-theorem det_tM : (tM q hq).det = ϖ := by simp [tM, Matrix.det_fin_two_of]
-
 theorem tMi_mul (Y : M₂) : tMi q hq * Y = !![Y 0 0, Y 0 1; ϖ⁻¹ * Y 1 0, ϖ⁻¹ * Y 1 1] := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, Matrix.mul_apply, Fin.sum_univ_two]
 
@@ -498,12 +365,6 @@ theorem mul_E00_mul (A B : M₂) : A * E00 q hq * B = Matrix.of fun i j => A i 0
 theorem mul_E01_mul (A B : M₂) : A * E01 q hq * B = Matrix.of fun i j => A i 0 * B 1 j := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [E01, Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem mul_E10_mul (A B : M₂) : A * E10 q hq * B = Matrix.of fun i j => A i 1 * B 0 j := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [E10, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem mul_E11_mul (A B : M₂) : A * E11 q hq * B = Matrix.of fun i j => A i 1 * B 1 j := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [E11, Matrix.mul_apply, Fin.sum_univ_two]
-
 theorem E00_mem : E00 q hq ∈ intMat q hq ∧ tMi q hq * E00 q hq * tM q hq ∈ intMat q hq := by
   refine ⟨?_, ?_⟩
   · rw [E00, of_mem_intMat_iff]; exact ⟨one_mem _, zero_mem _, zero_mem _, zero_mem _⟩
@@ -513,21 +374,6 @@ theorem E01_mem : E01 q hq ∈ intMat q hq ∧ tMi q hq * E01 q hq * tM q hq ∈
   refine ⟨?_, ?_⟩
   · rw [E01, of_mem_intMat_iff]; exact ⟨zero_mem _, one_mem _, zero_mem _, zero_mem _⟩
   · rw [tMi_mul_mul_tM, of_mem_intMat_iff]; simp [E01, one_mem, zero_mem, q_mem_integers q hq]
-
-theorem E11_mem : E11 q hq ∈ intMat q hq ∧ tMi q hq * E11 q hq * tM q hq ∈ intMat q hq := by
-  refine ⟨?_, ?_⟩
-  · rw [E11, of_mem_intMat_iff]; exact ⟨zero_mem _, zero_mem _, zero_mem _, one_mem _⟩
-  · rw [tMi_mul_mul_tM, of_mem_intMat_iff]; simp [E11, one_mem, zero_mem]
-
-theorem E10_mem : E10 q hq ∈ intMat q hq := by
-  rw [E10, of_mem_intMat_iff]; exact ⟨zero_mem _, zero_mem _, one_mem _, zero_mem _⟩
-
-theorem tMi_E10_tM_notMem : tMi q hq * E10 q hq * tM q hq ∉ intMat q hq := by
-  rw [tMi_mul_mul_tM, of_mem_intMat_iff]
-  simp only [E10, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Matrix.empty_val', mul_one, mul_zero, zero_mul]
-  intro h
-  exact inv_q_notMem_integers q hq h.2.2.1
 
 theorem varpi_inv_mul_apply_mem {k ki : M₂} (h1 : k * ki = 1) (hk : k ∈ intMat q hq) (hki : ki ∈ intMat q hq)
     (hN : ∀ Y : M₂, Y ∈ intMat q hq → tMi q hq * Y * tM q hq ∈ intMat q hq →

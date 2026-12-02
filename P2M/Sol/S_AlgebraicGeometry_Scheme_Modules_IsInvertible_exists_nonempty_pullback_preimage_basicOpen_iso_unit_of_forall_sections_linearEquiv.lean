@@ -40,11 +40,6 @@ lemma inv_app_hom_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N,
   change (e.hom.app W ≫ e.inv.app W) n = n
   rw [← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app]; rfl
 
-lemma hom_app_inv_app {N N' : Y.Modules} (e : N ≅ N') (W : Y.Opens) (n : Γ(N', W)) :
-    e.hom.app W (e.inv.app W n) = n := by
-  change (e.inv.app W ≫ e.hom.app W) n = n
-  rw [← Scheme.Modules.Hom.comp_app, e.inv_hom_id, Scheme.Modules.Hom.id_app]; rfl
-
 theorem bijective_smul_map_of_iso_unit (P : Y.Modules) (e : P ≅ SheafOfModules.unit Y.ringCatSheaf)
     (hfield : ∀ t : Γ(Y, ⊤), t ≠ 0 → IsUnit t) (s : Γ(P, ⊤)) (hs : s ≠ 0) (V : Y.Opens) :
     Function.Bijective fun g : Γ(Y, V) => g • (P.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s : Γ(P, V)) := by

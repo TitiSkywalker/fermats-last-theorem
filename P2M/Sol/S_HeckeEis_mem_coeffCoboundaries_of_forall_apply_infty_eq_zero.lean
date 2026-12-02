@@ -179,9 +179,6 @@ theorem act_one (P : (ProjectiveLine (ZMod p))) : act N p 1 P = P := by
 theorem act_inv_act (g : Gamma0 N) (P : (ProjectiveLine (ZMod p))) : act N p g⁻¹ (act N p g P) = P := by
   rw [← act_mul, mul_inv_cancel, act_one]
 
-theorem act_act_inv (g : Gamma0 N) (P : (ProjectiveLine (ZMod p))) : act N p g (act N p g⁻¹ P) = P := by
-  rw [← act_mul, inv_mul_cancel, act_one]
-
 theorem rho_apply (g : Gamma0 N) (f : (ProjectiveLine (ZMod p)) → K) (P : (ProjectiveLine (ZMod p))) : (rho N p K g) f P = f (act N p g P) := rfl
 
 include hpN in
@@ -191,30 +188,6 @@ theorem act_infty_eq_iff (g : Gamma0 N) : act N p g (infty p) = infty p ↔ (g :
 include hpN in
 theorem act_iota0_infty (γ : Gamma0 (N * p)) : act N p (Ihara.ι₀ N p γ) (infty p) = infty p :=
   (act_infty_eq_iff N p hpN _).mpr (by rw [Ihara.coe_iota0]; exact γ.2)
-
-theorem minimalPeriod_act_pos (g : Gamma0 N) (P : (ProjectiveLine (ZMod p))) : 0 < minimalPeriod (act N p g) P := by
-  have hinj : Function.Injective (act N p g) := fun P Q h => by
-    have := congrArg (act N p g⁻¹) h
-    rwa [act_inv_act, act_inv_act] at this
-
-  haveI : Finite (ProjectiveLine (ZMod p)) := inferInstance
-  obtain ⟨i, j, hij, hP⟩ := Finite.exists_ne_map_eq_of_infinite (fun k : ℕ => (act N p g)^[k] P)
-  rcases Nat.lt_or_gt_of_ne hij with h | h
-  · have : (act N p g)^[j - i] P = P := by
-      have e : (act N p g)^[i] ((act N p g)^[j - i] P) = (act N p g)^[i] P := by
-        rw [← iterate_add_apply, Nat.add_sub_cancel' h.le]; exact hP.symm
-      exact (hinj.iterate i) e
-    exact (IsPeriodicPt.minimalPeriod_pos (Nat.sub_pos_of_lt h) this)
-  · have : (act N p g)^[i - j] P = P := by
-      have e : (act N p g)^[j] ((act N p g)^[i - j] P) = (act N p g)^[j] P := by
-        rw [← iterate_add_apply, Nat.add_sub_cancel' h.le]; exact hP
-      exact (hinj.iterate j) e
-    exact (IsPeriodicPt.minimalPeriod_pos (Nat.sub_pos_of_lt h) this)
-
-theorem iterate_act (g : Gamma0 N) (k : ℕ) (P : (ProjectiveLine (ZMod p))) : (act N p g)^[k] P = act N p (g ^ k) P := by
-  induction k generalizing P with
-  | zero => rw [iterate_zero_apply, pow_zero, act_one]
-  | succ k ih => rw [iterate_succ_apply, ih, pow_succ', act_mul]
 
 variable (σ : (ProjectiveLine (ZMod p)) → Gamma0 N) (hσ : ∀ P : (ProjectiveLine (ZMod p)), act N p (σ P) (infty p) = P)
 
@@ -232,12 +205,6 @@ noncomputable def kappa (P : (ProjectiveLine (ZMod p))) (g : Gamma0 N) : Gamma0 
 theorem iota0_kappa (P : (ProjectiveLine (ZMod p))) (g : Gamma0 N) : Ihara.ι₀ N p (kappa N p hpN σ hσ P g) = σ P * g * (σ (act N p g P))⁻¹ :=
   rfl
 
-theorem kappa_mul (P : (ProjectiveLine (ZMod p))) (g h : Gamma0 N) :
-    kappa N p hpN σ hσ P (g * h) = kappa N p hpN σ hσ P g * kappa N p hpN σ hσ (act N p g P) h := by
-  apply Ihara.iota0_injective
-  rw [map_mul, iota0_kappa, iota0_kappa, iota0_kappa, act_mul]
-  group
-
 include hpN hσ in
 theorem mem_coeffCoboundaries_of_forall_eq_zero {z : Gamma0 N → (ProjectiveLine (ZMod p)) → K} (hz : z ∈ coeffCocycles (rho N p K))
     (hz0 : ∀ γ : Gamma0 (N * p), z (Ihara.ι₀ N p γ) (infty p) = 0) : z ∈ coeffCoboundaries (rho N p K) := by
@@ -254,120 +221,6 @@ theorem mem_coeffCoboundaries_of_forall_eq_zero {z : Gamma0 N → (ProjectiveLin
 
   show z (σ (act N p g P)) (infty p) - z (σ P) (infty p) = z g P
   rw [← h2, h1, add_sub_cancel_left]
-
-noncomputable def zOf (φ : Additive (Gamma0 (N * p)) →+ K) : Gamma0 N → (ProjectiveLine (ZMod p)) → K :=
-  fun g P => φ (Additive.ofMul (kappa N p hpN σ hσ P g))
-
-theorem zOf_apply (φ : Additive (Gamma0 (N * p)) →+ K) (g : Gamma0 N) (P : (ProjectiveLine (ZMod p))) :
-    zOf N p hpN K σ hσ φ g P = φ (Additive.ofMul (kappa N p hpN σ hσ P g)) := rfl
-
-theorem zOf_mem_coeffCocycles (φ : Additive (Gamma0 (N * p)) →+ K) : zOf N p hpN K σ hσ φ ∈ coeffCocycles (rho N p K) := by
-  intro g h
-  funext P
-  rw [Pi.add_apply, rho_apply, zOf_apply, zOf_apply, zOf_apply, kappa_mul, ofMul_mul, map_add]
-
-include hσ in
-
-theorem zOf_iota0_infty (φ : Additive (Gamma0 (N * p)) →+ K) (γ : Gamma0 (N * p)) :
-    zOf N p hpN K σ hσ φ (Ihara.ι₀ N p γ) (infty p) = φ (Additive.ofMul γ) := by
-  rw [zOf_apply]
-
-  have hk0 : ((σ (infty p) : Gamma0 N) : SL(2, ℤ)) ∈ Gamma0 (N * p) := by
-    rw [← act_infty_eq_iff N p hpN]; exact hσ _
-  set k0 : Gamma0 (N * p) := ⟨_, hk0⟩
-  have e : kappa N p hpN σ hσ (infty p) (Ihara.ι₀ N p γ) = k0 * γ * k0⁻¹ := by
-    apply Ihara.iota0_injective
-    rw [iota0_kappa, act_iota0_infty N p hpN, map_mul, map_mul, map_inv]
-    rfl
-  rw [e, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg]
-  ring
-
-theorem fin_two_sq_eq_trace_smul_sub_one
-    (A : Matrix (Fin 2) (Fin 2) ℤ) (hdet : A.det = 1) :
-    A ^ 2 = A.trace • A - 1 := by
-  have hadj : A.adjugate = A.trace • 1 - A := by
-    ext i j
-    rw [Matrix.adjugate_fin_two]
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.trace_fin_two, Matrix.one_fin_two]
-  have hAA : A * A.adjugate = 1 := by rw [Matrix.mul_adjugate, hdet, one_smul]
-  rw [hadj, mul_sub, Matrix.mul_smul, mul_one, ← sq] at hAA
-  have hrearr := sub_sub_cancel (A.trace • A) (A ^ 2)
-  rw [hAA] at hrearr; exact hrearr.symm
-
-theorem trace_sq_pow
-    (A : Matrix (Fin 2) (Fin 2) ℤ) (hdet : A.det = 1) (htr : A.trace ^ 2 = 4) (n : ℕ) :
-    (A ^ n).trace ^ 2 = 4 := by
-  have hrec : ∀ k, (A ^ (k + 2)).trace = A.trace * (A ^ (k + 1)).trace - (A ^ k).trace := by
-    intro k
-    have hstep : A ^ (k + 2) = A.trace • A ^ (k + 1) - A ^ k := by
-      rw [show k + 2 = 2 + k from Nat.add_comm k 2, pow_add,
-        fin_two_sq_eq_trace_smul_sub_one A hdet, sub_mul, smul_mul_assoc,
-        ← pow_succ', one_mul]
-    rw [hstep, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul]
-  have hinv : ∀ k, ((A ^ k).trace = 2 ∧ (A ^ (k + 1)).trace = A.trace) ∨
-      ((A ^ k).trace = A.trace ∧ (A ^ (k + 1)).trace = 2) := by
-    intro k
-    induction k with
-    | zero =>
-      refine Or.inl ⟨?_, by rw [zero_add, pow_one]⟩
-      rw [pow_zero, Matrix.trace_one, Fintype.card_fin]; rfl
-    | succ m ih =>
-      rcases ih with ⟨he, ho⟩ | ⟨he, ho⟩
-      · exact Or.inr ⟨ho, by rw [hrec m, ho, he, ← sq, htr]; ring⟩
-      · exact Or.inl ⟨ho, by rw [hrec m, ho, he]; ring⟩
-  rcases hinv n with ⟨h, _⟩ | ⟨h, _⟩
-  · rw [h]; norm_num
-  · rw [h]; exact htr
-
-theorem trace_conj (g h : SL(2, ℤ)) :
-    ((g * h * g⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace
-      = ((h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace := by
-  simp only [Matrix.SpecialLinearGroup.coe_mul]
-  rw [Matrix.trace_mul_comm, ← mul_assoc, ← Matrix.SpecialLinearGroup.coe_mul,
-    inv_mul_cancel, Matrix.SpecialLinearGroup.coe_one, one_mul]
-
-include hσ in
-
-theorem zOf_isParabolic (φ : Additive (Gamma0 (N * p)) →+ K)
-    (hφ : ModularCurve.Period.IsParabolicHom (Gamma0 (N * p)) φ) :
-    IsParabolicCocycle (rho N p K) (zOf N p hpN K σ hσ φ) := by
-  intro γ hγ
-
-  set f : (ProjectiveLine (ZMod p)) → (ProjectiveLine (ZMod p)) := act N p γ with hf
-  have hfpos : ∀ P : (ProjectiveLine (ZMod p)), 0 < minimalPeriod f P := minimalPeriod_act_pos N p γ
-  have hsum : ∀ (P : (ProjectiveLine (ZMod p))) (n : ℕ), ∑ k ∈ Finset.range n, zOf N p hpN K σ hσ φ γ (f^[k] P)
-      = zOf N p hpN K σ hσ φ (γ ^ n) P := by
-    intro P n
-    induction n with
-    | zero =>
-      rw [Finset.sum_range_zero, pow_zero, zOf_apply]
-      have : kappa N p hpN σ hσ P 1 = 1 := by
-        apply Ihara.iota0_injective; rw [iota0_kappa, map_one, act_one]; group
-      rw [this, ofMul_one, map_zero]
-    | succ n ih =>
-      rw [Finset.sum_range_succ, ih, pow_succ, hf, iterate_act]
-      have := zOf_mem_coeffCocycles N p hpN K σ hσ φ (γ ^ n) γ
-      rw [this, Pi.add_apply, rho_apply]
-  have hv : ∀ P : (ProjectiveLine (ZMod p)), ∑ k ∈ Finset.range (minimalPeriod f P), zOf N p hpN K σ hσ φ γ (f^[k] P) = 0 := by
-    intro P
-    rw [hsum, zOf_apply]
-    apply hφ
-
-    have hfix : act N p (γ ^ minimalPeriod f P) P = P := by
-      rw [← iterate_act]; exact iterate_minimalPeriod
-    have e : ((kappa N p hpN σ hσ P (γ ^ minimalPeriod f P) : Gamma0 (N * p)) : SL(2, ℤ))
-        = (σ P : SL(2, ℤ)) * ((γ : SL(2, ℤ)) ^ minimalPeriod f P) * (σ P : SL(2, ℤ))⁻¹ := by
-      show ((Ihara.ι₀ N p (kappa N p hpN σ hσ P (γ ^ minimalPeriod f P)) : Gamma0 N) : SL(2, ℤ)) = _
-      rw [iota0_kappa, hfix]
-      push_cast
-      rfl
-    rw [e, trace_conj, Matrix.SpecialLinearGroup.coe_pow]
-    exact trace_sq_pow _ (γ : SL(2, ℤ)).2 hγ _
-  obtain ⟨G, hG⟩ := exists_eq_apply_sub_of_sum_range_minimalPeriod_eq_zero f hfpos _ hv
-  refine ⟨G, ?_⟩
-  funext P
-  rw [LinearMap.sub_apply, Module.End.one_apply, Pi.sub_apply, rho_apply, hG, hf]
 
 end Sh1
 end HeckeEis

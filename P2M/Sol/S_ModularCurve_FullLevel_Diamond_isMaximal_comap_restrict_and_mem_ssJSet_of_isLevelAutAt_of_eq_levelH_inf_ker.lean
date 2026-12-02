@@ -68,16 +68,6 @@ end TD1ConnH1Aux
 
 namespace SSPermuteAux
 
-theorem map_evalPhi {R S : Type*} [CommRing R] [CommRing S] (Φ : Polynomial (Polynomial ℤ)) (ψ : R →+* S)
-    (x y : R) :
-    ψ (Φ.eval₂ (Polynomial.aeval (R := ℤ) x).toRingHom y) =
-      Φ.eval₂ (Polynomial.aeval (R := ℤ) (ψ x)).toRingHom (ψ y) := by
-  rw [Polynomial.hom_eval₂]
-  congr 1
-  apply Polynomial.ringHom_ext
-  · intro n; simp [algebraMap_int_eq]
-  · simp [Polynomial.aeval_X]
-
 theorem kronecker_eval (q : ℕ) [Fact q.Prime] (data : ModularCurve.ModularPolynomialData q)
     (Ω : Type) [CommRing Ω] [CharP Ω q] (x y : Ω)
     (h : data.Φ.eval₂ (Polynomial.aeval (R := ℤ) x).toRingHom y = 0) :

@@ -21,11 +21,6 @@ p2m_open "ModularCurve"
 
 open Polynomial
 
-theorem aeval_toRingHom_comp {S T : Type*} [CommRing S] [CommRing T] (g : S →+* T) (s : S) :
-    g.comp (Polynomial.aeval (R := ℤ) s).toRingHom = (Polynomial.aeval (R := ℤ) (g s)).toRingHom := by
-  refine Polynomial.ringHom_ext (fun a => by simp) ?_
-  simp
-
 theorem coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] : coeffEmb L jq = jqModC L := by
   rw [← jqModC_rat]
   exact map_jqModC (algebraMap ℚ L)

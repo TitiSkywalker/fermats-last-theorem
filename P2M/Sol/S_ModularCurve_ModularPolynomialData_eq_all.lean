@@ -60,11 +60,6 @@ private theorem ModularCurve.ModularPolynomialData.eq_all (N : ℕ) [NeZero N] (
   cases h
   rfl
 
-p2m_open_scoped "ModularCurve ModularCurve.ModularPolynomialData" in
-
-theorem ModularCurve.ModularPolynomialData.subsingleton (N : ℕ) [NeZero N] : Subsingleton (ModularPolynomialData N) :=
-  ⟨ModularCurve.ModularPolynomialData.eq_all N⟩
-
 end
 
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_ModularPolynomialData_eq_all.ModularCurve in

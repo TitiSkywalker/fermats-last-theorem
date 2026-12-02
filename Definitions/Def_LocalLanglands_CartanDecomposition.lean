@@ -13,10 +13,6 @@ variable {R : Type*} [CommRing R]
 def cartanDiag (ϖ : R) (a b : ℕ) : Matrix (Fin 2) (Fin 2) R :=
   !![ϖ ^ a, 0; 0, ϖ ^ b]
 
-theorem cartanDiag_zero_zero (ϖ : R) : cartanDiag ϖ 0 0 = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [cartanDiag]
-
 theorem cartanDiag_det (ϖ : R) (a b : ℕ) : (cartanDiag ϖ a b).det = ϖ ^ (a + b) := by
   rw [cartanDiag, Matrix.det_fin_two_of, mul_zero, sub_zero, ← pow_add]
 

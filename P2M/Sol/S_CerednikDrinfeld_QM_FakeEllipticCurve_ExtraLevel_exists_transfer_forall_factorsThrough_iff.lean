@@ -35,8 +35,6 @@ def val (P : Pts E t) : SchemeHomOver t E.f := P
 @[scoped simp] theorem val_of (P : SchemeHomOver t E.f) : val E t (of E t P) = P := rfl
 @[scoped simp] theorem of_val (P : Pts E t) : of E t (val E t P) = P := rfl
 
-def equiv : SchemeHomOver t E.f ≃ Pts E t := Equiv.refl _
-
 scoped instance instZero : Zero (Pts E t) := ⟨E.L.one t⟩
 scoped instance instAdd : Add (Pts E t) := ⟨fun P Q => E.L.mul t P Q⟩
 scoped instance instNeg : Neg (Pts E t) := ⟨fun P => E.L.inv t P⟩
@@ -51,79 +49,6 @@ scoped instance instAddCommGroup : AddCommGroup (Pts E t) where
   neg_add_cancel := E.L.inv_mul_cancel t
   add_comm := E.comm t
   zsmul := zsmulRec (fun n P => nsmulPt E.L t n P)
-
-theorem add_def (P Q : Pts E t) : P + Q = E.L.mul t P Q := rfl
-theorem zero_def : (0 : Pts E t) = E.L.one t := rfl
-theorem neg_def (P : Pts E t) : -P = E.L.inv t P := rfl
-
-theorem nsmul_eq_nsmulPt (n : ℕ) (P : Pts E t) : n • P = nsmulPt E.L t n P := rfl
-
-def actHom (m : ↥Λ) : Pts E t →+ Pts E t where
-  toFun P := pushPt (E.act m) (E.act_over m) P
-  map_zero' := by
-    show pushPt (E.act m) (E.act_over m) (E.L.one t) = E.L.one t
-    have h := E.act_hom m t (E.L.one t) (E.L.one t)
-    rw [E.L.one_mul] at h
-
-    have := congrArg (E.L.mul t (E.L.inv t (pushPt (E.act m) (E.act_over m) (E.L.one t)))) h
-    rw [← E.L.mul_assoc, E.L.inv_mul_cancel, E.L.one_mul] at this
-    exact this.symm
-  map_add' P Q := E.act_hom m t P Q
-
-theorem actHom_apply (m : ↥Λ) (P : Pts E t) : actHom E t m P = pushPt (E.act m) (E.act_over m) P := rfl
-
-theorem coe_actHom_apply (m : ↥Λ) (P : Pts E t) :
-    (val E t (actHom E t m P)).1 = (val E t P).1 ≫ E.act m := rfl
-
-theorem actHom_one (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) : actHom E t ⟨1, h⟩ = AddMonoidHom.id _ := by
-  ext P
-  apply Subtype.ext
-  show (val E t P).1 ≫ E.act ⟨1, h⟩ = (val E t P).1
-  rw [E.act_one h, Category.comp_id]
-
-theorem actHom_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]) ∈ Λ) :
-    actHom E t ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ = (actHom E t x).comp (actHom E t y) := by
-  ext P
-  apply Subtype.ext
-  show (val E t P).1 ≫ E.act ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ = ((val E t P).1 ≫ E.act y) ≫ E.act x
-  rw [E.act_mul x y h, Category.assoc]
-
-theorem actHom_add (x y : ↥Λ) : actHom E t (x + y) = actHom E t x + actHom E t y := by
-  ext P
-  exact E.act_add x y t P
-
-theorem actHom_mul' (x y : ℍ[ℚ, a, b]) (hx : x ∈ Λ) (hy : y ∈ Λ) (h : x * y ∈ Λ) :
-    actHom E t ⟨x * y, h⟩ = (actHom E t ⟨x, hx⟩).comp (actHom E t ⟨y, hy⟩) :=
-  actHom_mul E t ⟨x, hx⟩ ⟨y, hy⟩ h
-
-theorem actHom_zero : actHom E t (0 : ↥Λ) = 0 := by
-  have h2 := actHom_add E t (0 : ↥Λ) 0
-  rw [add_zero] at h2
-  have := congrArg (fun f => f - actHom E t (0 : ↥Λ)) h2
-  simp only [sub_self, add_sub_cancel_right] at this
-  exact this.symm
-
-theorem actHom_nsmul (k : ℕ) (m : ↥Λ) (P : Pts E t) : actHom E t (k • m) P = k • actHom E t m P := by
-  induction k with
-  | zero => rw [zero_smul, zero_smul, actHom_zero]; rfl
-  | succ k ih => rw [succ_nsmul, succ_nsmul, actHom_add, AddMonoidHom.add_apply, ih]
-
-theorem natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-  have : ((n : ℚ) : ℍ[ℚ, a, b]) = (n : ℤ) • (1 : ℍ[ℚ, a, b]) := by
-    rw [zsmul_eq_mul, mul_one]; norm_cast
-  rw [this]; exact Λ.smul_mem _ hΛ.one_mem
-
-theorem actHom_natCast (hΛ : IsOrder Λ) (n : ℕ) (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (P : Pts E t) :
-    actHom E t ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ P = n • P := by
-  induction n with
-  | zero =>
-    have e : (⟨(((0 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = 0 := by apply Subtype.ext; simp
-    rw [e, zero_smul, actHom_zero]; rfl
-  | succ n ih =>
-    have hn' : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := natCast_mem hΛ n
-    have e : (⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn'⟩ + ⟨1, hΛ.one_mem⟩ := by
-      apply Subtype.ext; push_cast; rfl
-    rw [e, actHom_add, AddMonoidHom.add_apply, ih hn', actHom_one, AddMonoidHom.id_apply, succ_nsmul]
 
 end Pts
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_ExtraLevel_exists_transfer_forall_factorsThrough_iff.CerednikDrinfeld.QM.FakeEllipticCurve.Pts"

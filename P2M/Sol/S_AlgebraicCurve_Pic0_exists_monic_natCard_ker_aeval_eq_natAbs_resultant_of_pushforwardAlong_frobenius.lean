@@ -41,9 +41,6 @@ variable {R R' : Type*} [CommRing R] [CommRing R']
 def Nev {m : ℕ} (N : MvPolynomial (Fin m) ℤ) (G : R[X]) : R :=
   MvPolynomial.aeval (fun i : Fin m => G.coeff (i : ℕ)) N
 
-theorem Nev_int {m : ℕ} (N : MvPolynomial (Fin m) ℤ) (G : ℤ[X]) :
-    Nev N G = MvPolynomial.eval (fun i : Fin m => G.coeff (i : ℕ)) N := rfl
-
 @[scoped simp] theorem Nev_one {m : ℕ} (G : R[X]) : Nev (1 : MvPolynomial (Fin m) ℤ) G = 1 := by
   simp [Nev]
 

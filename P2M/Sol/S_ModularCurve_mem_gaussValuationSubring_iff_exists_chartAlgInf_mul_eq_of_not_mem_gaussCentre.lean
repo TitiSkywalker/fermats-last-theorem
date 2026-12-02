@@ -42,24 +42,6 @@ theorem maximalIdeal_eq (p : ℕ) [hp : Fact p.Prime] :
     IsLocalRing.maximalIdeal (Rp p) = Ideal.span {(p : Rp p)} :=
   GaloisRep.ratLocalizedAt.maximalIdeal_eq_span_natCast p hp.out
 
-theorem residue_eq_zero_of_mem (p : ℕ) [hp : Fact p.Prime] {r : Rp p} (hr : r ∈ IsLocalRing.maximalIdeal (Rp p)) :
-    GaloisRep.ratLocalizedAtResidue p r = 0 := by
-  rw [maximalIdeal_eq, Ideal.mem_span_singleton] at hr
-  obtain ⟨s, rfl⟩ := hr
-  rw [map_mul, map_natCast, ZMod.natCast_self, zero_mul]
-
-theorem isUnit_of_residue_ne_zero (p : ℕ) [hp : Fact p.Prime] {r : Rp p}
-    (hr : GaloisRep.ratLocalizedAtResidue p r ≠ 0) : IsUnit r := by
-  by_contra h
-  exact hr (residue_eq_zero_of_mem p ((IsLocalRing.mem_maximalIdeal _).mpr h))
-
-theorem exists_eq_mul_of_residue_eq_zero (p : ℕ) [hp : Fact p.Prime] {r : Rp p}
-    (hr : GaloisRep.ratLocalizedAtResidue p r = 0) : ∃ s : Rp p, r = p * s := by
-  have h : ¬ IsUnit r := fun hu => (hu.map (GaloisRep.ratLocalizedAtResidue p)).ne_zero hr
-  have hm : r ∈ IsLocalRing.maximalIdeal (Rp p) := (IsLocalRing.mem_maximalIdeal _).mpr h
-  rw [maximalIdeal_eq, Ideal.mem_span_singleton] at hm
-  exact hm
-
 abbrev psQ (p : ℕ) (x : PowerSeries (Rp p)) : LaurentSeries ℚ :=
   HahnSeries.ofPowerSeries ℤ ℚ (x.map (GaloisRep.ratLocalizedAt p).subtype)
 
@@ -105,16 +87,6 @@ theorem jNum_map_residue_ne_zero (p : ℕ) [Fact p.Prime] :
     constantCoeff_jNum, map_one, map_zero] at this
   exact one_ne_zero this
 
-theorem coeff_zero_inv_jqModC : ((jqModC ℚ)⁻¹).coeff 0 = 0 := by
-  have hu : jNumQ * jNumQ.invOfUnit 1 = 1 := PowerSeries.mul_invOfUnit _ _ (by rw [constantCoeff_jNumQ]; rfl)
-  have hj : jqModC ℚ = HahnSeries.single (-1 : ℤ) 1 * HahnSeries.ofPowerSeries ℤ ℚ jNumQ := rfl
-  have hinv : (jqModC ℚ)⁻¹ = HahnSeries.ofPowerSeries ℤ ℚ (PowerSeries.X * jNumQ.invOfUnit 1) := by
-    apply inv_eq_of_mul_eq_one_right
-    rw [hj, map_mul, HahnSeries.ofPowerSeries_X, mul_mul_mul_comm, HahnSeries.single_mul_single, neg_add_cancel, one_mul,
-      ← map_mul, hu, map_one (HahnSeries.ofPowerSeries ℤ ℚ), mul_one]
-    rfl
-  rw [hinv, show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_zero_X_mul]
-
 abbrev FG (Γ : Subgroup SL(2, ℤ)) : Type := ↥(qExpFunctionFieldC ℚ Γ)
 
 abbrev OO (Γ : Subgroup SL(2, ℤ)) (p : ℕ) (j : FG Γ) [Fact (j ≠ 0)] : Type :=
@@ -154,13 +126,6 @@ theorem inv_j_mem : (j⁻¹ : FG Γ) ∈ W₀ := by
 
 include hj hW₀ in
 
-theorem j_mem : (j : FG Γ) ∈ W₀ := by
-  rw [hW₀]
-  refine ⟨jNum.map (Int.castRingHom (Rp p)), PowerSeries.X, by rw [PowerSeries.map_X]; exact PowerSeries.X_ne_zero, ?_⟩
-  rw [psQ_jNum, psQ_X, ← single_one_mul_jqModC, ← hj, mul_comm]
-
-include hj hW₀ in
-
 theorem adjoin_subset (x : FG Γ) (hx : x ∈ Algebra.adjoin (Rp p) ({j⁻¹} : Set (FG Γ))) : x ∈ W₀ := by
   induction hx using Algebra.adjoin_induction with
   | mem x hx =>
@@ -190,16 +155,6 @@ def toW₀ : OO Γ p j →+* ↥W₀ :=
 
 def centre : Ideal (OO Γ p j) := Ideal.comap (toW₀ Γ p j hj W₀ hW₀) (IsLocalRing.maximalIdeal ↥W₀)
 
-theorem mem_centre_iff (b : OO Γ p j) : b ∈ centre Γ p j hj W₀ hW₀ ↔ (b : FG Γ) ∈ W₀.nonunits := by
-  rw [centre, Ideal.mem_comap, ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal]
-  constructor
-  · intro h; exact ⟨coe_mem Γ p j hj W₀ hW₀ b, h⟩
-  · rintro ⟨_, h⟩; exact h
-
-theorem mem_centre_iff_not_isUnit (b : OO Γ p j) :
-    b ∈ centre Γ p j hj W₀ hW₀ ↔ ¬ IsUnit (toW₀ Γ p j hj W₀ hW₀ b) := by
-  rw [centre, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-
 theorem centre_isPrime : (centre Γ p j hj W₀ hW₀).IsPrime := by
   unfold centre
   exact Ideal.comap_isPrime _ _
@@ -225,130 +180,6 @@ theorem inv_natCast_not_mem : ((p : FG Γ))⁻¹ ∉ W₀ := by
     rw [hpp, one_mul]
   rw [psQ_injective p h2, map_mul, map_natCast, ← map_natCast (PowerSeries.C (R := ZMod p)) p, ZMod.natCast_self,
     map_zero, zero_mul]
-
-theorem natCast_mem_centre : (p : OO Γ p j) ∈ centre Γ p j hj W₀ hW₀ := by
-  rw [mem_centre_iff_not_isUnit]
-  intro hu
-  obtain ⟨u, hu⟩ := hu
-  apply inv_natCast_not_mem Γ p W₀ hW₀
-  have hcoe : ((toW₀ Γ p j hj W₀ hW₀ (p : OO Γ p j) : ↥W₀) : FG Γ) = (p : FG Γ) := by
-    rw [map_natCast]; norm_cast
-  have h1 : ((u⁻¹ : (↥W₀)ˣ) : ↥W₀) * (u : ↥W₀) = 1 := Units.inv_mul u
-  rw [hu] at h1
-  have h2 := congrArg (fun z : ↥W₀ => (z : FG Γ)) h1
-  simp only [Subring.coe_mul, MulMemClass.coe_mul, Subring.coe_one, OneMemClass.coe_one, hcoe] at h2
-  have hp0 : (p : FG Γ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-  have : (((u⁻¹ : (↥W₀)ˣ) : ↥W₀) : FG Γ) = (p : FG Γ)⁻¹ := eq_inv_of_mul_eq_one_left h2
-  rw [← this]
-  exact ((u⁻¹ : (↥W₀)ˣ) : ↥W₀).2
-
-include hj hW₀ in
-
-theorem jInv_not_mem_centre : TwoChartIntegralModel.jInvChartInf (Rp p) (FG Γ) j ∉ centre Γ p j hj W₀ hW₀ := by
-  rw [mem_centre_iff_not_isUnit, not_not]
-  refine IsUnit.of_mul_eq_one ⟨(j : FG Γ), j_mem Γ p j hj W₀ hW₀⟩ (Subtype.ext ?_)
-  show ((j⁻¹ : FG Γ)) * (j : FG Γ) = 1
-  exact inv_mul_cancel₀ (Fact.out : j ≠ 0)
-
-include hj in
-omit hp in
-theorem coeff_zero_jInv :
-    (((TwoChartIntegralModel.jInvChartInf (Rp p) (FG Γ) j : FG Γ)) : LaurentSeries ℚ).coeff 0 = 0 := by
-  rw [TwoChartIntegralModel.coe_jInvChartInf]
-  rw [show ((j⁻¹ : FG Γ) : LaurentSeries ℚ) = ((j : FG Γ) : LaurentSeries ℚ)⁻¹ from by push_cast; rfl, hj]
-  exact coeff_zero_inv_jqModC
-
-omit hp in
-
-theorem exists_powerSeries_of_forall_coeff_neg_eq_zero (y : LaurentSeries (Rp p))
-    (hy : ∀ n : ℤ, n < 0 → y.coeff n = 0) :
-    ∃ Y : PowerSeries (Rp p), HahnSeries.ofPowerSeries ℤ (Rp p) Y = y := by
-  refine ⟨PowerSeries.mk fun n => y.coeff n, HahnSeries.ext (funext fun k => ?_)⟩
-  rcases lt_or_ge k 0 with hk | hk
-  · rw [hy k hk]
-    exact ofPowerSeries_coeff_of_neg (PowerSeries.mk fun n => y.coeff n) hk
-  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_mk]
-
-theorem coeffMap_ofPowerSeries {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (Y : PowerSeries A) :
-    coeffMap f (HahnSeries.ofPowerSeries ℤ A Y) = HahnSeries.ofPowerSeries ℤ B (Y.map f) := by
-  ext k
-  rw [coeffMap_coeff]
-  rcases lt_or_ge k 0 with hk | hk
-  · rw [ofPowerSeries_coeff_of_neg Y hk, ofPowerSeries_coeff_of_neg (Y.map f) hk, map_zero]
-  · obtain ⟨n, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-    rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
-
-include hj hW₀ in
-
-theorem exists_psQ_eq (b : OO Γ p j) : ∃ Y : PowerSeries (Rp p), psQ p Y = ((b : FG Γ) : LaurentSeries ℚ) := by
-  obtain ⟨y, hy⟩ := (exists_coeffMap_eq_coe_of_mem_chartAlg_twoChartIntegralModel_qExpFunctionFieldC Γ p j hj).2 b
-  have hj' : ∀ n : ℤ, n ≤ 0 → ((j : FG Γ) : LaurentSeries ℚ)⁻¹.coeff n = 0 := by
-    intro n hn
-    rw [hj]
-    rcases hn.lt_or_eq with hlt | rfl
-    · have hu : jNumQ * jNumQ.invOfUnit 1 = 1 := PowerSeries.mul_invOfUnit _ _ (by rw [constantCoeff_jNumQ]; rfl)
-      have hjq : jqModC ℚ = HahnSeries.single (-1 : ℤ) 1 * HahnSeries.ofPowerSeries ℤ ℚ jNumQ := rfl
-      have hinv : (jqModC ℚ)⁻¹ = HahnSeries.ofPowerSeries ℤ ℚ (PowerSeries.X * jNumQ.invOfUnit 1) := by
-        apply inv_eq_of_mul_eq_one_right
-        rw [hjq, map_mul, HahnSeries.ofPowerSeries_X, mul_mul_mul_comm, HahnSeries.single_mul_single, neg_add_cancel, one_mul,
-          ← map_mul, hu, map_one (HahnSeries.ofPowerSeries ℤ ℚ), mul_one]
-        rfl
-      rw [hinv]
-      exact ofPowerSeries_coeff_of_neg _ hlt
-    · exact coeff_zero_inv_jqModC
-  obtain ⟨ε, hε⟩ := exists_algHom_chartAlgInf_ratLocalizedAt_apply_eq_coeff_zero (qExpFunctionFieldC ℚ Γ) p j hj'
-  have hneg : ∀ n : ℤ, n < 0 → y.coeff n = 0 := by
-    intro n hn
-    have h := (hε b).1 n hn
-    rw [← hy, coeffMap_coeff] at h
-    exact Subtype.coe_injective (by simpa using h)
-  obtain ⟨Y, hY⟩ := exists_powerSeries_of_forall_coeff_neg_eq_zero p y hneg
-  refine ⟨Y, ?_⟩
-  rw [← hy, ← hY, psQ, coeffMap_ofPowerSeries]
-  rfl
-
-include hj hW₀ in
-
-theorem isUnit_toW₀_of_isUnit_coeff (b : OO Γ p j) (Y : PowerSeries (Rp p)) (hY : psQ p Y = ((b : FG Γ) : LaurentSeries ℚ))
-    (hu : IsUnit (PowerSeries.constantCoeff Y)) : IsUnit (toW₀ Γ p j hj W₀ hW₀ b) := by
-  obtain ⟨u, hu⟩ := hu
-  have hYinv : Y * Y.invOfUnit u = 1 := PowerSeries.mul_invOfUnit Y u hu.symm
-
-  have hb0 : (b : FG Γ) ≠ 0 := by
-    intro h0
-    have : psQ p Y = 0 := by rw [hY, h0]; rfl
-    have hY0 : Y = 0 := psQ_injective p (by rw [this]; simp [psQ])
-    rw [hY0, map_zero] at hu
-    exact u.ne_zero hu
-  have hinv : ((b : FG Γ))⁻¹ ∈ W₀ := by
-    rw [hW₀]
-    refine ⟨Y.invOfUnit u, 1, by rw [map_one]; exact one_ne_zero, ?_⟩
-    rw [show psQ p 1 = 1 from by simp [psQ], mul_one]
-    have hprod : psQ p Y * psQ p (Y.invOfUnit u) = 1 := by
-      rw [show psQ p Y * psQ p (Y.invOfUnit u) = psQ p (Y * Y.invOfUnit u) from by simp [psQ], hYinv]
-      simp [psQ]
-    rw [eq_inv_of_mul_eq_one_right hprod, hY]
-    norm_cast
-  refine IsUnit.of_mul_eq_one ⟨((b : FG Γ))⁻¹, hinv⟩ (Subtype.ext ?_)
-  show (b : FG Γ) * (b : FG Γ)⁻¹ = 1
-  exact mul_inv_cancel₀ hb0
-
-include hj hW₀ in
-
-theorem coeff_zero_of_mem_centre (b : OO Γ p j) (hb : b ∈ centre Γ p j hj W₀ hW₀) :
-    ∃ r : ℚ, r ∈ GaloisRep.ratLocalizedAt p ∧ (((b : FG Γ)) : LaurentSeries ℚ).coeff 0 = (p : ℚ) * r := by
-  obtain ⟨Y, hY⟩ := exists_psQ_eq Γ p j hj W₀ hW₀ b
-  have hres : GaloisRep.ratLocalizedAtResidue p (PowerSeries.constantCoeff Y) = 0 := by
-    by_contra hne
-    exact (mem_centre_iff_not_isUnit Γ p j hj W₀ hW₀ b).mp hb
-      (isUnit_toW₀_of_isUnit_coeff Γ p j hj W₀ hW₀ b Y hY (isUnit_of_residue_ne_zero p hne))
-  obtain ⟨s, hs⟩ := exists_eq_mul_of_residue_eq_zero p hres
-  refine ⟨(s : ℚ), s.2, ?_⟩
-  rw [← hY, psQ, show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
-    PowerSeries.coeff_zero_eq_constantCoeff, hs]
-  push_cast
-  rfl
 
 def U : PowerSeries (Rp p) := PowerSeries.X * (jNum.map (Int.castRingHom (Rp p))).invOfUnit 1
 

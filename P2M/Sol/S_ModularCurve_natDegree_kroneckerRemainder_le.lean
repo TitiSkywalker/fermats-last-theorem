@@ -61,16 +61,6 @@ theorem shape {i k : ℕ} (h : (data.Φ.coeff k).coeff i ≠ 0) :
     rw [coeff_sub, coeff_sub, coeff_cmp₂, if_neg (by tauto), if_neg (by tauto), sub_zero, sub_zero] at hw
     simpa using hw h
 
-theorem add_lt_of_bounds {i k : ℕ} (h₁ : i + q * k ≤ q ^ 2 + q - 1) (h₂ : q * i + k ≤ q ^ 2 + q - 1) :
-    i + k < 2 * q := by
-  have h2q := two_le q
-  have hsq : q ^ 2 + q - 1 + 1 = q ^ 2 + q := Nat.sub_add_cancel (by nlinarith)
-  have hsum : (q + 1) * (i + k) ≤ 2 * (q ^ 2 + q - 1) := by nlinarith
-  by_contra hlt
-  rw [not_lt] at hlt
-  have : (q + 1) * (2 * q) ≤ (q + 1) * (i + k) := Nat.mul_le_mul_left _ hlt
-  nlinarith
-
 theorem le_of_bound₂ {i k : ℕ} (h₂ : q * i + k ≤ q ^ 2 + q - 1) : i ≤ q := by
   have h2q := two_le q
   by_contra hlt
@@ -104,17 +94,6 @@ theorem coeff_succ_zero : (data.Φ.coeff 0).coeff (q + 1) = 1 := by
     by_contra hne
     exact this (hw hne)
   linear_combination h0
-
-theorem coeff_eq_zero_of_le_add {i k : ℕ} (hik : 2 * q ≤ i + k) (hne : ¬ (i = q ∧ k = q)) :
-    (data.Φ.coeff k).coeff i = 0 := by
-  have h2q := two_le q
-  by_contra h
-  rcases shape q data h with ⟨rfl, rfl⟩ | ⟨rfl, rfl⟩ | h3 | ⟨h₁, h₂⟩
-  · omega
-  · omega
-  · exact hne h3
-  · have := add_lt_of_bounds q h₁ h₂
-    omega
 
 theorem coeff_eq_zero_of_lt {i k : ℕ} (hi : q + 1 ≤ i) (hne : ¬ (i = q + 1 ∧ k = 0)) :
     (data.Φ.coeff k).coeff i = 0 := by

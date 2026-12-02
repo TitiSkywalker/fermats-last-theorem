@@ -30,14 +30,7 @@ def toAlgHom8 {A B : Type*} [CommRing A] [CommRing B] [Algebra (ZMod 8) A] [Alge
     [Algebra (ZMod 8) B] (f : A →+* B) : ((toAlgHom8 f : A →ₐ[ZMod 8] B) : A →+* B) = f :=
   RingHom.ext fun _ => rfl
 
-theorem toAlgHom8_apply {A B : Type*} [CommRing A] [CommRing B] [Algebra (ZMod 8) A]
-    [Algebra (ZMod 8) B] (f : A →+* B) (a : A) : toAlgHom8 f a = f a := rfl
-
 variable (F : KatzModularForm (ZMod 8) 2)
-
-theorem toFun_congr {A : Type} [CommRing A] [Algebra (ZMod 8) A] {W W' : WeierstrassCurve A}
-    (h : W = W') (hW : IsUnit W.Δ) (hW' : IsUnit W'.Δ) : F.toFun W hW = F.toFun W' hW' := by
-  subst h; rfl
 
 theorem toFun_map (F : KatzModularForm (ZMod 8) 2) {A B : Type} [CommRing A] [CommRing B]
     [Algebra (ZMod 8) A] [Algebra (ZMod 8) B] (f : A →+* B) (W : WeierstrassCurve A)
@@ -221,12 +214,6 @@ theorem isUnit_NU_Δ : IsUnit NU.Δ := by
 
 def βU : U := 1 + 4 * LaurentPolynomial.C (Polynomial.X : P1)
 
-theorem βU_mul_b₂ : βU * NU.b₂ = 1 := by
-  have h8 := eight_eq_zero U
-  simp only [βU, NU, b₂]
-  generalize LaurentPolynomial.C (Polynomial.X : P1) = x at *
-  grind
-
 def ρU : U := rInv F NU isUnit_NU_Δ βU
 
 theorem rInv_normalForm {A : Type} [CommRing A] [Algebra (ZMod 8) A] (W : WeierstrassCurve A)
@@ -331,9 +318,6 @@ theorem Tunit_zpow (b : ℤ) : ((Tunit R ^ b : (LaurentPolynomial R)ˣ) : Lauren
   · rw [zpow_negSucc, ← inv_pow, Units.val_pow_eq_pow_val]
     show LaurentPolynomial.T (-1) ^ (n + 1) = _
     rw [LaurentPolynomial.T_pow, Int.negSucc_eq]; congr 1; push_cast; ring
-
-theorem C_mul_T_apply (r : R) (n b : ℤ) : (LaurentPolynomial.C r * LaurentPolynomial.T n : LaurentPolynomial R) b = if n = b then r else 0 := by
-  rw [← LaurentPolynomial.single_eq_C_mul_T, AddMonoidAlgebra.coeff_single]; exact Finsupp.single_apply
 
 end LaurentAux
 

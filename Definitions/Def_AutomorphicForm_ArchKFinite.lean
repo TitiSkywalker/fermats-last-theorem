@@ -21,14 +21,6 @@ theorem rightTranslatesSpanFinite_const (K : Subgroup G) (c : ℂ) :
   refine ⟨{fun _ => c}, fun k _hk => ?_⟩
   exact Submodule.subset_span (Finset.mem_coe.mpr (Finset.mem_singleton_self _))
 
-theorem rightTranslatesSpanFinite_bot (f : G → ℂ) :
-    RightTranslatesSpanFinite (⊥ : Subgroup G) f := by
-  refine ⟨{f}, fun k hk => ?_⟩
-  rw [Subgroup.mem_bot] at hk; subst hk
-  have h1 : (fun x : G => f (x * 1)) = f := by funext x; rw [mul_one]
-  rw [h1]
-  exact Submodule.subset_span (Finset.mem_coe.mpr (Finset.mem_singleton_self _))
-
 end Generic
 
 section Arch

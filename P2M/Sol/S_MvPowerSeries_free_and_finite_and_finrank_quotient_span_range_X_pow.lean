@@ -37,9 +37,6 @@ def boxKer (R : Type*) [CommRing R] (g : ℕ) (N : Fin g → ℕ) : Ideal (MvPow
     have hx2 : InBox N x.2 := fun i => lt_of_le_of_lt (by rw [← hx]; simp) (hd i)
     rw [hθ x.2 hx2, mul_zero]
 
-theorem mem_boxKer {θ : MvPowerSeries (Fin g) R} :
-    θ ∈ boxKer R g N ↔ ∀ d : Fin g →₀ ℕ, InBox N d → coeff d θ = 0 := Iff.rfl
-
 theorem X_pow_mem_boxKer (i : Fin g) :
     (X i : MvPowerSeries (Fin g) R) ^ N i ∈ boxKer R g N := by
   classical
@@ -147,10 +144,6 @@ theorem coeff_extend_toFinsupp (v : ((i : Fin g) → Fin (N i)) → R) (u : (i :
     coeff (toFinsupp u) (extend v) = v u := by
   rw [coeff_extend, dif_pos (inBox_toFinsupp u)]
   rfl
-
-theorem coeff_extend_of_not (v : ((i : Fin g) → Fin (N i)) → R) {d : Fin g →₀ ℕ}
-    (hd : ¬ InBox N d) : coeff d (extend v) = 0 := by
-  rw [coeff_extend, dif_neg hd]
 
 theorem toFinsupp_mk {d : Fin g →₀ ℕ} (h : InBox N d) :
     toFinsupp (fun i => (⟨d i, h i⟩ : Fin (N i))) = d := by

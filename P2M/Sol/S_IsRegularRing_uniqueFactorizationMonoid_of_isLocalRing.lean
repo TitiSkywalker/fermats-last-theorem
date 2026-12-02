@@ -168,19 +168,6 @@ lemma hasFFR_succ_iff (n : ℕ) (K : Type u) [AddCommGroup K] [Module R K] :
     HasFFR R (n + 1) K ↔ ∃ (k : ℕ) (f : (Fin k → R) →ₗ[R] K),
       Function.Surjective f ∧ HasFFR R n (LinearMap.ker f) := Iff.rfl
 
-lemma HasFFR.congr : ∀ (n : ℕ) {K K' : Type u} [AddCommGroup K] [Module R K]
-    [AddCommGroup K'] [Module R K'] (_e : K ≃ₗ[R] K'), HasFFR R n K → HasFFR R n K'
-  | 0, K, K', _, _, _, _, e, h => by
-    rw [hasFFR_zero_iff] at h ⊢
-    obtain ⟨h1, h2⟩ := h
-    exact ⟨Module.Finite.equiv e, Module.Free.of_equiv e⟩
-  | n + 1, K, K', _, _, _, _, e, h => by
-    rw [hasFFR_succ_iff] at h ⊢
-    obtain ⟨k, f, hf, hK⟩ := h
-    refine ⟨k, e.toLinearMap ∘ₗ f, e.surjective.comp hf, ?_⟩
-    have hker : LinearMap.ker (e.toLinearMap ∘ₗ f) = LinearMap.ker f := LinearEquiv.ker_comp e f
-    exact HasFFR.congr n (LinearEquiv.ofEq _ _ hker.symm) hK
-
 section depth
 
 variable [IsLocalRing R]

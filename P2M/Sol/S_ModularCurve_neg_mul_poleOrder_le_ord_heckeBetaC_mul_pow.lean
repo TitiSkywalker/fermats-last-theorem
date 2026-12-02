@@ -40,12 +40,6 @@ theorem jWidth_le_three {K : Type*} [Field K] [DecidableEq K] (j : K) : jWidth j
 theorem one_le_jWidth {K : Type*} [Field K] [DecidableEq K] (j : K) : 1 ≤ jWidth j := by
   unfold jWidth; split_ifs <;> omega
 
-theorem evalAt_eq_zero_of_pos {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    {f : F} (hf0 : f ≠ 0) (hpos : 0 < v.ord f) : v.evalAt f = 0 := by
-  have hmem : f ∈ v.toValuationSubring := Place.mem_of_ord_nonneg v hf0 hpos.le
-  rw [Place.evalAt_congr v hmem (zero_mem _) (Or.inr (by rwa [sub_zero])),
-    show (0 : F) = algebraMap K F 0 from (map_zero _).symm, Place.evalAt_algebraMap]
-
 theorem ineq_floor (ux uz ea eb r s m a Dz O : ℤ) (hux : 0 < ux) (huz : 0 < uz) (heb : 0 ≤ eb)
     (hDz1 : uz * Dz ≤ m * (uz * s - 1)) (h2 : ux * a = m * (ux * r - 1)) (h3 : ea * uz = eb * ux) (hO : -Dz ≤ O) :
     -(ea * a) ≤ eb * O + m * (eb * s - ea * r) := by
@@ -55,62 +49,6 @@ theorem ineq_floor (ux uz ea eb r s m a Dz O : ℤ) (hux : 0 < ux) (huz : 0 < uz
   have hpos : 0 < ux * uz := mul_pos hux huz
   have hnn : 0 ≤ ux * uz * (-(eb * Dz) + m * (eb * s - ea * r) + ea * a) := by
     rw [E]; exact mul_nonneg (mul_nonneg hux.le heb) (by linarith)
-  have := (mul_nonneg_iff_of_pos_left hpos).mp hnn
-  linarith
-
-theorem ineq_index (ux uz ea eb r s m a az O : ℤ) (hux : 0 < ux) (huz : 0 < uz) (heb : 1 ≤ eb)
-    (h1 : uz * az = m * (uz * s - 1)) (h2 : ux * a = m * (ux * r - 1)) (h3 : ea * uz = eb * ux)
-    (hO : 1 - az ≤ O) :
-    -(ea * a) + 1 ≤ eb * O + m * (eb * s - ea * r) := by
-  have hO' : eb * (1 - az) ≤ eb * O := mul_le_mul_of_nonneg_left hO (by omega)
-  have E : ux * uz * (eb * (1 - az) + m * (eb * s - ea * r) + ea * a - 1) = ux * uz * (eb - 1) := by
-    linear_combination (-(ux * eb)) * h1 + (uz * ea) * h2 - m * h3
-  have hpos : 0 < ux * uz := mul_pos hux huz
-  have hnn : 0 ≤ ux * uz * (eb * (1 - az) + m * (eb * s - ea * r) + ea * a - 1) := by
-    rw [E]; exact mul_nonneg hpos.le (by omega)
-  have := (mul_nonneg_iff_of_pos_left hpos).mp hnn
-  linarith
-
-theorem ineq_nonindex (ux uz ea eb r s m a Dz O : ℤ) (hux1 : 1 ≤ ux) (hux3 : ux ≤ 3) (huz1 : 1 ≤ uz) (huz3 : uz ≤ 3)
-    (hea : 1 ≤ ea) (heb : 1 ≤ eb)
-    (hDz1 : uz * Dz ≤ m * (uz * s - 1)) (hDz2 : m * (uz * s - 1) < uz * (Dz + 1))
-    (h2 : ux * a = m * (ux * r - 1)) (h3 : ea * uz = eb * ux)
-    (huxm : ux ∣ m) (huzm : ¬ uz ∣ m) (hO : -Dz ≤ O) :
-    -(ea * a) + 1 ≤ eb * O + m * (eb * s - ea * r) := by
-
-  set T := m * (uz * s - 1) - uz * Dz with hT
-  have hT1 : 0 ≤ T := by omega
-  have hT0 : T ≠ 0 := by
-    intro h0
-    apply huzm
-    refine ⟨m * s - Dz, ?_⟩
-    have : m * (uz * s - 1) - uz * Dz = 0 := by rw [← hT]; exact h0
-    linarith
-  have hT1' : 1 ≤ T := by omega
-  have hO' : -(eb * Dz) ≤ eb * O := by nlinarith
-
-  have E : ux * uz * (-(eb * Dz) + m * (eb * s - ea * r) + ea * a - 1) = ux * (eb * T - uz) := by
-    rw [hT]; linear_combination (uz * ea) * h2 - m * h3
-
-  have key : uz ≤ eb * T := by
-    interval_cases uz
-    · exact absurd (one_dvd m) huzm
-    · interval_cases ux
-      · have heb2 : 2 ≤ eb := by omega
-        nlinarith [heb2, hT1']
-      · exact absurd huxm huzm
-      · have heb2 : 2 ≤ eb := by omega
-        nlinarith [heb2, hT1']
-    · interval_cases ux
-      · have heb3 : 3 ≤ eb := by omega
-        nlinarith [heb3, hT1']
-      · have heb3 : 3 ≤ eb := by omega
-        nlinarith [heb3, hT1']
-      · exact absurd huxm huzm
-  have hux : 0 < ux := by omega
-  have hpos : 0 < ux * uz := mul_pos hux (by omega)
-  have hnn : 0 ≤ ux * uz * (-(eb * Dz) + m * (eb * s - ea * r) + ea * a - 1) := by
-    rw [E]; exact mul_nonneg hux.le (by linarith)
   have := (mul_nonneg_iff_of_pos_left hpos).mp hnn
   linarith
 

@@ -137,8 +137,6 @@ def ΘH : GL (Fin 2) (K ⊗[K] v.adicCompletion K) ≃ₜ GL (Fin 2) (v.adicComp
     haveI := isTopologicalRing_tensor K K (v.adicCompletion K)
     exact continuous_glMap _ (continuous_θE_symm K v)
 
-theorem ΘH_apply (g : GL (Fin 2) (K ⊗[K] v.adicCompletion K)) : ΘH K v g = Θ K v g := rfl
-
 theorem isSemiLocalTestFn_comp {f : GL (Fin 2) (v.adicCompletion K) → ℂ} (hf : IsLocalTestFn K v f) :
     IsSemiLocalTestFn K K v (fun x => f (Θ K v x)) := by
   refine ⟨?_, ?_⟩

@@ -25,22 +25,7 @@ variable {G : Type*} [Group G] {J : Type*} [AddCommGroup J] [Module HeckeAlg J]
 
 abbrev heckeTorsionCarrier : Type _ := Submodule.torsionBySet HeckeAlg J (𝔪 : Set HeckeAlg)
 
-lemma heckeTorsionCarrier_eq_heckeTorsion :
-    Submodule.torsionBySet HeckeAlg J (𝔪 : Set HeckeAlg) = heckeTorsion J 𝔪 := rfl
-
 variable {𝔪}
-
-lemma smul_eq_zero_of_mem_heckeTorsion {x : J} (hx : x ∈ heckeTorsion J 𝔪) {t : HeckeAlg}
-    (ht : t ∈ 𝔪) : t • x = 0 :=
-  (mem_heckeTorsion_iff (J := J) 𝔪 x).mp hx t ht
-
-theorem smul_congr_of_mem_heckeTorsion {x : J} (hx : x ∈ heckeTorsion J 𝔪)
-    {t t' : HeckeAlg} (h : Ideal.Quotient.mk 𝔪 t = Ideal.Quotient.mk 𝔪 t') :
-    t • x = t' • x := by
-  have hmem : t - t' ∈ 𝔪 := Ideal.Quotient.eq.mp h
-  have hz := smul_eq_zero_of_mem_heckeTorsion hx hmem
-  rw [sub_smul, sub_eq_zero] at hz
-  exact hz
 
 def heckeTorsionRep : Representation (HeckeAlg ⧸ 𝔪) G (heckeTorsionCarrier (J := J) 𝔪) where
   toFun σ :=

@@ -161,12 +161,6 @@ def chartFstDom (P : PlaceSpecialization A p 1 data hKr (ResidueField ↥A) (IsL
     Set (Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) :=
   {W | P.IsStrictTypeOne W ∨ P.IsInftySide W ∨ W ∈ S₁}
 
-omit [DecidableEq (ResidueField ↥A)] in
-theorem mem_chartFstDom_iff (P : PlaceSpecialization A p 1 data hKr (ResidueField ↥A) (IsLocalRing.residue ↥A) hα hβ)
-    (S₁ : Set (Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))))
-    (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) :
-    W ∈ chartFstDom P S₁ ↔ P.IsStrictTypeOne W ∨ P.IsInftySide W ∨ W ∈ S₁ := Iff.rfl
-
 section Chart
 
 variable (R : LevelOneProlongationPair P)
@@ -328,9 +322,6 @@ theorem mem_chartFst_nodes_iff (x : Place (ResidueField ↥A) ↥(modularFunctio
       ∃ a ∈ ssJSet p (ResidueField ↥A), charLGeomPlaceOfPoint (ResidueField ↥A) a = x := by
   rw [chartFst_nodes, hWn, Γ.mem_ssPlaces_iff]
 
-theorem mem_chartFst_dom_iff (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) :
-    W ∈ (chartFst R S₁ Wn hWn Γ).dom ↔ P.IsStrictTypeOne W ∨ P.IsInftySide W ∨ W ∈ S₁ := Iff.rfl
-
 theorem cuspInftyBar_mem_chartFst_dom : cuspInftyBar (1 * p) ∈ (chartFst R S₁ Wn hWn Γ).dom :=
   Or.inr (Or.inl Γ.isInftySide_cuspInftyBar)
 
@@ -375,16 +366,6 @@ theorem redFst_eq_redFst_cuspInftyBar_iff_of_mem_chartFst_dom
   · exact (hW.2 (h ▸ Γ.cusp_fixed)).elim
   · exact hW
   · exact ((Γ.isAffineGeomPlace_iff _).mp (Γ.sheet.sheet_affine W hW) h).elim
-
-theorem isStrictTypeOne_iff_of_mem_chartFst_dom
-    (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) (hW : W ∈ (chartFst R S₁ Wn hWn Γ).dom) :
-    P.IsStrictTypeOne W ↔ frobOnPlacesGeomLevel (ResidueField ↥A) 1 data hKr
-      (frobOnPlacesGeomLevel (ResidueField ↥A) 1 data hKr (P.redFst W)) ≠ P.redFst W := by
-  refine ⟨fun h => h.2, fun h => ?_⟩
-  rcases hW with hW | hW | hW
-  · exact hW
-  · exact (h ((Γ.redFst_eq_of_isInftySide W hW) ▸ Γ.cusp_fixed)).elim
-  · exact (h (Γ.sheet.sheet_fixed W hW)).elim
 
 end Chart
 

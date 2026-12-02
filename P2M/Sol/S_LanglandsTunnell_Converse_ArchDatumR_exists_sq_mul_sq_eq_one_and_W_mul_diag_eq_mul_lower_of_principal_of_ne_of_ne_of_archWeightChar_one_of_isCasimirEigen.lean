@@ -26,12 +26,6 @@ variable {P : RealArchParam}
 
 def ray (ε y : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![ε * Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹]
 
-theorem ray_one (y : ℝ) : ray 1 y = !![Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹] := by
-  simp [ray]
-
-theorem ray_neg_one (y : ℝ) : ray (-1) y = !![-Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹] := by
-  simp [ray]
-
 theorem ray_det (ε : ℝ) {y : ℝ} (hy : 0 < y) : (ray ε y).det = ε := by
   have hsq : Real.sqrt y ≠ 0 := (Real.sqrt_pos.mpr hy).ne'
   rw [ray, Matrix.det_fin_two_of, mul_zero, sub_zero, mul_assoc, mul_inv_cancel₀ hsq, mul_one]
@@ -134,16 +128,8 @@ theorem lowP_congr {f g : ℝ → ℂ} (h : Set.EqOn f g (Set.Ioi 0)) {y : ℝ} 
   have hev : f =ᶠ[nhds y] g := Filter.eventuallyEq_of_mem (isOpen_Ioi.mem_nhds hy) h
   rw [lowP, lowP, hev.deriv_eq, h hy]
 
-theorem lowM_congr {f g : ℝ → ℂ} (h : Set.EqOn f g (Set.Ioi 0)) {y : ℝ} (hy : 0 < y) : lowM f y = lowM g y := by
-  have hev : f =ᶠ[nhds y] g := Filter.eventuallyEq_of_mem (isOpen_Ioi.mem_nhds hy) h
-  rw [lowM, lowM, hev.deriv_eq, h hy]
-
 theorem lowP_const_mul (c : ℂ) (f : ℝ → ℂ) (y : ℝ) : lowP (fun t => c * f t) y = c * lowP f y := by
   rw [lowP, lowP, deriv_const_mul_field']
-  ring
-
-theorem lowM_const_mul (c : ℂ) (f : ℝ → ℂ) (y : ℝ) : lowM (fun t => c * f t) y = c * lowM f y := by
-  rw [lowM, lowM, deriv_const_mul_field']
   ring
 
 theorem contDiffOn_top_iff_deriv {f : ℝ → ℂ} :
@@ -448,9 +434,6 @@ theorem kRot_mem (t : ℝ) : kRot t ∈ rowIsometrySubgroup₀ ℝ := by
 def rayGL (ε y : ℝ) (hε : ε ≠ 0) (hy : 0 < y) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (ray ε y) (by rw [ray_det ε hy]; exact hε)
 
-theorem rayGL_coe (ε y : ℝ) (hε : ε ≠ 0) (hy : 0 < y) :
-    ((rayGL ε y hε hy : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = ray ε y := rfl
-
 theorem archWeightCharℝ_one_coe (r : rowIsometrySubgroup₀ ℝ) :
     ((archWeightCharℝ 1 r : ℂˣ) : ℂ) = firstRowℂ (r : GL (Fin 2) ℝ) := by
   show ((((archWeightOneℝ r) ^ (1 : ℤ) : ℂˣ)) : ℂ) = _
@@ -668,9 +651,6 @@ def conjCLM (A B : Matrix (Fin 2) (Fin 2) ℝ) : (Fin 2 → Fin 2 → ℝ) →L[
         change A * (c • Matrix.of e) * B = c • (A * Matrix.of e * B)
         rw [Matrix.mul_smul, Matrix.smul_mul] }
 
-theorem conjCLM_apply (A B : Matrix (Fin 2) (Fin 2) ℝ) (e : Fin 2 → Fin 2 → ℝ) :
-    conjCLM A B e = Matrix.of.symm (A * Matrix.of e * B) := rfl
-
 theorem hasDerivAt_W_conj_flow (W : Matrix (Fin 2) (Fin 2) ℝ → ℂ)
     (hsm : ContDiffOn ℝ (⊤ : ℕ∞) (ArchR.asPi W) ArchR.glSet) (d : ArchDir)
     (A B : Matrix (Fin 2) (Fin 2) ℝ) (hAB : (A * B).det ≠ 0) :
@@ -703,10 +683,6 @@ end Frechet
 section Laws
 
 variable (W : Matrix (Fin 2) (Fin 2) ℝ → ℂ)
-
-theorem matrixFlowDeriv_mul_left (d : ArchDir) (g x : Matrix (Fin 2) (Fin 2) ℝ) :
-    ArchCasimir.matrixFlowDeriv d W (g * x) = ArchCasimir.matrixFlowDeriv d (fun z => W (g * z)) x := by
-  simp only [ArchCasimir.matrixFlowDeriv, Matrix.mul_assoc]
 
 theorem LW_unip (hN : ∀ (t : ℝ) (g : Matrix (Fin 2) (Fin 2) ℝ), W (ArchR.unip t * g) = ArchR.psi t * W g)
     (t : ℝ) (x : Matrix (Fin 2) (Fin 2) ℝ) : LW W (ArchR.unip t * x) = ArchR.psi t * LW W x := by

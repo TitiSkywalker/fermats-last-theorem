@@ -66,23 +66,6 @@ lemma isLevelConstantSr₁_pullPush {x : G → A} (hx : IsLevelConstantSr₁ r S
   rw [hf]
   exact hNF (hconj _ hs γ)
 
-include hf in
-lemma isLevelConstantSr₂_pullPush {x : G × G → A} (hx : IsLevelConstantSr₂ r S x) : IsLevelConstantSr₂ r S (cochainsPullPush₂ f φ x) := by
-  obtain ⟨F, hF, h⟩ := hx
-  obtain ⟨N, hN, hNF, hconj⟩ := exists_normal_level hF
-  refine ⟨N, hN, fun g g' s s' hs hs' => ?_⟩
-  simp only [cochainsPullPush₂_apply, map_mul]
-  congr 1
-  apply h
-  · rw [hf]; exact hNF (hconj _ hs γ)
-  · rw [hf]; exact hNF (hconj _ hs' γ)
-
-include hf hφ in
-lemma pullPush_mem_levelCocyclesSr₂ {x : G × G → A} (hx : x ∈ levelCocyclesSr₂ r S A) :
-    cochainsPullPush₂ f φ x ∈ levelCocyclesSr₂ r S A := by
-  rw [mem_levelCocyclesSr₂_iff] at hx ⊢
-  exact ⟨cochainsPullPush₂_mem_cocycles₂ f φ hφ hx.1, isLevelConstantSr₂_pullPush r S f γ hf φ hx.2⟩
-
 include hf hφ in
 lemma pullPush_mem_levelCoboundariesSr₂ {x : G × G → A} (hx : x ∈ levelCoboundariesSr₂ r S A) :
     cochainsPullPush₂ f φ x ∈ levelCoboundariesSr₂ r S A := by
@@ -105,13 +88,6 @@ def conjHom : G →* G := (MulAut.conj c⁻¹).toMonoidHom
 
 @[scoped simp] lemma conjHom_apply (x : G) : conjHom c x = c⁻¹ * x * c := by
   simp [conjHom]
-
-lemma conjHom_level (x : G) : r (conjHom c x) = (r c)⁻¹ * r x * r c := by
-  rw [conjHom_apply, map_mul, map_mul, map_inv]
-
-lemma conj_hφ (g : G) (a : A) : A.ρ c (A.ρ (conjHom c g) a) = A.ρ g (A.ρ c a) := by
-  rw [conjHom_apply, ← Module.End.mul_apply, ← map_mul, ← Module.End.mul_apply, ← map_mul]
-  congr 1; group
 
 noncomputable abbrev conjStar : (G × G → A) →ₗ[k] (G × G → A) := cochainsPullPush₂ (conjHom c) (A.ρ c)
 
@@ -178,8 +154,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes) (K L : IntermediateFie
   [(L.fixingSubgroup.subgroupOf K.fixingSubgroup).Normal]
 
 noncomputable def incl : ↥L.fixingSubgroup →* ↥K.fixingSubgroup := Subgroup.inclusion (IntermediateField.fixingSubgroup_antitone hKL)
-
-lemma incl_apply (s : ↥L.fixingSubgroup) : incl K L hKL s = ⟨(s : Γ), IntermediateField.fixingSubgroup_antitone hKL s.2⟩ := rfl
 
 lemma incl_level (s : ↥L.fixingSubgroup) : K.fixingSubgroup.subtype (incl K L hKL s) = L.fixingSubgroup.subtype s := rfl
 

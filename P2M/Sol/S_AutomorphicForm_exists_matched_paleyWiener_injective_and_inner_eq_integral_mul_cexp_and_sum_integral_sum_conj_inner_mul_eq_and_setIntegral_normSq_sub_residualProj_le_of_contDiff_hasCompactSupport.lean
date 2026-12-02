@@ -89,25 +89,6 @@ section Eta
 open AutomorphicForm NumberField.TateGlobal
 variable (K : Type) [Field K] [NumberField K]
 
-theorem cpowChar_mul_cpowChar (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a b : ℂ) :
-    cpowChar α hα a * cpowChar α hα b = cpowChar α hα (a + b) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.mul_apply, Units.val_mul, cpowChar_apply_val, cpowChar_apply_val, cpowChar_apply_val,
-    ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (hα x).ne')]
-
-theorem cpowChar_inv (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a : ℂ) :
-    (cpowChar α hα a)⁻¹ = cpowChar α hα (-a) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, cpowChar_apply_val, cpowChar_apply_val, Complex.cpow_neg]
-
-theorem normPowChar_eq_cpowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ))) (τ : ℝ) :
-    normPowChar K τ = cpowChar (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα (Complex.I * τ) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [coe_normPowChar_apply, cpowChar_apply_val]
-  rfl
-
 theorem etaFst_mul_normPowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
         (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ)))
     (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (τ : ℝ) (s : ℂ) :
@@ -168,25 +149,6 @@ theorem normPowChar_neg (K : Type) [Field K] [NumberField K] (a : ℝ) :
   congr 1
   push_cast
   ring
-
-theorem key_alg {J J' : Type} [Fintype J] [Fintype J'] {A TE' : J' → ℂ} {C TE : J → ℂ} {B : J' → J → ℂ}
-    (hΘ : ∀ j', TE' j' = ∑ j, conj (B j' j) * TE j) (hC : ∀ j, ∑ j', A j' * B j' j = C j) :
-    ∑ j', conj (A j') * TE' j' = ∑ j, conj (C j) * TE j := by
-  have h1 : ∑ j', conj (A j') * TE' j' = ∑ j', ∑ j, conj (A j') * conj (B j' j) * TE j := by
-    refine Finset.sum_congr rfl fun j' _ => ?_
-    rw [hΘ j', Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
-  have h2 : ∑ j, conj (C j) * TE j = ∑ j, ∑ j', conj (A j') * conj (B j' j) * TE j := by
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← hC j, map_sum, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun j' _ => by rw [map_mul]
-  rw [h1, h2, Finset.sum_comm]
-
-theorem assembly {ι : Type} [Fintype ι] (r : ι → ι) (hr : Function.Involutive r) {L R : ι → ℝ → ℂ}
-    (h : ∀ i t, R (r i) (-t) = L i t) : ∑ i, ∫ t, L i t = ∑ i, ∫ t, R i t := by
-  calc ∑ i, ∫ t, L i t = ∑ i, ∫ t, R (r i) (-t) := by simp_rw [h]
-    _ = ∑ i, ∫ t, R (r i) t := Finset.sum_congr rfl fun i _ => integral_neg_eq_self (R (r i)) volume
-    _ = ∑ i, ∫ t, R i t := Equiv.sum_comp (Function.Involutive.toPerm r hr) (fun i => ∫ t, R i t)
 
 end Ws48.FE2
 

@@ -168,9 +168,6 @@ theorem jqNModC_mul' (a b : ℕ) [NeZero a] [NeZero b] [NeZero (a * b)] :
   unfold jqNModC
   rw [qExpand_qExpand, qExpand_congr (Nat.mul_comm b a)]
 
-theorem jqNModC_congr {a b : ℕ} [NeZero a] [NeZero b] (h : a = b) : jqNModC K a = jqNModC K b := by
-  subst h; rfl
-
 abbrev bigL : IntermediateField K (LaurentSeries K) := modularFunctionFieldFullC K (s * ℓ)
 
 abbrev fS : IntermediateField K (LaurentSeries K) := modularFunctionFieldFullC K s
@@ -220,8 +217,6 @@ theorem kPrime_le_bigL : kPrime K s ℓ ≤ bigL K s ℓ := by
   · exact jqModCd_mem_full K (s * ℓ) dvd_rfl
 
 theorem fS_le_bigL : fS K s ≤ bigL K s ℓ := full_degeneracyC_le K (dvd_mul_right s ℓ)
-
-theorem eE_le_bigL : eE K s ℓ ≤ bigL K s ℓ := full_degeneracyC_map_le K s ℓ
 
 theorem bigL_eq_adjoin_fS (p : ℕ) [CharP K p] (hpsℓ : ¬ p ∣ s * ℓ) :
     bigL K s ℓ = adjoin K ((fS K s : Set (LaurentSeries K)) ∪ {jqNModC K (s * ℓ)}) := by

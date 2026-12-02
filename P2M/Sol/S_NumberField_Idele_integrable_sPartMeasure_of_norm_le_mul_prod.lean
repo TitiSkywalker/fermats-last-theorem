@@ -68,9 +68,6 @@ def sEmbed : SUnits (F := F) S →* (AdeleRing (𝓞 F) F)ˣ where
 def fromLoc : LocProd (F := F) S →* (AdeleRing (𝓞 F) F)ˣ :=
   (archEmbed (F := F)).coprod (sEmbed S)
 
-theorem fromLoc_apply (x : LocProd (F := F) S) : fromLoc S x = archEmbed x.1 * ∏ w : S, locEmbed w.1 (x.2 w) :=
-  rfl
-
 def toLoc : (AdeleRing (𝓞 F) F)ˣ →* LocProd (F := F) S :=
   MonoidHom.prod M4aHerbrand.infPart (MonoidHom.pi fun w : S => M4aHerbrand.finPart (R := 𝓞 F) (F := F) w.1)
 
@@ -471,33 +468,6 @@ theorem sPartMeasure_eq_map_locMeasure : sPartMeasure F S = Measure.map (fromLoc
   rw [locMeasure, Measure.map_map (continuous_fromLoc S).measurable (continuous_toLoc S).measurable,
     ← partAt_coe_eq]
   rfl
-
-theorem exists_integral_sPartMeasure_eq (νA : Measure (InfiniteAdeleRing F)ˣ) [νA.IsHaarMeasure]
-    (μ : ∀ w : HeightOneSpectrum (𝓞 F), Measure (w.adicCompletion F)ˣ) (hμ : ∀ w ∈ S, (μ w).IsHaarMeasure) :
-    ∃ c : ℝ, 0 < c ∧
-      ∀ (f : (AdeleRing (𝓞 F) F)ˣ → ℂ) (g : (InfiniteAdeleRing F)ˣ → ℂ)
-        (h : ∀ w : HeightOneSpectrum (𝓞 F), (w.adicCompletion F)ˣ → ℂ),
-        (∀ a : (AdeleRing (𝓞 F) F)ˣ,
-          (∀ w : HeightOneSpectrum (𝓞 F), w ∉ S → (a : AdeleRing (𝓞 F) F).2 w = 1) →
-            f a = g (M4aHerbrand.infPart a) * ∏ w ∈ S, h w (M4aHerbrand.finPart w a)) →
-        AEStronglyMeasurable f (sPartMeasure F S) →
-          ∫ a, f a ∂(sPartMeasure F S) = c * (∫ u, g u ∂νA) * ∏ w ∈ S, ∫ t, h w t ∂(μ w) := by
-  haveI : ∀ w : S, (μ w.1).IsHaarMeasure := fun w => hμ w.1 w.2
-  obtain ⟨c, hc0, hc⟩ := exists_locMeasure_eq_smul S νA μ hμ
-  refine ⟨c, NNReal.coe_pos.mpr (pos_iff_ne_zero.mpr hc0), fun f g h hfe hf => ?_⟩
-  rw [sPartMeasure_eq_map_locMeasure S] at hf ⊢
-  rw [integral_map (continuous_fromLoc S).measurable.aemeasurable hf, hc, integral_smul_nnreal_measure]
-  have hpt : (fun x : LocProd (F := F) S => f (fromLoc S x)) =
-      fun x => g x.1 * ∏ w : S, h w.1 (x.2 w) := by
-    funext x
-    rw [hfe (fromLoc S x) (fun w hw => val_snd_fromLoc_of_not_mem S x hw), infPart_fromLoc,
-      ← Finset.prod_coe_sort S (fun w => h w (M4aHerbrand.finPart w (fromLoc S x)))]
-    congr 1
-    exact Finset.prod_congr rfl fun w _ => by rw [finPart_fromLoc_of_mem S x w.2]
-  rw [hpt, integral_prod_mul (μ := νA) g (fun t : SUnits (F := F) S => ∏ w : S, h w.1 (t w)),
-    integral_fintype_prod_eq_prod (ι := S) (E := fun w : S => (w.1.adicCompletion F)ˣ)
-      (fun (w : S) (t : (w.1.adicCompletion F)ˣ) => h w.1 t),
-    Finset.prod_coe_sort S (fun w => ∫ t, h w t ∂(μ w)), NNReal.smul_def, Complex.real_smul, mul_assoc]
 
 end Measure
 

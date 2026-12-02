@@ -31,35 +31,11 @@ def lowerUnip (y : F) : G where
 
 @[scoped simp] theorem lowerUnip_coe (y : F) : ((lowerUnip p y : G) : Matrix (Fin 2) (Fin 2) F) = !![1, 0; y, 1] := rfl
 
-theorem lowerUnip_zero : lowerUnip p 0 = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
-  rw [Units.continuous_iff]
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
-
-theorem continuous_upperUnipotent2 : Continuous (upperUnipotent2 p) := by
-  rw [Units.continuous_iff]
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
-
 theorem diagonal2_coe' (a : Fin 2 → Fˣ) :
     ((diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F) = !![(a 0 : F), 0; 0, (a 1 : F)] := by
   rw [diagonal2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
-
-theorem eq_antidiagonal2 (w₀ : G) (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) : w₀ = antidiagonal2 p := by
-  apply Units.ext
-  rw [hw₀, antidiagonal2_coe]
 
 theorem coe_upper_diag (x : F) (a : Fin 2 → Fˣ) :
     ((upperUnipotent2 p x * diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F)
@@ -73,24 +49,6 @@ theorem coe_weyl_upper (y : F) :
   rw [Units.val_mul, upperUnipotent2_coe, antidiagonal2_coe, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
-
-theorem weyl_upper_eq (y : F) (hy : y ≠ 0) :
-    antidiagonal2 p * upperUnipotent2 p y
-      = upperUnipotent2 p y⁻¹ * diagonal2 p ![Units.mk0 (-y⁻¹) (neg_ne_zero.mpr (inv_ne_zero hy)),
-          Units.mk0 y hy] * lowerUnip p y⁻¹ := by
-  apply Units.ext
-  rw [coe_weyl_upper, Units.val_mul, coe_upper_diag, lowerUnip_coe, Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
-
-theorem exists_radius_of_mem_nhds {s : Set F} (hs : s ∈ 𝓝 (0 : F)) :
-    ∃ k : ℕ, ∀ t : F, Valued.v t ≤ WithZero.exp (-(k : ℤ)) → t ∈ s := by
-  obtain ⟨γ, hγ⟩ := Valued.mem_nhds_zero.mp hs
-  obtain ⟨k, hk⟩ := WithZero.exists_exp_neg_natCast_lt (MonoidWithZeroHom.ValueGroup₀.embedding_unit_ne_zero γ)
-  refine ⟨k, fun t ht => hγ ?_⟩
-  show Valued.v.restrict t < _
-  rw [Valuation.restrict_lt_iff_lt_embedding]
-  exact lt_of_le_of_lt ht hk
 
 theorem exists_eq_upper_mul_diag_of_corner_eq_zero (g : G) (hc : (g : Matrix (Fin 2) (Fin 2) F) 1 0 = 0) :
     ∃ (x : F) (a : Fin 2 → Fˣ), g = upperUnipotent2 p x * diagonal2 p a := by

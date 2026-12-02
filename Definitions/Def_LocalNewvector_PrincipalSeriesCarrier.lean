@@ -194,14 +194,6 @@ instance : AddCommGroup (PSCarrier p μ₁ μ₂) :=
 instance : Module ℂ (PSCarrier p μ₁ μ₂) :=
   inferInstanceAs (Module ℂ ↥(principalSeries p μ₁ μ₂))
 
-def toSubEquiv : PSCarrier p μ₁ μ₂ ≃ₗ[ℂ] ↥(principalSeries p μ₁ μ₂) where
-  toFun := toSub p μ₁ μ₂
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-  invFun := mk p μ₁ μ₂
-  left_inv _ := rfl
-  right_inv _ := rfl
-
 instance : DistribMulAction (GL (Fin 2) ℚ_[p]) (PSCarrier p μ₁ μ₂) where
   smul g f := mk p μ₁ μ₂
     ⟨fun y => toFn p μ₁ μ₂ f (y * g),

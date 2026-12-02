@@ -82,12 +82,6 @@ def compPt {T X W : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} {f : X ⟶ S
     {e : W ⟶ Spec (CommRingCat.of R)} (x : SchemeHomOver s f) (P : SchemeHomOver f e) :
     (compPt x P).1 = x.1 ≫ P.1 := rfl
 
-theorem compPt_assoc {T X W V : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} {f : X ⟶ Spec (CommRingCat.of R)}
-    {e : W ⟶ Spec (CommRingCat.of R)} {d : V ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver s f) (P : SchemeHomOver f e) (Q : SchemeHomOver e d) :
-    compPt (compPt x P) Q = compPt x (compPt P Q) :=
-  Subtype.ext (Category.assoc _ _ _)
-
 theorem comp_eq_transition {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (x : SchemeHomOver s g)
     (P : SchemeHomOver g g) :
     compPt x P = GoodReductionJacobian.schemeHomOverComp x.1 x.2 P :=
@@ -121,22 +115,6 @@ theorem comp_invPt {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (x : Sch
     compPt x (L.inv g P) = L.inv s (compPt x P) := by
   rw [comp_eq_transition, comp_eq_transition, inv_natural L g s x.1 x.2]
 
-theorem comp_onePt {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (x : SchemeHomOver s g) :
-    compPt x (L.one g) = L.one s := by
-  rw [comp_eq_transition, L.one_natural g s x.1 x.2]
-
-theorem comp_idPoint {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of R)} (x : SchemeHomOver s g) :
-    compPt x (RelativeGroupLaw.idPoint : SchemeHomOver g g) = x :=
-  Subtype.ext (Category.comp_id _)
-
-theorem isHom_idPoint : IsHom L (RelativeGroupLaw.idPoint : SchemeHomOver g g) := by
-  intro T s x y
-  rw [comp_idPoint, comp_idPoint, comp_idPoint]
-
-theorem isHom_one : IsHom L (L.one g) := by
-  intro T s x y
-  rw [comp_onePt, comp_onePt, comp_onePt, L.one_mul]
-
 theorem isHom_mul (hcomm : L.IsCommutative) {P Q : SchemeHomOver g g} (hP : IsHom L P) (hQ : IsHom L Q) :
     IsHom L (L.mul g P Q) := by
   intro T s x y
@@ -154,12 +132,6 @@ theorem isHom_inv (hcomm : L.IsCommutative) {P : SchemeHomOver g g} (hP : IsHom 
     (compPt x P)⁻¹ * (compPt y P)⁻¹
   rw [mul_inv_rev]
   exact hcomm s _ _
-
-theorem isHom_comp {P Q : SchemeHomOver g g} (hP : IsHom L P) (hQ : IsHom L Q) :
-    IsHom L (compPt P Q) := by
-  intro T s x y
-  rw [← compPt_assoc, hP, hQ, compPt_assoc,
-    compPt_assoc]
 
 end GenPClosure
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackageLevel_exists_hom_mul_and_pts_heckeOperatorBar_self_eq_comp.GenPClosure"

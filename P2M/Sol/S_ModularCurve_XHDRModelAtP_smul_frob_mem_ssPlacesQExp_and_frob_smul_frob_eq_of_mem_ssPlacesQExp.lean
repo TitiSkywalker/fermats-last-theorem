@@ -33,25 +33,6 @@ variable {p M : ℕ} [Fact p.Prime] [NeZero M] {H : Subgroup (ZMod M)ˣ} {hpM : 
 theorem w_inv_over : 𝔛.w.inv ≫ toBase p (ΓM M H) hj = toBase p (ΓM M H) hj := by
   rw [Iso.inv_comp_eq, 𝔛.w_over]
 
-theorem image_w_inv_le_smoothLocus : 𝔛.w.inv ''ᵁ 𝔛.smoothLocus ≤ 𝔛.smoothLocus := by
-  have hsmU : Smooth (𝔛.smoothLocus.ι ≫ toBase p (ΓM M H) hj) := SmoothOfRelativeDimension.smooth 1 _
-  have hV : Smooth ((𝔛.w.inv ''ᵁ 𝔛.smoothLocus).ι ≫ toBase p (ΓM M H) hj) := by
-    have e : (𝔛.w.inv ''ᵁ 𝔛.smoothLocus).ι ≫ toBase p (ΓM M H) hj =
-        (𝔛.w.inv.isoImage 𝔛.smoothLocus).inv ≫ (𝔛.smoothLocus.ι ≫ toBase p (ΓM M H) hj) := by
-      rw [← Scheme.Hom.isoImage_inv_ι, Category.assoc, Category.assoc, w_inv_over]
-    rw [e, MorphismProperty.cancel_left_of_respectsIso @Smooth]
-    exact hsmU
-  exact 𝔛.smoothLocus_maximal _ hV
-
-theorem fibreMap_w_symm_comp_w {κ : Type} [CommRing κ] (toκ : R p →+* κ) :
-    XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓM M H) (overOfIso 𝔛.w.symm (w_inv_over 𝔛)) toκ ≫
-      XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓM M H) (overOfIso 𝔛.w 𝔛.w_over) toκ = 𝟙 _ := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, fibreMap_fst, ← Category.assoc, fibreMap_fst, Category.assoc, Category.id_comp]
-    change pullback.fst _ _ ≫ 𝔛.w.inv ≫ 𝔛.w.hom = _
-    rw [Iso.inv_hom_id, Category.comp_id]
-  · rw [Category.assoc, fibreMap_snd, fibreMap_snd, Category.id_comp]
-
 theorem fibreMap_w_comp_w_symm {κ : Type} [CommRing κ] (toκ : R p →+* κ) :
     XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓM M H) (overOfIso 𝔛.w 𝔛.w_over) toκ ≫
       XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓM M H) (overOfIso 𝔛.w.symm (w_inv_over 𝔛)) toκ = 𝟙 _ := by

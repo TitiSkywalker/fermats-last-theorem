@@ -17,15 +17,10 @@ def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v : InfinitePlace ℚ =>
     (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 def realM (e : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ) := e.map ofRealHom
 
 theorem archRealMat3_eq (e : Fin 3 → Fin 3 → ℝ) :
     WhittakerBlock.archRealMat3 e = archMatrixInclN (Fin 3) ℚ (realM e) := rfl
-
-theorem realM_mul (e f : Matrix (Fin 3) (Fin 3) ℝ) : realM (e * f) = realM e * realM f :=
-  Matrix.map_mul
 
 theorem isUnit_of_det_ne_zero (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) : IsUnit e :=
   (Matrix.isUnit_iff_isUnit_det e).mpr (isUnit_iff_ne_zero.mpr h)
@@ -56,15 +51,6 @@ theorem lift_eq_archInclN (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det �
   rw [val_lift e h]
   rfl
 
-theorem lift_mul (e f : Matrix (Fin 3) (Fin 3) ℝ) (he : e.det ≠ 0) (hf : f.det ≠ 0) :
-    WhittakerBlock.archRealLift3 (e * f) = WhittakerBlock.archRealLift3 e * WhittakerBlock.archRealLift3 f := by
-  have hef : (Matrix.of (e * f)).det ≠ 0 := by
-    change (e * f).det ≠ 0
-    rw [Matrix.det_mul]; exact mul_ne_zero he hf
-  refine Units.ext ?_
-  rw [Units.val_mul, val_lift _ hef, val_lift _ he, val_lift _ hf, archRealMat3_eq, archRealMat3_eq,
-    archRealMat3_eq, ← archMatrixInclN_mul, ← realM_mul]
-
 theorem componentAt3_lift (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.det ≠ 0) (q : HeightOneSpectrum (𝓞 ℚ)) :
     componentAt3 (𝓞 ℚ) ℚ q (WhittakerBlock.archRealLift3 f) = 1 := by
   rw [lift_eq_archInclN f h]
@@ -78,25 +64,6 @@ theorem archComponent3_lift_mem_orth3 (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.de
   change (realM f).transpose * realM f = 1
   rw [realM, ← Matrix.transpose_map, ← Matrix.map_mul, horth,
     Matrix.map_one ofRealHom (map_zero _) (map_one _)]
-
-theorem lift_mul_comm_of_archComponent3_eq_one (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.det ≠ 0)
-    (k₁ : AdelicGL 3 (𝓞 ℚ) ℚ) (hk₁ : archComponent3 (𝓞 ℚ) ℚ k₁ = 1) :
-    WhittakerBlock.archRealLift3 f * k₁ = k₁ * WhittakerBlock.archRealLift3 f := by
-  have hK : ∀ l j : Fin 3, AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) l j) =
-      (1 : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) l j := fun l j =>
-    congrArg (fun u : GL (Fin 3) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) l j) hk₁
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, val_lift f h, archRealMat3_eq]
-  ext i j
-  refine Prod.ext ?_ ?_
-  · change AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((archMatrixInclN (Fin 3) ℚ (realM f) * (k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ))) i j) =
-      AdelicLevel.adeleArch (𝓞 ℚ) ℚ (((k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * archMatrixInclN (Fin 3) ℚ (realM f)) i j)
-    simp only [Matrix.mul_apply, map_sum, map_mul, adeleArch_archMatrixInclN, hK]
-    rw [← Matrix.mul_apply, ← Matrix.mul_apply, Matrix.mul_one, Matrix.one_mul]
-  · change AdelicLevel.adeleFin (𝓞 ℚ) ℚ ((archMatrixInclN (Fin 3) ℚ (realM f) * (k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ))) i j) =
-      AdelicLevel.adeleFin (𝓞 ℚ) ℚ (((k₁ : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * archMatrixInclN (Fin 3) ℚ (realM f)) i j)
-    simp only [Matrix.mul_apply, map_sum, map_mul, adeleFin_archMatrixInclN]
-    simp [Matrix.one_apply]
 
 end
 

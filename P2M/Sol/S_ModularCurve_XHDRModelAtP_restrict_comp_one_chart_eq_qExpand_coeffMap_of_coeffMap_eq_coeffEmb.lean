@@ -20,15 +20,6 @@ open scoped MatrixGroups
 
 universe u
 
-theorem auxP_comp_app_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) :
-    ((f ≫ g).app U).hom s = (f.app (g ⁻¹ᵁ U)).hom ((g.app U).hom s) := by
-  rw [Scheme.Hom.comp_app]; rfl
-
-theorem auxP_germ_app_congr {X Z : Scheme.{u}} {h₁ h₂ : X ⟶ Z} (e : h₁ = h₂) (W : Z.Opens) (s : Γ(Z, W)) (x : X)
-    (hx₁ : x ∈ h₁ ⁻¹ᵁ W) (hx₂ : x ∈ h₂ ⁻¹ᵁ W) :
-    (X.presheaf.germ (h₁ ⁻¹ᵁ W) x hx₁).hom ((h₁.app W).hom s) = (X.presheaf.germ (h₂ ⁻¹ᵁ W) x hx₂).hom ((h₂.app W).hom s) := by
-  subst e; rfl
-
 theorem auxP_genericPoint_mem_of_nonempty {X : Scheme.{u}} [IsIntegral X] (U : X.Opens) [h : Nonempty (U : Scheme.{u})] :
     genericPoint X ∈ U := by
   obtain ⟨⟨x, hx⟩⟩ := h
@@ -40,14 +31,6 @@ theorem auxP_germ_app_congr2 {X Z T : Scheme.{u}} (a : X ⟶ Z) (c : Z ⟶ T) {h
       (X.presheaf.germ (h ⁻¹ᵁ W) x hx₂).hom ((h.app W).hom s) := by
   subst e
   rw [Scheme.Hom.comp_app]
-  rfl
-
-theorem auxP_germ_app_congr3 {X Y Z T : Scheme.{u}} (a : X ⟶ Y) (b : Y ⟶ Z) (c : Z ⟶ T) {h : X ⟶ T} (e : a ≫ b ≫ c = h)
-    (W : T.Opens) (s : Γ(T, W)) (x : X) (hx₁ : x ∈ a ⁻¹ᵁ (b ⁻¹ᵁ (c ⁻¹ᵁ W))) (hx₂ : x ∈ h ⁻¹ᵁ W) :
-    (X.presheaf.germ (a ⁻¹ᵁ (b ⁻¹ᵁ (c ⁻¹ᵁ W))) x hx₁).hom ((a.app (b ⁻¹ᵁ (c ⁻¹ᵁ W))).hom ((b.app (c ⁻¹ᵁ W)).hom ((c.app W).hom s))) =
-      (X.presheaf.germ (h ⁻¹ᵁ W) x hx₂).hom ((h.app W).hom s) := by
-  subst e
-  rw [Scheme.Hom.comp_app, Scheme.Hom.comp_app]
   rfl
 
 set_option maxHeartbeats 3200000 in

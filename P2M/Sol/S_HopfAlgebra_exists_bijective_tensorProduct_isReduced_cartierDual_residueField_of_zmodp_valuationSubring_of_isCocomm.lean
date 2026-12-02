@@ -84,11 +84,6 @@ def cancel : T ⊗[S] (S ⊗[R] B) ≃ₐc[T] T ⊗[R] B :=
         rw [TensorProduct.tmul_add, TensorProduct.tmul_add, LinearEquiv.map_add, LinearEquiv.map_add,
           TensorProduct.tmul_add, LinearEquiv.map_add, map_add, hx, hy])
 
-theorem cancel_apply (x : T ⊗[S] (S ⊗[R] B)) : cancel R S T B x = cancelAlg R S T B x := rfl
-
-theorem cancel_tmul (t : T) (s : S) (b : B) : cancel R S T B (t ⊗ₜ[S] (s ⊗ₜ[R] b)) = (s • t) ⊗ₜ[R] b :=
-  cancelAlg_tmul R S T B t s b
-
 end Cancel
 
 section Distrib
@@ -168,10 +163,6 @@ set_option maxHeartbeats 3200000 in
 def distrib : (k ⊗[R] M) ⊗[k] (k ⊗[R] E) ≃ₐc[k] k ⊗[R] (M ⊗[R] E) :=
   BialgEquiv.ofBijective (R := k) (A := (k ⊗[R] M) ⊗[k] (k ⊗[R] E)) (B := k ⊗[R] (M ⊗[R] E))
     (distribHom R k M E) (distribHom_bijective R k M E)
-
-theorem distrib_tmul (a c : k) (m : M) (e : E) :
-    distrib R k M E ((a ⊗ₜ[R] m) ⊗ₜ[k] (c ⊗ₜ[R] e)) = (a * c) ⊗ₜ[R] (m ⊗ₜ[R] e) :=
-  distribHom_tmul R k M E a c m e
 
 end Distrib
 

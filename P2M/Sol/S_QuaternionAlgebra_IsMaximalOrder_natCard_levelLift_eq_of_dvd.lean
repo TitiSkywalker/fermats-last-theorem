@@ -102,10 +102,6 @@ variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {ℓ N : ℕ} [hℓ : F
 theorem ℓ_pos : 0 < ℓ := hℓ.out.pos
 theorem ℓ_ne : ℓ ≠ 0 := hℓ.out.ne_zero
 
-theorem rho_mul_apply (n m : ↥Λ) (P : M) :
-    X.ρ ⟨(n : ℍ[ℚ, a, b]) * (m : ℍ[ℚ, a, b]), X.hord.mul_mem n.2 m.2⟩ P = X.ρ n (X.ρ m P) := by
-  rw [X.ρ_mul]; rfl
-
 theorem rho_one_apply (P : M) : X.ρ ⟨1, X.hord.one_mem⟩ P = P := by
   rw [X.ρ_one]; rfl
 
@@ -178,8 +174,6 @@ scoped instance finite_S₀ : Finite X.S₀ :=
 scoped instance finite_C : Finite X.C :=
   Nat.finite_of_card_ne_zero (by rw [X.cardC]; exact pow_ne_zero _ (NeZero.ne N))
 
-theorem coe_nsmul_S₀ (k : ℕ) (P : X.S₀) : (((k • P) : X.S₀) : M) = k • (P : M) := rfl
-
 theorem S₀_torsion (P : M) (hP : P ∈ X.S₀) (hℓP : ℓ • P = 0) : ∃ Q ∈ X.S₀, P = N • Q := by
   set v := X.e₀.symm ⟨P, hP⟩ with hv
   have hv0 : ℓ • v = 0 := by
@@ -215,8 +209,6 @@ theorem natCard_S₀_torsion : Nat.card {P : X.S₀ // ℓ • (P : M) = 0} = �
   rw [Nat.card_congr e1, Nat.card_congr e2, Nat.card_prod, natCard_zmod_torsion N ℓ ℓ_pos, sq]
 
 def mulℓ : X.S₀ →+ M := (nsmulHom M ℓ).comp X.S₀.subtype
-
-theorem mulℓ_apply (P : X.S₀) : X.mulℓ P = ℓ • (P : M) := rfl
 
 theorem range_mulℓ_le : X.mulℓ.range ≤ X.C := by
   rintro _ ⟨P, rfl⟩; exact X.hS₀C _ P.2
@@ -347,10 +339,6 @@ abbrev W : Type := X.T ⧸ X.KT
 
 theorem mem_CS₀ (P : X.S₀) : P ∈ X.CS₀ ↔ (P : M) ∈ X.C := AddSubgroup.mem_addSubgroupOf
 theorem mem_KT (P : X.T) : P ∈ X.KT ↔ (P : M) ∈ X.K₀ := AddSubgroup.mem_addSubgroupOf
-
-theorem U_mk_eq_mk (s s' : X.S₀) :
-    (QuotientAddGroup.mk s : X.U) = QuotientAddGroup.mk s' ↔ (s : M) - s' ∈ X.C := by
-  rw [QuotientAddGroup.eq_iff_sub_mem, X.mem_CS₀, AddSubgroup.coe_sub]
 
 theorem U_mk_eq_zero (s : X.S₀) : (QuotientAddGroup.mk s : X.U) = 0 ↔ (s : M) ∈ X.C := by
   rw [QuotientAddGroup.eq_zero_iff, X.mem_CS₀]

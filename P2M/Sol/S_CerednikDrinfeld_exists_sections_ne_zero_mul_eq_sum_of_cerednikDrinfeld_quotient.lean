@@ -53,22 +53,6 @@ theorem isLocalRing (hF : IsAdicFrame π ϖ R) : IsLocalRing R := by
   rw [map_add]
   exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ha hb)
 
-theorem not_isUnit_algebraMap_pi (hF : IsAdicFrame π ϖ R) : ¬ IsUnit (algebraMap 𝒪 R π) := by
-  rw [← v_lt_one_iff_not_isUnit hF, ← IsScalarTower.algebraMap_apply]
-  exact hF.v_algebraMap_lt_one
-
-theorem exists_v_pi_pow_lt (hF : IsAdicFrame π ϖ R)
-    (hrk : ∀ x y : C, Valued.v x < 1 → y ≠ 0 → ∃ n : ℕ, Valued.v x ^ n ≤ Valued.v y)
-    (y : C) (hy : y ≠ 0) : ∃ n : ℕ, Valued.v (algebraMap 𝒪 C π) ^ n < Valued.v y := by
-  have hπ0 : algebraMap 𝒪 C π ≠ 0 := fun h => by
-    have := hF.v_algebraMap_pos; rw [h, map_zero] at this; exact lt_irrefl _ this
-  obtain ⟨n, hn⟩ := hrk (algebraMap 𝒪 C π) (y * algebraMap 𝒪 C π) hF.v_algebraMap_lt_one (mul_ne_zero hy hπ0)
-  refine ⟨n, lt_of_le_of_lt hn ?_⟩
-  rw [map_mul]
-  have hy' : 0 < Valued.v y := (Valuation.pos_iff _).2 hy
-  calc Valued.v y * Valued.v (algebraMap 𝒪 C π) < Valued.v y * 1 := mul_lt_mul_of_pos_left hF.v_algebraMap_lt_one hy'
-    _ = Valued.v y := mul_one _
-
 end Frame
 end EDB
 
@@ -84,32 +68,6 @@ theorem eq_univ_of_isOpen_of_mem {R : Type} [CommRing R] [IsLocalRing R] (U : Se
   obtain ⟨q', hq'U, hq'⟩ := hcl U hU hm
   rw [Set.mem_singleton_iff] at hq'
   exact hq' ▸ hq'U
-
-theorem top_le_preimage_of_isLocalRing {R : Type} [CommRing R] [IsLocalRing R] (I : Ideal R) (hI : I ≠ ⊤)
-    {X : Scheme.{0}} (P : Spec (CommRingCat.of R) ⟶ X) (U : X.Opens)
-    (h : (⊤ : (Spec (CommRingCat.of (R ⧸ I))).Opens) ≤ (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ P) ⁻¹ᵁ U) :
-    (⊤ : (Spec (CommRingCat.of R)).Opens) ≤ P ⁻¹ᵁ U := by
-  have hIm : I ≤ IsLocalRing.maximalIdeal R := IsLocalRing.le_maximalIdeal hI
-  have hker : RingHom.ker (Ideal.Quotient.mk I) ≤ IsLocalRing.maximalIdeal R := by rw [Ideal.mk_ker]; exact hIm
-  haveI hp : ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk I)).IsPrime :=
-    Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective hker
-  let q₀ : PrimeSpectrum (R ⧸ I) := ⟨(IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk I), hp⟩
-  have hq₀ : PrimeSpectrum.comap (Ideal.Quotient.mk I) q₀ = ⟨IsLocalRing.maximalIdeal R, inferInstance⟩ := by
-    ext1
-    show Ideal.comap (Ideal.Quotient.mk I) ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk I)) = IsLocalRing.maximalIdeal R
-    rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective]
-    change IsLocalRing.maximalIdeal R ⊔ RingHom.ker (Ideal.Quotient.mk I) = _
-    exact sup_eq_left.2 hker
-  have hm : (⟨IsLocalRing.maximalIdeal R, inferInstance⟩ : PrimeSpectrum R) ∈ SetLike.coe (P ⁻¹ᵁ U) := by
-    have := h (show q₀ ∈ (⊤ : (Spec (CommRingCat.of (R ⧸ I))).Opens) from trivial)
-
-    change (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ P).base q₀ ∈ (U : Set _) at this
-    rw [Scheme.Hom.comp_base, TopCat.comp_app, Spec.map_base] at this
-    change P.base (PrimeSpectrum.comap (Ideal.Quotient.mk I) q₀) ∈ (U : Set _) at this
-    rwa [hq₀] at this
-  intro q _
-  have huniv := eq_univ_of_isOpen_of_mem (SetLike.coe (P ⁻¹ᵁ U)) (P ⁻¹ᵁ U).isOpen hm
-  exact Set.eq_univ_iff_forall.1 huniv q
 
 end EDB
 

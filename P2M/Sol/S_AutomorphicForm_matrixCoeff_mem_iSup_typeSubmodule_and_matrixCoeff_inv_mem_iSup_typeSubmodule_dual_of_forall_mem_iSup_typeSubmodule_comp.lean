@@ -181,51 +181,6 @@ theorem exists_isRightEquivariant_mem_range_of_mem_iSup_typeSubmodule {J : Type*
     · intro h
       exact absurd (Finset.mem_univ _) h
 
-theorem mem_iSup_typeSubmodule_of_intertwines {G' : Type*} [Group G'] {J : Type*} {W : J → Type*}
-    [∀ j, AddCommGroup (W j)] [∀ j, Module ℂ (W j)] (ι : H →* G) {ι' : H →* G'}
-    (hι' : Function.Injective ι') (ρ : ∀ j, Representation ℂ H (W j)) (P₀ : Submodule ℂ (G → ℂ))
-    (hP₀ : ∀ (k : H), ∀ θ ∈ P₀, (fun x => θ (x * ι k)) ∈ P₀) (A : P₀ →ₗ[ℂ] (G' → ℂ))
-    (hA : ∀ (k : H) (θ : P₀) (y : G'), A ⟨fun x => (θ : G → ℂ) (x * ι k), hP₀ k θ θ.2⟩ y =
-      A θ (y * ι' k))
-    (θ : P₀) (hθ : (θ : G → ℂ) ∈ ⨆ j, typeSubmodule ι (ρ j)) :
-    A θ ∈ ⨆ j, typeSubmodule ι' (ρ j) := by
-  classical
-  obtain ⟨t, i, Φ, hΦ, v, hv⟩ :=
-    exists_isRightEquivariant_mem_range_of_mem_iSup_typeSubmodule ι ρ hθ
-  have hQ : ∀ (k : H), ∀ w ∈ P₀.comap Φ, piRep (fun a => ρ (i a)) k w ∈ P₀.comap Φ := by
-    intro k w hw
-    rw [Submodule.mem_comap] at hw ⊢
-    have hw' : Φ (piRep (fun a => ρ (i a)) k w) = fun x => Φ w (x * ι k) :=
-      funext fun x => hΦ k w x
-    rw [hw']
-    exact hP₀ k _ hw
-  let ΦQ : P₀.comap Φ →ₗ[ℂ] P₀ :=
-    LinearMap.codRestrict P₀ (Φ.comp (P₀.comap Φ).subtype) fun w => w.2
-  have hΦQ : ∀ w : P₀.comap Φ, ((ΦQ w : P₀) : G → ℂ) = Φ (w : ∀ a : t, W (i a)) := fun _ => rfl
-  let S : P₀.comap Φ →ₗ[ℂ] (G' → ℂ) := A.comp ΦQ
-  have hS : ∀ (k : H) (w : P₀.comap Φ) (y : G'),
-      S ⟨piRep (fun a => ρ (i a)) k w, hQ k w w.2⟩ y = S w (y * ι' k) := by
-    intro k w y
-    have h1 : ΦQ ⟨piRep (fun a => ρ (i a)) k w, hQ k w w.2⟩ =
-        ⟨fun x => ((ΦQ w : P₀) : G → ℂ) (x * ι k), hP₀ k _ (ΦQ w).2⟩ := by
-      apply Subtype.ext
-      funext x
-      exact hΦ k w x
-    show A (ΦQ ⟨piRep (fun a => ρ (i a)) k w, hQ k w w.2⟩) y = A (ΦQ w) (y * ι' k)
-    rw [h1]
-    exact hA k (ΦQ w) y
-  have hv' : v ∈ P₀.comap Φ := by
-    rw [Submodule.mem_comap, hv]
-    exact θ.2
-  have hmem := mem_iSup_typeSubmodule_of_isRightEquivariantOn_pi hι' (fun a => ρ (i a)) (P₀.comap Φ)
-    hQ S hS ⟨v, hv'⟩
-  have hSv : S ⟨v, hv'⟩ = A θ := by
-    show A (ΦQ ⟨v, hv'⟩) = A θ
-    congr 1
-    exact Subtype.ext hv
-  rw [hSv] at hmem
-  exact (iSup_le fun a => le_iSup (fun j => typeSubmodule ι' (ρ j)) (i a)) hmem
-
 end Transport
 
 section Coeff
@@ -238,26 +193,11 @@ def coeffFun (π : Representation ℂ Kc E) (lam : Module.Dual ℂ E) : E →ₗ
   map_add' v w := funext fun κ => by simp only [map_add, Pi.add_apply]
   map_smul' a v := funext fun κ => by simp only [map_smul, smul_eq_mul, Pi.smul_apply, RingHom.id_apply]
 
-theorem coeffFun_apply (π : Representation ℂ Kc E) (lam : Module.Dual ℂ E) (v : E) (κ : Kc) :
-    coeffFun π lam v κ = lam (π κ v) :=
-  rfl
-
-theorem isRightEquivariant_coeffFun (π : Representation ℂ Kc E) (lam : Module.Dual ℂ E) :
-    IsRightEquivariant (MonoidHom.id Kc) π (coeffFun π lam) := by
-  intro k v κ
-  show lam (π κ (π k v)) = lam (π (κ * k) v)
-  rw [map_mul]
-  rfl
-
 def dualCoeffFun (π : Representation ℂ Kc E) (v : E) : Module.Dual ℂ E →ₗ[ℂ] (Kc → ℂ) where
   toFun lam κ := lam (π κ⁻¹ v)
   map_add' l m := funext fun κ => by simp only [LinearMap.add_apply, Pi.add_apply]
   map_smul' a l := funext fun κ => by
     simp only [LinearMap.smul_apply, smul_eq_mul, Pi.smul_apply, RingHom.id_apply]
-
-theorem dualCoeffFun_apply (π : Representation ℂ Kc E) (v : E) (lam : Module.Dual ℂ E) (κ : Kc) :
-    dualCoeffFun π v lam κ = lam (π κ⁻¹ v) :=
-  rfl
 
 theorem isRightEquivariant_dualCoeffFun (π : Representation ℂ Kc E) (v : E) :
     IsRightEquivariant (MonoidHom.id Kc) π.dual (dualCoeffFun π v) := by
@@ -286,11 +226,6 @@ def transRep (ι : Kc →* G) (E : Submodule ℂ (G → ℂ))
     ext v x
     show (v : G → ℂ) (x * ι (κ * κ')) = (v : G → ℂ) (x * ι κ * ι κ')
     rw [map_mul, mul_assoc]
-
-theorem transRep_apply (ι : Kc →* G) (E : Submodule ℂ (G → ℂ))
-    (hE : ∀ (κ : Kc), ∀ v ∈ E, (fun x => v (x * ι κ)) ∈ E) (κ : Kc) (v : E) (x : G) :
-    ((transRep ι E hE κ v : E) : G → ℂ) x = (v : G → ℂ) (x * ι κ) :=
-  rfl
 
 theorem coeffFun_transRep_mem_iSup {J : Type*} {W : J → Type*} [∀ j, AddCommGroup (W j)]
     [∀ j, Module ℂ (W j)] {incl : Kw →* Kc} (hincl : Function.Injective incl) (ι : Kc →* G)

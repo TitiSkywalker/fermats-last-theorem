@@ -134,12 +134,6 @@ theorem continuous_archProdIncl : Continuous (archProdIncl F) := by
   exact continuous_finset_noncommProd _ (fun w (k : ArchIsometryProd F) => rowIsometryInclAt₀ F w (k w))
     (fun w => (continuous_rowIsometryInclAt₀ F w).comp (continuous_apply w)) _
 
-theorem isCompact_iSup_range_rowIsometryInclAt₀ :
-    IsCompact ((⨆ w : InfinitePlace F, (rowIsometryInclAt₀ F w).range : Subgroup (AdelicGL2 (𝓞 F) F)) :
-      Set (AdelicGL2 (𝓞 F) F)) := by
-  rw [← archProdIncl_range, MonoidHom.coe_range]
-  exact isCompact_range (continuous_archProdIncl F)
-
 section FdSemisimple
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
@@ -259,9 +253,6 @@ def Ecf : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) where
       rw [map_smul]
       exact Submodule.smul_mem _ c (mem_orbitSpan_self F a |> archRep_mem_orbitSpan F a k _)
     exact Submodule.finiteDimensional_of_le this
-
-theorem mem_Ecf {φ : AdelicGL2 (𝓞 F) F → ℂ} :
-    φ ∈ Ecf F ↔ Continuous φ ∧ FiniteDimensional ℂ (orbitSpan F φ) := Iff.rfl
 
 theorem archRep_mem_Ecf (k : ArchIsometryProd F) {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : φ ∈ Ecf F) :
     archRep F k φ ∈ Ecf F := by
@@ -498,18 +489,6 @@ theorem hasCompactSupport_of_mem_orbitSpan {φ : AdelicGL2 (𝓞 F) F → ℂ} (
     show HasCompactSupport (c • a)
     exact ha.smul_left
 
-theorem rightConv_rightTranslate_rightTranslate' (ψ f : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) :
-    rightConv F (rightTranslate F g ψ) (rightTranslate F g f) = rightConv F ψ f := by
-  letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.glBorel (Fin 2) (𝓞 F) F
-  haveI : BorelSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 F) F
-  haveI := AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
-  haveI := NumberField.AdelicHaar.isMulRightInvariant_adelicGLHaar F
-  funext x
-  show (∫ z, ψ (x * z * g) * f (z * g) ∂(AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F)) =
-    ∫ z, ψ (x * z) * f z ∂(AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F)
-  simp_rw [mul_assoc]
-  exact MeasureTheory.integral_mul_right_eq_self (fun z => ψ (x * z) * f z) g
-
 theorem rightConv_comp_mul_left_eq (ψ f : AdelicGL2 (𝓞 F) F → ℂ) (h : AdelicGL2 (𝓞 F) F) :
     rightConv F ψ (fun z => f (h⁻¹ * z)) = rightTranslate F h (rightConv F ψ f) := by
   letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.glBorel (Fin 2) (𝓞 F) F
@@ -581,11 +560,6 @@ def LamData.toEcf {y G0 : Ecf F} (L : LamData y G0) (hG0s : HasCompactSupport (G
     apply Subtype.ext
     show L.raw ⟨c • ((a : Ecf F) : AdelicGL2 (𝓞 F) F → ℂ), _⟩ = c • L.raw _
     rw [← map_smul]; rfl
-
-theorem LamData.toEcf_coe {y G0 : Ecf F} (L : LamData y G0) (hG0s : HasCompactSupport (G0 : AdelicGL2 (𝓞 F) F → ℂ))
-    (X : orbitSpanc F G0) :
-    ((L.toEcf F hG0s X : Ecf F) : AdelicGL2 (𝓞 F) F → ℂ) = rightConv F y (reflL F ((X : Ecf F) : AdelicGL2 (𝓞 F) F → ℂ)) :=
-  L.raw_apply _
 
 theorem LamData.toEcf_ρc {y G0 : Ecf F} (L : LamData y G0) (hG0s : HasCompactSupport (G0 : AdelicGL2 (𝓞 F) F → ℂ))
     (k : ArchIsometryProd F) (X : orbitSpanc F G0) :

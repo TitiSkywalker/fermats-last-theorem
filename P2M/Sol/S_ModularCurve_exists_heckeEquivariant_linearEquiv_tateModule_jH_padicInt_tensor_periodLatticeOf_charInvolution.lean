@@ -122,9 +122,6 @@ theorem divLevel_succ_natCast_smul (n : ℕ) (v : V) :
   rw [divLevel_apply, divLevel_apply, natCast_zsmul_eq K p, smul_smul, pow_succ, mul_inv,
     inv_mul_cancel_right₀ (natCast_ne_zero_K K p)]
 
-theorem divLevel_zero (v : V) : divLevel K p Λ 0 v = Submodule.Quotient.mk v := by
-  rw [divLevel_apply, pow_zero, inv_one, one_smul]
-
 theorem divLevel_coe_eq_of_eq_add (n : ℕ) (l₁ l₂ μ : Λ) (h : l₁ = l₂ + ((p ^ n : ℕ) : ℤ) • μ) :
     divLevel K p Λ n (l₁ : V) = divLevel K p Λ n (l₂ : V) := by
   rw [h, Submodule.coe_add, Submodule.coe_smul, map_add, divLevel_natCast_pow_smul,
@@ -532,9 +529,6 @@ theorem TV_smul (g : Gen M S) (n : ℕ) (v : Module.Dual ℂ (CuspForm (GammaH M
 def TΛ (g : Gen M S) : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M H) :=
   ((TV M H S g).restrictScalars ℤ).restrict (TV_mem M H S g)
 
-theorem coe_TΛ (g : Gen M S) (l : ↥(Lat M H)) :
-    ((TΛ M H S g l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) = TV M H S g l := rfl
-
 theorem chi_TΛ_perL (g : Gen M S) (ψ : H1 M H ℤ_[p]) (χ : ↥(Lat M H) →ₗ[ℤ] ℤ_[p])
     (hχ : ∀ δ : ↥(GammaH M H), χ (perL M H δ) = ψ (Additive.ofMul δ)) (δ : ↥(GammaH M H)) :
     χ (TΛ M H S g (perL M H δ)) = opFamily M H S ℤ_[p] g ψ (Additive.ofMul δ) := by
@@ -626,9 +620,6 @@ theorem conjF_apply (f : CuspForm (GammaH M H) 2) (τ : ℍ) :
   Classical.choose_spec
     (CuspForm.exists_apply_eq_conj_apply_J_smul_of_forall_jConjSL_mem (GammaH M H) (jStable M H) 2 f) τ
 
-theorem conjF_conjF (f : CuspForm (GammaH M H) 2) : conjF M H (conjF M H f) = f :=
-  CuspForm.ext fun τ => by rw [conjF_apply, conjF_apply, Complex.conj_conj, J_smul_J_smul]
-
 theorem conjF_eq_of_forall {f g : CuspForm (GammaH M H) 2}
     (hg : ∀ τ : ℍ, g τ = conj (f (UpperHalfPlane.J • τ))) : conjF M H g = f :=
   CuspForm.ext fun τ => by rw [conjF_apply, hg, Complex.conj_conj, J_smul_J_smul]
@@ -665,9 +656,6 @@ theorem R_smul (a : ℂ) (φ : Module.Dual ℂ (CuspForm (GammaH M H) 2)) : R M 
   LinearMap.ext fun f => by
     rw [R_apply_apply, LinearMap.smul_apply, LinearMap.smul_apply, R_apply_apply, smul_eq_mul, smul_eq_mul,
       map_mul, mul_neg]
-
-theorem R_R (φ : Module.Dual ℂ (CuspForm (GammaH M H) 2)) : R M H (R M H φ) = φ :=
-  LinearMap.ext fun f => by rw [R_apply_apply, R_apply_apply, map_neg, Complex.conj_conj, neg_neg, conjF_conjF]
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -712,9 +700,6 @@ theorem partner_mem (φ φ' : Module.Dual ℂ (CuspForm (GammaH M H) 2))
 
 def RΛ : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M H) :=
   (R M H).toIntLinearMap.restrict (p := Lat M H) (q := Lat M H) (R_mem M H)
-
-theorem coe_RΛ (l : ↥(Lat M H)) :
-    ((RΛ M H l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) = R M H l := rfl
 
 theorem RΛ_perL (δ : ↥(GammaH M H)) : RΛ M H (perL M H δ) = perL M H (jConjGammaH M H δ) :=
   Subtype.ext (R_periodOf M H δ)

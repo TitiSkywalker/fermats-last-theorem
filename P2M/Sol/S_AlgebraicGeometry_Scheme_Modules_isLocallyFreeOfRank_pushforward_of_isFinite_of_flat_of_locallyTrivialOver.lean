@@ -49,8 +49,6 @@ def Bmod (_φ : A ⟶ B) : Type u := B
 noncomputable scoped instance : CommRing (Bmod φ) := inferInstanceAs (CommRing B)
 noncomputable scoped instance algB : Algebra A (Bmod φ) := φ.hom.toAlgebra
 
-lemma algebraMap_Bmod (a : A) : algebraMap A (Bmod φ) a = (φ.hom a : B) := rfl
-
 theorem smul_P₀ (a : A) (s : P₀ φ) :
     (show Γ(Spec B, ⊤) from a • s) = (show Γ(Spec B, ⊤) from (Spec.map φ).appTop ((Scheme.ΓSpecIso A).inv a)) * (show Γ(Spec B, ⊤) from s) := by
   change (show Γ(Spec B, ⊤) from (Spec.map φ).app ⊤ ((Spec A).ringCatSheaf.val.map

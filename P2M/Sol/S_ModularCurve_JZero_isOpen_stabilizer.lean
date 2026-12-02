@@ -554,20 +554,6 @@ p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem ord_add_eq_of_ord_lt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0)
-    (hlt : v.ord f < v.ord g) : v.ord (f + g) = v.ord f := by
-  have hval : v.adicValuation g < v.adicValuation f := by
-    rw [← WithZero.log_lt_log (v.adicValuation_ne_zero hg) (v.adicValuation_ne_zero hf)]
-    simp only [ord] at hlt
-    omega
-  simp only [ord]
-  rw [Valuation.map_add_eq_of_lt_left _ hval]
-
-theorem ord_lt_zero_of_notMem {f : F} (hf : f ≠ 0) (h : f ∉ v.toValuationSubring) :
-    v.ord f < 0 := by
-  by_contra hcon
-  exact h (v.mem_of_ord_nonneg hf (not_lt.mp hcon))
-
 theorem exists_mem_notMem_of_ne {v w : Place K F} (hvw : v ≠ w) :
     ∃ x : F, x ≠ 0 ∧ x ∈ v.toValuationSubring ∧ x ∉ w.toValuationSubring := by
   have hle : ¬(v.toValuationSubring ≤ w.toValuationSubring) := fun hle =>
@@ -606,12 +592,6 @@ namespace FreyPackage
 p2m_open "ModularCurve P2MW.S_ModularCurve_JZero_isOpen_stabilizer.ModularCurve"
 
 section PlaceLevel
-
-def AtPJZeroPlaceFieldOfDefAt (q N : ℕ) : Prop :=
-  ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)),
-    ∃ E : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ E ∧
-      ∀ σ ∈ E.fixingSubgroup,
-        arithmeticGalois (modularFunctionFieldFull (N * q)) σ • w = w
 
 end PlaceLevel
 p2m_reactivate "P2MW.S_ModularCurve_JZero_isOpen_stabilizer.AlgebraicCurve.Place P2MW.S_ModularCurve_JZero_isOpen_stabilizer.AlgebraicCurve P2MW.S_ModularCurve_JZero_isOpen_stabilizer.ModularCurve"
@@ -815,30 +795,6 @@ p2m_reactivate "P2MW.S_ModularCurve_JZero_isOpen_stabilizer.AlgebraicCurve.Place
 
 section Discharge
 
-theorem atPJZeroPlaceFieldOfDefAt_of_neZero (q N : ℕ) [NeZero (N * q)] :
-    AtPJZeroPlaceFieldOfDefAt q N := by
-  intro w
-
-  haveI : HasPrincipalDivisors (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)) :=
-    hasPrincipalDivisors_modularFunctionFieldBar_unconditional (N * q)
-
-  have hfib : {w' : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)) |
-      Place.restrictConstants (modularFunctionFieldFull (N * q)) (K := ℚ) w'
-        = Place.restrictConstants (modularFunctionFieldFull (N * q)) (K := ℚ) w}.Finite :=
-    Place.restrictConstants_fiber_finite (AlgebraicClosure ℚ)
-      (Place.restrictConstants (modularFunctionFieldFull (N * q)) (K := ℚ) w)
-
-  have hfin : (Set.range fun σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ =>
-      arithmeticGalois (modularFunctionFieldFull (N * q)) σ • w).Finite := by
-    refine Set.Finite.subset hfib ?_
-    rintro _ ⟨σ, rfl⟩
-    exact SemilinearAut.restrictConstants_smul (K := ℚ)
-      (arithmeticGalois_fixesBaseCurve (AlgebraicClosure ℚ)
-        (modularFunctionFieldFull (N * q)) σ)
-
-  exact place_fieldOfDef_of_finite_galoisOrbit
-    (fun a => Algebra.IsIntegral.isIntegral (R := ℚ) a)
-    (modularFunctionFieldFull (N * q)) w hfin
 end Discharge
 p2m_reactivate "P2MW.S_ModularCurve_JZero_isOpen_stabilizer.AlgebraicCurve.Place P2MW.S_ModularCurve_JZero_isOpen_stabilizer.AlgebraicCurve P2MW.S_ModularCurve_JZero_isOpen_stabilizer.ModularCurve"
 section CtsChain

@@ -155,10 +155,6 @@ theorem volume_fd_pos : 0 < volume 𝒟 :=
       ⟨fdoWitness, fdoWitness_mem_fdo⟩)
     (measure_mono ModularGroup.fdo_subset_fd)
 
-theorem volume_fd_lt_volume_univ : volume 𝒟 < volume (Set.univ : Set ℍ) := by
-  rw [FLT.HyperbolicMeasure.volume_univ_eq_top]
-  exact volume_fd_lt_top
-
 theorem volume_fd_ne_zero_ne_top : volume 𝒟 ≠ 0 ∧ volume 𝒟 ≠ ⊤ :=
   ⟨volume_fd_pos.ne', volume_fd_lt_top.ne⟩
 

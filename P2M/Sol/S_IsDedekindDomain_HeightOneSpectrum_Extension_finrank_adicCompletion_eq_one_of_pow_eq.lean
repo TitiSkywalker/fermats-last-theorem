@@ -61,9 +61,6 @@ noncomputable def galW (τ : L ≃ₐ[K] L) : WithVal (w.1.valuation L) ≃+* Wi
 theorem galW_apply (τ : L ≃ₐ[K] L) (x : WithVal (w.1.valuation L)) :
     galW (w := w) τ x = WithVal.toVal (w.1.valuation L) (τ x.ofVal) := rfl
 
-theorem galW_symm_apply (τ : L ≃ₐ[K] L) (x : WithVal (w.1.valuation L)) :
-    (galW (w := w) τ).symm x = WithVal.toVal (w.1.valuation L) (τ.symm x.ofVal) := rfl
-
 theorem v_galW {τ : L ≃ₐ[K] L} (hτ : τ ∈ Dec K L v w) (x : WithVal (w.1.valuation L)) :
     Valued.v (galW (w := w) τ x) = Valued.v x := by
   rw [galW_apply, WithVal.valued_toVal, ← WithVal.apply_ofVal]
@@ -130,18 +127,6 @@ theorem extAut_coe_field {τ : L ≃ₐ[K] L} (hτ : τ ∈ Dec K L v w) (l : L)
     extAut hτ (l : w.1.adicCompletion L) = ((τ l : L) : w.1.adicCompletion L) :=
   extAut_coe hτ _
 
-open WithZeroTopology in
-theorem v_extAut {τ : L ≃ₐ[K] L} (hτ : τ ∈ Dec K L v w) (x : w.1.adicCompletion L) :
-    Valued.v (extAut hτ x) = Valued.v x := by
-  refine adicCompletion_induction_on x ?_ ?_
-  · exact isClosed_eq
-      ((Valued.continuous_valuation_of_surjective (w.1.valuedAdicCompletion_surjective L)).comp
-        (continuous_extAut hτ))
-      (Valued.continuous_valuation_of_surjective (w.1.valuedAdicCompletion_surjective L))
-  · intro k
-    rw [extAut_coe hτ, adicCompletion.valued_ofCompletion, adicCompletion.valued_ofCompletion,
-      Valued.valuedCompletion_apply, Valued.valuedCompletion_apply, v_galW hτ]
-
 theorem extAut_algebraMap {τ : L ≃ₐ[K] L} (hτ : τ ∈ Dec K L v w) (c : v.adicCompletion K) :
     extAut hτ (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) c) =
       algebraMap (v.adicCompletion K) (w.1.adicCompletion L) c := by
@@ -152,75 +137,9 @@ theorem extAut_algebraMap {τ : L ≃ₐ[K] L} (hτ : τ ∈ Dec K L v w) (c : v
     show extAut hτ (w.adicCompletionSemialgHom K L k) = w.adicCompletionSemialgHom K L k
     rw [w.adicCompletionSemialgHom_coe K L, extAut_coe_field hτ, AlgEquiv.commutes]
 
-theorem extAut_one_apply (x : w.1.adicCompletion L) :
-    extAut (one_mem (Dec K L v w)) x = x := by
-  refine adicCompletion_induction_on x ?_ ?_
-  · exact isClosed_eq (continuous_extAut _) continuous_id
-  · intro k
-    rw [extAut_coe]
-    rfl
-
-theorem extAut_mul_apply {σ τ : L ≃ₐ[K] L} (hσ : σ ∈ Dec K L v w) (hτ : τ ∈ Dec K L v w)
-    (x : w.1.adicCompletion L) :
-    extAut (mul_mem hσ hτ) x = extAut hσ (extAut hτ x) := by
-  refine adicCompletion_induction_on x ?_ ?_
-  · exact isClosed_eq (continuous_extAut _) ((continuous_extAut hσ).comp (continuous_extAut hτ))
-  · intro k
-    rw [extAut_coe, extAut_coe hτ, extAut_coe hσ]
-    rfl
-
-theorem coe_sub_adicCompletion (a b : L) :
-    ((a - b : L) : w.1.adicCompletion L) = (a : w.1.adicCompletion L) - (b : w.1.adicCompletion L) :=
-  map_sub (algebraMap L (w.1.adicCompletion L)) a b
-
-theorem v_lt_one_of_mem_maximalIdeal {a : w.1.adicCompletionIntegers L}
-    (ha : a ∈ IsLocalRing.maximalIdeal (w.1.adicCompletionIntegers L)) :
-    Valued.v (a : w.1.adicCompletion L) < 1 := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at ha
-  refine lt_of_le_of_ne ((mem_adicCompletionIntegers (𝓞 L) L w.1).mp a.2) fun h => ha ?_
-  have ha0 : (a : w.1.adicCompletion L) ≠ 0 := fun h0 => by
-    rw [h0, Valuation.map_zero] at h
-    exact zero_ne_one h
-  have hinv : (a : w.1.adicCompletion L)⁻¹ ∈ w.1.adicCompletionIntegers L := by
-    rw [mem_adicCompletionIntegers, map_inv₀, h, inv_one]
-  exact ⟨⟨a, ⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ ha0), Subtype.ext (inv_mul_cancel₀ ha0)⟩, rfl⟩
-
 variable (K L v w)
 
-noncomputable def extHom :
-    Dec K L v w →* ((w.1.adicCompletion L) ≃ₐ[v.adicCompletion K] (w.1.adicCompletion L)) where
-  toFun τ := { extAut τ.2 with commutes' := extAut_algebraMap τ.2 }
-  map_one' := by
-    ext x : 1
-    exact extAut_one_apply x
-  map_mul' σ τ := by
-    ext x : 1
-    exact extAut_mul_apply σ.2 τ.2 x
-
 variable {K L v w}
-
-theorem extHom_apply (τ : Dec K L v w) (x : w.1.adicCompletion L) : extHom K L v w τ x = extAut τ.2 x := rfl
-
-theorem extHom_injective : Function.Injective (extHom K L v w) := by
-  intro σ τ h
-  apply Subtype.ext
-  apply AlgEquiv.ext
-  intro l
-  have h1 := AlgEquiv.congr_fun h (l : w.1.adicCompletion L)
-  rw [extHom_apply, extHom_apply, extAut_coe_field σ.2, extAut_coe_field τ.2] at h1
-  have h2 := UniformSpace.Completion.coe_injective (WithVal (w.1.valuation L))
-    (adicCompletion.ofCompletion.inj h1)
-  exact WithVal.toVal_injective _ h2
-
-theorem v_extHom (τ : Dec K L v w) (x : w.1.adicCompletion L) : Valued.v (extHom K L v w τ x) = Valued.v x :=
-  v_extAut τ.2 x
-
-theorem extHom_mem_decompositionSubgroup (τ : Dec K L v w) :
-    extHom K L v w τ ∈ (w.1.adicCompletionIntegers L).decompositionSubgroup (v.adicCompletion K) := by
-  rw [MulAction.mem_stabilizer_iff]
-  ext x
-  rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv, mem_adicCompletionIntegers,
-    mem_adicCompletionIntegers, AlgEquiv.smul_def, v_extHom]
 
 end Ext
 

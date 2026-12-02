@@ -61,12 +61,6 @@ theorem ideleNorm_one (L : Type) [Field L] [NumberField L] :
     ideleNorm L (1 : (AdeleRing (𝓞 L) L)ˣ) = 1 := by
   simp [ideleNorm]
 
-theorem ideleNorm_inv (L : Type) [Field L] [NumberField L] (t : (AdeleRing (𝓞 L) L)ˣ) :
-    ideleNorm L t⁻¹ = (ideleNorm L t)⁻¹ := by
-  have h : ideleNorm L t⁻¹ * ideleNorm L t = 1 := by
-    rw [← ideleNorm_mul, inv_mul_cancel, ideleNorm_one]
-  exact eq_inv_of_mul_eq_one_left h
-
 theorem adelicHeight_diagOne_mul (L : Type) [Field L] [NumberField L]
     (t : (AdeleRing (𝓞 L) L)ˣ) (g : AdelicGL2 (𝓞 L) L) :
     adelicHeight L (diagOne t * g) = ideleNorm L t * adelicHeight L g := by

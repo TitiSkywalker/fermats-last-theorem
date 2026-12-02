@@ -90,9 +90,6 @@ theorem det_torusMat (ϖ p r : F) : (torusMat ϖ p r).det = p ^ 2 - ϖ * r ^ 2 :
 
 def sMat (α β : F) : Matrix (Fin 2) (Fin 2) F := !![1, 0; α, β]
 
-theorem det_sMat (α β : F) : (sMat α β).det = β := by
-  simp [sMat, Matrix.det_fin_two]
-
 def sGL (α : F) (β : Fˣ) : GL (Fin 2) F where
   val := sMat α β
   inv := !![1, 0; -α * (β⁻¹ : Fˣ), (β⁻¹ : Fˣ)]
@@ -105,16 +102,6 @@ def sGL (α : F) (β : Fˣ) : GL (Fin 2) F where
     try rw [mul_comm ((β : F)⁻¹) α, neg_add_cancel]
 
 @[scoped simp] theorem sGL_coe (α : F) (β : Fˣ) : ((sGL α β : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = sMat α β := rfl
-
-theorem sGL_mul (α α' : F) (β β' : Fˣ) : sGL α β * sGL α' β' = sGL (α + β * α') (β * β') := by
-  apply Units.ext
-  simp only [Units.val_mul, sGL_coe, sMat, Units.val_mul]
-  ext i j : 1; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem sGL_zero_one : sGL (0 : F) 1 = 1 := by
-  apply Units.ext
-  simp only [sGL_coe, sMat, Units.val_one]
-  ext i j : 1; fin_cases i <;> fin_cases j <;> simp
 
 def torusGL (ϖ p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) : GL (Fin 2) F where
   val := torusMat ϖ p r
@@ -138,55 +125,6 @@ theorem torusGL_inv_coe (ϖ p r : F) (h : p ^ 2 - ϖ * r ^ 2 ≠ 0) :
 theorem sGL_inv_coe (α : F) (β : Fˣ) :
     (((sGL α β)⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = !![1, 0; -α * (β⁻¹ : Fˣ), (β⁻¹ : Fˣ)] := rfl
 
-def XGL (ϖ : F) (hϖ : ϖ ≠ 0) : GL (Fin 2) F := torusGL ϖ 0 1 (by simpa using hϖ)
-
-theorem XGL_coe (ϖ : F) (hϖ : ϖ ≠ 0) : ((XGL ϖ hϖ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = Xmat ϖ := by
-  rw [XGL, torusGL_coe]; ext i j : 1; fin_cases i <;> fin_cases j <;> simp [torusMat, Xmat]
-
-theorem commute_Xmat_iff (ϖ : F) (M : Matrix (Fin 2) (Fin 2) F) :
-    M * Xmat ϖ = Xmat ϖ * M ↔ M 1 1 = M 0 0 ∧ M 1 0 = ϖ * M 0 1 := by
-  constructor
-  · intro h
-    have h00 := congrFun (congrFun h 0) 0
-    have h01 := congrFun (congrFun h 0) 1
-    simp [Xmat, Matrix.mul_apply, Fin.sum_univ_two] at h00 h01
-    exact ⟨h01.symm, by rw [← h00, mul_comm]⟩
-  · rintro ⟨h1, h2⟩
-    ext i j : 1; fin_cases i <;> fin_cases j <;>
-      simp [Xmat, Matrix.mul_apply, Fin.sum_univ_two, h1, h2, mul_comm]
-
-theorem eq_torusMat_of_commute {ϖ : F} {M : Matrix (Fin 2) (Fin 2) F} (h : M * Xmat ϖ = Xmat ϖ * M) :
-    M = torusMat ϖ (M 0 0) (M 0 1) := by
-  obtain ⟨h1, h2⟩ := (commute_Xmat_iff ϖ M).1 h
-  ext i j : 1; fin_cases i <;> fin_cases j <;> simp [torusMat, h1, h2]
-
-theorem torusMat_commute (ϖ p r : F) : torusMat ϖ p r * Xmat ϖ = Xmat ϖ * torusMat ϖ p r := by
-  rw [commute_Xmat_iff]; simp [torusMat]
-
-theorem mem_centralizer_XGL_iff (ϖ : F) (hϖ : ϖ ≠ 0) (g : GL (Fin 2) F) :
-    g ∈ Subgroup.centralizer ({XGL ϖ hϖ} : Set (GL (Fin 2) F)) ↔
-      (g : Matrix (Fin 2) (Fin 2) F) * Xmat ϖ = Xmat ϖ * g := by
-  rw [Subgroup.mem_centralizer_singleton_iff]
-  constructor
-  · intro h
-    have := congrArg (fun u : GL (Fin 2) F => (u : Matrix (Fin 2) (Fin 2) F)) h
-    simpa [Units.val_mul, XGL_coe] using this
-  · intro h
-    apply Units.ext
-    simp only [Units.val_mul, XGL_coe]
-    exact h
-
-theorem sGL_mem_centralizer_iff (ϖ : F) (hϖ : ϖ ≠ 0) (α : F) (β : Fˣ) :
-    sGL α β ∈ Subgroup.centralizer ({XGL ϖ hϖ} : Set (GL (Fin 2) F)) ↔ α = 0 ∧ β = 1 := by
-  rw [mem_centralizer_XGL_iff, sGL_coe, commute_Xmat_iff]
-  simp only [sMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Matrix.empty_val']
-  constructor
-  · rintro ⟨h1, h2⟩
-    refine ⟨?_, Units.ext (by simpa using h1)⟩
-    simpa using h2
-  · rintro ⟨rfl, rfl⟩; simp
-
 end Algebra
 
 section TopologyPart
@@ -199,13 +137,6 @@ theorem continuous_GL_of {X : Type*} [TopologicalSpace X] {f : X → GL (Fin 2) 
     Continuous f := by
   rw [Units.continuous_iff]
   exact ⟨continuous_matrix fun i j => hval i j, continuous_matrix fun i j => hinv i j⟩
-
-theorem continuous_entry (i j : Fin 2) :
-    Continuous fun g : GL (Fin 2) F => (g : Matrix (Fin 2) (Fin 2) F) i j :=
-  Units.continuous_val.matrix_elem i j
-
-theorem continuous_det : Continuous fun g : GL (Fin 2) F => (g : Matrix (Fin 2) (Fin 2) F).det :=
-  Units.continuous_val.matrix_det
 
 theorem continuous_sGL : Continuous fun q : Fˣ × F => sGL q.2 q.1 := by
   have hb : Continuous fun q : Fˣ × F => ((q.1 : Fˣ) : F) := Units.continuous_val.comp continuous_fst

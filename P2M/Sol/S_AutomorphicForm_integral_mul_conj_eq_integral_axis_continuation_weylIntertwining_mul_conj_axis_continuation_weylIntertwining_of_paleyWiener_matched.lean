@@ -55,75 +55,6 @@ open MeasureTheory AutomorphicForm NumberField.TateGlobal
 
 variable (K : Type) [Field K] [NumberField K]
 
-theorem etaFst_mul_normPowChar (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαI : ∀ x, ((α x : ℝˣ) : ℝ) = ideleNorm K x) (τ t : ℝ) :
-    etaFst (μ * normPowChar K τ) α hα ((t : ℂ) * Complex.I) = etaFst μ α hα (((t + τ : ℝ) : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [etaFst_apply, etaFst_apply, MonoidHom.mul_apply, Units.val_mul, Units.val_mul, Units.val_mul,
-    cpowChar_apply_val, cpowChar_apply_val, coe_normPowChar_apply, hαI, mul_assoc,
-    ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (ideleNorm_pos x).ne')]
-  congr 2
-  push_cast; ring
-
-theorem etaSnd_mul_normPowChar_inv (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαI : ∀ x, ((α x : ℝˣ) : ℝ) = ideleNorm K x) (τ t : ℝ) :
-    etaSnd (ν * (normPowChar K τ)⁻¹) α hα ((t : ℂ) * Complex.I) = etaSnd ν α hα (((t + τ : ℝ) : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [etaSnd_apply, etaSnd_apply, MonoidHom.mul_apply, Units.val_mul, Units.val_mul, Units.val_mul,
-    MonoidHom.inv_apply, Units.val_inv_eq_inv_val,
-    cpowChar_apply_val, cpowChar_apply_val, coe_normPowChar_apply, hαI, mul_assoc,
-    ← Complex.cpow_neg, ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (ideleNorm_pos x).ne')]
-  congr 2
-  push_cast; ring
-
-theorem etaFst_mul_normPowChar' (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαI : ∀ x, ((α x : ℝˣ) : ℝ) = ideleNorm K x) (τ : ℝ) (s : ℂ) :
-    etaFst (μ * normPowChar K τ) α hα s = etaFst μ α hα (s + (τ : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [etaFst_apply, etaFst_apply, MonoidHom.mul_apply, Units.val_mul, Units.val_mul, Units.val_mul,
-    cpowChar_apply_val, cpowChar_apply_val, coe_normPowChar_apply, hαI, mul_assoc,
-    ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (ideleNorm_pos x).ne')]
-  congr 2
-  ring
-
-theorem etaFst_mul_normPowChar_inv' (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαI : ∀ x, ((α x : ℝˣ) : ℝ) = ideleNorm K x) (τ : ℝ) (s : ℂ) :
-    etaFst (μ * (normPowChar K τ)⁻¹) α hα s = etaFst μ α hα (s - (τ : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [etaFst_apply, etaFst_apply, MonoidHom.mul_apply, Units.val_mul, Units.val_mul, Units.val_mul,
-    MonoidHom.inv_apply, Units.val_inv_eq_inv_val,
-    cpowChar_apply_val, cpowChar_apply_val, coe_normPowChar_apply, hαI, mul_assoc,
-    ← Complex.cpow_neg, ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (ideleNorm_pos x).ne')]
-  congr 2
-  ring
-
-theorem etaSnd_mul_normPowChar' (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαI : ∀ x, ((α x : ℝˣ) : ℝ) = ideleNorm K x) (τ : ℝ) (s : ℂ) :
-    etaSnd (ν * normPowChar K τ) α hα s = etaSnd ν α hα (s - (τ : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [etaSnd_apply, etaSnd_apply, MonoidHom.mul_apply, Units.val_mul, Units.val_mul, Units.val_mul,
-    cpowChar_apply_val, cpowChar_apply_val, coe_normPowChar_apply, hαI, mul_assoc,
-    ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (ideleNorm_pos x).ne')]
-  congr 2
-  ring
-
-theorem etaSnd_mul_normPowChar_inv' (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαI : ∀ x, ((α x : ℝˣ) : ℝ) = ideleNorm K x) (τ : ℝ) (s : ℂ) :
-    etaSnd (ν * (normPowChar K τ)⁻¹) α hα s = etaSnd ν α hα (s + (τ : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [etaSnd_apply, etaSnd_apply, MonoidHom.mul_apply, Units.val_mul, Units.val_mul, Units.val_mul,
-    MonoidHom.inv_apply, Units.val_inv_eq_inv_val,
-    cpowChar_apply_val, cpowChar_apply_val, coe_normPowChar_apply, hαI, mul_assoc,
-    ← Complex.cpow_neg, ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (ideleNorm_pos x).ne')]
-  congr 2
-  ring
-
 omit [NumberField K] in
 theorem exists_not_mem_finset [NumberField K] (S : Finset (HeightOneSpectrum (𝓞 K))) :
     ∃ v : HeightOneSpectrum (𝓞 K), v ∉ S := by
@@ -250,12 +181,6 @@ theorem shifted_datum (φ : ℂ → AdelicGL2 (𝓞 K) K → ℂ) (O : Set ℂ) 
       (fun p hp => ⟨hp.1, Set.mem_univ _⟩)
   · intro s hs g; exact hEid (s + ((c : ℂ) * Complex.I)) (by rw [hre]; exact hs) g
   · intro s hs g; exact hNid (s + ((c : ℂ) * Complex.I)) (by rw [hre]; exact hs) g
-
-theorem integral_mul_conj_symm {X : Type*} [MeasurableSpace X] (μ : Measure X) (a b : X → ℂ) :
-    ∫ x, a x * conj (b x) ∂μ = conj (∫ x, b x * conj (a x) ∂μ) := by
-  rw [← integral_conj]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp only [map_mul, Complex.conj_conj, mul_comm]
 
 theorem integrable_mul_conj_of_continuous {X : Type*} [TopologicalSpace X] [MeasurableSpace X]
     [OpensMeasurableSpace X] [CompactSpace X] (μ : Measure X) [IsFiniteMeasure μ]

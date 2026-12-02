@@ -61,13 +61,6 @@ theorem natCast_inv_mem_integers {n : ℕ} (w : HOS) (hn : (n : 𝓞 ℚ) ∉ w.
     (n : w.adicCompletion ℚ)⁻¹ ∈ w.adicCompletionIntegers ℚ := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, valued_natCast_eq_one w hn, inv_one]
 
-theorem natCast_mem_integers (w : HOS) (n : ℕ) : (n : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := by
-  have h := HeightOneSpectrum.valuedAdicCompletion_eq_valuation (K := ℚ) w (n : 𝓞 ℚ)
-  change Valued.v (algebraMap (𝓞 ℚ) (w.adicCompletion ℚ) n) = _ at h
-  rw [map_natCast] at h
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, h]
-  exact HeightOneSpectrum.valuation_le_one w _
-
 variable (v : HOS)
 
 theorem asIdeal_eq_span : v.asIdeal = Ideal.span {(natGenerator v : 𝓞 ℚ)} := by
@@ -159,33 +152,6 @@ theorem tmul_one_mem_localBox {Λ : Submodule ℤ D} {z : D} (hz : z ∈ Λ) (w 
     z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w :=
   AddSubgroup.subset_closure ⟨z, hz, 1, (w.adicCompletionIntegers ℚ).one_mem, rfl⟩
 
-theorem gen_mul_mem_localBox (Λ : Submodule ℤ D)
-    (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ) (w : HOS)
-    {z : D} (hz : z ∈ Λ) {c : w.adicCompletion ℚ} (hc : c ∈ w.adicCompletionIntegers ℚ)
-    {y : D ⊗[ℚ] w.adicCompletion ℚ} (hy : y ∈ Submodule.localBox Λ w) :
-    (z ⊗ₜ[ℚ] c) * y ∈ Submodule.localBox Λ w := by
-  unfold Submodule.localBox at hy ⊢
-  refine AddSubgroup.closure_induction (p := fun y _ => (z ⊗ₜ[ℚ] c) * y ∈ _) ?_ ?_ ?_ ?_ hy
-  · rintro _ ⟨z', hz', c', hc', rfl⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul]
-    exact AddSubgroup.subset_closure ⟨z * z', hmul z z' hz hz', c * c', mul_mem hc hc', rfl⟩
-  · show z ⊗ₜ[ℚ] c * 0 ∈ _
-    rw [mul_zero]; exact AddSubgroup.zero_mem _
-  · intro x y _ _ hx hy
-    rw [mul_add]; exact AddSubgroup.add_mem _ hx hy
-  · intro x _ hx
-    convert AddSubgroup.neg_mem _ hx using 1
-    exact mul_neg (z ⊗ₜ[ℚ] c) x
-
-theorem rat_smul_eq_one_tmul_mul (w : HOS) (q : ℚ) (x : D ⊗[ℚ] w.adicCompletion ℚ) :
-    q • x = ((1 : D) ⊗ₜ[ℚ] (algebraMap ℚ (w.adicCompletion ℚ) q)) * x := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [smul_zero, mul_zero]
-  | tmul z s =>
-    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, ← Algebra.smul_def, TensorProduct.smul_tmul',
-      TensorProduct.smul_tmul]
-  | add x y hx hy => rw [smul_add, mul_add, hx, hy]
-
 variable (Λ : Submodule ℤ D) (v : HeightOneSpectrum (𝓞 ℚ))
 
 local notation "𝕂" => HeightOneSpectrum.adicCompletion ℚ v
@@ -205,33 +171,6 @@ theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.lo
   | zero => rw [mul_zero]; exact zero_mem _
   | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
   | neg x _ hx => exact (mul_neg _ x).symm ▸ neg_mem hx
-
-theorem mul_mem_localBox (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ)
-    {x y : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
-    x * y ∈ Submodule.localBox Λ v := by
-  induction hy using AddSubgroup.closure_induction with
-  | mem y' hy' =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hy'
-    induction hx using AddSubgroup.closure_induction with
-    | mem x' hx' =>
-      obtain ⟨z', hz', c', hc', rfl⟩ := hx'
-      rw [Algebra.TensorProduct.tmul_mul_tmul]
-      exact tmul_mem_localBox Λ v (hmul _ _ hz' hz) (mul_mem hc' hc)
-    | zero => rw [zero_mul]; exact zero_mem _
-    | add x y _ _ hx hy => rw [add_mul]; exact add_mem hx hy
-    | neg x _ hx => exact (neg_mul x _).symm ▸ neg_mem hx
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add x' y' _ _ hx' hy' => rw [mul_add]; exact add_mem hx' hy'
-  | neg x' _ hx' => exact (mul_neg _ x').symm ▸ neg_mem hx'
-
-omit [Algebra ℚ D] in
-
-theorem one_tmul_comm' {S : Type*} [CommRing S] [Algebra ℚ S] [Algebra ℚ D] (c : S) (x : D ⊗[ℚ] S) :
-    ((1 : D) ⊗ₜ[ℚ] c) * x = x * ((1 : D) ⊗ₜ[ℚ] c) := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [mul_zero, zero_mul]
-  | tmul z d => rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, mul_comm]
-  | add x y hx hy => rw [mul_add, add_mul, hx, hy]
 
 end LocalBox
 
@@ -292,20 +231,6 @@ abbrev VN (y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) : WithZero (Multipl
 theorem VN_mul (x y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) : VN v φ (x * y) = VN v φ x * VN v φ y := by
   rw [VN, nrd_φ_mul, map_mul]
 
-theorem VN_one : VN v φ 1 = 1 := by
-  rw [VN, map_one, nrd_one, map_one]
-
-theorem VN_units_ne_zero (u : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : VN v φ (u : _) ≠ 0 := by
-  have h : VN v φ (u : _) * VN v φ ((u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = 1 := by
-    rw [← VN_mul, Units.mul_inv, VN_one]
-  exact left_ne_zero_of_mul_eq_one h
-
-theorem VN_units_inv (u : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-    VN v φ ((u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = (VN v φ (u : _))⁻¹ := by
-  have h : VN v φ (u : _) * VN v φ ((u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = 1 := by
-    rw [← VN_mul, Units.mul_inv, VN_one]
-  exact (eq_inv_of_mul_eq_one_right h)
-
 include hφ in
 theorem VN_one_tmul (c : v.adicCompletion ℚ) : VN v φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) = (Valued.v c) ^ 2 := by
   rw [VN, nrd_φ_one_tmul v φ hφ, map_pow]
@@ -339,16 +264,6 @@ theorem aniso_of_forall_isUnit (v : HOS) (hdiv : ∀ y : ℍ[ℚ, a, b] ⊗[ℚ]
       (x₀ : K) (x₁ : K) (x₂ : K) (x₃ : K) hK
   exact ⟨by exact_mod_cast h0, by exact_mod_cast h1, by exact_mod_cast h2, by exact_mod_cast h3⟩
 
-theorem ne_zero_left_of_aniso (hA : Aniso a b) : a ≠ 0 := by
-  intro ha
-  have := (hA 0 1 0 0 (by rw [ha]; ring)).2.1
-  exact one_ne_zero this
-
-theorem ne_zero_right_of_aniso (hA : Aniso a b) : b ≠ 0 := by
-  intro hb
-  have := (hA 0 0 1 0 (by rw [hb]; ring)).2.2.1
-  exact one_ne_zero this
-
 theorem nrd_ne_zero_of_ne_zero (hA : Aniso a b) {h : ℍ[ℚ, a, b]} (h0 : h ≠ 0) :
     QuaternionAlgebra.nrd h ≠ 0 := by
   intro hn
@@ -358,19 +273,6 @@ theorem nrd_ne_zero_of_ne_zero (hA : Aniso a b) {h : ℍ[ℚ, a, b]} (h0 : h ≠
   obtain ⟨f0, f1, f2, f3⟩ := hA h₀ h₁ h₂ h₃ hn
   subst f0; subst f1; subst f2; subst f3
   rfl
-
-theorem natCast_tmul_one {S : Type*} [CommRing S] [Algebra ℚ S] (M : ℕ) :
-    ((M : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (1 : S)) = ((M : ℕ) : ℍ[ℚ, a, b] ⊗[ℚ] S) := by
-  rw [Algebra.TensorProduct.natCast_def]
-
-theorem star_mem_of_isOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) {t : ℍ[ℚ, a, b]}
-    (ht : t ∈ Λ) : star t ∈ Λ := by
-  obtain ⟨-, tt, htt⟩ := QuaternionAlgebra.IsOrder.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hΛ ht
-  have h1 : star t = ((QuaternionAlgebra.trd t : ℚ) : ℍ[ℚ, a, b]) - t := by
-    rw [← QuaternionAlgebra.add_star_eq_coe_trd t]; abel
-  have h2 : ((tt : ℤ) : ℍ[ℚ, a, b]) = ((tt : ℚ) : ℍ[ℚ, a, b]) := by ext <;> simp
-  rw [h1, ← htt, ← h2, ← zsmul_one]
-  exact Submodule.sub_mem _ (Submodule.smul_mem _ _ hΛ.one_mem) ht
 
 section Main
 

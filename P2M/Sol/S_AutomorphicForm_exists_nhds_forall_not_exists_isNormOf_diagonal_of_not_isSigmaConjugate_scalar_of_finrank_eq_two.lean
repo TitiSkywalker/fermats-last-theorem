@@ -190,14 +190,6 @@ theorem phi_smul (ε : GL (Fin 2) (L ⊗[K] A)) (b : L ⊗[K] A) (w : Fin 2 → 
   funext i
   simp
 
-theorem phi_neg (ε : GL (Fin 2) (L ⊗[K] A)) (w : Fin 2 → L ⊗[K] A) :
-    phi K L A σ ε (-w) = -phi K L A σ ε w := by
-  rw [← neg_one_smul (L ⊗[K] A) w, phi_smul, map_neg, map_one, neg_one_smul]
-
-theorem phi_sub (ε : GL (Fin 2) (L ⊗[K] A)) (w w' : Fin 2 → L ⊗[K] A) :
-    phi K L A σ ε (w - w') = phi K L A σ ε w - phi K L A σ ε w' := by
-  rw [sub_eq_add_neg, phi_add, phi_neg, ← sub_eq_add_neg]
-
 theorem phi_algebraMap_smul (ε : GL (Fin 2) (L ⊗[K] A)) (a : A) (w : Fin 2 → L ⊗[K] A) :
     phi K L A σ ε (a • w) = a • phi K L A σ ε w := by
   have h1 : a • w = (algebraMap A (L ⊗[K] A) a) • w := by

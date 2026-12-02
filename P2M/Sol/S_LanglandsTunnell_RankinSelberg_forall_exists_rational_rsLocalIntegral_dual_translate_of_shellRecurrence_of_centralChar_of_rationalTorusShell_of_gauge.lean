@@ -70,12 +70,6 @@ theorem transposeInv3_iotaGL (h : GL (Fin 2) A) :
   refine Units.ext ?_
   rw [transposeInv3_coe, ← map_inv, coe_iotaGL, coe_iotaGL, coe_transposeInvN, embedMat2_transpose]
 
-theorem det_transposeInvN (h : GL (Fin 2) A) :
-    Matrix.GeneralLinearGroup.det (transposeInvN (Fin 2) h) = (Matrix.GeneralLinearGroup.det h)⁻¹ := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_transposeInvN, Matrix.det_transpose,
-    ← Matrix.GeneralLinearGroup.val_det_apply, map_inv]
-
 theorem transposeInv3_upperUnipotent3 (x : A) :
     transposeInv3 (upperUnipotent3 x 0 0 : GL (Fin 3) A) = lowerUnipotent21 (-x) := by
   have h := transposeInv3_lowerUnipotent21 (A := A) (-x)
@@ -148,11 +142,6 @@ theorem continuous_transposeInvN : Continuous (transposeInvN (Fin 2) : G₂ → 
     exact Units.continuous_coe_inv.matrix_transpose
   · change Continuous fun g : G₂ => ((g : G₂) : Mat)ᵀ
     exact Units.continuous_val.matrix_transpose
-
-def tauHomeo : G₂ ≃ₜ G₂ where
-  toEquiv := (tau : G₂ ≃* G₂).toEquiv
-  continuous_toFun := continuous_transposeInvN K v
-  continuous_invFun := continuous_transposeInvN K v
 
 theorem map_transposeInvN_eq (μ : Measure G₂) [μ.IsHaarMeasure] : Measure.map (transposeInvN (Fin 2)) μ = μ := by
   have hcont := continuous_transposeInvN K v
@@ -492,11 +481,6 @@ theorem coe_modulus_eq_norm (x : F) : ((LanglandsTunnell.TateLocal.modulus x : �
 
 variable {v}
 
-theorem uniformizer_ne_zero {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) : ϖ ≠ 0 := by
-  intro h
-  rw [h, map_zero] at hϖ
-  exact WithZero.exp_ne_zero hϖ.symm
-
 theorem v_uniformizer_zpow {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) (k : ℤ) :
     Valued.v (ϖ ^ k) = WithZero.exp (-k) := by
   rw [map_zpow₀, hϖ, ← WithZero.exp_zsmul, smul_neg, zsmul_one, Int.cast_id]
@@ -535,16 +519,6 @@ theorem mem_kzero_iff (k : G) :
   · rintro ⟨h1, h2⟩; exact ⟨h1.integral, h2.integral⟩
   · rintro ⟨h1, h2⟩
     exact ⟨isLocalLevelOne_top_of_integral v h1, isLocalLevelOne_top_of_integral v h2⟩
-
-theorem coe_kzero_eq_localIntegralSet : ((kzero v : Subgroup G) : Set G) = localIntegralSet ℚ v := by
-  ext k
-  rw [SetLike.mem_coe, mem_kzero_iff, mem_localIntegralSet]
-
-theorem isOpen_kzero : IsOpen ((kzero v : Subgroup G) : Set G) := by
-  rw [coe_kzero_eq_localIntegralSet]; exact isOpen_localIntegralSet ℚ v
-
-theorem isCompact_kzero : IsCompact ((kzero v : Subgroup G) : Set G) := by
-  rw [coe_kzero_eq_localIntegralSet]; exact isCompact_localIntegralSet ℚ v
 
 variable {v}
 
@@ -702,11 +676,6 @@ theorem shellRep_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) 
       diagU v (piUnit hπ ^ (dn.2 + dn.1)) (piUnit hπ ^ dn.2) := by
   rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, zpow_add, mul_one]
 
-theorem shellRep_eq_diagZ_mul (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
-      diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 := by
-  rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, diagU_mul, mul_one, one_mul, mul_comm]
-
 theorem scalarPi_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) :
     scalarPi (algebraMap (O) (F) ϖ) hπ = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ) := by
   refine Units.ext ?_
@@ -772,20 +741,6 @@ theorem rootTwo_shell
       qR v ^ (-dn.2) := by
   rw [minorSup_iotaGL_shell hϖ hπ dn hk, lastRowSup_iotaGL, one_pow, div_one]
 
-theorem coe_modulus_det_shell
-    (hϖ : Valued.v (algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ v) (HeightOneSpectrum.adicCompletion ℚ v) ϖ) =
-      WithZero.exp (-1 : ℤ))
-    (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) {k : G} (hk : k ∈ kzero v) :
-    ((LanglandsTunnell.TateLocal.modulus
-        ((Matrix.GeneralLinearGroup.det
-            (scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k) :
-              (HeightOneSpectrum.adicCompletion ℚ v)ˣ) : F) : ℝ≥0) : ℝ) =
-      qR v ^ (-(2 * dn.2 + dn.1)) := by
-  rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply, det_shell_mul hπ, norm_mul, norm_mul,
-    norm_det_eq_one hk, mul_one, norm_uniformizer_zpow hϖ, norm_uniformizer_zpow hϖ, ← zpow_add₀ (qR_ne_zero v)]
-  congr 1
-  ring
-
 end Torus
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge.Ws31 P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge.Ws31.J3dQ"
 
@@ -805,28 +760,6 @@ theorem exists_cutoff (B : ℝ) : ∃ m₀ : ℤ, m₀ ≤ 0 ∧ ∀ d : ℤ, qR
   have h1 : qR v ^ (j : ℤ) ≤ qR v ^ (-d) := zpow_le_zpow_right₀ (one_le_qR v) (by omega)
   rw [zpow_natCast] at h1
   linarith
-
-theorem summable_indicator_zpow {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) (m₀ : ℤ) :
-    Summable fun d : ℤ => if m₀ ≤ d then r ^ d else 0 := by
-  set f : ℤ → ℝ := fun d => if m₀ ≤ d then r ^ d else 0 with hf
-  have hinj : Function.Injective fun j : ℕ => m₀ + (j : ℤ) := fun a b h => by
-    simpa using h
-  have hzero : ∀ x ∉ Set.range (fun j : ℕ => m₀ + (j : ℤ)), f x = 0 := by
-    intro x hx
-    have hlt : ¬ m₀ ≤ x := fun hle => hx ⟨(x - m₀).toNat, by simp; omega⟩
-    simp [hf, hlt]
-  rw [← hinj.summable_iff hzero]
-  have hcomp : (f ∘ fun j : ℕ => m₀ + (j : ℤ)) = fun j : ℕ => r ^ m₀ * r ^ j := by
-    funext j
-    simp only [Function.comp_apply, hf]
-    rw [if_pos (by omega), zpow_add₀ hr0.ne', zpow_natCast]
-  rw [hcomp]
-  exact (summable_geometric_of_lt_one hr0.le hr1).mul_left _
-
-theorem indicator_zpow_nonneg {r : ℝ} (hr0 : 0 < r) (m₀ d : ℤ) : 0 ≤ (if m₀ ≤ d then r ^ d else 0) := by
-  split_ifs
-  · exact (zpow_pos hr0 _).le
-  · exact le_rfl
 
 end RealBounds
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge.Ws31 P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge.Ws31.J3dQ"
@@ -849,69 +782,6 @@ theorem scalar_mul_comm (u : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) (g : G)
   refine Units.ext ?_
   change Matrix.scalar (Fin 2) (u : F) * (g : Mat) = (g : Mat) * Matrix.scalar (Fin 2) (u : F)
   exact (Matrix.scalar_commute (u : F) (fun r => mul_comm _ _) (g : Mat)).eq
-
-theorem partner_shell_eq (hπ : algebraMap (O) (F) ϖ ≠ 0) {W₂ : G → ℂ} (ω₂ : (HeightOneSpectrum.adicCompletion ℚ v)ˣ →* ℂˣ)
-    (hW₂Z : ∀ (t : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) (g : G),
-      W₂ (g * Matrix.GeneralLinearGroup.scalar (Fin 2) t) = ((ω₂ t : ℂˣ) : ℂ) * W₂ g)
-    (dn : ℤ × ℤ) (k : G) :
-    W₂ (scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k) =
-      ((ω₂ (piUnit hπ) : ℂˣ) : ℂ) ^ dn.2 * W₂ (diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k) := by
-  rw [shellRep_eq_diagZ_mul hπ, scalarPi_zpow_eq_scalar hπ, mul_assoc, scalar_mul_comm, ← mul_assoc, hW₂Z, map_zpow,
-    Units.val_zpow_eq_zpow_val]
-
-theorem norm_partner_shell_eq (hπ : algebraMap (O) (F) ϖ ≠ 0) {W₂ : G → ℂ}
-    (ω₂ : (HeightOneSpectrum.adicCompletion ℚ v)ˣ →* ℂˣ)
-    (hW₂Z : ∀ (t : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) (g : G),
-      W₂ (g * Matrix.GeneralLinearGroup.scalar (Fin 2) t) = ((ω₂ t : ℂˣ) : ℂ) * W₂ g)
-    (dn : ℤ × ℤ) (k : G) :
-    ‖W₂ (scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k)‖ =
-      ‖((ω₂ (piUnit hπ) : ℂˣ) : ℂ)‖ ^ dn.2 * ‖W₂ (diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k)‖ := by
-  rw [partner_shell_eq hπ ω₂ hW₂Z, norm_mul, norm_zpow]
-
-theorem exists_bound_on_shell (hπ : algebraMap (O) (F) ϖ ≠ 0) {W₂ : G → ℂ} (hW₂c : Continuous W₂) (d : ℤ) :
-    ∃ M : ℝ, ∀ k ∈ kzero v, ‖W₂ (diagZ (algebraMap (O) (F) ϖ) hπ d * k)‖ ≤ M := by
-  have hK : IsCompact ((fun k : G => diagZ (algebraMap (O) (F) ϖ) hπ d * k) '' ((kzero v : Subgroup G) : Set G)) :=
-    (isCompact_kzero v).image (continuous_const.mul continuous_id)
-  obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn hW₂c.continuousOn
-  exact ⟨M, fun k hk => hM _ ⟨k, hk, rfl⟩⟩
-
-theorem exists_partner_shell_bound (hπ : algebraMap (O) (F) ϖ ≠ 0) {W₂ : G → ℂ} (hW₂c : Continuous W₂)
-    (hW₂gr : ∃ (C A : ℝ), ∀ (m : ℤ), 0 ≤ m → ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤,
-      ‖W₂ (diagZ (algebraMap (O) (F) ϖ) hπ m * k)‖ ≤ C * (Ideal.absNorm v.asIdeal : ℝ) ^ (A * m))
-    (m₀ : ℤ) (hm₀ : m₀ ≤ 0) :
-    ∃ (Cβ A' : ℝ), 0 ≤ Cβ ∧ 0 ≤ A' ∧ ∀ (d : ℤ), m₀ ≤ d → ∀ k ∈ kzero v,
-      ‖W₂ (diagZ (algebraMap (O) (F) ϖ) hπ d * k)‖ ≤ Cβ * qR v ^ (A' * ((d : ℝ) - m₀)) := by
-  obtain ⟨C, A, hgr⟩ := hW₂gr
-  choose M hM using exists_bound_on_shell hπ hW₂c
-  set M₀ : ℝ := ∑ d ∈ Finset.Ico m₀ 0, |M d| with hM₀
-  have hM₀nn : 0 ≤ M₀ := Finset.sum_nonneg fun d _ => abs_nonneg _
-  refine ⟨|C| + M₀, max A 0, by positivity, le_max_right _ _, fun d hd k hk => ?_⟩
-  have hq1 := one_le_qR v
-  have hexp_nn : 0 ≤ max A 0 * ((d : ℝ) - m₀) :=
-    mul_nonneg (le_max_right _ _) (by exact_mod_cast sub_nonneg.mpr hd)
-  have hpow1 : 1 ≤ qR v ^ (max A 0 * ((d : ℝ) - m₀)) := Real.one_le_rpow hq1 hexp_nn
-  rcases lt_or_ge d 0 with hneg | hnn
-  ·
-    have hmem : d ∈ Finset.Ico m₀ 0 := Finset.mem_Ico.mpr ⟨hd, hneg⟩
-    calc ‖W₂ (diagZ (algebraMap (O) (F) ϖ) hπ d * k)‖ ≤ M d := hM d k hk
-      _ ≤ |M d| := le_abs_self _
-      _ ≤ M₀ := Finset.single_le_sum (fun i _ => abs_nonneg (M i)) hmem
-      _ ≤ (|C| + M₀) * 1 := by rw [mul_one]; linarith [abs_nonneg C]
-      _ ≤ (|C| + M₀) * qR v ^ (max A 0 * ((d : ℝ) - m₀)) := by gcongr
-  ·
-    have h1 : ‖W₂ (diagZ (algebraMap (O) (F) ϖ) hπ d * k)‖ ≤ C * qR v ^ (A * (d : ℝ)) := by
-      rw [qR_eq_natCast]; exact hgr d hnn k hk
-    have hpos : 0 ≤ qR v ^ (A * (d : ℝ)) := Real.rpow_nonneg (qR_pos v).le _
-    have h2 : qR v ^ (A * (d : ℝ)) ≤ qR v ^ (max A 0 * ((d : ℝ) - m₀)) := by
-      refine Real.rpow_le_rpow_of_exponent_le hq1 ?_
-      have hd0 : (0 : ℝ) ≤ d := by exact_mod_cast hnn
-      have hm0 : ((m₀ : ℤ) : ℝ) ≤ 0 := by exact_mod_cast hm₀
-      calc A * (d : ℝ) ≤ max A 0 * (d : ℝ) := mul_le_mul_of_nonneg_right (le_max_left _ _) hd0
-        _ ≤ max A 0 * ((d : ℝ) - m₀) := mul_le_mul_of_nonneg_left (by linarith) (le_max_right _ _)
-    calc ‖W₂ (diagZ (algebraMap (O) (F) ϖ) hπ d * k)‖ ≤ C * qR v ^ (A * (d : ℝ)) := h1
-      _ ≤ |C| * qR v ^ (A * (d : ℝ)) := mul_le_mul_of_nonneg_right (le_abs_self C) hpos
-      _ ≤ (|C| + M₀) * qR v ^ (max A 0 * ((d : ℝ) - m₀)) :=
-          mul_le_mul (by linarith) h2 hpos (by positivity)
 
 end PartnerBound
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge.Ws31 P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_rational_rsLocalIntegral_dual_translate_of_shellRecurrence_of_centralChar_of_rationalTorusShell_of_gauge.Ws31.J3dQ"

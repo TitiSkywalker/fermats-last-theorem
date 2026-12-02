@@ -77,28 +77,6 @@ theorem smoothOfRelativeDimension_one_of_iso {S X Y : Scheme.{u}} {f : X ⟶ S} 
   rw [← he]
   exact (MorphismProperty.cancel_left_of_respectsIso (@SmoothOfRelativeDimension 1) e.inv f).mpr ‹_›
 
-theorem smooth_drModel_baseChange (p : ℕ) [Fact p.Prime] (𝔛 : DRModelPackage p)
-    {K : Type} [CommRing K] (tK : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of ℤ))
-    (s : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Spec (CommRingCat.of K))
-    (hs : s ≫ tK = Spec.map (CommRingCat.ofHom (algebraMap ℤ (AlgebraicClosure ℚ))))
-    (hQ : (@Surjective ⊓ @Flat ⊓ @QuasiCompact : MorphismProperty Scheme.{0}) s) :
-    SmoothOfRelativeDimension 1 (pullback.snd (DRModel.toBase p) tK) := by
-  haveI := 𝔛.eη_iso
-  let c := DRModel.toBase p
-  let tQ : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ Spec (CommRingCat.of ℤ) :=
-    Spec.map (CommRingCat.ofHom (algebraMap ℤ (AlgebraicClosure ℚ)))
-  have hs' : s ≫ tK = tQ := hs
-  haveI hsm : SmoothOfRelativeDimension 1 (pullback.snd c tQ) :=
-    smoothOfRelativeDimension_one_of_iso (f := 𝔛.Mη.toBase) (asIso 𝔛.eη) (by rw [← 𝔛.heη, asIso_inv, IsIso.inv_hom_id_assoc])
-  let e : pullback s (pullback.snd c tK) ≅ pullback c tQ :=
-    pullbackSymmetry _ _ ≪≫ pullbackLeftPullbackSndIso c tK s ≪≫ pullback.congrHom rfl hs'
-  haveI : SmoothOfRelativeDimension 1 (pullback.fst s (pullback.snd c tK)) := by
-    refine smoothOfRelativeDimension_one_of_iso (f := pullback.snd c tQ) e.symm ?_
-    simp only [Iso.symm_inv, e, Iso.trans_hom, Category.assoc, pullback.congrHom_hom, pullback.map, pullback.lift_snd,
-      Category.comp_id, pullbackLeftPullbackSndIso_hom_snd, pullbackSymmetry_hom_comp_snd]
-  exact (SmoothOfRelativeDimension.descendsAlong_surjective_inf_flat_inf_quasiCompact 1).of_isPullback
-    (IsPullback.of_hasPullback s (pullback.snd c tK)) hQ ‹_›
-
 theorem ofPoint_I_congr {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} [IsSeparated f] {T : Scheme.{u}} {g : T ⟶ S}
     {a a' : T ⟶ 𝒞} (ha : a ≫ f = g) (ha' : a' ≫ f = g) (h : a = a') :
     (RelEffCartierDiv.ofPoint f a ha).I = (RelEffCartierDiv.ofPoint f a' ha').I := by
@@ -135,14 +113,6 @@ theorem geometricallyIntegral_of_iso {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y �
     (he : e.inv ≫ f = g) [GeometricallyIntegral f] : GeometricallyIntegral g := by
   rw [← he]
   exact (MorphismProperty.cancel_left_of_respectsIso @GeometricallyIntegral e.inv f).mpr ‹_›
-
-theorem locallyOfFiniteType_of_iso {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} (e : X ≅ Y)
-    (he : e.inv ≫ f = g) [LocallyOfFiniteType f] : LocallyOfFiniteType g := by
-  rw [← he]; infer_instance
-
-theorem isSeparated_of_iso {S X Y : Scheme.{u}} {f : X ⟶ S} {g : Y ⟶ S} (e : X ≅ Y)
-    (he : e.inv ≫ f = g) [IsSeparated f] : IsSeparated g := by
-  rw [← he]; infer_instance
 
 end K6aKit
 
@@ -183,77 +153,11 @@ theorem cl_congr {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {M N : Rig
     (h : Nonempty (M.L ≅ N.L)) : cl M = cl N :=
   (cl_eq_iff M N).2 h
 
-theorem cl_tensor {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (M N : RigidifiedLineBundle c ε t) :
-    cl (M.tensor N) = cl M * cl N := rfl
-
-theorem cl_unit {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    cl (RigidifiedLineBundle.unit (c := c) (ε := ε) t) = 1 := rfl
-
 theorem cl_eq_one_of_mul_self {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x : Cl c ε t)
     (h : x * x = x) : x = 1 :=
   mul_left_cancel (a := x) (h.trans (mul_one x).symm)
 
 variable {P : SubPicGroupCondition c ε} {D : RelativePic0Designation R c}
-
-theorem homEquiv_coe (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (g : Over.mk t ⟶ Over.mk D.toBase) :
-    (h.representableBy.homEquiv g).1 = Quotient.mk _ (h.poincare.pullbackAlong ⟨g.left, Over.w g⟩) := rfl
-
-theorem mul_classify (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (M₁ M₂ : RigidifiedLineBundle c ε t) (h₁ : P.P t M₁) (h₂ : P.P t M₂) :
-    h.relativeGroupLaw.mul t (h.classify t M₁ h₁) (h.classify t M₂ h₂)
-      = h.classify t (M₁.tensor M₂) (P.tensor_mem t M₁ M₂ h₁ h₂) := by
-  letI := h.grpObj
-  letI := P.commGroupObj (Opposite.op (Over.mk t))
-  set a : Over.mk t ⟶ Over.mk D.toBase := schemeHomOverToOverHom (h.classify t M₁ h₁) with ha
-  set b : Over.mk t ⟶ Over.mk D.toBase := schemeHomOverToOverHom (h.classify t M₂ h₂) with hb
-  have hmul : h.relativeGroupLaw.mul t (h.classify t M₁ h₁) (h.classify t M₂ h₂) = overHomToSchemeHomOver (a * b) := rfl
-  rw [hmul]
-  apply h.classify_unique
-  have key := congrArg Subtype.val (h.homEquiv_mul (Over.mk t) a b)
-  rw [homEquiv_coe] at key
-  have ka : (h.representableBy.homEquiv a).1 = Quotient.mk _ M₁ := by
-    rw [homEquiv_coe]; exact Quotient.sound (h.classify_spec t M₁ h₁)
-  have kb : (h.representableBy.homEquiv b).1 = Quotient.mk _ M₂ := by
-    rw [homEquiv_coe]; exact Quotient.sound (h.classify_spec t M₂ h₂)
-  have kab : (h.representableBy.homEquiv a * h.representableBy.homEquiv b).1
-      = Quotient.mk _ (M₁.tensor M₂) := by
-    show Quotient.map₂ (fun L M => L.tensor M) (fun _ _ hL _ _ hM => RigidifiedLineBundle.tensor_congr hL hM)
-      (h.representableBy.homEquiv a).1 (h.representableBy.homEquiv b).1 = _
-    rw [ka, kb]
-    rfl
-  rw [kab] at key
-  exact Quotient.exact key
-
-def pcl (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver t D.toBase) : Cl c ε t :=
-  cl (h.poincare.pullbackAlong x)
-
-theorem pcl_mul (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (x y : SchemeHomOver t D.toBase) :
-    pcl h (h.relativeGroupLaw.mul t x y) = pcl h x * pcl h y := by
-  have hx : x = h.classify t (h.poincare.pullbackAlong x) (P.pullback_mem _ _ x _ h.poincare_mem) :=
-    h.classify_unique t _ _ x ⟨Iso.refl _⟩
-  have hy : y = h.classify t (h.poincare.pullbackAlong y) (P.pullback_mem _ _ y _ h.poincare_mem) :=
-    h.classify_unique t _ _ y ⟨Iso.refl _⟩
-  unfold pcl
-  rw [← cl_tensor]
-  apply cl_congr
-  have e1 := mul_classify h t (h.poincare.pullbackAlong x) (h.poincare.pullbackAlong y)
-    (P.pullback_mem _ _ x _ h.poincare_mem) (P.pullback_mem _ _ y _ h.poincare_mem)
-  rw [← hx, ← hy] at e1
-  rw [e1]
-  exact h.classify_spec t _ _
-
-theorem pcl_injective (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    {x y : SchemeHomOver t D.toBase} (hxy : pcl h x = pcl h y) : x = y :=
-  h.ext_of_iso t x y ((cl_eq_iff _ _).1 hxy)
-
-def pclHom (h : RepresentsRelSubPic c ε P.toSubPicCondition D) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    letI := h.relativeGroupLaw.pointGroup t
-    SchemeHomOver t D.toBase →* Cl c ε t :=
-  letI := h.relativeGroupLaw.pointGroup t
-  MonoidHom.mk' (pcl h) (pcl_mul h t)
 
 end ClassGroup
 
@@ -270,18 +174,11 @@ def rig (L : (pullback c t).Modules) (hL : Scheme.Modules.IsInvertible L) : Rigi
   isInvertible := hL
   rigidified := Scheme.Modules.IsInvertible.nonempty_iso_tensorUnit_of_field K _ (hL.pullback _)
 
-theorem cl_rig_congr {L M : (pullback c t).Modules} (hL : Scheme.Modules.IsInvertible L) (hM : Scheme.Modules.IsInvertible M)
-    (e : Nonempty (L ≅ M)) : cl (rig ε t L hL) = cl (rig ε t M hM) :=
-  cl_congr e
-
 theorem cl_rig_tensor {L M : (pullback c t).Modules} (hL : Scheme.Modules.IsInvertible L) (hM : Scheme.Modules.IsInvertible M) :
     cl (rig ε t (L ⊗ M) (hL.tensor hM)) = cl (rig ε t L hL) * cl (rig ε t M hM) :=
   cl_congr ⟨Iso.refl _⟩
 
 theorem cl_rig_unit : cl (rig ε t (𝟙_ _) (Scheme.Modules.isInvertible_unit _)) = 1 :=
-  cl_congr ⟨Iso.refl _⟩
-
-theorem cl_rig_L (M : RigidifiedLineBundle c ε t) : cl (rig ε t M.L M.isInvertible) = cl M :=
   cl_congr ⟨Iso.refl _⟩
 
 theorem cl_rig_tensor' {L M : (pullback c t).Modules} (hL : Scheme.Modules.IsInvertible L) (hM : Scheme.Modules.IsInvertible M)
@@ -291,14 +188,6 @@ theorem cl_rig_tensor' {L M : (pullback c t).Modules} (hL : Scheme.Modules.IsInv
 
 theorem cl_rig_unit' (h : Scheme.Modules.IsInvertible (𝟙_ (pullback c t).Modules)) : cl (rig ε t (𝟙_ _) h) = 1 :=
   cl_congr ⟨Iso.refl _⟩
-
-theorem cl_rig_irrel {L : (pullback c t).Modules} (h h' : Scheme.Modules.IsInvertible L) : cl (rig ε t L h) = cl (rig ε t L h') := rfl
-
-theorem isInvertible_of_iso {X : Scheme.{u}} {L M : X.Modules} (e : L ≅ M) (hL : Scheme.Modules.IsInvertible L) :
-    Scheme.Modules.IsInvertible M := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hxU, ⟨eU⟩⟩ := hL.1 x
-  exact ⟨U, hxU, ⟨(Scheme.Modules.pullback U.ι).mapIso e.symm ≪≫ eU⟩⟩
 
 variable (ε t) in
 

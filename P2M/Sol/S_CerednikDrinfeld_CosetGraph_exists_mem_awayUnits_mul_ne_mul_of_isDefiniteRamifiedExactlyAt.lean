@@ -54,11 +54,6 @@ theorem pgen_eq_of_prime_mem {p : ℕ} (hp : p.Prime) (v : HeightOneSpectrum (�
     (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) : pgen v = p :=
   (Nat.prime_dvd_prime_iff_eq (pgen_prime v) hp).1 ((natCast_mem_asIdeal_iff v p).1 hv)
 
-theorem pgen_injective : Function.Injective pgen := by
-  intro w w' h
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  exact Subtype.ext h
-
 theorem valued_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) :
     Valued.v (algebraMap ℚ (w.adicCompletion ℚ) c) = w.valuation ℚ c := by
   rw [HeightOneSpectrum.algebraMap_adicCompletion]
@@ -73,20 +68,6 @@ theorem valuation_natCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) {
 theorem mem_integers_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
     x ∈ w.adicCompletionIntegers ℚ ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
 
-theorem zpow_natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : ¬ pgen w ∣ n) (i : ℤ) :
-    algebraMap ℚ (w.adicCompletion ℚ) ((n : ℚ) ^ i) ∈ w.adicCompletionIntegers ℚ := by
-  rw [mem_integers_iff, valued_algebraMap, map_zpow₀, valuation_natCast_eq_one_of_not_dvd w hn, one_zpow]
-
-theorem cst_zpow' (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℚ) (n : ℤ) :
-    algebraMap ℚ (w.adicCompletion ℚ) (x ^ n) = algebraMap ℚ (w.adicCompletion ℚ) x ^ n :=
-  map_zpow₀ _ x n
-
-theorem intCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (t : ℤ) :
-    (t : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := intCast_mem _ t
-
-theorem natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (t : ℕ) :
-    (t : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := natCast_mem _ t
-
 end Places
 
 section Coord
@@ -95,26 +76,11 @@ variable {a b : ℚ}
 
 abbrev cst (w : HeightOneSpectrum (𝓞 ℚ)) (q : ℚ) : w.adicCompletion ℚ := algebraMap ℚ (w.adicCompletion ℚ) q
 
-theorem cst_zpow (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℚ) (n : ℤ) : cst w (x ^ n) = cst w x ^ n :=
-  map_zpow₀ _ x n
-
 theorem cst_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℚ) : cst w (x * y) = cst w x * cst w y :=
   map_mul _ x y
 
-theorem cst_one (w : HeightOneSpectrum (𝓞 ℚ)) : cst w (1 : ℚ) = 1 := map_one _
-
-theorem cst_sub (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℚ) : cst w (x - y) = cst w x - cst w y :=
-  map_sub _ x y
-
 def hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : ℍ[w.adicCompletion ℚ, cst w a, cst w b] :=
   ⟨cst w x.re, cst w x.imI, cst w x.imJ, cst w x.imK⟩
-
-theorem hatQ_star (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : hatQ w (star x) = star (hatQ w x) := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  ext <;> simp [hatQ, map_neg]
-
-theorem hatQ_one (w : HeightOneSpectrum (𝓞 ℚ)) : hatQ w (1 : ℍ[ℚ, a, b]) = 1 := by
-  ext <;> simp [hatQ]
 
 theorem nrd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
     QuaternionAlgebra.nrd (hatQ w x) = cst w (QuaternionAlgebra.nrd x) := by
@@ -134,12 +100,6 @@ theorem nrd_smul' {K : Type*} [CommRing K] {c₁ c₃ : K} (c : K) (x : ℍ[K, c
   simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk, smul_eq_mul]
   ring
 
-theorem nrd_nonneg (ha : a < 0) (hb : b < 0) (x : ℍ[ℚ, a, b]) : 0 ≤ QuaternionAlgebra.nrd x := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  rw [QuaternionAlgebra.nrd_mk]
-  have hab : 0 < a * b := mul_pos_of_neg_of_neg ha hb
-  nlinarith [sq_nonneg x₀, sq_nonneg x₁, sq_nonneg x₂, sq_nonneg x₃, mul_pos_of_neg_of_neg ha hb]
-
 def IsCoord (a b : ℚ) (w : HeightOneSpectrum (𝓞 ℚ))
     (φ : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+*
       ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b]) : Prop :=
@@ -156,19 +116,6 @@ variable {w : HeightOneSpectrum (𝓞 ℚ)}
 theorem IsCoord.tmul (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) (r : w.adicCompletion ℚ) :
     φ (z ⊗ₜ[ℚ] r) = r • hatQ w z := by
   rw [hφ]; rfl
-
-theorem IsCoord.tmul_one (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) :
-    φ (z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = hatQ w z := by
-  rw [hφ.tmul, one_smul]
-
-theorem IsCoord.one_tmul (hφ : IsCoord a b w φ) (c : w.adicCompletion ℚ) :
-    φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) = (c : ℍ[w.adicCompletion ℚ, cst w a, cst w b]) := by
-  rw [hφ.tmul, hatQ_one]
-  ext <;> simp
-
-theorem nrd_φ_tmul_one (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) :
-    QuaternionAlgebra.nrd (φ (z ⊗ₜ[ℚ] 1)) = cst w (QuaternionAlgebra.nrd z) := by
-  rw [hφ.tmul_one, nrd_hatQ]
 
 end Coord
 
@@ -387,13 +334,6 @@ theorem valuation_eq_one_of_lt (w : HeightOneSpectrum (𝓞 ℚ)) {x : ℚ} (hx 
     · rw [h, Int.cast_natCast]; exact h1
     · rw [h, Int.cast_neg, Int.cast_natCast, Valuation.map_neg]; exact h1
   rw [← Rat.num_div_den x, map_div₀, hnumv, h2, div_one]
-
-theorem eq_one_of_mul_eq_one_of_le {x y : WithZero (Multiplicative ℤ)} (hx : x ≤ 1) (hy : y ≤ 1) (h : x * y = 1) :
-    x = 1 := by
-  refine le_antisymm hx ?_
-  calc (1 : WithZero (Multiplicative ℤ)) = x * y := h.symm
-    _ ≤ x * 1 := mul_le_mul_right hy x
-    _ = x := mul_one x
 
 def locK (w : HeightOneSpectrum (𝓞 ℚ)) (s : ℍ[ℚ, a, b]) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ :=
   (s * s) ⊗ₜ[ℚ] (cst w (QuaternionAlgebra.nrd s))⁻¹

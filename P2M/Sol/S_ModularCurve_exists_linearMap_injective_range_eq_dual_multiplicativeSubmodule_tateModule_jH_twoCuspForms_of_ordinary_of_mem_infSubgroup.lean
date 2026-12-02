@@ -398,13 +398,6 @@ def toZModEnd :
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem toZModEnd_apply_apply
-    (f : Module.End ((⊥ : Subring ℂ) ⧸ CuspForm.intIdeal p) (CuspForm.TwoCuspForms M H 2 p (⊥ : Subring ℂ)
-        (CuspForm.intIdeal p))) (x : CuspForm.IntTwoCuspForms M H p) :
-    toZModEnd p M H f x = (f (x : CuspForm.TwoCuspForms M H 2 p (⊥ : Subring ℂ) (CuspForm.intIdeal p)) :
-      CuspForm.TwoCuspForms M H 2 p (⊥ : Subring ℂ) (CuspForm.intIdeal p)) :=
-  rfl
-
 theorem toZModEnd_twoCuspGenMod (S : Set ℕ) (g : CohCarrier.Gen M S) :
     toZModEnd p M H (CuspForm.twoCuspGenMod (CuspForm.intIdeal p) S g) = CuspForm.intTwoCuspGenMod M H p S g :=
   rfl
@@ -582,9 +575,6 @@ def τK : 𝕋 →+* Module.End K (V p K M H) :=
 
 theorem τK_apply (t : 𝕋) : τK p K M H τ₀ t = (τ₀ t).baseChange K := rfl
 
-theorem τK_apply_tmul (t : 𝕋) (c : K) (x : CuspForm.IntTwoCuspForms M H p) :
-    τK p K M H τ₀ t (c ⊗ₜ[ZMod p] x) = c ⊗ₜ[ZMod p] τ₀ t x := rfl
-
 theorem nsmul_V_eq_zero (x : V p K M H) : p • x = 0 := by
   haveI : CharP K p := charP_of_injective_algebraMap (algebraMap (ZMod p) K).injective p
   rw [← Nat.cast_smul_eq_nsmul K, CharP.cast_eq_zero, zero_smul]
@@ -738,10 +728,6 @@ def cornerV :
     (op (CohCarrier.Gen.U p Fact.out hpM)) (vOrd p M hpM S op S' i₀ hord) (S'.idem i₀).eq
     (vOrd_spec p M hpM S op S' i₀ hord) (τK_U_eq_zero_of_ρ'_eq_zero p K M H hpM hpM2 hHp S op τ₀ hτ₀)
 
-theorem coe_cornerV (x : LinearMap.range (τK p K M H τ₀ (S'.e i₀))) :
-    ((cornerV p K M H hpM hpM2 hHp S op hgen S' i₀ hord τ₀ hτ₀ x : Om1 p K M H hpM) : Om p K M H hpM) =
-      ρ p K M H hpM hpM2 hHp x := rfl
-
 theorem coe_cornerV_symm (y : LinearMap.range (τ₁ p K M H hpM hpM2 hHp S op hgen τ₀ hτ₀ (S'.e i₀))) :
     ρ p K M H hpM hpM2 hHp ((cornerV p K M H hpM hpM2 hHp S op hgen S' i₀ hord τ₀ hτ₀).symm y : V p K M H) =
       ((y : Om1 p K M H hpM) : Om p K M H hpM) :=
@@ -827,9 +813,6 @@ abbrev N0 : Submodule (ZMod p) (CuspForm.IntTwoCuspForms M H p) := LinearMap.ran
 
 def jmap : K ⊗[ZMod p] N0 p M H S' i₀ τ₀ →ₗ[K] V p K M H := (N0 p M H S' i₀ τ₀).subtype.baseChange K
 
-theorem jmap_tmul (c : K) (n : N0 p M H S' i₀ τ₀) :
-    jmap p K M H S' i₀ τ₀ (c ⊗ₜ[ZMod p] n) = c ⊗ₜ[ZMod p] (n : CuspForm.IntTwoCuspForms M H p) := rfl
-
 theorem jmap_injective : Function.Injective (jmap p K M H S' i₀ τ₀) := by
   have h := Module.Flat.lTensor_preserves_injective_linearMap (M := K) (N0 p M H S' i₀ τ₀).subtype
     Subtype.val_injective
@@ -865,9 +848,6 @@ theorem τ₀_mem_N0 (t : 𝕋) (x : CuspForm.IntTwoCuspForms M H p) (hx : x ∈
 
 def fN (t : 𝕋) : N0 p M H S' i₀ τ₀ →ₗ[ZMod p] N0 p M H S' i₀ τ₀ :=
   (τ₀ t).restrict (τ₀_mem_N0 p M H S' i₀ τ₀ t)
-
-theorem coe_fN (t : 𝕋) (n : N0 p M H S' i₀ τ₀) :
-    (fN p M H S' i₀ τ₀ t n : CuspForm.IntTwoCuspForms M H p) = τ₀ t n := rfl
 
 theorem jmap_fN (t : 𝕋) (z : K ⊗[ZMod p] N0 p M H S' i₀ τ₀) :
     jmap p K M H S' i₀ τ₀ ((fN p M H S' i₀ τ₀ t).baseChange K z) = τK p K M H τ₀ t (jmap p K M H S' i₀ τ₀ z) := by

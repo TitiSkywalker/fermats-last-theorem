@@ -193,35 +193,6 @@ theorem exists_isHaarMeasure_sigmaCentralizer_forward (e : G ≃ₜ* H) (θ : G 
         funext fun t => (map_inv (sigmaCentralizerCongr e θ θ' hθ δ) t).symm,
       ← Measure.map_map hmc measurable_inv, Measure.map_inv_eq_self]
 
-theorem exists_isHaarMeasure_sigmaCentralizer_backward (e : G ≃ₜ* H) (θ : G →* G) (θ' : H →* H)
-    (hθ : ∀ g, e (θ g) = θ' (e g)) (δ : G)
-    [MeasurableSpace (sigmaCentralizer θ δ)] [BorelSpace (sigmaCentralizer θ δ)]
-    [MeasurableSpace (sigmaCentralizer θ' (e δ))] [BorelSpace (sigmaCentralizer θ' (e δ))]
-    (τ' : Measure (sigmaCentralizer θ' (e δ))) [τ'.IsHaarMeasure] :
-    ∃ τ : Measure (sigmaCentralizer θ δ), τ.IsHaarMeasure ∧
-      Measure.map (fun t' : sigmaCentralizer θ' (e δ) => (t' : H)) τ' =
-        Measure.map (fun t : sigmaCentralizer θ δ => e (t : G)) τ ∧
-      (τ'.IsInvInvariant → τ.IsInvInvariant) := by
-  have hmc : Measurable ((sigmaCentralizerCongr e θ θ' hθ δ).symm : sigmaCentralizer θ' (e δ) → sigmaCentralizer θ δ) :=
-    (sigmaCentralizerCongr e θ θ' hθ δ).symm.continuous.measurable
-  refine ⟨Measure.map (sigmaCentralizerCongr e θ θ' hθ δ).symm τ',
-    (sigmaCentralizerCongr e θ θ' hθ δ).symm.isHaarMeasure_map τ', ?_, ?_⟩
-  · have hm1 : Measurable (fun t : sigmaCentralizer θ δ => e (t : G)) :=
-      (e.continuous.comp continuous_subtype_val).measurable
-    rw [Measure.map_map hm1 hmc]
-    congr 1
-    funext t'
-    simp
-  · intro hinv
-    constructor
-    show Measure.map Inv.inv (Measure.map (sigmaCentralizerCongr e θ θ' hθ δ).symm τ') =
-      Measure.map (sigmaCentralizerCongr e θ θ' hθ δ).symm τ'
-    rw [Measure.map_map measurable_inv hmc,
-      show (Inv.inv ∘ (sigmaCentralizerCongr e θ θ' hθ δ).symm) =
-          ((sigmaCentralizerCongr e θ θ' hθ δ).symm ∘ Inv.inv) from
-        funext fun t => (map_inv (sigmaCentralizerCongr e θ θ' hθ δ).symm t).symm,
-      ← Measure.map_map hmc measurable_inv, Measure.map_inv_eq_self]
-
 end Generic
 
 section GLTwo
@@ -318,23 +289,6 @@ theorem centralizer_forward_gl (e : R ≃+* S) (he : Continuous e) (he' : Contin
   have h := exists_isHaarMeasure_centralizer_forward (glEquiv e he he') γ τ
   simp only [glEquiv_apply] at h
   exact h
-
-theorem centralizer_backward_gl (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm)
-    (γ : GL (Fin 2) R)
-    (τ' : Measure (Subgroup.centralizer ({Matrix.GeneralLinearGroup.map e.toRingHom γ} : Set (GL (Fin 2) S))))
-    (hτ' : τ'.IsHaarMeasure) :
-    ∃ τ : Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) R))), τ.IsHaarMeasure ∧
-      Measure.map (fun t' : Subgroup.centralizer
-          ({Matrix.GeneralLinearGroup.map e.toRingHom γ} : Set (GL (Fin 2) S)) => (t' : GL (Fin 2) S)) τ' =
-        Measure.map (fun t : Subgroup.centralizer ({γ} : Set (GL (Fin 2) R)) =>
-          Matrix.GeneralLinearGroup.map e.toRingHom (t : GL (Fin 2) R)) τ ∧
-      (τ'.IsInvInvariant → τ.IsInvInvariant) := by
-  have h := fun (τ'' : Measure (Subgroup.centralizer ({glEquiv e he he' γ} : Set (GL (Fin 2) S))))
-    (h'' : τ''.IsHaarMeasure) => by
-      haveI := h''
-      exact exists_isHaarMeasure_centralizer_backward (glEquiv e he he') γ τ''
-  simp only [glEquiv_apply] at h
-  exact h τ' hτ'
 
 end GLTransport
 
@@ -439,29 +393,6 @@ theorem twistedCentralizer_forward_gl (δ : GL (Fin 2) (L ⊗[K] A))
   simp only [glE_apply] at h
   exact h
 
-include hE hE' hEσ in
-
-theorem twistedCentralizer_backward_gl (δ : GL (Fin 2) (L ⊗[K] A))
-    (τ' : Measure (twistedCentralizer K' L' A' σ' (Matrix.GeneralLinearGroup.map E.toRingHom δ)))
-    (hτ' : τ'.IsHaarMeasure) :
-    ∃ τ : Measure (twistedCentralizer K L A σ δ), τ.IsHaarMeasure ∧
-      Measure.map (fun t' : twistedCentralizer K' L' A' σ' (Matrix.GeneralLinearGroup.map E.toRingHom δ) =>
-          (t' : GL (Fin 2) (L' ⊗[K'] A'))) τ' =
-        Measure.map (fun t : twistedCentralizer K L A σ δ =>
-          Matrix.GeneralLinearGroup.map E.toRingHom (t : GL (Fin 2) (L ⊗[K] A))) τ ∧
-      (τ'.IsInvInvariant → τ.IsInvInvariant) := by
-  haveI := isTopologicalGroup_tensorGL K L A
-  haveI := isTopologicalGroup_tensorGL K' L' A'
-  have hθ : ∀ g, glE E hE hE' (sigmaGL K L A σ g) = sigmaGL K' L' A' σ' (glE E hE hE' g) := fun g => by
-    rw [glE_apply, glE_apply, map_sigmaGL σ σ' E hEσ]
-  have h := fun (τ'' : Measure (sigmaCentralizer (sigmaGL K' L' A' σ') (glE E hE hE' δ)))
-    (h'' : τ''.IsHaarMeasure) => by
-      haveI := h''
-      exact exists_isHaarMeasure_sigmaCentralizer_backward (glE E hE hE') (sigmaGL K L A σ)
-        (sigmaGL K' L' A' σ') hθ δ τ''
-  simp only [glE_apply] at h
-  exact h τ' hτ'
-
 end TensorTransport
 
 end AutomorphicForm.CentAsmLocal
@@ -527,43 +458,6 @@ theorem ofReal_ramModel_eq_extensionEmbedding (w : InfinitePlace L) (hw : w.IsRa
   show (e (algebraMap K _ k) : ℂ) = _
   rw [h8, embedding_comap_eq w hv]
   rfl
-
-theorem extensionEmbedding_psiFactor_comm_eq_rid_ramModel (w : InfinitePlace L) (hw : w.IsRamified K)
-    (e : (w.comap (algebraMap K L)).Completion ≃+* ℝ) (he : Continuous e)
-    (E : L ⊗[K] (w.comap (algebraMap K L)).Completion ≃+* ℂ ⊗[ℝ] ℝ)
-    (h7 : ∀ (x : L) (a : (w.comap (algebraMap K L)).Completion),
-      (@AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
-        (Algebra.TensorProduct.rid ℝ ℝ ℂ)) (E (x ⊗ₜ a)) = w.embedding x * (e a : ℂ))
-    (h8 : ∀ k : K, (e (algebraMap K (w.comap (algebraMap K L)).Completion k) : ℂ) = w.embedding (algebraMap K L k))
-    (z : L ⊗[K] (w.comap (algebraMap K L)).Completion) :
-    letI : w.1.LiesOver (w.comap (algebraMap K L)).1 := ⟨rfl⟩
-    Completion.extensionEmbedding w
-        (M4aHerbrand.ArchSemilocal.psiFactor (w.comap (algebraMap K L)) w
-          (_root_.Algebra.TensorProduct.comm K L (w.comap (algebraMap K L)).Completion z)) =
-      (@AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
-        (Algebra.TensorProduct.rid ℝ ℝ ℂ)) (E z) := by
-  letI : w.1.LiesOver (w.comap (algebraMap K L)).1 := ⟨rfl⟩
-  obtain ⟨-, hv⟩ := isRamified_iff.1 hw
-  haveI : ComplexEmbedding.LiesOver w.embedding (w.comap (algebraMap K L)).embedding :=
-    ⟨by rw [embedding_comap_eq w hv]⟩
-  haveI := Completion.liesOver_extensionEmbedding w (w.comap (algebraMap K L))
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul x a =>
-      rw [h7, _root_.Algebra.TensorProduct.comm_tmul, M4aHerbrand.ArchSemilocal.psiFactor_tmul, map_mul,
-        Completion.liesOver_extensionEmbedding_apply, ← ofReal_ramModel_eq_extensionEmbedding w hw e he h8 a,
-        mul_comm]
-      congr 1
-      have hx : (algebraMap L w.Completion x) = (((WithAbs.equiv w.1).symm x : WithAbs w.1) : w.Completion) := by
-        rw [IsScalarTower.algebraMap_apply L (WithAbs w.1) w.Completion]; rfl
-      rw [hx, Completion.extensionEmbedding_coe]
-      simp
-  | add z₁ z₂ h₁ h₂ =>
-      rw [map_add (_root_.Algebra.TensorProduct.comm K L (w.comap (algebraMap K L)).Completion),
-        map_add (M4aHerbrand.ArchSemilocal.psiFactor (w.comap (algebraMap K L)) w),
-        map_add (Completion.extensionEmbedding w), h₁, h₂, E.map_add,
-        map_add ((@AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
-          (Algebra.TensorProduct.rid ℝ ℝ ℂ)))]
 
 end AutomorphicForm.CentAsmLocal
 p2m_reactivate "P2MW.S_AutomorphicForm_areMatchingArch_central_transfer_of_scalar_of_forall_conjAe_of_forall_algHom.AutomorphicForm P2MW.S_AutomorphicForm_areMatchingArch_central_transfer_of_scalar_of_forall_conjAe_of_forall_algHom.AutomorphicForm.CentAsmLocal"
@@ -1773,58 +1667,8 @@ theorem hasCompactSupport_comp_map_symm {β : Type} [Zero β] (e : R ≃+* S) (h
     HasCompactSupport (f ∘ Matrix.GeneralLinearGroup.map e.symm.toRingHom) :=
   hf.comp_homeomorph (mapSymmHomeo e he he')
 
-theorem contDiff_ofReal_entries :
-    ContDiff ℝ (⊤ : ℕ∞) (fun m : Fin 2 → Fin 2 → ℝ => fun i j => ((m i j : ℝ) : ℂ)) :=
-  contDiff_pi.2 fun i => contDiff_pi.2 fun j =>
-    Complex.ofRealCLM.contDiff.comp (contDiff_apply_apply ℝ ℝ i j)
-
 end Tools
 p2m_reactivate "P2MW.S_AutomorphicForm_areMatchingArch_central_transfer_of_scalar_of_forall_conjAe_of_forall_algHom.AutomorphicForm P2MW.S_AutomorphicForm_areMatchingArch_central_transfer_of_scalar_of_forall_conjAe_of_forall_algHom.AutomorphicForm.CentAsmLocal"
-
-theorem f_model_real (v : InfinitePlace K) (hv : v.IsReal)
-    (he : Continuous (Completion.ringEquivRealOfIsReal hv))
-    (he' : Continuous (Completion.ringEquivRealOfIsReal hv).symm)
-    (f : GL (Fin 2) v.Completion → ℂ)
-    (hf : (∃ F₁ : (Fin 2 → Fin 2 → ℂ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) F₁ ∧
-        ∀ g, f g = F₁ (epsK K v g)) ∧ HasCompactSupport f) :
-    (∃ F : (Fin 2 → Fin 2 → ℝ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) F ∧
-      ∀ g, (f ∘ Matrix.GeneralLinearGroup.map (Completion.ringEquivRealOfIsReal hv).symm.toRingHom) g =
-        F (fun i j => (g : Matrix (Fin 2) (Fin 2) ℝ) i j)) ∧
-      HasCompactSupport (f ∘ Matrix.GeneralLinearGroup.map (Completion.ringEquivRealOfIsReal hv).symm.toRingHom) := by
-  obtain ⟨⟨F₁, hF₁, hfF⟩, hfc⟩ := hf
-  refine ⟨⟨fun m => F₁ (fun i j => ((m i j : ℝ) : ℂ)), hF₁.comp contDiff_ofReal_entries, fun g => ?_⟩,
-    hasCompactSupport_comp_map_symm _ he he' f hfc⟩
-  rw [Function.comp_apply, hfF]
-  congr 1
-  funext i j
-  show Completion.extensionEmbedding v ((Completion.ringEquivRealOfIsReal hv).symm ((g : Matrix (Fin 2) (Fin 2) ℝ) i j)) = _
-  set a := (Completion.ringEquivRealOfIsReal hv).symm ((g : Matrix (Fin 2) (Fin 2) ℝ) i j) with ha
-  have h1 : (g : Matrix (Fin 2) (Fin 2) ℝ) i j = Completion.ringEquivRealOfIsReal hv a := by
-    rw [ha, RingEquiv.apply_symm_apply]
-  show Completion.extensionEmbedding v a = (((g : Matrix (Fin 2) (Fin 2) ℝ) i j : ℝ) : ℂ)
-  rw [h1, Completion.ringEquivRealOfIsReal_apply, Completion.extensionEmbeddingOfIsReal_apply]
-
-theorem f_model_complex (v : InfinitePlace K) (hv : v.IsComplex)
-    (he : Continuous (Completion.ringEquivComplexOfIsComplex hv))
-    (he' : Continuous (Completion.ringEquivComplexOfIsComplex hv).symm)
-    (f : GL (Fin 2) v.Completion → ℂ)
-    (hf : (∃ F₁ : (Fin 2 → Fin 2 → ℂ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) F₁ ∧
-        ∀ g, f g = F₁ (epsK K v g)) ∧ HasCompactSupport f) :
-    (∃ F : (Fin 2 → Fin 2 → ℂ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) F ∧
-      ∀ g, (f ∘ Matrix.GeneralLinearGroup.map (Completion.ringEquivComplexOfIsComplex hv).symm.toRingHom) g =
-        F (fun i j => (g : Matrix (Fin 2) (Fin 2) ℂ) i j)) ∧
-      HasCompactSupport (f ∘ Matrix.GeneralLinearGroup.map (Completion.ringEquivComplexOfIsComplex hv).symm.toRingHom) := by
-  obtain ⟨⟨F₁, hF₁, hfF⟩, hfc⟩ := hf
-  refine ⟨⟨F₁, hF₁, fun g => ?_⟩, hasCompactSupport_comp_map_symm _ he he' f hfc⟩
-  rw [Function.comp_apply, hfF]
-  congr 1
-  funext i j
-  show Completion.extensionEmbedding v ((Completion.ringEquivComplexOfIsComplex hv).symm ((g : Matrix (Fin 2) (Fin 2) ℂ) i j)) = _
-  set a := (Completion.ringEquivComplexOfIsComplex hv).symm ((g : Matrix (Fin 2) (Fin 2) ℂ) i j) with ha
-  have h1 : (g : Matrix (Fin 2) (Fin 2) ℂ) i j = Completion.ringEquivComplexOfIsComplex hv a := by
-    rw [ha, RingEquiv.apply_symm_apply]
-  show Completion.extensionEmbedding v a = (g : Matrix (Fin 2) (Fin 2) ℂ) i j
-  rw [h1, Completion.ringEquivComplexOfIsComplex_apply]
 
 theorem contDiff_coord {A' : Type} [NormedAddCommGroup A'] [NormedSpace ℝ A'] (n : ℕ) (i j : Fin 2) :
     ContDiff ℝ (⊤ : ℕ∞) (fun m : Fin n → Fin 2 → Fin 2 → A' => fun k => m k i j) :=
@@ -2493,9 +2337,6 @@ variable (K : Type) [Field K] [NumberField K]
 
 noncomputable def XiK : InfiniteAdeleRing K ≃+* ((v : InfinitePlace K) → v.Completion) := RingEquiv.refl _
 
-theorem XiK_apply (a : InfiniteAdeleRing K) (v : InfinitePlace K) : XiK K a v = a v := rfl
-
-theorem continuous_XiK : Continuous (XiK K) := continuous_id
 theorem continuous_XiK_symm : Continuous (XiK K).symm := continuous_id
 
 noncomputable def thetaK :
@@ -2784,22 +2625,6 @@ theorem disc_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (g : GL 
       4 * Matrix.det ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
     f (Matrix.trace (g : Matrix (Fin 2) (Fin 2) R) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) R)) := by
   simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_add, map_ofNat]
-
-omit [NumberField K] in
-theorem isRegularSemisimple_map_iff_of_injective_isUnit {R S : Type} [CommRing R] [CommRing S] (f : R →+* S)
-    (hf : ∀ x : R, IsUnit (f x) → IsUnit x) (g : GL (Fin 2) R) :
-    IsRegularSemisimple (Matrix.GeneralLinearGroup.map f g) ↔ IsRegularSemisimple g := by
-  unfold IsRegularSemisimple
-  rw [disc_map]
-  exact ⟨hf _, fun h => h.map f⟩
-
-omit [NumberField K] in
-theorem map_scalar' {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (c : Rˣ) :
-    Matrix.GeneralLinearGroup.map f (Matrix.GeneralLinearGroup.scalar (Fin 2) c) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (f : R →* S) c) := by
-  ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.map_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp
 
 theorem isUnit_infiniteAdeleRing_iff (x : InfiniteAdeleRing K) : IsUnit x ↔ ∀ v : InfinitePlace K, IsUnit (x v) :=
   Pi.isUnit_iff

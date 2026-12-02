@@ -14,8 +14,6 @@ def exponentSet (p : ℕ) : Finset ℕ :=
   simp only [exponentSet, Finset.mem_filter, Finset.mem_range]
   exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
 
-def eigenvalueScalar (p : ℕ) : ℕ := ∑ c ∈ exponentSet p, c
-
 noncomputable def expUnit (p : ℕ) (c : ℕ) : (ZMod p)ˣ :=
   if h : Nat.Coprime c p then ZMod.unitOfCoprime c h else 1
 

@@ -38,18 +38,6 @@ abbrev evX {R : Type*} [CommRing R] (x : R) : Polynomial ℤ →+* R :=
 abbrev ev {R : Type*} [CommRing R] (Ψ : Polynomial (Polynomial ℤ)) (x y : R) : R :=
   Ψ.eval₂ (evX x) y
 
-theorem ringHom_comp_evX {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) (x : R) :
-    g.comp (evX x) = evX (g x) :=
-  Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp [evX])
-
-theorem map_ev {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S)
-    (Ψ : Polynomial (Polynomial ℤ)) (x y : R) : g (ev Ψ x y) = ev Ψ (g x) (g y) := by
-  rw [ev, Polynomial.hom_eval₂, ringHom_comp_evX]
-
-theorem map_ev' {R S F : Type*} [CommRing R] [CommRing S] [FunLike F R S] [RingHomClass F R S] (g : F)
-    (Ψ : Polynomial (Polynomial ℤ)) (x y : R) : g (ev Ψ x y) = ev Ψ (g x) (g y) :=
-  map_ev (g : R →+* S) Ψ x y
-
 def ratAlgHom {A B : Type*} [DivisionRing A] [DivisionRing B] {_instA : Algebra ℚ A} {_instB : Algebra ℚ B}
     (φ : A →+* B) : A →ₐ[ℚ] B :=
   { φ with
@@ -59,15 +47,6 @@ def ratAlgHom {A B : Type*} [DivisionRing A] [DivisionRing B] {_instA : Algebra 
 
 theorem ratAlgHom_apply {A B : Type*} [DivisionRing A] [DivisionRing B] {_instA : Algebra ℚ A} {_instB : Algebra ℚ B}
     (φ : A →+* B) (x : A) : ratAlgHom (_instA := _instA) (_instB := _instB) φ x = φ x := rfl
-
-theorem ev_data {q : ℕ} [NeZero q] (data : LambdaModularPolynomialData q) :
-    ev data.Ψ (lambdaModC ℚ) (lambdaNModC ℚ q) = 0 := by
-  have h : (laurentMap (Int.castRingHom ℚ)).comp evalAtLambdaInt = evX (lambdaModC ℚ) :=
-    Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by
-      rw [RingHom.comp_apply, evalAtLambdaInt_X]
-      simp [evX, lambdaModC])
-  have := data.eval_eq_zero
-  rwa [h] at this
 
 scoped instance : NeZero (4 : ℕ) := ⟨by norm_num⟩
 
@@ -311,8 +290,6 @@ theorem coeff_mu_one : (lambdaModC ℚ).coeff 1 = 1 := by
   show (laurentMap (Int.castRingHom ℚ) lambdaInt).coeff 1 = 1
   rw [laurentMap_coeff, suppGE_lambdaInt_and_coeff.2, map_one]
 
-theorem coeff_mu_zero : (lambdaModC ℚ).coeff 0 = 0 := suppGE_mu 0 zero_lt_one
-
 theorem suppGE_j4 : SuppGE (-4) (qExpand ℚ 4 jq) := by
   have h := (show SuppGE (-1) jq from fun k hk => coeff_jq_of_lt hk).qExpand' 4
   norm_num at h
@@ -322,9 +299,6 @@ theorem coeff_j4 : (qExpand ℚ 4 jq).coeff (-4) = 1 := by
   have h := qExpand_coeff_mul 4 jq (-1)
   norm_num at h
   exact h
-
-theorem coeff_j4_neg_one : (qExpand ℚ 4 jq).coeff (-1) = 0 :=
-  qExpand_coeff_of_not_dvd 4 jq (by norm_num)
 
 theorem suppGE_j : SuppGE (-1) jq := fun k hk => coeff_jq_of_lt hk
 
@@ -507,9 +481,6 @@ local notation "L" => LaurentSeries ℚ
 variable (hq2 : q ≠ 2) (σ : F q ≃ₐ[ℚ] F q) (hσ : IsAtkinLehnerAutFull 4 q σ)
 
 def m : F q := ⟨lambdaModC ℚ, F4_le q lambdaModC_mem_F4⟩
-
-theorem coe_m : ((m q : F q) : L) = lambdaModC ℚ := rfl
-theorem coe_J (e : ℕ) [NeZero e] (he : e ∣ 4 * q) : ((J q e he : F q) : L) = qExpand ℚ e jq := rfl
 
 include hσ hq2 in
 

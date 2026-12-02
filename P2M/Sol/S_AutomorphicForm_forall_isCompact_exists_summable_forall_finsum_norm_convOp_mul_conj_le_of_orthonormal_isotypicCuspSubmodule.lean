@@ -199,17 +199,6 @@ theorem eLpNorm_eq_of_isFundamentalDomain_slab {α β : ℝ} {Φ Φ' : Set (Adel
     _ = ∫⁻ x in Φ', ‖F x‖ₑ ^ (2 : ℝ≥0∞).toReal ∂(μ K) := by
         rw [Measure.restrict_restrict_of_subset hΦ's]
 
-theorem memLp_of_isFundamentalDomain_slab {α β : ℝ} {Φ Φ' : Set (AdelicGL2 (𝓞 K) K)}
-    (hΦs : Φ ⊆ slab K α β) (hΦ's : Φ' ⊆ slab K α β)
-    (hΦ : IsFundamentalDomain (Γ K) Φ ((μ K).restrict (slab K α β)))
-    (hΦ' : IsFundamentalDomain (Γ K) Φ' ((μ K).restrict (slab K α β)))
-    (F : AdelicGL2 (𝓞 K) K → ℂ) (hc : Continuous F)
-    (hF : ∀ (γ : Matrix.GeneralLinearGroup (Fin 2) K) (x : AdelicGL2 (𝓞 K) K),
-      F (globalPoints (𝓞 K) K γ * x) = F x)
-    (h : MemLp F 2 ((μ K).restrict Φ)) : MemLp F 2 ((μ K).restrict Φ') :=
-  ⟨hc.aestronglyMeasurable, by
-    rw [← eLpNorm_eq_of_isFundamentalDomain_slab hΦs hΦ's hΦ hΦ' F hF]; exact h.2⟩
-
 section Members
 
 variable {D : Set (AdelicGL2 (𝓞 K) K)} {ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ}
@@ -311,19 +300,6 @@ theorem toReal_eLpNorm_eq_sqrt (hu : MemLp u 2 ν) :
     (eLpNorm u 2 ν).toReal = Real.sqrt (∫ g, ‖u g‖ ^ 2 ∂ν) := by
   rw [integral_norm_sq_eq_toReal_sq hu, Real.sqrt_sq ENNReal.toReal_nonneg]
 
-theorem integral_norm_mul_le (hu : MemLp u 2 ν) (hv : MemLp v 2 ν) :
-    ∫ g, ‖u g * v g‖ ∂ν ≤ (eLpNorm u 2 ν).toReal * (eLpNorm v 2 ν).toReal := by
-  have h2 : ENNReal.ofReal (2 : ℝ) = 2 := by norm_num
-  have hu' : MemLp u (ENNReal.ofReal 2) ν := by rw [h2]; exact hu
-  have hv' : MemLp v (ENNReal.ofReal 2) ν := by rw [h2]; exact hv
-  have h := integral_mul_norm_le_Lp_mul_Lq (μ := ν) Real.HolderConjugate.two_two hu' hv'
-  simp_rw [norm_mul]
-  refine h.trans (le_of_eq ?_)
-  have e2 : ∀ w : AdelicGL2 (𝓞 K) K → ℂ, (∫ a, ‖w a‖ ^ (2:ℝ) ∂ν) = ∫ a, ‖w a‖ ^ 2 ∂ν := fun w =>
-    integral_congr_ae (Filter.Eventually.of_forall fun a => Real.rpow_two _)
-  rw [e2, e2, toReal_eLpNorm_eq_sqrt hu, toReal_eLpNorm_eq_sqrt hv, Real.sqrt_eq_rpow, Real.sqrt_eq_rpow]
-  try norm_num
-
 end L2Facts
 
 section Orthonormal
@@ -379,26 +355,6 @@ theorem eLpNorm_finsetSum_toReal (hO : IsOrthoOn D b) (hL2 : ∀ i, MemLp (b i) 
     (s : Finset ι) (c : ι → ℂ) :
     (eLpNorm (fun g => ∑ i ∈ s, c i * b i g) 2 ((μ K).restrict D)).toReal = Real.sqrt (∑ i ∈ s, ‖c i‖ ^ 2) := by
   rw [toReal_eLpNorm_eq_sqrt (memLp_combo hL2 s c), integral_normSq_finsetSum hO hL2 s c]
-
-theorem linearIndependent_of_isOrthoOn (hO : IsOrthoOn D b) (hL2 : ∀ i, MemLp (b i) 2 ((μ K).restrict D)) :
-    LinearIndependent ℂ b := by
-  classical
-  rw [linearIndependent_iff']
-  intro s c hs i hi
-  have h0 : ∑ j ∈ s, ‖c j‖ ^ 2 = 0 := by
-    rw [← integral_normSq_finsetSum hO hL2 s c]
-    have : ∀ g, ∑ j ∈ s, c j * b j g = 0 := fun g => by
-      have := congrFun hs g
-      simpa only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply] using this
-    simp [this]
-  have := (Finset.sum_eq_zero_iff_of_nonneg (fun j _ => by positivity)).1 h0 i hi
-  exact norm_eq_zero.1 (pow_eq_zero_iff (two_ne_zero) |>.1 this)
-
-theorem injective_of_isOrthoOn (hO : IsOrthoOn D b) : Function.Injective b := fun i j hij => by
-  by_contra hne
-  have h0 := hO.2 i j hne
-  rw [← hij, hO.1 i] at h0
-  exact one_ne_zero h0
 
 theorem exists_coeff_of_mem_span (s : Finset ι) {w : AdelicGL2 (𝓞 K) K → ℂ}
     (hw : w ∈ Submodule.span ℂ (b '' (↑s : Set ι))) :
@@ -489,33 +445,7 @@ theorem sum_norm_apply_mul_le (hO : IsOrthoOn D b) (hL2 : ∀ i, MemLp (b i) 2 (
         mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left ky (Real.sqrt_nonneg _)) hB
     _ = B ^ 2 * Real.sqrt (∑ i ∈ s, A i ^ 2) := by ring
 
-theorem sum_integral_norm_mul_le (hO : IsOrthoOn D b) (hL2 : ∀ i, MemLp (b i) 2 ((μ K).restrict D))
-    (s : Finset ι) (T : (AdelicGL2 (𝓞 K) K → ℂ) → (AdelicGL2 (𝓞 K) K → ℂ))
-    (hTL2 : ∀ i ∈ s, MemLp (T (b i)) 2 ((μ K).restrict D)) :
-    ∑ i ∈ s, ∫ x in D, ‖T (b i) x * conj (b i x)‖ ∂(μ K) ≤
-      Real.sqrt (s.card : ℝ) * Real.sqrt (∑ i ∈ s, (eLpNorm (T (b i)) 2 ((μ K).restrict D)).toReal ^ 2) := by
-  set A : ι → ℝ := fun i => (eLpNorm (T (b i)) 2 ((μ K).restrict D)).toReal
-  have hb1 : ∀ i, (eLpNorm (fun g => conj (b i g)) 2 ((μ K).restrict D)).toReal = 1 := fun i => by
-    rw [toReal_eLpNorm_eq_sqrt (memLp_two_conj (hL2 i))]
-    have : ∫ g, ‖conj (b i g)‖ ^ 2 ∂((μ K).restrict D) = 1 := by
-      have h := integral_normSq_finsetSum hO hL2 {i} (fun _ => 1)
-      simp only [Finset.sum_singleton, one_mul, norm_one, one_pow] at h
-      simp_rw [RCLike.norm_conj]; exact h
-    rw [this, Real.sqrt_one]
-  have h1 : ∀ i ∈ s, ∫ x in D, ‖T (b i) x * conj (b i x)‖ ∂(μ K) ≤ A i := fun i hi => by
-    have := integral_norm_mul_le (hTL2 i hi) (memLp_two_conj (hL2 i))
-    rwa [hb1 i, mul_one] at this
-  calc ∑ i ∈ s, ∫ x in D, ‖T (b i) x * conj (b i x)‖ ∂(μ K) ≤ ∑ i ∈ s, 1 * A i :=
-        Finset.sum_le_sum fun i hi => by rw [one_mul]; exact h1 i hi
-    _ ≤ Real.sqrt (∑ i ∈ s, (1:ℝ) ^ 2) * Real.sqrt (∑ i ∈ s, A i ^ 2) :=
-        Real.sum_mul_le_sqrt_mul_sqrt s (fun _ => (1:ℝ)) A
-    _ = Real.sqrt (s.card : ℝ) * Real.sqrt (∑ i ∈ s, A i ^ 2) := by simp
-
 end PerClass
-
-theorem summable_and_tsum_le_of_sum_le {ι : Type} {g : ι → ℝ} {M : ℝ} (hg : ∀ i, 0 ≤ g i)
-    (h : ∀ F : Finset ι, ∑ i ∈ F, g i ≤ M) : Summable g ∧ ∑' i, g i ≤ M :=
-  ⟨summable_of_sum_le hg h, Real.tsum_le_of_sum_le hg h⟩
 
 section Alias
 

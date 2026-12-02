@@ -953,25 +953,9 @@ abbrev finUnitAt (v : HeightOneSpectrum (𝓞 K)) (z : (AdeleRing (𝓞 K) K)ˣ)
     (archUnitAt w z : w.Completion) = (z : AdeleRing (𝓞 K) K).1 w := rfl
 @[scoped simp] theorem finUnitAt_val (v : HeightOneSpectrum (𝓞 K)) (z : (AdeleRing (𝓞 K) K)ˣ) :
     (finUnitAt v z : v.adicCompletion K) = (z : AdeleRing (𝓞 K) K).2 v := rfl
-theorem archUnitAt_inv_val (w : InfinitePlace K) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    (((archUnitAt w z)⁻¹ : (w.Completion)ˣ) : w.Completion) = ((z⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w := by
-  rw [← map_inv]; rfl
 theorem finUnitAt_inv_val (v : HeightOneSpectrum (𝓞 K)) (z : (AdeleRing (𝓞 K) K)ˣ) :
     (((finUnitAt v z)⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) = ((z⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v := by
   rw [← map_inv]; rfl
-
-theorem finPart_eq_map_finIncl_finitePartUnits (z : (AdeleRing (𝓞 K) K)ˣ) :
-    finPart z = Units.map (finIncl (𝓞 K) K : FiniteAdeleRing (𝓞 K) K →* AdeleRing (𝓞 K) K)
-      (NumberField.AdeleRing.finitePartUnits (𝓞 K) K z) := Units.ext rfl
-
-theorem finitePartUnits_finPart (z : (AdeleRing (𝓞 K) K)ˣ) :
-    NumberField.AdeleRing.finitePartUnits (𝓞 K) K (finPart z) = NumberField.AdeleRing.finitePartUnits (𝓞 K) K z :=
-  Units.ext rfl
-
-theorem archUnitAt_archPart (w : InfinitePlace K) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    archUnitAt w (archPart z) = archUnitAt w z := Units.ext rfl
-theorem finUnitAt_finPart (v : HeightOneSpectrum (𝓞 K)) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    finUnitAt v (finPart z) = finUnitAt v z := Units.ext rfl
 
 end Ws31.VDimB
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_fin_admissible_forall_flat_restrict_eq_sum_sameClass_of_principalLevel_archCutSubmodule.EisFinDim P2MW.S_AutomorphicForm_exists_fin_admissible_forall_flat_restrict_eq_sum_sameClass_of_principalLevel_archCutSubmodule.Ws31 P2MW.S_AutomorphicForm_exists_fin_admissible_forall_flat_restrict_eq_sum_sameClass_of_principalLevel_archCutSubmodule.Ws31.VDimB"
@@ -1278,17 +1262,6 @@ theorem apply_skPart (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (S : Finset (Hei
   unfold skPart
   rw [map_prod]
   exact Finset.prod_congr rfl fun v _ => (localChar_apply χ v _).symm
-
-theorem skPart_inv_snd (S : Finset (HeightOneSpectrum (𝓞 K))) (z : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
-    (((skPart S z)⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v =
-      ((((skPart S z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v))⁻¹ := by
-  have h : (((skPart S z)⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v *
-      ((skPart S z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = 1 := by
-    have := congrArg (fun a : AdeleRing (𝓞 K) K => (finAdeleEval (𝓞 K) K v) (AdelicLevel.adeleFin (𝓞 K) K a))
-      (Units.inv_val (skPart S z))
-    simp only [map_mul, map_one] at this
-    simpa [AdelicLevel.adeleFin_apply, finAdeleEval_apply] using this
-  exact eq_inv_of_mul_eq_one_left h
 
 end SkPart
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_fin_admissible_forall_flat_restrict_eq_sum_sameClass_of_principalLevel_archCutSubmodule.EisFinDim P2MW.S_AutomorphicForm_exists_fin_admissible_forall_flat_restrict_eq_sum_sameClass_of_principalLevel_archCutSubmodule.Ws31 P2MW.S_AutomorphicForm_exists_fin_admissible_forall_flat_restrict_eq_sum_sameClass_of_principalLevel_archCutSubmodule.Ws31.VDimB"

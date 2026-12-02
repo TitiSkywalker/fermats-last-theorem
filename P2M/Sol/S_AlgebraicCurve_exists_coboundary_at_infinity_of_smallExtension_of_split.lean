@@ -154,11 +154,6 @@ def linearEquiv : TAlg T ≃ₗ[R] (Fin (N + 1) → R) :=
 @[scoped simp] theorem linearEquiv_symm_apply (v : Fin (N + 1) → R) : (linearEquiv T).symm v = TAlg.mk v :=
   rfl
 
-theorem coord_sum {ι : Type*} (s : Finset ι) (f : ι → TAlg T) :
-    (∑ i ∈ s, f i).coord = ∑ i ∈ s, (f i).coord := by
-  change linearEquiv T (∑ i ∈ s, f i) = ∑ i ∈ s, linearEquiv T (f i)
-  exact map_sum _ _ _
-
 scoped instance : Mul (TAlg T) := ⟨fun x y => TAlg.mk (cst T.γ x.coord y.coord)⟩
 
 scoped instance : One (TAlg T) := ⟨TAlg.mk (Pi.single 0 1)⟩

@@ -77,16 +77,6 @@ theorem cuspHeckeRep_eq_coe_heckeEvalForms (t : HeckeAlg) :
   rw [cuspHeckeRep_apply, ← cuspHeckeAeval_toRingHom_eq_heckeEvalForms]
   rfl
 
-theorem periodLatticeHeckeEnd_eq_zero_of_heckeEvalForms_eq_zero (t : HeckeAlg) (ht : heckeEvalForms N 2 t = 0) :
-    periodLatticeHeckeEnd N t = 0 := by
-  have hst := ModularCurve.periodLatticeHeckeStable N
-  refine LinearMap.ext fun x => Subtype.ext ?_
-  rw [coe_periodLatticeHeckeEnd_apply hst, LinearMap.zero_apply, ZeroMemClass.coe_zero]
-  apply LinearMap.ext
-  intro f
-  rw [dualHeckeRep_apply_apply, cuspHeckeRep_eq_coe_heckeEvalForms, ht, ZeroMemClass.coe_zero,
-    LinearMap.zero_apply, map_zero, LinearMap.zero_apply]
-
 theorem heckeEvalForms_eq_zero_of_periodLatticeHeckeEnd_eq_zero (t : HeckeAlg) (ht : periodLatticeHeckeEnd N t = 0) :
     heckeEvalForms N 2 t = 0 := by
   have hst := ModularCurve.periodLatticeHeckeStable N

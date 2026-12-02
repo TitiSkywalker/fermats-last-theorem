@@ -155,9 +155,6 @@ def latt : Submodule ℤ (CuspForm (Γ₁ℝ N) 1) where
     rw [e] at h
     exact h
 
-theorem mem_latt {F : CuspForm (Γ₁ℝ N) 1} :
-    F ∈ latt N ↔ ∀ (γ : SL(2, ℤ)), γ ∈ Gamma0 N → IntegralQExp ((⇑F : ℍ → ℂ) ∣[(1 : ℤ)] γ) := Iff.rfl
-
 theorem integralQExp_of_mem_latt {F : CuspForm (Γ₁ℝ N) 1} (hF : F ∈ latt N) : IntegralQExp ⇑F := by
   have := hF 1 (Subgroup.one_mem _)
   rwa [SlashAction.slash_one] at this

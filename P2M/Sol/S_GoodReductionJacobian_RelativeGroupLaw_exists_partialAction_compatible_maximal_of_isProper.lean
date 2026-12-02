@@ -33,28 +33,10 @@ section Points
 
 variable {B T'' T' T A : Scheme.{u}} {t : T ⟶ B} {t' : T' ⟶ B} {t'' : T'' ⟶ B} {g : A ⟶ B}
 
-theorem comp_comp (ψ' : T'' ⟶ T') (hψ' : ψ' ≫ t' = t'') (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ' hψ' (schemeHomOverComp ψ hψ x) =
-      schemeHomOverComp (ψ' ≫ ψ) (by rw [Category.assoc, hψ, hψ']) x :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
-theorem comp_congr {ψ₁ ψ₂ : T' ⟶ T} (e : ψ₁ = ψ₂) (h₁ : ψ₁ ≫ t = t') (h₂ : ψ₂ ≫ t = t')
-    (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ₁ h₁ x = schemeHomOverComp ψ₂ h₂ x := by
-  subst e; rfl
-
 end Points
 
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)}
   {P : Scheme.{u}} {p : P ⟶ Spec (CommRingCat.of k)}
-
-theorem pair_comp {T' T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
-    {t' : T' ⟶ Spec (CommRingCat.of k)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (γ : SchemeHomOver t f) (x : SchemeHomOver t p) :
-    pair (schemeHomOverComp ψ hψ γ) (schemeHomOverComp ψ hψ x) = ψ ≫ pair γ x := by
-  apply pullback.hom_ext <;>
-    simp only [pair, schemeHomOverComp_coe, pullback.lift_fst, pullback.lift_snd, Category.assoc]
 
 theorem comp_mul (L : RelativeGroupLaw k f) {T' T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
     {t' : T' ⟶ Spec (CommRingCat.of k)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
@@ -269,8 +251,6 @@ def chart : (pullback f p).PartialMap P := ⟨dom₀ L ι hι, dense_dom₀ L ι
 def ρ : (pullback f p) ⤏ P := (chart L ι hι).toRationalMap
 
 variable [IsReduced (pullback f p)] [P.IsSeparated]
-
-theorem toPartialMap_domain : (ρ L ι hι).toPartialMap.domain = (ρ L ι hι).domain := rfl
 
 include hι in
 

@@ -27,21 +27,6 @@ theorem coe_algebraMap (a : (AlgebraicClosure ℚ)) :
   rw [show ((algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) a : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) a from
     (IsScalarTower.algebraMap_apply (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) (LaurentSeries (AlgebraicClosure ℚ)) a).symm, HahnSeries.algebraMap_apply', ← PowerSeries.C_eq_algebraMap, HahnSeries.ofPowerSeries_C]
 
-theorem not_mem_range_of_coeff_ne_zero {x : ↥(xHFunctionFieldBar M H)} {n : ℤ} (hn : n ≠ 0) (hx : ((x : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)).coeff n ≠ 0) :
-    x ∉ Set.range (algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) := by
-  rintro ⟨a, rfl⟩
-  apply hx
-  rw [coe_algebraMap, HahnSeries.C_apply, HahnSeries.coeff_single_of_ne hn]
-
-theorem transcendental_of_coeff_ne_zero {x : ↥(xHFunctionFieldBar M H)} {n : ℤ} (hn : n ≠ 0) (hx : ((x : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)).coeff n ≠ 0) :
-    Transcendental (AlgebraicClosure ℚ) x := by
-  intro halg
-  apply not_mem_range_of_coeff_ne_zero hn hx
-  have hint : IsIntegral (AlgebraicClosure ℚ) x := halg.isIntegral
-  have hdeg := IsAlgClosed.degree_eq_one_of_irreducible (AlgebraicClosure ℚ) (minpoly.irreducible hint)
-  obtain ⟨a, ha⟩ := minpoly.degree_eq_one_iff.mp hdeg
-  exact ⟨a, ha⟩
-
 theorem mem_range_of_forall_ord_eq_zero {g : ↥(xHFunctionFieldBar M H)} (hg : ∀ W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H), W.ord g = 0) :
     g ∈ Set.range (algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) := by
   obtain ⟨hcurve, hess⟩ := ModularCurve.isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField (AlgebraicClosure ℚ) M H

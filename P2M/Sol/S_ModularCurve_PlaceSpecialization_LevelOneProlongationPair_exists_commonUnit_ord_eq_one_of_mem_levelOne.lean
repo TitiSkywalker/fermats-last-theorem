@@ -136,20 +136,10 @@ p2m_export "ModularCurve.PlaceSpecialization.LevelOneProlongationPair" "ιEquiv"
 @[scoped simp] theorem ιEquiv_apply (g : ↥(modularFunctionFieldFullC (IsLocalRing.ResidueField A) 1)) :
     R.ιEquiv g = R.ι g := rfl
 
-theorem coe_ιEquiv_symm (g : ↥(modularFunctionFieldC k 1)) :
-    ((R.ιEquiv.symm g : ↥(modularFunctionFieldFullC (IsLocalRing.ResidueField A) 1)) :
-        LaurentSeries (IsLocalRing.ResidueField A)) =
-      coeffMap (R.redBarEquiv.symm : k →+* IsLocalRing.ResidueField A) (g : LaurentSeries k) := rfl
-
 private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair.ι_ιEquiv_symm (g : ↥(modularFunctionFieldC k 1)) : R.ι (R.ιEquiv.symm g) = g :=
   R.ιEquiv.apply_symm_apply g
 
 p2m_export "ModularCurve.PlaceSpecialization.LevelOneProlongationPair" "ι_ιEquiv_symm"
-
-theorem ιEquiv_symm_ι (g : ↥(modularFunctionFieldFullC (IsLocalRing.ResidueField A) 1)) : R.ιEquiv.symm (R.ι g) = g :=
-  R.ιEquiv.symm_apply_apply g
-
-theorem ι_surjective : Function.Surjective R.ι := R.ιEquiv.surjective
 
 theorem ι_algebraMap (c : IsLocalRing.ResidueField A) :
     R.ι (algebraMap (IsLocalRing.ResidueField A) ↥(modularFunctionFieldFullC (IsLocalRing.ResidueField A) 1) c) =
@@ -222,12 +212,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
   rw [hx, map_sub, map_one, map_mul, R.residue₂_algebraMap_eq a, ha, map_zero, zero_mul, sub_zero]
 
 p2m_export "ModularCurve.PlaceSpecialization.LevelOneProlongationPair" "residue₂_one_sub_smul_eq"
-
-theorem residue₁_ne_zero_iff (x : R.R₁.integers) : R.residue₁ x ≠ 0 ↔ R.R₁.residue x ≠ 0 := by
-  rw [residue₁_apply]; exact map_ne_zero_iff R.ι R.ι.injective
-
-theorem residue₂_ne_zero_iff (x : R.R₂.integers) : R.residue₂ x ≠ 0 ↔ R.R₂.residue x ≠ 0 := by
-  rw [residue₂_apply]; exact map_ne_zero_iff R.ι R.ι.injective
 
 end LevelOneProlongationPair
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_exists_commonUnit_ord_eq_one_of_mem_levelOne.ModularCurve.PlaceSpecialization.LevelOneProlongationPair"

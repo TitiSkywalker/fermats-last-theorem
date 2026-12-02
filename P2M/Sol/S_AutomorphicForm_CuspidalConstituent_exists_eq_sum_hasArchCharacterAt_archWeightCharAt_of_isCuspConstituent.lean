@@ -168,13 +168,8 @@ theorem continuousOrbits_P (hact : IsPeriodicFlow act) (n : ℤ) (f : X → ℂ)
   simp_rw [P_act hact]
   fun_prop
 
-theorem ContinuousOrbits.add {f g : X → ℂ} (hf : ContinuousOrbits act f) (hg : ContinuousOrbits act g) :
-    ContinuousOrbits act (f + g) := fun x => (hf x).add (hg x)
-
 theorem ContinuousOrbits.smul {f : X → ℂ} (c : ℂ) (hf : ContinuousOrbits act f) :
     ContinuousOrbits act (c • f) := fun x => (hf x).const_smul c
-
-theorem ContinuousOrbits.zero : ContinuousOrbits act (0 : X → ℂ) := fun _ => continuous_const
 
 theorem ContinuousOrbits.sum {ι : Type*} (s : Finset ι) {f : ι → X → ℂ} (hf : ∀ i ∈ s, ContinuousOrbits act (f i)) :
     ContinuousOrbits act (∑ i ∈ s, f i) := fun x => by
@@ -679,12 +674,6 @@ theorem mul_adelicArchGLInclAt_comm_of_glArch_eq_one (w : InfinitePlace F) (k : 
     (fun m : GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F) =>
       (m : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) i j) h₂
   exact Prod.ext h₁' h₂'
-
-theorem mul_adelicRot_comm_of_glArch_eq_one {w : InfinitePlace F} (hw : w.IsReal)
-    (he : ∀ x : ℝ, ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖) (θ : ℝ)
-    {u : AdelicGL2 (𝓞 F) F} (hu : AdelicLevel.glArch (𝓞 F) F u = 1) :
-    u * adelicRot hw he θ = adelicRot hw he θ * u :=
-  mul_adelicArchGLInclAt_comm_of_glArch_eq_one w _ hu
 
 theorem adelicRot_comm_adelicArchGLInclAt {w v : InfinitePlace F} (hw : w.IsReal)
     (he : ∀ x : ℝ, ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖) (hvw : v ≠ w) (θ : ℝ)

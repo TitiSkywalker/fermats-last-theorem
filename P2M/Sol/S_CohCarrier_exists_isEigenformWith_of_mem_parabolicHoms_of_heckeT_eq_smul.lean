@@ -156,15 +156,6 @@ theorem qCoeff_const_smul {F : ℍ → ℂ} (h : Reg F) (c : ℂ) (n : ℕ) :
   simp only [ModularFormClass.qCoeff]
   rw [qExpansion_smul h.analyticAt, map_smul, smul_eq_mul]
 
-theorem qCoeff_sub {F G : ℍ → ℂ} (hF : Reg F) (hG : Reg G) (n : ℕ) :
-    ModularFormClass.qCoeff (F - G) n = ModularFormClass.qCoeff F n - ModularFormClass.qCoeff G n := by
-  have e : F - G = F + ((-1 : ℂ) • G) := by ext τ; simp [sub_eq_add_neg]
-  have h1 : ModularFormClass.qCoeff (F + ((-1 : ℂ) • G)) n =
-      ModularFormClass.qCoeff F n + ModularFormClass.qCoeff ((-1 : ℂ) • G) n := by
-    simp only [ModularFormClass.qCoeff]
-    rw [qExpansion_add hF.analyticAt (hG.smul _).analyticAt, map_add]
-  rw [e, h1, qCoeff_const_smul hG, neg_one_mul, sub_eq_add_neg]
-
 theorem qCoeff_of_coe_eq_heckeU_add_slash (hp : p ≠ 0)
     (F G : CuspForm (CohCarrier.GammaH M H) k) (ρ : Gamma0 M) (c : ℂ)
     (hρ : (⇑F : ℍ → ℂ) ∣[k] ((Matrix.SpecialLinearGroup.mapGL ℝ (ρ : SL(2, ℤ)) : GL (Fin 2) ℝ)) = c • ⇑F)

@@ -29,8 +29,6 @@ noncomputable def τQ (L : Rep ℤ G) : Representation ℚ G (ℚ ⊗[ℤ] L) wh
     have : ρc L (g * h) = ρc L g ∘ₗ ρc L h := by ext x; simp [ρc_apply]
     rw [this, LinearMap.baseChange_comp]; rfl
 
-lemma τQ_apply_tmul (L : Rep ℤ G) (g : G) (a : ℚ) (x : L) : τQ L g (a ⊗ₜ x) = a ⊗ₜ L.ρ g x := rfl
-
 noncomputable def ι (L : Rep ℤ G) : L →+ ℚ ⊗[ℤ] L := (TensorProduct.mk ℤ ℚ L 1).toAddMonoidHom
 
 @[scoped simp] lemma ι_apply (L : Rep ℤ G) (x : L) : ι L x = (1 : ℚ) ⊗ₜ x := rfl

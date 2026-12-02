@@ -129,8 +129,6 @@ theorem phi_ne_zero {f : FQ F₀} (hf : f ≠ 0) : phi F₀ f ≠ 0 := (map_ne_z
 
 attribute [local instance] algQbC algF algQbFC
 
-theorem algebraMap_FQ_FC : algebraMap (FQ F₀) (FC F₀) = phi F₀ := rfl
-
 set_option synthInstance.maxHeartbeats 1600000 in
 theorem isScalarTower_Qb_C_FC : IsScalarTower Qb ℂ (FC F₀) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl

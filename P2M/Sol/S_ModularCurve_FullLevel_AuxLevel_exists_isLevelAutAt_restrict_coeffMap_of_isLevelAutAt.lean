@@ -18,7 +18,6 @@ noncomputable section
 namespace W1xLBC
 variable (m : ℕ) [NeZero m]
 
-theorem mpos : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
 theorem mne : (m : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne m
 theorem mneZ : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
 
@@ -39,13 +38,6 @@ theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr m * conjElemN m γ = (γ : GL (Fi
 
 theorem conjElemN_eq (γ : SL(2, ℤ)) : conjElemN m γ = (Dr m)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr m := by
   rw [mul_assoc, ← Dr_mul_conjElem, inv_mul_cancel_left]
-
-theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
-  ext
-  simp
-
-theorem det_conjElemN (γ : SL(2, ℤ)) : (conjElemN m γ).det = 1 := by
-  rw [conjElemN_eq, map_mul, map_mul, map_inv, det_coeSL, mul_one, inv_mul_cancel]
 
 variable {m}
 
@@ -145,13 +137,6 @@ theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
   HahnSeries.ext (funext fun n => ι₀.injective (by
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
     simpa using this))
-
-theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb L x) = ιC x := by
-  rw [coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (Subsingleton.elim _ _) x
-
-theorem C_eq_algebraMap (c : L) : (HahnSeries.C c : LaurentSeries L) = algebraMap L (LaurentSeries L) c := by
-  rw [algebraMap_laurentSeries_eq_single, HahnSeries.C_apply]
 
 theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
     ιC (intSeriesC ℚ p) = qC F := by

@@ -168,9 +168,6 @@ def tensAut (a : Aut (modulePair (A := A) M)) (a' : Aut (modulePair (A := A) N))
       tens_congr M N (show a.inv.base ≫ a.hom.base = 𝟙 A from (baseIso M a).inv_hom_id) a.inv_hom_id a'.inv_hom_id _ _ rfl rfl]
     exact tens_id M N
 
-theorem tensAut_hom (a : Aut (modulePair (A := A) M)) (a' : Aut (modulePair (A := A) N)) (h : a'.hom.base = a.hom.base) :
-    (tensAut M N a a' h).hom = tens M N a.hom.base a.hom a'.hom rfl h := rfl
-
 theorem tensAut_mul (a₁ a₂ : Aut (modulePair (A := A) M)) (b₁ b₂ : Aut (modulePair (A := A) N))
     (h₁ : b₁.hom.base = a₁.hom.base) (h₂ : b₂.hom.base = a₂.hom.base) (h₁₂ : (b₁ * b₂).hom.base = (a₁ * a₂).hom.base) :
     tensAut M N (a₁ * a₂) (b₁ * b₂) h₁₂ = tensAut M N a₁ b₁ h₁ * tensAut M N a₂ b₂ h₂ :=
@@ -230,9 +227,6 @@ variable (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (M N : A.Modules)
 def fiberProd : Subgroup (thetaGroup f L hc M × thetaGroup f L hc N) :=
   ((thetaGroup.pt f L hc M).comp (MonoidHom.fst _ _)).eqLocus ((thetaGroup.pt f L hc N).comp (MonoidHom.snd _ _))
 
-theorem mem_fiberProd (p : thetaGroup f L hc M × thetaGroup f L hc N) :
-    p ∈ fiberProd f L hc M N ↔ thetaGroup.pt f L hc M p.1 = thetaGroup.pt f L hc N p.2 := Iff.rfl
-
 theorem base_eq_base (g : thetaGroup f L hc M) (h : thetaGroup f L hc N)
     (e : thetaGroup.pt f L hc M g = thetaGroup.pt f L hc N h) : h.1.1.hom.base = g.1.1.hom.base := by
   have e' : h.1.2 = g.1.2 := by simpa only [thetaGroup.pt_apply] using e.symm
@@ -249,9 +243,6 @@ def tauHom : fiberProd f L hc M N →* thetaGroup f L hc (M ⊗ N) :=
 
 theorem pt_tau (p : fiberProd f L hc M N) :
     thetaGroup.pt f L hc (M ⊗ N) (tau f L hc M N p) = thetaGroup.pt f L hc M p.1.1 := rfl
-
-theorem pt_tau' (p : fiberProd f L hc M N) :
-    thetaGroup.pt f L hc (M ⊗ N) (tau f L hc M N p) = thetaGroup.pt f L hc N p.1.2 := p.2
 
 theorem isScalarElt_tau (p : fiberProd f L hc M N) (c d : k)
     (hg : thetaGroup.IsScalarElt f L hc M p.1.1 c) (hh : thetaGroup.IsScalarElt f L hc N p.1.2 d) :

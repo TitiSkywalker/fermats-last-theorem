@@ -66,11 +66,6 @@ theorem nonempty_pullback_ker_invModule_iso_of_isIso {X Y T : Scheme.{u}} (f : Y
   · exact eqToIso (by rw [pow_one])
   · exact eqToIso (by rw [pow_one])
 
-noncomputable def monoidalCancel {C : Type*} [Category C] [MonoidalCategory C] {M M' N N' : C}
-    (eN : N ⊗ N' ≅ 𝟙_ C) (e : M ⊗ N ≅ M' ⊗ N) : M ≅ M' :=
-  (ρ_ M).symm ≪≫ (whiskerLeftIso M eN.symm) ≪≫ (α_ M N N').symm ≪≫ (whiskerRightIso e N') ≪≫ α_ M' N N' ≪≫
-    whiskerLeftIso M' eN ≪≫ ρ_ M'
-
 section ReassocKit
 open AlgebraicGeometry.RelPicard AlgebraicGeometry.RelPicard.BaseChange
 universe v
@@ -293,10 +288,6 @@ theorem addMonoidHom_ext_of_gen {G : Type*} [AddGroup G] (hdeg : ∀ v : Place K
     {f g : Pic0 K F →+ G} (h : ∀ P : Place K F, f (Pic0.mk (gen hdeg Q₀ P)) = g (Pic0.mk (gen hdeg Q₀ P))) :
     f = g :=
   AddMonoidHom.eq_of_eqOn_dense (closure_range_mk_gen_eq_top hdeg Q₀) (by rintro _ ⟨P, rfl⟩; exact h P)
-
-theorem gen_sub_gen (hdeg : ∀ v : Place K F, v.deg = 1) (Q₀ P P' : Place K F) :
-    gen hdeg Q₀ P - gen hdeg Q₀ P' = gen hdeg P' P :=
-  Subtype.ext (by rw [AddSubgroupClass.coe_sub, coe_gen, coe_gen, coe_gen, sub_sub_sub_cancel_right])
 
 end Generic
 

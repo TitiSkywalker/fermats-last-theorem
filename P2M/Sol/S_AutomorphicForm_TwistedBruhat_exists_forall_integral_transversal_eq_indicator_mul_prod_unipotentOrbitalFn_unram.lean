@@ -92,33 +92,6 @@ theorem mul_mem_integralUnitsSet (hadd : ∀ a ∈ R, ∀ b ∈ R, a + b ∈ R) 
   · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
     exact hadd _ (hmul _ (hh.2 i 0) _ (hg.2 0 j)) _ (hmul _ (hh.2 i 1) _ (hg.2 1 j))
 
-theorem map_mem_integralUnitsSet {B : Type*} [CommRing B] {R' : Set B} (f : A →+* B)
-    (hf : ∀ a ∈ R, f a ∈ R') {g : GL (Fin 2) A} (hg : g ∈ AutomorphicForm.integralUnitsSet R) :
-    Matrix.GeneralLinearGroup.map f g ∈ AutomorphicForm.integralUnitsSet R' := by
-  rw [AutomorphicForm.mem_integralUnitsSet] at hg ⊢
-  refine ⟨fun i j => hf _ (hg.1 i j), fun i j => ?_⟩
-  rw [← map_inv]
-  exact hf _ (hg.2 i j)
-
-theorem upper_entries (x : A) (a c : Aˣ) :
-    ((AutomorphicForm.unipotentGL2 x * NumberField.AdelicLevel.diagOne a *
-        Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧
-    ((AutomorphicForm.unipotentGL2 x * NumberField.AdelicLevel.diagOne a *
-        Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 1 = c ∧
-    ((AutomorphicForm.unipotentGL2 x * NumberField.AdelicLevel.diagOne a *
-        Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 0 = a * c := by
-  have hd : (NumberField.AdelicLevel.diagOne a : Matrix (Fin 2) (Fin 2) A) = !![(a : A), 0; 0, 1] := by
-    ext i j
-    rw [NumberField.AdelicLevel.diagOne_coe_apply]
-    fin_cases i <;> fin_cases j <;> simp
-  have hs : ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) =
-      !![(c : A), 0; 0, (c : A)] := by
-    ext i j
-    show Matrix.diagonal (fun _ => (c : A)) i j = _
-    fin_cases i <;> fin_cases j <;> simp
-  rw [Units.val_mul, Units.val_mul, AutomorphicForm.unipotentGL2_coe, hd, hs]
-  refine ⟨?_, ?_, ?_⟩ <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
 end Generic
 
 section SemiLocal
@@ -157,29 +130,6 @@ noncomputable def coord (w : v.Extension (𝓞 L)) : L ⊗[K] v.adicCompletion K
 
 theorem coord_apply (w : v.Extension (𝓞 L)) (y : L ⊗[K] v.adicCompletion K) :
     coord K L v w y = HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v y w := rfl
-
-theorem semiLocalUnitComponent_val (w : v.Extension (𝓞 L)) (u : (L ⊗[K] v.adicCompletion K)ˣ) :
-    ((TwistedUnipotentTerm.semiLocalUnitComponent K L v w u : (w.1.adicCompletion L)ˣ) : w.1.adicCompletion L) =
-      coord K L v w (u : L ⊗[K] v.adicCompletion K) := rfl
-
-theorem valued_eq_one_of_mem_of_inv_mem (w : v.Extension (𝓞 L)) (a : (w.1.adicCompletion L)ˣ)
-    (h1 : (a : w.1.adicCompletion L) ∈ w.1.adicCompletionIntegers L)
-    (h2 : ((a⁻¹ : (w.1.adicCompletion L)ˣ) : w.1.adicCompletion L) ∈ w.1.adicCompletionIntegers L) :
-    Valued.v (a : w.1.adicCompletion L) = 1 := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers] at h1 h2
-  refine le_antisymm h1 ?_
-  have hne : Valued.v (a : w.1.adicCompletion L) ≠ 0 := by
-    rw [Valuation.ne_zero_iff]; exact a.ne_zero
-  rw [Units.val_inv_eq_inv_val, map_inv₀, inv_le_one₀ (zero_lt_iff.mpr hne)] at h2
-  exact h2
-
-theorem mem_integralUnits_of_mem (a : (L ⊗[K] v.adicCompletion K)ˣ)
-    (h1 : (a : L ⊗[K] v.adicCompletion K) ∈ AutomorphicForm.semiLocalIntegers K L v)
-    (h2 : ((a⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) ∈ AutomorphicForm.semiLocalIntegers K L v) :
-    a ∈ AutomorphicForm.TransversalMeasure.integralUnits K L v := by
-  rw [AutomorphicForm.TransversalMeasure.integralUnits, Submonoid.mem_units_iff]
-  obtain ⟨x, hx⟩ := h1; obtain ⟨y, hy⟩ := h2
-  exact ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
 
 theorem semiLocalComponent_sigmaAdelicAct_mem [IsGalois K L] (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
     (σ : L ≃ₐ[K] L) {k : AutomorphicForm.AdelicGL2 (𝓞 L) L} (hk : k ∈ AutomorphicForm.adelicMaximalCompact L) :
@@ -783,67 +733,6 @@ section
 attribute [local instance] NumberField.AdelicHaar.adeleBorel NumberField.AdelicHaar.borelSpace_adeleBorel
 
 attribute [local instance] NumberField.AdelicHaar.isAddHaarMeasure_adelicAddHaar
-
-theorem genuineTensorEquiv_tmul (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (w : AdeleRing (𝓞 K) K) (l : L) :
-    M4aHerbrand.Bridge.genuineTensorEquiv K L (w ⊗ₜ[K] l) =
-      M4aHerbrand.Bridge.genuineβ K L w * algebraMap L (AdeleRing (𝓞 L) L) l := by
-  have h : (w ⊗ₜ[K] l : AdeleRing (𝓞 K) K ⊗[K] L) = (w ⊗ₜ[K] (1 : L)) * ((1 : AdeleRing (𝓞 K) K) ⊗ₜ[K] l) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  rw [h, map_mul, M4aHerbrand.Bridge.genuineTensorEquiv_tmul_one, M4aHerbrand.Bridge.genuineTensorEquiv_one_tmul]
-
-theorem exists_eq_smul_of_isAddHaarMeasure {G : Type*} [AddGroup G] [TopologicalSpace G]
-    [IsTopologicalAddGroup G] [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
-    (μ' μ : Measure G) [μ.IsAddHaarMeasure] [μ'.IsAddHaarMeasure] :
-    ∃ a : ℝ≥0∞, a ≠ 0 ∧ a ≠ ∞ ∧ μ' = a • μ :=
-  ⟨μ'.addHaarScalarFactor μ, by exact_mod_cast (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure μ' μ).ne',
-    ENNReal.coe_ne_top, by rw [← ENNReal.smul_def]; exact Measure.isAddLeftInvariant_eq_smul μ' μ⟩
-
-theorem isAddFundamentalDomain_pi {ι G α : Type*} [Fintype ι] [AddGroup G] [AddAction G α]
-    [MeasurableSpace α] {s : Set α} {μ : Measure α} [SigmaFinite μ] (hs : MeasurableSet s)
-    (h : IsAddFundamentalDomain G s μ) :
-    IsAddFundamentalDomain (ι → G) (Set.pi Set.univ fun _ : ι => s) (Measure.pi fun _ : ι => μ) where
-  nullMeasurableSet := (MeasurableSet.univ_pi fun _ => hs).nullMeasurableSet
-  ae_covers := by
-    have hi : ∀ i : ι, ∀ᵐ w ∂(Measure.pi fun _ : ι => μ), ∃ g : G, g +ᵥ w i ∈ s := fun i =>
-      (Measure.quasiMeasurePreserving_eval (fun _ : ι => μ) i).tendsto_ae.eventually h.ae_covers
-    filter_upwards [Filter.eventually_all.2 hi] with w hw
-    choose g hg using hw
-    exact ⟨g, Set.mem_univ_pi.mpr fun i => hg i⟩
-  aedisjoint := by
-    intro g g' hne
-    obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
-    have hsub : (g +ᵥ Set.pi Set.univ fun _ : ι => s) ∩ (g' +ᵥ Set.pi Set.univ fun _ : ι => s) ⊆
-        Function.eval i ⁻¹' ((g i +ᵥ s) ∩ (g' i +ᵥ s)) := by
-      rintro w ⟨⟨x, hx, rfl⟩, ⟨y, hy, hxy⟩⟩
-      exact ⟨⟨x i, Set.mem_univ_pi.mp hx i, rfl⟩, ⟨y i, Set.mem_univ_pi.mp hy i, congrFun hxy i⟩⟩
-    exact measure_mono_null hsub
-      ((Measure.quasiMeasurePreserving_eval (fun _ : ι => μ) i).preimage_null (h.aedisjoint hi))
-
-theorem map_eq_of_isAddFundamentalDomain {Λ V : Type*} [AddGroup Λ] [Countable Λ] [AddCommGroup V]
-    [AddAction Λ V] [TopologicalSpace V] [IsTopologicalAddGroup V] [LocallyCompactSpace V]
-    [SecondCountableTopology V] [MeasurableSpace V] [BorelSpace V] [MeasurableConstVAdd Λ V]
-    (μ : Measure V) [μ.IsAddHaarMeasure] [VAddInvariantMeasure Λ V μ]
-    (T : V ≃ₜ+ V) (ε : Λ ≃ Λ) (hT : ∀ (l : Λ) (x : V), T (ε l +ᵥ x) = l +ᵥ T x)
-    {s : Set V} (hs : IsAddFundamentalDomain Λ s μ) (h0 : μ s ≠ 0) (htop : μ s ≠ ∞) :
-    Measure.map T μ = μ := by
-  haveI : (Measure.map T μ).IsAddHaarMeasure := T.toAddEquiv.isAddHaarMeasure_map μ T.continuous T.symm.continuous
-  haveI : (Measure.map T.symm μ).IsAddHaarMeasure :=
-    T.symm.toAddEquiv.isAddHaarMeasure_map μ T.symm.continuous T.continuous
-  obtain ⟨κ, -, -, hκ⟩ := exists_eq_smul_of_isAddHaarMeasure (Measure.map T μ) μ
-  obtain ⟨κ', -, -, hκ'⟩ := exists_eq_smul_of_isAddHaarMeasure (Measure.map T.symm μ) μ
-  have hqmp : Measure.QuasiMeasurePreserving T.toEquiv.symm μ μ := by
-    refine ⟨T.symm.continuous.measurable, ?_⟩
-    show Measure.map T.symm μ ≪ μ
-    rw [hκ']
-    exact Measure.smul_absolutelyContinuous
-  have himg : IsAddFundamentalDomain Λ (T '' s) μ := hs.image_of_equiv T.toEquiv hqmp ε fun l x => hT l x
-  have hme : MeasurableEmbedding (T : V → V) := T.toHomeomorph.measurableEmbedding
-  have h1 : μ (T '' s) = μ s := (hs.measure_eq himg).symm
-  have h2 : Measure.map T μ (T '' s) = μ s := by rw [hme.map_apply, T.injective.preimage_image]
-  rw [hκ, Measure.smul_apply, smul_eq_mul, h1] at h2
-  have h3 : κ * μ s = 1 * μ s := by rw [one_mul]; exact h2
-  rw [hκ, (ENNReal.mul_left_inj h0 htop).mp h3, one_smul]
 
 section AdeleProjections
 
@@ -1665,22 +1554,6 @@ noncomputable def word (A : InfiniteAdeleRing L ≃+* InfiniteAdeleRing L) (y : 
     diagOne (Units.map A.toRingHom.toMonoidHom p.1 * p.1⁻¹) *
     Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map A.toRingHom.toMonoidHom p.2.2) *
     Matrix.GeneralLinearGroup.map A.toRingHom p.2.1
-
-theorem continuous_word₂ (A : InfiniteAdeleRing L ≃+* InfiniteAdeleRing L) (hA : Continuous A) :
-    Continuous (fun q : InfiniteAdeleRing L × (InfiniteAdeleRing L)ˣ × GL (Fin 2) (InfiniteAdeleRing L) ×
-      (InfiniteAdeleRing L)ˣ => word L A q.1 q.2) := by
-  have hAu : Continuous (Units.map A.toRingHom.toMonoidHom : (InfiniteAdeleRing L)ˣ → (InfiniteAdeleRing L)ˣ) :=
-    Continuous.units_map _ hA
-  unfold word
-  refine ((((Continuous.inv ?_).mul ?_).mul ?_).mul ?_).mul ?_
-  · exact continuous_fst.comp (continuous_snd.comp continuous_snd)
-  · refine continuous_unipotentGL2.comp (continuous_fst.mul ?_)
-    exact Units.continuous_coe_inv.comp (continuous_fst.comp continuous_snd)
-  · refine continuous_diagOne.comp ?_
-    exact (hAu.comp (continuous_fst.comp continuous_snd)).mul
-      ((continuous_fst.comp continuous_snd).inv)
-  · exact continuous_scalar.comp (hAu.comp (continuous_snd.comp (continuous_snd.comp continuous_snd)))
-  · exact (continuous_glMap A hA).comp (continuous_fst.comp (continuous_snd.comp continuous_snd))
 
 theorem continuous_word (A : InfiniteAdeleRing L ≃+* InfiniteAdeleRing L) (hA : Continuous A) (y : InfiniteAdeleRing L) :
     Continuous (fun p : (InfiniteAdeleRing L)ˣ × GL (Fin 2) (InfiniteAdeleRing L) × (InfiniteAdeleRing L)ˣ =>

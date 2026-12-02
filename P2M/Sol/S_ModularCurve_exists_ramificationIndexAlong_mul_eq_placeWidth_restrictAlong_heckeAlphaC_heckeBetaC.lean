@@ -40,27 +40,6 @@ namespace RoofTransport
 variable (K : Type) [Field K] (N ℓ : ℕ) [NeZero N] [NeZero ℓ]
   (p : ℕ) [hp : Fact p.Prime] [CharP K p] [IsAlgClosed K] [DecidableEq K] [hℓ : Fact ℓ.Prime]
 
-theorem ss_iff_gen (hℓp : ℓ ≠ p) (hpN : ¬ p ∣ N) (hℓN : ¬ ℓ ∣ N)
-    (S : IntermediateField K (LaurentSeries K))
-    (hS : S = (haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩; modularFunctionFieldC K (N * ℓ)))
-    (ψα ψβ : ↥(modularFunctionFieldC K N) →ₐ[K] ↥S)
-    (hψα : ∀ x, ((ψα x : ↥S) : LaurentSeries K) = x) (hψβ : ∀ x, ((ψβ x : ↥S) : LaurentSeries K) = qExpand K ℓ x)
-    (hα : ψα.toRingHom.IsIntegral) (hβ : ψβ.toRingHom.IsIntegral)
-    (y : Place K ↥S) :
-    (y.restrictAlong ψα hα ∈ ssPlaces p N K ↔ y.restrictAlong ψβ hβ ∈ ssPlaces p N K) := by
-  subst hS
-  haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩
-  have H := degeneracyPair_finiteSeparableDeg_ssPlaces_preserved_reflected N ℓ p hℓ.out hℓp hpN hℓN (k := K)
-    ![ψα, ψβ] (fun i => by fin_cases i <;> assumption) hψα hψβ
-  obtain ⟨-, -, -, hpres, hrefl⟩ := H
-  constructor
-  · intro h
-    have hy := hrefl 0 _ h y rfl
-    exact hpres 1 y hy
-  · intro h
-    have hy := hrefl 1 _ h y rfl
-    exact hpres 0 y hy
-
 theorem widths_gen (hp5 : 5 ≤ p) (hℓp : ℓ ≠ p) (hN : (N : K) ≠ 0) (hℓN : ¬ ℓ ∣ N)
     (S : IntermediateField K (LaurentSeries K))
     (hS : S = (haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩; modularFunctionFieldC K (N * ℓ)))

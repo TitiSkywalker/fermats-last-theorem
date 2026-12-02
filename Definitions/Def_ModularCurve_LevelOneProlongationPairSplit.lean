@@ -72,15 +72,6 @@ def SplitDatum (S₀ : Finset k)
                 - algebraMap k (modularFunctionFieldC k 1) (a ^ q)) ^ (D₂ (frobNodePair q a).2)
               * (R.residue₂ ⟨f, h₂⟩ : modularFunctionFieldC k 1)) c
 
-open Classical in
-
-def SplitLaw (S₀ : Finset k) : Prop :=
-  ∀ (E : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))),
-    (∀ σ ∈ A.inertiaSubgroupIn ℚ, arithmeticGalois (modularFunctionFieldFull (1 * q)) σ • E = E) →
-    (∀ W ∈ E.support, ∀ a ∈ S₀, a ^ (q ^ 2) = a → (a = 0 ∨ a = 1728) →
-        P.redFst W ≠ (frobNodePair q a).1) →
-    ∃ (D₁ D₂ : Divisor k (modularFunctionFieldC k 1)) (lam : k → k), R.SplitDatum S₀ E D₁ D₂ lam
-
 end LevelOneProlongationPair
 
 end PlaceSpecialization

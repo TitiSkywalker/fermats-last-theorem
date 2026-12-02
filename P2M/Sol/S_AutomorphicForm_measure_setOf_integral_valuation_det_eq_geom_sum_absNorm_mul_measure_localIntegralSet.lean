@@ -102,12 +102,6 @@ theorem mInt_mul {M N : Matrix (Fin 2) (Fin 2) 𝕂} (hM : MInt K v M) (hN : MIn
   rw [Matrix.mul_apply]
   exact Subring.sum_mem _ fun l _ => mul_mem (hM i l) (hN l j)
 
-theorem mInt_one : MInt K v (1 : Matrix (Fin 2) (Fin 2) 𝕂) := by
-  intro i j
-  by_cases h : i = j
-  · subst h; rw [Matrix.one_apply_eq]; exact one_mem _
-  · rw [Matrix.one_apply_ne h]; exact zero_mem _
-
 theorem mInt_of {a b c d : 𝕂} (ha : a ∈ 𝓸) (hb : b ∈ 𝓸) (hc : c ∈ 𝓸) (hd : d ∈ 𝓸) :
     MInt K v !![a, b; c, d] := by
   intro i j
@@ -129,14 +123,6 @@ def unitGrp : Subgroup (GL (Fin 2) 𝕂) where
     intro g hg
     exact ⟨hg.2, by rw [inv_inv]; exact hg.1⟩
 
-theorem coe_unitGrp : (unitGrp K v : Set (GL (Fin 2) 𝕂)) = AutomorphicForm.localIntegralSet K v :=
-  rfl
-
-theorem mem_unitGrp_iff' (g : GL (Fin 2) 𝕂) :
-    g ∈ unitGrp K v ↔ MInt K v (g : Matrix (Fin 2) (Fin 2) 𝕂) ∧
-      MInt K v ((g⁻¹ : GL (Fin 2) 𝕂) : Matrix (Fin 2) (Fin 2) 𝕂) :=
-  Iff.rfl
-
 def vdet (g : GL (Fin 2) 𝕂) : WithZero (Multiplicative ℤ) :=
   Valued.v ((Matrix.GeneralLinearGroup.det g : (𝕂)ˣ) : 𝕂)
 
@@ -145,9 +131,6 @@ theorem vdet_eq (g : GL (Fin 2) 𝕂) : vdet K v g = Valued.v (g : Matrix (Fin 2
 
 theorem vdet_mul (g h : GL (Fin 2) 𝕂) : vdet K v (g * h) = vdet K v g * vdet K v h := by
   simp only [vdet, map_mul, Units.val_mul]
-
-theorem vdet_ne_zero (g : GL (Fin 2) 𝕂) : vdet K v g ≠ 0 :=
-  (Valuation.ne_zero_iff _).mpr (Matrix.GeneralLinearGroup.det g).ne_zero
 
 theorem mem_unitGrp_iff (g : GL (Fin 2) 𝕂) :
     g ∈ unitGrp K v ↔ MInt K v (g : Matrix (Fin 2) (Fin 2) 𝕂) ∧ vdet K v g = 1 := by

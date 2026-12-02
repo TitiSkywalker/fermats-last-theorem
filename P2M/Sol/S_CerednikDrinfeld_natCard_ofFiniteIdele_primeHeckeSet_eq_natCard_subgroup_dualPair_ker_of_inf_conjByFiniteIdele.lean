@@ -64,16 +64,6 @@ namespace C1aFibre
 
 variable {a b : ℚ}
 
-theorem classSetForget_mk {U U' : Subgroup (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ}
-    (h : U ≤ U') (y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
-    classSetForget U U' (ClassSet.mk U y) = ClassSet.mk U' y := by
-  unfold classSetForget
-  obtain ⟨δ, r, hδ, hr, hout⟩ :=
-    DoubleCoset.mk_out_eq_mul (Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b]).range U y
-  rw [show (ClassSet.mk U y).out = δ * y * r from hout]
-  obtain ⟨δ', rfl⟩ := MonoidHom.mem_range.mp hδ
-  rw [mul_assoc, ClassSet.mk_diagonal_mul, ClassSet.mk_mul_of_mem _ _ (h hr)]
-
 theorem mem_localBox_conjByFiniteIdele_iff_conj_mem
     (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ)
     (m : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (v : HeightOneSpectrum (𝓞 ℚ))
@@ -171,16 +161,6 @@ theorem classSet_meetOrder_mk_eq_mk_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ
       (mem_finiteIdeleStabilizer_meetOrder_iff Λ hΛ m _).mpr ⟨hu₁, hu₂⟩
     exact classSet_mk_eq_mk_of_eq_diagonal_mul_mul _ δ hu (by rw [mul_inv_cancel_left])
 
-theorem classSet_mk_eq_mk_iff_of_eq_inf_conjByFiniteIdele (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ)
-    (m : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
-    (R : Submodule ℤ ℍ[ℚ, a, b]) (hR : R = Λ ⊓ Submodule.conjByFiniteIdele Λ m)
-    (x y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
-    ClassSet.mk (Submodule.finiteIdeleStabilizer R) x = ClassSet.mk (Submodule.finiteIdeleStabilizer R) y ↔
-      ∃ δ : (ℍ[ℚ, a, b])ˣ, Submodule.ofFiniteIdele Λ y = δ • Submodule.ofFiniteIdele Λ x ∧
-        Submodule.ofFiniteIdele Λ (y * m) = δ • Submodule.ofFiniteIdele Λ (x * m) := by
-  subst hR
-  exact classSet_meetOrder_mk_eq_mk_iff Λ hΛ m x y
-
 theorem mem_smul_iff' (d : (ℍ[ℚ, a, b])ˣ) (I : Submodule ℤ ℍ[ℚ, a, b]) (z : ℍ[ℚ, a, b]) :
     z ∈ ((d • I : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]) ↔ ∃ w ∈ I, (d : ℍ[ℚ, a, b]) * w = z :=
   Submodule.mem_smul_pointwise_iff_exists z d I
@@ -268,20 +248,6 @@ theorem exists_units_image_pair_of_classSet_meetOrder_mk_eq (Λ : Submodule ℤ 
   exact ⟨star (dy * δ * dx⁻¹), by simpa only [Units.coe_star] using image_eq_image_mul_of_smul dx dy δ h₁ hKx hKy,
     by simpa only [Units.coe_star] using image_eq_image_mul_of_smul dx dy δ h₂ hKx' hKy'⟩
 
-theorem classSet_meetOrder_mk_eq_of_image_pair_eq_image_mul (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ)
-    (m x y : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (dx dy c : (ℍ[ℚ, a, b])ˣ)
-    {Kx Kx' Ky Ky' : Set ℍ[ℚ, a, b]}
-    (hKx : Kx = star '' ((dx • Submodule.ofFiniteIdele Λ x : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]))
-    (hKx' : Kx' = star '' ((dx • Submodule.ofFiniteIdele Λ (x * m) : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]))
-    (hKy : Ky = star '' ((dy • Submodule.ofFiniteIdele Λ y : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]))
-    (hKy' : Ky' = star '' ((dy • Submodule.ofFiniteIdele Λ (y * m) : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]))
-    (hc : Ky = (· * (c : ℍ[ℚ, a, b])) '' Kx) (hc' : Ky' = (· * (c : ℍ[ℚ, a, b])) '' Kx') :
-    ClassSet.mk (Submodule.finiteIdeleStabilizer (meetOrder Λ m)) x =
-      ClassSet.mk (Submodule.finiteIdeleStabilizer (meetOrder Λ m)) y :=
-  (classSet_meetOrder_mk_eq_mk_iff Λ hΛ m x y).mpr
-    ⟨dy⁻¹ * star c * dx, exists_smul_of_image_eq_image_mul dx dy c hKx hKy hc,
-      exists_smul_of_image_eq_image_mul dx dy c hKx' hKy' hc'⟩
-
 end C1aFibre
 
 end
@@ -340,26 +306,6 @@ theorem disjoint_placesOf_of_coprime {ℓ ℓ' : ℕ} (hℓ : ℓ ≠ 0) (hℓ' 
 theorem not_mem_placesOf_of_mem_placesOf_of_coprime {ℓ ℓ' : ℕ} (hℓ : ℓ ≠ 0) (hℓ' : ℓ' ≠ 0) (h : ℓ.Coprime ℓ')
     {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∈ placesOf ℓ) : v ∉ placesOf ℓ' :=
   Finset.disjoint_left.mp (disjoint_placesOf_of_coprime hℓ hℓ' h) hv
-
-theorem isMaximal_span_natCast_of_prime {p : ℕ} (hp : p.Prime) :
-    (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsMaximal := by
-  have e : 𝓞 ℚ ≃+* ℤ := Rat.ringOfIntegersEquiv
-  have hpZ : _root_.Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
-  have hpO : _root_.Prime (p : 𝓞 ℚ) := by
-    have : (p : 𝓞 ℚ) = e.symm (p : ℤ) := by rw [map_natCast]
-    rw [this]
-    exact (MulEquiv.prime_iff (e.symm : ℤ ≃* 𝓞 ℚ)).mpr hpZ
-  have hprime : (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsPrime := (Ideal.span_singleton_prime hpO.ne_zero).mpr hpO
-  exact hprime.isMaximal (span_natCast_ne_bot hp.ne_zero)
-
-theorem HeightOneSpectrum.eq_of_natCast_prime_mem {p : ℕ} (hp : p.Prime) {v v' : HeightOneSpectrum (𝓞 ℚ)}
-    (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) (hv' : (p : 𝓞 ℚ) ∈ v'.asIdeal) : v = v' := by
-  have hmax := isMaximal_span_natCast_of_prime hp
-  have h1 : v.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv)).symm
-  have h2 : v'.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v'.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv')).symm
-  exact HeightOneSpectrum.ext (h1.trans h2.symm)
 
 end Nat
 
@@ -432,27 +378,6 @@ theorem coe_inv_mem_box_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (h
     ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
   coe_mem_box_of_mem_stabilizer hΛ (inv_mem hu)
 
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    u * h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ hub h1
-  · rw [mul_inv_rev, Units.val_mul, ← smul_mul_assoc]
-    exact box_mul_mem hΛ h2 huib
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (((u * h)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (u : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, mul_assoc, Units.inv_mul, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem hub
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * ((ℓ : ℚ)⁻¹ • ((u * h : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-      rw [mul_smul_comm, Units.val_mul, ← mul_assoc, Units.inv_mul, one_mul]
-    rw [this]; exact box_mul_mem hΛ huib hmem
-
 theorem mul_mem_primeHeckeSet_of_mem_stabilizer' {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
     (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
     h * u ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
@@ -492,12 +417,6 @@ theorem mem_stabilizer_of_coe_mem_of_coe_inv_mem {Λ : Submodule ℤ ℍ[ℚ, a,
     refine ⟨(u⁻¹ : (ℍ𝔸)ˣ) • x, box_mul_mem hΛ hui hx, ?_⟩
     show (u : ℍ𝔸) * (((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * x) = x
     rw [← mul_assoc, Units.mul_inv, one_mul]
-
-theorem stabilizer_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlgebra.IsOrder S) (hR : QuaternionAlgebra.IsOrder R)
-    (h : S ≤ R) : Submodule.finiteIdeleStabilizer S ≤ Submodule.finiteIdeleStabilizer R := by
-  intro u hu
-  exact mem_stabilizer_of_coe_mem_of_coe_inv_mem hR (box_mono h (coe_mem_box_of_mem_stabilizer hS hu))
-    (box_mono h (coe_inv_mem_box_of_mem_stabilizer hS hu))
 
 theorem mem_stabilizer_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (u : (ℍ𝔸)ˣ) :
     u ∈ Submodule.finiteIdeleStabilizer Λ ↔
@@ -542,49 +461,6 @@ theorem tmul_one_mul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : Heigh
   | add x₁ x₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
   | smul m x₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
 
-theorem map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet {Λ : Submodule ℤ ℍ[ℚ, a, b]}
-    (ℓ : ℕ) {h : (ℍ𝔸)ˣ} (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hℓv : algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ) :
-    Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v).toRingHom.toMonoidHom h ∈ Submodule.localBoxUnits Λ v := by
-  obtain ⟨h1, h2, -, h4⟩ := hh
-  rcases Nat.eq_zero_or_pos ℓ with rfl | hℓpos
-  · exfalso; apply h4
-    rw [Nat.cast_zero, inv_zero, zero_smul]; exact zero_mem _
-  have hℓ0 : (ℓ : ℚ) ≠ 0 := by exact_mod_cast hℓpos.ne'
-  rw [Submodule.mem_localBoxUnits_iff]
-  refine ⟨finiteAdeleEvalAt_mem_localBox v h1, ?_⟩
-
-  set f := Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v with hf
-  have e1 : (((Units.map f.toRingHom.toMonoidHom h)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)
-      = f ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := Units.coe_map_inv _ _
-  have e2 : f ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) =
-      ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹)) * f ((ℓ : ℚ) • ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-    rw [map_smul, ← Algebra.TensorProduct.algebraMap_apply', ← Algebra.smul_def, smul_smul, inv_mul_cancel₀ hℓ0, one_smul]
-  show (((Units.map f.toRingHom.toMonoidHom h)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ _
-  rw [e1, e2]
-  exact tmul_one_mul_mem_localBox v hℓv (finiteAdeleEvalAt_mem_localBox v h2)
-
-theorem localBox_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') (v : HeightOneSpectrum (𝓞 ℚ)) :
-    Submodule.localBox Λ v ≤ Submodule.localBox Λ' v := by
-  unfold Submodule.localBox
-  refine AddSubgroup.closure_mono ?_
-  rintro x ⟨z, hz, c, hc, rfl⟩
-  exact ⟨z, h hz, c, hc, rfl⟩
-
-theorem mul_tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) :
-    x * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span] at hx ⊢
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c' * c, mul_mem hc' hc, ?_⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-  | zero => rw [zero_mul]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [add_mul]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [smul_mul_assoc]; exact Submodule.smul_mem _ _ h₁
-
 theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     {x y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
     x * y ∈ Submodule.localBox Λ v := by
@@ -604,16 +480,6 @@ theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAl
   | add y₁ y₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
   | smul m y₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
 
-theorem one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span]
-  exact Submodule.subset_span ⟨1, hΛ.one_mem, 1, one_mem _, rfl⟩
-
-theorem tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span]
-  exact Submodule.subset_span ⟨z, hz, 1, one_mem _, rfl⟩
-
 end HeckeLocal
 
 set_option autoImplicit false
@@ -628,78 +494,12 @@ variable {a b : ℚ}
 local notation "ℍ𝔸" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "ev" v => Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v
 
-theorem mem_conjByFiniteIdele_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (ℍ𝔸)ˣ) (z : ℍ[ℚ, a, b]) :
-    z ∈ Submodule.conjByFiniteIdele Λ g ↔
-      ((g⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) * (g : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ := by
-  show z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ (Submodule.finiteAdeleBox Λ).map _ ↔ _
-  rw [AddSubgroup.mem_map]
-  constructor
-  · rintro ⟨u, hu, h⟩
-    rw [AddMonoidHom.comp_apply, AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulRight] at h
-    have : ((g⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) * (g : ℍ𝔸) = u := by
-      rw [← h, ← mul_assoc, ← mul_assoc, Units.inv_mul, one_mul, mul_assoc, Units.inv_mul, mul_one]
-    rw [this]; exact hu
-  · intro h
-    refine ⟨_, h, ?_⟩
-    rw [AddMonoidHom.comp_apply, AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulRight]
-    show (g : ℍ𝔸) * (((g⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) * (g : ℍ𝔸)) * ((g⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = _
-    rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
-
-theorem tmul_one_mem_box {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) :
-    z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ Submodule.finiteAdeleBox Λ := by
-  unfold Submodule.finiteAdeleBox
-  refine AddSubgroup.subset_closure ⟨z, hz, 1, fun v => ?_, rfl⟩
-  have e : (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) v = 1 := rfl
-  rw [e]; exact one_mem _
-
-theorem natCast_smul_mem_meetOrder {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) {q : ℕ}
-    {n : (ℍ𝔸)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q) {z : ℍ[ℚ, a, b]} (hz : z ∈ R) :
-    (q : ℤ) • z ∈ CerednikDrinfeld.meetOrder R n := by
-  refine ⟨Submodule.smul_mem _ _ hz, ?_⟩
-  show (q : ℤ) • z ∈ Submodule.conjByFiniteIdele R n
-  rw [mem_conjByFiniteIdele_iff]
-  have e : ((q : ℤ) • z) ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) = (q : ℚ) • (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) := by
-    rw [natCast_zsmul, Nat.cast_smul_eq_nsmul]
-    exact (TensorProduct.smul_tmul' (q : ℕ) z (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)).symm
-  rw [e, mul_smul_comm, ← smul_mul_assoc]
-  exact HeckeLocal.box_mul_mem hR (HeckeLocal.box_mul_mem hR hn.2.1 (tmul_one_mem_box hz)) hn.1
-
-theorem localBox_meetOrder_eq {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) {q : ℕ}
-    {n : (ℍ𝔸)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q) (v : HeightOneSpectrum (𝓞 ℚ))
-    (hqv : algebraMap ℚ (v.adicCompletion ℚ) ((q : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ) :
-    Submodule.localBox (CerednikDrinfeld.meetOrder R n) v = Submodule.localBox R v := by
-  apply le_antisymm (HeckeLocal.localBox_mono inf_le_left v)
-  unfold Submodule.localBox
-  rw [AddSubgroup.closure_le]
-  rintro _ ⟨z, hz, c, hc, rfl⟩
-  have hq0 : (q : ℚ) ≠ 0 := by
-    rintro h
-    have : q = 0 := by exact_mod_cast h
-    subst this
-    exact hn.2.2.2 (by rw [Nat.cast_zero, inv_zero, zero_smul]; exact zero_mem _)
-
-  have e : z ⊗ₜ[ℚ] c = ((q : ℤ) • z) ⊗ₜ[ℚ] (algebraMap ℚ (v.adicCompletion ℚ) ((q : ℚ)⁻¹) * c) := by
-    rw [natCast_zsmul, ← Nat.cast_smul_eq_nsmul ℚ, TensorProduct.smul_tmul, Algebra.smul_def, ← mul_assoc, ← map_mul,
-      mul_inv_cancel₀ hq0, map_one, one_mul]
-  rw [e]
-  exact AddSubgroup.subset_closure ⟨_, natCast_smul_mem_meetOrder hR hn hz, _, mul_mem hqv hc, rfl⟩
-
 def IsSupportedOn (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (β : (ℍ𝔸)ˣ) : Prop :=
   ∀ v ∉ S, (ev v) (β : ℍ𝔸) = 1
-
-theorem IsSupportedOn.inv {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β : (ℍ𝔸)ˣ} (h : IsSupportedOn S β) :
-    IsSupportedOn S β⁻¹ := fun v hv => by
-  have e : (ev v) ((β⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (ev v) (β : ℍ𝔸) = 1 := by rw [← map_mul, Units.inv_mul, map_one]
-  rw [h v hv, mul_one] at e
-  exact e
 
 theorem IsSupportedOn.mul {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β γ : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β)
     (hγ : IsSupportedOn S γ) : IsSupportedOn S (β * γ) := fun v hv => by
   rw [Units.val_mul, map_mul, hβ v hv, hγ v hv, mul_one]
-
-theorem IsSupportedOn.conj {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β) (n : (ℍ𝔸)ˣ) :
-    IsSupportedOn S (n⁻¹ * β * n) := fun v hv => by
-  rw [Units.val_mul, Units.val_mul, map_mul, map_mul, hβ v hv, mul_one, ← map_mul, Units.inv_mul, map_one]
 
 theorem ev_smul (v : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ𝔸) : (ev v) (c • x) = c • (ev v) x := map_smul _ _ _
 
@@ -712,56 +512,6 @@ theorem smul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpec
     rw [e1, smul_mul_assoc, one_mul]
   rw [e]
   exact HeckeLocal.tmul_one_mul_mem_localBox v hc hx
-
-theorem mem_box_iff_of_isSupportedOn {X Y : Submodule ℤ ℍ[ℚ, a, b]} (hX : QuaternionAlgebra.IsOrder X)
-    (hY : QuaternionAlgebra.IsOrder Y) (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hXY : ∀ v ∈ S, Submodule.localBox X v = Submodule.localBox Y v)
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β) (c : ℚ)
-    (hc : ∀ v ∉ S, algebraMap ℚ (v.adicCompletion ℚ) c ∈ v.adicCompletionIntegers ℚ) :
-    c • (β : ℍ𝔸) ∈ Submodule.finiteAdeleBox X ↔ c • (β : ℍ𝔸) ∈ Submodule.finiteAdeleBox Y := by
-  rw [Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox X hX.fg hX.spanTop,
-    Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox Y hY.fg hY.spanTop]
-  refine forall_congr' fun v => ?_
-  by_cases hv : v ∈ S
-  · rw [hXY v hv]
-  · rw [ev_smul, hβ v hv]
-    exact ⟨fun _ => smul_mem_localBox v (hc v hv) (HeckeLocal.one_mem_localBox hY v),
-      fun _ => smul_mem_localBox v (hc v hv) (HeckeLocal.one_mem_localBox hX v)⟩
-
-theorem mem_primeHeckeSet_iff_of_isSupportedOn {X Y : Submodule ℤ ℍ[ℚ, a, b]} (hX : QuaternionAlgebra.IsOrder X)
-    (hY : QuaternionAlgebra.IsOrder Y) {ℓ : ℕ} (hℓ : ℓ ≠ 0)
-    (hXY : ∀ v ∈ Nat.placesOf ℓ, Submodule.localBox X v = Submodule.localBox Y v)
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn (Nat.placesOf ℓ) β) :
-    β ∈ QuaternionAlgebra.primeHeckeSet X ℓ ↔ β ∈ QuaternionAlgebra.primeHeckeSet Y ℓ := by
-  have h1 : ∀ v ∉ Nat.placesOf ℓ, algebraMap ℚ (v.adicCompletion ℚ) (1 : ℚ) ∈ v.adicCompletionIntegers ℚ :=
-    fun v _ => by rw [map_one]; exact one_mem _
-  have hℓi : ∀ v ∉ Nat.placesOf ℓ, algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ :=
-    fun v hv => Nat.inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf hℓ hv
-  have hℓ' : ∀ v ∉ Nat.placesOf ℓ, algebraMap ℚ (v.adicCompletion ℚ) (ℓ : ℚ) ∈ v.adicCompletionIntegers ℚ :=
-    fun v _ => by rw [map_natCast]; exact natCast_mem _ ℓ
-  have A := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ 1 h1
-  have B := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ.inv (ℓ : ℚ) hℓ'
-  have C := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ.inv 1 h1
-  have D := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ ((ℓ : ℚ)⁻¹) hℓi
-  simp only [one_smul] at A C
-  simp only [QuaternionAlgebra.primeHeckeSet, Set.mem_setOf_eq]
-  rw [A, B, C, D]
-
-theorem mem_finiteIdeleStabilizer_iff_of_isSupportedOn {X Y : Submodule ℤ ℍ[ℚ, a, b]} (hX : QuaternionAlgebra.IsOrder X)
-    (hY : QuaternionAlgebra.IsOrder Y) (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hXY : ∀ v ∈ S, Submodule.localBox X v = Submodule.localBox Y v)
-    {u : (ℍ𝔸)ˣ} (hu : IsSupportedOn S u) :
-    u ∈ Submodule.finiteIdeleStabilizer X ↔ u ∈ Submodule.finiteIdeleStabilizer Y := by
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits X hX,
-    QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits Y hY]
-  refine forall_congr' fun v => ?_
-  by_cases hv : v ∈ S
-  · simp only [Submodule.mem_localBoxUnits_iff, hXY v hv]
-  · have e : Units.map (ev v).toRingHom.toMonoidHom u = 1 := Units.ext (hu v hv)
-    rw [e]
-    simp only [Submodule.mem_localBoxUnits_iff, Units.val_one, inv_one]
-    exact ⟨fun _ => ⟨HeckeLocal.one_mem_localBox hY v, HeckeLocal.one_mem_localBox hY v⟩,
-      fun _ => ⟨HeckeLocal.one_mem_localBox hX v, HeckeLocal.one_mem_localBox hX v⟩⟩
 
 theorem mem_box_conjByFiniteIdele_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (n : (ℍ𝔸)ˣ) (x : ℍ𝔸) :
     x ∈ Submodule.finiteAdeleBox (Submodule.conjByFiniteIdele R n) ↔
@@ -778,143 +528,6 @@ theorem mem_box_conjByFiniteIdele_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : Q
     rw [AddMonoidHom.comp_apply, AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulRight]
     show (n : ℍ𝔸) * (((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * x * (n : ℍ𝔸)) * ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = x
     rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
-
-theorem mem_finiteIdeleStabilizer_conjByFiniteIdele_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R)
-    (n : (ℍ𝔸)ˣ) (hRn : QuaternionAlgebra.IsOrder (Submodule.conjByFiniteIdele R n)) (u : (ℍ𝔸)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer (Submodule.conjByFiniteIdele R n) ↔
-      n⁻¹ * u * n ∈ Submodule.finiteIdeleStabilizer R := by
-  rw [HeckeLocal.mem_stabilizer_iff hRn, HeckeLocal.mem_stabilizer_iff hR, mem_box_conjByFiniteIdele_iff hR,
-    mem_box_conjByFiniteIdele_iff hR]
-  simp only [Units.val_mul, mul_inv_rev, inv_inv, mul_assoc]
-
-theorem conj_mem_localBox_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (v : HeightOneSpectrum (𝓞 ℚ))
-    {m : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ} (hm : m ∈ Submodule.localBoxUnits R v)
-    (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
-    ((m⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * x * m ∈ Submodule.localBox R v ↔
-      x ∈ Submodule.localBox R v := by
-  rw [Submodule.mem_localBoxUnits_iff] at hm
-  constructor
-  · intro h
-    have := HeckeLocal.localBox_mul_mem hR v (HeckeLocal.localBox_mul_mem hR v hm.1 h) hm.2
-    rwa [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one] at this
-  · intro h
-    exact HeckeLocal.localBox_mul_mem hR v (HeckeLocal.localBox_mul_mem hR v hm.2 h) hm.1
-
-theorem unitsMap_mem_localBoxUnits_of_mem_primeHeckeSet {R : Submodule ℤ ℍ[ℚ, a, b]} {q : ℕ} (hq : q ≠ 0) {n : (ℍ𝔸)ˣ}
-    (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q) {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∉ Nat.placesOf q) :
-    Units.map (ev v).toRingHom.toMonoidHom n ∈ Submodule.localBoxUnits R v :=
-  HeckeLocal.map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet q hn v
-    (Nat.inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf hq hv)
-
-theorem smul_conj_mem_box_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) {q : ℕ} (hq : q ≠ 0)
-    {n : (ℍ𝔸)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q)
-    (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (hS : Disjoint S (Nat.placesOf q))
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β) (c : ℚ) :
-    c • (((n⁻¹ * β * n : (ℍ𝔸)ˣ)) : ℍ𝔸) ∈ Submodule.finiteAdeleBox R ↔ c • (β : ℍ𝔸) ∈ Submodule.finiteAdeleBox R := by
-  rw [Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox R hR.fg hR.spanTop,
-    Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox R hR.fg hR.spanTop]
-  refine forall_congr' fun v => ?_
-  by_cases hv : v ∈ Nat.placesOf q
-  ·
-    have hvS : v ∉ S := fun h => Finset.disjoint_left.mp hS h hv
-    rw [ev_smul, ev_smul, Units.val_mul, Units.val_mul, map_mul, map_mul, hβ v hvS, mul_one, ← map_mul, Units.inv_mul,
-      map_one]
-  ·
-    have hu := unitsMap_mem_localBoxUnits_of_mem_primeHeckeSet hq hn hv
-    rw [ev_smul, ev_smul, Units.val_mul, Units.val_mul, map_mul, map_mul, ← smul_mul_assoc, ← mul_smul_comm]
-    have e1 : (ev v) ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) =
-        (((Units.map (ev v).toRingHom.toMonoidHom n)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-          ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := (Units.coe_map_inv _ _).symm
-    have e2 : (ev v) (n : ℍ𝔸) = ((Units.map (ev v).toRingHom.toMonoidHom n : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-          ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := rfl
-    rw [e1, e2]
-    exact conj_mem_localBox_iff hR v hu _
-
-theorem conj_mem_primeHeckeSet_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) {q ℓ : ℕ} (hq : q ≠ 0)
-    (hℓ : ℓ ≠ 0) (hcop : ℓ.Coprime q) {n : (ℍ𝔸)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q)
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn (Nat.placesOf ℓ) β) :
-    n⁻¹ * β * n ∈ QuaternionAlgebra.primeHeckeSet R ℓ ↔ β ∈ QuaternionAlgebra.primeHeckeSet R ℓ := by
-  have hS := Nat.disjoint_placesOf_of_coprime hℓ hq hcop
-  have A := smul_conj_mem_box_iff hR hq hn _ hS hβ 1
-  have B := smul_conj_mem_box_iff hR hq hn _ hS hβ.inv (ℓ : ℚ)
-  have C := smul_conj_mem_box_iff hR hq hn _ hS hβ.inv 1
-  have D := smul_conj_mem_box_iff hR hq hn _ hS hβ ((ℓ : ℚ)⁻¹)
-  simp only [one_smul] at A C
-  have einv : (n⁻¹ * β * n)⁻¹ = n⁻¹ * β⁻¹ * n := by rw [mul_inv_rev, mul_inv_rev, inv_inv, mul_assoc]
-  simp only [QuaternionAlgebra.primeHeckeSet, Set.mem_setOf_eq, einv]
-  rw [A, B, C, D]
-
-theorem conj_mem_localBoxUnits_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (v : HeightOneSpectrum (𝓞 ℚ))
-    {m : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ} (hm : m ∈ Submodule.localBoxUnits R v)
-    (x : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-    m⁻¹ * x * m ∈ Submodule.localBoxUnits R v ↔ x ∈ Submodule.localBoxUnits R v := by
-  have hm2 := hm
-  rw [Submodule.mem_localBoxUnits_iff] at hm2
-  simp only [Submodule.mem_localBoxUnits_iff, SetLike.mem_coe, mul_inv_rev, inv_inv, Units.val_mul, ← mul_assoc]
-  rw [conj_mem_localBox_iff hR v hm]
-
-  have e2 : ((m⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) *
-      ((x⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * m ∈ Submodule.localBox R v ↔
-      ((x⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox R v :=
-    conj_mem_localBox_iff hR v hm _
-  try simp only [SetLike.mem_coe] at e2
-  rw [e2]
-
-theorem conj_mem_finiteIdeleStabilizer_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) {q : ℕ} (hq : q ≠ 0)
-    {n : (ℍ𝔸)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q)
-    (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (hS : Disjoint S (Nat.placesOf q)) {w : (ℍ𝔸)ˣ} (hw : IsSupportedOn S w) :
-    n⁻¹ * w * n ∈ Submodule.finiteIdeleStabilizer R ↔ w ∈ Submodule.finiteIdeleStabilizer R := by
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits R hR,
-    QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits R hR]
-  refine forall_congr' fun v => ?_
-  rw [map_mul, map_mul, map_inv]
-  by_cases hv : v ∈ Nat.placesOf q
-  · have hvS : v ∉ S := fun h => Finset.disjoint_left.mp hS h hv
-    have e : Units.map (ev v).toRingHom.toMonoidHom w = 1 := Units.ext (hw v hvS)
-    rw [e, mul_one, inv_mul_cancel]
-  · exact conj_mem_localBoxUnits_iff hR v (unitsMap_mem_localBoxUnits_of_mem_primeHeckeSet hq hn hv) _
-
-theorem one_mem_localBoxUnits {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) ∈ Submodule.localBoxUnits Λ v := by
-  rw [Submodule.mem_localBoxUnits_iff]
-  exact ⟨HeckeLocal.one_mem_localBox hΛ v, by simpa using HeckeLocal.one_mem_localBox hΛ v⟩
-
-theorem exists_isSupportedOn_mul_eq {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {ℓ : ℕ} (hℓ : ℓ ≠ 0) {h : (ℍ𝔸)ˣ} (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    ∃ β u : (ℍ𝔸)ˣ, u ∈ Submodule.finiteIdeleStabilizer Λ ∧ h = β * u ∧ IsSupportedOn (Nat.placesOf ℓ) β := by
-  obtain ⟨β, h1, h2⟩ := Submodule.exists_units_finiteAdeleEvalAt_eq (D := ℍ[ℚ, a, b]) (Nat.placesOf ℓ)
-    (fun v => Units.map (ev v).toRingHom.toMonoidHom h)
-  refine ⟨β, β⁻¹ * h, ?_, by rw [mul_inv_cancel_left], h2⟩
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits Λ hΛ]
-  intro v
-  rw [map_mul, map_inv]
-  by_cases hv : v ∈ Nat.placesOf ℓ
-  · have : Units.map (ev v).toRingHom.toMonoidHom β = Units.map (ev v).toRingHom.toMonoidHom h := Units.ext (h1 v hv)
-    rw [this, inv_mul_cancel]
-    exact one_mem_localBoxUnits hΛ v
-  · have : Units.map (ev v).toRingHom.toMonoidHom β = 1 := Units.ext (h2 v hv)
-    rw [this, inv_one, one_mul]
-    exact HeckeLocal.map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet ℓ hh v
-      (Nat.inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf hℓ hv)
-
-theorem exists_rep {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) {ℓ : ℕ} (hℓ : ℓ ≠ 0) :
-    ∃ r : ((ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) → (ℍ𝔸)ˣ,
-      ∀ c, (∃ h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ, (h : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c) →
-        r c ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ ∧ (r c : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c ∧
-          IsSupportedOn (Nat.placesOf ℓ) (r c) := by
-  classical
-  have key : ∀ c : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ,
-      (∃ h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ, (h : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c) →
-      ∃ β : (ℍ𝔸)ˣ, β ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ ∧ (β : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c ∧
-        IsSupportedOn (Nat.placesOf ℓ) β := by
-    rintro c ⟨h, hhT, rfl⟩
-    obtain ⟨β, u, hu, rfl, hβ⟩ := exists_isSupportedOn_mul_eq hΛ hℓ hhT
-    refine ⟨β, ?_, (QuotientGroup.mk_mul_of_mem β hu).symm, hβ⟩
-    have := HeckeLocal.mul_mem_primeHeckeSet_of_mem_stabilizer' hΛ ℓ (inv_mem hu) hhT
-    rwa [mul_inv_cancel_right] at this
-  refine ⟨fun c => if hc : _ then (key c hc).choose else 1, fun c hc => ?_⟩
-  simp only [dif_pos hc]
-  exact (key c hc).choose_spec
 
 end GOODEQ
 
@@ -1027,11 +640,6 @@ theorem mem_primeHeckeSet_meetOrder (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : Q
         (ℓ : ℚ) • ((m⁻¹ * h⁻¹ * m : (ℍ𝔸)ˣ) : ℍ𝔸) := by
       rw [mul_smul_comm, smul_mul_assoc, Units.val_mul, Units.val_mul]
     rw [e]; exact hhm'
-
-theorem mul_mem_primeHeckeSet_left {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (ℓ : ℕ)
-    {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    u * h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ :=
-  HeckeLocal.mul_mem_primeHeckeSet_of_mem_stabilizer hΛ ℓ hu hh
 
 theorem mul_mem_primeHeckeSet_right {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (ℓ : ℕ)
     {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
@@ -1249,13 +857,6 @@ theorem comp_apply_eq_nsmul {φ : A →+ B} {ψ : B →+ A} {ℓ : ℕ}
   have := DFunLike.congr_fun h a
   rwa [AddMonoidHom.comp_apply, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply] at this
 
-theorem eq_zero_of_map_eq_zero_of_coprime {φ : A →+ B} {ψ : B →+ A} {ℓ : ℕ}
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) {a : A} (hcop : (addOrderOf a).Coprime ℓ)
-    (ha : φ a = 0) : a = 0 := by
-  have hℓa : ℓ • a = 0 := by rw [← comp_apply_eq_nsmul h, ha, map_zero]
-  have hdvd : addOrderOf a ∣ ℓ := addOrderOf_dvd_of_nsmul_eq_zero hℓa
-  exact AddMonoid.addOrderOf_eq_one_iff.mp (Nat.Coprime.eq_one_of_dvd hcop hdvd)
-
 theorem addOrderOf_map_eq {φ : A →+ B} {ψ : B →+ A} {ℓ : ℕ}
     (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (g : A) (hcop : (addOrderOf g).Coprime ℓ) :
     addOrderOf (φ g) = addOrderOf g := by
@@ -1296,30 +897,6 @@ theorem map_map_zmultiples_eq {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ}
   rw [AddMonoidHom.map_zmultiples, AddMonoidHom.map_zmultiples, comp_apply_eq_nsmul h,
     zmultiples_nsmul_eq_of_coprime g hg hN]
 
-theorem ker_inf_zmultiples_eq_bot {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ}
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (g : A) (hg : addOrderOf g = N) (hN : N.Coprime ℓ) :
-    φ.ker ⊓ AddSubgroup.zmultiples g = ⊥ := by
-  rw [eq_bot_iff]
-  intro a ha
-  rw [AddSubgroup.mem_inf] at ha
-  rw [AddSubgroup.mem_bot]
-  have hdvd : addOrderOf a ∣ N := hg ▸ addOrderOf_dvd_of_mem_zmultiples ha.2
-  exact eq_zero_of_map_eq_zero_of_coprime h (Nat.Coprime.coprime_dvd_left hdvd hN) ha.1
-
-theorem injOn_zmultiples {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ}
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (g : A) (hg : addOrderOf g = N) (hN : N.Coprime ℓ) :
-    Set.InjOn φ (AddSubgroup.zmultiples g : Set A) := by
-  intro x hx y hy hxy
-  have hsub : x - y ∈ AddSubgroup.zmultiples g := AddSubgroup.sub_mem _ hx hy
-  have h0 : φ (x - y) = 0 := by rw [map_sub, hxy, sub_self]
-  have hdvd : addOrderOf (x - y) ∣ N := hg ▸ addOrderOf_dvd_of_mem_zmultiples hsub
-  exact sub_eq_zero.mp (eq_zero_of_map_eq_zero_of_coprime h (Nat.Coprime.coprime_dvd_left hdvd hN) h0)
-
-theorem natCard_map_zmultiples {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ}
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (g : A) (hg : addOrderOf g = N) (hN : N.Coprime ℓ) :
-    Nat.card ((AddSubgroup.zmultiples g).map φ) = N := by
-  rw [AddMonoidHom.map_zmultiples, Nat.card_zmultiples, addOrderOf_map_eq_of_eq h g hg hN]
-
 theorem exists_generator_map {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ}
     (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (hN : N.Coprime ℓ) {C : AddSubgroup A}
     (hC : ∃ g : A, addOrderOf g = N ∧ AddSubgroup.zmultiples g = C) :
@@ -1351,44 +928,6 @@ def levelEquiv (φ : A →+ B) (ψ : B →+ A) (ℓ N : ℕ)
         ∃ g' : B, addOrderOf g' = N ∧ AddSubgroup.zmultiples g' = C'}) : AddSubgroup B) = C.1.map φ :=
   rfl
 
-theorem comp_eq_one_nsmul_id_of_addEquiv (e : A ≃+ B) :
-    (e.symm : B →+ A).comp (e : A →+ B) = 1 • AddMonoidHom.id A := by
-  ext a
-  simp
-
-theorem exists_generator_map_addEquiv (e : A ≃+ B) {N : ℕ} {C : AddSubgroup A}
-    (hC : ∃ g : A, addOrderOf g = N ∧ AddSubgroup.zmultiples g = C) :
-    ∃ g' : B, addOrderOf g' = N ∧ AddSubgroup.zmultiples g' = C.map (e : A →+ B) :=
-  exists_generator_map (comp_eq_one_nsmul_id_of_addEquiv e) (Nat.coprime_one_right N) hC
-
-variable {C : Type*} [AddCommGroup C] in
-
-theorem comp_comp_eq_mul_nsmul_id {φ : A →+ B} {ψ : B →+ A} {ℓ : ℕ} {χ : B →+ C} {χ' : C →+ B} {m : ℕ}
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (h' : χ'.comp χ = m • AddMonoidHom.id B) :
-    (ψ.comp χ').comp (χ.comp φ) = (m * ℓ) • AddMonoidHom.id A := by
-  ext a
-  simp only [AddMonoidHom.comp_apply, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply]
-  rw [comp_apply_eq_nsmul h', map_nsmul, comp_apply_eq_nsmul h, ← mul_nsmul']
-
-theorem map_comp_eq {C' : Type*} [AddCommGroup C'] (φ : A →+ B) (χ : B →+ C') (H : AddSubgroup A) :
-    H.map (χ.comp φ) = (H.map φ).map χ :=
-  (AddSubgroup.map_map H χ φ).symm
-
-theorem comap_map_eq_sup_ker (φ : A →+ B) (H : AddSubgroup A) :
-    (H.map φ).comap φ = H ⊔ φ.ker :=
-  AddSubgroup.comap_map_eq φ H
-
-theorem ker_comp_eq_sup_of_ker_eq_map {C' : Type*} [AddCommGroup C'] (φ : A →+ B) (χ : B →+ C')
-    (H : AddSubgroup A) (hχ : χ.ker = H.map φ) :
-    (χ.comp φ).ker = H ⊔ φ.ker := by
-  rw [← AddMonoidHom.comap_ker, hχ, comap_map_eq_sup_ker]
-
-theorem disjoint_zmultiples_ker {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ}
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (g : A) (hg : addOrderOf g = N) (hN : N.Coprime ℓ) :
-    Disjoint (AddSubgroup.zmultiples g) φ.ker := by
-  rw [disjoint_iff, inf_comm]
-  exact ker_inf_zmultiples_eq_bot h g hg hN
-
 theorem isAddCyclic_and_natCard_iff (H : AddSubgroup A) (N : ℕ) :
     (IsAddCyclic H ∧ Nat.card H = N) ↔ ∃ g : A, addOrderOf g = N ∧ AddSubgroup.zmultiples g = H := by
   constructor
@@ -1405,83 +944,6 @@ theorem isAddCyclic_map_and_natCard_map {φ : A →+ B} {ψ : B →+ A} {ℓ N :
     IsAddCyclic (C.map φ) ∧ Nat.card (C.map φ) = N :=
   (isAddCyclic_and_natCard_iff _ _).mpr
     (exists_generator_map h hN ((isAddCyclic_and_natCard_iff _ _).mp hC))
-
-theorem map_map_eq_of_isAddCyclic {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ}
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (hN : N.Coprime ℓ) {C : AddSubgroup A}
-    (hC : IsAddCyclic C ∧ Nat.card C = N) :
-    (C.map φ).map ψ = C :=
-  map_map_eq_of_exists_generator h hN ((isAddCyclic_and_natCard_iff _ _).mp hC)
-
-theorem map_le_iff_forall_mem (φ : A →+ B) (Cx : AddSubgroup A) (Cy : AddSubgroup B) :
-    Cx.map φ ≤ Cy ↔ ∀ T ∈ Cx, φ T ∈ Cy := by
-  rw [AddSubgroup.map_le_iff_le_comap]
-  rfl
-
-theorem map_eq_of_forall_mem {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ} [NeZero N]
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (hN : N.Coprime ℓ)
-    {Cx : AddSubgroup A} (hCx : IsAddCyclic Cx ∧ Nat.card Cx = N)
-    {Cy : AddSubgroup B} (hCy : IsAddCyclic Cy ∧ Nat.card Cy = N)
-    (hle : ∀ T ∈ Cx, φ T ∈ Cy) : Cx.map φ = Cy := by
-  haveI : Finite Cy := Nat.finite_of_card_ne_zero (by rw [hCy.2]; exact NeZero.ne N)
-  exact AddSubgroup.eq_of_le_of_card_ge ((map_le_iff_forall_mem φ Cx Cy).mpr hle)
-    (by rw [hCy.2, (isAddCyclic_map_and_natCard_map h hN hCx).2])
-
-theorem forall_mem_of_forall_mem_dual {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ} [NeZero N]
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (hN : N.Coprime ℓ)
-    {Cx : AddSubgroup A} (hCx : IsAddCyclic Cx ∧ Nat.card Cx = N)
-    {Cy : AddSubgroup B} (hCy : IsAddCyclic Cy ∧ Nat.card Cy = N)
-    (hle : ∀ T ∈ Cx, φ T ∈ Cy) : ∀ T ∈ Cy, ψ T ∈ Cx := by
-  have heq := map_eq_of_forall_mem h hN hCx hCy hle
-  intro T hT
-  rw [← heq, AddSubgroup.mem_map] at hT
-  obtain ⟨S, hS, rfl⟩ := hT
-  rw [comp_apply_eq_nsmul h]
-  exact Cx.nsmul_mem hS ℓ
-
-theorem forall_mem_iff_forall_mem_dual {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ} [NeZero N]
-    (h1 : ψ.comp φ = ℓ • AddMonoidHom.id A) (h2 : φ.comp ψ = ℓ • AddMonoidHom.id B) (hN : N.Coprime ℓ)
-    {Cx : AddSubgroup A} (hCx : IsAddCyclic Cx ∧ Nat.card Cx = N)
-    {Cy : AddSubgroup B} (hCy : IsAddCyclic Cy ∧ Nat.card Cy = N) :
-    (∀ T ∈ Cx, φ T ∈ Cy) ↔ ∀ T ∈ Cy, ψ T ∈ Cx :=
-  ⟨forall_mem_of_forall_mem_dual h1 hN hCx hCy, forall_mem_of_forall_mem_dual h2 hN hCy hCx⟩
-
-theorem forall_mem_iff_map_eq {φ : A →+ B} {ψ : B →+ A} {ℓ N : ℕ} [NeZero N]
-    (h : ψ.comp φ = ℓ • AddMonoidHom.id A) (hN : N.Coprime ℓ)
-    {Cx : AddSubgroup A} (hCx : IsAddCyclic Cx ∧ Nat.card Cx = N)
-    {Cy : AddSubgroup B} (hCy : IsAddCyclic Cy ∧ Nat.card Cy = N) :
-    (∀ T ∈ Cx, φ T ∈ Cy) ↔ Cx.map φ = Cy :=
-  ⟨map_eq_of_forall_mem h hN hCx hCy, fun heq => (map_le_iff_forall_mem φ Cx Cy).mp heq.le⟩
-
-theorem inf_eq_bot_of_natCard_coprime {N ℓ : ℕ} [NeZero N] [NeZero ℓ] (hN : N.Coprime ℓ)
-    {C D : AddSubgroup A} (hC : Nat.card C = N) (hD : Nat.card D = ℓ) : C ⊓ D = ⊥ := by
-  haveI : Finite C := Nat.finite_of_card_ne_zero (by rw [hC]; exact NeZero.ne N)
-  haveI : Finite D := Nat.finite_of_card_ne_zero (by rw [hD]; exact NeZero.ne ℓ)
-  exact AddSubgroup.inf_eq_bot_of_coprime (by rw [hC, hD]; exact hN)
-
-theorem dualPair_forall_mem_iff_dualPair_map_eq {ℓ N : ℕ} [NeZero N] (hN : N.Coprime ℓ)
-    (S : Set (A →+ B)) (S' : Set (B →+ A))
-    {Cx : AddSubgroup A} (hCx : IsAddCyclic Cx ∧ Nat.card Cx = N)
-    {Cy : AddSubgroup B} (hCy : IsAddCyclic Cy ∧ Nat.card Cy = N) (D : AddSubgroup A) :
-    (∃ φ ∈ S, ∃ φ' ∈ S', φ.ker = D ∧ φ'.comp φ = ℓ • AddMonoidHom.id A ∧ φ.comp φ' = ℓ • AddMonoidHom.id B ∧
-        ∀ T ∈ Cx, φ T ∈ Cy) ↔
-      ∃ φ ∈ S, ∃ φ' ∈ S', φ.ker = D ∧ φ'.comp φ = ℓ • AddMonoidHom.id A ∧ φ.comp φ' = ℓ • AddMonoidHom.id B ∧
-        Cx.map φ = Cy := by
-  constructor
-  · rintro ⟨φ, hφ, φ', hφ', hker, h1, h2, hle⟩
-    exact ⟨φ, hφ, φ', hφ', hker, h1, h2, map_eq_of_forall_mem h1 hN hCx hCy hle⟩
-  · rintro ⟨φ, hφ, φ', hφ', hker, h1, h2, heq⟩
-    exact ⟨φ, hφ, φ', hφ', hker, h1, h2, (map_le_iff_forall_mem φ Cx Cy).mp heq.le⟩
-
-theorem natCard_dualPair_forall_mem_eq_natCard_dualPair_map_eq {ℓ N : ℕ} [NeZero N] (hN : N.Coprime ℓ)
-    (S : Set (A →+ B)) (S' : Set (B →+ A)) (P : AddSubgroup A → Prop)
-    {Cx : AddSubgroup A} (hCx : IsAddCyclic Cx ∧ Nat.card Cx = N)
-    {Cy : AddSubgroup B} (hCy : IsAddCyclic Cy ∧ Nat.card Cy = N) :
-    Nat.card {D : AddSubgroup A // P D ∧ ∃ φ ∈ S, ∃ φ' ∈ S', φ.ker = D ∧
-        φ'.comp φ = ℓ • AddMonoidHom.id A ∧ φ.comp φ' = ℓ • AddMonoidHom.id B ∧ ∀ T ∈ Cx, φ T ∈ Cy} =
-      Nat.card {D : AddSubgroup A // P D ∧ ∃ φ ∈ S, ∃ φ' ∈ S', φ.ker = D ∧
-        φ'.comp φ = ℓ • AddMonoidHom.id A ∧ φ.comp φ' = ℓ • AddMonoidHom.id B ∧ Cx.map φ = Cy} :=
-  Nat.card_congr (Equiv.subtypeEquivRight fun D =>
-    and_congr_right fun _ => dualPair_forall_mem_iff_dualPair_map_eq hN S S' hCx hCy D)
 
 end CerednikDrinfeld.LevelTransport
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.HeckeLevel P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld.LevelTransport"
@@ -1516,42 +978,11 @@ section Generic
 
 variable (W : WeierstrassCurve F)
 
-def Good (B : Set k) (P : Pt k W) : Prop :=
-  ∃ (x y : k) (h : (W.baseChange k).toAffine.Nonsingular x y), P = .some x y h ∧ x ∉ B
-
 omit [DecidableEq k] in
 theorem exists_some_of_eq {Q : Pt k W} {x₁ y₁ : k} {h₁ : (W.baseChange k).toAffine.Nonsingular x₁ y₁}
     (hQ : Q = .some x₁ y₁ h₁) {x₂ y₂ : k} (hx : x₁ = x₂) (hy : y₁ = y₂) :
     ∃ h₂, Q = .some x₂ y₂ h₂ := by
   subst hx hy; exact ⟨h₁, hQ⟩
-
-omit [DecidableEq k] in
-theorem finite_setOf_equation (x : k) :
-    {y : k | (W.baseChange k).toAffine.Equation x y}.Finite := by
-  have hne : ((W.baseChange k).toAffine.polynomial.map (evalRingHom x)) ≠ 0 :=
-    (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
-  refine (Polynomial.finite_setOf_isRoot hne).subset ?_
-  intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
-  exact hy
-
-omit [DecidableEq k] in
-theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B P}.Finite := by
-  have hfin : (insert (0 : Pt k W) (⋃ x ∈ B, ⋃ y ∈ {y : k | (W.baseChange k).toAffine.Equation x y},
-      {P : Pt k W | ∃ h : (W.baseChange k).toAffine.Nonsingular x y, P = .some x y h})).Finite := by
-    refine Set.Finite.insert _ (Set.Finite.biUnion hB fun x _ => ?_)
-    refine Set.Finite.biUnion (finite_setOf_equation (k := k) W x) fun y _ => ?_
-    refine Set.Subsingleton.finite ?_
-    rintro P ⟨h1, rfl⟩ Q ⟨h2, rfl⟩
-    rfl
-  refine hfin.subset ?_
-  intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
-  rcases P with _ | ⟨x, y, h⟩
-  · exact Set.mem_insert _ _
-  · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
-    exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 omit [DecidableEq k] in
 
@@ -1577,15 +1008,6 @@ end Generic
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.HeckeLevel P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld.LevelTransport"
 
 variable {W₁ W₂ : WeierstrassCurve F}
-
-theorem finite_ker {α : Pt k W₁ →+ Pt k W₂} (hα : IsRationallyRepresented k W₁ W₂ α) :
-    {P | α P = 0}.Finite := by
-  obtain ⟨nX, dX, nY, dY, B, hB, hrep⟩ := hα
-  refine (finite_not_good W₁ hB).subset ?_
-  rintro P (hP : α P = 0) ⟨x, y, h, rfl, hx⟩
-  obtain ⟨-, -, h', hP'⟩ := hrep x y h hx
-  rw [hP'] at hP
-  exact absurd hP (by rintro ⟨⟩)
 
 theorem neg_mem_rationalHomSet {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) :
     -α ∈ rationalHomSet k W₁ W₂ := by
@@ -1626,17 +1048,6 @@ theorem nsmul_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsEllip
     {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (c : ℕ) :
     c • α ∈ rationalHomSet k W₁ W₂ := by
   rw [← natCast_zsmul]; exact zsmul_mem_rationalHomSet hα c
-
-theorem mem_rationalHomSet_of_mem_end [IsAlgClosed k] {W : WeierstrassCurve F} [W.IsElliptic]
-    {φ : AddMonoid.End (Pt k W)} (hφ : φ ∈ rationalEndSubring k W) :
-    (φ : Pt k W →+ Pt k W) ∈ rationalHomSet k W W := by
-  induction hφ using Subring.closure_induction with
-  | mem x hx => exact hx
-  | zero => exact zero_mem_rationalHomSet k W W
-  | one => exact id_mem_rationalHomSet k W
-  | add x y _ _ hx hy => exact add_mem_rationalHomSet k W W hx hy
-  | neg x _ hx => exact neg_mem_rationalHomSet hx
-  | mul x y _ _ hx hy => exact comp_mem_rationalHomSet k W W W hy hx
 
 theorem eq_zero_of_finite_range [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
     {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (hfin : (Set.range α).Finite) :
@@ -1742,16 +1153,6 @@ theorem mem_units_smul_iff (e : (ℍ[ℚ, a, b])ˣ) (I : Submodule ℤ ℍ[ℚ, 
   · intro h
     exact ⟨_, h, by rw [← mul_assoc, Units.mul_inv, one_mul]⟩
 
-theorem units_smul_le_iff (e : (ℍ[ℚ, a, b])ˣ) (I J : Submodule ℤ ℍ[ℚ, a, b]) :
-    e • I ≤ J ↔ I ≤ e⁻¹ • J := by
-  constructor
-  · intro h z hz
-    rw [mem_units_smul_iff, inv_inv]
-    exact h ((mem_units_smul_iff e I _).mpr (by rwa [← mul_assoc, Units.inv_mul, one_mul]))
-  · intro h z hz
-    have := h ((mem_units_smul_iff e I z).mp hz)
-    rwa [mem_units_smul_iff, inv_inv, ← mul_assoc, Units.mul_inv, one_mul] at this
-
 end Quaternion
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.HeckeLevel P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld.LevelTransport"
 
@@ -1853,8 +1254,6 @@ def homGrp (W X₀ : WeierstrassCurve κ) [W.IsElliptic] [X₀.IsElliptic] : Add
   neg_mem' ha := neg_mem_rationalHomSet ha
 
 variable {X₀ W : WeierstrassCurve κ} [X₀.IsElliptic] [W.IsElliptic]
-
-theorem mem_homGrp {ρ : Pt κ W →+ Pt κ X₀} : ρ ∈ homGrp W X₀ ↔ ρ ∈ rationalHomSet κ W X₀ := Iff.rfl
 
 theorem closure_rationalHomSet : AddSubgroup.closure (rationalHomSet κ W X₀) = homGrp W X₀ :=
   le_antisymm ((AddSubgroup.closure_le _).mpr fun _ h => h) fun _ h => AddSubgroup.subset_closure h
@@ -1968,8 +1367,6 @@ def ann (X₀ : WeierstrassCurve κ) [X₀.IsElliptic] (U : AddSubgroup (Pt κ W
 
 theorem mem_ann {U : AddSubgroup (Pt κ W)} {ρ : Pt κ W →+ Pt κ X₀} :
     ρ ∈ ann X₀ U ↔ ρ ∈ rationalHomSet κ W X₀ ∧ U ≤ ρ.ker := Iff.rfl
-
-theorem ann_le_homGrp (U : AddSubgroup (Pt κ W)) : ann X₀ U ≤ homGrp W X₀ := fun _ h => h.1
 
 theorem closure_ann (U : AddSubgroup (Pt κ W)) :
     AddSubgroup.closure {ρ | ρ ∈ rationalHomSet κ W X₀ ∧ U ≤ ρ.ker} = ann X₀ U :=
@@ -2134,80 +1531,6 @@ private theorem exists_eq_some {W : WeierstrassCurve k}
     ∃ h'', P = .some u' v' h'' := by
   subst hu hv
   exact ⟨h₀, hP⟩
-
-theorem addEquiv_mem_rationalHomSet (W : WeierstrassCurve k) (γ : VariableChange k)
-    (e : W.toAffine.Point ≃+ (γ • W).toAffine.Point)
-    (he : ∀ (x y : k) (h : W.toAffine.Nonsingular x y),
-      ∃ h' : (γ • W).toAffine.Nonsingular ((↑γ.u⁻¹ : k) ^ 2 * (x - γ.r))
-        ((↑γ.u⁻¹ : k) ^ 3 * (y - γ.s * x + (γ.s * γ.r - γ.t))),
-        e (.some x y h) = .some ((↑γ.u⁻¹ : k) ^ 2 * (x - γ.r))
-          ((↑γ.u⁻¹ : k) ^ 3 * (y - γ.s * x + (γ.s * γ.r - γ.t))) h') :
-    (e.toAddMonoidHom : (W.baseChange k).toAffine.Point →+ ((γ • W).baseChange k).toAffine.Point) ∈
-      rationalHomSet k W (γ • W) := by
-  right
-  refine ⟨C (C ((↑γ.u⁻¹ : k) ^ 2) * (X - C γ.r)), 1,
-    C (C ((↑γ.u⁻¹ : k) ^ 3)) * (X - C (C γ.s * X) + C (C (γ.s * γ.r - γ.t))), 1, ∅,
-    Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
-  have e1 : evalEvalBC (F := k) k (C (C ((↑γ.u⁻¹ : k) ^ 2) * (X - C γ.r)) : k[X][Y]) x y =
-      (↑γ.u⁻¹ : k) ^ 2 * (x - γ.r) := by
-    simp [evalEvalBC, Polynomial.evalEval]
-  have e2 : evalEvalBC (F := k) k
-      (C (C ((↑γ.u⁻¹ : k) ^ 3)) * (X - C (C γ.s * X) + C (C (γ.s * γ.r - γ.t))) : k[X][Y]) x y =
-      (↑γ.u⁻¹ : k) ^ 3 * (y - γ.s * x + (γ.s * γ.r - γ.t)) := by
-    simp [evalEvalBC, Polynomial.evalEval]
-  refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
-  obtain ⟨h', hP⟩ := he x y h
-  exact exists_eq_some hP (by rw [e0, e1, div_one]) (by rw [e0, e2, div_one])
-
-theorem addEquiv_symm_mem_rationalHomSet (W : WeierstrassCurve k) (γ : VariableChange k)
-    (e : W.toAffine.Point ≃+ (γ • W).toAffine.Point)
-    (he : ∀ (x y : k) (h : W.toAffine.Nonsingular x y),
-      ∃ h' : (γ • W).toAffine.Nonsingular ((↑γ.u⁻¹ : k) ^ 2 * (x - γ.r))
-        ((↑γ.u⁻¹ : k) ^ 3 * (y - γ.s * x + (γ.s * γ.r - γ.t))),
-        e (.some x y h) = .some ((↑γ.u⁻¹ : k) ^ 2 * (x - γ.r))
-          ((↑γ.u⁻¹ : k) ^ 3 * (y - γ.s * x + (γ.s * γ.r - γ.t))) h') :
-    (e.symm.toAddMonoidHom :
-        ((γ • W).baseChange k).toAffine.Point →+ (W.baseChange k).toAffine.Point) ∈
-      rationalHomSet k (γ • W) W := by
-  right
-  refine ⟨C (C ((γ.u : k) ^ 2) * X + C γ.r), 1,
-    C (C ((γ.u : k) ^ 3)) * X + C (C ((γ.u : k) ^ 2 * γ.s) * X + C γ.t), 1, ∅,
-    Set.finite_empty, fun x' y' h' _ => ?_⟩
-  have e0 : evalEvalBC (F := k) k (1 : k[X][Y]) x' y' = 1 := by simp [evalEvalBC, Polynomial.evalEval]
-  have e1 : evalEvalBC (F := k) k (C (C ((γ.u : k) ^ 2) * X + C γ.r) : k[X][Y]) x' y' =
-      (γ.u : k) ^ 2 * x' + γ.r := by
-    simp [evalEvalBC, Polynomial.evalEval]
-  have e2 : evalEvalBC (F := k) k
-      (C (C ((γ.u : k) ^ 3)) * X + C (C ((γ.u : k) ^ 2 * γ.s) * X + C γ.t) : k[X][Y]) x' y' =
-      (γ.u : k) ^ 3 * y' + ((γ.u : k) ^ 2 * γ.s * x' + γ.t) := by
-    simp [evalEvalBC, Polynomial.evalEval]
-  refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
-  set P := e.symm (.some x' y' h') with hPdef
-  have hP0 : P ≠ 0 := by
-    intro h0
-    have : e P = e 0 := by rw [h0]
-    rw [hPdef, AddEquiv.apply_symm_apply, _root_.map_zero] at this
-    exact Affine.Point.some_ne_zero _ this
-  rcases hPxy : P with _ | ⟨x, y, h⟩
-  · exact absurd hPxy hP0
-  · obtain ⟨h'', hexy⟩ := he x y h
-    have key : e (.some x y h) = .some x' y' h' := by
-      rw [← hPxy, hPdef, AddEquiv.apply_symm_apply]
-    rw [hexy] at key
-    obtain ⟨hx, hy⟩ := Affine.Point.some.inj key
-    have hw : (↑γ.u⁻¹ : k) = (γ.u : k)⁻¹ := Units.val_inv_eq_inv_val γ.u
-    have hu0 : (γ.u : k) ≠ 0 := γ.u.ne_zero
-    have hPe : e.symm.toAddMonoidHom (.some x' y' h') = .some x y h := by
-      show e.symm (.some x' y' h') = .some x y h
-      rw [← hPdef]; exact hPxy
-    refine exists_eq_some hPe ?_ ?_
-    · rw [e0, e1, div_one, ← hx, hw]
-      field_simp
-      ring
-    · rw [e0, e2, div_one, ← hx, ← hy, hw]
-      field_simp
-      ring
 
 end VarChange
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.HeckeLevel P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld.LevelTransport"
@@ -2576,86 +1899,6 @@ theorem IsKernelFrame.image_kernelIdealSet_quotient (hF : IsKernelFrame Λ θ χ
     obtain ⟨ρV, hρV, hρeq⟩ := huniv X₀ ρ.1 ρ.2 hρM.2
     refine ⟨compEnd hF.mem ρ, ⟨ρV, hρV, by rw [coe_compEnd, hρeq]; rfl⟩, ?_⟩
     rw [theta_compEnd_eq θ hF.mem d ρ, hρ, ← mul_assoc, Units.mul_inv, one_mul]
-
-theorem exists_dualPair_jker (q' : ℕ) [Fact q'.Prime] [CharP κ q'] [Algebra (ZMod q') κ] [Algebra.IsAlgebraic (ZMod q') κ]
-    (hss : ∀ P : Pt κ X₀, q' • P = 0 → P = 0) (hdef : IsDefiniteRamifiedExactlyAt a b q') (hΛ : IsMaximalOrder Λ)
-    (hF : IsKernelFrame Λ θ χ d x) (hF' : IsKernelFrame Λ θ χ' d' y)
-    {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓq : ℓ ≠ q') {J : Submodule ℤ ℍ[ℚ, a, b]}
-    (hJT : ∃ h ∈ primeHeckeSet Λ ℓ, J = Submodule.ofFiniteIdele Λ (x * h))
-    (hJe : ∃ e : (ℍ[ℚ, a, b])ˣ, J = e • Submodule.ofFiniteIdele Λ y) :
-    Nat.card (jker ℓ (modOf θ hF.mem d J)) = ℓ ∧
-    ∃ ψ ∈ rationalHomSet κ W W', ∃ ψ' ∈ rationalHomSet κ W' W,
-      ψ.ker = jker ℓ (modOf θ hF.mem d J) ∧ ψ'.comp ψ = ℓ • AddMonoidHom.id _ ∧ ψ.comp ψ' = ℓ • AddMonoidHom.id _ := by
-  have hℓκ : (ℓ : κ) ≠ 0 := cast_ne_zero_of_ne q' hℓ hℓq
-  obtain ⟨hJ1, hJ2, -, hJ4⟩ := (heckeLattice_iff q' hdef hΛ hℓ hℓq x J).mp hJT
-  obtain ⟨h, hh, hJh⟩ := hJT
-  have hJmul : ∀ z ∈ J, ∀ μ ∈ Λ, z * μ ∈ J := by
-    intro z hz μ hμ
-    rw [hJh] at hz ⊢
-    exact mul_mem_ofFiniteIdele hF.isOrder _ hz hμ
-  set U := jker ℓ (modOf θ hF.mem d J) with hUdef
-  have hcard : Nat.card U = ℓ := hF.natCard_jker_modOf hℓ hℓκ hJ2 hJmul hJ4
-
-  have hUκ : ((Nat.card U : ℕ) : κ) ≠ 0 := by rw [hcard]; exact hℓκ
-  obtain ⟨V, hV, π, hπ, hπs, hπker, huniv⟩ :=
-    WeierstrassCurve.exists_mem_rationalHomSet_ker_eq_forall_exists_eq_comp W U hUκ
-  haveI := hV
-  have hπχ : π.comp χ ∈ rationalHomSet κ X₀ V := comp_mem_rationalHomSet κ X₀ W V hF.mem hπ
-  have hπχ0 : π.comp χ ≠ 0 := by
-    intro h0
-    have hs := WeierstrassCurve.surjective_of_mem_rationalHomSet κ hF.mem hF.ne_zero
-    have hπ0 : π = 0 := by
-      ext Q
-      obtain ⟨P, rfl⟩ := hs Q
-      exact DFunLike.congr_fun h0 P
-    apply nsmul_id_ne_zero W hℓ.ne_zero hℓκ
-    obtain ⟨πd, -, hπd⟩ := huniv W (ℓ • AddMonoidHom.id _) (nsmul_mem_rationalHomSet (id_mem_rationalHomSet κ W) ℓ)
-      (fun P hP => by
-        rw [AddMonoidHom.mem_ker, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply, ← natCast_zsmul]; exact hP.1)
-    rw [hπd, hπ0, AddMonoidHom.comp_zero]
-
-  have hKER := hF.image_kernelIdealSet_quotient hℓ hℓκ hJ1 hJ2 hJmul hπ hπker huniv
-  rw [hJh] at hKER
-
-  obtain ⟨e, hJe'⟩ := hJe
-  have hclass : ClassSet.mk (Submodule.finiteIdeleStabilizer Λ) (x * h) = ClassSet.mk (Submodule.finiteIdeleStabilizer Λ) y :=
-    mk_eq_mk_of_ofFiniteIdele_eq_smul Λ hF.isOrder e (by rw [← hJh, ← hJe'])
-
-  obtain ⟨γ, hγ⟩ := (CerednikDrinfeld.classSet_mk_eq_iff_nonempty_variableChange_of_kernelIdealSet q' X₀ hss a b hdef Λ hΛ
-    θ hF.inj hF.range_eq (x * h) y V (π.comp χ) hπχ hπχ0 d hKER W' χ' hF'.mem hF'.ne_zero d' hF'.ker_eq).mp hclass
-  subst hγ
-
-  obtain ⟨eγ, heγ⟩ := WeierstrassCurve.exists_addEquiv_point_variableChange V γ
-  have hE : (eγ.toAddMonoidHom : Pt κ V →+ Pt κ (γ • V)) ∈ rationalHomSet κ V (γ • V) :=
-    addEquiv_mem_rationalHomSet V γ eγ heγ
-  have hE' : (eγ.symm.toAddMonoidHom : Pt κ (γ • V) →+ Pt κ V) ∈ rationalHomSet κ (γ • V) V :=
-    addEquiv_symm_mem_rationalHomSet V γ eγ heγ
-
-  obtain ⟨πd, hπd, hπdeq⟩ := huniv W (ℓ • AddMonoidHom.id _) (nsmul_mem_rationalHomSet (id_mem_rationalHomSet κ W) ℓ)
-    (fun P hP => by
-      rw [AddMonoidHom.mem_ker, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply, ← natCast_zsmul]; exact hP.1)
-  have hππd : π.comp πd = ℓ • AddMonoidHom.id _ := by
-    ext Q
-    obtain ⟨P, rfl⟩ := hπs Q
-    change π (πd (π P)) = (ℓ • AddMonoidHom.id (Pt κ V)) (π P)
-    rw [show πd (π P) = (πd.comp π) P from rfl, ← hπdeq, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply, map_nsmul,
-      AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply]
-  refine ⟨hcard, (eγ.toAddMonoidHom : Pt κ V →+ Pt κ (γ • V)).comp π, comp_mem_rationalHomSet κ W V (γ • V) hπ hE,
-    πd.comp (eγ.symm.toAddMonoidHom : Pt κ (γ • V) →+ Pt κ V), comp_mem_rationalHomSet κ (γ • V) V W hE' hπd, ?_, ?_, ?_⟩
-  · ext P
-    rw [AddMonoidHom.mem_ker]
-    change eγ (π P) = 0 ↔ P ∈ U
-    rw [map_eq_zero_iff eγ eγ.injective, ← hπker, AddMonoidHom.mem_ker]
-    rfl
-  · ext P
-    change πd (eγ.symm (eγ (π P))) = (ℓ • AddMonoidHom.id (Pt κ W)) P
-    rw [AddEquiv.symm_apply_apply]
-    exact (DFunLike.congr_fun hπdeq P).symm
-  · ext Q
-    change eγ (π (πd (eγ.symm Q))) = (ℓ • AddMonoidHom.id (Pt κ (γ • V))) Q
-    rw [show π (πd (eγ.symm Q)) = (π.comp πd) (eγ.symm Q) from rfl, hππd, AddMonoidHom.nsmul_apply,
-      AddMonoidHom.id_apply]
-    exact (map_nsmul eγ ℓ (eγ.symm Q)).trans (by rw [AddEquiv.apply_symm_apply]; rfl)
 
 theorem IsKernelFrame.jker_modOf_latOf (hF : IsKernelFrame Λ θ χ d x) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓκ : (ℓ : κ) ≠ 0)
     {C : AddSubgroup (Pt κ W)} (hC : Nat.card C = ℓ) :
@@ -3142,23 +2385,6 @@ open WeierstrassCurve
 
 variable {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]
 
-omit [IsAlgClosed κ] [DecidableEq κ] in
-theorem cast_ne_zero_of_ne' (q' : ℕ) [Fact q'.Prime] [CharP κ q'] {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓq : ℓ ≠ q') :
-    (ℓ : κ) ≠ 0 := by
-  intro h
-  have hd : q' ∣ ℓ := (CharP.cast_eq_zero_iff κ q' ℓ).mp h
-  exact hℓq ((Nat.prime_dvd_prime_iff_eq (Fact.out : q'.Prime) hℓ).mp hd).symm
-
-omit [IsAlgClosed κ] in
-
-theorem le_ker_nsmul_id_of_natCard {W : WeierstrassCurve κ} {U : AddSubgroup (Pt κ W)} {ℓ : ℕ}
-    (hU : Nat.card U = ℓ) : U ≤ (ℓ • AddMonoidHom.id (Pt κ W)).ker := by
-  intro P hP
-  rw [AddMonoidHom.mem_ker, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply]
-  have h := card_nsmul_eq_zero' (x := (⟨P, hP⟩ : U))
-  rw [hU] at h
-  exact congrArg Subtype.val h
-
 theorem nsmul_id_ne_zero' (W : WeierstrassCurve κ) [W.IsElliptic] {ℓ : ℕ} (hℓ : ℓ ≠ 0) (hℓκ : (ℓ : κ) ≠ 0) :
     (ℓ • AddMonoidHom.id (Pt κ W)) ≠ 0 := by
   intro h
@@ -3174,61 +2400,6 @@ theorem surjective_of_dualPair {W V : WeierstrassCurve κ} [W.IsElliptic] [V.IsE
   intro h0
   apply nsmul_id_ne_zero' W hℓ hℓκ
   rw [← h1, h0, AddMonoidHom.comp_zero]
-
-theorem exists_velu_dualPair (W : WeierstrassCurve κ) [W.IsElliptic] {ℓ : ℕ} (hℓκ : (ℓ : κ) ≠ 0)
-    (U : AddSubgroup (Pt κ W)) (hU : Nat.card U = ℓ) :
-    ∃ (V : WeierstrassCurve κ) (_ : V.IsElliptic) (π : Pt κ W →+ Pt κ V) (πd : Pt κ V →+ Pt κ W),
-      π ∈ rationalHomSet κ W V ∧ πd ∈ rationalHomSet κ V W ∧ Function.Surjective π ∧ π.ker = U ∧
-      πd.comp π = ℓ • AddMonoidHom.id _ ∧ π.comp πd = ℓ • AddMonoidHom.id _ ∧
-      ∀ (V' : WeierstrassCurve κ) [V'.IsElliptic] (α : Pt κ W →+ Pt κ V'),
-        α ∈ rationalHomSet κ W V' → U ≤ α.ker → ∃ β ∈ rationalHomSet κ V V', α = β.comp π := by
-  have hUκ : ((Nat.card U : ℕ) : κ) ≠ 0 := by rw [hU]; exact hℓκ
-  obtain ⟨V, hV, π, hπ, hπs, hπker, huniv⟩ :=
-    WeierstrassCurve.exists_mem_rationalHomSet_ker_eq_forall_exists_eq_comp W U hUκ
-  haveI := hV
-  obtain ⟨πd, hπd, hπdeq⟩ := huniv W (ℓ • AddMonoidHom.id _)
-    (nsmul_mem_rationalHomSet (id_mem_rationalHomSet κ W) ℓ) (le_ker_nsmul_id_of_natCard hU)
-  have hππd : π.comp πd = ℓ • AddMonoidHom.id _ := by
-    ext Q
-    obtain ⟨P, rfl⟩ := hπs Q
-    change π (πd (π P)) = (ℓ • AddMonoidHom.id (Pt κ V)) (π P)
-    rw [show πd (π P) = (πd.comp π) P from rfl, ← hπdeq, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply,
-      map_nsmul, AddMonoidHom.nsmul_apply, AddMonoidHom.id_apply]
-  exact ⟨V, hV, π, πd, hπ, hπd, hπs, hπker, hπdeq.symm, hππd, huniv⟩
-
-theorem dualPair_comp_addEquiv {W V V' : WeierstrassCurve κ} [W.IsElliptic] [V.IsElliptic] [V'.IsElliptic]
-    {ℓ : ℕ} {π : Pt κ W →+ Pt κ V} {πd : Pt κ V →+ Pt κ W}
-    (hπ : π ∈ rationalHomSet κ W V) (hπd : πd ∈ rationalHomSet κ V W)
-    (h1 : πd.comp π = ℓ • AddMonoidHom.id _) (h2 : π.comp πd = ℓ • AddMonoidHom.id _)
-    (e : Pt κ V ≃+ Pt κ V') (hE : (e : Pt κ V →+ Pt κ V') ∈ rationalHomSet κ V V')
-    (hE' : (e.symm : Pt κ V' →+ Pt κ V) ∈ rationalHomSet κ V' V) :
-    ((e : Pt κ V →+ Pt κ V').comp π) ∈ rationalHomSet κ W V' ∧
-    (πd.comp (e.symm : Pt κ V' →+ Pt κ V)) ∈ rationalHomSet κ V' W ∧
-    ((e : Pt κ V →+ Pt κ V').comp π).ker = π.ker ∧
-    (πd.comp (e.symm : Pt κ V' →+ Pt κ V)).comp ((e : Pt κ V →+ Pt κ V').comp π) =
-      ℓ • AddMonoidHom.id _ ∧
-    ((e : Pt κ V →+ Pt κ V').comp π).comp (πd.comp (e.symm : Pt κ V' →+ Pt κ V)) =
-      ℓ • AddMonoidHom.id _ := by
-  refine ⟨comp_mem_rationalHomSet κ W V V' hπ hE, comp_mem_rationalHomSet κ V' V W hE' hπd, ?_, ?_, ?_⟩
-  · ext P
-    rw [AddMonoidHom.mem_ker, AddMonoidHom.mem_ker, AddMonoidHom.comp_apply]
-    exact map_eq_zero_iff e e.injective
-  · ext P
-    change πd (e.symm (e (π P))) = (ℓ • AddMonoidHom.id (Pt κ W)) P
-    rw [AddEquiv.symm_apply_apply]
-    exact DFunLike.congr_fun h1 P
-  · ext Q
-    change e (π (πd (e.symm Q))) = (ℓ • AddMonoidHom.id (Pt κ V')) Q
-    rw [show π (πd (e.symm Q)) = (π.comp πd) (e.symm Q) from rfl, h2, AddMonoidHom.nsmul_apply,
-      AddMonoidHom.id_apply, map_nsmul, AddEquiv.apply_symm_apply, AddMonoidHom.nsmul_apply,
-      AddMonoidHom.id_apply]
-
-omit [IsAlgClosed κ] in
-
-theorem map_comp_addEquiv {W V V' : WeierstrassCurve κ} (π : Pt κ W →+ Pt κ V) (e : Pt κ V ≃+ Pt κ V')
-    (C : AddSubgroup (Pt κ W)) :
-    C.map ((e : Pt κ V →+ Pt κ V').comp π) = (C.map π).map (e : Pt κ V →+ Pt κ V') :=
-  (AddSubgroup.map_map C _ π).symm
 
 theorem exists_birational_of_dualPair_of_ker_eq {W V V' : WeierstrassCurve κ} [W.IsElliptic] [V.IsElliptic]
     [V'.IsElliptic] {ℓ : ℕ} (hℓ : ℓ ≠ 0) (hℓκ : (ℓ : κ) ≠ 0)
@@ -3295,27 +2466,6 @@ theorem exists_birational_of_dualPair_of_ker_eq {W V V' : WeierstrassCurve κ} [
     rw [show β' (β Q) = (β'.comp β) Q from rfl, hβ'β, AddMonoidHom.id_apply]
   refine ⟨β, hβ, β', hβ', hβeq, hβ'β, hββ', fun C => ?_⟩
   rw [hβeq, AddSubgroup.map_map]
-
-theorem exists_birational_map_le_of_dualPair_pairs {W V W' : WeierstrassCurve κ} [W.IsElliptic] [V.IsElliptic]
-    [W'.IsElliptic] {ℓ : ℕ} (hℓ : ℓ ≠ 0) (hℓκ : (ℓ : κ) ≠ 0)
-    {π : Pt κ W →+ Pt κ V} {πd : Pt κ V →+ Pt κ W}
-    (hπ : π ∈ rationalHomSet κ W V) (hπd : πd ∈ rationalHomSet κ V W) (hπs : Function.Surjective π)
-    (hπ1 : πd.comp π = ℓ • AddMonoidHom.id _)
-    (huniv : ∀ (V'' : WeierstrassCurve κ) [V''.IsElliptic] (α : Pt κ W →+ Pt κ V''),
-        α ∈ rationalHomSet κ W V'' → π.ker ≤ α.ker → ∃ β ∈ rationalHomSet κ V V'', α = β.comp π)
-    {φ : Pt κ W →+ Pt κ W'} {φ' : Pt κ W' →+ Pt κ W}
-    (hφ : φ ∈ rationalHomSet κ W W') (hφ' : φ' ∈ rationalHomSet κ W' W)
-    (hφ1 : φ'.comp φ = ℓ • AddMonoidHom.id _) (hφ2 : φ.comp φ' = ℓ • AddMonoidHom.id _)
-    (hker : φ.ker = π.ker) {C : AddSubgroup (Pt κ W)} {C' : AddSubgroup (Pt κ W')}
-    (hCC' : ∀ T ∈ C, φ T ∈ C') :
-    ∃ β ∈ rationalHomSet κ V W', ∃ β' ∈ rationalHomSet κ W' V,
-      β'.comp β = AddMonoidHom.id _ ∧ β.comp β' = AddMonoidHom.id _ ∧ φ = β.comp π ∧
-      (C.map π).map β ≤ C' := by
-  obtain ⟨β, hβ, β', hβ', hβeq, h1, h2, hmap⟩ :=
-    exists_birational_of_dualPair_of_ker_eq hℓ hℓκ hπ hπd hπs hπ1 huniv hφ hφ' hφ1 hφ2 hker
-  refine ⟨β, hβ, β', hβ', h1, h2, hβeq, ?_⟩
-  rw [← hmap, AddSubgroup.map_le_iff_le_comap]
-  exact fun T hT => hCC' T hT
 
 end VeluPair
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.HeckeLevel P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld P2MW.S_CerednikDrinfeld_natCard_ofFiniteIdele_primeHeckeSet_eq_natCard_subgroup_dualPair_ker_of_inf_conjByFiniteIdele.CerednikDrinfeld.LevelTransport"

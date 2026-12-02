@@ -243,50 +243,6 @@ theorem stabilizer_le_decompositionSubgroup :
   rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, Valuation.mem_valuationSubring_iff, Valuation.mem_valuationSubring_iff,
     AlgEquiv.smul_def, valuation_smul_of_mem_stabilizer (inv_mem hσ)]
 
-theorem stabilizer_eq_decompositionSubgroup :
-    MulAction.stabilizer (M ≃ₐ[K] M) w.asIdeal = ((w.valuation M).valuationSubring).decompositionSubgroup K := by
-  refine le_antisymm (stabilizer_le_decompositionSubgroup K M w) fun σ hσ => ?_
-  rw [ValuationSubring.decompositionSubgroup, MulAction.mem_stabilizer_iff] at hσ
-
-  have hA : ∀ x : M, w.valuation M (σ⁻¹ x) ≤ 1 ↔ w.valuation M x ≤ 1 := fun x => by
-    rw [← Valuation.mem_valuationSubring_iff, ← Valuation.mem_valuationSubring_iff, ← AlgEquiv.smul_def,
-      ← ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, hσ]
-  have hA' : ∀ x : M, w.valuation M (σ x) ≤ 1 ↔ w.valuation M x ≤ 1 := fun x => by
-    have := hA (σ x)
-    rw [show σ⁻¹ (σ x) = x from σ.symm_apply_apply x] at this
-    exact this.symm
-  have hlt : ∀ x : M, w.valuation M (σ x) < 1 ↔ w.valuation M x < 1 := by
-
-    have key : ∀ y : M, w.valuation M y < 1 ↔ (w.valuation M y ≤ 1 ∧ (y = 0 ∨ ¬ w.valuation M y⁻¹ ≤ 1)) := by
-      intro y
-      by_cases hy : y = 0
-      · simp [hy]
-      · rw [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).2 hy)]
-        constructor
-        · intro h; exact ⟨h.le, Or.inr (not_le.2 h)⟩
-        · rintro ⟨h1, (h2 | h2)⟩
-          · exact absurd h2 hy
-          · exact not_le.1 h2
-    intro x
-    rw [key, key, hA', ← map_inv₀, hA', map_inv₀]
-    simp [EmbeddingLike.map_eq_zero_iff]
-  rw [MulAction.mem_stabilizer_iff]
-  apply le_antisymm
-  · intro r hr
-    rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem] at hr
-    rw [← HeightOneSpectrum.valuation_lt_one_iff_mem (K := M)] at hr ⊢
-    have := (hlt (algebraMap (𝓞 M) M (σ⁻¹ • r))).2
-    rw [show σ (algebraMap (𝓞 M) M (σ⁻¹ • r)) = algebraMap (𝓞 M) M r from by
-      change algebraMap (𝓞 M) M (σ • (σ⁻¹ • r)) = _; rw [smul_inv_smul]] at this
-    exact this hr
-  · intro r hr
-    rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem]
-    rw [← HeightOneSpectrum.valuation_lt_one_iff_mem (K := M)] at hr ⊢
-    have := (hlt (algebraMap (𝓞 M) M (σ⁻¹ • r))).1
-    rw [show σ (algebraMap (𝓞 M) M (σ⁻¹ • r)) = algebraMap (𝓞 M) M r from by
-      change algebraMap (𝓞 M) M (σ • (σ⁻¹ • r)) = _; rw [smul_inv_smul]] at this
-    exact this hr
-
 end valuationStab
 p2m_reactivate "P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL.Abelian P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL.Abelian.ValBridge"
 end ArtinL.Abelian.SwanInfl
@@ -370,11 +326,6 @@ theorem swanConductor_eq (ψ : (M ≃ₐ[K] M) →* ℂˣ) :
   congr 1
   exact if_congr (forall_inertia_iff K M v ψ (i + 1)) rfl rfl
 
-theorem isUnramifiedAt_iff (ψ : (M ≃ₐ[K] M) →* ℂˣ) :
-    ArtinL.Abelian.IsUnramifiedAt ψ v ↔ ∀ γ ∈ lowerRamificationGroup (AV K M v) ↥(DV K M v) 0, (ψ.comp (DV K M v).subtype) γ = 1 := by
-  rw [← forall_inertia_iff K M v ψ 0, zero_add, pow_one]
-  rfl
-
 theorem faithfulSMul_DV : FaithfulSMul ↥(DV K M v) (AV K M v) := by
   refine ⟨fun {σ τ} h => Subtype.ext (AlgEquiv.ext fun m => ?_)⟩
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := 𝓞 M) m
@@ -383,42 +334,6 @@ theorem faithfulSMul_DV : FaithfulSMul ↥(DV K M v) (AV K M v) := by
   rw [map_div₀, map_div₀]
   change (σ : M ≃ₐ[K] M) (a : M) / (σ : M ≃ₐ[K] M) (b : M) = (τ : M ≃ₐ[K] M) (a : M) / (τ : M ≃ₐ[K] M) (b : M)
   rw [h' a, h' b]
-
-theorem exists_eq_bot_of_antitone_of_iInf_eq_bot {G : Type*} [Group G] [Finite G] (f : ℕ → Subgroup G) (hf : Antitone f)
-    (h : ⨅ i, f i = ⊥) : ∃ N, f N = ⊥ := by
-  classical
-  obtain ⟨s, hs⟩ := (Set.toFinite (Set.range f)).exists_finset_coe
-  have hidx : ∀ H ∈ s, ∃ n, f n = H := fun H hH => by
-    have : H ∈ Set.range f := by rw [← hs]; exact hH
-    exact this
-  choose! idx hidx' using hidx
-  refine ⟨s.sup idx, le_bot_iff.mp ?_⟩
-  rw [← h]
-  refine le_iInf fun m => ?_
-  have hm : f m ∈ s := by rw [← Finset.mem_coe, hs]; exact ⟨m, rfl⟩
-  rw [← hidx' (f m) hm]
-  exact hf (Finset.le_sup hm)
-
-theorem exists_triv {A : Type*} [CommGroup A] (ψ : (M ≃ₐ[K] M) →* A) :
-    ∃ N : ℕ, ∀ γ ∈ lowerRamificationGroup (AV K M v) ↥(DV K M v) N, (ψ.comp (DV K M v).subtype) γ = 1 := by
-  haveI := faithfulSMul_DV K M v
-  have hsep : ⨅ n, (maximalIdeal (AV K M v)) ^ n = ⊥ :=
-    Ideal.iInf_pow_eq_bot_of_isLocalRing _ (IsLocalRing.maximalIdeal.isMaximal _).ne_top
-  obtain ⟨N, hN⟩ := exists_eq_bot_of_antitone_of_iInf_eq_bot (lowerRamificationGroup (AV K M v) ↥(DV K M v))
-    lowerRamificationGroup_antitone (iInf_lowerRamificationGroup_eq_bot hsep)
-  exact ⟨N, fun γ hγ => by rw [hN, Subgroup.mem_bot] at hγ; rw [hγ, map_one]⟩
-
-theorem forall_mem_upperRamificationGroup_apply_eq_one_iff_swanConductor_lt'
-    (ψ : (M ≃ₐ[K] M) →* ℂˣ) (hram : ¬ ArtinL.Abelian.IsUnramifiedAt ψ v) (u : ℚ) (hu : 0 ≤ u) :
-    (∀ σ ∈ ValuationSubring.upperRamificationGroup K (AV K M v) u, ψ ((σ : ↥(DV K M v)) : M ≃ₐ[K] M) = 1) ↔
-      ArtinL.Abelian.swanConductor ψ v < u := by
-  rw [swanConductor_eq K M v ψ]
-  rw [isUnramifiedAt_iff K M v ψ] at hram
-  have key := IsLocalRing.forall_mem_upperRamificationGroup_iff_finsum_indicator_lt (ψ.comp (DV K M v).subtype)
-    (exists_triv K M v ψ) hram u hu
-  refine Iff.trans ?_ (key.trans ?_)
-  · rfl
-  · refine Iff.of_eq (congrArg (· < u) (finsum_congr fun i => congrArg₂ (· * ·) rfl (@if_congr ℚ _ _ (_) (_) _ _ _ _ Iff.rfl rfl rfl)))
 
 end frame
 p2m_reactivate "P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL.Abelian P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL.Abelian.ValBridge"
@@ -440,23 +355,6 @@ open IsLocalRing
 section xb1a
 variable (K : Type u) (M : Type v) [Field K] [NumberField K] [Field M] [NumberField M] [Algebra K M] [IsGalois K M]
   (v : HeightOneSpectrum (𝓞 K))
-
-theorem forall_mem_upperRamificationGroup_apply_eq_one_of_conductorExponent_le'
-    (ψ : (M ≃ₐ[K] M) →* ℂˣ) (n : ℕ) (hn : ArtinL.Abelian.conductorExponent ψ v ≤ n) :
-    ∀ σ ∈ ValuationSubring.upperRamificationGroup K (AV K M v) (n : ℚ), ψ ((σ : ↥(DV K M v)) : M ≃ₐ[K] M) = 1 := by
-  by_cases hram : ArtinL.Abelian.IsUnramifiedAt ψ v
-  ·
-    intro σ hσ
-    have h0 : σ ∈ lowerRamificationGroup (AV K M v) ↥(DV K M v) 0 := IsLocalRing.upperRamificationGroup_le_zero (n : ℚ) hσ
-    exact (isUnramifiedAt_iff K M v ψ).1 hram σ h0
-  ·
-    have hlt : ArtinL.Abelian.swanConductor ψ v < (n : ℚ) := by
-      unfold ArtinL.Abelian.conductorExponent at hn
-      rw [if_neg hram] at hn
-      calc ArtinL.Abelian.swanConductor ψ v ≤ (⌈ArtinL.Abelian.swanConductor ψ v⌉₊ : ℚ) := Nat.le_ceil _
-        _ < ((1 + ⌈ArtinL.Abelian.swanConductor ψ v⌉₊ : ℕ) : ℚ) := by push_cast; linarith
-        _ ≤ n := by exact_mod_cast hn
-    exact (forall_mem_upperRamificationGroup_apply_eq_one_iff_swanConductor_lt' K M v ψ hram (n : ℚ) (Nat.cast_nonneg n)).2 hlt
 
 end xb1a
 p2m_reactivate "P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL.Abelian P2MW.S_ArtinL_Abelian_natCeil_swanConductor_eq.ArtinL.Abelian.ValBridge"

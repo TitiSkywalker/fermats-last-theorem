@@ -128,15 +128,6 @@ theorem restrict_gal (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
   haveI : IsGalois ℚ L := IsCyclotomicExtension.isGalois ({p} : Set ℕ) ℚ L
   exact ⟨σ.restrictNormal L, fun l => (AlgEquiv.restrictNormal_commutes σ L l).symm⟩
 
-omit [Algebra L (AlgebraicClosure ℚ)] in
-include hζ in
-
-theorem gal_eq_one_of_apply_zeta (s : L ≃ₐ[ℚ] L) (hs : s ζ = ζ) : s = 1 := by
-  haveI : NeZero (p : L) := NeZero.charZero
-  apply AlgEquiv.coe_algHom_injective
-  refine (hζ.powerBasis ℚ).algHom_ext ?_
-  simpa [IsPrimitiveRoot.powerBasis_gen] using hs
-
 omit [IsCyclotomicExtension {p} ℚ L] in
 include hζ in
 

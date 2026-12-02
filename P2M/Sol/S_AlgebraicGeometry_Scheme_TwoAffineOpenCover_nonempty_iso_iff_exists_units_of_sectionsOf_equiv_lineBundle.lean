@@ -50,9 +50,6 @@ def isoSections {L L' : X.Modules} (φ : L ≅ L') (U : X.Opens) : Γ(L, U) ≃�
     change (φ.inv.app U ≫ φ.hom.app U) x = x
     rw [← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id, Scheme.Modules.Hom.id_app]; rfl
 
-theorem isoSections_apply {L L' : X.Modules} (φ : L ≅ L') (U : X.Opens) (x : Γ(L, U)) :
-    isoSections φ U x = φ.hom.app U x := rfl
-
 theorem app_map {M N : X.Modules} (φ : M ⟶ N) {W₁ W₂ : X.Opens} (i : W₁ ⟶ W₂) (x : Γ(M, W₂)) :
     φ.app W₁ (M.presheaf.map i.op x) = N.presheaf.map i.op (φ.app W₂ x) :=
   PresheafOfModules.naturality_apply φ.val i.op x

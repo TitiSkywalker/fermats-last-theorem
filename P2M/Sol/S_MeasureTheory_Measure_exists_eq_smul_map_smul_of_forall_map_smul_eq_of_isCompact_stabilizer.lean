@@ -25,13 +25,6 @@ lemma measurable_coe_mul [TopologicalSpace L] [IsTopologicalGroup L] [BorelSpace
     (S : Subgroup L) (l : L) : Measurable (fun t : S => l * (t : L)) :=
   (continuous_const.mul continuous_subtype_val).measurable
 
-lemma measurable_fib [TopologicalSpace L] [IsTopologicalGroup L] [BorelSpace L]
-    [SecondCountableTopology L] {S : Subgroup L} (μS : Measure S) [SFinite μS]
-    {A : Set L} (hA : MeasurableSet A) : Measurable (fib μS A) := by
-  have hm : MeasurableSet ((fun p : L × S => p.1 * (p.2 : L)) ⁻¹' A) :=
-    (measurable_fst.mul (measurable_subtype_coe.comp measurable_snd)) hA
-  exact measurable_measure_prodMk_left hm
-
 lemma fib_mul_coe [TopologicalSpace L] [IsTopologicalGroup L] [BorelSpace L] {S : Subgroup L} (μS : Measure S) [μS.IsMulLeftInvariant] (A : Set L)
     (l : L) (s : S) : fib μS A (l * (s : L)) = fib μS A l := by
   unfold fib

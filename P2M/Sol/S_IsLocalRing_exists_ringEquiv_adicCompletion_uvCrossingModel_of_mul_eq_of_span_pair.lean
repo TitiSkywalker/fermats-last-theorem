@@ -25,9 +25,6 @@ noncomputable def mvMapEquiv {σ A B : Type*} [CommRing A] [CommRing B] (f : A �
     map_mul' := fun a b => map_mul _ a b
     map_add' := fun a b => map_add _ a b }
 
-theorem mvMapEquiv_apply {σ A B : Type*} [CommRing A] [CommRing B] (f : A ≃+* B) (φ : MvPowerSeries σ A) :
-    mvMapEquiv f φ = MvPowerSeries.map (σ := σ) (f : A →+* B) φ := rfl
-
 theorem exists_ringEquiv_uvCrossingModel_map {A B : Type*} [CommRing A] [CommRing B] (f : A ≃+* B)
     (π : A) (ϖ : B) (hπ : f π = ϖ) :
     ∃ e : UVCrossingModel A π ≃+* UVCrossingModel B ϖ,

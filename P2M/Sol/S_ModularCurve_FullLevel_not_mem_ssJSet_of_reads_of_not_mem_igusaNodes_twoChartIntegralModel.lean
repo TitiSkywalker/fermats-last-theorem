@@ -42,27 +42,6 @@ section CompositeValuation
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
 
-theorem inv_mem_of_isUnit {O : ValuationSubring F} {f : F} (hf : f ∈ O) (hu : IsUnit (⟨f, hf⟩ : ↥O)) : f⁻¹ ∈ O := by
-  obtain ⟨u, hu⟩ := hu
-  have h1 : ((u⁻¹ : (↥O)ˣ) : ↥O).1 * f = 1 := by
-    have h := congrArg Subtype.val (u.inv_mul)
-    rw [hu] at h
-    exact h
-  have h2 : ((u⁻¹ : (↥O)ˣ) : ↥O).1 = f⁻¹ := eq_inv_of_mul_eq_one_left h1
-  exact h2 ▸ ((u⁻¹ : (↥O)ˣ) : ↥O).2
-
-theorem mem_maximalIdeal_inv_of_not_mem {O : ValuationSubring F} {f : F} (hf : f ∉ O) :
-    ∃ hfi : f⁻¹ ∈ O, (⟨f⁻¹, hfi⟩ : ↥O) ∈ maximalIdeal ↥O := by
-  have hfi : f⁻¹ ∈ O := (O.mem_or_inv_mem f).resolve_left hf
-  refine ⟨hfi, ?_⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  exact hf (inv_inv f ▸ inv_mem_of_isUnit hfi hu)
-
-theorem ne_zero_of_isUnit_mk {O : ValuationSubring F} {f : F} (hf : f ∈ O) (hu : IsUnit (⟨f, hf⟩ : ↥O)) : f ≠ 0 := by
-  rintro rfl
-  exact not_isUnit_zero ((show (⟨(0 : F), hf⟩ : ↥O) = 0 from rfl) ▸ hu)
-
 noncomputable def resEquiv (P : Place K F) (hP : P.IsRational) : K ≃+* P.ResidueField :=
   RingEquiv.ofBijective (algebraMap K P.ResidueField) ⟨P.algebraMap_residueField_injective, hP⟩
 
@@ -89,18 +68,6 @@ theorem ev_eq_zero_iff (P : Place K F) (hP : P.IsRational) (f : ↥P.toValuation
   rw [← IsLocalRing.residue_eq_zero_iff]
   change (resEquiv P hP).symm _ = 0 ↔ _
   rw [map_eq_zero_iff _ (resEquiv P hP).symm.injective]
-
-theorem evalAt_mul (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f * g) = P.evalAt f * P.evalAt g := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f * g) (mul_mem hf hg), ← map_mul]; rfl
-
-theorem evalAt_add (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f + g) = P.evalAt f + P.evalAt g := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f + g) (add_mem hf hg), ← map_add]; rfl
-
-theorem evalAt_neg (P : Place K F) (hP : P.IsRational) {f : F} (hf : f ∈ P.toValuationSubring) :
-    P.evalAt (-f) = -P.evalAt f := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP (-f) (neg_mem hf), ← map_neg]; rfl
 
 theorem evalAt_sub (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
     P.evalAt (f - g) = P.evalAt f - P.evalAt g := by

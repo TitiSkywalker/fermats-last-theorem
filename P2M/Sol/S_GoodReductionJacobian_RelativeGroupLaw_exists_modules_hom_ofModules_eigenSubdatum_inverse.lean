@@ -44,9 +44,6 @@ def preAb : TopCat.Presheaf Ab A where
     change (E L n hG χ).res ((i ≫ j).unop.le) x = (E L n hG χ).res j.unop.le ((E L n hG χ).res i.unop.le x)
     exact ((E L n hG χ).res_res j.unop.le i.unop.le x).symm
 
-theorem preAb_map_apply {U V : (Opens A)ᵒᵖ} (i : U ⟶ V) (x : (E L n hG χ).obj U.unop) :
-    (preAb L n hG χ).map i x = (E L n hG χ).res i.unop.le x := rfl
-
 scoped instance moduleObj (U : (Opens A)ᵒᵖ) :
     Module (A.ringCatSheaf.obj.obj U) ((preAb L n hG χ).obj U) :=
   (E L n hG χ).moduleSections U.unop

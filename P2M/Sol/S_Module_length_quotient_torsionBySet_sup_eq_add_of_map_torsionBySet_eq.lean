@@ -71,9 +71,6 @@ section Aug
 variable {𝒪 : Type u} {T : Type w} [CommRing 𝒪] [CommRing T] [Algebra 𝒪 T] (πT : T →ₐ[𝒪] 𝒪)
 variable {M : Type x} [AddCommGroup M] [Module T M]
 
-theorem πT_surjective : Function.Surjective πT :=
-  fun c => ⟨algebraMap 𝒪 T c, πT.commutes c⟩
-
 theorem smul_mem_torsion_of_mem_annihilator {a : T} (ha : a ∈ (RingHom.ker πT).annihilator) (n : M) :
     a • n ∈ Submodule.torsionBySet T M ↑(RingHom.ker πT) := by
   rw [Submodule.mem_torsionBySet_iff]

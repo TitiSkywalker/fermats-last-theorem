@@ -49,23 +49,10 @@ theorem algebraMap_adicCompletion_injective (v : HeightOneSpectrum (𝓞 F)) :
 theorem natCast_ringOfIntegers_ne_zero {N : ℕ} (hN : N ≠ 0) : (N : 𝓞 F) ≠ 0 :=
   Nat.cast_ne_zero.mpr hN
 
-theorem zero_mem_valBox (N : ℕ) : (0 : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F)
-    ∈ valBox F N := fun v => by
-  simp only [Pi.zero_apply, ZeroMemClass.coe_zero, map_zero, zero_le']
-
-theorem add_mem_valBox {N : ℕ} {x y : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F}
-    (hx : x ∈ valBox F N) (hy : y ∈ valBox F N) : x + y ∈ valBox F N := fun v => by
-  simp only [Pi.add_apply, AddMemClass.coe_add]
-  exact Valuation.map_add_le _ (hx v) (hy v)
-
 theorem neg_mem_valBox {N : ℕ} {x : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F}
     (hx : x ∈ valBox F N) : -x ∈ valBox F N := fun v => by
   simp only [Pi.neg_apply, NegMemClass.coe_neg, Valuation.map_neg]
   exact hx v
-
-theorem sub_mem_valBox {N : ℕ} {x y : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F}
-    (hx : x ∈ valBox F N) (hy : y ∈ valBox F N) : x - y ∈ valBox F N := by
-  rw [sub_eq_add_neg]; exact add_mem_valBox hx (neg_mem_valBox hy)
 
 theorem valBox_subset_of_dvd {M N : ℕ} (h : M ∣ N) : valBox F N ⊆ valBox F M := by
   intro z hz v
@@ -376,17 +363,6 @@ theorem eq_traceInt {T : (Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionInt
     (h : ∀ a : 𝓞 F, T (diag F a) = traceInt F (diag F a)) : T = traceInt F := by
   refine AddMonoidHom.ext fun x => ?_
   exact DenseRange.induction_on (denseRange_diag F) x (isClosed_eq hT (continuous_traceInt F)) h
-
-theorem existsUnique_traceInt :
-    ∃! T : (Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F)
-        →+ (Π w : HeightOneSpectrum (𝓞 ℚ), w.adicCompletionIntegers ℚ),
-      Continuous T ∧ ∀ a : 𝓞 F,
-        T (fun v => algebraMap (𝓞 F) (v.adicCompletionIntegers F) a)
-          = fun w : HeightOneSpectrum (𝓞 ℚ) => algebraMap (𝓞 ℚ) (w.adicCompletionIntegers ℚ)
-              (algebraMap ℤ (𝓞 ℚ) (Algebra.trace ℤ (𝓞 F) a)) := by
-  refine ⟨traceInt F, ⟨continuous_traceInt F, fun a => traceInt_diag F a⟩, ?_⟩
-  rintro T ⟨hT, hTa⟩
-  exact eq_traceInt F hT fun a => (hTa a).trans (traceInt_diag F a).symm
 
 end Trace
 

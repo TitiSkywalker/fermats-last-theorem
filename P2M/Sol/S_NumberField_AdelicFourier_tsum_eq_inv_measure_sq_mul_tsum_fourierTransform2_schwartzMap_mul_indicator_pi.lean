@@ -158,10 +158,6 @@ variable (F)
 def iotaV (ξ : Fin 2 → F) : Fin 2 → mixedEmbedding.mixedSpace F := fun i => mixedEmbedding F (ξ i)
 
 omit [NumberField F] in
-theorem iotaV_add (ξ η : Fin 2 → F) : iotaV F (ξ + η) = iotaV F ξ + iotaV F η := by
-  funext i; simp [iotaV]
-
-omit [NumberField F] in
 theorem iotaV_sub (ξ η : Fin 2 → F) : iotaV F (ξ - η) = iotaV F ξ - iotaV F η := by
   funext i; simp [iotaV]
 

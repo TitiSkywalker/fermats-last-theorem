@@ -89,12 +89,6 @@ theorem coe_unit_inv_mul {L : Type} [Field L] (A : ValuationSubring L) (b : Aˣ)
   have h : (((b⁻¹ : Aˣ) : A) * (b : A) : A) = 1 := Units.inv_mul b
   exact_mod_cast congrArg (fun a : A => (a : L)) h
 
-theorem coe_unit_ne_zero {L : Type} [Field L] (A : ValuationSubring L) (b : Aˣ) : ((b : A) : L) ≠ 0 := by
-  intro h
-  have := coe_unit_inv_mul A b
-  rw [h, mul_zero] at this
-  exact zero_ne_one this
-
 theorem sub_one_mem_maximalIdeal {L : Type} [Field L] (A : ValuationSubring L) (a : A)
     (h : IsLocalRing.residue A a = 1) : a - 1 ∈ IsLocalRing.maximalIdeal A := by
   rw [← IsLocalRing.residue_eq_zero_iff, map_sub, map_one, h, sub_self]

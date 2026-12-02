@@ -180,12 +180,6 @@ theorem map_id (z : Localization.Away (p : ℛ)) : map p (RingHom.id ℛ) z = z 
   obtain ⟨k, a, rfl⟩ := exists_eq_invPow_mul_algebraMap p z
   rw [map_mul, map_invPow, map_algebraMap, RingHom.id_apply]
 
-theorem map_map (f : ℛ →+* ℛ') (f' : ℛ' →+* ℛ'') (z : Localization.Away (p : ℛ)) :
-    map p f' (map p f z) = map p (f'.comp f) z := by
-  obtain ⟨k, a, rfl⟩ := exists_eq_invPow_mul_algebraMap p z
-  rw [map_mul, map_mul, map_mul, map_invPow, map_invPow, map_invPow, map_algebraMap,
-    map_algebraMap, map_algebraMap, RingHom.comp_apply]
-
 noncomputable def mapLinear {𝓞 : Type u'} [CommRing 𝓞] [Algebra 𝓞 ℛ] [Algebra 𝓞 ℛ'] (f : ℛ →ₐ[𝓞] ℛ') :
     Localization.Away (p : ℛ) →ₗ[𝓞] Localization.Away (p : ℛ') where
   toFun := map p f.toRingHom
@@ -203,9 +197,6 @@ end Map
 
 def IsPadicLimit (u : ℕ → Localization.Away (p : ℛ)) (α : Localization.Away (p : ℛ)) : Prop :=
   ∀ s : ℕ, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n → u n - α ∈ powSub p ℛ s
-
-theorem IsPadicLimit.const (α : Localization.Away (p : ℛ)) : IsPadicLimit p (fun _ => α) α :=
-  fun s => ⟨0, fun n _ => by rw [sub_self]; exact zero_mem _⟩
 
 theorem IsPadicLimit.unique (hp' : (p : ℛ) ∈ nonZeroDivisors ℛ) [IsHausdorff (Ideal.span {(p : ℛ)}) ℛ]
     {u : ℕ → Localization.Away (p : ℛ)} {α β : Localization.Away (p : ℛ)}
@@ -269,11 +260,6 @@ theorem divGhost_apply (m : ℕ) (X : WittVector p ℛ) :
     divGhost p m X =
       PLoc.invPow p ℛ m * algebraMap ℛ (Localization.Away (p : ℛ)) (WittVector.ghostComponent m X) :=
   rfl
-
-theorem divGhost_zero_apply (X : WittVector p ℛ) :
-    divGhost p 0 X = algebraMap ℛ (Localization.Away (p : ℛ)) (X.coeff 0) := by
-  rw [divGhost_apply, PLoc.invPow_zero, one_mul, WittVector.ghostComponent_apply, wittPolynomial_zero,
-    MvPolynomial.aeval_X]
 
 theorem divGhost_verschiebung (m : ℕ) (X : WittVector p ℛ) :
     divGhost p (m + 1) (WittVector.verschiebung X) = divGhost p m X := by
@@ -459,12 +445,6 @@ theorem w_eq_zero_iff_mem_wKer (hp' : (p : ℛ) ∈ nonZeroDivisors ℛ)
     rw [w_of_truncate_map p π hπ, Submodule.Quotient.mk_eq_zero, WittGhost.divGhost_mem_pSub_iff p hp',
       of_mem_wKer_iff hp' hπ hπs, TruncWitt.truncate_map_mem_fontaineKer_iff hπ, Nat.add_sub_cancel]
 
-theorem w_map_map {ℛ' : Type w} [CommRing ℛ'] {A' : Type u'} [CommRing A'] (f : ℛ →+* ℛ')
-    (φ : A →+* A') (π' : ℛ' →+* A') (hcomm : π'.comp f = φ.comp π)
-    (hπ' : RingHom.ker π' ≤ Ideal.span {(p : ℛ')}) (Z : UnipotentWittCovector p ℛ) :
-    w p π' (map p φ (map p π Z)) = Submodule.Quotient.mk (PLoc.map p f (wUp p ℛ Z)) := by
-  rw [map_map, ← hcomm, ← map_map, w_map p π' hπ', wUp_map]
-
 end WRel
 
 end UnipotentWittCovector
@@ -528,32 +508,6 @@ theorem fst_sub_wUp_mem_pSub (hπ : RingHom.ker π ≤ Ideal.span {(p : g)})
   have := add_mem h h2
   rwa [sub_add_sub_cancel] at this
 
-theorem mk_fst_eq_w_snd (hπ : RingHom.ker π ≤ Ideal.span {(p : g)})
-    {x : (H.L →ₗ[𝓞] Localization.Away (p : g)) × (M →+ UnipotentWittCovector p S)}
-    (hx : x ∈ fontaineFunctor p H k π) (l : H.L) :
-    (Submodule.Quotient.mk (x.1 l) : Localization.Away (p : g) ⧸ PLoc.pSub p g) =
-      UnipotentWittCovector.w p π (x.2 l) := by
-  obtain ⟨Z, hZ, h⟩ := hx.2.2 l
-  rw [← hZ, UnipotentWittCovector.w_map p π hπ, h]
-
-theorem zero_prod_mem_fontaineFunctor_iff (hp' : (p : g) ∈ nonZeroDivisors g)
-    (hπ : RingHom.ker π ≤ Ideal.span {(p : g)}) (hπs : Surjective π)
-    (η : M →+ UnipotentWittCovector p S) :
-    ((0, η) : (H.L →ₗ[𝓞] Localization.Away (p : g)) × (M →+ UnipotentWittCovector p S)) ∈
-        fontaineFunctor p H k π ↔
-      (∀ m, η (H.F m) = UnipotentWittCovector.frobenius k p S (η m)) ∧
-      (∀ m, η (H.V m) = UnipotentWittCovector.verschiebung p S (η m)) ∧
-      ∀ l : H.L, η l ∈ UnipotentWittCovector.wKer p π := by
-  refine ⟨fun ⟨hF, hV, hL⟩ => ⟨hF, hV, fun l => ?_⟩, fun ⟨hF, hV, hL⟩ => ⟨hF, hV, fun l => ?_⟩⟩
-  · obtain ⟨Z, hZ, h⟩ := hL l
-    rw [← UnipotentWittCovector.w_eq_zero_iff_mem_wKer p π hp' hπ hπs, ← hZ,
-      UnipotentWittCovector.w_map p π hπ, ← h, LinearMap.zero_apply, Submodule.Quotient.mk_zero]
-  · obtain ⟨Z, hZ⟩ := UnipotentWittCovector.map_surjective p π hπs (η l)
-    refine ⟨Z, hZ, ?_⟩
-    have := (UnipotentWittCovector.w_eq_zero_iff_mem_wKer p π hp' hπ hπs (η l)).2 (hL l)
-    rw [← hZ, UnipotentWittCovector.w_map p π hπ] at this
-    rw [LinearMap.zero_apply, Submodule.Quotient.mk_zero, this]
-
 theorem map_mem_fontaineFunctor {g' : Type w'} [CommRing g'] [Algebra 𝓞 g'] {S' : Type v}
     [CommRing S'] [Algebra k S'] (π' : g' →+* S') (f : g →ₐ[𝓞] g') (φ : S →ₐ[k] S')
     (hcomm : π'.comp f.toRingHom = φ.toRingHom.comp π)
@@ -579,59 +533,14 @@ namespace UnipotentWittCovector.Examples
 
 variable (p : ℕ) [hp : Fact p.Prime] (S : Type v) [CommRing S]
 
-theorem wUp_one : wUp p S (one p S) = 1 := by
-  have h1 : (TruncatedWittVector.mk p fun _ : Fin 1 => (1 : S)) = WittVector.truncate 1 1 := by
-    ext i
-    rw [TruncatedWittVector.coeff_mk, WittVector.coeff_truncate, Fin.val_eq_zero i,
-      WittVector.one_coeff_zero]
-  rw [one, h1, wUp_of_truncate, WittGhost.divGhost_zero_apply, WittVector.one_coeff_zero, map_one]
-
 end UnipotentWittCovector.Examples
 
 namespace HondaSystem.Examples
 
 variable {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [hp : Fact p.Prime]
 
-noncomputable def mult : HondaSystem (p : 𝓞) 𝓞 where
-  toDieudonneDatum := DieudonneDatum.multOne (p : 𝓞)
-  L := ⊤
-  sh1_le x _ hx := by
-    obtain ⟨y, rfl⟩ := hx
-    exact ⟨y, Submodule.mem_top, rfl⟩
-  sh1_ge y _ := ⟨y, rfl⟩
-  sh2' := sup_top_eq _
-  sh3 x _ hx := hx
-
 variable (k : Type w) [CommRing k] [CharP k p]
 variable {g : Type u'} [CommRing g] [Algebra 𝓞 g] {S : Type v'} [CommRing S] [Algebra k S] (π : g →+* S)
-
-noncomputable def unitMap : (mult (𝓞 := 𝓞) p).L →ₗ[𝓞] Localization.Away (p : g) :=
-  (Algebra.linearMap 𝓞 (Localization.Away (p : g))).comp (Submodule.subtype _)
-
-omit hp in
-theorem unitMap_apply (l : (mult (𝓞 := 𝓞) p).L) :
-    unitMap (𝓞 := 𝓞) p (g := g) l = algebraMap 𝓞 (Localization.Away (p : g)) l := rfl
-
-theorem not_mem_fontaineFunctor (hπ : RingHom.ker π ≤ Ideal.span {(p : g)})
-    (h1 : (1 : Localization.Away (p : g)) ∉ PLoc.pSub p g) :
-    ((unitMap (𝓞 := 𝓞) p, 0) :
-        ((mult (𝓞 := 𝓞) p).L →ₗ[𝓞] Localization.Away (p : g)) × (𝓞 →+ UnipotentWittCovector p S)) ∉
-      fontaineFunctor p (mult (𝓞 := 𝓞) p) k π := by
-  intro hmem
-  have := fst_sub_wUp_mem_pSub (k := k) hπ hmem ⟨1, Submodule.mem_top⟩ (Z := 0)
-    (by rw [map_zero]; rfl)
-  rw [unitMap_apply, map_zero, sub_zero] at this
-  exact h1 (by simpa using this)
-
-theorem smul_unitMap_mem_fontaineFunctor :
-    (((p : 𝓞) • unitMap (𝓞 := 𝓞) p, 0) :
-        ((mult (𝓞 := 𝓞) p).L →ₗ[𝓞] Localization.Away (p : g)) × (𝓞 →+ UnipotentWittCovector p S)) ∈
-      fontaineFunctor p (mult (𝓞 := 𝓞) p) k π := by
-  refine ⟨fun m => by simp, fun m => by simp, fun l => ⟨0, by rw [map_zero]; rfl, ?_⟩⟩
-  rw [map_zero, LinearMap.smul_apply, unitMap_apply, Submodule.Quotient.eq, sub_zero, Algebra.smul_def,
-    IsScalarTower.algebraMap_apply 𝓞 g (Localization.Away (p : g)),
-    IsScalarTower.algebraMap_apply 𝓞 g (Localization.Away (p : g)), map_natCast, ← map_mul]
-  exact PLoc.algebraMap_mul_mem_pSub p _
 
 end HondaSystem.Examples
 

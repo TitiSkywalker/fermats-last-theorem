@@ -59,16 +59,6 @@ theorem eq_sum_smul_map_of_map_eq_qExpansion_sum_smul (M : ℕ) [NeZero M] (H : 
   simp only [PowerSeries.coeff_map, map_smul, PowerSeries.coeff_smul, smul_eq_mul, Algebra.smul_def]
   simp
 
-theorem eq_sum_C_mul_map_of_map_eq_qExpansion_sum_smul (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) {n : ℕ}
-    (f : Fin n → CuspForm (CohCarrier.GammaH M H) 2) (pf : Fin n → PowerSeries ℤ)
-    (hpf : ∀ i, ModularCurve.IsIntegralQExp (⇑(f i)) (pf i)) (a : Fin n → ↥(integralClosure ℤ ℂ))
-    (pg : PowerSeries ↥(integralClosure ℤ ℂ))
-    (hpg : pg.map (algebraMap ↥(integralClosure ℤ ℂ) ℂ) = UpperHalfPlane.qExpansion 1 (⇑(∑ i, ((a i : ℂ)) • f i))) :
-    pg = ∑ i, PowerSeries.C (a i) * (pf i).map (Int.castRingHom ↥(integralClosure ℤ ℂ)) := by
-  rw [eq_sum_smul_map_of_map_eq_qExpansion_sum_smul M H f pf hpf a pg hpg]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [PowerSeries.smul_eq_C_mul]
-
 theorem ofPowerSeries_map_sum_smul (K : Type*) [Field K] {n : ℕ} (φ : ↥(integralClosure ℤ ℂ) →+* K)
     (a : Fin n → ↥(integralClosure ℤ ℂ)) (pf : Fin n → PowerSeries ℤ) :
     HahnSeries.ofPowerSeries ℤ K ((∑ i, a i • (pf i).map (Int.castRingHom ↥(integralClosure ℤ ℂ))).map φ) =

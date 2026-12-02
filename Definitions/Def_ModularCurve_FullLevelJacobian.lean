@@ -192,11 +192,6 @@ theorem isLevelAutBar_levelAutBar {ζ : Idx q} {γ : SL(2, ℤ)}
   rw [levelAutBar, dif_pos h]
   exact h.choose_spec
 
-theorem levelAutBar_of_not {ζ : Idx q} {γ : SL(2, ℤ)}
-    (h : ¬ ∃ τ : fieldBar q M' ≃ₐ[AlgebraicClosure ℚ] fieldBar q M', IsLevelAutBar q M' ζ γ τ) :
-    levelAutBar q M' ζ γ = AlgEquiv.refl := by
-  rw [levelAutBar, dif_neg h]
-
 variable (q M')
 
 def levelOp (ζ : Idx q) (γ : SL(2, ℤ)) : jacComp q M' →+ jacComp q M' :=
@@ -205,17 +200,6 @@ def levelOp (ζ : Idx q) (γ : SL(2, ℤ)) : jacComp q M' →+ jacComp q M' :=
 theorem levelOp_apply (ζ : Idx q) (γ : SL(2, ℤ)) (x : jacComp q M') :
     levelOp q M' ζ γ x = SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ) • x :=
   rfl
-
-variable {q M'} in
-
-theorem levelOp_of_not {ζ : Idx q} {γ : SL(2, ℤ)}
-    (h : ¬ ∃ τ : fieldBar q M' ≃ₐ[AlgebraicClosure ℚ] fieldBar q M', IsLevelAutBar q M' ζ γ τ)
-    (x : jacComp q M') : levelOp q M' ζ γ x = x := by
-  rw [levelOp_apply, levelAutBar_of_not h]
-  have : SemilinearAut.ofAlgAut
-      (AlgEquiv.refl : fieldBar q M' ≃ₐ[AlgebraicClosure ℚ] fieldBar q M') = 1 :=
-    map_one _
-  rw [this, one_smul]
 
 def LevelAutInputs : Prop :=
   ∀ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' →
@@ -296,9 +280,6 @@ variable {q M'}
 
 theorem heckeGenJac_of_dvd {ℓ : ℕ} (h : ℓ ∣ q * M') : heckeGenJac q M' ℓ = 0 := by
   rw [heckeGenJac, dif_neg (fun h' => h'.2 h)]
-
-theorem heckeGenJac_of_not_prime {ℓ : ℕ} (h : ¬ ℓ.Prime) : heckeGenJac q M' ℓ = 0 := by
-  rw [heckeGenJac, dif_neg (fun h' => h h'.1)]
 
 theorem heckeGenJac_eval {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓqM : ¬ ℓ ∣ q * M') (hq : ℓ.Coprime q)
     (hqM : ℓ.Coprime (q ^ 2 * M')) (x : Jac q M') (ζ : Idx q) :

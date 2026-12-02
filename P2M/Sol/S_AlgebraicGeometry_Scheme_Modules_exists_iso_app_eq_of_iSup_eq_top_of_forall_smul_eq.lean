@@ -21,9 +21,6 @@ theorem map_map {M : X.Modules} {A B D : X.Opens} (hBA : B ≤ A) (hDB : D ≤ B
       M.presheaf.map (homOfLE (hDB.trans hBA)).op s := by
   rw [← ConcreteCategory.comp_apply, ← M.presheaf.map_comp]; rfl
 
-theorem map_irrel {M : X.Modules} {A B : X.Opens} (h h' : B ≤ A) (s : Γ(M, A)) :
-    M.presheaf.map (homOfLE h).op s = M.presheaf.map (homOfLE h').op s := rfl
-
 theorem map_le_refl {M : X.Modules} {A : X.Opens} (h : A ≤ A) (s : Γ(M, A)) :
     M.presheaf.map (homOfLE h).op s = s := by
   rw [Subsingleton.elim (homOfLE h) (𝟙 A), op_id, M.presheaf.map_id]; rfl

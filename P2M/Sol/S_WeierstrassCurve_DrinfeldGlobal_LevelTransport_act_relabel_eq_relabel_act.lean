@@ -46,23 +46,6 @@ theorem section_eq_of_mono {T : Type u} [CommRing T] (V : WeierstrassCurve.Proje
   simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at h ⊢
   exact (cancel_mono g).mp h
 
-theorem mul_val_congr {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {S : Scheme.{u}} {s s' : S ⟶ Spec (CommRingCat.of R)} (e : s = s')
-    (x y : SchemeHomOver s f) (x' y' : SchemeHomOver s' f) (hx : x.1 = x'.1) (hy : y.1 = y'.1) :
-    (G.mul s x y).1 = (G.mul s' x' y').1 := by
-  subst e
-  cases Subtype.ext hx
-  cases Subtype.ext hy
-  rfl
-
-theorem inv_val_congr {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {S : Scheme.{u}} {s s' : S ⟶ Spec (CommRingCat.of R)} (e : s = s')
-    (x : SchemeHomOver s f) (x' : SchemeHomOver s' f) (hx : x.1 = x'.1) :
-    (G.inv s x).1 = (G.inv s' x').1 := by
-  subst e
-  cases Subtype.ext hx
-  rfl
-
 theorem inv_natural {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
     (G : RelativeGroupLaw R f) {S S' : Scheme.{u}} (t : S ⟶ Spec (CommRingCat.of R))
     (t' : S' ⟶ Spec (CommRingCat.of R)) (ψ : S' ⟶ S) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :

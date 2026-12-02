@@ -110,10 +110,6 @@ variable {N : ℕ} (ℓ : ℕ) [hℓ : Fact ℓ.Prime]
 abbrev levelU (N : ℕ) : Subgroup (GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) :=
   levelOne (𝓞 ℚ) ℚ (ratLevel N) ⊓ finiteAdelicGL2Subgroup ℚ
 
-theorem mem_levelU_iff (T : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) :
-    T ∈ levelU N ↔ glFin (𝓞 ℚ) ℚ T ∈ finiteLevelOne (𝓞 ℚ) ℚ (ratLevel N) ∧ glArch (𝓞 ℚ) ℚ T = 1 :=
-  Iff.rfl
-
 theorem padicToAdelic_mem_levelU (hN : N ≠ 0) (hℓN : ¬ ℓ ∣ N) {k : GL (Fin 2) ℚ_[ℓ]}
     (hk : k ∈ LocalGL2.integralSubgroup ℤ_[ℓ] ℚ_[ℓ]) : padicToAdelic ℓ k ∈ levelU N := by
   obtain ⟨y, rfl⟩ := hk

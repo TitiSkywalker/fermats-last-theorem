@@ -166,12 +166,6 @@ section BaseChange
 
 variable (A : Type u) [CommRing A] [Algebra R A]
 
-theorem d_baseChange_comp_iota0_baseChange :
-    (d.baseChange A) ∘ₗ ((iota0 d).baseChange A)
-      = -(((lift d).baseChange A) ∘ₗ ((dK d).baseChange A)) := by
-  rw [← LinearMap.baseChange_comp, comm, LinearMap.baseChange_comp, LinearMap.baseChange_neg,
-    LinearMap.neg_comp]
-
 variable [Module.Flat R C1]
 
 theorem subtype_baseChange_injective :

@@ -93,9 +93,6 @@ def toG {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver 
 theorem toG_coe {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t (fr f)) :
     (toG x).1 = x.1 ≫ ιr G := rfl
 
-theorem toG_eq {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t (fr f)) :
-    toG x = NeronModelInfra.schemeHomOverComp x (⟨ιr G, rfl⟩ : SchemeHomOver (fr f) f) := rfl
-
 theorem toG_injective {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} :
     Function.Injective (toG (f := f) (T := T) (t := t)) := by
   intro x y h

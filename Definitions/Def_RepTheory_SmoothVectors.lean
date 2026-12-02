@@ -31,15 +31,6 @@ theorem isSmoothVector_iff_exists_isOpen_subgroup [ContinuousMul G] {v : M} :
   · rintro ⟨U, hUo, hUv⟩
     exact Subgroup.isOpen_mono (fun u hu => MulAction.mem_stabilizer_iff.mpr (hUv u hu)) hUo
 
-theorem isSmoothVector_iff_exists_openSubgroup [ContinuousMul G] {v : M} :
-    IsSmoothVector G v ↔ ∃ U : OpenSubgroup G, ∀ u ∈ U, u • v = v := by
-  rw [isSmoothVector_iff_exists_isOpen_subgroup]
-  constructor
-  · rintro ⟨U, hUo, hUv⟩
-    exact ⟨⟨U, hUo⟩, hUv⟩
-  · rintro ⟨U, hUv⟩
-    exact ⟨U.toSubgroup, U.isOpen, hUv⟩
-
 theorem isSmoothVector_iff_exists_isCompact_isOpen_subgroup [ContinuousMul G]
     (hex : ∃ K : Subgroup G, IsCompact (K : Set G) ∧ IsOpen (K : Set G)) {v : M} :
     IsSmoothVector G v ↔
@@ -141,18 +132,6 @@ variable {G R M}
 theorem mem_smoothVectors_iff {v : M} : v ∈ smoothVectors G R M ↔ IsSmoothVector G v :=
   Iff.rfl
 
-theorem smul_mem_smoothVectors (g : G) {v : M} (hv : v ∈ smoothVectors G R M) :
-    g • v ∈ smoothVectors G R M :=
-  IsSmoothVector.smul hv g
-
-theorem smul_mem_smoothVectors_iff (g : G) {v : M} :
-    g • v ∈ smoothVectors G R M ↔ v ∈ smoothVectors G R M := by
-  constructor
-  · intro hv
-    have h := smul_mem_smoothVectors g⁻¹ hv
-    rwa [inv_smul_smul] at h
-  · exact smul_mem_smoothVectors g
-
 end Submodule
 
 section Restriction
@@ -243,78 +222,6 @@ section Engine
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G]
 variable {M : Type*} [Zero M]
-
-theorem isSmoothVector_rightTranslationFn_of_isLocallyConstant_of_hasCompactSupport
-    [NonarchimedeanGroup G] {f : G → M}
-    (hlc : IsLocallyConstant f) (hsupp : HasCompactSupport f) :
-    IsSmoothVector G (RightTranslationFn.mk f) := by
-  classical
-
-  have key : ∀ x : G, ∃ V : Subgroup G, IsOpen (V : Set G) ∧ ∀ v ∈ V, f (x * v) = f x := by
-    intro x
-    obtain ⟨U, hUopen, hxU, hUconst⟩ := hlc.exists_open x
-    have h1 : (fun v : G => x * v) ⁻¹' U ∈ 𝓝 (1 : G) :=
-      (hUopen.preimage (continuous_const.mul continuous_id)).mem_nhds (by simpa using hxU)
-    obtain ⟨V, hV⟩ := NonarchimedeanGroup.is_nonarchimedean _ h1
-    exact ⟨V.toSubgroup, V.isOpen, fun v hv => hUconst _ (hV hv)⟩
-  choose V hVopen hVconst using key
-
-  set T : G → Set G := fun x => (fun y : G => x⁻¹ * y) ⁻¹' (V x : Set G) with hTdef
-  have hTopen : ∀ x, IsOpen (T x) := fun x =>
-    (hVopen x).preimage (continuous_const.mul continuous_id)
-  have hmemT : ∀ x, x ∈ T x := fun x => by
-    show x⁻¹ * x ∈ (V x : Set G)
-    rw [inv_mul_cancel]
-    exact (V x).one_mem
-  obtain ⟨t, ht⟩ := IsCompact.elim_finite_subcover hsupp
-    (fun x : tsupport f => T (x : G)) (fun x => hTopen (x : G))
-    (fun y hy => Set.mem_iUnion.mpr ⟨⟨y, hy⟩, hmemT y⟩)
-
-  set W : Subgroup G := ⨅ x : t, V ((x : tsupport f) : G) with hWdef
-  have hWopen : IsOpen (W : Set G) := by
-    rw [hWdef, Subgroup.coe_iInf]
-    exact isOpen_iInter_of_finite fun x => hVopen _
-  have hWle : ∀ (x : tsupport f), x ∈ t → W ≤ V (x : G) := by
-    intro x hx
-    rw [hWdef]
-    exact iInf_le _ (⟨x, hx⟩ : t)
-
-  have hfix : ∀ w ∈ W, ∀ y : G, f (y * w) = f y := by
-    intro w hw y
-    by_cases hy : ∃ x : tsupport f, x ∈ t ∧ y ∈ T (x : G)
-    · obtain ⟨x, hxt, hyx⟩ := hy
-      have hv : (x : G)⁻¹ * y ∈ V (x : G) := hyx
-      have hvw : (x : G)⁻¹ * (y * w) ∈ V (x : G) := by
-        have heq : (x : G)⁻¹ * (y * w) = ((x : G)⁻¹ * y) * w := by rw [mul_assoc]
-        rw [heq]
-        exact (V (x : G)).mul_mem hv (hWle x hxt hw)
-      have h1 : f (y * w) = f (x : G) := by
-        have h2 := hVconst (x : G) _ hvw
-        rwa [mul_inv_cancel_left] at h2
-      have h3 : f y = f (x : G) := by
-        have h4 := hVconst (x : G) _ hv
-        rwa [mul_inv_cancel_left] at h4
-      rw [h1, h3]
-    · have hy' : ∀ x : tsupport f, x ∈ t → y ∉ T (x : G) := fun x hx hmem => hy ⟨x, hx, hmem⟩
-      have hy1 : y ∉ tsupport f := by
-        intro hmem
-        obtain ⟨x, hxt, hyx⟩ := Set.mem_iUnion₂.mp (ht hmem)
-        exact hy' x hxt hyx
-      have hy2 : y * w ∉ tsupport f := by
-        intro hmem
-        obtain ⟨x, hxt, hyx⟩ := Set.mem_iUnion₂.mp (ht hmem)
-        refine hy' x hxt ?_
-        have hvw : (x : G)⁻¹ * (y * w) ∈ V (x : G) := hyx
-        have heq : (x : G)⁻¹ * y = ((x : G)⁻¹ * (y * w)) * w⁻¹ := by group
-        show (x : G)⁻¹ * y ∈ (V (x : G) : Set G)
-        rw [heq]
-        exact (V (x : G)).mul_mem hvw ((V (x : G)).inv_mem (hWle x hxt hw))
-      rw [image_eq_zero_of_notMem_tsupport hy1, image_eq_zero_of_notMem_tsupport hy2]
-
-  rw [isSmoothVector_iff_isOpen_stabilizer]
-  refine Subgroup.isOpen_mono (H₁ := W) (fun w hw => ?_) hWopen
-  rw [MulAction.mem_stabilizer_iff]
-  exact RightTranslationFn.ext fun y => hfix w hw y
 
 end Engine
 

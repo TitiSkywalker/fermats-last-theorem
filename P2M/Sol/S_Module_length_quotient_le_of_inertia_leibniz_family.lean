@@ -48,14 +48,6 @@ theorem apply_conj_eq_nsmul (I : Subgroup G) (f : G → C) (hadd : ∀ a ∈ I, 
   rw [this, hadd _ (I.pow_mem hw _) _ (I.pow_mem hτ _), apply_pow I f hadd w hw, apply_pow I f hadd τ hτ, hC,
     zero_add]
 
-theorem op_apply_eq_nsmul (I : Subgroup G) (f : G → C) (hadd : ∀ a ∈ I, ∀ b ∈ I, f (a * b) = f a + f b)
-    (p m q : ℕ) (hC : ∀ c : C, p ^ m • c = 0) (σ : G)
-    (hdivI : ∀ τ ∈ I, ∃ w ∈ I, w ^ (p ^ m) = σ * τ * σ⁻¹ * (τ ^ q)⁻¹)
-    (A : C → C) (hequiv : ∀ τ ∈ I, f (σ * τ * σ⁻¹) = A (f τ))
-    (τ : G) (hτ : τ ∈ I) : A (f τ) = q • f τ := by
-  rw [← hequiv τ hτ]
-  exact apply_conj_eq_nsmul I f hadd p m q hC σ hdivI τ hτ
-
 theorem apply_eq_nsmul_apply_gen (I : Subgroup G) (f : G → C) (hadd : ∀ a ∈ I, ∀ b ∈ I, f (a * b) = f a + f b)
     (p m : ℕ) (hC : ∀ c : C, p ^ m • c = 0) (γ : G) (hγI : γ ∈ I)
     (τ : G) (j : ℕ) (x w : G) (hx : x ∈ I) (hw : w ∈ I) (hτ : τ = γ ^ j * x ^ (p ^ m) * w ^ (p ^ m)) :

@@ -132,12 +132,6 @@ theorem toCornerRing_eq_zero_of_forall_smul_eq_zero (b : ↥𝕋)
   rw [subalg_smul_def] at h0
   rw [h0, map_zero]
 
-theorem gOp_T_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S) (hℓM : ¬ ℓ ∣ M) [NeZero ℓ] (v : H1 M ⊤ 𝒪) :
-    (gOp M S 𝒪 k hcomm θbar (Gen.T ℓ hℓ hℓS hℓM)) • v = heckeT M ⊤ ℓ 𝒪 v := rfl
-
-theorem gOp_U_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓM : ℓ ∣ M) [NeZero ℓ] (v : H1 M ⊤ 𝒪) :
-    (gOp M S 𝒪 k hcomm θbar (Gen.U ℓ hℓ hℓM)) • v = heckeT M ⊤ ℓ 𝒪 v := rfl
-
 theorem gOp_dia_smul (d : (ZMod M)ˣ) (v : H1 M ⊤ 𝒪) :
     (gOp M S 𝒪 k hcomm θbar (Gen.dia d)) • v = v := by
   rw [gOp_dia_eq_one, one_smul]

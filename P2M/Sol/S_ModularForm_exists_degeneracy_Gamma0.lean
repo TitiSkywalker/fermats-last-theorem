@@ -88,22 +88,6 @@ theorem exists_modularForm {M N d : ℕ} [NeZero N] (hdiv : d * M ∣ N)
   rw [ModularForm.IsGLPos.coe_smul, Pi.smul_apply, coe_restrictMF, ModularForm.coe_translate,
     slash_heckeDiagMatrix_apply k hd, smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hdk, one_mul]
 
-theorem exists_cuspForm {M N d : ℕ} [NeZero N] (hdiv : d * M ∣ N)
-    (f : CuspForm (CongruenceSubgroup.Gamma0 M) k) :
-    ∃ g : CuspForm (CongruenceSubgroup.Gamma0 N) k,
-      ⇑g = fun τ ↦ f (ModularForm.heckeDiagMatrix d • τ) := by
-  have hd : d ≠ 0 := by
-    rintro rfl
-    rw [zero_mul, zero_dvd_iff] at hdiv
-    exact NeZero.ne N hdiv
-  have hdk : ((d : ℂ) ^ (k - 1)) ≠ 0 := zpow_ne_zero _ (Nat.cast_ne_zero.mpr hd)
-  refine ⟨((d : ℂ) ^ (k - 1))⁻¹ •
-    restrictCF (Gamma0_le_conj_Gamma0 hd hdiv) (CuspForm.translate f (heckeDiagMatrix d)), ?_⟩
-  funext τ
-  rw [CuspForm.IsGLPos.coe_smul, Pi.smul_apply, coe_restrictCF]
-  show ((d : ℂ) ^ (k - 1))⁻¹ • (⇑f ∣[k] heckeDiagMatrix d) τ = _
-  rw [slash_heckeDiagMatrix_apply k hd, smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ hdk, one_mul]
-
 end ModularForm.DegeneracyPort
 p2m_reactivate "P2MW.S_ModularForm_exists_degeneracy_Gamma0.ModularForm P2MW.S_ModularForm_exists_degeneracy_Gamma0.ModularForm.DegeneracyPort"
 p2m_reactivate "P2MW.S_ModularForm_exists_degeneracy_Gamma0.ModularForm"

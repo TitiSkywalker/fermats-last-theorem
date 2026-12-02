@@ -92,20 +92,6 @@ theorem fadContentHom_apply (u : (FiniteAdeleRing (𝓞 K) K)ˣ) :
     fadContentHom K u = ∏ᶠ v : HeightOneSpectrum (𝓞 K), (primeUnit K v) ^ (placeOrd K u v) :=
   rfl
 
-theorem fadContentHom_single_uniformizer (u : (FiniteAdeleRing (𝓞 K) K)ˣ)
-    {v : HeightOneSpectrum (𝓞 K)}
-    (huw : ∀ w : HeightOneSpectrum (𝓞 K), w ≠ v →
-      Valued.v ((u : FiniteAdeleRing (𝓞 K) K) w) = 1)
-    (huv : Valued.v ((u : FiniteAdeleRing (𝓞 K) K) v) = WithZero.exp (-1 : ℤ)) :
-    fadContentHom K u = primeUnit K v := by
-  rw [fadContentHom_apply]
-  rw [finprod_eq_single _ v]
-  · have : placeOrd K u v = 1 := by unfold placeOrd; rw [huv, WithZero.log_exp]; ring
-    rw [this, zpow_one]
-  · intro w hwv
-    have : placeOrd K u w = 0 := (placeOrd_eq_zero_iff K u w).mpr (huw w hwv)
-    rw [this, zpow_zero]
-
 end StageA
 
 section StageB
@@ -750,10 +736,6 @@ theorem denseRange_algebraMap_pi_mixedAbs (S : Finset (HeightOneSpectrum (𝓞 K
   let ⟨N, h⟩ := Metric.tendsto_atTop.1 htend r hr
   exact ⟨y N, dist_comm z (algebraMap K _ (y N)) ▸ h N le_rfl⟩
 
-theorem denseRange_algebraMap_pi_mixedAbs_empty :
-    DenseRange (algebraMap K ((w : InfinitePlace K) → WithAbs w.1)) :=
-  InfinitePlace.denseRange_algebraMap_pi K
-
 end NumberField
 
 end Fold_MixedApprox
@@ -768,24 +750,6 @@ p2m_export "HeckeCharacter" "IsFiniteOrderHeckeChar idealMultiplicity AdmitsModu
 p2m_open "HeckeCharacter"
 
 variable (K : Type*) [Field K] [NumberField K]
-
-theorem isometry_finitePlaceEmbedding_withAbs (v : HeightOneSpectrum (𝓞 K)) :
-    Isometry (fun x : WithAbs (FinitePlace.mk v).1 =>
-      FinitePlace.embedding v (WithAbs.equiv (FinitePlace.mk v).1 x)) := by
-  refine Isometry.of_dist_eq (fun x y => ?_)
-  rw [dist_eq_norm, dist_eq_norm, ← map_sub (FinitePlace.embedding v),
-    show WithAbs.equiv _ x - WithAbs.equiv _ y
-      = WithAbs.ofAbs (v := (FinitePlace.mk v).1) (x - y) from (WithAbs.ofAbs_sub _ _ _).symm]
-  exact (FinitePlace.mk_apply v (WithAbs.ofAbs (x - y))).symm
-
-theorem valuation_le_of_adicAbv_le (v : HeightOneSpectrum (𝓞 K)) {x y : K}
-    (h : NumberField.HeightOneSpectrum.adicAbv K v x
-      ≤ NumberField.HeightOneSpectrum.adicAbv K v y) :
-    v.valuation K x ≤ v.valuation K y := by
-  rw [NumberField.HeightOneSpectrum.adicAbv_def, NumberField.HeightOneSpectrum.adicAbv_def] at h
-  exact (WithZeroMulInt.toNNReal_strictMono
-    (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal v)).le_iff_le.mp
-    (by exact_mod_cast h)
 
 theorem sign_eq_of_withAbs_dist_lt (τ : K →+* ℝ) (α t : K) (ht : t ≠ 0)
     (h : (placeOf K τ).1 (α - t) < (placeOf K τ).1 t) :

@@ -178,12 +178,6 @@ theorem isUnit_sub_one_of_sub_two_mem {B : Type} [CommRing B] [IsLocalRing B] {p
 
 variable {A : Type} [CommRing A] [IsLocalRing A] {B : Type} [CommRing B] [IsLocalRing B]
 
-theorem det_baseChangeAlong_apply (f : A →+* B) (hf : IsLocalHom f) (ρ : GaloisRepAdic A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    LinearMap.det ((ρ.baseChangeAlong f hf).ρ σ) = f (LinearMap.det (ρ.ρ σ)) := by
-  letI := f.toAlgebra
-  exact LinearMap.det_baseChange (ρ.ρ σ)
-
 theorem level (f : A →+* B) (hf : IsLocalHom f) (ρ : GaloisRepAdic A) {p : ℕ}
     (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime p)
     (hdetB : (ρ.baseChangeAlong f hf).DetIsCyclotomic p)

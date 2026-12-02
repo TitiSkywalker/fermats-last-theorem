@@ -258,8 +258,6 @@ lemma θ_mem (c : k) : θ p c ∈ O := by
 
 def θO : k →+* O := (θ p).codRestrict O.toSubring (θ_mem p O f hind)
 
-lemma algebraMap_θO (c : k) : algebraMap O P.functionField (θO p O f hind c) = θ p c := rfl
-
 end Constants
 
 section Aux

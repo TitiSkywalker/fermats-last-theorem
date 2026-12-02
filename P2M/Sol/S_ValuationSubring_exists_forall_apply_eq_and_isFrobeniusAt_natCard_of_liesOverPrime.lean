@@ -36,17 +36,6 @@ theorem mul_mem_goodSet {L : IntermediateField ↥K (AlgebraicClosure ℚ)} {σ 
   congr 1
   exact Subtype.ext e
 
-theorem isOpen_goodSet (L : IntermediateField ↥K (AlgebraicClosure ℚ)) [FiniteDimensional ↥K ↥L] :
-    IsOpen (goodSet K A q d L) := by
-  rw [isOpen_iff_mem_nhds]
-  intro σ hσ
-
-  have hopen : IsOpen ((fun τ => σ * τ) '' (L.fixingSubgroup : Set (AlgebraicClosure ℚ ≃ₐ[↥K] AlgebraicClosure ℚ))) :=
-    (Homeomorph.mulLeft σ).isOpenMap _ (IntermediateField.fixingSubgroup_isOpen L)
-  refine Filter.mem_of_superset (hopen.mem_nhds ⟨1, L.fixingSubgroup.one_mem, mul_one σ⟩) ?_
-  rintro _ ⟨τ, hτ, rfl⟩
-  exact mul_mem_goodSet K A q d hσ hτ
-
 theorem isClosed_goodSet (L : IntermediateField ↥K (AlgebraicClosure ℚ)) [FiniteDimensional ↥K ↥L] :
     IsClosed (goodSet K A q d L) := by
   rw [← isOpen_compl_iff, isOpen_iff_mem_nhds]

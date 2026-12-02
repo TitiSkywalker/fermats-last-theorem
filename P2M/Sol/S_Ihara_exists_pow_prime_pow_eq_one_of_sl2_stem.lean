@@ -345,10 +345,6 @@ noncomputable def frobLin : GaloisField q 2 →ₗ[ZMod q] GaloisField q 2 where
 
 @[scoped simp] theorem frobLin_apply (x : GaloisField q 2) : frobLin q x = x ^ q := rfl
 
-theorem frobLin_algebraMap (c : ZMod q) :
-    frobLin q (algebraMap (ZMod q) (GaloisField q 2) c) = algebraMap (ZMod q) (GaloisField q 2) c := by
-  rw [frobLin_apply, ← map_pow, ZMod.pow_card]
-
 theorem frobLin_frobLin (x : GaloisField q 2) : frobLin q (frobLin q x) = x := by
   rw [frobLin_apply, frobLin_apply, ← pow_mul, ← pow_two]
   haveI : Fintype (GaloisField q 2) := Fintype.ofFinite _
@@ -1001,19 +997,6 @@ theorem eq_two_part_pow_of_sq_eq_one {Γ : Type*} [Group Γ] [IsCyclic Γ] [Fini
       Finset.card_singleton]
   have := (Finset.card_le_card hsub).trans hle
   omega
-
-theorem not_dvd_index_of_card_eq_ordProj {G : Type*} [Group G] [Finite G]
-    {H : Subgroup G} {ℓ : ℕ} (hℓ : ℓ.Prime)
-    (hcard : Nat.card H = ℓ ^ (Nat.card G).factorization ℓ) : ¬ ℓ ∣ H.index := by
-  intro hdvd
-  have hG0 : Nat.card G ≠ 0 := Nat.card_pos.ne'
-  have hmul : Nat.card H * H.index = Nat.card G := Subgroup.card_mul_index H
-  obtain ⟨d, hd⟩ := hdvd
-  have key : Nat.card G = ℓ ^ ((Nat.card G).factorization ℓ + 1) * d := by
-    conv_lhs => rw [← hmul]
-    rw [hcard, hd, pow_succ]
-    ring
-  exact Nat.pow_succ_factorization_not_dvd hG0 hℓ ⟨d, key⟩
 
 section ArmBuilders
 

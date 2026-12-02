@@ -78,11 +78,6 @@ variable (het : ∀ (B : Type) [CommRing B] [Algebra 𝒪 B] (B₀ : Type) [Comm
     ∀ (x₀ : (AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.corep Onr) (Omega K₀ π)) (AlgFunctor.const G)).obj B₀) (y : (Scheme.nilpPoints fM).obj B), (Scheme.nilpPoints fM).map p y = Θf B₀ hB₀ x₀ →
       ∃! x : (AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.corep Onr) (Omega K₀ π)) (AlgFunctor.const G)).obj B, (AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.corep Onr) (Omega K₀ π)) (AlgFunctor.const G)).map p x = x₀ ∧ Θf B hB x = y)
 
-omit [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] in
-
-theorem algebraMap_eq_zero (k : Type) [Field k] [Algebra 𝒪 k] (hk : IsNilpotent (algebraMap 𝒪 k π)) : algebraMap 𝒪 k π = 0 :=
-  hk.eq_zero
-
 include hπ hres hunr hOnr_max hOnr_alg hnat het in
 
 theorem main :

@@ -79,11 +79,6 @@ theorem assoc_eq_algAssoc (z : (A ⊗[R] A) ⊗[R] A) :
       | add a b ha hb => rw [TensorProduct.add_tmul, map_add, map_add, ha, hb]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-theorem assoc_symm_eq_algAssoc_symm (z : A ⊗[R] (A ⊗[R] A)) :
-    (TensorProduct.assoc R A A A).symm z = (Algebra.TensorProduct.assoc R R R A A A).symm z := by
-  apply (TensorProduct.assoc R A A A).injective
-  rw [LinearEquiv.apply_symm_apply, assoc_eq_algAssoc, AlgEquiv.apply_symm_apply]
-
 noncomputable def swap23 : A ⊗[R] (A ⊗[R] A) ≃ₐ[R] A ⊗[R] (A ⊗[R] A) :=
   Algebra.TensorProduct.congr (AlgEquiv.refl : A ≃ₐ[R] A) (Algebra.TensorProduct.comm R A A)
 

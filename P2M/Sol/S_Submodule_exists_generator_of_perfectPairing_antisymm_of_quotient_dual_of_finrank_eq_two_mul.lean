@@ -226,9 +226,6 @@ theorem mem_Ebar_iff {E : Submodule A P} (hrE : ∀ w : P, r • w ∈ E) (v : P
   · intro hv
     exact ⟨v, hv, rfl⟩
 
-theorem mem_Ebar_iff' {E : Submodule A P} (u : κ → Rr) : u ∈ Ebar r E ↔ ∃ v ∈ E, redP r v = u :=
-  Iff.rfl
-
 variable (β : P →ₗ[𝒪] P →ₗ[𝒪] 𝒪)
 
 def Bbar : (κ → Rr) →ₗ[Rr] (κ → Rr) →ₗ[Rr] Rr :=

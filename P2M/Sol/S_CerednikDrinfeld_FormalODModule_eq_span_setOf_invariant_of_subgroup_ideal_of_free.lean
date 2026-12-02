@@ -193,11 +193,6 @@ theorem mem_radical_bot_of_isNilpotent {S : Type} [CommRing S] {s : S} (h : IsNi
   obtain ⟨n, hn⟩ := h
   exact ⟨n, by simp [hn]⟩
 
-theorem isNilpotent_of_mem_radical_bot {S : Type} [CommRing S] {s : S} (h : s ∈ (⊥ : Ideal S).radical) :
-    IsNilpotent s := by
-  obtain ⟨n, hn⟩ := h
-  exact ⟨n, by simpa using hn⟩
-
 abbrev wpt {S L : Type} [CommRing S] [Algebra B S] [CommRing L] [Algebra B L]
     (a : Fin 2 → S) (b : Fin 2 → L) : Fin 2 ⊕ Fin 2 → S ⊗[B] L :=
   Sum.elim (fun j => a j ⊗ₜ[B] (1 : L)) (fun j => (1 : S) ⊗ₜ[B] b j)

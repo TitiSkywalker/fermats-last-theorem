@@ -42,9 +42,6 @@ section Std
 
 variable {R : Type} [CommRing R] {K : Type} [Field K] [Algebra R K]
 
-theorem coe_latticeMapEquiv (g : Matrix.GeneralLinearGroup (Fin 2) K) (M : Submodule R (Fin 2 → K)) (v : ↥M) :
-    ((latticeMapEquiv g M v : ↥(latticeMap g M)) : Fin 2 → K) = (g : Matrix (Fin 2) (Fin 2) K) *ᵥ (v : Fin 2 → K) := rfl
-
 theorem coe_stdBasisVec (i : Fin 2) :
     ((stdBasisVec (𝒪 := R) K i : ↥(stdFullLattice (𝒪 := R) K).1) : Fin 2 → K) = Pi.single i 1 := rfl
 

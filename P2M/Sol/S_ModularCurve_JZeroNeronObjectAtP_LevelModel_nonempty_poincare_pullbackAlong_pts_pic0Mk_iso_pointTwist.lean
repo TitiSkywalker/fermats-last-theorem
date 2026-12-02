@@ -82,14 +82,6 @@ def unitOf (A B : X.Modules) (h : Nonempty (A ⊗ B ≅ 𝟙_ X.Modules)) : (Cls
 @[scoped simp] theorem val_unitOf (A B : X.Modules) (h) : (unitOf A B h : ClsMon X) = cls A := rfl
 @[scoped simp] theorem inv_unitOf (A B : X.Modules) (h) : ((unitOf A B h)⁻¹ : (ClsMon X)ˣ) = (cls B : ClsMon X) := rfl
 
-def pullbackCls (f : X ⟶ Y) : ClsMon Y →* ClsMon X where
-  toFun := Quotient.map (fun A => (Scheme.Modules.pullback f).obj A) (fun _ _ h => ⟨(Scheme.Modules.pullback f).mapIso h.some⟩)
-  map_one' := Quotient.sound ⟨Scheme.Modules.pullbackTensorUnitObjIso f⟩
-  map_mul' a b := Quotient.inductionOn₂ a b fun A B => Quotient.sound ⟨Scheme.Modules.pullbackTensorObjIso f A B⟩
-
-theorem pullbackCls_cls (f : X ⟶ Y) (A : Y.Modules) :
-    pullbackCls f (cls A) = cls ((Scheme.Modules.pullback f).obj A) := rfl
-
 end PrincTriv
 p2m_reactivate "P2MW.S_ModularCurve_JZeroNeronObjectAtP_LevelModel_nonempty_poincare_pullbackAlong_pts_pic0Mk_iso_pointTwist.PrincTriv"
 
@@ -133,31 +125,6 @@ theorem idealUnit_pow {I : X.IdealSheafData} (hI : I.IsInvertible) (k : ℕ) :
       _ = idealUnit (I ^ k) (hI.pow k) * idealUnit I hI := idealUnit_mul _ _ _
       _ = idealUnit I hI ^ (k + 1) := by rw [ih, pow_succ]
 
-theorem cls_foldr {n : ℕ} (c : Fin n → Fin 2) (j : Fin 2) (A B : Fin n → X.Modules) (l : List (Fin n)) :
-    cls (l.foldr (fun i M => if c i = j then A i ⊗ B i ⊗ M else M) (𝟙_ X.Modules)) =
-      (l.map fun i => if c i = j then cls (A i) * cls (B i) else 1).prod := by
-  induction l with
-  | nil => rfl
-  | cons i l ih =>
-    simp only [List.foldr_cons, List.map_cons, List.prod_cons]
-    split_ifs with h
-    · rw [cls_tensor, cls_tensor, ih, mul_assoc]
-    · rw [ih, one_mul]
-
-theorem cls_twist {n : ℕ} (c : Fin n → Fin 2) (j : Fin 2) (I : Fin n → X.IdealSheafData)
-    (hI : ∀ i, (I i).IsInvertible) (pos neg : Fin n → ℕ) :
-    cls ((List.finRange n).foldr
-        (fun i M => if c i = j then ((I i) ^ (pos i)).invModule ⊗ ((I i) ^ (neg i)).module ⊗ M else M)
-        (𝟙_ X.Modules)) =
-      ↑((∏ i ∈ Finset.univ.filter (fun i => c i = j), idealUnit (I i) (hI i) ^ ((pos i : ℤ) - (neg i : ℤ)))⁻¹) := by
-  rw [cls_foldr c j (fun i => ((I i) ^ (pos i)).invModule) (fun i => ((I i) ^ (neg i)).module),
-    ← Fin.prod_univ_def, ← Finset.prod_filter, ← Finset.prod_inv_distrib, Units.coe_prod]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [show cls (((I i) ^ (pos i)).invModule) = ↑((idealUnit _ ((hI i).pow (pos i)))⁻¹) from rfl,
-    show cls (((I i) ^ (neg i)).module) = ↑(idealUnit _ ((hI i).pow (neg i))) from rfl,
-    idealUnit_pow, idealUnit_pow, ← Units.val_mul, ← zpow_neg, neg_sub, zpow_sub, zpow_natCast, zpow_natCast,
-    mul_comm]
-
 theorem prod_inv_mul_zpow {ι G : Type*} [CommGroup G] [DecidableEq ι] (s : Finset ι) (a : ι → G) (b : G) (m : ι → ℤ) :
     ∏ i ∈ s, ((a i)⁻¹ * b) ^ (m i) = (∏ i ∈ s, (a i) ^ (m i))⁻¹ * b ^ (∑ i ∈ s, m i) := by
   induction s using Finset.induction_on with
@@ -189,9 +156,6 @@ theorem cls_twist' {n : ℕ} (I : Fin n → X.IdealSheafData) (hI : ∀ i, (I i)
     show cls (((I i) ^ (neg i)).module) = ↑(idealUnit _ ((hI i).pow (neg i))) from rfl,
     idealUnit_pow, idealUnit_pow, ← Units.val_mul, ← zpow_neg, neg_sub, zpow_sub, zpow_natCast, zpow_natCast,
     mul_comm]
-
-theorem idealUnit_congr' {I J : X.IdealSheafData} (hI : I.IsInvertible) (h : I = J) :
-    idealUnit I hI = idealUnit J (h ▸ hI) := by subst h; rfl
 
 end PrincTriv
 p2m_reactivate "P2MW.S_ModularCurve_JZeroNeronObjectAtP_LevelModel_nonempty_poincare_pullbackAlong_pts_pic0Mk_iso_pointTwist.PrincTriv"

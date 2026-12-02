@@ -54,12 +54,6 @@ variable {R S H T : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing H] 
 def resPt (f : WithConv (S ⊗[R] H →ₐ[S] T)) : WithConv (H →ₐ[R] T) :=
   toConv (((ofConv f).restrictScalars R).comp (Algebra.TensorProduct.includeRight : H →ₐ[R] S ⊗[R] H))
 
-omit [Bialgebra R H] in
-theorem resPt_apply' [Algebra R H] (f : WithConv (S ⊗[R] H →ₐ[S] T)) (h : H) :
-    ofConv (toConv (((ofConv f).restrictScalars R).comp
-      (Algebra.TensorProduct.includeRight : H →ₐ[R] S ⊗[R] H)) : WithConv (H →ₐ[R] T)) h =
-      ofConv f ((1 : S) ⊗ₜ[R] h) := rfl
-
 @[scoped simp] theorem resPt_apply (f : WithConv (S ⊗[R] H →ₐ[S] T)) (h : H) :
     ofConv (resPt f) h = ofConv f ((1 : S) ⊗ₜ[R] h) := rfl
 
@@ -103,9 +97,6 @@ theorem resPt_injective : Function.Injective (resPt : WithConv (S ⊗[R] H →�
   · exact Subsingleton.elim _ _
   · exact congrArg ofConv hfg
 
-theorem extPt_resPt (f : WithConv (S ⊗[R] H →ₐ[S] T)) : extPt (resPt f) = f :=
-  resPt_injective (resPt_extPt _)
-
 theorem resPt_bijective :
     Function.Bijective (resPt : WithConv (S ⊗[R] H →ₐ[S] T) → WithConv (H →ₐ[R] T)) :=
   ⟨resPt_injective, fun g => ⟨extPt g, resPt_extPt g⟩⟩
@@ -146,9 +137,6 @@ theorem algebraMap_mem (x : O) : algebraMap O L x ∈ A := by
   exact (algebraMap O ↥A x).2
 
 abbrev jA : ↥A →ₐ[O] L := IsScalarTower.toAlgHom O ↥A L
-
-omit [Bialgebra O B] in
-theorem jA_apply (a : ↥A) : jA (A := A) (O := O) a = (a : L) := rfl
 
 omit [Bialgebra O B] in
 

@@ -210,18 +210,6 @@ theorem pathIntegral_trans {θ : Ω[F⁄ℂ]} {P Q R : Place ℂ F} {γ : Path P
   rw [h0, h1]
   ring
 
-theorem exists_isPrimitiveAlong_trans {θ : Ω[F⁄ℂ]} {P Q R : Place ℂ F} {γ : Path P Q}
-    {γ' : Path Q R} (h : ∃ g, IsPrimitiveAlong θ γ g) (h' : ∃ g', IsPrimitiveAlong θ γ' g') :
-    ∃ G, IsPrimitiveAlong θ (γ.trans γ') G := by
-  obtain ⟨g, hg⟩ := h
-  obtain ⟨g', hg'⟩ := h'
-  exact ⟨_, isPrimitiveAlong_trans hg hg'⟩
-
-theorem exists_isPrimitiveAlong_symm {θ : Ω[F⁄ℂ]} {P Q : Place ℂ F} {γ : Path P Q}
-    (h : ∃ g, IsPrimitiveAlong θ γ g) : ∃ G, IsPrimitiveAlong θ γ.symm G := by
-  obtain ⟨g, hg⟩ := h
-  exact ⟨_, isPrimitiveAlong_symm hg⟩
-
 end Prim
 
 section Conn

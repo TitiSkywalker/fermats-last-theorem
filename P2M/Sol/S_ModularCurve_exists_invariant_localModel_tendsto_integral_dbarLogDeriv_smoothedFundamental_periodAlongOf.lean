@@ -35,17 +35,6 @@ variable (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
 def Eg (g : CuspForm Γ 2) (z : ℂ) : ℂ :=
   ModularCurve.periodAlongOf Γ UpperHalfPlane.I (ofComplex z) g
 
-theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
-    HasDerivAt (fun s : ℝ => (1 - (s : ℂ)) * a + (s : ℂ) * b) (b - a) t := by
-  have h1 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := Complex.ofRealCLM.hasDerivAt
-  have := ((h1.const_sub 1).mul_const a).add (h1.mul_const b)
-  convert this using 1; rfl; rfl; ring
-
-theorem segmentPoint_eq_of_mem {τ₀ τ₁ : ℍ} {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-    ModularCurve.segmentPoint τ₀ τ₁ t = (1 - (t : ℂ)) * τ₀ + (t : ℂ) * τ₁ := by
-  simp only [ModularCurve.segmentPoint, ModularCurve.clamp01_of_mem ht, Complex.real_smul,
-    Complex.ofReal_sub, Complex.ofReal_one]
-
 theorem hasDerivAt_Eg (g : CuspForm Γ 2) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (Eg Γ g) (g (ofComplex z)) z := by
   obtain ⟨P, hP⟩ := ModularCurve.exists_hasEquivariantPrimitiveOf Γ g

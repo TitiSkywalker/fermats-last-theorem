@@ -79,12 +79,6 @@ def nodeCompatiblePairs (E₁ E₂ : Divisor K F) {ι : Type*} (v₁ v₂ : ι �
     obtain ⟨c, hc1, hc2⟩ := hp i
     exact ⟨a * c, hasValue_smul' a hc1, hasValue_smul' a hc2⟩
 
-theorem mem_nodeCompatiblePairs_iff {E₁ E₂ : Divisor K F} {ι : Type*} {v₁ v₂ : ι → Place K F}
-    {p : F × F} :
-    p ∈ nodeCompatiblePairs E₁ E₂ v₁ v₂ ↔ p.1 ∈ riemannRochSpace E₁ ∧ p.2 ∈ riemannRochSpace E₂ ∧
-      ∀ i, ∃ c : K, (v₁ i).HasValue p.1 c ∧ (v₂ i).HasValue p.2 c :=
-  Iff.rfl
-
 end NodePairs
 
 section Descent

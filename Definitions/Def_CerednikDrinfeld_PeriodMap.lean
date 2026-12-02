@@ -47,19 +47,4 @@ end CerednikDrinfeld.SpecialFormal.Rigidified
 
 namespace CerednikDrinfeld.SpecialFormal.ModuliPackage
 
-def IsPeriodMapOn
-(p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [IsAlgClosed k]
-(ι : Zp2 p →+* WittVector p k)
-(Φ : FormalODModule p (WittVector p k ⧸ pIdeal p (WittVector p k)))
-(M : ModuliPackage.{0, 0} p (WittVector p k))
-(η : ∀ (B : Type) [CommRing B] (ψ : WittVector p k →+* B) (hB : IsNilpotent (p : B)),
-Rigidified p Φ B → M.obj B ψ hB)
-(hcΦ : IsCompl (Φ.gradedPiece ((Ideal.Quotient.mk (pIdeal p (WittVector p k))).comp ι) 0) (Φ.gradedPiece ((Ideal.Quotient.mk (pIdeal p (WittVector p k))).comp ι) 1))
-(rΦ : (Fin 2 → ℤ_[p]) →+ (Φ.toGradedCartierModuleData ((Ideal.Quotient.mk (pIdeal p (WittVector p k))).comp ι) hcΦ).NMod)
-(θ : ∀ (B : Type) [CommRing B] [IsNoetherianRing B] [Algebra ℤ_[p] B] (ψ : WittVector p k →+* B) (hB : IsNilpotent (p : B)),
-M.obj B ψ hB → OmegaObj (K := ℚ_[p]) (p : ℤ_[p]) B) : Prop :=
-  ∀ (B : Type) [CommRing B] [IsNoetherianRing B] [Algebra ℤ_[p] B] (ψ : WittVector p k →+* B)
-    (hB : IsNilpotent (p : B)) (t : Rigidified p Φ B), t.IsAdmissible ι ψ →
-    t.IsPeriodValue ι hcΦ rΦ ψ (θ B ψ hB (η B ψ hB t))
-
 end CerednikDrinfeld.SpecialFormal.ModuliPackage

@@ -248,18 +248,6 @@ theorem layer_bound_of_kinds
       push_cast
       linarith
 
-theorem layer_bound_of_table
-    (htable : ∃ l0 l1 : ℕ, Nat.card H0 = q ^ l0 ∧ Nat.card H1 = q ^ l1 ∧
-      (l1 : ℤ) + dt + (if kind = JZeroFlagLayerKind.const then 1 else 0) ≤ l0 + 1)
-    (hdg : dg = 1) :
-    ∃ l0 l1 : ℕ, Nat.card H0 = q ^ l0 ∧ Nat.card H1 = q ^ l1 ∧
-      (l1 : ℤ) - l0 + (if kind = JZeroFlagLayerKind.const then 1 else 0) ≤ (dg : ℤ) - dt := by
-  subst hdg
-  obtain ⟨l0, l1, h0, h1, hle⟩ := htable
-  refine ⟨l0, l1, h0, h1, ?_⟩
-  push_cast
-  linarith
-
 end Assembly
 
 section Engine

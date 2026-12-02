@@ -25,12 +25,6 @@ theorem ep_eq (e : Fin 2 →₀ ℕ) : ep (e 0) (e 1) = e := by
 theorem ep_add (i k i' k' : ℕ) : ep i k + ep i' k' = ep (i + i') (k + k') := by
   ext s; fin_cases s <;> simp [Finsupp.add_apply]
 
-theorem ep_injective {i k i' k' : ℕ} (h : ep i k = ep i' k') : i = i' ∧ k = k' := by
-  have h0 := congrArg (fun e : Fin 2 →₀ ℕ => e 0) h
-  have h1 := congrArg (fun e : Fin 2 →₀ ℕ => e 1) h
-  simp at h0 h1
-  exact ⟨h0, h1⟩
-
 def Xc (i k : ℕ) : ℤ := MvPowerSeries.coeff (ep i k) tateUnivX
 
 theorem Xc_eq (i k : ℕ) : Xc i k =

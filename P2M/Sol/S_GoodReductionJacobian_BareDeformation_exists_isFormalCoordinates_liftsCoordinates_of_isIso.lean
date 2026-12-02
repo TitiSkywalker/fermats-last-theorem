@@ -192,20 +192,6 @@ theorem ap_comp (hJ : J ^ (n + 1) = ⊥) (ψ φ : Series B) (hφ : ∀ i, consta
     (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) : ap n (ψ.comp φ) x = ap n ψ (ap n φ x) :=
   funext fun i => nilEval_subst J n hJ φ hφ (ψ i) x hx
 
-theorem ap_addVia (hJ : J ^ (n + 1) = ⊥) (F : MvFormalGroup 2 B) (φ ψ : Series B)
-    (hφ : ∀ i, constantCoeff (φ i) = 0) (hψ : ∀ i, constantCoeff (ψ i) = 0)
-    (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) : ap n (Series.addVia F φ ψ) x = F.nilMul n (ap n φ x) (ap n ψ x) := by
-  funext i
-  show MvFormalGroup.nilEval n (subst (Sum.elim φ ψ) (F.toPowerSeries i)) x =
-    MvFormalGroup.nilEval n (F.toPowerSeries i) (Sum.elim (ap n φ x) (ap n ψ x))
-  have h0 : ∀ c, constantCoeff (Sum.elim φ ψ c) = 0 := by
-    rintro (j | j)
-    exacts [hφ j, hψ j]
-  rw [nilEval_subst J n hJ (Sum.elim φ ψ) h0 (F.toPowerSeries i) x hx]
-  congr 1
-  funext c
-  rcases c with j | j <;> rfl
-
 theorem ap_natural {C' : Type} [CommRing C'] [Algebra B C'] (φ : C →ₐ[B] C') (ψ : Series B) (x : Fin 2 → C) :
     φ ∘ ap n ψ x = ap n ψ (φ ∘ x) :=
   funext fun i => nilEval_natural φ n (ψ i) x

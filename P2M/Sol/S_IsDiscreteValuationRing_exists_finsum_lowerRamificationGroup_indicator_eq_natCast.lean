@@ -79,29 +79,6 @@ theorem finsum_indicator_eq_herbrandPhi (h : ∃ N, Triv (R := R) χ N) :
     refine Finset.sum_congr rfl (fun i _ => ?_)
     rw [add_comm]
 
-theorem upperRamificationIndex_pos {v : ℚ} (hv : 0 < v) : 0 < upperRamificationIndex R Γ v := by
-  by_contra h0
-  have h0' : upperRamificationIndex R Γ v = 0 := by omega
-  have := le_herbrandPhi_upperRamificationIndex (R := R) (G := Γ) v
-  rw [h0', Nat.cast_zero, herbrandPhi_zero] at this
-  exact absurd this (not_le.mpr hv)
-
-theorem not_triv_upper_iff (h : ∃ N, Triv (R := R) χ N) {v : ℚ} (hv : 0 < v) :
-    (¬ ∀ σ ∈ upperRamificationGroup R Γ v, χ σ = 1) ↔ v ≤ herbrandPhi R Γ ((firstTriv R χ h - 1 : ℕ) : ℚ) := by
-  set d := firstTriv R χ h with hd
-  have hiff : ∀ n, Triv (R := R) χ n ↔ d ≤ n := triv_iff_firstTriv_le χ h
-  change ¬ Triv (R := R) χ (upperRamificationIndex R Γ v) ↔ _
-  rw [(hiff _).not, not_le]
-  have hpos := upperRamificationIndex_pos (R := R) (Γ := Γ) hv
-  constructor
-  · intro hlt
-
-    refine (le_herbrandPhi_upperRamificationIndex (R := R) (G := Γ) v).trans ?_
-    exact (herbrandPhi_monotone (R := R) (G := Γ)) (by exact_mod_cast (show upperRamificationIndex R Γ v ≤ d - 1 by omega))
-  · intro hle
-    have := upperRamificationIndex_le (R := R) (G := Γ) hle
-    omega
-
 end generic
 
 end IsLocalRing.SwanInfl

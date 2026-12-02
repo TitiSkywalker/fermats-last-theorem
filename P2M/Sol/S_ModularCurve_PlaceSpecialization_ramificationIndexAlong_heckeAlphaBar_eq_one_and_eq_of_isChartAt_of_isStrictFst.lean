@@ -49,10 +49,6 @@ private theorem _root_.AlgebraicCurve.Place.vb_hasValue_zero_iff_mem_maximalIdea
 
 p2m_export "AlgebraicCurve.Place" "vb_hasValue_zero_iff_mem_maximalIdeal"
 
-theorem vb_not_mem_maximalIdeal_of_hasValue {f : F} {a : K} (h : v.HasValue f a) (ha : a ≠ 0) :
-    (⟨f, h.mem⟩ : v.toValuationSubring) ∉ IsLocalRing.maximalIdeal v.toValuationSubring := fun hm =>
-  ha ((h.unique ((v.vb_hasValue_zero_iff_mem_maximalIdeal h.mem).mpr hm)))
-
 private theorem _root_.AlgebraicCurve.Place.vb_ord_irreducible_pow_mul_unit {π : v.toValuationSubring} (hπ : Irreducible π) (n : ℕ)
     {u : v.toValuationSubring} (hu : IsUnit u) :
     v.ord ((π : F) ^ n * (u : F)) = n := by
@@ -82,40 +78,6 @@ private theorem _root_.AlgebraicCurve.Place.vb_le_ord_of_pow_dvd {π : v.toValua
 
 p2m_export "AlgebraicCurve.Place" "vb_le_ord_of_pow_dvd"
 
-theorem vb_pow_dvd_of_le_ord {π : v.toValuationSubring} (hπ : Irreducible π) {n : ℕ}
-    {x : v.toValuationSubring} (h : (n : ℤ) ≤ v.ord (x : F)) : π ^ n ∣ x := by
-  by_cases hx : (x : F) = 0
-  · have : x = 0 := Subtype.ext hx
-    rw [this]
-    exact dvd_zero _
-  obtain ⟨m, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-    (x := x) (fun h0 => hx (by rw [h0]; rfl)) hπ
-  have hord : v.ord (x : F) = m := by
-    have h1 := congrArg Subtype.val hu
-    push_cast at h1
-    rw [h1, mul_comm]
-    exact v.vb_ord_irreducible_pow_mul_unit hπ m u.isUnit
-  rw [hord] at h
-  have hnm : n ≤ m := by exact_mod_cast h
-  rw [hu]
-  exact Dvd.dvd.mul_left (pow_dvd_pow π hnm) _
-
-theorem vb_one_le_ord_of_mem_maximalIdeal {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0)
-    (hm : (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring) :
-    1 ≤ v.ord f := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  rw [hπ.maximalIdeal_eq, Ideal.mem_span_singleton] at hm
-  have := v.vb_le_ord_of_pow_dvd hπ (n := 1) (x := ⟨f, hf⟩) hf0 (by rwa [pow_one])
-  exact_mod_cast this
-
-theorem vb_ord_eq_one_of_eq_irreducible_mul {π : v.toValuationSubring} (hπ : Irreducible π)
-    {x w : v.toValuationSubring} (hw : IsUnit w) (h : x = π * w) : v.ord (x : F) = 1 := by
-  have := v.vb_ord_irreducible_pow_mul_unit hπ 1 hw
-  rw [pow_one] at this
-  rw [h]
-  push_cast
-  exact this
-
 end PlaceGeneric
 end AlgebraicCurve.Place
 
@@ -139,30 +101,6 @@ theorem closure_le_place (hS : IsChartAt R v S)
     {W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))} (hWv : P.reduceFst W = v) :
     ∀ s ∈ Subring.closure S, s ∈ W.toValuationSubring := fun s hs =>
   (Subring.closure_le (t := W.toValuationSubring.toSubring)).mpr (fun x hx => hS.regularOver x hx W hWv) hs
-
-theorem residue_closure_mem (hS : IsChartAt R v S) {s : modularFunctionFieldBar (N * q)}
-    (hs : s ∈ Subring.closure S) :
-    (R.residue₁ ⟨s, closure_le_integers hS s hs⟩ : modularFunctionFieldC k N) ∈ v.toValuationSubring := by
-  induction hs using Subring.closure_induction with
-  | mem x hx => exact hS.regular x hx
-  | zero =>
-    have : (⟨(0 : modularFunctionFieldBar (N * q)), closure_le_integers hS _ (zero_mem _)⟩ : R.R₁.integers) = 0 := rfl
-    rw [this, map_zero]; exact zero_mem _
-  | one =>
-    have : (⟨(1 : modularFunctionFieldBar (N * q)), closure_le_integers hS _ (one_mem _)⟩ : R.R₁.integers) = 1 := rfl
-    rw [this, map_one]; exact one_mem _
-  | add x y hx hy ihx ihy =>
-    have : (⟨x + y, closure_le_integers hS _ (add_mem hx hy)⟩ : R.R₁.integers) =
-        ⟨x, closure_le_integers hS _ hx⟩ + ⟨y, closure_le_integers hS _ hy⟩ := rfl
-    rw [this, map_add]; exact add_mem ihx ihy
-  | neg x hx ihx =>
-    have : (⟨-x, closure_le_integers hS _ (neg_mem hx)⟩ : R.R₁.integers) =
-        -⟨x, closure_le_integers hS _ hx⟩ := rfl
-    rw [this, map_neg]; exact neg_mem ihx
-  | mul x y hx hy ihx ihy =>
-    have : (⟨x * y, closure_le_integers hS _ (mul_mem hx hy)⟩ : R.R₁.integers) =
-        ⟨x, closure_le_integers hS _ hx⟩ * ⟨y, closure_le_integers hS _ hy⟩ := rfl
-    rw [this, map_mul]; exact mul_mem ihx ihy
 
 set_option maxHeartbeats 4000000 in
 
@@ -220,16 +158,6 @@ theorem eval_derivative_map_mem_closure
   refine Subring.mul_mem _ ?_ ?_
   · exact hm (i + 1)
   · exact_mod_cast natCast_mem (Subring.closure S) (i + 1)
-
-theorem eval_map_mem_closure
-    (z : modularFunctionFieldBar (N * q)) (hz : z ∈ Subring.closure S)
-    (m : Polynomial (modularFunctionFieldBar N))
-    (hm : ∀ i : ℕ, heckeAlphaBar (AlgebraicClosure ℚ) N q (m.coeff i) ∈ Subring.closure S) :
-    (m.map (heckeAlphaBar (AlgebraicClosure ℚ) N q).toRingHom).eval z ∈ Subring.closure S := by
-  rw [Polynomial.eval_eq_sum_range]
-  refine Subring.sum_mem _ fun i _ => Subring.mul_mem _ ?_ (Subring.pow_mem _ hz _)
-  rw [Polynomial.coeff_map]
-  exact hm i
 
 theorem isUnit_of_red_ne_zero {A' : ValuationSubring (AlgebraicClosure ℚ)} {k' : Type*} [Field k']
     (p : ℕ) [Fact p.Prime] [CharP k' p] (red' : A' →+* k') {a : A'} (ha : red' a ≠ 0) : IsUnit a := by

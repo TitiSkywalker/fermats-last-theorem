@@ -43,14 +43,6 @@ def MazurPrincipleNewLoweringAtUniform (P : FreyPackage) (q : ℕ) : Prop :=
     P.ModularRepOfLevelNewAtPinned (N * q) q →
     P.ModularRepOfLevelAt N
 
-def ExchangeCaseLoweringAtUniform (P : FreyPackage) (q : ℕ) : Prop :=
-  ∀ N : ℕ, 0 < N → q.Prime → q ≠ 2 → q ≠ P.p → ¬ q ∣ N →
-    P.ExchangeCongruence q →
-    GaloisRepIsIrreducible (K := AlgebraicClosure ℚ) ℚ P.freyCurve P.p →
-    GlobalGaloisRep.IsUnramifiedAt P.freyGaloisRep q →
-    P.ModularRepOfLevelNewAtPinned (N * q) q →
-    P.ModularRepOfLevelAt N
-
 def AtPNewLoweringAtUniform (P : FreyPackage) : Prop :=
   ∀ N₀ : ℕ, 0 < N₀ → ¬ P.p ∣ N₀ →
     GaloisRepIsIrreducible (K := AlgebraicClosure ℚ) ℚ P.freyCurve P.p →

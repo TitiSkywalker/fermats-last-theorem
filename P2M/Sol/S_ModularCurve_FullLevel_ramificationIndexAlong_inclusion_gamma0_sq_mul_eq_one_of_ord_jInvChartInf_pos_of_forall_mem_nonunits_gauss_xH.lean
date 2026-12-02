@@ -135,10 +135,6 @@ def liftRingHom : ↥(laurentBaseChange L F₀) →+* ↥(laurentBaseChange Ω F
   ((coeffMap τ.toRingHom).comp (laurentBaseChange L F₀).toSubring.subtype).codRestrict
     (laurentBaseChange Ω F₀).toSubring (fun x => coeffMap_mem_laurentBaseChange' τ F₀ x.2)
 
-theorem coe_liftRingHom (x : ↥(laurentBaseChange L F₀)) :
-    ((liftRingHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
-  rfl
-
 def liftHom : letI := algebraOfLift τ F₀; ↥(laurentBaseChange L F₀) →ₐ[L] ↥(laurentBaseChange Ω F₀) :=
   letI := algebraOfLift τ F₀
   { liftRingHom τ F₀ with
@@ -233,10 +229,6 @@ section AlongEq
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem ramificationIndexAlong_eq (φ : F →ₐ[K] F') (w : Place K F') :
-    Place.ramificationIndexAlong φ w = (letI := φ.toRingHom.toAlgebra; w.ramificationIndex F) :=
-  rfl
-
 end AlongEq
 
 section Inclusion
@@ -282,84 +274,6 @@ end Inclusion
 section PlaceLemmas
 
 variable {Ω : Type*} {F : Type*} [Field Ω] [Field F] [Algebra Ω F]
-
-theorem mem_of_ord_nonneg' (v : Place Ω F) {f : F} (h : 0 ≤ v.ord f) : f ∈ v.toValuationSubring := by
-  by_cases hf : f = 0
-  · rw [hf]; exact v.toValuationSubring.zero_mem
-  · exact v.mem_of_ord_nonneg hf h
-
-theorem inv_mem_of_ord_le_zero (v : Place Ω F) {f : F} (hf : f ≠ 0) (h : v.ord f ≤ 0) :
-    f⁻¹ ∈ v.toValuationSubring :=
-  v.mem_of_ord_nonneg (inv_ne_zero hf) (by rw [v.ord_inv]; linarith)
-
-theorem exists_ord_sub_algebraMap_pos [IsAlgClosed Ω] (v : Place Ω F) (t : F)
-    [Algebra.IsAlgebraic ↥(IntermediateField.adjoin Ω ({t} : Set F)) F] (ht : 0 ≤ v.ord t) :
-    ∃ a : Ω, 0 < v.ord (t - algebraMap Ω F a) := by
-  by_contra hcon
-  push Not at hcon
-  have htO : t ∈ v.toValuationSubring := mem_of_ord_nonneg' v ht
-
-  let Ov : Subalgebra Ω F :=
-    { v.toValuationSubring.toSubring with
-      algebraMap_mem' := v.algebraMap_mem' }
-  have hOv : ∀ x, x ∈ Ov ↔ x ∈ v.toValuationSubring := fun _ => Iff.rfl
-  have haeval : ∀ r : Polynomial Ω, Polynomial.aeval t r ∈ v.toValuationSubring := by
-    intro r
-    have : Polynomial.aeval t r = Ov.val (Polynomial.aeval (⟨t, htO⟩ : ↥Ov) r) := by
-      rw [← Polynomial.aeval_algHom_apply]; rfl
-    rw [this]
-    exact (Polynomial.aeval (⟨t, htO⟩ : ↥Ov) r).2
-
-  have hpoly : ∀ (n : ℕ) (p : Polynomial Ω), p.natDegree = n → p ≠ 0 →
-      (Polynomial.aeval t p)⁻¹ ∈ v.toValuationSubring := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | _ n ih =>
-      intro p hn hp0
-      by_cases hdeg : p.natDegree = 0
-      · obtain ⟨c, rfl⟩ : ∃ c, p = Polynomial.C c := ⟨_, Polynomial.eq_C_of_natDegree_eq_zero hdeg⟩
-        rw [Polynomial.aeval_C, ← map_inv₀]
-        exact v.algebraMap_mem' _
-      · have hdeg' : p.degree ≠ 0 := fun h => hdeg (Polynomial.natDegree_eq_of_degree_eq_some h)
-        obtain ⟨a, ha⟩ := IsAlgClosed.exists_root p hdeg'
-        have hsplit : (Polynomial.X - Polynomial.C a) * (p /ₘ (Polynomial.X - Polynomial.C a)) = p :=
-          Polynomial.mul_divByMonic_eq_iff_isRoot.mpr ha
-        have hq0 : p /ₘ (Polynomial.X - Polynomial.C a) ≠ 0 := by
-          intro h0; apply hp0; rw [← hsplit, h0, mul_zero]
-        have hqdeg : (p /ₘ (Polynomial.X - Polynomial.C a)).natDegree < n := by
-          rw [Polynomial.natDegree_divByMonic p (Polynomial.monic_X_sub_C a), Polynomial.natDegree_X_sub_C, ← hn]
-          omega
-        rw [← hsplit, map_mul, mul_inv]
-        refine mul_mem ?_ (ih _ hqdeg _ rfl hq0)
-        rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C]
-        by_cases h0 : t - algebraMap Ω F a = 0
-        · rw [h0, inv_zero]; exact zero_mem _
-        · exact inv_mem_of_ord_le_zero v h0 (hcon a)
-
-  have hadj : ∀ x ∈ IntermediateField.adjoin Ω ({t} : Set F), x ∈ v.toValuationSubring := by
-    intro x hx
-    rw [IntermediateField.mem_adjoin_simple_iff] at hx
-    obtain ⟨r, s, rfl⟩ := hx
-    by_cases hs : s = 0
-    · rw [hs, map_zero, div_zero]; exact zero_mem _
-    · rw [div_eq_mul_inv]
-      exact mul_mem (haeval r) (hpoly _ s rfl hs)
-
-  have hall : ∀ x : F, x ∈ v.toValuationSubring := by
-    intro x
-    have hx : IsIntegral ↥(IntermediateField.adjoin Ω ({t} : Set F)) x :=
-      (Algebra.IsAlgebraic.isAlgebraic x).isIntegral
-    let φ : ↥(IntermediateField.adjoin Ω ({t} : Set F)) →+* ↥v.toValuationSubring :=
-      { toFun := fun r => ⟨r, hadj r r.2⟩
-        map_one' := rfl
-        map_mul' := fun _ _ => rfl
-        map_zero' := rfl
-        map_add' := fun _ _ => rfl }
-    have hxV : IsIntegral ↥v.toValuationSubring x := hx.map_of_comp_eq φ (RingHom.id F) (by ext; rfl)
-    obtain ⟨y, hy⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral hxV
-    rw [← hy]
-    exact y.2
-  exact v.ne_top' (SetLike.ext fun x => ⟨fun _ => ValuationSubring.mem_top x, fun _ => hall x⟩)
 
 end PlaceLemmas
 

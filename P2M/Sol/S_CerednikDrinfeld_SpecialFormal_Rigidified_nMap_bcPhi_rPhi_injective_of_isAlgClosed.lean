@@ -62,11 +62,6 @@ private theorem _root_.CerednikDrinfeld.GradedCartierModuleData.R1a_nVarpi_nMk (
     D.nVarpi (D.nMk (m, m')) = D.nMk (D.varpi m, D.varpi m') := rfl
 
 p2m_export "CerednikDrinfeld.GradedCartierModuleData" "R1a_nVarpi_nMk"
-theorem R1a_lambda_nVarpi (D : GradedCartierModuleData p B j) (z : D.NMod) :
-    D.lambda (D.nVarpi z) = D.varpi (D.lambda z) := by
-  obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
-  rw [R1a_nVarpi_nMk, lambda_nMk, lambda_nMk, map_add, D.varpi_verschiebung]
-
 private theorem _root_.CerednikDrinfeld.GradedCartierModuleData.R1a_nVarpi_mem_nPiece (D : GradedCartierModuleData p B j) {i : Fin 2} {z : D.NMod}
     (hz : z ∈ D.nPiece i) : D.nVarpi z ∈ D.nPiece (i + 1) := by
   obtain ⟨⟨m, m'⟩, hmm, rfl⟩ := hz
@@ -74,83 +69,6 @@ private theorem _root_.CerednikDrinfeld.GradedCartierModuleData.R1a_nVarpi_mem_n
     (D.R1a_nVarpi_nMk m m').symm⟩
 
 p2m_export "CerednikDrinfeld.GradedCartierModuleData" "R1a_nVarpi_mem_nPiece"
-theorem R1a_nMap_mem_nPiece (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x))
-    (hpc : ∀ (i : Fin 2) (x : D.M), x ∈ D.piece i → f x ∈ D'.piece i)
-    (m : Fin 2) (n : D.NMod) (hn : n ∈ D.nPiece m) : D.nMap D' f hV hPi n ∈ D'.nPiece m := by
-  obtain ⟨⟨a, b⟩, hab, rfl⟩ := AddSubgroup.mem_map.mp hn
-  obtain ⟨ha, hb⟩ := AddSubgroup.mem_prod.mp hab
-  rw [nMap_nMk]
-  exact AddSubgroup.mem_map.mpr ⟨(f a, f b), AddSubgroup.mem_prod.mpr ⟨hpc m a ha, hpc m b hb⟩, rfl⟩
-
-theorem R1a_nsmul_phi_nVarpi (D : GradedCartierModuleData p B j) {L : D.M →+ D.NMod} (hL : D.IsCartierLMap L)
-    (w : D.NMod) :
-    (p : ℕ) • D.phi L hL.map_verschiebung (D.nVarpi w) = (p : ℕ) • D.nVarpi (D.phi L hL.map_verschiebung w) := by
-  obtain ⟨⟨x, x'⟩, rfl⟩ := D.nMk_surjective w
-  rw [R1a_nVarpi_nMk, phi_nMk, phi_nMk, map_add, R1a_nVarpi_nMk, map_zero, nsmul_add, nsmul_add,
-    ← sub_eq_zero, add_sub_add_right_eq_sub, ← nsmul_sub]
-  apply R1a_nsmul_eq_zero_of_lambda_eq_zero
-  rw [map_sub, R1a_lambda_nVarpi, hL.lambda_comp, hL.lambda_comp, D.varpi_frobenius, sub_self]
-
-theorem R1a_nsmul_nVarpi_mem_etaPiece (D : GradedCartierModuleData p B j) {L : D.M →+ D.NMod}
-    (hL : D.IsCartierLMap L) {i : Fin 2} {z : D.NMod} (hz : z ∈ D.etaPiece L hL.map_verschiebung i) :
-    (p : ℕ) • D.nVarpi z ∈ D.etaPiece L hL.map_verschiebung (i + 1) := by
-  obtain ⟨hz1, hz2⟩ := AddSubgroup.mem_inf.1 hz
-  refine AddSubgroup.mem_inf.2 ⟨?_, AddSubgroup.nsmul_mem _ (D.R1a_nVarpi_mem_nPiece hz2) _⟩
-  rw [mem_eta_iff] at hz1 ⊢
-  rw [map_nsmul, R1a_nsmul_phi_nVarpi D hL, hz1]
-
-theorem R1a_nsmul_phi_nMap (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hF : ∀ x, f (D.frobenius x) = D'.frobenius (f x))
-    (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x))
-    {L : D.M →+ D.NMod} (hL : D.IsCartierLMap L) {L' : D'.M →+ D'.NMod} (hL' : D'.IsCartierLMap L')
-    (w : D.NMod) :
-    (p : ℕ) • D'.phi L' hL'.map_verschiebung (D.nMap D' f hV hPi w) =
-      (p : ℕ) • D.nMap D' f hV hPi (D.phi L hL.map_verschiebung w) := by
-  obtain ⟨⟨x, x'⟩, rfl⟩ := D.nMk_surjective w
-  rw [nMap_nMk, phi_nMk, phi_nMk, map_add, nMap_nMk, map_zero, nsmul_add, nsmul_add,
-    ← sub_eq_zero, add_sub_add_right_eq_sub, ← nsmul_sub]
-  apply R1a_nsmul_eq_zero_of_lambda_eq_zero
-  rw [map_sub, hL'.lambda_comp, R1a_lambda_nMap, hL.lambda_comp, hF, sub_self]
-
-theorem R1a_phi_nsmul_eq_of_phi_nMap_eq (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hF : ∀ x, f (D.frobenius x) = D'.frobenius (f x))
-    (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x)) (hf : Function.Injective f)
-    {L : D.M →+ D.NMod} (hL : D.IsCartierLMap L) {L' : D'.M →+ D'.NMod} (hL' : D'.IsCartierLMap L')
-    (x₀ : D.NMod)
-    (hfix : D'.phi L' hL'.map_verschiebung (D.nMap D' f hV hPi x₀) = D.nMap D' f hV hPi x₀) :
-    D.phi L hL.map_verschiebung ((p ^ 2 : ℕ) • x₀) = (p ^ 2 : ℕ) • x₀ := by
-  have h1 : (p : ℕ) • ((p : ℕ) • (D.phi L hL.map_verschiebung x₀ - x₀)) = 0 := by
-    apply R1a_nsmul_eq_zero_of_nMap_eq_zero D D' f hV hPi hf
-    rw [map_nsmul, map_sub, nsmul_sub, ← R1a_nsmul_phi_nMap D D' f hF hV hPi hL hL', hfix, sub_self]
-  rw [smul_smul, ← pow_two, nsmul_sub, sub_eq_zero] at h1
-  rw [map_nsmul, h1]
-
-theorem R1a_phi_nMap_of_comp (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x))
-    {L : D.M →+ D.NMod} (hL : ∀ x, L (D.verschiebung x) = D.nMk (D.varpi x, 0))
-    {L' : D'.M →+ D'.NMod} (hL' : ∀ x, L' (D'.verschiebung x) = D'.nMk (D'.varpi x, 0))
-    (hLL : ∀ x, L' (f x) = D.nMap D' f hV hPi (L x)) (w : D.NMod) :
-    D'.phi L' hL' (D.nMap D' f hV hPi w) = D.nMap D' f hV hPi (D.phi L hL w) := by
-  obtain ⟨⟨x, x'⟩, rfl⟩ := D.nMk_surjective w
-  rw [nMap_nMk, phi_nMk, phi_nMk, map_add, nMap_nMk, hLL, map_zero]
-
-theorem R1a_exists_nMap_eq_nsmul (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x))
-    (hc : ∀ m : D'.M, ∃ (a : ℕ) (m₀ : D.M), f m₀ = (p ^ a : ℕ) • m) (w : D'.NMod) :
-    ∃ (a : ℕ) (w₀ : D.NMod), D.nMap D' f hV hPi w₀ = (p ^ a : ℕ) • w := by
-  obtain ⟨⟨m₁, m₂⟩, rfl⟩ := D'.nMk_surjective w
-  obtain ⟨a₁, n₁, h₁⟩ := hc m₁
-  obtain ⟨a₂, n₂, h₂⟩ := hc m₂
-  refine ⟨a₁ + a₂, D.nMk ((p ^ a₂ : ℕ) • n₁, (p ^ a₁ : ℕ) • n₂), ?_⟩
-  rw [nMap_nMk, map_nsmul, map_nsmul, h₁, h₂, smul_smul, smul_smul, ← pow_add, ← pow_add,
-    add_comm a₂ a₁, ← map_nsmul, Prod.smul_mk]
-
 end CerednikDrinfeld.GradedCartierModuleData
 
 theorem solution

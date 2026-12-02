@@ -43,23 +43,6 @@ theorem gauss_pos {P : K[X]} (hP : P ≠ 0) : 0 < gauss P := by
 
 theorem gauss_ne_zero {P : K[X]} (hP : P ≠ 0) : gauss P ≠ 0 := (gauss_pos hP).ne'
 
-theorem gauss_lt {P : K[X]} {γ : Γ₀} (hγ : γ ≠ 0) (h : ∀ i, v (P.coeff i) < γ) : gauss P < γ := by
-  by_cases hP : P = 0
-  · rw [hP, gauss_zero]; exact zero_lt_iff.2 hγ
-  · obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-    rw [← hi]; exact h i
-
-theorem gauss_C_mul (a : K) (P : K[X]) : gauss (C a * P) = v a * gauss P := by
-  apply le_antisymm
-  · exact gauss_le fun i => by rw [coeff_C_mul, map_mul]; exact mul_le_mul' le_rfl (v_coeff_le_gauss P i)
-  · by_cases ha : a = 0
-    · rw [ha, map_zero, zero_mul]; exact zero_le'
-    by_cases hP : P = 0
-    · rw [hP, gauss_zero, mul_zero]; exact zero_le'
-    obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-    calc v a * gauss P = v ((C a * P).coeff i) := by rw [coeff_C_mul, map_mul, hi]
-      _ ≤ gauss (C a * P) := v_coeff_le_gauss _ _
-
 theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
   apply le_antisymm
   · exact gauss_le fun i => by
@@ -67,27 +50,6 @@ theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
       · exact le_rfl
       · rw [map_zero]; exact zero_le'
   · simpa using v_coeff_le_gauss (C a) 0
-
-theorem gauss_one : gauss (1 : K[X]) = 1 := by rw [← C_1, gauss_C, map_one]
-
-theorem gauss_add_le (P Q : K[X]) : gauss (P + Q) ≤ max (gauss P) (gauss Q) :=
-  gauss_le fun i => by
-    rw [coeff_add]
-    exact (Valuation.map_add _ _ _).trans (max_le_max (v_coeff_le_gauss P i) (v_coeff_le_gauss Q i))
-
-theorem gauss_neg (P : K[X]) : gauss (-P) = gauss P := by
-  simp only [gauss, support_neg, coeff_neg, Valuation.map_neg]
-
-theorem gauss_sub_le (P Q : K[X]) : gauss (P - Q) ≤ max (gauss P) (gauss Q) := by
-  rw [sub_eq_add_neg, ← gauss_neg Q]; exact gauss_add_le P (-Q)
-
-theorem gauss_add_eq_of_lt {P Q : K[X]} (h : gauss Q < gauss P) : gauss (P + Q) = gauss P := by
-  apply le_antisymm ((gauss_add_le P Q).trans (max_le le_rfl h.le))
-  have hP : P ≠ 0 := by rintro rfl; rw [gauss_zero] at h; exact not_lt_of_ge zero_le' h
-  obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-  have hlt : v (Q.coeff i) < v (P.coeff i) := (v_coeff_le_gauss Q i).trans_lt (hi ▸ h)
-  calc gauss P = v ((P + Q).coeff i) := by rw [coeff_add, Valuation.map_add_eq_of_lt_left _ hlt, hi]
-    _ ≤ gauss (P + Q) := v_coeff_le_gauss _ _
 
 theorem v_eval_le_gauss (P : K[X]) {y : K} (hy : v y ≤ 1) : v (P.eval y) ≤ gauss P := by
   rw [eval_eq_sum_range]
@@ -197,12 +159,6 @@ theorem v_eval_eq_gauss (P : K[X]) {y : K} (hy : v y ≤ 1)
     exact le_antisymm ((Valuation.map_sub _ _ _).trans (max_le hy h)) (hgen α hα h)
   · rw [max_eq_right h.le]
     exact Valuation.map_sub_eq_of_lt_right _ (hy.trans_lt h)
-
-theorem gauss_eq_coeff_zero_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, 1 ≤ v α) : gauss Q = v (Q.coeff 0) := by
-  rw [(IsAlgClosed.splits Q).coeff_zero_eq_leadingCoeff_mul_prod_roots, map_mul, map_mul, map_pow,
-    Valuation.map_neg, map_one, one_pow, one_mul, gauss_eq_prod_roots, map_multiset_prod]
-  congr 1
-  refine congrArg Multiset.prod (Multiset.map_congr rfl fun α hα => max_eq_right (h α hα))
 
 theorem exists_generic (B : Multiset K) : ∃ y : K, v y ≤ 1 ∧ ∀ b ∈ B, v b ≤ 1 → 1 ≤ v (y - b) := by
   classical
@@ -379,10 +335,6 @@ theorem roots_Qout {Q : K[X]} (hQ : Q ≠ 0) : (Qout σ Q).roots = outRoots σ Q
 omit [IsAlgClosed K] in
 theorem mem_roots_Qout {Q : K[X]} (hQ : Q ≠ 0) {α : K} : α ∈ (Qout σ Q).roots ↔ α ∈ Q.roots ∧ σ < v α := by
   rw [roots_Qout σ hQ, outRoots, Multiset.mem_filter, not_le]
-
-omit [IsAlgClosed K] in
-theorem natDegree_Qin (Q : K[X]) : (Qin σ Q).natDegree = Multiset.card (inRoots σ Q) := by
-  rw [Qin, natDegree_multiset_prod_X_sub_C_eq_card]
 
 theorem isCoprime_Qin_Qout (Q : K[X]) : IsCoprime (Qin σ Q) (Qout σ Q) := by
   rw [isCoprime_iff_aeval_ne_zero_of_isAlgClosed K K]

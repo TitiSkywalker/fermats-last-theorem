@@ -308,9 +308,6 @@ def conjGal (σ : FB Γ ≃ₐ[Qbar] FB Γ) (τ : Qbar ≃ₐ[ℚ] Qbar) : FB Γ
       rw [arithmeticRingAut_algebraMap, AlgEquiv.commutes, ← arithmeticRingAut_algebraMap _ τ a,
         RingEquiv.symm_apply_apply] }
 
-theorem conjGal_apply (σ : FB Γ ≃ₐ[Qbar] FB Γ) (τ : Qbar ≃ₐ[ℚ] Qbar) (x : FB Γ) :
-    conjGal σ τ x = (arithmeticRingAut (F0 Γ) τ).symm (σ (arithmeticRingAut (F0 Γ) τ x)) := rfl
-
 theorem arithmeticRingAut_of_coe_eq (τ : Qbar ≃ₐ[ℚ] Qbar) (y : FB Γ) (z : LaurentSeries ℚ)
     (hy : (y : LaurentSeries Qbar) = coeffEmb Qbar z) : arithmeticRingAut (F0 Γ) τ y = y :=
   Subtype.ext (by rw [coe_arithmeticRingAut_apply, hy, coeffMap_coeffEmb])

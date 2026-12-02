@@ -53,11 +53,6 @@ def ofRingEquiv' (e : qExpFunctionFieldC K Γ ≃+* qExpFunctionFieldC K Γ)
     Aut K Γ :=
   AlgEquiv.ofRingEquiv (f := e) he
 
-variable {K Γ} in
-theorem ofRingEquiv'_apply (e : qExpFunctionFieldC K Γ ≃+* qExpFunctionFieldC K Γ)
-    (he : ∀ c : K, e (algebraMap K (qExpFunctionFieldC K Γ) c) = algebraMap K (qExpFunctionFieldC K Γ) c)
-    (x : qExpFunctionFieldC K Γ) : ofRingEquiv' e he x = e x := rfl
-
 end PB
 
 section Transport
@@ -128,8 +123,6 @@ local notation "Γ₁ᴳ(" M ")" => ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup
 
 abbrev F1 (M : ℕ) : IntermediateField ℚ (LaurentSeries ℚ) := qExpFunctionFieldC ℚ (Gamma1 M)
 
-theorem x1FunctionField_eq (M : ℕ) : x1FunctionField M = F1 M := rfl
-
 variable {M : ℕ}
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
@@ -139,41 +132,7 @@ theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁ᴳ(M)).strictPeri
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
   exact AddSubgroup.mem_zmultiples 1
 
-theorem conj_mem_Gamma1 {γ A : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hA : A ∈ Gamma1 M) :
-    γ * A * γ⁻¹ ∈ Gamma1 M := by
-  have hA' : A ∈ GammaH M ⊥ := by rw [GammaH_bot]; exact hA
-  have h : γ * A * γ⁻¹ ∈ GammaH M ⊥ := CohCarrier.conj_mem_GammaH M ⊥ ⟨γ, hγ⟩ ⟨A, hA'⟩
-  rwa [GammaH_bot] at h
-
 variable {k : ℤ}
-
-def diamondSlash [NeZero M] (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f : ModularForm Γ₁ᴳ(M) k) :
-    ModularForm Γ₁ᴳ(M) k where
-  toFun := (⇑f : ℍ → ℂ) ∣[k] (γ : GL (Fin 2) ℝ)
-  slash_action_eq' := by
-    intro A hA
-    obtain ⟨A, hA, rfl⟩ := hA
-    have hconj : γ * A * γ⁻¹ ∈ Gamma1 M := conj_mem_Gamma1 hγ hA
-    have hGL : (γ : GL (Fin 2) ℝ) * (A : GL (Fin 2) ℝ)
-        = ((γ * A * γ⁻¹ : SL(2, ℤ)) : GL (Fin 2) ℝ) * (γ : GL (Fin 2) ℝ) := by
-      simp only [map_mul, map_inv, inv_mul_cancel_right]
-    show ((⇑f : ℍ → ℂ) ∣[k] (γ : GL (Fin 2) ℝ)) ∣[k] (A : GL (Fin 2) ℝ)
-      = (⇑f : ℍ → ℂ) ∣[k] (γ : GL (Fin 2) ℝ)
-    rw [← SlashAction.slash_mul, hGL, SlashAction.slash_mul]
-    congr 1
-    exact SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hconj)
-  holo' := f.holo'.slash k _
-  bdd_at_cusps' := by
-    intro c hc
-    have hcSL : IsCusp c 𝒮ℒ := (Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z Γ₁ᴳ(M)).mp hc
-    have hc' : IsCusp ((γ : GL (Fin 2) ℝ) • c) Γ₁ᴳ(M) := by
-      rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z]
-      exact hcSL.smul_of_mem ⟨γ, rfl⟩
-    exact OnePoint.IsBoundedAt.smul_iff.mp (f.bdd_at_cusps' hc')
-
-theorem coe_diamondSlash [NeZero M] (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f : ModularForm Γ₁ᴳ(M) k) :
-    (⇑(diamondSlash γ hγ f) : ℍ → ℂ) = (⇑f : ℍ → ℂ) ∣[k] γ := by
-  rw [ModularForm.SL_slash]; rfl
 
 theorem intSeriesC_complex (p : PowerSeries ℤ) :
     intSeriesC ℂ p = coeffMap (algebraMap ℚ ℂ) (intSeriesC ℚ p) :=
@@ -194,10 +153,6 @@ theorem eq_zero_of_intSeriesC_eq_zero {L : Type*} [Field L] [CharZero L] {p : Po
   have := congrArg (PowerSeries.coeff n) h1
   rw [PowerSeries.coeff_map, map_zero, eq_intCast, Int.cast_eq_zero] at this
   rw [this, map_zero]
-
-theorem ofPowerSeries_qExpansion_eq {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
-    HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 F) = intSeriesC ℂ p := by
-  rw [← h]; rfl
 
 theorem intSeriesC_ne_zero_of_slash [NeZero M] {L : Type*} [Field L] [CharZero L]
     {g g₁ : ModularForm Γ₁ᴳ(M) k} {pg pg₁ : PowerSeries ℤ}
@@ -326,17 +281,6 @@ theorem natCast_dOf [NeZero M] (γ : Gamma0 M) :
     (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) = ((dOf M γ : ℕ) : ZMod M) := by
   rw [dOf, ZMod.natCast_zmod_val]
 
-theorem entry00_mul (γ γ' : Gamma0 M) :
-    ((((γ * γ' : Gamma0 M) : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) =
-      (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) * (((γ' : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) := by
-  have h10 : (((γ' : SL(2, ℤ)) 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp γ'.2
-  have e : ((γ * γ' : Gamma0 M) : SL(2, ℤ)) 0 0 =
-      (γ : SL(2, ℤ)) 0 0 * (γ' : SL(2, ℤ)) 0 0 + (γ : SL(2, ℤ)) 0 1 * (γ' : SL(2, ℤ)) 1 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
-  rw [e]
-  push_cast
-  rw [h10, mul_zero, add_zero]
-
 variable (M) in
 
 def sig [NeZero M] (γ : Gamma0 M) : F1 M ≃ₐ[ℚ] F1 M :=
@@ -351,8 +295,6 @@ def sigA [NeZero M] (γ : Gamma0 M) : Aut ℚ (Gamma1 M) :=
   ofRingEquiv' ((sig M γ).toRingEquiv : F1 M ≃+* F1 M) fun c => by
     rw [eq_ratCast]
     exact map_ratCast _ c
-
-theorem sigA_apply [NeZero M] (γ : Gamma0 M) (x : F1 M) : sigA M γ x = sig M γ x := rfl
 
 theorem sig_mul [NeZero M] (γ γ' : Gamma0 M) : sigA M (γ * γ') = sigA M γ' * sigA M γ := by
   refine algEquiv_eq_of_apply_ratio _ _ fun x hx => ?_

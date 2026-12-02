@@ -40,9 +40,6 @@ def mapFun : W.toAffine.Point → (W.map φ).toAffine.Point
   | .some x y h => .some (φ x) (φ y) (nonsingular_map φ W h)
 
 omit [DecidableEq R] [DecidableEq S] in
-theorem mapFun_zero : mapFun φ W 0 = 0 := rfl
-
-omit [DecidableEq R] [DecidableEq S] in
 theorem mapFun_some {x y : R} (h : W.toAffine.Nonsingular x y) :
     mapFun φ W (.some x y h) = .some (φ x) (φ y) (nonsingular_map φ W h) := rfl
 
@@ -78,9 +75,6 @@ def mapPoint : W.toAffine.Point →+ (W.map φ).toAffine.Point where
   toFun := mapFun φ W
   map_zero' := rfl
   map_add' := mapFun_add φ W
-
-theorem mapPoint_some {x y : R} (h : W.toAffine.Nonsingular x y) :
-    mapPoint φ W (.some x y h) = .some (φ x) (φ y) (nonsingular_map φ W h) := rfl
 
 theorem mapPoint_injective : Function.Injective (mapPoint φ W) := by
   intro P Q hPQ
@@ -155,28 +149,6 @@ theorem veluQuotient_map (T : Finset (R × R)) (hφ : Set.InjOn (Prod.map φ φ)
     rfl
 
 end Velu
-
-theorem exists_cover {F : Type uF} [Field F] [IsAlgClosed F] {m : ℕ} (g : Fin m → F) :
-    ∃ (K₀ : Type) (_ : Field K₀) (_ : IsAlgClosed K₀) (φ : K₀ →+* F), ∀ i, g i ∈ Set.range φ := by
-  classical
-  let ev : MvPolynomial (Fin m) ℤ →+* F := MvPolynomial.eval₂Hom (Int.castRingHom F) g
-  haveI : (RingHom.ker ev).IsPrime := RingHom.ker_isPrime ev
-  let D : Type := MvPolynomial (Fin m) ℤ ⧸ RingHom.ker ev
-  let ψ₁ : D →+* F := RingHom.kerLift ev
-  have hψ₁ : Function.Injective ψ₁ := RingHom.kerLift_injective ev
-  let L : Type := FractionRing D
-  let ψ₂ : L →+* F := IsFractionRing.lift hψ₁
-  let K₀ : Type := AlgebraicClosure L
-  letI : Algebra L F := ψ₂.toAlgebra
-  haveI : Module.IsTorsionFree L F :=
-    Module.isTorsionFree_iff_algebraMap_injective.mpr (by
-      rw [RingHom.algebraMap_toAlgebra]; exact ψ₂.injective)
-  let ψ₃ : K₀ →ₐ[L] F := IsAlgClosed.lift
-  refine ⟨K₀, inferInstance, inferInstance, ψ₃.toRingHom, fun i => ?_⟩
-  refine ⟨algebraMap L K₀ (algebraMap D L (Ideal.Quotient.mk (RingHom.ker ev) (MvPolynomial.X i))), ?_⟩
-  rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, AlgHom.commutes, RingHom.algebraMap_toAlgebra,
-    IsFractionRing.lift_algebraMap, RingHom.kerLift_mk]
-  simp [ev]
 
 theorem fibrePoly_map_ringHom {R S : Type*} [Field R] [Field S] (φ : R →+* S)
     (Φ : Polynomial (Polynomial ℤ)) (a : R) :

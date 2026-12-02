@@ -180,9 +180,6 @@ theorem neg_mem_lat {n : ℤ} {x : 𝕂} (hx : x ∈ lat v n) : -x ∈ lat v n :
 theorem sub_mem_lat {n : ℤ} {x y : 𝕂} (hx : x ∈ lat v n) (hy : y ∈ lat v n) : x - y ∈ lat v n := by
   rw [sub_eq_add_neg]; exact add_mem_lat v hx (neg_mem_lat v hy)
 
-theorem lat_mono {m n : ℤ} (h : m ≤ n) : lat v m ⊆ lat v n := fun _ hx =>
-  le_trans hx (WithZero.exp_le_exp.mpr h)
-
 theorem mul_mem_lat {k m : ℤ} {a x : 𝕂} (ha : Valued.v a ≤ WithZero.exp k) (hx : x ∈ lat v m) :
     a * x ∈ lat v (k + m) := by
   rw [mem_lat, Valuation.map_mul, WithZero.exp_add]

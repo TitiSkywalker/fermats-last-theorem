@@ -316,10 +316,6 @@ theorem exists_map_residue_eq (V : WeierstrassCurve (ResidueField A)) :
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-theorem equivOfVariableChangeEq_rfl (C : VariableChange K) (X : WeierstrassCurve.Affine K) :
-    Affine.Point.equivOfVariableChangeEq (rfl : C • X = C • X) = Affine.Point.variableChangeEquiv C X :=
-  rfl
-
 theorem equivOfVariableChangeEq_symm_add (C : VariableChange K) (X : WeierstrassCurve.Affine K)
     {V : WeierstrassCurve.Affine K} (h : C • X = V) (P Q : X.Point) :
     (Affine.Point.equivOfVariableChangeEq h).symm (P + Q) =

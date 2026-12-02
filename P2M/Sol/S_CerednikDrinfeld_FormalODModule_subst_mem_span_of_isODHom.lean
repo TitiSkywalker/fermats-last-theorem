@@ -81,15 +81,6 @@ variable {p : ℕ} [Fact p.Prime] {B : Type} [CommRing B] (Φ Y : FormalODModule
   (ρ β : Series B) (hρ : FormalODModule.IsODHom Φ Y ρ) (hβ : FormalODModule.IsODHom Y Φ β)
   (N : ℕ) (hfac : β.comp ρ = Φ.act ((p : Zp2 p) ^ N))
 
-include hρ hβ hfac in
-
-theorem span_act_pow_le : Ideal.span (Set.range (Φ.act ((p : Zp2 p) ^ N))) ≤ Ideal.span (Set.range ρ) := by
-  rw [Ideal.span_le]
-  rintro _ ⟨i, rfl⟩
-  rw [← hfac]
-  show subst ρ (β i) ∈ Ideal.span (Set.range ρ)
-  exact subst_mem_span ρ hρ.1.1 (β i) (hβ.1.1 i)
-
 include hρ in
 
 theorem subst_act_mem (a : Zp2 p) (G : MvPowerSeries (Fin 2) B) (hG : G ∈ Ideal.span (Set.range ρ)) :

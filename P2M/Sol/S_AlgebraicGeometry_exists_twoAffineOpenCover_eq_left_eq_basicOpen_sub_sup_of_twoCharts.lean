@@ -73,19 +73,6 @@ theorem inf_basicOpen_eq :
           rw [inf_idem]
           exact inf_eq_left.mpr inf_le_left
 
-include hg hfg in
-
-theorem basicOpen_inf_basicOpen_eq :
-    X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊓ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g) =
-      (U ⊓ V) ⊓ X.basicOpen (f - res (le_top : U ≤ ⊤) s) := by
-  have key := inf_basicOpen_eq U V f g hg hfg s
-  apply le_antisymm
-  · refine le_inf (le_inf ?_ ?_) inf_le_left
-    · exact inf_le_left.trans (X.basicOpen_le _)
-    · exact inf_le_right.trans (X.basicOpen_le _)
-  · refine le_inf inf_le_right ?_
-    rw [← key]; exact inf_le_right
-
 include hg in
 
 theorem mem_basicOpen_one_sub_mul {x : X} (hxV : x ∈ V) (hxU : x ∉ U) :
@@ -96,30 +83,6 @@ theorem mem_basicOpen_one_sub_mul {x : X} (hxV : x ∈ V) (hxU : x ∉ U) :
   apply Ideal.mul_mem_left
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← Scheme.mem_basicOpen _ _ _ hxV, ← hg]
   exact fun h => hxU h.1
-
-include hg hfg hUV in
-
-theorem compl_sup_eq :
-    ((X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g) : X.Opens) : Set X)ᶜ =
-      (U : Set X) ∩ (X.basicOpen (f - res (le_top : U ≤ ⊤) s) : Set X)ᶜ := by
-  have hAB := basicOpen_inf_basicOpen_eq U V f g hg hfg s
-  ext x
-  simp only [Opens.coe_sup, Set.compl_union, Set.mem_inter_iff, Set.mem_compl_iff, SetLike.mem_coe]
-  constructor
-  · rintro ⟨hA, hB⟩
-    refine ⟨?_, hA⟩
-    by_contra hxU
-    have hx : x ∈ (⊤ : X.Opens) := trivial
-    rw [← hUV] at hx
-    rcases (show x ∈ (U : Set X) ∪ (V : Set X) by exact hx) with h | h
-    · exact hxU h
-    · exact hB (mem_basicOpen_one_sub_mul U V g hg s h hxU)
-  · rintro ⟨hxU, hA⟩
-    refine ⟨hA, fun hB => hA ?_⟩
-    have key := inf_basicOpen_eq U V f g hg hfg s
-    have : x ∈ (U ⊓ V) ⊓ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g) := ⟨⟨hxU, X.basicOpen_le _ hB⟩, hB⟩
-    rw [key] at this
-    exact this.2
 
 include hU hV hf hg hfg in
 theorem isAffineOpen_sup :
@@ -263,92 +226,6 @@ theorem exists_cover_left (U V : X.Opens) (hU : IsAffineOpen U) (hV : IsAffineOp
      isAffineOpen_inf := by
        rw [left_inf_sup_eq U V f g hg hfg s]
        exact hU.basicOpen _ }, rfl, rfl⟩
-
-theorem exists_cover_pair (U V : X.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (f : Γ(X, U)) (g : Γ(X, V))
-    (hf : U ⊓ V = X.basicOpen f) (hg : U ⊓ V = X.basicOpen g)
-    (hfg : res (inf_le_left : U ⊓ V ≤ U) f * res (inf_le_right : U ⊓ V ≤ V) g = 1)
-    (hUV : U ⊔ V = ⊤) (s₀ s₁ : Γ(X, ⊤)) (hs : IsUnit (s₀ - s₁)) :
-    ∃ 𝒲 : X.TwoAffineOpenCover,
-      𝒲.U0 = X.basicOpen (f - res (le_top : U ≤ ⊤) s₀) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s₀ * g) ∧
-      𝒲.U1 = X.basicOpen (f - res (le_top : U ≤ ⊤) s₁) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s₁ * g) := by
-
-  set A₀ : X.Opens := X.basicOpen (f - res (le_top : U ≤ ⊤) s₀) with hA₀
-  set B₀ : X.Opens := X.basicOpen (1 - res (le_top : V ≤ ⊤) s₀ * g) with hB₀
-  set A₁ : X.Opens := X.basicOpen (f - res (le_top : U ≤ ⊤) s₁) with hA₁
-  set B₁ : X.Opens := X.basicOpen (1 - res (le_top : V ≤ ⊤) s₁ * g) with hB₁
-  have hA₀U : A₀ ≤ U := X.basicOpen_le _
-  have hB₀V : B₀ ≤ V := X.basicOpen_le _
-  have hA₁U : A₁ ≤ U := X.basicOpen_le _
-  have hB₁V : B₁ ≤ V := X.basicOpen_le _
-  have key₀ : (U ⊓ V) ⊓ B₀ = (U ⊓ V) ⊓ A₀ := inf_basicOpen_eq U V f g hg hfg s₀
-  have key₁ : (U ⊓ V) ⊓ B₁ = (U ⊓ V) ⊓ A₁ := inf_basicOpen_eq U V f g hg hfg s₁
-  have hAB₁ : A₁ ⊓ B₁ = (U ⊓ V) ⊓ A₁ := basicOpen_inf_basicOpen_eq U V f g hg hfg s₁
-
-  have hf' : A₁ ⊓ B₁ = X.basicOpen (res hA₁U f) := by
-    rw [basicOpen_res', ← hf, hAB₁, inf_comm]
-  have hg' : A₁ ⊓ B₁ = X.basicOpen (res hB₁V g) := by
-    rw [basicOpen_res', ← hg, hAB₁, ← key₁, inf_comm]
-  have hfg' : res (inf_le_left : A₁ ⊓ B₁ ≤ A₁) (res hA₁U f) * res (inf_le_right : A₁ ⊓ B₁ ≤ B₁) (res hB₁V g) = 1 := by
-    have hle : A₁ ⊓ B₁ ≤ U ⊓ V := inf_le_inf hA₁U hB₁V
-    rw [res_res, res_res, ← res_res (inf_le_left : U ⊓ V ≤ U) hle, ← res_res (inf_le_right : U ⊓ V ≤ V) hle,
-      ← map_mul, hfg, map_one]
-  have haff := isAffineOpen_sup A₁ B₁ (hU.basicOpen _) (hV.basicOpen _) (res hA₁U f) (res hB₁V g) hf' hg' hfg' s₀
-  have e₁ : X.basicOpen (res hA₁U f - res (le_top : A₁ ≤ ⊤) s₀) = A₁ ⊓ A₀ := by
-    rw [← res_res (le_top : U ≤ ⊤) hA₁U, ← map_sub, basicOpen_res']
-  have e₂ : X.basicOpen (1 - res (le_top : B₁ ≤ ⊤) s₀ * res hB₁V g) = B₁ ⊓ B₀ := by
-    rw [← res_res (le_top : V ≤ ⊤) hB₁V, ← map_mul, ← map_one (res hB₁V), ← map_sub, basicOpen_res']
-  rw [e₁, e₂] at haff
-
-  have hinf : (A₀ ⊔ B₀) ⊓ (A₁ ⊔ B₁) = (A₁ ⊓ A₀) ⊔ (B₁ ⊓ B₀) := by
-    apply le_antisymm
-    · rw [inf_sup_left, inf_sup_right, inf_sup_right]
-      refine sup_le (sup_le ?_ ?_) (sup_le ?_ ?_)
-      · rw [inf_comm]; exact le_sup_left
-      ·
-        refine le_sup_of_le_left (le_inf inf_le_right ?_)
-        calc B₀ ⊓ A₁ ≤ (U ⊓ V) ⊓ B₀ := le_inf (le_inf (inf_le_right.trans hA₁U) (inf_le_left.trans hB₀V)) inf_le_left
-          _ = (U ⊓ V) ⊓ A₀ := key₀
-          _ ≤ A₀ := inf_le_right
-      ·
-        refine le_sup_of_le_left (le_inf ?_ inf_le_left)
-        calc A₀ ⊓ B₁ ≤ (U ⊓ V) ⊓ B₁ := le_inf (le_inf (inf_le_left.trans hA₀U) (inf_le_right.trans hB₁V)) inf_le_right
-          _ = (U ⊓ V) ⊓ A₁ := key₁
-          _ ≤ A₁ := inf_le_right
-      · rw [inf_comm]; exact le_sup_right
-    · exact sup_le (le_inf (inf_le_right.trans le_sup_left) (inf_le_left.trans le_sup_left))
-        (le_inf (inf_le_right.trans le_sup_right) (inf_le_left.trans le_sup_right))
-
-  have hsup : (A₀ ⊔ B₀) ⊔ (A₁ ⊔ B₁) = ⊤ := by
-    apply top_le_iff.mp
-    rw [← hUV]
-    rintro x (hxU | hxV)
-    ·
-      have hu : IsUnit (X.presheaf.germ U x hxU (f - res (le_top : U ≤ ⊤) s₁) -
-          X.presheaf.germ U x hxU (f - res (le_top : U ≤ ⊤) s₀)) := by
-        rw [← map_sub, sub_sub_sub_cancel_left, ← map_sub]
-        exact (hs.map _).map _
-      rw [sub_eq_add_neg] at hu
-      rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add hu with h | h
-      · exact Or.inr (Or.inl ((Scheme.mem_basicOpen _ _ _ hxU).mpr h))
-      · exact Or.inl (Or.inl ((Scheme.mem_basicOpen _ _ _ hxU).mpr ((IsUnit.neg_iff _).mp h)))
-    · by_cases hxU : x ∈ U
-      ·
-        have hu : IsUnit (X.presheaf.germ U x hxU (f - res (le_top : U ≤ ⊤) s₁) -
-            X.presheaf.germ U x hxU (f - res (le_top : U ≤ ⊤) s₀)) := by
-          rw [← map_sub, sub_sub_sub_cancel_left, ← map_sub]
-          exact (hs.map _).map _
-        rw [sub_eq_add_neg] at hu
-        rcases IsLocalRing.isUnit_or_isUnit_of_isUnit_add hu with h | h
-        · exact Or.inr (Or.inl ((Scheme.mem_basicOpen _ _ _ hxU).mpr h))
-        · exact Or.inl (Or.inl ((Scheme.mem_basicOpen _ _ _ hxU).mpr ((IsUnit.neg_iff _).mp h)))
-      · exact Or.inl (Or.inr (mem_basicOpen_one_sub_mul U V g hg s₀ hxV hxU))
-  exact ⟨{ U0 := A₀ ⊔ B₀
-           U1 := A₁ ⊔ B₁
-           isAffineOpen_U0 := isAffineOpen_sup U V hU hV f g hf hg hfg s₀
-           isAffineOpen_U1 := isAffineOpen_sup U V hU hV f g hf hg hfg s₁
-           sup_eq_top := hsup
-           isAffineOpen_inf := by rw [hinf]; exact haff }, rfl, rfl⟩
 
 end AlgebraicGeometry.TwoChartsJne
 

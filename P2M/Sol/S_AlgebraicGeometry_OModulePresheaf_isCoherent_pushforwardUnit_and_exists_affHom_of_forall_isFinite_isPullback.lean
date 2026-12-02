@@ -263,10 +263,6 @@ noncomputable def tauLin (U : V.Opens) : (pushforwardUnit π ι₁).obj U →ₗ
     congr 2
     exact appLE_congr_hom (by rw [← Category.assoc, hy]) ⊤ _ _ le_top
 
-theorem tauLin_apply (U : V.Opens) (x : (pushforwardUnit π ι₁).obj U) :
-    tauLin π ι₁ ι₀ y hy U x =
-      (show Γ(Z₀, ι₀ ⁻¹ᵁ U) from y.appLE (ι₁ ⁻¹ᵁ U) (ι₀ ⁻¹ᵁ U) (preimage_le ι₁ ι₀ y hy U) x) := rfl
-
 noncomputable def tau : AffHom (pushforwardUnit π ι₁) (pushforwardUnit π ι₀) where
   app U := tauLin π ι₁ ι₀ y hy U.1
   app_smul U a x := by
@@ -351,9 +347,6 @@ theorem comap_hom_eq_map_inv (e : X ≅ Y) (K : Ideal Y) : K.comap e.hom.hom = K
 
 theorem map_hom_comap_hom (e : X ≅ Y) (K : Ideal Y) : (K.comap e.hom.hom).map e.hom.hom = K :=
   Ideal.map_comap_of_surjective _ (surj_hom_of_isIso e.hom) K
-
-theorem map_inv_map_hom (e : X ≅ Y) (K : Ideal X) : (K.map e.hom.hom).map e.inv.hom = K := by
-  rw [Ideal.map_map, ← CommRingCat.hom_comp, e.hom_inv_id, CommRingCat.hom_id, Ideal.map_id]
 
 theorem map_hom_map_inv (e : X ≅ Y) (K : Ideal Y) : (K.map e.inv.hom).map e.hom.hom = K := by
   rw [Ideal.map_map, ← CommRingCat.hom_comp, e.inv_hom_id, CommRingCat.hom_id, Ideal.map_id]

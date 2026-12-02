@@ -109,12 +109,6 @@ theorem frobenius_comp_algebraMap_eq (p : ℕ) [Fact p.Prime]
 end IsCyclotomicExtension.Rat
 
 namespace AlgebraicCurve p2m_export "AlgebraicCurve" "SemilinearAut SemilinearAut.toRingAut SemilinearAut.baseAut SemilinearAut.toRingAut_inv SemilinearAut.smul_algebraMap Place Place.ext Divisor Divisor.degZero Pic Pic0 Pic0.mk CurveModel TwoChartIntegralModel.chartAlgFin TwoChartIntegralModel infinite_setOf_isClosed_singleton CurveModel.pointEquivPlace_eq_smul_pointEquivPlace_of_fromSpecStalk_comp_eq_of_apply_closedPoint_eq" namespace Place p2m_export "AlgebraicCurve.Place" "ext ne_top' toValuationSubring mk" end AlgebraicCurve.Place
-p2m_open_scoped "AlgebraicCurve AlgebraicCurve.Place" in
-
-theorem AlgebraicCurve.Place.eq_of_le {k F : Type*} [Field k] [Field F] [Algebra k F] {v w : AlgebraicCurve.Place k F}
-    (h : v.toValuationSubring ≤ w.toValuationSubring) : v = w :=
-  AlgebraicCurve.Place.ext (ValuationSubring.eq_of_le_of_ne_top v.toValuationSubring h w.ne_top')
-
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace FrobTwist
@@ -183,13 +177,6 @@ theorem comp_twist_hom_eq {P P' : T ⟶ pullback f g} (hP : P ≫ pullback.snd f
   apply pullback.hom_ext
   · rw [Category.assoc, twist_hom_fst, h, Category.assoc]
   · rw [Category.assoc, twist_hom_snd, reassoc_of% hP', Category.assoc, hP, Category.comp_id]
-
-theorem twist_hom_base_apply_eq {P P' : T ⟶ pullback f g} (hP : P ≫ pullback.snd f g = 𝟙 T)
-    (hP' : P' ≫ pullback.snd f g = 𝟙 T) (h : P' ≫ pullback.fst f g = σ.hom ≫ P ≫ pullback.fst f g)
-    (t : ↥T) (ht : σ.hom.base t = t) :
-    (twist f g σ hσ).hom.base (P'.base t) = P.base t := by
-  have := congrArg (fun φ => φ.base t) (comp_twist_hom_eq f g σ hσ hP hP' h)
-  simpa [ht] using this
 
 end twist
 
@@ -421,33 +408,6 @@ theorem image_range_subset
   exact FrobTwist.image_range_subset_of_apply_eq i₁.1 (genericPoint C₁) (genericPoint_spec C₁) τ
     (base_apply_eq_of_comp_fst_eq p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 τ hτ
       (genericPoint C₁) (genericPoint_spec C₁))
-
-theorem range_comp_subset
-    (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M] (hM : 5 ≤ M) (hpM : ¬ p ∣ M)
-    (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {p} ℚ L]
-    (ζ : L) (hζ : IsPrimitiveRoot ζ p)
-    (K : IntermediateField L (LaurentSeries L))
-    (hK : K = ModularCurve.laurentBaseChange L (ModularCurve.x1FunctionField (M * p)))
-    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
-    (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hζA : ∃ z : A, algebraMap A L z = ζ)
-    [Algebra A ↥K] [IsScalarTower A L ↥K]
-    (j : ↥K) (hj : ((j : LaurentSeries L)) = ModularCurve.coeffEmb L ModularCurve.jq) [Fact (j ≠ 0)]
-    (k : Type) [Field k] [IsAlgClosed k] [CharP k p] [Algebra A k]
-    (C₁ C₂ : Scheme.{0}) (c₁ : C₁ ⟶ Spec (CommRingCat.of k)) (c₂ : C₂ ⟶ Spec (CommRingCat.of k))
-    [IsProper c₁] [SmoothOfRelativeDimension 1 c₁] [GeometricallyIntegral c₁]
-    [IsProper c₂] [SmoothOfRelativeDimension 1 c₂] [GeometricallyIntegral c₂]
-    (i₁ : SchemeHomOver c₁ (baseChange A (ModularCurve.TwoChart.modelTo A (↥K) j) k)) (i₂ : SchemeHomOver c₂ (baseChange A (ModularCurve.TwoChart.modelTo A (↥K) j) k))
-    [IsClosedImmersion i₁.1] [IsClosedImmersion i₂.1]
-    (hcover : ∀ z : ↥(pullback (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k)), z ∈ Set.range i₁.1.base ∨ z ∈ Set.range i₂.1.base)
-    (hred : IsReduced (pullback i₁.1 i₂.1)) (n : ℕ) (hn : Nat.card ↥(pullback i₁.1 i₂.1) = n) (hn0 : 0 < n)
-    (τ : pullback (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k) ⟶
-      pullback (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k)) [IsIso τ]
-    (hτ : τ ≫ pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k) =
-      pullback.fst (ModularCurve.TwoChart.modelTo A (↥K) j) (specMap A k)) :
-    Set.range (i₁.1 ≫ τ).base ⊆ Set.range i₁.1.base := by
-  rintro _ ⟨c, rfl⟩
-  exact image_range_subset p M hM hpM L ζ hζ K hK A hAp hζA j hj k C₁ C₂ c₁ c₂ i₁ i₂ hcover hred n hn hn0 τ hτ
-    ⟨i₁.1.base c, ⟨c, rfl⟩, rfl⟩
 
 end FrobFix
 

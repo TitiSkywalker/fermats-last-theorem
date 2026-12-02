@@ -26,12 +26,6 @@ theorem res_res {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) (x : Γ(M, U
   rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
   rfl
 
-theorem res_res' {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) (x : Γ(X, U)) :
-    X.presheaf.map (homOfLE h₂).op (X.presheaf.map (homOfLE h₁).op x) =
-      X.presheaf.map (homOfLE (h₂.trans h₁)).op x := by
-  rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]
-  rfl
-
 theorem res_sum_smul {U W : X.Opens} (h : W ≤ U) {d : ℕ} (c : Fin d → Γ(X, U)) (v : Fin d → Γ(M, U)) :
     M.presheaf.map (homOfLE h).op (∑ i, c i • v i) =
       ∑ i, X.presheaf.map (homOfLE h).op (c i) • M.presheaf.map (homOfLE h).op (v i) := by

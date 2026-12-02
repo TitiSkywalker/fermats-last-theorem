@@ -38,9 +38,6 @@ theorem mk_surjective (π : W) : Function.Surjective (mk (W := W) π) :=
 
 end UVCrossingModel
 
-abbrev wittCrossingModel (p : ℕ) [Fact p.Prime] (k : Type u) [Field k] : Type u :=
-  UVCrossingModel (WittVector p k) (p : WittVector p k)
-
 section VariableSwap
 
 variable {W : Type u} [CommRing W]
@@ -96,8 +93,6 @@ def S (π : W) : UVCrossingModel W π := U π + V π
 def D (π : W) : UVCrossingModel W π := U π - V π
 
 theorem S_def (π : W) : S π = U π + V π := rfl
-
-theorem D_def (π : W) : D π = U π - V π := rfl
 
 def fixedSubring (π : W) : Subring (UVCrossingModel W π) :=
   RingHom.eqLocus

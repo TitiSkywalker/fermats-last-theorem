@@ -32,30 +32,9 @@ lemma mem_of_kerInf_le {S : Finset (A →ₐ[L] L)} {χ : A →ₐ[L] L}
     with ⟨s, hs, hle⟩
   exact (algHom_eq_of_ker_le s χ hle) ▸ hs
 
-lemma ker_pairwise_coprime {S : Finset (A →ₐ[L] L)} :
-    ∀ s ∈ S, ∀ t ∈ S, s ≠ t → IsCoprime (RingHom.ker s) (RingHom.ker t) := by
-  intro s _ t _ hst
-  rw [Ideal.isCoprime_iff_sup_eq]
-  by_contra hne
-  have heq : RingHom.ker s = RingHom.ker s ⊔ RingHom.ker t :=
-    (ker_isMaximal s).eq_of_le hne le_sup_left
-  have hle : RingHom.ker t ≤ RingHom.ker s := by
-    rw [heq]
-    exact le_sup_right
-  exact hst ((algHom_eq_of_ker_le t s hle).symm)
-
 lemma kerInf_eq_iInf (S : Finset (A →ₐ[L] L)) :
     kerInf S = ⨅ s : { s // s ∈ S }, RingHom.ker (s : A →ₐ[L] L) := by
   rw [kerInf, Finset.inf_eq_iInf, iInf_subtype]
-
-def quotKerInfEquiv (S : Finset (A →ₐ[L] L)) :
-    (A ⧸ kerInf S) ≃+* ({ s // s ∈ S } → L) :=
-  (Ideal.quotEquivOfEq (kerInf_eq_iInf S)).trans <|
-    (Ideal.quotientInfRingEquivPiQuotient
-      (fun s : { s // s ∈ S } => RingHom.ker (s : A →ₐ[L] L))
-      (fun s t hst =>
-        ker_pairwise_coprime s.1 s.2 t.1 t.2 (fun h => hst (Subtype.ext h)))).trans <|
-    RingEquiv.piCongrRight (fun s => RingHom.quotientKerEquivOfSurjective (algHom_surjective s.1))
 
 end B1CRT
 open scoped TensorProduct
@@ -739,9 +718,6 @@ noncomputable scoped instance : Group (WithConv (G →ₐ[R] C)) where
   inv φ := toConv (φ.ofConv.comp (antipodeAlgHom R G))
   inv_mul_cancel φ := convMul_comp_antipode_left φ
 
-lemma convInv_def (φ : WithConv (G →ₐ[R] C)) :
-    φ⁻¹ = toConv (φ.ofConv.comp (antipodeAlgHom R G)) := rfl
-
 lemma convInv_apply (φ : WithConv (G →ₐ[R] C)) (g : G) :
     φ⁻¹ g = φ (HopfAlgebra.antipode R g) := rfl
 
@@ -957,10 +933,6 @@ noncomputable def mkBialgHom :
       intro a
       exact (qComul_mk I h₂ a).symm }
 
-lemma mkBialgHom_apply (a : A) :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    mkBialgHom I h₁ h₂ a = Ideal.Quotient.mk I a := rfl
-
 variable {L : Type} [CommRing L] [Algebra R L]
 
 noncomputable def ptOfQuot (χ : WithConv ((A ⧸ I) →ₐ[R] L)) : WithConv (A →ₐ[R] L) :=
@@ -990,17 +962,6 @@ theorem ptOfQuot_mul (χ χ' : WithConv ((A ⧸ I) →ₐ[R] L)) :
   letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
   apply WithConv.ext
   exact AlgHom.convMul_comp_bialgHom_distrib χ χ' (mkBialgHom I h₁ h₂)
-
-theorem ptOfQuot_one :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    ptOfQuot I (1 : WithConv ((A ⧸ I) →ₐ[R] L)) = 1 := by
-  letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro a
-  show (1 : WithConv ((A ⧸ I) →ₐ[R] L)) (Ideal.Quotient.mk I a) = (1 : WithConv (A →ₐ[R] L)) a
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply]
-  exact congrArg (algebraMap R L) (qCounit_mk I h₁ a)
 
 end Quot
 p2m_reactivate "P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1Gal P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1Pts P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1HI P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.GaloisRep.ratLocalizedAt P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.GaloisRep P2MW.S_GaloisRep_exists_finiteFlat_sub_of_equivariant_injection.B1Bridge"

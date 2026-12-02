@@ -63,12 +63,6 @@ theorem mapMatrix_smul (f : K ≃+* K') (c : K) (A : Matrix (Fin 2) (Fin 2) K) :
   simp [RingEquiv.mapMatrix_apply, Matrix.map_apply, Matrix.smul_apply, smul_eq_mul, map_mul]
 
 omit hr in
-theorem mapMatrix_map (f : K ≃+* K') {R : Type} [CommRing R] (g : R →+* K) (A : Matrix (Fin 2) (Fin 2) R) :
-    f.mapMatrix (A.map g) = A.map (f.toRingHom.comp g) := by
-  ext i j
-  simp [RingEquiv.mapMatrix_apply, Matrix.map_apply]
-
-omit hr in
 theorem det_mapMatrix (f : K ≃+* K') (A : Matrix (Fin 2) (Fin 2) K) :
     (f.mapMatrix A).det = f A.det := by
   rw [RingEquiv.mapMatrix_apply]

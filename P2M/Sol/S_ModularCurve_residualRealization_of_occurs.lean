@@ -108,10 +108,6 @@ scoped instance isMulCommutative_integralHeckeAlgebra : IsMulCommutative (integr
 set_option synthInstance.maxHeartbeats 320000 in
 example : IsScalarTower ℤ_[p] (integralHeckeAlgebra p J) (TateModule p J) := inferInstance
 
-theorem integralHeckeAlgebra_smul_def (a : integralHeckeAlgebra p J) (x : TateModule p J) :
-    a • x = (a : Module.End ℤ_[p] (TateModule p J)) x :=
-  rfl
-
 theorem baseChangeHom_mem_rationalHeckeAlgebra (a : integralHeckeAlgebra p J) :
     Module.End.baseChangeHom ℤ_[p] ℚ_[p] (TateModule p J) a ∈ rationalHeckeAlgebra p J := by
   obtain ⟨a, ha⟩ := a
@@ -130,16 +126,6 @@ def integralToRationalHeckeAlgebra : integralHeckeAlgebra p J →+* rationalHeck
   ((Module.End.baseChangeHom ℤ_[p] ℚ_[p] (TateModule p J)).toRingHom.comp
       (integralHeckeAlgebra p J).val.toRingHom).codRestrict (rationalHeckeAlgebra p J)
     (fun a => baseChangeHom_mem_rationalHeckeAlgebra p J a)
-
-theorem integralToRationalHeckeAlgebra_heckeTo (t : HeckeAlg) :
-    (integralToRationalHeckeAlgebra p J (heckeToIntegralHeckeAlgebra p J t) :
-        Module.End ℚ_[p] (RationalTateModule p J)) = rationalHeckeRep p J t :=
-  rfl
-
-theorem coe_integralToRationalHeckeAlgebra (a : integralHeckeAlgebra p J) :
-    (integralToRationalHeckeAlgebra p J a : Module.End ℚ_[p] (RationalTateModule p J))
-      = Module.End.baseChangeHom ℤ_[p] ℚ_[p] (TateModule p J) a :=
-  rfl
 
 theorem integralToRationalHeckeAlgebra_injective :
     Function.Injective (integralToRationalHeckeAlgebra p J) := fun a b h =>
@@ -176,27 +162,6 @@ theorem mem_torsionBy_of_mem_torsionBySet (k : Type) [Field k] (φ : HeckeAlg �
   rw [pow_one, Nat.cast_smul_eq_nsmul]
   exact h
 
-theorem ker_heckeToIntegralHeckeAlgebra_le
-    (hsurj : ∀ m ∈ Submodule.torsionBy ℤ J ((p ^ 1 : ℕ) : ℤ),
-      ∃ x : TateModule p J, TateModule.proj p J 1 x = m)
-    (k : Type) [Field k] (φ : HeckeAlg →+* k) (hp : (p : k) = 0)
-    (hmax : (RingHom.ker φ).IsMaximal)
-    (hocc : Submodule.torsionBySet HeckeAlg J ((RingHom.ker φ : Ideal HeckeAlg) : Set HeckeAlg) ≠ ⊥) :
-    RingHom.ker (heckeToIntegralHeckeAlgebra p J) ≤ RingHom.ker φ := by
-  intro t ht
-  obtain ⟨x₀, hx₀, hx₀ne⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hocc
-  have hann := ker_eq_torsionOf J k φ hmax hx₀ hx₀ne
-  obtain ⟨x, hx⟩ := hsurj x₀ (mem_torsionBy_of_mem_torsionBySet p J k φ hp hx₀)
-
-  have htx₀ : t • x₀ = 0 := by
-    have ht0 : tateHeckeRep p J t = 0 := by
-      have := congrArg Subtype.val (RingHom.mem_ker.1 ht)
-      exact this
-    have key : TateModule.proj p J 1 (tateHeckeRep p J t x) = t • TateModule.proj p J 1 x := rfl
-    rw [← hx, ← key, ht0, LinearMap.zero_apply, map_zero]
-  rw [hann]
-  exact (Ideal.mem_torsionOf_iff x₀ t).2 htx₀
-
 theorem algebraMap_padicInt_eq_natCast_appr (k : Type) [Field k] [Algebra ℤ_[p] k]
     (hp : (p : k) = 0) (c : ℤ_[p]) : algebraMap ℤ_[p] k c = ((c.appr 1 : ℕ) : k) := by
   obtain ⟨d, hd⟩ := Ideal.mem_span_singleton'.1 (PadicInt.appr_spec 1 c)
@@ -224,9 +189,6 @@ scoped instance isScalarTower_integralHeckeRing :
 
 def IntegralHeckeRing.ofSubalgebra : integralHeckeAlgebra p J ≃+* IntegralHeckeRing p J :=
   RingEquiv.refl _
-
-def IntegralHeckeRing.algEquiv : integralHeckeAlgebra p J ≃ₐ[ℤ_[p]] IntegralHeckeRing p J :=
-  AlgEquiv.refl
 
 theorem IntegralHeckeRing.smul_def (a : IntegralHeckeRing p J) (x : TateModule p J) :
     a • x = ((IntegralHeckeRing.ofSubalgebra p J).symm a : Module.End ℤ_[p] (TateModule p J)) x :=
@@ -267,14 +229,6 @@ theorem RationalHeckeRing.smul_def (a : RationalHeckeRing p J) (v : RationalTate
       Module.End ℚ_[p] (RationalTateModule p J)) v :=
   rfl
 
-open scoped IsMulCommutative in
-
-theorem RationalHeckeRing.det_ofSubalgebra
-    (f : Module.End (rationalHeckeAlgebra p J) (RationalTateModule p J)) :
-    RationalHeckeRing.ofSubalgebra p J (LinearMap.det f)
-      = LinearMap.det (show Module.End (RationalHeckeRing p J) (RationalTateModule p J) from f) :=
-  rfl
-
 def integralToRationalHeckeRing : IntegralHeckeRing p J →+* RationalHeckeRing p J :=
   ((RationalHeckeRing.ofSubalgebra p J).toRingHom.comp (integralToRationalHeckeAlgebra p J)).comp
     (IntegralHeckeRing.ofSubalgebra p J).symm.toRingHom
@@ -301,11 +255,6 @@ scoped instance isScalarTower_integral_rational_rational :
     IsScalarTower (IntegralHeckeRing p J) (RationalHeckeRing p J) (RationalTateModule p J) :=
   IsScalarTower.of_algebraMap_smul fun _ _ => rfl
 
-theorem IntegralHeckeRing.smul_rational_def (a : IntegralHeckeRing p J) (v : RationalTateModule p J) :
-    a • v = Module.End.baseChangeHom ℤ_[p] ℚ_[p] (TateModule p J)
-      ((IntegralHeckeRing.ofSubalgebra p J).symm a : Module.End ℤ_[p] (TateModule p J)) v :=
-  rfl
-
 theorem algebraMap_natCast_p :
     algebraMap (IntegralHeckeRing p J) (RationalHeckeRing p J)
         (algebraMap ℤ_[p] (IntegralHeckeRing p J) p)
@@ -314,17 +263,6 @@ theorem algebraMap_natCast_p :
   rw [algebraMap_integral_rational_def, IntegralHeckeRing.coe_algebraMap, AlgHom.commutes,
     map_natCast]
   exact (map_natCast (algebraMap ℚ_[p] (Module.End ℚ_[p] (RationalTateModule p J))) p).symm
-
-theorem algebraMap_algebraMap_padicInt (c : ℤ_[p]) :
-    algebraMap (IntegralHeckeRing p J) (RationalHeckeRing p J)
-        (algebraMap ℤ_[p] (IntegralHeckeRing p J) c)
-      = algebraMap ℚ_[p] (RationalHeckeRing p J) c := by
-  refine (RationalHeckeRing.ofSubalgebra p J).symm.injective (Subtype.ext ?_)
-  rw [algebraMap_integral_rational_def, IntegralHeckeRing.coe_algebraMap, AlgHom.commutes,
-    Algebra.algebraMap_eq_smul_one,
-    ← algebraMap_smul ℚ_[p] c (1 : Module.End ℚ_[p] (RationalTateModule p J)),
-    ← Algebra.algebraMap_eq_smul_one]
-  rfl
 
 theorem exists_algHom_integralHeckeRing
     (hsurj : ∀ m ∈ Submodule.torsionBy ℤ J ((p ^ 1 : ℕ) : ℤ),
@@ -401,17 +339,6 @@ theorem exists_algHom_integralHeckeRing
       ((Ideal.quotientKerAlgEquivOfSurjective hΨsurj).symm (gen t)) = φ t
   rw [ht, Ideal.quotientKerAlgEquivOfSurjective_symm_apply]
   exact MvPolynomial.aeval_X (φ : HeckeAlg → k) t
-
-theorem exists_algHom_integralHeckeAlgebra
-    (hsurj : ∀ m ∈ Submodule.torsionBy ℤ J ((p ^ 1 : ℕ) : ℤ),
-      ∃ x : TateModule p J, TateModule.proj p J 1 x = m)
-    (k : Type) [Field k] [Algebra ℤ_[p] k] (φ : HeckeAlg →+* k) (hp : (p : k) = 0)
-    (hmax : (RingHom.ker φ).IsMaximal)
-    (hocc : Submodule.torsionBySet HeckeAlg J ((RingHom.ker φ : Ideal HeckeAlg) : Set HeckeAlg) ≠ ⊥) :
-    ∃ φ₀ : integralHeckeAlgebra p J →ₐ[ℤ_[p]] k,
-      ∀ t : HeckeAlg, φ₀ (heckeToIntegralHeckeAlgebra p J t) = φ t := by
-  obtain ⟨φ₀, h⟩ := exists_algHom_integralHeckeRing p J hsurj k φ hp hmax hocc
-  exact ⟨φ₀.comp (IntegralHeckeRing.algEquiv p J).toAlgHom, h⟩
 
 omit [Module HeckeAlg J] in
 
@@ -534,8 +461,6 @@ def ι : TateModule p J →ₗ[IntegralHeckeRing p J] RationalTateModule p J whe
   toFun x := (1 : ℚ_[p]) ⊗ₜ x
   map_add' x y := TensorProduct.tmul_add 1 x y
   map_smul' _ _ := rfl
-
-theorem ι_apply (x : TateModule p J) : ι p J x = (1 : ℚ_[p]) ⊗ₜ x := rfl
 
 theorem ι_injective : Function.Injective (ι p J) := fun _ _ h => mk_one_injective p J h
 
@@ -715,10 +640,6 @@ def integralGaloisRepLinear [SMulCommClass G HeckeAlg J] :
     rw [map_mul]
     rfl
 
-theorem integralGaloisRepLinear_apply [SMulCommClass G HeckeAlg J] (g : G) (x : TateModule p J) :
-    integralGaloisRepLinear p J G g x = TateModule.rep p J G g x :=
-  rfl
-
 def integralGaloisRep' [SMulCommClass G HeckeAlg J] :
     G →* (TateModule p J →ₗ[IntegralHeckeRing p J] TateModule p J) where
   toFun g :=
@@ -734,10 +655,6 @@ def integralGaloisRep' [SMulCommClass G HeckeAlg J] :
     show TateModule.rep p J G (g * h) x = TateModule.rep p J G g (TateModule.rep p J G h x)
     rw [map_mul]
     rfl
-
-theorem integralGaloisRep'_apply [SMulCommClass G HeckeAlg J] (g : G) (x : TateModule p J) :
-    integralGaloisRep' p J G g x = TateModule.rep p J G g x :=
-  rfl
 
 section PadicAlgebra
 
@@ -818,12 +735,6 @@ theorem algebraMap_residueField_natCast_ne_zero
   rw [IsScalarTower.algebraMap_apply ℤ_[p] (IntegralHeckeRing p J) 𝔓.ResidueField]
   exact fun h => hp𝔓 (Ideal.algebraMap_residueField_eq_zero.1 h)
 
-theorem algebraMap_residueField_ne_zero
-    (hp𝔓 : algebraMap ℤ_[p] (IntegralHeckeRing p J) p ∉ 𝔓) :
-    algebraMap (IntegralHeckeRing p J) 𝔓.ResidueField (algebraMap ℤ_[p] (IntegralHeckeRing p J) p)
-      ≠ 0 :=
-  fun h => hp𝔓 (Ideal.algebraMap_residueField_eq_zero.1 h)
-
 scoped instance algebra_padic_residueField [Fact (algebraMap ℤ_[p] (IntegralHeckeRing p J) p ∉ 𝔓)] :
     Algebra ℚ_[p] 𝔓.ResidueField :=
   padicAlgebraOfNeZero p _ (algebraMap_residueField_natCast_ne_zero p J 𝔓 Fact.out)
@@ -838,14 +749,6 @@ scoped instance finite_padic_residueField [Fact (algebraMap ℤ_[p] (IntegralHec
     Module.Finite ℚ_[p] 𝔓.ResidueField :=
   finite_padic_of_isFractionRing_quotient p J 𝔓 Fact.out 𝔓.ResidueField
 
-theorem finrank_residueField_baseChange_eq_two {K L : Type} [Field K] [Field L] [Algebra K L]
-    [DistribMulAction (L ≃ₐ[K] L) J] (N : ℕ)
-    (h : RationalRankTwoCyclotomicOf (K := K) (L := L) N p J)
-    [Module.Finite ℤ_[p] (TateModule p J)] [Module.Free ℤ_[p] (TateModule p J)]
-    (hp𝔓 : algebraMap ℤ_[p] (IntegralHeckeRing p J) p ∉ 𝔓) :
-    Module.finrank 𝔓.ResidueField (𝔓.ResidueField ⊗[IntegralHeckeRing p J] TateModule p J) = 2 :=
-  finrank_baseChange_eq_two p J N h _ (algebraMap_residueField_ne_zero p J 𝔓 hp𝔓)
-
 end ResidueField
 
 section Lattice
@@ -855,10 +758,6 @@ variable (F : Type) [Field F] [Algebra ℤ_[p] F] [Algebra (IntegralHeckeRing p 
 
 def toBaseChange : TateModule p J →ₗ[ℤ_[p]] F ⊗[IntegralHeckeRing p J] TateModule p J :=
   (TensorProduct.mk (IntegralHeckeRing p J) F (TateModule p J) 1).restrictScalars ℤ_[p]
-
-theorem toBaseChange_apply (x : TateModule p J) :
-    toBaseChange p J F x = (1 : F) ⊗ₜ[IntegralHeckeRing p J] x :=
-  rfl
 
 def baseChangeLattice : Submodule ℤ_[p] (F ⊗[IntegralHeckeRing p J] TateModule p J) :=
   LinearMap.range (toBaseChange p J F)
@@ -884,31 +783,11 @@ theorem span_baseChangeLattice_eq_top :
     exact Submodule.smul_mem _ f (Submodule.subset_span (tmul_mem_baseChangeLattice p J F x))
   | add w₁ w₂ h₁ h₂ => exact Submodule.add_mem _ h₁ h₂
 
-theorem smul_mem_baseChangeLattice (a : IntegralHeckeRing p J)
-    {w : F ⊗[IntegralHeckeRing p J] TateModule p J} (hw : w ∈ baseChangeLattice p J F) :
-    algebraMap (IntegralHeckeRing p J) F a • w ∈ baseChangeLattice p J F := by
-  obtain ⟨x, rfl⟩ := hw
-  refine ⟨a • x, ?_⟩
-  show (1 : F) ⊗ₜ[IntegralHeckeRing p J] (a • x)
-    = algebraMap (IntegralHeckeRing p J) F a • ((1 : F) ⊗ₜ[IntegralHeckeRing p J] x)
-  rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one, ← TensorProduct.smul_tmul, Algebra.smul_def,
-    mul_one]
-
 theorem baseChange_mem_baseChangeLattice (f : TateModule p J →ₗ[IntegralHeckeRing p J] TateModule p J)
     {w : F ⊗[IntegralHeckeRing p J] TateModule p J} (hw : w ∈ baseChangeLattice p J F) :
     f.baseChange F w ∈ baseChangeLattice p J F := by
   obtain ⟨x, rfl⟩ := hw
   exact ⟨f x, (LinearMap.baseChange_tmul f (1 : F) x).symm⟩
-
-set_option synthInstance.maxHeartbeats 320000 in
-
-theorem noZeroSMulDivisors_baseChange (hpF : algebraMap ℤ_[p] F p ≠ 0) :
-    NoZeroSMulDivisors ℤ_[p] (F ⊗[IntegralHeckeRing p J] TateModule p J) :=
-  ⟨fun {c w} h => or_iff_not_imp_left.2 fun hc => by
-    rw [← algebraMap_smul F c w] at h
-    exact (smul_eq_zero.1 h).resolve_left
-      (map_ne_zero_of_mem_nonZeroDivisors _ (injective_of_map_natCast_ne_zero p _ hpF)
-        (mem_nonZeroDivisors_of_ne_zero hc))⟩
 
 end Lattice
 
@@ -1026,10 +905,6 @@ def latticeRep (ρ₀ : G →* Module.End (IntegralHeckeRing p J) (TateModule p 
     rw [val_latticeEnd_apply, map_mul, LinearMap.baseChange_mul]
     rfl
 
-theorem latticeRep_apply (ρ₀ : G →* Module.End (IntegralHeckeRing p J) (TateModule p J)) (g : G) :
-    latticeRep p J F 𝒪 G ρ₀ g = latticeEnd p J F 𝒪 (ρ₀ g) :=
-  rfl
-
 theorem val_latticeRep_apply (ρ₀ : G →* Module.End (IntegralHeckeRing p J) (TateModule p J))
     (g : G) (w : LatticeMod p J F 𝒪) :
     LatticeMod.val p J F 𝒪 (latticeRep p J F 𝒪 G ρ₀ g w)
@@ -1130,10 +1005,6 @@ variable (G : Type) [Group G]
 def residualRepEnd (ρ₀ : G →* Module.End (IntegralHeckeRing p J) (TateModule p J)) :
     G →* Module.End kk (ResidualSpace p J F 𝒪 kk) :=
   (Module.End.baseChangeHom 𝒪 kk (LatticeMod p J F 𝒪)).toMonoidHom.comp (latticeRep p J F 𝒪 G ρ₀)
-
-theorem residualRepEnd_apply (ρ₀ : G →* Module.End (IntegralHeckeRing p J) (TateModule p J))
-    (g : G) : residualRepEnd p J F 𝒪 kk G ρ₀ g = (latticeRep p J F 𝒪 G ρ₀ g).baseChange kk := by
-  rfl
 
 def residualRep (ρ₀ : G →* Module.End (IntegralHeckeRing p J) (TateModule p J)) :
     G →* (ResidualSpace p J F 𝒪 kk ≃ₗ[kk] ResidualSpace p J F 𝒪 kk) :=
@@ -1357,10 +1228,6 @@ def dvrSubalgebra : Subalgebra Z κ :=
   (Localization.subalgebra.ofField κ 𝔓₀.primeCompl 𝔓₀.primeCompl_le_nonZeroDivisors
     ).restrictScalars Z
 
-theorem mem_dvrSubalgebra_iff {x : κ} : x ∈ dvrSubalgebra κ 𝔓₀ Z ↔
-    x ∈ Localization.subalgebra.ofField κ 𝔓₀.primeCompl 𝔓₀.primeCompl_le_nonZeroDivisors :=
-  Iff.rfl
-
 theorem algebraMap_mem_dvrSubalgebra (r : R) : algebraMap R κ r ∈ dvrSubalgebra κ 𝔓₀ Z :=
   Subalgebra.algebraMap_mem _ r
 
@@ -1379,9 +1246,6 @@ scoped instance isLocalization_dvrSubalgebra : IsLocalization.AtPrime (dvrSubalg
 scoped instance isFractionRing_dvrSubalgebra : IsFractionRing (dvrSubalgebra κ 𝔓₀ Z) κ :=
   inferInstanceAs (IsFractionRing
     (Localization.subalgebra.ofField κ 𝔓₀.primeCompl 𝔓₀.primeCompl_le_nonZeroDivisors) κ)
-
-theorem algebraMap_dvrSubalgebra_apply (r : R) :
-    (algebraMap R (dvrSubalgebra κ 𝔓₀ Z) r : κ) = algebraMap R κ r := rfl
 
 theorem isDiscreteValuationRing_dvrSubalgebra (h0 : 𝔓₀ ≠ ⊥) :
     IsDiscreteValuationRing (dvrSubalgebra κ 𝔓₀ Z) :=
@@ -1995,11 +1859,6 @@ theorem finite_of_card_pow (d : ℕ)
     Module.Finite ℤ_[p] (TateModule p M) :=
   Module.Finite.of_basis (basisOfCardPow d hcard)
 
-theorem finrank_eq_of_card_pow (d : ℕ)
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ d) :
-    Module.finrank ℤ_[p] (TateModule p M) = d := by
-  rw [Module.finrank_eq_card_basis (basisOfCardPow d hcard), Fintype.card_fin]
-
 end TateModule
 p2m_reactivate "P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide.LatticeMod P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4DvrSource P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4Det"
 
@@ -2024,17 +1883,6 @@ p2m_export "ModularCurve" "tateHeckeRep coe_tateHeckeRep_apply_apply RationalTat
 p2m_open "ModularCurve~baseChangeHom~baseChangeHom_injective"
 
 variable {p : ℕ} [Fact p.Prime] {J : Type} [AddCommGroup J] [Module HeckeAlg J]
-
-theorem proj_tateHeckeRep (t : HeckeAlg) (x : TateModule p J) (n : ℕ) :
-    TateModule.proj p J n (tateHeckeRep p J t x) = t • TateModule.proj p J n x :=
-  rfl
-
-omit [Module HeckeAlg J] in
-
-theorem proj_rep_galois (G : Type) [Monoid G] [DistribMulAction G J] (g : G)
-    (x : TateModule p J) (n : ℕ) :
-    TateModule.proj p J n (TateModule.rep p J G g x) = g • TateModule.proj p J n x :=
-  rfl
 
 theorem tateModule_mod_p_equiv_torsion (d : ℕ)
     (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ J ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ d) :
@@ -2088,38 +1936,6 @@ p2m_open "ModularCurve~baseChangeHom~baseChangeHom_injective"
 
 variable {p : ℕ} [Fact p.Prime] {J : Type} [AddCommGroup J] [Module HeckeAlg J]
 
-omit [Module HeckeAlg J] in
-
-theorem finiteDimensional_rationalTateModule (d : ℕ)
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ J ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ d) :
-    FiniteDimensional ℚ_[p] (RationalTateModule p J) :=
-  haveI := TateModule.finite_of_card_pow d hcard
-  inferInstance
-
-theorem finiteDimensional_rationalHeckeAlgebra (d : ℕ)
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ J ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ d) :
-    FiniteDimensional ℚ_[p] (rationalHeckeAlgebra p J) :=
-  haveI := finiteDimensional_rationalTateModule d hcard
-  Module.Finite.of_injective (rationalHeckeAlgebra p J).val.toLinearMap Subtype.val_injective
-
-theorem isMulCommutative_rationalHeckeAlgebra :
-    IsMulCommutative (rationalHeckeAlgebra p J) :=
-  Algebra.isMulCommutative_adjoin ℚ_[p] (by
-    rintro _ ⟨s, rfl⟩ _ ⟨t, rfl⟩
-    rw [← map_mul, ← map_mul, mul_comm])
-
-open scoped IsMulCommutative in
-
-theorem finite_maximalSpectrum_rationalHeckeAlgebra (d : ℕ)
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ J ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ d) :
-    haveI := isMulCommutative_rationalHeckeAlgebra (p := p) (J := J)
-    Finite {𝔭 : Ideal (rationalHeckeAlgebra p J) // 𝔭.IsMaximal} := by
-  haveI := isMulCommutative_rationalHeckeAlgebra (p := p) (J := J)
-  haveI := finiteDimensional_rationalHeckeAlgebra d hcard
-  haveI : IsArtinianRing (rationalHeckeAlgebra p J) :=
-    IsArtinianRing.of_finite ℚ_[p] (rationalHeckeAlgebra p J)
-  exact (IsArtinianRing.setOf_isMaximal_finite (rationalHeckeAlgebra p J)).to_subtype
-
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide.LatticeMod P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4DvrSource P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4Det"
 
@@ -2128,42 +1944,6 @@ p2m_export "ModularCurve" "tateHeckeRep coe_tateHeckeRep_apply_apply RationalTat
 p2m_open "ModularCurve~baseChangeHom~baseChangeHom_injective"
 
 variable {p : ℕ} [Fact p.Prime] {J : Type} [AddCommGroup J] [Module HeckeAlg J]
-
-def heckeToRationalHeckeAlgebra : HeckeAlg →+* rationalHeckeAlgebra p J where
-  toFun t := ⟨rationalHeckeRep p J t, rationalHeckeRep_mem_rationalHeckeAlgebra p J t⟩
-  map_one' := Subtype.ext (map_one _)
-  map_mul' _ _ := Subtype.ext (map_mul _ _ _)
-  map_zero' := Subtype.ext (map_zero _)
-  map_add' _ _ := Subtype.ext (map_add _ _ _)
-
-theorem ker_heckeToRationalHeckeAlgebra_acts_zero_on_torsion (d : ℕ)
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ J ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ d)
-    {t : HeckeAlg} (ht : t ∈ RingHom.ker (heckeToRationalHeckeAlgebra (p := p) (J := J)))
-    {x : J} (hx : (p : ℤ) • x = 0) : t • x = 0 := by
-  have h0 : rationalHeckeRep p J t = 0 := by
-    rw [RingHom.mem_ker] at ht
-    exact congrArg Subtype.val ht
-  have hx1 : x ∈ torsionBy ℤ J ((p ^ 1 : ℕ) : ℤ) :=
-    TateModule.mem_torsionBy_one_of_smul_eq_zero hx
-  obtain ⟨y, hy⟩ := TateModule.proj_surjective_of_card_pow d hcard 1 x hx1
-  have hz : (1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] tateHeckeRep p J t y = (0 : RationalTateModule p J) := by
-    have h1 := congrArg (fun F : Module.End ℚ_[p] (RationalTateModule p J) =>
-      F ((1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] y)) h0
-    simpa only [rationalHeckeRep_tmul, LinearMap.zero_apply] using h1
-  set b := TateModule.basisOfCardPow d hcard
-  have hz0 : tateHeckeRep p J t y = 0 := by
-    have hrepr : ∀ i, b.repr (tateHeckeRep p J t y) i = 0 := by
-      intro i
-      have h1 := congrArg (fun w : RationalTateModule p J =>
-        ((Algebra.TensorProduct.basis ℚ_[p] b).repr w) i) hz
-      simp only [map_zero, Finsupp.coe_zero, Pi.zero_apply,
-        Algebra.TensorProduct.basis_repr_tmul, one_smul, Finsupp.mapRange_apply] at h1
-      exact IsFractionRing.injective ℤ_[p] ℚ_[p] (by rw [h1, map_zero])
-    exact (LinearEquiv.map_eq_zero_iff b.repr).mp (Finsupp.ext hrepr)
-  have hstep : t • x = TateModule.proj p J 1 (tateHeckeRep p J t y) := by
-    rw [← hy]
-    exact (proj_tateHeckeRep t y 1).symm
-  rw [hstep, hz0, map_zero]
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide.LatticeMod P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4IntegralSide P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4DvrSource P2MW.S_ModularCurve_residualRealization_of_occurs.ModularCurve.X4Det"

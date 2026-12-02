@@ -165,16 +165,6 @@ theorem geometricallyConnected [GeometricallyConnected (i ≫ f)] [Surjective q.
   have : ConnectedSpace ↑(pullback q.1 y) := connectedSpace_pullback L i LQ q hq hker y
   exact (h.isoPullback.inv.surjective).connectedSpace h.isoPullback.inv.continuous
 
-include hq hker in
-theorem connectedSpace_preimage [GeometricallyConnected (i ≫ f)] [Surjective q.1]
-    (h : ℕ) [SmoothOfRelativeDimension h q.1]
-    {M : Scheme.{u}} (j : M ⟶ Q) [ConnectedSpace ↑M] :
-    ConnectedSpace ↑(pullback j q.1) := by
-  have : GeometricallyConnected q.1 := geometricallyConnected L i LQ q hq hker
-  have : Smooth q.1 := SmoothOfRelativeDimension.smooth h q.1
-  have : UniversallyOpen q.1 := inferInstance
-  infer_instance
-
 end main
 
 end LiftConn

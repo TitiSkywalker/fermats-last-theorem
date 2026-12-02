@@ -1450,47 +1450,6 @@ theorem mwALGN_ord_aeval_of_ord_neg (w : Place k F) {j : F} (hw : w.ord j < 0)
     · rw [hdecomp, he, map_zero, zero_add]
       exact ⟨hlead0, hlead⟩
 
-open scoped Classical in
-
-theorem mwALGN_ord_prod_sub_eq_card_mul (w : Place k F) {L : F} (c : k)
-    (hLc : 0 < w.ord (L - algebraMap k F c)) {r : ℕ} (wv : Fin r → k) :
-    w.ord (∏ t, (L - algebraMap k F (wv t)))
-      = ((Finset.univ.filter fun t => wv t = c).card : ℤ) * w.ord (L - algebraMap k F c) := by
-  have hLc0 : L - algebraMap k F c ≠ 0 := by
-    intro h
-    rw [h, ord_zero] at hLc
-    exact lt_irrefl _ hLc
-
-  have hfac : ∀ t, (L - algebraMap k F (wv t)) ≠ 0 ∧
-      w.ord (L - algebraMap k F (wv t))
-        = if wv t = c then w.ord (L - algebraMap k F c) else 0 := by
-    intro t
-    by_cases ht : wv t = c
-    · rw [if_pos ht, ht]
-      exact ⟨hLc0, rfl⟩
-    · rw [if_neg ht]
-      have hsplit : L - algebraMap k F (wv t)
-          = algebraMap k F (c - wv t) + (L - algebraMap k F c) := by
-        rw [map_sub]
-        ring
-      have hc0 : c - wv t ≠ 0 := sub_ne_zero.mpr (Ne.symm ht)
-      have hc0' : algebraMap k F (c - wv t) ≠ 0 := (_root_.map_ne_zero _).mpr hc0
-      have hlt : w.ord (algebraMap k F (c - wv t)) < w.ord (L - algebraMap k F c) := by
-        rw [mwALGN_ord_algebraMap w hc0]
-        exact hLc
-      have hne : L - algebraMap k F (wv t) ≠ 0 := by
-        rw [hsplit]
-        intro h0
-        have h1 : L - algebraMap k F c = -algebraMap k F (c - wv t) :=
-          (neg_eq_of_add_eq_zero_right h0).symm
-        rw [h1, ord_neg] at hlt
-        exact lt_irrefl _ hlt
-      refine ⟨hne, ?_⟩
-      rw [hsplit, mwALGN_ord_add_eq_of_lt w hc0' hLc0 hlt, mwALGN_ord_algebraMap w hc0]
-  rw [mwALGN_ord_finset_prod w _ _ fun t _ => (hfac t).1]
-  simp_rw [(hfac _).2]
-  rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
-
 theorem mwALGN_ord_aeval_le_of_mul_eq (v : Place k F) {j : F} (hjv : j ∈ v.toValuationSubring)
     {n : ℕ} (b : Fin n → F) (hb : ∀ i, b i ∈ v.toValuationSubring)
     (S : Polynomial k) {N g : F} (hN0 : N ≠ 0) (hg0 : g ≠ 0) {d : ℤ} (hN : v.ord N = d)

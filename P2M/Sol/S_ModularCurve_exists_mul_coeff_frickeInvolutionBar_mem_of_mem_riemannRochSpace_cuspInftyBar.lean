@@ -69,10 +69,6 @@ theorem coeffMap_unitInvInt (N : ℕ) [NeZero N] :
             HahnSeries.ofPowerSeries ℤ ℚ (dedekindEtaUnitInv.map (Int.castRingHom ℚ))) := by ring
     _ = 1 := by rw [h1, HahnSeries.single_mul_single, mul_one, add_neg_cancel, mul_one]; rfl
 
-theorem exists_int_coeff_modularUnitSeries_inv (N : ℕ) [NeZero N] (k : ℤ) :
-    ∃ z : ℤ, ((modularUnitSeries N)⁻¹).coeff k = (z : ℚ) :=
-  ⟨(unitInvInt N).coeff k, by rw [← coeffMap_unitInvInt, coeffMap_coeff]; rfl⟩
-
 theorem ord_frickeInvolutionBar (N : ℕ) [NeZero N] (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
     (f : modularFunctionFieldBar N) :
     W.ord (frickeInvolutionBar N f) = (frickeInvolutionBar N • W).ord f := by

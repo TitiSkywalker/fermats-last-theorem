@@ -77,21 +77,10 @@ theorem isIntegral_of_mem {y h : F} (hh : h ∈ Algebra.adjoin L {y}) :
     IsIntegral (Algebra.adjoin L {y}) h :=
   isIntegral_algebraMap (x := (⟨h, hh⟩ : Algebra.adjoin L {y}))
 
-theorem isIntegral_self (y : F) : IsIntegral (Algebra.adjoin L {y}) y :=
-  isIntegral_of_mem (Algebra.self_mem_adjoin_singleton L y)
-
 theorem mem_of_dom {y : F} {P : Place L F} (hd : Dom A y P) : y ∈ P.toValuationSubring := by
   obtain ⟨a, ha⟩ := hd
   have h1 := ValuationSubring.nonunits_subset ha
   have h2 := P.algebraMap_mem' (a : L)
-  simpa using add_mem h1 h2
-
-theorem residue_mem_of_red (R : RegularProlongation A F Fbar) (y : R.integers) (P : Place L F)
-    (Q : Place (IsLocalRing.ResidueField A) Fbar) (hd : Dom A (y : F) P)
-    (hred : Red A R y P Q) : R.residue y ∈ Q.toValuationSubring := by
-  obtain ⟨a, ha⟩ := hd
-  have h1 := ValuationSubring.nonunits_subset (hred y (isIntegral_self (y : F)) a ha)
-  have h2 := Q.algebraMap_mem' (IsLocalRing.residue A a)
   simpa using add_mem h1 h2
 
 variable [IsAlgClosed L] [IsCurveOver L F] [IsCurveOver (IsLocalRing.ResidueField A) Fbar]

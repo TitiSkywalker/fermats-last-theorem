@@ -36,29 +36,14 @@ def resHom (K : IntermediateField E F) : (F ≃ₐ[↥K] F) →* (F ≃ₐ[E] F)
 
 @[scoped simp] theorem resHom_apply (K : IntermediateField E F) (h : F ≃ₐ[↥K] F) : resHom E F K h = h.restrictScalars E := rfl
 
-theorem resHom_injective (K : IntermediateField E F) : Function.Injective (resHom E F K) := by
-  intro a b h
-  ext x
-  exact AlgEquiv.congr_fun h x
-
 def descK (D : IdeleGaloisDescent (𝓞 F) E F) (K : IntermediateField E F) : IdeleGaloisDescent (𝓞 F) ↥K F where
   act := D.act.comp (resHom E F K)
   compat h x := D.compat (h.restrictScalars E) x
   continuous_act h := D.continuous_act (h.restrictScalars E)
 
-theorem descK_act (D : IdeleGaloisDescent (𝓞 F) E F) (K : IntermediateField E F) (h : F ≃ₐ[↥K] F) :
-    (descK E F D K).act h = D.act (h.restrictScalars E) := rfl
-
-theorem descK_classAct (D : IdeleGaloisDescent (𝓞 F) E F) (K : IntermediateField E F) (h : F ≃ₐ[↥K] F)
-    (c : IdeleClassGroup (𝓞 F) F) : (descK E F D K).classAct h c = D.classAct (h.restrictScalars E) c := rfl
-
 @[reducible] def instK [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (K : IntermediateField E F) :
     MulDistribMulAction (F ≃ₐ[↥K] F) (IdeleClassGroup (𝓞 F) F) :=
   MulDistribMulAction.compHom _ (resHom E F K)
-
-theorem smulK_def [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (K : IntermediateField E F)
-    (h : F ≃ₐ[↥K] F) (c : IdeleClassGroup (𝓞 F) F) :
-    (letI := instK E F K; h • c) = h.restrictScalars E • c := rfl
 
 theorem hactK [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (D : IdeleGaloisDescent (𝓞 F) E F)
     (hact : ∀ (g : F ≃ₐ[E] F) (c : IdeleClassGroup (𝓞 F) F), g • c = D.classAct g c) (K : IntermediateField E F) :
@@ -75,12 +60,6 @@ def rK (K : IntermediateField E F) (w : HeightOneSpectrum (𝓞 F)) :
 @[scoped simp] theorem rK_coe (K : IntermediateField E F) (w : HeightOneSpectrum (𝓞 F)) (h : ↥(NumberField.PlaceDecomp.decomp (↥K) F w)) :
     ((rK E F K w h : ↥(NumberField.PlaceDecomp.decomp E F w)) : F ≃ₐ[E] F) = (h : F ≃ₐ[↥K] F).restrictScalars E := rfl
 
-theorem rK_smul (K : IntermediateField E F) (w : HeightOneSpectrum (𝓞 F)) (h : ↥(NumberField.PlaceDecomp.decomp (↥K) F w))
-    (x : w.adicCompletion F) : rK E F K w h • x = h • x := rfl
-
-theorem rK_smul_units (K : IntermediateField E F) (w : HeightOneSpectrum (𝓞 F)) (h : ↥(NumberField.PlaceDecomp.decomp (↥K) F w))
-    (x : (w.adicCompletion F)ˣ) : rK E F K w h • x = h • x := rfl
-
 def lamK [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (K : IntermediateField E F)
     (lam : ∀ w : HeightOneSpectrum (𝓞 F),
       Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp E F w)) (w.adicCompletion F)ˣ ⟶
@@ -92,20 +71,6 @@ def lamK [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (K :
   letI := instK E F K
   Rep.ofHom { toLinearMap := (Rep.Hom.hom (lam w)).toLinearMap
               isIntertwining' := fun h => (Rep.Hom.hom (lam w)).isIntertwining' (rK E F K w h) }
-
-theorem lamK_hom [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (K : IntermediateField E F)
-    (lam : ∀ w : HeightOneSpectrum (𝓞 F),
-      Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp E F w)) (w.adicCompletion F)ˣ ⟶
-        Rep.res (NumberField.PlaceDecomp.decomp E F w).subtype (Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)))
-    (w : HeightOneSpectrum (𝓞 F)) :
-    (Rep.Hom.hom (lamK E F K lam w)).toLinearMap = (Rep.Hom.hom (lam w)).toLinearMap := rfl
-
-theorem lamK_hom_apply [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (K : IntermediateField E F)
-    (lam : ∀ w : HeightOneSpectrum (𝓞 F),
-      Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp E F w)) (w.adicCompletion F)ˣ ⟶
-        Rep.res (NumberField.PlaceDecomp.decomp E F w).subtype (Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)))
-    (w : HeightOneSpectrum (𝓞 F)) (a : Additive (w.adicCompletion F)ˣ) :
-    (lamK E F K lam w).hom a = (lam w).hom a := rfl
 
 theorem hlamK [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (K : IntermediateField E F)
     (ι : ∀ w : HeightOneSpectrum (𝓞 F), (w.adicCompletion F)ˣ →* (AdeleRing (𝓞 F) F)ˣ)
@@ -131,8 +96,6 @@ theorem numberField_KP : NumberField ↥(KP E F P) :=
   haveI := finiteDimensional_EF E F
   NumberField.of_module_finite E _
 
-theorem isGalois_KP : IsGalois ↥(KP E F P) F := inferInstance
-
 theorem fixingSubgroup_KP : (KP E F P).fixingSubgroup = P :=
   haveI := finiteDimensional_EF E F
   IntermediateField.fixingSubgroup_fixedField P
@@ -142,8 +105,6 @@ def ψ : ↥P ≃* (F ≃ₐ[↥(KP E F P)] F) :=
 
 theorem ψ_restrictScalars (g : ↥P) : (ψ E F P g).restrictScalars E = (g : F ≃ₐ[E] F) := rfl
 
-theorem resHom_ψ (g : ↥P) : resHom E F (KP E F P) (ψ E F P g) = (g : F ≃ₐ[E] F) := rfl
-
 theorem coe_ψ_symm (h : F ≃ₐ[↥(KP E F P)] F) : ((ψ E F P).symm h : F ≃ₐ[E] F) = h.restrictScalars E := by
   rw [← ψ_restrictScalars E F P ((ψ E F P).symm h), MulEquiv.apply_symm_apply]
 
@@ -151,9 +112,6 @@ theorem restrictScalars_mem_P (h : F ≃ₐ[↥(KP E F P)] F) : h.restrictScalar
   rw [← coe_ψ_symm]; exact SetLike.coe_mem _
 
 theorem isPGroup_KP {p : ℕ} (hP : IsPGroup p ↥P) : IsPGroup p (F ≃ₐ[↥(KP E F P)] F) := hP.of_equiv (ψ E F P)
-
-theorem ψ_smul [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (g : ↥P) (c : IdeleClassGroup (𝓞 F) F) :
-    (letI := instK E F (KP E F P); ψ E F P g • c) = (g : F ≃ₐ[E] F) • c := rfl
 
 def eK (w : HeightOneSpectrum (𝓞 F)) :
     ↥(NumberField.PlaceDecomp.decomp E F w ⊓ P) ≃* ↥(NumberField.PlaceDecomp.decomp (↥(KP E F P)) F w) where
@@ -170,19 +128,6 @@ def eK (w : HeightOneSpectrum (𝓞 F)) :
     simp
   map_mul' _ _ := rfl
 
-theorem eK_restrictScalars (w : HeightOneSpectrum (𝓞 F)) (g : ↥(NumberField.PlaceDecomp.decomp E F w ⊓ P)) :
-    ((eK E F P w g : ↥(NumberField.PlaceDecomp.decomp (↥(KP E F P)) F w)) : F ≃ₐ[↥(KP E F P)] F).restrictScalars E =
-      (g : F ≃ₐ[E] F) := rfl
-
-theorem rK_eK (w : HeightOneSpectrum (𝓞 F)) (g : ↥(NumberField.PlaceDecomp.decomp E F w ⊓ P)) :
-    rK E F (KP E F P) w (eK E F P w g) = Subgroup.inclusion inf_le_left g := rfl
-
-theorem eK_smul (w : HeightOneSpectrum (𝓞 F)) (g : ↥(NumberField.PlaceDecomp.decomp E F w ⊓ P)) (x : w.adicCompletion F) :
-    eK E F P w g • x = Subgroup.inclusion inf_le_left g • x := rfl
-
-theorem eK_smul_units (w : HeightOneSpectrum (𝓞 F)) (g : ↥(NumberField.PlaceDecomp.decomp E F w ⊓ P)) (x : (w.adicCompletion F)ˣ) :
-    eK E F P w g • x = Subgroup.inclusion inf_le_left g • x := rfl
-
 def toP [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] :
     letI := instK E F (KP E F P)
     Rep.res (ψ E F P).toMonoidHom (Rep.ofMulDistribMulAction (F ≃ₐ[↥(KP E F P)] F) (IdeleClassGroup (𝓞 F) F)) ⟶
@@ -190,9 +135,6 @@ def toP [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] :
   letI := instK E F (KP E F P)
   Rep.ofHom { toLinearMap := LinearMap.id
               isIntertwining' := fun _ => LinearMap.ext fun _ => rfl }
-
-theorem toP_hom_apply [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (c : Additive (IdeleClassGroup (𝓞 F) F)) :
-    (toP E F P).hom c = c := rfl
 
 def toPw [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (w : HeightOneSpectrum (𝓞 F)) :
     letI := instK E F (KP E F P)
@@ -202,17 +144,6 @@ def toPw [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (w :
       Rep.res (Subgroup.inclusion (inf_le_right : NumberField.PlaceDecomp.decomp E F w ⊓ P ≤ P))
         (Rep.res P.subtype (Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F))) :=
   letI := instK E F (KP E F P)
-  Rep.ofHom { toLinearMap := LinearMap.id
-              isIntertwining' := fun _ => LinearMap.ext fun _ => rfl }
-
-theorem toPw_hom_apply [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] (w : HeightOneSpectrum (𝓞 F))
-    (c : Additive (IdeleClassGroup (𝓞 F) F)) : (toPw E F P w).hom c = c := rfl
-
-def unitsPw (w : HeightOneSpectrum (𝓞 F)) :
-    Rep.res (eK E F P w).toMonoidHom
-        (Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp (↥(KP E F P)) F w)) (w.adicCompletion F)ˣ) ⟶
-      Rep.res (Subgroup.inclusion (inf_le_left : NumberField.PlaceDecomp.decomp E F w ⊓ P ≤ NumberField.PlaceDecomp.decomp E F w))
-        (Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp E F w)) (w.adicCompletion F)ˣ) :=
   Rep.ofHom { toLinearMap := LinearMap.id
               isIntertwining' := fun _ => LinearMap.ext fun _ => rfl }
 
@@ -258,22 +189,6 @@ theorem span_map_ψ_toP_eq_top
       Submodule.map (groupCohomology.map (ψ E F P).toMonoidHom (toP E F P) 2).hom (Submodule.span ℤ {uK}) := by
     rw [Submodule.map_span, Set.image_singleton]
   rw [this, h, Submodule.map_top, LinearMap.range_eq_top.2 hs]
-
-theorem map_inclusion_map_ψ_toP (w : HeightOneSpectrum (𝓞 F))
-    (uK : letI := instK E F (KP E F P);
-      groupCohomology (Rep.ofMulDistribMulAction (F ≃ₐ[↥(KP E F P)] F) (IdeleClassGroup (𝓞 F) F)) 2) :
-    letI := instK E F (KP E F P)
-    (groupCohomology.map (Subgroup.inclusion (inf_le_right : NumberField.PlaceDecomp.decomp E F w ⊓ P ≤ P))
-        (𝟙 (Rep.res (Subgroup.inclusion (inf_le_right : NumberField.PlaceDecomp.decomp E F w ⊓ P ≤ P))
-          (Rep.res P.subtype (Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F))))) 2).hom
-      ((groupCohomology.map (ψ E F P).toMonoidHom (toP E F P) 2).hom uK) =
-    (groupCohomology.map (eK E F P w).toMonoidHom (toPw E F P w) 2).hom
-      ((groupCohomology.map (NumberField.PlaceDecomp.decomp (↥(KP E F P)) F w).subtype
-        (𝟙 (Rep.res (NumberField.PlaceDecomp.decomp (↥(KP E F P)) F w).subtype
-          (Rep.ofMulDistribMulAction (F ≃ₐ[↥(KP E F P)] F) (IdeleClassGroup (𝓞 F) F)))) 2).hom uK) := by
-  letI := instK E F (KP E F P)
-  induction uK using groupCohomology.H2_induction_on with
-  | h c => simp only [groupCohomology.H2π_comp_map_apply]; rfl
 
 end Transport
 
@@ -337,10 +252,6 @@ theorem resTop_injective : Function.Injective (resTop A).hom := by
 
 theorem resTop_bijective : Function.Bijective (resTop A).hom :=
   ⟨resTop_injective A, resTop_surjective A⟩
-
-theorem natCard_H2_top_eq :
-    Nat.card (groupCohomology (Rep.res (⊤ : Subgroup G).subtype A) 2) = Nat.card (groupCohomology A 2) :=
-  (Nat.card_congr (Equiv.ofBijective _ (resTop_bijective A))).symm
 
 theorem span_singleton_resTop_eq_top_iff (u : groupCohomology A 2) :
     Submodule.span k {(resTop A).hom u} = ⊤ ↔ Submodule.span k {u} = ⊤ := by
@@ -492,9 +403,6 @@ noncomputable def eS : ↥(NumberField.PlaceDecomp.decomp (↥(M4aHerbrand.L1Fra
   right_inv s := Subtype.ext (Subtype.ext (AlgEquiv.ext fun _ => rfl))
   map_mul' _ _ := rfl
 
-theorem coe_eS (h : ↥(NumberField.PlaceDecomp.decomp (↥(M4aHerbrand.L1Frame.KP E F P)) F w)) : ((eS E F P w h : ↥((NumberField.PlaceDecomp.decomp E F w ⊓ P).subgroupOf (NumberField.PlaceDecomp.decomp E F w))) : ↥(NumberField.PlaceDecomp.decomp E F w)) =
-    rK E F (M4aHerbrand.L1Frame.KP E F P) w h := rfl
-
 @[reducible] noncomputable def actK (L' : Type) [Semiring L'] [MulSemiringAction ↥(NumberField.PlaceDecomp.decomp E F w) L'] : MulSemiringAction ↥(NumberField.PlaceDecomp.decomp (↥(M4aHerbrand.L1Frame.KP E F P)) F w) L' :=
   MulSemiringAction.compHom L' (rK E F (M4aHerbrand.L1Frame.KP E F P) w)
 
@@ -509,30 +417,6 @@ namespace M4aHerbrand
 p2m_export "M4aHerbrand" "infPart finPart IdeleClassGroup IdeleGaloisDescent exists_fundamentalClass_ideleClassGroup_res_eq_localFundamentalClass_of_isPGroup_of_ne_two"
 namespace L1Local
 p2m_open "M4aHerbrand"
-
-theorem map_two_surjective_of_mulEquiv {k G G' : Type} [CommRing k] [Group G] [Group G']
-    (A : Rep k G) (B : Rep k G') (e : G' ≃* G) (φ : Rep.res e.toMonoidHom A ⟶ B)
-    (φinv : B → A) (hφ : ∀ b, φ.hom (φinv b) = b) (hadd : ∀ b b', φinv (b + b') = φinv b + φinv b')
-    (hρ : ∀ (g : G) (b : B), A.ρ g (φinv b) = φinv (B.ρ (e.symm g) b)) :
-    Function.Surjective (groupCohomology.map e.toMonoidHom φ 2).hom := by
-  intro c
-  induction c using groupCohomology.H2_induction_on with
-  | h z =>
-
-    let x : G × G → A := fun gh => φinv (z (e.symm gh.1, e.symm gh.2))
-    have hx : x ∈ groupCohomology.cocycles₂ A := by
-      rw [groupCohomology.mem_cocycles₂_iff]
-      intro g h j
-      have hz := (groupCohomology.mem_cocycles₂_iff (A := B) z).1 z.2 (e.symm g) (e.symm h) (e.symm j)
-      simp only [x, map_mul, hρ, ← hadd]
-      exact congrArg φinv hz
-    refine ⟨(groupCohomology.H2π A).hom ⟨x, hx⟩, ?_⟩
-    rw [groupCohomology.H2π_comp_map_apply]
-    congr 1
-    apply Subtype.ext
-    funext gh
-    show φ.hom (φinv (z (e.symm (e gh.1), e.symm (e gh.2)))) = z gh
-    rw [hφ, MulEquiv.symm_apply_apply, MulEquiv.symm_apply_apply]
 
 end M4aHerbrand.L1Local
 p2m_reactivate "P2MW.S_M4aHerbrand_exists_span_eq_top_forall_map_inclusion_localFundamentalClass_eq_map_inclusion_of_isPGroup_of_ne_two.M4aHerbrand P2MW.S_M4aHerbrand_exists_span_eq_top_forall_map_inclusion_localFundamentalClass_eq_map_inclusion_of_isPGroup_of_ne_two.M4aHerbrand.L1Frame P2MW.S_M4aHerbrand_exists_span_eq_top_forall_map_inclusion_localFundamentalClass_eq_map_inclusion_of_isPGroup_of_ne_two.M4aHerbrand.L1Local"
@@ -558,17 +442,11 @@ noncomputable def TT :
   letI := actKu E F P w (↥L')ˣ
   Rep.ofHom ⟨LinearMap.id, fun _ => LinearMap.ext fun _ => rfl⟩
 
-theorem TT_hom_apply (a : Additive (↥L')ˣ) : (TT E F P w q L').hom a = a := rfl
-
 noncomputable def θK (θ : Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (↥L')ˣ ⟶ Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) :
     letI := actKu E F P w (↥L')ˣ
     Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp (↥(M4aHerbrand.L1Frame.KP E F P)) F w) (↥L')ˣ ⟶ Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp (↥(M4aHerbrand.L1Frame.KP E F P)) F w) (w.adicCompletion F)ˣ :=
   letI := actKu E F P w (↥L')ˣ
   Rep.ofHom ⟨(Rep.Hom.hom θ).toLinearMap, fun h => (Rep.Hom.hom θ).isIntertwining' (rK E F (M4aHerbrand.L1Frame.KP E F P) w h)⟩
-
-omit [NumberField E] [IsGalois E F] in
-theorem θK_hom_apply (θ : Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (↥L')ˣ ⟶ Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ)
-    (a : Additive (↥L')ˣ) : (θK E F P w q L' θ).hom a = θ.hom a := rfl
 
 theorem sqL [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)]
     (lam : ∀ w : HeightOneSpectrum (𝓞 F),

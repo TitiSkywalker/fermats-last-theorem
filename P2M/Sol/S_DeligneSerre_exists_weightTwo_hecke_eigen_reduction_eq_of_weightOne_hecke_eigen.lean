@@ -175,15 +175,10 @@ def locKer : Subalgebra ℤ ℂ where
 
 variable {R φ}
 
-theorem mem_locKer_iff (z : ℂ) :
-    z ∈ locKer R φ ↔ ∃ (s : ℂ) (hs : s ∈ R), φ ⟨s, hs⟩ ≠ 0 ∧ s * z ∈ R := Iff.rfl
-
 theorem mem_locKer_of_mem {z : ℂ} (hz : z ∈ R) : z ∈ locKer R φ :=
   ⟨1, one_mem R, by
     have : (⟨(1 : ℂ), one_mem R⟩ : R) = 1 := rfl
     rw [this, map_one]; exact one_ne_zero, by rw [one_mul]; exact hz⟩
-
-theorem le_locKer : R ≤ locKer R φ := fun _ hz => mem_locKer_of_mem hz
 
 noncomputable def locKerExt (z : locKer R φ) : κ :=
   φ ⟨z.2.choose * z, z.2.choose_spec.2.2⟩ * (φ ⟨z.2.choose, z.2.choose_spec.1⟩)⁻¹

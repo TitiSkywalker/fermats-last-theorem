@@ -26,34 +26,6 @@ universe u
 
 namespace L4LDL
 
-theorem bij_of_isPullback {S : Type u} [CommRing S] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of S))
-    (hH0 : ∀ (T : Type u) [CommRing T] [Algebra S T],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (pullback.snd f (Scheme.TwoAffineOpenCover.specMap S T)) ⊤
-      Function.Bijective (algebraMap T Γ(pullback f (Scheme.TwoAffineOpenCover.specMap S T), ⊤)))
-    (T : Type u) [CommRing T] [Algebra S T] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of T)) (gX : X ⟶ A)
-    (hX : IsPullback gX fX f (Spec.map (CommRingCat.ofHom (algebraMap S T)))) :
-    Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of T)).inv ≫ fX.appTop).hom := by
-  let κ := hX.isoPullback
-  have hκ : κ.hom ≫ pullback.snd f (Scheme.TwoAffineOpenCover.specMap S T) = fX := hX.isoPullback_hom_snd
-  have h0 := hH0 T
-  change Function.Bijective (((Scheme.ΓSpecIso (.of T)).inv ≫
-    (pullback.snd f (Scheme.TwoAffineOpenCover.specMap S T)).appLE ⊤ ⊤ le_top).hom) at h0
-  have happ : (pullback.snd f (Scheme.TwoAffineOpenCover.specMap S T)).appLE ⊤ ⊤ le_top =
-      (pullback.snd f (Scheme.TwoAffineOpenCover.specMap S T)).appTop := Scheme.Hom.appLE_eq_app _
-  rw [happ] at h0
-  have e1 : κ.hom.appTop ≫ κ.inv.appTop = 𝟙 _ := by
-    rw [← Scheme.Hom.comp_appTop, Iso.inv_hom_id, Scheme.Hom.id_appTop]
-  have e2 : κ.inv.appTop ≫ κ.hom.appTop = 𝟙 _ := by
-    rw [← Scheme.Hom.comp_appTop, Iso.hom_inv_id, Scheme.Hom.id_appTop]
-  let ι : Γ(pullback f (Scheme.TwoAffineOpenCover.specMap S T), ⊤) ≅ Γ(X, ⊤) := ⟨κ.hom.appTop, κ.inv.appTop, e1, e2⟩
-  haveI : IsIso ι.hom := ι.isIso_hom
-  have hfac : (((Scheme.ΓSpecIso (CommRingCat.of T)).inv ≫ fX.appTop).hom : T → _) =
-      ι.hom.hom ∘ ((Scheme.ΓSpecIso (.of T)).inv ≫ (pullback.snd f (Scheme.TwoAffineOpenCover.specMap S T)).appTop).hom := by
-    rw [← hκ, Scheme.Hom.comp_appTop]; rfl
-  rw [hfac]
-  exact (ConcreteCategory.bijective_of_isIso ι.hom).comp h0
-
 end L4LDL
 
 open L4LDL in

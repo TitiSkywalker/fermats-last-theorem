@@ -60,30 +60,6 @@ theorem walkCycle_eq_pot_sub_pot (v₀ : W) {x y : W} (p : 𝒯.Walk x y) :
     rw [this, walkCycle_append, ih, pot_adj 𝒯 hT orb v₀ h]
     abel
 
-theorem pathCycle_eq_pot (v₀ : W) (g : G) : pathCycle 𝒯 orb v₀ g = pot 𝒯 hT orb v₀ (g • v₀) :=
-  pathCycle_eq_walkCycle 𝒯 orb hT.isAcyclic v₀ g (treePath 𝒯 hT v₀ (g • v₀))
-
-theorem walkCycle_copy {u v u' v' : W} (p : 𝒯.Walk u v) (hu : u = u') (hv : v = v') :
-    walkCycle 𝒯 orb (p.copy hu hv) = walkCycle 𝒯 orb p := by
-  subst hu hv; rfl
-
-include hT in
-
-theorem pathCycle_mul (v₀ : W) (g h : G) :
-    pathCycle 𝒯 orb v₀ (g * h) = pathCycle 𝒯 orb v₀ g + pathCycle 𝒯 orb v₀ h := by
-  rw [pathCycle_eq_pot 𝒯 hT, pathCycle_eq_pot 𝒯 hT, pathCycle_eq_pot 𝒯 hT]
-  have h1 := walkCycle_eq_pot_sub_pot 𝒯 hT orb v₀
-    ((((treePath 𝒯 hT v₀ (h • v₀) : 𝒯.Walk v₀ (h • v₀)).map (smulHom g)).copy rfl (mul_smul g h v₀).symm))
-  rw [walkCycle_copy, walkCycle_map_smulHom] at h1
-  change pot 𝒯 hT orb v₀ (h • v₀) = _ at h1
-  simp only [smulHom_apply] at h1
-  rw [h1]
-  abel
-
-include hT in
-theorem pathCycle_one (v₀ : W) : pathCycle 𝒯 orb v₀ 1 = 0 := by
-  rw [pathCycle_eq_pot 𝒯 hT, one_smul, pot_self]
-
 end Tree
 
 end BP
@@ -96,24 +72,6 @@ section generic
 
 variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
   (Γ' : Subgroup G) [GraphAction ↥Γ' 𝒯]
-
-theorem subgroup_smul_dart (γ : ↥Γ') (d : 𝒯.Dart) : γ • d = (γ : G) • d := rfl
-
-theorem mk_out_eq (d : 𝒯.Dart) :
-    (Quotient.mk (orbitRel G 𝒯.Dart) ((Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d : QuotEdge ↥Γ' 𝒯).out) : QuotEdge G 𝒯) =
-      Quotient.mk (orbitRel G 𝒯.Dart) d := by
-  have h : (orbitRel ↥Γ' 𝒯.Dart) ((Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d : QuotEdge ↥Γ' 𝒯).out) d :=
-    Quotient.mk_out d
-  rw [orbitRel_apply, mem_orbit_iff] at h
-  obtain ⟨γ, hγ⟩ := h
-  rw [← hγ, subgroup_smul_dart, quotEdge_mk_smul]
-
-theorem tau_out_fst_eq (τ : W → ZMod 2) (hτ : ∀ (g : G) (w : W), τ (g • w) = τ w) (d : 𝒯.Dart) :
-    τ ((Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯).out).fst = τ d.fst := by
-  have h : (orbitRel G 𝒯.Dart) ((Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯).out) d := Quotient.mk_out d
-  rw [orbitRel_apply, mem_orbit_iff] at h
-  obtain ⟨g, hg⟩ := h
-  rw [← hg, smul_dart_fst, hτ]
 
 end generic
 
@@ -157,55 +115,6 @@ section Count
 
 variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
   (Γ' : Subgroup G) [GraphAction ↥Γ' 𝒯]
-
-theorem sum_ite_mk_smul_eq [Fintype (G ⧸ Γ')] [DecidableEq (QuotEdge G 𝒯)] [DecidableEq (QuotEdge ↥Γ' 𝒯)] (s : G ⧸ Γ' → G) (hs : ∀ q : G ⧸ Γ', (QuotientGroup.mk (s q) : G ⧸ Γ') = q)
-    (d₁ : 𝒯.Dart) (hfree : stabilizer G d₁ = ⊥) (x : 𝒯.Dart) :
-    (∑ q : G ⧸ Γ', if (Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) ((s q)⁻¹ • x) : QuotEdge ↥Γ' 𝒯) =
-        Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d₁ then (1 : ℤ) else 0) =
-      if (Quotient.mk (orbitRel G 𝒯.Dart) x : QuotEdge G 𝒯) = Quotient.mk (orbitRel G 𝒯.Dart) d₁ then 1 else 0 := by
-  classical
-
-  have hiff : ∀ q : G ⧸ Γ', (Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) ((s q)⁻¹ • x) : QuotEdge ↥Γ' 𝒯) =
-      Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d₁ ↔ ∃ h : ↥Γ', x = (s q * (h : G)) • d₁ := by
-    intro q
-    rw [Quotient.eq]
-    change (s q)⁻¹ • x ∈ orbit ↥Γ' d₁ ↔ _
-    rw [mem_orbit_iff]
-    constructor
-    · rintro ⟨h, hh⟩
-      refine ⟨h, ?_⟩
-      rw [mul_smul, ← NatOmegaBS.subgroup_smul_dart 𝒯 Γ' h d₁, hh, smul_inv_smul]
-    · rintro ⟨h, hh⟩
-      refine ⟨h, ?_⟩
-      rw [hh, mul_smul, inv_smul_smul, NatOmegaBS.subgroup_smul_dart 𝒯 Γ' h d₁]
-  by_cases hx : (Quotient.mk (orbitRel G 𝒯.Dart) x : QuotEdge G 𝒯) = Quotient.mk (orbitRel G 𝒯.Dart) d₁
-  · rw [if_pos hx]
-    have hx' : x ∈ orbit G d₁ := by rwa [Quotient.eq] at hx
-    obtain ⟨g, rfl⟩ := mem_orbit_iff.mp hx'
-
-    have hq₀ : ∃ h : ↥Γ', g • d₁ = (s (QuotientGroup.mk g) * (h : G)) • d₁ := by
-      have hmem : (s (QuotientGroup.mk g))⁻¹ * g ∈ Γ' := by rw [← QuotientGroup.eq, hs]
-      exact ⟨⟨_, hmem⟩, by rw [mul_inv_cancel_left]⟩
-    rw [Finset.sum_eq_single_of_mem (QuotientGroup.mk g) (Finset.mem_univ _)]
-    · rw [if_pos ((hiff _).mpr hq₀)]
-    · intro q _ hq
-      rw [if_neg]
-      intro h
-      obtain ⟨h', hh'⟩ := (hiff q).mp h
-
-      have hstab : g⁻¹ * (s q * (h' : G)) ∈ stabilizer G d₁ := by
-        rw [mem_stabilizer_iff, mul_smul, ← hh', inv_smul_smul]
-      rw [hfree, Subgroup.mem_bot] at hstab
-      have hg : s q * (h' : G) = g := (inv_mul_eq_one.mp hstab).symm
-      apply hq
-      rw [← hs q, ← hg, QuotientGroup.mk_mul_of_mem _ h'.2]
-  · rw [if_neg hx]
-    refine Finset.sum_eq_zero fun q _ => ?_
-    rw [if_neg]
-    intro h
-    obtain ⟨h', hh'⟩ := (hiff q).mp h
-    apply hx
-    rw [hh', quotEdge_mk_smul]
 
 theorem walkCycle_map_smulHom_apply [DecidableEq (QuotEdge ↥Γ' 𝒯)] {E : Type} (orb : E → QuotEdge ↥Γ' 𝒯)
     (g : G) {u v : W} (p : 𝒯.Walk u v) (e : E) :

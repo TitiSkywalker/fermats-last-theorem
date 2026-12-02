@@ -46,36 +46,6 @@ theorem prod_range_iterate_eq_algebraMap_norm (hgen : ∀ τ : L ≃ₐ[F] L, τ
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [AlgEquiv.coe_pow]
 
-omit [FiniteDimensional F L] [IsGalois F L] in
-
-theorem iterate_apply_eq_prod_mul {r x : L} (h : σ x = r * x) (k : ℕ) :
-    (⇑σ)^[k] x = (∏ i ∈ Finset.range k, (⇑σ)^[i] r) * x := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-      rw [Function.iterate_succ_apply', ih, map_mul, h, ← mul_assoc, map_prod,
-        Finset.prod_range_succ']
-      congr 1
-      simp only [Function.iterate_zero, id_eq]
-      congr 1
-      refine Finset.prod_congr rfl fun i _ => ?_
-      rw [Function.iterate_succ_apply']
-
-theorem eq_zero_of_apply_eq_mul_of_norm_ne_one (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    {r x : L} (h : σ x = r * x) (hr : Algebra.norm F r ≠ 1) : x = 0 := by
-  have hn := iterate_apply_eq_prod_mul h (Module.finrank F L)
-  rw [iterate_finrank_apply_of_generator hgen, prod_range_iterate_eq_algebraMap_norm hgen] at hn
-
-  have h1 : (algebraMap F L (Algebra.norm F r) - 1) * x = 0 := by
-    rw [sub_mul, one_mul, ← hn, sub_self]
-  rcases mul_eq_zero.mp h1 with h2 | h2
-  · exfalso
-    apply hr
-    have h3 : algebraMap F L (Algebra.norm F r) = algebraMap F L 1 := by
-      rw [map_one]; exact sub_eq_zero.mp h2
-    exact (algebraMap F L).injective h3
-  · exact h2
-
 end Galois
 
 section TriangularNorm

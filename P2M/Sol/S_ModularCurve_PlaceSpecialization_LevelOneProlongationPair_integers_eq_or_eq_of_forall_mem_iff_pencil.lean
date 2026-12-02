@@ -156,38 +156,6 @@ theorem transcendental_aeval_of_natDegree_ne_zero {K A : Type*} [Field K] [Ring 
   ht.aeval p hp (mem_nonZeroDivisors_of_ne_zero
     (leadingCoeff_ne_zero.mpr fun h => hp (by rw [h, natDegree_zero])))
 
-theorem natDegree_X_add_C_mul_X_pow_ne_zero {K : Type*} [Field K] (c : K) {n : ℕ} (hn : n ≠ 1) :
-    (X + C c * X ^ n : K[X]).natDegree ≠ 0 := by
-  have h1 : (X + C c * X ^ n : K[X]).coeff 1 = 1 := by
-    rw [coeff_add, coeff_X_one, coeff_C_mul, coeff_X_pow, if_neg (Ne.symm hn), mul_zero, add_zero]
-  intro h0
-  have := le_natDegree_of_ne_zero (p := (X + C c * X ^ n : K[X])) (n := 1) (by rw [h1]; exact one_ne_zero)
-  omega
-
-theorem natDegree_X_pow_add_C_mul_X_ne_zero {K : Type*} [Field K] (c : K) {n : ℕ} (hn0 : n ≠ 0) (hn : n ≠ 1) :
-    (X ^ n + C c * X : K[X]).natDegree ≠ 0 := by
-  have h1 : (X ^ n + C c * X : K[X]).coeff n = 1 := by
-    rw [coeff_add, coeff_X_pow_self, coeff_C_mul, coeff_X, if_neg (Ne.symm hn), mul_zero, add_zero]
-  intro h0
-  have := le_natDegree_of_ne_zero (p := (X ^ n + C c * X : K[X])) (n := n) (by rw [h1]; exact one_ne_zero)
-  omega
-
-theorem transcendental_add_C_mul_pow {K A : Type*} [Field K] [CommRing A] [Algebra K A]
-    {t : A} (ht : Transcendental K t) (c : K) {n : ℕ} (hn : n ≠ 1) :
-    Transcendental K (t + algebraMap K A c * t ^ n) := by
-  have e : t + algebraMap K A c * t ^ n = aeval t (X + C c * X ^ n) := by
-    rw [map_add, map_mul, aeval_X, aeval_C, map_pow, aeval_X]
-  rw [e]
-  exact transcendental_aeval_of_natDegree_ne_zero ht _ (natDegree_X_add_C_mul_X_pow_ne_zero c hn)
-
-theorem transcendental_pow_add_C_mul {K A : Type*} [Field K] [CommRing A] [Algebra K A]
-    {t : A} (ht : Transcendental K t) (c : K) {n : ℕ} (hn0 : n ≠ 0) (hn : n ≠ 1) :
-    Transcendental K (t ^ n + algebraMap K A c * t) := by
-  have e : t ^ n + algebraMap K A c * t = aeval t (X ^ n + C c * X) := by
-    rw [map_add, map_mul, map_pow, aeval_X, aeval_C]
-  rw [e]
-  exact transcendental_aeval_of_natDegree_ne_zero ht _ (natDegree_X_pow_add_C_mul_X_ne_zero c hn0 hn)
-
 end GaussPencil
 
 open ValRingKit.Hall

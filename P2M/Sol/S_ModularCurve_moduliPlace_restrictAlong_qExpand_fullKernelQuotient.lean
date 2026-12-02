@@ -255,20 +255,10 @@ theorem addOrderOf_castPt {W₁ W₂ : WeierstrassCurve F} (e : W₁ = W₂) (P 
     addOrderOf (castPt e P) = addOrderOf P := by
   subst e; rfl
 
-theorem fullKernelQuotient_castPt {W₁ W₂ : WeierstrassCurve F} (e : W₁ = W₂) (Q : W₁.toAffine.Point)
-    (N : ℕ) : W₂.fullKernelQuotient (castPt e Q) N = W₁.fullKernelQuotient Q N := by
-  subst e; rfl
-
 theorem cyclicQuotientJ_zmultiples_castPt {V₁ V₂ : WeierstrassCurve F} (e : V₁ = V₂)
     (R : V₁.toAffine.Point) (N : ℕ) :
     V₂.cyclicQuotientJ (AddSubgroup.zmultiples (castPt e R)) N =
       V₁.cyclicQuotientJ (AddSubgroup.zmultiples R) N := by
-  subst e; rfl
-
-theorem vcInvFun_castPt (γ : VariableChange F) {W₁ W₂ : WeierstrassCurve F} (e : W₁ = W₂)
-    (P : W₁.toAffine.Point) :
-    Point.vcInvFun γ W₂.toAffine (castPt e P) =
-      castPt (congrArg (fun W : WeierstrassCurve F => γ • W) e) (Point.vcInvFun γ W₁.toAffine P) := by
   subst e; rfl
 
 theorem nsmul_vcInvFun (γ : VariableChange F) (W : WeierstrassCurve F) (Q : W.toAffine.Point) (k : ℕ) :
@@ -387,17 +377,6 @@ end BaseChange
 section Transport
 
 variable {F : Type*} [Field F] [DecidableEq F]
-
-theorem TSpec.castPt_apply_eq {W W₁' W₂' : WeierstrassCurve F} {Q : W.toAffine.Point} {N : ℕ}
-    (e : W₁' = W₂') {φ₁ : W.toAffine.Point →+ W₁'.toAffine.Point}
-    {φ₂ : W.toAffine.Point →+ W₂'.toAffine.Point} (h₁ : TSpec Q N φ₁) (h₂ : TSpec Q N φ₂)
-    (P : W.toAffine.Point) : castPt e (φ₁ P) = φ₂ P := by
-  subst e
-  rw [castPt_rfl]
-  by_cases hP : P ∈ AddSubgroup.zmultiples Q
-  · rw [(h₁.apply_eq_zero_iff P).mpr hP, (h₂.apply_eq_zero_iff P).mpr hP]
-  · exact eq_of_coordsOrZero_eq (h₁.apply_ne_zero hP) (h₂.apply_ne_zero hP)
-      ((h₁.coords P hP).trans (h₂.coords P hP).symm)
 
 theorem step_transport {M s : ℕ} (hM : M ≠ 0) (hs : s ≠ 0)
     (X₀ : WeierstrassCurve F) (gr : X₀.toAffine.Point) (hgr : addOrderOf gr = M * s)

@@ -20,8 +20,6 @@ def iota [Algebra B B'] : (Fin 2 → B) →ₗ[B] (Fin 2 → B') where
   map_add' v w := by funext i; simp
   map_smul' c v := by funext i; simp [Algebra.smul_def]
 
-theorem iota_apply [Algebra B B'] (v : Fin 2 → B) (i : Fin 2) : iota (B := B) (B' := B') v i = algebraMap B B' (v i) := rfl
-
 theorem invertible_span_image [Algebra B B'] (Z O : Submodule B (Fin 2 → B)) (h : IsCompl Z O)
     [Module.Invertible B Z] :
     Module.Invertible B' (Submodule.span B' ((iota (B := B) (B' := B')) '' (Z : Set (Fin 2 → B)))) := by

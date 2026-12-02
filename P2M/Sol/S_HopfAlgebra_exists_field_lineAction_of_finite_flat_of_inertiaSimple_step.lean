@@ -33,9 +33,6 @@ theorem div_mem {σ : 𝔾} (hσ : σ ∈ P.inertiaSubgroupIn ℚ) {z : Algebrai
     P.valuation_map_eq_of_mem_decompositionSubgroup (mem_decomp_of_mem_inertia P hσ) z,
     div_self ((map_ne_zero _).mpr hz)]
 
-theorem div_ne_zero' {σ : 𝔾} {z : AlgebraicClosure ℚ} (hz : z ≠ 0) : σ z / z ≠ 0 :=
-  div_ne_zero ((map_ne_zero σ).mpr hz) hz
-
 noncomputable def resCocycle (σ : 𝔾) (hσ : σ ∈ P.inertiaSubgroupIn ℚ) (z : AlgebraicClosure ℚ) (hz : z ≠ 0) :
     IsLocalRing.ResidueField ↥P :=
   IsLocalRing.residue ↥P ⟨σ z / z, div_mem P hσ hz⟩
@@ -207,9 +204,6 @@ def postComp (σ : L →ₐ[R₀] L) : Pt R₀ H L p →* Pt R₀ H L p where
     show σ.comp (WithConv.ofConv ((ofPt f) * (ofPt g))) = _
     rw [AlgHom.comp_convMul_distrib]
     rfl
-
-theorem postComp_apply (σ : L →ₐ[R₀] L) (f : Pt R₀ H L p) (h : H) :
-    (ofPt (postComp σ f) : WithConv (H →ₐ[R₀] L)) h = σ ((ofPt f : WithConv (H →ₐ[R₀] L)) h) := rfl
 
 variable [hp : Fact p.Prime] [hM : Fact (∀ f : WithConv (H →ₐ[R₀] L), f ^ p = 1)]
 

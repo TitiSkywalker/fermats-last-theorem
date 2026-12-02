@@ -87,8 +87,6 @@ def W (t : E) : Set E := {x | ∃ c : Fin p → E, x = ∑ i, c i ^ p * t ^ (i :
 
 variable {p}
 
-theorem mem_W {t x : E} : x ∈ W p t ↔ ∃ c : Fin p → E, x = ∑ i, c i ^ p * t ^ (i : ℕ) := Iff.rfl
-
 theorem zero_mem_W (t : E) : (0 : E) ∈ W p t :=
   ⟨0, by simp [zero_pow (Fact.out : p.Prime).ne_zero]⟩
 

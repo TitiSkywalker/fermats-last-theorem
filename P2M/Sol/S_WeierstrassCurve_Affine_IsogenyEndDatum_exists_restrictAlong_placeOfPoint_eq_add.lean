@@ -41,15 +41,6 @@ p2m_open_scoped "Polynomial.Bivariate P2MW.S_WeierstrassCurve_Affine_IsogenyEndD
 
 variable {F : Type*} [Field F] {W : Affine F}
 
-theorem S13_ofHeightOneSpectrum_injective {R : Type*} [CommRing R] [IsDedekindDomain R]
-    [Algebra R W.FunctionField] [IsFractionRing R W.FunctionField] [Algebra F R]
-    [IsScalarTower F R W.FunctionField] :
-    Function.Injective (AlgebraicCurve.Place.ofHeightOneSpectrum (K := F) (R := R) (F := W.FunctionField)) := by
-  intro w₁ w₂ h
-  refine HeightOneSpectrum.eq_of_valuation_isEquiv_valuation (K := W.FunctionField) ?_
-  rw [Valuation.isEquiv_iff_valuationSubring]
-  exact congrArg AlgebraicCurve.Place.toValuationSubring h
-
 namespace CoordinateRing
 p2m_export "WeierstrassCurve.Affine.CoordinateRing" "smul_basis_eq_zero XYIdeal quotientXYIdealEquiv XClass_ne_zero smul YClass mk map exists_smul_basis_eq XClass smul_basis_mul_Y YClass_ne_zero isDedekindDomain exists_eq_XYIdeal XYIdeal_isMaximal XYIdeal_ne_bot"
 p2m_open "WeierstrassCurve.Affine.CoordinateRing~evalAt~isIntegral"
@@ -107,15 +98,6 @@ def heightOneSpectrumOfEquation {x y : F} (h : W.Equation x y) :
 @[scoped simp]
 theorem heightOneSpectrumOfEquation_asIdeal {x y : F} (h : W.Equation x y) :
     (heightOneSpectrumOfEquation h).asIdeal = XYIdeal W x (C y) := rfl
-
-theorem exists_sub_algebraMap_mem {x y : F} (h : W.Equation x y) (r : W.CoordinateRing) :
-    ∃ c : F, r - algebraMap F W.CoordinateRing c ∈ XYIdeal W x (C y) := by
-  set e := quotientXYIdealEquiv (W' := W) (x := x) (y := C y) h
-  refine ⟨e (Ideal.Quotient.mk _ r), ?_⟩
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
-  apply e.injective
-  rw [← Ideal.Quotient.algebraMap_eq, ← IsScalarTower.algebraMap_apply, AlgEquiv.commutes,
-    Algebra.algebraMap_self_apply]
 
 end CoordinateRing
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing"
@@ -180,12 +162,6 @@ variable [IsDedekindDomain W.CoordinateRing]
 def placeOfEquation {x y : F} (h : W.Equation x y) :
     AlgebraicCurve.Place F W.FunctionField :=
   AlgebraicCurve.Place.ofHeightOneSpectrum (heightOneSpectrumOfEquation h)
-
-theorem placeOfEquation_injective {x₁ y₁ x₂ y₂ : F} (h₁ : W.Equation x₁ y₁)
-    (h₂ : W.Equation x₂ y₂) (h : placeOfEquation h₁ = placeOfEquation h₂) :
-    x₁ = x₂ ∧ y₁ = y₂ :=
-  eq_of_XYIdeal_eq h₂
-    (congrArg HeightOneSpectrum.asIdeal (S13_ofHeightOneSpectrum_injective h))
 
 theorem isFinitePlace_placeOfEquation {x y : F} (h : W.Equation x y) :
     IsFinitePlace (placeOfEquation h) := fun r =>
@@ -263,9 +239,6 @@ namespace InfinitePlace
 
 def place : AlgebraicCurve.Place F W.FunctionField := placeOfPoint (0 : W.Point)
 
-theorem deg_eq_one : (place : AlgebraicCurve.Place F W.FunctionField).deg = 1 :=
-  deg_placeOfPoint (W := W) 0
-
 theorem not_isFinitePlace [IsAlgClosed F] [W.IsElliptic] :
     ¬ IsFinitePlace (place : AlgebraicCurve.Place F W.FunctionField) := fun h =>
   algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero (W := W) (h _)
@@ -286,15 +259,10 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAl
 @[scoped simp]
 theorem placeOfPoint_zero : placeOfPoint (.zero : W.Point) = InfinitePlace.place := rfl
 
-theorem placeOfPoint_zero' : placeOfPoint (0 : W.Point) = InfinitePlace.place := rfl
-
 theorem placeOfPoint_injective : Function.Injective (placeOfPoint (W := W)) :=
   (pointEquivPlace (W := W)).injective
 
 theorem placeOfPoint_surjective (_hΔ : W.Δ ≠ 0) : Function.Surjective (placeOfPoint (W := W)) :=
-  (pointEquivPlace (W := W)).surjective
-
-theorem placeOfPoint_surjective' : Function.Surjective (placeOfPoint (W := W)) :=
   (pointEquivPlace (W := W)).surjective
 
 end CentredGate
@@ -347,18 +315,10 @@ p2m_export "WeierstrassCurve.Affine.IsogenyEndDatum" "normFormulaAlong_auto"
 private def _root_.WeierstrassCurve.Affine.IsogenyEndDatum.pointEnd' (D : IsogenyEndDatum W) : AddMonoid.End W.Point := D.pointEnd D.normFormulaAlong_auto
 
 p2m_export "WeierstrassCurve.Affine.IsogenyEndDatum" "pointEnd'"
-theorem pointEnd_eq_pointEnd' (D : IsogenyEndDatum W) (hN : NormFormulaAlong F D.ι D.hfin) :
-    D.pointEnd hN = D.pointEnd' := rfl
-
 theorem pointEnd'_apply (D : IsogenyEndDatum W) (P : W.Point) :
     D.pointEnd' P = genusOnePic0Equiv W
       (Pic0.pushforwardAlongHom D.ι D.hι D.hfin D.normFormulaAlong_auto (pointClass P)) :=
   pointEnd_apply D _ P
-
-theorem pointEnd'_eq_of_seam (D : IsogenyEndDatum W) (g : W.Point → W.Point) (hg0 : g 0 = 0)
-    (hg : ∀ P, (placeOfPoint P).restrictAlong D.ι D.hι = placeOfPoint (g P)) (P : W.Point) :
-    D.pointEnd' P = g P :=
-  pointEnd_eq_of_seam D _ g hg0 hg P
 
 end IsogenyEndDatum
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine"
@@ -681,10 +641,6 @@ section Foundation
 
 variable {F : Type u} [Field F] [DecidableEq F] [IsAlgClosed F] [CharZero F]
 variable (W : Affine F) [W.IsElliptic] [WeierstrassCurve.Affine.GenusOnePlaceGate W] [WeierstrassCurve.Affine.GenusOnePlaceGate.IsCentred W] [WeierstrassCurve.Affine.AbelTheorem W]
-
-abbrev KwIsogenyEndAddDatumSupply : Prop :=
-  ∀ D₁ D₂ : IsogenyEndDatum W, D₁.pointEnd' + D₂.pointEnd' ≠ 0 →
-    ∃ D₃ : IsogenyEndDatum W, D₃.pointEnd' = D₁.pointEnd' + D₂.pointEnd'
 
 end Foundation
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine"
@@ -1093,14 +1049,6 @@ theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.or
   rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
   exact Int.natCast_nonneg n
 
-theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
 end SinglePlace
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine"
 
@@ -1167,11 +1115,6 @@ private theorem _root_.AlgebraicCurve.Place.adicValuation_algebraMap {c : K} (hc
   exact (v.adicValuation_coe_eq_one_iff _).mpr (v.isUnit_algebraMap hc)
 
 p2m_export "AlgebraicCurve.Place" "adicValuation_algebraMap"
-
-theorem ord_algebraMap (c : K) : v.ord (algebraMap K F c) = 0 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · rw [_root_.map_zero, v.ord_zero]
-  · simp only [ord, v.adicValuation_algebraMap hc, log_one, _root_.neg_zero]
 
 end Place
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine"
@@ -1344,10 +1287,6 @@ private theorem _root_.WeierstrassCurve.Affine.IsogenyEndDatum.pointEnd_eq_geomM
     pic0ToPoint_pointClass]
 
 p2m_export "WeierstrassCurve.Affine.IsogenyEndDatum" "pointEnd_eq_geomMorph_sub_geomMorph_zero"
-
-theorem geomMorph_eq_pointEnd_add_geomMorph_zero (D : IsogenyEndDatum W) (P : W.Point) :
-    D.geomMorph P = D.pointEnd' P + D.geomMorph 0 := by
-  rw [pointEnd_eq_geomMorph_sub_geomMorph_zero, sub_add_cancel]
 
 end IsogenyEndDatum
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine"
@@ -1726,18 +1665,6 @@ abbrev KwIsogenyEndAddGeomMorphSupply : Prop :=
   ∀ D₁ D₂ : IsogenyEndDatum W, D₁.pointEnd' + D₂.pointEnd' ≠ 0 →
     ∃ D₃ : IsogenyEndDatum W, ∀ P : W.Point,
       D₃.geomMorph P = D₁.geomMorph P + D₂.geomMorph P
-
-theorem kw_isogenyEndAddDatumSupply_of_addGeomMorphSupply
-    (hgm : KwIsogenyEndAddGeomMorphSupply W) :
-    KwIsogenyEndAddDatumSupply W := by
-  intro D₁ D₂ h0
-  obtain ⟨D₃, hD₃⟩ := hgm D₁ D₂ h0
-  refine ⟨D₃, AddMonoidHom.ext fun P => ?_⟩
-  show D₃.pointEnd' P = D₁.pointEnd' P + D₂.pointEnd' P
-  rw [D₃.pointEnd_eq_geomMorph_sub_geomMorph_zero P,
-    D₁.pointEnd_eq_geomMorph_sub_geomMorph_zero P,
-    D₂.pointEnd_eq_geomMorph_sub_geomMorph_zero P, hD₃ P, hD₃ 0]
-  abel
 
 end GeomMorphWire
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine"
@@ -7235,11 +7162,6 @@ theorem kw_hk5f_addGeomMorphSupply_proved :
     (kw_hk5f_addSumXNonConstGuardAt_proved W)
     (kw_hk5f_addSumCoordSeamDataNCAt_proved W)
     (kw_hk5f_addIntegralFiniteDataAt_proved W)
-
-theorem kw_hk5f_addDatumSupply_proved :
-    KwIsogenyEndAddDatumSupply W :=
-  kw_isogenyEndAddDatumSupply_of_addGeomMorphSupply W
-    (kw_hk5f_addGeomMorphSupply_proved W)
 
 end Es1a1
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_exists_restrictAlong_placeOfPoint_eq_add.WeierstrassCurve.Affine"

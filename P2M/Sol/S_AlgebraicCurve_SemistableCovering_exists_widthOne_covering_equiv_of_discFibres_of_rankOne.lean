@@ -107,8 +107,6 @@ def chartCongr (C : ComponentChart A F S) : ComponentChart A F T where
 @[scoped simp] theorem chartCongr_dom (C : ComponentChart A F S) : (chartCongr e he C).dom = C.dom := rfl
 theorem chartCongr_residue (C : ComponentChart A F S) (x : C.integers) :
     (chartCongr e he C).residue x = e (C.residue x) := rfl
-theorem chartCongr_placeMap (C : ComponentChart A F S) (P : Place L F) :
-    (chartCongr e he C).placeMap P = Place.congrRingEquiv e he (C.placeMap P) := rfl
 theorem mem_chartCongr_nodes (C : ComponentChart A F S) (x' : Place (ResidueField A) T) :
     x' ∈ (chartCongr e he C).nodes ↔ ∃ x ∈ C.nodes, Place.congrRingEquiv e he x = x' := by
   show x' ∈ C.nodes.map _ ↔ _
@@ -262,9 +260,6 @@ def plR (v' : Σ e : Fin m, Fin (w e - 1)) (x : Place (ResidueField A) (RatFunc 
     Place (ResidueField A) (FbarV A Fbar w (Sum.inr v')) :=
   Place.congrRingEquiv (eInr A Fbar w v') (eInr_comm A Fbar w v') x
 
-theorem plS_injective (i : Fin n) : Function.Injective (plS A Fbar w i) :=
-  (Place.congrEquiv (eInl A Fbar w i) (eInl_comm A Fbar w i)).injective
-
 theorem plR_injective (v' : Σ e : Fin m, Fin (w e - 1)) : Function.Injective (plR A Fbar w v') :=
   (Place.congrEquiv (eInr A Fbar w v') (eInr_comm A Fbar w v')).injective
 
@@ -274,10 +269,6 @@ variable (Cc : (Σ e : Fin m, Fin (w e - 1)) → ComponentChart A F (RatFunc (Re
 def CV : (x : Fin n ⊕ (Σ e : Fin m, Fin (w e - 1))) → ComponentChart A F (FbarV A Fbar w x)
   | Sum.inl i => chartCongr (eInl A Fbar w i) (eInl_comm A Fbar w i) (C i)
   | Sum.inr v' => chartCongr (eInr A Fbar w v') (eInr_comm A Fbar w v') (Cc v')
-
-theorem CV_inl (i : Fin n) : CV A Fbar w C Cc (Sum.inl i) = chartCongr (eInl A Fbar w i) (eInl_comm A Fbar w i) (C i) := rfl
-theorem CV_inr (v' : Σ e : Fin m, Fin (w e - 1)) :
-    CV A Fbar w C Cc (Sum.inr v') = chartCongr (eInr A Fbar w v') (eInr_comm A Fbar w v') (Cc v') := rfl
 
 variable (src tgt : Fin m → Fin n)
 variable (xs : ∀ e, Place (ResidueField A) (Fbar (src e))) (xt : ∀ e, Place (ResidueField A) (Fbar (tgt e)))

@@ -58,12 +58,6 @@ theorem isPullback_baseChangeMap {A B : Type} [CommRing A] [CommRing B] (φ : A 
     rw [DRModel.baseChangeMap, pullback.lift_fst, Category.comp_id]
   convert IsPullback.of_hasPullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ B))) using 1
 
-theorem isClosedImmersion_baseChangeMap_residue :
-    IsClosedImmersion (DRModel.baseChangeMap (p := p) (IsLocalRing.residue O)) := by
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom (IsLocalRing.residue O))) :=
-    IsClosedImmersion.spec_of_surjective _ IsLocalRing.residue_surjective
-  exact MorphismProperty.of_isPullback (isPullback_baseChangeMap p (IsLocalRing.residue O)).flip inferInstance
-
 include hϖ in
 
 theorem exists_baseChangeMap_residue_eq
@@ -90,16 +84,6 @@ theorem exists_baseChangeMap_residue_eq
   obtain ⟨y₀, hy₀, -⟩ := Scheme.exists_preimage_of_isPullback
     (isPullback_baseChangeMap p (IsLocalRing.residue O)) y (IsLocalRing.closedPoint _) (by rw [hpt])
   exact ⟨y₀, hy₀⟩
-
-theorem flat_baseChangeMap_ι :
-    Flat (DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)) := by
-  haveI : Flat (Spec.map (CommRingCat.ofHom (ι p O hϖ κ toκ))) := by
-    rw [HasRingHomProperty.Spec_iff (P := @Flat)]
-    letI := (ι p O hϖ κ toκ).toAlgebra
-    show RingHom.Flat (algebraMap (IsLocalRing.ResidueField O) κ)
-    rw [RingHom.Flat]
-    convert (inferInstance : Module.Flat (IsLocalRing.ResidueField O) κ)
-  exact MorphismProperty.of_isPullback (isPullback_baseChangeMap p (ι p O hϖ κ toκ)).flip inferInstance
 
 end Local
 

@@ -460,9 +460,6 @@ theorem continuous_centralScalar :
     · simpa [Matrix.scalar_apply, hij] using continuous_const
   exact Continuous.units_map _ hsc
 
-theorem continuous_actU : Continuous (actU K L D σ) :=
-  Continuous.units_map _ (D.continuous_act σ)
-
 theorem det_sigmaAdelicAct (y : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
     Matrix.GeneralLinearGroup.det (AutomorphicForm.sigmaAdelicAct K L D σ y) =
       actU K L D σ (Matrix.GeneralLinearGroup.det y) :=

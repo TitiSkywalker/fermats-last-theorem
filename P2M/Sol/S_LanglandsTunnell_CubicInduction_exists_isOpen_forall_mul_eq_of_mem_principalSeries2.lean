@@ -20,23 +20,8 @@ variable (p : HeightOneSpectrum (𝓞 ℚ))
 local notation "F" => (HeightOneSpectrum.adicCompletion ℚ p)
 local notation "G" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 
-def qR : ℝ := ((Ideal.absNorm p.asIdeal : ℕ) : ℝ)
-
-theorem one_lt_qR : (1 : ℝ) < qR p := by
-  unfold qR
-  exact_mod_cast HeightOneSpectrum.one_lt_absNorm p
-
-theorem qR_pos : (0 : ℝ) < qR p := lt_trans one_pos (one_lt_qR p)
-
 private theorem toAdd_unzero_exp (n : ℤ) (h : (WithZero.exp n : WithZero (Multiplicative ℤ)) ≠ 0) :
     Multiplicative.toAdd (WithZero.unzero h) = n :=
-  rfl
-
-theorem norm_eq_zpow_of_valued {y : F} {k : ℤ} (h : Valued.v y = WithZero.exp k) : ‖y‖ = qR p ^ k := by
-  rw [NumberField.FinitePlace.norm_def, h, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero,
-    toAdd_unzero_exp]
-  unfold qR
-  push_cast
   rfl
 
 def ball (k : ℤ) : Set F := {y | Valued.v y ≤ WithZero.exp k}
@@ -49,18 +34,6 @@ theorem valued_zpow (ϖ : Fˣ) (hϖ : Valued.v (ϖ : F) = WithZero.exp (-1 : ℤ
   rw [Units.val_zpow_eq_zpow_val, map_zpow₀, hϖ, ← WithZero.exp_zsmul]
   congr 1
   ring
-
-theorem ball_eq_setOf_le_valued {k : ℤ} {t : F} (hvt : Valued.v t = WithZero.exp k) :
-    ball p k = {y : F | Valued.v y ≤ Valued.v t} := by
-  rw [hvt]; rfl
-
-theorem isClosed_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsClosed (ball p k) := by
-  rw [ball_eq_setOf_le_valued p hvt]
-  exact AdelicLevel.isClosed_setOf_valued_le p t ht
-
-theorem isOpen_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsOpen (ball p k) := by
-  rw [ball_eq_setOf_le_valued p hvt]
-  exact AdelicLevel.isOpen_setOf_valued_le p t ht
 
 theorem ball_eq_smul {k : ℤ} (t : Fˣ) (hvt : Valued.v (t : F) = WithZero.exp k) :
     ball p k = t • ((HeightOneSpectrum.adicCompletionIntegers ℚ p : Set F)) := by
@@ -120,10 +93,6 @@ theorem diagonal2_coe' (a : Fin 2 → Fˣ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-theorem eq_antidiagonal2 (w₀ : G) (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) : w₀ = antidiagonal2 p := by
-  apply Units.ext
-  rw [hw₀, antidiagonal2_coe]
-
 theorem coe_upper_diag (x : F) (a : Fin 2 → Fˣ) :
     ((upperUnipotent2 p x * diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F)
       = !![(a 0 : F), x * (a 1 : F); 0, (a 1 : F)] := by
@@ -169,20 +138,6 @@ theorem apply_weyl_upper {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) (y :
   rw [law p χ hf, halfModulus2_boundary p y hy]
   simp only [torusChar2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
   ring
-
-theorem exists_radius_lowerUnip {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) (g : G) :
-    ∃ k₀ : ℕ, ∀ t : F, Valued.v t ≤ WithZero.exp (-(k₀ : ℤ)) → f (lowerUnip p t * g) = f g := by
-  obtain ⟨hlc, -, -⟩ := mem_principalSeries2_iff.mp hf
-  have hcont : Continuous fun t : F => lowerUnip p t * g := (continuous_lowerUnip p).mul continuous_const
-  obtain ⟨U, hU, hgU, hfU⟩ := hlc.exists_open g
-  have hU0 : (fun t : F => lowerUnip p t * g) ⁻¹' U ∈ 𝓝 (0 : F) :=
-    hcont.continuousAt.preimage_mem_nhds (by rw [lowerUnip_zero, one_mul]; exact hU.mem_nhds hgU)
-  obtain ⟨γ, hγ⟩ := Valued.mem_nhds_zero.mp hU0
-  obtain ⟨k, hk⟩ := WithZero.exists_exp_neg_natCast_lt (MonoidWithZeroHom.ValueGroup₀.embedding_unit_ne_zero γ)
-  refine ⟨k, fun t ht => hfU _ (hγ ?_)⟩
-  show Valued.v.restrict t < _
-  rw [Valuation.restrict_lt_iff_lt_embedding]
-  exact lt_of_le_of_lt ht hk
 
 theorem exists_radius_of_mem_nhds {s : Set F} (hs : s ∈ 𝓝 (0 : F)) :
     ∃ k : ℕ, ∀ t : F, Valued.v t ≤ WithZero.exp (-(k : ℤ)) → t ∈ s := by
@@ -330,15 +285,6 @@ theorem stabilizer_mem_nhds {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) :
 theorem exists_isOpen_subgroup_forall_mul_eq {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) :
     ∃ U : Subgroup G, IsOpen (U : Set G) ∧ ∀ k ∈ U, ∀ g : G, f (g * k) = f g :=
   ⟨stabilizer p f, Subgroup.isOpen_of_mem_nhds _ (stabilizer_mem_nhds p χ hf), fun _ hk g => hk g⟩
-
-theorem eventually_forall_apply_mul_upperUnipotent2_eq {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) :
-    ∀ᶠ t in 𝓝 (0 : F), ∀ g : G, f (g * upperUnipotent2 p t) = f g := by
-  obtain ⟨U, hU, hfU⟩ := exists_isOpen_subgroup_forall_mul_eq p χ hf
-  have hmem : (upperUnipotent2 p) ⁻¹' (U : Set G) ∈ 𝓝 (0 : F) :=
-    (continuous_upperUnipotent2 p).continuousAt.preimage_mem_nhds
-      (by rw [upperUnipotent2_zero]; exact hU.mem_nhds U.one_mem)
-  filter_upwards [hmem] with t ht g
-  exact hfU _ ht g
 
 end LTPrincipalSmooth
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_isOpen_forall_mul_eq_of_mem_principalSeries2.LTPrincipalSmooth"

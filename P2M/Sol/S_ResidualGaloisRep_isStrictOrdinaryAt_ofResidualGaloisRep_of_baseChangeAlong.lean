@@ -98,11 +98,6 @@ noncomputable def tm (c : k') (v : ρ.V) : (R' ψ ρ).V :=
   letI : Algebra k k' := ψ.toAlgebra
   c ⊗ₜ[k] v
 
-theorem tm_add (c : k') (v w : ρ.V) : tm ψ ρ c (v + w) = tm ψ ρ c v + tm ψ ρ c w := by
-  letI : Algebra k k' := ψ.toAlgebra
-  show c ⊗ₜ[k] (v + w) = c ⊗ₜ[k] v + c ⊗ₜ[k] w
-  exact TensorProduct.tmul_add c v w
-
 theorem tm_sub (c : k') (v w : ρ.V) : tm ψ ρ c (v - w) = tm ψ ρ c v - tm ψ ρ c w := by
   letI : Algebra k k' := ψ.toAlgebra
   show c ⊗ₜ[k] (v - w) = c ⊗ₜ[k] v - c ⊗ₜ[k] w
@@ -114,11 +109,6 @@ theorem tm_smul (c : k') (a : k) (v : ρ.V) : tm ψ ρ c (a • v) = ψ a • tm
   rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, ← smul_eq_mul,
     TensorProduct.smul_tmul']
   rfl
-
-theorem smul_tm (c c' : k') (v : ρ.V) : c' • tm ψ ρ c v = tm ψ ρ (c' * c) v := by
-  letI : Algebra k k' := ψ.toAlgebra
-  show c' • (c ⊗ₜ[k] v) = (c' * c) ⊗ₜ[k] v
-  rw [TensorProduct.smul_tmul', smul_eq_mul]
 
 theorem tm_zero (c : k') : tm ψ ρ c 0 = 0 := by
   letI : Algebra k k' := ψ.toAlgebra

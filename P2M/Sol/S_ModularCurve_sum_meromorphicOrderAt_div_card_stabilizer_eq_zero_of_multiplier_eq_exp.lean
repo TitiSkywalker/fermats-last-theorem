@@ -20,8 +20,6 @@ p2m_open "ModularCurve"
 
 def UHP : Set ℂ := {z : ℂ | 0 < z.im}
 
-theorem isOpen_UHP : IsOpen UHP := isOpen_lt continuous_const Complex.continuous_im
-
 theorem convex_UHP : Convex ℝ UHP := convex_halfSpace_im_gt 0
 
 theorem isPreconnected_UHP : IsPreconnected UHP := convex_UHP.isPreconnected
@@ -417,9 +415,6 @@ theorem analyticAt_J (γ : SL(2, ℤ)) (z : ℂ) : AnalyticAt ℂ (J γ) z := by
 theorem analyticAt_mob (γ : SL(2, ℤ)) {z : ℂ} (hz : J γ z ≠ 0) : AnalyticAt ℂ (mob γ) z := by
   simp only [funext (mob_apply γ)]
   exact AnalyticAt.div (by fun_prop) (analyticAt_J γ z) hz
-
-theorem continuousAt_mob (γ : SL(2, ℤ)) {z : ℂ} (hz : J γ z ≠ 0) : ContinuousAt (mob γ) z :=
-  (analyticAt_mob γ hz).continuousAt
 
 theorem hasDerivAt_mob (γ : SL(2, ℤ)) {z : ℂ} (hz : J γ z ≠ 0) :
     HasDerivAt (mob γ) (J γ z ^ 2)⁻¹ z := by

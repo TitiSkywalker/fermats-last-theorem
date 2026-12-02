@@ -11,8 +11,6 @@ namespace HeisC4a
 
 variable {g : ℕ} (δ : Fin g → ℕ) [∀ i, NeZero (δ i)] (d : ℕ) [NeZero d] (B : Type) [CommRing B] (ω : B)
 
-theorem two_d_pos : 0 < 2 * d := Nat.mul_pos two_pos (Nat.pos_of_ne_zero (NeZero.ne d))
-
 noncomputable def bE {n : ℕ} (e : Fin n ≃ HH δ) : Module.Basis (Fin n) B (HH δ → B) := (Pi.basisFun B (HH δ)).reindex e.symm
 
 theorem bE_apply {n : ℕ} (e : Fin n ≃ HH δ) (j : Fin n) : bE δ B e j = Pi.single (e j) 1 := by

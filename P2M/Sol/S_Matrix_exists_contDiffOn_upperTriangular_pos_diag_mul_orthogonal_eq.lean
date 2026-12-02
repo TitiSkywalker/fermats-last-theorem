@@ -13,8 +13,6 @@ variable (n : ℕ)
 
 def U : Set (Fin n → Fin n → ℝ) := {A | (Matrix.of A).det ≠ 0}
 
-theorem mem_U {A : Fin n → Fin n → ℝ} : A ∈ U n ↔ (Matrix.of A).det ≠ 0 := Iff.rfl
-
 noncomputable def R (A : Fin n → Fin n → ℝ) (i : Fin n) : EuclideanSpace ℝ (Fin n) := WithLp.toLp 2 (A (Fin.rev i))
 
 noncomputable def G (A : Fin n → Fin n → ℝ) (i : Fin n) : EuclideanSpace ℝ (Fin n) := gramSchmidt ℝ (R n A) i

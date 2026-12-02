@@ -129,8 +129,6 @@ def Kfix : Subgroup Lˣ where
     show σ ((a⁻¹ : Lˣ) : L) = (a⁻¹ : Lˣ)
     rw [Units.val_inv_eq_inv_val, map_inv₀, ha]
 
-theorem mem_Kfix_iff {t : Lˣ} : t ∈ Kfix K L σ ↔ σ (t : L) = t := Iff.rfl
-
 theorem map_rsc_of_mem_Kfix {t : Lˣ} (ht : t ∈ Kfix K L σ) :
     Matrix.GeneralLinearGroup.map (σ : L →+* L) (rsc L t) = rsc L t := by
   rw [map_scalar]
@@ -207,10 +205,6 @@ theorem mem_Kfix_of_eq {s s' : GL (Fin 2) L}
     rw [map_mul, map_inv]
   refine mem_Kfix_of_map_rsc K L σ ?_
   rw [← h1, map_mul, map_inv, hs, hs']
-
-theorem eq_of_rsc_inv_eq {s s' : GL (Fin 2) L} {t : Lˣ}
-    (h : s * (rsc L t)⁻¹ = s' * (rsc L t)⁻¹) : s = s' :=
-  mul_right_cancel h
 
 theorem rsc_injective : Function.Injective (rsc L) := by
   intro t t' h
@@ -456,10 +450,6 @@ theorem Nd_mul (g h : GG L) : Nd L (g * h) = Nd L g * Nd L h := by
 omit [MeasurableSpace (GG L)] [BorelSpace (GG L)] in
 theorem Nd_sc (t : Lˣ) : Nd L (sc L t) = 1 :=
   AutomorphicForm.ideleNorm_det_globalPoints (F := L) (rsc L t)
-
-omit [MeasurableSpace (GG L)] [BorelSpace (GG L)] in
-theorem Nd_ι (s : GL (Fin 2) L) : Nd L (ι L s) = 1 :=
-  AutomorphicForm.ideleNorm_det_globalPoints (F := L) s
 
 set_option maxHeartbeats 6400000 in
 

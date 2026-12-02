@@ -276,8 +276,6 @@ def ratioField : Subfield (LaurentSeries ℂ) where
   neg_mem' := IsRatio.neg
   inv_mem' _ := IsRatio.inv
 
-theorem mem_ratioField {x : LaurentSeries ℂ} : x ∈ ratioField M ↔ IsRatio M x := Iff.rfl
-
 theorem qC_slash_ne_zero (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) {k : ℤ} {g : ModularForm Γ₁(M) k} (hg : qC ⇑g ≠ 0) :
     qC ((⇑g : ℍ → ℂ) ∣[k] γ) ≠ 0 := by
   rw [← coe_diamondSlash_SL γ hγ, Ne, qC_eq_zero_iff]
@@ -368,8 +366,6 @@ def pullHom (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) : ratioField M →+* Laure
   map_zero' := pull_zero γ hγ
   map_add' := pull_add γ hγ
 
-theorem pullHom_apply (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (x : ratioField M) : pullHom γ hγ x = pull γ x := rfl
-
 theorem pull_mem (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (x : ratioField M) : pull γ x ∈ ratioField M := by
   obtain ⟨k, f, g, hg, hx⟩ := x.2
   rw [pull_eq γ hγ x f g hg hx, ← coe_diamondSlash_SL γ hγ f, ← coe_diamondSlash_SL γ hγ g]
@@ -431,11 +427,6 @@ theorem toC_algebraMap (c : ℚ) :
     toC (algebraMap ℚ (LaurentSeries ℚ) c) = HahnSeries.C (algebraMap ℚ ℂ c) := by
   rw [algebraMap_laurentSeries_eq_single, coeffMap_single]
   rfl
-
-omit [NeZero M] in
-theorem toC_comp_algebraMap :
-    toC.comp (algebraMap ℚ (LaurentSeries ℚ)) = algebraMap ℚ (LaurentSeries ℂ) :=
-  Subsingleton.elim _ _
 
 theorem toC_mem_ratioField {x : LaurentSeries ℚ}
     (hx : x ∈ IntermediateField.adjoin ℚ (intFormRatiosC ℚ (Gamma1 M))) :
@@ -567,10 +558,6 @@ def eC : x1FunctionField M ≃+* (jC (M := M)).range :=
         have := congrArg (fun z : (jC (M := M)).range => (z : LaurentSeries ℂ)) h
         simpa only [RingHom.coe_rangeRestrict] using this),
       RingHom.rangeRestrict_surjective _⟩
-
-omit [NeZero M] in
-theorem coe_eC (x : x1FunctionField M) : ((eC x : (jC (M := M)).range) : LaurentSeries ℂ) = jC x :=
-  rfl
 
 omit [NeZero M] in
 theorem jC_eC_symm (z : (jC (M := M)).range) : jC ((eC (M := M)).symm z) = (z : LaurentSeries ℂ) := by

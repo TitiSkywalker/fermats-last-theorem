@@ -148,23 +148,6 @@ section Geometric
 
 variable {S : Type} [CommRing S]
 
-def ringHomOf {k : Type} [Field k] (b : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of S)) : S →+* k :=
-  (Spec.preimage b).hom
-
-theorem geomPoint_ringHomOf {k : Type} [Field k] (b : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of S)) :
-    geomPoint k (ringHomOf b) = b := by
-  unfold geomPoint ringHomOf
-  rw [CommRingCat.ofHom_hom, Spec.map_preimage]
-
-def geomPtAt (X : Scheme.{0}) (x : X) : Spec (CommRingCat.of (AlgebraicClosure (X.residueField x))) ⟶ X :=
-  Spec.map (CommRingCat.ofHom (algebraMap (X.residueField x) (AlgebraicClosure (X.residueField x)))) ≫
-    X.fromSpecResidueField x
-
-theorem geomPtAt_apply (X : Scheme.{0}) (x : X) (p : Spec (CommRingCat.of (AlgebraicClosure (X.residueField x)))) :
-    (geomPtAt X x).base p = x := by
-  simp only [geomPtAt, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply]
-  exact Scheme.fromSpecResidueField_apply x _
-
 end Geometric
 
 section Kernel
@@ -196,11 +179,6 @@ theorem coe_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
 
 abbrev kerι (n : ℕ) : L.schemeKer n ⟶ A :=
   pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of S)))).1
-
-theorem kerι_f (n : ℕ) : kerι L n ≫ f = L.schemeKerStr n := by
-  have h1 : kerι L n ≫ f = kerι L n ≫ (L.schemeNsmul n ≫ f) := by rw [L.schemeNsmul_over n]
-  rw [h1, ← Category.assoc, pullback.condition, Category.assoc,
-    (L.one (𝟙 (Spec (CommRingCat.of S)))).2, Category.comp_id]
 
 def kerLift {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (n : ℕ) (P : SchemeHomOver t f)
     (hP : nsmulPt L t n P = L.one t) : T ⟶ L.schemeKer n :=

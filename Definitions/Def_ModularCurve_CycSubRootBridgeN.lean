@@ -104,13 +104,6 @@ def dictN (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (j₀ : Qbar) (h
     RootsAt data (nearCurve j₀).j ≃ CycSubH (nearCurve j₀) N :=
   rootsEquivCycSubHN (nearCurve j₀) hW1 hW2 hW3 data (nearCurve_j_transcendental j₀)
 
-theorem dictN_symm_apply_coe (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (j₀ : Qbar)
-    (hW1 : FullKernelIsRootAt N) (hW2 : FullKernelInjAt N) (hW3 : FullKernelDiscAt N)
-    (G : CycSubH (nearCurve j₀) N) :
-    ((dictN N data j₀ hW1 hW2 hW3).symm G).1 =
-      @WeierstrassCurve.j H _ ((nearCurve j₀).fullKernelQuotient (cycSubGen (nearCurve j₀) G) N)
-        (isElliptic_fullKernelQuotient_cycSubGen (nearCurve j₀) hW3 G) := rfl
-
 theorem dictN_apply_eq_iff (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (j₀ : Qbar)
     (hW1 : FullKernelIsRootAt N) (hW2 : FullKernelInjAt N) (hW3 : FullKernelDiscAt N)
     (r : RootsAt data (nearCurve j₀).j) (G : CycSubH (nearCurve j₀) N) :

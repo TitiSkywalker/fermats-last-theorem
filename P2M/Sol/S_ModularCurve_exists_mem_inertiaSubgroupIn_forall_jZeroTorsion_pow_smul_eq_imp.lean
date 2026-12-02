@@ -103,8 +103,6 @@ variable {J : Type*} [AddCommGroup J] [DistribMulAction (L ≃ₐ[K] L) J]
 
 def coc (x : J) (σ : L ≃ₐ[K] L) : J := σ • x - x
 
-theorem coc_one (x : J) : coc x (1 : L ≃ₐ[K] L) = 0 := by simp [coc]
-
 theorem coc_eq_zero_iff (x : J) (σ : L ≃ₐ[K] L) : coc x σ = 0 ↔ σ • x = x := sub_eq_zero
 
 theorem coc_mul_of_fix (x : J) (σ u : L ≃ₐ[K] L) (hu : u • x = x) : coc x (σ * u) = coc x σ := by
@@ -260,14 +258,6 @@ namespace P2MIIIT
 
 open ModularCurve ExtCitation
 open scoped Pointwise
-
-theorem smul_eq_of_mem_jZeroToricTorsion (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (n : ℕ) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : σ ∈ A.inertiaSubgroupIn ℚ) (x : JZero p)
-    (hx : x ∈ jZeroToricTorsion p A n) : σ • x = x := by
-  obtain ⟨-, y, hy, rfl⟩ := mem_jZeroToricTorsion.mp hx
-  rw [show σ • (eisensteinNumerator p • y) = eisensteinNumerator p • (σ • y) from
-    map_nsmul (DistribSMul.toAddMonoidHom (JZero p) σ) (eisensteinNumerator p) y,
-    (mem_inertiaInvariantPoints.mp hy) σ hσ]
 
 theorem not_dvd_pow_of_ne {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hqp : q ≠ p) (k : ℕ) : ¬ p ∣ q ^ k := by
   intro h

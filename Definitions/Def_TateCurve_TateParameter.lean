@@ -83,20 +83,6 @@ theorem nnnorm_c₄ (hq : ‖q‖₊ < 1) : ‖(curve q).c₄‖₊ = 1 := by
     (by rw [nnnorm_one]; exact h)
   rwa [nnnorm_one] at this
 
-theorem nnnorm_j (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) :
-    haveI := isElliptic hq0 hq
-    ‖(curve q).j‖₊ = ‖q‖₊⁻¹ := by
-  letI := isElliptic hq0 hq
-  rw [WeierstrassCurve.j, nnnorm_mul, nnnorm_pow, nnnorm_c₄ hq, one_pow, mul_one]
-  rw [Units.val_inv_eq_inv_val, nnnorm_inv, WeierstrassCurve.coe_Δ', nnnorm_Δ hq0 hq]
-
-theorem one_lt_nnnorm_j (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) :
-    haveI := isElliptic hq0 hq
-    1 < ‖(curve q).j‖₊ := by
-  rw [nnnorm_j hq0 hq]
-  have hq0' : 0 < ‖q‖₊ := by simpa [pos_iff_ne_zero] using hq0
-  exact (one_lt_inv₀ hq0').mpr hq
-
 end QSeriesExtras
 
 end TateCurve
@@ -562,34 +548,6 @@ theorem exists_tateParameter_c₄ (j₀ : K) (hj : 1 < ‖j₀‖₊) :
     exact hρpos.ne' hxnorm.symm
   exact ⟨(x : K), hx0, hxnorm, (jInversionStep_eq_self_iff hj₀0).mp hfix⟩
 
-theorem tateParameter_unique {j₀ q₁ q₂ : K} (hj : 1 < ‖j₀‖₊)
-    (hq₁ : ‖q₁‖₊ < 1) (hq₂ : ‖q₂‖₊ < 1)
-    (h₁ : (curve q₁).c₄ ^ 3 = j₀ * (curve q₁).Δ)
-    (h₂ : (curve q₂).c₄ ^ 3 = j₀ * (curve q₂).Δ) : q₁ = q₂ := by
-  have hpos : (0 : ℝ≥0) < ‖j₀‖₊ := lt_trans zero_lt_one hj
-  have hj₀0 : j₀ ≠ 0 := by
-    intro h
-    rw [h, nnnorm_zero] at hj
-    exact (lt_irrefl _ (lt_trans zero_lt_one hj)).elim
-  have hρlt : ‖j₀‖₊⁻¹ < 1 := by
-    have h := mul_lt_mul_of_pos_left hj (inv_pos.mpr hpos)
-    rwa [mul_one, inv_mul_cancel₀ hpos.ne'] at h
-  by_contra hne
-  have hd : (0 : ℝ≥0) < ‖q₁ - q₂‖₊ := by
-    rw [pos_iff_ne_zero, ne_eq, nnnorm_eq_zero, sub_eq_zero]
-    exact hne
-  have hfix₁ : jInversionStep j₀ q₁ = q₁ := (jInversionStep_eq_self_iff hj₀0).mpr h₁
-  have hfix₂ : jInversionStep j₀ q₂ = q₂ := (jInversionStep_eq_self_iff hj₀0).mpr h₂
-  have hkey : ‖q₁ - q₂‖₊ ≤ max (max ‖q₁‖₊ ‖q₂‖₊) ‖j₀‖₊⁻¹ * ‖q₁ - q₂‖₊ := by
-    conv_lhs => rw [← hfix₁, ← hfix₂]
-    exact nnnorm_jInversionStep_sub_le hj hq₁ hq₂
-  have hr : max (max ‖q₁‖₊ ‖q₂‖₊) ‖j₀‖₊⁻¹ < 1 := max_lt (max_lt hq₁ hq₂) hρlt
-  have hlt : ‖q₁ - q₂‖₊ < ‖q₁ - q₂‖₊ := by
-    calc ‖q₁ - q₂‖₊ ≤ max (max ‖q₁‖₊ ‖q₂‖₊) ‖j₀‖₊⁻¹ * ‖q₁ - q₂‖₊ := hkey
-      _ < 1 * ‖q₁ - q₂‖₊ := mul_lt_mul_of_pos_right hr hd
-      _ = ‖q₁ - q₂‖₊ := one_mul _
-  exact lt_irrefl _ hlt
-
 theorem curve_j_eq {q j₀ : K} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
     (h : (curve q).c₄ ^ 3 = j₀ * (curve q).Δ) :
     haveI := isElliptic hq0 hq
@@ -621,12 +579,6 @@ theorem exists_tateParameter (j₀ : K) (hj : 1 < ‖j₀‖₊) :
     rwa [mul_one, inv_mul_cancel₀ hpos.ne'] at h
   have hq : ‖q‖₊ < 1 := by rw [hqnorm]; exact hρlt
   exact ⟨q, hq0, hq, hqnorm, curve_j_eq hq0 hq halg⟩
-
-theorem exists_tateParameter_of_isElliptic (E : WeierstrassCurve K) [E.IsElliptic]
-    (hE : 1 < ‖E.j‖₊) :
-    ∃ q : K, ∃ (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1),
-      ‖q‖₊ = ‖E.j‖₊⁻¹ ∧ (haveI := isElliptic hq0 hq; (curve q).j) = E.j :=
-  exists_tateParameter E.j hE
 
 end TateParameter
 

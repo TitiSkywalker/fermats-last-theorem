@@ -227,40 +227,6 @@ section Fact
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-open scoped TensorProduct.RightActions in
-
-theorem eq_of_isSemiLocalFactorization (S : Finset (HeightOneSpectrum (𝓞 K)))
-    {φ₁ φ₂ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ}
-    {φa : GL (Fin 2) (InfiniteAdeleRing L) → ℂ}
-    {φf₁ φf₂ : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L) → ℂ}
-    {φS : ∀ v : HeightOneSpectrum (𝓞 K), GL (Fin 2) (L ⊗[K] v.adicCompletion K) → ℂ}
-    (h₁ : AutomorphicForm.IsSemiLocalFactorization K L S φ₁ φa φf₁ φS)
-    (h₂ : AutomorphicForm.IsSemiLocalFactorization K L S φ₂ φa φf₂ φS) : φ₁ = φ₂ := by
-  obtain ⟨-, -, -, hint₁, hout₁, hφ₁⟩ := h₁
-  obtain ⟨-, -, -, hint₂, hout₂, hφ₂⟩ := h₂
-  have hf : φf₁ = φf₂ := by
-    funext h
-    by_cases hh : ∀ v ∉ S,
-        AutomorphicForm.semiLocalComponent K L v h ∈ AutomorphicForm.semiLocalIntegralSet K L v
-    · rw [hint₁ h hh, hint₂ h hh]
-    · push Not at hh
-      rw [hout₁ h hh, hout₂ h hh]
-  funext g
-  rw [hφ₁ g, hφ₂ g, hf]
-
-open scoped TensorProduct.RightActions in
-
-theorem continuous_and_hasCompactSupport_of_isSemiLocalFactorization
-    (S : Finset (HeightOneSpectrum (𝓞 K)))
-    {φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ}
-    {φa : GL (Fin 2) (InfiniteAdeleRing L) → ℂ}
-    {φf : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L) → ℂ}
-    {φS : ∀ v : HeightOneSpectrum (𝓞 K), GL (Fin 2) (L ⊗[K] v.adicCompletion K) → ℂ}
-    (h : AutomorphicForm.IsSemiLocalFactorization K L S φ φa φf φS) :
-    Continuous φ ∧ HasCompactSupport φ :=
-  AutomorphicForm.continuous_and_hasCompactSupport_of_isFactorizableTestFn L φ
-    ⟨φa, φf, h.1, h.2.1, h.2.2.2.2.2⟩
-
 end Fact
 
 section Affine

@@ -60,14 +60,6 @@ lemma addX_self_mul_Ψ₂Sq' [DecidableEq F] {x y : F} (h : W.toAffine.Equation 
         (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y) + W.a₁ * (y - (-y - W.a₁ * x - W.a₃))) * hℓ +
       (-(8 * x + W.a₁ ^ 2 + 4 * W.a₂)) * ((W.toAffine.equation_iff x y).mp h)
 
-lemma Ψ₂Sq_comp_duplication' (x : F) :
-    4 * (W.Φ 2).eval x ^ 3 + W.b₂ * ((W.Φ 2).eval x ^ 2 * (W.Ψ₂Sq).eval x) +
-        2 * W.b₄ * ((W.Φ 2).eval x * (W.Ψ₂Sq).eval x ^ 2) + W.b₆ * (W.Ψ₂Sq).eval x ^ 3 =
-      (W.preΨ₄).eval x ^ 2 := by
-  rw [Φ_two, Ψ₂Sq, preΨ₄, b₂, b₄, b₆, b₈]
-  eval_simp
-  ring
-
 end Prerequisites
 
 section EvalLemmas
@@ -80,27 +72,6 @@ lemma eval_Φ_two' (t : F) :
     (W.Φ 2).eval t = t ^ 4 - W.b₄ * t ^ 2 - 2 * W.b₆ * t - W.b₈ := by
   rw [Φ_two]; eval_simp
 
-lemma preΨ'_five : W.preΨ' 5 = W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3 := by
-  rw [show (5 : ℕ) = 2 * (0 + 2) + 1 by rfl, preΨ'_odd]
-  simp
-
-lemma ΨSq_five : W.ΨSq 5 = (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) ^ 2 := by
-  rw [show (5 : ℤ) = ((5 : ℕ) : ℤ) by rfl, ΨSq_ofNat, preΨ'_five,
-    if_neg (by decide : ¬Even (5 : ℕ)), mul_one]
-
-lemma X_mul_Ψ₂Sq_sub_Φ_two_eval (t : F) :
-    t * (W.Ψ₂Sq).eval t - (W.Φ 2).eval t = (W.Ψ₃).eval t := by
-  rw [Φ_two, Ψ₂Sq, Ψ₃]
-  eval_simp
-  ring
-
-lemma X_mul_ΨSq_four_sub_Φ_four_eval (t : F) :
-    t * ((W.preΨ₄).eval t ^ 2 * (W.Ψ₂Sq).eval t) - (W.Φ 4).eval t =
-      (W.Ψ₃).eval t * ((W.preΨ₄).eval t * (W.Ψ₂Sq).eval t ^ 2 - (W.Ψ₃).eval t ^ 3) := by
-  rw [Φ_four]
-  eval_simp
-  ring
-
 end EvalLemmas
 end WeierstrassCurve.Affine
 
@@ -111,58 +82,6 @@ namespace WeierstrassCurve.Affine
 variable {F : Type u} [Field F] {W : WeierstrassCurve F}
 
 section Prerequisites
-
-lemma eval_Ψ₂Sq'' (t : F) :
-    (W.Ψ₂Sq).eval t = 4 * t ^ 3 + W.b₂ * t ^ 2 + 2 * W.b₄ * t + W.b₆ := by
-  rw [Ψ₂Sq]; eval_simp
-
-lemma eval_Φ_two'' (t : F) :
-    (W.Φ 2).eval t = t ^ 4 - W.b₄ * t ^ 2 - 2 * W.b₆ * t - W.b₈ := by
-  rw [Φ_two]; eval_simp
-
-lemma sq_sub_negY_eq {x y : F} (h : W.toAffine.Equation x y) :
-    (y - W.toAffine.negY x y) ^ 2 = (W.Ψ₂Sq).eval x := by
-  rw [negY, Ψ₂Sq, b₂, b₄, b₆]
-  eval_simp
-  linear_combination (4 : F) * ((W.toAffine.equation_iff x y).mp h)
-
-lemma addX_self_mul_Ψ₂Sq_eq [DecidableEq F] {x y : F} (h : W.toAffine.Equation x y)
-    (hy : y ≠ W.toAffine.negY x y) :
-    W.toAffine.addX x x (W.toAffine.slope x x y y) * (W.Ψ₂Sq).eval x = (W.Φ 2).eval x := by
-  have hd : y - W.toAffine.negY x y ≠ 0 := sub_ne_zero_of_ne hy
-  have hℓ : W.toAffine.slope x x y y * (y - W.toAffine.negY x y) =
-      3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y := by
-    rw [slope_of_Y_ne rfl hy, div_mul_cancel₀ _ hd]
-  rw [addX, ← sq_sub_negY_eq h, Φ_two, b₄, b₆, b₈, negY] at *
-  eval_simp
-  linear_combination
-    (W.toAffine.slope x x y y * (y - (-y - W.a₁ * x - W.a₃)) +
-        (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y) + W.a₁ * (y - (-y - W.a₁ * x - W.a₃))) * hℓ +
-      (-(8 * x + W.a₁ ^ 2 + 4 * W.a₂)) * ((W.toAffine.equation_iff x y).mp h)
-
-lemma X_mul_Ψ₂Sq_sub_Φ_two (t : F) :
-    t * (W.Ψ₂Sq).eval t - (W.Φ 2).eval t = (W.Ψ₃).eval t := by
-  rw [Φ_two, Ψ₂Sq, Ψ₃]
-  eval_simp
-  ring
-
-lemma Ψ₂Sq_comp_duplication_eq (t : F) :
-    4 * (W.Φ 2).eval t ^ 3 + W.b₂ * ((W.Φ 2).eval t ^ 2 * (W.Ψ₂Sq).eval t) +
-        2 * W.b₄ * ((W.Φ 2).eval t * (W.Ψ₂Sq).eval t ^ 2) + W.b₆ * (W.Ψ₂Sq).eval t ^ 3 =
-      (W.preΨ₄).eval t ^ 2 := by
-  rw [Φ_two, Ψ₂Sq, preΨ₄, b₂, b₄, b₆, b₈]
-  eval_simp
-  ring
-
-set_option maxHeartbeats 1000000 in
-
-lemma Φ_comp_duplication_eq (t : F) :
-    (W.Φ 2).eval t ^ 4 - W.b₄ * ((W.Φ 2).eval t ^ 2 * (W.Ψ₂Sq).eval t ^ 2) -
-        2 * W.b₆ * ((W.Φ 2).eval t * (W.Ψ₂Sq).eval t ^ 3) - W.b₈ * (W.Ψ₂Sq).eval t ^ 4 =
-      (W.Φ 4).eval t := by
-  rw [Φ_two, Φ_four, Ψ₂Sq, preΨ₄, Ψ₃, b₂, b₄, b₆, b₈]
-  eval_simp
-  ring
 
 end Prerequisites
 
@@ -179,30 +98,6 @@ lemma ellipticNet_two (t : F) :
   ring
 
 section EvalLemmas
-
-lemma preΨ'_five_eq : W.preΨ' 5 = W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3 := by
-  rw [show (5 : ℕ) = 2 * (0 + 2) + 1 by rfl, preΨ'_odd]
-  simp
-
-lemma preΨ'_seven_eq :
-    W.preΨ' 7 = (W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) * W.Ψ₃ ^ 3 - W.preΨ₄ ^ 3 * W.Ψ₂Sq ^ 2 := by
-  rw [show (7 : ℕ) = 2 * (1 + 2) + 1 by rfl, preΨ'_odd]
-  simp only [Nat.reduceAdd, preΨ'_two, preΨ'_three, preΨ'_four, Nat.not_even_one, if_false,
-    mul_one, one_mul, preΨ'_five_eq]
-
-lemma ΨSq_seven_eq : W.ΨSq 7 =
-    ((W.preΨ₄ * W.Ψ₂Sq ^ 2 - W.Ψ₃ ^ 3) * W.Ψ₃ ^ 3 - W.preΨ₄ ^ 3 * W.Ψ₂Sq ^ 2) ^ 2 := by
-  rw [show (7 : ℤ) = ((7 : ℕ) : ℤ) by rfl, ΨSq_ofNat, preΨ'_seven_eq,
-    if_neg (by decide : ¬Even (7 : ℕ)), mul_one]
-
-lemma eval_Φ_three (t : F) :
-    (W.Φ 3).eval t = t * (W.Ψ₃).eval t ^ 2 - (W.preΨ₄).eval t * (W.Ψ₂Sq).eval t := by
-  rw [Φ_three]; eval_simp
-
-lemma eval_Φ_four (t : F) :
-    (W.Φ 4).eval t = t * (W.preΨ₄).eval t ^ 2 * (W.Ψ₂Sq).eval t -
-      (W.Ψ₃).eval t * ((W.preΨ₄).eval t * (W.Ψ₂Sq).eval t ^ 2 - (W.Ψ₃).eval t ^ 3) := by
-  rw [Φ_four]; eval_simp
 
 end EvalLemmas
 end WeierstrassCurve.Affine
@@ -258,30 +153,6 @@ lemma Φ_two_mul_add_one :
       X * W.ΨSq (2 * m + 1) - W.preΨ (2 * m + 2) * W.preΨ (2 * m) * W.Ψ₂Sq := by
   rw [W.Φ_of_odd m.not_even_two_mul_add_one, show 2 * m + 1 + 1 = 2 * m + 2 by ring,
     add_sub_cancel_right]
-
-lemma preΨ_two_mul_sub_one_of_even {m : ℤ} (hm : Even m) :
-    W.preΨ (2 * m - 1) =
-      W.preΨ (m + 1) * W.preΨ (m - 1) ^ 3 - W.preΨ (m - 2) * W.preΨ m ^ 3 * W.Ψ₂Sq ^ 2 := by
-  have h1 : ¬Even (m - 1) := fun h => (Int.even_sub_one.mp h) hm
-  rw [show 2 * m - 1 = 2 * (m - 1) + 1 by ring, W.preΨ_odd_of_odd h1,
-    show m - 1 + 2 = m + 1 by ring, show m - 1 - 1 = m - 2 by ring,
-    show m - 1 + 1 = m by ring]
-
-lemma preΨ_two_mul_sub_one_of_odd {m : ℤ} (hm : ¬Even m) :
-    W.preΨ (2 * m - 1) =
-      W.preΨ (m + 1) * W.preΨ (m - 1) ^ 3 * W.Ψ₂Sq ^ 2 - W.preΨ (m - 2) * W.preΨ m ^ 3 := by
-  have h1 : Even (m - 1) := Int.even_sub_one.mpr hm
-  rw [show 2 * m - 1 = 2 * (m - 1) + 1 by ring, W.preΨ_odd_of_even h1,
-    show m - 1 + 2 = m + 1 by ring, show m - 1 - 1 = m - 2 by ring,
-    show m - 1 + 1 = m by ring]
-
-lemma preΨ_two_mul_add_two :
-    W.preΨ (2 * m + 2) =
-      W.preΨ m ^ 2 * W.preΨ (m + 1) * W.preΨ (m + 3) -
-        W.preΨ (m - 1) * W.preΨ (m + 1) * W.preΨ (m + 2) ^ 2 := by
-  rw [show 2 * m + 2 = 2 * (m + 1) by ring, preΨ_even, show m + 1 - 1 = m by ring,
-    show m + 1 - 2 = m - 1 by ring, show m + 1 + 2 = m + 3 by ring,
-    show m + 1 + 1 = m + 2 by ring]
 
 end DoublingRewrite
 
@@ -947,17 +818,6 @@ theorem mfred_of_forall_star (M : ℕ) {x y : F} (h : W.toAffine.Nonsingular x y
       add_sub_cancel_right] at hs
     exact mfred_step (by omega) h (hfree.mono (by omega)) ih1 ih2 hs
 
-theorem mfred_three {x y : F} (h : W.toAffine.Nonsingular x y)
-    (hfree : LowTorsionFree 3 h) : MFred 3 h := by
-  refine mfred_of_forall_star 3 h hfree (fun j hj2 hj3 => ?_) 3 (by norm_num) le_rfl
-
-  have hj : j = 2 := by omega
-  subst hj
-  rw [show (2 : ℤ) + 1 = 3 by norm_num, show (2 : ℤ) - 1 = 1 by norm_num,
-    ΨSq_one, Φ_one, ΨSq_three, ΨSq_two]
-  simp only [eval_one, eval_X, eval_pow, mul_one]
-  linear_combination ellipticNet_two (W := W) x
-
 end Shell
 
 end WeierstrassCurve.Affine
@@ -1022,14 +882,6 @@ theorem mfred_of_le_five {M : ℕ} (hM : M ≤ 5) {x y : F} (h : W.toAffine.Nons
   refine mfred_of_forall_starIdentity M h hfree fun j hj2 hjM => ?_
   have hM5 : (M : ℤ) ≤ 5 := by exact_mod_cast hM
   exact W.starIdentity_of_le_four j (by omega) (by omega)
-
-theorem mfred_four {x y : F} (h : W.toAffine.Nonsingular x y)
-    (hfree : LowTorsionFree 4 h) : MFred 4 h :=
-  mfred_of_le_five (by norm_num) h hfree 4 (by norm_num) le_rfl
-
-theorem mfred_five {x y : F} (h : W.toAffine.Nonsingular x y)
-    (hfree : LowTorsionFree 5 h) : MFred 5 h :=
-  mfred_of_le_five le_rfl h hfree 5 (by norm_num) le_rfl
 
 end Affine
 
@@ -1707,43 +1559,9 @@ theorem ΨSq_eval_eq_zero_of_succ_nsmul_eq_zero {m : ℕ} (hm : 4 ≤ m) {x y : 
     rw [show m - 2 + 1 = m - 1 by omega] at hzero
     exact hfree (m - 1) (by omega) (by omega) hzero
 
-theorem succ_nsmul_eq_zero_iff_ΨSq_eval_eq_zero {m : ℕ} (hm : 4 ≤ m) {x y : F}
-    (h : W.toAffine.Nonsingular x y) (hfree : LowTorsionFree m h)
-    (hmf : MFred m h) (hmf' : MFred (m - 2) h) :
-    (m + 1) • (Point.some x y h : W.toAffine.Point) = 0 ↔
-      (W.ΨSq ((m : ℤ) + 1)).eval x = 0 :=
-  ⟨ΨSq_eval_eq_zero_of_succ_nsmul_eq_zero hm h hfree hmf hmf',
-    nsmul_succ_eq_zero_of_ΨSq_eval_eq_zero (by omega) h hfree hmf⟩
-
 end TorsionToRoot
 
 section StarForm
-
-theorem nsmul_eq_zero_of_ΨSq_eval_eq_zero_of_starIdentity {n : ℕ} (hn : 3 ≤ n) {x y : F}
-    (h : W.toAffine.Nonsingular x y) (hfree : LowTorsionFree (n - 1) h)
-    (hstar : ∀ j : ℤ, 2 ≤ j → j + 2 ≤ (n : ℤ) → W.StarIdentity j)
-    (hroot : (W.ΨSq (n : ℤ)).eval x = 0) :
-    n • (Point.some x y h : W.toAffine.Point) = 0 := by
-
-  have hmf : MFred (n - 1) h := by
-    refine mfred_of_forall_starIdentity (n - 1) h hfree
-      (fun j hj2 hjM => hstar j hj2 (by omega)) (n - 1) (by omega) le_rfl
-
-  have hroot' : (W.ΨSq (((n - 1 : ℕ) : ℤ) + 1)).eval x = 0 := by
-    rw [show (((n - 1 : ℕ) : ℤ) + 1) = (n : ℤ) by omega]
-    exact hroot
-  have hzero := nsmul_succ_eq_zero_of_ΨSq_eval_eq_zero (m := n - 1) (by omega) h hfree hmf hroot'
-  rwa [show n - 1 + 1 = n by omega] at hzero
-
-theorem nsmul_six_eq_zero_of_ΨSq_eval_eq_zero {x y : F}
-    (h : W.toAffine.Nonsingular x y) (hfree : LowTorsionFree 5 h)
-    (hroot : (W.ΨSq (6 : ℤ)).eval x = 0) :
-    6 • (Point.some x y h : W.toAffine.Point) = 0 := by
-  have h6 := nsmul_eq_zero_of_ΨSq_eval_eq_zero_of_starIdentity (n := 6) (by norm_num) h
-    (by simpa using hfree)
-    (fun j hj2 hj6 => W.starIdentity_of_le_four j (by omega) (by omega))
-    (by exact_mod_cast hroot)
-  simpa using h6
 
 end StarForm
 

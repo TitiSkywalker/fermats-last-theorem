@@ -148,9 +148,6 @@ theorem glMap_eval_psiAEquiv (g : GL (Fin 2) (L ⊗[K] A)) (i : Fin (Module.finr
   ext p q
   rfl
 
-theorem coords_eq_psiGL (g : GL (Fin 2) (L ⊗[K] A)) (j : Fin (Module.finrank K L - 1 + 1)) :
-    coords A σ ι hdeg hσ g j = psiGL A σ ι hdeg hσ g (Fin.cast (finrank_eq_succ K L).symm j) := rfl
-
 end PsiKv
 
 section IntegersWeights
@@ -621,10 +618,6 @@ def torusEquiv : localCentralizer K v (diagUnits2 a b) ≃ₜ* twistedCentralize
 theorem torusEquiv_apply_val (t : localCentralizer K v (diagUnits2 a b)) :
     ((torusEquiv K L v σ ι hdeg hσ a b α β hT t : twistedCentralizer K L Kv σ (diagUnits2 α β)) :
       GL (Fin 2) (L ⊗[K] Kv)) = toTensorGL K L Kv (t : GL (Fin 2) Kv) := rfl
-
-theorem torusEquiv_symm_apply_val (t' : twistedCentralizer K L Kv σ (diagUnits2 α β)) :
-    (((torusEquiv K L v σ ι hdeg hσ a b α β hT).symm t' : localCentralizer K v (diagUnits2 a b)) : GL (Fin 2) Kv) =
-      coords Kv σ ι hdeg hσ (t' : GL (Fin 2) (L ⊗[K] Kv)) 0 := rfl
 
 theorem toTensorGL_torusEquiv_symm (t' : twistedCentralizer K L Kv σ (diagUnits2 α β)) :
     toTensorGL K L Kv (((torusEquiv K L v σ ι hdeg hσ a b α β hT).symm t' : localCentralizer K v (diagUnits2 a b)) :

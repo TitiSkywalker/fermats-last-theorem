@@ -15,78 +15,11 @@ open GoodReductionJacobian
 
 namespace EngM7R2
 
-theorem mapPt_refl {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
-    (h : (Iso.refl A).hom ≫ f = f) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    mapPt (Iso.refl A).hom h P = P :=
-  Subtype.ext (by rw [mapPt_coe, Iso.refl_hom, Category.comp_id])
-
-theorem isoVia_refl {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N n : ℕ} {S : Type} [CommRing S]
-    (u : FakeEllipticCurve.WithFullLevel Λ N n S) (h : (Iso.refl u.1.A).hom ≫ u.1.f = u.1.f) :
-    FakeEllipticCurve.WithFullLevel.IsoVia u u (Iso.refl u.1.A) h := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro T t P Q
-    rw [mapPt_refl, mapPt_refl, mapPt_refl]
-  · intro x
-    rw [Iso.refl_hom, Category.id_comp, Category.comp_id]
-  · intro T t P
-    rw [mapPt_refl]
-  · rw [mapPt_refl]
-
-theorem isoVia_refl_bare {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-    (E : FakeEllipticCurve Λ N S) (h : (Iso.refl E.A).hom ≫ E.f = E.f) :
-    FakeEllipticCurve.IsoVia E E (Iso.refl E.A) h := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro T t P Q
-    rw [mapPt_refl, mapPt_refl, mapPt_refl]
-  · intro x
-    rw [Iso.refl_hom, Category.id_comp, Category.comp_id]
-  · intro T t P
-    rw [mapPt_refl]
-
 theorem isLocalizationAway_one (R : Type) [CommRing R] : IsLocalization.Away (1 : R) R :=
   IsLocalization.of_le_isUnit (fun x hx => by
     obtain ⟨k, hk⟩ := (Submonoid.mem_powers_iff _ _).1 hx
     rw [← hk, one_pow]
     exact isUnit_one)
-
-theorem mul_val_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
-    (L : RelativeGroupLaw S f) {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (h : t₁ = t₂)
-    (P Q : SchemeHomOver t₁ f) (P' Q' : SchemeHomOver t₂ f) (hP : P'.1 = P.1) (hQ : Q'.1 = Q.1) :
-    (L.mul t₂ P' Q').1 = (L.mul t₁ P Q).1 := by
-  subst h
-  obtain ⟨P, hP0⟩ := P
-  obtain ⟨Q, hQ0⟩ := Q
-  obtain ⟨P', hP0'⟩ := P'
-  obtain ⟨Q', hQ0'⟩ := Q'
-  simp only at hP hQ
-  subst hP; subst hQ
-  rfl
-
-theorem isPullbackVia_id_of_isoVia {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-    (E E' : FakeEllipticCurve Λ N S) (i : E.A ≅ E'.A) (hi : i.hom ≫ E'.f = E.f) (h : FakeEllipticCurve.IsoVia E E' i hi) :
-    FakeEllipticCurve.IsPullbackVia (RingHom.id S) E' E i.hom := by
-  have e1 : Spec.map (CommRingCat.ofHom (RingHom.id S)) = 𝟙 _ := by
-    rw [CommRingCat.ofHom_id, Spec.map_id]
-  have hpb : IsPullback i.hom E.f E'.f (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by
-    rw [e1]
-    exact IsPullback.of_horiz_isIso ⟨by rw [hi, Category.comp_id]⟩
-  refine ⟨hpb, ?_, h.2.1, ?_⟩
-  · intro T t' P Q
-    have key := congrArg Subtype.val (h.1 t' P Q)
-    simp only [mapPt_coe] at key
-    rw [key]
-    symm
-    apply mul_val_congr
-    · rw [e1, Category.comp_id]
-    · rfl
-    · rfl
-  · intro T t' P hP
-    obtain ⟨P₀, hP₀⟩ := (h.2.2 t' P).1 hP
-    exact ⟨P₀, hP₀⟩
-
-theorem isPullbackVia_id {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-    (E : FakeEllipticCurve Λ N S) : FakeEllipticCurve.IsPullbackVia (RingHom.id S) E E (𝟙 E.A) :=
-  isPullbackVia_id_of_isoVia E E (Iso.refl E.A) (by rw [Iso.refl_hom, Category.id_comp]) (isoVia_refl_bare E _)
 
 end EngM7R2
 

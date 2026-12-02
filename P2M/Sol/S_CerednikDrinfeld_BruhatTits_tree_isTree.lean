@@ -572,26 +572,7 @@ theorem vertexParity_of_vertRel {ϖ : R} (hϖ : Irreducible ϖ) {x y : Vertex R 
   rw [vertexParity_mk, vertexParity_mk]
   exact parity_of_adjacentLattice hϖ hL hL' hadj
 
-noncomputable def treeColoring {ϖ : R} (hϖ : Irreducible ϖ) : (tree R K).Coloring (ZMod 2) :=
-  SimpleGraph.Coloring.mk (vertexParity hϖ) (by
-    intro x y hxy
-    rw [tree_adj_iff] at hxy
-    have key : ∀ a : ZMod 2, a ≠ a + 1 := by decide
-    rcases hxy.2 with h | h
-    · rw [vertexParity_of_vertRel hϖ h]; exact key _
-    · rw [vertexParity_of_vertRel hϖ h]; exact (key _).symm)
-
-theorem tree_colorable_two : (tree R K).Colorable 2 := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  simpa using (treeColoring (K := K) hϖ).colorable
-
 end Colouring
-
-theorem tree_connected_and_colorable_two'
-    (R : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type) [Field K] [Algebra R K] [IsFractionRing R K] :
-    (tree R K).Connected ∧ (tree R K).Colorable 2 :=
-  ⟨tree_connected, tree_colorable_two⟩
 
 section GraphRank
 
@@ -743,26 +724,9 @@ theorem exists_primitive_rep {ϖ : R} (hϖ : Irreducible ϖ) {L : Submodule R (F
   obtain ⟨M, hM, hLM, hML₀, hc⟩ := rank_spec hϖ hL
   exact ⟨M, hM, hLM, hML₀, not_le_smul_of_colen_eq_rank hϖ hL hM hLM hML₀ hc, hc⟩
 
-theorem rank_eq_colen_of_primitive {ϖ : R} (hϖ : Irreducible ϖ) {L M : Submodule R (Fin 2 → K)}
-    (hL : IsFullLattice L) (hM : IsFullLattice M) (hLM : Homothetic L M) (hML₀ : M ≤ stdLattice R K)
-    (hprim : ¬ M ≤ ϖ • stdLattice R K) : (rank hϖ L hL : ℕ∞) = colen M (stdLattice R K) := by
-  obtain ⟨M', hM', hLM', hM'L₀, hc⟩ := rank_spec hϖ hL
-  obtain ⟨k, rfl⟩ := eq_pow_smul_of_homothetic_of_primitive hϖ hprim hM'L₀ (hLM.symm.trans hLM')
-  rw [colen_pow_smul_of_le hϖ hM hML₀] at hc
-  have hfin : colen M (stdLattice R K) ≠ ⊤ := colen_ne_top hϖ hM isFullLattice_stdLattice hML₀
-  have hle : rank hϖ L hL ≤ (colen M (stdLattice R K)).toNat :=
-    rank_le hϖ hL ⟨M, hM, hLM, hML₀, by rw [ENat.coe_toNat hfin]⟩
-  apply le_antisymm
-  · calc (rank hϖ L hL : ℕ∞) ≤ ((colen M (stdLattice R K)).toNat : ℕ∞) := by exact_mod_cast hle
-      _ = colen M (stdLattice R K) := ENat.coe_toNat hfin
-  · rw [← hc]; exact le_self_add
-
 noncomputable def vertexRank {ϖ : R} (hϖ : Irreducible ϖ) : Vertex R K → ℕ :=
   Quotient.lift (fun L : FullLattice R K => rank hϖ L.1 L.2)
     (fun L L' h => rank_eq_of_homothetic hϖ L.2 L'.2 h)
-
-theorem vertexRank_mk {ϖ : R} (hϖ : Irreducible ϖ) (L : Submodule R (Fin 2 → K)) (hL : IsFullLattice L) :
-    vertexRank hϖ (Vertex.mk R K L hL) = rank hϖ L hL := rfl
 
 theorem vertexParity_eq_rank {ϖ : R} (hϖ : Irreducible ϖ) (L : Submodule R (Fin 2 → K)) (hL : IsFullLattice L) :
     vertexParity hϖ (Vertex.mk R K L hL) = (rank hϖ L hL : ZMod 2) := by

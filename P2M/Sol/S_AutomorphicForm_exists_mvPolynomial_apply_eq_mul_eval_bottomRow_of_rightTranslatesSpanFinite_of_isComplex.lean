@@ -150,11 +150,6 @@ theorem diagGL_inv_apply_10 (u : Lˣ) :
     (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := rfl
 theorem diagGL_inv_apply_11 (u : Lˣ) :
     (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 = 1 := rfl
-theorem diagGL_inv_apply_00 (u : Lˣ) :
-    (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 = ((u⁻¹ : Lˣ) : L) := rfl
-theorem diagGL_inv_apply_01 (u : Lˣ) :
-    (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 1 = 0 := rfl
-
 theorem diagGL_mem_borelSubgroup (u : Lˣ) : diagGL u ∈ borelSubgroup L := rfl
 
 theorem det_diagGL (u : Lˣ) : ((diagGL u : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L).det = u := by
@@ -198,9 +193,6 @@ end Diag
 section Main
 
 variable {F : Type} [Field F] {w : InfinitePlace F}
-
-def polyGen : Set (Matrix (Fin 2) (Fin 2) ℂ → ℂ) :=
-  {F : Matrix (Fin 2) (Fin 2) ℂ → ℂ | ∃ l : List (Matrix (Fin 2) (Fin 2) ℂ →L[ℝ] ℂ), F = fun m => (l.map (fun φ => φ m)).prod}
 
 theorem main (hw : w.IsComplex)
     (η₁ η₂ : (w.Completion)ˣ →* ℂˣ)

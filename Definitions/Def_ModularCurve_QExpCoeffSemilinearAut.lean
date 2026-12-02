@@ -118,10 +118,6 @@ theorem coe_qExpCoeffSemilinearAut_smul (τ : K ≃+* K) (x : qExpFunctionFieldC
     ((qExpCoeffSemilinearAut Γ τ • x : qExpFunctionFieldC K Γ) : LaurentSeries K)
       = coeffMap (τ : K →+* K) (x : LaurentSeries K) := rfl
 
-theorem coeff_qExpCoeffSemilinearAut_smul (τ : K ≃+* K) (x : qExpFunctionFieldC K Γ) (n : ℤ) :
-    ((qExpCoeffSemilinearAut Γ τ • x : qExpFunctionFieldC K Γ) : LaurentSeries K).coeff n
-      = τ ((x : LaurentSeries K).coeff n) := rfl
-
 theorem qExpCoeffSemilinearAut_smul_eq_self_of_coe_eq_intSeriesC_div (τ : K ≃+* K)
     (x : qExpFunctionFieldC K Γ) (pf pg : PowerSeries ℤ)
     (hx : (x : LaurentSeries K) = intSeriesC K pf / intSeriesC K pg) :
@@ -145,38 +141,6 @@ def qExpCoeffSemilinearAutHom : (K ≃+* K) →* SemilinearAut K (qExpFunctionFi
 @[simp]
 theorem qExpCoeffSemilinearAutHom_apply (τ : K ≃+* K) :
     qExpCoeffSemilinearAutHom Γ τ = qExpCoeffSemilinearAut Γ τ := rfl
-
-theorem eq_qExpCoeffSemilinearAut_smul_of_coeff_eq (τ : K ≃+* K)
-    (g : SemilinearAut K (qExpFunctionFieldC K Γ))
-    (hg : ∀ (x : qExpFunctionFieldC K Γ) (n : ℤ),
-      ((g • x : qExpFunctionFieldC K Γ) : LaurentSeries K).coeff n = τ ((x : LaurentSeries K).coeff n))
-    (x : qExpFunctionFieldC K Γ) :
-    g • x = qExpCoeffSemilinearAut Γ τ • x :=
-  Subtype.ext (HahnSeries.ext (funext fun n => by rw [hg, coeff_qExpCoeffSemilinearAut_smul]))
-
-theorem baseAut_eq_of_coeff_eq (τ : K ≃+* K) (g : SemilinearAut K (qExpFunctionFieldC K Γ))
-    (hg : ∀ (x : qExpFunctionFieldC K Γ) (n : ℤ),
-      ((g • x : qExpFunctionFieldC K Γ) : LaurentSeries K).coeff n = τ ((x : LaurentSeries K).coeff n))
-    (a : K) : SemilinearAut.baseAut g a = τ a := by
-  have hcoe : ∀ b : K,
-      ((algebraMap K (qExpFunctionFieldC K Γ) b : qExpFunctionFieldC K Γ) : LaurentSeries K).coeff 0
-        = b := fun b => by
-    have e : ((algebraMap K (qExpFunctionFieldC K Γ) b : qExpFunctionFieldC K Γ) : LaurentSeries K)
-        = algebraMap K (LaurentSeries K) b :=
-      IntermediateField.coe_algebraMap_apply (qExpFunctionFieldC K Γ) b
-    rw [e, algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_same]
-  have h₁ := hg (algebraMap K (qExpFunctionFieldC K Γ) a) 0
-  rw [SemilinearAut.smul_algebraMap, hcoe, hcoe] at h₁
-  exact h₁
-
-theorem eq_qExpCoeffSemilinearAut_of_coeff_eq (τ : K ≃+* K)
-    (g : SemilinearAut K (qExpFunctionFieldC K Γ))
-    (hg : ∀ (x : qExpFunctionFieldC K Γ) (n : ℤ),
-      ((g • x : qExpFunctionFieldC K Γ) : LaurentSeries K).coeff n = τ ((x : LaurentSeries K).coeff n)) :
-    g = qExpCoeffSemilinearAut Γ τ :=
-  Subtype.ext (Prod.ext
-    (RingEquiv.ext fun x => eq_qExpCoeffSemilinearAut_smul_of_coeff_eq Γ τ g hg x)
-    (RingEquiv.ext fun a => baseAut_eq_of_coeff_eq Γ τ g hg a))
 
 end CoeffAut
 
@@ -212,21 +176,6 @@ theorem qExpArithFrobC_smul_eq_self_of_coe_eq_intSeriesC_div (x : qExpFunctionFi
     qExpArithFrobC p K Γ • x = x :=
   qExpCoeffSemilinearAut_smul_eq_self_of_coe_eq_intSeriesC_div Γ _ x pf pg hx
 
-theorem eq_qExpArithFrobC_smul_of_coeff_eq (g : SemilinearAut K (qExpFunctionFieldC K Γ))
-    (hg : ∀ (x : qExpFunctionFieldC K Γ) (n : ℤ),
-      ((g • x : qExpFunctionFieldC K Γ) : LaurentSeries K).coeff n = ((x : LaurentSeries K).coeff n) ^ p)
-    (x : qExpFunctionFieldC K Γ) :
-    g • x = qExpArithFrobC p K Γ • x :=
-  eq_qExpCoeffSemilinearAut_smul_of_coeff_eq Γ _ g
-    (fun y n => by rw [hg]; exact (frobeniusEquiv_apply K p _).symm) x
-
-theorem eq_qExpArithFrobC_of_coeff_eq (g : SemilinearAut K (qExpFunctionFieldC K Γ))
-    (hg : ∀ (x : qExpFunctionFieldC K Γ) (n : ℤ),
-      ((g • x : qExpFunctionFieldC K Γ) : LaurentSeries K).coeff n = ((x : LaurentSeries K).coeff n) ^ p) :
-    g = qExpArithFrobC p K Γ :=
-  eq_qExpCoeffSemilinearAut_of_coeff_eq Γ _ g
-    (fun y n => by rw [hg]; exact (frobeniusEquiv_apply K p _).symm)
-
 end Frobenius
 
 section LevelCarriers
@@ -236,16 +185,10 @@ variable (p : ℕ) (K : Type*) [Field K] [Fact p.Prime] [CharP K p] [PerfectFiel
 def x1ArithFrobC : SemilinearAut K (x1FunctionFieldC K M) :=
   qExpArithFrobC p K (Gamma1 M)
 
-theorem x1ArithFrobC_eq : x1ArithFrobC p K M = qExpArithFrobC p K (Gamma1 M) := rfl
-
 @[simp]
 theorem baseAut_x1ArithFrobC_apply (a : K) :
     SemilinearAut.baseAut (x1ArithFrobC p K M) a = a ^ p :=
   baseAut_qExpArithFrobC_apply p K _ a
-
-theorem coe_x1ArithFrobC_smul (x : x1FunctionFieldC K M) :
-    ((x1ArithFrobC p K M • x : x1FunctionFieldC K M) : LaurentSeries K)
-      = coeffMap (frobenius K p) (x : LaurentSeries K) := rfl
 
 theorem coeff_x1ArithFrobC_smul (x : x1FunctionFieldC K M) (n : ℤ) :
     ((x1ArithFrobC p K M • x : x1FunctionFieldC K M) : LaurentSeries K).coeff n
@@ -255,23 +198,10 @@ theorem coeff_x1ArithFrobC_smul (x : x1FunctionFieldC K M) (n : ℤ) :
 def x1x0ArithFrobC (t : ℕ) : SemilinearAut K (x1x0FunctionFieldC K M t) :=
   qExpArithFrobC p K (Gamma1 M ⊓ Gamma0 t)
 
-theorem x1x0ArithFrobC_eq (t : ℕ) :
-    x1x0ArithFrobC p K M t =
-      qExpArithFrobC p K (Gamma1 M ⊓ Gamma0 t) := rfl
-
 @[simp]
 theorem baseAut_x1x0ArithFrobC_apply (t : ℕ) (a : K) :
     SemilinearAut.baseAut (x1x0ArithFrobC p K M t) a = a ^ p :=
   baseAut_qExpArithFrobC_apply p K _ a
-
-theorem coe_x1x0ArithFrobC_smul (t : ℕ) (x : x1x0FunctionFieldC K M t) :
-    ((x1x0ArithFrobC p K M t • x : x1x0FunctionFieldC K M t) : LaurentSeries K)
-      = coeffMap (frobenius K p) (x : LaurentSeries K) := rfl
-
-theorem coeff_x1x0ArithFrobC_smul (t : ℕ) (x : x1x0FunctionFieldC K M t) (n : ℤ) :
-    ((x1x0ArithFrobC p K M t • x : x1x0FunctionFieldC K M t) : LaurentSeries K).coeff n
-      = ((x : LaurentSeries K).coeff n) ^ p :=
-  coeff_qExpArithFrobC_smul p K _ x n
 
 end LevelCarriers
 

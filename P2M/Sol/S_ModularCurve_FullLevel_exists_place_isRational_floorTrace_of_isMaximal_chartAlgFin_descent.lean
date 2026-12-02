@@ -69,92 +69,6 @@ theorem mem_maximalIdeal_iff_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B
     (e : A ≃+* B) (a : A) : e a ∈ maximalIdeal B ↔ a ∈ maximalIdeal A := by
   simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_of_ringEquiv]
 
-theorem eval_map_symm {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) (f : B[X]) (b : A) :
-    e ((f.map e.symm.toRingHom).eval b) = f.eval (e b) := by
-  rw [Polynomial.eval_map]
-  change e.toRingHom (eval₂ e.symm.toRingHom b f) = _
-  rw [Polynomial.hom_eval₂, RingEquiv.toRingHom_comp_symm_toRingHom, eval₂_eq_eval_map, Polynomial.map_id]
-  rfl
-
-theorem henselianLocalRing_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
-    [HenselianLocalRing A] (e : A ≃+* B) : HenselianLocalRing B where
-  is_henselian := by
-    intro f hf a₀ h₁ h₂
-    set g : A[X] := f.map e.symm.toRingHom with hg_def
-    have hg : g.Monic := hf.map _
-    have hb₀ : e (e.symm a₀) = a₀ := e.apply_symm_apply a₀
-    have h₁' : g.eval (e.symm a₀) ∈ maximalIdeal A := by
-      rw [← mem_maximalIdeal_iff_of_ringEquiv e, eval_map_symm, hb₀]; exact h₁
-    have h₂' : IsUnit (g.derivative.eval (e.symm a₀)) := by
-      rw [← isUnit_iff_of_ringEquiv e, hg_def, derivative_map, eval_map_symm, hb₀]; exact h₂
-    obtain ⟨b, hb, hb'⟩ := HenselianLocalRing.is_henselian g hg (e.symm a₀) h₁' h₂'
-    refine ⟨e b, ?_, ?_⟩
-    · have := congrArg e hb.eq_zero
-      rw [eval_map_symm, map_zero] at this
-      exact this
-    · have := (mem_maximalIdeal_iff_of_ringEquiv e _).mpr hb'
-      rwa [map_sub, hb₀] at this
-
-theorem isDiscreteValuationRing_of_ringEquiv {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
-    [IsDiscreteValuationRing A] (e : A ≃+* B) : IsDiscreteValuationRing B := by
-  haveI : IsPrincipalIdealRing B := IsPrincipalIdealRing.of_surjective e.toRingHom e.surjective
-  haveI : IsLocalRing B := IsLocalRing.of_surjective' e.toRingHom e.surjective
-  refine { not_a_field' := ?_ }
-  intro h
-  apply IsDiscreteValuationRing.not_a_field A
-  rw [eq_bot_iff] at h ⊢
-  intro a ha
-  have := h ((mem_maximalIdeal_iff_of_ringEquiv e a).mpr ha)
-  rw [Ideal.mem_bot] at this ⊢
-  exact e.injective (this.trans (map_zero e).symm)
-
-theorem maximalIdeal_eq_span_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
-    (e : A ≃+* B) (ϖ : A) (h : maximalIdeal A = Ideal.span {ϖ}) : maximalIdeal B = Ideal.span {e ϖ} := by
-  apply le_antisymm
-  · intro b hb
-    have : e.symm b ∈ maximalIdeal A := by
-      rw [← mem_maximalIdeal_iff_of_ringEquiv e, e.apply_symm_apply]; exact hb
-    rw [h, Ideal.mem_span_singleton] at this
-    obtain ⟨c, hc⟩ := this
-    rw [Ideal.mem_span_singleton]
-    refine ⟨e c, ?_⟩
-    rw [← map_mul, ← hc, e.apply_symm_apply]
-  · rw [Ideal.span_le, Set.singleton_subset_iff]
-    exact (mem_maximalIdeal_iff_of_ringEquiv e ϖ).mpr (h ▸ Ideal.mem_span_singleton_self ϖ)
-
-theorem exists_isPrimitiveRoot_of_isUnit_of_residueField
-    {A : Type*} [CommRing A] [IsLocalRing A] [HenselianLocalRing A]
-    (n : ℕ) (hn : 0 < n) (hnA : IsUnit (n : A))
-    (hk : ∃ ζ₀ : ResidueField A, IsPrimitiveRoot ζ₀ n) :
-    ∃ ζ : A, IsPrimitiveRoot ζ n ∧ ∃ ζ₀ : ResidueField A, IsPrimitiveRoot ζ₀ n ∧ residue A ζ = ζ₀ := by
-  obtain ⟨ζ₀, hζ₀⟩ := hk
-  obtain ⟨a₀, ha₀⟩ := Ideal.Quotient.mk_surjective ζ₀
-  have ha₀' : residue A a₀ = ζ₀ := ha₀
-
-  have hmonic : (X ^ n - 1 : A[X]).Monic := monic_X_pow_sub_C (1 : A) hn.ne'
-  have heval : (X ^ n - 1 : A[X]).eval a₀ ∈ maximalIdeal A := by
-    rw [← residue_eq_zero_iff]
-    simp only [eval_sub, eval_pow, eval_X, eval_one, map_sub, map_pow, map_one, ha₀', hζ₀.pow_eq_one, sub_self]
-  have hderiv : IsUnit ((X ^ n - 1 : A[X]).derivative.eval a₀) := by
-    have : (X ^ n - 1 : A[X]).derivative.eval a₀ = (n : A) * a₀ ^ (n - 1) := by
-      simp [derivative_X_pow]
-    rw [this]
-    refine hnA.mul (IsUnit.pow _ ?_)
-    rw [← residue_ne_zero_iff_isUnit, ha₀']
-    exact hζ₀.ne_zero hn.ne'
-  obtain ⟨ζ, hroot, hζa⟩ := HenselianLocalRing.is_henselian (X ^ n - 1) hmonic a₀ heval hderiv
-  have hres : residue A ζ = ζ₀ := by
-    rw [← ha₀', ← sub_eq_zero, ← map_sub, residue_eq_zero_iff]
-    exact hζa
-  have hpow : ζ ^ n = 1 := by
-    have := hroot
-    simp only [IsRoot, eval_sub, eval_pow, eval_X, eval_one, sub_eq_zero] at this
-    exact this
-  refine ⟨ζ, IsPrimitiveRoot.mk_of_lt ζ hn hpow ?_, ζ₀, hζ₀, hres⟩
-  intro l hl0 hln hl
-  apply hζ₀.pow_ne_one_of_pos_of_lt hl0.ne' hln
-  rw [← hres, ← map_pow, hl, map_one]
-
 end E150I
 
 namespace E148LC
@@ -169,27 +83,6 @@ namespace T2Aux
 section CompositeValuation
 
 variable {K F : Type} [Field K] [Field F] [Algebra K F]
-
-theorem inv_mem_of_isUnit {O : ValuationSubring F} {f : F} (hf : f ∈ O) (hu : IsUnit (⟨f, hf⟩ : ↥O)) : f⁻¹ ∈ O := by
-  obtain ⟨u, hu⟩ := hu
-  have h1 : ((u⁻¹ : (↥O)ˣ) : ↥O).1 * f = 1 := by
-    have h := congrArg Subtype.val (u.inv_mul)
-    rw [hu] at h
-    exact h
-  have h2 : ((u⁻¹ : (↥O)ˣ) : ↥O).1 = f⁻¹ := eq_inv_of_mul_eq_one_left h1
-  exact h2 ▸ ((u⁻¹ : (↥O)ˣ) : ↥O).2
-
-theorem mem_maximalIdeal_inv_of_not_mem {O : ValuationSubring F} {f : F} (hf : f ∉ O) :
-    ∃ hfi : f⁻¹ ∈ O, (⟨f⁻¹, hfi⟩ : ↥O) ∈ maximalIdeal ↥O := by
-  have hfi : f⁻¹ ∈ O := (O.mem_or_inv_mem f).resolve_left hf
-  refine ⟨hfi, ?_⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  exact hf (inv_inv f ▸ inv_mem_of_isUnit hfi hu)
-
-theorem ne_zero_of_isUnit_mk {O : ValuationSubring F} {f : F} (hf : f ∈ O) (hu : IsUnit (⟨f, hf⟩ : ↥O)) : f ≠ 0 := by
-  rintro rfl
-  exact not_isUnit_zero ((show (⟨(0 : F), hf⟩ : ↥O) = 0 from rfl) ▸ hu)
 
 noncomputable def resEquiv (P : Place K F) (hP : P.IsRational) : K ≃+* P.ResidueField :=
   RingEquiv.ofBijective (algebraMap K P.ResidueField) ⟨P.algebraMap_residueField_injective, hP⟩
@@ -217,18 +110,6 @@ theorem ev_eq_zero_iff (P : Place K F) (hP : P.IsRational) (f : ↥P.toValuation
   rw [← IsLocalRing.residue_eq_zero_iff]
   change (resEquiv P hP).symm _ = 0 ↔ _
   rw [map_eq_zero_iff _ (resEquiv P hP).symm.injective]
-
-theorem evalAt_mul (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f * g) = P.evalAt f * P.evalAt g := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f * g) (mul_mem hf hg), ← map_mul]; rfl
-
-theorem evalAt_add (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f + g) = P.evalAt f + P.evalAt g := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f + g) (add_mem hf hg), ← map_add]; rfl
-
-theorem evalAt_neg (P : Place K F) (hP : P.IsRational) {f : F} (hf : f ∈ P.toValuationSubring) :
-    P.evalAt (-f) = -P.evalAt f := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP (-f) (neg_mem hf), ← map_neg]; rfl
 
 theorem evalAt_sub (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
     P.evalAt (f - g) = P.evalAt f - P.evalAt g := by

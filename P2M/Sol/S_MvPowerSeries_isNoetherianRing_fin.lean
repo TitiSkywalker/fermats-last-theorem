@@ -268,12 +268,6 @@ namespace PowerSeries
 
 variable {R : Type u} [CommRing R]
 
-lemma isSMulRegular_X : IsSMulRegular R⟦X⟧ (X : R⟦X⟧) := by
-  intro f g h
-  simp only [smul_eq_mul] at h
-  ext n
-  simpa only [coeff_succ_X_mul] using congrArg (coeff (n + 1)) h
-
 lemma ker_constantCoeff : RingHom.ker (constantCoeff (R := R)) = Ideal.span {(X : R⟦X⟧)} := by
   ext f
   rw [RingHom.mem_ker, Ideal.mem_span_singleton, X_dvd_iff]
@@ -288,27 +282,9 @@ lemma quotSpanXEquiv_mk (f : R⟦X⟧) :
   simp only [quotSpanXEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq]
   rfl
 
-lemma smul_top_eq_span_X :
-    (X : R⟦X⟧) • (⊤ : Ideal R⟦X⟧) = Ideal.span {(X : R⟦X⟧)} := by
-  rw [← Submodule.ideal_span_singleton_smul]
-  simp
-
 section IsLocalRing
 
 variable [IsLocalRing R]
-
-lemma mem_maximalIdeal_iff {f : R⟦X⟧} :
-    f ∈ maximalIdeal R⟦X⟧ ↔ constantCoeff f ∈ maximalIdeal R := by
-  rw [IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-    mem_nonunits_iff, isUnit_iff_constantCoeff]
-
-lemma X_mem_maximalIdeal : (X : R⟦X⟧) ∈ maximalIdeal R⟦X⟧ := by
-  rw [mem_maximalIdeal_iff, constantCoeff_X]
-  exact zero_mem _
-
-lemma C_mem_maximalIdeal {r : R} (hr : r ∈ maximalIdeal R) :
-    (C r : R⟦X⟧) ∈ maximalIdeal R⟦X⟧ := by
-  rwa [mem_maximalIdeal_iff, constantCoeff_C]
 
 end IsLocalRing
 p2m_reactivate "P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV.MvPowerSeries P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV"
@@ -316,69 +292,14 @@ p2m_reactivate "P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV.MvPowerSeries P2M
 section KrullDim
 variable (R) [IsNoetherianRing R] [IsLocalRing R]
 
-lemma ringKrullDim_powerSeries : ringKrullDim R⟦X⟧ = ringKrullDim R + 1 := by
-  have h := ringKrullDim_quotient_span_singleton_succ_eq_ringKrullDim
-    (R := R⟦X⟧) (x := X) isSMulRegular_X X_mem_maximalIdeal
-  rw [ringKrullDim_eq_of_ringEquiv (quotSpanXEquiv (R := R))] at h
-  exact h.symm
-
 end KrullDim
 p2m_reactivate "P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV.MvPowerSeries P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV"
 
 section MaximalIdealSpan
 variable [IsLocalRing R]
 
-theorem maximalIdeal_eq_span_image_union_X {S : Set R} (hS : maximalIdeal R = Ideal.span S) :
-    maximalIdeal R⟦X⟧ = Ideal.span ((C : R →+* R⟦X⟧) '' S ∪ {(X : R⟦X⟧)}) := by
-  apply le_antisymm
-  ·
-    intro f hf
-    have hc : constantCoeff f ∈ maximalIdeal R := mem_maximalIdeal_iff.mp hf
-
-    have h2 : C (constantCoeff f) ∈
-        Ideal.span ((C : R →+* R⟦X⟧) '' S ∪ {(X : R⟦X⟧)}) := by
-      refine Ideal.span_mono Set.subset_union_left ?_
-      rw [← Ideal.map_span]
-      exact Ideal.mem_map_of_mem _ (hS ▸ hc)
-
-    have h1 : f - C (constantCoeff f) ∈
-        Ideal.span ((C : R →+* R⟦X⟧) '' S ∪ {(X : R⟦X⟧)}) := by
-      refine Ideal.span_mono Set.subset_union_right ?_
-      rw [← ker_constantCoeff, RingHom.mem_ker, map_sub, constantCoeff_C, sub_self]
-    have heq : f = C (constantCoeff f) + (f - C (constantCoeff f)) := by ring
-    rw [heq]
-    exact add_mem h2 h1
-  ·
-    rw [Ideal.span_le]
-    rintro g (⟨r, hr, rfl⟩ | rfl)
-    · exact C_mem_maximalIdeal (by rw [hS]; exact Ideal.subset_span hr)
-    · exact X_mem_maximalIdeal
-
-theorem spanFinrank_maximalIdeal_le_succ [IsNoetherianRing R] :
-    (maximalIdeal R⟦X⟧).spanFinrank ≤ (maximalIdeal R).spanFinrank + 1 := by
-
-  obtain ⟨s, hcard, hspan⟩ := Submodule.FG.exists_span_finset_card_eq_spanFinrank
-    (IsNoetherian.noetherian (maximalIdeal R))
-  have hS : maximalIdeal R = Ideal.span (s : Set R) := by
-    rw [← Ideal.submodule_span_eq, hspan]
-  rw [maximalIdeal_eq_span_image_union_X hS, ← Ideal.submodule_span_eq]
-  refine le_trans (Submodule.spanFinrank_span_le_ncard_of_finite
-    ((s.finite_toSet.image _).union (Set.finite_singleton _))) ?_
-  refine le_trans (Set.ncard_union_le _ _) ?_
-  rw [Set.ncard_singleton]
-  have h1 : ((C : R →+* R⟦X⟧) '' (s : Set R)).ncard ≤ (s : Set R).ncard :=
-    Set.ncard_image_le s.finite_toSet
-  rw [Set.ncard_coe_finset] at h1
-  omega
-
 end MaximalIdealSpan
 p2m_reactivate "P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV.MvPowerSeries P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV"
-
-theorem isRegularLocalRing_powerSeries (R : Type u) [CommRing R] [IsRegularLocalRing R] :
-    IsRegularLocalRing R⟦X⟧ := by
-  apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
-  rw [ringKrullDim_powerSeries R, ← IsRegularLocalRing.spanFinrank_maximalIdeal (R := R)]
-  exact_mod_cast spanFinrank_maximalIdeal_le_succ (R := R)
 
 end PowerSeries
 p2m_reactivate "P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV.MvPowerSeries P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2MV P2MW.S_MvPowerSeries_isNoetherianRing_fin.W2PS.PowerSeries"

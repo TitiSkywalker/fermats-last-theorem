@@ -106,13 +106,6 @@ omit [IsAffine C] [Mono lev] in
 @[scoped simp] theorem push_val_val (x : CP f lev T φ) : (push lev φ h x).1.1 = Spec.map (CommRingCat.ofHom h) ≫ x.1.1 :=
   rfl
 
-omit [Mono lev] in
-theorem push_ofHP (χ : HP f lev T φ) :
-    push lev φ h (ofHP lev χ) = ofHP lev ⟨χ.1 ≫ CommRingCat.ofHom h, by rw [← Category.assoc, χ.2]; rfl⟩ := by
-  apply Subtype.ext; apply Subtype.ext
-  rw [push_val_val, ofHP_val_val, ofHP_val_val, Spec.map_comp]
-  simp only [Category.assoc]
-
 end Points
 
 section Standard

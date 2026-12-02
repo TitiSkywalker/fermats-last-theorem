@@ -255,11 +255,6 @@ theorem two_ne_zero_k (hq : 5 ≤ q) [Fact q.Prime] : (2 : k) ≠ 0 := by
   rw [show (2 : k) = ((2 : ℕ) : k) by norm_cast, Ne, CharP.cast_eq_zero_iff k q]
   intro hd; have := Nat.le_of_dvd (by norm_num) hd; omega
 
-omit [Fact q.Prime] in
-theorem three_ne_zero_k (hq : 5 ≤ q) [Fact q.Prime] : (3 : k) ≠ 0 := by
-  rw [show (3 : k) = ((3 : ℕ) : k) by norm_cast, Ne, CharP.cast_eq_zero_iff k q]
-  intro hd; have := Nat.le_of_dvd (by norm_num) hd; omega
-
 theorem exists_lift_of_two_pow_mul_eq (red : A →+* k) (K : IntermediateField ℚ Qb) (hq : 5 ≤ q)
     (n : ℕ) (m : ℤ) (l : k) (h : (2 : k) ^ n * l = m) :
     ∃ y : ↥(coeffSubring A K), redRestrict red K y = l := by

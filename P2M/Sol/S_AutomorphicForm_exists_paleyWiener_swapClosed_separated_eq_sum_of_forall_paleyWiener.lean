@@ -52,12 +52,6 @@ theorem nPC_add (a b : ℝ) : normPowChar F (a + b) = normPowChar F a * normPowC
   rw [MonoidHom.mul_apply, Units.val_mul, nPC_coe, nPC_coe, nPC_coe, Complex.ofReal_add, mul_add,
     Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (ideleNorm_pos x).ne')]
 
-theorem nPC_neg (a : ℝ) : normPowChar F (-a) = (normPowChar F a)⁻¹ := by
-  refine MonoidHom.ext fun x => ?_
-  rw [MonoidHom.inv_apply]
-  apply Units.ext
-  rw [Units.val_inv_eq_inv_val, nPC_coe, nPC_coe, Complex.ofReal_neg, mul_neg, Complex.cpow_neg]
-
 theorem nPC_half_mul_half (τ : ℝ) : normPowChar F (τ / 2) * normPowChar F (τ / 2) = normPowChar F τ := by
   rw [← nPC_add, add_halves]
 

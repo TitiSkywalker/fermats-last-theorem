@@ -542,9 +542,6 @@ private theorem ne_zero_of_transcendental {g : F} (hg : Transcendental ℂ g) : 
 theorem sub_ne_zero (htr : Transcendental ℂ x) (b : ℂ) : x - algebraMap ℂ F b ≠ 0 :=
   fun h => htr (sub_eq_zero.mp h ▸ isAlgebraic_algebraMap b)
 
-theorem inv_ne_zero (htr : Transcendental ℂ x) : x⁻¹ ≠ 0 :=
-  _root_.inv_ne_zero (ne_zero_of_transcendental htr)
-
 theorem sub_mem_of_mem_fib {w : Place ℂ F} {b : ℂ} (hw : w ∈ fib x b) :
     x - algebraMap ℂ F b ∈ w.toValuationSubring :=
   sub_mem ((mem_fib_iff x).mp hw).1 (w.algebraMap_mem' b)
@@ -1951,8 +1948,6 @@ def IdxV : Type _ := {v : Place ℂ F // v ∈ A.VertSet}
 noncomputable scoped instance : Fintype A.IdxV := A.vertSet_finite.fintype
 
 noncomputable scoped instance : DecidableEq A.IdxV := Classical.decEq _
-
-def vert : A.IdxV → Place ℂ F := Subtype.val
 
 end AssemblyData
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_pairedCellFamily.CurveCellFamily.AssemblyData P2MW.S_AlgebraicCurve_exists_pairedCellFamily.CurveCellFamily"

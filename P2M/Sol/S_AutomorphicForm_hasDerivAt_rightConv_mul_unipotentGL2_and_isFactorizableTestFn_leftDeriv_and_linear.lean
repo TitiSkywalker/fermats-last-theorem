@@ -145,8 +145,6 @@ def NL (v : MS K) : Ent K →L[ℝ] Ent K :=
       map_add' := fun m m' => by funext i j; simp only [N, Pi.add_apply]; split_ifs <;> simp [mul_add]
       map_smul' := fun c m => by funext i j; simp only [N, Pi.smul_apply, RingHom.id_apply]; split_ifs <;> simp }
 
-theorem NL_apply (v : MS K) (m : Ent K) : NL K v m = N K v m := rfl
-
 theorem archEntries_unipotent_mul (s : MS K) (z : GL (Fin 2) (InfiniteAdeleRing K)) :
     archEntries K (unipotentGL2 ((eA K).symm s) * z) = archEntries K z + N K s (archEntries K z) := by
   funext i j

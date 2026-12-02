@@ -542,26 +542,6 @@ theorem zchart_transport {T T' : Type u} [CommRing T] [CommRing T'] (W : Weierst
     exact this
   exact ⟨χ', hsec', hx, hy⟩
 
-theorem isSectionThrough_of_sq {T T' : Type u} [CommRing T] [CommRing T'] (W : WeierstrassCurve.Projective T)
-    (f : T →+* T')
-    (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (W.map f))
-    (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (W.map f)) ≤
-      (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ)
-    (hcoef : IsCoefficientHom W f φ)
-    {W' : WeierstrassCurve.Projective T'} (hc : W' = W.map f)
-    (S : Section W) (x y : T) (hS : IsSectionThrough S x y) (S' : Section W')
-    (hsq : S'.1 ≫ eqToHom (congrArg projModelCR hc) ≫ Proj.map φ hφ = Spec.map (CommRingCat.ofHom f) ≫ S.1) :
-    IsSectionThrough S' (f x) (f y) := by
-  subst hc
-  rw [eqToHom_refl, Category.id_comp] at hsq
-  obtain ⟨χ, hsec, hx, hy⟩ := hS
-  obtain ⟨χ', hsec', hx', hy'⟩ := zchart_transport W f φ hφ hcoef S.1 χ hsec S'.1 hsq
-  refine ⟨χ', hsec', ?_, ?_⟩
-  · show χ' (xOverZ (W.map f)) = f x
-    rw [hx', ← hx]; rfl
-  · show χ' (yOverZ (W.map f)) = f y
-    rw [hy', ← hy]; rfl
-
 end C3Z
 
 namespace WeierstrassCurve

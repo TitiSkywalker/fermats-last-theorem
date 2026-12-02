@@ -24,119 +24,18 @@ section inj
 variable {B : Type u} [CommRing B] {ι' : Type*} {C : ι' → Type u} [∀ a, CommRing (C a)]
   (g : ∀ a, B →+* C a)
 
-def JointlyInjective : Prop := ∀ x y : B, (∀ a, g a x = g a y) → x = y
-
 variable {g}
-
-theorem JointlyInjective.mvPowerSeries_eq {σ : Type*} (hg : JointlyInjective g) {F G : MvPowerSeries σ B}
-    (h : ∀ a, MvPowerSeries.map (g a) F = MvPowerSeries.map (g a) G) : F = G := by
-  ext d
-  exact hg _ _ (fun a => by simpa only [coeff_map] using congrArg (coeff d) (h a))
-
-theorem JointlyInjective.series_eq (hg : JointlyInjective g) {φ ψ : Series B}
-    (h : ∀ a, φ.map (g a) = ψ.map (g a)) : φ = ψ :=
-  funext fun i => hg.mvPowerSeries_eq (fun a => congrFun (h a) i)
 
 end inj
 
 section lawmap
 variable {B B' : Type u} [CommRing B] [CommRing B']
 
-theorem map_law_lhs (f : B →+* B') (F : MvFormalGroup 2 B) (φ : Series B) (i : Fin 2) :
-    MvPowerSeries.map f (subst F.toPowerSeries (φ i)) = subst (F.map f).toPowerSeries ((φ.map f) i) := by
-  rw [map_subst F.hasSubst_toPowerSeries]
-  rfl
-
-theorem map_law_rhs (f : B →+* B') (G : MvFormalGroup 2 B) (φ : Series B) (hφ : ∀ i, constantCoeff (φ i) = 0)
-    (i : Fin 2) :
-    MvPowerSeries.map f (subst
-      (Sum.elim
-        (fun j => subst
-          (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (φ j))
-        fun j => subst
-          (fun l => (MvPowerSeries.X (Sum.inr l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (φ j))
-      (G.toPowerSeries i)) =
-    subst
-      (Sum.elim
-        (fun j => subst
-          (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B')) ((φ.map f) j))
-        fun j => subst
-          (fun l => (MvPowerSeries.X (Sum.inr l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B')) ((φ.map f) j))
-      ((G.map f).toPowerSeries i) := by
-  have hXl : ∀ l : Fin 2, constantCoeff
-      ((MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) = 0 :=
-    fun l => constantCoeff_X _
-  have hXr : ∀ l : Fin 2, constantCoeff
-      ((MvPowerSeries.X (Sum.inr l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) = 0 :=
-    fun l => constantCoeff_X _
-  have hA : HasSubst (Sum.elim
-      (fun j => subst
-        (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (φ j))
-      fun j => subst
-        (fun l => (MvPowerSeries.X (Sum.inr l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (φ j)) := by
-    apply hasSubst_of_constantCoeff_zero
-    rintro (j | j)
-    · exact constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero hXl) hXl (hφ j)
-    · exact constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero hXr) hXr (hφ j)
-  rw [map_subst hA]
-  have hAmap : (fun s => MvPowerSeries.map f (Sum.elim
-      (fun j => subst
-        (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (φ j))
-      (fun j => subst
-        (fun l => (MvPowerSeries.X (Sum.inr l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (φ j)) s))
-      = Sum.elim
-        (fun j => subst
-          (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B'))
-            (MvPowerSeries.map f (φ j)))
-        (fun j => subst
-          (fun l => (MvPowerSeries.X (Sum.inr l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B'))
-            (MvPowerSeries.map f (φ j))) := by
-    funext s
-    rcases s with j | j
-    · show MvPowerSeries.map f (subst _ (φ j)) = _
-      rw [map_subst (hasSubst_of_constantCoeff_zero hXl)]
-      simp only [MvPowerSeries.map_X, Sum.elim_inl]
-    · show MvPowerSeries.map f (subst _ (φ j)) = _
-      rw [map_subst (hasSubst_of_constantCoeff_zero hXr)]
-      simp only [MvPowerSeries.map_X, Sum.elim_inr]
-  rw [hAmap]
-  rfl
-
 end lawmap
 
 section descend
 variable {B : Type u} [CommRing B] {ι' : Type*} {C : ι' → Type u} [∀ a, CommRing (C a)]
   {g : ∀ a, B →+* C a}
-
-theorem isLawHom_of_forall_map (hg : JointlyInjective g) (F G : MvFormalGroup 2 B) (φ : Series B)
-    (h : ∀ a, IsLawHom (F.map (g a)) (G.map (g a)) (φ.map (g a))) :
-    IsLawHom F G φ := by
-  have hφ : ∀ i, constantCoeff (φ i) = 0 := by
-    intro i
-    apply hg
-    intro a
-    have := (h a).1 i
-    rw [map_zero]
-    rwa [Series.map, constantCoeff_map] at this
-  refine ⟨hφ, fun i => ?_⟩
-  apply hg.mvPowerSeries_eq
-  intro a
-  rw [map_law_lhs, map_law_rhs _ _ _ hφ]
-  exact (h a).2 i
-
-theorem isODHom_of_forall_map (hg : JointlyInjective g) (X Y : FormalODModule p B) (φ : Series B)
-    (h : ∀ a, IsODHom (X.map (g a)) (Y.map (g a)) (φ.map (g a))) : IsODHom X Y φ := by
-  have hlaw : IsLawHom X.F Y.F φ := isLawHom_of_forall_map hg X.F Y.F φ (fun a => (h a).1)
-  have hφ := hlaw.1
-  refine ⟨hlaw, fun a' => ?_, ?_⟩
-  · apply hg.series_eq
-    intro a
-    rw [Series.map_comp _ _ _ (X.isLawHom_act a').1, Series.map_comp _ _ _ hφ]
-    exact (h a).2.1 a'
-  · apply hg.series_eq
-    intro a
-    rw [Series.map_comp _ _ _ X.isLawHom_varpi.1, Series.map_comp _ _ _ hφ]
-    exact (h a).2.2
 
 end descend
 
@@ -170,23 +69,6 @@ theorem Xbar_map (f : B →+* B') (t : Rigidified p Φ B) :
     (t.map f).Xbar = t.Xbar.map (reduceMap f) := by
   show (t.X.map f).map (Ideal.Quotient.mk (pIdeal p B')) = (t.X.map _).map _
   rw [FormalODModule.map_map, FormalODModule.map_map, reduceMap_comp_mk]
-
-theorem act_pow_zero' {C : Type u} [CommRing C] (Y : FormalODModule p C) (a : ℕ) (i : Fin 2) :
-    MvPowerSeries.constantCoeff (Y.act ((p : Zp2 p) ^ a) i) = 0 := (Y.isLawHom_act _).1 i
-
-theorem compat_pad (t t' : Rigidified p Φ B) (hρ : ∀ i, constantCoeff (t.ρ i) = 0)
-    (hρ' : ∀ i, constantCoeff (t'.ρ i) = 0) (u : Series B) (hu : FormalODModule.IsODHom t.X t'.X u)
-    (m k : ℕ)
-    (h : (t'.Xbar.act ((p : Zp2 p) ^ (m + t'.n))).comp ((u.map (Ideal.Quotient.mk (pIdeal p B))).comp t.ρ)
-      = (t'.Xbar.act ((p : Zp2 p) ^ (m + t.n))).comp t'.ρ) :
-    (t'.Xbar.act ((p : Zp2 p) ^ (k + m + t'.n))).comp ((u.map (Ideal.Quotient.mk (pIdeal p B))).comp t.ρ)
-      = (t'.Xbar.act ((p : Zp2 p) ^ (k + m + t.n))).comp t'.ρ := by
-  have hūρ : ∀ i, constantCoeff (((u.map (Ideal.Quotient.mk (pIdeal p B))).comp t.ρ) i) = 0 :=
-    Series.constantCoeff_comp (hu.map _).constantCoeff hρ
-  have := congrArg (fun s => (t'.Xbar.act ((p : Zp2 p) ^ k)).comp s) h
-  rw [← Series.comp_assoc _ _ _ (act_pow_zero' _ _) hūρ, ← t'.Xbar.act_mul, ← pow_add, ← add_assoc,
-    ← Series.comp_assoc _ _ _ (act_pow_zero' _ _) hρ', ← t'.Xbar.act_mul, ← pow_add, ← add_assoc] at this
-  exact this
 
 theorem IsIsoWitness.map {t t' : Rigidified p Φ B} (hρ : ∀ i, constantCoeff (t.ρ i) = 0)
     (hρ' : ∀ i, constantCoeff (t'.ρ i) = 0)

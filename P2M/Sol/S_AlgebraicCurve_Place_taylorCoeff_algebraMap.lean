@@ -28,19 +28,6 @@ theorem taylorRem_algebraMap_one (v : Place K F) (t : F) (c : K) :
   show (taylorRem v t (algebraMap K F c) 0 - _) * t⁻¹ = 0
   rw [taylorRem_zero, v.evalAt_algebraMap_eq, sub_self, zero_mul]
 
-theorem evalAt_eq_zero_of_ord_pos (v : Place K F) {g : F} (hg0 : g ≠ 0) (hpos : 0 < v.ord g) :
-    v.evalAt g = 0 := by
-  have hmem : g ∈ v.toValuationSubring := v.mem_toValuationSubring_of_ord_nonneg_alt hg0 hpos.le
-  have hnu : ¬ IsUnit (⟨g, hmem⟩ : v.toValuationSubring) := by
-    intro hu
-    have := v.ord_coe_unit hu.unit
-    simp only [IsUnit.unit_spec] at this
-    change v.ord g = 0 at this
-    omega
-  have hres : IsLocalRing.residue v.toValuationSubring ⟨g, hmem⟩ = 0 :=
-    (IsLocalRing.residue_eq_zero_iff _).mpr (by simpa [mem_nonunits_iff] using hnu)
-  rw [v.evalAt_of_mem hmem, hres, ← map_zero (algebraMap K v.ResidueField), v.residueInv_algebraMap]
-
 end P2MG2
 
 open P2MG2 in

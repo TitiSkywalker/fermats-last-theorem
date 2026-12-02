@@ -65,42 +65,6 @@ open CategoryTheory AlgebraicGeometry AlgebraicCurve.TwoChartIntegralModel
 
 namespace FloorCoverLoc
 
-theorem ringHom_finite_of_comp_eq {E K₁ K : Type*} [CommRing E] [CommRing K₁] [CommRing K]
-    [Algebra E K] [Module.Finite E K] (g : E →+* K₁) (f : K₁ →+* K)
-    (hcomp : f.comp g = algebraMap E K) : f.Finite := by
-  letI : Algebra E K₁ := g.toAlgebra
-  letI : Algebra K₁ K := f.toAlgebra
-  haveI : IsScalarTower E K₁ K := IsScalarTower.of_algebraMap_eq fun e => by
-    rw [RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra, ← RingHom.comp_apply, hcomp]
-  exact Module.Finite.of_restrictScalars_finite E K₁ K
-
-theorem finite_inclusion_of_finiteDimensional_adjoin
-    {L : Type*} [Field L] {E : Type*} [Field E] [Algebra L E]
-    (K₁ K : IntermediateField L E) (hle : K₁ ≤ K)
-    (A : Type*) [CommSemiring A] [Algebra A L] [Algebra A ↥K] [IsScalarTower A L ↥K]
-    [Algebra A ↥K₁] [IsScalarTower A L ↥K₁]
-    (j : ↥K) (hjK₁ : (j : E) ∈ K₁)
-    (hFD : FiniteDimensional ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K) :
-    ((IntermediateField.inclusion hle).restrictScalars A).toRingHom.Finite := by
-  set ι : ↥K₁ →ₐ[L] ↥K := IntermediateField.inclusion hle with hιdef
-  set E₀ : IntermediateField L ↥K := IntermediateField.adjoin L ({j} : Set ↥K) with hE₀
-  have hE₀le : E₀ ≤ ι.fieldRange := by
-    rw [hE₀, IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
-    exact (AlgHom.mem_fieldRange).mpr ⟨⟨(j : E), hjK₁⟩, Subtype.ext rfl⟩
-  have hmem : ∀ e : ↥E₀, (((e : ↥K) : E)) ∈ K₁ := fun e => by
-    obtain ⟨y, hy⟩ := (AlgHom.mem_fieldRange).mp (hE₀le e.2)
-    rw [← hy]
-    exact y.2
-  let g : ↥E₀ →+* ↥K₁ :=
-    { toFun := fun e => ⟨((e : ↥K) : E), hmem e⟩
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
-  haveI : Module.Finite (↥E₀) (↥K) := hFD
-  refine ringHom_finite_of_comp_eq (E := ↥E₀) (K₁ := ↥K₁) (K := ↥K) g _ (RingHom.ext fun e => ?_)
-  exact Subtype.ext rfl
-
 theorem isNoetherianRing_and_isFractionRing_charts
     (A : Type) [CommRing A] [IsDomain A] [IsNoetherianRing A] [UniqueFactorizationMonoid A]
     (L : Type) [Field L] [CharZero L] [Algebra A L] [IsFractionRing A L]

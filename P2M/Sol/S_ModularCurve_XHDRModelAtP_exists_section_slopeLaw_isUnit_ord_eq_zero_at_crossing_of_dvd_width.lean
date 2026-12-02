@@ -48,9 +48,6 @@ theorem appIso_inv_appTop {X : Scheme.{u}} (U : X.Opens) (z : Γ(X, ⊤)) :
   have := congrArg (fun φ => φ.hom z) h
   simpa using this
 
-theorem isUnit_map_of_isUnit {R S : Type*} [Monoid R] [Monoid S] {F : Type*} [FunLike F R S] [MonoidHomClass F R S]
-    (φ : F) {x : R} (hx : IsUnit x) : IsUnit (φ x) := hx.map φ
-
 end CartierGeneric
 
 namespace Cartier
@@ -429,11 +426,6 @@ namespace CartierGeneric
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 universe u
-
-theorem germ_app_congr {X Y : Scheme.{u}} {h₁ h₂ : Y ⟶ X} (e : h₁ = h₂) (U : X.Opens) (y : Y)
-    (m₁ : y ∈ h₁ ⁻¹ᵁ U) (m₂ : y ∈ h₂ ⁻¹ᵁ U) (s : Γ(X, U)) :
-    (Y.presheaf.germ (h₁ ⁻¹ᵁ U) y m₁).hom ((h₁.app U).hom s) = (Y.presheaf.germ (h₂ ⁻¹ᵁ U) y m₂).hom ((h₂.app U).hom s) := by
-  subst e; rfl
 
 theorem germ_app_comp_congr {W X Y : Scheme.{u}} (a : W ⟶ X) (b : X ⟶ Y) (c : W ⟶ Y) (e : a ≫ b = c) (U : Y.Opens) (w : W)
     (m₁ : w ∈ a ⁻¹ᵁ (b ⁻¹ᵁ U)) (m₂ : w ∈ c ⁻¹ᵁ U) (s : Γ(Y, U)) :

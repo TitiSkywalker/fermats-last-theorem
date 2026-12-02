@@ -519,10 +519,6 @@ def restr {N : ℕ} [NeZero N] {S S' : Set ℕ} (h : S ⊆ S') {B : Type}
   map_zero' := by rw [map_zero (Subalgebra.inclusion (CuspForm.heckeAlgebra_mono h)), f.map_zero]
   map_add' a b := by rw [map_add (Subalgebra.inclusion (CuspForm.heckeAlgebra_mono h)), f.map_add]
 
-theorem restr_apply {N : ℕ} [NeZero N] {S S' : Set ℕ} (h : S ⊆ S') {B : Type} [NonAssocSemiring B]
-    (f : CuspForm.heckeAlgebra N 2 S →+* B) (t : CuspForm.heckeAlgebra N 2 S') :
-    restr h f t = f (Subalgebra.inclusion (CuspForm.heckeAlgebra_mono h) t) := rfl
-
 theorem natCast_mem_maximalIdeal {A B : Type} [CommRing A] [IsLocalRing A] [CommRing B]
     [IsLocalRing B] [Algebra A B] [IsLocalHom (algebraMap A B)] {p : ℕ}
     (h : (p : A) ∈ maximalIdeal A) : (p : B) ∈ maximalIdeal B := by

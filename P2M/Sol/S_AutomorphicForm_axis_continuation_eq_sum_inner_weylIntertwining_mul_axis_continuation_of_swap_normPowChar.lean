@@ -55,32 +55,6 @@ namespace Ws48
 namespace Axis
 open Filter
 
-theorem limUnder_nhdsNE_eq_of_meromorphicOn_of_analyticOnNhd {f h : ℂ → ℂ} {O U : Set ℂ}
-    (hf : MeromorphicOn f O) (hh : AnalyticOnNhd ℂ h O) (hO : IsPreconnected O)
-    (hUo : IsOpen U) (hUO : U ⊆ O) (hUne : U.Nonempty) (heq : ∀ z ∈ U, f z = h z)
-    {z₀ : ℂ} (hz₀ : z₀ ∈ O) :
-    Filter.limUnder (𝓝[≠] z₀) f = h z₀ := by
-  have hd : MeromorphicOn (f - h) O := fun x hx => (hf x hx).sub (hh x hx).meromorphicAt
-  obtain ⟨z₁, hz₁⟩ := hUne
-  have htop₁ : meromorphicOrderAt (f - h) z₁ = ⊤ := by
-    rw [meromorphicOrderAt_eq_top_iff]
-    have : ∀ᶠ z in 𝓝 z₁, (f - h) z = 0 := by
-      filter_upwards [hUo.mem_nhds hz₁] with z hz
-      simp [heq z hz]
-    exact this.filter_mono nhdsWithin_le_nhds
-  have htop₀ : meromorphicOrderAt (f - h) z₀ = ⊤ := by
-    by_contra hne
-    exact (hd.meromorphicOrderAt_ne_top_of_isPreconnected hO hz₀ (hUO hz₁) hne) htop₁
-  rw [meromorphicOrderAt_eq_top_iff] at htop₀
-  have hev : h =ᶠ[𝓝[≠] z₀] f := by
-    filter_upwards [htop₀] with z hz
-    have : f z - h z = 0 := hz
-    exact (sub_eq_zero.1 this).symm
-  have hcont : ContinuousAt h z₀ := (hh z₀ hz₀).continuousAt
-  have ht : Filter.Tendsto f (𝓝[≠] z₀) (𝓝 (h z₀)) :=
-    (hcont.tendsto.mono_left nhdsWithin_le_nhds).congr' hev
-  exact ht.limUnder_eq
-
 theorem integral_mul_conj_of_orthonormal {X : Type*} [MeasurableSpace X] (μ : Measure X) {n : ℕ}
     (e : Fin n → X → ℂ) (hint : ∀ i j, Integrable (fun x => e i x * conj (e j x)) μ)
     (hon : ∀ i j, ∫ x, e i x * conj (e j x) ∂μ = if i = j then 1 else 0)
@@ -114,25 +88,6 @@ theorem integral_mul_conj_of_orthonormal {X : Type*} [MeasurableSpace X] (μ : M
 section Eta
 open AutomorphicForm NumberField.TateGlobal
 variable (K : Type) [Field K] [NumberField K]
-
-theorem cpowChar_mul_cpowChar (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a b : ℂ) :
-    cpowChar α hα a * cpowChar α hα b = cpowChar α hα (a + b) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.mul_apply, Units.val_mul, cpowChar_apply_val, cpowChar_apply_val, cpowChar_apply_val,
-    ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (hα x).ne')]
-
-theorem cpowChar_inv (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a : ℂ) :
-    (cpowChar α hα a)⁻¹ = cpowChar α hα (-a) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, cpowChar_apply_val, cpowChar_apply_val, Complex.cpow_neg]
-
-theorem normPowChar_eq_cpowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ))) (τ : ℝ) :
-    normPowChar K τ = cpowChar (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα (Complex.I * τ) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [coe_normPowChar_apply, cpowChar_apply_val]
-  rfl
 
 theorem etaFst_mul_normPowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
         (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ)))
@@ -174,22 +129,6 @@ end Eta
 section Ind
 open AutomorphicForm
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
-
-theorem IsInducedSection.add' {χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ} {φ ψ : AdelicGL2 R K → ℂ}
-    (hφ : IsInducedSection R K χ₁ χ₂ φ) (hψ : IsInducedSection R K χ₁ χ₂ ψ) :
-    IsInducedSection R K χ₁ χ₂ (fun g => φ g + ψ g) := by
-  intro b hb g
-  show φ (b * g) + ψ (b * g) = _ * (φ g + ψ g)
-  rw [hφ b hb g, hψ b hb g]
-  ring
-
-theorem IsInducedSection.const_mul' {χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ} {φ : AdelicGL2 R K → ℂ}
-    (hφ : IsInducedSection R K χ₁ χ₂ φ) (c : ℂ) :
-    IsInducedSection R K χ₁ χ₂ (fun g => c * φ g) := by
-  intro b hb g
-  show c * φ (b * g) = _ * (c * φ g)
-  rw [hφ b hb g]
-  ring
 
 end Ind
 

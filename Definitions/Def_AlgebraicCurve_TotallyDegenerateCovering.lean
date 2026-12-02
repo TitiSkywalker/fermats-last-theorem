@@ -80,11 +80,6 @@ def toDegeneracyData : DegeneracyData 𝒞.E 𝒞.V where
 @[simp] theorem toDegeneracyData_b (e : 𝒞.E) : 𝒞.toDegeneracyData.b e = 𝒞.tgt e := rfl
 @[simp] theorem toDegeneracyData_w (e : 𝒞.E) : 𝒞.toDegeneracyData.w e = 𝒞.width e := rfl
 
-protected theorem src_ne_tgt (e : 𝒞.E) : 𝒞.src e ≠ 𝒞.tgt e := fun h => by
-  have h0 := 𝒞.side_src e
-  rw [h, 𝒞.side_tgt e] at h0
-  exact one_ne_zero h0
-
 end TotallyDegenerateCovering
 
 end AlgebraicCurve

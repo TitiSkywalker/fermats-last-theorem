@@ -36,8 +36,6 @@ theorem coe_prin (a : Fˣ) : ((prin a : (𝔸)ˣ) : 𝔸) = algebraMap F 𝔸 (a
 def prinEquiv : Fˣ ≃ ↥(Γ F) :=
   (MonoidHom.ofInjective (f := (Units.map (algebraMap F 𝔸 : F →* 𝔸))) prin_injective).toEquiv
 
-theorem coe_prinEquiv (a : Fˣ) : ((prinEquiv a : ↥(Γ F)) : (𝔸)ˣ) = prin a := rfl
-
 theorem ideleNorm_prin (a : Fˣ) : ideleNorm F (prin a) = 1 := by
   unfold ideleNorm
   letI : MeasurableSpace 𝔸 := borel _

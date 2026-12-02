@@ -72,9 +72,6 @@ def toGamma0 (g : ↥(GammaH L H')) : Gamma0 L := ⟨g, GammaH_le_Gamma0 H' g.2�
 @[scoped simp] theorem coe_toGamma0 (g : ↥(GammaH L H')) : ((toGamma0 L H' g : Gamma0 L) : SL(2, ℤ)) = g :=
   rfl
 
-theorem gamma0Units_toGamma0 (g : ↥(GammaH L H')) : gamma0Units L (toGamma0 L H' g) = unitsChar L H' g :=
-  rfl
-
 theorem range_iotaDeg_one_eq_comap :
     (iotaDeg L L H' H 1 h).range = H.comap (unitsChar L H') := by
   ext x
@@ -238,9 +235,6 @@ include hdG in
 theorem dOp_apply (u : ↥H') (m : H1 L H 𝒪) :
     ((dOp L S H H' 𝒪 k fam dG hcomm θbar u : ↥𝕋) : Module.End 𝒪 (H1 L H 𝒪)) m = diamondL L H 𝒪 u m := by
   rw [coe_dOp L S H H' 𝒪 k fam dG hdG hcomm θbar u]
-
-theorem subalg_smul_def (b : ↥𝕋) (m : H1 L H 𝒪) :
-    b • m = (b : Module.End 𝒪 (H1 L H 𝒪)) m := rfl
 
 include hdG in
 theorem dOp_mul (u v : ↥H') :

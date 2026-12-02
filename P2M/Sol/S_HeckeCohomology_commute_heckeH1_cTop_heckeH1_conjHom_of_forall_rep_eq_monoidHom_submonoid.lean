@@ -47,16 +47,6 @@ noncomputable def slip (q : RQ K) (γ : G) : K := ⟨T.R q * γ * (T.R (HeckeCoh
 
 @[scoped simp] theorem coe_slip (q : RQ K) (γ : G) : (T.slip q γ : G) = T.R q * γ * (T.R (HeckeCohomology.mulRight K γ q))⁻¹ := rfl
 
-theorem mulRight_mul (γ δ : G) (q : RQ K) :
-    HeckeCohomology.mulRight K (γ * δ) q = HeckeCohomology.mulRight K δ (HeckeCohomology.mulRight K γ q) := by
-  induction q using Quotient.inductionOn' with
-  | h x => exact congrArg (fun y : G => (Quotient.mk'' y : RQ K)) (mul_assoc x γ δ).symm
-
-theorem slip_mul (q : RQ K) (γ δ : G) :
-    T.slip q (γ * δ) = T.slip q γ * T.slip (HeckeCohomology.mulRight K γ q) δ := by
-  apply Subtype.ext
-  simp only [coe_slip, Subgroup.coe_mul, mulRight_mul, mul_assoc, inv_mul_cancel_left]
-
 variable (K) in
 
 noncomputable def out : Transversal K where
@@ -71,18 +61,6 @@ attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
 
 noncomputable def TR (T : Transversal K) (f : G → V) (γ : G) : V :=
   ∑ q : RQ K, ρ (T.R q)⁻¹ (a (f (φ (T.slip q γ))))
-
-theorem heckeZ1_eq_TR (ha : HeckeCohomology.IsTwist ⊤ K (φ.codRestrict ⊤ fun _ => Subgroup.mem_top _) (Rep.of ρ) a)
-    (f : cocycles₁ (Rep.of ρ)) (γ : G) :
-    (HeckeCohomology.heckeZ1 ⊤ K (φ.codRestrict ⊤ fun _ => Subgroup.mem_top _) (Rep.of ρ) a ha f : G → V) γ =
-      TR ρ φ a (Transversal.out K) f γ := by
-  rw [HeckeCohomology.heckeZ1_apply]
-  refine Finset.sum_congr rfl fun q _ => ?_
-  have hs : (HeckeCohomology.slip K q γ : G) = ((Transversal.out K).slip q γ : G) := by
-    simp only [HeckeCohomology.slip, Transversal.coe_slip, Transversal.out, HeckeCohomology.mulRight_apply]
-  have hs' : HeckeCohomology.slip K q γ = (Transversal.out K).slip q γ := Subtype.ext hs
-  rw [hs']
-  rfl
 
 variable {ρ φ a}
 
@@ -147,53 +125,6 @@ theorem TR_sub_TR (ha : ∀ (s : K) (v : V), a (ρ (φ s) v) = ρ s (a v))
     Fintype.sum_equiv (HeckeCohomology.mulRight K γ) _ _ fun _ => rfl]
   abel
 
-omit [K.FiniteIndex] in
-
-theorem iota_mulRight (g : G) (q : RQ K) :
-    QuotientGroup.quotientRightRelEquivQuotientLeftRel K (HeckeCohomology.mulRight K g q) =
-      g⁻¹ • QuotientGroup.quotientRightRelEquivQuotientLeftRel K q := by
-  induction q using Quotient.inductionOn' with
-  | h x =>
-    show (QuotientGroup.mk ((x * g)⁻¹) : G ⧸ K) = g⁻¹ • (QuotientGroup.mk x⁻¹ : G ⧸ K)
-    rw [mul_inv_rev]
-    rfl
-
-variable (K) in
-
-noncomputable def invOut : Transversal K where
-  R q := ((QuotientGroup.quotientRightRelEquivQuotientLeftRel K q).out)⁻¹
-  hR q := by
-    set ι := QuotientGroup.quotientRightRelEquivQuotientLeftRel K
-    have h1 : ∀ y : G, ι.symm (Quotient.mk'' y : G ⧸ K) = (Quotient.mk'' y⁻¹ : RQ K) := fun y => rfl
-    have : (Quotient.mk'' ((ι q).out)⁻¹ : RQ K) = ι.symm (Quotient.mk'' (ι q).out : G ⧸ K) := (h1 _).symm
-    rw [this, Quotient.out_eq', Equiv.symm_apply_apply]
-
-theorem invOut_R (q : RQ K) : (invOut K).R q = ((QuotientGroup.quotientRightRelEquivQuotientLeftRel K q).out)⁻¹ := rfl
-
-theorem sum_left_eq_TR (f : G → V) (g : G) :
-    (letI := K.fintypeQuotientOfFiniteIndex
-     ∑ p : G ⧸ K, ρ (g • p).out (a (f (φ ⟨(g • p).out⁻¹ * (g * p.out), by
-        refine QuotientGroup.eq.mp ?_
-        rw [QuotientGroup.out_eq']
-        show g • p = ((g * p.out : G) : G ⧸ K)
-        rw [show ((g * p.out : G) : G ⧸ K) = g • ((p.out : G) : G ⧸ K) from rfl, QuotientGroup.out_eq']⟩)))) =
-      TR ρ φ a (invOut K) f g := by
-  letI := K.fintypeQuotientOfFiniteIndex
-  set ι := QuotientGroup.quotientRightRelEquivQuotientLeftRel K with hι
-
-  let e : (G ⧸ K) ≃ RQ K := (MulAction.toPerm g).trans ι.symm
-  unfold TR
-  refine (Fintype.sum_equiv e _ _ fun p => ?_)
-  have he : ι (e p) = g • p := by simp [e]
-  have hR : (invOut K).R (e p) = ((g • p).out)⁻¹ := by rw [invOut_R, ← hι, he]
-  have hR2 : (invOut K).R (HeckeCohomology.mulRight K g (e p)) = (p.out)⁻¹ := by
-    rw [invOut_R, ← hι, iota_mulRight, he, inv_smul_smul]
-  rw [hR, inv_inv]
-  congr 3
-  apply congrArg φ
-  apply Subtype.ext
-  rw [Transversal.coe_slip, hR, hR2, inv_inv, mul_assoc]
-
 end Transversal
 p2m_reactivate "P2MW.S_HeckeCohomology_commute_heckeH1_cTop_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid.D1Chi.Transversal"
 
@@ -210,15 +141,6 @@ def betaQ (hK : ∀ x : G', x ∈ K' ↔ j x ∈ K) : RQ K' → RQ K :=
     rw [← map_inv, ← map_mul]
     exact (hK _).mp h
 
-theorem betaQ_mk (x : G') : betaQ j hK (Quotient.mk'' x) = Quotient.mk'' (j x) := rfl
-
-theorem betaQ_mulRight (γ : G') (q : RQ K') :
-    betaQ j hK (HeckeCohomology.mulRight K' γ q) = HeckeCohomology.mulRight K (j γ) (betaQ j hK q) := by
-  induction q using Quotient.inductionOn' with
-  | h x =>
-    show (Quotient.mk'' (j (x * γ)) : RQ K) = Quotient.mk'' (j x * j γ)
-    rw [map_mul]
-
 variable (β : RQ K' ≃ RQ K) (hβ : ∀ q, β q = betaQ j hK q)
 
 noncomputable def Transversal.push (T' : Transversal K') : Transversal K where
@@ -229,20 +151,6 @@ noncomputable def Transversal.push (T' : Transversal K') : Transversal K where
 
 variable [K.FiniteIndex] [K'.FiniteIndex]
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
-
-theorem TR_push (hφ : ∀ s : K', j (φ' s) = φ ⟨j s, (hK s).mp s.2⟩) (T' : Transversal K') (f : G → V) (γ : G') :
-    TR ρ φ a (Transversal.push j hK β hβ T') f (j γ) = TR (ρ.comp j) φ' a T' (f ∘ j) γ := by
-  unfold TR
-  rw [← Fintype.sum_equiv β (fun q => ρ (j (T'.R q))⁻¹ (a (f (φ ((Transversal.push j hK β hβ T').slip (β q) (j γ))))))
-    _ (fun q => by simp only [Transversal.push, Equiv.symm_apply_apply])]
-  · refine Finset.sum_congr rfl fun q _ => ?_
-    rw [MonoidHom.comp_apply, map_inv j, Function.comp_apply, hφ]
-    congr 3
-    apply congrArg φ
-    apply Subtype.ext
-    show j (T'.R (β.symm (β q))) * j γ * (j (T'.R (β.symm (HeckeCohomology.mulRight K (j γ) (β q)))))⁻¹ =
-      j (T'.R q * γ * (T'.R (HeckeCohomology.mulRight K' γ q))⁻¹)
-    rw [Equiv.symm_apply_apply, hβ, ← betaQ_mulRight, ← hβ, Equiv.symm_apply_apply, map_mul, map_mul, map_inv]
 
 end Restrict
 p2m_reactivate "P2MW.S_HeckeCohomology_commute_heckeH1_cTop_heckeH1_conjHom_of_forall_rep_eq_monoidHom_submonoid.D1Chi.Transversal"
@@ -479,17 +387,6 @@ theorem Dop_mem_cocycles₁ (θ : G →* G) (b : A →ₗ[k] A) (hb : ∀ (g : G
   intro g h
   simp only [Dop, map_mul, (mem_cocycles₁_iff f).1 f.2, map_add, hb]
 
-theorem H1π_Dop_eq_of_sub (θ : G →* G) (b : A →ₗ[k] A) (hb : ∀ (g : G) (v : A), b (A.ρ (θ g) v) = A.ρ g (b v))
-    (f g : cocycles₁ A) (h : H1π A f = H1π A g) :
-    H1π A ⟨Dop θ b f, Dop_mem_cocycles₁ A θ b hb f⟩ = H1π A ⟨Dop θ b g, Dop_mem_cocycles₁ A θ b hb g⟩ := by
-  rw [H1π_eq_iff] at h ⊢
-  obtain ⟨v, hv⟩ := h
-  refine ⟨b v, funext fun γ => ?_⟩
-  have := congrFun hv (θ γ)
-  simp only [d₀₁_hom_apply, Pi.sub_apply] at this ⊢
-  show A.ρ γ (b v) - b v = b (f (θ γ)) - b (g (θ γ))
-  rw [← map_sub b, ← this, map_sub, hb]
-
 theorem heckeH1_top_eq_H1π_Dop (θ : G →* G) (b : A →ₗ[k] A)
     (hψ : HeckeCohomology.IsTwist ⊤ ⊤ ((θ.comp (⊤ : Subgroup G).subtype).codRestrict ⊤ fun _ => Subgroup.mem_top _) A b)
     (f : cocycles₁ A) :
@@ -545,11 +442,6 @@ def conjEquiv (σ : Gamma0 N) : Γ₁ ≃* Γ₁ :=
   MonoidHom.toMulEquiv (CohCarrier.conjHom N ⊥ σ) (CohCarrier.conjHom N ⊥ σ⁻¹)
     (by ext γ; simp [CohCarrier.conjHom, mul_assoc])
     (by ext γ; simp [CohCarrier.conjHom, mul_assoc])
-
-theorem conjEquiv_apply (σ : Gamma0 N) (γ : Γ₁) :
-    ((conjEquiv N σ γ : Γ₁) : SL(2, ℤ)) = (σ : SL(2, ℤ)) * (γ : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹ := rfl
-
-theorem coe_conjEquiv (σ : Gamma0 N) : (conjEquiv N σ : Γ₁ →* Γ₁) = CohCarrier.conjHom N ⊥ σ := rfl
 
 variable (σ : Gamma0 N) (hσ : Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod ℓ)) (σ : SL(2, ℤ)) = 1)
 
@@ -676,9 +568,6 @@ theorem rho'_emb_inv_mul (g : Gamma0 N) (v : X) : ρ' (emb N M hΓ g⁻¹) (ρ' 
   rw [← Module.End.mul_apply, ← rho'_emb_mul, inv_mul_cancel]
   have : emb N M hΓ 1 = 1 := Subtype.ext (by simp [emb])
   rw [this, map_one, Module.End.one_apply]
-
-theorem rho'_emb_mul_inv (g : Gamma0 N) (v : X) : ρ' (emb N M hΓ g) (ρ' (emb N M hΓ g⁻¹) v) = v := by
-  simpa using rho'_emb_inv_mul N κ X M hΓ ρ' g⁻¹ v
 
 include hρ' in
 theorem rho_eq (γ : Γ₁) : X.ρ γ = ρ' (emb N M hΓ (Subgroup.inclusion (CohCarrier.GammaH_le_Gamma0 (M := N) ⊥) γ)) :=

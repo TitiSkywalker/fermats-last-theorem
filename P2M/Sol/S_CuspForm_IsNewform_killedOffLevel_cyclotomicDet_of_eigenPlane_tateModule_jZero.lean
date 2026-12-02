@@ -214,8 +214,6 @@ def J : Submodule K B where
     show s i * (r • x) = c i • (r • x)
     rw [mul_smul_comm, hx i, smul_comm]
 
-theorem mem_J {z : B} : z ∈ J s c ↔ ∀ i, s i * z = c i • z := Iff.rfl
-
 theorem mul_mem_J {z : B} (hz : z ∈ J s c) (w : B) : z * w ∈ J s c := fun i => by
   rw [← mul_assoc, hz i, smul_mul_assoc]
 
@@ -232,13 +230,6 @@ def E2 : Submodule K (Fin 2 → B) where
     rw [mul_smul_comm, hx i k, smul_comm]
 
 theorem mem_E2 {y : Fin 2 → B} : y ∈ E2 s c ↔ ∀ i k, s i * y k = c i • y k := Iff.rfl
-
-theorem vecMul_mem_E2 (C : Matrix (Fin 2) (Fin 2) B) {y : Fin 2 → B} (hy : y ∈ E2 s c) :
-    Matrix.vecMul y C ∈ E2 s c := by
-  intro i k
-  simp only [Matrix.vecMul, dotProduct, Finset.mul_sum, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← mul_assoc, hy i j, smul_mul_assoc]
 
 variable {s c}
 
@@ -968,49 +959,6 @@ theorem legD {M : ℕ} [NeZero M] (lam : ℕ) [Fact lam.Prime] (S : Finset ℕ)
 theorem legD_closure : PlaneGLedger.LegDetClosure :=
   @fun _M _ lam _ S chig _g hg hchig O'' _ _ K _ _ _ φ _ hsmul ρM hρ TM hT =>
     legD lam S chig hg hchig O'' K φ hsmul ρM hρ TM hT
-
-theorem legD_good {M : ℕ} [NeZero M] (lam : ℕ) [Fact lam.Prime] (S : Finset ℕ)
-    (chig : CuspForm.heckeAlgebra M 2 (↑S : Set ℕ) →+* ℂ)
-    {g : CuspForm (CongruenceSubgroup.Gamma0 M) 2} (hg : g.IsNewform)
-    (hchig : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) (hℓS : ℓ ∉ (↑S : Set ℕ)),
-      chig (CuspForm.heckeAlgebra.T hℓ hℓM hℓS) = ModularFormClass.qCoeff g ℓ)
-    (O'' : Type) [CommRing O''] [Algebra ℤ_[lam] O''] (K : Type) [Field K] [CharZero K] [Algebra O'' K]
-    (φ : chig.range →+* K) [Module ℤ_[lam] (ModularCurve.TateModule lam (JZero M))]
-    (hsmul : ∀ (a : ℤ_[lam]) (x : ModularCurve.TateModule lam (JZero M)) (n : ℕ),
-      ((a • x : ModularCurve.TateModule lam (JZero M)) : ℕ → JZero M) n =
-        (PadicInt.toZModPow n a).val • (x : ℕ → JZero M) n)
-    (ρM : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →*
-      Module.End O'' (O'' ⊗[ℤ_[lam]] ModularCurve.TateModule lam (JZero M)))
-    (hρ : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x y : ModularCurve.TateModule lam (JZero M)),
-      (y : ℕ → JZero M) = σ • (x : ℕ → JZero M) → ∀ a : O'', ρM σ (a ⊗ₜ[ℤ_[lam]] x) = a ⊗ₜ[ℤ_[lam]] y)
-    (TM : ModularCurve.HeckeAlg →+* Module.End O'' (O'' ⊗[ℤ_[lam]] ModularCurve.TateModule lam (JZero M)))
-    (hT : ∀ (t : ModularCurve.HeckeAlg) (a : O'') (x : ModularCurve.TateModule lam (JZero M)),
-      TM t (a ⊗ₜ[ℤ_[lam]] x) = a ⊗ₜ[ℤ_[lam]] (t • x))
-    (hst : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
-      ∀ w ∈ PlaneGLedger.eigenOffS lam S chig O'' K φ TM,
-        (ρM σ).baseChange K w ∈ PlaneGLedger.eigenOffS lam S chig O'' K φ TM)
-    (q : ℕ) (hq : q.Prime) (hqM : ¬ q ∣ M * lam)
-    (A' : ValuationSubring (AlgebraicClosure ℚ)) (hA' : A'.LiesOverPrime q)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : A'.IsFrobeniusAt σ q) :
-    (LinearMap.det (M := ↥(PlaneGLedger.eigenOffS lam S chig O'' K φ TM)) :
-      (↥(PlaneGLedger.eigenOffS lam S chig O'' K φ TM) →ₗ[K]
-      ↥(PlaneGLedger.eigenOffS lam S chig O'' K φ TM)) →* K) (((ρM σ).baseChange K).restrict (hst σ)) = (q : K) := by
-  letI : Algebra ℤ_[lam] K := ((algebraMap O'' K).comp (algebraMap ℤ_[lam] O'')).toAlgebra
-  haveI : IsScalarTower ℤ_[lam] O'' K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have hinj : Function.Injective ((algebraMap O'' K).comp (algebraMap ℤ_[lam] O'')) :=
-    Bridge.algebraMap_padicInt_injective lam O'' K
-  letI : Algebra ℚ_[lam] K := (IsFractionRing.lift hinj).toAlgebra
-  haveI : IsScalarTower ℤ_[lam] ℚ_[lam] K :=
-    IsScalarTower.of_algebraMap_eq (fun a => (IsFractionRing.lift_algebraMap hinj a).symm)
-  have hcc := ModularCurve.rationalRankTwoCyclotomic_family M lam (NeZero.pos M) Fact.out
-  obtain ⟨b, hb⟩ := hcc
-  exact Core.det_restrict_eq lam (JZero M) hsmul O'' K ρM hρ TM hT b
-    (fun i : GoodIdx M S => ModularCurve.heckeGen ⟨i.1, i.2.1⟩)
-    (fun i : GoodIdx M S => φ (chig.rangeRestrict (CuspForm.heckeAlgebra.T i.2.1 i.2.2.1 i.2.2.2)))
-    (PlaneGLedger.eigenOffS lam S chig O'' K φ TM) (mem_eigenOffS_iff lam S chig O'' K φ TM)
-    (finrank_eigenOffS lam S chig O'' K φ TM hg hchig hsmul hT) σ
-    (fun tt x => ModularCurve.rep_tateModule_jZero_comm M lam (ModularCurve.heckeOperatorsCommuteBar M) σ tt x)
-    q (hb q hq hqM A' hA' σ hσ) (hst σ)
 
 end LegD
 p2m_reactivate "P2MW.S_CuspForm_IsNewform_killedOffLevel_cyclotomicDet_of_eigenPlane_tateModule_jZero.KDAux1.Eigenline P2MW.S_CuspForm_IsNewform_killedOffLevel_cyclotomicDet_of_eigenPlane_tateModule_jZero.KDAux1 P2MW.S_CuspForm_IsNewform_killedOffLevel_cyclotomicDet_of_eigenPlane_tateModule_jZero.KDAux1.Bridge"

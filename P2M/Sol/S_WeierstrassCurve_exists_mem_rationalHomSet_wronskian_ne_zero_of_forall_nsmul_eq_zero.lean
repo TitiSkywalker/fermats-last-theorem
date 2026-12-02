@@ -133,10 +133,6 @@ def XRep (p : ℕ) {W₁ W₂ : WeierstrassCurve κ} (α : W₁.toAffine.Point �
 
 variable {p : ℕ} {W₁ W₂ : WeierstrassCurve κ}
 
-theorem XRep.mono {α : W₁.toAffine.Point → W₂.toAffine.Point} {u v : κ[X]} {e : ℕ} {B B' : Set κ}
-    (h : XRep p α u v e B) (hBB' : B ⊆ B') : XRep p α u v e B' :=
-  fun x y hxy hx => h x y hxy fun hb => hx (hBB' hb)
-
 theorem XRep.of_expand {α : W₁.toAffine.Point → W₂.toAffine.Point} {u v : κ[X]} {e m : ℕ} {B : Set κ}
     (h : XRep p α (expand κ (p ^ m) u) (expand κ (p ^ m) v) e B) : XRep p α u v (e + m) B := by
   intro x y hxy hx
@@ -179,38 +175,6 @@ theorem XRep.mul_eq_mul [IsAlgClosed κ] [W₁.IsElliptic] [Fact p.Prime] [CharP
   simp only [Set.mem_setOf_eq, eval_mul, iterateFrobenius_def]
   rw [← hx₁, ← hx₂]
   ring
-
-theorem XRep.false_of_wronskian_ne_zero [IsAlgClosed κ] [W₁.IsElliptic] [Fact p.Prime] [CharP κ p]
-    {α : W₁.toAffine.Point → W₂.toAffine.Point}
-    {u v : κ[X]} {B : Set κ} (hw : wronskian u v ≠ 0) (hB : B.Finite) (h : XRep p α u v 0 B)
-    {A D : κ[X]} {g : ℕ} (hg : 1 ≤ g) (hD : D ≠ 0) {B' : Set κ} (hB' : B'.Finite)
-    (h' : XRep p α A D g B') : False := by
-  have h'' : XRep p α (Polynomial.expand κ (p ^ g) A) (Polynomial.expand κ (p ^ g) D) 0 B' :=
-    XRep.expand (by rwa [zero_add])
-  have e1 := XRep.mul_eq_mul hB hB' h h''
-
-  have hp : (p : κ[X]) ^ g = 0 := by
-    obtain ⟨g', rfl⟩ := Nat.exists_eq_add_of_le hg
-    rw [pow_add, pow_one]
-    have : (p : κ[X]) = 0 := by
-      rw [← C_eq_natCast, CharP.cast_eq_zero κ p, map_zero]
-    rw [this, zero_mul]
-  have hdS : derivative (Polynomial.expand κ (p ^ g) D) = 0 := by
-    rw [derivative_expand, Nat.cast_pow, hp, zero_mul, mul_zero]
-  have hdR : derivative (Polynomial.expand κ (p ^ g) A) = 0 := by
-    rw [derivative_expand, Nat.cast_pow, hp, zero_mul, mul_zero]
-  have e2 := congrArg derivative e1
-  rw [derivative_mul, derivative_mul, hdS, hdR, mul_zero, add_zero, mul_zero, add_zero] at e2
-
-  have hS : Polynomial.expand κ (p ^ g) D ≠ 0 := by
-    rwa [Ne, expand_eq_zero (pow_pos (Fact.out : p.Prime).pos g)]
-  have key : (Polynomial.expand κ (p ^ g) D) ^ 2 * wronskian u v = 0 := by
-    rw [wronskian]
-    linear_combination (Polynomial.expand κ (p ^ g) D * derivative v) * e1 -
-      (Polynomial.expand κ (p ^ g) D * v) * e2
-  rcases mul_eq_zero.mp key with h0 | h0
-  · exact hS (pow_eq_zero_iff (two_ne_zero) |>.mp h0)
-  · exact hw h0
 
 theorem isCoprime_of_expand [IsAlgClosed κ] {q : ℕ} (hq : 0 < q) {u v : κ[X]}
     (h : IsCoprime (Polynomial.expand κ q u) (Polynomial.expand κ q v)) : IsCoprime u v := by
@@ -328,16 +292,6 @@ theorem finite_ker {W₁ W₂ : WeierstrassCurve F}
   obtain ⟨-, -, h', hP'⟩ := hrep x y h hx
   rw [hP'] at hP
   exact absurd hP (by rintro ⟨⟩)
-
-theorem isOfFinAddOrder_of_apply_eq_zero {W₁ W₂ : WeierstrassCurve F}
-    {α : (W₁.baseChange k).toAffine.Point →+ (W₂.baseChange k).toAffine.Point}
-    (hα : α ∈ rationalHomSet k W₁ W₂) (hα0 : α ≠ 0) {P : (W₁.baseChange k).toAffine.Point} (hP : α P = 0) :
-    IsOfFinAddOrder P := by
-  haveI : Finite α.ker := by
-    have := (finite_ker (hα.resolve_left hα0)).to_subtype
-    exact Finite.of_equiv {P | α P = 0} (Equiv.refl _)
-  have h := isOfFinAddOrder_of_finite (⟨P, hP⟩ : α.ker)
-  exact α.ker.subtype.isOfFinAddOrder h
 
 theorem noTorsion_of_hom [IsAlgClosed k] {W₁ W₂ : WeierstrassCurve F} [W₁.IsElliptic] [W₂.IsElliptic]
     {χ : (W₁.baseChange k).toAffine.Point →+ (W₂.baseChange k).toAffine.Point}

@@ -163,13 +163,6 @@ def psiGL : GL (Fin 2) E ≃ₜ* (Fin (m + 1) → GL (Fin 2) L_w) :=
     ((psiGL Ψ g j : GL (Fin 2) L_w) : Matrix (Fin 2) (Fin 2) L_w) p q =
       Ψ ((g : Matrix (Fin 2) (Fin 2) E) p q) j := rfl
 
-theorem psiGL_apply_eq_map (g : GL (Fin 2) E) (j : Fin (m + 1)) :
-    psiGL Ψ g j =
-      Matrix.GeneralLinearGroup.map
-        ((Pi.evalRingHom (fun _ : Fin (m + 1) => L_w) j).comp (Ψ : E →+* (Fin (m + 1) → L_w))) g := by
-  ext p q
-  rfl
-
 theorem psiGL_sigmaGL
     (hΨσ : ∀ z, (∀ k : Fin m, Ψ (sigmaTensor K L K_v σ z) k.castSucc = Ψ z k.succ) ∧
       Ψ (sigmaTensor K L K_v σ z) (Fin.last m) = θ (Ψ z 0))
@@ -308,10 +301,6 @@ def integralSubgroup : Subgroup (GL (Fin 2) L_w) where
     simp only [localIntegralSet, mem_integralUnitsSet] at ha ⊢
     rw [inv_inv]
     exact ⟨ha.2, ha.1⟩
-
-theorem coe_integralSubgroup :
-    ((integralSubgroup (L := L) (v := v) (w := w) : Subgroup (GL (Fin 2) L_w)) : Set (GL (Fin 2) L_w)) =
-      localIntegralSet L w.1 := rfl
 
 set_option maxHeartbeats 6400000 in
 variable (K L v) in

@@ -30,27 +30,6 @@ variable (p : HeightOneSpectrum (𝓞 ℚ))
 
 local notation "Qp" => p.adicCompletion ℚ
 
-theorem level_zero :
-    (∀ x : Qp, Valued.v x ≤ WithZero.exp (0 : ℤ) → NumberField.StandardAddChar.psiLocal ℚ p x = 1) ∧
-      ∃ x : Qp, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ NumberField.StandardAddChar.psiLocal ℚ p x ≠ 1 := by
-  have hk : ∃ k : ℤ, ∀ x : Qp, Valued.v x ≤ WithZero.exp k → NumberField.StandardAddChar.psiLocal ℚ p x = 1 := by
-    refine ⟨0, fun x hx => LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ?_⟩
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    simpa using hx
-  have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p
-    (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
-  rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
-
-theorem level_zero_inv :
-    (∀ x : Qp, Valued.v x ≤ WithZero.exp (0 : ℤ) → (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x = 1) ∧
-      ∃ x : Qp, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x ≠ 1 := by
-  obtain ⟨h0, h1⟩ := level_zero p
-  refine ⟨fun x hx => ?_, ?_⟩
-  · rw [AddChar.inv_apply]; exact h0 (-x) (by rwa [Valuation.map_neg])
-  · obtain ⟨x, hx, hne⟩ := h1
-    refine ⟨-x, by rwa [Valuation.map_neg], ?_⟩
-    rwa [AddChar.inv_apply, neg_neg]
-
 theorem selfDualHaarAt_eq :
     selfDualHaarAt ℚ p = @Measure.addHaarMeasure (p.adicCompletion ℚ) _ _ _ (localBorel ℚ p)
       (borelSpace_localBorel ℚ p) (integersPositiveCompacts ℚ p) := by
@@ -67,21 +46,6 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
   rw [selfDualHaarAt_eq p]
   infer_instance
-
-theorem isSchwartzBruhat_tateFourier_psiLocal_inv (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    IsSchwartzBruhat (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  obtain ⟨h0, h1⟩ := level_zero_inv p
-  exact LanglandsTunnell.TateLocal.isSchwartzBruhat_tateFourier ℚ p (selfDualHaarAt ℚ p)
-    ((NumberField.StandardAddChar.psiLocal ℚ p)⁻¹) 0 h0 h1 φ hφ
-
-theorem continuous_tateFourier_of_isSchwartzBruhat (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    Continuous (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) :=
-  (isSchwartzBruhat_tateFourier_psiLocal_inv p φ hφ).1.continuous
 
 end E3ReduceSupplyF
 

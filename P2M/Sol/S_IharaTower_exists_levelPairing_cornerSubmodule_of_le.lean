@@ -34,10 +34,6 @@ noncomputable def inclW (W : Submodule 𝕋 V) (e : 𝕋)
     (h : cornerSubmodule (M := V) e ≤ W) (x : cornerSubmodule (M := V) e) :
     ((inclW (𝒪 := 𝒪) W e h x : W) : V) = x := rfl
 
-theorem inclW_eq_inclusion (W : Submodule 𝕋 V) (e : 𝕋)
-    (h : cornerSubmodule (M := V) e ≤ W) (x : cornerSubmodule (M := V) e) :
-    inclW (𝒪 := 𝒪) W e h x = Submodule.inclusion h x := rfl
-
 end CpairK7sol
 p2m_reactivate "P2MW.S_IharaTower_exists_levelPairing_cornerSubmodule_of_le.CpairK7sol"
 

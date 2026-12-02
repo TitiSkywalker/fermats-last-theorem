@@ -58,12 +58,6 @@ theorem exists_val_eq_smul_one_of_mem_center {z : GL (Fin 2) L} (hz : z ∈ Subg
   rw [hc', h0] at h
   simp at h
 
-theorem exists_val_mul_eq_smul_of_mem_center (t : GL (Fin 2) L) {z : GL (Fin 2) L}
-    (hz : z ∈ Subgroup.center (GL (Fin 2) L)) :
-    ∃ c : L, c ≠ 0 ∧ ((t * z : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = c • (t : Matrix (Fin 2) (Fin 2) L) := by
-  obtain ⟨c, hc0, hc⟩ := exists_val_eq_smul_one_of_mem_center hz
-  exact ⟨c, hc0, by rw [Units.val_mul, hc, Matrix.mul_smul, mul_one]⟩
-
 noncomputable def scalarGL (c : L) (hc : c ≠ 0) : GL (Fin 2) L :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (c • (1 : Matrix (Fin 2) (Fin 2) L))
     (by simp [Matrix.det_fin_two, Matrix.smul_apply, hc])

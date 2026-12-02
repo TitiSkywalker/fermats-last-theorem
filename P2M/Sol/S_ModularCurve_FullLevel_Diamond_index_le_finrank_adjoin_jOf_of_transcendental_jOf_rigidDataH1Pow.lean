@@ -191,45 +191,6 @@ theorem basis_of_addEquiv (N : ℕ) [NeZero N] (e : ZMod N × ZMod N ≃+ Submod
       ext <;> simp
     rw [h2, hαβ]
 
-theorem nsmul_add_eq_zero_of_coprime {m n : ℕ} (P Q : V) (hP : m • P = 0) (hQ : n • Q = 0) :
-    (m * n) • (P + Q) = 0 := by
-  rw [nsmul_add, mul_comm m n, mul_nsmul', hP, nsmul_zero, mul_comm n m, mul_nsmul', hQ, nsmul_zero, add_zero]
-
-theorem eq_zero_of_nsmul_eq_zero_of_coprime {m n : ℕ} (hmn : Nat.Coprime m n) (X : V) (hm : m • X = 0)
-    (hn : n • X = 0) : X = 0 := by
-  obtain ⟨u, v, huv⟩ := (Nat.isCoprime_iff_coprime.2 hmn : IsCoprime (m : ℤ) (n : ℤ))
-  have h1 : (u * m + v * n) • X = X := by rw [huv, one_zsmul]
-  rw [← h1, add_zsmul, mul_zsmul, mul_zsmul, natCast_zsmul, natCast_zsmul, hm, hn, zsmul_zero, zsmul_zero,
-    add_zero]
-
-theorem combined_basis {m n : ℕ} (hmn : Nat.Coprime m n) (P₁ P₂ Q₁ Q₂ : V)
-    (hP₁ : m • P₁ = 0) (hP₂ : m • P₂ = 0)
-    (hPi : ∀ a b : ℤ, a • P₁ + b • P₂ = 0 → (m : ℤ) ∣ a ∧ (m : ℤ) ∣ b)
-    (hQ₁ : n • Q₁ = 0) (hQ₂ : n • Q₂ = 0)
-    (hQi : ∀ a b : ℤ, a • Q₁ + b • Q₂ = 0 → (n : ℤ) ∣ a ∧ (n : ℤ) ∣ b) :
-    (m * n) • (P₁ + Q₁) = 0 ∧ (m * n) • (P₂ + Q₂) = 0 ∧
-    ∀ a b : ℤ, a • (P₁ + Q₁) + b • (P₂ + Q₂) = 0 → ((m * n : ℕ) : ℤ) ∣ a ∧ ((m * n : ℕ) : ℤ) ∣ b := by
-  refine ⟨nsmul_add_eq_zero_of_coprime P₁ Q₁ hP₁ hQ₁, nsmul_add_eq_zero_of_coprime P₂ Q₂ hP₂ hQ₂, ?_⟩
-  intro a b hab
-  set X := a • P₁ + b • P₂ with hX
-  set Y := a • Q₁ + b • Q₂ with hY
-  have hXY : X + Y = 0 := by rw [hX, hY, ← hab]; simp only [zsmul_add]; abel
-  have hmX : m • X = 0 := by
-    rw [hX, nsmul_add, smul_comm, hP₁, smul_comm m b, hP₂, zsmul_zero, zsmul_zero, add_zero]
-  have hnY : n • Y = 0 := by
-    rw [hY, nsmul_add, smul_comm, hQ₁, smul_comm n b, hQ₂, zsmul_zero, zsmul_zero, add_zero]
-  have hnX : n • X = 0 := by
-    have : X = -Y := eq_neg_of_add_eq_zero_left hXY
-    rw [this, smul_neg, hnY, neg_zero]
-  have hX0 : X = 0 := eq_zero_of_nsmul_eq_zero_of_coprime hmn X hmX hnX
-  have hY0 : Y = 0 := by rwa [hX0, zero_add] at hXY
-  obtain ⟨hma, hmb⟩ := hPi a b (by rw [← hX]; exact hX0)
-  obtain ⟨hna, hnb⟩ := hQi a b (by rw [← hY]; exact hY0)
-  have hcopZ : IsCoprime (m : ℤ) (n : ℤ) := Nat.isCoprime_iff_coprime.2 hmn
-  refine ⟨?_, ?_⟩
-  · rw [Nat.cast_mul]; exact hcopZ.mul_dvd hma hna
-  · rw [Nat.cast_mul]; exact hcopZ.mul_dvd hmb hnb
-
 end Torsion
 
 section Descent

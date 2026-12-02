@@ -50,10 +50,6 @@ def vball (n : ℤ) : Set Fu := {y | Valued.v y ≤ WithZero.exp n}
 
 theorem mem_vball_iff (n : ℤ) (y : Fu) : y ∈ vball F u n ↔ Valued.v y ≤ WithZero.exp n := Iff.rfl
 
-theorem vball_zero : vball F u 0 = (𝒪u : Set Fu) := by
-  ext y
-  rw [mem_vball_iff, WithZero.exp_zero, SetLike.mem_coe, IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers]
-
 theorem vball_eq_preimage {c : Fu} {n : ℤ} (hc : Valued.v c = WithZero.exp (-n)) :
     vball F u n = (fun y => c * y) ⁻¹' (𝒪u : Set Fu) := by
   ext y
@@ -66,27 +62,6 @@ theorem isOpen_vball (n : ℤ) : IsOpen (vball F u n) := by
     rw [map_zpow₀, hπ, ← WithZero.exp_zsmul]; simp
   rw [vball_eq_preimage F u hc]
   exact ((NumberField.AdelicHaar.fact_isOpen_adicCompletionIntegers (𝓞 F) F).out u).preimage (continuous_const_mul _)
-
-theorem isCompact_vball (n : ℤ) : IsCompact (vball F u n) := by
-  obtain ⟨π, hπ⟩ := exists_valued_eq_exp_neg_one F u
-  have hπ0 : π ≠ 0 := by
-    intro h; rw [h, map_zero] at hπ; exact WithZero.exp_ne_zero hπ.symm
-  have hc : Valued.v (π ^ n) = WithZero.exp (-n) := by
-    rw [map_zpow₀, hπ, ← WithZero.exp_zsmul]; simp
-  have hcn0 : π ^ n ≠ 0 := zpow_ne_zero n hπ0
-  have hK : IsCompact (𝒪u : Set Fu) :=
-    isCompact_iff_compactSpace.2 (NumberField.AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 F) F u)
-  have himage : vball F u n = (fun y => (π ^ n)⁻¹ * y) '' (𝒪u : Set Fu) := by
-    rw [vball_eq_preimage F u hc]
-    ext y
-    constructor
-    · intro hy
-      exact ⟨π ^ n * y, hy, by beta_reduce; rw [← mul_assoc, inv_mul_cancel₀ hcn0, one_mul]⟩
-    · rintro ⟨z, hz, rfl⟩
-      show π ^ n * ((π ^ n)⁻¹ * z) ∈ (𝒪u : Set Fu)
-      rwa [← mul_assoc, mul_inv_cancel₀ hcn0, one_mul]
-  rw [himage]
-  exact hK.image (continuous_const_mul _)
 
 def poleOrder (y : Fu) : ℕ := (WithZero.log (Valued.v y)).toNat
 
@@ -105,9 +80,6 @@ theorem valued_le_exp_neg_one_of_lt_one {y : Fu} (hy : Valued.v y < 1) : Valued.
     have h : WithZero.log (Valued.v y) < 0 := by
       rw [WithZero.log_lt_iff_lt_exp h0, WithZero.exp_zero]; exact hy
     omega
-
-theorem isClosed_integers : IsClosed (𝒪u : Set Fu) :=
-  (isCompact_iff_compactSpace.2 (NumberField.AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 F) F u)).isClosed
 
 end LocalField
 

@@ -209,22 +209,6 @@ structure AutomorphyDatum31 (pins : CarrierPins ℚ) (ψ : AddChar (AdeleRing (�
     IsCosetEigenfunction ((localMaximalCompact3 (𝓞 ℚ) ℚ p).map (localToAdelic3 p))
       (localToAdelic3 p (heckeGen2 p)) form (lam2 p)
 
-def AutomorphyDatum31.zero (pins : CarrierPins ℚ) (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ)
-    (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (a : HeightOneSpectrum (𝓞 ℚ) → ℕ)
-    (ω : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (lam1 lam2 : HeightOneSpectrum (𝓞 ℚ) → ℂ) :
-    AutomorphyDatum31 pins ψ S a ω 0 lam1 lam2 where
-  form := 0
-  continuous := continuous_const
-  automorphic := fun _ _ => rfl
-  central := fun _ _ => by simp
-  moderateGrowth := isModerateGrowth3_zero ℚ
-  equivariant := fun _ _ _ _ _ _ _ => by simp
-  whittaker_eq := fun _ _ => by simp only [whittaker3, Pi.zero_apply, zero_mul, MeasureTheory.integral_zero]
-  cuspidalP21 := fun _ _ => by simp
-  heckeInvariant := fun _ _ _ _ _ => rfl
-  hecke1 := fun p _ => isCosetEigenfunction_zero _ _ (lam1 p)
-  hecke2 := fun p _ => isCosetEigenfunction_zero _ _ (lam2 p)
-
 end Global
 
 end LanglandsTunnell.CubicInduction

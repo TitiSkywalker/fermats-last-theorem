@@ -85,24 +85,6 @@ scoped instance compactSpace_Kc : CompactSpace (Kc K) :=
   isCompact_iff_compactSpace.mp
     (NumberField.InfiniteAdeleRing.exists_mem_borelSubgroup_mul_eq_and_isCompact_iInf_rowIsometrySubgroup K).2
 
-theorem diagUnits2_eq_scalar_mul (a t : (InfiniteAdeleRing K)ˣ) :
-    diagUnits2 a (a * t) = Matrix.GeneralLinearGroup.scalar (Fin 2) (a * t) * diagUnits2 t⁻¹ 1 := by
-  refine Units.ext ?_
-  rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
-    Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem unipotent_conj_diagUnits2 (p q : (InfiniteAdeleRing K)ˣ) (y : InfiniteAdeleRing K) :
-    AutomorphicForm.unipotentGL2 (-y) * diagUnits2 p q * AutomorphicForm.unipotentGL2 y =
-      diagUnits2 p q * AutomorphicForm.unipotentGL2 (y - ((p⁻¹ : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K) * (q : InfiniteAdeleRing K) * y) := by
-  refine Units.ext ?_
-  simp only [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2, AutomorphicForm.unipotentGL2_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · rw [mul_sub, ← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul]
-    ring
-
 section PerPlace
 
 variable {F : Type*} [NormedField F]
@@ -154,8 +136,6 @@ theorem localHeight_mul_localHeight_weyl_mul_of_val (g w' : GL (Fin 2) F) (p q y
 
 end PerPlace
 
-abbrev wK : GL (Fin 2) (InfiniteAdeleRing K) := AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K)
-
 theorem val_wK : ((AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K) : GL (Fin 2) (InfiniteAdeleRing K)) :
     Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) = !![0, 1; 1, 0] := by
   ext i j
@@ -175,36 +155,6 @@ def archWeight (x : GL (Fin 2) (InfiniteAdeleRing K)) : ℝ :=
   -Real.log (AutomorphicForm.WindowedSiegel.archHeight K x)
     - Real.log (AutomorphicForm.WindowedSiegel.archHeight K
         (AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K) * x))
-
-theorem weight_top_eq_archWeight :
-    (fun x : GL (Fin 2) (InfiniteAdeleRing K) =>
-            (∑ w : NumberField.InfinitePlace K, (w.mult : ℝ) *
-            Real.log
-              (AutomorphicForm.WindowedSiegel.topNormSq
-                  ((NumberField.AdelicLevel.archComponent K w x : GL (Fin 2) w.Completion) :
-                    Matrix (Fin 2) (Fin 2) w.Completion) *
-                AutomorphicForm.WindowedSiegel.rowNormSq
-                  ((NumberField.AdelicLevel.archComponent K w x : GL (Fin 2) w.Completion) :
-                    Matrix (Fin 2) (Fin 2) w.Completion) /
-                ‖((NumberField.AdelicLevel.archComponent K w x : GL (Fin 2) w.Completion) :
-                    Matrix (Fin 2) (Fin 2) w.Completion).det‖ ^ 2))) =
-    (fun y : GL (Fin 2) (InfiniteAdeleRing K) =>
-            -Real.log (AutomorphicForm.WindowedSiegel.archHeight K y)
-              - Real.log (AutomorphicForm.WindowedSiegel.archHeight K
-                  (AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K) * y))) := by
-  funext x
-  unfold AutomorphicForm.WindowedSiegel.archHeight
-  rw [Real.log_prod (fun v _ => (pow_pos (AutomorphicForm.WindowedSiegel.localHeight_pos _) _).ne'),
-    Real.log_prod (fun v _ => (pow_pos (AutomorphicForm.WindowedSiegel.localHeight_pos _) _).ne'),
-    neg_sub_left, ← Finset.sum_add_distrib, ← Finset.sum_neg_distrib]
-  refine Finset.sum_congr rfl fun v _ => ?_
-  rw [Real.log_pow, Real.log_pow, ← mul_add, ← mul_neg, map_mul,
-    ← Real.log_mul (AutomorphicForm.WindowedSiegel.localHeight_pos _).ne'
-      (AutomorphicForm.WindowedSiegel.localHeight_pos _).ne',
-    ← Real.log_inv]
-  congr 1
-  conv_rhs => rw [mul_comm]
-  rw [localHeight_mul_localHeight_weyl_mul _ _ (val_archComponent_wK K v), inv_inv]
 
 theorem archWeight_mul_rowIsometry (x : GL (Fin 2) (InfiniteAdeleRing K)) {k : GL (Fin 2) (InfiniteAdeleRing K)}
     (hk : ∀ v : InfinitePlace K, AutomorphicForm.WindowedSiegel.IsRowIsometry (archComponent K v k)) :

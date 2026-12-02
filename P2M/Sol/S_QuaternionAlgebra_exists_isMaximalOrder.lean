@@ -142,9 +142,6 @@ def stdOrder : Submodule ℤ ℍ[ℚ, a, b] where
 
 variable {a b}
 
-theorem mem_stdOrder_iff {x : ℍ[ℚ, a, b]} :
-    x ∈ stdOrder a b ↔ ∃ r s t u : ℤ, x = ⟨r, a.den * s, b.den * t, a.den * b.den * u⟩ := Iff.rfl
-
 theorem one_mem_stdOrder : (1 : ℍ[ℚ, a, b]) ∈ stdOrder a b :=
   ⟨1, 0, 0, 0, by ext <;> simp⟩
 

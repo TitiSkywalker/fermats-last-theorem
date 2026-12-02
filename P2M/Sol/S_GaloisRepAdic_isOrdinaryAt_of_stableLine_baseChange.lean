@@ -15,58 +15,6 @@ section Sat
 variable {A : Type} [CommRing A] [IsDomain A]
 variable {V : Type} [AddCommGroup V] [Module A V]
 
-def sat (N : Submodule A V) : Submodule A V where
-  carrier := {v | ∃ a : A, a ≠ 0 ∧ a • v ∈ N}
-  add_mem' := by
-    rintro x y ⟨a, ha, hax⟩ ⟨b, hb, hby⟩
-    refine ⟨a * b, mul_ne_zero ha hb, ?_⟩
-    rw [smul_add]
-    refine N.add_mem ?_ ?_
-    · rw [mul_comm, mul_smul]; exact N.smul_mem b hax
-    · rw [mul_smul]; exact N.smul_mem a hby
-  zero_mem' := ⟨1, one_ne_zero, by simp⟩
-  smul_mem' := by
-    rintro c x ⟨a, ha, hax⟩
-    exact ⟨a, ha, by rw [smul_comm]; exact N.smul_mem c hax⟩
-
-theorem mem_sat {N : Submodule A V} {v : V} :
-    v ∈ sat N ↔ ∃ a : A, a ≠ 0 ∧ a • v ∈ N := Iff.rfl
-
-theorem le_sat (N : Submodule A V) : N ≤ sat N :=
-  fun v hv => ⟨1, one_ne_zero, by simpa using hv⟩
-
-theorem sat_ne_bot {N : Submodule A V} (hN : N ≠ ⊥) : sat N ≠ ⊥ := by
-  intro h
-  exact hN (le_bot_iff.mp (h ▸ le_sat N))
-
-theorem sat_saturated {N : Submodule A V} {a : A} {v : V} (ha : a ≠ 0)
-    (hav : a • v ∈ sat N) : v ∈ sat N := by
-  obtain ⟨b, hb, hbav⟩ := hav
-  exact ⟨b * a, mul_ne_zero hb ha, by rwa [mul_smul]⟩
-
-theorem sat_stable {N : Submodule A V} (T : V →ₗ[A] V)
-    (hT : ∀ v ∈ N, T v ∈ N) : ∀ v ∈ sat N, T v ∈ sat N := by
-  rintro v ⟨a, ha, hav⟩
-  exact ⟨a, ha, by rw [← map_smul]; exact hT _ hav⟩
-
-theorem sat_pairDep {N : Submodule A V}
-    (hdep : ∀ x ∈ N, ∀ y ∈ N, ∃ c d : A, ¬(c = 0 ∧ d = 0) ∧ c • x + d • y = 0) :
-    ∀ x ∈ sat N, ∀ y ∈ sat N,
-      ∃ c d : A, ¬(c = 0 ∧ d = 0) ∧ c • x + d • y = 0 := by
-  rintro x ⟨a, ha, hax⟩ y ⟨b, hb, hby⟩
-  obtain ⟨c, d, hcd, hrel⟩ := hdep _ hax _ hby
-  refine ⟨c * a, d * b, ?_, ?_⟩
-  · rintro ⟨hca, hdb⟩
-    refine hcd ⟨?_, ?_⟩
-    · rcases mul_eq_zero.mp hca with h | h
-      · exact h
-      · exact absurd h ha
-    · rcases mul_eq_zero.mp hdb with h | h
-      · exact h
-      · exact absurd h hb
-  · rw [mul_smul, mul_smul]
-    exact hrel
-
 end Sat
 
 section Engine
@@ -174,58 +122,6 @@ section Coords
 
 variable {A : Type} [CommRing A] [IsDomain A]
 variable {V : Type} [AddCommGroup V] [Module A V]
-
-omit [IsDomain A] in
-
-theorem coeff_eq_of_combo_eq {B : Type} [CommRing B] [Algebra A B]
-    (e : Module.Basis (Fin 2) A V) (c0 c1 d0 d1 : B)
-    (h : c0 • ((e.baseChange B) 0) + c1 • ((e.baseChange B) 1)
-       = d0 • ((e.baseChange B) 0) + d1 • ((e.baseChange B) 1)) :
-    c0 = d0 ∧ c1 = d1 := by
-  have hfs := congrArg (fun z => (e.baseChange B).repr z) h
-  simp only [map_add, map_smul, Module.Basis.repr_self] at hfs
-  constructor
-  · have h2 := DFunLike.congr_fun hfs (0 : Fin 2)
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_eq_same,
-      Finsupp.single_eq_of_ne (show (0 : Fin 2) ≠ 1 by decide), smul_eq_mul, mul_one,
-      mul_zero, add_zero] at h2
-    exact h2
-  · have h2 := DFunLike.congr_fun hfs (1 : Fin 2)
-    simp only [Finsupp.add_apply, Finsupp.smul_apply, Finsupp.single_eq_same,
-      Finsupp.single_eq_of_ne (show (1 : Fin 2) ≠ 0 by decide), smul_eq_mul, mul_one,
-      mul_zero, zero_add] at h2
-    exact h2
-
-theorem pair_dep_of_det_eq_zero (e : Module.Basis (Fin 2) A V) (x y : V)
-    (hdet : e.repr x 0 * e.repr y 1 - e.repr x 1 * e.repr y 0 = 0) :
-    ∃ c d : A, ¬(c = 0 ∧ d = 0) ∧ c • x + d • y = 0 := by
-  have hx := e.sum_repr x
-  have hy := e.sum_repr y
-  rw [Fin.sum_univ_two] at hx hy
-  set x0 := e.repr x 0 with hx0def
-  set x1 := e.repr x 1 with hx1def
-  set y0 := e.repr y 0 with hy0def
-  set y1 := e.repr y 1 with hy1def
-  by_cases h0 : x0 = 0
-  · by_cases h1 : x1 = 0
-    · refine ⟨1, 0, by simp, ?_⟩
-      have hxz : x = 0 := by rw [← hx, h0, h1, zero_smul, zero_smul, add_zero]
-      rw [hxz]; simp
-    · have hy0 : y0 = 0 := by
-        rw [h0, zero_mul, zero_sub, neg_eq_zero] at hdet
-        rcases mul_eq_zero.mp hdet with h | h
-        · exact absurd h h1
-        · exact h
-      refine ⟨-y1, x1, fun hc => h1 hc.2, ?_⟩
-      rw [← hx, ← hy]
-      match_scalars
-      · linear_combination (-y1) * h0 + x1 * hy0
-      · ring
-  · refine ⟨-y0, x0, fun hc => h0 hc.2, ?_⟩
-    rw [← hx, ← hy]
-    match_scalars
-    · ring
-    · linear_combination hdet
 
 end Coords
 

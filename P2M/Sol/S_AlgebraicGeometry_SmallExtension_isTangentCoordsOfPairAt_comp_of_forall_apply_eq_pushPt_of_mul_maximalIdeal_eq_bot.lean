@@ -177,15 +177,6 @@ theorem toE_mul_sc (c : ResidueField T') (t : (ResidueField T' ⊗[T'] C) ⊗[Re
 theorem sc_mul_sc (c d : ResidueField T') : sc V C c * sc V C d = sc V C (c * d) := by
   rw [sc_def, sc_def, sc_def, Algebra.TensorProduct.tmul_mul_tmul, one_mul, ← map_mul]
 
-theorem sc_one : sc V C (1 : ResidueField T') = 1 := by
-  rw [sc_def, map_one]; rfl
-
-theorem sc_zero : sc V C (0 : ResidueField T') = 0 := by
-  rw [sc_def, map_zero, TensorProduct.zero_tmul]
-
-theorem sc_add (c d : ResidueField T') : sc V C (c + d) = sc V C c + sc V C d := by
-  rw [sc_def, sc_def, sc_def, map_add, TensorProduct.add_tmul]
-
 theorem vPart_toE (t : (ResidueField T' ⊗[T'] C) ⊗[ResidueField T'] V) : vPart T' V C (toE V C t) = t := by
   induction t using TensorProduct.induction_on with
   | zero => rw [map_zero, map_zero]

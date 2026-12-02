@@ -44,10 +44,6 @@ def F (I : Ideal O) (m n : ℕ) : Ideal (MvPowerSeries (Fin 2) O) where
 theorem mem_F {I : Ideal O} {m n : ℕ} {G : MvPowerSeries (Fin 2) O} :
     G ∈ F I m n ↔ ∀ e : Fin 2 →₀ ℕ, coeff e G ∈ I ^ (n - m * e.degree) := Iff.rfl
 
-theorem F_antitone (I : Ideal O) (m : ℕ) {n n' : ℕ} (h : n ≤ n') : F I m n' ≤ F I m n := by
-  intro G hG e
-  exact Ideal.pow_le_pow_right (by omega) (hG e)
-
 theorem F_zero (I : Ideal O) (m : ℕ) : F I m 0 = ⊤ := by
   ext G; simp [mem_F]
 
@@ -67,12 +63,6 @@ theorem mul_mem_F {I : Ideal O} {m a b : ℕ} {G H : MvPowerSeries (Fin 2) O}
   generalize m * p.2.degree = y at hm' ⊢
   omega
 
-theorem pow_mem_F {I : Ideal O} {m a : ℕ} {G : MvPowerSeries (Fin 2) O} (hG : G ∈ F I m a) (k : ℕ) :
-    G ^ k ∈ F I m (a * k) := by
-  induction k with
-  | zero => rw [pow_zero, mul_zero, F_zero]; trivial
-  | succ k ih => rw [pow_succ, Nat.mul_succ]; exact mul_mem_F ih hG
-
 theorem C_mem_F {I : Ideal O} {m k : ℕ} {c : O} (hc : c ∈ I ^ k) : (C c : MvPowerSeries (Fin 2) O) ∈ F I m k := by
   classical
   intro e
@@ -80,9 +70,6 @@ theorem C_mem_F {I : Ideal O} {m k : ℕ} {c : O} (hc : c ∈ I ^ k) : (C c : Mv
   split_ifs with he
   · subst he; simpa using hc
   · exact Ideal.zero_mem _
-
-theorem C_mem_F_zero (I : Ideal O) (m : ℕ) (c : O) : (C c : MvPowerSeries (Fin 2) O) ∈ F I m 0 := by
-  rw [F_zero]; trivial
 
 theorem X_mem_F (I : Ideal O) (m : ℕ) (i : Fin 2) : (X i : MvPowerSeries (Fin 2) O) ∈ F I m m := by
   classical
@@ -184,9 +171,6 @@ section Chart
 
 variable {q : ℕ} [Fact q.Prime] {O : Type} [CommRing O] {ϖ : O} (pr : ChartPresentation q O ϖ)
 
-theorem constantCoeff_drinfeldForm : constantCoeff (drinfeldForm q O) = 0 := by
-  simp [drinfeldForm, constantCoeff_X]
-
 theorem coeff_drinfeldForm_eq_zero_of_degree_lt (e : Fin 2 →₀ ℕ) (he : e.degree < q + 1) :
     coeff e (drinfeldForm q O) = 0 := by
   classical
@@ -261,10 +245,6 @@ theorem coeff_f_mul_u (e : Fin 2 →₀ ℕ) (he : e.degree ≤ q + 1) :
   · intro h
     exfalso; apply h
     rw [Finset.HasAntidiagonal.mem_antidiagonal, add_zero]
-
-theorem constantCoeff_f : constantCoeff pr.f = 0 := by
-  rw [← coeff_zero_eq_constantCoeff_apply]
-  exact coeff_f_eq_zero_of_degree_lt pr 0 (by simp)
 
 end Chart
 

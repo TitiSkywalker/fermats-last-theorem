@@ -102,16 +102,6 @@ end Generic
 theorem comp_toLoc {X Y Z : Scheme.{0}} (u : X ⟶ Y) (v : Y ⟶ Z) :
     v.op.toLoc ≫ u.op.toLoc = (u ≫ v).op.toLoc := rfl
 
-theorem τl_eqToHom {B : Type*} [Bicategory B] {a b : Bicategory.Adj B} {u v : a ⟶ b} (h : u = v) :
-    (eqToHom h).τl = eqToHom (congrArg (fun w : a ⟶ b => w.l) h) := by
-  subst h
-  simp
-
-theorem toNatTrans_app_eqToHom {C D : Cat.{0, 1}} {u v : C ⟶ D} (h : u = v) (X : C) :
-    (eqToHom h).toNatTrans.app X = eqToHom (by rw [h]) := by
-  subst h
-  simp
-
 theorem L2core' {A : Scheme.{0}} (nn T : A ⟶ A) (fg : (LocallyDiscrete.mk (Opposite.op A)) ⟶ (LocallyDiscrete.mk (Opposite.op A)))
     (h : nn.op.toLoc ≫ T.op.toLoc = fg) (M : A.Modules) :
     (((Scheme.Modules.pseudofunctor.{0}).comp Bicategory.Adj.forget₁).mapComp' nn.op.toLoc T.op.toLoc fg h).hom.toNatTrans.app M =

@@ -124,10 +124,6 @@ def liftRingHom : ↥(laurentBaseChange L F₀) →+* ↥(laurentBaseChange Ω F
   ((coeffMap τ.toRingHom).comp (laurentBaseChange L F₀).toSubring.subtype).codRestrict
     (laurentBaseChange Ω F₀).toSubring (fun x => coeffMap_mem_laurentBaseChange' τ F₀ x.2)
 
-theorem coe_liftRingHom (x : ↥(laurentBaseChange L F₀)) :
-    ((liftRingHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
-  rfl
-
 def liftHom : letI := algebraOfLift τ F₀; ↥(laurentBaseChange L F₀) →ₐ[L] ↥(laurentBaseChange Ω F₀) :=
   letI := algebraOfLift τ F₀
   { liftRingHom τ F₀ with
@@ -208,63 +204,15 @@ section PlaceAlong
 variable {K K' F F' : Type*} [Field K] [Field K'] [Field F] [Field F'] [Algebra K K']
   [Algebra K' F] [Algebra K F] [IsScalarTower K K' F] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
 
-theorem ramificationIndexAlong_restrictScalars_forgetConstants (φ : F →ₐ[K'] F') (w : Place K' F') :
-    Place.ramificationIndexAlong (φ.restrictScalars K) (w.forgetConstants (K := K)) = Place.ramificationIndexAlong φ w :=
-  rfl
-
-theorem restrictAlong_restrictScalars_forgetConstants (φ : F →ₐ[K'] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K' F') :
-    (w.forgetConstants (K := K)).restrictAlong (φ.restrictScalars K) hφ = (w.restrictAlong φ hφ).forgetConstants (K := K) :=
-  rfl
-
 end PlaceAlong
 
 section AlongEq
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem ramificationIndexAlong_eq (φ : F →ₐ[K] F') (w : Place K F') :
-    Place.ramificationIndexAlong φ w = (letI := φ.toRingHom.toAlgebra; w.ramificationIndex F) :=
-  rfl
-
 end AlongEq
 
 section Inclusion
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 3200000 in
-
-theorem isIntegral_inclusion
-    (L : Type) [Field L]
-    (K : IntermediateField L (LaurentSeries L)) (K₁ : IntermediateField L (LaurentSeries L)) (hle : K₁ ≤ K)
-    (j : ↥K) (hjK₁ : ((j : LaurentSeries L)) ∈ K₁)
-    (hFD : FiniteDimensional ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K) :
-    (IntermediateField.inclusion hle).toRingHom.IsIntegral := by
-  classical
-  haveI := hFD
-  set E := IntermediateField.adjoin L ({j} : Set ↥K) with hE
-
-  have hEK₁ : ∀ x : ↥E, (((x : ↥K) : LaurentSeries L)) ∈ K₁ := by
-    have hle' : E ≤ IntermediateField.comap K.val K₁ := by
-      rw [hE, IntermediateField.adjoin_le_iff]
-      intro y hy
-      rw [Set.mem_singleton_iff] at hy
-      subst hy
-      exact hjK₁
-    intro x
-    exact hle' x.2
-  let ψ : ↥E →+* ↥K₁ :=
-    { toFun := fun x => ⟨((x : ↥K) : LaurentSeries L), hEK₁ x⟩
-      map_one' := Subtype.ext rfl
-      map_mul' := fun _ _ => Subtype.ext rfl
-      map_zero' := Subtype.ext rfl
-      map_add' := fun _ _ => Subtype.ext rfl }
-  have hψ : (IntermediateField.inclusion hle).toRingHom.comp ψ = algebraMap ↥E ↥K := by
-    ext x
-    rfl
-  intro y
-  have hy : IsIntegral ↥E y := Algebra.IsIntegral.isIntegral y
-  refine ⟨(minpoly ↥E y).map ψ, (minpoly.monic hy).map ψ, ?_⟩
-  rw [Polynomial.eval₂_map, hψ, ← Polynomial.aeval_def, minpoly.aeval]
 
 end Inclusion
 

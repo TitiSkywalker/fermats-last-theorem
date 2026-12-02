@@ -92,10 +92,6 @@ theorem castPt_mul (L : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T �
     castPt h (L.mul t₁ P Q) = L.mul t₂ (castPt h P) (castPt h Q) := by
   subst h; rfl
 
-theorem castPt_one (L : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) :
-    castPt h (L.one t₁) = L.one t₂ := by
-  subst h; rfl
-
 end PointArith
 
 section Transfer

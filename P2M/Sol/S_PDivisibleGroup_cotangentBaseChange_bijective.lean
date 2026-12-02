@@ -98,12 +98,6 @@ theorem Ψ_mul_eq_zero {u w : B} (hu : u ∈ IS) (hw : w ∈ IS) : Ψ G S v (u *
     rw [← mul_assoc]
     exact hx hbu
 
-theorem Ψ_eq_zero_of_mem_sq {z : B} (hz : z ∈ (IS) ^ 2) : Ψ G S v z = 0 := by
-  rw [pow_two] at hz
-  refine Submodule.mul_induction_on hz (fun u hu w hw => Ψ_mul_eq_zero G S v hu hw) ?_
-  intro x y hx hy
-  rw [map_add, hx, hy, add_zero]
-
 noncomputable def ΨI : (IS) →ₗ[S] S ⊗[R] G.Cotangent v :=
   (Ψ G S v).comp ((Submodule.subtype (IS)).restrictScalars S)
 

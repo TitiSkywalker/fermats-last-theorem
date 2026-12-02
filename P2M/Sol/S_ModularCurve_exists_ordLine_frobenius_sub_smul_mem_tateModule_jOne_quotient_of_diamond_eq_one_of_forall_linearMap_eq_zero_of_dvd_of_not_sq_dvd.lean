@@ -116,11 +116,6 @@ section TatePlumbing
 
 variable {M p : ℕ} [Fact p.Prime]
 
-theorem gal_rep_apply (σ : Gal) (w : TateModule p (JOne M)) (n : ℕ) :
-    ((TateModule.rep p (JOne M) Gal σ w : TateModule p (JOne M)) : ℕ → JOne M) n
-      = σ • (w : ℕ → JOne M) n :=
-  TateModule.rep_apply _ _ _
-
 theorem diamond_rep_apply (hcomm : HeckeDiamondCommuteBar M) (d : ℕ) (w : TateModule p (JOne M))
     (n : ℕ) :
     (letI := heckeModuleOneBar M
@@ -129,15 +124,6 @@ theorem diamond_rep_apply (hcomm : HeckeDiamondCommuteBar M) (d : ℕ) (w : Tate
   letI := heckeModuleOneBar M
   rw [TateModule.rep_apply]
   exact heckeModuleOneBar_diamondGen_smul hcomm d _
-
-theorem hecke_rep_apply (hcomm : HeckeDiamondCommuteBar M) (ℓ : Nat.Primes) (w : TateModule p (JOne M))
-    (n : ℕ) :
-    (letI := heckeModuleOneBar M
-     ((TateModule.rep p (JOne M) HeckeAlgOne (heckeGenOne ℓ) w : TateModule p (JOne M)) :
-        ℕ → JOne M) n) = heckeOperatorOneBar M ℓ ((w : ℕ → JOne M) n) := by
-  letI := heckeModuleOneBar M
-  rw [TateModule.rep_apply]
-  exact heckeModuleOneBar_heckeGenOne_smul hcomm ℓ _
 
 variable (M p) in
 
@@ -150,11 +136,6 @@ def Tfix : Submodule ℤ_[p] (TateModule p (JOne M)) where
     rw [TateModule.coe_zero, Pi.zero_apply, map_zero]
   smul_mem' := fun a x hx n d hd => by
     rw [TateModule.smul_apply, map_zsmul, hx n d hd]
-
-theorem mem_Tfix {x : TateModule p (JOne M)} :
-    x ∈ Tfix M p ↔ ∀ (n : ℕ), ∀ d ∈ normFreeRepsAt M p,
-      diamondOneBar M d ((x : ℕ → JOne M) n) = (x : ℕ → JOne M) n :=
-  Iff.rfl
 
 def tmap {A B : Type} [AddCommGroup A] [AddCommGroup B] (φ : A →+ B) :
     TateModule p A →ₗ[ℤ_[p]] TateModule p B where

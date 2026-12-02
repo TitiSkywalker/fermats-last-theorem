@@ -29,10 +29,6 @@ variable {X : Scheme.{u}} (M : X.Modules)
 abbrev resTop (s : Γ(M, ⊤)) (V : X.Opens) : Γ(M, V) :=
   M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s
 
-def IsFrameOn (s : Γ(M, ⊤)) (V : X.Opens) : Prop :=
-  ∀ V' : X.Opens, V' ≤ V →
-    Function.Bijective fun g : Γ(X, V') => g • (M.presheaf.map (homOfLE (le_top : V' ≤ ⊤)).op s : Γ(M, V'))
-
 variable {M}
 
 theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
@@ -43,24 +39,6 @@ theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
 namespace IsFrameOn
 
 variable {s t : Γ(M, ⊤)} {V W : X.Opens}
-
-theorem mono (h : IsFrameOn M s V) (hWV : W ≤ V) : IsFrameOn M s W :=
-  fun V' hV' => h V' (hV'.trans hWV)
-
-theorem bijective (h : IsFrameOn M s V) :
-    Function.Bijective fun g : Γ(X, V) => g • resTop M s V := h V le_rfl
-
-theorem injective (h : IsFrameOn M s V) {g g' : Γ(X, V)}
-    (hg : g • resTop M s V = g' • resTop M s V) : g = g' :=
-  h.bijective.1 hg
-
-theorem isUnit_of_eq_smul (hs : IsFrameOn M s V) (ht : IsFrameOn M t V) (g : Γ(X, V))
-    (hg : resTop M t V = g • resTop M s V) : IsUnit g := by
-  obtain ⟨g', hg'⟩ := ht.bijective.2 (resTop M s V)
-  simp only at hg'
-  rw [hg, ← mul_smul] at hg'
-  have h1 : g' * g = 1 := hs.injective (hg'.trans (one_smul _ _).symm)
-  exact isUnit_iff_exists_inv'.mpr ⟨g', h1⟩
 
 end IsFrameOn
 
@@ -76,18 +54,6 @@ local notation "ℙ" => Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
 def algR (V : X.Opens) : R →+* Γ(X, V) :=
   ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom
 
-theorem map_algR {V W : X.Opens} (ι : W ⟶ V) (r : R) :
-    X.presheaf.map ι.op (algR f V r) = algR f W r := by
-  change ((((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op) ≫
-    X.presheaf.map ι.op).hom r) = _
-  simp only [algR, Category.assoc, ← Functor.map_comp, ← op_comp]
-  rfl
-
-theorem algR_top (r : R) : algR f ⊤ r = f.appTop ((Scheme.ΓSpecIso (.of R)).inv r) := by
-  simp only [algR, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  have : (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)) = 𝟙 _ := rfl
-  rw [this, op_id, X.presheaf.map_id]; rfl
-
 section ChartDefs
 variable (t : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)) (i : Fin (N + 1))
   (V : X.Opens) (hle : V ≤ t ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i))
@@ -96,17 +62,10 @@ def chartRing (t : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R
     (V : X.Opens) (hle : V ≤ t ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i)) : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R) →+* Γ(X, V) :=
   (Proj.awayToSection 𝒜 (MvPolynomial.X i) ≫ t.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X i)) V hle).hom
 
-theorem chartRing_apply (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R)) :
-    chartRing t i V hle z = t.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X i)) V hle (Proj.awayToSection 𝒜 (MvPolynomial.X i) z) := rfl
-
 theorem map_app_awayToSection (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R)) :
     X.presheaf.map (homOfLE hle).op (t.app (Proj.basicOpen 𝒜 (MvPolynomial.X i)) (Proj.awayToSection 𝒜 (MvPolynomial.X i) z))
       = chartRing t i V hle z := by
   rw [← ConcreteCategory.comp_apply, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map]; rfl
-
-theorem map_chartRing {W : X.Opens} (h : W ≤ V) (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R)) :
-    X.presheaf.map (homOfLE h).op (chartRing t i V hle z) = chartRing t i W (h.trans hle) z := by
-  rw [chartRing_apply, ← ConcreteCategory.comp_apply, Scheme.Hom.appLE_map t hle (homOfLE h).op]; rfl
 
 include hle in
 
@@ -121,28 +80,6 @@ theorem fac : V.ι ≫ t = V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (chartRing
     rfl
   rw [← reassoc_of% h1, Iso.hom_inv_id_assoc]
 
-include hle in
-
-theorem chartRing_comp_algebraMap (hV : IsAffineOpen V) (ht : t ≫ ProjSpace.π R N = f) :
-    (chartRing t i V hle).comp (algebraMap R _) = algR f V := by
-  have h1 : V.ι ≫ f = V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom ((chartRing t i V hle).comp (algebraMap R _))) := by
-    rw [← ht, ← Category.assoc, fac t i V hle, Category.assoc, Category.assoc, ProjSpace.awayι_comp_π,
-      ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  have h2 : V.ι ≫ f = V.toSpecΓ ≫ Spec.map (CommRingCat.ofHom (algR f V)) := by
-    simp only [algR, CommRingCat.ofHom_hom, Spec.map_comp, Category.assoc]
-    rw [Scheme.Opens.toSpecΓ_SpecMap_presheaf_map_top_assoc, ← Scheme.toSpecΓ_naturality_assoc,
-      toSpecΓ_SpecMap_ΓSpecIso_inv (.of R), Category.comp_id]
-  rw [h1] at h2
-  haveI : IsIso V.toSpecΓ := by rw [← hV.isoSpec_hom]; infer_instance
-  rw [cancel_epi] at h2
-  have h3 := Spec.map_inj.mp h2
-  exact congrArg CommRingCat.Hom.hom h3
-
-include hle in
-theorem chartRing_algebraMap (hV : IsAffineOpen V) (ht : t ≫ ProjSpace.π R N = f) (r : R) :
-    chartRing t i V hle (algebraMap R _ r) = algR f V r := by
-  rw [← chartRing_comp_algebraMap f t i V hle hV ht]; rfl
-
 end ChartDefs
 
 end Chart
@@ -152,9 +89,6 @@ section Pres
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} {f : X ⟶ Spec (.of R)} {M : X.Modules} {N : ℕ}
   (𝔓 : M.ProjPresentation f N) (i : Fin (N + 1)) (V : X.Opens)
   (hle : V ≤ 𝔓.toProj ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i))
-
-include hle in
-theorem isFrameOn : IsFrameOn M (𝔓.σ i) V := fun V' h => 𝔓.frame i V' (h.trans hle)
 
 theorem chartRing_ratio_smul (l : Fin (N + 1)) :
     chartRing 𝔓.toProj i V hle (ProjSpace.ratio R N i l) • resTop M (𝔓.σ i) V = resTop M (𝔓.σ l) V := by
@@ -178,13 +112,6 @@ def fn (i : Fin (N + 1)) : Γ(X, ⊤) := (show Γ(X, ⊤) from 𝔓.σ i)
 
 def U (i : Fin (N + 1)) : X.Opens :=
   𝔓.toProj ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i)
-
-theorem resTop_unit (i : Fin (N + 1)) (V : X.Opens) :
-    (show Γ(X, V) from resTop (SheafOfModules.unit X.ringCatSheaf : X.Modules) (𝔓.σ i) V)
-      = X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (fn 𝔓 i) := rfl
-
-theorem unit_smul (V : X.Opens) (a : Γ(X, V)) (m : Γ((SheafOfModules.unit X.ringCatSheaf : X.Modules), V)) :
-    (show Γ(X, V) from (a • m)) = a * (show Γ(X, V) from m) := rfl
 
 theorem isUnit_res (i : Fin (N + 1)) : IsUnit (X.presheaf.map (homOfLE (le_top : U 𝔓 i ≤ ⊤)).op (fn 𝔓 i)) := by
   obtain ⟨g, hg⟩ := (𝔓.frame i (U 𝔓 i) le_rfl).2

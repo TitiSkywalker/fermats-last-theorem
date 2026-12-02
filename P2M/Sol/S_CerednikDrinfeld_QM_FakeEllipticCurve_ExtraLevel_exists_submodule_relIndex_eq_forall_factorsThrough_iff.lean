@@ -54,15 +54,6 @@ theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' 
     mapPt φ hφ P = mapPt φ' hφ' P := by
   subst h; rfl
 
-theorem mapPt_injective_of_isIso {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (φ : A ⟶ A') (hφ : φ ≫ f' = f) [IsIso φ]
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {P Q : SchemeHomOver t f} (h : mapPt φ hφ P = mapPt φ hφ Q) :
-    P = Q := by
-  apply Subtype.ext
-  have := congrArg Subtype.val h
-  simp only [mapPt] at this
-  exact (cancel_mono φ).1 this
-
 end GLUEaux
 
 namespace GLUEact
@@ -147,24 +138,6 @@ theorem nsmulPt_mul (n m : ℕ) (P : SchemeHomOver t f) :
   | zero => simp [nsmulPt]
   | succ n ih => rw [Nat.succ_mul, nsmulPt_add, ih]; simp only [nsmulPt]
 
-theorem nsmulPt_mod_eq_one {n m : ℕ} (P : SchemeHomOver t f)
-    (hn : nsmulPt L t n P = L.one t) (hm : nsmulPt L t m P = L.one t) : nsmulPt L t (n % m) P = L.one t := by
-  have e : n = n / m * m + n % m := (Nat.div_add_mod' n m).symm
-  have := hn
-  rw [e, nsmulPt_add, nsmulPt_mul, hm, nsmulPt_one_pt, L.one_mul] at this
-  exact this
-
-theorem eq_one_of_nsmulPt_eq_one_of_coprime {r N : ℕ} (hc : Nat.Coprime r N) (P : SchemeHomOver t f)
-    (hr : nsmulPt L t r P = L.one t) (hN : nsmulPt L t N P = L.one t) : P = L.one t := by
-  have key : ∀ a b : ℕ, nsmulPt L t a P = L.one t → nsmulPt L t b P = L.one t → nsmulPt L t (Nat.gcd a b) P = L.one t := by
-    intro a b
-    refine Nat.gcd.induction a b (fun n _ hn => by simpa using hn) (fun m n _ ih hm hn => ?_)
-    rw [Nat.gcd_rec]
-    exact ih (nsmulPt_mod_eq_one L t P hn hm) hm
-  have := key r N hr hN
-  rw [hc] at this
-  simpa [nsmulPt, L.one_mul] using this
-
 end GLUEgrp
 
 namespace GLUEbc
@@ -207,15 +180,6 @@ theorem eq_specMap_comp_pointOfClosedPoint {Z : Scheme.{u}} (g : Z ⟶ Spec (Com
     rw [← ht, hfrom, Category.assoc, Category.assoc, pointOfClosedPoint_comp, Category.comp_id] at this
     exact this
   rw [← ht', Category.assoc, ← hfrom, ht]
-
-theorem ext_of_base_eq {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g]
-    (k' : Type u) [Field k'] (sk : K →+* k')
-    {z₁ z₂ : Spec (CommRingCat.of k') ⟶ Z} (h₁ : z₁ ≫ g = Spec.map (CommRingCat.ofHom sk))
-    (h₂ : z₂ ≫ g = Spec.map (CommRingCat.ofHom sk))
-    (h : z₁.base (IsLocalRing.closedPoint k') = z₂.base (IsLocalRing.closedPoint k')) : z₁ = z₂ := by
-  rw [eq_specMap_comp_pointOfClosedPoint g k' sk z₁ h₁, eq_specMap_comp_pointOfClosedPoint g k' sk z₂ h₂]
-  congr 1
-  exact congrArg (fun y => pointOfClosedPoint g y (isClosed_singleton_of_isFinite g y)) h
 
 theorem base_specMap_comp {Z : Scheme.{u}} (k' : Type u) [Field k'] (sk : K →+* k')
     (p : Spec (CommRingCat.of K) ⟶ Z) :

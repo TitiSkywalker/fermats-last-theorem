@@ -69,11 +69,6 @@ theorem one_castOver {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec 
     L.one ι' = castOver h (L.one ι) := by
   subst h; rfl
 
-theorem nsmul_castOver {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {ι ι' : T ⟶ Spec (CommRingCat.of R)} (h : ι = ι') (n : ℕ) (u : SchemeHomOver ι f) :
-    L.nsmul ι' n (castOver h u) = castOver h (L.nsmul ι n u) := by
-  subst h; rfl
-
 theorem overId_eq_castOver {B T X : Scheme.{0}} {ι : T ⟶ B} {f : X ⟶ B} (x : SchemeHomOver ι f) :
     overId x = castOver (Category.id_comp ι).symm x := Subtype.ext rfl
 
@@ -86,69 +81,8 @@ theorem ofFibrePt_one {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
   rw [RelativeGroupLaw.baseChangePointToBase_one, one_castOver L (Category.id_comp ι).symm]
   rfl
 
-omit [Fact (Nat.Prime p)] [NeZero p] in
-theorem ext_unique_aux {X : Scheme.{0}} {f : X ⟶ base p} [IsSeparated f]
-    (P Q : SchemeHomOver Λ.σA f) (h : barPt A ≫ P.1 = barPt A ≫ Q.1) : P = Q := by
-  haveI : IsSeparated (RelativeGroupLaw.baseChangeStr Λ.σA f) := by
-    show IsSeparated (pullback.snd f Λ.σA); infer_instance
-  have key : toFibrePt P = toFibrePt Q := by
-    refine AlgebraicGeometry.SchemeHomOver.ext_of_forall_algebraicClosure_point_of_isReduced_of_flat
-      (R := ↥A) (AlgebraicClosure ℚ) (AlgebraicClosure ℚ) (gY := 𝟙 (Spec (CommRingCat.of ↥A)))
-      (gX := RelativeGroupLaw.baseChangeStr Λ.σA f) (toFibrePt P) (toFibrePt Q) ?_
-    intro z
-    have hz : z.1 = barPt A := by
-      first | simpa using z.2 | (have h' := z.2; simp at h'; exact h') | exact z.2
-    rw [hz]
-    show barPt A ≫ pullback.lift P.1 (𝟙 _) _ = barPt A ≫ pullback.lift Q.1 (𝟙 _) _
-    apply pullback.hom_ext
-    · simpa only [Category.assoc, pullback.lift_fst] using h
-    · simp only [Category.assoc, pullback.lift_snd]
-  apply Subtype.ext
-  have h1 : P.1 = (toFibrePt P).1 ≫ pullback.fst f Λ.σA := by
-    show P.1 = pullback.lift P.1 (𝟙 _) _ ≫ pullback.fst f Λ.σA
-    rw [pullback.lift_fst]
-  have h2 : Q.1 = (toFibrePt Q).1 ≫ pullback.fst f Λ.σA := by
-    show Q.1 = pullback.lift Q.1 (𝟙 _) _ ≫ pullback.fst f Λ.σA
-    rw [pullback.lift_fst]
-  rw [h1, h2, key]
-
-theorem ext_unique (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ)
-    (P Q : SchemeHomOver Λ.σA O.g) (h : barPt A ≫ P.1 = barPt A ≫ Q.1) : P = Q := by
-  haveI : IsSeparated O.g := O.separated
-  exact ext_unique_aux P Q h
-
 theorem pts_zero (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : O.pts 0 = O.L.one (genPt p) :=
   eq_one_of_mul_self O.L _ _ (by rw [← O.pts_add, add_zero])
-
-theorem pts_nsmul (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (n : ℕ) (x : JZero (N₀ * p)) :
-    O.pts (n • x) = O.L.nsmul (genPt p) n (O.pts x) := by
-  induction n with
-  | zero => rw [zero_nsmul, pts_zero, RelativeGroupLaw.nsmul_zero]
-  | succ n ih => rw [succ_nsmul, O.pts_add, ih, RelativeGroupLaw.nsmul_succ]
-
-theorem nsmul_eq_one_of_ext (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) {m : ℕ} (x : JZero (N₀ * p)) (hx : m • x = 0)
-    (s : SchemeHomOver Λ.σA O.g) (hs : (O.pts x).1 = barPt A ≫ s.1) :
-    O.L.nsmul Λ.σA m s = O.L.one Λ.σA := by
-  apply ext_unique O
-  have h1 := congrArg Subtype.val (O.L.nsmul_natural Λ.σA (barPt A ≫ Λ.σA) (barPt A) rfl m s)
-  have h2 := congrArg Subtype.val (O.L.one_natural Λ.σA (barPt A ≫ Λ.σA) (barPt A) rfl)
-  simp only [GoodReductionJacobian.schemeHomOverComp_coe] at h1 h2
-  rw [h1, h2]
-  have hx' : O.pts x = castOver Λ.hσA (GoodReductionJacobian.schemeHomOverComp (barPt A) rfl s) := Subtype.ext hs
-  have h3 := pts_nsmul O m x
-  rw [hx, pts_zero, hx', nsmul_castOver, one_castOver O.L Λ.hσA] at h3
-  have h4 := congrArg Subtype.val h3
-  exact h4.symm
-
-omit [NeZero p] in
-theorem neZero_of_coprime {m : ℕ} (hm : m.Coprime p) : NeZero m := by
-  refine ⟨fun h => ?_⟩
-  subst h
-  rw [Nat.coprime_zero_left] at hm
-  exact (Fact.out : p.Prime).one_lt.ne' hm
-
-theorem pos_of_coprime {m : ℕ} (hm : m.Coprime p) : 0 < m :=
-  Nat.pos_of_ne_zero (neZero_of_coprime hm).out
 
 def secA (A : ValuationSubring (AlgebraicClosure ℚ)) (t m : ℕ) (χA : muCoord ↥A t m →ₐ[↥A] ↥A) :
     Spec (CommRingCat.of ↥A) ⟶ muScheme ↥A t m :=
@@ -190,47 +124,6 @@ section grp
 variable {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   (t : T ⟶ Spec (CommRingCat.of R))
 
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem inv_unique (a b : SchemeHomOver t f) (h : L.mul t b a = L.one t) : b = L.inv t a := by
-  calc b = L.mul t b (L.one t) := (L.mul_one t b).symm
-    _ = L.mul t b (L.mul t a (L.inv t a)) := by rw [L.mul_inv_cancel]
-    _ = L.mul t (L.mul t b a) (L.inv t a) := by rw [L.mul_assoc]
-    _ = L.inv t a := by rw [h, L.one_mul]
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem eq_of_mul_inv_eq_one (a b : SchemeHomOver t f) (h : L.mul t a (L.inv t b) = L.one t) : a = b := by
-  calc a = L.mul t a (L.one t) := (L.mul_one t a).symm
-    _ = L.mul t a (L.mul t (L.inv t b) b) := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.mul t a (L.inv t b)) b := by rw [L.mul_assoc]
-    _ = b := by rw [h, L.one_mul]
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem inv_one : L.inv t (L.one t) = L.one t :=
-  (inv_unique L t _ _ (L.mul_one t _)).symm
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem nsmul_mul_of_comm (hc : L.IsCommutative) (n : ℕ) (a b : SchemeHomOver t f) :
-    L.nsmul t n (L.mul t a b) = L.mul t (L.nsmul t n a) (L.nsmul t n b) := by
-  induction n with
-  | zero => simp only [RelativeGroupLaw.nsmul_zero, L.one_mul]
-  | succ n ih =>
-      simp only [RelativeGroupLaw.nsmul_succ, ih]
-
-      rw [L.mul_assoc, ← L.mul_assoc _ (L.nsmul t n b) a b, hc.mul_comm _ (L.nsmul t n b) a, L.mul_assoc, ← L.mul_assoc]
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem nsmul_inv_of_comm (hc : L.IsCommutative) (n : ℕ) (a : SchemeHomOver t f) :
-    L.nsmul t n (L.inv t a) = L.inv t (L.nsmul t n a) := by
-  apply inv_unique
-  rw [← nsmul_mul_of_comm L t hc, L.inv_mul_cancel, RelativeGroupLaw.nsmul_unit]
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem inv_natural {T' : Scheme.{0}} (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (a : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t a) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ a) := by
-  apply inv_unique
-  rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
-
 end grp
 
 section fib
@@ -260,23 +153,12 @@ theorem toFibrePt_injective : Function.Injective (toFibrePt (ι := ι) (f := f))
   rw [← ofFibrePt_toFibrePt x, ← ofFibrePt_toFibrePt y, h]
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem toFibrePt_one (L : RelativeGroupLaw R f) : toFibrePt (L.one ι) = (L.baseChange ι).one (𝟙 _) := by
-  rw [← ofFibrePt_one L, toFibrePt_ofFibrePt]
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem toFibrePt_mul (L : RelativeGroupLaw R f) (u v : SchemeHomOver ι f) :
     toFibrePt (L.mul ι u v) = (L.baseChange ι).mul (𝟙 _) (toFibrePt u) (toFibrePt v) := by
   rw [RelativeGroupLaw.baseChange_mul]
   show RelativeGroupLaw.baseChangePointOfBase ι (overId (L.mul ι u v)) = _
   rw [toFibrePt, toFibrePt, RelativeGroupLaw.baseChangePointToBase_ofBase, RelativeGroupLaw.baseChangePointToBase_ofBase,
     overId_eq_castOver, overId_eq_castOver, overId_eq_castOver, mul_castOver]
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem toFibrePt_nsmul (L : RelativeGroupLaw R f) (n : ℕ) (u : SchemeHomOver ι f) :
-    toFibrePt (L.nsmul ι n u) = (L.baseChange ι).nsmul (𝟙 _) n (toFibrePt u) := by
-  induction n with
-  | zero => rw [RelativeGroupLaw.nsmul_zero, RelativeGroupLaw.nsmul_zero, toFibrePt_one]
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, RelativeGroupLaw.nsmul_succ, toFibrePt_mul, ih]
 
 end fib
 

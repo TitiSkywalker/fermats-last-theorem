@@ -197,38 +197,6 @@ section Generic
 
 variable {A : Type} [CommRing A] [TopologicalSpace A]
 
-theorem isOrbitalIntegralOn_of_eq_smul
-    (μ : @Measure (GL (Fin 2) A) (AutomorphicForm.glBorelOf A)) (γ : GL (Fin 2) A)
-    (τ τ' : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (AutomorphicForm.centralizerBorel A γ))
-    (c : ℝ≥0) (h : τ = c • τ') (f : GL (Fin 2) A → ℂ) (I : ℂ)
-    (hI : AutomorphicForm.IsOrbitalIntegralOn A μ γ τ f I) :
-    AutomorphicForm.IsOrbitalIntegralOn A μ γ τ' f (((c : ℝ) : ℂ) * I) := by
-  letI := AutomorphicForm.glBorelOf A
-  obtain ⟨w, ⟨hw0, hwm, hwc, hws⟩, hIw⟩ := hI
-  refine ⟨fun x => (c : ℝ) * w x, ⟨fun x => mul_nonneg c.coe_nonneg (hw0 x), hwm.const_mul _, hwc.mul_left,
-    fun x hx => ?_⟩, ?_⟩
-  · have h1 := hws x hx
-    rw [h, integral_smul_nnreal_measure] at h1
-    rw [integral_const_mul]
-    simpa [NNReal.smul_def, smul_eq_mul] using h1
-  · rw [hIw, ← integral_const_mul]
-    congr 1
-    funext x
-    push_cast
-    ring
-
-theorem transport
-    (μ : @Measure (GL (Fin 2) A) (AutomorphicForm.glBorelOf A)) {γ γ' : GL (Fin 2) A} (h : γ = γ')
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (AutomorphicForm.centralizerBorel A γ))
-    (R : (GL (Fin 2) A → ℂ) → ℂ)
-    (hc : ∀ g : GL (Fin 2) A → ℂ, ∫ t, g (t : GL (Fin 2) A) ∂τ = R g)
-    (f : GL (Fin 2) A → ℂ) (I : ℂ) (hI : AutomorphicForm.IsOrbitalIntegralOn A μ γ τ f I) :
-    ∃ τ' : @Measure (Subgroup.centralizer ({γ'} : Set (GL (Fin 2) A))) (AutomorphicForm.centralizerBorel A γ'),
-      (∀ g : GL (Fin 2) A → ℂ, ∫ t, g (t : GL (Fin 2) A) ∂τ' = R g) ∧
-        AutomorphicForm.IsOrbitalIntegralOn A μ γ' τ' f I := by
-  subst h
-  exact ⟨τ, hc, hI⟩
-
 omit [TopologicalSpace A] in
 theorem diagUnits2_injective : Function.Injective (fun p : Aˣ × Aˣ => diagUnits2 p.1 p.2) := by
   intro p q h
@@ -313,13 +281,6 @@ theorem integral_map_torusEquiv (γ : GL (Fin 2) (InfiniteAdeleRing K))
       ⇑((PccTorus.torusEquiv γ h10 h01 hreg).toHomeomorph.toMeasurableEquiv) from rfl,
     MeasureTheory.integral_map_equiv]
   rfl
-
-theorem adeleArch_algebraMap_apply_ne_one (u : Kˣ) (hu1 : (u : K) ≠ 1) (w : InfinitePlace K) :
-    AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K)) w ≠ 1 := by
-  rw [AdelicLevel.adeleArch_apply]
-  change algebraMap K w.Completion (u : K) ≠ 1
-  intro h
-  exact hu1 ((algebraMap K w.Completion).injective (by rw [h, map_one]))
 
 end Arch
 

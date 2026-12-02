@@ -95,17 +95,6 @@ theorem maximalIdeal_eq_map_C_sup_span_X [Finite σ] [IsLocalRing R] :
       rw [SetLike.mem_coe, maximalIdeal_eq_comap, Ideal.mem_comap, constantCoeff_X]
       exact Ideal.zero_mem _
 
-theorem residue_comp_C_surjective [IsLocalRing R] :
-    Function.Surjective (⇑(residue (MvPowerSeries σ R)) ∘ ⇑(C (σ := σ) (R := R))) := by
-  intro x
-  obtain ⟨φ, rfl⟩ := residue_surjective x
-  refine ⟨constantCoeff φ, ?_⟩
-  simp only [Function.comp_apply]
-  rw [residue_def, residue_def]
-  refine (Ideal.Quotient.eq (I := maximalIdeal (MvPowerSeries σ R))).mpr ?_
-  rw [maximalIdeal_eq_comap, Ideal.mem_comap, map_sub, constantCoeff_C, sub_self]
-  exact Ideal.zero_mem _
-
 end M4cP4PS
 
 theorem solution {σ : Type u} {R : Type v} [Finite σ]

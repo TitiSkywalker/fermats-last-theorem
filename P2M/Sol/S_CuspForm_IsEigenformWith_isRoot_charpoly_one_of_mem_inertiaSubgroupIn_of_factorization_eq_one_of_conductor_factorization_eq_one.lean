@@ -69,22 +69,6 @@ open Polynomial
 
 namespace CarayolPSFaceEd1
 
-theorem exists_ne_zero_of_finrank_eq_two {A : Type} [CommRing A] [Nontrivial A] {V : Type}
-    [AddCommGroup V] [Module A V] [Module.Free A V] [Module.Finite A V]
-    (h : Module.finrank A V = 2) : ∃ v : V, v ≠ 0 := by
-  by_contra hcon
-  push Not at hcon
-  have : Subsingleton V := ⟨fun a b => by rw [hcon a, hcon b]⟩
-  have h0 : Module.finrank A V = 0 := Module.finrank_zero_of_subsingleton
-  omega
-
-theorem isRoot_charpoly_one_of_apply_eq_self {A : Type} [CommRing A] [IsDomain A] {V : Type}
-    [AddCommGroup V] [Module A V] [Module.Free A V] [Module.Finite A V] (g : Module.End A V)
-    {v : V} (hv0 : v ≠ 0) (hv : g v = v) : g.charpoly.IsRoot 1 := by
-  rw [← Module.End.hasEigenvalue_iff_isRoot_charpoly]
-  refine Module.End.hasEigenvalue_of_hasEigenvector (x := v) ⟨?_, hv0⟩
-  rw [Module.End.mem_eigenspace_iff, hv, one_smul]
-
 theorem isRoot_one_of_realisation {O' : Type} [CommRing O'] [IsLocalRing O']
     {O'' : Type} [CommRing O''] [IsLocalRing O''] [IsNoetherianRing O''] [Algebra O' O'']
     (hloc : IsLocalHom (algebraMap O' O'')) (hinj : Function.Injective (algebraMap O' O''))

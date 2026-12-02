@@ -321,13 +321,6 @@ theorem poleSum_mapDomain {ι : Type*} (x : F) (r : ι → Place K F) (D : ι �
   rw [Finsupp.sum_mapDomain_index (fun _ => by simp) (fun _ _ _ => by split_ifs <;> simp)]
   rfl
 
-theorem sum_support_ite_eq (D : Divisor K F) (p : Place K F → Prop) [DecidablePred p]
-    (U : Finset (Place K F)) (hU : D.support ⊆ U) :
-    (∑ w ∈ D.support, if p w then D w else 0) = ∑ w ∈ U, if p w then D w else 0 := by
-  refine Finset.sum_subset hU fun w _ hw => ?_
-  rw [Finsupp.notMem_support_iff.mp hw]
-  simp
-
 end PoleSum
 
 section Push

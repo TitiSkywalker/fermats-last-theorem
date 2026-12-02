@@ -31,11 +31,6 @@ abbrev toR (i : ι) : G i →ₐ[R₀] R := IsScalarTower.toAlgHom R₀ (G i) R
 
 theorem toR_apply (i : ι) (x : G i) : toR (R₀ := R₀) (R := R) i x = algebraMap (G i) R x := rfl
 
-include hR in
-theorem toR_f {i j : ι} (hij : i ≤ j) (x : G i) :
-    toR (R₀ := R₀) (R := R) j (f i j hij x) = toR (R₀ := R₀) (R := R) i x :=
-  hR.compatibility i j hij x
-
 noncomputable def limToR : Module.DirectLimit G (F f) →ₗ[R₀] R :=
   Module.DirectLimit.lift R₀ ι G (F f) (fun i => (toR i).toLinearMap) (fun i j hij x => hR.compatibility i j hij x)
 
@@ -80,29 +75,12 @@ abbrev mapT (i : ι) : G i ⊗[R₀] B →ₐ[R₀] R ⊗[R₀] B :=
 abbrev stepT {i j : ι} (hij : i ≤ j) : G i ⊗[R₀] B →ₐ[R₀] G j ⊗[R₀] B :=
   Algebra.TensorProduct.map (f i j hij) (AlgHom.id R₀ B)
 
-theorem mapT_eq_rTensor (i : ι) (x : G i ⊗[R₀] B) :
-    mapT (R := R) B i x = (toR (R₀ := R₀) (R := R) i).toLinearMap.rTensor B x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul g b => rw [Algebra.TensorProduct.map_tmul, LinearMap.rTensor_tmul]; rfl
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
 theorem stepT_eq_rTensor {i j : ι} (hij : i ≤ j) (x : G i ⊗[R₀] B) :
     stepT f B hij x = (F f i j hij).rTensor B x := by
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul g b => rw [Algebra.TensorProduct.map_tmul, LinearMap.rTensor_tmul]; rfl
   | add x y hx hy => rw [map_add, map_add, hx, hy]
-
-include hR in
-theorem mapT_stepT {i j : ι} (hij : i ≤ j) (x : G i ⊗[R₀] B) :
-    mapT (R := R) B j (stepT f B hij x) = mapT B i x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul g b =>
-    rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, toR_f f hR]
-    rfl
-  | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
 
 theorem stepT_stepT {i j k : ι} (hij : i ≤ j) (hjk : j ≤ k) (x : G i ⊗[R₀] B) :
     stepT f B hjk (stepT f B hij x) = stepT f B (hij.trans hjk) x := by
@@ -131,29 +109,12 @@ theorem Φ_mapT (i : ι) (x : G i ⊗[R₀] B) :
 
 include hR in
 
-theorem exists_mapT_eq (z : R ⊗[R₀] B) : ∃ (i : ι) (x : G i ⊗[R₀] B), mapT B i x = z := by
-  obtain ⟨i, y, hy⟩ := Module.DirectLimit.exists_of (Φ f hR B z)
-  refine ⟨i, y, (Φ f hR B).injective ?_⟩
-  rw [Φ_mapT, hy]
-
-include hR in
-
 theorem exists_stepT_eq_zero {i : ι} (x : G i ⊗[R₀] B) (hx : mapT (R := R) B i x = 0) :
     ∃ (j : ι) (hij : i ≤ j), stepT f B hij x = 0 := by
   have h0 : Module.DirectLimit.of R₀ ι (fun i => G i ⊗[R₀] B) (fun i j h => (F f i j h).rTensor B) i x = 0 := by
     rw [← Φ_mapT f hR, hx, map_zero]
   obtain ⟨j, hij, hj⟩ := Module.DirectLimit.of.zero_exact h0
   exact ⟨j, hij, by rw [stepT_eq_rTensor]; exact hj⟩
-
-include hR in
-
-theorem exists_common_lift {n : ℕ} (b : Fin n → R ⊗[R₀] B) :
-    ∃ (i : ι) (y : Fin n → G i ⊗[R₀] B), ∀ k, mapT B i (y k) = b k := by
-  choose idx x hx using fun k => exists_mapT_eq f hR B (b k)
-  obtain ⟨M, hM⟩ := Finset.exists_le (Finset.univ.image idx)
-  have hle : ∀ k, idx k ≤ M := fun k => hM _ (Finset.mem_image_of_mem idx (Finset.mem_univ k))
-  refine ⟨M, fun k => stepT f B (hle k) (x k), fun k => ?_⟩
-  rw [mapT_stepT f hR, hx]
 
 include hR in
 

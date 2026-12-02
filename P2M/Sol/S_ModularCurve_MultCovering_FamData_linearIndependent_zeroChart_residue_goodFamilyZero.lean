@@ -282,10 +282,6 @@ theorem algebraMap_LS_eq_C {k : Type*} [Field k] (c : k) : algebraMap k (Laurent
   rw [show algebraMap k (PowerSeries k) c = PowerSeries.C c from by simp [PowerSeries.C_eq_algebraMap]]
   exact HahnSeries.ofPowerSeries_C c
 
-theorem smul_bridge {k : Type*} [Field k] (c : k) (x : LaurentSeries k) :
-    @HSMul.hSMul k _ _ (@instHSMul _ _ Algebra.toSMul) c x = @HSMul.hSMul k _ _ (@instHSMul _ _ HahnSeries.instSMul) c x := by
-  rw [Algebra.smul_def, algebraMap_LS_eq_C, HahnSeries.C_mul_eq_smul]
-
 variable {p : ℕ} [Fact p.Prime]
 
 theorem coeff_frickeInvolutionBar_goodFamilyZero {r : ℕ} (D : FamData p r) (l : Fin r) (m : ℤ) :

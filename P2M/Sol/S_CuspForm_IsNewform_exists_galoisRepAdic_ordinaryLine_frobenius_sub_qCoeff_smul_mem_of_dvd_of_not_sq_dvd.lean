@@ -177,24 +177,6 @@ theorem iconj (A : ValuationSubring (AlgebraicClosure ℚ))
   simp only [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker] at hτ' ⊢
   rw [map_mul, map_mul, hτ', mul_one, map_inv, mul_inv_cancel]
 
-theorem iSubD (A : ValuationSubring (AlgebraicClosure ℚ))
-    {τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hτ : τ ∈ A.inertiaSubgroupIn ℚ) :
-    τ ∈ A.decompositionSubgroup ℚ := by
-  obtain ⟨τ', _, rfl⟩ := Subgroup.mem_map.mp hτ
-  exact τ'.2
-
-theorem mwrite {M lam : ℕ} [NeZero M] (_hp : lam.Prime)
-    (hlamM : lam ∣ M) (hlamM2 : ¬ lam ^ 2 ∣ M) :
-    ∃ N₀ : ℕ, N₀ * lam = M ∧ ¬ lam ∣ N₀ ∧ 0 < N₀ := by
-  obtain ⟨N₀, hM⟩ := hlamM
-  refine ⟨N₀, ?_, fun hN₀ => hlamM2 ?_, ?_⟩
-  · rw [Nat.mul_comm, ← hM]
-  · obtain ⟨k, hk⟩ := hN₀
-    rw [hM, hk, pow_two]; exact ⟨k, by ring⟩
-  · rcases Nat.eq_zero_or_pos N₀ with h0 | h0
-    · subst h0; exact absurd (hM.trans (mul_zero lam)) (NeZero.ne M)
-    · exact h0
-
 section Plane
 
 variable {O'' : Type} [CommRing O''] {lam : ℕ}

@@ -175,9 +175,6 @@ noncomputable def valuationSubringOf (h𝔫 : 𝔫.IsPrime) (p : ℕ) [Fact p.Pr
   neg_mem' ha := ha.neg
   mem_or_inv_mem' a := isNLocal_or_isNLocal_inv h𝔫 p hp a
 
-theorem mem_valuationSubringOf_iff (h𝔫 : 𝔫.IsPrime) (p : ℕ) [Fact p.Prime] (hp : (p : Ob) ∈ 𝔫) (a : Kb) :
-    a ∈ valuationSubringOf h𝔫 p hp ↔ IsNLocal 𝔫 a := Iff.rfl
-
 theorem liesOverPrime_valuationSubringOf (h𝔫 : 𝔫.IsPrime) (p : ℕ) [Fact p.Prime] (hp : (p : Ob) ∈ 𝔫) :
     (valuationSubringOf h𝔫 p hp).LiesOverPrime p := by
   have h1 : (1 : Ob) ∉ 𝔫 := fun h => h𝔫.ne_top ((Ideal.eq_top_iff_one _).mpr h)

@@ -105,8 +105,6 @@ def N1 : k[X] := D Xs ^ 3 - ∑ ξ ∈ Xs, M1 Xs t u ξ
 
 def N0 : k[X] := -∑ ξ ∈ Xs, M0 Xs t u A a₁ a₃ ξ
 
-theorem monic_E (ξ : k) : (E Xs ξ).Monic := monic_prod_of_monic _ _ fun ξ _ => monic_X_sub_C ξ
-
 theorem natDegree_E {ξ : k} (hξ : ξ ∈ Xs) : (E Xs ξ).natDegree = Xs.card - 1 := by
   rw [E, natDegree_prod_of_monic _ _ fun ξ _ => monic_X_sub_C ξ]
   simp [Finset.card_erase_of_mem hξ]
@@ -286,10 +284,6 @@ theorem veluA_bc {ξ η : k} (h : (W.baseChange k).toAffine.Equation ξ η) :
   simp only [baseChange, toAffine, map_a₁, map_a₂, map_a₃, map_a₄, map_a₆] at h
   simp [AF, veluT, veluU, veluGx, veluGy, baseChange, map_ofNat]
   linear_combination 2 * algebraMap F k W.a₁ * h
-
-theorem a₁_bc : (W.baseChange k).a₁ = algebraMap F k W.a₁ := rfl
-
-theorem a₃_bc : (W.baseChange k).a₃ = algebraMap F k W.a₃ := rfl
 
 end Curve
 

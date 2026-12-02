@@ -89,12 +89,6 @@ theorem evalAt_eq_zero_of_ord_pos (Q : Place K F) (hQ : Q.IsRational) {f : F}
   have := ord_eq_zero_of_evalAt_ne_zero Q hQ hf hne
   omega
 
-theorem ord_pos_of_evalAt_eq_zero (Q : Place K F) (hQ : Q.IsRational) {f : F} (hf0 : f ≠ 0)
-    (hf : f ∈ Q.toValuationSubring) (h : Q.evalAt f = 0) : 0 < Q.ord f := by
-  rcases (ord_nonneg_of_mem Q hf0 hf).lt_or_eq with hlt | heq
-  · exact hlt
-  · exact absurd h (Q.evalAt_ne_zero_of_ord_eq_zero hQ hf0 heq.symm)
-
 theorem evalAt_add_of_mem (Q : Place K F) (hQ : Q.IsRational) {f g : F}
     (hf : f ∈ Q.toValuationSubring) (hg : g ∈ Q.toValuationSubring) :
     Q.evalAt (f + g) = Q.evalAt f + Q.evalAt g := by
@@ -102,17 +96,6 @@ theorem evalAt_add_of_mem (Q : Place K F) (hQ : Q.IsRational) {f g : F}
   rw [map_add, Q.algebraMap_evalAt hQ (add_mem hf hg), Q.algebraMap_evalAt hQ hf, Q.algebraMap_evalAt hQ hg,
     ← map_add]
   rfl
-
-theorem evalAt_neg_of_mem (Q : Place K F) (hQ : Q.IsRational) {f : F} (hf : f ∈ Q.toValuationSubring) :
-    Q.evalAt (-f) = -Q.evalAt f := by
-  apply Q.algebraMap_residueField_injective
-  rw [map_neg, Q.algebraMap_evalAt hQ (neg_mem hf), Q.algebraMap_evalAt hQ hf, ← map_neg]
-  rfl
-
-theorem evalAt_sub_of_mem (Q : Place K F) (hQ : Q.IsRational) {f g : F}
-    (hf : f ∈ Q.toValuationSubring) (hg : g ∈ Q.toValuationSubring) :
-    Q.evalAt (f - g) = Q.evalAt f - Q.evalAt g := by
-  rw [sub_eq_add_neg, evalAt_add_of_mem Q hQ hf (neg_mem hg), evalAt_neg_of_mem Q hQ hg, ← sub_eq_add_neg]
 
 theorem smul_mem_of_mem (Q : Place K F) (a : K) {f : F} (hf : f ∈ Q.toValuationSubring) :
     a • f ∈ Q.toValuationSubring := by
@@ -132,15 +115,6 @@ theorem evalAt_sum_smul_of_mem {ι : Type*} (S : Finset ι) (Q : Place K F) (hQ 
     rw [Finset.sum_insert ha, Finset.sum_insert ha,
       evalAt_add_of_mem Q hQ (smul_mem_of_mem Q _ (hf a)) (sum_mem fun i _ => smul_mem_of_mem Q _ (hf i)),
       evalAt_smul_of_mem Q hQ _ (hf a), ih]
-
-theorem inv_mem_of_ord_eq_zero (Q : Place K F) {f : F} (hf0 : f ≠ 0) (h : Q.ord f = 0) :
-    f⁻¹ ∈ Q.toValuationSubring :=
-  Q.mem_toValuationSubring_of_ord_nonneg_alt (inv_ne_zero hf0) (by rw [Q.ord_inv, h, neg_zero])
-
-theorem evalAt_mul_evalAt_inv (Q : Place K F) (hQ : Q.IsRational) {f : F} (hf0 : f ≠ 0) (h : Q.ord f = 0) :
-    Q.evalAt f * Q.evalAt f⁻¹ = 1 := by
-  rw [← Q.evalAt_mul_of_mem hQ (Q.mem_toValuationSubring_of_ord_nonneg_alt hf0 h.ge) (inv_mem_of_ord_eq_zero Q hf0 h),
-    mul_inv_cancel₀ hf0, Q.evalAt_one]
 
 theorem exists_ord_eq_one (Q : Place K F) : ∃ t : F, Q.ord t = 1 := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible Q.toValuationSubring
@@ -197,9 +171,6 @@ theorem der_smul_D {t : F} (hDt : D K F t ≠ 0) (f : F) : der K t f • D K F t
 theorem der_add {t : F} (hDt : D K F t ≠ 0) (f g : F) : der K t (f + g) = der K t f + der K t g := by
   unfold der; rw [map_add, diffCoeff_add' hDt]
 
-theorem der_sub {t : F} (hDt : D K F t ≠ 0) (f g : F) : der K t (f - g) = der K t f - der K t g := by
-  unfold der; rw [map_sub, diffCoeff_sub' hDt]
-
 theorem der_mul {t : F} (hDt : D K F t ≠ 0) (f g : F) :
     der K t (f * g) = f * der K t g + g * der K t f := by
   unfold der; rw [Derivation.leibniz, diffCoeff_add' hDt, diffCoeff_smul' hDt, diffCoeff_smul' hDt]
@@ -224,9 +195,6 @@ theorem der_sum_smul {t : F} (hDt : D K F t ≠ 0) {ι : Type*} (S : Finset ι) 
   induction S using Finset.induction_on with
   | empty => simp only [Finset.sum_empty]; exact der_zero hDt
   | insert a S ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, der_add hDt, der_smul hDt, ih]
-
-theorem der_pow_two {t : F} (hDt : D K F t ≠ 0) (f : F) : der K t (f ^ 2) = 2 * f * der K t f := by
-  rw [pow_two, der_mul hDt]; ring
 
 theorem der_chain {t t' : F} (hDt : D K F t ≠ 0) (hDt' : D K F t' ≠ 0) (f : F) :
     der K t f = der K t' f * der K t t' :=
@@ -256,13 +224,6 @@ theorem wr_chain {t t' : F} (hDt : D K F t ≠ 0) (hDt' : D K F t' ≠ 0) (f g :
 
 theorem wr_one_left {t : F} (hDt : D K F t ≠ 0) (g : F) : wr K t 1 g = der K t g := by
   unfold wr; rw [der_one hDt]; ring
-
-omit [IsCurveOver K F] in
-theorem wr_self (t f : F) : wr K t f f = 0 := by unfold wr; ring
-
-theorem der_smul_sub_smul {t : F} (hDt : D K F t ≠ 0) (a b : K) (f g : F) :
-    der K t (a • g - b • f) = a • der K t g - b • der K t f := by
-  rw [der_sub hDt, der_smul hDt, der_smul hDt]
 
 end Der
 

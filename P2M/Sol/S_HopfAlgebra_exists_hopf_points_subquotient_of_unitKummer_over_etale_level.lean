@@ -107,8 +107,6 @@ noncomputable def tensEquiv : (WithConv (A →ₐ[R] L) × WithConv (B →ₐ[R]
     show F.ofConv (x ⊗ₜ 1) * F.ofConv (1 ⊗ₜ y) = F.ofConv (x ⊗ₜ y)
     rw [← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
-theorem tensEquiv_apply (fg : WithConv (A →ₐ[R] L) × WithConv (B →ₐ[R] L)) : tensEquiv A B L fg = tens A B L fg := rfl
-
 theorem tens_mul (fg fg' : WithConv (A →ₐ[R] L) × WithConv (B →ₐ[R] L)) :
     tens A B L (fg * fg') = tens A B L fg * tens A B L fg' := by
   classical

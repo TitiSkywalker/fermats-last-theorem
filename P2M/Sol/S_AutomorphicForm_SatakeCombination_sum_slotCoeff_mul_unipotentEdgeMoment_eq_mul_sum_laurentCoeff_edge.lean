@@ -30,22 +30,7 @@ theorem map_satakePow {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (
       rw [satakePow_add_two, satakePow_add_two, map_sub, map_mul, map_mul,
         map_satakePow φ s e (n + 1), map_satakePow φ s e n]
 
-theorem C_mul_apply (c : ℂ) (p : LP) (n : ℤ) : (C c * p).coeff n = c * p.coeff n := by
-  rw [← single_eq_C]
-  exact AddMonoidAlgebra.coeff_single_zero_mul p c n
-
-theorem T_apply (a n : ℤ) : (T a : LP).coeff n = if a = n then 1 else 0 :=
-  Finsupp.single_apply
-
 theorem natCast_eq_C (m : ℕ) : ((m : ℕ) : LP) = C (m : ℂ) := (map_natCast C m).symm
-
-noncomputable def coeff0 : LP →ₗ[ℂ] ℂ where
-  toFun p := p.coeff 0
-  map_add' p q := Finsupp.add_apply p.coeff q.coeff 0
-  map_smul' c p := by
-    rw [smul_eq_C_mul, C_mul_apply, RingHom.id_apply, smul_eq_mul]
-
-theorem coeff0_apply (p : LP) : coeff0 p = p.coeff 0 := rfl
 
 theorem T_add_T_neg_pow (f : ℤ) (k : ℕ) :
     ((T f + T (-f)) ^ k : LP) =
@@ -57,77 +42,6 @@ theorem T_add_T_neg_pow (f : ℤ) (k : ℕ) :
   congr 2
   push_cast [Nat.cast_sub hmk]
   ring
-
-theorem T_add_T_neg_pow_apply_zero (f : ℤ) (hf : f ≠ 0) (k : ℕ) :
-    ((T f + T (-f)) ^ k : LP).coeff 0 = if Even k then ((k.choose (k / 2) : ℕ) : ℂ) else 0 := by
-  rw [T_add_T_neg_pow, ← coeff0_apply, map_sum]
-  have key : ∀ m ∈ Finset.range (k + 1),
-      coeff0 (C ((k.choose m : ℕ) : ℂ) * T (f * (2 * (m : ℤ) - k)) : LP) =
-        if 2 * m = k then ((k.choose m : ℕ) : ℂ) else 0 := by
-    intro m _
-    rw [coeff0_apply, C_mul_apply, T_apply]
-    by_cases h : 2 * m = k
-    · have h0 : f * (2 * (m : ℤ) - k) = 0 := by
-        rw [← h]; push_cast; ring
-      rw [if_pos h0, if_pos h, mul_one]
-    · have h0 : f * (2 * (m : ℤ) - k) ≠ 0 := by
-        refine mul_ne_zero hf fun h' => h ?_
-        have : (2 * (m : ℤ)) = (k : ℤ) := sub_eq_zero.mp h'
-        exact_mod_cast this
-      rw [if_neg h0, if_neg h, mul_zero]
-  rw [Finset.sum_congr rfl key]
-  split_ifs with hk
-  · rw [Finset.sum_eq_single_of_mem (k / 2) (Finset.mem_range.mpr (by omega))]
-    · obtain ⟨m₀, hm₀⟩ := hk
-      rw [if_pos (by omega)]
-    · intro m _ hne
-      obtain ⟨m₀, hm₀⟩ := hk
-      rw [if_neg (by omega)]
-  · refine Finset.sum_eq_zero fun m _ => ?_
-    rw [if_neg]
-    intro h
-    exact hk ⟨m, by omega⟩
-
-theorem four_pow_mul_wallis (m : ℕ) :
-    (4 : ℝ) ^ m * ∏ n ∈ Finset.range m, (2 * (n : ℝ) + 1) / (2 * n + 2) = ((2 * m).choose m : ℕ) := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-      rw [Finset.prod_range_succ, pow_succ,
-        show (4 : ℝ) ^ m * 4 * ((∏ n ∈ Finset.range m, (2 * (n : ℝ) + 1) / (2 * n + 2)) *
-            ((2 * (m : ℝ) + 1) / (2 * m + 2))) =
-          4 * ((2 * (m : ℝ) + 1) / (2 * m + 2)) *
-            ((4 : ℝ) ^ m * ∏ n ∈ Finset.range m, (2 * (n : ℝ) + 1) / (2 * n + 2)) by ring, ih]
-      have h := Nat.succ_mul_centralBinom_succ m
-      rw [Nat.centralBinom_eq_two_mul_choose, Nat.centralBinom_eq_two_mul_choose] at h
-      have h' : ((m : ℝ) + 1) * (((2 * (m + 1)).choose (m + 1) : ℕ) : ℝ) =
-          2 * (2 * (m : ℝ) + 1) * (((2 * m).choose m : ℕ) : ℝ) := by
-        exact_mod_cast h
-      have hm : (2 * (m : ℝ) + 2) ≠ 0 := by positivity
-      calc 4 * ((2 * (m : ℝ) + 1) / (2 * m + 2)) * (((2 * m).choose m : ℕ) : ℝ)
-          = (4 * (2 * (m : ℝ) + 1) * (((2 * m).choose m : ℕ) : ℝ)) / (2 * m + 2) := by ring
-        _ = (((2 * (m + 1)).choose (m + 1) : ℕ) : ℝ) := by
-          rw [div_eq_iff hm]
-          linear_combination (-2 : ℝ) * h'
-
-theorem momentA_eq (N ξ σ : ℂ) (hσ : σ ^ 2 = N * ξ) (a : ℕ) :
-    (1 + (-1 : ℂ) ^ a) / 2 * (4 * (N * ξ)) ^ (a / 2) *
-        ((∏ n ∈ Finset.range (a / 2), (2 * (n : ℝ) + 1) / (2 * n + 2) : ℝ) : ℂ) =
-      (if Even a then ((a.choose (a / 2) : ℕ) : ℂ) else 0) * σ ^ a := by
-  rcases Nat.even_or_odd a with ha | ha
-  · obtain ⟨m, rfl⟩ := ha
-    have h2 : (m + m) / 2 = m := by omega
-    rw [if_pos ⟨m, rfl⟩, h2, Even.neg_one_pow ⟨m, rfl⟩, ← hσ, show m + m = 2 * m by ring, pow_mul,
-      mul_pow]
-    have hw := four_pow_mul_wallis m
-    have hw' : (4 : ℂ) ^ m * ((∏ n ∈ Finset.range m, (2 * (n : ℝ) + 1) / (2 * n + 2) : ℝ) : ℂ) =
-        (((2 * m).choose m : ℕ) : ℂ) := by
-      have := congrArg (fun x : ℝ => (x : ℂ)) hw
-      push_cast at this ⊢
-      exact this
-    linear_combination (σ ^ 2) ^ m * hw'
-  · rw [Odd.neg_one_pow ha, if_neg (Nat.not_even_iff_odd.mpr ha)]
-    ring
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (ws : ∀ v : HeightOneSpectrum (𝓞 K), v.Extension (𝓞 L)) (v : HeightOneSpectrum (𝓞 K))

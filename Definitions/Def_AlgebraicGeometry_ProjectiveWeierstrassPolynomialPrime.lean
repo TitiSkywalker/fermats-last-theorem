@@ -113,9 +113,6 @@ theorem irreducible_polynomial (V : WeierstrassCurve.Projective F) :
 theorem polynomial_ne_zero (V : WeierstrassCurve.Projective F) : V.polynomial ≠ 0 :=
   (irreducible_polynomial V).ne_zero
 
-theorem not_isUnit_polynomial (V : WeierstrassCurve.Projective F) : ¬IsUnit V.polynomial :=
-  (irreducible_polynomial V).not_isUnit
-
 end IsDomain
 
 section UFD
@@ -170,66 +167,9 @@ theorem isHomogeneous_polynomial (V : WeierstrassCurve.Projective F) :
   rw [WeierstrassCurve.Projective.polynomial]
   exact ((hA.add hB).add hC).sub (((hD.add hE).add hF).add hG)
 
-theorem totalDegree_polynomial {F : Type*} [CommRing F] [IsDomain F]
-    (V : WeierstrassCurve.Projective F) : V.polynomial.totalDegree = 3 :=
-  (isHomogeneous_polynomial V).totalDegree (polynomial_ne_zero V)
-
 end Homogeneous
 
 section Gates
-
-def gateCurveA : WeierstrassCurve ℚ := ⟨0, 0, 1, 0, 0⟩
-
-def gateCurveB : WeierstrassCurve ℚ := ⟨0, 0, 0, 1, 0⟩
-
-theorem gate_prime_A : Prime gateCurveA.toProjective.polynomial :=
-  prime_polynomial _
-
-theorem gate_prime_B : Prime gateCurveB.toProjective.polynomial :=
-  prime_polynomial _
-
-theorem gate_span_isPrime_A : (Ideal.span {gateCurveA.toProjective.polynomial}).IsPrime :=
-  span_polynomial_isPrime _
-
-theorem gate_isDomain_quotient_A :
-    IsDomain (MvPolynomial (Fin 3) ℚ ⧸ Ideal.span {gateCurveA.toProjective.polynomial}) :=
-  isDomain_quotient_span_polynomial _
-
-theorem gate_quotient_nontrivial_A :
-    Nontrivial (MvPolynomial (Fin 3) ℚ ⧸ Ideal.span {gateCurveA.toProjective.polynomial}) :=
-  gate_isDomain_quotient_A.toNontrivial
-
-theorem gate_span_ne_top_A : Ideal.span {gateCurveA.toProjective.polynomial} ≠ ⊤ :=
-  gate_span_isPrime_A.ne_top
-
-theorem gate_span_ne_bot_A : Ideal.span {gateCurveA.toProjective.polynomial} ≠ ⊥ := by
-  rw [Ne, Ideal.span_singleton_eq_bot]
-  exact polynomial_ne_zero _
-
-theorem gate_eval_A :
-    eval ![(0 : ℚ), 1, 1] gateCurveA.toProjective.polynomial = 2 := by
-  rw [WeierstrassCurve.Projective.eval_polynomial]
-  norm_num [gateCurveA, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons]
-
-theorem gate_eval_B :
-    eval ![(0 : ℚ), 1, 1] gateCurveB.toProjective.polynomial = 1 := by
-  rw [WeierstrassCurve.Projective.eval_polynomial]
-  norm_num [gateCurveB, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-    Matrix.head_cons, Matrix.tail_cons]
-
-theorem gate_polynomial_A_ne_B :
-    gateCurveA.toProjective.polynomial ≠ gateCurveB.toProjective.polynomial := by
-  intro h
-  have hA := gate_eval_A
-  rw [h, gate_eval_B] at hA
-  norm_num at hA
-
-theorem gate_isHomogeneous_A : gateCurveA.toProjective.polynomial.IsHomogeneous 3 :=
-  isHomogeneous_polynomial _
-
-theorem gate_totalDegree_A : gateCurveA.toProjective.polynomial.totalDegree = 3 :=
-  totalDegree_polynomial _
 
 end Gates
 

@@ -113,28 +113,6 @@ theorem continuous_adelicArchGLIncl : Continuous (adelicArchGLIncl F) := by
   simp only [← map_inv]
   exact hval.comp continuous_inv
 
-theorem eq_inclArch (ι : Kprod F →* GL (Fin 2) (InfiniteAdeleRing F))
-    (hι : ∀ (κ : Kprod F) (w : InfinitePlace F),
-      archComponent F w (ι κ) = ((κ w : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion)) :
-    ι = inclArch F := by
-  refine MonoidHom.ext fun κ => Units.ext (Matrix.ext fun i j => funext fun w => ?_)
-  have h1 := AdelicLevel.archComponent_apply (K := F) w (ι κ) i j
-  have h2 := AdelicLevel.archComponent_apply (K := F) w (inclArch F κ) i j
-  rw [← h1, ← h2, hι, archComponent_inclArch]
-
-theorem ideleNorm_det_eq_one (ι : Kprod F →* GL (Fin 2) (InfiniteAdeleRing F))
-    (hι : ∀ (κ : Kprod F) (w : InfinitePlace F),
-      archComponent F w (ι κ) = ((κ w : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion)) (κ : Kprod F) :
-    NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det (adelicArchGLIncl F (ι κ))) = 1 := by
-  have hX : glFin (𝓞 F) F (adelicArchGLIncl F (ι κ)) ∈ finiteIntegralGL2 (𝓞 F) F := by
-    rw [glFin_adelicArchGLIncl]; exact one_mem _
-  rw [NumberField.TateGlobal.ideleNorm_det_eq_prod_archDetNorm_pow_mult F _ hX]
-  refine Finset.prod_eq_one fun w _ => ?_
-  have h1 : NumberField.AdelicVolume.archDetNorm w (adelicArchGLIncl F (ι κ)) = 1 := by
-    unfold NumberField.AdelicVolume.archDetNorm
-    rw [glArch_adelicArchGLIncl, hι, ((mem_rowIsometrySubgroup₀_iff w.Completion).mp (κ w).2).1, norm_one]
-  rw [h1, one_pow]
-
 end Incl
 
 section Misc

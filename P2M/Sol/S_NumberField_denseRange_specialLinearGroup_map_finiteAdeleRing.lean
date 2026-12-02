@@ -162,8 +162,6 @@ theorem fa_mul_apply (x y : FiniteAdeleRing (𝓞 F) F) (v : HeightOneSpectrum (
 theorem fa_sub_apply (x y : FiniteAdeleRing (𝓞 F) F) (v : HeightOneSpectrum (𝓞 F)) :
     (x - y) v = x v - y v := rfl
 theorem fa_one_apply (v : HeightOneSpectrum (𝓞 F)) : (1 : FiniteAdeleRing (𝓞 F) F) v = 1 := rfl
-theorem fa_zero_apply (v : HeightOneSpectrum (𝓞 F)) : (0 : FiniteAdeleRing (𝓞 F) F) v = 0 := rfl
-
 theorem eq_one_of_mul_eq_one_of_le {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] {x y : Γ}
     (hx : x ≤ 1) (hy : y ≤ 1) (h : x * y = 1) : x = 1 :=
   le_antisymm hx (by calc (1 : Γ) = x * y := h.symm

@@ -46,10 +46,6 @@ def normSubgroup : Subgroup (v.adicCompletion K)ˣ where
     rw [Units.val_inv_eq_inv_val]
     exact eq_inv_of_mul_eq_one_left hu
 
-theorem mem_normSubgroup (x : (v.adicCompletion K)ˣ) :
-    x ∈ normSubgroup K L v ↔ ∃ α : (L ⊗[K] v.adicCompletion K)ˣ,
-      Algebra.norm (v.adicCompletion K) (α : L ⊗[K] v.adicCompletion K) = (x : v.adicCompletion K) := Iff.rfl
-
 theorem pow_mem_normSubgroup (x : (v.adicCompletion K)ˣ) : x ^ Module.finrank K L ∈ normSubgroup K L v := by
   refine ⟨Units.map (algebraMap (v.adicCompletion K) (L ⊗[K] v.adicCompletion K) : (v.adicCompletion K) →* _) x, ?_⟩
   rw [Units.coe_map, MonoidHom.coe_coe, Algebra.norm_algebraMap, Units.val_pow_eq_pow_val]

@@ -66,26 +66,6 @@ theorem continuous_unipotentGL2 : Continuous (AutomorphicForm.unipotentGL2 : A �
     · simpa using continuous_const
     · simpa using continuous_const
 
-omit [TopologicalSpace A] [IsTopologicalRing A] in
-theorem scalar_mul_diagUnits2 (u t : Aˣ) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) u * diagUnits2 t 1 = diagUnits2 (u * t) u := by
-  apply Units.ext
-  ext i j
-  change (Matrix.scalar (Fin 2) (u : A) * (diagUnits2 t 1 : GL (Fin 2) A)) i j =
-    (diagUnits2 (u * t) u : GL (Fin 2) A) i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal_apply,
-      LanglandsTunnell.CubicInduction.coe_diagUnits2]
-
-omit [TopologicalSpace A] [IsTopologicalRing A] in
-theorem diagUnits2_mul (a b c d : Aˣ) : diagUnits2 a b * diagUnits2 c d = diagUnits2 (a * c) (b * d) := by
-  apply Units.ext
-  ext i j
-  change ((diagUnits2 a b : GL (Fin 2) A) * (diagUnits2 c d : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j =
-    (diagUnits2 (a * c) (b * d) : GL (Fin 2) A) i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, LanglandsTunnell.CubicInduction.coe_diagUnits2]
-
 end Cont
 
 attribute [local instance] AutomorphicForm.glBorelOf AutomorphicForm.borelSpace_glBorelOf
@@ -167,19 +147,6 @@ theorem isCompact_KcE : IsCompact ((KcE K L : Subgroup (GL (Fin 2) (L ⊗[K] Inf
   exact (AutomorphicForm.archIdentGLEquiv K L).toHomeomorph.isCompact_preimage.mpr hK
 
 scoped instance compact_KcE : CompactSpace ↥(KcE K L) := isCompact_iff_compactSpace.mp (isCompact_KcE K L)
-
-theorem continuous_includeRight :
-    Continuous (Algebra.TensorProduct.includeRight : InfiniteAdeleRing K →ₐ[K] L ⊗[K] InfiniteAdeleRing K) := by
-  have h : (⇑(Algebra.TensorProduct.includeRight : InfiniteAdeleRing K →ₐ[K] L ⊗[K] InfiniteAdeleRing K)) =
-      fun a : InfiniteAdeleRing K => a • (1 : L ⊗[K] InfiniteAdeleRing K) := by
-    funext a
-    rw [AutomorphicForm.rightActions_smul_eq, mul_one]
-    rfl
-  rw [h]
-  exact continuous_id.fun_smul continuous_const
-
-theorem continuous_toTensorGL : Continuous (AutomorphicForm.toTensorGL K L (InfiniteAdeleRing K)) :=
-  AutomorphicForm.continuous_glMap _ (continuous_includeRight K L)
 
 end InstE
 

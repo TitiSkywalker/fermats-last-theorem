@@ -337,9 +337,6 @@ def beta : TangentPoints f (origin f L) V ≃ Tan K H V where
       apply Subtype.ext; apply Subtype.ext; rfl
     rw [this, Equiv.symm_apply_apply]
 
-theorem beta_apply (v : TangentPoints f (origin f L) V) :
-    beta p f L H e he_mul he_nat v = toTan p f L H e he_mul he_nat v := rfl
-
 theorem beta_symm_apply (D : Tan K H V) :
     (beta p f L H e he_mul he_nat).symm D = ofTan p f L H e he_mul he_nat D := rfl
 

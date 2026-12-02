@@ -63,10 +63,6 @@ theorem inv_one_pt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) : L.inv 
   letI := L.pointGroup t
   exact _root_.inv_one
 
-theorem val_mul_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (P Q : SchemeHomOver t f) :
-    (L.mul t P Q).1 = (L.mul t' ⟨P.1, P.2.trans h⟩ ⟨Q.1, Q.2.trans h⟩).1 := by
-  subst h; rfl
-
 theorem val_one_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
     (L.one t).1 = (L.one t').1 := by
   subst h; rfl

@@ -77,11 +77,6 @@ local notation "awayι₃" i => Proj.awayι (projModelGradingCR W.toProjective)
 set_option quotPrecheck false in
 local notation "W_F" => kw_lrApt_WF W F
 
-theorem kw_lrApt_coverE_f (i : Fin 3) :
-    (coverE).f i = Proj.awayι (projModelGradingCR W.toProjective)
-      (mk₃ (X i : MvPolynomial (Fin 3) R)) (kw_pbac_mk_X_mem_one_CR R W.toProjective i) one_pos :=
-  rfl
-
 theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
     (coverE).f i ≫ π = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective i
@@ -271,18 +266,6 @@ theorem kw_lrApt_chartEval_injective (i : Fin 3) :
     obtain ⟨p, rfl⟩ := kw_lrApt_dehom_surjective W i x
     exact AlgHom.congr_fun hd p
 
-theorem kw_lrApt_ofVec_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
-    kw_lrApt_ofVec W F i (kw_lrApt_chartEval W F i ψ)
-      (kw_lrApt_chartEval_equation W F i ψ) (kw_lrApt_chartEval_self W F i ψ) = ψ := by
-
-  have h1 := kw_lrApt_aeval_chartEval W F i
-    (kw_lrApt_ofVec W F i (kw_lrApt_chartEval W F i ψ)
-      (kw_lrApt_chartEval_equation W F i ψ) (kw_lrApt_chartEval_self W F i ψ))
-  rw [kw_lrApt_chartEval_ofVec, kw_lrApt_aeval_chartEval W F i ψ] at h1
-  exact AlgHom.ext fun x => by
-    obtain ⟨p, rfl⟩ := kw_lrApt_dehom_surjective W i x
-    exact (AlgHom.congr_fun h1 p).symm
-
 end ChartClassification
 
 section ChartFactorization
@@ -333,15 +316,6 @@ theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
     φ.1 = Spec.map (CommRingCat.ofHom (kw_lrApt_chartHom W F φ).toRingHom)
             ≫ (coverE).f (kw_lrApt_chartIdx W F φ) :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose_spec
-
-theorem kw_lrApt_factor_unique (φ : Spec (CommRingCat.of F) ⟶ E) {i : Fin 3}
-    {ψ ψ' : (𝒜 i) →ₐ[R] F}
-    (hψ : φ = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i)
-    (hψ' : φ = Spec.map (CommRingCat.ofHom ψ'.toRingHom) ≫ (coverE).f i) :
-    ψ = ψ' := by
-  have h := hψ.symm.trans hψ'
-  rw [show (coverE).f i = (awayι₃ i) from rfl, cancel_mono] at h
-  exact AlgHom.ext (RingHom.congr_fun (CommRingCat.hom_ext_iff.mp (Spec.map_injective h)))
 
 theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
     gen i m = HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
@@ -720,20 +694,6 @@ noncomputable def kw_lrApt_setEquiv :
 
 end Assembly
 
-theorem kwLRAffinePtSetEquiv_kernelNameCheck : True := by
-  have _ := kwLRAffinePtSetEquiv_axiomAnchor
-  have _ := @kw_lrApt_WF.{0}
-  have _ := @kw_lrApt_chartEval.{0}
-  have _ := @kw_lrApt_chartEval_self.{0}
-  have _ := @kw_lrApt_chartEval_ne_zero.{0}
-  have _ := @kw_lrApt_aeval_chartEval.{0}
-  have _ := @kw_lrApt_chartEval_equation.{0}
-  have _ := @kw_lrApt_toPointClass.{0}
-  have _ := @kw_lrApt_nonsingular_of_equation_of_ne_zero.{0}
-  have _ := @kw_lrApt_projPointEquiv.{0}
-  have _ := @kw_lrApt_setEquiv.{0}
-  trivial
-
 end WeierstrassProjModel
 
 set_option autoImplicit false
@@ -889,18 +849,6 @@ theorem kw_lrApt_setEquiv_galNat (hΔ : algebraMap R L W.Δ ≠ 0) (σ : L ≃�
         kw_lrApt_toAffine_map_comp W L σ _ hPns
 
 end GalNat
-
-theorem kwLRAffinePtSetEquivGalNat_kernelNameCheck : True := by
-  have _ := kwLRAffinePtSetEquivGalNat_axiomAnchor
-  have _ := @kw_lrApt_setEquiv_eq_toAffine_toVec.{0}
-  have _ := @kw_lrApt_hoverσ.{0}
-  have _ := @kw_lrApt_precomp_fac.{0}
-  have _ := @kw_lrApt_toPointClass_precomp.{0}
-  have _ := @kw_lrApt_WF_map_σ.{0}
-  have _ := @kw_lrApt_nonsingular_map_σ.{0}
-  have _ := @kw_lrApt_toAffine_map_comp.{0}
-  have _ := @kw_lrApt_setEquiv_galNat.{0}
-  trivial
 
 end WeierstrassProjModel
 

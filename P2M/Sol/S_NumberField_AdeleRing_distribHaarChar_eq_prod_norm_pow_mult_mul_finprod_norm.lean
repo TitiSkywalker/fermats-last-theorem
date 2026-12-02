@@ -588,67 +588,6 @@ p2m_reactivate "P2MW.S_NumberField_AdeleRing_distribHaarChar_eq_prod_norm_pow_mu
 
 namespace M4aS4
 
-theorem map_mul_left_volume_real {c : ℝ} (hc : c ≠ 0) :
-    (volume : Measure ℝ).map (fun x => c * x) = ‖c‖ₑ⁻¹ • volume := by
-  have h := Real.map_volume_mul_left hc
-  rw [show ((c * ·) : ℝ → ℝ) = fun x => c * x from rfl] at h
-  rw [h, abs_inv, ENNReal.ofReal_inv_of_pos (abs_pos.mpr hc), Real.enorm_eq_ofReal_abs]
-
-theorem det_restrictScalars_mulLeft_complex (c : ℂ) :
-    LinearMap.det ((LinearMap.mulLeft ℂ c).restrictScalars ℝ) = normSq c := by
-  rw [← LinearMap.det_toMatrix basisOneI]
-  have hM : (LinearMap.toMatrix basisOneI basisOneI ((LinearMap.mulLeft ℂ c).restrictScalars ℝ))
-      = !![c.re, -c.im; c.im, c.re] := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [LinearMap.toMatrix_apply, Matrix.cons_val_zero, Matrix.cons_val_one]
-  rw [hM, Matrix.det_fin_two_of]
-  simp [normSq_apply]
-
-theorem map_mul_left_volume_complex {c : ℂ} (hc : c ≠ 0) :
-    (volume : Measure ℂ).map (fun x => c * x) = (‖c‖ₑ ^ 2)⁻¹ • volume := by
-  have hdet : LinearMap.det ((LinearMap.mulLeft ℂ c).restrictScalars ℝ) ≠ 0 := by
-    rw [det_restrictScalars_mulLeft_complex]
-    exact (normSq_pos.mpr hc).ne'
-  have hfun : (fun x => c * x) = ⇑((LinearMap.mulLeft ℂ c).restrictScalars ℝ) := by
-    ext x; simp [LinearMap.mulLeft_apply]
-  have habs : |LinearMap.det ((LinearMap.mulLeft ℂ c).restrictScalars ℝ)| = ‖c‖ ^ 2 := by
-    rw [det_restrictScalars_mulLeft_complex, abs_of_nonneg (normSq_nonneg c), normSq_eq_norm_sq]
-  calc (volume : Measure ℂ).map (fun x => c * x)
-      = volume.map ⇑((LinearMap.mulLeft ℂ c).restrictScalars ℝ) := by rw [← hfun]
-    _ = ENNReal.ofReal |(LinearMap.det ((LinearMap.mulLeft ℂ c).restrictScalars ℝ))⁻¹| • volume :=
-        Measure.map_linearMap_addHaar_eq_smul_addHaar _ hdet
-    _ = (‖c‖ₑ ^ 2)⁻¹ • volume := by
-        rw [abs_inv, habs, ENNReal.ofReal_inv_of_pos (pow_pos (norm_pos_iff.mpr hc) 2),
-          ENNReal.ofReal_pow (norm_nonneg c), ofReal_norm]
-
-theorem volume_image_mul_left_real {c : ℝ} (hc : c ≠ 0) {S : Set ℝ} (hS : MeasurableSet S) :
-    volume ((fun x => c * x) '' S) = ‖c‖ₑ * volume S := by
-  have himg : (fun x => c * x) '' S = (fun x => c⁻¹ * x) ⁻¹' S := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      simpa [inv_mul_cancel_left₀ hc] using hx
-    · intro hy
-      exact ⟨c⁻¹ * y, hy, by field_simp⟩
-  rw [himg, ← Measure.map_apply (measurable_const_mul _) hS,
-    map_mul_left_volume_real (inv_ne_zero hc)]
-  simp [Measure.smul_apply, smul_eq_mul, enorm_inv, hc]
-
-theorem volume_image_mul_left_complex {c : ℂ} (hc : c ≠ 0) {S : Set ℂ} (hS : MeasurableSet S) :
-    volume ((fun x => c * x) '' S) = ‖c‖ₑ ^ 2 * volume S := by
-  have himg : (fun x => c * x) '' S = (fun x => c⁻¹ * x) ⁻¹' S := by
-    ext y
-    constructor
-    · rintro ⟨x, hx, rfl⟩
-      simpa [inv_mul_cancel_left₀ hc] using hx
-    · intro hy
-      exact ⟨c⁻¹ * y, hy, by field_simp⟩
-  rw [himg, ← Measure.map_apply (measurable_const_mul _) hS,
-    map_mul_left_volume_complex (inv_ne_zero hc)]
-  simp only [Measure.smul_apply, smul_eq_mul]
-  rw [enorm_inv hc, ENNReal.inv_pow, inv_inv]
-
 variable (F : Type) [Field F] [NumberField F]
 
 @[reducible] def placeBorel (w : InfinitePlace F) : MeasurableSpace (w.Completion) := borel _
@@ -693,86 +632,6 @@ scoped instance secondCountable_completion (w : InfinitePlace F) :
   rcases w.isReal_or_isComplex with hw | hw
   · exact (Completion.isometryEquivRealOfIsReal hw).toHomeomorph.isEmbedding.secondCountableTopology
   · exact (Completion.isometryEquivComplexOfIsComplex hw).toHomeomorph.isEmbedding.secondCountableTopology
-
-omit [NumberField F] in
-
-theorem placeMeasureReal_image_mul {w : InfinitePlace F} (hw : w.IsReal)
-    {a : w.Completion} (ha : a ≠ 0) {S : Set (w.Completion)} (hS : MeasurableSet S) :
-    placeMeasureReal hw ((fun x => a * x) '' S) = ‖a‖ₑ * placeMeasureReal hw S := by
-  set e := Completion.ringEquivRealOfIsReal hw with he
-  have hea : e a ≠ 0 := fun h => ha (by simpa using congrArg e.symm h)
-  have hmeas_symm : Measurable (⇑e.symm) :=
-    (Completion.isometryEquivRealOfIsReal hw).symm.continuous.measurable
-  have himgS : MeasurableSet ((fun x => a * x) '' S) := by
-    have heq : (fun x => a * x) '' S = (Homeomorph.mulLeft₀ a ha).toMeasurableEquiv '' S := rfl
-    rw [heq, MeasurableEquiv.measurableSet_image]
-    exact hS
-  have hpre : ⇑e.symm ⁻¹' ((fun x => a * x) '' S) = (fun r => e a * r) '' (⇑e.symm ⁻¹' S) := by
-    ext r
-    constructor
-    · rintro ⟨s, hs, hsr⟩
-      refine ⟨e s, by simpa using hs, ?_⟩
-      have := congrArg e hsr
-      simpa [map_mul] using this
-    · rintro ⟨t, ht, rfl⟩
-      exact ⟨e.symm t, ht, by simp [map_mul]⟩
-  have hnorm : ‖e a‖ = ‖a‖ := by
-    have h0 : e (0 : w.Completion) = 0 := map_zero e
-    calc ‖e a‖ = dist (e a) (e 0) := by rw [h0, dist_zero_right]
-      _ = dist a 0 := (Completion.isometry_extensionEmbeddingOfIsReal hw).dist_eq a 0
-      _ = ‖a‖ := dist_zero_right a
-  have henorm : ‖e a‖ₑ = ‖a‖ₑ := by
-    rw [← ofReal_norm, ← ofReal_norm, hnorm]
-  unfold placeMeasureReal
-  rw [Measure.map_apply hmeas_symm himgS, Measure.map_apply hmeas_symm hS, hpre,
-    volume_image_mul_left_real hea (hmeas_symm hS), henorm]
-
-omit [NumberField F] in
-
-theorem placeMeasureComplex_image_mul {w : InfinitePlace F} (hw : w.IsComplex)
-    {a : w.Completion} (ha : a ≠ 0) {S : Set (w.Completion)} (hS : MeasurableSet S) :
-    placeMeasureComplex hw ((fun x => a * x) '' S) = ‖a‖ₑ ^ 2 * placeMeasureComplex hw S := by
-  set e := Completion.ringEquivComplexOfIsComplex hw with he
-  have hea : e a ≠ 0 := fun h => ha (by simpa using congrArg e.symm h)
-  have hmeas_symm : Measurable (⇑e.symm) :=
-    (Completion.isometryEquivComplexOfIsComplex hw).symm.continuous.measurable
-  have himgS : MeasurableSet ((fun x => a * x) '' S) := by
-    have heq : (fun x => a * x) '' S = (Homeomorph.mulLeft₀ a ha).toMeasurableEquiv '' S := rfl
-    rw [heq, MeasurableEquiv.measurableSet_image]
-    exact hS
-  have hpre : ⇑e.symm ⁻¹' ((fun x => a * x) '' S) = (fun r => e a * r) '' (⇑e.symm ⁻¹' S) := by
-    ext r
-    constructor
-    · rintro ⟨s, hs, hsr⟩
-      refine ⟨e s, by simpa using hs, ?_⟩
-      have := congrArg e hsr
-      simpa [map_mul] using this
-    · rintro ⟨t, ht, rfl⟩
-      exact ⟨e.symm t, ht, by simp [map_mul]⟩
-  have hnorm : ‖e a‖ = ‖a‖ := by
-    have h0 : e (0 : w.Completion) = 0 := map_zero e
-    calc ‖e a‖ = dist (e a) (e 0) := by rw [h0, dist_zero_right]
-      _ = dist a 0 := (Completion.isometry_extensionEmbedding w).dist_eq a 0
-      _ = ‖a‖ := dist_zero_right a
-  have henorm : ‖e a‖ₑ = ‖a‖ₑ := by
-    rw [← ofReal_norm, ← ofReal_norm, hnorm]
-  unfold placeMeasureComplex
-  rw [Measure.map_apply hmeas_symm himgS, Measure.map_apply hmeas_symm hS, hpre,
-    volume_image_mul_left_complex hea (hmeas_symm hS), henorm]
-
-omit [NumberField F] in
-
-theorem placeMeasure_image_mul (w : InfinitePlace F) {a : w.Completion} (ha : a ≠ 0)
-    {S : Set (w.Completion)} (hS : MeasurableSet S) :
-    placeMeasure F w ((fun x => a * x) '' S) = ‖a‖ₑ ^ w.mult * placeMeasure F w S := by
-  unfold placeMeasure
-  split
-  · next hw =>
-    rw [placeMeasureReal_image_mul hw ha hS,
-      show w.mult = 1 from by simp [mult, hw], pow_one]
-  · next hw =>
-    rw [placeMeasureComplex_image_mul (not_isReal_iff_isComplex.mp hw) ha hS,
-      show w.mult = 2 from by simp [mult, hw]]
 
 scoped instance isAddHaarMeasure_placeMeasure (w : InfinitePlace F) :
     (placeMeasure F w).IsAddHaarMeasure := by
@@ -820,37 +679,6 @@ scoped instance isAddHaarMeasure_archMeasure : (archMeasure F).IsAddHaarMeasure 
   { toIsFiniteMeasureOnCompacts := inferInstance
     toIsAddLeftInvariant := inferInstance
     toIsOpenPosMeasure := inferInstance }
-
-omit [NumberField F] in
-
-theorem image_mul_pi (a : (w : InfinitePlace F) → w.Completion)
-    (B : (w : InfinitePlace F) → Set (w.Completion)) :
-    (fun x => a * x) '' Set.pi Set.univ B
-      = Set.pi Set.univ (fun w => (fun t => a w * t) '' B w) := by
-  ext x
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    intro w _
-    exact ⟨y w, hy w (Set.mem_univ w), rfl⟩
-  · intro hx
-    choose b hb hab using fun w => hx w (Set.mem_univ w)
-    refine ⟨fun w => b w, fun w _ => hb w, ?_⟩
-    funext w
-    exact hab w
-
-theorem archMeasure_image_mul_pi (a : (w : InfinitePlace F) → w.Completion)
-    (ha : ∀ w, a w ≠ 0) (B : (w : InfinitePlace F) → Set (w.Completion))
-    (hB : ∀ w, MeasurableSet (B w)) :
-    archMeasure F ((fun x => a * x) '' Set.pi Set.univ B)
-      = (∏ w, ‖a w‖ₑ ^ w.mult) * archMeasure F (Set.pi Set.univ B) := by
-  rw [image_mul_pi a B]
-  unfold archMeasure
-  rw [Measure.pi_pi, Measure.pi_pi]
-  calc ∏ w, placeMeasure F w ((fun t => a w * t) '' B w)
-      = ∏ w, (‖a w‖ₑ ^ w.mult * placeMeasure F w (B w)) := by
-        refine Finset.prod_congr rfl fun w _ => ?_
-        exact placeMeasure_image_mul w (ha w) (hB w)
-    _ = (∏ w, ‖a w‖ₑ ^ w.mult) * ∏ w, placeMeasure F w (B w) := Finset.prod_mul_distrib
 
 scoped instance properSpace_completion₀ (w : InfinitePlace F) : ProperSpace (w.Completion) :=
   AdelicBox.properSpace_completion F w
@@ -1232,12 +1060,6 @@ def finUnit (u : (FiniteAdeleRing (𝓞 F) F)ˣ) : (AdeleRing (𝓞 F) F)ˣ wher
     ((1 : InfiniteAdeleRing F), ((u⁻¹ : (FiniteAdeleRing (𝓞 F) F)ˣ) : FiniteAdeleRing (𝓞 F) F)))
   val_inv := Prod.ext (one_mul 1) u.mul_inv
   inv_val := Prod.ext (one_mul 1) u.inv_mul
-
-theorem finUnit_fst (u : (FiniteAdeleRing (𝓞 F) F)ˣ) :
-    ((finUnit u : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 = 1 := rfl
-
-theorem finUnit_snd (u : (FiniteAdeleRing (𝓞 F) F)ˣ) :
-    ((finUnit u : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 = u := rfl
 
 theorem finUnit_mul (u v : (FiniteAdeleRing (𝓞 F) F)ˣ) : finUnit (u * v) = finUnit u * finUnit v :=
   Units.ext (Prod.ext (one_mul (1 : InfiniteAdeleRing F)).symm rfl)

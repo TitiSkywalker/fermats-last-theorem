@@ -117,12 +117,6 @@ theorem frobPushDiffModL_of_not
     frobPushDiffModL K Γ p = 0 := by
   rw [frobPushDiffModL, dif_neg h]
 
-theorem IsFrobPushDiff.eq_of_injective {C C' : Ω[qExpFunctionFieldC K Γ⁄K] →ₗ[K] Ω[qExpFunctionFieldC K Γ⁄K]}
-    (hC : IsFrobPushDiff K Γ p C) (hC' : IsFrobPushDiff K Γ p C')
-    (hinj : Function.Injective (diffQExp (qExpFunctionFieldC K Γ))) : C = C' := by
-  refine LinearMap.ext fun ω => hinj ?_
-  rw [hC ω, hC' ω]
-
 end FrobPush
 
 section HeckeDiff
@@ -348,15 +342,6 @@ section GenPair
 variable (K : Type*) [Field K] (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M)
   (S : Set ℕ)
 
-def genPairDiffModL (g : CohCarrier.Gen M S) :
-    (Ω[qExpFunctionFieldC K (CohCarrier.GammaH (M / p) (infSubgroup p M H hpM))⁄K] ×
-        Ω[qExpFunctionFieldC K (CohCarrier.GammaH (M / p) (infSubgroup p M H hpM))⁄K]) →ₗ[K]
-      (Ω[qExpFunctionFieldC K (CohCarrier.GammaH (M / p) (infSubgroup p M H hpM))⁄K] ×
-        Ω[qExpFunctionFieldC K (CohCarrier.GammaH (M / p) (infSubgroup p M H hpM))⁄K]) :=
-  match g with
-  | .U q _ _ => if q = p then pairUpModL (genDiffModL K p M H hpM S g) else pairDiagModL (genDiffModL K p M H hpM S g)
-  | _ => pairDiagModL (genDiffModL K p M H hpM S g)
-
 end GenPair
 
 end ModularCurve
@@ -418,12 +403,6 @@ def intTwoCuspGenModAdd (S : Set ℕ) (g : CohCarrier.Gen M S) : IntTwoCuspForms
 def intTwoCuspGenMod (S : Set ℕ) (g : CohCarrier.Gen M S) :
     IntTwoCuspForms M H p →ₗ[ZMod p] IntTwoCuspForms M H p :=
   (intTwoCuspGenModAdd M H p S g).toZModLinearMap p
-
-theorem intTwoCuspGenMod_apply (S : Set ℕ) (g : CohCarrier.Gen M S) (x : IntTwoCuspForms M H p) :
-    intTwoCuspGenMod M H p S g x =
-      (twoCuspGenMod (intIdeal p) S g (x : TwoCuspForms M H 2 p (⊥ : Subring ℂ) (intIdeal p)) :
-        TwoCuspForms M H 2 p (⊥ : Subring ℂ) (intIdeal p)) :=
-  rfl
 
 theorem intTwoCuspGenMod_reduce (S : Set ℕ) (g : CohCarrier.Gen M S)
     (x : twoCuspLattice M H 2 p (⊥ : Subring ℂ)) :

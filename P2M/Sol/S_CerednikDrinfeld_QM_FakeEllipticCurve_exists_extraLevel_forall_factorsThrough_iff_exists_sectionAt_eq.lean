@@ -289,15 +289,7 @@ def constPt {T : Scheme.{0}} (t : T ⟶ BS S) (w : Sec E) : SchemeHomOver t E.f 
 
 @[scoped simp] theorem constPt_coe {T : Scheme.{0}} (t : T ⟶ BS S) (w : Sec E) : (constPt t w).1 = t ≫ w.1 := rfl
 
-theorem sectionAt_eq_constPt (w : Sec E) (k : Type) [Field k] (sk : S →+* k) :
-    FakeEllipticCurve.sectionAt w k sk = constPt (geomPoint k sk) w := rfl
-
 theorem constPt_id (w : Sec E) : constPt (𝟙 (BS S)) w = w := Subtype.ext (Category.id_comp _)
-
-theorem constPt_comp {T T' : Scheme.{0}} (t : T ⟶ BS S) (t' : T' ⟶ BS S) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (w : Sec E) :
-    schemeHomOverComp ψ hψ (constPt t w) = constPt t' w := by
-  apply Subtype.ext
-  simp [constPt, schemeHomOverComp, ← hψ]
 
 theorem constPt_mul {T : Scheme.{0}} (t : T ⟶ BS S) (v w : Sec E) :
     E.L.mul t (constPt t v) (constPt t w) = constPt t (E.L.mul _ v w) := by

@@ -25,8 +25,6 @@ theorem diag_mem_principalIdeles (α : E) (hα : α ≠ 0) : diag α hα ∈ pri
 theorem coe_finPart_diag (α : E) (hα : α ≠ 0) (v : HeightOneSpectrum (𝓞 E)) :
     ((finPart v (diag α hα) : (v.adicCompletion E)ˣ) : v.adicCompletion E) = algebraMap E (v.adicCompletion E) α := rfl
 
-theorem fst_diag (α : E) (hα : α ≠ 0) : ((diag α hα : (AdeleRing (𝓞 E) E)ˣ) : AdeleRing (𝓞 E) E).1 = algebraMap E (InfiniteAdeleRing E) α := rfl
-
 theorem finite_valued_ne_one (α : E) (hα : α ≠ 0) :
     {v : HeightOneSpectrum (𝓞 E) | Valued.v (algebraMap E (v.adicCompletion E) α) ≠ 1}.Finite := by
   classical

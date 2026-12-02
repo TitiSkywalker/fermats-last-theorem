@@ -23,7 +23,6 @@ variable (r) in
 
 noncomputable def πlc (M : Rep.{u} k G) : levelCocycles₁ r M →ₗ[k] continuousH1 r M :=
   ((H1π M).hom ∘ₗ (levelCocycles₁ r M).subtype).codRestrict _ fun c => Submodule.mem_map_of_mem c.2
-lemma coe_πlc (M : Rep.{u} k G) (c : levelCocycles₁ r M) : (πlc r M c : H1 M) = (H1π M).hom (c : cocycles₁ M) := rfl
 lemma πlc_surjective (M : Rep.{u} k G) : Function.Surjective (πlc r M) := by
   intro x
   obtain ⟨c, hc, hx⟩ := (mem_continuousH1_iff r M _).1 x.2

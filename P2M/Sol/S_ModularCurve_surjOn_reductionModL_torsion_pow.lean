@@ -132,12 +132,6 @@ theorem castBase_mul {R : Type} [CommRing R] {J : Scheme.{0}}
     castBase h (L.mul t x y) = L.mul t' (castBase h x) (castBase h y) := by
   subst h; rfl
 
-theorem castBase_mem_torsionSubset {R : Type} [CommRing R] {J : Scheme.{0}}
-    {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f) {T : Scheme.{0}}
-    {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (m : ℕ) (x : SchemeHomOver t f) :
-    castBase h x ∈ L.torsionSubset t' m ↔ x ∈ L.torsionSubset t m := by
-  subst h; rfl
-
 end B9aGlue
 p2m_reactivate "P2MW.S_ModularCurve_surjOn_reductionModL_torsion_pow.B9aGlue"
 

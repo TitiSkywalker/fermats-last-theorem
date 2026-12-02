@@ -139,11 +139,6 @@ theorem pushPt_injective {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')} :
   apply Subtype.ext
   exact (isPullback_j σ σ' φ hπ j hj₁ hj₂).hom_ext h1 (by rw [y.2, y'.2])
 
-include hπ hj₁ in
-theorem liftPt_pushPt {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')} (y : SchemeHomOver t (pullback.snd f σ')) :
-    liftPt σ σ' φ hπ j hj₁ hj₂ (pushPt σ σ' φ j hj₂ y) = y :=
-  pushPt_injective σ σ' φ hπ j hj₁ hj₂ (pushPt_liftPt σ σ' φ hπ j hj₁ hj₂ _)
-
 include hπ hj₁ hj₂ hL' hLk in
 theorem mul_comp_j {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t (pullback.snd f σ')) :
     (Lk.mul t P Q).1 ≫ j =
@@ -173,11 +168,6 @@ theorem pushPt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) :
   let ψ : SchemeHomOver t (pullback.snd f σ') →* SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom φ)) (pullback.snd f σ) :=
     MonoidHom.mk' (pushPt σ σ' φ j hj₂) (pushPt_mul L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t)
   exact map_one ψ
-
-include hπ hj₁ hj₂ hL' hLk in
-theorem one_comp_j {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) :
-    (Lk.one t).1 ≫ j = (L'.one (t ≫ Spec.map (CommRingCat.ofHom φ))).1 :=
-  congrArg Subtype.val (pushPt_one L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t)
 
 include hπ hj₁ hj₂ hL' hLk in
 theorem eq_one_iff {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) (y : SchemeHomOver t (pullback.snd f σ')) :

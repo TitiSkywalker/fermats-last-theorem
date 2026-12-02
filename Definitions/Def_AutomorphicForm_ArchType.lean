@@ -146,9 +146,6 @@ section Predicate
 
 variable (F : Type) [Field F] [NumberField F]
 
-noncomputable def archRowIsometryAt (w : InfinitePlace F) : Subgroup (GL (Fin 2) (InfiniteAdeleRing F)) :=
-  (rowIsometrySubgroup w.Completion).map (archGLIncl F w)
-
 def HasArchCharacterAt (w : InfinitePlace F) (χ : rowIsometrySubgroup w.Completion →* ℂˣ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   ∀ k : rowIsometrySubgroup w.Completion, ∀ g : AdelicGL2 (𝓞 F) F,
@@ -158,31 +155,6 @@ def HasArchCharacterAt (w : InfinitePlace F) (χ : rowIsometrySubgroup w.Complet
 def HasArchType (χ : ∀ w : InfinitePlace F, rowIsometrySubgroup w.Completion →* ℂˣ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   ∀ w : InfinitePlace F, HasArchCharacterAt F w (χ w) φ
-
-theorem hasArchType_zero (χ : ∀ w : InfinitePlace F, rowIsometrySubgroup w.Completion →* ℂˣ) :
-    HasArchType F χ (fun _ => 0) := fun _ _ _ => by simp
-
-theorem hasArchType_const_of_trivial (c : ℂ) :
-    HasArchType F (fun _ => 1) (fun _ => c) := fun _ _ _ => (one_mul c).symm
-
-theorem not_hasArchCharacterAt_one_of_ne_one (w : InfinitePlace F)
-    (χ : rowIsometrySubgroup w.Completion →* ℂˣ)
-    (k : rowIsometrySubgroup w.Completion) (hχ : χ k ≠ 1) :
-    ¬ HasArchCharacterAt F w χ (fun _ => (1 : ℂ)) := fun h => by
-  have hk := h k 1
-  simp only [mul_one] at hk
-  exact hχ (Units.val_eq_one.mp hk.symm)
-
-theorem not_hasArchType_const_of_exists_ne_one
-    (χ : ∀ w : InfinitePlace F, rowIsometrySubgroup w.Completion →* ℂˣ)
-    (w₀ : InfinitePlace F) (k : rowIsometrySubgroup w₀.Completion) (hχ : χ w₀ k ≠ 1)
-    (c : ℂ) (hc : c ≠ 0) :
-    ¬ HasArchType F χ (fun _ => c) := fun h => by
-  have hk : c = (χ w₀ k : ℂ) * c := h w₀ k 1
-  have : ((χ w₀ k : ℂ) - 1) * c = 0 := by linear_combination -hk
-  rcases mul_eq_zero.mp this with h1 | h0
-  · exact hχ (Units.val_eq_one.mp (sub_eq_zero.mp h1))
-  · exact hc h0
 
 end Predicate
 

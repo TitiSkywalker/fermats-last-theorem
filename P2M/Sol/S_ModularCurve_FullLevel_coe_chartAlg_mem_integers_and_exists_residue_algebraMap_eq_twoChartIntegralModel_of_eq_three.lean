@@ -72,16 +72,6 @@ theorem coeffMap_residue_laurentMap_jqInt_ne_zero {L : Type*} [Field L] (A : Val
   simp only [coeffMap_coeff, laurentMap_coeff, coeff_jqInt_neg_one, map_one] at h1
   exact one_ne_zero (h1.trans (by simp))
 
-theorem coe_coe_inv_mul {K₀ E : Type*} [Field K₀] [Field E] [Algebra K₀ E] (T : IntermediateField K₀ E)
-    {K' : Type*} [Field K'] [Algebra K' ↥T] (S : IntermediateField K' ↥T) (x : ↥S) (hx : x ≠ 0) :
-    (((x⁻¹ : ↥S) : ↥T) : E) * (((x : ↥S) : ↥T) : E) = 1 := by
-  have hx' : (((x : ↥S) : ↥T) : E) ≠ 0 := by
-    intro h0; apply hx
-    have : ((x : ↥S) : ↥T) = 0 := Subtype.ext (by simpa using h0)
-    exact Subtype.ext (by simpa using this)
-  push_cast
-  exact inv_mul_cancel₀ hx'
-
 end E140CR
 
 namespace E140CR

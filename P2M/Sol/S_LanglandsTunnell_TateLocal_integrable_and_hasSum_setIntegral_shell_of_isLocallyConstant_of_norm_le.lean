@@ -106,10 +106,6 @@ theorem isClosed_sphere (k : ℤ) : IsClosed {u : (v.adicCompletion K) | Valued.
   rw [sphere_eq_diff]
   exact (isClosed_ball v _).sdiff (isOpen_ball v _)
 
-theorem isOpen_sphere (k : ℤ) : IsOpen {u : (v.adicCompletion K) | Valued.v u = WithZero.exp k} := by
-  rw [sphere_eq_diff]
-  exact (isOpen_ball v _).sdiff (isClosed_ball v _)
-
 theorem coe_integers_eq : (v.adicCompletionIntegers K : Set (v.adicCompletion K)) = {x | Valued.v x ≤ WithZero.exp 0} := by
   ext x
   rw [WithZero.exp_zero]
@@ -150,11 +146,6 @@ theorem isCompact_USet : IsCompact (USet v) := by
 
 theorem isClosed_shell (n : ℤ) : IsClosed (shell v n) :=
   (isClosed_sphere v (-n)).preimage Units.continuous_val
-
-theorem isOpen_shell (n : ℤ) : IsOpen (shell v n) :=
-  (isOpen_sphere v (-n)).preimage Units.continuous_val
-
-theorem isOpen_USet : IsOpen (USet v) := by rw [← shell_zero]; exact isOpen_shell v 0
 
 theorem pairwise_disjoint_shell : Pairwise (Function.onFun Disjoint (shell v)) := by
   intro m n hmn

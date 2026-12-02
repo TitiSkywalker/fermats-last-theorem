@@ -30,10 +30,6 @@ theorem appTop_ΓSpecIso_inv {R S : CommRingCat.{u}} (φ : R ⟶ S) (x : R) :
   simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at this
   exact this.symm
 
-theorem ΓSpecIso_hom_inv_apply (R : CommRingCat.{u}) (x : R) :
-    (Scheme.ΓSpecIso R).hom.hom ((Scheme.ΓSpecIso R).inv.hom x) = x := by
-  rw [← RingHom.comp_apply, ← CommRingCat.hom_comp, Iso.inv_hom_id, CommRingCat.hom_id, RingHom.id_apply]
-
 theorem map_appLE_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (V V' : X.Opens) (e : V ≤ f ⁻¹ᵁ U) (h : V' ≤ V)
     (x : Γ(Y, U)) :
     (X.presheaf.map (homOfLE h).op).hom ((f.appLE U V e).hom x) = (f.appLE U V' (h.trans e)).hom x := by
@@ -784,10 +780,6 @@ noncomputable def fwd : (R ⊗[A] A') ⧸ IB (A' := A') πR k →+* QD :=
   Ideal.Quotient.lift _ (fwd₀ (u₁ := u₁) (u₂ := u₂) (hu := hu) (vD := vD) (hvD := hvD))
     (fwd₀_vanishes (πR := πR) (k := k) (u₁ := u₁) (u₂ := u₂) (hu := hu) (hu₁π := hu₁π) (vD := vD) (hvD := hvD))
 
-theorem fwd_mk_tmul (x : R) (w : A') :
-    fwd (πR := πR) (k := k) (u₁ := u₁) (u₂ := u₂) (hu := hu) (hu₁π := hu₁π) (vD := vD) (hvD := hvD)
-      (Ideal.Quotient.mk _ (x ⊗ₜ w)) = algebraMap P QD (u₁ x) * vD w := rfl
-
 noncomputable def inL : R →+* (R ⊗[A] A') ⧸ IB (A' := A') πR k :=
   (Ideal.Quotient.mk _).comp (Algebra.TensorProduct.includeLeftRingHom (R := A) (A := R) (B := A'))
 
@@ -896,22 +888,6 @@ theorem transfer_of_generators {A R A' P P' QD QD' : Type} [CommRing A] [CommRin
       rw [hκ, hκ', map_mul, ha, hb])
   intro z
   exact RingHom.congr_fun this z
-
-theorem law_transfer {D D' QD QD' RQ RQ' : Type} [CommRing D] [CommRing D'] [CommRing QD] [CommRing QD']
-    [CommRing RQ] [CommRing RQ']
-    (κ : D ≃+* QD) (κ' : D' ≃+* QD') (L : RQ ≃+* QD) (L' : RQ' ≃+* QD') (T : QD' →+* QD)
-    (x' : D') (x : D) (Hx : T (κ' x') = κ x) (a' : RQ') (a : RQ) (HL : T (L' a') = L a)
-    (h : (κ'.trans L'.symm) x' = a') : (κ.trans L.symm) x = a := by
-  rw [RingEquiv.trans_apply, RingEquiv.symm_apply_eq] at h ⊢
-  rw [← Hx, h, HL]
-
-theorem law_of_eq {D QD RQ : Type} [CommRing D] [CommRing QD] [CommRing RQ]
-    (κ : D ≃+* QD) (L : RQ ≃+* QD) (x : D) (a : RQ) (h : κ x = L a) : (κ.trans L.symm) x = a := by
-  rw [RingEquiv.trans_apply, RingEquiv.symm_apply_eq, h]
-
-theorem eq_of_law {D QD RQ : Type} [CommRing D] [CommRing QD] [CommRing RQ]
-    (κ : D ≃+* QD) (L : RQ ≃+* QD) (x : D) (a : RQ) (h : (κ.trans L.symm) x = a) : κ x = L a := by
-  rwa [RingEquiv.trans_apply, RingEquiv.symm_apply_eq] at h
 
 end Laws
 

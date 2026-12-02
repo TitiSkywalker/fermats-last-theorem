@@ -41,34 +41,17 @@ theorem lowZero_iff_mem_ker (n : ℕ) (x : 𝕎 R) :
     LowZero (p := p) n x ↔ x ∈ RingHom.ker (WittVector.truncate (p := p) n) := by
   rw [WittVector.mem_ker_truncate]; rfl
 
-theorem LowZero.add {n : ℕ} {x y : 𝕎 R} (hx : LowZero (p := p) n x) (hy : LowZero n y) :
-    LowZero n (x + y) := by
-  rw [lowZero_iff_mem_ker] at hx hy ⊢; exact Ideal.add_mem _ hx hy
-
 theorem LowZero.sub {n : ℕ} {x y : 𝕎 R} (hx : LowZero (p := p) n x) (hy : LowZero n y) :
     LowZero n (x - y) := by
   rw [lowZero_iff_mem_ker] at hx hy ⊢; exact Ideal.sub_mem _ hx hy
-
-theorem LowZero.neg {n : ℕ} {x : 𝕎 R} (hx : LowZero (p := p) n x) : LowZero n (-x) := by
-  rw [lowZero_iff_mem_ker] at hx ⊢; exact neg_mem hx
-
-theorem LowZero.mul_left {n : ℕ} {x : 𝕎 R} (y : 𝕎 R) (hx : LowZero (p := p) n x) :
-    LowZero n (y * x) := by
-  rw [lowZero_iff_mem_ker] at hx ⊢; exact Ideal.mul_mem_left _ y hx
 
 theorem LowZero.mul_right {n : ℕ} {x : 𝕎 R} (y : 𝕎 R) (hx : LowZero (p := p) n x) :
     LowZero n (x * y) := by
   rw [lowZero_iff_mem_ker] at hx ⊢; exact Ideal.mul_mem_right y _ hx
 
-theorem lowZero_zero (n : ℕ) : LowZero (p := p) n (0 : 𝕎 R) := fun m _ => WittVector.zero_coeff _ _ m
-
 theorem LowZero.sum {ι : Type w} (s : Finset ι) {n : ℕ} {f : ι → 𝕎 R}
     (h : ∀ i ∈ s, LowZero (p := p) n (f i)) : LowZero n (∑ i ∈ s, f i) := by
   simp only [lowZero_iff_mem_ker] at h ⊢; exact Ideal.sum_mem _ h
-
-omit hp in
-theorem LowZero.mono {n m : ℕ} (hmn : m ≤ n) {x : 𝕎 R} (hx : LowZero (p := p) n x) :
-    LowZero m x := fun i hi => hx i (lt_of_lt_of_le hi hmn)
 
 theorem lowZero_vIter (n : ℕ) (x : 𝕎 R) : LowZero n (vIter (p := p) n x) := fun _ hm =>
   WittVector.iterate_verschiebung_coeff_eq_zero x hm

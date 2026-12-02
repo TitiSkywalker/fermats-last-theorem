@@ -129,11 +129,6 @@ def translationSL (j : ℤ) : SL(2, ℤ) :=
 @[scoped simp] lemma translationSL_coe (j : ℤ) :
     (translationSL j : Matrix (Fin 2) (Fin 2) ℤ) = !![1, j; 0, 1] := rfl
 
-lemma translationSL_mem (j : ℤ) (N : ℕ) : translationSL j ∈ Gamma0 N := by
-  rw [Gamma0_mem]
-  show (((translationSL j : Matrix (Fin 2) (Fin 2) ℤ) 1 0 : ℤ) : ZMod N) = 0
-  simp
-
 theorem diagMat_mul_heckeRep (j : ℤ) :
     (!![(q : ℤ), 0; 0, 1] * !![1, j; 0, (q : ℤ)] : Matrix (Fin 2) (Fin 2) ℤ)
       = !![(q : ℤ), 0; 0, (q : ℤ)] * (translationSL j : Matrix (Fin 2) (Fin 2) ℤ) := by
@@ -218,13 +213,6 @@ variable {M q : ℕ} (W : AtkinLehnerDatum M q) [NeZero M]
 
 p2m_open "ModularForm.AtkinLehnerDatum P2MW.S_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix.ModularForm.AtkinLehnerDatum"
 
-lemma alSlash_eq_slash_heckeDiagMatrix_of_lowerLevel (k : ℤ) {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ (Gamma0 W.R : Subgroup (GL (Fin 2) ℝ)), SlashAction.map k γ f = f) :
-    alSlash W k f = f ∣[k] heckeDiagMatrix q := by
-  rw [alSlash_def, W.alGL_eq_lowerLeftSL_mul_heckeDiagMatrix, SlashAction.slash_mul]
-  congr 1
-  exact hf _ (Subgroup.mem_map.mpr ⟨W.lowerLeftSL, W.lowerLeftSL_mem, rfl⟩)
-
 lemma alSlash_slash_heckeDiagMatrix_of_lowerLevel {f : ℍ → ℂ}
     (hf : ∀ γ ∈ (Gamma0 W.R : Subgroup (GL (Fin 2) ℝ)), SlashAction.map (2 : ℤ) γ f = f) :
     alSlash W 2 (f ∣[(2 : ℤ)] heckeDiagMatrix q) = f := by
@@ -232,28 +220,6 @@ lemma alSlash_slash_heckeDiagMatrix_of_lowerLevel {f : ℍ → ℂ}
     slash_scalarGL]
   simp only [show ((2 : ℤ) - 2) = 0 by ring, zpow_zero, one_smul]
   exact hf _ (Subgroup.mem_map.mpr ⟨W.bqALUnitSL, W.bqALUnitSL_mem, rfl⟩)
-
-lemma heckeU_slash_heckeDiagMatrix_of_lowerLevel {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ (Gamma0 W.R : Subgroup (GL (Fin 2) ℝ)), SlashAction.map (2 : ℤ) γ f = f) :
-    heckeU (2 : ℤ) q (f ∣[(2 : ℤ)] heckeDiagMatrix q) = (q : ℂ) • f := by
-  rw [heckeU_def]
-  have hterm : ∀ j ∈ Finset.range q,
-      (f ∣[(2 : ℤ)] heckeDiagMatrix q) ∣[(2 : ℤ)] heckeMatrix q j = f := by
-    intro j _
-    rw [← SlashAction.slash_mul, W.heckeDiagMatrix_mul_heckeMatrix j, SlashAction.slash_mul,
-      slash_scalarGL]
-    simp only [show ((2 : ℤ) - 2) = 0 by ring, zpow_zero, one_smul]
-    exact hf _ (Subgroup.mem_map.mpr ⟨translationSL (j : ℤ), translationSL_mem _ _, rfl⟩)
-  rw [Finset.sum_congr rfl hterm, Finset.sum_const, Finset.card_range, ← Nat.cast_smul_eq_nsmul ℂ]
-
-theorem traceSlashClosed_of_lowerLevel {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ (Gamma0 W.R : Subgroup (GL (Fin 2) ℝ)), SlashAction.map (2 : ℤ) γ f = f) :
-    f + heckeU (2 : ℤ) q (alSlash W 2 f) = ((q : ℂ) + 1) • f := by
-  rw [alSlash_eq_slash_heckeDiagMatrix_of_lowerLevel W 2 hf,
-    heckeU_slash_heckeDiagMatrix_of_lowerLevel W hf]
-  ext τ
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-  ring
 
 theorem traceSlashClosed_slash_heckeDiagMatrix_of_lowerLevel {f : ℍ → ℂ}
     (hf : ∀ γ ∈ (Gamma0 W.R : Subgroup (GL (Fin 2) ℝ)), SlashAction.map (2 : ℤ) γ f = f) :
@@ -271,20 +237,6 @@ p2m_open "ModularForm"
 p2m_open "ModularForm.AtkinLehnerDatum P2MW.S_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix.ModularForm.AtkinLehnerDatum"
 
 variable {M q : ℕ} (W : AtkinLehnerDatum M q) [NeZero M]
-
-theorem traceSlashClosed_alSlash_of_lowerLevel {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ (Gamma0 W.R : Subgroup (GL (Fin 2) ℝ)), SlashAction.map (2 : ℤ) γ f = f) :
-    (alSlash W 2 f) + heckeU (2 : ℤ) q (alSlash W 2 (alSlash W 2 f)) = heckeT (2 : ℤ) q f := by
-  rw [alSlash_eq_slash_heckeDiagMatrix_of_lowerLevel W 2 hf]
-  exact traceSlashClosed_slash_heckeDiagMatrix_of_lowerLevel W hf
-
-theorem traceSlashClosed_alSlash_slash_heckeDiagMatrix_of_lowerLevel {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ (Gamma0 W.R : Subgroup (GL (Fin 2) ℝ)), SlashAction.map (2 : ℤ) γ f = f) :
-    (alSlash W 2 (f ∣[(2 : ℤ)] heckeDiagMatrix q))
-        + heckeU (2 : ℤ) q (alSlash W 2 (alSlash W 2 (f ∣[(2 : ℤ)] heckeDiagMatrix q)))
-      = ((q : ℂ) + 1) • f := by
-  rw [alSlash_slash_heckeDiagMatrix_of_lowerLevel W hf]
-  exact traceSlashClosed_of_lowerLevel W hf
 
 end ModularForm
 p2m_reactivate "P2MW.S_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix.ModularForm P2MW.S_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix.ModularForm.AtkinLehnerDatum"
@@ -317,34 +269,12 @@ p2m_open "ModularForm P2MW.S_CuspForm_traceLin_of_coe_eq_slash_heckeDiagMatrix.M
 
 variable {M q : ℕ} (W : ModularForm.AtkinLehnerDatum M q) [NeZero M] (hq : q.Prime)
 
-theorem traceLin_of_coe_eq_impl {f : CuspForm (Gamma0 W.R) 2}
-    {g : CuspForm (Gamma0 M) 2} (hg : ⇑g = ⇑f) :
-    traceLin W hq g = ((q : ℂ) + 1) • f := by
-  refine DFunLike.coe_injective ?_
-  simp only [coe_traceLin_apply, hg, CuspForm.IsGLPos.coe_smul]
-  exact traceSlashClosed_of_lowerLevel W (SlashInvariantFormClass.slash_action_eq f)
-
 theorem traceLin_of_coe_eq_slash_heckeDiagMatrix_impl {f : CuspForm (Gamma0 W.R) 2}
     {g : CuspForm (Gamma0 M) 2} (hg : ⇑g = (⇑f) ∣[(2 : ℤ)] heckeDiagMatrix q) :
     traceLin W hq g = heckeTLin (2 : ℤ) hq (W.not_dvd_R_impl hq.one_lt) f := by
   refine DFunLike.coe_injective ?_
   simp only [coe_traceLin_apply, hg, coe_heckeTLin_apply]
   exact traceSlashClosed_slash_heckeDiagMatrix_of_lowerLevel W
-    (SlashInvariantFormClass.slash_action_eq f)
-
-theorem traceLin_atkinLehnerLin_of_coe_eq_impl {f : CuspForm (Gamma0 W.R) 2}
-    {g : CuspForm (Gamma0 M) 2} (hg : ⇑g = ⇑f) :
-    traceLin W hq (atkinLehnerLin W 2 g) = heckeTLin (2 : ℤ) hq (W.not_dvd_R_impl hq.one_lt) f := by
-  refine DFunLike.coe_injective ?_
-  simp only [coe_traceLin_apply, coe_atkinLehnerLin_apply, hg, coe_heckeTLin_apply]
-  exact traceSlashClosed_alSlash_of_lowerLevel W (SlashInvariantFormClass.slash_action_eq f)
-
-theorem traceLin_atkinLehnerLin_of_coe_eq_slash_heckeDiagMatrix_impl {f : CuspForm (Gamma0 W.R) 2}
-    {g : CuspForm (Gamma0 M) 2} (hg : ⇑g = (⇑f) ∣[(2 : ℤ)] heckeDiagMatrix q) :
-    traceLin W hq (atkinLehnerLin W 2 g) = ((q : ℂ) + 1) • f := by
-  refine DFunLike.coe_injective ?_
-  simp only [coe_traceLin_apply, coe_atkinLehnerLin_apply, hg, CuspForm.IsGLPos.coe_smul]
-  exact traceSlashClosed_alSlash_slash_heckeDiagMatrix_of_lowerLevel W
     (SlashInvariantFormClass.slash_action_eq f)
 
 end CuspForm

@@ -87,8 +87,6 @@ lemma rDown_ιDown (B : Rep.{u} k G) : rDown B ∘ₗ ιDown B = LinearMap.id :=
   have hx : (Rep.indBotπ B).hom (x : B.indBot) = 0 := x.2
   rw [hx, map_zero, sub_zero]
 
-lemma ιDown_eq (B : Rep.{u} k G) : B.dimShiftDown.f.hom.toLinearMap = ιDown B := rfl
-
 end
 
 end P2mS26F14

@@ -79,12 +79,6 @@ noncomputable def residueFieldTo
   Ideal.Quotient.lift (IsLocalRing.maximalIdeal A) (algebraMap A k)
     (fun a ha => maximalIdeal_le_ker_algebraMap_of_charP A p hp0 k ha)
 
-theorem residueFieldTo_residue
-    (A : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    (p : ℕ) [Fact p.Prime] (hp0 : (p : A) ≠ 0)
-    (k : Type*) [Field k] [CharP k p] [Algebra A k] (a : A) :
-    residueFieldTo A p hp0 k (IsLocalRing.residue A a) = algebraMap A k a := rfl
-
 theorem coeffMap_ofPowerSeries_map {κ k : Type*} [Field κ] [Field k] (σ : κ →+* k)
     {A : Type*} [CommRing A] (ρ : A →+* κ) (q : PowerSeries A) :
     ModularCurve.coeffMap σ (HahnSeries.ofPowerSeries ℤ κ (q.map ρ)) = HahnSeries.ofPowerSeries ℤ k (q.map (σ.comp ρ)) := by

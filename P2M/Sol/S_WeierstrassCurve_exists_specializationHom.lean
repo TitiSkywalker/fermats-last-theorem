@@ -93,10 +93,6 @@ theorem σA_apply (f : A) : σA σ f = f.map (σ : Qbar →+* Qbar) := rfl
 
 theorem σ_ι (q : ℚ) : σ (ι q) = ι q := σ.commutes q
 
-theorem ringHom_ext_K0 {S : Type*} [CommRing S] {j k : K0 →+* S}
-    (h : ∀ f : A, j (algebraMap A K0 f) = k (algebraMap A K0 f)) : j = k :=
-  IsLocalization.ringHom_ext (nonZeroDivisors A) (RingHom.ext h)
-
 theorem σA_gen : σA σ (X - C (ι t₀)) = X - C (ι t₀) := by
   rw [σA_apply, Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C, RingHom.coe_coe, σ_ι]
 
@@ -273,14 +269,9 @@ def redHom : (W⁄K0).toAffine.Point →+ ((Ered t₀ W)⁄(IsLocalRing.ResidueF
   map_zero' := rfl
   map_add' := WeierstrassCurve.reducePoint_add (R t₀) (W⁄K0)
 
-theorem redHom_apply (Pt : (W⁄K0).toAffine.Point) : redHom t₀ W Pt = WeierstrassCurve.reducePoint_alt (R t₀) (W⁄K0) Pt := rfl
-
 @[reducible] def algebraResQbar : Algebra (IsLocalRing.ResidueField (R t₀)) Qbar := (resIso t₀).toRingHom.toAlgebra
 
 attribute [local instance] algebraResQbar
-
-theorem algebraMap_res_Qbar (a : IsLocalRing.ResidueField (R t₀)) :
-    algebraMap (IsLocalRing.ResidueField (R t₀)) Qbar a = resIso t₀ a := rfl
 
 def pointCongrFun {F : Type*} [Field F] {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂) :
     W₁.toAffine.Point → W₂.toAffine.Point

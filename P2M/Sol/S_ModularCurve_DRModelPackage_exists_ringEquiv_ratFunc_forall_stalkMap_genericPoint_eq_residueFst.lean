@@ -28,36 +28,6 @@ universe u
 
 variable {K : Type u} [Field K] {L : Type} [Field L] [Algebra K L]
 
-def read (M : CurveModel K L) {X : Scheme.{u}} (f : M.C ⟶ X) (y : M.C) (x : X) (hx : x = f.base y) :
-    X.presheaf.stalk x →+* L :=
-  (M.ffEquiv.symm : M.C.functionField ≃+* L).toRingHom.comp
-    ((algebraMap (M.C.presheaf.stalk y) M.C.functionField).comp
-      ((f.stalkMap y).hom.comp (X.presheaf.stalkCongr (.of_eq hx)).hom.hom))
-
-theorem read_apply (M : CurveModel K L) {X : Scheme.{u}} (f : M.C ⟶ X) (y : M.C) (x : X) (hx : x = f.base y)
-    (s : X.presheaf.stalk x) :
-    read M f y x hx s = M.ffEquiv.symm (algebraMap (M.C.presheaf.stalk y) M.C.functionField
-      ((f.stalkMap y).hom ((X.presheaf.stalkCongr (.of_eq hx)).hom.hom s))) := rfl
-
-theorem algebraMap_stalkMap_stalkCongr {C X : Scheme.{u}} [IsIntegral C] (f : C ⟶ X) (y : C) (x : X) (hx : x = f.base y)
-    (s : X.presheaf.stalk x) :
-    algebraMap (C.presheaf.stalk y) C.functionField ((f.stalkMap y).hom ((X.presheaf.stalkCongr (.of_eq hx)).hom.hom s)) =
-      (f.stalkMap (genericPoint C)).hom
-        ((X.presheaf.stalkSpecializes (hx ▸ f.base.hom.map_specializes (genericPoint_specializes y))).hom s) := by
-  subst hx
-
-  change (C.presheaf.stalkSpecializes (genericPoint_specializes y)).hom ((f.stalkMap y).hom
-    ((X.presheaf.stalkSpecializes (specializes_refl (f.base y))).hom s)) = _
-  rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, ← Scheme.Hom.stalkSpecializes_stalkMap f _ _ (genericPoint_specializes y),
-    ← Category.assoc, TopCat.Presheaf.stalkSpecializes_comp]
-  rfl
-
-theorem read_eq_stalkMap_genericPoint (M : CurveModel K L) {X : Scheme.{u}} (f : M.C ⟶ X) (y : M.C) (x : X)
-    (hx : x = f.base y) (s : X.presheaf.stalk x) :
-    read M f y x hx s = M.ffEquiv.symm ((f.stalkMap (genericPoint M.C)).hom
-      ((X.presheaf.stalkSpecializes (hx ▸ f.base.hom.map_specializes (genericPoint_specializes y))).hom s)) := by
-  rw [read_apply, algebraMap_stalkMap_stalkCongr f y x hx s]
-
 section Branch
 
 variable {C X : Scheme.{u}} [IsIntegral C] (f : C ⟶ X)
@@ -69,77 +39,9 @@ theorem branchEmb_residue (u : X.presheaf.stalk (f.base (genericPoint C))) :
     branchEmb f (IsLocalRing.residue _ u) = (f.stalkMap (genericPoint C)).hom u :=
   IsLocalRing.ResidueField.lift_residue_apply _ _
 
-theorem branchEmb_injective : Function.Injective (branchEmb f) := (branchEmb f).injective
-
-def toBranchResidue (x : X) (h : f.base (genericPoint C) ⤳ x) :
-    X.presheaf.stalk x →+* IsLocalRing.ResidueField (X.presheaf.stalk (f.base (genericPoint C))) :=
-  (IsLocalRing.residue _).comp (X.presheaf.stalkSpecializes h).hom
-
-theorem toBranchResidue_apply (x : X) (h : f.base (genericPoint C) ⤳ x) (s : X.presheaf.stalk x) :
-    toBranchResidue f x h s = IsLocalRing.residue _ ((X.presheaf.stalkSpecializes h).hom s) := rfl
-
 end Branch
 
-theorem read_eq_branchEmb (M : CurveModel K L) {X : Scheme.{u}} (f : M.C ⟶ X) (y : M.C) (x : X) (hx : x = f.base y)
-    (s : X.presheaf.stalk x) :
-    read M f y x hx s = M.ffEquiv.symm (branchEmb f
-      (toBranchResidue f x (hx ▸ f.base.hom.map_specializes (genericPoint_specializes y)) s)) := by
-  rw [read_eq_stalkMap_genericPoint, toBranchResidue_apply, branchEmb_residue]
-
-omit [Algebra K L] in
-theorem stalkCongr_of_eq_rfl_apply {X : Scheme.{u}} (x : X) (t : X.presheaf.stalk x) :
-    (X.presheaf.stalkCongr (.of_eq (rfl : x = x))).hom.hom t = t := by
-  show (X.presheaf.stalkSpecializes (specializes_refl x)).hom t = t
-  rw [TopCat.Presheaf.stalkSpecializes_refl]
-  rfl
-
-theorem ord_read_pos (M : CurveModel K L) {X : Scheme.{u}} (f : M.C ⟶ X) (y : M.C) (hy : IsClosed ({y} : Set M.C)) (x : X)
-    (hx : x = f.base y) (t : X.presheaf.stalk x) (ht : t ∈ IsLocalRing.maximalIdeal _) (h0 : read M f y x hx t ≠ 0) :
-    0 < (M.placeOfPoint ⟨y, hy⟩).ord (read M f y x hx t) := by
-  subst hx
-
-  set u : M.C.presheaf.stalk y := (f.stalkMap y).hom ((X.presheaf.stalkCongr (.of_eq rfl)).hom.hom t) with hu_def
-  have hu : u ∈ IsLocalRing.maximalIdeal (M.C.presheaf.stalk y) := by
-    rw [hu_def, stalkCongr_of_eq_rfl_apply]
-    exact map_nonunit (f.stalkMap y).hom t ht
-
-  let a : M.C.presheaf.stalk y →+* L :=
-    (M.ffEquiv.symm : M.C.functionField ≃+* L).toRingHom.comp (algebraMap (M.C.presheaf.stalk y) M.C.functionField)
-  have ha : ∀ z, a z = M.ffEquiv.symm (algebraMap (M.C.presheaf.stalk y) M.C.functionField z) := fun z => rfl
-  have hinj : Function.Injective a :=
-    M.ffEquiv.symm.injective.comp (IsFractionRing.injective (M.C.presheaf.stalk y) M.C.functionField)
-  have hrange : a.range = (M.placeOfPoint ⟨y, hy⟩).toValuationSubring.toSubring := M.range_stalk_eq ⟨y, hy⟩
-  have hmem : ∀ z, a z ∈ (M.placeOfPoint ⟨y, hy⟩).toValuationSubring := fun z => by
-    have h : a z ∈ a.range := ⟨z, rfl⟩
-    rw [hrange] at h
-    exact h
-  have hread : read M f y (f.base y) rfl t = a u := rfl
-  rw [hread] at h0 ⊢
-  refine ((M.placeOfPoint ⟨y, hy⟩).mem_maximalIdeal_iff_ord_pos h0 (hmem u)).mp ?_
-
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hunit
-  obtain ⟨w', hw'⟩ := hunit.exists_right_inv
-  obtain ⟨z, hz⟩ : ((w' : (M.placeOfPoint ⟨y, hy⟩).toValuationSubring) : L) ∈ a.range := by
-    rw [hrange]; exact w'.2
-  have h1 : a (u * z) = a 1 := by
-    rw [map_mul, map_one, hz]
-    exact congrArg Subtype.val hw'
-  have h2 : u * z = 1 := hinj h1
-  exact (IsLocalRing.mem_maximalIdeal _ |>.mp hu) (IsUnit.of_mul_eq_one z h2)
-
 variable {L' : Type} [Field L'] [Algebra K L']
-
-theorem ord_res_eq_ord_read {S : Type*} [CommRing S] (res : S →+* L') (read : S →+* L) (θ : L ≃+* L')
-    (hθ : ∀ s, res s = θ (read s)) (w : Place K L') (P : Place K L) (hpin : ∀ g : L, w.ord (θ g) = P.ord g) (s : S) :
-    w.ord (res s) = P.ord (read s) := by
-  rw [hθ, hpin]
-
-theorem ord_eq_of_restrict_eq {F S : Type*} [Field F] [CommRing S] (π : S →+* F) (e : F →+* L) (ψ : F →+* L')
-    (res : S →+* L') (read : S →+* L) (hres : ∀ s, res s = ψ (π s)) (hread : ∀ s, read s = e (π s))
-    (w : Place K L') (P : Place K L) (hpin : ∀ u : F, w.ord (ψ u) = P.ord (e u)) (s : S) :
-    w.ord (res s) = P.ord (read s) := by
-  rw [hres, hread, hpin]
 
 end ResMatchOrdCore
 
@@ -182,12 +84,6 @@ theorem exists_ringEquiv_comp_eq [IsDomain D] (Θ : D →+* L) (Ψ : D →+* L')
   have h1 : eΘ (algebraMap D F d) = Θ d := hiΘ d
   rw [RingEquiv.trans_apply, ← h1, RingEquiv.symm_apply_apply]
   exact hiΨ d
-
-theorem ringEquiv_unique (Θ : D →+* L) (Ψ : D →+* L') (hΘf : GeneratesAsFractions Θ)
-    (θ θ' : L ≃+* L') (h : ∀ d, θ (Θ d) = Ψ d) (h' : ∀ d, θ' (Θ d) = Ψ d) : θ = θ' := by
-  refine RingEquiv.ext fun z => ?_
-  obtain ⟨a, b, hb, rfl⟩ := hΘf z
-  rw [map_div₀, map_div₀, h, h, h', h']
 
 theorem generatesAsFractions_of_closure_range_eq_top (Θ : D →+* L) (h : Subfield.closure (Set.range Θ) = ⊤) :
     GeneratesAsFractions Θ := by

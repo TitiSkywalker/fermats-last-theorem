@@ -18,13 +18,6 @@ theorem integrable_of_integral_ne_zero {α : Type*} [MeasurableSpace α] {μ : M
   by_contra hf
   exact h (integral_undef hf)
 
-theorem integrableOn_cpow_mul_exp_neg_mul {a : ℂ} {r : ℝ} (ha : 0 < a.re) (hr : 0 < r) :
-    IntegrableOn (fun t : ℝ => (t : ℂ) ^ (a - 1) * Complex.exp (-((r : ℂ) * (t : ℂ)))) (Ioi 0) := by
-  apply integrable_of_integral_ne_zero
-  rw [Complex.integral_cpow_mul_exp_neg_mul_Ioi ha hr]
-  exact mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (Or.inl (by
-    rw [one_div]; exact inv_ne_zero (Complex.ofReal_ne_zero.mpr hr.ne')))) (Complex.Gamma_ne_zero_of_re_pos ha)
-
 theorem integrableOn_rpow_mul_exp_neg_mul {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
     IntegrableOn (fun t : ℝ => t ^ (a - 1) * Real.exp (-(r * t))) (Ioi 0) := by
   apply integrable_of_integral_ne_zero

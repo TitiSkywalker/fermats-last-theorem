@@ -53,15 +53,6 @@ theorem continuous_ι : Continuous ι := continuous_GL_map _ Complex.continuous_
 
 theorem continuous_cjGL : Continuous cjGL := continuous_GL_map _ Complex.continuous_conj
 
-theorem ι_scalar_comm (d : ℝˣ) (y : GL (Fin 2) ℂ) :
-    ι (Matrix.GeneralLinearGroup.scalar (Fin 2) d) * y = y * ι (Matrix.GeneralLinearGroup.scalar (Fin 2) d) := by
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, ι_val, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  have e : (Matrix.diagonal fun _ : Fin 2 => (d : ℝ)).map Complex.ofRealHom = ((d : ℝ) : ℂ) • (1 : M2) := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp
-  rw [e, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
-
 theorem trace_ι (t : GL (Fin 2) ℝ) :
     Matrix.trace ((ι t : GL (Fin 2) ℂ) : M2) = ((Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) : ℝ) : ℂ) := by
   rw [ι_val, Matrix.trace_fin_two, Matrix.trace_fin_two]
@@ -195,23 +186,6 @@ theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
 theorem ρr_symm_apply (z : ℂ) : ρr.symm z = z ⊗ₜ 1 := by
   simp [ρr]
 
-def ρrLin : TT →ₗ[ℝ] ℂ where
-  toFun := ρr
-  map_add' := map_add ρr
-  map_smul' := by
-    intro r x
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | tmul z s =>
-        rw [TensorProduct.RightActions.smul_def]
-        simp only [TensorProduct.comm_tmul, TensorProduct.smul_tmul', smul_eq_mul, TensorProduct.comm_symm_tmul,
-          ρr_tmul, RingHom.id_apply, Complex.real_smul]
-        push_cast
-        ring
-    | add x y hx hy =>
-        rw [TensorProduct.RightActions.smul_def, map_add, smul_add, map_add, map_add,
-          ← TensorProduct.RightActions.smul_def, ← TensorProduct.RightActions.smul_def, hx, hy, map_add, smul_add]
-
 def ρrSymmLin : ℂ →ₗ[ℝ] TT where
   toFun := ρr.symm
   map_add' := map_add ρr.symm
@@ -221,10 +195,6 @@ def ρrSymmLin : ℂ →ₗ[ℝ] TT where
     simp only [TensorProduct.comm_tmul, TensorProduct.smul_tmul', smul_eq_mul, mul_one,
       TensorProduct.comm_symm_tmul]
     rw [TensorProduct.smul_tmul, smul_eq_mul, mul_one]
-
-theorem continuous_ρr : Continuous ρr := by
-  haveI := AutomorphicForm.t2Space_tensor ℝ ℂ ℝ
-  exact LinearMap.continuous_of_finiteDimensional ρrLin
 
 theorem continuous_ρr_symm : Continuous ρr.symm :=
   LinearMap.continuous_of_finiteDimensional ρrSymmLin
@@ -242,14 +212,6 @@ theorem ρi_ρ (x : GL (Fin 2) TT) : ρi (ρ x) = x := by
   refine Units.ext ?_
   rw [ρi_val, ρ_val, Matrix.map_map]
   conv_rhs => rw [← Matrix.map_id (x : Matrix (Fin 2) (Fin 2) TT)]
-  congr 1
-  funext e
-  simp
-
-theorem ρ_ρi (y : GL (Fin 2) ℂ) : ρ (ρi y) = y := by
-  refine Units.ext ?_
-  rw [ρ_val, ρi_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (y : M2)]
   congr 1
   funext e
   simp

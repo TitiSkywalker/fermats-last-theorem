@@ -44,9 +44,6 @@ def rho : Matrix (Fin 3) (Fin 3) ℝ →+* Matrix (Fin 3) (Fin 3) (InfiniteAdele
 def psi : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ) →+* Matrix (Fin 3) (Fin 3) ℝ :=
   (StandardKernel.realCoord.comp (AdelicLevel.adeleArch (𝓞 ℚ) ℚ)).mapMatrix
 
-theorem archRealMat3_eq (e : Matrix (Fin 3) (Fin 3) ℝ) :
-    WhittakerBlock.archRealMat3 e = archMatrixInclN (Fin 3) ℚ (rho e) := rfl
-
 theorem psi_archRealMat3 (e : Matrix (Fin 3) (Fin 3) ℝ) : psi (WhittakerBlock.archRealMat3 e) = e := by
   ext i j
   change StandardKernel.realCoord (AdelicLevel.adeleArch (𝓞 ℚ) ℚ (archMatrixInclN (Fin 3) ℚ (rho e) i j)) = e i j
@@ -78,12 +75,6 @@ theorem archRealLift3_eq (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) :
   rw [dif_pos ((isUnit_archRealMat3_iff e).mpr h)]
   exact Units.ext (by rw [IsUnit.unit_spec]; rfl)
 
-theorem archRealLift3_of_det (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det = 0) : WhittakerBlock.archRealLift3 e = 1 := by
-  unfold WhittakerBlock.archRealLift3
-  rw [dif_neg]
-  rw [isUnit_archRealMat3_iff]
-  exact fun h' => h' h
-
 theorem coe_archRealLift3 (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) :
     ((WhittakerBlock.archRealLift3 e : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) =
       WhittakerBlock.archRealMat3 e := by
@@ -98,43 +89,6 @@ theorem archRealLift3_mul (e e' : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).de
   rw [archRealLift3_eq _ hm, h1, h2, ← map_mul liftGL]
   congr 1
   exact Units.ext rfl
-
-theorem archRealLift3_one : WhittakerBlock.archRealLift3 (1 : Matrix (Fin 3) (Fin 3) ℝ) = 1 := by
-  rw [archRealLift3_eq _ (by simp)]
-  have : toGL 1 (by simp) = 1 := Units.ext rfl
-  rw [this, map_one]
-
-theorem commute_archInclN (t : AdelicGL 3 (𝓞 ℚ) ℚ) (ht : archComponent3 (𝓞 ℚ) ℚ t = 1)
-    (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : t * archInclN (Fin 3) ℚ h = archInclN (Fin 3) ℚ h * t := by
-  set A : AdelicGL 3 (𝓞 ℚ) ℚ := archInclN (Fin 3) ℚ h with hAdef
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul]
-  have hA1 : (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (A : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) =
-      (h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :=
-    Matrix.ext fun a b => adeleArch_archMatrixInclN (Fin 3) ℚ (h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b
-  have hA2 : (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (A : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) = 1 :=
-    Matrix.ext fun a b => adeleFin_archMatrixInclN (Fin 3) ℚ (h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b
-  have hT : (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (t : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) = 1 := by
-    rw [← Units.val_one, ← ht]; rfl
-  refine Matrix.ext fun i j => Prod.ext ?_ ?_
-  · change ((AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix
-        ((t : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * (A : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)))) i j =
-      ((AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix
-        ((A : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * (t : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)))) i j
-    rw [map_mul, map_mul, hA1, hT, one_mul, mul_one]
-  · change ((AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix
-        ((t : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * (A : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)))) i j =
-      ((AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix
-        ((A : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) * (t : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)))) i j
-    rw [map_mul, map_mul, hA2, one_mul, mul_one]
-
-theorem commute_archRealLift3 (t : AdelicGL 3 (𝓞 ℚ) ℚ) (ht : archComponent3 (𝓞 ℚ) ℚ t = 1)
-    (e : Matrix (Fin 3) (Fin 3) ℝ) :
-    t * WhittakerBlock.archRealLift3 e = WhittakerBlock.archRealLift3 e * t := by
-  by_cases h : e.det = 0
-  · rw [archRealLift3_of_det e h, mul_one, one_mul]
-  · rw [archRealLift3_eq e h]
-    exact commute_archInclN t ht _
 
 end Arch
 
@@ -164,17 +118,6 @@ theorem DS.det_smul_idArr {lam : ℝ} (hlam : lam ≠ 0) : (Matrix.of (lam • D
   exact pow_ne_zero _ hlam
 
 noncomputable def DS.scal (lam : ℝ) : GA := WhittakerBlock.archRealLift3 (lam • DS.idArr)
-
-theorem DS.scal_one : DS.scal 1 = 1 := by
-  show WhittakerBlock.archRealLift3 (Matrix.of ((1 : ℝ) • DS.idArr)) = 1
-  rw [one_smul, DS.of_idArr]; exact archRealLift3_one
-
-theorem DS.scal_mul {a b : ℝ} (ha : a ≠ 0) (hb : b ≠ 0) : DS.scal a * DS.scal b = DS.scal (a * b) := by
-  unfold DS.scal
-  rw [← archRealLift3_mul _ _ (DS.det_smul_idArr ha) (DS.det_smul_idArr hb)]
-  congr 1
-  show (Matrix.of (a • DS.idArr) * Matrix.of (b • DS.idArr) : Matrix (Fin 3) (Fin 3) ℝ) = Matrix.of ((a * b) • DS.idArr)
-  rw [DS.of_smul_idArr, DS.of_smul_idArr, DS.of_smul_idArr, smul_mul_smul_comm, one_mul, mul_smul]
 
 end CentralChar
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_firstRatioCoeff_eq_zero_of_forall_orth_eq_zero_of_leading_of_casimir_relations.R1CuspDeriv"
@@ -402,16 +345,6 @@ theorem DS.sum_term_mul {n J : ℕ} {σ y : ℝ} (hσ : 0 < σ) (hy : 0 < y) (e 
   rw [Finset.sum_comm]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [DS.transport, Finset.sum_mul]
-
-theorem DS.transport_logfree {n J : ℕ} (σ : ℝ) (e : Fin n → ℂ) (c : Fin n → Fin J → ℂ) (i₀ : Fin n)
-    (j₀ : Fin J) (hj₀ : (j₀ : ℕ) = 0) (hlog : ∀ j : Fin J, (j : ℕ) ≠ 0 → c i₀ j = 0) :
-    DS.transport σ e c i₀ j₀ = ((σ : ℝ) : ℂ) ^ e i₀ * c i₀ j₀ := by
-  rw [DS.transport, Finset.sum_eq_single j₀]
-  · rw [hj₀]; simp
-  · intro j _ hj
-    have : (j : ℕ) ≠ 0 := fun h => hj (Fin.ext (by rw [h, hj₀]))
-    rw [hlog j this, mul_zero, mul_zero]
-  · intro h; exact absurd (Finset.mem_univ _) h
 
 theorem DS.abs_log_pow_mul_rpow_half_le (j : ℕ) {w : ℝ} (hw : 0 < w) (hw1 : w ≤ 1) :
     |Real.log w| ^ j * w ^ (1 / 2 : ℝ) ≤ (2 * ((j : ℝ) + 1)) ^ j := by

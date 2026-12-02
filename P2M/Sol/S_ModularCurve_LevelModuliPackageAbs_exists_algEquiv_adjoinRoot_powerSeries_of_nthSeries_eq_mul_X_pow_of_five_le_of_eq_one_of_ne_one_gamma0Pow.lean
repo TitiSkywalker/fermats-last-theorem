@@ -688,11 +688,6 @@ theorem glue_rel_of_quot_mk_eq {A : Type} [CommRing A] (Rg : ModularCurve.RigidW
       trans := fun h h' => ModularCurve.RigidWeierstrassData.Rel.trans Rg h h' }
   exact hE.eqvGen_iff.mp (Quot.eqvGen_exact h)
 
-theorem glue_kwZeroSect_comp_eqToHom {T : Type} [CommRing T] {V V' : WeierstrassCurve T} (h : V = V') :
-    (kwZeroSect T V).1 ≫ eqToHom (congrArg projModelCR (show V.toProjective = V'.toProjective from h)) =
-      (kwZeroSect T V').1 := by
-  subst h; simp
-
 theorem glue_S1c
     (q : ℕ) [Fact q.Prime] (ℓ M' : ℕ) [Fact ℓ.Prime] (hℓ3 : 3 ≤ ℓ) [NeZero M']
     (A₀ : Type) [CommRing A₀]

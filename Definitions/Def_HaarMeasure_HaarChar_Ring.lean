@@ -78,18 +78,6 @@ lemma ringHaarChar_eq_ringHaarChar_of_continuousAlgEquiv {S : Type*} [Ring S] [T
   addEquivAddHaarChar_eq_addEquivAddHaarChar_of_continuousAddEquiv {__ := f} _ _
     (by simp [map_mul])
 
-lemma ringHaarChar_mul_integral
-    (μ : Measure R) [IsAddHaarMeasure μ] [μ.Regular]
-    {f : R → ℝ} (hf : Measurable f) (u : Rˣ) :
-    (ringHaarChar u) * ∫ (r : R), f (u * r) ∂μ = ∫ a, f a ∂μ := by
-  symm
-  convert (addEquivAddHaarChar_smul_integral_map μ (ContinuousAddEquiv.mulLeft u) (f := f)).symm
-    using 1
-  simp only [ringHaarChar_toFun, NNReal.smul_def, smul_eq_mul, mul_eq_mul_left_iff,
-    NNReal.coe_eq_zero]
-  rw [MeasureTheory.integral_map (by fun_prop) (by fun_prop)]
-  simp
-
 open Pointwise in
 lemma ringHaarChar_mul_volume (μ : Measure R) [IsAddHaarMeasure μ] [μ.Regular]
     {X : Set R} (u : Rˣ) :
@@ -97,33 +85,10 @@ lemma ringHaarChar_mul_volume (μ : Measure R) [IsAddHaarMeasure μ] [μ.Regular
   rw [ringHaarChar_toFun, (addEquivAddHaarChar_smul_preimage _ (ContinuousAddEquiv.mulLeft u)).symm]
   simp
 
-open Pointwise ENNReal in
-lemma ringHaarChar_eq_of_measure_smul_eq_mul {μ : Measure R} [IsAddHaarMeasure μ] [μ.Regular]
-    {s : Set R} (hs₀ : μ s ≠ 0) (hs : μ s ≠ ∞) {r : ℝ≥0} {u : Rˣ}
-    (hμgs : μ (u • s) = r * μ s) : ringHaarChar u = r := by
-  rw [ringHaarChar_mul_volume μ u, ENNReal.mul_left_inj hs₀ hs] at hμgs
-  assumption_mod_cast
-
-variable (R) in
-
-noncomputable def ringHaarChar_ker := MonoidHom.ker (ringHaarChar : Rˣ →ₜ* ℝ≥0).toMonoidHom
-
-lemma mem_ringHaarChar_ker (x : Rˣ) : x ∈ ringHaarChar_ker R ↔ ringHaarChar x = 1 :=
-  MonoidHom.mem_ker
-
 section prod
 
 variable {S : Type*} [Ring S] [TopologicalSpace S]
   [IsTopologicalRing S] [LocallyCompactSpace S] [MeasurableSpace S] [BorelSpace S]
-
-lemma ringHaarChar_prod (u : Rˣ) (v : Sˣ) [SecondCountableTopologyEither R S] :
-    ringHaarChar (MulEquiv.prodUnits.symm (u, v)) = ringHaarChar u * ringHaarChar v :=
-  addEquivAddHaarChar_prodCongr (ContinuousAddEquiv.mulLeft u) (ContinuousAddEquiv.mulLeft v)
-
-lemma ringHaarChar_prod' (uv : (R × S)ˣ) [SecondCountableTopologyEither R S] :
-    ringHaarChar uv =
-    ringHaarChar (MulEquiv.prodUnits uv).1 * ringHaarChar (MulEquiv.prodUnits uv).2 :=
-  ringHaarChar_prod (MulEquiv.prodUnits uv).1 (MulEquiv.prodUnits uv).2
 
 end prod
 
@@ -136,10 +101,6 @@ variable {ι : Type*} {A : ι → Type*} [Π i, Ring (A i)] [Π i, TopologicalSp
 lemma ringHaarChar_pi [Fintype ι] [∀ i, SecondCountableTopology (A i)] (u : Π i, (A i)ˣ) :
     ringHaarChar (MulEquiv.piUnits.symm u) = ∏ i, ringHaarChar (u i) :=
   addEquivAddHaarChar_piCongrRight (fun i ↦ ContinuousAddEquiv.mulLeft (u i))
-
-lemma ringHaarChar_pi' [Fintype ι] [∀ i, SecondCountableTopology (A i)] (u : (Π i, (A i))ˣ) :
-    ringHaarChar u = ∏ i, ringHaarChar (MulEquiv.piUnits u i) :=
-  addEquivAddHaarChar_piCongrRight (fun i ↦ ContinuousAddEquiv.mulLeft (MulEquiv.piUnits u i))
 
 end pi
 
@@ -156,16 +117,6 @@ variable {ι : Type*} {A : ι → Type*} [Π i, Ring (A i)] [Π i, TopologicalSp
     [∀ (i : ι), SecondCountableTopology (A i)]
     [Countable ι]
 
-lemma ringHaarChar_restrictedProduct (u : (Πʳ i, [A i, C i])ˣ) :
-    ringHaarChar u = ∏ᶠ i, ringHaarChar (MulEquiv.restrictedProductUnits u i) := by
-  set u := MulEquiv.restrictedProductUnits u
-  apply addEquivAddHaarChar_restrictedProductCongrRight (C := (C · |>.toAddSubgroup))
-    (ContinuousAddEquiv.mulLeft <| u ·)
-  refine Filter.Eventually.and u.coe_prop u⁻¹.coe_prop |>.mono fun i ⟨hu, hv⟩ ↦ ⟨?_, ?_, ?_⟩
-  · exact fun _ ↦ (C i).mul_mem ((C i).mem_units_iff _ |>.mp hu).1
-  · exact Set.injOn_of_injective (ContinuousAddEquiv.injective _)
-  · exact fun c hc ↦ ⟨(u i)⁻¹ * c, (C i).mul_mem ((C i).mem_units_iff _ |>.mp hv).1 hc, by simp⟩
-
 end restrictedproduct
 
 section ModuleFinite
@@ -175,29 +126,6 @@ variable {K R : Type*} [Field K] [Ring R] [Algebra K R] [Module.Finite K R]
     [LocallyCompactSpace R] [MeasurableSpace R] [BorelSpace R]
     [IsTopologicalRing K] [LocallyCompactSpace K] [MeasurableSpace K] [BorelSpace K]
     [SecondCountableTopology K] (t : Kˣ)
-
-theorem ringHaarChar_ModuleFinite :
-    ringHaarChar (Units.map (algebraMap K R).toMonoidHom t) =
-    ringHaarChar (R := (Fin (Module.finrank K R) → K))
-      (Units.map (algebraMap K (Fin (Module.finrank K R) → K)).toMonoidHom t) := by
-  apply addEquivAddHaarChar_eq_addEquivAddHaarChar_of_continuousAddEquiv
-    ((IsModuleTopology.Module.Basis.equivFun_homeo _ _).toContinuousAddEquiv)
-  intro x
-
-  change (IsModuleTopology.Module.Basis.equivFun_homeo K R) _ =
-    (ContinuousAddEquiv.mulLeft ((Units.map ↑(algebraMap K (Fin (Module.finrank K R) → K))) t))
-    ((IsModuleTopology.Module.Basis.equivFun_homeo K R) x)
-  simp [← Algebra.smul_def]
-
-theorem ringHaarChar_ModuleFinite_unit :
-    ringHaarChar (Units.map (algebraMap K R).toMonoidHom t) =
-    (ringHaarChar t) ^ (Module.finrank K R) := by
-  rw [ringHaarChar_ModuleFinite, ringHaarChar_pi']
-  have h : ∀ i, MulEquiv.piUnits
-      (Units.map (algebraMap K (Fin (Module.finrank K R) → K)).toMonoidHom t) i = t :=
-    fun i => Units.ext rfl
-  rw [Finset.prod_congr rfl (fun i _ => congrArg ringHaarChar (h i)), Finset.prod_const,
-    Finset.card_univ, Fintype.card_fin]
 
 end ModuleFinite
 

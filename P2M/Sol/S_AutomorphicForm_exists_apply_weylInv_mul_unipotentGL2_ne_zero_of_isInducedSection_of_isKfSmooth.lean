@@ -150,8 +150,6 @@ variable (S : Finset (HeightOneSpectrum (𝓞 F)))
 def evFin (v : HeightOneSpectrum (𝓞 F)) : AdeleRing (𝓞 F) F →+* v.adicCompletion F :=
   (finAdeleEval (𝓞 F) F v).comp (adeleFin (𝓞 F) F)
 
-theorem evFin_apply (v : HeightOneSpectrum (𝓞 F)) (a : AdeleRing (𝓞 F) F) : evFin F v a = a.2 v := rfl
-
 theorem matrix_ext {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)}
     (h₁ : (adeleArch (𝓞 F) F).mapMatrix M = (adeleArch (𝓞 F) F).mapMatrix N)
     (h₂ : ∀ v, (evFin F v).mapMatrix M = (evFin F v).mapMatrix N) : M = N := by
@@ -250,10 +248,6 @@ theorem adelicWeyl_inv : (adelicWeyl (𝓞 F) F)⁻¹ = adelicWeyl (𝓞 F) F :=
 
 theorem unipotentGL2_inv (x : AdeleRing (𝓞 F) F) : (unipotentGL2 x : AdelicGL2 (𝓞 F) F)⁻¹ = unipotentGL2 (-x) :=
   inv_eq_of_mul_eq_one_right (by rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero])
-
-theorem mul_apply_fst (M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) (i j : Fin 2) (w : InfinitePlace F) :
-    ((M * N) i j).1 w = ∑ k : Fin 2, (M i k).1 w * (N k j).1 w := by
-  rw [Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]; rfl
 
 theorem mul_apply_snd (M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) (i j : Fin 2) (v : HeightOneSpectrum (𝓞 F)) :
     ((M * N) i j).2 v = ∑ k : Fin 2, (M i k).2 v * (N k j).2 v := by

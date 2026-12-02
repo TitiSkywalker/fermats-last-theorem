@@ -16,9 +16,6 @@ variable {v : HeightOneSpectrum (𝓞 ℚ)}
 noncomputable abbrev cdet (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (x : LocalGL3 v) : ℂ :=
   ((χv (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ)
 
-theorem cdet_ne_zero (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (x : LocalGL3 v) : cdet χv x ≠ 0 :=
-  (χv _).ne_zero
-
 theorem cdet_mul (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (x y : LocalGL3 v) : cdet χv (x * y) = cdet χv x * cdet χv y := by
   simp [cdet, map_mul]
 

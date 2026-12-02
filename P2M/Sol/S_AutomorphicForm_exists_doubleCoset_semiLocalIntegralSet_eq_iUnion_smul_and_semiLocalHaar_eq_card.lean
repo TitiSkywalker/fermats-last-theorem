@@ -55,20 +55,6 @@ theorem inv_mem_integralUnitsSet (U : Set A) {g : GL (Fin 2) A}
   rw [inv_inv]
   exact ⟨hg.2, hg.1⟩
 
-theorem isClosed_integralUnitsSet [TopologicalSpace A] [IsTopologicalRing A] {U : Set A} (hU : IsClosed U) :
-    IsClosed (AutomorphicForm.integralUnitsSet (A := A) U) := by
-  rw [AutomorphicForm.integralUnitsSet_eq_preimage]
-  have hC : IsClosed (AutomorphicForm.integralMatrixSet (A := A) U) := by
-    rw [AutomorphicForm.integralMatrixSet_eq_pi]
-    exact isClosed_set_pi fun _ _ => isClosed_set_pi fun _ _ => hU
-  exact (hC.prod (MulOpposite.opHomeomorph.isClosedMap _ hC)).preimage Units.continuous_embedProduct
-
-theorem continuous_glMap {B : Type*} [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
-    [IsTopologicalRing A] [IsTopologicalRing B] (f : A →+* B) (hf : Continuous f) :
-    Continuous (Matrix.GeneralLinearGroup.map (n := Fin 2) f) :=
-  Continuous.units_map _ ((continuous_id.matrix_map hf) :
-    Continuous fun m : Matrix (Fin 2) (Fin 2) A => m.map f)
-
 end IntegralUnitsAlgebra
 
 section Kgroup
@@ -98,21 +84,6 @@ theorem mul_mem_semiLocalIntegralSet {g h : GL (Fin 2) (L ⊗[K] v.adicCompletio
 theorem inv_mem_semiLocalIntegralSet {g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)}
     (hg : g ∈ AutomorphicForm.semiLocalIntegralSet K L v) : g⁻¹ ∈ AutomorphicForm.semiLocalIntegralSet K L v :=
   inv_mem_integralUnitsSet _ hg
-
-theorem indicator_inv_mul_mul_eq (a x : GL (Fin 2) (L ⊗[K] v.adicCompletion K))
-    {k : GL (Fin 2) (L ⊗[K] v.adicCompletion K)} (hk : k ∈ AutomorphicForm.semiLocalIntegralSet K L v) :
-    (AutomorphicForm.semiLocalIntegralSet K L v).indicator (fun _ => (1 : ℂ)) (a⁻¹ * (x * k)) =
-      (AutomorphicForm.semiLocalIntegralSet K L v).indicator (fun _ => (1 : ℂ)) (a⁻¹ * x) := by
-  by_cases hx : a⁻¹ * x ∈ AutomorphicForm.semiLocalIntegralSet K L v
-  · have : a⁻¹ * (x * k) ∈ AutomorphicForm.semiLocalIntegralSet K L v := by
-      rw [← mul_assoc]; exact mul_mem_semiLocalIntegralSet K L v hx hk
-    rw [Set.indicator_of_mem hx, Set.indicator_of_mem this]
-  · have : a⁻¹ * (x * k) ∉ AutomorphicForm.semiLocalIntegralSet K L v := by
-      intro h
-      apply hx
-      have := mul_mem_semiLocalIntegralSet K L v h (inv_mem_semiLocalIntegralSet K L v hk)
-      rwa [← mul_assoc, mul_assoc, mul_inv_cancel, mul_one] at this
-    rw [Set.indicator_of_notMem hx, Set.indicator_of_notMem this]
 
 end Kgroup
 

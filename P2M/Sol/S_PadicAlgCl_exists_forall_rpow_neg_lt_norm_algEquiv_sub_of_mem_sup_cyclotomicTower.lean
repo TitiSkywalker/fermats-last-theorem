@@ -62,14 +62,6 @@ lemma norm_pow_sub_pow_le {u w : Ω} (hu : ‖u‖ ≤ 1) (hw : ‖w‖ ≤ 1) (
   calc ‖∑ i ∈ Finset.range k, u ^ i * w ^ (k - 1 - i)‖ * ‖u - w‖ ≤ 1 * ‖u - w‖ := by gcongr
     _ = ‖u - w‖ := one_mul _
 
-lemma norm_aeval_le_one {P : ℚ_[p][X]} (hP : IntPoly p P) {u : Ω} (hu : ‖u‖ ≤ 1) :
-    ‖aeval u P‖ ≤ 1 := by
-  rw [aeval_eq_sum_range]
-  apply IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one
-  intro i _
-  rw [Algebra.smul_def, norm_mul, norm_pow, norm_algebraMap']
-  exact mul_le_one₀ (hP i) (by positivity) (pow_le_one₀ (norm_nonneg _) hu)
-
 lemma norm_aeval_sub_aeval_le {P : ℚ_[p][X]} (hP : IntPoly p P) {u w : Ω} (hu : ‖u‖ ≤ 1)
     (hw : ‖w‖ ≤ 1) : ‖aeval u P - aeval w P‖ ≤ ‖u - w‖ := by
   rw [aeval_eq_sum_range, aeval_eq_sum_range, ← Finset.sum_sub_distrib]
@@ -274,8 +266,6 @@ lemma D_le_one {x : L} (hx : IsGen p L x) (g : L ≃ₐ[ℚ_[p]] L) : D p x g �
   refine (norm_sub_le_max p _ _).trans (max_le ?_ hx.norm_le)
   rw [norm_coe_apply]; exact hx.norm_le
 
-lemma D_one (x : L) : D p x 1 = 0 := by simp [D]
-
 lemma D_mul_le (x : L) (g h : L ≃ₐ[ℚ_[p]] L) : D p x (g * h) ≤ max (D p x g) (D p x h) := by
   unfold D
   have hsplit : ((((g * h) x : L)) : Ω) - x = (((g (h x) : L) : Ω) - g x) + (((g x : L) : Ω) - x) := by
@@ -297,18 +287,6 @@ lemma eq_one_of_apply_eq {x : L} (hx : IsGen p L x) {g : L ≃ₐ[ℚ_[p]] L} (h
   rw [map_mul, map_pow, map_natCast] at h1
   have hpk : ((p : L) ^ k) ≠ 0 := pow_ne_zero k (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
   exact mul_left_cancel₀ hpk h1
-
-lemma D_pos {x : L} (hx : IsGen p L x) {g : L ≃ₐ[ℚ_[p]] L} (hg : g ≠ 1) : 0 < D p x g := by
-  unfold D
-  rw [norm_pos_iff, sub_ne_zero]
-  intro h
-  exact hg (eq_one_of_apply_eq p hx (Subtype.ext h))
-
-lemma norm_apply_sub_le_D {x : L} (hx : IsGen p L x) (g : L ≃ₐ[ℚ_[p]] L) {z : L}
-    (hz : ‖(z : Ω)‖ ≤ 1) : ‖((g z : L) : Ω) - z‖ ≤ D p x g := by
-  obtain ⟨P, hP, rfl⟩ := hx.gen z hz
-  rw [← aeval_algHom_apply g x P, coe_aeval, coe_aeval]
-  exact norm_aeval_sub_aeval_le p hP (by rw [norm_coe_apply]; exact hx.norm_le) hx.norm_le
 
 variable [FiniteDimensional ℚ_[p] L]
 
@@ -483,16 +461,6 @@ lemma cyclotomicTower_eq_adjoin (n : ℕ) {ζ : Ω} (hζ : IsPrimitiveRoot ζ (p
 
 lemma mem_of_isPrimitiveRoot (n : ℕ) {ζ : Ω} (hζ : IsPrimitiveRoot ζ (p ^ n)) : ζ ∈ Q n :=
   PadicAlgCl.mem_cyclotomicTower_of_pow_eq_one p hζ.pow_eq_one
-
-lemma mem_fixingSubgroup_Q_iff (n : ℕ) {ζ : Ω} (hζ : IsPrimitiveRoot ζ (p ^ n)) (σ : Γ) :
-    σ ∈ (Q n).fixingSubgroup ↔ σ ζ = ζ := by
-  rw [IntermediateField.mem_fixingSubgroup_iff]
-  constructor
-  · intro h
-    exact h ζ (mem_of_isPrimitiveRoot p n hζ)
-  · intro h x hx
-    rw [cyclotomicTower_eq_adjoin p n hζ] at hx
-    exact apply_eq_of_mem_adjoin_simple σ h hx
 
 scoped instance finiteDimensional_Q (n : ℕ) : FiniteDimensional ℚ_[p] (Q n) := by
   obtain ⟨ζ, hζ⟩ := exists_isPrimitiveRoot p n

@@ -12,6 +12,3 @@ set_option maxHeartbeats 800000
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization ModularCurve.MultCovering
 
-theorem ModularCurve.MultCovering.jF_mem_infChart_integers {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (hA : A.LiesOverPrime p) :
-    jF p ∈ (infChart Γ).integers := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_jF_mem_infChart_integers.solution

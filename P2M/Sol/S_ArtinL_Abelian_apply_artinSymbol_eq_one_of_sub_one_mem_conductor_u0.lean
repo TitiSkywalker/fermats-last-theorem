@@ -40,37 +40,6 @@ theorem isReal_toC (τ : K →+* ℝ) : ComplexEmbedding.IsReal (toC τ) := by
 
 theorem conjugate_toC (τ : K →+* ℝ) : conjugate (toC τ) = toC τ := (isReal_toC τ)
 
-def realEquiv : (K →+* ℝ) ≃ {φ : K →+* ℂ // ComplexEmbedding.IsReal φ} where
-  toFun τ := ⟨toC τ, isReal_toC τ⟩
-  invFun φ := φ.2.embedding
-  left_inv τ := by
-    ext x
-    apply Complex.ofReal_injective
-    rw [ComplexEmbedding.IsReal.coe_embedding_apply]
-    rfl
-  right_inv φ := by
-    apply Subtype.ext
-    ext x
-    show (((φ.2.embedding x : ℝ)) : ℂ) = φ.1 x
-    exact ComplexEmbedding.IsReal.coe_embedding_apply φ.2 x
-
-def placeEquiv : (K →+* ℝ) ≃ {w : InfinitePlace K // w.IsReal} := realEquiv.trans InfinitePlace.mkReal
-
-theorem placeEquiv_coe (τ : K →+* ℝ) : ((placeEquiv τ : {w : InfinitePlace K // w.IsReal}) : InfinitePlace K) =
-    InfinitePlace.mk (toC τ) := by
-  simp [placeEquiv, realEquiv, InfinitePlace.mkReal_coe]
-
-theorem embedding_placeEquiv (τ : K →+* ℝ) :
-    ((placeEquiv τ : {w : InfinitePlace K // w.IsReal}) : InfinitePlace K).embedding = toC τ := by
-  rw [placeEquiv_coe]
-  exact InfinitePlace.embedding_mk_eq_of_isReal (isReal_toC τ)
-
-theorem embedding_of_isReal_placeEquiv (τ : K →+* ℝ) (x : K) :
-    (embedding_of_isReal (placeEquiv τ).2 x : ℝ) = τ x := by
-  have h := embedding_of_isReal_apply (placeEquiv τ).2 x
-  rw [embedding_placeEquiv, toC_apply] at h
-  exact_mod_cast h
-
 section galois
 variable [IsGalois K L]
 
@@ -135,9 +104,6 @@ variable [IsGalois K L] [IsMulCommutative (L ≃ₐ[K] L)]
 def Adm (ψ : (L ≃ₐ[K] L) →* ℂˣ) (𝔞 : Ideal (𝓞 K)) : Prop :=
   ∀ (β : 𝓞 K) (hβ : β ≠ 0) (𝔪 : Ideal (𝓞 K)) (hc : principalUnit K β hβ ∈ coprimeToModulus K 𝔪),
     (∀ τ : K →+* ℝ, 0 < τ (β : K)) → β - 1 ∈ 𝔞 → ψ (artinSymbol K L 𝔪 ⟨principalUnit K β hβ, hc⟩) = 1
-
-theorem Adm.anti {ψ : (L ≃ₐ[K] L) →* ℂˣ} {𝔞 𝔟 : Ideal (𝓞 K)} (h : Adm ψ 𝔞) (hle : 𝔟 ≤ 𝔞) : Adm ψ 𝔟 :=
-  fun β hβ 𝔪 hc hpos h1 => h β hβ 𝔪 hc hpos (hle h1)
 
 theorem Adm.step {ψ : (L ≃ₐ[K] L) →* ℂˣ}
     (v : HeightOneSpectrum (𝓞 K)) {𝔪' : Ideal (𝓞 K)} (hv : ¬ v.asIdeal ∣ 𝔪') {N : ℕ}

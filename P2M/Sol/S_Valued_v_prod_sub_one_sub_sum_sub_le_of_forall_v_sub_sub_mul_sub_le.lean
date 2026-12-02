@@ -87,13 +87,6 @@ lemma v_prodRem_sub_prodRem_le : ∀ {n : ℕ} (x x' : Fin n → K) {s t : Γ₀
     · rw [map_mul]
       exact mul_le_mul' hPP' (hx' _)
 
-lemma v_prodRem_le {n : ℕ} (x : Fin n → K) {s : Γ₀} (hs : s ≤ 1)
-    (hx : ∀ i, Valued.v (x i) ≤ s) :
-    Valued.v (∏ i, (1 + x i) - 1 - ∑ i, x i) ≤ s * s := by
-  have h := v_prodRem_sub_prodRem_le x (fun _ => 0) (t := s) hs hx (fun _ => by simp)
-    (fun i => by simpa using hx i)
-  simpa using h
-
 end ProdTaylorCore
 
 theorem solution

@@ -49,24 +49,6 @@ p2m_export "AlgebraicCurve.TwoChartIntegralModel" "chartAlg mem_chartAlg_iff exi
 namespace GoodRedFibreAux
 p2m_open "AlgebraicCurve.TwoChartIntegralModel AlgebraicCurve"
 
-theorem preirreducibleSpace_of_two_opens {X : Type*} [TopologicalSpace X] {U₁ U₂ : Set X}
-    (h₁ : IsPreirreducible U₁) (h₂ : IsPreirreducible U₂) (ho₁ : IsOpen U₁)
-    (hcov : U₁ ∪ U₂ = Set.univ) (hmeet : (U₁ ∩ U₂).Nonempty) : PreirreducibleSpace X := by
-
-  have key : ∀ w : Set X, IsOpen w → w.Nonempty → (U₁ ∩ w).Nonempty := by
-    intro w hw ⟨x, hx⟩
-    have hx' : x ∈ U₁ ∪ U₂ := hcov ▸ Set.mem_univ x
-    rcases hx' with h | h
-    · exact ⟨x, h, hx⟩
-    ·
-      obtain ⟨y, hy⟩ := hmeet
-      have := h₂ w U₁ hw ho₁ ⟨x, h, hx⟩ ⟨y, hy.2, hy.1⟩
-      obtain ⟨z, _, hzw, hz1⟩ := this
-      exact ⟨z, hz1, hzw⟩
-  refine PreirreducibleSpace.of_forall_nonempty_inter fun u v hu hv hune hvne => ?_
-  obtain ⟨z, _, hz⟩ := h₁ u v hu hv (key u hu hune) (key v hv hvne)
-  exact ⟨z, hz⟩
-
 variable (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
 variable (k : Type u) [CommRing k] [Algebra R k]
 
@@ -74,45 +56,12 @@ abbrev g : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R) := Spec.map (Comm
 
 abbrev Y : Scheme.{u} := pullback (toBase R F j) (g R k)
 
-def openCover₂ : (AlgebraicCurve.TwoChartIntegralModel R F j).OpenCover :=
-  Scheme.Cover.mkOfCovers Bool (fun b => bif b then XFin R F j else XInf R F j)
-    (fun b => match b with
-      | true => ιFin R F j
-      | false => ιInf R F j)
-    (by
-      intro x
-      rcases mem_range_ιFin_or_mem_range_ιInf R F j x with ⟨y, hy⟩ | ⟨y, hy⟩
-      · exact ⟨true, y, hy⟩
-      · exact ⟨false, y, hy⟩)
-    (by
-      rintro (_ | _)
-      · exact TwoChartIntegralModel.isOpenImmersion_ιInf R F j
-      · exact TwoChartIntegralModel.isOpenImmersion_ιFin R F j)
-
-def coverY : (Y R F j k).OpenCover := (openCover₂ R F j).pullback₁ (pullback.fst (toBase R F j) (g R k))
-
 def chartIso (A : Type u) [CommRing A] [Algebra R A]
     (ι : Spec (CommRingCat.of A) ⟶ AlgebraicCurve.TwoChartIntegralModel R F j)
     (hι : ι ≫ toBase R F j = Spec.map (CommRingCat.ofHom (algebraMap R A))) :
     pullback (pullback.fst (toBase R F j) (g R k)) ι ≅ Spec (CommRingCat.of (A ⊗[R] k)) :=
   (pullbackSymmetry _ _) ≪≫ (pullbackRightPullbackFstIso (toBase R F j) (g R k) ι) ≪≫
     (pullback.congrHom hι rfl) ≪≫ pullbackSpecIso R A k
-
-theorem isIntegral_spec_tensor (A : Type u) [CommRing A] [Algebra R A] [IsDomain (k ⊗[R] A)] :
-    IsIntegral (Spec (CommRingCat.of (A ⊗[R] k))) := by
-  rw [affine_isIntegral_iff]
-  exact (Algebra.TensorProduct.comm R A k).toMulEquiv.isDomain (k ⊗[R] A)
-
-theorem isIntegral_pullback_chart (A : Type u) [CommRing A] [Algebra R A] [IsDomain (k ⊗[R] A)]
-    (ι : Spec (CommRingCat.of A) ⟶ AlgebraicCurve.TwoChartIntegralModel R F j)
-    (hι : ι ≫ toBase R F j = Spec.map (CommRingCat.ofHom (algebraMap R A))) :
-    IsIntegral (pullback (pullback.fst (toBase R F j) (g R k)) ι) := by
-  haveI := isIntegral_spec_tensor R k A
-  let e := chartIso R F j k A ι hι
-  haveI : Nonempty ↥(pullback (pullback.fst (toBase R F j) (g R k)) ι) := by
-    haveI : Nonempty ↥(Spec (CommRingCat.of (A ⊗[R] k))) := inferInstance
-    exact Nonempty.map e.inv.base inferInstance
-  exact isIntegral_of_isOpenImmersion e.hom
 
 end AlgebraicCurve.TwoChartIntegralModel.GoodRedFibreAux
 

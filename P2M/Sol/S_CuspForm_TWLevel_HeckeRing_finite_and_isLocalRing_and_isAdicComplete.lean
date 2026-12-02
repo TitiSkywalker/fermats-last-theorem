@@ -20,17 +20,6 @@ open IsLocalRing
 
 namespace TQStruct
 
-theorem idem_trivial_of_isLocalRing {R : Type*} [Ring R] [IsLocalRing R] {e : R}
-    (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
-  have hmul : e * (1 - e) = 0 := by rw [mul_sub, mul_one, he.eq, sub_self]
-  rcases IsLocalRing.isUnit_or_isUnit_of_add_one (a := e) (b := 1 - e) (by abel) with hu | hu
-  · right
-    have := hu.mul_left_cancel (hmul.trans (mul_zero e).symm)
-    exact (sub_eq_zero.mp this).symm
-  · left
-    have h2 : (1 - e) * e = 0 := by rw [sub_mul, one_mul, he.eq, sub_self]
-    exact hu.mul_left_cancel (h2.trans (mul_zero _).symm)
-
 theorem isLocalRing_of_idem_trivial {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪] [IsNoetherianRing 𝒪]
     [IsAdicComplete (maximalIdeal 𝒪) 𝒪] (A : Type) [CommRing A] [Algebra 𝒪 A] [Module.Finite 𝒪 A]
     [Nontrivial A] (h : ∀ e : A, IsIdempotentElem e → e = 0 ∨ e = 1) : IsLocalRing A := by

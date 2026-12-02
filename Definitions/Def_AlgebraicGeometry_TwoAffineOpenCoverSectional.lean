@@ -45,10 +45,6 @@ def sectionAlgHom (σ : Spec (.of R) ⟶ X) (hσ : σ ≫ c = 𝟙 _) (hU : Set.
         exact (congrArg (Spec (.of R)).presheaf.map (Subsingleton.elim _ _)).trans ((Spec (.of R)).presheaf.map_id _)
       rw [hid, Category.id_comp, Iso.inv_hom_id] }
 
-abbrev sectionResidue {ι : Type v} (Λ : ι → (𝒱.cover c).LaurentChart) (i : ι) :
-    Ω[(𝒱.cover c).A01⁄R] →ₗ[R] R :=
-  (Λ i).residue
-
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover
 
 end

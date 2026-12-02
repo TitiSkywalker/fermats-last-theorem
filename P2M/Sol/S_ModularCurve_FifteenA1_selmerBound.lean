@@ -18,9 +18,6 @@ theorem equation_shortW_iff (X Y : ℚ) :
   simp only [shortW_a₁, shortW_a₂, shortW_a₃, shortW_a₄, shortW_a₆]
   constructor <;> intro h <;> linear_combination h
 
-theorem negY_shortW (X Y : ℚ) : shortW.negY X Y = -Y := by
-  simp [WeierstrassCurve.Affine.negY]
-
 theorem factors_ne_zero {X Y : ℚ} (h : shortW.Nonsingular X Y) (hY : Y ≠ 0) :
     X - 12 ≠ 0 ∧ X + 4 ≠ 0 ∧ X + 13 ≠ 0 := by
   have heq : Y ^ 2 = (X - 12) * (X + 4) * (X + 13) := (equation_shortW_iff X Y).mp h.1
@@ -39,10 +36,6 @@ theorem two_torsion_abscissa {X : ℚ} (h : shortW.Nonsingular X 0) :
   · exact Or.inr (Or.inr (by linarith))
 
 theorem isSqClass_self (a : ℚ) : IsSqClass a a := ⟨1, one_ne_zero, by ring⟩
-
-theorem ne_zero_of_isSqClass {d a : ℚ} (hd : d ≠ 0) (h : IsSqClass d a) : a ≠ 0 := by
-  obtain ⟨c, hc, rfl⟩ := h
-  exact mul_ne_zero hd (pow_ne_zero 2 hc)
 
 theorem isSqClass_symm {d a : ℚ} (_hd : d ≠ 0) (h : IsSqClass d a) : IsSqClass a d := by
   obtain ⟨c, hc, rfl⟩ := h

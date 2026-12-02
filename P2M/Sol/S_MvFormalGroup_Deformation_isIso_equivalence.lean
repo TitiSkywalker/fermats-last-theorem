@@ -27,12 +27,6 @@ theorem id_comp {F : MvFormalGroup g R} {G : MvFormalGroup h R} (φ : Hom F G) :
   funext i
   rw [comp_toPowerSeries, id_toPowerSeries, subst_X φ.hasSubst_toPowerSeries]
 
-theorem comp_id' {F : MvFormalGroup g R} {G : MvFormalGroup h R} (φ : Hom F G) : φ.comp (Hom.id F) = φ := by
-  apply Hom.ext
-  funext i
-  rw [comp_toPowerSeries]
-  exact congrFun subst_self _
-
 theorem comp_assoc' {F : MvFormalGroup g R} {G : MvFormalGroup h R} {H : MvFormalGroup k R} {K : MvFormalGroup l R}
     (χ : Hom H K) (ψ : Hom G H) (φ : Hom F G) : (χ.comp ψ).comp φ = χ.comp (ψ.comp φ) := by
   apply Hom.ext

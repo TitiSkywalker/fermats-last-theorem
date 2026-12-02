@@ -53,18 +53,6 @@ theorem RGL_mul_val_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Sp
   subst h1 h2
   rfl
 
-theorem one_comp_of_isPullbackVia {N : ℕ} {T₀ T : Type} [CommRing T₀] [CommRing T] (ψ : T₀ →+* T)
-    (E₀ : FakeEllipticCurve Λ N T₀) (E' : FakeEllipticCurve Λ N T) (g' : E'.A ⟶ E₀.A) (h' : IsPullbackVia ψ E₀ E' g')
-    {X : Scheme.{0}} (t : X ⟶ Spec (CommRingCat.of T)) :
-    (E'.L.one t).1 ≫ g' = (E₀.L.one (t ≫ Spec.map (CommRingCat.ofHom ψ))).1 := by
-  obtain ⟨hg, hmul, -, -⟩ := h'
-  have h := hmul t (E'.L.one t) (E'.L.one t)
-  rw [E'.L.one_mul] at h
-
-  have := RGL_eq_one_of_mul_self E₀.L (t ≫ Spec.map (CommRingCat.ofHom ψ))
-    ⟨(E'.L.one t).1 ≫ g', by rw [Category.assoc, hg.w, ← Category.assoc, (E'.L.one t).2]⟩ (Subtype.ext h.symm)
-  exact congrArg Subtype.val this
-
 theorem lev_converse {N : ℕ} {T₀ T : Type} [CommRing T₀] [CommRing T] (ψ : T₀ →+* T)
     (E₀ : FakeEllipticCurve Λ N T₀) (E' : FakeEllipticCurve Λ N T) (g' : E'.A ⟶ E₀.A) (h' : IsPullbackVia ψ E₀ E' g')
     {X : Scheme.{0}} (t : X ⟶ Spec (CommRingCat.of T)) (P : SchemeHomOver t E'.f)
@@ -984,10 +972,6 @@ noncomputable def resRing {U V : M₁.affineOpens} (hVU : V ≤ U) : ringOf U �
 noncomputable def toRingOf (π₁ : M₁ ⟶ Spec (CommRingCat.of 𝒪)) (U : M₁.affineOpens) : 𝒪 →+* ringOf U :=
   (Spec.preimage (chartBase π₁ U)).hom
 
-theorem chartBase_eq (π₁ : M₁ ⟶ Spec (CommRingCat.of 𝒪)) (U : M₁.affineOpens) :
-    chartBase π₁ U = Spec.map (CommRingCat.ofHom (toRingOf π₁ U)) := by
-  simp [toRingOf]
-
 theorem spec_resRing_isoSpec {U V : M₁.affineOpens} (hVU : V ≤ U) :
     Spec.map (CommRingCat.ofHom (resRing hVU)) ≫ U.2.isoSpec.inv = V.2.isoSpec.inv ≫ M₁.homOfLE hVU := by
   rw [← cancel_mono U.1.ι, Category.assoc, Category.assoc, IsAffineOpen.isoSpec_inv_ι, Scheme.homOfLE_ι,
@@ -1381,34 +1365,6 @@ theorem KW_spec (K : u.1.ExtraLevel N) (p : SecIdx t₁) {T : Scheme.{0}} (t' : 
     (uW t₁ u p).1 (gW t₁ u p) (gW_via t₁ u p).1 N K).choose_spec t' P
 
 omit hM₁ in
-omit hM₁ in
-
-theorem one_comp_of_mul {N₁ N₂ : ℕ} {T T' : Type} [CommRing T] [CommRing T'] (φ : T →+* T')
-    (E : FakeEllipticCurve Λ N₁ T) (E' : FakeEllipticCurve Λ N₂ T') (g : E'.A ⟶ E.A)
-    (hg : IsPullback g E'.f E.f (Spec.map (CommRingCat.ofHom φ)))
-    (hmul : ∀ {X : Scheme.{0}} (t : X ⟶ Spec (CommRingCat.of T')) (P Q : SchemeHomOver t E'.f),
-      (E'.L.mul t P Q).1 ≫ g =
-        (E.L.mul (t ≫ Spec.map (CommRingCat.ofHom φ))
-          ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩
-          ⟨Q.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, Q.2]⟩).1)
-    {X : Scheme.{0}} (t : X ⟶ Spec (CommRingCat.of T')) :
-    (E'.L.one t).1 ≫ g = (E.L.one (t ≫ Spec.map (CommRingCat.ofHom φ))).1 := by
-  set y : SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom φ)) E.f :=
-    ⟨(E'.L.one t).1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, (E'.L.one t).2]⟩ with hy
-  have hyy : E.L.mul _ y y = y := by
-    apply Subtype.ext
-    have := hmul t (E'.L.one t) (E'.L.one t)
-    rw [E'.L.one_mul] at this
-    exact this.symm
-  have : y = E.L.one _ := by
-    calc y = E.L.mul _ (E.L.one _) y := (E.L.one_mul _ y).symm
-      _ = E.L.mul _ (E.L.mul _ (E.L.inv _ y) y) y := by rw [E.L.inv_mul_cancel]
-      _ = E.L.mul _ (E.L.inv _ y) (E.L.mul _ y y) := E.L.mul_assoc _ _ _ _
-      _ = E.L.mul _ (E.L.inv _ y) y := by rw [hyy]
-      _ = E.L.one _ := E.L.inv_mul_cancel _ y
-  exact congrArg Subtype.val this
-
-omit hM₁ in
 
 theorem hlev'_level_one {N' : ℕ} {T T' : Type} [CommRing T] [CommRing T'] (φ : T →+* T')
     (E : FakeEllipticCurve Λ N' T) (E' : FakeEllipticCurve Λ N' T') (g : E'.A ⟶ E.A)
@@ -1748,35 +1704,6 @@ theorem mapPt_inv_mul {N₁ N₂ : ℕ} {S : Type} [CommRing S] (E : FakeEllipti
   simp only [mapPt_coe]
   rw [← h]
   simp [mapPt_coe]
-
-omit hM₁ in
-
-theorem isPullback_id_of_iso {N' : ℕ} {S : Type} [CommRing S] (w w' : FakeEllipticCurve.WithFullLevel Λ N' m S)
-    (h : FakeEllipticCurve.WithFullLevel.Iso w w') :
-    FakeEllipticCurve.WithFullLevel.IsPullback (RingHom.id S) w w' := by
-  obtain ⟨e, he, hmul, hact, hlev, hP⟩ := h
-  have he' : e.inv ≫ w.1.f = w'.1.f := by rw [← he, Iso.inv_hom_id_assoc]
-  have hid : Spec.map (CommRingCat.ofHom (RingHom.id S)) = 𝟙 _ := by
-    rw [CommRingCat.ofHom_id]; exact Spec.map_id _
-  have sq : IsPullback e.inv w'.1.f w.1.f (Spec.map (CommRingCat.ofHom (RingHom.id S))) := by
-    rw [hid]; exact IsPullback.of_horiz_isIso ⟨by rw [he', Category.comp_id]⟩
-  refine ⟨e.inv, sq, ?_, ?_, ?_, ?_⟩
-  · intro T t P Q
-    have h1 := congrArg Subtype.val (mapPt_inv_mul w.1 w'.1 e he he' hmul t P Q)
-    simp only [mapPt_coe] at h1
-    rw [h1]
-    exact mul_val_congr w.1.L (by rw [hid, Category.comp_id]) _ _ _ _ (by simp) (by simp)
-  · intro x
-    rw [← cancel_epi e.hom, ← Category.assoc, ← hact x, Category.assoc, Iso.hom_inv_id, Category.comp_id,
-      Iso.hom_inv_id_assoc]
-  · intro T t P hPl
-    have : FactorsThrough w.1.lev (mapPt e.inv he' P) := by
-      rw [hlev]
-      obtain ⟨P₀, hP₀⟩ := hPl
-      exact ⟨P₀, by rw [hP₀]; simp [mapPt_coe]⟩
-    obtain ⟨P₀, hP₀⟩ := this
-    exact ⟨P₀, by rw [hP₀, mapPt_coe]⟩
-  · rw [← congrArg Subtype.val hP, mapPt_coe, Category.assoc, Iso.hom_inv_id, Category.comp_id, hid, Category.id_comp]
 
 end PullbackLaw
 

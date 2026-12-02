@@ -175,31 +175,6 @@ theorem divPushforward_eq_smul (D : Divisor K (FF K Γ)) :
 
 end Divisors
 
-theorem main (K : Type*) [Field K] [IsAlgClosed K] {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
-    (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ))
-    (hF : ∃ x : qExpFunctionFieldC K Γ, Transcendental K x ∧
-      FiniteDimensional (IntermediateField.adjoin K ({x} : Set (qExpFunctionFieldC K Γ))) (qExpFunctionFieldC K Γ)) :
-    Function.Bijective (qExpFrobeniusPushforwardModL K Γ ℓ) := by
-  haveI := IsAlgClosed.perfectField K
-
-  obtain ⟨⟨hP, hfin, hFI, hN⟩, -⟩ := qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental K Γ hF
-  obtain ⟨x, htr, hfd⟩ := hF
-  haveI : IsCurveOver K (FF K Γ) := AlgebraicCurve.isCurveOver_of_transcendental_of_perfectField htr hfd
-  haveI := hP
-
-  have key : ∀ y : Pic0 K (FF K Γ), qExpFrobeniusPushforwardModL K Γ ℓ y = sigmaSL K Γ ℓ • y := by
-    intro y
-    obtain ⟨D, rfl⟩ := Pic0.mk_surjective y
-    rw [qExpFrobeniusPushforwardModL_mk hfin hFI hN, SemilinearAut.pic0_smul_mk]
-    congr 1
-    apply Subtype.ext
-    rw [coe_qExpFrobeniusDegZeroPushforwardModL, SemilinearAut.coe_degZeroSMulHom]
-    exact divPushforward_eq_smul K Γ ℓ D
-  have hfun : (qExpFrobeniusPushforwardModL K Γ ℓ : Pic0 K (FF K Γ) → Pic0 K (FF K Γ)) =
-      fun y => sigmaSL K Γ ℓ • y := funext key
-  rw [hfun]
-  exact MulAction.bijective (sigmaSL K Γ ℓ)
-
 section Comm
 
 variable (K : Type) [Field K] [IsAlgClosed K] (p : ℕ) [Fact p.Prime] [CharP K p]

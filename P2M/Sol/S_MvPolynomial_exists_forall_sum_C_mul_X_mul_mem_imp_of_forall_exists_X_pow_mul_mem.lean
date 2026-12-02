@@ -21,15 +21,6 @@ local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) K
 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
-theorem hc_eq (p : MvPolynomial (Fin (n + 1)) K) (k : ℕ) :
-    homogeneousComponent k p = (DirectSum.decompose 𝒜 p k : MvPolynomial (Fin (n + 1)) K) := by
-  rw [← DirectSum.Decomposition.decompose'_eq, MvPolynomial.decomposition.decompose'_apply]
-
-theorem hc_mul_left {a b : MvPolynomial (Fin (n + 1)) K} {i : ℕ} (ha : a.IsHomogeneous i) (j : ℕ) :
-    homogeneousComponent (i + j) (a * b) = a * homogeneousComponent j b := by
-  rw [hc_eq, hc_eq]
-  exact DirectSum.coe_decompose_mul_add_of_left_mem 𝒜 (b := b) ((mem_homogeneousSubmodule i a).2 ha)
-
 theorem homogeneousComponent_mem_of_span (d : ℕ)
     (J : Ideal (MvPolynomial (Fin (n + 1)) K))
     (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) K), (∀ p ∈ s, p.IsHomogeneous d) ∧ J = Ideal.span s) :
@@ -50,9 +41,6 @@ theorem finite_homog (e : ℕ) : Module.Finite K ↥(𝒜 e) := by
 
 noncomputable def Ipart (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) : Submodule K ↥(𝒜 e) :=
   Submodule.comap (𝒜 e).subtype (I.restrictScalars K)
-
-theorem mem_Ipart {I : Ideal (MvPolynomial (Fin (n + 1)) K)} {e : ℕ} (x : ↥(𝒜 e)) :
-    x ∈ Ipart n K I e ↔ (x : MvPolynomial (Fin (n + 1)) K) ∈ I := Iff.rfl
 
 theorem finrank_piece_add (I : Ideal (MvPolynomial (Fin (n + 1)) K)) (e : ℕ) :
     Module.finrank K (piece I e) + Module.finrank K (Ipart n K I e) = Module.finrank K ↥(𝒜 e) := by

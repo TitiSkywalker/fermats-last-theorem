@@ -169,13 +169,6 @@ theorem Wfun_smul (k : ℤ) (c : ℂ) (f : ℍ → ℂ) : Wfun p γ k (c • f) 
 theorem Wfun_mul (a b : ℤ) (f g : ℍ → ℂ) : Wfun p γ (a + b) (f * g) = Wfun p γ a f * Wfun p γ b g := by
   ext τ; simp [Wfun, ModularForm.mul_slash_SL2]
 
-theorem Wfun_sum (k : ℤ) {ι : Type} (s : Finset ι) (f : ι → ℍ → ℂ) :
-    Wfun p γ k (∑ i ∈ s, f i) = ∑ i ∈ s, Wfun p γ k (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, Wfun_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Wfun_add, ih]
-
 variable (N p γ) (Lc : Subfield ℂ) in
 
 def WPHyp : Prop :=
@@ -914,11 +907,6 @@ def sigma : K ≃ₐ[L] K :=
       (RingHom.ext fun x => sigmaHom_sigmaHom ι K hK hW hW' u hcomp x))
     (fun l => sigmaHom_algebraMap ι K hK hW l)
 
-include hcomp hcomp' in
-theorem emb_sigma (x : K) :
-    emb ι K (sigma ι K hK hW hW' u hcomp u' hcomp' x) = phiHom hW ⟨emb ι K x, emb_mem_ratioField ι K hK x⟩ :=
-  emb_sigmaFun ι K hK hW x
-
 end Sigma
 
 section Value
@@ -1009,38 +997,6 @@ end Value
 section Comp
 
 variable {p : ℕ} [NeZero p]
-
-theorem Wfun_eq_smul_slash (g : SL(2, ℤ)) (k : ℤ) (F : ℍ → ℂ) :
-    Wfun p g k F = ((p : ℂ) ^ (k - 1))⁻¹ • (F ∣[k] ((g : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix p)) := by
-  have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne p)
-  ext τ
-  simp only [Wfun, Pi.smul_apply, smul_eq_mul]
-  rw [SlashAction.slash_mul, ModularForm.slash_heckeDiagMatrix_apply k (NeZero.ne p), ← mul_assoc,
-    inv_mul_cancel₀ (zpow_ne_zero _ hp0), one_mul, ModularForm.SL_slash]
-
-theorem Wfun_Wfun_of_mul_eq_scalar (γ γ' : SL(2, ℤ)) (u : ℝˣ) (hu : (u : ℝ) = p)
-    (hmat : ((γ : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix p) * ((γ' : GL (Fin 2) ℝ) * ModularForm.heckeDiagMatrix p)
-      = Matrix.GeneralLinearGroup.scalar (Fin 2) u)
-    (k : ℤ) (h : ℍ → ℂ) : Wfun p γ' k (Wfun p γ k h) = ((p : ℂ) ^ k)⁻¹ • h := by
-  have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne p)
-  have hdet : (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val = (u : ℝ) * u := by
-    simp [Matrix.GeneralLinearGroup.scalar, sq]
-  have hdetpos : 0 < (Matrix.GeneralLinearGroup.scalar (Fin 2) u).det.val := by
-    rw [hdet, hu]; exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p) |> fun h => Nat.mul_pos h h
-  rw [Wfun_eq_smul_slash γ, Wfun_smul, Wfun_eq_smul_slash γ', ← SlashAction.slash_mul, hmat]
-  ext τ
-  rw [Pi.smul_apply, Pi.smul_apply, ModularForm.slash_apply, UpperHalfPlane.σ, if_pos hdetpos,
-    UpperHalfPlane.glScalar_smul, UpperHalfPlane.denom_scalar, hdet, hu, ContinuousAlgEquiv.refl_apply,
-    abs_of_nonneg (by positivity : (0 : ℝ) ≤ (p : ℝ) * p)]
-  simp only [smul_eq_mul]
-  push_cast
-  rw [show ((p : ℂ) * p) ^ (k - 1) = (p : ℂ) ^ (k - 1) * (p : ℂ) ^ (k - 1) from mul_zpow _ _ _]
-  have hz : (p : ℂ) ^ (k - 1) ≠ 0 := zpow_ne_zero _ hp0
-  have hzk : (p : ℂ) ^ k ≠ 0 := zpow_ne_zero _ hp0
-  rw [zpow_neg, ← inv_zpow, inv_zpow', zpow_neg]
-  field_simp
-  simp only [Pi.smul_apply, smul_eq_mul]
-  field_simp
 
 end Comp
 

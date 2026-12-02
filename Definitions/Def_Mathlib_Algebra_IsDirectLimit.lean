@@ -88,10 +88,6 @@ instance [DecidableEq ι] [Nonempty ι] :
 variable [AddCommMonoid P₁] [Module R P₁] [AddCommMonoid P₂] [Module R P₂]
   (g₁ : ∀ i, M i →ₗ[R] P₁) (g₂ : ∀ i, M i →ₗ[R] P₂) [h₁ : IsDirectLimit (f · · ·) (g₁ · ·)]
 
-omit [IsDirected ι (· ≤ ·)] in
-theorem compatibility_module {i j hij} (x : M i) : g₁ j (f i j hij x) = g₁ i x :=
-  compatibility' (f · · ·) (g₁ · ·) x
-
 noncomputable def lift
     (Hg : ∀ i j hij x, g₂ j (f i j hij x) = g₂ i x) : P₁ →ₗ[R] P₂ where
   toFun := IsDirectLimit.lift (f · · ·) (g₁ · ·) (g₂ · · )
@@ -122,14 +118,6 @@ theorem lift_of (Hg : ∀ i j hij x, g₂ j (f i j hij x) = g₂ i x) {i} (x) :
     (Module.lift f g₁ g₂ Hg) (g₁ i x) = g₂ i x := by
   dsimp [lift, IsDirectLimit.lift_of]
   exact IsDirectLimit.lift_of (f · · ·) (g₁ · ·) (g₂ · ·) Hg x
-
-theorem lift_unique (F : P₁ →ₗ[R] P₂) (x) : F x = (Module.lift f g₁ (fun i ↦ F.comp <| g₁ i)
-    (fun i j hij x ↦ by
-      simp only [LinearMap.coe_comp, Function.comp_apply]
-      exact LinearMap.congr_arg (IsDirectLimit.compatibility (f := (f · · ·))
-      (g := (g₁ · ·)) i j hij x))) x := by
-  simp only [lift, IsDirectLimit.lift,
-    LinearMap.coe_comp, Function.comp_apply, LinearMap.coe_mk, AddHom.coe_mk, image_preimage]
 
 variable [h₂ : IsDirectLimit (f · · ·) (g₂ · ·)]
 

@@ -120,9 +120,6 @@ theorem exists_norm_finsum_le (φ : AdelicGL2 (𝓞 L) L → ℂ) (hφc : Contin
     _ = hfin.toFinset.card * B := by simp
     _ ≤ N * B := by gcongr
 
-theorem ideleNorm_one : NumberField.TateGlobal.ideleNorm L 1 = 1 := by
-  simp [NumberField.TateGlobal.ideleNorm]
-
 theorem ideleNorm_inv (u : (AdeleRing (𝓞 L) L)ˣ) :
     NumberField.TateGlobal.ideleNorm L u⁻¹ = (NumberField.TateGlobal.ideleNorm L u)⁻¹ := by
   simp [NumberField.TateGlobal.ideleNorm, map_inv]

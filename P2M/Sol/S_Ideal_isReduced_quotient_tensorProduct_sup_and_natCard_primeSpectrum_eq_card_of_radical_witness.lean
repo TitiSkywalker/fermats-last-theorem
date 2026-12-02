@@ -105,8 +105,6 @@ noncomputable def quotientSpanProdXSubCEquiv (S : Finset K) :
   · exact (Ideal.isCoprime_span_singleton_iff _ _).mpr (hcop hab)
   · exact RingEquiv.piCongrRight fun a => (Polynomial.quotientSpanXSubCAlgEquiv (a : K)).toRingEquiv
 
-theorem isReduced_pi_field (S : Finset K) : IsReduced (↥S → K) := inferInstance
-
 theorem natCard_primeSpectrum_pi_field (S : Finset K) :
     Nat.card (PrimeSpectrum (↥S → K)) = S.card := by
   classical

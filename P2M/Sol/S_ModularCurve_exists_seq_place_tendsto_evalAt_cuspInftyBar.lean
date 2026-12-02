@@ -174,11 +174,6 @@ theorem exists_forall_ne_zero_of_le_im (N : ℕ) {k : ℤ}
   rw [Function.Periodic.norm_qParam, div_one, UpperHalfPlane.coe_im]
   exact (Real.exp_le_exp.mpr (mul_le_mul_of_nonpos_left hτ (by linarith [Real.pi_pos]))).trans_lt hexp
 
-theorem realize_zero [NeZero N] (τ : ℍ) : realize N (0 : LaurentSeries ℂ) τ = 0 := by
-  have h := ModularCurve.realize_eq_div N (0 : ModularForm (CongruenceSubgroup.Gamma0 N) 0) 1 0
-    (by simp [UpperHalfPlane.qExpansion_zero]) τ (by simp)
-  simpa using h
-
 theorem chart [NeZero N] (x : FC N) (hx : x ≠ 0) :
     ∃ (G : ℂ → ℂ) (A : ℝ), 0 < A ∧ G 0 = (x : LaurentSeries ℂ).coeff (x : LaurentSeries ℂ).order ∧
       (∀ q : ℂ, ‖q‖ ≤ Real.exp (-2 * Real.pi * A) → AnalyticAt ℂ G q ∧ G q ≠ 0) ∧

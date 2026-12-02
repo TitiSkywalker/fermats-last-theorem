@@ -83,8 +83,6 @@ noncomputable def eigSubalgebra : Subalgebra R T where
     show smulBC K (algebraMap R T a) x = χ (algebraMap R T a) • x
     rw [smulBC_algebraMap_apply, AlgHom.commutes]
 
-theorem mem_eigSubalgebra_iff (t : T) : t ∈ eigSubalgebra K χ x ↔ smulBC K t x = χ t • x := Iff.rfl
-
 theorem mem_eigSubalgebra_of_mul_eq_one {u v : T} (hu : u ∈ eigSubalgebra K χ x) (huv : u * v = 1) :
     v ∈ eigSubalgebra K χ x := by
   have hu' : smulBC K u x = χ u • x := hu

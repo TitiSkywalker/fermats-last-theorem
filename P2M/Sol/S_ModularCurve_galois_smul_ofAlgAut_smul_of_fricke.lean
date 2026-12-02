@@ -77,21 +77,6 @@ theorem algHom_ext_gens {φ ψ : modularFunctionFieldBar N →ₐ[AlgebraicClosu
   have hx : x ∈ T := hle IntermediateField.mem_top
   exact hx
 
-theorem fricke_fricke (hσ : IsFrickeBar N σ) (x : modularFunctionFieldBar N) : σ (σ x) = x := by
-  have key : (σ.trans σ).toAlgHom = AlgHom.id (AlgebraicClosure ℚ) (modularFunctionFieldBar N) := by
-    refine algHom_ext_gens ?_ ?_
-    · show σ (σ (jBarGen N)) = jBarGen N
-      rw [fricke_jBarGen hσ, fricke_jNBarGen hσ]
-    · show σ (σ (jNBarGen N)) = jNBarGen N
-      rw [fricke_jNBarGen hσ, fricke_jBarGen hσ]
-  exact AlgHom.congr_fun key x
-
-theorem fricke_smul_fricke_smul (hσ : IsFrickeBar N σ) (z : JZero N) :
-    SemilinearAut.ofAlgAut σ • (SemilinearAut.ofAlgAut σ • z) = z := by
-  have hσσ : σ * σ = 1 :=
-    AlgEquiv.ext fun x => (AlgEquiv.mul_apply σ σ x).trans ((fricke_fricke hσ x).trans (AlgEquiv.one_apply x).symm)
-  rw [← mul_smul, ← map_mul, hσσ, map_one, one_smul]
-
 theorem arithmeticRingAut_jBarGen (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
     arithmeticRingAut (modularFunctionFieldFull N) τ (jBarGen N) = jBarGen N :=
   Subtype.ext (coeffMap_coeffEmb τ jq)
@@ -144,26 +129,6 @@ section FrobLevel
 
 variable {N : ℕ} [NeZero N] {n : ℕ} [NeZero n]
 variable {σ : modularFunctionFieldBar N ≃ₐ[AlgebraicClosure ℚ] modularFunctionFieldBar N}
-
-theorem pair_galois_fricke [HasPrincipalDivisors (AlgebraicClosure ℚ) (modularFunctionFieldBar N)]
-    (hσ : IsFrickeBar N σ)
-    (e : DivisorialWeilPairingData (AlgebraicClosure ℚ) (modularFunctionFieldBar N) n)
-    (hgal : ∀ (g : SemilinearAut (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-      (x y : Pic0.torsion (AlgebraicClosure ℚ) (modularFunctionFieldBar N) n),
-        e.pair (g • x) (g • y) = SemilinearAut.baseAut g (e.pair x y))
-    (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (x y τx wy wτy : Pic0.torsion (AlgebraicClosure ℚ) (modularFunctionFieldBar N) n)
-    (hτx : (τx : JZero N) = τ • (x : JZero N))
-    (hwy : (wy : JZero N) = SemilinearAut.ofAlgAut σ • (y : JZero N))
-    (hwτy : (wτy : JZero N) = SemilinearAut.ofAlgAut σ • (τ • (y : JZero N))) :
-    e.pair τx wτy = τ (e.pair x wy) := by
-  have h1 : τx = arithmeticGalois (modularFunctionFieldFull N) τ • x :=
-    Subtype.ext (by rw [SemilinearAut.coe_torsion_smul, hτx, galois_smul_pic0_def])
-  have h2 : wτy = arithmeticGalois (modularFunctionFieldFull N) τ • wy :=
-    Subtype.ext (by
-      rw [SemilinearAut.coe_torsion_smul, hwτy, hwy, ← galois_smul_fricke_smul hσ, galois_smul_pic0_def])
-  rw [h1, h2, hgal]
-  rfl
 
 end FrobLevel
 

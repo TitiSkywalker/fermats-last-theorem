@@ -16,27 +16,6 @@ variable (N : ℕ) [NeZero N]
 def IsFrickeAut (σ : modularFunctionField N ≃ₐ[ℚ] modularFunctionField N) : Prop :=
   σ ⟨jq, jq_mem N⟩ = ⟨jqN N, jqN_mem N⟩ ∧ σ ⟨jqN N, jqN_mem N⟩ = ⟨jq, jq_mem N⟩
 
-open Classical in
-
-def frickeInvolution : modularFunctionField N ≃ₐ[ℚ] modularFunctionField N :=
-  if h : ∃ σ : modularFunctionField N ≃ₐ[ℚ] modularFunctionField N, IsFrickeAut N σ
-  then h.choose else AlgEquiv.refl
-
-theorem isFrickeAut_frickeInvolution
-    (h : ∃ σ : modularFunctionField N ≃ₐ[ℚ] modularFunctionField N, IsFrickeAut N σ) :
-    IsFrickeAut N (frickeInvolution N) := by
-  rw [frickeInvolution, dif_pos h]
-  exact h.choose_spec
-
-theorem frickeInvolution_eq_refl
-    (h : ¬ ∃ σ : modularFunctionField N ≃ₐ[ℚ] modularFunctionField N, IsFrickeAut N σ) :
-    frickeInvolution N = AlgEquiv.refl := by
-  rw [frickeInvolution, dif_neg h]
-
-def cuspZero : Place ℚ (modularFunctionField N) := frickeInvolution N • cuspInfty N
-
-theorem cuspZero_def : cuspZero N = frickeInvolution N • cuspInfty N := rfl
-
 end Fricke
 
 section Full
@@ -68,11 +47,6 @@ theorem frickeInvolutionFull_eq_refl (N : ℕ) [NeZero N]
   rw [frickeInvolutionFull, dif_neg h]
 
 variable (N : ℕ) [NeZero N]
-
-def cuspZeroFull : Place ℚ (modularFunctionFieldFull N) :=
-  frickeInvolutionFull N • cuspInftyFull N
-
-theorem cuspZeroFull_def : cuspZeroFull N = frickeInvolutionFull N • cuspInftyFull N := rfl
 
 end Full
 

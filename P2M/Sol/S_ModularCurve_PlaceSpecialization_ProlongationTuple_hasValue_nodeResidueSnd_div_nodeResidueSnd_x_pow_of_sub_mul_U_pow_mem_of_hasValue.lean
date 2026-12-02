@@ -114,40 +114,6 @@ theorem isUnit_constantCoeff_of_isUnit_mk [IsLocalRing W] (ha : a ∈ IsLocalRin
     exact (IsLocalRing.maximalIdeal.isMaximal W).ne_top (Ideal.eq_top_of_isUnit_mem _ this isUnit_one)
   exact isUnit_of_mul_isUnit_left hu
 
-theorem exists_const_sub_mul_pow_mem [IsLocalRing W] (π : W) (ha : a ∈ IsLocalRing.maximalIdeal W)
-    (γ β : UVCrossingModel W a) (hγ : IsUnit γ) (hβ : IsUnit β) (n : ℕ) (F : UVCrossingModel W a)
-    (hF : F - γ * V a ^ n ∈ Ideal.span {const a π, U a})
-    (Gγ Gβ : MvPowerSeries (Fin 2) W) (hGγ : mk a Gγ = γ) (hGβ : mk a Gβ = β) :
-    ∃ c : W, (MvPowerSeries.constantCoeff Gβ) ^ n * c = MvPowerSeries.constantCoeff Gγ ∧
-      const a c * β ^ n - γ ∈ Ideal.span {const a π, U a, V a} ∧
-      F - const a c * (V a * β) ^ n ∈ Ideal.span {const a π, U a, V a ^ (n + 1)} := by
-  have hβ0 : IsUnit (MvPowerSeries.constantCoeff Gβ) := isUnit_constantCoeff_of_isUnit_mk a ha (hGβ ▸ hβ)
-  obtain ⟨u, hu⟩ := hβ0
-  set c : W := ((u⁻¹ : Wˣ) : W) ^ n * MvPowerSeries.constantCoeff Gγ with hc
-  have hB : const a c * β ^ n - γ ∈ Ideal.span {const a π, U a, V a} := by
-    have hrep : const a c * β ^ n - γ = mk a (MvPowerSeries.C c * Gβ ^ n - Gγ) := by
-      rw [map_sub, map_mul, map_pow, hGγ, hGβ]; rfl
-    rw [hrep]
-    have h0 : MvPowerSeries.constantCoeff (MvPowerSeries.C c * Gβ ^ n - Gγ) = 0 := by
-      rw [map_sub, map_mul, map_pow, MvPowerSeries.constantCoeff_C, ← hu, hc]
-      rw [mul_assoc, mul_comm (MvPowerSeries.constantCoeff Gγ), ← mul_assoc, ← mul_pow, Units.inv_mul, one_pow, one_mul,
-        sub_self]
-    have hUV := mk_mem_span_U_V_of_constantCoeff_eq_zero a h0
-    exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢; tauto) hUV
-  refine ⟨c, ?_, hB, ?_⟩
-  · rw [hc, ← hu, ← mul_assoc, ← mul_pow, Units.mul_inv, one_pow, one_mul]
-  ·
-    have hsplit : F - const a c * (V a * β) ^ n = (F - γ * V a ^ n) - (const a c * β ^ n - γ) * V a ^ n := by ring
-    rw [hsplit]
-    refine Ideal.sub_mem _ ?_ ?_
-    · exact Ideal.span_mono (by intro z hz; simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz ⊢; tauto) hF
-    · rw [Ideal.mem_span_insert] at hB
-      obtain ⟨r, y, hy, hxy⟩ := hB
-      rw [Ideal.mem_span_pair] at hy
-      obtain ⟨s, t, rfl⟩ := hy
-      rw [hxy]
-      refine Ideal.mem_span_insert.mpr ⟨r * V a ^ n, _, Ideal.mem_span_pair.mpr ⟨s * V a ^ n, t, rfl⟩, by ring⟩
-
 theorem exists_const_sub_mul_U_pow_mem [IsLocalRing W] (π : W) (ha : a ∈ IsLocalRing.maximalIdeal W)
     (γ β : UVCrossingModel W a) (hγ : IsUnit γ) (hβ : IsUnit β) (n : ℕ) (F : UVCrossingModel W a)
     (hF : F - γ * U a ^ n ∈ Ideal.span {const a π, V a})
@@ -285,33 +251,6 @@ theorem map_span_eq (n : ℕ) :
       rw [← mul_pow, mul_assoc, IsUnit.mul_val_inv, mul_one] at h2
       exact h2
 
-include hαU hβV hϖ hx hy in
-
-theorem span_le_map_span (n : ℕ) :
-    Ideal.span {const a π, U a, V a ^ (n + 1)} ≤ (Ideal.span {pϖ, px, py ^ (n + 1)}).map φ :=
-  (map_span_eq a φ π pϖ px py αU βV hαU hβV hϖ hx hy n).ge
-
-include hαU hβV hϖ hx hy in
-
-theorem map_span_pair_eq : (Ideal.span {pϖ, px}).map φ = Ideal.span {const a π, U a} := by
-  rw [Ideal.map_span, Set.image_pair, hϖ, hx]
-  apply le_antisymm
-  · apply Ideal.span_le.mpr
-    intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-    rcases hz with rfl | rfl
-    · exact Ideal.subset_span (by simp)
-    · exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
-  · apply Ideal.span_le.mpr
-    intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-    rcases hz with rfl | rfl
-    · exact Ideal.subset_span (by simp)
-    · have hmem : U a * αU ∈ Ideal.span {const a π, U a * αU} := Ideal.subset_span (by simp)
-      have h2 := Ideal.mul_mem_right ((hαU.unit⁻¹ : (UVCrossingModel W a)ˣ) : UVCrossingModel W a) _ hmem
-      rw [mul_assoc, IsUnit.mul_val_inv, mul_one] at h2
-      exact h2
-
 end Transport
 
 section TransportV
@@ -350,33 +289,6 @@ theorem map_span_eq_V (n : ℕ) :
       rw [← mul_pow, mul_assoc, IsUnit.mul_val_inv, mul_one] at h2
       exact h2
 
-include hαU hβV hϖ hx hy in
-
-theorem span_le_map_span_V (n : ℕ) :
-    Ideal.span {const a π, V a, U a ^ (n + 1)} ≤ (Ideal.span {pϖ, px, py ^ (n + 1)}).map φ :=
-  (map_span_eq_V a φ π pϖ px py αU βV hαU hβV hϖ hx hy n).ge
-
-include hαU hβV hϖ hx hy in
-
-theorem map_span_pair_eq_V : (Ideal.span {pϖ, px}).map φ = Ideal.span {const a π, V a} := by
-  rw [Ideal.map_span, Set.image_pair, hϖ, hx]
-  apply le_antisymm
-  · apply Ideal.span_le.mpr
-    intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-    rcases hz with rfl | rfl
-    · exact Ideal.subset_span (by simp)
-    · exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
-  · apply Ideal.span_le.mpr
-    intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-    rcases hz with rfl | rfl
-    · exact Ideal.subset_span (by simp)
-    · have hmem : V a * αU ∈ Ideal.span {const a π, V a * αU} := Ideal.subset_span (by simp)
-      have h2 := Ideal.mul_mem_right ((hαU.unit⁻¹ : (UVCrossingModel W a)ˣ) : UVCrossingModel W a) _ hmem
-      rw [mul_assoc, IsUnit.mul_val_inv, mul_one] at h2
-      exact h2
-
 end TransportV
 
 end ModularCurve.UVCrossingModel.Model
@@ -402,53 +314,6 @@ noncomputable def res₂ (R : ProlongationTuple P) (K : IntermediateField ℚ (A
 theorem res₂_apply (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (b : ↥(R.nodeIntegersOver K w)) :
     res₂ R K w b = R.nodeResidue₂ w ⟨b, b.2.1⟩ := rfl
-
-def toR₂ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) : ↥(R.nodeIntegersOver K w) →+* ↥R.R₂.integers where
-  toFun v := ⟨v, v.2.1.2.1⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
-theorem res₂_eq (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    res₂ R K w v = R.ι (R.R₂.residue (toR₂ R K w v)) := rfl
-
-theorem coe_toR₂ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    ((toR₂ R K w v : ↥R.R₂.integers) : ↥(modularFunctionFieldBar (N * q))) = v := rfl
-
-theorem not_isUnit_toR₂_nodeConst (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :
-    ¬ IsUnit (toR₂ R K w (R.nodeConst K w ϖ)) := by
-  set a : A := ⟨(ϖ : AlgebraicClosure ℚ), ϖ.2.1⟩ with ha
-  have hred : red a = 0 := hϖ
-  have hanu : ¬ IsUnit a := fun hu => by
-    have := hu.map red
-    rw [hred] at this
-    exact not_isUnit_zero this
-  have hfval : ((toR₂ R K w (R.nodeConst K w ϖ) : ↥R.R₂.integers) : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ (a : AlgebraicClosure ℚ) := rfl
-  intro hu
-  obtain ⟨g, hg⟩ := hu.exists_right_inv
-  have hg' : ((toR₂ R K w (R.nodeConst K w ϖ) : ↥R.R₂.integers) : ↥(modularFunctionFieldBar (N * q))) *
-      (g : ↥(modularFunctionFieldBar (N * q))) = 1 := by
-    rw [← MulMemClass.coe_mul, hg]; rfl
-  have ha0 : (a : AlgebraicClosure ℚ) ≠ 0 := by
-    intro h0
-    rw [hfval, h0, map_zero, zero_mul] at hg'
-    exact zero_ne_one hg'
-  have hginv : (g : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ ((a : AlgebraicClosure ℚ)⁻¹) := by
-    rw [map_inv₀, ← hfval]
-    exact (eq_inv_of_mul_eq_one_right hg')
-  have hmemA : (a : AlgebraicClosure ℚ)⁻¹ ∈ A := by
-    have := g.2
-    rw [hginv] at this
-    exact (R.R₂.algebraMap_mem_iff _).mp this
-  exact hanu (isUnit_iff_exists_inv.mpr ⟨⟨(a : AlgebraicClosure ℚ)⁻¹, hmemA⟩, Subtype.ext (mul_inv_cancel₀ ha0)⟩)
 
 theorem res₂_nodeConst_eq_zero (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
@@ -591,27 +456,11 @@ private theorem _root_.AlgebraicCurve.Place.HasValue.hasValue_zero_of_ord_eq_one
 end HasValue
 p2m_export "AlgebraicCurve.Place" "HasValue.hasValue_zero_of_ord_eq_one"
 
-theorem hasValue_const (v : Place K F) (c : K) : v.HasValue (algebraMap K F c) c :=
-  v.hasValue_algebraMap c
-
-theorem evalAt_const (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c :=
-  v.evalAt_algebraMap c
-
 end AlgebraicCurve.Place
 
 namespace ModularCurve
 p2m_export "ModularCurve" "PlaceSpecialization.ProlongationTuple modularFunctionFieldBar ModularPolynomialData modularFunctionFieldC PlaceSpecialization HeckeAlphaBarIntegral HeckeBetaBarIntegral KroneckerCongruence ssPlaces arithFrobC modularFunctionFieldFullC NodeLocalized.coeffSubring NodeLocalized.redRestrict uvCrossingIdeal UVCrossingModel UVCrossingModel.mk UVCrossingModel.U UVCrossingModel.V UVCrossingModel.const UVCrossingModel.constHom"
 p2m_open "ModularCurve"
-
-theorem evalAt_algebraMap_modularFunctionFieldBar (M : ℕ)
-    (V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar M)) (c : AlgebraicClosure ℚ) :
-    V.evalAt (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar M) c) = c :=
-  V.evalAt_algebraMap c
-
-theorem hasValue_algebraMap_modularFunctionFieldBar (M : ℕ)
-    (V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar M)) (c : AlgebraicClosure ℚ) :
-    V.HasValue (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar M) c) c :=
-  V.hasValue_algebraMap c
 
 namespace NodeLocalized
 p2m_export "ModularCurve.NodeLocalized" "coeffSubring redRestrict"
@@ -620,10 +469,6 @@ p2m_open "ModularCurve.NodeLocalized"
 theorem redRestrict_apply {k : Type*} [Field k] {A : ValuationSubring (AlgebraicClosure ℚ)} (red : A →+* k)
     (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (o : coeffSubring A K) :
     redRestrict red K o = red ⟨(o : AlgebraicClosure ℚ), o.2.1⟩ := rfl
-
-theorem redRestrict_apply' {k : Type*} [Field k] {A : ValuationSubring (AlgebraicClosure ℚ)} (red : A →+* k)
-    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (o : coeffSubring A K) (ho : (o : AlgebraicClosure ℚ) ∈ A) :
-    redRestrict red K o = red ⟨(o : AlgebraicClosure ℚ), ho⟩ := rfl
 
 end NodeLocalized
 end ModularCurve

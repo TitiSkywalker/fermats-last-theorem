@@ -154,28 +154,6 @@ theorem wordIndicator_eq_wordSum_mul_indicator (w : v.Extension (𝓞 L)) (m : �
   rw [Finset.sum_mul]
   exact Finset.sum_congr rfl fun ι _ => indicator_semiLocal_translate_eq K L v w _ x
 
-theorem coordGL_mem_localIntegralSet_of_mem {s : GL (Fin 2) (L ⊗[K] v.adicCompletion K)}
-    (hs : s ∈ semiLocalIntegralSet K L v) (w' : v.Extension (𝓞 L)) :
-    coordGL K L v w' s ∈ localIntegralSet L w'.1 :=
-  (mem_semiLocalIntegralSet_iff_coordGL K L v s).1 hs w'
-
-theorem mul_mem_integralAway_iff (w : v.Extension (𝓞 L)) {s : GL (Fin 2) (L ⊗[K] v.adicCompletion K)}
-    (hs : s ∈ semiLocalIntegralSet K L v) (x : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
-    s * x ∈ integralAway K L v w ↔ x ∈ integralAway K L v w := by
-  have hsub : ∀ w' : v.Extension (𝓞 L), coordGL K L v w' s ∈ Uint L w'.1 := fun w' =>
-    (mem_Uint_iff _).2 (coordGL_mem_localIntegralSet_of_mem K L v hs w')
-  constructor
-  · intro h w' hw'
-    have h1 := h w' hw'
-    rw [map_mul, ← mem_Uint_iff] at h1
-    have h2 : (coordGL K L v w' s)⁻¹ * (coordGL K L v w' s * coordGL K L v w' x) ∈ Uint L w'.1 :=
-      mul_mem (inv_mem (hsub w')) h1
-    rw [inv_mul_cancel_left] at h2
-    exact (mem_Uint_iff _).1 h2
-  · intro h w' hw'
-    rw [map_mul, ← mem_Uint_iff]
-    exact mul_mem (hsub w') ((mem_Uint_iff _).2 (h w' hw'))
-
 end SemiLocal
 
 end P2mWalkCountDictionary
@@ -197,8 +175,6 @@ noncomputable def Ψ : (L ⊗[K] v.adicCompletion K)ˣ ≃* (Π w : v.Extension 
 theorem semiLocalUnitComponent_eq (w : v.Extension (𝓞 L)) (ζ : (L ⊗[K] v.adicCompletion K)ˣ) :
     TwistedUnipotentTerm.semiLocalUnitComponent K L v w ζ = Ψ K L v ζ w :=
   Units.ext rfl
-
-theorem e₁_eq_E (x : L ⊗[K] v.adicCompletion K) : e₁ K L v x = E K L v x := rfl
 
 section Local
 

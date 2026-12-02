@@ -24,10 +24,6 @@ attribute [local instance] Algebra.TensorProduct.rightAlgebra
 
 variable {R S A : Type*} [CommRing R] [CommRing S] [CommRing A] [Algebra R S] [Algebra R A]
 
-theorem algebraMap_eq_includeRight :
-    algebraMap A (S ⊗[R] A) = (Algebra.TensorProduct.includeRight (R := R) (A := S) (B := A)).toRingHom :=
-  rfl
-
 theorem forall_exists_smul_eq_zero_of_isUnramifiedAt (𝔮 : Ideal A) [𝔮.IsPrime]
     [Algebra.IsUnramifiedAt R 𝔮] : ∀ ω : Ω[A⁄R], ∃ r ∉ 𝔮, r • ω = 0 := by
   have h : (⟨𝔮, inferInstance⟩ : PrimeSpectrum A) ∈ Algebra.unramifiedLocus R A := ‹Algebra.IsUnramifiedAt R 𝔮›

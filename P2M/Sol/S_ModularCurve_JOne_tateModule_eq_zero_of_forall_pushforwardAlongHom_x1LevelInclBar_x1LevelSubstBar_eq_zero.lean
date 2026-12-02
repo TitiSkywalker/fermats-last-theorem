@@ -74,9 +74,6 @@ noncomputable def tmap (f : A →+ B) : TateModule p A →ₗ[ℤ_[p]] TateModul
 @[scoped simp] theorem tmap_apply (f : A →+ B) (x : TateModule p A) (n : ℕ) :
     ((tmap p f x : TateModule p B) : ℕ → B) n = f ((x : ℕ → A) n) := rfl
 
-theorem tmap_comp (g : B →+ C) (f : A →+ B) : tmap p (g.comp f) = tmap p g ∘ₗ tmap p f :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
 theorem eq_zero_of_natCast_p_smul_eq_zero (x : TateModule p A) (h : (p : ℤ_[p]) • x = 0) : x = 0 := by
   refine Subtype.ext (funext fun n => ?_)
   have hn := congrArg (fun y : TateModule p A => (y : ℕ → A) (n + 1)) h

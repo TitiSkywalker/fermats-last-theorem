@@ -82,40 +82,6 @@ theorem algebraMap_mem_pow_ramificationIdx_mul (Q : Ideal B) (hQ : Q.IsPrime) (h
 
 end transport
 
-theorem exists_valuation_eq_zpow (P : ValuationSubring (AlgebraicClosure ℚ))
-    (M : Type) [Field M] [NumberField M] [Algebra M (AlgebraicClosure ℚ)]
-    (Q : Ideal (𝓞 M)) [hQm : Q.IsMaximal] (hQ0 : Q ≠ ⊥)
-    (hQle : ∀ x : 𝓞 M, P.valuation (algebraMap M (AlgebraicClosure ℚ) x) ≤ 1)
-    (hQlt : ∀ x : 𝓞 M, x ∈ Q ↔ P.valuation (algebraMap M (AlgebraicClosure ℚ) x) < 1)
-    (π : 𝓞 M) (hπ : π ∈ Q) (hπ2 : π ∉ Q ^ 2) (z : M) (hz : z ≠ 0) :
-    ∃ k : ℤ, P.valuation (algebraMap M (AlgebraicClosure ℚ) z) = P.valuation (algebraMap M (AlgebraicClosure ℚ) π) ^ k := by
-
-  obtain ⟨⟨a, b'⟩, hab⟩ := IsLocalization.surj (nonZeroDivisors (𝓞 M)) (S := M) z
-  set b : 𝓞 M := (b' : 𝓞 M) with hbdef
-  have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero b'.2
-  have hbM0 : algebraMap (𝓞 M) M b ≠ 0 := fun h => hb0 ((IsFractionRing.injective (𝓞 M) M) (by rw [h, map_zero]))
-  have ha0 : a ≠ 0 := by
-    rintro rfl
-    apply hz
-    have : z * algebraMap (𝓞 M) M b = 0 := by simpa using hab
-    exact (mul_eq_zero.mp this).resolve_right hbM0
-  obtain ⟨na, hna, hna'⟩ := exists_mem_pow_not_mem_pow_succ hQm.isPrime hQ0 ha0
-  obtain ⟨nb, hnb, hnb'⟩ := exists_mem_pow_not_mem_pow_succ hQm.isPrime hQ0 hb0
-  have hva := ValuationSubring.valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ P M Q hQle hQlt π hπ hπ2 na a hna hna'
-  have hvb := ValuationSubring.valuation_eq_valuation_pow_of_mem_pow_of_not_mem_pow_succ P M Q hQle hQlt π hπ hπ2 nb b hnb hnb'
-  have hπv0 : P.valuation (algebraMap M (AlgebraicClosure ℚ) π) ≠ 0 := by
-    rw [Valuation.ne_zero_iff, map_ne_zero_iff _ (algebraMap M (AlgebraicClosure ℚ)).injective]
-    intro h
-    apply hπ2
-    have : π = 0 := by exact_mod_cast h
-    simp [this]
-  refine ⟨(na : ℤ) - (nb : ℤ), ?_⟩
-  have hz' : algebraMap M (AlgebraicClosure ℚ) z =
-      algebraMap M (AlgebraicClosure ℚ) a / algebraMap M (AlgebraicClosure ℚ) b := by
-    rw [eq_div_iff ((map_ne_zero_iff _ (algebraMap M (AlgebraicClosure ℚ)).injective).mpr hbM0), ← map_mul]
-    congr 1
-  rw [hz', map_div₀, hva, hvb, zpow_sub₀ hπv0, zpow_natCast, zpow_natCast]
-
 section mainproof
 
 set_option maxHeartbeats 6400000 in

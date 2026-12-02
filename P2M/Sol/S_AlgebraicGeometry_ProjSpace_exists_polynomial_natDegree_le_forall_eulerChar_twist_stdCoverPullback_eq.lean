@@ -45,8 +45,6 @@ variable {F G : OModulePresheaf π} (η : NatFamily F G) (K : V.OrderedAffineCov
 def appₗ (U : V.Opens) : F.obj U →ₗ[R] G.obj U :=
   { toFun := η.app U, map_add' := map_add (η.app U), map_smul' := η.smul U }
 
-theorem appₗ_apply (U : V.Opens) (x : F.obj U) : appₗ η U x = η.app U x := rfl
-
 def cochainMap (i : ℕ) : F.cochain K i →ₗ[R] G.cochain K i :=
   LinearMap.pi fun s => (appₗ η (K.inter s)).comp (LinearMap.proj s)
 

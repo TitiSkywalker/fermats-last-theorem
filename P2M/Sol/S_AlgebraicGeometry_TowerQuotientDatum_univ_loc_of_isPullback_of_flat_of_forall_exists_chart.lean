@@ -24,11 +24,6 @@ theorem hom_Spec_ext (S : Scheme.{0}) (B : CommRingCat.{0}) (f g : S ⟶ Spec B)
     (h : (Scheme.ΓSpecIso B).inv ≫ f.appTop = (Scheme.ΓSpecIso B).inv ≫ g.appTop) : f = g :=
   ext_of_isAffine ((cancel_epi (Scheme.ΓSpecIso B).inv).mp h)
 
-theorem eq_homSpecOf (S : Scheme.{0}) (B : CommRingCat.{0}) (f : S ⟶ Spec B) :
-    f = homSpecOf S B ((Scheme.ΓSpecIso B).inv ≫ f.appTop) := by
-  apply ext_of_isAffine
-  rw [homSpecOf_appTop, Iso.hom_inv_id_assoc]
-
 noncomputable def secOf {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (w : (↑V : Scheme.{0}) ⟶ Spec B) :
     B →+* Γ(Z, V) :=
   ((Scheme.ΓSpecIso B).inv ≫ w.appTop ≫ V.topIso.hom).hom
@@ -54,16 +49,6 @@ theorem secOf_homSpecOf {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (χ
     secOf V B (homSpecOf (↑V) B (CommRingCat.ofHom χ ≫ V.topIso.inv)) b = χ b := by
   simp only [secOf, homSpecOf_appTop, Category.assoc, Iso.inv_hom_id_assoc, Iso.inv_hom_id, Category.comp_id,
     CommRingCat.hom_ofHom]
-
-theorem secOf_comp_SpecMap {Z : Scheme.{0}} (V : Z.Opens) (B B' : CommRingCat.{0}) (w : (↑V : Scheme.{0}) ⟶ Spec B')
-    (ψ : B ⟶ B') (b : B) : secOf V B (w ≫ Spec.map ψ) b = secOf V B' w (ψ b) := by
-  simp only [secOf, Scheme.Hom.comp_appTop, CommRingCat.hom_comp, RingHom.comp_apply]
-  congr 2
-  have h1 := congrArg (fun φ => φ.hom ((Scheme.ΓSpecIso B).inv b)) (Scheme.ΓSpecIso_naturality ψ)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at h1
-  rw [Iso.inv_hom_id_apply (Scheme.ΓSpecIso B)] at h1
-  rw [← h1]
-  exact (Iso.hom_inv_id_apply (Scheme.ΓSpecIso B') _).symm
 
 section Chart
 

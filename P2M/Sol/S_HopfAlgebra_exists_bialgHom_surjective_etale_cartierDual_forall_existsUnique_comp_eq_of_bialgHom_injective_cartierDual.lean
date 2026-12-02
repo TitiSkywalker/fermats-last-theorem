@@ -139,8 +139,6 @@ noncomputable def bialgEquiv : letI := bialgebra e; Q ≃ₐc[R] D :=
       rw [comulAlgHom_eq_sum e q repr, map_sum]
       simp only [Algebra.TensorProduct.map_tmul, AlgEquiv.coe_algHom, e.apply_symm_apply, repr.eq])
 
-theorem bialgEquiv_apply (q : Q) : (letI := bialgebra e; bialgEquiv e q) = e q := rfl
-
 end HopfTransfer
 
 namespace HopfTransfer

@@ -86,22 +86,6 @@ theorem exists_mul_eq_of_closure_range_eq_top {B E : Type*} [CommRing B] [Field 
     rw [← hyz, hb, div_zero, zero_mul, map_zero]
   · exact ⟨a, b, hb, by rw [← hyz, div_mul_cancel₀ _ hb]⟩
 
-theorem map_eq_self_of_forall_classify_eq {A : Type} [CommRing A] {Dm : LevelModuliDatum.{0} A}
-    (P : LevelModuliPackageAbs A Dm) {T : Type} [CommRing T] [Algebra A T] (y : Dm.Pt T) (φ : T →ₐ[A] T)
-    (h : ∀ b : P.B₀, φ (P.classify y b) = P.classify y b) : Dm.map φ y = y := by
-  have h2 : φ.comp (P.classify y) = P.classify y := AlgHom.ext h
-  conv_lhs => rw [← P.map_classify y]
-  rw [← Dm.map_comp, h2, P.map_classify]
-
-theorem exists_classify_eq_of_natural {A : Type} [CommRing A] {Dm : LevelModuliDatum.{0} A}
-    (P : LevelModuliPackageAbs A Dm)
-    (Φ : ∀ (T : Type) [CommRing T] [Algebra A T], Dm.Pt T → T)
-    (hΦ : ∀ (T T' : Type) [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T') (y : Dm.Pt T),
-      Φ T' (Dm.map f y) = f (Φ T y)) :
-    ∃ b : P.B₀, ∀ (T : Type) [CommRing T] [Algebra A T] (y : Dm.Pt T), P.classify y b = Φ T y := by
-  refine ⟨Φ P.B₀ P.univ, fun T _ _ y => ?_⟩
-  rw [← hΦ, P.map_classify]
-
 end ModularCurve.DensityAssemblyPinned
 
 open ModularCurve.DensityAssemblyPinned in

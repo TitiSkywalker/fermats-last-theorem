@@ -39,8 +39,6 @@ variable {O : Type} [CommRing O] [Algebra O (AlgebraicClosure ℚ)]
 
 def toP : O →+* P := (algebraMap O (AlgebraicClosure ℚ)).codRestrict P.toSubring hOP
 
-theorem coe_toP (x : O) : ((toP P hOP x : P) : AlgebraicClosure ℚ) = algebraMap O (AlgebraicClosure ℚ) x := rfl
-
 abbrev algebraOP : Algebra O P := (toP P hOP).toAlgebra
 
 theorem isScalarTower : letI := algebraOP P hOP; IsScalarTower O P (AlgebraicClosure ℚ) :=
@@ -82,10 +80,6 @@ def ptP (f : A →ₐ[O] AlgebraicClosure ℚ) : letI := algebraOP P hOP; A →�
     map_zero' := Subtype.ext (map_zero f)
     map_add' := fun a b => Subtype.ext (map_add f a b)
     commutes' := fun r => Subtype.ext (f.commutes r) }
-
-theorem coe_ptP_apply (f : A →ₐ[O] AlgebraicClosure ℚ) (a : A) :
-    letI := algebraOP P hOP; ((ptP hOP f a : P) : AlgebraicClosure ℚ) = f a := by
-  rfl
 
 def bcPt (f : A →ₐ[O] AlgebraicClosure ℚ) : letI := algebraOP P hOP; P ⊗[O] A →ₐ[P] P :=
   letI := algebraOP P hOP

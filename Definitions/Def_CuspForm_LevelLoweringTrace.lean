@@ -36,10 +36,6 @@ def traceLin [NeZero M] (W : AtkinLehnerDatum M q) (hq : q.Prime) :
     (f : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
     ⇑(traceLin W hq f) = ⇑f + heckeU 2 q (alSlash W 2 ⇑f) := rfl
 
-theorem traceLin_apply_apply [NeZero M] (W : AtkinLehnerDatum M q) (hq : q.Prime)
-    (f : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (τ : UpperHalfPlane) :
-    traceLin W hq f τ = f τ + heckeU 2 q (alSlash W 2 ⇑f) τ := rfl
-
 end CuspForm
 
 end

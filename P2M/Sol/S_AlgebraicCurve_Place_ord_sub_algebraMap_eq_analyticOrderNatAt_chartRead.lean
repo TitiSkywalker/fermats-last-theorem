@@ -63,21 +63,6 @@ theorem ord_neg_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubr
   rw [show ((⟨f⁻¹, hinv⟩ : v.toValuationSubring) : F) = f⁻¹ from rfl, v.ord_inv] at this
   omega
 
-theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  by_contra hf
-  exact absurd (ord_neg_of_not_mem v hf) (not_lt.2 h)
-
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) :
-    0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  by_cases hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)
-  · have := v.ord_coe_unit hu.unit
-    rw [IsUnit.unit_spec] at this
-    exact le_of_eq this.symm
-  · exact (ord_pos_of_not_isUnit v (fun h0 => hf0 (by simpa using congrArg Subtype.val h0)) hu).le
-
 theorem finite_setOf_not_mem [HasPrincipalDivisors K F] (f : F) :
     {w : Place K F | f ∉ w.toValuationSubring}.Finite := by
   by_cases hf0 : f = 0

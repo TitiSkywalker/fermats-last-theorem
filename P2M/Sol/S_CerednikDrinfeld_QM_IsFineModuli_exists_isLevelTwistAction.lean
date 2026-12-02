@@ -119,12 +119,6 @@ theorem coe_lift (hΛ : IsOrder Λ) (m : ℕ) (q : Qring hΛ m) : ((lift hΛ m q
 noncomputable def chi (hΛ : IsOrder Λ) (m : ℕ) (g : G hΛ m) : ↥Λ :=
   ⟨(lift hΛ m (g : Qring hΛ m) : ℍ[ℚ, a, b]), (lift hΛ m (g : Qring hΛ m)).2⟩
 
-theorem coe_chi (hΛ : IsOrder Λ) (m : ℕ) (g : G hΛ m) :
-    (chi hΛ m g : ℍ[ℚ, a, b]) = (lift hΛ m (g : Qring hΛ m) : ℍ[ℚ, a, b]) := rfl
-
-theorem chi_eq_lift (hΛ : IsOrder Λ) (m : ℕ) (g : G hΛ m) :
-    (⟨(chi hΛ m g : ℍ[ℚ, a, b]), (chi hΛ m g).2⟩ : ↥(orderSubring hΛ)) = lift hΛ m (g : Qring hΛ m) := rfl
-
 theorem label_one (hΛ : IsOrder Λ) (m : ℕ) : Cong Λ m (chi hΛ m 1 : ℍ[ℚ, a, b]) 1 := by
   have h : ((lift hΛ m ((1 : G hΛ m) : Qring hΛ m) : ↥(orderSubring hΛ)) : Qring hΛ m) =
       ((1 : ↥(orderSubring hΛ)) : Qring hΛ m) := by
@@ -268,13 +262,6 @@ theorem IsUnitMod.mul (hΛ : IsOrder Λ) {m : ℕ} {c c' : ↥Λ} (hc : IsUnitMo
     rw [Submodule.coe_mk, this]
     exact h1.trans hdc'
 
-theorem IsUnitMod.of_cong {m : ℕ} {c c' : ↥Λ} (hΛ : IsOrder Λ) (hc : IsUnitMod Λ m c)
-    (h : Cong Λ m (c : ℍ[ℚ, a, b]) (c' : ℍ[ℚ, a, b])) : IsUnitMod Λ m c' := by
-  obtain ⟨d, hcd, hdc⟩ := hc
-  refine ⟨d, ?_, ?_⟩
-  · exact (Cong.mul hΛ c'.2 d.2 h (Cong.refl m _)).symm.trans hcd
-  · exact (Cong.mul hΛ d.2 c.2 (Cong.refl m _) h).symm.trans hdc
-
 theorem isUnitMod_chi (hΛ : IsOrder Λ) (m : ℕ) (g : G hΛ m) : IsUnitMod Λ m (chi hΛ m g) := by
   refine ⟨chi hΛ m g⁻¹, ?_, ?_⟩
   · have := (label_mul hΛ m g g⁻¹).symm
@@ -300,12 +287,6 @@ theorem twist_P (c : ↥Λ) (hc : IsUnitMod Λ m c) (u : FakeEllipticCurve.WithF
   (Classical.choose_spec
     (CerednikDrinfeld.QM.FakeEllipticCurve.FullLevel.exists_eq_pushPt_act_and_isTwist_of_mul_sub_one_eq_smul
       hΛ u.1 u.2 c hc.choose hc.choose_spec.1 hc.choose_spec.2)).1
-
-theorem isTwist_twist (c : ↥Λ) (hc : IsUnitMod Λ m c) (u : FakeEllipticCurve.WithFullLevel Λ N m S) :
-    FakeEllipticCurve.WithFullLevel.IsTwist c u (twist hΛ c hc u) :=
-  (Classical.choose_spec
-    (CerednikDrinfeld.QM.FakeEllipticCurve.FullLevel.exists_eq_pushPt_act_and_isTwist_of_mul_sub_one_eq_smul
-      hΛ u.1 u.2 c hc.choose hc.choose_spec.1 hc.choose_spec.2)).2
 
 theorem iso_of_P_eq (E : FakeEllipticCurve Λ N S) (P P' : E.FullLevel m) (h : P.P = P'.P) :
     FakeEllipticCurve.WithFullLevel.Iso (⟨E, P⟩ : FakeEllipticCurve.WithFullLevel Λ N m S) ⟨E, P'⟩ := by

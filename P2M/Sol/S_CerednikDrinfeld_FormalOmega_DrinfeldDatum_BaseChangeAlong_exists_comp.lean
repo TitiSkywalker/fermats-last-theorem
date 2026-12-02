@@ -16,9 +16,6 @@ variable {𝒪 : Type} [CommRing 𝒪] {K : Type} [Field K] [Algebra 𝒪 K] {π
     {B : Type} [CommRing B] [Algebra 𝒪 B] {B' : Type} [CommRing B'] [Algebra 𝒪 B']
     {B'' : Type} [CommRing B''] [Algebra 𝒪 B'']
 
-theorem pointUnder_comp (g : B →ₐ[𝒪] B') (h : B' →ₐ[𝒪] B'') (x'' : PrimeSpectrum B'') :
-    pointUnder (h.comp g) x'' = pointUnder g (pointUnder h x'') := rfl
-
 def compSL (g : B →ₐ[𝒪] B') (h : B' →ₐ[𝒪] B'')
     {M : Type} [AddCommGroup M] [Module B M] {M' : Type} [AddCommGroup M'] [Module B' M']
     {M'' : Type} [AddCommGroup M''] [Module B'' M'']

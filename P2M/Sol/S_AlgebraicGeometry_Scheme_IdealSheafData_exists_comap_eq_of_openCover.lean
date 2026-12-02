@@ -245,12 +245,6 @@ section L3
 
 omit 𝒰 in
 
-lemma presheaf_map_eq {U V : X.Opens} (i j : Opposite.op U ⟶ Opposite.op V) :
-    X.presheaf.map i = X.presheaf.map j := by
-  rw [Subsingleton.elim i j]
-
-omit 𝒰 in
-
 lemma presheaf_map_map_apply {A B C : (X.Opens)ᵒᵖ} (i : A ⟶ B) (j : B ⟶ C) (k : A ⟶ C)
     (x : X.presheaf.obj A) :
     X.presheaf.map j (X.presheaf.map i x) = X.presheaf.map k x := by

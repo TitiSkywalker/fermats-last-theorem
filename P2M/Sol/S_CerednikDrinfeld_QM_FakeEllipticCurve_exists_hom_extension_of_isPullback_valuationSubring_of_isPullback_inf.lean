@@ -26,9 +26,6 @@ def jOf (O : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem jOf_coe (O : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (x : ↥(O.toSubring ⊓ K.toSubring)) : ((jOf O K x : ↥K) : AlgebraicClosure ℚ) = (x : AlgebraicClosure ℚ) := rfl
-
 def iOf (O : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ (AlgebraicClosure ℚ)) :
     ↥(O.toSubring ⊓ K.toSubring) →+* ↥O where
   toFun x := ⟨(x : AlgebraicClosure ℚ), (Subring.mem_inf.mp x.2).1⟩
@@ -36,9 +33,6 @@ def iOf (O : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ
   map_mul' _ _ := rfl
   map_zero' := rfl
   map_add' _ _ := rfl
-
-theorem iOf_coe (O : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (x : ↥(O.toSubring ⊓ K.toSubring)) : ((iOf O K x : ↥O) : AlgebraicClosure ℚ) = (x : AlgebraicClosure ℚ) := rfl
 
 end E1Asm
 

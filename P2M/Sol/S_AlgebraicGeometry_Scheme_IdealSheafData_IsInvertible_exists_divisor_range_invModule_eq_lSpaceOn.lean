@@ -69,19 +69,10 @@ theorem rO_self {V : X.Opens} (h : V ≤ V) (g : Γ(X, V)) : rO h g = g := by
 theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
     rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
 
-theorem rM_add {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
-    rM M h (y + y') = rM M h y + rM M h y' := map_add _ _ _
-
 theorem rM_zero {V W : X.Opens} (h : V ≤ W) : rM M h (0 : Γ(M, W)) = 0 := map_zero _
-
-theorem rM_sub {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
-    rM M h (y - y') = rM M h y - rM M h y' := map_sub _ _ _
 
 omit M in
 theorem rO_one {V W : X.Opens} (h : V ≤ W) : rO h (1 : Γ(X, W)) = 1 := map_one _
-
-omit M in
-theorem rO_mul {V W : X.Opens} (h : V ≤ W) (a b : Γ(X, W)) : rO h (a * b) = rO h a * rO h b := map_mul _ _ _
 
 omit M in
 theorem rO_zero {V W : X.Opens} (h : V ≤ W) : rO h (0 : Γ(X, W)) = 0 := map_zero _
@@ -111,12 +102,6 @@ theorem eApp_eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eApp M
   rw [← Hom.comp_app, e.inv_hom_id, Hom.id_app]; rfl
 
 theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_zero
-
-theorem eApp_add (W : X.Opens) (m m' : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    eApp M V e W (m + m') = eApp M V e W m + eApp M V e W m' := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_add m m'
-
-theorem eApp_injective (W : X.Opens) : Function.Injective (eApp M V e W) :=
-  Function.LeftInverse.injective (eInv_eApp M V e W)
 
 theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
     (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
@@ -179,12 +164,6 @@ theorem ψ_zero {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV 0 = 0 := by
   show rO (le_hat V hWV) (eApp M V e W ((M.presheaf.map _) 0)) = 0
   rw [map_zero, eApp_zero]; exact map_zero _
 
-theorem ψ_add {W : X.Opens} (hWV : W ≤ V) (m m' : Γ(M, W)) :
-    ψ M V e hWV (m + m') = ψ M V e hWV m + ψ M V e hWV m' := by
-  simp only [ψ]
-  rw [rM_add, eApp_add]
-  exact map_add _ _ _
-
 theorem ψ_smul {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) (m : Γ(M, W)) :
     ψ M V e hWV (a • m) = a * ψ M V e hWV m := by
   simp only [ψ]
@@ -223,13 +202,6 @@ section Integral
 variable [IsIntegral X]
 
 omit M in
-theorem nonempty_inf (U W : X.Opens) [hU : Nonempty U] [hW : Nonempty W] : Nonempty (U ⊓ W : X.Opens) := by
-  obtain ⟨⟨u, hu⟩⟩ := hU
-  obtain ⟨⟨w, hw⟩⟩ := hW
-  obtain ⟨z, hz⟩ := nonempty_preirreducible_inter U.isOpen W.isOpen ⟨u, hu⟩ ⟨w, hw⟩
-  exact ⟨⟨z, hz⟩⟩
-
-omit M in
 
 noncomputable abbrev alg (U : X.Opens) [Nonempty U] (a : Γ(X, U)) : X.functionField :=
   (X.germToFunctionField U).hom a
@@ -251,15 +223,6 @@ theorem rO_injective {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) :
   intro a b hab
   apply alg_injective U
   rw [← alg_rO h, ← alg_rO h, hab]
-
-omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : alg U (1 : Γ(X, U)) = 1 := map_one _
-
-omit M in
-theorem alg_zero (U : X.Opens) [Nonempty U] : alg U (0 : Γ(X, U)) = 0 := map_zero _
-
-omit M in
-theorem alg_add (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a + b) = alg U a + alg U b := map_add _ _ _
 
 omit M in
 theorem alg_mul (U : X.Opens) [Nonempty U] (a b : Γ(X, U)) : alg U (a * b) = alg U a * alg U b := map_mul _ _ _
@@ -304,13 +267,6 @@ theorem isGeneratorAt_frame (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModule
     (y : X) : IsGeneratorAt M V (frame M V e) y :=
   fun _ h _ m => ⟨ψ M V e h m, eq_smul_frame M V e h m⟩
 
-omit x [IsIntegral X] in
-theorem isGeneratorAt_rM {U W : X.Opens} (h : W ≤ U) (s : Γ(M, U)) (y : X) (hs : IsGeneratorAt M U s y) :
-    IsGeneratorAt M W (rM M h s) y := by
-  intro W' h' hyW' m
-  obtain ⟨a, ha⟩ := hs W' (h'.trans h) hyW' m
-  exact ⟨a, by rw [rM_rM]; exact ha⟩
-
 end Places
 
 end AlgebraicGeometry.Scheme.Modules.RatSec
@@ -328,92 +284,9 @@ p2m_open "CategoryTheory.MonoidalCategory AlgebraicGeometry.Scheme.Modules~restr
 
 variable {X : Scheme.{u}} (I : X.IdealSheafData)
 
-noncomputable def fn (U : X.Opens) (m : Γ(I.module, U)) : Γ(X, U) :=
-  ofUnitSection U (I.moduleι.app U m)
-
-theorem fn_add (U : X.Opens) (m m' : Γ(I.module, U)) : fn I U (m + m') = fn I U m + fn I U m' := by
-  simp only [fn, map_add]; rfl
-
-theorem fn_zero (U : X.Opens) : fn I U (0 : Γ(I.module, U)) = 0 := by
-  simp only [fn, map_zero]; rfl
-
-theorem fn_sub (U : X.Opens) (m m' : Γ(I.module, U)) : fn I U (m - m') = fn I U m - fn I U m' := by
-  simp only [fn, map_sub]; rfl
-
-theorem fn_smul (U : X.Opens) (a : Γ(X, U)) (m : Γ(I.module, U)) : fn I U (a • m) = a * fn I U m := by
-  simp only [fn, Scheme.Modules.Hom.app_smul]; rfl
-
-theorem fn_rM {U W : X.Opens} (h : W ≤ U) (m : Γ(I.module, U)) :
-    fn I W (rM I.module h m) = rO h (fn I U m) := by
-  simp only [fn, rM, rO]
-  have nat := (I.moduleι.mapPresheaf).naturality (homOfLE h).op
-  have hx := congrFun (congrArg (fun f => (ConcreteCategory.hom f : Γ(I.module, U) → Γ(𝟙_ X.Modules, W))) nat) m
-  simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at hx
-
-  rw [hx]
-  rfl
-
-theorem fn_injective_affine (U : X.Opens) (hU : IsAffineOpen U) : Function.Injective (fn I U) := by
-  intro m m' h
-  exact (range_moduleIota_app_and_injective I ⟨U, hU⟩).2 (ofUnitSection_injective U h)
-
-theorem range_fn_affine (U : X.Opens) (hU : IsAffineOpen U) :
-    Set.range (fn I U) = (I.ideal ⟨U, hU⟩ : Set Γ(X, U)) := by
-  have h := (range_moduleIota_app_and_injective I ⟨U, hU⟩).1
-  ext g
-  constructor
-  · rintro ⟨m, rfl⟩
-    have hm : (I.moduleι.app U m : Γ(𝟙_ X.Modules, U)) ∈ Set.range (I.moduleι.app (⟨U, hU⟩ : X.affineOpens)) := ⟨m, rfl⟩
-    rw [h] at hm
-    exact hm
-  · intro hg
-    have hg' : (toUnitSection U g) ∈ Set.range (I.moduleι.app (⟨U, hU⟩ : X.affineOpens)) := by rw [h]; exact hg
-    obtain ⟨m, hm⟩ := hg'
-    refine ⟨m, ?_⟩
-    simp only [fn]
-    rw [hm]
-    rfl
-
-theorem fn_injective (U : X.Opens) : Function.Injective (fn I U) := by
-  intro m m' hmm
-  rw [← sub_eq_zero] at hmm ⊢
-  rw [← fn_sub] at hmm
-  set n := m - m' with hn
-  clear_value n
-  clear hn m m'
-
-  have hloc : ∀ (W : X.Opens) (hW : IsAffineOpen W) (h : W ≤ U), rM I.module h n = 0 := by
-    intro W hW h
-    apply fn_injective_affine I W hW
-    rw [fn_rM, hmm, fn_zero, rO_zero]
-
-  let F : TopCat.Sheaf Ab X := ⟨I.module.presheaf, I.module.isSheaf⟩
-  have hcov : ∀ z : U, ∃ W : X.Opens, IsAffineOpen W ∧ (z : X) ∈ W ∧ W ≤ U := by
-    intro z
-    obtain ⟨W, hWaff, hzW, hWU⟩ := (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) z.2
-    exact ⟨W, hWaff, hzW, hWU⟩
-  choose W hWaff hzW hWU using hcov
-  refine TopCat.Sheaf.eq_of_locally_eq' F W U (fun z => homOfLE (hWU z)) ?_ n 0 ?_
-  · intro y hy
-    exact Opens.mem_iSup.mpr ⟨⟨y, hy⟩, hzW ⟨y, hy⟩⟩
-  · intro z
-    have := hloc (W z) (hWaff z) (hWU z)
-    simp only [rM] at this
-    rw [map_zero]
-    exact this
-
 section Curve
 
 variable {K : Type u} [Field K] (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [SmoothOfRelativeDimension 1 x]
-
-omit x [IsIntegral X] [SmoothOfRelativeDimension 1 x] in
-
-theorem frame_ne_zero (V : X.Opens) [Nonempty V]
-    (e : I.module.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf) : frame I.module V e ≠ 0 := by
-  intro h
-  have h1 := ψ_frame I.module V e
-  rw [h, ψ_zero] at h1
-  exact zero_ne_one h1
 
 theorem adicValuation_alg_eq_of_span_eq (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsClosed ({y} : Set X))
     (v : letI := (baseToFunctionField x).toAlgebra; Place K X.functionField)

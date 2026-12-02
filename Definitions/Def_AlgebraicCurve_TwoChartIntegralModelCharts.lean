@@ -52,8 +52,6 @@ theorem range_fInf : Set.range (fInf R₀ F j).base =
 
 abbrev ιMid : XMid R₀ F j ⟶ X₀ := fFin R₀ F j ≫ ιFin R₀ F j
 
-theorem isOpenImmersion_ιMid : IsOpenImmersion (ιMid R₀ F j) := inferInstance
-
 theorem ιMid_eq' : ιMid R₀ F j = fInf R₀ F j ≫ ιInf R₀ F j := glue_condition R₀ F j
 
 theorem inclFin_j_mul_inclInf_jInv :

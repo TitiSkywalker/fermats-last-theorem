@@ -118,11 +118,6 @@ def CuspConstituentMeets (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ) (N : Id
     (V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) : Prop :=
   ∃ φ ∈ V, φ ≠ 0 ∧ IsIsotypicCuspFormAt F pins ξ N S Ψ φ
 
-def cuspConstituentIsotypicCut (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ) (N : Ideal (𝓞 F))
-    (S : Finset (HeightOneSpectrum (𝓞 F))) (Ψ : HeckeEigensystem F ℂ)
-    (V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) :=
-  V ⊓ isotypicCuspSubmodule F pins ξ N S Ψ
-
 def levelInvariantSubmodule (pins : CarrierPins F) (N : Ideal (𝓞 F)) :
     Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) where
   carrier := {φ | ∀ g : AdelicGL2 (𝓞 F) F, ∀ u ∈ pins.U N, φ (g * u) = φ g}
@@ -137,19 +132,6 @@ theorem isCuspSubrep_bot (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ) :
     fun f _ _ _ φ hφ => by
       rw [(Submodule.mem_bot ℂ).mp hφ]
       exact (Submodule.mem_bot ℂ).mpr (rightConv_zero_left F f)⟩
-
-theorem not_isCuspConstituent_bot (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ) :
-    ¬ IsCuspConstituent F pins ξ ⊥ := fun h => h.2.1 rfl
-
-theorem inf_isotypicCuspSubmodule_ne_bot_of_cuspConstituentMeets {pins : CarrierPins F} {ξ : pins.Z →* ℂˣ}
-    {N : Ideal (𝓞 F)} {S : Finset (HeightOneSpectrum (𝓞 F))} {Ψ : HeckeEigensystem F ℂ}
-    {V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)} (h : CuspConstituentMeets F pins ξ N S Ψ V) :
-    V ⊓ isotypicCuspSubmodule F pins ξ N S Ψ ≠ ⊥ := by
-  obtain ⟨φ, hφV, hφ0, hφ⟩ := h
-  intro hbot
-  have : φ ∈ V ⊓ isotypicCuspSubmodule F pins ξ N S Ψ := ⟨hφV, hφ.mem_isotypicCuspSubmodule⟩
-  rw [hbot, Submodule.mem_bot] at this
-  exact hφ0 this
 
 end CuspidalConstituent
 

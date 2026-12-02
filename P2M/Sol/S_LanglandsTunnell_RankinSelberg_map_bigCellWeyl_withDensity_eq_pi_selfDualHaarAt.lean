@@ -33,21 +33,6 @@ theorem continuous_modulus : Continuous fun x : F => modulus x := by
   have : (fun x : F => modulus x) = fun x : F => ‖x‖₊ := funext (modulus_eq_nnnorm p)
   rw [this]; exact continuous_nnnorm
 
-theorem modulus_units_ne_zero (u : Fˣ) : modulus (u : F) ≠ 0 := modulus_ne_zero u.ne_zero
-
-theorem modulusE_units_ne_zero (u : Fˣ) : (modulus (u : F) : ℝ≥0∞) ≠ 0 :=
-  ENNReal.coe_ne_zero.mpr (modulus_units_ne_zero p u)
-
-theorem modulusE_units_ne_top (u : Fˣ) : (modulus (u : F) : ℝ≥0∞) ≠ ⊤ := ENNReal.coe_ne_top
-
-theorem modulus_units_inv (u : Fˣ) : modulus (((u⁻¹ : Fˣ)) : F) = (modulus (u : F))⁻¹ := by
-  have h : modulus (((u⁻¹ : Fˣ)) : F) * modulus (u : F) = 1 := by
-    rw [← modulus_mul, Units.inv_mul, modulus_one]
-  exact eq_inv_of_mul_eq_one_left h
-
-theorem modulusE_units_inv (u : Fˣ) : (modulus (((u⁻¹ : Fˣ)) : F) : ℝ≥0∞) = (modulus (u : F) : ℝ≥0∞)⁻¹ := by
-  rw [modulus_units_inv, ENNReal.coe_inv (modulus_units_ne_zero p u)]
-
 theorem borelSpace_units {G₀ : Type*} [GroupWithZero G₀] [TopologicalSpace G₀] [ContinuousInv₀ G₀]
     [MeasurableSpace G₀] [BorelSpace G₀] : BorelSpace G₀ˣ := by
   refine ⟨?_⟩
@@ -80,12 +65,6 @@ theorem map_mul_left_eq_smul (ν : Measure F) [ν.IsAddHaarMeasure] (u : Fˣ) :
   rw [show ((u⁻¹ : Fˣ) • s : Set F) = ((u⁻¹ : Fˣ) : F) • s from rfl] at h
   rw [← h, map_inv, modulus_coe_units, ENNReal.coe_inv (distribHaarChar_pos).ne']
 
-theorem lintegral_comp_mul_units (ν : Measure F) [ν.IsAddHaarMeasure] (a : Fˣ) (H : F → ℝ≥0∞) (hH : Measurable H) :
-    ∫⁻ z, H (z * (a : F)) ∂ν = ((modulus (a : F) : ℝ≥0∞))⁻¹ * ∫⁻ t, H t ∂ν := by
-  have h1 : (fun z : F => H (z * (a : F))) = fun z => H ((a : F) * z) := by
-    funext z; rw [mul_comm]
-  rw [h1, ← lintegral_map hH (measurable_const_mul _), map_mul_left_eq_smul p ν a, lintegral_smul_measure, smul_eq_mul]
-
 theorem lintegral_units_eq (ν : Measure F) (G : F → ℝ≥0∞) (hG : Measurable G) :
     ∫⁻ b, G ((b : Fˣ) : F) ∂(Measure.comap Units.val (mulMeasure ν)) =
       ∫⁻ t, ({0}ᶜ : Set F).indicator (fun t => ((modulus t : ℝ≥0∞))⁻¹ * G t) t ∂ν := by
@@ -117,9 +96,6 @@ theorem lintegral_units_eq (ν : Measure F) (G : F → ℝ≥0∞) (hG : Measura
         · exact ((continuous_modulus p).measurable.coe_nnreal_ennreal).inv
     _ = ∫⁻ t, ({0}ᶜ : Set F).indicator (fun t => ((modulus t : ℝ≥0∞))⁻¹ * G t) t ∂ν := by
         rw [← lintegral_indicator hmeas0]
-
-theorem lintegral_comp_add_left (ν : Measure F) [ν.IsAddHaarMeasure] (c : F) (H : F → ℝ≥0∞) :
-    ∫⁻ t, H (c + t) ∂ν = ∫⁻ t, H t ∂ν := lintegral_add_left_eq_self _ c
 
 theorem norm_eq_zpow_of_valued {x : F} {k : ℤ} (hx : Valued.v x = WithZero.exp k) :
     ‖x‖ = (Ideal.absNorm p.asIdeal : ℝ) ^ k := by
@@ -181,10 +157,6 @@ theorem lintegral_pi_fin_two {α : Type*} [MeasurableSpace α] (μ : Measure α)
   refine lintegral_congr fun x => lintegral_congr fun y => ?_
   rfl
 
-theorem measurable_vecCons2 {α : Type*} [MeasurableSpace α] :
-    Measurable fun q : α × α => (![q.1, q.2] : Fin 2 → α) :=
-  measurable_pi_iff.mpr fun i => by fin_cases i <;> simp <;> fun_prop
-
 end PiPi
 
 section Key
@@ -195,12 +167,6 @@ theorem measurable_modulusE : Measurable fun x : F => (modulus x : ℝ≥0∞) :
   (continuous_modulus p).measurable.coe_nnreal_ennreal
 
 def M4 (t y u s : F) : Mat := ![![t, y], ![u, s]]
-
-theorem M4_eq (t y u s : F) : (M4 p t y u s : Mat) = (!![t, y; u, s] : Matrix (Fin 2) (Fin 2) F) := rfl
-
-theorem measurable_M4 : Measurable fun q : F × F × F × F => M4 p q.1 q.2.1 q.2.2.1 q.2.2.2 := by
-  refine measurable_pi_iff.mpr fun i => measurable_pi_iff.mpr fun j => ?_
-  fin_cases i <;> fin_cases j <;> simp [M4] <;> fun_prop
 
 theorem lintegral_comp_mul_units_left (ν : Measure F) [ν.IsAddHaarMeasure] (a : Fˣ) (H : F → ℝ≥0∞) (hH : Measurable H) :
     ∫⁻ z, H ((a : F) * z) ∂ν = ((modulus (a : F) : ℝ≥0∞))⁻¹ * ∫⁻ t, H t ∂ν := by
@@ -232,19 +198,11 @@ def mE (t : F) : ℝ≥0∞ := (modulus t : ℝ≥0∞)
 theorem measurable_mE : Measurable (mE p) := measurable_modulusE p
 theorem mE_ne_zero {t : F} (ht : t ≠ 0) : mE p t ≠ 0 := ENNReal.coe_ne_zero.mpr (modulus_ne_zero ht)
 theorem mE_ne_top (t : F) : mE p t ≠ ⊤ := ENNReal.coe_ne_top
-theorem mE_mul (s t : F) : mE p (s * t) = mE p s * mE p t := by simp only [mE, modulus_mul, ENNReal.coe_mul]
-theorem mE_units_inv (u : Fˣ) : mE p (((u⁻¹ : Fˣ)) : F) = (mE p (u : F))⁻¹ := modulusE_units_inv p u
-theorem mE_inv (a : Fˣ) : mE p (((a : F))⁻¹) = (mE p (a : F))⁻¹ := by
-  rw [← Units.val_inv_eq_inv_val]; exact mE_units_inv p a
-
 theorem measurable_M4_of {α : Type*} [MeasurableSpace α] {t y u s : α → F}
     (ht : Measurable t) (hy : Measurable y) (hu : Measurable u) (hs : Measurable s) :
     Measurable fun v => M4 p (t v) (y v) (u v) (s v) := by
   refine measurable_pi_iff.mpr fun i => measurable_pi_iff.mpr fun j => ?_
   fin_cases i <;> fin_cases j <;> simpa [M4]
-
-theorem mE_neg (t : F) : mE p (-t) = mE p t := by
-  simp only [mE, modulus_eq_nnnorm, nnnorm_neg]
 
 theorem modulusE_neg (t : F) : (modulus (-t) : ℝ≥0∞) = (modulus t : ℝ≥0∞) := by
   rw [modulus_eq_nnnorm, modulus_eq_nnnorm, nnnorm_neg]

@@ -57,12 +57,6 @@ theorem lin_mul_lin (γ : Matrix (Fin 2) (Fin 2) F) (x y x' y' : F) :
   simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
   ring
 
-theorem lin_comm (γ : Matrix (Fin 2) (Fin 2) F) (x y x' y' : F) :
-    lin γ x y * lin γ x' y' = lin γ x' y' * lin γ x y := by
-  rw [lin_mul_lin, lin_mul_lin]; congr 1 <;> ring
-
-theorem self_eq_lin (γ : Matrix (Fin 2) (Fin 2) F) : γ = lin γ 0 1 := by simp [lin]
-
 theorem one_eq_lin (γ : Matrix (Fin 2) (Fin 2) F) : (1 : Matrix (Fin 2) (Fin 2) F) = lin γ 1 0 := by simp [lin]
 
 theorem lin_lin_eq_self (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) (hy : y ≠ 0) :
@@ -218,17 +212,6 @@ theorem exists_eq_lin_of_commute (M : Matrix (Fin 2) (Fin 2) F)
     (h : (γ₀ : Matrix (Fin 2) (Fin 2) F) * M = M * (γ₀ : Matrix (Fin 2) (Fin 2) F)) :
     ∃ x y : F, M = lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x y :=
   ⟨_, _, eq_lin_of_commute γ₀ hns hreg M h⟩
-
-theorem lin_inj {x y x' y' : F} (h : lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x y = lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x' y') :
-    x = x' ∧ y = y' := by
-  have hb := entry01_ne_zero γ₀ hreg hns
-  have h01 := congrFun (congrFun h 0) 1
-  have h00 := congrFun (congrFun h 0) 0
-  simp only [lin_apply, Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.one_apply_eq, mul_zero, zero_add,
-    mul_one] at h01 h00
-  have hy : y = y' := mul_right_cancel₀ hb h01
-  subst hy
-  exact ⟨by linear_combination h00, rfl⟩
 
 end Algebra
 

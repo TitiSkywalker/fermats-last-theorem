@@ -10,13 +10,7 @@ namespace PrimaryTorsion
 
 variable {p : ℕ} {M : Type} [AddCommGroup M]
 
-theorem eq_primaryComponent : PrimaryTorsion p M = AddCommGroup.primaryComponent M p := rfl
-
-theorem mem_iff {x : M} : x ∈ PrimaryTorsion p M ↔ ∃ k : ℕ, p ^ k • x = 0 := Iff.rfl
-
 theorem mem_of_nsmul_eq_zero {x : M} {k : ℕ} (hx : p ^ k • x = 0) : x ∈ PrimaryTorsion p M := ⟨k, hx⟩
-
-theorem exists_nsmul_eq_zero (x : PrimaryTorsion p M) : ∃ k : ℕ, p ^ k • (x : M) = 0 := x.2
 
 theorem mem_of_mem_torsionBy {n : ℕ} {x : M} (hx : x ∈ Submodule.torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) :
     x ∈ PrimaryTorsion p M :=
@@ -96,35 +90,6 @@ noncomputable instance instModule : Module ℤ_[p] (PrimaryTorsion p M) where
     have h := natCast_smul_eq_nsmul 0 x
     rwa [Nat.cast_zero, zero_nsmul] at h
 
-theorem coe_intCast_smul (c : ℤ) (x : PrimaryTorsion p M) :
-    (((c : ℤ_[p]) • x : PrimaryTorsion p M) : M) = c • (x : M) := by
-  rw [Int.cast_smul_eq_zsmul, AddSubgroup.coe_zsmul]
-
-theorem pow_smul_eq_zero (x : PrimaryTorsion p M) {k : ℕ} (hk : p ^ k • (x : M) = 0) :
-    ((p : ℤ_[p]) ^ k) • x = 0 := by
-  rw [← Nat.cast_pow, natCast_smul_eq_nsmul]
-  exact Subtype.ext (by rw [AddSubgroup.coe_nsmul, hk, AddSubgroup.coe_zero])
-
-theorem isTorsion' (x : PrimaryTorsion p M) : ∃ k : ℕ, ((p : ℤ_[p]) ^ k) • x = 0 := by
-  obtain ⟨k, hk⟩ := x.2
-  exact ⟨k, pow_smul_eq_zero x hk⟩
-
-theorem smul_eq_zero_of_mem_span {k : ℕ} {a : ℤ_[p]} (ha : a ∈ Ideal.span {(p : ℤ_[p]) ^ k})
-    (x : PrimaryTorsion p M) (hk : p ^ k • (x : M) = 0) : a • x = 0 := by
-  obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.1 ha
-  rw [mul_smul, pow_smul_eq_zero x hk, smul_zero]
-
-theorem coe_smul_eq_smul [Module ℤ_[p] M] (a : ℤ_[p]) (x : PrimaryTorsion p M) :
-    ((a • x : PrimaryTorsion p M) : M) = a • (x : M) := by
-  obtain ⟨k, hk⟩ := x.2
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.1 (PadicInt.appr_spec k a)
-  have ha : a = ((a.appr k : ℕ) : ℤ_[p]) + c * (p ^ k : ℕ) := by
-    rw [Nat.cast_pow, hc, add_sub_cancel]
-  have hkill : ((p ^ k : ℕ) : ℤ_[p]) • (x : M) = 0 := by
-    rw [Nat.cast_smul_eq_nsmul]; exact hk
-  conv_rhs => rw [ha]
-  rw [add_smul, mul_smul, hkill, smul_zero, add_zero, Nat.cast_smul_eq_nsmul, coe_smul a x hk, natCast_zsmul]
-
 end Module
 
 section Map
@@ -157,10 +122,6 @@ noncomputable def map (f : M →+ N) : PrimaryTorsion p M →ₗ[ℤ_[p]] Primar
 theorem map_id : map (AddMonoidHom.id M) = (LinearMap.id : PrimaryTorsion p M →ₗ[ℤ_[p]] PrimaryTorsion p M) :=
   LinearMap.ext fun _ => rfl
 
-theorem map_comp {P : Type} [AddCommGroup P] (g : N →+ P) (f : M →+ N) :
-    (map (g.comp f) : PrimaryTorsion p M →ₗ[ℤ_[p]] PrimaryTorsion p P) = (map g).comp (map f) :=
-  LinearMap.ext fun _ => rfl
-
 end Map
 
 section Tate
@@ -182,15 +143,6 @@ variable {p M}
 
 @[simp] theorem coe_ofTateModule (n : ℕ) (x : TateModule p M) :
     ((ofTateModule p M n x : PrimaryTorsion p M) : M) = (x : ℕ → M) n := rfl
-
-theorem pow_smul_ofTateModule (n : ℕ) (x : TateModule p M) : ((p : ℤ_[p]) ^ n) • ofTateModule p M n x = 0 :=
-  pow_smul_eq_zero _ (by rw [coe_ofTateModule, ← natCast_zsmul]; exact TateModule.torsion x n)
-
-theorem natCast_smul_ofTateModule_succ (n : ℕ) (x : TateModule p M) :
-    (p : ℤ_[p]) • ofTateModule p M (n + 1) x = ofTateModule p M n x :=
-  Subtype.ext (by
-    rw [natCast_smul_eq_nsmul, AddSubgroup.coe_nsmul, coe_ofTateModule, coe_ofTateModule, ← natCast_zsmul]
-    exact TateModule.compat x n)
 
 end Tate
 

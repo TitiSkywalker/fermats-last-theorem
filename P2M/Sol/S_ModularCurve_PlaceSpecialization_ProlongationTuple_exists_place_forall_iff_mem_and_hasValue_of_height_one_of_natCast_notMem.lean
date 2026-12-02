@@ -180,25 +180,6 @@ theorem evalHom_smul (W : Place Qbar ↥(modularFunctionFieldBar (N * q))) (hW :
   apply Subtype.ext
   exact (hfix c).symm
 
-theorem exists_algEquiv_comp_eq {E : Type*} [CommRing E] [IsDomain E]
-    (f g : E →+* Qbar) (hf : Function.Injective f) (hg : Function.Injective g) :
-    ∃ τ : Qbar ≃ₐ[ℚ] Qbar, ∀ e : E, τ (f e) = g e := by
-  let F := FractionRing E
-  let f' : F →+* Qbar := IsFractionRing.lift hf
-  let g' : F →+* Qbar := IsFractionRing.lift hg
-  have hf' : ∀ e, f' (algebraMap E F e) = f e := fun e => IsFractionRing.lift_algebraMap hf e
-  have hg' : ∀ e, g' (algebraMap E F e) = g e := fun e => IsFractionRing.lift_algebraMap hg e
-  haveI : CharZero F := f'.charZero
-  haveI halg : Algebra.IsAlgebraic ℚ Qbar := by
-    convert AlgebraicClosure.isAlgebraic ℚ <;> first | rfl | exact Subsingleton.elim _ _
-  obtain ⟨γ, hγ⟩ := AlgHom.exists_algEquiv_comp_eq_of_isAlgClosed (K := ℚ) f'.toRatAlgHom g'.toRatAlgHom
-  refine ⟨γ, fun e => ?_⟩
-  have h := congrArg (fun φ : F →ₐ[ℚ] Qbar => φ (algebraMap E F e)) hγ
-  have h1 : (γ.toAlgHom.comp f'.toRatAlgHom) (algebraMap E F e) = γ (f' (algebraMap E F e)) := rfl
-  have h2 : g'.toRatAlgHom (algebraMap E F e) = g' (algebraMap E F e) := rfl
-  rw [h1, h2, hf', hg'] at h
-  exact h
-
 theorem coeffMap_eq_map' {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : LaurentSeries R) :
     coeffMap f x = x.map f := by
   ext k
@@ -236,42 +217,6 @@ theorem arithmeticGalois_smul_eq_self_of_forall_mem_K (τ : Qbar ≃ₐ[ℚ] Qba
   obtain ⟨z, hz⟩ := (RingHom.mem_fieldRange).mp (fieldOver_le_fieldRange' K hg)
   rw [← hz, coeffMap_coeffMap]
   exact coeffMap_congr (RingHom.ext fun c => hτ c) z
-
-theorem ord_sub_algebraMap_pos (W : Place Qbar ↥(modularFunctionFieldBar (N * q))) (hW : W.IsRational) {f : ↥(modularFunctionFieldBar (N * q))}
-    (hf : f ∈ W.toValuationSubring)
-    (x : Qbar) (hx : residue W.toValuationSubring ⟨f, hf⟩ = algebraMap Qbar W.ResidueField x)
-    (hfx : f ≠ algebraMap Qbar ↥(modularFunctionFieldBar (N * q)) x) :
-    0 < W.ord (f - algebraMap Qbar ↥(modularFunctionFieldBar (N * q)) x) := by
-  set d : ↥(modularFunctionFieldBar (N * q)) := f - algebraMap Qbar ↥(modularFunctionFieldBar (N * q)) x with hd
-  have hd0 : d ≠ 0 := sub_ne_zero.mpr hfx
-  have hdmem : d ∈ W.toValuationSubring := W.toValuationSubring.sub_mem hf (W.algebraMap_mem' x)
-  have hres : residue W.toValuationSubring ⟨d, hdmem⟩ = 0 := by
-    have : (⟨d, hdmem⟩ : W.toValuationSubring) = ⟨f, hf⟩ - algebraMap Qbar W.toValuationSubring x :=
-      Subtype.ext rfl
-    rw [this, map_sub, hx]
-    show _ - residue W.toValuationSubring (algebraMap Qbar W.toValuationSubring x) = 0
-    rw [sub_eq_zero]
-    rfl
-  have hnu : ¬ IsUnit (⟨d, hdmem⟩ : W.toValuationSubring) := by
-    rw [IsLocalRing.residue_eq_zero_iff] at hres
-    exact (IsLocalRing.mem_maximalIdeal _).mp hres
-
-  have hnn : 0 ≤ W.ord d := by
-    obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible W.toValuationSubring
-    obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (show (⟨d, hdmem⟩ : W.toValuationSubring) ≠ 0 from fun h => hd0 (congrArg Subtype.val h)) hϖ
-    have : d = ((u : W.toValuationSubring) : ↥(modularFunctionFieldBar (N * q))) *
-        ((ϖ : ↥(modularFunctionFieldBar (N * q)))) ^ (n : ℤ) := by
-      rw [zpow_natCast]
-      have := congrArg Subtype.val hu
-      simpa using this
-    rw [this, W.ord_unit_smul_zpow u hϖ]
-    exact Int.natCast_nonneg n
-  rcases hnn.lt_or_eq with h | h
-  · exact h
-  · exact absurd (W.isUnit_mk_of_ord_eq_zero hd0 h.symm) (by
-      intro hu
-      exact hnu (by convert hu))
 
 theorem constSeries_notMem_of_natCast_notMem (red : A →+* k)
     (𝔭 : Ideal ↥(jIntegralClosure (N * q) A K)) [𝔭.IsPrime]
@@ -839,17 +784,6 @@ def polynomialEquivJRing : Polynomial (coeffSubring A K) ≃+* jRing A K :=
         (jEval A K).rangeRestrict_surjective⟩).trans
     (RingEquiv.subringCongr (range_jEval A K))
 
-theorem coe_polynomialEquivJRing (p : Polynomial (coeffSubring A K)) :
-    ((polynomialEquivJRing A K p : jRing A K) : LaurentSeries (AlgebraicClosure ℚ))
-      = p.eval₂ (CharPReduction.constSeries (coeffSubring A K)) (jqModC (AlgebraicClosure ℚ)) :=
-  rfl
-
-theorem exists_polynomial_equiv_jRing :
-    ∃ e : Polynomial ↥(coeffSubring A K) ≃+* ↥(jRing A K),
-      ∀ p, ((e p : ↥(jRing A K)) : LaurentSeries (AlgebraicClosure ℚ))
-        = p.eval₂ (CharPReduction.constSeries (coeffSubring A K)) (jqModC (AlgebraicClosure ℚ)) :=
-  ⟨polynomialEquivJRing A K, coe_polynomialEquivJRing A K⟩
-
 end
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_place_forall_iff_mem_and_hasValue_of_height_one_of_natCast_notMem.ModularCurve.NodeLocalized P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_place_forall_iff_mem_and_hasValue_of_height_one_of_natCast_notMem.ModularCurve"
 
@@ -882,10 +816,6 @@ theorem exists_div_eq_of_mem' (x : AlgebraicClosure ℚ) (hx : x ∈ K) :
     refine ⟨⟨1, one_mem _⟩, ⟨x⁻¹, (mem_coeffSubring_iff A K).mpr ⟨h, IntermediateField.inv_mem K hx⟩⟩, ?_, ?_⟩
     · simpa using hx0
     · simp
-
-theorem constSeries_coeffSubring_apply (a : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) a
-      = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (a : AlgebraicClosure ℚ) := rfl
 
 theorem algebraMap_mem_fieldOver (N : ℕ) [NeZero N] {x : AlgebraicClosure ℚ} (hx : x ∈ K) :
     algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) x ∈ fieldOver N K := by
@@ -1409,9 +1339,6 @@ def jRingToIntegersFst : ↥(jRing A K) →+* ↥R.R₁.integers where
   map_mul' _ _ := Subtype.ext (Subtype.ext rfl)
   map_zero' := Subtype.ext (Subtype.ext rfl)
   map_add' _ _ := Subtype.ext (Subtype.ext rfl)
-
-theorem coe_coe_jRingToIntegersFst (y : ↥(jRing A K)) :
-    (((jRingToIntegersFst R K y : ↥R.R₁.integers) : ↥(modularFunctionFieldBar (N * q))) : LS) = y := rfl
 
 theorem iotaC_mem_integersFst (c : ↥(jIntegralClosure (N * q) A K)) : iotaC (q := q) K c ∈ R.R₁.integers := by
   obtain ⟨p, hp, hpc⟩ := c.2.2

@@ -299,17 +299,6 @@ theorem secondCountableTopology_tensor [SecondCountableTopology A] :
     { toEquiv := e.toEquiv, continuous_toFun := h1, continuous_invFun := h2 }
   exact eh.isInducing.secondCountableTopology
 
-theorem continuous_sigmaTensor (σ : L ≃ₐ[K] L) : Continuous (AutomorphicForm.sigmaTensor K L A σ) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L A
-  have h := IsModuleTopology.continuous_of_linearMap
-    (TensorProduct.RightActions.AlgebraMap.baseChange K L L A σ.toAlgHom).toLinearMap
-  exact h
-
-theorem continuous_sigmaGL (σ : L ≃ₐ[K] L) : Continuous (AutomorphicForm.sigmaGL K L A σ) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L A
-  refine Continuous.units_map _ ?_
-  exact continuous_id.matrix_map (continuous_sigmaTensor K L A σ)
-
 end topology
 
 section core

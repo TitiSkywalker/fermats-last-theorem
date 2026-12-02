@@ -89,35 +89,6 @@ theorem ord_add_eq_of_lt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f < 
     omega
   rw [Valuation.map_add_eq_of_lt_left _ hlt]
 
-theorem min_ord_le_ord_add {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (hfg : f + g ≠ 0) :
-    min (v.ord f) (v.ord g) ≤ v.ord (f + g) := by
-  simp only [Place.ord]
-  have h := v.adicValuation.map_add f g
-  have hf' := v.adicValuation_ne_zero hf
-  have hg' := v.adicValuation_ne_zero hg
-  have hfg' := v.adicValuation_ne_zero hfg
-  rcases le_max_iff.mp h with h1 | h1
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation f) :=
-      (WithZero.log_le_log hfg' hf').mpr h1
-    omega
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation g) :=
-      (WithZero.log_le_log hfg' hg').mpr h1
-    omega
-
-theorem not_ord_pos_of_ne (f : F) {a b : K} (hab : a ≠ b)
-    (ha : 0 < v.ord (f - algebraMap K F a)) (hb : 0 < v.ord (f - algebraMap K F b)) : False := by
-  have hfa : f - algebraMap K F a ≠ 0 := by
-    intro h; rw [h, Place.ord_zero] at ha; exact lt_irrefl _ ha
-  have hfb : -(f - algebraMap K F b) ≠ 0 := by
-    intro h; rw [neg_eq_zero] at h; rw [h, Place.ord_zero] at hb; exact lt_irrefl _ hb
-  have heq : (f - algebraMap K F a) + -(f - algebraMap K F b) = algebraMap K F (b - a) := by
-    rw [map_sub]; ring
-  have hne : (f - algebraMap K F a) + -(f - algebraMap K F b) ≠ 0 := by
-    rw [heq]; exact (map_ne_zero _).mpr (sub_ne_zero.mpr hab.symm)
-  have h := min_ord_le_ord_add v hfa hfb hne
-  rw [heq, ord_algebraMap v (sub_ne_zero.mpr hab.symm), ord_neg] at h
-  rcases min_le_iff.mp h with h | h <;> omega
-
 end Ord
 
 section Ord2

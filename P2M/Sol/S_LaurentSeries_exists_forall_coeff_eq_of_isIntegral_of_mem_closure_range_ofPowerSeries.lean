@@ -24,16 +24,6 @@ theorem φ_injective : Function.Injective (φ i) := by
   have := congrArg (PowerSeries.coeff n) h'
   rwa [PowerSeries.coeff_map, PowerSeries.coeff_map] at this
 
-theorem coeff_φ (f : PowerSeries R) (n : ℕ) : (φ i f).coeff (n : ℤ) = i (PowerSeries.coeff n f) := by
-  rw [φ_apply, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
-
-theorem coeff_φ_of_neg (f : PowerSeries R) {n : ℤ} (hn : n < 0) : (φ i f).coeff n = 0 := by
-  rw [φ_apply, HahnSeries.ofPowerSeries_apply, HahnSeries.embDomain_notin_range]
-  simp only [Set.mem_range, not_exists]
-  intro m hm
-  have : ((m : ℕ) : ℤ) = n := hm
-  omega
-
 noncomputable def Φ : FractionRing (PowerSeries R) →+* LaurentSeries K :=
   IsFractionRing.lift (φ_injective i hi)
 

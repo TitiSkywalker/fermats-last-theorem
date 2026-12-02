@@ -74,11 +74,6 @@ theorem diag2_mul_diag2 (p q p' q' : Aˣ) : diag2 p q * diag2 p' q' = diag2 (p *
   rw [Units.val_mul, diag2_val, diag2_val, diag2_val]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem diag2_one_one : (diag2 1 1 : GL (Fin 2) A) = 1 := by
-  apply Units.ext
-  rw [diag2_val, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
 theorem diag2_comm (p q p' q' : Aˣ) : diag2 p q * diag2 p' q' = diag2 p' q' * diag2 p q := by
   rw [diag2_mul_diag2, diag2_mul_diag2, mul_comm p, mul_comm q]
 
@@ -97,14 +92,6 @@ theorem diag2_mul_unipotent (p q : Aˣ) (t : A) :
   rw [Units.val_mul, Units.val_mul, diag2_val, unipotentGL2_coe, unipotentGL2_coe]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
   rw [mul_assoc, mul_assoc, mul_left_comm ((q⁻¹ : Aˣ) : A), Units.inv_mul, mul_one]
-
-theorem unipotent_mul_diag2 (p q : Aˣ) (t : A) :
-    unipotentGL2 t * diag2 p q = diag2 p q * unipotentGL2 (((p⁻¹ : Aˣ) : A) * (q : A) * t) := by
-  rw [diag2_mul_unipotent]
-  congr 2
-  rw [show (p : A) * ((q⁻¹ : Aˣ) : A) * (((p⁻¹ : Aˣ) : A) * (q : A) * t) =
-    ((p : A) * ((p⁻¹ : Aˣ) : A)) * (((q⁻¹ : Aˣ) : A) * (q : A)) * t by ring, Units.mul_inv, Units.inv_mul, one_mul,
-    one_mul]
 
 theorem diag2_inv_mul_unipotent (p q : Aˣ) (t : A) :
     (diag2 p q)⁻¹ * unipotentGL2 t = unipotentGL2 (((p⁻¹ : Aˣ) : A) * (q : A) * t) * (diag2 p q)⁻¹ := by
@@ -188,20 +175,6 @@ theorem eq_diag2_of_diag (d : GL (Fin 2) L) (h10 : (d : Matrix (Fin 2) (Fin 2) L
   rw [diag2_val]
   fin_cases i <;> fin_cases j <;> simp [h10, h01]
 
-theorem eq_diag2_mul_unipotent_of_upper (b : GL (Fin 2) L) (h10 : (b : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) :
-    b = diag2 (e0 b h10) (e1 b h10) * unipotentGL2 ((b : Matrix (Fin 2) (Fin 2) L) 0 1 / (b : Matrix (Fin 2) (Fin 2) L) 0 0) := by
-  have h0 := (det_ne_zero_entries b h10).1
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [Matrix.GeneralLinearGroup.coe_mul, diag2_val, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one, Matrix.empty_val',
-      zero_mul, add_zero, coe_e0]
-    rw [mul_div_cancel₀ _ h0]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, h10]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two]
-
 variable {K : Type} [Field K] [Algebra K L] (σ : L ≃ₐ[K] L)
 
 abbrev σG : GL (Fin 2) L →* GL (Fin 2) L := Matrix.GeneralLinearGroup.map (σ : L →+* L)
@@ -214,15 +187,6 @@ theorem σG_diag2 (p q : Lˣ) : σG σ (diag2 p q) = diag2 (Units.map (σ : L �
   rw [σG_apply, diag2_val, diag2_val]
   fin_cases i <;> fin_cases j <;> simp
 
-theorem σG_unipotent (s : L) : σG σ (unipotentGL2 s) = unipotentGL2 (σ s) := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [σG_apply, unipotentGL2_coe, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem σG_scalar (u : Lˣ) :
-    σG σ (Matrix.GeneralLinearGroup.scalar (Fin 2) u) = Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (σ : L →* L) u) := by
-  rw [scalar_eq_diag2, scalar_eq_diag2, σG_diag2]
-
 omit [Algebra K L] in
 theorem scalar_comm (u : Lˣ) (g : GL (Fin 2) L) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) u * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
@@ -234,28 +198,6 @@ omit [Algebra K L] in
 theorem scalar_mem_center (u : Lˣ) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) u ∈ Subgroup.center (GL (Fin 2) L) :=
   Subgroup.mem_center_iff.mpr fun g => (scalar_comm u g).symm
-
-omit [Algebra K L] in
-
-theorem exists_scalar_of_mem_center {s : GL (Fin 2) L} (hs : s ∈ Subgroup.center (GL (Fin 2) L)) :
-    ∃ u : Lˣ, s = Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
-  rw [Matrix.GeneralLinearGroup.center_eq_range_scalar] at hs
-  obtain ⟨u, hu⟩ := hs
-  exact ⟨u, hu.symm⟩
-
-omit [Algebra K L] in
-theorem scalar_injective : Function.Injective (Matrix.GeneralLinearGroup.scalar (Fin 2) : Lˣ → GL (Fin 2) L) := by
-  intro u v h
-  have := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) 0 0) h
-  simpa using Units.ext_iff.mpr (by simpa [Matrix.scalar_apply] using this)
-
-omit [Algebra K L] in
-theorem diag2_injective {p q p' q' : Lˣ} (h : (diag2 p q : GL (Fin 2) L) = diag2 p' q') : p = p' ∧ q = q' := by
-  have h0 := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) 0 0) h
-  have h1 := congrArg (fun g : GL (Fin 2) L => (g : Matrix (Fin 2) (Fin 2) L) 1 1) h
-  simp only [diag2_val, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Matrix.empty_val'] at h0 h1
-  exact ⟨Units.ext h0, Units.ext h1⟩
 
 end FieldGL2
 
@@ -394,12 +336,6 @@ theorem globalPoints_scalar (u : Lˣ) :
 theorem sigmaAdelicAct_globalPoints' (g : GL (Fin 2) L) :
     sigmaAdelicAct K L D σ (globalPoints (𝓞 L) L g) = globalPoints (𝓞 L) L (σG σ g) :=
   AutomorphicForm.sigmaAdelicAct_globalPoints K L D σ g
-
-theorem θ_ιA (s : L) : θ K L D σ (ιA L s) = ιA L (σ s) := D.compat σ s
-
-theorem θ_symm_ιA (s : L) : (θ K L D σ).symm (ιA L s) = ιA L (σ.symm s) := by
-  apply (θ K L D σ).injective
-  rw [RingEquiv.apply_symm_apply, θ_ιA, AlgEquiv.apply_symm_apply]
 
 theorem actU_princ (v : Lˣ) : actU K L D σ (princ L v) = princ L (Units.map (σ : L →* L) v) := by
   refine Units.ext ?_
@@ -885,8 +821,6 @@ theorem princ_injective : Function.Injective (princ L) := by
   exact Units.ext (NumberField.AdeleRing.algebraMap_injective (𝓞 L) L this)
 
 def princEquiv : Lˣ ≃ (princ L).range := (MonoidHom.ofInjective (princ_injective L)).toEquiv
-
-theorem princEquiv_smul (u : Lˣ) (z : (AdeleRing (𝓞 L) L)ˣ) : (princEquiv L u) • z = princ L u * z := rfl
 
 theorem finsum_eq_tsum_range (g : (AdeleRing (𝓞 L) L)ˣ → ℂ) (z : (AdeleRing (𝓞 L) L)ˣ)
     (hfin : (support fun u : Lˣ => g (princ L u * z)).Finite) :

@@ -73,26 +73,6 @@ theorem not_mem_placesOf_of_mem_placesOf_of_coprime {ℓ ℓ' : ℕ} (hℓ : ℓ
     {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∈ placesOf ℓ) : v ∉ placesOf ℓ' :=
   Finset.disjoint_left.mp (disjoint_placesOf_of_coprime hℓ hℓ' h) hv
 
-theorem isMaximal_span_natCast_of_prime {p : ℕ} (hp : p.Prime) :
-    (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsMaximal := by
-  have e : 𝓞 ℚ ≃+* ℤ := Rat.ringOfIntegersEquiv
-  have hpZ : _root_.Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
-  have hpO : _root_.Prime (p : 𝓞 ℚ) := by
-    have : (p : 𝓞 ℚ) = e.symm (p : ℤ) := by rw [map_natCast]
-    rw [this]
-    exact (MulEquiv.prime_iff (e.symm : ℤ ≃* 𝓞 ℚ)).mpr hpZ
-  have hprime : (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsPrime := (Ideal.span_singleton_prime hpO.ne_zero).mpr hpO
-  exact hprime.isMaximal (span_natCast_ne_bot hp.ne_zero)
-
-theorem HeightOneSpectrum.eq_of_natCast_prime_mem {p : ℕ} (hp : p.Prime) {v v' : HeightOneSpectrum (𝓞 ℚ)}
-    (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) (hv' : (p : 𝓞 ℚ) ∈ v'.asIdeal) : v = v' := by
-  have hmax := isMaximal_span_natCast_of_prime hp
-  have h1 : v.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv)).symm
-  have h2 : v'.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v'.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv')).symm
-  exact HeightOneSpectrum.ext (h1.trans h2.symm)
-
 end Nat
 
 open scoped TensorProduct Quaternion Pointwise
@@ -161,48 +141,6 @@ theorem coe_inv_mem_box_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (h
     {u : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) :
     ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
   coe_mem_box_of_mem_stabilizer hΛ (inv_mem hu)
-
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    u * h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ hub h1
-  · rw [mul_inv_rev, Units.val_mul, ← smul_mul_assoc]
-    exact box_mul_mem hΛ h2 huib
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (((u * h)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (u : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, mul_assoc, Units.inv_mul, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem hub
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * ((ℓ : ℚ)⁻¹ • ((u * h : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-      rw [mul_smul_comm, Units.val_mul, ← mul_assoc, Units.inv_mul, one_mul]
-    rw [this]; exact box_mul_mem hΛ huib hmem
-
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer' {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    h * u ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ h1 hub
-  · rw [mul_inv_rev, Units.val_mul, ← mul_smul_comm]
-    exact box_mul_mem hΛ huib h2
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (u : ℍ𝔸) * (((h * u)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
-    rw [this]; exact box_mul_mem hΛ hub hmem
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((ℓ : ℚ)⁻¹ • ((h * u : (ℍ𝔸)ˣ) : ℍ𝔸)) * ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [smul_mul_assoc, Units.val_mul, mul_assoc, Units.mul_inv, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem huib
 
 theorem box_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') :
     Submodule.finiteAdeleBox Λ ≤ Submodule.finiteAdeleBox Λ' := by
@@ -301,20 +239,6 @@ theorem localBox_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') (
   rintro x ⟨z, hz, c, hc, rfl⟩
   exact ⟨z, h hz, c, hc, rfl⟩
 
-theorem mul_tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) :
-    x * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span] at hx ⊢
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c' * c, mul_mem hc' hc, ?_⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-  | zero => rw [zero_mul]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [add_mul]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [smul_mul_assoc]; exact Submodule.smul_mem _ _ h₁
-
 theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     {x y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
     x * y ∈ Submodule.localBox Λ v := by
@@ -338,11 +262,6 @@ theorem one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAl
     (1 : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
   rw [mem_localBox_iff_span]
   exact Submodule.subset_span ⟨1, hΛ.one_mem, 1, one_mem _, rfl⟩
-
-theorem tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span]
-  exact Submodule.subset_span ⟨z, hz, 1, one_mem _, rfl⟩
 
 end HeckeLocal
 
@@ -429,52 +348,6 @@ theorem IsSupportedOn.conj {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {β : (�
     IsSupportedOn S (n⁻¹ * β * n) := fun v hv => by
   rw [Units.val_mul, Units.val_mul, map_mul, map_mul, hβ v hv, mul_one, ← map_mul, Units.inv_mul, map_one]
 
-theorem ev_smul (v : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ𝔸) : (ev v) (c • x) = c • (ev v) x := map_smul _ _ _
-
-theorem smul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ)) {c : ℚ}
-    (hc : algebraMap ℚ (v.adicCompletion ℚ) c ∈ v.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) : c • x ∈ Submodule.localBox Λ v := by
-  have e : c • x = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (v.adicCompletion ℚ) c) * x := by
-    have e1 : ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (v.adicCompletion ℚ) c) = c • (1 : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := by
-      rw [Algebra.TensorProduct.one_def, TensorProduct.smul_tmul', TensorProduct.smul_tmul, Algebra.smul_def, mul_one]
-    rw [e1, smul_mul_assoc, one_mul]
-  rw [e]
-  exact HeckeLocal.tmul_one_mul_mem_localBox v hc hx
-
-theorem mem_box_iff_of_isSupportedOn {X Y : Submodule ℤ ℍ[ℚ, a, b]} (hX : QuaternionAlgebra.IsOrder X)
-    (hY : QuaternionAlgebra.IsOrder Y) (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hXY : ∀ v ∈ S, Submodule.localBox X v = Submodule.localBox Y v)
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β) (c : ℚ)
-    (hc : ∀ v ∉ S, algebraMap ℚ (v.adicCompletion ℚ) c ∈ v.adicCompletionIntegers ℚ) :
-    c • (β : ℍ𝔸) ∈ Submodule.finiteAdeleBox X ↔ c • (β : ℍ𝔸) ∈ Submodule.finiteAdeleBox Y := by
-  rw [Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox X hX.fg hX.spanTop,
-    Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox Y hY.fg hY.spanTop]
-  refine forall_congr' fun v => ?_
-  by_cases hv : v ∈ S
-  · rw [hXY v hv]
-  · rw [ev_smul, hβ v hv]
-    exact ⟨fun _ => smul_mem_localBox v (hc v hv) (HeckeLocal.one_mem_localBox hY v),
-      fun _ => smul_mem_localBox v (hc v hv) (HeckeLocal.one_mem_localBox hX v)⟩
-
-theorem mem_primeHeckeSet_iff_of_isSupportedOn {X Y : Submodule ℤ ℍ[ℚ, a, b]} (hX : QuaternionAlgebra.IsOrder X)
-    (hY : QuaternionAlgebra.IsOrder Y) {ℓ : ℕ} (hℓ : ℓ ≠ 0)
-    (hXY : ∀ v ∈ Nat.placesOf ℓ, Submodule.localBox X v = Submodule.localBox Y v)
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn (Nat.placesOf ℓ) β) :
-    β ∈ QuaternionAlgebra.primeHeckeSet X ℓ ↔ β ∈ QuaternionAlgebra.primeHeckeSet Y ℓ := by
-  have h1 : ∀ v ∉ Nat.placesOf ℓ, algebraMap ℚ (v.adicCompletion ℚ) (1 : ℚ) ∈ v.adicCompletionIntegers ℚ :=
-    fun v _ => by rw [map_one]; exact one_mem _
-  have hℓi : ∀ v ∉ Nat.placesOf ℓ, algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ :=
-    fun v hv => Nat.inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf hℓ hv
-  have hℓ' : ∀ v ∉ Nat.placesOf ℓ, algebraMap ℚ (v.adicCompletion ℚ) (ℓ : ℚ) ∈ v.adicCompletionIntegers ℚ :=
-    fun v _ => by rw [map_natCast]; exact natCast_mem _ ℓ
-  have A := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ 1 h1
-  have B := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ.inv (ℓ : ℚ) hℓ'
-  have C := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ.inv 1 h1
-  have D := mem_box_iff_of_isSupportedOn hX hY _ hXY hβ ((ℓ : ℚ)⁻¹) hℓi
-  simp only [one_smul] at A C
-  simp only [QuaternionAlgebra.primeHeckeSet, Set.mem_setOf_eq]
-  rw [A, B, C, D]
-
 theorem mem_finiteIdeleStabilizer_iff_of_isSupportedOn {X Y : Submodule ℤ ℍ[ℚ, a, b]} (hX : QuaternionAlgebra.IsOrder X)
     (hY : QuaternionAlgebra.IsOrder Y) (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
     (hXY : ∀ v ∈ S, Submodule.localBox X v = Submodule.localBox Y v)
@@ -534,44 +407,6 @@ theorem unitsMap_mem_localBoxUnits_of_mem_primeHeckeSet {R : Submodule ℤ ℍ[�
   HeckeLocal.map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet q hn v
     (Nat.inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf hq hv)
 
-theorem smul_conj_mem_box_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) {q : ℕ} (hq : q ≠ 0)
-    {n : (ℍ𝔸)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q)
-    (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (hS : Disjoint S (Nat.placesOf q))
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn S β) (c : ℚ) :
-    c • (((n⁻¹ * β * n : (ℍ𝔸)ˣ)) : ℍ𝔸) ∈ Submodule.finiteAdeleBox R ↔ c • (β : ℍ𝔸) ∈ Submodule.finiteAdeleBox R := by
-  rw [Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox R hR.fg hR.spanTop,
-    Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox R hR.fg hR.spanTop]
-  refine forall_congr' fun v => ?_
-  by_cases hv : v ∈ Nat.placesOf q
-  ·
-    have hvS : v ∉ S := fun h => Finset.disjoint_left.mp hS h hv
-    rw [ev_smul, ev_smul, Units.val_mul, Units.val_mul, map_mul, map_mul, hβ v hvS, mul_one, ← map_mul, Units.inv_mul,
-      map_one]
-  ·
-    have hu := unitsMap_mem_localBoxUnits_of_mem_primeHeckeSet hq hn hv
-    rw [ev_smul, ev_smul, Units.val_mul, Units.val_mul, map_mul, map_mul, ← smul_mul_assoc, ← mul_smul_comm]
-    have e1 : (ev v) ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) =
-        (((Units.map (ev v).toRingHom.toMonoidHom n)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-          ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := (Units.coe_map_inv _ _).symm
-    have e2 : (ev v) (n : ℍ𝔸) = ((Units.map (ev v).toRingHom.toMonoidHom n : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-          ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := rfl
-    rw [e1, e2]
-    exact conj_mem_localBox_iff hR v hu _
-
-theorem conj_mem_primeHeckeSet_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) {q ℓ : ℕ} (hq : q ≠ 0)
-    (hℓ : ℓ ≠ 0) (hcop : ℓ.Coprime q) {n : (ℍ𝔸)ˣ} (hn : n ∈ QuaternionAlgebra.primeHeckeSet R q)
-    {β : (ℍ𝔸)ˣ} (hβ : IsSupportedOn (Nat.placesOf ℓ) β) :
-    n⁻¹ * β * n ∈ QuaternionAlgebra.primeHeckeSet R ℓ ↔ β ∈ QuaternionAlgebra.primeHeckeSet R ℓ := by
-  have hS := Nat.disjoint_placesOf_of_coprime hℓ hq hcop
-  have A := smul_conj_mem_box_iff hR hq hn _ hS hβ 1
-  have B := smul_conj_mem_box_iff hR hq hn _ hS hβ.inv (ℓ : ℚ)
-  have C := smul_conj_mem_box_iff hR hq hn _ hS hβ.inv 1
-  have D := smul_conj_mem_box_iff hR hq hn _ hS hβ ((ℓ : ℚ)⁻¹)
-  simp only [one_smul] at A C
-  have einv : (n⁻¹ * β * n)⁻¹ = n⁻¹ * β⁻¹ * n := by rw [mul_inv_rev, mul_inv_rev, inv_inv, mul_assoc]
-  simp only [QuaternionAlgebra.primeHeckeSet, Set.mem_setOf_eq, einv]
-  rw [A, B, C, D]
-
 theorem conj_mem_localBoxUnits_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (v : HeightOneSpectrum (𝓞 ℚ))
     {m : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ} (hm : m ∈ Submodule.localBoxUnits R v)
     (x : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
@@ -623,25 +458,6 @@ theorem exists_isSupportedOn_mul_eq {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : Q
     rw [this, inv_one, one_mul]
     exact HeckeLocal.map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet ℓ hh v
       (Nat.inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf hℓ hv)
-
-theorem exists_rep {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) {ℓ : ℕ} (hℓ : ℓ ≠ 0) :
-    ∃ r : ((ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) → (ℍ𝔸)ˣ,
-      ∀ c, (∃ h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ, (h : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c) →
-        r c ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ ∧ (r c : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c ∧
-          IsSupportedOn (Nat.placesOf ℓ) (r c) := by
-  classical
-  have key : ∀ c : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ,
-      (∃ h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ, (h : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c) →
-      ∃ β : (ℍ𝔸)ˣ, β ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ ∧ (β : (ℍ𝔸)ˣ ⧸ Submodule.finiteIdeleStabilizer Λ) = c ∧
-        IsSupportedOn (Nat.placesOf ℓ) β := by
-    rintro c ⟨h, hhT, rfl⟩
-    obtain ⟨β, u, hu, rfl, hβ⟩ := exists_isSupportedOn_mul_eq hΛ hℓ hhT
-    refine ⟨β, ?_, (QuotientGroup.mk_mul_of_mem β hu).symm, hβ⟩
-    have := HeckeLocal.mul_mem_primeHeckeSet_of_mem_stabilizer' hΛ ℓ (inv_mem hu) hhT
-    rwa [mul_inv_cancel_right] at this
-  refine ⟨fun c => if hc : _ then (key c hc).choose else 1, fun c hc => ?_⟩
-  simp only [dif_pos hc]
-  exact (key c hc).choose_spec
 
 end GOODEQ
 

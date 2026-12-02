@@ -34,10 +34,6 @@ private def _root_.DiamondNorm.val (u : Ker M₀ t) : ℕ := ((u : (ZMod (M₀ *
 p2m_export "DiamondNorm" "val"
 variable {M₀ t}
 
-theorem natCast_val [NeZero (M₀ * t)] (u : Ker M₀ t) :
-    ((val M₀ t u : ℕ) : ZMod (M₀ * t)) = ((u : (ZMod (M₀ * t))ˣ) : ZMod (M₀ * t)) :=
-  ZMod.natCast_zmod_val _
-
 theorem mem_ker_iff [NeZero (M₀ * t)] (u : (ZMod (M₀ * t))ˣ) :
     u ∈ Ker M₀ t ↔ (u : ZMod (M₀ * t)).val ≡ 1 [MOD M₀] := by
   rw [MonoidHom.mem_ker, ZMod.unitsMap_def, Units.ext_iff, Units.coe_map, MonoidHom.coe_coe,

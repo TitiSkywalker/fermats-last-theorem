@@ -44,10 +44,6 @@ variable {k : Type*} [Field k] {π : A →+* k}
 variable {F₀ : IntermediateField ℚ (LaurentSeries ℚ)} {Fbar : IntermediateField k (LaurentSeries k)}
 variable {r : Place L (laurentBaseChange L F₀) → Place k Fbar}
 
-theorem IsLaurentPlaceReduction.deg_eq (hr : IsLaurentPlaceReduction A π F₀ Fbar r)
-    (P : Place L (laurentBaseChange L F₀)) : (r P).deg = P.deg :=
-  hr.1 P
-
 theorem IsLaurentPlaceReduction.isPrincipal_mapDomain (hr : IsLaurentPlaceReduction A π F₀ Fbar r)
     {D : Divisor L (laurentBaseChange L F₀)} (hD : D ∈ laurentIntegralPrincipalDivisors A π F₀ Fbar) :
     Divisor.IsPrincipal (Finsupp.mapDomain r D) := by
@@ -103,10 +99,6 @@ theorem laurentReductionDiv_apply (D : Divisor L (laurentBaseChange L F₀)) :
     laurentReductionDiv r D = Finsupp.mapDomain r D :=
   rfl
 
-theorem laurentReductionDiv_single (P : Place L (laurentBaseChange L F₀)) (n : ℤ) :
-    laurentReductionDiv r (Finsupp.single P n) = Finsupp.single (r P) n :=
-  Finsupp.mapDomain_single
-
 def laurentReductionDegZero (hdeg : ∀ P, (r P).deg = P.deg) :
     Divisor.degZero (K := L) (F := laurentBaseChange L F₀) →+ Divisor.degZero (K := k) (F := Fbar) :=
   ((laurentReductionDiv r).domRestrict _).codRestrict _
@@ -126,12 +118,6 @@ def laurentReductionPic0 (hr : IsLaurentPlaceReduction A π F₀ Fbar r)
     rintro ⟨D, hD0⟩ hD
     simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
     exact hr.mapDomain_mem_principal hgen hD)
-
-theorem laurentReductionPic0_mk (hr : IsLaurentPlaceReduction A π F₀ Fbar r)
-    (hgen : LaurentPrincipalGeneratedByIntegral A π F₀ Fbar)
-    (D : Divisor.degZero (K := L) (F := laurentBaseChange L F₀)) :
-    laurentReductionPic0 r hr hgen (Pic0.mk D) = Pic0.mk (laurentReductionDegZero r hr.1 D) :=
-  rfl
 
 end Descent
 

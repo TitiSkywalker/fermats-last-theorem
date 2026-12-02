@@ -742,21 +742,6 @@ lemma hecke_coe (ℓ : ℕ) [NeZero ℓ] (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ 
     (f : ModularForm (Gamma0 N) k) :
     ⇑(ModularForm.hecke ℓ hℓ hℓN f) = heckeSlashSum k ℓ (⇑f) := rfl
 
-theorem qExpansion_hecke_coeff (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N)
-    (f : ModularForm (Gamma0 N) k) (n : ℕ) :
-    (qExpansion 1 (ModularForm.hecke ℓ hℓ hℓN f)).coeff n
-      = (qExpansion 1 f).coeff (ℓ * n)
-        + (ℓ : ℂ) ^ (k - 1) * (if ℓ ∣ n then (qExpansion 1 f).coeff (n / ℓ) else 0) := by
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  have h := ModularFormClass.qExpansion_coeff_unique one_pos
-    (Γ := ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)))
-    one_mem_strictPeriods_Gamma0 (f := ModularForm.hecke ℓ hℓ hℓN f)
-    (c := heckeCoeff ℓ k f) (fun τ => by
-      rw [hecke_coe]
-      exact hasSum_heckeSlashSum f τ) n
-  rw [← h]
-  rfl
-
 end ModularForm
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic"
 
@@ -886,16 +871,6 @@ p2m_export "Fact1.ModularForm" "heckeHom"
     heckeHom ℓ hℓ hℓN f = ModularForm.hecke ℓ hℓ hℓN f := rfl
 
 p2m_export "Fact1.ModularForm" "heckeHom_apply"
-omit [NeZero N] in
-
-theorem eq_of_qExpansion_eq {f g : ModularForm (Gamma0 N) k}
-    (h : qExpansion 1 f = qExpansion 1 g) : f = g := by
-  ext τ
-  have hf := hasSum_qExpansion_gamma0 f τ
-  have hg := hasSum_qExpansion_gamma0 g τ
-  rw [← h] at hg
-  exact hf.unique hg
-
 end ModularForm
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularForm"
 
@@ -1433,18 +1408,6 @@ open HeckeAnalytic CongruenceSubgroup
 
 variable {N : ℕ} [NeZero N] {k : ℤ}
 
-theorem qExpansion_heckeU_coeff (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ℓ ∣ N)
-    (f : ModularForm (Gamma0 N) k) (n : ℕ) :
-    (qExpansion 1 (ModularForm.heckeUForm ℓ hℓ hℓN f)).coeff n = (qExpansion 1 f).coeff (ℓ * n) := by
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  have h := ModularFormClass.qExpansion_coeff_unique one_pos
-    (Γ := ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)))
-    one_mem_strictPeriods_Gamma0 (f := ModularForm.heckeUForm ℓ hℓ hℓN f)
-    (c := fun n => (qExpansion 1 f).coeff (ℓ * n)) (fun τ => by
-      rw [heckeU_coe]
-      exact hasSum_heckeUSlashSum f τ) n
-  exact h.symm
-
 end ModularForm
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.CuspForm"
 
@@ -1723,10 +1686,6 @@ theorem apply_inv (φ : addChars R G M) (γ : G) : φ.1 γ⁻¹ = -φ.1 γ := by
   have h := φ.2 γ⁻¹ γ
   rw [inv_mul_cancel, apply_one φ] at h
   exact eq_neg_of_add_eq_zero_left h.symm
-theorem apply_conj (φ : addChars R G M) (δ γ : G) : φ.1 (δ⁻¹ * γ * δ) = φ.1 γ := by
-  rw [apply_mul φ (δ⁻¹ * γ) δ, apply_mul φ δ⁻¹ γ, apply_inv φ δ]
-  abel
-
 variable (R M) in
 
 def evalOn (S : Set G) : addChars R G M →ₗ[R] (S → M) where
@@ -3861,41 +3820,6 @@ end Gamma0Instance
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.CuspForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.addChars P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.Period"
 section Gates
 
-theorem gate_line_not_spanned_by_int_points :
-    ∃ W : Submodule ℂ (ℂ × ℂ),
-      Submodule.span ℂ ((W : Set (ℂ × ℂ)) ∩
-        Set.range (fun p : ℤ × ℤ => ((p.1 : ℂ), (p.2 : ℂ)))) ≠ W := by
-  classical
-  refine ⟨Submodule.span ℂ {(1, Complex.I)}, fun hcontra => ?_⟩
-
-  have hint : (Submodule.span ℂ {((1 : ℂ), Complex.I)} : Set (ℂ × ℂ)) ∩
-      Set.range (fun p : ℤ × ℤ => ((p.1 : ℂ), (p.2 : ℂ))) ⊆ {0} := by
-    rintro ⟨x, y⟩ ⟨hmem, ⟨⟨a, b⟩, hab⟩⟩
-    obtain ⟨k, hk⟩ := Submodule.mem_span_singleton.mp hmem
-    simp only [Prod.smul_mk, smul_eq_mul, mul_one, Prod.mk.injEq] at hk
-    obtain ⟨hk1, hk2⟩ := hk
-    simp only [Prod.mk.injEq] at hab
-    obtain ⟨ha, hb⟩ := hab
-
-    have hkim : k.im = 0 := by rw [hk1.trans ha.symm]; simp
-    have hkre : k.re = 0 := by
-      have him := congrArg Complex.im (hk2.trans hb.symm)
-      simpa [Complex.mul_im, hkim] using him
-    have hk0 : k = 0 := by
-      apply Complex.ext <;> simp [hkre, hkim]
-    have hx : x = 0 := by rw [← hk1, hk0]
-    have hy : y = 0 := by rw [← hk2, hk0, zero_mul]
-    simp [hx, hy, Prod.ext_iff]
-
-  have hbot : Submodule.span ℂ ((Submodule.span ℂ {((1 : ℂ), Complex.I)} : Set (ℂ × ℂ)) ∩
-      Set.range (fun p : ℤ × ℤ => ((p.1 : ℂ), (p.2 : ℂ)))) ≤ ⊥ := by
-    rw [← Submodule.span_zero_singleton (R := ℂ) (M := ℂ × ℂ)]
-    exact Submodule.span_mono hint
-  rw [hcontra] at hbot
-  have hmem : ((1 : ℂ), Complex.I) ∈ (⊥ : Submodule ℂ (ℂ × ℂ)) :=
-    hbot (Submodule.mem_span_singleton_self _)
-  rw [Submodule.mem_bot, Prod.ext_iff] at hmem
-  exact one_ne_zero hmem.1
 end Gates
 p2m_reactivate "P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.HeckeAnalytic P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.CuspForm P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.addChars P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve P2MW.S_CuspForm_moduleFinite_heckeAlgebra_two.Fact1.ModularCurve.Period"
 section AxiomAudit

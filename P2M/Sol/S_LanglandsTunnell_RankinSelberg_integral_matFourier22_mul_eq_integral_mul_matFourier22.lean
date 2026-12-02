@@ -35,16 +35,6 @@ theorem level_zero :
     (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
 
-theorem level_zero_inv :
-    (∀ x : Qp, Valued.v x ≤ WithZero.exp (0 : ℤ) → (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x = 1) ∧
-      ∃ x : Qp, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x ≠ 1 := by
-  obtain ⟨h0, h1⟩ := level_zero p
-  refine ⟨fun x hx => ?_, ?_⟩
-  · rw [AddChar.inv_apply]; exact h0 (-x) (by rwa [Valuation.map_neg])
-  · obtain ⟨x, hx, hne⟩ := h1
-    refine ⟨-x, by rwa [Valuation.map_neg], ?_⟩
-    rwa [AddChar.inv_apply, neg_neg]
-
 theorem selfDualHaarAt_eq :
     selfDualHaarAt ℚ p = @Measure.addHaarMeasure (p.adicCompletion ℚ) _ _ _ (localBorel ℚ p)
       (borelSpace_localBorel ℚ p) (integersPositiveCompacts ℚ p) := by
@@ -62,21 +52,6 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   rw [selfDualHaarAt_eq p]
   infer_instance
 
-theorem isSchwartzBruhat_tateFourier_psiLocal_inv (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    IsSchwartzBruhat (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  obtain ⟨h0, h1⟩ := level_zero_inv p
-  exact LanglandsTunnell.TateLocal.isSchwartzBruhat_tateFourier ℚ p (selfDualHaarAt ℚ p)
-    ((NumberField.StandardAddChar.psiLocal ℚ p)⁻¹) 0 h0 h1 φ hφ
-
-theorem continuous_tateFourier_of_isSchwartzBruhat (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    Continuous (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) :=
-  (isSchwartzBruhat_tateFourier_psiLocal_inv p φ hφ).1.continuous
-
 end E3ReduceSupplyF
 
 namespace GJJLParseval
@@ -91,8 +66,6 @@ def shuffle : (α × α) × (α × α) ≃ᵐ (α × α) × (α × α) :=
       ((MeasurableEquiv.prodAssoc.symm.trans (MeasurableEquiv.prodComm.prodCongr (MeasurableEquiv.refl α))).trans
         MeasurableEquiv.prodAssoc))).trans
   MeasurableEquiv.prodAssoc.symm
-
-theorem shuffle_apply (x : (α × α) × (α × α)) : shuffle x = ((x.1.1, x.2.1), (x.1.2, x.2.2)) := rfl
 
 theorem measurePreserving_shuffle (μ : Measure α) [SFinite μ] :
     MeasurePreserving (shuffle (α := α)) ((μ.prod μ).prod (μ.prod μ)) ((μ.prod μ).prod (μ.prod μ)) := by
@@ -120,8 +93,6 @@ theorem measurePreserving_shuffle (μ : Measure α) [SFinite μ] :
 def rowEquiv : (Fin 2 → Fin 2 → α) ≃ᵐ (α × α) × (α × α) :=
   (MeasurableEquiv.finTwoArrow (α := Fin 2 → α)).trans
     (MeasurableEquiv.finTwoArrow.prodCongr MeasurableEquiv.finTwoArrow)
-
-theorem rowEquiv_apply (X : Fin 2 → Fin 2 → α) : rowEquiv X = ((X 0 0, X 0 1), (X 1 0, X 1 1)) := rfl
 
 theorem measurePreserving_rowEquiv (μ : Measure α) [SigmaFinite μ] :
     MeasurePreserving (rowEquiv : (Fin 2 → Fin 2 → α) → (α × α) × (α × α))

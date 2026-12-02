@@ -308,11 +308,6 @@ theorem β_val (L j : ℕ) :
   rw [mapGL_coe_eq, lowSL_coe]
   ext i k; fin_cases i <;> fin_cases k <;> simp
 
-theorem β_zero (L : ℕ) : β L 0 = 1 := by
-  apply Units.ext
-  rw [β_val, Units.val_one]
-  ext i k; fin_cases i <;> fin_cases k <;> simp
-
 theorem lowSL_mem_Gamma0 (L : ℕ) (j : ℕ) : lowSL ((L : ℤ) * j) ∈ CongruenceSubgroup.Gamma0 L := by
   rw [CongruenceSubgroup.Gamma0_mem, lowSL_coe]
   show ((((L : ℤ) * j : ℤ)) : ZMod L) = 0
@@ -332,10 +327,6 @@ theorem heckeDiagMatrix_one : heckeDiagMatrix 1 = 1 := by
   apply Units.ext
   rw [val_heckeDiagMatrix one_ne_zero, Units.val_one]
   ext i k; fin_cases i <;> fin_cases k <;> simp
-
-theorem sub_slash (k : ℤ) (g : GL (Fin 2) ℝ) (f f' : ℍ → ℂ) :
-    (f - f') ∣[k] g = f ∣[k] g - f' ∣[k] g := by
-  rw [sub_eq_add_neg, SlashAction.add_slash, SlashAction.neg_slash, ← sub_eq_add_neg]
 
 theorem trd_rescaleLin_one {m p : ℕ} [NeZero m] [NeZero (m * p)] [NeZero p] (hpm : p ∣ m)
     (h1 : 1 * m ∣ m * p) (F : CuspForm (CongruenceSubgroup.Gamma0 m) 2) :
@@ -397,11 +388,6 @@ theorem qCoeff_zero' (M n : ℕ) [NeZero M] :
     ModularFormClass.qCoeff (0 : CuspForm (CongruenceSubgroup.Gamma0 M) 2) n = 0 := by
   rw [← qCoeffLin_apply, map_zero]
 
-theorem qCoeff_sub_smul {M : ℕ} [NeZero M] (A B : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (c : ℂ)
-    (n : ℕ) : ModularFormClass.qCoeff (⇑(A - c • B)) n
-      = ModularFormClass.qCoeff (⇑A) n - c * ModularFormClass.qCoeff (⇑B) n := by
-  rw [← qCoeffLin_apply, map_sub, _root_.map_smul, qCoeffLin_apply, qCoeffLin_apply, smul_eq_mul]
-
 theorem rescaleLin_apply' {d R M : ℕ} [NeZero M] [NeZero R] (hdRM : d * R ∣ M) (hd : d ≠ 0)
     (f : CuspForm (CongruenceSubgroup.Gamma0 R) 2) (τ : ℍ) :
     FreyPackage.ModMCarrier.rescaleLin hdRM 2 f τ = (d : ℂ) * f (heckeDiagMatrix d • τ) := by
@@ -444,36 +430,11 @@ theorem heckeDiagMatrix_mul {a b : ℕ} (ha : a ≠ 0) (hb : b ≠ 0) :
     val_heckeDiagMatrix hb]
   ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem rescaleLin_rescaleLin {a b R M₁ M : ℕ} [NeZero R] [NeZero M₁] [NeZero M] (ha : a ≠ 0)
-    (hb : b ≠ 0) (hbR : b * R ∣ M₁) (haM : a * M₁ ∣ M) (hab : a * b * R ∣ M)
-    (x : S R) :
-    FreyPackage.ModMCarrier.rescaleLin haM 2 (FreyPackage.ModMCarrier.rescaleLin hbR 2 x)
-      = FreyPackage.ModMCarrier.rescaleLin hab 2 x := by
-  refine DFunLike.coe_injective ?_
-  show ⇑(FreyPackage.ModMCarrier.rescaleLin haM 2 (FreyPackage.ModMCarrier.rescaleLin hbR 2 x))
-    = ⇑(FreyPackage.ModMCarrier.rescaleLin hab 2 x)
-  rw [FreyPackage.ModMCarrier.coe_rescaleLin_apply, FreyPackage.ModMCarrier.coe_rescaleLin_apply,
-    FreyPackage.ModMCarrier.coe_rescaleLin_apply, ← SlashAction.slash_mul, ← heckeDiagMatrix_mul hb ha,
-    mul_comm b a]
-
 theorem lowSL_mul_lowSL (x y : ℤ) : lowSL x * lowSL y = lowSL (x + y) := by
   apply Subtype.ext
   show (lowSL x : Matrix (Fin 2) (Fin 2) ℤ) * (lowSL y : Matrix (Fin 2) (Fin 2) ℤ) = lowSL (x + y)
   rw [lowSL_coe, lowSL_coe, lowSL_coe]
   ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem trd_rescaleLin_q {A B C q : ℕ} [NeZero A] [NeZero B] [NeZero C] [NeZero q]
-    (hBq : B * q = A) (hqB : q ∣ B) (hCq : C * q = B) (hqC : q ∣ C)
-    (h1 : q * B ∣ A) (h2 : q * C ∣ B) (x : S B) :
-    trd hBq hqB (FreyPackage.ModMCarrier.rescaleLin h1 2 x)
-      = FreyPackage.ModMCarrier.rescaleLin h2 2 (trd hCq hqC x) := by
-  refine DFunLike.coe_injective ?_
-  show ⇑(trd hBq hqB (FreyPackage.ModMCarrier.rescaleLin h1 2 x))
-    = ⇑(FreyPackage.ModMCarrier.rescaleLin h2 2 (trd hCq hqC x))
-  rw [coe_trd, FreyPackage.ModMCarrier.coe_rescaleLin_apply, FreyPackage.ModMCarrier.coe_rescaleLin_apply,
-    coe_trd, sum_slash]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← SlashAction.slash_mul, diag_mul_β (NeZero.ne q) ((mul_comm q C).trans hCq) j, SlashAction.slash_mul]
 
 section reindex
 
@@ -602,8 +563,6 @@ theorem trd_mem_J {L₀ q : ℕ} [NeZero (L₀ * q)] [NeZero L₀] [NeZero q] (h
     rw [trd_rescaleLin_of_ne (m := L₀) (p := q) (q := p) (R := N'') hqL₀ hp.ne_zero hpN'' hqN'' h x]
     exact rescaleLin_mem_J _ _ hp hpq hpN''
   exact hle hF
-
-theorem one_lt_q {q : ℕ} (hq : q.Prime) : 1 < q := hq.one_lt
 
 theorem qCoeff_tower {q N R' : ℕ} [NeZero N] [NeZero R'] (hq : q.Prime) {i : ℕ} (h : q ^ i * R' ∣ N)
     (g' : S R') (j : ℕ) :

@@ -19,14 +19,6 @@ theorem isUnit_1728_sub_X_cube (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
   norm_num
   rw [hfac]; exact mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)
 
-theorem isUnit_1728_add_X_sq (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) :
-    IsUnit ((1728 : PowerSeries K) + PowerSeries.X ^ 2) := by
-  refine PowerSeries.isUnit_iff_constantCoeff.mpr (isUnit_iff_ne_zero.mpr ?_)
-  simp only [map_add, map_ofNat, map_pow, PowerSeries.constantCoeff_X]
-  have hfac : (1728 : K) = 2 ^ 6 * 3 ^ 3 := by norm_num
-  norm_num
-  rw [hfac]; exact mul_ne_zero (pow_ne_zero _ h2) (pow_ne_zero _ h3)
-
 theorem isUnit_const (h2 : (2 : K) ≠ 0) (h3 : (3 : K) ≠ 0) (a b : ℕ) :
     IsUnit ((2 : PowerSeries K) ^ a * 3 ^ b) := by
   refine PowerSeries.isUnit_iff_constantCoeff.mpr (isUnit_iff_ne_zero.mpr ?_)

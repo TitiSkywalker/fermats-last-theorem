@@ -185,16 +185,6 @@ lemma adZeroRep_eq_one_of_rho0 (hρ₀ : ∀ g v, ρ₀ g v = ρbar.adZeroRep g 
   rw [← hρ₀ g v, hg]
   rfl
 
-lemma adZeroRep_eq_one_of_rho (g : Γ) (hg : ρbar.ρ g = 1) : ρbar.adZeroRep g = 1 := by
-  have hg' : ρbar.ρ g⁻¹ = 1 := by
-    have : ρbar.ρ g⁻¹ * ρbar.ρ g = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
-    rwa [hg, mul_one] at this
-  apply LinearMap.ext
-  intro v
-  apply Subtype.ext
-  rw [ResidualGaloisRep.adZeroRep_apply_coe, hg, hg', one_mul, mul_one]
-  rfl
-
 lemma adZeroRep_inv_eq_one {g : Γ} (hg : ρbar.adZeroRep g = 1) : ρbar.adZeroRep g⁻¹ = 1 := by
   have : ρbar.adZeroRep g⁻¹ * ρbar.adZeroRep g = 1 := by rw [← map_mul, inv_mul_cancel, map_one]
   rwa [hg, mul_one] at this

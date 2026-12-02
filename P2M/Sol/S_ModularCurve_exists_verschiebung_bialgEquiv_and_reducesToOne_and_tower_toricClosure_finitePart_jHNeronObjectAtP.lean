@@ -304,9 +304,6 @@ theorem resPt_lift (χ₀ : C →ₐ[R] L) :
   intro c
   simp [resPt_apply, Algebra.TensorProduct.lift_tmul]
 
-theorem coe_resPt (η : S ⊗[R] C →ₐ[S] L) :
-    (resPt η : C →+* L) = (η : S ⊗[R] C →+* L).comp (Algebra.TensorProduct.includeRight.toRingHom : C →+* S ⊗[R] C) := rfl
-
 end CONV
 
 section NAT

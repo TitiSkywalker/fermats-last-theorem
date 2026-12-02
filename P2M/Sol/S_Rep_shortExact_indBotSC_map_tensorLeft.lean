@@ -63,17 +63,6 @@ lemma indBot_induction (A : Rep.{u} k G) {P : A.indBot → Prop} (h0 : P 0)
   | add f f' hf hf' => rw [map_add]; exact hadd _ _ hf hf'
   | single g a => rw [E_single]; exact hmk g a
 
-lemma e_square {A B : Rep.{u} k G} (φ : A ⟶ B) :
-    LinearMap.lTensor (G →₀ k) φ.hom.toLinearMap ∘ₗ (e A).toLinearMap = (e B).toLinearMap ∘ₗ (Rep.indBotMap φ).hom.toLinearMap := by
-  refine LinearMap.ext fun x => ?_
-  induction x using indBot_induction A with
-  | h0 => simp
-  | hadd x y hx hy => rw [map_add, map_add, hx, hy]
-  | hmk g a =>
-    change LinearMap.lTensor (G →₀ k) φ.hom.toLinearMap (e A (A.indBotMk g a)) = e B ((Rep.indBotMap φ).hom (A.indBotMk g a))
-    rw [e_indBotMk, LinearMap.lTensor_tmul, Rep.indBotMap_indBotMk, e_indBotMk]
-    rfl
-
 omit [DecidableEq G] in
 
 lemma exact_of_shortExact {T : ShortComplex (Rep.{u} k G)} (hT : T.ShortExact) :

@@ -74,23 +74,6 @@ theorem pushPt_congr {m m' : ↥Λ} (h : m = m')
     pushPt (E.act m) (E.act_over m) P = pushPt (E.act m') (E.act_over m') P := by
   subst h; rfl
 
-theorem lin_pt (φ : E.A ⟶ E.A) (hφ : φ ≫ E.f = E.f) (hφ_lin : ∀ m : ↥Λ, E.act m ≫ φ = φ ≫ E.act m)
-    (x : ↥Λ) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f) :
-    mapPt φ hφ (pushPt (E.act x) (E.act_over x) P) = pushPt (E.act x) (E.act_over x) (mapPt φ hφ P) := by
-  apply Subtype.ext
-  simp only [pushPt, mapPt_coe, Category.assoc, hφ_lin x]
-
-theorem hom_nsmulPt (φ : E.A ⟶ E.A) (hφ : φ ≫ E.f = E.f)
-    (hφ_hom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
-      mapPt φ hφ (E.L.mul t P Q) = E.L.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (P : SchemeHomOver t E.f) :
-    mapPt φ hφ (nsmulPt E.L t n P) = nsmulPt E.L t n (mapPt φ hφ P) := by
-  induction n with
-  | zero => exact hom_one E φ hφ hφ_hom t
-  | succ n ih =>
-    show mapPt φ hφ (E.L.mul t (nsmulPt E.L t n P) P) = E.L.mul t (nsmulPt E.L t n (mapPt φ hφ P)) (mapPt φ hφ P)
-    rw [hφ_hom, ih]
-
 theorem mapPt_comp' (φ : E.A ⟶ E.A) (hφ : φ ≫ E.f = E.f) (ψ : E.A ⟶ E.A) (hψ : ψ ≫ E.f = E.f)
     (hφψ : (φ ≫ ψ) ≫ E.f = E.f) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f) :
     mapPt (φ ≫ ψ) hφψ P = mapPt ψ hψ (mapPt φ hφ P) :=

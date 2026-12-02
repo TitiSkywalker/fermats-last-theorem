@@ -26,61 +26,6 @@ variable (p : ℕ) [hp : Fact p.Prime]
 local notation "k2" => GaloisField p 2
 local notation "Z2" => WittVector p (GaloisField p 2)
 
-theorem p_mem_nonZeroDivisors : ((p : Z2)) ∈ nonZeroDivisors Z2 :=
-  mem_nonZeroDivisors_of_ne_zero (WittVector.p_nonzero p k2)
-
-theorem frobenius_sub_pow_mem (a : Z2) : WittVector.frobenius a - a ^ p ∈ Ideal.span {(p : Z2)} := by
-
-  set z : Z2 := WittVector.frobenius a - a ^ p with hz
-  have hz0 : z.coeff 0 = 0 := by
-    have h : WittVector.constantCoeff z = WittVector.constantCoeff (WittVector.frobenius a) - WittVector.constantCoeff (a ^ p) := by
-      rw [hz, map_sub]
-    rw [WittVector.constantCoeff_apply, WittVector.constantCoeff_apply, map_pow, WittVector.constantCoeff_apply,
-      WittVector.coeff_frobenius_charP, sub_self] at h
-    exact h
-  have hzV : WittVector.verschiebung (z.shift 1) = z := by
-    rw [WittVector.verschiebung_shift z 0 (fun i hi => by interval_cases i; exact hz0)]
-    ext n; rw [WittVector.shift_coeff, zero_add]
-  obtain ⟨y, hy⟩ := (WittVector.frobenius_bijective p k2).2 (z.shift 1)
-  rw [Ideal.mem_span_singleton']
-  refine ⟨y, ?_⟩
-  rw [← hzV, ← hy, WittVector.verschiebung_frobenius]
-
-theorem eq_of_forall_ghostComponent_eq (x y : WittVector p Z2)
-    (h : ∀ n, WittVector.ghostComponent n x = WittVector.ghostComponent n y) : x = y := by
-  let K := FractionRing Z2
-  let ι : Z2 →+* K := algebraMap Z2 K
-  have hι : Function.Injective ι := IsFractionRing.injective Z2 K
-  haveI : Invertible (p : K) := invertibleOfNonzero (by
-    intro h0
-    apply WittVector.p_nonzero p k2
-    apply hι
-    rw [map_natCast, map_zero]; exact h0)
-  apply WittVector.map_injective ι hι
-  apply (WittVector.ghostEquiv p K).injective
-  funext n
-  show WittVector.ghostMap (WittVector.map ι x) n = WittVector.ghostMap (WittVector.map ι y) n
-  rw [WittVector.ghostMap_apply, WittVector.ghostMap_apply]
-  have nat : ∀ w : WittVector p Z2, WittVector.ghostComponent n (WittVector.map ι w) = ι (WittVector.ghostComponent n w) := by
-    intro w
-    rw [WittVector.ghostComponent_apply, WittVector.ghostComponent_apply, aeval_wittPolynomial, aeval_wittPolynomial,
-      map_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [map_mul, map_pow, map_pow, map_natCast, WittVector.map_coeff]
-  rw [nat, nat, h n]
-
-theorem theta_teichmuller (θ : Z2 →+* WittVector p Z2)
-    (hθ : ∀ (a : Z2) (n : ℕ), WittVector.ghostComponent n (θ a) = (⇑(WittVector.frobenius (p := p) (R := k2)))^[n] a)
-    (c : k2) : θ (WittVector.teichmuller p c) = WittVector.teichmuller p (WittVector.teichmuller p c) := by
-  apply eq_of_forall_ghostComponent_eq
-  intro n
-  rw [hθ, WittVector.ghostComponent_teichmuller]
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [Function.iterate_succ_apply', ih, map_pow, WittVector.frobenius_eq_map_frobenius, WittVector.map_teichmuller,
-      frobenius_def, ← (WittVector.teichmuller p).map_pow, ← (WittVector.teichmuller p).map_pow, ← pow_mul, pow_succ, mul_comm]
-
 private theorem _root_.SpecialOfVBasisAux.exists_generator : ∃ ζ : k2, ζ ≠ 0 ∧ ζ ^ p ≠ ζ ∧ ∀ c : k2, c ≠ 0 → ∃ m : ℕ, c = ζ ^ m := by
   classical
   obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := (k2)ˣ)

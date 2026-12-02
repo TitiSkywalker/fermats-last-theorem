@@ -100,72 +100,7 @@ theorem componentAt3_archEmbed3 (v : HeightOneSpectrum (𝓞 ℚ)) (g : GL (Fin 
   rw [Matrix.one_apply, Matrix.one_apply]
   split_ifs <;> simp
 
-theorem componentAt3_localToAdelic3_self (v : HeightOneSpectrum (𝓞 ℚ)) (h : LocalGL3 v) :
-    componentAt3 (𝓞 ℚ) ℚ v (localToAdelic3 v h) = h := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  change (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ v) (AdelicLevel.adeleFin (𝓞 ℚ) ℚ
-      (finMatN (Fin 3) (𝓞 ℚ) ℚ (localMatN (Fin 3) (𝓞 ℚ) ℚ v
-        (h : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) i j)) =
-    (h : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j
-  simp only [finMatN, Matrix.of_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
-    localMatN_apply_self]
-
-theorem componentAt3_localToAdelic3_of_ne {u v : HeightOneSpectrum (𝓞 ℚ)} (huv : u ≠ v)
-    (h : LocalGL3 v) : componentAt3 (𝓞 ℚ) ℚ u (localToAdelic3 v h) = 1 := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  change (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ u) (AdelicLevel.adeleFin (𝓞 ℚ) ℚ
-      (finMatN (Fin 3) (𝓞 ℚ) ℚ (localMatN (Fin 3) (𝓞 ℚ) ℚ v
-        (h : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) i j)) =
-    ((1 : GL (Fin 3) (u.adicCompletion ℚ)) : Matrix (Fin 3) (Fin 3) (u.adicCompletion ℚ)) i j
-  simp only [finMatN, Matrix.of_apply, AdelicLevel.adeleFin_apply, AdelicLevel.finAdeleEval_apply,
-    localMatN_apply_of_ne (Fin 3) (𝓞 ℚ) ℚ v (h : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j huv,
-    Units.val_one]
-
-theorem archComponent3_localToAdelic3 (v : HeightOneSpectrum (𝓞 ℚ)) (h : LocalGL3 v) :
-    archComponent3 (𝓞 ℚ) ℚ (localToAdelic3 v h) = 1 :=
-  Units.ext (by
-    show (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix
-        (finMatN (Fin 3) (𝓞 ℚ) ℚ (localMatN (Fin 3) (𝓞 ℚ) ℚ v
-          (h : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)))) = 1
-    exact mapMatrix_arch_finMatN _ _ _ _)
-
-theorem exists_point (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (h : (v : HeightOneSpectrum (𝓞 ℚ)) → LocalGL3 v)
-    (gA : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    ∃ g : AdelicGL 3 (𝓞 ℚ) ℚ, archComponent3 (𝓞 ℚ) ℚ g = gA ∧ (∀ v ∈ S, componentAt3 (𝓞 ℚ) ℚ v g = h v) ∧
-      ∀ v, v ∉ S → componentAt3 (𝓞 ℚ) ℚ v g = 1 := by
-  classical
-  induction S using Finset.induction_on with
-  | empty =>
-    exact ⟨archEmbed3 gA, archComponent3_archEmbed3 gA, fun v hv => by simp at hv,
-      fun v _ => componentAt3_archEmbed3 v gA⟩
-  | insert a S haS ih =>
-    obtain ⟨g, hga, hgS, hgoff⟩ := ih
-    refine ⟨g * localToAdelic3 a (h a), ?_, ?_, ?_⟩
-    · rw [map_mul, hga, archComponent3_localToAdelic3, mul_one]
-    · intro v hv
-      rcases Finset.mem_insert.mp hv with rfl | hvS
-      · rw [map_mul, hgoff _ haS, componentAt3_localToAdelic3_self, one_mul]
-      · have hva : v ≠ a := fun e => haS (e ▸ hvS)
-        rw [map_mul, hgS v hvS, componentAt3_localToAdelic3_of_ne hva, mul_one]
-    · intro v hv
-      rw [Finset.mem_insert, not_or] at hv
-      rw [map_mul, hgoff v hv.2, componentAt3_localToAdelic3_of_ne hv.1, mul_one]
-
 end Points
-
-theorem isGL3PsiWhittakerFn_of_mem {F : Type} [CommRing F] {ψ : AddChar F ℂ} {W₀ : GL (Fin 3) F → ℂ}
-    (hW₀ : IsGL3PsiWhittakerFn ψ W₀) {W : GL (Fin 3) F → ℂ} (hW : W ∈ gl3CyclicSubspace W₀) :
-    IsGL3PsiWhittakerFn ψ W := by
-  refine Submodule.span_induction (p := fun W _ => IsGL3PsiWhittakerFn ψ W) ?_ ?_ ?_ ?_ hW
-  · rintro _ ⟨h, rfl⟩ x y z g
-    simp only [gl3AmbientRightTranslate_apply, mul_assoc]
-    exact hW₀ x y z (g * h)
-  · intro x y z g; simp
-  · intro f₁ f₂ _ _ h₁ h₂ x y z g
-    simp only [Pi.add_apply, h₁ x y z g, h₂ x y z g, mul_add]
-  · intro c f _ h x y z g
-    simp only [Pi.smul_apply, smul_eq_mul, h x y z g]
-    ring
 
 end TorusGlue3
 

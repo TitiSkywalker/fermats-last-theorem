@@ -143,39 +143,6 @@ theorem phi_algebraMap_germ_eq_jQFun_sub_pow (p : ℕ) [Fact p.Prime] (O : Type)
   rw [hφj a, ha, map_sub, map_pow]
   rfl
 
-theorem phi_algebraMap_germ_eq_jFun (p : ℕ) [Fact p.Prime] (O : Type) [CommRing O]
-    [hint : IsIntegral (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))))]
-    (φ : ↥((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField) →+* ↥(modularFunctionFieldBar (1 * p)))
-    [hne : Nonempty (Scheme.Opens.toScheme ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)))]
-    (hφj : ∀ a : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)),
-      ((φ ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).germToFunctionField
-          ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-            ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤))
-          (((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).app
-              ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)).hom
-            (((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)).appIso ⊤).inv
-              ((Scheme.ΓSpecIso (CommRingCat.of
-                ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))).inv a)))) :
-            ↥(modularFunctionFieldBar (1 * p))) : LaurentSeries (AlgebraicClosure ℚ)) =
-        coeffEmb (AlgebraicClosure ℚ) ((a : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ))
-    (x : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (hx : x ∈ (pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)) :
-    haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-    φ (algebraMap ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x) ↥((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField)
-      (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)) x hx).hom
-        (((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).app
-              ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)).hom
-            (((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)).appIso ⊤).inv
-              ((Scheme.ΓSpecIso (CommRingCat.of
-                ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))).inv (TwoChartIntegralModel.jChartFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p))))))) =
-      ProlongationTuple.jFun 1 p := by
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  rw [RingHom.algebraMap_toAlgebra, ← CommRingCat.comp_apply, TopCat.Presheaf.germ_stalkSpecializes]
-  apply Subtype.ext
-  rw [hφj, TwoChartIntegralModel.coe_jChartFin, IgusaScheme.coe_jFull]
-  rfl
-
 end HorSwapG
 
 namespace FinJ
@@ -281,77 +248,6 @@ end HorSwapG
 
 namespace HorSwapG
 
-theorem stalkClosedPointTo_germ_top {X : Scheme.{0}} {R : CommRingCat.{0}} [IsLocalRing R] (f : Spec R ⟶ X) (s : Γ(X, ⊤)) :
-    (Scheme.stalkClosedPointTo f).hom ((X.presheaf.germ ⊤ (f.base (closedPoint R)) trivial).hom s) =
-      (Scheme.ΓSpecIso R).hom (f.appTop.hom s) := by
-  have h := Scheme.germ_stalkClosedPointTo f ⊤ trivial
-  have h' := congrArg (fun φ => φ.hom s) h
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, Iso.trans_hom, Functor.mapIso_hom,
-    Iso.op_hom] at h'
-  rw [h']
-  congr 1
-
-theorem eval_const (p : ℕ) [Fact p.Prime] (k : Type) [Field k]
-    (ℓ : Spec (CommRingCat.of k) ⟶ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))))
-    (hℓ : ℓ ≫ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))) = 𝟙 _) (c₀ : k) :
-    haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-    (Scheme.stalkClosedPointTo ℓ).hom
-      (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))).presheaf.germ ⊤ (ℓ.base (IsLocalRing.closedPoint k)) trivial).hom
-        (TwoChartIntegralModel.constSection ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p) k c₀)) = c₀ := by
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  rw [stalkClosedPointTo_germ_top]
-  change (Scheme.ΓSpecIso (CommRingCat.of k)).hom (ℓ.appTop.hom
-    (((pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))).appTop).hom
-      ((Scheme.ΓSpecIso (CommRingCat.of k)).inv c₀))) = c₀
-  have happ : (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))).appTop ≫ ℓ.appTop = 𝟙 _ := by
-    rw [← Scheme.Hom.comp_appTop, hℓ, Scheme.Hom.id_appTop]
-  change (((pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))).appTop ≫ ℓ.appTop) ≫
-    (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom ((Scheme.ΓSpecIso (CommRingCat.of k)).inv c₀) = c₀
-  rw [happ, Category.id_comp, ← CommRingCat.comp_apply, Iso.inv_hom_id]
-  rfl
-
-theorem stalkClosedPointTo_SpecMap_germ {R S : CommRingCat.{0}} [IsLocalRing R] [IsLocalRing S] (φ : R ⟶ S) [IsLocalHom φ.hom]
-    (V : (Spec R).Opens) (hV : V = ⊤) (y : Γ(Spec R, V))
-    (h₁ : (Spec.map φ).base (closedPoint S) ∈ V) (h₂ : closedPoint R ∈ V) :
-    (Scheme.stalkClosedPointTo (Spec.map φ)).hom (((Spec R).presheaf.germ V ((Spec.map φ).base (closedPoint S)) h₁).hom y) =
-      φ.hom ((stalkClosedPointIso R).hom.hom (((Spec R).presheaf.germ V (closedPoint R) h₂).hom y)) := by
-  subst hV
-  have e1 := congrArg (fun f => f.hom y) (Scheme.germ_stalkClosedPointTo_Spec (R := R) (S := S) φ)
-  have e2 := congrArg (fun f => f.hom y) (germ_stalkClosedPointIso_hom (R := R))
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at e1 e2
-  erw [e1, e2]
-
-theorem eval_comp (p : ℕ) [Fact p.Prime] (O : Type) [CommRing O] [IsLocalRing O] (k : Type) [Field k]
-    (toκ : O →+* k) [IsLocalHom toκ]
-    (s : Spec (CommRingCat.of O) ⟶ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (ℓ : Spec (CommRingCat.of k) ⟶ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k)))))
-    (hℓbc : ℓ ≫ (DRModel.baseChangeMap toκ) = Spec.map (CommRingCat.ofHom toκ) ≫ s)
-    (U : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).Opens) (G : Γ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))), U))
-    (hU : (ℓ ≫ (DRModel.baseChangeMap toκ)).base (IsLocalRing.closedPoint k) ∈ U)
-    (hU' : s.base (IsLocalRing.closedPoint O) ∈ U) :
-    (Scheme.stalkClosedPointTo (ℓ ≫ (DRModel.baseChangeMap toκ))).hom
-        (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ U _ hU).hom G) =
-      toκ ((Scheme.stalkClosedPointTo s).hom (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ U _ hU').hom G)) := by
-  suffices key : ∀ (t : Spec (CommRingCat.of k) ⟶ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))))) (ht : t.base (IsLocalRing.closedPoint k) ∈ U),
-      t = Spec.map (CommRingCat.ofHom toκ) ≫ s →
-      (Scheme.stalkClosedPointTo t).hom (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ U _ ht).hom G) =
-        toκ ((Scheme.stalkClosedPointTo s).hom (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ U _ hU').hom G)) from key _ hU hℓbc
-  intro t ht e
-  subst e
-  haveI : IsLocalHom (CommRingCat.ofHom toκ).hom := ‹IsLocalHom toκ›
-  have hpt : (Spec.map (CommRingCat.ofHom toκ)).base (closedPoint k) = closedPoint O := Spec_closedPoint
-
-  rw [Scheme.stalkClosedPointTo_comp]
-  change (Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom toκ))).hom
-      ((s.stalkMap ((Spec.map (CommRingCat.ofHom toκ)).base (closedPoint k))).hom
-        (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ U (s.base ((Spec.map (CommRingCat.ofHom toκ)).base (closedPoint k))) ht).hom G)) =
-    toκ ((stalkClosedPointIso (CommRingCat.of O)).hom.hom ((s.stalkMap (closedPoint O)).hom
-        (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ U (s.base (closedPoint O)) hU').hom G)))
-  erw [Scheme.Hom.germ_stalkMap_apply s U ((Spec.map (CommRingCat.ofHom toκ)).base (closedPoint k)) ht,
-    Scheme.Hom.germ_stalkMap_apply s U (closedPoint O) hU']
-  have hV : s ⁻¹ᵁ U = ⊤ := Scheme.preimage_eq_top_of_closedPoint_mem s hU'
-  exact stalkClosedPointTo_SpecMap_germ (CommRingCat.ofHom toκ) (s ⁻¹ᵁ U) hV _ _ _
-
 end HorSwapG
 
 namespace HratBridge
@@ -399,11 +295,6 @@ theorem surjective_residue_comp_of_section
   intro hu
   have h0 : τ.hom (c.hom o - a) = 0 := by rw [map_sub, hτ, sub_self]
   exact (hu.map τ.hom).ne_zero h0
-
-theorem baseChangeMap_snd (p : ℕ) [Fact p.Prime] {O κ : Type} [CommRing O] [CommRing κ] (r : O →+* κ) :
-    DRModel.baseChangeMap (p := p) r ≫ pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))) =
-      pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ))) ≫ Spec.map (CommRingCat.ofHom r) := by
-  simp only [DRModel.baseChangeMap, pullback.map, pullback.lift_snd]
 
 end HratBridge
 

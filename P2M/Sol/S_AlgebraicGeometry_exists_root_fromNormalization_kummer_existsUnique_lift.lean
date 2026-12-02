@@ -106,10 +106,6 @@ noncomputable def secAlgEquiv (V : X.Opens) [Nonempty V] :
     rw [secIso_hom_app, IsScalarTower.algebraMap_apply Γ(X, V) X.functionField (KA k g)]
     rfl)
 
-theorem secAlgEquiv_apply (V : X.Opens) [Nonempty V] (z : Γ(Spec (CommRingCat.of (KA k g)), (fK k g) ⁻¹ᵁ V)) :
-    letI := ((fK k g).app V).hom.toAlgebra
-    secAlgEquiv k g V z = (secIso k g V).hom z := rfl
-
 end KummerAlgebra
 
 theorem algebraMap_germ (U : X.Opens) (x : X) (hx : x ∈ U) (s : Γ(X, U)) :

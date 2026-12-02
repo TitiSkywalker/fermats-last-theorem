@@ -58,10 +58,6 @@ theorem Triv.of_iso_unit (φ : S ⟶ T) {A : T.Modules} (e : A ≅ 𝟙_ _) : Tr
 theorem Triv.comp (φ : S ⟶ T) {ψ : T ⟶ V} {A : V.Modules} (h : Triv ψ A) : Triv (φ ≫ ψ) A :=
   (triv_comp_iff φ ψ A).mpr (Triv.of_iso_unit φ h.some)
 
-theorem triv_id_iff (A : T.Modules) : Triv (𝟙 T) A ↔ Nonempty (A ≅ 𝟙_ _) :=
-  ⟨fun h => ⟨((Scheme.Modules.pullbackId T).app A).symm ≪≫ h.some⟩,
-    fun h => ⟨(Scheme.Modules.pullbackId T).app A ≪≫ h.some⟩⟩
-
 def pbComp (φ : S ⟶ T) (ψ : T ⟶ V) (A : V.Modules) :
     (Scheme.Modules.pullback (φ ≫ ψ)).obj A ≅
       (Scheme.Modules.pullback φ).obj ((Scheme.Modules.pullback ψ).obj A) :=
@@ -114,12 +110,6 @@ theorem whiskerLeft_slice₁ (C Y Z : Over Sk) (y : 𝟙_ (Over Sk) ⟶ Y) :
 theorem lift_toUnit_eq (Y Z : Over Sk) (z : 𝟙_ (Over Sk) ⟶ Z) :
     lift (𝟙 Y) (toUnit Y ≫ z) = lift (𝟙 Y) (toUnit Y) ≫ (Y ◁ z) := by
   apply CartesianMonoidalCategory.hom_ext <;> simp
-
-theorem slice₁_left (X W : Over Sk) (x : 𝟙_ (Over Sk) ⟶ X) :
-    (slice₁ X W x).left = rigSection X.hom W.hom ⟨x.left, Over.w x⟩ := rfl
-
-theorem whiskerLeft_left (Y : Over Sk) {T W : Over Sk} (τ : T ⟶ W) :
-    (Y ◁ τ).left = baseChangeSnd Y.hom (⟨τ.left, Over.w τ⟩ : SchemeHomOver T.hom W.hom) := rfl
 
 end Slices
 

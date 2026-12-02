@@ -124,16 +124,6 @@ theorem coe_algebraMap_R (c : Zp) :
   rw [RingHom.comp_apply, IntermediateField.algebraMap_apply] at h'
   exact h'
 
-theorem algebraMap_comp_aeval_adjoin (s : F) :
-    (algebraMap ↥(Algebra.adjoin Zp ({s} : Set F)) F).comp
-        (aeval (⟨s, Algebra.subset_adjoin rfl⟩ : ↥(Algebra.adjoin Zp ({s} : Set F)))).toRingHom
-      = (aeval (R := Zp) s).toRingHom := by
-  refine Polynomial.ringHom_ext (fun c => ?_) ?_
-  · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_C]
-    rfl
-  · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_X]
-    rfl
-
 theorem exists_bivariate_of_isIntegral_adjoin {s b : F}
     (h : IsIntegral ↥(Algebra.adjoin Zp ({s} : Set F)) b) :
     ∃ P : Polynomial (Polynomial Zp), P.Monic ∧ P.eval₂ (aeval (R := Zp) s).toRingHom b = 0 := by

@@ -40,10 +40,6 @@ noncomputable def ev {A T : Scheme.{u}} (a : A ⟶ Spec (.of K)) {h : T ⟶ Spec
     (t : SchemeHomOver (𝟙 _) h) : ev a t ≫ pullback.snd a h = a ≫ t.1 := by
   simp only [ev, pullback.lift_snd]
 
-theorem ev_congr {A T : Scheme.{u}} (a : A ⟶ Spec (.of K)) {h : T ⟶ Spec (.of K)}
-    {t t' : SchemeHomOver (𝟙 _) h} (e : t.1 = t'.1) : ev a t = ev a t' := by
-  obtain ⟨t, ht⟩ := t; obtain ⟨t', ht'⟩ := t'; cases e; rfl
-
 theorem exists_ev_of_isAlgEquivZero {A : Scheme.{u}} {a : A ⟶ Spec (.of K)} {L : A.Modules}
     (hL : IsAlgEquivZero a L) :
     ∃ (T : Scheme.{u}) (h : T ⟶ Spec (.of K)) (_ : LocallyOfFiniteType h) (_ : GeometricallyIntegral h)

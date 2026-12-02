@@ -80,50 +80,6 @@ theorem not_isUnit_const [IsDomain W] {π : W} (hπ : Irreducible π) {E : ℕ} 
   rw [hE'] at this
   linear_combination this
 
-theorem eq_zero_of_const_eq_zero [IsNoetherianRing W] [IsLocalRing W] {τ : W} (hτ : ¬ IsUnit τ) (w : W)
-    (h : const τ w = 0) : w = 0 := by
-  rw [const, mk_eq_mk, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at h
-  obtain ⟨Q, hQ⟩ := h
-  set d : Fin 2 →₀ ℕ := Finsupp.single 0 1 + Finsupp.single 1 1 with hd
-  have hXX : (MvPowerSeries.X 0 * MvPowerSeries.X 1 : MvPowerSeries (Fin 2) W) = MvPowerSeries.monomial d 1 := by
-    rw [MvPowerSeries.X_def, MvPowerSeries.X_def, MvPowerSeries.monomial_mul_monomial, one_mul]
-
-  have hcoeffXX : ∀ n : ℕ, MvPowerSeries.coeff ((n + 1) • d) (MvPowerSeries.X 0 * MvPowerSeries.X 1 * Q) =
-      MvPowerSeries.coeff (n • d) Q := by
-    intro n
-    rw [hXX, MvPowerSeries.coeff_monomial_mul, if_pos (by rw [succ_nsmul]; exact le_add_self), one_mul,
-      show (n + 1) • d - d = n • d by rw [succ_nsmul, add_tsub_cancel_right]]
-  have hcoeffXX0 : MvPowerSeries.coeff (0 : Fin 2 →₀ ℕ) (MvPowerSeries.X 0 * MvPowerSeries.X 1 * Q) = 0 := by
-    rw [hXX, MvPowerSeries.coeff_monomial_mul, if_neg]
-    intro hle; have := hle 0; simp [hd, Finsupp.add_apply] at this
-  have hstep : ∀ n : ℕ, MvPowerSeries.coeff (n • d) Q = τ * MvPowerSeries.coeff ((n + 1) • d) Q := by
-    intro n
-    have := congrArg (MvPowerSeries.coeff ((n + 1) • d)) hQ
-    rw [MvPowerSeries.coeff_C, if_neg (by
-        intro h0
-        have := congrArg (fun m : Fin 2 →₀ ℕ => m 0) h0
-        simp [hd, Finsupp.add_apply] at this), sub_mul, map_sub, hcoeffXX,
-      MvPowerSeries.coeff_C_mul] at this
-    linear_combination -this
-  have h0 : w = -(τ * MvPowerSeries.coeff (0 • d) Q) := by
-    have := congrArg (MvPowerSeries.coeff (0 : Fin 2 →₀ ℕ)) hQ
-    rw [MvPowerSeries.coeff_C, if_pos rfl, sub_mul, map_sub, hcoeffXX0, MvPowerSeries.coeff_C_mul, zero_sub] at this
-    rw [zero_nsmul]; exact this
-  have hpow : ∀ n : ℕ, MvPowerSeries.coeff (0 • d) Q = τ ^ n * MvPowerSeries.coeff (n • d) Q := by
-    intro n
-    induction n with
-    | zero => rw [pow_zero, one_mul]
-    | succ n ih => rw [ih, hstep n, pow_succ, mul_assoc]
-  have hmem : w ∈ ⨅ n : ℕ, (Ideal.span {τ} : Ideal W) ^ n := by
-    rw [Ideal.mem_iInf]
-    intro n
-    rw [h0, hpow n, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
-    exact ⟨-(τ * MvPowerSeries.coeff (n • d) Q), by ring⟩
-  have hne : (Ideal.span {τ} : Ideal W) ≠ ⊤ := by
-    rw [Ne, Ideal.span_singleton_eq_top]; exact hτ
-  rw [Ideal.iInf_pow_eq_bot_of_isLocalRing _ hne] at hmem
-  simpa using hmem
-
 noncomputable def freePart (f : MvPowerSeries (Fin 2) W) : MvPowerSeries (Fin 2) W :=
   fun m => if m 0 = 0 then MvPowerSeries.coeff m f else 0
 

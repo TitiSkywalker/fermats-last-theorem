@@ -44,11 +44,6 @@ theorem exists_modularPolynomialData_evalSymm' (ℓ : ℕ) [hℓ : Fact (Nat.Pri
   obtain ⟨data, hcoeff⟩ := PhiGen.exists_modularPolynomialData_coeff_eq hc hint hmem
   exact ⟨data, PhiGen.evalSymm_of_coeff_evalAtJ_eq hζ hc data hcoeff⟩
 
-theorem modularPolynomialFamily' : ModularPolynomialFamily :=
-  fun ℓ _ hℓ => by
-    haveI : Fact (Nat.Prime ℓ) := ⟨hℓ⟩
-    exact exists_modularPolynomialData_evalSymm' ℓ
-
 end ModularCurve
 
 end

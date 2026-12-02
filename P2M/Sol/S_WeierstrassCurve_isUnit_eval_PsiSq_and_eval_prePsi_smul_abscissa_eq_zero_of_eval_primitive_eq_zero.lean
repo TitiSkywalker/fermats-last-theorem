@@ -45,20 +45,6 @@ theorem separable_preΨ' {n : ℕ} (hu : IsUnit ((n : R) * W.Δ)) : (W.preΨ' n)
   · exact W.separable_prePsi_of_isUnit_of_even hn hu
   · exact W.separable_prePsi_of_isUnit hn hu
 
-theorem eq_zero_of_pow_nsmul_of_zsmul {M : Type*} [AddCommGroup M] {p : ℕ} (hp : p.Prime) {a : ℤ}
-    (ha : ¬ (p : ℤ) ∣ a) (k : ℕ) {Q : M} (hk : (p ^ k) • Q = 0) (haQ : a • Q = 0) : Q = 0 := by
-  have hpa : IsCoprime ((p : ℤ) ^ k) a :=
-    IsCoprime.pow_left (((Nat.prime_iff_prime_int.mp hp).coprime_iff_not_dvd).mpr ha)
-  obtain ⟨c, d, hcd⟩ := hpa
-  have hk' : ((p : ℤ) ^ k) • Q = 0 := by rw [← Nat.cast_pow, natCast_zsmul]; exact hk
-  calc Q = (1 : ℤ) • Q := (one_zsmul Q).symm
-    _ = (c * (p : ℤ) ^ k + d * a) • Q := by rw [hcd]
-    _ = 0 := by rw [add_smul, mul_smul, mul_smul, hk', haQ, smul_zero, smul_zero, add_zero]
-
-theorem nsmul_zsmul_comm {M : Type*} [AddCommGroup M] (n : ℕ) (a : ℤ) (P : M) :
-    n • (a • P) = a • (n • P) := by
-  rw [← natCast_zsmul, smul_smul, mul_comm, ← smul_smul, natCast_zsmul]
-
 end Helpers
 
 section Field
@@ -79,11 +65,6 @@ theorem evalEval_ψ_sq {x y : F} (h : W.toAffine.Equation x y) (n : ℤ) :
   rw [map_pow, evalPt_mk, evalPt_mk, evalEval_C] at e2
   rw [evalPt_mk, evalPt_mk] at e
   rw [e, e2]
-
-theorem evalEval_φ {x y : F} (h : W.toAffine.Equation x y) (n : ℤ) :
-    (W.φ n).evalEval x y = (W.Φ n).eval x := by
-  have e := congrArg (evalPt W h) (Affine.CoordinateRing.mk_φ (W := W) n)
-  rwa [evalPt_mk, evalPt_mk, evalEval_C] at e
 
 theorem exists_equation [IsAlgClosed F] (x : F) : ∃ y, W.toAffine.Equation x y := by
   let q : F[X] := X ^ 2 + C (W.a₁ * x + W.a₃) * X - C (x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆)

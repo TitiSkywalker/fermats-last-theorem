@@ -388,10 +388,6 @@ theorem lift_injective : Function.Injective (lift (K' := K') (F' := F') hfg hfg'
   apply Place.ext
   rw [← comap_lift hfg hfg' hgen P, ← comap_lift hfg hfg' hgen Q, hPQ]
 
-theorem lift_new (v' : Place K' F') (hv' : ∀ v, lift hfg hfg' hgen v ≠ v') (v : Place K F) :
-    v'.toValuationSubring.comap (algebraMap F F') ≠ v.toValuationSubring :=
-  fun h => hv' v (eq_lift_of_comap_eq hfg hfg' hgen h).symm
-
 def con (D : Divisor K F) : Divisor K' F' := Finsupp.mapDomain (lift hfg hfg' hgen) D
 
 theorem con_apply_lift (D : Divisor K F) (v : Place K F) :

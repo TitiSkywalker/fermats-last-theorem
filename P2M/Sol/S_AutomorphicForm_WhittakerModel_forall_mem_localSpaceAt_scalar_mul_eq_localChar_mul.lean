@@ -38,11 +38,6 @@ abbrev finM (w : HeightOneSpectrum (𝓞 ℚ)) (g : G2) : Matrix (Fin 2) (Fin 2)
   (AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ w).mapMatrix
     ((AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸))
 
-theorem archM_mul (g h : G2) : archM (g * h) = archM g * archM h := (RingHom.mapMatrix _).map_mul _ _
-theorem finM_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g h : G2) : finM w (g * h) = finM w g * finM w h := by
-  show (RingHom.mapMatrix _) ((RingHom.mapMatrix _) (_ * _)) = _
-  rw [map_mul, map_mul]
-
 theorem eq_of_components {g h : G2} (ha : archM g = archM h) (hf : ∀ w, finM w g = finM w h) : g = h :=
   Units.ext (AdelicDock.matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 ℚ) ℚ ha
     (AdelicDock.matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 ℚ) ℚ hf))

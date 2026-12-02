@@ -347,14 +347,6 @@ local notation "𝕎" => WittVector p K
 
 open CerednikDrinfeld CerednikDrinfeld.GradedCartierModuleData
 
-theorem map_varpi_map_varpi (D : GradedCartierModuleData p K j) (S : Submodule 𝕎 D.M) :
-    (S.map D.varpi).map D.varpi = S.map ((p : 𝕎) • (LinearMap.id : D.M →ₗ[𝕎] D.M)) := by
-  rw [← Submodule.map_comp]
-  congr 1
-  ext x
-  simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply, D.varpi_varpi x]
-  rw [Nat.cast_smul_eq_nsmul]
-
 theorem length_piece_quot_varpi_varpi (D : GradedCartierModuleData p K j)
     (hPi : Function.Injective D.varpi) (i k : Fin 2) (hik : i + 1 = k) (hki : k + 1 = i) :
     Module.length 𝕎 (↥(D.piece i) ⧸

@@ -256,28 +256,6 @@ theorem one_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrde
   rw [Algebra.TensorProduct.one_def]
   exact tmul_mem_finiteAdeleBox hΛ.one_mem fun v => one_mem _
 
-theorem mul_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    {u v : 𝔸f} (hu : u ∈ Submodule.finiteAdeleBox Λ) (hv : v ∈ Submodule.finiteAdeleBox Λ) :
-    u * v ∈ Submodule.finiteAdeleBox Λ := by
-  induction hu using AddSubgroup.closure_induction with
-  | mem u hu' =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hu'
-    induction hv using AddSubgroup.closure_induction with
-    | mem v hv' =>
-      obtain ⟨z', hz', c', hc', rfl⟩ := hv'
-      rw [Algebra.TensorProduct.tmul_mul_tmul]
-      exact tmul_mem_finiteAdeleBox (hΛ.mul_mem hz hz') fun w => mul_mem (hc w) (hc' w)
-    | zero => rw [mul_zero]; exact zero_mem _
-    | add v v' _ _ ihv ihv' => rw [mul_add]; exact add_mem ihv ihv'
-    | neg v _ ihv =>
-      convert neg_mem ihv using 1
-      exact mul_neg (α := 𝔸f) _ _
-  | zero => rw [zero_mul]; exact zero_mem _
-  | add u u' _ _ ihu ihu' => rw [add_mul]; exact add_mem ihu ihu'
-  | neg u _ ihu =>
-    convert neg_mem ihu using 1
-    exact neg_mul (α := 𝔸f) _ _
-
 theorem mem_ofFiniteIdele_iff' (R : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔸f)ˣ) (z : ℍ[ℚ, a, b]) :
     z ∈ Submodule.ofFiniteIdele R g ↔
       ((g⁻¹ : (𝔸f)ˣ) : 𝔸f) * (z ⊗ₜ[ℚ] (1 : IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ Submodule.finiteAdeleBox R := by
@@ -289,14 +267,6 @@ theorem mem_ofFiniteIdele_iff' (R : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔸f)ˣ
     exact ht
   · intro h
     exact ⟨_, h, by simp⟩
-
-theorem ofFiniteIdele_le_of_inv_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    {g g' : (𝔸f)ˣ} (h : ((g'⁻¹ * g : (𝔸f)ˣ) : 𝔸f) ∈ Submodule.finiteAdeleBox Λ) :
-    Submodule.ofFiniteIdele Λ g ≤ Submodule.ofFiniteIdele Λ g' := by
-  intro z hz
-  rw [mem_ofFiniteIdele_iff'] at hz ⊢
-  have := mul_mem_finiteAdeleBox hΛ h hz
-  rwa [Units.val_mul, mul_assoc, Units.mul_inv_cancel_left] at this
 
 theorem finiteAdeleBox_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (h : S ≤ R) :
     Submodule.finiteAdeleBox S ≤ Submodule.finiteAdeleBox R := by
@@ -322,8 +292,6 @@ theorem inv_mul_mem_finiteAdeleBox_of_le {Λ : Submodule ℤ ℍ[ℚ, a, b]} (h�
 noncomputable def ratIdele (s : ℚ) (hs : s ≠ 0) : (𝔸f)ˣ :=
   Units.map (algebraMap ℚ (𝔸f)).toMonoidHom (Units.mk0 s hs)
 
-theorem val_ratIdele (s : ℚ) (hs : s ≠ 0) : ((ratIdele (a := a) (b := b) s hs : (𝔸f)ˣ) : 𝔸f) = algebraMap ℚ (𝔸f) s := rfl
-
 theorem val_ratIdele_inv (s : ℚ) (hs : s ≠ 0) :
     (((ratIdele (a := a) (b := b) s hs)⁻¹ : (𝔸f)ˣ) : 𝔸f) = algebraMap ℚ (𝔸f) s⁻¹ := by
   rw [ratIdele, ← map_inv, Units.coe_map, Units.val_inv_eq_inv_val, Units.val_mk0]
@@ -334,31 +302,6 @@ theorem mem_ofFiniteIdele_mul_ratIdele_iff (R : Submodule ℤ ℍ[ℚ, a, b]) (g
     z ∈ Submodule.ofFiniteIdele R (g * ratIdele s hs) ↔ s⁻¹ • z ∈ Submodule.ofFiniteIdele R g := by
   rw [mem_ofFiniteIdele_iff', mem_ofFiniteIdele_iff', mul_inv_rev, Units.val_mul, val_ratIdele_inv,
     ← Algebra.smul_def, smul_mul_assoc, ← mul_smul_comm, TensorProduct.smul_tmul']
-
-theorem smul_inv_mul_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    {g g' : (𝔸f)ˣ} {s : ℕ} (hs : s ≠ 0)
-    (h : ∀ z ∈ Submodule.ofFiniteIdele Λ g, (s : ℤ) • z ∈ Submodule.ofFiniteIdele Λ g') :
-    ((s : ℕ) : ℚ) • ((g'⁻¹ * g : (𝔸f)ˣ) : 𝔸f) ∈ Submodule.finiteAdeleBox Λ := by
-  have hsQ : ((s : ℕ) : ℚ) ≠ 0 := by exact_mod_cast hs
-  have hle : Submodule.ofFiniteIdele Λ (g * ratIdele (s : ℚ) hsQ) ≤ Submodule.ofFiniteIdele Λ g' := by
-    intro z hz
-    rw [mem_ofFiniteIdele_mul_ratIdele_iff] at hz
-    have := h _ hz
-    rwa [← Int.cast_smul_eq_zsmul ℚ, Int.cast_natCast, smul_smul, mul_inv_cancel₀ hsQ, one_smul] at this
-  have hmem := inv_mul_mem_finiteAdeleBox_of_le hΛ hle
-  rwa [← mul_assoc, Units.val_mul, val_ratIdele, ← Algebra.commutes, ← Algebra.smul_def] at hmem
-
-theorem mem_finiteAdeleBox_of_coprime {Λ : Submodule ℤ ℍ[ℚ, a, b]} {A : 𝔸f} {M c : ℕ}
-    (hcop : Nat.Coprime M c)
-    (hM : ((M : ℕ) : ℚ) • A ∈ Submodule.finiteAdeleBox Λ) (hc : ((c : ℕ) : ℚ) • A ∈ Submodule.finiteAdeleBox Λ) :
-    A ∈ Submodule.finiteAdeleBox Λ := by
-  obtain ⟨u, v, huv⟩ := Nat.isCoprime_iff_coprime.mpr hcop
-  have e : A = (u : ℚ) • (((M : ℕ) : ℚ) • A) + (v : ℚ) • (((c : ℕ) : ℚ) • A) := by
-    rw [smul_smul, smul_smul, ← add_smul]
-    have : (u : ℚ) * (M : ℚ) + (v : ℚ) * (c : ℚ) = 1 := by exact_mod_cast huv
-    rw [this, one_smul]
-  rw [e, Int.cast_smul_eq_zsmul, Int.cast_smul_eq_zsmul]
-  exact add_mem (AddSubgroup.zsmul_mem _ hM u) (AddSubgroup.zsmul_mem _ hc v)
 
 end Box
 

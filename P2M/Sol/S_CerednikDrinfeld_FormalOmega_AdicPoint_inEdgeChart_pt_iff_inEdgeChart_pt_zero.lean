@@ -103,13 +103,6 @@ theorem one_tmul_mem_sup_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f
       · show T (a + b) ∈ _
         rw [map_add]; exact add_mem ha hb
 
-theorem vertexNondegAt_map_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f) (d : DeligneDatum (K := K) π B)
-    (𝔭' : Ideal B') (M : FullLattice 𝒪 K) :
-    (d.map π f).VertexNondegAt π 𝔭' M ↔ d.VertexNondegAt π (Ideal.comap f 𝔭') M := by
-  unfold DeligneDatum.VertexNondegAt
-  refine forall_congr' fun v => imp_congr_right fun _ => not_congr ?_
-  exact one_tmul_mem_sup_iff f hf M (d.line M) 𝔭' v
-
 theorem edgeNondegAt_map_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f) (d : DeligneDatum (K := K) π B)
     (𝔭' : Ideal B') (M' M : FullLattice 𝒪 K) :
     (d.map π f).EdgeNondegAt π 𝔭' M' M ↔ d.EdgeNondegAt π (Ideal.comap f 𝔭') M' M := by

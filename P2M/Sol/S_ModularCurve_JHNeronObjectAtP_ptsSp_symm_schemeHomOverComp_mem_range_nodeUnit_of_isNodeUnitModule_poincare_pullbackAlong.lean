@@ -327,15 +327,6 @@ theorem mul_eq_mul_of_eq {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spe
     ∀ a b : SchemeHomOver s' g, L.mul s' a b = Lc.mul s' a b := by
   subst h; exact hs
 
-theorem mul_val_congr {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R g) {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s')
-    (a b : SchemeHomOver s g) (a' b' : SchemeHomOver s' g) (ha : a.1 = a'.1) (hb : b.1 = b'.1) :
-    (L.mul s a b).1 = (L.mul s' a' b').1 := by
-  subst h
-  obtain rfl : a = a' := Subtype.ext ha
-  obtain rfl : b = b' := Subtype.ext hb
-  rfl
-
 theorem mul_eq_all (L₂ : RelativeGroupLaw (baseRing p) O.g)
     (hone : ∀ {T : Scheme.{0}} (s : T ⟶ base p), (L₂.one s).1 = (O.L.one s).1)
     {T : Scheme.{0}} (s : T ⟶ base p) (x y : SchemeHomOver s O.g) : L₂.mul s x y = O.L.mul s x y := by

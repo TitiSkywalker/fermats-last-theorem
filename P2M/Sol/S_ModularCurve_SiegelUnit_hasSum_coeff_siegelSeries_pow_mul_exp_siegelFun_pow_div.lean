@@ -78,12 +78,6 @@ theorem coeff_pp_stable (hP : ∀ n, (P n).coeff 0 = 1) {m N : ℕ} (h : m ≤ N
   have := coeff_prod_range_fac hP m N h
   rwa [← coe_pp, ← coe_pp, Polynomial.coeff_coe, Polynomial.coeff_coe] at this
 
-theorem map_fac {S : Type*} [CommRing S] (φ : R →+* S) (P : ℕ → R[X]) (n : ℕ) :
-    PowerSeries.map φ (fac P n) = fac (fun k => (P k).map φ) n := by
-  ext i
-  rw [PowerSeries.coeff_map, fac, fac, Polynomial.coeff_coe, Polynomial.coeff_coe,
-    ← Polynomial.map_expand, Polynomial.coeff_map]
-
 section Topological
 
 variable [TopologicalSpace R]
@@ -119,20 +113,6 @@ theorem continuous_map {S : Type*} [CommRing S] [TopologicalSpace S] (φ : R →
   intro d
   simp only [PowerSeries.coeff_map]
   exact (hφ.tendsto _).comp (PowerSeries.WithPiTopology.continuous_coeff R d).continuousAt
-
-theorem map_W {S : Type*} [CommRing S] [TopologicalSpace S] [T2Space S] (φ : R →+* S)
-    (hφ : Continuous φ) (hP : ∀ n, (P n).coeff 0 = 1) :
-    PowerSeries.map φ (W P) = W (fun k => (P k).map φ) := by
-  have h1 : HasProd (fac P) (W P) := (multipliable_fac hP).hasProd
-  have h2 := h1.map (PowerSeries.map φ) (continuous_map φ hφ)
-  have hfun : (⇑(PowerSeries.map φ) ∘ fac P) = fac (fun k => (P k).map φ) := funext fun n => map_fac φ P n
-  rw [hfun] at h2
-  exact h2.tprod_eq.symm
-
-theorem constantCoeff_W [T2Space R] (hP : ∀ n, (P n).coeff 0 = 1) :
-    PowerSeries.constantCoeff (W P) = 1 := by
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_W hP (le_refl 0), pp_zero,
-    Polynomial.coeff_one_zero]
 
 end Topological
 
@@ -386,13 +366,6 @@ theorem multipliable_eval (hP : ∀ n, (P n).coeff 0 = 1)
   (multipliable_one_add_of_summable (summable_norm_eval_sub_one hP hdom hq)).congr
     fun _ => add_sub_cancel 1 _
 
-theorem tprod_eval_ne_zero (hP : ∀ n, (P n).coeff 0 = 1)
-    (hdom : ∀ n k, ‖(P n).coeff k‖ ≤ ‖M.coeff k‖) {q : ℂ} (hq : ‖q‖ < 1)
-    (hne : ∀ n : ℕ, (P n).eval (q ^ (n + 1)) ≠ 0) : (∏' n : ℕ, (P n).eval (q ^ (n + 1))) ≠ 0 := by
-  have h := tprod_one_add_ne_zero_of_summable (f := fun n : ℕ => (P n).eval (q ^ (n + 1)) - 1)
-    (fun n => by rw [add_sub_cancel]; exact hne n) (summable_norm_eval_sub_one hP hdom hq)
-  simpa only [add_sub_cancel] using h
-
 theorem tsum_coeff_pp_mul_pow (P : ℕ → ℂ[X]) (N : ℕ) (q : ℂ) :
     ∑' m : ℕ, (pp P N).coeff m * q ^ m = ∏ n ∈ Finset.range N, (P n).eval (q ^ (n + 1)) := by
   rw [← eval_pp, Polynomial.eval_eq_sum, Polynomial.sum_def]
@@ -438,25 +411,6 @@ namespace ArchSkel
 
 abbrev R₀ : Type := integralClosure ℤ ℂ
 
-theorem isIntegral_zeta (N : ℕ) (hN : 0 < N) (s : ℤ) :
-    IsIntegral ℤ (cexp (2 * π * I * (s : ℂ) / (N : ℂ))) := by
-  refine IsIntegral.of_pow hN ?_
-  have : cexp (2 * π * I * (s : ℂ) / (N : ℂ)) ^ N = 1 := by
-    rw [← Complex.exp_nat_mul]
-    have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
-    rw [show (N : ℂ) * (2 * π * I * (s : ℂ) / (N : ℂ)) = s * (2 * π * I) by field_simp]
-    exact Complex.exp_int_mul_two_pi_mul_I s
-  rw [this]; exact isIntegral_one
-
-def zeta0 (N : ℕ) (hN : 0 < N) (s : ℤ) : R₀ := ⟨_, isIntegral_zeta N hN s⟩
-
-def Pz (N : ℕ) [NeZero N] (r : ℕ) (u v : R₀) (k : ℕ) : R₀[X] :=
-  (if ((k + 1 : ℕ) : ZMod N) = (r : ZMod N) then 1 - Polynomial.C u * Polynomial.X else 1) *
-  (if ((k + 1 : ℕ) : ZMod N) = -(r : ZMod N) then 1 - Polynomial.C v * Polynomial.X else 1)
-
-theorem Pz_coeff_zero (N : ℕ) [NeZero N] (r : ℕ) (u v : R₀) (k : ℕ) : (Pz N r u v k).coeff 0 = 1 := by
-  unfold Pz; split_ifs <;> simp
-
 def qN (N : ℕ) (τ : UpperHalfPlane) : ℂ := cexp (2 * π * I * (τ : ℂ) / (N : ℂ))
 
 theorem qN_eq_qParam (N : ℕ) (τ : UpperHalfPlane) :
@@ -473,24 +427,6 @@ theorem norm_qN_lt_one (N : ℕ) (hN : 0 < N) (τ : UpperHalfPlane) : ‖qN N τ
   have h4 : -2 * π * (τ : ℂ).im / N = -(2 * π * (τ : ℂ).im / N) := by ring
   linarith
 
-theorem tendsto_qN (N : ℕ) (hN : 0 < N) : Tendsto (qN N) UpperHalfPlane.atImInfty (𝓝 0) := by
-  have := UpperHalfPlane.qParam_tendsto_atImInfty (h := (N : ℝ)) (by exact_mod_cast hN)
-  exact this.congr fun τ => (qN_eq_qParam N τ).symm
-
-theorem exists_qN_eq (N : ℕ) (hN : 0 < N) {ρ : ℝ} (hρ0 : 0 < ρ) (hρ1 : ρ < 1) :
-    ∃ τ : UpperHalfPlane, qN N τ = ρ := by
-  have hNr : (N : ℝ) ≠ 0 := by exact_mod_cast hN.ne'
-  have him : 0 < (Function.Periodic.invQParam (N : ℝ) (ρ : ℂ)).im := by
-    rw [Function.Periodic.im_invQParam, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hρ0]
-    have hlog : Real.log ρ < 0 := Real.log_neg hρ0 hρ1
-    have h2 : (0 : ℝ) < N := by exact_mod_cast hN
-    have : -(N : ℝ) / (2 * π) < 0 := by
-      rw [neg_div]; exact neg_neg_of_pos (by positivity)
-    exact mul_pos_of_neg_of_neg this hlog
-  refine ⟨UpperHalfPlane.mk _ him, ?_⟩
-  rw [qN_eq_qParam, UpperHalfPlane.coe_mk]
-  exact Function.Periodic.qParam_right_inv hNr (by exact_mod_cast hρ0.ne')
-
 theorem rho_pow (N : ℕ) (hN : 0 < N) (r s : ℕ) :
     (-cexp (π * I * (s : ℂ) * ((r : ℂ) - (N : ℂ)) / (N : ℂ) ^ 2)) ^ (12 * N) =
       cexp (2 * π * I * ((6 * s * r : ℕ) : ℂ) / (N : ℂ)) := by
@@ -500,41 +436,6 @@ theorem rho_pow (N : ℕ) (hN : 0 < N) (r s : ℕ) :
   push_cast
   field_simp
   ring
-
-theorem N_mul_inv_one_sub (N : ℕ) (ζ : ℂ) (hζN : ζ ^ N = 1) (hζ : ζ ≠ 1) :
-    (N : ℂ) * (1 - ζ)⁻¹ = ∑ k ∈ Finset.range N, ∑ j ∈ Finset.range (k + 1), ζ ^ j := by
-  have hne : (1 - ζ) ≠ 0 := sub_ne_zero.mpr (Ne.symm hζ)
-  have hgeom : ∑ k ∈ Finset.range N, ζ ^ k = 0 := by
-    have h := mul_geom_sum ζ N
-    rw [hζN, sub_self] at h
-    exact (mul_eq_zero.mp h).resolve_left (sub_ne_zero.mpr hζ)
-  have key : (1 - ζ) * ∑ k ∈ Finset.range N, ∑ j ∈ Finset.range (k + 1), ζ ^ j = N := by
-    rw [Finset.mul_sum]
-    have hk : ∀ k : ℕ, (1 - ζ) * ∑ j ∈ Finset.range (k + 1), ζ ^ j = 1 - ζ ^ (k + 1) := fun k => by
-      have h := mul_geom_sum ζ (k + 1)
-      linear_combination -h
-    simp_rw [hk, Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
-    have : ∑ k ∈ Finset.range N, ζ ^ (k + 1) = ζ * ∑ k ∈ Finset.range N, ζ ^ k := by
-      rw [Finset.mul_sum]; exact Finset.sum_congr rfl fun k _ => by ring
-    rw [this, hgeom, mul_zero, sub_zero]
-  calc (N : ℂ) * (1 - ζ)⁻¹ = ((1 - ζ) * ∑ k ∈ Finset.range N, ∑ j ∈ Finset.range (k + 1), ζ ^ j) *
-        (1 - ζ)⁻¹ := by rw [key]
-    _ = _ := by field_simp
-
-theorem isIntegral_exp_of_pow (N : ℕ) (hN : 0 < N) (s : ℤ) :
-    IsIntegral ℤ (cexp (2 * π * I * (s : ℂ) / (N : ℂ))) := by
-  refine IsIntegral.of_pow hN ?_
-  have : cexp (2 * π * I * (s : ℂ) / (N : ℂ)) ^ N = 1 := by
-    rw [← Complex.exp_nat_mul]
-    have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
-    rw [show (N : ℂ) * (2 * π * I * (s : ℂ) / (N : ℂ)) = s * (2 * π * I) by field_simp]
-    exact Complex.exp_int_mul_two_pi_mul_I s
-  rw [this]; exact isIntegral_one
-
-theorem isIntegral_N_mul_inv_one_sub (N : ℕ) (ζ : ℂ) (hζi : IsIntegral ℤ ζ) (hζN : ζ ^ N = 1)
-    (hζ : ζ ≠ 1) : IsIntegral ℤ ((N : ℂ) * (1 - ζ)⁻¹) := by
-  rw [N_mul_inv_one_sub N ζ hζN hζ]
-  exact IsIntegral.sum _ fun k _ => IsIntegral.sum _ fun j _ => hζi.pow j
 
 theorem q_eq (N : ℕ) (hN : 0 < N) (τ : UpperHalfPlane) :
     cexp (2 * π * I * (τ : ℂ)) = qN N τ ^ N := by
@@ -711,31 +612,6 @@ theorem siegel_streams (N r : ℕ) (hrN : r < N) (ζ ζ' w : ℂ) (hw : ‖w‖ 
       simpa using this
   rw [hAeq, hBeq, mul_assoc]
 
-theorem siegelFun_div_eq_streams (N r : ℕ) (hrN : r < N) (s : ℤ) (τ : UpperHalfPlane) :
-    ModularCurve.siegelFun N (r : ℤ) s (τ : ℂ) /
-        (-cexp (π * I * (s : ℂ) * (((r : ℤ) : ℂ) - (N : ℂ)) / (N : ℂ) ^ 2) *
-          cexp (2 * π * I * (6 * ((r : ℤ) : ℂ) ^ 2 - 6 * ((r : ℤ) : ℂ) * (N : ℂ) + (N : ℂ) ^ 2) *
-            (τ : ℂ) / (12 * (N : ℂ) ^ 2))) =
-      (if r = 0 then (1 - cexp (2 * π * I * (s : ℂ) / (N : ℂ))) else 1) *
-      ((∏' k : ℕ, (if ((k + 1 : ℕ) : ZMod N) = (r : ZMod N)
-          then (1 - cexp (2 * π * I * (s : ℂ) / (N : ℂ)) * qN N τ ^ (k + 1)) else 1)) *
-       (∏' k : ℕ, (if ((k + 1 : ℕ) : ZMod N) = -(r : ZMod N)
-          then (1 - (cexp (2 * π * I * (s : ℂ) / (N : ℂ)))⁻¹ * qN N τ ^ (k + 1)) else 1))) := by
-  have hN : 0 < N := lt_of_le_of_lt (Nat.zero_le r) hrN
-  have hw : ‖qN N τ‖ < 1 := norm_qN_lt_one N hN τ
-  rw [← siegel_streams N r hrN _ _ (qN N τ) hw, ModularCurve.siegelFun_def]
-  simp only [Int.cast_natCast]
-  rw [pref_eq N hN r s (τ : ℂ)]
-  simp_rw [qpow_mul_qa N hN r s τ, qpow_mul_qa_inv N hN r hrN s τ]
-  rw [qa_eq N hN r s τ]
-  have hP : -cexp (π * I * (s : ℂ) * ((r : ℂ) - (N : ℂ)) / (N : ℂ) ^ 2) *
-      cexp (π * I * (((r : ℂ) / (N : ℂ)) ^ 2 - (r : ℂ) / (N : ℂ) + 1 / 6) * (τ : ℂ)) ≠ 0 :=
-    mul_ne_zero (neg_ne_zero.mpr (Complex.exp_ne_zero _)) (Complex.exp_ne_zero _)
-  rw [div_eq_iff hP]
-  split_ifs with h
-  · subst h; simp only [pow_zero, mul_one]; ring
-  · ring
-
 theorem tprod_Pc_eval (N : ℕ) (hN : 0 < N) (r : ℕ) (hr : r < N) (u v : ℂ) {x : ℂ} (hx : ‖x‖ < 1) :
     (if r = 0 then 1 - u else 1) *
       ∏' k : ℕ, ((if ((k + 1 : ℕ) : ZMod N) = (r : ZMod N) then 1 - u * x ^ (k + 1) else 1) *
@@ -782,8 +658,6 @@ open scoped Real
 
 def zeta (N : ℕ) (s : ℤ) : ℂ := cexp (2 * π * I * (s : ℂ) / (N : ℂ))
 
-theorem zeta_ne_zero (N : ℕ) (s : ℤ) : zeta N s ≠ 0 := Complex.exp_ne_zero _
-
 theorem norm_zeta (N : ℕ) (s : ℤ) : ‖zeta N s‖ = 1 := by
   unfold zeta
   rw [show 2 * (π : ℂ) * I * (s : ℂ) / (N : ℂ) = ((2 * π * s / N : ℝ) : ℂ) * I by push_cast; ring]
@@ -791,28 +665,6 @@ theorem norm_zeta (N : ℕ) (s : ℤ) : ‖zeta N s‖ = 1 := by
 
 theorem norm_zeta_inv (N : ℕ) (s : ℤ) : ‖(zeta N s)⁻¹‖ = 1 := by
   rw [norm_inv, norm_zeta, inv_one]
-
-theorem zeta_pow (N : ℕ) (hN : 0 < N) (s : ℤ) : zeta N s ^ N = 1 := by
-  unfold zeta
-  rw [← Complex.exp_nat_mul]
-  have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
-  rw [show (N : ℂ) * (2 * π * I * (s : ℂ) / (N : ℂ)) = s * (2 * π * I) by field_simp]
-  exact Complex.exp_int_mul_two_pi_mul_I s
-
-theorem isIntegral_zeta (N : ℕ) (hN : 0 < N) (s : ℤ) : IsIntegral ℤ (zeta N s) := by
-  refine IsIntegral.of_pow hN ?_
-  rw [zeta_pow N hN s]
-  exact isIntegral_one
-
-theorem zeta_inv_eq_pow (N : ℕ) (hN : 0 < N) (s : ℤ) : (zeta N s)⁻¹ = zeta N s ^ (N - 1) := by
-  have h := zeta_pow N hN s
-  have h' : zeta N s ^ (N - 1) * zeta N s = 1 := by
-    rw [← pow_succ, Nat.sub_add_cancel hN, h]
-  exact (eq_inv_of_mul_eq_one_left h').symm
-
-theorem isIntegral_zeta_inv (N : ℕ) (hN : 0 < N) (s : ℤ) : IsIntegral ℤ (zeta N s)⁻¹ := by
-  rw [zeta_inv_eq_pow N hN s]
-  exact (isIntegral_zeta N hN s).pow _
 
 def Pc (N : ℕ) (r : ℕ) (u v : ℂ) (k : ℕ) : ℂ[X] :=
   (if ((k + 1 : ℕ) : ZMod N) = (r : ZMod N) then 1 - C u * X else 1) *
@@ -864,46 +716,9 @@ theorem Pc_dom (N r : ℕ) {u v : ℂ} (hu : ‖u‖ ≤ 1) (hv : ‖v‖ ≤ 1)
 
 def CoeffInt (p : ℂ[X]) : Prop := ∀ j, p.coeff j ∈ integralClosure ℤ ℂ
 
-theorem CoeffInt.one : CoeffInt (1 : ℂ[X]) := fun j => by
-  rw [Polynomial.coeff_one]; split_ifs
-  · exact Subalgebra.one_mem _
-  · exact Subalgebra.zero_mem _
-
 theorem CoeffInt.mul {p q : ℂ[X]} (hp : CoeffInt p) (hq : CoeffInt q) : CoeffInt (p * q) := fun j => by
   rw [Polynomial.coeff_mul]
   exact Subalgebra.sum_mem _ fun x _ => Subalgebra.mul_mem _ (hp _) (hq _)
-
-theorem CoeffInt.expand {p : ℂ[X]} (hp : CoeffInt p) {m : ℕ} (hm : 0 < m) :
-    CoeffInt (Polynomial.expand ℂ m p) := fun j => by
-  rw [Polynomial.coeff_expand hm]; split_ifs
-  · exact hp _
-  · exact Subalgebra.zero_mem _
-
-theorem CoeffInt.one_sub_C_mul_X {u : ℂ} (hu : IsIntegral ℤ u) : CoeffInt (1 - C u * X) := fun j => by
-  rw [coeff_one_sub_C_mul_X]; split_ifs
-  · exact Subalgebra.one_mem _
-  · exact Subalgebra.neg_mem _ hu
-  · exact Subalgebra.zero_mem _
-
-theorem CoeffInt.ite (p : Prop) [Decidable p] {a b : ℂ[X]} (ha : CoeffInt a) (hb : CoeffInt b) :
-    CoeffInt (if p then a else b) := by
-  split_ifs <;> assumption
-
-theorem coeffInt_Pc (N r : ℕ) {u v : ℂ} (hu : IsIntegral ℤ u) (hv : IsIntegral ℤ v) (k : ℕ) :
-    CoeffInt (Pc N r u v k) :=
-  (CoeffInt.ite _ (CoeffInt.one_sub_C_mul_X hu) CoeffInt.one).mul
-    (CoeffInt.ite _ (CoeffInt.one_sub_C_mul_X hv) CoeffInt.one)
-
-theorem coeffInt_pp (N r : ℕ) {u v : ℂ} (hu : IsIntegral ℤ u) (hv : IsIntegral ℤ v) (n : ℕ) :
-    CoeffInt (pp (Pc N r u v) n) := by
-  induction n with
-  | zero => rw [pp_zero]; exact CoeffInt.one
-  | succ n ih => rw [pp_succ]; exact ih.mul ((coeffInt_Pc N r hu hv n).expand (Nat.succ_pos n))
-
-theorem isIntegral_coeff_W (N r : ℕ) {u v : ℂ} (hu : IsIntegral ℤ u) (hv : IsIntegral ℤ v) (m : ℕ) :
-    IsIntegral ℤ (PowerSeries.coeff m (W (Pc N r u v))) := by
-  rw [coeff_W (Pc_coeff_zero N r u v) le_rfl]
-  exact coeffInt_pp N r hu hv m m
 
 private theorem _root_.ModularCurve.SiegelUnit.L2.tprod_Pc_eval (N : ℕ) (hN : 0 < N) (r : ℕ) (hr : r < N) (u v : ℂ) {x : ℂ} (hx : ‖x‖ < 1) :
     (if r = 0 then 1 - u else 1) * ∏' k : ℕ, (Pc N r u v k).eval (x ^ (k + 1)) =
@@ -950,40 +765,6 @@ theorem hasSum_coef (N : ℕ) (hN : 0 < N) (r : ℕ) (hr : r < N) (s : ℤ) (τ 
   simp_rw [coef, mul_assoc]
   exact (hasSum_coeff_W (Pc_coeff_zero N r _ _) M2_coeff_zero
     (Pc_dom N r (norm_zeta N s).le (norm_zeta_inv N s).le) (ArchSkel.norm_qN_lt_one N hN τ)).mul_left _
-
-theorem isIntegral_coef (N : ℕ) (hN : 0 < N) (r : ℕ) (s : ℤ) (m : ℕ) : IsIntegral ℤ (coef N r s m) := by
-  unfold coef
-  refine IsIntegral.mul ?_ (isIntegral_coeff_W N r (isIntegral_zeta N hN s) (isIntegral_zeta_inv N hN s) m)
-  split_ifs
-  · exact isIntegral_one.sub (isIntegral_zeta N hN s)
-  · exact isIntegral_one
-
-theorem coef_zero (N r : ℕ) (s : ℤ) : coef N r s 0 = if r = 0 then 1 - zeta N s else 1 := by
-  rw [coef, PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_W (Pc_coeff_zero N r _ _),
-    mul_one]
-
-theorem zeta_ne_one (N : ℕ) (hN : 0 < N) (s : ℤ) (hs : ¬ (N : ℤ) ∣ s) : zeta N s ≠ 1 := by
-  intro h
-  unfold zeta at h
-  obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.mp h
-  have hN' : (N : ℂ) ≠ 0 := by exact_mod_cast hN.ne'
-  have hπ : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, Complex.I_ne_zero]
-  rw [div_eq_iff hN'] at hn
-  have h2 : (2 * π * I : ℂ) * (s : ℂ) = (2 * π * I) * ((n : ℂ) * (N : ℂ)) := by
-    linear_combination hn
-  have h3 : (s : ℂ) = (n : ℂ) * (N : ℂ) := mul_left_cancel₀ hπ h2
-  have h4 : ((s : ℤ) : ℂ) = ((n * N : ℤ) : ℂ) := by push_cast; exact h3
-  exact hs (Dvd.intro_left n (Int.cast_injective h4).symm)
-
-theorem isIntegral_N_mul_inv_coef_zero (N : ℕ) (hN : 0 < N) (r : ℕ) (s : ℤ)
-    (hs : r = 0 → ¬ (N : ℤ) ∣ s) : IsIntegral ℤ ((N : ℂ) * (coef N r s 0)⁻¹) := by
-  rw [coef_zero]
-  split_ifs with h
-  · exact ArchSkel.isIntegral_N_mul_inv_one_sub N (zeta N s) (isIntegral_zeta N hN s) (zeta_pow N hN s)
-      (zeta_ne_one N hN s (hs h))
-  · rw [inv_one, mul_one]
-    have hN1 : IsIntegral ℤ ((N : ℤ) : ℂ) := isIntegral_algebraMap
-    exact_mod_cast hN1
 
 end Siegel
 p2m_reactivate "P2MW.S_ModularCurve_SiegelUnit_hasSum_coeff_siegelSeries_pow_mul_exp_siegelFun_pow_div.ModularCurve.SiegelUnit.L2.EulerProdFam"

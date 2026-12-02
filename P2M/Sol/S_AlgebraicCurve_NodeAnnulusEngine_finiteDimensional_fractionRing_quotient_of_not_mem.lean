@@ -204,35 +204,6 @@ def φC : C →+* N :=
 
 @[scoped simp] theorem coe_φC (c : C) : ((φC C N hCmem c : N) : F) = algebraMap L F c := rfl
 
-theorem mem_KC_of_algebraMap_mem_FN
-    (hld : ∀ (n : ℕ) (c : Fin n → L) (a : Fin n → N), LinearIndependent C c →
-      ∑ i, c i • ((a i : N) : F) = 0 → ∀ i, a i = 0)
-    (c : L) (hc : algebraMap L F c ∈ FN N) : c ∈ KC C := by
-  obtain ⟨a, b, hb, hab⟩ := exists_fraction_of_mem_FN N (algebraMap L F c) hc
-  have hrel : ∑ i, (![c, -1] : Fin 2 → L) i • (((![b, a] : Fin 2 → N) i : N) : F) = 0 := by
-    rw [Fin.sum_univ_two]
-    simp only [Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [Algebra.smul_def, hab, neg_one_smul, add_neg_cancel]
-  have hnotli : ¬ LinearIndependent C (![c, -1] : Fin 2 → L) := by
-    intro hli
-    have := hld 2 ![c, -1] ![b, a] hli hrel 0
-    exact hb (by simpa using this)
-  rw [LinearIndependent.pair_iff] at hnotli
-  push Not at hnotli
-  obtain ⟨s, t, hst, hst0⟩ := hnotli
-  have hs0 : (s : L) ≠ 0 := by
-    intro hs
-    have hsz : s = 0 := Subtype.ext hs
-    apply hst0 hsz
-    rw [hsz, zero_smul, zero_add, smul_neg, neg_eq_zero, Subring.smul_def, smul_eq_mul, mul_one] at hst
-    exact Subtype.ext hst
-  have hct : c = (t : L) / (s : L) := by
-    rw [Subring.smul_def, Subring.smul_def, smul_eq_mul, smul_eq_mul, mul_neg, mul_one] at hst
-    field_simp
-    linear_combination hst
-  rw [hct]
-  exact div_mem (Subfield.subset_closure t.2) (Subfield.subset_closure s.2)
-
 open Polynomial IntermediateField in
 
 theorem finiteDimensional_adjoin_FN

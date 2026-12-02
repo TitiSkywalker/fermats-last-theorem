@@ -48,16 +48,6 @@ theorem iso_neg_mul {A B : F} (hA : A ≠ 0) : Iso A (-(A * B)) ↔ Iso A B := b
     rintro ⟨hx, hz, hy⟩
     exact hnt ⟨hz, (mul_eq_zero.mp hx).resolve_left hA, hy⟩
 
-theorem iso_one_left (B : F) : Iso 1 B := ⟨1, 1, 0, by simp, by ring⟩
-
-theorem iso_map {L : Type*} [Field L] (f : F →+* L) {A B : F} (h : Iso A B) :
-    Iso (f A) (f B) := by
-  obtain ⟨z, x, y, hnt, heq⟩ := h
-  refine ⟨f z, f x, f y, ?_, by simpa [map_sub, map_mul, map_pow] using congrArg f heq⟩
-  rintro ⟨hz, hx, hy⟩
-  exact hnt ⟨(map_eq_zero_iff f f.injective).mp hz, (map_eq_zero_iff f f.injective).mp hx,
-    (map_eq_zero_iff f f.injective).mp hy⟩
-
 end FieldGeneric
 
 def ord (p : ℕ) (a : ℤ) : ℕ := padicValInt p a
@@ -107,9 +97,6 @@ theorem ord_unt_mul {p : ℕ} (hp : p.Prime) {a b : ℤ} (ha : a ≠ 0) (hb : b 
   rcases hpp.dvd_or_dvd h with h | h
   · exact hua h
   · exact hub h
-
-theorem unt_ne_zero {p : ℕ} (hp : p.Prime) {a : ℤ} (ha : a ≠ 0) : unt p a ≠ 0 :=
-  fun h ↦ (decomp hp ha).2 (h ▸ dvd_zero _)
 
 theorem unt_odd {a : ℤ} (ha : a ≠ 0) : ¬ (2 : ℤ) ∣ unt 2 a := by
   simpa using (decomp Nat.prime_two ha).2
@@ -207,11 +194,6 @@ theorem sym_comm (p : ℕ) {a b : ℤ} (ha : a ≠ 0) (hb : b ≠ 0) :
   · rw [sgn4_comm (unt_odd ha) (unt_odd hb)]; ring
   · ring
 
-theorem sym_mul_right {p : ℕ} (hp : p.Prime) (a : ℤ) {b b' : ℤ} (ha : a ≠ 0) (hb : b ≠ 0)
-    (hb' : b' ≠ 0) : sym p a (b * b') = sym p a b * sym p a b' := by
-  rw [sym_comm p ha (mul_ne_zero hb hb'), sym_mul_left hp hb hb', sym_comm p hb ha,
-    sym_comm p hb' ha]
-
 theorem sym_eq_one_of_not_dvd {p : ℕ} (hp : p.Prime) {a b : ℤ}
     (h : ¬ (p : ℤ) ∣ 2 * a * b) : sym p a b = 1 := by
   have h2 : p ≠ 2 := by rintro rfl; exact h ⟨a * b, by ring⟩
@@ -296,7 +278,6 @@ theorem ou_other {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) :
     ord p q = 0 ∧ unt p q = q :=
   ord_unt_eq hp (not_natCast_dvd_prime hp hq hpq) (by ring)
 
-theorem chi4_one : χ₄ ((1 : ℤ) : ZMod 4) = 1 := by simp
 theorem chi4_neg_one : χ₄ ((-1 : ℤ) : ZMod 4) = -1 := by
   rw [Int.cast_neg, Int.cast_one]; decide
 theorem chi8_one : χ₈ ((1 : ℤ) : ZMod 8) = 1 := by simp

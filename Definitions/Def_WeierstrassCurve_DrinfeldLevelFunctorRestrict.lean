@@ -33,11 +33,6 @@ def GroupLaws.restrictScalars {A₀ : Type u} [CommRing A₀] (A : Type u) [Comm
     letI : Algebra A₀ T := algebraRestrict A₀ A T
     𝒢₀ T W hΔ
 
-theorem GroupLaws.restrictScalars_apply {A₀ : Type u} [CommRing A₀] (A : Type u) [CommRing A] [Algebra A₀ A] (𝒢₀ : GroupLaws A₀)
-    (T : Type u) [CommRing T] [Algebra A T] (W : WeierstrassCurve.Projective T) (hΔ : IsUnit W.Δ) :
-    𝒢₀.restrictScalars A T W hΔ = (letI : Algebra A₀ T := algebraRestrict A₀ A T; 𝒢₀ T W hΔ) :=
-  rfl
-
 def algHomRestrict (A₀ : Type u) [CommRing A₀] (A : Type u) [CommRing A] [Algebra A₀ A]
     {T T' : Type u} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T') :
     letI : Algebra A₀ T := algebraRestrict A₀ A T
@@ -49,13 +44,6 @@ def algHomRestrict (A₀ : Type u) [CommRing A₀] (A : Type u) [CommRing A] [Al
     commutes' := fun a => by
       show f (algebraMap A T (algebraMap A₀ A a)) = algebraMap A T' (algebraMap A₀ A a)
       exact f.commutes _ }
-
-theorem algHomRestrict_toRingHom (A₀ : Type u) [CommRing A₀] (A : Type u) [CommRing A] [Algebra A₀ A]
-    {T T' : Type u} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T') :
-    letI : Algebra A₀ T := algebraRestrict A₀ A T
-    letI : Algebra A₀ T' := algebraRestrict A₀ A T'
-    (algHomRestrict A₀ A f).toRingHom = f.toRingHom :=
-  rfl
 
 theorem algHomRestrict_id (A₀ : Type u) [CommRing A₀] (A : Type u) [CommRing A] [Algebra A₀ A] (T : Type u) [CommRing T] [Algebra A T] :
     algHomRestrict A₀ A (AlgHom.id A T) = (letI : Algebra A₀ T := algebraRestrict A₀ A T; AlgHom.id A₀ T) :=
@@ -114,23 +102,6 @@ def LevelTransport.restrictScalars {A₀ : Type u} [CommRing A₀] (A : Type u) 
   isLevel_act {T} _ _ C W x h := by
     letI : Algebra A₀ T := algebraRestrict A₀ A T
     exact 𝒯₀.isLevel_act C W x h
-
-theorem LevelTransport.restrictScalars_map {A₀ : Type u} [CommRing A₀] (A : Type u) [CommRing A] [Algebra A₀ A]
-    {𝒢₀ : GroupLaws A₀} {q : ℕ}
-    (𝒯₀ : LevelTransport A₀ 𝒢₀ q)
-    {T T' : Type u} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T') (x : RawDrinfeldPair T) :
-    (𝒯₀.restrictScalars A).map f x =
-      (letI : Algebra A₀ T := algebraRestrict A₀ A T
-       letI : Algebra A₀ T' := algebraRestrict A₀ A T'
-       𝒯₀.map (algHomRestrict A₀ A f) x) :=
-  rfl
-
-theorem LevelTransport.restrictScalars_act {A₀ : Type u} [CommRing A₀] (A : Type u) [CommRing A] [Algebra A₀ A]
-    {𝒢₀ : GroupLaws A₀} {q : ℕ}
-    (𝒯₀ : LevelTransport A₀ 𝒢₀ q)
-    {T : Type u} [CommRing T] [Algebra A T] (C : WeierstrassCurve.VariableChange T) (x : RawDrinfeldPair T) :
-    (𝒯₀.restrictScalars A).act C x = (letI : Algebra A₀ T := algebraRestrict A₀ A T; 𝒯₀.act C x) :=
-  rfl
 
 end WeierstrassCurve.DrinfeldGlobal
 

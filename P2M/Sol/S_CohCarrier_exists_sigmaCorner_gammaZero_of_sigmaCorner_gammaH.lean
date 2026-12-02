@@ -185,10 +185,6 @@ noncomputable def DT (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [Comm
   comm := fun g h => CohCarrier.opFamily_comm (↑S : Set ℕ) 𝒪 L ⊤ g.1 h.1
   θbar := fun g => IsLocalRing.residue 𝒪 (cfull g.1)
 
-theorem DT_op (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (cfull : CohCarrier.Gen L (↑S : Set ℕ) → 𝒪) (g : (DT S M L 𝒪 cfull).Gen) :
-    (DT S M L 𝒪 cfull).op g = CohCarrier.opFamily L ⊤ (↑S : Set ℕ) 𝒪 g.1 := rfl
-
 noncomputable def tF (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
     (cfull : CohCarrier.Gen L (↑S : Set ℕ) → 𝒪) (g : CohCarrier.Gen L (↑S : Set ℕ)) :
     ↥(DT S M L 𝒪 cfull).opSubalgebra := by

@@ -60,22 +60,6 @@ theorem locIsoOnBase_pullback_tpow_three {S' : Type} [CommRing S'] {A A' : Schem
     locIsoOnBase_of_iso f' (cubeIso L₀ N)
   exact E.trans h1 (E.trans h2 (E.trans h3 h4))
 
-theorem isSymmetric_of_locIsoOnBase_tensor_three {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S))
-    (L : GoodReductionJacobian.RelativeGroupLaw S f) {pol P : A.Modules}
-    (hP : IsSymmetric f L P) (hpol : LocIsoOnBase f pol (P ⊗ P ⊗ P)) : IsSymmetric f L pol := by
-  have E := LocIsoOnBase.equivalence f
-  have h1 : LocIsoOnBase f ((Scheme.Modules.pullback (negMor f L)).obj pol) ((Scheme.Modules.pullback (negMor f L)).obj (P ⊗ P ⊗ P)) :=
-    LocIsoOnBase.pullback_of_comp_eq f (negMor f L) (𝟙 _) (by rw [negMor_over, Category.comp_id]) hpol
-  have h2 : LocIsoOnBase f ((Scheme.Modules.pullback (negMor f L)).obj (P ⊗ P ⊗ P))
-      ((Scheme.Modules.pullback (negMor f L)).obj P ⊗ ((Scheme.Modules.pullback (negMor f L)).obj P ⊗
-        (Scheme.Modules.pullback (negMor f L)).obj P)) :=
-    locIsoOnBase_of_iso f (pullbackTriple (negMor f L) P)
-  have h3 : LocIsoOnBase f
-      ((Scheme.Modules.pullback (negMor f L)).obj P ⊗ ((Scheme.Modules.pullback (negMor f L)).obj P ⊗
-        (Scheme.Modules.pullback (negMor f L)).obj P)) (P ⊗ P ⊗ P) :=
-    hP.tensor (hP.tensor hP)
-  exact E.trans h1 (E.trans h2 (E.trans h3 (E.symm hpol)))
-
 end RootPow
 
 open RootPow in

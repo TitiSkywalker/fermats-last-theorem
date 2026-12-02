@@ -94,18 +94,6 @@ def cornerRestrict (cd : H1CornerData (𝒪 := 𝒪) M H 𝒪 𝕋)
     (x y : cd.cornerModule) :
     cornerRestrict 𝒪 M H h₁ cd hW x y = Bfam 𝒪 M H h₁ ⟨x, hW _ x.2⟩ ⟨y, hW _ y.2⟩ := rfl
 
-theorem pairing_eq_cornerRestrict_iff (cd : H1CornerData (𝒪 := 𝒪) M H 𝒪 𝕋)
-    (hW : ∀ v : H1 M H 𝒪, v ∈ cornerSubmodule (M := H1 M H 𝒪) (cd.split.e cd.idx) →
-      v ∈ (ModularCurve.Period.parabolicHoms 𝒪 (GammaH M ⊤) 𝒪).map (iDegL M M ⊤ H 1 𝒪 𝒪 h₁)) :
-    cd.pairing.B = cornerRestrict 𝒪 M H h₁ cd hW ↔
-      ∀ x y : cd.cornerModule, cd.pairing.B x y = Bfam 𝒪 M H h₁ ⟨x, hW _ x.2⟩ ⟨y, hW _ y.2⟩ := by
-  constructor
-  · intro h x y
-    rw [h]
-    rfl
-  · intro h
-    exact LinearMap.ext₂ fun x y => h x y
-
 end Corner
 
 end Bfam

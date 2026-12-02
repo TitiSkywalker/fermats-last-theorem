@@ -12,8 +12,6 @@ abbrev ssPlaces3 : Type :=
   {x : AlgebraicCurve.Place F ↥(ModularCurve.modularFunctionFieldC F N') //
     0 < x.ord (ModularCurve.jGeomGen F N')}
 
-abbrev SSCarrier3 : Type := (x : ssPlaces3 F N') → x.1.ResidueField
-
 namespace SSCarrier3
 
 variable {F N'}

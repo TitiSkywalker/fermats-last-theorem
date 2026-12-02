@@ -32,9 +32,6 @@ theorem mem_Rw_iff_norm_le_one (x : Kw) : x ∈ Rw q Kw ↔ ‖(x : PadicAlgCl q
   rw [ValuationSubring.mem_comap, Valuation.mem_valuationSubring_iff, PadicAlgCl.valuation_def]
   exact ⟨fun h => by exact_mod_cast h, fun h => by exact_mod_cast h⟩
 
-theorem norm_coe_eq_spectralNorm (x : Kw) : ‖(x : PadicAlgCl q)‖ = spectralNorm ℚ_[q] Kw x := by
-  rw [spectralNorm.eq_of_tower (L := PadicAlgCl q), PadicAlgCl.spectralNorm_eq]; rfl
-
 end Ws26T4D
 
 namespace Ws26HL
@@ -66,20 +63,6 @@ theorem int_smul_mem_Rw (z : ℤ_[q]) {x : L} (hx : x ∈ Rw q L) : z • x ∈ 
     PadicAlgCl.norm_extends]
   exact mul_le_one₀ (PadicInt.norm_le_one z) (norm_nonneg _) hx
 
-noncomputable def fixedInt (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x) :
-    Submodule ℤ_[q] L where
-  carrier := {x | (∀ g : G, g • x = x) ∧ x ∈ Rw q L}
-  add_mem' := by
-    rintro x y ⟨hx1, hx2⟩ ⟨hy1, hy2⟩
-    exact ⟨fun g => by rw [smul_add, hx1, hy1], add_mem hx2 hy2⟩
-  zero_mem' := ⟨fun g => smul_zero g, (Rw q L).zero_mem⟩
-  smul_mem' := by
-    rintro z x ⟨hx1, hx2⟩
-    exact ⟨fun g => by rw [smul_int_smul q L G hG, hx1], int_smul_mem_Rw q L z hx2⟩
-
-theorem mem_fixedInt (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x) (x : L) :
-    x ∈ fixedInt q L G hG ↔ (∀ g : G, g • x = x) ∧ x ∈ Rw q L := Iff.rfl
-
 end Ws26HL
 
 namespace Ws26HL
@@ -108,8 +91,6 @@ theorem Mn_le_Mn {n k : ℕ} (h : n ≤ k) : Mn q L A N k ≤ Mn q L A N n := by
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
   refine (mem_Mn q L A N).mpr ⟨((q : ℤ_[q]) ^ d) • a, A.smul_mem _ ha, ?_⟩
   rw [smul_smul, ← pow_add]; congr 2; omega
-
-theorem Mn_antitone : Antitone (Mn q L A N) := fun _ _ h => Mn_le_Mn q L A N h
 
 theorem mul_mem_Mn (hAsub : ∀ a ∈ A, a ∈ Rw q L) (hAfull : ∀ y : L, y ∈ Rw q L → ((q : ℚ_[q]) ^ c) • y ∈ A)
     (hN : c + 1 ≤ N) {n k : ℕ} {x y : L} (hx : x ∈ Mn q L A N n) (hy : y ∈ Mn q L A N k) :
@@ -172,11 +153,6 @@ noncomputable def Vn (hAsub : ∀ a ∈ A, a ∈ Rw q L) (hAfull : ∀ y : L, y 
     exact ⟨hu2, by rw [inv_inv]; exact hu1⟩
 
 variable {q L A c N}
-
-theorem mem_Vn {hAsub : ∀ a ∈ A, a ∈ Rw q L} {hAfull : ∀ y : L, y ∈ Rw q L → ((q : ℚ_[q]) ^ c) • y ∈ A}
-    {hN : c + 1 ≤ N} {n : ℕ} {u : (↥L)ˣ} :
-    u ∈ Vn q L A c N hAsub hAfull hN n ↔ ((u : L) - 1 ∈ Mn q L A N n) ∧ (((u⁻¹ : (↥L)ˣ) : L) - 1 ∈ Mn q L A N n) :=
-  Iff.rfl
 
 theorem Vn_antitone {hAsub : ∀ a ∈ A, a ∈ Rw q L} {hAfull : ∀ y : L, y ∈ Rw q L → ((q : ℚ_[q]) ^ c) • y ∈ A}
     {hN : c + 1 ≤ N} : Antitone (Vn q L A c N hAsub hAfull hN) := by

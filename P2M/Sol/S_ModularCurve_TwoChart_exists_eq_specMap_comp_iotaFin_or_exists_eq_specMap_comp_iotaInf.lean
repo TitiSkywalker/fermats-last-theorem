@@ -47,14 +47,6 @@ theorem range_fInf : Set.range (fInf R F j).base =
   haveI := isLocalization_away_inclInf R F j
   exact PrimeSpectrum.localization_away_comap_range (chartAlgMid R F j) (jInvChartInf R F j)
 
-theorem range_fFin : Set.range (fFin R F j).base =
-    ((PrimeSpectrum.basicOpen (jChartFin R F j) :
-        TopologicalSpace.Opens (PrimeSpectrum (chartAlgFin R F j))) :
-      Set (PrimeSpectrum (chartAlgFin R F j))) := by
-  letI := (inclFin R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclFin R F j
-  exact PrimeSpectrum.localization_away_comap_range (chartAlgMid R F j) (jChartFin R F j)
-
 theorem ιInf_mem_range_ιFin_iff (xi : XInf R F j) :
     (ιInf R F j).base xi ∈ Set.range (ιFin R F j).base ↔ jInvChartInf R F j ∉ xi.asIdeal := by
   rw [← PrimeSpectrum.mem_basicOpen, ← SetLike.mem_coe, ← range_fInf, Set.mem_range]
@@ -64,16 +56,6 @@ theorem ιInf_mem_range_ιFin_iff (xi : XInf R F j) :
     exact ⟨w, hw⟩
   · rintro ⟨w, rfl⟩
     exact ⟨(fFin R F j).base w, (ιFin_eq_ιInf_iff R F j _ _).mpr ⟨w, rfl, rfl⟩⟩
-
-theorem ιFin_mem_range_ιInf_iff (x₀ : XFin R F j) :
-    (ιFin R F j).base x₀ ∈ Set.range (ιInf R F j).base ↔ jChartFin R F j ∉ x₀.asIdeal := by
-  rw [← PrimeSpectrum.mem_basicOpen, ← SetLike.mem_coe, ← range_fFin, Set.mem_range]
-  constructor
-  · rintro ⟨xi, h⟩
-    obtain ⟨w, hw, -⟩ := (ιFin_eq_ιInf_iff R F j x₀ xi).mp h.symm
-    exact ⟨w, hw⟩
-  · rintro ⟨w, rfl⟩
-    exact ⟨(fInf R F j).base w, ((ιFin_eq_ιInf_iff R F j _ _).mpr ⟨w, rfl, rfl⟩).symm⟩
 
 variable {R F j}
 
@@ -117,23 +99,6 @@ theorem exists_chart_factorisation_fin {O : Type u} [CommRing O] [IsLocalRing O]
     apply h
     rw [hβ, Scheme.Hom.comp_base, TopCat.comp_app]
     refine (ιInf_mem_range_ιFin_iff R F j _).mpr ?_
-    rw [Spec.map_apply]
-    exact hnot
-
-theorem exists_chart_factorisation_inf {O : Type u} [CommRing O] [IsLocalRing O]
-    (g : Spec (CommRingCat.of O) ⟶ ModularCurve.TwoChartModel R F j) :
-    (∃ β : chartAlgInf R F j →+* O, g = Spec.map (CommRingCat.ofHom β) ≫ ιInf R F j) ∨
-      (∃ β : chartAlgFin R F j →+* O, g = Spec.map (CommRingCat.ofHom β) ≫ ιFin R F j ∧
-        β (jChartFin R F j) ∈ maximalIdeal O) := by
-  by_cases h : g.base (closedPoint O) ∈ Set.range (ιInf R F j).base
-  · exact Or.inl (exists_eq_specMap_comp_ιInf g h)
-  · obtain ⟨β, hβ⟩ := exists_eq_specMap_comp_ιFin g
-      ((mem_range_ιFin_or_mem_range_ιInf R F j _).resolve_right h)
-    refine Or.inr ⟨β, hβ, ?_⟩
-    by_contra hnot
-    apply h
-    rw [hβ, Scheme.Hom.comp_base, TopCat.comp_app]
-    refine (ιFin_mem_range_ιInf_iff R F j _).mpr ?_
     rw [Spec.map_apply]
     exact hnot
 

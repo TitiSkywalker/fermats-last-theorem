@@ -43,8 +43,6 @@ def φ : Kinf K ≃ₐ[ℝ] Mix K :=
         ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (algebraMap ℝ (Mix K) r)) = _
     exact RingEquiv.apply_symm_apply _ _
 
-theorem φ_apply (x : Kinf K) : φ K x = InfiniteAdeleRing.ringEquiv_mixedSpace K x := rfl
-
 theorem φ_symm_apply (y : Mix K) :
     (φ K).symm y = (InfiniteAdeleRing.ringEquiv_mixedSpace K).symm y := rfl
 
@@ -197,9 +195,6 @@ theorem measurable_densK : Measurable (densK K) := by
   have : densK K = densE K ∘ Φ K := funext (densK_eq_densE_Φ K)
   rw [this]
   exact (measurable_densE K).comp (continuous_Φ K).measurable
-
-theorem densE_ne_zero (Y : Matrix (Fin 2) (Fin 2) (Mix K)) : densE K Y ≠ 0 :=
-  ENNReal.inv_ne_zero.2 (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)
 
 theorem densK_ne_zero (X : Matrix (Fin 2) (Fin 2) (Kinf K)) : densK K X ≠ 0 :=
   ENNReal.inv_ne_zero.2 (ENNReal.pow_ne_top ENNReal.ofReal_ne_top)

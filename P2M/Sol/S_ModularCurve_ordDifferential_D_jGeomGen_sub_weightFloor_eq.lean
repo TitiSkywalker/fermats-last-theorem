@@ -112,25 +112,6 @@ section Affine
 
 variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
 
-theorem isIntegral_jNGeomGen :
-    IsIntegral (Algebra.adjoin K ({jGeomGen K N} : Set ↥(modularFunctionFieldC K N))) (jNGeomGen K N) := by
-  obtain ⟨data⟩ := nonempty_modularPolynomialData N
-  set A := Algebra.adjoin K ({jGeomGen K N} : Set ↥(modularFunctionFieldC K N)) with hA
-  have hjA : jGeomGen K N ∈ A := Algebra.subset_adjoin rfl
-
-  let g : Polynomial ℤ →+* ↥A := Polynomial.eval₂RingHom (Int.castRingHom ↥A) ⟨jGeomGen K N, hjA⟩
-  have hg : (algebraMap ↥A ↥(modularFunctionFieldC K N)).comp g
-      = Polynomial.eval₂RingHom (Int.castRingHom ↥(modularFunctionFieldC K N)) (jGeomGen K N) := by
-    refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp [g]
-  refine ⟨data.Φ.map g, data.monic.map g, ?_⟩
-  rw [Polynomial.eval₂_map, hg]
-  exact evalModularPair_jGeomGen_eq_zero K N data
-
-theorem isAffineGeomPlace_of_mem (x : Place K ↥(modularFunctionFieldC K N))
-    (hj : jGeomGen K N ∈ x.toValuationSubring) : IsAffineGeomPlace K N x :=
-  ⟨hj, x.mem_toValuationSubring_of_isIntegral_adjoin hj (isIntegral_jNGeomGen K N)⟩
-
 end Affine
 
 section Exist
@@ -179,58 +160,6 @@ theorem weightFloor_of_ord_neg (w : Place K ↥(modularFunctionFieldC K N)) (hw 
   unfold weightFloor
   rw [jlit, ord_sub_algebraMap_of_ord_neg w hw 1728, if_neg (by omega), if_neg (by omega), if_pos hw]
   ring
-
-theorem bridge_affine (hp5 : 5 ≤ p) (hpN : ¬ p ∣ N) (G : ↥(modularFunctionFieldC K N))
-    (w : Place K ↥(modularFunctionFieldC K N)) (haff : IsAffineGeomPlace K N w) :
-    -weightFloor K N m w ≤ w.ord G ↔ 0 ≤ stackOrd N (m : ℤ) G w := by
-  set a₀ := w.evalAt (jGeomGen K N) with ha₀
-  set e := placeRamificationJ N w with he
-  have hepos : 0 < e := placeRamificationJ_pos haff
-  have hdvd : e ∣ jWidth a₀ := placeRamificationJ_dvd_jWidth_of_ord_pos hp5 hpN hepos
-  have hWn : placeWidth N w * e = jWidth a₀ := by
-    unfold placeWidth; rw [← ha₀, ← he]; exact Nat.div_mul_cancel hdvd
-  have h0 : w.ord (jGeomGen K N) = if a₀ = 0 then (e : ℤ) else 0 := by
-    rw [← ord_jGeomGen_sub haff 0, map_zero, sub_zero]
-  have h1 : w.ord (jGeomGen K N - algebraMap K _ 1728) = if a₀ = 1728 then (e : ℤ) else 0 :=
-    ord_jGeomGen_sub haff 1728
-  have h1728 : (1728 : K) ≠ 0 := ofNat1728_ne_zero K p hp5
-  unfold weightFloor stackOrd
-  rw [jlit, ← ha₀]
-  by_cases hz : a₀ = 0
-  · have hW3 : jWidth a₀ = 3 := jWidth_of_eq_zero hz
-    have hne : a₀ ≠ 1728 := by rw [hz]; exact h1728.symm
-    rw [if_pos hz] at h0; rw [if_neg hne] at h1
-    rw [hW3] at hWn ⊢
-    rw [h0, h1]
-    have hepos' : (0 : ℤ) < e := by exact_mod_cast hepos
-    rw [if_pos hepos', if_neg (lt_irrefl 0), if_neg (by omega)]
-
-    have h3 : Nat.Prime 3 := by norm_num
-    rcases (Nat.dvd_prime h3).1 ⟨placeWidth N w, by rw [mul_comm]; exact hWn.symm⟩ with he1 | he3
-    · have hu : placeWidth N w = 3 := by rw [he1] at hWn; omega
-      rw [hu, he1]; push_cast; omega
-    · have hu : placeWidth N w = 1 := by rw [he3] at hWn; omega
-      rw [hu, he3]; push_cast; omega
-  by_cases hs : a₀ = 1728
-  · have hW2 : jWidth a₀ = 2 := jWidth_of_eq_1728 hs hz
-    rw [if_neg hz] at h0; rw [if_pos hs] at h1
-    rw [hW2] at hWn ⊢
-    rw [h0, h1]
-    have hepos' : (0 : ℤ) < e := by exact_mod_cast hepos
-    rw [if_neg (lt_irrefl 0), if_pos hepos', if_neg (lt_irrefl 0)]
-    have h2 : Nat.Prime 2 := by norm_num
-    rcases (Nat.dvd_prime h2).1 ⟨placeWidth N w, by rw [mul_comm]; exact hWn.symm⟩ with he1 | he2
-    · have hu : placeWidth N w = 2 := by rw [he1] at hWn; omega
-      rw [hu, he1]; push_cast; omega
-    · have hu : placeWidth N w = 1 := by rw [he2] at hWn; omega
-      rw [hu, he2]; push_cast; omega
-  · have hW1 : jWidth a₀ = 1 := jWidth_of_ne hz hs
-    rw [if_neg hz] at h0; rw [if_neg hs] at h1
-    rw [hW1] at hWn ⊢
-    rw [h0, h1]
-    have hu : placeWidth N w = 1 := Nat.eq_one_of_mul_eq_one_right hWn
-    rw [if_neg (lt_irrefl 0), if_neg (lt_irrefl 0), if_neg (lt_irrefl 0), hu]
-    push_cast; omega
 
 end Bridge
 

@@ -51,22 +51,6 @@ theorem ext_to_Spec' {R K : CommRingCat.{u}} {f g : Spec R ⟶ Spec K}
 
 variable {B : Type u} [CommRing B] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of B)) (U : X.Opens)
 
-theorem chart_algebraMap_of_over {R : Type u} [CommRing R] (g : Spec (CommRingCat.of R) ⟶ (U : Scheme.{u}))
-    (F : B →+* R) (hg : (g ≫ U.ι) ≫ f = Spec.map (CommRingCat.ofHom F)) (r : B) :
-    letI := algebraOfHom f U
-    (U.topIso.inv ≫ g.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom (algebraMap B Γ(X, U) r) = F r := by
-  letI := algebraOfHom f U
-  rw [algebraMap_algebraOfHom]
-  show ((f.appLE ⊤ U le_top ≫ U.topIso.inv) ≫ g.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom
-      ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom r) = F r
-  rw [appLE_topIso_inv, ← Category.assoc, ← Scheme.Hom.comp_appTop, ← Category.assoc, hg]
-  have := congrArg (fun φ => φ.hom r) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom F))
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply, CommRingCat.hom_ofHom] at this
-  show (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom ((Spec.map (CommRingCat.ofHom F)).appTop.hom
-    ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom r)) = F r
-  rw [← this]
-  exact CategoryTheory.Iso.inv_hom_id_apply _ _
-
 theorem over_of_chart_algebraMap {R : Type u} [CommRing R] (g : Spec (CommRingCat.of R) ⟶ (U : Scheme.{u}))
     (F : B →+* R)
     (hg : letI := algebraOfHom f U
@@ -81,19 +65,6 @@ theorem over_of_chart_algebraMap {R : Type u} [CommRing R] (g : Spec (CommRingCa
       ((Scheme.ΓSpecIso (CommRingCat.of B)).inv.hom r)
   rw [appLE_topIso_inv, ← Scheme.Hom.comp_appTop_assoc, Category.assoc g]
   rfl
-
-theorem bijective_of_sub_mem_of_fix {C : Type u} [CommRing C] (J : Ideal C)
-    (ψ : C →+* C) (hmod : ∀ c, ψ c - c ∈ J) (hfix : ∀ c ∈ J, ψ c = c) : Function.Bijective ψ := by
-  constructor
-  · intro a b hab
-    have h1 : ψ (a - b) = 0 := by rw [map_sub, hab, sub_self]
-    have h2 : a - b ∈ J := by have := hmod (a - b); rwa [h1, zero_sub, neg_mem_iff] at this
-    have h3 := hfix _ h2
-    rw [h1] at h3
-    exact sub_eq_zero.mp h3.symm
-  · intro c
-    refine ⟨c - (ψ c - c), ?_⟩
-    rw [map_sub, hfix _ (hmod c)]; abel
 
 theorem fromSpec_comp_eq {B : Type u} [CommRing B] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of B)) (U : X.Opens) (hU : IsAffineOpen U) :
     letI := algebraOfHom f U

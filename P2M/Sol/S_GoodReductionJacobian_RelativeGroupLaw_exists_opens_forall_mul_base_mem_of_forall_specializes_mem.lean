@@ -26,14 +26,6 @@ noncomputable def leftMul {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat
   (LB.mul (pullback.snd g t₀ ≫ t₀) (schemeHomOverComp (pullback.snd g t₀) rfl γ)
       ⟨pullback.fst g t₀, pullback.condition⟩).1
 
-theorem leftMul_comp_base {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
-    (γ : SchemeHomOver t₀ g) : leftMul LB t₀ γ ≫ g = pullback.snd g t₀ ≫ t₀ :=
-  (LB.mul _ _ _).2
-
-theorem rightMul_comp_base {T₀ : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
-    (σ : SchemeHomOver t₀ g) : rightMul LB t₀ σ ≫ g = pullback.snd g t₀ ≫ t₀ :=
-  (LB.mul _ _ _).2
-
 theorem comp_leftMul {T₀ T : Scheme.{u}} (t₀ : T₀ ⟶ Spec (CommRingCat.of R))
     (γ : SchemeHomOver t₀ g) (ψ : T ⟶ pullback g t₀) (t' : T ⟶ Spec (CommRingCat.of R))
     (hψ : ψ ≫ (pullback.snd g t₀ ≫ t₀) = t') :

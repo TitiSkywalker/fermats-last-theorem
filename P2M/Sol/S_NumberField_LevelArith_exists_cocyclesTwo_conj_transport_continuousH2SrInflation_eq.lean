@@ -84,20 +84,6 @@ theorem conj_mem (s : ↥L.fixingSubgroup) : σ⁻¹ * (s : AlgebraicClosure ℚ
   rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, hστ ⟨y, hy⟩, hs _ (τ ⟨y, hy⟩).2, ← hστ ⟨y, hy⟩]
   exact σ.symm_apply_apply y
 
-include hστ in
-theorem conj_mem' (s : ↥L.fixingSubgroup) : σ * (s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) * σ⁻¹ ∈ L.fixingSubgroup := by
-  rw [IntermediateField.mem_fixingSubgroup_iff]
-  intro y hy
-  have hs := (IntermediateField.mem_fixingSubgroup_iff _ _).mp s.2
-
-  have hy' : σ.symm y = ((τ.symm ⟨y, hy⟩ : ↥L) : AlgebraicClosure ℚ) := by
-    apply σ.injective
-    rw [AlgEquiv.apply_symm_apply, hστ, AlgEquiv.apply_symm_apply]
-  rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply]
-  change σ ((s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (σ.symm y)) = y
-  rw [hy', hs _ (τ.symm ⟨y, hy⟩).2, ← hy']
-  exact σ.apply_symm_apply y
-
 def conjHom : ↥L.fixingSubgroup →* ↥L.fixingSubgroup where
   toFun s := ⟨σ⁻¹ * (s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) * σ, conj_mem L σ τ hστ s⟩
   map_one' := Subtype.ext (by simp)
@@ -208,9 +194,6 @@ theorem conjHom_mem (s : ↥L.fixingSubgroup) (hs : s ∈ (F.fixingSubgroup.coma
 def conjQuot : ↥L.fixingSubgroup ⧸ (F.fixingSubgroup.comap L.fixingSubgroup.subtype) →* ↥L.fixingSubgroup ⧸ (F.fixingSubgroup.comap L.fixingSubgroup.subtype) :=
   QuotientGroup.map _ _ (conjHom L σ τ hστ) (fun s hs => conjHom_mem L σ τ hστ F s hs)
 
-theorem conjQuot_mk (s : ↥L.fixingSubgroup) :
-    conjQuot L σ τ hστ F (s : ↥L.fixingSubgroup ⧸ (F.fixingSubgroup.comap L.fixingSubgroup.subtype)) = ((conjHom L σ τ hστ s : ↥L.fixingSubgroup) : ↥L.fixingSubgroup ⧸ (F.fixingSubgroup.comap L.fixingSubgroup.subtype)) := rfl
-
 theorem sigmaMap_mem_invariants (m : (sUnitsMaxRep S L))
     (hm : m ∈ Representation.invariants ((sUnitsMaxRep S L).ρ.comp (F.fixingSubgroup.comap L.fixingSubgroup.subtype).subtype)) :
     sigmaMap S L σ τ hστ m ∈ Representation.invariants ((sUnitsMaxRep S L).ρ.comp (F.fixingSubgroup.comap L.fixingSubgroup.subtype).subtype) := by
@@ -225,9 +208,6 @@ def psiSigma : Rep.res (conjQuot L σ τ hστ F) ((sUnitsMaxRep S L).quotientTo
     obtain ⟨g, rfl⟩ := QuotientGroup.mk_surjective g
     refine LinearMap.ext fun z => Subtype.ext ?_
     exact sigmaMap_ρ_conj S L σ τ hστ g z.1⟩
-
-theorem coe_psiSigma (z : (sUnitsMaxRep S L).quotientToInvariants (F.fixingSubgroup.comap L.fixingSubgroup.subtype)) :
-    ((psiSigma S L σ τ hστ F).hom z : (sUnitsMaxRep S L)) = sigmaMap S L σ τ hστ (z : (sUnitsMaxRep S L)) := rfl
 
 end Level
 

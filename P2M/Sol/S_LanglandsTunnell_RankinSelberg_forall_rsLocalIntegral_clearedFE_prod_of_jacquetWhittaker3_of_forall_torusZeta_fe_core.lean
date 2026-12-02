@@ -82,9 +82,6 @@ noncomputable def normPow (p : HeightOneSpectrum (𝓞 ℚ)) (u : ℂ) : (p.adic
 @[scoped simp] theorem normPow_apply (p : HeightOneSpectrum (𝓞 ℚ)) (u : ℂ) (a : (p.adicCompletion ℚ)ˣ) :
     ((normPow p u a : ℂˣ) : ℂ) = ((‖(a : p.adicCompletion ℚ)‖ : ℂ)) ^ u := rfl
 
-theorem normPow_zero (p : HeightOneSpectrum (𝓞 ℚ)) : normPow p 0 = 1 := by
-  ext a; simp
-
 theorem eventually_norm_eq (p : HeightOneSpectrum (𝓞 ℚ)) (x : (p.adicCompletion ℚ)ˣ) :
     ∀ᶠ y : (p.adicCompletion ℚ)ˣ in 𝓝 x, ‖(y : p.adicCompletion ℚ)‖ = ‖(x : p.adicCompletion ℚ)‖ := by
   have h0 : (Valued.v (x : p.adicCompletion ℚ)) ≠ 0 := by simp
@@ -267,12 +264,6 @@ theorem hfe_shift (p : HeightOneSpectrum (𝓞 ℚ))
       Complex.cpow_add _ _ hN]
     ring
 
-theorem evev (P : Polynomial (Polynomial ℂ)) (x y : ℂ) :
-    (P.eval (Polynomial.C y)).eval x = (P.map (Polynomial.evalRingHom x)).eval y := by
-  have h := Polynomial.eval₂_at_apply (p := P) (Polynomial.evalRingHom x) (Polynomial.C y)
-  simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C] at h
-  rw [Polynomial.eval_map, h]
-
 theorem s_continuation (N : ℕ) (hN : 1 < N) (P Q' P' Q : Polynomial ℂ) (m m' : ℤ) (c : ℝ)
     (h : ∀ s : ℂ, c < s.re →
       (N : ℂ) ^ ((m : ℂ) * s) * P.eval ((N : ℂ) ^ (-s)) * Q'.eval ((N : ℂ) ^ (-s)) =
@@ -283,51 +274,6 @@ theorem s_continuation (N : ℕ) (hN : 1 < N) (P Q' P' Q : Polynomial ℂ) (m m'
     (fun u hu => by simpa only [Polynomial.eval_mul, mul_assoc] using h u hu)
   intro s
   simpa only [Polynomial.eval_mul, mul_assoc] using key s
-
-theorem u_continuation (N : ℕ) (hN : 1 < N) (K E₀ E₁ E₂ : ℂ) (e₀ e₁ e₂ r : ℤ)
-    (P₂ Pd₂ Q₂ Qd₂ : Polynomial (Polynomial ℂ)) (m₂ md₂ j jd : ℤ) (c : ℝ)
-    (h : ∀ u : ℂ, c < u.re → ∀ s : ℂ,
-        (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) *
-          ((N : ℂ) ^ ((md₂ : ℂ) * s) * (Polynomial.C ((N : ℂ) ^ ((jd : ℂ) * u)) * Pd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s))) *
-          (Q₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s) =
-        ((Polynomial.C (K * (E₀ * (N : ℂ) ^ ((e₀ : ℂ) * u) * (E₁ * (N : ℂ) ^ ((e₁ : ℂ) * 0)) * (E₂ * (N : ℂ) ^ ((e₂ : ℂ) * (-u)))))).eval ((N : ℂ) ^ s) *
-            (N : ℂ) ^ ((r : ℂ) * s)) *
-          ((N : ℂ) ^ ((m₂ : ℂ) * (-s)) * (Polynomial.C ((N : ℂ) ^ ((j : ℂ) * u)) * P₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s)) *
-          (Qd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s))) :
-    ∀ s : ℂ, (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) * ((N : ℂ) ^ ((md₂ : ℂ) * s) * (Pd₂.eval 1).eval ((N : ℂ) ^ (-s))) *
-          (Q₂.eval 1).eval ((N : ℂ) ^ s) =
-        ((Polynomial.C (K * (E₀ * E₁ * E₂))).eval ((N : ℂ) ^ s) * (N : ℂ) ^ ((r : ℂ) * s)) *
-          ((N : ℂ) ^ ((m₂ : ℂ) * (-s)) * (P₂.eval 1).eval ((N : ℂ) ^ s)) * (Qd₂.eval 1).eval ((N : ℂ) ^ (-s)) := by
-  have hNc : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  intro s
-
-  have keyL : ∀ u : ℂ,
-      (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) *
-          ((N : ℂ) ^ ((md₂ : ℂ) * s) * (Polynomial.C ((N : ℂ) ^ ((jd : ℂ) * u)) * Pd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s))) *
-          (Q₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s) =
-        (N : ℂ) ^ ((jd : ℂ) * u) *
-          (Polynomial.C ((N : ℂ) ^ ((md₂ : ℂ) * s)) * Pd₂.map (Polynomial.evalRingHom ((N : ℂ) ^ (-s))) *
-            Q₂.map (Polynomial.evalRingHom ((N : ℂ) ^ s))).eval ((N : ℂ) ^ (-u)) := by
-    intro u
-    simp only [Polynomial.eval_one, Polynomial.eval_mul, Polynomial.eval_C, evev]
-    ring
-  have keyR : ∀ u : ℂ,
-      ((Polynomial.C (K * (E₀ * (N : ℂ) ^ ((e₀ : ℂ) * u) * (E₁ * (N : ℂ) ^ ((e₁ : ℂ) * 0)) * (E₂ * (N : ℂ) ^ ((e₂ : ℂ) * (-u)))))).eval ((N : ℂ) ^ s) *
-            (N : ℂ) ^ ((r : ℂ) * s)) *
-          ((N : ℂ) ^ ((m₂ : ℂ) * (-s)) * (Polynomial.C ((N : ℂ) ^ ((j : ℂ) * u)) * P₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s)) *
-          (Qd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s)) =
-        (N : ℂ) ^ (((j + e₀ - e₂ : ℤ) : ℂ) * u) *
-          (Polynomial.C (K * (E₀ * E₁ * E₂) * (N : ℂ) ^ ((r : ℂ) * s) * (N : ℂ) ^ ((m₂ : ℂ) * (-s))) *
-            P₂.map (Polynomial.evalRingHom ((N : ℂ) ^ s)) * Qd₂.map (Polynomial.evalRingHom ((N : ℂ) ^ (-s)))).eval ((N : ℂ) ^ (-u)) := by
-    intro u
-    simp only [Polynomial.eval_mul, Polynomial.eval_C, evev, mul_zero, Complex.cpow_zero, mul_one]
-    rw [show (((j + e₀ - e₂ : ℤ)) : ℂ) * u = (j : ℂ) * u + ((e₀ : ℂ) * u + (e₂ : ℂ) * (-u)) by push_cast; ring,
-      Complex.cpow_add _ _ hNc, Complex.cpow_add _ _ hNc]
-    ring
-  have key := LanglandsTunnell.forall_cpow_mul_eval_eq_of_forall_lt_re N hN _ _ jd (j + e₀ - e₂) c
-    (fun u hu => by rw [← keyL u, ← keyR u]; exact h u hu s) 0
-  rw [← keyL 0, ← keyR 0] at key
-  simpa only [neg_zero, mul_zero, Complex.cpow_zero, Polynomial.C_1, one_mul, mul_one] using key
 
 open Polynomial in
 

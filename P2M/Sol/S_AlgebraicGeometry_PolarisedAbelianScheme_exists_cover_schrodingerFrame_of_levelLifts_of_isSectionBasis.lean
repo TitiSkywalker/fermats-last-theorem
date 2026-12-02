@@ -52,27 +52,6 @@ theorem mul_val_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (
 theorem appLE_top_top {X Y : Scheme.{0}} (f : X ⟶ Y) : f.appLE ⊤ ⊤ le_top = f.appTop :=
   (Scheme.Hom.app_eq_appLE f).symm
 
-theorem bijective_iff_isSectionBasis {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) (𝓛 : A.Modules)
-    {R : Type} [CommRing R] (t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S))
-    {H : Type} [Fintype H] {m : ℕ} (e : Fin m ≃ H)
-    (σ : H → Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
-    Function.Bijective (fun c : H → R => ∑ h, baseScalar f t (c h) • σ h) ↔
-      Scheme.Modules.IsSectionBasis (pullback.snd f t) ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛) (σ ∘ e) := by
-  classical
-  have key : (fun c : Fin m → R => ∑ i, ((pullback.snd f t).appLE ⊤ ⊤ le_top).hom
-        ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (c i)) • (σ ∘ e) i) =
-      (fun c : H → R => ∑ h, baseScalar f t (c h) • σ h) ∘ (fun c : Fin m → R => c ∘ e.symm) := by
-    funext c
-    simp only [Function.comp_apply, appLE_top_top]
-    rw [← e.sum_comp]
-    simp [baseScalar]
-  show _ ↔ Function.Bijective (fun c : Fin m → R => ∑ i, ((pullback.snd f t).appLE ⊤ ⊤ le_top).hom
-        ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom (c i)) • (σ ∘ e) i)
-  rw [key]
-  have hb : Function.Bijective (fun c : Fin m → R => c ∘ e.symm) :=
-    (⟨fun c => c ∘ e.symm, fun c => c ∘ e, fun c => by funext i; simp, fun c => by funext h; simp⟩ : (Fin m → R) ≃ (H → R)).bijective
-  exact (Function.Bijective.of_comp_iff _ hb).symm
-
 theorem app_baseScalar {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S))
     {R R' : Type} [CommRing R] [CommRing R'] (t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S))
     (t' : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of S)) (ψ : R →+* R')
@@ -106,8 +85,6 @@ variable {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.o
 
 noncomputable def bsHom : R →+* Γ(pullback f t, ⊤) :=
   (pullback.snd f t).appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom
-
-theorem bsHom_apply (r : R) : bsHom f t r = baseScalar f t r := rfl
 
 @[reducible] noncomputable def modSec : Module R Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤) :=
   Module.compHom _ (bsHom f t)
@@ -156,16 +133,6 @@ noncomputable def ell (R' : Type) [CommRing R'] [Algebra R R']
       (Scheme.Modules.pullbackLocalSection b s' :
       Γ((Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛), ⊤))
   map_smul' r s := app_pullbackLocalSection_smul f 𝓛 t _ (algebraMap R R') b hb₂ c r s
-
-theorem ell_apply (R' : Type) [CommRing R'] [Algebra R R']
-    (b : pullback f (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ t) ⟶ pullback f t)
-    (hb₂ : b ≫ pullback.snd f t = pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ t) ≫
-      Spec.map (CommRingCat.ofHom (algebraMap R R')))
-    (c : (Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛) ≅
-      (Scheme.Modules.pullback (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R R')) ≫ t))).obj 𝓛)
-    (s : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
-    ell f 𝓛 t R' b hb₂ c s = c.hom.app ⊤ (Scheme.Modules.pullbackLocalSection b s :
-      Γ((Scheme.Modules.pullback b).obj ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛), ⊤)) := rfl
 
 end Lin
 

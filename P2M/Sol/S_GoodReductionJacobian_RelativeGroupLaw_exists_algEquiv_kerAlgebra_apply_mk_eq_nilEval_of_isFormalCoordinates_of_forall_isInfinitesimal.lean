@@ -136,16 +136,6 @@ theorem map_nilEval {C' : Type} [CommRing C'] [Algebra B C'] (g : C →ₐ[B] C'
   rw [nilEval_def, nilEval_def, ← AlgHom.comp_apply, MvPolynomial.comp_aeval]
   all_goals rfl
 
-theorem nilEval_map {κ : Type} [CommRing κ] [Algebra B κ] [Algebra κ C] [IsScalarTower B κ C]
-    (n : ℕ) (φ : MvPowerSeries σ B) (a : σ → C) :
-    MvFormalGroup.nilEval n (MvPowerSeries.map (algebraMap B κ) φ) a = MvFormalGroup.nilEval n φ a := by
-  rw [nilEval_def, nilEval_def]
-  have : trunc' κ (bnd σ n) (MvPowerSeries.map (algebraMap B κ) φ) = MvPolynomial.map (algebraMap B κ) (trunc' B (bnd σ n) φ) := by
-    ext m
-    rw [coeff_trunc', MvPolynomial.coeff_map, coeff_trunc', coeff_map]
-    all_goals (split_ifs <;> simp)
-  rw [this, MvPolynomial.aeval_map_algebraMap]
-
 theorem nilEval_mem (J : Ideal C) (n : ℕ) (a : σ → C) (ha : ∀ i, a i ∈ J) (φ : MvPowerSeries σ B)
     (hφ : MvPowerSeries.constantCoeff φ = 0) : MvFormalGroup.nilEval n φ a ∈ J := by
   rw [nilEval_def, MvPolynomial.aeval_def, MvPolynomial.eval₂_eq]
@@ -483,35 +473,6 @@ noncomputable def t₀ (R : Type) [CommRing R] [Algebra B R] (s₀ : Fin 2 → R
     Fin 2 → κ ⊗[B] R :=
   fun i => Algebra.TensorProduct.includeRight (R := B) (A := κ) (s₀ i)
 
-abbrev Jκ (R : Type) [CommRing R] [Algebra B R] (J : Ideal R) (κ : Type) [CommRing κ] [Algebra B κ] :
-    Ideal (κ ⊗[B] R) :=
-  J.map (Algebra.TensorProduct.includeRight (R := B) (A := κ) (B := R)).toRingHom
-
-theorem t₀_mem (R : Type) [CommRing R] [Algebra B R] (J : Ideal R) (s₀ : Fin 2 → R) (hs₀ : ∀ i, s₀ i ∈ J)
-    (κ : Type) [CommRing κ] [Algebra B κ] : ∀ i, t₀ B R s₀ κ i ∈ Jκ B R J κ :=
-  fun i => Ideal.mem_map_of_mem _ (hs₀ i)
-
-theorem Jκ_pow (R : Type) [CommRing R] [Algebra B R] (J : Ideal R) (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥)
-    (κ : Type) [CommRing κ] [Algebra B κ] : Jκ B R J κ ^ (ν + 1) = ⊥ := by
-  rw [Jκ, ← Ideal.map_pow, hJ, Ideal.map_bot]
-
-noncomputable def evκ (R : Type) [CommRing R] [Algebra B R] (J : Ideal R) (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥)
-    (s₀ : Fin 2 → R) (hs₀ : ∀ i, s₀ i ∈ J) (κ : Type) [CommRing κ] [Algebra B κ] :
-    MvPowerSeries (Fin 2) κ →ₐ[κ] κ ⊗[B] R :=
-  nilEvalAlgHom (B := κ) (C := κ ⊗[B] R) (Jκ B R J κ) ν (Jκ_pow B R J ν hJ κ) (t₀ B R s₀ κ) (t₀_mem B R J s₀ hs₀ κ)
-
-theorem evκ_apply (R : Type) [CommRing R] [Algebra B R] (J : Ideal R) (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥)
-    (s₀ : Fin 2 → R) (hs₀ : ∀ i, s₀ i ∈ J) (κ : Type) [CommRing κ] [Algebra B κ] (G : MvPowerSeries (Fin 2) κ) :
-    evκ B R J ν hJ s₀ hs₀ κ G = MvFormalGroup.nilEval ν G (t₀ B R s₀ κ) := rfl
-
-theorem evκ_map (R : Type) [CommRing R] [Algebra B R] (J : Ideal R) (ν : ℕ) (hJ : J ^ (ν + 1) = ⊥)
-    (s₀ : Fin 2 → R) (hs₀ : ∀ i, s₀ i ∈ J) (κ : Type) [CommRing κ] [Algebra B κ] (G : MvPowerSeries (Fin 2) B) :
-    evκ B R J ν hJ s₀ hs₀ κ (MvPowerSeries.map (algebraMap B κ) G) =
-      Algebra.TensorProduct.includeRight (R := B) (A := κ) (MvFormalGroup.nilEval ν G s₀) := by
-  rw [evκ_apply, nilEval_map (B := B) (κ := κ) (C := κ ⊗[B] R) ν G (t₀ B R s₀ κ),
-    map_nilEval (Algebra.TensorProduct.includeRight (R := B) (A := κ) (B := R)) ν G s₀]
-  rfl
-
 end KappaDefs
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_algEquiv_kerAlgebra_apply_mk_eq_nilEval_of_isFormalCoordinates_of_forall_isInfinitesimal.KAInf"
 
@@ -529,80 +490,8 @@ variable {B : Type} [CommRing B] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.o
   (hθs₀ : θ R s₀ = univPt L n R e he)
   (κ : Type) [CommRing κ] [IsNoetherianRing κ] [Algebra B κ]
 
-include hθ hφ hφ0 hθs₀ in
-theorem evκ_phi (i : Fin 2) : evκ B R J ν hJ s₀ hs₀ κ ((φ.map (algebraMap B κ)) i) = 0 := by
-  show evκ B R J ν hJ s₀ hs₀ κ (MvPowerSeries.map (algebraMap B κ) (φ i)) = 0
-  rw [evκ_map, nilEval_phi_eq_zero L F θ hθ φ hφ0 n hφ R e he J ν hJ s₀ hs₀ hθs₀ i, map_zero]
-
-include hθ hφ hφ0 hθs₀ in
-theorem ker_evκ : RingHom.ker (evκ B R J ν hJ s₀ hs₀ κ).toRingHom = Ideal.span (Set.range (φ.map (algebraMap B κ))) := by
-  classical
-  apply le_antisymm
-  · intro G hG
-    rw [RingHom.mem_ker] at hG
-    change MvFormalGroup.nilEval ν G (t₀ B R s₀ κ) = 0 at hG
-    apply MvFormalGroup.mem_span_of_forall_nilEval_eq_zero (Set.range (φ.map (algebraMap B κ))) G
-    intro C _ _ J' ν' hJ' s hs hS
-    letI : Algebra B C := ((algebraMap κ C).comp (algebraMap B κ)).toAlgebra
-    haveI : IsScalarTower B κ C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-    have hzero : ∀ i, MvFormalGroup.nilEval ν' (φ i) s = 0 := fun i => by
-      rw [← nilEval_map (B := B) (κ := κ) (C := C) ν' (φ i) s]
-      exact hS _ ⟨i, rfl⟩
-    obtain ⟨χ, hχ⟩ := exists_classify_zero L F θ hθ φ n hφ R e he J ν hJ s₀ hs₀ hθs₀ C J' ν' hJ' s hs hzero
-    let χκ : κ ⊗[B] R →ₐ[κ] C := Algebra.TensorProduct.lift (Algebra.ofId κ C) χ (fun _ _ => Commute.all _ _)
-    have hχκ : ∀ i, χκ (t₀ B R s₀ κ i) = s i := fun i => by
-      show Algebra.TensorProduct.lift (Algebra.ofId κ C) χ _ ((1 : κ) ⊗ₜ[B] s₀ i) = s i
-      rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul, hχ i]
-    have hs' : s = fun i => χκ (t₀ B R s₀ κ i) := funext fun i => (hχκ i).symm
-    have hmem : ∀ i, χκ (t₀ B R s₀ κ i) ∈ (Jκ B R J κ).map χκ.toRingHom :=
-      fun i => Ideal.mem_map_of_mem _ (t₀_mem B R J s₀ hs₀ κ i)
-    have hpow : ((Jκ B R J κ).map χκ.toRingHom) ^ (ν + 1) = ⊥ := by
-      rw [← Ideal.map_pow, Jκ_pow B R J ν hJ κ, Ideal.map_bot]
-    rw [hs', nilEval_level J' ν' hJ' _ ν hpow _ (fun i => by show χκ _ ∈ J'; rw [hχκ i]; exact hs i) hmem,
-      ← map_nilEval χκ ν G, hG, map_zero]
-  · rw [Ideal.span_le]
-    rintro _ ⟨i, rfl⟩
-    rw [SetLike.mem_coe, RingHom.mem_ker]
-    exact evκ_phi L F θ hθ φ hφ0 n hφ R e he J ν hJ s₀ hs₀ hθs₀ κ i
-
-include hθ hφ hφ0 hν hθs₀ in
-theorem evκ_surjective : Function.Surjective (evκ B R J ν hJ s₀ hs₀ κ) := by
-  classical
-  have hsurj := nilEvalAlgHom_surjective L F θ hθ φ hφ0 n hφ R e he J ν hJ hν s₀ hs₀ hθs₀
-  have hR : ∀ r : R, Algebra.TensorProduct.includeRight (R := B) (A := κ) r ∈ (evκ B R J ν hJ s₀ hs₀ κ).range := by
-    intro r
-    obtain ⟨G, hG⟩ := hsurj r
-    refine ⟨MvPowerSeries.map (algebraMap B κ) G, ?_⟩
-    show evκ B R J ν hJ s₀ hs₀ κ (MvPowerSeries.map (algebraMap B κ) G) = _
-    rw [evκ_map, ← hG]
-    rfl
-  intro x
-  suffices h : x ∈ (evκ B R J ν hJ s₀ hs₀ κ).range by exact h
-  induction x using TensorProduct.induction_on with
-  | zero => exact Subalgebra.zero_mem _
-  | tmul k r =>
-      have : k ⊗ₜ[B] r = k • ((1 : κ) ⊗ₜ[B] r) := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-      rw [this]
-      exact Subalgebra.smul_mem _ (hR r) k
-  | add x y hx hy => exact Subalgebra.add_mem _ hx hy
-
-include hθ hφ hφ0 e he J ν hJ hν s₀ hs₀ hθs₀ in
-theorem nonempty_algEquiv_kappa :
-    Nonempty ((MvPowerSeries (Fin 2) κ ⧸ Ideal.span (Set.range (φ.map (algebraMap B κ)))) ≃ₐ[κ] κ ⊗[B] R) := by
-  have hker := ker_evκ L F θ hθ φ hφ0 n hφ R e he J ν hJ s₀ hs₀ hθs₀ κ
-  have hsurj := evκ_surjective L F θ hθ φ hφ0 n hφ R e he J ν hJ hν s₀ hs₀ hθs₀ κ
-  exact ⟨(Ideal.quotientEquivAlgOfEq κ hker.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hsurj)⟩
-
 end Kappa
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_algEquiv_kerAlgebra_apply_mk_eq_nilEval_of_isFormalCoordinates_of_forall_isInfinitesimal.KAInf"
-
-theorem finrank_tensor_eq_of_rankAtStalk {B : Type} [CommRing B] (R : Type) [CommRing R] [Algebra B R]
-    [Module.Finite B R] [Module.Flat B R] (d : ℕ) (hrank : ∀ p : PrimeSpectrum B, Module.rankAtStalk (R := B) R p = d)
-    (κ : Type) [Field κ] [Algebra B κ] : Module.finrank κ (κ ⊗[B] R) = d := by
-  let p₀ : PrimeSpectrum κ := ⟨⊥, Ideal.isPrime_bot⟩
-  have hb := Module.rankAtStalk_baseChange (R := B) (M := R) (S := κ) p₀
-  rw [hrank, Module.rankAtStalk_eq_finrank_of_free] at hb
-  exact hb
 
 end KAInf
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_algEquiv_kerAlgebra_apply_mk_eq_nilEval_of_isFormalCoordinates_of_forall_isInfinitesimal.KAInf"

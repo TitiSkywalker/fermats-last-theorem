@@ -88,11 +88,6 @@ theorem tmul_mem_localBox {Λ : Submodule ℤ D} {z : D} (hz : z ∈ Λ) (w : HO
     (hc : c ∈ w.adicCompletionIntegers ℚ) : z ⊗ₜ[ℚ] c ∈ Submodule.localBox Λ w :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
 
-theorem one_mem_localBox {Λ : Submodule ℤ D} (h1 : (1 : D) ∈ Λ) (w : HOS) :
-    (1 : D ⊗[ℚ] w.adicCompletion ℚ) ∈ Submodule.localBox Λ w := by
-  rw [Algebra.TensorProduct.one_def]
-  exact tmul_mem_localBox h1 w (one_mem _)
-
 theorem gen_mul_mem_localBox (Λ : Submodule ℤ D)
     (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ) (w : HOS)
     {z : D} (hz : z ∈ Λ) {c : w.adicCompletion ℚ} (hc : c ∈ w.adicCompletionIntegers ℚ)
@@ -213,11 +208,6 @@ theorem trd_mem_of_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : Quate
   · intro x _ hx
     show trd (φ (-x)) ∈ _
     rw [map_neg, trd_neg']; exact neg_mem hx
-
-include hφ₁ in
-
-theorem φ_one_tmul_mul (r : (v.adicCompletion ℚ)) (x : ℍ[ℚ, a, b] ⊗[ℚ] (v.adicCompletion ℚ)) : φ (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) * x) = r • φ x := by
-  rw [map_mul, hφ₁, smul_mul_assoc, one_mul]
 
 include hφ₁ hφ in
 

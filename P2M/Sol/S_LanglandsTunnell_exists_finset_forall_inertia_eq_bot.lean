@@ -60,10 +60,6 @@ theorem tower_inertia_eq_bot_of_notMem {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓbad :
   change Nat.card (ℤ ⧸ Q.under ℤ) = ℓ
   rw [← hQ.over, Nat.card_congr (Int.quotientSpanNatEquivZMod ℓ).toEquiv, Nat.card_zmod]
 
-theorem tower_hunr {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓbad : ℓ ∉ towerBadPrimes L)
-    (Q : ↥((ratPrimeIdeal ℓ).primesOver (𝓞 L))) : Q.1.inertia (L ≃ₐ[ℚ] L) = ⊥ :=
-  tower_inertia_eq_bot_of_notMem hℓ hℓbad Q.1
-
 end BadPrimes
 
 p2m_open "NumberField Ideal NumberField.Ideal FrobeniusDensity"

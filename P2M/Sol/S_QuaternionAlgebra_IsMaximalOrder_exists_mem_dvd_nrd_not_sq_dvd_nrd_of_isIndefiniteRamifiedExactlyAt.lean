@@ -18,29 +18,11 @@ namespace NormRKit
 
 variable {a b : ℚ}
 
-theorem star_mem_of_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hO : IsOrder Λ) {x : ℍ[ℚ, a, b]} (hx : x ∈ Λ) : star x ∈ Λ := by
-  obtain ⟨-, t, ht⟩ := IsOrder.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hO hx
-  have hs : star x = ((trd x : ℚ) : ℍ[ℚ, a, b]) - x := by
-    rw [← add_star_eq_coe_trd, add_sub_cancel_left]
-  have hc : ((trd x : ℚ) : ℍ[ℚ, a, b]) = (t : ℤ) • (1 : ℍ[ℚ, a, b]) := by
-    rw [← ht, ← Int.cast_smul_eq_zsmul ℚ, ← coe_mul_eq_smul, mul_one]
-  rw [hs, hc]
-  exact Λ.sub_mem (Λ.smul_mem _ hO.one_mem) hx
-
 theorem nrd_add_coe (x : ℍ[ℚ, a, b]) (c : ℚ) : nrd (x + (c : ℍ[ℚ, a, b])) = nrd x + c * trd x + c ^ 2 := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   have hc : ((c : ℚ) : ℍ[ℚ, a, b]) = ⟨c, 0, 0, 0⟩ := rfl
   rw [hc, QuaternionAlgebra.mk_add_mk, nrd_mk, nrd_mk, trd_mk]
   ring
-
-theorem mem_of_smul_mem_of_not_dvd {r : ℕ} (hrp : r.Prime) (J : Submodule ℤ ℍ[ℚ, a, b]) {z : ℍ[ℚ, a, b]} {m : ℤ}
-    (hm : ¬ (r : ℤ) ∣ m) (h1 : m • z ∈ J) (h2 : (r : ℤ) • z ∈ J) : z ∈ J := by
-  have hcop : IsCoprime (r : ℤ) m := (Prime.coprime_iff_not_dvd (Nat.prime_iff_prime_int.mp hrp)).mpr hm
-  obtain ⟨u, w, huw⟩ := hcop
-  have : z = u • ((r : ℤ) • z) + w • (m • z) := by
-    rw [smul_smul, smul_smul, ← add_smul, huw, one_smul]
-  rw [this]
-  exact J.add_mem (J.smul_mem u h2) (J.smul_mem w h1)
 
 section Ramified
 

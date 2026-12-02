@@ -22,15 +22,6 @@ open scoped MatrixGroups TensorProduct
 
 universe u
 
-theorem aux_comp_app_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (U : Z.Opens) (s : Γ(Z, U)) :
-    ((f ≫ g).app U).hom s = (f.app (g ⁻¹ᵁ U)).hom ((g.app U).hom s) := by
-  rw [Scheme.Hom.comp_app]; rfl
-
-theorem aux_morphismRestrict_appTop_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (U : Y.Opens) (s : Γ(U, ⊤)) :
-    (f ∣_ U).appTop.hom s =
-      (X.presheaf.map (eqToHom (image_morphismRestrict_preimage f U ⊤)).op).hom ((f.app (U.ι ''ᵁ ⊤)).hom s) := by
-  rw [morphismRestrict_appTop]; rfl
-
 theorem aux_specMap_appTop_ΓSpecIso_inv'' {R S : CommRingCat.{u}} (f : R ⟶ S) (r : R) :
     (Spec.map f).appTop.hom ((Scheme.ΓSpecIso R).inv.hom r) = (Scheme.ΓSpecIso S).inv.hom (f.hom r) := by
   rw [← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality, CommRingCat.comp_apply]

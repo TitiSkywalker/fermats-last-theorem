@@ -21,20 +21,6 @@ namespace LBirigid
 
 variable {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
 
-theorem mul_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (x y : SchemeHomOver t f) :
-    (L.mul t' ⟨x.1, h ▸ x.2⟩ ⟨y.1, h ▸ y.2⟩).1 = (L.mul t x y).1 := by
-  subst h; rfl
-
-theorem one_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
-    (L.one t').1 = (L.one t).1 := by
-  subst h; rfl
-
-theorem nonempty_slice_iso_iff {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t')
-    (x : SchemeHomOver t f) (M : (pullback f f).Modules) :
-    Nonempty ((Scheme.Modules.pullback (sliceAt f (⟨x.1, h ▸ x.2⟩ : SchemeHomOver t' f))).obj M ≅ 𝟙_ _) ↔
-      Nonempty ((Scheme.Modules.pullback (sliceAt f x)).obj M ≅ 𝟙_ _) := by
-  subst h; exact Iff.rfl
-
 theorem pullbackSymmetry_hom_comp_addMor (hc : L.IsCommutative) :
     (pullbackSymmetry f f).hom ≫ addMor f L = addMor f L := by
   let σ := (pullbackSymmetry f f).hom

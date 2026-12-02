@@ -303,9 +303,6 @@ def homSubring : Subring (AddMonoid.End (W.baseChange k).toAffine.Point) where
   zero_mem' := zero_mem_rationalHomSet k W W
   neg_mem' ha := neg_mem_rationalHomSet ha
 
-theorem mem_homSubring {α : AddMonoid.End (W.baseChange k).toAffine.Point} :
-    α ∈ homSubring k W ↔ (α : (W.baseChange k).toAffine.Point →+ _) ∈ rationalHomSet k W W := Iff.rfl
-
 omit [DecidableEq k] [IsAlgClosed k] in
 theorem natCast_ne_zero_of_ne_zero {N : ℕ} (hN : (N : F) ≠ 0) : (N : k) ≠ 0 := by
   intro h

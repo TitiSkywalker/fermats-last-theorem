@@ -553,9 +553,6 @@ abbrev arch (g : Gp K) : Ga K := AdelicLevel.glArch (𝓞 K) K g
 abbrev locAt (g : Gp K) (v : HeightOneSpectrum (𝓞 K)) : GL (Fin 2) (v.adicCompletion K) :=
   AdelicLevel.finComponent (𝓞 K) K v (AdelicLevel.glFin (𝓞 K) K g)
 
-theorem arch_apply (g : Gp K) (i j : Fin 2) :
-    (arch K g : Matrix (Fin 2) (Fin 2) (Kinf K)) i j = ((g : Matrix (Fin 2) (Fin 2) (Ad K)) i j).1 := rfl
-
 theorem locAt_apply (g : Gp K) (v : HeightOneSpectrum (𝓞 K)) (i j : Fin 2) :
     (locAt K g v : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j =
       (((g : Matrix (Fin 2) (Fin 2) (Ad K)) i j).2 : Adf K) v := rfl
@@ -771,12 +768,6 @@ theorem lintegral_W_of_mem_Good (μ : Measure (Ad K)) [μ.IsAddLeftInvariant]
   simp_rw [W_mul_unipotentGL2_eq K y hy1 ht]
   rw [lintegral_indicator_const ((measurable_const_add _) (measurableSet_Ebox K)), one_mul,
     measure_preimage_add]
-
-theorem W_eq_zero_of_not_mem_Good (y : Matrix (Fin 2) (Fin 2) (Kinf K) → Mix K) {g : Gp K} (hg : g ∉ Good K)
-    (x : Ad K) : W K y (g * AutomorphicForm.unipotentGL2 x) = 0 := by
-  unfold W
-  refine Set.indicator_of_notMem (fun h => hg ?_) _
-  exact ⟨x, h.2⟩
 
 def wSharp (y : Matrix (Fin 2) (Fin 2) (Kinf K) → Mix K) (a : ℝ≥0∞) (w₀ : Gp K → ℝ≥0∞) (g : Gp K) : ℝ≥0∞ :=
   if g ∈ Good K then a⁻¹ * W K y g else w₀ g

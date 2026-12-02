@@ -502,11 +502,6 @@ theorem diagGL_inv_apply_10 (u : Lˣ) :
     (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := rfl
 theorem diagGL_inv_apply_11 (u : Lˣ) :
     (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 = 1 := rfl
-theorem diagGL_inv_apply_00 (u : Lˣ) :
-    (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 = ((u⁻¹ : Lˣ) : L) := rfl
-theorem diagGL_inv_apply_01 (u : Lˣ) :
-    (((diagGL u)⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 1 = 0 := rfl
-
 theorem diagGL_mem_borelSubgroup (u : Lˣ) : diagGL u ∈ borelSubgroup L := rfl
 
 theorem det_diagGL (u : Lˣ) : ((diagGL u : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L).det = u := by

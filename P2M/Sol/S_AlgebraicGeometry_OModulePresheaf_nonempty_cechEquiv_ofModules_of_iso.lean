@@ -38,10 +38,6 @@ theorem d_cochainEquiv (i : ℕ) (c : F.cochain K i) :
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [cochainEquiv_apply, φ.res_app, map_zsmul]
 
-theorem d_comp_cochainEquiv (i : ℕ) :
-    G.d K i ∘ₗ (cochainEquiv φ K i).toLinearMap = (cochainEquiv φ K (i + 1)).toLinearMap ∘ₗ F.d K i :=
-  LinearMap.ext fun c => d_cochainEquiv φ K i c
-
 theorem map_ker (i : ℕ) :
     Submodule.map (cochainEquiv φ K i).toLinearMap (LinearMap.ker (F.d K i)) = LinearMap.ker (G.d K i) := by
   ext c
@@ -59,9 +55,6 @@ def H0Equiv : F.H0 K ≃ₗ[R] G.H0 K :=
 
 def kerEquiv (i : ℕ) : LinearMap.ker (F.d K (i + 1)) ≃ₗ[R] LinearMap.ker (G.d K (i + 1)) :=
   (cochainEquiv φ K (i + 1)).ofSubmodules _ _ (map_ker φ K (i + 1))
-
-theorem kerEquiv_apply_coe (i : ℕ) (x : LinearMap.ker (F.d K (i + 1))) :
-    ((kerEquiv φ K i x : LinearMap.ker (G.d K (i + 1))) : G.cochain K (i + 1)) = cochainEquiv φ K (i + 1) x := rfl
 
 theorem map_boundaries (i : ℕ) :
     Submodule.map (kerEquiv φ K i).toLinearMap

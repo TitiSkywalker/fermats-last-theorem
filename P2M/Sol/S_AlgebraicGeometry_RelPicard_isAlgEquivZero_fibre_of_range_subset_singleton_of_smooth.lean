@@ -60,14 +60,6 @@ theorem finrank_H0_H1_congr {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ S
   obtain rfl : 𝒱₂ = 𝒱 := cover_ext h0 h1
   exact ⟨e0.finrank_eq, e1.finrank_eq⟩
 
-theorem specMap_residueField_base {A : Type u} [CommRing A] (𝔭 : PrimeSpectrum A)
-    (p : Spec (CommRingCat.of 𝔭.asIdeal.ResidueField)) :
-    (Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField).base p = 𝔭 := by
-  apply PrimeSpectrum.ext
-  have hp : p.asIdeal = ⊥ := (Ideal.eq_bot_or_top _).resolve_right p.isPrime.ne_top
-  change Ideal.comap (algebraMap A 𝔭.asIdeal.ResidueField) p.asIdeal = 𝔭.asIdeal
-  rw [hp, ← RingHom.ker_eq_comap_bot, Ideal.ker_algebraMap_residueField]
-
 theorem smoothOfRelativeDimension_one_snd_of_range_subset
     {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
     (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)]

@@ -20,19 +20,6 @@ theorem isSlowlyIncreasingOn_of_bounded {S : Set G} {H : G → ℝ} {φ : G → 
     (hC : ∀ g ∈ S, ‖φ g‖ ≤ C) : IsSlowlyIncreasingOn S H φ :=
   ⟨C, 0, fun g hg => by simpa using hC g hg⟩
 
-theorem isSlowlyIncreasingOn_const_one (S : Set G) (H : G → ℝ) :
-    IsSlowlyIncreasingOn S H (fun _ => (1 : ℂ)) :=
-  isSlowlyIncreasingOn_of_bounded (C := 1) (fun _ _ => by simp)
-
-theorem isRapidlyDecreasingOn_zero (S : Set G) (H : G → ℝ) :
-    IsRapidlyDecreasingOn S H (fun _ => (0 : ℂ)) :=
-  fun _ => ⟨0, fun _ _ => by simp⟩
-
-theorem IsRapidlyDecreasingOn.isSlowlyIncreasingOn {S : Set G} {H : G → ℝ} {φ : G → ℂ}
-    (h : IsRapidlyDecreasingOn S H φ) : IsSlowlyIncreasingOn S H φ := by
-  obtain ⟨C, hC⟩ := h 0
-  exact ⟨C, 0, fun g hg => by simpa using hC g hg⟩
-
 def highSet (H : G → ℝ) (T : ℝ) : Set G :=
   {g : G | T < H g}
 
@@ -67,14 +54,6 @@ theorem lambdaT_zero (μ : Measure Q) (u : Q → G) (H : G → ℝ) (T : ℝ) :
     lambdaT μ u H T (fun _ => (0 : ℂ)) = fun _ => (0 : ℂ) := by
   funext g
   simp [lambdaT]
-
-theorem lambdaT_of_isCuspidalFn (μ : Measure Q) (u : Q → G) {φ : G → ℂ}
-    (hφ : IsCuspidalFn μ u φ) (H : G → ℝ) (T : ℝ) : lambdaT μ u H T φ = φ := by
-  funext g
-  unfold lambdaT
-  by_cases hmem : g ∈ highSet H T
-  · rw [Set.indicator_of_mem hmem, hφ g, sub_zero]
-  · rw [Set.indicator_of_notMem hmem, sub_zero]
 
 end LambdaT
 

@@ -35,9 +35,6 @@ variable (hmem : ∀ b : K, coeffMap (algebraMap L C) ((b : K) : LaurentSeries L
 def emb : K →+* B :=
   ((coeffMap (algebraMap L C)).comp (SubringClass.subtype K)).codRestrict B fun x => hmem x
 
-theorem emb_apply (x : K) :
-    emb K B hmem x = ⟨coeffMap (algebraMap L C) ((x : K) : LaurentSeries L), hmem x⟩ := rfl
-
 theorem coe_emb (x : K) :
     ((emb K B hmem x : B) : LaurentSeries C) = coeffMap (algebraMap L C) ((x : K) : LaurentSeries L) :=
   rfl

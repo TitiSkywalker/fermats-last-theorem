@@ -19,9 +19,6 @@ variable (B : Type*) [CommRing B] [Module.Finite ℤ B] [Module.Free ℤ B]
 
 abbrev jQ : B →ₐ[ℤ] ℚ ⊗[ℤ] B := Algebra.TensorProduct.includeRight
 
-omit [Module.Finite ℤ B] [Module.Free ℤ B] in
-theorem jQ_apply (b : B) : jQ B b = (1 : ℚ) ⊗ₜ[ℤ] b := rfl
-
 omit [Module.Finite ℤ B] in
 theorem jQ_injective : Function.Injective (jQ B) :=
   Algebra.TensorProduct.includeRight_injective (algebraMap ℤ ℚ).injective_int
@@ -251,13 +248,6 @@ theorem N₀_le_P : N₀ B n ≤ P B l₀ n J := by
   have : a * (n : B) * j = (n : ℤ) • (a * j) := by
     rw [zsmul_eq_mul, Int.cast_natCast]; ring
   rw [this, map_zsmul, smul_eq_mul]
-
-omit [Module.Finite ℤ B] [Module.Free ℤ B] in
-theorem N₀_le_Q : N₀ B n ≤ Q B n J := by
-  intro x hx
-  rw [mem_Q]
-  intro j _
-  exact Ideal.mul_mem_left _ _ hx
 
 omit [Module.Finite ℤ B] [Module.Free ℤ B] in
 theorem N₀_le_E : N₀ B n ≤ E B e n := by

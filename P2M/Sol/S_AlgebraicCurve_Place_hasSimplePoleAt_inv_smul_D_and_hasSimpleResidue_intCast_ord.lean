@@ -15,34 +15,6 @@ set_option autoImplicit false
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_Place_hasSimplePoleAt_inv_smul_D_and_hasSimpleResidue_intCast_ord.AlgebraicCurve"
 
 namespace AlgebraicCurve p2m_export "AlgebraicCurve" "IsCurveOver Place Place.hasPoleOrderLE_one_inv_smul_D_and_hasLogResidue_intCast_ord Place.HasPoleOrderLE" namespace Place p2m_export "AlgebraicCurve.Place" "ext ord toValuationSubring IsRegularAt HasSimplePoleAt HasSimpleResidue irreducible_mk_uniformizer uniformizer hasPoleOrderLE_one_inv_smul_D_and_hasLogResidue_intCast_ord HasPoleOrderLE HasLogResidue" end AlgebraicCurve.Place
-p2m_open_scoped "AlgebraicCurve AlgebraicCurve.Place" in
-
-theorem AlgebraicCurve.Place.isRegularAt_of_hasSimpleResidue_zero
-    {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {ω : Ω[F⁄K]}
-    (h : v.HasSimpleResidue ω 0) : v.IsRegularAt ω := by
-  obtain ⟨f, rfl, hmem, hres⟩ := h
-  refine ⟨f, ?_, rfl⟩
-
-  have hmax : (⟨v.uniformizer * f, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, ← IsLocalRing.residue, ]
-    change IsLocalRing.residue v.toValuationSubring ⟨v.uniformizer * f, hmem⟩ = 0
-    rw [map_zero] at hres
-    exact hres
-  have hirr := v.irreducible_mk_uniformizer
-  rw [(IsDiscreteValuationRing.irreducible_iff_uniformizer _).mp hirr, Ideal.mem_span_singleton] at hmax
-  obtain ⟨g, hg⟩ := hmax
-  have hπ0 : v.uniformizer ≠ 0 := by
-    intro h0
-    apply hirr.ne_zero
-    exact Subtype.ext h0
-  have : f = (g : F) := by
-    have h' : v.uniformizer * f = v.uniformizer * (g : F) := by
-      have := congrArg (Subtype.val) hg
-      simpa using this
-    exact mul_left_cancel₀ hπ0 h'
-  rw [this]
-  exact g.2
-
 theorem solution
     {K : Type*} [Field K] [IsAlgClosed K] {F : Type*} [Field F] [Algebra K F]
     [Algebra.EssFiniteType K F] [IsCurveOver K F]

@@ -202,11 +202,6 @@ def IsTame (ψ : AddChar F ℂ) : Prop :=
 theorem psi_neg_mul_self (ψ : AddChar F ℂ) (a : F) : ψ (-a) * ψ a = 1 := by
   rw [← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one]
 
-theorem psi_ne_zero (ψ : AddChar F ℂ) (a : F) : ψ a ≠ 0 := fun h => by
-  have := psi_neg_mul_self p ψ a
-  rw [h, mul_zero] at this
-  exact zero_ne_one this
-
 structure IsPart (R r : ℝ) (T : Finset F) : Prop where
   inside : ∀ a ∈ T, ‖a‖ ≤ R
   cover : ∀ x : F, ‖x‖ ≤ R → ∃ a ∈ T, ‖x - a‖ ≤ r

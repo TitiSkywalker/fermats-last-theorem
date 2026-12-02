@@ -40,8 +40,6 @@ def inclOI : ↥(OI V Fi) →+* ↥Fi.toSubfield where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem inclOI_apply (x : ↥(OI V Fi)) : ((inclOI V Fi x : ↥Fi.toSubfield) : Ω) = (x : Ω) := rfl
-
 theorem inclOI_injective : Function.Injective (inclOI V Fi) := fun a b h =>
   Subtype.ext (congrArg (fun z : ↥Fi.toSubfield => (z : Ω)) h)
 

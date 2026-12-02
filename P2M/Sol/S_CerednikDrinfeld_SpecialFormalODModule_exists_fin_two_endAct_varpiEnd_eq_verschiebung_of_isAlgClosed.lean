@@ -184,10 +184,6 @@ noncomputable def basis (n : ℕ) : Module.Basis (Fin 2) (WittVector p k) (piece
     rw [this]
     exact Submodule.sum_mem _ fun r _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨r, rfl⟩)
 
-theorem basis_apply (n : ℕ) (r : Fin 2) :
-    ((basis Φ n r : piece Φ n) : CartierModule p Φ.F) = bvec Φ n r := by
-  rw [basis, Module.Basis.mk_apply]
-
 scoped instance free_piece (n : ℕ) : Module.Free (WittVector p k) (piece Φ n) :=
   Module.Free.of_basis (basis Φ n)
 
@@ -277,9 +273,6 @@ def cImg (n : ℕ) (N : Submodule (WittVector p k) (piece Φ n)) : Submodule k (
     rintro a _ ⟨f, hf, rfl⟩
     exact ⟨WittVector.teichmuller p a • f, N.smul_mem _ hf, cbar_teichmuller_smul Φ n a f⟩
 
-theorem mem_cImg {n : ℕ} {N : Submodule (WittVector p k) (piece Φ n)} {v : Fin 2 → k} :
-    v ∈ cImg Φ n N ↔ ∃ f ∈ N, cbar Φ n f = v := Iff.rfl
-
 noncomputable def LPi : Matrix (Fin 2) (Fin 2) k := linearPartHom Φ.F Φ.varpiEnd
 
 omit [CharP k p] [PerfectRing k p] in
@@ -298,14 +291,6 @@ omit [PerfectRing k p] in
 theorem tangent_pi_pi (f : CartierModule p Φ.F) :
     (LPi Φ).mulVec ((LPi Φ).mulVec (tangent f)) = 0 := by
   rw [Matrix.mulVec_mulVec, LPi_mul_LPi, Matrix.zero_mulVec]
-
-omit [PerfectRing k p] in
-theorem tangent_mem_lieZero {f : CartierModule p Φ.F} (hf : f ∈ piece Φ 0) :
-    tangent f ∈ Φ.lieZero j := by
-  have h := (grading Φ).2.2.2.2.2.2.1
-  have : tangent f ∈ (Φ.toFormalODModule.gradedPiece j 0).map tangent := ⟨f, hf, rfl⟩
-  rw [h] at this
-  exact this
 
 omit [PerfectRing k p] in
 theorem tangent_mem_lieOne {f : CartierModule p Φ.F} (hf : f ∈ piece Φ 1) :

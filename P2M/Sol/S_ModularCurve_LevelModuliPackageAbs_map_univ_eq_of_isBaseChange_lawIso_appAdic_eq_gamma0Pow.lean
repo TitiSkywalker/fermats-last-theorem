@@ -67,24 +67,6 @@ theorem map_univ_eq
       Quot.mk _ ((rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).mapRing φ x) := by
   rw [← hx]; rfl
 
-theorem existsUnique_algHom_rel_mapRing
-    (P₀ : LevelModuliPackageAbs A₀ (rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).toLevelModuliDatum)
-    (x : (rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).Raw P₀.B₀)
-    (hx : (Quot.mk _ x : (rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).Pt P₀.B₀) = P₀.univ)
-    (T : Type) [CommRing T] [Algebra A₀ T] (y : (rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).Raw T) :
-    ∃! φ : P₀.B₀ →ₐ[A₀] T,
-      ∃ C : WeierstrassCurve.VariableChange T, y = (rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).act C
-        ((rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).mapRing φ x) := by
-  have key : ∀ φ : P₀.B₀ →ₐ[A₀] T,
-      (rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).toLevelModuliDatum.map φ P₀.univ = Quot.mk _ y ↔
-        ∃ C : WeierstrassCurve.VariableChange T, y = (rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).act C
-          ((rigidDataPow A₀ ℓ M' q hℓ hM 𝒢 𝒯).mapRing φ x) := by
-    intro φ
-    rw [map_univ_eq q ℓ M' A₀ hℓ hM 𝒢 𝒯 P₀ x hx T φ]
-    exact quotMk_eq_quotMk_iff q ℓ M' A₀ hℓ hM 𝒢 𝒯 T _ y
-  obtain ⟨φ, hφ, huniq⟩ := P₀.represents T (Quot.mk _ y)
-  exact ⟨φ, (key φ).mp hφ, fun φ' h' => huniq φ' ((key φ').mpr h')⟩
-
 end GlueCoreHelper
 
 theorem solution

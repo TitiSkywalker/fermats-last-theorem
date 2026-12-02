@@ -567,9 +567,6 @@ def jF : FF := ⟨jqModC L, jqModC_mem_FF Γ⟩
 
 theorem coe_jF : ((jF Γ : FF) : LaurentSeries L) = jqModC L := rfl
 
-theorem coe_jF' : ((jF Γ : FF) : LaurentSeries L) = ι A (jqModC A) := by
-  rw [coe_jF, coeffMap_jqModC]
-
 def jbar (K : Type*) [Field K] : qExpFunctionFieldC K Γ :=
   ⟨jqModC K, intFormRatiosC_subset K Γ (ModularCurve.jqModC_mem_intFormRatiosC K Γ)⟩
 
@@ -585,15 +582,6 @@ theorem transcendental_jF : Transcendental L (jF Γ : FF) :=
   fun h => transcendental_jqModC L
     ((isAlgebraic_algHom_iff (laurentBaseChange L (qExpFunctionFieldC ℚ Γ)).val
       Subtype.val_injective).mpr h)
-
-theorem jF_mem_gaussRing : (jF Γ : FF) ∈ gaussRing A Γ :=
-  (mem_gaussRing_iff A Γ _).mpr ⟨jqModC A, 1, by rw [map_one]; exact one_ne_zero,
-    by rw [map_one, mul_one, coe_jF']⟩
-
-theorem resHom_jF : resHom A Γ ⟨jF Γ, jF_mem_gaussRing A Γ⟩ = jqModC kk := by
-  rw [resHom_eq A Γ (f := ⟨jF Γ, jF_mem_gaussRing A Γ⟩) (x := jqModC A) (y := 1)
-    (by rw [map_one]; exact one_ne_zero) (by rw [map_one, mul_one]; exact coe_jF' A Γ),
-    map_one, div_one, coeffMap_jqModC]
 
 theorem intSeriesC_ne_zero_rat {K : Type*} [Field K] {p : PowerSeries ℤ} (hp : intSeriesC K p ≠ 0) :
     intSeriesC ℚ p ≠ 0 := by

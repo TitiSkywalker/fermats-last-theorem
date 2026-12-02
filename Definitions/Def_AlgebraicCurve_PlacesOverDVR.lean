@@ -181,25 +181,6 @@ theorem toValuationSubring_eq_of_forall_mem
   (ValuationSubring.eq_of_le_of_ne_top _
     (valuationSubringAtPrime_centerHeightOneSpectrum_le w hw) w.ne_top').symm
 
-theorem finite_setOf_forall_mem_and_ord_pos {r₀ : R} (hr₀ : r₀ ≠ 0) :
-    {w : Place K F | (∀ r : R, algebraMap R F r ∈ w.toValuationSubring) ∧
-      0 < w.ord (algebraMap R F r₀)}.Finite := by
-  have hfin : {p : HeightOneSpectrum R | p.asIdeal ∣ Ideal.span {r₀}}.Finite :=
-    Ideal.finite_factors (by simpa [Ideal.span_singleton_eq_bot] using hr₀)
-  rw [← Set.finite_coe_iff]
-  haveI := hfin.to_subtype
-  refine Finite.of_injective
-    (fun w => (⟨centerHeightOneSpectrum R w.1 w.2.1, ?_⟩ :
-      {p : HeightOneSpectrum R | p.asIdeal ∣ Ideal.span {r₀}})) ?_
-  · rw [Set.mem_setOf_eq, centerHeightOneSpectrum_asIdeal, Ideal.dvd_span_singleton]
-    exact (mem_center_iff_ord_pos w.1 w.2.1 hr₀).mpr w.2.2
-  · intro w w' h
-    have hcenter : centerHeightOneSpectrum R w.1 w.2.1
-        = centerHeightOneSpectrum R w'.1 w'.2.1 := congrArg Subtype.val h
-    refine Subtype.ext (Place.ext ?_)
-    rw [toValuationSubring_eq_of_forall_mem w.1 w.2.1,
-      toValuationSubring_eq_of_forall_mem w'.1 w'.2.1, hcenter]
-
 end Chart
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F']
@@ -467,32 +448,6 @@ theorem restrict_eq_of_mem_fiberOver {w : Place K F'} (hw : w ∈ v.fiberOver F'
 theorem subset_fiberOver_of_forall_restrict_eq {S : Finset (Place K F')}
     (hS : ∀ w ∈ S, w.restrict F = v) : S ⊆ v.fiberOver F' :=
   fun w hw => (mem_fiberOver v).mpr (hS w hw)
-
-theorem card_fiberOver_eq :
-    (v.fiberOver F').card =
-      (IsDedekindDomain.primesOverFinset (IsLocalRing.maximalIdeal v.toValuationSubring)
-        (integralClosureAt F' v)).card := by
-  classical
-  refine Finset.card_bij (fun w hw => (fiberCenter F' v ((mem_fiberOver v).mp hw)).asIdeal) ?_ ?_ ?_
-  · intro w hw
-    rw [IsDedekindDomain.mem_primesOverFinset_iff (maximalIdeal_ne_bot v)]
-    exact ⟨(fiberCenter F' v _).isPrime, fiberCenter_liesOver _⟩
-  · intro w hw w' hw' h
-    exact eq_of_fiberCenter_eq ((mem_fiberOver v).mp hw) ((mem_fiberOver v).mp hw')
-      (HeightOneSpectrum.ext h)
-  · intro P hP
-    rw [IsDedekindDomain.mem_primesOverFinset_iff (maximalIdeal_ne_bot v)] at hP
-    obtain ⟨hP1, hP2⟩ := hP
-    have hPne : P ≠ ⊥ := by
-      intro h
-      apply maximalIdeal_ne_bot v
-      have h2 := hP2.over
-      rw [h, Ideal.under_def, Ideal.comap_bot_of_injective _
-        (algebraMap_integralClosureAt_injective v)] at h2
-      exact h2
-    exact ⟨placeOfPrime ⟨P, hP1, hPne⟩, (mem_fiberOver v).mpr (restrict_placeOfPrime _),
-      congrArg HeightOneSpectrum.asIdeal (fiberCenter_placeOfPrime (⟨P, hP1, hPne⟩ :
-        HeightOneSpectrum (integralClosureAt F' v)))⟩
 
 theorem fiber_eq_fiberOver [HasPrincipalDivisors K F'] : v.fiber F' = v.fiberOver F' :=
   Finset.ext fun w => by rw [mem_fiber, mem_fiberOver]

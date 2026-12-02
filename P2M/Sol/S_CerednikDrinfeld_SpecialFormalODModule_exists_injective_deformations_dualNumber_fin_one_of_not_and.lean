@@ -75,13 +75,6 @@ def castHomT {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A} (
 @[scoped simp] theorem castHomT_toSeries {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
     (w : X.Hom Y) : (castHomT h w).toSeries = w.toSeries := rfl
 
-theorem castHomT_isIso {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHomT h w).IsIso := by
-  subst h
-  have : castHomT rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
-
 theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
     (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
     (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
@@ -153,54 +146,11 @@ theorem ker_resD_sq : RingHom.ker (resD k) ^ (1 + 1) = ⊥ := by
   · change TrivSqZeroExt.snd (r * s) = 0
     rw [DualNumber.snd_mul, hr, hs, zero_mul, mul_zero, add_zero]
 
-theorem resD_comp_inl : (resD k).comp (TrivSqZeroExt.inlHom k k) = RingHom.id k := RingHom.ext fun _ => rfl
-
 variable {k}
 
 section cocycles
 
 variable {n : ℕ} {F₀ : MvFormalGroup n k}
-
-theorem isSymmTwoCocycle_add {Γ₁ Γ₂ : MvPowerSeries (Fin n ⊕ Fin n) k}
-    (h₁ : F₀.IsSymmTwoCocycle Γ₁) (h₂ : F₀.IsSymmTwoCocycle Γ₂) :
-    F₀.IsSymmTwoCocycle (Γ₁ + Γ₂) := by
-  have hA : ∀ l : Fin n, ((MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k)).constantCoeff = 0 :=
-    fun l => constantCoeff_X _
-  have hB : ∀ l : Fin n, ((MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k)).constantCoeff = 0 :=
-    fun l => constantCoeff_X _
-  have hC : ∀ l : Fin n, ((MvPowerSeries.X (Sum.inr (Sum.inr l)) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k)).constantCoeff = 0 :=
-    fun l => constantCoeff_X _
-  have hFAB := MvFormalGroup.constantCoeff_subst_elim F₀ hA hB
-  have hFBC := MvFormalGroup.constantCoeff_subst_elim F₀ hB hC
-  refine ⟨by rw [map_add, h₁.constantCoeff_eq_zero, h₂.constantCoeff_eq_zero, add_zero], ?_, ?_⟩
-  · rw [MvPowerSeries.subst_add (hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> exact constantCoeff_X _)),
-      h₁.symm, h₂.symm]
-  · rw [MvPowerSeries.subst_add (MvFormalGroup.hasSubst_elim hFAB hC),
-      MvPowerSeries.subst_add (MvFormalGroup.hasSubst_elim hA hB),
-      MvPowerSeries.subst_add (MvFormalGroup.hasSubst_elim hA hFBC),
-      MvPowerSeries.subst_add (MvFormalGroup.hasSubst_elim hB hC)]
-    have e₁ := h₁.cocycle
-    have e₂ := h₂.cocycle
-    linear_combination e₁ + e₂
-
-theorem isSymmTwoCocycle_smul (a : k) {Γ : MvPowerSeries (Fin n ⊕ Fin n) k}
-    (h : F₀.IsSymmTwoCocycle Γ) : F₀.IsSymmTwoCocycle (a • Γ) := by
-  have hA : ∀ l : Fin n, ((MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k)).constantCoeff = 0 :=
-    fun l => constantCoeff_X _
-  have hB : ∀ l : Fin n, ((MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k)).constantCoeff = 0 :=
-    fun l => constantCoeff_X _
-  have hC : ∀ l : Fin n, ((MvPowerSeries.X (Sum.inr (Sum.inr l)) : MvPowerSeries (Fin n ⊕ (Fin n ⊕ Fin n)) k)).constantCoeff = 0 :=
-    fun l => constantCoeff_X _
-  have hFAB := MvFormalGroup.constantCoeff_subst_elim F₀ hA hB
-  have hFBC := MvFormalGroup.constantCoeff_subst_elim F₀ hB hC
-  refine ⟨by rw [MvPowerSeries.constantCoeff_smul, h.constantCoeff_eq_zero, smul_zero], ?_, ?_⟩
-  · rw [MvPowerSeries.subst_smul (hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> exact constantCoeff_X _)),
-      h.symm]
-  · rw [MvPowerSeries.subst_smul (MvFormalGroup.hasSubst_elim hFAB hC),
-      MvPowerSeries.subst_smul (MvFormalGroup.hasSubst_elim hA hB),
-      MvPowerSeries.subst_smul (MvFormalGroup.hasSubst_elim hA hFBC),
-      MvPowerSeries.subst_smul (MvFormalGroup.hasSubst_elim hB hC),
-      ← smul_add, ← smul_add, h.cocycle]
 
 variable (F₀)
 
@@ -223,58 +173,10 @@ theorem addCoboundary_smul (a : k) (g : MvPowerSeries (Fin n) k) :
   rw [MvPowerSeries.subst_smul F₀.hasSubst_toPowerSeries, MvPowerSeries.subst_smul (hasSubst_Xl (k := k)),
     MvPowerSeries.subst_smul (hasSubst_Xr (k := k)), smul_sub, smul_sub]
 
-theorem addCoboundary_zero : F₀.addCoboundary 0 = 0 := by
-  have h := addCoboundary_smul F₀ (0 : k) 0
-  rwa [zero_smul, zero_smul] at h
-
 theorem addCoboundary_neg (g : MvPowerSeries (Fin n) k) :
     F₀.addCoboundary (- g) = - F₀.addCoboundary g := by
   have h := addCoboundary_smul F₀ (-1 : k) g
   rwa [neg_one_smul, neg_one_smul] at h
-
-def Zc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
-  carrier := {Γ | F₀.IsSymmTwoCocycle Γ}
-  add_mem' h₁ h₂ := isSymmTwoCocycle_add h₁ h₂
-  zero_mem' := MvFormalGroup.IsSymmTwoCocycle.zero F₀
-  smul_mem' a _ h := isSymmTwoCocycle_smul a h
-
-theorem mem_Zc {Γ : MvPowerSeries (Fin n ⊕ Fin n) k} : Γ ∈ Zc F₀ ↔ F₀.IsSymmTwoCocycle Γ := Iff.rfl
-
-def Bc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
-  carrier := {Γ | ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ = F₀.addCoboundary g}
-  add_mem' := by
-    rintro _ _ ⟨g₁, hg₁, rfl⟩ ⟨g₂, hg₂, rfl⟩
-    exact ⟨g₁ + g₂, by rw [map_add, hg₁, hg₂, add_zero], (addCoboundary_add F₀ g₁ g₂).symm⟩
-  zero_mem' := ⟨0, map_zero _, (addCoboundary_zero F₀).symm⟩
-  smul_mem' := by
-    rintro a _ ⟨g, hg, rfl⟩
-    exact ⟨a • g, by rw [MvPowerSeries.constantCoeff_smul, hg, smul_zero], (addCoboundary_smul F₀ a g).symm⟩
-
-theorem mem_Bc {Γ : MvPowerSeries (Fin n ⊕ Fin n) k} :
-    Γ ∈ Bc F₀ ↔ ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ = F₀.addCoboundary g := Iff.rfl
-
-abbrev BinZ : Submodule k (Zc F₀) := (Bc F₀).comap (Zc F₀).subtype
-
-abbrev Qc : Type u := Zc F₀ ⧸ BinZ F₀
-
-theorem mkQ_eq_of_eq_add {Γ Γ' : MvPowerSeries (Fin n ⊕ Fin n) k} (hΓ : Γ ∈ Zc F₀) (hΓ' : Γ' ∈ Zc F₀)
-    {g : MvPowerSeries (Fin n) k} (hg : g.constantCoeff = 0) (h : Γ' = Γ + F₀.addCoboundary g) :
-    (BinZ F₀).mkQ ⟨Γ, hΓ⟩ = (BinZ F₀).mkQ ⟨Γ', hΓ'⟩ := by
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq]
-  refine ⟨- g, by rw [map_neg, hg, neg_zero], ?_⟩
-  show Γ - Γ' = F₀.addCoboundary (-g)
-  rw [addCoboundary_neg, h]
-  ring
-
-theorem exists_eq_add_of_mkQ_eq {Γ Γ' : MvPowerSeries (Fin n ⊕ Fin n) k} (hΓ : Γ ∈ Zc F₀) (hΓ' : Γ' ∈ Zc F₀)
-    (h : (BinZ F₀).mkQ ⟨Γ, hΓ⟩ = (BinZ F₀).mkQ ⟨Γ', hΓ'⟩) :
-    ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ' = Γ + F₀.addCoboundary g := by
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] at h
-  obtain ⟨g, hg, hd⟩ := h
-  refine ⟨- g, by rw [map_neg, hg, neg_zero], ?_⟩
-  change Γ - Γ' = F₀.addCoboundary g at hd
-  rw [addCoboundary_neg, ← hd]
-  ring
 
 variable {F₀}
 

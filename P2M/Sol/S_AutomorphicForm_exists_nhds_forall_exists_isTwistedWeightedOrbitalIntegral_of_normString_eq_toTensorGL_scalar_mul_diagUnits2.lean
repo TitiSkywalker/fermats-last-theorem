@@ -24,12 +24,6 @@ namespace S6b
 
 open AutomorphicForm
 
-theorem val_mul_apply {R : Type*} [CommRing R] (x y : GL (Fin 2) R) (i j : Fin 2) :
-    ((x * y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j =
-      (x : Matrix (Fin 2) (Fin 2) R) i 0 * (y : Matrix (Fin 2) (Fin 2) R) 0 j +
-        (x : Matrix (Fin 2) (Fin 2) R) i 1 * (y : Matrix (Fin 2) (Fin 2) R) 1 j := by
-  rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-
 theorem scalar_comm {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) :
     Matrix.GeneralLinearGroup.scalar (Fin 2) c * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
   apply Units.ext

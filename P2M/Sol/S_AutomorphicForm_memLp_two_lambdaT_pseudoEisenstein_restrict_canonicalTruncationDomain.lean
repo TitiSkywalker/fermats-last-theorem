@@ -71,9 +71,6 @@ section Height
 
 variable {F}
 
-theorem haarMod_apply (x : (AdeleRing (𝓞 F) F)ˣ) :
-    ((αF x : ℝˣ) : ℝ) = ((distribHaarChar 𝔸 x : ℝ≥0) : ℝ) := rfl
-
 variable (F) in
 
 theorem exists_borel_mul_maximalCompact_eq (g : AdelicGL2 (𝓞 F) F) :

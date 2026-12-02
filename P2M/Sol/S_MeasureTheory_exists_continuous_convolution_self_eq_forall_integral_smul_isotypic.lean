@@ -28,15 +28,6 @@ theorem isMulRightInvariant_of_isHaarMeasure_of_isProbabilityMeasure {G : Type*}
     Measure.isProbabilityMeasure_map (measurable_mul_const g).aemeasurable
   exact eq_of_isMulLeftInvariant_of_isProbabilityMeasure (μ.map (· * g)) μ
 
-theorem isInvInvariant_of_isHaarMeasure_of_isProbabilityMeasure {G : Type*} [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] [CompactSpace G] [MeasurableSpace G] [BorelSpace G] (μ : Measure G)
-    [μ.IsHaarMeasure] [IsProbabilityMeasure μ] : μ.IsInvInvariant := by
-  haveI := isMulRightInvariant_of_isHaarMeasure_of_isProbabilityMeasure μ
-  refine ⟨?_⟩
-  haveI : IsProbabilityMeasure μ.inv :=
-    Measure.isProbabilityMeasure_map measurable_inv.aemeasurable
-  exact eq_of_isMulLeftInvariant_of_isProbabilityMeasure μ.inv μ
-
 theorem coeffSpan_stable {K : Type*} [Monoid K] {n : ℕ} (ρ : K →* Matrix (Fin n) (Fin n) ℂ) :
     (∀ a ∈ Submodule.span ℂ (Set.range fun p : Fin n × Fin n => fun κ : K => ρ κ p.1 p.2), ∀ t : K,
         (fun κ => a (κ * t)) ∈ Submodule.span ℂ (Set.range fun p : Fin n × Fin n => fun κ : K => ρ κ p.1 p.2)) ∧

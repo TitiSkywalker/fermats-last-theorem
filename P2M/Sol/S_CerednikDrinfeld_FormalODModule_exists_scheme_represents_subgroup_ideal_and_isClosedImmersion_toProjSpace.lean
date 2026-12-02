@@ -356,17 +356,6 @@ theorem baseChange_eq_tensorMap (S : Type) [CommRing S] [Algebra B₀ S] (g : L 
   | tmul s l => rw [LinearMap.baseChange_tmul, Algebra.TensorProduct.map_tmul]; rfl
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-omit ρ ϖ θ in
-
-theorem algHom_adicEval_bot {R A C : Type} [CommRing R] [CommRing A] [CommRing C] {_iA : Algebra R A} {_iC : Algebra R C}
-    {σ : Type} [Finite σ] (φ : A →ₐ[R] C) (x : σ → A) (hx : ∀ s, IsNilpotent (x s)) (f : MvPowerSeries σ R) :
-    φ (MvFormalGroup.adicEval (⊥ : Ideal A) x f) = MvFormalGroup.adicEval (⊥ : Ideal C) (fun s => φ (x s)) f := by
-  have hxrad : ∀ s, x s ∈ (⊥ : Ideal A).radical := fun s => by
-    obtain ⟨n, hn⟩ := hx s
-    exact Ideal.mem_radical_iff.mpr ⟨n, by rw [hn]; exact Ideal.zero_mem _⟩
-  exact MvFormalGroup.map_adicEval (⊥ : Ideal A) (⊥ : Ideal C) φ Submodule.fg_bot
-    (fun s hs => by rw [(Submodule.mem_bot _).mp hs, map_zero]; exact Ideal.zero_mem _) hxrad f
-
 theorem comul_theta (hθ : ThetaSpec p Φ N ρ ϖ θ) (S : Type) [CommRing S] [Algebra B₀ S] (G : MvPowerSeries (Fin 2) S) :
     Coalgebra.comul (R := S) (θ S G) =
       MvFormalGroup.adicEval (⊥ : Ideal ((S ⊗[B₀] L) ⊗[S] (S ⊗[B₀] L)))

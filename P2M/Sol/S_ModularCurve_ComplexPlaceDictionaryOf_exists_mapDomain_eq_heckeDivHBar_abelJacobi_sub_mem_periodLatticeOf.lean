@@ -34,10 +34,6 @@ namespace PeriodLatticeHStableProof
 def IsPrimitive (h : ℍ → ℂ) (G : ℂ → ℂ) : Prop :=
   ∀ τ : ℍ, HasDerivAt G (h τ) (τ : ℂ)
 
-theorem IsPrimitive.add {h₁ h₂ : ℍ → ℂ} {G₁ G₂ : ℂ → ℂ} (h1 : IsPrimitive h₁ G₁)
-    (h2 : IsPrimitive h₂ G₂) : IsPrimitive (h₁ + h₂) (G₁ + G₂) :=
-  fun τ => (h1 τ).add (h2 τ)
-
 theorem IsPrimitive.sum {ι : Type*} (s : Finset ι) {h : ι → ℍ → ℂ} {G : ι → ℂ → ℂ}
     (hG : ∀ i ∈ s, IsPrimitive (h i) (G i)) :
     IsPrimitive (∑ i ∈ s, h i) (fun z => ∑ i ∈ s, G i z) := by
@@ -48,15 +44,6 @@ theorem IsPrimitive.sum {ι : Type*} (s : Finset ι) {h : ι → ℍ → ℂ} {G
     (fun i hi => hG i hi τ)
   rw [h']
   simpa [Finset.sum_apply] using this
-
-theorem IsPrimitive.exists_const {h : ℍ → ℂ} {G G' : ℂ → ℂ} (hG : IsPrimitive h G)
-    (hG' : IsPrimitive h G') : ∃ a : ℂ, ∀ τ : ℍ, G τ = G' τ + a := by
-  obtain ⟨a, ha⟩ := isOpen_upperHalfPlaneSet.exists_eq_add_of_deriv_eq
-    (convex_halfSpace_im_gt 0).isPreconnected
-    (fun z hz => (hG ⟨z, hz⟩).differentiableAt.differentiableWithinAt)
-    (fun z hz => (hG' ⟨z, hz⟩).differentiableAt.differentiableWithinAt)
-    (fun z hz => by rw [(hG ⟨z, hz⟩).deriv, (hG' ⟨z, hz⟩).deriv])
-  exact ⟨a, fun τ => ha τ.im_pos⟩
 
 theorem exists_isPrimitive {h : ℍ → ℂ} (hh : MDiff h) : ∃ G : ℂ → ℂ, IsPrimitive h G := by
   have hF : DifferentiableOn ℂ (h ∘ ofComplex) {z : ℂ | 0 < z.im} :=
@@ -191,22 +178,6 @@ theorem IsPrimitive.slash_two {f : ℍ → ℂ} {G : ℂ → ℂ} (hG : IsPrimit
   have hd : denom α τ ≠ 0 := denom_ne_zero α τ
   field_simp
 
-theorem slash_zero_apply_of_det_eq_one (g : ℍ → ℂ) {γ : GL (Fin 2) ℝ} (hγ : γ.det = 1) (τ : ℍ) :
-    (g ∣[(0 : ℤ)] γ) τ = g (γ • τ) := by
-  have hσ : σ γ = ContinuousAlgEquiv.refl ℝ ℂ := by simp [σ, hγ]
-  rw [ModularForm.slash_apply, hσ, hγ]
-  simp
-
-theorem slash_zero_apply_of_det_pos (g : ℍ → ℂ) {α : GL (Fin 2) ℝ} (hα : 0 < (α.det : ℝ))
-    (τ : ℍ) : (g ∣[(0 : ℤ)] α) τ = ((α.det : ℝ) : ℂ)⁻¹ * g (α • τ) := by
-  have hα' : 0 < α.val.det := by rwa [Matrix.GeneralLinearGroup.val_det_apply] at hα
-  have hσ : σ α = ContinuousAlgEquiv.refl ℝ ℂ := by simp [σ, hα']
-  rw [ModularForm.slash_apply, hσ, abs_of_pos hα]
-  simp [mul_comm]
-
-abbrev GammaHGL (M : ℕ) (H : Subgroup (ZMod M)ˣ) : Subgroup (GL (Fin 2) ℝ) :=
-  ((CohCarrier.GammaH M H : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
-
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ)
 
 def Φ (τ : ℍ) : Module.Dual ℂ (CuspForm (CohCarrier.GammaH M H) 2) :=
@@ -220,120 +191,9 @@ theorem Φ_apply_of_isPrimitive (τ : ℍ) (f : CuspForm (CohCarrier.GammaH M H)
   rw [periodAlongOf_apply]
   exact hG.integral_segment_eq (CuspFormClass.holo f).continuous _ _
 
-theorem period_eq_Φ (g : CohCarrier.GammaH M H) :
-    periodOf (CohCarrier.GammaH M H) g = Φ M H ((g : SL(2, ℤ)) • UpperHalfPlane.I) := rfl
-
-theorem Φ_smul_sub_Φ (g : CohCarrier.GammaH M H) (τ : ℍ) :
-    Φ M H ((g : SL(2, ℤ)) • τ) - Φ M H τ = periodOf (CohCarrier.GammaH M H) g := by
-  apply LinearMap.ext
-  intro f
-  obtain ⟨G, hG⟩ := exists_isPrimitive (CuspFormClass.holo f)
-  have hmem : ((g : SL(2, ℤ)) : GL (Fin 2) ℝ) ∈ GammaHGL M H :=
-    Subgroup.mem_map_of_mem (Matrix.SpecialLinearGroup.mapGL ℝ) g.2
-  have hinv : (⇑f) ∣[(2 : ℤ)] ((g : SL(2, ℤ)) : GL (Fin 2) ℝ) = ⇑f :=
-    SlashInvariantForm.slash_action_eqn f _ hmem
-  have hdet : 0 < ((Matrix.GeneralLinearGroup.det ((g : SL(2, ℤ)) : GL (Fin 2) ℝ) : ℝ)) := by
-    simp
-  have hG' : IsPrimitive ⇑f (fun z => G ↑(((g : SL(2, ℤ)) : GL (Fin 2) ℝ) • ofComplex z)) := by
-    have := hG.slash_two hdet
-    rwa [hinv] at this
-  obtain ⟨a, ha⟩ := hG'.exists_const hG
-  have ha' : ∀ τ : ℍ, G ↑((g : SL(2, ℤ)) • τ) = G τ + a := fun τ => by
-    simpa [ofComplex_apply] using ha τ
-  rw [LinearMap.sub_apply, period_eq_Φ, Φ_apply_of_isPrimitive _ f hG,
-    Φ_apply_of_isPrimitive _ f hG, Φ_apply_of_isPrimitive _ f hG, ha', ha']
-  ring
-
-theorem Φ_smul_sub_Φ_mem {γ : GL (Fin 2) ℝ} (hγ : γ ∈ GammaHGL M H) (τ : ℍ) :
-    Φ M H (γ • τ) - Φ M H τ ∈ periodLatticeOf (CohCarrier.GammaH M H) := by
-  obtain ⟨g, hg, rfl⟩ := Subgroup.mem_map.mp hγ
-  have := Φ_smul_sub_Φ (M := M) (H := H) ⟨g, hg⟩ τ
-  rw [ModularGroup.sl_moeb] at this
-  rw [show Matrix.SpecialLinearGroup.mapGL ℝ g • τ = ((g : SL(2, ℤ)) : GL (Fin 2) ℝ) • τ from rfl,
-    this]
-  exact periodOf_mem_periodLatticeOf (CohCarrier.GammaH M H) _
-
-theorem mkQ_Φ_smul {γ : GL (Fin 2) ℝ} (hγ : γ ∈ GammaHGL M H) (τ : ℍ) :
-    (periodLatticeOf (CohCarrier.GammaH M H)).mkQ (Φ M H (γ • τ)) = (periodLatticeOf (CohCarrier.GammaH M H)).mkQ (Φ M H τ) := by
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq]
-  exact Φ_smul_sub_Φ_mem hγ τ
-
 section Engine
 
 variable {ι : Type*} [Fintype ι] (A : ι → GL (Fin 2) ℝ)
-
-theorem dualMap_period_eq (hA : ∀ i, 0 < ((A i).det : ℝ))
-    (T : CuspForm (CohCarrier.GammaH M H) 2 →ₗ[ℂ] CuspForm (CohCarrier.GammaH M H) 2)
-    (hT : ∀ f : CuspForm (CohCarrier.GammaH M H) 2, ⇑(T f) = ∑ i, (⇑f) ∣[(2 : ℤ)] A i)
-    (g : CohCarrier.GammaH M H) :
-    T.dualMap (periodOf (CohCarrier.GammaH M H) g) =
-      ∑ i, (Φ M H (A i • (g : SL(2, ℤ)) • UpperHalfPlane.I) - Φ M H (A i • UpperHalfPlane.I)) := by
-  apply LinearMap.ext
-  intro f
-  obtain ⟨G, hG⟩ := exists_isPrimitive (CuspFormClass.holo f)
-
-  have hprim : IsPrimitive ⇑(T f) (fun z => ∑ i, G ↑(A i • ofComplex z)) := by
-    rw [hT]
-    exact IsPrimitive.sum Finset.univ (fun i _ => hG.slash_two (hA i))
-  rw [LinearMap.dualMap_apply, period_eq_Φ, Φ_apply_of_isPrimitive _ _ hprim,
-    LinearMap.sum_apply]
-  simp only [LinearMap.sub_apply, Φ_apply_of_isPrimitive _ f hG, ofComplex_apply,
-    Finset.sum_sub_distrib]
-  ring
-
-theorem sum_mkQ_Φ_smul_eq {d : ℝ} (hd : 0 < d) (hA : ∀ i, ((A i).det : ℝ) = d)
-    (hstab : ∀ g : ℍ → ℂ, (∀ γ ∈ GammaHGL M H, g ∣[(0 : ℤ)] γ = g) →
-      ∀ γ ∈ GammaHGL M H, (∑ i, g ∣[(0 : ℤ)] A i) ∣[(0 : ℤ)] γ = ∑ i, g ∣[(0 : ℤ)] A i)
-    {γ : GL (Fin 2) ℝ} (hγ : γ ∈ GammaHGL M H) (τ : ℍ) :
-    ∑ i, (periodLatticeOf (CohCarrier.GammaH M H)).mkQ (Φ M H (A i • γ • τ)) = ∑ i, (periodLatticeOf (CohCarrier.GammaH M H)).mkQ (Φ M H (A i • τ)) := by
-  classical
-  set Φb : ℍ → (Module.Dual ℂ (CuspForm (CohCarrier.GammaH M H) 2)) ⧸ periodLatticeOf (CohCarrier.GammaH M H) :=
-    fun τ => (periodLatticeOf (CohCarrier.GammaH M H)).mkQ (Φ M H τ) with hΦb
-  have hΦb_inv : ∀ γ ∈ GammaHGL M H, ∀ τ : ℍ, Φb (γ • τ) = Φb τ := fun γ hγ τ => mkQ_Φ_smul hγ τ
-  have hAdet : ∀ i, 0 < ((A i).det : ℝ) := fun i => (hA i).symm ▸ hd
-
-  have hcount : ∀ v, (Finset.univ.filter fun i => v = Φb (A i • γ • τ)).card =
-      (Finset.univ.filter fun i => v = Φb (A i • τ)).card := by
-    intro v
-    let g : ℍ → ℂ := fun τ => if v = Φb τ then 1 else 0
-    have hg : ∀ γ ∈ GammaHGL M H, g ∣[(0 : ℤ)] γ = g := by
-      intro γ hγ
-      funext τ
-      rw [slash_zero_apply_of_det_eq_one g (Subgroup.HasDetOne.det_eq hγ)]
-      simp only [g, hΦb_inv γ hγ]
-    have key := congr_fun (hstab g hg γ hγ) τ
-    rw [slash_zero_apply_of_det_eq_one _ (Subgroup.HasDetOne.det_eq hγ)] at key
-    simp only [Finset.sum_apply, slash_zero_apply_of_det_pos _ (hAdet _), hA,
-      ← Finset.mul_sum] at key
-    have hd' : ((d : ℝ) : ℂ)⁻¹ ≠ 0 := inv_ne_zero (by exact_mod_cast hd.ne')
-    have key' := mul_left_cancel₀ hd' key
-    simp only [g, Finset.sum_boole] at key'
-    exact_mod_cast key'
-  have hms : (Finset.univ.val.map fun i => Φb (A i • γ • τ)) =
-      Finset.univ.val.map fun i => Φb (A i • τ) := by
-    refine Multiset.ext.mpr fun v => ?_
-    rw [Multiset.count_map, Multiset.count_map]
-    have := hcount v
-    simpa [Finset.card_def, Finset.filter_val] using this
-  show ∑ i, Φb (A i • γ • τ) = ∑ i, Φb (A i • τ)
-  rw [Finset.sum_eq_multiset_sum, Finset.sum_eq_multiset_sum, hms]
-
-theorem dualMap_period_mem {d : ℝ} (hd : 0 < d) (hA : ∀ i, ((A i).det : ℝ) = d)
-    (T : CuspForm (CohCarrier.GammaH M H) 2 →ₗ[ℂ] CuspForm (CohCarrier.GammaH M H) 2)
-    (hT : ∀ f : CuspForm (CohCarrier.GammaH M H) 2, ⇑(T f) = ∑ i, (⇑f) ∣[(2 : ℤ)] A i)
-    (hstab : ∀ g : ℍ → ℂ, (∀ γ ∈ GammaHGL M H, g ∣[(0 : ℤ)] γ = g) →
-      ∀ γ ∈ GammaHGL M H, (∑ i, g ∣[(0 : ℤ)] A i) ∣[(0 : ℤ)] γ = ∑ i, g ∣[(0 : ℤ)] A i)
-    (g : CohCarrier.GammaH M H) :
-    T.dualMap (periodOf (CohCarrier.GammaH M H) g) ∈ periodLatticeOf (CohCarrier.GammaH M H) := by
-  have hAdet : ∀ i, 0 < ((A i).det : ℝ) := fun i => (hA i).symm ▸ hd
-  rw [dualMap_period_eq A hAdet T hT g, ← Submodule.ker_mkQ (periodLatticeOf (CohCarrier.GammaH M H)), LinearMap.mem_ker,
-    map_sum]
-  simp only [map_sub, Finset.sum_sub_distrib]
-  have hmem : ((g : SL(2, ℤ)) : GL (Fin 2) ℝ) ∈ GammaHGL M H :=
-    Subgroup.mem_map_of_mem (Matrix.SpecialLinearGroup.mapGL ℝ) g.2
-  have := sum_mkQ_Φ_smul_eq A hd hA hstab hmem UpperHalfPlane.I
-  simp only [ModularGroup.sl_moeb]
-  rw [this, sub_self]
 
 end Engine
 
@@ -370,50 +230,6 @@ theorem det_heckeTFamilyH {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) 
     rw [map_mul, Units.val_mul, ModularForm.det_heckeDiagMatrix hℓ.ne_zero]
     simp
   | some j => exact ModularForm.det_heckeMatrix hℓ.ne_zero j
-
-theorem heckeTLinH_dualMap_period_mem {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M)
-    (g : CohCarrier.GammaH M H) :
-    (CuspForm.heckeTLinH 2 hℓ hℓM).dualMap (periodOf (CohCarrier.GammaH M H) g) ∈
-      periodLatticeOf (CohCarrier.GammaH M H) := by
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  refine dualMap_period_mem (heckeTFamilyH M hℓ hℓM) (d := (ℓ : ℝ)) (by exact_mod_cast hℓ.pos)
-    (det_heckeTFamilyH hℓ hℓM) _ (fun f => ?_) (fun g hg γ hγ => ?_) g
-  · rw [CuspForm.coe_heckeTLinH_apply 2 hℓ hℓM (CuspForm.stableT M H 2 hℓ hℓM), sum_slash_heckeTFamilyH]
-  · rw [sum_slash_heckeTFamilyH]
-    exact ModularForm.heckeU_add_slash_slash_eq_self_of_mem_GammaH M H 0 hℓ hℓM _
-      (CuspForm.gammaLift_apply_11 hℓ hℓM) hg γ hγ
-
-theorem heckeULinH_dualMap_period_mem {q : ℕ} (hq : q.Prime) (hqM : q ∣ M)
-    (g : CohCarrier.GammaH M H) :
-    (CuspForm.heckeULinH 2 q).dualMap (periodOf (CohCarrier.GammaH M H) g) ∈
-      periodLatticeOf (CohCarrier.GammaH M H) := by
-  refine dualMap_period_mem (fun j : Fin q => ModularForm.heckeMatrix q j) (d := (q : ℝ))
-    (by exact_mod_cast hq.pos) (fun j => ModularForm.det_heckeMatrix hq.ne_zero j) _
-    (fun f => ?_) (fun g hg γ hγ => ?_) g
-  · rw [CuspForm.coe_heckeULinH_apply 2 (CuspForm.stableU M H 2 hq hqM), heckeU_eq_sum]
-  · rw [← heckeU_eq_sum]
-    exact ModularForm.heckeU_slash_eq_self_of_mem_GammaH M H 0 hq hqM hg γ hγ
-
-theorem diamondLinH_dualMap_period_mem (d : (ZMod M)ˣ) (g : CohCarrier.GammaH M H) :
-    (CuspForm.diamondLinH 2 d).dualMap (periodOf (CohCarrier.GammaH M H) g) ∈
-      periodLatticeOf (CohCarrier.GammaH M H) := by
-  set σ : CongruenceSubgroup.Gamma0 M := CuspForm.gammaLift M d with hσ
-  refine dualMap_period_mem (fun _ : Unit => (Matrix.SpecialLinearGroup.mapGL ℝ (σ : SL(2, ℤ)) : GL (Fin 2) ℝ))
-    (d := (1 : ℝ)) one_pos (fun _ => by simp) _ (fun f => ?_) (fun g hg γ hγ => ?_) g
-  · rw [Fintype.sum_unique, CuspForm.coe_diamondLinH_apply 2 (CuspForm.stableD M H 2)]
-  · rw [Fintype.sum_unique]
-    obtain ⟨γ₀, hγ₀, rfl⟩ := Subgroup.mem_map.mp hγ
-    have hconj : (σ : SL(2, ℤ)) * γ₀ * (σ : SL(2, ℤ))⁻¹ ∈ CohCarrier.GammaH M H :=
-      CohCarrier.conj_mem_GammaH M H σ ⟨γ₀, hγ₀⟩
-    have e : (Matrix.SpecialLinearGroup.mapGL ℝ (σ : SL(2, ℤ)) : GL (Fin 2) ℝ) *
-        (Matrix.SpecialLinearGroup.mapGL ℝ γ₀ : GL (Fin 2) ℝ) =
-      (Matrix.SpecialLinearGroup.mapGL ℝ ((σ : SL(2, ℤ)) * γ₀ * (σ : SL(2, ℤ))⁻¹) : GL (Fin 2) ℝ) *
-        (Matrix.SpecialLinearGroup.mapGL ℝ (σ : SL(2, ℤ)) : GL (Fin 2) ℝ) := by
-      rw [← map_mul, ← map_mul, inv_mul_cancel_right]
-    show (g ∣[(0 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ (σ : SL(2, ℤ)) : GL (Fin 2) ℝ)) ∣[(0 : ℤ)]
-        (Matrix.SpecialLinearGroup.mapGL ℝ γ₀ : GL (Fin 2) ℝ) =
-      g ∣[(0 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ (σ : SL(2, ℤ)) : GL (Fin 2) ℝ)
-    rw [← SlashAction.slash_mul, e, SlashAction.slash_mul, hg _ (Subgroup.mem_map_of_mem _ hconj)]
 
 end Instances
 

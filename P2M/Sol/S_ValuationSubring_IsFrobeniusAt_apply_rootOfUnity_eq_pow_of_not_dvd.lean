@@ -143,22 +143,6 @@ theorem frob_apply_eq_pow_of_pow_eq_one {σ : L ≃ₐ[K] L} {q : ℕ}
   rw [inv_pow, mul_inv_eq_one₀ hζq0] at hone
   exact hone
 
-theorem frob_apply_eq_pow_of_pow_prime_pow_eq_one {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
-    (hqp : q ≠ p) (hA : A.LiesOverPrime q) {σ : L ≃ₐ[K] L} (hσ : A.IsFrobeniusAt σ q)
-    (n : ℕ) {ζ : L} (hζ : ζ ^ p ^ n = 1) : σ ζ = ζ ^ q := by
-  refine frob_apply_eq_pow_of_pow_eq_one hσ ?_ hζ
-  refine vs_natCast_residueField_ne_zero_of_not_dvd hq hA fun hdvd => hqp ?_
-  exact (Nat.prime_dvd_prime_iff_eq hq hp).mp (hq.dvd_of_dvd_pow hdvd)
-
-theorem frob_pow_apply_eq_pow_of_pow_prime_pow_eq_one {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
-    (hqp : q ≠ p) (hA : A.LiesOverPrime q) {σ : L ≃ₐ[K] L} (hσ : A.IsFrobeniusAt σ q)
-    (n : ℕ) {ζ : L} (hζ : ζ ^ p ^ n = 1) (j : ℕ) : (σ ^ j) ζ = ζ ^ q ^ j := by
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rw [pow_succ, AlgEquiv.mul_apply, frob_apply_eq_pow_of_pow_prime_pow_eq_one hp hq hqp hA hσ
-      n hζ, map_pow, ih, ← pow_mul, ← pow_succ]
-
 end Place
 
 end DeskDd6

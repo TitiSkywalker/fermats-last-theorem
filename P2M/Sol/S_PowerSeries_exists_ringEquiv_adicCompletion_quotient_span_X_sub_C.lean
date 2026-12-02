@@ -24,8 +24,6 @@ theorem psum_eq_eval_trunc (ϖ : O) (n : ℕ) (F : PowerSeries O) :
 theorem psum_add (ϖ : O) (n : ℕ) (F G : PowerSeries O) : psum ϖ n (F + G) = psum ϖ n F + psum ϖ n G := by
   simp only [psum, map_add, add_mul, Finset.sum_add_distrib]
 
-theorem psum_zero_left (ϖ : O) (F : PowerSeries O) : psum ϖ 0 F = 0 := by simp [psum]
-
 theorem psum_succ (ϖ : O) (n : ℕ) (F : PowerSeries O) : psum ϖ (n + 1) F = psum ϖ n F + coeff n F * ϖ ^ n := by
   simp [psum, Finset.sum_range_succ]
 

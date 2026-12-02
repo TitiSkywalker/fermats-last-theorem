@@ -38,12 +38,6 @@ open AlgebraicCurve ModularCurve
 
 namespace Ws12Upper3
 
-theorem one_le_cuspCount (N : ℕ) [NeZero N] : 1 ≤ cuspCount N := by
-  rw [cuspCount]
-  have h1 : (1 : ℕ) ∈ N.divisors := Nat.one_mem_divisors.2 (NeZero.ne N)
-  have := Finset.single_le_sum (f := fun d => Nat.totient (Nat.gcd d (N / d))) (fun _ _ => Nat.zero_le _) h1
-  simpa using this
-
 theorem two_le_cuspCount {N : ℕ} (hN : 2 ≤ N) : 2 ≤ cuspCount N := by
   rw [cuspCount]
   have hN0 : N ≠ 0 := by omega

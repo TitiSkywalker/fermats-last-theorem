@@ -72,9 +72,6 @@ section Interface
 
 variable (l : WithConv (H →ₗ[B] B)) (Λ : H)
 
-theorem phi_apply (h x : H) :
-    (toConv (l.ofConv ∘ₗ LinearMap.mulRight B h)) x = l.ofConv (x * h) := rfl
-
 theorem phi_bijective [Module.Free B H] [Module.Finite B H]
     (hΨ : Function.Bijective
       (fun h : H => toConv (l.ofConv ∘ₗ LinearMap.mulRight B (antipode B h)))) :

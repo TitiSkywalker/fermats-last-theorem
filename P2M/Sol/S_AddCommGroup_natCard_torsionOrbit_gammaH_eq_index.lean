@@ -18,39 +18,8 @@ section Orb
 
 variable {A : Type*} [AddCommGroup A] {M : ℕ} [NeZero M]
 
-theorem nsmul_eq_mod_nsmul {P : A} (hP : M • P = 0) (n : ℕ) : n • P = (n % M) • P := by
-  conv_lhs => rw [← Nat.mod_add_div n M, add_nsmul, mul_nsmul, hP, nsmul_zero, add_zero]
-
-theorem val_natCast_nsmul {P : A} (hP : M • P = 0) (n : ℕ) : ((n : ZMod M).val) • P = n • P := by
-  rw [ZMod.val_natCast, ← nsmul_eq_mod_nsmul hP]
-
-theorem val_mul_nsmul {P : A} (hP : M • P = 0) (u v : ZMod M) :
-    (u * v).val • P = u.val • (v.val • P) := by
-  rw [ZMod.val_mul, ← nsmul_eq_mod_nsmul hP, mul_nsmul']
-
-theorem val_add_nsmul {P : A} (hP : M • P = 0) (u v : ZMod M) :
-    (u + v).val • P = u.val • P + v.val • P := by
-  rw [ZMod.val_add, ← nsmul_eq_mod_nsmul hP, add_nsmul]
-
-theorem val_neg_nsmul {P : A} (hP : M • P = 0) (u : ZMod M) : (-u).val • P = -(u.val • P) := by
-  have h : (-u + u).val • P = 0 := by rw [neg_add_cancel, ZMod.val_zero, zero_nsmul]
-  rw [val_add_nsmul hP] at h
-  exact eq_neg_of_add_eq_zero_left h
-
-theorem val_sub_nsmul {P : A} (hP : M • P = 0) (u v : ZMod M) :
-    (u - v).val • P = u.val • P - v.val • P := by
-  rw [sub_eq_add_neg, val_add_nsmul hP, val_neg_nsmul hP, ← sub_eq_add_neg]
-
-theorem val_one_nsmul {P : A} (hP : M • P = 0) : (1 : ZMod M).val • P = P := by
-  have := val_natCast_nsmul hP 1
-  rwa [Nat.cast_one, one_nsmul] at this
-
 theorem nsmul_of_addOrderOf_eq {P : A} (hP : addOrderOf P = M) : M • P = 0 := by
   rw [← hP]; exact addOrderOf_nsmul_eq_zero P
-
-theorem nsmul_val_nsmul {P : A} (hP : M • P = 0) (n : ℕ) (u : ZMod M) :
-    n • (u.val • P) = ((n : ZMod M) * u).val • P := by
-  rw [val_mul_nsmul hP, val_natCast_nsmul (by rw [nsmul_left_comm, hP, nsmul_zero])]
 
 variable (H : Subgroup (ZMod M)ˣ)
 
@@ -59,36 +28,6 @@ abbrev orb (P : A) : Set A :=
 
 abbrev XH (A : Type*) [AddCommGroup A] (M : ℕ) (H : Subgroup (ZMod M)ˣ) : Type _ :=
   {s : Set A // ∃ P : A, addOrderOf P = M ∧ s = orb H P}
-
-theorem neg_one_mem_Hpm : (-1 : (ZMod M)ˣ) ∈ H ⊔ Subgroup.zpowers (-1) :=
-  Subgroup.mem_sup_right (Subgroup.mem_zpowers _)
-
-theorem mem_orb_self {P : A} (hP : M • P = 0) : P ∈ orb H P :=
-  ⟨1, Subgroup.one_mem _, by rw [Units.val_one, val_one_nsmul hP]⟩
-
-theorem nsmul_mem_orb {P : A} (hP : M • P = 0) {T : A} (hT : T ∈ orb H P) : M • T = 0 := by
-  obtain ⟨u, -, rfl⟩ := hT
-  rw [nsmul_left_comm, hP, nsmul_zero]
-
-theorem orb_eq_of_mem {P : A} (hP : M • P = 0) {T : A} (hT : T ∈ orb H P) : orb H T = orb H P := by
-  obtain ⟨u, hu, rfl⟩ := hT
-  ext W
-  constructor
-  · rintro ⟨v, hv, rfl⟩
-    refine ⟨v * u, Subgroup.mul_mem _ hv hu, ?_⟩
-    rw [Units.val_mul, val_mul_nsmul hP]
-  · rintro ⟨w, hw, rfl⟩
-    refine ⟨w * u⁻¹, Subgroup.mul_mem _ hw (Subgroup.inv_mem _ hu), ?_⟩
-    rw [← val_mul_nsmul hP, ← Units.val_mul, mul_assoc, inv_mul_cancel, mul_one]
-
-theorem neg_mem_orb {P : A} (hP : M • P = 0) {T : A} (hT : T ∈ orb H P) : -T ∈ orb H P := by
-  obtain ⟨u, hu, rfl⟩ := hT
-  refine ⟨-1 * u, Subgroup.mul_mem _ (neg_one_mem_Hpm H) hu, ?_⟩
-  rw [Units.val_mul, val_mul_nsmul hP, Units.val_neg, Units.val_one, val_neg_nsmul, val_one_nsmul]
-  all_goals rw [nsmul_left_comm, hP, nsmul_zero]
-
-theorem orb_neg {P : A} (hP : M • P = 0) : orb H (-P) = orb H P :=
-  orb_eq_of_mem H hP (neg_mem_orb H hP (mem_orb_self H hP))
 
 theorem image_orb {B : Type*} [AddCommGroup B] (m : A →+ B) (P : A) :
     m '' orb H P = orb H (m P) := by
@@ -101,21 +40,6 @@ theorem image_orb {B : Type*} [AddCommGroup B] (m : A →+ B) (P : A) :
     exact ⟨(u : ZMod M).val • P, ⟨u, hu, rfl⟩, by rw [map_nsmul]⟩
 
 variable {H}
-
-theorem XH.nsmul_eq_zero (s : XH A M H) {T : A} (hT : T ∈ s.1) : M • T = 0 := by
-  obtain ⟨P, hP, hs⟩ := s.2
-  rw [hs] at hT
-  exact nsmul_mem_orb H (nsmul_of_addOrderOf_eq hP) hT
-
-theorem XH.eq_orb_of_mem (s : XH A M H) {T : A} (hT : T ∈ s.1) : s.1 = orb H T := by
-  obtain ⟨P, hP, hs⟩ := s.2
-  rw [hs] at hT ⊢
-  exact (orb_eq_of_mem H (nsmul_of_addOrderOf_eq hP) hT).symm
-
-theorem XH.neg_mem (s : XH A M H) {T : A} (hT : T ∈ s.1) : -T ∈ s.1 := by
-  obtain ⟨P, hP, hs⟩ := s.2
-  rw [hs] at hT ⊢
-  exact neg_mem_orb H (nsmul_of_addOrderOf_eq hP) hT
 
 theorem XH.ext' {s s' : XH A M H} (h : s.1 = s'.1) : s = s' := Subtype.ext h
 
@@ -142,19 +66,6 @@ theorem mapX_id' {m : A →+ A} (hm : Function.Injective m) (h : ∀ a, m a = a)
   apply XH.ext'
   have : (m : A → A) = id := funext h
   simp [this]
-
-theorem mapX_neg' {m : A →+ A} (hm : Function.Injective m) (h : ∀ a, m a = -a) (s : XH A M H) :
-    mapX m hm s = s := by
-  apply XH.ext'
-  obtain ⟨P, hP, hs⟩ := s.2
-  rw [mapX_val, hs, image_orb, h, orb_neg H (nsmul_of_addOrderOf_eq hP)]
-
-theorem mapX_eq_of_forall_mem {B : Type*} [AddCommGroup B] (m : A →+ B) (hm : Function.Injective m)
-    (s : XH A M H) (s' : XH B M H) (h : ∀ T ∈ s.1, m T ∈ s'.1) : mapX m hm s = s' := by
-  apply XH.ext'
-  obtain ⟨P, hP, hs⟩ := s.2
-  have hPs : P ∈ s.1 := by rw [hs]; exact mem_orb_self H (nsmul_of_addOrderOf_eq hP)
-  rw [mapX_val, hs, image_orb, XH.eq_orb_of_mem s' (h P hPs)]
 
 theorem mapX_injective {B : Type*} [AddCommGroup B] (m : A →+ B) (hm : Function.Injective m) :
     Function.Injective (mapX (M := M) (H := H) m hm) := fun s s' h =>
@@ -185,12 +96,6 @@ theorem ent_one (i j : Fin 2) : ent M 1 i j = if i = j then 1 else 0 := by
   simp only [ent, Matrix.SpecialLinearGroup.coe_one, Matrix.one_apply]
   split_ifs <;> simp
 
-theorem ent_neg (g : SL(2, ℤ)) (i j : Fin 2) : ent M (-g) i j = -ent M g i j := by
-  simp only [ent, Matrix.SpecialLinearGroup.coe_neg]
-  rw [Matrix.neg_apply]
-  push_cast
-  rfl
-
 theorem ract_one (v : V M) : ract v 1 = v := by
   simp only [ract, ent_one]
   simp
@@ -198,10 +103,6 @@ theorem ract_one (v : V M) : ract v 1 = v := by
 theorem ract_mul (v : V M) (g h : SL(2, ℤ)) : ract v (g * h) = ract (ract v g) h := by
   simp only [ract, ent_mul]
   ext <;> ring
-
-theorem ract_neg_one (v : V M) : ract v (-1) = -v := by
-  simp only [ract, ent_neg, ent_one]
-  ext <;> simp
 
 theorem row_eq_ract (g : SL(2, ℤ)) : row M g = ract ((0 : ZMod M), (1 : ZMod M)) g := by
   simp [ract]
@@ -244,16 +145,6 @@ theorem smul_def (g : SL(2, ℤ)) (s : XH (V M) M H) :
 
 theorem smul_val (g : SL(2, ℤ)) (s : XH (V M) M H) :
     (g • s).1 = (fun v => ract v g⁻¹) '' s.1 := rfl
-
-theorem neg_one_smul' (s : XH (V M) M H) : (-1 : SL(2, ℤ)) • s = s := by
-  rw [smul_def]
-  refine mapX_neg' _ (fun v => ?_) s
-  rw [ractHom_apply]
-  have : (-1 : SL(2, ℤ))⁻¹ = -1 := by rw [inv_eq_iff_mul_eq_one, neg_mul_neg, one_mul]
-  rw [this, ract_neg_one]
-
-theorem neg_smul' (g : SL(2, ℤ)) (s : XH (V M) M H) : (-g) • s = g • s := by
-  rw [← neg_one_mul, mul_smul, neg_one_smul']
 
 section WithLevel
 

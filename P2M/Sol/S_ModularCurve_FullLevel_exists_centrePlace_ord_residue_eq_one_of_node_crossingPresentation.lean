@@ -225,9 +225,6 @@ def Lbar : IntermediateField ↥k₀ (FB q M') := (ιL q M' k₀).fieldRange
 
 def eL : AlgebraicClosure ℚ ≃ₐ[↥k₀] ↥(Lbar q M' k₀) := AlgEquiv.ofInjectiveField (ιL q M' k₀)
 
-theorem eL_apply (x : AlgebraicClosure ℚ) :
-    ((eL q M' k₀ x : ↥(Lbar q M' k₀)) : FB q M') = algebraMap (AlgebraicClosure ℚ) (FB q M') x := rfl
-
 def AL (A : ValuationSubring (AlgebraicClosure ℚ)) : ValuationSubring ↥(Lbar q M' k₀) :=
   A.comap (eL q M' k₀).symm.toAlgHom.toRingHom
 

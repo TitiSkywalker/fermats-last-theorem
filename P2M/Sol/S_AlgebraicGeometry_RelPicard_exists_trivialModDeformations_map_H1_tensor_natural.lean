@@ -56,11 +56,6 @@ def pullbackObjCompIso {Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modul
       (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj M) :=
   ((Scheme.Modules.pullbackComp f g).app M).symm
 
-theorem nonempty_pullback_iso_unit (f : X ⟶ Y) {M : Y.Modules}
-    (h : Nonempty (M ≅ SheafOfModules.unit Y.ringCatSheaf)) :
-    Nonempty ((Scheme.Modules.pullback f).obj M ≅ SheafOfModules.unit X.ringCatSheaf) :=
-  ⟨(Scheme.Modules.pullback f).mapIso h.some ≪≫ Scheme.Modules.pullbackUnitIso f⟩
-
 theorem nonempty_iso_unit_of_isIso_pullback (f : X ⟶ Y) [IsIso f] {M : Y.Modules}
     (h : Nonempty ((Scheme.Modules.pullback f).obj M ≅ SheafOfModules.unit X.ringCatSheaf)) :
     Nonempty (M ≅ SheafOfModules.unit Y.ringCatSheaf) :=

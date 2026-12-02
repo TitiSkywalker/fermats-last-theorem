@@ -25,11 +25,6 @@ noncomputable def plToQ (p : ℕ) (Pl : ValuationSubring (AlgebraicClosure ℚ))
     rw [halg]
     exact h
 
-theorem plToQ_apply (p : ℕ) (Pl : ValuationSubring (AlgebraicClosure ℚ))
-    (ρ : R p →+* ↥Pl) (hρ : Pl.subtype.comp ρ = algebraMap (R p) (AlgebraicClosure ℚ))
-    [Algebra (R p) ↥Pl] (halg : algebraMap (R p) ↥Pl = ρ) (π : ↥Pl) :
-    plToQ p Pl ρ hρ halg π = (π : AlgebraicClosure ℚ) := rfl
-
 noncomputable def dictι (p : ℕ) (Pl : ValuationSubring (AlgebraicClosure ℚ))
     (ρ : R p →+* ↥Pl) (hρ : Pl.subtype.comp ρ = algebraMap (R p) (AlgebraicClosure ℚ))
     [Algebra (R p) ↥Pl] (halg : algebraMap (R p) ↥Pl = ρ)
@@ -465,9 +460,6 @@ theorem specθ_comp_fromSpec :
 theorem fromSpec_specθ (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
     (isAffineOpen_U c ιB hιB e).fromSpec (Spec.map (θ c ιB hιB e).hom 𝔮') = gChart c ιB hιB e 𝔮' := by
   rw [← Scheme.Hom.comp_apply, specθ_comp_fromSpec]
-
-theorem specθ_asIdeal (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
-    (Spec.map (θ c ιB hιB e).hom 𝔮').asIdeal = 𝔮'.asIdeal.comap (θ c ιB hιB e).hom.hom := rfl
 
 end Generic
 

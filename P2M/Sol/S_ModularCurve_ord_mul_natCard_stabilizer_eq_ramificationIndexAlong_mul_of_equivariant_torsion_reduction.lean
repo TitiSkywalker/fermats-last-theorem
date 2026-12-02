@@ -45,9 +45,6 @@ theorem castPt_eq_iff_heq {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) (P 
     (Q : W₂.toAffine.Point) : castPt e P = Q ↔ HEq P Q := by
   subst e; exact Iff.rfl.trans heq_iff_eq.symm
 
-theorem castPt_zero {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) : castPt e 0 = 0 := by
-  subst e; rfl
-
 theorem castPt_some {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) {x y : L}
     (h : W₁.toAffine.Nonsingular x y) :
     ∃ h' : W₂.toAffine.Nonsingular x y, castPt e (.some x y h) = .some x y h' := by

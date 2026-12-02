@@ -126,12 +126,6 @@ local notation "E" => (qExpFunctionFieldC K Γ)
 
 include hx₀ in
 
-theorem transcendental_x₀ : Transcendental K₀ x₀ := by
-  have hinj : Function.Injective (algebraMap E₀ (LaurentSeries K₀)) := Subtype.val_injective
-  exact (transcendental_algebraMap_iff hinj).mp hx₀
-
-include hx₀ in
-
 theorem linearIndependent_pow_smul {ι : Type*} [Fintype ι] (v : ι → E₀)
     (hv : LinearIndependent (IntermediateField.adjoin K₀ ({x₀} : Set E₀)) v) (N : ℕ) :
     LinearIndependent K₀ (fun p : ι × Fin N => (x₀ : E₀) ^ (p.2 : ℕ) * v p.1) := by

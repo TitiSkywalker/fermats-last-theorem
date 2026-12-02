@@ -3906,12 +3906,6 @@ theorem lipschitzOn_of_analyticOnNhd {f : ℂ → ℂ} {c : ℂ} {R ρ : ℝ}
   rw [← NNReal.coe_le_coe, coe_nnnorm]
   exact (hM x hx).trans (le_max_left _ _)
 
-include D in
-
-theorem interior_chart_lipschitz (hs : IsEmbBasis N s) (τc : ℍ) {ρ : ℝ} (hρ : ρ < τc.im / 2) (i : Fin r) :
-    ∃ L, LipschitzOnWith L (fun z => Φint σ s z i) (Metric.closedBall (τc : ℂ) ρ) :=
-  lipschitzOn_of_analyticOnNhd ((interior_chart D σ s hs τc).2.1 i) hρ
-
 theorem ext_smul (γ : CongruenceSubgroup.Gamma0 N) (x : FC N) (τ : ℍ)
     (hx : x ∈ (D.pt τ).toValuationSubring) :
     ext x (((γ : SL(2, ℤ)) • τ : ℍ) : ℂ) = ext x (τ : ℂ) := by
@@ -4294,13 +4288,6 @@ theorem elliptic_chart (hs : IsEmbBasis N s) (τ₀ : ℍ) :
         exact hu0 hzu.symm
       rw [← hzu, hORD b hb z hz hcz]
       exact ENat.coe_ne_top _
-
-include D in
-
-theorem elliptic_chart_lipschitz {F : ℂ → (Fin r → ℂ)} (hFA : ∀ i, AnalyticOnNhd ℂ (fun u => F u i) (Metric.ball 0 1))
-    {ρ : ℝ} (hρ : ρ < 1) (i : Fin r) :
-    ∃ L, LipschitzOnWith L (fun u => F u i) (Metric.closedBall (0 : ℂ) ρ) :=
-  lipschitzOn_of_analyticOnNhd (hFA i) hρ
 
 end ATLINT
 p2m_reactivate "P2MW.S_ModularCurve_JZero_exists_hyperplaneSection_sum_log_secVal_ge.CUSPATLAS"

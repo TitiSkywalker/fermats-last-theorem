@@ -270,9 +270,6 @@ theorem uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : uGL p = Matrix.GeneralLinea
 theorem coe_uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) = tm p := by
   rw [uGL_of_mem h]; rfl
 
-theorem uGL_of_not {p : Q} (h : ¬ IsUnit (tm p).det) : uGL p = 1 := by
-  simp [uGL, h]
-
 theorem coe_uGL_inv_of_mem {p : Q} (h : IsUnit (tm p).det) :
     (((uGL p)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) = Ring.inverse (tm p).det • (tm p).adjugate := by
   rw [Matrix.coe_units_inv, coe_uGL_of_mem h, Matrix.inv_def]
@@ -410,21 +407,13 @@ end Charts
 
 section Kgroup
 
-theorem intg_zero_mem : (0 : E) ∈ 𝒪 := AutomorphicForm.zero_mem_semiLocalIntegers K L v
-theorem intg_one_mem : (1 : E) ∈ 𝒪 := AutomorphicForm.one_mem_semiLocalIntegers K L v
-
 theorem intg_add_mem {a b : E} (ha : a ∈ 𝒪) (hb : b ∈ 𝒪) : a + b ∈ 𝒪 := by
   obtain ⟨x, rfl⟩ := ha; obtain ⟨y, rfl⟩ := hb; exact ⟨x + y, map_add _ _ _⟩
 
 theorem intg_mul_mem {a b : E} (ha : a ∈ 𝒪) (hb : b ∈ 𝒪) : a * b ∈ 𝒪 := by
   obtain ⟨x, rfl⟩ := ha; obtain ⟨y, rfl⟩ := hb; exact ⟨x * y, map_mul _ _ _⟩
 
-theorem intg_neg_mem {a : E} (ha : a ∈ 𝒪) : -a ∈ 𝒪 := by
-  obtain ⟨x, rfl⟩ := ha; exact ⟨-x, map_neg _ _⟩
-
 theorem isCompact_intg : IsCompact (𝒪 : Set E) := AutomorphicForm.isCompact_semiLocalIntegers K L v
-theorem isOpen_intg : IsOpen (𝒪 : Set E) := AutomorphicForm.isOpen_semiLocalIntegers K L v
-
 theorem mem_K_iff (g : G) : g ∈ 𝒦 ↔ (∀ i j, (g : Matrix (Fin 2) (Fin 2) E) i j ∈ 𝒪) ∧
     ∀ i j, ((g⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) i j ∈ 𝒪 := Iff.rfl
 
@@ -463,8 +452,6 @@ theorem K_mul_mem_iff_left {g k : G} (hk : k ∈ 𝒦) : k * g ∈ 𝒦 ↔ g �
 theorem K_inv_mem_iff {g : G} : g⁻¹ ∈ 𝒦 ↔ g ∈ 𝒦 := (Kgrp (K := K) (L := L) (v := v)).inv_mem_iff
 
 theorem isOpen_K : IsOpen (𝒦 : Set G) := AutomorphicForm.isOpen_semiLocalIntegralSet K L v
-theorem isCompact_K : IsCompact (𝒦 : Set G) := AutomorphicForm.isCompact_semiLocalIntegralSet K L v
-
 variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)]
 
 theorem measurableSet_K : MeasurableSet (𝒦 : Set G) := isOpen_K.measurableSet
@@ -575,14 +562,6 @@ theorem π_symm_apply (w : W) (y : Π w' : W, w'.1.adicCompletion L) :
 theorem eq_of_forall_π_eq {x y : E} (h : ∀ w : W, π w x = π w y) : x = y := by
   apply (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v).injective
   funext w; exact h w
-
-theorem isUnit_of_forall_π_ne_zero {x : E} (h : ∀ w : W, π w x ≠ 0) : IsUnit x := by
-  set e := HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v with he
-  have hu : IsUnit (e x) := by
-    rw [Pi.isUnit_iff]
-    intro w; exact isUnit_iff_ne_zero.2 (h w)
-  have := hu.map e.symm
-  rwa [AlgEquiv.symm_apply_apply] at this
 
 theorem mem_K_iff_forall_π (g : G) :
     g ∈ 𝒦 ↔ ∀ w : W, Matrix.GeneralLinearGroup.map (π w) g ∈ AutomorphicForm.localIntegralSet L w.1 := by
@@ -708,8 +687,6 @@ theorem measurable_Dr : Measurable (Dr : Q → ℝ) := by
   exact ((continuous_algebraNorm.comp (continuous_fst.mul continuous_snd)).norm).measurable.inv
 
 theorem measurable_D : Measurable (D : Q → ℝ≥0∞) := ENNReal.measurable_ofReal.comp measurable_Dr
-
-theorem D_ne_top (p : Q) : D (K := K) (L := L) (v := v) p ≠ ⊤ := ENNReal.ofReal_ne_top
 
 theorem D_smul {a : Q} (ha : a ∈ goodT) (q : Q) :
     D (K := K) (L := L) (v := v) (a.1 * q.1, a.2 * q.2) =

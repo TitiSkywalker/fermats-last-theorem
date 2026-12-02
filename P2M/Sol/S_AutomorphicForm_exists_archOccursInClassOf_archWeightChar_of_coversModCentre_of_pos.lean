@@ -154,16 +154,6 @@ theorem rowIsometrySubgroup₀Map_rotAt {w : InfinitePlace F} (hw : w.IsReal)
   exact RingEquiv.apply_symm_apply _ _
 
 omit [NumberField F] in
-
-theorem map_rotGL_eq_rotAt {w : InfinitePlace F} (hw : w.IsReal)
-    (he : ∀ x : ℝ, ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖) (θ : ℝ) :
-    Matrix.GeneralLinearGroup.map (ringEquivRealOfIsReal hw).symm.toRingHom (rotGL θ) =
-      ((rotAt F hw he θ : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) := by
-  apply Units.ext
-  ext i j
-  rfl
-
-omit [NumberField F] in
 theorem rotAt_coe_apply {w : InfinitePlace F} (hw : w.IsReal)
     (he : ∀ x : ℝ, ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖) (θ : ℝ) (i j : Fin 2) :
     (((rotAt F hw he θ : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) :
@@ -323,10 +313,6 @@ end Adelic
 section Commute
 
 variable {F : Type} [Field F] [NumberField F]
-
-theorem glArch_adelicArchGLInclAt (w : InfinitePlace F) (k : GL (Fin 2) w.Completion) :
-    glFin (𝓞 F) F (adelicArchGLInclAt F w k) = 1 := by
-  apply Units.ext; ext i j; rfl
 
 theorem AdeleRing.fst_add (a b : AdeleRing (𝓞 F) F) : (a + b).1 = a.1 + b.1 := rfl
 theorem AdeleRing.fst_mul (a b : AdeleRing (𝓞 F) F) : (a * b).1 = a.1 * b.1 := rfl

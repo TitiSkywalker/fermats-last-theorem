@@ -108,12 +108,6 @@ theorem inv_curveChange_of_iso {C : Scheme.{u}} {c : C ⟶ Spec (.of κ)} (α : 
     simp only [curveChange, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, pullback.lift_snd,
       pullback.lift_snd_assoc, Category.comp_id, Category.id_comp, Iso.hom_inv_id]
 
-theorem curveChange_square_inv {C : Scheme.{u}} {c : C ⟶ Spec (.of κ)} (i : SchemeHomOver c x)
-    (ws : X ≅ X) (hws : ws.hom ≫ x = x) (α : C ≅ C) (hα : α.hom ≫ c = c) (hαi : α.hom ≫ i.1 = i.1 ≫ ws.hom) :
-    curveChange i.1 i.2 h ≫ inv (curveChange (c := x) (c' := x) ws.hom hws h) =
-      inv (curveChange (c := c) (c' := c) α.hom hα h) ≫ curveChange i.1 i.2 h := by
-  rw [IsIso.comp_inv_eq, Category.assoc, IsIso.eq_inv_comp, curveChange_square x i ws hws α hα hαi]
-
 theorem nodeSection_comp_curveChange {C : Scheme.{u}} {c : C ⟶ Spec (.of κ)}
     (α : C ≅ C) (hα : α.hom ≫ c = c) (q : SchemeHomOver (𝟙 (Spec (.of κ))) c) (hq : q.1 ≫ α.hom = q.1) :
     rigSection c h q ≫ curveChange (c := c) (c' := c) α.hom hα h = rigSection c h q :=

@@ -138,8 +138,6 @@ def fstHom : Ext c →ₐ[R] S where
   commutes' r := by
     rw [Algebra.algebraMap_eq_smul_one, fst_smul, fst_one, Algebra.algebraMap_eq_smul_one]
 
-theorem fstHom_apply (a : Ext c) : fstHom c a = a.fst := rfl
-
 theorem fstHom_surjective : Function.Surjective (fstHom c) := fun x => ⟨⟨x, 0⟩, rfl⟩
 
 theorem fst_eq_zero_of_mem_ker {a : Ext c} (ha : a ∈ RingHom.ker (fstHom c : Ext c →+* S)) :

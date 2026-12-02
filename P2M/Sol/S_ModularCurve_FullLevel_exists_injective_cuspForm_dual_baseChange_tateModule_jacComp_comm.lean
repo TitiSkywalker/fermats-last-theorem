@@ -182,25 +182,12 @@ theorem dualMap_diamondLinH_mem (d : (ZMod M)ˣ) :
     rw [dualMap_diamondLinH_periodOf]
     exact Subtype.mem _
 
-theorem span_perL_eq_top : Submodule.span ℤ (Set.range (perL M H)) = ⊤ := by
-  apply Submodule.map_injective_of_injective (Lat M H).injective_subtype
-  rw [Submodule.map_span, Submodule.map_subtype_top, ← Set.range_comp]
-  rfl
-
 def TΛT {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M H) :=
   (((CuspForm.heckeTLinH (H := H) 2 hℓ hℓM).dualMap).restrictScalars ℤ).restrict
     (dualMap_heckeTLinH_mem M H hℓ hℓM)
 
-theorem coe_TΛT {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) (l : ↥(Lat M H)) :
-    ((TΛT M H hℓ hℓM l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) =
-      (CuspForm.heckeTLinH 2 hℓ hℓM).dualMap l := rfl
-
 def TΛD (d : (ZMod M)ˣ) : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M H) :=
   (((CuspForm.diamondLinH (H := H) 2 d).dualMap).restrictScalars ℤ).restrict (dualMap_diamondLinH_mem M H d)
-
-theorem coe_TΛD (d : (ZMod M)ˣ) (l : ↥(Lat M H)) :
-    ((TΛD M H d l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) =
-      (CuspForm.diamondLinH 2 d).dualMap l := rfl
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -290,7 +277,6 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
 
 variable {q M'}
 
-theorem qneZ : (q : ℤ) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero
 theorem qneR : (q : ℝ) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero
 
 theorem dvd_entry10 {δ : SL(2, ℤ)} (hδ : δ ∈ GammaH (q ^ 2 * M') (levelH q M')) :
@@ -528,15 +514,6 @@ def LΛ
     (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M') :
     ↥(Lat (q ^ 2 * M') (levelH q M')) →ₗ[ℤ] ↥(Lat (q ^ 2 * M') (levelH q M')) :=
   (((L γ hγ).dualMap).restrictScalars ℤ).restrict (hstL γ hγ)
-
-theorem coe_LΛ
-    (L : ∀ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma0 M' →
-      (CuspForm (GammaH (q ^ 2 * M') (levelH q M')) 2 →ₗ[ℂ] CuspForm (GammaH (q ^ 2 * M') (levelH q M')) 2))
-    (hstL : ∀ (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M'),
-      ∀ v ∈ Lat (q ^ 2 * M') (levelH q M'), (L γ hγ).dualMap v ∈ Lat (q ^ 2 * M') (levelH q M'))
-    (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M') (l : ↥(Lat (q ^ 2 * M') (levelH q M'))) :
-    ((LΛ q M' L hstL γ hγ l : ↥(Lat (q ^ 2 * M') (levelH q M'))) :
-      Module.Dual ℂ (CuspForm (GammaH (q ^ 2 * M') (levelH q M')) 2)) = (L γ hγ).dualMap l := rfl
 
 theorem LΛ_perL
     (L : ∀ γ : SL(2, ℤ), γ ∈ CongruenceSubgroup.Gamma0 M' →

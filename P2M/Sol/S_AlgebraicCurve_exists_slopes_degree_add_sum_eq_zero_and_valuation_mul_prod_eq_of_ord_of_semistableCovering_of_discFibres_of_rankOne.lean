@@ -98,45 +98,6 @@ theorem sum_mapDomain (C : ComponentChart A F Fbar) (D : Divisor L F) :
     ((Finsupp.mapDomain C.placeMap D).sum fun _ n => n) = D.sum fun _ n => n :=
   Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
 
-theorem sum_nodes_ord_eq_zero [HasPrincipalDivisors (ResidueField A) Fbar]
-    (hrat : ∀ x : Place (ResidueField A) Fbar, x.IsRational)
-    (C : ComponentChart A F Fbar) {f : F} {c : L}
-    (hc : c • f ∈ C.integers) (hres : C.residue ⟨c • f, hc⟩ ≠ 0)
-    (D : Divisor L F) (hDdom : ∀ P ∈ C.dom, D P = P.ord f) (hDoff : ∀ P, P ∉ C.dom → D P = 0)
-    (hmass : (D.sum fun _ n => n) = 0) :
-    ∑ x ∈ C.nodes, x.ord (C.residue ⟨c • f, hc⟩) = 0 := by
-  classical
-  set g : Fbar := C.residue ⟨c • f, hc⟩ with hg
-  obtain ⟨E, hE, hdegE⟩ := HasPrincipalDivisors.exists_divisor (K := ResidueField A) g hres
-
-  set N : Divisor (ResidueField A) Fbar := ∑ x ∈ C.nodes, Finsupp.single x (x.ord g) with hN
-  have hN_apply : ∀ y, N y = if y ∈ C.nodes then y.ord g else 0 := by
-    intro y
-    rw [hN, Finsupp.finsetSum_apply]
-    split_ifs with hy
-    · rw [Finset.sum_eq_single y (fun x _ hxy => by rw [Finsupp.single_apply, if_neg hxy])
-        (fun h => (h hy).elim), Finsupp.single_eq_same]
-    · exact Finset.sum_eq_zero fun x hx => by
-        rw [Finsupp.single_apply, if_neg]
-        rintro rfl
-        exact hy hx
-  have hEeq : E = Finsupp.mapDomain C.placeMap D + N := by
-    ext y
-    rw [Finsupp.add_apply, hN_apply, hE y]
-    by_cases hy : y ∈ C.nodes
-    · rw [if_pos hy, mapDomain_eq_zero_of_mem_nodes C D hDoff y hy, zero_add]
-    · rw [if_neg hy, mapDomain_eq_ord_of_not_mem_nodes C hc hres D hDdom hDoff y hy, add_zero]
-
-  have hmassE : (E.sum fun _ n => n) = 0 := by
-    rw [← degree_eq_sum_of_isRational E (fun v _ => hrat v)]
-    exact hdegE
-  have hmassN : (N.sum fun _ n => n) = ∑ x ∈ C.nodes, x.ord g := by
-    rw [hN, ← Finsupp.sum_finsetSum_index (fun _ => rfl) (fun _ _ _ => rfl)]
-    exact Finset.sum_congr rfl fun x _ => Finsupp.sum_single_index rfl
-  rw [hEeq, Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl), sum_mapDomain, hmass, zero_add,
-    hmassN] at hmassE
-  exact hmassE
-
 end OneChart
 
 section OneAnnulus
@@ -159,63 +120,6 @@ theorem param_ne_zero (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) : A
   intro h0
   obtain ⟨-, -, -, hne, -⟩ := An.mem_dom P hP
   exact hne (by rw [h0, evalAt_zero])
-
-theorem end_orders (An An' : Annulus A F) (hdom : An'.dom = An.dom)
-    (hparam : An'.param * An.param = algebraMap L F (An.modulus : L)) (hmod0 : (An.modulus : L) ≠ 0)
-    (Ca : ComponentChart A F Fa) (xa : Place (ResidueField A) Fa) (hatt : An.IsAttached Ca xa)
-    (Cb : ComponentChart A F Fb) (xb : Place (ResidueField A) Fb) (hatt' : An'.IsAttached Cb xb)
-    (hwide : ∃ Q₁ ∈ An.dom, ∃ Q₂ ∈ An.dom,
-      A.valuation (Q₁.evalAt An.param) ≠ A.valuation (Q₂.evalAt An.param))
-    {f : F} (N : Divisor L F) (hNdom : ∀ P ∈ N.support, P ∈ An.dom)
-    (hN : ∀ P ∈ An.dom, N P = P.ord f) (hNsum : (N.sum fun _ k => k) = 0)
-    (hNprod : (N.prod fun P k => A.valuation (P.evalAt An.param) ^ k) = 1)
-    {ca : L} (hca : ca • f ∈ Ca.integers) (hresa : Ca.residue ⟨ca • f, hca⟩ ≠ 0)
-    {cb : L} (hcb : cb • f ∈ Cb.integers) (hresb : Cb.residue ⟨cb • f, hcb⟩ ≠ 0) :
-    xa.ord (Ca.residue ⟨ca • f, hca⟩) + xb.ord (Cb.residue ⟨cb • f, hcb⟩) = 0 ∧
-    A.valuation ca * (A.valuation cb)⁻¹ *
-        A.valuation (An.modulus : L) ^ (xb.ord (Cb.residue ⟨cb • f, hcb⟩)) = 1 := by
-  obtain ⟨Q₁, hQ₁, Q₂, hQ₂, hne⟩ := hwide
-  have hz0 : An.param ≠ 0 := param_ne_zero An hQ₁
-  have hp' : An'.param = algebraMap L F (An.modulus : L) * An.param⁻¹ :=
-    (eq_mul_inv_iff_mul_eq₀ hz0).mpr hparam
-  have hca0 : ca ≠ 0 := const_ne_zero Ca hca hresa
-  have hcb0 : cb ≠ 0 := const_ne_zero Cb hcb hresb
-  have hf0 : f ≠ 0 := fun_ne_zero Ca hca hresa
-
-  obtain ⟨-, hza, hxa, hsla⟩ := hatt
-  obtain ⟨-, Hb⟩ := hatt'
-  obtain ⟨hzb, hxb, hslb⟩ := transfer_end Cb.residue xb hdom hp' Hb
-
-  set c' : L := ca * cb⁻¹ with hc'
-  have hc'0 : c' ≠ 0 := mul_ne_zero hca0 (inv_ne_zero hcb0)
-  have hh0 : ca • f ≠ 0 := smul_ne_zero hca0 hf0
-  have heq : (algebraMap L F c')⁻¹ * (ca • f) = cb • f := by
-    have hca' : algebraMap L F ca ≠ 0 := (map_ne_zero _).mpr hca0
-    rw [hc', Algebra.smul_def, Algebra.smul_def, map_mul, map_inv₀]
-    field_simp
-  have hhb : (algebraMap L F c')⁻¹ * (ca • f) ∈ Cb.integers := heq ▸ hcb
-  have hsub : (⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩ : Cb.integers) = ⟨cb • f, hcb⟩ :=
-    Subtype.ext heq
-  have hresb' : Cb.residue ⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩ ≠ 0 := by rw [hsub]; exact hresb
-
-  have hordh : ∀ P ∈ An.dom, N P = P.ord (ca • f) := fun P hP => by
-    rw [ord_smul P hca0 hf0]; exact hN P hP
-  obtain ⟨hmass, hprod⟩ :=
-    AlgebraicCurve.Annulus.sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
-      An hmod0 (rp Ca) xa hza hxa hsla (rp Cb) xb hzb hxb hslb ⟨Q₁, hQ₁, Q₂, hQ₂, hne⟩
-      (ca • f) hh0 hca hresa c' hc'0 hhb hresb' N hNdom hordh
-  rw [hNsum] at hmass
-  rw [hNprod] at hprod
-
-  have hordb : xb.ord ((rp Cb).residue ⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩) =
-      xb.ord (Cb.residue ⟨cb • f, hcb⟩) := by
-    show xb.ord (Cb.residue ⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩) = _
-    rw [hsub]
-  rw [hordb] at hmass hprod
-  refine ⟨?_, ?_⟩
-  · exact hmass.symm
-  · rw [hc', map_mul, map_inv₀] at hprod
-    exact hprod.symm
 
 end OneAnnulus
 

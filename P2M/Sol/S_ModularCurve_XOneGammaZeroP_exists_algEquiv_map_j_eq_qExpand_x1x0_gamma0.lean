@@ -173,13 +173,6 @@ theorem Wfun_smul (k : ℤ) (c : ℂ) (f : ℍ → ℂ) : Wfun p γ k (c • f) 
 theorem Wfun_mul (a b : ℤ) (f g : ℍ → ℂ) : Wfun p γ (a + b) (f * g) = Wfun p γ a f * Wfun p γ b g := by
   ext τ; simp [Wfun, ModularForm.mul_slash_SL2]
 
-theorem Wfun_sum (k : ℤ) {ι : Type} (s : Finset ι) (f : ι → ℍ → ℂ) :
-    Wfun p γ k (∑ i ∈ s, f i) = ∑ i ∈ s, Wfun p γ k (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, Wfun_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Wfun_add, ih]
-
 variable (N p γ) (Lc : Subfield ℂ) in
 
 def WPHyp : Prop :=
@@ -425,8 +418,6 @@ def ratioField : Subfield (LaurentSeries ℂ) where
     by_cases hx : x = 0
     · rw [hx, inv_zero]; exact ⟨Rep.zero⟩
     · exact ⟨ρ.inv hx⟩
-
-theorem mem_ratioField_iff {x : LaurentSeries ℂ} : x ∈ ratioField N Lc ↔ Nonempty (Rep (N := N) Lc x) := Iff.rfl
 
 theorem div_mem_ratioField {k : ℤ} {f g : MF N k} (hf : f ∈ LForms Lc k) (hg : g ∈ LForms Lc k) (hQg : Q g ≠ 0) :
     Q f / Q g ∈ ratioField N Lc := ⟨⟨k, f, g, hf, hg, hQg, div_mul_cancel₀ _ hQg⟩⟩
@@ -917,11 +908,6 @@ def sigma : K ≃ₐ[L] K :=
       (RingHom.ext fun x => sigmaHom_sigmaHom ι K hK hW' hW u' hcomp' x)
       (RingHom.ext fun x => sigmaHom_sigmaHom ι K hK hW hW' u hcomp x))
     (fun l => sigmaHom_algebraMap ι K hK hW l)
-
-include hcomp hcomp' in
-theorem emb_sigma (x : K) :
-    emb ι K (sigma ι K hK hW hW' u hcomp u' hcomp' x) = phiHom hW ⟨emb ι K x, emb_mem_ratioField ι K hK x⟩ :=
-  emb_sigmaFun ι K hK hW x
 
 end Sigma
 

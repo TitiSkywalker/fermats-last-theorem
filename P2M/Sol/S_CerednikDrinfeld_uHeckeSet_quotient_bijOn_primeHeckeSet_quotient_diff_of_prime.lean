@@ -578,10 +578,6 @@ theorem qIdele_val_eq_smul_one (q : ℕ) (hq : q ≠ 0) :
     ((qIdele a b q hq : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) = (q : ℚ) • (1 : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) := by
   rw [val_qIdele, Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul]; rfl
 
-theorem qIdele_comm (q : ℕ) (hq : q ≠ 0) (z : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : qIdele a b q hq * z = z * qIdele a b q hq := by
-  ext
-  rw [Units.val_mul, Units.val_mul, qIdele_val_eq_smul_one, smul_mul_assoc, one_mul, mul_smul_comm, mul_one]
-
 theorem eval_qIdele (q : ℕ) (hq : q ≠ 0) (v : HeightOneSpectrum (𝓞 ℚ)) :
     Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v ((qIdele a b q hq : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) =
       (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] ((q : ℕ) : v.adicCompletion ℚ) := by

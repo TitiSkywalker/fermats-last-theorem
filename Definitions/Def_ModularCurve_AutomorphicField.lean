@@ -18,8 +18,6 @@ def holRing : Subalgebra ℂ (ℍ → ℂ) where
   zero_mem' := mdifferentiable_const
   algebraMap_mem' _ := mdifferentiable_const
 
-theorem mem_holRing_iff (f : ℍ → ℂ) : f ∈ holRing ↔ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f := Iff.rfl
-
 instance holRing.instNontrivial : Nontrivial ↥holRing :=
   ⟨⟨0, 1, fun h => by simpa using congrArg (fun f : ↥holRing => (f : ℍ → ℂ) UpperHalfPlane.I) h⟩⟩
 
@@ -77,11 +75,6 @@ def automorphicRatioSet : Set (FractionRing ↥holRing) :=
           algebraMap (↥holRing) (FractionRing ↥holRing) h.toHolRing}
 
 variable {Γ}
-
-theorem mem_automorphicRatioSet_iff (x : FractionRing ↥holRing) :
-    x ∈ automorphicRatioSet Γ ↔ ∃ (k : ℤ) (g h : ModularForm Γ k), (h : ℍ → ℂ) ≠ 0 ∧
-      x = algebraMap (↥holRing) (FractionRing ↥holRing) g.toHolRing /
-            algebraMap (↥holRing) (FractionRing ↥holRing) h.toHolRing := Iff.rfl
 
 private theorem algebraMap_toHolRing_ne_zero {k : ℤ} {h : ModularForm Γ k} (hh : (h : ℍ → ℂ) ≠ 0) :
     algebraMap (↥holRing) (FractionRing ↥holRing) h.toHolRing ≠ 0 := by

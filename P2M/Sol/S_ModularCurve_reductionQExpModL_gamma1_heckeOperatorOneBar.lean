@@ -183,11 +183,6 @@ def IsDiaGen (M : ℕ) (Γ : Subgroup SL(2, ℤ)) (d : (ZMod M)ˣ) (σ : FF Qb �
             HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (⇑g ∣[k] (γ : GL (Fin 2) ℝ))) =
           HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (⇑f ∣[k] (γ : GL (Fin 2) ℝ)))
 
-theorem isDiamondAutHBar_iff_isDiaGen (M : ℕ) (H : Subgroup (ZMod M)ˣ) (d : (ZMod M)ˣ)
-    (σ : xHFunctionFieldBar M H ≃ₐ[Qb] xHFunctionFieldBar M H) :
-    IsDiamondAutHBar M H d σ ↔ IsDiaGen M (CohCarrier.GammaH M H) d σ :=
-  Iff.rfl
-
 theorem exists_heq_isDiaGen (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) {Γ' : Subgroup SL(2, ℤ)}
     (e : CohCarrier.GammaH M H = Γ') (d : (ZMod M)ˣ) :
     ∃ σ' : FF Qb Γ' ≃ₐ[Qb] FF Qb Γ', HEq (diamondAutHBar M H d) σ' ∧ IsDiaGen M Γ' d σ' := by
@@ -297,10 +292,6 @@ def iota (Γ : Subgroup SL(2, ℤ)) : qExpFunctionFieldC ℚ Γ →+* FF Qb Γ w
   map_mul' _ _ := Subtype.ext (map_mul _ _ _)
   map_zero' := Subtype.ext (map_zero _)
   map_add' _ _ := Subtype.ext (map_add _ _ _)
-
-theorem coeffEmb_algebraMap (c : ℚ) :
-    coeffEmb Qb (algebraMap ℚ (LaurentSeries ℚ) c) = algebraMap Qb (LaurentSeries Qb) (algebraMap ℚ Qb c) := by
-  rw [algebraMap_laurentSeries_eq_single, algebraMap_laurentSeries_eq_single, coeffEmb, coeffMap_single]
 
 variable [NeZero M]
 

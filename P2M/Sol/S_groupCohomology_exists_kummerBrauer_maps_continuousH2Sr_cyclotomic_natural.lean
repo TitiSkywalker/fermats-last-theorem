@@ -233,12 +233,6 @@ variable (ιE : H2T p S L →+ H2E S L) (φ : T p S L ≅ Bμ p L)
 abbrev toT (w : ↥(levelCocyclesSr₂ (rL L) S (Bμ p L))) : ↥(levelCocyclesSr₂ (rL L) S (T p S L)) :=
   levelCocyclesSr₂Map (MonoidHom.id _) (fun _ => rfl) S φ.inv.hom.toLinearMap (fun g a => Rep.hom_comm_apply φ.inv g a) w
 
-lemma toT_apply (w : ↥(levelCocyclesSr₂ (rL L) S (Bμ p L))) (x : ↥L.fixingSubgroup × ↥L.fixingSubgroup) :
-    (toT p S L φ w : ↥L.fixingSubgroup × ↥L.fixingSubgroup → T p S L) x = φ.inv.hom ((w : _ → Bμ p L) x) := rfl
-
-lemma Hg_π (w : ↥(levelCocyclesSr₂ (rL L) S (Bμ p L))) :
-    Hg p S L φ (continuousH2Srπ (rL L) S (Bμ p L) w) = continuousH2Srπ (rL L) S _ (toT p S L φ w) := rfl
-
 lemma invmap_natural [FiniteDimensional ℚ ↥L] (hιrange : ∀ w : H2E S L, (∃ v, ιE v = w) ↔ p • w = 0)
     (hιpin : ∀ z : ↥(levelCocyclesSr₂ (rL L) S (T p S L)),
       ∃ hz : (fun x => ((z : _ → T p S L) x).1) ∈ levelCocyclesSr₂ (rL L) S (E S L),
@@ -339,8 +333,6 @@ def cj (σ : Γ) (τ : ↥L ≃ₐ[ℚ] ↥L) (hστ : ∀ y : ↥L, σ (y : Qba
   map_one' := Subtype.ext (by simp)
   map_mul' s t := Subtype.ext (by change σ⁻¹ * ((s : Γ) * t) * σ = σ⁻¹ * s * σ * (σ⁻¹ * t * σ); group)
 
-lemma coe_cj (σ : Γ) (τ : ↥L ≃ₐ[ℚ] ↥L) (hστ) (s : ↥L.fixingSubgroup) : ((cj L σ τ hστ s : ↥L.fixingSubgroup) : Γ) = σ⁻¹ * (s : Γ) * σ := rfl
-
 lemma cj_eq (σ : Γ) (τ : ↥L ≃ₐ[ℚ] ↥L) (hστ) {s s' : ↥L.fixingSubgroup} (h : σ⁻¹ * (s : Γ) * σ = s') : cj L σ τ hστ s = s' :=
   Subtype.ext h
 
@@ -384,9 +376,6 @@ variable (δ : H1E S L →+ H2T p S L) (φ : T p S L ≅ Bμ p L)
 
 abbrev toB (z : ↥(levelCocyclesSr₂ (rL L) S (T p S L))) : ↥(levelCocyclesSr₂ (rL L) S (Bμ p L)) :=
   levelCocyclesSr₂Map (MonoidHom.id _) (fun _ => rfl) S φ.hom.hom.toLinearMap (fun g a => Rep.hom_comm_apply φ.hom g a) z
-
-lemma Hf_π (z : ↥(levelCocyclesSr₂ (rL L) S (T p S L))) :
-    Hf p S L φ (continuousH2Srπ (rL L) S (T p S L) z) = continuousH2Srπ (rL L) S (Bμ p L) (toB p S L φ z) := rfl
 
 set_option maxHeartbeats 6400000 in
 

@@ -37,40 +37,6 @@ section Density
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
 
-theorem measurable_weight [BorelSpace G] (H : Subgroup G) (μH : Measure H) :
-    Measurable (HaarQuotient.weight H μH) := by
-  unfold HaarQuotient.weight
-  split_ifs with h
-  · exact Measurable.tsum fun n =>
-      (measurable_const.mul measurable_const).mul
-        (measurable_const.indicator isOpen_interior.measurableSet)
-  · exact measurable_const
-
-theorem measurable_density [IsTopologicalGroup G] [SecondCountableTopology G] [BorelSpace G]
-    (H : Subgroup G) (μH : Measure H) [SFinite μH] :
-    Measurable (HaarQuotient.density H μH) := by
-  have hw := measurable_weight H μH
-  have h2 : Measurable fun z : G × H => HaarQuotient.weight H μH ((z.2 : G) * z.1) :=
-    hw.comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst).measurable
-  unfold HaarQuotient.density
-  exact hw.div h2.lintegral_prod_right'
-
-theorem integrable_withDensity_of_lintegral_lt_top [IsTopologicalGroup G] [SecondCountableTopology G]
-    [BorelSpace G] {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
-    [SecondCountableTopology E]
-    (μ : Measure G) (H : Subgroup G) (μH : Measure H) [SFinite μH]
-    (Φ : G → E) (hΦ : Measurable Φ)
-    (hfin : ∫⁻ g, (‖Φ g‖ₑ) * HaarQuotient.density H μH g ∂μ < ∞) :
-    Integrable Φ (μ.withDensity (HaarQuotient.density H μH)) := by
-  have hD := measurable_density H μH
-  refine ⟨(hΦ.aestronglyMeasurable).mono_ac (withDensity_absolutelyContinuous μ _), ?_⟩
-  rw [HasFiniteIntegral, lintegral_withDensity_eq_lintegral_mul₀ hD.aemeasurable hΦ.enorm.aemeasurable]
-  calc ∫⁻ g, (HaarQuotient.density H μH * fun g => ‖Φ g‖ₑ) g ∂μ
-      = ∫⁻ g, ‖Φ g‖ₑ * HaarQuotient.density H μH g ∂μ := by
-        refine lintegral_congr fun g => ?_
-        rw [Pi.mul_apply, mul_comm]
-    _ < ∞ := hfin
-
 end Density
 
 section LocalField
@@ -104,15 +70,7 @@ theorem norm_eq_zpow_of_v_eq_exp (x : F) (m : ℤ) (hx : Valued.v x = WithZero.e
     NNReal.coe_zpow, qR]
   congr 1
 
-theorem coe_modulus_eq_norm (x : F) : ((LanglandsTunnell.TateLocal.modulus x : ℝ≥0) : ℝ) = ‖x‖ := by
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v x, coe_nnnorm]
-
 variable {v}
-
-theorem uniformizer_ne_zero {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) : ϖ ≠ 0 := by
-  intro h
-  rw [h, map_zero] at hϖ
-  exact WithZero.exp_ne_zero hϖ.symm
 
 theorem v_uniformizer_zpow {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) (k : ℤ) :
     Valued.v (ϖ ^ k) = WithZero.exp (-k) := by
@@ -151,16 +109,6 @@ theorem mem_kzero_iff (k : G) :
   · rintro ⟨h1, h2⟩; exact ⟨h1.integral, h2.integral⟩
   · rintro ⟨h1, h2⟩
     exact ⟨isLocalLevelOne_top_of_integral v h1, isLocalLevelOne_top_of_integral v h2⟩
-
-theorem coe_kzero_eq_localIntegralSet : ((kzero v : Subgroup G) : Set G) = localIntegralSet ℚ v := by
-  ext k
-  rw [SetLike.mem_coe, mem_kzero_iff, mem_localIntegralSet]
-
-theorem isOpen_kzero : IsOpen ((kzero v : Subgroup G) : Set G) := by
-  rw [coe_kzero_eq_localIntegralSet]; exact isOpen_localIntegralSet ℚ v
-
-theorem isCompact_kzero : IsCompact ((kzero v : Subgroup G) : Set G) := by
-  rw [coe_kzero_eq_localIntegralSet]; exact isCompact_localIntegralSet ℚ v
 
 variable {v}
 
@@ -261,12 +209,6 @@ def diagU (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) : G where
 @[scoped simp] theorem coe_diagU (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     ((diagU v a b : G) : Mat) = !![(a : F), 0; 0, (b : F)] := rfl
 
-theorem diagU_inv (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
-    (diagU v a b)⁻¹ = diagU v a⁻¹ b⁻¹ := by
-  refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
-  change ((diagU v a b : G) : Mat) * ((diagU v a⁻¹ b⁻¹ : G) : Mat) = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
 theorem diagU_mul (a b a' b' : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     diagU v a b * diagU v a' b' = diagU v (a * a') (b * b') := by
   refine Units.ext ?_
@@ -315,21 +257,6 @@ theorem shellRep_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) 
     scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
       diagU v (piUnit hπ ^ (dn.2 + dn.1)) (piUnit hπ ^ dn.2) := by
   rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, zpow_add, mul_one]
-
-theorem shellRep_eq_diagZ_mul (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
-      diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 := by
-  rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, diagU_mul, mul_one, one_mul, mul_comm]
-
-theorem scalarPi_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ) := by
-  refine Units.ext ?_
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarPi, piUnit, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
-
-theorem scalarPi_zpow_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) (n : ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ n = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ ^ n) := by
-  rw [scalarPi_eq_scalar hπ, map_zpow]
 
 theorem shell_mul_apply_one (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) (k : G) (j : Fin 2) :
     ((scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k : G) : Mat) 1 j =
@@ -386,20 +313,6 @@ theorem rootTwo_shell
       qR v ^ (-dn.2) := by
   rw [minorSup_iotaGL_shell hϖ hπ dn hk, lastRowSup_iotaGL, one_pow, div_one]
 
-theorem coe_modulus_det_shell
-    (hϖ : Valued.v (algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ v) (HeightOneSpectrum.adicCompletion ℚ v) ϖ) =
-      WithZero.exp (-1 : ℤ))
-    (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) {k : G} (hk : k ∈ kzero v) :
-    ((LanglandsTunnell.TateLocal.modulus
-        ((Matrix.GeneralLinearGroup.det
-            (scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k) :
-              (HeightOneSpectrum.adicCompletion ℚ v)ˣ) : F) : ℝ≥0) : ℝ) =
-      qR v ^ (-(2 * dn.2 + dn.1)) := by
-  rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply, det_shell_mul hπ, norm_mul, norm_mul,
-    norm_det_eq_one hk, mul_one, norm_uniformizer_zpow hϖ, norm_uniformizer_zpow hϖ, ← zpow_add₀ (qR_ne_zero v)]
-  congr 1
-  ring
-
 end Torus
 
 section RealBounds
@@ -418,28 +331,6 @@ theorem exists_cutoff (B : ℝ) : ∃ m₀ : ℤ, m₀ ≤ 0 ∧ ∀ d : ℤ, qR
   have h1 : qR v ^ (j : ℤ) ≤ qR v ^ (-d) := zpow_le_zpow_right₀ (one_le_qR v) (by omega)
   rw [zpow_natCast] at h1
   linarith
-
-theorem summable_indicator_zpow {r : ℝ} (hr0 : 0 < r) (hr1 : r < 1) (m₀ : ℤ) :
-    Summable fun d : ℤ => if m₀ ≤ d then r ^ d else 0 := by
-  set f : ℤ → ℝ := fun d => if m₀ ≤ d then r ^ d else 0 with hf
-  have hinj : Function.Injective fun j : ℕ => m₀ + (j : ℤ) := fun a b h => by
-    simpa using h
-  have hzero : ∀ x ∉ Set.range (fun j : ℕ => m₀ + (j : ℤ)), f x = 0 := by
-    intro x hx
-    have hlt : ¬ m₀ ≤ x := fun hle => hx ⟨(x - m₀).toNat, by simp; omega⟩
-    simp [hf, hlt]
-  rw [← hinj.summable_iff hzero]
-  have hcomp : (f ∘ fun j : ℕ => m₀ + (j : ℤ)) = fun j : ℕ => r ^ m₀ * r ^ j := by
-    funext j
-    simp only [Function.comp_apply, hf]
-    rw [if_pos (by omega), zpow_add₀ hr0.ne', zpow_natCast]
-  rw [hcomp]
-  exact (summable_geometric_of_lt_one hr0.le hr1).mul_left _
-
-theorem indicator_zpow_nonneg {r : ℝ} (hr0 : 0 < r) (m₀ d : ℤ) : 0 ≤ (if m₀ ≤ d then r ^ d else 0) := by
-  split_ifs
-  · exact (zpow_pos hr0 _).le
-  · exact le_rfl
 
 end RealBounds
 

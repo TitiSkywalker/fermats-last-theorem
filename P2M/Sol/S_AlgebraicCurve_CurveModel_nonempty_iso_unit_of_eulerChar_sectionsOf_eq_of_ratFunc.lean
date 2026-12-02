@@ -117,26 +117,6 @@ theorem nonempty_iso_unit_iff_eq_zero_of_forall_eulerChar_eq
       M.toBase 𝒲 h1 (𝟙 _) (Category.id_comp _)
     exact ⟨((Scheme.Modules.pullbackId M.C).app N).symm ≪≫ e⟩
 
-theorem exists_int_forall_eulerChar_pullback_eq_add_one
-    (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (Mj : CurveModel k (RatFunc k)) (i : Mj.C ⟶ X)
-    (L : X.Modules) (hL : Scheme.Modules.IsInvertible L) :
-    ∃ d : ℤ, ∀ 𝒲' : Mj.C.TwoAffineOpenCover,
-      (Module.finrank k ↥(𝒲'.sectionsOf Mj.toBase ((Scheme.Modules.pullback i).obj L)).H0 : ℤ) -
-        Module.finrank k (𝒲'.sectionsOf Mj.toBase ((Scheme.Modules.pullback i).obj L)).H1 = d + 1 :=
-  exists_int_forall_eulerChar_sectionsOf_eq_add_one k Mj _ (hL.pullback i)
-
-theorem nonempty_pullback_iso_pullback_unit_iff_eq_zero
-    (k : Type u) [Field k] [IsAlgClosed k] {X : Scheme.{u}} (Mj : CurveModel k (RatFunc k)) (i : Mj.C ⟶ X)
-    (L : X.Modules) (hL : Scheme.Modules.IsInvertible L) (d : ℤ)
-    (hd : ∀ 𝒲' : Mj.C.TwoAffineOpenCover,
-      (Module.finrank k ↥(𝒲'.sectionsOf Mj.toBase ((Scheme.Modules.pullback i).obj L)).H0 : ℤ) -
-        Module.finrank k (𝒲'.sectionsOf Mj.toBase ((Scheme.Modules.pullback i).obj L)).H1 = d + 1)
-    (𝒲' : Mj.C.TwoAffineOpenCover) :
-    Nonempty ((Scheme.Modules.pullback i).obj L ≅ (Scheme.Modules.pullback i).obj (SheafOfModules.unit X.ringCatSheaf)) ↔
-      d = 0 := by
-  rw [← nonempty_iso_unit_iff_eq_zero_of_forall_eulerChar_eq k Mj _ (hL.pullback i) d hd 𝒲']
-  exact ⟨fun ⟨e⟩ => ⟨e ≪≫ Scheme.Modules.pullbackUnitIso i⟩, fun ⟨e⟩ => ⟨e ≪≫ (Scheme.Modules.pullbackUnitIso i).symm⟩⟩
-
 end AlgebraicGeometry.TwoGluedProjectiveLines.S2e
 
 open AlgebraicGeometry.TwoGluedProjectiveLines.S2e in

@@ -461,10 +461,6 @@ local notation "Qb" => AlgebraicClosure ℚ
 
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ}
 
-theorem one_mem_strictPeriods_GammaH' (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
-    (1 : ℝ) ∈ (ΓGL (CohCarrier.GammaH M H)).strictPeriods :=
-  one_mem_strictPeriods_GammaH M H
-
 theorem forall_exists_ratCast_of_coe_eq_smul {k : ℤ} (h : ModularForm (ΓGL (CohCarrier.GammaH M H)) k)
     (Φ : ℍ → ℂ) (q : PowerSeries ℤ) (hΦ : IsIntegralQExp Φ q) (c : ℚ) (hc : c ≠ 0)
     (hh : (⇑h : ℍ → ℂ) = (c : ℂ) • Φ) :

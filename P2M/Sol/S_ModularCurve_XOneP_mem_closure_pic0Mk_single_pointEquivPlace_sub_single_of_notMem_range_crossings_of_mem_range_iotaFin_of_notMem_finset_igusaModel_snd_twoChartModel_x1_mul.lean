@@ -51,12 +51,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 namespace GenChartTools
 
-theorem pic0Mk_congr {K : Type*} [Field K] {F : Type*} [Field F] [Algebra K F]
-    {d d' : AlgebraicCurve.Divisor K F} (e : d = d')
-    (h : d ∈ AlgebraicCurve.Divisor.degZero (K := K) (F := F)) (h' : d' ∈ AlgebraicCurve.Divisor.degZero (K := K) (F := F)) :
-    AlgebraicCurve.Pic0.mk ⟨d, h⟩ = AlgebraicCurve.Pic0.mk ⟨d', h'⟩ := by
-  subst e; rfl
-
 theorem pointEquivPlace_symm_base {K : Type*} [Field K] [IsAlgClosed K] {L : Type*} [Field L] [Algebra K L]
     (M : AlgebraicCurve.CurveModel K L) (V : AlgebraicCurve.Place K L) :
     (M.pointEquivPlace.symm V).1.base (IsLocalRing.closedPoint K) = (M.placeEquiv.symm V).1 := by

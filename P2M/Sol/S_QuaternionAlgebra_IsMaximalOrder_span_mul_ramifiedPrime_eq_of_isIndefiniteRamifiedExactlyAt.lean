@@ -34,15 +34,6 @@ theorem nrd_add_coe (x : ℍ[ℚ, a, b]) (c : ℚ) : nrd (x + (c : ℍ[ℚ, a, b
   rw [hc, QuaternionAlgebra.mk_add_mk, nrd_mk, nrd_mk, trd_mk]
   ring
 
-theorem mem_of_smul_mem_of_not_dvd {r : ℕ} (hrp : r.Prime) (J : Submodule ℤ ℍ[ℚ, a, b]) {z : ℍ[ℚ, a, b]} {m : ℤ}
-    (hm : ¬ (r : ℤ) ∣ m) (h1 : m • z ∈ J) (h2 : (r : ℤ) • z ∈ J) : z ∈ J := by
-  have hcop : IsCoprime (r : ℤ) m := (Prime.coprime_iff_not_dvd (Nat.prime_iff_prime_int.mp hrp)).mpr hm
-  obtain ⟨u, w, huw⟩ := hcop
-  have : z = u • ((r : ℤ) • z) + w • (m • z) := by
-    rw [smul_smul, smul_smul, ← add_smul, huw, one_smul]
-  rw [this]
-  exact J.add_mem (J.smul_mem u h2) (J.smul_mem w h1)
-
 section Ramified
 
 variable {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime]

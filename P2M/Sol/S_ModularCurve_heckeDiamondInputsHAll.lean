@@ -59,11 +59,6 @@ theorem slashForm_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f g :
   simp only [coe_slashForm, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply,
     ModularForm.add_apply]
 
-theorem slashForm_smul {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (c : ℂ) (f : ModularForm (Γ M H) k) :
-    ⇑(slashForm γ hγ (c • f)) = c • ⇑(slashForm γ hγ f) := by
-  simp only [coe_slashForm, ModularForm.IsGLPos.coe_smul, ← ModularForm.SL_slash,
-    ModularForm.SL_smul_slash]
-
 theorem slashForm_slashForm {k : ℤ} (γ δ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (hδ : δ ∈ Gamma0 M)
     (f : ModularForm (Γ M H) k) :
     slashForm δ hδ (slashForm γ hγ f) = slashForm (γ * δ) (mul_mem hγ hδ) f := by
@@ -93,16 +88,11 @@ theorem qC_smul {k : ℤ} (c : ℂ) (f : ModularForm (Γ M H) k) : qC (c • ⇑
   rw [qC, qC, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods c f,
     ← HahnSeries.ofPowerSeries_C, ← map_mul, PowerSeries.smul_eq_C_mul]
 
-theorem qC_neg {k : ℤ} (f : ModularForm (Γ M H) k) : qC (-⇑f) = -qC f := by
-  rw [qC, qC, ModularForm.qExpansion_neg one_pos one_mem_strictPeriods f, map_neg]
-
 theorem qC_eq_zero_iff {k : ℤ} (f : ModularForm (Γ M H) k) : qC f = 0 ↔ f = 0 := by
   rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods f]
   exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
 
 theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by rw [qC, qExpansion_zero, map_zero]
-
-theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by rw [qC, qExpansion_one, map_one]
 
 abbrev ιC : LaurentSeries ℚ →+* LaurentSeries ℂ := coeffMap (algebraMap ℚ ℂ)
 
@@ -131,10 +121,6 @@ section Ratio
 
 theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
-  simp [intSeriesC]
-
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
   simp [intSeriesC]
 
 variable (M H)
@@ -166,13 +152,6 @@ theorem add_mem_S {a b : LaurentSeries ℚ} (ha : a ∈ S M H) (hb : b ∈ S M H
     exact (ModularForm.qExpansion_mul_coe one_pos one_mem_strictPeriods g₁ g₂).symm
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul, div_add_div _ _ hg₁0 hg₂0]
-
-theorem neg_mem_S {a : LaurentSeries ℚ} (ha : a ∈ S M H) : -a ∈ S M H := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos one_mem_strictPeriods f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 theorem inv_mem_S {a : LaurentSeries ℚ} (ha : a ∈ S M H) : a⁻¹ ∈ S M H := by
   obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
@@ -266,10 +245,6 @@ theorem slashForm_inv_slashForm {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0
     slashForm γ⁻¹ (inv_mem hγ) (slashForm γ hγ f) = f := by
   rw [slashForm_slashForm, slashForm_congr (mul_inv_cancel γ) _ (one_mem _), slashForm_one]
 
-theorem slashForm_slashForm_inv {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f : ModularForm (Γ M H) k) :
-    slashForm γ hγ (slashForm γ⁻¹ (inv_mem hγ) f) = f := by
-  rw [slashForm_slashForm, slashForm_congr (inv_mul_cancel γ) _ (one_mem _), slashForm_one]
-
 theorem slashForm_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) {f : ModularForm (Γ M H) k}
     (hf : f ≠ 0) : slashForm γ hγ f ≠ 0 := by
   intro h
@@ -357,17 +332,6 @@ theorem IsImg.add {x₁ y₁ x₂ y₂ : LaurentSeries ℚ} (h₁ : IsImg H γ h
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul, div_add_div _ _ hg₁0 hg₂0]
   · rw [slashForm_add, ModularForm.coe_add, qC_add, slashForm_mul_apply, slashForm_mul_apply,
       slashForm_mul_apply, qC_mul, qC_mul, qC_mul, map_add, ← hy₁, ← hy₂]
-    ring
-
-theorem IsImg.neg {x y : LaurentSeries ℚ} (h : IsImg H γ hγ x y) : IsImg H γ hγ (-x) (-y) := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl, hy⟩ := h
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos one_mem_strictPeriods f).symm
-  · rw [intSeriesC_neg', neg_div]
-  · have hneg : ⇑(slashForm γ hγ (-f)) = -⇑(slashForm γ hγ f) := by
-      simp only [coe_slashForm, ModularForm.coe_neg, SlashAction.neg_slash]
-    rw [hneg, qC_neg, map_neg, ← hy]
     ring
 
 theorem isIntegralQExp_one' :
@@ -493,8 +457,6 @@ def σHom : xHFunctionField M H →+* xHFunctionField M H where
   map_add' x y := Subtype.ext
     ((isImg_σfun γ hγ hW (x + y)).unique ((isImg_σfun γ hγ hW x).add (isImg_σfun γ hγ hW y)))
 
-theorem σHom_apply (x : xHFunctionField M H) : σHom γ hγ hW x = σfun γ hγ hW x := rfl
-
 theorem isImg_σHom (x : xHFunctionField M H) : IsImg H γ hγ (x : LaurentSeries ℚ) (σHom γ hγ hW x) :=
   isImg_σfun γ hγ hW x
 
@@ -522,8 +484,6 @@ def σAlgEquiv : xHFunctionField M H ≃ₐ[ℚ] xHFunctionField M H :=
     have := RingHom.ext_rat ((σHom γ hγ hW).comp (algebraMap ℚ (xHFunctionField M H)))
       (algebraMap ℚ (xHFunctionField M H))
     exact congrFun (congrArg DFunLike.coe this) c
-
-theorem σAlgEquiv_apply (x : xHFunctionField M H) : σAlgEquiv γ hγ hW x = σHom γ hγ hW x := rfl
 
 end Sigma
 

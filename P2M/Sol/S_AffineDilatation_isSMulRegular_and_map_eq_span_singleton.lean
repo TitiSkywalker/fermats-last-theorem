@@ -25,14 +25,6 @@ theorem isSMulRegular (I : Ideal A) (a : A) : IsSMulRegular (Ring I a) a := by
     simpa [Algebra.smul_def] using this
   exact (IsLocalization.Away.algebraMap_isUnit a).mul_left_cancel h
 
-theorem algebraMap_mem_nonZeroDivisors (I : Ideal A) (a : A) :
-    algebraMap A (Ring I a) a ∈ (Ring I a)⁰ := by
-  rw [mem_nonZeroDivisors_iff_right]
-  intro x hx
-  refine isSMulRegular I a (?_ : a • x = a • (0 : Ring I a))
-  rw [Algebra.smul_def, Algebra.smul_def, mul_zero, mul_comm]
-  exact hx
-
 theorem map_eq_span (I : Ideal A) (a : A) (ha : a ∈ I) :
     I.map (algebraMap A (Ring I a)) = Ideal.span {algebraMap A (Ring I a) a} := by
   apply le_antisymm

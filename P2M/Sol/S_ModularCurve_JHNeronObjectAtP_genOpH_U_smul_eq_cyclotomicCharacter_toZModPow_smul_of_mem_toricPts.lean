@@ -73,35 +73,6 @@ theorem nodeShift_fst_snd (O : JHNeronObjectAtP p M H hpM A hA Λ)
   · rw [hnode (σN t), hσN]
   · rw [hσN, ← hnode t]
 
-theorem tate_of_levelwise (O : JHNeronObjectAtP p M H hpM A hA Λ) (S : Set ℕ) (g : CohCarrier.Gen M S)
-    (ℓ : ℕ) [Fact ℓ.Prime]
-    (Tt : Submodule ℤ_[ℓ] (TateModule ℓ (JH M H)))
-    (hTt : ∀ x : TateModule ℓ (JH M H), x ∈ Tt ↔ ∀ n : ℕ, TateModule.proj ℓ (JH M H) n x ∈ O.toricPts (ℓ ^ n))
-    (φ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (hlev : ∀ (n : ℕ) (y : JH M H), y ∈ O.toricPts (ℓ ^ n) →
-      φ • y ∈ O.toricPts (ℓ ^ n) ∧ genOpH M H S g (φ • y) = (p : ℤ) • y ∧ φ • (genOpH M H S g y) = (p : ℤ) • y) :
-    ∀ x ∈ Tt,
-      JH.tateGaloisRep M H ℓ φ x ∈ Tt ∧
-      tateGenOpH M H S ℓ g (JH.tateGaloisRep M H ℓ φ x) = (p : ℤ_[ℓ]) • x ∧
-      JH.tateGaloisRep M H ℓ φ (tateGenOpH M H S ℓ g x) = (p : ℤ_[ℓ]) • x := by
-  intro x hx
-  rw [hTt] at hx
-  have hp : ∀ n : ℕ, (((p : ℤ_[ℓ]) • x : TateModule ℓ (JH M H)) : ℕ → JH M H) n = (p : ℤ) • (x : ℕ → JH M H) n := by
-    intro n
-    rw [TateModule.smul_apply]
-    refine TateModule.natCast_smul_eq_of_zmod_eq (TateModule.torsion x n) ?_
-    rw [← TateModule.toZModPow_eq_appr, map_natCast]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [hTt]
-    intro n
-    exact (hlev n _ (hx n)).1
-  · refine Subtype.ext (funext fun n => ?_)
-    rw [hp n]
-    exact (hlev n _ (hx n)).2.1
-  · refine Subtype.ext (funext fun n => ?_)
-    rw [hp n]
-    exact (hlev n _ (hx n)).2.2
-
 omit [Fact p.Prime] [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] in
 theorem ext_unique_aux {X : Scheme.{0}} {f : X ⟶ base p} [IsSeparated f]
     (P Q : SchemeHomOver Λ.σA f) (h : barPt A ≫ P.1 = barPt A ≫ Q.1) : P = Q := by
@@ -427,30 +398,6 @@ private theorem _root_.ATPSkel.hasEnoughRootsOfUnity_algebraicClosure (n : ℕ) 
   exact ⟨ζ, (Polynomial.isRoot_cyclotomic_iff).mp hζ⟩
 
 p2m_export "ATPSkel" "hasEnoughRootsOfUnity_algebraicClosure"
-
-theorem tate_of_levelwise' (O : JHNeronObjectAtP p M H hpM A hA Λ) (S : Set ℕ) (g : CohCarrier.Gen M S)
-    (Tt : Submodule ℤ_[p] (TateModule p (JH M H)))
-    (hTt : ∀ x : TateModule p (JH M H), x ∈ Tt ↔ ∀ n : ℕ, TateModule.proj p (JH M H) n x ∈ O.toricPts (p ^ n))
-    (φ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (a : ℤ_[p])
-    (hlev : ∀ (n : ℕ) (y : JH M H), y ∈ O.toricPts (p ^ n) →
-      φ • y ∈ O.toricPts (p ^ n) ∧ genOpH M H S g (φ • y) = ((a.appr n : ℕ) : ℤ) • y ∧
-        φ • (genOpH M H S g y) = ((a.appr n : ℕ) : ℤ) • y) :
-    ∀ x ∈ Tt,
-      JH.tateGaloisRep M H p φ x ∈ Tt ∧
-      tateGenOpH M H S p g (JH.tateGaloisRep M H p φ x) = a • x ∧
-      JH.tateGaloisRep M H p φ (tateGenOpH M H S p g x) = a • x := by
-  intro x hx
-  rw [hTt] at hx
-  refine ⟨?_, ?_, ?_⟩
-  · rw [hTt]
-    intro n
-    exact (hlev n _ (hx n)).1
-  · refine Subtype.ext (funext fun n => ?_)
-    rw [TateModule.smul_apply]
-    exact (hlev n _ (hx n)).2.1
-  · refine Subtype.ext (funext fun n => ?_)
-    rw [TateModule.smul_apply]
-    exact (hlev n _ (hx n)).2.2
 
 end ATPSkel
 

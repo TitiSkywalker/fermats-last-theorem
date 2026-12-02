@@ -103,9 +103,6 @@ theorem isSeparable_of_mem (q : ℕ) [Fact q.Prime] (hpm : ∀ u : (ZMod q)ˣ, u
 theorem units_zmod_two (u : (ZMod 2)ˣ) : u = 1 ∨ u = -1 := by
   revert u; decide
 
-theorem units_zmod_three (u : (ZMod 3)ˣ) : u = 1 ∨ u = -1 := by
-  revert u; decide
-
 end IGSEP23
 
 end

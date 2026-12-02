@@ -39,9 +39,6 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f �
     zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
-theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 end Place
 end AlgebraicCurve
 
@@ -78,9 +75,6 @@ theorem lSpace_eq_bot_of_degree_neg_port [IsCurveOver K F]
   have hdegPD : 0 ≤ Divisor.degree (P + D) := Divisor.degree_nonneg_of_nonneg heff
   rw [map_add, hPdeg, zero_add] at hdegPD
   exact absurd hdegPD (not_le.mpr hD)
-theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
-    ell D = 0 := by
-  rw [ell, lSpace_eq_bot_of_degree_neg_port hD, finrank_bot]
 end AlgebraicCurve
 
 open _root_.AlgebraicCurve _root_.P2MW.S_AlgebraicCurve_lSpace_eq_bot_of_degree_neg.AlgebraicCurve in

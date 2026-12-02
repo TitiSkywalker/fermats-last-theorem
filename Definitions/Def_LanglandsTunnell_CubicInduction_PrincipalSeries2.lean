@@ -85,10 +85,6 @@ theorem halfModulus2_ne_zero (a : Fin 2 → (v.adicCompletion ℚ)ˣ) : halfModu
   exact_mod_cast (Real.sqrt_pos.mpr (div_pos (norm_pos_iff.mpr (a 0).ne_zero)
     (norm_pos_iff.mpr (a 1).ne_zero))).ne'
 
-theorem halfModulus2_eq_pos_real (a : Fin 2 → (v.adicCompletion ℚ)ˣ) :
-    ∃ r : ℝ, 0 < r ∧ halfModulus2 v a = (r : ℂ) :=
-  ⟨_, Real.sqrt_pos.mpr (div_pos (norm_pos_iff.mpr (a 0).ne_zero) (norm_pos_iff.mpr (a 1).ne_zero)), rfl⟩
-
 private theorem toAdd_unzero_exp (n : ℤ) (h : (WithZero.exp n : WithZero (Multiplicative ℤ)) ≠ 0) :
     Multiplicative.toAdd (WithZero.unzero h) = n :=
   rfl
@@ -108,10 +104,6 @@ theorem halfModulus2_sq_uniformizerUnit :
 
 def torusChar2 (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (a : Fin 2 → (v.adicCompletion ℚ)ˣ) : ℂ :=
   ∏ i : Fin 2, ((χ i (a i) : ℂˣ) : ℂ)
-
-theorem torusChar2_mul (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (a b : Fin 2 → (v.adicCompletion ℚ)ˣ) :
-    torusChar2 v χ (a * b) = torusChar2 v χ a * torusChar2 v χ b := by
-  simp only [torusChar2, Pi.mul_apply, map_mul, Units.val_mul, Finset.prod_mul_distrib]
 
 @[simp] theorem torusChar2_one (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) : torusChar2 v χ 1 = 1 := by
   simp [torusChar2]
@@ -375,13 +367,6 @@ theorem cellSection2_antidiagonal2_ne_zero (χ : Fin 2 → ((v.adicCompletion �
     Real.sqrt_one, Complex.ofReal_one, mul_one]
   exact mul_ne_zero (Units.ne_zero _) (Units.ne_zero _)
 
-theorem principalSeries2_ne_bot (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (hχ : ∀ i, IsLocallyConstant (χ i)) :
-    principalSeries2 v χ ≠ ⊥ := by
-  intro hbot
-  have hmem := cellSection2_mem_principalSeries2 v χ hχ
-  rw [hbot, Submodule.mem_bot] at hmem
-  exact cellSection2_antidiagonal2_ne_zero v χ (by simp [hmem])
-
 end Witness2
 
 section UnipotentLine
@@ -404,16 +389,6 @@ def unipotentHom2 : Multiplicative (v.adicCompletion ℚ) →* LocalGL2 v where
 
 @[simp] theorem unipotentHom2_ofAdd (x : v.adicCompletion ℚ) :
     unipotentHom2 v (Multiplicative.ofAdd x) = upperUnipotent2 v x :=
-  rfl
-
-def unipotentRep2 (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) :
-    Representation ℂ (Multiplicative (v.adicCompletion ℚ)) ↥(principalSeries2 v χ) :=
-  (principalSeries2Rep (v := v) χ).comp (unipotentHom2 v)
-
-theorem unipotentRep2_ofAdd_apply_coe (χ : Fin 2 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (x : v.adicCompletion ℚ)
-    (f : ↥(principalSeries2 v χ)) (g : LocalGL2 v) :
-    (unipotentRep2 v χ (Multiplicative.ofAdd x) f : LocalGL2 v → ℂ) g
-      = (f : LocalGL2 v → ℂ) (g * upperUnipotent2 v x) :=
   rfl
 
 end UnipotentLine

@@ -21,11 +21,6 @@ section Normalizer
 abbrev ΓGL (Γ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ) :=
   ((Γ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
-theorem one_mem_strictPeriods_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
-    (1 : ℝ) ∈ (ΓGL (CohCarrier.GammaH M H)).strictPeriods := by
-  rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (translation_mem_GammaH M H)]
-  exact AddSubgroup.mem_zmultiples _
-
 variable {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ}
 
 def conjMat (Q p x y z w c : ℤ) (δ : Matrix (Fin 2) (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
@@ -969,8 +964,6 @@ def wAlg : LBC (CohCarrier.GammaH M H) →ₐ[Qb] LBC (CohCarrier.GammaH M H) wh
   map_zero' := by rw [← map_zero (algebraMap Qb (LBC (CohCarrier.GammaH M H))), wfun_algebraMap]
   map_add' := wfun_add D
   commutes' := wfun_algebraMap D
-
-theorem wAlg_apply (x : LBC (CohCarrier.GammaH M H)) : wAlg D ι x = wfun D ι x := rfl
 
 theorem wAlg_adj_comp : (wAlg D.adj ι).comp (wAlg D ι) =
     AlgHom.id Qb (LBC (CohCarrier.GammaH M H)) := by

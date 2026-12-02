@@ -42,10 +42,6 @@ noncomputable def germLin (U : C.Opens) (hU : genericPoint C ∈ U) :
       congr 1
       exact germ_appLE c U hU _ }
 
-theorem germLin_apply (U : C.Opens) (hU : genericPoint C ∈ U) (s : Γ(C, U)) :
-    letI := algebraOfHom c U; letI := (baseToFunctionField c).toAlgebra
-    germLin c U hU s = (C.presheaf.germ U (genericPoint C) hU).hom s := rfl
-
 theorem germLin_injective (U : C.Opens) (hU : genericPoint C ∈ U) :
     letI := algebraOfHom c U; letI := (baseToFunctionField c).toAlgebra
     Function.Injective (germLin c U hU) :=

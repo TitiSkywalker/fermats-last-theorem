@@ -125,20 +125,6 @@ theorem isCuspidalFn_add {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφc : Continuo
   simp only [Pi.add_apply]
   rw [integral_add (integrable_slice_cond hφc g) (integrable_slice_cond hψc g), h1, h2, add_zero]
 
-theorem isCuspidalFn_smul {φ : AdelicGL2 (𝓞 F) F → ℂ} (a : ℂ)
-    (hφ : @IsCuspidalFn _ (adeleBorel (𝓞 F) F) _ _
-      (@ProbabilityTheory.cond _ (adeleBorel (𝓞 F) F) (adelicAddHaar (𝓞 F) F) (adelicBox F))
-      unipotentGL2 φ) :
-    @IsCuspidalFn _ (adeleBorel (𝓞 F) F) _ _
-      (@ProbabilityTheory.cond _ (adeleBorel (𝓞 F) F) (adelicAddHaar (𝓞 F) F) (adelicBox F))
-      unipotentGL2 (a • φ) := by
-  letI : MeasurableSpace (AdeleRing (𝓞 F) F) := adeleBorel (𝓞 F) F
-  intro g
-  have h1 := hφ g
-  unfold constantTerm constantTermIntegrand at h1 ⊢
-  simp only [Pi.smul_apply, smul_eq_mul]
-  rw [integral_const_mul, h1, mul_zero]
-
 theorem isKfSmooth_add {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsKfSmooth F φ) (hψ : IsKfSmooth F ψ) :
     IsKfSmooth F (φ + ψ) := by
   rw [isKfSmooth_iff, isSmoothVector_iff_exists_isOpen_subgroup] at hφ hψ ⊢
@@ -154,17 +140,6 @@ theorem isKfSmooth_add {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsKfSmooth 
     simp only [Subgroup.smul_def, RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk,
       Pi.add_apply] at h1 h2 ⊢
     rw [h1 y, h2 y]
-
-theorem isKfSmooth_smul {φ : AdelicGL2 (𝓞 F) F → ℂ} (a : ℂ) (hφ : IsKfSmooth F φ) :
-    IsKfSmooth F (a • φ) := by
-  rw [isKfSmooth_iff, isSmoothVector_iff_exists_isOpen_subgroup] at hφ ⊢
-  obtain ⟨V₁, hV₁o, hV₁⟩ := hφ
-  refine ⟨V₁, hV₁o, fun u hu => ?_⟩
-  have h1 := fun y => congrArg (fun f => RightTranslationFn.toFun f y) (hV₁ u hu)
-  refine RightTranslationFn.ext fun y => ?_
-  simp only [Subgroup.smul_def, RightTranslationFn.toFun_smul, RightTranslationFn.toFun_mk,
-    Pi.smul_apply] at h1 ⊢
-  rw [h1 y]
 
 variable (D : Set (AdelicGL2 (𝓞 F) F)) (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
   (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F)
@@ -187,24 +162,6 @@ theorem isSmoothCuspAutomorphicFnAt_add (ξ : (pp D U gen).Z →* ℂˣ)
   refine ⟨⟨(AutomorphicForm.lsXiMemberAt_iff (𝓞 F) F _ _ ξ _ (φ + ψ)).mpr ⟨hLs, hL2⟩, ?_⟩, ?_⟩
   · exact isCuspidalFn_add hφc hψc hφ.1.2 hψ.1.2
   · exact isKfSmooth_add hφ.2 hψ.2
-
-theorem isSmoothCuspAutomorphicFnAt_smul (ξ : (pp D U gen).Z →* ℂˣ)
-    {φ : AdelicGL2 (𝓞 F) F → ℂ} (a : ℂ)
-    (hφ : IsSmoothCuspAutomorphicFnAt F (pp D U gen) ξ φ) :
-    IsSmoothCuspAutomorphicFnAt F (pp D U gen) ξ (a • φ) := by
-  letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := glBorel (Fin 2) (𝓞 F) F
-  have hφm := (AutomorphicForm.lsXiMemberAt_iff (𝓞 F) F _ _ ξ _ φ).mp hφ.1.1
-  have hLs : IsLsXiFunction (𝓞 F) F (pp D U gen).Z ξ (a • φ) := by
-    refine ⟨fun γ g => ?_, fun z g => ?_⟩
-    · simp only [Pi.smul_apply, hφm.1.left_invariant γ g]
-    · simp only [Pi.smul_apply, smul_eq_mul, hφm.1.central_transform z g]
-      ring
-  have hL2 : MemLp (a • φ) 2 ((adelicGLHaar (Fin 2) (𝓞 F) F).restrict D) := by
-    have := hφm.2.const_mul a
-    exact this
-  refine ⟨⟨(AutomorphicForm.lsXiMemberAt_iff (𝓞 F) F _ _ ξ _ (a • φ)).mpr ⟨hLs, hL2⟩, ?_⟩, ?_⟩
-  · exact isCuspidalFn_smul a hφ.1.2
-  · exact isKfSmooth_smul a hφ.2
 
 end SmoothCuspSpan
 

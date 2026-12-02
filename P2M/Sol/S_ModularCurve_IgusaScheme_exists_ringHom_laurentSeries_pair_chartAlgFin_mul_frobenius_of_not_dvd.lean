@@ -71,8 +71,6 @@ def jt (κ : Type) [Field κ] (M : ℕ) [NeZero M] : LC κ M := ⟨jqModC κ, jq
 
 @[scoped simp] theorem coe_jt (κ : Type) [Field κ] (M : ℕ) [NeZero M] : (jt κ M : LaurentSeries κ) = jqModC κ := rfl
 
-theorem not_dvd_one' (hp : Fact p.Prime) : ¬ p ∣ 1 := fun h => hp.out.ne_one (Nat.dvd_one.mp h)
-
 theorem coe_ratHom (M : ℕ) [NeZero M] (φ : ℚ →+* FF M) (r : ℚ) :
     ((φ r : FF M) : LaurentSeries ℚ) = algebraMap ℚ (LaurentSeries ℚ) r := by
   have h : ((modularFunctionFieldFull M).toSubalgebra.val.toRingHom.comp φ) =
@@ -102,9 +100,6 @@ theorem incl_apply (f : FF N) :
 
 theorem coe_incl (f : FF N) : ((incl N p f : FF (N * p)) : LaurentSeries ℚ) = f := by
   rw [incl_apply]
-
-theorem incl_injective : Function.Injective (incl N p) := fun f g h =>
-  Subtype.ext (by simpa only [incl_apply, Subtype.mk.injEq] using h)
 
 theorem incl_jFull : incl N p (jFull N) = jFull (N * p) := by
   rw [incl_apply]; rfl
@@ -142,9 +137,6 @@ theorem coe_coe_ι (b : ↥(chartAlgFin N p)) :
 theorem ι_jChartFin : ι N p (jChartFin N p) = jChartFin (N * p) p := by
   apply Subtype.ext
   rw [coe_ι, coe_jChartFin, incl_jFull, coe_jChartFin]
-
-theorem ι_injective : Function.Injective (ι N p) := fun a b h =>
-  Subtype.ext (incl_injective N p (by rw [← coe_ι, ← coe_ι, h]))
 
 def jd (d : ℕ) [NeZero d] (hd : d ∣ N) : FF N := ⟨qExpand ℚ d jq, jqd_mem_full N hd⟩
 
@@ -426,26 +418,6 @@ theorem r_zero_wj : C.r 0 (C.w (jChartFin (N * p) p)) = jt C.κ N ^ p := by
 theorem r_one_wj : C.r 1 (C.w (jChartFin (N * p) p)) = jt C.κ N := by
   rw [C.r_one_eq, C.w_w, r_zero_j]
 
-theorem isIntegral_adjoin_of_eval₂ {L : Type} [Field L] [Algebra C.κ L] (s t x : L)
-    (ht : t ∈ Algebra.adjoin C.κ ({s} : Set L)) (P : Polynomial (Polynomial C.κ)) (hP : P.Monic)
-    (h : P.eval₂ (Polynomial.aeval t : C.κ[X] →ₐ[C.κ] L).toRingHom x = 0) :
-    IsIntegral (Algebra.adjoin C.κ ({s} : Set L)) x := by
-  let θ : C.κ[X] →+* ↥(Algebra.adjoin C.κ ({s} : Set L)) :=
-    (Polynomial.aeval (⟨t, ht⟩ : ↥(Algebra.adjoin C.κ ({s} : Set L)))).toRingHom
-  refine ⟨P.map θ, hP.map θ, ?_⟩
-  rw [Polynomial.eval₂_map]
-  have hcomp : (algebraMap ↥(Algebra.adjoin C.κ ({s} : Set L)) L).comp θ =
-      (Polynomial.aeval t : C.κ[X] →ₐ[C.κ] L).toRingHom := by
-    refine Polynomial.ringHom_ext (fun c => ?_) ?_
-    · show ((Polynomial.aeval (⟨t, ht⟩ : ↥(Algebra.adjoin C.κ ({s} : Set L))) (Polynomial.C c) :
-          ↥(Algebra.adjoin C.κ ({s} : Set L))) : L) = (Polynomial.aeval t : C.κ[X] →ₐ[C.κ] L) (Polynomial.C c)
-      rw [Polynomial.aeval_C, Polynomial.aeval_C, Subalgebra.coe_algebraMap]
-    · show ((Polynomial.aeval (⟨t, ht⟩ : ↥(Algebra.adjoin C.κ ({s} : Set L))) (Polynomial.X) :
-          ↥(Algebra.adjoin C.κ ({s} : Set L))) : L) = (Polynomial.aeval t : C.κ[X] →ₐ[C.κ] L) Polynomial.X
-      rw [Polynomial.aeval_X, Polynomial.aeval_X]
-  rw [hcomp]
-  exact h
-
 theorem r_comp_evJ (i : Fin 2) :
     (C.r i).comp (evJ p (N * p)) =
       (Polynomial.aeval (C.r i (jChartFin (N * p) p)) : C.κ[X] →ₐ[C.κ] LC C.κ N).toRingHom.comp
@@ -455,23 +427,6 @@ theorem r_comp_evJ (i : Fin 2) :
       Polynomial.coe_mapRingHom, Polynomial.map_C, Polynomial.aeval_C]
     rw [C.r_algebraMap]
   · simp
-
-theorem r_j_mem_adjoin (i : Fin 2) :
-    C.r i (jChartFin (N * p) p) ∈ Algebra.adjoin C.κ ({jt C.κ N} : Set (LC C.κ N)) := by
-  have hi : i = 0 ∨ i = 1 := by fin_cases i <;> simp
-  rcases hi with rfl | rfl
-  · rw [r_zero_j]
-    exact Algebra.self_mem_adjoin_singleton _ _
-  · rw [r_one_j]
-    exact pow_mem (Algebra.self_mem_adjoin_singleton _ _) p
-
-theorem r_mem_chartRing (i : Fin 2) (b : ↥(chartAlgFin (N * p) p)) :
-    C.r i b ∈ CurveModel.chartRing C.κ ({jt C.κ N} : Set (LC C.κ N)) := by
-  rw [CurveModel.mem_chartRing_iff]
-  obtain ⟨P, hPmonic, hProot⟩ := exists_bivariate p (N * p) b
-  refine C.isIntegral_adjoin_of_eval₂ (jt C.κ N) (C.r i (jChartFin (N * p) p)) (C.r i b) (C.r_j_mem_adjoin i)
-    (P.map (Polynomial.mapRingHom (algebraMap ℤp C.κ))) (hPmonic.map _) ?_
-  rw [Polynomial.eval₂_map, ← r_comp_evJ, ← Polynomial.hom_eval₂, hProot, map_zero]
 
 section Fibre
 
@@ -546,15 +501,6 @@ theorem Φ_fB (i : Fin 2) (Q : C.κ[X]) :
   show C.Φ i (Polynomial.aeval _ Q) = _
   rw [← Polynomial.aeval_algHom_apply, Φ_one_tmul]
 
-theorem Φ_mem_chartRing (i : Fin 2) (z : C.B (N * p)) :
-    C.Φ i z ∈ CurveModel.chartRing C.κ ({jt C.κ N} : Set (LC C.κ N)) := by
-  induction z using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact zero_mem _
-  | tmul x b =>
-    rw [Φ_tmul]
-    exact mul_mem (Subalgebra.algebraMap_mem _ x) (C.r_mem_chartRing i b)
-  | add x y hx hy => rw [map_add]; exact add_mem hx hy
-
 theorem transcendental_r_j (i : Fin 2) : Transcendental C.κ (C.r i (jChartFin (N * p) p)) := by
   have key : ∀ e : ℕ, 0 < e → Transcendental C.κ (jt C.κ N ^ e) := by
     intro e he
@@ -576,42 +522,6 @@ theorem transcendental_r_j (i : Fin 2) : Transcendental C.κ (C.r i (jChartFin (
   · rw [r_one_j]
     exact key p (Fact.out : p.Prime).pos
 
-theorem comap_ker_Φ (i : Fin 2) : (RingHom.ker (C.Φ i)).comap (C.fB (N * p)) = ⊥ := by
-  refine (Submodule.eq_bot_iff _).mpr fun Q hQ => ?_
-  rw [Ideal.mem_comap, RingHom.mem_ker, Φ_fB] at hQ
-  exact (transcendental_iff.mp (C.transcendental_r_j i)) Q hQ
-
-theorem ker_Φ_mem_minimalPrimes (i : Fin 2) : RingHom.ker (C.Φ i) ∈ minimalPrimes (C.B (N * p)) := by
-  haveI hprime : (RingHom.ker (C.Φ i)).IsPrime := RingHom.ker_isPrime _
-  refine ⟨⟨hprime, bot_le⟩, ?_⟩
-  rintro q ⟨hq, -⟩ hle
-  by_contra hnot
-  obtain ⟨x, hxK, hxq⟩ := SetLike.not_le_iff_exists.mp hnot
-  obtain ⟨P, hPmonic, hProot⟩ := C.isIntegralElem_B (N * p) x
-  haveI := hq
-  have hlt := Ideal.comap_lt_comap_of_root_mem_sdiff (f := C.fB (N * p)) hle ⟨hxK, hxq⟩
-    (p := P) ?_ (by rw [hProot]; exact q.zero_mem)
-  · rw [comap_ker_Φ] at hlt
-    exact not_lt_bot hlt
-  · haveI : Nontrivial (C.κ[X] ⧸ Ideal.comap (C.fB (N * p)) q) :=
-      Ideal.Quotient.nontrivial_iff.mpr (Ideal.comap_ne_top _ hq.ne_top)
-    exact (hPmonic.map _).ne_zero
-
-abbrev mapw : C.B (N * p) →ₐ[C.κ] C.B (N * p) := Algebra.TensorProduct.map (AlgHom.id C.κ C.κ) (C.w : _ →ₐ[ℤp] _)
-
-theorem Φ_one_eq_Φ_zero_mapw (z : C.B (N * p)) : C.Φ 1 z = C.Φ 0 (C.mapw z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul x b =>
-    rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgEquiv.coe_algHom, Φ_tmul, Φ_tmul, r_one_eq]
-  | add x y hx hy => simp only [map_add, hx, hy]
-
-theorem mapw_mapw (z : C.B (N * p)) : C.mapw (C.mapw z) = z := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul x b => rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul]; simp [C.w_w]
-  | add x y hx hy => simp only [map_add, hx, hy]
-
 abbrev mapι : C.B N →ₐ[C.κ] C.B (N * p) := Algebra.TensorProduct.map (AlgHom.id C.κ C.κ) (ι N p)
 
 def ψ : C.B N →ₐ[C.κ] LC C.κ N := (C.Φ 0).comp (C.mapι)
@@ -628,9 +538,6 @@ theorem ψ_one_j : C.ψ (1 ⊗ₜ[ℤp] jChartFin N p) = jt C.κ N := by
 theorem ψ_fB (Q : C.κ[X]) : C.ψ (C.fB N Q) = Polynomial.aeval (jt C.κ N) Q := by
   show C.ψ (Polynomial.aeval _ Q) = _
   rw [← Polynomial.aeval_algHom_apply, ψ_one_j]
-
-theorem ψ_mem_chartRing (z : C.B N) : C.ψ z ∈ CurveModel.chartRing C.κ ({jt C.κ N} : Set (LC C.κ N)) :=
-  C.Φ_mem_chartRing 0 _
 
 theorem exists_eFin : ∃ eFin : C.B N ≃ₐ[C.κ] ↥(CurveModel.chartRing C.κ ({jt C.κ N} : Set (LC C.κ N))),
     ((eFin ((1 : C.κ) ⊗ₜ[ℤp] jChartFin N p) : ↥(CurveModel.chartRing C.κ ({jt C.κ N} : Set (LC C.κ N)))) :
@@ -654,56 +561,6 @@ theorem ψ_injective : Function.Injective C.ψ := by
     have := C.transcendental_r_j 0
     rwa [r_zero_j] at this
   exact (transcendental_iff.mp ht) Q hQ
-
-theorem jtd_mem_range (d : ℕ) [NeZero d] (hd : d ∣ N) (hmem : qExpand C.κ d (jqModC C.κ) ∈ modularFunctionFieldFullC C.κ N) :
-    (⟨qExpand C.κ d (jqModC C.κ), hmem⟩ : LC C.κ N) ∈ Set.range C.ψ := by
-  refine ⟨(1 : C.κ) ⊗ₜ[ℤp] jdO N p d hd, Subtype.ext ?_⟩
-  rw [ψ_tmul, map_one, one_mul, coe_r_zero_jd]
-
-theorem adjoin_range_ψ_eq_top : IntermediateField.adjoin C.κ (Set.range C.ψ) = ⊤ := by
-  rw [eq_top_iff]
-  rintro ⟨x, hx⟩ -
-  set E := IntermediateField.adjoin C.κ (Set.range C.ψ)
-  have hx' : x ∈ Subfield.closure (Set.range (algebraMap C.κ (LaurentSeries C.κ)) ∪ divisorExpansionsC C.κ N) := hx
-
-  suffices H : ∀ (y : LaurentSeries C.κ), y ∈ Subfield.closure
-      (Set.range (algebraMap C.κ (LaurentSeries C.κ)) ∪ divisorExpansionsC C.κ N) →
-      ∀ (hy : y ∈ modularFunctionFieldFullC C.κ N), (⟨y, hy⟩ : LC C.κ N) ∈ E from H x hx' hx
-  intro y hy
-  induction hy using Subfield.closure_induction with
-  | mem z hz =>
-    intro hz'
-    rcases hz with ⟨c, rfl⟩ | ⟨d, hne, hdN, rfl⟩
-    · have : (⟨algebraMap C.κ (LaurentSeries C.κ) c, hz'⟩ : LC C.κ N) = algebraMap C.κ (LC C.κ N) c :=
-        Subtype.ext (show algebraMap C.κ (LaurentSeries C.κ) c =
-          ((algebraMap C.κ (LC C.κ N) c : LC C.κ N) : LaurentSeries C.κ) from rfl)
-      rw [this]
-      exact E.algebraMap_mem c
-    · haveI := hne
-      exact IntermediateField.subset_adjoin C.κ _ (C.jtd_mem_range d hdN hz')
-  | one => intro h1; rw [show (⟨1, h1⟩ : LC C.κ N) = 1 from rfl]; exact one_mem E
-  | add a b ha hb iha ihb =>
-    intro hab
-    have ha' : a ∈ modularFunctionFieldFullC C.κ N := ha
-    have hb' : b ∈ modularFunctionFieldFullC C.κ N := hb
-    have : (⟨a + b, hab⟩ : LC C.κ N) = ⟨a, ha'⟩ + ⟨b, hb'⟩ := rfl
-    rw [this]; exact add_mem (iha ha') (ihb hb')
-  | neg a ha iha =>
-    intro hna
-    have ha' : a ∈ modularFunctionFieldFullC C.κ N := ha
-    have : (⟨-a, hna⟩ : LC C.κ N) = -⟨a, ha'⟩ := rfl
-    rw [this]; exact neg_mem (iha ha')
-  | inv a ha iha =>
-    intro hia
-    have ha' : a ∈ modularFunctionFieldFullC C.κ N := ha
-    have : (⟨a⁻¹, hia⟩ : LC C.κ N) = (⟨a, ha'⟩ : LC C.κ N)⁻¹ := rfl
-    rw [this]; exact inv_mem (iha ha')
-  | mul a b ha hb iha ihb =>
-    intro hab
-    have ha' : a ∈ modularFunctionFieldFullC C.κ N := ha
-    have hb' : b ∈ modularFunctionFieldFullC C.κ N := hb
-    have : (⟨a * b, hab⟩ : LC C.κ N) = ⟨a, ha'⟩ * ⟨b, hb'⟩ := rfl
-    rw [this]; exact mul_mem (iha ha') (ihb hb')
 
 end Ctx
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_exists_ringHom_laurentSeries_pair_chartAlgFin_mul_frobenius_of_not_dvd.IgusaFrobReading.Ctx"

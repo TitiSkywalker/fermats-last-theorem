@@ -60,29 +60,6 @@ theorem exists_natCast_of_pow_eq {K : Type*} [Field K] [CharP K q] (a : K) (ha :
   show ((z.val : ℕ) : K) = (z.cast : K)
   rw [ZMod.cast_eq_val]
 
-theorem frobenius_frobenius (x : CerednikDrinfeld.Zp2 q) :
-    frobenius (frobenius x) = x := by
-  classical
-  haveI := Fintype.ofFinite (GaloisField q 2)
-  ext n
-  rw [coeff_frobenius_charP, coeff_frobenius_charP, ← pow_mul]
-  have hc : Fintype.card (GaloisField q 2) = q ^ 2 := by
-    rw [← Nat.card_eq_fintype_card]; exact GaloisField.card q 2 two_ne_zero
-  have := FiniteField.pow_card (x.coeff n)
-  rwa [hc, pow_two] at this
-
-theorem exists_eq_natCast_add_mul_of_frobenius_eq (x : CerednikDrinfeld.Zp2 q) (hx : frobenius x = x) :
-    ∃ (m : ℕ) (c : CerednikDrinfeld.Zp2 q), x = m + (q : CerednikDrinfeld.Zp2 q) * c := by
-  have h0 : (x.coeff 0) ^ q = x.coeff 0 := by
-    have := congrArg (fun y => WittVector.coeff y 0) hx
-    simpa only [coeff_frobenius_charP] using this
-  obtain ⟨m, hm⟩ := exists_natCast_of_pow_eq q (x.coeff 0) h0
-  have hy : (x - m) ∈ Ideal.span {(q : CerednikDrinfeld.Zp2 q)} := by
-    rw [mem_span_p_iff_coeff_zero_eq_zero, ← constantCoeff_apply, map_sub, map_natCast, constantCoeff_apply,
-      ← hm, sub_self]
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hy
-  exact ⟨m, c, by rw [mul_comm, hc]; ring⟩
-
 theorem exists_pow_ne : ∃ ζ : GaloisField q 2, ζ ^ q ≠ ζ := by
   classical
   by_contra h
@@ -96,14 +73,6 @@ theorem exists_pow_ne : ∃ ζ : GaloisField q 2, ζ ^ q ≠ ζ := by
   rw [ZMod.card, ← Nat.card_eq_fintype_card, GaloisField.card q 2 two_ne_zero, pow_two] at hle
   have hq1 : 1 < q := hq.out.one_lt
   nlinarith
-
-theorem exists_isUnit_sub_frobenius :
-    ∃ z : CerednikDrinfeld.Zp2 q, IsUnit (z - frobenius z) := by
-  obtain ⟨ζ, hζ⟩ := exists_pow_ne q
-  refine ⟨teichmuller q ζ, isUnit_of_coeff_zero_ne_zero _ ?_⟩
-  rw [← constantCoeff_apply, map_sub, constantCoeff_apply, constantCoeff_apply, teichmuller_coeff_zero,
-    coeff_frobenius_charP, teichmuller_coeff_zero]
-  exact sub_ne_zero.mpr (Ne.symm hζ)
 
 end C1cKit
 
@@ -472,27 +441,6 @@ theorem coeff_pow_eq_zero_of_constantCoeff (f : MvPowerSeries σ R) (hf : consta
     exact ha
   rw [this, coeff_zero_eq_constantCoeff_apply, hf]
 
-theorem coeff_single_one_mul [DecidableEq σ] (f g : MvPowerSeries σ R) (hg : constantCoeff g = 0) (j : σ) :
-    coeff (Finsupp.single j 1) (f * g) = constantCoeff f * coeff (Finsupp.single j 1) g := by
-  classical
-  rw [coeff_mul, Finset.sum_eq_single (0, Finsupp.single j 1)]
-  · rw [coeff_zero_eq_constantCoeff_apply]
-  · rintro ⟨a, b⟩ hab hne
-    have hsum : a + b = Finsupp.single j 1 := Finset.HasAntidiagonal.mem_antidiagonal.mp hab
-    rcases eq_or_ne a 0 with ha | ha
-    · exfalso
-      apply hne
-      subst ha
-      rw [zero_add] at hsum
-      rw [hsum]
-    ·
-      have hdeg : a.degree + b.degree = 1 := by
-        rw [← map_add, hsum, Finsupp.degree_single]
-      have ha' : a.degree ≠ 0 := fun h => ha ((Finsupp.degree_eq_zero_iff a).mp h)
-      have hb : b = 0 := (Finsupp.degree_eq_zero_iff b).mp (by omega)
-      rw [hb, coeff_zero_eq_constantCoeff_apply, hg, mul_zero]
-  · simp [Finset.HasAntidiagonal.mem_antidiagonal]
-
 end Degree
 
 section Main
@@ -555,7 +503,6 @@ variable {j₀ : Zp2 q →+* k} (X₀ : SpecialFormalODModule q j₀)
 
 theorem constantCoeff_varpi (i : Fin 2) : constantCoeff (X₀.varpi i) = 0 := X₀.isLawHom_varpi.1 i
 theorem constantCoeff_act (a : Zp2 q) (i : Fin 2) : constantCoeff (X₀.act a i) = 0 := (X₀.isLawHom_act a).1 i
-theorem hasSubst_varpi : HasSubst X₀.varpi := hasSubst_of_constantCoeff_zero (constantCoeff_varpi X₀)
 theorem hasSubst_act (a : Zp2 q) : HasSubst (X₀.act a) := hasSubst_of_constantCoeff_zero (constantCoeff_act X₀ a)
 
 abbrev I₂ : Ideal (MvPowerSeries (Fin 2 ⊕ Fin 2) k) :=
@@ -648,19 +595,9 @@ theorem sub_red_mem_J (g : MvPowerSeries (Fin 2) k) : g - red q g ∈ J q k := b
   simp only [expo_zero, expo_one, Nat.lt_one_iff] at h0 h1
   rw [map_sub, coeff_red, if_pos ⟨h1, h0⟩, sub_self]
 
-theorem red_add (g g' : MvPowerSeries (Fin 2) k) : red q (g + g') = red q g + red q g' := by
-  simp only [red, cf, map_add, add_smul, Finset.sum_add_distrib]
-
-theorem red_smul (c : k) (g : MvPowerSeries (Fin 2) k) : red q (c • g) = c • red q g := by
-  simp only [red, cf, map_smul, smul_eq_mul, Finset.smul_sum, smul_smul]
-
 theorem mem_J_of_red_eq_zero (g : MvPowerSeries (Fin 2) k) (h : red q g = 0) : g ∈ J q k := by
   have := sub_red_mem_J (q := q) g
   rwa [h, sub_zero] at this
-
-theorem constantCoeff_red (g : MvPowerSeries (Fin 2) k) : constantCoeff (red q g) = constantCoeff g := by
-  have hq : 0 < q ^ 2 := pow_pos (Fact.out : q.Prime).pos 2
-  rw [← coeff_zero_eq_constantCoeff_apply, ← coeff_zero_eq_constantCoeff_apply, coeff_red, if_pos ⟨rfl, hq⟩]
 
 theorem red_eq_zero_of_cf (g : MvPowerSeries (Fin 2) k) (h : ∀ j < q ^ 2, cf g j = 0) : red q g = 0 := by
   rw [red]

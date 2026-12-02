@@ -700,14 +700,6 @@ theorem IsSupportedOn.mul {h h' : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn 
     IsSupportedOn SQ (h * h') :=
   ⟨by rw [map_mul, hh.1, hh'.1, mul_one], fun q hq => by rw [map_mul, hh.2 q hq, hh'.2 q hq, mul_one]⟩
 
-theorem IsSupportedOn.inv {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) : IsSupportedOn SQ h⁻¹ :=
-  ⟨by rw [map_inv, hh.1, inv_one], fun q hq => by rw [map_inv, hh.2 q hq, inv_one]⟩
-
-theorem IsSupportedOn.conj {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    IsSupportedOn SQ (g⁻¹ * h * g) :=
-  ⟨by rw [map_mul, map_mul, map_inv, hh.1, mul_one, inv_mul_cancel],
-    fun q hq => by rw [map_mul, map_mul, map_inv, hh.2 q hq, mul_one, inv_mul_cancel]⟩
-
 variable {SQ}
 
 variable (SQ)

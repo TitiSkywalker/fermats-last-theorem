@@ -244,9 +244,6 @@ noncomputable def wittHomSub (N : ℕ) : Submodule (WittVector p k) (TruncatedWi
     change TruncWitt.map (Bialgebra.comulAlgHom k A).toRingHom _ * _ + _ = _
     rw [map_φ, map_φ, map_φ]
 
-theorem mem_wittHomSub_iff (N : ℕ) (x : TruncatedWittVector p N A) :
-    x ∈ wittHomSub p k A N ↔ x ∈ wittHom k p N A := Iff.rfl
-
 scoped instance isArtinian_wittHomSub [IsArtinian k A] [IsNoetherian k A] [CharP A p] (N : ℕ) :
     IsArtinian (WittVector p k) (wittHomSub p k A N) :=
   haveI := (isArtinian_and_isNoetherian p k A N).1

@@ -132,9 +132,6 @@ noncomputable def nilEvalRingHom (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥
   map_zero' := by rw [show (0 : MvPowerSeries σ B) = MvPowerSeries.C 0 from (map_zero _).symm, nilEval_C, map_zero]
   map_add' φ ψ := nilEval_add n a φ ψ
 
-theorem nilEvalRingHom_apply (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
-    (φ : MvPowerSeries σ B) : nilEvalRingHom J n hJ a ha φ = MvFormalGroup.nilEval n φ a := rfl
-
 theorem nilEval_mem (J : Ideal C) (k : ℕ) (φ : MvPowerSeries σ B) (hφ : MvPowerSeries.constantCoeff φ = 0)
     (a : σ → C) (ha : ∀ j, a j ∈ J) : MvFormalGroup.nilEval k φ a ∈ J := by
   rw [← Ideal.Quotient.eq_zero_iff_mem]

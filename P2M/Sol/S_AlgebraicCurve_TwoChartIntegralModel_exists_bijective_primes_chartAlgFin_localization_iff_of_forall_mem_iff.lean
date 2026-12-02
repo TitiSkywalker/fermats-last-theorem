@@ -21,11 +21,6 @@ variable (B : Subalgebra A T) (y : Ideal ↥B) [hy : y.IsPrime]
 
 theorem one_notMem : (1 : ↥B) ∉ y := (Ideal.ne_top_iff_one y).mp hy.ne_top
 
-theorem coe_mem_L (b : ↥B) : (b : T) ∈ L B y := ⟨b, 1, one_notMem B y, by simp⟩
-
-theorem M_subset_L {f : T} (hf : f ∈ M B y) : f ∈ L B y := by
-  obtain ⟨g, h, hh, -, e⟩ := hf; exact ⟨g, h, hh, e⟩
-
 theorem zero_mem_M : (0 : T) ∈ M B y := ⟨0, 1, one_notMem B y, y.zero_mem, by simp⟩
 
 theorem coe_mem_M_iff (b : ↥B) : (b : T) ∈ M B y ↔ b ∈ y := by
@@ -35,29 +30,6 @@ theorem coe_mem_M_iff (b : ↥B) : (b : T) ∈ M B y ↔ b ∈ y := by
     have hbh : b * h ∈ y := this ▸ hg
     exact (hy.mem_or_mem hbh).resolve_right hh
   · intro hb; exact ⟨b, 1, one_notMem B y, hb, by simp⟩
-
-theorem ne_zero_of_notMem {h : ↥B} (hh : h ∉ y) : (h : T) ≠ 0 := by
-  intro h0; apply hh; rw [show h = 0 from Subtype.ext h0]; exact y.zero_mem
-
-theorem mul_mem_L {f₁ f₂ : T} (h₁ : f₁ ∈ L B y) (h₂ : f₂ ∈ L B y) : f₁ * f₂ ∈ L B y := by
-  obtain ⟨g₁, k₁, hk₁, e₁⟩ := h₁
-  obtain ⟨g₂, k₂, hk₂, e₂⟩ := h₂
-  refine ⟨g₁ * g₂, k₁ * k₂, fun hk => (hy.mem_or_mem hk).elim hk₁ hk₂, ?_⟩
-  simp only [Subalgebra.coe_mul]
-  calc f₁ * f₂ * ((k₁ : T) * k₂) = (f₁ * k₁) * (f₂ * k₂) := by ring
-    _ = g₁ * g₂ := by rw [e₁, e₂]
-
-theorem add_mem_L {f₁ f₂ : T} (h₁ : f₁ ∈ L B y) (h₂ : f₂ ∈ L B y) : f₁ + f₂ ∈ L B y := by
-  obtain ⟨g₁, k₁, hk₁, e₁⟩ := h₁
-  obtain ⟨g₂, k₂, hk₂, e₂⟩ := h₂
-  refine ⟨g₁ * k₂ + g₂ * k₁, k₁ * k₂, fun hk => (hy.mem_or_mem hk).elim hk₁ hk₂, ?_⟩
-  simp only [Subalgebra.coe_mul, Subalgebra.coe_add]
-  calc (f₁ + f₂) * ((k₁ : T) * k₂) = (f₁ * k₁) * k₂ + (f₂ * k₂) * k₁ := by ring
-    _ = g₁ * k₂ + g₂ * k₁ := by rw [e₁, e₂]
-
-theorem neg_mem_L {f : T} (h : f ∈ L B y) : -f ∈ L B y := by
-  obtain ⟨g, k, hk, e⟩ := h
-  exact ⟨-g, k, hk, by simp [← e]⟩
 
 theorem mul_mem_M {f₁ f₂ : T} (h₁ : f₁ ∈ L B y) (h₂ : f₂ ∈ M B y) : f₁ * f₂ ∈ M B y := by
   obtain ⟨g₁, k₁, hk₁, e₁⟩ := h₁
@@ -76,38 +48,6 @@ theorem add_mem_M {f₁ f₂ : T} (h₁ : f₁ ∈ M B y) (h₂ : f₂ ∈ M B y
   calc (f₁ + f₂) * ((k₁ : T) * k₂) = (f₁ * k₁) * k₂ + (f₂ * k₂) * k₁ := by ring
     _ = g₁ * k₂ + g₂ * k₁ := by rw [e₁, e₂]
 
-theorem neg_mem_M {f : T} (h : f ∈ M B y) : -f ∈ M B y := by
-  obtain ⟨g, k, hk, hg, e⟩ := h
-  exact ⟨-g, k, hk, y.neg_mem_iff.mpr hg, by simp [← e]⟩
-
-theorem sum_mem_M {ι : Type} (s : Finset ι) (f : ι → T) (hf : ∀ i ∈ s, f i ∈ M B y) :
-    ∑ i ∈ s, f i ∈ M B y := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using zero_mem_M B y
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha]
-      exact add_mem_M B y (hf a (Finset.mem_insert_self a s)) (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-theorem pow_mem_M {f : T} (hf : f ∈ M B y) {n : ℕ} (hn : n ≠ 0) : f ^ n ∈ M B y := by
-  have key : ∀ m : ℕ, f ^ (m + 1) ∈ M B y := by
-    intro m
-    induction m with
-    | zero => simpa using hf
-    | succ m ih => rw [pow_succ]; exact mul_mem_M B y (M_subset_L B y ih) hf
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  exact key m
-
-theorem inv_notMem_L_of_mem_M {f : T} (hf : f ∈ M B y) (hf0 : f ≠ 0) : f⁻¹ ∉ L B y := by
-  rintro ⟨g₂, k₂, hk₂, e₂⟩
-  obtain ⟨g₁, k₁, hk₁, hg₁, e₁⟩ := hf
-  have : (k₁ : T) * k₂ = g₁ * g₂ := by
-    calc (k₁ : T) * k₂ = (f * k₁) * (f⁻¹ * k₂) := by field_simp
-      _ = g₁ * g₂ := by rw [e₁, e₂]
-  have hB : k₁ * k₂ = g₁ * g₂ := Subtype.ext (by simpa using this)
-  have : k₁ * k₂ ∈ y := hB ▸ y.mul_mem_right _ hg₁
-  exact (hy.mem_or_mem this).elim hk₁ hk₂
-
 theorem inv_mem_L_of_notMem_M {f : T} (hf : f ∈ L B y) (hfM : f ∉ M B y) : f⁻¹ ∈ L B y := by
   obtain ⟨g, k, hk, e⟩ := hf
   have hg : g ∉ y := fun hg => hfM ⟨g, k, hk, hg, e⟩
@@ -116,19 +56,6 @@ theorem inv_mem_L_of_notMem_M {f : T} (hf : f ∈ L B y) (hfM : f ∉ M B y) : f
     rintro rfl; apply hg
     rw [show g = 0 from Subtype.ext (by simpa using e.symm)]; exact y.zero_mem
   rw [← e]; field_simp
-
-theorem mem_M_iff {f : T} : f ∈ M B y ↔ f ∈ L B y ∧ (f = 0 ∨ f⁻¹ ∉ L B y) := by
-  constructor
-  · intro hf
-    refine ⟨M_subset_L B y hf, ?_⟩
-    by_cases h0 : f = 0
-    · exact Or.inl h0
-    · exact Or.inr (inv_notMem_L_of_mem_M B y hf h0)
-  · rintro ⟨hL, h⟩
-    rcases h with h0 | hinv
-    · rw [h0]; exact zero_mem_M B y
-    · by_contra hM
-      exact hinv (inv_mem_L_of_notMem_M B y hL hM)
 
 theorem one_notMem_M : (1 : T) ∉ M B y := by
   intro h
@@ -140,21 +67,6 @@ end Basic
 section Order
 
 variable (B : Subalgebra A T)
-
-theorem L_subset_L_of_le {y₁ y₂ : Ideal ↥B} (h : y₁ ≤ y₂) : L B y₂ ⊆ L B y₁ := by
-  rintro f ⟨g, k, hk, e⟩; exact ⟨g, k, fun hk' => hk (h hk'), e⟩
-
-theorem le_of_L_subset_L {y₁ y₂ : Ideal ↥B} [y₁.IsPrime] [y₂.IsPrime] (h : L B y₂ ⊆ L B y₁) : y₁ ≤ y₂ := by
-  intro b hb
-  by_contra hb₂
-  have hinv : (b : T)⁻¹ ∈ L B y₂ := ⟨1, b, hb₂, by simp [ne_zero_of_notMem B y₂ hb₂]⟩
-  exact inv_notMem_L_of_mem_M B y₁ ((coe_mem_M_iff B y₁ b).mpr hb) (ne_zero_of_notMem B y₂ hb₂) (h hinv)
-
-theorem le_iff_L_subset_L {y₁ y₂ : Ideal ↥B} [y₁.IsPrime] [y₂.IsPrime] : y₁ ≤ y₂ ↔ L B y₂ ⊆ L B y₁ :=
-  ⟨L_subset_L_of_le B, le_of_L_subset_L B⟩
-
-theorem eq_of_L_eq {y₁ y₂ : Ideal ↥B} [y₁.IsPrime] [y₂.IsPrime] (h : L B y₁ = L B y₂) : y₁ = y₂ :=
-  le_antisymm (le_of_L_subset_L B h.symm.subset) (le_of_L_subset_L B h.subset)
 
 end Order
 
@@ -193,42 +105,11 @@ scoped instance contract_isPrime : (contract B B' y hB').IsPrime := by
       show (b : T) ∈ M B y
       rw [this]; exact mul_mem_M B y hainv hab
 
-theorem L_contract_subset : L B' (contract B B' y hB') ⊆ L B y := by
-  rintro f ⟨g, k, hk, e⟩
-  rw [mem_contract_iff] at hk
-  have hk0 : (k : T) ≠ 0 := fun h0 => hk (by rw [h0]; exact zero_mem_M B y)
-  have : f = (g : T) * (k : T)⁻¹ := by rw [← e]; field_simp
-  rw [this]
-  exact mul_mem_L B y (hB' g) (inv_mem_L_of_notMem_M B y (hB' k) hk)
-
-theorem M_contract_subset : M B' (contract B B' y hB') ⊆ M B y := by
-  rintro f ⟨g, k, hk, hg, e⟩
-  rw [mem_contract_iff] at hk hg
-  have hk0 : (k : T) ≠ 0 := fun h0 => hk (by rw [h0]; exact zero_mem_M B y)
-  have : f = (k : T)⁻¹ * (g : T) := by rw [← e]; field_simp
-  rw [this]
-  exact mul_mem_M B y (inv_mem_L_of_notMem_M B y (hB' k) hk) hg
-
-theorem L_eq_L_contract (hB : ∀ b : ↥B, (b : T) ∈ L B' (contract B B' y hB')) :
-    L B y = L B' (contract B B' y hB') := by
-  refine Set.Subset.antisymm ?_ (L_contract_subset B B' y hB')
-  rintro f ⟨g, k, hk, e⟩
-  have hkM : (k : T) ∉ M B' (contract B B' y hB') := fun hkM =>
-    hk ((coe_mem_M_iff B y k).mp (M_contract_subset B B' y hB' hkM))
-  have hk0 : (k : T) ≠ 0 := ne_zero_of_notMem B y hk
-  have : f = (g : T) * (k : T)⁻¹ := by rw [← e]; field_simp
-  rw [this]
-  exact mul_mem_L B' _ (hB g) (inv_mem_L_of_notMem_M B' _ (hB k) hkM)
-
 end Contract
 
 section MfromL
 
 variable (B₁ B₂ : Subalgebra A T) (y₁ : Ideal ↥B₁) (y₂ : Ideal ↥B₂) [y₁.IsPrime] [y₂.IsPrime]
-
-theorem M_eq_of_L_eq (h : L B₁ y₁ = L B₂ y₂) : M B₁ y₁ = M B₂ y₂ := by
-  ext f
-  rw [mem_M_iff B₁ y₁, mem_M_iff B₂ y₂, h]
 
 end MfromL
 

@@ -87,12 +87,6 @@ def equivOfIso (e : X ≅ Y) : Y.functionField ≃+* X.functionField :=
           rw [e.hom_inv_id]; intro k; exact pull_id
         exact this _ } : Y.functionField ≅ X.functionField)).commRingCatIsoToRingEquiv
 
-theorem equivOfIso_apply (e : X ≅ Y) (a : Y.functionField) :
-    equivOfIso e a = pull e.hom (specializes_of_iso e) a := rfl
-
-theorem equivOfIso_symm_apply (e : X ≅ Y) (a : X.functionField) :
-    (equivOfIso e).symm a = pull e.inv (specializes_of_iso_inv e) a := rfl
-
 theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
     (algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range.map
         (equivOfIso e).toRingHom =

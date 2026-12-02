@@ -47,8 +47,6 @@ def sm (σ : SL(2, ℤ)) (z : ℂ) : ℂ := ((σ • ofComplex z : ℍ) : ℂ)
 theorem sm_coe (σ : SL(2, ℤ)) (τ : ℍ) : sm σ τ = ((σ • τ : ℍ) : ℂ) := by
   simp [sm]
 
-theorem im_sm_pos (σ : SL(2, ℤ)) (z : ℂ) : 0 < (sm σ z).im := (σ • ofComplex z).im_pos
-
 theorem det_coe' (σ : SL(2, ℤ)) : ((σ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 :=
   (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) σ).det_coe
 
@@ -61,9 +59,6 @@ theorem hasDerivAt_sm (σ : SL(2, ℤ)) (τ : ℍ) :
   rw [det_coe'] at h
   simp at h ⊢
   exact h
-
-theorem deriv_sm_ne_zero (σ : SL(2, ℤ)) (τ : ℍ) : (1 / denom (σ : GL (Fin 2) ℝ) τ ^ 2 : ℂ) ≠ 0 :=
-  div_ne_zero one_ne_zero (pow_ne_zero _ (denom_ne_zero _ _))
 
 theorem differentiableAt_sm (σ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) : DifferentiableAt ℂ (sm σ) z :=
   (hasDerivAt_sm σ ⟨z, hz⟩).differentiableAt
@@ -127,17 +122,6 @@ def Eg (g : CuspForm Γ 2) (z : ℂ) : ℂ :=
 
 def kC (g : CuspForm Γ 2) (z : ℂ) : ℂ := g (ofComplex z)
 
-theorem hasDerivAt_affine (a b : ℂ) (t : ℝ) :
-    HasDerivAt (fun s : ℝ => (1 - (s : ℂ)) * a + (s : ℂ) * b) (b - a) t := by
-  have h1 : HasDerivAt (fun s : ℝ => (s : ℂ)) 1 t := Complex.ofRealCLM.hasDerivAt
-  have := ((h1.const_sub 1).mul_const a).add (h1.mul_const b)
-  convert this using 1; rfl; rfl; ring
-
-theorem segmentPoint_eq_of_mem {τ₀ τ₁ : ℍ} {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
-    ModularCurve.segmentPoint τ₀ τ₁ t = (1 - (t : ℂ)) * τ₀ + (t : ℂ) * τ₁ := by
-  simp only [ModularCurve.segmentPoint, ModularCurve.clamp01_of_mem ht, Complex.real_smul,
-    Complex.ofReal_sub, Complex.ofReal_one]
-
 theorem hasDerivAt_Eg (g : CuspForm Γ 2) {z : ℂ} (hz : 0 < z.im) :
     HasDerivAt (Eg Γ g) (kC Γ g z) z := by
   obtain ⟨P, hP⟩ := ModularCurve.exists_hasEquivariantPrimitiveOf Γ g
@@ -149,9 +133,6 @@ theorem hasDerivAt_Eg (g : CuspForm Γ 2) {z : ℂ} (hz : 0 < z.im) :
     have := hP.1 (ofComplex z)
     rwa [coe_ofComplex hz] at this
   exact h1.sub_const _
-
-theorem differentiableOn_Eg (g : CuspForm Γ 2) : DifferentiableOn ℂ (Eg Γ g) 𝕌 :=
-  fun _ hz => (hasDerivAt_Eg Γ g hz).differentiableAt.differentiableWithinAt
 
 theorem differentiableOn_kC (g : CuspForm Γ 2) : DifferentiableOn ℂ (kC Γ g) 𝕌 :=
   UpperHalfPlane.mdifferentiable_iff.mp (CuspFormClass.holo g)

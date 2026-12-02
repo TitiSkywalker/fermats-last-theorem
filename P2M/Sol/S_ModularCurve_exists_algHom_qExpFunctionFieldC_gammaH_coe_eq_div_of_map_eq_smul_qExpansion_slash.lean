@@ -58,10 +58,6 @@ theorem Gamma_le_Gamma1 : CongruenceSubgroup.Gamma M ≤ Gamma1 M := by
 theorem conj_T_zpow_mem (β : SL(2, ℤ)) : β * ModularGroup.T ^ (M : ℤ) * β⁻¹ ∈ CohCarrier.GammaH M H :=
   Gamma1_le_GammaH M H (Gamma_le_Gamma1 M ((Gamma_normal M).conj_mem _ (T_zpow_mem_Gamma M) β))
 
-theorem coeGL_mul (β γ : SL(2, ℤ)) :
-    ((β * γ : SL(2, ℤ)) : GL (Fin 2) ℝ) = (β : GL (Fin 2) ℝ) * (γ : GL (Fin 2) ℝ) :=
-  map_mul (Matrix.SpecialLinearGroup.mapGL ℝ) β γ
-
 end Groups
 
 section Analytic
@@ -98,12 +94,6 @@ theorem periodic_slash (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) :
     (SlashInvariantForm.translate f (Matrix.SpecialLinearGroup.mapGL ℝ β))
     (natCast_mem_strictPeriods_conj (M := M) (H := H) β)
   rwa [SlashInvariantForm.coe_translate] at this
-
-theorem hasSum_slash (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) (τ : ℍ) :
-    HasSum (fun n : ℕ => (qExpansion (M : ℝ) ((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ))).coeff n •
-      Periodic.qParam (M : ℝ) τ ^ n) (((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ)) τ) :=
-  hasSum_qExpansion natCast_pos (periodic_slash f β) (mdifferentiable_slash f β)
-    (isBoundedAtImInfty_slash f β) τ
 
 theorem analyticAt_cuspFunction_slash (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) :
     AnalyticAt ℂ (cuspFunction (M : ℝ) ((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ))) 0 :=
@@ -346,16 +336,10 @@ variable {M} {φ}
 theorem coeff_redS (P : PowerSeries ℂ) (n : ℕ) : (redS M φ P).coeff n = redC M φ (P.coeff n) := by
   rw [redS, PowerSeries.coeff_mk]
 
-theorem MIntS.add {P Q : PowerSeries ℂ} (hP : MIntS M P) (hQ : MIntS M Q) : MIntS M (P + Q) :=
-  fun n => by rw [map_add]; exact (hP n).add (hQ n)
-
 theorem MIntS.mul {P Q : PowerSeries ℂ} (hP : MIntS M P) (hQ : MIntS M Q) : MIntS M (P * Q) :=
   fun n => by
     rw [PowerSeries.coeff_mul]
     exact MInt.sum _ _ fun ij _ => (hP ij.1).mul (hQ ij.2)
-
-theorem MIntS.smul {P : PowerSeries ℂ} {c : ℂ} (hc : MInt M c) (hP : MIntS M P) : MIntS M (c • P) :=
-  fun n => by rw [PowerSeries.coeff_smul, smul_eq_mul]; exact hc.mul (hP n)
 
 theorem redS_add (hM : (M : K) ≠ 0) {P Q : PowerSeries ℂ} (hP : MIntS M P) (hQ : MIntS M Q) :
     redS M φ (P + Q) = redS M φ P + redS M φ Q := by

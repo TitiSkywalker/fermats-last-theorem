@@ -80,10 +80,6 @@ theorem comp_idPt {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : Sche
 def transl (s : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) : G ⟶ G :=
   (L.mul f (const f s) (idPt f)).1
 
-theorem transl_over (s : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
-    transl L s ≫ f = f :=
-  (L.mul f (const f s) (idPt f)).2
-
 theorem comp_transl {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t f)
     (s : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
     x.1 ≫ transl L s = (L.mul t (const t s) x).1 := by
@@ -130,11 +126,6 @@ theorem comp_invG {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : Sche
   rw [comp_idPt] at h
   exact congrArg Subtype.val h
 
-theorem invG_clpt (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
-    invG L (clpt x) = clpt (L.inv (𝟙 _) x) := by
-  show (x.1 ≫ invG L) (IsLocalRing.closedPoint k) = _
-  rw [comp_invG]
-
 theorem range_kPoint {X : Scheme.{u}} (x : Spec (CommRingCat.of k) ⟶ X) :
     Set.range x = {x (IsLocalRing.closedPoint k)} := by
   ext y
@@ -150,11 +141,6 @@ theorem exists_clpt_eq {X : Scheme.{u}} (tX : X ⟶ Spec (CommRingCat.of k))
     [LocallyOfFiniteType tX] {s : X} (hs : IsClosed ({s} : Set X)) :
     ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) tX, x.1 (IsLocalRing.closedPoint k) = s :=
   ⟨⟨pointOfClosedPoint tX s hs, pointOfClosedPoint_comp _ _ _⟩, pointOfClosedPoint_apply _ _ _ _⟩
-
-theorem isClosed_clpt {X : Scheme.{u}} (tX : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType tX] (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) tX) :
-    IsClosed ({x.1 (IsLocalRing.closedPoint k)} : Set X) :=
-  (pointEquivClosedPoint tX ⟨x.1, x.2⟩).2
 
 theorem eq_univ_of_forall_clpt_mem {X : Scheme.{u}} (tX : X ⟶ Spec (CommRingCat.of k))
     [LocallyOfFiniteType tX] {C : Set X} (hC : IsClosed C)

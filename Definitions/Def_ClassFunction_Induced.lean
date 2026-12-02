@@ -31,15 +31,6 @@ theorem induced_congr (H : Subgroup G) {φ ψ : G → K} (h : ∀ x ∈ H, φ x 
   · exact h _ hx
   · rfl
 
-theorem induced_conj (H : Subgroup G) (φ : G → K) (y g : G) :
-    induced H φ (y⁻¹ * g * y) = induced H φ g := by
-  classical
-  rw [induced_apply, induced_apply]
-  congr 1
-  refine Fintype.sum_equiv (Equiv.mulLeft y) _ _ fun x => ?_
-  have : x⁻¹ * (y⁻¹ * g * y) * x = (y * x)⁻¹ * g * (y * x) := by group
-  simp only [Equiv.coe_mulLeft, this]
-
 theorem induced_add (H : Subgroup G) (φ ψ : G → K) :
     induced H (φ + ψ) = induced H φ + induced H ψ := by
   classical
@@ -55,17 +46,6 @@ theorem induced_zero (H : Subgroup G) : induced H (0 : G → K) = 0 := by
   funext g
   rw [induced_apply, Pi.zero_apply]
   simp only [Pi.zero_apply, ite_self, Finset.sum_const_zero, mul_zero]
-
-theorem induced_const_mul (H : Subgroup G) (c : K) (φ : G → K) :
-    induced H (fun x => c * φ x) = fun g => c * induced H φ g := by
-  classical
-  funext g
-  simp only [induced_apply]
-  rw [mul_left_comm]
-  congr 1
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun x _ => ?_
-  split_ifs <;> simp
 
 theorem induced_sum {ι : Type*} (H : Subgroup G) (s : Finset ι) (φ : ι → G → K) :
     induced H (fun x => ∑ i ∈ s, φ i x) = fun g => ∑ i ∈ s, induced H (φ i) g := by

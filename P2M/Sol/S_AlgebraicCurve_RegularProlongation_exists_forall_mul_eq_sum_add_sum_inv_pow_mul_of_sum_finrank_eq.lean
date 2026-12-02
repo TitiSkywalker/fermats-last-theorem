@@ -22,9 +22,6 @@ theorem IsGoodAt.valuation_le {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) (j : �
   · rw [hj, ht.1]
   · exact (ht.2 j hj).le
 
-theorem IsGoodAt.coeff_mem {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) (j : ℕ) : t.coeff j ∈ A :=
-  (A.valuation_le_one_iff _).mp (ht.valuation_le A j)
-
 theorem IsGoodAt.ne_zero {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) : t ≠ 0 := by
   intro h
   have := ht.1

@@ -18,45 +18,8 @@ namespace RowB
 
 open ModularCurve
 
-theorem eisensteinIdeal_eq_ker_eisensteinEval (N : ℕ) :
-    eisensteinIdeal N = RingHom.ker (eisensteinEval N) := by
-  rfl
-
-theorem sub_C_eisensteinEval_mem_eisensteinIdeal (N : ℕ) (t : HeckeAlg) :
-    t - MvPolynomial.C (eisensteinEval N t) ∈ eisensteinIdeal N := by
-  rw [eisensteinIdeal, mem_eigenIdeal_iff, map_sub, MvPolynomial.aeval_C, sub_eq_zero]
-  rfl
-
 theorem eisensteinEval_surjective (N : ℕ) : Function.Surjective (eisensteinEval N) :=
   fun n => ⟨MvPolynomial.C n, by rw [eisensteinEval, MvPolynomial.aeval_C]; rfl⟩
-
-def quotientEisensteinIdealEquivInt (N : ℕ) : HeckeAlg ⧸ eisensteinIdeal N ≃+* ℤ :=
-  (Ideal.quotEquivOfEq (eisensteinIdeal_eq_ker_eisensteinEval N)).trans
-    (RingHom.quotientKerEquivOfSurjective (eisensteinEval_surjective N))
-
-theorem eisensteinIdeal_le_eisensteinMaximalIdeal (N q : ℕ) :
-    eisensteinIdeal N ≤ eisensteinMaximalIdeal N q := by
-  intro t ht
-  rw [mem_eisensteinMaximalIdeal_iff, show eisensteinEval N t = 0 from (mem_eigenIdeal_iff _ _).mp ht]
-  exact dvd_zero _
-
-theorem isMaximal_eisensteinMaximalIdeal (N : ℕ) {q : ℕ} (hq : q.Prime) :
-    (eisensteinMaximalIdeal N q).IsMaximal := by
-  haveI : (Ideal.span {(q : ℤ)}).IsMaximal :=
-    PrincipalIdealRing.isMaximal_of_irreducible (Nat.prime_iff_prime_int.mp hq).irreducible
-  exact Ideal.comap_isMaximal_of_surjective _ (eisensteinEval_surjective N)
-
-theorem mem_iff_C_eisensteinEval_mem_of_le {N : ℕ} {𝔫 : Ideal HeckeAlg}
-    (hle : eisensteinIdeal N ≤ 𝔫) (t : HeckeAlg) :
-    t ∈ 𝔫 ↔ MvPolynomial.C (eisensteinEval N t) ∈ 𝔫 := by
-  have h := hle (sub_C_eisensteinEval_mem_eisensteinIdeal N t)
-  constructor
-  · intro ht
-    have := 𝔫.sub_mem ht h
-    rwa [sub_sub_cancel] at this
-  · intro hc
-    have := 𝔫.add_mem h hc
-    rwa [sub_add_cancel] at this
 
 theorem exists_prime_eq_eisensteinMaximalIdeal_of_isMaximal_of_le (N : ℕ) (𝔫 : Ideal HeckeAlg)
     (h𝔫 : 𝔫.IsMaximal) (hle : eisensteinIdeal N ≤ 𝔫) :
@@ -90,13 +53,6 @@ theorem exists_prime_eq_eisensteinMaximalIdeal_of_isMaximal_of_le (N : ℕ) (�
   refine ⟨m.natAbs, Int.prime_iff_natAbs_prime.mp hprime, ?_⟩
   rw [eisensteinMaximalIdeal, Int.span_natAbs, ← hm]
   exact hcm.symm
-
-theorem forall_isMaximal_of_forall_prime (N : ℕ) {P : Ideal HeckeAlg → Prop}
-    (h : ∀ q : ℕ, q.Prime → P (eisensteinMaximalIdeal N q)) :
-    ∀ 𝔫 : Ideal HeckeAlg, 𝔫.IsMaximal → eisensteinIdeal N ≤ 𝔫 → P 𝔫 := by
-  intro 𝔫 h𝔫 hle
-  obtain ⟨q, hq, rfl⟩ := exists_prime_eq_eisensteinMaximalIdeal_of_isMaximal_of_le N 𝔫 h𝔫 hle
-  exact h q hq
 
 end S15.RowB
 

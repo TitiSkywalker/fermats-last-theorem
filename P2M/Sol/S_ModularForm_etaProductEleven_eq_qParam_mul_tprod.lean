@@ -56,40 +56,6 @@ theorem etaProductEleven_eq_q_prod (z : ℂ) :
     intros; ring]
   rw [qParam_24_sq_mul_qParam_24_eleven_sq]
 
-theorem etaProductEleven_T_invariant (z : ℂ) :
-    etaProductEleven (z + 1) = etaProductEleven z := by
-  have hq : 𝕢 1 (z + 1) = 𝕢 1 z := by
-    simp only [Periodic.qParam]
-    rw [Complex.exp_eq_exp_iff_exists_int]
-    exact ⟨1, by push_cast; ring⟩
-  have hq11 : 𝕢 1 ((11 : ℂ) * (z + 1)) = 𝕢 1 ((11 : ℂ) * z) := by
-    simp only [Periodic.qParam]
-    rw [Complex.exp_eq_exp_iff_exists_int]
-    exact ⟨11, by push_cast; ring⟩
-
-  rw [etaProductEleven_eq_q_prod, etaProductEleven_eq_q_prod, hq]
-  congr 2
-  · congr 1
-    refine tprod_congr fun n => ?_
-    rw [eta_q, eta_q, hq]
-  · congr 1
-    refine tprod_congr fun n => ?_
-    rw [eta_q, eta_q, hq11]
-
-def EtaProductIsCuspForm : Prop :=
-  ∃ f : CuspForm (Gamma0 11) 2, ∀ z : ℍ, f z = etaProductEleven z
-
-theorem exists_cuspForm_ne_zero_of_etaProduct (h : EtaProductIsCuspForm) :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 := by
-  obtain ⟨f, hf⟩ := h
-  refine ⟨f, fun hzero => ?_⟩
-  have hI : (Complex.I : ℂ) ∈ ℍₒ := by
-    show (0 : ℝ) < (Complex.I).im
-    simp
-  have := hf ⟨Complex.I, hI⟩
-  rw [hzero] at this
-  exact etaProductEleven_ne_zero hI (by simpa using this.symm)
-
 end ModularCurve
 
 namespace ModularCurve
@@ -163,13 +129,6 @@ lemma deltaElevenFun_apply (τ : ℍ) :
   simp only [deltaGamma0_coe, ModularForm.discriminant]
   rw [ModularForm.coe_heckeDiagMatrix_smul (by norm_num : (11 : ℕ) ≠ 0)]
   norm_num
-
-lemma deltaElevenFun_slash {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
-    deltaElevenFun ∣[(12 : ℤ)] γ = deltaElevenFun := by
-  have h := deltaEleven.slash_action_eq' (Matrix.SpecialLinearGroup.mapGL ℝ γ)
-    (Subgroup.mem_map.mpr ⟨γ, hγ, rfl⟩)
-  rw [ModularForm.SL_slash]
-  exact h
 
 lemma etaProductEleven_pow_twelve (τ : ℍ) :
     etaProductEleven (τ : ℂ) ^ 12 = ModularForm.discriminant τ * deltaElevenFun τ := by
@@ -260,13 +219,6 @@ private lemma etaRatio_eq_etaMultiplier {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 1
     (fun u _ => ?_) (mem_univ τ) (mem_univ UpperHalfPlane.I)
   exact etaRatio_pow_twelve hγ u
 
-theorem etaMultiplier_pow_twelve {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
-    etaMultiplier γ ^ 12 = 1 :=
-  etaRatio_pow_twelve hγ UpperHalfPlane.I
-
-theorem etaMultiplier_ne_zero {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) : etaMultiplier γ ≠ 0 :=
-  fun h => one_ne_zero (by rw [← etaMultiplier_pow_twelve hγ, h]; norm_num)
-
 theorem etaProductEleven_smul {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
     etaProductEleven ((γ • τ : ℍ) : ℂ)
       = etaMultiplier γ * (denom γ τ ^ (2 : ℤ) * etaProductEleven (τ : ℂ)) := by
@@ -294,85 +246,14 @@ theorem etaMultiplier_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 11
   simp only [Pi.smul_apply, smul_eq_mul] at h
   exact mul_right_cancel₀ (etaProductEleven_ne_zero UpperHalfPlane.I.2) h
 
-theorem etaMultiplier_T : etaMultiplier ModularGroup.T = 1 := by
-  rw [etaMultiplier, etaRatio]
-  have hsmul : ((ModularGroup.T • UpperHalfPlane.I : ℍ) : ℂ) = (UpperHalfPlane.I : ℂ) + 1 := by
-    rw [modular_T_smul]
-    simp [UpperHalfPlane.coe_vadd, add_comm]
-  have hden : denom ModularGroup.T (UpperHalfPlane.I : ℂ) = 1 := by
-    simp [UpperHalfPlane.denom, ModularGroup.T]
-  rw [hsmul, hden, etaProductEleven_T_invariant, one_zpow, one_mul, div_self]
-  exact etaProductEleven_ne_zero (by simp [UpperHalfPlane.coe_I])
-
-lemma T_mem_Gamma0 : ModularGroup.T ∈ Gamma0 11 := by
-  rw [Gamma0_mem]
-  simp [ModularGroup.T]
-
-theorem etaMultiplier_neg_one : etaMultiplier (-1) = 1 := by
-  rw [etaMultiplier, etaRatio]
-  have hsmul : ((-1 : SL(2, ℤ)) • UpperHalfPlane.I : ℍ) = UpperHalfPlane.I := by
-    rw [show (-1 : SL(2, ℤ)) = -(1 : SL(2, ℤ)) from rfl, ModularGroup.SL_neg_smul, one_smul]
-  have hden : denom (-1 : SL(2, ℤ)) (UpperHalfPlane.I : ℂ) = -1 := by
-    simp [UpperHalfPlane.denom]
-  rw [hsmul, hden]
-  rw [show ((-1 : ℂ) ^ (2 : ℤ)) = 1 by norm_num, one_mul, div_self]
-  exact etaProductEleven_ne_zero (by simp [UpperHalfPlane.coe_I])
-
 lemma neg_one_mem_Gamma0 : (-1 : SL(2, ℤ)) ∈ Gamma0 11 := by
   rw [Gamma0_mem]
   simp
-
-def EtaMultiplierTrivial : Prop :=
-  ∀ γ : SL(2, ℤ), γ ∈ Gamma0 11 → etaMultiplier γ = 1
-
-theorem etaProductEleven_smul_of_trivial (h : EtaMultiplierTrivial) {γ : SL(2, ℤ)}
-    (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
-    etaProductEleven ((γ • τ : ℍ) : ℂ) = denom γ τ ^ (2 : ℤ) * etaProductEleven (τ : ℂ) := by
-  rw [etaProductEleven_smul hγ τ, h γ hγ, one_mul]
-
-theorem slashInvariant_of_etaMultiplierTrivial (h : EtaMultiplierTrivial) {γ : SL(2, ℤ)}
-    (hγ : γ ∈ Gamma0 11) :
-    (fun τ : ℍ => etaProductEleven (τ : ℂ)) ∣[(2 : ℤ)] γ
-      = fun τ : ℍ => etaProductEleven (τ : ℂ) := by
-  ext τ
-  rw [SL_slash_apply, etaProductEleven_smul_of_trivial h hγ τ, zpow_neg, mul_comm,
-    inv_mul_cancel_left₀ (zpow_ne_zero _ (denom_ne_zero _ τ))]
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve"
 
 namespace ModularCurve
-
-theorem etaProductEleven_pow_twelve_classical (τ : ℍ) :
-    etaProductEleven (τ : ℂ) ^ 12 = ModularForm.discriminant τ * deltaEleven τ :=
-  etaProductEleven_pow_twelve τ
-
-theorem mdifferentiable_etaProductEleven :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (fun τ : ℍ => etaProductEleven (τ : ℂ)) := by
-  rw [UpperHalfPlane.mdifferentiable_iff]
-  refine DifferentiableOn.congr (f := etaProductEleven)
-    (fun z hz => (differentiableAt_etaProductEleven hz).differentiableWithinAt)
-    (fun z hz => ?_)
-  simp [Function.comp_apply, ofComplex_apply_of_im_pos hz]
-
-def EtaProductVanishesAtCusps : Prop :=
-  ∀ ⦃c : OnePoint ℝ⦄, IsCusp c ((Gamma0 11 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) →
-    OnePoint.IsZeroAt c (fun τ : ℍ => etaProductEleven (τ : ℂ)) 2
-
-theorem etaProductIsCuspForm_of_trivial (h : EtaMultiplierTrivial)
-    (hcusp : EtaProductVanishesAtCusps) : EtaProductIsCuspForm := by
-  refine ⟨{ toFun := fun τ : ℍ => etaProductEleven (τ : ℂ)
-            slash_action_eq' := ?_
-            holo' := mdifferentiable_etaProductEleven
-            zero_at_cusps' := fun {c} hc => hcusp hc }, fun z => rfl⟩
-  intro g hg
-  obtain ⟨γ, hγ, rfl⟩ := Subgroup.mem_map.mp hg
-  exact slashInvariant_of_etaMultiplierTrivial h hγ
-
-theorem exists_cuspForm_ne_zero_of_trivial (h : EtaMultiplierTrivial)
-    (hcusp : EtaProductVanishesAtCusps) :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 :=
-  exists_cuspForm_ne_zero_of_etaProduct (etaProductIsCuspForm_of_trivial h hcusp)
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve"
@@ -401,10 +282,6 @@ def repOfLabel : Option (ZMod 11) → SL(2, ℤ)
 
 @[scoped simp] lemma one_apply_one_one : (1 : SL(2, ℤ)) 1 1 = 1 := rfl
 
-def transversal : Set SL(2, ℤ) := Set.range repOfLabel
-
-lemma one_mem_transversal : (1 : SL(2, ℤ)) ∈ transversal := ⟨none, rfl⟩
-
 def label (g : SL(2, ℤ)) : Option (ZMod 11) :=
   if (g 1 0 : ZMod 11) = 0 then none
   else some ((g 1 1 : ZMod 11) / (g 1 0 : ZMod 11))
@@ -412,132 +289,8 @@ def label (g : SL(2, ℤ)) : Option (ZMod 11) :=
 private lemma intCast_val (k : ZMod 11) : (((k.val : ℕ) : ℤ) : ZMod 11) = k := by
   exact_mod_cast ZMod.natCast_rightInverse k
 
-lemma apply_one_one_ne_zero (g : SL(2, ℤ)) (hc : (g 1 0 : ZMod 11) = 0) :
-    (g 1 1 : ZMod 11) ≠ 0 := by
-  intro hd
-  have hdet : (g 0 0 : ℤ) * g 1 1 - g 0 1 * g 1 0 = 1 := by
-    have h2 := g.2
-    rw [Matrix.det_fin_two] at h2
-    exact h2
-  have hcast : (g 0 0 : ZMod 11) * (g 1 1 : ZMod 11)
-      - (g 0 1 : ZMod 11) * (g 1 0 : ZMod 11) = 1 := by
-    have h3 : (((g 0 0 : ℤ) * g 1 1 - g 0 1 * g 1 0 : ℤ) : ZMod 11) = ((1 : ℤ) : ZMod 11) := by
-      rw [hdet]
-    push_cast at h3
-    exact h3
-  rw [hc, hd, mul_zero, mul_zero, sub_zero] at hcast
-  exact zero_ne_one hcast
-
-lemma mul_inv_apply_one_zero (g h : SL(2, ℤ)) :
-    (g * h⁻¹) 1 0 = g 1 0 * h 1 1 - g 1 1 * h 1 0 := by
-  show ((g : Matrix (Fin 2) (Fin 2) ℤ) * ((h⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) 1 0
-      = (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 * (h : Matrix (Fin 2) (Fin 2) ℤ) 1 1
-        - (g : Matrix (Fin 2) (Fin 2) ℤ) 1 1 * (h : Matrix (Fin 2) (Fin 2) ℤ) 1 0
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two, Matrix.mul_apply,
-    Fin.sum_univ_two]
-  show (g : Matrix (Fin 2) (Fin 2) ℤ) 1 0 * (h : Matrix (Fin 2) (Fin 2) ℤ) 1 1
-      + (g : Matrix (Fin 2) (Fin 2) ℤ) 1 1 * -((h : Matrix (Fin 2) (Fin 2) ℤ) 1 0) = _
-  ring
-
-theorem mul_inv_mem_iff (g h : SL(2, ℤ)) :
-    g * h⁻¹ ∈ Gamma0 11 ↔
-      (g 1 0 : ZMod 11) * (h 1 1 : ZMod 11) = (g 1 1 : ZMod 11) * (h 1 0 : ZMod 11) := by
-  rw [Gamma0_mem, mul_inv_apply_one_zero]
-  push_cast
-  exact sub_eq_zero
-
-theorem mul_inv_repOfLabel_mem_iff (g : SL(2, ℤ)) (l : Option (ZMod 11)) :
-    g * (repOfLabel l)⁻¹ ∈ Gamma0 11 ↔ l = label g := by
-  rw [mul_inv_mem_iff]
-  unfold label
-  cases l with
-  | none =>
-    rw [repOfLabel_none, one_apply_one_one, one_apply_one_zero, Int.cast_one, mul_one,
-      Int.cast_zero, mul_zero]
-    by_cases hc : (g 1 0 : ZMod 11) = 0
-    · rw [if_pos hc]
-      exact iff_of_true hc rfl
-    · rw [if_neg hc]
-      exact iff_of_false hc (by simp)
-  | some k =>
-    rw [repOfLabel_some_one_one, repOfLabel_some_one_zero, Int.cast_one, mul_one,
-      intCast_val]
-    by_cases hc : (g 1 0 : ZMod 11) = 0
-    · rw [if_pos hc]
-      refine iff_of_false (fun hcontra => ?_) (by simp)
-      rw [hc, zero_mul] at hcontra
-      exact apply_one_one_ne_zero g hc hcontra.symm
-    · rw [if_neg hc, Option.some_inj, eq_div_iff hc]
-      constructor <;> intro h <;> linear_combination h
-
-theorem isComplement_transversal :
-    IsComplement (Gamma0 11 : Set SL(2, ℤ)) transversal := by
-  rw [isComplement_iff_existsUnique_mul_inv_mem]
-  intro g
-  refine ⟨⟨repOfLabel (label g), ⟨label g, rfl⟩⟩, ?_, ?_⟩
-  · exact (mul_inv_repOfLabel_mem_iff g (label g)).mpr rfl
-  · rintro ⟨x, l, rfl⟩ ht
-    exact Subtype.ext (congrArg repOfLabel ((mul_inv_repOfLabel_mem_iff g l).mp ht))
-
-lemma coe_toRightFun (g : SL(2, ℤ)) :
-    (isComplement_transversal.toRightFun g : SL(2, ℤ)) = repOfLabel (label g) := by
-  have huniq := isComplement_iff_existsUnique_mul_inv_mem.mp isComplement_transversal g
-  have h1 : g * ((isComplement_transversal.toRightFun g : SL(2, ℤ)))⁻¹
-      ∈ (Gamma0 11 : Set SL(2, ℤ)) :=
-    isComplement_transversal.mul_inv_toRightFun_mem g
-  have h2 : g * (((⟨repOfLabel (label g), ⟨label g, rfl⟩⟩ : transversal) : SL(2, ℤ)))⁻¹
-      ∈ (Gamma0 11 : Set SL(2, ℤ)) :=
-    (mul_inv_repOfLabel_mem_iff g (label g)).mpr rfl
-  exact congrArg Subtype.val (huniq.unique h1 h2)
-
 def schreierGen (l : Option (ZMod 11)) (s : SL(2, ℤ)) : SL(2, ℤ) :=
   repOfLabel l * s * (repOfLabel (label (repOfLabel l * s)))⁻¹
-
-theorem schreierGen_mem (l : Option (ZMod 11)) (s : SL(2, ℤ)) :
-    schreierGen l s ∈ Gamma0 11 :=
-  (mul_inv_repOfLabel_mem_iff (repOfLabel l * s) (label (repOfLabel l * s))).mpr rfl
-
-def schreierGens : Set SL(2, ℤ) :=
-  {x | ∃ l : Option (ZMod 11),
-    x = schreierGen l ModularGroup.S ∨ x = schreierGen l ModularGroup.T}
-
-theorem closure_schreierGens : Subgroup.closure schreierGens = Gamma0 11 := by
-  refine le_antisymm ((Subgroup.closure_le _).mpr ?_) ?_
-  · rintro x ⟨l, rfl | rfl⟩ <;> exact schreierGen_mem _ _
-  · rw [← Subgroup.closure_mul_image_eq isComplement_transversal one_mem_transversal
-      SpecialLinearGroup.SL2Z_generators]
-    refine Subgroup.closure_mono ?_
-    rintro x ⟨g, hg, rfl⟩
-    rw [Set.mem_mul] at hg
-    obtain ⟨r, hr, s, hs, rfl⟩ := hg
-    obtain ⟨l, rfl⟩ := hr
-    simp only [coe_toRightFun]
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hs
-    rcases hs with rfl | rfl
-    · exact ⟨l, Or.inl rfl⟩
-    · exact ⟨l, Or.inr rfl⟩
-
-theorem schreier_induction {p : (g : SL(2, ℤ)) → g ∈ Gamma0 11 → Prop}
-    (gen : ∀ (l : Option (ZMod 11)) (s : SL(2, ℤ)),
-      s = ModularGroup.S ∨ s = ModularGroup.T → p (schreierGen l s) (schreierGen_mem l s))
-    (one : p 1 (one_mem _))
-    (mul : ∀ x y hx hy, p x hx → p y hy → p (x * y) (mul_mem hx hy))
-    (inv : ∀ x hx, p x hx → p x⁻¹ (inv_mem hx))
-    {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) : p g hg := by
-  have hg' : g ∈ Subgroup.closure schreierGens := by
-    rw [closure_schreierGens]; exact hg
-  have key : ∀ (x : SL(2, ℤ)) (hx : x ∈ Subgroup.closure schreierGens),
-      p x (closure_schreierGens ▸ hx) := by
-    intro x hx
-    induction hx using Subgroup.closure_induction with
-    | mem y hy =>
-      obtain ⟨l, rfl | rfl⟩ := hy
-      · exact gen l ModularGroup.S (Or.inl rfl)
-      · exact gen l ModularGroup.T (Or.inr rfl)
-    | one => exact one
-    | mul y z hy hz hpy hpz => exact mul y z _ _ hpy hpz
-    | inv y hy hpy => exact inv y _ hpy
-  exact key g hg'
 
 end Gamma0Eleven
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve.Gamma0Eleven"
@@ -546,30 +299,6 @@ end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve.Gamma0Eleven"
 
 namespace ModularCurve
-
-theorem etaMultiplier_one : etaMultiplier 1 = 1 := by
-  have h := etaMultiplier_mul T_mem_Gamma0 (one_mem _)
-  rw [mul_one, etaMultiplier_T, one_mul] at h
-  exact h.symm
-
-theorem etaMultiplier_inv_eq_one {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11)
-    (h : etaMultiplier g = 1) : etaMultiplier g⁻¹ = 1 := by
-  have h2 := etaMultiplier_mul (inv_mem hg) hg
-  rw [inv_mul_cancel, etaMultiplier_one, h, mul_one] at h2
-  exact h2.symm
-
-theorem etaMultiplier_T_inv : etaMultiplier (ModularGroup.T)⁻¹ = 1 :=
-  etaMultiplier_inv_eq_one T_mem_Gamma0 etaMultiplier_T
-
-theorem etaMultiplier_T_pow (n : ℕ) : etaMultiplier (ModularGroup.T ^ n) = 1 := by
-  induction n with
-  | zero => simpa using etaMultiplier_one
-  | succ n ih =>
-    rw [pow_succ, etaMultiplier_mul (pow_mem T_mem_Gamma0 n) T_mem_Gamma0, ih,
-      etaMultiplier_T, mul_one]
-
-theorem etaMultiplier_T_pow_inv (n : ℕ) : etaMultiplier (ModularGroup.T ^ n)⁻¹ = 1 :=
-  etaMultiplier_inv_eq_one (pow_mem T_mem_Gamma0 n) (etaMultiplier_T_pow n)
 
 private lemma neg_eq_neg_one_mul (g : SL(2, ℤ)) : -g = -1 * g := by
   apply Subtype.ext
@@ -580,11 +309,6 @@ private lemma neg_eq_neg_one_mul (g : SL(2, ℤ)) : -g = -1 * g := by
 private lemma neg_mem_Gamma0 {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) : -g ∈ Gamma0 11 := by
   rw [neg_eq_neg_one_mul]
   exact mul_mem neg_one_mem_Gamma0 hg
-
-theorem etaMultiplier_neg {g : SL(2, ℤ)} (hg : g ∈ Gamma0 11) :
-    etaMultiplier (-g) = etaMultiplier g := by
-  rw [neg_eq_neg_one_mul, etaMultiplier_mul neg_one_mem_Gamma0 hg, etaMultiplier_neg_one,
-    one_mul]
 
 section Fricke
 
@@ -692,38 +416,6 @@ private lemma etaMultiplier_eq_one_of_apply_eq_aux (γ : SL(2, ℤ))
     exact hlaw
   exact (mul_right_cancel₀ hX h1).symm
 
-theorem etaMultiplier_eq_one_of_apply_eq (γ : SL(2, ℤ)) (hsym : γ 1 0 = 11 * γ 0 1) :
-    etaMultiplier γ = 1 := by
-  have hdet : γ 0 0 * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-    have h2 := γ.2
-    rw [Matrix.det_fin_two] at h2
-    exact h2
-
-  have hneg_entry : ∀ i j : Fin 2, (-γ : SL(2, ℤ)) i j = -(γ i j) := by
-    intro i j
-    simp [Matrix.SpecialLinearGroup.coe_neg]
-  rcases lt_trichotomy ((γ 0 0 : ℤ)) 0 with hA | hA | hA
-  ·
-    have hγ : γ ∈ Gamma0 11 := by
-      rw [Gamma0_mem, hsym]
-      push_cast
-      exact mul_eq_zero_of_left (by decide) _
-    have h1 : etaMultiplier (-γ) = 1 := by
-      apply etaMultiplier_eq_one_of_apply_eq_aux
-      · rw [hneg_entry, hneg_entry, hsym]
-        ring
-      · rw [hneg_entry]
-        omega
-    have h2 := etaMultiplier_neg hγ
-    rw [h1] at h2
-    exact h2.symm
-  ·
-    exfalso
-    have hsq : -11 * γ 0 1 ^ 2 = 1 := by
-      linear_combination hdet + γ 0 1 * hsym - γ 1 1 * hA
-    nlinarith [sq_nonneg (γ 0 1), hsq]
-  · exact etaMultiplier_eq_one_of_apply_eq_aux γ hsym hA
-
 end Fricke
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve.Gamma0Eleven"
 
@@ -744,95 +436,8 @@ private lemma eq_one_of_mul_right {g h : SL(2, ℤ)} (hg : g ∈ Gamma0 11) (hh 
 private lemma schreierGen_T_eq_one : ∀ k : ZMod 11, k ≠ 10 →
     schreierGen (some k) ModularGroup.T = 1 := by decide +kernel
 
-theorem etaMultiplier_schreierGen (l : Option (ZMod 11)) (s : SL(2, ℤ))
-    (hs : s = ModularGroup.S ∨ s = ModularGroup.T) :
-    etaMultiplier (schreierGen l s) = 1 := by
-  have hTinv : (ModularGroup.T)⁻¹ ∈ Gamma0 11 := inv_mem T_mem_Gamma0
-  have hT2 : ModularGroup.T ^ 2 ∈ Gamma0 11 := pow_mem T_mem_Gamma0 2
-  have hT2inv : (ModularGroup.T ^ 2)⁻¹ ∈ Gamma0 11 := inv_mem hT2
-  rcases hs with rfl | rfl
-  ·
-    rcases l with _ | k
-    ·
-      rw [show schreierGen none ModularGroup.S = 1 by decide +kernel]
-      exact etaMultiplier_one
-    · fin_cases k
-      ·
-        refine Eq.trans (congrArg etaMultiplier ?_) etaMultiplier_neg_one
-        decide +kernel
-      ·
-        refine eq_one_of_mul_left (schreierGen_mem _ _) hT2 ?_ (etaMultiplier_T_pow 2)
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_left (schreierGen_mem _ _) T_mem_Gamma0 ?_ etaMultiplier_T
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_left (schreierGen_mem _ _) T_mem_Gamma0 ?_ etaMultiplier_T
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_left (schreierGen_mem _ _) T_mem_Gamma0 ?_ etaMultiplier_T
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_right (schreierGen_mem _ _) hTinv ?_ etaMultiplier_T_inv
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_left (schreierGen_mem _ _) T_mem_Gamma0 ?_ etaMultiplier_T
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_right (schreierGen_mem _ _) hTinv ?_ etaMultiplier_T_inv
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_right (schreierGen_mem _ _) hTinv ?_ etaMultiplier_T_inv
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_right (schreierGen_mem _ _) hTinv ?_ etaMultiplier_T_inv
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        refine eq_one_of_mul_right (schreierGen_mem _ _) hT2inv ?_ (etaMultiplier_T_pow_inv 2)
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-  ·
-    rcases l with _ | k
-    ·
-      refine Eq.trans (congrArg etaMultiplier ?_) etaMultiplier_T
-      decide +kernel
-    · by_cases hk : k = 10
-      ·
-        subst hk
-        refine eq_one_of_mul_left (schreierGen_mem _ _) hTinv ?_ etaMultiplier_T_inv
-        exact etaMultiplier_eq_one_of_apply_eq _ (by decide +kernel)
-      ·
-        rw [schreierGen_T_eq_one k hk]
-        exact etaMultiplier_one
-
 end Generators
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve.Gamma0Eleven"
-
-theorem etaMultiplier_eq_one {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) : etaMultiplier γ = 1 := by
-  refine Gamma0Eleven.schreier_induction (p := fun g _ => etaMultiplier g = 1)
-    (fun l s hs => etaMultiplier_schreierGen l s hs) etaMultiplier_one
-    (fun x y hx hy hpx hpy => ?_) (fun x hx hpx => etaMultiplier_inv_eq_one hx hpx) hγ
-  show etaMultiplier (x * y) = 1
-  rw [etaMultiplier_mul hx hy, hpx, hpy, one_mul]
-
-theorem etaMultiplier_trivial : EtaMultiplierTrivial := fun _ hγ => etaMultiplier_eq_one hγ
-
-theorem etaProductEleven_transform {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) (τ : ℍ) :
-    etaProductEleven ((γ • τ : ℍ) : ℂ)
-      = UpperHalfPlane.denom γ τ ^ (2 : ℤ) * etaProductEleven (τ : ℂ) :=
-  etaProductEleven_smul_of_trivial etaMultiplier_trivial hγ τ
-
-theorem etaProductEleven_slash_invariant {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 11) :
-    (fun τ : ℍ => etaProductEleven (τ : ℂ)) ∣[(2 : ℤ)] γ
-      = fun τ : ℍ => etaProductEleven (τ : ℂ) :=
-  slashInvariant_of_etaMultiplierTrivial etaMultiplier_trivial hγ
-
-theorem etaProductIsCuspForm_of_vanishesAtCusps (hcusp : EtaProductVanishesAtCusps) :
-    EtaProductIsCuspForm :=
-  etaProductIsCuspForm_of_trivial etaMultiplier_trivial hcusp
-
-theorem exists_cuspForm_ne_zero_of_vanishesAtCusps (hcusp : EtaProductVanishesAtCusps) :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 :=
-  exists_cuspForm_ne_zero_of_trivial etaMultiplier_trivial hcusp
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve.Gamma0Eleven"
@@ -841,71 +446,10 @@ namespace ModularCurve
 
 open OnePoint Matrix.SpecialLinearGroup
 
-lemma tendsto_zero_of_pow_tendsto_zero {α : Type*} {l : Filter α} {g : α → ℂ} {n : ℕ}
-    (h : Tendsto (fun x => g x ^ n) l (𝓝 0)) : Tendsto g l (𝓝 0) := by
-  rw [NormedAddGroup.tendsto_nhds_zero] at h ⊢
-  intro ε hε
-  filter_upwards [h (ε ^ n) (by positivity)] with x hx
-  rw [norm_pow] at hx
-  exact lt_of_pow_lt_pow_left₀ n hε.le hx
-
-lemma discriminant_slash_isZeroAtImInfty (γ : SL(2, ℤ)) :
-    IsZeroAtImInfty (ModularForm.discriminant ∣[(12 : ℤ)] γ) := by
-  rw [SlashInvariantForm.slash_action_generators_SL2Z ModularForm.discriminant_S_invariant
-    ModularForm.discriminant_T_invariant γ]
-  exact ModularForm.discriminant_isZeroAtImInfty
-
-lemma isCusp_mapGL_smul_infty_Gamma0 (γ : SL(2, ℤ)) :
-    IsCusp (mapGL ℝ γ • (∞ : OnePoint ℝ))
-      ((Gamma0 11 : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) := by
-  rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z]
-  exact isCusp_SL2Z_iff'.mpr ⟨γ, rfl⟩
-
-lemma discriminantRescale_slash_isZeroAtImInfty (γ : SL(2, ℤ)) :
-    IsZeroAtImInfty
-      ((⇑(deltaEleven) : ℍ → ℂ) ∣[(12 : ℤ)] γ) :=
-  (deltaEleven).zero_at_cusps' (isCusp_mapGL_smul_infty_Gamma0 γ)
-    (mapGL ℝ γ) rfl
-
 private lemma zpow_neg_two_pow_twelve {x : ℂ} (hx : x ≠ 0) :
     (x ^ (-2 : ℤ)) ^ (12 : ℕ) = x ^ (-12 : ℤ) * x ^ (-12 : ℤ) := by
   rw [← zpow_natCast (x ^ (-2 : ℤ)) 12, ← zpow_mul, ← zpow_add₀ hx]
   norm_num
-
-lemma etaProductEleven_slash_pow_twelve (γ : SL(2, ℤ)) (τ : ℍ) :
-    (((fun w : ℍ => etaProductEleven (w : ℂ)) ∣[(2 : ℤ)] γ) τ) ^ (12 : ℕ)
-      = (ModularForm.discriminant ∣[(12 : ℤ)] γ) τ
-        * ((⇑(deltaEleven) : ℍ → ℂ) ∣[(12 : ℤ)] γ) τ := by
-  have hd : denom γ τ ≠ 0 := denom_ne_zero _ τ
-  simp only [SL_slash_apply]
-  rw [mul_pow, etaProductEleven_pow_twelve_classical (γ • τ), zpow_neg_two_pow_twelve hd]
-  ring
-
-theorem etaProductEleven_slash_isZeroAtImInfty (γ : SL(2, ℤ)) :
-    IsZeroAtImInfty ((fun w : ℍ => etaProductEleven (w : ℂ)) ∣[(2 : ℤ)] γ) := by
-  refine tendsto_zero_of_pow_tendsto_zero (n := 12) ?_
-  have hprod : Tendsto
-      (fun τ : ℍ => (ModularForm.discriminant ∣[(12 : ℤ)] γ) τ
-        * ((⇑(deltaEleven) : ℍ → ℂ) ∣[(12 : ℤ)] γ) τ)
-      atImInfty (𝓝 0) := by
-    rw [show (0 : ℂ) = 0 * 0 by ring]
-    exact (discriminant_slash_isZeroAtImInfty γ).mul
-      (discriminantRescale_slash_isZeroAtImInfty γ)
-  exact hprod.congr fun τ => (etaProductEleven_slash_pow_twelve γ τ).symm
-
-theorem etaProductVanishesAtCusps : EtaProductVanishesAtCusps := by
-  intro c hc
-  rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z] at hc
-  obtain ⟨γ, rfl⟩ := isCusp_SL2Z_iff'.mp hc
-  exact (OnePoint.isZeroAt_iff_exists_SL2Z (isCusp_SL2Z_iff'.mpr ⟨γ, rfl⟩)).mpr
-    ⟨γ, rfl, etaProductEleven_slash_isZeroAtImInfty γ⟩
-
-theorem etaProductIsCuspForm : EtaProductIsCuspForm :=
-  etaProductIsCuspForm_of_vanishesAtCusps etaProductVanishesAtCusps
-
-theorem exists_cuspForm_ne_zero_S2_Gamma0_eleven :
-    ∃ f : CuspForm (Gamma0 11) 2, f ≠ 0 :=
-  exists_cuspForm_ne_zero_of_etaProduct etaProductIsCuspForm
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve P2MW.S_ModularForm_etaProductEleven_eq_qParam_mul_tprod.ModularCurve.Gamma0Eleven"

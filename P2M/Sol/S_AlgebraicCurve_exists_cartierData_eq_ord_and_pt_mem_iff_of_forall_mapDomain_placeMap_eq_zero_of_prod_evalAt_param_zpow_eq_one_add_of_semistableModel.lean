@@ -32,22 +32,6 @@ theorem isClosed_setOf_specializes (x : M.X) : IsClosed {y : M.X | x ⤳ y} := b
     ext y; simp [specializes_iff_mem_closure]
   rw [this]; exact isClosed_closure
 
-theorem setOf_pt_specializes_eq (i : ιV) (P : Place L F) (hP : P ∈ (C i).dom)
-    (huniq : ∀ j, P ∈ (C j).dom → j = i) (hPan : ∀ e, P ∉ (An e).dom) :
-    {y : M.X | M.pt P ⤳ y} = {M.pt P, M.sm i ⟨(C i).placeMap P, (C i).placeMap_not_mem_nodes P hP⟩} := by
-  ext y
-  simp only [Set.mem_setOf_eq, Set.mem_insert_iff, Set.mem_singleton_iff]
-  constructor
-  · intro hy
-    rcases M.eq_of_pt_specializes P y hy with h | ⟨j, hPj, h⟩ | ⟨e, hPe, _⟩
-    · exact Or.inl h
-    · obtain rfl := huniq j hPj
-      exact Or.inr h
-    · exact absurd hPe (hPan e)
-  · rintro (rfl | rfl)
-    · exact specializes_rfl
-    · exact M.pt_specializes_sm i P hP
-
 theorem ord_pos_of_not_isUnit {K : Type*} [Field K] [Algebra K F] (v : Place K F) (a : v.toValuationSubring)
     (ha0 : (a : F) ≠ 0) (hu : ¬ IsUnit a) : 0 < v.ord (a : F) := by
   have hle : v.adicValuation (a : F) ≤ 1 := by
@@ -452,13 +436,6 @@ theorem resOne_div_of_residue_eq (hker : RingHom.ker res = maximalIdeal O) {f g 
     Subtype.ext (by simp [div_eq_mul_inv])
   rw [this, map_mul, hrinv, heq, mul_inv_cancel₀ h0]
 
-theorem ResOne.ne_zero {f : F} (hf : ResOne O res f) : f ≠ 0 := by
-  obtain ⟨hf, hf1⟩ := hf
-  intro h
-  have : (⟨f, hf⟩ : O) = 0 := Subtype.ext h
-  rw [this, map_zero] at hf1
-  exact zero_ne_one hf1
-
 end ResOne
 
 section Chart
@@ -529,22 +506,12 @@ end Annulus
 section Quad
 variable (Ann : Annulus A F) (Q0 Q1 Q2 Q3 : Place L F)
 
-noncomputable def quadFactor : F :=
-  ((Ann.param - algebraMap L F (Q0.evalAt Ann.param)) * (Ann.param - algebraMap L F (Q1.evalAt Ann.param))) /
-  ((Ann.param - algebraMap L F (Q2.evalAt Ann.param)) * (Ann.param - algebraMap L F (Q3.evalAt Ann.param)))
-
 theorem param_sub_evalAt_ne_zero (Q : Place L F) (hQ : Q ∈ Ann.dom) :
     Ann.param - algebraMap L F (Q.evalAt Ann.param) ≠ 0 := by
   intro h
   have := Ann.ord_param_sub Q hQ
   rw [h, Place.ord_zero] at this
   exact zero_ne_one this
-
-theorem quadFactor_ne_zero (h0 : Q0 ∈ Ann.dom) (h1 : Q1 ∈ Ann.dom) (h2 : Q2 ∈ Ann.dom) (h3 : Q3 ∈ Ann.dom) :
-    quadFactor Ann Q0 Q1 Q2 Q3 ≠ 0 := by
-  unfold quadFactor
-  exact div_ne_zero (mul_ne_zero (param_sub_evalAt_ne_zero Ann Q0 h0) (param_sub_evalAt_ne_zero Ann Q1 h1))
-    (mul_ne_zero (param_sub_evalAt_ne_zero Ann Q2 h2) (param_sub_evalAt_ne_zero Ann Q3 h3))
 
 theorem ord_param_sub_evalAt_eq_single [DecidableEq (Place L F)] (P Q : Place L F) (hP : P ∈ Ann.dom)
     (hQ : Q ∈ Ann.dom) :
@@ -553,116 +520,7 @@ theorem ord_param_sub_evalAt_eq_single [DecidableEq (Place L F)] (P Q : Place L 
   · subst hPQ; rw [Finsupp.single_eq_same]; exact Ann.ord_param_sub P hP
   · rw [Finsupp.single_eq_of_ne hPQ]; exact ord_param_sub_evalAt_of_ne Ann P Q hP hQ hPQ
 
-theorem ord_quadFactor [DecidableEq (Place L F)] (P : Place L F) (hP : P ∈ Ann.dom)
-    (h0 : Q0 ∈ Ann.dom) (h1 : Q1 ∈ Ann.dom) (h2 : Q2 ∈ Ann.dom) (h3 : Q3 ∈ Ann.dom) :
-    P.ord (quadFactor Ann Q0 Q1 Q2 Q3) =
-      (Finsupp.single Q0 (1 : ℤ) + Finsupp.single Q1 (1 : ℤ) - Finsupp.single Q2 (1 : ℤ) -
-        Finsupp.single Q3 (1 : ℤ) : Place L F →₀ ℤ) P := by
-  unfold quadFactor
-  have n0 := param_sub_evalAt_ne_zero Ann Q0 h0
-  have n1 := param_sub_evalAt_ne_zero Ann Q1 h1
-  have n2 := param_sub_evalAt_ne_zero Ann Q2 h2
-  have n3 := param_sub_evalAt_ne_zero Ann Q3 h3
-  rw [div_eq_mul_inv, P.ord_mul (mul_ne_zero n0 n1) (inv_ne_zero (mul_ne_zero n2 n3)), P.ord_inv,
-    P.ord_mul n0 n1, P.ord_mul n2 n3,
-    ord_param_sub_evalAt_eq_single Ann P Q0 hP h0, ord_param_sub_evalAt_eq_single Ann P Q1 hP h1,
-    ord_param_sub_evalAt_eq_single Ann P Q2 hP h2, ord_param_sub_evalAt_eq_single Ann P Q3 hP h3]
-  simp only [Finsupp.coe_add, Finsupp.coe_sub, Pi.add_apply, Pi.sub_apply]
-  ring
-
 variable {Fb : Type w} [Field Fb] [Algebra (ResidueField A) Fb] (Cc : ComponentChart A F Fb)
-
-theorem resOne_quadFactor_src (hz : Ann.param ∈ Cc.integers) (hz0 : Cc.residue ⟨Ann.param, hz⟩ ≠ 0)
-    (h0 : Q0 ∈ Ann.dom) (h1 : Q1 ∈ Ann.dom) (h2 : Q2 ∈ Ann.dom) (h3 : Q3 ∈ Ann.dom) :
-    ResOne Cc.integers Cc.residue (quadFactor Ann Q0 Q1 Q2 Q3) := by
-  have hc : ∀ Q ∈ Ann.dom, ∃ h : Q.evalAt Ann.param ∈ A, (⟨Q.evalAt Ann.param, h⟩ : A) ∈ maximalIdeal A :=
-    fun Q hQ => (Ann.mem_dom Q hQ).2.2.1
-  obtain ⟨m0, r0⟩ := sub_const_mem_integers Cc Ann.param hz _ (hc Q0 h0)
-  obtain ⟨m1, r1⟩ := sub_const_mem_integers Cc Ann.param hz _ (hc Q1 h1)
-  obtain ⟨m2, r2⟩ := sub_const_mem_integers Cc Ann.param hz _ (hc Q2 h2)
-  obtain ⟨m3, r3⟩ := sub_const_mem_integers Cc Ann.param hz _ (hc Q3 h3)
-  have e : quadFactor Ann Q0 Q1 Q2 Q3 =
-      ((Ann.param - algebraMap L F (Q0.evalAt Ann.param)) / (Ann.param - algebraMap L F (Q2.evalAt Ann.param))) *
-      ((Ann.param - algebraMap L F (Q1.evalAt Ann.param)) / (Ann.param - algebraMap L F (Q3.evalAt Ann.param))) := by
-    unfold quadFactor; rw [mul_div_mul_comm]
-  rw [e]
-  refine resOne_mul _ _ ?_ ?_
-  · exact resOne_div_of_residue_eq _ _ Cc.ker_residue m0 m2 (by rw [r0, r2]) (by rw [r2]; exact hz0)
-  · exact resOne_div_of_residue_eq _ _ Cc.ker_residue m1 m3 (by rw [r1, r3]) (by rw [r3]; exact hz0)
-
-theorem resOne_quadFactor_tgt (z' : F) (hz' : z' ∈ Cc.integers) (hz'0 : Cc.residue ⟨z', hz'⟩ ≠ 0)
-    (hzz' : z' * Ann.param = algebraMap L F (Ann.modulus : L))
-    (h0 : Q0 ∈ Ann.dom) (h1 : Q1 ∈ Ann.dom) (h2 : Q2 ∈ Ann.dom) (h3 : Q3 ∈ Ann.dom)
-    (hbal : ∃ t ∈ maximalIdeal A, Q0.evalAt Ann.param * Q1.evalAt Ann.param =
-      Q2.evalAt Ann.param * Q3.evalAt Ann.param * (1 + ((t : A) : L))) :
-    ResOne Cc.integers Cc.residue (quadFactor Ann Q0 Q1 Q2 Q3) := by
-
-  have hdat : ∀ Q ∈ Ann.dom, Q.evalAt Ann.param ≠ 0 ∧ ∃ m : L, (∃ h : m ∈ A, (⟨m, h⟩ : A) ∈ maximalIdeal A) ∧
-      (Ann.modulus : L) = Q.evalAt Ann.param * m := by
-    intro Q hQ
-    obtain ⟨-, -, -, hc0, m, hm, hmod⟩ := Ann.mem_dom Q hQ
-    exact ⟨hc0, m, ⟨m.2, hm⟩, hmod⟩
-  obtain ⟨c00, m0, hm0, hmod0⟩ := hdat Q0 h0
-  obtain ⟨c10, m1, hm1, hmod1⟩ := hdat Q1 h1
-  obtain ⟨c20, m2, hm2, hmod2⟩ := hdat Q2 h2
-  obtain ⟨c30, m3, hm3, hmod3⟩ := hdat Q3 h3
-  obtain ⟨t, ht, hb⟩ := hbal
-  have hz'ne : z' ≠ 0 := by
-    intro h; apply hz'0
-    have : (⟨z', hz'⟩ : Cc.integers) = 0 := Subtype.ext h
-    rw [this, map_zero]
-
-  obtain ⟨g0, s0⟩ := sub_const_mem_integers Cc z' hz' m0 hm0
-  obtain ⟨g1, s1⟩ := sub_const_mem_integers Cc z' hz' m1 hm1
-  obtain ⟨g2, s2⟩ := sub_const_mem_integers Cc z' hz' m2 hm2
-  obtain ⟨g3, s3⟩ := sub_const_mem_integers Cc z' hz' m3 hm3
-  have hne : ∀ {m : L} (g : z' - algebraMap L F m ∈ Cc.integers), Cc.residue ⟨_, g⟩ = Cc.residue ⟨z', hz'⟩ →
-      z' - algebraMap L F m ≠ 0 := by
-    intro m g s h
-    apply hz'0; rw [← s]
-    have : (⟨_, g⟩ : Cc.integers) = 0 := Subtype.ext h
-    rw [this, map_zero]
-
-  have hfac : ∀ (c m : L), c ≠ 0 → (Ann.modulus : L) = c * m →
-      Ann.param - algebraMap L F c = (algebraMap L F c * z'⁻¹) * (-(z' - algebraMap L F m)) := by
-    intro c m hc hcm
-    have hz : Ann.param = algebraMap L F (Ann.modulus : L) * z'⁻¹ := by
-      rw [← hzz']; field_simp
-    rw [hz, hcm, map_mul]
-    field_simp
-    ring
-  have n2 := hne g2 s2
-  have n3 := hne g3 s3
-  have a2 : algebraMap L F (Q2.evalAt Ann.param) ≠ 0 := (map_ne_zero _).mpr c20
-  have a3 : algebraMap L F (Q3.evalAt Ann.param) ≠ 0 := (map_ne_zero _).mpr c30
-  have hs : algebraMap L F (Q0.evalAt Ann.param) * algebraMap L F (Q1.evalAt Ann.param) /
-      (algebraMap L F (Q2.evalAt Ann.param) * algebraMap L F (Q3.evalAt Ann.param)) = algebraMap L F (1 + (t : L)) := by
-    rw [div_eq_iff (mul_ne_zero a2 a3), ← map_mul, ← map_mul, ← map_mul, hb]
-    ring_nf
-  have hq : quadFactor Ann Q0 Q1 Q2 Q3 =
-      algebraMap L F (1 + (t : L)) *
-        (((z' - algebraMap L F m0) / (z' - algebraMap L F m2)) *
-         ((z' - algebraMap L F m1) / (z' - algebraMap L F m3))) := by
-    unfold quadFactor
-    rw [hfac _ _ c00 hmod0, hfac _ _ c10 hmod1, hfac _ _ c20 hmod2, hfac _ _ c30 hmod3]
-    have hW : (z'⁻¹ * z'⁻¹ : F) ≠ 0 := mul_ne_zero (inv_ne_zero hz'ne) (inv_ne_zero hz'ne)
-    calc _ = (algebraMap L F (Q0.evalAt Ann.param) * algebraMap L F (Q1.evalAt Ann.param) *
-              ((z' - algebraMap L F m0) * (z' - algebraMap L F m1)) * (z'⁻¹ * z'⁻¹)) /
-            (algebraMap L F (Q2.evalAt Ann.param) * algebraMap L F (Q3.evalAt Ann.param) *
-              ((z' - algebraMap L F m2) * (z' - algebraMap L F m3)) * (z'⁻¹ * z'⁻¹)) := by ring
-      _ = (algebraMap L F (Q0.evalAt Ann.param) * algebraMap L F (Q1.evalAt Ann.param) *
-              ((z' - algebraMap L F m0) * (z' - algebraMap L F m1))) /
-            (algebraMap L F (Q2.evalAt Ann.param) * algebraMap L F (Q3.evalAt Ann.param) *
-              ((z' - algebraMap L F m2) * (z' - algebraMap L F m3))) := by rw [mul_div_mul_right _ _ hW]
-      _ = (algebraMap L F (Q0.evalAt Ann.param) * algebraMap L F (Q1.evalAt Ann.param) /
-            (algebraMap L F (Q2.evalAt Ann.param) * algebraMap L F (Q3.evalAt Ann.param))) *
-            (((z' - algebraMap L F m0) * (z' - algebraMap L F m1)) /
-              ((z' - algebraMap L F m2) * (z' - algebraMap L F m3))) := by rw [mul_div_mul_comm]
-      _ = _ := by rw [hs, mul_div_mul_comm]
-  rw [hq]
-  refine resOne_mul _ _ (resOne_algebraMap_one_add Cc t ht) (resOne_mul _ _ ?_ ?_)
-  · exact resOne_div_of_residue_eq _ _ Cc.ker_residue g0 g2 (by rw [s0, s2]) (by rw [s2]; exact hz'0)
-  · exact resOne_div_of_residue_eq _ _ Cc.ker_residue g1 g3 (by rw [s1, s3]) (by rw [s3]; exact hz'0)
 
 end Quad
 

@@ -189,10 +189,6 @@ def kerSocle (q : ℕ) (A : ValuationSubring (AlgebraicClosure ℚ)) : AddSubgro
 
 variable {q : ℕ} {A : ValuationSubring (AlgebraicClosure ℚ)}
 
-theorem mem_kerSocle {y : JZero p} :
-    y ∈ kerSocle p q A ↔ ∀ g ∈ eisensteinMaximalIdeal p q, reductionModL A p (g • y) = 0 :=
-  Iff.rfl
-
 theorem natCast_smul_reduction_eq_zero {y : JZero p} (hy : y ∈ kerSocle p q A) :
     (q : ℤ) • reductionModL A p y = 0 := by
   have h := hy _ (natCast_mem_eisensteinMaximalIdeal p q)

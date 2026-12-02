@@ -51,10 +51,6 @@ theorem heq_castPt {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) (P : W₁.
     HEq P (castPt e P) :=
   (castPt_eq_iff_heq e P _).mp rfl
 
-theorem castPt_injective {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) :
-    Function.Injective (castPt e) :=
-  (castPt e).injective
-
 theorem map_castPt_rfl {W : WeierstrassCurve L} (H : AddSubgroup W.toAffine.Point) :
     H.map (castPt (rfl : W = W)).toAddMonoidHom = H := by
   ext P
@@ -587,9 +583,6 @@ variable {WA : WeierstrassCurve W₀.toValuationSubring} {κ₀ : VariableChange
 def ξ : V.toAffine.Point →+ (WA.map W₀.toValuationSubring.subtype).toAffine.Point :=
   (castPt hκ₀).toAddMonoidHom.comp (vcInvHom κ₀ V)
 
-theorem ξ_apply (P : V.toAffine.Point) :
-    ξ W₀ hκ₀ P = castPt hκ₀ (Point.vcInvFun κ₀ V.toAffine P) := rfl
-
 theorem heq_ξ (P : V.toAffine.Point) : HEq (Point.vcInvFun κ₀ V.toAffine P) (ξ W₀ hκ₀ P) :=
   heq_castPt hκ₀ _
 
@@ -940,11 +933,6 @@ theorem mem_transportCyc {E : WeierstrassCurve K} (γ : VariableChange K)
     (C : CycSub E.toAffine.Point N) {T : E.toAffine.Point} (hT : T ∈ C.1) :
     Point.vcInvFun γ E.toAffine T ∈ (transportCyc K N γ C).1 :=
   AddSubgroup.mem_map_of_mem (vcInvHom γ E) hT
-
-theorem exists_of_mem_transportCyc {E : WeierstrassCurve K} (γ : VariableChange K)
-    (C : CycSub E.toAffine.Point N) {T' : (γ • E).toAffine.Point}
-    (hT' : T' ∈ (transportCyc K N γ C).1) : ∃ T ∈ C.1, Point.vcInvFun γ E.toAffine T = T' :=
-  AddSubgroup.mem_map.mp hT'
 
 end Across
 

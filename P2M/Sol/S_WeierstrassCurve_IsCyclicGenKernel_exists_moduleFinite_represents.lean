@@ -155,12 +155,6 @@ lemma map_hU_monic {T : Type u} [CommRing T] (ψ : P B d →+* T) : ((hU B d).ma
 lemma hU_monic : (hU B d).Monic := by
   simpa only [Polynomial.map_id] using map_hU_monic (RingHom.id (P B d))
 
-lemma natDegree_hU_le : (hU B d).natDegree ≤ d := by
-  simpa only [Polynomial.map_id] using natDegree_map_hU_le (RingHom.id (P B d))
-
-lemma coeff_hU_d : (hU B d).coeff d = 1 := by
-  simpa only [Polynomial.map_id] using coeff_map_hU_d (RingHom.id (P B d))
-
 end univ
 
 section rep

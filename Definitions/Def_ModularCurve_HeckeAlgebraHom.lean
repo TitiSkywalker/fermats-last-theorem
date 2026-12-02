@@ -57,46 +57,13 @@ instance instIsNoetherian_addHom_int (N : ℕ) [NeZero N] :
   have := addHom_int_moduleFinite (G := (Gamma0 N))
   inferInstance
 
-theorem moduleEnd_addHom_int_moduleFinite [Group.FG G] :
-    Module.Finite ℤ (Module.End ℤ (Additive G →+ ℤ)) := by
-  haveI := addHom_int_moduleFinite (G := G)
-  set M := Additive G →+ ℤ
-  obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := ℤ) (M := M)
-  let ev : Module.End ℤ M →ₗ[ℤ] (s → M) :=
-    { toFun := fun f i => f (i : M)
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl }
-  refine Module.Finite.of_injective ev ?_
-  rw [← LinearMap.ker_eq_bot, eq_bot_iff]
-  intro f hf
-  simp only [Submodule.mem_bot, LinearMap.mem_ker] at hf ⊢
-  refine LinearMap.ext fun m => ?_
-  have hm : m ∈ (⊤ : Submodule ℤ M) := Submodule.mem_top
-  rw [← hs] at hm
-  refine Submodule.span_induction ?_ ?_ ?_ ?_ hm
-  · intro x hx
-    exact congrFun hf ⟨x, hx⟩
-  · simp
-  · intro x y _ _ ihx ihy
-    simp [map_add, ihx, ihy]
-  · intro c x _ ihx
-    simp [map_smul, ihx]
-
 end FGInfrastructure
 
 section Vocabulary
 
 variable (N ℓ : ℕ) [NeZero ℓ]
 
-noncomputable def heckeOperatorEndHom : Module.End ℤ (Additive (Gamma0 N) →+ ℤ) :=
-  AddMonoidHom.toIntLinearMap (HeckeEis.heckeOperatorHom N ℓ ℤ)
-
 variable [NeZero N] (S : Set ℕ)
-
-noncomputable def heckeAlgebraHom :
-    Subalgebra ℤ (Module.End ℤ (Additive (Gamma0 N) →+ ℤ)) :=
-  Algebra.adjoin ℤ
-    {T | ∃ (ℓ : ℕ) (_ : NeZero ℓ), ℓ.Prime ∧ ℓ ∉ S ∧ T = heckeOperatorEndHom N ℓ}
 
 end Vocabulary
 

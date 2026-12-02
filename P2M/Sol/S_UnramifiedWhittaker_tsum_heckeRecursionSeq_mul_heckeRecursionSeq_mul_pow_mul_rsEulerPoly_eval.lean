@@ -32,24 +32,10 @@ theorem mul_mul_recursion_of_recursion (s p s' p' : R) (h h' : ℕ → R)
   rw [e4, f4, e3, f3, e2, f2]
   ring
 
-theorem rsEulerPoly_zero_eq_prod (x₁ x₂ y₁ y₂ : R) :
-    LanglandsTunnell.RankinSelberg.rsEulerPoly (x₁ + x₂) (x₁ * x₂) (y₁ + y₂) (y₁ * y₂) 0 =
-      (C 1 - C (x₁ * y₁) * X) * (C 1 - C (x₁ * y₂) * X) *
-        ((C 1 - C (x₂ * y₁) * X) * (C 1 - C (x₂ * y₂) * X)) := by
-  simp only [LanglandsTunnell.RankinSelberg.rsEulerPoly, map_add, map_sub, map_neg, map_mul, map_pow,
-    map_ofNat, map_one, map_zero]
-  ring
-
 theorem eval_rsEulerPoly_zero (s p s' p' x : R) :
     (LanglandsTunnell.RankinSelberg.rsEulerPoly s p s' p' 0).eval x =
       1 - s * s' * x + (s ^ 2 * p' + p * s' ^ 2 - 2 * p * p') * x ^ 2
         - s * p * s' * p' * x ^ 3 + p ^ 2 * p' ^ 2 * x ^ 4 := by
-  simp only [LanglandsTunnell.RankinSelberg.rsEulerPoly, eval_add, eval_mul, eval_C, eval_X, eval_pow]
-  ring
-
-theorem eval_rsEulerPoly_scale (c a b e₁ e₂ e₃ x : R) :
-    (LanglandsTunnell.RankinSelberg.rsEulerPoly (c * a) (c ^ 2 * b) e₁ e₂ e₃).eval x =
-      (LanglandsTunnell.RankinSelberg.rsEulerPoly a b e₁ e₂ e₃).eval (c * x) := by
   simp only [LanglandsTunnell.RankinSelberg.rsEulerPoly, eval_add, eval_mul, eval_C, eval_X, eval_pow]
   ring
 
@@ -128,70 +114,6 @@ theorem tsum_heckeRecursionSeq_mul_heckeRecursionSeq_mul_pow_mul_eval_rsEulerPol
   rw [hfun] at hsum ⊢
   rw [tsum_mul_mul_pow_mul_eval_rsEulerPoly lam (N * om) lam' (N * om') _ _ a0 a1 b0 b1 ha hb _ hsum]
   field_simp
-
-theorem conj_heckeRecursionSeq (N lam om : ℂ) (m : ℕ) :
-    (starRingEnd ℂ) (heckeRecursionSeq N lam om m) =
-      heckeRecursionSeq ((starRingEnd ℂ) N) ((starRingEnd ℂ) lam) ((starRingEnd ℂ) om) m := by
-  induction m using Nat.strong_induction_on with
-  | _ m ih =>
-    match m, ih with
-    | 0, _ => simp [heckeRecursionSeq]
-    | 1, _ => simp [heckeRecursionSeq]
-    | m + 2, ih =>
-      rw [heckeRecursionSeq, heckeRecursionSeq, map_div₀, map_sub, map_mul, map_mul,
-        ih (m + 1) (by omega), ih m (by omega)]
-
-theorem norm_pow_mul_heckeRecursionSeq_le (N lam om : ℂ) (hN : N ≠ 0) (m : ℕ) :
-    ‖N ^ m * heckeRecursionSeq N lam om m‖ ≤ (max 1 (‖lam‖ + ‖N * om‖)) ^ m := by
-  obtain ⟨a0, a1, ha⟩ := pow_mul_heckeRecursionSeq_rec N lam om hN
-  set M := max 1 (‖lam‖ + ‖N * om‖) with hM
-  have hM1 : 1 ≤ M := le_max_left _ _
-  have hlam : ‖lam‖ ≤ M := le_trans (le_add_of_nonneg_right (norm_nonneg _)) (le_max_right _ _)
-  induction m using Nat.strong_induction_on with
-  | _ m ih =>
-    match m, ih with
-    | 0, _ => simp [heckeRecursionSeq]
-    | 1, _ => rw [a1, pow_one]; exact hlam
-    | m + 2, ih =>
-      rw [ha m]
-      have i1 := ih (m + 1) (by omega)
-      have i0 := ih m (by omega)
-      calc ‖lam * (N ^ (m + 1) * heckeRecursionSeq N lam om (m + 1)) -
-              N * om * (N ^ m * heckeRecursionSeq N lam om m)‖
-          ≤ ‖lam‖ * M ^ (m + 1) + ‖N * om‖ * M ^ m := by
-            refine (norm_sub_le _ _).trans (add_le_add ?_ ?_)
-            · rw [norm_mul]; exact mul_le_mul_of_nonneg_left i1 (norm_nonneg _)
-            · rw [norm_mul]; exact mul_le_mul_of_nonneg_left i0 (norm_nonneg _)
-        _ ≤ ‖lam‖ * M ^ (m + 1) + ‖N * om‖ * M ^ (m + 1) := by
-            have hp : M ^ m ≤ M ^ (m + 1) := pow_le_pow_right₀ hM1 (Nat.le_succ m)
-            have := mul_le_mul_of_nonneg_left hp (norm_nonneg (N * om))
-            linarith
-        _ = (‖lam‖ + ‖N * om‖) * M ^ (m + 1) := by ring
-        _ ≤ M * M ^ (m + 1) := by gcongr; exact le_max_right _ _
-        _ = M ^ (m + 2) := by ring
-
-theorem summable_heckeRecursionSeq_mul_heckeRecursionSeq_mul_pow
-    (N lam om lam' om' : ℂ) (hN : N ≠ 0) (y : ℂ)
-    (hy : ‖y‖ * (max 1 (‖lam‖ + ‖N * om‖)) * (max 1 (‖lam'‖ + ‖N * om'‖)) < ‖N‖ ^ 2) :
-    Summable fun m : ℕ => heckeRecursionSeq N lam om m * heckeRecursionSeq N lam' om' m * y ^ m := by
-  set M := max 1 (‖lam‖ + ‖N * om‖)
-  set M' := max 1 (‖lam'‖ + ‖N * om'‖)
-  have hNn : 0 < ‖N‖ ^ 2 := by positivity
-  set r : ℝ := ‖y‖ * M * M' / ‖N‖ ^ 2 with hr
-  have hr0 : 0 ≤ r := by positivity
-  have hr1 : r < 1 := by rw [hr, div_lt_one hNn]; exact hy
-  refine Summable.of_norm_bounded (summable_geometric_of_lt_one hr0 hr1) (fun m => ?_)
-  have e : heckeRecursionSeq N lam om m * heckeRecursionSeq N lam' om' m * y ^ m =
-      (N ^ m * heckeRecursionSeq N lam om m) * (N ^ m * heckeRecursionSeq N lam' om' m) * (y / N ^ 2) ^ m := by
-    rw [div_pow, ← pow_mul, mul_comm 2 m, pow_mul]
-    field_simp
-  rw [e, norm_mul, norm_mul, norm_pow, norm_div, norm_pow, hr,
-    show (‖y‖ * M * M' / ‖N‖ ^ 2) ^ m = M ^ m * M' ^ m * (‖y‖ / ‖N‖ ^ 2) ^ m by ring]
-  have b1 := norm_pow_mul_heckeRecursionSeq_le N lam om hN m
-  have b2 := norm_pow_mul_heckeRecursionSeq_le N lam' om' hN m
-  have : ‖N ^ m * heckeRecursionSeq N lam om m‖ * ‖N ^ m * heckeRecursionSeq N lam' om' m‖ ≤ M ^ m * M' ^ m :=
-    mul_le_mul b1 b2 (norm_nonneg _) (by positivity)
-  gcongr
 
 end Analytic
 

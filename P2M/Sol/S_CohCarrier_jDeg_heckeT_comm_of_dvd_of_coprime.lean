@@ -329,11 +329,6 @@ theorem conjUpperMat_congr {A B : SL(2, ℤ)} (hAB : A = B) (hA : (ℓ : ℤ) �
   subst hAB
   rfl
 
-theorem conjLowerMat_congr {A B : SL(2, ℤ)} (hAB : A = B) (hA : (d : ℤ) ∣ A 1 0) (hB : (d : ℤ) ∣ B 1 0) :
-    conjLowerMat d A hA = conjLowerMat d B hB := by
-  subst hAB
-  rfl
-
 theorem SL2_mul_apply (A B : SL(2, ℤ)) (i j : Fin 2) :
     (A * B) i j = A i 0 * B 0 j + A i 1 * B 1 j := by
   simp [Matrix.mul_apply, Fin.sum_univ_two]

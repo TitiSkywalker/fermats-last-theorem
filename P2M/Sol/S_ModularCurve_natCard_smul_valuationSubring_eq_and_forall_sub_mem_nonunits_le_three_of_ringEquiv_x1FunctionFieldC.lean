@@ -97,27 +97,8 @@ theorem coe_constExt (f : ↥(x1FunctionFieldC κ M)) :
   (ModularCurve.exists_ringHom_qExpFunctionFieldC_coe_eq_coeffMap (algebraMap κ κ')
     (CongruenceSubgroup.Gamma1 M)).choose_spec f
 
-theorem constExt_eq_of_coe_eq_jqModC (J : ↥(x1FunctionFieldC κ M)) (J' : ↥(x1FunctionFieldC κ' M))
-    (hJ : (J : LaurentSeries κ) = jqModC κ) (hJ' : (J' : LaurentSeries κ') = jqModC κ') :
-    constExt κ κ' M J = J' := by
-  apply Subtype.ext
-  rw [coe_constExt, hJ, hJ']
-  exact map_jqModC (algebraMap κ κ')
-
-theorem constExt_algebraMap (c : κ) :
-    constExt κ κ' M (algebraMap κ ↥(x1FunctionFieldC κ M) c) =
-      algebraMap κ' ↥(x1FunctionFieldC κ' M) (algebraMap κ κ' c) := by
-  apply Subtype.ext
-  rw [coe_constExt, coe_algebraMap_x1FunctionFieldC, coe_algebraMap_x1FunctionFieldC, coeffMap_algebraMap_const]
-
 @[reducible] def constExtAlgebra : Algebra ↥(x1FunctionFieldC κ M) ↥(x1FunctionFieldC κ' M) :=
   (constExt κ κ' M).toAlgebra
-
-theorem coe_algebraMap_constExtAlgebra (f : ↥(x1FunctionFieldC κ M)) :
-    letI := constExtAlgebra κ κ' M
-    ((algebraMap ↥(x1FunctionFieldC κ M) ↥(x1FunctionFieldC κ' M) f : ↥(x1FunctionFieldC κ' M)) :
-        LaurentSeries κ') = coeffMap (algebraMap κ κ') (f : LaurentSeries κ) :=
-  coe_constExt κ κ' M f
 
 variable [Algebra ↥(x1FunctionFieldC κ M) ↥(x1FunctionFieldC κ' M)]
   (hι : ∀ f : ↥(x1FunctionFieldC κ M),
@@ -243,10 +224,6 @@ theorem transcendental_of_coe_eq_jqModC (J : ↥(x1FunctionFieldC κ M))
   rw [← hJ, hc, HahnSeries.C_apply, HahnSeries.coeff_single_of_ne (by decide)] at h1
   exact zero_ne_one h1
 
-theorem transcendental_coe_of_coe_eq_jqModC (J : ↥(x1FunctionFieldC κ M))
-    (hJ : (J : LaurentSeries κ) = jqModC κ) : Transcendental κ (J : LaurentSeries κ) := fun h =>
-  transcendental_of_coe_eq_jqModC κ M J hJ (IntermediateField.isAlgebraic_iff.mpr h)
-
 end P6
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
@@ -361,37 +338,6 @@ theorem ord_prod_sub_algebraMap (W : Place k F) (J' : F) (hJ'W : J' ∈ W.toValu
     rw [W.ord_algebraMap] at h1
     exact absurd h1 (by norm_num)
 
-theorem exists_unique_ord_sub_algebraMap_pos (W : Place k F) (J' : F) (hJ'W : J' ∈ W.toValuationSubring)
-    (S : Finset k) (hne : ∀ β ∈ S, J' ≠ algebraMap k F β) {n : ℤ} (hn : 1 ≤ n)
-    (hprod : W.ord (∏ β ∈ S, (J' - algebraMap k F β)) = n) :
-    ∃ β₀ ∈ S, W.ord (J' - algebraMap k F β₀) = n ∧
-      ∀ β ∈ S, β ≠ β₀ → W.ord (J' - algebraMap k F β) = 0 := by
-  classical
-  obtain ⟨hsum, hnn, huniq⟩ := ord_prod_sub_algebraMap W J' hJ'W S hne
-  rw [hsum] at hprod
-
-  have hex : ∃ β₀ ∈ S, 1 ≤ W.ord (J' - algebraMap k F β₀) := by
-    by_contra hno
-    push_neg at hno
-    have : ∑ β ∈ S, W.ord (J' - algebraMap k F β) ≤ 0 := by
-      apply Finset.sum_nonpos
-      intro β hβ
-      have := hno β hβ
-      omega
-    omega
-  obtain ⟨β₀, hβ₀, h₀⟩ := hex
-  have hzero : ∀ β ∈ S, β ≠ β₀ → W.ord (J' - algebraMap k F β) = 0 := by
-    intro β hβ hb
-    have h := hnn β hβ
-    by_contra hz
-    have h1 : 1 ≤ W.ord (J' - algebraMap k F β) := by omega
-    exact hb (huniq β hβ β₀ hβ₀ h1 h₀)
-  refine ⟨β₀, hβ₀, ?_, hzero⟩
-  rw [← hprod, ← Finset.add_sum_erase S _ hβ₀]
-  have : ∑ β ∈ S.erase β₀, W.ord (J' - algebraMap k F β) = 0 :=
-    Finset.sum_eq_zero (fun β hβ => hzero β (Finset.mem_of_mem_erase hβ) (Finset.ne_of_mem_erase hβ))
-  rw [this, add_zero]
-
 section OrdHelpers
 
 variable {K : Type*} [Field K] {F' : Type*} [Field F'] [Algebra K F']
@@ -408,18 +354,6 @@ theorem Place.ord_eq_of_span_eq_pow (v : Place K F') {f : ↥v.toValuationSubrin
     rw [hf, Ideal.span_singleton_zero] at h
     exact (pow_ne_zero n (IsDiscreteValuationRing.not_a_field ↥v.toValuationSubring)) h.symm
   exact (span_singleton_eq_maximalIdeal_pow_iff_ord_eq v f hf n).mp h
-
-theorem Place.mem_maximalIdeal_of_ord_pos (v : Place K F') {f : ↥v.toValuationSubring}
-    (h : 0 < v.ord (f : F')) : f ∈ IsLocalRing.maximalIdeal ↥v.toValuationSubring := by
-  have hf : (f : F') ≠ 0 := by
-    intro h0; rw [h0, Place.ord_zero] at h; exact lt_irrefl _ h
-  have := (mem_nonunits_iff_one_le_ord v hf).mpr h
-  exact (ValuationSubring.coe_mem_nonunits_iff).mp this
-
-theorem Place.ord_eq_zero_of_isUnit (v : Place K F') {f : ↥v.toValuationSubring} (hu : IsUnit f) :
-    v.ord (f : F') = 0 := by
-  have := v.ord_coe_unit hu.unit
-  simpa only [IsUnit.unit_spec] using this
 
 theorem Place.ord_multiset_prod_sub_algebraMap (W : Place K F') (J' : F') (hJ'W : J' ∈ W.toValuationSubring)
     (hJ' : ∀ β : K, J' ≠ algebraMap K F' β) (S : Multiset K) (hS : S.Nodup) :

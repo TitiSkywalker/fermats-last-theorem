@@ -42,17 +42,6 @@ theorem mul_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T
   obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
   rfl
 
-theorem one_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) : (G.one t₁).1 = (G.one t₂).1 := by
-  subst h; rfl
-
-theorem inv_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) (P₁ : SchemeHomOver t₁ f) (P₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) :
-    (G.inv t₁ P₁).1 = (G.inv t₂ P₂).1 := by
-  subst h
-  obtain rfl : P₁ = P₂ := Subtype.ext hP
-  rfl
-
 theorem toBase_injective {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     Function.Injective
       (baseChangePointToBase ι : SchemeHomOver t' (baseChangeStr ι f) → SchemeHomOver (t' ≫ ι) f) :=
@@ -76,10 +65,6 @@ theorem bcEndo_snd : bcEndo ι φ hφ ≫ pullback.snd f ι = pullback.snd f ι 
 theorem bcEndo_over : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f :=
   pullback.lift_snd _ _ _
 
-theorem bcEndo_congr {φ ψ : A ⟶ A} (h : φ = ψ) (hφ : φ ≫ f = f) (hψ : ψ ≫ f = f) :
-    bcEndo ι φ hφ = bcEndo ι ψ hψ := by
-  subst h; rfl
-
 theorem bcEndo_eq_id {φ : A ⟶ A} (h : φ = 𝟙 A) (hφ : φ ≫ f = f) : bcEndo ι φ hφ = 𝟙 _ := by
   subst h
   apply pullback.hom_ext
@@ -99,28 +84,6 @@ theorem toBase_pushPt {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
     baseChangePointToBase ι (pushPt (bcEndo ι φ hφ) h' P) = pushPt φ hφ (baseChangePointToBase ι P) := by
   apply Subtype.ext
   simp only [baseChangePointToBase_coe, mapPt_coe, Category.assoc, bcEndo_fst]
-
-theorem pushPt_bcEndo_mul (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      pushPt φ hφ (G.mul t P Q) = G.mul t (pushPt φ hφ P) (pushPt φ hφ Q))
-    (h' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t' (baseChangeStr ι f)) :
-    pushPt (bcEndo ι φ hφ) h' ((G.baseChange ι).mul t' P Q) =
-      (G.baseChange ι).mul t' (pushPt (bcEndo ι φ hφ) h' P) (pushPt (bcEndo ι φ hφ) h' Q) := by
-  apply toBase_injective ι t'
-  rw [toBase_pushPt, baseChangePointToBase_mul, baseChangePointToBase_mul, H, toBase_pushPt, toBase_pushPt]
-
-theorem pushPt_bcEndo_add (G : RelativeGroupLaw R f) {χ ψ : A ⟶ A} (hχ : χ ≫ f = f) (hψ : ψ ≫ f = f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      pushPt χ hχ P = G.mul t (pushPt φ hφ P) (pushPt ψ hψ P))
-    (hχ' : bcEndo ι χ hχ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    (hφ' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    (hψ' : bcEndo ι ψ hψ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    pushPt (bcEndo ι χ hχ) hχ' P =
-      (G.baseChange ι).mul t' (pushPt (bcEndo ι φ hφ) hφ' P) (pushPt (bcEndo ι ψ hψ) hψ' P) := by
-  apply toBase_injective ι t'
-  rw [toBase_pushPt, baseChangePointToBase_mul, H, toBase_pushPt, toBase_pushPt]
 
 end Endo
 
@@ -143,105 +106,7 @@ theorem bcLev_fst : bcLev ι f lev ≫ pullback.fst f ι = pullback.fst (lev ≫
 theorem bcLev_snd : bcLev ι f lev ≫ pullback.snd f ι = pullback.snd (lev ≫ f) ι :=
   pullback.lift_snd _ _ _
 
-theorem bcLev_comp_baseChangeStr : bcLev ι f lev ≫ baseChangeStr ι f = pullback.snd (lev ≫ f) ι :=
-  pullback.lift_snd _ _ _
-
-theorem isPullback_fst_bcLev :
-    IsPullback (pullback.fst (lev ≫ f) ι) (bcLev ι f lev) lev (pullback.fst f ι) := by
-  refine IsPullback.of_bot ?_ (bcLev_fst ι f lev).symm (IsPullback.of_hasPullback f ι)
-  rw [bcLev_snd]
-  exact IsPullback.of_hasPullback (lev ≫ f) ι
-
-theorem isClosedImmersion_bcLev [IsClosedImmersion lev] : IsClosedImmersion (bcLev ι f lev) :=
-  MorphismProperty.of_isPullback (isPullback_fst_bcLev ι f lev) ‹_›
-
-theorem isFinite_bcLev_comp [IsFinite (lev ≫ f)] : IsFinite (bcLev ι f lev ≫ baseChangeStr ι f) := by
-  rw [bcLev_comp_baseChangeStr]; infer_instance
-
-theorem flat_bcLev_comp [Flat (lev ≫ f)] : Flat (bcLev ι f lev ≫ baseChangeStr ι f) := by
-  rw [bcLev_comp_baseChangeStr]; infer_instance
-
-theorem locallyOfFinitePresentation_bcLev_comp [LocallyOfFinitePresentation (lev ≫ f)] :
-    LocallyOfFinitePresentation (bcLev ι f lev ≫ baseChangeStr ι f) := by
-  rw [bcLev_comp_baseChangeStr]; infer_instance
-
-theorem factorsThrough_bcLev_iff {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
-    (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P ↔ FactorsThrough lev (baseChangePointToBase ι P) := by
-  constructor
-  · rintro ⟨P₀, hP₀⟩
-    refine ⟨P₀ ≫ pullback.fst (lev ≫ f) ι, ?_⟩
-    rw [baseChangePointToBase_coe, ← hP₀, Category.assoc, Category.assoc, bcLev_fst]
-  · rintro ⟨Q₀, hQ₀⟩
-    rw [baseChangePointToBase_coe] at hQ₀
-    refine ⟨pullback.lift Q₀ (P.1 ≫ pullback.snd f ι) ?_, ?_⟩
-    · rw [← Category.assoc, hQ₀, Category.assoc, Category.assoc, pullback.condition]
-    · apply pullback.hom_ext
-      · rw [Category.assoc, bcLev_fst, ← Category.assoc, pullback.lift_fst, hQ₀]
-      · rw [Category.assoc, bcLev_snd, pullback.lift_snd]
-
-theorem toBase_nsmulPt (G : RelativeGroupLaw R f) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R'))
-    (n : ℕ) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    baseChangePointToBase ι (nsmulPt (G.baseChange ι) t' n P) =
-      nsmulPt G (t' ≫ ι) n (baseChangePointToBase ι P) := by
-  induction n with
-  | zero => exact baseChangePointToBase_one ι G t'
-  | succ n ih => simp only [nsmulPt, baseChangePointToBase_mul, ih]
-
-theorem lev_sub_bc (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      FactorsThrough lev P → FactorsThrough lev Q → FactorsThrough lev (G.mul t P Q) ∧ FactorsThrough lev (G.inv t P))
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → FactorsThrough (bcLev ι f lev) Q →
-      FactorsThrough (bcLev ι f lev) ((G.baseChange ι).mul t' P Q) ∧
-        FactorsThrough (bcLev ι f lev) ((G.baseChange ι).inv t' P) := by
-  intro hP hQ
-  rw [factorsThrough_bcLev_iff] at hP hQ
-  rw [factorsThrough_bcLev_iff, factorsThrough_bcLev_iff, baseChangePointToBase_mul, baseChangePointToBase_inv]
-  exact H _ _ _ hP hQ
-
-theorem lev_one_bc (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)), FactorsThrough lev (G.one t))
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
-    FactorsThrough (bcLev ι f lev) ((G.baseChange ι).one t') := by
-  rw [factorsThrough_bcLev_iff, baseChangePointToBase_one]
-  exact H _
-
-theorem lev_torsion_bc (G : RelativeGroupLaw R f) (N : ℕ)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      FactorsThrough lev P → nsmulPt G t N P = G.one t)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → nsmulPt (G.baseChange ι) t' N P = (G.baseChange ι).one t' := by
-  intro hP
-  rw [factorsThrough_bcLev_iff] at hP
-  apply toBase_injective ι t'
-  rw [toBase_nsmulPt, baseChangePointToBase_one]
-  exact H _ _ hP
-
-theorem lev_stable_bc (φ : A ⟶ A) (hφ : φ ≫ f = f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      FactorsThrough lev P → FactorsThrough lev (pushPt φ hφ P))
-    (h' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → FactorsThrough (bcLev ι f lev) (pushPt (bcEndo ι φ hφ) h' P) := by
-  intro hP
-  rw [factorsThrough_bcLev_iff] at hP
-  rw [factorsThrough_bcLev_iff, toBase_pushPt]
-  exact H _ _ hP
-
 end Lev
-
-theorem geometricallyConnected_baseChangeStr [GeometricallyConnected f] :
-    GeometricallyConnected (baseChangeStr ι f) :=
-  inferInstance
-
-theorem abelianSchemePropertyBundle_bc (hb : AbelianSchemePropertyBundle R f) [GeometricallyConnected f]
-    (G' : RelativeGroupLaw R' (baseChangeStr ι f)) :
-    AbelianSchemePropertyBundle R' (baseChangeStr ι f) where
-  smooth := have := hb.smooth; inferInstance
-  proper := have := hb.proper; inferInstance
-  connectedFibres s := (baseChangeStr ι f).isConnected_preimage_singleton s
-  hasGroupLaw := ⟨G'⟩
 
 section Comparison
 
@@ -315,20 +180,6 @@ theorem bcComparisonSub_fst : bcComparisonSub ι p j j' hj g hg lev pC gC hgC �
 theorem bcComparisonSub_snd :
     bcComparisonSub ι p j j' hj g hg lev pC gC hgC ≫ pullback.snd (lev ≫ f) ι = pC ≫ p ≫ j' :=
   pullback.lift_snd _ _ _
-
-theorem bcComparisonSub_bcLev :
-    bcComparisonSub ι p j j' hj g hg lev pC gC hgC ≫ bcLev ι f lev = pC ≫ bcComparison ι p j j' hj g hg := by
-  apply pullback.hom_ext
-  · simp only [Category.assoc, bcLev_fst, bcComparisonSub_fst_assoc, bcComparison_fst]
-    exact hgC.w
-  · simp only [Category.assoc, bcLev_snd, bcComparisonSub_snd, bcComparison_snd]
-
-theorem isPullback_bcComparisonSub :
-    IsPullback (bcComparisonSub ι p j j' hj g hg lev pC gC hgC) pC (bcLev ι f lev)
-      (bcComparison ι p j j' hj g hg) := by
-  refine IsPullback.of_right ?_ (bcComparisonSub_bcLev ι p j j' hj g hg lev pC gC hgC) (isPullback_fst_bcLev ι f lev)
-  rw [bcComparisonSub_fst, bcComparison_fst]
-  exact hgC
 
 end Sub
 
@@ -431,13 +282,6 @@ theorem bundle_baseChange {R : Type u} [CommRing R] {R' : Type u} [CommRing R'] 
   exact ⟨⟨inferInstance, inferInstance, fun x => (pullback.snd f ι).isConnected_preimage_singleton x, ⟨G.baseChange ι⟩⟩,
     inferInstance⟩
 
-theorem fg_restrictScalars {L : Type u} [CommRing L] (R₁ : Subalgebra ℤ L) (T : Subalgebra ↥R₁ L)
-    (h₁ : R₁.FG) (h₂ : T.FG) : (T.restrictScalars ℤ).FG := by
-  have i1 : Algebra.FiniteType ℤ ↥R₁ := (Subalgebra.fg_iff_finiteType _).1 h₁
-  have i2 : Algebra.FiniteType ↥R₁ ↥T := (Subalgebra.fg_iff_finiteType _).1 h₂
-  have i3 : Algebra.FiniteType ℤ ↥T := Algebra.FiniteType.trans i1 i2
-  exact (Subalgebra.fg_iff_finiteType (T.restrictScalars ℤ)).2 i3
-
 end NoethKit19
 
 namespace EndKit19
@@ -477,20 +321,9 @@ p2m_reactivate "P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalg
     (Pts.mk G P).val = P := rfl
 
 p2m_reactivate "P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.EndKit19.Endo P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.EndKit19.Pts"
-theorem Endo.mul_val (u v : Endo G) : (u * v).val = G.mul f u.val v.val := rfl
-theorem Endo.one_val : (1 : Endo G).val = G.one f := rfl
-theorem Endo.inv_val (u : Endo G) : (u⁻¹).val = G.inv f u.val := rfl
-theorem Pts.mul_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P Q : Pts G t) :
-    (P * Q).val = G.mul t P.val Q.val := rfl
-theorem Pts.one_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} : (1 : Pts G t).val = G.one t := rfl
-theorem Pts.inv_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : Pts G t) : (P⁻¹).val = G.inv t P.val := rfl
-
 theorem Endo.ext {u v : Endo G} (h : u.val.1 = v.val.1) : u = v := Subtype.ext h
 theorem Pts.ext {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {P Q : Pts G t} (h : P.val.1 = Q.val.1) : P = Q :=
   Subtype.ext h
-theorem Pts.val_injective {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} :
-    Function.Injective (Pts.val : Pts G t → SchemeHomOver t f) := fun _ _ h => h
-
 theorem pushPt_mul_coe (u v : SchemeHomOver f f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     pushPt (G.mul f u v).1 (G.mul f u v).2 P = G.mul t (pushPt u.1 u.2 P) (pushPt v.1 v.2 P) := by
   have h := G.mul_natural f t P.1 P.2 u v
@@ -512,9 +345,6 @@ def ev {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t
     map_one' := Pts.ext (congrArg Subtype.val (pushPt_one_coe (G := G) P))
     map_mul' := fun u v => Pts.ext (congrArg Subtype.val (pushPt_mul_coe (G := G) u.val v.val P)) }
 
-theorem ev_apply_val {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) (u : Endo G) :
-    (ev P u).val = pushPt u.val.1 u.val.2 P := rfl
-
 structure IsHom (u : Endo G) : Prop where
   out : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
     pushPt u.val.1 u.val.2 (G.mul t P Q) = G.mul t (pushPt u.val.1 u.val.2 P) (pushPt u.val.1 u.val.2 Q)
@@ -529,38 +359,6 @@ theorem IsHom.ev_one {u : Endo G} (hu : IsHom u) {T : Scheme.{u}} (t : T ⟶ Spe
   rw [mul_one] at h
   have h2 : ev (1 : Pts G t).val u * ev (1 : Pts G t).val u = ev (1 : Pts G t).val u * 1 := by rw [mul_one]; exact h.symm
   exact mul_left_cancel h2
-
-theorem IsHom.ev_inv [IsComm G] {u : Endo G} (hu : IsHom u) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (P : Pts G t) : ev (P⁻¹).val u = (ev P.val u)⁻¹ := by
-  apply eq_inv_of_mul_eq_one_left
-  rw [← hu.ev_mul, inv_mul_cancel]; exact hu.ev_one t
-
-theorem isHom_one : IsHom (1 : Endo G) := by
-  refine ⟨fun t P Q => ?_⟩
-  show pushPt (G.one f).1 (G.one f).2 _ = G.mul t (pushPt (G.one f).1 (G.one f).2 P) (pushPt (G.one f).1 (G.one f).2 Q)
-  rw [pushPt_one_coe, pushPt_one_coe, pushPt_one_coe, G.one_mul]
-
-theorem isHom_mul [IsComm G] {u v : Endo G} (hu : IsHom u) (hv : IsHom v) : IsHom (u * v) := by
-  refine ⟨fun t P Q => ?_⟩
-  have key : ev (Pts.mk G P * Pts.mk G Q).val (u * v) = ev P (u * v) * ev Q (u * v) := by
-    rw [map_mul, map_mul, map_mul, hu.ev_mul, hv.ev_mul]
-    simp only [Pts.val_mk]
-    rw [mul_mul_mul_comm]
-  exact congrArg Pts.val key
-
-theorem isHom_inv [IsComm G] {u : Endo G} (hu : IsHom u) : IsHom u⁻¹ := by
-  refine ⟨fun t P Q => ?_⟩
-  have key : ev (Pts.mk G P * Pts.mk G Q).val u⁻¹ = ev P u⁻¹ * ev Q u⁻¹ := by
-    rw [map_inv, map_inv, map_inv, hu.ev_mul, mul_inv]; rfl
-  exact congrArg Pts.val key
-
-def homSubgroup [IsComm G] : Subgroup (Endo G) :=
-  { carrier := {u | IsHom u}
-    one_mem' := isHom_one
-    mul_mem' := fun hu hv => isHom_mul hu hv
-    inv_mem' := fun hu => isHom_inv hu }
-
-theorem mem_homSubgroup [IsComm G] {u : Endo G} : u ∈ homSubgroup ↔ IsHom u := Iff.rfl
 
 def compE (u v : Endo G) : Endo G := Endo.mk G ⟨u.val.1 ≫ v.val.1, by rw [Category.assoc, v.val.2, u.val.2]⟩
 
@@ -596,76 +394,11 @@ def compRight (w : Endo G) (hw : IsHom w) : Endo G →* Endo G :=
 
 @[scoped simp] theorem compRight_apply (w : Endo G) (hw : IsHom w) (u : Endo G) : compRight w hw u = compE u w := rfl
 
-theorem compE_assoc (u v w : Endo G) : compE (compE u v) w = compE u (compE v w) :=
-  Endo.ext (by simp only [compE_val_coe, Category.assoc])
-
-theorem isHom_compE {u v : Endo G} (hu : IsHom u) (hv : IsHom v) : IsHom (compE u v) := by
-  refine ⟨fun t P Q => ?_⟩
-  have e : ∀ X : SchemeHomOver t f, pushPt (compE u v).val.1 (compE u v).val.2 X =
-      pushPt v.val.1 v.val.2 (pushPt u.val.1 u.val.2 X) := fun X => Subtype.ext (by simp [mapPt_coe, Category.assoc])
-  rw [e, e, e, hu.out, hv.out]
-
 section Lin
 
 variable {ι : Type} [Fintype ι] {M : Type*} [CommGroup M]
 
-def lin (Ψ : ι → M) (c : ι → ℤ) : M := ∏ i, Ψ i ^ c i
-
-theorem lin_add (Ψ : ι → M) (c d : ι → ℤ) : lin Ψ (c + d) = lin Ψ c * lin Ψ d := by
-  simp only [lin, Pi.add_apply, zpow_add, Finset.prod_mul_distrib]
-
-theorem lin_zero (Ψ : ι → M) : lin Ψ 0 = 1 := by
-  simp only [lin, Pi.zero_apply, zpow_zero, Finset.prod_const_one]
-
-theorem lin_zsmul (Ψ : ι → M) (n : ℤ) (c : ι → ℤ) : lin Ψ (n • c) = lin Ψ c ^ n := by
-  simp only [lin, Pi.smul_apply, smul_eq_mul, ← Finset.prod_zpow]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [mul_comm, zpow_mul]
-
-theorem lin_sum (Ψ : ι → M) {κ : Type} (s : Finset κ) (c : κ → ι → ℤ) :
-    lin Ψ (∑ k ∈ s, c k) = ∏ k ∈ s, lin Ψ (c k) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.prod_empty, lin_zero]
-  | insert k s hk ih => rw [Finset.sum_insert hk, Finset.prod_insert hk, lin_add, ih]
-
-theorem map_lin {H : Type*} [CommGroup H] (φ : M →* H) (Ψ : ι → M) (c : ι → ℤ) :
-    φ (lin Ψ c) = lin (fun i => φ (Ψ i)) c := by
-  simp only [lin, map_prod, map_zpow]
-
-theorem eq_lin_of_map_add {Λ' : Type*} [AddCommGroup Λ'] (act : Λ' → M) (hadd : ∀ x y, act (x + y) = act x * act y)
-    (β : ι → Λ') (c : ι → ℤ) : act (∑ i, c i • β i) = lin (fun i => act (β i)) c := by
-  let φ : Λ' →+ Additive M := AddMonoidHom.mk' (fun x => Additive.ofMul (act x)) (fun x y => by
-    show Additive.ofMul (act (x + y)) = Additive.ofMul (act x) + Additive.ofMul (act y)
-    rw [hadd]; rfl)
-  have : Additive.toMul (φ (∑ i, c i • β i)) = act (∑ i, c i • β i) := rfl
-  rw [← this, map_sum, toMul_sum]
-  simp only [map_zsmul, toMul_zsmul, lin]
-  rfl
-
 variable [IsComm G]
-theorem isHom_lin {Ψ : ι → Endo G} (hΨ : ∀ i, IsHom (Ψ i)) (c : ι → ℤ) : IsHom (lin Ψ c) := by
-  show lin Ψ c ∈ homSubgroup
-  exact Subgroup.prod_mem _ fun i _ => Subgroup.zpow_mem _ (mem_homSubgroup.2 (hΨ i)) _
-
-theorem compE_lin_lin {Ψ : ι → Endo G} (hΨ : ∀ i, IsHom (Ψ i)) (m : ι → ι → ι → ℤ)
-    (hm : ∀ j k, compE (Ψ k) (Ψ j) = lin Ψ (m j k)) (c d : ι → ℤ) :
-    compE (lin Ψ d) (lin Ψ c) = lin Ψ (∑ k, d k • ∑ j, c j • m j k) := by
-  have h1 : compE (lin Ψ d) (lin Ψ c) = compRight (lin Ψ c) (isHom_lin hΨ c) (lin Ψ d) := rfl
-  rw [h1, map_lin]
-  simp only [compRight_apply]
-  have h2 : ∀ k, compE (Ψ k) (lin Ψ c) = lin Ψ (∑ j, c j • m j k) := by
-    intro k
-    have : compE (Ψ k) (lin Ψ c) = compLeft (Ψ k) (lin Ψ c) := rfl
-    rw [this, map_lin]
-    simp only [compLeft_apply, hm]
-    rw [lin_sum]
-    show lin (fun j => lin Ψ (m j k)) c = ∏ j, lin Ψ (c j • m j k)
-    simp only [lin_zsmul]; rfl
-  simp only [h2]
-  rw [lin_sum]
-  simp only [lin_zsmul]; rfl
-
 end Lin
 p2m_reactivate "P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.EndKit19.Endo P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.EndKit19.Pts P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_comp_eq_comp_of_isIso.EndKit19"
 
@@ -858,13 +591,6 @@ def pushGHom (hmul : MulCompat GX G j g hg) {T : Scheme.{u}} (t : T ⟶ Spec (Co
     map_one' := Pts.ext (congrArg Subtype.val (pushG_one hg hmul t))
     map_mul' := fun P Q => Pts.ext (congrArg Subtype.val (pushG_mul hg hmul P.val Q.val)) }
 
-theorem pushGHom_val (hmul : MulCompat GX G j g hg) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : Pts GX t) :
-    (pushGHom hg hmul t P).val = pushG hg P.val := rfl
-
-theorem pushG_inv (hmul : MulCompat GX G j g hg) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t p) :
-    pushG hg (GX.inv t P) = G.inv (t ≫ j) (pushG hg P) :=
-  congrArg Pts.val (map_inv (pushGHom hg hmul t) (Pts.mk GX P))
-
 def gPt : SchemeHomOver (p ≫ j) f := ⟨g, hg.w⟩
 
 def relSubgroup (hmul : MulCompat GX G j g hg) : Subgroup (Endo GX × Endo G) :=
@@ -886,16 +612,6 @@ theorem compE_mem_relSubgroup (hmul : MulCompat GX G j g hg) {uX vX : Endo GX} {
   rw [mem_relSubgroup_iff] at *
   show (uX.val.1 ≫ vX.val.1) ≫ g = g ≫ (u.val.1 ≫ v.val.1)
   rw [Category.assoc, hv, ← Category.assoc, hu, Category.assoc]
-
-theorem lin_mem_relSubgroup [IsComm GX] [IsComm G] (hmul : MulCompat GX G j g hg) {ι : Type} [Fintype ι]
-    {ΦX : ι → Endo GX} {Φ : ι → Endo G} (h : ∀ i, (ΦX i, Φ i) ∈ relSubgroup hg hmul) (c : ι → ℤ) :
-    (lin ΦX c, lin Φ c) ∈ relSubgroup hg hmul := by
-  have e : (lin ΦX c, lin Φ c) = lin (fun i => (ΦX i, Φ i)) c := by
-    ext
-    · show lin ΦX c = (MonoidHom.fst _ _) (lin (fun i => (ΦX i, Φ i)) c); rw [map_lin]; rfl
-    · show lin Φ c = (MonoidHom.snd _ _) (lin (fun i => (ΦX i, Φ i)) c); rw [map_lin]; rfl
-  rw [e]
-  exact Subgroup.prod_mem _ fun i _ => Subgroup.zpow_mem _ (h i) _
 
 theorem hom_of_rel (hmul : MulCompat GX G j g hg) {uX : Endo GX} {u : Endo G} (hu : (uX, u) ∈ relSubgroup hg hmul) (hX : IsHom uX)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver (t ≫ j) f) :

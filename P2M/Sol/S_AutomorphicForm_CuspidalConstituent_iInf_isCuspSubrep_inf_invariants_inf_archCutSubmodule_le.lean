@@ -93,19 +93,6 @@ theorem levelAvg_eq_self {φ : AdelicGL2 (𝓞 F) F → ℂ}
   rw [show (fun u : U => φ (x * (u : AdelicGL2 (𝓞 F) F))) = fun _ => φ x from funext fun u => hφ x u u.2]
   simp
 
-theorem levelAvg_apply_mul (φ : AdelicGL2 (𝓞 F) F → ℂ) (x : AdelicGL2 (𝓞 F) F) {u : AdelicGL2 (𝓞 F) F}
-    (hu : u ∈ U) : levelAvg F U hU φ (x * u) = levelAvg F U hU φ x := by
-  letI : MeasurableSpace U := borel U
-  haveI : BorelSpace U := ⟨rfl⟩
-  haveI : CompactSpace U := isCompact_iff_compactSpace.mp hU
-  haveI : (subgroupProb F U hU).IsHaarMeasure := by unfold subgroupProb; infer_instance
-  simp only [levelAvg]
-  have h := integral_mul_left_eq_self (μ := subgroupProb F U hU)
-    (fun v : U => φ (x * (v : AdelicGL2 (𝓞 F) F))) ⟨u, hu⟩
-  simp only [Subgroup.coe_mul, mul_assoc] at h ⊢
-  rw [subgroupProb] at h ⊢
-  exact h
-
 theorem rightConv_comp_mul_left_eq (ψ f : AdelicGL2 (𝓞 F) F → ℂ) (h : AdelicGL2 (𝓞 F) F) :
     rightConv F ψ (fun z => f (h⁻¹ * z)) = rightTranslate F h (rightConv F ψ f) := by
   letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := glBorel (Fin 2) (𝓞 F) F

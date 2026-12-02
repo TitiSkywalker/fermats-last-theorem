@@ -33,10 +33,6 @@ theorem algebraMap_smul_mem (L : Submodule R (Fin 2 → K)) {x : Fin 2 → K} (h
 def T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) : Matrix (Fin 2) (Fin 2) K :=
   algebraMap R K ϖ ^ i • Y.map (algebraMap R K)
 
-theorem T_eq_map (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
-    T (K := K) ϖ Y i = (ϖ ^ i • Y).map (algebraMap R K) := by
-  ext a b; simp [T, Matrix.map_apply, Matrix.smul_apply, map_mul, map_pow]
-
 theorem trace_T (ϖ : R) (Y : Matrix (Fin 2) (Fin 2) R) (i : ℕ) :
     (T (K := K) ϖ Y i).trace = algebraMap R K (ϖ ^ i * Y.trace) := by
   simp only [T, Matrix.trace_fin_two, Matrix.smul_apply, Matrix.map_apply, map_add, map_mul, map_pow, smul_eq_mul]

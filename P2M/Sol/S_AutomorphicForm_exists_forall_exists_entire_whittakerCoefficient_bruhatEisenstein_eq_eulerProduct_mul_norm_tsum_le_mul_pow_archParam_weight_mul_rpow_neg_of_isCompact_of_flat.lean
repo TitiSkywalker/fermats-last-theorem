@@ -90,28 +90,6 @@ theorem euler_point (S : Finset (HeightOneSpectrum (𝓞 F))) (z : {v : HeightOn
   simp only [inv_inv] at hinv
   exact ⟨hinv.multipliable, by rw [hinv.tprod_eq, ha.tprod_eq], by rw [hinv.tprod_eq]; exact inv_ne_zero ha0⟩
 
-theorem differentiableOn_euler (S : Finset (HeightOneSpectrum (𝓞 F))) (z : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} → ℂ)
-    (hz : ∀ v, ‖z v‖ ≤ 1) :
-    DifferentiableOn ℂ (fun s' : ℂ => ∏' v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S},
-        (1 - z v * ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s'))) {s' : ℂ | 1 < s'.re} := by
-  obtain ⟨-, hE2, hE3⟩ :=
-    NumberField.multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one F S z hz
-  refine (hE2.inv fun s' hs' => hE3 s' hs').congr fun s' hs' => ?_
-  exact (euler_point F S z hz s' hs').2.1
-
-theorem differentiableOn_euler_two_mul_add_one (S : Finset (HeightOneSpectrum (𝓞 F)))
-    (z : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} → ℂ) (hz : ∀ v, ‖z v‖ ≤ 1) :
-    DifferentiableOn ℂ (fun s : ℂ => ∏' v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S},
-        (1 - z v * ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(2 * s + 1)))) {s : ℂ | 0 < s.re} := by
-  have haff : DifferentiableOn ℂ (fun s : ℂ => 2 * s + 1) {s : ℂ | 0 < s.re} :=
-    ((differentiable_id.const_mul (2 : ℂ)).add_const 1).differentiableOn
-  have hmaps : Set.MapsTo (fun s : ℂ => 2 * s + 1) {s : ℂ | 0 < s.re} {s' : ℂ | 1 < s'.re} := by
-    intro s hs
-    simp only [Set.mem_setOf_eq, Complex.add_re, Complex.mul_re, Complex.re_ofNat, Complex.im_ofNat, zero_mul,
-      sub_zero, Complex.one_re] at hs ⊢
-    linarith
-  exact (differentiableOn_euler F S z hz).comp haff hmaps
-
 theorem euler_two_mul_add_one_ne_zero (S : Finset (HeightOneSpectrum (𝓞 F)))
     (z : {v : HeightOneSpectrum (𝓞 F) // v ∉ S} → ℂ) (hz : ∀ v, ‖z v‖ ≤ 1) (s : ℂ) (hs : 0 < s.re) :
     (∏' v : {v : HeightOneSpectrum (𝓞 F) // v ∉ S},
@@ -126,15 +104,6 @@ end Euler
 section Generic
 
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
-
-theorem isInducedSection_finset_sum {ι : Type*} (t : Finset ι) {χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ}
-    (c : ι → ℂ) (f : ι → AdelicGL2 R K → ℂ) (hf : ∀ i ∈ t, IsInducedSection R K χ₁ χ₂ (f i)) :
-    IsInducedSection R K χ₁ χ₂ (fun x => ∑ i ∈ t, c i * f i x) := by
-  intro b hb g
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl (fun i hi => ?_)
-  rw [hf i hi b hb g]
-  ring
 
 theorem apply_unipotentGL2_mul_of_isInducedSection {χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ} {f : AdelicGL2 R K → ℂ}
     (hf : IsInducedSection R K χ₁ χ₂ f) (u : AdeleRing R K) (g : AdelicGL2 R K) :
@@ -196,21 +165,6 @@ theorem Eis_centralScalar_mul {χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ
       (centralScalar_mul_comm z _).symm
     rw [← mul_assoc, hc, mul_assoc, hz]
 
-theorem continuous_centralScalar :
-    Continuous (centralScalar (𝓞 F) F : (AdeleRing (𝓞 F) F)ˣ → AdelicGL2 (𝓞 F) F) := by
-  change Continuous (Units.map (Matrix.scalar (Fin 2)).toMonoidHom : (AdeleRing (𝓞 F) F)ˣ → AdelicGL2 (𝓞 F) F)
-  refine Continuous.units_map _ ?_
-  change Continuous fun a : AdeleRing (𝓞 F) F => Matrix.scalar (Fin 2) a
-  simp only [Matrix.scalar_apply]
-  exact (continuous_pi fun _ => continuous_id).matrix_diagonal
-
-theorem Eis_finset_sum {ι : Type*} (t : Finset ι) (c : ι → ℂ) (f : ι → AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F)
-    (hs : ∀ i ∈ t, Summable (fun ξ : F => f i (adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ) * g))) :
-    Eis F (fun x => ∑ i ∈ t, c i * f i x) g = ∑ i ∈ t, c i * Eis F (f i) g := by
-  unfold Eis
-  rw [Summable.tsum_finsetSum (fun i hi => (hs i hi).mul_left (c i))]
-  simp only [mul_add, Finset.sum_add_distrib, tsum_mul_left]
-
 theorem whittakerCoefficient_centralScalar_mul (pins : CarrierPins F) (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ)
     (f : AdelicGL2 (𝓞 F) F → ℂ) (ξ : F) (z : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) :
     whittakerCoefficient F pins ψ f ξ (centralScalar (𝓞 F) F z * g)
@@ -235,12 +189,6 @@ theorem whittakerCoefficient_const_mul (pins : CarrierPins F) (ψ : AddChar (Ade
   congr 1
   funext u
   ring
-
-theorem whittakerCoefficient_zero_fun (pins : CarrierPins F) (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ)
-    (ξ : F) (g : AdelicGL2 (𝓞 F) F) :
-    whittakerCoefficient F pins ψ (fun _ => (0 : ℂ)) ξ g = 0 := by
-  unfold whittakerCoefficient
-  simp
 
 end Eis
 
@@ -338,10 +286,6 @@ theorem continuous_borelDiagSnd :
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · exact ((continuous_borel_val F).matrix_elem 1 1).congr (fun b => rfl)
   · exact ((continuous_borel_inv_val F).matrix_elem 1 1).congr (fun b => rfl)
-
-theorem continuous_xB : Continuous (xB F) := by
-  refine (((continuous_borel_val F).matrix_elem 0 1).mul
-    (Units.continuous_coe_inv.comp (continuous_borelDiagSnd F))).congr (fun b => rfl)
 
 theorem continuous_yB : Continuous (yB F) := by
   refine ((continuous_borelDiagFst F).mul (continuous_borelDiagSnd F).inv).congr (fun b => rfl)

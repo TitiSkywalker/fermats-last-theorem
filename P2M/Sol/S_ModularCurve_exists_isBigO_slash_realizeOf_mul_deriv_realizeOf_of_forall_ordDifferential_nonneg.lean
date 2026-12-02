@@ -157,10 +157,6 @@ abbrev Pres.add {x y : LaurentSeries ℂ} (P : Pres Γ x) (Q : Pres Γ y) : Pres
   eq := by
     rw [qL_add, qL_mul, qL_mul, qL_mul, ← P.eq, ← Q.eq]; ring
 
-theorem algebraMap_laurentSeries_eq_C (c : ℂ) :
-    algebraMap ℂ (LaurentSeries ℂ) c = HahnSeries.C c := by
-  rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C]
-
 abbrev Pres.const (Γ : Subgroup SL(2, ℤ)) [Fact (ModularGroup.T ∈ Γ)] (c : ℂ) : Pres Γ (algebraMap ℂ (LaurentSeries ℂ) c) where
   k := 0
   g := c • (1 : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 0)

@@ -73,10 +73,6 @@ theorem evalAt_smul_symm (hv : v.IsRational) (f : F) : (σ • v).evalAt f = v.e
 theorem evalAt_symm (hv : v.IsRational) (f : F) : v.evalAt (σ.symm f) = (σ • v).evalAt f :=
   (evalAt_smul_symm σ v hv f).symm
 
-theorem smul_inv_smul' (P : Place K F) : σ • σ⁻¹ • P = P := smul_inv_smul σ P
-
-theorem inv_smul_smul' (P : Place K F) : σ⁻¹ • σ • P = P := inv_smul_smul σ P
-
 end Place.Transport
 
 namespace ComponentChart
@@ -179,11 +175,6 @@ namespace Annulus
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
   (σ : F ≃ₐ[L] F) (An : Annulus A F)
 
-theorem evalAt_symm_param {P : Place L F} (hP : σ • P ∈ An.dom) :
-    P.evalAt (σ.symm An.param) = (σ • P).evalAt An.param := by
-  have hrat : P.IsRational := (Place.Transport.isRational_smul_iff σ P).mp (An.mem_dom _ hP).1
-  rw [Place.Transport.evalAt_smul_symm σ P hrat]
-
 def comap : Annulus A F where
   dom := {P | σ • P ∈ An.dom}
   param := σ.symm An.param
@@ -260,64 +251,6 @@ theorem IsAttached.comap {C : ComponentChart A F Fbar} {x : Place (ResidueField 
     convert hu using 1
     exact Subtype.ext key
 
-theorem IsAttached.of_comap {C : ComponentChart A F Fbar} {x : Place (ResidueField A) Fbar}
-    (h : (An.comap σ).IsAttached (C.comap σ) x) : An.IsAttached C x := by
-  obtain ⟨hx, hz', hord', hslope'⟩ := h
-  have hz : An.param ∈ C.integers := by
-    have := hz'; rw [ComponentChart.mem_comap_integers, comap_param, AlgEquiv.apply_symm_apply] at this; exact this
-  refine ⟨hx, hz, ?_, ?_⟩
-  · rw [ComponentChart.comap_residue_apply] at hord'
-    convert hord' using 3
-    exact Subtype.ext (σ.apply_symm_apply An.param).symm
-  · intro f hf hres hordf P hP
-    have hf' : σ.symm f ∈ (C.comap σ).integers := by
-      rw [ComponentChart.mem_comap_integers, AlgEquiv.apply_symm_apply]; exact hf
-    have hres' : (C.comap σ).residue ⟨σ.symm f, hf'⟩ ≠ 0 := by
-      rw [ComponentChart.comap_residue_apply]
-      convert hres using 2
-      exact Subtype.ext (σ.apply_symm_apply f)
-    have hordf' : ∀ Q ∈ (An.comap σ).dom, Q.ord (σ.symm f) = 0 := by
-      intro Q hQ
-      rw [← Place.Transport.ord_smul' σ Q f]
-      exact hordf (σ • Q) hQ
-    have hPQ : σ⁻¹ • P ∈ (An.comap σ).dom := by
-      show σ • σ⁻¹ • P ∈ An.dom; rwa [smul_inv_smul]
-    have hrat : (σ⁻¹ • P).IsRational := by
-      rw [← Place.Transport.isRational_smul_iff σ, smul_inv_smul]; exact (An.mem_dom _ hP).1
-    obtain ⟨h, hu⟩ := hslope' (σ.symm f) hf' hres' hordf' (σ⁻¹ • P) hPQ
-    have e1 : (σ⁻¹ • P).evalAt (σ.symm f) = P.evalAt f := by
-      rw [Place.Transport.evalAt_symm σ _ hrat, smul_inv_smul]
-    have e2 : (σ⁻¹ • P).evalAt (An.comap σ).param = P.evalAt An.param := by
-      rw [comap_param, Place.Transport.evalAt_symm σ _ hrat, smul_inv_smul]
-    have e3 : x.ord ((C.comap σ).residue ⟨σ.symm f, hf'⟩) = x.ord (C.residue ⟨f, hf⟩) := by
-      rw [ComponentChart.comap_residue_apply]
-      congr 2
-      exact Subtype.ext (σ.apply_symm_apply f)
-    have key : P.evalAt f * P.evalAt An.param ^ (-(x.ord (C.residue ⟨f, hf⟩)))
-        = (σ⁻¹ • P).evalAt (σ.symm f) * (σ⁻¹ • P).evalAt (An.comap σ).param
-            ^ (-(x.ord ((C.comap σ).residue ⟨σ.symm f, hf'⟩))) := by
-      rw [e1, e2, e3]
-    refine ⟨key ▸ h, ?_⟩
-    convert hu using 1
-    exact Subtype.ext key
-
-theorem isAttached_comap_iff {C : ComponentChart A F Fbar} {x : Place (ResidueField A) Fbar} :
-    (An.comap σ).IsAttached (C.comap σ) x ↔ An.IsAttached C x :=
-  ⟨IsAttached.of_comap σ An, IsAttached.comap σ An⟩
-
-theorem mem_comap_comap_dom (τ : F ≃ₐ[L] F) (P : Place L F) :
-    P ∈ ((An.comap σ).comap τ).dom ↔ σ • τ • P ∈ An.dom := Iff.rfl
-
-theorem comap_comap_param (τ : F ≃ₐ[L] F) : ((An.comap σ).comap τ).param = τ.symm (σ.symm An.param) := rfl
-
-theorem mem_comap_symm_dom (P : Place L F) : P ∈ ((An.comap σ).comap σ.symm).dom ↔ P ∈ An.dom := by
-  rw [mem_comap_comap_dom]
-  show σ • σ⁻¹ • P ∈ An.dom ↔ P ∈ An.dom
-  rw [smul_inv_smul]
-
-theorem comap_symm_param : ((An.comap σ).comap σ.symm).param = An.param := by
-  rw [comap_comap_param, AlgEquiv.symm_symm, AlgEquiv.apply_symm_apply]
-
 end Annulus
 
 namespace ComponentChart
@@ -325,31 +258,6 @@ namespace ComponentChart
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
   {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
   (σ τ : F ≃ₐ[L] F) (C : ComponentChart A F Fbar)
-
-theorem mem_comap_comap_integers (f : F) : f ∈ ((C.comap σ).comap τ).integers ↔ σ (τ f) ∈ C.integers := Iff.rfl
-
-theorem mem_comap_comap_dom (P : Place L F) : P ∈ ((C.comap σ).comap τ).dom ↔ σ • τ • P ∈ C.dom := Iff.rfl
-
-theorem comap_comap_placeMap (P : Place L F) : ((C.comap σ).comap τ).placeMap P = C.placeMap (σ • τ • P) := rfl
-
-theorem mem_comap_symm_integers (f : F) : f ∈ ((C.comap σ).comap σ.symm).integers ↔ f ∈ C.integers := by
-  rw [mem_comap_comap_integers, AlgEquiv.apply_symm_apply]
-
-theorem mem_comap_symm_dom (P : Place L F) : P ∈ ((C.comap σ).comap σ.symm).dom ↔ P ∈ C.dom := by
-  rw [mem_comap_comap_dom]
-  show σ • σ⁻¹ • P ∈ C.dom ↔ P ∈ C.dom
-  rw [smul_inv_smul]
-
-theorem comap_symm_placeMap (P : Place L F) : ((C.comap σ).comap σ.symm).placeMap P = C.placeMap P := by
-  rw [comap_comap_placeMap]
-  show C.placeMap (σ • σ⁻¹ • P) = C.placeMap P
-  rw [smul_inv_smul]
-
-theorem comap_symm_residue_apply (f : F) (hf : f ∈ ((C.comap σ).comap σ.symm).integers) (hf' : f ∈ C.integers) :
-    ((C.comap σ).comap σ.symm).residue ⟨f, hf⟩ = C.residue ⟨f, hf'⟩ := by
-  rw [comap_residue_apply, comap_residue_apply]
-  congr 1
-  exact Subtype.ext (σ.apply_symm_apply f)
 
 end ComponentChart
 

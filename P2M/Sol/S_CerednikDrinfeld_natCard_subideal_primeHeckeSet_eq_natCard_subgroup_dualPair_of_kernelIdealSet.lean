@@ -225,8 +225,6 @@ theorem mem_homsInto_iff (J : Submodule ℤ ℍ[ℚ, a, b]) (ρ : W.toAffine.Poi
             AddMonoid.End (X₀.baseChange κ).toAffine.Point) = ρ.comp χ ∧ psi X₀ θ d e ∈ J := by
   simp only [homsInto, Set.mem_setOf_eq, mem_star_image_smul_iff, psi_apply]
 
-theorem annEnds_eq : annEnds X₀ W χ = endsOf X₀ W χ ∘ annHoms X₀ W := rfl
-
 theorem annLattice_eq_latticeOf (C : AddSubgroup W.toAffine.Point) :
     annLattice X₀ W θ χ d C = latticeOf X₀ W θ χ d (annHoms X₀ W C) := by
   rw [annLattice, latticeOf, Units.smul_def, Submodule.pointwise_smul_def, Submodule.map_span, Set.image_image,
@@ -830,10 +828,6 @@ def homSubgroup : AddSubgroup (W.toAffine.Point →+ X₀.toAffine.Point) where
   neg_mem' hρ := H.neg_mem hρ
 
 omit [Fact ℓ.Prime] in
-theorem mem_homSubgroup_iff (ρ : W.toAffine.Point →+ X₀.toAffine.Point) :
-    ρ ∈ H.homSubgroup ↔ ρ ∈ WeierstrassCurve.rationalHomSet κ W X₀ := Iff.rfl
-
-omit [Fact ℓ.Prime] in
 
 theorem psi_compEnd_add {ρ σ : W.toAffine.Point →+ X₀.toAffine.Point}
     (hρ : ρ ∈ WeierstrassCurve.rationalHomSet κ W X₀) (hσ : σ ∈ WeierstrassCurve.rationalHomSet κ W X₀) :
@@ -869,10 +863,6 @@ def homsIntoSubgroup (J : Submodule ℤ ℍ[ℚ, a, b]) : AddSubgroup (W.toAffin
     intro ρ hρ
     obtain ⟨hρ, hρJ⟩ := (H.mem_homsInto_iff' J ρ).mp hρ
     exact (H.mem_homsInto_iff' J _).mpr ⟨H.neg_mem hρ, by rw [H.psi_compEnd_neg hρ]; exact J.neg_mem hρJ⟩
-
-omit [Fact ℓ.Prime] in
-theorem mem_homsIntoSubgroup_iff (J : Submodule ℤ ℍ[ℚ, a, b]) (ρ : W.toAffine.Point →+ X₀.toAffine.Point) :
-    ρ ∈ H.homsIntoSubgroup J ↔ ρ ∈ homsInto X₀ W θ χ d J := Iff.rfl
 
 omit [Fact ℓ.Prime] in
 

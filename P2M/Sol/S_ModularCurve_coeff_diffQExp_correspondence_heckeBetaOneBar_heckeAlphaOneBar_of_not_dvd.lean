@@ -230,10 +230,6 @@ theorem rootSum_add (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R) :
 theorem rootSum_zero (u : Rˣ) (ℓ : ℕ) : rootSum u ℓ (0 : LaurentSeries R) = 0 := by
   simp only [rootSum, map_zero, Finset.sum_const_zero]
 
-theorem rootSum_C_mul (u : Rˣ) (ℓ : ℕ) (r : R) (x : LaurentSeries R) :
-    rootSum u ℓ (C r * x) = C r * rootSum u ℓ x := by
-  simp only [rootSum, map_mul, twist_C, Finset.mul_sum]
-
 theorem rootSum_mul_of_fixed (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R)
     (hy : ∀ j : ℕ, twist (u ^ j) y = y) : rootSum u ℓ (x * y) = rootSum u ℓ x * y := by
   rw [rootSum_apply, rootSum_apply, Finset.sum_mul]
@@ -324,18 +320,6 @@ theorem coeff_one_P4 : PowerSeries.coeff 1 P4 = 240 := by
 
 theorem coeff_one_P6 : PowerSeries.coeff 1 P6 = -504 := by
   rw [P6, PowerSeries.coeff_mk]; simp [ArithmeticFunction.sigma_one]
-
-theorem coeff_zero_P4_cube : PowerSeries.coeff 0 (P4 ^ 3) = 1 := by
-  rw [PowerSeries.coeff_zero_eq_constantCoeff, map_pow, constantCoeff_P4, one_pow]
-
-theorem coeff_zero_P6_sq : PowerSeries.coeff 0 (P6 ^ 2) = 1 := by
-  rw [PowerSeries.coeff_zero_eq_constantCoeff, map_pow, constantCoeff_P6, one_pow]
-
-theorem coeff_one_P4_cube : PowerSeries.coeff 1 (P4 ^ 3) = 720 := by
-  rw [PowerSeries.coeff_one_pow, coeff_one_P4, constantCoeff_P4]; norm_num
-
-theorem coeff_one_P6_sq : PowerSeries.coeff 1 (P6 ^ 2) = -1008 := by
-  rw [PowerSeries.coeff_one_pow, coeff_one_P6, constantCoeff_P6]; norm_num
 
 theorem intSeriesC_ne_zero_of_constantCoeff {K : Type*} [Field K] [CharZero K] {p : PowerSeries ℤ}
     (hp : PowerSeries.constantCoeff p = 1) : intSeriesC K p ≠ 0 := by

@@ -65,26 +65,12 @@ theorem isUnit_iff_Θ_ne_zero (z : Loc D) : IsUnit z ↔ Θ D z ≠ 0 := by
     show D.thetaTilde f = D.thetaTilde s * 0
     rw [hf, mul_zero]
 
-theorem isUnit_algebraMap_of_ne (f : D.FreeAlg) (hf : D.thetaTilde f ≠ 0) :
-    IsUnit (algebraMap D.FreeAlg (Loc D) f) :=
-  (isUnit_iff_Θ_ne_zero D _).mpr (by rwa [Θ_algebraMap])
-
 theorem mem_maximalIdeal_iff_Θ_eq_zero (z : Loc D) : z ∈ maximalIdeal (Loc D) ↔ Θ D z = 0 := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_Θ_ne_zero, not_not]
 end Residue
 
 section LocMod
 variable {R : Type} [CommRing R] {S : Submonoid R} {M : Type} [AddCommGroup M] [Module R M]
-
-theorem mk_eq_zero_iff (m : M) (s : S) :
-    LocalizedModule.mk m s = 0 ↔ ∃ u : S, (u : R) • m = 0 := by
-  rw [← LocalizedModule.zero_mk s, LocalizedModule.mk_eq]
-  simp only [smul_zero, Submonoid.smul_def]
-  constructor
-  · rintro ⟨u, hu⟩
-    exact ⟨u * s, by rw [Submonoid.coe_mul, mul_smul]; exact hu⟩
-  · rintro ⟨u, hu⟩
-    exact ⟨u, by rw [smul_comm, hu, smul_zero]⟩
 
 theorem isUnit_smul_loc (s : S) :
     IsUnit (algebraMap R (Module.End R (LocalizedModule S M)) s) :=
@@ -374,11 +360,6 @@ include hDinv hDinv' in
 theorem T_Dinv_comm : DV.op (σV (Sum.inr ())) * Dinv = Dinv * DV.op (σV (Sum.inr ())) :=
   comm_of_comm_inv (DV.comm (σV (Sum.inr ())) (σV (Sum.inl d))) hDinv hDinv'
 
-include hDinv hDinv' in
-
-theorem X_Dinv_comm (g : G) : DV.op (σV (Sum.inl g)) * Dinv = Dinv * DV.op (σV (Sum.inl g)) :=
-  comm_of_comm_inv (DV.comm (σV (Sum.inl g)) (σV (Sum.inl d))) hDinv hDinv'
-
 theorem mk_one_add (p p' : V × V) :
     (LocalizedModule.mk (p + p') 1 : DP.ML) = LocalizedModule.mk p 1 + LocalizedModule.mk p' 1 :=
   (LocalizedModule.mkLinearMap DP.mTheta.primeCompl (V × V)).map_add p p'
@@ -584,9 +565,6 @@ theorem ν₂_smulL (z : Loc DV) (x : DV.ML) : ν₂♯ (z • x) = ψL♯ z •
 theorem ν_smulL (z : Loc DV) (x : DV.ML × DV.ML) : ν♯ (z • x) = ψL♯ z • ν♯ x := by
   rw [ν_apply, ν_apply, Prod.smul_fst, Prod.smul_snd, ν₁_smulL, ν₂_smulL, smul_add]
 
-theorem ν_smul (f : DV.FreeAlg) (x : DV.ML × DV.ML) : ν♯ (f • x) = ψ♯ f • ν♯ x := by
-  rw [← IsScalarTower.algebraMap_smul (Loc DV) f x, ν_smulL, ψL_algebraMap]
-
 theorem ψL_τHat : ψL♯ (τHat DV σV) = ψτ DP σP c d := by
   rw [τHat, ψL_algebraMap, ψ_X_inr]
 
@@ -653,8 +631,6 @@ variable [IsNoetherianRing 𝒪] [IsAdicComplete (maximalIdeal 𝒪) 𝒪] [Modu
   (hprod : α * β * DV.θbar (σV (Sum.inl d)) = algebraMap 𝒪 k c) (hc : algebraMap 𝒪 k c ≠ 0)
 
 def φV : Loc DV →ₐ[𝒪] Module.End 𝒪 DV.ML := Algebra.lsmul 𝒪 𝒪 DV.ML
-
-theorem φV_apply (z : Loc DV) (x : DV.ML) : φV DV z x = z • x := rfl
 
 theorem finite_end (M : Type) [AddCommGroup M] [Module 𝒪 M] [Module.Finite 𝒪 M] :
     Module.Finite 𝒪 (Module.End 𝒪 M) := by

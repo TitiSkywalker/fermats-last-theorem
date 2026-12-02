@@ -1156,11 +1156,6 @@ theorem finite_residueField : Finite (IsLocalRing.ResidueField ↥(w.valuation F
     obtain ⟨r, rfl⟩ := hψ y
     exact ⟨Ideal.Quotient.mk _ r, rfl⟩
 
-theorem perfectField_residueField : PerfectField (IsLocalRing.ResidueField ↥(w.valuation F).valuationSubring) := by
-  haveI := finite_residueField F w
-  haveI := Fintype.ofFinite (IsLocalRing.ResidueField ↥(w.valuation F).valuationSubring)
-  infer_instance
-
 theorem isSeparable_residue_fixedPoints :
     letI := liesOver_maximalIdeal_fixedPoints E F w
     Algebra.IsSeparable
@@ -1246,40 +1241,6 @@ namespace PlaceDecomp
 p2m_export "NumberField.PlaceDecomp" "le_exp_neg_one_of_lt_one decomp actRingEquiv actRingEquiv_coe continuous_actRingEquiv smul_def coe_smul_units valued_smul forall_smul_eq_iff_mem_range_adicCompletionSemialgHom"
 namespace XCNormL6
 p2m_open "NumberField.PlaceDecomp NumberField"
-
-theorem valued_prod_sub_prod_le {K : Type*} [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
-    {ι : Type*} (s : Finset ι) (f g : ι → K) (ε : Γ₀)
-    (hf : ∀ i ∈ s, Valued.v (f i) ≤ 1) (hg : ∀ i ∈ s, Valued.v (g i) ≤ 1)
-    (hfg : ∀ i ∈ s, Valued.v (f i - g i) ≤ ε) :
-    Valued.v (∏ i ∈ s, f i - ∏ i ∈ s, g i) ≤ ε ∨ s = ∅ := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact Or.inr rfl
-  | insert a s ha ih =>
-    left
-    rw [Finset.prod_insert ha, Finset.prod_insert ha]
-    have hfa := hf a (Finset.mem_insert_self a s)
-    have hga := hg a (Finset.mem_insert_self a s)
-    have hpg : Valued.v (∏ i ∈ s, g i) ≤ 1 := by
-      rw [map_prod]
-      exact Finset.prod_le_one' fun i hi => hg i (Finset.mem_insert_of_mem hi)
-
-    have hid : f a * ∏ i ∈ s, f i - g a * ∏ i ∈ s, g i =
-        f a * (∏ i ∈ s, f i - ∏ i ∈ s, g i) + (f a - g a) * ∏ i ∈ s, g i := by ring
-    rw [hid]
-    refine le_trans (Valuation.map_add _ _ _) (max_le ?_ ?_)
-    · rcases ih (fun i hi => hf i (Finset.mem_insert_of_mem hi)) (fun i hi => hg i (Finset.mem_insert_of_mem hi))
-          (fun i hi => hfg i (Finset.mem_insert_of_mem hi)) with h | h
-      · rw [Valuation.map_mul]
-        calc Valued.v (f a) * Valued.v (∏ i ∈ s, f i - ∏ i ∈ s, g i) ≤ 1 * ε := by gcongr
-          _ = ε := one_mul ε
-      · subst h
-        simp only [Finset.prod_empty, sub_self, mul_zero, map_zero]
-        exact zero_le'
-    · rw [Valuation.map_mul]
-      calc Valued.v (f a - g a) * Valued.v (∏ i ∈ s, g i) ≤ ε * 1 := by
-            gcongr; exact hfg a (Finset.mem_insert_self a s)
-        _ = ε := mul_one ε
 
 end NumberField.PlaceDecomp.XCNormL6
 p2m_reactivate "P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp.Ws45 P2MW.S_NumberField_PlaceDecomp_exists_finprod_smul_eq_of_valuation_sub_one_le_of_jump_lt_of_prime_card_decomp.Ws45.CL2"
@@ -1517,8 +1478,6 @@ theorem U_spec (k : ℕ) : Valued.v (U E F w lev ℓ m hstep y₀ hy₀ hy₀1 h
 
 theorem Y_succ (k : ℕ) : (Y E F w lev ℓ m hstep y₀ hy₀ hy₀1 hy₀fix (k + 1)).1 =
     (Y E F w lev ℓ m hstep y₀ hy₀ hy₀1 hy₀fix k).1 * (cnorm E F w (U E F w lev ℓ m hstep y₀ hy₀ hy₀1 hy₀fix k))⁻¹ := rfl
-
-theorem Y_zero : (Y E F w lev ℓ m hstep y₀ hy₀ hy₀1 hy₀fix 0).1 = y₀ := rfl
 
 noncomputable def P (k : ℕ) : (w.adicCompletion F) := ∏ j ∈ Finset.range k, U E F w lev ℓ m hstep y₀ hy₀ hy₀1 hy₀fix j
 

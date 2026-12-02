@@ -42,11 +42,6 @@ theorem mem_inv_smul_iff {c : ℂ} (hc : c ≠ 0) (S : Submodule ℤ (Fin 2 → 
   · intro h
     exact ⟨c • v, h, by rw [smul_smul, inv_mul_cancel₀ hc, one_smul]⟩
 
-theorem mem_smul_iff {c : ℂ} (hc : c ≠ 0) (S : Submodule ℤ (Fin 2 → ℂ)) (v : Fin 2 → ℂ) :
-    v ∈ c • S ↔ c⁻¹ • v ∈ S := by
-  have := mem_inv_smul_iff (inv_ne_zero hc) S v
-  rwa [inv_inv] at this
-
 theorem relIndex_smul {c : ℂ} (hc : c ≠ 0) (H K : Submodule ℤ (Fin 2 → ℂ)) :
     (c • H).toAddSubgroup.relIndex (c • K).toAddSubgroup = H.toAddSubgroup.relIndex K.toAddSubgroup := by
   let f : (Fin 2 → ℂ) →+ (Fin 2 → ℂ) := DistribSMul.toAddMonoidHom (Fin 2 → ℂ) c
@@ -120,11 +115,6 @@ theorem equiv_one : eE (E.L.one 𝟭) = 0 := by
 
   have := congrArg (fun z => z - eE (E.L.one 𝟭)) h
   simpa using this.symm
-
-include heE in
-
-theorem equiv_symm_zero : eE.symm 0 = E.L.one 𝟭 := by
-  rw [Equiv.symm_apply_eq]; exact (equiv_one E L eE heE).symm
 
 end Points
 

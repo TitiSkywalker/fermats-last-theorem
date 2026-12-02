@@ -46,8 +46,6 @@ variable [Fintype G]
 def seamT (X : ShortComplex (Rep.{w} k G)) : Submodule k X.X₂ :=
   (LinearMap.ker X.X₃.ρ.norm).comap X.g.hom.toLinearMap
 
-lemma mem_seamT_iff (X : ShortComplex (Rep.{w} k G)) (b : X.X₂) : b ∈ seamT X ↔ X.X₃.ρ.norm (X.g.hom b) = 0 := Iff.rfl
-
 lemma norm_mem_range_of_mem_seamT (hX : X.ShortExact) {b : X.X₂} (hb : b ∈ seamT X) :
     X.X₂.ρ.norm b ∈ LinearMap.range X.f.hom.toLinearMap := by
   rw [seam_range_eq_ker hX, LinearMap.mem_ker, Representation.IntertwiningMap.toLinearMap_apply, Rep.hom_norm_apply]

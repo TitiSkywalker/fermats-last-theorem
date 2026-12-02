@@ -212,18 +212,11 @@ local notation "G" => GL (Fin 2) (HeightOneSpectrum.adicCompletion K v)
 abbrev nU (x : HeightOneSpectrum.adicCompletion K v) : GL (Fin 2) (HeightOneSpectrum.adicCompletion K v) :=
   AutomorphicForm.unipotentGL2 x
 
-theorem nU_coe (x : F) : ((nU x : G) : Mat) = !![1, x; 0, 1] := rfl
-
 theorem diagOne_coe (a : Fˣ) :
     ((AdelicLevel.diagOne a : G) : Mat) = !![(a : F), 0; 0, 1] := by
   ext i j
   rw [AdelicLevel.diagOne_coe_apply]
   fin_cases i <;> fin_cases j <;> simp
-
-theorem scalar_coe (a : Fˣ) :
-    ((Matrix.GeneralLinearGroup.scalar (Fin 2) a : G) : Mat) = !![(a : F), 0; 0, (a : F)] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.GeneralLinearGroup.scalar]
 
 theorem gl_eq_of_entries {g h : G}
     (h00 : (g : Mat) 0 0 = (h : Mat) 0 0) (h01 : (g : Mat) 0 1 = (h : Mat) 0 1)
@@ -239,10 +232,6 @@ theorem gl_eq_of_entries {g h : G}
 theorem mul_coe_apply (g h : G) (i j : Fin 2) :
     ((g * h : G) : Mat) i j = (g : Mat) i 0 * (h : Mat) 0 j + (g : Mat) i 1 * (h : Mat) 1 j := by
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem nU_add (x y : F) : (nU (x + y) : G) = nU x * nU y := AutomorphicForm.unipotentGL2_add x y
-
-theorem nU_zero : (nU (0 : F) : G) = 1 := AutomorphicForm.unipotentGL2_zero
 
 theorem diagOne_mul_nU (a : Fˣ) (t : F) :
     (AdelicLevel.diagOne a : G) * nU t = nU ((a : F) * t) * AdelicLevel.diagOne a := by

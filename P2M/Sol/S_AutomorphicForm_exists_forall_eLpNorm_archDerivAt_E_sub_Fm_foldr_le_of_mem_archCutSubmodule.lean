@@ -46,8 +46,6 @@ abbrev place (d : Dir K) : InfinitePlace K := Sum.elim (fun e => e.1) (fun e => 
 abbrev slab (K : Type) [Field K] [NumberField K] (a b : ℝ) : Set (AdelicGL2 (𝓞 K) K) :=
   {g | NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem Wd_append (l l' : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (l ++ l') b = Wd l (Wd l' b) :=
@@ -121,9 +119,6 @@ theorem RegL.smoothFor {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL �
 theorem RegL.smoothFor0 {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α β j ψ) (d : Dir K) :
     SmoothFor d ψ :=
   h.smoothFor d [] (Nat.zero_le _)
-
-theorem RegL.mono {j j' : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α β j ψ) (hj : j' ≤ j) : RegL α β j' ψ :=
-  ⟨h.1, fun l hl => h.2 l (hl.trans hj)⟩
 
 theorem RegL.zero (j : ℕ) : RegL α β j (0 : AdelicGL2 (𝓞 K) K → ℂ) := by
   refine ⟨fun _ _ => rfl, fun l _ => ?_⟩

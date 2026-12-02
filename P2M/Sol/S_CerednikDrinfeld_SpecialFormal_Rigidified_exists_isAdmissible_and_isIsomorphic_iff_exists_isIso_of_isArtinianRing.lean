@@ -37,8 +37,6 @@ theorem cc_map {φ : Series A} (hφ : ∀ i, constantCoeff (φ i) = 0) (f : A �
   show constantCoeff (MvPowerSeries.map f (φ i)) = 0
   rw [MvPowerSeries.constantCoeff_map, hφ i, map_zero]
 
-theorem cc_id (i : Fin 2) : constantCoeff (Series.id A i) = 0 := constantCoeff_X _
-
 theorem cc_act (X : FormalODModule p A) (a : Zp2 p) (i : Fin 2) : constantCoeff (X.act a i) = 0 :=
   (X.isLawHom_act a).1 i
 
@@ -54,14 +52,6 @@ theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
     (f.map r).toSeries = f.toSeries.map r := rfl
 
 @[scoped simp] theorem id_toSeries : (FormalODModule.Hom.id X).toSeries = Series.id A := rfl
-
-theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
-    (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
-    (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
-  calc g₁ = g₁.comp (Series.id A) := (Series.comp_id _).symm
-    _ = g₁.comp (s.comp g₂) := by rw [h₂]
-    _ = (g₁.comp s).comp g₂ := (Series.comp_assoc _ _ _ hs hg₂).symm
-    _ = g₂ := by rw [h₁, Series.id_comp _ hg₂]
 
 theorem exists_inv {f : X.Hom Y} (hf : f.IsIso) :
     ∃ g : Y.Hom X, g.toSeries.comp f.toSeries = Series.id A ∧ f.toSeries.comp g.toSeries = Series.id A := by
@@ -119,10 +109,6 @@ theorem isNilpotent_of_mem_ker {x : A} (hx : x ∈ RingHom.ker res) : IsNilpoten
 theorem res_natCast_p : res (p : A) = 0 := by
   rw [map_natCast, CharP.cast_eq_zero]
 
-include hres in
-theorem isNilpotent_p : IsNilpotent (p : A) :=
-  isNilpotent_of_mem_ker res hres (by rw [RingHom.mem_ker, res_natCast_p])
-
 def πk : A ⧸ pIdeal p A →+* k :=
   Ideal.Quotient.lift (pIdeal p A) res (fun a ha => by
     rw [pIdeal, Ideal.mem_span_singleton] at ha
@@ -131,9 +117,6 @@ def πk : A ⧸ pIdeal p A →+* k :=
 
 @[scoped simp] theorem πk_mk (a : A) : πk res (Ideal.Quotient.mk (pIdeal p A) a) = res a :=
   Ideal.Quotient.lift_mk _ _ _
-
-theorem πk_comp_mk : (πk res).comp (Ideal.Quotient.mk (pIdeal p A)) = res :=
-  RingHom.ext fun a => πk_mk res a
 
 include hres in
 theorem πk_surjective : Function.Surjective (πk (p := p) res) := fun x => by
@@ -151,13 +134,6 @@ def ek : k ⧸ pIdeal p k →+* k :=
 
 theorem ek_comp_mk : (ek (p := p) (k := k)).comp (Ideal.Quotient.mk (pIdeal p k)) = RingHom.id k :=
   RingHom.ext fun a => ek_mk a
-
-theorem ek_injective : Function.Injective (ek (p := p) (k := k)) := by
-  intro x y h
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective y
-  rw [ek_mk, ek_mk] at h
-  rw [h]
 
 theorem ek_comp_reduceMap : (ek (p := p)).comp (reduceMap (p := p) res) = πk res := by
   apply Ideal.Quotient.ringHom_ext

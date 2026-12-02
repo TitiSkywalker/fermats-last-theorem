@@ -56,8 +56,6 @@ noncomputable def topLin : V n →ₗ[ℂ] ℂ where
 
 theorem top_add (P Q : V n) : top n (P + Q) = top n P + top n Q := (topLin n).map_add P Q
 theorem top_sub (P Q : V n) : top n (P - Q) = top n P - top n Q := (topLin n).map_sub P Q
-theorem top_smul (c : ℂ) (P : V n) : top n (c • P) = c * top n P := (topLin n).map_smul c P
-
 theorem top_T_zpow (m : ℤ) (P : V n) : top n (R n (ModularGroup.T ^ m) P) = top n P := by
   rw [top_eq_eval, top_eq_eval, binaryFormRepSL_apply_coe, eval_binarySubst, ModularGroup.coe_T_zpow]
   have h : (fun j : Fin 2 => ∑ i : Fin 2, (![0, 1] : Fin 2 → ℂ) i * (((!![1, m; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ℂ))

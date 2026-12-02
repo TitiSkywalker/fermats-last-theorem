@@ -85,10 +85,6 @@ p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 section generic
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem c3e_algebraMap_residueField (c : K) :
-    algebraMap K v.ResidueField c = residue v.toValuationSubring (algebraMap K v.toValuationSubring c) := by
-  rw [IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField c, ResidueField.algebraMap_eq]
-
 private theorem _root_.AlgebraicCurve.Place.c3e_residue_mk (hv : v.IsRational) (a : v.toValuationSubring) :
     residue v.toValuationSubring a = algebraMap K v.ResidueField (v.evalAt (a : F)) := by
   rw [v.algebraMap_evalAt hv a.2]
@@ -217,10 +213,6 @@ private theorem _root_.AlgebraicCurve.Place.transcendental_of_ord_sub_algebraMap
 
 p2m_export "AlgebraicCurve.Place" "transcendental_of_ord_sub_algebraMap_ne_zero"
 
-theorem transcendental_of_ord_sub_evalAt_eq_one (Q : Place K F) {f : F}
-    (h : Q.ord (f - algebraMap K F (Q.evalAt f)) = 1) : Transcendental K f :=
-  Q.transcendental_of_ord_sub_algebraMap_ne_zero (c := Q.evalAt f) (by rw [h]; exact one_ne_zero)
-
 private theorem _root_.AlgebraicCurve.Place.c3e_evalAt_eval (hv : v.IsRational) (p : K[X]) {z : F} (hz : z ∈ v.toValuationSubring) :
     v.evalAt ((p.map (algebraMap K F)).eval z) = p.eval (v.evalAt z) := by
   have h := v.c3e_evalAt_evalEval hv (C p) hz hz
@@ -234,35 +226,6 @@ private theorem _root_.AlgebraicCurve.Place.c3e_evalAt_sub_algebraMap (hv : v.Is
   simpa [Polynomial.map_sub] using h
 
 p2m_export "AlgebraicCurve.Place" "c3e_evalAt_sub_algebraMap"
-
-theorem c3e_finite_fibre [HasPrincipalDivisors K F] (hrat : ∀ w : Place K F, w.IsRational)
-    (Q : Place K F) {z : F} (he : Q.ord (z - algebraMap K F (Q.evalAt z)) = 1) :
-    {P : Place K F | z ∈ P.toValuationSubring ∧ P.evalAt z = Q.evalAt z}.Finite := by
-  have hne : z - algebraMap K F (Q.evalAt z) ≠ 0 := by
-    intro h0; rw [h0, ord_zero] at he; exact zero_ne_one he
-  refine (c3e_finite_setOf_ord_ne_zero (K := K) hne).subset fun P hP => ?_
-  obtain ⟨hzP, hval⟩ := hP
-  have hmem : z - algebraMap K F (Q.evalAt z) ∈ P.toValuationSubring := sub_mem hzP (P.algebraMap_mem' _)
-  have hv0 : P.evalAt (z - algebraMap K F (Q.evalAt z)) = 0 := by
-    rw [P.c3e_evalAt_sub_algebraMap (hrat P) hzP, hval, sub_self]
-  exact ne_of_gt (P.c3e_ord_pos_of_evalAt_eq_zero (hrat P) hne hmem hv0)
-
-theorem c3e_good [CharZero K]
-    (x₀ : F) [FiniteDimensional (IntermediateField.adjoin K ({x₀} : Set F)) F]
-    (hrat : ∀ w : Place K F, w.IsRational)
-    {z y : F} (hz : Transcendental K z)
-    (G : K[X][Y]) (hGirr : Irreducible G) (hG : (G.map (mapRingHom (algebraMap K F))).evalEval z y = 0)
-    (Q : Place K F) (hzQ : z ∈ Q.toValuationSubring)
-    (he : Q.ord (z - algebraMap K F (Q.evalAt z)) = 1)
-    (hreg : ∀ P : Place K F, z ∈ P.toValuationSubring → P.evalAt z = Q.evalAt z → y ∈ P.toValuationSubring)
-    (hsep : ∀ P : Place K F, P ≠ Q → z ∈ P.toValuationSubring → P.evalAt z = Q.evalAt z →
-      P.evalAt y ≠ Q.evalAt y) :
-    (derivative G).evalEval (Q.evalAt z) (Q.evalAt y) ≠ 0 := by
-  have hyQ : y ∈ Q.toValuationSubring := hreg Q hzQ rfl
-  have hlead : G.leadingCoeff.eval (Q.evalAt z) ≠ 0 :=
-    eval_leadingCoeff_ne_zero_of_forall_mem_toValuationSubring x₀ hrat hz G hGirr hG (Q.evalAt z) Q hzQ rfl hreg
-  exact derivative_evalEval_evalAt_ne_zero_of_ord_sub_eq_one_of_forall_evalAt_ne x₀ hrat hz G hGirr hG Q hzQ hyQ
-    he hlead fun Q' hne hz' hzv _ => hsep Q' hne hz' hzv
 
 private theorem _root_.AlgebraicCurve.Place.nudge_adicValuation_le_exp_neg_iff (P : Place K F) (f : F) (n : ℤ) :
     P.adicValuation f ≤ WithZero.exp (-n) ↔ f = 0 ∨ n ≤ P.ord f := by
@@ -317,178 +280,6 @@ private theorem _root_.AlgebraicCurve.Place.nudge_adicValuation_sub_evalAt_le (P
 
 p2m_export "AlgebraicCurve.Place" "nudge_adicValuation_sub_evalAt_le"
 
-theorem nudge [CharZero K] (hrat : ∀ w : Place K F, w.IsRational)
-    (Q : Place K F) {r : ℕ} (Yf : Fin r → F) (hYQ : ∀ l, Yf l ∈ Q.toValuationSubring)
-    (j : Fin r) (hj : Q.ord (Yf j - algebraMap K F (Q.evalAt (Yf j))) = 1)
-    (T : Finset (Place K F)) (hT : ∀ P ∈ T, ∃ k, Yf k ∉ P.toValuationSubring) :
-    ∃ c : Fin r → ℤ,
-      Q.ord ((∑ l, ((c l : ℤ) : K) • Yf l) - algebraMap K F (Q.evalAt (∑ l, ((c l : ℤ) : K) • Yf l))) = 1 ∧
-      ∀ P ∈ T, (∑ l, ((c l : ℤ) : K) • Yf l) ∈ P.toValuationSubring →
-        P.evalAt (∑ l, ((c l : ℤ) : K) • Yf l) ≠ Q.evalAt (∑ l, ((c l : ℤ) : K) • Yf l) := by
-  classical
-
-  set g : Fin r → F := fun l => Yf l - algebraMap K F (Q.evalAt (Yf l)) with hgdef
-  let fvec : (Fin r → K) →ₗ[K] F :=
-    { toFun := fun c => ∑ l, c l • g l
-      map_add' := fun a b => by
-        simp only [Pi.add_apply, add_smul, Finset.sum_add_distrib]
-      map_smul' := fun a c => by
-        simp only [Pi.smul_apply, smul_eq_mul, mul_smul, Finset.smul_sum, RingHom.id_apply] }
-  have hfvec : ∀ c : Fin r → K, fvec c = ∑ l, c l • g l := fun _ => rfl
-  have hfvec_single : ∀ k : Fin r, fvec (Pi.single k 1) = g k := by
-    intro k
-    rw [hfvec, Finset.sum_eq_single k (fun l _ hl => by rw [Pi.single_eq_of_ne hl, zero_smul])
-      (fun h => absurd (Finset.mem_univ k) h), Pi.single_eq_same, one_smul]
-
-  let W' : Place K F → ℤ → Submodule K F := fun P n =>
-    { carrier := {f | P.adicValuation f ≤ WithZero.exp (-n)}
-      add_mem' := fun {a b} ha hb => by
-        show P.adicValuation (a + b) ≤ WithZero.exp (-n)
-        exact le_trans (Valuation.map_add _ a b) (max_le ha hb)
-      zero_mem' := by
-        show P.adicValuation 0 ≤ WithZero.exp (-n)
-        simp
-      smul_mem' := fun a f hf => by
-        show P.adicValuation (a • f) ≤ WithZero.exp (-n)
-        rw [Algebra.smul_def, map_mul]
-        calc P.adicValuation (algebraMap K F a) * P.adicValuation f
-            ≤ 1 * WithZero.exp (-n) := mul_le_mul' (P.nudge_adicValuation_algebraMap_le_one a) hf
-          _ = WithZero.exp (-n) := one_mul _ }
-  have hW' : ∀ P n f, f ∈ W' P n ↔ f = 0 ∨ n ≤ P.ord f := fun P n f => by
-    show P.adicValuation f ≤ WithZero.exp (-n) ↔ _
-    exact P.nudge_adicValuation_le_exp_neg_iff f n
-  let nT : Place K F → ℤ := fun P => if P = Q then 2 else 1
-  have hQT : Q ∉ T := fun h => by
-    obtain ⟨k, hk⟩ := hT Q h
-    exact hk (hYQ k)
-
-  have havoid : ∀ t ∈ insert Q T, ∃ c : Fin r → K, fvec c ∉ W' t (nT t) := by
-    intro t ht
-    rcases Finset.mem_insert.mp ht with htQ | htT
-    · refine ⟨Pi.single j 1, ?_⟩
-      rw [htQ, hfvec_single, hW', show nT Q = 2 from if_pos rfl]
-      rintro (h0 | h2)
-      · simp only [hgdef] at h0
-        rw [h0, ord_zero] at hj
-        exact zero_ne_one hj
-      · simp only [hgdef] at h2
-        omega
-    · obtain ⟨k, hk⟩ := hT t htT
-      refine ⟨Pi.single k 1, ?_⟩
-      rw [hfvec_single, hW']
-      have htQ' : t ≠ Q := by
-        intro h
-        rw [h] at htT
-        exact hQT htT
-      have hnT : nT t = 1 := if_neg htQ'
-      rw [hnT]
-      rintro (h0 | h1)
-      · apply hk
-        have : Yf k = g k + algebraMap K F (Q.evalAt (Yf k)) := by simp only [hgdef, sub_add_cancel]
-        rw [this, h0, zero_add]
-        exact t.algebraMap_mem' _
-      · apply hk
-        have hg0 : g k ≠ 0 := by
-          intro h0
-          rw [h0, ord_zero] at h1
-          omega
-        have hgk : g k ∈ t.toValuationSubring := t.mem_of_ord_nonneg hg0 (by omega)
-        have : Yf k = g k + algebraMap K F (Q.evalAt (Yf k)) := by simp only [hgdef, sub_add_cancel]
-        rw [this]
-        exact add_mem hgk (t.algebraMap_mem' _)
-
-  obtain ⟨c, hc⟩ := LinearMap.exists_int_forall_apply_notMem (insert Q T) (fun _ => fvec)
-    (fun t => W' t (nT t)) havoid
-  refine ⟨c, ?_, ?_⟩
-  ·
-    have hzQ : (∑ l, ((c l : ℤ) : K) • Yf l) ∈ Q.toValuationSubring :=
-      Subring.sum_mem _ fun l _ => by
-        rw [Algebra.smul_def]; exact mul_mem (Q.algebraMap_mem' _) (hYQ l)
-    have hval : Q.evalAt (∑ l, ((c l : ℤ) : K) • Yf l) = ∑ l, ((c l : ℤ) : K) * Q.evalAt (Yf l) :=
-      Q.c3e_evalAt_sum_smul (hrat Q) Finset.univ Yf (fun l => ((c l : ℤ) : K)) (fun l _ => hYQ l)
-    have hfc : fvec (fun l => ((c l : ℤ) : K)) = ∑ l, ((c l : ℤ) : K) • g l := rfl
-    have hG : (∑ l, ((c l : ℤ) : K) • Yf l) - algebraMap K F (Q.evalAt (∑ l, ((c l : ℤ) : K) • Yf l))
-        = fvec (fun l => ((c l : ℤ) : K)) := by
-      rw [hfc, hval, map_sum, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun l _ => ?_
-      simp only [hgdef, smul_sub, map_mul, Algebra.smul_def, mul_sub]
-    rw [hG]
-    have hnot : fvec (fun l => ((c l : ℤ) : K)) ∉ W' Q (nT Q) := hc Q (Finset.mem_insert_self Q T)
-    have hnT : nT Q = 2 := if_pos rfl
-    rw [hnT, hW'] at hnot
-    push Not at hnot
-    have hin : fvec (fun l => ((c l : ℤ) : K)) ∈ W' Q 1 := by
-      rw [hfc]
-      refine Submodule.sum_mem _ fun l _ => Submodule.smul_mem _ _ ?_
-      show Q.adicValuation (g l) ≤ WithZero.exp (-(1 : ℤ))
-      exact Q.nudge_adicValuation_sub_evalAt_le (hrat Q) (hYQ l)
-    rw [hW'] at hin
-    rcases hin with h0 | h1
-    · exact absurd h0 hnot.1
-    · have := hnot.2; omega
-  ·
-    intro P hPT hzP hPQ
-    have hnot : fvec (fun l => ((c l : ℤ) : K)) ∉ W' P (nT P) := hc P (Finset.mem_insert_of_mem hPT)
-    have hPQ' : P ≠ Q := by
-      intro h
-      rw [h] at hPT
-      exact hQT hPT
-    have hnT : nT P = 1 := if_neg hPQ'
-    rw [hnT] at hnot
-    apply hnot
-    have hval : Q.evalAt (∑ l, ((c l : ℤ) : K) • Yf l) = ∑ l, ((c l : ℤ) : K) * Q.evalAt (Yf l) :=
-      Q.c3e_evalAt_sum_smul (hrat Q) Finset.univ Yf (fun l => ((c l : ℤ) : K)) (fun l _ => hYQ l)
-    have hfc : fvec (fun l => ((c l : ℤ) : K)) = ∑ l, ((c l : ℤ) : K) • g l := rfl
-    have hG : fvec (fun l => ((c l : ℤ) : K))
-        = (∑ l, ((c l : ℤ) : K) • Yf l) - algebraMap K F (P.evalAt (∑ l, ((c l : ℤ) : K) • Yf l)) := by
-      rw [hPQ, hfc, hval, map_sum, ← Finset.sum_sub_distrib]
-      refine Finset.sum_congr rfl fun l _ => ?_
-      simp only [hgdef, smul_sub, map_mul, Algebra.smul_def, mul_sub]
-    show P.adicValuation (fvec (fun l => ((c l : ℤ) : K))) ≤ WithZero.exp (-(1 : ℤ))
-    rw [hG]
-    exact P.nudge_adicValuation_sub_evalAt_le (hrat P) hzP
-
-theorem nudge_evalAt_add_intCast_smul (P : Place K F) (hP : P.IsRational) {f w : F}
-    (hf : f ∈ P.toValuationSubring) (hw : w ∈ P.toValuationSubring) (n : ℤ) :
-    P.evalAt (f + ((n : ℤ) : K) • w) = P.evalAt f + (n : K) * P.evalAt w := by
-  have hsm : ((n : ℤ) : K) • w ∈ P.toValuationSubring := by
-    rw [Algebra.smul_def]
-    exact mul_mem (P.algebraMap_mem' _) hw
-  rw [P.nudge_evalAt_add hP hf hsm, Algebra.smul_def, P.evalAt_mul hP (P.algebraMap_mem' _) hw,
-    P.evalAt_algebraMap]
-
-theorem c3e_lambda [CharZero K] (hrat : ∀ w : Place K F, w.IsRational)
-    (Q : Place K F) (Φ : Finset (Place K F)) {r : ℕ} (Yf : Fin r → F) (w : F)
-    (hYQ : ∀ l, Yf l ∈ Q.toValuationSubring) (hwQ : w ∈ Q.toValuationSubring)
-    (hYP : ∀ P ∈ Φ, ∀ l, Yf l ∈ P.toValuationSubring) (hwP : ∀ P ∈ Φ, w ∈ P.toValuationSubring)
-    (hsep : ∀ P ∈ Φ, P.evalAt w ≠ Q.evalAt w) :
-    ∃ lam : Fin r → ℤ, ∀ P ∈ Φ, ∀ l,
-      P.evalAt (Yf l + ((lam l : ℤ) : K) • w) ≠ Q.evalAt (Yf l + ((lam l : ℤ) : K) • w) := by
-  classical
-
-  have hval : ∀ (P : Place K F), w ∈ P.toValuationSubring → ∀ {f : F}, f ∈ P.toValuationSubring →
-      ∀ lam : ℤ, P.evalAt (f + ((lam : ℤ) : K) • w) = P.evalAt f + (lam : K) * P.evalAt w := by
-    intro P hw f hf lam
-    rw [P.c3e_evalAt_add (hrat P) hf
-        (by simpa only [Algebra.smul_def] using mul_mem (P.algebraMap_mem' (lam : K)) hw),
-      P.c3e_evalAt_smul (hrat P) _ hw]
-
-  have key : ∀ l, ∃ lam : ℤ, ∀ P ∈ Φ,
-      P.evalAt (Yf l) + (lam : K) * P.evalAt w ≠ Q.evalAt (Yf l) + (lam : K) * Q.evalAt w := by
-    intro l
-    obtain ⟨lam, hlam⟩ := Infinite.exists_notMem_finset
-      ((Φ.image fun P => -(P.evalAt (Yf l) - Q.evalAt (Yf l)) / (P.evalAt w - Q.evalAt w)).preimage
-        (Int.cast : ℤ → K) Int.cast_injective.injOn)
-    refine ⟨lam, fun P hP h => hlam ?_⟩
-    rw [Finset.mem_preimage, Finset.mem_image]
-    refine ⟨P, hP, ?_⟩
-    rw [div_eq_iff (sub_ne_zero.mpr (hsep P hP))]
-    linear_combination -h
-  choose lam hlam using key
-  refine ⟨lam, fun P hP l => ?_⟩
-  rw [hval P (hwP P hP) (hYP P hP l), hval Q hwQ (hYQ l)]
-  exact hlam l P hP
-
 end generic
 end AlgebraicCurve.Place
 
@@ -506,11 +297,6 @@ p2m_export "AlgebraicCurve.Place" "ext ResidueField deg adicValuation adicValuat
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 section smul_generic
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem c3e_smul_mem (v : Place K F) (c : K) {f : F} (hf : f ∈ v.toValuationSubring) :
-    c • f ∈ v.toValuationSubring := by
-  rw [Algebra.smul_def]
-  exact mul_mem (v.algebraMap_mem' _) hf
 
 theorem c3e_sum_single_one_smul {r : ℕ} (Yf : Fin r → F) (j : Fin r) :
     ∑ l, (((Pi.single j (1 : ℤ) : Fin r → ℤ) l : ℤ) : K) • Yf l = Yf j := by
@@ -532,25 +318,6 @@ theorem c3e_sum_snoc_single_smul_snoc {r : ℕ} (Yf : Fin r → F) (y : F) (l : 
   rw [Fin.sum_univ_castSucc]
   simp only [Fin.snoc_castSucc, Fin.snoc_last, Int.cast_zero, zero_smul, add_zero]
   exact c3e_sum_single_one_smul Yf l
-
-theorem c3e_add_smul_sum_eq {r : ℕ} (Yf : Fin r → F) (d : Fin r → ℤ) (lam : ℤ) (l : Fin r) :
-    Yf l + ((lam : ℤ) : K) • (∑ l', ((d l' : ℤ) : K) • Yf l')
-      = ∑ l', (((Pi.single l (1 : ℤ) : Fin r → ℤ) l' + lam * d l' : ℤ) : K) • Yf l' := by
-  classical
-  rw [← c3e_sum_single_one_smul (K := K) Yf l, Algebra.smul_def ((lam : ℤ) : K), Finset.mul_sum,
-    ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun l' _ => ?_
-  rw [Int.cast_add, Int.cast_mul, add_smul, Algebra.smul_def (((lam : ℤ) : K) * ((d l' : ℤ) : K)) (Yf l'),
-    map_mul, mul_assoc, ← Algebra.smul_def ((d l' : ℤ) : K) (Yf l')]
-
-theorem c3e_sum_snoc_single_neg_smul {r : ℕ} (Yf : Fin r → F) (w : F) (lam : Fin r → ℤ) (l : Fin r) :
-    ∑ k : Fin (r + 1), (((Fin.snoc (Pi.single l (1 : ℤ) : Fin r → ℤ) (-(lam l)) : Fin (r + 1) → ℤ) k : ℤ) : K) •
-      (Fin.snoc (fun l' => Yf l' + ((lam l' : ℤ) : K) • w) w : Fin (r + 1) → F) k = Yf l := by
-  classical
-  rw [Fin.sum_univ_castSucc]
-  simp only [Fin.snoc_castSucc, Fin.snoc_last]
-  rw [c3e_sum_single_one_smul (fun l' => Yf l' + ((lam l' : ℤ) : K) • w) l, Int.cast_neg, neg_smul,
-    add_neg_cancel_right]
 
 theorem c3e_sum_single_sub_single_smul {r : ℕ} (v : Fin r → F) (i j : Fin r) (_hj : j ≠ i) (c : K) :
     ∑ l, ((Pi.single i c - Pi.single j 1 : Fin r → K) l) • v l = algebraMap K F c * v i - v j := by
@@ -651,131 +418,11 @@ theorem c3e_roundOne_bad_finite {r : ℕ} (s : Fin r → modularFunctionFieldBar
     exact hk0
   exact ne_of_gt (Q.c3e_ord_pos_of_evalAt_eq_zero (hrat Q) (hh ⟨j₀, hj₀i⟩ k) hreg hval)
 
-theorem c3e_nudge {r : ℕ} (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s) (i : Fin r)
-    (Q : Place 𝕂 (modularFunctionFieldBar N)) (hQ : ∀ j, Q.ord (s i) ≤ Q.ord (s j)) :
-    ∃ cz : Fin r → ℤ,
-      Q.ord ((∑ l, ((cz l : ℤ) : 𝕂) • (s l * (s i)⁻¹))
-        - algebraMap 𝕂 (modularFunctionFieldBar N) (Q.evalAt (∑ l, ((cz l : ℤ) : 𝕂) • (s l * (s i)⁻¹)))) = 1 ∧
-      ∀ P : Place 𝕂 (modularFunctionFieldBar N),
-        (∑ l, ((cz l : ℤ) : 𝕂) • (s l * (s i)⁻¹)) ∈ P.toValuationSubring →
-        P.evalAt (∑ l, ((cz l : ℤ) : 𝕂) • (s l * (s i)⁻¹)) = Q.evalAt (∑ l, ((cz l : ℤ) : 𝕂) • (s l * (s i)⁻¹)) →
-        ∀ j, P.ord (s i) ≤ P.ord (s j) := by
-  classical
-  haveI := ModularCurve.hasPrincipalDivisors_modularFunctionFieldBar_unconditional N
-  have hrat := c3e_isRational N
-  have hs0 : ∀ l, s l ≠ 0 := fun l => hs.1.ne_zero l
-  have hYQ : ∀ l, s l * (s i)⁻¹ ∈ Q.toValuationSubring := fun l => c3e_div_mem s hs i Q hQ l
-
-  obtain ⟨j, hj⟩ := exists_ord_div_sub_evalAt_eq_one N s hs Q i hQ
-
-  have hTfin : {P : Place 𝕂 (modularFunctionFieldBar N) | ∃ l, s l * (s i)⁻¹ ∉ P.toValuationSubring}.Finite := by
-    refine ((Set.finite_iUnion fun l : Fin r =>
-      Place.c3e_finite_setOf_ord_ne_zero (K := 𝕂) (hs0 l)).union
-        (Place.c3e_finite_setOf_ord_ne_zero (K := 𝕂) (hs0 i))).subset ?_
-    rintro P ⟨l, hl⟩
-    simp only [Set.mem_union, Set.mem_iUnion, Set.mem_setOf_eq]
-    by_contra hcon
-    push Not at hcon
-    obtain ⟨hall, hi0⟩ := hcon
-    apply hl
-    refine P.mem_of_ord_nonneg (mul_ne_zero (hs0 l) (inv_ne_zero (hs0 i))) ?_
-    rw [P.ord_mul (hs0 l) (inv_ne_zero (hs0 i)), P.ord_inv, hall l, hi0]
-    omega
-  have hT : ∀ P ∈ hTfin.toFinset, ∃ k, s k * (s i)⁻¹ ∉ P.toValuationSubring :=
-    fun P hP => hTfin.mem_toFinset.mp hP
-  obtain ⟨c, hc1, hc2⟩ := Place.nudge hrat Q (fun l => s l * (s i)⁻¹) hYQ j hj hTfin.toFinset hT
-  refine ⟨c, hc1, ?_⟩
-  intro P hzP hPQ
-  by_contra hcon
-  push Not at hcon
-  obtain ⟨j', hj'⟩ := hcon
-  have hPT : P ∈ hTfin.toFinset := by
-    refine hTfin.mem_toFinset.mpr ⟨j', fun hmem => ?_⟩
-    have h0 := P.ord_nonneg_of_mem hmem
-    rw [P.ord_mul (hs0 j') (inv_ne_zero (hs0 i)), P.ord_inv] at h0
-    omega
-  exact hc2 P hPT hzP hPQ
-
 end
 
 end ModularCurve.JZero
 
 namespace ModularCurve p2m_export "ModularCurve" "IsEmbBasis modularFunctionFieldBar JZero JZero.chordVec_ne_zero_of_ne hasPrincipalDivisors_modularFunctionFieldBar_unconditional deg_eq_one_modularFunctionFieldBar exists_transcendental_finiteDimensional_modularFunctionFieldBar" namespace JZero p2m_export "ModularCurve.JZero" "exists_ord_div_sub_evalAt_eq_one chordVec_ne_zero_of_ne exists_ord_sub_evalAt_eq_one_and_derivative_evalEval_ne_zero" end ModularCurve.JZero
-p2m_open_scoped "ModularCurve ModularCurve.JZero" in
-
-theorem ModularCurve.JZero.sep_exists_evalAt_mul_inv_ne (N : ℕ) [NeZero N] {r : ℕ}
-    (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s)
-    (hrat : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), w.IsRational)
-    (i : Fin r) {P Q : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)} (hPQ : P ≠ Q)
-    (hP : ∀ j, P.ord (s i) ≤ P.ord (s j)) (hQ : ∀ j, Q.ord (s i) ≤ Q.ord (s j)) :
-    ∃ l, P.evalAt (s l * (s i)⁻¹) ≠ Q.evalAt (s l * (s i)⁻¹) := by
-  classical
-  by_contra hall
-  push Not at hall
-  apply ModularCurve.JZero.chordVec_ne_zero_of_ne N s hs P Q hPQ
-  have hr : 0 < r := Fin.pos i
-  obtain ⟨hli, -⟩ := hs
-  have hs0 : ∀ l, s l ≠ 0 := fun l => hli.ne_zero l
-  have key : ∀ v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-      (∀ j, v.ord (s i) ≤ v.ord (s j)) →
-      ∃ u : AlgebraicClosure ℚ, ∀ l, evalVec s v l = v.evalAt (s l * (s i)⁻¹) * u := by
-    intro v hv
-    have hex : ∃ i : Fin r, ∀ j : Fin r, v.ord (s i) ≤ v.ord (s j) := ⟨i, hv⟩
-    have hkspec : ∀ j, v.ord (s (pivotIndex s v hr)) ≤ v.ord (s j) := by
-      rw [pivotIndex, dif_pos hex]
-      exact Classical.choose_spec hex
-    refine ⟨v.evalAt (s i * (s (pivotIndex s v hr))⁻¹), fun l => ?_⟩
-    have hYl : s l * (s i)⁻¹ ∈ v.toValuationSubring :=
-      v.c3e_mul_inv_mem_of_forall_ord_le s i (hs0 i) hv l
-    have hU : s i * (s (pivotIndex s v hr))⁻¹ ∈ v.toValuationSubring :=
-      v.c3e_mul_inv_mem_of_forall_ord_le s (pivotIndex s v hr) (hs0 _) hkspec i
-    rw [← v.evalAt_mul (hrat v) hYl hU]
-    simp only [evalVec, dif_pos hr]
-    congr 1
-    rw [mul_assoc, inv_mul_cancel_left₀ (hs0 i)]
-  obtain ⟨uP, huP⟩ := key P hP
-  obtain ⟨uQ, huQ⟩ := key Q hQ
-  funext p
-  simp only [chordVec, huP, huQ, hall, Pi.zero_apply]
-  ring
-
-p2m_open_scoped "ModularCurve ModularCurve.JZero" in
-
-theorem ModularCurve.JZero.sep_exists_int_forall_evalAt_ne (N : ℕ) [NeZero N] {r : ℕ}
-    (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s)
-    (hrat : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), w.IsRational)
-    (i : Fin r) (Q : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hQ : ∀ j, Q.ord (s i) ≤ Q.ord (s j))
-    (Φ : Finset (Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N))) (hΦQ : ∀ P ∈ Φ, P ≠ Q)
-    (hΦ : ∀ P ∈ Φ, ∀ j, P.ord (s i) ≤ P.ord (s j)) :
-    ∃ d : Fin r → ℤ, ∀ P ∈ Φ,
-      P.evalAt (∑ l, (d l : AlgebraicClosure ℚ) • (s l * (s i)⁻¹)) ≠ Q.evalAt (∑ l, (d l : AlgebraicClosure ℚ) • (s l * (s i)⁻¹)) := by
-  classical
-  obtain ⟨hli, -⟩ := id hs
-  have hsi : s i ≠ 0 := hli.ne_zero i
-
-  let f : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) →
-      (Fin r → AlgebraicClosure ℚ) →ₗ[AlgebraicClosure ℚ] AlgebraicClosure ℚ :=
-    fun P => ∑ l, (P.evalAt (s l * (s i)⁻¹) - Q.evalAt (s l * (s i)⁻¹)) • LinearMap.proj l
-  have hfapply : ∀ P (c : Fin r → AlgebraicClosure ℚ),
-      f P c = ∑ l, c l * P.evalAt (s l * (s i)⁻¹) - ∑ l, c l * Q.evalAt (s l * (s i)⁻¹) := by
-    intro P c
-    simp only [f, LinearMap.coe_sum, Finset.sum_apply, LinearMap.smul_apply, LinearMap.coe_proj,
-      Function.eval, smul_eq_mul, ← Finset.sum_sub_distrib]
-    exact Finset.sum_congr rfl fun l _ => by ring
-  have hf0 : ∀ P ∈ Φ, f P ≠ 0 := by
-    intro P hP hzero
-    obtain ⟨l, hl⟩ := ModularCurve.JZero.sep_exists_evalAt_mul_inv_ne N s hs hrat i (hΦQ P hP) (hΦ P hP) hQ
-    have h1 := congrArg (fun g => g (Pi.single l 1)) hzero
-    simp only [hfapply, LinearMap.zero_apply, Pi.single_apply, ite_mul, one_mul, zero_mul,
-      Finset.sum_ite_eq', Finset.mem_univ, if_true] at h1
-    exact hl (sub_eq_zero.mp h1)
-  obtain ⟨d, hd⟩ := LinearMap.exists_int_forall_apply_ne Φ f (fun _ => 0) hf0
-  refine ⟨d, fun P hP h => hd P hP ?_⟩
-  rw [hfapply,
-    ← P.c3e_evalAt_sum_smul (hrat P) Finset.univ _ _ (fun l _ => P.c3e_mul_inv_mem_of_forall_ord_le s i hsi (hΦ P hP) l),
-    ← Q.c3e_evalAt_sum_smul (hrat Q) Finset.univ _ _ (fun l _ => Q.c3e_mul_inv_mem_of_forall_ord_le s i hsi hQ l),
-    h, sub_self]
-
 p2m_open "ModularCurve.JZero P2MW.S_ModularCurve_JZero_exists_forall_exists_ord_sub_evalAt_eq_one_and_derivative_evalEval_ne_zero.ModularCurve.JZero AlgebraicCurve.Place P2MW.S_ModularCurve_JZero_exists_forall_exists_ord_sub_evalAt_eq_one_and_derivative_evalEval_ne_zero.AlgebraicCurve.Place"
 
 local notation "𝕂" => AlgebraicClosure ℚ

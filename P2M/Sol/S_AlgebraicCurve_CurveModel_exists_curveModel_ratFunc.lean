@@ -92,13 +92,6 @@ def ratFuncCurveModel : CurveModel κ (RatFunc κ) where
 theorem ratFuncCurveModel_C :
     (ratFuncCurveModel κ).C = CurveModel.glued κ (RatFunc.X : RatFunc κ) := rfl
 
-theorem ratFuncCurveModel_toBase :
-    (ratFuncCurveModel κ).toBase = CurveModel.gluedToBase κ (RatFunc.X : RatFunc κ) := rfl
-
-theorem ratFuncCurveModel_ffEquiv :
-    (ratFuncCurveModel κ).ffEquiv = CurveModel.gluedFunctionFieldEquiv κ (RatFunc.X : RatFunc κ) :=
-  rfl
-
 end Model
 
 end AlgebraicCurve

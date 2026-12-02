@@ -71,13 +71,8 @@ def G (p : P) : ℝ≥0∞ := Bset.indicator dP p
 
 def rad (w : ℝ × ℝ) : ℝ := Real.sqrt (w.1 ^ 2 + w.2 ^ 2)
 
-theorem rad_nonneg (w : ℝ × ℝ) : 0 ≤ rad w := Real.sqrt_nonneg _
-
 theorem rad_sq (w : ℝ × ℝ) : rad w ^ 2 = w.1 ^ 2 + w.2 ^ 2 :=
   Real.sq_sqrt (by positivity)
-
-theorem continuous_rad : Continuous rad :=
-  ((continuous_fst.pow 2).add (continuous_snd.pow 2)).sqrt
 
 def chart (q : (ℝ × ℝ × ℝ) × ℝ) : P :=
   ((q.1.1 * Real.cos q.2 - q.1.1 * q.1.2.2 * Real.sin q.2, q.1.1 * Real.sin q.2 + q.1.1 * q.1.2.2 * Real.cos q.2),

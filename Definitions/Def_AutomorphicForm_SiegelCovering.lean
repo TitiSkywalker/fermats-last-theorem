@@ -84,68 +84,6 @@ theorem exists_mapGL_mul_reduced (h : GL (Fin 2) ℝ) :
     have h2 := hγ.2
     exact sq_le_sq.mpr (by rwa [abs_of_pos (by norm_num : (0 : ℝ) < 1 / 2)])
 
-theorem one_le_quadratic_form (c d : ℤ) (h : c ≠ 0 ∨ d ≠ 0) :
-    1 ≤ c ^ 2 - c * d + d ^ 2 := by
-  have key : 0 < c ^ 2 - c * d + d ^ 2 := by
-    rcases h with hc | hd
-    · rcases lt_or_gt_of_ne hc with h' | h' <;>
-        nlinarith [sq_nonneg (c - 2 * d), Int.add_one_le_iff.mpr h']
-    · rcases lt_or_gt_of_ne hd with h' | h' <;>
-        nlinarith [sq_nonneg (2 * c - d), Int.add_one_le_iff.mpr h']
-  linarith [Int.add_one_le_iff.mpr key]
-
-theorem im_smul_rho_le (g : SL(2, ℤ)) :
-    (g • UpperHalfPlane.ρ).im ≤ Real.sqrt 3 / 2 := by
-  have h3 : Real.sqrt 3 * Real.sqrt 3 = 3 := Real.mul_self_sqrt (by norm_num)
-  have hcd : (g 1 0 : ℤ) ≠ 0 ∨ (g 1 1 : ℤ) ≠ 0 :=
-    (ModularGroup.bottom_row_coprime g).ne_zero_or_ne_zero
-  have hint : (1 : ℤ) ≤ g 1 0 ^ 2 - g 1 0 * g 1 1 + g 1 1 ^ 2 :=
-    one_le_quadratic_form _ _ hcd
-  have hden : (1 : ℝ) ≤ Complex.normSq (denom g UpperHalfPlane.ρ) := by
-    have heq : Complex.normSq (denom g UpperHalfPlane.ρ) =
-        ((g 1 0 ^ 2 - g 1 0 * g 1 1 + g 1 1 ^ 2 : ℤ) : ℝ) := by
-      rw [ModularGroup.denom_apply]
-      simp only [Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re,
-        Complex.mul_im, Complex.intCast_re, Complex.intCast_im, UpperHalfPlane.coe_re,
-        UpperHalfPlane.coe_im]
-      rw [show (UpperHalfPlane.ρ).re = -1 / 2 from rfl,
-        show (UpperHalfPlane.ρ).im = Real.sqrt 3 / 2 from rfl]
-      push_cast
-      linear_combination ((g 1 0 : ℤ) : ℝ) ^ 2 / 4 * h3
-    rw [heq]
-    exact_mod_cast hint
-  rw [ModularGroup.im_smul_eq_div_normSq]
-  calc (UpperHalfPlane.ρ).im / Complex.normSq (denom g UpperHalfPlane.ρ)
-      ≤ (UpperHalfPlane.ρ).im := by
-        refine div_le_self ?_ hden
-        rw [show (UpperHalfPlane.ρ).im = Real.sqrt 3 / 2 from rfl]
-        positivity
-    _ = Real.sqrt 3 / 2 := rfl
-
-theorem localHeight_mapGL_mul_toSL2R_rho_le (γ : SL(2, ℤ)) :
-    localHeight (Matrix.SpecialLinearGroup.mapGL ℝ γ *
-        Matrix.SpecialLinearGroup.mapGL ℝ (UpperHalfPlane.toSL2R UpperHalfPlane.ρ))
-      ≤ Real.sqrt 3 / 2 := by
-  rw [localHeight_eq_im_smul_I, mul_smul]
-  have h1 : Matrix.SpecialLinearGroup.mapGL ℝ (UpperHalfPlane.toSL2R UpperHalfPlane.ρ) •
-      UpperHalfPlane.I = UpperHalfPlane.ρ :=
-    UpperHalfPlane.toSL2R_smul_I UpperHalfPlane.ρ
-  rw [h1]
-  exact im_smul_rho_le γ
-
-theorem not_forall_exists_one_le_localHeight :
-    ¬ ∀ h : GL (Fin 2) ℝ, ∃ γ : SL(2, ℤ),
-        1 ≤ localHeight (Matrix.SpecialLinearGroup.mapGL ℝ γ * h) := by
-  intro hall
-  obtain ⟨γ, hγ⟩ :=
-    hall (Matrix.SpecialLinearGroup.mapGL ℝ (UpperHalfPlane.toSL2R UpperHalfPlane.ρ))
-  have hle := localHeight_mapGL_mul_toSL2R_rho_le γ
-  have hlt : Real.sqrt 3 / 2 < 1 := by
-    rw [div_lt_one (by norm_num : (0 : ℝ) < 2)]
-    rw [show (2 : ℝ) = Real.sqrt 4 by rw [show (4 : ℝ) = 2 ^ 2 by norm_num, Real.sqrt_sq (by norm_num)]]
-    exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
-  linarith
-
 end Real
 
 section RealPlace
@@ -194,17 +132,6 @@ section Rat
 theorem isReal_infinitePlace_rat (w : InfinitePlace ℚ) : w.IsReal := by
   rw [Subsingleton.elim w Rat.infinitePlace]
   exact Rat.isReal_infinitePlace
-
-theorem exists_rat_translate_reduced (w : InfinitePlace ℚ) (g : GL (Fin 2) w.Completion) :
-    ∃ γ : SL(2, ℤ),
-      Real.sqrt 3 / 2 ≤ localHeight (Matrix.GeneralLinearGroup.map (algebraMap ℚ w.Completion)
-          (Matrix.SpecialLinearGroup.mapGL ℚ γ) * g) ∧
-      xWindowSq (Matrix.GeneralLinearGroup.map (algebraMap ℚ w.Completion)
-          (Matrix.SpecialLinearGroup.mapGL ℚ γ) * g) ≤ (1 / 2) ^ 2 := by
-  obtain ⟨γ, hγ⟩ := exists_mapGL_mul_reduced_of_isReal (isReal_infinitePlace_rat w) g
-  refine ⟨γ, ?_⟩
-  rw [map_algebraMap_mapGL]
-  exact hγ
 
 end Rat
 

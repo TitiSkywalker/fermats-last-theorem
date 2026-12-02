@@ -51,11 +51,6 @@ noncomputable def φ : S ⊗[ℤ] Λ →ₐ[ℤ] S₁ ⊗[ℤ] Λ :=
 theorem φ_tmul (s : S) (l : Λ) : φ q (s ⊗ₜ l) = (q s) ⊗ₜ l := by
   simp [φ]
 
-theorem φ_algebraMap (s : S) :
-    φ q (algebraMap S (S ⊗[ℤ] Λ) s) = algebraMap S₁ (S₁ ⊗[ℤ] Λ) (q s) := by
-  rw [Algebra.TensorProduct.algebraMap_apply, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self,
-    Algebra.algebraMap_self, RingHom.id_apply, RingHom.id_apply, φ_tmul]
-
 theorem φ_smul (s : S) (m : S ⊗[ℤ] Λ) : φ q (s • m) = q s • φ q m := by
   induction m using TensorProduct.induction_on with
   | zero => rw [smul_zero, map_zero, smul_zero]

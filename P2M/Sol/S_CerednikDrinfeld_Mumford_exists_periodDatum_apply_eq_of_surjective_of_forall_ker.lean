@@ -55,12 +55,6 @@ theorem liftPairing_eq_one_of_ker (a : Abelianization G) (ha : Φ (Additive.ofMu
   rw [liftPairing_of_of]
   exact hker α ha β
 
-include hker hsymm in
-
-theorem liftPairing_eq_one_of_ker_right (a b : Abelianization G) (hb : Φ (Additive.ofMul b) = 0) :
-    liftPairing Qh a b = 1 := by
-  rw [liftPairing_symm Qh hsymm, liftPairing_eq_one_of_ker D Φ Qh hker b hb a]
-
 include hker in
 
 theorem liftPairing_congr_left (a a' b : Abelianization G) (h : Φ (Additive.ofMul a) = Φ (Additive.ofMul a')) :

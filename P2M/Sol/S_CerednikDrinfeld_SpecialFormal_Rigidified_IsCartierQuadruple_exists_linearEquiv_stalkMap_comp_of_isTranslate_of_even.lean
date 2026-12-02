@@ -83,43 +83,6 @@ variable (ι : Zp2 p →+* O) {Φ : FormalODModule p (O ⧸ pIdeal p O)}
   {B : Type} [CommRing B] (ψ : O →+* B) (t : Rigidified p Φ B)
   (hOD : IsODHom (t.Φbar ψ) t.Xbar t.ρ) {S : Type} [CommRing S] (g : B →+* S)
 
-def PresJ (jB : Zp2 p →+* B) (i : Fin 2) (v : Fin 2 → ℚ_[p]) : Prop :=
-  ∃ (hc : IsCompl ((t.XS g).gradedPiece (g.comp jB) 0) ((t.XS g).gradedPiece (g.comp jB) 1))
-    (hcb : IsCompl ((t.XbarS g).gradedPiece ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) 0)
-      ((t.XbarS g).gradedPiece ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) 1))
-    (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).M →+
-      ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).IsCanonicalLMap L),
-    ∃ z : ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod,
-      z ∈ ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).etaPiece L hL.isCartierLMap.map_verschiebung i ∧
-      Rigidified.LatticeRel ((t.XbarS g).toGradedCartierModuleData
-          ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) hcb) t.n
-        ((((Rigidified.PhibarS (Φ := Φ) ψ g).toGradedCartierModuleData (Rigidified.jPhiS ι ψ g) hcΦg).nMap
-            ((t.XbarS g).toGradedCartierModuleData ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) hcb)
-            (Rigidified.rhoC ψ t hOD.1 g) (Rigidified.rhoC_verschiebungInt ψ t hOD.1 g)
-            (Rigidified.rhoC_endAct_varpiEnd ψ t hOD g)).comp
-          (((Φ.toGradedCartierModuleData (Rigidified.jbar ι) hcΦ).nMap
-              ((Rigidified.PhibarS (Φ := Φ) ψ g).toGradedCartierModuleData (Rigidified.jPhiS ι ψ g) hcΦg)
-              (Rigidified.bcPhi (Φ := Φ) ψ g) (Rigidified.bcPhi_verschiebungInt (Φ := Φ) ψ g)
-              (Rigidified.bcPhi_endAct_varpiEnd (Φ := Φ) ψ g)).comp rΦ))
-        (((t.XS g).toGradedCartierModuleData (g.comp jB) hc).nMap
-          ((t.XbarS g).toGradedCartierModuleData ((reduceMap g).comp ((Ideal.Quotient.mk (pIdeal p B)).comp jB)) hcb)
-          (t.redC g) (t.redC_verschiebungInt g) (t.redC_endAct_varpiEnd g)
-          (((((t.XS g).toGradedCartierModuleData (g.comp jB) hc).nVarpi :
-              ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod →ₗ[WittVector p S]
-                ((t.XS g).toGradedCartierModuleData (g.comp jB) hc).NMod) ^ (i : ℕ)) z))
-        ((p : ℚ_[p]) ^ (i : ℕ) • v)
-
-theorem exists_isEtaSection_iff_presJ (jB : Zp2 p →+* B) (hjB : structureMap ι ψ = jB)
-    (i : Fin 2) (v : Fin 2 → ℚ_[p]) :
-    (∃ (hc : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g) (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
-        (L : _) (hL : ((t.XS g).toGradedCartierModuleData _ hc).IsCanonicalLMap L),
-        ∃ z, t.IsEtaSection ι hcΦ rΦ ψ hOD g hc hcb hcΦg L hL i z v) ↔
-      PresJ ι hcΦ rΦ ψ t hOD g jB i v := by
-  subst hjB
-  exact Iff.rfl
-
 end
 
 end B28LE
@@ -263,18 +226,6 @@ theorem coe_mulVec (A : Matrix (Fin 2) (Fin 2) ℤ_[p]) (w : Fin 2 → ℤ_[p]) 
     (fun i => (((A *ᵥ w) i : ℤ_[p]) : ℚ_[p])) = (A.map ((↑) : ℤ_[p] → ℚ_[p])) *ᵥ fun i => ((w i : ℤ_[p]) : ℚ_[p]) := by
   funext i
   exact RingHom.map_mulVec PadicInt.Coe.ringHom A w i
-
-omit hp in
-
-theorem mem_latticeMap_iff_inv_mulVec_mem {R K : Type} [CommRing R] [Field K] [Algebra R K]
-    (h : Matrix.GeneralLinearGroup (Fin 2) K) (N : Submodule R (Fin 2 → K)) (v : Fin 2 → K) :
-    v ∈ latticeMap h N ↔ ((h⁻¹ : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) *ᵥ v ∈ N := by
-  rw [mem_latticeMap]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    rwa [Matrix.mulVec_mulVec, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mulVec]
-  · intro hv
-    exact ⟨_, hv, by rw [Matrix.mulVec_mulVec, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.one_mulVec]⟩
 
 omit hp in
 theorem scalarGL_inv {K : Type} [Field K] (c : Kˣ) :

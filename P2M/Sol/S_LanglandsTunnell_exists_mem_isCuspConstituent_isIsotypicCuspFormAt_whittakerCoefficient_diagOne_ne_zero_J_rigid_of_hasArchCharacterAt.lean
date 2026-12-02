@@ -60,8 +60,6 @@ abbrev U0 : Ideal (𝓞 ℚ) → Subgroup (AdelicGL2 (𝓞 ℚ) ℚ) := fun N =>
 
 abbrev gen0 : HeightOneSpectrum (𝓞 ℚ) → AdelicGL2 (𝓞 ℚ) ℚ := fun v => heckeGen (𝓞 ℚ) ℚ v
 
-theorem pins_eq : productionPinsGeneral ℚ = productionPinsOf ℚ D0 U0 gen0 (adelicBox ℚ) := rfl
-
 theorem hcov_std : CoversModCentre ℚ
     (⋃ x ∈ classRepTranslates ℚ, (· * x) '' centreCutSiegelSet ℚ (1/2 : ℝ) 1 (1/2) 2) :=
   AutomorphicForm.SiegelCovering.coversModCentre_productionPinsGeneral_D_rat
@@ -104,79 +102,11 @@ theorem finEmbed_mem_finiteAdelicGL2Subgroup (k : GL (Fin 2) (FiniteAdeleRing (�
     finEmbed (𝓞 F) F k ∈ finiteAdelicGL2Subgroup F :=
   (mem_finiteAdelicGL2Subgroup_iff F _).mpr (glArch_finEmbed (𝓞 F) F k)
 
-theorem coe_finComponent (w : HeightOneSpectrum (𝓞 F)) (x : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) :
-    ((finComponent (𝓞 F) F w x : GL (Fin 2) (w.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (w.adicCompletion F))
-      = (finAdeleEval (𝓞 F) F w).mapMatrix (x : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) := by
-  ext i j
-  rw [finComponent_apply, RingHom.mapMatrix_apply, Matrix.map_apply, finAdeleEval_apply]
-
-theorem eq_of_forall_finComponent_eq {x y : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)}
-    (h : ∀ w : HeightOneSpectrum (𝓞 F), finComponent (𝓞 F) F w x = finComponent (𝓞 F) F w y) : x = y := by
-  apply Units.ext
-  refine matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 F) F fun w => ?_
-  rw [← coe_finComponent, ← coe_finComponent, h w]
-
-theorem mul_finEmbed_localEmbed_comm (v : HeightOneSpectrum (𝓞 F)) (g : AdelicGL2 (𝓞 F) F)
-    (hg : finComponent (𝓞 F) F v (glFin (𝓞 F) F g) = 1) (m : GL (Fin 2) (v.adicCompletion F)) :
-    g * finEmbed (𝓞 F) F (localEmbed (𝓞 F) F v m) = finEmbed (𝓞 F) F (localEmbed (𝓞 F) F v m) * g := by
-  refine eq_of_parts_eq ?_ ?_
-  · rw [map_mul, map_mul, glArch_finEmbed, mul_one, one_mul]
-  · rw [map_mul, map_mul, glFin_finEmbed]
-    refine eq_of_forall_finComponent_eq fun w => ?_
-    rw [map_mul, map_mul]
-    by_cases hw : w = v
-    · subst hw
-      rw [hg, one_mul, mul_one]
-    · rw [finComponent_localEmbed_of_ne (𝓞 F) F v m hw, one_mul, mul_one]
-
-theorem mapMatrix_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : A) :
-    f.mapMatrix ((unipotentGL2 x : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)
-      = ((unipotentGL2 (f x) : GL (Fin 2) B) : Matrix (Fin 2) (Fin 2) B) := by
-  rw [unipotentGL2_coe, unipotentGL2_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply]
-
-theorem coe_glFin (x : AdelicGL2 (𝓞 F) F) :
-    ((glFin (𝓞 F) F x : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F))
-      = (adeleFin (𝓞 F) F).mapMatrix (x : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-  ext i j
-  rw [glFin_apply, RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply]
-
-theorem coe_glArch (x : AdelicGL2 (𝓞 F) F) :
-    ((glArch (𝓞 F) F x : GL (Fin 2) (InfiniteAdeleRing F)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F))
-      = (adeleArch (𝓞 F) F).mapMatrix (x : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-  ext i j
-  rw [glArch_apply, RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply]
-
 theorem unipotentInt_eq_unipotentGL2 (v : HeightOneSpectrum (𝓞 F)) (b : v.adicCompletionIntegers F) :
     unipotentInt (R := v.adicCompletionIntegers F) (v.adicCompletion F) b
       = unipotentGL2 (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) b) := by
   apply Units.ext
   rw [coe_unipotentInt, unipotentGL2_coe]
-
-theorem finEmbed_localEmbed_unipotentInt (v : HeightOneSpectrum (𝓞 F)) (b : v.adicCompletionIntegers F) :
-    finEmbed (𝓞 F) F (localEmbed (𝓞 F) F v (unipotentInt (R := v.adicCompletionIntegers F) (v.adicCompletion F) b)) =
-      unipotentGL2 (NumberField.StandardAddChar.adeleSingleAt F v
-        (algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) b)) := by
-  set y : v.adicCompletion F := algebraMap (v.adicCompletionIntegers F) (v.adicCompletion F) b with hy
-  have h1 : adeleArch (𝓞 F) F (NumberField.StandardAddChar.adeleSingleAt F v y) = 0 := rfl
-  have h2 : adeleFin (𝓞 F) F (NumberField.StandardAddChar.adeleSingleAt F v y)
-      = NumberField.StandardAddChar.finAdeleSingleAt F v y := rfl
-  refine eq_of_parts_eq ?_ ?_
-  · rw [glArch_finEmbed]
-    apply Units.ext
-    rw [coe_glArch, mapMatrix_unipotentGL2, h1, unipotentGL2_zero]
-  · rw [glFin_finEmbed]
-    refine eq_of_forall_finComponent_eq fun w => ?_
-    apply Units.ext
-    rw [coe_finComponent w (glFin (𝓞 F) F _), coe_glFin, mapMatrix_unipotentGL2, mapMatrix_unipotentGL2, h2,
-      finAdeleEval_apply]
-    by_cases hw : w = v
-    · subst hw
-      rw [finComponent_localEmbed_self, NumberField.StandardAddChar.finAdeleSingleAt_apply_self,
-        unipotentInt_eq_unipotentGL2]
-    · rw [finComponent_localEmbed_of_ne (𝓞 F) F v _ hw,
-        NumberField.StandardAddChar.finAdeleSingleAt_apply_of_ne F v y hw, unipotentGL2_zero]
 
 theorem unipotentInt_mem_localLevelOne (v : HeightOneSpectrum (𝓞 F)) (N : Ideal (𝓞 F))
     (b : v.adicCompletionIntegers F) :
@@ -237,13 +167,6 @@ theorem W_mul_right_of_forall (pins : CarrierPins F) (ψ : AddChar (AdeleRing (�
     (α : F) (h : AdelicGL2 (𝓞 F) F) :
     whittakerCoefficient F pins ψ φ α (h * k) = c * whittakerCoefficient F pins ψ φ α h := by
   rw [W_translate, show (fun y => φ (y * k)) = fun y => c * φ y from funext hk, W_const_mul]
-
-theorem W_centralScalar_mul (pins : CarrierPins F) (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) (z : (AdeleRing (𝓞 F) F)ˣ) (c : ℂ)
-    (hz : ∀ y, φ (centralScalar (𝓞 F) F z * y) = c * φ y) (α : F) (h : AdelicGL2 (𝓞 F) F) :
-    whittakerCoefficient F pins ψ φ α (centralScalar (𝓞 F) F z * h) = c * whittakerCoefficient F pins ψ φ α h := by
-  rw [← mul_centralScalar_comm]
-  exact W_mul_right_of_forall pins ψ φ _ c (fun y => by rw [mul_centralScalar_comm, hz]) α h
 
 end Glue
 
@@ -326,64 +249,6 @@ theorem psiQ_level_sharp (v : HeightOneSpectrum (𝓞 ℚ)) :
 end PsiFacts
 
 section RatArch
-
-theorem glArch_ext_rat {k k' : GL (Fin 2) (InfiniteAdeleRing ℚ)}
-    (h : archComponent ℚ Rat.infinitePlace k = archComponent ℚ Rat.infinitePlace k') : k = k' := by
-  apply Units.ext
-  ext i j
-  funext w
-  obtain rfl : w = Rat.infinitePlace := Subsingleton.elim _ _
-  have := congrArg (fun m : GL (Fin 2) Rat.infinitePlace.Completion =>
-    (m : Matrix (Fin 2) (Fin 2) Rat.infinitePlace.Completion) i j) h
-  simpa only [archComponent_apply] using this
-
-def realGL (g : AdelicGL2 (𝓞 ℚ) ℚ) : GL (Fin 2) ℝ :=
-  Matrix.GeneralLinearGroup.map (ringEquivRealOfIsReal hw₀).toRingHom
-    (archComponent ℚ Rat.infinitePlace (glArch (𝓞 ℚ) ℚ g))
-
-theorem glEquiv_symm_realGL (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    glEquivOfRingEquiv (ringEquivRealOfIsReal hw₀).symm (realGL g) =
-      archComponent ℚ Rat.infinitePlace (glArch (𝓞 ℚ) ℚ g) := by
-  apply Units.ext
-  ext i j
-  show (ringEquivRealOfIsReal hw₀).symm ((ringEquivRealOfIsReal hw₀).toRingHom
-    ((archComponent ℚ Rat.infinitePlace (glArch (𝓞 ℚ) ℚ g) : Matrix (Fin 2) (Fin 2) _) i j)) = _
-  exact (ringEquivRealOfIsReal hw₀).symm_apply_apply _
-
-theorem archRealGLAt_realGL_eq (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    archRealGLAt hw₀ (realGL g) = adelicArchGLIncl ℚ (glArch (𝓞 ℚ) ℚ g) := by
-  apply eq_of_parts_eq
-  · rw [glArch_adelicArchGLIncl]
-    unfold archRealGLAt adelicArchGLInclAt
-    rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MonoidHom.comp_apply, glArch_adelicArchGLIncl,
-      glEquiv_symm_realGL]
-    apply glArch_ext_rat
-    rw [archComponent_archGLIncl_self]
-  · rw [glFin_adelicArchGLIncl]
-    unfold archRealGLAt adelicArchGLInclAt
-    rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MonoidHom.comp_apply, glFin_adelicArchGLIncl]
-
-theorem eq_archRealGLAt_realGL_of_glFin_eq_one (g : AdelicGL2 (𝓞 ℚ) ℚ) (hg : glFin (𝓞 ℚ) ℚ g = 1) :
-    g = archRealGLAt hw₀ (realGL g) := by
-  rw [archRealGLAt_realGL_eq]
-  conv_lhs => rw [eq_archPart_mul_finPart g]
-  rw [hg, map_one, mul_one]
-
-theorem glFin_archRealGLAt (m : GL (Fin 2) ℝ) : glFin (𝓞 ℚ) ℚ (archRealGLAt hw₀ m) = 1 :=
-  glFin_adelicArchGLIncl ℚ _
-
-theorem glArch_archRealGLAt_ne : glArch (𝓞 ℚ) ℚ (archRealGLAt hw₀ (1 : GL (Fin 2) ℝ)) = 1 := by
-  rw [map_one, map_one]
-
-theorem archRealLiftAt_coe (m : GL (Fin 2) ℝ) :
-    archRealLiftAt hw₀ (Matrix.of.symm (m : Matrix (Fin 2) (Fin 2) ℝ)) = archRealGLAt hw₀ m := by
-  have hdet : (Matrix.of (Matrix.of.symm (m : Matrix (Fin 2) (Fin 2) ℝ))).det ≠ 0 := by
-    rw [Equiv.apply_symm_apply]; exact Matrix.GeneralLinearGroup.det_ne_zero m
-  rw [archRealLiftAt_of_det_ne_zero hw₀ hdet]
-  congr 1
-  apply Units.ext
-  simp only [Equiv.apply_symm_apply]
-  rfl
 
 end RatArch
 

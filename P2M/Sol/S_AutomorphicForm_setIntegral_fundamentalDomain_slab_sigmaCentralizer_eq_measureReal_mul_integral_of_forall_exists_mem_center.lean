@@ -20,48 +20,6 @@ attribute [local instance] NumberField.AdelicHaar.glBorel
 
 local notation "𝔾" => AutomorphicForm.AdelicGL2 (𝓞 L) L
 
-theorem centralScalar_mul_comm (z : (AdeleRing (𝓞 L) L)ˣ) (g : 𝔾) :
-    AutomorphicForm.centralScalar (𝓞 L) L z * g = g * AutomorphicForm.centralScalar (𝓞 L) L z := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul]
-  exact congrFun (congrFun (Matrix.scalar_commute (z : AdeleRing (𝓞 L) L) (fun r' => mul_comm _ r')
-    (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))).eq i) j
-
-theorem det_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
-    Matrix.GeneralLinearGroup.det (AutomorphicForm.centralScalar (𝓞 L) L z) = z ^ 2 := by
-  simp [AutomorphicForm.centralScalar, Matrix.GeneralLinearGroup.det_scalar]
-
-theorem mem_sigmaCentralizer_of_mem_center_of_apply_eq
-    (σA : 𝔾 →* 𝔾) (d : 𝔾) (z : 𝔾) (hz : z ∈ Subgroup.center 𝔾) (hfix : σA z = z) :
-    z ∈ AutomorphicForm.sigmaCentralizer σA d := by
-  rw [AutomorphicForm.mem_sigmaCentralizer_iff, hfix, (Subgroup.mem_center_iff.mp hz d).symm,
-    mul_inv_cancel_right]
-
-theorem exists_mem_center_of_forall_exists_centralScalar
-    (σA : 𝔾 →* 𝔾) (d : 𝔾)
-    (hZ : ∀ c : ℝ, 0 < c → ∃ z : (AdeleRing (𝓞 L) L)ˣ,
-      σA (AutomorphicForm.centralScalar (𝓞 L) L z) = AutomorphicForm.centralScalar (𝓞 L) L z ∧
-        NumberField.TateGlobal.ideleNorm L z = c)
-    (c : ℝ) (hc : 0 < c) :
-    ∃ t : AutomorphicForm.sigmaCentralizer σA d, t ∈ Subgroup.center _ ∧
-      NumberField.TateGlobal.ideleNorm L (Matrix.GeneralLinearGroup.det (t : 𝔾)) = c := by
-  obtain ⟨z, hfix, hz⟩ := hZ (Real.sqrt c) (Real.sqrt_pos.mpr hc)
-  have hcen : AutomorphicForm.centralScalar (𝓞 L) L z ∈ Subgroup.center 𝔾 := by
-    rw [Subgroup.mem_center_iff]
-    intro g
-    exact (centralScalar_mul_comm L z g).symm
-  have hmem := mem_sigmaCentralizer_of_mem_center_of_apply_eq L σA d _ hcen hfix
-  refine ⟨⟨_, hmem⟩, ?_, ?_⟩
-  · rw [Subgroup.mem_center_iff]
-    intro s
-    apply Subtype.ext
-    simp only [Subgroup.coe_mul]
-    exact (centralScalar_mul_comm L z (s : 𝔾)).symm
-  · change NumberField.TateGlobal.ideleNorm L
-      (Matrix.GeneralLinearGroup.det (AutomorphicForm.centralScalar (𝓞 L) L z)) = c
-    rw [det_centralScalar, pow_two, NumberField.TateGlobal.ideleNorm_mul, hz,
-      Real.mul_self_sqrt hc.le]
-
 theorem apply_twistedOrbit_mul_eq (σA : 𝔾 →* 𝔾) (d : 𝔾) (φ : 𝔾 → ℂ)
     (t : 𝔾) (ht : t ∈ AutomorphicForm.sigmaCentralizer σA d) (x : 𝔾) :
     φ ((t * x)⁻¹ * d * σA (t * x)) = φ (x⁻¹ * d * σA x) := by

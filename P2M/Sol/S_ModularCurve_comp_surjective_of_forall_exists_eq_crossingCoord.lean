@@ -75,48 +75,6 @@ theorem comp_surjective_of_forall_exists_eq_crossingCoord
   have : y ∈ comp.range.toIntSubmodule := hle ▸ Submodule.mem_top
   exact this
 
-theorem exists_unique_comp_of_principal_mem_range
-    {ι : Type*} [Fintype ι] [DecidableEq ι] (e : ι → ℕ)
-    {Div : Type*} [AddCommGroup Div]
-    {Q : Type*} [AddCommGroup Q] (cl : Div →+ Q)
-    (H : AddSubgroup Q) (S : AddSubgroup Div)
-    (F : Div →+ Module.Dual ℤ (characterLattice ι))
-    (hrep : ∀ x ∈ H, ∃ D ∈ S, cl D = x)
-    (hprin : ∀ D ∈ S, cl D = 0 → F D ∈ LinearMap.range (gramMap e)) :
-    ∃! comp : ↥H →+ componentGroup e, ∀ (D : Div), D ∈ S → ∀ (hD : cl D ∈ H), comp ⟨cl D, hD⟩ = componentGroupProj e (F D) := by
-  classical
-
-  have hwd : ∀ D ∈ S, ∀ D' ∈ S, cl D = cl D' → componentGroupProj e (F D) = componentGroupProj e (F D') := by
-    intro D hD D' hD' h
-    have hmem := hprin (D - D') (S.sub_mem hD hD') (by rw [map_sub, h, sub_self])
-    rw [map_sub] at hmem
-    rw [← sub_eq_zero, ← map_sub]
-    exact (Submodule.Quotient.mk_eq_zero _).mpr hmem
-
-  let rep : ↥H → Div := fun x => (hrep x.1 x.2).choose
-  have hrepS : ∀ x : ↥H, rep x ∈ S := fun x => (hrep x.1 x.2).choose_spec.1
-  have hrepcl : ∀ x : ↥H, cl (rep x) = x := fun x => (hrep x.1 x.2).choose_spec.2
-  let comp : ↥H →+ componentGroup e :=
-    { toFun := fun x => componentGroupProj e (F (rep x))
-      map_zero' := by
-        have := hwd (rep 0) (hrepS 0) 0 S.zero_mem (by rw [hrepcl, map_zero]; rfl)
-        rw [this, map_zero, map_zero]
-      map_add' := fun x y => by
-        have := hwd (rep (x + y)) (hrepS _) (rep x + rep y) (S.add_mem (hrepS x) (hrepS y))
-          (by rw [map_add, hrepcl, hrepcl, hrepcl]; rfl)
-        rw [this, map_add, map_add] }
-  refine ⟨comp, ?_, ?_⟩
-  · intro D hD hDH
-    show componentGroupProj e (F (rep ⟨cl D, hDH⟩)) = _
-    exact hwd _ (hrepS _) D hD (hrepcl ⟨cl D, hDH⟩)
-  · intro comp' hcomp'
-    ext x
-    obtain ⟨D, hD, hx⟩ := hrep x.1 x.2
-    have hxD : x = ⟨cl D, hx ▸ x.2⟩ := Subtype.ext hx.symm
-    rw [hxD, hcomp' D hD]
-    show _ = componentGroupProj e (F (rep ⟨cl D, _⟩))
-    exact (hwd _ (hrepS _) D hD (hrepcl _)).symm
-
 end PhiKirchhoff
 
 theorem solution

@@ -90,13 +90,6 @@ theorem isUnit_natCast_of_not_dvd {r N : ℕ} [Fact r.Prime] (hrN : ¬ r ∣ N)
   simp only [eq_intCast, Int.cast_natCast, hrL] at h2
   exact isCoprime_zero_left.mp h2
 
-theorem isUnit_natCast_quot_of_not_dvd {r N : ℕ} [Fact r.Prime] (hrN : ¬ r ∣ N)
-    {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π})
-    {L : Type} [CommRing L] [Algebra 𝒪 L] (hπ : algebraMap 𝒪 L π = 0) :
-    IsUnit ((N : ℕ) : L ⧸ Ideal.span {algebraMap 𝒪 L π}) := by
-  have := (isUnit_natCast_of_not_dvd hrN hunr hπ).map (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 L π}))
-  simpa using this
-
 theorem Spec_map_id (S : Type) [CommRing S] : Spec.map (CommRingCat.ofHom (RingHom.id S)) = 𝟙 _ := by
   rw [CommRingCat.ofHom_id, Spec.map_id]
 
@@ -159,9 +152,6 @@ end Ws47RL
 namespace We81Corr
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-
-theorem powCast_mem (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (r k : ℕ) :
-    ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := hΛℤ _
 
 theorem act_pow_comp_act_pow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (E : FakeEllipticCurve Λ N S) (r m n : ℕ) :
     E.act ⟨(((r ^ m : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ E.act ⟨(((r ^ n : ℕ) : ℤ) : ℚ), hΛℤ _⟩ =
@@ -253,10 +243,6 @@ theorem hSc_quotient_of_isNilpotent (S : Type) [CommRing S] (I : Ideal S) (hI : 
   rcases hS e' he' with h | h
   · left; rw [h, map_zero]
   · right; rw [h, map_one]
-
-theorem hSc_quotient_of_eq_bot (S : Type) [CommRing S] (I : Ideal S) (hI : I = ⊥)
-    (hS : ∀ e : S, IsIdempotentElem e → e = 0 ∨ e = 1) (e : S ⧸ I) (he : IsIdempotentElem e) : e = 0 ∨ e = 1 :=
-  hSc_quotient_of_isNilpotent S I (fun x hx => by rw [hI, Ideal.mem_bot] at hx; rw [hx]; exact IsNilpotent.zero) hS e he
 
 theorem forall_mem_span_singleton_isNilpotent (S : Type) [CommRing S] (π : S) (hπ : IsNilpotent π) :
     ∀ x ∈ Ideal.span ({π} : Set S), IsNilpotent x := fun x hx => by
@@ -797,15 +783,6 @@ variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
 @[scoped simp] theorem pad_Ab (ρ : Rigidification r π A₀ ψ E) (s t : ℕ) : (GPShift.pad hΛℤ ρ s t).Ab = ρ.Ab := rfl
 @[scoped simp] theorem pad_gA (ρ : Rigidification r π A₀ ψ E) (s t : ℕ) : (GPShift.pad hΛℤ ρ s t).gA = ρ.gA := rfl
 @[scoped simp] theorem pad_d (ρ : Rigidification r π A₀ ψ E) (s t : ℕ) : (GPShift.pad hΛℤ ρ s t).d = ρ.d + s + t := rfl
-theorem pad_φ (ρ : Rigidification r π A₀ ψ E) (s t : ℕ) :
-    (GPShift.pad hΛℤ ρ s t).φ = ρ.φ ≫ ρ.Ab.act ⟨(((r ^ s : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := rfl
-theorem pad_φ' (ρ : Rigidification r π A₀ ψ E) (s t : ℕ) :
-    (GPShift.pad hΛℤ ρ s t).φ' = ρ.φ' ≫ ρ.Eb.act ⟨(((r ^ t : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := rfl
-theorem pad_isPullback_Eb (ρ : Rigidification r π A₀ ψ E) (s t : ℕ) :
-    (GPShift.pad hΛℤ ρ s t).isPullback_Eb = ρ.isPullback_Eb := rfl
-theorem pad_isPullback_Ab (ρ : Rigidification r π A₀ ψ E) (s t : ℕ) :
-    (GPShift.pad hΛℤ ρ s t).isPullback_Ab = ρ.isPullback_Ab := rfl
-
 theorem corr_shift_add
     (ρ : Rigidification r π A₀ ψ E) (ρ' : Rigidification r π A₀ ψ E')
     (ib : ρ.Eb.A ⟶ ρ'.Eb.A) (uA : ρ'.Ab.A ⟶ ρ.Ab.A) (i₁ j₁ t : ℕ)
@@ -857,11 +834,6 @@ theorem shift_corr_of_pad_corr
     ib ≫ ρ'.φ ≫ uA ≫ ρ.Ab.act ⟨(((r ^ s' : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = ρ.φ ≫ ρ.Ab.act ⟨(((r ^ s : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
   obtain ⟨-, -, hact, -⟩ := huA
   exact shift_corr_of_pad_corr' hΛℤ ρ ρ' ib uA hact s t s' t' h
-
-theorem pad_d_comm (ρ : Rigidification r π A₀ ψ E) (ρ' : Rigidification r π A₀ ψ E') (i₁ j₁ : ℕ) :
-    (GPShift.pad hΛℤ ρ' i₁ (ρ.d + j₁)).d = ρ.d + j₁ + (ρ'.d + i₁) := by
-  show ρ'.d + i₁ + (ρ.d + j₁) = ρ.d + j₁ + (ρ'.d + i₁)
-  omega
 
 theorem pad_isPullbackVia {B' : Type} [CommRing B'] [Algebra 𝒪 B'] (f : B →ₐ[𝒪] B')
     {EL : FakeEllipticCurve Λ N B'} (g : EL.A ⟶ E.A) (hg : FakeEllipticCurve.IsPullbackVia (f : B →+* B') E EL g)
@@ -923,36 +895,6 @@ theorem ptX_pad_eq_of_corr
       (RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) e T ψT hψT u' (GPShift.pad hΛℤ ρ' i₁ t') hd' h0 :=
   (hx4 e T ψT hψT h0 u u' (GPShift.pad hΛℤ ρ j₁ t) (GPShift.pad hΛℤ ρ' i₁ t') hd hd').mpr
     ⟨i, hi, hiso, ib, hib, hibf, uA, huA, huAg, pad_corr_of_shift_corr hΛℤ ρ ρ' ib uA huA i₁ j₁ t t' h⟩
-
-theorem exists_ptX_pad_eq_of_corr
-    (hc : ∃ (i : u.1.A ≅ u'.1.A) (hi : i.hom ≫ u'.1.f = u.1.f), FakeEllipticCurve.WithFullLevel.IsoVia u u' i hi ∧
-      ∃ (ib : ρ.Eb.A ⟶ ρ'.Eb.A) (_ : ib ≫ ρ'.gb = ρ.gb ≫ i.hom) (_ : ib ≫ ρ'.Eb.f = ρ.Eb.f)
-        (uA : ρ'.Ab.A ⟶ ρ.Ab.A) (_ : FakeEllipticCurve.IsPullbackVia (RingHom.id _) ρ.Ab ρ'.Ab uA) (_ : uA ≫ ρ.gA = ρ'.gA)
-        (i₁ j₁ : ℕ),
-        ib ≫ ρ'.φ ≫ uA ≫ ρ.Ab.act ⟨(((r ^ i₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = ρ.φ ≫ ρ.Ab.act ⟨(((r ^ j₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩) :
-    ∃ (i₁ j₁ : ℕ) (hd : (GPShift.pad hΛℤ ρ j₁ (ρ'.d + i₁)).d = ρ.d + j₁ + (ρ'.d + i₁))
-      (hd' : (GPShift.pad hΛℤ ρ' i₁ (ρ.d + j₁)).d = ρ.d + j₁ + (ρ'.d + i₁)),
-      (RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) (ρ.d + j₁ + (ρ'.d + i₁)) T ψT hψT u
-          (GPShift.pad hΛℤ ρ j₁ (ρ'.d + i₁)) hd h0 =
-        (RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) (ρ.d + j₁ + (ρ'.d + i₁)) T ψT hψT u'
-          (GPShift.pad hΛℤ ρ' i₁ (ρ.d + j₁)) hd' h0 := by
-  obtain ⟨i, hi, hiso, ib, hib, hibf, uA, huA, huAg, i₁, j₁, h⟩ := hc
-  exact ⟨i₁, j₁, rfl, pad_d_comm hΛℤ ρ ρ' i₁ j₁,
-    ptX_pad_eq_of_corr 𝒪 π Onr Λ hΛℤ A₀ n C ψ g X ξ tM xOf hx4 T ψT hψT h0 u u' ρ ρ' i hi hiso ib hib hibf uA huA huAg
-      i₁ j₁ h _ _ _ rfl (pad_d_comm hΛℤ ρ ρ' i₁ j₁)⟩
-
-theorem corr_of_ptX_pad_eq
-    (s t s' t' e : ℕ) (hd : (GPShift.pad hΛℤ ρ s t).d = e) (hd' : (GPShift.pad hΛℤ ρ' s' t').d = e)
-    (h : (RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) e T ψT hψT u (GPShift.pad hΛℤ ρ s t) hd h0 =
-      (RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) e T ψT hψT u' (GPShift.pad hΛℤ ρ' s' t') hd' h0) :
-    ∃ (i : u.1.A ≅ u'.1.A) (hi : i.hom ≫ u'.1.f = u.1.f), FakeEllipticCurve.WithFullLevel.IsoVia u u' i hi ∧
-      ∃ (ib : ρ.Eb.A ⟶ ρ'.Eb.A) (_ : ib ≫ ρ'.gb = ρ.gb ≫ i.hom) (_ : ib ≫ ρ'.Eb.f = ρ.Eb.f)
-        (uA : ρ'.Ab.A ⟶ ρ.Ab.A) (_ : FakeEllipticCurve.IsPullbackVia (RingHom.id _) ρ.Ab ρ'.Ab uA) (_ : uA ≫ ρ.gA = ρ'.gA)
-        (i₁ j₁ : ℕ),
-        ib ≫ ρ'.φ ≫ uA ≫ ρ.Ab.act ⟨(((r ^ i₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = ρ.φ ≫ ρ.Ab.act ⟨(((r ^ j₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-  obtain ⟨i, hi, hiso, ib, hib, hibf, uA, huA, huAg, hc⟩ :=
-    (hx4 e T ψT hψT h0 u u' (GPShift.pad hΛℤ ρ s t) (GPShift.pad hΛℤ ρ' s' t') hd hd').mp h
-  exact ⟨i, hi, hiso, ib, hib, hibf, uA, huA, huAg, s', s, shift_corr_of_pad_corr hΛℤ ρ ρ' ib uA huA s t s' t' hc⟩
 
 end Model
 
@@ -1146,23 +1088,6 @@ theorem ptX_eq_of_subsingleton
       (RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) d L ψL hψL u' ρ' hd' h0 := by
   haveI : IsEmpty ↑(Spec (CommRingCat.of L)) := isEmpty_spec_of_subsingleton L
   apply Subtype.ext
-  exact isInitialOfIsEmpty.hom_ext _ _
-
-theorem ptX_val_eq_of_subsingleton
-    (d : ℕ) (L : Type) [CommRing L] [Algebra C L] [Algebra 𝒪 L] [IsScalarTower 𝒪 C L] [Subsingleton L]
-    (ψL : Onr →ₐ[𝒪] L) (hψL : ψL = (IsScalarTower.toAlgHom 𝒪 C L).comp ψ)
-    (h0 : algebraMap C L (algebraMap 𝒪 C π) = 0)
-    (u u' : FakeEllipticCurve.WithFullLevel Λ N n L)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψL u.1) (ρ' : FakeEllipticCurve.Rigidification r π A₀ ψL u'.1)
-    (hd : ρ.d = d) (hd' : ρ'.d = d) :
-    ((RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) d L ψL hψL u ρ hd h0).1 =
-      ((RigidifiedPairClass.ptX 𝒪 π Onr Λ A₀ n C ψ g X ξ tM xOf) d L ψL hψL u' ρ' hd' h0).1 := by
-  haveI : IsEmpty ↑(Spec (CommRingCat.of L)) := isEmpty_spec_of_subsingleton L
-  exact isInitialOfIsEmpty.hom_ext _ _
-
-theorem hom_eq_of_subsingleton (L : Type) [CommRing L] [Subsingleton L] {Y : Scheme.{0}}
-    (f₁ f₂ : Spec (CommRingCat.of L) ⟶ Y) : f₁ = f₂ := by
-  haveI : IsEmpty ↑(Spec (CommRingCat.of L)) := isEmpty_spec_of_subsingleton L
   exact isInitialOfIsEmpty.hom_ext _ _
 
 end Model

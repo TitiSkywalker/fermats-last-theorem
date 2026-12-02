@@ -111,19 +111,6 @@ theorem transportR_comap
       (Scheme.Modules.pullbackUnitIso (g ∣_ 𝒱.U a)).hom
   simp
 
-theorem conj_symm {Z Z' : Scheme.{u}} (p : Z' ⟶ Z)
-    (lam : SheafOfModules.unit Z.ringCatSheaf ≅ SheafOfModules.unit Z.ringCatSheaf) :
-    ((Scheme.Modules.pullbackUnitIso p).symm ≪≫ (Scheme.Modules.pullback p).mapIso lam ≪≫
-        Scheme.Modules.pullbackUnitIso p).symm =
-      (Scheme.Modules.pullbackUnitIso p).symm ≪≫ (Scheme.Modules.pullback p).mapIso lam.symm ≪≫
-        Scheme.Modules.pullbackUnitIso p := by
-  apply Iso.ext
-  change ((Scheme.Modules.pullbackUnitIso p).inv ≫ (Scheme.Modules.pullback p).map lam.inv) ≫
-      (Scheme.Modules.pullbackUnitIso p).hom =
-    (Scheme.Modules.pullbackUnitIso p).inv ≫ (Scheme.Modules.pullback p).map lam.inv ≫
-      (Scheme.Modules.pullbackUnitIso p).hom
-  simp
-
 theorem uAS_trans' {Z : Scheme.{u}} (W : Z.Opens)
     (e₁ e₂ : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
     Scheme.Modules.unitAutSection W (e₁ ≪≫ e₂) =

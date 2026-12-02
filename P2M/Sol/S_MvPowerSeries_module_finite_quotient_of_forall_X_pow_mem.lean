@@ -121,10 +121,6 @@ section Trunc
 
 variable {σ : Type w} [Finite σ] {R : Type u} [CommRing R]
 
-theorem truncTotal_map {S : Type v} [CommRing S] (f : R →+* S) (N : ℕ) (q : MvPowerSeries σ R) :
-    truncTotal N (MvPowerSeries.map f q) = MvPolynomial.map f (truncTotal N q) :=
-  truncFinset_map f q
-
 theorem sub_coe_truncTotal_mem_pow_span_X (N : ℕ) (q : MvPowerSeries σ R) :
     q - ((truncTotal N q : MvPolynomial σ R) : MvPowerSeries σ R) ∈
       Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N := by
@@ -156,10 +152,6 @@ def lowVanishing (σ : Type w) (R : Type u) [CommRing R] (N : ℕ) : Ideal (MvPo
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
     have hj : ij.2 ≤ x := hij ▸ le_add_self
     rw [hq ij.2 ((Finsupp.degree_mono hj).trans_lt hx), mul_zero]
-
-theorem mem_lowVanishing_iff (N : ℕ) (q : MvPowerSeries σ R) :
-    q ∈ lowVanishing σ R N ↔ ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0 :=
-  Iff.rfl
 
 theorem span_X_le_lowVanishing_one :
     Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ≤ lowVanishing σ R 1 := by
@@ -197,16 +189,6 @@ theorem pow_span_X_le_of_forall_monomial_mem [Finite σ] (N : ℕ) (I : Ideal (M
     (hI : ∀ y : σ →₀ ℕ, y.degree = N → (monomial y (1 : R) : MvPowerSeries σ R) ∈ I) :
     Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
   mem_of_forall_coeff_eq_zero_of_forall_monomial_mem N I hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem pow_span_X_le_of_forall_coeff_eq_zero_imp_mem (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hI : ∀ q : MvPowerSeries σ R, (∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) → q ∈ I) :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
-  hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem mem_of_pow_span_X_le [Finite σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hN : Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I)
-    (q : MvPowerSeries σ R) (hq : ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) : q ∈ I :=
-  hN (mem_pow_span_X_of_forall_coeff_eq_zero N q hq)
 
 theorem pow_span_X_le_of_forall_X_pow_mem [Fintype σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
     (hI : ∀ i : σ, (X i : MvPowerSeries σ R) ^ N ∈ I) :

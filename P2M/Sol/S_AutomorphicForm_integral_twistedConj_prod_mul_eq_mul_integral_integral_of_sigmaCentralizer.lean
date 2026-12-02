@@ -44,17 +44,6 @@ theorem mem_sigmaCentralizer_prodMap_iff (θ₁ : G₁ →* G₁) (θ₂ : G₂ 
   simp only [AutomorphicForm.mem_sigmaCentralizer_iff, MonoidHom.coe_prodMap, Prod.map_apply, Prod.inv_mk,
     Prod.mk_mul_mk, Prod.mk.injEq]
 
-theorem sigmaCentralizer_prodMap_comm (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂)
-    (h₁ : ∀ s ∈ AutomorphicForm.sigmaCentralizer θ₁ δ₁, ∀ t ∈ AutomorphicForm.sigmaCentralizer θ₁ δ₁,
-      s * t = t * s)
-    (h₂ : ∀ s ∈ AutomorphicForm.sigmaCentralizer θ₂ δ₂, ∀ t ∈ AutomorphicForm.sigmaCentralizer θ₂ δ₂,
-      s * t = t * s) :
-    ∀ s ∈ AutomorphicForm.sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂),
-      ∀ t ∈ AutomorphicForm.sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂), s * t = t * s := by
-  intro s hs t ht
-  rw [mem_sigmaCentralizer_prodMap_iff] at hs ht
-  exact Prod.ext (h₁ _ hs.1 _ ht.1) (h₂ _ hs.2 _ ht.2)
-
 def prodTorusMulEquiv (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂) :
     AutomorphicForm.sigmaCentralizer θ₁ δ₁ × AutomorphicForm.sigmaCentralizer θ₂ δ₂ ≃*
       AutomorphicForm.sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂) :=
@@ -81,12 +70,6 @@ def prodTorusEquiv (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G�
     continuous_invFun :=
       ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
         ((continuous_snd.comp continuous_subtype_val).subtype_mk _) }
-
-theorem prodTorusEquiv_apply_coe (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂)
-    (t : AutomorphicForm.sigmaCentralizer θ₁ δ₁ × AutomorphicForm.sigmaCentralizer θ₂ δ₂) :
-    ((prodTorusEquiv θ₁ θ₂ δ₁ δ₂ t : AutomorphicForm.sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂)) : G₁ × G₂) =
-      ((t.1 : G₁), (t.2 : G₂)) :=
-  rfl
 
 noncomputable def prodTorusMeasure (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂)
     (τ₁ : @Measure (AutomorphicForm.sigmaCentralizer θ₁ δ₁) (borel _))
@@ -213,21 +196,6 @@ theorem exists_integral_eq_mul_integral_integral (μ : @Measure (G₁ × G₂) (
   show ((μ.haarScalarFactor (μ₁.prod μ₂) : ℝ)) • (∫ x₁, ∫ x₂, h (x₁, x₂) ∂μ₂ ∂μ₁ : ℂ) =
     ((μ.haarScalarFactor (μ₁.prod μ₂) : ℝ) : ℂ) * ∫ x₁, ∫ x₂, h (x₁, x₂) ∂μ₂ ∂μ₁
   rw [Complex.real_smul]
-
-omit [T2Space G₁] [T2Space G₂] in
-
-theorem integral_integral_swap_of_hasCompactSupport (μ₁ : @Measure G₁ (borel _))
-    (h₁ : @Measure.IsHaarMeasure G₁ _ _ (borel _) μ₁) (μ₂ : @Measure G₂ (borel _))
-    (h₂ : @Measure.IsHaarMeasure G₂ _ _ (borel _) μ₂) (h : G₁ × G₂ → ℂ) (hc : Continuous h)
-    (hs : HasCompactSupport h) :
-    ∫ x₁, ∫ x₂, h (x₁, x₂) ∂μ₂ ∂μ₁ = ∫ x₂, ∫ x₁, h (x₁, x₂) ∂μ₁ ∂μ₂ := by
-  letI m₁ : MeasurableSpace G₁ := borel G₁
-  letI m₂ : MeasurableSpace G₂ := borel G₂
-  haveI : BorelSpace G₁ := ⟨rfl⟩
-  haveI : BorelSpace G₂ := ⟨rfl⟩
-  haveI := h₁
-  haveI := h₂
-  exact integral_integral_swap (hc.integrable_of_hasCompactSupport hs)
 
 end HaarFubini
 

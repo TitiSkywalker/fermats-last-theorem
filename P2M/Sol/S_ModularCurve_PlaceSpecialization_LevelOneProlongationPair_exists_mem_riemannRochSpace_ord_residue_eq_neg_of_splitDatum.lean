@@ -82,11 +82,6 @@ theorem Alpha.ord_algebraMap (v : Place K F) (c : K) : v.ord (algebraMap K F c) 
   · simp
   · exact (Place.hasValue_algebraMap v c).ord_eq_zero hc
 
-theorem Alpha.ord_smul_const (v : Place K F) {c : K} (hc : c ≠ 0) (f : F) : v.ord (c • f) = v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf
-  · simp
-  · rw [Algebra.smul_def, v.ord_mul ((map_ne_zero _).mpr hc) hf, Alpha.ord_algebraMap, zero_add]
-
 theorem Alpha.ord_pow (v : Place K F) (f : F) (n : ℕ) : v.ord (f ^ n) = n * v.ord f := by
   have h := v.ord_zpow f n
   rwa [zpow_natCast] at h
@@ -1035,29 +1030,11 @@ def twistedPairs (E₁ E₂ : Divisor K F) {ι : Type*} (v₁ v₂ : ι → Plac
       rw [Prod.smul_snd, mul_smul_comm]
       exact this
 
-theorem mem_twistedPairs_iff {E₁ E₂ : Divisor K F} {ι : Type*} {v₁ v₂ : ι → Place K F}
-    {t₁ t₂ : ι → F} {lam : ι → K} {p : F × F} :
-    p ∈ twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam ↔ p.1 ∈ riemannRochSpace E₁ ∧ p.2 ∈ riemannRochSpace E₂ ∧
-      ∀ i, ∃ c : K, (v₁ i).HasValue (t₁ i * p.1) (lam i * c) ∧ (v₂ i).HasValue (t₂ i * p.2) c :=
-  Iff.rfl
-
 end Generic
 
 section Bridge
 
 variable (k : Type*) [Field k]
-
-theorem charLGeomPlaceOfPoint_eq_congrEquiv (a : k) :
-    charLGeomPlaceOfPoint k a = Place.congrEquiv (ratFuncEquivCharLOneC k).toRingEquiv
-      (fun c => (ratFuncEquivCharLOneC k).commutes c) (RationalFunctionField.placeOfPoint k a) := rfl
-
-theorem frobNodePair_fst_eq_congrEquiv (q : ℕ) (a : k) :
-    (frobNodePair q a).1 = Place.congrEquiv (ratFuncEquivCharLOneC k).toRingEquiv
-      (fun c => (ratFuncEquivCharLOneC k).commutes c) (RationalFunctionField.placeOfPoint k a) := rfl
-
-theorem frobNodePair_snd_eq_congrEquiv (q : ℕ) (a : k) :
-    (frobNodePair q a).2 = Place.congrEquiv (ratFuncEquivCharLOneC k).toRingEquiv
-      (fun c => (ratFuncEquivCharLOneC k).commutes c) (RationalFunctionField.placeOfPoint k (a ^ q)) := rfl
 
 theorem ratFuncEquivCharLOneC_X :
     (ratFuncEquivCharLOneC k).toRingEquiv RatFunc.X = (⟨jqModC k, jqModC_mem k 1⟩ : modularFunctionFieldC k 1) := by
@@ -1075,15 +1052,6 @@ theorem ratFuncEquivCharLOneC_X_sub_C (a : k) :
     (ratFuncEquivCharLOneC k).toRingEquiv (RatFunc.X - RatFunc.C a)
       = (⟨jqModC k, jqModC_mem k 1⟩ : modularFunctionFieldC k 1) - algebraMap k (modularFunctionFieldC k 1) a := by
   rw [map_sub, ratFuncEquivCharLOneC_X, ratFuncEquivCharLOneC_C]
-
-theorem hasValue_twist_iff (a : k) (n : ℤ) (g : modularFunctionFieldC k 1) (c : k) :
-    (charLGeomPlaceOfPoint k a).HasValue
-        (((⟨jqModC k, jqModC_mem k 1⟩ : modularFunctionFieldC k 1) - algebraMap k (modularFunctionFieldC k 1) a) ^ n * g) c ↔
-    (Place.congrEquiv (ratFuncEquivCharLOneC k).toRingEquiv (fun c => (ratFuncEquivCharLOneC k).commutes c)
-        (RationalFunctionField.placeOfPoint k a)).HasValue
-      ((ratFuncEquivCharLOneC k).toRingEquiv (RatFunc.X - RatFunc.C a) ^ n * g) c := by
-  rw [ratFuncEquivCharLOneC_X_sub_C]
-  rfl
 
 end Bridge
 
@@ -1190,26 +1158,6 @@ theorem count_aux
     apply Prod.ext
     · exact congrArg (fun z => ((z.1 : riemannRochSpace D₁) : modularFunctionFieldC k 1)) h
     · exact congrArg (fun z => ((z.2 : riemannRochSpace D₂) : modularFunctionFieldC k 1)) h)
-
-set_option maxHeartbeats 6400000 in
-
-theorem splitTarget_finite_and_finrank_le
-    {P : PlaceSpecialization A q 1 data hKr k red hα hβ} (R : P.LevelOneProlongationPair)
-    (S₀ : Finset k) (hS₀ : ∀ a, a ∈ S₀ ↔ a ∈ ssJSet q k)
-    (E : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
-    (D₁ D₂ : Divisor k (modularFunctionFieldC k 1)) (lam : k → k) (hsd : R.SplitDatum S₀ E D₁ D₂ lam)
-    (hdeg₁ : 2 * (genusFF (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) : ℤ) + 1 ≤ D₁.degree)
-    (hdeg₂ : 2 * (genusFF (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) : ℤ) + 1 ≤ D₂.degree) :
-    FiniteDimensional k ↥(splitTarget q S₀ D₁ D₂ lam) ∧
-    Module.finrank k ↥(splitTarget q S₀ D₁ D₂ lam)
-      ≤ Module.finrank (AlgebraicClosure ℚ) ↥(riemannRochSpace E) := by
-  have hdegE : D₁.degree + D₂.degree = E.degree := hsd.2.1
-  have hlam : ∀ a ∈ S₀, lam a ≠ 0 := hsd.2.2.1
-  obtain ⟨hfin, hP1⟩ := count_aux (q := q) S₀ D₁ D₂ lam hlam (by omega) (by omega)
-  have hcard := LevelOneFibre.genusFF_lt_card_of_ssJSet S₀ hS₀
-  have hRR := degree_add_one_sub_genusFF_le_finrank_riemannRochSpace_modularFunctionFieldBar E
-  refine ⟨hfin, ?_⟩
-  omega
 
 theorem linearIndependent_residuePair_image'
     {P : PlaceSpecialization A q 1 data hKr k red hα hβ} (R : P.LevelOneProlongationPair)
@@ -1327,10 +1275,6 @@ def coeffPreimage (σ : k₀ →+* K) {n : ℕ} (p : Fin n → M) (H : Submodule
     show (∑ j, σ ((c • μ) j) • p j) ∈ H
     simp only [Pi.smul_apply, smul_eq_mul, map_mul, mul_smul, ← Finset.smul_sum]
     exact H.smul_mem _ hμ
-
-theorem mem_coeffPreimage_iff (σ : k₀ →+* K) {n : ℕ} (p : Fin n → M) (H : Submodule K M)
-    (μ : Fin n → k₀) : μ ∈ coeffPreimage σ p H ↔ (∑ j, σ (μ j) • p j) ∈ H :=
-  Iff.rfl
 
 theorem exists_forall_sum_smul_notMem [Infinite k₀] (σ : k₀ →+* K) {n : ℕ} (p : Fin n → M)
     {ι : Type*} [Finite ι] (H : ι → Submodule K M)

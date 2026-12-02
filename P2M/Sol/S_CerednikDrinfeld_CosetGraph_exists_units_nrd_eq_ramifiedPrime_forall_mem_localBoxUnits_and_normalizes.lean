@@ -126,13 +126,6 @@ def localUnits {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOr
     intro x hx
     exact ⟨hx.2, by rw [inv_inv]; exact hx.1⟩
 
-theorem mem_awayUnits_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (v : HeightOneSpectrum (𝓞 ℚ))
-    (γ : (ℍ[ℚ, a, b])ˣ) :
-    γ ∈ awayUnits R v ↔ ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → toLoc w γ ∈ Submodule.localBoxUnits R w := by
-  have hcl : ∀ w, Subgroup.closure (Submodule.localBoxUnits R w) = localUnits hR w := fun w => (localUnits hR w).closure_eq
-  simp only [awayUnits, Subgroup.mem_iInf, Subgroup.mem_comap, hcl]
-  rfl
-
 theorem unitsMap_finiteAdeleEvalAt_diagonal (w : HeightOneSpectrum (𝓞 ℚ)) (γ : (ℍ[ℚ, a, b])ˣ) :
     Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w).toRingHom.toMonoidHom (Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] γ) =
       toLoc w γ := by
@@ -244,31 +237,6 @@ theorem locNrd_one (w : HeightOneSpectrum (𝓞 ℚ)) : locNrd w (1 : ℍ[ℚ, a
   unfold locNrd
   have h1 : coord w (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = 1 := map_one (coord w)
   rw [h1, QuaternionAlgebra.nrd_one]
-
-theorem locNrd_tmul_one (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) :
-    locNrd w (z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = algebraMap ℚ (w.adicCompletion ℚ) (QuaternionAlgebra.nrd z) := by
-  unfold locNrd
-  rw [coord_formula, one_smul, QuaternionAlgebra.nrd_mk, QuaternionAlgebra.nrd]
-  simp only [map_sub, map_add, map_mul, map_pow]
-
-theorem locNrd_one_tmul (w : HeightOneSpectrum (𝓞 ℚ)) (t : w.adicCompletion ℚ) :
-    locNrd w ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] t) = t ^ 2 := by
-  unfold locNrd
-  rw [coord_formula, QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk]
-  simp only [show (1 : ℍ[ℚ, a, b]).re = 1 from rfl, show (1 : ℍ[ℚ, a, b]).imI = 0 from rfl,
-    show (1 : ℍ[ℚ, a, b]).imJ = 0 from rfl, show (1 : ℍ[ℚ, a, b]).imK = 0 from rfl, map_one, map_zero,
-    smul_eq_mul, mul_one, mul_zero]
-  ring
-
-theorem ratSmul_eq (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    c • x = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (w.adicCompletion ℚ) c) * x := by
-  have e1 : ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (w.adicCompletion ℚ) c) = c • (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) := by
-    rw [Algebra.TensorProduct.one_def, TensorProduct.smul_tmul', TensorProduct.smul_tmul, Algebra.smul_def, mul_one]
-  rw [e1, smul_mul_assoc, one_mul]
-
-theorem locNrd_ratSmul (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    locNrd w (c • x) = algebraMap ℚ (w.adicCompletion ℚ) c ^ 2 * locNrd w x := by
-  rw [ratSmul_eq, locNrd_mul, locNrd_one_tmul]
 
 theorem locNrd_conj (w : HeightOneSpectrum (𝓞 ℚ)) {g gi : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ} (hg : gi * g = 1)
     (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : locNrd w (gi * x * g) = locNrd w x := by

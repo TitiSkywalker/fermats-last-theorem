@@ -39,16 +39,6 @@ noncomputable section
 
 namespace E24DC
 
-theorem isPullback_of_lift {C : Type*} [Category C] {A A' B B' T T₁ : C} {f : A ⟶ B} {f' : A' ⟶ B'} {gA : A' ⟶ A}
-    {b : B' ⟶ B} (hg : IsPullback gA f' f b) (ι'' : T ⟶ B') (ι₁ : T₁ ⟶ B) (j : T ⟶ T₁) (hbase : ι'' ≫ b = j ≫ ι₁)
-    [HasPullback f' ι''] [HasPullback f ι₁]
-    (u₁ : pullback f' ι'' ⟶ pullback f ι₁) (h1 : u₁ ≫ pullback.fst f ι₁ = pullback.fst f' ι'' ≫ gA)
-    (h2 : u₁ ≫ pullback.snd f ι₁ = pullback.snd f' ι'' ≫ j) :
-    IsPullback u₁ (pullback.snd f' ι'') (pullback.snd f ι₁) j := by
-  have big := (IsPullback.of_hasPullback f' ι'').paste_horiz hg
-  rw [← h1, hbase] at big
-  exact IsPullback.of_right big h2 (IsPullback.of_hasPullback f ι₁)
-
 variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)}
 
 theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t')
@@ -59,10 +49,6 @@ theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ 
   simp only at hP hQ
   subst hP; subst hQ
   rfl
-
-theorem one_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of S)} (hs : s = s') :
-    (L.one s).1 = (L.one s').1 := by
-  subst hs; rfl
 
 theorem inv_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of S)} (hs : s = s')
     (P : SchemeHomOver s f) (Q : SchemeHomOver s' f) (hPQ : P.1 = Q.1) : (L.inv s P).1 = (L.inv s' Q).1 := by
@@ -116,29 +102,11 @@ def pushHom {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
   MonoidHom.mk' (fun P => pushAlong ψ u hu t' P) (fun P Q => Subtype.ext (hom T t' P Q))
 
 include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
-include hom in
-theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  exact map_one (pushHom L L' ψ u hu hom t')
-
-include hom in
 theorem pushAlong_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
     pushAlong ψ u hu t' (L'.inv t' P) = L.inv (t' ≫ ψ) (pushAlong ψ u hu t' P) := by
   letI := L'.pointGroup t'
   letI := L.pointGroup (t' ≫ ψ)
   exact map_inv (pushHom L L' ψ u hu hom t') P
-
-include hom in
-
-theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 :=
-  congrArg Subtype.val (pushAlong_one L L' ψ u hu hom t')
 
 include hom in
 
@@ -151,48 +119,6 @@ theorem negMor_comp : negMor f' L' ≫ u = u ≫ negMor f L := by
     rw [inv_natural]
   rw [h1, h2]
   exact inv_val_congr L hu.symm _ _ (by simp [idPt])
-
-include hom in
-
-theorem addMor_comp :
-    addMor f' L' ≫ u = pullback.map f' f' f f u u ψ hu.symm hu.symm ≫ addMor f L := by
-  have lhs := hom _ (pullback.fst f' f' ≫ f') ⟨pullback.fst f' f', rfl⟩ ⟨pullback.snd f' f', pullback.condition.symm⟩
-  have rhs := congrArg Subtype.val
-    (L.mul_natural (pullback.fst f f ≫ f) (pullback.map f' f' f f u u ψ hu.symm hu.symm ≫ pullback.fst f f ≫ f)
-      (pullback.map f' f' f f u u ψ hu.symm hu.symm) rfl ⟨pullback.fst f f, rfl⟩ ⟨pullback.snd f f, pullback.condition.symm⟩)
-  simp only [GoodReductionJacobian.schemeHomOverComp_coe] at rhs
-  rw [addMor, addMor, lhs, rhs]
-  refine mul_val_congr L ?_ _ _ _ _ ?_ ?_
-  · simp only [Category.assoc, pullback.lift_fst_assoc, hu]
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, pullback.lift_fst]
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, pullback.lift_snd]
-
-include hom in
-theorem nonempty_mumfordBundleIso (𝓛 : A.Modules) (hinv : Scheme.Modules.IsInvertible 𝓛) :
-    Nonempty (mumfordBundle f' L' ((Scheme.Modules.pullback u).obj 𝓛) ≅
-      (Scheme.Modules.pullback (pullback.map f' f' f f u u ψ hu.symm hu.symm)).obj (mumfordBundle f L 𝓛)) := by
-  let pp : pullback f' f' ⟶ pullback f f := pullback.map f' f' f f u u ψ hu.symm hu.symm
-  have hadd : addMor f' L' ≫ u = pp ≫ addMor f L := addMor_comp L L' ψ u hu hom
-  have hfst : pullback.fst f' f' ≫ u = pp ≫ pullback.fst f f := by simp only [pp, pullback.lift_fst]
-  have hsnd : pullback.snd f' f' ≫ u = pp ≫ pullback.snd f f := by simp only [pp, pullback.lift_snd]
-  obtain ⟨D⟩ := hinv.pullback_dual_monoidalV2 u
-  let J1 : (Scheme.Modules.pullback (addMor f' L')).obj ((Scheme.Modules.pullback u).obj 𝓛) ≅
-      (Scheme.Modules.pullback pp).obj ((Scheme.Modules.pullback (addMor f L)).obj 𝓛) :=
-    (Scheme.Modules.pullbackComp (addMor f' L') u).app 𝓛 ≪≫ (Scheme.Modules.pullbackCongr hadd).app 𝓛 ≪≫
-      ((Scheme.Modules.pullbackComp pp (addMor f L)).app 𝓛).symm
-  let J2 : (Scheme.Modules.pullback (pullback.fst f' f')).obj (Scheme.Modules.dual ((Scheme.Modules.pullback u).obj 𝓛)) ≅
-      (Scheme.Modules.pullback pp).obj ((Scheme.Modules.pullback (pullback.fst f f)).obj (Scheme.Modules.dual 𝓛)) :=
-    (Scheme.Modules.pullback (pullback.fst f' f')).mapIso D.symm ≪≫
-      (Scheme.Modules.pullbackComp (pullback.fst f' f') u).app _ ≪≫ (Scheme.Modules.pullbackCongr hfst).app _ ≪≫
-        ((Scheme.Modules.pullbackComp pp (pullback.fst f f)).app _).symm
-  let J3 : (Scheme.Modules.pullback (pullback.snd f' f')).obj (Scheme.Modules.dual ((Scheme.Modules.pullback u).obj 𝓛)) ≅
-      (Scheme.Modules.pullback pp).obj ((Scheme.Modules.pullback (pullback.snd f f)).obj (Scheme.Modules.dual 𝓛)) :=
-    (Scheme.Modules.pullback (pullback.snd f' f')).mapIso D.symm ≪≫
-      (Scheme.Modules.pullbackComp (pullback.snd f' f') u).app _ ≪≫ (Scheme.Modules.pullbackCongr hsnd).app _ ≪≫
-        ((Scheme.Modules.pullbackComp pp (pullback.snd f f)).app _).symm
-  exact ⟨(J1 ⊗ᵢ (J2 ⊗ᵢ J3)) ≪≫
-    whiskerLeftIso _ (Scheme.Modules.pullbackTensorObjIso pp _ _).symm ≪≫
-      (Scheme.Modules.pullbackTensorObjIso pp _ _).symm⟩
 
 end Hom
 

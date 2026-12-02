@@ -139,15 +139,6 @@ theorem ι_incl (F : S ≃ₐ[R] S) {k K : ℕ} (h : k ∣ K) (w : B ⊗[R] Lev 
   | tmul b x => simp [Algebra.TensorProduct.map_tmul, Subalgebra.coe_inclusion]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-theorem incl_incl (F : S ≃ₐ[R] S) {k K L : ℕ} (h : k ∣ K) (h' : K ∣ L) (w : B ⊗[R] Lev F k) :
-    incl B F h' (incl B F h w) = incl B F (h.trans h') w := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp
-  | tmul b x =>
-    simp only [Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq]
-    congr 1
-  | add x y hx hy => simp only [map_add, hx, hy]
-
 theorem tmul_pow_smul_eq_zero {M : Type} [AddCommGroup M] [Module R M] (p : R) (N : ℕ)
     (hBN : algebraMap R B p ^ N = 0) (b : B) (y : M) : b ⊗ₜ[R] ((p ^ N) • y) = 0 := by
   rw [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, map_pow, hBN, zero_mul,

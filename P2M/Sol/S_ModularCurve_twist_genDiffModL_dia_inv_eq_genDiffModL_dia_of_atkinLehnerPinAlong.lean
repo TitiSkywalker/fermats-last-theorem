@@ -290,15 +290,6 @@ theorem alSlash_diamondLinH_diamondLinH_eq_slash_gammaLift
   rw [hcomm]
   exact alSlash_diamondLinH_eq_slash_gammaLift M q H k hD W hqM hRM d d' hq hR (CuspForm.diamondLinH k e f)
 
-theorem alSlash_diamondLinH_eq_coe_diamondLinH
-    (M q : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (k : ℤ) (hD : CuspForm.StableD M H k)
-    (W : ModularForm.AtkinLehnerDatum M q) (hqM : q ∣ M) (hRM : W.R ∣ M)
-    (d d' : (ZMod M)ˣ) (hq : ZMod.unitsMap hqM (d' * d) = 1) (hR : ZMod.unitsMap hRM d' = ZMod.unitsMap hRM d)
-    (f G : CuspForm (CohCarrier.GammaH M H) k) (hG : (⇑G : UpperHalfPlane → ℂ) = ModularForm.alSlash W k ⇑f) :
-    ModularForm.alSlash W k ⇑(CuspForm.diamondLinH k d f) = ⇑(CuspForm.diamondLinH k d' G) := by
-  rw [coe_diamondLinH_apply k hD d' G, hG]
-  exact alSlash_diamondLinH_eq_slash_gammaLift M q H k hD W hqM hRM d d' hq hR f
-
 end Ws47.AL
 
 namespace Ws47

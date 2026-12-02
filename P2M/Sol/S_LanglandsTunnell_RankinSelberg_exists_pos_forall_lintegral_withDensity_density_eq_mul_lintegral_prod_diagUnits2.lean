@@ -32,18 +32,6 @@ section Algebra
 
 variable {G : Type*} [Group G] {H : Subgroup G}
 
-theorem apply_out_mk {α : Type*} {f : G → α} (hfH : ∀ x ∈ H, ∀ g : G, f (x * g) = f g) (g : G) :
-    f (Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out = f g := by
-  have h : (MulAction.orbitRel H G) (Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out g :=
-    Quotient.exact (Quotient.out_eq _)
-  obtain ⟨x, hx⟩ := MulAction.orbitRel_apply.1 h
-  rw [← hx]
-  exact hfH x x.2 g
-
-theorem apply_coe_mul {α : Type*} {f : G → α} (hfH : ∀ x ∈ H, ∀ g : G, f (x * g) = f g)
-    (x : H) (g : G) : f ((x : G) * g) = f g :=
-  hfH x x.2 g
-
 end Algebra
 
 section Measurability
@@ -67,17 +55,6 @@ theorem measurable_density [IsTopologicalGroup G] [SecondCountableTopology G] [B
     hw.comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst).measurable
   unfold HaarQuotient.density
   exact hw.div h2.lintegral_prod_right'
-
-omit [TopologicalSpace G] in
-
-theorem measurable_comp_out {α : Type*} [MeasurableSpace α] {H : Subgroup G} {f : G → α}
-    (hf : Measurable f) (hfH : ∀ x ∈ H, ∀ g : G, f (x * g) = f g) :
-    Measurable fun q : MulAction.orbitRel.Quotient H G => f q.out := by
-  refine measurable_from_quotient.2 ?_
-  have : (fun q : MulAction.orbitRel.Quotient H G => f q.out) ∘ Quotient.mk'' = f :=
-    funext fun g => apply_out_mk hfH g
-  rw [this]
-  exact hf
 
 end Measurability
 
@@ -243,16 +220,6 @@ theorem v_piUnit_zpow (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
   change Valued.v ((ϖ : O) : F) ^ k = _
   rw [hϖ, ← WithZero.exp_zsmul, smul_neg, zsmul_one, Int.cast_id]
 
-theorem exists_eq_piUnit_zpow_mul (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
-    (hϖ : Valued.v ((ϖ : O) : F) = WithZero.exp (-1 : ℤ)) (u : (HeightOneSpectrum.adicCompletion K v)ˣ) :
-    ∃ (m : ℤ) (w : (HeightOneSpectrum.adicCompletion K v)ˣ), Valued.v (w : F) = 1 ∧ u = piUnit K v ϖ hϖ ^ m * w := by
-  have hu : Valued.v (u : F) ≠ 0 := (Valuation.ne_zero_iff _).mpr u.ne_zero
-  set e : ℤ := WithZero.log (Valued.v (u : F)) with he
-  refine ⟨-e, piUnit K v ϖ hϖ ^ e * u, ?_, ?_⟩
-  · rw [Units.val_mul, map_mul, v_piUnit_zpow, ← WithZero.exp_log hu, ← he, ← WithZero.exp_add,
-      neg_add_cancel, WithZero.exp_zero]
-  · rw [← mul_assoc, ← zpow_add, neg_add_cancel, zpow_zero, one_mul]
-
 theorem piUnit_zpow_mem_integers_iff (ϖ : HeightOneSpectrum.adicCompletionIntegers K v)
     (hϖ : Valued.v ((ϖ : O) : F) = WithZero.exp (-1 : ℤ)) (k : ℤ) :
     (((piUnit K v ϖ hϖ) ^ k : (HeightOneSpectrum.adicCompletion K v)ˣ) : F) ∈ (O) ↔ 0 ≤ k := by
@@ -410,14 +377,9 @@ def varpiO : O :=
       WithZero.exp_le_exp]
     decide⟩
 
-theorem varpiO_coe : ((varpiO p : O) : F) = (uniformizerUnit ℚ p : F) := rfl
-
 theorem v_varpiO : Valued.v ((varpiO p : O) : F) = WithZero.exp (-1 : ℤ) := valued_uniformizerUnit ℚ p
 
 theorem varpiO_ne_zero : algebraMap O F (varpiO p) ≠ 0 := (uniformizerUnit ℚ p).ne_zero
-
-theorem piUnit_varpiO : piUnit ℚ p (varpiO p) (v_varpiO p) = uniformizerUnit ℚ p :=
-  Units.ext rfl
 
 def torus (dn : ℤ × ℤ) : G :=
   scalarPi (algebraMap O F (varpiO p)) (varpiO_ne_zero p) ^ dn.2 *
@@ -503,9 +465,6 @@ section UnitsMeas
 
 variable [MeasurableSpace (HeightOneSpectrum.adicCompletion ℚ p)]
 
-theorem measurable_unitsVal : Measurable (Units.val : (HeightOneSpectrum.adicCompletion ℚ p)ˣ → F) :=
-  comap_measurable Units.val
-
 variable [BorelSpace (HeightOneSpectrum.adicCompletion ℚ p)]
 
 scoped instance borelSpace_units : BorelSpace (HeightOneSpectrum.adicCompletion ℚ p)ˣ :=
@@ -535,9 +494,6 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   have hdef : selfDualHaarAt ℚ p = (c : ℝ≥0∞) • Measure.addHaarMeasure (integersPositiveCompacts ℚ p) := rfl
   rw [hdef]
   exact Measure.IsAddHaarMeasure.smul _ (by exact_mod_cast hc0) ENNReal.coe_ne_top
-
-theorem absNorm_ne_zero : (Ideal.absNorm p.asIdeal : ℝ≥0∞) ≠ 0 := by
-  exact_mod_cast Ideal.absNorm_eq_zero_iff.not.mpr p.ne_bot
 
 theorem setLIntegral_kzero_mul_left [MeasurableSpace G] [BorelSpace G] (μ : Measure G) [μ.IsMulLeftInvariant]
     [MeasurableMul G]

@@ -70,15 +70,6 @@ theorem nonempty_invModule_one_iso (X : Scheme.{u}) :
     (eqToIso (congrArg Scheme.IdealSheafData.invModule (one_mul (1 : X.IdealSheafData)).symm) ≪≫ em)
     (h1.isInvertible_invModule.dual).2.some
 
-theorem nonempty_module_one_iso (X : Scheme.{u}) :
-    Nonempty ((1 : X.IdealSheafData).module ≅ 𝟙_ X.Modules) := by
-  have h1 : (1 : X.IdealSheafData).IsInvertible := by
-    rw [Scheme.IdealSheafData.one_eq_top]; exact Scheme.IdealSheafData.isInvertible_top
-  obtain ⟨em⟩ := Scheme.IdealSheafData.IsInvertible.nonempty_mul_module_iso_tensor h1 h1
-  exact nonempty_iso_unit_of_iso_tensor_self
-    (eqToIso (congrArg Scheme.IdealSheafData.module (one_mul (1 : X.IdealSheafData)).symm) ≪≫ em)
-    (h1.isInvertible_module.dual).2.some
-
 variable {X : Scheme.{u}} (ι : Y ⟶ X) [IsProper y]
 
 theorem chi_tensor_pullback_invModule {I : X.IdealSheafData} (hI : I.IsInvertible)
@@ -89,26 +80,6 @@ theorem chi_tensor_pullback_invModule {I : X.IdealSheafData} (hI : I.IsInvertibl
   obtain ⟨e⟩ := Scheme.IdealSheafData.IsInvertible.nonempty_pullback_invModule_iso ι hI hK
   rw [chi_congr y 𝒲 (whiskerLeftIso L e), chi_def, chi_def]
   exact Scheme.IdealSheafData.IsInvertible.eulerChar_sectionsOf_tensor_invModule_eq y hK hZ hdeg L hL 𝒲
-
-theorem nonempty_pullback_module_tensor_pullback_invModule_iso {I : X.IdealSheafData} (hI : I.IsInvertible) :
-    Nonempty ((Scheme.Modules.pullback ι).obj I.module ⊗ (Scheme.Modules.pullback ι).obj I.invModule ≅
-      𝟙_ Y.Modules) := by
-  have eX : I.module ⊗ I.invModule ≅ 𝟙_ X.Modules := (hI.isInvertible_module.dual).2.some
-  exact ⟨(Scheme.Modules.pullbackTensorObjIso ι I.module I.invModule).symm ≪≫
-    (Scheme.Modules.pullback ι).mapIso eX ≪≫ Scheme.Modules.pullbackTensorUnitObjIso ι⟩
-
-theorem chi_tensor_pullback_module {I : X.IdealSheafData} (hI : I.IsInvertible)
-    (hK : (I.comap ι).IsInvertible) {d : ℕ} (hZ : IsFinite ((I.comap ι).subschemeι ≫ y))
-    (hdeg : ∀ q : Spec (CommRingCat.of k), ((I.comap ι).subschemeι ≫ y).finrank q = d)
-    (L : Y.Modules) (hL : Scheme.Modules.IsInvertible L) :
-    chi y 𝒲 (L ⊗ (Scheme.Modules.pullback ι).obj I.module) = chi y 𝒲 L - d := by
-  have hA : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback ι).obj I.module) :=
-    hI.isInvertible_module.pullback ι
-  obtain ⟨eAB⟩ := nonempty_pullback_module_tensor_pullback_invModule_iso ι hI
-  have h := chi_tensor_pullback_invModule y 𝒲 ι hI hK hZ hdeg
-    (L ⊗ (Scheme.Modules.pullback ι).obj I.module) (hL.tensor hA)
-  rw [chi_congr y 𝒲 (α_ _ _ _ ≪≫ whiskerLeftIso L eAB ≪≫ ρ_ L)] at h
-  omega
 
 theorem chi_tensor_pullback_invModule_pow {I : X.IdealSheafData} (hI : I.IsInvertible)
     (hK : (I.comap ι).IsInvertible) {d : ℕ} (hZ : IsFinite ((I.comap ι).subschemeι ≫ y))
@@ -133,29 +104,6 @@ theorem chi_tensor_pullback_invModule_pow {I : X.IdealSheafData} (hI : I.IsInver
     push_cast
     ring
 
-theorem chi_tensor_pullback_module_pow {I : X.IdealSheafData} (hI : I.IsInvertible)
-    (hK : (I.comap ι).IsInvertible) {d : ℕ} (hZ : IsFinite ((I.comap ι).subschemeι ≫ y))
-    (hdeg : ∀ q : Spec (CommRingCat.of k), ((I.comap ι).subschemeι ≫ y).finrank q = d) (b : ℕ) :
-    ∀ (L : Y.Modules), Scheme.Modules.IsInvertible L →
-      chi y 𝒲 (L ⊗ (Scheme.Modules.pullback ι).obj ((I ^ b).module)) = chi y 𝒲 L - b * d := by
-  induction b with
-  | zero =>
-    intro L hL
-    obtain ⟨e1⟩ := nonempty_module_one_iso X
-    rw [pow_zero, chi_congr y 𝒲 (whiskerLeftIso L ((Scheme.Modules.pullback ι).mapIso e1 ≪≫
-      Scheme.Modules.pullbackTensorUnitObjIso ι) ≪≫ ρ_ L)]
-    simp
-  | succ b ih =>
-    intro L hL
-    obtain ⟨em⟩ := Scheme.IdealSheafData.IsInvertible.nonempty_mul_module_iso_tensor (hI.pow b) hI
-    have hAb : Scheme.Modules.IsInvertible ((Scheme.Modules.pullback ι).obj ((I ^ b).module)) :=
-      (hI.pow b).isInvertible_module.pullback ι
-    rw [pow_succ, chi_congr y 𝒲 (whiskerLeftIso L ((Scheme.Modules.pullback ι).mapIso em ≪≫
-        Scheme.Modules.pullbackTensorObjIso ι _ _) ≪≫ (α_ _ _ _).symm),
-      chi_tensor_pullback_module y 𝒲 ι hI hK hZ hdeg _ (hL.tensor hAb), ih L hL]
-    push_cast
-    ring
-
 theorem chi_pullback_invModule_pow_tensor {I : X.IdealSheafData} (hI : I.IsInvertible)
     (hK : (I.comap ι).IsInvertible) {d : ℕ} (hZ : IsFinite ((I.comap ι).subschemeι ≫ y))
     (hdeg : ∀ q : Spec (CommRingCat.of k), ((I.comap ι).subschemeι ≫ y).finrank q = d) (a : ℕ)
@@ -164,15 +112,6 @@ theorem chi_pullback_invModule_pow_tensor {I : X.IdealSheafData} (hI : I.IsInver
       chi y 𝒲 ((Scheme.Modules.pullback ι).obj M) + a * d := by
   rw [chi_congr y 𝒲 (Scheme.Modules.pullbackTensorObjIso ι _ _ ≪≫ β_ _ _),
     chi_tensor_pullback_invModule_pow y 𝒲 ι hI hK hZ hdeg a _ (hM.pullback ι)]
-
-theorem chi_pullback_module_pow_tensor {I : X.IdealSheafData} (hI : I.IsInvertible)
-    (hK : (I.comap ι).IsInvertible) {d : ℕ} (hZ : IsFinite ((I.comap ι).subschemeι ≫ y))
-    (hdeg : ∀ q : Spec (CommRingCat.of k), ((I.comap ι).subschemeι ≫ y).finrank q = d) (b : ℕ)
-    (M : X.Modules) (hM : Scheme.Modules.IsInvertible M) :
-    chi y 𝒲 ((Scheme.Modules.pullback ι).obj ((I ^ b).module ⊗ M)) =
-      chi y 𝒲 ((Scheme.Modules.pullback ι).obj M) - b * d := by
-  rw [chi_congr y 𝒲 (Scheme.Modules.pullbackTensorObjIso ι _ _ ≪≫ β_ _ _),
-    chi_tensor_pullback_module_pow y 𝒲 ι hI hK hZ hdeg b _ (hM.pullback ι)]
 
 end AlgebraicGeometry.PullbackPowTwist
 

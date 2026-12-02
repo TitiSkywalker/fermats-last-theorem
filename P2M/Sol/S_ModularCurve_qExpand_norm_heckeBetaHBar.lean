@@ -241,10 +241,6 @@ def sigmaTwist (h0 : HeckeBetaHDefined M H ℓ) {hℓM : ¬ ℓ ∣ M} (w : EEt 
       ιE ℓ ((heckeBetaHBar Qb M H ℓ f : EEt M H ℓ) : LaurentSeries Qb)
     rw [hw.1, coe_heckeBetaHBar M H ℓ h0, qTwist_qExpand, zpow_natCast, hc, qTwist_one_apply]
 
-theorem sigmaTwist_apply (h0 : HeckeBetaHDefined M H ℓ) {hℓM : ¬ ℓ ∣ M} (w : EEt M H ℓ ≃ₐ[Qb] EEt M H ℓ)
-    (hw : ALSpec hℓM w) (c : Qbˣ) (hc : c ^ ℓ = 1) (v : EEt M H ℓ) :
-    sigmaTwist h0 w hw c hc v = ιE ℓ (qTwist c ((w v : EEt M H ℓ) : LaurentSeries Qb)) := rfl
-
 variable (M H ℓ) in
 
 def sigmaLast (h0 : HeckeBetaHDefined M H ℓ) : EEt M H ℓ →ₐ[KK M H] Om ℓ where

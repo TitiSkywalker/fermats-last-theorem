@@ -330,12 +330,6 @@ theorem integrable_Fk (W DW : ℝ → ℂ) (a : ℝ) (u₀ cP c₂ : ℂ) (a₀ 
     filter_upwards [ae_pos_V3] with z hz
     exact (Fk_one_eq_Gw W DW a u₀ cP c₂ a₀ sP n s z hz.ne').symm
 
-theorem comm_eq (u₀ cP c₂ s : ℂ) (a : ℝ) (t q p : ℝ) :
-    ((((|t| : ℝ) : ℂ) ^ (s - 5 / 2 - cP - c₂)) * (((|q| : ℝ) : ℂ) ^ (u₀ + cP + c₂ - 2 * s - 1)) *
-        (((p : ℝ) : ℂ) ^ (u₀ - c₂ - 3))) *
-      ((Real.exp (-(Real.pi * t ^ 2 * p ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / p ^ 2)) : ℂ) *
-        (Real.exp (-(Real.pi * a ^ 2 / q ^ 2)) : ℂ)) = comm u₀ cP c₂ s a t q p := rfl
-
 noncomputable def bfac (δ : ℕ) (p Q : ℝ) : ℂ := if δ = 0 then ((p : ℝ) : ℂ) else ((Q⁻¹ : ℝ) : ℂ)
 
 theorem four_point (W DW : ℝ → ℂ) (a : ℝ) (ha1 : a = -1) (u₀ cP c₂ : ℂ) (a₀ : ZMod 2) (n δ : ℕ) (hδ : δ = 0 ∨ δ = 1)
@@ -373,15 +367,6 @@ theorem zmod2_eq_of_zero_eq_add {a₀ b : ZMod 2} (h : (0 : ZMod 2) = a₀ + b) 
 
 theorem zmod2_eq_of_one_eq_add {a₀ b : ZMod 2} (h : (1 : ZMod 2) = a₀ + b) : a₀ = b + 1 := by
   revert a₀ b; decide
-
-theorem zmod2_shift_of_ne {c₁ c₂ : ZMod 2} (h : c₁ ≠ c₂) (b : ZMod 2) : c₁ + (b + 1) = b + c₂ ∧ c₂ + (b + 1) = b + c₁ := by
-  revert c₁ c₂ b; decide
-
-theorem signShift_add_signShift_of_ne {c₁ c₂ : ZMod 2} (h : c₁ ≠ c₂) (b : ZMod 2) :
-    signShift (c₁ + (b + 1)) + signShift (c₂ + (b + 1)) = 1 := by
-  have key : (c₁ + (b + 1) = 0 ∧ c₂ + (b + 1) = 1) ∨ (c₁ + (b + 1) = 1 ∧ c₂ + (b + 1) = 0) := by
-    revert c₁ c₂ b; decide
-  rcases key with ⟨e₁, e₂⟩ | ⟨e₁, e₂⟩ <;> rw [e₁, e₂, signShift_zero, signShift_one] <;> norm_num
 
 theorem eps_eq (a₀ b : ZMod 2) (δ : ℕ) (hδ : δ = 0 ∨ δ = 1) (hδpar : ((δ : ℕ) : ZMod 2) = a₀ + b) :
     (-1 : ℂ) ^ a₀.val = (-1 : ℂ) ^ δ * (-1 : ℂ) ^ b.val := by
@@ -478,9 +463,6 @@ theorem re_pos_of_norm_lt3 (s x y z : ℂ) (h : ‖x‖ + ‖y‖ + ‖z‖ < s.
   simp only [sub_re, add_re, one_div, inv_re, re_ofNat, normSq_ofNat]
   norm_num
   linarith
-
-theorem norm_signShift_le (e : ZMod 2) : ‖(signShift e : ℂ)‖ ≤ 1 := by
-  unfold signShift; split_ifs <;> simp
 
 theorem dualEvalZeroDisc
     (ν₁ ν₂ : ℂ) (b : ZMod 2)

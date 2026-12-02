@@ -32,12 +32,6 @@ theorem carryFun_add {G : Type} [Group G] (s : G) (hs : ∀ g : G, g ∈ Subgrou
   simp only [carryFun, Pi.add_apply]
   split_ifs <;> simp
 
-theorem carryFun_zero {G : Type} [Group G] (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    {A : Rep ℤ G} : carryFun s hs hfin (0 : A) = 0 := by
-  funext p
-  simp only [carryFun, Pi.zero_apply]
-  split_ifs <;> simp
-
 theorem sum_range_orderOf_eq_sum {Q : Type} [Group Q] [Fintype Q] {X : Type} [AddCommMonoid X]
     (t : Q) (ht : ∀ g : Q, g ∈ Subgroup.zpowers t) (htfin : IsOfFinOrder t) (f : Q → X) :
     ∑ i ∈ Finset.range (orderOf t), f (t ^ i) = ∑ c : Q, f c := by

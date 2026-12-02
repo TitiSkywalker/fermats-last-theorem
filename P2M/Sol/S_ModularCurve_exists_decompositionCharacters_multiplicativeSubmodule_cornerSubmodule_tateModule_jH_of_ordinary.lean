@@ -394,8 +394,6 @@ noncomputable abbrev bc (p : ℕ) [Fact p.Prime] (T : Type) [AddCommGroup T] [Mo
 
 theorem bc_toV (f : Module.End ℤ_[p] T) (x : T) : bc p T f (toV p T x) = toV p T (f x) := rfl
 
-theorem bc_apply (f : Module.End ℤ_[p] T) : bc p T f = f.baseChange ℚ_[p] := rfl
-
 section inj
 variable [Module.Free ℤ_[p] T]
 
@@ -785,12 +783,6 @@ theorem diamondHBar_one_apply (z : ModularCurve.JH M H) : ModularCurve.diamondHB
 
 theorem unitOfCoprime_one (h : Nat.Coprime 1 M) : ZMod.unitOfCoprime 1 h = 1 :=
   Units.ext (by rw [ZMod.coe_unitOfCoprime, Nat.cast_one, Units.val_one])
-
-theorem tateEnd_diamondHBar_one :
-    ModularCurve.JH.tateEnd M H p (ModularCurve.diamondHBar M H 1) = 1 := by
-  refine LinearMap.ext fun x => Subtype.ext (funext fun n => ?_)
-  rw [ModularCurve.JH.tateEnd_apply_coe, Module.End.one_apply]
-  exact diamondHBar_one_apply _
 
 theorem tateEnd_diamondHBar_unitOfCoprime_one_apply (h1 : Nat.Coprime 1 M)
     (x : TateModule p (ModularCurve.JH M H)) :

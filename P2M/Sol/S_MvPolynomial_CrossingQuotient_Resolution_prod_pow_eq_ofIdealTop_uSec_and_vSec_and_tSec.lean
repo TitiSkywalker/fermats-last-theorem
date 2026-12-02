@@ -32,10 +32,6 @@ theorem resolutionChart_V_eq_pow_mul_pow (i : Fin e) :
   rw [resolutionChart_V, map_pow, algebraMap_eq_U_mul_V, mul_pow, hi, pow_succ]
   ring
 
-theorem resolutionChart_algebraMap_pow (i : Fin e) :
-    resolutionChart t e i (algebraMap W _ (t ^ e)) = (U t * V t) ^ e := by
-  rw [AlgHom.commutes, map_pow, algebraMap_eq_U_mul_V]
-
 namespace Resolution
 p2m_export "MvPolynomial.CrossingQuotient.Resolution" "ι iSup_opensRange_ι chartToCrossing toCrossing ι_toCrossing toSpec ι_toSpec"
 p2m_open "MvPolynomial.CrossingQuotient.Resolution"
@@ -103,8 +99,6 @@ p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme Algeb
 
 variable {X Y : Scheme}
 
-theorem comap_top_of_isOpenImmersion' (f : X ⟶ Y) : (⊤ : Y.IdealSheafData).comap f = ⊤ := comap_top f
-
 theorem comap_pow_of_isOpenImmersion (I : Y.IdealSheafData) (f : X ⟶ Y) [IsOpenImmersion f] (n : ℕ) :
     (I ^ n).comap f = I.comap f ^ n := by
   induction n with
@@ -153,16 +147,6 @@ theorem ofIdealTop_prod {ι : Type*} (s : Finset ι) (F : ι → Ideal Γ(X, ⊤
   induction s using Finset.induction_on with
   | empty => rw [Finset.prod_empty, Finset.prod_empty, Ideal.one_eq_top, one_eq_top, ofIdealTop_top']
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, ofIdealTop_mul, ih]
-
-theorem ofIdealTop_ideal_top [IsAffine X] (I : X.IdealSheafData) :
-    ofIdealTop (I.ideal ⟨⊤, isAffineOpen_top X⟩) = I := by
-  apply ext_of_isAffine
-  rw [ofIdealTop_ideal]
-
-  have : (X.presheaf.map (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)).op) = 𝟙 _ := by
-    rw [show homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤) = 𝟙 _ from rfl, op_id, X.presheaf.map_id]
-  rw [this]
-  simp only [CommRingCat.hom_id, Ideal.map_id]
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 

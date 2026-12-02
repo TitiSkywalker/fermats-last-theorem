@@ -82,13 +82,6 @@ theorem row1_sq (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) :
   rw [inv_eM x y₁ y₂ θ hy₁ hy₂, gM_one_zero, gM_one_one]
   linear_combination y₂ ^ 2 * h
 
-theorem row1_pair (hy₁ : y₁ ≠ 0) (hy₂ : y₂ ≠ 0) :
-    (eM x y₁ y₂ θ)⁻¹ 1 0 * eM x y₁ y₂ θ 1 0 - (eM x y₁ y₂ θ)⁻¹ 1 1 * eM x y₁ y₂ θ 0 0 = -(y₂ / y₁) := by
-  have h := Real.sin_sq_add_cos_sq θ
-  rw [inv_eM x y₁ y₂ θ hy₁ hy₂, gM_one_zero, gM_one_one, eM10, eM00]
-  field_simp
-  linear_combination (-1 : ℝ) * h
-
 end
 
 noncomputable def rotM (θ : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ]

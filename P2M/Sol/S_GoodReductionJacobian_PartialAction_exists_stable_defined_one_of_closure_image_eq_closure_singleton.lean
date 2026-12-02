@@ -157,10 +157,6 @@ theorem act_apply {γ : SchemeHomOver t f} {x : SchemeHomOver t p} (hd : a.Defin
   apply a.dom.ι.injective
   rw [hdz, ← Scheme.Hom.comp_apply, liftDom_ι]
 
-theorem mem_dom_of_defined {γ : SchemeHomOver t f} {x : SchemeHomOver t p} (hd : a.Defined γ x)
-    (z : T) : pair γ x z ∈ a.dom :=
-  hd ⟨z, rfl⟩
-
 end API
 
 section Incidence

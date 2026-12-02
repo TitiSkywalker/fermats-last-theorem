@@ -104,11 +104,6 @@ theorem sigK_eq_refl_of_mem_inertia {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] Algeb
     simpa [ValuationSubring.inertiaSubgroup] using hd
   exact this
 
-theorem mem_decomposition_of_mem_inertia {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
-    (hσ : σ ∈ A.inertiaSubgroupIn ℚ) : σ ∈ A.decompositionSubgroup ℚ := by
-  obtain ⟨d, hd, rfl⟩ := Subgroup.mem_map.mp hσ
-  exact d.2
-
 def twChar (σ : ↥(A.decompositionSubgroup ℚ)) {t m : ℕ} (χ : muCoord ↥A t m →ₐ[↥A] AlgebraicClosure ℚ) :
     muCoord ↥A t m →ₐ[↥A] AlgebraicClosure ℚ where
   toRingHom := ((σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) : AlgebraicClosure ℚ →+* AlgebraicClosure ℚ).comp
@@ -249,9 +244,6 @@ theorem dMu_comp_muStr (M : (Fin t → ℤ) →+ (Fin t → ℤ)) (m : ℕ) : dM
 abbrev dAlg (M : (Fin t → ℤ) →+ (Fin t → ℤ)) (m : ℕ) : muCoord S t m →ₐ[S] muCoord S t m :=
   AddMonoidAlgebra.mapDomainAlgHom S S (latRed M m)
 
-theorem dAlg_toRingHom (M : (Fin t → ℤ) →+ (Fin t → ℤ)) (m : ℕ) :
-    (dAlg S M m).toRingHom = AddMonoidAlgebra.mapDomainRingHom S (latRed M m) := rfl
-
 theorem comp_dAlg_mul (S' : Type u) [CommRing S'] [Algebra S S'] (M : (Fin t → ℤ) →+ (Fin t → ℤ)) (m : ℕ)
     (χ χ' : WithConv (muCoord S t m →ₐ[S] S')) :
     WithConv.toConv ((χ * χ').ofConv.comp (dAlg S M m)) =
@@ -323,13 +315,6 @@ theorem toFibrePt_ofFibrePt {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme
   apply pullback.hom_ext
   · rw [pullback.lift_fst]
   · rw [pullback.lift_snd]; exact y.2.symm
-
-theorem ofFibrePt_toFibrePt {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
-    {ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} {f : X ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver ι f) : ofFibrePt (toFibrePt x) = x := by
-  apply Subtype.ext
-  show pullback.lift x.1 (𝟙 _) _ ≫ pullback.fst f ι = x.1
-  rw [pullback.lift_fst]
 
 theorem ofFibrePt_coe {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
     {ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} {f : X ⟶ Spec (CommRingCat.of R)}

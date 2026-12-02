@@ -145,9 +145,6 @@ noncomputable def evalFam (η : MvFormalGroup.Hom F G) :
     ∀ (C : Type u) [CommRing C] [Algebra L C], Ideal C → (Fin d → C) → (Fin h → C) :=
   fun _ _ _ J x i => MvFormalGroup.adicEval J x (η.toPowerSeries i)
 
-theorem evalFam_apply (η : MvFormalGroup.Hom F G) (C : Type u) [CommRing C] [Algebra L C] (J : Ideal C)
-    (x : Fin d → C) (i : Fin h) : evalFam η C J x i = MvFormalGroup.adicEval J x (η.toPowerSeries i) := rfl
-
 theorem evalFam_mem (η : MvFormalGroup.Hom F G) :
     ∀ (C : Type u) [CommRing C] [Algebra L C] (J : Ideal C), IsNilpotent J →
       ∀ x : Fin d → C, (∀ j, x j ∈ J) → ∀ i, evalFam η C J x i ∈ J :=

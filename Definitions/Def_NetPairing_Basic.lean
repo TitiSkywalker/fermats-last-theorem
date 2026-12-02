@@ -38,14 +38,6 @@ variable [DecidableEq F]
 
 variable (P Q : W.Point)
 
-noncomputable def netW21 : F := P.xOrZero - (P + Q).xOrZero
-
-noncomputable def netW12 : F := Q.xOrZero - (P + Q).xOrZero
-
-noncomputable def netW1m1 : F := Q.xOrZero - P.xOrZero
-
-noncomputable def netW2m1 : F := (Q.xOrZero - P.xOrZero) ^ 2 * ((P - Q).xOrZero - P.xOrZero)
-
 variable {P Q}
 
 noncomputable def netCol (A B : W.Point) : ℕ → F
@@ -78,22 +70,5 @@ noncomputable def netPairing (p : ℕ) (P Q : W.Point) : F :=
   by_cases hP : P = 0
   · rw [if_neg]; simp [hP]
   · rw [if_neg]; rintro ⟨_, h⟩; exact h 0 (by rw [zero_zsmul])
-
-variable (W) in
-
-def NetShearLaw (p : ℕ) : Prop :=
-  ∀ ⦃P Q : W.Point⦄, p • P = 0 → p • Q = 0 → P ≠ 0 → (∀ k : ℤ, Q ≠ k • P) →
-    netPairing p P (Q + P) = netPairing p P Q
-
-variable (W) in
-
-def NetScaleLaw (p : ℕ) : Prop :=
-  ∀ ⦃P Q : W.Point⦄, p • P = 0 → p • Q = 0 → P ≠ 0 → (∀ k : ℤ, Q ≠ k • P) →
-    ∀ a : ℕ, netPairing p P (a • Q) = netPairing p P Q ^ a
-
-variable (W) in
-
-def NetPairingNondegenerate (p : ℕ) : Prop :=
-  ∃ P Q : W.Point, p • P = 0 ∧ p • Q = 0 ∧ netPairing p P Q ≠ 1
 
 end WeierstrassCurve.Affine.Point

@@ -20,10 +20,6 @@ theorem eq_top_or_eq_top_of_sup_eq_top {I J : Ideal R} (h : I ⊔ J = ⊤) : I =
   rw [h, top_le_iff] at hle
   exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top hle
 
-theorem coe_mem_smul_of_mem_smul_top (I : Ideal R) (E : Submodule R V) (x : ↥E)
-    (hx : x ∈ I • (⊤ : Submodule R ↥E)) : (x : V) ∈ I • E :=
-  (Submodule.mem_smul_top_iff I E x).mp hx
-
 theorem core (X Y : Submodule R V) (hXY : IsCompl X Y) (φ : ↥X ≃ₗ[R] R)
     (hY : ∀ W₁ W₂ : Submodule R ↥Y, IsCompl W₁ W₂ → W₁ = ⊥ ∨ W₂ = ⊥)
     (E F : Submodule R V) (hEF : IsCompl E F)

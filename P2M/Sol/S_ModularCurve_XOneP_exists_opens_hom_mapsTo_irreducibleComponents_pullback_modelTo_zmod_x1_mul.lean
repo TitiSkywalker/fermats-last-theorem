@@ -92,14 +92,6 @@ theorem exists_eq_closure_image_of_ncard_le {f : Y → X} (hf : Topology.IsOpenE
   obtain ⟨W, hW, rfl⟩ := this
   exact ⟨W, hW, rfl⟩
 
-theorem inter_range_nonempty_of_ncard_le {f : Y → X} (hf : Topology.IsOpenEmbedding f)
-    (hXfin : (irreducibleComponents X).Finite)
-    (hle : (irreducibleComponents X).ncard ≤ (irreducibleComponents Y).ncard)
-    {Z : Set X} (hZ : Z ∈ irreducibleComponents X) : (Z ∩ Set.range f).Nonempty := by
-  obtain ⟨W, hW, rfl⟩ := exists_eq_closure_image_of_ncard_le hf hXfin hle hZ
-  obtain ⟨y, hy⟩ := hW.1.1
-  exact ⟨f y, subset_closure ⟨y, hy, rfl⟩, y, rfl⟩
-
 theorem specializes_of_mem_closure_image_closure {f : Y → X} (hf : Continuous f) (ξ : Y) {x : X}
     (hx : x ∈ closure (f '' closure {ξ})) : f ξ ⤳ x := by
   rw [specializes_iff_mem_closure]

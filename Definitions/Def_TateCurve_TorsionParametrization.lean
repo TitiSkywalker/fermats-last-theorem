@@ -1007,12 +1007,6 @@ noncomputable def tateTorsionEquiv (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p
       show tateTorsionPoint q ζ t hq0 hq hp hζ ht i j = R
       rw [tateTorsionPoint_spec hq0 hq hp hζ ht hi hj hij, hRe]
 
-theorem natCard_n_torsionGen_curve (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime)
-    (hp5 : 5 ≤ p) (hζ : IsPrimitiveRoot ζ p) (ht : t ^ p = q) :
-    Nat.card ((curve q).n_torsionGen p) = p ^ 2 := by
-  rw [← Nat.card_congr (tateTorsionEquiv q ζ t hq0 hq hp hp5 hζ ht),
-    Nat.card_eq_fintype_card, Fintype.card_prod, Fintype.card_fin, sq]
-
 end Parametrization
 
 section GroupStructure
@@ -1038,14 +1032,6 @@ theorem tateTorsionPoint_fst_eq_nsmul (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp 
       = i • Point.some (pointX q ζ) (pointY q ζ) hζns :=
   zeta_pow_point_eq_nsmul (muTranslation_unconditional hq0 hq hp5 hp hζ) hq0 hq hp hζ ht
     hζns i hi1 hip h₁
-
-theorem tateTorsionPoint_inv (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    {u : K} (hu0 : u ≠ 0) (hu : OffLattice q u)
-    (h₁ : (curve q).toAffine.Nonsingular (pointX q u⁻¹) (pointY q u⁻¹))
-    (h₂ : (curve q).toAffine.Nonsingular (pointX q u) (pointY q u)) :
-    (Point.some (pointX q u⁻¹) (pointY q u⁻¹) h₁ : (curve q).toAffine.Point)
-      = -Point.some (pointX q u) (pointY q u) h₂ :=
-  point_inv_eq_neg hq0 hq hu0 hu h₁ h₂
 
 end GroupStructure
 
@@ -1074,14 +1060,6 @@ theorem map_pointY_tateParam (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime
   rw [map_pointY σ hσ hσq hq0 hq
     (tateParam_ne_zero (zeta_ne_zero hp hζ) (troot_ne_zero hq0 hp ht)),
     map_tateParam σ hσζ hσt]
-
-theorem map_pointX_tateParam_toric (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp : p.Prime)
-    (hζ : IsPrimitiveRoot ζ p) (ht : t ^ p = q)
-    (σ : K →+* K) (hσ : Isometry ⇑σ) (hσq : σ q = q) {e c : ℕ}
-    (hσζ : σ ζ = ζ ^ e) (hσt : σ t = ζ ^ c * t) (i : ℕ) :
-    σ (pointX q (ζ ^ i * t ^ 0)) = pointX q (ζ ^ (e * i) * t ^ 0) := by
-  have h := map_pointX_tateParam hq0 hq hp hζ ht σ hσ hσq hσζ hσt i 0
-  simpa using h
 
 end GaloisAction
 

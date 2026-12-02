@@ -24,9 +24,6 @@ lemma KT.mul_right {a : A} (c : A) (h : KT a M) : KT (a * c) M := fun I k hk => 
   obtain ⟨n, hn⟩ := h I k hk
   exact ⟨n, by rw [mul_pow, mul_comm, mul_smul, hn, smul_zero]⟩
 
-lemma KT.mul_left {a : A} (c : A) (h : KT a M) : KT (c * a) M := by
-  rw [mul_comm]; exact h.mul_right c
-
 lemma KT.of_pow {a : A} {m : ℕ} (h : KT (a ^ m) M) : KT a M := fun I k hk => by
   obtain ⟨n, hn⟩ := h I k hk
   exact ⟨m * n, by rw [pow_mul, hn]⟩

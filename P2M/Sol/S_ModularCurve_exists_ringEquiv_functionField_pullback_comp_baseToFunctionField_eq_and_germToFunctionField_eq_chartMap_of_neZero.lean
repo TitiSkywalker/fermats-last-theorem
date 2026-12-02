@@ -136,8 +136,6 @@ include hιR in
 def iotaAlg : A0 →ₐ[↥(GaloisRep.ratLocalizedAt p)] ↥(modularFunctionFieldBar N) :=
   { ι with commutes' := fun r => RingHom.congr_fun hιR r }
 
-theorem iotaAlg_apply (a : A0) : iotaAlg N p ι hιR a = ι a := rfl
-
 def psi : (AlgebraicClosure ℚ) ⊗[↥(GaloisRep.ratLocalizedAt p)] A0 →ₐ[(AlgebraicClosure ℚ)] ↥(modularFunctionFieldBar N) :=
   Algebra.TensorProduct.lift (Algebra.ofId (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N)) (iotaAlg N p ι hιR) (fun _ _ => Commute.all _ _)
 

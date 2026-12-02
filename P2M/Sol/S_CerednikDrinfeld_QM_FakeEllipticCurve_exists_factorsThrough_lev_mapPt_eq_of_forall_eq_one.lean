@@ -21,20 +21,6 @@ section Pow
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
   {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
 
-theorem nsmulPt_eq_pow (n : ℕ) (P : SchemeHomOver t f) :
-    letI := L.pointGroup t
-    nsmulPt L t n P = P ^ n := by
-  letI := L.pointGroup t
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-    show L.mul t (nsmulPt L t n P) P = P ^ (n + 1)
-    rw [ih, pow_succ]; rfl
-
-theorem nsmulPt_one' (n : ℕ) : nsmulPt L t n (L.one t) = L.one t := by
-  letI := L.pointGroup t
-  rw [nsmulPt_eq_pow]; exact one_pow n
-
 end Pow
 
 end LevelOnto

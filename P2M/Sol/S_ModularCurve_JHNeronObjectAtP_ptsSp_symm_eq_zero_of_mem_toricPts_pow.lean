@@ -78,11 +78,6 @@ theorem subtype_comp_liftA (hm : 0 < m) (χ : AddMonoidAlgebra A (G t m) →ₐ[
     A.subtype.comp (liftA A t m hm χ).toRingHom = χ.toRingHom :=
   algebraMap_comp_liftA A t m hm χ
 
-theorem coe_liftA_apply (hm : 0 < m) (χ : AddMonoidAlgebra A (G t m) →ₐ[A] AlgebraicClosure ℚ) (x : AddMonoidAlgebra A (G t m)) :
-    ((liftA A t m hm χ x : A) : AlgebraicClosure ℚ) = χ x := by
-  have := congrArg (fun f : AddMonoidAlgebra A (G t m) →ₐ[A] AlgebraicClosure ℚ => f x) (ofId_comp_liftA A t m hm χ)
-  exact this
-
 noncomputable def triv : AddMonoidAlgebra A (G t m) →ₐ[A] A :=
   AddMonoidAlgebra.lift A A (G t m) 1
 

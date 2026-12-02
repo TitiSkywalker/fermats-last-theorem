@@ -250,14 +250,10 @@ scoped instance towerKFKF' : IsScalarTower K (FK F F' K₁) F' :=
     show algebraMap K F' k = algebraMap F F' (algebraMap K F k)
     exact IsScalarTower.algebraMap_apply K F F' k
 
-theorem algebraMap_FK_apply (k : K₁) : ((algebraMap K₁ (FK F F' K₁) k : FK F F' K₁) : F') = algebraMap K' F' (k : K') := rfl
-
 scoped instance towerKK1FK : IsScalarTower K K₁ (FK F F' K₁) :=
   IsScalarTower.of_algebraMap_eq fun k => Subtype.ext (by
     show algebraMap K F' k = algebraMap K' F' (algebraMap K K' k)
     exact IsScalarTower.algebraMap_apply K K' F' k)
-
-theorem algebraMap_K1_F' (k : K₁) : algebraMap K₁ F' k = algebraMap K' F' (k : K') := rfl
 
 scoped instance towerK1FKF' : IsScalarTower K₁ (FK F F' K₁) F' :=
   IsScalarTower.of_algebraMap_eq fun k => (rfl : algebraMap K₁ F' k = ((algebraMap K₁ (FK F F' K₁) k : FK F F' K₁) : F'))

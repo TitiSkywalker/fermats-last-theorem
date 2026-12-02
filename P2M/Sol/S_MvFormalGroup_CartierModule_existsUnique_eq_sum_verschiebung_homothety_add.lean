@@ -55,11 +55,6 @@ theorem tangent_sum_homothety (f : Fin d → CartierModule p Φ) (c : Fin d → 
   rw [tangent_homothety, Pi.smul_apply, smul_eq_mul]
   rfl
 
-theorem tangent_verschiebung_iterate (n : ℕ) (h : CartierModule p Φ) :
-    tangent ((⇑(verschiebung (p := p) (Φ := Φ)))^[n + 1] h) = 0 := by
-  rw [Function.iterate_succ_apply']
-  exact tangent_verschiebung _
-
 theorem tangent_expansion_succ (f : Fin d → CartierModule p Φ) (N : ℕ)
     (c : Fin (N + 1) → Fin d → R) (h : CartierModule p Φ) :
     tangent (expansion f (N + 1) c h) = Matrix.vecMul (c 0) (tanMat f) := by

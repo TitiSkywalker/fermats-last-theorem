@@ -58,49 +58,6 @@ theorem app_X_left {τ : Type} (a : Fin n → MvPowerSeries τ R)
   simp only [app_apply]
   rw [subst_X (hasSubst_of_constantCoeff_zero ha)]
 
-theorem app_X_right (T : Fin n → MvPowerSeries (Fin n) R) :
-    app T (fun i => (X i : MvPowerSeries (Fin n) R)) = T := by
-  funext j
-  simp only [app_apply]
-  rw [subst_self]
-  rfl
-
-theorem map_app {τ : Type} (f : R →+* S) {T : Fin n → MvPowerSeries (Fin n) R}
-    {a : Fin n → MvPowerSeries τ R} (ha : ∀ j, (a j).constantCoeff = 0) (j : Fin n) :
-    MvPowerSeries.map f (app T a j) =
-      app (fun i => MvPowerSeries.map f (T i)) (fun i => MvPowerSeries.map f (a i)) j := by
-  simp only [app_apply]
-  rw [map_subst (hasSubst_of_constantCoeff_zero ha)]
-
-theorem map_Xl (f : R →+* S) (l : Fin n) : MvPowerSeries.map f (Xl n R l) = Xl n S l := by
-  simp [Xl]
-
-theorem map_Xr (f : R →+* S) (l : Fin n) : MvPowerSeries.map f (Xr n R l) = Xr n S l := by
-  simp [Xr]
-
-theorem map_elim_app_Xl_Xr (f : R →+* S) (T : Fin n → MvPowerSeries (Fin n) R)
-    (s : Fin n ⊕ Fin n) :
-    MvPowerSeries.map f (Sum.elim (app T (Xl n R)) (app T (Xr n R)) s) =
-      Sum.elim (app (fun i => MvPowerSeries.map f (T i)) (Xl n S))
-        (app (fun i => MvPowerSeries.map f (T i)) (Xr n S)) s := by
-  rcases s with j | j
-  · simp only [Sum.elim_inl]
-    rw [map_app f (constantCoeff_Xl (R := R))]
-    congr 1
-    funext l
-    exact map_Xl f l
-  · simp only [Sum.elim_inr]
-    rw [map_app f (constantCoeff_Xr (R := R))]
-    congr 1
-    funext l
-    exact map_Xr f l
-
-theorem map_subst_of_constantCoeff {σ τ : Type} [Finite σ] (f : R →+* S)
-    {a : σ → MvPowerSeries τ R} (ha : ∀ s, (a s).constantCoeff = 0) (g : MvPowerSeries σ R) :
-    MvPowerSeries.map f (subst a g) =
-      subst (fun s => MvPowerSeries.map f (a s)) (MvPowerSeries.map f g) :=
-  map_subst (hasSubst_of_constantCoeff_zero ha) g
-
 end Generic
 
 section LawApp
@@ -174,28 +131,6 @@ theorem subst_elim_lawApp_app {τ : Type} {L : Fin n → MvPowerSeries (Fin n �
   rcases s with j | j
   · exact subst_elim_app_Xl hT ha hb j
   · exact subst_elim_app_Xr hT ha hb j
-
-theorem subst_elim_lawApp {τ τ' : Type} {L : Fin n → MvPowerSeries (Fin n ⊕ Fin n) R}
-    {a₀ b₀ : Fin n → MvPowerSeries τ R} (ha₀ : ∀ j, (a₀ j).constantCoeff = 0)
-    (hb₀ : ∀ j, (b₀ j).constantCoeff = 0) {c : τ → MvPowerSeries τ' R} (hc : HasSubst c)
-    (k : Fin n) :
-    subst c (lawApp L a₀ b₀ k) = lawApp L (fun j => subst c (a₀ j)) (fun j => subst c (b₀ j)) k := by
-  rw [lawApp_apply, lawApp_apply,
-    subst_comp_subst_apply (MvFormalGroup.hasSubst_elim ha₀ hb₀) hc]
-  congr 1
-  funext s
-  rcases s with j | j <;> rfl
-
-theorem map_lawApp {τ : Type} (f : R →+* S) (L : Fin n → MvPowerSeries (Fin n ⊕ Fin n) R)
-    {a b : Fin n → MvPowerSeries τ R} (ha : ∀ j, (a j).constantCoeff = 0)
-    (hb : ∀ j, (b j).constantCoeff = 0) (k : Fin n) :
-    MvPowerSeries.map f (lawApp L a b k) =
-      lawApp (fun i => MvPowerSeries.map f (L i)) (fun j => MvPowerSeries.map f (a j))
-        (fun j => MvPowerSeries.map f (b j)) k := by
-  rw [lawApp_apply, lawApp_apply, map_subst (MvFormalGroup.hasSubst_elim ha hb)]
-  congr 1
-  funext s
-  rcases s with j | j <;> rfl
 
 theorem coeff_single_lawApp {τ : Type} (F : MvFormalGroup n R)
     {a b : Fin n → MvPowerSeries τ R} (ha : ∀ j, (a j).constantCoeff = 0)
@@ -373,11 +308,6 @@ def transport (F : MvFormalGroup n R) (Φ Ψ : Fin n → MvPowerSeries (Fin n) R
       exact MvFormalGroup.subst_elim_assoc F (constantCoeff_app hΦ0 ha) (constantCoeff_app hΦ0 hb)
         (constantCoeff_app hΦ0 hc) k
     rw [hmid]
-
-theorem transport_toPowerSeries (F : MvFormalGroup n R) (Φ Ψ : Fin n → MvPowerSeries (Fin n) R)
-    (hΦ0 : ∀ i, (Φ i).constantCoeff = 0) (hΨ0 : ∀ i, (Ψ i).constantCoeff = 0)
-    (hΨΦ : ∀ i, subst Φ (Ψ i) = X i) (hΦΨ : ∀ i, subst Ψ (Φ i) = X i) :
-    (transport F Φ Ψ hΦ0 hΨ0 hΨΦ hΦΨ).toPowerSeries = transportT F.toPowerSeries Φ Ψ := rfl
 
 def transportHom (F : MvFormalGroup n R) (Φ Ψ : Fin n → MvPowerSeries (Fin n) R)
     (hΦ0 : ∀ i, (Φ i).constantCoeff = 0) (hΨ0 : ∀ i, (Ψ i).constantCoeff = 0)

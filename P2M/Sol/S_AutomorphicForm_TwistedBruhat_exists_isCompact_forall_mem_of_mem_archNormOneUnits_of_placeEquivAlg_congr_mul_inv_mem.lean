@@ -138,12 +138,6 @@ theorem T_one (a : (w : v.Extension L) → w.1.Completion) : T K L v 1 a = a := 
   rw [this]
   exact (placeEquivAlg (K := K) (L := L) v).apply_symm_apply a
 
-theorem T_pow (σ : L ≃ₐ[K] L) (n : ℕ) (a : (w : v.Extension L) → w.1.Completion) :
-    T K L v (σ ^ n) a = (T K L v σ)^[n] a := by
-  induction n with
-  | zero => rw [pow_zero, T_one, Function.iterate_zero, id]
-  | succ n ih => rw [pow_succ', T_mul, ih, Function.iterate_succ_apply']
-
 noncomputable scoped instance instNontriviallyNormedFieldCompletion : NontriviallyNormedField v.Completion where
   __ := (inferInstance : NormedField v.Completion)
   non_trivial := by
@@ -163,10 +157,6 @@ noncomputable def Tu (τ : L ≃ₐ[K] L) :
     ((w : v.Extension L) → w.1.Completion)ˣ →* ((w : v.Extension L) → w.1.Completion)ˣ :=
   Units.map ((T K L v τ : ((w : v.Extension L) → w.1.Completion) ≃ₐ[v.Completion] _) :
     ((w : v.Extension L) → w.1.Completion) →* ((w : v.Extension L) → w.1.Completion))
-
-theorem coe_Tu (τ : L ≃ₐ[K] L) (u : ((w : v.Extension L) → w.1.Completion)ˣ) :
-    ((Tu K L v τ u : ((w : v.Extension L) → w.1.Completion)ˣ) : (w : v.Extension L) → w.1.Completion) =
-      T K L v τ (u : (w : v.Extension L) → w.1.Completion) := rfl
 
 theorem continuous_Tu (τ : L ≃ₐ[K] L) : Continuous (Tu K L v τ) :=
   Continuous.units_map _ (continuous_T K L v τ)

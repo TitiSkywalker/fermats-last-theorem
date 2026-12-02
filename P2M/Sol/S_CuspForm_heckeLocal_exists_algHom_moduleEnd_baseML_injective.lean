@@ -238,8 +238,6 @@ def fL : 𝕍 →ₗ[(𝔇).FreeAlg] ℙ where
     rw [RingHom.id_apply, freeAlg_smul_P, Submodule.coe_smul, toCorner_apply, toCorner_apply,
       smul_eq_φ_smul, smul_smul, smul_smul, mul_comm]
 
-theorem fL_apply (v : 𝕍) : fL N S r 𝒪 θ hc₀ Sp i₀ v = toCorner (M := 𝕍) (Sp.e i₀) v := rfl
-
 include hπk in
 
 theorem isLocalizedModule_fL : IsLocalizedModule (𝔇).mTheta.primeCompl (fL N S r 𝒪 θ hc₀ Sp i₀) := by

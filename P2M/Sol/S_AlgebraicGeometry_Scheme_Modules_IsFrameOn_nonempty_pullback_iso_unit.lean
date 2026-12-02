@@ -57,11 +57,6 @@ def restrictFunctor'IsoPullback : restrictFunctor' W ≅ Modules.pullback W.ι :
 lemma image_le (W' : (W : Scheme.{u}).Opens) : W.ι ''ᵁ W' ≤ W :=
   (W.ι.image_le_opensRange W').trans_eq W.opensRange_ι
 
-variable {W} in
-lemma image_preimage_of_le {W₂ : X.Opens} (h : W₂ ≤ W) : W.ι ''ᵁ (W.ι ⁻¹ᵁ W₂) = W₂ := by
-  rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι]
-  exact inf_eq_right.mpr h
-
 abbrev secX (W' : (W : Scheme.{u}).Opens) (a : Γ(W, W')) : Γ(X, W.ι ''ᵁ W') := a
 
 end restrict
@@ -90,10 +85,6 @@ def smulSectionHom : SheafOfModules.unit ((W : X.Opens) : Scheme.{u}).ringCatShe
        change _ = (N.presheaf.map _ ≫ N.presheaf.map _) τ
        rw [← N.presheaf.map_comp]
        rfl }⟩
-
-lemma smulSectionHom_app_apply (W' : (((W : X.Opens) : Scheme.{u}).Opens)ᵒᵖ) (a : Γ(W, W'.unop)) :
-    (smulSectionHom N W τ).val.app W' a =
-      secX W W'.unop a • N.presheaf.map (homOfLE (image_le W W'.unop)).op τ := rfl
 
 variable {N W τ}
 

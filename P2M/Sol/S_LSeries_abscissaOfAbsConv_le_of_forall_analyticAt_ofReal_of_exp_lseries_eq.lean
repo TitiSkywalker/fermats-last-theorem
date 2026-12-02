@@ -42,11 +42,6 @@ theorem rterm_nonneg {d : ℕ → ℝ} (hd : ∀ n, 0 ≤ d n) (σ : ℝ) (n : �
 theorem lseries_im_eq_zero (d : ℕ → ℝ) (σ : ℝ) : (LSeries (fun n => (d n : ℂ)) (σ : ℂ)).im = 0 := by
   rw [lseries_eq_ofReal_tsum, ofReal_im]
 
-theorem lseries_re_nonneg {d : ℕ → ℝ} (hd : ∀ n, 0 ≤ d n) (σ : ℝ) :
-    0 ≤ (LSeries (fun n => (d n : ℂ)) (σ : ℂ)).re := by
-  rw [lseries_eq_ofReal_tsum, ofReal_re]
-  exact tsum_nonneg (rterm_nonneg hd σ)
-
 theorem ray (Λ L : ℂ → ℂ) (y σ₁ : ℝ)
     (hΛ : ∀ σ : ℝ, y < σ → AnalyticAt ℂ Λ (σ : ℂ)) (hL : ∀ s : ℂ, y < s.re → AnalyticAt ℂ L s)
     (heq : ∀ s : ℂ, σ₁ < s.re → Complex.exp (L s) = Λ s) :

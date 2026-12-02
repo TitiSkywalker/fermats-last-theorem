@@ -31,10 +31,6 @@ theorem hasDerivAt_const_mul_ofReal (μ : ℂ) (s : ℝ) :
     HasDerivAt (fun t : ℝ => μ * (t : ℂ)) μ s := by
   simpa using (Complex.ofRealCLM.hasDerivAt (x := s)).const_mul μ
 
-theorem hasDerivAt_cexp_const_mul_ofReal (μ : ℂ) (s : ℝ) :
-    HasDerivAt (fun t : ℝ => exp (μ * (t : ℂ))) (exp (μ * (s : ℂ)) * μ) s :=
-  (hasDerivAt_const_mul_ofReal μ s).cexp
-
 theorem hasDerivAt_cexp_neg_const_mul_ofReal (μ : ℂ) (s : ℝ) :
     HasDerivAt (fun t : ℝ => exp (-(μ * (t : ℂ)))) (exp (-(μ * (s : ℂ))) * (-μ)) s :=
   (hasDerivAt_const_mul_ofReal μ s).neg.cexp
@@ -62,12 +58,6 @@ theorem scalar_ode_forced (μ c : ℂ) (u : ℝ → ℂ)
     _ = exp (μ * (s : ℂ)) * (exp (-(μ * (s : ℂ))) * u s) := by ring
     _ = exp (μ * (s : ℂ)) * (u 0 + c * (s : ℂ)) := by rw [e1]
 
-theorem mem_of_tendsto_pointwise {G : Type*} (Y : Submodule ℂ (G → ℂ)) [FiniteDimensional ℂ Y]
-    {ι : Type*} {l : Filter ι} [l.NeBot] {f : ι → G → ℂ} {g₀ : G → ℂ}
-    (hf : ∀ᶠ i in l, f i ∈ Y) (hlim : ∀ g : G, Tendsto (fun i => f i g) l (𝓝 (g₀ g))) : g₀ ∈ Y := by
-  have hc : IsClosed ((Y : Set (G → ℂ))) := Y.closed_of_finiteDimensional
-  exact hc.mem_of_tendsto (tendsto_pi_nhds.2 hlim) hf
-
 section Engine
 
 variable {G : Type*} (Y : Submodule ℂ (G → ℂ)) (D : (G → ℂ) → (G → ℂ))
@@ -86,12 +76,6 @@ def restr : Module.End ℂ Y where
     show D (c • (y : G → ℂ)) = c • D y
     exact hsmul c _ y.2
 
-theorem restr_apply_coe (y : Y) : ((restr Y D hD hadd hsmul y : Y) : G → ℂ) = D y := rfl
-
-theorem restr_sub_apply_coe (μ : ℂ) (y : Y) :
-    (((restr Y D hD hadd hsmul - μ • (1 : Module.End ℂ Y)) y : Y) : G → ℂ) = D y - μ • (y : G → ℂ) := by
-  simp [LinearMap.sub_apply, LinearMap.smul_apply, restr_apply_coe]
-
 variable (T : ℝ → G → G)
   (hder : ∀ y ∈ Y, ∀ (g : G) (s : ℝ), HasDerivAt (fun t : ℝ => y (T t g)) (D y (T s g)) s)
   (hT0 : ∀ g : G, T 0 g = g) (hT2π : ∀ g : G, T (2 * Real.pi) g = g)
@@ -105,132 +89,7 @@ theorem eigen_flow {μ : ℂ} {y : G → ℂ} (hy : y ∈ Y) (hμ : D y = μ •
     simpa using this) s
   simpa [hT0] using h
 
-include hder hT0 in
-theorem gen_flow {μ : ℂ} {y₁ y₂ : G → ℂ} (hy₁ : y₁ ∈ Y) (hy₂ : y₂ ∈ Y) (h₁ : D y₁ = μ • y₁)
-    (h₂ : D y₂ = μ • y₂ + y₁) (g : G) (s : ℝ) :
-    y₂ (T s g) = exp (μ * (s : ℂ)) * (y₂ g + y₁ g * (s : ℂ)) := by
-  have h := scalar_ode_forced μ (y₁ g) (fun t => y₂ (T t g)) (fun t => by
-    have hd := hder y₂ hy₂ g t
-    rw [h₂] at hd
-    have e := eigen_flow Y D T hder hT0 hy₁ h₁ g t
-    convert hd using 1
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, e]
-    ring) s
-  simpa [hT0] using h
-
-include hder hT0 hT2π in
-theorem exp_two_pi_eq_one {μ : ℂ} {y : G → ℂ} (hy : y ∈ Y) (hμ : D y = μ • y) (hy0 : y ≠ 0) :
-    exp (μ * ((2 * Real.pi : ℝ) : ℂ)) = 1 := by
-  obtain ⟨g, hg⟩ := Function.ne_iff.1 hy0
-  have h := eigen_flow Y D T hder hT0 hy hμ g (2 * Real.pi)
-  rw [hT2π] at h
-  have : (exp (μ * ((2 * Real.pi : ℝ) : ℂ)) - 1) * y g = 0 := by linear_combination -h
-  rcases mul_eq_zero.1 this with h1 | h1
-  · exact sub_eq_zero.1 h1
-  · exact absurd h1 hg
-
-include hder hT0 hT2π in
-theorem eigenvalue_eq_I_mul {μ : ℂ} {y : G → ℂ} (hy : y ∈ Y) (hμ : D y = μ • y) (hy0 : y ≠ 0) :
-    ∃ m : ℤ, μ = I * (m : ℂ) := by
-  have h := exp_two_pi_eq_one Y D T hder hT0 hT2π hy hμ hy0
-  obtain ⟨n, hn⟩ := Complex.exp_eq_one_iff.1 h
-  refine ⟨n, ?_⟩
-  have hπ : (Real.pi : ℂ) ≠ 0 := ofReal_ne_zero.2 Real.pi_ne_zero
-  have h2π : (2 * (Real.pi : ℂ)) ≠ 0 := mul_ne_zero two_ne_zero hπ
-  push_cast at hn
-  apply mul_right_cancel₀ h2π
-  rw [hn]; ring
-
-include hder hT0 hT2π in
-
-theorem ker_sq_le (μ : ℂ) (y₂ : Y)
-    (h : ((restr Y D hD hadd hsmul - μ • (1 : Module.End ℂ Y)) ^ 2) y₂ = 0) :
-    (restr Y D hD hadd hsmul - μ • (1 : Module.End ℂ Y)) y₂ = 0 := by
-  set A := restr Y D hD hadd hsmul with hA
-  set y₁ : Y := (A - μ • (1 : Module.End ℂ Y)) y₂ with hy₁
-  have hy₁c : ((y₁ : Y) : G → ℂ) = D y₂ - μ • (y₂ : G → ℂ) := by
-    rw [hy₁, hA]; exact restr_sub_apply_coe Y D hD hadd hsmul μ y₂
-  have hAy₁ : (A - μ • (1 : Module.End ℂ Y)) y₁ = 0 := by
-    rw [hy₁, ← Module.End.mul_apply, ← pow_two]; exact h
-  have f₁ : D (y₁ : G → ℂ) = μ • ((y₁ : Y) : G → ℂ) := by
-    have := congrArg (fun z : Y => (z : G → ℂ)) hAy₁
-    rw [hA, restr_sub_apply_coe] at this
-    simpa [sub_eq_zero] using this
-  have f₂ : D (y₂ : G → ℂ) = μ • ((y₂ : Y) : G → ℂ) + y₁ := by
-    rw [hy₁c]; abel
-  by_cases hz : ((y₁ : Y) : G → ℂ) = 0
-  · exact (Submodule.coe_eq_zero).1 hz
-  exfalso
-  have hexp := exp_two_pi_eq_one Y D T hder hT0 hT2π y₁.2 f₁ hz
-  apply hz
-  funext g
-  have hg := gen_flow Y D T hder hT0 y₁.2 y₂.2 f₁ f₂ g (2 * Real.pi)
-  rw [hT2π, hexp, one_mul] at hg
-  have h2 : (y₁ : G → ℂ) g * ((2 * Real.pi : ℝ) : ℂ) = 0 := by linear_combination -hg
-  have hπ : ((2 * Real.pi : ℝ) : ℂ) ≠ 0 := by
-    exact_mod_cast (mul_ne_zero two_ne_zero Real.pi_ne_zero)
-  simpa [hπ] using h2
-
-include hder hT0 hT2π in
-theorem maxGenEigenspace_le_eigenspace (μ : ℂ) :
-    (restr Y D hD hadd hsmul).maxGenEigenspace μ ≤ (restr Y D hD hadd hsmul).eigenspace μ := by
-  set A := restr Y D hD hadd hsmul with hA
-  have key : ∀ k : ℕ, ∀ y : Y, ((A - μ • (1 : Module.End ℂ Y)) ^ (k + 1)) y = 0 →
-      (A - μ • (1 : Module.End ℂ Y)) y = 0 := by
-    intro k
-    induction k with
-    | zero => intro y hy; simpa using hy
-    | succ k ih =>
-      intro y hy
-      rw [pow_succ, Module.End.mul_apply] at hy
-      have h1 := ih _ hy
-      exact ker_sq_le Y D hD hadd hsmul T hder hT0 hT2π μ y (by rw [pow_two, Module.End.mul_apply]; exact h1)
-  intro y hy
-  rw [Module.End.mem_maxGenEigenspace] at hy
-  obtain ⟨k, hk⟩ := hy
-  rw [Module.End.mem_eigenspace_iff]
-  have h0 : (A - μ • (1 : Module.End ℂ Y)) y = 0 := by
-    cases k with
-    | zero =>
-      simp only [pow_zero, Module.End.one_apply] at hk
-      rw [hk, map_zero]
-    | succ k => exact key k y hk
-  rw [LinearMap.sub_apply, sub_eq_zero] at h0
-  simpa using h0
-
 variable [FiniteDimensional ℂ Y]
-
-include hD hadd hsmul hder hT0 hT2π in
-
-theorem exists_sum_eigen (y : G → ℂ) (hy : y ∈ Y) :
-    ∃ (σ : Finset ℂ) (v : ℂ → G → ℂ), (∀ μ ∈ σ, v μ ∈ Y ∧ D (v μ) = μ • v μ) ∧ y = ∑ μ ∈ σ, v μ := by
-  classical
-  set A := restr Y D hD hadd hsmul with hA
-  have htop : (⟨y, hy⟩ : Y) ∈ ⨆ μ : ℂ, A.eigenspace μ := by
-    have h1 : (⨆ μ : ℂ, A.maxGenEigenspace μ) = ⊤ := Module.End.iSup_maxGenEigenspace_eq_top A
-    have h2 : (⨆ μ : ℂ, A.maxGenEigenspace μ) ≤ ⨆ μ : ℂ, A.eigenspace μ :=
-      iSup_mono fun μ => maxGenEigenspace_le_eigenspace Y D hD hadd hsmul T hder hT0 hT2π μ
-    exact h2 (h1 ▸ Submodule.mem_top)
-  obtain ⟨f, hf, hsum⟩ := (Submodule.mem_iSup_iff_exists_finsupp _ _).1 htop
-  refine ⟨f.support, fun μ => ((f μ : Y) : G → ℂ), fun μ _ => ⟨(f μ).2, ?_⟩, ?_⟩
-  · have h1 := Module.End.mem_eigenspace_iff.1 (hf μ)
-    have h2 := congrArg (fun z : Y => (z : G → ℂ)) h1
-    simpa [hA, restr_apply_coe] using h2
-  · have h2 := congrArg (fun z : Y => (z : G → ℂ)) hsum
-    simp only [Finsupp.sum] at h2
-    rw [← h2]
-    simp
-
-include hD hadd hsmul hder hT0 hT2π in
-
-theorem comp_mem (y : G → ℂ) (hy : y ∈ Y) (s : ℝ) : (fun g => y (T s g)) ∈ Y := by
-  obtain ⟨σ, v, hv, rfl⟩ := exists_sum_eigen Y D hD hadd hsmul T hder hT0 hT2π y hy
-  have : (fun g => (∑ μ ∈ σ, v μ) (T s g)) = ∑ μ ∈ σ, (exp (μ * (s : ℂ))) • v μ := by
-    funext g
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-    exact Finset.sum_congr rfl fun μ hμ => eigen_flow Y D T hder hT0 (hv μ hμ).1 (hv μ hμ).2 g s
-  rw [this]
-  exact Y.sum_mem fun μ hμ => Y.smul_mem _ (hv μ hμ).1
 
 end Engine
 
@@ -238,41 +97,9 @@ section EngineExtras
 
 variable {G : Type*} (Y : Submodule ℂ (G → ℂ)) (D : (G → ℂ) → (G → ℂ))
 
-theorem mem_of_hasDerivAt_zero [FiniteDimensional ℂ Y] (f : ℝ → G → ℂ) (Dy : G → ℂ)
-    (hmem : ∀ t : ℝ, f t ∈ Y) (hder : ∀ g : G, HasDerivAt (fun t : ℝ => f t g) (Dy g) 0) : Dy ∈ Y := by
-  refine mem_of_tendsto_pointwise Y (l := 𝓝[≠] (0 : ℝ)) (f := fun t : ℝ => t⁻¹ • (f t - f 0)) ?_ ?_
-  · exact Eventually.of_forall fun t => Y.smul_of_tower_mem _ (Y.sub_mem (hmem t) (hmem 0))
-  · intro g
-    refine ((hasDerivAt_iff_tendsto_slope).1 (hder g)).congr fun t => ?_
-    simp [slope_def_module]
-
-theorem eigen_sum (hadd : ∀ y₁ ∈ Y, ∀ y₂ ∈ Y, D (y₁ + y₂) = D y₁ + D y₂)
-    (hsmul : ∀ (c : ℂ), ∀ y ∈ Y, D (c • y) = c • D y)
-    {ι : Type*} (μ : ℂ) (s : Finset ι) (v : ι → G → ℂ)
-    (hv : ∀ i ∈ s, v i ∈ Y ∧ D (v i) = μ • v i) :
-    (∑ i ∈ s, v i) ∈ Y ∧ D (∑ i ∈ s, v i) = μ • ∑ i ∈ s, v i := by
-  classical
-  have hD0 : D 0 = 0 := by
-    have h := hsmul 0 0 Y.zero_mem
-    simpa using h
-  revert hv
-  refine Finset.induction_on s (fun _ => ?_) (fun a s ha ih hv => ?_)
-  · simp [hD0]
-  · rw [Finset.sum_insert ha]
-    obtain ⟨hmem, hDs⟩ := ih fun i hi => hv i (Finset.mem_insert_of_mem hi)
-    obtain ⟨hva, hDa⟩ := hv a (Finset.mem_insert_self a s)
-    refine ⟨Y.add_mem hva hmem, ?_⟩
-    rw [hadd _ hva _ hmem, hDa, hDs, smul_add]
-
 variable (T : ℝ → G → G)
   (hder : ∀ y ∈ Y, ∀ (g : G) (s : ℝ), HasDerivAt (fun t : ℝ => y (T t g)) (D y (T s g)) s)
   (hT0 : ∀ g : G, T 0 g = g)
-
-include hder hT0 in
-theorem D_mem [FiniteDimensional ℂ Y] (hmem : ∀ y ∈ Y, ∀ t : ℝ, (fun g => y (T t g)) ∈ Y)
-    (y : G → ℂ) (hy : y ∈ Y) : D y ∈ Y :=
-  mem_of_hasDerivAt_zero Y (fun t g => y (T t g)) (D y) (hmem y hy)
-    (fun g => by have h := hder y hy g 0; rwa [hT0] at h)
 
 end EngineExtras
 
@@ -297,145 +124,6 @@ def rotR (s : ℝ) : Fin 2 → Fin 2 → ℂ :=
 def rotS (s : ℝ) : Fin 2 → Fin 2 → ℂ :=
   !![(Real.cos s : ℂ), (Real.sin s : ℂ) * Complex.I; (Real.sin s : ℂ) * Complex.I, (Real.cos s : ℂ)]
 
-def rotR' (s : ℝ) : Fin 2 → Fin 2 → ℂ :=
-  !![-(Real.sin s : ℂ), -(Real.cos s : ℂ); (Real.cos s : ℂ), -(Real.sin s : ℂ)]
-
-def rotS' (s : ℝ) : Fin 2 → Fin 2 → ℂ :=
-  !![-(Real.sin s : ℂ), (Real.cos s : ℂ) * Complex.I; (Real.cos s : ℂ) * Complex.I, -(Real.sin s : ℂ)]
-
-omit hw in
-theorem cos_sq_add_sin_sq_complex (s : ℝ) : (Real.cos s : ℂ) ^ 2 + (Real.sin s : ℂ) ^ 2 = 1 := by
-  exact_mod_cast Real.cos_sq_add_sin_sq s
-
-omit hw in
-theorem det_rotR (s : ℝ) : (Matrix.of (rotR s)).det = 1 := by
-  show Matrix.det !![(Real.cos s : ℂ), -(Real.sin s : ℂ); (Real.sin s : ℂ), (Real.cos s : ℂ)] = 1
-  rw [Matrix.det_fin_two_of]
-  linear_combination cos_sq_add_sin_sq_complex s
-
-omit hw in
-theorem det_rotS (s : ℝ) : (Matrix.of (rotS s)).det = 1 := by
-  show Matrix.det !![(Real.cos s : ℂ), (Real.sin s : ℂ) * Complex.I; (Real.sin s : ℂ) * Complex.I, (Real.cos s : ℂ)] = 1
-  rw [Matrix.det_fin_two_of]
-  linear_combination cos_sq_add_sin_sq_complex s - (Real.sin s : ℂ) ^ 2 * Complex.I_sq
-
-omit hw in
-theorem det_rotR_ne (s : ℝ) : (Matrix.of (rotR s)).det ≠ 0 := by rw [det_rotR]; exact one_ne_zero
-
-omit hw in
-theorem det_rotS_ne (s : ℝ) : (Matrix.of (rotS s)).det ≠ 0 := by rw [det_rotS]; exact one_ne_zero
-
-omit hw in
-theorem rotR_zero : rotR 0 = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [rotR]
-
-omit hw in
-theorem rotS_zero : rotS 0 = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [rotS]
-
-omit hw in
-theorem rotR_two_pi : rotR (2 * Real.pi) = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [rotR]
-
-omit hw in
-theorem rotS_two_pi : rotS (2 * Real.pi) = (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [rotS]
-
-theorem archComplexLiftAt_one : archComplexLiftAt hw (1 : Matrix (Fin 2) (Fin 2) ℂ) = 1 :=
-  archComplexLiftAt_of_symm_one hw
-
-omit hw in
-theorem hasDerivAt_rotR (s : ℝ) :
-    HasDerivAt (fun t : ℝ => rotR t) (rotR' s) s := by
-  have hc : HasDerivAt (fun t : ℝ => (Real.cos t : ℂ)) (-(Real.sin s : ℂ)) s := by
-    simpa using (Real.hasDerivAt_cos s).ofReal_comp
-  have hs : HasDerivAt (fun t : ℝ => (Real.sin t : ℂ)) (Real.cos s : ℂ) s := (Real.hasDerivAt_sin s).ofReal_comp
-  rw [hasDerivAt_pi]; intro i; rw [hasDerivAt_pi]; intro j
-  fin_cases i <;> fin_cases j <;>
-    simp only [rotR, rotR', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
-    first | exact hc | exact hs | exact hs.neg
-
-omit hw in
-theorem hasDerivAt_rotS (s : ℝ) :
-    HasDerivAt (fun t : ℝ => rotS t) (rotS' s) s := by
-  have hc : HasDerivAt (fun t : ℝ => (Real.cos t : ℂ)) (-(Real.sin s : ℂ)) s := by
-    simpa using (Real.hasDerivAt_cos s).ofReal_comp
-  have hs : HasDerivAt (fun t : ℝ => (Real.sin t : ℂ) * Complex.I) ((Real.cos s : ℂ) * Complex.I) s :=
-    (Real.hasDerivAt_sin s).ofReal_comp.mul_const Complex.I
-  rw [hasDerivAt_pi]; intro i; rw [hasDerivAt_pi]; intro j
-  fin_cases i <;> fin_cases j <;>
-    simp only [rotS, rotS', Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, Fin.zero_eta, Fin.mk_one, Fin.isValue] <;>
-    first | exact hc | exact hs
-
-omit hw in
-theorem rotR'_eq (s : ℝ) : rotR' s =
-    Matrix.of.symm (Matrix.of (rotR s) * archDirMatrixComplex .Fm) -
-      Matrix.of.symm (Matrix.of (rotR s) * archDirMatrixComplex .E) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [rotR, rotR', archDirMatrixComplex, Matrix.mul_apply, Fin.sum_univ_two]
-
-omit hw in
-theorem rotS'_eq (s : ℝ) : rotS' s =
-    Matrix.of.symm (Matrix.of (rotS s) * archDirMatrixComplex .iE) +
-      Matrix.of.symm (Matrix.of (rotS s) * archDirMatrixComplex .iFm) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [rotS, rotS', archDirMatrixComplex, Matrix.mul_apply, Fin.sum_univ_two, mul_assoc, Complex.I_mul_I]
-
-theorem hasDerivAt_comp_archComplexLiftAt {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ)
-    (g : AdelicGL2 (𝓞 F) F) {γ : ℝ → Fin 2 → Fin 2 → ℂ} {γ' : Fin 2 → Fin 2 → ℂ} {s : ℝ}
-    (hγ : HasDerivAt γ γ' s) (hdet : (Matrix.of (γ s)).det ≠ 0) :
-    HasDerivAt (fun t : ℝ => φ (g * archComplexLiftAt hw (γ t)))
-      (fderiv ℝ (fun e : Fin 2 → Fin 2 → ℂ => φ (g * archComplexLiftAt hw e)) (γ s) γ') s := by
-  have hd : HasFDerivAt (fun e : Fin 2 → Fin 2 → ℂ => φ (g * archComplexLiftAt hw e))
-      (fderiv ℝ (fun e : Fin 2 → Fin 2 → ℂ => φ (g * archComplexLiftAt hw e)) (γ s)) (γ s) :=
-    (((hφ g).contDiffAt (isOpen_setOf_det_ne_zero_complex.mem_nhds hdet)).differentiableAt (by simp)).hasFDerivAt
-  simpa only [Function.comp_def] using hd.comp_hasDerivAt s hγ
-
-theorem archDerivAtComplex_apply_mul_lift {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ)
-    (d : ArchDirComplex) (g : AdelicGL2 (𝓞 F) F) {e : Fin 2 → Fin 2 → ℂ} (he : (Matrix.of e).det ≠ 0) :
-    archDerivAtComplex hw d φ (g * archComplexLiftAt hw e) =
-      fderiv ℝ (fun e' : Fin 2 → Fin 2 → ℂ => φ (g * archComplexLiftAt hw e')) e
-        (Matrix.of.symm (Matrix.of e * archDirMatrixComplex d)) := by
-  have hdiff : HasFDerivAt (fun e' : Fin 2 → Fin 2 → ℂ => φ (g * archComplexLiftAt hw e'))
-      (fderiv ℝ (fun e' : Fin 2 → Fin 2 → ℂ => φ (g * archComplexLiftAt hw e')) e)
-      (Matrix.of.symm (Matrix.of e * (archFlowMatrixComplex d 0 : Matrix (Fin 2) (Fin 2) ℂ))) := by
-    rw [of_symm_mul_archFlowMatrixComplex_zero]
-    exact (((hφ g).contDiffAt (isOpen_setOf_det_ne_zero_complex.mem_nhds he)).differentiableAt (by simp)).hasFDerivAt
-  have hfun : (fun t : ℝ => φ (g * archComplexLiftAt hw e * archFlowAtComplex hw d t)) =
-      fun t : ℝ => (fun e' : Fin 2 → Fin 2 → ℂ => φ (g * archComplexLiftAt hw e'))
-        (Matrix.of.symm (Matrix.of e * (archFlowMatrixComplex d t : Matrix (Fin 2) (Fin 2) ℂ))) := by
-    funext t
-    show _ = φ (g * archComplexLiftAt hw _)
-    rw [archFlowAtComplex, mul_assoc, archComplexLiftAt_mul_archComplexGLAt hw he]
-  show deriv (fun t : ℝ => φ (g * archComplexLiftAt hw e * archFlowAtComplex hw d t)) 0 = _
-  rw [hfun]
-  simpa only [Function.comp_def] using
-    (hdiff.comp_hasDerivAt (0 : ℝ) (hasDerivAt_of_symm_mul_archFlowMatrixComplex e d)).deriv
-
-theorem hasDerivAt_rotR_flow {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : IsArchSmoothAtComplex hw y)
-    (g : AdelicGL2 (𝓞 F) F) (s : ℝ) :
-    HasDerivAt (fun t : ℝ => y (g * archComplexLiftAt hw (rotR t)))
-      (archDerivAtComplex hw .Fm y (g * archComplexLiftAt hw (rotR s)) -
-        archDerivAtComplex hw .E y (g * archComplexLiftAt hw (rotR s))) s := by
-  have h := hasDerivAt_comp_archComplexLiftAt hw hy g (hasDerivAt_rotR s) (det_rotR_ne s)
-  rw [archDerivAtComplex_apply_mul_lift hw hy .Fm g (det_rotR_ne s),
-    archDerivAtComplex_apply_mul_lift hw hy .E g (det_rotR_ne s), ← map_sub, ← rotR'_eq]
-  exact h
-
-theorem hasDerivAt_rotS_flow {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : IsArchSmoothAtComplex hw y)
-    (g : AdelicGL2 (𝓞 F) F) (s : ℝ) :
-    HasDerivAt (fun t : ℝ => y (g * archComplexLiftAt hw (rotS t)))
-      (archDerivAtComplex hw .iE y (g * archComplexLiftAt hw (rotS s)) +
-        archDerivAtComplex hw .iFm y (g * archComplexLiftAt hw (rotS s))) s := by
-  have h := hasDerivAt_comp_archComplexLiftAt hw hy g (hasDerivAt_rotS s) (det_rotS_ne s)
-  rw [archDerivAtComplex_apply_mul_lift hw hy .iE g (det_rotS_ne s),
-    archDerivAtComplex_apply_mul_lift hw hy .iFm g (det_rotS_ne s), ← map_add, ← rotS'_eq]
-  exact h
-
 theorem hasDerivAt_flow {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (d : ArchDirComplex)
     (g : AdelicGL2 (𝓞 F) F) (t : ℝ) :
     HasDerivAt (fun s : ℝ => φ (g * archFlowAtComplex hw d s))
@@ -453,113 +141,6 @@ theorem hasDerivAt_flow {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothA
   show φ (g * archFlowAtComplex hw d s) = φ (g * archFlowAtComplex hw d t * archFlowAtComplex hw d (s - t))
   have hst : t + (s - t) = s := by ring
   rw [mul_assoc, ← archFlowAtComplex_add, hst]
-
-omit [NumberField F] in
-theorem norm_ringEquivComplexOfIsComplex_symm (z : ℂ) : ‖(ringEquivComplexOfIsComplex hw).symm z‖ = ‖z‖ := by
-  have h := (isometryEquivComplexOfIsComplex hw).symm.dist_eq z 0
-  have h0 : (isometryEquivComplexOfIsComplex hw).symm 0 = 0 := map_zero (ringEquivComplexOfIsComplex hw).symm
-  rw [h0, dist_zero_right, dist_zero_right] at h
-  exact h
-
-omit [NumberField F] in
-
-theorem glEquiv_mem_rowIsometrySubgroup₀ (m : GL (Fin 2) ℂ) (hdet : (m : Matrix (Fin 2) (Fin 2) ℂ).det = 1)
-    (hrow : ∀ x y : ℂ,
-      ‖x * (m : Matrix (Fin 2) (Fin 2) ℂ) 0 0 + y * (m : Matrix (Fin 2) (Fin 2) ℂ) 1 0‖ ^ 2 +
-        ‖x * (m : Matrix (Fin 2) (Fin 2) ℂ) 0 1 + y * (m : Matrix (Fin 2) (Fin 2) ℂ) 1 1‖ ^ 2 =
-      ‖x‖ ^ 2 + ‖y‖ ^ 2) :
-    glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw).symm m ∈ rowIsometrySubgroup₀ w.Completion :=
-  map_mem_rowIsometrySubgroup₀_of_normPreserving _ (norm_ringEquivComplexOfIsComplex_symm hw) m
-    ((mem_rowIsometrySubgroup₀_iff ℂ).2 ⟨hdet, by rw [hdet, norm_one], hrow⟩)
-
-theorem comp_archComplexGLAt_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
-    (hYK : ∀ (k : rowIsometrySubgroup₀ w.Completion), ∀ y ∈ Y,
-      (fun g => y (g * rowIsometryInclAt₀ F w k)) ∈ Y)
-    (m : GL (Fin 2) ℂ) (hdet : (m : Matrix (Fin 2) (Fin 2) ℂ).det = 1)
-    (hrow : ∀ x y : ℂ,
-      ‖x * (m : Matrix (Fin 2) (Fin 2) ℂ) 0 0 + y * (m : Matrix (Fin 2) (Fin 2) ℂ) 1 0‖ ^ 2 +
-        ‖x * (m : Matrix (Fin 2) (Fin 2) ℂ) 0 1 + y * (m : Matrix (Fin 2) (Fin 2) ℂ) 1 1‖ ^ 2 =
-      ‖x‖ ^ 2 + ‖y‖ ^ 2)
-    {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : y ∈ Y) :
-    (fun g => y (g * archComplexGLAt hw m)) ∈ Y :=
-  hYK ⟨_, glEquiv_mem_rowIsometrySubgroup₀ hw m hdet hrow⟩ y hy
-
-omit hw in
-theorem row_rotR (s : ℝ) (x y : ℂ) :
-    ‖x * (Real.cos s : ℂ) + y * (Real.sin s : ℂ)‖ ^ 2 + ‖x * (-(Real.sin s : ℂ)) + y * (Real.cos s : ℂ)‖ ^ 2 =
-      ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
-  have h := Real.cos_sq_add_sin_sq s
-  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re,
-    Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.neg_re, Complex.neg_im]
-  linear_combination (x.re ^ 2 + x.im ^ 2 + y.re ^ 2 + y.im ^ 2) * h
-
-omit hw in
-theorem row_rotS (s : ℝ) (x y : ℂ) :
-    ‖x * (Real.cos s : ℂ) + y * ((Real.sin s : ℂ) * Complex.I)‖ ^ 2 +
-        ‖x * ((Real.sin s : ℂ) * Complex.I) + y * (Real.cos s : ℂ)‖ ^ 2 =
-      ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
-  have h := Real.cos_sq_add_sin_sq s
-  simp only [Complex.sq_norm, Complex.normSq_apply, Complex.add_re, Complex.add_im, Complex.mul_re,
-    Complex.mul_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re, Complex.I_im]
-  linear_combination (x.re ^ 2 + x.im ^ 2 + y.re ^ 2 + y.im ^ 2) * h
-
-omit hw in
-theorem row_splitTorus (s : ℝ) (x y : ℂ) :
-    ‖x * Complex.exp ((s : ℂ) * Complex.I) + y * 0‖ ^ 2 + ‖x * 0 + y * Complex.exp (-((s : ℂ) * Complex.I))‖ ^ 2 =
-      ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
-  have h1 : ‖Complex.exp ((s : ℂ) * Complex.I)‖ = 1 := Complex.norm_exp_ofReal_mul_I s
-  have h2 : ‖Complex.exp (-((s : ℂ) * Complex.I))‖ = 1 := by
-    have : -((s : ℂ) * Complex.I) = ((-s : ℝ) : ℂ) * Complex.I := by push_cast; ring
-    rw [this]; exact Complex.norm_exp_ofReal_mul_I (-s)
-  rw [mul_zero, add_zero, mul_zero, zero_add, norm_mul, norm_mul, h1, h2, mul_one, mul_one]
-
-omit hw in
-theorem det_splitTorus (z : ℂ) : ((splitTorusGL2Complex z : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
-  rw [splitTorusGL2Complex_coe, Matrix.det_fin_two_of, ← Complex.exp_add]
-  simp
-
-theorem comp_Mrot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
-    (hYK : ∀ (k : rowIsometrySubgroup₀ w.Completion), ∀ y ∈ Y,
-      (fun g => y (g * rowIsometryInclAt₀ F w k)) ∈ Y)
-    {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : y ∈ Y) (s : ℝ) :
-    (fun g => y (g * archFlowAtComplex hw .iH s)) ∈ Y := by
-  have h := comp_archComplexGLAt_mem hw hYK (splitTorusGL2Complex ((s : ℂ) * Complex.I)) (det_splitTorus _)
-    (fun x y => by rw [splitTorusGL2Complex_coe]; simpa using row_splitTorus s x y) hy
-  exact h
-
-theorem comp_Rrot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
-    (hYK : ∀ (k : rowIsometrySubgroup₀ w.Completion), ∀ y ∈ Y,
-      (fun g => y (g * rowIsometryInclAt₀ F w k)) ∈ Y)
-    {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : y ∈ Y) (s : ℝ) :
-    (fun g => y (g * archComplexLiftAt hw (rotR s))) ∈ Y := by
-  rw [archComplexLiftAt_of_det_ne_zero hw (det_rotR_ne s)]
-  refine comp_archComplexGLAt_mem hw hYK _ ?_ (fun x y => ?_) hy
-  · simpa using det_rotR s
-  · simpa [rotR] using row_rotR s x y
-
-theorem comp_Srot_mem {Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)}
-    (hYK : ∀ (k : rowIsometrySubgroup₀ w.Completion), ∀ y ∈ Y,
-      (fun g => y (g * rowIsometryInclAt₀ F w k)) ∈ Y)
-    {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : y ∈ Y) (s : ℝ) :
-    (fun g => y (g * archComplexLiftAt hw (rotS s))) ∈ Y := by
-  rw [archComplexLiftAt_of_det_ne_zero hw (det_rotS_ne s)]
-  refine comp_archComplexGLAt_mem hw hYK _ ?_ (fun x y => ?_) hy
-  · simpa using det_rotS s
-  · simpa [rotS] using row_rotS s x y
-
-omit hw in
-theorem splitTorusGL2Complex_two_pi : splitTorusGL2Complex (((2 * Real.pi : ℝ) : ℂ) * Complex.I) = 1 := by
-  apply Units.ext
-  rw [splitTorusGL2Complex_coe, Units.val_one, Matrix.one_fin_two]
-  have h1 : Complex.exp (((2 * Real.pi : ℝ) : ℂ) * Complex.I) = 1 := by
-    push_cast; exact Complex.exp_two_pi_mul_I
-  have h2 : Complex.exp (-(((2 * Real.pi : ℝ) : ℂ) * Complex.I)) = 1 := by
-    rw [Complex.exp_neg, h1, inv_one]
-  rw [h1, h2]
-
-theorem archFlowAtComplex_iH_two_pi : archFlowAtComplex hw .iH (2 * Real.pi) = 1 := by
-  show archComplexGLAt hw (splitTorusGL2Complex (((2 * Real.pi : ℝ) : ℂ) * Complex.I)) = 1
-  rw [splitTorusGL2Complex_two_pi, map_one]
 
 omit hw in
 theorem circleGL2_eq_splitTorusGL2Complex {ζ : ℂˣ} {θ : ℝ} (h : Complex.exp (θ * Complex.I) = ζ) :
@@ -617,13 +198,6 @@ theorem archDerivAtComplex_sub' {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Is
     archDerivAtComplex hw d (φ - ψ) = archDerivAtComplex hw d φ - archDerivAtComplex hw d ψ := by
   rw [sub_eq_add_neg, archDerivAtComplex_add hφ hψ.neg, ← neg_one_smul ℂ ψ, archDerivAtComplex_smul, neg_one_smul,
     ← sub_eq_add_neg]
-
-theorem isArchSmoothAtComplex_D0 {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : IsArchSmoothAtComplex hw y) :
-    IsArchSmoothAtComplex hw (D0 hw y) := hy.archDerivAtComplex _
-theorem isArchSmoothAtComplex_D1 {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : IsArchSmoothAtComplex hw y) :
-    IsArchSmoothAtComplex hw (D1 hw y) := (hy.archDerivAtComplex _).sub (hy.archDerivAtComplex _)
-theorem isArchSmoothAtComplex_D2 {y : AdelicGL2 (𝓞 F) F → ℂ} (hy : IsArchSmoothAtComplex hw y) :
-    IsArchSmoothAtComplex hw (D2 hw y) := (hy.archDerivAtComplex _).add (hy.archDerivAtComplex _)
 
 theorem D0_add {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (hψ : IsArchSmoothAtComplex hw ψ) :
     D0 hw (φ + ψ) = D0 hw φ + D0 hw ψ := archDerivAtComplex_add hφ hψ _

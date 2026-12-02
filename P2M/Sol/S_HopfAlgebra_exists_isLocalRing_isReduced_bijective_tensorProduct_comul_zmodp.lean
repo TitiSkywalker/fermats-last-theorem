@@ -137,8 +137,6 @@ attribute [local instance] isHopfIdeal_J
 
 abbrev qc (σ : H →ₐc[R] B) : B →ₐc[R] B ⧸ Jideal σ := HopfAlgebra.quotientBialgHom R (Jideal σ)
 
-theorem qc_apply (σ : H →ₐc[R] B) (b : B) : qc σ b = Ideal.Quotient.mk (Jideal σ) b := rfl
-
 theorem qc_toAlgHom (σ : H →ₐc[R] B) :
     (qc σ : B →ₐ[R] B ⧸ Jideal σ) = Ideal.Quotient.mkₐ R (Jideal σ) := rfl
 
@@ -312,10 +310,6 @@ variable [Coalgebra.IsCocomm R B]
 
 def ThetaMap (πe : B →ₐc[R] H) (σ : H →ₐc[R] B) : B →ₐc[R] (B ⧸ Jideal σ) ⊗[R] H :=
   (Bialgebra.TensorProduct.map (qc σ) πe).comp (Bialgebra.comulBialgHom R B)
-
-theorem ThetaMap_apply (πe : B →ₐc[R] H) (σ : H →ₐc[R] B) (b : B) :
-    ThetaMap πe σ b = Algebra.TensorProduct.map (qc σ : B →ₐ[R] B ⧸ Jideal σ) (πe : B →ₐ[R] H)
-      (comul (R := R) b) := rfl
 
 theorem coe_ThetaMap (πe : B →ₐc[R] H) (σ : H →ₐc[R] B) :
     (ThetaMap πe σ : B → (B ⧸ Jideal σ) ⊗[R] H) = ThetaAlg πe σ := rfl

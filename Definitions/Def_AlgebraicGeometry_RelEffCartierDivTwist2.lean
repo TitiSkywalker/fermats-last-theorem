@@ -14,12 +14,6 @@ namespace AlgebraicGeometry
 
 variable {R : Type u} [CommRing R] {C : Scheme.{u}}
 
-theorem RelPicard.rigSection_eq_graphOver (c : C ⟶ Spec (CommRingCat.of R))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) :
-    RelPicard.rigSection c t ε =
-      graphOver c (t ≫ ε.1) (by rw [Category.assoc, ε.2, Category.comp_id]) := rfl
-
 def RelEffCartierDiv.twistModule (c : C ⟶ Spec (CommRingCat.of R))
     (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) {r : ℕ} {T : Scheme.{u}}
     {t : T ⟶ Spec (CommRingCat.of R)} (D : RelEffCartierDiv c r t) : (pullback c t).Modules :=

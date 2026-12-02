@@ -27,13 +27,6 @@ theorem map_map {W₁ W₂ W₃ : X.Opens} (i : W₁ ⟶ W₂) (j : W₂ ⟶ W�
 theorem map_self {W : X.Opens} (i : W ⟶ W) (y : Γ(M, W)) : M.presheaf.map i.op y = y := by
   rw [Subsingleton.elim i (𝟙 W), op_id, M.presheaf.map_id]; rfl
 
-theorem fmap_map {W₁ W₂ W₃ : X.Opens} (i : W₁ ⟶ W₂) (j : W₂ ⟶ W₃) (k : W₁ ⟶ W₃) (g : Γ(X, W₃)) :
-    X.presheaf.map i.op (X.presheaf.map j.op g) = X.presheaf.map k.op g := by
-  rw [Subsingleton.elim k (i ≫ j), op_comp, X.presheaf.map_comp]; rfl
-
-theorem fmap_self {W : X.Opens} (i : W ⟶ W) (g : Γ(X, W)) : X.presheaf.map i.op g = g := by
-  rw [Subsingleton.elim i (𝟙 W), op_id, X.presheaf.map_id]; rfl
-
 theorem bijective_map_of_eq {W₁ W₂ : X.Opens} (h : W₁ = W₂) (i : W₁ ⟶ W₂) :
     Function.Bijective (M.presheaf.map i.op) := by
   subst h
@@ -206,10 +199,6 @@ theorem map_eta {V₁ V₂ : X.Opens} (i : V₁ ⟶ V₂) (k : p ⁻¹ᵁ V₁ �
   rw [Subsingleton.elim k ((Opens.map p.base).map i)]
   exact (app_map L (unitHom p L) i s).symm
 
-theorem evalPull_eq (Q : Z.Modules) (F : pb p L ⟶ Q) (V : X.Opens) (s : Γ(L, V)) :
-    F.app (p ⁻¹ᵁ V) (eta p L V s) =
-      ((Scheme.Modules.pullbackPushforwardAdjunction p).homEquiv L Q F).app V s := rfl
-
 theorem evalPull_bijective {V : X.Opens} {s : Γ(L, V)} (hs : Scheme.Modules.IsFrameOn s V) (Q : Z.Modules)
     (hQ : ∀ W : X.Opens, Function.Bijective
       (Q.presheaf.map ((Opens.map p.base).map (homOfLE (inf_le_left : W ⊓ V ≤ W))).op)) :
@@ -229,12 +218,8 @@ def ofFun' (W : Z.Opens) (x : Γ((O : Scheme.{u}), O.ι ⁻¹ᵁ W)) : Γ(OO O, 
 @[scoped simp] theorem toFun'_ofFun' (W : Z.Opens) (x : Γ((O : Scheme.{u}), O.ι ⁻¹ᵁ W)) :
     toFun' O W (ofFun' O W x) = x := rfl
 
-theorem toFun'_injective (W : Z.Opens) : Function.Injective (toFun' O W) := fun _ _ h => h
-
 theorem toFun'_smul (W : Z.Opens) (g : Γ(Z, W)) (x : Γ(OO O, W)) :
     toFun' O W (g • x) = O.ι.app W g * toFun' O W x := rfl
-
-theorem toFun'_zero (W : Z.Opens) : toFun' O W 0 = 0 := rfl
 
 theorem toFun'_map {W₁ W₂ : Z.Opens} (i : W₁ ⟶ W₂) (x : Γ(OO O, W₂)) :
     toFun' O W₁ ((OO O).presheaf.map i.op x) =
@@ -377,10 +362,6 @@ variable {X Z : Scheme.{u}} (p : Z ⟶ X) (L : X.Modules) (U : X.Opens)
 
 attribute [local instance] algAB modAN
 
-theorem algebraMap_AB (a : Γ(X, U)) : algebraMap Γ(X, U) Γ(Z, p ⁻¹ᵁ U) a = p.app U a := rfl
-
-theorem smul_AN (a : Γ(X, U)) (n : Γ(pb p L, p ⁻¹ᵁ U)) : a • n = p.app U a • n := rfl
-
 scoped instance isScalarTower_ABN : IsScalarTower Γ(X, U) Γ(Z, p ⁻¹ᵁ U) Γ(pb p L, p ⁻¹ᵁ U) :=
   ⟨fun a b n => by
     change (p.app U a * b) • n = p.app U a • (b • n)
@@ -517,12 +498,6 @@ theorem pre_le (r : Γ(X, U)) : p ⁻¹ᵁ X.basicOpen r ≤ p ⁻¹ᵁ U := fun
   modANW p L U (p ⁻¹ᵁ X.basicOpen r) (pre_le p U r)
 
 attribute [local instance] modAZ modANr modBO
-
-theorem smul_AZ (r : Γ(X, U)) (a : Γ(X, U)) (b : Γ(Z, p ⁻¹ᵁ X.basicOpen r)) :
-    a • b = p.appLE U (p ⁻¹ᵁ X.basicOpen r) (pre_le p U r) a * b := rfl
-
-theorem smul_ANr (r : Γ(X, U)) (a : Γ(X, U)) (n : Γ(pb p L, p ⁻¹ᵁ X.basicOpen r)) :
-    a • n = p.appLE U (p ⁻¹ᵁ X.basicOpen r) (pre_le p U r) a • n := rfl
 
 theorem smul_BO (r : Γ(X, U)) (a : Γ(X, U)) (m : Γ(L, X.basicOpen r)) :
     a • m = X.presheaf.map (homOfLE (X.basicOpen_le r)).op a • m := rfl

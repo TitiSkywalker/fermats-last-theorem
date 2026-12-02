@@ -387,11 +387,6 @@ theorem aq_zero_eq (O : JHNeronObjectAtP p M H hpM A hA Λ)
     aq O 0 ξ = Λ.ptsSp (GluedPic0.toPic0Pair O.ssFinset ξ).1 := by
   rw [← Equiv.symm_apply_eq]; exact ptsSp_symm_aq O 0 ξ
 
-theorem aq_one_eq (O : JHNeronObjectAtP p M H hpM A hA Λ)
-    (ξ : GluedPic0 (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) O.ssFinset) :
-    aq O 1 ξ = Λ.ptsSp (GluedPic0.toPic0Pair O.ssFinset ξ).2 := by
-  rw [← Equiv.symm_apply_eq]; exact ptsSp_symm_aq O 1 ξ
-
 theorem aq_add (O : JHNeronObjectAtP p M H hpM A hA Λ) (i : Fin 2)
     (ξ η : GluedPic0 (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) O.ssFinset) :
     aq O i (ξ + η) = Λ.L.mul (resPt A ≫ Λ.σA) (aq O i ξ) (aq O i η) := by

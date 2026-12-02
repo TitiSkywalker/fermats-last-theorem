@@ -71,12 +71,6 @@ theorem eulerChar_congr {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec 
   obtain ⟨⟨e0⟩, ⟨e1⟩⟩ := nonempty_linearEquiv_of_iso x 𝒱 e
   rw [e0.finrank_eq, e1.finrank_eq]
 
-theorem finrank_H1_congr {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
-    (𝒱 : X.TwoAffineOpenCover) {M M' : X.Modules} (e : M ≅ M') :
-    Module.finrank k (𝒱.sectionsOf x M).H1 = Module.finrank k (𝒱.sectionsOf x M').H1 := by
-  obtain ⟨-, ⟨e1⟩⟩ := nonempty_linearEquiv_of_iso x 𝒱 e
-  exact e1.finrank_eq
-
 def isoPullbackInvOfIso {X Y : Scheme.{u}} (φ : X ≅ Y) {M : X.Modules} {N : Y.Modules}
     (e : M ≅ (Scheme.Modules.pullback φ.hom).obj N) : N ≅ (Scheme.Modules.pullback φ.inv).obj M :=
   ((Scheme.Modules.pullbackId Y).app N).symm ≪≫
@@ -125,11 +119,6 @@ def fibreModuleIso (F : (pullback c t).Modules) :
   (Scheme.Modules.pullbackCongr (fibreIso_hom_baseChangeSnd c t s x hx).symm).app F ≪≫
     ((Scheme.Modules.pullbackComp (fibreIso c t s x hx).hom
       (baseChangeSnd c (⟨s, hx⟩ : SchemeHomOver x t))).app F).symm
-
-def fibreUnitIso :
-    (𝟙_ (pullback (pullback.snd c t) s).Modules) ≅
-      (Scheme.Modules.pullback (fibreIso c t s x hx).hom).obj (𝟙_ (pullback c x).Modules) :=
-  (Scheme.Modules.pullbackTensorUnitObjIso (fibreIso c t s x hx).hom).symm
 
 variable [IsSeparated c] (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)]
 
@@ -193,20 +182,6 @@ theorem exists_cover_chart_of_cover {ρ e : ℕ} (E : RelEffCartierDiv c ρ t) (
   obtain ⟨𝒲, -, -, h0, h1⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
     (fibreAt c t s) (pullback.snd c x) (fibreIso c t s x hx) (fibreIso_hom_snd c t s x hx) 𝒱 _ _ eM
   exact ⟨𝒲, h0, h1⟩
-
-omit [IsSeparated c] [SmoothOfRelativeDimension 1 (U.ι ≫ c)] in
-include hx in
-
-theorem exists_cover_of_cover_unit (𝒲 : (pullback (pullback.snd c t) s).TwoAffineOpenCover) :
-    ∃ 𝒱 : (pullback c x).TwoAffineOpenCover,
-      Module.finrank k (𝒲.sectionsOf (fibreAt c t s) (𝟙_ _)).H0
-          = Module.finrank k (𝒱.sectionsOf (pullback.snd c x) (𝟙_ _)).H0 ∧
-        Module.finrank k (𝒲.sectionsOf (fibreAt c t s) (𝟙_ _)).H1
-          = Module.finrank k (𝒱.sectionsOf (pullback.snd c x) (𝟙_ _)).H1 := by
-  obtain ⟨𝒱, -, -, ⟨e0⟩, ⟨e1⟩⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
-    (pullback.snd c x) (fibreAt c t s) (fibreIso c t s x hx).symm (fibreIso_inv_fibreAt c t s x hx) 𝒲 _ _
-    (isoPullbackInvOfIso (fibreIso c t s x hx) (fibreUnitIso c t s x hx))
-  exact ⟨𝒱, e0.finrank_eq.symm, e1.finrank_eq.symm⟩
 
 end FibreIso
 

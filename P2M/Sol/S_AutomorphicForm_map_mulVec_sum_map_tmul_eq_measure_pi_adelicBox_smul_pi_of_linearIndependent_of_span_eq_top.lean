@@ -175,19 +175,6 @@ theorem Xi_algebraMap (k : ι → K) :
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [smul_def', genuineβ_algebraMap, Algebra.smul_def, map_mul]
 
-include hli hsp in
-
-theorem Xi_image_range_algebraMap :
-    Xi K L b v '' Set.range (fun k : ι → K => fun i => algebraMap K AK (k i)) =
-      Set.range (fun m : Fin 2 → L => fun j => algebraMap L AL (m j)) := by
-  ext y
-  constructor
-  · rintro ⟨a, ⟨k, rfl⟩, rfl⟩
-    exact ⟨fun j => T K L b v hli hsp k j, (Xi_algebraMap K L b v hli hsp k).symm⟩
-  · rintro ⟨m, rfl⟩
-    refine ⟨fun i => algebraMap K AK ((T K L b v hli hsp).symm m i), ⟨_, rfl⟩, ?_⟩
-    rw [Xi_algebraMap K L b v hli hsp, LinearEquiv.apply_symm_apply]
-
 end TopologyPart
 
 section MeasurePart

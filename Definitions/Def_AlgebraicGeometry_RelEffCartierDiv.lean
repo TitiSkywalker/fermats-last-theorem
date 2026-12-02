@@ -124,15 +124,6 @@ lemma PullsBackOver.eq_pullbackAlong {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r :
     D' = D.pullbackAlong φ hφ :=
   RelEffCartierDiv.ext h.symm
 
-lemma PullsBackOver.isPullback {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r : ℕ}
-    {T' : Scheme.{u}} {g' : T' ⟶ S} {D : RelEffCartierDiv f r g'}
-    {T : Scheme.{u}} {g : T ⟶ S} {φ : T ⟶ T'} {hφ : φ ≫ g' = g}
-    {D' : RelEffCartierDiv f r g} (h : PullsBackOver D φ hφ D') :
-    ∃ ψ : D'.I.subscheme ⟶ D.I.subscheme,
-      IsPullback ψ (D'.I.subschemeι ≫ pullback.snd f g) (D.I.subschemeι ≫ pullback.snd f g') φ := by
-  obtain rfl := h.eq_pullbackAlong
-  exact ⟨_, isPullback_comap_snd_over D.I φ hφ⟩
-
 lemma RelEffCartierDiv.pullbackAlong_comp {𝒞 S : Scheme.{u}} {f : 𝒞 ⟶ S} {r : ℕ}
     {T'' : Scheme.{u}} {g'' : T'' ⟶ S} (D : RelEffCartierDiv f r g'')
     {T' : Scheme.{u}} {g' : T' ⟶ S} (φ : T' ⟶ T'') (hφ : φ ≫ g'' = g')
@@ -167,12 +158,6 @@ def RelEffCartierDiv.toRelEffDivisor {C : Scheme.{u}} {c : C ⟶ Spec (CommRingC
     {t : T ⟶ Spec (CommRingCat.of k)} (D : RelEffCartierDiv c r t) :
     D.toRelEffDivisor.I = D.I := rfl
 
-lemma RelEffCartierDiv.toRelEffDivisor_injective {C : Scheme.{u}}
-    {c : C ⟶ Spec (CommRingCat.of k)} {r : ℕ} {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of k)} :
-    Function.Injective (RelEffCartierDiv.toRelEffDivisor (c := c) (r := r) (t := t)) :=
-  fun _ _ h => RelEffCartierDiv.ext (congrArg AlgebraicCurve.RelEffDivisor.I h)
-
 def RelEffCartierDiv.ofRelEffDivisor {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)}
     {r : ℕ} {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
     (D : AlgebraicCurve.RelEffDivisor C c r T t)
@@ -185,15 +170,6 @@ def RelEffCartierDiv.ofRelEffDivisor {C : Scheme.{u}} {c : C ⟶ Spec (CommRingC
     {t : T ⟶ Spec (CommRingCat.of k)} (D : AlgebraicCurve.RelEffDivisor C c r T t)
     (h : LocallyOfFinitePresentation (D.I.subschemeι ≫ pullback.snd c t)) :
     (RelEffCartierDiv.ofRelEffDivisor D h).toRelEffDivisor = D := rfl
-
-lemma RelEffCartierDiv.toRelEffDivisor_pullbackAlong {C : Scheme.{u}}
-    {c : C ⟶ Spec (CommRingCat.of k)} {r : ℕ}
-    {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of k)} (D : RelEffCartierDiv c r t')
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (φ : T ⟶ T') (hφ : φ ≫ t' = t) :
-    (D.pullbackAlong φ hφ).toRelEffDivisor = D.toRelEffDivisor.pullbackAlong φ hφ := by
-  refine AlgebraicCurve.RelEffDivisor.ext ?_
-  change D.I.comap (mapOnProdOver c φ hφ) = D.I.comap (AlgebraicCurve.mapOnProd c φ hφ)
-  congr 1
 
 end FieldComparison
 

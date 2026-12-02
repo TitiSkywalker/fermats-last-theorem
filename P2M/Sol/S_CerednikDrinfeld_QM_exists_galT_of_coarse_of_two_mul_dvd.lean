@@ -34,12 +34,6 @@ theorem sp_one : sp 1 = 𝟙 _ := by
   change Spec.map (CommRingCat.ofHom (RingHom.id _)) = 𝟙 _
   rw [CommRingCat.ofHom_id]; exact Spec.map_id _
 
-theorem toRingEquiv_mul (σ σ' : Kb ≃ₐ[ℚ] Kb) : ((σ * σ') : Kb ≃+* Kb) = (σ : Kb ≃+* Kb) * (σ' : Kb ≃+* Kb) := by
-  ext x; rfl
-
-theorem toRingEquiv_one : ((1 : Kb ≃ₐ[ℚ] Kb) : Kb ≃+* Kb) = 1 := by
-  ext x; rfl
-
 end GalTPack
 
 open GalTPack in

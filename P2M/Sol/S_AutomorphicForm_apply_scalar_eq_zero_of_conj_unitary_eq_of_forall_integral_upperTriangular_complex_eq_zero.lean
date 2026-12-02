@@ -275,10 +275,6 @@ def Bm (c w v : ℂ) : Ent := mk (c * Complex.exp w) v 0 (c * Complex.exp (-w))
 theorem Bm_zero (c v : ℂ) : Bm c 0 v = pt c v := by
   simp [Bm, pt]
 
-theorem pt_eq (c v : ℂ) : pt c v = pt c 0 + v • E12 := by
-  rw [pt, pt, E12, smul_mk, mk_add, mk_eq_mk_iff]
-  simp
-
 theorem norm_v_le_pt (c v : ℂ) : ‖v‖ ≤ ‖pt c v‖ := by
   simpa [pt] using entry_norm_le (pt c v) 0 1
 

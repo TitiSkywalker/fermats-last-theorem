@@ -122,32 +122,6 @@ theorem comp1_genericPoint_notMem_range_comp0 [IsIntegral (fibre (Γ := ΓN p M 
   haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
   not_surjective_of_crossing 𝔛 A hA ρ hρ _ (surjective_snd_of_mem_range _ _ h)
 
-theorem eq_of_specializes_comp0_genericPoint [IsIntegral (fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))]
-    (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))
-    (hz : z ⤳ (𝔛.comp A hA ρ hρ 0).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))) :
-    z = (𝔛.comp A hA ρ hρ 0).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 1
-  rcases 𝔛.comp_jointly_surjective A hA ρ hρ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · have hc : c ⤳ genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)) :=
-      (𝔛.comp A hA ρ hρ 0).isClosedEmbedding.isInducing.specializes_iff.mp hz
-    rw [(hc.antisymm (genericPoint_specializes c)).eq]
-  · exact absurd (hz.mem_closed (𝔛.comp A hA ρ hρ 1).isClosedEmbedding.isClosed_range ⟨c, rfl⟩)
-      (comp0_genericPoint_notMem_range_comp1 𝔛 A hA ρ hρ)
-
-theorem eq_of_specializes_comp1_genericPoint [IsIntegral (fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))]
-    (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))
-    (hz : z ⤳ (𝔛.comp A hA ρ hρ 1).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))) :
-    z = (𝔛.comp A hA ρ hρ 1).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 1
-  rcases 𝔛.comp_jointly_surjective A hA ρ hρ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · exact absurd (hz.mem_closed (𝔛.comp A hA ρ hρ 0).isClosedEmbedding.isClosed_range ⟨c, rfl⟩)
-      (comp1_genericPoint_notMem_range_comp0 𝔛 A hA ρ hρ)
-  · have hc : c ⤳ genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)) :=
-      (𝔛.comp A hA ρ hρ 1).isClosedEmbedding.isInducing.specializes_iff.mp hz
-    rw [(hc.antisymm (genericPoint_specializes c)).eq]
-
 end Engine
 
 end ECL_GenSm

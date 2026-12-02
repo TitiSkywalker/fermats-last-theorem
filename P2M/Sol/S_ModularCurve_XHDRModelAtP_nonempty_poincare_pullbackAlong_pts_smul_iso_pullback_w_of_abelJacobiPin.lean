@@ -36,24 +36,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry NeronModelInfra Alge
 
 namespace WGenH
 
-theorem nonempty_iso_unit_of_isLocalRing {A : Type u} [CommRing A] [IsLocalRing A]
-    (L : (Spec (CommRingCat.of A)).Modules) (hL : Scheme.Modules.IsInvertible L) :
-    Nonempty (L ≅ SheafOfModules.unit (Spec (CommRingCat.of A)).ringCatSheaf) := by
-  obtain ⟨U, hU, ⟨e⟩⟩ := hL.exists_trivialization (IsLocalRing.closedPoint A)
-  have hUtop : U = ⊤ := (IsLocalRing.closedPoint_mem_iff U).1 hU
-  subst hUtop
-
-  let X : Scheme.{u} := Spec (CommRingCat.of A)
-  let ι : (⊤ : X.Opens).toScheme ⟶ X := (⊤ : X.Opens).ι
-  let j : X ⟶ (⊤ : X.Opens).toScheme := X.topIso.inv
-  have hj : j ≫ ι = 𝟙 X := X.toIso_inv_ι
-  refine ⟨?_⟩
-  exact ((Scheme.Modules.pullbackId X).app L).symm ≪≫
-    ((Scheme.Modules.pullbackCongr hj).app L).symm ≪≫
-    ((Scheme.Modules.pullbackComp j ι).app L).symm ≪≫
-    (Scheme.Modules.pullback j).mapIso e ≪≫
-    Scheme.Modules.pullbackUnitIso j
-
 variable {R : Type u} [CommRing R] {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of R)}
   {ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c}
 
@@ -70,84 +52,6 @@ theorem prodMap_fst (v : SchemeHomOver c c) {T : Scheme.{u}} (t : T ⟶ Spec (Co
 theorem prodMap_snd (v : SchemeHomOver c c) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     prodMap v t ≫ pullback.snd c t = pullback.snd c t := by
   simp only [prodMap, pullback.map, pullback.lift_snd, Category.comp_id]
-
-theorem baseChangeSnd_prodMap (v : SchemeHomOver c c) {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : SchemeHomOver t' t) :
-    baseChangeSnd c ψ ≫ prodMap v t = prodMap v t' ≫ baseChangeSnd c ψ := by
-  apply pullback.hom_ext <;>
-    simp only [prodMap, baseChangeSnd, pullback.map, Category.assoc, pullback.lift_fst, pullback.lift_snd,
-      pullback.lift_fst_assoc, pullback.lift_snd_assoc, Category.comp_id]
-
-noncomputable def pullbackProdMapBaseChangeSndIso (v : SchemeHomOver c c) {T T' : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)} (ψ : SchemeHomOver t' t)
-    (L : (pullback c t).Modules) :
-    (Scheme.Modules.pullback (baseChangeSnd c ψ)).obj ((Scheme.Modules.pullback (prodMap v t)).obj L) ≅
-      (Scheme.Modules.pullback (prodMap v t')).obj ((Scheme.Modules.pullback (baseChangeSnd c ψ)).obj L) :=
-  (Scheme.Modules.pullbackComp _ _).app L ≪≫
-    (Scheme.Modules.pullbackCongr (baseChangeSnd_prodMap v ψ)).app L ≪≫
-    ((Scheme.Modules.pullbackComp _ _).app L).symm
-
-theorem fibrewiseAlgEquivZero_pullback_prodMap (v : SchemeHomOver c c) {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of R)} (M : RigidifiedLineBundle c ε t) (hM : FibrewiseAlgEquivZero M)
-    (M' : RigidifiedLineBundle c ε t) (e : M'.L ≅ (Scheme.Modules.pullback (prodMap v t)).obj M.L) :
-    FibrewiseAlgEquivZero M' := by
-  intro k _ _ s
-
-  let vk : Limits.pullback (pullback.snd c t) s ⟶ Limits.pullback (pullback.snd c t) s :=
-    pullback.map _ _ _ _ (prodMap v t) (𝟙 _) (𝟙 T) (by rw [prodMap_snd, Category.comp_id]) (by simp)
-  have hvk : vk ≫ fibreAt c t s = fibreAt c t s := by
-    simp only [vk, fibreAt, pullback.lift_snd, Category.comp_id]
-  have hfst : vk ≫ pullback.fst (pullback.snd c t) s = pullback.fst (pullback.snd c t) s ≫ prodMap v t := by
-    simp only [vk, pullback.lift_fst]
-  refine IsAlgEquivZero.of_iso ?_ ((hM k s).pullback vk hvk)
-  exact (Scheme.Modules.pullbackComp _ _).app M.L ≪≫
-    (Scheme.Modules.pullbackCongr hfst).app M.L ≪≫
-    ((Scheme.Modules.pullbackComp _ _).app M.L).symm ≪≫
-    ((Scheme.Modules.pullback _).mapIso e).symm
-
-noncomputable def translate (v : SchemeHomOver c c) {A : Type u} [CommRing A] [IsLocalRing A]
-    {t : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R)} (M : RigidifiedLineBundle c ε t) :
-    RigidifiedLineBundle c ε t where
-  L := (Scheme.Modules.pullback (prodMap v t)).obj M.L
-  isInvertible := M.isInvertible.pullback _
-  rigidified := nonempty_iso_unit_of_isLocalRing _ ((M.isInvertible.pullback _).pullback _)
-
-theorem translate_L (v : SchemeHomOver c c) {A : Type u} [CommRing A] [IsLocalRing A]
-    {t : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R)} (M : RigidifiedLineBundle c ε t) :
-    (translate v M).L = (Scheme.Modules.pullback (prodMap v t)).obj M.L := rfl
-
-theorem exists_extension_of_translate {D : GoodReductionJacobian.RelativePic0Designation R c}
-    (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) (v : SchemeHomOver c c)
-    {A : Type u} [CommRing A] [IsLocalRing A] (σ : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R))
-    {K : Type u} [CommRing K] [IsLocalRing K] {τ : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R)}
-    (b : SchemeHomOver τ σ)
-    (y y' : SchemeHomOver τ D.toBase)
-    (hy' : Nonempty ((h.poincare.pullbackAlong y').L ≅
-      (Scheme.Modules.pullback (prodMap v τ)).obj (h.poincare.pullbackAlong y).L))
-    (s : SchemeHomOver σ D.toBase) (hs : y.1 = b.1 ≫ s.1) :
-    ∃ s' : SchemeHomOver σ D.toBase, y'.1 = b.1 ≫ s'.1 := by
-
-  let M : RigidifiedLineBundle c ε σ := h.poincare.pullbackAlong s
-  have hM : FibrewiseAlgEquivZero M := (algEquivZeroCut c ε).pullback_mem _ _ s _ h.poincare_mem
-  let M' : RigidifiedLineBundle c ε σ := translate v M
-  have hM' : FibrewiseAlgEquivZero M' := fibrewiseAlgEquivZero_pullback_prodMap v M hM M' (Iso.refl _)
-
-  obtain ⟨s', ⟨es'⟩, -⟩ := h.univ σ M' hM'
-  refine ⟨s', ?_⟩
-
-  have hyb : y = postComp s b := Subtype.ext hs
-  let y'' : SchemeHomOver τ D.toBase := postComp s' b
-  suffices y' = y'' from congrArg Subtype.val this
-  refine h.ext_of_iso τ y' y'' ⟨hy'.some ≪≫ ?_⟩
-
-  refine (Scheme.Modules.pullback (prodMap v τ)).mapIso
-      (((Scheme.Modules.pullbackCongr (congrArg (baseChangeSnd c) hyb)).app h.poincare.L) ≪≫
-        ((Scheme.Modules.pullbackCongr (baseChangeSnd_comp c s b).symm).app h.poincare.L) ≪≫
-        ((Scheme.Modules.pullbackComp _ _).app h.poincare.L).symm) ≪≫ ?_
-  refine (pullbackProdMapBaseChangeSndIso v b _).symm ≪≫ ?_
-  refine (Scheme.Modules.pullback (baseChangeSnd c b)).mapIso es'.symm ≪≫ ?_
-  exact (Scheme.Modules.pullbackComp _ _).app h.poincare.L ≪≫
-    (Scheme.Modules.pullbackCongr (baseChangeSnd_comp c s' b)).app h.poincare.L
 
 end WGenH
 
@@ -301,15 +205,6 @@ theorem prodMap_κ_inv (v : SchemeHomOver c c) {T : Scheme.{u}} (t : T ⟶ Spec 
       (BaseChange.κ c R' t).inv ≫ WGenH.prodMap (endoBaseChange c R' v) t := by
   rw [Iso.comp_inv_eq, Category.assoc, ← κ_hom_prodMap, Iso.inv_hom_id_assoc]
 
-def pullbackProdMapκInvIso (v : SchemeHomOver c c) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R'))
-    (N : (pullback (baseChange R c R') t).Modules) :
-    (Scheme.Modules.pullback (WGenH.prodMap v (t ≫ specMap R R'))).obj
-        ((Scheme.Modules.pullback (BaseChange.κ c R' t).inv).obj N) ≅
-      (Scheme.Modules.pullback (BaseChange.κ c R' t).inv).obj
-        ((Scheme.Modules.pullback (WGenH.prodMap (endoBaseChange c R' v) t)).obj N) :=
-  (Scheme.Modules.pullbackComp _ _).app N ≪≫ (Scheme.Modules.pullbackCongr (prodMap_κ_inv c R' v t)).app N ≪≫
-    ((Scheme.Modules.pullbackComp _ _).app N).symm
-
 def prodMapIso (w : C ≅ C) (hw : w.hom ≫ c = c) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) :
     pullback (baseChange R c R') t ≅ pullback (baseChange R c R') t where
   hom := WGenH.prodMap (endoBaseChange c R' ⟨w.hom, hw⟩) t
@@ -328,9 +223,6 @@ def prodMapIso (w : C ≅ C) (hw : w.hom ≫ c = c) {T : Scheme.{u}} (t : T ⟶ 
       · simp only [Category.assoc, endoBaseChange_fst, endoBaseChange_fst_assoc, Iso.inv_hom_id, Category.comp_id]
       · rw [Category.assoc, Category.assoc, (endoBaseChange c R' _).2, (endoBaseChange c R' _).2]
     · simp only [Category.assoc, WGenH.prodMap_snd, Category.id_comp]
-
-theorem prodMapIso_hom (w : C ≅ C) (hw : w.hom ≫ c = c) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) :
-    (prodMapIso c R' w hw t).hom = WGenH.prodMap (endoBaseChange c R' ⟨w.hom, hw⟩) t := rfl
 
 theorem prodMapIso_inv_snd (w : C ≅ C) (hw : w.hom ≫ c = c) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) :
     (prodMapIso c R' w hw t).inv ≫ pullback.snd _ _ = pullback.snd _ _ :=

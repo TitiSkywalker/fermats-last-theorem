@@ -142,11 +142,6 @@ theorem toTensorGL_unipLower : toTensorGL K L A (unipLower : GL (Fin 2) A) = (un
   rw [coe_toTensorGL, coe_unipLower, coe_unipLower]
   fin_cases i <;> fin_cases j <;> simp [Algebra.TensorProduct.one_def]
 
-theorem toTensorGL_scalar (c : Aˣ) :
-    toTensorGL K L A (sc c) =
-      sc (Units.map ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom : A →* L ⊗[K] A) c) :=
-  map_scalar _ c
-
 theorem map_normString {B : Type} [CommRing B] [Algebra K B] (f : L ⊗[K] A →+* L ⊗[K] B)
     (hf : ∀ z, f (sigmaTensor K L A σ z) = sigmaTensor K L B σ (f z)) (δ : GL (Fin 2) (L ⊗[K] A)) :
     Matrix.GeneralLinearGroup.map f (normString K L A σ δ) =

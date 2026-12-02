@@ -33,8 +33,6 @@ variable {R : Type*} [CommRing R]
 
 def col (M : Matrix (Fin 2) (Fin 2) R) : Fin 2 → R := fun i => M i 0
 
-theorem col_apply (M : Matrix (Fin 2) (Fin 2) R) (i : Fin 2) : col M i = M i 0 := rfl
-
 theorem col_mul (M N : Matrix (Fin 2) (Fin 2) R) : col (M * N) = M.mulVec (col N) := by
   funext i
   simp [col, Matrix.mul_apply, Matrix.mulVec, dotProduct]
@@ -46,9 +44,6 @@ theorem mulVec_e1 (M : Matrix (Fin 2) (Fin 2) R) : M.mulVec ![1, 0] = col M := b
 theorem col_unipotentGL2 (x : R) : col ((unipotentGL2 x : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = ![1, 0] := by
   funext i
   fin_cases i <;> simp [col, unipotentGL2_coe]
-
-theorem col_map {S : Type*} [CommRing S] (f : R →+* S) (M : Matrix (Fin 2) (Fin 2) R) :
-    col (M.map f) = fun i => f (col M i) := rfl
 
 theorem unipotentGL2_neg_mul (x : R) : unipotentGL2 (-x) * unipotentGL2 x = 1 := by
   rw [← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]
@@ -198,8 +193,6 @@ theorem param_surjective : Function.Surjective (param (L := L)) := by
 
 def paramEquiv : Param L ≃ GL (Fin 2) L :=
   Equiv.ofBijective param ⟨param_injective, param_surjective⟩
-
-theorem paramEquiv_apply (p : Param L) : paramEquiv p = param p := rfl
 
 end FieldAlgebra
 

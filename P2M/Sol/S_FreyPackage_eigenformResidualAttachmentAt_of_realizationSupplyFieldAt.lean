@@ -67,11 +67,6 @@ variable {k : Type*} [Field k] {φ : HeckeAlg →+* k}
 variable {V : Type*} [AddCommGroup V] [Module k V]
 variable {π : J → V} {ρ : (L ≃ₐ[K] L) →* (V ≃ₗ[k] V)}
 
-omit [Module HeckeAlg J] [DistribMulAction (L ≃ₐ[K] L) J] in
-
-theorem PTorsion.add {x y : J} (hx : p • x = 0) (hy : p • y = 0) : p • (x + y) = 0 := by
-  rw [smul_add, hx, hy, add_zero]
-
 omit [Module HeckeAlg J] in
 
 theorem PTorsion.galois_smul (σ : L ≃ₐ[K] L) {x : J} (hx : p • x = 0) : p • (σ • x) = 0 := by
@@ -136,12 +131,6 @@ private lemma _root_.ModularCurve.IsResidualRealization.linearMap_eq_zero (T : V
   exact hT x hx
 
 p2m_export "ModularCurve.IsResidualRealization" "linearMap_eq_zero"
-
-lemma linearMap_ext {T₁ T₂ : V →ₗ[k] V}
-    (hT : ∀ x : J, p • x = 0 → T₁ (π x) = T₂ (π x)) : T₁ = T₂ := by
-  have key := h.linearMap_eq_zero (T₁ - T₂) fun x hx => by
-    rw [LinearMap.sub_apply, hT x hx, sub_self]
-  rwa [sub_eq_zero] at key
 
 end IsResidualRealization
 p2m_reactivate "P2MW.S_FreyPackage_eigenformResidualAttachmentAt_of_realizationSupplyFieldAt.MonoidHom"

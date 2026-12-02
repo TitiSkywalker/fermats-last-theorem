@@ -57,40 +57,6 @@ private theorem ModularCurve.kroneckerCongruence (ℓ : ℕ) [hℓ : Fact (Nat.P
     (ModularCurve.modularPolynomial_kronecker ℓ data)
 
 namespace ModularCurve p2m_export "ModularCurve" "ModularPolynomialData jqModC jqNModC map_jqModC jqInt jqIntN reduceModBivar KroneckerCongruence jqMod jqNMod modularPolynomial_kronecker" namespace ModularPolynomialData p2m_export "ModularCurve.ModularPolynomialData" "Φ" end ModularCurve.ModularPolynomialData
-p2m_open_scoped "ModularCurve ModularCurve.ModularPolynomialData" in
-
-theorem ModularCurve.ModularPolynomialData.aeval_diag_eq_zero_of_pow_eq_of_kronecker
-    (ℓ : ℕ) [hℓ : Fact ℓ.Prime] (data : ModularCurve.ModularPolynomialData ℓ)
-    (hk : KroneckerCongruence ℓ data)
-    {R : Type*} [CommRing R] [CharP R ℓ] (x : R) (hx : x ^ ℓ = x) :
-    Polynomial.aeval x (data.Φ.eval₂ (RingHom.id (Polynomial ℤ)) Polynomial.X) = 0 := by
-  classical
-
-  set k₁ : Polynomial ℤ →+* R := Polynomial.eval₂RingHom (Int.castRingHom R) x with hk₁
-  set k₂ : Polynomial (ZMod ℓ) →+* R :=
-    Polynomial.eval₂RingHom (ZMod.castHom (dvd_refl ℓ) R) x with hk₂
-  have hfac : k₁ = k₂.comp (Polynomial.mapRingHom (Int.castRingHom (ZMod ℓ))) := by
-    refine Polynomial.ringHom_ext' ?_ ?_
-    · exact RingHom.ext_int _ _
-    · rw [RingHom.comp_apply]
-      simp [hk₁, hk₂]
-
-  have hX : k₁ Polynomial.X = x := by
-    rw [hk₁]
-    simp
-  have h1 : Polynomial.aeval x (data.Φ.eval₂ (RingHom.id (Polynomial ℤ)) Polynomial.X)
-      = data.Φ.eval₂ k₁ x := by
-    rw [Polynomial.aeval_def, algebraMap_int_eq, ← Polynomial.coe_eval₂RingHom, ← hk₁,
-      Polynomial.hom_eval₂, RingHom.comp_id, hX]
-  rw [h1, hfac, ← Polynomial.eval₂_map]
-  have h2 : data.Φ.map (Polynomial.mapRingHom (Int.castRingHom (ZMod ℓ)))
-      = (Polynomial.C Polynomial.X ^ ℓ - Polynomial.X) *
-          (Polynomial.C Polynomial.X - Polynomial.X ^ ℓ) := hk
-  rw [h2, Polynomial.eval₂_mul, Polynomial.eval₂_sub, Polynomial.eval₂_sub,
-    Polynomial.eval₂_pow, Polynomial.eval₂_pow, Polynomial.eval₂_C, Polynomial.eval₂_X]
-  simp only [hk₂, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
-  rw [hx, sub_self, zero_mul]
-
 end
 
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_kroneckerCongruence.ModularCurve in

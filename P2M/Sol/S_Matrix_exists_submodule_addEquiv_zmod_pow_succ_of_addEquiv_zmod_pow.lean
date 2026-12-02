@@ -62,13 +62,6 @@ def idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : Submodule (Matrix 
 
 theorem mem_idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) : X ∈ idealOf W ↔ ∀ i, X i ∈ W := Iff.rfl
 
-theorem rowSp_idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : rowSp (idealOf W) = W := by
-  ext x
-  rw [mem_rowSp, mem_idealOf]
-  constructor
-  · intro h; simpa using h 0
-  · intro h i; fin_cases i <;> simp [h]
-
 theorem idealOf_rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) : idealOf (rowSp I) = I := by
   ext X
   rw [mem_idealOf]
@@ -81,31 +74,6 @@ theorem idealOf_rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix
   · intro hX i
     rw [mem_rowSp, ← single_mul_eq_row0]
     exact I.smul_mem _ hX
-
-def idealEquiv : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) ≃ Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) where
-  toFun := rowSp
-  invFun := idealOf
-  left_inv := idealOf_rowSp
-  right_inv := rowSp_idealOf
-
-theorem rowSp_bot : rowSp (⊥ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) = ⊥ := by
-  ext x; rw [mem_rowSp, Submodule.mem_bot, Submodule.mem_bot, row0_eq_zero_iff]
-theorem rowSp_top : rowSp (⊤ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) = ⊤ := by
-  ext x; simp [mem_rowSp]
-theorem idealOf_inf (W W' : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : idealOf (W ⊓ W') = idealOf W ⊓ idealOf W' := by
-  ext X; simp only [mem_idealOf, Submodule.mem_inf]; exact forall_and
-theorem idealOf_bot : idealOf (⊥ : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) = ⊥ := by
-  rw [← rowSp_bot, idealOf_rowSp]
-
-def properEquiv :
-    {I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) // I ≠ ⊥ ∧ I ≠ ⊤} ≃
-    {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤} where
-  toFun I := ⟨rowSp I.1, fun h => I.2.1 (by rw [← idealOf_rowSp I.1, h, ← rowSp_bot, idealOf_rowSp]),
-    fun h => I.2.2 (by rw [← idealOf_rowSp I.1, h, ← rowSp_top, idealOf_rowSp])⟩
-  invFun W := ⟨idealOf W.1, fun h => W.2.1 (by rw [← rowSp_idealOf W.1, h, rowSp_bot]),
-    fun h => W.2.2 (by rw [← rowSp_idealOf W.1, h, rowSp_top])⟩
-  left_inv I := Subtype.ext (idealOf_rowSp I.1)
-  right_inv W := Subtype.ext (rowSp_idealOf W.1)
 
 end ASM21.M2L
 p2m_reactivate "P2MW.S_Matrix_exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow.ASM21 P2MW.S_Matrix_exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow.ASM21.M2L"
@@ -189,12 +157,6 @@ theorem exists_eq_smul_of_pow_smul_eq_zero (r : Fin 2 → ZMod (ℓ ^ (e + 1))) 
     exact this
   choose r' hr' using fun i => exists_eq_mul_of_pow_mul_eq_zero ℓ e (r i) (hc i)
   exact ⟨r', funext fun i => by rw [Pi.smul_apply, smul_eq_mul]; exact hr' i⟩
-
-theorem addOrderOf_eq_pow_succ (w : Fin 2 → ZMod (ℓ ^ (e + 1))) (hw : (ℓ ^ e) • w ≠ 0) :
-    addOrderOf w = ℓ ^ (e + 1) := by
-  apply Nat.eq_prime_pow_of_dvd_least_prime_pow (Fact.out : ℓ.Prime)
-  · rw [addOrderOf_dvd_iff_nsmul_eq_zero]; exact hw
-  · rw [addOrderOf_dvd_iff_nsmul_eq_zero, ← Nat.cast_smul_eq_nsmul (ZMod (ℓ ^ (e + 1))), ZMod.natCast_self, zero_smul]
 
 end ell
 p2m_reactivate "P2MW.S_Matrix_exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow.ASM21 P2MW.S_Matrix_exists_submodule_addEquiv_zmod_pow_succ_of_addEquiv_zmod_pow.ASM21.M2L"

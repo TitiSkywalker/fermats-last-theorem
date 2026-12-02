@@ -83,10 +83,6 @@ theorem Affine.Y_mem_of_X_mem {x y : L}
       (A.mul_mem_nonunits (mul_mem ha₁ hx) hyinv))
     (A.mul_mem_nonunits ha₃ hyinv)
 
-theorem map_residue_Δ_ne_zero_iff : (W.map (residue A)).Δ ≠ 0 ↔ IsUnit W.Δ := by
-  rw [map_Δ]
-  exact residue_ne_zero_iff_isUnit W.Δ
-
 p2m_open_scoped "WeierstrassCurve.Affine" in
 
 theorem Affine.equation_residue {x y : A}
@@ -122,36 +118,6 @@ variable (hΔ : (W.map (residue A)).Δ ≠ 0)
 lemma reducePointVS_zero : reducePointVS hΔ (0 : (W.map A.subtype).toAffine.Point) = 0 :=
   rfl
 
-lemma reducePointVS_some_of_mem {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hx : x ∈ A) :
-    reducePointVS hΔ (.some x y h) =
-      .some (residue A ⟨x, hx⟩) (residue A ⟨y, Affine.Y_mem_of_X_mem W h.1 hx⟩)
-        (Affine.nonsingular_residue W hΔ h.1) := by
-  simp only [reducePointVS]
-  exact dif_pos hx
-
-lemma reducePointVS_some_of_notMem {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hx : x ∉ A) : reducePointVS hΔ (.some x y h) = 0 := by
-  simp only [reducePointVS]
-  exact dif_neg hx
-
-theorem reducePointVS_neg (P : (W.map A.subtype).toAffine.Point) :
-    reducePointVS hΔ (-P) = -reducePointVS hΔ P := by
-  cases P with
-  | zero => rfl
-  | some x y h =>
-    rw [Affine.Point.neg_some]
-    by_cases hx : x ∈ A
-    · have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-      rw [reducePointVS_some_of_mem _ _ hx, reducePointVS_some_of_mem _ _ hx,
-        Affine.Point.neg_some]
-      refine some_congr rfl ?_ _ _
-
-      show residue A (W.toAffine.negY ⟨x, hx⟩ ⟨y, hy⟩) = _
-      exact (Affine.map_negY (residue A) (⟨x, hx⟩ : A) (⟨y, hy⟩ : A)).symm
-    · rw [reducePointVS_some_of_notMem _ _ hx, reducePointVS_some_of_notMem _ _ hx]
-      rfl
-
 section Inertia
 
 open scoped Pointwise
@@ -179,29 +145,6 @@ private theorem _root_.ValuationSubring.residue_smul_eq_of_mem_inertiaSubgroup
     _ = residue A a := by rw [h1]; rfl
 
 p2m_alias "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.ValuationSubring.residue_smul_eq_of_mem_inertiaSubgroup" "ValuationSubring.residue_smul_eq_of_mem_inertiaSubgroup"
-
-theorem reducePointVS_some_apply_of_mem_inertia {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K)
-    {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (h' : (W.map A.subtype).toAffine.Nonsingular (σ x) (σ y)) :
-    reducePointVS hΔ (.some (σ x) (σ y) h') = reducePointVS hΔ (.some x y h) := by
-  by_cases hx : x ∈ A
-  · have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-    have hσx : σ x ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hx
-    have hσy : σ y ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hy
-    rw [reducePointVS_some_of_mem _ _ hσx, reducePointVS_some_of_mem _ _ hx]
-
-    refine some_congr ?_ ?_ _ _
-    · calc residue A (⟨σ x, hσx⟩ : A)
-          = residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • (⟨x, hx⟩ : A)) := rfl
-        _ = residue A (⟨x, hx⟩ : A) := A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI _
-    · calc residue A (⟨σ y, hσy⟩ : A)
-          = residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • (⟨y, hy⟩ : A)) := rfl
-        _ = residue A (⟨y, hy⟩ : A) := A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI _
-  · have hσx : σ x ∉ A := fun hmem => hx (by
-      simpa using A.smul_mem_of_mem_decompositionSubgroup K (inv_mem hσ) hmem)
-    rw [reducePointVS_some_of_notMem _ _ hσx, reducePointVS_some_of_notMem _ _ hx]
 
 end Inertia
 
@@ -266,166 +209,9 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} (W : WeierstrassCurve A)
 
-p2m_open_scoped "WeierstrassCurve.Affine" in
-
-theorem Affine.notMem_nonunits_of_sub_negY_mem_nonunits (hΔ : (W.map (residue A)).Δ ≠ 0)
-    {x y : L} (h : (W.map A.subtype).toAffine.Equation x y) (hx : x ∈ A)
-    (hY : y - (W.map A.subtype).toAffine.negY x y ∈ A.nonunits) :
-    3 * x ^ 2 + 2 * (W.map A.subtype).toAffine.a₂ * x + (W.map A.subtype).toAffine.a₄ -
-      (W.map A.subtype).toAffine.a₁ * y ∉ A.nonunits := by
-  have hy : y ∈ A := Affine.Y_mem_of_X_mem W h hx
-
-  set eX : A := 3 * ⟨x, hx⟩ ^ 2 + 2 * W.a₂ * ⟨x, hx⟩ + W.a₄ - W.a₁ * ⟨y, hy⟩ with heX
-  set eY : A := ⟨y, hy⟩ - W.toAffine.negY ⟨x, hx⟩ ⟨y, hy⟩ with heY
-
-  have hcoeX : (eX : L) = 3 * x ^ 2 + 2 * (W.map A.subtype).toAffine.a₂ * x +
-      (W.map A.subtype).toAffine.a₄ - (W.map A.subtype).toAffine.a₁ * y := by
-    push_cast [heX]
-    rfl
-  have hcoeY : (eY : L) = y - (W.map A.subtype).toAffine.negY x y := by
-    have h1 : ((W.toAffine.negY ⟨x, hx⟩ ⟨y, hy⟩ : A) : L) = (W.map A.subtype).toAffine.negY x y :=
-      (Affine.map_negY A.subtype (⟨x, hx⟩ : A) (⟨y, hy⟩ : A)).symm
-    rw [heY]
-    push_cast
-    rw [h1]
-
-  have hns := Affine.nonsingular_residue W hΔ (x := ⟨x, hx⟩) (y := ⟨y, hy⟩) h
-  rw [Affine.nonsingular_iff] at hns
-
-  have hY0 : residue A eY = 0 := by
-    rw [← A.coe_mem_nonunits_iff_residue_eq_zero, hcoeY]
-    exact hY
-
-  have hX0 : residue A eX ≠ 0 := by
-    rcases hns.2 with hX | hY'
-    · intro h0
-      apply hX
-      rw [heX] at h0
-      simp only [map_sub, map_add, map_mul, map_pow, map_ofNat] at h0
-      show residue A W.a₁ * residue A ⟨y, hy⟩ = 3 * residue A ⟨x, hx⟩ ^ 2 +
-        2 * residue A W.a₂ * residue A ⟨x, hx⟩ + residue A W.a₄
-      linear_combination -h0
-    · exact absurd (by
-        show residue A ⟨y, hy⟩ = -residue A ⟨y, hy⟩ - residue A W.a₁ * residue A ⟨x, hx⟩ -
-          residue A W.a₃
-        rw [heY] at hY0
-        simp only [Affine.negY, map_sub, map_neg, map_mul] at hY0
-        linear_combination hY0) hY'
-
-  rw [← hcoeX, A.coe_mem_nonunits_iff_residue_eq_zero]
-  exact hX0
-
 section Slope
 
 variable [DecidableEq L]
-
-p2m_open_scoped "WeierstrassCurve.Affine" in
-
-theorem Affine.slope_notMem_of_sub_mem_nonunits (hΔ : (W.map (residue A)).Δ ≠ 0)
-    {x₁ x₂ y₁ y₂ : L} (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁)
-    (h₂ : (W.map A.subtype).toAffine.Equation x₂ y₂) (hx₁ : x₁ ∈ A) (hx₂ : x₂ ∈ A)
-    (hPQ : ¬(x₁ = x₂ ∧ y₁ = (W.map A.subtype).toAffine.negY x₂ y₂))
-    (hxx : x₁ - x₂ ∈ A.nonunits)
-    (hyy : y₁ - (W.map A.subtype).toAffine.negY x₂ y₂ ∈ A.nonunits) :
-    (W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂ ∉ A := by
-  have hy₁ : y₁ ∈ A := Affine.Y_mem_of_X_mem W h₁ hx₁
-  have hy₂ : y₂ ∈ A := Affine.Y_mem_of_X_mem W h₂ hx₂
-
-  have ha₁ : (W.map A.subtype).toAffine.a₁ ∈ A := SetLike.coe_mem W.a₁
-  have ha₂ : (W.map A.subtype).toAffine.a₂ ∈ A := SetLike.coe_mem W.a₂
-  have ha₃ : (W.map A.subtype).toAffine.a₃ ∈ A := SetLike.coe_mem W.a₃
-  have ha₄ : (W.map A.subtype).toAffine.a₄ ∈ A := SetLike.coe_mem W.a₄
-
-  have hnegY : (W.map A.subtype).toAffine.negY x₂ y₂ ∈ A := by
-    rw [Affine.negY]
-    exact A.toSubring.sub_mem (A.toSubring.sub_mem (A.toSubring.neg_mem hy₂)
-      (A.toSubring.mul_mem ha₁ hx₂)) ha₃
-  by_cases hx : x₁ = x₂
-  ·
-
-    have hy : y₁ ≠ (W.map A.subtype).toAffine.negY x₂ y₂ := fun h => hPQ ⟨hx, h⟩
-    have hy12 : y₁ = y₂ := (Affine.Y_eq_of_X_eq h₁ h₂ hx).resolve_right hy
-    rw [Affine.slope_of_Y_ne hx hy]
-
-    have hden : y₁ - (W.map A.subtype).toAffine.negY x₁ y₁ ∈ A.nonunits := by
-      rwa [← hx, ← hy12] at hyy
-    have hden0 : y₁ - (W.map A.subtype).toAffine.negY x₁ y₁ ≠ 0 := by
-      rw [sub_ne_zero]
-      intro hcon
-      exact hy (by rw [← hx, ← hy12]; exact hcon)
-
-    have hnum := Affine.notMem_nonunits_of_sub_negY_mem_nonunits W hΔ h₁ hx₁ hden
-    exact A.div_notMem hnum hden hden0
-  ·
-    by_cases hyy' : y₁ - y₂ ∈ A.nonunits
-    ·
-
-      rw [Affine.slope_of_X_ne hx]
-
-      have hden : y₁ - (W.map A.subtype).toAffine.negY x₁ y₁ ∈ A.nonunits := by
-        have key : y₁ - (W.map A.subtype).toAffine.negY x₁ y₁ =
-            (y₁ - (W.map A.subtype).toAffine.negY x₂ y₂) + (y₁ - y₂) +
-              (W.map A.subtype).toAffine.a₁ * (x₁ - x₂) := by
-          simp only [Affine.negY]
-          ring
-        rw [key]
-        exact add_mem (add_mem hyy hyy') (A.mul_mem_nonunits ha₁ hxx)
-
-      have hnum := Affine.notMem_nonunits_of_sub_negY_mem_nonunits W hΔ h₁ hx₁ hden
-
-      set N : L := x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + (W.map A.subtype).toAffine.a₂ * (x₁ + x₂) +
-        (W.map A.subtype).toAffine.a₄ - (W.map A.subtype).toAffine.a₁ * y₁ with hN
-      have hNunit : N ∉ A.nonunits := by
-        intro hmem
-        apply hnum
-        have key : 3 * x₁ ^ 2 + 2 * (W.map A.subtype).toAffine.a₂ * x₁ +
-            (W.map A.subtype).toAffine.a₄ - (W.map A.subtype).toAffine.a₁ * y₁ =
-            N - (x₁ + x₁ + x₂ + (W.map A.subtype).toAffine.a₂) * -(x₁ - x₂) := by
-          rw [hN]; ring
-        rw [key]
-        exact sub_mem hmem (A.mul_mem_nonunits
-          (add_mem (add_mem (add_mem hx₁ hx₁) hx₂) ha₂) (neg_mem hxx))
-
-      have hd0 : y₁ - (W.map A.subtype).toAffine.negY x₂ y₂ ≠ 0 := by
-        intro hd
-        apply hNunit
-        rw [hN]
-        have hid := Affine.sub_mul_sub_negY h₁ h₂
-        rw [hd, mul_zero] at hid
-        rcases mul_eq_zero.mp hid.symm with h | h
-        · exact absurd (sub_eq_zero.mp h) hx
-        · rw [h]
-          exact zero_mem _
-
-      have hslope : (y₁ - y₂) / (x₁ - x₂) = N / (y₁ - (W.map A.subtype).toAffine.negY x₂ y₂) := by
-        rw [div_eq_div_iff (sub_ne_zero.mpr hx) hd0, hN]
-        linear_combination Affine.sub_mul_sub_negY h₁ h₂
-      rw [hslope]
-      exact A.div_notMem hNunit hyy hd0
-    ·
-
-      rw [Affine.slope_of_X_ne hx]
-      exact A.div_notMem hyy' hxx (sub_ne_zero.mpr hx)
-
-p2m_open_scoped "WeierstrassCurve.Affine" in
-
-theorem Affine.addX_notMem_of_sub_mem_nonunits (hΔ : (W.map (residue A)).Δ ≠ 0)
-    {x₁ x₂ y₁ y₂ : L} (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁)
-    (h₂ : (W.map A.subtype).toAffine.Equation x₂ y₂) (hx₁ : x₁ ∈ A) (hx₂ : x₂ ∈ A)
-    (hPQ : ¬(x₁ = x₂ ∧ y₁ = (W.map A.subtype).toAffine.negY x₂ y₂))
-    (hxx : x₁ - x₂ ∈ A.nonunits)
-    (hyy : y₁ - (W.map A.subtype).toAffine.negY x₂ y₂ ∈ A.nonunits) :
-    (W.map A.subtype).toAffine.addX x₁ x₂ ((W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂) ∉ A := by
-  have hℓ := Affine.slope_notMem_of_sub_mem_nonunits W hΔ h₁ h₂ hx₁ hx₂ hPQ hxx hyy
-  set ℓ : L := (W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂
-  have ha₁ : (W.map A.subtype).toAffine.a₁ ∈ A := SetLike.coe_mem W.a₁
-  have ha₂ : (W.map A.subtype).toAffine.a₂ ∈ A := SetLike.coe_mem W.a₂
-
-  rw [show (W.map A.subtype).toAffine.addX x₁ x₂ ℓ =
-    ℓ * (ℓ + (W.map A.subtype).toAffine.a₁) +
-      (-(W.map A.subtype).toAffine.a₂ - x₁ - x₂) from by rw [Affine.addX]; ring]
-  exact A.add_notMem (A.mul_notMem hℓ (by simpa [add_comm] using A.add_notMem hℓ ha₁))
-    (A.toSubring.sub_mem (A.toSubring.sub_mem (A.toSubring.neg_mem ha₂) hx₁) hx₂)
 
 end Slope
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
@@ -769,36 +555,6 @@ theorem secant_slope_identity {x₁ y₁ x₂ y₂ : L}
     + (a1^2*x₁^2*y₁ - a1*a2*x₁^3 + 2*a1*a3*x₁*y₁ - a1*a4*x₁^2 - a1*a6*x₁ - a1*x₁^4
       - a2*a3*x₁^2 + a2*x₁^2*y₁ + a3^2*y₁ - a3*a4*x₁ - a3*a6 - a3*x₁^3 + a4*x₁*y₁ + a6*y₁
       + x₁^3*y₁) * h₂
-
-omit [DecidableEq L] in
-
-theorem tangent_slope_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    -(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁)
-      * ((W.map A.subtype).toAffine.a₁*x₁*y₁ - (W.map A.subtype).toAffine.a₂*x₁^2
-        + 2*(W.map A.subtype).toAffine.a₃*y₁ - 2*(W.map A.subtype).toAffine.a₄*x₁
-        - 3*(W.map A.subtype).toAffine.a₆ + y₁^2) =
-    (y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁))
-      * (3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination (3*(W.map A.subtype).toAffine.a₁*y₁ - 6*(W.map A.subtype).toAffine.a₂*x₁
-    - 3*(W.map A.subtype).toAffine.a₄ - 9*x₁^2) * h₁
-
-omit [DecidableEq L] in
-
-theorem tangent_intercept_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁) =
-      -(x₁^3 - (W.map A.subtype).toAffine.a₄*x₁ - 2*(W.map A.subtype).toAffine.a₆
-        + (W.map A.subtype).toAffine.a₃*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination 2 * h₁
 
 theorem slope_div_intercept_estimate {x₁ y₁ x₂ y₂ τ : L}
     (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁)
@@ -1292,200 +1048,11 @@ section Assembly
 
 variable [DecidableEq L]
 
-open _root_.WeierstrassCurve.Affine.Point in
-
-theorem formal_param_nsmul {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hx : x ∉ A) (j : ℕ) :
-    (j • (some x y h : (W.map A.subtype).toAffine.Point) = 0 → (j : L) ∈ A.nonunits) ∧
-    (∀ x' y' (h' : (W.map A.subtype).toAffine.Nonsingular x' y'),
-      j • (some x y h : (W.map A.subtype).toAffine.Point) = some x' y' h' →
-        x' ∉ A ∧ (-(x' / y')) / (-(x / y)) - (j : L) ∈ A.nonunits) := by
-
-  have hy0 : y ≠ 0 := Affine.Y_ne_zero_of_X_notMem W h.1 hx
-  have hx0 : x ≠ 0 := fun h0 => hx (h0 ▸ A.zero_mem)
-  have hτ : -(x / y) ∈ A.nonunits := A.nonunits.neg_mem (Affine.X_div_Y_mem_nonunits W h.1 hx)
-  have hτ0 : -(x / y) ≠ 0 := neg_ne_zero.mpr (div_ne_zero hx0 hy0)
-  have hself : (x / y) / -(x / y) ∈ A := by
-    rw [div_neg, div_self (div_ne_zero hx0 hy0)]
-    exact A.toSubring.neg_mem A.one_mem
-  induction j with
-  | zero =>
-    refine ⟨fun _ => by simp, fun x' y' h' heq => ?_⟩
-    rw [zero_smul] at heq
-    exact absurd heq.symm (some_ne_zero h')
-  | succ j ih =>
-    rw [succ_nsmul]
-
-    rcases hP : (j • (some x y h : (W.map A.subtype).toAffine.Point)) with _ | @⟨xj, yj, hj⟩
-    ·
-      have hj0 : (j : L) ∈ A.nonunits := (ih.1) hP
-      rw [← Affine.Point.zero_def, zero_add]
-      refine ⟨fun h0 => absurd h0 (some_ne_zero h), fun x' y' h' heq => ?_⟩
-      obtain ⟨rfl, rfl⟩ : x = x' ∧ y = y' := by
-        rwa [Affine.Point.some.injEq] at heq
-      refine ⟨hx, ?_⟩
-      rw [div_self hτ0, Nat.cast_succ]
-      have : (1 : L) - (j + 1) = -j := by ring
-      rw [this]
-      exact A.nonunits.neg_mem hj0
-    ·
-      have hIH := (ih.2) xj yj hj hP
-      obtain ⟨hxj, hcong⟩ := hIH
-      have htj : (xj / yj) / -(x / y) ∈ A := by
-        have h1 : -(xj / yj) / -(x / y) ∈ A := by
-          have := add_mem (A.nonunits_subset hcong) (show ((j : L)) ∈ A from by
-            simp)
-          simpa using this
-        simpa [neg_div] using A.toSubring.neg_mem h1
-      by_cases hcond : xj = x ∧ yj = (W.map A.subtype).toAffine.negY x y
-      ·
-        rw [add_of_Y_eq hcond.1 hcond.2]
-        refine ⟨fun _ => ?_, fun x' y' h' heq => absurd heq.symm (some_ne_zero h')⟩
-
-        have hneg := Affine.neg_formal_param_estimate (W := W) h.1 hx hτ0 hself
-        rw [hcond.1, hcond.2] at hcong
-        have key : ((j : L) + 1) =
-            ((-(x / y)) + (-(x / (W.map A.subtype).toAffine.negY x y))) / -(x / y)
-              - (-(x / (W.map A.subtype).toAffine.negY x y)) / -(x / y) + (j : L)
-              + (1 - (-(x / y)) / -(x / y)) := by
-          field_simp
-          ring1
-        rw [Nat.cast_succ, key]
-        have h1 : (1 : L) - (-(x / y)) / -(x / y) = 0 := by
-          rw [div_self hτ0]; ring
-        rw [h1, add_zero]
-        have h2 : -(x / (W.map A.subtype).toAffine.negY x y) / -(x / y) - (j : L)
-            ∈ A.nonunits := hcong
-        have h3 := A.nonunits.sub_mem hneg h2
-        have heq : ((-(x / y)) + (-(x / (W.map A.subtype).toAffine.negY x y))) / -(x / y)
-              - (-(x / (W.map A.subtype).toAffine.negY x y)) / -(x / y) + (j : L)
-            = ((-(x / y)) + (-(x / (W.map A.subtype).toAffine.negY x y))) / -(x / y)
-              - ((-(x / (W.map A.subtype).toAffine.negY x y)) / -(x / y) - (j : L)) := by
-          ring
-        rw [heq]
-        exact h3
-      ·
-        rw [add_some hcond]
-        refine ⟨fun h0 => absurd h0 (some_ne_zero _), fun x' y' h' heq => ?_⟩
-        obtain ⟨hx', hy'⟩ : (W.map A.subtype).toAffine.addX xj x
-            ((W.map A.subtype).toAffine.slope xj x yj y) = x' ∧
-            (W.map A.subtype).toAffine.addY xj x yj
-              ((W.map A.subtype).toAffine.slope xj x yj y) = y' := by
-          rwa [Affine.Point.some.injEq] at heq
-        subst hx'
-        subst hy'
-        obtain ⟨hadd1, hadd2⟩ := add_formal_param_estimate (W := W) hj.1 h.1 hxj hx hcond hτ hτ0
-          htj hself
-        refine ⟨hadd1, ?_⟩
-
-        have key : (-((W.map A.subtype).toAffine.addX xj x
-              ((W.map A.subtype).toAffine.slope xj x yj y)
-            / (W.map A.subtype).toAffine.addY xj x yj
-              ((W.map A.subtype).toAffine.slope xj x yj y))) / -(x / y) - ((j : ℕ) + 1 : L) =
-            ((-((W.map A.subtype).toAffine.addX xj x
-                ((W.map A.subtype).toAffine.slope xj x yj y)
-              / (W.map A.subtype).toAffine.addY xj x yj
-                ((W.map A.subtype).toAffine.slope xj x yj y)))
-              - (-(xj / yj)) - (-(x / y))) / -(x / y)
-            + ((-(xj / yj)) / -(x / y) - (j : L))
-            + ((-(x / y)) / -(x / y) - 1) := by
-          field_simp
-          ring1
-        rw [Nat.cast_succ, key]
-        refine add_mem (add_mem hadd2 ?_) ?_
-        · exact hcong
-        · rw [div_self hτ0, sub_self]
-          exact A.nonunits.zero_mem
-
 end Assembly
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
 
 end Affine
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
-
-open _root_.WeierstrassCurve.Affine _root_.P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve.Affine _root_.WeierstrassCurve.Affine.Point in
-
-theorem X_mem_of_nsmul_eq_zero' [DecidableEq L] {n : ℕ}
-    (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hP : n • (some x y h : (W.map A.subtype).toAffine.Point) = 0) : x ∈ A := by
-  by_contra hx
-  refine hn ?_
-  rw [← A.natCast_mem_nonunits_iff_residue_eq_zero]
-  exact (formal_param_nsmul (W := W) h hx n).1 hP
-
-theorem X_mem_of_nsmul_eq_zero'' [DecidableEq L] (_hΔ : (W.map (residue A)).Δ ≠ 0) {n : ℕ}
-    (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hP : n • (Affine.Point.some x y h : (W.map A.subtype).toAffine.Point) = 0) : x ∈ A :=
-  X_mem_of_nsmul_eq_zero' W hn h hP
-
-open _root_.WeierstrassCurve.Affine.Point in
-
-theorem some_eq_of_mem_inertia_of_nsmul_eq_zero' [DecidableEq L]
-    (hΔ : (W.map (residue A)).Δ ≠ 0)
-    {K : Type*} [Field K] [Algebra K L] {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K)
-    {n : ℕ} (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (h' : (W.map A.subtype).toAffine.Nonsingular (σ x) (σ y))
-    (hP : n • (some x y h : (W.map A.subtype).toAffine.Point) = 0)
-    (hP' : n • (some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) = 0) :
-    (some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) = some x y h := by
-
-  have hx : x ∈ A := X_mem_of_nsmul_eq_zero' W hn h hP
-  have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-  have hσx : σ x ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hx
-  have hσy : σ y ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hy
-
-  have hresx : σ x - x ∈ A.nonunits := by
-    rw [show σ x - x = (((⟨σ x, hσx⟩ : A) - ⟨x, hx⟩ : A) : L) from rfl,
-      A.coe_mem_nonunits_iff_residue_eq_zero, map_sub, sub_eq_zero]
-    exact A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI ⟨x, hx⟩
-  have hresy : σ y - y ∈ A.nonunits := by
-    rw [show σ y - y = (((⟨σ y, hσy⟩ : A) - ⟨y, hy⟩ : A) : L) from rfl,
-      A.coe_mem_nonunits_iff_residue_eq_zero, map_sub, sub_eq_zero]
-    exact A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI ⟨y, hy⟩
-
-  by_contra hne
-  have hnegns : (W.map A.subtype).toAffine.Nonsingular x ((W.map A.subtype).toAffine.negY x y) :=
-    (Affine.nonsingular_neg ..).mpr h
-  have hPQ : ¬(σ x = x ∧ σ y = (W.map A.subtype).toAffine.negY x
-      ((W.map A.subtype).toAffine.negY x y)) := by
-    rw [Affine.negY_negY]
-    exact fun ⟨hx', hy'⟩ => hne (by simp only [Affine.Point.some.injEq]; exact ⟨hx', hy'⟩)
-  have hQdef : (some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) - some x y h =
-      some _ _ (Affine.nonsingular_add h' hnegns hPQ) := by
-    rw [sub_eq_add_neg, neg_some, add_some hPQ]
-  have hQtor : n • ((some (σ x) (σ y) h' : (W.map A.subtype).toAffine.Point) - some x y h)
-      = 0 := by
-    rw [smul_sub, hP, hP', sub_zero]
-  have hQX : (W.map A.subtype).toAffine.addX (σ x) x
-      ((W.map A.subtype).toAffine.slope (σ x) x (σ y)
-        ((W.map A.subtype).toAffine.negY x y)) ∈ A := by
-    refine X_mem_of_nsmul_eq_zero' W hn (Affine.nonsingular_add h' hnegns hPQ) ?_
-    rw [← hQdef]
-    exact hQtor
-  refine Affine.addX_notMem_of_sub_mem_nonunits W hΔ h'.1 hnegns.1 hσx hx hPQ hresx ?_ hQX
-  rw [Affine.negY_negY]
-  exact hresy
-
-open _root_.WeierstrassCurve.Affine.Point in
-
-theorem fixed_of_mem_inertia_of_nsmul_eq_zero [DecidableEq L] {V : WeierstrassCurve L}
-    (W : WeierstrassCurve A) (hVW : W.map A.subtype = V)
-    (hΔ : (W.map (residue A)).Δ ≠ 0)
-    {K : Type*} [Field K] [Algebra K L] {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K)
-    {n : ℕ} (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : V.toAffine.Nonsingular x y)
-    (h' : V.toAffine.Nonsingular (σ x) (σ y))
-    (hP : n • (some x y h : V.toAffine.Point) = 0)
-    (hP' : n • (some (σ x) (σ y) h' : V.toAffine.Point) = 0) :
-    σ x = x ∧ σ y = y := by
-  subst hVW
-  have key := some_eq_of_mem_inertia_of_nsmul_eq_zero' W hΔ hσ hσI hn h h' hP hP'
-  rwa [Affine.Point.some.injEq] at key
 
 end WeierstrassCurve
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
@@ -1780,88 +1347,6 @@ section IntegralCase
 variable [DecidableEq L] [DecidableEq (ResidueField A)]
 variable {W} (hΔ : (W.map (residue A)).Δ ≠ 0)
 
-set_option maxHeartbeats 6400000 in
-
-theorem reducePointVS_add_of_mem {x₁ y₁ x₂ y₂ : L}
-    (h₁ : (W.map A.subtype).toAffine.Nonsingular x₁ y₁)
-    (h₂ : (W.map A.subtype).toAffine.Nonsingular x₂ y₂) (hx₁ : x₁ ∈ A) (hx₂ : x₂ ∈ A) :
-    reducePointVS hΔ (.some x₁ y₁ h₁ + .some x₂ y₂ h₂) =
-      reducePointVS hΔ (.some x₁ y₁ h₁) + reducePointVS hΔ (.some x₂ y₂ h₂) := by
-  have hy₁ : y₁ ∈ A := Affine.Y_mem_of_X_mem W h₁.1 hx₁
-  have hy₂ : y₂ ∈ A := Affine.Y_mem_of_X_mem W h₂.1 hx₂
-
-  rw [reducePointVS_some_of_mem _ _ hx₁, reducePointVS_some_of_mem _ _ hx₂]
-  by_cases hred : x₁ - x₂ ∈ A.nonunits ∧
-      y₁ - (W.map A.subtype).toAffine.negY x₂ y₂ ∈ A.nonunits
-  ·
-    obtain ⟨hredx, hredy⟩ := (residue_inverse_iff hx₁ hy₁ hx₂ hy₂).mpr hred
-    rw [Affine.Point.add_of_Y_eq hredx hredy]
-    by_cases hPQ : x₁ = x₂ ∧ y₁ = (W.map A.subtype).toAffine.negY x₂ y₂
-    ·
-      rw [Affine.Point.add_of_Y_eq hPQ.1 hPQ.2, reducePointVS_zero]
-    ·
-
-      rw [Affine.Point.add_some hPQ]
-      exact reducePointVS_some_of_notMem _ _
-        (Affine.addX_notMem_of_sub_mem_nonunits W hΔ h₁.1 h₂.1 hx₁ hx₂ hPQ hred.1 hred.2)
-  ·
-
-    obtain ⟨hsmem, hsres⟩ := slope_mem_residue_of_not_inverse h₁.1 h₂.1 hx₁ hx₂ hred
-
-    have hPQ : ¬(x₁ = x₂ ∧ y₁ = (W.map A.subtype).toAffine.negY x₂ y₂) := by
-      rintro ⟨hxe, hye⟩
-      exact hred ⟨by rw [hxe, sub_self]; exact A.nonunits.zero_mem,
-        by rw [hye, sub_self]; exact A.nonunits.zero_mem⟩
-
-    have hredk : ¬(residue A ⟨x₁, hx₁⟩ = residue A ⟨x₂, hx₂⟩ ∧
-        residue A ⟨y₁, hy₁⟩ =
-          (W.map (residue A)).toAffine.negY (residue A ⟨x₂, hx₂⟩) (residue A ⟨y₂, hy₂⟩)) :=
-      fun h => hred ((residue_inverse_iff hx₁ hy₁ hx₂ hy₂).mp h)
-    rw [Affine.Point.add_some hPQ, Affine.Point.add_some hredk]
-
-    have hX_coe : (W.map A.subtype).toAffine.addX x₁ x₂
-        ((W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂) =
-        ((W.toAffine.addX ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩
-          ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩ : A) : L) :=
-      Affine.map_addX (W' := W) A.subtype (⟨x₁, hx₁⟩ : A) (⟨x₂, hx₂⟩ : A)
-        ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩
-    have hY_coe : (W.map A.subtype).toAffine.addY x₁ x₂ y₁
-        ((W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂) =
-        ((W.toAffine.addY ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩ ⟨y₁, hy₁⟩
-          ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩ : A) : L) :=
-      Affine.map_addY (W' := W) A.subtype (⟨x₁, hx₁⟩ : A) (⟨y₁, hy₁⟩ : A) (⟨x₂, hx₂⟩ : A)
-        ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩
-    have hX_mem : (W.map A.subtype).toAffine.addX x₁ x₂
-        ((W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂) ∈ A := by
-      rw [hX_coe]; exact SetLike.coe_mem _
-    rw [reducePointVS_some_of_mem _ _ hX_mem]
-    refine some_congr' ?_ ?_ _ _
-    ·
-      calc residue A ⟨(W.map A.subtype).toAffine.addX x₁ x₂
-              ((W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂), hX_mem⟩
-          = residue A (W.toAffine.addX ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩
-              ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩) :=
-            A.residue_eq_of_coe_eq hX_mem hX_coe
-        _ = (W.map (residue A)).toAffine.addX (residue A ⟨x₁, hx₁⟩) (residue A ⟨x₂, hx₂⟩)
-              (residue A ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩) :=
-            (Affine.map_addX (W' := W) (residue A) (⟨x₁, hx₁⟩ : A) (⟨x₂, hx₂⟩ : A)
-              ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩).symm
-        _ = _ := by rw [hsres]
-    ·
-      calc residue A ⟨(W.map A.subtype).toAffine.addY x₁ x₂ y₁
-              ((W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂),
-              Affine.Y_mem_of_X_mem W (Affine.nonsingular_add h₁ h₂ hPQ).1 hX_mem⟩
-          = residue A (W.toAffine.addY ⟨x₁, hx₁⟩ ⟨x₂, hx₂⟩ ⟨y₁, hy₁⟩
-              ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩) :=
-            A.residue_eq_of_coe_eq _ hY_coe
-        _ = (W.map (residue A)).toAffine.addY (residue A ⟨x₁, hx₁⟩) (residue A ⟨x₂, hx₂⟩)
-              (residue A ⟨y₁, hy₁⟩)
-              (residue A ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩) :=
-            (Affine.map_addY (W' := W) (residue A) (⟨x₁, hx₁⟩ : A) (⟨y₁, hy₁⟩ : A)
-              (⟨x₂, hx₂⟩ : A)
-              ⟨(W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂, hsmem⟩).symm
-        _ = _ := by rw [hsres]
-
 end IntegralCase
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
 
@@ -1869,40 +1354,6 @@ section KernelCase
 
 variable [DecidableEq L] [DecidableEq (ResidueField A)]
 variable {W} (hΔ : (W.map (residue A)).Δ ≠ 0)
-
-theorem reducePointVS_add_of_notMem_of_notMem {x₁ y₁ x₂ y₂ : L}
-    (h₁ : (W.map A.subtype).toAffine.Nonsingular x₁ y₁)
-    (h₂ : (W.map A.subtype).toAffine.Nonsingular x₂ y₂) (hx₁ : x₁ ∉ A) (hx₂ : x₂ ∉ A) :
-    reducePointVS hΔ (.some x₁ y₁ h₁ + .some x₂ y₂ h₂) =
-      reducePointVS hΔ (.some x₁ y₁ h₁) + reducePointVS hΔ (.some x₂ y₂ h₂) := by
-
-  rw [reducePointVS_some_of_notMem _ _ hx₁, reducePointVS_some_of_notMem _ _ hx₂, add_zero]
-  by_cases hPQ : x₁ = x₂ ∧ y₁ = (W.map A.subtype).toAffine.negY x₂ y₂
-  · rw [Affine.Point.add_of_Y_eq hPQ.1 hPQ.2, reducePointVS_zero]
-  ·
-
-    have hy₁0 : y₁ ≠ 0 := Affine.Y_ne_zero_of_X_notMem W h₁.1 hx₁
-    have hy₂0 : y₂ ≠ 0 := Affine.Y_ne_zero_of_X_notMem W h₂.1 hx₂
-    have hx₁0 : x₁ ≠ 0 := fun h => hx₁ (h ▸ A.zero_mem)
-    have hx₂0 : x₂ ≠ 0 := fun h => hx₂ (h ▸ A.zero_mem)
-    have ht₁m : x₁ / y₁ ∈ A.nonunits := Affine.X_div_Y_mem_nonunits W h₁.1 hx₁
-    have ht₂m : x₂ / y₂ ∈ A.nonunits := Affine.X_div_Y_mem_nonunits W h₂.1 hx₂
-    have ht₁0 : x₁ / y₁ ≠ 0 := div_ne_zero hx₁0 hy₁0
-    have ht₂0 : x₂ / y₂ ≠ 0 := div_ne_zero hx₂0 hy₂0
-    have haddX : (W.map A.subtype).toAffine.addX x₁ x₂
-        ((W.map A.subtype).toAffine.slope x₁ x₂ y₁ y₂) ∉ A := by
-      rcases A.mem_or_inv_mem ((x₁ / y₁) / (x₂ / y₂)) with hcase | hcase
-      ·
-        refine (Affine.add_formal_param_estimate h₁.1 h₂.1 hx₁ hx₂ hPQ ht₂m ht₂0 hcase ?_).1
-        rw [div_self ht₂0]
-        exact A.one_mem
-      ·
-        rw [show ((x₁ / y₁) / (x₂ / y₂))⁻¹ = (x₂ / y₂) / (x₁ / y₁) by rw [inv_div]] at hcase
-        refine (Affine.add_formal_param_estimate h₁.1 h₂.1 hx₁ hx₂ hPQ ht₁m ht₁0 ?_ hcase).1
-        rw [div_self ht₁0]
-        exact A.one_mem
-    rw [Affine.Point.add_some hPQ]
-    exact reducePointVS_some_of_notMem _ _ haddX
 
 end KernelCase
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
@@ -1912,52 +1363,6 @@ section MixedCase
 variable [DecidableEq L] [DecidableEq (ResidueField A)]
 variable {W} (hΔ : (W.map (residue A)).Δ ≠ 0)
 
-theorem reducePointVS_add_of_mem_of_notMem {x₁ y₁ x₂ y₂ : L}
-    (h₁ : (W.map A.subtype).toAffine.Nonsingular x₁ y₁)
-    (h₂ : (W.map A.subtype).toAffine.Nonsingular x₂ y₂) (hx₁ : x₁ ∈ A) (hx₂ : x₂ ∉ A) :
-    reducePointVS hΔ (.some x₁ y₁ h₁ + .some x₂ y₂ h₂) =
-      reducePointVS hΔ (.some x₁ y₁ h₁) + reducePointVS hΔ (.some x₂ y₂ h₂) := by
-
-  rw [reducePointVS_some_of_notMem _ _ hx₂, add_zero]
-
-  have hPn : (W.map A.subtype).toAffine.Nonsingular x₁ ((W.map A.subtype).toAffine.negY x₁ y₁) :=
-    (Affine.nonsingular_neg _ _).mpr h₁
-  have hQn : (W.map A.subtype).toAffine.Nonsingular x₂ ((W.map A.subtype).toAffine.negY x₂ y₂) :=
-    (Affine.nonsingular_neg _ _).mpr h₂
-  have hPneg : (.some x₁ ((W.map A.subtype).toAffine.negY x₁ y₁) hPn :
-      (W.map A.subtype).toAffine.Point) = -(.some x₁ y₁ h₁) := (Affine.Point.neg_some h₁).symm
-  have hQneg : (.some x₂ ((W.map A.subtype).toAffine.negY x₂ y₂) hQn :
-      (W.map A.subtype).toAffine.Point) = -(.some x₂ y₂ h₂) := (Affine.Point.neg_some h₂).symm
-
-  cases hadd : (.some x₁ y₁ h₁ + .some x₂ y₂ h₂ : (W.map A.subtype).toAffine.Point) with
-  | zero =>
-
-    exfalso
-    have hP : (.some x₁ y₁ h₁ : (W.map A.subtype).toAffine.Point) = -(.some x₂ y₂ h₂) :=
-      eq_neg_of_add_eq_zero_left hadd
-    rw [← hQneg] at hP
-    simp only [Affine.Point.some.injEq] at hP
-    exact hx₂ (hP.1 ▸ hx₁)
-  | some X₃ Y₃ h₃ =>
-    by_cases hX₃ : X₃ ∈ A
-    ·
-      have hint := reducePointVS_add_of_mem hΔ h₃ hPn hX₃ hx₁
-      have hSnegP : (.some X₃ Y₃ h₃ : (W.map A.subtype).toAffine.Point) +
-          .some x₁ ((W.map A.subtype).toAffine.negY x₁ y₁) hPn = .some x₂ y₂ h₂ := by
-        rw [hPneg, ← hadd]; abel
-      rw [hSnegP, reducePointVS_some_of_notMem _ _ hx₂, hPneg, reducePointVS_neg,
-        ← sub_eq_add_neg] at hint
-      exact (sub_eq_zero.mp hint.symm)
-    ·
-      exfalso
-      have hker := reducePointVS_add_of_notMem_of_notMem hΔ h₃ hQn hX₃ hx₂
-      have hSnegQ : (.some X₃ Y₃ h₃ : (W.map A.subtype).toAffine.Point) +
-          .some x₂ ((W.map A.subtype).toAffine.negY x₂ y₂) hQn = .some x₁ y₁ h₁ := by
-        rw [hQneg, ← hadd]; abel
-      rw [hSnegQ, reducePointVS_some_of_mem _ _ hx₁, reducePointVS_some_of_notMem _ _ hX₃,
-        reducePointVS_some_of_notMem _ _ hx₂, add_zero] at hker
-      injection hker
-
 end MixedCase
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
 
@@ -1965,33 +1370,6 @@ section Homomorphism
 
 variable [DecidableEq L] [DecidableEq (ResidueField A)]
 variable {W} (hΔ : (W.map (residue A)).Δ ≠ 0)
-
-theorem reducePointVS_add (P Q : (W.map A.subtype).toAffine.Point) :
-    reducePointVS hΔ (P + Q) = reducePointVS hΔ P + reducePointVS hΔ Q := by
-  cases P with
-  | zero =>
-    show reducePointVS hΔ ((0 : (W.map A.subtype).toAffine.Point) + Q) =
-      reducePointVS hΔ (0 : (W.map A.subtype).toAffine.Point) + reducePointVS hΔ Q
-    rw [zero_add, reducePointVS_zero, zero_add]
-  | some x₁ y₁ h₁ =>
-    cases Q with
-    | zero =>
-      show reducePointVS hΔ (.some x₁ y₁ h₁ + (0 : (W.map A.subtype).toAffine.Point)) =
-        reducePointVS hΔ (.some x₁ y₁ h₁) + reducePointVS hΔ (0 : (W.map A.subtype).toAffine.Point)
-      rw [add_zero, reducePointVS_zero, add_zero]
-    | some x₂ y₂ h₂ =>
-      by_cases hx₁ : x₁ ∈ A <;> by_cases hx₂ : x₂ ∈ A
-      · exact reducePointVS_add_of_mem hΔ h₁ h₂ hx₁ hx₂
-      · exact reducePointVS_add_of_mem_of_notMem hΔ h₁ h₂ hx₁ hx₂
-      · rw [add_comm, add_comm (reducePointVS hΔ (.some x₁ y₁ h₁))]
-        exact reducePointVS_add_of_mem_of_notMem hΔ h₂ h₁ hx₂ hx₁
-      · exact reducePointVS_add_of_notMem_of_notMem hΔ h₁ h₂ hx₁ hx₂
-
-noncomputable def reduceHomVS :
-    (W.map A.subtype).toAffine.Point →+ (W.map (residue A)).toAffine.Point where
-  toFun := reducePointVS hΔ
-  map_zero' := reducePointVS_zero hΔ
-  map_add' := reducePointVS_add hΔ
 
 end Homomorphism
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
@@ -2229,19 +1607,6 @@ private theorem _root_.WeierstrassCurve.reducePointSmooth_some_of_singular {x y 
   exact dif_neg fun hcon => hsing hcon
 
 p2m_export "WeierstrassCurve" "reducePointSmooth_some_of_singular"
-
-theorem reducePointSmooth_eq_reducePointVS (hΔ : (W.map (residue A)).Δ ≠ 0)
-    (P : (W.map A.subtype).toAffine.Point) :
-    W.reducePointSmooth P = reducePointVS hΔ P := by
-  cases P with
-  | zero => rfl
-  | some x y h =>
-    by_cases hx : x ∈ A
-    · rw [W.reducePointSmooth_some_of_mem h hx
-        (Affine.nonsingular_residue W hΔ (x := ⟨x, hx⟩)
-          (y := ⟨y, Affine.Y_mem_of_X_mem W h.1 hx⟩) h.1),
-        reducePointVS_some_of_mem _ _ hx]
-    · rw [W.reducePointSmooth_some_of_notMem h hx, reducePointVS_some_of_notMem _ _ hx]
 
 private theorem _root_.WeierstrassCurve.reducePointSmooth_neg (P : (W.map A.subtype).toAffine.Point) :
     W.reducePointSmooth (-P) = -W.reducePointSmooth P := by
@@ -2879,16 +2244,6 @@ p2m_export "WeierstrassCurve" "zeroComponentSubgroup"
 theorem mem_zeroComponentSubgroup_iff {P : (W.map A.subtype).toAffine.Point} :
     P ∈ W.zeroComponentSubgroup ↔ W.HasNonsingularReduction P := Iff.rfl
 
-theorem zeroComponentSubgroup_eq_top_of_good (hΔ : (W.map (residue A)).Δ ≠ 0) :
-    W.zeroComponentSubgroup = ⊤ := by
-  refine AddSubgroup.ext fun P => ?_
-  simp only [AddSubgroup.mem_top, iff_true]
-  exact W.hasNonsingularReduction_of_good hΔ P
-
-theorem nonIntegralLocus_le_zeroComponentSubgroup :
-    W.nonIntegralLocus ≤ W.zeroComponentSubgroup := fun _ hP =>
-  W.hasNonsingularReduction_of_mem_nonIntegralLocus hP
-
 private theorem _root_.WeierstrassCurve.mem_zeroComponentSubgroup_iff_disj {P : (W.map A.subtype).toAffine.Point} :
     P ∈ W.zeroComponentSubgroup ↔
       (P = 0 ∨ ∃ (x y : L) (h : (W.map A.subtype).toAffine.Nonsingular x y),
@@ -2915,24 +2270,6 @@ private theorem _root_.WeierstrassCurve.mem_zeroComponentSubgroup_iff_disj {P : 
         · exact hns
 
 p2m_export "WeierstrassCurve" "mem_zeroComponentSubgroup_iff_disj"
-omit [DecidableEq (ResidueField A)] in
-
-theorem mem_nonIntegralLocus_iff_disj {P : (W.map A.subtype).toAffine.Point} :
-    P ∈ W.nonIntegralLocus ↔
-      (P = 0 ∨ ∃ (x y : L) (h : (W.map A.subtype).toAffine.Nonsingular x y),
-        P = .some x y h ∧ x ∉ A) := by
-  cases P with
-  | zero => exact ⟨fun _ => Or.inl rfl, fun _ => W.nonIntegralLocus.zero_mem⟩
-  | some x y h =>
-    rw [W.mem_nonIntegralLocus_some_iff h]
-    constructor
-    · intro hx
-      exact Or.inr ⟨x, y, h, rfl, hx⟩
-    · rintro (h0 | ⟨x', y', h', heq, hx'⟩)
-      · exact absurd h0 (Affine.Point.some_ne_zero h)
-      · obtain ⟨rfl, rfl⟩ : x = x' ∧ y = y' := by rwa [Affine.Point.some.injEq] at heq
-        exact hx'
-
 private noncomputable def _root_.WeierstrassCurve.zeroComponentReduction :
     W.zeroComponentSubgroup →+ (W.map (residue A)).toAffine.Point where
   toFun P := W.reducePointSmooth P.1
@@ -2940,39 +2277,6 @@ private noncomputable def _root_.WeierstrassCurve.zeroComponentReduction :
   map_add' P Q := W.reducePointSmooth_add_of_hasNonsingularReduction P.2 Q.2
 
 p2m_export "WeierstrassCurve" "zeroComponentReduction"
-theorem zeroComponentReduction_apply (P : W.zeroComponentSubgroup) :
-    W.zeroComponentReduction P = W.reducePointSmooth P.1 := rfl
-
-theorem zeroComponentReduction_some {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hx : x ∈ A) (hy : y ∈ A)
-    (hns : (W.map (residue A)).toAffine.Nonsingular (residue A ⟨x, hx⟩) (residue A ⟨y, hy⟩))
-    (hmem : (.some x y h : (W.map A.subtype).toAffine.Point) ∈ W.zeroComponentSubgroup) :
-    W.zeroComponentReduction ⟨.some x y h, hmem⟩ =
-      .some (residue A ⟨x, hx⟩) (residue A ⟨y, hy⟩) hns :=
-  W.reducePointSmooth_some_of_mem h hx hns
-
-theorem zeroComponentReduction_eq_zero_iff_mem (P : W.zeroComponentSubgroup) :
-    W.zeroComponentReduction P = 0 ↔ (P : (W.map A.subtype).toAffine.Point) ∈ W.nonIntegralLocus :=
-  ⟨fun h0 => W.mem_nonIntegralLocus_of_reducePointSmooth_eq_zero P.2 h0,
-    fun hP => W.reducePointSmooth_eq_zero_of_mem_nonIntegralLocus hP⟩
-
-theorem zeroComponentReduction_eq_zero_iff (P : W.zeroComponentSubgroup) :
-    W.zeroComponentReduction P = 0 ↔
-      ((P : (W.map A.subtype).toAffine.Point) = 0 ∨
-        ∃ (x y : L) (h : (W.map A.subtype).toAffine.Nonsingular x y),
-          (P : (W.map A.subtype).toAffine.Point) = .some x y h ∧ x ∉ A) := by
-  rw [zeroComponentReduction_eq_zero_iff_mem, mem_nonIntegralLocus_iff_disj]
-
-omit [DecidableEq (ResidueField A)] in
-
-theorem eq_zero_of_mem_nonIntegralLocus_of_nsmul_eq_zero {n : ℕ} (hn : (n : ResidueField A) ≠ 0)
-    {P : (W.map A.subtype).toAffine.Point} (hP : P ∈ W.nonIntegralLocus) (hnP : n • P = 0) :
-    P = 0 := by
-  cases P with
-  | zero => rfl
-  | some x y h =>
-    exact absurd (X_mem_of_nsmul_eq_zero' W hn h hnP) ((W.mem_nonIntegralLocus_some_iff h).mp hP)
-
 end Carrier
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
 
@@ -3069,11 +2373,6 @@ namespace ValuationSubring
 p2m_export "ValuationSubring" "subtype coe_mem_nonunits_iff neg_mem inertiaSubgroup toSubring ext mem_nonunits_iff_or zero_mem nonunits mem_nonunits_iff smul_mem_pointwise_smul inv_mem_nonunits_iff mem_top mul_mem one_mem mem_or_inv_mem nonunits_subset add_mem decompositionSubgroup valuation_le_one_iff algebra valuation subtype_injective LiesOverPrime smul_mem_of_mem_decompositionSubgroup residue_smul_eq_of_mem_inertiaSubgroup"
 p2m_open "ValuationSubring"
 
-theorem charP_residueField_of_liesOverPrime {L : Type*} [Field L] (A : ValuationSubring L)
-    {q : ℕ} (hq : q.Prime) (hA : A.LiesOverPrime q) :
-    CharP (IsLocalRing.ResidueField A) q :=
-  (CharP.charP_iff_prime_eq_zero hq).mpr ((A.natCast_mem_nonunits_iff_residue_eq_zero q).mp hA)
-
 end ValuationSubring
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"
 
@@ -3105,10 +2404,6 @@ private noncomputable def _root_.WeierstrassCurve.tfModel : WeierstrassCurve A :
       rw [eq_intCast, map_intCast]; exact intCast_mem A _⟩⟩
 
 p2m_export "WeierstrassCurve" "tfModel"
-
-theorem tfModel_map_subtype :
-    (W.tfModel A).map A.subtype = (W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ) :=
-  rfl
 
 private theorem residue_mk_algebraMap_intCast (z : ℤ)
     (hz : algebraMap ℚ (AlgebraicClosure ℚ) ((Int.castRingHom ℚ) z) ∈ A) :
@@ -3151,35 +2446,6 @@ private theorem _root_.WeierstrassCurve.smul_mem_zeroComponentSubgroup_tfModel [
       (σ.commutes _) (σ.commutes _) (σ.commutes _) h _ hP
 
 p2m_export "WeierstrassCurve" "smul_mem_zeroComponentSubgroup_tfModel"
-
-theorem smul_sub_mem_nonIntegralLocus_tfModel [DecidableEq (ResidueField A)]
-    {σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)} (hσ : σ ∈ A.decompositionSubgroup ℚ)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup ℚ) ∈ A.inertiaSubgroup ℚ)
-    {P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point}
-    (hP : (P : ((W.tfModel A).map A.subtype).toAffine.Point) ∈ (W.tfModel A).zeroComponentSubgroup) :
-    ((σ • P - P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point) :
-      ((W.tfModel A).map A.subtype).toAffine.Point) ∈ (W.tfModel A).nonIntegralLocus := by
-  have hσP := W.smul_mem_zeroComponentSubgroup_tfModel A hσ hP
-  have hnP : ((-P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point) :
-      ((W.tfModel A).map A.subtype).toAffine.Point) ∈ (W.tfModel A).zeroComponentSubgroup :=
-    (W.tfModel A).zeroComponentSubgroup.neg_mem hP
-  have hD : ((σ • P - P : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).Point) :
-      ((W.tfModel A).map A.subtype).toAffine.Point) ∈ (W.tfModel A).zeroComponentSubgroup :=
-    (W.tfModel A).zeroComponentSubgroup.sub_mem hσP hP
-  refine (W.tfModel A).mem_nonIntegralLocus_of_reducePointSmooth_eq_zero hD ?_
-
-  have hred : (W.tfModel A).reducePointSmooth (σ • P) = (W.tfModel A).reducePointSmooth P := by
-    rcases P with _ | ⟨x, y, h⟩
-    · rfl
-    · exact (W.tfModel A).reducePointSmooth_some_apply_of_mem_inertia hσ hσI h _
-  have e1 : (W.tfModel A).reducePointSmooth (σ • P - P) =
-      (W.tfModel A).reducePointSmooth (σ • P + -P) := by rw [sub_eq_add_neg]
-  have e2 : (W.tfModel A).reducePointSmooth (σ • P + -P) =
-      (W.tfModel A).reducePointSmooth (σ • P) + (W.tfModel A).reducePointSmooth (-P) :=
-    (W.tfModel A).reducePointSmooth_add_of_hasNonsingularReduction hσP hnP
-  have e3 : (W.tfModel A).reducePointSmooth (-P) = -(W.tfModel A).reducePointSmooth P :=
-    (W.tfModel A).reducePointSmooth_neg P
-  rw [e1, e2, e3, hred, add_neg_cancel]
 
 end TFBridge
 p2m_reactivate "P2MW.S_WeierstrassCurve_inZeroComponentAt_smul.WeierstrassCurve"

@@ -33,11 +33,6 @@ set_option maxHeartbeats 12800000
 
 section
 namespace IsLocalRing p2m_export "IsLocalRing" "isField_iff_maximalIdeal_eq eq_maximalIdeal ResidueField maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal mem_maximalIdeal ResidueField.mapEquiv notMem_maximalIdeal residue_surjective local_hom_TFAE residue" end IsLocalRing
-p2m_open_scoped "IsLocalRing" in
-theorem IsLocalRing.maximalIdeal_le {R : Type*} [CommSemiring R] [IsLocalRing R] {J : Ideal R}
-    (hJ : J ≠ ⊤) (h : IsLocalRing.maximalIdeal R ≤ J) :
-    J.IsMaximal :=
-  (IsLocalRing.maximalIdeal.isMaximal R).eq_of_le hJ h ▸ IsLocalRing.maximalIdeal.isMaximal R
 end
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.deg Place.FiniteResidue Place.ord Divisor Divisor.degree Divisor.degree_single HasPrincipalDivisors Pic0 Place.ord_smul Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.FiniteResidue.finite Place.toValuationSubring Place.mem_maximalIdeal_iff_adicValuation_lt_one Place.isEquiv_adicValuation_ofHeightOneSpectrum Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.differentialCoeff_zero Place.ordDifferential diagonalHom diagonalHom_apply diagonal_mem_adeleSpace HasCanonicalDivisor HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTerm kaehlerResidueTermKFam kaehlerResidueTermKFam_apply kaehlerResidueTermKFam_support_finite_of_adeleSpace weilOfKaehlerK weilOfKaehlerK_apply ResidueTheoremK HasCanonicalLocalResidueKStar.dataKStar Place.mem_fiber Place.valuationSubringAlgebra Place.finite_setOf_restrict_eq kwHgfV352_algebraMap_mem_adicCompletionIntegers_iff kwHgfV352_exists_sub_mem_adicCompletionIntegers kaehlerPullback kaehlerCotrace kwHgfV352_localResidueCompletion kwHgfV352_completionTraceAt KwHgfV352CompletionTraceSum FiberKaehlerCotraceResidueIdentityK CotraceResidueIdentityOnFiberLocalizedK Place.finiteResidue_of_deg_pos kaehlerResidueTerm_support_finite_of_adeleSpace weilOfKaehler weilOfKaehler_apply ResidueTheorem algebraAlong isScalarTower_along isIntegral_along FiniteAlong SeparableAlong FibreResidueIdentityAlong residueTraceCompletionCommute_v2 completionTraceSum_of_isSeparable Place.ord_prod"
@@ -337,40 +332,6 @@ p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~mem_iff_ord_n
 section SinglePlace
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
-theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
-theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
-
-theorem exists_ord_pos : ∃ f : F, f ≠ 0 ∧ 0 < v.ord f := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  refine ⟨(π : F), ?_, ?_⟩
-  · simpa [ne_eq, ZeroMemClass.coe_eq_zero] using hπ.ne_zero
-  · rw [v.ord_coe_irreducible hπ]
-    exact one_pos
 
 end SinglePlace
 
@@ -1166,46 +1127,6 @@ p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlon
 section Assembly
 
 variable (v : Place K F)
-
-theorem sum_ramificationIndex_mul_inertiaDeg [HasPrincipalDivisors K F'] :
-    ∑ w ∈ v.fiber F', (w.ramificationIndex F : ℤ) * (w.inertiaDeg F : ℤ)
-      = (Module.finrank F F' : ℤ) := by
-  classical
-  have hkey := Ideal.sum_ramification_inertia (integralClosureAt F' v) F F'
-    (p := IsLocalRing.maximalIdeal v.toValuationSubring) (maximalIdeal_ne_bot v)
-  rw [← hkey]
-  push_cast
-  refine Finset.sum_bij
-    (fun w hw => (fiberCenter F' v (Place.mem_fiber.mp hw)).asIdeal) ?_ ?_ ?_ ?_
-  ·
-    intro w hw
-    rw [IsDedekindDomain.mem_primesOverFinset_iff (maximalIdeal_ne_bot v)]
-    exact ⟨(fiberCenter F' v (Place.mem_fiber.mp hw)).isPrime,
-      fiberCenter_liesOver (Place.mem_fiber.mp hw)⟩
-  ·
-    intro w hw w' hw' h
-    exact eq_of_fiberCenter_eq (Place.mem_fiber.mp hw) (Place.mem_fiber.mp hw')
-      (HeightOneSpectrum.ext h)
-  ·
-    intro P hP
-    rw [IsDedekindDomain.mem_primesOverFinset_iff (maximalIdeal_ne_bot v)] at hP
-    obtain ⟨hP1, hP2⟩ := hP
-    have hPne : P ≠ ⊥ := by
-      intro h
-      apply maximalIdeal_ne_bot v
-      have h2 := hP2.over
-      rw [h, Ideal.under_def, Ideal.comap_bot_of_injective _
-        (algebraMap_integralClosureAt_injective v)] at h2
-      exact h2
-    refine ⟨placeOfPrime ⟨P, hP1, hPne⟩,
-      Place.mem_fiber.mpr (restrict_placeOfPrime ⟨P, hP1, hPne⟩), ?_⟩
-    exact congrArg HeightOneSpectrum.asIdeal
-      (fiberCenter_placeOfPrime (⟨P, hP1, hPne⟩ :
-        HeightOneSpectrum (integralClosureAt F' v)))
-  ·
-    intro w hw
-    rw [ramificationIndex_eq_ramificationIdx_fiberCenter (Place.mem_fiber.mp hw),
-      inertiaDeg_eq_inertiaDeg_fiberCenter (Place.mem_fiber.mp hw)]
 
 end Assembly
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve"
@@ -2206,15 +2127,6 @@ p2m_open "WithZeroMulInt P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_sepa
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
 
-theorem kw_ffgc_norm_adicCompletion_eq (x : V.adicCompletion) :
-    letI := kw_ffgc_rankOne_adicCompletion V
-    ‖x‖ = (WithZeroMulInt.toNNReal (two_ne_zero) (Valued.v x) : ℝ) := by
-  letI := kw_ffgc_rankOne_adicCompletion V
-  have h := valueGroup₀_equiv_withZeroMulInt_restrict_apply_of_surjective
-    (V.heightOneSpectrum.valuedAdicCompletion_surjective F) x
-  simp only [Valued.toNormedField.norm_def, Valuation.RankOne.hom]
-  rw [← h]; rfl
-
 end SpectralSetup
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place"
 
@@ -2228,21 +2140,6 @@ variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra 
 variable (F)
 variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
 
-theorem kw_ffgc_absoluteValue_extends (c : (W.restrict F).adicCompletion) :
-    letI := kw_ffgc_rankOne_adicCompletion (W.restrict F)
-    kw_ffgc_absoluteValue F W
-      (algebraMap (W.restrict F).adicCompletion W.adicCompletion c) = ‖c‖ := by
-  letI := kw_ffgc_rankOne_adicCompletion (W.restrict F)
-  letI := kw_ffgc_rankOne_adicCompletion W
-  have hr : (0 : ℝ) < (W.ramificationIndex F : ℝ) :=
-    Nat.cast_pos.mpr (W.ramificationIndex_pos (F := F))
-  show ‖algebraMap (W.restrict F).adicCompletion W.adicCompletion c‖
-      ^ ((W.ramificationIndex F : ℝ))⁻¹ = ‖c‖
-  rw [kw_ffgc_norm_adicCompletion_eq W, kw_ffgc_norm_adicCompletion_eq (W.restrict F),
-    kw_ffgc_algebraMap_adicCompletionComap_eq, kw_ffgc_valued_adicCompletionComap,
-    map_pow, NNReal.coe_pow, ← Real.rpow_natCast, ← Real.rpow_mul (NNReal.coe_nonneg _),
-    mul_inv_cancel₀ hr.ne', Real.rpow_one]
-
 end AbsoluteValue
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place"
 
@@ -2253,74 +2150,6 @@ p2m_open_scoped "Valued P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separ
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 variable (F)
 variable [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F'] (W : Place K F')
-
-theorem kw_ffgc_isIntegral_adicCompletionIntegers_of_algebraic
-    [Algebra.IsAlgebraic (W.restrict F).adicCompletion W.adicCompletion]
-    (x : W.adicCompletionIntegers) :
-    _root_.IsIntegral (W.restrict F).adicCompletionIntegers x := by
-  letI := kw_ffgc_rankOne_adicCompletion (W.restrict F)
-  letI := kw_ffgc_rankOne_adicCompletion W
-  letI : NontriviallyNormedField (W.restrict F).adicCompletion :=
-    Valued.toNontriviallyNormedField (W.restrict F).adicCompletion ℤᵐ⁰
-  haveI : IsUltrametricDist (W.restrict F).adicCompletion :=
-    IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm
-      (fun a b => Valuation.norm_add_le Valued.v a b)
-  have hr : (0 : ℝ) < ((W.ramificationIndex F : ℝ))⁻¹ :=
-    inv_pos.mpr (Nat.cast_pos.mpr (W.ramificationIndex_pos (F := F)))
-
-  have hxn : ‖(x : W.adicCompletion)‖ ≤ 1 :=
-    (Valued.toNormedField.norm_le_one_iff).mpr x.2
-
-  have hsn : spectralNorm (W.restrict F).adicCompletion W.adicCompletion
-        (x : W.adicCompletion)
-      = ‖(x : W.adicCompletion)‖ ^ ((W.ramificationIndex F : ℝ))⁻¹ :=
-    (spectralNorm_unique_field_norm_ext (f := kw_ffgc_absoluteValue F W)
-      (kw_ffgc_absoluteValue_extends F W) (x : W.adicCompletion)).symm
-
-  have hspec : spectralValue (minpoly (W.restrict F).adicCompletion
-      (x : W.adicCompletion)) ≤ 1 := by
-    show spectralNorm (W.restrict F).adicCompletion W.adicCompletion
-      (x : W.adicCompletion) ≤ 1
-    rw [hsn]; exact Real.rpow_le_one (norm_nonneg _) hxn hr.le
-  have hmon : (minpoly (W.restrict F).adicCompletion (x : W.adicCompletion)).Monic :=
-    minpoly.monic (Algebra.IsAlgebraic.isAlgebraic
-      (R := (W.restrict F).adicCompletion) (x : W.adicCompletion)).isIntegral
-
-  have hlift : minpoly (W.restrict F).adicCompletion (x : W.adicCompletion)
-      ∈ Polynomial.lifts (algebraMap (W.restrict F).adicCompletionIntegers
-          (W.restrict F).adicCompletion) := by
-    refine (Polynomial.lifts_iff_coeff_lifts _).mpr fun n => ⟨⟨_, ?_⟩, rfl⟩
-    exact (Valued.toNormedField.norm_le_one_iff).mp
-      ((spectralValue_le_one_iff hmon).mp hspec n)
-  obtain ⟨P, hP, -, hPmon⟩ := Polynomial.lifts_and_degree_eq_and_monic hlift hmon
-
-  have hxintW : _root_.IsIntegral (W.restrict F).adicCompletionIntegers (x : W.adicCompletion) := by
-    refine ⟨P, hPmon, ?_⟩
-    rw [← Polynomial.aeval_def,
-      ← Polynomial.aeval_map_algebraMap (W.restrict F).adicCompletion, hP, minpoly.aeval]
-  exact (isIntegral_algHom_iff
-    (IsScalarTower.toAlgHom (W.restrict F).adicCompletionIntegers
-      W.adicCompletionIntegers W.adicCompletion)
-    Subtype.val_injective).mp hxintW
-
-theorem kw_ffgc_isIntegralClosure_adicCompletionIntegers
-    [Algebra.IsAlgebraic (W.restrict F).adicCompletion W.adicCompletion] :
-    IsIntegralClosure W.adicCompletionIntegers (W.restrict F).adicCompletionIntegers
-      W.adicCompletion where
-  algebraMap_injective := Subtype.val_injective
-  isIntegral_iff {x} := by
-    constructor
-    · intro hx
-      have hxW : _root_.IsIntegral W.adicCompletionIntegers x := hx.tower_top
-      haveI : IsIntegrallyClosed W.adicCompletionIntegers :=
-        Valuation.Integers.isIntegrallyClosed
-          (HeightOneSpectrum.adicCompletionIntegers.integers
-            (K := F') (v := W.heightOneSpectrum))
-      exact IsIntegrallyClosed.isIntegral_iff.mp hxW
-    · rintro ⟨y, rfl⟩
-      exact (kw_ffgc_isIntegral_adicCompletionIntegers_of_algebraic F W y).map
-        (IsScalarTower.toAlgHom (W.restrict F).adicCompletionIntegers
-          W.adicCompletionIntegers W.adicCompletion)
 
 end IntegralClosure
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place"
@@ -2401,10 +2230,6 @@ p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlon
 section ResidueCompletion
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (V : Place K F)
-
-def kw_ffgc_residueFieldEquivCompletionResidueField :
-    V.ResidueField ≃+* IsLocalRing.ResidueField V.adicCompletionIntegers :=
-  ResidueFieldEquivCompletionResidueField F V.heightOneSpectrum
 
 end ResidueCompletion
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place"
@@ -2626,19 +2451,6 @@ p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~mem_iff_ord_n
 
 variable (v : Place K F)
 
-theorem subsingleton_canonicalLocalResidueDataK_of_surj
-    (hsurj : Function.Surjective (algebraMap K v.ResidueField)) :
-    Subsingleton v.CanonicalLocalResidueDataK := by
-  constructor
-  intro R₁ R₂
-  have hres : R₁.res = R₂.res := by
-    ext f
-    obtain ⟨n, hn⟩ := v.exists_mem_poleSubmodule f
-    exact v.canonicalLocalResidueDataK_agree_on_poleSubmodule_of_surj hsurj R₁ R₂ n hn
-  obtain ⟨⟨r₁, h₁a, h₁b⟩, h₁c⟩ := R₁
-  obtain ⟨⟨r₂, h₂a, h₂b⟩, h₂c⟩ := R₂
-  congr 2
-
 end Place
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place"
 
@@ -2677,40 +2489,6 @@ variable [Algebra K E] [Algebra K F] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F] [HasPrincipalDivisors K F]
 
 variable {M : Type*} [AddCommMonoid M]
-
-theorem finsum_place_eq_finsum_fiber_sum (g : Place K F → M)
-    (hg : (Function.support g).Finite) :
-    ∑ᶠ w, g w = ∑ᶠ v : Place K E, ∑ w ∈ v.fiber F, g w := by
-  classical
-  set S := hg.toFinset with hS
-  set T := S.image (fun w => w.restrict E) with hT
-
-  rw [finsum_eq_finsetSum_of_support_subset g
-    (s := S) (fun w hw => (hS ▸ hg.mem_toFinset.mpr hw))]
-
-  have hsup : Function.support (fun v : Place K E => ∑ w ∈ v.fiber F, g w) ⊆ ↑T := by
-    intro v hv
-    simp only [Function.mem_support] at hv
-    obtain ⟨w, hwfib, hwne⟩ := Finset.exists_ne_zero_of_sum_ne_zero hv
-    exact Finset.mem_coe.mpr (hT ▸ Finset.mem_image.mpr
-      ⟨w, hS ▸ hg.mem_toFinset.mpr hwne, Place.mem_fiber.mp hwfib⟩)
-  rw [finsum_eq_finsetSum_of_support_subset _ hsup]
-
-  have hfib : ∀ v ∈ T, ∑ w ∈ v.fiber F, g w
-      = ∑ w ∈ S with w.restrict E = v, g w := by
-    intro v _
-    refine (Finset.sum_subset ?_ ?_).symm
-    · intro w hw
-      exact Place.mem_fiber.mpr (Finset.mem_filter.mp hw).2
-    · intro w hwfib hwfilt
-
-      by_contra hgw
-      exact hwfilt (Finset.mem_filter.mpr
-        ⟨hS ▸ hg.mem_toFinset.mpr hgw, Place.mem_fiber.mp hwfib⟩)
-  rw [Finset.sum_congr rfl hfib]
-
-  exact (Finset.sum_fiberwise_of_maps_to
-    (fun w hw => hT ▸ Finset.mem_image.mpr ⟨w, hw, rfl⟩) g).symm
 
 end FiberReindex
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place"
@@ -3214,11 +2992,6 @@ private theorem _root_.AlgebraicCurve.Place.mem_regularPoleSubmodule (w : Place 
       ↔ w.uniformizer ^ n * (f * w.differentialCoeff ωF) ∈ w.toValuationSubring := Iff.rfl
 
 p2m_export "AlgebraicCurve.Place" "mem_regularPoleSubmodule"
-theorem regularPoleSubmodule_zero (w : Place K F) (ωF : Ω[F⁄K]) :
-    w.regularPoleSubmodule ωF 0 = w.regularSubmodule ωF := by
-  ext f
-  simp only [mem_regularPoleSubmodule, pow_zero, one_mul, mem_regularSubmodule]
-
 private theorem _root_.AlgebraicCurve.Place.regularPoleSubmodule_mono (w : Place K F) (ωF : Ω[F⁄K]) :
     Monotone (w.regularPoleSubmodule ωF) :=
   fun _ _ hmn => Submodule.comap_mono (w.poleSubmodule_mono hmn)
@@ -4341,15 +4114,6 @@ variable (K E F : Type*) [Field K] [Field E] [Field F]
 
 variable {K E F}
 
-theorem kaehlerCotrace_D (e : E) :
-    kaehlerCotrace K E F (KaehlerDifferential.D K E e)
-      = KaehlerDifferential.D K F (algebraMap E F e) :=
-  KaehlerDifferential.map_D K K E F e
-
-theorem kaehlerCotrace_smul_algebraMap (e : E) (ωE : Ω[E⁄K]) :
-    kaehlerCotrace K E F (e • ωE) = (algebraMap E F e) • kaehlerCotrace K E F ωE := by
-  rw [LinearMap.map_smul, algebra_compatible_smul F e]
-
 end KaehlerCotrace
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -4458,19 +4222,6 @@ section SeparatingWitness
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
 
-theorem kaehlerCotrace_dCoord_ne_zero_of_exists
-    (v : Place K E) [v.DCoordGenerates]
-    {ωE₀ : Ω[E⁄K]} (h : kaehlerCotrace K E F ωE₀ ≠ 0) :
-    kaehlerCotrace K E F v.dCoord ≠ 0 := by
-  intro hdc
-  apply h
-  rw [← v.differentialCoeff_smul_dCoord ωE₀, kaehlerCotrace_smul_algebraMap, hdc, smul_zero]
-
-theorem exists_kaehlerCotrace_ne_zero_of_D_algebraMap_ne_zero
-    {e : E} (he : KaehlerDifferential.D K F (algebraMap E F e) ≠ 0) :
-    ∃ ωE : Ω[E⁄K], kaehlerCotrace K E F ωE ≠ 0 :=
-  ⟨KaehlerDifferential.D K E e, by rw [kaehlerCotrace_D]; exact he⟩
-
 end SeparatingWitness
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -4550,35 +4301,7 @@ section CotraceInjective
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 
-theorem kaehlerCotrace_injective_iff_dCoord_ne_zero
-    (v : Place K E) [v.DCoordGenerates] [Nontrivial Ω[E⁄K]] :
-    Function.Injective (kaehlerCotrace K E F) ↔ kaehlerCotrace K E F v.dCoord ≠ 0 := by
-  constructor
-  · intro hinj h0
-    exact v.dCoord_ne_zero (hinj (h0.trans (_root_.map_zero _).symm))
-  · intro hne ωE ωE' heq
-    obtain ⟨e, rfl⟩ := v.exists_eq_smul_dCoord ωE
-    obtain ⟨e', rfl⟩ := v.exists_eq_smul_dCoord ωE'
-    rw [kaehlerCotrace_smul_algebraMap, kaehlerCotrace_smul_algebraMap] at heq
-    have hee' : algebraMap E F e = algebraMap E F e' :=
-      smul_left_injective F hne heq
-    rw [(algebraMap E F).injective hee']
-
 variable [HasCanonicalLocalResidueKStar K F] [HasCanonicalLocalResidueKStar K E]
-
-theorem kaehlerCotrace_injective_of_exists_ne_zero
-    (v : Place K E) [v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-    {ωE₀ : Ω[E⁄K]} (h : kaehlerCotrace K E F ωE₀ ≠ 0) :
-    Function.Injective (kaehlerCotrace K E F) :=
-  (kaehlerCotrace_injective_iff_dCoord_ne_zero v).mpr
-    (kaehlerCotrace_dCoord_ne_zero_of_exists v h)
-
-theorem kaehlerCotrace_injective_of_D_algebraMap_ne_zero
-    (v : Place K E) [v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-    {e : E} (he : KaehlerDifferential.D K F (algebraMap E F e) ≠ 0) :
-    Function.Injective (kaehlerCotrace K E F) :=
-  let ⟨_, hωE⟩ := exists_kaehlerCotrace_ne_zero_of_D_algebraMap_ne_zero he
-  kaehlerCotrace_injective_of_exists_ne_zero v hωE
 
 end CotraceInjective
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -4636,11 +4359,6 @@ variable (K : Type*) [Field K]
 variable (F : Type*) [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
 
-theorem kaehlerCotrace_dX_eq :
-    kaehlerCotrace K (RatFunc K) F (dX K)
-      = KaehlerDifferential.D K F (algebraMap (RatFunc K) F RatFunc.X) :=
-  kaehlerCotrace_D RatFunc.X
-
 end CotraceDX
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -4648,9 +4366,6 @@ section SeparatingCarrier
 
 variable (K : Type*) [Field K]
 variable (F : Type*) [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F] [Algebra (RatFunc K) F]
-
-def IsSeparatingTranscendental : Prop :=
-  KaehlerDifferential.D K F (algebraMap (RatFunc K) F RatFunc.X) ≠ 0
 
 end SeparatingCarrier
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -4660,15 +4375,6 @@ section SeparatingEngine
 variable (K : Type*) [Field K]
 variable (F : Type*) [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-
-theorem kaehlerCotrace_dX_ne_zero_of_isSeparatingTranscendental
-    (hsep : IsSeparatingTranscendental K F) :
-    kaehlerCotrace K (RatFunc K) F (dX K) ≠ 0 := by
-  rw [kaehlerCotrace_dX_eq]; exact hsep
-
-theorem isSeparatingTranscendental_iff_kaehlerCotrace_dX_ne_zero :
-    IsSeparatingTranscendental K F ↔ kaehlerCotrace K (RatFunc K) F (dX K) ≠ 0 := by
-  rw [IsSeparatingTranscendental, kaehlerCotrace_dX_eq]
 
 end SeparatingEngine
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -4750,16 +4456,6 @@ variable (K : Type*) [Field K]
 variable (F : Type*) [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
 
-theorem isSeparatingTranscendental_iff_kaehlerCotrace_injective
-    [HasCanonicalLocalResidueKStar K (RatFunc K)]
-    (v : Place K (RatFunc K)) [v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]] :
-    IsSeparatingTranscendental K F ↔ Function.Injective (kaehlerCotrace K (RatFunc K) F) := by
-  constructor
-  · exact fun hsep => kaehlerCotrace_injective_of_D_algebraMap_ne_zero v hsep
-  · intro hinj
-    rw [isSeparatingTranscendental_iff_kaehlerCotrace_dX_ne_zero]
-    exact fun h0 => dX_ne_zero K (hinj (h0.trans (_root_.map_zero _).symm))
-
 end SepIffInjective
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -4767,11 +4463,6 @@ section MapBaseChangeSurj
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-
-theorem surjective_mapBaseChange_of_formallyUnramified [Algebra.FormallyUnramified E F] :
-    Function.Surjective (KaehlerDifferential.mapBaseChange K E F) := by
-  rw [← LinearMap.range_eq_top, KaehlerDifferential.range_mapBaseChange]
-  exact LinearMap.ker_eq_top.mpr (Subsingleton.elim _ _)
 
 end MapBaseChangeSurj
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -4781,26 +4472,6 @@ section CotraceNeZero
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
 
-theorem exists_kaehlerCotrace_ne_zero_of_formallyUnramified
-    [Algebra.FormallyUnramified E F] [Nontrivial Ω[F⁄K]] :
-    ∃ ωE : Ω[E⁄K], kaehlerCotrace K E F ωE ≠ 0 := by
-  by_contra h
-  simp only [not_exists, not_not] at h
-
-  have hmap0 : ∀ t, KaehlerDifferential.mapBaseChange K E F t = 0 := by
-    intro t
-    induction t using TensorProduct.induction_on with
-    | zero => exact _root_.map_zero _
-    | tmul f ωE =>
-        rw [KaehlerDifferential.mapBaseChange_tmul]
-        show f • kaehlerCotrace K E F ωE = 0
-        rw [h ωE, smul_zero]
-    | add a b ha hb => rw [map_add, ha, hb, add_zero]
-
-  obtain ⟨ωF, hωF⟩ := exists_ne (0 : Ω[F⁄K])
-  obtain ⟨t, ht⟩ := surjective_mapBaseChange_of_formallyUnramified (K := K) (E := E) (F := F) ωF
-  exact hωF (ht ▸ hmap0 t)
-
 end CotraceNeZero
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -4808,14 +4479,6 @@ section CotraceInjective
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
-
-theorem kaehlerCotrace_injective_of_formallyUnramified
-    (v : Place K E) [v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
-    [Algebra.FormallyUnramified E F] [Nontrivial Ω[F⁄K]] :
-    Function.Injective (kaehlerCotrace K E F) := by
-  obtain ⟨ωE₀, hωE₀⟩ :=
-    exists_kaehlerCotrace_ne_zero_of_formallyUnramified (K := K) (E := E) (F := F)
-  exact kaehlerCotrace_injective_of_exists_ne_zero v hωE₀
 
 end CotraceInjective
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -4825,22 +4488,6 @@ section SepDischarge
 variable (K : Type*) [Field K]
 variable (F : Type*) [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-
-theorem isSeparatingTranscendental_of_formallyUnramified
-    [HasCanonicalLocalResidueKStar K (RatFunc K)]
-    (v : Place K (RatFunc K)) [v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-    [Algebra.FormallyUnramified (RatFunc K) F] [Nontrivial Ω[F⁄K]] :
-    IsSeparatingTranscendental K F :=
-  (isSeparatingTranscendental_iff_kaehlerCotrace_injective K F v).mpr
-    (kaehlerCotrace_injective_of_formallyUnramified v)
-
-theorem isSeparatingTranscendental_of_isSeparable
-    [HasCanonicalLocalResidueKStar K (RatFunc K)]
-    (v : Place K (RatFunc K)) [v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-    [Algebra.IsSeparable (RatFunc K) F] [Nontrivial Ω[F⁄K]] :
-    IsSeparatingTranscendental K F :=
-  haveI := Algebra.FormallyUnramified.of_isSeparable (RatFunc K) F
-  isSeparatingTranscendental_of_formallyUnramified K F v
 
 end SepDischarge
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -4893,14 +4540,6 @@ section CotraceDXSeparable
 variable (K : Type*) [Field K]
 variable (F : Type*) [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable [Algebra (RatFunc K) F] [IsScalarTower K (RatFunc K) F]
-
-theorem kaehlerCotrace_dX_ne_zero_of_isSeparable
-    [HasCanonicalLocalResidueKStar K (RatFunc K)]
-    (v : Place K (RatFunc K)) [v.DCoordGenerates] [Nontrivial Ω[(RatFunc K)⁄K]]
-    [Algebra.IsSeparable (RatFunc K) F] [Nontrivial Ω[F⁄K]] :
-    kaehlerCotrace K (RatFunc K) F (dX K) ≠ 0 :=
-  kaehlerCotrace_dX_ne_zero_of_isSeparatingTranscendental K F
-    (isSeparatingTranscendental_of_isSeparable K F v)
 
 end CotraceDXSeparable
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -4988,9 +4627,6 @@ section CurrencyBridge
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
 
-theorem kaehlerPullback_eq_kaehlerCotrace (ωE : Ω[E⁄K]) :
-    kaehlerPullback K F E ωE = kaehlerCotrace K E F ωE := rfl
-
 end CurrencyBridge
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -5000,25 +4636,6 @@ variable (K F : Type*) [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResid
 variable (E : Type*) [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E] [Algebra E F] [IsScalarTower K E F]
 variable [HasLocalResidue K E] [HasLocalResidue K F]
 variable [Algebra.IsIntegral E F]
-
-def CotraceResidueIdentityOnFiberLocalized : Prop :=
-  ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    {ωE : Ω[E⁄K]} (_ : ωE ≠ 0) (_ : kaehlerPullback K F E ωE ≠ 0)
-    (v : Place K E) (p : F),
-    (∀ w₁ ∈ v.fiber F, ∀ w₂ ∈ v.fiber F,
-      p ∉ w₁.regularSubmodule (kaehlerPullback K F E ωE) →
-      p ∉ w₂.regularSubmodule (kaehlerPullback K F E ωE) → w₁ = w₂) →
-    ∑ w ∈ v.fiber F, kaehlerResidueTerm (kaehlerPullback K F E ωE) (diagonalHom K F p) w
-      = kaehlerResidueTerm ωE (diagonalHom K E (Algebra.trace E F p)) v
-
-def CotraceFiberLocalizedPolarApprox : Prop :=
-  ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    {ωE : Ω[E⁄K]} (_ : ωE ≠ 0) (_ : kaehlerPullback K F E ωE ≠ 0)
-    (v : Place K E) (w : Place K F) (_ : w ∈ v.fiber F) (n : ℕ) (f : F)
-    (_ : f ∈ w.regularPoleSubmodule (kaehlerPullback K F E ωE) (n + 1)),
-    ∃ p : F,
-      f - p ∈ w.regularPoleSubmodule (kaehlerPullback K F E ωE) n ∧
-      ∀ w' ∈ v.fiber F, w' ≠ w → p ∈ w'.regularSubmodule (kaehlerPullback K F E ωE)
 
 end NamedRows
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -5441,15 +5058,6 @@ section SmulReduction
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable [∀ v : Place K F, v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
 
-theorem kaehlerResidueTermKFam_smul_diagonal
-    (Rfam : ∀ v : Place K F, v.CanonicalLocalResidueDataK)
-    (g : F) (ω : Ω[F⁄K]) (f : F) (v : Place K F) :
-    kaehlerResidueTermKFam Rfam (g • ω) (diagonalHom K F f) v
-      = kaehlerResidueTermKFam Rfam ω (diagonalHom K F (g * f)) v := by
-  simp only [kaehlerResidueTermKFam_apply, diagonalHom_apply]
-  rw [v.differentialCoeff_smul,
-    show f * (g * v.differentialCoeff ω) = g * f * v.differentialCoeff ω by ring]
-
 variable [HasCanonicalDivisor (K := K) (F := F)]
 
 end SmulReduction
@@ -5522,83 +5130,6 @@ variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalDivisor (K := K) (F :=
 variable [∀ v : Place K E, v.DCoordGenerates]
 variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
 
-theorem residueTheoremK_of_cotraceResidueIdentityK
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    (hE : ResidueTheoremK K E)
-    {ωE₀ : Ω[E⁄K]} (hωE₀ : ωE₀ ≠ 0) (hgen : kaehlerPullback K F E ωE₀ ≠ 0)
-    (hIdentK : FiberKaehlerCotraceResidueIdentityK K F E) :
-    ResidueTheoremK K F := by
-  intro RfamF _ ωF hωF f
-  haveI : Nontrivial Ω[F⁄K] := ⟨ωF, 0, hωF⟩
-  rcases isEmpty_or_nonempty (Place K F) with hempty | hne
-  ·
-    rw [weilOfKaehlerK_apply]
-    exact finsum_eq_zero_of_forall_eq_zero fun w => (hempty.false w).elim
-  obtain ⟨w₀⟩ := hne
-
-  obtain ⟨RfamE, hident⟩ := hIdentK RfamF hωE₀ hgen
-
-  have hcoeff : w₀.differentialCoeff (kaehlerPullback K F E ωE₀) ≠ 0 :=
-    w₀.differentialCoeff_ne_zero hgen
-  have hωF_eq : ωF = (w₀.differentialCoeff ωF
-      * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹)
-        • kaehlerPullback K F E ωE₀ := by
-    have key : (w₀.differentialCoeff ωF
-        * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹)
-          • kaehlerPullback K F E ωE₀ = ωF := by
-      calc (w₀.differentialCoeff ωF
-            * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹)
-              • kaehlerPullback K F E ωE₀
-          = (w₀.differentialCoeff ωF
-              * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹)
-                • (w₀.differentialCoeff (kaehlerPullback K F E ωE₀) • w₀.dCoord) := by
-            rw [w₀.differentialCoeff_smul_dCoord]
-        _ = ((w₀.differentialCoeff ωF
-              * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹)
-                * w₀.differentialCoeff (kaehlerPullback K F E ωE₀)) • w₀.dCoord := by
-            rw [smul_smul]
-        _ = w₀.differentialCoeff ωF • w₀.dCoord := by
-            rw [mul_assoc, inv_mul_cancel₀ hcoeff, mul_one]
-        _ = ωF := w₀.differentialCoeff_smul_dCoord ωF
-    exact key.symm
-
-  have hterm : ∀ w : Place K F,
-      kaehlerResidueTermKFam RfamF ωF (diagonalHom K F f) w
-        = kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE₀)
-            (diagonalHom K F ((w₀.differentialCoeff ωF
-              * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹) * f)) w := by
-    intro w
-    conv_lhs => rw [hωF_eq]
-    exact kaehlerResidueTermKFam_smul_diagonal RfamF _ (kaehlerPullback K F E ωE₀) f w
-
-  have hsup : (Function.support (kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE₀)
-      (diagonalHom K F ((w₀.differentialCoeff ωF
-        * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹) * f)))).Finite :=
-    kaehlerResidueTermKFam_support_finite_of_adeleSpace RfamF hgen
-      (diagonal_mem_adeleSpace _)
-
-  calc weilOfKaehlerK RfamF hωF ⟨diagonalHom K F f, diagonal_mem_adeleSpace f⟩
-      = ∑ᶠ w : Place K F, kaehlerResidueTermKFam RfamF ωF (diagonalHom K F f) w :=
-        weilOfKaehlerK_apply RfamF hωF _
-    _ = ∑ᶠ w : Place K F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE₀)
-          (diagonalHom K F ((w₀.differentialCoeff ωF
-            * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹) * f)) w :=
-        finsum_congr hterm
-    _ = ∑ᶠ v : Place K E, ∑ w ∈ v.fiber F,
-          kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE₀)
-            (diagonalHom K F ((w₀.differentialCoeff ωF
-              * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹) * f)) w :=
-        finsum_place_eq_finsum_fiber_sum (E := E) _ hsup
-    _ = ∑ᶠ v : Place K E, kaehlerResidueTermKFam RfamE ωE₀
-          (diagonalHom K E (Algebra.trace E F ((w₀.differentialCoeff ωF
-            * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹) * f))) v :=
-        finsum_congr fun v => hident v _
-    _ = 0 := by
-        have h0 := hE RfamE hωE₀ (Algebra.trace E F ((w₀.differentialCoeff ωF
-          * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹) * f))
-        rw [weilOfKaehlerK_apply] at h0
-        exact h0
-
 end Engine
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -5646,45 +5177,6 @@ set_option maxHeartbeats 3200000
 section DVRSandwich
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
-
-theorem cotpk43_t3_toValuationSubring_eq_of_dedekind_le
-    (O : ValuationSubring F) (hO : IsDedekindDomain O)
-    (v : Place k F) (hle : O ≤ v.toValuationSubring) :
-    v.toValuationSubring = O := by
-  haveI := hO
-  have hSP : O.ofPrime (O.idealOfLE v.toValuationSubring hle) = v.toValuationSubring :=
-    ValuationSubring.ofPrime_idealOfLE O v.toValuationSubring hle
-  rcases eq_or_ne (O.idealOfLE v.toValuationSubring hle) ⊥ with hP | hP
-  ·
-    exfalso
-    apply v.ne_top'
-    have h2 : O.ofPrime ⊥ ≤ O.ofPrime (O.idealOfLE v.toValuationSubring hle) :=
-      ValuationSubring.ofPrime_le_of_le (h := hP.le)
-    rw [ValuationSubring.ofPrime_bot] at h2
-    exact top_le_iff.mp (le_trans h2 hSP.le)
-  ·
-    have hPmax : (O.idealOfLE v.toValuationSubring hle).IsMaximal :=
-      Ideal.IsPrime.isMaximal inferInstance hP
-    have hPeq : O.idealOfLE v.toValuationSubring hle = IsLocalRing.maximalIdeal O :=
-      IsLocalRing.eq_maximalIdeal hPmax
-    have h3 : O.ofPrime (O.idealOfLE v.toValuationSubring hle)
-        = O.ofPrime (IsLocalRing.maximalIdeal O) :=
-      le_antisymm (ValuationSubring.ofPrime_le_of_le (h := hPeq.ge))
-        (ValuationSubring.ofPrime_le_of_le (h := hPeq.le))
-    rw [ValuationSubring.ofPrime_top] at h3
-    rw [hSP] at h3
-    exact h3
-
-theorem cotpk43_t3_place_eq_of_dedekind_le
-    (O : ValuationSubring F) (hO : IsDedekindDomain O)
-    (v w : Place k F) (hv : O ≤ v.toValuationSubring) (hw : O ≤ w.toValuationSubring) :
-    v = w :=
-  Place.ext ((cotpk43_t3_toValuationSubring_eq_of_dedekind_le O hO v hv).trans
-    (cotpk43_t3_toValuationSubring_eq_of_dedekind_le O hO w hw).symm)
-
-theorem cotpk43_t3_place_eq_of_toValuationSubring_le
-    (v w : Place k F) (h : v.toValuationSubring ≤ w.toValuationSubring) : v = w :=
-  cotpk43_t3_place_eq_of_dedekind_le v.toValuationSubring inferInstance v w le_rfl h
 
 end DVRSandwich
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -5737,250 +5229,10 @@ section Toolkit
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem gf24a9r_ord_neg (v : Place K F) (g : F) : v.ord (-g) = v.ord g := by
-  simp only [Place.ord, Valuation.map_neg]
-
-theorem gf24a9r_ord_pow (v : Place K F) (g : F) (m : ℕ) :
-    v.ord (g ^ m) = (m : ℤ) * v.ord g := by
-  rw [show (g ^ m : F) = g ^ (m : ℤ) from (zpow_natCast g m).symm, v.ord_zpow]
-
-theorem gf24a9r_one_add_ne_zero_of_ord_pos (v : Place K F) {g : F}
-    (h : 0 < v.ord g) : (1 : F) + g ≠ 0 := by
-  intro hcon
-  have hg1 : g = -(1 : F) := by
-    rw [add_comm] at hcon
-    exact eq_neg_of_add_eq_zero_left hcon
-  have h0 : v.ord g = 0 := by rw [hg1, gf24a9r_ord_neg, v.ord_one]
-  omega
-
-theorem gf24a9r_ord_one_add_of_ord_pos (v : Place K F) {g : F} (hg : g ≠ 0)
-    (h : 0 < v.ord g) : v.ord (1 + g) = 0 := by
-  have hmin := v.ord_add_eq_min (f := (1 : F)) one_ne_zero hg
-    (by rw [v.ord_one]; omega)
-  rw [v.ord_one] at hmin
-  rw [hmin, min_eq_left h.le]
-
-theorem gf24a9r_ord_one_add_of_ord_neg (v : Place K F) {g : F} (hg : g ≠ 0)
-    (h : v.ord g < 0) : v.ord (1 + g) = v.ord g := by
-  have hmin := v.ord_add_eq_min (f := (1 : F)) one_ne_zero hg
-    (by rw [v.ord_one]; omega)
-  rw [v.ord_one] at hmin
-  rw [hmin, min_eq_right h.le]
-
-theorem gf24a9r_exists_ord_pos_ord_neg {w₁ w₂ : Place K F} (h : w₁ ≠ w₂) :
-    ∃ u : F, u ≠ 0 ∧ 0 < w₁.ord u ∧ w₂.ord u < 0 := by
-  have h12 : ¬(w₁.toValuationSubring ≤ w₂.toValuationSubring) := fun hle =>
-    h (Cotpk43T3.cotpk43_t3_place_eq_of_toValuationSubring_le w₁ w₂ hle)
-  have h21 : ¬(w₂.toValuationSubring ≤ w₁.toValuationSubring) := fun hle =>
-    h.symm (Cotpk43T3.cotpk43_t3_place_eq_of_toValuationSubring_le w₂ w₁ hle)
-  obtain ⟨x, hx1, hx2⟩ := SetLike.not_le_iff_exists.mp h12
-  obtain ⟨y, hy2, hy1⟩ := SetLike.not_le_iff_exists.mp h21
-  have hx0 : x ≠ 0 := by rintro rfl; exact hx2 (zero_mem _)
-  have hy0 : y ≠ 0 := by rintro rfl; exact hy1 (zero_mem _)
-  have hx1o : 0 ≤ w₁.ord x := w₁.ord_nonneg_of_mem hx1
-  have hy2o : 0 ≤ w₂.ord y := w₂.ord_nonneg_of_mem hy2
-  have hx2o : w₂.ord x < 0 := by
-    by_contra hcon
-    rw [not_lt] at hcon
-    exact hx2 (w₂.mem_of_ord_nonneg hx0 hcon)
-  have hy1o : w₁.ord y < 0 := by
-    by_contra hcon
-    rw [not_lt] at hcon
-    exact hy1 (w₁.mem_of_ord_nonneg hy0 hcon)
-  refine ⟨x * y⁻¹, mul_ne_zero hx0 (inv_ne_zero hy0), ?_, ?_⟩
-  · rw [w₁.ord_mul hx0 (inv_ne_zero hy0), w₁.ord_inv]
-    omega
-  · rw [w₂.ord_mul hx0 (inv_ne_zero hy0), w₂.ord_inv]
-    omega
-
-theorem gf24a9r_exists_separator (w : Place K F) (S : Finset (Place K F)) (hw : w ∉ S) :
-    ∃ u : F, u ≠ 0 ∧ 0 < w.ord u ∧ ∀ w' ∈ S, w'.ord u < 0 := by
-  classical
-  revert hw
-  induction S using Finset.induction_on with
-  | empty =>
-    intro _
-    obtain ⟨g, hg0, hgord⟩ := w.exists_ord_pos
-    exact ⟨g, hg0, hgord, fun w' hw' => absurd hw' (Finset.notMem_empty w')⟩
-  | @insert a S' ha ih =>
-    intro hw
-    have hwa : w ≠ a := fun hcon => hw (hcon ▸ Finset.mem_insert_self a S')
-    have hwS' : w ∉ S' := fun hcon => hw (Finset.mem_insert_of_mem hcon)
-    obtain ⟨y, hy0, hyw, hyS'⟩ := ih hwS'
-    obtain ⟨z, hz0, hzw, hza⟩ := gf24a9r_exists_ord_pos_ord_neg hwa
-    rcases lt_trichotomy (a.ord y) 0 with hneg | hzero | hpos
-    ·
-      refine ⟨y, hy0, hyw, fun w' hw' => ?_⟩
-      rcases Finset.mem_insert.mp hw' with rfl | hw'S'
-      · exact hneg
-      · exact hyS' w' hw'S'
-    ·
-      obtain ⟨r, hr1, hrB⟩ : ∃ r : ℕ, 1 ≤ r ∧ ∀ w' ∈ S', w'.ord z < (r : ℤ) := by
-        refine ⟨S'.sup (fun w' => (w'.ord z).toNat) + 1, Nat.le_add_left 1 _,
-          fun w' hw' => ?_⟩
-        have hle : (w'.ord z).toNat ≤ S'.sup (fun p => (p.ord z).toNat) :=
-          Finset.le_sup (f := fun p => (p.ord z).toNat) hw'
-        have h1 : w'.ord z ≤ ((w'.ord z).toNat : ℤ) := Int.self_le_toNat _
-        have h2 : ((w'.ord z).toNat : ℤ)
-            ≤ ((S'.sup (fun p => (p.ord z).toNat) : ℕ) : ℤ) := by exact_mod_cast hle
-        omega
-      have hyr0 : y ^ r ≠ 0 := pow_ne_zero r hy0
-      have hordeq : ∀ p : Place K F, p.ord (y ^ r * z) = (r : ℤ) * p.ord y + p.ord z :=
-        fun p => by rw [p.ord_mul hyr0 hz0, gf24a9r_ord_pow]
-      refine ⟨y ^ r * z, mul_ne_zero hyr0 hz0, ?_, fun w' hw' => ?_⟩
-      · rw [hordeq w]
-        have hnn : 0 ≤ (r : ℤ) * w.ord y := mul_nonneg (by omega) hyw.le
-        linarith
-      · rcases Finset.mem_insert.mp hw' with rfl | hw'S'
-        · rw [hordeq w', hzero, mul_zero, zero_add]
-          exact hza
-        · rw [hordeq w']
-          have h1 : w'.ord y ≤ -1 := by have := hyS' w' hw'S'; omega
-          have h2 : (r : ℤ) * w'.ord y ≤ (r : ℤ) * (-1) :=
-            mul_le_mul_of_nonneg_left h1 (by omega)
-          have h3 := hrB w' hw'S'
-          linarith
-    ·
-      obtain ⟨r, hr1, hrB⟩ : ∃ r : ℕ, 1 ≤ r ∧ ∀ w' ∈ S', w'.ord z < (r : ℤ) := by
-        refine ⟨S'.sup (fun w' => (w'.ord z).toNat) + 1, Nat.le_add_left 1 _,
-          fun w' hw' => ?_⟩
-        have hle : (w'.ord z).toNat ≤ S'.sup (fun p => (p.ord z).toNat) :=
-          Finset.le_sup (f := fun p => (p.ord z).toNat) hw'
-        have h1 : w'.ord z ≤ ((w'.ord z).toNat : ℤ) := Int.self_le_toNat _
-        have h2 : ((w'.ord z).toNat : ℤ)
-            ≤ ((S'.sup (fun p => (p.ord z).toNat) : ℕ) : ℤ) := by exact_mod_cast hle
-        omega
-      have hyr0 : y ^ r ≠ 0 := pow_ne_zero r hy0
-      have hone : (1 : F) + y ^ r ≠ 0 :=
-        gf24a9r_one_add_ne_zero_of_ord_pos a
-          (by rw [gf24a9r_ord_pow]; exact mul_pos (by omega) hpos)
-      have hordw : w.ord (1 + y ^ r) = 0 :=
-        gf24a9r_ord_one_add_of_ord_pos w hyr0
-          (by rw [gf24a9r_ord_pow]; exact mul_pos (by omega) hyw)
-      have horda : a.ord (1 + y ^ r) = 0 :=
-        gf24a9r_ord_one_add_of_ord_pos a hyr0
-          (by rw [gf24a9r_ord_pow]; exact mul_pos (by omega) hpos)
-      refine ⟨z * (1 + y ^ r), mul_ne_zero hz0 hone, ?_, fun w' hw' => ?_⟩
-      · rw [w.ord_mul hz0 hone, hordw]
-        omega
-      · rcases Finset.mem_insert.mp hw' with rfl | hw'S'
-        · rw [w'.ord_mul hz0 hone, horda]
-          omega
-        · have hyneg : w'.ord (y ^ r) < 0 := by
-            rw [gf24a9r_ord_pow]
-            exact mul_neg_of_pos_of_neg (by omega) (hyS' w' hw'S')
-          have hordw' : w'.ord (1 + y ^ r) = (r : ℤ) * w'.ord y := by
-            rw [gf24a9r_ord_one_add_of_ord_neg w' hyr0 hyneg, gf24a9r_ord_pow]
-          rw [w'.ord_mul hz0 hone, hordw']
-          have h1 : w'.ord y ≤ -1 := by have := hyS' w' hw'S'; omega
-          have h2 : (r : ℤ) * w'.ord y ≤ (r : ℤ) * (-1) :=
-            mul_le_mul_of_nonneg_left h1 (by omega)
-          have h3 := hrB w' hw'S'
-          linarith
-
 end Toolkit
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
 section RowB
-
-theorem gf24a9r_cotraceFiberLocalizedPolarApprox
-    (K F : Type*) [Field K] [Field F] [Algebra K F]
-    (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
-    [HasLocalResidue K E] [HasCanonicalLocalResidueKStar K E] [HasLocalResidue K F] [HasCanonicalLocalResidueKStar K F]
-    [Algebra.IsIntegral E F] :
-    CotraceFiberLocalizedPolarApprox K F E := by
-  intro _instE _instF ωE _hωE _hgen v w _hwfib n f hf
-  classical
-  set ωF := kaehlerPullback K F E ωE
-
-  rcases eq_or_ne f 0 with rfl | hf0
-  · refine ⟨0, ?_, fun w' _ _ => Submodule.zero_mem _⟩
-    rw [sub_zero]
-    exact Submodule.zero_mem _
-
-  obtain ⟨u, hu0, huw, huS⟩ :=
-    gf24a9r_exists_separator w ((v.fiber F).erase w) (Finset.notMem_erase w _)
-
-  obtain ⟨r, hr1, hrB⟩ : ∃ r : ℕ, 1 ≤ r ∧ ∀ w' ∈ (v.fiber F).erase w,
-      -(w'.ord (f * w'.differentialCoeff ωF)) < (r : ℤ) := by
-    refine ⟨((v.fiber F).erase w).sup
-        (fun w' => (-(w'.ord (f * w'.differentialCoeff ωF))).toNat) + 1,
-      Nat.le_add_left 1 _, fun w' hw' => ?_⟩
-    have hle : (-(w'.ord (f * w'.differentialCoeff ωF))).toNat
-        ≤ ((v.fiber F).erase w).sup
-          (fun p => (-(p.ord (f * p.differentialCoeff ωF))).toNat) :=
-      Finset.le_sup (f := fun p => (-(p.ord (f * p.differentialCoeff ωF))).toNat) hw'
-    have h1 : -(w'.ord (f * w'.differentialCoeff ωF))
-        ≤ ((-(w'.ord (f * w'.differentialCoeff ωF))).toNat : ℤ) := Int.self_le_toNat _
-    have h2 : ((-(w'.ord (f * w'.differentialCoeff ωF))).toNat : ℤ)
-        ≤ ((((v.fiber F).erase w).sup
-          (fun p => (-(p.ord (f * p.differentialCoeff ωF))).toNat) : ℕ) : ℤ) := by
-      exact_mod_cast hle
-    omega
-  have hr1' : (1 : ℤ) ≤ (r : ℤ) := by exact_mod_cast hr1
-  have hur0 : u ^ r ≠ 0 := pow_ne_zero r hu0
-  have hone : (1 : F) + u ^ r ≠ 0 :=
-    gf24a9r_one_add_ne_zero_of_ord_pos w
-      (by rw [gf24a9r_ord_pow]; exact mul_pos (by omega) huw)
-  have hinv0 : ((1 : F) + u ^ r)⁻¹ ≠ 0 := inv_ne_zero hone
-  have hordw_one : w.ord (1 + u ^ r) = 0 :=
-    gf24a9r_ord_one_add_of_ord_pos w hur0
-      (by rw [gf24a9r_ord_pow]; exact mul_pos (by omega) huw)
-  refine ⟨f * ((1 : F) + u ^ r)⁻¹, ?_, ?_⟩
-  ·
-    have hdiff : f - f * ((1 : F) + u ^ r)⁻¹ = f * u ^ r * ((1 : F) + u ^ r)⁻¹ := by
-      have hcancel := mul_inv_cancel₀ hone
-      calc f - f * ((1 : F) + u ^ r)⁻¹
-          = f * (((1 : F) + u ^ r) * ((1 : F) + u ^ r)⁻¹)
-            - f * ((1 : F) + u ^ r)⁻¹ := by rw [hcancel, mul_one]
-        _ = f * u ^ r * ((1 : F) + u ^ r)⁻¹ := by ring
-    rw [hdiff]
-    refine (w.mem_regularPoleSubmodule ωF n _).mpr ?_
-    rcases eq_or_ne (w.differentialCoeff ωF) 0 with hdc | hdc
-    · rw [hdc, mul_zero, mul_zero]
-      exact zero_mem _
-    ·
-      have hin : 0 ≤ w.ord (w.uniformizer ^ (n + 1) * (f * w.differentialCoeff ωF)) :=
-        w.ord_nonneg_of_mem ((w.mem_regularPoleSubmodule ωF (n + 1) f).mp hf)
-      rw [w.ord_mul (w.uniformizer_pow_ne_zero _) (mul_ne_zero hf0 hdc),
-        w.ord_uniformizer_pow, w.ord_mul hf0 hdc] at hin
-      have hX0 : f * u ^ r * ((1 : F) + u ^ r)⁻¹ ≠ 0 :=
-        mul_ne_zero (mul_ne_zero hf0 hur0) hinv0
-      refine w.mem_of_ord_nonneg
-        (mul_ne_zero (w.uniformizer_pow_ne_zero n) (mul_ne_zero hX0 hdc)) ?_
-      rw [w.ord_mul (w.uniformizer_pow_ne_zero n) (mul_ne_zero hX0 hdc),
-        w.ord_uniformizer_pow, w.ord_mul hX0 hdc,
-        w.ord_mul (mul_ne_zero hf0 hur0) hinv0, w.ord_mul hf0 hur0,
-        w.ord_inv, hordw_one, gf24a9r_ord_pow]
-      have hru : (1 : ℤ) ≤ (r : ℤ) * w.ord u := by
-        have huw1 : (1 : ℤ) ≤ w.ord u := by omega
-        nlinarith [hr1', huw1]
-      push_cast at hin ⊢
-      linarith
-  ·
-    intro w' hw'fib hne
-    have hw'S : w' ∈ (v.fiber F).erase w := Finset.mem_erase.mpr ⟨hne, hw'fib⟩
-    have hu_neg : w'.ord u < 0 := huS w' hw'S
-    refine (w'.mem_regularSubmodule ωF _).mpr ?_
-    rcases eq_or_ne (w'.differentialCoeff ωF) 0 with hdc | hdc
-    · rw [hdc, mul_zero]
-      exact zero_mem _
-    · have hre : f * ((1 : F) + u ^ r)⁻¹ * w'.differentialCoeff ωF
-          = f * w'.differentialCoeff ωF * ((1 : F) + u ^ r)⁻¹ := by ring
-      rw [hre]
-      have hfdc : f * w'.differentialCoeff ωF ≠ 0 := mul_ne_zero hf0 hdc
-      have hurneg : w'.ord (u ^ r) < 0 := by
-        rw [gf24a9r_ord_pow]
-        exact mul_neg_of_pos_of_neg (by omega) hu_neg
-      have hordw' : w'.ord (1 + u ^ r) = (r : ℤ) * w'.ord u := by
-        rw [gf24a9r_ord_one_add_of_ord_neg w' hur0 hurneg, gf24a9r_ord_pow]
-      refine w'.mem_of_ord_nonneg (mul_ne_zero hfdc hinv0) ?_
-      rw [w'.ord_mul hfdc hinv0, w'.ord_inv, hordw']
-      have h1 : w'.ord u ≤ -1 := by omega
-      have h2 : (r : ℤ) * w'.ord u ≤ (r : ℤ) * (-1) :=
-        mul_le_mul_of_nonneg_left h1 (by omega)
-      have h3 := hrB w' hw'S
-      linarith
 
 end RowB
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -6034,21 +5286,6 @@ section Additivity
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 
-theorem kaehlerResidueTermKFam_diagonal_add
-    (Rfam : ∀ v : Place K F, v.CanonicalLocalResidueDataK) (ω : Ω[F⁄K])
-    (v : Place K F) (g₁ g₂ : F) :
-    kaehlerResidueTermKFam Rfam ω (diagonalHom K F (g₁ + g₂)) v
-      = kaehlerResidueTermKFam Rfam ω (diagonalHom K F g₁) v
-        + kaehlerResidueTermKFam Rfam ω (diagonalHom K F g₂) v := by
-  simp only [kaehlerResidueTermKFam_apply, diagonalHom_apply]
-  rw [add_mul, map_add, map_add]
-
-theorem kaehlerResidueTermKFam_diagonal_zero
-    (Rfam : ∀ v : Place K F, v.CanonicalLocalResidueDataK) (ω : Ω[F⁄K])
-    (v : Place K F) :
-    kaehlerResidueTermKFam Rfam ω (diagonalHom K F (0 : F)) v = 0 := by
-  rw [kaehlerResidueTermKFam_apply, diagonalHom_apply, zero_mul, _root_.map_zero, _root_.map_zero]
-
 end Additivity
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -6059,161 +5296,6 @@ variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
 variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
 variable [HasLocalResidue K E] [HasLocalResidue K F]
 
-theorem cotraceFiberIdentityK_zero
-    [HasPrincipalDivisors K F]
-    (RfamF : ∀ w : Place K F, w.CanonicalLocalResidueDataK)
-    (RfamE : ∀ v : Place K E, v.CanonicalLocalResidueDataK)
-    (ωE : Ω[E⁄K]) (v : Place K E) :
-    ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-        (diagonalHom K F (0 : F)) w
-      = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F (0 : F))) v := by
-  rw [Finset.sum_eq_zero (fun w _ => kaehlerResidueTermKFam_diagonal_zero RfamF _ w),
-    _root_.map_zero (Algebra.trace E F), kaehlerResidueTermKFam_diagonal_zero RfamE ωE v]
-
-theorem cotraceFiberIdentityK_add
-    [HasPrincipalDivisors K F]
-    (RfamF : ∀ w : Place K F, w.CanonicalLocalResidueDataK)
-    (RfamE : ∀ v : Place K E, v.CanonicalLocalResidueDataK)
-    {ωE : Ω[E⁄K]} (v : Place K E) {g p : F}
-    (hg : ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-        (diagonalHom K F g) w
-      = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F g)) v)
-    (hp : ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-        (diagonalHom K F p) w
-      = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F p)) v) :
-    ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-        (diagonalHom K F (g + p)) w
-      = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F (g + p))) v := by
-  calc ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-          (diagonalHom K F (g + p)) w
-      = ∑ w ∈ v.fiber F,
-          (kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE) (diagonalHom K F g) w
-            + kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-                (diagonalHom K F p) w) :=
-        Finset.sum_congr rfl fun w _ =>
-          kaehlerResidueTermKFam_diagonal_add RfamF (kaehlerPullback K F E ωE) w g p
-    _ = (∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-            (diagonalHom K F g) w)
-          + ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-              (diagonalHom K F p) w :=
-        Finset.sum_add_distrib
-    _ = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F g)) v
-          + kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F p)) v := by
-        rw [hg, hp]
-    _ = kaehlerResidueTermKFam RfamE ωE
-          (diagonalHom K E (Algebra.trace E F g + Algebra.trace E F p)) v :=
-        (kaehlerResidueTermKFam_diagonal_add RfamE ωE v _ _).symm
-    _ = kaehlerResidueTermKFam RfamE ωE
-          (diagonalHom K E (Algebra.trace E F (g + p))) v := by
-        rw [← map_add]
-
-theorem cotraceFiberIdentityK_of_uniform_layer
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    (RfamF : ∀ w : Place K F, w.CanonicalLocalResidueDataK)
-    (RfamE : ∀ v : Place K E, v.CanonicalLocalResidueDataK)
-    {ωE : Ω[E⁄K]} (hωE : ωE ≠ 0) (hgen : kaehlerPullback K F E ωE ≠ 0)
-    (hA' : ∀ (v : Place K E) (p : F),
-        (∀ w₁ ∈ v.fiber F, ∀ w₂ ∈ v.fiber F,
-          p ∉ w₁.regularSubmodule (kaehlerPullback K F E ωE) →
-          p ∉ w₂.regularSubmodule (kaehlerPullback K F E ωE) → w₁ = w₂) →
-        ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-            (diagonalHom K F p) w
-          = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F p)) v)
-    (hB : CotraceFiberLocalizedPolarApprox K F E)
-    (v : Place K E) :
-    ∀ (N : ℕ) (f : F),
-      (∀ w ∈ v.fiber F, f ∈ w.regularPoleSubmodule (kaehlerPullback K F E ωE) N) →
-      ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-          (diagonalHom K F f) w
-        = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F f)) v := by
-  intro N
-  induction N with
-  | zero =>
-    intro f hf
-    refine hA' v f ?_
-    intro w₁ hw₁ w₂ hw₂ hp₁ hp₂
-    exfalso
-    have hreg := hf w₁ hw₁
-    rw [Place.regularPoleSubmodule_zero] at hreg
-    exact hp₁ hreg
-  | succ N ih =>
-    intro f hf
-    classical
-
-    choose! q hq1 hq2 using fun (w : Place K F) (hw : w ∈ v.fiber F) =>
-      hB hωE hgen v w hw N f (hf w hw)
-
-    have hrem : ∀ w₀ ∈ v.fiber F,
-        f - ∑ w ∈ v.fiber F, q w
-          ∈ w₀.regularPoleSubmodule (kaehlerPullback K F E ωE) N := by
-      intro w₀ hw₀
-      have hsplit : ∑ w ∈ v.fiber F, q w
-          = q w₀ + ∑ w ∈ (v.fiber F).erase w₀, q w :=
-        (Finset.add_sum_erase _ q hw₀).symm
-      have heq : f - ∑ w ∈ v.fiber F, q w
-          = (f - q w₀) - ∑ w ∈ (v.fiber F).erase w₀, q w := by
-        rw [hsplit]; ring
-      rw [heq]
-      refine Submodule.sub_mem _ (hq1 w₀ hw₀) (Submodule.sum_mem _ ?_)
-      intro w hw
-      have hwfib : w ∈ v.fiber F := Finset.mem_of_mem_erase hw
-      have hwne : w ≠ w₀ := Finset.ne_of_mem_erase hw
-      have hq_reg : q w ∈ w₀.regularSubmodule (kaehlerPullback K F E ωE) :=
-        hq2 w hwfib w₀ hw₀ (Ne.symm hwne)
-      rw [← Place.regularPoleSubmodule_zero] at hq_reg
-      exact w₀.regularPoleSubmodule_mono _ (Nat.zero_le N) hq_reg
-
-    have hrem_ident := ih (f - ∑ w ∈ v.fiber F, q w) hrem
-
-    have happrox_ident : ∀ w ∈ v.fiber F,
-        ∑ w' ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-            (diagonalHom K F (q w)) w'
-          = kaehlerResidueTermKFam RfamE ωE
-              (diagonalHom K E (Algebra.trace E F (q w))) v := by
-      intro w hw
-      refine hA' v (q w) ?_
-      intro w₁ hw₁ w₂ hw₂ hp₁ hp₂
-      have h₁ : w₁ = w := by
-        by_contra hne
-        exact hp₁ (hq2 w hw w₁ hw₁ hne)
-      have h₂ : w₂ = w := by
-        by_contra hne
-        exact hp₂ (hq2 w hw w₂ hw₂ hne)
-      rw [h₁, h₂]
-
-    have hsum_ident :
-        ∑ w' ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-            (diagonalHom K F (∑ w ∈ v.fiber F, q w)) w'
-          = kaehlerResidueTermKFam RfamE ωE
-              (diagonalHom K E (Algebra.trace E F (∑ w ∈ v.fiber F, q w))) v :=
-      Finset.sum_induction q
-        (fun x => ∑ w' ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-            (diagonalHom K F x) w'
-          = kaehlerResidueTermKFam RfamE ωE (diagonalHom K E (Algebra.trace E F x)) v)
-        (fun a b ha hb => cotraceFiberIdentityK_add RfamF RfamE v ha hb)
-        (cotraceFiberIdentityK_zero RfamF RfamE ωE v)
-        happrox_ident
-
-    have hcombined := cotraceFiberIdentityK_add RfamF RfamE v hrem_ident hsum_ident
-    rwa [sub_add_cancel] at hcombined
-
-theorem fiberKaehlerCotraceResidueIdentityK_of_rowAK_rowB
-    (hA : CotraceResidueIdentityOnFiberLocalizedK K F E)
-    (hB : CotraceFiberLocalizedPolarApprox K F E) :
-    FiberKaehlerCotraceResidueIdentityK K F E := by
-  intro instE instF RfamF ωE hωE hgen
-  obtain ⟨RfamE, hA'⟩ := hA RfamF hωE hgen
-  refine ⟨RfamE, fun v f => ?_⟩
-  classical
-
-  choose nfun hnfun using fun w : Place K F =>
-    w.exists_mem_regularPoleSubmodule (kaehlerPullback K F E ωE) f
-
-  refine cotraceFiberIdentityK_of_uniform_layer RfamF RfamE hωE hgen hA' hB v
-    (∑ w ∈ v.fiber F, nfun w) f (fun w hw => ?_)
-  exact w.regularPoleSubmodule_mono _
-    (Finset.single_le_sum (fun _ _ => Nat.zero_le _) hw) (hnfun w)
-
 end Engine
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -6223,12 +5305,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResid
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
 variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
 variable [HasLocalResidue K E] [HasLocalResidue K F]
-
-theorem fiberKaehlerCotraceResidueIdentityK_of_rowAK
-    (hA : CotraceResidueIdentityOnFiberLocalizedK K F E) :
-    FiberKaehlerCotraceResidueIdentityK K F E :=
-  fiberKaehlerCotraceResidueIdentityK_of_rowAK_rowB hA
-    (gf24a9r_cotraceFiberLocalizedPolarApprox K F E)
 
 end RowBDischarged
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -6287,18 +5363,6 @@ section DataKStarSeam
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 
-theorem kaehlerResidueTermKFam_dataKStar (ω : Ω[F⁄K]) (α : Place K F → F) (v : Place K F) :
-    kaehlerResidueTermKFam (HasCanonicalLocalResidueKStar.dataKStar) ω α v
-      = kaehlerResidueTerm ω α v := rfl
-
-theorem kaehlerResidueTermKFam_eq_of_subsingleton
-    (Rfam : ∀ v : Place K F, v.CanonicalLocalResidueDataK) (ω : Ω[F⁄K]) (α : Place K F → F)
-    (v : Place K F) (hsub : Subsingleton v.CanonicalLocalResidueDataK) :
-    kaehlerResidueTermKFam Rfam ω α v = kaehlerResidueTerm ω α v := by
-  have hR : Rfam v = HasCanonicalLocalResidueKStar.dataKStar v := hsub.elim _ _
-  rw [kaehlerResidueTermKFam_apply, hR]
-  rfl
-
 end DataKStarSeam
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -6307,24 +5371,6 @@ section SubsingletonBridge
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F]
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
 variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-
-theorem cotraceResidueIdentityOnFiberLocalizedK_of_committed
-    (hsubF : ∀ w : Place K F, Subsingleton w.CanonicalLocalResidueDataK)
-    (h : CotraceResidueIdentityOnFiberLocalized K F E) :
-    CotraceResidueIdentityOnFiberLocalizedK K F E := by
-  intro _ _ RfamF ωE hωE hgen
-  refine ⟨HasCanonicalLocalResidueKStar.dataKStar, fun v p hloc => ?_⟩
-  calc ∑ w ∈ v.fiber F, kaehlerResidueTermKFam RfamF (kaehlerPullback K F E ωE)
-          (diagonalHom K F p) w
-      = ∑ w ∈ v.fiber F, kaehlerResidueTerm (kaehlerPullback K F E ωE)
-          (diagonalHom K F p) w := by
-        refine Finset.sum_congr rfl fun w _ => ?_
-        exact kaehlerResidueTermKFam_eq_of_subsingleton RfamF _ _ w (hsubF w)
-    _ = kaehlerResidueTerm ωE (diagonalHom K E (Algebra.trace E F p)) v :=
-        h hωE hgen v p hloc
-    _ = kaehlerResidueTermKFam (HasCanonicalLocalResidueKStar.dataKStar) ωE
-          (diagonalHom K E (Algebra.trace E F p)) v :=
-        (kaehlerResidueTermKFam_dataKStar ωE _ v).symm
 
 end SubsingletonBridge
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -6474,12 +5520,6 @@ variable (K F : Type*) [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResid
 variable (E : Type*) [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
 variable [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
-
-theorem kw_mlc_hrtCharP9_cotraceResidueIdentityOnFiberLocalized_of_fkcri
-    (h : FiberKaehlerCotraceResidueIdentity K F E) :
-    CotraceResidueIdentityOnFiberLocalized K F E := by
-  intro _ _ ωE hωE hgen v p _
-  exact h hωE hgen v p
 
 end FKCRIWire
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -6897,60 +5937,6 @@ open FLT.Gapsw7X1mCompletionCarrier
 open FLT.Gapsw7X3jCarrierAlgebraWiring
 open FLT.Gapsw7X3mCompletionFieldFiniteDimensional
 
-theorem gapsw7_x3x_trace_pi (R : Type*) [CommRing R] {ι : Type*} [Fintype ι]
-    (S : ι → Type*) [∀ i, CommRing (S i)] [∀ i, Algebra R (S i)]
-    [∀ i, Module.Free R (S i)] [∀ i, Module.Finite R (S i)]
-    (x : ∀ i, S i) :
-    Algebra.trace R (∀ i, S i) x = ∑ i, Algebra.trace R (S i) (x i) := by
-  have _em := Classical.em
-  classical
-  let b : ∀ i, Module.Basis (Module.Free.ChooseBasisIndex R (S i)) R (S i) :=
-    fun i => Module.Free.chooseBasis R (S i)
-  have key : Algebra.leftMulMatrix (Pi.basis b) x
-      = Matrix.blockDiagonal' (fun i => Algebra.leftMulMatrix (b i) (x i)) := by
-    refine Matrix.ext fun ji ji' => ?_
-    obtain ⟨i, j⟩ := ji
-    obtain ⟨i', j'⟩ := ji'
-    rcases eq_or_ne i i' with rfl | hne
-    · rw [Matrix.blockDiagonal'_apply_eq, Algebra.leftMulMatrix_eq_repr_mul,
-        Algebra.leftMulMatrix_eq_repr_mul, Pi.basis_apply, Pi.basis_repr]
-      have hx : (x * Pi.single i (b i j')) i = x i * b i j' := by
-        simp
-      rw [hx]
-    · rw [Matrix.blockDiagonal'_apply_ne _ _ _ hne,
-        Algebra.leftMulMatrix_eq_repr_mul, Pi.basis_apply, Pi.basis_repr]
-      have hx : (x * Pi.single i' (b i' j')) i = 0 := by
-        simp [Pi.single_eq_of_ne hne]
-      rw [hx]
-      simp
-  rw [Algebra.trace_eq_matrix_trace (Pi.basis b), key,
-    Matrix.trace_blockDiagonal']
-  exact Finset.sum_congr rfl fun i _ =>
-    (Algebra.trace_eq_matrix_trace (b i) (x i)).symm
-
-theorem gapsw7_x3x_trace_baseChange (R A B : Type*) [CommRing R] [CommRing A]
-    [CommRing B] [Algebra R A] [Algebra R B] [Module.Free R B]
-    [Module.Finite R B] (b : B) :
-    Algebra.trace A (A ⊗[R] B) ((1 : A) ⊗ₜ[R] b)
-      = algebraMap R A (Algebra.trace R B b) := by
-  have _em := Classical.em
-  have h := LinearMap.trace_baseChange (Algebra.lmul R B b) A
-  rw [Algebra.baseChange_lmul] at h
-  exact h
-
-theorem gapsw7_x3x_trace_decomposition_of_prod_iso (R A B : Type*)
-    [CommRing R] [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
-    [Module.Free R B] [Module.Finite R B] {ι : Type*} [Fintype ι]
-    (S : ι → Type*) [∀ i, CommRing (S i)] [∀ i, Algebra A (S i)]
-    [∀ i, Module.Free A (S i)] [∀ i, Module.Finite A (S i)]
-    (e : (A ⊗[R] B) ≃ₐ[A] ∀ i, S i) (b : B) :
-    algebraMap R A (Algebra.trace R B b)
-      = ∑ i, Algebra.trace A (S i) (e ((1 : A) ⊗ₜ[R] b) i) := by
-  have _em := Classical.em
-  rw [← gapsw7_x3x_trace_baseChange R A B b,
-    ← Algebra.trace_eq_of_algEquiv e ((1 : A) ⊗ₜ[R] b),
-    gapsw7_x3x_trace_pi A S]
-
 end FLT.Gapsw7X3xCrossPlaceTraceDecomposition
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -7044,12 +6030,6 @@ theorem kwF4R1V384a_semilocalDiag_apply (v : Place K E) (x : v.adicCompletion �
     (w' : v.fiber F) :
     kwF4R1V384a_semilocalDiag F v x w' = kwF4R1V384a_semilocalComponent F v w' x := rfl
 
-theorem kwF4R1V384a_semilocalDiag_one_tmul (v : Place K E) (g : F) (w' : v.fiber F) :
-    kwF4R1V384a_semilocalDiag F v ((1 : v.adicCompletion) ⊗ₜ[E] g) w'
-      = algebraMap F w'.1.adicCompletion g := by
-  rw [kwF4R1V384a_semilocalDiag_apply, kwF4R1V384a_semilocalComponent_tmul,
-    map_one, one_mul]
-
 end SemilocalDiag
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -7058,11 +6038,6 @@ section Mint
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
-
-def KwF4R1V384aCompletionSemilocalBij : Prop :=
-  ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-    (v : Place K E),
-    Function.Bijective (kwF4R1V384a_semilocalDiag (K := K) (E := E) F v)
 
 end Mint
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -7110,18 +6085,6 @@ variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
 
-def KwF4R1V384aDistinctKernels : Prop :=
-  ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-    (v : Place K E) (w' w'' : v.fiber F), w' ≠ w'' →
-    RingHom.ker (kwF4R1V384a_semilocalComponent (K := K) (E := E) F v w').toRingHom
-      ≠ RingHom.ker (kwF4R1V384a_semilocalComponent (K := K) (E := E) F v w'').toRingHom
-
-def KwF4R1V384aFinrankCompletionEF : Prop :=
-  ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-    (v : Place K E) (w' : v.fiber F),
-    (Module.finrank v.adicCompletion w'.1.adicCompletion : ℤ)
-      = (w'.1.ramificationIndex E : ℤ) * (w'.1.inertiaDeg E : ℤ)
-
 end SpecificMints
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
 
@@ -7138,85 +6101,11 @@ scoped instance kwF4R1V384a_ker_semilocalComponent_isMaximal
   RingHom.ker_isMaximal_of_surjective (kwF4R1V384a_semilocalComponent F v w').toRingHom
     (kwF4R1V384a_semilocalComponent_surjective v w')
 
-theorem kwF4R1V384a_semilocalDiag_surjective_of_distinctKernels
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-    (hdist : KwF4R1V384aDistinctKernels K F E) (v : Place K E) :
-    Function.Surjective (kwF4R1V384a_semilocalDiag F v) := by
-  classical
-  intro y
-  let m : v.fiber F → Ideal (v.adicCompletion ⊗[E] F) :=
-    fun w' => RingHom.ker (kwF4R1V384a_semilocalComponent F v w').toRingHom
-  haveI : ∀ w', (m w').IsMaximal :=
-    kwF4R1V384a_ker_semilocalComponent_isMaximal v
-  have hcop : Pairwise (Function.onFun IsCoprime m) := fun i j hij =>
-    Ideal.isCoprime_of_isMaximal (I := m i) (J := m j) (hdist v i j hij)
-  choose xw hxw using fun w' => kwF4R1V384a_semilocalComponent_surjective v w' (y w')
-  obtain ⟨xbar, hxbar⟩ :=
-    Ideal.quotientInfToPiQuotient_surj hcop (fun w' => Ideal.Quotient.mk (m w') (xw w'))
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective xbar
-  refine ⟨x, funext fun w' => ?_⟩
-  show kwF4R1V384a_semilocalComponent F v w' x = y w'
-  have hcomp : Ideal.Quotient.mk (m w') x = Ideal.Quotient.mk (m w') (xw w') := by
-    have := congrFun hxbar w'
-    rwa [Ideal.quotientInfToPiQuotient_mk' m x w'] at this
-  have hmod : x - xw w' ∈ m w' := Ideal.Quotient.eq.mp hcomp
-  have hzero : kwF4R1V384a_semilocalComponent F v w' (x - xw w') = 0 := hmod
-  rw [map_sub, sub_eq_zero] at hzero
-  rw [hzero, hxw w']
-
 scoped instance kwF4R1V384a_instModuleFiberCompletion
     [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
     (v : Place K E) (w' : v.fiber F) :
     Module v.adicCompletion w'.1.adicCompletion :=
   Algebra.toModule
-
-theorem kwF4R1V384a_completionSemilocalBij_of_distinctKernels_finrankEF
-    [Algebra.IsSeparable E F]
-    (hdist : KwF4R1V384aDistinctKernels K F E)
-    (hef : KwF4R1V384aFinrankCompletionEF K F E) :
-    KwF4R1V384aCompletionSemilocalBij K F E := by
-  intro _ _ _ v
-  have hsurj := kwF4R1V384a_semilocalDiag_surjective_of_distinctKernels hdist v
-  refine ⟨?_, hsurj⟩
-
-  letI srPi : Semiring ((w' : v.fiber F) → w'.1.adicCompletion) := inferInstance
-  letI algPi : Algebra v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
-    inferInstance
-  letI modPi : Module v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) :=
-    @Algebra.toModule _ _ _ srPi algPi
-
-  have hdimcod : Module.finrank v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion)
-      = Module.finrank E F := by
-    have hpi : (Module.finrank v.adicCompletion ((w' : v.fiber F) → w'.1.adicCompletion) : ℕ)
-        = ∑ w' : v.fiber F, Module.finrank v.adicCompletion w'.1.adicCompletion := by
-      convert Module.finrank_pi_fintype v.adicCompletion using 2 <;>
-        exact fun i => inferInstance
-    rw [hpi]
-    have hsum := Place.sum_ramificationIndex_mul_inertiaDeg (K := K) (F := E) (F' := F) v
-    rw [← Nat.cast_inj (R := ℤ), Nat.cast_sum]
-    calc ∑ w' : v.fiber F,
-          ((Module.finrank v.adicCompletion w'.1.adicCompletion : ℤ))
-        = ∑ w' : v.fiber F,
-            ((w'.1.ramificationIndex E : ℤ) * (w'.1.inertiaDeg E : ℤ)) :=
-          Finset.sum_congr rfl fun w' _ => hef v w'
-      _ = ∑ w' ∈ v.fiber F,
-            ((w'.ramificationIndex E : ℤ) * (w'.inertiaDeg E : ℤ)) :=
-          Finset.sum_attach (v.fiber F)
-            (fun w => (w.ramificationIndex E : ℤ) * (w.inertiaDeg E : ℤ))
-      _ = (Module.finrank E F : ℤ) := hsum
-  have hdimdom : Module.finrank v.adicCompletion (v.adicCompletion ⊗[E] F)
-      = Module.finrank E F := by
-    rw [Module.finrank_tensorProduct, Module.finrank_self, one_mul]
-  have hsurj' : Function.Surjective
-      (kwF4R1V384a_semilocalDiag F v).toLinearMap := hsurj
-
-  haveI fdPi : FiniteDimensional v.adicCompletion
-      ((w' : v.fiber F) → w'.1.adicCompletion) := inferInstance
-  exact (@LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    v.adicCompletion (v.adicCompletion ⊗[E] F) _ _ _
-    ((w' : v.fiber F) → w'.1.adicCompletion) _ modPi _ fdPi
-    (hdimdom.trans hdimcod.symm)
-    (kwF4R1V384a_semilocalDiag F v).toLinearMap).mpr hsurj'
 
 end BijEngine
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -7228,42 +6117,6 @@ variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
 
 open FLT.Gapsw7X3xCrossPlaceTraceDecomposition
-
-theorem kwF4R1V384a_trace_algebraMap_eq_completionTraceAt
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-    (v : Place K E) (w' : v.fiber F) (g : F) :
-    Algebra.trace v.adicCompletion w'.1.adicCompletion (algebraMap F w'.1.adicCompletion g)
-      = AlgebraicCurve.kwHgfV352_completionTraceAt v w'.1 w'.2 g := by
-  rcases w' with ⟨w', hw'⟩
-  have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
-  subst hv
-  rfl
-
-set_option maxHeartbeats 6400000 in
-
-theorem kwF4R1V384a_completionTraceSum_of_semilocalBij
-    (hbij : KwF4R1V384aCompletionSemilocalBij K F E) :
-    AlgebraicCurve.KwHgfV352CompletionTraceSum K F E := by
-  classical
-  intro _ _ _ v g
-  let e : v.adicCompletion ⊗[E] F ≃ₐ[v.adicCompletion]
-      ((w' : v.fiber F) → w'.1.adicCompletion) :=
-    AlgEquiv.ofBijective (kwF4R1V384a_semilocalDiag F v) (hbij v)
-  rw [gapsw7_x3x_trace_decomposition_of_prod_iso E v.adicCompletion F
-        (fun w' : v.fiber F => w'.1.adicCompletion) e g]
-  refine Finset.sum_congr rfl fun w' _ => ?_
-  rw [show e ((1 : v.adicCompletion) ⊗ₜ[E] g) w'
-      = kwF4R1V384a_semilocalDiag F v ((1 : v.adicCompletion) ⊗ₜ[E] g) w' from rfl,
-    kwF4R1V384a_semilocalDiag_one_tmul,
-    kwF4R1V384a_trace_algebraMap_eq_completionTraceAt]
-
-theorem kwF4R1V384a_completionTraceSum_of_distinctKernels_finrankEF
-    [Algebra.IsSeparable E F]
-    (hdist : KwF4R1V384aDistinctKernels K F E)
-    (hef : KwF4R1V384aFinrankCompletionEF K F E) :
-    AlgebraicCurve.KwHgfV352CompletionTraceSum K F E :=
-  kwF4R1V384a_completionTraceSum_of_semilocalBij
-    (kwF4R1V384a_completionSemilocalBij_of_distinctKernels_finrankEF hdist hef)
 
 end Headline
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve"
@@ -7304,66 +6157,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
 
-theorem kwF4R1V386a_isSeparable_algebraMap_fiberCompletion
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    [FiniteDimensional E F] [Algebra.IsSeparable E F]
-    (v : Place K E) (w' : v.fiber F) (g : F) :
-    IsSeparable v.adicCompletion (algebraMap F w'.1.adicCompletion g) := by
-
-  have hroot : Polynomial.aeval (R := v.adicCompletion)
-      (algebraMap F w'.1.adicCompletion g)
-      ((minpoly E g).map (algebraMap E v.adicCompletion)) = 0 := by
-    rw [Polynomial.aeval_map_algebraMap,
-      show algebraMap F w'.1.adicCompletion g
-          = IsScalarTower.toAlgHom E F w'.1.adicCompletion g from rfl,
-      Polynomial.aeval_algHom_apply, minpoly.aeval, _root_.map_zero]
-
-  have hmapsep : ((minpoly E g).map (algebraMap E v.adicCompletion)).Separable :=
-    Polynomial.Separable.map (Algebra.IsSeparable.isSeparable E g)
-  exact hmapsep.of_dvd (minpoly.dvd v.adicCompletion _ hroot)
-
-set_option maxHeartbeats 16000000 in
-set_option synthInstance.maxHeartbeats 8000000 in
-
-theorem kwF4R1V386a_isSeparable_fiberCompletion
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    [FiniteDimensional E F] [Algebra.IsSeparable E F]
-    (v : Place K E) (w' : v.fiber F) :
-    Algebra.IsSeparable v.adicCompletion w'.1.adicCompletion := by
-
-  have hgen : Algebra.adjoin v.adicCompletion
-      (Set.range (algebraMap F w'.1.adicCompletion)) = ⊤ := by
-    rw [Algebra.eq_top_iff]
-    intro y
-    obtain ⟨x, rfl⟩ := kwF4R1V384a_semilocalComponent_surjective v w' y
-    induction x using TensorProduct.induction_on with
-    | zero => simp only [_root_.map_zero]; exact zero_mem _
-    | tmul c g =>
-      rw [kwF4R1V384a_semilocalComponent_tmul, ← Algebra.smul_def]
-      exact Subalgebra.smul_mem _ (Algebra.subset_adjoin (Set.mem_range_self g)) c
-    | add x y hx hy => rw [map_add]; exact add_mem hx hy
-
-  have hsep : ∀ x ∈ Set.range (algebraMap F w'.1.adicCompletion),
-      IsSeparable v.adicCompletion x := by
-    rintro _ ⟨g, rfl⟩
-    exact kwF4R1V386a_isSeparable_algebraMap_fiberCompletion v w' g
-
-  have hgenI : IntermediateField.adjoin v.adicCompletion
-      (Set.range (algebraMap F w'.1.adicCompletion)) = ⊤ := by
-    rw [eq_top_iff]; intro x _
-    exact IntermediateField.algebra_adjoin_le_adjoin _ _ (hgen ▸ Algebra.mem_top)
-
-  haveI hsepAdj : Algebra.IsSeparable v.adicCompletion
-      (IntermediateField.adjoin v.adicCompletion
-        (Set.range (algebraMap F w'.1.adicCompletion))) :=
-    (IntermediateField.isSeparable_adjoin_iff_isSeparable v.adicCompletion
-      w'.1.adicCompletion).mpr hsep
-  rw [hgenI] at hsepAdj
-  exact Algebra.IsSeparable.of_algHom v.adicCompletion
-    (⊤ : IntermediateField v.adicCompletion w'.1.adicCompletion)
-    (IntermediateField.topEquiv (F := v.adicCompletion)
-      (E := w'.1.adicCompletion)).symm.toAlgHom
-
 end IsSeparableLift
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve.KwF4R1V384a"
 
@@ -7372,133 +6165,6 @@ section DistinctKernels
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
-
-theorem kwF4R1V386a_spectralNorm_eq_absoluteValue [FiniteDimensional E F]
-    (w' : Place K F) (y : w'.adicCompletion) :
-    letI := kw_ffgc_rankOne_adicCompletion (w'.restrict E)
-    letI : NontriviallyNormedField (w'.restrict E).adicCompletion :=
-      Valued.toNontriviallyNormedField (w'.restrict E).adicCompletion ℤᵐ⁰
-    spectralNorm (w'.restrict E).adicCompletion w'.adicCompletion y
-      = kw_ffgc_absoluteValue E w' y := by
-  letI := kw_ffgc_rankOne_adicCompletion (w'.restrict E)
-  letI : NontriviallyNormedField (w'.restrict E).adicCompletion :=
-    Valued.toNontriviallyNormedField (w'.restrict E).adicCompletion ℤᵐ⁰
-  haveI : IsUltrametricDist (w'.restrict E).adicCompletion :=
-    IsUltrametricDist.isUltrametricDist_of_isNonarchimedean_norm
-      (fun a b => Valuation.norm_add_le Valued.v a b)
-  haveI : Algebra.IsAlgebraic (w'.restrict E).adicCompletion w'.adicCompletion :=
-    Algebra.IsAlgebraic.of_finite _ _
-  exact (spectralNorm_unique_field_norm_ext (f := kw_ffgc_absoluteValue E w')
-    (kw_ffgc_absoluteValue_extends E w') y).symm
-
-theorem kwF4R1V386a_spectralNorm_eq_absoluteValue_fiber
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [FiniteDimensional E F]
-    (v : Place K E) (w' : v.fiber F) (y : w'.1.adicCompletion) :
-    letI := kw_ffgc_rankOne_adicCompletion v
-    letI : NontriviallyNormedField v.adicCompletion :=
-      Valued.toNontriviallyNormedField v.adicCompletion ℤᵐ⁰
-    spectralNorm v.adicCompletion w'.1.adicCompletion y
-      = kw_ffgc_absoluteValue E w'.1 y := by
-  rcases w' with ⟨w', hw'⟩
-  have hv : w'.restrict E = v := Place.mem_fiber.mp hw'
-  subst hv
-  exact kwF4R1V386a_spectralNorm_eq_absoluteValue (K := K) (E := E) w' y
-
-theorem kwF4R1V386a_valuedAlgebraMap_le_one_iff (w' : Place K F) (g : F) :
-    Valued.v (algebraMap F w'.adicCompletion g) ≤ 1 ↔ g ∈ w'.toValuationSubring := by
-  have hval : Valued.v (algebraMap F w'.adicCompletion g) = w'.adicValuation g :=
-    IsDedekindDomain.HeightOneSpectrum.valuedAdicCompletion_eq_valuation'
-      (v := w'.heightOneSpectrum) (K := F) g
-  rw [hval]
-  rcases eq_or_ne g 0 with rfl | hg
-  · simp only [_root_.map_zero, zero_le_one, w'.toValuationSubring.zero_mem]
-  · rw [w'.mem_iff_ord_nonneg hg, Place.ord, neg_nonneg]
-    have hvne : w'.adicValuation g ≠ 0 := w'.adicValuation_ne_zero hg
-    rw [show (0 : ℤ) = WithZero.log (1 : ℤᵐ⁰) from WithZero.log_one.symm]
-    exact ⟨fun hle => WithZero.log_le_log hvne one_ne_zero |>.mpr hle,
-      fun hlog => (WithZero.log_le_log hvne one_ne_zero).mp hlog⟩
-
-theorem kwF4R1V386a_absoluteValue_algebraMap_le_one_iff
-    (w' : Place K F) (g : F) :
-    kw_ffgc_absoluteValue E w' (algebraMap F w'.adicCompletion g) ≤ 1
-      ↔ g ∈ w'.toValuationSubring := by
-  letI := kw_ffgc_rankOne_adicCompletion w'
-  have hr : (0 : ℝ) < ((w'.ramificationIndex E : ℝ))⁻¹ :=
-    inv_pos.mpr (Nat.cast_pos.mpr (w'.ramificationIndex_pos (F := E)))
-
-  show ‖algebraMap F w'.adicCompletion g‖ ^ ((w'.ramificationIndex E : ℝ))⁻¹ ≤ 1
-    ↔ g ∈ w'.toValuationSubring
-  constructor
-  · intro hle
-    have hn : ‖algebraMap F w'.adicCompletion g‖ ≤ 1 := by
-      by_contra hgt
-      have hgt' : 1 < ‖algebraMap F w'.adicCompletion g‖ := not_le.mp hgt
-      exact absurd ((Real.one_lt_rpow_iff_of_pos (lt_trans one_pos hgt')).mpr
-        (Or.inl ⟨hgt', hr⟩)) (not_lt.mpr hle)
-    rw [Valued.toNormedField.norm_le_one_iff] at hn
-    exact (kwF4R1V386a_valuedAlgebraMap_le_one_iff w' g).mp hn
-  · intro hmem
-    have hn : ‖algebraMap F w'.adicCompletion g‖ ≤ 1 := by
-      rw [Valued.toNormedField.norm_le_one_iff]
-      exact (kwF4R1V386a_valuedAlgebraMap_le_one_iff w' g).mpr hmem
-    calc ‖algebraMap F w'.adicCompletion g‖ ^ ((w'.ramificationIndex E : ℝ))⁻¹
-        ≤ 1 ^ ((w'.ramificationIndex E : ℝ))⁻¹ :=
-          Real.rpow_le_rpow (norm_nonneg _) hn hr.le
-      _ = 1 := Real.one_rpow _
-
-theorem kwF4R1V386a_distinctKernels :
-    KwF4R1V384aDistinctKernels K F E := by
-  intro _ _ _ v w' w'' hne hker
-  apply hne
-
-  have hsurj' := kwF4R1V384a_semilocalComponent_surjective v w'
-  have hann : ∀ a ∈ RingHom.ker (kwF4R1V384a_semilocalComponent F v w').toRingHom,
-      kwF4R1V384a_semilocalComponent F v w'' a = 0 := fun a ha => by
-    have : a ∈ RingHom.ker (kwF4R1V384a_semilocalComponent F v w'').toRingHom :=
-      hker ▸ ha
-    exact this
-  let σ : w'.1.adicCompletion →ₐ[v.adicCompletion] w''.1.adicCompletion :=
-    (Ideal.Quotient.liftₐ _ (kwF4R1V384a_semilocalComponent F v w'') hann).comp
-      (Ideal.quotientKerAlgEquivOfSurjective hsurj').symm.toAlgHom
-
-  have hσcomp : ∀ x, σ (kwF4R1V384a_semilocalComponent F v w' x)
-      = kwF4R1V384a_semilocalComponent F v w'' x := by
-    intro x
-    have hstep1 : (Ideal.quotientKerAlgEquivOfSurjective hsurj').symm
-        (kwF4R1V384a_semilocalComponent F v w' x) = Ideal.Quotient.mk _ x := by
-      rw [show kwF4R1V384a_semilocalComponent F v w' x
-          = Ideal.quotientKerAlgEquivOfSurjective hsurj' (Ideal.Quotient.mk _ x) from rfl,
-        AlgEquiv.symm_apply_apply]
-    simp only [σ, AlgHom.coe_comp, Function.comp_apply, Ideal.Quotient.liftₐ_apply]
-    erw [hstep1, Ideal.Quotient.lift_mk]
-  have hσF : ∀ g : F, σ (algebraMap F w'.1.adicCompletion g)
-      = algebraMap F w''.1.adicCompletion g := by
-    intro g
-    have h' := hσcomp ((1 : v.adicCompletion) ⊗ₜ[E] g)
-    rwa [kwF4R1V384a_semilocalComponent_tmul, map_one, one_mul,
-      kwF4R1V384a_semilocalComponent_tmul, map_one, one_mul] at h'
-
-  letI := kw_ffgc_rankOne_adicCompletion v
-  letI : NontriviallyNormedField v.adicCompletion :=
-    Valued.toNontriviallyNormedField v.adicCompletion ℤᵐ⁰
-  have hσinj : Function.Injective σ := σ.toRingHom.injective
-  have hσspec : ∀ y, spectralNorm v.adicCompletion w''.1.adicCompletion (σ y)
-      = spectralNorm v.adicCompletion w'.1.adicCompletion y := by
-    intro y
-    unfold spectralNorm
-    congr 1
-    exact minpoly.algHom_eq σ hσinj y
-
-  refine Subtype.ext ?_
-  refine AlgebraicCurve.Place.ext (K := K) (F := F) (SetLike.ext fun g => ?_)
-
-  rw [← kwF4R1V386a_absoluteValue_algebraMap_le_one_iff (K := K) (E := E) w'.1 g,
-    ← kwF4R1V386a_absoluteValue_algebraMap_le_one_iff (K := K) (E := E) w''.1 g,
-    ← kwF4R1V386a_spectralNorm_eq_absoluteValue_fiber (K := K) (E := E) v w'
-      (algebraMap F w'.1.adicCompletion g),
-    ← kwF4R1V386a_spectralNorm_eq_absoluteValue_fiber (K := K) (E := E) v w''
-      (algebraMap F w''.1.adicCompletion g),
-    ← hσF g, hσspec]
 
 end DistinctKernels
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve.KwF4R1V384a"
@@ -7511,131 +6177,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
 
-theorem kwF4R1V386a_ramificationIdx_completion_eq
-    (w' : Place K F) :
-    (maximalIdeal (w'.restrict E).adicCompletionIntegers).ramificationIdx'
-      (maximalIdeal w'.adicCompletionIntegers) = w'.ramificationIndex E := by
-  set e := w'.ramificationIndex E with he
-  have hepos : 0 < e := w'.ramificationIndex_pos (F := E)
-
-  obtain ⟨π, hπval⟩ := IsDedekindDomain.HeightOneSpectrum.adicCompletion.exists_uniformizer E
-    (w'.restrict E).heightOneSpectrum
-
-  have hmap : (maximalIdeal (w'.restrict E).adicCompletionIntegers).map
-      (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers)
-        = Ideal.span {algebraMap _ w'.adicCompletionIntegers π} := by
-    rw [show maximalIdeal ((w'.restrict E).adicCompletionIntegers : Type _)
-        = (w'.restrict E).heightOneSpectrum.completionIdeal E from rfl,
-      IsDedekindDomain.HeightOneSpectrum.completionIdeal,
-      IsDedekindDomain.HeightOneSpectrum.adicCompletion.maximalIdeal_eq_span_uniformizer E
-        _ hπval,
-      Ideal.map_span, Set.image_singleton]
-  have hπval' : Valued.v (π : (w'.restrict E).adicCompletion)
-      = (↑(Multiplicative.ofAdd (-1 : ℤ)) : ℤᵐ⁰) := hπval
-
-  have hval : Valued.v ((algebraMap (w'.restrict E).adicCompletionIntegers
-        w'.adicCompletionIntegers π : w'.adicCompletionIntegers) : w'.adicCompletion)
-      = (↑(Multiplicative.ofAdd (-(e : ℤ))) : ℤᵐ⁰) := by
-    rw [show ((algebraMap _ w'.adicCompletionIntegers π
-          : w'.adicCompletionIntegers) : w'.adicCompletion)
-        = kw_ffgc_adicCompletionComap E w' (π : (w'.restrict E).adicCompletion) from
-      (kw_ffgc_adicCompletionComapIntegers_coe E w' π).symm,
-      kw_ffgc_valued_adicCompletionComap, hπval', ← WithZero.coe_pow, WithZero.coe_inj,
-      ← ofAdd_nsmul, nsmul_eq_mul, mul_neg_one, he]
-
-  refine Ideal.ramificationIdx_spec ?_ ?_
-  · rw [hmap, Ideal.span_singleton_le_iff_mem,
-      show maximalIdeal (w'.adicCompletionIntegers : Type _)
-        = w'.heightOneSpectrum.completionIdeal F from rfl,
-      IsDedekindDomain.HeightOneSpectrum.adicCompletion.mem_completionIdeal_pow, hval]
-  · rw [hmap, Ideal.span_singleton_le_iff_mem,
-      show maximalIdeal (w'.adicCompletionIntegers : Type _)
-        = w'.heightOneSpectrum.completionIdeal F from rfl,
-      IsDedekindDomain.HeightOneSpectrum.adicCompletion.mem_completionIdeal_pow, hval]
-    simp only [WithZero.coe_le_coe, Multiplicative.ofAdd_le, not_le]
-    omega
-
-set_option maxHeartbeats 16000000 in
-
-set_option synthInstance.maxHeartbeats 12800000 in
-theorem kwF4R1V386a_integersToCompletion_commute
-    (w' : Place K F) (a : (w'.restrict E).toValuationSubring) :
-    algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers
-        (algebraMap (w'.restrict E).toValuationSubring
-          (w'.restrict E).adicCompletionIntegers a)
-      = algebraMap w'.toValuationSubring w'.adicCompletionIntegers
-          (restrictInclusion E w' a) := by
-  apply Subtype.ext
-  exact (kw_ffgc_adicCompletionComap_algebraMap_algebraMap E w' (a : E)).symm
-
-set_option maxHeartbeats 16000000 in
-set_option synthInstance.maxHeartbeats 8000000 in
-
-theorem kwF4R1V386a_inertiaDeg_completion_eq
-    (w' : Place K F) :
-    (maximalIdeal (w'.restrict E).adicCompletionIntegers).inertiaDeg'
-      (maximalIdeal w'.adicCompletionIntegers) = w'.inertiaDeg E := by
-
-  haveI : IsLocalHom (algebraMap (w'.restrict E).adicCompletionIntegers
-      w'.adicCompletionIntegers) :=
-    kw_ffgc_isLocalHom_adicCompletionComapIntegers E w'
-  haveI : (maximalIdeal w'.adicCompletionIntegers).LiesOver
-      (maximalIdeal (w'.restrict E).adicCompletionIntegers) := by
-    have hcomap : (maximalIdeal w'.adicCompletionIntegers).comap
-        (algebraMap (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers)
-        = maximalIdeal (w'.restrict E).adicCompletionIntegers :=
-      ((IsLocalRing.local_hom_TFAE (algebraMap (w'.restrict E).adicCompletionIntegers
-        w'.adicCompletionIntegers)).out 0 4).mp ‹IsLocalHom _›
-    exact ⟨hcomap.symm⟩
-  rw [Ideal.inertiaDeg_algebraMap]
-
-  symm
-  refine Algebra.finrank_eq_of_equiv_equiv
-    (kw_ffgc_residueFieldEquivCompletionResidueField (w'.restrict E))
-    (kw_ffgc_residueFieldEquivCompletionResidueField w') ?_
-
-  ext a
-  obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective a
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe,
-    RingHom.coe_coe]
-
-  exact congrArg (IsLocalRing.residue w'.adicCompletionIntegers)
-    (kwF4R1V386a_integersToCompletion_commute (K := K) (E := E) w' a)
-
-theorem kwF4R1V386a_finrankCompletionEF [Algebra.IsSeparable E F] :
-    KwF4R1V384aFinrankCompletionEF K F E := by
-  intro _ _ _ v wfib
-  have hv : wfib.1.restrict E = v := Place.mem_fiber.mp wfib.2
-
-  haveI hsep : Algebra.IsSeparable v.adicCompletion wfib.1.adicCompletion :=
-    kwF4R1V386a_isSeparable_fiberCompletion v wfib
-  rcases wfib with ⟨w', hw'⟩
-  dsimp only at hv hsep ⊢
-  subst hv
-
-  haveI : Algebra.IsSeparable (w'.restrict E).adicCompletion w'.adicCompletion := hsep
-  haveI : Algebra.IsAlgebraic (w'.restrict E).adicCompletion w'.adicCompletion :=
-    Algebra.IsAlgebraic.of_finite _ _
-  haveI : IsIntegralClosure w'.adicCompletionIntegers
-      (w'.restrict E).adicCompletionIntegers w'.adicCompletion :=
-    kw_ffgc_isIntegralClosure_adicCompletionIntegers E w'
-  haveI : IsNoetherian (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers :=
-    IsIntegralClosure.isNoetherian (w'.restrict E).adicCompletionIntegers
-      (w'.restrict E).adicCompletion w'.adicCompletion w'.adicCompletionIntegers
-  haveI : Module.Finite (w'.restrict E).adicCompletionIntegers w'.adicCompletionIntegers :=
-    Module.IsNoetherian.finite _ _
-
-  have hpne : maximalIdeal (w'.restrict E).adicCompletionIntegers ≠ ⊥ := by
-    intro h
-    exact IsDiscreteValuationRing.not_isField _
-      ((IsLocalRing.isField_iff_maximalIdeal_eq).mpr h)
-
-  have hef := Ideal.ramificationIdx_mul_inertiaDeg_of_isLocalRing
-    w'.adicCompletionIntegers (w'.restrict E).adicCompletion w'.adicCompletion hpne
-  rw [kwF4R1V386a_ramificationIdx_completion_eq (K := K) w',
-    kwF4R1V386a_inertiaDeg_completion_eq (K := K) w'] at hef
-  exact_mod_cast hef.symm
-
 end FinrankCompletionEF
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve.KwF4R1V384a"
 
@@ -7644,11 +6185,6 @@ section Headline
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {E : Type*} [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [Algebra.IsIntegral E F]
-
-theorem kwF4R1V386a_completionTraceSum_of_isSeparable [Algebra.IsSeparable E F] :
-    AlgebraicCurve.KwHgfV352CompletionTraceSum K F E :=
-  kwF4R1V384a_completionTraceSum_of_distinctKernels_finrankEF
-    kwF4R1V386a_distinctKernels kwF4R1V386a_finrankCompletionEF
 
 end Headline
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve.KwF4R1V384a"
@@ -7773,51 +6309,6 @@ variable [HasCanonicalDivisor (K := K) (F := F)] [∀ w : Place K F, w.DCoordGen
 variable {E : Type*} [Field E] [Algebra K E] [HasCanonicalLocalResidueKStar K E]
 variable [HasCanonicalDivisor (K := K) (F := E)] [∀ v : Place K E, v.DCoordGenerates] [Nontrivial Ω[E⁄K]]
 variable [Algebra E F] [IsScalarTower K E F] [Algebra.IsIntegral E F]
-
-theorem kaehlerResidueTerm_smul_diagonal (g : F) (ω : Ω[F⁄K]) (f : F) (v : Place K F) :
-    kaehlerResidueTerm (g • ω) (diagonalHom K F f) v = kaehlerResidueTerm ω (diagonalHom K F (g * f)) v := by
-  unfold kaehlerResidueTerm
-  simp only [diagonalHom_apply]
-  rw [v.differentialCoeff_smul, show f * (g * v.differentialCoeff ω) = g * f * v.differentialCoeff ω by ring]
-
-theorem residueTheorem_of_fiberKaehlerCotraceResidueIdentity
-    [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    (hE : ResidueTheorem K E)
-    {ωE₀ : Ω[E⁄K]} (hωE₀ : ωE₀ ≠ 0) (hgen : kaehlerPullback K F E ωE₀ ≠ 0)
-    (hIdent : FiberKaehlerCotraceResidueIdentity K F E) :
-    ResidueTheorem K F := by
-  intro _ ωF hωF f
-  rcases isEmpty_or_nonempty (Place K F) with hempty | hne
-  · rw [weilOfKaehler_apply]
-    exact finsum_eq_zero_of_forall_eq_zero fun w => (hempty.false w).elim
-  obtain ⟨w₀⟩ := hne
-  have hcoeff : w₀.differentialCoeff (kaehlerPullback K F E ωE₀) ≠ 0 := w₀.differentialCoeff_ne_zero hgen
-  set c : F := w₀.differentialCoeff ωF * (w₀.differentialCoeff (kaehlerPullback K F E ωE₀))⁻¹ with hc
-  have hωF_eq : ωF = c • kaehlerPullback K F E ωE₀ := by
-    symm
-    calc c • kaehlerPullback K F E ωE₀
-        = c • (w₀.differentialCoeff (kaehlerPullback K F E ωE₀) • w₀.dCoord) := by
-          rw [w₀.differentialCoeff_smul_dCoord]
-      _ = (c * w₀.differentialCoeff (kaehlerPullback K F E ωE₀)) • w₀.dCoord := by rw [smul_smul]
-      _ = w₀.differentialCoeff ωF • w₀.dCoord := by rw [hc, mul_assoc, inv_mul_cancel₀ hcoeff, mul_one]
-      _ = ωF := w₀.differentialCoeff_smul_dCoord ωF
-  have hterm : ∀ w : Place K F, kaehlerResidueTerm ωF (diagonalHom K F f) w
-      = kaehlerResidueTerm (kaehlerPullback K F E ωE₀) (diagonalHom K F (c * f)) w := fun w => by
-    conv_lhs => rw [hωF_eq]
-    exact kaehlerResidueTerm_smul_diagonal c (kaehlerPullback K F E ωE₀) f w
-  have hsup : (Function.support (kaehlerResidueTerm (kaehlerPullback K F E ωE₀) (diagonalHom K F (c * f)))).Finite :=
-    kaehlerResidueTerm_support_finite_of_adeleSpace hgen (diagonal_mem_adeleSpace _)
-  calc weilOfKaehler K F hωF ⟨diagonalHom K F f, diagonal_mem_adeleSpace f⟩
-      = ∑ᶠ w : Place K F, kaehlerResidueTerm ωF (diagonalHom K F f) w := weilOfKaehler_apply hωF _
-    _ = ∑ᶠ w : Place K F, kaehlerResidueTerm (kaehlerPullback K F E ωE₀) (diagonalHom K F (c * f)) w := finsum_congr hterm
-    _ = ∑ᶠ v : Place K E, ∑ w ∈ v.fiber F, kaehlerResidueTerm (kaehlerPullback K F E ωE₀) (diagonalHom K F (c * f)) w :=
-        finsum_place_eq_finsum_fiber_sum (E := E) _ hsup
-    _ = ∑ᶠ v : Place K E, kaehlerResidueTerm ωE₀ (diagonalHom K E (Algebra.trace E F (c * f))) v :=
-        finsum_congr fun v => hIdent hωE₀ hgen v _
-    _ = 0 := by
-        have h0 := hE hωE₀ (Algebra.trace E F (c * f))
-        rw [weilOfKaehler_apply] at h0
-        exact h0
 
 end Reduction
 p2m_reactivate "P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve P2MW.S_AlgebraicCurve_fibreResidueIdentityAlong_of_separableAlong_of_dCoordGenerates.ModularCurve.KwF4R1V384a"

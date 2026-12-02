@@ -68,23 +68,6 @@ theorem summable_classIndicator (σ : L ≃ₐ[ℚ] L) {s : ℝ} (hs : 1 < s) :
   have hsum : Summable (fun ℓ : ℕ => (ℓ : ℝ) ^ (-s)) := Real.summable_nat_rpow.mpr (by linarith)
   exact hsum.of_nonneg_of_le (classIndicator_mul_rpow_nonneg σ s) (classIndicator_mul_rpow_le σ s)
 
-theorem badPiece_le (σ : L ≃ₐ[ℚ] L) (S₀ : Finset ℕ) {s : ℝ} (hs : 0 ≤ s) :
-    |∑ ℓ ∈ S₀, (classIndicator σ ℓ : ℝ) * (ℓ : ℝ) ^ (-s)| ≤ S₀.card := by
-  rw [abs_of_nonneg (Finset.sum_nonneg fun ℓ _ => classIndicator_mul_rpow_nonneg σ s ℓ)]
-  have : ∀ ℓ ∈ S₀, (classIndicator σ ℓ : ℝ) * (ℓ : ℝ) ^ (-s) ≤ 1 := by
-    intro ℓ _
-    refine (classIndicator_mul_rpow_le σ s ℓ).trans ?_
-    rcases Nat.eq_zero_or_pos ℓ with h0 | hpos
-    · subst h0
-      rcases eq_or_ne s 0 with rfl | hs0
-      · simp
-      · rw [Nat.cast_zero, Real.zero_rpow (neg_ne_zero.mpr hs0)]; exact zero_le_one
-    · have h1 : (1 : ℝ) ≤ ℓ := by exact_mod_cast hpos
-      exact Real.rpow_le_one_of_one_le_of_nonpos h1 (by linarith)
-  calc ∑ ℓ ∈ S₀, (classIndicator σ ℓ : ℝ) * (ℓ : ℝ) ^ (-s)
-      ≤ ∑ _ℓ ∈ S₀, (1 : ℝ) := Finset.sum_le_sum this
-    _ = S₀.card := by simp
-
 theorem ind_nonneg (σ : L ≃ₐ[ℚ] L) (ℓ : ℕ) : 0 ≤ ((classIndicator σ ℓ : ℝ) + (classIndicator (σ ^ 5) ℓ : ℝ)) :=
   add_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 

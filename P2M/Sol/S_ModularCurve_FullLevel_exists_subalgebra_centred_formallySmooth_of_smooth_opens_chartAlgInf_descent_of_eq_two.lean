@@ -58,92 +58,6 @@ theorem mem_maximalIdeal_iff_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B
     (e : A ≃+* B) (a : A) : e a ∈ maximalIdeal B ↔ a ∈ maximalIdeal A := by
   simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_of_ringEquiv]
 
-theorem eval_map_symm {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) (f : B[X]) (b : A) :
-    e ((f.map e.symm.toRingHom).eval b) = f.eval (e b) := by
-  rw [Polynomial.eval_map]
-  change e.toRingHom (eval₂ e.symm.toRingHom b f) = _
-  rw [Polynomial.hom_eval₂, RingEquiv.toRingHom_comp_symm_toRingHom, eval₂_eq_eval_map, Polynomial.map_id]
-  rfl
-
-theorem henselianLocalRing_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
-    [HenselianLocalRing A] (e : A ≃+* B) : HenselianLocalRing B where
-  is_henselian := by
-    intro f hf a₀ h₁ h₂
-    set g : A[X] := f.map e.symm.toRingHom with hg_def
-    have hg : g.Monic := hf.map _
-    have hb₀ : e (e.symm a₀) = a₀ := e.apply_symm_apply a₀
-    have h₁' : g.eval (e.symm a₀) ∈ maximalIdeal A := by
-      rw [← mem_maximalIdeal_iff_of_ringEquiv e, eval_map_symm, hb₀]; exact h₁
-    have h₂' : IsUnit (g.derivative.eval (e.symm a₀)) := by
-      rw [← isUnit_iff_of_ringEquiv e, hg_def, derivative_map, eval_map_symm, hb₀]; exact h₂
-    obtain ⟨b, hb, hb'⟩ := HenselianLocalRing.is_henselian g hg (e.symm a₀) h₁' h₂'
-    refine ⟨e b, ?_, ?_⟩
-    · have := congrArg e hb.eq_zero
-      rw [eval_map_symm, map_zero] at this
-      exact this
-    · have := (mem_maximalIdeal_iff_of_ringEquiv e _).mpr hb'
-      rwa [map_sub, hb₀] at this
-
-theorem isDiscreteValuationRing_of_ringEquiv {A B : Type*} [CommRing A] [IsDomain A] [CommRing B] [IsDomain B]
-    [IsDiscreteValuationRing A] (e : A ≃+* B) : IsDiscreteValuationRing B := by
-  haveI : IsPrincipalIdealRing B := IsPrincipalIdealRing.of_surjective e.toRingHom e.surjective
-  haveI : IsLocalRing B := IsLocalRing.of_surjective' e.toRingHom e.surjective
-  refine { not_a_field' := ?_ }
-  intro h
-  apply IsDiscreteValuationRing.not_a_field A
-  rw [eq_bot_iff] at h ⊢
-  intro a ha
-  have := h ((mem_maximalIdeal_iff_of_ringEquiv e a).mpr ha)
-  rw [Ideal.mem_bot] at this ⊢
-  exact e.injective (this.trans (map_zero e).symm)
-
-theorem maximalIdeal_eq_span_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A] [IsLocalRing B]
-    (e : A ≃+* B) (ϖ : A) (h : maximalIdeal A = Ideal.span {ϖ}) : maximalIdeal B = Ideal.span {e ϖ} := by
-  apply le_antisymm
-  · intro b hb
-    have : e.symm b ∈ maximalIdeal A := by
-      rw [← mem_maximalIdeal_iff_of_ringEquiv e, e.apply_symm_apply]; exact hb
-    rw [h, Ideal.mem_span_singleton] at this
-    obtain ⟨c, hc⟩ := this
-    rw [Ideal.mem_span_singleton]
-    refine ⟨e c, ?_⟩
-    rw [← map_mul, ← hc, e.apply_symm_apply]
-  · rw [Ideal.span_le, Set.singleton_subset_iff]
-    exact (mem_maximalIdeal_iff_of_ringEquiv e ϖ).mpr (h ▸ Ideal.mem_span_singleton_self ϖ)
-
-theorem exists_isPrimitiveRoot_of_isUnit_of_residueField
-    {A : Type*} [CommRing A] [IsLocalRing A] [HenselianLocalRing A]
-    (n : ℕ) (hn : 0 < n) (hnA : IsUnit (n : A))
-    (hk : ∃ ζ₀ : ResidueField A, IsPrimitiveRoot ζ₀ n) :
-    ∃ ζ : A, IsPrimitiveRoot ζ n ∧ ∃ ζ₀ : ResidueField A, IsPrimitiveRoot ζ₀ n ∧ residue A ζ = ζ₀ := by
-  obtain ⟨ζ₀, hζ₀⟩ := hk
-  obtain ⟨a₀, ha₀⟩ := Ideal.Quotient.mk_surjective ζ₀
-  have ha₀' : residue A a₀ = ζ₀ := ha₀
-
-  have hmonic : (X ^ n - 1 : A[X]).Monic := monic_X_pow_sub_C (1 : A) hn.ne'
-  have heval : (X ^ n - 1 : A[X]).eval a₀ ∈ maximalIdeal A := by
-    rw [← residue_eq_zero_iff]
-    simp only [eval_sub, eval_pow, eval_X, eval_one, map_sub, map_pow, map_one, ha₀', hζ₀.pow_eq_one, sub_self]
-  have hderiv : IsUnit ((X ^ n - 1 : A[X]).derivative.eval a₀) := by
-    have : (X ^ n - 1 : A[X]).derivative.eval a₀ = (n : A) * a₀ ^ (n - 1) := by
-      simp [derivative_X_pow]
-    rw [this]
-    refine hnA.mul (IsUnit.pow _ ?_)
-    rw [← residue_ne_zero_iff_isUnit, ha₀']
-    exact hζ₀.ne_zero hn.ne'
-  obtain ⟨ζ, hroot, hζa⟩ := HenselianLocalRing.is_henselian (X ^ n - 1) hmonic a₀ heval hderiv
-  have hres : residue A ζ = ζ₀ := by
-    rw [← ha₀', ← sub_eq_zero, ← map_sub, residue_eq_zero_iff]
-    exact hζa
-  have hpow : ζ ^ n = 1 := by
-    have := hroot
-    simp only [IsRoot, eval_sub, eval_pow, eval_X, eval_one, sub_eq_zero] at this
-    exact this
-  refine ⟨ζ, IsPrimitiveRoot.mk_of_lt ζ hn hpow ?_, ζ₀, hζ₀, hres⟩
-  intro l hl0 hln hl
-  apply hζ₀.pow_ne_one_of_pos_of_lt hl0.ne' hln
-  rw [← hres, ← map_pow, hl, map_one]
-
 end E150I
 
 namespace E148LC
@@ -165,34 +79,6 @@ end E148LC
 namespace E147GP
 
 universe u
-
-open AlgebraicCurve.TwoChartIntegralModel in
-
-theorem chartAlg_mem_of_subset {R F : Type u} {E : Type*} [CommRing R] [Field F] [Field E] [Algebra R F]
-    (ι : F →+* E) (O : ValuationSubring E) (S : Set F)
-    (hR : ∀ a : R, ι (algebraMap R F a) ∈ O) (hS : ∀ s ∈ S, ι s ∈ O) :
-    ∀ b : F, b ∈ chartAlg R F S → ι b ∈ O := by
-  intro b hb
-  rw [mem_chartAlg_iff] at hb
-  let P : Subalgebra R F :=
-    { carrier := {f | ι f ∈ O}
-      mul_mem' := fun {a b} ha hb => by
-        show ι (a * b) ∈ O
-        rw [map_mul]; exact O.mul_mem _ _ ha hb
-      one_mem' := by show ι 1 ∈ O; rw [map_one]; exact O.one_mem
-      add_mem' := fun {a b} ha hb => by
-        show ι (a + b) ∈ O
-        rw [map_add]; exact O.add_mem _ _ ha hb
-      zero_mem' := by show ι 0 ∈ O; rw [map_zero]; exact O.zero_mem
-      algebraMap_mem' := hR }
-  have hadj : Algebra.adjoin R S ≤ P := Algebra.adjoin_le (fun s hs => hS s hs)
-  let φ : ↥(Algebra.adjoin R S) →+* O :=
-    (ι.comp (algebraMap ↥(Algebra.adjoin R S) F)).codRestrict O.toSubring (fun s => hadj s.2)
-  have hint : IsIntegral O (ι b) :=
-    hb.map_of_comp_eq φ ι (by ext s; rfl)
-  obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := O) (K := E)).mp hint
-  rw [← hy]
-  exact y.2
 
 theorem mem_nonunits_of_mem_nonunits_of_le {K E : Type*} [Field K] [Field E] (V : ValuationSubring K) (W : ValuationSubring E)
     (ι : K →+* E) (hVW : ∀ f : K, f ∈ V → ι f ∈ W) (x : K) (hx : ι x ∈ W.nonunits) : x ∈ V.nonunits := by

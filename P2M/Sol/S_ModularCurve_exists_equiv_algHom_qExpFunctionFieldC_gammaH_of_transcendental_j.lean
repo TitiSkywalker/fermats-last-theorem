@@ -186,10 +186,6 @@ theorem exists_gamma0_diag (h : (ZMod M)ˣ) :
   · simpa using hcast_a
   · simpa using hcast_d
 
-theorem val_gamma0Units_inv (γ : CongruenceSubgroup.Gamma0 M) :
-    (((CohCarrier.gamma0Units M γ)⁻¹ : (ZMod M)ˣ) : ZMod M) = (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) :=
-  rfl
-
 theorem gamma0Units_mem_of_mem {H : Subgroup (ZMod M)ˣ} (γ : CongruenceSubgroup.Gamma0 M)
     (hγ : (γ : SL(2, ℤ)) ∈ CohCarrier.GammaH M H) : CohCarrier.gamma0Units M γ ∈ H := by
   obtain ⟨hA, h⟩ := CohCarrier.mem_GammaH_iff.mp hγ
@@ -367,10 +363,6 @@ def Fb (K : Type*) [Field K] (M : ℕ) : IntermediateField K (LaurentSeries K) :
 def FH (K : Type*) [Field K] (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
     IntermediateField K (LaurentSeries K) :=
   qExpFunctionFieldC K (CohCarrier.GammaH M H)
-
-theorem Fb_eq : Fb K M = qExpFunctionFieldC K (CohCarrier.GammaH M ⊥) := rfl
-
-theorem FH_eq : FH K M H = qExpFunctionFieldC K (CohCarrier.GammaH M H) := rfl
 
 scoped instance instFieldFb : Field (Fb K M) := inferInstance
 scoped instance instAlgebraFb : Algebra K (Fb K M) := inferInstance

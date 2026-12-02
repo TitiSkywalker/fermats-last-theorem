@@ -67,9 +67,6 @@ theorem mem_nonunits_iff' (A : ValuationSubring K) (a : K) :
         rw [this] at hu; exact not_isUnit_zero hu
       exact hinv ((isUnit_iff_inv_mem A ha ha0).mp hu)
 
-theorem mem_of_mem_nonunits (A : ValuationSubring K) {a : K} (h : a ∈ A.nonunits) : a ∈ A :=
-  ((mem_nonunits_iff' A a).mp h).1
-
 theorem not_mem_nonunits_of_inv_mem (A : ValuationSubring K) {a : K} (ha0 : a ≠ 0)
     (h : a⁻¹ ∈ A) : a ∉ A.nonunits := fun hn =>
   ((mem_nonunits_iff' A a).mp hn).2.elim ha0 (fun h' => h' h)
@@ -90,34 +87,6 @@ theorem add_mem_nonunits (A : ValuationSubring K) {a b : K} (ha : a ∈ A.nonuni
 
 theorem zero_mem_nonunits (A : ValuationSubring K) : (0 : K) ∈ A.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff, map_zero]; exact zero_lt_one
-
-theorem one_not_mem_nonunits (A : ValuationSubring K) : (1 : K) ∉ A.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff, map_one]; exact lt_irrefl _
-
-theorem mem_nonunits_or_of_mul (A : ValuationSubring K) {a b : K} (ha : a ∈ A) (hb : b ∈ A)
-    (h : a * b ∈ A.nonunits) : a ∈ A.nonunits ∨ b ∈ A.nonunits := by
-  simp only [ValuationSubring.mem_nonunits_iff] at h ⊢
-  by_contra hc
-  push Not at hc
-  have ha1 : A.valuation a = 1 := le_antisymm ((A.valuation_le_one_iff a).mpr ha) hc.1
-  have hb1 : A.valuation b = 1 := le_antisymm ((A.valuation_le_one_iff b).mpr hb) hc.2
-  rw [map_mul, ha1, hb1, mul_one] at h
-  exact lt_irrefl _ h
-
-theorem pow_mem_nonunits (A : ValuationSubring K) {a : K} (ha : a ∈ A.nonunits) {n : ℕ}
-    (hn : n ≠ 0) : a ^ n ∈ A.nonunits := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  rw [pow_succ']
-  exact mul_mem_nonunits A ha (pow_mem (mem_of_mem_nonunits A ha) m)
-
-theorem mem_nonunits_of_pow_mem_nonunits (A : ValuationSubring K) {a : K} (ha : a ∈ A) {n : ℕ}
-    (h : a ^ n ∈ A.nonunits) : a ∈ A.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff] at h ⊢
-  rw [map_pow] at h
-  by_contra h'
-  have h1 : A.valuation a = 1 := le_antisymm ((A.valuation_le_one_iff a).mpr ha) (not_lt.mp h')
-  rw [h1, one_pow] at h
-  exact lt_irrefl _ h
 
 theorem mem_of_isIntegral_of_le (A : ValuationSubring K) {R : Subring K} (hR : R ≤ A.toSubring)
     {x : K} (hx : IsIntegral R x) : x ∈ A := by
@@ -143,9 +112,6 @@ set_option quotPrecheck false in
 local notation "ℤp" => (↥(GaloisRep.ratLocalizedAt p) : Type)
 
 scoped instance instNeZeroP : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-
-theorem jFull_eq : (jFull (N * p) : F) =
-    ⟨jq, modularFunctionField_le_full (N * p) (jq_mem (N * p))⟩ := rfl
 
 abbrev evZ (z : F) (P : ℤ[X]) : F := P.eval₂ (algebraMap ℤ F) z
 
@@ -411,17 +377,6 @@ theorem coe_aeval (Q₀ : ℤ[X]) :
 variable (hy : Transcendental ℚ y)
 include hy
 
-theorem evZ_ne_zero {Q₀ : ℤ[X]} (hQ₀ : redP p Q₀ ≠ 0) : evZ N p y Q₀ ≠ 0 := by
-  intro h0
-  have hQ0 : Q₀ ≠ 0 := by rintro rfl; exact hQ₀ (by unfold redP; rw [Polynomial.map_zero])
-  apply hy
-  refine ⟨Q₀.map (algebraMap ℤ ℚ), ?_, ?_⟩
-  · exact (Polynomial.map_ne_zero_iff (algebraMap ℤ ℚ).injective_int).mpr hQ0
-  · rw [aeval_map_algebraMap]
-    unfold evZ at h0
-    rw [aeval_def]
-    convert h0 using 2
-
 theorem evZ_not_mem_nonunits_of_isMinimalPrime {Q : Ideal 𝒪}
     (hQ : Q ∈ (Ideal.span {((p : ℕ) : 𝒪)}).minimalPrimes) {V : ValuationSubring F}
     (hQV : ∀ x : 𝒪, x ∈ Q ↔ (x : F) ∈ V.nonunits) {Q₀ : ℤ[X]} (hQ₀ : redP p Q₀ ≠ 0) :
@@ -497,8 +452,6 @@ theorem transcendental_jFull : Transcendental ℚ jF := by
   rw [aeval_def, Polynomial.hom_eval₂, hg, map_zero] at h
   rw [aeval_def]
   exact h
-
-theorem jFull_ne_zero' : jF ≠ 0 := jFull_ne_zero (N * p)
 
 theorem transcendental_jFull_inv : Transcendental ℚ jF⁻¹ := fun h =>
   transcendental_jFull (N := N) (p := p) (IsAlgebraic.inv_iff.mp h)

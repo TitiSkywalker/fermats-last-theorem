@@ -116,24 +116,6 @@ section Action
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)} (L : RelativeGroupLaw k f)
   {N : Scheme.{u}} (i : N ⟶ G) (LN : RelativeGroupLaw k (i ≫ f)) {S : Scheme.{u}} (j : S ⟶ G)
 
-theorem comp_action {T : Scheme.{u}} (α : T ⟶ pullback (i ≫ f) f) (t : T ⟶ Spec (CommRingCat.of k))
-    (ht : α ≫ pullback.fst _ _ ≫ i ≫ f = t) :
-    α ≫ L.action i =
-      (L.mul t (ipt i ⟨α ≫ pullback.fst _ _, ht⟩)
-        ⟨α ≫ pullback.snd _ _, by rw [Category.assoc, ← pullback.condition]; exact ht⟩).1 := by
-  have hz : α ≫ RelativeGroupLaw.actionSource f i = t := by
-    show α ≫ pullback.snd (i ≫ f) f ≫ f = t
-    rw [← pullback.condition]; exact ht
-  rw [RelativeGroupLaw.action_def]
-  have h1 := congrArg Subtype.val
-    (L.mul_natural (RelativeGroupLaw.actionSource f i) t α hz (L.actionFstPoint i) (L.actionSndPoint i))
-  rw [GoodReductionJacobian.schemeHomOverComp_coe] at h1
-  rw [h1]
-  apply mul_coe_congr L rfl
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionFstPoint_coe, ipt_coe,
-      Category.assoc]
-  · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionSndPoint_coe]
-
 variable (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
       NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
         L.mul t (NeronModelInfra.schemeHomOverComp x (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f))
@@ -157,32 +139,11 @@ theorem ipt_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (m : Scheme
 
   exact eq_inv_of_mul_eq_one_left h.symm
 
-include hi in
-
-theorem pairNS_mul_amap {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (m n : SchemeHomOver t (i ≫ f))
-    (s : T ⟶ S) (hs : s ≫ j ≫ f = t) :
-    pairNS i j (LN.mul t m n) s hs ≫ amap L i j =
-      (L.mul t (ipt i m) ⟨pairNS i j n s hs ≫ amap L i j, by
-        rw [pairNS_amap]; exact (L.mul t _ _).2⟩).1 := by
-  rw [pairNS_amap, ipt_mul L i LN hi, L.mul_assoc]
-  apply mul_coe_congr L rfl _ _ _ _ rfl
-  exact (pairNS_amap L i j n s hs).symm
-
 omit hi in
 theorem amap_over : amap L i j ≫ f = pullback.snd (i ≫ f) (j ≫ f) ≫ j ≫ f := by
   show (pullback.map _ _ _ _ _ _ _ _ _ ≫ L.action i) ≫ f = _
   rw [Category.assoc, RelativeGroupLaw.action_over, RelativeGroupLaw.actionSource, ← Category.assoc,
     pullback.lift_snd, Category.assoc]
-
-omit hi in
-
-theorem eq_pairNS {T : Scheme.{u}} (z : T ⟶ pullback (i ≫ f) (j ≫ f)) (t : T ⟶ Spec (CommRingCat.of k))
-    (ht : z ≫ pullback.fst _ _ ≫ i ≫ f = t) :
-    z = pairNS i j ⟨z ≫ pullback.fst _ _, ht⟩ (z ≫ pullback.snd _ _)
-      (by rw [Category.assoc, ← pullback.condition]; exact ht) := by
-  apply pullback.hom_ext
-  · rw [pairNS_fst]
-  · rw [pairNS_snd]
 
 end Action
 
@@ -198,10 +159,6 @@ variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of
 
 abbrev q₁ : pullback (amap L i j) j ⟶ S := pullback.fst (amap L i j) j ≫ pullback.snd (i ≫ f) (j ≫ f)
 abbrev q₂ : pullback (amap L i j) j ⟶ S := pullback.snd (amap L i j) j
-
-omit hi in
-theorem amap_over' : amap L i j ≫ f = pullback.fst (i ≫ f) (j ≫ f) ≫ i ≫ f := by
-  rw [amap_over, pullback.condition]
 
 variable (hV : q₁ L i j ⁻¹ᵁ V = q₂ L i j ⁻¹ᵁ V)
 

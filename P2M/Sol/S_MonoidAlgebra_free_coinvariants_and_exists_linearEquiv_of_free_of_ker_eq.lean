@@ -102,21 +102,9 @@ noncomputable def coinvariantsRepr (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) :
     (Submodule.quotEquivOfEq _ _ (ker_reduce_eq b).symm ≪≫ₗ
       (reduce b).quotKerEquivOfSurjective (reduce_surjective b))
 
-theorem coinvariantsRepr_mk (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) (m : M) :
-    coinvariantsRepr b (Submodule.Quotient.mk m) = reduce b m := by
-  simp only [coinvariantsRepr, LinearEquiv.trans_apply,
-    Submodule.Quotient.restrictScalarsEquiv_symm_mk, Submodule.quotEquivOfEq_mk,
-    LinearMap.quotKerEquivOfSurjective_apply_mk]
-
 noncomputable def coinvariantsBasis (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) :
     Basis κ 𝒪 (M ⧸ augSmul 𝒪 Δ M) :=
   Basis.ofRepr (coinvariantsRepr b)
-
-theorem coinvariantsBasis_apply (b : Basis κ (MonoidAlgebra 𝒪 Δ) M) (k : κ) :
-    coinvariantsBasis b k = Submodule.Quotient.mk (b k) := by
-  rw [coinvariantsBasis, Basis.apply_eq_iff]
-  change coinvariantsRepr b (Submodule.Quotient.mk (b k)) = Finsupp.single k 1
-  rw [coinvariantsRepr_mk, reduce_basis]
 
 theorem free_coinvariants [Module.Free (MonoidAlgebra 𝒪 Δ) M] :
     Module.Free 𝒪 (M ⧸ augSmul 𝒪 Δ M) :=
@@ -183,70 +171,9 @@ theorem exists_linearEquiv (hπ : Function.Surjective π)
   · rw [LinearEquiv.ofBijective_apply, LinearEquiv.ofBijective_apply, descend_mk, descend_mk,
       hπψ]
 
-theorem eq_algebraMap_counit_of_forall_of (χ : MonoidAlgebra 𝒪 Δ →ₐ[𝒪] T₀)
-    (hχ : ∀ g : Δ, χ (MonoidAlgebra.of 𝒪 Δ g) = 1) (a : MonoidAlgebra 𝒪 Δ) :
-    χ a = algebraMap 𝒪 T₀ (Coalgebra.counit (R := 𝒪) a) := by
-  have h : χ = (Algebra.ofId 𝒪 T₀).comp (Bialgebra.counitAlgHom 𝒪 (MonoidAlgebra 𝒪 Δ)) := by
-    refine MonoidAlgebra.algHom_ext (fun g => ?_) (Subsingleton.elim _ _)
-    have := hχ g
-    rw [MonoidAlgebra.of_apply] at this
-    rw [this, AlgHom.comp_apply, Bialgebra.counitAlgHom_apply, MonoidAlgebra.counit_single,
-      CommSemiring.counit_apply, Algebra.ofId_apply, map_one]
-  rw [h]
-  rfl
-
 variable (ι : MonoidAlgebra 𝒪 Δ →ₐ[𝒪] R)
   (hι : ∀ (c : MonoidAlgebra 𝒪 Δ) (m : M), c • m = ι c • m)
   (hψ : ∀ g : Δ, ψ (ι (MonoidAlgebra.of 𝒪 Δ g)) = 1)
-
-include hι hψ hπψ in
-omit [IsScalarTower 𝒪 (MonoidAlgebra 𝒪 Δ) M] in
-
-theorem eq_zero_of_mem_augSmul {m : M} (hm : m ∈ augSmul 𝒪 Δ M) : π m = 0 := by
-  refine Submodule.smul_induction_on hm (fun a ha n _ => ?_) (fun x y hx hy => ?_)
-  · rw [hι, hπψ, ← AlgHom.comp_apply,
-      eq_algebraMap_counit_of_forall_of (ψ.comp ι) (fun g => hψ g) a, (mem_aug_iff a).1 ha,
-      map_zero, zero_smul]
-  · rw [map_add, hx, hy, add_zero]
-
-include hι hψ hπψ in
-theorem augSmul_le_ker_of_forall_of : (augSmul 𝒪 Δ M).restrictScalars 𝒪 ≤ LinearMap.ker π :=
-  fun _ hm => eq_zero_of_mem_augSmul π ψ hπψ ι hι hψ hm
-
-theorem ker_le_augSmul_of_finrank_eq [Nontrivial 𝒪] [Module.Free (MonoidAlgebra 𝒪 Δ) M]
-    [Module.Finite 𝒪 M] [Module.Free 𝒪 M₀] [Module.Finite 𝒪 M₀]
-    (h : (augSmul 𝒪 Δ M).restrictScalars 𝒪 ≤ LinearMap.ker π) (hπ : Function.Surjective π)
-    (hrank : Module.finrank 𝒪 M₀ = Module.finrank (MonoidAlgebra 𝒪 Δ) M) :
-    ∀ m : M, π m = 0 → m ∈ augSmul 𝒪 Δ M := by
-  haveI : Module.Free 𝒪 (M ⧸ augSmul 𝒪 Δ M) := free_coinvariants
-  haveI : Module.Finite 𝒪 (M ⧸ augSmul 𝒪 Δ M) := Module.Finite.quotient 𝒪 (augSmul 𝒪 Δ M)
-  have hfr : Module.finrank 𝒪 (M ⧸ augSmul 𝒪 Δ M) = Module.finrank 𝒪 M₀ := by
-    rw [hrank]
-    exact congrArg Cardinal.toNat (rank_coinvariants (𝒪 := 𝒪) (Δ := Δ) (M := M))
-
-  let f : M₀ ≃ₗ[𝒪] (M ⧸ augSmul 𝒪 Δ M) := LinearEquiv.ofFinrankEq M₀ _ hfr.symm
-  have hinj : Function.Injective (descend π h) :=
-    OrzechProperty.injective_of_surjective_of_injective f.symm.toLinearMap _ f.symm.injective
-      (descend_surjective π h hπ)
-  intro m hm
-  have h0 : descend π h (Submodule.Quotient.mk m) = 0 := by rw [descend_mk, hm]
-  exact (Submodule.Quotient.mk_eq_zero _).1 (hinj (by rw [h0, map_zero]))
-
-include hι hψ hπψ in
-
-theorem exists_linearEquiv_of_forall_of_of_finrank_eq [Nontrivial 𝒪]
-    [Module.Free (MonoidAlgebra 𝒪 Δ) M] [Module.Finite 𝒪 M] [Module.Free 𝒪 M₀]
-    [Module.Finite 𝒪 M₀] (hπ : Function.Surjective π)
-    (hrank : Module.finrank 𝒪 M₀ = Module.finrank (MonoidAlgebra 𝒪 Δ) M) :
-    (∀ m : M, π m = 0 ↔ m ∈ augSmul 𝒪 Δ M) ∧
-    ∃ e : (M ⧸ augSmul 𝒪 Δ M) ≃ₗ[𝒪] M₀,
-      (∀ m : M, e (Submodule.Quotient.mk m) = π m) ∧
-      ∀ (x : R) (m : M),
-        e (Submodule.Quotient.mk (x • m)) = ψ x • e (Submodule.Quotient.mk m) := by
-  have hker : ∀ m : M, π m = 0 ↔ m ∈ augSmul 𝒪 Δ M := fun m =>
-    ⟨ker_le_augSmul_of_finrank_eq π (augSmul_le_ker_of_forall_of π ψ hπψ ι hι hψ) hπ hrank m,
-      eq_zero_of_mem_augSmul π ψ hπψ ι hι hψ⟩
-  exact ⟨hker, exists_linearEquiv π ψ hπψ hπ hker⟩
 
 end Descent
 

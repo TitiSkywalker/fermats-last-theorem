@@ -221,14 +221,6 @@ section Algebra
 
 variable (F : Type) [Field F] [NumberField F]
 
-theorem det_diagOne {A : Type*} [CommRing A] (t : Aˣ) :
-    Matrix.GeneralLinearGroup.det (diagOne t : GL (Fin 2) A) = t := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply]
-  show (Matrix.diagonal ![(t : A), 1]).det = t
-  rw [Matrix.det_diagonal, Fin.prod_univ_two]
-  simp
-
 theorem ideleNorm_one : ideleNorm F 1 = 1 := by
   simp [ideleNorm]
 

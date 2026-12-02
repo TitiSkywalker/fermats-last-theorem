@@ -31,31 +31,6 @@ p2m_open "AlgebraicCurve.Place~restrict"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem hasValue_of_ord_sub_algebraMap_pos (v : Place K F) {g : F} {γ : K}
-    (h : 0 < v.ord (g - algebraMap K F γ)) : v.HasValue g γ := by
-  have hne : g - algebraMap K F γ ≠ 0 := by
-    intro h0
-    rw [h0, ord_zero] at h
-    exact lt_irrefl _ h
-  have hval : v.adicValuation (g - algebraMap K F γ) < 1 := by
-    rw [v.adicValuation_eq_exp_neg_ord hne, ← WithZero.exp_zero, WithZero.exp_lt_exp]
-    omega
-  have hmem : g - algebraMap K F γ ∈ v.toValuationSubring :=
-    v.mem_iff_adicValuation_le_one.mpr hval.le
-  have hg : g ∈ v.toValuationSubring := by
-    have := add_mem hmem (v.algebraMap_mem' γ)
-    rwa [sub_add_cancel] at this
-  refine ⟨hg, ?_⟩
-  have hmax : (⟨g - algebraMap K F γ, hmem⟩ : v.toValuationSubring) ∈ maximalIdeal _ :=
-    (v.mem_maximalIdeal_iff_adicValuation_lt_one _).mpr hval
-  rw [← residue_eq_zero_iff] at hmax
-  have hx : (⟨g - algebraMap K F γ, hmem⟩ : v.toValuationSubring)
-      = ⟨g, hg⟩ - algebraMap K v.toValuationSubring γ := by
-    apply Subtype.ext
-    simp only [AddSubgroupClass.coe_sub, coe_algebraMap]
-  rw [hx, map_sub, sub_eq_zero, residue_algebraMap] at hmax
-  exact hmax
-
 section CongrTransport
 
 variable {F' : Type*} [Field F'] [Algebra K F']
@@ -378,12 +353,6 @@ theorem exists_eq_div_divisorPolynomial_of_mem {E : Divisor k (RatFunc k)} (hE :
   rw [degree_eq_natDegree_add hE]
   linarith
 
-theorem mem_riemannRochSpace_iff_exists_polynomial {E : Divisor k (RatFunc k)} (hE : 0 ≤ E) {f : RatFunc k} :
-    f ∈ riemannRochSpace E ↔ ∃ P : k[X], (P.natDegree : ℤ) ≤ E.degree ∧
-      f = algebraMap k[X] (RatFunc k) P / algebraMap k[X] (RatFunc k) (divisorPolynomial k E) :=
-  ⟨exists_eq_div_divisorPolynomial_of_mem hE,
-    fun ⟨_, hP, hf⟩ => hf ▸ div_divisorPolynomial_mem_riemannRochSpace hE hP⟩
-
 omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
 
 def divDivisorPolynomial (E : Divisor k (RatFunc k)) : k[X] →ₗ[k] RatFunc k :=
@@ -436,18 +405,6 @@ theorem riemannRochSpaceEquiv_apply {E : Divisor k (RatFunc k)} (hE : 0 ≤ E)
     (riemannRochSpaceEquiv hE P : RatFunc k)
       = algebraMap k[X] (RatFunc k) P / algebraMap k[X] (RatFunc k) (divisorPolynomial k E) := by
   simp [riemannRochSpaceEquiv, LinearMap.restrict_apply]
-
-omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
-theorem finrank_degreeLT (n : ℕ) : Module.finrank k (degreeLT k n) = n := by
-  rw [LinearEquiv.finrank_eq (degreeLTEquiv k n), Module.finrank_fin_fun]
-
-theorem finrank_riemannRochSpace {E : Divisor k (RatFunc k)} (hE : 0 ≤ E) :
-    Module.finrank k (riemannRochSpace E) = E.degree.toNat + 1 := by
-  rw [← (riemannRochSpaceEquiv hE).finrank_eq, finrank_degreeLT]
-
-theorem finiteDimensional_riemannRochSpace {E : Divisor k (RatFunc k)} (hE : 0 ≤ E) :
-    FiniteDimensional k (riemannRochSpace E) :=
-  LinearEquiv.finiteDimensional (riemannRochSpaceEquiv hE)
 
 end RiemannRoch
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_ord_sub_eq_one_hasValue_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_ord_sub_eq_one_hasValue_of_ringEquiv_ratFunc.AlgebraicCurve"
@@ -508,15 +465,6 @@ theorem hasValue_placeOfPoint_div_divisorPolynomial {E : Divisor k (RatFunc k)} 
       (P.eval b / (divisorPolynomial k E).eval b) :=
   hasValue_placeOfPoint_div b P (eval_divisorPolynomial_ne_zero hb)
 
-theorem algebraMap_residueField_placeOfPoint_surjective (b : k) :
-    Function.Surjective (algebraMap k (placeOfPoint k b).ResidueField) := by
-  intro x
-  obtain ⟨P, hP⟩ := surjective_residueOfHeightOneSpectrum k
-    (heightOneSpectrumOfIrreducible k (irreducible_X_sub_C b)) x
-  refine ⟨P.eval b, ?_⟩
-  rw [← hP, ← (hasValue_placeOfPoint_algebraMap b P).residue_eq, residueOfHeightOneSpectrum_apply]
-  rfl
-
 end Values
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_ord_sub_eq_one_hasValue_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_ord_sub_eq_one_hasValue_of_ringEquiv_ratFunc.AlgebraicCurve"
 
@@ -540,9 +488,6 @@ section Pencil
 variable {k : Type*} [Field k]
 
 def nodePoly (Z : Finset k) : k[X] := ∏ z ∈ Z, (X - C z)
-
-theorem nodePoly_monic (Z : Finset k) : (nodePoly Z).Monic :=
-  monic_prod_of_monic _ _ fun z _ => monic_X_sub_C z
 
 theorem natDegree_nodePoly (Z : Finset k) : (nodePoly Z).natDegree = Z.card := by
   rw [nodePoly, natDegree_prod_of_monic _ _ fun z _ => monic_X_sub_C z]

@@ -170,11 +170,6 @@ private abbrev _root_.LocIsoLimit.trans (j k : ι) (hij : i ≤ j) (hjk : j ≤ 
 
 p2m_export "LocIsoLimit" "trans"
 
-abbrev toStage (j : ι) (hij : i ≤ j) :
-    pullback fX (Spec.map (CommRingCat.ofHom (g i))) ⟶ pullback fX (Spec.map (CommRingCat.ofHom (φ i j hij))) :=
-  pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom (g j)))
-    (by rw [pullback.condition, Category.assoc, spec_g_comp φ g hR i j hij])
-
 theorem base_comp_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) :
     (f ≫ g).base x = g.base (f.base x) :=
   Scheme.Hom.comp_apply f g x

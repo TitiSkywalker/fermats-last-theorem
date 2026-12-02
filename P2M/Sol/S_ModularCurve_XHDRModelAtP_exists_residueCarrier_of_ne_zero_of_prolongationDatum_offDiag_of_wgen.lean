@@ -240,11 +240,6 @@ theorem IsRUnit.mul {R : RegularProlongation A F Fbar} {f g : F} (hf : IsRUnit R
   rw [show (⟨f * g, mul_mem hf hg⟩ : R.integers) = ⟨f, hf⟩ * ⟨g, hg⟩ from rfl, map_mul]
   exact mul_ne_zero hrf hrg
 
-theorem IsRUnit.pow {R : RegularProlongation A F Fbar} {f : F} (hf : IsRUnit R f) (k : ℕ) : IsRUnit R (f ^ k) := by
-  induction k with
-  | zero => rw [pow_zero]; exact isRUnit_one R
-  | succ k ih => rw [pow_succ]; exact ih.mul hf
-
 theorem IsRUnit.inv {R : RegularProlongation A F Fbar} {f : F} (hf : IsRUnit R f) : IsRUnit R f⁻¹ := by
   obtain ⟨hmem, hres⟩ := hf
   have hu : IsUnit (⟨f, hmem⟩ : R.integers) := R.isUnit_of_residue_ne_zero hres

@@ -32,34 +32,3 @@ open IsDedekindDomain NumberField AutomorphicForm LanglandsTunnell.RankinSelberg
   LanglandsTunnell.Converse LanglandsTunnell.CubicInduction
 open scoped nonZeroDivisors
 
-open scoped Classical in
-
-theorem LanglandsTunnell.RankinSelberg.exists_mem_gl3CyclicSubspace_forall_rsLocalIntegral_ne_zero_of_ne_zero
-    (p : HeightOneSpectrum (𝓞 ℚ))
-
-    (W₃base : LocalGL3 p → ℂ)
-    (hW₃law : IsGL3PsiWhittakerFn (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ W₃base)
-    (hW₃sm : ∃ Uv : Subgroup (LocalGL3 p), IsOpen (Uv : Set (LocalGL3 p)) ∧
-      ∀ k ∈ Uv, ∀ g : LocalGL3 p, W₃base (g * k) = W₃base g)
-    (hW₃ne : W₃base ≠ 0)
-    (hW₃irr : ∀ W ∈ gl3CyclicSubspace W₃base, W ≠ 0 → W₃base ∈ gl3CyclicSubspace W)
-
-    (hW₃adm : ∀ Uv : Subgroup (LocalGL3 p), IsOpen (Uv : Set (LocalGL3 p)) →
-      ∃ B : Finset (LocalGL3 p → ℂ), ∀ W ∈ gl3CyclicSubspace W₃base,
-        (∀ k ∈ Uv, ∀ g : LocalGL3 p, W (g * k) = W g) → W ∈ Submodule.span ℂ (B : Set (LocalGL3 p → ℂ)))
-
-    (w : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hwlaw : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w g)
-    (hwsm : ∃ U : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)), IsOpen (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) ∧
-      ∀ k ∈ U, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w (g * k) = w g)
-    (hwne : w ≠ 0) :
-    letI := localGLBorel ℚ p
-    haveI := borelSpace_localGLBorel ℚ p
-    ∀ (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure]
-        (μN₂ : Measure ↥(unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN₂.IsHaarMeasure],
-      ∃ W₃ ∈ gl3CyclicSubspace W₃base, ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-        RSCarrier.rsLocalIntegral μ₂ (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂
-            (fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-              (modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ))
-            s (fun g => W₃ (iotaGL g)) w ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_gl3CyclicSubspace_forall_rsLocalIntegral_ne_zero_of_ne_zero.solution

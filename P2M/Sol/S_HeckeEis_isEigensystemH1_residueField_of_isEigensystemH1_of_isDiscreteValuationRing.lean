@@ -303,9 +303,6 @@ noncomputable def heckeH1 (ha : IsCompat N ℓ ρ a) : coeffH1 ρ →ₗ[K] coef
     ((coeffCoboundaries ρ).comap (coeffCocycles ρ).subtype) (heckeZ1 ha)
     fun _ hz => coeffHeckeFun_mem_coeffCoboundaries N ℓ ρ a ha hz
 
-theorem heckeH1_mk (ha : IsCompat N ℓ ρ a) (z : ↥(coeffCocycles ρ)) :
-    heckeH1 ha (coeffH1Mk ρ z) = coeffH1Mk ρ (heckeZ1 ha z) := rfl
-
 theorem isCoeffHeckeOnH1_heckeH1 (ha : IsCompat N ℓ ρ a) : IsCoeffHeckeOnH1 N ℓ ρ a (heckeH1 ha) :=
   fun z => ⟨heckeZ1 ha z, rfl, rfl⟩
 
@@ -373,13 +370,6 @@ theorem comp_eq_comp_of_basis (j : M →ₛₗ[τ] M') {ι : Type*} (b : Module.
   refine b'.ext fun i => ?_
   rw [LinearMap.comp_apply, LinearMap.comp_apply, hb, ← hq, ← hp, ← hs, ← hr]
   exact congrArg j (LinearMap.congr_fun h (b i))
-
-theorem comp_mem_coeffCocycles {G : Type*} [Group G] (ρ : Representation R G M) (ρ' : Representation R' G M')
-    (j : M →ₛₗ[τ] M') (hj : ∀ (g : G) (v : M), j (ρ g v) = ρ' g (j v))
-    {z : G → M} (hz : z ∈ coeffCocycles ρ) : (fun g => j (z g)) ∈ coeffCocycles ρ' := by
-  intro g h
-  show j (z (g * h)) = j (z g) + ρ' g (j (z h))
-  rw [hz g h, map_add, hj]
 
 end Transport
 

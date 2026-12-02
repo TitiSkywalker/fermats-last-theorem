@@ -144,10 +144,6 @@ def scalarIdele (w : InfinitePlace F) (hw : w.IsReal) (t : ℝ) (ht : t ≠ 0) :
       rw [Function.update_self, Function.update_self, ← map_mul, inv_mul_cancel₀ ht, map_one]
     · rw [Function.update_of_ne hv, Function.update_of_ne hv, Pi.one_apply, mul_one]
 
-theorem scalarIdele_congr (w : InfinitePlace F) (hw : w.IsReal) {t t' : ℝ} (h : t = t') (ht : t ≠ 0) (ht' : t' ≠ 0) :
-    scalarIdele w hw t ht = scalarIdele w hw t' ht' := by
-  subst h; rfl
-
 theorem scalarIdele_coe (w : InfinitePlace F) (hw : w.IsReal) (t : ℝ) (ht : t ≠ 0) :
     ((scalarIdele w hw t ht : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) =
       ((Function.update (1 : ∀ v : InfinitePlace F, v.Completion) w

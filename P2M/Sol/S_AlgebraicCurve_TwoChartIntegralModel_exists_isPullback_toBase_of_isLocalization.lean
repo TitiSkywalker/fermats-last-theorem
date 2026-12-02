@@ -185,24 +185,10 @@ theorem range_fFin : Set.range (fFin R F j) =
   rw [← this]
   rfl
 
-theorem range_fInf : Set.range (fInf R F j) =
-    (PrimeSpectrum.basicOpen (jInvChartInf R F j) : Set (PrimeSpectrum (chartAlgInf R F j))) := by
-  letI := (inclInf R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclInf R F j
-  have := PrimeSpectrum.localization_away_comap_range (chartAlgMid R F j) (jInvChartInf R F j)
-  rw [RingHom.algebraMap_toAlgebra] at this
-  rw [← this]
-  rfl
-
 omit [Fact (j ≠ 0)] in
 theorem chartBaseChange_jChartFin :
     chartBaseChange R F R' {j} (jChartFin R F j) = jChartFin R' F j :=
   Subtype.ext (by rw [coe_chartBaseChange, coe_jChartFin, coe_jChartFin])
-
-omit [Fact (j ≠ 0)] in
-theorem chartBaseChange_jInvChartInf :
-    chartBaseChange R F R' {j⁻¹} (jInvChartInf R F j) = jInvChartInf R' F j :=
-  Subtype.ext (by rw [coe_chartBaseChange, coe_jInvChartInf, coe_jInvChartInf])
 
 theorem exists_fFin_eq_of_mem_range {a : XFin R' F j}
     (ha : Spec.map (CommRingCat.ofHom (chartBaseChange R F R' {j})) a ∈ Set.range (fFin R F j)) :
@@ -215,19 +201,6 @@ theorem exists_fFin_eq_of_mem_range {a : XFin R' F j}
     chartBaseChange_jChartFin] at ha1
   show a ∈ Set.range (fFin R' F j)
   rw [range_fFin]
-  exact ha1
-
-theorem exists_fInf_eq_of_mem_range {a : XInf R' F j}
-    (ha : Spec.map (CommRingCat.ofHom (chartBaseChange R F R' {j⁻¹})) a ∈ Set.range (fInf R F j)) :
-    ∃ z : XMid R' F j, fInf R' F j z = a := by
-  rw [range_fInf, Spec.map_apply, CommRingCat.hom_ofHom] at ha
-  have ha1 : PrimeSpectrum.comap (chartBaseChange R F R' {j⁻¹}) a ∈
-      (PrimeSpectrum.basicOpen (jInvChartInf R F j) :
-        Set (PrimeSpectrum (chartAlgInf R F j))) := ha
-  rw [SetLike.mem_coe, PrimeSpectrum.mem_basicOpen, PrimeSpectrum.comap_asIdeal, Ideal.mem_comap,
-    chartBaseChange_jInvChartInf] at ha1
-  show a ∈ Set.range (fInf R' F j)
-  rw [range_fInf]
   exact ha1
 
 theorem exists_of_ιFin_eq_ιInf {a : XFin R F j} {b : XInf R F j}

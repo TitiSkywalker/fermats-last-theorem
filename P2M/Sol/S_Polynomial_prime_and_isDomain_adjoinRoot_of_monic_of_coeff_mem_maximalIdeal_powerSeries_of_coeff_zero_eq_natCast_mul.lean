@@ -24,11 +24,6 @@ lemma isRegularLocalRing_powerSeries : IsRegularLocalRing (PowerSeries W₀) := 
   exact IsRegularLocalRing.of_ringEquiv
     (R := MvPowerSeries (Fin 1) W₀) (MvPowerSeries.renameEquiv W₀ finOneEquiv).toRingEquiv
 
-lemma ringKrullDim_powerSeries : ringKrullDim (PowerSeries W₀) = 2 := by
-  have h := MvPowerSeries.ringKrullDim_fin_eq_of_isDiscreteValuationRing W₀ 1
-  rw [← ringKrullDim_eq_of_ringEquiv (MvPowerSeries.renameEquiv W₀ finOneEquiv).toRingEquiv]
-  rw [h]; rfl
-
 lemma mem_maximalIdeal_powerSeries_iff (f : PowerSeries W₀) :
     f ∈ maximalIdeal (PowerSeries W₀) ↔ PowerSeries.constantCoeff f ∈ maximalIdeal W₀ := by
   rw [IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff,
@@ -53,11 +48,6 @@ lemma natCast_ne_zero : (q : W₀) ≠ 0 := by
   exact IsDiscreteValuationRing.not_isField W₀ (IsLocalRing.isField_iff_maximalIdeal_eq.mpr this)
 
 include hW₀ in
-lemma natCast_mem_maximalIdeal_powerSeries : (q : PowerSeries W₀) ∈ maximalIdeal (PowerSeries W₀) := by
-  rw [mem_maximalIdeal_powerSeries_iff, map_natCast]
-  exact natCast_mem_maximalIdeal W₀ q hW₀
-
-include hW₀ in
 
 lemma natCast_mul_not_mem_sq (u : PowerSeries W₀) (hu : IsUnit u) :
     (q : PowerSeries W₀) * u ∉ maximalIdeal (PowerSeries W₀) ^ 2 := by
@@ -77,40 +67,6 @@ lemma natCast_mul_not_mem_sq (u : PowerSeries W₀) (hu : IsUnit u) :
   have hmem' : PowerSeries.constantCoeff u ∈ maximalIdeal W₀ := by
     rw [this]; exact Ideal.mul_mem_right _ _ (natCast_mem_maximalIdeal W₀ q hW₀)
   exact (IsLocalRing.mem_maximalIdeal _ |>.1 hmem') hu0
-
-include hW₀ in
-
-lemma isDomain_quotient_span_natCast :
-    IsDomain (PowerSeries W₀ ⧸ Ideal.span {(q : PowerSeries W₀)}) := by
-  have hmax : (Ideal.span {(q : W₀)}).IsMaximal := by rw [← hW₀]; exact maximalIdeal.isMaximal W₀
-  letI : Field (W₀ ⧸ Ideal.span {(q : W₀)}) := Ideal.Quotient.field _
-  let π : PowerSeries W₀ →+* PowerSeries (W₀ ⧸ Ideal.span {(q : W₀)}) :=
-    PowerSeries.map (Ideal.Quotient.mk _)
-  have hker : RingHom.ker π = Ideal.span {(q : PowerSeries W₀)} := by
-    ext f
-    rw [RingHom.mem_ker, Ideal.mem_span_singleton]
-    constructor
-    · intro hf
-      have hc : ∀ n, (q : W₀) ∣ PowerSeries.coeff n f := by
-        intro n
-        have := congrArg (PowerSeries.coeff n) hf
-        rw [PowerSeries.coeff_map, map_zero, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at this
-        exact this
-      choose c hc using hc
-      refine ⟨PowerSeries.mk c, ?_⟩
-      ext n
-      rw [show (q : PowerSeries W₀) = PowerSeries.C (q : W₀) by rw [map_natCast], PowerSeries.coeff_C_mul,
-        PowerSeries.coeff_mk, hc n]
-    · rintro ⟨c, rfl⟩
-      have hq : (q : PowerSeries (W₀ ⧸ Ideal.span {(q : W₀)})) = 0 := by
-        have h0 : ((q : W₀ ⧸ Ideal.span {(q : W₀)})) = 0 := by
-          rw [← map_natCast (Ideal.Quotient.mk (Ideal.span {(q : W₀)})), Ideal.Quotient.eq_zero_iff_mem]
-          exact Ideal.subset_span rfl
-        rw [show (q : PowerSeries (W₀ ⧸ Ideal.span {(q : W₀)})) =
-          PowerSeries.C ((q : W₀ ⧸ Ideal.span {(q : W₀)})) by rw [map_natCast], h0, map_zero]
-      rw [map_mul, map_natCast, hq, zero_mul]
-  rw [← hker]
-  exact (Ideal.Quotient.isDomain_iff_prime _).2 (RingHom.ker_isPrime π)
 
 end powerSeriesFacts
 

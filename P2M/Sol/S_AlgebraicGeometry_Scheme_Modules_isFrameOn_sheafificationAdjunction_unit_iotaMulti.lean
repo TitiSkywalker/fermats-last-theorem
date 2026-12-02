@@ -73,11 +73,6 @@ noncomputable def toSh (M : X.Modules) (W : X.Opens) :
   fun w => ((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
     (op W) (show (pre n M).obj (op W) from w)
 
-lemma toSh_add (M : X.Modules) (W : X.Opens) (w w' : ⋀[Γ(X, W)]^n Γ(M, W)) :
-    toSh n M W (w + w') = toSh n M W w + toSh n M W w' :=
-  map_add (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
-    (op W)).hom _ _
-
 lemma toSh_zero (M : X.Modules) (W : X.Opens) : toSh n M W 0 = 0 :=
   map_zero (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre n M)).app
     (op W)).hom

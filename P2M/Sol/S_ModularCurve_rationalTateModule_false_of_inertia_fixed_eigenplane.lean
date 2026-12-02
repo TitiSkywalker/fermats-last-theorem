@@ -70,25 +70,6 @@ section SecA
 
 variable (p : ℕ) [Fact p.Prime] (O : Type) [CommRing O] [Algebra ℤ_[2] O]
 
-def rhoM : G →* Module.End O (O ⊗[ℤ_[2]] _root_.TateModule 2 (JZero p)) where
-  toFun σ := (TateModule.rep 2 (JZero p) G σ).baseChange O
-  map_one' := by
-    rw [map_one]
-    exact LinearMap.baseChange_one ℤ_[2] (_root_.TateModule 2 (JZero p))
-  map_mul' σ τ := by
-    rw [map_mul]
-    exact LinearMap.baseChange_mul _ _
-
-theorem rhoM_apply (σ : G) : rhoM p O σ = (TateModule.rep 2 (JZero p) G σ).baseChange O := rfl
-
-theorem rhoM_tmul (σ : G) (x y : _root_.TateModule 2 (JZero p))
-    (h : (y : ℕ → JZero p) = σ • (x : ℕ → JZero p)) (b : O) :
-    rhoM p O σ (b ⊗ₜ[ℤ_[2]] x) = b ⊗ₜ[ℤ_[2]] y := by
-  rw [rhoM_apply, LinearMap.baseChange_tmul]
-  congr 1
-  refine Subtype.ext (funext fun n => ?_)
-  rw [TateModule.rep_apply, h, Pi.smul_apply]
-
 theorem smul_apply_toZModPow (a : ℤ_[2]) (x : _root_.TateModule 2 (JZero p)) (n : ℕ) :
     ((a • x : _root_.TateModule 2 (JZero p)) : ℕ → JZero p) n = (PadicInt.toZModPow n a).val • (x : ℕ → JZero p) n := by
   rw [TateModule.smul_apply, TateModule.toZModPow_eq_appr, ZMod.val_natCast,
@@ -148,8 +129,6 @@ def eps : letI := moduleES p;
     map_smul' := fun a x => by
       show epsAdd p ((epsAdd p).symm (a • epsAdd p x)) = a • epsAdd p x
       rw [AddEquiv.apply_symm_apply] }
-
-theorem eps_apply (x) : (letI := moduleES p; eps p x) = epsAdd p x := rfl
 
 theorem smul_apply_toZModPow_ES (a : ℤ_[2]) (x : ↥(letI := heckeModuleBar p; ModularCurve.TateModule 2 (JZero p))) (n : ℕ) :
     letI := moduleES p
@@ -339,9 +318,6 @@ variable (F K P : Type*) [Field F] [Field K] [Algebra F K]
 noncomputable def rightSMul (k : K) : K ⊗[F] P →ₗ[K] K ⊗[F] P :=
   LinearMap.baseChange K ((LinearMap.lsmul K P k).restrictScalars F)
 
-theorem rightSMul_tmul (k a : K) (v : P) : rightSMul F K P k (a ⊗ₜ[F] v) = a ⊗ₜ[F] (k • v) := by
-  simp [rightSMul]
-
 noncomputable def diag : Submodule K (K ⊗[F] P) where
   carrier := {w | ∀ k : K, k • w = rightSMul F K P k w}
   add_mem' := by
@@ -353,8 +329,6 @@ noncomputable def diag : Submodule K (K ⊗[F] P) where
     intro c w hw k
     simp only [Set.mem_setOf_eq] at hw ⊢
     rw [smul_comm, hw k, map_smul]
-
-theorem mem_diag {w : K ⊗[F] P} : w ∈ diag F K P ↔ ∀ k : K, k • w = rightSMul F K P k w := Iff.rfl
 
 noncomputable def mulMap : K ⊗[F] P →ₗ[K] P :=
   TensorProduct.AlgebraTensorModule.lift
@@ -607,13 +581,6 @@ attribute [irreducible] jmap phiA secL
 include TORS in
 omit [Fact p.Prime] in
 
-theorem jmap_theta (a : Fin 2 → ↥(rationalHeckeAlgebra 2 (JZero p))) :
-    jmap p K θ c hθ (fun i => θ (a i)) = a 0 • c 0 + a 1 • c 1 :=
-  jmap_eq p K θ c hθ TORS _ a (fun _ => rfl)
-
-include TORS in
-omit [Fact p.Prime] in
-
 theorem jmap_injective
     (INDEP : ∀ a : Fin 2 → ↥(rationalHeckeAlgebra 2 (JZero p)), a 0 • c 0 + a 1 • c 1 = 0 → θ (a 0) = 0 ∧ θ (a 1) = 0) :
     Function.Injective (jmap p K θ c hθ) := by
@@ -627,33 +594,6 @@ theorem jmap_injective
   fin_cases i
   · exact (hb' 0).symm.trans h0
   · exact (hb' 1).symm.trans h1
-
-include TORS in
-omit [Fact p.Prime] in
-
-theorem jmap_smul (a : ↥(rationalHeckeAlgebra 2 (JZero p))) (u : Fin 2 → K) :
-    jmap p K θ c hθ (θ a • u) = a • jmap p K θ c hθ u := by
-  obtain ⟨b, hb⟩ := Theta_surjective p K θ hθ u
-  have hb' : ∀ i, θ (b i) = u i := fun i => congr_fun hb i
-  rw [jmap_eq p K θ c hθ TORS u b hb',
-    jmap_eq p K θ c hθ TORS (θ a • u) (fun i => a * b i)
-      (fun i => by rw [map_mul, hb' i]; rfl)]
-  show (a * b 0) • c 0 + (a * b 1) • c 1 = a • (b 0 • c 0 + b 1 • c 1)
-  exact (congrArg₂ (· + ·) (mul_smul' p a (b 0) (c 0)) (mul_smul' p a (b 1) (c 1))).trans
-    (smul_add' p a _ _).symm
-
-omit [Fact p.Prime] in
-
-theorem smul_def' (x : ↥(rationalHeckeAlgebra 2 (JZero p))) (v : RationalTateModule 2 (JZero p)) :
-    x • v = (x : Module.End ℚ_[2] (RationalTateModule 2 (JZero p))) v := rfl
-
-theorem coe_comm_apply (x y : ↥(rationalHeckeAlgebra 2 (JZero p))) (v : RationalTateModule 2 (JZero p)) :
-    (x : Module.End ℚ_[2] (RationalTateModule 2 (JZero p))) ((y : Module.End ℚ_[2] (RationalTateModule 2 (JZero p))) v)
-      = (y : Module.End ℚ_[2] (RationalTateModule 2 (JZero p))) ((x : Module.End ℚ_[2] (RationalTateModule 2 (JZero p))) v) := by
-  have hc : x * y = y * x := by
-    letI := instCommRingA p
-    exact mul_comm x y
-  rw [← Module.End.mul_apply, ← Subalgebra.coe_mul, hc, Subalgebra.coe_mul, Module.End.mul_apply]
 
 omit [Fact p.Prime] hθ in
 

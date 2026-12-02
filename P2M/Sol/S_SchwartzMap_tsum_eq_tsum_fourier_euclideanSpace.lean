@@ -508,11 +508,6 @@ theorem SchwartzMap.tsum_add_intVec_eq_tsum_piFourierIntegral
   simp only [periodize, mFourier_toUnitAddTorus] at this ⊢
   exact this
 
-theorem SchwartzMap.tsum_intVec_eq_tsum_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) :
-    ∑' n : d → ℤ, h (intVec n) = ∑' m : d → ℤ, piFourierIntegral h (intVec m) := by
-  have := PiPoissonSummation.SchwartzMap.tsum_add_intVec_eq_tsum_piFourierIntegral h 0
-  simpa using this
-
 end Schwartz
 
 end PiPoissonSummation

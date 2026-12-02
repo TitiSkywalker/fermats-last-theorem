@@ -32,10 +32,6 @@ theorem exists_ne_zero_forall_mul_apply_mem_adicCompletionIntegers_of_isCompact_
     NumberField.AdelicBox.algebraMap_mul_apply]
   exact mul_mem (NumberField.AdelicBox.algebraMap_mem_adicCompletionIntegers R K v _) (hys v)
 
-theorem gate_empty : ∃ s : R, s ≠ 0 ∧ ∀ y ∈ (∅ : Set (FiniteAdeleRing R K)), ∀ v : HeightOneSpectrum R,
-      (algebraMap R (FiniteAdeleRing R K) s * y) v ∈ v.adicCompletionIntegers K :=
-  ⟨1, one_ne_zero, fun _ h => h.elim⟩
-
 end M4aP3B.Rows.CompactDenominator
 
 theorem solution

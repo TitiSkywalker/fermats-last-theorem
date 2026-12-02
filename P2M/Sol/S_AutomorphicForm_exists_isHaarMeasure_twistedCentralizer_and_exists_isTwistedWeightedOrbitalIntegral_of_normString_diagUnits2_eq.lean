@@ -97,10 +97,6 @@ variable (σ : L ≃ₐ[K] L)
 local notation "σE" => AutomorphicForm.sigmaTensor K L (HeightOneSpectrum.adicCompletion K v) σ
 local notation "σG" => AutomorphicForm.sigmaGL K L (HeightOneSpectrum.adicCompletion K v) σ
 
-theorem sigmaTensor_tmul (l : L) (c : F) : σE (l ⊗ₜ[K] c) = σ l ⊗ₜ[K] c := by
-  show (Algebra.TensorProduct.map σ.toAlgHom (AlgHom.id K F)) (l ⊗ₜ[K] c) = σ l ⊗ₜ[K] c
-  rw [Algebra.TensorProduct.map_tmul]; rfl
-
 def sigmaLin : E →ₗ[F] E where
   toFun := σE
   map_add' x y := map_add _ x y

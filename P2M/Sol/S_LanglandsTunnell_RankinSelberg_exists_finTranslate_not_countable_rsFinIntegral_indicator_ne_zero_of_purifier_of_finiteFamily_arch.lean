@@ -91,59 +91,9 @@ namespace Ws23Iso
 
 abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
 
-theorem glMap_apply {A B : Type*} [CommRing A] [CommRing B] {n : Type*} [Fintype n] [DecidableEq n]
-    (φ : A →+* B) (g : GL n A) (i j : n) :
-    ((Matrix.GeneralLinearGroup.map φ g : GL n B) : Matrix n n B) i j = φ ((g : Matrix n n A) i j) := rfl
-
-theorem map_iotaGL {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (g : GL (Fin 2) A) :
-    Matrix.GeneralLinearGroup.map φ (iotaGL g) = iotaGL (Matrix.GeneralLinearGroup.map φ g) := by
-  ext i j
-  rw [glMap_apply, coe_iotaGL, coe_iotaGL]
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
-
-theorem localAt_eq (p : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
-    localAt ℚ p g = finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ g) := rfl
-
-theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
-    componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) = iotaGL (localAt ℚ v g) := by
-  have h : localAt ℚ v g =
-      Matrix.GeneralLinearGroup.map ((finAdeleEval (𝓞 ℚ) ℚ v).comp (adeleFin (𝓞 ℚ) ℚ)) g := by
-    ext i j
-    rfl
-  rw [h]
-  exact map_iotaGL _ g
-
 theorem coe_finFactor (g : G2) :
     (RSCarrier.finFactor g : G2) =
       (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
-
-theorem glArch_archRealGLAt_ratArchGL2 (g : G2) :
-    glArch (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g)) =
-      glArch (𝓞 ℚ) ℚ g := by
-  have h := (RSCarrier.finFactor g).2
-  rw [mem_finiteAdelicGL2Subgroup_iff, coe_finFactor, map_mul, map_inv, inv_mul_eq_one] at h
-  exact h
-
-theorem glFin_archRealGLAt (m : GL (Fin 2) ℝ) :
-    glFin (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) m) = 1 :=
-  glFin_adelicArchGLIncl ℚ _
-
-theorem glFin_finFactor (g : G2) : glFin (𝓞 ℚ) ℚ (RSCarrier.finFactor g : G2) = glFin (𝓞 ℚ) ℚ g := by
-  rw [coe_finFactor, map_mul, map_inv, glFin_archRealGLAt, inv_one, one_mul]
-
-theorem localAt_finFactor (p : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
-    localAt ℚ p (RSCarrier.finFactor g : G2) = localAt ℚ p g := by
-  rw [localAt_eq, localAt_eq, glFin_finFactor]
-
-theorem localAt_archRealGLAt (p : HeightOneSpectrum (𝓞 ℚ)) (m : GL (Fin 2) ℝ) :
-    localAt ℚ p (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) m) = 1 := by
-  rw [localAt_eq, glFin_archRealGLAt, map_one]
-
-theorem ratArchGL2_mul (g h : G2) : ratArchGL2 (g * h) = ratArchGL2 g * ratArchGL2 h := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_mul, map_mul, map_mul]
-
-theorem ratArchGL2_inv (g : G2) : ratArchGL2 g⁻¹ = (ratArchGL2 g)⁻¹ := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_inv, map_inv, map_inv]
 
 theorem ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ratArchGL2 g = 1 := by
   unfold LanglandsTunnell.ratArchGL2
@@ -152,96 +102,11 @@ theorem ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ra
 abbrev 𝔸 : Type := AdeleRing (𝓞 ℚ) ℚ
 abbrev w0 : InfinitePlace ℚ := default
 theorem hw0 : (w0).IsReal := IsTotallyReal.isReal _
-abbrev eR : (w0).Completion ≃+* ℝ := InfinitePlace.Completion.ringEquivRealOfIsReal hw0
 abbrev ιR : GL (Fin 2) ℝ →* G2 := archRealGLAt hw0
-
-theorem infinitePlace_eq (v : InfinitePlace ℚ) : v = w0 := Subsingleton.elim _ _
-
-theorem iotaR_fst (M : GL (Fin 2) ℝ) (i j : Fin 2) (v : InfinitePlace ℚ) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 v =
-      (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm ((M : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
-  obtain rfl := infinitePlace_eq v
-  show archMatrixUpdate ℚ w0 ((glEquivOfRingEquiv (eR).symm M : GL (Fin 2) (w0).Completion) : Matrix _ _ _) i j w0 = _
-  rw [archMatrixUpdate_apply_self, glEquivOfRingEquiv_apply_entry]
-
-theorem ratArchGL2_apply (g : G2) (i j : Fin 2) :
-    ((ratArchGL2 g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = eR (((g : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 w0) := rfl
-
-theorem ratArchGL2_archRealGLAt (M : GL (Fin 2) ℝ) :
-    ratArchGL2 (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) M) = M := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [ratArchGL2_apply]
-  show eR ((((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 w0) = _
-  rw [iotaR_fst]
-  exact (eR).apply_symm_apply _
-
-theorem ratArchGL2_finFactor (g : G2) : ratArchGL2 (RSCarrier.finFactor g : G2) = 1 :=
-  ratArchGL2_of_mem (RSCarrier.finFactor g).2
 
 theorem finFactor_coe (gf : finiteAdelicGL2Subgroup ℚ) : RSCarrier.finFactor (gf : G2) = gf := by
   refine Subtype.ext ?_
   rw [coe_finFactor, ratArchGL2_of_mem gf.2, map_one, inv_one, one_mul]
-
-theorem finFactor_finFactor (g : G2) : RSCarrier.finFactor (RSCarrier.finFactor g : G2) = RSCarrier.finFactor g :=
-  finFactor_coe _
-
-theorem ratArchGL2_archRealGLAt_mul (M : GL (Fin 2) ℝ) (gf : finiteAdelicGL2Subgroup ℚ) :
-    ratArchGL2 (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) M * (gf : G2)) = M := by
-  rw [ratArchGL2_mul, ratArchGL2_archRealGLAt, ratArchGL2_of_mem gf.2, mul_one]
-
-theorem finFactor_archRealGLAt_mul (M : GL (Fin 2) ℝ) (gf : finiteAdelicGL2Subgroup ℚ) :
-    RSCarrier.finFactor (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) M * (gf : G2)) = gf := by
-  refine Subtype.ext ?_
-  rw [coe_finFactor, ratArchGL2_archRealGLAt_mul, inv_mul_cancel_left]
-
-theorem abs_det_ratArchGL2 (g : G2) :
-    |(Matrix.GeneralLinearGroup.det (ratArchGL2 g) : ℝ)| = archDetNorm (default : InfinitePlace ℚ) g := by
-  unfold archDetNorm LanglandsTunnell.ratArchGL2
-  rw [Matrix.GeneralLinearGroup.val_det_apply]
-  have hcoe : ((Matrix.GeneralLinearGroup.map
-      (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal (default : InfinitePlace ℚ))).toRingHom
-        (archComponent ℚ default (glArch (𝓞 ℚ) ℚ g)) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
-      (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal (default : InfinitePlace ℚ))).toRingHom.mapMatrix
-        ((archComponent ℚ default (glArch (𝓞 ℚ) ℚ g) : GL (Fin 2) (default : InfinitePlace ℚ).Completion) :
-          Matrix (Fin 2) (Fin 2) (default : InfinitePlace ℚ).Completion) := rfl
-  rw [hcoe, ← RingHom.map_det, ← Real.norm_eq_abs]
-  exact (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal _).norm_map_of_map_zero (map_zero _) _
-
-theorem detNorm_eq_archAbs_mul_finNorm (g : G2) :
-    detNorm g = |(Matrix.GeneralLinearGroup.det (ratArchGL2 g) : ℝ)| *
-      TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det (RSCarrier.finFactor g : G2)) := by
-  have hg : archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g) *
-      (RSCarrier.finFactor g : G2) = g := by
-    rw [coe_finFactor, mul_inv_cancel_left]
-  conv_lhs => rw [← hg]
-  unfold detNorm
-  rw [map_mul, NumberField.TateGlobal.ideleNorm_mul]
-  congr 1
-  have hX : glFin (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g)) ∈
-      finiteIntegralGL2 (𝓞 ℚ) ℚ := by
-    rw [glFin_archRealGLAt]; exact one_mem _
-  rw [NumberField.TateGlobal.ideleNorm_det_eq_prod_archDetNorm_pow_mult ℚ _ hX, Fintype.prod_subsingleton _ default]
-  have hmult : (default : InfinitePlace ℚ).mult = 1 := by
-    simp [NumberField.InfinitePlace.mult, IsTotallyReal.isReal]
-  rw [hmult, pow_one, abs_det_ratArchGL2]
-  unfold archDetNorm
-  rw [glArch_archRealGLAt_ratArchGL2]
-
-theorem detNorm_cpow_eq_archAbs_cpow_mul_finNorm_cpow (g : G2) (z : ℂ) :
-    ((detNorm g : ℝ) : ℂ) ^ z =
-      (((|(Matrix.GeneralLinearGroup.det (ratArchGL2 g) : ℝ)| : ℝ) : ℂ) ^ z) *
-        ((TateGlobal.ideleNorm ℚ
-          (Matrix.GeneralLinearGroup.det (RSCarrier.finFactor g : AdelicGL2 (𝓞 ℚ) ℚ)) : ℂ) ^ z) := by
-  rw [detNorm_eq_archAbs_mul_finNorm, Complex.ofReal_mul,
-    Complex.mul_cpow_ofReal_nonneg (abs_nonneg _) (NumberField.TateGlobal.ideleNorm_pos _).le]
-
-theorem detNorm_coe_fin (gf : finiteAdelicGL2Subgroup ℚ) :
-    detNorm (gf : G2) = TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det (gf : G2)) := rfl
-
-theorem detNorm_pos (g : G2) : 0 < detNorm g := NumberField.TateGlobal.ideleNorm_pos _
-
-theorem continuous_detNorm : Continuous (detNorm : G2 → ℝ) :=
-  NumberField.TateGlobal.continuous_ideleNorm_det ℚ
 
 end Ws23Iso
 
@@ -271,103 +136,6 @@ abbrev pinsQ (D : Set G2) : CarrierPins ℚ :=
   productionPinsOf ℚ D (fun N => levelOne (𝓞 ℚ) ℚ N ⊓ finiteAdelicGL2Subgroup ℚ)
     (fun v => heckeGen (𝓞 ℚ) ℚ v) (AdelicBox.adelicBox ℚ)
 
-theorem W_apply (D : Set G2) (χ : AddChar 𝔸 ℂ) (f : G2 → ℂ) (g : G2) :
-    whittakerCoefficient ℚ (pinsQ D) χ f 1 g = ∫ x, f (unipotentGL2 x * g) * χ (-x)
-      ∂(ProbabilityTheory.cond μA (AdelicBox.adelicBox ℚ)) := by
-  show (∫ x, f (unipotentGL2 x * g) * χ (-(algebraMap ℚ 𝔸 1 * x)) ∂(ProbabilityTheory.cond μA (AdelicBox.adelicBox ℚ))) = _
-  congr 1; funext x; rw [map_one, one_mul]
-
-theorem integrable_cond_adelicBox {f : 𝔸 → ℂ} (hf : Continuous f) :
-    Integrable f (ProbabilityTheory.cond μA (AdelicBox.adelicBox ℚ)) := by
-  obtain ⟨C, hC, hsub⟩ := NumberField.AdelicBox.exists_isCompact_adelicBox_subset (K := ℚ)
-  have h1 : IntegrableOn f (AdelicBox.adelicBox ℚ) μA := (hf.continuousOn.integrableOn_compact hC).mono_set hsub
-  have hcond : ProbabilityTheory.cond μA (AdelicBox.adelicBox ℚ) =
-      ((μA) (AdelicBox.adelicBox ℚ))⁻¹ • (μA).restrict (AdelicBox.adelicBox ℚ) := rfl
-  rw [hcond]
-  exact h1.integrable.smul_measure (ENNReal.inv_ne_top.2 (NumberField.AdelicBox.adelicAddHaar_adelicBox_pos (K := ℚ)).ne')
-
-theorem W_finsum (D : Set G2) (χ : AddChar 𝔸 ℂ) (hχ : Continuous χ) {n : ℕ} (c : Fin n → ℂ) (f : Fin n → G2 → ℂ)
-    (hf : ∀ i, Continuous (f i)) (g : G2) :
-    whittakerCoefficient ℚ (pinsQ D) χ (fun z => ∑ i, c i * f i z) 1 g =
-      ∑ i, c i * whittakerCoefficient ℚ (pinsQ D) χ (f i) 1 g := by
-  rw [W_apply]
-  simp_rw [W_apply, Finset.sum_mul]
-  rw [integral_finsetSum _ (fun i _ => ?_)]
-  · refine Finset.sum_congr rfl fun i _ => ?_
-    rw [← integral_const_mul]
-    refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-    ring
-  · have hc : Continuous fun y : 𝔸 => c i * f i (unipotentGL2 y * g) * χ (-y) :=
-      (continuous_const.mul ((hf i).comp ((AutomorphicForm.continuous_unipotentGL2 (R := 𝔸)).mul continuous_const))).mul
-        (hχ.comp continuous_neg)
-    exact integrable_cond_adelicBox hc
-
-theorem W_translate (D : Set G2) (χ : AddChar 𝔸 ℂ) (f : G2 → ℂ) (k g : G2) :
-    whittakerCoefficient ℚ (pinsQ D) χ (fun z => f (z * k)) 1 g = whittakerCoefficient ℚ (pinsQ D) χ f 1 (g * k) := by
-  rw [W_apply, W_apply]
-  simp only [mul_assoc]
-
-theorem W_mul_invariant (D : Set G2) (χ : AddChar 𝔸 ℂ) (a f : G2 → ℂ)
-    (ha : ∀ (x : 𝔸) (g : G2), a (unipotentGL2 x * g) = a g) (g : G2) :
-    whittakerCoefficient ℚ (pinsQ D) χ (fun z => a z * f z) 1 g = a g * whittakerCoefficient ℚ (pinsQ D) χ f 1 g := by
-  rw [W_apply, W_apply, ← integral_const_mul]
-  congr 1; funext x; rw [ha]; ring
-
-theorem detNorm_unipotentGL2_mul (x : 𝔸) (g : G2) : detNorm (unipotentGL2 x * g) = detNorm g := by
-  unfold detNorm
-  have : Matrix.GeneralLinearGroup.det (unipotentGL2 x : G2) = 1 := by
-    refine Units.ext ?_
-    rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Units.val_one, Matrix.det_fin_two_of]
-    ring
-  rw [map_mul, this, one_mul]
-
-theorem detNorm_mul (g h : G2) : detNorm (g * h) = detNorm g * detNorm h := by
-  unfold detNorm; rw [map_mul, NumberField.TateGlobal.ideleNorm_mul]
-
-abbrev fstM (g : G2) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ) :=
-  (RingHom.fst (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ)).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
-abbrev sndM (g : G2) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) :=
-  (RingHom.snd (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ)).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
-
-theorem fstM_mul (g h : G2) : fstM (g * h) = fstM g * fstM h := (RingHom.mapMatrix _).map_mul _ _
-theorem sndM_mul (g h : G2) : sndM (g * h) = sndM g * sndM h := (RingHom.mapMatrix _).map_mul _ _
-
-theorem eq_of_fstM_sndM {g h : G2} (h1 : fstM g = fstM h) (h2 : sndM g = sndM h) : g = h := by
-  refine Units.ext (Matrix.ext fun i j => Prod.ext ?_ ?_)
-  · exact congrFun (congrFun h1 i) j
-  · exact congrFun (congrFun h2 i) j
-
-theorem fstM_eq_one_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : fstM g = 1 := by
-  rw [mem_finiteAdelicGL2Subgroup_iff] at hg
-  exact congrArg (fun u : GL (Fin 2) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ))) hg
-
-theorem iotaR_snd (M : GL (Fin 2) ℝ) (i j : Fin 2) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).2 = (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j := rfl
-
-theorem sndM_iotaR (M : GL (Fin 2) ℝ) : sndM (ιR M) = 1 := Matrix.ext fun i j => iotaR_snd M i j
-
-theorem iotaR_mul_comm {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) (M : GL (Fin 2) ℝ) : ιR M * g = g * ιR M := by
-  refine eq_of_fstM_sndM ?_ ?_
-  · rw [fstM_mul, fstM_mul, fstM_eq_one_of_mem hg, mul_one, one_mul]
-  · rw [sndM_mul, sndM_mul, sndM_iotaR, mul_one, one_mul]
-
-theorem finFactor_mul_archRealGLAt (g : G2) (M : GL (Fin 2) ℝ) :
-    RSCarrier.finFactor (g * ιR M) = RSCarrier.finFactor g := by
-  refine Subtype.ext ?_
-  have hc := iotaR_mul_comm (RSCarrier.finFactor g).2 M
-  rw [coe_finFactor] at hc
-  rw [coe_finFactor, coe_finFactor, ratArchGL2_mul, ratArchGL2_archRealGLAt, map_mul, mul_inv_rev]
-  calc (ιR M)⁻¹ * (ιR (ratArchGL2 g))⁻¹ * (g * ιR M)
-      = (ιR M)⁻¹ * (((ιR (ratArchGL2 g))⁻¹ * g) * ιR M) := by simp only [mul_assoc]
-    _ = (ιR M)⁻¹ * (ιR M * ((ιR (ratArchGL2 g))⁻¹ * g)) := by rw [hc]
-    _ = (ιR (ratArchGL2 g))⁻¹ * g := by rw [← mul_assoc, inv_mul_cancel, one_mul]
-
-theorem finFactor_mul_of_mem (g : G2) {x : G2} (hx : x ∈ finiteAdelicGL2Subgroup ℚ) :
-    RSCarrier.finFactor (g * x) = RSCarrier.finFactor ((RSCarrier.finFactor g : G2) * x) := by
-  refine Subtype.ext ?_
-  rw [coe_finFactor, coe_finFactor, ratArchGL2_mul, ratArchGL2_of_mem hx, mul_one, ratArchGL2_mul,
-    ratArchGL2_finFactor, ratArchGL2_of_mem hx, mul_one, map_one, inv_one, one_mul, coe_finFactor, mul_assoc]
-
 theorem placeEmbed_mem_fin (p : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
     UnramifiedWhittaker.placeEmbed ℚ p x ∈ finiteAdelicGL2Subgroup ℚ := by
   rw [mem_finiteAdelicGL2Subgroup_iff]
@@ -396,58 +164,6 @@ namespace Ws23Iso
 local notation "G2" => AdelicGL2 (𝓞 ℚ) ℚ
 local notation "𝔸" => AdeleRing (𝓞 ℚ) ℚ
 
-theorem coe_finFactor_of_mem {y : G2} (hy : y ∈ finiteAdelicGL2Subgroup ℚ) : (RSCarrier.finFactor y : G2) = y := by
-  rw [coe_finFactor, ratArchGL2_of_mem hy, map_one, inv_one, one_mul]
-
-theorem ratArchGL2_placeEmbed (p : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
-    ratArchGL2 (UnramifiedWhittaker.placeEmbed ℚ p x) = 1 :=
-  ratArchGL2_of_mem (placeEmbed_mem_fin p x)
-
-theorem whittakerCoefficient_purified_archTranslate (D : Set G2) (χ : AddChar 𝔸 ℂ) (hχ : Continuous χ)
-    (φ : G2 → ℂ) (hφ : Continuous φ) (WA : GL (Fin 2) ℝ → ℂ) (Wf : finiteAdelicGL2Subgroup ℚ → ℂ)
-    (hWAf : ∀ g : G2, whittakerCoefficient ℚ (pinsQ D) χ φ 1 g = WA (ratArchGL2 g) * Wf (RSCarrier.finFactor g))
-    (p : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (c : Fin n → ℂ) (x : Fin n → GL (Fin 2) (p.adicCompletion ℚ))
-    (hA : GL (Fin 2) ℝ) (g : G2) :
-    whittakerCoefficient ℚ (pinsQ D) χ
-        (fun g : G2 => ∑ j, c j * (((detNorm (g * UnramifiedWhittaker.placeEmbed ℚ p (x j)) : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)) *
-          φ (g * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA))) 1 g =
-      ((((|(Matrix.GeneralLinearGroup.det (ratArchGL2 g) : ℝ)| : ℝ) : ℂ) ^ (-(1 / 2 : ℂ))) * WA (ratArchGL2 g * hA)) *
-        ∑ j, c j * (NumberField.TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det
-            ((RSCarrier.finFactor g : G2) * UnramifiedWhittaker.placeEmbed ℚ p (x j))) : ℂ) ^ (-(1 / 2 : ℂ)) *
-          Wf (RSCarrier.finFactor ((RSCarrier.finFactor g : G2) * UnramifiedWhittaker.placeEmbed ℚ p (x j))) := by
-
-  have hτc : ∀ j, Continuous fun z : G2 =>
-      (((detNorm (z * UnramifiedWhittaker.placeEmbed ℚ p (x j))) : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)) *
-        φ (z * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA) := by
-    intro j
-    refine Continuous.mul ?_ (hφ.comp ((continuous_mul_const _).mul continuous_const))
-    refine Continuous.cpow ?_ continuous_const fun z => ?_
-    · exact Complex.continuous_ofReal.comp (continuous_detNorm.comp (continuous_mul_const _))
-    · exact Complex.ofReal_mem_slitPlane.2 (detNorm_pos _)
-  rw [W_finsum D χ hχ c _ hτc g, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-
-  have ha : ∀ (y : 𝔸) (z : G2),
-      (fun z : G2 => (((detNorm (z * UnramifiedWhittaker.placeEmbed ℚ p (x j))) : ℝ) : ℂ) ^ (-(1 / 2 : ℂ))) (unipotentGL2 y * z) =
-        (fun z : G2 => (((detNorm (z * UnramifiedWhittaker.placeEmbed ℚ p (x j))) : ℝ) : ℂ) ^ (-(1 / 2 : ℂ))) z := by
-    intro y z
-    show (((detNorm (unipotentGL2 y * z * UnramifiedWhittaker.placeEmbed ℚ p (x j))) : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)) = _
-    rw [mul_assoc, detNorm_unipotentGL2_mul]
-  rw [W_mul_invariant D χ (fun z : G2 => (((detNorm (z * UnramifiedWhittaker.placeEmbed ℚ p (x j))) : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)))
-    (fun z : G2 => φ (z * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA)) ha g]
-
-  rw [show (fun z : G2 => φ (z * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA)) =
-      fun z : G2 => φ (z * (UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA)) from funext fun z => by rw [mul_assoc],
-    W_translate D χ φ _ g, hWAf]
-
-  have hx := placeEmbed_mem_fin p (x j)
-  rw [ratArchGL2_mul, ratArchGL2_mul, ratArchGL2_placeEmbed, ratArchGL2_archRealGLAt, one_mul]
-  rw [show g * (UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA) = g * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA from
-      (mul_assoc _ _ _).symm, finFactor_mul_archRealGLAt, finFactor_mul_of_mem g hx,
-    detNorm_cpow_eq_archAbs_cpow_mul_finNorm_cpow, ratArchGL2_mul, ratArchGL2_placeEmbed, mul_one,
-    finFactor_mul_of_mem g hx, coe_finFactor_of_mem (mul_mem (RSCarrier.finFactor g).2 hx)]
-  ring
-
 end Ws23Iso
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_finTranslate_not_countable_rsFinIntegral_indicator_ne_zero_of_purifier_of_finiteFamily_arch.Ws23Iso"
 
@@ -471,31 +187,6 @@ namespace Ws23Iso
 local notation "G2" => AdelicGL2 (𝓞 ℚ) ℚ
 local notation "𝔸" => AdeleRing (𝓞 ℚ) ℚ
 
-theorem whittakerCoefficient_translates_archTranslate (D : Set G2) (χ : AddChar 𝔸 ℂ) (hχ : Continuous χ)
-    (φ : G2 → ℂ) (hφ : Continuous φ) (WA : GL (Fin 2) ℝ → ℂ) (Wf : finiteAdelicGL2Subgroup ℚ → ℂ)
-    (hWAf : ∀ g : G2, whittakerCoefficient ℚ (pinsQ D) χ φ 1 g = WA (ratArchGL2 g) * Wf (RSCarrier.finFactor g))
-    (p : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (c : Fin n → ℂ) (x : Fin n → GL (Fin 2) (p.adicCompletion ℚ))
-    (hA : GL (Fin 2) ℝ) (g : G2) :
-    whittakerCoefficient ℚ (pinsQ D) χ
-        (fun g : G2 => ∑ j, c j * φ (g * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA)) 1 g =
-      WA (ratArchGL2 g * hA) *
-        ∑ j, c j * Wf (RSCarrier.finFactor ((RSCarrier.finFactor g : G2) * UnramifiedWhittaker.placeEmbed ℚ p (x j))) := by
-  have hτc : ∀ j, Continuous fun z : G2 => φ (z * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA) :=
-    fun j => hφ.comp ((continuous_mul_const _).mul continuous_const)
-  rw [W_finsum D χ hχ c _ hτc g, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  have hx := placeEmbed_mem_fin p (x j)
-  rw [show (fun z : G2 => φ (z * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA)) =
-      fun z : G2 => φ (z * (UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA)) from funext fun z => by rw [mul_assoc],
-    W_translate D χ φ _ g, hWAf, ratArchGL2_mul, ratArchGL2_mul, ratArchGL2_placeEmbed, ratArchGL2_archRealGLAt, one_mul,
-    show g * (UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA) = g * UnramifiedWhittaker.placeEmbed ℚ p (x j) * ιR hA from
-      (mul_assoc _ _ _).symm, finFactor_mul_archRealGLAt, finFactor_mul_of_mem g hx]
-  ring
-
-theorem archComponent3_iota (g : G2) :
-    archComponent3 (𝓞 ℚ) ℚ (iota (𝓞 ℚ) ℚ g) = iotaGL (glArch (𝓞 ℚ) ℚ g) :=
-  map_iotaGL (AdelicLevel.adeleArch (𝓞 ℚ) ℚ) g
-
 variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
 
 theorem rsLocalIntegral_rpow_neg_half_mul (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ)
@@ -507,15 +198,6 @@ theorem rsLocalIntegral_rpow_neg_half_mul (μ : Measure G) (H : Subgroup G) (μH
   funext g
   have h0 : ((δ g : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (hδ g)
   rw [show (s - 1 / 2 - 1 / 2 : ℂ) = -(1 / 2) + (s - 1 / 2) by ring, Complex.cpow_add _ _ h0]
-  ring
-
-theorem rsLocalIntegral_const_mul_right (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ) (s : ℂ)
-    (c : ℂ) (W F : G → ℂ) :
-    RSCarrier.rsLocalIntegral μ H μH δ s W (fun g => c * F g) = c * RSCarrier.rsLocalIntegral μ H μH δ s W F := by
-  unfold RSCarrier.rsLocalIntegral
-  rw [← integral_const_mul]
-  congr 1
-  funext g
   ring
 
 theorem indicator_mul_weight {X : Type*} (S : Set X) (a W : X → ℂ) :
@@ -877,25 +559,7 @@ theorem exists_open_subgroup_localChar_eq_one {χA : (AdeleRing (𝓞 ℚ) ℚ)�
     ⟨hv1, Or.inr (hu'.trans (WithZero.exp_le_exp.mpr (by omega)))⟩
   exact (MonoidHom.mem_ker).mpr (hn.1 u hmem)
 
-theorem unipotent_det_eq_one {K : Type*} [Field K] (x : K) :
-    Matrix.GeneralLinearGroup.det (UnramifiedWhittaker.unipotent x) = 1 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, Units.val_one]
-  show Matrix.det !![(1 : K), x; 0, 1] = 1
-  simp [Matrix.det_fin_two_of]
-
 variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
-
-theorem rsLocalIntegral_mul_rpow_neg_half (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ)
-    (hδ : ∀ g, δ g ≠ 0) (s : ℂ) (W F : G → ℂ) :
-    RSCarrier.rsLocalIntegral μ H μH δ s W (fun g => ((δ g : ℝ) : ℂ) ^ (-(1 / 2 : ℂ)) * F g) =
-      RSCarrier.rsLocalIntegral μ H μH δ (s - 1 / 2) W F := by
-  unfold RSCarrier.rsLocalIntegral
-  congr 1
-  funext g
-  have h0 : ((δ g : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (hδ g)
-  rw [show (s - 1 / 2 - 1 / 2 : ℂ) = -(1 / 2) + (s - 1 / 2) by ring, Complex.cpow_add _ _ h0]
-  ring
 
 end Ws23Iso
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_finTranslate_not_countable_rsFinIntegral_indicator_ne_zero_of_purifier_of_finiteFamily_arch.Ws23Iso"
@@ -1266,10 +930,6 @@ theorem componentAt3_famProd_self (x : ∀ p : ↥SQ, LocalGL3 (p : HeightOneSpe
       componentAt3_placeEmbed3_of_ne (𝓞 ℚ) ℚ _ _
         (fun h => Finset.ne_of_mem_erase hq (Subtype.ext h).symm)),
     one_pow, one_mul, componentAt3_placeEmbed3_self]
-
-theorem componentAt3_famProd_of_mem (x : ∀ p : ↥SQ, LocalGL3 (p : HeightOneSpectrum (𝓞 ℚ)))
-    {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∈ SQ) : componentAt3 (𝓞 ℚ) ℚ v (famProd SQ x) = x ⟨v, hv⟩ :=
-  componentAt3_famProd_self SQ x ⟨v, hv⟩
 
 end Family
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_finTranslate_not_countable_rsFinIntegral_indicator_ne_zero_of_purifier_of_finiteFamily_arch.Ws23Iso"

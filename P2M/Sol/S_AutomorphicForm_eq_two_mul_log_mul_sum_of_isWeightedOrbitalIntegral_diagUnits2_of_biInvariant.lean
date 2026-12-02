@@ -233,18 +233,6 @@ theorem inv_mem_localIntegralSet {g : GL (Fin 2) Kv} (hg : g ∈ localIntegralSe
   rw [inv_inv]
   exact ⟨hg.2, hg.1⟩
 
-theorem mul_mem_localIntegralSet_iff_left {g h : GL (Fin 2) Kv} (hh : h ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hg => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v hgh (inv_mem_localIntegralSet K v hh)
-  rwa [mul_inv_cancel_right] at this
-
-theorem mul_mem_localIntegralSet_iff_right {g h : GL (Fin 2) Kv} (hg : g ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v (inv_mem_localIntegralSet K v hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
 theorem unipotentGL2_mem_iff (y : Kv) : unipotentGL2 y ∈ localIntegralSet K v ↔ ‖y‖ ≤ 1 := by
   rw [mem_localIntegralSet_iff_norm, unipotentGL2_coe, Matrix.det_fin_two_of]
   simp only [mul_one, mul_zero, sub_zero, norm_one]
@@ -742,34 +730,6 @@ theorem measure_U_lt_top (s : ℕ) : localHaar K v (U K v s) < ⊤ := by
 theorem integrableOn_weight_U (s : ℕ) : IntegrableOn LocalWeight.weight (U K v s) (localHaar K v) :=
   ContinuousOn.integrableOn_compact (isCompact_U K v s) WeightKit.continuous_weight.continuousOn
 
-def shellSum (m : ℕ) : ℝ :=
-  ∑ s ∈ Finset.range (m + 1), (s : ℝ) * (qv K v ^ s - qv K v ^ s / qv K v)
-
-theorem integral_weight_U (m : ℕ) :
-    ∫ x in U K v m, LocalWeight.weight x ∂(localHaar K v) = 2 * Real.log (qv K v) * shellSum K v m := by
-  induction m with
-  | zero =>
-    rw [shellSum, Finset.sum_range_one, Nat.cast_zero, zero_mul, mul_zero]
-    rw [setIntegral_congr_fun (measurableSet_U K v 0) (fun x hx => weight_of_mem_U_zero K v hx)]
-    simp
-  | succ m ih =>
-    have hsub := U_mono K v m
-    have hsplit : ∫ x in U K v (m + 1), LocalWeight.weight x ∂(localHaar K v) =
-        (∫ x in U K v m, LocalWeight.weight x ∂(localHaar K v)) +
-          ∫ x in U K v (m + 1) \ U K v m, LocalWeight.weight x ∂(localHaar K v) := by
-      rw [← setIntegral_union disjoint_sdiff_right ((measurableSet_U K v (m + 1)).diff (measurableSet_U K v m))
-        (integrableOn_weight_U K v m) ((integrableOn_weight_U K v (m + 1)).mono_set Set.diff_subset),
-        Set.union_diff_cancel hsub]
-    have hshell : ∫ x in U K v (m + 1) \ U K v m, LocalWeight.weight x ∂(localHaar K v) =
-        (qv K v ^ (m + 1) - qv K v ^ m) * (2 * ((m + 1 : ℕ) : ℝ) * Real.log (qv K v)) := by
-      rw [setIntegral_congr_fun ((measurableSet_U K v (m + 1)).diff (measurableSet_U K v m))
-        (fun x hx => weight_of_mem_diff K v hx), setIntegral_const, smul_eq_mul,
-        measureReal_diff hsub (measurableSet_U K v m) (measure_U_lt_top K v _).ne,
-        measureReal_U, measureReal_U]
-    rw [hsplit, ih, hshell, shellSum, shellSum, Finset.sum_range_succ _ (m + 1), pow_succ,
-      mul_div_assoc, div_self (qv_ne_zero K v), mul_one]
-    ring
-
 end Shells
 
 section SectionFn
@@ -783,46 +743,8 @@ local notation "Kv" => HeightOneSpectrum.adicCompletion K v
 attribute [local instance] AutomorphicForm.localGLBorel AutomorphicForm.borelSpace_localGLBorel
   AutomorphicForm.isHaarMeasure_localHaar AutomorphicForm.locallyCompactSpace_localGL secondCountableTopology_GL
 
-def Fγ (a b : Kvˣ) (x : GL (Fin 2) Kv) : ℂ :=
-  (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) (x⁻¹ * diagUnits2 a b * x)
-
-theorem Fγ_apply (a b : Kvˣ) (x : GL (Fin 2) Kv) :
-    Fγ K v a b x = if x⁻¹ * diagUnits2 a b * x ∈ localIntegralSet K v then 1 else 0 := by
-  rw [Fγ, Set.indicator_apply]
-
-theorem Fγ_ne_zero_iff (a b : Kvˣ) (x : GL (Fin 2) Kv) :
-    Fγ K v a b x ≠ 0 ↔ x⁻¹ * diagUnits2 a b * x ∈ localIntegralSet K v := by
-  rw [Fγ_apply]; split_ifs with h <;> simp [h]
-
-theorem Fγ_eq_one_of_mem {a b : Kvˣ} {x : GL (Fin 2) Kv} (h : x⁻¹ * diagUnits2 a b * x ∈ localIntegralSet K v) :
-    Fγ K v a b x = 1 := by
-  rw [Fγ_apply, if_pos h]
-
-theorem norm_Fγ_le_one (a b : Kvˣ) (x : GL (Fin 2) Kv) : ‖Fγ K v a b x‖ ≤ 1 := by
-  rw [Fγ_apply]; split_ifs <;> simp
-
 theorem continuous_conj (γ : GL (Fin 2) Kv) : Continuous fun x : GL (Fin 2) Kv => x⁻¹ * γ * x :=
   (continuous_id.inv.mul continuous_const).mul continuous_id
-
-theorem measurable_Fγ (a b : Kvˣ) : Measurable (Fγ K v a b) := by
-  unfold Fγ
-  have : (fun x : GL (Fin 2) Kv => (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) (x⁻¹ * diagUnits2 a b * x)) =
-      ((fun x : GL (Fin 2) Kv => x⁻¹ * diagUnits2 a b * x) ⁻¹' localIntegralSet K v).indicator fun _ => (1 : ℂ) := by
-    funext x
-    simp only [Set.indicator_apply, Set.mem_preimage]
-  rw [this]
-  exact measurable_const.indicator
-    (((isOpen_localIntegralSet K v).preimage (continuous_conj K v _)).measurableSet)
-
-theorem Fγ_centralizer_mul {a b : Kvˣ} (t : localCentralizer K v (diagUnits2 a b)) (x : GL (Fin 2) Kv) :
-    Fγ K v a b ((t : GL (Fin 2) Kv) * x) = Fγ K v a b x := by
-  have ht : (t : GL (Fin 2) Kv) * diagUnits2 a b = diagUnits2 a b * t :=
-    Subgroup.mem_centralizer_singleton_iff.1 t.2
-  have key : ((t : GL (Fin 2) Kv))⁻¹ * (diagUnits2 a b * ((t : GL (Fin 2) Kv) * x)) = diagUnits2 a b * x := by
-    rw [← mul_assoc (diagUnits2 a b), ← ht, mul_assoc, inv_mul_cancel_left]
-  unfold Fγ
-  congr 1
-  rw [mul_inv_rev, mul_assoc x⁻¹, mul_assoc x⁻¹, mul_assoc ((t : GL (Fin 2) Kv))⁻¹, key, ← mul_assoc]
 
 theorem diagUnits2_mul_diagUnits2 (s₁ s₂ t₁ t₂ : Kvˣ) :
     diagUnits2 s₁ s₂ * diagUnits2 t₁ t₂ = (diagUnits2 (s₁ * t₁) (s₂ * t₂) : GL (Fin 2) Kv) := by
@@ -833,18 +755,6 @@ theorem diagUnits2_mul_diagUnits2 (s₁ s₂ t₁ t₂ : Kvˣ) :
 theorem diagUnits2_comm (s₁ s₂ t₁ t₂ : Kvˣ) :
     diagUnits2 s₁ s₂ * diagUnits2 t₁ t₂ = (diagUnits2 t₁ t₂ * diagUnits2 s₁ s₂ : GL (Fin 2) Kv) := by
   rw [diagUnits2_mul_diagUnits2, diagUnits2_mul_diagUnits2, mul_comm s₁, mul_comm s₂]
-
-theorem conj_mem_iff (a b t₁ t₂ : Kvˣ) (y : Kv) {k : GL (Fin 2) Kv} (hk : k ∈ localIntegralSet K v) :
-    (diagUnits2 t₁ t₂ * unipotentGL2 y * k)⁻¹ * diagUnits2 a b * (diagUnits2 t₁ t₂ * unipotentGL2 y * k) ∈
-        localIntegralSet K v ↔
-      ‖(a : Kv)‖ = 1 ∧ ‖(b : Kv)‖ = 1 ∧ ‖((a : Kv) - b) * y‖ ≤ 1 := by
-  have hcomm : (diagUnits2 t₁ t₂)⁻¹ * (diagUnits2 a b * diagUnits2 t₁ t₂) = (diagUnits2 a b : GL (Fin 2) Kv) := by
-    rw [inv_mul_eq_iff_eq_mul, diagUnits2_comm]
-  have hrw : (diagUnits2 t₁ t₂ * unipotentGL2 y * k)⁻¹ * diagUnits2 a b * (diagUnits2 t₁ t₂ * unipotentGL2 y * k) =
-      k⁻¹ * ((unipotentGL2 y)⁻¹ * ((diagUnits2 t₁ t₂)⁻¹ * (diagUnits2 a b * diagUnits2 t₁ t₂)) * unipotentGL2 y) * k := by
-    simp only [mul_inv_rev, mul_assoc]
-  rw [hrw, hcomm, mul_mem_localIntegralSet_iff_left K v hk,
-    mul_mem_localIntegralSet_iff_right K v (inv_mem_localIntegralSet K v hk), unipotent_conj_mem_iff]
 
 def NK : Set (GL (Fin 2) Kv) := {x | ∃ (y : Kv) (k : GL (Fin 2) Kv), k ∈ localIntegralSet K v ∧ x = unipotentGL2 y * k}
 
@@ -891,39 +801,6 @@ theorem diag_mul_mem_NK_iff (t₁ t₂ : Kvˣ) (y : Kv) {k : GL (Fin 2) Kv} (hk 
 
 variable {K v}
 
-theorem mem_U_iff_of_units {a b : Kvˣ} (ha : ‖(a : Kv)‖ = 1) (hb : ‖(b : Kv)‖ = 1) {m : ℕ}
-    (hm : ‖(a : Kv) - b‖ = (qv K v ^ m)⁻¹) (x : GL (Fin 2) Kv) :
-    x ∈ U K v m ↔ x ∈ NK K v ∧ x⁻¹ * diagUnits2 a b * x ∈ localIntegralSet K v := by
-  have hq : 0 < qv K v ^ m := pow_pos (qv_pos K v) _
-  have key : ∀ y : Kv, ‖((a : Kv) - b) * y‖ ≤ 1 ↔ ‖y‖ ≤ qv K v ^ m := fun y => by
-    rw [norm_mul, hm, inv_mul_le_iff₀ hq, mul_one]
-  constructor
-  · rintro ⟨y, k, hy, hk, rfl⟩
-    refine ⟨⟨y, k, hk, rfl⟩, ?_⟩
-    have := (conj_mem_iff K v a b 1 1 y hk).2 ⟨ha, hb, (key y).2 hy⟩
-    have h11 : (diagUnits2 1 1 : GL (Fin 2) Kv) = 1 := by
-      apply Units.ext
-      rw [LanglandsTunnell.CubicInduction.coe_diagUnits2]
-      ext i j; fin_cases i <;> fin_cases j <;> simp
-    simpa [h11] using this
-  · rintro ⟨⟨y, k, hk, rfl⟩, hx⟩
-    have h11 : (diagUnits2 1 1 : GL (Fin 2) Kv) = 1 := by
-      apply Units.ext
-      rw [LanglandsTunnell.CubicInduction.coe_diagUnits2]
-      ext i j; fin_cases i <;> fin_cases j <;> simp
-    have hx' : (diagUnits2 1 1 * unipotentGL2 y * k)⁻¹ * diagUnits2 a b * (diagUnits2 1 1 * unipotentGL2 y * k) ∈
-        localIntegralSet K v := by simpa [h11] using hx
-    obtain ⟨-, -, hy⟩ := (conj_mem_iff K v a b 1 1 y hk).1 hx'
-    exact ⟨y, k, (key y).1 hy, hk, rfl⟩
-
-theorem Fγ_eq_zero_of_not_units {a b : Kvˣ} (h : ¬ (‖(a : Kv)‖ = 1 ∧ ‖(b : Kv)‖ = 1)) (x : GL (Fin 2) Kv) :
-    Fγ K v a b x = 0 := by
-  by_contra hne
-  rw [← Ne, Fγ_ne_zero_iff] at hne
-  obtain ⟨t₁, t₂, y, k, hk, rfl⟩ := iwasawa K v x
-  obtain ⟨ha, hb, -⟩ := (conj_mem_iff K v a b t₁ t₂ y hk).1 hne
-  exact h ⟨ha, hb⟩
-
 variable (K v)
 
 theorem isClosed_centralizer (γ : GL (Fin 2) Kv) : IsClosed ((localCentralizer K v γ : Subgroup (GL (Fin 2) Kv)) :
@@ -954,51 +831,6 @@ theorem isMulRightInvariant_of_comm {G : Type*} [Group G] (T : Subgroup G) (hcom
   rw [this]
   exact map_mul_left_eq_self τ g
 
-theorem integral_indicator_U_translate {a b : Kvˣ} (hab : a ≠ b) (ha : ‖(a : Kv)‖ = 1) (hb : ‖(b : Kv)‖ = 1)
-    {m : ℕ} (hm : ‖(a : Kv) - b‖ = (qv K v ^ m)⁻¹)
-    (τ : @Measure (localCentralizer K v (diagUnits2 a b)) (localCentralizerBorel K v (diagUnits2 a b)))
-    (hτ : @Measure.IsHaarMeasure _ _ _ (localCentralizerBorel K v (diagUnits2 a b)) τ)
-    (hτ1 : τ {t | (t : GL (Fin 2) Kv) ∈ localIntegralSet K v} = 1)
-    (x : GL (Fin 2) Kv) (hx : x⁻¹ * diagUnits2 a b * x ∈ localIntegralSet K v) :
-    (letI := localCentralizerBorel K v (diagUnits2 a b)
-     ∫ t : localCentralizer K v (diagUnits2 a b),
-        (U K v m).indicator (fun _ => (1 : ℝ)) ((t : GL (Fin 2) Kv) * x) ∂τ) = 1 := by
-  letI := localCentralizerBorel K v (diagUnits2 a b)
-  haveI : BorelSpace (localCentralizer K v (diagUnits2 a b)) := ⟨rfl⟩
-  haveI := hτ
-  haveI : τ.IsMulRightInvariant :=
-    isMulRightInvariant_of_comm _ (centralizer_comm K v hab) τ
-  obtain ⟨t₁, t₂, y, k, hk, rfl⟩ := iwasawa K v x
-  set d : localCentralizer K v (diagUnits2 a b) := ⟨diagUnits2 t₁ t₂, diagUnits2_mem_centralizer K v hab t₁ t₂⟩
-    with hd
-
-  have hset : ∀ t : localCentralizer K v (diagUnits2 a b),
-      (t : GL (Fin 2) Kv) * (diagUnits2 t₁ t₂ * unipotentGL2 y * k) ∈ U K v m ↔
-        ((t * d : localCentralizer K v (diagUnits2 a b)) : GL (Fin 2) Kv) ∈ localIntegralSet K v := by
-    intro t
-    have htd : ((t * d : localCentralizer K v (diagUnits2 a b)) : GL (Fin 2) Kv) = (t : GL (Fin 2) Kv) * diagUnits2 t₁ t₂ := rfl
-    rw [mem_U_iff_of_units ha hb hm, htd, centralizer_eq_diagUnits2 K v hab t, diagUnits2_mul_diagUnits2]
-    have hassoc : diagUnits2 (Units.mk0 _ (centralizer_diag_ne_zero K v hab t).1)
-          (Units.mk0 _ (centralizer_diag_ne_zero K v hab t).2) * (diagUnits2 t₁ t₂ * unipotentGL2 y * k) =
-        diagUnits2 (Units.mk0 _ (centralizer_diag_ne_zero K v hab t).1 * t₁)
-          (Units.mk0 _ (centralizer_diag_ne_zero K v hab t).2 * t₂) * unipotentGL2 y * k := by
-      rw [← mul_assoc, ← mul_assoc, diagUnits2_mul_diagUnits2]
-    rw [hassoc, diag_mul_mem_NK_iff K v _ _ y hk, and_iff_left_iff_imp]
-    intro _
-    rw [conj_mem_iff K v a b _ _ y hk]
-    have hx' := (conj_mem_iff K v a b t₁ t₂ y hk).1 hx
-    exact hx'
-  have hfun : (fun t : localCentralizer K v (diagUnits2 a b) =>
-        (U K v m).indicator (fun _ => (1 : ℝ)) ((t : GL (Fin 2) Kv) * (diagUnits2 t₁ t₂ * unipotentGL2 y * k))) =
-      ((fun t => t * d) ⁻¹' {t : localCentralizer K v (diagUnits2 a b) | (t : GL (Fin 2) Kv) ∈ localIntegralSet K v}).indicator
-        fun _ => (1 : ℝ) := by
-    funext t
-    simp only [Set.indicator_apply, Set.mem_preimage, Set.mem_setOf_eq, hset t]
-  have hmeas : MeasurableSet {t : localCentralizer K v (diagUnits2 a b) | (t : GL (Fin 2) Kv) ∈ localIntegralSet K v} :=
-    ((isOpen_localIntegralSet K v).preimage continuous_subtype_val).measurableSet
-  rw [hfun, integral_indicator_const _ (measurableSet_preimage (measurable_mul_const d) hmeas), smul_eq_mul, mul_one,
-    measureReal_def, measure_preimage_mul_right, hτ1, ENNReal.toReal_one]
-
 end SectionFn
 
 section Main
@@ -1011,79 +843,6 @@ local notation "Kv" => HeightOneSpectrum.adicCompletion K v
 
 attribute [local instance] AutomorphicForm.localGLBorel AutomorphicForm.borelSpace_localGLBorel
   AutomorphicForm.isHaarMeasure_localHaar AutomorphicForm.locallyCompactSpace_localGL secondCountableTopology_GL
-
-theorem m_nonneg_of_units {a b : Kvˣ} (ha : ‖(a : Kv)‖ = 1) (hb : ‖(b : Kv)‖ = 1) {m : ℤ}
-    (hm : ‖(a : Kv) - b‖ = qv K v ^ (-m)) : 0 ≤ m := by
-  have h1 : ‖(a : Kv) - b‖ ≤ 1 := by
-    rw [sub_eq_add_neg]
-    exact (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ha.le (by rw [norm_neg]; exact hb.le))
-  rw [hm] at h1
-  by_contra hlt
-  have hlt' : m < 0 := lt_of_not_ge hlt
-  have : (1 : ℝ) < qv K v ^ (-m) := one_lt_zpow₀ (one_lt_qv K v) (by omega)
-  exact absurd h1 (not_le.2 this)
-
-theorem main_units {a b : Kvˣ} (hab : a ≠ b) (ha : ‖(a : Kv)‖ = 1) (hb : ‖(b : Kv)‖ = 1) (m : ℤ)
-    (hm : ‖(a : Kv) - b‖ = qv K v ^ (-m))
-    (τ : @Measure (localCentralizer K v (diagUnits2 a b)) (localCentralizerBorel K v (diagUnits2 a b)))
-    (hτ : @Measure.IsHaarMeasure _ _ _ (localCentralizerBorel K v (diagUnits2 a b)) τ)
-    (hτ1 : τ {t | (t : GL (Fin 2) Kv) ∈ localIntegralSet K v} = 1)
-    (J : ℂ)
-    (hJ : IsWeightedOrbitalIntegral K v (diagUnits2 a b) τ ((localIntegralSet K v).indicator fun _ => (1 : ℂ)) J) :
-    J = ((2 * Real.log (qv K v) * shellSum K v m.toNat : ℝ) : ℂ) := by
-  letI := localCentralizerBorel K v (diagUnits2 a b)
-  haveI : BorelSpace (localCentralizer K v (diagUnits2 a b)) := ⟨rfl⟩
-  haveI := hτ
-  haveI : τ.IsInvInvariant :=
-    isInvInvariant_of_comm _ (isClosed_centralizer K v _) (centralizer_comm K v hab) τ
-  have hm0 := m_nonneg_of_units K v ha hb hm
-  have hm' : ‖(a : Kv) - b‖ = (qv K v ^ m.toNat)⁻¹ := by
-    rw [hm, ← zpow_natCast, Int.toNat_of_nonneg hm0, zpow_neg]
-  obtain ⟨s, ⟨hs0, hsm, hsc, hs1⟩, hJs⟩ := hJ
-
-  set s₀ : GL (Fin 2) Kv → ℝ := (U K v m.toNat).indicator fun _ => (1 : ℝ) with hs₀
-  have hs₀' : (∀ x, 0 ≤ s₀ x) ∧ Measurable s₀ ∧ HasCompactSupport s₀ ∧
-      ∀ x, Fγ K v a b x ≠ 0 →
-        ∫ t : localCentralizer K v (diagUnits2 a b), s₀ ((t : GL (Fin 2) Kv) * x) ∂τ = 1 := by
-    refine ⟨fun x => ?_, measurable_const.indicator (measurableSet_U K v _),
-      HasCompactSupport.intro (isCompact_U K v m.toNat) fun x hx => Set.indicator_of_notMem hx _, fun x hx => ?_⟩
-    · rw [hs₀, Set.indicator_apply]; split_ifs <;> simp
-    · exact integral_indicator_U_translate K v hab ha hb hm' τ hτ hτ1 x ((Fγ_ne_zero_iff K v a b x).1 hx)
-  have hs' : (∀ x, 0 ≤ s x) ∧ Measurable s ∧ HasCompactSupport s ∧
-      ∀ x, Fγ K v a b x ≠ 0 →
-        ∫ t : localCentralizer K v (diagUnits2 a b), s ((t : GL (Fin 2) Kv) * x) ∂τ = 1 :=
-    ⟨hs0, hsm, hsc, fun x hx => hs1 x hx⟩
-  have hind := (MeasureTheory.integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
-    (localCentralizer K v (diagUnits2 a b)) (isClosed_centralizer K v _) (localHaar K v) τ
-    (Fγ K v a b) (measurable_Fγ K v a b) ⟨1, norm_Fγ_le_one K v a b⟩ (fun t x => Fγ_centralizer_mul K v t x)
-    LocalWeight.weight WeightKit.continuous_weight
-    (fun t x => by rw [centralizer_eq_diagUnits2 K v hab t]; exact WeightKit.weight_diagUnits2_mul _ _ x)
-    s s₀ hs' hs₀').2
-
-  have hval : ∫ x, Fγ K v a b x * (LocalWeight.weight x : ℂ) * (s₀ x : ℂ) ∂(localHaar K v) =
-      ((2 * Real.log (qv K v) * shellSum K v m.toNat : ℝ) : ℂ) := by
-    have hfun : (fun x => Fγ K v a b x * (LocalWeight.weight x : ℂ) * (s₀ x : ℂ)) =
-        (U K v m.toNat).indicator fun x => (LocalWeight.weight x : ℂ) := by
-      funext x
-      by_cases hx : x ∈ U K v m.toNat
-      · rw [Set.indicator_of_mem hx, hs₀, Set.indicator_of_mem hx,
-          Fγ_eq_one_of_mem K v ((mem_U_iff_of_units ha hb hm' x).1 hx).2]
-        simp
-      · rw [Set.indicator_of_notMem hx, hs₀, Set.indicator_of_notMem hx]
-        simp
-    rw [hfun, integral_indicator (measurableSet_U K v _), integral_complex_ofReal, integral_weight_U]
-  change J = ∫ x, Fγ K v a b x * (LocalWeight.weight x : ℂ) * (s x : ℂ) ∂(localHaar K v) at hJs
-  rw [hJs, hind, hval]
-
-theorem main_not_units {a b : Kvˣ} (h : ¬ (‖(a : Kv)‖ = 1 ∧ ‖(b : Kv)‖ = 1))
-    (τ : @Measure (localCentralizer K v (diagUnits2 a b)) (localCentralizerBorel K v (diagUnits2 a b)))
-    (J : ℂ)
-    (hJ : IsWeightedOrbitalIntegral K v (diagUnits2 a b) τ ((localIntegralSet K v).indicator fun _ => (1 : ℂ)) J) :
-    J = 0 := by
-  obtain ⟨s, -, hJs⟩ := hJ
-  change J = ∫ x, Fγ K v a b x * (LocalWeight.weight x : ℂ) * (s x : ℂ) ∂(localHaar K v) at hJs
-  rw [hJs]
-  simp [Fγ_eq_zero_of_not_units h]
 
 end Main
 

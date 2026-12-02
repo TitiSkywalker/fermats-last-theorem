@@ -65,93 +65,12 @@ theorem one_mem_box {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra
     rw [e]; exact one_mem _
   · rfl
 
-theorem coe_mem_box_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {u : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) :
-    (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ := by
-  have h := (Submodule.mem_finiteIdeleStabilizer_iff Λ u).mp hu
-
-  have h1 : (u : ℍ𝔸) * 1 ∈ u • ((Submodule.finiteAdeleBox Λ : AddSubgroup ℍ𝔸) : Set ℍ𝔸) :=
-    Set.smul_mem_smul_set (one_mem_box hΛ)
-  rw [h, mul_one] at h1
-  exact h1
-
-theorem coe_inv_mem_box_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {u : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) :
-    ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
-  coe_mem_box_of_mem_stabilizer hΛ (inv_mem hu)
-
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    u * h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ hub h1
-  · rw [mul_inv_rev, Units.val_mul, ← smul_mul_assoc]
-    exact box_mul_mem hΛ h2 huib
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (((u * h)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (u : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, mul_assoc, Units.inv_mul, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem hub
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * ((ℓ : ℚ)⁻¹ • ((u * h : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-      rw [mul_smul_comm, Units.val_mul, ← mul_assoc, Units.inv_mul, one_mul]
-    rw [this]; exact box_mul_mem hΛ huib hmem
-
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer' {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    h * u ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ h1 hub
-  · rw [mul_inv_rev, Units.val_mul, ← mul_smul_comm]
-    exact box_mul_mem hΛ huib h2
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (u : ℍ𝔸) * (((h * u)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
-    rw [this]; exact box_mul_mem hΛ hub hmem
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((ℓ : ℚ)⁻¹ • ((h * u : (ℍ𝔸)ˣ) : ℍ𝔸)) * ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [smul_mul_assoc, Units.val_mul, mul_assoc, Units.mul_inv, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem huib
-
 theorem box_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') :
     Submodule.finiteAdeleBox Λ ≤ Submodule.finiteAdeleBox Λ' := by
   unfold Submodule.finiteAdeleBox
   refine AddSubgroup.closure_mono ?_
   rintro x ⟨z, hz, c, hc, rfl⟩
   exact ⟨z, h hz, c, hc, rfl⟩
-
-theorem mem_stabilizer_of_coe_mem_of_coe_inv_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {u : (ℍ𝔸)ˣ} (hu : (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ) (hui : ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ := by
-  rw [Submodule.mem_finiteIdeleStabilizer_iff]
-  apply Set.Subset.antisymm
-  · rintro _ ⟨x, hx, rfl⟩
-    exact box_mul_mem hΛ hu hx
-  · intro x hx
-    refine ⟨(u⁻¹ : (ℍ𝔸)ˣ) • x, box_mul_mem hΛ hui hx, ?_⟩
-    show (u : ℍ𝔸) * (((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * x) = x
-    rw [← mul_assoc, Units.mul_inv, one_mul]
-
-theorem stabilizer_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlgebra.IsOrder S) (hR : QuaternionAlgebra.IsOrder R)
-    (h : S ≤ R) : Submodule.finiteIdeleStabilizer S ≤ Submodule.finiteIdeleStabilizer R := by
-  intro u hu
-  exact mem_stabilizer_of_coe_mem_of_coe_inv_mem hR (box_mono h (coe_mem_box_of_mem_stabilizer hS hu))
-    (box_mono h (coe_inv_mem_box_of_mem_stabilizer hS hu))
-
-theorem mem_stabilizer_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (u : (ℍ𝔸)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ ↔
-      (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ ∧ ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
-  ⟨fun hu => ⟨coe_mem_box_of_mem_stabilizer hΛ hu, coe_inv_mem_box_of_mem_stabilizer hΛ hu⟩,
-   fun h => mem_stabilizer_of_coe_mem_of_coe_inv_mem hΛ h.1 h.2⟩
 
 def localBoxGen (Λ : Submodule ℤ ℍ[ℚ, a, b]) (v : HeightOneSpectrum (𝓞 ℚ)) : Set (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :=
   {x | ∃ z ∈ Λ, ∃ c : v.adicCompletion ℚ, c ∈ v.adicCompletionIntegers ℚ ∧ x = z ⊗ₜ[ℚ] c}
@@ -212,27 +131,6 @@ theorem map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet {Λ : Submo
   rw [e1, e2]
   exact tmul_one_mul_mem_localBox v hℓv (finiteAdeleEvalAt_mem_localBox v h2)
 
-theorem localBox_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') (v : HeightOneSpectrum (𝓞 ℚ)) :
-    Submodule.localBox Λ v ≤ Submodule.localBox Λ' v := by
-  unfold Submodule.localBox
-  refine AddSubgroup.closure_mono ?_
-  rintro x ⟨z, hz, c, hc, rfl⟩
-  exact ⟨z, h hz, c, hc, rfl⟩
-
-theorem mul_tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) :
-    x * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span] at hx ⊢
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c' * c, mul_mem hc' hc, ?_⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-  | zero => rw [zero_mul]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [add_mul]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [smul_mul_assoc]; exact Submodule.smul_mem _ _ h₁
-
 theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     {x y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
     x * y ∈ Submodule.localBox Λ v := by
@@ -251,16 +149,6 @@ theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAl
   | zero => rw [mul_zero]; exact zero_mem _
   | add y₁ y₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
   | smul m y₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
-
-theorem one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span]
-  exact Submodule.subset_span ⟨1, hΛ.one_mem, 1, one_mem _, rfl⟩
-
-theorem tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span]
-  exact Submodule.subset_span ⟨z, hz, 1, one_mem _, rfl⟩
 
 theorem box_smul_le (Λ : Submodule ℤ ℍ[ℚ, a, b]) (q : ℚ) {x : ℍ𝔸} (hx : x ∈ Submodule.finiteAdeleBox Λ) :
     q • x ∈ Submodule.finiteAdeleBox (q • Λ) := by

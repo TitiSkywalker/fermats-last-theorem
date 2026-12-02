@@ -43,10 +43,6 @@ theorem res₂_eq (R : ProlongationTuple P) (K : IntermediateField ℚ (Algebrai
     (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
     res₂ R K w v = R.ι (R.R₂.residue (toR₂ R K w v)) := rfl
 
-theorem coe_toR₂ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    ((toR₂ R K w v : ↥R.R₂.integers) : ↥(modularFunctionFieldBar (N * q))) = v := rfl
-
 theorem not_isUnit_toR₂_nodeConst (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
     (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :

@@ -32,8 +32,6 @@ theorem sub_le_choose (d : ℕ) : ∀ k : ℕ, k - d ≤ k.choose (d + 1)
 theorem choose_top_le (d a : ℕ) : (top d a).choose (d + 1) ≤ a :=
   Nat.findGreatest_spec (P := fun k => k.choose (d + 1) ≤ a) (Nat.zero_le _) (by simp)
 
-theorem top_le (d a : ℕ) : top d a ≤ a + d + 1 := Nat.findGreatest_le _
-
 theorem lt_choose_of_top_lt (d a : ℕ) {k : ℕ} (hk : top d a < k) : a < k.choose (d + 1) := by
   rcases le_or_gt k (a + d + 1) with h | h
   · have := Nat.findGreatest_is_greatest (P := fun k => k.choose (d + 1) ≤ a) hk h
@@ -76,15 +74,8 @@ theorem d_le_top (d a : ℕ) : d ≤ top d a :=
 theorem top_zero_right (d : ℕ) : top d 0 = d :=
   top_eq_of d 0 d (by simp) (by simp)
 
-theorem d_lt_top_of_pos (d a : ℕ) (ha : 0 < a) : d < top d a := by
-  have := le_top_of_choose_le d a (d + 1) (by simp; omega)
-  omega
-
 theorem top_zero_left (a : ℕ) : top 0 a = a :=
   top_eq_of 0 a a (by simp) (by simp)
-
-theorem rem_zero_left (a : ℕ) : rem 0 a = 0 := by
-  simp [rem, top_zero_left]
 
 theorem rem_add_choose (d a : ℕ) : rem d a + (top d a).choose (d + 1) = a := by
   unfold rem; have := choose_top_le d a; omega
@@ -93,9 +84,6 @@ theorem rem_lt (d a : ℕ) : rem d a < (top d a).choose d := by
   have h := lt_choose_top_succ d a
   rw [Nat.choose_succ_succ'] at h
   unfold rem; have := choose_top_le d a; omega
-
-theorem top_mono (d : ℕ) {a b : ℕ} (h : a ≤ b) : top d a ≤ top d b :=
-  le_top_of_choose_le d b _ ((choose_top_le d a).trans h)
 
 theorem macaulayPow_lt_choose : ∀ (d m r : ℕ), r < m.choose d →
     Nat.macaulayPow d r < (m + 1).choose (d + 1)

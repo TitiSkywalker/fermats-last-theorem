@@ -517,19 +517,6 @@ def psiIso [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A] :
       rw [this]
       exact (continuous_const.mul continuous_subtype_val).mul continuous_const }
 
-theorem coe_psiIso_apply [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A]
-    (s : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) :
-    ((psiIso hfix hγ hδ s : twistedCentralizer K L A σ δ) : GL (Fin 2) (L ⊗[K] A)) =
-      y * toTensorGL K L A (s : GL (Fin 2) A) * y⁻¹ := rfl
-
-theorem toTensorGL_psiIso_symm_apply [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A] (t : twistedCentralizer K L A σ δ) :
-    toTensorGL K L A (((psiIso hfix hγ hδ).symm t : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) : GL (Fin 2) A) =
-      y⁻¹ * (t : GL (Fin 2) (L ⊗[K] A)) * y := by
-  have h := congrArg (fun s : twistedCentralizer K L A σ δ => (s : GL (Fin 2) (L ⊗[K] A)))
-    ((psiIso hfix hγ hδ).apply_symm_apply t)
-  simp only [coe_psiIso_apply] at h
-  rw [← h]; group
-
 end Psi
 
 section OverL

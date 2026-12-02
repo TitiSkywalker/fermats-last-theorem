@@ -36,11 +36,6 @@ theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : U �
   simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h'
   exact h'.symm
 
-theorem comp_app_apply {M N P : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ P) (U : X.Opens) (m : Γ(M, U)) :
-    (φ ≫ ψ).app U m = ψ.app U (φ.app U m) := rfl
-
-theorem zero_app_apply {M N : X.Modules} (U : X.Opens) (m : Γ(M, U)) : (0 : M ⟶ N).app U m = 0 := rfl
-
 section OpenImm
 
 variable {X' : Scheme.{u}} (p : X' ⟶ X) [IsOpenImmersion p] (M : X.Modules)
@@ -99,8 +94,6 @@ def cover : (U : Scheme.{u}).OrderedAffineCover where
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcov hy)
     exact Opens.mem_iSup.mpr ⟨i, hi⟩
 
-theorem cover_U (i : ι) : (cover U P hPU haff hcov).U i = U.ι ⁻¹ᵁ P i := rfl
-
 abbrev F : OModulePresheaf (U : Scheme.{u}).toSpecΓ :=
   OModulePresheaf.ofModules (U : Scheme.{u}).toSpecΓ ((Scheme.Modules.pullback U.ι).obj N)
 
@@ -139,9 +132,6 @@ theorem res_u'_eq (τ : (cover U P hPU haff hcov).Idx 2) (j : Fin 3) (a b : ι)
   subst e0; subst e1
   rw [F_res_apply, u', ← map_pull]
   simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
-
-theorem face_val (τ : (cover U P hPU haff hcov).Idx 2) (j : Fin 3) (k : Fin 2) :
-    ((cover U P hPU haff hcov).face τ j).1 k = τ.1 (j.succAbove k) := rfl
 
 theorem d_u' (hcoc : ∀ i j k : ι, i < j → j < k →
       N.presheaf.map (homOfLE (le_inf (P3_le_mid P i j k) (P3_le_right P i j k))).op (u j k)

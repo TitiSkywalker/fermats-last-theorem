@@ -32,8 +32,6 @@ variable (v : HeightOneSpectrum (𝓞 K)) (g : AdelicGL2 (𝓞 K) K)
 def adeleEvalFin : AdeleRing (𝓞 K) K →+* v.adicCompletion K :=
   (finAdeleEval (𝓞 K) K v).comp (adeleFin (𝓞 K) K)
 
-theorem adeleEvalFin_apply (x : AdeleRing (𝓞 K) K) : adeleEvalFin v x = x.2 v := rfl
-
 def localMatrix : Matrix (Fin 2) (Fin 2) (v.adicCompletion K) :=
   (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)).map (adeleEvalFin v)
 

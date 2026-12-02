@@ -173,23 +173,6 @@ theorem psiPadic_eq_one_of_norm_le_one {x : ℚ_[p]} (hx : ‖x‖ ≤ 1) :
   rw [psiPadic_apply, psiPadicFun_eq (a := 0) (k := 0) (by simpa using hx)]
   simp
 
-theorem psiPadicFun_eq_of_norm_sub_le_one {x y : ℚ_[p]} (h : ‖y - x‖ ≤ 1) :
-    psiPadicFun y = psiPadicFun x := by
-  obtain ⟨a, k, ha⟩ := exists_pPow_approx x
-  have hy : ‖y - ((a : ℚ_[p]) / (p : ℚ_[p]) ^ k)‖ ≤ 1 := by
-    rw [show y - ((a : ℚ_[p]) / (p : ℚ_[p]) ^ k)
-        = (y - x) + (x - ((a : ℚ_[p]) / (p : ℚ_[p]) ^ k)) by ring]
-    exact le_trans (Padic.nonarchimedean _ _) (max_le h ha)
-  rw [psiPadicFun_eq hy, psiPadicFun_eq ha]
-
-theorem continuous_psiPadic : Continuous (psiPadic (p := p)) := by
-  rw [continuous_iff_continuousAt]
-  intro x
-  have hconst : (fun y : ℚ_[p] => psiPadicFun y) =ᶠ[nhds x] (fun _ => psiPadicFun x) := by
-    filter_upwards [Metric.closedBall_mem_nhds x one_pos] with y hy
-    exact psiPadicFun_eq_of_norm_sub_le_one (by simpa [dist_eq_norm] using hy)
-  exact ContinuousAt.congr continuousAt_const hconst.symm
-
 theorem psiPadic_inv_p :
     psiPadic ((p : ℚ_[p]))⁻¹ = Complex.exp (-(2 * Real.pi * Complex.I) / p) := by
   have hpQ : ((p : ℚ_[p])) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero
@@ -232,9 +215,6 @@ def psiV : AddChar (v.adicCompletion ℚ) ℂ where
 
 theorem psiV_apply (x : v.adicCompletion ℚ) :
     psiV v x = psiPadic (adicCompletion.padicEquiv v x) := rfl
-
-theorem continuous_psiV : Continuous (psiV v) :=
-  continuous_psiPadic.comp (adicCompletion.padicEquiv v).continuous
 
 theorem psiV_eq_one_of_mem_integers {x : v.adicCompletion ℚ}
     (hx : x ∈ v.adicCompletionIntegers ℚ) : psiV v x = 1 := by
@@ -678,33 +658,6 @@ theorem singlePlaceAdele_apply (v : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ
     (w : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ)) :
     (singlePlaceAdele v r) w = if w = v then algebraMap ℚ (w.adicCompletion ℚ) r else 0 :=
   rfl
-
-open Classical in
-
-theorem psiFin_singlePlaceAdele (v : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) :
-    psiFin (singlePlaceAdele v r) = psiV v (algebraMap ℚ (v.adicCompletion ℚ) r) := by
-  rw [psiFin_apply]
-  have hsingle := finprod_eq_single
-    (fun w => psiV w ((singlePlaceAdele v r) w)) v
-    (fun w hw => by
-      show psiV w ((singlePlaceAdele v r) w) = 1
-      rw [singlePlaceAdele_apply, if_neg hw]
-      exact AddChar.map_zero_eq_one _)
-  rw [hsingle]
-  show psiV v ((singlePlaceAdele v r) v) = _
-  rw [singlePlaceAdele_apply, if_pos rfl]
-
-theorem psiQ_singlePlaceAdele_ne_one (v : IsDedekindDomain.HeightOneSpectrum (𝓞 ℚ)) :
-    psiQ ((0 : InfiniteAdeleRing ℚ), singlePlaceAdele v ((natGenerator v : ℚ))⁻¹) ≠ 1 := by
-  rw [psiQ_apply]
-  rw [show (((0 : InfiniteAdeleRing ℚ),
-      singlePlaceAdele v ((natGenerator v : ℚ))⁻¹) : AdeleRing (𝓞 ℚ) ℚ).1
-      = (0 : InfiniteAdeleRing ℚ) from rfl]
-  rw [show (((0 : InfiniteAdeleRing ℚ),
-      singlePlaceAdele v ((natGenerator v : ℚ))⁻¹) : AdeleRing (𝓞 ℚ) ℚ).2
-      = singlePlaceAdele v ((natGenerator v : ℚ))⁻¹ from rfl]
-  rw [AddChar.map_zero_eq_one, one_mul, psiFin_singlePlaceAdele]
-  exact psiV_algebraMap_inv_ne_one v
 
 end FullChar
 

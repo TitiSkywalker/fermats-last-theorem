@@ -69,13 +69,6 @@ def idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : Submodule (Matrix 
 
 theorem mem_idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) : X ∈ idealOf W ↔ ∀ i, X i ∈ W := Iff.rfl
 
-theorem rowSp_idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : rowSp (idealOf W) = W := by
-  ext x
-  rw [mem_rowSp, mem_idealOf]
-  constructor
-  · intro h; simpa using h 0
-  · intro h i; fin_cases i <;> simp [h]
-
 theorem idealOf_rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) : idealOf (rowSp I) = I := by
   ext X
   rw [mem_idealOf]
@@ -89,30 +82,12 @@ theorem idealOf_rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix
     rw [mem_rowSp, ← single_mul_eq_row0]
     exact I.smul_mem _ hX
 
-def idealEquiv : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) ≃ Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) where
-  toFun := rowSp
-  invFun := idealOf
-  left_inv := idealOf_rowSp
-  right_inv := rowSp_idealOf
-
 theorem rowSp_bot : rowSp (⊥ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) = ⊥ := by
   ext x; rw [mem_rowSp, Submodule.mem_bot, Submodule.mem_bot, row0_eq_zero_iff]
 theorem rowSp_top : rowSp (⊤ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) = ⊤ := by
   ext x; simp [mem_rowSp]
-theorem idealOf_inf (W W' : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : idealOf (W ⊓ W') = idealOf W ⊓ idealOf W' := by
-  ext X; simp only [mem_idealOf, Submodule.mem_inf]; exact forall_and
 theorem idealOf_bot : idealOf (⊥ : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) = ⊥ := by
   rw [← rowSp_bot, idealOf_rowSp]
-
-def properEquiv :
-    {I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) // I ≠ ⊥ ∧ I ≠ ⊤} ≃
-    {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤} where
-  toFun I := ⟨rowSp I.1, fun h => I.2.1 (by rw [← idealOf_rowSp I.1, h, ← rowSp_bot, idealOf_rowSp]),
-    fun h => I.2.2 (by rw [← idealOf_rowSp I.1, h, ← rowSp_top, idealOf_rowSp])⟩
-  invFun W := ⟨idealOf W.1, fun h => W.2.1 (by rw [← rowSp_idealOf W.1, h, rowSp_bot]),
-    fun h => W.2.2 (by rw [← rowSp_idealOf W.1, h, rowSp_top])⟩
-  left_inv I := Subtype.ext (idealOf_rowSp I.1)
-  right_inv W := Subtype.ext (rowSp_idealOf W.1)
 
 section lines
 variable [Fact ℓ.Prime]
@@ -132,42 +107,6 @@ theorem exists_eq_span {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)} (h1 : W �
   symm
   apply Submodule.eq_of_le_of_finrank_le hle
   omega
-
-theorem span_ne_bot_ne_top (p : Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ)) : p.submodule ≠ ⊥ ∧ p.submodule ≠ ⊤ := by
-  have h := p.finrank_submodule
-  constructor
-  · intro hb; rw [hb, finrank_bot] at h; exact zero_ne_one h
-  · intro ht; rw [ht, finrank_top, finrank_two] at h; omega
-
-noncomputable def linesEquiv :
-    {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤} ≃ Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ) := by
-  classical
-  refine (Equiv.ofBijective (fun p : Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ) =>
-    (⟨p.submodule, span_ne_bot_ne_top p⟩ : {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤})) ⟨?_, ?_⟩).symm
-  · intro p q h; exact Projectivization.submodule_injective (congrArg Subtype.val h)
-  · rintro ⟨W, hW1, hW2⟩
-    obtain ⟨v, hv, rfl⟩ := exists_eq_span hW1 hW2
-    exact ⟨_, rfl⟩
-
-theorem natCard_lines : Nat.card {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤} = ℓ + 1 := by
-  rw [Nat.card_congr linesEquiv, Projectivization.card_of_finrank_two (ZMod ℓ) (Fin 2 → ZMod ℓ) finrank_two,
-    Nat.card_eq_fintype_card, ZMod.card]
-
-theorem inf_eq_bot_of_ne {W W' : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)} (h1 : W ≠ ⊥) (h2 : W ≠ ⊤) (h1' : W' ≠ ⊥) (h2' : W' ≠ ⊤)
-    (hne : W ≠ W') : W ⊓ W' = ⊥ := by
-  obtain ⟨v, hv, rfl⟩ := exists_eq_span h1 h2
-  obtain ⟨v', hv', rfl⟩ := exists_eq_span h1' h2'
-  by_contra h
-  obtain ⟨u, hu, hu0⟩ := (Submodule.ne_bot_iff _).1 h
-  obtain ⟨huv, huv'⟩ := Submodule.mem_inf.1 hu
-  apply hne
-  have key : ∀ (p : Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ)), u ∈ p.submodule → p.submodule = Submodule.span (ZMod ℓ) {u} := by
-    intro p hup
-    have hle : Submodule.span (ZMod ℓ) {u} ≤ p.submodule := Submodule.span_le.2 (by simpa using hup)
-    symm
-    apply Submodule.eq_of_le_of_finrank_le hle
-    rw [p.finrank_submodule, finrank_span_singleton hu0]
-  rw [key _ huv, key _ huv']
 
 end lines
 
@@ -233,9 +172,6 @@ def idealImg (J : Submodule ℤ ℍ[ℚ, a, b]) (hleft : ∀ m ∈ Λ, ∀ x ∈
     rintro A _ ⟨m, hm, rfl⟩
     obtain ⟨n, rfl⟩ := hφsurj A
     exact ⟨⟨(n : ℍ[ℚ, a, b]) * m, hord.mul_mem n.2 m.2⟩, hleft _ n.2 _ hm, by rw [hφmul, smul_eq_mul]⟩
-
-theorem mem_idealImg (J : Submodule ℤ ℍ[ℚ, a, b]) (hleft : ∀ m ∈ Λ, ∀ x ∈ J, m * x ∈ J) (A : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) :
-    A ∈ idealImg Λ hord ℓ φ hφmul hφsurj J hleft ↔ ∃ m : ↥Λ, (m : ℍ[ℚ, a, b]) ∈ J ∧ φ m = A := Iff.rfl
 
 include hφker in
 

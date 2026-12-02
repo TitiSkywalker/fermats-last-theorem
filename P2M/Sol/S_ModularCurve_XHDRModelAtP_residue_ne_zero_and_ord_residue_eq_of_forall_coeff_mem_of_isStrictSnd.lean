@@ -75,15 +75,6 @@ theorem mem_pow_sup_iff_map_mem_pow {O D : Type*} [CommRing O] [CommRing D]
     have hz' : z ∈ J := hker (by simpa [Ideal.mem_comap] using hz)
     exact Ideal.add_mem _ hy (Ideal.mem_sup_right hz')
 
-theorem map_mem_pow_of_mem_pow_sup {O D : Type*} [CommRing O] [CommRing D]
-    (lam : O →+* D) (I J : Ideal O) (𝔫 : Ideal D)
-    (hJ : J ≤ RingHom.ker lam) (hI : I.map lam = 𝔫) (k : ℕ) (b : O) (hb : b ∈ I ^ k ⊔ J) :
-    lam b ∈ 𝔫 ^ k := by
-  have hmap : (I ^ k ⊔ J).map lam = 𝔫 ^ k := by
-    rw [Ideal.map_sup, Ideal.map_pow, hI, (Ideal.map_eq_bot_iff_le_ker lam).mpr hJ, sup_bot_eq]
-  rw [← hmap]
-  exact Ideal.mem_map_of_mem _ hb
-
 theorem exists_eq_unit_mul_pow_of_mem_pow_of_not_mem {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     {ϖ : R} (hϖ : Irreducible ϖ) (k : ℕ) (e : R) (hk : e ∈ maximalIdeal R ^ k) (hk' : e ∉ maximalIdeal R ^ (k + 1)) :
     ∃ u : Rˣ, e = u * ϖ ^ k := by

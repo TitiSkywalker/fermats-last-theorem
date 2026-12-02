@@ -44,16 +44,6 @@ theorem B_add_right (ε δ δ' : F2 q) : B q ε (δ + δ') = B q ε δ + B q ε 
 theorem B_sub_right (ε δ δ' : F2 q) : B q ε (δ - δ') = B q ε δ - B q ε δ' := by
   rw [B, B, B, frob_sub]; ring
 
-theorem B_zero_right (ε : F2 q) : B q ε 0 = 0 := by
-  rw [B, zero_pow hq.out.ne_zero, mul_zero, mul_zero, sub_zero]
-
-def Bhom (ε : F2 q) : F2 q →+ F2 q where
-  toFun := B q ε
-  map_zero' := B_zero_right q ε
-  map_add' := B_add_right q ε
-
-theorem Bhom_apply (ε δ : F2 q) : Bhom q ε δ = B q ε δ := rfl
-
 theorem card_filter_pow_eq_self : (univ.filter fun x : F2 q => x ^ q = x).card = q := by
   classical
 
@@ -232,8 +222,6 @@ variable (q : ℕ) [hq : Fact q.Prime] (K : Type*) [Field K] [Algebra (GaloisFie
 abbrev ι : F2 q →+* K := algebraMap (F2 q) K
 
 theorem ι_injective : Function.Injective (ι q K) := (algebraMap (F2 q) K).injective
-
-theorem charP_K : CharP K q := charP_of_injective_algebraMap' (F2 q) q
 
 theorem mem_range_ι_of_pow_eq {z : K} (hz : z ^ q ^ 2 = z) : z ∈ Set.range (ι q K) := by
   classical

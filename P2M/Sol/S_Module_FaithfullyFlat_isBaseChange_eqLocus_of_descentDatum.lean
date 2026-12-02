@@ -166,49 +166,6 @@ structure IsDescentDatum {N : Type w} [AddCommGroup N] [Module B N] [Module A N]
 
 variable (M₀ : Type w) [AddCommGroup M₀] [Module A M₀]
 
-noncomputable def canonical : (B ⊗[A] M₀) ⊗[A] B ≃ₗ[A] B ⊗[A] (B ⊗[A] M₀) :=
-  TensorProduct.assoc A B M₀ B ≪≫ₗ (TensorProduct.comm A M₀ B).lTensor B
-
-theorem canonical_tmul (b b' : B) (m : M₀) :
-    canonical (A := A) B M₀ ((b ⊗ₜ m) ⊗ₜ b') = b ⊗ₜ (b' ⊗ₜ m) := rfl
-
-theorem isDescentDatum_canonical : IsDescentDatum B (canonical (A := A) B M₀) where
-  left b x := by
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | add x y hx hy => simp only [smul_add, map_add, hx, hy]
-    | tmul z b' =>
-      induction z using TensorProduct.induction_on with
-      | zero => simp
-      | add x y hx hy => simp only [smul_add, add_tmul, map_add, hx, hy]
-      | tmul c m =>
-        rw [TensorProduct.smul_tmul', TensorProduct.smul_tmul', smul_eq_mul, canonical_tmul,
-          canonical_tmul, TensorProduct.smul_tmul', smul_eq_mul]
-  right b x := by
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | add x y hx hy => simp only [smul_add, map_add, hx, hy]
-    | tmul z b' =>
-      induction z using TensorProduct.induction_on with
-      | zero => simp
-      | add x y hx hy => simp only [smul_add, add_tmul, map_add, hx, hy]
-      | tmul c m =>
-        rw [LinearMap.lTensor_tmul, LinearMap.mulLeft_apply, canonical_tmul, canonical_tmul,
-          LinearMap.lTensor_tmul, DistribSMul.toLinearMap_apply, TensorProduct.smul_tmul',
-          smul_eq_mul]
-  cocycle := by
-    apply TensorProduct.ext'
-    intro z b''
-    induction z using TensorProduct.induction_on with
-    | zero => simp
-    | add x y hx hy => simp only [add_tmul, map_add, hx, hy]
-    | tmul w b' =>
-      induction w using TensorProduct.induction_on with
-      | zero => simp
-      | add x y hx hy => simp only [add_tmul, map_add, hx, hy]
-      | tmul b m =>
-        simp [canonical_tmul]
-
 end S17DescCanon
 
 universe u v w

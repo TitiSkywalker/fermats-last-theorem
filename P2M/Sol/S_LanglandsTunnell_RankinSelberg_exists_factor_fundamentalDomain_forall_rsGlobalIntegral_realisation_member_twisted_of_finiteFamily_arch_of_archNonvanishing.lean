@@ -215,27 +215,8 @@ namespace Ws23Iso
 
 abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
 
-theorem glMap_apply {A B : Type*} [CommRing A] [CommRing B] {n : Type*} [Fintype n] [DecidableEq n]
-    (φ : A →+* B) (g : GL n A) (i j : n) :
-    ((Matrix.GeneralLinearGroup.map φ g : GL n B) : Matrix n n B) i j = φ ((g : Matrix n n A) i j) := rfl
-
-theorem map_iotaGL {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (g : GL (Fin 2) A) :
-    Matrix.GeneralLinearGroup.map φ (iotaGL g) = iotaGL (Matrix.GeneralLinearGroup.map φ g) := by
-  ext i j
-  rw [glMap_apply, coe_iotaGL, coe_iotaGL]
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
-
 theorem localAt_eq (p : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
     localAt ℚ p g = finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ g) := rfl
-
-theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
-    componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) = iotaGL (localAt ℚ v g) := by
-  have h : localAt ℚ v g =
-      Matrix.GeneralLinearGroup.map ((finAdeleEval (𝓞 ℚ) ℚ v).comp (adeleFin (𝓞 ℚ) ℚ)) g := by
-    ext i j
-    rfl
-  rw [h]
-  exact map_iotaGL _ g
 
 theorem coe_finFactor (g : G2) :
     (RSCarrier.finFactor g : G2) =
@@ -259,15 +240,8 @@ theorem localAt_finFactor (p : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
     localAt ℚ p (RSCarrier.finFactor g : G2) = localAt ℚ p g := by
   rw [localAt_eq, localAt_eq, glFin_finFactor]
 
-theorem localAt_archRealGLAt (p : HeightOneSpectrum (𝓞 ℚ)) (m : GL (Fin 2) ℝ) :
-    localAt ℚ p (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) m) = 1 := by
-  rw [localAt_eq, glFin_archRealGLAt, map_one]
-
 theorem ratArchGL2_mul (g h : G2) : ratArchGL2 (g * h) = ratArchGL2 g * ratArchGL2 h := by
   unfold LanglandsTunnell.ratArchGL2; rw [map_mul, map_mul, map_mul]
-
-theorem ratArchGL2_inv (g : G2) : ratArchGL2 g⁻¹ = (ratArchGL2 g)⁻¹ := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_inv, map_inv, map_inv]
 
 theorem ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ratArchGL2 g = 1 := by
   unfold LanglandsTunnell.ratArchGL2
@@ -298,9 +272,6 @@ theorem ratArchGL2_archRealGLAt (M : GL (Fin 2) ℝ) :
   show eR ((((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 w0) = _
   rw [iotaR_fst]
   exact (eR).apply_symm_apply _
-
-theorem ratArchGL2_finFactor (g : G2) : ratArchGL2 (RSCarrier.finFactor g : G2) = 1 :=
-  ratArchGL2_of_mem (RSCarrier.finFactor g).2
 
 theorem finFactor_coe (gf : finiteAdelicGL2Subgroup ℚ) : RSCarrier.finFactor (gf : G2) = gf := by
   refine Subtype.ext ?_
@@ -358,9 +329,6 @@ theorem detNorm_cpow_eq_archAbs_cpow_mul_finNorm_cpow (g : G2) (z : ℂ) :
           (Matrix.GeneralLinearGroup.det (RSCarrier.finFactor g : AdelicGL2 (𝓞 ℚ) ℚ)) : ℂ) ^ z) := by
   rw [detNorm_eq_archAbs_mul_finNorm, Complex.ofReal_mul,
     Complex.mul_cpow_ofReal_nonneg (abs_nonneg _) (NumberField.TateGlobal.ideleNorm_pos _).le]
-
-theorem detNorm_coe_fin (gf : finiteAdelicGL2Subgroup ℚ) :
-    detNorm (gf : G2) = TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det (gf : G2)) := rfl
 
 theorem detNorm_pos (g : G2) : 0 < detNorm g := NumberField.TateGlobal.ideleNorm_pos _
 
@@ -621,14 +589,6 @@ theorem rsLocalIntegral_comm (μ : Measure G) (H : Subgroup G) (μH : Measure H)
   funext g
   rw [mul_comm (W g) (F g)]
 
-theorem rsLocalIntegral_congr_mul (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ) (s : ℂ)
-    (W F W' F' : G → ℂ) (h : ∀ g, W g * F g = W' g * F' g) :
-    RSCarrier.rsLocalIntegral μ H μH δ s W F = RSCarrier.rsLocalIntegral μ H μH δ s W' F' := by
-  unfold RSCarrier.rsLocalIntegral
-  congr 1
-  funext g
-  rw [h g]
-
 theorem rsLocalIntegral_add_one (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ)
     (hδ : ∀ g, δ g ≠ 0) (s : ℂ) (W F : G → ℂ) :
     RSCarrier.rsLocalIntegral μ H μH δ (1 + s) W F =
@@ -662,12 +622,6 @@ namespace Ws23Iso
 section GL3
 
 variable {A : Type*} [CommRing A]
-
-theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transposeInv3 g) = g := by
-  refine Units.ext ?_
-  change ((((transposeInv3 g)⁻¹ : GL (Fin 3) A)) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
-  change (((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ)ᵀ = _
-  exact Matrix.transpose_transpose _
 
 theorem transposeInv3_mul' (g h : GL (Fin 3) A) : transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
   refine Units.ext ?_

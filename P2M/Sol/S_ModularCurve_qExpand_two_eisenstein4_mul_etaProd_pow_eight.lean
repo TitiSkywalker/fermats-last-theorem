@@ -129,10 +129,6 @@ theorem qParam_one_eq_sq (τ : ℂ) : 𝕢 1 τ = 𝕢 2 τ ^ 2 := by
 theorem qParam_one_two_mul (τ : ℂ) : 𝕢 1 (2 * τ) = 𝕢 2 τ ^ 4 := by
   rw [Function.Periodic.qParam, Function.Periodic.qParam, ← exp_nat_mul]; congr 1; push_cast; ring
 
-theorem pref_F1_a (τ : ℂ) : 𝕢 24 (τ / 2) ^ 16 * 𝕢 24 (2 * τ) ^ 8 = 𝕢 24 τ ^ 24 := by
-  simp only [Function.Periodic.qParam, ← exp_nat_mul, ← exp_add]; congr 1; push_cast; ring
-theorem pref_F1_b (τ : ℂ) : 𝕢 24 (τ / 2) ^ 8 * 𝕢 24 (2 * τ) ^ 16 = 𝕢 24 τ ^ 24 * 𝕢 2 τ := by
-  simp only [Function.Periodic.qParam, ← exp_nat_mul, ← exp_add]; congr 1; push_cast; ring
 theorem pref_F2_a (τ : ℂ) : 𝕢 24 (τ / 2) ^ 16 = 𝕢 24 τ ^ 8 := by
   simp only [Function.Periodic.qParam, ← exp_nat_mul]; congr 1; push_cast; ring
 theorem pref_F2_b (τ : ℂ) : 𝕢 24 (τ / 2) ^ 8 * 𝕢 24 (2 * τ) ^ 8 = 𝕢 24 τ ^ 8 * 𝕢 2 τ := by

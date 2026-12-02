@@ -43,11 +43,6 @@ def lt (x : G) : (G → ℂ) →ₗ[ℂ] (G → ℂ) where
 def RFin (K : Subgroup G) (f : G → ℂ) : Prop :=
   ∃ s : Finset (G → ℂ), ∀ k ∈ K, (fun x => f (x * k)) ∈ Submodule.span ℂ (s : Set (G → ℂ))
 
-theorem RFin.rt_mem {K : Subgroup G} {f : G → ℂ} {s : Finset (G → ℂ)}
-    (hs : ∀ k ∈ K, (fun x => f (x * k)) ∈ Submodule.span ℂ (s : Set (G → ℂ)))
-    {k : G} (hk : k ∈ K) : rt k f ∈ Submodule.span ℂ (s : Set (G → ℂ)) :=
-  hs k hk
-
 def prodSet {n : ℕ} (K : Fin n → Subgroup G) : Set G :=
   {x | ∃ k : Fin n → G, (∀ i, k i ∈ K i) ∧ x = (List.ofFn k).prod}
 

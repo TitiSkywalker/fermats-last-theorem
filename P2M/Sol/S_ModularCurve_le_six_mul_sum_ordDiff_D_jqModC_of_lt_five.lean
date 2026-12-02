@@ -275,13 +275,6 @@ theorem sum_ord_sub_eq_finrank (hdeg : ∀ w : Place K F, w.deg = 1) (c : K)
   rw [inertiaDeg_eq_one t w (hdeg w), Nat.cast_one, mul_one,
     ramificationIndex_eq_ord t htr w c ((hS w).mp hw)]
 
-include htr in
-
-theorem exists_finset_ord_sub_pos (c : K) :
-    ∃ S : Finset (Place K F), ∀ w, w ∈ S ↔ 0 < w.ord (t - algebraMap K F c) :=
-  ⟨(basePlace t htr c).fiberOver F, fun w => by
-    rw [Place.mem_fiberOver, restrict_eq_basePlace_iff t htr]⟩
-
 end Transcendental
 
 end Engine

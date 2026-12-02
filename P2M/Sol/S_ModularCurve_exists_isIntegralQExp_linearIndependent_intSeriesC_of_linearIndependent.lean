@@ -128,13 +128,6 @@ theorem ic_zsmul {W : Submodule ℂ MF} (z : ℤ) (v : latt W) (n : ℕ) : ic (z
   ic_eq_of_qCoeff_eq _ _ _ (by
     rw [Submodule.coe_smul, ← Int.cast_smul_eq_zsmul ℂ, qCoeff_smul, ic_spec, Int.cast_mul])
 
-theorem ic_sum {W : Submodule ℂ MF} {J : Type*} (s : Finset J) (g : J → latt W) (n : ℕ) :
-    ic (∑ j ∈ s, g j) n = ∑ j ∈ s, ic (g j) n := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ic_eq_of_qCoeff_eq _ _ _ (by rw [Finset.sum_empty, Submodule.coe_zero, qCoeff_zero, Finset.sum_empty, Int.cast_zero])
-  | insert j s hj ih => rw [Finset.sum_insert hj, Finset.sum_insert hj, ic_add, ih]
-
 noncomputable def icL (W : Submodule ℂ MF) : latt W →ₗ[ℤ] (ℕ → ℤ) where
   toFun v n := ic v n
   map_add' v w := funext fun n => ic_add v w n
@@ -340,20 +333,11 @@ theorem isIntegralQExp_mk_ic {W : Submodule ℂ MF} (v : latt W) :
   intro n
   rw [PowerSeries.coeff_mk, ic_spec]
 
-theorem intSeriesC_mk_ic (κ : Type) [Field κ] {W : Submodule ℂ MF} (v : latt W) :
-    ModularCurve.intSeriesC κ (PowerSeries.mk (ic v)) = HahnSeries.ofPowerSeries ℤ κ (red κ v) := by
-  have h : (PowerSeries.mk (ic v)).map (Int.castRingHom κ) = red κ v := by
-    ext n
-    rw [PowerSeries.coeff_map, PowerSeries.coeff_mk, coeff_red, eq_intCast]
-  rw [ModularCurve.intSeriesC, h]
-
 noncomputable def ofPsL (κ : Type) [Field κ] : PowerSeries κ →ₗ[κ] LaurentSeries κ where
   toFun := HahnSeries.ofPowerSeries ℤ κ
   map_add' := map_add _
   map_smul' r φ := by
     rw [RingHom.id_apply, PowerSeries.smul_eq_C_mul, map_mul, HahnSeries.ofPowerSeries_C, HahnSeries.C_mul_eq_smul]
-
-theorem ofPsL_apply (κ : Type) [Field κ] (φ : PowerSeries κ) : ofPsL κ φ = HahnSeries.ofPowerSeries ℤ κ φ := rfl
 
 theorem main (κ : Type) [Field κ] {d : ℕ}
     (g : Fin d → MF) (pg : Fin d → PowerSeries ℤ)

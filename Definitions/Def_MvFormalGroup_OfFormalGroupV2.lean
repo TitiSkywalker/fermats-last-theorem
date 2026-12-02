@@ -152,15 +152,6 @@ def ofFormalGroup (F : FormalGroup R) : MvFormalGroup 1 R where
     rw [eL, eR, ← rename_subst e3 hL, ← rename_subst e3 hR]
     exact congrArg (rename e3) F.assoc
 
-theorem coeff_ofFormalGroup (F : FormalGroup R) (a b : ℕ) (i : Fin 1) :
-    coeff (Finsupp.single (Sum.inl 0) a + Finsupp.single (Sum.inr 0) b)
-        ((ofFormalGroup F).toPowerSeries i)
-      = coeff (Finsupp.single 0 a + Finsupp.single 1 b) F.toPowerSeries := by
-  rw [show Finsupp.single (Sum.inl (0 : Fin 1)) a + Finsupp.single (Sum.inr (0 : Fin 1)) b
-      = Finsupp.embDomain e2 (Finsupp.single 0 a + Finsupp.single 1 b) by
-    rw [Finsupp.embDomain_add, Finsupp.embDomain_single, Finsupp.embDomain_single]; rfl]
-  exact coeff_embDomain_rename e2 F.toPowerSeries _
-
 instance instIsCommOfFormalGroup (F : FormalGroup R) [F.IsComm] : (ofFormalGroup F).IsComm where
   comm := by
     intro i
@@ -244,10 +235,6 @@ theorem ofFormalGroup_eq_map_of_isBaseChange {S : Type*} [CommRing S] (F : Forma
   show rename e2 G.toPowerSeries = MvPowerSeries.map f (rename e2 F.toPowerSeries)
   unfold FormalGroup.IsBaseChange at h
   rw [h, rename_map]
-
-theorem ofFormalGroup_map {S : Type*} [CommRing S] (F : FormalGroup R) (f : R →+* S) :
-    ofFormalGroup (F.map f) = (ofFormalGroup F).map f :=
-  ofFormalGroup_eq_map_of_isBaseChange F f (F.map f) rfl
 
 omit [CommRing R] in
 

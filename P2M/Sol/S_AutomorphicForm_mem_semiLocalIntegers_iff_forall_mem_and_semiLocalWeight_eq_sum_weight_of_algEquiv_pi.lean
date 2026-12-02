@@ -38,19 +38,6 @@ theorem exists_apply_single_one_eq_one : ∃ w, χ (Pi.single w 1) = 1 := by
   simp only [h0, Finset.sum_const_zero] at h1
   exact zero_ne_one h1
 
-theorem apply_single_one_eq_zero_of_ne {w₀ w : W} (h0 : χ (Pi.single w₀ 1) = 1) (hw : w ≠ w₀) :
-    χ (Pi.single w 1) = 0 := by
-  have hprod : (Pi.single w (1 : B w) : Π u, B u) * Pi.single w₀ 1 = 0 := by
-    funext u
-    rw [Pi.mul_apply, Pi.zero_apply]
-    by_cases hu : u = w
-    · subst hu
-      rw [Pi.single_eq_of_ne hw, mul_zero]
-    · rw [Pi.single_eq_of_ne hu, zero_mul]
-  have h := congrArg χ hprod
-  rw [map_mul, h0, mul_one, map_zero] at h
-  exact h
-
 theorem apply_eq_apply_single {w₀ : W} (h0 : χ (Pi.single w₀ 1) = 1) (x : Π w, B w) :
     χ x = χ (Pi.single w₀ (x w₀)) := by
   have hx : (Pi.single w₀ (x w₀) : Π w, B w) = x * Pi.single w₀ 1 := by
@@ -175,15 +162,6 @@ theorem algebraMap_bijective (i : ι) :
   refine ⟨(algebraMap (v.adicCompletion K) ((place K L v ι e i).1.adicCompletion L)).injective, fun y => ?_⟩
   refine ⟨hom K L v ι e i y, hom_injective K L v ι e i ?_⟩
   rw [hom_algebraMap]
-
-theorem hom_eq_iff (i : ι) (y : (place K L v ι e i).1.adicCompletion L) (z : v.adicCompletion K) :
-    hom K L v ι e i y = z ↔ y = algebraMap (v.adicCompletion K) ((place K L v ι e i).1.adicCompletion L) z := by
-  constructor
-  · rintro rfl
-    apply hom_injective K L v ι e i
-    rw [hom_algebraMap]
-  · rintro rfl
-    exact hom_algebraMap K L v ι e i z
 
 theorem place_surjective : Function.Surjective (place K L v ι e) := by
   classical

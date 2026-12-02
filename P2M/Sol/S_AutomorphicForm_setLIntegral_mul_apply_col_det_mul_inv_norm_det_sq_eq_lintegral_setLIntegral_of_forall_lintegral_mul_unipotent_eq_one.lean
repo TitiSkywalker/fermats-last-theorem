@@ -53,9 +53,6 @@ lemma of_symm_mul_un_mul_un (Y : Fin 2 → Fin 2 → A) (x y : A) :
       Matrix.of.symm (Matrix.of Y * un (y + x)) := by
   rw [Equiv.apply_symm_apply, Matrix.mul_assoc, un_mul_un]
 
-lemma eq_mk (X : Fin 2 → Fin 2 → A) : X = mk (X 0 0) (X 1 0) (X 0 1) (X 1 1) := by
-  funext i j; fin_cases i <;> fin_cases j <;> rfl
-
 lemma continuous_algNorm : Continuous (Algebra.norm ℝ : A → ℝ) := by
   have h1 : Continuous fun a : A => (ContinuousLinearMap.mul ℝ A a).det :=
     ContinuousLinearMap.continuous_det.comp (ContinuousLinearMap.mul ℝ A).continuous

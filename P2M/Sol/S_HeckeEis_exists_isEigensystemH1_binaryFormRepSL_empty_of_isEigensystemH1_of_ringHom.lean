@@ -304,17 +304,6 @@ theorem exists_isCoeffMap {R R' : Type} [CommRing R] [CommRing R'] (φ : R →+*
 
 variable {N n}
 
-theorem IsCoeffMap.apply_mk_eq {R R' : Type} [CommRing R] [CommRing R'] {φ : R →+* R'}
-    {Φ : H1 R N n →+ H1 R' N n} (hΦ : IsCoeffMap N n φ Φ) (z : ↥(coeffCocycles (ρSym R N n)))
-    (w : ↥(coeffCocycles (ρSym R' N n)))
-    (hw : ∀ g : Gamma0 N, ((w : Gamma0 N → ↥(BinaryForm R' n)) g : MvPolynomial (Fin 2) R') =
-      MvPolynomial.map φ (((z : Gamma0 N → ↥(BinaryForm R n)) g : MvPolynomial (Fin 2) R))) :
-    Φ (coeffH1Mk _ z) = coeffH1Mk _ w := by
-  obtain ⟨w', hw', hΦz⟩ := hΦ.mk_spec z
-  rw [hΦz]
-  congr 1
-  exact Subtype.ext (funext fun g => Subtype.ext ((hw' g).trans (hw g).symm))
-
 theorem mem_span_range [NeZero N] [Algebra (ZMod p) κ] {Φ : H1 (ZMod p) N n →+ H1 κ N n}
     (hΦ : IsCoeffMap N n (algebraMap (ZMod p) κ) Φ) (x : H1 κ N n) :
     x ∈ Submodule.span κ (Set.range Φ) := by

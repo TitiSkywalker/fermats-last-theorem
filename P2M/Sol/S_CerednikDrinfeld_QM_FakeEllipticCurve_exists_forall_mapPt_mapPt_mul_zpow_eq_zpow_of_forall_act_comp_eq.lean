@@ -246,11 +246,6 @@ theorem hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R₀)) (β : Sc
     NeronModelInfra.schemeHomOverComp (L.one t) β = L.one t :=
   (evPt t β hβ).map_one
 
-theorem hom_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R₀)) (β : SchemeHomOver f f) (hβ : IsHom L β)
-    (x : SchemeHomOver t f) :
-    NeronModelInfra.schemeHomOverComp (L.inv t x) β = L.inv t (NeronModelInfra.schemeHomOverComp x β) :=
-  (evPt t β hβ).map_inv x
-
 omit [Fact L.IsCommutative] in
 theorem isHom_id : IsHom L (schemeHomOverId f) := fun t x y => by
   simp only [schemeHomOverComp_id_right]
@@ -474,8 +469,6 @@ theorem ιV_injective {ℓ : ℕ} : Function.Injective (ιV (L := L) (ℓ := ℓ
 
 @[scoped simp] theorem ιV_add {ℓ : ℕ} (v w : V L ℓ) : ιV (v + w) = ιV v * ιV w := rfl
 @[scoped simp] theorem ιV_zero {ℓ : ℕ} : ιV (0 : V L ℓ) = 1 := rfl
-theorem ιV_mem {ℓ : ℕ} (v : V L ℓ) : ιV v ∈ tors L ℓ := (Additive.toMul v).2
-
 def mkV {ℓ : ℕ} (x : Pts L (𝟙 (Spec (CommRingCat.of K)))) (hx : x ∈ tors L ℓ) : V L ℓ := Additive.ofMul ⟨x, hx⟩
 
 @[scoped simp] theorem ιV_mkV {ℓ : ℕ} (x : Pts L (𝟙 (Spec (CommRingCat.of K)))) (hx : x ∈ tors L ℓ) :

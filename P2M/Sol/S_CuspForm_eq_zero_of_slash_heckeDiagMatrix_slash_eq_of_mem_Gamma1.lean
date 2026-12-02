@@ -105,11 +105,6 @@ theorem mul_lowerV_apply_zero_zero (M : ℕ) (r : SL(2, ℤ)) :
   rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
   simp [lowerV]
 
-theorem mul_lowerV_apply_zero_one (M : ℕ) (r : SL(2, ℤ)) :
-    (r * lowerV M) 0 1 = r 0 1 := by
-  rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
-  simp [lowerV]
-
 theorem exists_T_zpow_dvd [Fact p.Prime] (r : SL(2, ℤ)) (ha : ¬ (p : ℤ) ∣ r 0 0) :
     ∃ t : ℤ, (p : ℤ) ∣ (r * ModularGroup.T ^ t) 0 1 := by
   have ha' : ((r 0 0 : ℤ) : ZMod p) ≠ 0 := by

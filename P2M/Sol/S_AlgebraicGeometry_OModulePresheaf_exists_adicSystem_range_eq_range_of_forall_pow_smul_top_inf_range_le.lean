@@ -85,38 +85,18 @@ noncomputable def trunc (k : ℕ) : OModulePresheaf q where
   res_comp {U U' U''} hle hle' := LinearMap.ext fun z => z.inductionOn' fun x =>
     congrArg Submodule.Quotient.mk (LinearMap.congr_fun (E.res_comp hle hle') x)
 
-theorem trunc_obj (k : ℕ) (U : P.Opens) : (trunc I E k).obj U = (E.obj U ⧸ T I E k U) := rfl
-
-theorem trunc_res_mk (k : ℕ) {U U' : P.Opens} (hle : U ≤ U') (x : E.obj U') :
-    (trunc I E k).res hle (Submodule.Quotient.mk x) = Submodule.Quotient.mk (E.res hle x) := rfl
-
-theorem trunc_smul_mk (k : ℕ) (U : P.Opens) (a : Γ(P, U)) (x : E.obj U) :
-    (a • (show (trunc I E k).obj U from Submodule.Quotient.mk x))
-      = (show (trunc I E k).obj U from Submodule.Quotient.mk (a • x)) := rfl
-
 noncomputable def truncπ (k : ℕ) : AffHom E (trunc I E k) where
   app U := (T I E k U.1).mkQ
   app_smul _ _ _ := rfl
   naturality _ := rfl
 
-theorem truncπ_app (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncπ I E k).app U x = (show (trunc I E k).obj U.1 from Submodule.Quotient.mk x) := rfl
-
 theorem truncπ_surjective (k : ℕ) (U : P.affineOpens) : Function.Surjective ((truncπ I E k).app U) :=
   Submodule.mkQ_surjective _
-
-theorem ker_truncπ (k : ℕ) (U : P.affineOpens) :
-    LinearMap.ker ((truncπ I E k).app U) = I ^ (k + 1) • (⊤ : Submodule A (E.obj U.1)) :=
-  Submodule.ker_mkQ _
 
 noncomputable def truncτ (k : ℕ) : AffHom (trunc I E (k + 1)) (trunc I E k) where
   app U := Submodule.mapQ (T I E (k + 1) U.1) (T I E k U.1) LinearMap.id (T_anti I E k U.1)
   app_smul _ _ z := z.inductionOn' fun _ => rfl
   naturality _ := LinearMap.ext fun z => z.inductionOn' fun _ => rfl
-
-theorem truncτ_app_mk (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncτ I E k).app U (Submodule.Quotient.mk x) = (show (trunc I E k).obj U.1 from Submodule.Quotient.mk x) :=
-  rfl
 
 theorem truncτ_surjective (k : ℕ) (U : P.affineOpens) : Function.Surjective ((truncτ I E k).app U) := by
   intro z
@@ -322,11 +302,6 @@ def Kmod (k : ℕ) (U : P.Opens) : Submodule A (∀ n, (S.Q n k).obj U) where
     rw [Set.mem_setOf_eq] at hx
     rw [Pi.smul_apply, Pi.smul_apply, map_smul, map_smul, map_smul, hx n W hW]
 
-theorem mem_Kmod {k : ℕ} {U : P.Opens} {x : ∀ n, (S.Q n k).obj U} :
-    x ∈ S.Kmod k U ↔ ∀ (n : ℕ) (W : P.affineOpens) (hW : W.1 ≤ U),
-      (S.t n k).app W ((S.Q (n + 1) k).res hW (x (n + 1))) = (S.Q n k).res hW (x n) :=
-  Iff.rfl
-
 theorem Kmod_smul_mem (k : ℕ) (U : P.Opens) (a : Γ(P, U)) {x : ∀ n, (S.Q n k).obj U}
     (hx : x ∈ S.Kmod k U) : a • x ∈ S.Kmod k U := by
   intro n W hW
@@ -353,9 +328,6 @@ noncomputable def piRes (k : ℕ) {U U' : P.Opens} (hle : U ≤ U') :
     (∀ n, (S.Q n k).obj U') →ₗ[A] (∀ n, (S.Q n k).obj U) :=
   LinearMap.pi fun n => (S.Q n k).res hle ∘ₗ LinearMap.proj n
 
-theorem piRes_apply (k : ℕ) {U U' : P.Opens} (hle : U ≤ U') (x : ∀ n, (S.Q n k).obj U') (n : ℕ) :
-    S.piRes k hle x n = (S.Q n k).res hle (x n) := rfl
-
 @[reducible] noncomputable def kModuleSections (k : ℕ) (U : P.Opens) : Module Γ(P, U) ↥(S.Kmod k U) :=
   letI : SMul Γ(P, U) ↥(S.Kmod k U) := ⟨fun a x => ⟨a • x.1, S.Kmod_smul_mem k U a x.2⟩⟩
   Function.Injective.module Γ(P, U) ⟨⟨Subtype.val, rfl⟩, fun _ _ => rfl⟩ Subtype.val_injective (fun _ _ => rfl)
@@ -376,8 +348,6 @@ noncomputable def K (k : ℕ) : OModulePresheaf q where
   res_comp {U U' U''} hle hle' := LinearMap.ext fun x => Subtype.ext (funext fun n =>
     LinearMap.congr_fun ((S.Q n k).res_comp hle hle') (x.1 n))
 
-theorem K_obj (k : ℕ) (U : P.Opens) : (S.K k).obj U = ↥(S.Kmod k U) := rfl
-
 theorem K_res_val (k : ℕ) {U U' : P.Opens} (hle : U ≤ U') (x : (S.K k).obj U') (n : ℕ) :
     ((S.K k).res hle x).1 n = (S.Q n k).res hle (x.1 n) := rfl
 
@@ -397,9 +367,6 @@ noncomputable def seqMod (k : ℕ) (U : P.affineOpens) (n : ℕ) (x : ∀ m, (S.
   fun m => @Nat.rec (fun m => (S.Q m k).obj U.1) (x 0)
     (fun m prev => if m + 1 ≤ n then x (m + 1) else
       if h : m = n then (by subst h; exact y) else Classical.choose (S.t_surjective m k U prev)) m
-
-theorem seqMod_zero (k : ℕ) (U : P.affineOpens) (n : ℕ) (x : ∀ m, (S.Q m k).obj U.1)
-    (y : (S.Q (n + 1) k).obj U.1) : S.seqMod k U n x y 0 = x 0 := rfl
 
 theorem seqMod_succ (k : ℕ) (U : P.affineOpens) (n : ℕ) (x : ∀ m, (S.Q m k).obj U.1)
     (y : (S.Q (n + 1) k).obj U.1) (m : ℕ) :

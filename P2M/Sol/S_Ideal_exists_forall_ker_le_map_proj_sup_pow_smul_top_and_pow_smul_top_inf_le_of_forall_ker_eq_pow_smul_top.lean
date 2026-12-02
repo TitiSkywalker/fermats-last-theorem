@@ -35,13 +35,6 @@ theorem pow_succ_smul_top_eq_bot (n : ℕ) : J ^ (n + 1) • (⊤ : Submodule B 
   rintro x ⟨y, hy, rfl⟩
   exact hy
 
-include hφs hφk in
-theorem pow_smul_top_eq_bot_of_lt {i n : ℕ} (h : n < i) : J ^ i • (⊤ : Submodule B (F n)) = ⊥ := by
-  apply le_bot_iff.mp
-  calc J ^ i • (⊤ : Submodule B (F n)) ≤ J ^ (n + 1) • ⊤ :=
-        Submodule.smul_mono_left (Ideal.pow_le_pow_right (by omega))
-    _ = ⊥ := pow_succ_smul_top_eq_bot J φ hφs hφk n
-
 include hφk in
 
 theorem ker_mapQ_le (N : ∀ n, Submodule B (F n)) (hN : ∀ n, (N (n + 1)).map (φ n) = N n) (n : ℕ) :
@@ -103,7 +96,6 @@ def E : ℕ → ∀ n : ℕ, Submodule B (F n)
   | 0 => fun n => LinearMap.ker (u n)
   | j + 1 => fun n => (E j (n + 1)).map (φ n)
 
-theorem E_zero (n : ℕ) : E φ u 0 n = LinearMap.ker (u n) := rfl
 theorem E_succ (j n : ℕ) : E φ u (j + 1) n = (E φ u j (n + 1)).map (φ n) := rfl
 
 variable (hu : ∀ n, π n ∘ₗ u (n + 1) = u n ∘ₗ φ n)
@@ -211,18 +203,6 @@ theorem map_proj_K_eq (n : ℕ) : (K.map (LinearMap.proj (n + 1))).map (φ n) = 
     exact ⟨x, hx, (((hK x).mp hx).1 n).symm⟩
   · rintro _ ⟨x, hx, rfl⟩
     exact ⟨x (n + 1), ⟨x, hx, rfl⟩, ((hK x).mp hx).1 n⟩
-
-include hK in
-theorem map_proj_K_le_E : ∀ j n : ℕ, K.map (LinearMap.proj n) ≤ E φ u j n := by
-  intro j
-  induction j with
-  | zero =>
-    rintro n _ ⟨x, hx, rfl⟩
-    exact ((hK x).mp hx).2 n
-  | succ j ih =>
-    rintro n _ ⟨x, hx, rfl⟩
-    rw [E_succ]
-    exact ⟨x (n + 1), ih (n + 1) ⟨x, hx, rfl⟩, ((hK x).mp hx).1 n⟩
 
 def drop : (n : ℕ) → F n → (∀ m, F m)
   | 0 => fun y => Function.update 0 0 y

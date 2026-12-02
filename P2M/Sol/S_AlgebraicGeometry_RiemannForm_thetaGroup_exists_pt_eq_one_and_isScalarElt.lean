@@ -97,20 +97,7 @@ theorem isConstScalar_homothety (M : A.Modules) (c : k) : IsConstScalar f (homot
 theorem isConstScalar_congr {M : A.Modules} {σ τ : M ⟶ M} {c : k} (h : σ = τ) (hσ : IsConstScalar f σ c) :
     IsConstScalar f τ c := h ▸ hσ
 
-theorem eq_id_of_isConstScalar_one {M : A.Modules} {σ : M ⟶ M} (hσ : IsConstScalar f σ 1) : σ = 𝟙 M := by
-  apply Scheme.Modules.hom_ext
-  intro U
-  ext s
-  have h := hσ U s
-  rw [map_one, map_one, map_one, one_smul] at h
-  exact h
-
 variable (L : RelativeGroupLaw k f) (hc : L.IsCommutative)
-
-theorem fib_mapId_inv_app (M : A.Modules) :
-    (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).inv.toNatTrans.app M = (Scheme.Modules.pullbackId A).inv.app M := by
-  simp [Scheme.Modules.fibration, Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
-    LocallyDiscrete.mkPseudofunctor]
 
 def scalarFiber (M : A.Modules) (c : k) (hc0 : c ≠ 0) :
     M ≅ (Scheme.Modules.pullback (translation f L (RelativeGroupLaw.AlgPoints.toPoint (0 : L.AlgPoints hc k)))).obj M :=
@@ -126,36 +113,6 @@ theorem exists_isScalarElt (M : A.Modules) (c : k) (hc0 : c ≠ 0) :
     Iso.trans_hom, Iso.symm_hom, Iso.app_inv, Category.assoc]
   erw [Iso.inv_hom_id_app_assoc, Iso.inv_hom_id_app]
   erw [Category.comp_id]
-
-theorem hom_eq_id (M : A.Modules) (u : modulePair (A := A) M ⟶ modulePair (A := A) M) (hB : u.base = 𝟙 A)
-    (hfib : u.fiber = (Scheme.Modules.pullbackId A).inv.app M ≫ (Scheme.Modules.pullbackCongr hB).inv.app M) :
-    u = 𝟙 _ := by
-  obtain ⟨B, φ⟩ := u
-  change B = 𝟙 A at hB
-  subst hB
-  change φ = _ at hfib
-  refine Pseudofunctor.CoGrothendieck.Hom.ext _ _ (by rfl) ?_
-  simp only [eqToHom_refl, Category.comp_id, Pseudofunctor.CoGrothendieck.categoryStruct_id_fiber, modulePair_base,
-    modulePair_fiber, fib_mapId_inv_app]
-  rw [hfib]
-  simp only [Scheme.Modules.pullbackCongr, eqToIso_refl, Iso.refl_inv, NatTrans.id_app]
-  erw [Category.comp_id]
-
-theorem eq_one_of_isScalarElt_one (M : A.Modules) (g : thetaGroup f L hc M)
-    (hg : thetaGroup.IsScalarElt f L hc M g 1) : g = 1 := by
-  obtain ⟨hpt, hσ⟩ := hg
-  have hB := thetaGroup.base_eq_id_of_pt_eq_one f L hc M g hpt
-  have hread : thetaGroup.unitReading M hB = 𝟙 M := eq_id_of_isConstScalar_one f hσ
-  have hfib : g.1.1.hom.fiber =
-      (Scheme.Modules.pullbackId A).inv.app M ≫ (Scheme.Modules.pullbackCongr hB).inv.app M := by
-    have h2 : thetaGroup.unitReading M hB ≫ (Scheme.Modules.pullbackId A).inv.app M ≫
-        (Scheme.Modules.pullbackCongr hB).inv.app M = g.1.1.hom.fiber := by
-      simp only [thetaGroup.unitReading, Category.assoc, Iso.hom_inv_id_app_assoc, Iso.hom_inv_id_app]
-      erw [Category.comp_id]
-    rw [← h2, hread, Category.id_comp]
-  have h1 : g.1.1 = Iso.refl _ := Iso.ext (hom_eq_id M g.1.1.hom hB hfib)
-  apply Subtype.ext
-  exact Prod.ext h1 hpt
 
 end const
 end ScalSec

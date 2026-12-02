@@ -54,14 +54,6 @@ theorem finite_kerAlgebra_map {B C : Type u} [CommRing B] [CommRing C] (φ : Ser
     Module.Finite.of_surjective ΨB.toLinearMap hΨsurj
   exact Module.Finite.of_restrictScalars_finite B C (FormalODModule.KerAlgebra (φ.map g))
 
-theorem coeff_subst_mem {B : Type u} [CommRing B] (φ : Series B) (hφ : MvPowerSeries.HasSubst φ)
-    (I : Ideal B) (d : MvPowerSeries (Fin 2) B) (hd : ∀ e, MvPowerSeries.coeff e d ∈ I) (e : Fin 2 →₀ ℕ) :
-    MvPowerSeries.coeff e (MvPowerSeries.subst φ d) ∈ I := by
-  rw [MvPowerSeries.coeff_subst hφ]
-  refine finsum_induction (fun x => x ∈ I) I.zero_mem (fun a b ha hb => I.add_mem ha hb) fun i => ?_
-  rw [smul_eq_mul]
-  exact I.mul_mem_right _ (hd i)
-
 theorem eq_zero_of_subst_eq_zero_local {L : Type u} [CommRing L] [IsNoetherianRing L] [IsLocalRing L]
     (φ : Series L) (hφ0 : ∀ i, MvPowerSeries.constantCoeff (φ i) = 0)
     (hinj : ∀ f' : MvPowerSeries (Fin 2) (IsLocalRing.ResidueField L),

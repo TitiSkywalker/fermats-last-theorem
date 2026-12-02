@@ -146,9 +146,6 @@ theorem continuous_toAdelicUnipotent : Continuous (toAdelicUnipotent K) :=
 def sheet (za : Kˣ × Kˣ) (n : adelicUnipotent K) : rationalTorusUnipotent K :=
   ⟨torus K za * (n : AdelicGL2 (𝓞 K) K), Subgroup.mul_mem_sup (Subgroup.mul_mem_sup ⟨za.1, rfl⟩ ⟨za.2, rfl⟩) n.2⟩
 
-theorem sheet_coe (za : Kˣ × Kˣ) (n : adelicUnipotent K) :
-    ((sheet K za n : rationalTorusUnipotent K) : AdelicGL2 (𝓞 K) K) = torus K za * (n : AdelicGL2 (𝓞 K) K) := rfl
-
 theorem continuous_sheet (za : Kˣ × Kˣ) : Continuous (sheet K za) :=
   (continuous_const.mul continuous_subtype_val).subtype_mk _
 
@@ -171,9 +168,6 @@ theorem continuous_scaleN (c : AdeleRing (𝓞 K) K) : Continuous (scaleN K c) :
   (continuous_toAdelicUnipotent K).comp (continuous_const.mul
     ((((Units.continuous_val (M := Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))).matrix_elem 0 1).comp
       continuous_subtype_val)))
-
-theorem coe_toAdelicUnipotent (y : AdeleRing (𝓞 K) K) :
-    ((toAdelicUnipotent K y : adelicUnipotent K) : AdelicGL2 (𝓞 K) K) = unipotentGL2 y := rfl
 
 theorem exists_eq_toAdelicUnipotent (n : adelicUnipotent K) : ∃ y : AdeleRing (𝓞 K) K, n = toAdelicUnipotent K y := by
   obtain ⟨y, hy⟩ := MonoidHom.mem_range.mp n.2

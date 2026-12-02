@@ -75,9 +75,6 @@ scoped instance countable_gl2 : Countable (Matrix.GeneralLinearGroup (Fin 2) F) 
 
 attribute [local instance] ratAction
 
-theorem rat_smul_def (γ : Matrix.GeneralLinearGroup (Fin 2) F) (g : AdelicGL2 (𝓞 F) F) :
-    γ • g = globalPoints (𝓞 F) F γ * g := rfl
-
 theorem measurableSMul_rat : @MeasurableSMul (Matrix.GeneralLinearGroup (Fin 2) F) (AdelicGL2 (𝓞 F) F) _ (mGL F) _ := by
   letI := mGL F
   exact
@@ -176,16 +173,6 @@ theorem isFundamentalDomain_map_of {Q : Subgroup (Matrix.GeneralLinearGroup (Fin
       ((Subgroup.equivMapOfInjective Q _ hinj).symm γ)
     rw [MulEquiv.apply_symm_apply] at h1
     exact h1.symm
-
-theorem isFundamentalDomain_restrict {G X : Type*} [Group G] [MulAction G X] [MeasurableSpace X]
-    {s : Set X} {μ : Measure X} (h : IsFundamentalDomain G s μ) (t : Set X) :
-    IsFundamentalDomain G s (μ.restrict t) :=
-  ⟨h.nullMeasurableSet.mono_ac (Measure.absolutelyContinuous_of_le Measure.restrict_le_self),
-    ae_restrict_of_ae h.ae_covers,
-    fun a b hab => by
-      have h0 := h.aedisjoint hab
-      unfold AEDisjoint at h0 ⊢
-      exact le_antisymm ((Measure.le_iff'.mp Measure.restrict_le_self _).trans h0.le) bot_le⟩
 
 private scoped instance _root_.RS11C9A.countable_range : Countable (globalPoints (𝓞 F) F).range := by
   have h : Countable (Set.range (globalPoints (𝓞 F) F)) := (Set.countable_range _).to_subtype
@@ -332,18 +319,6 @@ theorem globalPoints_bruhat (ξ : F) :
 theorem enorm_coe_real_of_nonneg {r : ℝ} (hr : 0 ≤ r) : ‖(r : ℂ)‖ₑ = ENNReal.ofReal r := by
   rw [enorm_eq_nnnorm, Complex.nnnorm_real, ← enorm_eq_nnnorm, Real.enorm_eq_ofReal hr]
 
-theorem mul_le_sq_add_sq (a b : ℝ≥0∞) : a * b ≤ a ^ 2 + b ^ 2 := by
-  rcases le_total a b with h | h
-  · calc a * b ≤ b * b := mul_le_mul_left h b
-      _ = b ^ 2 := (sq b).symm
-      _ ≤ a ^ 2 + b ^ 2 := le_add_self
-  · calc a * b ≤ a * a := mul_le_mul_right h a
-      _ = a ^ 2 := (sq a).symm
-      _ ≤ a ^ 2 + b ^ 2 := le_self_add
-
-theorem ofReal_sq_norm (z : ℂ) : ENNReal.ofReal (‖z‖ ^ 2) = ‖z‖ₑ ^ 2 := by
-  rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm]
-
 private theorem _root_.RS11C9A.indicator_comp_globalPoints_mul {β : Type*} [Zero β] {d₁ d₂ : ℝ} (γ : Matrix.GeneralLinearGroup (Fin 2) F)
     (f : AdelicGL2 (𝓞 F) F → β) (g : AdelicGL2 (𝓞 F) F) :
     (slab F d₁ d₂).indicator f (globalPoints (𝓞 F) F γ * g) =
@@ -381,106 +356,10 @@ p2m_open "AutomorphicForm"
 
 namespace TorusUnfoldC9C
 
-set_option linter.deprecated false in
-theorem measurable_tsum_complex {α ι : Type*} [MeasurableSpace α] [Countable ι] {f : ι → α → ℂ}
-    (hf : ∀ i, Measurable (f i)) : Measurable fun x => ∑' i, f i x := by
-  classical
-  obtain ⟨e, he⟩ := Countable.exists_injective_nat ι
-  let A : ℕ → Finset ι := fun n => (Finset.range n).preimage e (he.injOn)
-  have hAmono : Monotone A := by
-    intro m n hmn i hi
-    simp only [A, Finset.mem_preimage, Finset.mem_range] at hi ⊢
-    exact lt_of_lt_of_le hi hmn
-  have hAex : ∀ i, ∃ n, i ∈ A n := fun i => ⟨e i + 1, by simp [A]⟩
-  have hA : Tendsto A atTop atTop := tendsto_atTop_finset_of_monotone hAmono hAex
-  let M : Set α := {x | Summable fun i => f i x}
-  have key : ∀ x, (Summable fun i => f i x) ↔ (∑' i, (‖f i x‖₊ : ℝ≥0∞)) ≠ ⊤ := fun x => by
-    rw [ENNReal.tsum_coe_ne_top_iff_summable, ← NNReal.summable_coe]
-    simp only [coe_nnnorm]
-    exact summable_norm_iff.symm
-  have hM : MeasurableSet M := by
-    have hmeas : Measurable fun x => ∑' i, (‖f i x‖₊ : ℝ≥0∞) :=
-      Measurable.ennreal_tsum fun i => (hf i).nnnorm.coe_nnreal_ennreal
-    have : M = (fun x => ∑' i, (‖f i x‖₊ : ℝ≥0∞)) ⁻¹' {⊤}ᶜ := by
-      ext x
-      simp only [M, Set.mem_setOf_eq, Set.mem_preimage, Set.mem_compl_iff, Set.mem_singleton_iff]
-      exact key x
-    rw [this]
-    exact hmeas (measurableSet_singleton ⊤).compl
-  let t : ℕ → α → ℂ := fun n => M.indicator fun x => ∑ i ∈ A n, f i x
-  have ht : ∀ n, Measurable (t n) := fun n => (Finset.measurable_sum _ fun i _ => hf i).indicator hM
-  have hlim : ∀ x, Tendsto (fun n => t n x) atTop (𝓝 (∑' i, f i x)) := by
-    intro x
-    by_cases hx : x ∈ M
-    · have h1 : (fun n => t n x) = (fun s : Finset ι => ∑ i ∈ s, f i x) ∘ A := by
-        funext n; simp only [t, Set.indicator_of_mem hx, Function.comp_apply]
-      rw [h1]
-      exact (Summable.hasSum hx).comp hA
-    · have h1 : (fun n => t n x) = fun _ => 0 := by
-        funext n; simp only [t, Set.indicator_of_notMem hx]
-      rw [h1, tsum_eq_zero_of_not_summable hx]
-      exact tendsto_const_nhds
-  exact measurable_of_tendsto_metrizable ht (tendsto_pi_nhds.mpr hlim)
-
-theorem enorm_tsum_le {ι : Type*} (f : ι → ℂ) : ‖∑' i, f i‖ₑ ≤ ∑' i, ‖f i‖ₑ := by
-  by_cases h : Summable f
-  · have hn : Summable fun i => ‖f i‖₊ := by
-      rw [← NNReal.summable_coe]; simp only [coe_nnnorm]; exact summable_norm_iff.mpr h
-    calc ‖∑' i, f i‖ₑ = ((‖∑' i, f i‖₊ : ℝ≥0) : ℝ≥0∞) := rfl
-      _ ≤ ((∑' i, ‖f i‖₊ : ℝ≥0) : ℝ≥0∞) := ENNReal.coe_le_coe.mpr (nnnorm_tsum_le hn)
-      _ = ∑' i, ‖f i‖ₑ := by rw [ENNReal.coe_tsum hn]; rfl
-  · rw [tsum_eq_zero_of_not_summable h, enorm_zero]
-    exact bot_le
-
 variable (F : Type) [Field F] [NumberField F]
-
-def ratCentralHom : Fˣ →* AdelicGL2 (𝓞 F) F :=
-  (globalPoints (𝓞 F) F).comp (Units.map (Matrix.scalar (Fin 2) : F →+* Matrix (Fin 2) (Fin 2) F).toMonoidHom)
 
 def diagHom : Fˣ →* AdelicGL2 (𝓞 F) F :=
   (globalPoints (𝓞 F) F).comp (diagOne (A := F))
-
-theorem ratCentralHom_apply_entry (a : Fˣ) (i j : Fin 2) :
-    ((ratCentralHom F a : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j =
-      if i = j then algebraMap F (AdeleRing (𝓞 F) F) a else 0 := by
-  change algebraMap F (AdeleRing (𝓞 F) F) ((Matrix.scalar (Fin 2) (a : F)) i j) = _
-  rw [Matrix.scalar_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp
-
-theorem diagHom_apply_entry (a : Fˣ) (i j : Fin 2) :
-    ((diagHom F a : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j =
-      if i = j then (if i = 0 then algebraMap F (AdeleRing (𝓞 F) F) a else 1) else 0 := by
-  change algebraMap F (AdeleRing (𝓞 F) F) ((diagOne a : Matrix (Fin 2) (Fin 2) F) i j) = _
-  rw [diagOne_coe_apply, Matrix.diagonal_apply]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem ratCentralHom_comm (a : Fˣ) (g : AdelicGL2 (𝓞 F) F) : ratCentralHom F a * g = g * ratCentralHom F a := by
-  refine Units.ext ?_
-  change (Matrix.scalar (Fin 2) ((a : Fˣ) : F)).map (algebraMap F (AdeleRing (𝓞 F) F)) *
-      (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) =
-    (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) * (Matrix.scalar (Fin 2) ((a : Fˣ) : F)).map (algebraMap F (AdeleRing (𝓞 F) F))
-  have : (Matrix.scalar (Fin 2) ((a : Fˣ) : F)).map (algebraMap F (AdeleRing (𝓞 F) F)) =
-      Matrix.scalar (Fin 2) (algebraMap F (AdeleRing (𝓞 F) F) a) := by
-    ext i j
-    rw [Matrix.map_apply, Matrix.scalar_apply, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
-    split_ifs <;> simp
-  rw [this]
-  exact (Matrix.scalar_commute _ (fun _ => Commute.all _ _) _).eq
-
-theorem unipotentGL2_mul_diagHom (a : Fˣ) (y : AdeleRing (𝓞 F) F) :
-    unipotentGL2 y * diagHom F a = diagHom F a * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ((a⁻¹ : Fˣ) : F) * y) := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Matrix.mul_apply,
-    Fin.sum_univ_two, Fin.sum_univ_two, diagHom_apply_entry, diagHom_apply_entry, diagHom_apply_entry,
-    diagHom_apply_entry, unipotentGL2_coe]
-  have hinv : algebraMap F (AdeleRing (𝓞 F) F) (a : F) * algebraMap F (AdeleRing (𝓞 F) F) ((a : F)⁻¹) = 1 := by
-    rw [← map_mul, mul_inv_cancel₀ a.ne_zero, map_one]
-  fin_cases i <;> fin_cases j <;> simp [← mul_assoc, hinv]
-
-theorem diagHom_mul_unipotentGL2 (a : Fˣ) (u : AdeleRing (𝓞 F) F) :
-    diagHom F a * unipotentGL2 u = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) (a : F) * u) * diagHom F a := by
-  rw [unipotentGL2_mul_diagHom, ← mul_assoc, ← map_mul, Units.val_inv_eq_inv_val, inv_mul_cancel₀ a.ne_zero,
-    map_one, one_mul]
 
 theorem globalPoints_injective : Function.Injective (globalPoints (𝓞 F) F) := by
   intro x y h
@@ -489,18 +368,6 @@ theorem globalPoints_injective : Function.Injective (globalPoints (𝓞 F) F) :=
   have := congrArg (fun g : AdelicGL2 (𝓞 F) F => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j) h
   simp only [globalPoints_apply] at this
   exact (NumberField.AdeleRing.algebraMap_injective (R := 𝓞 F) (K := F)) this
-
-def leftStabilizer (f : AdelicGL2 (𝓞 F) F → ℂ) : Subgroup (AdelicGL2 (𝓞 F) F) where
-  carrier := {x | ∀ g, f (x * g) = f g}
-  mul_mem' := by
-    intro a b ha hb g
-    rw [mul_assoc, ha, hb]
-  one_mem' := by
-    intro g
-    rw [one_mul]
-  inv_mem' := by
-    intro a ha g
-    rw [← ha (a⁻¹ * g), mul_inv_cancel_left]
 
 abbrev scalarUnipotent : Subgroup (GL (Fin 2) F) :=
   (Units.map (Matrix.scalar (Fin 2) : F →+* Matrix (Fin 2) (Fin 2) F).toMonoidHom).range ⊔ (unipotentGL2Hom (R := F)).range
@@ -582,10 +449,6 @@ theorem globalPoints_mul_mem_slab_iff {d₁ d₂ : ℝ} (γ : Matrix.GeneralLine
   simp only [slab, Set.mem_setOf_eq, map_mul, NumberField.TateGlobal.ideleNorm_mul,
     AutomorphicForm.ideleNorm_det_globalPoints, one_mul]
 
-theorem preimage_slab {d₁ d₂ : ℝ} (γ : Matrix.GeneralLinearGroup (Fin 2) F) :
-    (fun g => globalPoints (𝓞 F) F γ * g) ⁻¹' slab F d₁ d₂ = slab F d₁ d₂ := by
-  ext g; exact globalPoints_mul_mem_slab_iff F γ g
-
 theorem globalPoints_unipotentGL2 (β : F) :
     globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
   apply Units.ext
@@ -597,18 +460,6 @@ private theorem _root_.RS11C9.enorm_coe_real_of_nonneg {r : ℝ} (hr : 0 ≤ r) 
   rw [enorm_eq_nnnorm, Complex.nnnorm_real, ← enorm_eq_nnnorm, Real.enorm_eq_ofReal hr]
 
 p2m_export "RS11C9" "enorm_coe_real_of_nonneg"
-theorem mul_le_sq_add_sq (a b : ℝ≥0∞) : a * b ≤ a ^ 2 + b ^ 2 := by
-  rcases le_total a b with h | h
-  · calc a * b ≤ b * b := mul_le_mul_left h b
-      _ = b ^ 2 := (sq b).symm
-      _ ≤ a ^ 2 + b ^ 2 := le_add_self
-  · calc a * b ≤ a * a := mul_le_mul_right h a
-      _ = a ^ 2 := (sq a).symm
-      _ ≤ a ^ 2 + b ^ 2 := le_self_add
-
-theorem ofReal_sq_norm (z : ℂ) : ENNReal.ofReal (‖z‖ ^ 2) = ‖z‖ₑ ^ 2 := by
-  rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm]
-
 private theorem _root_.RS11C9.indicator_comp_globalPoints_mul {β : Type*} [Zero β] {d₁ d₂ : ℝ} (γ : Matrix.GeneralLinearGroup (Fin 2) F)
     (f : AdelicGL2 (𝓞 F) F → β) (g : AdelicGL2 (𝓞 F) F) :
     (slab F d₁ d₂).indicator f (globalPoints (𝓞 F) F γ * g) =
@@ -677,37 +528,6 @@ theorem scalar_mem_borelSubgroup (a : Fˣ) :
     Units.map (Matrix.scalar (Fin 2) : F →+* Matrix (Fin 2) (Fin 2) F).toMonoidHom a ∈ borelSubgroup F := by
   rw [mem_borelSubgroup_iff]
   simp [Matrix.scalar_apply, Matrix.diagonal_apply]
-
-theorem ofReal_integral_le_lintegral {α : Type*} [MeasurableSpace α] {μ : Measure α} (f : α → ℝ) (hf : ∀ x, 0 ≤ f x) :
-    ENNReal.ofReal (∫ x, f x ∂μ) ≤ ∫⁻ x, ENNReal.ofReal (f x) ∂μ := by
-  by_cases hfi : Integrable f μ
-  · rw [ofReal_integral_eq_lintegral_ofReal hfi (Filter.Eventually.of_forall hf)]
-  · rw [integral_undef hfi, ENNReal.ofReal_zero]; exact bot_le
-
-theorem sqrt_mul_sqrt_le_add {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) : Real.sqrt a * Real.sqrt b ≤ a + b := by
-  nlinarith [sq_nonneg (Real.sqrt a - Real.sqrt b), Real.sq_sqrt ha, Real.sq_sqrt hb,
-    Real.sqrt_nonneg a, Real.sqrt_nonneg b]
-
-theorem unipotentGL2_mul_globalPoints_borel (b : Matrix.GeneralLinearGroup (Fin 2) F) (hb : b ∈ borelSubgroup F)
-    (u : AdeleRing (𝓞 F) F) :
-    unipotentGL2 u * globalPoints (𝓞 F) F b = globalPoints (𝓞 F) F b *
-      unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F)
-        (((borelDiagSnd ⟨b, hb⟩ * (borelDiagFst ⟨b, hb⟩)⁻¹ : Fˣ) : F)) * u) := by
-  have hb10 : (b : Matrix (Fin 2) (Fin 2) F) 1 0 = 0 := hb
-  have hp0 : (b : Matrix (Fin 2) (Fin 2) F) 0 0 ≠ 0 := (borelDiagFst ⟨b, hb⟩).ne_zero
-  apply Units.ext
-  ext i j
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe,
-    globalPoints_apply]
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, borelDiagFst, borelDiagSnd, hb10]
-  have hv : (b : Matrix (Fin 2) (Fin 2) F) 0 0 * ((b⁻¹ : Matrix.GeneralLinearGroup (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 0 = 1 :=
-    (borelDiagFst ⟨b, hb⟩).val_inv
-  rw [Matrix.coe_units_inv] at hv
-  have h1 : algebraMap F (AdeleRing (𝓞 F) F) ((b : Matrix (Fin 2) (Fin 2) F) 0 0) *
-      algebraMap F (AdeleRing (𝓞 F) F) ((b : Matrix (Fin 2) (Fin 2) F)⁻¹ 0 0) = 1 := by
-    rw [← map_mul, hv, map_one]
-  linear_combination (-(u * algebraMap F (AdeleRing (𝓞 F) F) ((b : Matrix (Fin 2) (Fin 2) F) 1 1))) * h1
 
 end RS11C9
 p2m_reactivate "P2MW.S_AutomorphicForm_peterssonIntegral_mul_bruhatEisenstein_eq_integral_whittakerCoefficient_mul_conj_rationalCentreUnipotentQuotient_of_integrable.RS11C9A P2MW.S_AutomorphicForm_peterssonIntegral_mul_bruhatEisenstein_eq_integral_whittakerCoefficient_mul_conj_rationalCentreUnipotentQuotient_of_integrable.RS11C9"

@@ -345,78 +345,11 @@ theorem exists_ringEquiv_stalk_localization_map_germ_eq
 
 variable (A : Type) [CommRing A] (K : Type) [Field K] [Algebra A K] (j : K) [Fact (j ≠ 0)]
 
-theorem L0_isRegularLocalRing_fibre_of_localization
-    (ϖ : A) (z : ↥(AlgebraicCurve.TwoChartIntegralModel A K j))
-    (ϖz : (AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk z)
-    (hϖz : ϖz = ((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.germ ⊤ z trivial).hom
-      (((toBase A K j).appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom ϖ)))
-    (y : ↥(XFin A K j)) (hy : (ιFin A K j).base y = z)
-    (h : IsRegularLocalRing (Localization.AtPrime y.asIdeal ⧸
-      Ideal.span {algebraMap (↥(chartAlgFin A K j)) (Localization.AtPrime y.asIdeal) (algebraMap A _ ϖ)})) :
-    IsRegularLocalRing (((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk z) ⧸ Ideal.span {ϖz}) := by
-  subst hy
-  subst hϖz
-  obtain ⟨E, hE⟩ := exists_ringEquiv_stalk_localization_map_germ_eq (toBase A K j) (ιFin A K j) (ιFin_toBase A K j) y
-  refine @IsRegularLocalRing.of_ringEquiv _ _ h _ _ (Ideal.quotientEquiv _ _ E.symm ?_)
-  rw [Ideal.map_span, Set.image_singleton, ← hE ϖ]
-  simp only [RingHom.coe_coe, RingEquiv.symm_apply_apply]
-
-theorem exists_ringEquiv_stalk_ιFin_localization (y : ↥(XFin A K j)) :
-    ∃ E : (AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk ((ιFin A K j).base y) ≃+*
-        Localization.AtPrime y.asIdeal,
-      ∀ a : A, E (((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.germ ⊤ ((ιFin A K j).base y) trivial).hom
-          (((toBase A K j).appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a))) =
-        algebraMap (↥(chartAlgFin A K j)) (Localization.AtPrime y.asIdeal) (algebraMap A _ a) :=
-  exists_ringEquiv_stalk_localization_map_germ_eq (toBase A K j) (ιFin A K j) (ιFin_toBase A K j) y
-
-theorem exists_ringEquiv_stalk_ιInf_localization (y : ↥(XInf A K j)) :
-    ∃ E : (AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk ((ιInf A K j).base y) ≃+*
-        Localization.AtPrime y.asIdeal,
-      ∀ a : A, E (((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.germ ⊤ ((ιInf A K j).base y) trivial).hom
-          (((toBase A K j).appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom a))) =
-        algebraMap (↥(chartAlgInf A K j)) (Localization.AtPrime y.asIdeal) (algebraMap A _ a) :=
-  exists_ringEquiv_stalk_localization_map_germ_eq (toBase A K j) (ιInf A K j) (ιInf_toBase A K j) y
-
 end OrdRegL0
 
 open AlgebraicCurve.TwoChartIntegralModel
 
 namespace OrdRegL1
-
-theorem exists_algHom_chartAlgFin
-    (R : Type u) [CommRing R] (F F' : Type u) [Field F] [Field F'] [Algebra R F] [Algebra R F']
-    (φ : F →ₐ[R] F') (j : F) (j' : F') [Fact (j ≠ 0)] [Fact (j' ≠ 0)] (hj : φ j = j') :
-    ∃ ι : ↥(chartAlgFin R F j) →ₐ[R] ↥(chartAlgFin R F' j'),
-      (∀ x, ((ι x : ↥(chartAlgFin R F' j')) : F') = φ x) ∧ Function.Injective ι := by
-  classical
-
-  have hadj : ∀ x ∈ Algebra.adjoin R ({j} : Set F), φ x ∈ Algebra.adjoin R ({j'} : Set F') := by
-    intro x hx
-    have : (Algebra.adjoin R ({j} : Set F)).map φ ≤ Algebra.adjoin R ({j'} : Set F') := by
-      rw [AlgHom.map_adjoin, Set.image_singleton, hj]
-    exact this ⟨x, hx, rfl⟩
-
-  let ψ : ↥(Algebra.adjoin R ({j} : Set F)) →+* ↥(Algebra.adjoin R ({j'} : Set F')) :=
-    (φ.toRingHom.comp (Algebra.adjoin R ({j} : Set F)).val.toRingHom).codRestrict
-      (Algebra.adjoin R ({j'} : Set F')).toSubring (fun x => hadj x x.2)
-
-  have hint : ∀ x : F, IsIntegral ↥(Algebra.adjoin R ({j} : Set F)) x →
-      IsIntegral ↥(Algebra.adjoin R ({j'} : Set F')) (φ x) := by
-    intro x hx
-    exact hx.map_of_comp_eq ψ φ.toRingHom (by ext y; rfl)
-  let ι : ↥(chartAlgFin R F j) →ₐ[R] ↥(chartAlgFin R F' j') :=
-    { toFun := fun x => ⟨φ (x : F), (mem_chartAlg_iff R F').mpr (hint x x.2)⟩,
-      map_one' := Subtype.ext (by simp),
-      map_mul' := fun x y => Subtype.ext (by simp),
-      map_zero' := Subtype.ext (by simp),
-      map_add' := fun x y => Subtype.ext (by simp),
-      commutes' := fun r => Subtype.ext (by
-        show φ (algebraMap R F r) = ((algebraMap R ↥(chartAlgFin R F' j') r : ↥(chartAlgFin R F' j')) : F')
-        rw [φ.commutes]; rfl) }
-  refine ⟨ι, fun x => rfl, ?_⟩
-  intro x y hxy
-  apply Subtype.ext
-  exact φ.toRingHom.injective (congrArg (fun z : ↥(chartAlgFin R F' j') => (z : F')) hxy :)
 
 end OrdRegL1
 
@@ -534,14 +467,6 @@ theorem ringKrullDim_localization_le {R : Type} [CommRing R] (M : Submonoid R) (
   change (PrimeSpectrum.comap (algebraMap R S) P).asIdeal ≤ (PrimeSpectrum.comap (algebraMap R S) Q).asIdeal
   exact Ideal.comap_mono h
 
-theorem algebraMap_stalk_eq_germ {S : Type} [CommRing S] (q : ↥(Spec (CommRingCat.of S))) (s : S) :
-    letI : Algebra S ((Spec (CommRingCat.of S)).presheaf.stalk q) :=
-      AlgebraicGeometry.StructureSheaf.stalkAlgebra (R := S) q
-    algebraMap S ((Spec (CommRingCat.of S)).presheaf.stalk q) s =
-      ((Spec (CommRingCat.of S)).presheaf.germ ⊤ q trivial).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom s) := by
-  show AlgebraicGeometry.StructureSheaf.toStalk S q s = _
-  rfl
-
 theorem exists_ringEquiv_stalk_localization
     {S : Type} [CommRing S] {X : Scheme.{0}} (ι : Spec (CommRingCat.of S) ⟶ X) [IsOpenImmersion ι]
     (q : ↥(Spec (CommRingCat.of S))) :
@@ -564,29 +489,6 @@ theorem exists_maximal_ringEquiv_localization {R T : Type} [CommRing R] [CommRin
       simp only [Q, Ideal.mem_comap, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
       simpa using hy
   exact ⟨Q, hQ, ⟨IsLocalization.ringEquivOfRingEquiv (Localization.AtPrime P) (Localization.AtPrime Q) e hMQ⟩⟩
-
-theorem isRegularLocalRing_localization_of_smooth
-    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] (K : Type) [Field K] [Algebra A K] (j : K) [Fact (j ≠ 0)]
-    [Smooth (toBase A K j)] (y : ↥(XFin A K j)) :
-    IsRegularLocalRing (Localization.AtPrime y.asIdeal) := by
-  have h := AlgebraicGeometry.Smooth.isRegularLocalRing_stalk_of_isDiscreteValuationRing A (toBase A K j) ((ιFin A K j).base y)
-  obtain ⟨E⟩ := exists_ringEquiv_stalk_localization (ιFin A K j) y
-  exact @IsRegularLocalRing.of_ringEquiv _ _ h _ _ E
-
-theorem isRegularLocalRing_localization_tensor_of_smooth
-    (A : Type) [CommRing A] (K : Type) [Field K] [Algebra A K] (j : K) [Fact (j ≠ 0)]
-    (hs : Smooth (toBase A K j)) (k : Type) [Field k] [Algebra A k]
-    (Q : Ideal (↥(chartAlgFin A K j) ⊗[A] k)) [hQ : Q.IsPrime] :
-    IsRegularLocalRing (Localization.AtPrime Q) := by
-  obtain ⟨g, hgo, -, -, -⟩ := AlgebraicCurve.TwoChartIntegralModel.exists_isOpenImmersion_spec_tensor_chartAlgFin A K j k
-  haveI := hgo
-  haveI hsm : Smooth (pullback.snd (toBase A K j) (Spec.map (CommRingCat.ofHom (algebraMap A k)))) :=
-    MorphismProperty.pullback_snd _ _ hs
-  let q : ↥(Spec (CommRingCat.of (↥(chartAlgFin A K j) ⊗[A] k))) := ⟨Q, hQ⟩
-  have hst := @AlgebraicGeometry.Smooth.isRegularLocalRing_stalk k _ _
-    (pullback.snd (toBase A K j) (Spec.map (CommRingCat.ofHom (algebraMap A k)))) hsm (g.base q)
-  obtain ⟨E⟩ := exists_ringEquiv_stalk_localization g q
-  exact @IsRegularLocalRing.of_ringEquiv _ _ hst _ _ E
 
 theorem exists_ringEquiv_fibre_localization_tensor
     (A : Type) [CommRing A] [IsLocalRing A] (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
@@ -630,103 +532,7 @@ theorem exists_ringEquiv_fibre_localization_tensor
   obtain ⟨Q₂, hQ₂, ⟨E₂⟩⟩ := exists_maximal_ringEquiv_localization e₂ ybar
   exact ⟨Q₁, hQ₁, Q₂, hQ₂, ⟨Efib.trans E₁⟩, ⟨Efib.trans E₂⟩⟩
 
-set_option maxHeartbeats 3200000 in
-
-theorem L2_floor_regular_of_smooth
-    (L : Type) [Field L] [CharZero L]
-    (K' : IntermediateField L (LaurentSeries L))
-    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
-    [Algebra A ↥K'] [IsScalarTower A L ↥K'] (j' : ↥K') [Fact (j' ≠ 0)]
-    (htj : Transcendental A j')
-    (hFD : FiniteDimensional ↥(IntermediateField.adjoin L ({j'} : Set ↥K')) ↥K')
-    (hsmooth : Smooth (toBase A (↥K') j'))
-    (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
-    (y' : Ideal ↥(chartAlgFin A (↥K') j')) [hy' : y'.IsMaximal] (hy'ϖ : algebraMap A ↥(chartAlgFin A (↥K') j') ϖ ∈ y') :
-    IsRegularLocalRing (Localization.AtPrime y') ∧
-    ringKrullDim (Localization.AtPrime y') ≤ 2 ∧
-    IsRegularLocalRing (Localization.AtPrime y' ⧸ Ideal.span {algebraMap A (Localization.AtPrime y') ϖ}) ∧
-    ringKrullDim (Localization.AtPrime y' ⧸ Ideal.span {algebraMap A (Localization.AtPrime y') ϖ}) = 1 ∧
-    IsDomain (Localization.AtPrime y' ⧸ Ideal.span {algebraMap A (Localization.AtPrime y') ϖ}) := by
-  classical
-  haveI := hFD
-  haveI : Algebra.IsIntegral ↥(IntermediateField.adjoin L ({j'} : Set ↥K')) ↥K' := Algebra.IsIntegral.of_finite _ _
-  have hsep : Algebra.IsSeparable ↥(IntermediateField.adjoin L ({j'} : Set ↥K')) ↥K' := Algebra.IsSeparable.of_integral _ _
-  have hFT := AlgebraicCurve.TwoChartIntegralModel.finiteType_chartAlgFin_and_chartAlgInf A L (↥K') j' htj hFD hsep
-  haveI := hsmooth
-
-  have hreg1 : IsRegularLocalRing (Localization.AtPrime y') :=
-    isRegularLocalRing_localization_of_smooth A (↥K') j' (⟨y', hy'.isPrime⟩ : ↥(XFin A (↥K') j'))
-
-  have hdim2 : ringKrullDim (Localization.AtPrime y') ≤ 2 := by
-    refine (ringKrullDim_localization_le y'.primeCompl (Localization.AtPrime y')).trans ?_
-    refine (ringKrullDim_chartAlg_singleton_le A (↥K') (j' : ↥K')).trans ?_
-    rw [Polynomial.ringKrullDim_of_isNoetherianRing,
-      (IsPrincipalIdealRing.ringKrullDim_eq_one A) (IsDiscreteValuationRing.not_isField A)]
-    norm_num
-
-  obtain ⟨Q₁, hQ₁, Q₂, hQ₂, ⟨E₁⟩, ⟨E₂⟩⟩ := exists_ringEquiv_fibre_localization_tensor A ϖ hϖ ↥(chartAlgFin A (↥K') j') y' hy'ϖ
-
-  have hirr : Irreducible ϖ := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mpr hϖ
-  have hϖκ : algebraMap A (IsLocalRing.ResidueField A) ϖ = 0 := by
-    rw [show algebraMap A (IsLocalRing.ResidueField A) ϖ = IsLocalRing.residue A ϖ from rfl, IsLocalRing.residue_eq_zero_iff, hϖ]
-    exact Ideal.mem_span_singleton_self ϖ
-  have hinj : Function.Injective (Polynomial.aeval (R := A) (j' : ↥K')) := transcendental_iff_injective.mp htj
-  have hrange : (Polynomial.aeval (R := A) (j' : ↥K')).range = Algebra.adjoin A ({(j' : ↥K')} : Set ↥K') :=
-    (Algebra.adjoin_singleton_eq_range_aeval A (j' : ↥K')).symm
-  let eR : Polynomial A ≃ₐ[A] ↥(Algebra.adjoin A ({(j' : ↥K')} : Set ↥K')) :=
-    (AlgEquiv.ofInjective (Polynomial.aeval (R := A) (j' : ↥K')) hinj).trans (Subalgebra.equivOfEq _ _ hrange)
-  have hdimQ₂ : ringKrullDim (Localization.AtPrime Q₂) = 1 :=
-    Subalgebra.ringKrullDim_localization_tensor_eq_one_of_irreducible hirr
-      (Algebra.adjoin A ({(j' : ↥K')} : Set ↥K')) (chartAlgFin A (↥K') j') eR
-      (AlgebraicCurve.TwoChartIntegralModel.adjoin_le_chartAlg A (↥K') {(j' : ↥K')})
-      (fun a => (AlgebraicCurve.TwoChartIntegralModel.mem_chartAlg_iff A (↥K')).mp a.2)
-      hFT.1 (AlgebraicCurve.TwoChartIntegralModel.isIntegrallyClosed_chartAlg A (↥K') {(j' : ↥K')})
-      (IsLocalRing.ResidueField A) hϖκ Q₂
-
-  have hregQ₁ : IsRegularLocalRing (Localization.AtPrime Q₁) :=
-    isRegularLocalRing_localization_tensor_of_smooth A (↥K') j' hsmooth (IsLocalRing.ResidueField A) Q₁
-
-  have halgϖ : algebraMap A (Localization.AtPrime y') ϖ =
-      algebraMap ↥(chartAlgFin A (↥K') j') (Localization.AtPrime y') (algebraMap A ↥(chartAlgFin A (↥K') j') ϖ) := IsScalarTower.algebraMap_apply _ _ _ _
-  rw [halgϖ]
-  have hregfib := @IsRegularLocalRing.of_ringEquiv _ _ hregQ₁ _ _ E₁.symm
-  haveI := hregfib
-  have hdom : IsDomain (Localization.AtPrime y' ⧸ Ideal.span {algebraMap ↥(chartAlgFin A (↥K') j') (Localization.AtPrime y') (algebraMap A ↥(chartAlgFin A (↥K') j') ϖ)}) :=
-    @IsRegularLocalRing.isDomain _ _ hregfib
-  exact ⟨hreg1, hdim2, hregfib, (ringKrullDim_eq_of_ringEquiv E₂).trans hdimQ₂, hdom⟩
-
 end OrdRegL2
-
-open _root_.Algebra _root_.CategoryTheory.Algebra _root_.TensorProduct.Algebra in
-
-theorem L3_localization
-    {A' B : Type u} [CommRing A'] [CommRing B] [IsDomain A'] [IsDomain B] [IsIntegrallyClosed B]
-    [Algebra A' B] [Module.Finite A' B] [FaithfulSMul A' B] (y' : Ideal A') [y'.IsPrime] :
-    Module.Finite (Localization.AtPrime y') (Localization (algebraMapSubmonoid B y'.primeCompl)) ∧
-    IsIntegrallyClosed (Localization (algebraMapSubmonoid B y'.primeCompl)) ∧
-    IsDomain (Localization (algebraMapSubmonoid B y'.primeCompl)) ∧
-    FaithfulSMul (Localization.AtPrime y') (Localization (algebraMapSubmonoid B y'.primeCompl)) := by
-  have hinj := FaithfulSMul.algebraMap_injective A' B
-  have hM : algebraMapSubmonoid B y'.primeCompl ≤ nonZeroDivisors B := by
-    apply le_nonZeroDivisors_of_noZeroDivisors
-    rintro ⟨a, ha, h0⟩
-    have : a = 0 := hinj (by rw [h0, map_zero])
-    exact ha (this ▸ y'.zero_mem)
-  haveI : IsDomain (Localization (algebraMapSubmonoid B y'.primeCompl)) := IsLocalization.isDomain_localization hM
-  refine ⟨Module.Finite.of_isLocalization A' B y'.primeCompl, isIntegrallyClosed_of_isLocalization (Localization (algebraMapSubmonoid B y'.primeCompl)) (algebraMapSubmonoid B y'.primeCompl) hM,
-    inferInstance, ?_⟩
-
-  rw [faithfulSMul_iff_algebraMap_injective]
-  have : algebraMap (Localization.AtPrime y') (Localization (algebraMapSubmonoid B y'.primeCompl)) =
-      IsLocalization.map (T := algebraMapSubmonoid B y'.primeCompl) (Localization (algebraMapSubmonoid B y'.primeCompl))
-        (algebraMap A' B) (Submonoid.le_comap_map y'.primeCompl) := by
-    apply IsLocalization.ringHom_ext y'.primeCompl
-    simp only [IsLocalization.map_comp, ← IsScalarTower.algebraMap_eq]
-  rw [this]
-  haveI : IsLocalization (y'.primeCompl.map (algebraMap A' B)) (Localization (algebraMapSubmonoid B y'.primeCompl)) := by
-    exact (Localization.isLocalization : IsLocalization (algebraMapSubmonoid B y'.primeCompl) (Localization (algebraMapSubmonoid B y'.primeCompl)))
-  exact IsLocalization.map_injective_of_injective (M := y'.primeCompl) (S := Localization.AtPrime y')
-    (Q := Localization (algebraMapSubmonoid B y'.primeCompl)) (g := algebraMap A' B) hinj
 
 set_option synthInstance.maxHeartbeats 1600000
 set_option maxHeartbeats 3200000
@@ -734,16 +540,6 @@ set_option maxHeartbeats 3200000
 open IsLocalRing AlgebraicCurve.TwoChartIntegralModel
 
 namespace OrdRegL4
-
-theorem mem_minimalPrimes_span_singleton_of_height_eq_one
-    {B : Type u} [CommRing B] (x : B) (hx : x ∈ nonZeroDivisors B)
-    (Q : Ideal B) [Q.IsPrime] (hxQ : x ∈ Q) (hQ : Q.height = 1) :
-    Q ∈ (Ideal.span {x}).minimalPrimes := by
-  have hle : Ideal.span {x} ≤ Q := (Ideal.span_singleton_le_iff_mem _).mpr hxQ
-  haveI : Q.FiniteHeight := Ideal.finiteHeight_iff_lt.mpr (Or.inr (by rw [hQ]; exact ENat.one_lt_top))
-  apply Ideal.mem_minimalPrimes_of_height_eq hle
-  rw [hQ]
-  exact Ideal.one_le_height_span_singleton_of_mem_nonZeroDivisors hx
 
 end OrdRegL4
 
@@ -781,25 +577,6 @@ theorem germ_mem_maximalIdeal_iff_of_chart
   exact IsLocalization.AtPrime.to_map_mem_maximal_iff ((Spec (CommRingCat.of S)).presheaf.stalk q) q.asIdeal (algebraMap A S a)
 
 variable (A : Type) [CommRing A] (K : Type) [Field K] [Algebra A K] (j : K) [Fact (j ≠ 0)]
-
-theorem algebraMap_mem_asIdeal_of_germ_mem_maximalIdeal
-    (ϖ : A) (z : ↥(AlgebraicCurve.TwoChartIntegralModel A K j))
-    (ϖz : (AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk z)
-    (hϖz : ϖz = ((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.germ ⊤ z trivial).hom
-      (((toBase A K j).appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom ϖ)))
-    (hz : ϖz ∈ IsLocalRing.maximalIdeal ((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk z))
-    (y : ↥(XFin A K j)) (hy : (ιFin A K j).base y = z) :
-    algebraMap A (↥(chartAlgFin A K j)) ϖ ∈ y.asIdeal := by
-  subst hy
-  subst hϖz
-  exact (germ_mem_maximalIdeal_iff_of_chart (toBase A K j) (ιFin A K j) (ιFin_toBase A K j) y ϖ).mp hz
-
-theorem germ_mem_maximalIdeal_of_algebraMap_mem_asIdeal
-    (ϖ : A) (y : ↥(XFin A K j)) (hy : algebraMap A (↥(chartAlgFin A K j)) ϖ ∈ y.asIdeal) :
-    ((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.germ ⊤ ((ιFin A K j).base y) trivial).hom
-      (((toBase A K j).appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom ϖ)) ∈
-      IsLocalRing.maximalIdeal ((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk ((ιFin A K j).base y)) :=
-  (germ_mem_maximalIdeal_iff_of_chart (toBase A K j) (ιFin A K j) (ιFin_toBase A K j) y ϖ).mpr hy
 
 end OrdRegL0
 
@@ -976,107 +753,6 @@ end OrdRegSeams
 namespace OrdRegPort
 
 open IsLocalRing AlgebraicCurve.TwoChartIntegralModel
-
-set_option maxHeartbeats 6400000 in
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem ringLevel_of_h1
-    (L : Type) [Field L] [CharZero L]
-    (K : IntermediateField L (LaurentSeries L))
-    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
-    [Algebra A ↥K] [IsScalarTower A L ↥K]
-    (j : ↥K) [Fact (j ≠ 0)] (htj : Transcendental A j)
-    (hFD : FiniteDimensional ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K)
-    (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
-    (y : Ideal ↥(chartAlgFin A (↥K) j)) [hmax : y.IsMaximal]
-    (hyϖ : algebraMap A (↥(chartAlgFin A (↥K) j)) ϖ ∈ y)
-
-    (K' : IntermediateField L (LaurentSeries L)) (hle : K' ≤ K)
-    [Algebra A ↥K'] [IsScalarTower A L ↥K']
-    (j' : ↥K') [Fact (j' ≠ 0)] (hjj' : (IntermediateField.inclusion hle j' : ↥K) = j)
-    (htj' : Transcendental A j')
-    (hFD' : FiniteDimensional ↥(IntermediateField.adjoin L ({j'} : Set ↥K')) ↥K')
-    (hsmooth : Smooth (toBase A (↥K') j'))
-    [Algebra ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j)]
-    [IsScalarTower A ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j)]
-    (hι : ∀ x : ↥(chartAlgFin A (↥K') j'),
-      ((algebraMap ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j) x : ↥(chartAlgFin A (↥K) j)) : ↥K) =
-        IntermediateField.inclusion hle (x : ↥K'))
-
-    (h1 : ∀ (Q : Ideal ↥(chartAlgFin A (↥K) j)) [Q.IsPrime], Q ≤ y → Q.height = 1 →
-      Algebra.IsUnramifiedAt ↥(chartAlgFin A (↥K') j') Q) :
-    IsRegularLocalRing (Localization.AtPrime y ⧸
-      Ideal.span {algebraMap (↥(chartAlgFin A (↥K) j)) (Localization.AtPrime y) (algebraMap A _ ϖ)}) := by
-  classical
-  haveI := hFD
-  haveI := hFD'
-  haveI hsepj : Algebra.IsSeparable ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K := Algebra.IsSeparable.of_integral _ _
-  have hιinj : Function.Injective (algebraMap ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j)) := by
-    intro a b hab
-    have h := congrArg (fun z : ↥(chartAlgFin A (↥K) j) => (z : ↥K)) hab
-    simp only [hι] at h
-    exact Subtype.ext ((IntermediateField.inclusion hle).injective h)
-  haveI hfinAA : Module.Finite ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j) :=
-    OrdRegSeams.finite_chartAlgFin_of_floor A L K K' hle j j' hjj' htj hFD hι
-
-  let y' : Ideal ↥(chartAlgFin A (↥K') j') := y.comap (algebraMap _ _)
-  haveI : Algebra.IsIntegral ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j) := inferInstance
-  haveI hy'max : y'.IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal y
-  have hy'ϖ : algebraMap A ↥(chartAlgFin A (↥K') j') ϖ ∈ y' := by
-    show algebraMap _ (↥(chartAlgFin A (↥K) j)) (algebraMap A ↥(chartAlgFin A (↥K') j') ϖ) ∈ y
-    rw [← IsScalarTower.algebraMap_apply]; exact hyϖ
-  obtain ⟨hRreg, hRdim, hRfib, hRfib1, hRdom⟩ :=
-    OrdRegL2.L2_floor_regular_of_smooth L K' A j' htj' hFD' hsmooth ϖ hϖ y' hy'ϖ
-
-  letI hRS : Algebra (Localization.AtPrime y') (Localization.AtPrime y) :=
-    (Localization.localRingHom y' y (algebraMap ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j)) rfl).toAlgebra
-  haveI : IsLocalHom (algebraMap (Localization.AtPrime y') (Localization.AtPrime y)) :=
-    Localization.isLocalHom_localRingHom y' y _ rfl
-  haveI : Algebra.EssFiniteType (Localization.AtPrime y') (Localization.AtPrime y) :=
-    OrdRegAux.essFiniteType_localization_atPrime_comap y
-
-  haveI : IsNoetherianRing ↥(chartAlgFin A (↥K') j') := by
-    haveI : Algebra.IsSeparable ↥(IntermediateField.adjoin L ({j'} : Set ↥K')) ↥K' := Algebra.IsSeparable.of_integral _ _
-    obtain ⟨hft, -⟩ := AlgebraicCurve.TwoChartIntegralModel.finiteType_chartAlgFin_and_chartAlgInf A L (↥K') j' htj' hFD' inferInstance
-    exact Algebra.FiniteType.isNoetherianRing A _
-  haveI : IsIntegrallyClosed ↥(chartAlgFin A (↥K') j') := AlgebraicCurve.TwoChartIntegralModel.isIntegrallyClosed_chartAlg A (↥K') _
-  haveI : IsIntegrallyClosed ↥(chartAlgFin A (↥K) j) := AlgebraicCurve.TwoChartIntegralModel.isIntegrallyClosed_chartAlg A (↥K) _
-  haveI : FaithfulSMul ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j) := (faithfulSMul_iff_algebraMap_injective _ _).mpr hιinj
-
-  letI : Algebra ↥K' ↥K := (IntermediateField.inclusion hle).toRingHom.toAlgebra
-  letI : Algebra ↥(chartAlgFin A (↥K') j') ↥K := ((algebraMap ↥K' ↥K).comp (algebraMap ↥(chartAlgFin A (↥K') j') ↥K')).toAlgebra
-  haveI : IsScalarTower ↥(chartAlgFin A (↥K') j') ↥K' ↥K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : IsScalarTower ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j) ↥K :=
-    IsScalarTower.of_algebraMap_eq (fun x => (hι x).symm)
-  haveI : Algebra.IsAlgebraic ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K := Algebra.IsAlgebraic.of_finite _ _
-  haveI : Algebra.IsAlgebraic ↥(IntermediateField.adjoin L ({j'} : Set ↥K')) ↥K' := Algebra.IsAlgebraic.of_finite _ _
-  haveI : IsFractionRing ↥(chartAlgFin A (↥K) j) ↥K := AlgebraicCurve.TwoChartIntegralModel.isFractionRing_chartAlg A L (↥K) _
-  haveI : IsFractionRing ↥(chartAlgFin A (↥K') j') ↥K' := AlgebraicCurve.TwoChartIntegralModel.isFractionRing_chartAlg A L (↥K') _
-  haveI : Algebra.IsSeparable ↥K' ↥K := OrdRegAux.isSeparable_of_inclusion L K K' hle j j' hjj' hFD
-  haveI _t1 : IsScalarTower ↥(chartAlgFin A (↥K') j') ↥K' ↥K := inferInstance
-  haveI _t2 : IsScalarTower ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j) ↥K := inferInstance
-  haveI hunr : Algebra.FormallyUnramified (Localization.AtPrime y') (Localization.AtPrime y) :=
-    @OrdRegS3.formallyUnramified_localization_of_forall_height_one
-      ↥(chartAlgFin A (↥K') j') _ _ _ _ ↥K' _ _ _ ↥(chartAlgFin A (↥K) j) _ _ _ _ _ _ ↥K _ _ _ _ _ _t1 _t2 _ y _ hRreg hRdim h1
-
-  have hgen : algebraMap (Localization.AtPrime y') (Localization.AtPrime y) (algebraMap A (Localization.AtPrime y') ϖ) =
-      algebraMap (↥(chartAlgFin A (↥K) j)) (Localization.AtPrime y) (algebraMap A _ ϖ) := by
-    rw [RingHom.algebraMap_toAlgebra, IsScalarTower.algebraMap_apply A ↥(chartAlgFin A (↥K') j') (Localization.AtPrime y'),
-      Localization.localRingHom_to_map]
-    congr 1
-    exact (IsScalarTower.algebraMap_apply A ↥(chartAlgFin A (↥K') j') ↥(chartAlgFin A (↥K) j) ϖ).symm
-  have hS1 : ringKrullDim (Localization.AtPrime y ⧸ Ideal.span {algebraMap (Localization.AtPrime y') (Localization.AtPrime y)
-      (algebraMap A (Localization.AtPrime y') ϖ)}) = 1 := by
-    rw [hgen]
-    exact OrdRegAux.ringKrullDim_quotient_localization_eq_one A (↥K) j htj ϖ hϖ y hyϖ
-  haveI : IsNoetherianRing ↥(chartAlgFin A (↥K) j) := by
-    obtain ⟨hft, -⟩ := AlgebraicCurve.TwoChartIntegralModel.finiteType_chartAlgFin_and_chartAlgInf A L (↥K) j htj hFD inferInstance
-    exact Algebra.FiniteType.isNoetherianRing A _
-  haveI : IsNoetherianRing (Localization.AtPrime y) := IsLocalization.isNoetherianRing y.primeCompl _ inferInstance
-  have key := Algebra.FormallyUnramified.isRegularLocalRing_quotient_span_of_ringKrullDim_quotient_eq_one
-    (R := Localization.AtPrime y') (S := Localization.AtPrime y) (algebraMap A (Localization.AtPrime y') ϖ) hRfib hRfib1 hS1
-  rw [hgen] at key
-  exact key
 
 end OrdRegPort
 

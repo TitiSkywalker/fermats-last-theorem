@@ -60,11 +60,6 @@ theorem valuation_natCast_lt_one_iff (n : ℕ) : w.valuation ℚ (n : ℚ) < 1 �
     HeightOneSpectrum.valuation_of_algebraMap, HeightOneSpectrum.intValuation_lt_one_iff_dvd,
     Ideal.dvd_span_singleton, natCast_mem_asIdeal_iff]
 
-theorem valuation_natCast_le_one (n : ℕ) : w.valuation ℚ (n : ℚ) ≤ 1 := by
-  rw [show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ (n : 𝓞 ℚ) from (map_natCast _ _).symm,
-    HeightOneSpectrum.valuation_of_algebraMap]
-  exact HeightOneSpectrum.intValuation_le_one _ _
-
 theorem exists_pow_mul_den_of_forall_valuation_le_one (r : ℕ) (hr : r.Prime) (v : HeightOneSpectrum (𝓞 ℚ))
     (hv : ((r : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) (q : ℚ)
     (hq : ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → w.valuation ℚ q ≤ 1) :

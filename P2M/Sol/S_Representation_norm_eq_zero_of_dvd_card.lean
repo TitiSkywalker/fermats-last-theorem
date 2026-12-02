@@ -12,59 +12,7 @@ universe u
 open CategoryTheory
 
 namespace groupCohomology p2m_export "groupCohomology" "congr inflation inflationImage inflationImage_antitone finiteDimensional_inflationImage" end groupCohomology
-p2m_open_scoped "groupCohomology" in
-theorem groupCohomology.inflationImage_eq_of_le_of_finrank_eq
-    {k G : Type u} [Field k] [Group G] (M : Rep k G) [FiniteDimensional k M] {N N' : Subgroup G} [N.Normal] [N'.Normal] [N'.FiniteIndex]
-    (h : N' ≤ N) (hdim : Module.finrank k (groupCohomology.inflationImage M N') = Module.finrank k (groupCohomology.inflationImage M N)) :
-    groupCohomology.inflationImage M N' = groupCohomology.inflationImage M N := by
-
-  haveI := groupCohomology.finiteDimensional_inflationImage M N'
-  exact (Submodule.eq_of_le_of_finrank_eq (groupCohomology.inflationImage_antitone M h) hdim.symm).symm
-
 namespace Submodule p2m_export "Submodule" "eq_of_le_of_finrank_eq zero one rank_le ker_subtype ext" end Submodule
-p2m_open_scoped "Submodule" in
-theorem Submodule.exists_mem_forall_of_finset_of_directed {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
-    {ι : Type*} [Nonempty ι] (T : ι → Submodule k V) (hdir : Directed (· ≤ ·) T)
-    (s : Finset V) (hs : ∀ x ∈ s, ∃ i, x ∈ T i) : ∃ j, ∀ x ∈ s, x ∈ T j := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ⟨Classical.arbitrary ι, by simp⟩
-  | insert a s ha ih =>
-    obtain ⟨j, hj⟩ := ih (fun x hx => hs x (Finset.mem_insert_of_mem hx))
-    obtain ⟨i, hi⟩ := hs a (Finset.mem_insert_self a s)
-    obtain ⟨l, hil, hjl⟩ := hdir i j
-    exact ⟨l, fun x hx => by
-      rcases Finset.mem_insert.mp hx with rfl | hx
-      · exact hil hi
-      · exact hjl (hj x hx)⟩
-
-p2m_open_scoped "Submodule" in
-theorem Submodule.finrank_le_of_directed_cover {k V : Type*} [Field k] [AddCommGroup V] [Module k V]
-    {ι : Type*} [Nonempty ι] (S : Submodule k V) (T : ι → Submodule k V)
-    (hdir : Directed (· ≤ ·) T) (hcov : ∀ x ∈ S, ∃ i, x ∈ T i) (b : ℕ)
-    (hT : ∀ i, FiniteDimensional k (T i) ∧ Module.finrank k (T i) ≤ b) :
-    Module.finrank k S ≤ b := by
-  classical
-  have key : ∀ s : Finset S, LinearIndependent k (fun x : s => (x : S)) → s.card ≤ b := by
-    intro s hs
-    obtain ⟨j, hj⟩ := Submodule.exists_mem_forall_of_finset_of_directed T hdir (s.image (fun x : S => (x : V)))
-      (fun x hx => by
-        obtain ⟨y, _, rfl⟩ := Finset.mem_image.mp hx
-        exact hcov y y.2)
-    haveI := (hT j).1
-    have hs' : LinearIndependent k (fun x : s => (⟨((x : S) : V), hj _ (Finset.mem_image_of_mem _ x.2)⟩ : T j)) := by
-      apply LinearIndependent.of_comp (T j).subtype
-      have : (T j).subtype ∘ (fun x : s => (⟨((x : S) : V), hj _ (Finset.mem_image_of_mem _ x.2)⟩ : T j))
-          = S.subtype ∘ (fun x : s => (x : S)) := rfl
-      rw [this]
-      exact hs.map' S.subtype (Submodule.ker_subtype S)
-    have := hs'.fintype_card_le_finrank
-    simp only [Fintype.card_coe] at this
-    exact this.trans (hT j).2
-  have hrank : Module.rank k S ≤ b := _root_.rank_le key
-  haveI : Module.Finite k S := Module.rank_lt_aleph0_iff.mp (lt_of_le_of_lt hrank (Cardinal.natCast_lt_aleph0 (n := b)))
-  exact Module.finrank_le_of_rank_le hrank
-
 namespace Representation p2m_export "Representation" "norm invariants mem_invariants" end Representation
 p2m_open_scoped "Representation" in
 theorem Representation.norm_eq_zero_of_dvd_card_s17
@@ -99,24 +47,6 @@ theorem Representation.norm_eq_zero_of_dvd_card_s17
       rw [pow_add, pow_mul, hd, one_pow, one_mul]
   rw [hnorm, hc, show p * d * c = d * (p * c) by ring, hsplit, ← Nat.cast_smul_eq_nsmul k, Nat.cast_mul,
     CharP.cast_eq_zero k p, zero_mul, zero_smul]
-
-p2m_open_scoped "Representation" in
-theorem Representation.invariants_eq_ker_of_generate {k G V : Type*} [CommRing k] [Group G] [AddCommGroup V] [Module k V]
-    (ρ : Representation k G V) (N : Subgroup G) (hN : ∀ n ∈ N, ρ n = 1)
-    (φ : G) (hgen : ∀ g, ∃ n : ℕ, (φ ^ n)⁻¹ * g ∈ N) : ρ.invariants = LinearMap.ker (ρ φ - 1) := by
-  ext v
-  rw [Representation.mem_invariants, LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero]
-  constructor
-  · intro h; exact h φ
-  · intro h g
-    obtain ⟨n, hn⟩ := hgen g
-    have hpow : ∀ m : ℕ, ρ (φ ^ m) v = v := by
-      intro m
-      induction m with
-      | zero => rw [pow_zero, map_one, Module.End.one_apply]
-      | succ m ih => rw [pow_succ, map_mul, Module.End.mul_apply, h, ih]
-    have : g = φ ^ n * ((φ ^ n)⁻¹ * g) := by group
-    rw [this, map_mul, Module.End.mul_apply, hN _ hn, Module.End.one_apply, hpow]
 
 theorem solution {k Q V : Type*} [Field k] [Group Q] [Fintype Q] [AddCommGroup V] [Module k V] (ρ : Representation k Q V)
     (p : ℕ) [CharP k p] {g : Q} (hg : ∀ x : Q, x ∈ Subgroup.zpowers g) {d : ℕ} (hd : ρ g ^ d = 1) (hpd : p * d ∣ Fintype.card Q) :

@@ -45,12 +45,6 @@ theorem deg_eq_one (v : AlgebraicCurve.Place F W.FunctionField) : v.deg = 1 :=
 theorem deg_placeOfPoint (P : W.Point) : (placeOfPoint (W := W) P).deg = 1 :=
   deg_eq_one _
 
-theorem degree_eq_sum (D : AlgebraicCurve.Divisor F W.FunctionField) :
-    Divisor.degree D = D.sum fun _ n => n := by
-  rw [Divisor.degree, Finsupp.liftAddHom_apply]
-  exact Finsupp.sum_congr fun v _ => by
-    rw [AddMonoidHom.mulRight_apply, deg_eq_one v, Nat.cast_one, mul_one]
-
 def divisorSum : AlgebraicCurve.Divisor F W.FunctionField →+ W.Point :=
   Finsupp.liftAddHom fun v => zmultiplesHom W.Point ((pointEquivPlace (W := W)).symm v)
 
@@ -158,11 +152,6 @@ theorem genusOnePic0Equiv_symm_apply (P : W.Point) :
     (genusOnePic0Equiv W).symm P = pointClass P :=
   (genusOnePic0Equiv W).injective (by
     rw [AddEquiv.apply_symm_apply, genusOnePic0Equiv_apply, pic0ToPoint_pointClass])
-
-theorem pointClass_add (P Q : W.Point) :
-    pointClass (P + Q) = pointClass P + pointClass Q := by
-  rw [← genusOnePic0Equiv_symm_apply, ← genusOnePic0Equiv_symm_apply,
-    ← genusOnePic0Equiv_symm_apply, ← map_add]
 
 end AbelTheorem
 

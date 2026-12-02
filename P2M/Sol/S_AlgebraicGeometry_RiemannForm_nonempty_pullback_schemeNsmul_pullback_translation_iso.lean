@@ -38,9 +38,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits CategoryTheory.MonoidalCategory A
 
 namespace RFBeta
 
-theorem translation_eq_translate {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    (L : RelativeGroupLaw k f) (x : Pt f) : translation f L x = L.translate (toUnitPt f x) := rfl
-
 end RFBeta
 
 open RFBeta in

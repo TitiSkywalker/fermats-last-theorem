@@ -176,8 +176,6 @@ include hγ in
 def thetaEquiv : P (k := k) (V := V) r U ≃ₗ[k] Q (k := k) (V := V) r U :=
   LinearEquiv.ofBijective (theta r U γ) ⟨theta_injective r U γ hγ, theta_surjective r U γ hγ⟩
 
-lemma thetaEquiv_apply (f : P (k := k) (V := V) r U) : thetaEquiv r U γ hγ f = theta r U γ f := rfl
-
 end P2MMackey
 
 end

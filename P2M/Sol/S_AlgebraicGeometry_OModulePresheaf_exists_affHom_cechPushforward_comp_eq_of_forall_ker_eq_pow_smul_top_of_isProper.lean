@@ -111,9 +111,6 @@ theorem range_smulHom_gen (k : ℕ) (U : P.Opens) :
 
 def truncProj (k : ℕ) : Hom H (trunc I H k) := (imCokerSES (smulHom H (gen I k))).proj
 
-theorem truncProj_app (k : ℕ) (U : P.Opens) (x : H.obj U) :
-    (truncProj I H k).app U x = (show (trunc I H k).obj U from Submodule.Quotient.mk x) := rfl
-
 theorem truncProj_surjective (k : ℕ) (U : P.Opens) : Function.Surjective ((truncProj I H k).app U) :=
   (imCokerSES (smulHom H (gen I k))).surjective U
 
@@ -136,10 +133,6 @@ def truncTrans (k : ℕ) : Hom (trunc I H (k + 1)) (trunc I H k) where
     refine LinearMap.ext fun z => ?_
     induction z using Submodule.Quotient.induction_on with
     | H x => rfl
-
-theorem truncTrans_mk (k : ℕ) (U : P.Opens) (x : H.obj U) :
-    (truncTrans I H k).app U (show (trunc I H (k + 1)).obj U from Submodule.Quotient.mk x)
-      = (show (trunc I H k).obj U from Submodule.Quotient.mk x) := rfl
 
 theorem truncTrans_comp_truncProj (k : ℕ) (U : P.Opens) :
     (truncTrans I H k).app U ∘ₗ (truncProj I H (k + 1)).app U = (truncProj I H k).app U := rfl
@@ -213,11 +206,6 @@ def nu (k : ℕ) : AffHom (trunc I (cechPushforward p q K' G') k) (cechPushforwa
     refine LinearMap.ext fun z => ?_
     induction z using Submodule.Quotient.induction_on with
     | H x => exact ((ψ' k).cechPushforward p q K').naturality_apply h x
-
-theorem nu_mk (k : ℕ) (U : P.affineOpens) (x : (cechPushforward p q K' G').obj U.1) :
-    (nu I p K' F' G' ψ' hψ'k k).app U
-        (show (trunc I (cechPushforward p q K' G') k).obj U.1 from Submodule.Quotient.mk x)
-      = ((ψ' k).cechPushforward p q K').app U x := rfl
 
 theorem nu_comp_truncProj (k : ℕ) (U : P.affineOpens) :
     (nu I p K' F' G' ψ' hψ'k k).app U ∘ₗ (truncProj I (cechPushforward p q K' G') k).app U.1
@@ -375,17 +363,6 @@ theorem psi_cechPushforward_compat (φ' : ∀ k, AffHom (F' (k + 1)) (F' k))
   show (((φ' k).cechPushforward p q K').app U (((ψ' (k + 1)).cechPushforward p q K').app U x)).1 i = _
   rw [AffHom.coe_cechPushforward_app, AffHom.coe_cechPushforward_app, AffHom.coe_cechPushforward_app]
   exact LinearMap.congr_fun (hψ'c k (AffHom.affineChart p q K' U i)) (x.1 i)
-
-theorem Adapted.down (φ' : ∀ k, AffHom (F' (k + 1)) (F' k)) (φ : ∀ k, AffHom (F (k + 1)) (F k))
-    (hψ'c : ∀ (k : ℕ) (V : V'.affineOpens), (φ' k).app V ∘ₗ (ψ' (k + 1)).app V = (ψ' k).app V)
-    (hvc : ∀ (k : ℕ) (U : P.affineOpens),
-      ((φ' k).cechPushforward p q K').app U ∘ₗ (v (k + 1)).app U = (v k).app U ∘ₗ (φ k).app U)
-    {U : P.affineOpens} {L : ℕ} {a : (cechPushforward p q K' G').obj U.1} {s : ∀ n, (F n).obj U.1}
-    (ha : Adapted p K' F' G' ψ' F v U (L + 1) a (s (L + 1))) (hs : IsThread F φ U s) :
-    Adapted p K' F' G' ψ' F v U L a (s L) := by
-  unfold Adapted at ha ⊢
-  rw [← psi_cechPushforward_compat p K' F' G' ψ' φ' hψ'c L U, LinearMap.comp_apply, ha, ← hs L]
-  exact LinearMap.congr_fun (hvc L U) (s (L + 1))
 
 theorem psi_eq_of_thread (φ' : ∀ k, AffHom (F' (k + 1)) (F' k)) (φ : ∀ k, AffHom (F (k + 1)) (F k))
     (hψ'c : ∀ (k : ℕ) (V : V'.affineOpens), (φ' k).app V ∘ₗ (ψ' (k + 1)).app V = (ψ' k).app V)
@@ -808,10 +785,6 @@ def uHom (k : ℕ) : AffHom (F k) (trunc I (cechPushforward p q K' G') k) where
       map_smul' := uFun_smul I p K' F' φ' G' ψ' hψ'k F φ v hPC hvc hT1 hT2 hA2 hG'c hG'q U k }
   app_smul U g y := uFun_smulΓ I p K' F' φ' G' ψ' hψ'k F φ v hPC hvc hT1 hT2 hA2 hG'c hG'q U k g y
   naturality h := LinearMap.ext fun y => uFun_res I p K' F' φ' G' ψ' hψ'k F φ v hPC hvc hT1 hT2 hA2 hG'c hG'q h k y
-
-theorem uHom_app (k : ℕ) (U : P.affineOpens) (y : (F k).obj U.1) :
-    (uHom I p K' F' φ' G' ψ' hψ'k F φ v hPC hvc hT1 hT2 hA2 hG'c hG'q k).app U y =
-      uFun I p K' F' G' ψ' hψ'k F φ v hT1 hA2 hG'c hG'q U k y := rfl
 
 theorem uHom_compat (k : ℕ) (U : P.affineOpens) :
     (truncTrans I (cechPushforward p q K' G') k).app U.1 ∘ₗ

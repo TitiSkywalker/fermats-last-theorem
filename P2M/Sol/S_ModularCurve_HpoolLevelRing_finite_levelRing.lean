@@ -185,48 +185,6 @@ theorem isDomain_away {r : ℤ} (hr : r ≠ 0) : IsDomain (Localization.Away r) 
 
 variable {A c d u g}
 
-theorem transfer (hcd : c * d ≠ 0) (n : ℕ)
-    (hfin : Module.Finite (Localization.Away c) (Br A u g c))
-    (het : Algebra.Etale (Localization.Away c) (Br A u g c))
-    (hrk : ∀ 𝔮 : PrimeSpectrum (Localization.Away c), Module.rankAtStalk (R := Localization.Away c) (Br A u g c) 𝔮 = n) :
-    Module.Finite (Localization.Away (c * d)) (Br A u g (c * d)) ∧
-    Algebra.Etale (Localization.Away (c * d)) (Br A u g (c * d)) ∧
-    Module.Free (Localization.Away (c * d)) (Br A u g (c * d)) ∧
-    Module.finrank (Localization.Away (c * d)) (Br A u g (c * d)) = n ∧
-    ∀ 𝔮 : PrimeSpectrum (Localization.Away (c * d)),
-      Module.rankAtStalk (R := Localization.Away (c * d)) (Br A u g (c * d)) 𝔮 = n := by
-  haveI := hfin; haveI := het
-  haveI : Algebra.IsPushout (Localization.Away c) (Localization.Away (c * d)) (Br A u g c) (Br A u g (c * d)) :=
-    Algebra.IsPushout.symm inferInstance
-  let e : TensorProduct (Localization.Away c) (Localization.Away (c * d)) (Br A u g c) ≃ₐ[Localization.Away (c * d)]
-      Br A u g (c * d) :=
-    Algebra.IsPushout.equiv (Localization.Away c) (Localization.Away (c * d)) (Br A u g c) (Br A u g (c * d))
-  have hfin' : Module.Finite (Localization.Away (c * d)) (Br A u g (c * d)) := Module.Finite.equiv e.toLinearEquiv
-  have het' : Algebra.Etale (Localization.Away (c * d)) (Br A u g (c * d)) := by
-    have hloc : IsLocalization ((Submonoid.powers (algebraMap ℤ (Localization.Away c) d)).map
-        (algebraMap (Localization.Away c) (Br A u g c))) (Br A u g (c * d)) := by
-      rw [← Algebra.algebraMapSubmonoid, submonoid_eq]; exact isLocB A c d u g
-    have hfe : Algebra.FormallyEtale (Localization.Away (c * d)) (Br A u g (c * d)) :=
-      Algebra.FormallyEtale.localization_map (R := Localization.Away c) (S := Br A u g c)
-        (Rₘ := Localization.Away (c * d)) (Sₘ := Br A u g (c * d))
-        (Submonoid.powers (algebraMap ℤ (Localization.Away c) d))
-    haveI := hfin'
-    have hfp : Algebra.FinitePresentation (Localization.Away (c * d)) (Br A u g (c * d)) :=
-      (Algebra.FinitePresentation.of_finiteType (R := Localization.Away (c * d)) (A := Br A u g (c * d))).mp inferInstance
-    exact ⟨hfe, hfp⟩
-  have hrk' : ∀ 𝔮 : PrimeSpectrum (Localization.Away (c * d)),
-      Module.rankAtStalk (R := Localization.Away (c * d)) (Br A u g (c * d)) 𝔮 = n := fun 𝔮 => by
-    rw [Algebra.rankAtStalk_eq_of_isPushout (Localization.Away c) (Br A u g c) (Localization.Away (c * d)) (Br A u g (c * d)) 𝔮]
-    exact hrk _
-  haveI := hfin'; haveI := het'
-  haveI : IsDomain (Localization.Away (c * d)) := isDomain_away hcd
-  haveI : Module.Free (Localization.Away (c * d)) (Br A u g (c * d)) := inferInstance
-  refine ⟨hfin', het', inferInstance, ?_, hrk'⟩
-  have h := Module.rankAtStalk_eq_finrank_of_free (R := Localization.Away (c * d)) (M := Br A u g (c * d))
-  have := hrk' ⟨⊥, Ideal.isPrime_bot⟩
-  rw [h] at this
-  exact this
-
 end transfer
 
 section finite_of_norm

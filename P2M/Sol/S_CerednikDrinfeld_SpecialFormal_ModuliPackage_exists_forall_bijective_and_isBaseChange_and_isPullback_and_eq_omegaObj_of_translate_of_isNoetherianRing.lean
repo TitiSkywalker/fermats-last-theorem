@@ -58,11 +58,6 @@ def algHomOfComp (R : Type) {B L L' : Type} [CommRing R] [CommRing B] [CommRing 
     [IsScalarTower R B L'] (g : L →+* L') (hg : g.comp (algebraMap B L) = algebraMap B L') (x : L) :
     algHomOfComp R g hg x = g x := rfl
 
-theorem coe_algHomOfComp (R : Type) {B L L' : Type} [CommRing R] [CommRing B] [CommRing L] [CommRing L']
-    [Algebra R B] [Algebra B L] [Algebra R L] [IsScalarTower R B L] [Algebra B L'] [Algebra R L']
-    [IsScalarTower R B L'] (g : L →+* L') (hg : g.comp (algebraMap B L) = algebraMap B L') :
-    (algHomOfComp R g hg : L →+* L') = g := rfl
-
 section Frame
 
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [CharP k p] [IsAlgClosed k]
@@ -139,10 +134,6 @@ omit ι hΦ hΦ4 M η hM hη₁ hη₂ hη₃ in
 @[scoped simp] theorem coe_zpAlgHom {L C : Type} [CommRing L] [CommRing C] [Algebra ℤ_[p] L] [Algebra ℤ_[p] C] (φ : L →+* C)
     (h : ∀ r : ℤ_[p], φ (algebraMap ℤ_[p] L r) = algebraMap ℤ_[p] C r) : (zpAlgHom φ h : L →+* C) = φ :=
   RingHom.ext fun _ => rfl
-
-omit ι hΦ hΦ4 M η hM hη₁ hη₂ hη₃ in
-theorem zpAlgHom_apply {L C : Type} [CommRing L] [CommRing C] [Algebra ℤ_[p] L] [Algebra ℤ_[p] C] (φ : L →+* C)
-    (h : ∀ r : ℤ_[p], φ (algebraMap ℤ_[p] L r) = algebraMap ℤ_[p] C r) (x : L) : zpAlgHom φ h x = φ x := rfl
 
 omit ι hΦ hΦ4 η hM hη₁ hη₂ hη₃ in
 theorem M_map_congr {B C : Type} [CommRing B] [CommRing C] {ψ : WittVector p k →+* B} {χ : WittVector p k →+* C}

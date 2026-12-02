@@ -18,14 +18,8 @@ theorem zsmul_left (n : ℤ) (a b : K) : B (n • a) b = n • B a b := by
 theorem nsmul_left (n : ℕ) (a b : K) : B (n • a) b = n • B a b := by
   rw [← AddMonoidHom.flip_apply B, map_nsmul, AddMonoidHom.flip_apply]
 
-theorem sub_left (a a' b : K) : B (a - a') b = B a b - B a' b := by
-  rw [map_sub, AddMonoidHom.sub_apply]
-
 theorem add_left (a a' b : K) : B (a + a') b = B a b + B a' b := by
   rw [map_add, AddMonoidHom.add_apply]
-
-theorem neg_left (a b : K) : B (-a) b = - B a b := by
-  rw [map_neg, AddMonoidHom.neg_apply]
 
 theorem skew (halt : ∀ a, B a a = 0) (x y : K) : B x y = - B y x := by
   have h := halt (x + y)

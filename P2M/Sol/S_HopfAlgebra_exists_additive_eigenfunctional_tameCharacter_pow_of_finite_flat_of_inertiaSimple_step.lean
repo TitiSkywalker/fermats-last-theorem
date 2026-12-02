@@ -432,14 +432,6 @@ variable {p : ℕ} [hp : Fact p.Prime]
   (b₀ : B →ₐ[R'] ↥P) (hb₀ : b₀ ≠ eps P)
   (hbij : Function.Bijective (fun a : F => lact P fv a b₀))
 
-omit [NeZero s] in
-theorem one_le_pow_sub_one : 1 ≤ p ^ s - 1 ∨ s = 0 := by
-  rcases Nat.eq_zero_or_pos s with h | h
-  · exact Or.inr h
-  · left
-    have : 2 ≤ p ^ s := le_trans hp.out.two_le (Nat.le_self_pow h.ne' p)
-    omega
-
 theorem mem_of_pow_eq (π' : AlgebraicClosure ℚ) (hπ' : π' ^ (p ^ s - 1) = p) : π' ∈ P := by
   have hps1 : p ^ s - 1 ≠ 0 := by
     have : 2 ≤ p ^ s := le_trans hp.out.two_le (Nat.le_self_pow (NeZero.ne s) p)

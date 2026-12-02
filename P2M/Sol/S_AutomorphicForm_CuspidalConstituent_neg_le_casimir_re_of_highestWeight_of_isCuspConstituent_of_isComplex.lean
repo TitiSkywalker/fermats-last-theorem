@@ -95,10 +95,6 @@ theorem setIntegral_smul_mul_conj (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (a : ℂ) 
   simp only [Pi.smul_apply, smul_eq_mul]
   ring
 
-theorem setIntegral_zero_fun (𝓕 : Set (AdelicGL2 (𝓞 K) K)) :
-    ∫ g in 𝓕, ‖(0 : AdelicGL2 (𝓞 K) K → ℂ) g‖ ^ 2 ∂(adelicGLHaar (Fin 2) (𝓞 K) K) = 0 := by
-  simp
-
 theorem peterssonIntegral_zero_eq (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (u : AdelicGL2 (𝓞 K) K → ℂ) :
     peterssonIntegral K 0 𝓕 u u = ∫ g in 𝓕, u g * conj (u g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) := by
   unfold peterssonIntegral
@@ -285,21 +281,6 @@ variable {w : InfinitePlace K} (hw : w.IsComplex)
 local notation "μK" => adelicGLHaar (Fin 2) (𝓞 K) K
 local notation "Dc" => archDerivAtComplex hw
 
-theorem apply_eq_zero_of_setIntegral_norm_sq_eq_zero
-    (e₁ e₂ : ℝ) (he₁ : 0 < e₁) (he : e₁ < e₂)
-    (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (h𝓕m : MeasurableSet 𝓕)
-    (h𝓕s : 𝓕 ⊆ {g | ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂})
-    (h𝓕 : IsFundamentalDomain (globalPoints (𝓞 K) K).range 𝓕
-      ((μK).restrict {g | ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂}))
-    (hfin : (μK) 𝓕 < ⊤)
-    (y : AdelicGL2 (𝓞 K) K → ℂ) (hyc : Continuous y)
-    (hyG : ∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), y (globalPoints (𝓞 K) K γ * g) = y g)
-    {B : ℝ} (hB : ∀ g : AdelicGL2 (𝓞 K) K, ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂ → ‖y g‖ ≤ B)
-    (g₁ : AdelicGL2 (𝓞 K) K) (hg₁ : ideleNorm K (Matrix.GeneralLinearGroup.det g₁) ∈ Set.Ioo e₁ e₂)
-    (h0 : (∫ g in 𝓕, ‖y g‖ ^ 2 ∂(μK)) = 0) : y g₁ = 0 := by
-  by_contra hne
-  exact setIntegral_norm_sq_ne_zero K e₁ e₂ he₁ he 𝓕 h𝓕m h𝓕s h𝓕 hfin y hyc hyG hB ⟨g₁, hg₁, hne⟩ h0
-
 theorem integrableOn_of_bdd
     {e₁ e₂ : ℝ} (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (h𝓕m : MeasurableSet 𝓕)
     (h𝓕s : 𝓕 ⊆ {g | ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂})
@@ -341,20 +322,6 @@ theorem setIntegral_archDerivAtComplex_mul_conj_eq_neg
   rw [integral_add hi1 hi2] at h0
   linear_combination h0
 
-theorem archDelBarAt_Fm_eq_archDelAt_E (φ : AdelicGL2 (𝓞 K) K → ℂ)
-    (hK : archDerivAtComplex hw .iH φ = 0 ∧ archDerivAtComplex hw .Fm φ = archDerivAtComplex hw .E φ ∧
-      archDerivAtComplex hw .iFm φ = -archDerivAtComplex hw .iE φ) :
-    archDelBarAt hw .Fm φ = archDelAt hw .E φ := by
-  unfold AutomorphicForm.archDelBarAt AutomorphicForm.archDelAt
-  simp only [ArchDir.toComplex, ArchDir.toComplexI, hK.2.1, hK.2.2, smul_neg, sub_eq_add_neg]
-
-theorem archDelBarAt_E_eq_archDelAt_Fm (φ : AdelicGL2 (𝓞 K) K → ℂ)
-    (hK : archDerivAtComplex hw .iH φ = 0 ∧ archDerivAtComplex hw .Fm φ = archDerivAtComplex hw .E φ ∧
-      archDerivAtComplex hw .iFm φ = -archDerivAtComplex hw .iE φ) :
-    archDelBarAt hw .E φ = archDelAt hw .Fm φ := by
-  unfold AutomorphicForm.archDelBarAt AutomorphicForm.archDelAt
-  simp only [ArchDir.toComplex, ArchDir.toComplexI, hK.2.1, hK.2.2, smul_neg, sub_neg_eq_add]
-
 end PartB
 
 section PartB2
@@ -376,109 +343,6 @@ theorem archDerivAtComplex_lin {φ ψ : AdelicGL2 (𝓞 K) K → ℂ}
     (hφ : IsArchSmoothAtComplex hw φ) (hψ : IsArchSmoothAtComplex hw ψ) (a b : ℂ) (d : ArchDirComplex) :
     Dc d (a • φ + b • ψ) = a • Dc d φ + b • Dc d ψ := by
   rw [archDerivAtComplex_add (hφ.smul a) (hψ.smul b), archDerivAtComplex_smul, archDerivAtComplex_smul]
-
-theorem key_L2
-    (a b : ArchDir) (e₁ e₂ : ℝ) (he₁ : 0 < e₁) (he : e₁ < e₂)
-    (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (h𝓕m : MeasurableSet 𝓕)
-    (h𝓕s : 𝓕 ⊆ {g | ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂})
-    (h𝓕 : IsFundamentalDomain (globalPoints (𝓞 K) K).range 𝓕
-      ((μK).restrict {g | ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂}))
-    (hfin : (μK) 𝓕 < ⊤)
-    (x u : AdelicGL2 (𝓞 K) K → ℂ)
-    (hxG : ∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), x (globalPoints (𝓞 K) K γ * g) = x g)
-    (huG : ∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), u (globalPoints (𝓞 K) K γ * g) = u g)
-    (hxc : Continuous x) (huc : Continuous u)
-    (hxs : IsArchSmoothAtComplex hw x) (hus : IsArchSmoothAtComplex hw u)
-    (hDx : ∀ d, Continuous (Dc d x)) (hDu : ∀ d, Continuous (Dc d u))
-    (hDDx : Continuous (Dc .H (Dc .H x)))
-    (B : ℝ) (hB : ∀ g : AdelicGL2 (𝓞 K) K, ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂ →
-      ‖x g‖ ≤ B ∧ ‖u g‖ ≤ B ∧ (∀ d, ‖Dc d x g‖ ≤ B) ∧ (∀ d, ‖Dc d u g‖ ≤ B) ∧ ‖Dc .H (Dc .H x) g‖ ≤ B)
-    (hid : -(archDelAt hw a u + archDelBarAt hw b u) = (1 / 8 : ℂ) • Dc .H (Dc .H x))
-    (hu4 : ∀ g, 4 * u g = Dc a.toComplex x g + Complex.I * Dc a.toComplexI x g
-      + Dc b.toComplex x g - Complex.I * Dc b.toComplexI x g) :
-    2 * (∫ g in 𝓕, ‖u g‖ ^ 2 ∂(μK)) + (1 / 8) * (∫ g in 𝓕, ‖Dc .H x g‖ ^ 2 ∂(μK)) = 0 := by
-
-  have hU : ∀ d, ∫ g in 𝓕, Dc d u g * conj (x g) ∂(μK) = -∫ g in 𝓕, u g * conj (Dc d x g) ∂(μK) := fun d =>
-    setIntegral_archDerivAtComplex_mul_conj_eq_neg hw d e₁ e₂ he₁ he 𝓕 h𝓕m h𝓕s h𝓕 hfin u x huG hxG huc hxc hus hxs
-      (hDu d) (hDx d) B (fun g hg => ⟨(hB g hg).2.1, (hB g hg).1, (hB g hg).2.2.2.1 d, (hB g hg).2.2.1 d⟩)
-  have hH : ∫ g in 𝓕, Dc .H (Dc .H x) g * conj (x g) ∂(μK) = -∫ g in 𝓕, Dc .H x g * conj (Dc .H x g) ∂(μK) :=
-    setIntegral_archDerivAtComplex_mul_conj_eq_neg hw .H e₁ e₂ he₁ he 𝓕 h𝓕m h𝓕s h𝓕 hfin (Dc .H x) x
-      (leftInv_archDerivAtComplex hw hxG .H) hxG (hDx .H) hxc (hxs.archDerivAtComplex .H) hxs hDDx (hDx .H) B
-      (fun g hg => ⟨(hB g hg).2.2.1 .H, (hB g hg).1, (hB g hg).2.2.2.2, (hB g hg).2.2.1 .H⟩)
-
-  have hI : ∀ d, IntegrableOn (fun g => Dc d u g * conj (x g)) 𝓕 (μK) := fun d => by
-    refine integrableOn_of_bdd 𝓕 h𝓕m h𝓕s hfin _ ((hDu d).mul (Complex.continuous_conj.comp hxc)) (C := B * B) ?_
-    intro g hg; rw [norm_mul, Complex.norm_conj]
-    exact mul_le_mul ((hB g hg).2.2.2.1 d) (hB g hg).1 (norm_nonneg _) ((norm_nonneg _).trans ((hB g hg).2.2.2.1 d))
-  have hJ : ∀ d, IntegrableOn (fun g => u g * conj (Dc d x g)) 𝓕 (μK) := fun d => by
-    refine integrableOn_of_bdd 𝓕 h𝓕m h𝓕s hfin _ (huc.mul (Complex.continuous_conj.comp (hDx d))) (C := B * B) ?_
-    intro g hg; rw [norm_mul, Complex.norm_conj]
-    exact mul_le_mul (hB g hg).2.1 ((hB g hg).2.2.1 d) (norm_nonneg _) ((norm_nonneg _).trans (hB g hg).2.1)
-
-  have hint := congrArg (fun F : AdelicGL2 (𝓞 K) K → ℂ => ∫ g in 𝓕, F g * conj (x g) ∂(μK)) hid
-
-  have hR : (∫ g in 𝓕, ((1 / 8 : ℂ) • Dc .H (Dc .H x)) g * conj (x g) ∂(μK))
-      = -(1 / 8 : ℂ) * (((∫ g in 𝓕, ‖Dc .H x g‖ ^ 2 ∂(μK)) : ℝ) : ℂ) := by
-    rw [setIntegral_smul_mul_conj, hH, setIntegral_mul_conj_self_eq]; ring
-
-  have hLpt : ∀ g, (-(archDelAt hw a u + archDelBarAt hw b u)) g * conj (x g)
-      = -(1 / 2 : ℂ) * (Dc a.toComplex u g * conj (x g)) + (Complex.I / 2) * (Dc a.toComplexI u g * conj (x g))
-        - (1 / 2 : ℂ) * (Dc b.toComplex u g * conj (x g)) - (Complex.I / 2) * (Dc b.toComplexI u g * conj (x g)) := by
-    intro g
-    simp only [AutomorphicForm.archDelAt, AutomorphicForm.archDelBarAt, Pi.neg_apply, Pi.add_apply, Pi.smul_apply,
-      Pi.sub_apply, smul_eq_mul]
-    ring
-  have hL : (∫ g in 𝓕, (-(archDelAt hw a u + archDelBarAt hw b u)) g * conj (x g) ∂(μK))
-      = (1 / 2 : ℂ) * (∫ g in 𝓕, u g * conj (Dc a.toComplex x g) ∂(μK))
-        - (Complex.I / 2) * (∫ g in 𝓕, u g * conj (Dc a.toComplexI x g) ∂(μK))
-        + (1 / 2 : ℂ) * (∫ g in 𝓕, u g * conj (Dc b.toComplex x g) ∂(μK))
-        + (Complex.I / 2) * (∫ g in 𝓕, u g * conj (Dc b.toComplexI x g) ∂(μK)) := by
-    have step : (∫ g in 𝓕, (-(archDelAt hw a u + archDelBarAt hw b u)) g * conj (x g) ∂(μK))
-        = ∫ g in 𝓕, ((((fun g => -(1 / 2 : ℂ) * (Dc a.toComplex u g * conj (x g)))
-            + (fun g => (Complex.I / 2) * (Dc a.toComplexI u g * conj (x g))))
-            - (fun g => (1 / 2 : ℂ) * (Dc b.toComplex u g * conj (x g))))
-            - (fun g => (Complex.I / 2) * (Dc b.toComplexI u g * conj (x g)))) g ∂(μK) := by
-      congr 1; funext g; try simp only [Pi.add_apply, Pi.sub_apply]; exact hLpt g
-    rw [step,
-      integral_sub' ((((hI _).const_mul _).add ((hI _).const_mul _)).sub ((hI _).const_mul _)) ((hI _).const_mul _),
-      integral_sub' (((hI _).const_mul _).add ((hI _).const_mul _)) ((hI _).const_mul _),
-      integral_add' ((hI _).const_mul _) ((hI _).const_mul _)]
-    rw [integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul, hU, hU, hU, hU]
-    ring
-
-  have hL' : (1 / 2 : ℂ) * (∫ g in 𝓕, u g * conj (Dc a.toComplex x g) ∂(μK))
-        - (Complex.I / 2) * (∫ g in 𝓕, u g * conj (Dc a.toComplexI x g) ∂(μK))
-        + (1 / 2 : ℂ) * (∫ g in 𝓕, u g * conj (Dc b.toComplex x g) ∂(μK))
-        + (Complex.I / 2) * (∫ g in 𝓕, u g * conj (Dc b.toComplexI x g) ∂(μK))
-      = 2 * (((∫ g in 𝓕, ‖u g‖ ^ 2 ∂(μK)) : ℝ) : ℂ) := by
-    symm
-    have step : (∫ g in 𝓕, 2 * (u g * conj (u g)) ∂(μK))
-        = ∫ g in 𝓕, ((((fun g => (1 / 2 : ℂ) * (u g * conj (Dc a.toComplex x g)))
-            - (fun g => (Complex.I / 2) * (u g * conj (Dc a.toComplexI x g))))
-            + (fun g => (1 / 2 : ℂ) * (u g * conj (Dc b.toComplex x g))))
-            + (fun g => (Complex.I / 2) * (u g * conj (Dc b.toComplexI x g)))) g ∂(μK) := by
-      congr 1; funext g; try simp only [Pi.add_apply, Pi.sub_apply]
-      have h4 := hu4 g
-      have hc4 : conj (4 * u g) = conj (Dc a.toComplex x g) - Complex.I * conj (Dc a.toComplexI x g)
-          + conj (Dc b.toComplex x g) + Complex.I * conj (Dc b.toComplexI x g) := by
-        rw [h4]; simp only [map_add, map_sub, map_mul, Complex.conj_I]; ring
-      have h2 : 2 * (u g * conj (u g)) = (1 / 2 : ℂ) * (u g * conj (4 * u g)) := by
-        rw [map_mul]
-        have : conj (4 : ℂ) = 4 := by apply Complex.ext <;> simp
-        rw [this]; ring
-      rw [h2, hc4]; ring
-    rw [← setIntegral_mul_conj_self_eq, ← integral_const_mul, step,
-      integral_add' ((((hJ _).const_mul _).sub ((hJ _).const_mul _)).add ((hJ _).const_mul _)) ((hJ _).const_mul _),
-      integral_add' (((hJ _).const_mul _).sub ((hJ _).const_mul _)) ((hJ _).const_mul _),
-      integral_sub' ((hJ _).const_mul _) ((hJ _).const_mul _)]
-    rw [integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul]
-  rw [hL, hL', hR] at hint
-
-  have hre := congrArg Complex.re hint
-  simp only [Complex.mul_re, Complex.ofReal_re, Complex.ofReal_im, mul_zero, sub_zero, Complex.neg_re,
-    neg_mul] at hre
-  norm_num at hre
-  linarith
 
 end PartB2
 

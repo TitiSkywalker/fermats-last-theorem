@@ -42,21 +42,6 @@ section BaseFaces
 
 variable (K : Type*) [CommRing K] (p : ℕ) [NeZero p]
 
-theorem tateBase_a₁ : (tateBase K p).a₁ = 1 := by
-  simp only [tateBase, tateLaurent, WeierstrassCurve.map_a₁, tatePowerSeries_a₁, map_one]
-
-theorem tateBase_a₂ : (tateBase K p).a₂ = 0 := by
-  simp only [tateBase, tateLaurent, WeierstrassCurve.map_a₂, tatePowerSeries_a₂, map_zero]
-
-theorem tateBase_a₃ : (tateBase K p).a₃ = 0 := by
-  simp only [tateBase, tateLaurent, WeierstrassCurve.map_a₃, tatePowerSeries_a₃, map_zero]
-
-theorem tateBase_a₄ : (tateBase K p).a₄ = qExpand K p (laurentOfInt K tateA4) := by
-  simp only [tateBase, WeierstrassCurve.map_a₄, tateLaurent_a₄]
-
-theorem tateBase_a₆ : (tateBase K p).a₆ = qExpand K p (laurentOfInt K tateA6) := by
-  simp only [tateBase, WeierstrassCurve.map_a₆, tateLaurent_a₆]
-
 end BaseFaces
 
 section SlotSubstAPI

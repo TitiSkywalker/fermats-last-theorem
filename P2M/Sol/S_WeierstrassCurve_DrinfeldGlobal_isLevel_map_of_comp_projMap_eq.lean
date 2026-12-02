@@ -28,12 +28,6 @@ p2m_export "WeierstrassCurve.DrinfeldGlobal" "GroupLaws RawDrinfeldPair.IsLevel 
 namespace LevelMap
 p2m_open "WeierstrassCurve.DrinfeldGlobal WeierstrassCurve"
 
-theorem comap_injective_of_isIso {X Y : Scheme.{u}} (θ : X ⟶ Y) [IsIso θ] {I J : Y.IdealSheafData}
-    (h : I.comap θ = J.comap θ) : I = J := by
-  have : ∀ K : Y.IdealSheafData, K = (K.comap θ).comap (inv θ) := fun K ↦ by
-    rw [← Scheme.IdealSheafData.comap_comp, IsIso.inv_hom_id, Scheme.IdealSheafData.comap_id]
-  rw [this I, this J, h]
-
 end WeierstrassCurve.DrinfeldGlobal.LevelMap
 
 open WeierstrassCurve.DrinfeldGlobal.LevelMap in

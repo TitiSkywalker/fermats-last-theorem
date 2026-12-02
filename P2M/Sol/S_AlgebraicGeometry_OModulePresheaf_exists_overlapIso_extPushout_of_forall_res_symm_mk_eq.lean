@@ -111,11 +111,6 @@ theorem lin_apply {X : Type u} [AddCommGroup X] [Module B X] (w : Fin r → X) (
     lin w v = ∑ m, v m • w m := by
   simp only [lin, LinearMap.sum_apply, LinearMap.smulRight_apply, LinearMap.proj_apply]
 
-theorem lin_single {X : Type u} [AddCommGroup X] [Module B X] (w : Fin r → X) (m : Fin r) :
-    lin w (Pi.single m (1 : B) : Fin r → B) = w m := by
-  rw [lin_apply]
-  simp only [Pi.single_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-
 end Lin
 
 section Res
@@ -127,10 +122,6 @@ noncomputable abbrev ρ {U U' : P.Opens} (h : U' ≤ U) : Γ(P, U) →+* Γ(P, U
 theorem ρ_ρ {U U' U'' : P.Opens} (h : U' ≤ U) (h' : U'' ≤ U') (a : Γ(P, U)) : ρ h' (ρ h a) = ρ (h'.trans h) a := by
   show (P.presheaf.map (homOfLE h).op ≫ P.presheaf.map (homOfLE h').op).hom a = _
   rw [← P.presheaf.map_comp]; rfl
-
-theorem ρ_refl {U : P.Opens} (a : Γ(P, U)) : ρ (le_refl U) a = a := by
-  show (P.presheaf.map (homOfLE (le_refl U)).op).hom a = a
-  rw [Subsingleton.elim (homOfLE (le_refl U)).op (𝟙 _), P.presheaf.map_id]; rfl
 
 noncomputable def gammaRes {V W : P.Opens} (h : W ≤ V) {r r' : ℕ} (γ : (Fin r → Γ(P, V)) →ₗ[Γ(P, V)] (Fin r' → Γ(P, V))) :
     (Fin r → Γ(P, W)) →ₗ[Γ(P, W)] (Fin r' → Γ(P, W)) :=
@@ -164,18 +155,6 @@ theorem phiRes_res (GK : OModulePresheaf q) {V W W' : P.Opens} (h : W ≤ V) (h'
     (φ : (Fin r → Γ(P, V)) →ₗ[Γ(P, V)] GK.obj V) (v : Fin r → Γ(P, W)) :
     phiRes GK (h'.trans h) φ (fun m => ρ h' (v m)) = GK.res h' (phiRes GK h φ v) := by
   simp only [phiRes_apply, map_sum, GK.res_smul, GK.res_res]
-
-theorem gammaRes_refl {V : P.Opens} {r r' : ℕ} (γ : (Fin r → Γ(P, V)) →ₗ[Γ(P, V)] (Fin r' → Γ(P, V))) (v : Fin r → Γ(P, V)) :
-    gammaRes (le_refl V) γ v = γ v := by
-  rw [gammaRes_apply, apply_eq_sum_single γ v]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  congr 1; funext m'; exact ρ_refl _
-
-theorem phiRes_refl (GK : OModulePresheaf q) {V : P.Opens} {r : ℕ} (φ : (Fin r → Γ(P, V)) →ₗ[Γ(P, V)] GK.obj V)
-    (v : Fin r → Γ(P, V)) : phiRes GK (le_refl V) φ v = φ v := by
-  rw [phiRes_apply, apply_eq_sum_single φ v]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [GK.res_refl_apply]
 
 end ResTrans
 

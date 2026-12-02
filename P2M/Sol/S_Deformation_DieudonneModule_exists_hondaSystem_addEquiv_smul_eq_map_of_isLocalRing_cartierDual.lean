@@ -159,12 +159,6 @@ theorem p_nsmul_eq_zero [CharP k p]
   add_smul a b z := act_add hθ_add a b z
   zero_smul z := act_zero hθ_add z
 
-theorem moduleK_smul_def
-    (hθ_mul : ∀ a b : k, θ (a * b) = (θ a).comp (θ b)) (hθ_one : θ 1 = BialgHom.id ℤ_[p] H)
-    (hθ_add : ∀ a b : k, toConv (θ (a + b) : H →ₐ[ℤ_[p]] H) =
-      toConv (θ a : H →ₐ[ℤ_[p]] H) * toConv (θ b : H →ₐ[ℤ_[p]] H)) (a : k) (z) :
-    (letI := moduleK hθ_mul hθ_one hθ_add; a • z) = DieudonneModule.map (ZMod p) p (σ p H (θ a)) z := rfl
-
 end S17KHonda
 
 open S17KHonda WithConv Deformation in

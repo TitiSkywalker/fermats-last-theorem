@@ -145,9 +145,6 @@ theorem smoothOfRelativeDimension_one_pullback_snd_toBase_of_charts
 
 variable (K₀ : Type u) [Field K₀] [Algebra R K₀] [IsFractionRing R K₀] [Algebra K₀ F] [IsScalarTower R K₀ F]
 
-theorem chartAlg_eq_chartRing (S : Set F) :
-    chartAlg K₀ F S = AlgebraicCurve.CurveModel.chartRing K₀ S := rfl
-
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
 

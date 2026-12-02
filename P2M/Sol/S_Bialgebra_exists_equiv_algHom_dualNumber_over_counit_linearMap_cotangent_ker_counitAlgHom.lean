@@ -70,10 +70,6 @@ lemma proj_one : proj (k := k) (B := B) 1 = 0 := by
   ext
   simp
 
-lemma proj_algebraMap (r : k) : proj (k := k) (B := B) (algebraMap k B r) = 0 := by
-  ext
-  simp
-
 lemma toCotangent_proj_mul (a b : B) :
     (augIdeal k B).toCotangent (proj (a * b)) =
       Bialgebra.counitAlgHom k B a • (augIdeal k B).toCotangent (proj b) +

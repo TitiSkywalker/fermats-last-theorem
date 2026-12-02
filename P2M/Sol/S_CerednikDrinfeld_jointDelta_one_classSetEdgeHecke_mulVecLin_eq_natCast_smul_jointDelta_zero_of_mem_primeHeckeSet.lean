@@ -25,8 +25,6 @@ local notation "𝔹" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 def scalarUnit (q : ℚ) (hq : q ≠ 0) : (ℍ[ℚ, a, b])ˣ :=
   Units.map (algebraMap ℚ ℍ[ℚ, a, b]).toMonoidHom (Units.mk0 q hq)
 
-theorem val_scalarUnit (q : ℚ) (hq : q ≠ 0) : ((scalarUnit q hq : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) = algebraMap ℚ ℍ[ℚ, a, b] q := rfl
-
 theorem val_finiteIdeleDiagonal_scalarUnit (q : ℚ) (hq : q ≠ 0) :
     ((Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] (scalarUnit q hq) : (𝔹)ˣ) : 𝔹) = algebraMap ℚ (𝔹) q := by
   rw [Algebra.TensorProduct.algebraMap_apply]

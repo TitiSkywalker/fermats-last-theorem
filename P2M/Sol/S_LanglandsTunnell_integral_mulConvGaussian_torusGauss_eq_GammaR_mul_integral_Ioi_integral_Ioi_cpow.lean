@@ -21,9 +21,6 @@ theorem E_mul (a b : ℝ) : E a * E b = E (a + b) := by
 theorem norm_E (w : ℝ) : ‖E w‖ = Real.exp (-(Real.pi * w)) := by
   rw [E, norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
 
-theorem E_ne_zero (w : ℝ) : E w ≠ 0 := by
-  rw [E]; exact ofReal_ne_zero.mpr (Real.exp_pos _).ne'
-
 theorem measurable_E : Measurable E := by
   unfold E; exact Complex.measurable_ofReal.comp (by fun_prop)
 
@@ -51,9 +48,6 @@ theorem sq_cpow {t : ℝ} (ht : 0 < t) (r : ℂ) :
     have : ((Real.log t : ℂ) * ((2:ℝ) : ℂ)).im = 0 := by rw [← ofReal_mul, ofReal_im]
     push_cast at this ⊢
     rw [this]; exact pi_pos.le
-
-theorem cpow_ofReal_ne_zero {x : ℝ} (hx : 0 < x) (r : ℂ) : (x : ℂ) ^ r ≠ 0 := by
-  rw [Ne, cpow_eq_zero_iff, not_and_or]; exact Or.inl (ofReal_ne_zero.mpr hx.ne')
 
 theorem norm_ofReal_cpow {x : ℝ} (hx : 0 < x) (r : ℂ) : ‖(x : ℂ) ^ r‖ = x ^ r.re :=
   norm_cpow_eq_rpow_re_of_pos hx r
@@ -203,11 +197,6 @@ theorem norm_SC (K c : ℂ) (u : ℝ) {s : ℝ} (hs : 0 < s) : ‖SC K c u s‖ 
   simp only [SC, SR, norm_mul, norm_ofReal_cpow hs, norm_E, sub_re, one_re]
   rw [norm_ofReal_cpow (by positivity)]
   simp [neg_div, neg_re, div_ofNat_re]
-
-theorem measurable_SC (K c : ℂ) (u : ℝ) : Measurable (SC K c u) := by
-  unfold SC
-  refine ((Complex.measurable_ofReal.pow_const _).mul ?_).mul (measurable_E.comp (by fun_prop))
-  exact (Complex.measurable_ofReal.comp (by fun_prop)).pow_const _
 
 theorem measurable_SR (K c : ℝ) (u : ℝ) : Measurable (SR K c u) := by
   unfold SR

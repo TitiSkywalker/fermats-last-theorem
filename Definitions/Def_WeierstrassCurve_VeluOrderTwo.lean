@@ -35,15 +35,6 @@ def velu2QuadDisc (x₀ : R) : R :=
 lemma velu2QuadDisc_def (x₀ : R) :
     W.velu2QuadDisc x₀ = W.b₂ ^ 2 - 8 * W.b₂ * x₀ - 48 * x₀ ^ 2 - 32 * W.b₄ := rfl
 
-lemma velu2QuadDisc_eq_disc_cofactor (x₀ : R) :
-    W.velu2QuadDisc x₀
-      = (W.b₂ + 4 * x₀) ^ 2 - 16 * (4 * x₀ ^ 2 + W.b₂ * x₀ + 2 * W.b₄) := by
-  simp only [velu2QuadDisc]; ring
-
-lemma map_velu2QuadDisc {S : Type*} [CommRing S] (f : R →+* S) (x₀ : R) :
-    (W.map f).velu2QuadDisc (f x₀) = f (W.velu2QuadDisc x₀) := by
-  simp only [velu2QuadDisc, map_b₂, map_b₄, map_sub, map_mul, map_pow, map_ofNat]
-
 end CommRing
 
 end WeierstrassCurve

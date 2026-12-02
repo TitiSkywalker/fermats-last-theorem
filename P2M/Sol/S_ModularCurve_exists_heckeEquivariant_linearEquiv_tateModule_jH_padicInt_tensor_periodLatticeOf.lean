@@ -51,10 +51,6 @@ def tateMap (p : ℕ) [Fact p.Prime] (f : M →+ M') : TateModule p M →ₗ[ℤ
 @[scoped simp] theorem coe_tateMap_apply (f : M →+ M') (x : TateModule p M) (n : ℕ) :
     ((tateMap p f x : TateModule p M') : ℕ → M') n = f ((x : ℕ → M) n) := rfl
 
-theorem tateMap_comp_apply (f : M →+ M') (g : M' →+ M'') (x : TateModule p M) :
-    tateMap p (g.comp f) x = tateMap p g (tateMap p f x) :=
-  Subtype.ext (funext fun _ => rfl)
-
 theorem tateMap_injective (f : M →+ M') (hf : Function.Injective f) :
     Function.Injective (tateMap p f) := by
   intro x y h
@@ -122,9 +118,6 @@ theorem divLevel_succ_natCast_smul (n : ℕ) (v : V) :
     divLevel K p Λ (n + 1) (((p : ℕ) : ℤ) • v) = divLevel K p Λ n v := by
   rw [divLevel_apply, divLevel_apply, natCast_zsmul_eq K p, smul_smul, pow_succ, mul_inv,
     inv_mul_cancel_right₀ (natCast_ne_zero_K K p)]
-
-theorem divLevel_zero (v : V) : divLevel K p Λ 0 v = Submodule.Quotient.mk v := by
-  rw [divLevel_apply, pow_zero, inv_one, one_smul]
 
 theorem divLevel_coe_eq_of_eq_add (n : ℕ) (l₁ l₂ μ : Λ) (h : l₁ = l₂ + ((p ^ n : ℕ) : ℤ) • μ) :
     divLevel K p Λ n (l₁ : V) = divLevel K p Λ n (l₂ : V) := by
@@ -503,9 +496,6 @@ theorem TV_mem (g : Gen M S) : ∀ v ∈ Lat M H, TV M H S g v ∈ Lat M H := by
 
 def TΛ (g : Gen M S) : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M H) :=
   ((TV M H S g).restrictScalars ℤ).restrict (TV_mem M H S g)
-
-theorem coe_TΛ (g : Gen M S) (l : ↥(Lat M H)) :
-    ((TΛ M H S g l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) = TV M H S g l := rfl
 
 variable {p : ℕ} [Fact p.Prime]
 

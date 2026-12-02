@@ -41,13 +41,6 @@ theorem eq_of_forall_pos_le_iff {a b : ℚ} (ha : 0 ≤ a) (hb : 0 ≤ b) (h : �
     · rw [← h0]; exact ha
     · exact (h b hpos).2 le_rfl
 
-theorem upperRamificationIndex_pos {v : ℚ} (hv : 0 < v) : 0 < upperRamificationIndex R Γ v := by
-  by_contra h0
-  have h0' : upperRamificationIndex R Γ v = 0 := by omega
-  have := le_herbrandPhi_upperRamificationIndex (R := R) (G := Γ) v
-  rw [h0', Nat.cast_zero, herbrandPhi_zero] at this
-  exact absurd this (not_le.mpr hv)
-
 theorem upperRamificationIndex_le_iff {v : ℚ} {n : ℕ} :
     upperRamificationIndex R Γ v ≤ n ↔ v ≤ herbrandPhi R Γ n := by
   constructor

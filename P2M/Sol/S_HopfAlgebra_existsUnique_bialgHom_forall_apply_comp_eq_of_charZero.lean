@@ -28,12 +28,6 @@ theorem isGalois_algClosure (K : Type) [Field K] [CharZero K] (Kbar : Type) [Fie
   haveI : Algebra.IsSeparable K Kbar := Algebra.IsAlgebraic.isSeparable_of_perfectField
   exact IsGalois.mk
 
-theorem isAlgClosed_of_isAlgClosure (K : Type) [Field K] (Kbar : Type) [Field Kbar] [Algebra K Kbar]
-    [IsAlgClosure K Kbar] : IsAlgClosed Kbar := IsAlgClosure.isAlgClosed K
-
-theorem isAlgebraic_of_isAlgClosure (K : Type) [Field K] (Kbar : Type) [Field Kbar] [Algebra K Kbar]
-    [IsAlgClosure K Kbar] : Algebra.IsAlgebraic K Kbar := IsAlgClosure.isAlgebraic
-
 theorem sep (K : Type) [Field K] [CharZero K] (Kbar : Type) [Field Kbar] [Algebra K Kbar]
     [IsAlgClosure K Kbar] (E : Type) [CommRing E] [HopfAlgebra K E] [Module.Finite K E]
     (x : E) (hx : ∀ θ : E →ₐ[K] Kbar, θ x = 0) : x = 0 := by

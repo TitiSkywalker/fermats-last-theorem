@@ -30,76 +30,18 @@ theorem rot_add (s t : ℝ) : rot (s + t) = rot s * rot t := by
   fin_cases i <;> fin_cases j <;>
     simp [rot, Matrix.mul_apply, Fin.sum_univ_two, Real.cos_add, Real.sin_add] <;> ring
 
-theorem det_rot (θ : ℝ) : (rot θ).det = 1 := by
-  rw [rot, Matrix.det_fin_two_of]
-  have h := Real.cos_sq_add_sin_sq θ
-  linear_combination h
-
 theorem rot_mul_rot_neg (θ : ℝ) : rot θ * rot (-θ) = 1 := by
   rw [← rot_add, add_neg_cancel, rot_zero]
 
 theorem rot_neg_mul_rot (θ : ℝ) : rot (-θ) * rot θ = 1 := by
   rw [← rot_add, neg_add_cancel, rot_zero]
 
-theorem row_sq_rot (θ x y : ℝ) :
-    (x * rot θ 0 0 + y * rot θ 1 0) ^ 2 + (x * rot θ 0 1 + y * rot θ 1 1) ^ 2 = x ^ 2 + y ^ 2 := by
-  simp only [rot_apply_00, rot_apply_01, rot_apply_10, rot_apply_11]
-  have h := Real.cos_sq_add_sin_sq θ
-  linear_combination (x ^ 2 + y ^ 2) * h
-
-theorem norm_det_rot (θ : ℝ) : ‖(rot θ).det‖ = 1 := by
-  rw [det_rot, norm_one]
-
-theorem norm_row_sq_rot (θ x y : ℝ) :
-    ‖x * rot θ 0 0 + y * rot θ 1 0‖ ^ 2 + ‖x * rot θ 0 1 + y * rot θ 1 1‖ ^ 2 = ‖x‖ ^ 2 + ‖y‖ ^ 2 := by
-  simp only [Real.norm_eq_abs, sq_abs]
-  exact row_sq_rot θ x y
-
-theorem continuous_rot : Continuous rot := by
-  refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j
-  · show Continuous fun θ => Real.cos θ
-    exact Real.continuous_cos
-  · show Continuous fun θ => -Real.sin θ
-    exact Real.continuous_sin.neg
-  · show Continuous fun θ => Real.sin θ
-    exact Real.continuous_sin
-  · show Continuous fun θ => Real.cos θ
-    exact Real.continuous_cos
-
-theorem contDiff_rot_apply (i j : Fin 2) : ContDiff ℝ ∞ (fun θ => rot θ i j) := by
-  fin_cases i <;> fin_cases j
-  · show ContDiff ℝ ∞ fun θ => Real.cos θ
-    exact Real.contDiff_cos
-  · show ContDiff ℝ ∞ fun θ => -Real.sin θ
-    exact Real.contDiff_sin.neg
-  · show ContDiff ℝ ∞ fun θ => Real.sin θ
-    exact Real.contDiff_sin
-  · show ContDiff ℝ ∞ fun θ => Real.cos θ
-    exact Real.contDiff_cos
-
 def rotGL (θ : ℝ) : GL (Fin 2) ℝ :=
   ⟨rot θ, rot (-θ), rot_mul_rot_neg θ, rot_neg_mul_rot θ⟩
 
 @[scoped simp] theorem coe_rotGL (θ : ℝ) : ((rotGL θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = rot θ := rfl
 
-theorem rotGL_zero : rotGL 0 = 1 := Units.ext rot_zero
-
-theorem rotGL_add (s t : ℝ) : rotGL (s + t) = rotGL s * rotGL t := Units.ext (rot_add s t)
-
-theorem continuous_rotGL : Continuous rotGL := by
-  refine Units.continuous_iff.2 ⟨continuous_rot, ?_⟩
-  show Continuous fun θ => rot (-θ)
-  exact continuous_rot.comp continuous_neg
-
 variable (g : Matrix (Fin 2) (Fin 2) ℝ)
-
-def weylUnip (u : ℝ) : Matrix (Fin 2) (Fin 2) ℝ := !![0, 1; 1, 0] * !![1, u; 0, 1] * g
-
-theorem weylUnip_eq (u : ℝ) :
-    weylUnip g u = !![g 1 0, g 1 1; g 0 0 + u * g 1 0, g 0 1 + u * g 1 1] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [weylUnip, Matrix.mul_apply, Fin.sum_univ_two]
 
 def botNormSq : ℝ := g 1 0 ^ 2 + g 1 1 ^ 2
 
@@ -133,9 +75,6 @@ theorem norm_dir_pos (hg : g.det ≠ 0) : 0 < ‖dir g‖ := by
   have h := norm_dir_sq g
   have hA := botNormSq_pos hg
   nlinarith [norm_nonneg (dir g)]
-
-theorem dir_ne_zero (hg : g.det ≠ 0) : dir g ≠ 0 :=
-  norm_pos_iff.1 (norm_dir_pos hg)
 
 theorem botRow_eq (hg : g.det ≠ 0) (u : ℝ) : botRow g u = dir g * ((u : ℂ) - center g) := by
   have hA : botNormSq g ≠ 0 := (botNormSq_pos hg).ne'
@@ -195,56 +134,15 @@ theorem rad_sq_eq (hg : g.det ≠ 0) (u : ℝ) :
   rw [Complex.normSq_add_mul_I]
   field_simp
 
-theorem abs_det_div_sqrt_le_rad (hg : g.det ≠ 0) (u : ℝ) :
-    |g.det| / Real.sqrt (botNormSq g) ≤ rad g u := by
-  have hA := botNormSq_pos hg
-  have hdir : ‖dir g‖ = Real.sqrt (botNormSq g) := by
-    rw [← norm_dir_sq, Real.sqrt_sq (norm_nonneg _)]
-  have hs : 0 < Real.sqrt (botNormSq g) := Real.sqrt_pos.2 hA
-  have h1 : |g.det| ≤ ‖(u : ℂ) - center g‖ * botNormSq g :=
-    (div_le_iff₀ hA).1 (abs_det_div_le_norm_sub_center hg u)
-  rw [rad_eq hg, hdir, div_le_iff₀ hs]
-  calc |g.det| ≤ ‖(u : ℂ) - center g‖ * botNormSq g := h1
-    _ = Real.sqrt (botNormSq g) * ‖(u : ℂ) - center g‖ * Real.sqrt (botNormSq g) := by
-        rw [mul_comm (Real.sqrt (botNormSq g)) _, mul_assoc, Real.mul_self_sqrt hA.le]
-
 variable (g)
 
 def logLine (u : ℝ) : ℂ := Complex.log ((u : ℂ) - center g)
 
-def angle (u : ℝ) : ℝ := Complex.arg (dir g) + (logLine g u).im
-
 variable {g}
-
-theorem angle_eq_arg_add_arg (g : Matrix (Fin 2) (Fin 2) ℝ) (u : ℝ) :
-    angle g u = Complex.arg (dir g) + Complex.arg ((u : ℂ) - center g) := by
-  rw [angle, logLine, Complex.log_im]
 
 theorem log_rad_eq (hg : g.det ≠ 0) (u : ℝ) : Real.log (rad g u) = Real.log ‖dir g‖ + (logLine g u).re := by
   rw [rad_eq hg, Real.log_mul (norm_dir_pos hg).ne' (norm_pos_iff.2 (sub_center_ne_zero hg u)).ne', logLine,
     Complex.log_re]
-
-theorem exp_angle_mul_I (hg : g.det ≠ 0) (u : ℝ) :
-    Complex.exp (angle g u * Complex.I) = botRow g u / rad g u := by
-  have h1 : Complex.exp (Complex.arg (dir g) * Complex.I) = dir g / ‖dir g‖ := by
-    rw [eq_div_iff (Complex.ofReal_ne_zero.2 (norm_dir_pos hg).ne')]
-    exact (mul_comm _ _).trans (Complex.norm_mul_exp_arg_mul_I (dir g))
-  have h2 : Complex.exp (Complex.arg ((u : ℂ) - center g) * Complex.I)
-      = ((u : ℂ) - center g) / ‖(u : ℂ) - center g‖ := by
-    rw [eq_div_iff (Complex.ofReal_ne_zero.2 (norm_pos_iff.2 (sub_center_ne_zero hg u)).ne')]
-    exact (mul_comm _ _).trans (Complex.norm_mul_exp_arg_mul_I _)
-  rw [angle_eq_arg_add_arg, Complex.ofReal_add, add_mul, Complex.exp_add, h1, h2, div_mul_div_comm,
-    ← botRow_eq hg, rad_eq hg, Complex.ofReal_mul]
-
-theorem cos_angle (hg : g.det ≠ 0) (u : ℝ) : Real.cos (angle g u) = (g 0 1 + u * g 1 1) / rad g u := by
-  have h := congrArg Complex.re (exp_angle_mul_I hg u)
-  rw [Complex.exp_ofReal_mul_I_re, Complex.div_ofReal_re] at h
-  rw [h, botRow]
-
-theorem sin_angle (hg : g.det ≠ 0) (u : ℝ) : Real.sin (angle g u) = (g 0 0 + u * g 1 0) / rad g u := by
-  have h := congrArg Complex.im (exp_angle_mul_I hg u)
-  rw [Complex.exp_ofReal_mul_I_im, Complex.div_ofReal_im] at h
-  rw [h, botRow]
 
 variable (g)
 
@@ -260,54 +158,11 @@ variable {g}
 theorem det_borel (hg : g.det ≠ 0) (u : ℝ) : (borel g u).det = -g.det := by
   rw [borel, Matrix.det_fin_two_of, mul_zero, sub_zero, div_mul_cancel₀ _ (rad_pos hg u).ne']
 
-theorem weylUnip_eq_borel_mul_rot (hg : g.det ≠ 0) (u : ℝ) : weylUnip g u = borel g u * rot (angle g u) := by
-  have hr : rad g u ≠ 0 := (rad_pos hg u).ne'
-  have hr2 := rad_sq g u
-  have hD := Matrix.det_fin_two g
-
-  set P : ℝ := g 0 0 + u * g 1 0 with hP
-  set Q : ℝ := g 0 1 + u * g 1 1 with hQ
-  have hc : Real.cos (angle g u) = Q / rad g u := cos_angle hg u
-  have hs : Real.sin (angle g u) = P / rad g u := sin_angle hg u
-  have e00 : -g.det / rad g u * (Q / rad g u)
-      + (g 1 0 * P + g 1 1 * Q) / rad g u * (P / rad g u) = g 1 0 := by
-    rw [div_mul_div_comm, div_mul_div_comm, ← add_div, div_eq_iff (mul_ne_zero hr hr), ← sq, hr2, hD,
-      hP, hQ]
-    ring
-  have e01 : -g.det / rad g u * (-(P / rad g u))
-      + (g 1 0 * P + g 1 1 * Q) / rad g u * (Q / rad g u) = g 1 1 := by
-    rw [mul_neg, div_mul_div_comm, div_mul_div_comm, ← sub_eq_neg_add, div_sub_div_same,
-      div_eq_iff (mul_ne_zero hr hr), ← sq, hr2, hD, hP, hQ]
-    ring
-  have e10 : (0 : ℝ) * (Q / rad g u) + rad g u * (P / rad g u) = P := by
-    rw [zero_mul, zero_add, mul_div_cancel₀ _ hr]
-  have e11 : (0 : ℝ) * (-(P / rad g u)) + rad g u * (Q / rad g u) = Q := by
-    rw [zero_mul, zero_add, mul_div_cancel₀ _ hr]
-  rw [weylUnip_eq, borel, rot, Matrix.mul_fin_two, hc, hs, ← hP, ← hQ, e00, e01, e10, e11]
-
 def borelGL (hg : g.det ≠ 0) (u : ℝ) : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (borel g u) (by rw [det_borel hg]; exact neg_ne_zero.2 hg)
 
 @[scoped simp] theorem coe_borelGL (hg : g.det ≠ 0) (u : ℝ) :
     ((borelGL hg u : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = borel g u := rfl
-
-def weylR : GL (Fin 2) ℝ :=
-  ⟨!![0, 1; 1, 0], !![0, 1; 1, 0],
-    by simp [Matrix.one_fin_two],
-    by simp [Matrix.one_fin_two]⟩
-
-def unipR (u : ℝ) : GL (Fin 2) ℝ :=
-  ⟨!![1, u; 0, 1], !![1, -u; 0, 1],
-    by simp [Matrix.one_fin_two],
-    by simp [Matrix.one_fin_two]⟩
-
-theorem weylR_mul_unipR_mul_eq (g : GL (Fin 2) ℝ) (u : ℝ) :
-    weylR * unipR u * g
-      = borelGL (g := (g : Matrix (Fin 2) (Fin 2) ℝ)) (Matrix.GeneralLinearGroup.det_ne_zero g) u
-        * rotGL (angle (g : Matrix (Fin 2) (Fin 2) ℝ) u) := by
-  apply Units.ext
-  simp only [Units.val_mul, coe_borelGL, coe_rotGL]
-  exact weylUnip_eq_borel_mul_rot (Matrix.GeneralLinearGroup.det_ne_zero g) u
 
 def invTower (g : Matrix (Fin 2) (Fin 2) ℝ) (k : ℕ) (u : ℝ) : ℂ :=
   (-1) ^ k * (k ! : ℂ) * ((u : ℂ) - center g) ^ (-1 - (k : ℤ))
@@ -337,39 +192,10 @@ theorem hasDerivAt_invTower (hg : g.det ≠ 0) (k : ℕ) (u : ℝ) :
   push_cast
   ring
 
-theorem hasDerivAt_im {F : ℝ → ℂ} {F' : ℂ} {u : ℝ} (h : HasDerivAt F F' u) :
-    HasDerivAt (fun y => (F y).im) F'.im u := by
-  have h2 := Complex.imCLM.hasFDerivAt.comp_hasDerivAt u h
-  simpa [Function.comp_def] using h2
-
 theorem hasDerivAt_re {F : ℝ → ℂ} {F' : ℂ} {u : ℝ} (h : HasDerivAt F F' u) :
     HasDerivAt (fun y => (F y).re) F'.re u := by
   have h2 := Complex.reCLM.hasFDerivAt.comp_hasDerivAt u h
   simpa [Function.comp_def] using h2
-
-theorem iteratedDeriv_logLine_succ (hg : g.det ≠ 0) (k : ℕ) :
-    iteratedDeriv (k + 1) (logLine g) = invTower g k := by
-  induction k with
-  | zero =>
-    rw [zero_add, iteratedDeriv_one]
-    funext u
-    exact (hasDerivAt_logLine hg u).deriv
-  | succ k ih =>
-    rw [iteratedDeriv_succ, ih]
-    funext u
-    exact (hasDerivAt_invTower hg k u).deriv
-
-theorem iteratedDeriv_im_logLine_succ (hg : g.det ≠ 0) (k : ℕ) :
-    iteratedDeriv (k + 1) (fun u => (logLine g u).im) = fun u => (invTower g k u).im := by
-  induction k with
-  | zero =>
-    rw [zero_add, iteratedDeriv_one]
-    funext u
-    exact (hasDerivAt_im (hasDerivAt_logLine hg u)).deriv
-  | succ k ih =>
-    rw [iteratedDeriv_succ, ih]
-    funext u
-    exact (hasDerivAt_im (hasDerivAt_invTower hg k u)).deriv
 
 theorem iteratedDeriv_re_logLine_succ (hg : g.det ≠ 0) (k : ℕ) :
     iteratedDeriv (k + 1) (fun u => (logLine g u).re) = fun u => (invTower g k u).re := by
@@ -383,36 +209,11 @@ theorem iteratedDeriv_re_logLine_succ (hg : g.det ≠ 0) (k : ℕ) :
     funext u
     exact (hasDerivAt_re (hasDerivAt_invTower hg k u)).deriv
 
-theorem iteratedDeriv_angle_succ (hg : g.det ≠ 0) (k : ℕ) (u : ℝ) :
-    iteratedDeriv (k + 1) (angle g) u = (invTower g k u).im := by
-  have h : angle g = fun u => Complex.arg (dir g) + (logLine g u).im := rfl
-  rw [h, iteratedDeriv_const_add (Nat.succ_pos k), iteratedDeriv_im_logLine_succ hg k]
-
 theorem iteratedDeriv_log_rad_succ (hg : g.det ≠ 0) (k : ℕ) (u : ℝ) :
     iteratedDeriv (k + 1) (fun u => Real.log (rad g u)) u = (invTower g k u).re := by
   have h : (fun u => Real.log (rad g u)) = fun u => Real.log ‖dir g‖ + (logLine g u).re :=
     funext (log_rad_eq hg)
   rw [h, iteratedDeriv_const_add (Nat.succ_pos k), iteratedDeriv_re_logLine_succ hg k]
-
-theorem hasDerivAt_angle (hg : g.det ≠ 0) (u : ℝ) : HasDerivAt (angle g) (-g.det / rad g u ^ 2) u := by
-  have h := (hasDerivAt_im (hasDerivAt_logLine hg u)).const_add (Complex.arg (dir g))
-  refine h.congr_deriv ?_
-  rw [invTower_zero, Complex.inv_im, im_sub_center, rad_eq hg, mul_pow, norm_dir_sq, Complex.sq_norm, neg_div,
-    div_div, neg_div]
-
-theorem hasDerivAt_log_rad (hg : g.det ≠ 0) (u : ℝ) :
-    HasDerivAt (fun u => Real.log (rad g u)) (botNormSq g * (u - foot g) / rad g u ^ 2) u := by
-  have h := (hasDerivAt_re (hasDerivAt_logLine hg u)).const_add (Real.log ‖dir g‖)
-  have hfun : (fun u => Real.log (rad g u)) = fun u => Real.log ‖dir g‖ + (logLine g u).re :=
-    funext (log_rad_eq hg)
-  rw [hfun]
-  refine h.congr_deriv ?_
-  have hA : botNormSq g ≠ 0 := (botNormSq_pos hg).ne'
-  rw [invTower_zero, Complex.inv_re, re_sub_center, rad_eq hg, mul_pow, norm_dir_sq, Complex.sq_norm,
-    mul_div_mul_left _ _ hA]
-
-theorem deriv_angle (hg : g.det ≠ 0) (u : ℝ) : deriv (angle g) u = -g.det / rad g u ^ 2 :=
-  (hasDerivAt_angle hg u).deriv
 
 theorem contDiff_logLine (hg : g.det ≠ 0) : ContDiff ℝ ∞ (logLine g) := by
   rw [contDiff_iff_contDiffAt]
@@ -422,9 +223,6 @@ theorem contDiff_logLine (hg : g.det ≠ 0) : ContDiff ℝ ∞ (logLine g) := by
   have h2 : ContDiffAt ℝ ∞ Complex.log ((u : ℂ) - center g) :=
     (Complex.contDiffAt_log (sub_center_mem_slitPlane hg u)).restrict_scalars ℝ
   exact h2.comp u h1
-
-theorem contDiff_angle (hg : g.det ≠ 0) : ContDiff ℝ ∞ (angle g) :=
-  contDiff_const.add (Complex.imCLM.contDiff.comp (contDiff_logLine hg))
 
 theorem contDiff_log_rad (hg : g.det ≠ 0) : ContDiff ℝ ∞ (fun u => Real.log (rad g u)) := by
   have h : (fun u => Real.log (rad g u)) = fun u => Real.log ‖dir g‖ + (logLine g u).re :=
@@ -437,10 +235,6 @@ theorem contDiff_rad (hg : g.det ≠ 0) : ContDiff ℝ ∞ (rad g) := by
     funext fun u => (Real.exp_log (rad_pos hg u)).symm
   rw [h]
   exact Real.contDiff_exp.comp (contDiff_log_rad hg)
-
-theorem contDiff_rot_angle_apply (hg : g.det ≠ 0) (i j : Fin 2) :
-    ContDiff ℝ ∞ (fun u => rot (angle g u) i j) :=
-  (contDiff_rot_apply i j).comp (contDiff_angle hg)
 
 theorem norm_invTower_le (hg : g.det ≠ 0) (k : ℕ) (u : ℝ) :
     ‖invTower g k u‖ ≤ k ! * (botNormSq g / |g.det|) ^ (k + 1) := by
@@ -455,38 +249,10 @@ theorem norm_invTower_le (hg : g.det ≠ 0) (k : ℕ) (u : ℝ) :
         inv_anti₀ (pow_pos hpos _) (pow_le_pow_left₀ hpos.le hle _)
     _ = (botNormSq g / |g.det|) ^ (k + 1) := by rw [← inv_pow, inv_div]
 
-theorem abs_iteratedDeriv_angle_le (hg : g.det ≠ 0) (k : ℕ) (u : ℝ) :
-    |iteratedDeriv (k + 1) (angle g) u| ≤ k ! * (botNormSq g / |g.det|) ^ (k + 1) := by
-  rw [iteratedDeriv_angle_succ hg]
-  exact (Complex.abs_im_le_norm _).trans (norm_invTower_le hg k u)
-
 theorem abs_iteratedDeriv_log_rad_le (hg : g.det ≠ 0) (k : ℕ) (u : ℝ) :
     |iteratedDeriv (k + 1) (fun u => Real.log (rad g u)) u| ≤ k ! * (botNormSq g / |g.det|) ^ (k + 1) := by
   rw [iteratedDeriv_log_rad_succ hg]
   exact (Complex.abs_re_le_norm _).trans (norm_invTower_le hg k u)
-
-theorem center_one : center (1 : Matrix (Fin 2) (Fin 2) ℝ) = -Complex.I := by
-  apply Complex.ext <;> simp [center, foot, botNormSq, Matrix.one_apply_ne]
-
-theorem rad_one (u : ℝ) : rad (1 : Matrix (Fin 2) (Fin 2) ℝ) u = ‖(u : ℂ) + Complex.I‖ := by
-  rw [rad_eq (g := (1 : Matrix (Fin 2) (Fin 2) ℝ)) (by simp) u, center_one, sub_neg_eq_add]
-  have : dir (1 : Matrix (Fin 2) (Fin 2) ℝ) = 1 := by
-    apply Complex.ext <;> simp [dir, Matrix.one_apply_ne]
-  rw [this, norm_one, one_mul]
-
-theorem weyl_control_cos : Real.cos (angle !![(0 : ℝ), 1; 1, 0] 0) = 1 := by
-  have hg : Matrix.det !![(0 : ℝ), 1; 1, 0] ≠ 0 := by rw [Matrix.det_fin_two_of]; norm_num
-  rw [cos_angle hg, rad_eq_sqrt]
-  simp
-
-theorem weyl_control_sin : Real.sin (angle !![(0 : ℝ), 1; 1, 0] 0) = 0 := by
-  have hg : Matrix.det !![(0 : ℝ), 1; 1, 0] ≠ 0 := by rw [Matrix.det_fin_two_of]; norm_num
-  rw [sin_angle hg]
-  simp
-
-theorem weyl_control_borel : borel !![(0 : ℝ), 1; 1, 0] 0 = 1 := by
-  rw [borel, rad_eq_sqrt, Matrix.det_fin_two_of, Matrix.one_fin_two]
-  simp
 
 end M4aP3B.RealIwasawa
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B.RealIwasawa"
@@ -618,18 +384,6 @@ theorem deriv_eq_mul (hR : IsOneParamGroup R) (t : ℝ) : deriv R t = R t * deri
     _ = deriv (fun s => R t * R s) 0 := by rw [heq]
     _ = R t * deriv R 0 := deriv_const_mul _ (hd 0)
 
-theorem deriv_eq_mul' (hR : IsOneParamGroup R) (t : ℝ) : deriv R t = deriv R 0 * R t := by
-  have hd := hR.differentiable
-  have heq : (fun s => R (s + t)) = fun s => R s * R t := funext fun s => hR.map_add s t
-  calc deriv R t = deriv (fun s => R (s + t)) 0 := by rw [deriv_comp_add_const, zero_add]
-    _ = deriv (fun s => R s * R t) 0 := by rw [heq]
-    _ = deriv R 0 * R t := deriv_mul_const (hd 0) _
-
-theorem commute_deriv_zero (hR : IsOneParamGroup R) (t : ℝ) : Commute (R t) (deriv R 0) := by
-  have h := hR.deriv_eq_mul t
-  rw [hR.deriv_eq_mul' t] at h
-  exact h.symm
-
 theorem iteratedDeriv_eq (hR : IsOneParamGroup R) (k : ℕ) :
     iteratedDeriv k R = fun t => R t * deriv R 0 ^ k := by
   induction k with
@@ -646,21 +400,8 @@ theorem norm_iteratedDeriv_le (hR : IsOneParamGroup R) (k : ℕ) (t : ℝ) :
   · simp
   · exact (norm_mul_le _ _).trans (by gcongr; exact norm_pow_le' _ hk)
 
-theorem norm_iteratedDeriv_le_of_bound (hR : IsOneParamGroup R) {S : Set ℝ} {M : ℝ}
-    (hM : ∀ t ∈ S, ‖R t‖ ≤ M) (k : ℕ) (t : ℝ) (ht : t ∈ S) :
-    ‖iteratedDeriv k R t‖ ≤ M * ‖deriv R 0‖ ^ k :=
-  (hR.norm_iteratedDeriv_le k t).trans (by gcongr; exact hM t ht)
-
 end IsOneParamGroup
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B.RealIwasawa"
-
-theorem contDiff_of_continuous_addChar (χ : ℝ → ℂ) (h0 : χ 0 = 1) (hadd : ∀ s t, χ (s + t) = χ s * χ t)
-    (hc : Continuous χ) : ContDiff ℝ ∞ χ :=
-  (IsOneParamGroup.mk h0 hadd hc).contDiff
-
-theorem deriv_continuous_addChar (χ : ℝ → ℂ) (h0 : χ 0 = 1) (hadd : ∀ s t, χ (s + t) = χ s * χ t)
-    (hc : Continuous χ) (t : ℝ) : deriv χ t = χ t * deriv χ 0 :=
-  (IsOneParamGroup.mk h0 hadd hc).deriv_eq_mul t
 
 theorem isOneParamGroup_cexp (c : ℂ) : IsOneParamGroup (fun t : ℝ => Complex.exp (t * c)) := by
   refine ⟨by simp, fun s t => ?_, Complex.continuous_exp.comp (Complex.continuous_ofReal.mul continuous_const)⟩
@@ -739,32 +480,6 @@ theorem radFloor_mul_le_rad_sq (hg : g.det ≠ 0) (u : ℝ) : radFloor g * (1 + 
   rw [rad_sq_eq hg]
   exact floor_aux (botNormSq_pos hg) (by have := botNormSq_pos hg; positivity) u
 
-theorem max_one_abs_sq_le (u : ℝ) : max 1 |u| ^ 2 ≤ 1 + u ^ 2 := by
-  rcases le_total 1 |u| with h | h
-  · rw [max_eq_right h, sq_abs]; linarith
-  · rw [max_eq_left h]; nlinarith [sq_nonneg u]
-
-theorem sqrt_radFloor_mul_le_rad (hg : g.det ≠ 0) (u : ℝ) : Real.sqrt (radFloor g) * max 1 |u| ≤ rad g u := by
-  have hc := radFloor_pos hg
-  have h2 : (Real.sqrt (radFloor g) * max 1 |u|) ^ 2 ≤ rad g u ^ 2 := by
-    rw [mul_pow, Real.sq_sqrt hc.le]
-    exact (mul_le_mul_of_nonneg_left (max_one_abs_sq_le u) hc.le).trans (radFloor_mul_le_rad_sq hg u)
-  have h3 := Real.sqrt_le_sqrt h2
-  rwa [Real.sqrt_sq (by positivity), Real.sqrt_sq (rad_pos hg u).le] at h3
-
-theorem rad_rpow_neg_le (hg : g.det ≠ 0) {β : ℝ} (hβ : 0 ≤ β) (u : ℝ) :
-    rad g u ^ (-β) ≤ Real.sqrt (radFloor g) ^ (-β) * max 1 |u| ^ (-β) := by
-  have hpos : 0 < Real.sqrt (radFloor g) * max 1 |u| :=
-    mul_pos (Real.sqrt_pos.2 (radFloor_pos hg)) (lt_max_of_lt_left one_pos)
-  rw [← Real.mul_rpow (Real.sqrt_nonneg _) (zero_le_one.trans (le_max_left _ _))]
-  exact Real.rpow_le_rpow_of_nonpos hpos (sqrt_radFloor_mul_le_rad hg u) (neg_nonpos.2 hβ)
-
-theorem norm_le_rad_rpow (hg : g.det ≠ 0) {Ψ : ℝ → ℂ} {M β : ℝ}
-    (hM : ∀ t, ‖Ψ t‖ ≤ M * Real.exp (-β * t)) (u : ℝ) :
-    ‖Ψ (Real.log (rad g u))‖ ≤ M * rad g u ^ (-β) := by
-  calc ‖Ψ (Real.log (rad g u))‖ ≤ M * Real.exp (-β * Real.log (rad g u)) := hM _
-    _ = M * rad g u ^ (-β) := by rw [Real.rpow_def_of_pos (rad_pos hg u), mul_comm (-β)]
-
 end Constants
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B.RealIwasawa"
 
@@ -787,12 +502,6 @@ theorem norm_iteratedFDeriv_log_rad_le (hg : g.det ≠ 0) {n i : ℕ} (hi : 1 �
   obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
   rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, Real.norm_eq_abs]
   exact (abs_iteratedDeriv_log_rad_le hg k u).trans (factorial_mul_pow_le hin towerRatio_nonneg)
-
-theorem norm_iteratedFDeriv_angle_le (hg : g.det ≠ 0) {n i : ℕ} (hi : 1 ≤ i) (hin : i ≤ n) (u : ℝ) :
-    ‖iteratedFDeriv ℝ i (angle g) u‖ ≤ towerD g n ^ i := by
-  obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
-  rw [norm_iteratedFDeriv_eq_norm_iteratedDeriv, Real.norm_eq_abs]
-  exact (abs_iteratedDeriv_angle_le hg k u).trans (factorial_mul_pow_le hin towerRatio_nonneg)
 
 end Towers
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B.RealIwasawa"
@@ -880,12 +589,6 @@ theorem pow_mul_norm_fourierIntegral_le_of_coercive (L : V →L[ℝ] W →L[ℝ]
           * ∑ j ∈ Finset.range (n + 1), ∫ x, ‖iteratedFDeriv ℝ j f x‖ ∂μ := by
         gcongr
     _ = 2 ^ n * ∑ j ∈ Finset.range (n + 1), ∫ v, ‖iteratedFDeriv ℝ j f v‖ ∂μ := by norm_num
-
-omit [FiniteDimensional ℝ V] [BorelSpace V] in
-
-theorem gate_degenerate (μ : Measure V) [μ.IsAddHaarMeasure] (w : W) :
-    ∃ v : V, ‖v‖ ≤ 1 ∧ (0 : ℝ) * ‖w‖ ≤ ‖(0 : V →L[ℝ] W →L[ℝ] ℝ) v w‖ :=
-  ⟨0, by simp, by simp⟩
 
 end M4aP3B.FourierDecay
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B.RealIwasawa"
@@ -1130,27 +833,6 @@ theorem norm_fourierIntegral_cpow_radR_mul_le_polyDecay
       _ = MN * (2 / c) ^ N * (1 + ‖ξ‖) ^ (-(N:ℝ)) := by ring
       _ ≤ (M0 * 2 ^ N + MN * (2 / c) ^ N + 1) * (1 + ‖ξ‖) ^ (-(N:ℝ)) :=
           mul_le_mul_of_nonneg_right hstep4 hrpow0.le
-
-theorem radR_eq_rad (g : Matrix (Fin 2) (Fin 2) ℝ) (x : ℝ) :
-    Real.sqrt ((g 0 0 + x * g 1 0) ^ 2 + (g 0 1 + x * g 1 1) ^ 2) = M4aP3B.RealIwasawa.rad g x :=
-  (M4aP3B.RealIwasawa.rad_eq_sqrt g x).symm
-
-theorem radR_control (x : ℝ) :
-    Real.sqrt (((!![1, 2; 3, 4] : Matrix (Fin 2) (Fin 2) ℝ) 0 0 + x * (!![1, 2; 3, 4] : Matrix (Fin 2) (Fin 2) ℝ) 1 0) ^ 2
-        + ((!![1, 2; 3, 4] : Matrix (Fin 2) (Fin 2) ℝ) 0 1 + x * (!![1, 2; 3, 4] : Matrix (Fin 2) (Fin 2) ℝ) 1 1) ^ 2)
-      = Real.sqrt ((1 + x * 3) ^ 2 + (2 + x * 4) ^ 2) := by
-  simp
-
-theorem hypotheses_inhabited :
-    (1 : Matrix (Fin 2) (Fin 2) ℝ).det ≠ 0 ∧ 1 < (2 : ℂ).re ∧ ContDiff ℝ ∞ (fun _ : ℝ => (1 : ℂ)) ∧
-    (∀ n : ℕ, ∃ C : ℝ, 0 < C ∧ ∀ x : ℝ, ‖iteratedFDeriv ℝ n (fun _ : ℝ => (1 : ℂ)) x‖ ≤ C) ∧
-    (0 : ℝ) < 1 ∧
-    (∀ ξ : ℝ, ∃ v : ℝ, ‖v‖ ≤ 1 ∧ 1 * ‖ξ‖ ≤ ‖ContinuousLinearMap.mul ℝ ℝ v ξ‖) := by
-  refine ⟨by simp, by norm_num, contDiff_const, fun n => ⟨1, one_pos, fun x => ?_⟩, one_pos, fun ξ => ⟨1, by simp, by simp⟩⟩
-  rcases eq_or_ne n 0 with rfl | hn
-  · simp
-  · rw [iteratedFDeriv_const_of_ne hn]
-    simp
 
 end M4aP3C.RealDecay
 p2m_reactivate "P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B P2MW.S_AutomorphicForm_RealIwasawa_norm_fourierIntegral_cpow_rad_mul_le_polyDecay.M4aP3B.RealIwasawa"

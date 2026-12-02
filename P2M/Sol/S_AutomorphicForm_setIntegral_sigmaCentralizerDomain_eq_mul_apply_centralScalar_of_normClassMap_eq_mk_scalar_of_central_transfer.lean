@@ -264,11 +264,6 @@ def glE : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K) ≃ₜ* AdelicGL2 (𝓞 L) 
   continuous_toFun := continuous_generalLinearGroup_map _ (continuous_Ering K L).1
   continuous_invFun := continuous_generalLinearGroup_map _ (continuous_Ering K L).2
 
-theorem coe_glE : ⇑(glE K L) = ⇑(Matrix.GeneralLinearGroup.map (Ering K L).toRingHom) := rfl
-
-theorem glE_apply (g : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
-    glE K L g = Matrix.GeneralLinearGroup.map (Ering K L).toRingHom g := rfl
-
 theorem glE_sigmaGL (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
     (y : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
     glE K L (sigmaGL K L (AdeleRing (𝓞 K) K) σ y) = sigmaAdelicAct K L D σ (glE K L y) :=
@@ -285,12 +280,6 @@ theorem glE_iterate_sigmaGL (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (�
     glE K L ((⇑(sigmaGL K L (AdeleRing (𝓞 K) K) σ))^[i] y) =
       (⇑(sigmaAdelicAct K L D σ))^[i] (glE K L y) :=
   Function.Semiconj.iterate_right (fun x => glE_sigmaGL K L D σ x) i y
-
-theorem glE_scalar (c : (L ⊗[K] AdeleRing (𝓞 K) K)ˣ) :
-    glE K L (Matrix.GeneralLinearGroup.scalar (Fin 2) c) =
-      centralScalar (𝓞 L) L (Units.map ((Ering K L).toRingHom : L ⊗[K] AdeleRing (𝓞 K) K →* _) c) := by
-  rw [glE_apply, map_scalar]
-  rfl
 
 omit [NumberField K] [FiniteDimensional K L] in
 
@@ -465,16 +454,6 @@ abbrev δA (δ₀ : GL (Fin 2) L) (c : (L ⊗[K] AdeleRing (𝓞 K) K)ˣ) :
 abbrev Tw (σ : L ≃ₐ[K] L) (δ₀ : GL (Fin 2) L) (c : (L ⊗[K] AdeleRing (𝓞 K) K)ˣ) :
     Subgroup (GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :=
   AutomorphicForm.twistedCentralizer K L (AdeleRing (𝓞 K) K) σ (δA K L δ₀ c)
-
-abbrev ΓTw (σ : L ≃ₐ[K] L) (δ₀ : GL (Fin 2) L) (c : (L ⊗[K] AdeleRing (𝓞 K) K)ˣ) :
-    Subgroup (Tw K L σ δ₀ c) :=
-  ((AutomorphicForm.sigmaCentralizer (Matrix.GeneralLinearGroup.map (σ : L →+* L)) δ₀).map
-    (Matrix.GeneralLinearGroup.map (inclA K L))).subgroupOf (Tw K L σ δ₀ c)
-
-abbrev Zu (u : (AdeleRing (𝓞 K) K)ˣ) : Subgroup (AdelicGL2 (𝓞 K) K) :=
-  Subgroup.centralizer ({centralScalar (𝓞 K) K u} : Set (AdelicGL2 (𝓞 K) K))
-
-abbrev ΓKu (u : (AdeleRing (𝓞 K) K)ˣ) : Subgroup (Zu K u) := ((globalPoints (𝓞 K) K).range).subgroupOf (Zu K u)
 
 set_option maxHeartbeats 8000000 in
 

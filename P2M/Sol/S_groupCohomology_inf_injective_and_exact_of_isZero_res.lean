@@ -66,8 +66,6 @@ def iota : A ⟶ (coindBot A) :=
       : coindV _ _) : G → A) x
     rw [coind_apply_apply, iotaLin_apply, map_mul]; rfl)⟩
 
-lemma iota_hom_apply (a : A) : (iota A).hom a = (iotaLin A) a := rfl
-
 lemma iota_injective : Function.Injective (iota A).hom := fun a b h => by
   have := congrArg (fun f : (coindBot A) => (f : G → A) 1) h
   change ((iotaLin A a : coindV _ _) : G → A) 1 = ((iotaLin A b : coindV _ _) : G → A) 1 at this
@@ -281,9 +279,6 @@ open CategoryTheory CategoryTheory.Limits Representation
 
 variable {k G : Type u} [CommRing k] [Group G] (S : Subgroup G) [S.Normal] (A : Rep.{u} k G)
 
-lemma quotientToInvariantsFunctor_map_apply {X Y : Rep.{u} k G} (φ : X ⟶ Y) (x : invariants (X.ρ.comp S.subtype)) :
-    (((Rep.quotientToInvariantsFunctor k S).map φ).hom x : invariants (Y.ρ.comp S.subtype)).1 = φ.hom x.1 := rfl
-
 def invSeq : ShortComplex (Rep.{u} k (G ⧸ S)) where
   X₁ := A.quotientToInvariants S
   X₂ := (coindBot A).quotientToInvariants S
@@ -480,9 +475,6 @@ theorem base_one (A : Rep.{u} k G) :
   · exact (ModuleCat.mono_iff_injective _).1 (groupCohomology.instMonoModuleCatFH1InfRes A S)
   · intro x hx
     exact (ShortComplex.moduleCat_exact_iff _).1 (groupCohomology.H1InfRes_exact A S) x hx
-
-lemma eq_zero_of_isZero {M : ModuleCat.{u} k} (h : IsZero M) (x : M) : x = 0 := by
-  simpa using congrArg (fun φ : M ⟶ M => φ.hom x) (h.eq_of_src (𝟙 _) 0)
 
 lemma comp_apply_eq {X Y Y' Z : ModuleCat.{u} k} {f : X ⟶ Y} {g : Y ⟶ Z} {f' : X ⟶ Y'} {g' : Y' ⟶ Z} (h : f ≫ g = f' ≫ g') (x : X) :
     g.hom (f.hom x) = g'.hom (f'.hom x) := by

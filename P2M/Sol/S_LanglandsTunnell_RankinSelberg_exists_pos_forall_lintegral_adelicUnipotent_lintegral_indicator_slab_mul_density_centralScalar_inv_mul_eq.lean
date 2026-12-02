@@ -38,44 +38,9 @@ open HaarQuotient
 
 section GenericFurniture
 
-theorem sigmaCompactSpace_of_isClosed {G : Type*} [Group G] [TopologicalSpace G] [SigmaCompactSpace G]
-    (H : Subgroup G) (hH : IsClosed (H : Set G)) : SigmaCompactSpace H :=
-  hH.sigmaCompactSpace
-
-theorem sfinite_of_isHaarMeasure {H : Type*} [Group H] [TopologicalSpace H] [SigmaCompactSpace H]
-    [MeasurableSpace H] (ν : Measure H) [ν.IsHaarMeasure] : SFinite ν :=
-  inferInstance
-
 section Unipotent
 
 variable {R : Type*} [CommRing R] [TopologicalSpace R] [T2Space R]
-
-omit [TopologicalSpace R] [T2Space R] in
-
-theorem coe_range_unipotentGL2Hom :
-    ((unipotentGL2Hom (R := R)).range : Set (GL (Fin 2) R)) =
-      {g : GL (Fin 2) R | Units.val g 0 0 = 1 ∧ Units.val g 1 0 = 0 ∧ Units.val g 1 1 = 1} := by
-  ext g
-  constructor
-  · rintro ⟨y, rfl⟩
-    change Units.val (unipotentGL2 y.toAdd) 0 0 = 1 ∧ Units.val (unipotentGL2 y.toAdd) 1 0 = 0 ∧
-      Units.val (unipotentGL2 y.toAdd) 1 1 = 1
-    simp [unipotentGL2]
-  · rintro ⟨h00, h10, h11⟩
-    refine ⟨Multiplicative.ofAdd (Units.val g 0 1), ?_⟩
-    change unipotentGL2 (Units.val g 0 1) = g
-    refine Units.ext ?_
-    rw [unipotentGL2_coe]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [h00, h10, h11]
-
-theorem isClosed_range_unipotentGL2Hom :
-    IsClosed ((unipotentGL2Hom (R := R)).range : Set (GL (Fin 2) R)) := by
-  rw [coe_range_unipotentGL2Hom]
-  have hc : Continuous fun g : GL (Fin 2) R => Units.val g := Units.continuous_val
-  exact (isClosed_eq (hc.matrix_elem 0 0) continuous_const).inter
-    ((isClosed_eq (hc.matrix_elem 1 0) continuous_const).inter
-      (isClosed_eq (hc.matrix_elem 1 1) continuous_const))
 
 end Unipotent
 
@@ -111,49 +76,9 @@ namespace Unimodular
 variable {K : Type*} [Group K] [TopologicalSpace K] [IsTopologicalGroup K] [LocallyCompactSpace K]
   [MeasurableSpace K] [BorelSpace K]
 
-theorem lintegral_inv_eq_of_comm (hcomm : ∀ a b : K, a * b = b * a) (μ : Measure K) [μ.IsHaarMeasure]
-    [μ.Regular] (f : K → ℝ≥0∞) : ∫⁻ n, f n⁻¹ ∂μ = ∫⁻ n, f n ∂μ := by
-  letI : CommGroup K := { (inferInstance : Group K) with mul_comm := hcomm }
-  haveI : μ.IsInvInvariant := Measure.IsHaarMeasure.isInvInvariant_of_regular μ
-  exact lintegral_inv_eq_self f
-
-theorem lintegral_inv_eq_of_comm' [SecondCountableTopology K] (hcomm : ∀ a b : K, a * b = b * a)
-    (μ : Measure K) [μ.IsHaarMeasure] (f : K → ℝ≥0∞) : ∫⁻ n, f n⁻¹ ∂μ = ∫⁻ n, f n ∂μ :=
-  lintegral_inv_eq_of_comm hcomm μ f
-
-theorem subgroup_mul_comm {G : Type*} [Group G] {A : Type*} [CommGroup A] (φ : A →* G)
-    (a b : φ.range) : a * b = b * a := by
-  obtain ⟨_, x, rfl⟩ := a
-  obtain ⟨_, y, rfl⟩ := b
-  ext
-  simp only [Subgroup.coe_mul, ← map_mul, mul_comm]
-
 end Unimodular
 
 namespace Abelian
-
-theorem isMulRightInvariant_of_comm {H : Type*} [Group H] [MeasurableSpace H] (μ : Measure H)
-    [μ.IsMulLeftInvariant] (hcomm : ∀ a b : H, a * b = b * a) : μ.IsMulRightInvariant := by
-  refine ⟨fun g => ?_⟩
-  have h : (fun x : H => x * g) = fun x : H => g * x := funext fun x => hcomm x g
-  rw [h]
-  exact map_mul_left_eq_self μ g
-
-theorem range_mul_comm {M G : Type*} [CommGroup M] [Group G] (φ : M →* G) (a b : φ.range) : a * b = b * a := by
-  obtain ⟨x, hx⟩ := a.2
-  obtain ⟨y, hy⟩ := b.2
-  apply Subtype.ext
-  simp only [Subgroup.coe_mul]
-  rw [← hx, ← hy, ← map_mul, ← map_mul, mul_comm]
-
-theorem subgroupOf_mul_comm {G : Type*} [Group G] (H K : Subgroup G) (hcomm : ∀ a b : H, a * b = b * a)
-    (a b : H.subgroupOf K) : a * b = b * a := by
-  apply Subtype.ext
-  apply Subtype.ext
-  have ha : ((a : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp a.2
-  have hb : ((b : K) : G) ∈ H := Subgroup.mem_subgroupOf.mp b.2
-  have := congrArg Subtype.val (hcomm ⟨_, ha⟩ ⟨_, hb⟩)
-  simpa using this
 
 end Abelian
 
@@ -171,111 +96,6 @@ def coeff (n : ℕ) : ℝ≥0∞ :=
   (2⁻¹ : ℝ≥0∞) ^ n *
     (1 + μH (((↑) : H → G) ⁻¹'
       ((CompactExhaustion.choice G (n + 1) : Set G) * (CompactExhaustion.choice G (n + 1) : Set G)⁻¹)))⁻¹
-
-omit [IsTopologicalGroup G] [BorelSpace G] in
-theorem weight_eq (g : G) :
-    weight H μH g = ∑' n : ℕ,
-      coeff H μH n * (interior (CompactExhaustion.choice G (n + 1) : Set G)).indicator (fun _ => (1 : ℝ≥0∞)) g := by
-  unfold HaarQuotient.weight
-  rw [dif_pos ⟨inferInstance, inferInstance⟩]
-  rfl
-
-omit [IsTopologicalGroup G] [BorelSpace G] in
-theorem coeff_le (n : ℕ) : coeff H μH n ≤ (2⁻¹ : ℝ≥0∞) ^ n :=
-  mul_le_of_le_one_right (by simp) (ENNReal.inv_le_one.mpr le_self_add)
-
-theorem lintegral_term_le [μH.IsMulRightInvariant] (n : ℕ) (g : G) :
-    ∫⁻ x : H, coeff H μH n *
-        (interior (CompactExhaustion.choice G (n + 1) : Set G)).indicator (fun _ => (1 : ℝ≥0∞)) ((x : G) * g) ∂μH ≤
-      (2⁻¹ : ℝ≥0∞) ^ n := by
-  set E : Set G := CompactExhaustion.choice G (n + 1) with hE
-  set U : Set H := {x : H | (x : G) * g ∈ interior E} with hU
-  have hUmeas : MeasurableSet U :=
-    (isOpen_interior.preimage (continuous_subtype_val.mul continuous_const)).measurableSet
-  have hfun : (fun x : H => coeff H μH n * (interior E).indicator (fun _ => (1 : ℝ≥0∞)) ((x : G) * g)) =
-      fun x : H => U.indicator (fun _ => coeff H μH n) x := by
-    funext x
-    by_cases hx : x ∈ U
-    · simp [Set.indicator_of_mem hx, Set.indicator_of_mem (show (x : G) * g ∈ interior E from hx)]
-    · simp [Set.indicator_of_notMem hx, Set.indicator_of_notMem (show (x : G) * g ∉ interior E from hx)]
-  rw [hfun, lintegral_indicator_const hUmeas]
-
-  by_cases hne : U = ∅
-  · simp [hne]
-  obtain ⟨x₀, hx₀⟩ := Set.nonempty_iff_ne_empty.mpr hne
-  have hsub : U ⊆ (fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by
-    intro x hx
-    refine ⟨(x : G) * g, interior_subset hx, ((x₀ : G) * g)⁻¹, Set.inv_mem_inv.mpr (interior_subset hx₀), ?_⟩
-    simp [mul_assoc]
-  calc coeff H μH n * μH U ≤ coeff H μH n * μH ((fun x : H => x * x₀⁻¹) ⁻¹' (((↑) : H → G) ⁻¹' (E * E⁻¹))) :=
-        mul_le_mul_right (measure_mono hsub) _
-    _ = coeff H μH n * μH (((↑) : H → G) ⁻¹' (E * E⁻¹)) := by rw [measure_preimage_mul_right]
-    _ ≤ (2⁻¹ : ℝ≥0∞) ^ n := by
-        unfold coeff
-        rw [mul_assoc]
-        refine mul_le_of_le_one_right (by simp) ?_
-        rw [← hE, ← ENNReal.div_eq_inv_mul]
-        exact ENNReal.div_le_of_le_mul (by rw [one_mul]; exact le_add_self)
-
-theorem measurable_term (n : ℕ) (g : G) :
-    Measurable fun x : H => coeff H μH n *
-      (interior (CompactExhaustion.choice G (n + 1) : Set G)).indicator (fun _ => (1 : ℝ≥0∞)) ((x : G) * g) :=
-  measurable_const.mul ((measurable_const.indicator isOpen_interior.measurableSet).comp
-    (measurable_subtype_coe.mul_const g))
-
-theorem lintegral_weight_mul_ne_top [μH.IsMulRightInvariant] (g : G) :
-    ∫⁻ x : H, weight H μH ((x : G) * g) ∂μH ≠ ⊤ := by
-  simp_rw [weight_eq H μH]
-  rw [lintegral_tsum fun n => (measurable_term H μH n g).aemeasurable]
-  refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum fun n => lintegral_term_le H μH n g)
-  rw [ENNReal.tsum_geometric]
-  simp
-
-theorem lintegral_weight_mul_ne_zero [μH.IsHaarMeasure] (hH : IsClosed (H : Set G)) (g : G) :
-    ∫⁻ x : H, weight H μH ((x : G) * g) ∂μH ≠ 0 := by
-  obtain ⟨n, hn⟩ := (CompactExhaustion.choice G).exists_mem g
-  have hg : g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G) :=
-    (CompactExhaustion.choice G).subset_interior_succ n hn
-  set U : Set H := {x : H | (x : G) * g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G)} with hU
-  have hUopen : IsOpen U := isOpen_interior.preimage (continuous_subtype_val.mul continuous_const)
-  have hU1 : (1 : H) ∈ U := by
-    show ((1 : H) : G) * g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G)
-    simpa using hg
-
-  have hcompact : IsCompact (((↑) : H → G) ⁻¹'
-      ((CompactExhaustion.choice G (n + 1) : Set G) * (CompactExhaustion.choice G (n + 1) : Set G)⁻¹)) :=
-    (hH.isClosedEmbedding_subtypeVal).isCompact_preimage
-      (((CompactExhaustion.choice G).isCompact (n + 1)).mul ((CompactExhaustion.choice G).isCompact (n + 1)).inv)
-  have hcoeff : coeff H μH n ≠ 0 := by
-    unfold coeff
-    refine mul_ne_zero (pow_ne_zero _ (by simp)) (ENNReal.inv_ne_zero.mpr ?_)
-    exact ENNReal.add_ne_top.mpr ⟨ENNReal.one_ne_top, hcompact.measure_lt_top.ne⟩
-
-  have hterm : coeff H μH n * μH U ≤ ∫⁻ x : H, weight H μH ((x : G) * g) ∂μH := by
-    rw [← lintegral_indicator_const hUopen.measurableSet]
-    refine lintegral_mono fun x => ?_
-    rw [weight_eq H μH]
-    refine le_trans ?_ (ENNReal.le_tsum n)
-    by_cases hx : x ∈ U
-    · have hxg : (x : G) * g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G) := hx
-      simp [Set.indicator_of_mem hx, Set.indicator_of_mem hxg]
-    · simp [Set.indicator_of_notMem hx]
-  refine ne_of_gt (lt_of_lt_of_le ?_ hterm)
-  exact ENNReal.mul_pos hcoeff (hUopen.measure_pos μH ⟨1, hU1⟩).ne'
-
-omit [IsTopologicalGroup G] [BorelSpace G] in
-
-theorem weight_ne_top (g : G) : weight H μH g ≠ ⊤ := by
-  rw [weight_eq]
-  refine ne_top_of_le_ne_top (b := ∑' n : ℕ, (2⁻¹ : ℝ≥0∞) ^ n) ?_ ?_
-  · rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two]
-    exact ENNReal.inv_ne_top.mpr (by simp)
-  · refine ENNReal.tsum_le_tsum fun n => ?_
-    refine le_trans (mul_le_of_le_one_right (by simp) ?_) (coeff_le H μH n)
-    exact Set.indicator_le_self' (fun _ _ => zero_le_one) g |>.trans le_rfl
-
-theorem density_ne_top [μH.IsHaarMeasure] (hH : IsClosed (H : Set G)) (g : G) : density H μH g ≠ ⊤ :=
-  ENNReal.div_ne_top (weight_ne_top H μH g) (lintegral_weight_mul_ne_zero H μH hH g)
 
 end Norm
 
@@ -343,39 +163,12 @@ theorem globalPoints_scalar_eq_centralScalar (a : Fˣ) :
   rw [Matrix.scalar_apply, Matrix.smul_apply, Matrix.one_apply, Matrix.diagonal_apply]
   split_ifs <;> simp
 
-theorem continuous_det : Continuous (Matrix.GeneralLinearGroup.det : AdelicGL2 (𝓞 F) F → (AdeleRing (𝓞 F) F)ˣ) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · exact (Units.continuous_val.matrix_det :
-      Continuous fun g : AdelicGL2 (𝓞 F) F => ((g : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)).det)
-  · have : (fun g : AdelicGL2 (𝓞 F) F => ((Matrix.GeneralLinearGroup.det g)⁻¹ : (AdeleRing (𝓞 F) F)ˣ).val) =
-        fun g => ((g⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)).det := by
-      funext g; rw [← map_inv]; rfl
-    rw [this]
-    exact Units.continuous_coe_inv.matrix_det
-
-theorem bottomRowVec_unipotent_mul (n : adelicUnipotent F) (g : AdelicGL2 (𝓞 F) F) (t : AdeleRing (𝓞 F) F) :
-    bottomRowVec F ((n : AdelicGL2 (𝓞 F) F) * g) t = bottomRowVec F g t := by
-  obtain ⟨y, hy⟩ := n.2
-  funext j
-  simp only [bottomRowVec, Units.val_mul, ← hy]
-  rw [Matrix.mul_apply, Fin.sum_univ_two]
-  simp [unipotentGL2Hom, unipotentGL2]
-
 theorem det_unipotent (n : adelicUnipotent F) :
     Matrix.GeneralLinearGroup.det (n : AdelicGL2 (𝓞 F) F) = 1 := by
   obtain ⟨y, hy⟩ := n.2
   apply Units.ext
   rw [← hy]
   simp [unipotentGL2Hom, unipotentGL2, Matrix.det_fin_two]
-
-theorem bottomRowVec_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) (t : AdeleRing (𝓞 F) F) :
-    bottomRowVec F (centralScalar (𝓞 F) F z * g) t = bottomRowVec F g (t * z) := by
-  funext j
-  simp only [bottomRowVec, Units.val_mul, centralScalar_coe, smul_one_mul, Matrix.smul_apply, smul_eq_mul]
-  ring
-
-theorem unipotent_mul_comm (a b : adelicUnipotent F) : a * b = b * a :=
-  Abelian.range_mul_comm _ a b
 
 def slab (e₁ e₂ : ℝ) : Set (AdelicGL2 (𝓞 F) F) :=
   {x | ideleNorm F (Matrix.GeneralLinearGroup.det x) ∈ Set.Icc e₁ e₂}

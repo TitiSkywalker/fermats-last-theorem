@@ -141,9 +141,6 @@ theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha 
   conv_lhs => rw [eq_lift_add_eps_smul (subst a (MvPowerSeries.map ιk q)), hfst, smul_add,
     eps_smul_eps_smul, add_zero]
 
-theorem map_lift_X {σ : Type*} (s : σ) :
-    MvPowerSeries.map ιk (X s : MvPowerSeries σ k) = X s := map_X _ _
-
 theorem lift_smul (a : k) (q : MvPowerSeries τ k) :
     MvPowerSeries.map ιk (a • q) = a • MvPowerSeries.map ιk q := by
   refine MvPowerSeries.ext fun d => ?_
@@ -319,16 +316,6 @@ theorem subst_translate {σ : Type*} {w : Fin n → MvPowerSeries τ 𝔻}
   rw [MvFormalGroup.subst_subst_elim (L) hw (fun l => constantCoeff_eps_smul_lift (hγ l)) hs i]
   refine congrArg (fun c => subst (Sum.elim _ c) ((L).toPowerSeries i)) (funext fun l => ?_)
   rw [subst_smul hs, eps_smul_subst_lift hs hs₀]
-
-theorem tr_zero (i : Fin n) :
-    tr F₀ (fun _ => (0 : MvPowerSeries (Fin n ⊕ Fin n) k)) i = (L).toPowerSeries i := by
-  rw [tr_apply]
-  have hf : (fun _ : Fin n => (ε : 𝔻) • MvPowerSeries.map ιk (0 : MvPowerSeries (Fin n ⊕ Fin n) k)) =
-      fun _ => 0 := by
-    funext l
-    rw [map_zero, smul_zero]
-  rw [hf]
-  exact MvFormalGroup.subst_elim_zero_right (L) (constantCoeff_L F₀) i
 
 section Linear
 

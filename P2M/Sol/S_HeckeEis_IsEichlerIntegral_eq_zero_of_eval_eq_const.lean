@@ -24,9 +24,6 @@ variable {n : ℕ} {g : ℍ → ℂ} {G : ℍ → ↥(BinaryForm ℂ n)}
 def rung (G : ℍ → ↥(BinaryForm ℂ n)) (j : ℕ) (τ : ℍ) : ℂ :=
   MvPolynomial.eval ![(1 : ℂ), -(τ : ℂ)] ((MvPolynomial.pderiv 1)^[j] ((G τ : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ))
 
-theorem rung_zero (G : ℍ → ↥(BinaryForm ℂ n)) (τ : ℍ) :
-    rung G 0 τ = MvPolynomial.eval ![(1 : ℂ), -(τ : ℂ)] ((G τ : ↥(BinaryForm ℂ n)) : MvPolynomial (Fin 2) ℂ) := rfl
-
 theorem rung_succ_n (G : ℍ → ↥(BinaryForm ℂ n)) (τ : ℍ) : rung G (n + 1) τ = 0 := by
   rw [rung, MvPolynomial.IsHomogeneous.iterate_pderiv_eq_zero_of_lt ((mem_homogeneousSubmodule n _).mp (G τ).2) 1
     (Nat.lt_succ_self n), map_zero]
@@ -39,12 +36,6 @@ theorem hasDerivAt_rung (hG : IsEichlerIntegral n g G) {j : ℕ} (hj : j ≤ n) 
   filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds τ.2] with z hz
   simp only [Function.comp_apply, rung]
   rw [ofComplex_apply_of_im_pos hz]
-
-theorem mdifferentiable_rung (hG : IsEichlerIntegral n g G) {j : ℕ} (hj : j ≤ n) :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (rung G j) := by
-  rw [UpperHalfPlane.mdifferentiable_iff]
-  intro z hz
-  exact (hasDerivAt_rung hG hj ⟨z, hz⟩).differentiableAt.differentiableWithinAt
 
 theorem eq_zero_of_rung_zero_const (hG : IsEichlerIntegral n g G) {c : ℂ} (hc : ∀ τ : ℍ, rung G 0 τ = c) :
     ∀ τ : ℍ, g τ = 0 := by

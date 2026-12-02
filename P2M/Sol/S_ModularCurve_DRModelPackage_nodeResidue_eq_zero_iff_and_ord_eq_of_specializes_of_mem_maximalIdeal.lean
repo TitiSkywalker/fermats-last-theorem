@@ -76,29 +76,7 @@ section Branch
 
 variable {C X : Scheme.{u}} [IsIntegral C] (f : C ⟶ X)
 
-def branchEmb : IsLocalRing.ResidueField (X.presheaf.stalk (f.base (genericPoint C))) →+* C.functionField :=
-  IsLocalRing.ResidueField.lift (f.stalkMap (genericPoint C)).hom
-
-theorem branchEmb_residue (u : X.presheaf.stalk (f.base (genericPoint C))) :
-    branchEmb f (IsLocalRing.residue _ u) = (f.stalkMap (genericPoint C)).hom u :=
-  IsLocalRing.ResidueField.lift_residue_apply _ _
-
-theorem branchEmb_injective : Function.Injective (branchEmb f) := (branchEmb f).injective
-
-def toBranchResidue (x : X) (h : f.base (genericPoint C) ⤳ x) :
-    X.presheaf.stalk x →+* IsLocalRing.ResidueField (X.presheaf.stalk (f.base (genericPoint C))) :=
-  (IsLocalRing.residue _).comp (X.presheaf.stalkSpecializes h).hom
-
-theorem toBranchResidue_apply (x : X) (h : f.base (genericPoint C) ⤳ x) (s : X.presheaf.stalk x) :
-    toBranchResidue f x h s = IsLocalRing.residue _ ((X.presheaf.stalkSpecializes h).hom s) := rfl
-
 end Branch
-
-theorem read_eq_branchEmb (M : CurveModel K L) {X : Scheme.{u}} (f : M.C ⟶ X) (y : M.C) (x : X) (hx : x = f.base y)
-    (s : X.presheaf.stalk x) :
-    read M f y x hx s = M.ffEquiv.symm (branchEmb f
-      (toBranchResidue f x (hx ▸ f.base.hom.map_specializes (genericPoint_specializes y)) s)) := by
-  rw [read_eq_stalkMap_genericPoint, toBranchResidue_apply, branchEmb_residue]
 
 omit [Algebra K L] in
 theorem stalkCongr_of_eq_rfl_apply {X : Scheme.{u}} (x : X) (t : X.presheaf.stalk x) :
@@ -143,17 +121,6 @@ theorem ord_read_pos (M : CurveModel K L) {X : Scheme.{u}} (f : M.C ⟶ X) (y : 
   exact (IsLocalRing.mem_maximalIdeal _ |>.mp hu) (IsUnit.of_mul_eq_one z h2)
 
 variable {L' : Type} [Field L'] [Algebra K L']
-
-theorem ord_res_eq_ord_read {S : Type*} [CommRing S] (res : S →+* L') (read : S →+* L) (θ : L ≃+* L')
-    (hθ : ∀ s, res s = θ (read s)) (w : Place K L') (P : Place K L) (hpin : ∀ g : L, w.ord (θ g) = P.ord g) (s : S) :
-    w.ord (res s) = P.ord (read s) := by
-  rw [hθ, hpin]
-
-theorem ord_eq_of_restrict_eq {F S : Type*} [Field F] [CommRing S] (π : S →+* F) (e : F →+* L) (ψ : F →+* L')
-    (res : S →+* L') (read : S →+* L) (hres : ∀ s, res s = ψ (π s)) (hread : ∀ s, read s = e (π s))
-    (w : Place K L') (P : Place K L) (hpin : ∀ u : F, w.ord (ψ u) = P.ord (e u)) (s : S) :
-    w.ord (res s) = P.ord (read s) := by
-  rw [hres, hread, hpin]
 
 end ResMatchOrdCore
 

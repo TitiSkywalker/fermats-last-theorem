@@ -75,9 +75,6 @@ theorem integrable_abs_rpow_mul_pow_mul_exp {s : ℝ} (hs : -1 < s) (n : ℕ) :
 
 noncomputable def phi (s : ℝ) (n : ℕ) (x : ℝ) : ℝ := |x| ^ s * (1 + x ^ 2) ^ n * Real.exp (-Real.pi * x ^ 2)
 
-theorem phi_nonneg (s : ℝ) (n : ℕ) (x : ℝ) : 0 ≤ phi s n x := by
-  unfold phi; positivity
-
 theorem integrable_phi {s : ℝ} (hs : -1 < s) (n : ℕ) : Integrable (phi s n) :=
   integrable_abs_rpow_mul_pow_mul_exp hs n
 
@@ -547,22 +544,6 @@ theorem aesm_of_continuousOn_compl_zero {f : ℝ → ℂ} (hf : ContinuousOn f {
   have h := hf.aestronglyMeasurable (μ := volume) isOpen_ne.measurableSet
   have hae : ∀ᵐ x ∂(volume : Measure ℝ), x ∈ {t : ℝ | t ≠ 0} := ae_ne_zero_real
   rwa [Measure.restrict_eq_self_of_ae_mem hae] at h
-
-theorem continuousOn_WD {WD : Matrix (Fin 2) (Fin 2) ℝ → ℂ}
-    (hWD : ContinuousOn (ArchR.asPi WD) ArchR.glSet) (a : ℝ) (ha : a ≠ 0) :
-    ContinuousOn (fun q : (Fin 2 → Fin 2 → ℝ) × ℝ => WD (ArchR.diagOne (a * q.2) * (Matrix.of q.1)⁻¹))
-      {q | (Matrix.of q.1).det ≠ 0 ∧ q.2 ≠ 0} := by
-  have hinner : ContinuousOn
-      (fun q : (Fin 2 → Fin 2 → ℝ) × ℝ => ArchR.diagOne (a * q.2) * (Matrix.of q.1)⁻¹)
-      {q | (Matrix.of q.1).det ≠ 0 ∧ q.2 ≠ 0} :=
-    ((continuous_diagOne_mul a).comp continuous_snd).continuousOn.mul
-      (continuousOn_inv_of.comp continuous_fst.continuousOn fun q hq => hq.1)
-  have h := hWD.comp hinner (fun q hq => by
-    show (Matrix.of (ArchR.diagOne (a * q.2) * (Matrix.of q.1)⁻¹)).det ≠ 0
-    have : Matrix.of (ArchR.diagOne (a * q.2) * (Matrix.of q.1)⁻¹) = ArchR.diagOne (a * q.2) * (Matrix.of q.1)⁻¹ := rfl
-    rw [this, det_diagOne_mul_inv _ _ hq.1]
-    exact mul_ne_zero (mul_ne_zero ha hq.2) (inv_ne_zero hq.1))
-  exact h
 
 theorem continuousOn_G {Gf : ℝ → Matrix (Fin 2) (Fin 2) ℝ → ℂ}
     (hG : ContinuousOn (fun p : ℝ × Matrix (Fin 2) (Fin 2) ℝ => Gf p.1 p.2) {p | p.2.det ≠ 0}) :

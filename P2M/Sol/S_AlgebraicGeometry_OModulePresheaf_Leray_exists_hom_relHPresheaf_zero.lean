@@ -33,11 +33,6 @@ theorem res_res {O₁ O₂ O₃ : V'.Opens} (h₂₁ : O₂ ≤ O₁) (h₃₂ :
   rw [← CommRingCat.comp_apply, ← Functor.map_comp]
   rfl
 
-theorem res_self {O : V'.Opens} (h : O ≤ O) (x : Γ(V', O)) :
-    (V'.presheaf.map (homOfLE h).op).hom x = x := by
-  rw [Subsingleton.elim (homOfLE h).op (𝟙 (op O)), V'.presheaf.map_id]
-  rfl
-
 variable (K' : Scheme.OrderedAffineCover V')
 
 theorem idx_zero_ext {σ τ : K'.Idx 0} (h : σ.1 0 = τ.1 0) : σ = τ :=
@@ -210,9 +205,6 @@ def relHZeroHom :
     show relHEquiv K' p πZ U ((relHPresheaf p πZ K' 0).res h (toRelH K' p πZ U' w))
       = (pullOpen p πZ (⊤ : V'.Opens)).res h (relHEquiv K' p πZ U' (toRelH K' p πZ U' w))
     rw [← toRelH_res, relHEquiv_toRelH, relHEquiv_toRelH]
-
-theorem relHZeroHom_app (U : Z.Opens) (z : (relHPresheaf p πZ K' 0).obj U) :
-    (relHZeroHom K' p πZ).app U z = relHEquiv K' p πZ U z := rfl
 
 theorem relAug_relHZeroHom_mk (U : Z.Opens)
     (x : letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)

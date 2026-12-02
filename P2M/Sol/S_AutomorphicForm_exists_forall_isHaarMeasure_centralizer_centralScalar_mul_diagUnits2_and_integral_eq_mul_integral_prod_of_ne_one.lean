@@ -74,12 +74,6 @@ noncomputable def congrCME (u : Kˣ) (z : (AdeleRing (𝓞 K) K)ˣ) :
     continuous_toFun := Continuous.subtype_mk continuous_subtype_val _
     continuous_invFun := Continuous.subtype_mk continuous_subtype_val _ }
 
-theorem congrCME_apply_coe (u : Kˣ) (z : (AdeleRing (𝓞 K) K)ˣ)
-    (s : Subgroup.centralizer ({globalPoints (𝓞 K) K (diagUnits2 u 1)} : Set (AdelicGL2 (𝓞 K) K))) :
-    ((congrCME K u z s : Subgroup.centralizer ({centralScalar (𝓞 K) K z *
-        diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1} :
-        Set (GL (Fin 2) (AdeleRing (𝓞 K) K)))) : GL (Fin 2) (AdeleRing (𝓞 K) K)) = (s : GL (Fin 2) (AdeleRing (𝓞 K) K)) := rfl
-
 open scoped Classical in
 theorem main
     [MeasurableSpace (AdeleRing (𝓞 K) K)ˣ] [BorelSpace (AdeleRing (𝓞 K) K)ˣ]

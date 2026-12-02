@@ -72,8 +72,6 @@ def val (P : Pts E t) : SchemeHomOver t E.f := P
 @[scoped simp] theorem val_of (P : SchemeHomOver t E.f) : val E t (of E t P) = P := rfl
 @[scoped simp] theorem of_val (P : Pts E t) : of E t (val E t P) = P := rfl
 
-def equiv : SchemeHomOver t E.f ≃ Pts E t := Equiv.refl _
-
 scoped instance instZero : Zero (Pts E t) := ⟨E.L.one t⟩
 scoped instance instAdd : Add (Pts E t) := ⟨fun P Q => E.L.mul t P Q⟩
 scoped instance instNeg : Neg (Pts E t) := ⟨fun P => E.L.inv t P⟩
@@ -89,12 +87,6 @@ scoped instance instAddCommGroup : AddCommGroup (Pts E t) where
   add_comm := E.comm t
   zsmul := zsmulRec (fun n P => nsmulPt E.L t n P)
 
-theorem add_def (P Q : Pts E t) : P + Q = E.L.mul t P Q := rfl
-theorem zero_def : (0 : Pts E t) = E.L.one t := rfl
-theorem neg_def (P : Pts E t) : -P = E.L.inv t P := rfl
-
-theorem nsmul_eq_nsmulPt (n : ℕ) (P : Pts E t) : n • P = nsmulPt E.L t n P := rfl
-
 def actHom (m : ↥Λ) : Pts E t →+ Pts E t where
   toFun P := pushPt (E.act m) (E.act_over m) P
   map_zero' := by
@@ -108,9 +100,6 @@ def actHom (m : ↥Λ) : Pts E t →+ Pts E t where
   map_add' P Q := E.act_hom m t P Q
 
 theorem actHom_apply (m : ↥Λ) (P : Pts E t) : actHom E t m P = pushPt (E.act m) (E.act_over m) P := rfl
-
-theorem coe_actHom_apply (m : ↥Λ) (P : Pts E t) :
-    (val E t (actHom E t m P)).1 = (val E t P).1 ≫ E.act m := rfl
 
 theorem actHom_one (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) : actHom E t ⟨1, h⟩ = AddMonoidHom.id _ := by
   ext P
@@ -128,31 +117,6 @@ theorem actHom_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]
 theorem actHom_add (x y : ↥Λ) : actHom E t (x + y) = actHom E t x + actHom E t y := by
   ext P
   exact E.act_add x y t P
-
-theorem natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-  have : ((n : ℚ) : ℍ[ℚ, a, b]) = (n : ℤ) • (1 : ℍ[ℚ, a, b]) := by
-    rw [zsmul_eq_mul, mul_one]; norm_cast
-  rw [this]; exact Λ.smul_mem _ hΛ.one_mem
-
-theorem actHom_natCast (hΛ : IsOrder Λ) (n : ℕ) (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (P : Pts E t) :
-    actHom E t ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ P = n • P := by
-  induction n with
-  | zero =>
-    have e : (⟨(((0 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = 0 := by apply Subtype.ext; simp
-    rw [e, zero_smul]
-
-    have h2 := actHom_add E t (0 : ↥Λ) 0
-    rw [add_zero] at h2
-    have : actHom E t (0 : ↥Λ) = 0 := by
-      have := congrArg (fun f => f - actHom E t (0 : ↥Λ)) h2
-      simp only [sub_self, add_sub_cancel_right] at this
-      exact this.symm
-    rw [this]; rfl
-  | succ n ih =>
-    have hn' : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := natCast_mem hΛ n
-    have e : (⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn'⟩ + ⟨1, hΛ.one_mem⟩ := by
-      apply Subtype.ext; push_cast; rfl
-    rw [e, actHom_add, AddMonoidHom.add_apply, ih hn', actHom_one, AddMonoidHom.id_apply, succ_nsmul]
 
 end Pts
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld.QM.FakeEllipticCurve.Pts"
@@ -177,11 +141,7 @@ namespace TorsPts
 
 variable (E : FakeEllipticCurve Λ N S) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ)
 
-theorem mem_iff (P : Pts E t) : P ∈ TorsPts E t n ↔ nsmulPt E.L t n P = E.L.one t := Iff.rfl
-
 theorem mem_iff_nsmul_eq_zero (P : Pts E t) : P ∈ TorsPts E t n ↔ n • P = 0 := Iff.rfl
-
-def equivSubtype : ↥(TorsPts E t n) ≃ {P : SchemeHomOver t E.f // nsmulPt E.L t n P = E.L.one t} := Equiv.refl _
 
 theorem natCard_eq :
     Nat.card ↥(TorsPts E t n) = Nat.card {P : SchemeHomOver t E.f // nsmulPt E.L t n P = E.L.one t} := rfl
@@ -202,12 +162,6 @@ def torsAct (m : ↥Λ) : ↥(TorsPts E t n) →+ ↥(TorsPts E t n) :=
 @[scoped simp] theorem coe_torsAct (m : ↥Λ) (P : ↥(TorsPts E t n)) :
     ((torsAct E t n m P) : Pts E t) = Pts.actHom E t m P := rfl
 
-theorem torsAct_apply_coe_coe (m : ↥Λ) (P : ↥(TorsPts E t n)) :
-    (Pts.val E t (torsAct E t n m P)).1 = (Pts.val E t (P : Pts E t)).1 ≫ E.act m := rfl
-
-theorem val_torsAct (m : ↥Λ) (P : ↥(TorsPts E t n)) :
-    Pts.val E t (torsAct E t n m P) = pushPt (E.act m) (E.act_over m) (Pts.val E t (P : Pts E t)) := rfl
-
 theorem torsAct_one (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) : torsAct E t n ⟨1, h⟩ = AddMonoidHom.id _ := by
   ext P; apply Subtype.ext
   rw [coe_torsAct, Pts.actHom_one]; rfl
@@ -220,24 +174,6 @@ theorem torsAct_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b
 theorem torsAct_add (x y : ↥Λ) : torsAct E t n (x + y) = torsAct E t n x + torsAct E t n y := by
   ext P; apply Subtype.ext
   rw [coe_torsAct, Pts.actHom_add]; rfl
-
-theorem torsAct_natCast (hΛ : IsOrder Λ) (m : ℕ) (hm : ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (P : ↥(TorsPts E t n)) :
-    torsAct E t n ⟨((m : ℚ) : ℍ[ℚ, a, b]), hm⟩ P = m • P := by
-  apply Subtype.ext
-  rw [coe_torsAct, Pts.actHom_natCast E t hΛ m hm, AddSubgroup.coe_nsmul]
-
-theorem torsAct_self_eq_zero (hΛ : IsOrder Λ) (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) :
-    torsAct E t n ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ = 0 := by
-  ext P
-  rw [torsAct_natCast E t n hΛ n hn, nsmul_eq_zero]; rfl
-
-theorem torsAct_eq_zero_of_eq_natCast_mul (hΛ : IsOrder Λ) (m m' : ↥Λ)
-    (h : (m : ℍ[ℚ, a, b]) = ((n : ℚ) : ℍ[ℚ, a, b]) * (m' : ℍ[ℚ, a, b])) : torsAct E t n m = 0 := by
-  have hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := Pts.natCast_mem hΛ n
-  obtain ⟨mv, hmv⟩ := m
-  change mv = ((n : ℚ) : ℍ[ℚ, a, b]) * (m' : ℍ[ℚ, a, b]) at h
-  subst h
-  rw [torsAct_mul E t n ⟨_, hn⟩ m' hmv, torsAct_self_eq_zero E t n hΛ hn, AddMonoidHom.zero_comp]
 
 end TorsPts
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts"
@@ -699,10 +635,6 @@ theorem nsmulPt_coe_eq_comp_schemeNsmul {A : Scheme.{0}} {f : A ⟶ Spec (CommRi
   rw [hx] at h
   rw [← h, RelativeGroupLaw.schemeNsmul, nsmul_eq_nsmulPt]
   rfl
-
-theorem one_coe_congr {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) : (L.one t₁).1 = (L.one t₂).1 := by
-  subst h; rfl
 
 end Generic
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld.QM P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_existsUnique_or_forall_reducesToZero_of_extraLevels.CerednikDrinfeld.QM.FakeEllipticCurve"

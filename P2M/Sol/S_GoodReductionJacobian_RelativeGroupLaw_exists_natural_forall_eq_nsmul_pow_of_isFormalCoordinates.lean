@@ -37,12 +37,6 @@ theorem nsmul_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of B)} 
     (L.nsmul t n ⟨y, hy⟩).1 = (L.nsmul t' n ⟨y, hy.trans e⟩).1 := by
   subst e; rfl
 
-theorem nsmul_val_congr' {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of B)} (n : ℕ)
-    (y y' : SchemeHomOver t f) (e : y.1 = y'.1) :
-    (L.nsmul t n y).1 = (L.nsmul t n y').1 := by
-  have : y = y' := Subtype.ext e
-  subst this; rfl
-
 theorem comp_nsmul_val {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B)) (w : T' ⟶ T) (n : ℕ)
     (y : SchemeHomOver t f) :
     w ≫ (L.nsmul t n y).1 = (L.nsmul (w ≫ t) n ⟨w ≫ y.1, by rw [Category.assoc, y.2]⟩).1 := by

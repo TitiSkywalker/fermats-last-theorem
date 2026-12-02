@@ -33,9 +33,6 @@ theorem exists_mul_pow_mem (B : Subalgebra R F) {h : F} (hhB : h ∈ B) (hh0 : h
     refine ⟨m + n, b * c, B.mul_mem hb hc, ?_⟩
     rw [pow_add, mul_mul_mul_comm, e, e']
 
-theorem le_adjoin (B : Subalgebra R F) (h : F) : (B : Set F) ⊆ Algebra.adjoin R ((B : Set F) ∪ {h⁻¹}) :=
-  fun _ hb => Algebra.subset_adjoin (Set.mem_union_left _ hb)
-
 theorem inv_mem_adjoin (B : Subalgebra R F) (h : F) : h⁻¹ ∈ Algebra.adjoin R ((B : Set F) ∪ {h⁻¹}) :=
   Algebra.subset_adjoin (Set.mem_union_right _ (Set.mem_singleton _))
 

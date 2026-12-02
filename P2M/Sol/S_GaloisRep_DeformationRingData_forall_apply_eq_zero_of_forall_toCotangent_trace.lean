@@ -127,10 +127,6 @@ noncomputable def liftAlgHom : B →ₐ[𝒪] tsze 𝒪 M where
 @[scoped simp] theorem snd_liftAlgHom (r : B) :
     (liftAlgHom x φ r).snd = φ ((RingHom.ker (x : B →+* 𝒪)).toCotangent (δ x r)) := rfl
 
-theorem fstHom_comp_liftAlgHom :
-    (fstHom 𝒪 𝒪 M).comp (liftAlgHom x φ) = x := by
-  ext r; rfl
-
 end LiftAlgHom
 
 section ModuleFinite
@@ -166,11 +162,6 @@ noncomputable def cotOfEntry : B →ₗ[𝒪] (RingHom.ker (x : B →+* 𝒪)).C
 theorem cotOfEntry_apply (r : B) :
     cotOfEntry x r = (RingHom.ker (x : B →+* 𝒪)).toCotangent (δ x r) := rfl
 
-theorem snd_liftAlgHom_eq_cotOfEntry {M : Type*} [AddCommGroup M] [Module 𝒪 M]
-    [Module 𝒪ᵐᵒᵖ M] [IsCentralScalar 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) (r : B) :
-    (liftAlgHom x φ r).snd = φ (cotOfEntry x r) := rfl
-
 variable {V : Type} [AddCommGroup V] [Module B V] (b : Module.Basis (Fin 2) B V)
   (G : Type) (ρ : G → V →ₗ[B] V)
 
@@ -185,107 +176,13 @@ noncomputable def Λₗ {M : Type} [AddCommGroup M] [Module 𝒪 M] :
     simp only [Matrix.map_apply, LinearMap.smul_apply, RingHom.id_apply, Pi.smul_apply,
       Matrix.smul_apply]
 
-theorem Λₗ_apply {M : Type} [AddCommGroup M] [Module 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) (g : G) (i j : Fin 2) :
-    Λₗ x b G ρ φ g i j = φ (cotOfEntry x ((LinearMap.toMatrix b b (ρ g)) i j)) := rfl
-
 noncomputable def Fbar (M : Type) [CommRing M] [Algebra 𝒪 M] (g : G) :
     Matrix (Fin 2) (Fin 2) M :=
   (LinearMap.toMatrix b b (ρ g)).map ((algebraMap 𝒪 M).comp (x : B →+* 𝒪))
 
-theorem Fbar_apply (M : Type) [CommRing M] [Algebra 𝒪 M] (g : G) (i j : Fin 2) :
-    Fbar x b G ρ M g i j = algebraMap 𝒪 M (x ((LinearMap.toMatrix b b (ρ g)) i j)) := rfl
-
-theorem Λₗ_map_mul' [Mul G] {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (hρ : ∀ g₁ g₂, ρ (g₁ * g₂) = ρ g₁ ∘ₗ ρ g₂)
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) (g₁ g₂ : G) :
-    Λₗ x b G ρ φ (g₁ * g₂) =
-      Fbar x b G ρ M g₁ * Λₗ x b G ρ φ g₂ + Λₗ x b G ρ φ g₁ * Fbar x b G ρ M g₂ := by
-  ext i j
-  simp only [Λₗ_apply, Matrix.add_apply, Matrix.mul_apply, Fbar_apply,
-    hρ, LinearMap.toMatrix_comp b b b, Matrix.mul_apply]
-  rw [show cotOfEntry x (∑ k, LinearMap.toMatrix b b (ρ g₁) i k * LinearMap.toMatrix b b (ρ g₂) k j)
-      = ∑ k, cotOfEntry x (LinearMap.toMatrix b b (ρ g₁) i k * LinearMap.toMatrix b b (ρ g₂) k j)
-    from map_sum (cotOfEntry x) _ _]
-  simp only [cotOfEntry_apply, toCotangent_δ_mul, map_sum, map_add, map_smul, Algebra.smul_def]
-  rw [Finset.sum_add_distrib]
-  refine congrArg₂ _ ?_ ?_ <;> exact Finset.sum_congr rfl (fun k _ => by ring)
-
-theorem Λₗ_map_one [One G] {M : Type} [AddCommGroup M] [Module 𝒪 M] (hρ1 : ρ 1 = LinearMap.id)
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) :
-    Λₗ x b G ρ φ 1 = 0 := by
-  ext i j
-  simp only [Λₗ_apply, hρ1, LinearMap.toMatrix_id, Matrix.zero_apply]
-  rcases eq_or_ne i j with rfl | hij
-  · simp only [Matrix.one_apply_eq, cotOfEntry_apply, δ_one, map_zero]
-  · simp only [Matrix.one_apply_ne hij, map_zero]
-
 section MonoidHom
 
 variable [Group G] (ρhom : G →* (V →ₗ[B] V))
-
-theorem Λₗ_hadd' {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (τ₁ τ₂ : G) (h1 : Fbar x b G ρhom M τ₁ = 1) (h2 : Fbar x b G ρhom M τ₂ = 1) :
-    Λₗ x b G ρhom φ (τ₁ * τ₂) = Λₗ x b G ρhom φ τ₁ + Λₗ x b G ρhom φ τ₂ := by
-  rw [Λₗ_map_mul' x b G ρhom (fun _ _ => ρhom.map_mul _ _) φ, h1, h2, one_mul, mul_one, add_comm]
-
-theorem Λₗ_conj_of_fbar_eq_one {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (g τ : G) (hτ : Fbar x b G ρhom M τ = 1) :
-    Λₗ x b G ρhom φ (g * τ * g⁻¹) =
-      Fbar x b G ρhom M g * Λₗ x b G ρhom φ τ * Fbar x b G ρhom M g⁻¹ := by
-  have hρmul : ∀ g₁ g₂, (ρhom : G → V →ₗ[B] V) (g₁ * g₂) = ρhom g₁ ∘ₗ ρhom g₂ :=
-    fun _ _ => ρhom.map_mul _ _
-  have hcancel : Fbar x b G ρhom M g * Λₗ x b G ρhom φ g⁻¹ +
-      Λₗ x b G ρhom φ g * Fbar x b G ρhom M g⁻¹ = 0 := by
-    rw [← Λₗ_map_mul' x b G ρhom hρmul φ g g⁻¹, mul_inv_cancel,
-      Λₗ_map_one x b G ρhom ρhom.map_one φ]
-  have hFτg : Fbar x b G ρhom M (τ * g⁻¹) = Fbar x b G ρhom M g⁻¹ := by
-    show ((algebraMap 𝒪 M).comp (x : B →+* 𝒪)).mapMatrix
-        (LinearMap.toMatrix b b ((ρhom : G → V →ₗ[B] V) (τ * g⁻¹))) = _
-    rw [show (ρhom : G → V →ₗ[B] V) (τ * g⁻¹) = ρhom τ ∘ₗ ρhom g⁻¹ from ρhom.map_mul _ _,
-      LinearMap.toMatrix_comp b b b, map_mul]
-    show Fbar x b G (⇑ρhom) M τ * Fbar x b G (⇑ρhom) M g⁻¹ = Fbar x b G (⇑ρhom) M g⁻¹
-    rw [hτ, one_mul]
-  rw [mul_assoc g τ g⁻¹, Λₗ_map_mul' x b G ρhom hρmul φ g (τ * g⁻¹),
-    Λₗ_map_mul' x b G ρhom hρmul φ τ g⁻¹, hτ, one_mul, hFτg, mul_add, add_right_comm, hcancel,
-    zero_add, mul_assoc]
-
-theorem Λₗ_conj_eq_zero {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (g τ : G) (hτ : Fbar x b G ρhom M τ = 1) (h0 : Λₗ x b G ρhom φ τ = 0) :
-    Λₗ x b G ρhom φ (g * τ * g⁻¹) = 0 := by
-  rw [Λₗ_conj_of_fbar_eq_one x b G ρhom φ g τ hτ, h0, mul_zero, zero_mul]
-
-theorem trace_Λₗ_eq_of_fbar_eq_one {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (τ : G) (hτ : Fbar x b G ρhom M τ = 1) :
-    Matrix.trace (Λₗ x b G ρhom φ τ) =
-      φ (cotOfEntry x (Matrix.det (LinearMap.toMatrix b b (ρhom τ)))) := by
-  have h00 : algebraMap 𝒪 M (x (LinearMap.toMatrix b b (ρhom τ) 0 0)) = 1 := by
-    have := congrFun (congrFun hτ 0) 0; simpa [Fbar_apply, Matrix.one_apply] using this
-  have h11 : algebraMap 𝒪 M (x (LinearMap.toMatrix b b (ρhom τ) 1 1)) = 1 := by
-    have := congrFun (congrFun hτ 1) 1; simpa [Fbar_apply, Matrix.one_apply] using this
-  have h01 : algebraMap 𝒪 M (x (LinearMap.toMatrix b b (ρhom τ) 0 1)) = 0 := by
-    have := congrFun (congrFun hτ 0) 1; simpa [Fbar_apply, Matrix.one_apply] using this
-  have h10 : algebraMap 𝒪 M (x (LinearMap.toMatrix b b (ρhom τ) 1 0)) = 0 := by
-    have := congrFun (congrFun hτ 1) 0; simpa [Fbar_apply, Matrix.one_apply] using this
-  rw [Matrix.trace_fin_two, Λₗ_apply, Λₗ_apply, Matrix.det_fin_two, map_sub,
-    cotOfEntry_apply, cotOfEntry_apply, cotOfEntry_apply, cotOfEntry_apply,
-    toCotangent_δ_mul, toCotangent_δ_mul, map_sub, map_add, map_add, map_smul, map_smul,
-    map_smul, map_smul, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def,
-    h00, h11, h01, h10, one_mul, one_mul, zero_mul, zero_mul, add_zero, sub_zero, add_comm]
-
-theorem trace_Λₗ_eq_zero {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (τ : G) (hτ : Fbar x b G ρhom M τ = 1)
-    (hdet : ∃ c, Matrix.det (LinearMap.toMatrix b b (ρhom τ)) = algebraMap 𝒪 B c) :
-    Matrix.trace (Λₗ x b G ρhom φ τ) = 0 := by
-  obtain ⟨c, hc⟩ := hdet
-  rw [trace_Λₗ_eq_of_fbar_eq_one x b G ρhom φ τ hτ,
-    show cotOfEntry x (Matrix.det (LinearMap.toMatrix b b (ρhom τ))) = 0 from ?_, map_zero]
-  rw [cotOfEntry_apply, hc, δ_algebraMap, map_zero]
 
 end MonoidHom
 
@@ -410,39 +307,6 @@ noncomputable def derivOfLift (x : B →ₐ[𝒪] 𝒪) (ψ : B →ₐ[𝒪] tsz
     derivOfLift x ψ hψ ((RingHom.ker (x : B →+* 𝒪)).toCotangent i) = (ψ (i : B)).snd :=
   Ideal.Cotangent.lift_toCotangent _ _ _
 
-theorem sub_algebraMap_mem (x : B →ₐ[𝒪] 𝒪) (r : B) :
-    r - algebraMap 𝒪 B (x r) ∈ RingHom.ker (x : B →+* 𝒪) := by
-  rw [RingHom.mem_ker, map_sub]
-  change x r - x (algebraMap 𝒪 B (x r)) = 0
-  rw [AlgHom.commutes, Algebra.algebraMap_self_apply, sub_self]
-
-theorem snd_eq_derivOfLift (x : B →ₐ[𝒪] 𝒪) (ψ : B →ₐ[𝒪] tsze S S)
-    (hψ : ∀ r : B, (ψ r).fst = algebraMap 𝒪 S (x r)) (r : B) :
-    (ψ r).snd = derivOfLift x ψ hψ
-      ((RingHom.ker (x : B →+* 𝒪)).toCotangent ⟨r - algebraMap 𝒪 B (x r), sub_algebraMap_mem x r⟩) := by
-  rw [derivOfLift_toCotangent, map_sub, snd_sub, AlgHom.commutes, algebraMap_eq_inl', snd_inl, sub_zero]
-
-theorem ext_of_derivOfLift_eq (x : B →ₐ[𝒪] 𝒪) (ψ₁ ψ₂ : B →ₐ[𝒪] tsze S S)
-    (h₁ : ∀ r : B, (ψ₁ r).fst = algebraMap 𝒪 S (x r)) (h₂ : ∀ r : B, (ψ₂ r).fst = algebraMap 𝒪 S (x r))
-    (hD : derivOfLift x ψ₁ h₁ = derivOfLift x ψ₂ h₂) : ψ₁ = ψ₂ := by
-  apply AlgHom.ext
-  intro r
-  apply TrivSqZeroExt.ext
-  · rw [h₁, h₂]
-  · rw [snd_eq_derivOfLift x ψ₁ h₁, snd_eq_derivOfLift x ψ₂ h₂, hD]
-
-theorem derivOfLift_eq_zero_iff (x : B →ₐ[𝒪] 𝒪) (ψ : B →ₐ[𝒪] tsze S S)
-    (hψ : ∀ r : B, (ψ r).fst = algebraMap 𝒪 S (x r)) :
-    derivOfLift x ψ hψ = 0 ↔ ∀ r : B, (ψ r).snd = 0 := by
-  constructor
-  · intro h r
-    rw [snd_eq_derivOfLift x ψ hψ, h, LinearMap.zero_apply]
-  · intro h
-    apply LinearMap.ext
-    intro c
-    obtain ⟨i, rfl⟩ := (RingHom.ker (x : B →+* 𝒪)).toCotangent_surjective c
-    rw [derivOfLift_toCotangent, h, LinearMap.zero_apply]
-
 end WCOTInvDict
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace.WCOTTameD P2MW.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace.WCOTInvDict"
 
@@ -548,117 +412,6 @@ noncomputable def Ksub (m : ℕ) : Submodule 𝒪 (Φ' D₀ D' θ x₀ →ₗ[�
 
 variable (m : ℕ) [NeZero m]
 
-theorem baseChangeAlong_apply_eq_one_iff {A B' : Type} [CommRing A] [IsLocalRing A]
-    [CommRing B'] [IsLocalRing B'] (f : A →+* B') (hf : IsLocalHom f)
-    (ρ : GaloisRepAdic A) (b : Module.Basis (Fin 2) A ρ.V) (τ) :
-    (ρ.baseChangeAlong f hf).ρ τ = 1 ↔ (LinearMap.toMatrix b b (ρ.ρ τ)).map f = 1 := by
-  letI : Algebra A B' := f.toAlgebra
-  have hM : LinearMap.toMatrix (b.baseChange B') (b.baseChange B')
-      ((ρ.ρ τ).baseChange B') = (LinearMap.toMatrix b b (ρ.ρ τ)).map f := by
-    ext i j
-    simp only [LinearMap.toMatrix_apply, Matrix.map_apply, LinearMap.baseChange_tmul,
-      Module.Basis.baseChange_apply, Module.Basis.baseChange_repr_tmul,
-      RingHom.smul_toAlgebra, mul_one]
-  have hrfl : (ρ.baseChangeAlong f hf).ρ τ = (ρ.ρ τ).baseChange B' := rfl
-  constructor
-  · intro h; rw [← hM, hrfl.symm.trans h]; exact LinearMap.toMatrix_one _
-  · intro h; rw [hrfl]
-    apply (LinearMap.toMatrix (b.baseChange B') (b.baseChange B')).injective
-    rw [hM, h]; exact (LinearMap.toMatrix_one _).symm
-
-theorem baseChangeAlong_xOfCotangentHom_apply_eq_one
-    (φ : Φ' D₀ D' θ x₀ →ₗ[𝒪] Rm 𝒪 m)
-    (τ : G_ℚ)
-    (hurτ : (D'.ρ.baseChangeAlong (xPrime D₀ D' θ x₀ : D'.R →+* 𝒪)
-      (isLocalHom_xPrime D₀ D' θ x₀ hx₀ hθ)).ρ τ = 1)
-    (hΛ0τ : Λₗspec D₀ D' θ x₀ m φ τ = 0) :
-    haveI := isLocalHom_xPrime D₀ D' θ x₀ hx₀ hθ
-    (D'.ρ.baseChangeAlong (xOfCotangentHom (xPrime D₀ D' θ x₀) φ : D'.R →+* Am 𝒪 m)
-      (isLocalHom_xOfCotangentHom (xPrime D₀ D' θ x₀) φ)).ρ τ = 1 := by
-  set x' := (xPrime D₀ D' θ x₀ : D'.R →+* 𝒪)
-  set M := LinearMap.toMatrix (bD D') (bD D') (D'.ρ.ρ τ)
-  have hur' : M.map x' = 1 :=
-    (baseChangeAlong_apply_eq_one_iff x' (isLocalHom_xPrime D₀ D' θ x₀ hx₀ hθ) D'.ρ (bD D') τ).mp
-      hurτ
-  haveI := isLocalHom_xPrime D₀ D' θ x₀ hx₀ hθ
-  rw [baseChangeAlong_apply_eq_one_iff _ _ D'.ρ (bD D') τ]
-  show M.map (xOfCotangentHom (xPrime D₀ D' θ x₀) φ : D'.R →+* Am 𝒪 m) = 1
-  refine Matrix.ext fun i j => ?_
-  have hfst : x' (M i j) = (1 : Matrix (Fin 2) (Fin 2) 𝒪) i j := by
-    have := congrFun (congrFun hur' i) j; rwa [Matrix.map_apply] at this
-  have hsnd : φ (cotOfEntry (xPrime D₀ D' θ x₀) (M i j)) = 0 := by
-    have := congrFun (congrFun hΛ0τ i) j
-    simpa only [Λₗspec, Λₗ_apply, Matrix.zero_apply] using this
-  rw [Matrix.map_apply]
-  refine TrivSqZeroExt.ext ?_ ?_
-  · show algebraMap 𝒪 (Rm 𝒪 m) (x' (M i j)) = ((1 : Matrix (Fin 2) (Fin 2) (Am 𝒪 m)) i j).fst
-    rw [hfst, Matrix.one_apply, Matrix.one_apply]
-    split <;> simp
-  · show φ (cotOfEntry (xPrime D₀ D' θ x₀) (M i j))
-      = ((1 : Matrix (Fin 2) (Fin 2) (Am 𝒪 m)) i j).snd
-    rw [hsnd, Matrix.one_apply]
-    split <;> simp
-
-include hx₀ hθ in
-
-theorem Λₗ_hK (q : ℕ) (hθρ : (D'.ρ.baseChangeAlong (θ : D'.R →+* D₀.R) hθ).IsEquiv D₀.ρ)
-    (hθsurj : Function.Surjective (θ : D'.R →+* D₀.R))
-    (hur : ∀ P' : ValuationSubring (AlgebraicClosure ℚ), P'.LiesOverPrime q →
-      ∀ τ ∈ P'.inertiaSubgroupIn ℚ,
-        (D'.ρ.baseChangeAlong (xPrime D₀ D' θ x₀ : D'.R →+* 𝒪)
-          (isLocalHom_xPrime D₀ D' θ x₀ hx₀ hθ)).ρ τ = 1)
-    (H1 : ∀ {A : Type} [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρA : GaloisRepAdic A),
-      ∀ {B : Type} [CommRing B] [IsLocalRing B] [Algebra 𝒪 B] (f : A →+* B) (hf : IsLocalHom f),
-        𝒟' ρA → 𝒟' (ρA.baseChangeAlong f hf))
-    (H2 : ∀ {A : Type} [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρA : GaloisRepAdic A),
-      𝒟' ρA → (∀ P' : ValuationSubring (AlgebraicClosure ℚ), P'.LiesOverPrime q →
-        ∀ τ ∈ P'.inertiaSubgroupIn ℚ, ρA.ρ τ = 1) → 𝒟₀ ρA)
-    (φ : Φ' D₀ D' θ x₀ →ₗ[𝒪] Rm 𝒪 m)
-    (hΛ0 : ∀ P' : ValuationSubring (AlgebraicClosure ℚ), P'.LiesOverPrime q →
-      ∀ τ ∈ P'.inertiaSubgroupIn ℚ, Λₗspec D₀ D' θ x₀ m φ τ = 0) :
-    φ ∈ Ksub D₀ D' θ x₀ m := by
-  haveI hx' := isLocalHom_xPrime D₀ D' θ x₀ hx₀ hθ
-
-  set xφ := xOfCotangentHom (xPrime D₀ D' θ x₀) (S := Rm 𝒪 m) φ with hxφdef
-  have hxφ : IsLocalHom (xφ : D'.R →+* Am 𝒪 m) :=
-    isLocalHom_xOfCotangentHom (xPrime D₀ D' θ x₀) φ
-
-  have h𝒟' : 𝒟' (D'.ρ.baseChangeAlong (xφ : D'.R →+* Am 𝒪 m) hxφ) :=
-    H1 D'.ρ (xφ : D'.R →+* Am 𝒪 m) hxφ D'.isOfType
-
-  have hurφ : ∀ P' : ValuationSubring (AlgebraicClosure ℚ), P'.LiesOverPrime q →
-      ∀ τ ∈ P'.inertiaSubgroupIn ℚ,
-        (D'.ρ.baseChangeAlong (xφ : D'.R →+* Am 𝒪 m) hxφ).ρ τ = 1 :=
-    fun P' hP' τ hτ => baseChangeAlong_xOfCotangentHom_apply_eq_one D₀ D' θ x₀ hx₀ hθ m φ τ
-      (hur P' hP' τ hτ) (hΛ0 P' hP' τ hτ)
-
-  have h𝒟₀ : 𝒟₀ (D'.ρ.baseChangeAlong (xφ : D'.R →+* Am 𝒪 m) hxφ) := H2 _ h𝒟' hurφ
-
-  obtain ⟨ψ, hψloc, hψθ⟩ := GaloisRep.DeformationRingData.exists_algHom_comp_eq_of_isOfType D₀ D' θ hθ hθρ (Am 𝒪 m)
-    (residue_surjective_Am 𝒪 m) xφ hxφ h𝒟' h𝒟₀
-
-  have hψfst : ∀ r : D₀.R, (ψ r).fst = algebraMap 𝒪 (Rm 𝒪 m) (x₀ r) := fun r => by
-    obtain ⟨s, rfl⟩ := hθsurj r
-    show ((ψ.comp θ) s).fst = _
-    rw [hψθ, hxφdef, fst_xOfCotangentHom]; rfl
-
-  refine ⟨WCOTInvDict.derivOfLift x₀ ψ hψfst, ?_⟩
-
-  apply LinearMap.ext
-  intro c
-  obtain ⟨i', rfl⟩ := Ideal.toCotangent_surjective _ c
-  rw [LinearMap.lcomp_apply', LinearMap.comp_apply]
-  show WCOTInvDict.derivOfLift x₀ ψ hψfst
-      ((Ideal.mapCotangent _ _ θ _) ((RingHom.ker _).toCotangent i'))
-    = φ ((RingHom.ker _).toCotangent i')
-  rw [Ideal.mapCotangent_toCotangent, WCOTInvDict.derivOfLift_toCotangent]
-  show ((ψ.comp θ) (i' : D'.R)).snd = _
-  rw [hψθ, hxφdef, snd_xOfCotangentHom, cotOfEntry_apply]
-  congr 1
-  refine congrArg _ (Subtype.ext ?_)
-  show ((i' : D'.R) - algebraMap 𝒪 D'.R ((xPrime D₀ D' θ x₀ : D'.R →+* 𝒪) i') : D'.R) = i'
-  rw [show (xPrime D₀ D' θ x₀ : D'.R →+* 𝒪) (i' : D'.R) = 0 from i'.2, map_zero, sub_zero]
-
 end hK
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace.WCOTTameD P2MW.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace.WCOTInvDict"
 
@@ -728,23 +481,6 @@ section AdjTrace
 variable {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
   (x : B →ₐ[𝒪] 𝒪) {V : Type} [AddCommGroup V] [Module B V] (b : Module.Basis (Fin 2) B V)
   (G : Type) (ρ : G → V →ₗ[B] V)
-
-theorem adjTrace_Λₗ_eq {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) (τ : G) :
-    φ (cotOfEntry x (Matrix.det (LinearMap.toMatrix b b (ρ τ)))) =
-      Matrix.trace (Matrix.adjugate (Fbar x b G ρ M τ) * Λₗ x b G ρ φ τ) := by
-  set Mτ := LinearMap.toMatrix b b (ρ τ)
-
-  rw [Matrix.det_fin_two, map_sub,
-    cotOfEntry_apply, cotOfEntry_apply,
-    toCotangent_δ_mul, toCotangent_δ_mul, map_sub, map_add, map_add, map_smul, map_smul,
-    map_smul, map_smul, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def, Algebra.smul_def]
-
-  rw [Matrix.adjugate_fin_two, Matrix.trace_fin_two, Matrix.mul_apply, Matrix.mul_apply,
-    Fin.sum_univ_two, Fin.sum_univ_two]
-  simp only [Fbar_apply, Λₗ_apply, cotOfEntry_apply, Matrix.of_apply,
-    Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-  ring
 
 end AdjTrace
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace.WCOTTameD P2MW.S_GaloisRep_DeformationRingData_forall_apply_eq_zero_of_forall_toCotangent_trace.WCOTInvDict"

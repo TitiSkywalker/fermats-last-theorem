@@ -27,10 +27,6 @@ lemma isCorepresentable_of_hasInitial_elements [HasInitial F.Elements] :
     F.IsCorepresentable :=
   (corepresentableByOfIsInitial (⊥_ F.Elements) initialIsInitial).isCorepresentable
 
-lemma isCorepresentable_iff_hasInitial_elements :
-    F.IsCorepresentable ↔ HasInitial F.Elements :=
-  ⟨fun _ ↦ inferInstance, fun _ ↦ isCorepresentable_of_hasInitial_elements⟩
-
 end Corepresentable
 
 section Representable
@@ -47,14 +43,6 @@ def representableByOfIsInitial (e : F.Elements) (he : IsInitial e) :
         (he.hom_ext (he.to (F.elementsMk (Opposite.op Y) (F.map f.op e.2))) ⟨f.op, rfl⟩)
       right_inv y := (he.to (F.elementsMk (Opposite.op Y) y)).property }
   homEquiv_comp {Y Y'} g f := by simp [FunctorToTypes.map_comp_apply]
-
-lemma isRepresentable_of_hasInitial_elements [HasInitial F.Elements] :
-    F.IsRepresentable :=
-  (representableByOfIsInitial (⊥_ F.Elements) initialIsInitial).isRepresentable
-
-lemma isRepresentable_iff_hasInitial_elements :
-    F.IsRepresentable ↔ HasInitial F.Elements :=
-  ⟨fun _ ↦ inferInstance, fun _ ↦ isRepresentable_of_hasInitial_elements⟩
 
 end Representable
 

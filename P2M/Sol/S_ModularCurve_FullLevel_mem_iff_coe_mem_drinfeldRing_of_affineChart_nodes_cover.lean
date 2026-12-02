@@ -75,27 +75,6 @@ theorem isUnit_subring_iff_ne_zero_and_inv_mem {K : Type*} [Field K] (A : Subrin
     show x * x⁻¹ = 1
     exact mul_inv_cancel₀ hx0
 
-theorem valuationSubring_eq_top_of_isAlgebraic_of_finite (k K : Type*) [Field k] [Finite k] [Field K]
-    [Algebra k K] [Algebra.IsAlgebraic k K] (O : ValuationSubring K) : O = ⊤ := by
-  haveI : Module.Finite ℤ k := Module.Finite.of_finite
-  haveI : Algebra.IsIntegral ℤ k := Algebra.IsIntegral.of_finite ℤ k
-  haveI : Algebra.IsIntegral k K := Algebra.IsAlgebraic.isIntegral
-  haveI : Algebra.IsIntegral ℤ K := Algebra.IsIntegral.trans k
-  ext x
-  refine ⟨fun _ => ValuationSubring.mem_top x, fun _ => ?_⟩
-  have hx : IsIntegral ℤ x := Algebra.IsIntegral.isIntegral x
-  have hx' : IsIntegral ↥O x := hx.tower_top
-  obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ↥O) (K := K)).mp hx'
-  rw [← hy]
-  exact y.2
-
-theorem mem_of_pow_mem {K : Type*} [Field K] (O : ValuationSubring K) (x : K) (n : ℕ) (hn : n ≠ 0)
-    (h : x ^ n ∈ O) : x ∈ O := by
-  have hint : IsIntegral ↥O x := ⟨Polynomial.X ^ n - Polynomial.C ⟨x ^ n, h⟩,
-    Polynomial.monic_X_pow_sub_C _ hn, by simp⟩
-  obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ↥O) (K := K)).mp hint
-  rw [← hy]; exact y.2
-
 end SSIC
 
 set_option synthInstance.maxHeartbeats 1600000 in

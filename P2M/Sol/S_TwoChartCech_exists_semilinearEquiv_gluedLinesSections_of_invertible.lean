@@ -97,18 +97,6 @@ theorem exists_coeffs_M01 (μ : Fin s → kˣ) (v : ↥(gluedLinesM01 k a b μ))
     ∃ f g : ↥(gluedLinesOverlap k a b), (v : k[T;T⁻¹] × k[T;T⁻¹]) = (f : _) * w₁ a μ + (g : _) * w₂ b μ :=
   ⟨⟨_, coeff_f_mem_overlap a b ha μ v⟩, ⟨_, coeff_g_mem_overlap a b ha μ v v.2⟩, (decomp a b μ v).symm⟩
 
-include ha in
-
-theorem exists_coeffs_M0 (μ : Fin s → kˣ) (v : ↥(gluedLinesM0 k a b μ)) :
-    ∃ f g : ↥(gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k)),
-      (v : k[T;T⁻¹] × k[T;T⁻¹]) = (f : _) * w₁ a μ + (g : _) * w₂ b μ := by
-  obtain ⟨hcond, hpoly⟩ := v.2
-  obtain ⟨hp1, hp2⟩ := Subalgebra.mem_prod.mp hpoly
-  refine ⟨⟨_, coeff_f_mem_overlap a b ha μ v, Subalgebra.mem_prod.mpr ⟨lagr_mem_polyPart _ _, hp2⟩⟩,
-    ⟨_, coeff_g_mem_overlap a b ha μ v hcond, Subalgebra.mem_prod.mpr ⟨?_, Subalgebra.zero_mem _⟩⟩,
-    (decomp a b μ v).symm⟩
-  exact Subalgebra.sub_mem _ hp1 (Subalgebra.mul_mem _ (lagr_mem_polyPart _ _) (lagr_mem_polyPart _ _))
-
 theorem mul_mem_gluedCond {μ ν : Fin s → kˣ} {v w : k[T;T⁻¹] × k[T;T⁻¹]} (hv : GluedCond a b μ v)
     (hw : GluedCond a b ν w) : GluedCond a b (μ * ν) (v * w) := fun i => by
   simp only [Prod.fst_mul, Prod.snd_mul, map_mul, hv i, hw i, Pi.mul_apply, Units.val_mul]
@@ -158,55 +146,6 @@ theorem invertible_M01 (μ : Fin s → kˣ) : Module.Invertible ↥(gluedLinesOv
   let U : (Submodule ↥(gluedLinesOverlap k a b) (k[T;T⁻¹] × k[T;T⁻¹]))ˣ :=
     ⟨gluedLinesM01 k a b μ, gluedLinesM01 k a b μ⁻¹, M01_mul_M01_inv a b ha hb μ,
       (mul_comm _ _).trans (M01_mul_M01_inv a b ha hb μ)⟩
-  exact Module.Invertible.left (Submodule.tensorInvEquiv U)
-
-include ha hb in
-theorem M0_mul_M0_inv (μ : Fin s → kˣ) :
-    gluedLinesM0 k a b μ * gluedLinesM0 k a b μ⁻¹ = 1 := by
-  apply le_antisymm
-  · rw [Submodule.mul_le]
-    intro v hv w hw
-    rw [Submodule.mem_one]
-    have h := mul_mem_gluedCond a b hv.1 hw.1
-    rw [mul_inv_cancel] at h
-    refine ⟨⟨v * w, fun i => ?_, Subalgebra.mul_mem _ hv.2 hw.2⟩, rfl⟩
-    have := h i
-    rwa [Pi.one_apply, Units.val_one, one_mul] at this
-  · rw [Submodule.one_le]
-    have h11 : w₁ a μ * w₁ a μ⁻¹ ∈ gluedLinesM0 k a b μ * gluedLinesM0 k a b μ⁻¹ :=
-      Submodule.mul_mem_mul ⟨gluedCond_w₁ a b ha μ, w₁_mem_polyPart a μ⟩ ⟨gluedCond_w₁ a b ha μ⁻¹, w₁_mem_polyPart a μ⁻¹⟩
-    have h22 : w₂ b μ * w₂ b μ⁻¹ ∈ gluedLinesM0 k a b μ * gluedLinesM0 k a b μ⁻¹ :=
-      Submodule.mul_mem_mul ⟨gluedCond_w₂ a b hb μ, w₂_mem_polyPart b μ⟩ ⟨gluedCond_w₂ a b hb μ⁻¹, w₂_mem_polyPart b μ⁻¹⟩
-    set P := (w₁ a μ).1 * (w₁ a μ⁻¹).1 with hP
-    have hPa : ∀ i, levalUnit k (a i) P = 1 := fun i => by
-      rw [hP, map_mul]
-      change levalUnit k (a i) (lagr a _) * levalUnit k (a i) (lagr a _) = 1
-      rw [eval_lagr a ha, eval_lagr a ha, Pi.inv_apply, ← Units.val_mul, mul_inv_cancel, Units.val_one]
-    have hPpoly : P ∈ polyPart k := Subalgebra.mul_mem _ (lagr_mem_polyPart _ _) (lagr_mem_polyPart _ _)
-    have hβ : ((1 - P, 0) : k[T;T⁻¹] × k[T;T⁻¹]) ∈ gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k) :=
-      ⟨fun i => by
-        change levalUnit k (a i) (1 - P) = levalUnit k (b i) 0
-        rw [map_sub, map_one, hPa, sub_self, map_zero],
-       Subalgebra.mem_prod.mpr ⟨Subalgebra.sub_mem _ (Subalgebra.one_mem _) hPpoly, Subalgebra.zero_mem _⟩⟩
-    have hsum : (1 : k[T;T⁻¹] × k[T;T⁻¹]) =
-        w₁ a μ * w₁ a μ⁻¹ + (⟨(1 - P, 0), hβ⟩ : ↥(gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k))) •
-          (w₂ b μ * w₂ b μ⁻¹) := by
-      rw [Subalgebra.smul_def, smul_eq_mul]
-      apply Prod.ext
-      · change (1 : k[T;T⁻¹]) = P + (1 - P) * (1 * 1); ring
-      · change (1 : k[T;T⁻¹]) = 1 * 1 + 0 * ((w₂ b μ).2 * (w₂ b μ⁻¹).2); ring
-    rw [hsum]
-    exact Submodule.add_mem _ h11 (Submodule.smul_mem _ _ h22)
-
-include ha hb in
-
-theorem invertible_M0 (μ : Fin s → kˣ) :
-    Module.Invertible ↥(gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k)) ↥(gluedLinesM0 k a b μ) := by
-  haveI : FaithfulSMul ↥(gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k)) (k[T;T⁻¹] × k[T;T⁻¹]) :=
-    (faithfulSMul_iff_algebraMap_injective _ _).mpr Subtype.val_injective
-  let U : (Submodule ↥(gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k)) (k[T;T⁻¹] × k[T;T⁻¹]))ˣ :=
-    ⟨gluedLinesM0 k a b μ, gluedLinesM0 k a b μ⁻¹, M0_mul_M0_inv a b ha hb μ,
-      (mul_comm _ _).trans (M0_mul_M0_inv a b ha hb μ)⟩
   exact Module.Invertible.left (Submodule.tensorInvEquiv U)
 
 def lagrInv (a : Fin s → kˣ) (t : Fin s → k) : k[T;T⁻¹] :=
@@ -323,36 +262,6 @@ scoped instance isScalarTower_A0_A01_amb :
     IsScalarTower ↥(A0s k a b) ↥(A01s k a b) (k[T;T⁻¹] × k[T;T⁻¹]) :=
   ⟨fun r t v => show ((r : k[T;T⁻¹] × k[T;T⁻¹]) * (t : k[T;T⁻¹] × k[T;T⁻¹])) * v =
       (r : k[T;T⁻¹] × k[T;T⁻¹]) * ((t : k[T;T⁻¹] × k[T;T⁻¹]) * v) from mul_assoc _ _ _⟩
-
-def inclM0 (μ : Fin s → kˣ) : ↥(gluedLinesM0 k a b μ) →ₗ[↥(A0s k a b)] ↥(gluedLinesM01 k a b μ) where
-  toFun v := ⟨v.1, v.2.1⟩
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
-include ha hb in
-
-theorem exists_baseChange_M0 (μ : Fin s → kˣ) :
-    ∃ e : ↥(A01s k a b) ⊗[↥(A0s k a b)] ↥(gluedLinesM0 k a b μ) ≃ₗ[↥(A01s k a b)] ↥(gluedLinesM01 k a b μ),
-      ∀ v, e ((1 : ↥(A01s k a b)) ⊗ₜ[↥(A0s k a b)] v) = ⟨v.1, v.2.1⟩ := by
-  let Φ := (inclM0 a b μ).liftBaseChange ↥(A01s k a b)
-  have hΦ : ∀ (f : ↥(A01s k a b)) (v : ↥(gluedLinesM0 k a b μ)),
-      Φ (f ⊗ₜ v) = f • (⟨v.1, v.2.1⟩ : ↥(gluedLinesM01 k a b μ)) :=
-    fun f v => LinearMap.liftBaseChange_tmul _ _ _ _
-  have hsurj : Function.Surjective Φ := by
-    intro w
-    obtain ⟨f, g, hfg⟩ := exists_coeffs_M01 a b ha μ w
-    let v₁ : ↥(gluedLinesM0 k a b μ) := ⟨w₁ a μ, gluedCond_w₁ a b ha μ, w₁_mem_polyPart a μ⟩
-    let v₂ : ↥(gluedLinesM0 k a b μ) := ⟨w₂ b μ, gluedCond_w₂ a b hb μ, w₂_mem_polyPart b μ⟩
-    refine ⟨f ⊗ₜ v₁ + g ⊗ₜ v₂, ?_⟩
-    rw [map_add, hΦ, hΦ]
-    apply Subtype.ext
-    change (f : k[T;T⁻¹] × k[T;T⁻¹]) * w₁ a μ + (g : k[T;T⁻¹] × k[T;T⁻¹]) * w₂ b μ = w
-    exact hfg.symm
-  haveI := invertible_M0 a b ha hb μ
-  haveI := invertible_M01 a b ha hb μ
-  have hbij : Function.Bijective Φ := Module.Invertible.bijective_of_surjective hsurj
-  refine ⟨LinearEquiv.ofBijective Φ hbij, fun v => ?_⟩
-  rw [LinearEquiv.ofBijective_apply, hΦ, one_smul]
 
 end BaseChange
 

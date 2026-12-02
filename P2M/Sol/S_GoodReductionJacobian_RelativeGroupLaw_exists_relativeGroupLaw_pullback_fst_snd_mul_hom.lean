@@ -40,10 +40,6 @@ noncomputable def pair {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (a b
 @[scoped simp] theorem π₂_pair {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (a b : SchemeHomOver t f) : π₂ f (pair f a b) = b :=
   Subtype.ext (pullback.lift_snd _ _ _)
 
-theorem pair_π {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (X : SchemeHomOver t (pullback.fst f f ≫ f)) :
-    pair f (π₁ f X) (π₂ f X) = X :=
-  Subtype.ext (pullback.hom_ext (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _))
-
 theorem ext_π {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {X Y : SchemeHomOver t (pullback.fst f f ≫ f)}
     (h₁ : π₁ f X = π₁ f Y) (h₂ : π₂ f X = π₂ f Y) : X = Y :=
   Subtype.ext (pullback.hom_ext (congrArg Subtype.val h₁) (congrArg Subtype.val h₂))
@@ -76,8 +72,6 @@ noncomputable def prodLaw : RelativeGroupLaw R (pullback.fst f f ≫ f) where
 
 theorem prodLaw_mul (T : Scheme.{u}) (t : T ⟶ Spec (CommRingCat.of R)) (X Y : SchemeHomOver t (pullback.fst f f ≫ f)) :
     (prodLaw f L).mul t X Y = pair f (L.mul t (π₁ f X) (π₁ f Y)) (L.mul t (π₂ f X) (π₂ f Y)) := rfl
-
-theorem prodLaw_one (T : Scheme.{u}) (t : T ⟶ Spec (CommRingCat.of R)) : (prodLaw f L).one t = pair f (L.one t) (L.one t) := rfl
 
 end GoodReductionJacobian.P2mProductLaw
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_pullback_fst_snd_mul_hom.GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_pullback_fst_snd_mul_hom.GoodReductionJacobian.P2mProductLaw"

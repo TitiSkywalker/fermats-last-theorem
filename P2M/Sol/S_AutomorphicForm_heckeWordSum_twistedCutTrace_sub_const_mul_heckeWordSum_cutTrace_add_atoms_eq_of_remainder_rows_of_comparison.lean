@@ -75,8 +75,6 @@ noncomputable def intAlgEquiv (σ : L ≃ₐ[K] L) : 𝓞 L ≃ₐ[𝓞 K] 𝓞 
   AlgEquiv.ofRingEquiv (f := MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ)
     (fun a => by rw [MulSemiringAction.toRingEquiv_apply, smul_algebraMap])
 
-theorem intAlgEquiv_apply (σ : L ≃ₐ[K] L) (x : 𝓞 L) : intAlgEquiv σ x = σ • x := rfl
-
 theorem smul_asIdeal_pointwise (σ : L ≃ₐ[K] L) (w : HeightOneSpectrum (𝓞 L)) :
     (σ • w).asIdeal = σ • w.asIdeal := by
   rw [NumberField.PlaceTransport.smul_asIdeal_eq_map, Ideal.pointwise_smul_def]

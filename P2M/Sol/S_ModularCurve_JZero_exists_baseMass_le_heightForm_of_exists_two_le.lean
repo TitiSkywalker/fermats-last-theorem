@@ -64,51 +64,6 @@ namespace ConfGlue
 section Shift
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem mul_mem_riemannRochSpace_iff (D : Divisor K F) {h : F} (hh : h ≠ 0)
-    (Dh : Divisor K F) (hDh : ∀ w, Dh w = w.ord h) (x : F) :
-    x * h ∈ riemannRochSpace D ↔ x ∈ riemannRochSpace (D + Dh) := by
-  rcases eq_or_ne x 0 with hx | hx
-  · subst hx; simp
-  · rw [mem_riemannRochSpace_iff, mem_riemannRochSpace_iff]
-    refine forall_congr' fun v => ?_
-    rw [Place.ord_mul _ hx hh, ← hDh]
-    simp only [mul_ne_zero hx hh, hx, false_or, Finsupp.coe_add, Pi.add_apply]
-    constructor <;> intro hv <;> linarith
-
-noncomputable def mulEquiv (D : Divisor K F) {h : F} (hh : h ≠ 0)
-    (Dh : Divisor K F) (hDh : ∀ w, Dh w = w.ord h) :
-    ↥(riemannRochSpace (D + Dh)) ≃ₗ[K] ↥(riemannRochSpace D) where
-  toFun x := ⟨(x : F) * h, (mul_mem_riemannRochSpace_iff D hh Dh hDh x).mpr x.2⟩
-  invFun y := ⟨(y : F) * h⁻¹, (mul_mem_riemannRochSpace_iff D hh Dh hDh _).mp (by
-    rw [inv_mul_cancel_right₀ hh]; exact y.2)⟩
-  left_inv x := by ext; simp [mul_inv_cancel_right₀ hh]
-  right_inv y := by ext; simp [inv_mul_cancel_right₀ hh]
-  map_add' x y := by ext; simp [add_mul]
-  map_smul' c x := by ext; simp
-
-theorem finrank_riemannRochSpace_add_eq (D : Divisor K F) {h : F} (hh : h ≠ 0)
-    (Dh : Divisor K F) (hDh : ∀ w, Dh w = w.ord h) :
-    Module.finrank K ↥(riemannRochSpace (D + Dh)) = Module.finrank K ↥(riemannRochSpace D) :=
-  LinearEquiv.finrank_eq (mulEquiv D hh Dh hDh)
-
-theorem riemannRochSpace_eq_bot_iff_of_ord (D₁ : Divisor K F) {h : F} (hh : h ≠ 0)
-    (Dh : Divisor K F) (hDh : ∀ w, Dh w = w.ord h) :
-    riemannRochSpace D₁ = ⊥ ↔ riemannRochSpace (D₁ + Dh) = ⊥ := by
-  constructor
-  · intro h0
-    rw [Submodule.eq_bot_iff]
-    intro x hx
-    have hxh : x * h ∈ riemannRochSpace D₁ := (mul_mem_riemannRochSpace_iff D₁ hh Dh hDh x).mpr hx
-    have hx0 : x * h = 0 := (Submodule.eq_bot_iff _).mp h0 _ hxh
-    exact (mul_eq_zero.mp hx0).resolve_right hh
-  · intro h0
-    rw [Submodule.eq_bot_iff]
-    intro y hy
-    have hyh : y * h⁻¹ ∈ riemannRochSpace (D₁ + Dh) :=
-      (mul_mem_riemannRochSpace_iff D₁ hh Dh hDh _).mp (by rw [inv_mul_cancel_right₀ hh]; exact hy)
-    have hy0 : y * h⁻¹ = 0 := (Submodule.eq_bot_iff _).mp h0 _ hyh
-    exact (mul_eq_zero.mp hy0).resolve_right (inv_ne_zero hh)
-
 end Shift
 
 section Split
@@ -316,40 +271,6 @@ theorem exists_uniformiser_assignment (N : ℕ) [NeZero N] {r : ℕ}
     dsimp only
     rw [dif_neg hR]
 
-theorem choose_two_le_half_sub_one_mul {n g : ℕ} (hn : n ≤ g) :
-    (n : ℝ) * ((n : ℝ) - 1) / 2 ≤ ((g : ℝ) - 1) / 2 * n := by
-  have h : (n : ℝ) ≤ g := by exact_mod_cast hn
-  have hn0 : (0 : ℝ) ≤ n := Nat.cast_nonneg n
-  nlinarith
-
-theorem abs_le_add_two_mul_of_neg_le {t F : ℝ} (hF : 0 ≤ F) (h : -F ≤ t) : |t| ≤ t + 2 * F := by
-  rcases le_or_gt 0 t with ht | ht
-  · rw [abs_of_nonneg ht]; linarith
-  · rw [abs_of_neg ht]; linarith
-
-theorem sum_mul_abs_le_of_neg_le {ι : Type*} (S : Finset ι) (w t : ι → ℝ) {F : ℝ} (hF : 0 ≤ F)
-    (hw : ∀ v ∈ S, 0 ≤ w v) (h : ∀ v ∈ S, -F ≤ t v) :
-    ∑ v ∈ S, w v * |t v| ≤ (∑ v ∈ S, w v * t v) + 2 * F * ∑ v ∈ S, w v := by
-  rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_le_sum fun v hv => ?_
-  have := abs_le_add_two_mul_of_neg_le hF (h v hv)
-  have hwv := hw v hv
-  nlinarith
-
-theorem int_choose_two_le_half_sub_one_mul {d : ℤ} {g : ℕ} (h0 : 0 ≤ d) (hd : d ≤ g) :
-    (d : ℝ) * ((d : ℝ) - 1) / 2 ≤ ((g : ℝ) - 1) / 2 * d := by
-  have h : (d : ℝ) ≤ g := by exact_mod_cast hd
-  have hd0 : (0 : ℝ) ≤ d := by exact_mod_cast h0
-  nlinarith
-
-theorem finsupp_sum_mul_abs_le_of_neg_le {α : Type*} (E : α →₀ ℤ) (hE : ∀ v, 0 ≤ E v) (t : α → ℝ)
-    {F : ℝ} (hF : 0 ≤ F) (h : ∀ v, -F ≤ t v) :
-    (E.sum fun v n => (n : ℝ) * |t v|)
-      ≤ (E.sum fun v n => (n : ℝ) * t v) + 2 * F * (E.sum fun _ n => (n : ℝ)) := by
-  simp only [Finsupp.sum]
-  exact sum_mul_abs_le_of_neg_le E.support (fun v => (E v : ℝ)) t hF
-    (fun v _ => by show (0 : ℝ) ≤ (E v : ℝ); exact_mod_cast hE v) (fun v _ => h v)
-
 theorem exists_disjoint_of_card_lt {α ι : Type*} [Fintype ι] (T : Finset α) (B : ι → Finset α)
     (hdisj : ∀ a a', a ≠ a' → Disjoint (B a) (B a')) (hcard : T.card < Fintype.card ι) :
     ∃ a, Disjoint T (B a) := by
@@ -367,26 +288,13 @@ theorem exists_disjoint_of_card_lt {α ι : Type*} [Fintype ι] (T : Finset α) 
     exact Finset.card_le_card_of_injOn φ (fun a _ => (hφ a).1) (hinj.injOn)
   omega
 
-theorem le_sum_abs {κ : Type*} [Fintype κ] (C : κ → ℝ) (k : κ) : C k ≤ ∑ k', |C k'| :=
-  (le_abs_self (C k)).trans
-    (Finset.single_le_sum (f := fun k' => |C k'|) (fun _ _ => abs_nonneg _) (Finset.mem_univ k))
-
 theorem le_sum_abs_of_mem {κ : Type*} (s : Finset κ) (C : κ → ℝ) {k : κ} (hk : k ∈ s) :
     C k ≤ ∑ k' ∈ s, |C k'| :=
   (le_abs_self (C k)).trans (Finset.single_le_sum (f := fun k' => |C k'|) (fun _ _ => abs_nonneg _) hk)
 
-theorem exists_forall_le_of_fintype {κ : Type*} [Fintype κ] (C : κ → ℝ) :
-    ∃ Cmax : ℝ, 0 ≤ Cmax ∧ ∀ k, C k ≤ Cmax :=
-  ⟨∑ k', |C k'|, Finset.sum_nonneg fun _ _ => abs_nonneg _, le_sum_abs C⟩
-
 theorem exists_forall_le_of_finset {α : Type*} (S : Finset α) (C : α → ℝ) :
     ∃ Cmax : ℝ, 0 ≤ Cmax ∧ ∀ w ∈ S, C w ≤ Cmax :=
   ⟨∑ w ∈ S, |C w|, Finset.sum_nonneg fun _ _ => abs_nonneg _, fun _ hw => le_sum_abs_of_mem S C hw⟩
-
-theorem exists_forall_le_of_finite {κ : Type*} [Finite κ] (C : κ → ℝ) :
-    ∃ Cmax : ℝ, 0 ≤ Cmax ∧ ∀ k, C k ≤ Cmax := by
-  cases nonempty_fintype κ
-  exact exists_forall_le_of_fintype C
 
 scoped instance finite_boundedPattern (M g : ℕ) : Finite {e : Fin M → ℕ // ∀ i, e i ≤ g} := by
   classical
@@ -708,22 +616,6 @@ section RowSums
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem sum_rows_eq_jetDivisor_sum {m : ℕ} (R : Fin m → Place K F) (φ : Place K F → ℝ) :
-    ∑ i, φ (R i) = (jetDivisor R).sum (fun v n => (n : ℝ) * φ v) := by
-  classical
-  rw [Finset.sum_comp]
-  have hsupp : (jetDivisor R).support ⊆ Finset.univ.image R := by
-    intro v hv
-    rw [Finsupp.mem_support_iff, jetDivisor_apply] at hv
-    have : jetMult R v ≠ 0 := by exact_mod_cast hv
-    simp only [jetMult, ne_eq, Finset.card_eq_zero, Finset.filter_eq_empty_iff, not_forall, not_not] at this
-    obtain ⟨i, -, hi⟩ := this
-    exact Finset.mem_image.mpr ⟨i, Finset.mem_univ _, hi⟩
-  rw [Finsupp.sum_of_support_subset _ hsupp _ (fun v _ => by simp)]
-  refine Finset.sum_congr rfl fun v _ => ?_
-  rw [jetDivisor_apply, nsmul_eq_mul]
-  simp only [jetMult, Int.cast_natCast]
-
 open Classical in
 
 theorem sum_orders_block {m : ℕ} {R : Fin m → Place K F} {t : Fin m → F} {e : Fin m → ℕ}
@@ -754,32 +646,6 @@ theorem sum_orders_block {m : ℕ} {R : Fin m → Place K F} {t : Fin m → F} {
             exact_mod_cast h2
           rw [← Nat.cast_sum]
           linarith
-
-open Classical in
-
-theorem sum_rows_orders_eq_jetDivisor_sum {m : ℕ} {R : Fin m → Place K F} {t : Fin m → F} {e : Fin m → ℕ}
-    (hpat : IsConfluentPattern R t e) (ψ : Place K F → ℝ) :
-    ∑ i, (e i : ℝ) * ψ (R i) = (jetDivisor R).sum (fun v n => (n : ℝ) * ((n : ℝ) - 1) / 2 * ψ v) := by
-  classical
-
-  rw [← Finset.sum_fiberwise_of_maps_to (g := R) (s := Finset.univ) (t := Finset.univ.image R)
-        (fun i _ => Finset.mem_image_of_mem R (Finset.mem_univ i))]
-  have hsupp : (jetDivisor R).support ⊆ Finset.univ.image R := by
-    intro v hv
-    rw [Finsupp.mem_support_iff, jetDivisor_apply] at hv
-    have : jetMult R v ≠ 0 := by exact_mod_cast hv
-    simp only [jetMult, ne_eq, Finset.card_eq_zero, Finset.filter_eq_empty_iff, not_forall, not_not] at this
-    obtain ⟨i, -, hi⟩ := this
-    exact Finset.mem_image.mpr ⟨i, Finset.mem_univ _, hi⟩
-  rw [Finsupp.sum_of_support_subset _ hsupp _ (fun v _ => by simp)]
-  refine Finset.sum_congr rfl fun v _ => ?_
-  have : ∑ i ∈ Finset.univ.filter (fun i => R i = v), (e i : ℝ) * ψ (R i)
-      = (∑ i ∈ Finset.univ.filter (fun i => R i = v), (e i : ℝ)) * ψ v := by
-    rw [Finset.sum_mul]
-    exact Finset.sum_congr rfl fun i hi => by rw [(Finset.mem_filter.mp hi).2]
-  rw [this, sum_orders_block hpat v, jetDivisor_apply]
-  push_cast
-  ring
 
 end RowSums
 p2m_reactivate "P2MW.S_ModularCurve_JZero_exists_baseMass_le_heightForm_of_exists_two_le.ConfGlue"
@@ -876,17 +742,6 @@ theorem exists_cusp_finset (N : ℕ) [NeZero N] :
   have hcv : IsCusp (jElt N : modularFunctionFieldBar N) v := hmem
   rw [isCusp_iff_ord_neg] at hcv
   omega
-
-theorem exists_tangentHt_sub_two_mul_pointHt_le (N : ℕ) [NeZero N] {r : ℕ}
-    (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s)
-    (hg : 1 ≤ genusFF (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-    (ε : ℝ) (hε : 0 < ε) :
-    ∃ C : ℝ, ∀ (P : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (t : modularFunctionFieldBar N),
-      P ≠ cuspInftyBar N → P.ord t = 1 →
-      tangentHt N s P t - 2 * pointHt s P
-        ≤ (2 * (genusFF (AlgebraicClosure ℚ) (modularFunctionFieldBar N) : ℝ) - 2 + ε)
-            * baseHt s (cuspInftyBar N) P + C :=
-  ModularCurve.JZero.exists_absLogHeight_regVal_sub_two_mul_pointHt_le N s hs hg ε hε
 
 theorem exists_jetDivisor_eq (N : ℕ) [NeZero N]
     (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hD : ∀ v, 0 ≤ D v)

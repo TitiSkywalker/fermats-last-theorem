@@ -175,8 +175,6 @@ def XiCAE : (ι → AK) ≃ₜ+ (Fin 2 → AL) :=
 @[scoped simp] theorem XiCAE_apply (a : ι → AK) : XiCAE K L b v hli hsp a = Xi K L b v a :=
   XiEquiv_eq_Xi K L b v hli hsp a
 
-theorem coe_XiCAE : ⇑(XiCAE K L b v hli hsp) = Xi K L b v := funext (XiCAE_apply K L b v hli hsp)
-
 end TopologyPart
 
 end Mu1
@@ -189,90 +187,8 @@ variable {ι : Type} [Fintype ι] (b : ι → Matrix (Fin 2) (Fin 2) L) (v : Fin
 
 attribute [local instance] Mu1.algAL
 
-theorem AL_snd_sum {α : Type} (s : Finset α) (f : α → AdeleRing (𝓞 L) L) :
-    (∑ i ∈ s, f i).2 = ∑ i ∈ s, (f i).2 :=
-  map_sum (RingHom.snd (InfiniteAdeleRing L) (FiniteAdeleRing (𝓞 L) L)) f s
-
-theorem AL_fst_sum {α : Type} (s : Finset α) (f : α → AdeleRing (𝓞 L) L) :
-    (∑ i ∈ s, f i).1 = ∑ i ∈ s, (f i).1 :=
-  map_sum (RingHom.fst (InfiniteAdeleRing L) (FiniteAdeleRing (𝓞 L) L)) f s
-
-theorem Xi_snd_eq (a a' : ι → AdeleRing (𝓞 K) K) (h : ∀ k, (a k).2 = (a' k).2) (j : Fin 2) :
-    (Mu1.Xi K L b v a j).2 = (Mu1.Xi K L b v a' j).2 := by
-  rw [Mu1.Xi_apply, Mu1.Xi_apply, AL_snd_sum, AL_snd_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Mu1.smul_def', Mu1.smul_def']
-  show (M4aHerbrand.Bridge.genuineβ K L (a i)).2 * _ = (M4aHerbrand.Bridge.genuineβ K L (a' i)).2 * _
-  rw [M4aHerbrand.Bridge.genuineβ_snd, M4aHerbrand.Bridge.genuineβ_snd, h i]
-
-theorem Xi_fst_eq (a a' : ι → AdeleRing (𝓞 K) K) (h : ∀ k, (a k).1 = (a' k).1) (j : Fin 2) :
-    (Mu1.Xi K L b v a j).1 = (Mu1.Xi K L b v a' j).1 := by
-  rw [Mu1.Xi_apply, Mu1.Xi_apply, AL_fst_sum, AL_fst_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Mu1.smul_def', Mu1.smul_def']
-  show (M4aHerbrand.Bridge.genuineβ K L (a i)).1 * _ = (M4aHerbrand.Bridge.genuineβ K L (a' i)).1 * _
-  rw [M4aHerbrand.Bridge.genuineβ_fst, M4aHerbrand.Bridge.genuineβ_fst, h i]
-
-def finAdele (y : ι → FiniteAdeleRing (𝓞 K) K) : ι → AdeleRing (𝓞 K) K := fun k => ((0 : InfiniteAdeleRing K), y k)
-
-def Xif (y : ι → FiniteAdeleRing (𝓞 K) K) : Fin 2 → FiniteAdeleRing (𝓞 L) L :=
-  fun j => (Mu1.Xi K L b v (finAdele K y) j).2
-
-theorem Xi_snd (a : ι → AdeleRing (𝓞 K) K) (j : Fin 2) :
-    (Mu1.Xi K L b v a j).2 = Xif K L b v (fun k => (a k).2) j :=
-  Xi_snd_eq K L b v a (finAdele K fun k => (a k).2) (fun _ => rfl) j
-
-theorem Xi_zero : Mu1.Xi K L b v 0 = 0 := by
-  funext j; rw [Mu1.Xi_apply]; simp
-
-theorem Xi_finAdele_fst (y : ι → FiniteAdeleRing (𝓞 K) K) (j : Fin 2) :
-    (Mu1.Xi K L b v (finAdele K y) j).1 = 0 := by
-  rw [Xi_fst_eq K L b v (finAdele K y) 0 (fun _ => rfl) j, Xi_zero]; rfl
-
-theorem continuous_finAdele : Continuous (finAdele K (ι := ι)) :=
-  continuous_pi fun k => (continuous_const.prodMk (continuous_apply k))
-
 variable (hli : LinearIndependent K fun i => (b i).mulVec v)
   (hsp : Submodule.span K (Set.range fun i => (b i).mulVec v) = ⊤)
-
-include hli hsp in
-theorem continuous_Xi : Continuous (Mu1.Xi K L b v : (ι → AdeleRing (𝓞 K) K) → Fin 2 → AdeleRing (𝓞 L) L) := by
-  rw [← Mu1.coe_XiCAE K L b v hli hsp]; exact (Mu1.XiCAE K L b v hli hsp).continuous
-
-include hli hsp in
-theorem continuous_Xif : Continuous (Xif K L b v : (ι → FiniteAdeleRing (𝓞 K) K) → Fin 2 → FiniteAdeleRing (𝓞 L) L) :=
-  continuous_pi fun j => continuous_snd.comp ((continuous_apply j).comp
-    ((continuous_Xi K L b v hli hsp).comp (continuous_finAdele K)))
-
-include hli hsp in
-
-theorem isCompact_preimage_Xif {U : Set (Fin 2 → FiniteAdeleRing (𝓞 L) L)} (hU : IsCompact U) :
-    IsCompact ((Xif K L b v) ⁻¹' U) := by
-  set U' : Set (Fin 2 → AdeleRing (𝓞 L) L) := (fun u : Fin 2 → FiniteAdeleRing (𝓞 L) L =>
-    fun j => ((0 : InfiniteAdeleRing L), u j)) '' U with hU'
-  have hU'c : IsCompact U' := hU.image (continuous_pi fun j => continuous_const.prodMk (continuous_apply j))
-  have h1 : IsCompact ((Mu1.XiCAE K L b v hli hsp) ⁻¹' U') :=
-    (Mu1.XiCAE K L b v hli hsp).toHomeomorph.isCompact_preimage.mpr hU'c
-  have h2 : (Xif K L b v) ⁻¹' U = (fun a : ι → AdeleRing (𝓞 K) K => fun k => (a k).2) ''
-      ((Mu1.XiCAE K L b v hli hsp) ⁻¹' U') := by
-    ext y
-    constructor
-    · intro hy
-      refine ⟨finAdele K y, ?_, rfl⟩
-      show Mu1.XiCAE K L b v hli hsp (finAdele K y) ∈ U'
-      rw [Mu1.XiCAE_apply]
-      refine ⟨Xif K L b v y, hy, ?_⟩
-      funext j
-      exact Prod.ext (Xi_finAdele_fst K L b v y j).symm rfl
-    · rintro ⟨a, ha, rfl⟩
-      have ha' : Mu1.Xi K L b v a ∈ U' := by rw [← Mu1.XiCAE_apply K L b v hli hsp]; exact ha
-      obtain ⟨u, hu, hua⟩ := ha'
-      show Xif K L b v (fun k => (a k).2) ∈ U
-      have : Xif K L b v (fun k => (a k).2) = u := by
-        funext j; rw [← Xi_snd, ← hua]
-      rwa [this]
-  rw [h2]
-  exact h1.image (continuous_pi fun k => continuous_snd.comp (continuous_apply k))
 
 end Split
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_twistedCentralizer_coe_eq_sum_map_tmul_and_tensorPlace_eq_one_of_forall_exists.Ws25L3.Mu1"
@@ -312,122 +228,7 @@ scoped instance secondCountable_infiniteAdeleRing_l3 : SecondCountableTopology (
     exact UniformSpace.secondCountable_of_separable _
   exact inferInstanceAs <| SecondCountableTopology <| (v : NumberField.InfinitePlace K) → v.Completion
 
-theorem not_discreteTopology_adicCompletion (v : HeightOneSpectrum (𝓞 K)) :
-    ¬ DiscreteTopology (v.adicCompletion K) := by
-  intro hd
-  have hc : IsCompact ((v.adicCompletionIntegers K : Set (v.adicCompletion K))) :=
-    isCompact_iff_compactSpace.2 (NumberField.AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 K) K v)
-  have hfin : ((v.adicCompletionIntegers K : Set (v.adicCompletion K))).Finite := hc.finite_of_discrete
-  have hinj : Function.Injective (fun r : 𝓞 K => algebraMap K (v.adicCompletion K) (algebraMap (𝓞 K) K r)) :=
-    (algebraMap K (v.adicCompletion K)).injective.comp (IsFractionRing.injective (𝓞 K) K)
-  have hinf : ((v.adicCompletionIntegers K : Set (v.adicCompletion K))).Infinite :=
-    Set.infinite_of_injective_forall_mem hinj
-      (fun r => NumberField.AdelicBox.algebraMap_mem_adicCompletionIntegers (𝓞 K) K v r)
-  exact hinf hfin
-
 variable {ι : Type} [Fintype ι]
-
-def HS (S : Finset (HeightOneSpectrum (𝓞 K))) : Set (ι → FiniteAdeleRing (𝓞 K) K) :=
-  {y : ι → FiniteAdeleRing (𝓞 K) K | ∀ k, ∀ v ∉ S, (y k) v ∈ v.adicCompletionIntegers K}
-
-omit [Fintype ι] in
-theorem HS_mono {S T : Finset (HeightOneSpectrum (𝓞 K))} (h : S ⊆ T) : HS K (ι := ι) S ⊆ HS K T :=
-  fun _ hy k v hv => hy k v (fun hvS => hv (h hvS))
-
-theorem isOpen_integralOutside (S : Finset (HeightOneSpectrum (𝓞 K))) :
-    IsOpen {x : FiniteAdeleRing (𝓞 K) K | ∀ v ∉ S, x v ∈ v.adicCompletionIntegers K} :=
-  RestrictedProduct.isOpen_forall_imp_mem (R := fun v : HeightOneSpectrum (𝓞 K) => v.adicCompletion K)
-    (A := fun v : HeightOneSpectrum (𝓞 K) => (v.adicCompletionIntegers K : Set (v.adicCompletion K)))
-    (fun v => Valued.isOpen_valuationSubring _) (p := fun v => v ∉ S)
-
-theorem isOpen_HS (S : Finset (HeightOneSpectrum (𝓞 K))) : IsOpen (HS K (ι := ι) S) := by
-  have h : HS K (ι := ι) S = ⋂ k, (fun y : ι → FiniteAdeleRing (𝓞 K) K => y k) ⁻¹'
-      {x : FiniteAdeleRing (𝓞 K) K | ∀ v ∉ S, x v ∈ v.adicCompletionIntegers K} := by
-    ext y; simp [HS]
-  rw [h]
-  exact isOpen_iInter_of_finite fun k => (isOpen_integralOutside K S).preimage (continuous_apply k)
-
-theorem exists_finset_subset_HS {C : Set (ι → FiniteAdeleRing (𝓞 K) K)} (hC : IsCompact C) :
-    ∃ S : Finset (HeightOneSpectrum (𝓞 K)), C ⊆ HS K S := by
-  refine hC.elim_directed_cover (fun S : Finset (HeightOneSpectrum (𝓞 K)) => HS K (ι := ι) S)
-    (fun S => isOpen_HS K S) ?_ ?_
-  · intro y _
-    have hk : ∀ k, ∀ᶠ v in cofinite, (y k) v ∈ v.adicCompletionIntegers K := fun k => (y k).2
-    have hall : ∀ᶠ v in cofinite, ∀ k, (y k) v ∈ v.adicCompletionIntegers K := Filter.eventually_all.2 hk
-    have hfin : {v : HeightOneSpectrum (𝓞 K) | ¬ ∀ k, (y k) v ∈ v.adicCompletionIntegers K}.Finite :=
-      Filter.eventually_cofinite.1 hall
-    refine Set.mem_iUnion.2 ⟨hfin.toFinset, fun k v hv => ?_⟩
-    by_contra h
-    exact hv (hfin.mem_toFinset.2 fun hall' => h (hall' k))
-  · intro S T
-    exact ⟨S ∪ T, HS_mono K Finset.subset_union_left, HS_mono K Finset.subset_union_right⟩
-
-theorem exists_finset_forall_mem_of_mem_nhds_zero {V : Set (ι → FiniteAdeleRing (𝓞 K) K)}
-    (hV : V ∈ 𝓝 (0 : ι → FiniteAdeleRing (𝓞 K) K)) :
-    ∃ T : Finset (HeightOneSpectrum (𝓞 K)), ∀ z : ι → FiniteAdeleRing (𝓞 K) K,
-      (∀ k, (∀ v ∈ T, (z k) v = 0) ∧ ∀ v, (z k) v ∈ v.adicCompletionIntegers K) → z ∈ V := by
-  classical
-  rw [nhds_pi] at hV
-  obtain ⟨I, -, t, ht, hsub⟩ := Filter.mem_pi.1 hV
-
-  let R : HeightOneSpectrum (𝓞 K) → Type := fun v => v.adicCompletion K
-  let A : ∀ v : HeightOneSpectrum (𝓞 K), Set (R v) := fun v => (v.adicCompletionIntegers K : Set (v.adicCompletion K))
-  have hopen : ∀ v, IsOpen (A v) := fun v => Valued.isOpen_valuationSubring _
-  let x₀ : ∀ v, A v := fun v => ⟨(0 : v.adicCompletion K), (v.adicCompletionIntegers K).zero_mem⟩
-  have h0 : (0 : FiniteAdeleRing (𝓞 K) K) = RestrictedProduct.structureMap R A cofinite x₀ :=
-    FiniteAdeleRing.ext K fun v => rfl
-  have hnhds : ∀ k, ∃ J : Set (HeightOneSpectrum (𝓞 K)), J.Finite ∧
-      ∀ o : ∀ v, A v, (∀ v ∈ J, (o v : R v) = 0) → RestrictedProduct.structureMap R A cofinite o ∈ t k := by
-    intro k
-    have htk : t k ∈ 𝓝 (0 : FiniteAdeleRing (𝓞 K) K) := ht k
-    rw [h0] at htk
-    erw [RestrictedProduct.nhds_eq_map_structureMap (R := R) (A := A) hopen x₀] at htk
-    have htk' : (RestrictedProduct.structureMap R A cofinite) ⁻¹' (t k) ∈ 𝓝 x₀ := htk
-    rw [nhds_pi] at htk'
-    obtain ⟨J, hJ, s, hs, hJsub⟩ := Filter.mem_pi.1 htk'
-    refine ⟨J, hJ, fun o ho => hJsub fun v hv => ?_⟩
-    have : o v = x₀ v := Subtype.ext (ho v hv)
-    rw [this]
-    exact mem_of_mem_nhds (hs v)
-  choose J hJ hJt using hnhds
-  refine ⟨(Set.finite_iUnion hJ).toFinset, fun z hz => hsub fun k _ => ?_⟩
-  have hz' : z k = RestrictedProduct.structureMap R A cofinite (fun v => ⟨(z k) v, (hz k).2 v⟩) :=
-    FiniteAdeleRing.ext K fun v => rfl
-  rw [hz']
-  exact hJt k _ fun v hv => (hz k).1 v ((Set.finite_iUnion hJ).mem_toFinset.2 (Set.mem_iUnion.2 ⟨k, hv⟩))
-
-def liftS (S : Finset (HeightOneSpectrum (𝓞 K))) (β : ι → K)
-    (x : ∀ v : ↥S, ι → v.1.adicCompletion K) : ι → FiniteAdeleRing (𝓞 K) K := fun k =>
-  ⟨fun v => if h : v ∈ S then x ⟨v, h⟩ k else algebraMap K (FiniteAdeleRing (𝓞 K) K) (β k) v, by
-    filter_upwards [(algebraMap K (FiniteAdeleRing (𝓞 K) K) (β k)).2, S.finite_toSet.compl_mem_cofinite]
-      with v hv hvS
-    have hvS' : v ∉ S := fun h => hvS (Finset.mem_coe.mpr h)
-    rw [dif_neg hvS']
-    exact hv⟩
-
-theorem liftS_apply_of_mem (S : Finset (HeightOneSpectrum (𝓞 K))) (β : ι → K)
-    (x : ∀ v : ↥S, ι → v.1.adicCompletion K) (k : ι) (v : ↥S) :
-    (liftS K S β x k) v.1 = x v k := by
-  show (if h : v.1 ∈ S then x ⟨v.1, h⟩ k else algebraMap K (FiniteAdeleRing (𝓞 K) K) (β k) v.1) = x v k
-  rw [dif_pos v.2]
-
-theorem liftS_apply_of_not_mem (S : Finset (HeightOneSpectrum (𝓞 K))) (β : ι → K)
-    (x : ∀ v : ↥S, ι → v.1.adicCompletion K) (k : ι) {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) :
-    (liftS K S β x k) v = algebraMap K (FiniteAdeleRing (𝓞 K) K) (β k) v := by
-  show (if h : v ∈ S then x ⟨v, h⟩ k else algebraMap K (FiniteAdeleRing (𝓞 K) K) (β k) v) = _
-  rw [dif_neg hv]
-
-theorem proj_liftS (S : Finset (HeightOneSpectrum (𝓞 K))) (β : ι → K)
-    (x : ∀ v : ↥S, ι → v.1.adicCompletion K) :
-    (fun (y : ι → FiniteAdeleRing (𝓞 K) K) (v : ↥S) (k : ι) => (y k) v.1) (liftS K S β x) = x := by
-  funext v k; exact liftS_apply_of_mem K S β x k v
-
-theorem liftS_mem_HS (S : Finset (HeightOneSpectrum (𝓞 K))) (β : ι → K)
-    (hβ : ∀ k, ∀ v ∉ S, algebraMap K (FiniteAdeleRing (𝓞 K) K) (β k) v ∈ v.adicCompletionIntegers K)
-    (x : ∀ v : ↥S, ι → v.1.adicCompletion K) : liftS K S β x ∈ HS K S := by
-  intro k v hv
-  rw [liftS_apply_of_not_mem K S β x k hv]
-  exact hβ k v hv
 
 end FinAdele
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_twistedCentralizer_coe_eq_sum_map_tmul_and_tensorPlace_eq_one_of_forall_exists.Ws25L3.Mu1"

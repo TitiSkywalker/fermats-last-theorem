@@ -15,29 +15,6 @@ namespace TubeMaxConst
 
 section ValSub
 
-theorem mem_nonunits_iff_inv_not_mem {K : Type*} [Field K] (O : ValuationSubring K) {s : K} (hs0 : s ≠ 0) :
-    s ∈ O.nonunits ↔ s⁻¹ ∉ O := by
-  have h := O.inv_mem_nonunits_iff (x := s⁻¹)
-  rw [inv_inv] at h
-  rw [h]
-  constructor
-  · rintro (h0 | h0)
-    · exact absurd (inv_eq_zero.mp h0) hs0
-    · exact h0
-  · exact fun h0 => Or.inr h0
-
-theorem zero_mem_nonunits {K : Type*} [Field K] (O : ValuationSubring K) : (0 : K) ∈ O.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff, map_zero]; exact zero_lt_one
-
-theorem mem_nonunits_comap_iff {K : Type*} [Field K] {E : Type*} [Field E] (X : ValuationSubring K) (φ : E →+* K) (e : E) :
-    e ∈ (X.comap φ).nonunits ↔ φ e ∈ X.nonunits := by
-  by_cases he0 : e = 0
-  · subst he0
-    rw [map_zero]
-    exact ⟨fun _ => zero_mem_nonunits X, fun _ => zero_mem_nonunits _⟩
-  · rw [mem_nonunits_iff_inv_not_mem _ he0, ValuationSubring.mem_comap, map_inv₀,
-      mem_nonunits_iff_inv_not_mem X ((map_ne_zero φ).mpr he0)]
-
 theorem mem_of_isIntegral {K : Type*} [Field K] (V : ValuationSubring K) {x : K} (h : IsIntegral V x) : x ∈ V := by
   obtain ⟨y, hy⟩ := (IsIntegrallyClosedIn.isIntegral_iff (R := V) (A := K)).mp h
   rw [← hy]; exact y.2

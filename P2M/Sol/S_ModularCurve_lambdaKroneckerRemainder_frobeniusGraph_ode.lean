@@ -48,20 +48,6 @@ theorem coeff_single_one_mul_derivative (f : LaurentSeries R) (n : ℤ) :
 theorem coeff_thetaR (f : LaurentSeries R) (n : ℤ) : (thetaR f).coeff n = (n : R) * f.coeff n :=
   coeff_single_one_mul_derivative f n
 
-theorem thetaR_add (f g : LaurentSeries R) : thetaR (f + g) = thetaR f + thetaR g := by
-  ext n; simp [coeff_thetaR, mul_add]
-
-theorem thetaR_sub (f g : LaurentSeries R) : thetaR (f - g) = thetaR f - thetaR g := by
-  ext n; simp [coeff_thetaR, mul_sub]
-
-theorem thetaR_natCast_mul (m : ℕ) (f : LaurentSeries R) :
-    thetaR ((m : LaurentSeries R) * f) = (m : LaurentSeries R) * thetaR f := by
-  ext n
-  rw [← map_natCast (HahnSeries.C (Γ := ℤ) (R := R)) m, HahnSeries.C_mul_eq_smul,
-    HahnSeries.C_mul_eq_smul, coeff_thetaR, HahnSeries.coeff_smul, HahnSeries.coeff_smul,
-    coeff_thetaR, smul_eq_mul, smul_eq_mul]
-  ring
-
 theorem support_thetaR_subset (f : LaurentSeries R) : (thetaR f).support ⊆ f.support := by
   intro n hn
   rw [HahnSeries.mem_support, coeff_thetaR] at hn
@@ -88,23 +74,6 @@ theorem thetaR_pow (f : LaurentSeries R) (m : ℕ) :
     rw [pow_succ, thetaR_mul, ih]
     push_cast
     ring
-
-theorem thetaR_qExpand (N : ℕ) [NeZero N] (f : LaurentSeries R) :
-    thetaR (qExpand R N f) = (N : LaurentSeries R) * qExpand R N (thetaR f) := by
-  ext n
-  rw [← map_natCast (HahnSeries.C (Γ := ℤ) (R := R)) N, HahnSeries.C_mul_eq_smul,
-    HahnSeries.coeff_smul, smul_eq_mul, coeff_thetaR]
-  by_cases hn : (N : ℤ) ∣ n
-  · obtain ⟨m, rfl⟩ := hn
-    rw [qExpand_coeff_mul, qExpand_coeff_mul, coeff_thetaR, Int.cast_mul, Int.cast_natCast]
-    ring
-  · rw [qExpand_coeff_of_not_dvd N _ hn, qExpand_coeff_of_not_dvd N _ hn, mul_zero, mul_zero]
-
-theorem laurentMap_thetaR {k : Type*} [Field k] (φ : R →+* k) (f : LaurentSeries R) :
-    laurentMap φ (thetaR f) = thetaL k (laurentMap φ f) := by
-  ext n
-  rw [thetaL_apply, coeff_single_one_mul_derivative, laurentMap_coeff, coeff_thetaR, map_mul,
-    map_intCast, laurentMap_coeff]
 
 end ThetaR
 
@@ -165,28 +134,6 @@ theorem leadingCoeff_pow' {f : LaurentSeries k} (hf : f ≠ 0) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, leadingCoeff_mul' (pow_ne_zero n hf) hf, ih, pow_succ]
-
-theorem order_prod' {ι : Type*} (s : Finset ι) (f : ι → LaurentSeries k) (hf : ∀ i ∈ s, f i ≠ 0) :
-    (∏ i ∈ s, f i).order = ∑ i ∈ s, (f i).order := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.sum_insert ha,
-      order_mul' (hf a (Finset.mem_insert_self a s))
-        (Finset.prod_ne_zero_iff.mpr fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
-theorem leadingCoeff_prod' {ι : Type*} (s : Finset ι) (f : ι → LaurentSeries k) (hf : ∀ i ∈ s, f i ≠ 0) :
-    (∏ i ∈ s, f i).leadingCoeff = ∏ i ∈ s, (f i).leadingCoeff := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha,
-      leadingCoeff_mul' (hf a (Finset.mem_insert_self a s))
-        (Finset.prod_ne_zero_iff.mpr fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
 theorem order_eq_of_coeff {f : LaurentSeries k} {g : ℤ} (hg : f.coeff g ≠ 0)
     (hlt : ∀ n < g, f.coeff n = 0) : f.order = g := by

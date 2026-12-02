@@ -93,12 +93,6 @@ theorem sum_divisors_ite_eq_zero_of_not_dvd (N p m : ℕ) (hm : ¬ N ∣ m) (g :
   intro h
   exact hm ((Dvd.intro p rfl).trans (h.trans (Nat.mem_divisors.mp hd).1))
 
-theorem tateBase_mul (K : Type*) [CommRing K] (p N : ℕ) [NeZero p] [NeZero N] [NeZero (N * p)] :
-    tateBase K (N * p) = (tateBase K p).map (qExpand K N) := by
-  rw [tateBase, tateBase, WeierstrassCurve.map_map]
-  congr 1
-  exact RingHom.ext fun f => (qExpand_qExpand p N f).symm
-
 theorem tateToricPoint_fst_mul (K : Type*) [CommRing K] (p N : ℕ) [NeZero N] (c : Kˣ) :
     (tateToricPoint K (N * p) c).1 = qExpand K N (tateToricPoint K p c).1 := by
   have hN : 0 < N := Nat.pos_of_ne_zero (NeZero.ne N)
@@ -144,10 +138,6 @@ theorem tateToricPoint_snd_mul (K : Type*) [CommRing K] (p N : ℕ) [NeZero N] (
           (((m / d + 1).choose 2 : ℕ) : K) * ((c⁻¹ : Kˣ) : K) ^ (m / d)),
       if_neg (fun h => hNm ((Dvd.intro p rfl).trans h))]
     simp
-
-theorem tateToricPoint_mul (K : Type*) [CommRing K] (p N : ℕ) [NeZero N] (c : Kˣ) :
-    tateToricPoint K (N * p) c = Prod.map (qExpand K N) (qExpand K N) (tateToricPoint K p c) :=
-  Prod.ext (tateToricPoint_fst_mul K p N c) (tateToricPoint_snd_mul K p N c)
 
 variable {K : Type*} [CommRing K]
 

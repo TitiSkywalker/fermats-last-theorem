@@ -46,13 +46,6 @@ theorem galoisRepIsIrreducible_of_linearEquiv {n : ℕ}
     rw [h, Submodule.map_top]
     exact LinearMap.range_eq_top.mpr φ.surjective
 
-theorem galoisRepIsIrreducible_iff_of_linearEquiv_dev {n : ℕ}
-    (φ : Submodule.torsionBy ℤ (E₁⁄K).Point n ≃ₗ[ZMod n] Submodule.torsionBy ℤ (E₂⁄K).Point n)
-    (hφ : ∀ (σ : K ≃ₐ[F] K) (x : Submodule.torsionBy ℤ (E₁⁄K).Point n), φ (σ • x) = σ • φ x) :
-    GaloisRepIsIrreducible (K := K) F E₁ n ↔ GaloisRepIsIrreducible (K := K) F E₂ n :=
-  ⟨galoisRepIsIrreducible_of_linearEquiv φ hφ,
-    galoisRepIsIrreducible_of_linearEquiv φ.symm (linearEquiv_symm_smul φ hφ)⟩
-
 end Affine.Point
 
 end Torsion

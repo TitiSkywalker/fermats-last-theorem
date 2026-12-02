@@ -48,13 +48,6 @@ theorem evalRow_binarySubst (M : Matrix (Fin 2) (Fin 2) ℤ) (hM : IsUnit (redMa
         map_mul, map_intCast, Matrix.map_apply] <;> ring
   rw [hvec]
 
-theorem isUnit_det_redMat_diag (ℓ : ℕ) (h : p.Coprime ℓ) :
-    IsUnit (redMat p !![(ℓ : ℤ), 0; 0, 1]).det := by
-  have hdet : (redMat p !![(ℓ : ℤ), 0; 0, 1]).det = (ℓ : ZMod p) := by
-    simp [redMat, Matrix.det_fin_two, Matrix.map_apply]
-  rw [hdet]
-  exact (ZMod.isUnit_iff_coprime ℓ p).mpr h.symm
-
 theorem binaryFormEval_binaryFormRepSL' (g : SL(2, ℤ)) :
     binaryFormEval p K ∘ₗ binaryFormRepSL K (p - 1) g = projLineRepSL p K g ∘ₗ binaryFormEval p K := by
   refine LinearMap.ext fun F => funext fun P => ?_
@@ -63,16 +56,6 @@ theorem binaryFormEval_binaryFormRepSL' (g : SL(2, ℤ)) :
     rw [LinearMap.comp_apply, LinearMap.comp_apply, projLineRepSL_apply,
       projLineAct_of_isUnit p _ (isUnit_det_redMat_coe p g), ProjectiveLine.vecMul_mk, binaryFormEval_mk,
       binaryFormEval_mk, binaryFormRepSL_apply_coe]
-    exact evalRow_binarySubst p K _ _ F v
-
-theorem binaryFormEval_binaryFormAlphaAdj' (ℓ : ℕ) (hℓ : p.Coprime ℓ) :
-    binaryFormEval p K ∘ₗ binaryFormAlphaAdj K (p - 1) ℓ = projLineAlphaAdj p K ℓ ∘ₗ binaryFormEval p K := by
-  refine LinearMap.ext fun F => funext fun P => ?_
-  induction P using Quotient.inductionOn with
-  | h v =>
-    rw [LinearMap.comp_apply, LinearMap.comp_apply, projLineAlphaAdj_apply,
-      projLineAct_of_isUnit p _ (isUnit_det_redMat_diag p ℓ hℓ), ProjectiveLine.vecMul_mk, binaryFormEval_mk,
-      binaryFormEval_mk, binaryFormAlphaAdj_apply_coe]
     exact evalRow_binarySubst p K _ _ F v
 
 end EvalEquiv

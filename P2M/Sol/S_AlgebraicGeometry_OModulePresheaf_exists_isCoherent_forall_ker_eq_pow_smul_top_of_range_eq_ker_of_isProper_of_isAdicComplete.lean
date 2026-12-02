@@ -27,10 +27,6 @@ theorem affHom_ext {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (
   subst this
   rfl
 
-theorem affHom_comp_app {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (CommRingCat.of R)}
-    {F G H : OModulePresheaf π} (a : OModulePresheaf.AffHom F G) (b : OModulePresheaf.AffHom G H)
-    (U : V.affineOpens) : (b.comp a).app U = b.app U ∘ₗ a.app U := rfl
-
 theorem restrictScalars_map_pow_smul_top {A B : Type u} [CommRing A] [CommRing B] [Algebra A B] (I : Ideal A)
     {X : Type u} [AddCommGroup X] [Module A X] [Module B X] [IsScalarTower A B X] (n : ℕ) :
     ((I.map (algebraMap A B)) ^ n • (⊤ : Submodule B X)).restrictScalars A = I ^ n • (⊤ : Submodule A X) := by

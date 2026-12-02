@@ -332,10 +332,6 @@ theorem constantCoeff_limSeries (x : ℕ → CartierModule p Φ) (j : Fin d) :
     (by rw [map_zero, pow_zero]; exact Nat.one_pos), psum_zero, toPowerSeries_zero]
   simp
 
-theorem one_le_weightedOrder_limSeries (x : ℕ → CartierModule p Φ) (j : Fin d) :
-    (((1 : ℕ)) : ℕ∞) ≤ (limSeries x j).weightedOrder (pw p) :=
-  one_le_weightedOrder_of_constantCoeff pw_pos (constantCoeff_limSeries x j)
-
 theorem one_le_weightedOrder_subst_blk (i : Fin 2) {g : MvPowerSeries ℕ R} (hg : g.constantCoeff = 0) :
     (((1 : ℕ)) : ℕ∞) ≤
       (subst (fun m => (X (i, m) : MvPowerSeries (Fin 2 × ℕ) R)) g).weightedOrder (pw2 p) := by

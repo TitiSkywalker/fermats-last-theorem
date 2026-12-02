@@ -217,13 +217,6 @@ theorem apply_eq_zero_of_mem_maximalIdeal (p : ℕ) [Fact p.Prime] (Pl : Valuati
     rw [← map_pow, ht, map_mul, map_natCast, CharP.cast_eq_zero, zero_mul]
   exact pow_eq_zero_iff'.mp h2 |>.1
 
-theorem exists_residueField_lift (p : ℕ) [Fact p.Prime] (Pl : ValuationSubring (AlgebraicClosure ℚ))
-    (hPl : Pl.LiesOverPrime p) {k : Type*} [Field k] [CharP k p] (πk : ↥Pl →+* k) :
-    ∃ ι : ResidueField ↥Pl →+* k, ι.comp (residue ↥Pl) = πk := by
-  refine ⟨Ideal.Quotient.lift (maximalIdeal ↥Pl) πk (apply_eq_zero_of_mem_maximalIdeal p Pl hPl πk), ?_⟩
-  ext x
-  rfl
-
 theorem nonempty_preimage {X Y : Scheme.{u}} (f : X ⟶ Y) [Surjective f] (U : Y.Opens)
     [h : Nonempty (Scheme.Opens.toScheme U)] : Nonempty (Scheme.Opens.toScheme (f ⁻¹ᵁ U)) := by
   obtain ⟨⟨y, hy⟩⟩ := h

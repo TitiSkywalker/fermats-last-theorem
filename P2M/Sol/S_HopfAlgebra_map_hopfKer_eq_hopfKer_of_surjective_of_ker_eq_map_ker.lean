@@ -47,8 +47,6 @@ def pre : EQ (k := k) Q →* FQ (k := k) A Q where
     refine WithConv.ext ?_
     exact LinearMap.convMul_comp_coalgHom_distrib g h (f : A →ₗc[k] Q)
 
-theorem pre_apply (g : EQ (k := k) Q) (a : A) : (pre f g).ofConv a = g.ofConv (f a) := rfl
-
 include hf in
 theorem pre_injective : Injective (pre f) := by
   intro g h hgh

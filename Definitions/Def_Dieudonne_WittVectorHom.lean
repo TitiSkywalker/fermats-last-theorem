@@ -36,10 +36,6 @@ theorem map_map (f : R →+* S) (g : S →+* T) (x : TruncatedWittVector p n R) 
     map g (map f x) = map (g.comp f) x :=
   TruncatedWittVector.ext fun i => by simp only [coeff_map, RingHom.comp_apply]
 
-theorem map_comp (f : R →+* S) (g : S →+* T) :
-    (map (p := p) (n := n) g).comp (map f) = map (g.comp f) :=
-  RingHom.ext fun x => map_map f g x
-
 @[simp] theorem map_id (x : TruncatedWittVector p n R) : map (RingHom.id R) x = x :=
   TruncatedWittVector.ext fun i => by simp only [coeff_map, RingHom.id_apply]
 
@@ -217,19 +213,6 @@ theorem map_truncateLE {m : ℕ} (hm : n ≤ m) (f : R →+* S) (x : TruncatedWi
     map f (TruncatedWittVector.truncate hm x) = TruncatedWittVector.truncate hm (map f x) :=
   TruncatedWittVector.ext fun i => by
     simp only [coeff_map, TruncatedWittVector.coeff_truncate]
-
-theorem verschiebung_truncateLE {m : ℕ} (hm : n ≤ m) (x : TruncatedWittVector p m R) :
-    verschiebung (TruncatedWittVector.truncate hm x) =
-      TruncatedWittVector.truncate hm (verschiebung x) := by
-  obtain ⟨x, rfl⟩ := WittVector.truncate_surjective p m R x
-  rw [TruncatedWittVector.truncate_wittVector_truncate, verschiebung_truncate,
-    verschiebung_truncate, TruncatedWittVector.truncate_wittVector_truncate]
-
-theorem frobeniusFun_truncateLE {m : ℕ} (hm : n ≤ m) (x : TruncatedWittVector p m R) :
-    frobeniusFun (TruncatedWittVector.truncate hm x) =
-      TruncatedWittVector.truncate hm (frobeniusFun x) :=
-  TruncatedWittVector.ext fun i => by
-    simp only [coeff_frobeniusFun, TruncatedWittVector.coeff_truncate]
 
 end TruncWitt
 
@@ -451,9 +434,6 @@ noncomputable def wittHomShift : wittHom R p n A →+ wittHom R p (n + 1) A wher
 @[simp] theorem coe_wittHomShift (x : wittHom R p n A) :
     (wittHomShift R p n A x : TruncatedWittVector p (n + 1) A) = TruncWitt.shift x := rfl
 
-theorem wittHomShift_injective : Injective (wittHomShift R p n A) := fun _ _ h =>
-  Subtype.ext (shift_injective (congrArg Subtype.val h))
-
 theorem truncateLE_mem_wittHom {m : ℕ} (hm : n ≤ m) {x : TruncatedWittVector p m A}
     (hx : x ∈ wittHom R p m A) : TruncatedWittVector.truncate hm x ∈ wittHom R p n A := by
   rw [mem_wittHom_iff] at hx ⊢
@@ -469,10 +449,6 @@ noncomputable def wittHomRestrict {m : ℕ} (hm : n ≤ m) : wittHom R p m A →
 @[simp] theorem coe_wittHomRestrict {m : ℕ} (hm : n ≤ m) (x : wittHom R p m A) :
     (wittHomRestrict R p A hm x : TruncatedWittVector p n A) =
       TruncatedWittVector.truncate hm x := rfl
-
-theorem wittHomRestrict_shift (x : wittHom R p n A) :
-    wittHomRestrict R p A (Nat.le_succ n) (wittHomShift R p n A x) = wittHomVerschiebung R p n A x :=
-  Subtype.ext (truncate_shift _)
 
 theorem wittHomShift_restrict (y : wittHom R p (n + 1) A) :
     wittHomShift R p n A (wittHomRestrict R p A (Nat.le_succ n) y) =
@@ -491,25 +467,10 @@ theorem wittHomShift_frobenius [CharP R p] (x : wittHom R p n A) :
       wittHomFrobenius R p (n + 1) A (wittHomShift R p n A x) :=
   Subtype.ext (frobeniusFun_shift _).symm
 
-theorem wittHomRestrict_verschiebung {m : ℕ} (hm : n ≤ m) (x : wittHom R p m A) :
-    wittHomRestrict R p A hm (wittHomVerschiebung R p m A x) =
-      wittHomVerschiebung R p n A (wittHomRestrict R p A hm x) :=
-  Subtype.ext (verschiebung_truncateLE hm _).symm
-
-theorem wittHomRestrict_frobenius [CharP R p] {m : ℕ} (hm : n ≤ m) (x : wittHom R p m A) :
-    wittHomRestrict R p A hm (wittHomFrobenius R p m A x) =
-      wittHomFrobenius R p n A (wittHomRestrict R p A hm x) :=
-  Subtype.ext (frobeniusFun_truncateLE hm _).symm
-
 theorem wittHomMap_shift {B : Type w} [CommRing B] [Bialgebra R B] (φ : A →ₐc[R] B)
     (x : wittHom R p n A) :
     wittHomMap p (n + 1) φ (wittHomShift R p n A x) = wittHomShift R p n B (wittHomMap p n φ x) :=
   Subtype.ext (map_shift _ _)
-
-theorem wittHomMap_restrict {B : Type w} [CommRing B] [Bialgebra R B] (φ : A →ₐc[R] B)
-    {m : ℕ} (hm : n ≤ m) (x : wittHom R p m A) :
-    wittHomMap p n φ (wittHomRestrict R p A hm x) = wittHomRestrict R p B hm (wittHomMap p m φ x) :=
-  Subtype.ext (map_truncateLE hm _ _)
 
 end WittHom
 

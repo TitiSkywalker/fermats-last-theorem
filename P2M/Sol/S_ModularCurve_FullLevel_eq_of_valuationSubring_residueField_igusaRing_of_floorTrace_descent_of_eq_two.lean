@@ -43,28 +43,6 @@ attribute [local instance] ModularCurve.instDecidableEqResidueFieldSemistable
 
 namespace E153B
 
-theorem isIntegral_inclusion_of_relfinrank_pos {κ Ω : Type*} [Field κ] [Field Ω] [Algebra κ Ω]
-    {K₀ E : IntermediateField κ Ω} (hle : K₀ ≤ E) (hrel : 0 < IntermediateField.relfinrank K₀ E) :
-    (IntermediateField.inclusion hle).toRingHom.IsIntegral := by
-  classical
-  have hfin : Module.Finite ↥K₀ ↥(IntermediateField.extendScalars hle) := by
-    apply Module.finite_of_finrank_pos
-    rwa [← IntermediateField.relfinrank_eq_finrank_of_le hle]
-  haveI := hfin
-  haveI : Algebra.IsIntegral ↥K₀ ↥(IntermediateField.extendScalars hle) := Algebra.IsIntegral.of_finite _ _
-  intro x
-  have hx : IsIntegral ↥K₀ (⟨(x : Ω), x.2⟩ : ↥(IntermediateField.extendScalars hle)) :=
-    Algebra.IsIntegral.isIntegral _
-  obtain ⟨p, hp, hpx⟩ := hx
-  refine ⟨p, hp, ?_⟩
-  apply Subtype.val_injective
-  have e1 := congrArg Subtype.val hpx
-  change ((IntermediateField.extendScalars hle).val.toRingHom)
-      (Polynomial.eval₂ (algebraMap ↥K₀ ↥(IntermediateField.extendScalars hle)) ⟨(x : Ω), x.2⟩ p) = 0 at e1
-  change (E.val.toRingHom) (Polynomial.eval₂ (IntermediateField.inclusion hle).toRingHom x p) = 0
-  rw [Polynomial.hom_eval₂] at e1 ⊢
-  exact e1
-
 set_option synthInstance.maxHeartbeats 1600000 in
 
 theorem exists_le_isIntegral (q : ℕ) [Fact q.Prime] (hq2 : q = 2) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')

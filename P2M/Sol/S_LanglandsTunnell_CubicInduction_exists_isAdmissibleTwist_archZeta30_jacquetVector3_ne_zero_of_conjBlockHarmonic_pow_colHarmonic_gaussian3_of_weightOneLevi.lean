@@ -248,19 +248,6 @@ theorem assembly_of_MG_real
       hne (Hfam D a n (uR w₀ h₀)) hA hB σ₀
   exact ⟨(s : ℂ), by simpa using hs, hne'⟩
 
-theorem Hfam_succ {P₂ : RealArchParam} (D : ArchDatumR P₂) (a : ℚ) (n : ℕ) (u₃ : ℂ) (j : ℕ) (b : ZMod 2) :
-    Hfam D a n u₃ (j + 1) b = fun σ' => (Real.exp (-(Real.pi * (a : ℝ) ^ 2 * σ' ^ 2)) : ℂ) *
-        ∫ w in Set.Ioi (0 : ℝ),
-          (D.W (ArchR.diagOne ((a : ℝ) * (σ' / w))) + (-1 : ℂ) ^ b.val * D.W (ArchR.diagOne (-((a : ℝ) * (σ' / w))))) *
-            (ArchR.centralChar P₂ w * ((|w| : ℝ) : ℂ)) * ((w : ℝ) : ℂ) ^ (((n : ℂ) - u₃ - 1 - (j : ℂ)) - 1) *
-            (Real.exp (-(Real.pi * ((w ^ 2)⁻¹ + (a : ℝ) ^ 2 * w ^ 2))) : ℂ) := by
-  funext σ'
-  simp only [Hfam, Nat.cast_succ]
-  congr 1
-  refine setIntegral_congr_fun measurableSet_Ioi fun w _ => ?_
-  congr 2
-  ring
-
 noncomputable def Hx (a : ℝ) (C p q κ : ℂ) : ℝ → ℂ :=
   fun σ' => (Real.exp (-(Real.pi * a ^ 2 * σ' ^ 2)) : ℂ) *
         ∫ w in Set.Ioi (0 : ℝ),

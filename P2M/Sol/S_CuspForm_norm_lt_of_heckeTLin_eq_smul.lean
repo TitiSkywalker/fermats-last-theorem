@@ -27,14 +27,6 @@ theorem mapGL_coe_eq (s : SL(2, ℤ)) :
     ((Matrix.SpecialLinearGroup.mapGL ℝ s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = (s : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) := rfl
 
-theorem mapGL_injective : Function.Injective
-    (fun s : SL(2, ℤ) => (Matrix.SpecialLinearGroup.mapGL ℝ s : GL (Fin 2) ℝ)) := by
-  intro s t h
-  apply Subtype.ext
-  ext i j
-  have := congrArg (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ) i j) h
-  simpa [mapGL_coe_eq, Matrix.map_apply] using this
-
 theorem mem_Gamma0_iff_dvd (M : ℕ) (γ : SL(2, ℤ)) :
     γ ∈ CongruenceSubgroup.Gamma0 M ↔ (M : ℤ) ∣ (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
   rw [CongruenceSubgroup.Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -274,31 +266,6 @@ section hecke
 
 variable {N p : ℕ} (Z : Bez N p)
 
-def Sc (p : ℕ) (hp : p ≠ 0) : GL (Fin 2) ℝ :=
-  upperTriangularGL p 0 p (by exact_mod_cast Nat.mul_ne_zero hp hp)
-
-theorem slash_Sc (k : ℤ) {p : ℕ} (hp : p ≠ 0) (f : ℍ → ℂ) :
-    f ∣[k] Sc p hp = ((p : ℂ) ^ (k - 2)) • f := by
-  have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp
-  have hdet : ((Sc p hp).det : ℝ) = ((p * p : ℕ) : ℝ) := by
-    push_cast
-    simp [Sc, Matrix.det_fin_two_of]
-  have hdetpos : 0 < ((Sc p hp).det : ℝ) := by rw [hdet]; positivity
-  have hσ : UpperHalfPlane.σ (Sc p hp) = .refl ℝ ℂ := by
-    rw [UpperHalfPlane.σ, if_pos hdetpos]
-  funext τ
-  have hdenom : UpperHalfPlane.denom (Sc p hp) τ = p := by
-    simp [UpperHalfPlane.denom, Sc]
-  have hsmul : (Sc p hp • τ : ℍ) = τ := by
-    apply UpperHalfPlane.ext
-    rw [UpperHalfPlane.coe_smul_of_det_pos hdetpos, hdenom]
-    simp [UpperHalfPlane.num, Sc, hpC]
-  rw [ModularForm.slash_apply, hσ, hdet, hdenom, hsmul, Pi.smul_apply, smul_eq_mul]
-  simp only [ContinuousAlgEquiv.refl_apply, Nat.abs_cast, Complex.ofReal_natCast]
-  push_cast
-  rw [show ((p : ℂ) * p) = (p : ℂ) ^ (2 : ℤ) by rw [zpow_two], ← zpow_mul, mul_assoc,
-    ← zpow_add₀ hpC, show (2 : ℤ) * (k - 1) + -k = k - 2 by ring, mul_comm]
-
 set_option linter.unnecessarySeqFocus false in
 
 theorem heckeDiagMatrix_mul_γ₂ (hp : p ≠ 0) :
@@ -318,14 +285,6 @@ theorem heckeMatrix_eq (hp : p ≠ 0) (j : ℕ) :
   rw [Units.val_mul, val_heckeMatrix hp, val_heckeMatrix hp, mapGL_coe_eq, Bez.T_zpow_coe]
   ext i k; fin_cases i <;> fin_cases k <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply]
-
-theorem heckeMatrix_zero_mul_heckeDiagMatrix (hp : p ≠ 0) :
-    heckeMatrix p 0 * heckeDiagMatrix p = Sc p hp := by
-  apply Units.ext
-  rw [Units.val_mul, val_heckeMatrix hp, val_heckeDiagMatrix hp]
-  show _ = ((upperTriangularGL (p : ℝ) 0 p _ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
-  rw [val_upperTriangularGL]
-  ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 variable {k : ℤ}
 
@@ -361,10 +320,6 @@ section petpt
 
 variable {N p : ℕ} {k : ℤ}
 
-theorem petersson_smul_right (k : ℤ) (f g : ℍ → ℂ) (c : ℂ) (τ : ℍ) :
-    UpperHalfPlane.petersson k f (c • g) τ = c * UpperHalfPlane.petersson k f g τ := by
-  simp only [UpperHalfPlane.petersson, Pi.smul_apply, smul_eq_mul]; ring
-
 theorem petersson_sum_right {ι : Type*} (s : Finset ι) (k : ℤ) (f : ℍ → ℂ) (g : ι → ℍ → ℂ)
     (τ : ℍ) : UpperHalfPlane.petersson k f (∑ i ∈ s, g i) τ
       = ∑ i ∈ s, UpperHalfPlane.petersson k f (g i) τ := by
@@ -387,32 +342,6 @@ def κ : GL (Fin 2) ℝ := (Matrix.SpecialLinearGroup.mapGL ℝ Z.γ₂ : GL (Fi
 
 omit hp hpN in
 theorem κ_def : κ Z = (Matrix.SpecialLinearGroup.mapGL ℝ Z.γ₂ : GL (Fin 2) ℝ) * heckeDiagMatrix p := rfl
-
-omit hpN in
-
-theorem petersson_transport (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : ℍ) :
-    UpperHalfPlane.petersson k (⇑f ∣[k] heckeDiagMatrix p) ⇑g τ
-      = UpperHalfPlane.petersson k ⇑f (⇑g ∣[k] heckeDiagMatrix p) (κ Z • τ) := by
-  have hp0 : p ≠ 0 := hp.ne_zero
-  have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp0
-  set α : GL (Fin 2) ℝ := heckeDiagMatrix p with hα
-  set H : ℍ → ℂ := ⇑g ∣[k] heckeMatrix p 0 with hH
-
-  have hR : UpperHalfPlane.petersson k ⇑f (⇑g ∣[k] α) (κ Z • τ)
-      = UpperHalfPlane.petersson k ⇑f H (α • τ) := by
-    rw [κ_def, mul_smul, mapGL_smul, petersson_smul_SL, slash_mem f Z.γ₂_mem, ← SlashAction.slash_mul,
-      heckeDiagMatrix_mul_γ₂ Z hp0, SlashAction.slash_mul, slash_mem g Z.γ₁_mem]
-
-  have hg : (⇑g : ℍ → ℂ) = ((p : ℂ) ^ (2 - k)) • (H ∣[k] α) := by
-    rw [hH, ← SlashAction.slash_mul, heckeMatrix_zero_mul_heckeDiagMatrix hp0, slash_Sc k hp0,
-      smul_smul, ← zpow_add₀ hpC, show (2 - k) + (k - 2) = 0 by ring, zpow_zero, one_smul]
-  have hL : UpperHalfPlane.petersson k (⇑f ∣[k] α) ⇑g τ
-      = UpperHalfPlane.petersson k ⇑f H (α • τ) := by
-    rw [hg, petersson_smul_right, UpperHalfPlane.petersson_slash, σ_heckeDiagMatrix,
-      det_heckeDiagMatrix hp0]
-    simp only [ContinuousAlgEquiv.refl_apply, Nat.abs_cast, Complex.ofReal_natCast]
-    rw [← mul_assoc, ← zpow_add₀ hpC, show (2 - k) + (k - 2) = 0 by ring, zpow_zero, one_mul]
-  rw [hL, hR]
 
 end petpt
 
@@ -518,9 +447,6 @@ def splitEquiv : SL(2, ℤ) ≃ (SL(2, ℤ) ⧸ Λ) × Λ where
     refine Prod.ext hq (Subtype.ext ?_)
     simp only [hq]
     rw [inv_mul_cancel_left]
-
-theorem splitEquiv_symm_apply (x : (SL(2, ℤ) ⧸ Λ) × Λ) :
-    (splitEquiv Λ).symm x = x.1.out * x.2 := rfl
 
 theorem tsum_SL_eq (F : SL(2, ℤ) → ℝ≥0∞) :
     ∑' σ : SL(2, ℤ), F σ = ∑' q : SL(2, ℤ) ⧸ Λ, ∑' h : Λ, F (q.out * (h : SL(2, ℤ))) := by
@@ -699,15 +625,6 @@ theorem continuous_dens (H : CuspForm (CongruenceSubgroup.Gamma0 L) k) : Continu
   refine ((continuous_norm.comp H.holo'.continuous).pow 2).mul ?_
   exact (UpperHalfPlane.continuous_im.zpow₀ k fun x => Or.inl (x.im_pos.ne'))
 
-theorem dens_bounded [NeZero L] (H : CuspForm (CongruenceSubgroup.Gamma0 L) k) :
-    ∃ C, ∀ x, dens H x ≤ C := by
-  obtain ⟨C, hC⟩ := CuspFormClass.petersson_bounded_left k
-    (CongruenceSubgroup.Gamma0 L : Subgroup (GL (Fin 2) ℝ)) H H
-  refine ⟨C, fun x => ?_⟩
-  have := hC x
-  rw [petersson_self_eq_dens, Complex.norm_real, Real.norm_of_nonneg (dens_nonneg H x)] at this
-  exact this
-
 theorem dens_smul_of_mem (H : CuspForm (CongruenceSubgroup.Gamma0 L) k) {h : SL(2, ℤ)}
     (hh : h ∈ CongruenceSubgroup.Gamma0 L) (x : ℍ) : dens H (h • x) = dens H x := by
   have := UpperHalfPlane.petersson_slash_SL k ⇑H ⇑H h x
@@ -719,14 +636,6 @@ variable [NeZero L]
 
 def cosum (g : GL (Fin 2) ℝ) (Φ : ℍ → ℂ) (x : ℍ) : ℂ :=
   ∑ q : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 L, Φ (g • (q.out⁻¹ : SL(2, ℤ)) • x)
-
-theorem cosum_add (g : GL (Fin 2) ℝ) (Φ Ψ : ℍ → ℂ) :
-    cosum (L := L) g (Φ + Ψ) = cosum (L := L) g Φ + cosum (L := L) g Ψ := by
-  funext x; simp [cosum, Finset.sum_add_distrib]
-
-theorem cosum_smul (g : GL (Fin 2) ℝ) (c : ℂ) (Φ : ℍ → ℂ) :
-    cosum (L := L) g (c • Φ) = c • cosum (L := L) g Φ := by
-  funext x; simp [cosum, Finset.mul_sum]
 
 theorem integral_cosum_self (κ : GL (Fin 2) ℝ)
     (c : CongruenceSubgroup.Gamma0 L ≃ CongruenceSubgroup.Gamma0 L)
@@ -839,11 +748,6 @@ theorem et_spec : ((N * p : ℕ) : ℤ) * et h = ec h :=
 
 theorem eta : (((h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) = !![ea h, eb h; ec h, ed h] :=
   Matrix.eta_fin_two _
-
-theorem det_entries : ea h * ed h - eb h * ec h = 1 := by
-  have := Matrix.SpecialLinearGroup.det_coe (h : SL(2, ℤ))
-  rw [eta, Matrix.det_fin_two_of] at this
-  exact this
 
 end entries
 
@@ -1025,11 +929,6 @@ theorem qCoeffLin_apply (M n : ℕ) [NeZero M] (G : CuspForm (CongruenceSubgroup
 theorem qCoeff_zero' (M n : ℕ) [NeZero M] :
     ModularFormClass.qCoeff (0 : CuspForm (CongruenceSubgroup.Gamma0 M) 2) n = 0 := by
   rw [← qCoeffLin_apply, map_zero]
-
-theorem qCoeff_sub_smul {M : ℕ} [NeZero M] (A B : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (c : ℂ)
-    (n : ℕ) : ModularFormClass.qCoeff (⇑(A - c • B)) n
-      = ModularFormClass.qCoeff (⇑A) n - c * ModularFormClass.qCoeff (⇑B) n := by
-  rw [← qCoeffLin_apply, map_sub, _root_.map_smul, qCoeffLin_apply, qCoeffLin_apply, smul_eq_mul]
 
 theorem rescaleLin_apply' {d R M : ℕ} [NeZero M] [NeZero R] (hdRM : d * R ∣ M) (hd : d ≠ 0)
     (f : CuspForm (CongruenceSubgroup.Gamma0 R) 2) (τ : ℍ) :

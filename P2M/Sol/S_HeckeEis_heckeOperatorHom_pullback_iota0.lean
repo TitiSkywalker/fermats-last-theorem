@@ -85,100 +85,6 @@ section Transitivity
 variable {G : Type*} [Group G] {A : Type*} [AddCommGroup A]
 variable (H : Subgroup G) (KG : Subgroup G) (K : Subgroup H)
 
-noncomputable def coresTransIndex (qr : (G ⧸ H) × (H ⧸ K)) : G ⧸ KG :=
-  ((qr.1.out * (qr.2.out : G) : G) : G ⧸ KG)
-
-theorem coresTransIndex_injective (hle : KG ≤ H) (hmem : ∀ h : H, (h : G) ∈ KG ↔ h ∈ K) :
-    Function.Injective (coresTransIndex H KG K) := by
-  rintro ⟨q₁, r₁⟩ ⟨q₂, r₂⟩ hqr
-  rw [coresTransIndex, coresTransIndex, QuotientGroup.eq] at hqr
-  have hH : (q₁.out)⁻¹ * q₂.out ∈ H := by
-    have key : ((r₁.out : G)) * ((q₁.out * (r₁.out : G))⁻¹ * (q₂.out * (r₂.out : G))) *
-        ((r₂.out : G))⁻¹ = (q₁.out)⁻¹ * q₂.out := by group
-    rw [← key]
-    exact mul_mem (mul_mem r₁.out.2 (hle hqr)) (inv_mem r₂.out.2)
-  have hq : q₁ = q₂ := by
-    rw [← QuotientGroup.out_eq' q₁, ← QuotientGroup.out_eq' q₂]
-    exact QuotientGroup.eq.mpr hH
-  subst hq
-  have hKG : ((r₁.out⁻¹ * r₂.out : H) : G) ∈ KG := by
-    have key : (q₁.out * (r₁.out : G))⁻¹ * (q₁.out * (r₂.out : G)) =
-        ((r₁.out⁻¹ * r₂.out : H) : G) := by
-      push_cast
-      group
-    rw [← key]
-    exact hqr
-  have hr : r₁ = r₂ := by
-    rw [← QuotientGroup.out_eq' r₁, ← QuotientGroup.out_eq' r₂]
-    exact QuotientGroup.eq.mpr ((hmem _).mp hKG)
-  rw [hr]
-
-theorem coresTransIndex_surjective (hmem : ∀ h : H, (h : G) ∈ KG ↔ h ∈ K) :
-    Function.Surjective (coresTransIndex H KG K) := by
-  intro s
-  set q : G ⧸ H := ((s.out : G) : G ⧸ H) with hq
-  have hmemH : (q.out)⁻¹ * s.out ∈ H :=
-    QuotientGroup.eq.mp (QuotientGroup.out_eq' q)
-  set r : H ⧸ K := ((⟨q.out⁻¹ * s.out, hmemH⟩ : H) : H ⧸ K) with hr
-  refine ⟨(q, r), ?_⟩
-  have hrK : (⟨q.out⁻¹ * s.out, hmemH⟩ : H)⁻¹ * r.out ∈ K :=
-    QuotientGroup.eq.mp (QuotientGroup.out_eq' r).symm
-  have hKG : ((((⟨q.out⁻¹ * s.out, hmemH⟩ : H)⁻¹ * r.out : H)) : G) ∈ KG := (hmem _).mpr hrK
-  rw [coresTransIndex, ← QuotientGroup.out_eq' s, eq_comm, QuotientGroup.eq]
-  convert hKG using 1
-  push_cast
-  group
-
-theorem coresTransIndex_smul (hmem : ∀ h : H, (h : G) ∈ KG ↔ h ∈ K) (g : G) (q : G ⧸ H)
-    (r : H ⧸ K) :
-    g • coresTransIndex H KG K (q, r) =
-      coresTransIndex H KG K (g • q, transferAux H g q • r) := by
-  show ((g * (q.out * ((r.out : H) : G)) : G) : G ⧸ KG) = _
-  rw [coresTransIndex, eq_comm, QuotientGroup.eq]
-  have hmemK : (((transferAux H g q • r).out⁻¹ *
-      (transferAux H g q * r.out) : H) : G) ∈ KG :=
-    (hmem _).mpr (transferAux K (transferAux H g q) r).2
-  convert hmemK using 1
-  push_cast [coe_transferAux]
-  group
-
-theorem coresHom_coresHom_apply [H.FiniteIndex] [KG.FiniteIndex] [K.FiniteIndex]
-    (hle : KG ≤ H) (hmem : ∀ h : H, (h : G) ∈ KG ↔ h ∈ K)
-    (ι : K →* KG) (hι : ∀ k : K, ((ι k : G)) = (((k : H)) : G))
-    (φ : Additive KG →+ A) (g : G) :
-    coresHom KG φ (Additive.ofMul g) =
-      coresHom H (coresHom K (pullbackHom ι φ)) (Additive.ofMul g) := by
-  letI := H.fintypeQuotientOfFiniteIndex
-  letI := K.fintypeQuotientOfFiniteIndex
-  letI : Fintype ((G ⧸ H) × (H ⧸ K)) := instFintypeProd _ _
-  set e : (G ⧸ H) × (H ⧸ K) ≃ G ⧸ KG :=
-    Equiv.ofBijective (coresTransIndex H KG K)
-      ⟨coresTransIndex_injective H KG K hle hmem, coresTransIndex_surjective H KG K hmem⟩
-    with he
-  have hee : ∀ qr, e qr = coresTransIndex H KG K qr := fun _ => rfl
-  set ρ : (G ⧸ H) × (H ⧸ K) → G := fun qr => qr.1.out * ((qr.2.out : H) : G) with hρdef
-  have hρ : ∀ qr, ((ρ qr : G) : G ⧸ KG) = e qr := fun _ => rfl
-  rw [coresHom_apply_repr KG e ρ hρ φ g]
-  calc ∑ qr : (G ⧸ H) × (H ⧸ K), φ (Additive.ofMul (transferAuxRepr KG e ρ hρ g qr))
-      = ∑ q : G ⧸ H, ∑ r : H ⧸ K,
-          φ (Additive.ofMul (transferAuxRepr KG e ρ hρ g (q, r))) :=
-        Fintype.sum_prod_type _
-    _ = ∑ q : G ⧸ H, ∑ r : H ⧸ K,
-          (pullbackHom ι φ) (Additive.ofMul (transferAux K (transferAux H g q) r)) := by
-        refine Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun r _ => ?_
-        have hidx : e.symm (g • e (q, r)) = (g • q, transferAux H g q • r) := by
-          rw [Equiv.symm_apply_eq, hee, hee]
-          exact coresTransIndex_smul H KG K hmem g q r
-        rw [pullbackHom_apply]
-        refine congrArg (φ ∘ Additive.ofMul) (Subtype.ext ?_)
-        rw [coe_transferAuxRepr, hidx, hι]
-        simp only [hρdef]
-        push_cast [coe_transferAux]
-        group
-    _ = coresHom H (coresHom K (pullbackHom ι φ)) (Additive.ofMul g) := by
-        rw [coresHom_apply]
-        exact Finset.sum_congr rfl fun q _ => (coresHom_apply K _ _).symm
-
 end Transitivity
 
 section Mackey
@@ -409,44 +315,14 @@ open Ihara
 
 variable (N q ℓ : ℕ)
 
-theorem coe_inv_mul_apply_zero_one {N : ℕ} (δ γ : Gamma0 N) :
-    ((δ⁻¹ * γ : Gamma0 N) : SL(2, ℤ)) 0 1 =
-      (δ : SL(2, ℤ)) 1 1 * (γ : SL(2, ℤ)) 0 1 - (δ : SL(2, ℤ)) 0 1 * (γ : SL(2, ℤ)) 1 1 := by
-  have h1 : ((δ⁻¹ * γ : Gamma0 N) : SL(2, ℤ)) = (δ : SL(2, ℤ))⁻¹ * (γ : SL(2, ℤ)) := rfl
-  rw [h1]
-  simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_inv,
-    Matrix.adjugate_fin_two, Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply,
-    Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
-  ring
-
 theorem iota1_apply_zero_one (h : Gamma0 (N * q)) :
     ((ι₁ N q h : Gamma0 N) : SL(2, ℤ)) 0 1 = (h : SL(2, ℤ)) 0 1 * (q : ℤ) :=
   rfl
-
-theorem iota1_apply_one_one (h : Gamma0 (N * q)) :
-    ((ι₁ N q h : Gamma0 N) : SL(2, ℤ)) 1 1 = (h : SL(2, ℤ)) 1 1 :=
-  rfl
-
-theorem iota1_inv_mul_apply (h : Gamma0 (N * q)) (γ : Gamma0 N) :
-    (((ι₁ N q h)⁻¹ * γ : Gamma0 N) : SL(2, ℤ)) 0 1 =
-      (h : SL(2, ℤ)) 1 1 * (γ : SL(2, ℤ)) 0 1 - (h : SL(2, ℤ)) 0 1 * (q : ℤ) * (γ : SL(2, ℤ)) 1 1 := by
-  rw [coe_inv_mul_apply_zero_one, iota1_apply_one_one, iota1_apply_zero_one]
 
 theorem iota1_mem_heckeUpper_of_mem (k : heckeUpper (N * q) ℓ) :
     ι₁ N q (k : Gamma0 (N * q)) ∈ heckeUpper N ℓ := by
   rw [mem_heckeUpper, iota1_apply_zero_one]
   exact Dvd.dvd.mul_right k.2 _
-
-theorem iota1_mem_heckeUpper_iff (hℓ : ℓ.Prime) (hℓq : ¬ ℓ ∣ q) (h : Gamma0 (N * q)) :
-    ι₁ N q h ∈ heckeUpper N ℓ ↔ h ∈ heckeUpper (N * q) ℓ := by
-  rw [mem_heckeUpper, mem_heckeUpper, iota1_apply_zero_one]
-  constructor
-  · intro hdvd
-    rcases (Nat.prime_iff_prime_int.mp hℓ).dvd_mul.mp hdvd with hb | hq
-    · exact hb
-    · exact absurd (Int.natCast_dvd_natCast.mp hq) hℓq
-  · exact fun hb => hb.mul_right _
 
 def iota1Restrict : heckeUpper (N * q) ℓ →* heckeUpper N ℓ :=
   ((ι₁ N q).comp (heckeUpper (N * q) ℓ).subtype).codRestrict (heckeUpper N ℓ)
@@ -457,92 +333,9 @@ theorem coe_iota1Restrict (k : heckeUpper (N * q) ℓ) :
     ((iota1Restrict N q ℓ k : heckeUpper N ℓ) : Gamma0 N) = ι₁ N q (k : Gamma0 (N * q)) :=
   rfl
 
-theorem heckeConjMat_iota1Mat_comm {ℓ q : ℕ} (hℓ : (ℓ : ℤ) ≠ 0) (hq : (q : ℤ) ≠ 0)
-    {g : Matrix (Fin 2) (Fin 2) ℤ} (hb : (ℓ : ℤ) ∣ g 0 1) (hc : (q : ℤ) ∣ g 1 0) :
-    heckeConjMat ℓ (iota1Mat q g) = iota1Mat q (heckeConjMat ℓ g) := by
-  obtain ⟨b', hb'⟩ := hb
-  obtain ⟨c', hc'⟩ := hc
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp only [heckeConjMat_apply_zero_zero, heckeConjMat_apply_zero_one,
-      heckeConjMat_apply_one_zero, heckeConjMat_apply_one_one, iota1Mat_apply_zero_zero,
-      iota1Mat_apply_zero_one, iota1Mat_apply_one_zero, iota1Mat_apply_one_one,
-      Fin.zero_eta, Fin.mk_one, Fin.isValue]
-  · rw [hb', mul_assoc, Int.mul_ediv_cancel_left _ hℓ, Int.mul_ediv_cancel_left _ hℓ]
-  · rw [hc', Int.mul_ediv_cancel_left _ hq, mul_assoc, Int.mul_ediv_cancel_left _ hq]
-
 variable [NeZero ℓ]
 
-theorem heckeConj_iota1Restrict (hq : q ≠ 0) (k : heckeUpper (N * q) ℓ) :
-    heckeConj N ℓ (iota1Restrict N q ℓ k) = ι₁ N q (heckeConj (N * q) ℓ k) := by
-  refine Subtype.ext (Subtype.ext ?_)
-  show heckeConjMat ℓ (iota1Mat q _) = iota1Mat q (heckeConjMat ℓ _)
-  exact heckeConjMat_iota1Mat_comm (Int.natCast_ne_zero.mpr (NeZero.ne ℓ))
-    (Int.natCast_ne_zero.mpr hq) k.2 (q_dvd_entry N q (k : Gamma0 (N * q)))
-
-omit [NeZero ℓ] in
-
-theorem iota1_coset_surjective (hℓ : ℓ.Prime) (hℓq : ¬ ℓ ∣ q) (γ : Gamma0 N) :
-    ∃ h : Gamma0 (N * q), (ι₁ N q h)⁻¹ * γ ∈ heckeUpper N ℓ := by
-  by_cases hd : (ℓ : ℤ) ∣ (γ : SL(2, ℤ)) 1 1
-  ·
-    have hN : ¬ (ℓ : ℤ) ∣ (N : ℤ) := by
-      intro hdN
-      have hc : (ℓ : ℤ) ∣ (γ : SL(2, ℤ)) 1 0 :=
-        hdN.trans ((ZMod.intCast_zmod_eq_zero_iff_dvd _ N).mp γ.2)
-      have hdet : (γ : SL(2, ℤ)) 0 0 * (γ : SL(2, ℤ)) 1 1 -
-          (γ : SL(2, ℤ)) 0 1 * (γ : SL(2, ℤ)) 1 0 = 1 := by
-        rw [← Matrix.det_fin_two]
-        exact (γ : SL(2, ℤ)).2
-      have hone : (ℓ : ℤ) ∣ 1 := by
-        rw [← hdet]
-        exact dvd_sub (hd.mul_left _) (hc.mul_left _)
-      have hone' : ℓ ∣ 1 := by exact_mod_cast hone
-      exact hℓ.one_lt.ne' (Nat.dvd_one.mp hone')
-    have hcop : IsCoprime ((ℓ : ℕ) : ℤ) (((N * q : ℕ) : ℕ) : ℤ) := by
-      rw [Int.isCoprime_iff_nat_coprime, Int.natAbs_natCast, Int.natAbs_natCast]
-      exact Nat.Coprime.mul_right
-        ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr fun hdvd =>
-          hN (Int.natCast_dvd_natCast.mpr hdvd))
-        ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓq)
-    obtain ⟨u, v, huv⟩ := hcop
-    have huv' : u * (ℓ : ℤ) + v * (1 * ((N : ℤ) * (q : ℤ))) = 1 := by
-      push_cast at huv ⊢; linarith
-    refine ⟨levelBezout N q ℓ u v 1 huv', (mem_heckeUpper N ℓ).mpr ?_⟩
-    rw [iota1_inv_mul_apply, levelBezout_apply_one_one, levelBezout_apply_zero_one]
-    exact dvd_sub (dvd_mul_right _ _) (hd.mul_left _)
-  ·
-    have hcop : IsCoprime ((ℓ : ℤ)) ((q : ℤ) * (γ : SL(2, ℤ)) 1 1) :=
-      IsCoprime.mul_right
-        ((Nat.prime_iff_prime_int.mp hℓ).coprime_iff_not_dvd.mpr
-          fun hdvd => hℓq (Int.natCast_dvd_natCast.mp hdvd))
-        ((Nat.prime_iff_prime_int.mp hℓ).coprime_iff_not_dvd.mpr hd)
-    obtain ⟨u, v, huv⟩ := hcop
-    refine ⟨levelUnipotent N q ((γ : SL(2, ℤ)) 0 1 * v), (mem_heckeUpper N ℓ).mpr ?_⟩
-    rw [iota1_inv_mul_apply, levelUnipotent_apply_one_one, levelUnipotent_apply_zero_one, one_mul]
-    exact ⟨(γ : SL(2, ℤ)) 0 1 * u, by linear_combination (-(γ : SL(2, ℤ)) 0 1) * huv⟩
-
 variable {A : Type*} [AddCommGroup A]
-
-theorem heckeOperatorHom_pullback_iota1_impl (hℓ : ℓ.Prime) (hℓq : ¬ ℓ ∣ q)
-    (φ : Additive (Gamma0 N) →+ A) :
-    pullbackHom (Ihara.ι₁ N q) (heckeOperatorHom N ℓ A φ) =
-      heckeOperatorHom (N * q) ℓ A (pullbackHom (Ihara.ι₁ N q) φ) := by
-  have hq0 : q ≠ 0 := fun h => hℓq (h ▸ dvd_zero ℓ)
-
-  have hinner : pullbackHom (iota1Restrict N q ℓ) (pullbackHom (heckeConj N ℓ) φ) =
-      pullbackHom (heckeConj (N * q) ℓ) (pullbackHom (ι₁ N q) φ) := by
-    refine AddMonoidHom.ext fun k => ?_
-    rw [← ofMul_toMul k, pullbackHom_apply, pullbackHom_apply, pullbackHom_apply, pullbackHom_apply,
-      heckeConj_iota1Restrict N q ℓ hq0]
-  refine AddMonoidHom.ext fun x => ?_
-  rw [← ofMul_toMul x, pullbackHom_apply]
-  show coresHom (heckeUpper N ℓ) (pullbackHom (heckeConj N ℓ) φ) (Additive.ofMul (ι₁ N q x.toMul)) =
-    coresHom (heckeUpper (N * q) ℓ) (pullbackHom (heckeConj (N * q) ℓ) (pullbackHom (ι₁ N q) φ))
-      (Additive.ofMul x.toMul)
-  rw [coresHom_apply_comp (ι₁ N q) (heckeUpper N ℓ) (heckeUpper (N * q) ℓ)
-    (iota1_mem_heckeUpper_iff N q ℓ hℓ hℓq) (iota1_coset_surjective N q ℓ hℓ hℓq) (iota1Restrict N q ℓ)
-    (fun _ => rfl) (pullbackHom (heckeConj N ℓ) φ) x.toMul, hinner]
 
 end Iota1
 

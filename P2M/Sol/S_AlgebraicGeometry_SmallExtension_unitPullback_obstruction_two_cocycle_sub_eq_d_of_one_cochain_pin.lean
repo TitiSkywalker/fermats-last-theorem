@@ -119,19 +119,6 @@ theorem via_self (u : Spec (CommRingCat.of C) ⟶ Y) (hu : u ≫ qY = Spec.map (
     exact left_eq_add.mp this
   rwa [hc0] at hc
 
-theorem via_unique (u v : Spec (CommRingCat.of C) ⟶ Y)
-    (hu : u ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
-    (hv : v ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
-    (huv : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ u
-      = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ v)
-    {D D' : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (ResidueField T' ⊗[T'] C))}
-    (hD : IsTangentCoordsOfPairAtVia I V ι C u v xk Lk W aW Ue D)
-    (hD' : IsTangentCoordsOfPairAtVia I V ι C u v xk Lk W aW Ue D') : D = D' := by
-  have h0 := via_self I hI hsmall V ι hι hιI C qY xk Lk W aW haW Ue hUe e₁ he₁ v hv
-  have h := isTangentCoordsOfPairAtVia_add I hI hsmall V ι hι hιI C qY u v v hu hv hv huv rfl xk Lk W aW haW Ue hUe e₁ he₁ D 0 D' hD h0 hD'
-  rw [add_zero] at h
-  exact h.symm
-
 theorem via_symm (u v : Spec (CommRingCat.of C) ⟶ Y)
     (hu : u ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
     (hv : v ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))

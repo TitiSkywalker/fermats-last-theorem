@@ -133,11 +133,6 @@ theorem equiv_one : eE (E.L.one specOne) = 0 := by
 
 include heE in
 
-theorem equiv_symm_zero : eE.symm 0 = E.L.one specOne := by
-  rw [Equiv.symm_apply_eq]; exact (equiv_one E L eE heE).symm
-
-include heE in
-
 theorem equiv_symm_add (x y : (Fin 2 → ℂ) ⧸ L.toAddSubgroup) :
     eE.symm (x + y) = E.L.mul specOne (eE.symm x) (eE.symm y) := by
   apply eE.injective

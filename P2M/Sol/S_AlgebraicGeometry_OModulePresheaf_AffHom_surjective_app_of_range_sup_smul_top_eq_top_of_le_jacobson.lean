@@ -102,8 +102,6 @@ def N (U : X.affineOpens) : Submodule (A U) (G.obj U.1) where
     rintro a _ ⟨x, rfl⟩
     exact ⟨a • x, φ.app_smul U a x⟩
 
-theorem mem_N {U : X.affineOpens} {g : G.obj U.1} : g ∈ N φ U ↔ ∃ x, φ.app U x = g := Iff.rfl
-
 theorem exists_sub_one_mem (I : Ideal R) (W : X.affineOpens) [Module.Finite (A W) (G.obj W.1)]
     (h : LinearMap.range (φ.app W) ⊔ I • (⊤ : Submodule R (G.obj W.1)) = ⊤) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f W.1
@@ -134,9 +132,6 @@ theorem exists_sub_one_mem (I : Ideal R) (W : X.affineOpens) [Module.Finite (A W
   have := hs0 (Submodule.Quotient.mk g) Submodule.mem_top
   rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero] at this
   exact this
-
-theorem algebraMap_basicOpen (U : X.affineOpens) (t : A U) :
-    algebraMap (A U) Γ(X, X.basicOpen t) = (X.presheaf.map (homOfLE (X.basicOpen_le t)).op).hom := rfl
 
 theorem surj_basicOpen_of_smul_mem (hGq : G.IsQuasicoherent) (W : X.affineOpens) (s : A W)
     (hs : ∀ g : G.obj W.1, ∃ x, φ.app W x = s • g) :

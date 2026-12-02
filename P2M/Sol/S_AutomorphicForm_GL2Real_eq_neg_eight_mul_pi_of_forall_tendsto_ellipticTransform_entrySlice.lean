@@ -937,10 +937,6 @@ theorem norm_e01_le : ‖(e01 : E22)‖ ≤ 1 := by
   refine (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => (pi_norm_le_iff_of_nonneg zero_le_one).2 fun j => ?_
   fin_cases i <;> fin_cases j <;> simp [e01]
 
-theorem norm_e10_le : ‖(e10 : E22)‖ ≤ 1 := by
-  refine (pi_norm_le_iff_of_nonneg zero_le_one).2 fun i => (pi_norm_le_iff_of_nonneg zero_le_one).2 fun j => ?_
-  fin_cases i <;> fin_cases j <;> simp [e10]
-
 theorem norm_dθMp_le (r θ : ℝ) (hr : 0 < r) (q : ℝ × ℝ) (u₀ : ℝ) (hu₀ : 0 < u₀) (hq : u₀ ≤ q.1) :
     ‖dθMp r θ q‖ ≤ r + 2 * r / u₀ := by
   rw [dθMp_eq]

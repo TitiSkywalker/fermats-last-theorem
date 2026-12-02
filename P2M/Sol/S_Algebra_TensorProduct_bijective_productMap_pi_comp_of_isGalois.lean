@@ -37,8 +37,6 @@ def ΦF : (L ⊗[K] F) →ₐ[F] ((L ≃ₐ[K] L) → F) :=
     map_add' := map_add _
     commutes' := fun f => Φ_algebraMap K L F σ₀ f }
 
-theorem ΦF_apply (z : L ⊗[K] F) : ΦF K L F σ₀ z = Φ K L F σ₀ z := rfl
-
 theorem injective_comp : Function.Injective (fun τ : L ≃ₐ[K] L => σ₀.comp (τ : L →ₐ[K] L)) := by
   intro τ τ' h
   apply AlgEquiv.ext

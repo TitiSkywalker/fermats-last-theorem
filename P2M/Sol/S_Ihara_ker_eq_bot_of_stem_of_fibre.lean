@@ -48,85 +48,11 @@ theorem pow_index_mem_ker_inf_commutator_comap (π : E →* G) (hπ : Function.S
   rw [← hidx, ← hmap]
   exact ⟨_, hmem, rfl⟩
 
-theorem commutator_comap_eq_bot_of_isCyclic (π : E →* G) (hπ : Function.Surjective π)
-    (hcen : π.ker ≤ center E) (H : Subgroup G) [IsCyclic H] :
-    ⁅H.comap π, H.comap π⁆ = ⊥ := by
-  obtain ⟨γ, hγ⟩ := IsCyclic.exists_generator (α := ↥H)
-  obtain ⟨c, hc⟩ := hπ γ
-
-  have hsplit : ∀ u ∈ H.comap π, ∃ (k : ℤ) (z : E), z ∈ π.ker ∧ u = c ^ k * z := by
-    intro u hu
-    obtain ⟨k, hk⟩ := mem_zpowers_iff.mp (hγ ⟨π u, hu⟩)
-    have hk' : (γ : G) ^ k = π u := by rw [← coe_zpow, hk]
-    refine ⟨k, (c ^ k)⁻¹ * u, ?_, by group⟩
-    rw [MonoidHom.mem_ker, map_mul, map_inv, map_zpow, hc, hk', inv_mul_cancel]
-  rw [eq_bot_iff, commutator_le]
-  intro u hu v hv
-  obtain ⟨k, z, hz, rfl⟩ := hsplit u hu
-  obtain ⟨l, w, hw, rfl⟩ := hsplit v hv
-  have hzc := mem_center_iff.mp (hcen hz)
-  have hwc := mem_center_iff.mp (hcen hw)
-  rw [mem_bot, commutatorElement_eq_one_iff_commute]
-  show c ^ k * z * (c ^ l * w) = c ^ l * w * (c ^ k * z)
-  calc c ^ k * z * (c ^ l * w)
-      = c ^ k * (z * c ^ l) * w := by group
-    _ = c ^ k * (c ^ l * z) * w := by rw [← hzc (c ^ l)]
-    _ = c ^ (k + l) * (z * w) := by rw [zpow_add]; group
-    _ = c ^ (l + k) * (w * z) := by rw [add_comm k l, hwc z]
-    _ = c ^ l * (c ^ k * w) * z := by rw [zpow_add]; group
-    _ = c ^ l * (w * c ^ k) * z := by rw [hwc (c ^ k)]
-    _ = c ^ l * w * (c ^ k * z) := by group
-
-theorem pow_index_eq_one_of_isCyclic_of_stem (π : E →* G) (hπ : Function.Surjective π)
-    (hcen : π.ker ≤ center E) (H : Subgroup G) [H.FiniteIndex] [IsCyclic H]
-    {x : E} (hx : x ∈ π.ker) (hxcomm : x ∈ commutator E) : x ^ H.index = 1 := by
-  have h := pow_index_mem_ker_inf_commutator_comap π hπ hcen H hx hxcomm
-  rw [commutator_comap_eq_bot_of_isCyclic π hπ hcen H, inf_bot_eq, mem_bot] at h
-  exact h
-
 section LocalTriviality
 
 universe u v
 
 variable {E : Type u} {G : Type v} [Group E] [Group G]
-
-theorem ker_inf_commutator_comap_eq_bot_of_local (π : E →* G) (hπ : Function.Surjective π)
-    (hcen : π.ker ≤ center E) (H : Subgroup G)
-    (hH : ∀ (E' : Type u) [Group E'] (π' : E' →* ↥H), Function.Surjective π' →
-      π'.ker ≤ center E' → π'.ker ⊓ commutator E' = ⊥) :
-    π.ker ⊓ ⁅H.comap π, H.comap π⁆ = ⊥ := by
-  set H' := H.comap π with hH'
-  let π' : ↥H' →* ↥H := π.subgroupComap H
-  have hsurj' : Function.Surjective π' := π.subgroupComap_surjective_of_surjective H hπ
-  have hker' : ∀ y : ↥H', y ∈ π'.ker ↔ (y : E) ∈ π.ker := fun y => by
-    rw [MonoidHom.mem_ker, MonoidHom.mem_ker, Subtype.ext_iff]
-    rfl
-  have hcen' : π'.ker ≤ center ↥H' := fun y hy => by
-    rw [mem_center_iff]
-    intro z
-    apply Subtype.ext
-    change (z : E) * y = y * z
-    exact mem_center_iff.mp (hcen ((hker' y).mp hy)) z
-  have h := hH (↥H') π' hsurj' hcen'
-  have hmap : (commutator ↥H').map H'.subtype = ⁅H', H'⁆ := by
-    rw [_root_.commutator_def, map_commutator, ← MonoidHom.range_eq_map, H'.range_subtype]
-  rw [eq_bot_iff]
-  rintro x ⟨hx, hxc⟩
-  rw [← hmap] at hxc
-  obtain ⟨y, hy, rfl⟩ := hxc
-  have hy' : y ∈ π'.ker ⊓ commutator ↥H' := ⟨(hker' y).mpr hx, hy⟩
-  rw [h, mem_bot] at hy'
-  rw [mem_bot, hy']
-  rfl
-
-theorem pow_index_eq_one_of_local (π : E →* G) (hπ : Function.Surjective π)
-    (hcen : π.ker ≤ center E) (H : Subgroup G) [H.FiniteIndex]
-    (hH : ∀ (E' : Type u) [Group E'] (π' : E' →* ↥H), Function.Surjective π' →
-      π'.ker ≤ center E' → π'.ker ⊓ commutator E' = ⊥)
-    {x : E} (hx : x ∈ π.ker) (hxcomm : x ∈ commutator E) : x ^ H.index = 1 := by
-  have h := pow_index_mem_ker_inf_commutator_comap π hπ hcen H hx hxcomm
-  rw [ker_inf_commutator_comap_eq_bot_of_local π hπ hcen H hH, mem_bot] at h
-  exact h
 
 end LocalTriviality
 
@@ -165,9 +91,6 @@ def commMap (M : Subgroup E) [M.Normal] (hM : ∀ x ∈ M, ∀ y ∈ M, x * y = 
 variable (M : Subgroup E) [M.Normal] (hM : ∀ x ∈ M, ∀ y ∈ M, x * y = y * x) (t : E)
 
 theorem commMap_apply (w : M) : commMap M hM t w = t * w * t⁻¹ * (w : E)⁻¹ := rfl
-
-theorem commMap_mem (w : M) : commMap M hM t w ∈ M :=
-  M.mul_mem (Normal.conj_mem inferInstance _ w.2 t) (M.inv_mem w.2)
 
 theorem conj_mem_range_commMap {n : E} (hn : n ∈ (commMap M hM t).range) :
     t * n * t⁻¹ ∈ (commMap M hM t).range := by

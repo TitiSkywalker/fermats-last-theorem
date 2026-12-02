@@ -104,13 +104,6 @@ theorem one_tmul_mem_sup_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f
       · show T (a + b) ∈ _
         rw [map_add]; exact add_mem ha hb
 
-theorem vertexNondegAt_map_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f) (d : DeligneDatum (K := K) π B)
-    (𝔭' : Ideal B') (M : FullLattice 𝒪 K) :
-    (d.map π f).VertexNondegAt π 𝔭' M ↔ d.VertexNondegAt π (Ideal.comap f 𝔭') M := by
-  unfold DeligneDatum.VertexNondegAt
-  refine forall_congr' fun v => imp_congr_right fun _ => not_congr ?_
-  exact one_tmul_mem_sup_iff f hf M (d.line M) 𝔭' v
-
 theorem edgeNondegAt_map_iff (f : B →ₐ[𝒪] B') (hf : Function.Surjective f) (d : DeligneDatum (K := K) π B)
     (𝔭' : Ideal B') (M' M : FullLattice 𝒪 K) :
     (d.map π f).EdgeNondegAt π 𝔭' M' M ↔ d.EdgeNondegAt π (Ideal.comap f 𝔭') M' M := by
@@ -156,28 +149,6 @@ theorem map_red_pt (x : AdicPoint K π R) (n : ℕ) : DeligneDatum.map π (red �
     change DeligneDatum.map π ((red π n).comp (modPowTransition π R n)) (x.pt (n + 1)) =
       DeligneDatum.map π (red π n) (DeligneDatum.map π (modPowTransition π R n) (x.pt (n + 1))) at hc
     rw [hc, x.compat n, ih]
-
-theorem ker_red_le (π : 𝒪) (n : ℕ) (𝔮 : Ideal (modPow π R n)) [𝔮.IsPrime] :
-    RingHom.ker (red (R := R) π n) ≤ 𝔮 := by
-  intro b hb
-  obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective b
-  rw [RingHom.mem_ker] at hb
-  change Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 R π ^ (0 + 1)}) r = 0 at hb
-  rw [Ideal.Quotient.eq_zero_iff_mem, zero_add, pow_one, Ideal.mem_span_singleton] at hb
-  obtain ⟨s, rfl⟩ := hb
-  apply Ideal.IsPrime.mem_of_pow_mem ‹_› (n + 1)
-  have h0 : (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 R π ^ (n + 1)}) (algebraMap 𝒪 R π * s)) ^ (n + 1) = 0 := by
-    rw [← map_pow (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 R π ^ (n + 1)})) (algebraMap 𝒪 R π * s) (n + 1),
-      Ideal.Quotient.eq_zero_iff_mem, mul_pow]
-    exact Ideal.mul_mem_right _ _ (Ideal.subset_span (Set.mem_singleton _))
-  rw [h0]
-  exact zero_mem _
-
-theorem comap_map_red (π : 𝒪) (n : ℕ) (𝔮 : Ideal (modPow π R n)) [𝔮.IsPrime] :
-    Ideal.comap (red (R := R) π n) (Ideal.map (red (R := R) π n) 𝔮) = 𝔮 := by
-  rw [Ideal.comap_map_of_surjective _ (red_surjective π n), sup_eq_left]
-  intro b hb
-  exact ker_red_le π n 𝔮 ((RingHom.mem_ker).mpr (by simpa [Ideal.mem_comap] using hb))
 
 end CerednikDrinfeld.FormalOmega.LevelAux
 
@@ -1073,75 +1044,6 @@ section PrimitiveU
 variable {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] {K : Type} [Field K] [Algebra 𝒪 K]
   [IsFractionRing 𝒪 K] {π : 𝒪}
 
-noncomputable def scaledU (π : 𝒪) (A t : ℕ) (u : Fin 2 → K) : Fin 2 → K :=
-  (algebraMap 𝒪 K (π ^ t) * (algebraMap 𝒪 K (π ^ A))⁻¹) • u
-
-theorem scaledU_two_mul (hπ : Irreducible π) (A : ℕ) (u : Fin 2 → K) :
-    scaledU π A (2 * A) u = algebraMap 𝒪 K (π ^ A) • u := by
-  have hne : algebraMap 𝒪 K (π ^ A) ≠ 0 := by rw [map_pow]; exact pow_ne_zero _ (algebraMap_ne_zero' hπ)
-  rw [scaledU, two_mul, pow_add, map_mul, mul_assoc, mul_inv_cancel₀ hne, mul_one]
-
-theorem pow_smul_scaledU (hπ : Irreducible π) (A t : ℕ) (ht : t ≤ 2 * A) (u : Fin 2 → K) :
-    (π ^ (2 * A - t)) • scaledU π A t u = algebraMap 𝒪 K (π ^ A) • u := by
-  rw [← algebraMap_smul K (π ^ (2 * A - t)), ← scaledU_two_mul hπ A, scaledU, scaledU, smul_smul, ← mul_assoc,
-    ← map_mul, ← pow_add, Nat.sub_add_cancel ht]
-
-theorem pi_smul_scaledU_succ (A t : ℕ) (u : Fin 2 → K) :
-    algebraMap 𝒪 K π • scaledU π A t u = scaledU π A (t + 1) u := by
-  rw [scaledU, scaledU, smul_smul, ← mul_assoc, ← map_mul, ← pow_succ']
-
-noncomputable def primIdxU (hπ : Irreducible π) (M : FullLattice 𝒪 K) (A : ℕ) (u : Fin 2 → K)
-    (hlow : algebraMap 𝒪 K (π ^ A) • u ∈ M.1) : ℕ := by
-  classical
-  exact Nat.find (⟨2 * A, by rw [scaledU_two_mul hπ]; exact hlow⟩ : ∃ t, scaledU π A t u ∈ M.1)
-
-theorem scaledU_primIdxU_mem (hπ : Irreducible π) (M : FullLattice 𝒪 K) (A : ℕ) (u : Fin 2 → K)
-    (hlow : algebraMap 𝒪 K (π ^ A) • u ∈ M.1) : scaledU π A (primIdxU hπ M A u hlow) u ∈ M.1 := by
-  classical
-  exact Nat.find_spec (⟨2 * A, by rw [scaledU_two_mul hπ]; exact hlow⟩ : ∃ t, scaledU π A t u ∈ M.1)
-
-theorem primIdxU_le (hπ : Irreducible π) (M : FullLattice 𝒪 K) (A : ℕ) (u : Fin 2 → K)
-    (hlow : algebraMap 𝒪 K (π ^ A) • u ∈ M.1) : primIdxU hπ M A u hlow ≤ 2 * A := by
-  classical
-  exact Nat.find_min' _ (by rw [scaledU_two_mul hπ]; exact hlow)
-
-theorem primIdxU_min (hπ : Irreducible π) (M : FullLattice 𝒪 K) (A : ℕ) (u : Fin 2 → K)
-    (hlow : algebraMap 𝒪 K (π ^ A) • u ∈ M.1) {t : ℕ} (ht : t < primIdxU hπ M A u hlow) :
-    scaledU π A t u ∉ M.1 := by
-  classical
-  exact Nat.find_min _ ht
-
-theorem scaledU_primIdxU_not_div (hπ : Irreducible π) (M : FullLattice 𝒪 K) (A : ℕ) (u : Fin 2 → K)
-    (hlow : algebraMap 𝒪 K (π ^ A) • u ∈ M.1) (i₀ : Fin 2) (hi : u i₀ = 1)
-    (hup : ∀ v ∈ M.1, ∀ i, IsLocalization.IsInteger 𝒪 (algebraMap 𝒪 K (π ^ A) * v i)) :
-    ¬ ∃ w : ↥M.1, scaledU π A (primIdxU hπ M A u hlow) u = algebraMap 𝒪 K π • (w : Fin 2 → K) := by
-  rintro ⟨w, hw⟩
-  have hπK : algebraMap 𝒪 K π ≠ 0 := algebraMap_ne_zero' hπ
-  by_cases h0 : primIdxU hπ M A u hlow = 0
-  · have hA : algebraMap 𝒪 K (π ^ A) ≠ 0 := by rw [map_pow]; exact pow_ne_zero _ hπK
-    have hw0 : algebraMap 𝒪 K (π ^ A) * (w : Fin 2 → K) i₀ = (algebraMap 𝒪 K π)⁻¹ := by
-      have h' := congrFun hw i₀
-      rw [h0, scaledU, pow_zero, map_one, one_mul, Pi.smul_apply, Pi.smul_apply, hi, smul_eq_mul,
-        mul_one, smul_eq_mul] at h'
-      have hw' : (w : Fin 2 → K) i₀ = (algebraMap 𝒪 K π)⁻¹ * (algebraMap 𝒪 K (π ^ A))⁻¹ := by
-        calc (w : Fin 2 → K) i₀ = (algebraMap 𝒪 K π)⁻¹ * (algebraMap 𝒪 K π * (w : Fin 2 → K) i₀) := by
-              rw [← mul_assoc, inv_mul_cancel₀ hπK, one_mul]
-          _ = (algebraMap 𝒪 K π)⁻¹ * (algebraMap 𝒪 K (π ^ A))⁻¹ := by rw [← h']
-      rw [hw', mul_left_comm, mul_inv_cancel₀ hA, mul_one]
-    obtain ⟨r, hr⟩ := hup w w.2 i₀
-    rw [hw0] at hr
-    have : algebraMap 𝒪 K (r * π) = 1 := by rw [map_mul, hr, inv_mul_cancel₀ hπK]
-    have h1 : r * π = 1 := (IsFractionRing.injective 𝒪 K) (by rw [this, map_one])
-    have hu : IsUnit (r * π) := by rw [h1]; exact isUnit_one
-    exact hπ.not_isUnit (isUnit_of_mul_isUnit_right hu)
-  · obtain ⟨t, ht⟩ := Nat.exists_eq_succ_of_ne_zero h0
-    apply primIdxU_min hπ M A u hlow (show t < primIdxU hπ M A u hlow by omega)
-    have : (w : Fin 2 → K) = scaledU π A t u := by
-      apply smul_right_injective (Fin 2 → K) hπK
-      show algebraMap 𝒪 K π • (w : Fin 2 → K) = algebraMap 𝒪 K π • scaledU π A t u
-      rw [← hw, pi_smul_scaledU_succ, ht]
-    rw [← this]; exact w.2
-
 end PrimitiveU
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective.CerednikDrinfeld P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective.CerednikDrinfeld.FormalOmega P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective.CerednikDrinfeld.FormalOmega.T3Aux"
 
@@ -1152,111 +1054,6 @@ variable {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 
   {C : Type} [Field C] [Algebra K C] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued C Γ₀]
   {R : Type} [CommRing R] [Algebra 𝒪 R] [Algebra R C] [Algebra 𝒪 C] [IsScalarTower 𝒪 R C] [IsScalarTower 𝒪 K C]
   {ϖ : PseudoUniformizer K C}
-
-theorem one_tmul_pow_smul_mem (hπ : Irreducible π) {B : Type} [CommRing B] [Algebra 𝒪 B]
-    (d : DeligneDatum (K := K) π B) (u : Fin 2 → K) (hu : u ∈ stdLattice 𝒪 K)
-    (h0 : (1 : B) ⊗ₜ[𝒪] (⟨u, hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1) ∈ d.line (stdFullLattice K))
-    (M : FullLattice 𝒪 K) (A : ℕ)
-    (hl0 : algebraMap 𝒪 K (π ^ A) • (Pi.single 0 1 : Fin 2 → K) ∈ M.1)
-    (hl1 : algebraMap 𝒪 K (π ^ A) • (Pi.single 1 1 : Fin 2 → K) ∈ M.1) :
-    (1 : B) ⊗ₜ[𝒪] (⟨algebraMap 𝒪 K (π ^ A) • u, smul_mem_of_mem_stdLattice M _ hl0 hl1 u hu⟩ : ↥M.1) ∈ d.line M := by
-  have hne : algebraMap 𝒪 K (π ^ A) ≠ 0 := by rw [map_pow]; exact pow_ne_zero _ (algebraMap_ne_zero' hπ)
-  set c : Kˣ := Units.mk0 _ hne with hc
-  have h1 : actBaseChange B (scalarGL c) (stdFullLattice K) ((1 : B) ⊗ₜ[𝒪] (⟨u, hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1)) ∈
-      d.line (FullLattice.act (scalarGL c) (stdFullLattice K)) := by
-    rw [d.homothety c (stdFullLattice K)]
-    exact Submodule.mem_map_of_mem h0
-  rw [actBaseChange_tmul] at h1
-  have hle : (FullLattice.act (scalarGL c) (stdFullLattice K)).1 ≤ M.1 := by
-    rintro _ ⟨v, hv, rfl⟩
-    rw [mulVecLinR_apply, scalarGL_mulVec]
-    exact smul_mem_of_mem_stdLattice M _ hl0 hl1 v hv
-  have h2 := d.mono hle (Submodule.mem_map_of_mem (f := inclBaseChange B hle) h1)
-  have key : inclBaseChange B hle ((1 : B) ⊗ₜ[𝒪] (latticeMapEquiv (scalarGL c) _ (⟨u, hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1))) =
-      (1 : B) ⊗ₜ[𝒪] (⟨algebraMap 𝒪 K (π ^ A) • u, smul_mem_of_mem_stdLattice M _ hl0 hl1 u hu⟩ : ↥M.1) := by
-    show (1 : B) ⊗ₜ[𝒪] (Submodule.inclusion hle (latticeMapEquiv (scalarGL c) _ (⟨u, hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1))) = _
-    congr 1
-    apply Subtype.ext
-    show Matrix.mulVec ((scalarGL c : Matrix.GeneralLinearGroup (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) u =
-      algebraMap 𝒪 K (π ^ A) • u
-    rw [scalarGL_mulVec]; rfl
-  rw [← key]
-  exact h2
-
-theorem not_forall_one_tmul_mem (hF : IsAdicFrame π ϖ R) (x : AdicPoint K π R) (u : Fin 2 → K)
-    (hu : u ∈ stdLattice 𝒪 K) (i₀ : Fin 2) (hi : u i₀ = 1)
-    (h : ∀ n, (1 : modPow π R n) ⊗ₜ[𝒪] (⟨u, hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1) ∈ (x.pt n).line (stdFullLattice K)) :
-    False := by
-  have hπ := hF.irreducible
-  haveI := isLocalRing_modPow hF 0
-  set 𝔪₀ := IsLocalRing.maximalIdeal (modPow π R 0) with h𝔪₀
-  obtain ⟨M', M, hle, hπM, h1, h2⟩ := (x.pt 0).nondeg 𝔪₀ (IsLocalRing.maximalIdeal.isMaximal _).isPrime
-  obtain ⟨kup, hkup⟩ := exists_pow_isInteger_apply (K := K) hπ M
-  obtain ⟨k0, hk0⟩ := exists_pow_smul_single_mem (K := K) hπ M' 0
-  obtain ⟨k1, hk1⟩ := exists_pow_smul_single_mem (K := K) hπ M' 1
-  set A := kup + k0 + k1 with hA
-  have hl0' := pow_smul_single_mem_of_le M' 0 (show k0 ≤ A by omega) hk0
-  have hl1' := pow_smul_single_mem_of_le M' 1 (show k1 ≤ A by omega) hk1
-  have hl0 : algebraMap 𝒪 K (π ^ A) • (Pi.single 0 1 : Fin 2 → K) ∈ M.1 := hle hl0'
-  have hl1 : algebraMap 𝒪 K (π ^ A) • (Pi.single 1 1 : Fin 2 → K) ∈ M.1 := hle hl1'
-  have hup : ∀ v ∈ M.1, ∀ i, IsLocalization.IsInteger 𝒪 (algebraMap 𝒪 K (π ^ A) * v i) :=
-    fun v hv i => isInteger_pow_mul_of_le (show kup ≤ A by omega) (hkup v hv i)
-  have hlowM : algebraMap 𝒪 K (π ^ A) • u ∈ M.1 := smul_mem_of_mem_stdLattice M _ hl0 hl1 u hu
-  have hlowM' : algebraMap 𝒪 K (π ^ A) • u ∈ M'.1 := smul_mem_of_mem_stdLattice M' _ hl0' hl1' u hu
-  set n := 2 * A with hn
-  have hE : (x.pt 0).EdgeNondegAt π 𝔪₀ M' M := ⟨hle, hπM, h1, h2⟩
-  rw [← map_red_pt x n, edgeNondegAt_map_iff (red π n) (red_surjective π n)] at hE
-  obtain ⟨_, _, h1n, h2n⟩ := hE
-  set 𝔮 := Ideal.comap (red (R := R) π n) 𝔪₀ with h𝔮
-  have hq : ∀ b, b ∉ 𝔮 → IsUnit b := by
-    intro b hb
-    apply isUnit_of_isUnit_red n b
-    rw [h𝔮, Ideal.mem_comap, h𝔪₀, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at hb
-    exact hb
-  set t₀ := primIdxU hπ M A u hlowM with ht₀
-  set f := scaledU π A t₀ u with hf
-  have hfM : f ∈ M.1 := scaledU_primIdxU_mem hπ M A u hlowM
-  have hfA : (π ^ (2 * A - t₀)) • f = algebraMap 𝒪 K (π ^ A) • u :=
-    pow_smul_scaledU hπ A t₀ (primIdxU_le hπ M A u hlowM) u
-  have hj : 2 * A - t₀ ≤ n := Nat.sub_le _ _
-  have hmemM := mem_sup_of_pow_smul_mem hF n (x.pt n) M ((1 : modPow π R n) ⊗ₜ[𝒪] (⟨f, hfM⟩ : ↥M.1)) _ hj
-    (by rw [← one_tmul_eq_smul M f _ hfM hlowM _ hfA]; exact one_tmul_pow_smul_mem hπ (x.pt n) u hu (h n) M A hl0 hl1)
-    𝔮 hq
-  have hfM' : f ∈ M'.1 := by
-    by_contra hf'
-    exact h1n ⟨f, hfM⟩ hf' hmemM
-  have hmemM' := mem_sup_of_pow_smul_mem hF n (x.pt n) M' ((1 : modPow π R n) ⊗ₜ[𝒪] (⟨f, hfM'⟩ : ↥M'.1)) _ hj
-    (by rw [← one_tmul_eq_smul M' f _ hfM' hlowM' _ hfA]; exact one_tmul_pow_smul_mem hπ (x.pt n) u hu (h n) M' A hl0' hl1')
-    𝔮 hq
-  exact h2n ⟨f, hfM'⟩ (scaledU_primIdxU_not_div hπ M A u hlowM i₀ hi hup) hmemM'
-
-theorem mem_line_of_coordEquiv_mem (x : AdicPoint K π R) (n : ℕ)
-    (y : latticeBaseChange 𝒪 K (modPow π R n) (stdFullLattice K))
-    (h : coordEquiv (𝒪 := 𝒪) K (modPow π R n) y ∈ lineCoord x n) : y ∈ (x.pt n).line (stdFullLattice K) := by
-  rw [lineCoord, Submodule.mem_map] at h
-  obtain ⟨y', hy', hyv⟩ := h
-  rw [LinearEquiv.coe_coe] at hyv
-  rwa [(coordEquiv (𝒪 := 𝒪) K (modPow π R n)).injective hyv] at hy'
-
-theorem coordEquiv_one_tmul_vec {B : Type} [CommRing B] [Algebra 𝒪 B] (a b : 𝒪)
-    (hu : (vec (algebraMap 𝒪 K a) (algebraMap 𝒪 K b) : Fin 2 → K) ∈ stdLattice 𝒪 K) :
-    coordEquiv (𝒪 := 𝒪) K B ((1 : B) ⊗ₜ[𝒪] (⟨vec (algebraMap 𝒪 K a) (algebraMap 𝒪 K b), hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1)) =
-      vec (algebraMap 𝒪 B a) (algebraMap 𝒪 B b) := by
-  have : (⟨vec (algebraMap 𝒪 K a) (algebraMap 𝒪 K b), hu⟩ : ↥(stdFullLattice (𝒪 := 𝒪) K).1) =
-      a • stdBasisVec (𝒪 := 𝒪) K 0 + b • stdBasisVec (𝒪 := 𝒪) K 1 := by
-    apply Subtype.ext
-    simp only [Submodule.coe_add, Submodule.coe_smul, vec, algebraMap_smul]
-    rfl
-  rw [this, tmul_add, tmul_smul, tmul_smul, ← algebraMap_smul B a, ← algebraMap_smul B b, map_add, map_smul, map_smul,
-    coordEquiv_tmul, coordEquiv_tmul]
-  rfl
-
-theorem vec_mem_stdLattice (a b : 𝒪) : (vec (algebraMap 𝒪 K a) (algebraMap 𝒪 K b) : Fin 2 → K) ∈ stdLattice 𝒪 K := by
-  rw [mem_stdLattice]
-  intro i
-  fin_cases i
-  · exact ⟨a, by simp⟩
-  · exact ⟨b, by simp⟩
 
 end KeyU
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective.CerednikDrinfeld P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective.CerednikDrinfeld.FormalOmega P2MW.S_CerednikDrinfeld_FormalOmega_AdicPoint_toOmega_injective.CerednikDrinfeld.FormalOmega.T3Aux"

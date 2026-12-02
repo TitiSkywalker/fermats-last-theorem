@@ -17,18 +17,6 @@ local notation3 "ℚbar" => AlgebraicClosure ℚ
 
 variable (P : ValuationSubring (AlgebraicClosure ℚ))
 
-theorem mem_inertiaSubgroupIn_iff {τ : 𝔾} :
-    τ ∈ P.inertiaSubgroupIn ℚ ↔ ∃ hτ : τ ∈ P.decompositionSubgroup ℚ,
-      ∀ x : ResidueField P, (⟨τ, hτ⟩ : P.decompositionSubgroup ℚ) • x = x := by
-  constructor
-  · rintro ⟨τ', hτ', rfl⟩
-    refine ⟨τ'.2, fun x => ?_⟩
-    have h := RingEquiv.congr_fun (MonoidHom.mem_ker.mp hτ') x
-    simpa using h
-  · rintro ⟨hτ, h⟩
-    refine ⟨⟨τ, hτ⟩, MonoidHom.mem_ker.mpr (RingEquiv.ext fun x => ?_), rfl⟩
-    simpa using h x
-
 theorem div_mem {σ : 𝔾} (hσ : σ ∈ P.decompositionSubgroup ℚ) {z : ℚbar} (hz : z ≠ 0) :
     σ z * z⁻¹ ∈ P ∧ P.valuation (σ z * z⁻¹) = 1 := by
   have hv : P.valuation (σ z * z⁻¹) = 1 := by

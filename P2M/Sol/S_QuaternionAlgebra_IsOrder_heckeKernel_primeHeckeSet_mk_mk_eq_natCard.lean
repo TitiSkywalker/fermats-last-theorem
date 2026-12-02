@@ -20,12 +20,6 @@ theorem tmul_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ
     z ⊗ₜ[ℚ] c ∈ Submodule.finiteAdeleBox Λ :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
 
-theorem finiteAdeleBox_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (h : S ≤ R) :
-    Submodule.finiteAdeleBox S ≤ Submodule.finiteAdeleBox R := by
-  refine AddSubgroup.closure_mono ?_
-  rintro x ⟨z, hz, c, hc, rfl⟩
-  exact ⟨z, h hz, c, hc, rfl⟩
-
 theorem one_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) :
     (1 : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ Submodule.finiteAdeleBox Λ := by
   rw [Algebra.TensorProduct.one_def]

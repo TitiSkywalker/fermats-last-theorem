@@ -40,9 +40,6 @@ theorem pcls_mul (g h : G) : pcls p (g * h) = pcls p g + pcls p h := by
 theorem pcls_one : pcls p (1 : G) = 0 := by
   simp only [pcls, QuotientGroup.mk_one, ofMul_one]
 
-theorem pcls_inv (g : G) : pcls p g⁻¹ = -pcls p g := by
-  simp only [pcls, QuotientGroup.mk_inv, ofMul_inv]
-
 theorem pcls_surjective : Function.Surjective (pcls p (G := G)) := by
   intro x
   obtain ⟨g, hg⟩ := QuotientGroup.mk_surjective (Additive.toMul x)

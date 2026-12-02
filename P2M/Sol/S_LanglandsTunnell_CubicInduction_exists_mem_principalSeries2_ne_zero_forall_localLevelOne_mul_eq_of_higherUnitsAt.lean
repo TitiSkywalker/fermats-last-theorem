@@ -31,9 +31,6 @@ theorem val_add_le_of_le {x y : F} {b : WithZero (Multiplicative ℤ)} (hx : Val
 theorem exp_neg_lt_one {n : ℕ} (hn : n ≠ 0) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) < 1 := by
   rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
 
-theorem exp_neg_le_one (n : ℕ) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) ≤ 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
-
 theorem val_one_add_eq_one {t : F} (ht : Valued.v t < 1) : Valued.v (1 + t) = 1 := by
   rw [Valuation.map_add_eq_of_lt_left _ (show Valued.v t < Valued.v (1 : F) by rwa [Valuation.map_one]),
     Valuation.map_one]
@@ -43,9 +40,6 @@ def Near (n : ℕ) (u : F) : Prop :=
 
 theorem Near.ne_zero {n : ℕ} {u : F} (h : Near v n u) : u ≠ 0 :=
   (val_ne_zero_iff v u).1 (by rw [h.1]; exact one_ne_zero)
-
-theorem near_one (n : ℕ) : Near v n (1 : F) :=
-  ⟨Valuation.map_one _, Or.inr (by simp)⟩
 
 theorem near_of_val_sub_one_le {n : ℕ} (hn : n ≠ 0) {u : F} (h : Valued.v (u - 1) ≤ WithZero.exp (-(n : ℤ))) :
     Near v n u := by

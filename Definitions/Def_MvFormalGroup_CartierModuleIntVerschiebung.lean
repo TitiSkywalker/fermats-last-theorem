@@ -185,11 +185,6 @@ theorem constantCoeff_frobPolyFam (n : ℕ) : (frobPolyFam p R n).constantCoeff 
   rw [map_zero] at hw
   exact absurd hw.symm (pow_ne_zero _ hp.out.ne_zero)
 
-theorem constantCoeff_frobPoly (n : ℕ) : MvPolynomial.constantCoeff (frobPoly p R n) = 0 := by
-  have h := constantCoeff_frobPolyFam (p := p) (R := R) n
-  rwa [frobPolyFam_apply, ← coeff_zero_eq_constantCoeff_apply, MvPolynomial.coeff_coe,
-    ← MvPolynomial.constantCoeff_eq] at h
-
 theorem hasSubst_frobPolyFam : HasSubst (frobPolyFam p R) := by
   refine ⟨fun n => by rw [constantCoeff_frobPolyFam]; exact IsNilpotent.zero, fun e => ?_⟩
   refine (Set.finite_lt_nat (Finsupp.weight (fun m : ℕ => p ^ m) e)).subset fun n hn => ?_
@@ -318,10 +313,6 @@ variable {Φ : MvFormalGroup d R} {Φ' : MvFormalGroup d' R}
 def verschiebungInt [Φ.IsComm] : CartierModule p Φ →+ CartierModule p Φ :=
   precomp WittLaw.isEndo_frobPolyFam
 
-theorem verschiebungInt_eq_precomp [Φ.IsComm] :
-    (verschiebungInt : CartierModule p Φ →+ CartierModule p Φ) = precomp WittLaw.isEndo_frobPolyFam :=
-  rfl
-
 @[simp] theorem toPowerSeries_verschiebungInt [Φ.IsComm] (f : CartierModule p Φ) :
     (verschiebungInt f).toPowerSeries = fun j => subst (WittLaw.frobPolyFam p R) (f.toPowerSeries j) :=
   rfl
@@ -368,11 +359,6 @@ theorem homothety_verschiebungInt [Φ.IsComm] (a : R) (f : CartierModule p Φ) :
   funext n
   exact WittLaw.subst_teichFam_frobPolyFam a n
 
-theorem teichmuller_smul_verschiebungInt [Φ.IsComm] (a : R) (f : CartierModule p Φ) :
-    WittVector.teichmuller p a • verschiebungInt f =
-      verschiebungInt (WittVector.teichmuller p (a ^ p) • f) := by
-  rw [teichmuller_smul, teichmuller_smul, homothety_verschiebungInt]
-
 theorem map_verschiebungInt [Φ.IsComm] [Φ'.IsComm] (φ : Φ.Hom Φ') (f : CartierModule p Φ) :
     map φ (verschiebungInt f) = verschiebungInt (map φ f) :=
   map_precomp φ _ f
@@ -380,10 +366,6 @@ theorem map_verschiebungInt [Φ.IsComm] [Φ'.IsComm] (φ : Φ.Hom Φ') (f : Cart
 theorem endAct_verschiebungInt [Φ.IsComm] (φ : MvFormalGroup.End Φ) (f : CartierModule p Φ) :
     endAct φ (verschiebungInt f) = verschiebungInt (endAct φ f) :=
   map_precomp φ _ f
-
-theorem verschiebungInt_nsmul [Φ.IsComm] (n : ℕ) (f : CartierModule p Φ) :
-    verschiebungInt (n • f) = n • verschiebungInt f :=
-  map_nsmul _ _ _
 
 theorem toPowerSeries_verschiebungInt_iterate [Φ.IsComm] (f : CartierModule p Φ) (N : ℕ) (j : Fin d) :
     ((⇑(verschiebungInt (p := p) (Φ := Φ)))^[N] f).toPowerSeries j =
@@ -423,14 +405,6 @@ theorem tangent_verschiebungInt [Φ.IsComm] (f : CartierModule p Φ) :
     exact hp.out.one_lt.ne' (Nat.dvd_one.mp h)
 
 namespace Examples
-
-theorem frobenius_verschiebungInt_addLinear (v : Fin d → R) :
-    frobenius (verschiebungInt (addLinear p v)) = (p : ℕ) • addLinear p v :=
-  frobenius_verschiebungInt _
-
-theorem tangent_verschiebungInt_addLinear (v : Fin d → R) :
-    tangent (verschiebungInt (addLinear p v)) = 0 :=
-  tangent_verschiebungInt _
 
 end Examples
 

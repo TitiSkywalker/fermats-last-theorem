@@ -39,11 +39,6 @@ section CubicHypothesis
 variable (F K : Type) [Field F] [NumberField F] [Field K] [NumberField K]
   [Algebra (𝓞 F) (𝓞 K)] [Algebra.IsIntegral (𝓞 F) (𝓞 K)]
 
-def CubicResidueDegOutside (S : Finset (HeightOneSpectrum (𝓞 K))) : Prop :=
-  ∀ 𝔓 : HeightOneSpectrum (𝓞 K), 𝔓 ∉ S →
-    (𝔓.under (𝓞 F)).asIdeal.inertiaDeg' 𝔓.asIdeal = 1 ∨
-    (𝔓.under (𝓞 F)).asIdeal.inertiaDeg' 𝔓.asIdeal = 3
-
 def IsDegreeThreeOutside (S : Finset (HeightOneSpectrum (𝓞 K))) : Prop :=
   ∀ 𝔓 : HeightOneSpectrum (𝓞 K), 𝔓 ∉ S →
     (𝔓.under (𝓞 F)).asIdeal.inertiaDeg' 𝔓.asIdeal ≤ 3

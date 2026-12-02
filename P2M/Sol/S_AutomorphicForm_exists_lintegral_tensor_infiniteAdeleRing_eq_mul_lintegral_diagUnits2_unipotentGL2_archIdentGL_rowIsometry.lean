@@ -194,9 +194,6 @@ def eK : ↥(KcE K L) ≃ₜ* ↥(KcL L) :=
     continuous_toFun := ((AutomorphicForm.archIdentGLEquiv K L).continuous.comp continuous_subtype_val).subtype_mk _
     continuous_invFun := ((AutomorphicForm.archIdentGLEquiv K L).symm.continuous.comp continuous_subtype_val).subtype_mk _ }
 
-theorem eK_apply (k : ↥(KcE K L)) :
-    ((eK K L k : ↥(KcL L)) : (GL (Fin 2) (InfiniteAdeleRing L))) = AutomorphicForm.archIdentGLEquiv K L (k : (GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K))) := rfl
-
 scoped instance compactKcE : CompactSpace ↥(KcE K L) := (eK K L).toHomeomorph.symm.compactSpace
 
 end InstE

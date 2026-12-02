@@ -103,36 +103,6 @@ theorem ModularCurve.JHNeronObjectAtP.exists_schemeHomOver_pts_sum_zsmul_ptsSp_s
       rw [ofMul_zpow, map_zsmul]
     exact h1
 
-p2m_open_scoped "ModularCurve ModularCurve.JHNeronObjectAtP" in
-set_option maxHeartbeats 6400000 in
-
-theorem ModularCurve.JHNeronObjectAtP.exists_schemeHomOver_pts_add_sum_zsmul_ptsSp_symm_eq_add_sum
-    (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
-    (Λ : JHNeronObjectAtP.LevelData p M H hpM A) (O : JHNeronObjectAtP p M H hpM A hA Λ)
-    (S₀ : SchemeHomOver Λ.σA O.g) (z₀ : JH M H) (hS₀ : (O.pts z₀).1 = barPt A ≫ S₀.1)
-    {ι : Type*} (t : Finset ι) (zz : ι → JH M H) (n : ι → ℤ) (ss : ι → SchemeHomOver Λ.σA O.g)
-    (hss : ∀ k ∈ t, (O.pts (zz k)).1 = barPt A ≫ (ss k).1) :
-    ∃ S : SchemeHomOver Λ.σA O.g,
-      (O.pts (z₀ + ∑ k ∈ t, n k • zz k)).1 = barPt A ≫ S.1 ∧
-      O.ptsSp.symm (NeronModelInfra.schemeHomOverComp ⟨resPt A, rfl⟩ S) =
-        O.ptsSp.symm (NeronModelInfra.schemeHomOverComp ⟨resPt A, rfl⟩ S₀) +
-          ∑ k ∈ t, n k • O.ptsSp.symm (NeronModelInfra.schemeHomOverComp ⟨resPt A, rfl⟩ (ss k)) := by
-  classical
-  obtain ⟨S, h1, h2⟩ := ModularCurve.JHNeronObjectAtP.exists_schemeHomOver_pts_sum_zsmul_ptsSp_symm_eq_sum p M H hpM A hA Λ O
-    (Finset.insertNone t) (fun o => o.elim z₀ zz) (fun o => o.elim 1 n) (fun o => o.elim S₀ ss)
-    (by
-      intro o ho
-      rcases o with _ | k
-      · exact hS₀
-      · exact hss k (Finset.some_mem_insertNone.mp ho))
-  refine ⟨S, ?_, ?_⟩
-  · rw [Finset.sum_insertNone] at h1
-    simpa only [Option.elim, one_zsmul] using h1
-  · rw [Finset.sum_insertNone] at h2
-    simpa only [Option.elim, one_zsmul] using h2
-
 theorem pairsum_sum_zsmul_const {G : Type*} [AddCommGroup G] {ι : Type*} (s : Finset ι) (n : ι → ℤ) (x : G) :
     ∑ i ∈ s, n i • x = (∑ i ∈ s, n i) • x := by
   classical

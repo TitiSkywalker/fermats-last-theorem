@@ -59,11 +59,6 @@ lemma rotation_zero : rotation 0 = 1 := by
 lemma rotation_inv (θ : ℝ) : (rotation θ)⁻¹ = rotation (-θ) := by
   rw [inv_eq_iff_mul_eq_one, rotation_mul_rotation, add_neg_cancel, rotation_zero]
 
-lemma rotation_add_two_pi (θ : ℝ) : rotation (θ + 2 * Real.pi) = rotation θ := by
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  simp only [coe_rotation, Real.cos_add_two_pi, Real.sin_add_two_pi]
-
 lemma coe_conj (a₁ a₂ u θ : ℝ) (h : a₁ * a₂ ≠ 0) :
     ((rotation θ * upperTriangular a₁ a₂ u h * (rotation θ)⁻¹ : GL (Fin 2) ℝ) :
         Matrix (Fin 2) (Fin 2) ℝ) = Matrix.of (ent a₁ a₂ θ u) := by
@@ -350,23 +345,6 @@ lemma contDiff_kern [NormedAddCommGroup P] [NormedSpace ℝ P]
       (contDiff_fst.comp (contDiff_snd.comp contDiff_fst))
       (contDiff_neg.comp (contDiff_fst.comp contDiff_snd))
       (contDiff_neg.comp (contDiff_snd.comp contDiff_snd))
-  exact h1.mul h2
-
-lemma continuous_kern [TopologicalSpace P]
-    (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ) (hΦ : Continuous Φ) :
-    Continuous (↿(kern Φ) : (ℝ × ℝ × P) × (ℝ × ℝ) → ℂ) := by
-  have h1 : Continuous
-      (fun x : (ℝ × ℝ × P) × (ℝ × ℝ) => (((bump : ℝ → ℝ) (-x.2.1) : ℝ) : ℂ)) := by
-    refine Complex.continuous_ofReal.comp ?_
-    exact bump.continuous.comp (continuous_neg.comp (continuous_fst.comp continuous_snd))
-  have h2 : Continuous
-      (fun x : (ℝ × ℝ × P) × (ℝ × ℝ) => Φ (ent x.1.1 x.1.2.1 (-x.2.1) (-x.2.2), x.1.2.2)) := by
-    refine hΦ.comp ?_
-    refine Continuous.prodMk ?_ (continuous_snd.comp (continuous_snd.comp continuous_fst))
-    exact continuous_ent (continuous_fst.comp continuous_fst)
-      (continuous_fst.comp (continuous_snd.comp continuous_fst))
-      (continuous_neg.comp (continuous_fst.comp continuous_snd))
-      (continuous_neg.comp (continuous_snd.comp continuous_snd))
   exact h1.mul h2
 
 lemma contDiff_conv [NormedAddCommGroup P] [NormedSpace ℝ P]

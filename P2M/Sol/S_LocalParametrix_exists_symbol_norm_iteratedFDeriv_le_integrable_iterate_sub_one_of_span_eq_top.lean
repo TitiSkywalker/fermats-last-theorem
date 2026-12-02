@@ -22,17 +22,6 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 def IsHomog (k : ℤ) (f : V → E) : Prop :=
   ∀ ξ : V, ξ ≠ 0 → ∀ t : ℝ, 0 < t → f (t • ξ) = (t ^ k) • f ξ
 
-theorem IsHomog.add {k : ℤ} {f g : V → E} (hf : IsHomog k f) (hg : IsHomog k g) :
-    IsHomog k (fun ξ => f ξ + g ξ) := by
-  intro ξ hξ t ht
-  simp only [hf ξ hξ t ht, hg ξ hξ t ht, smul_add]
-
-theorem IsHomog.zero (k : ℤ) : IsHomog k (fun _ : V => (0 : E)) := by
-  intro ξ hξ t ht; simp
-
-theorem IsHomog.neg {k : ℤ} {f : V → E} (hf : IsHomog k f) : IsHomog k (fun ξ => -f ξ) := by
-  intro ξ hξ t ht; simp [hf ξ hξ t ht]
-
 theorem IsHomog.const_smul {k : ℤ} {f : V → ℂ} (hf : IsHomog k f) (c : ℂ) :
     IsHomog k (fun ξ => c * f ξ) := by
   intro ξ hξ t ht
@@ -54,9 +43,6 @@ theorem IsHomog.sum {ι : Type*} (s : Finset ι) {k : ℤ} {f : ι → V → E} 
   intro ξ hξ t ht
   rw [Finset.smul_sum]
   exact Finset.sum_congr rfl fun i hi => hf i hi ξ hξ t ht
-
-theorem isHomog_const (c : E) : IsHomog 0 (fun _ : V => c) := by
-  intro ξ hξ t ht; simp
 
 theorem isHomog_inner (a : V) : IsHomog 1 (fun ξ : V => ((⟪ξ, a⟫_ℝ : ℝ) : ℂ)) := by
   intro ξ hξ t ht
@@ -463,23 +449,6 @@ theorem inH_symP_iterate {d : ℤ} {g : V → ℂ} (hg : InH d g) (m : ℕ) :
       rw [Function.iterate_succ']
       exact this
 
-theorem contDiffOn_symP {g : V → ℂ} (hg : ContDiffOn ℝ (⊤ : ℕ∞) g {0}ᶜ) :
-    ContDiffOn ℝ (⊤ : ℕ∞) (symP B v g) {0}ᶜ := by
-  have hB : ∀ i, ContDiff ℝ (⊤ : ℕ∞) (fun η : V => ContinuousLinearMap.adjoint (B i) η) := fun i =>
-    (ContinuousLinearMap.adjoint (B i)).contDiff
-  unfold symP
-  refine ContDiffOn.sum fun i _ => ?_
-  refine ((ContDiffOn.add ?_ ?_).sub ?_)
-  ·
-    have h : ContDiffOn ℝ (⊤ : ℕ∞) (fun η => fderiv ℝ (fderiv ℝ g) η (ContinuousLinearMap.adjoint (B i) η)
-        (ContinuousLinearMap.adjoint (B i) η)) {0}ᶜ :=
-      ((contDiffOn_fderiv (contDiffOn_fderiv hg)).clm_apply (hB i).contDiffOn).clm_apply (hB i).contDiffOn
-    refine h.congr fun η _ => ?_
-    exact iteratedFDeriv_two_apply _ _ _
-  · exact (contDiffOn_const.mul (contDiffOn_innerC (v i))).mul
-      ((contDiffOn_fderiv hg).clm_apply (hB i).contDiffOn)
-  · exact (contDiffOn_const.mul ((contDiffOn_innerC (v i)).pow 2)).mul hg
-
 end Operator
 
 section Additivity
@@ -678,15 +647,6 @@ theorem contDiff_symP {g : V → ℂ} (hg : ContDiff ℝ (⊤ : ℕ∞) g) : Con
     exact iteratedFDeriv_two_apply _ _ _
   · exact (contDiff_const.mul (hin i)).mul (h1.clm_apply (hB i))
   · exact (contDiff_const.mul ((hin i).pow 2)).mul hg
-
-theorem symP_zero_fun : symP B v (fun _ : V => (0 : ℂ)) = fun _ => 0 := by
-  funext η
-  simp [symP]
-
-theorem symP_iterate_zero_fun (k : ℕ) : (symP B v)^[k] (fun _ : V => (0 : ℂ)) = fun _ => 0 := by
-  induction k with
-  | zero => rfl
-  | succ k ih => rw [Function.iterate_succ_apply', ih, symP_zero_fun]
 
 theorem contDiff_symP_iterate {g : V → ℂ} (hg : ContDiff ℝ (⊤ : ℕ∞) g) (k : ℕ) :
     ContDiff ℝ (⊤ : ℕ∞) ((symP B v)^[k] g) := by

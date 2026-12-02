@@ -126,25 +126,6 @@ theorem chartInf_baseChange :
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs3, Set.image_univ, hgq,
       Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs2, Set.image_univ, hrange]
 
-theorem isOpenImmersion_and_range_of_comp_eq
-    (c' : Spec (CommRingCat.of (κ ⊗[R p] ↥(chartAlgInf p Γ hj))) ⟶ fibre (Γ := Γ) (hj := hj) (algebraMap (R p) κ))
-    (hc'fst : c' ≫ pullback.fst _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
-        (R := R p) (A := κ) (B := ↥(chartAlgInf p Γ hj))).toRingHom) ≫ ιInf p Γ hj)
-    (hc'snd : c' ≫ pullback.snd _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
-        (R := R p) (A := κ) (B := ↥(chartAlgInf p Γ hj))))) :
-    IsOpenImmersion c' ∧
-      Set.range c'.base = ((pullback.fst (toBase p Γ hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) κ)))) ⁻¹ᵁ
-        ((ιInf p Γ hj) ''ᵁ ⊤) : Set ↥(fibre (Γ := Γ) (hj := hj) (algebraMap (R p) κ))) := by
-  obtain ⟨g, hg, hgfst, hgsnd, hrange⟩ := chartInf_baseChange p Γ hj κ
-  have heq : c' = g := by
-    apply pullback.hom_ext
-    · rw [hc'fst, hgfst]
-    · rw [hc'snd, hgsnd]
-  subst heq
-  exact ⟨hg, hrange⟩
-
 end Chart
 
 section Bundle

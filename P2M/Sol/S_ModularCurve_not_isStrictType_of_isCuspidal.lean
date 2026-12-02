@@ -141,17 +141,6 @@ theorem not_isStrictType_of_isCuspidal' (P : PlaceSpecialization A q 1 data hKr 
 
 end PlaceSpecialization
 
-theorem not_isStrictType_of_isCuspidal''
-    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type*} [Field k] [CharP k q] {red : A →+* k}
-    {data : ModularPolynomialData q} {hKr : KroneckerCongruence q data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 q}
-    {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 q}
-    (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) (hW : P.IsCuspidal W) :
-    ¬ P.IsStrictTypeOne W ∧ ¬ P.IsStrictTypeTwo W :=
-  PlaceSpecialization.not_isStrictType_of_isCuspidal' P W hW
-
 end ModularCurve
 
 theorem solution

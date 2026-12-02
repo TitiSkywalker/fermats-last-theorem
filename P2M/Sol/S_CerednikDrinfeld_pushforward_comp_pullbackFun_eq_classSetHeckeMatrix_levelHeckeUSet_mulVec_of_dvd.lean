@@ -113,27 +113,6 @@ theorem mem_stabilizer_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : Quaternion
   ⟨fun hu => ⟨coe_mem_box_of_mem_stabilizer hΛ hu, coe_inv_mem_box_of_mem_stabilizer hΛ hu⟩,
    fun h => mem_stabilizer_of_coe_mem_of_coe_inv_mem hΛ h.1 h.2⟩
 
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    u * h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ hub h1
-  · rw [mul_inv_rev, Units.val_mul, ← smul_mul_assoc]
-    exact box_mul_mem hΛ h2 huib
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (((u * h)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (u : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, mul_assoc, Units.inv_mul, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem hub
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * ((ℓ : ℚ)⁻¹ • ((u * h : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-      rw [mul_smul_comm, Units.val_mul, ← mul_assoc, Units.inv_mul, one_mul]
-    rw [this]; exact box_mul_mem hΛ huib hmem
-
 end HeckeLocal
 
 namespace GOODEQ
@@ -279,17 +258,6 @@ theorem mem_stab_tower_iff' {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionA
     mem_box_tower_iff hR n m n' hnn' hmn', mem_box_tower_iff hR n m n' hnn' hmn']
   simp only [Units.val_mul, mul_inv_rev, inv_inv, Units.val_inv_eq_inv_val, mul_assoc]
   tauto
-
-theorem stab_tower_le' {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (n m n' : (ℍ𝔸)ˣ)
-    (hnn' : n⁻¹ * n' ∈ Submodule.finiteIdeleStabilizer R) (hmn' : m * n' = n' * m) :
-    Submodule.finiteIdeleStabilizer (meetOrder (meetOrder R m) n') ≤ Submodule.finiteIdeleStabilizer (meetOrder R n) :=
-  fun u hu => ((mem_stab_tower_iff' hR n m n' hnn' hmn' u).mp hu).1
-
-theorem conj_stab_tower_le' {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (n m n' : (ℍ𝔸)ˣ)
-    (hnn' : n⁻¹ * n' ∈ Submodule.finiteIdeleStabilizer R) (hmn' : m * n' = n' * m) (w : (ℍ𝔸)ˣ)
-    (hw : w ∈ Submodule.finiteIdeleStabilizer (meetOrder (meetOrder R m) n')) :
-    m⁻¹ * w * m ∈ Submodule.finiteIdeleStabilizer (meetOrder R n) :=
-  ((mem_stab_tower_iff' hR n m n' hnn' hmn' w).mp hw).2
 
 end Tower
 
@@ -491,49 +459,6 @@ section OrbitFibre
 open MulAction
 
 variable {Γ X Y : Type*} [Group Γ] [MulAction Γ X] [Fintype X] [DecidableEq Y]
-
-theorem card_fibre_eq_sum_orbits [Fintype (orbitRel.Quotient Γ X)] [DecidableEq (orbitRel.Quotient Γ X)]
-    (β : X → Y) (hβ : ∀ (γ : Γ) (x : X), β (γ • x) = β x) (y : Y) :
-    (univ.filter (fun x : X => β x = y)).card =
-      ∑ O ∈ univ.filter (fun O : orbitRel.Quotient Γ X => β O.out = y),
-        (univ.filter (fun x : X => Quotient.mk (orbitRel Γ X) x = O)).card := by
-  classical
-
-  have hconst : ∀ x : X, β (Quotient.mk (orbitRel Γ X) x).out = β x := by
-    intro x
-    have h : (orbitRel Γ X) (Quotient.mk (orbitRel Γ X) x).out x := Quotient.mk_out x
-    obtain ⟨γ, hγ⟩ := h
-    rw [← hγ]
-    exact hβ γ x
-  rw [card_eq_sum_ones, ← sum_fiberwise_of_maps_to (g := Quotient.mk (orbitRel Γ X))
-    (t := univ.filter (fun O : orbitRel.Quotient Γ X => β O.out = y))
-    (fun x hx => by rw [mem_filter] at hx ⊢; exact ⟨mem_univ _, by rw [hconst]; exact hx.2⟩)]
-  refine sum_congr rfl fun O hO => ?_
-  rw [card_eq_sum_ones, filter_filter]
-  refine sum_congr (filter_congr fun x _ => ?_) fun _ _ => rfl
-  constructor
-  · exact fun h => h.2
-  · intro h
-    refine ⟨?_, h⟩
-    rw [← hconst x, h]
-    exact (mem_filter.mp hO).2
-
-omit [Fintype X] in
-
-theorem card_orbit_eq_index [Fintype Γ] (x : X) [Fintype (orbit Γ x)] :
-    Fintype.card (orbit Γ x) = (stabilizer Γ x).index := by
-  rw [← Nat.card_eq_fintype_card, Subgroup.index_eq_card, Nat.card_congr (orbitEquivQuotientStabilizer Γ x)]
-
-theorem card_filter_mk_eq_index [Fintype Γ] [DecidableEq (orbitRel.Quotient Γ X)] (x : X) :
-    (univ.filter (fun z : X => Quotient.mk (orbitRel Γ X) z = Quotient.mk (orbitRel Γ X) x)).card =
-      (stabilizer Γ x).index := by
-  classical
-  rw [← card_orbit_eq_index x]
-  refine (Fintype.card_of_subtype _ fun z => ?_).symm
-  rw [mem_filter, mem_orbit_iff]
-  simp only [mem_univ, true_and]
-  rw [Quotient.eq]
-  exact orbitRel_apply.trans mem_orbit_iff
 
 end OrbitFibre
 

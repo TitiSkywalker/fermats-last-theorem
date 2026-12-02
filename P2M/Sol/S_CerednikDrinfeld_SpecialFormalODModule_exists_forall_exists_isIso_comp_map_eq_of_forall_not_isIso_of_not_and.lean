@@ -24,13 +24,6 @@ section homs
 
 variable {A : Type u} [CommRing A] {A' : Type u} [CommRing A']
 
-theorem cc_map {φ : Series A} (hφ : ∀ i, constantCoeff (φ i) = 0) (f : A →+* A') (i : Fin 2) :
-    constantCoeff ((φ.map f) i) = 0 := by
-  show constantCoeff (MvPowerSeries.map f (φ i)) = 0
-  rw [MvPowerSeries.constantCoeff_map, hφ i, map_zero]
-
-theorem cc_id (i : Fin 2) : constantCoeff (Series.id A i) = 0 := constantCoeff_X _
-
 variable {X Y Z : FormalODModule q A}
 
 theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
@@ -43,10 +36,6 @@ theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
     (f.map r).toSeries = f.toSeries.map r := rfl
 
 @[scoped simp] theorem id_toSeries : (FormalODModule.Hom.id X).toSeries = Series.id A := rfl
-
-theorem id_isIso (X : FormalODModule q A) : (FormalODModule.Hom.id X).IsIso :=
-  ⟨FormalODModule.Hom.id X, FormalODModule.Hom.ext (Series.comp_id _),
-    FormalODModule.Hom.ext (Series.comp_id _)⟩
 
 def castHom {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A} (w : X.Hom Y) :
     X'.Hom Y :=
@@ -76,14 +65,6 @@ theorem castHomT_isIso {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODMod
   rw [this]
   exact hw
 
-theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
-    (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
-    (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
-  calc g₁ = g₁.comp (Series.id A) := (Series.comp_id _).symm
-    _ = g₁.comp (s.comp g₂) := by rw [h₂]
-    _ = (g₁.comp s).comp g₂ := (Series.comp_assoc _ _ _ hs hg₂).symm
-    _ = g₂ := by rw [h₁, Series.id_comp _ hg₂]
-
 theorem isIso_comp {g : Y.Hom Z} {f : X.Hom Y} (hg : g.IsIso) (hf : f.IsIso) : (g.comp f).IsIso := by
   obtain ⟨g', hg'₁, hg'₂⟩ := hg
   obtain ⟨f', hf'₁, hf'₂⟩ := hf
@@ -111,14 +92,6 @@ theorem isIso_map (r : A →+* A') {f : X.Hom Y} (hf : f.IsIso) : (f.map r).IsIs
   · show (f.toSeries.map r).comp (f'.toSeries.map r) = Series.id A'
     rw [← Series.map_comp r _ _ (hom_cc f'), e4, Series.map_id]
 
-theorem exists_inv {f : X.Hom Y} (hf : f.IsIso) :
-    ∃ g : Y.Hom X, g.toSeries.comp f.toSeries = Series.id A ∧ f.toSeries.comp g.toSeries = Series.id A := by
-  obtain ⟨g, hg₁, hg₂⟩ := hf
-  have e1 := congrArg FormalODModule.Hom.toSeries hg₁
-  have e2 := congrArg FormalODModule.Hom.toSeries hg₂
-  simp only [comp_toSeries, id_toSeries] at e1 e2
-  exact ⟨g, e1, e2⟩
-
 end homs
 
 section dual
@@ -132,8 +105,6 @@ theorem fst_comp_collapse :
 theorem snd_collapse (t : DualNumber k) :
     TrivSqZeroExt.snd (((algebraMap k (DualNumber k)).comp (TrivSqZeroExt.fstHom k k k).toRingHom) t) = 0 * TrivSqZeroExt.snd t := by
   rw [zero_mul]; rfl
-
-theorem fst_comp_inl : (TrivSqZeroExt.fstHom k k k).toRingHom.comp (algebraMap k (DualNumber k)) = RingHom.id k := RingHom.ext fun _ => rfl
 
 end dual
 

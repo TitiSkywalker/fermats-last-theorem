@@ -33,10 +33,6 @@ variable {G : Type*} [AddCommGroup G]
 theorem torsion_nsmul {n : ℕ} {S : G} (h : (n : ℤ) • S = 0) (m : ℕ) : (n : ℤ) • (m • S) = 0 := by
   rw [← natCast_zsmul, smul_smul, mul_comm, ← smul_smul, h, smul_zero]
 
-theorem torsion_add {n : ℕ} {S T : G} (hS : (n : ℤ) • S = 0) (hT : (n : ℤ) • T = 0) :
-    (n : ℤ) • (S + T) = 0 := by
-  rw [smul_add, hS, hT, add_zero]
-
 theorem zsmul_eq_val_nsmul {ℓ : ℕ} [NeZero ℓ] {P : G} (hP : (ℓ : ℤ) • P = 0) {z : ℤ} {a : ZMod ℓ}
     (hz : (z : ZMod ℓ) = a) : z • P = a.val • P := by
   have h1 : (z : ZMod ℓ) = ((a.val : ℤ) : ZMod ℓ) := by
@@ -66,45 +62,12 @@ theorem pair_zero_left (T : (W⁄K).Point) (hT : (n : ℤ) • T = 0) : weilPair
   rw [add_zero] at h
   exact left_eq_mul.mp h
 
-theorem pair_zero_right (S : (W⁄K).Point) (hS : (n : ℤ) • S = 0) : weilPairing0 W K n S 0 = 1 := by
-  have h := weilPairing0_add_right W hn S 0 0 hS (smul_zero _) (smul_zero _)
-  rw [add_zero] at h
-  exact left_eq_mul.mp h
-
 theorem pair_nsmul_left (m : ℕ) (S T : (W⁄K).Point) (hS : (n : ℤ) • S = 0) (hT : (n : ℤ) • T = 0) :
     weilPairing0 W K n (m • S) T = weilPairing0 W K n S T ^ m := by
   induction m with
   | zero => rw [zero_nsmul, pow_zero, pair_zero_left W hn T hT]
   | succ m ih =>
     rw [succ_nsmul, weilPairing0_add_left W hn _ _ _ (torsion_nsmul hS m) hS hT, ih, pow_succ]
-
-theorem pair_nsmul_right (m : ℕ) (S T : (W⁄K).Point) (hS : (n : ℤ) • S = 0) (hT : (n : ℤ) • T = 0) :
-    weilPairing0 W K n S (m • T) = weilPairing0 W K n S T ^ m := by
-  induction m with
-  | zero => rw [zero_nsmul, pow_zero, pair_zero_right W hn S hS]
-  | succ m ih =>
-    rw [succ_nsmul, weilPairing0_add_right W hn _ _ _ hS (torsion_nsmul hT m) hT, ih, pow_succ]
-
-theorem pair_swap (S T : (W⁄K).Point) (hS : (n : ℤ) • S = 0) (hT : (n : ℤ) • T = 0) :
-    weilPairing0 W K n T S = (weilPairing0 W K n S T)⁻¹ := by
-  have h := weilPairing0_self W hn (S + T) (torsion_add hS hT)
-  rw [weilPairing0_add_left W hn S T (S + T) hS hT (torsion_add hS hT),
-    weilPairing0_add_right W hn S S T hS hS hT, weilPairing0_add_right W hn T S T hT hS hT,
-    weilPairing0_self W hn S hS, weilPairing0_self W hn T hT, one_mul, mul_one] at h
-  exact eq_inv_of_mul_eq_one_right h
-
-theorem pair_lincomb (a b c d : ℕ) (P Q : (W⁄K).Point) (hP : (n : ℤ) • P = 0) (hQ : (n : ℤ) • Q = 0) :
-    weilPairing0 W K n (a • P + b • Q) (c • P + d • Q) =
-      weilPairing0 W K n P Q ^ (a * d) * (weilPairing0 W K n P Q ^ (b * c))⁻¹ := by
-  have hQ' : (n : ℤ) • (c • P + d • Q) = 0 := torsion_add (torsion_nsmul hP c) (torsion_nsmul hQ d)
-  rw [weilPairing0_add_left W hn _ _ _ (torsion_nsmul hP a) (torsion_nsmul hQ b) hQ',
-    pair_nsmul_left W hn a P _ hP hQ', pair_nsmul_left W hn b Q _ hQ hQ',
-    weilPairing0_add_right W hn P _ _ hP (torsion_nsmul hP c) (torsion_nsmul hQ d),
-    weilPairing0_add_right W hn Q _ _ hQ (torsion_nsmul hP c) (torsion_nsmul hQ d),
-    pair_nsmul_right W hn c P P hP hP, pair_nsmul_right W hn d P Q hP hQ,
-    pair_nsmul_right W hn c Q P hQ hP, pair_nsmul_right W hn d Q Q hQ hQ,
-    weilPairing0_self W hn P hP, weilPairing0_self W hn Q hQ, one_pow, one_mul, one_pow, mul_one,
-    pair_swap W hn P Q hP hQ, ← pow_mul, ← pow_mul, inv_pow, mul_comm d a, mul_comm c b]
 
 theorem pair_pow_eq_one (P Q : (W⁄K).Point) (hP : (n : ℤ) • P = 0) (hQ : (n : ℤ) • Q = 0) :
     weilPairing0 W K n P Q ^ n = 1 := by

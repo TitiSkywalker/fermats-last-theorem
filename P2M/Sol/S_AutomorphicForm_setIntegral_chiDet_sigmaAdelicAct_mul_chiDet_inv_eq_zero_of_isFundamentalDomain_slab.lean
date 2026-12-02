@@ -61,10 +61,6 @@ def uAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) 
     (AdeleRing (𝓞 L) L)ˣ →* (AdeleRing (𝓞 L) L)ˣ :=
   Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* AdeleRing (𝓞 L) L)
 
-theorem uAct_apply (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 L) L)ˣ) :
-    uAct D σ z = Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom :
-      AdeleRing (𝓞 L) L →* AdeleRing (𝓞 L) L) z := rfl
-
 theorem coe_uAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 L) L)ˣ) :
     ((uAct D σ z : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = (D.act σ : RingAut (AdeleRing (𝓞 L) L)) z := rfl
 

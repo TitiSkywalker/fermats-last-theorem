@@ -54,35 +54,6 @@ theorem map_mem_span_triple_of_linearPart {S F : Type} [CommRing S] [FunLike F S
     · exact hx 1
   exact this (Ideal.mem_map_of_mem θ hs)
 
-theorem map_mem_adjoin_div_of_forall_mem
-    {A K F : Type} [CommRing A] [Field K] [Algebra A K] [FunLike F K K] [RingHomClass F K K]
-    (C : Subalgebra A K) (J : Ideal ↥C) (t : A)
-    (B : Subalgebra A K)
-    (hB : B = (Algebra.adjoin ↥C
-        {x : K | ∃ i ∈ J, x * algebraMap A K t = ((i : ↥C) : K)}).restrictScalars A)
-    (σ : F)
-    (hσt : σ (algebraMap A K t) = algebraMap A K t)
-    (hσC : ∀ a : K, a ∈ C → σ a ∈ C)
-    (hσJ : ∀ (i : ↥C) (hi : σ (i : K) ∈ C), i ∈ J → (⟨σ (i : K), hi⟩ : ↥C) ∈ J) :
-    ∀ f : K, f ∈ B → σ f ∈ B := by
-  intro f hf
-  subst hB
-  rw [Subalgebra.mem_restrictScalars] at hf ⊢
-  induction hf using Algebra.adjoin_induction with
-  | mem x hx =>
-      obtain ⟨i, hiJ, hx⟩ := hx
-      refine Algebra.subset_adjoin ?_
-      refine ⟨⟨σ (i : K), hσC _ i.2⟩, hσJ i _ hiJ, ?_⟩
-      simp only
-      rw [← hσt, ← map_mul, hx]
-  | algebraMap c =>
-      have hc : σ ((c : ↥C) : K) ∈ C := hσC _ c.2
-      have : σ (algebraMap (↥C) K c) = algebraMap (↥C) K ⟨σ (c : K), hc⟩ := rfl
-      rw [this]
-      exact Subalgebra.algebraMap_mem _ _
-  | add x y _ _ hx hy => rw [map_add]; exact Subalgebra.add_mem _ hx hy
-  | mul x y _ _ hx hy => rw [map_mul]; exact Subalgebra.mul_mem _ hx hy
-
 end BlowupEq
 
 namespace BlowupEqK5

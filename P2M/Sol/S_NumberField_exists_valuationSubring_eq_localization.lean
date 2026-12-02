@@ -19,9 +19,6 @@ variable (Qt : Ideal (𝓞 ℚ̄)) [Qt.IsMaximal]
 
 def carrier : Set ℚ̄ := {x | ∃ s : 𝓞 ℚ̄, s ∉ Qt ∧ ∃ a : 𝓞 ℚ̄, (s : ℚ̄) * x = a}
 
-omit [Qt.IsMaximal] in
-theorem mem_carrier {x : ℚ̄} : x ∈ carrier Qt ↔ ∃ s : 𝓞 ℚ̄, s ∉ Qt ∧ ∃ a : 𝓞 ℚ̄, (s : ℚ̄) * x = a := Iff.rfl
-
 theorem one_notMem : (1 : 𝓞 ℚ̄) ∉ Qt := fun h => Ideal.IsPrime.ne_top' ((Ideal.eq_top_iff_one Qt).mpr h)
 
 noncomputable def subring : Subring ℚ̄ where

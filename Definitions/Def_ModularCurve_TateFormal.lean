@@ -61,10 +61,6 @@ theorem constantCoeff_eisenstein6 : PowerSeries.constantCoeff eisenstein6 = 1 :=
   rw [← PowerSeries.coeff_zero_eq_constantCoeff]
   simp [eisenstein6]
 
-theorem coeff_one_tateA4 : PowerSeries.coeff 1 tateA4 = -5 := by
-  rw [coeff_tateA4, Nat.divisors_one, Finset.sum_singleton]
-  norm_num
-
 theorem coeff_one_tateA6 : PowerSeries.coeff 1 tateA6 = -1 := by
   have h : tateB 1 = 1 := by norm_num [tateB]
   rw [coeff_tateA6, Nat.divisors_one, Finset.sum_singleton, h]

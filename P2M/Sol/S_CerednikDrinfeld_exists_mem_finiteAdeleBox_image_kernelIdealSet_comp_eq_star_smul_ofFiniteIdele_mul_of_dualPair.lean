@@ -51,25 +51,6 @@ abbrev Pt (k : Type*) [Field k] [Algebra F k] (W : WeierstrassCurve F) :=
 variable [DecidableEq k]
 variable {W₁ W₂ : WeierstrassCurve F}
 
-theorem sub_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α β : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂)
-    (hβ : β ∈ rationalHomSet k W₁ W₂) : α - β ∈ rationalHomSet k W₁ W₂ := by
-  rw [sub_eq_add_neg]
-  exact add_mem_rationalHomSet k W₁ W₂ hα (neg_mem_rationalHomSet k W₁ W₂ hβ)
-
-theorem zsmul_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (c : ℤ) :
-    c • α ∈ rationalHomSet k W₁ W₂ := by
-  induction c using Int.induction_on with
-  | zero => rw [zero_zsmul]; exact zero_mem_rationalHomSet k W₁ W₂
-  | succ n ih => rw [add_zsmul, one_zsmul]; exact add_mem_rationalHomSet k W₁ W₂ ih hα
-  | pred n ih => rw [sub_zsmul, one_zsmul]; exact sub_mem_rationalHomSet ih hα
-
-theorem nsmul_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (c : ℕ) :
-    c • α ∈ rationalHomSet k W₁ W₂ := by
-  rw [← natCast_zsmul]; exact zsmul_mem_rationalHomSet hα c
-
 end Points
 
 section Quaternion
@@ -106,55 +87,9 @@ section Adelic
 
 variable {a b : ℚ}
 
-theorem mul_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    {x y : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ}
-    (hx : x ∈ Submodule.finiteAdeleBox Λ) (hy : y ∈ Submodule.finiteAdeleBox Λ) :
-    x * y ∈ Submodule.finiteAdeleBox Λ := by
-  induction hy using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hy
-    induction hx using AddSubgroup.closure_induction with
-    | mem x hx =>
-      obtain ⟨z', hz', c', hc', rfl⟩ := hx
-      refine AddSubgroup.subset_closure ⟨z' * z, hΛ.mul_mem hz' hz, c' * c, fun v => ?_, ?_⟩
-      · exact mul_mem (hc' v) (hc v)
-      · rw [Algebra.TensorProduct.tmul_mul_tmul]
-    | zero => rw [zero_mul]; exact zero_mem _
-    | add u w _ _ hu hw => rw [add_mul]; exact add_mem hu hw
-    | neg u _ hu =>
-      convert neg_mem hu using 1
-      exact neg_mul u _
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add u w _ _ hu hw => rw [mul_add]; exact add_mem hu hw
-  | neg u _ hu =>
-    convert neg_mem hu using 1
-    exact mul_neg x u
-
 theorem tmul_one_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) :
     z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ Submodule.finiteAdeleBox Λ :=
   AddSubgroup.subset_closure ⟨z, hz, 1, fun v => one_mem _, rfl⟩
-
-theorem mul_mem_ofFiniteIdele {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    (g : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) {z μ : ℍ[ℚ, a, b]}
-    (hz : z ∈ Submodule.ofFiniteIdele Λ g) (hμ : μ ∈ Λ) : z * μ ∈ Submodule.ofFiniteIdele Λ g := by
-  rw [Submodule.mem_ofFiniteIdele_iff, AddSubgroup.mem_map] at hz ⊢
-  obtain ⟨w, hw, hwz⟩ := hz
-  refine ⟨w * μ ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ), mul_mem_finiteAdeleBox hΛ hw (tmul_one_mem_finiteAdeleBox hμ), ?_⟩
-  rw [AddMonoidHom.coe_mulLeft] at hwz ⊢
-  rw [← mul_assoc, hwz, Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-
-theorem ofFiniteIdele_mul_le_of_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    (x g : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
-    (hg : ((g : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) ∈
-      Submodule.finiteAdeleBox Λ) :
-    Submodule.ofFiniteIdele Λ (x * g) ≤ Submodule.ofFiniteIdele Λ x := by
-  intro z hz
-  rw [Submodule.mem_ofFiniteIdele_iff, AddSubgroup.mem_map] at hz ⊢
-  obtain ⟨w, hw, hwz⟩ := hz
-  refine ⟨(g : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) * w, mul_mem_finiteAdeleBox hΛ hg hw, ?_⟩
-  rw [AddMonoidHom.coe_mulLeft] at hwz ⊢
-  rw [← mul_assoc]
-  exact hwz
 
 end Adelic
 
@@ -172,11 +107,6 @@ def homGrp (W X₀ : WeierstrassCurve κ) [W.IsElliptic] [X₀.IsElliptic] : Add
   neg_mem' ha := neg_mem_rationalHomSet κ W X₀ ha
 
 variable {X₀ W : WeierstrassCurve κ} [X₀.IsElliptic] [W.IsElliptic]
-
-theorem mem_homGrp {ρ : Pt κ W →+ Pt κ X₀} : ρ ∈ homGrp W X₀ ↔ ρ ∈ rationalHomSet κ W X₀ := Iff.rfl
-
-theorem closure_rationalHomSet : AddSubgroup.closure (rationalHomSet κ W X₀) = homGrp W X₀ :=
-  le_antisymm ((AddSubgroup.closure_le _).mpr fun _ h => h) fun _ h => AddSubgroup.subset_closure h
 
 structure IsLatticeFrame (Λ : Submodule ℤ ℍ[ℚ, a, b])
     (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]) (χ : Pt κ X₀ →+ Pt κ W) (d : (ℍ[ℚ, a, b])ˣ)
@@ -219,21 +149,6 @@ theorem theta_compEnd_eq (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a,
 
 variable {Λ : Submodule ℤ ℍ[ℚ, a, b]} {θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]} {χ : Pt κ X₀ →+ Pt κ W}
   {d : (ℍ[ℚ, a, b])ˣ} {J₀ : Submodule ℤ ℍ[ℚ, a, b]}
-
-theorem IsLatticeFrame.compEnd_injective (hF : IsLatticeFrame Λ θ χ d J₀) : Function.Injective (compEnd hF.mem) := by
-  intro ρ ρ' h
-  have h2 := congrArg (fun e : ↥(rationalEndSubring κ X₀) => (e : AddMonoid.End (Pt κ X₀))) h
-  simp only [coe_compEnd] at h2
-  apply Subtype.ext
-  ext Q
-  obtain ⟨P, rfl⟩ := WeierstrassCurve.surjective_of_mem_rationalHomSet κ hF.mem hF.ne_zero Q
-  exact DFunLike.congr_fun h2 P
-
-theorem IsLatticeFrame.tr_injective (hF : IsLatticeFrame Λ θ χ d J₀) : Function.Injective (tr θ hF.mem d) := by
-  intro ρ ρ' h
-  rw [tr_apply, tr_apply] at h
-  have h1 := star_injective ((Units.mul_right_inj _).mp h)
-  exact hF.compEnd_injective (hF.inj h1)
 
 theorem IsLatticeFrame.range_tr (hF : IsLatticeFrame Λ θ χ d J₀) :
     Set.range (tr θ hF.mem d) = (J₀ : Set ℍ[ℚ, a, b]) := by

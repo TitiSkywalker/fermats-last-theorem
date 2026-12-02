@@ -72,10 +72,6 @@ scoped instance moduleFinite_H1 : Module.Finite ℂ (CohCarrier.H1 M H ℂ) := b
     exact congrArg Multiplicative.ofAdd (congrFun h ⟨t, ht⟩)
   exact AddMonoidHom.toMultiplicative.injective hmul
 
-theorem mem_par_iff (φ : CohCarrier.H1 M H ℂ) :
-    φ ∈ ModularCurve.Period.parabolicHoms ℂ (CohCarrier.GammaH M H) ℂ ↔
-      φ ∈ ModularCurve.Period.parabolicHoms ℤ (CohCarrier.GammaH M H) ℂ := Iff.rfl
-
 theorem heckeTL_mem_par (ℓ : ℕ) [NeZero ℓ] {φ : CohCarrier.H1 M H ℂ}
     (hφ : φ ∈ ModularCurve.Period.parabolicHoms ℂ (CohCarrier.GammaH M H) ℂ) :
     CohCarrier.heckeTL M H ℂ ℓ φ ∈ ModularCurve.Period.parabolicHoms ℂ (CohCarrier.GammaH M H) ℂ :=

@@ -77,10 +77,6 @@ theorem smul_ψ (n : ZMod p) : (p : ℤ) • ψ p n = 0 := by
   rw [ψ_intCast, ← AddCircle.coe_zsmul, zsmul_eq_mul, AddCircle.coe_eq_zero_iff]
   exact ⟨k, by rw [zsmul_eq_mul, mul_one, Int.cast_natCast, mul_comm, div_mul_cancel₀ _ hp0]⟩
 
-theorem pow_smul_ψ (k : ℕ) (hk : k ≠ 0) (n : ZMod p) : (p ^ k : ℤ) • ψ p n = 0 := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
-  rw [pow_succ, mul_smul, smul_ψ, smul_zero]
-
 theorem restrict {A T : Type} [AddCommGroup A] [Module ℤ A] [Module (ZMod p) A] [AddCommMonoid T] [Module ℤ T] {ι : Type}
     (invQ : T →ₗ[ℤ] (ι → AddCircle (1 : ℚ))) (hinj : Function.Injective invQ)
     (hrange : ∀ f, f ∈ LinearMap.range invQ ↔ (∀ w, ∃ k : ℕ, (p ^ k : ℤ) • f w = 0) ∧ ∑ᶠ w, f w = 0)

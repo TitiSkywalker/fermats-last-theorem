@@ -41,11 +41,6 @@ theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : U �
   simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h'
   exact h'.symm
 
-theorem comp_app_apply {M N P : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ P) (U : X.Opens) (m : Γ(M, U)) :
-    (φ ≫ ψ).app U m = ψ.app U (φ.app U m) := rfl
-
-theorem zero_app_apply {M N : X.Modules} (U : X.Opens) (m : Γ(M, U)) : (0 : M ⟶ N).app U m = 0 := rfl
-
 section OpenImm
 
 variable {X' : Scheme.{u}} (p : X' ⟶ X) [IsOpenImmersion p] (M : X.Modules)
@@ -60,10 +55,7 @@ theorem pull_smul (V : X.Opens) (c : Γ(X, V)) (m : Γ(M, V)) :
   rw [pull, Scheme.Modules.Hom.app_smul]
   rfl
 
-theorem pull_add (V : X.Opens) (m m' : Γ(M, V)) : pull p M V (m + m') = pull p M V m + pull p M V m' := map_add _ _ _
 theorem pull_sub (V : X.Opens) (m m' : Γ(M, V)) : pull p M V (m - m') = pull p M V m - pull p M V m' := map_sub _ _ _
-theorem pull_zero (V : X.Opens) : pull p M V 0 = 0 := map_zero _
-
 theorem map_pull {U V : X.Opens} (h : U ≤ V) (m : Γ(M, V)) :
     ((Scheme.Modules.pullback p).obj M).presheaf.map (homOfLE ((Opens.map p.base).monotone h)).op (pull p M V m)
       = pull p M U (M.presheaf.map (homOfLE h).op m) := by
@@ -121,10 +113,6 @@ variable {n : ℕ} (P : Fin n → X.Opens)
 abbrev P2 (i j : Fin n) : X.Opens := P i ⊓ P j
 abbrev P3 (i j k : Fin n) : X.Opens := P i ⊓ P j ⊓ P k
 
-theorem P3_le_left (i j k : Fin n) : P3 P i j k ≤ P i := inf_le_left.trans inf_le_left
-theorem P3_le_mid (i j k : Fin n) : P3 P i j k ≤ P j := inf_le_left.trans inf_le_right
-theorem P3_le_right (i j k : Fin n) : P3 P i j k ≤ P k := inf_le_right
-
 end PFam
 
 section Transport
@@ -148,8 +136,6 @@ def cover : (U : Scheme.{u}).OrderedAffineCover where
     have hy : U.ι.base y ∈ U := y.2
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcov hy)
     exact Opens.mem_iSup.mpr ⟨⟨i⟩, hi⟩
-
-theorem cover_U (i : ULift.{u} (Fin n)) : (cover U P hPU haff hcov).U i = U.ι ⁻¹ᵁ P i.down := rfl
 
 abbrev F : OModulePresheaf (U : Scheme.{u}).toSpecΓ :=
   OModulePresheaf.ofModules (U : Scheme.{u}).toSpecΓ ((Scheme.Modules.pullback U.ι).obj N)
@@ -185,46 +171,6 @@ def u' : (F N U).cochain (cover U P hPU haff hcov) 1 := fun σ =>
 theorem F_res_apply {O O' : (U : Scheme.{u}).Opens} (h : O ≤ O') (x : (F N U).obj O') :
     (F N U).res h x = ((Scheme.Modules.pullback U.ι).obj N).presheaf.map (homOfLE h).op x :=
   OModulePresheaf.ofModules_res_apply _ _ h x
-
-set_option maxHeartbeats 6400000 in
-
-theorem res_u'_eq (τ : (cover U P hPU haff hcov).Idx 2) (j : Fin 3) (a b : Fin n)
-    (e0 : (((cover U P hPU haff hcov).face τ j).1 0).down = a) (e1 : (((cover U P hPU haff hcov).face τ j).1 1).down = b)
-    (h3 : (cover U P hPU haff hcov).inter τ ≤ U.ι ⁻¹ᵁ P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down)
-    (hab3 : P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down ≤ P2 P a b) :
-    (F N U).res ((cover U P hPU haff hcov).inter_le_inter_face τ j) (u' N U P hPU haff hcov u ((cover U P hPU haff hcov).face τ j))
-      = ((Scheme.Modules.pullback U.ι).obj N).presheaf.map (homOfLE h3).op
-          (pull U.ι N (P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down) (N.presheaf.map (homOfLE hab3).op (u a b))) := by
-  subst e0; subst e1
-  rw [F_res_apply, u', ← map_pull]
-  simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
-
-theorem face_val (τ : (cover U P hPU haff hcov).Idx 2) (j : Fin 3) (k : Fin 2) :
-    ((cover U P hPU haff hcov).face τ j).1 k = τ.1 (j.succAbove k) := rfl
-
-theorem d_u' (hcoc : ∀ i j k : Fin n,
-      N.presheaf.map (homOfLE (le_inf (P3_le_mid P i j k) (P3_le_right P i j k))).op (u j k)
-        - N.presheaf.map (homOfLE (le_inf (P3_le_left P i j k) (P3_le_right P i j k))).op (u i k)
-        + N.presheaf.map (homOfLE (le_inf (P3_le_left P i j k) (P3_le_mid P i j k))).op (u i j) = 0) :
-    (F N U).d (cover U P hPU haff hcov) 1 (u' N U P hPU haff hcov u) = 0 := by
-  funext τ
-  have h3 : (cover U P hPU haff hcov).inter τ ≤ U.ι ⁻¹ᵁ P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down := fun y hy =>
-    ⟨⟨(cover U P hPU haff hcov).inter_le τ 0 hy, (cover U P hPU haff hcov).inter_le τ 1 hy⟩, (cover U P hPU haff hcov).inter_le τ 2 hy⟩
-  rw [OModulePresheaf.d_apply, Fin.sum_univ_three]
-  rw [res_u'_eq N U P hPU haff hcov u τ 0 (τ.1 1).down (τ.1 2).down rfl rfl h3
-      (le_inf (P3_le_mid P _ _ _) (P3_le_right P _ _ _)),
-    res_u'_eq N U P hPU haff hcov u τ 1 (τ.1 0).down (τ.1 2).down rfl rfl h3
-      (le_inf (P3_le_left P _ _ _) (P3_le_right P _ _ _)),
-    res_u'_eq N U P hPU haff hcov u τ 2 (τ.1 0).down (τ.1 1).down rfl rfl h3
-      (le_inf (P3_le_left P _ _ _) (P3_le_mid P _ _ _))]
-  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, pow_one, one_smul, neg_one_smul, Pi.zero_apply]
-  rw [show ((-1 : ℤ) ^ 2) = 1 by norm_num, one_smul, ← sub_eq_add_neg]
-  have key2 := congrArg (pull U.ι N (P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down))
-    (hcoc (τ.1 0).down (τ.1 1).down (τ.1 2).down)
-  rw [pull_add, pull_sub, pull_zero] at key2
-  have key3 := congrArg (((Scheme.Modules.pullback U.ι).obj N).presheaf.map (homOfLE h3).op) key2
-  rw [map_add, map_sub, map_zero] at key3
-  exact key3
 
 def idx0 (i : Fin n) : (cover U P hPU haff hcov).Idx 0 :=
   ⟨fun _ => ⟨i⟩, fun a b h => absurd (Subsingleton.elim (α := Fin 1) a b) (ne_of_lt h)⟩
@@ -450,9 +396,6 @@ variable {R : Type u} [CommRing R] (c : X ⟶ Spec (.of R)) [IsSeparated c] (M :
 def rs {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : Γ(M, V) := M.presheaf.map (homOfLE h).op x
 
 omit [IsSeparated c] in
-theorem rs_def {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : rs M h x = M.presheaf.map (homOfLE h).op x := rfl
-
-omit [IsSeparated c] in
 theorem rs_rs {U V W : X.Opens} (h : V ≤ U) (h' : W ≤ V) (x : Γ(M, U)) : rs M h' (rs M h x) = rs M (h'.trans h) x := by
   simp only [rs, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
 
@@ -460,157 +403,6 @@ omit [IsSeparated c] in
 theorem rs_sub {U V : X.Opens} (h : V ≤ U) (x y : Γ(M, U)) : rs M h (x - y) = rs M h x - rs M h y := map_sub _ _ _
 omit [IsSeparated c] in
 theorem rs_add {U V : X.Opens} (h : V ≤ U) (x y : Γ(M, U)) : rs M h (x + y) = rs M h x + rs M h y := map_add _ _ _
-
-include c htriv in
-
-theorem chase (A B A' B' : X.Opens) (hAB : A ⊔ B = ⊤) (hA'B' : A' ⊔ B' = ⊤)
-    (affA : IsAffineOpen A) (affB : IsAffineOpen B) (affA' : IsAffineOpen A') (affB' : IsAffineOpen B')
-    (hsurj' : ∀ d : Γ(M, A' ⊓ B'), ∃ (e0 : Γ(M, A')) (e1 : Γ(M, B')),
-      d = rs M inf_le_right e1 - rs M inf_le_left e0)
-    (s : Γ(M, A ⊓ B)) :
-    ∃ (s0 : Γ(M, A)) (s1 : Γ(M, B)), s = rs M inf_le_right s1 - rs M inf_le_left s0 := by
-  have aff : ∀ {P Q : X.Opens}, IsAffineOpen P → IsAffineOpen Q → IsAffineOpen (P ⊓ Q) := fun {P Q} hP hQ => by
-    haveI : IsAffineHom (pullback.diagonal c) := inferInstance
-    exact isAffineHom_diagonal_iff.mp this ⊤ (isAffineOpen_top _) P (by simp) Q (by simp) hP hQ
-  have cov2 : ∀ (W : X.Opens), W ≤ (A ⊓ W) ⊔ (B ⊓ W) := fun W x hx => by
-    have : x ∈ (⊤ : X.Opens) := trivial
-    rw [← hAB] at this
-    rcases this with h | h
-    · exact Or.inl ⟨h, hx⟩
-    · exact Or.inr ⟨h, hx⟩
-  have cov2' : ∀ (W : X.Opens), W ≤ (W ⊓ A') ⊔ (W ⊓ B') := fun W x hx => by
-    have : x ∈ (⊤ : X.Opens) := trivial
-    rw [← hA'B'] at this
-    rcases this with h | h
-    · exact Or.inl ⟨hx, h⟩
-    · exact Or.inr ⟨hx, h⟩
-
-  let Q0 : X.Opens := (A ⊓ A') ⊓ (B ⊓ A')
-  let Q1 : X.Opens := (A ⊓ B') ⊓ (B ⊓ B')
-  let OA : X.Opens := (A ⊓ A') ⊓ (A ⊓ B')
-  let OB : X.Opens := (B ⊓ A') ⊓ (B ⊓ B')
-  have hQ0 : Q0 ≤ A ⊓ B := inf_le_inf inf_le_left inf_le_left
-  have hQ1 : Q1 ≤ A ⊓ B := inf_le_inf inf_le_left inf_le_left
-  have hOA : OA ≤ A' ⊓ B' := inf_le_inf inf_le_right inf_le_right
-  have hOB : OB ≤ A' ⊓ B' := inf_le_inf inf_le_right inf_le_right
-  have hcovQ : A ⊓ B ≤ Q0 ⊔ Q1 := fun x hx => by
-    rcases cov2' (A ⊓ B) hx with h | h
-    · exact Or.inl ⟨⟨h.1.1, h.2⟩, ⟨h.1.2, h.2⟩⟩
-    · exact Or.inr ⟨⟨h.1.1, h.2⟩, ⟨h.1.2, h.2⟩⟩
-  have hcovO : A' ⊓ B' ≤ OA ⊔ OB := fun x hx => by
-    rcases cov2 (A' ⊓ B') hx with h | h
-    · exact Or.inl ⟨⟨h.1, h.2.1⟩, ⟨h.1, h.2.2⟩⟩
-    · exact Or.inr ⟨⟨h.1, h.2.1⟩, ⟨h.1, h.2.2⟩⟩
-
-  let T : X.Opens := OA ⊓ OB
-  have hTQ0 : T ≤ Q0 := inf_le_inf inf_le_left inf_le_left
-  have hTQ1 : T ≤ Q1 := inf_le_inf inf_le_right inf_le_right
-
-  obtain ⟨a0, a1, ha⟩ := exists_sub_eq M A' affA' (A ⊓ A') (B ⊓ A') inf_le_right inf_le_right
-    (aff affA affA') (aff affB affA') (cov2 A') htriv (rs M hQ0 s)
-  obtain ⟨b0, b1, hb⟩ := exists_sub_eq M B' affB' (A ⊓ B') (B ⊓ B') inf_le_right inf_le_right
-    (aff affA affB') (aff affB affB') (cov2 B') htriv (rs M hQ1 s)
-  change rs M hQ0 s = rs M (inf_le_right : Q0 ≤ B ⊓ A') a1 - rs M (inf_le_left : Q0 ≤ A ⊓ A') a0 at ha
-  change rs M hQ1 s = rs M (inf_le_right : Q1 ≤ B ⊓ B') b1 - rs M (inf_le_left : Q1 ≤ A ⊓ B') b0 at hb
-
-  have haT := congrArg (rs M hTQ0) ha
-  have hbT := congrArg (rs M hTQ1) hb
-  simp only [rs_sub, rs_rs] at haT hbT
-
-  let δ0 : Γ(M, OA) := rs M inf_le_left a0 - rs M inf_le_right b0
-  let δ1 : Γ(M, OB) := rs M inf_le_left a1 - rs M inf_le_right b1
-  have hδ : rs M (inf_le_left : T ≤ OA) δ0 = rs M (inf_le_right : T ≤ OB) δ1 := by
-    simp only [δ0, δ1, rs_sub, rs_rs]
-    have eA0 : rs M ((inf_le_left : T ≤ OA).trans inf_le_left) a0
-        = rs M ((inf_le_right : T ≤ OB).trans inf_le_left) a1 - rs M (hTQ0.trans hQ0) s := by
-      rw [haT]; abel
-    have eB0 : rs M ((inf_le_left : T ≤ OA).trans inf_le_right) b0
-        = rs M ((inf_le_right : T ≤ OB).trans inf_le_right) b1 - rs M (hTQ1.trans hQ1) s := by
-      rw [hbT]; abel
-    rw [eA0, eB0]
-    have : rs M (hTQ0.trans hQ0) s = rs M (hTQ1.trans hQ1) s := rfl
-    rw [this]; abel
-  obtain ⟨d, hd0, hd1⟩ := glue2 M hOA hOB hcovO δ0 δ1 hδ
-  change rs M hOA d = δ0 at hd0
-  change rs M hOB d = δ1 at hd1
-
-  obtain ⟨e0, e1, he⟩ := hsurj' d
-
-  let p0 : Γ(M, A ⊓ A') := a0 + rs M inf_le_right e0
-  let q0 : Γ(M, A ⊓ B') := b0 + rs M inf_le_right e1
-  have hpq0 : rs M (inf_le_left : OA ≤ A ⊓ A') p0 = rs M (inf_le_right : OA ≤ A ⊓ B') q0 := by
-    simp only [p0, q0, rs_add, rs_rs]
-    have hdd : rs M inf_le_left a0 - rs M inf_le_right b0 = rs M hOA d := hd0.symm
-    rw [he, rs_sub, rs_rs, rs_rs] at hdd
-
-    rw [sub_eq_sub_iff_add_eq_add] at hdd
-    have e' : rs M ((inf_le_left : OA ≤ A ⊓ A').trans inf_le_right) e0 = rs M (hOA.trans inf_le_left) e0 := rfl
-    have e'' : rs M ((inf_le_right : OA ≤ A ⊓ B').trans inf_le_right) e1 = rs M (hOA.trans inf_le_right) e1 := rfl
-    rw [e', e'']
-
-    rw [hdd]; abel
-  obtain ⟨s0, hs0p, hs0q⟩ := glue2 M (inf_le_left : A ⊓ A' ≤ A) (inf_le_left : A ⊓ B' ≤ A) (cov2' A) p0 q0 hpq0
-  change rs M (inf_le_left : A ⊓ A' ≤ A) s0 = p0 at hs0p
-  change rs M (inf_le_left : A ⊓ B' ≤ A) s0 = q0 at hs0q
-
-  let p1 : Γ(M, B ⊓ A') := a1 + rs M inf_le_right e0
-  let q1 : Γ(M, B ⊓ B') := b1 + rs M inf_le_right e1
-  have hpq1 : rs M (inf_le_left : OB ≤ B ⊓ A') p1 = rs M (inf_le_right : OB ≤ B ⊓ B') q1 := by
-    simp only [p1, q1, rs_add, rs_rs]
-    have hdd : rs M inf_le_left a1 - rs M inf_le_right b1 = rs M hOB d := hd1.symm
-    rw [he, rs_sub, rs_rs, rs_rs] at hdd
-    rw [sub_eq_sub_iff_add_eq_add] at hdd
-    have e' : rs M ((inf_le_left : OB ≤ B ⊓ A').trans inf_le_right) e0 = rs M (hOB.trans inf_le_left) e0 := rfl
-    have e'' : rs M ((inf_le_right : OB ≤ B ⊓ B').trans inf_le_right) e1 = rs M (hOB.trans inf_le_right) e1 := rfl
-    rw [e', e'', hdd]; abel
-  obtain ⟨s1, hs1p, hs1q⟩ := glue2 M (inf_le_left : B ⊓ A' ≤ B) (inf_le_left : B ⊓ B' ≤ B) (cov2' B) p1 q1 hpq1
-  change rs M (inf_le_left : B ⊓ A' ≤ B) s1 = p1 at hs1p
-  change rs M (inf_le_left : B ⊓ B' ≤ B) s1 = q1 at hs1q
-
-  refine ⟨s0, s1, sep2 M hQ0 hQ1 hcovQ _ _ ?_ ?_⟩
-  ·
-    change rs M hQ0 s = rs M hQ0 (rs M inf_le_right s1 - rs M inf_le_left s0)
-    rw [ha, rs_sub, rs_rs, rs_rs]
-    have h1 : rs M (hQ0.trans inf_le_right) s1 = rs M (inf_le_right : Q0 ≤ B ⊓ A') p1 := by
-      rw [← hs1p, rs_rs]
-    have h0 : rs M (hQ0.trans inf_le_left) s0 = rs M (inf_le_left : Q0 ≤ A ⊓ A') p0 := by
-      rw [← hs0p, rs_rs]
-    rw [h1, h0]
-    simp only [p0, p1, rs_add, rs_rs]
-    have : rs M ((inf_le_right : Q0 ≤ B ⊓ A').trans inf_le_right) e0 = rs M ((inf_le_left : Q0 ≤ A ⊓ A').trans inf_le_right) e0 := rfl
-    rw [this]; abel
-  ·
-    change rs M hQ1 s = rs M hQ1 (rs M inf_le_right s1 - rs M inf_le_left s0)
-    rw [hb, rs_sub, rs_rs, rs_rs]
-    have h1 : rs M (hQ1.trans inf_le_right) s1 = rs M (inf_le_right : Q1 ≤ B ⊓ B') q1 := by
-      rw [← hs1q, rs_rs]
-    have h0 : rs M (hQ1.trans inf_le_left) s0 = rs M (inf_le_left : Q1 ≤ A ⊓ B') q0 := by
-      rw [← hs0q, rs_rs]
-    rw [h1, h0]
-    simp only [q0, q1, rs_add, rs_rs]
-    have : rs M ((inf_le_right : Q1 ≤ B ⊓ B').trans inf_le_right) e1 = rs M ((inf_le_left : Q1 ≤ A ⊓ B').trans inf_le_right) e1 := rfl
-    rw [this]; abel
-
-include htriv in
-theorem main (𝒱 𝒱' : X.TwoAffineOpenCover) (h : Subsingleton (𝒱'.sectionsOf c M).H1) :
-    Subsingleton (𝒱.sectionsOf c M).H1 := by
-
-  have hsurj' : ∀ d : Γ(M, 𝒱'.U0 ⊓ 𝒱'.U1), ∃ (e0 : Γ(M, 𝒱'.U0)) (e1 : Γ(M, 𝒱'.U1)),
-      d = rs M inf_le_right e1 - rs M inf_le_left e0 := by
-    intro d
-    have hq : (Submodule.Quotient.mk d : (𝒱'.sectionsOf c M).H1) = 0 := Subsingleton.elim _ _
-    obtain ⟨⟨e0, e1⟩, he⟩ := (Submodule.Quotient.mk_eq_zero _).mp hq
-    refine ⟨e0, e1, ?_⟩
-    rw [← he, TwoChartCech.Sections.cechDiff_apply]
-    rfl
-  refine subsingleton_of_forall_eq 0 fun q => ?_
-  obtain ⟨s, rfl⟩ := Submodule.Quotient.mk_surjective _ q
-  refine (Submodule.Quotient.mk_eq_zero _).mpr ?_
-  obtain ⟨s0, s1, hs⟩ := chase c M htriv 𝒱.U0 𝒱.U1 𝒱'.U0 𝒱'.U1 𝒱.sup_eq_top 𝒱'.sup_eq_top
-    𝒱.isAffineOpen_U0 𝒱.isAffineOpen_U1 𝒱'.isAffineOpen_U0 𝒱'.isAffineOpen_U1 hsurj' s
-  refine ⟨(s0, s1), ?_⟩
-  rw [TwoChartCech.Sections.cechDiff_apply, hs]
-  rfl
 
 end Chase
 
@@ -737,14 +529,6 @@ theorem cov_left {A B : X.Opens} (hAB : A ⊔ B = ⊤) (W : X.Opens) : W ≤ (A 
   rcases this with h | h
   · exact Or.inl ⟨h, hx⟩
   · exact Or.inr ⟨h, hx⟩
-
-omit [CommRing R] in
-theorem cov_right {A' B' : X.Opens} (hA'B' : A' ⊔ B' = ⊤) (W : X.Opens) : W ≤ (W ⊓ A') ⊔ (W ⊓ B') := fun x hx => by
-  have : x ∈ (⊤ : X.Opens) := trivial
-  rw [← hA'B'] at this
-  rcases this with h | h
-  · exact Or.inl ⟨hx, h⟩
-  · exact Or.inr ⟨hx, h⟩
 
 include c htriv hAB affA affB affA' affB' in
 
@@ -910,12 +694,6 @@ theorem cls_add (d d' : Γ(M, 𝒱'.U0 ⊓ 𝒱'.U1)) : cls c M 𝒱' (d + d') =
 def globalFun (r : R) : Γ(X, ⊤) := c.app ⊤ ((Scheme.ΓSpecIso (.of R)).inv r)
 
 omit [IsSeparated c] in
-
-theorem smul_eq_globalFun_smul (U : X.Opens) (r : R) (x : Γ(M, U)) :
-    (letI := moduleSectionsOfHom c M U; r • x) = X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (globalFun c r) • x :=
-  rfl
-
-omit [IsSeparated c] in
 theorem cls_smul (r : R) (d : Γ(M, 𝒱'.U0 ⊓ 𝒱'.U1)) :
     cls c M 𝒱' (X.presheaf.map (homOfLE (le_top : 𝒱'.U0 ⊓ 𝒱'.U1 ≤ ⊤)).op (globalFun c r) • d) = r • cls c M 𝒱' d :=
   rfl
@@ -935,9 +713,6 @@ def transferLin : (𝒱.sectionsOf c M).M01 →ₗ[R] (𝒱'.sectionsOf c M).H1 
   map_smul' r s :=
     (cls_transferOf_eq c M htriv 𝒱 𝒱' ((isTransfer_transferOf c M htriv 𝒱 𝒱' s).smul (globalFun c r))).trans
       (cls_smul c M 𝒱' r _)
-
-theorem transferLin_apply (s : Γ(M, 𝒱.U0 ⊓ 𝒱.U1)) :
-    transferLin c M htriv 𝒱 𝒱' (show (𝒱.sectionsOf c M).M01 from s) = cls c M 𝒱' (transferOf c M htriv 𝒱 𝒱' s) := rfl
 
 theorem range_le_ker_transferLin :
     LinearMap.range (𝒱.sectionsOf c M).cechDiff ≤ LinearMap.ker (transferLin c M htriv 𝒱 𝒱') := by

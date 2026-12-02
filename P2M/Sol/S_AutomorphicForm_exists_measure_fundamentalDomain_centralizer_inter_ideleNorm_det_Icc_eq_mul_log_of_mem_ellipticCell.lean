@@ -48,9 +48,6 @@ theorem ι₀_mk (p : K[X]) : ι₀ γ₀ (AdjoinRoot.mk γ₀.charpoly p) = Pol
 theorem ι₀_root : ι₀ γ₀ (AdjoinRoot.root γ₀.charpoly) = γ₀ := by
   rw [AdjoinRoot.root, ι₀_mk, Polynomial.aeval_X]
 
-theorem ι₀_of (a : K) : ι₀ γ₀ (AdjoinRoot.of γ₀.charpoly a) = algebraMap K _ a := by
-  rw [← AdjoinRoot.algebraMap_eq, AlgHom.commutes]
-
 variable (A : Type*) [CommRing A] [Algebra K A]
 
 noncomputable def ιA : A ⊗[K] E γ₀ →ₐ[A] Matrix (Fin 2) (Fin 2) A :=
@@ -237,9 +234,6 @@ theorem ι₀_injective : Function.Injective (ι₀ γ₀) := (ι₀ γ₀).toRi
 omit [Fact (Irreducible γ₀.charpoly)] in
 theorem γA_self : γA γ₀ K = γ₀ := by
   ext i j; simp [γA]
-
-theorem ιA_self_tmul (a : K) (e : E γ₀) : ιA γ₀ K (a ⊗ₜ[K] e) = a • ι₀ γ₀ e := by
-  rw [ιA_tmul]; congr 1
 
 variable (hq : γ₀ 0 1 ≠ 0)
 include hq

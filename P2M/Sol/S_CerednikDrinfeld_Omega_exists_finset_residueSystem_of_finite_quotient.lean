@@ -74,20 +74,6 @@ theorem v_algebraMap_le_or_one_le (hϖ : Irreducible ϖ)
         ≤ Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ^ (1 : ℤ) := zpow_le_zpow_right_of_le_one₀ h0 h1 (by omega)
       _ = _ := zpow_one _
 
-theorem exists_pow_le_v_algebraMap_le (hϖ : Irreducible ϖ)
-    (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
-    (hv : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 1 → IsLocalization.IsInteger R a) (a : K₀) (ha : a ≠ 0) :
-    ∃ N : ℕ, Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ^ N ≤ Valued.v (algebraMap K₀ K a) ∧
-      Valued.v (algebraMap K₀ K a) ≤ (Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)))⁻¹ ^ N := by
-  obtain ⟨k, hk⟩ := exists_v_algebraMap_eq_zpow hϖ hint a ha
-  have h0 := v_algebraMap_pos (K₀ := K₀) (K := K) hϖ
-  have h1 := (v_algebraMap_lt_one hϖ hv).le
-  refine ⟨k.natAbs, ?_, ?_⟩
-  · rw [hk, ← zpow_natCast]
-    exact zpow_le_zpow_right_of_le_one₀ h0 h1 (Int.le_natAbs)
-  · rw [hk, inv_pow, ← zpow_natCast, ← zpow_neg]
-    exact zpow_le_zpow_right_of_le_one₀ h0 h1 (by rw [Int.natCast_natAbs]; exact neg_abs_le k)
-
 theorem dvd_of_v_algebraMap_lt_one (hϖ : Irreducible ϖ)
     (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
     (hv : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 1 → IsLocalization.IsInteger R a) (d : R)

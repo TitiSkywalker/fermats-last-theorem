@@ -48,11 +48,6 @@ theorem norm_Φ (p q A : ℂ) {lam : ℝ} (hlam : 0 < lam) {t r : ℝ} (ht : 0 <
     Complex.norm_real, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (Real.exp_nonneg _), abs_of_nonneg (Real.exp_nonneg _), abs_of_pos hr]
 
-theorem ae_pos_prod : ∀ᵐ w : ℝ × ℝ ∂((μ0).prod (μ0)), 0 < w.1 ∧ 0 < w.2 := by
-  rw [Measure.prod_restrict]
-  filter_upwards [ae_restrict_mem (measurableSet_Ioi.prod measurableSet_Ioi)] with q hq
-  exact ⟨hq.1, hq.2⟩
-
 theorem integral_rpow_mul_exp_neg_mul_sq {B q : ℝ} (hB : 0 < B) (hq : -1 < q) :
     ∫ x in Ioi (0:ℝ), x ^ q * rexp (-B * x ^ 2) = B ^ (-(q + 1) / 2) * (1 / 2) * Real.Gamma ((q + 1) / 2) := by
   have h := integral_rpow_mul_exp_neg_mul_rpow (p := 2) (q := q) (b := B) two_pos hq hB
@@ -119,19 +114,6 @@ theorem integrableOn_cpow_mul_G (p q A : ℂ) {lam : ℝ} (hlam : 0 < lam) (hp :
   simp only [G, Φ]
   rw [← integral_const_mul, ← integral_const_mul, ← integral_const_mul]
   congr 1; funext r; ring
-
-theorem sheets (W G₀ G₁ : ℝ → ℂ)
-    (h0 : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ (0 : ZMod 2).val * W (-t) = (t : ℂ) * G₀ t)
-    (h1 : ∀ t : ℝ, 0 < t → W t + (-1 : ℂ) ^ (1 : ZMod 2).val * W (-t) = (t : ℂ) * G₁ t)
-    {t : ℝ} (ht : 0 < t) :
-    W t = (t : ℂ) * (G₀ t + G₁ t) / 2 ∧ W (-t) = (t : ℂ) * (G₀ t - G₁ t) / 2 := by
-  have e0 := h0 t ht
-  have e1 := h1 t ht
-  rw [show (0 : ZMod 2).val = 0 from rfl, pow_zero, one_mul] at e0
-  rw [show (1 : ZMod 2).val = 1 from rfl, pow_one, neg_one_mul] at e1
-  constructor
-  · linear_combination (e0 + e1) / 2
-  · linear_combination (e0 - e1) / 2
 
 theorem measurable_of_continuousOn_ne_zero {W : ℝ → ℂ} (hWc : ContinuousOn W {t : ℝ | t ≠ 0}) : Measurable W :=
   measurable_of_continuousOn_compl_singleton 0 (by rwa [Set.compl_singleton_eq])
@@ -233,9 +215,6 @@ theorem exists_bound_Fp : ∃ CF σF : ℝ, 0 ≤ CF ∧ 0 ≤ σF ∧ ∀ τ : 
       _ ≤ max C₁ C₂ * (1 + |τ| ^ (-max σ₂ 0)) := by nlinarith
 
 end Profile
-
-theorem signShift_re_nonneg (e : ZMod 2) : 0 ≤ (signShift e).re := by
-  unfold signShift; split_ifs <;> simp
 
 theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
   rw [ArchR.psi, Complex.norm_exp]

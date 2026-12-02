@@ -61,8 +61,6 @@ def res (f : CuspForm (pm Γ) 2) : CuspForm Γ 2 where
 
 @[scoped simp] theorem res_apply (f : CuspForm (pm Γ) 2) (τ : ℍ) : res Γ f τ = f τ := rfl
 
-theorem coe_res (f : CuspForm (pm Γ) 2) : ⇑(res Γ f) = ⇑f := rfl
-
 private def _root_.ModularCurve.Ws49.PlusMinus.ext [Γ.FiniteIndex] (g : CuspForm Γ 2) : CuspForm (pm Γ) 2 where
   toFun := g
   slash_action_eq' γ hγ := by

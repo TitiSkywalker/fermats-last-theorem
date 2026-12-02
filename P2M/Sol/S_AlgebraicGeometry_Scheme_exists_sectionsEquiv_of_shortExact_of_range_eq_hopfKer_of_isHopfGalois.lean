@@ -57,9 +57,6 @@ noncomputable def precomp (π : H →ₐc[R] B) : WithConv (B →ₐ[R] A) →* 
 @[scoped simp] lemma precomp_apply_apply (π : H →ₐc[R] B) (g : WithConv (B →ₐ[R] A)) (h : H) :
     precomp A π g h = g (π h) := rfl
 
-lemma ofConv_precomp (π : H →ₐc[R] B) (g : WithConv (B →ₐ[R] A)) :
-    (precomp A π g).ofConv = g.ofConv.comp (π : H →ₐ[R] B) := rfl
-
 variable (H) in
 
 noncomputable def postcomp {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →ₐ[R] A') :
@@ -74,10 +71,6 @@ noncomputable def postcomp {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →
 
 @[scoped simp] lemma postcomp_apply_apply {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →ₐ[R] A')
     (g : WithConv (H →ₐ[R] A)) (h : H) : postcomp H φ g h = φ (g h) := rfl
-
-lemma precomp_postcomp {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →ₐ[R] A')
-    (π : H →ₐc[R] B) (g : WithConv (B →ₐ[R] A)) :
-    precomp A' π (postcomp B φ g) = postcomp H φ (precomp A π g) := rfl
 
 lemma map_eq_algebraMap_counit_of_mem_hopfKer (π : H →ₐc[R] B) {a : H}
     (ha : a ∈ HopfAlgebra.hopfKer π) : π a = algebraMap R B (Coalgebra.counit a) := by
@@ -283,10 +276,6 @@ theorem preservesLimit_cospan_of_fppf_left (hg : fppfProperty g.left) :
     PreservesLimit (cospan g f) (Fppf.forget S) :=
   letI := createsLimitCospanOfFppfLeft g f hg
   inferInstance
-
-theorem hasPullback_of_fppf_right (hf : fppfProperty f.left) : HasPullback g f :=
-  haveI := hasPullback_of_fppf_left f g hf
-  hasPullback_symmetry f g
 
 theorem preservesLimit_cospan_of_fppf_right (hf : fppfProperty f.left) :
     PreservesLimit (cospan g f) (Fppf.forget S) :=

@@ -45,10 +45,6 @@ theorem p_pow_anti {i j : ℕ} (h : i ≤ j) :
     Valued.v (algebraMap K₀ K ϖ.ϖ) ^ j ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ^ i :=
   pow_le_pow_right_of_le_one' (p_le_one ϖ) h
 
-theorem P_pow_mono {i j : ℕ} (h : i ≤ j) :
-    (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ i ≤ (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ j :=
-  pow_le_pow_right₀ (one_le_P ϖ) h
-
 theorem P_pow_mul_p_pow (i : ℕ) :
     (Valued.v (algebraMap K₀ K ϖ.ϖ))⁻¹ ^ i * Valued.v (algebraMap K₀ K ϖ.ϖ) ^ i = 1 := by
   rw [← mul_pow, inv_mul_cancel₀ ϖ.pos.ne', one_pow]

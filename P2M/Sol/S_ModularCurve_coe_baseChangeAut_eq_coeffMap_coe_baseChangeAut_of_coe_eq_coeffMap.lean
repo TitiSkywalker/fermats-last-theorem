@@ -75,9 +75,6 @@ noncomputable def coeffIncl (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) :
   map_zero' := Subtype.ext (by simp)
   map_add' x y := Subtype.ext (by simp)
 
-theorem coe_coeffIncl (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) (x : laurentBaseChange L F₀) :
-    ((coeffIncl (L := L) (L' := L') F₀ x : laurentBaseChange L' F₀) : LaurentSeries L') = coeffMap (algebraMap L L') (x : LaurentSeries L) := rfl
-
 theorem coe_geomAut_coeffIncl [Algebra.IsAlgebraic ℚ L] [Algebra.IsAlgebraic ℚ L']
     {F₀ : IntermediateField ℚ (LaurentSeries ℚ)} (σ₀ : ↥F₀ ≃ₐ[ℚ] ↥F₀) (x : laurentBaseChange L F₀) :
     ((geomAut L' F₀ σ₀ (coeffIncl F₀ x) : laurentBaseChange L' F₀) : LaurentSeries L') =

@@ -50,52 +50,7 @@ namespace P1N
 section TV
 open Polynomial
 
-noncomputable def twoVarEval (S : Type*) [CommRing S] (u v : S) (P : Polynomial (Polynomial ℤ)) : S :=
-  ((P.map (mapRingHom (Int.castRingHom S))).eval (C v)).eval u
-
-theorem twoVarEval_eq_evalEval (S : Type*) [CommRing S] (u v : S) (P : Polynomial (Polynomial ℤ)) :
-    twoVarEval S u v P = (P.map (mapRingHom (Int.castRingHom S))).evalEval u v := rfl
-
-theorem eval₂_aeval_eq_twoVarEval {S : Type*} [CommRing S] (u v : S) (P : Polynomial (Polynomial ℤ)) :
-    P.eval₂ (aeval u).toRingHom v = twoVarEval S u v P := by
-  induction P using Polynomial.induction_on' with
-  | add p r hp hr =>
-    simp only [eval₂_add, twoVarEval, Polynomial.map_add, eval_add] at hp hr ⊢
-    rw [hp, hr]
-  | monomial n p =>
-    simp only [twoVarEval, eval₂_monomial, Polynomial.map_monomial, eval_monomial, eval_mul,
-      eval_pow, eval_C, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_def, eval_map,
-      algebraMap_int_eq, coe_mapRingHom]
-
-theorem map_twoVarEval {S S' : Type*} [CommRing S] [CommRing S'] (f : S →+* S') (u v : S)
-    (P : Polynomial (Polynomial ℤ)) : f (twoVarEval S u v P) = twoVarEval S' (f u) (f v) P := by
-  rw [← eval₂_aeval_eq_twoVarEval, ← eval₂_aeval_eq_twoVarEval, Polynomial.hom_eval₂]
-  congr 1
-  refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-  simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X]
-
 variable {T : Type*} [CommRing T]
-
-noncomputable def kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) : Polynomial (Polynomial T) :=
-  (C X ^ q - X) * (C X - X ^ q) + C (C (q : T)) * R
-
-theorem evalEval_kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) (a b : T) :
-    (kroneckerForm q R).evalEval a b = (a ^ q - b) * (a - b ^ q) + q * R.evalEval a b := by
-  simp only [kroneckerForm, Polynomial.evalEval, eval_add, eval_mul, eval_sub, eval_pow, eval_C,
-    eval_X, eval_natCast]
-
-theorem map_eq_kroneckerForm {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
-    (hR : Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R) (S : Type*) [CommRing S] :
-    Φ.map (mapRingHom (Int.castRingHom S)) = kroneckerForm q (R.map (mapRingHom (Int.castRingHom S))) := by
-  rw [hR]
-  simp only [kroneckerForm, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_sub,
-    Polynomial.map_pow, Polynomial.map_natCast, map_C, map_X, coe_mapRingHom, eq_intCast, Int.cast_natCast,
-    map_natCast]
-
-theorem twoVarEval_of_kronecker {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
-    (hR : Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R) (S : Type*) [CommRing S] (u v : S) :
-    twoVarEval S u v Φ = (u ^ q - v) * (u - v ^ q) + q * twoVarEval S u v R := by
-  rw [twoVarEval_eq_evalEval, map_eq_kroneckerForm hR, evalEval_kroneckerForm, ← twoVarEval_eq_evalEval]
 
 end TV
 
@@ -103,34 +58,6 @@ section OC
 open Finset
 
 variable {B : Type*} [CommRing B]
-
-theorem le_add_of_newton {e a i s : ℕ} (hae : a ≤ e) (hie : i ≤ e) (h : (e - i) * a ≤ e * s) :
-    a ≤ i + s := by
-  rcases Nat.eq_zero_or_pos e with rfl | he
-  · omega
-  · have h1 : e * a ≤ e * (i + s) := by
-      have h2 : (e - i) * a + i * a = e * a := by
-        rw [← Nat.add_mul, Nat.sub_add_cancel hie]
-      have h3 : i * a ≤ i * e := Nat.mul_le_mul_left i hae
-      nlinarith
-    exact Nat.le_of_mul_le_mul_left h1 he
-
-theorem sum_pow_mul_eq_pow_mul_T (G H ϖ : B) (U : Bˣ) (hGH : G * H = ϖ * U)
-    (e a : ℕ) (hae : a ≤ e) (s : Fin (e + 1) → ℕ) (w : Fin (e + 1) → B)
-    (hNP : ∀ i : Fin (e + 1), (e - i) * a ≤ e * s i) :
-    ∑ i : Fin (e + 1), ϖ ^ s i * w i * G ^ (i : ℕ)
-      = G ^ a * ∑ i : Fin (e + 1), w i * G ^ ((i : ℕ) + s i - a) * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i := by
-  have hϖ : ϖ = G * H * ((U⁻¹ : Bˣ) : B) := by
-    rw [hGH, mul_assoc, Units.mul_inv, mul_one]
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have hi : a ≤ (i : ℕ) + s i := le_add_of_newton hae (Nat.lt_succ_iff.mp i.2) (hNP i)
-  rw [hϖ, mul_pow, mul_pow]
-  have : G ^ (i : ℕ) * G ^ s i = G ^ a * G ^ ((i : ℕ) + s i - a) := by
-    rw [← pow_add, ← pow_add, Nat.add_sub_cancel' hi]
-  calc G ^ s i * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i * w i * G ^ (i : ℕ)
-      = w i * (G ^ (i : ℕ) * G ^ s i) * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i := by ring
-    _ = G ^ a * (w i * G ^ ((i : ℕ) + s i - a) * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i) := by rw [this]; ring
 
 end OC
 
@@ -150,28 +77,6 @@ theorem modularEval_X1 (M : ℕ) [NeZero M] {L : Type*} [CommRing L] (S : Subrin
     NodeLocalized.modularEval M S (MvPolynomial.X 1) = jqNModC L M := by
   simp [NodeLocalized.modularEval, Matrix.cons_val_one, Matrix.head_cons]
 
-theorem pointEval_X0 {L : Type*} [CommRing L] (S : Subring L) {κ : Type*} [Field κ] (red : S →+* κ) (a b : κ) :
-    NodeLocalized.pointEval S red a b (MvPolynomial.X 0) = a := by
-  simp [NodeLocalized.pointEval]
-
-theorem pointEval_X1 {L : Type*} [CommRing L] (S : Subring L) {κ : Type*} [Field κ] (red : S →+* κ) (a b : κ) :
-    NodeLocalized.pointEval S red a b (MvPolynomial.X 1) = b := by
-  simp [NodeLocalized.pointEval, Matrix.cons_val_one, Matrix.head_cons]
-
-theorem modularEval_twoVarEval (M : ℕ) [NeZero M] {L : Type*} [CommRing L] (S : Subring L)
-    (P : Polynomial (Polynomial ℤ)) :
-    NodeLocalized.modularEval M S
-        (twoVarEval (MvPolynomial (Fin 2) S) (MvPolynomial.X 0) (MvPolynomial.X 1) P)
-      = twoVarEval (LaurentSeries L) (jqModC L) (jqNModC L M) P := by
-  rw [map_twoVarEval, modularEval_X0, modularEval_X1]
-
-theorem pointEval_twoVarEval {L : Type*} [CommRing L] (S : Subring L) {κ : Type*} [Field κ] (red : S →+* κ)
-    (a b : κ) (P : Polynomial (Polynomial ℤ)) :
-    NodeLocalized.pointEval S red a b
-        (twoVarEval (MvPolynomial (Fin 2) S) (MvPolynomial.X 0) (MvPolynomial.X 1) P)
-      = twoVarEval κ a b P := by
-  rw [map_twoVarEval, pointEval_X0, pointEval_X1]
-
 variable {q : ℕ} [Fact q.Prime] {N : ℕ} [NeZero N]
 
 theorem coe_jFun : ((jFun N q : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries (AlgebraicClosure ℚ))
@@ -185,33 +90,6 @@ theorem coe_jQFun : ((jQFun N q : ↥(modularFunctionFieldBar (N * q))) : Lauren
   show coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ q jq) = _
   rw [coeffEmb_qExpand, coeffEmb_jq]
   rfl
-
-theorem coe_twoVarEval (M : ℕ) [NeZero M] (u v : ↥(modularFunctionFieldBar M)) (P : Polynomial (Polynomial ℤ)) :
-    ((twoVarEval (↥(modularFunctionFieldBar M)) u v P : ↥(modularFunctionFieldBar M)) : LaurentSeries (AlgebraicClosure ℚ))
-      = twoVarEval (LaurentSeries (AlgebraicClosure ℚ)) (u : LaurentSeries (AlgebraicClosure ℚ))
-          (v : LaurentSeries (AlgebraicClosure ℚ)) P :=
-  map_twoVarEval (modularFunctionFieldBar M).val.toRingHom u v P
-
-theorem eval₂_eq_twoVarEval {S : Type*} [CommRing S] (f : Polynomial ℤ →+* S) (v : S) (P : Polynomial (Polynomial ℤ)) :
-    P.eval₂ f v = twoVarEval S (f X) v P := by
-  have hf : f = (aeval (f X)).toRingHom :=
-    Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X])
-  calc P.eval₂ f v = P.eval₂ (aeval (f X)).toRingHom v := by rw [← hf]
-    _ = twoVarEval S (f X) v P := eval₂_aeval_eq_twoVarEval _ _ _
-
-theorem twoVarEval_jFun_jQFun (data : ModularPolynomialData q) :
-    twoVarEval (↥(modularFunctionFieldBar (N * q))) (jFun N q) (jQFun N q) data.Φ = 0 := by
-  have h : twoVarEval (LaurentSeries ℚ) jq (qExpand ℚ q jq) data.Φ = 0 := by
-    have h0 := data.eval_eq_zero
-    rw [eval₂_eq_twoVarEval, evalAtJ_X] at h0
-    exact h0
-  apply Subtype.val_injective
-  rw [coe_twoVarEval, ZeroMemClass.coe_zero]
-  have e1 : ((jFun N q : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries (AlgebraicClosure ℚ))
-      = coeffEmb (AlgebraicClosure ℚ) jq := rfl
-  have e2 : ((jQFun N q : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries (AlgebraicClosure ℚ))
-      = coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ q jq) := rfl
-  rw [e1, e2, ← map_twoVarEval, h, map_zero]
 
 end L
 
@@ -468,59 +346,11 @@ theorem jGeomGen_sub_pow_sq_eq (c : k) (hc : c ^ (q ^ 2) = c) :
 
 variable [IsAlgClosed k] [DecidableEq k]
 
-theorem ord_jGeomGen_sub_eq_one (hq : 5 ≤ q) (hqN : ¬ q ∣ N)
-    {w : Place k ↥(modularFunctionFieldC k N)} (hw : w ∈ ssPlaces q N k)
-    {a : k} (ha : w.evalAt (jGeomGen k N) = a) (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    w.ord (jGeomGen k N - algebraMap k ↥(modularFunctionFieldC k N) a) = 1 := by
-  have hss : IsSupersingularPlace q N k w := hw
-  have hdvd := placeRamificationJ_dvd_jWidth_of_mem_ssPlaces hq hqN hw
-  rw [ha, jWidth_of_ne h0 h1728, Nat.dvd_one] at hdvd
-  have hpos : 0 < w.ord (jGeomGen k N - algebraMap k ↥(modularFunctionFieldC k N) (w.evalAt (jGeomGen k N))) :=
-    ord_sub_evalAt_pos_of_isRational hss.1 hss.2.1.1 (jGeomGen_sub_algebraMap_ne_zero k N _)
-  rw [ha] at hpos
-  have hram : placeRamificationJ N w
-      = (w.ord (jGeomGen k N - algebraMap k ↥(modularFunctionFieldC k N) (w.evalAt (jGeomGen k N)))).toNat := rfl
-  rw [ha, hdvd] at hram
-  have h2 : ((w.ord (jGeomGen k N - algebraMap k ↥(modularFunctionFieldC k N) a)).toNat : ℤ)
-      = w.ord (jGeomGen k N - algebraMap k ↥(modularFunctionFieldC k N) a) := Int.toNat_of_nonneg hpos.le
-  rw [← hram] at h2
-  exact_mod_cast h2.symm
-
-theorem ord_jGeomGen_sub_pow_sq_eq_one (hq : 5 ≤ q) (hqN : ¬ q ∣ N)
-    {w : Place k ↥(modularFunctionFieldC k N)} (hw : w ∈ ssPlaces q N k)
-    {a : k} (ha : w.evalAt (jGeomGen k N) = a) (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    w.ord (jGeomGen k N - (jGeomGen k N ^ q) ^ q) = 1 := by
-  have hss : IsSupersingularPlace q N k w := hw
-  have ha2 : a ^ (q ^ 2) = a := by
-    have h := pow_q_sq_eq_self_of_mem_ssJSet q hss.2.2
-    rwa [ha] at h
-  have hJ : w.HasValue (jGeomGen k N) a := ha ▸ hasValue_evalAt w hss.1 hss.2.1.1
-  have h1 := ord_jGeomGen_sub_eq_one hq hqN hw ha h0 h1728
-  have hne : jGeomGen k N - algebraMap k ↥(modularFunctionFieldC k N) a ≠ 0 := by
-    intro h; rw [h, Place.ord_zero] at h1; exact zero_ne_one h1
-  obtain ⟨m, hm⟩ : ∃ m, q ^ 2 - 1 = m + 1 :=
-    ⟨q ^ 2 - 2, by have := Nat.one_lt_pow (two_ne_zero) (Fact.out : q.Prime).one_lt; omega⟩
-  have hunit : w.HasValue (1 - (jGeomGen k N - algebraMap k ↥(modularFunctionFieldC k N) a) ^ (q ^ 2 - 1)) 1 := by
-    have h := HasValue.sub _ hJ (w.hasValue_algebraMap a)
-    have h2 := HasValue.sub _ (w.hasValue_one) (HasValue.pow _ h (m + 1))
-    rw [hm]
-    simpa only [sub_self, zero_pow (Nat.succ_ne_zero m), sub_zero] using h2
-  rw [jGeomGen_sub_pow_sq_eq a ha2, Place.ord_mul _ hne (hunit.ne_zero one_ne_zero), h1,
-    hunit.ord_eq_zero one_ne_zero, add_zero]
-
 theorem arithFrobC_smul_jGeomGen_sub_pow_sq :
     arithFrobC q k N • (jGeomGen k N - (jGeomGen k N ^ q) ^ q) = jGeomGen k N - (jGeomGen k N ^ q) ^ q := by
   have hj : arithFrobC q k N • jGeomGen k N = jGeomGen k N := arithFrobC_smul_jq q k N
   show SemilinearAut.toRingAut (arithFrobC q k N) (jGeomGen k N - (jGeomGen k N ^ q) ^ q) = _
   rw [map_sub, map_pow, map_pow, show SemilinearAut.toRingAut (arithFrobC q k N) (jGeomGen k N) = jGeomGen k N from hj]
-
-theorem ord_smul_jGeomGen_sub_pow_sq_eq_one (hq : 5 ≤ q) (hqN : ¬ q ∣ N)
-    {w : Place k ↥(modularFunctionFieldC k N)} (hw : w ∈ ssPlaces q N k)
-    {a : k} (ha : w.evalAt (jGeomGen k N) = a) (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    (arithFrobC q k N • w).ord (jGeomGen k N - (jGeomGen k N ^ q) ^ q) = 1 := by
-  conv_lhs => rw [← arithFrobC_smul_jGeomGen_sub_pow_sq (q := q) (k := k) (N := N)]
-  rw [SemilinearAut.ord_smul]
-  exact ord_jGeomGen_sub_pow_sq_eq_one hq hqN hw ha h0 h1728
 
 end Ord
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_crossingExponent_eq_placeWidth_mul_of_orderLawFixed_of_placeRamificationJ_eq_one.FltWs29 P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_crossingExponent_eq_placeWidth_mul_of_orderLawFixed_of_placeRamificationJ_eq_one.FltWs29.P1N"

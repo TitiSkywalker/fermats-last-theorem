@@ -55,10 +55,6 @@ theorem eq_zero_of_forall_exists_iterate (x : CartierModule p Φ)
   · intro N
     exact ⟨0, by simp [Function.iterate_fixed (map_zero _)]⟩
 
-theorem eq_of_forall_sub_mem (x y : CartierModule p Φ)
-    (h : ∀ N : ℕ, ∃ t : CartierModule p Φ, x - y = (⇑VV)^[N] t) : x = y :=
-  sub_eq_zero.mp (eq_zero_of_forall_exists_iterate (x - y) h)
-
 noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ where
   toFun := (⇑VV)^[N]
   map_zero' := Function.iterate_fixed (map_zero _) N
@@ -69,10 +65,6 @@ noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ w
 
 @[scoped simp] theorem iterV_apply (N : ℕ) (a : CartierModule p Φ) : iterV (p := p) (Φ := Φ) N a = (⇑VV)^[N] a :=
   rfl
-
-theorem iterate_V_sub (N : ℕ) (a b : CartierModule p Φ) :
-    (⇑VV)^[N] a - (⇑VV)^[N] b = (⇑VV)^[N] (a - b) := by
-  rw [← iterV_apply, ← iterV_apply, ← iterV_apply, map_sub]
 
 theorem iterate_V_add (N : ℕ) (a b : CartierModule p Φ) :
     (⇑VV)^[N] a + (⇑VV)^[N] b = (⇑VV)^[N] (a + b) := by
@@ -414,74 +406,6 @@ theorem frob_gamma1 :
   have hs : WittVector.frobenius (WittVector.frobenius v - v) + (WittVector.frobenius v - v) =
       WittVector.frobenius (WittVector.frobenius v) - v := by rw [map_sub]; abel
   rw [← h, ← map_add, ← map_add, ← add_assoc, ← add_smul, hs]
-
-omit hV in
-theorem core (g0 g1 : CartierModule p X.F) (u v : WittVector p R)
-    (hPg0 : endAct X.varpiEnd g0 = (WittVector.frobenius u - u) • g1 + verschiebungInt g0)
-    (hPg1 : endAct X.varpiEnd g1 = (WittVector.frobenius v - v) • g0 + verschiebungInt g1)
-    (hFg0 : frobenius g0 = (WittVector.frobenius (WittVector.frobenius u) - u) • g1 + verschiebungInt g0)
-    (hFg1 : frobenius g1 = (WittVector.frobenius (WittVector.frobenius v) - v) • g0 + verschiebungInt g1)
-    (huv : ∀ a b : ℕ, ((⇑(WittVector.frobenius (p := p) (R := R)))^[a] u) *
-      ((⇑(WittVector.frobenius (p := p) (R := R)))^[b] v) = 0) :
-    frobenius ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) =
-      verschiebungInt ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) ∧
-    endAct X.varpiEnd ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) =
-      verschiebungInt ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) := by
-  have hσp : WittVector.frobenius (p : WittVector p R) = p := map_natCast _ p
-
-  have cx : ∀ a b b' : ℕ, ((⇑(WittVector.frobenius (p := p) (R := R)))^[a] u) *
-      (((⇑(WittVector.frobenius (p := p) (R := R)))^[b] v) - ((⇑(WittVector.frobenius (p := p) (R := R)))^[b'] v)) = 0 := by
-    intro a b b'; rw [mul_sub, huv, huv, sub_zero]
-  have c10 : WittVector.frobenius u * (WittVector.frobenius (WittVector.frobenius v) - v) = 0 := cx 1 2 0
-  have c21 : WittVector.frobenius (WittVector.frobenius u) * (WittVector.frobenius v - v) = 0 := cx 2 1 0
-  have c11 : WittVector.frobenius u * (WittVector.frobenius v - v) = 0 := cx 1 1 0
-
-  have e1 : (p : WittVector p R) • verschiebungInt g0 = verschiebungInt ((p : WittVector p R) • g0) := by
-    rw [smul_verschiebungInt, hσp]
-  have e2 : u • ((p : WittVector p R) • g1) =
-      verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) := by
-    rw [← VF_eq X g1, hFg1, smul_verschiebungInt, smul_add, ← mul_smul, c10, zero_smul, zero_add, smul_verschiebungInt]
-  have e3 : verschiebungInt (WittVector.frobenius u • verschiebungInt g1) =
-      verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) := by
-    rw [smul_verschiebungInt]
-  have e4 : (p : WittVector p R) • ((WittVector.frobenius (WittVector.frobenius u) - u) • g1) -
-      WittVector.frobenius (WittVector.frobenius u) • ((p : WittVector p R) • g1) = -(u • ((p : WittVector p R) • g1)) := by
-    have hring : (p : WittVector p R) * (WittVector.frobenius (WittVector.frobenius u) - u) -
-        WittVector.frobenius (WittVector.frobenius u) * (p : WittVector p R) = -(u * (p : WittVector p R)) := by ring
-    rw [smul_smul, smul_smul, smul_smul, ← sub_smul, hring, neg_smul]
-  refine ⟨?_, ?_⟩
-  ·
-    rw [map_sub, map_sub, frobenius_smul, frobenius_smul, hσp, hFg0, frobenius_verschiebungInt_eq_smul, smul_add, e1,
-      e3, ← e2]
-    set A := verschiebungInt ((p : WittVector p R) • g0) with hA
-    set B := u • ((p : WittVector p R) • g1) with hB
-    set C := (p : WittVector p R) • ((WittVector.frobenius (WittVector.frobenius u) - u) • g1) with hC
-    set D := WittVector.frobenius (WittVector.frobenius u) • ((p : WittVector p R) • g1) with hD
-    have e4' : C - D = -B := e4
-    calc C + A - D = A + (C - D) := by abel
-      _ = A - B := by rw [e4']; abel
-  ·
-    rw [map_sub, map_sub, endAct_smul_witt, endAct_smul_witt, hPg0, endAct_verschiebungInt, hPg1, smul_add, e1,
-      map_add, smul_add, e3]
-    have z1 : WittVector.frobenius u • verschiebungInt ((WittVector.frobenius v - v) • g0) = 0 := by
-      rw [smul_verschiebungInt, ← mul_smul, c21, zero_smul, map_zero]
-    have e5 : (p : WittVector p R) • ((WittVector.frobenius u - u) • g1) =
-        verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius (WittVector.frobenius u)) • g1)) -
-          verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) := by
-      have c' : WittVector.frobenius (WittVector.frobenius u - u) * (WittVector.frobenius (WittVector.frobenius v) - v) = 0 := by
-        rw [map_sub, sub_mul]
-        have h1 : WittVector.frobenius (WittVector.frobenius u) * (WittVector.frobenius (WittVector.frobenius v) - v) = 0 := cx 2 2 0
-        rw [h1, c10, sub_zero]
-      rw [smul_smul, mul_comm, ← smul_smul, ← VF_eq X g1, hFg1, smul_verschiebungInt, smul_add, ← mul_smul, c',
-        zero_smul, zero_add, smul_verschiebungInt, map_sub, map_sub, sub_smul, map_sub, map_sub]
-    have e6 : WittVector.frobenius u • verschiebungInt (verschiebungInt g1) =
-        verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius (WittVector.frobenius u)) • g1)) := by
-      rw [smul_verschiebungInt, smul_verschiebungInt]
-    rw [z1, zero_add, e5, e6]
-    set A := verschiebungInt ((p : WittVector p R) • g0) with hA
-    set P := verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius (WittVector.frobenius u)) • g1)) with hP
-    set Q := verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) with hQ
-    abel
 
 end Structural
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalODModule_exists_hom_map_eq_of_endAct_varpiEnd_eq_verschiebungInt.B29CMU"

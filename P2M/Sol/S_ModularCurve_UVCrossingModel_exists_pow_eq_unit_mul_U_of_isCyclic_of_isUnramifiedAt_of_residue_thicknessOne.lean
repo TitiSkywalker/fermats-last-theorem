@@ -47,14 +47,6 @@ theorem resHom_const (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) (w : W) :
   change resHom c hc (UVCrossingModel.mk c (MvPowerSeries.C w)) = _
   rw [resHom_mk, MvPowerSeries.constantCoeff_C]
 
-theorem resHom_U (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) : resHom c hc (U c) = 0 := by
-  change resHom c hc (UVCrossingModel.mk c (MvPowerSeries.X 0)) = _
-  rw [resHom_mk, MvPowerSeries.constantCoeff_X, map_zero]
-
-theorem resHom_V (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) : resHom c hc (V c) = 0 := by
-  change resHom c hc (UVCrossingModel.mk c (MvPowerSeries.X 1)) = _
-  rw [resHom_mk, MvPowerSeries.constantCoeff_X, map_zero]
-
 theorem resHom_surjective (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) :
     Function.Surjective (resHom c hc) := by
   intro x
@@ -207,12 +199,6 @@ theorem modelMap_const (w : W) :
 theorem modelMap_U :
     modelMap n hn c hc π m (U _) = const _ (c 0) * U (π ^ m) ^ n := by
   change modelMap n hn c hc π m (UVCrossingModel.mk _ (MvPowerSeries.X 0)) =
-    UVCrossingModel.mk _ _ * UVCrossingModel.mk _ _ ^ n
-  rw [modelMap_mk, liftHom_X, map_mul, map_pow]
-
-theorem modelMap_V :
-    modelMap n hn c hc π m (V _) = const _ (c 1) * V (π ^ m) ^ n := by
-  change modelMap n hn c hc π m (UVCrossingModel.mk _ (MvPowerSeries.X 1)) =
     UVCrossingModel.mk _ _ * UVCrossingModel.mk _ _ ^ n
   rw [modelMap_mk, liftHom_X, map_mul, map_pow]
 
@@ -530,147 +516,7 @@ section Irreducible
 
 variable {W : Type*} [CommRing W]
 
-noncomputable def axisRes : MvPowerSeries (Fin 2) W →+* PowerSeries W where
-  toFun G := PowerSeries.mk fun l => MvPowerSeries.coeff (Finsupp.single 1 l) G
-  map_one' := by
-    classical
-    ext l
-    rw [PowerSeries.coeff_mk, MvPowerSeries.coeff_one, PowerSeries.coeff_one]
-    simp [Finsupp.single_eq_zero]
-  map_mul' A B := by
-    classical
-    ext l
-    rw [PowerSeries.coeff_mk, PowerSeries.coeff_mul, MvPowerSeries.coeff_mul,
-      Finsupp.antidiagonal_single, Finset.sum_map]
-    simp [PowerSeries.coeff_mk]
-  map_zero' := by ext l; simp [PowerSeries.coeff_mk]
-  map_add' A B := by ext l; simp [PowerSeries.coeff_mk]
-
-theorem coeff_axisRes (G : MvPowerSeries (Fin 2) W) (l : ℕ) :
-    PowerSeries.coeff l (axisRes G) = MvPowerSeries.coeff (Finsupp.single 1 l) G := by
-  unfold axisRes
-  simp only [RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, PowerSeries.coeff_mk]
-
-theorem axisRes_X_zero : axisRes (MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) = 0 := by
-  classical
-  ext l
-  rw [coeff_axisRes, MvPowerSeries.coeff_X, map_zero, if_neg]
-  intro h
-  have := congrArg (fun f => f 0) h
-  simp at this
-
-theorem axisRes_C (w : W) : axisRes (MvPowerSeries.C w : MvPowerSeries (Fin 2) W) = PowerSeries.C w := by
-  classical
-  ext l
-  rw [coeff_axisRes, MvPowerSeries.coeff_C, PowerSeries.coeff_C]
-  simp [Finsupp.single_eq_zero]
-
 variable [IsLocalRing W]
-
-noncomputable def tau (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) :
-    UVCrossingModel W c →+* PowerSeries (IsLocalRing.ResidueField W) :=
-  Ideal.Quotient.lift (uvCrossingIdeal W c)
-    ((PowerSeries.map (IsLocalRing.residue W)).comp axisRes)
-    (by
-      intro f hf
-      change f ∈ Ideal.span _ at hf
-      rw [Ideal.mem_span_singleton] at hf
-      obtain ⟨g, rfl⟩ := hf
-      simp only [RingHom.comp_apply, map_mul, map_sub, axisRes_X_zero, zero_mul, zero_sub, axisRes_C,
-        map_neg, PowerSeries.map_C, (IsLocalRing.residue_eq_zero_iff c).mpr hc, map_zero, neg_zero])
-
-theorem tau_mk (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) (G : MvPowerSeries (Fin 2) W) :
-    tau c hc (UVCrossingModel.mk c G) = PowerSeries.map (IsLocalRing.residue W) (axisRes G) :=
-  rfl
-
-theorem tau_U (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) : tau c hc (U c) = 0 := by
-  change tau c hc (UVCrossingModel.mk c (MvPowerSeries.X 0)) = 0
-  rw [tau_mk, axisRes_X_zero, map_zero]
-
-theorem residue_constantCoeff_eq_zero_of_tau (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    (G : MvPowerSeries (Fin 2) W) (h : tau c hc (UVCrossingModel.mk c G) = 0) :
-    IsLocalRing.residue W (MvPowerSeries.constantCoeff G) = 0 := by
-  have := congrArg (PowerSeries.coeff 0) h
-  rw [tau_mk, PowerSeries.coeff_map, coeff_axisRes, Finsupp.single_zero,
-    MvPowerSeries.coeff_zero_eq_constantCoeff_apply, map_zero] at this
-  exact this
-
-theorem residue_coeff10_eq (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    (G G' : MvPowerSeries (Fin 2) W) (h : UVCrossingModel.mk c G = UVCrossingModel.mk c G') :
-    IsLocalRing.residue W (MvPowerSeries.coeff (Finsupp.single 0 1) G) =
-      IsLocalRing.residue W (MvPowerSeries.coeff (Finsupp.single 0 1) G') := by
-  have hsub : G - G' ∈ uvCrossingIdeal W c := (Ideal.Quotient.eq).mp h
-  change _ ∈ Ideal.span _ at hsub
-  rw [Ideal.mem_span_singleton] at hsub
-  obtain ⟨Q, hQ⟩ := hsub
-  have := congrArg (MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) 1)) hQ
-  rw [map_sub, coeff_single_crossing_mul] at this
-  rw [← sub_eq_zero, ← map_sub, this, map_neg, map_mul, (IsLocalRing.residue_eq_zero_iff c).mpr hc,
-    zero_mul, neg_zero]
-
-theorem residue_coeff10_eq_zero_of_mem_sq (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    (r : UVCrossingModel W c) (hr : r ∈ RingHom.ker (tau c hc) ^ 2)
-    (G : MvPowerSeries (Fin 2) W) (hG : UVCrossingModel.mk c G = r) :
-    IsLocalRing.residue W (MvPowerSeries.coeff (Finsupp.single 0 1) G) = 0 := by
-  classical
-  rw [pow_two, ← Ideal.smul_eq_mul] at hr
-  revert G
-  refine Submodule.smul_induction_on hr ?_ ?_
-  · intro a ha b hb G hG
-    obtain ⟨A, rfl⟩ := UVCrossingModel.mk_surjective c a
-    obtain ⟨B, rfl⟩ := UVCrossingModel.mk_surjective c b
-    rw [RingHom.mem_ker] at ha hb
-    have hA := residue_constantCoeff_eq_zero_of_tau c hc A ha
-    have hB := residue_constantCoeff_eq_zero_of_tau c hc B hb
-    rw [residue_coeff10_eq c hc G (A * B) (by rw [hG, smul_eq_mul, map_mul])]
-    rw [MvPowerSeries.coeff_mul, Finsupp.antidiagonal_single, Finset.sum_map,
-      Finset.Nat.sum_antidiagonal_succ, Finset.Nat.antidiagonal_zero, Finset.sum_singleton]
-    simp only [Function.Embedding.coe_prodMap, Function.Embedding.coeFn_mk, Prod.map_fst,
-      Prod.map_snd, Prod.map_apply, zero_add, Finsupp.single_zero,
-      MvPowerSeries.coeff_zero_eq_constantCoeff_apply, map_add, map_mul, hA, hB, zero_mul, mul_zero,
-      add_zero]
-  · intro x y hx hy G hG
-    obtain ⟨X, rfl⟩ := UVCrossingModel.mk_surjective c x
-    obtain ⟨Y, rfl⟩ := UVCrossingModel.mk_surjective c y
-    rw [residue_coeff10_eq c hc G (X + Y) (by rw [hG, map_add]), map_add, map_add, hx X rfl,
-      hy Y rfl, add_zero]
-
-theorem irreducible_X_pow_sub_C_unit_mul_U (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    [IsDomain (UVCrossingModel W c)] [IsLocalRing (UVCrossingModel W c)]
-    (n : ℕ) (hn : n ≠ 0) (u : (UVCrossingModel W c)ˣ) :
-    Irreducible (Polynomial.X ^ n - Polynomial.C ((u : UVCrossingModel W c) * U c)) := by
-  classical
-  set P := RingHom.ker (tau c hc) with hP
-  have hprime : P.IsPrime := RingHom.ker_isPrime _
-  have hmonic := Polynomial.monic_X_pow_sub_C ((u : UVCrossingModel W c) * U c) hn
-  have hUmem : (u : UVCrossingModel W c) * U c ∈ P := by
-    rw [hP, RingHom.mem_ker, map_mul, tau_U, mul_zero]
-  refine Polynomial.IsEisensteinAt.irreducible (𝓟 := P)
-    { leading := ?_, mem := fun {k} hk => ?_, notMem := ?_ } hprime hmonic.isPrimitive
-    (by rw [Polynomial.natDegree_X_pow_sub_C]; exact Nat.pos_of_ne_zero hn)
-  · rw [hmonic.leadingCoeff]
-    exact (Ideal.ne_top_iff_one P).mp hprime.ne_top
-  · rw [Polynomial.natDegree_X_pow_sub_C] at hk
-    rw [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_C, if_neg hk.ne]
-    split_ifs
-    · rw [zero_sub]; exact neg_mem hUmem
-    · rw [sub_zero]; exact zero_mem P
-  · rw [Polynomial.coeff_sub, Polynomial.coeff_X_pow, Polynomial.coeff_C, if_neg (Ne.symm hn),
-      if_pos rfl, zero_sub]
-    intro hmem
-    have hmem' : (u : UVCrossingModel W c) * U c ∈ P ^ 2 := by
-      have := neg_mem hmem; rwa [neg_neg] at this
-    obtain ⟨A, hA⟩ := UVCrossingModel.mk_surjective c (u : UVCrossingModel W c)
-    have hres := residue_coeff10_eq_zero_of_mem_sq c hc _ hmem' (A * MvPowerSeries.X 0)
-      (by rw [map_mul, hA]; rfl)
-    have hcoeff : MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) 1) (A * MvPowerSeries.X 0) =
-        MvPowerSeries.constantCoeff A := by
-      rw [mul_comm, MvPowerSeries.X_def, MvPowerSeries.coeff_monomial_mul, if_pos le_rfl, one_mul,
-        tsub_self, MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
-    rw [hcoeff, IsLocalRing.residue_eq_zero_iff] at hres
-    have hu : IsUnit (MvPowerSeries.constantCoeff A) := by
-      rw [← isUnit_mk_iff c hc, hA]; exact u.isUnit
-    exact (IsLocalRing.mem_maximalIdeal _).mp hres hu
 
 end Irreducible
 
@@ -926,9 +772,6 @@ def PU (x : UVCrossingModel W c) : Prop := resHom c hc x = 1
 omit [IsLocalRing (UVCrossingModel W c)] in
 theorem PU.mul {x y : UVCrossingModel W c} (hx : PU c hc x) (hy : PU c hc y) : PU c hc (x * y) := by
   unfold PU at *; rw [map_mul, hx, hy, one_mul]
-
-omit [IsLocalRing (UVCrossingModel W c)] in
-theorem PU.one : PU c hc (1 : UVCrossingModel W c) := by unfold PU; rw [map_one]
 
 omit [IsLocalRing (UVCrossingModel W c)] in
 theorem PU.pow {x : UVCrossingModel W c} (hx : PU c hc x) (k : ℕ) : PU c hc (x ^ k) := by
@@ -1225,9 +1068,6 @@ noncomputable def twistEquiv (z : Fin 2 → W) (hz : z 0 * z 1 = 1) (c : W) :
   RingEquiv.ofRingHom (twist z hz c) (twist (![z 1, z 0]) (by show z 1 * z 0 = 1; rw [mul_comm]; exact hz) c)
     (by ext x; exact twist_comp_swap z hz c x) (by ext x; exact twist_swap_comp z hz c x)
 
-theorem twistEquiv_apply (z : Fin 2 → W) (hz : z 0 * z 1 = 1) (c : W) (x : UVCrossingModel W c) :
-    twistEquiv z hz c x = twist z hz c x := rfl
-
 variable (c : W) (z : Fin 2 → W) (hz : z 0 * z 1 = 1)
 variable [IsDomain (UVCrossingModel W c)]
 
@@ -1263,13 +1103,6 @@ theorem sigmaK_iterate_eq_self (n : ℕ) (hzn : z ^ n = 1) (k : FractionRing (UV
     | succ t ih => intro x y; rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
         Function.iterate_succ_apply', ih, map_div₀]
   rw [hiter, sigmaK_iterate_algebraMap, sigmaK_iterate_algebraMap, horbn, horbn]
-
-theorem sigmaK_iterate_mul (t : ℕ) (x y : FractionRing (UVCrossingModel W c)) :
-    (sigmaK c z hz)^[t] (x * y) = (sigmaK c z hz)^[t] x * (sigmaK c z hz)^[t] y := by
-  induction t with
-  | zero => rfl
-  | succ t ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply',
-      Function.iterate_succ_apply', ih, map_mul]
 
 theorem sigmaK_iterate_div (t : ℕ) (x y : FractionRing (UVCrossingModel W c)) :
     (sigmaK c z hz)^[t] (x / y) = (sigmaK c z hz)^[t] x / (sigmaK c z hz)^[t] y := by

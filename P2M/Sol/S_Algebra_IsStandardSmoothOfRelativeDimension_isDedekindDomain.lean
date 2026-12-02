@@ -49,10 +49,6 @@ theorem isMaximal_of_isPrime' (P : Ideal S) (hP : P ≠ ⊥) [hp : P.IsPrime] : 
   rw [this]; exact hm
 
 include k in
-theorem dimensionLEOne : Ring.DimensionLEOne S :=
-  ⟨fun {P} hP hp => isMaximal_of_isPrime' (k := k) P hP⟩
-
-include k in
 theorem isDedekindDomainDvr : IsDedekindDomainDvr S := by
   haveI := isNoetherianRing' (k := k) (S := S)
   refine { (inferInstance : IsNoetherian S S) with is_dvr_at_nonzero_prime := ?_ }

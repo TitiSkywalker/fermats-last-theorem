@@ -111,36 +111,6 @@ theorem one_val (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (Com
   have h := L.one_natural (𝟙 (Spec (CommRingCat.of R))) t t (Category.comp_id t)
   rw [← h, schemeHomOverComp_coe]
 
-theorem nsmulPt_mul (L : RelativeGroupLaw R f) (hc : L.IsCommutative) {T : Scheme.{0}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (m : ℕ) (x y : SchemeHomOver t f) :
-    nsmulPt L t m (L.mul t x y) = L.mul t (nsmulPt L t m x) (nsmulPt L t m y) := by
-  induction m with
-  | zero => change L.one t = L.mul t (L.one t) (L.one t); rw [L.one_mul]
-  | succ m ih =>
-      change L.mul t (nsmulPt L t m (L.mul t x y)) (L.mul t x y) =
-        L.mul t (L.mul t (nsmulPt L t m x) x) (L.mul t (nsmulPt L t m y) y)
-      rw [ih, L.mul_assoc, L.mul_assoc, ← L.mul_assoc t (nsmulPt L t m y) x y, hc t (nsmulPt L t m y) x,
-        L.mul_assoc]
-
-theorem pow_eq_nsmulPt (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (P : SchemeHomOver t f) :
-    (letI := L.pointGroup t; P ^ n) = nsmulPt L t n P := by
-  letI := L.pointGroup t
-  induction n with
-  | zero => rw [pow_zero]; rfl
-  | succ n ih => rw [pow_succ, ih]; rfl
-
-theorem nsmulPt_one (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) :
-    nsmulPt L t n (L.one t) = L.one t := by
-  letI := L.pointGroup t
-  rw [← pow_eq_nsmulPt]
-  exact one_pow n
-
-theorem nsmulPt_mul_exp (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (m n : ℕ)
-    (P : SchemeHomOver t f) : nsmulPt L t (m * n) P = nsmulPt L t m (nsmulPt L t n P) := by
-  letI := L.pointGroup t
-  rw [← pow_eq_nsmulPt, ← pow_eq_nsmulPt, ← pow_eq_nsmulPt, mul_comm, pow_mul]
-
 end Helpers
 
 theorem fold' {R S T : Type} [CommRing R] [CommRing S] [CommRing T] (a : S →+* T) (b : R →+* S) :

@@ -125,12 +125,6 @@ theorem continuous_archProdIncl : Continuous (archProdIncl F) := by
   exact continuous_finset_noncommProd _ (fun w (k : ArchIsometryProd F) => rowIsometryInclAt₀ F w (k w))
     (fun w => (continuous_rowIsometryInclAt₀ F w).comp (continuous_apply w)) _
 
-theorem isCompact_iSup_range_rowIsometryInclAt₀ :
-    IsCompact ((⨆ w : InfinitePlace F, (rowIsometryInclAt₀ F w).range : Subgroup (AdelicGL2 (𝓞 F) F)) :
-      Set (AdelicGL2 (𝓞 F) F)) := by
-  rw [← archProdIncl_range, MonoidHom.coe_range]
-  exact isCompact_range (continuous_archProdIncl F)
-
 section FdSemisimple
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [CompactSpace H]
@@ -226,15 +220,6 @@ theorem orbitSpan_le_of_mem {φ ψ : AdelicGL2 (𝓞 F) F → ℂ} (h : ψ ∈ o
   rintro _ ⟨k, rfl⟩
   exact archRep_mem_orbitSpan F φ k ψ h
 
-theorem continuous_of_mem_orbitSpan {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) :
-    ∀ ψ ∈ orbitSpan F φ, Continuous ψ := by
-  intro ψ hψ
-  refine Submodule.span_induction ?_ ?_ ?_ ?_ hψ
-  · rintro _ ⟨k, rfl⟩; exact continuous_archRep F hφ k
-  · exact continuous_const
-  · intro a b _ _ ha hb; exact ha.add hb
-  · intro c a _ ha; exact ha.const_smul c
-
 def Ecf : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) where
   carrier := {φ | Continuous φ ∧ FiniteDimensional ℂ (orbitSpan F φ)}
   zero_mem' := by
@@ -265,21 +250,12 @@ def Ecf : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) where
       exact Submodule.smul_mem _ c (mem_orbitSpan_self F a |> archRep_mem_orbitSpan F a k _)
     exact Submodule.finiteDimensional_of_le this
 
-theorem mem_Ecf {φ : AdelicGL2 (𝓞 F) F → ℂ} :
-    φ ∈ Ecf F ↔ Continuous φ ∧ FiniteDimensional ℂ (orbitSpan F φ) := Iff.rfl
-
 theorem archRep_mem_Ecf (k : ArchIsometryProd F) {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : φ ∈ Ecf F) :
     archRep F k φ ∈ Ecf F := by
   refine ⟨continuous_archRep F hφ.1 k, ?_⟩
   haveI := hφ.2
   exact Submodule.finiteDimensional_of_le
     (orbitSpan_le_of_mem F (archRep_mem_orbitSpan F φ k φ (mem_orbitSpan_self F φ)))
-
-theorem orbitSpan_le_Ecf {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : φ ∈ Ecf F) : orbitSpan F φ ≤ Ecf F := by
-  intro ψ hψ
-  refine ⟨continuous_of_mem_orbitSpan F hφ.1 ψ hψ, ?_⟩
-  haveI := hφ.2
-  exact Submodule.finiteDimensional_of_le (orbitSpan_le_of_mem F hψ)
 
 def ρc : Representation ℂ (ArchIsometryProd F) (Ecf F) where
   toFun k := (archRep F k).restrict fun φ hφ => archRep_mem_Ecf F k hφ
@@ -466,12 +442,6 @@ theorem rightTranslate_mem_of_mem_iSup_range' (Z : Submodule ℂ (AdelicGL2 (�
 
 def placeOrbitSpan (w : InfinitePlace F) (φ : AdelicGL2 (𝓞 F) F → ℂ) : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) :=
   Submodule.span ℂ (Set.range fun k : rowIsometrySubgroup₀ w.Completion => rightTranslate F (rowIsometryInclAt₀ F w k) φ)
-
-theorem placeOrbitSpan_mono_of_mem {w : InfinitePlace F} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}
-    (Z : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ))
-    (hZ : ∀ k : rowIsometrySubgroup₀ w.Completion, ∀ z ∈ Z, rightTranslate F (rowIsometryInclAt₀ F w k) z ∈ Z)
-    (hψ : ψ ∈ Z) : placeOrbitSpan F w ψ ≤ Z :=
-  Submodule.span_le.mpr (by rintro _ ⟨k, rfl⟩; exact hZ k ψ hψ)
 
 theorem finiteDimensional_placeOrbitSpan_of_mem_archTypeSubmoduleAt (w : InfinitePlace F) (τ : ArchRepAt F w)
     {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : φ ∈ archTypeSubmoduleAt F w τ) :
@@ -760,9 +730,6 @@ open Representation
 
 def cutc (tys : ArchTypeFamily F) : Submodule ℂ (Ecf F) := (archCutSubmodule F tys).comap (Ecf F).subtype
 
-theorem mem_cutc {tys : ArchTypeFamily F} {φ : Ecf F} :
-    φ ∈ cutc F tys ↔ (φ : AdelicGL2 (𝓞 F) F → ℂ) ∈ archCutSubmodule F tys := Iff.rfl
-
 theorem archProdIncl_mem_iSup (k : ArchIsometryProd F) :
     archProdIncl F k ∈ ⨆ w : InfinitePlace F, (rowIsometryInclAt₀ F w).range := by
   rw [← archProdIncl_range]; exact ⟨k, rfl⟩
@@ -863,37 +830,6 @@ private theorem coann_toSubmodule {k : Type*} [Field k] {G : Type*} [Group G] {V
     (ρ : Representation k G V) (W : Subrepresentation ρ.dual) :
     (coann ρ W).toSubmodule = W.toSubmodule.dualCoannihilator := rfl
 
-theorem Representation.isIrreducible_dual
-    {k : Type*} [Field k] {G : Type*} [Group G] {V : Type*} [AddCommGroup V] [Module k V] [FiniteDimensional k V]
-    (ρ : Representation k G V) [Representation.IsIrreducible ρ] : Representation.IsIrreducible ρ.dual := by
-  have hinj : Function.Injective (Subrepresentation.toSubmodule : Subrepresentation ρ → Submodule k V) :=
-    Subrepresentation.toSubmodule_injective
-  have hinj' : Function.Injective (Subrepresentation.toSubmodule : Subrepresentation ρ.dual → Submodule k (Module.Dual k V)) :=
-    Subrepresentation.toSubmodule_injective
-  have hbot : (⊥ : Subrepresentation ρ).toSubmodule = ⊥ := rfl
-  have htop : (⊤ : Subrepresentation ρ).toSubmodule = ⊤ := rfl
-  have hbot' : (⊥ : Subrepresentation ρ.dual).toSubmodule = ⊥ := rfl
-  have htop' : (⊤ : Subrepresentation ρ.dual).toSubmodule = ⊤ := rfl
-
-  haveI : Nontrivial V := by
-    rw [← Submodule.nontrivial_iff (R := k)]
-    refine ⟨⟨⊥, ⊤, fun h => ?_⟩⟩
-    exact (bot_ne_top : (⊥ : Subrepresentation ρ) ≠ ⊤) (hinj (by rw [hbot, htop, h]))
-  refine { exists_pair_ne := ⟨⊥, ⊤, fun h => ?_⟩, eq_bot_or_eq_top := fun W => ?_ }
-  · have := congrArg Subrepresentation.toSubmodule h
-    rw [hbot', htop'] at this
-    exact (bot_ne_top : (⊥ : Submodule k (Module.Dual k V)) ≠ ⊤) this
-  · haveI : FiniteDimensional k W.toSubmodule := inferInstance
-    have hW : W.toSubmodule = (coann ρ W).toSubmodule.dualAnnihilator := by
-      rw [coann_toSubmodule, Subspace.dualCoannihilator_dualAnnihilator_eq]
-    rcases IsSimpleOrder.eq_bot_or_eq_top (coann ρ W) with h | h
-    · right
-      apply hinj'
-      rw [hW, h, hbot, Submodule.dualAnnihilator_bot, htop']
-    · left
-      apply hinj'
-      rw [hW, h, htop, Submodule.dualAnnihilator_top, hbot']
-
 end FarmE26
 
 section FarmE26C3
@@ -961,24 +897,6 @@ end FarmE26C3
 section FarmE25
 
 open IsSemisimpleModule
-
-theorem map_mem_of_mem_isotypicComponents {R : Type*} [Ring R] {M : Type*} [AddCommGroup M] [Module R M]
-    [IsSemisimpleModule R M] (N : Submodule R M) (f : N →ₗ[R] M) (c : Submodule R M)
-    (hc : c ∈ isotypicComponents R M) (x : N) (hx : (x : M) ∈ c) : f x ∈ c := by
-  obtain ⟨S, hS, rfl⟩ := hc
-  set P : Submodule R N := (isotypicComponent R M S).comap N.subtype with hP
-  have hxP : x ∈ P := hx
-
-  have hiso : IsIsotypicOfType R P S := by
-    refine IsIsotypicOfType.of_injective (IsIsotypicOfType.isotypicComponent R M S)
-      ((N.subtype.restrict (p := P) (q := isotypicComponent R M S) fun y hy => hy)) ?_
-    intro a b h
-    have h' : ((a : N) : M) = ((b : N) : M) := by
-      have := congrArg (fun z : ↥(isotypicComponent R M S) => (z : M)) h
-      simpa [LinearMap.restrict_apply] using this
-    exact Subtype.ext (Subtype.ext h')
-  have hle : P ≤ isotypicComponent R N S := le_isotypicComponent_iff.mpr hiso
-  exact LinearMap.le_comap_isotypicComponent S f (hle hxP)
 
 theorem exists_add_eq_of_isCompl_biSup_isotypicComponents {R : Type*} [Ring R] {M : Type*} [AddCommGroup M]
     [Module R M] [IsSemisimpleModule R M] (good : Set (isotypicComponents R M))

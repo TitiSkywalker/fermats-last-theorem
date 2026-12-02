@@ -48,11 +48,6 @@ lemma weightedTotalDegree_eq_of_isWeightedHomogeneous {φ : MvPolynomial σ K} {
   rw [weightedTotalDegree_coe w φ hφ] at h1
   exact_mod_cast h1
 
-lemma top_eq_self_of_isWeightedHomogeneous {φ : MvPolynomial σ K} {n : ℕ}
-    (h : φ.IsWeightedHomogeneous w n) (hφ : φ ≠ 0) : top w φ = φ := by
-  rw [top, weightedTotalDegree_eq_of_isWeightedHomogeneous w h hφ]
-  exact h.weightedHomogeneousComponent_same
-
 lemma weightedTotalDegree_mul_le (φ ψ : MvPolynomial σ K) :
     weightedTotalDegree w (φ * ψ) ≤ weightedTotalDegree w φ + weightedTotalDegree w ψ := by
   classical

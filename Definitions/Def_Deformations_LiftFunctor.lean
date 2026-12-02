@@ -62,9 +62,4 @@ noncomputable
 def liftFunctor (ρ : (repnFunctor n G 𝓞).obj .residueField) : Subfunctor (repnFunctor n G 𝓞) :=
   .ofIsTerminal _ ProartinianCat.isTerminalResidueField {ρ}
 
-noncomputable
-def deformationFunctor (ρ : (repnFunctor n G 𝓞).obj .residueField) :
-    Subfunctor (repnQuotFunctor n G 𝓞) :=
-  .ofIsTerminal _ ProartinianCat.isTerminalResidueField {(toRepnQuot n G 𝓞).app _ ρ}
-
 end Deformation

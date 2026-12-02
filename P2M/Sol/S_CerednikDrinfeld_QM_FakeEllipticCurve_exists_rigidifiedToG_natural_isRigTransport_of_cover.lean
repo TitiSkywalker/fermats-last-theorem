@@ -57,10 +57,6 @@ theorem isNilpotent_algebraMap_of_algHom {𝒪 : Type} [CommRing 𝒪] (π : �
   rw [← φ.commutes π]
   exact hB.map (φ : B →+* L)
 
-theorem frobTwist_comp {𝒪 : Type} [CommRing 𝒪] (Onr : Type) [CommRing Onr] [Algebra 𝒪 Onr] (Fr : Onr ≃ₐ[𝒪] Onr) (k : ℤ)
-    {B L : Type} [CommRing B] [Algebra 𝒪 B] [CommRing L] [Algebra 𝒪 L] (ψ : Onr →ₐ[𝒪] B) (φ : B →ₐ[𝒪] L) :
-    frobTwist Onr Fr k (φ.comp ψ) = φ.comp (frobTwist Onr Fr k ψ) := rfl
-
 theorem span_range_equivFin_symm_eq_top {B : Type} [CommRing B] (s : Finset B) (hs : Ideal.span (s : Set B) = ⊤) :
     Ideal.span (Set.range (fun i : Fin s.card => ((s.equivFin.symm i : ↥s) : B))) = ⊤ := by
   have hr : Set.range (fun i : Fin s.card => ((s.equivFin.symm i : ↥s) : B)) = (s : Set B) := by
@@ -94,12 +90,6 @@ noncomputable def awayL (𝒪 : Type) [CommRing 𝒪] (B : Type) [CommRing B] [A
         (algebraMap 𝒪 (Localization.Away d) o) = algebraMap 𝒪 (Localization.Away (c * d)) o
     rw [IsScalarTower.algebraMap_apply 𝒪 B (Localization.Away d), IsLocalization.Away.awayToAwayLeft_eq,
       ← IsScalarTower.algebraMap_apply]
-
-theorem awayR_apply (𝒪 : Type) [CommRing 𝒪] (B : Type) [CommRing B] [Algebra 𝒪 B] (c d : B) (z : Localization.Away c) :
-    awayR 𝒪 B c d z = IsLocalization.Away.awayToAwayRight (S := Localization.Away c) c d (P := Localization.Away (c * d)) z := rfl
-
-theorem awayL_apply (𝒪 : Type) [CommRing 𝒪] (B : Type) [CommRing B] [Algebra 𝒪 B] (c d : B) (z : Localization.Away d) :
-    awayL 𝒪 B c d z = IsLocalization.Away.awayToAwayLeft (S := Localization.Away d) d c (P := Localization.Away (c * d)) z := rfl
 
 theorem awayR_algebraMap (𝒪 : Type) [CommRing 𝒪] (B : Type) [CommRing B] [Algebra 𝒪 B] (c d : B) (b : B) :
     awayR 𝒪 B c d (algebraMap B (Localization.Away c) b) = algebraMap B (Localization.Away (c * d)) b :=

@@ -159,8 +159,6 @@ def glueIdeal (W : X.Opens) : Ideal Γ(X, W) where
     obtain ⟨V, i, hxV, hVW, hVU, hmem⟩ := hs x hx
     exact ⟨V, i, hxV, hVW, hVU, by rw [smul_eq_mul, map_mul]; exact Ideal.mul_mem_left _ _ hmem⟩
 
-theorem mem_glueIdeal {W : X.Opens} {s : Γ(X, W)} : s ∈ glueIdeal U g hU hcomp W ↔ ∀ x ∈ W, LocMem U g W s x := Iff.rfl
-
 include hg in
 
 theorem glueIdeal_eq_span (i : ι) (W : X.affineOpens) (h : (W : X.Opens) ≤ U i) :

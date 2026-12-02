@@ -41,8 +41,6 @@ noncomputable def constAlgHom : K →ₐ[κ] LaurentSeries K :=
       show HahnSeries.C (algebraMap κ K c) = algebraMap κ (LaurentSeries K) c
       rw [algebraMap_laurent] }
 
-theorem constAlgHom_apply (b : K) : constAlgHom κ K b = HahnSeries.C b := rfl
-
 theorem linearDisjoint_range : (ι κ K).range.LinearDisjoint (constAlgHom κ K).range := by
   classical
   let b := Module.Basis.ofVectorSpace κ K
@@ -342,12 +340,6 @@ def jq (Δ : Subgroup SL(2, ℤ)) : ↥(ModularCurve.qExpFunctionFieldC κ Δ) �
 
 @[scoped simp] theorem coe_jq (Δ : Subgroup SL(2, ℤ)) (y : ↥(ModularCurve.qExpFunctionFieldC κ Δ)) :
     ((jq κ K Δ y : ↥(ModularCurve.qExpFunctionFieldC K Δ)) : LaurentSeries K) = ι κ K y := rfl
-
-theorem jq_algebraMap (Δ : Subgroup SL(2, ℤ)) (c : κ) :
-    jq κ K Δ (algebraMap κ _ c) = algebraMap K _ (algebraMap κ K c) := by
-  apply Subtype.ext
-  show ι κ K (algebraMap κ (LaurentSeries κ) c) = algebraMap K (LaurentSeries K) (algebraMap κ K c)
-  rw [AlgHom.commutes, IsScalarTower.algebraMap_apply κ K (LaurentSeries K)]
 
 theorem coeffMap_qExpand {R T : Type*} [CommRing R] [CommRing T] (f : R →+* T) (n : ℕ) [NeZero n] (x : LaurentSeries R) :
     ModularCurve.coeffMap f (ModularCurve.qExpand R n x) = ModularCurve.qExpand T n (ModularCurve.coeffMap f x) := by

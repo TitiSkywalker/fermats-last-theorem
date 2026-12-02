@@ -568,17 +568,6 @@ noncomputable def resN (R : RegularProlongation A F Fbar) (N : Subring F)
     have : (⟨((a + b : ↥N) : F), hN _ (a + b).2⟩ : R.integers) = ⟨a, hN a a.2⟩ + ⟨b, hN b b.2⟩ := Subtype.ext rfl
     rw [this, map_add]
 
-theorem resN_apply (R : RegularProlongation A F Fbar) (N : Subring F)
-    (hN : ∀ f : F, f ∈ N → f ∈ R.integers) (g : ↥N) : resN R N hN g = R.residue ⟨g, hN g g.2⟩ := rfl
-
-theorem resN_ne_zero_of_isUnit (R : RegularProlongation A F Fbar) (N : Subring F)
-    (hN : ∀ f : F, f ∈ N → f ∈ R.integers) {g : ↥N} (hg : IsUnit g) : resN R N hN g ≠ 0 := by
-  obtain ⟨g', hg'⟩ := hg.exists_right_inv
-  intro h0
-  have := congrArg (resN R N hN) hg'
-  rw [map_mul, h0, zero_mul, map_one] at this
-  exact zero_ne_one this
-
 end EndLaw
 
 theorem endLawFirst

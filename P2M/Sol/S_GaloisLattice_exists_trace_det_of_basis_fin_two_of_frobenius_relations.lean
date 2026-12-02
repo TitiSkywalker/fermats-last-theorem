@@ -216,8 +216,6 @@ theorem ρV_one : ρV ρ (1 : G) = 1 := by rw [ρV, map_one, map_one]
 
 theorem ρV_mul_inv (σ : G) : ρV ρ σ * ρV ρ σ⁻¹ = 1 := by rw [← ρV_mul, mul_inv_cancel, ρV_one]
 
-theorem ρV_inv_mul (σ : G) : ρV ρ σ⁻¹ * ρV ρ σ = 1 := by rw [← ρV_mul, inv_mul_cancel, ρV_one]
-
 variable (A)
 
 theorem commute_ρV (hcomm : ∀ (σ : G) (g : ι₀) (x : T), ρ σ (A g x) = A g (ρ σ x)) (σ : G)
@@ -567,9 +565,6 @@ theorem Θ.of_ge {c m m' : ℕ} (h : m' ≤ m) {r : Module.End ℚ_[p] (V p T)} 
   obtain ⟨e, rfl⟩ := Nat.exists_eq_add_of_le h
   refine ⟨((p : ℤ_[p]) ^ e) • t, ?_⟩
   rw [ht, pow_add, mul_smul]
-
-theorem Θ.of_eq_ψ {r : Module.End ℚ_[p] (V p T)} {t : 𝕋} (h : r = ψ p T 𝕋 t) :
-    Θ p T 𝕋 0 0 r := ⟨t, by rw [pow_zero, one_smul, pow_zero, one_smul, h]⟩
 
 theorem Θ.cancel {N₀ m : ℕ} {r : Module.End ℚ_[p] (V p T)} (hr : Θ p T 𝕋 N₀ (m + N₀) r) :
     ∃ t : 𝕋, r = ψ p T 𝕋 (((p : ℤ_[p]) ^ m) • t) := by

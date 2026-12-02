@@ -555,27 +555,6 @@ theorem u_equivariant (u : JZero N →+ Dd N ⧸ periodLattice N)
     rw [mul_smul, hgen, hp (heckeOperatorBar N ℓ x) _ hx', map_mul, Module.End.mul_apply]
     rfl
 
-theorem torsion_finite (q m : ℕ) (hq : q ≠ 0) (I : Ideal HeckeAlg) (hqI : (q : HeckeAlg) ∈ I) :
-    (letI := heckeModuleBar N;
-      (Submodule.torsionBySet HeckeAlg (JZero N) (↑(I ^ m) : Set HeckeAlg) : Set (JZero N))).Finite := by
-  letI : Module HeckeAlg (JZero N) := heckeModuleBar N
-  have hcard := ModularCurve.natCard_torsion_jZero_eq_pow_finrank_periodLattice N (q ^ m)
-    (pow_ne_zero m hq)
-  haveI : Finite ↥(Pic0.torsion (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (q ^ m)) := by
-    apply Nat.finite_of_card_ne_zero
-    rw [hcard]
-    exact pow_ne_zero _ (pow_ne_zero m hq)
-  have hfin : (Pic0.torsion (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (q ^ m) :
-      Set (JZero N)).Finite := Set.toFinite _
-  refine hfin.subset fun x hx => ?_
-  have h1 : ((q ^ m : ℕ) : HeckeAlg) ∈ I ^ m := by
-    rw [Nat.cast_pow]
-    exact Ideal.pow_mem_pow hqI m
-  have h2 := (Submodule.mem_torsionBySet_iff _ _).mp hx ⟨_, h1⟩
-  change ((q ^ m : ℕ) : HeckeAlg) • x = 0 at h2
-  rw [Nat.cast_smul_eq_nsmul, ← natCast_zsmul] at h2
-  exact (Pic0.mem_torsion (K := AlgebraicClosure ℚ) (F := modularFunctionFieldBar N)).mpr h2
-
 theorem le_pow_self {q : ℕ} (hq : 1 < q) (n : ℕ) : n ≤ q ^ n := (Nat.lt_pow_self hq).le
 
 set_option maxHeartbeats 6400000 in

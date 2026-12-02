@@ -55,10 +55,6 @@ theorem add_mem_L {f₁ f₂ : T} (h₁ : f₁ ∈ L B y) (h₂ : f₂ ∈ L B y
   calc (f₁ + f₂) * ((k₁ : T) * k₂) = (f₁ * k₁) * k₂ + (f₂ * k₂) * k₁ := by ring
     _ = g₁ * k₂ + g₂ * k₁ := by rw [e₁, e₂]
 
-theorem neg_mem_L {f : T} (h : f ∈ L B y) : -f ∈ L B y := by
-  obtain ⟨g, k, hk, e⟩ := h
-  exact ⟨-g, k, hk, by simp [← e]⟩
-
 theorem mul_mem_M {f₁ f₂ : T} (h₁ : f₁ ∈ L B y) (h₂ : f₂ ∈ M B y) : f₁ * f₂ ∈ M B y := by
   obtain ⟨g₁, k₁, hk₁, e₁⟩ := h₁
   obtain ⟨g₂, k₂, hk₂, hg₂, e₂⟩ := h₂
@@ -226,10 +222,6 @@ section MfromL
 
 variable (B₁ B₂ : Subalgebra A T) (y₁ : Ideal ↥B₁) (y₂ : Ideal ↥B₂) [y₁.IsPrime] [y₂.IsPrime]
 
-theorem M_eq_of_L_eq (h : L B₁ y₁ = L B₂ y₂) : M B₁ y₁ = M B₂ y₂ := by
-  ext f
-  rw [mem_M_iff B₁ y₁, mem_M_iff B₂ y₂, h]
-
 end MfromL
 
 section Transport
@@ -263,24 +255,6 @@ theorem mem_L_transport_iff (hσ : ∀ b : ↥B, σ b ∈ B) (𝔶 : Ideal ↥B)
     · rw [mem_transport_iff]
       have : (⟨σ.symm (σ (k : T)), hσ' ⟨σ k, hσ k⟩⟩ : ↥B) = k := Subtype.ext (by simp)
       rw [this]; exact hk
-    · show f * σ (k : T) = σ (g : T)
-      rw [← e, map_mul, AlgEquiv.apply_symm_apply]
-
-theorem mem_M_transport_iff (hσ : ∀ b : ↥B, σ b ∈ B) (𝔶 : Ideal ↥B) (f : T) :
-    f ∈ M B (transport B σ hσ' 𝔶) ↔ σ.symm f ∈ M B 𝔶 := by
-  constructor
-  · rintro ⟨g, k, hk, hg, e⟩
-    refine ⟨⟨σ.symm g, hσ' g⟩, ⟨σ.symm k, hσ' k⟩, hk, hg, ?_⟩
-    show σ.symm f * σ.symm (k : T) = σ.symm (g : T)
-    rw [← map_mul, e]
-  · rintro ⟨g, k, hk, hg, e⟩
-    refine ⟨⟨σ g, hσ g⟩, ⟨σ k, hσ k⟩, ?_, ?_, ?_⟩
-    · rw [mem_transport_iff]
-      have : (⟨σ.symm (σ (k : T)), hσ' ⟨σ k, hσ k⟩⟩ : ↥B) = k := Subtype.ext (by simp)
-      rw [this]; exact hk
-    · rw [mem_transport_iff]
-      have : (⟨σ.symm (σ (g : T)), hσ' ⟨σ g, hσ g⟩⟩ : ↥B) = g := Subtype.ext (by simp)
-      rw [this]; exact hg
     · show f * σ (k : T) = σ (g : T)
       rw [← e, map_mul, AlgEquiv.apply_symm_apply]
 

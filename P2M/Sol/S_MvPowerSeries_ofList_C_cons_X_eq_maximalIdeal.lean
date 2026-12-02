@@ -29,9 +29,6 @@ def vanishIdeal (S : Set σ) (𝔞 : Ideal R) : Ideal (MvPowerSeries σ R) where
     have hmj := hm j hj
     omega
 
-theorem mem_vanishIdeal_iff {S : Set σ} {𝔞 : Ideal R} {φ : MvPowerSeries σ R} :
-    φ ∈ vanishIdeal S 𝔞 ↔ ∀ m : σ →₀ ℕ, (∀ j ∈ S, m j = 0) → coeff m φ ∈ 𝔞 := Iff.rfl
-
 theorem X_mem_vanishIdeal {S : Set σ} (𝔞 : Ideal R) {j : σ} (hj : j ∈ S) :
     (X j : MvPowerSeries σ R) ∈ vanishIdeal S 𝔞 := by
   classical
@@ -122,22 +119,6 @@ theorem vanishIdeal_bot_eq (S : Finset σ) :
   rw [Ideal.span_singleton_eq_bot.mpr rfl] at h
   rw [h, map_zero, Ideal.span_singleton_eq_bot.mpr rfl, bot_sup_eq]
 
-theorem mem_vanishIdeal_of_X_mul_mem {S : Set σ} {𝔞 : Ideal R} {i : σ} (hi : i ∉ S)
-    {φ : MvPowerSeries σ R} (h : X i * φ ∈ vanishIdeal S 𝔞) : φ ∈ vanishIdeal S 𝔞 := by
-  intro m hm
-  have := h (Finsupp.single i 1 + m) fun j hj => by
-    have hji : j ≠ i := fun e => hi (e ▸ hj)
-    rw [Finsupp.add_apply, Finsupp.single_eq_of_ne hji, hm j hj]
-  rwa [X_def, coeff_add_monomial_mul, one_mul] at this
-
-theorem mem_vanishIdeal_of_C_mul_mem {S : Set σ} {a : R} (ha : a ∈ nonZeroDivisors R)
-    {φ : MvPowerSeries σ R} (h : C a * φ ∈ vanishIdeal S (⊥ : Ideal R)) :
-    φ ∈ vanishIdeal S (⊥ : Ideal R) := by
-  intro m hm
-  have := h m hm
-  rw [coeff_C_mul, Ideal.mem_bot] at this
-  exact Ideal.mem_bot.mpr ((mem_nonZeroDivisors_iff.mp ha).1 _ this)
-
 theorem setOf_mem_take_ofFn {α : Type*} {n : ℕ} (f : Fin n → α) (i : ℕ) :
     {x | x ∈ (List.ofFn f).take i} = f '' {j : Fin n | (j : ℕ) < i} := by
   ext x
@@ -167,48 +148,11 @@ theorem ofList_ofFn_X {n : ℕ} :
   ext j
   simp
 
-theorem ideal_smul_top_eq {A : Type*} [CommRing A] (I : Ideal A) :
-    (I • ⊤ : Submodule A A) = I := by
-  rw [smul_eq_mul, Ideal.mul_top]
-
-theorem isWeaklyRegular_X (n : ℕ) :
-    RingTheory.Sequence.IsWeaklyRegular (MvPowerSeries (Fin n) R)
-      (List.ofFn (X : Fin n → MvPowerSeries (Fin n) R)) := by
-  refine ⟨fun i hi => ?_⟩
-  rw [ofList_take_ofFn_X, ideal_smul_top_eq, isSMulRegular_quotient_iff_mem_of_smul_mem]
-  intro φ hφ
-  rw [List.getElem_ofFn, smul_eq_mul] at hφ
-  refine mem_vanishIdeal_of_X_mul_mem ?_ hφ
-  simp
-
-theorem isWeaklyRegular_X_append_C (n : ℕ) {ϖ : R} (hϖ : ϖ ∈ nonZeroDivisors R) :
-    RingTheory.Sequence.IsWeaklyRegular (MvPowerSeries (Fin n) R)
-      (List.ofFn (X : Fin n → MvPowerSeries (Fin n) R) ++ [C ϖ]) := by
-  rw [RingTheory.Sequence.isWeaklyRegular_append_iff]
-  refine ⟨isWeaklyRegular_X n, ?_⟩
-  rw [RingTheory.Sequence.isWeaklyRegular_singleton_iff, ofList_ofFn_X, ideal_smul_top_eq,
-    isSMulRegular_quotient_iff_mem_of_smul_mem]
-  intro φ hφ
-  rw [smul_eq_mul] at hφ
-  exact mem_vanishIdeal_of_C_mul_mem hϖ hφ
-
 theorem ofList_X_append_C (n : ℕ) (ϖ : R) :
     Ideal.ofList (List.ofFn (X : Fin n → MvPowerSeries (Fin n) R) ++ [C ϖ]) =
       vanishIdeal (Set.univ : Set (Fin n)) (Ideal.span {ϖ}) := by
   rw [Ideal.ofList_append, Ideal.ofList_singleton, ofList_ofFn_X, ← Finset.coe_univ,
     vanishIdeal_bot_eq, vanishIdeal_eq_of_principal, sup_comm]
-
-theorem isRegular_X_append_C (n : ℕ) {ϖ : R} (hϖ : ϖ ∈ nonZeroDivisors R) (hu : ¬IsUnit ϖ) :
-    RingTheory.Sequence.IsRegular (MvPowerSeries (Fin n) R)
-      (List.ofFn (X : Fin n → MvPowerSeries (Fin n) R) ++ [C ϖ]) := by
-  refine ⟨isWeaklyRegular_X_append_C n hϖ, ?_⟩
-  rw [ofList_X_append_C, ideal_smul_top_eq]
-  intro h
-  have h1 : (1 : MvPowerSeries (Fin n) R) ∈ vanishIdeal (Set.univ : Set (Fin n)) (Ideal.span {ϖ}) := by
-    rw [← h]; trivial
-  have := h1 0 (by simp)
-  rw [coeff_zero_one, Ideal.mem_span_singleton] at this
-  exact hu (isUnit_of_dvd_one this)
 
 theorem ofList_X_append_C_eq_maximalIdeal [IsLocalRing R] (n : ℕ) {ϖ : R}
     (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ}) :
@@ -233,36 +177,6 @@ theorem ofList_X_append_C_eq_maximalIdeal [IsLocalRing R] (n : ℕ) {ϖ : R}
     subst hm0
     rw [← hϖ, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, coeff_zero_eq_constantCoeff]
     exact fun hc => hφ (isUnit_iff_constantCoeff.mpr hc)
-
-theorem isRegular_C_cons_X (n : ℕ) {ϖ : R} (hϖ : ϖ ∈ nonZeroDivisors R) (hu : ¬IsUnit ϖ) :
-    RingTheory.Sequence.IsRegular (MvPowerSeries (Fin n) R)
-      (C ϖ :: List.ofFn (X : Fin n → MvPowerSeries (Fin n) R)) := by
-  have hperm : Ideal.ofList (C ϖ :: List.ofFn (X : Fin n → MvPowerSeries (Fin n) R)) =
-      Ideal.ofList (List.ofFn (X : Fin n → MvPowerSeries (Fin n) R) ++ [C ϖ]) := by
-    rw [Ideal.ofList_cons, Ideal.ofList_append, Ideal.ofList_singleton, sup_comm]
-  refine ⟨⟨fun i hi => ?_⟩, ?_⟩
-  · rw [isSMulRegular_quotient_iff_mem_of_smul_mem]
-    intro φ hφ
-    cases i with
-    | zero =>
-      simp only [List.take_zero, Ideal.ofList_nil, Submodule.bot_smul, Submodule.mem_bot,
-        List.getElem_cons_zero] at hφ ⊢
-      rw [smul_eq_mul] at hφ
-
-      ext m
-      have := congrArg (coeff m) hφ
-      rw [coeff_C_mul, map_zero] at this
-      rw [map_zero]
-      exact (mem_nonZeroDivisors_iff.mp hϖ).1 _ this
-    | succ k =>
-      simp only [List.take_succ_cons, List.getElem_cons_succ, List.getElem_ofFn] at hφ ⊢
-      rw [Ideal.ofList_cons, ofList_take_ofFn_X, vanishIdeal_bot_eq, ← vanishIdeal_eq_of_principal,
-        ideal_smul_top_eq] at hφ ⊢
-      rw [smul_eq_mul] at hφ
-      refine mem_vanishIdeal_of_X_mul_mem ?_ hφ
-      simp
-  · rw [hperm]
-    exact (isRegular_X_append_C n hϖ hu).top_ne_smul
 
 theorem ofList_C_cons_X_eq_maximalIdeal [IsLocalRing R] (n : ℕ) {ϖ : R}
     (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ}) :

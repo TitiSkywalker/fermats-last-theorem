@@ -178,22 +178,6 @@ scoped instance : Nonempty (OpenIdx B) :=
   ⟨⟨maximalIdeal B, isOpen_maximalIdeal_of_isProartinian,
     (maximalIdeal.isMaximal B).ne_top⟩⟩
 
-def OpenIdx.inf (I J : OpenIdx B) : OpenIdx B :=
-  ⟨I.1 ⊓ J.1, IsOpen.inter I.2.1 J.2.1,
-    fun h ↦ I.2.2 (top_le_iff.mp (h.symm.trans_le inf_le_left))⟩
-
-variable {B} in
-omit [IsLocalRing 𝓞] in
-lemma OpenIdx.inf_le_left (I J : OpenIdx B) : OpenIdx.inf B I J ≤ I := by
-  change I.1 ⊓ J.1 ≤ I.1
-  exact _root_.inf_le_left
-
-variable {B} in
-omit [IsLocalRing 𝓞] in
-lemma OpenIdx.inf_le_right (I J : OpenIdx B) : OpenIdx.inf B I J ≤ J := by
-  change I.1 ⊓ J.1 ≤ J.1
-  exact _root_.inf_le_right
-
 variable {B} (I : OpenIdx B)
 
 scoped instance quot_nontrivial : Nontrivial (B ⧸ I.1) := Ideal.Quotient.nontrivial_iff.2 I.2.2
@@ -252,9 +236,6 @@ lemma quotMk_quotFactor {I J : OpenIdx B} (h : I ≤ J) :
 noncomputable def quotLiftHom {C : ProartinianCat 𝓞} (g : B ⟶ C) (hg : ∀ x ∈ I.1, g.hom x = 0) :
     quotObj I ⟶ C :=
   ⟨{ Ideal.Quotient.liftₐ I.1 (g.hom : B →ₐ[𝓞] C) hg with cont := continuous_of_discreteTopology }⟩
-
-lemma quotLiftHom_mk {C : ProartinianCat 𝓞} (g : B ⟶ C) (hg : ∀ x ∈ I.1, g.hom x = 0) (b : B) :
-    (quotLiftHom I g hg).hom (Ideal.Quotient.mk I.1 b) = g.hom b := rfl
 
 lemma quotMk_quotLiftHom {C : ProartinianCat 𝓞} (g : B ⟶ C) (hg : ∀ x ∈ I.1, g.hom x = 0) :
     quotMk I ≫ quotLiftHom I g hg = g := by

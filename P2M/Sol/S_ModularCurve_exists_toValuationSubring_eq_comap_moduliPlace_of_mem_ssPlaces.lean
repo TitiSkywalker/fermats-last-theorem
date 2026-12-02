@@ -45,9 +45,6 @@ theorem mem_transport_iff (e : F ≃ₐ[K] G) (v : Place K F) (y : G) :
     y ∈ (transport e v).toValuationSubring ↔ e.symm y ∈ v.toValuationSubring :=
   Iff.rfl
 
-theorem transport_injective (e : F ≃ₐ[K] G) : Function.Injective (transport e) :=
-  (Place.congrEquiv e.toRingEquiv (algebraMap_comm e)).injective
-
 theorem ord_transport (e : F ≃ₐ[K] G) (v : Place K F) (f : F) :
     (transport e v).ord (e f) = v.ord f :=
   Place.ord_congrRingEquiv e.toRingEquiv (algebraMap_comm e) v f
@@ -57,16 +54,6 @@ theorem transport_transport_symm (e : F ≃ₐ[K] G) (P : Place K G) :
   ext1
   refine SetLike.ext fun y => ?_
   rw [mem_transport_iff, mem_transport_iff, AlgEquiv.symm_symm, AlgEquiv.apply_symm_apply]
-
-theorem transport_symm_transport (e : F ≃ₐ[K] G) (P : Place K F) :
-    transport e.symm (transport e P) = P := by
-  have h := transport_transport_symm e.symm P
-  rwa [AlgEquiv.symm_symm] at h
-
-theorem ord_transport_symm (e : F ≃ₐ[K] G) (P : Place K G) (f : F) :
-    (transport e.symm P).ord f = P.ord (e f) := by
-  conv_rhs => rw [← transport_transport_symm e P]
-  rw [ord_transport]
 
 end PlaceCalculus
 
@@ -95,10 +82,6 @@ def eC : modularFunctionFieldFullC K N ≃ₐ[K] modularFunctionFieldC K N :=
 @[scoped simp] theorem coe_eC (x : modularFunctionFieldFullC K N) :
     ((eC hqN x : modularFunctionFieldC K N) : LaurentSeries K) = x :=
   coe_equivOfEq K (fieldC_eq hqN).symm x
-
-theorem coe_eC_symm (x : modularFunctionFieldC K N) :
-    (((eC hqN).symm x : modularFunctionFieldFullC K N) : LaurentSeries K) = x := by
-  rw [← coe_eC hqN ((eC hqN).symm x), AlgEquiv.apply_symm_apply]
 
 theorem eC_jF : eC hqN (jF K N) = jGeomGen K N :=
   Subtype.ext (coe_eC hqN (jF K N))

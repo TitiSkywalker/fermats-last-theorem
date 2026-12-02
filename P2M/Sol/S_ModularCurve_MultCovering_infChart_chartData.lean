@@ -14,28 +14,3 @@ set_option autoImplicit false
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.MultCovering
 
-theorem solution {ι : Type} [Fintype ι] (p : ℕ) [Fact p.Prime]
-    (t : ι → ↥(modularFunctionFieldBar (1 * p))) (ht : ∀ l, t l ≠ 0) :
-    ∃ B : ℕ, ∀ (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-      [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A),
-      ∀ l : ι, ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ (p : AlgebraicClosure ℚ) ^ B * c ∈ A ∧
-        (p : AlgebraicClosure ℚ) ^ B * c⁻¹ ∈ A ∧
-        ∃ h : c • t l ∈ (infChart Γ).integers, (infChart Γ).residue ⟨c • t l, h⟩ ≠ 0 := by
-  obtain ⟨B, hB⟩ := ModularCurve.exists_uniform_window_smul_mem_integers_of_qCoeff_criterion_of_ne_zero
-    (1 * p) t ht p Fact.out
-  refine ⟨B, fun A hA _ _ Γ l => ?_⟩
-  have hcrit : ∀ f : ↥(modularFunctionFieldBar (1 * p)),
-      (∀ k : ℤ, (f : LaurentSeries (AlgebraicClosure ℚ)).coeff k ∈ A) →
-      (∃ k : ℤ, (f : LaurentSeries (AlgebraicClosure ℚ)).coeff k ∉ A.nonunits) →
-      ∃ h : f ∈ (infChart Γ).integers, (infChart Γ).residue ⟨f, h⟩ ≠ 0 := by
-    intro f hf hu
-    obtain ⟨k, hk⟩ := hu
-    have hu' : IsUnit (⟨(f : LaurentSeries (AlgebraicClosure ℚ)).coeff k, hf k⟩ : ↥A) := by
-      rw [show ((f : LaurentSeries (AlgebraicClosure ℚ)).coeff k) =
-          (((⟨_, hf k⟩ : ↥A)) : AlgebraicClosure ℚ) from rfl, ValuationSubring.coe_mem_nonunits_iff,
-        IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at hk
-      exact hk
-    rw [infChart_def]
-    exact ModularCurve.PlaceSpecialization.LevelOneProlongationPair.chartFst_mem_integers_residue_ne_zero_of_qCoeff
-      Γ.R Γ.S₁ Γ.Wn Γ.hWn Γ.supply f hf ⟨k, hu'⟩
-  exact hB A hA _ (infChart Γ) hcrit l

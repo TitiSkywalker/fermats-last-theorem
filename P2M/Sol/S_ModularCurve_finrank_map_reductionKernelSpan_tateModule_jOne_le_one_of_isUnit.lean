@@ -161,9 +161,6 @@ noncomputable def iota : ℚ_[p] →+* K :=
 theorem iota_algebraMap (a : ℤ_[p]) : iota K (algebraMap ℤ_[p] ℚ_[p] a) = algebraMap ℤ_[p] K a :=
   IsLocalization.lift_eq _ a
 
-theorem iota_coe (a : ℤ_[p]) : iota K (a : ℚ_[p]) = algebraMap ℤ_[p] K a :=
-  iota_algebraMap K a
-
 noncomputable def iotaLin : ℚ_[p] →ₗ[ℤ_[p]] K where
   toFun := iota K
   map_add' := (iota K).map_add

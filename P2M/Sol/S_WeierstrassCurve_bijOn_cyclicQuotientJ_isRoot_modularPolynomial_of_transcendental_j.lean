@@ -52,8 +52,6 @@ variable {Ω : Type v} [Field Ω]
 abbrev fib (Φ : Polynomial (Polynomial ℤ)) (a : Ω) : Polynomial Ω :=
   Φ.map (Polynomial.eval₂RingHom (Int.castRingHom Ω) a)
 
-theorem fib_eq_fibrePoly (Φ : Polynomial (Polynomial ℤ)) (a : Ω) : fib Φ a = fibrePoly Φ a := rfl
-
 theorem monic_fib {N : ℕ} [NeZero N] (data : ModularPolynomialData N) (a : Ω) : (fib data.Φ a).Monic :=
   data.monic.map _
 

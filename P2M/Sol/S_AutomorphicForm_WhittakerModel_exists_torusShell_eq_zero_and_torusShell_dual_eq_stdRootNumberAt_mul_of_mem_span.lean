@@ -428,10 +428,6 @@ theorem isClosed_UF : IsClosed {y : p.adicCompletion ℚ | Valued.v y = 1} := by
   rw [UF_eq_diff]
   exact (isClosed_ball p _).sdiff (isOpen_ball p _)
 
-theorem isOpen_UF : IsOpen {y : p.adicCompletion ℚ | Valued.v y = 1} := by
-  rw [UF_eq_diff]
-  exact (isOpen_ball p _).sdiff (isClosed_ball p _)
-
 theorem isCompact_UF : IsCompact {y : p.adicCompletion ℚ | Valued.v y = 1} := by
   have hint : IsCompact {x : p.adicCompletion ℚ | Valued.v x ≤ WithZero.exp 0} := by
     have : ((p.adicCompletionIntegers ℚ : Set (p.adicCompletion ℚ))) = {x | Valued.v x ≤ WithZero.exp 0} := by
@@ -457,8 +453,6 @@ theorem image_val_USet : Units.val '' USet p = {u : p.adicCompletion ℚ | Value
 theorem isCompact_USet : IsCompact (USet p) := by
   rw [Units.isEmbedding_val₀.isCompact_iff, image_val_USet]
   exact isCompact_UF p
-
-theorem isOpen_USet : IsOpen (USet p) := (isOpen_UF p).preimage Units.continuous_val
 
 theorem measurableSet_USet : MeasurableSet (USet p) :=
   ((isClosed_UF p).preimage Units.continuous_val).measurableSet

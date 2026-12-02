@@ -49,10 +49,6 @@ noncomputable def mpowAddIso (M : C) (a : ℕ) : ∀ b : ℕ, mpow M a ⊗ mpow 
 
 end
 
-theorem tpow_eq_mpow {X : Scheme.{0}} (M : X.Modules) : ∀ n : ℕ, Scheme.Modules.tpow M n = mpow M n
-  | 0 => rfl
-  | n + 1 => by rw [Scheme.Modules.tpow, mpow, tpow_eq_mpow M n]
-
 theorem locIsoOnBase_of_iso {S : Type} [CommRing S] {X : Scheme.{0}} (g : X ⟶ Spec (CommRingCat.of S))
     {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' := fun s =>
   ⟨⊤, trivial, ⟨(Scheme.Modules.pullback (g ⁻¹ᵁ ⊤).ι).mapIso e⟩⟩

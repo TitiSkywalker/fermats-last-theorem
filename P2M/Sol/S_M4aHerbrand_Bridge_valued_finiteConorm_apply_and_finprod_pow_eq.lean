@@ -32,10 +32,6 @@ def expAt (x : (FiniteAdeleRing R F)ˣ) (v : HeightOneSpectrum R) : ℤ := -log 
 lemma expAt_def (x : (FiniteAdeleRing R F)ˣ) (v : HeightOneSpectrum R) :
     expAt R F x v = -log (Valued.v ((x : FiniteAdeleRing R F) v)) := rfl
 
-lemma valued_ne_zero (x : (FiniteAdeleRing R F)ˣ) (v : HeightOneSpectrum R) : Valued.v ((x : FiniteAdeleRing R F) v) ≠ 0 := by
-  have h : IsUnit ((x : FiniteAdeleRing R F) v) := (Units.map (RestrictedProduct.evalRingHom _ v).toMonoidHom x).isUnit
-  exact (Valuation.ne_zero_iff _).2 h.ne_zero
-
 lemma expAt_eq_zero_of_integral {x : (FiniteAdeleRing R F)ˣ} {v : HeightOneSpectrum R}
     (h1 : (x : FiniteAdeleRing R F) v ∈ v.adicCompletionIntegers F)
     (h2 : ((x⁻¹ : (FiniteAdeleRing R F)ˣ) : FiniteAdeleRing R F) v ∈ v.adicCompletionIntegers F) :
@@ -90,9 +86,6 @@ variable (R : Type*) [CommRing R] [IsDedekindDomain R] (F : Type*) [Field F] [Al
 
 def content (x : (FiniteAdeleRing R F)ˣ) : FractionalIdeal R⁰ F :=
   ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ F) ^ expAt R F x v
-
-lemma content_def (x : (FiniteAdeleRing R F)ˣ) :
-    content R F x = ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ F) ^ (-log (Valued.v ((x : FiniteAdeleRing R F) v))) := rfl
 
 omit [IsDedekindDomain R] in
 lemma coeIdeal_asIdeal_ne_zero (v : HeightOneSpectrum R) : (v.asIdeal : FractionalIdeal R⁰ F) ≠ 0 :=

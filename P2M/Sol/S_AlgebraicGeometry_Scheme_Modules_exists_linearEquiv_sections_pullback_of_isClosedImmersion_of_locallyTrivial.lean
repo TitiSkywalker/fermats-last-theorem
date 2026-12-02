@@ -345,8 +345,6 @@ def ρlin : Γ(M, U) →ₗ[Γ(X, U)] N' U hU M where
   map_add' x y := map_add _ x y
   map_smul' b m := ρ_smul U hU M b m
 
-theorem ρlin_apply (m : Γ(M, U)) : ρlin U hU M m = ρ U hU M m := rfl
-
 end AlgebraicGeometry.Scheme.Modules.SectionsCI
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial.AlgebraicGeometry P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial.AlgebraicGeometry.Scheme P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules.SectionsCI"
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial.AlgebraicGeometry P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial.AlgebraicGeometry.Scheme P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_sections_pullback_of_isClosedImmersion_of_locallyTrivial.AlgebraicGeometry.Scheme.Modules"
@@ -372,8 +370,6 @@ def ρR : Γ(M, U) ≃ₗ[Γ(X, U)] N' U hU M :=
     invFun := (Equiv.ofBijective _ (bijective_ρ U hU M)).invFun
     left_inv := (Equiv.ofBijective _ (bijective_ρ U hU M)).left_inv
     right_inv := (Equiv.ofBijective _ (bijective_ρ U hU M)).right_inv }
-
-theorem ρR_apply (m : Γ(M, U)) : ρR U hU M m = ρ U hU M m := rfl
 
 abbrev T₁ : Type u := ((ModuleCat.extendScalars (i.app U).hom).obj (N' U hU M) : Type u)
 
@@ -585,9 +581,6 @@ def ηR : letI := instRP i U M
     map_smul' := fun r m => by
       show η i U M (r • m) = ((i.app U).hom r) • η i U M m
       exact unit_smul i U M r m }
-
-theorem ηR_apply (m : Γ(M, U)) : letI := instRP i U M
-    ηR i U M m = η i U M m := rfl
 
 def e₀ : letI : Algebra Γ(X, U) Γ(Y, i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
     Γ(Y, i ⁻¹ᵁ U) ⊗[Γ(X, U)] Γ(M, U) →ₗ[Γ(Y, i ⁻¹ᵁ U)] P i U M :=

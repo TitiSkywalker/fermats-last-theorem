@@ -46,12 +46,6 @@ theorem coeffMap_algebraMap' {L L' : Type*} [Field L] [Field L'] (φ : L →+* L
     coeffMap φ (algebraMap L (LaurentSeries L) c) = algebraMap L' (LaurentSeries L') (φ c) := by
   rw [algebraMap_laurentSeries_eq_single, algebraMap_laurentSeries_eq_single, coeffMap_single]
 
-theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (hf : Function.Injective f) :
-    Function.Injective (coeffMap f) := by
-  intro x y h
-  ext k
-  exact hf (by have := congrArg (fun z : LaurentSeries S => z.coeff k) h; exact this)
-
 theorem coeffMap_mem_laurentBaseChange_of_mem {L L' : Type*} [Field L] [Field L'] [Algebra ℚ L] [Algebra ℚ L']
     (φ : L →+* L') (hφ : ∀ r : ℚ, φ (algebraMap ℚ L r) = algebraMap ℚ L' r)
     (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) {x : LaurentSeries L} (hx : x ∈ laurentBaseChange L F₀) :
@@ -121,16 +115,6 @@ theorem exists_finiteDimensional_mem_laurentBaseChange (F₀ : IntermediateField
     obtain ⟨h1, e1⟩ := lift K₂ (K₂ ⊔ K₃) le_sup_left g hg
     obtain ⟨h2, e2⟩ := lift K₃ (K₂ ⊔ K₃) le_sup_right g' hg'
     exact ⟨K₂ ⊔ K₃, IntermediateField.finiteDimensional_sup K₂ K₃, _, Subfield.mul_mem _ h1 h2, by rw [map_mul, e1, e2]⟩
-
-theorem coeffMap_inclusion_mem_and_eq (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
-    (K₂ K₃ : IntermediateField ℚ (AlgebraicClosure ℚ)) (h : K₂ ≤ K₃) (g : LaurentSeries ↥K₂)
-    (hg : g ∈ laurentBaseChange ↥K₂ F₀) :
-    coeffMap (IntermediateField.inclusion h).toRingHom g ∈ laurentBaseChange ↥K₃ F₀ ∧
-      coeffMap (algebraMap ↥K₃ (AlgebraicClosure ℚ)) (coeffMap (IntermediateField.inclusion h).toRingHom g) =
-        coeffMap (algebraMap ↥K₂ (AlgebraicClosure ℚ)) g := by
-  refine ⟨coeffMap_mem_laurentBaseChange_of_mem _ (fun r => ?_) F₀ hg, ?_⟩
-  · apply Subtype.ext; simp
-  · rw [coeffMap_comp]; rfl
 
 end L1BExh
 

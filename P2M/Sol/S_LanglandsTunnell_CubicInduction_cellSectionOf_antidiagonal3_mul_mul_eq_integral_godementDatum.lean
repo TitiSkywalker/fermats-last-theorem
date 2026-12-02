@@ -78,9 +78,6 @@ theorem leftBlock_mul (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) (Z : M
   ext i j
   simp only [leftBlock, Matrix.mul_apply, Matrix.of_apply]
 
-theorem leftBlock_apply (Z : Matrix (Fin 2) (Fin 3) (p.adicCompletion ℚ)) (i j : Fin 2) :
-    leftBlock p Z i j = Z i (Fin.castSucc j) := rfl
-
 theorem det_leftBlock (Z : Matrix (Fin 2) (Fin 3) (p.adicCompletion ℚ)) :
     (leftBlock p Z).det = Z 0 0 * Z 1 1 - Z 0 1 * Z 1 0 := by
   rw [Matrix.det_fin_two]

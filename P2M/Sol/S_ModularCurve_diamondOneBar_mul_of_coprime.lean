@@ -375,23 +375,6 @@ theorem isDiamondAut_trans {d e : ℕ} {σ τ : x1FunctionField M ≃ₐ[ℚ] x1
   apply mul_right_cancel₀ (slashQExpC_ne_zero hg' hg0' hγe)
   linear_combination (slashQExpC k g γ) * H2 + E3
 
-theorem diamondAut_comm (M d e : ℕ) :
-    (diamondAut M d).trans (diamondAut M e) = (diamondAut M e).trans (diamondAut M d) := by
-  rcases Classical.em (∃ σ : x1FunctionField M ≃ₐ[ℚ] x1FunctionField M, IsDiamondAut M d σ)
-    with hd | hd
-  · rcases Classical.em (∃ σ : x1FunctionField M ≃ₐ[ℚ] x1FunctionField M, IsDiamondAut M e σ)
-      with he | he
-    · have h1 := isDiamondAut_trans (isDiamondAut_diamondAut hd) (isDiamondAut_diamondAut he)
-      have h2 := isDiamondAut_trans (isDiamondAut_diamondAut he) (isDiamondAut_diamondAut hd)
-      rw [Nat.mul_comm] at h2
-      exact isDiamondAut_unique h1 h2
-    · rw [diamondAut_of_not he]
-      ext x
-      rfl
-  · rw [diamondAut_of_not hd]
-    ext x
-    rfl
-
 end Diamond
 
 section BaseChange
@@ -419,31 +402,6 @@ theorem isBaseChangeAutOf_trans {σ₀ σ₁ : F₀ ≃ₐ[ℚ] F₀}
     Subtype.ext (h y)
   rw [e]
   exact h' (σ₀ y)
-
-theorem baseChangeAut_refl :
-    baseChangeAut L (AlgEquiv.refl : F₀ ≃ₐ[ℚ] F₀) = AlgEquiv.refl := by
-  have h0 : IsBaseChangeAutOf L (AlgEquiv.refl : F₀ ≃ₐ[ℚ] F₀) AlgEquiv.refl := fun _ => rfl
-  exact isBaseChangeAutOf_unique (isBaseChangeAutOf_baseChangeAut ⟨_, h0⟩) h0
-
-theorem diamondAutBar_comm (M d e : ℕ) :
-    (diamondAutBar M d).trans (diamondAutBar M e) = (diamondAutBar M e).trans (diamondAutBar M d) := by
-  have hcomm := diamondAut_comm M d e
-  rcases Classical.em (∃ τ : x1FunctionFieldBar M ≃ₐ[AlgebraicClosure ℚ] x1FunctionFieldBar M,
-      IsBaseChangeAutOf (AlgebraicClosure ℚ) (diamondAut M d) τ) with hd | hd
-  · rcases Classical.em (∃ τ : x1FunctionFieldBar M ≃ₐ[AlgebraicClosure ℚ] x1FunctionFieldBar M,
-        IsBaseChangeAutOf (AlgebraicClosure ℚ) (diamondAut M e) τ) with he | he
-    · have h1 := isBaseChangeAutOf_trans (isBaseChangeAutOf_baseChangeAut hd)
-        (isBaseChangeAutOf_baseChangeAut he)
-      have h2 := isBaseChangeAutOf_trans (isBaseChangeAutOf_baseChangeAut he)
-        (isBaseChangeAutOf_baseChangeAut hd)
-      rw [← hcomm] at h2
-      exact isBaseChangeAutOf_unique h1 h2
-    · rw [diamondAutBar, diamondAutBar, baseChangeAut_of_not he]
-      ext x
-      rfl
-  · rw [diamondAutBar, diamondAutBar, baseChangeAut_of_not hd]
-    ext x
-    rfl
 
 end BaseChange
 

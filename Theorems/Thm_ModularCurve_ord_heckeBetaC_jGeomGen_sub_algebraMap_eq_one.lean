@@ -16,10 +16,3 @@ set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 open AlgebraicCurve ModularCurve
 
-theorem ModularCurve.ord_heckeBetaC_jGeomGen_sub_algebraMap_eq_one
-    (q' : ℕ) [Fact q'.Prime] (k : Type*) [Field k] [CharP k q'] [IsAlgClosed k]
-    (N ℓ : ℕ) [NeZero N] [NeZero ℓ] [Fact ℓ.Prime] (hℓN : ¬ ℓ ∣ N) (hq'N : ¬ q' ∣ N) (hq'ℓ : ℓ ≠ q')
-    (y : Place k ↥(charLDegeneracyRoof k N ℓ))
-    (hy : heckeBetaC k N ℓ (jGeomGen k N) ∈ y.toValuationSubring)
-    (a' : k) (ha' : y.evalAt (heckeBetaC k N ℓ (jGeomGen k N)) = a') (h0 : a' ≠ 0) (h1728 : a' ≠ 1728) :
-    y.ord (heckeBetaC k N ℓ (jGeomGen k N) - algebraMap k ↥(charLDegeneracyRoof k N ℓ) a') = 1 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_ord_heckeBetaC_jGeomGen_sub_algebraMap_eq_one.solution

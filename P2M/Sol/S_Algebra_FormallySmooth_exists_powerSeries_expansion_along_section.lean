@@ -123,9 +123,6 @@ noncomputable def sigma2 {D : A →ₗ[R] R} (hD : IsPointDerivation e D) :
     rw [e_algebraMap, hD.map_algebraMap, map_zero, zero_mul, add_zero]
     rfl
 
-theorem sigma2_apply {D : A →ₗ[R] R} (hD : IsPointDerivation e D) (a : A) :
-    sigma2 e hD a = Ideal.Quotient.mk (JX R ^ 2) (C (e a) + C (D a) * X) := rfl
-
 variable [Algebra.FormallySmooth R A]
 
 noncomputable def liftStep (n : ℕ) (σ : A →ₐ[R] (R⟦X⟧ ⧸ JX R ^ (n + 1))) :
@@ -141,13 +138,6 @@ noncomputable def tower {D : A →ₗ[R] R} (hD : IsPointDerivation e D) :
     (k : ℕ) → (A →ₐ[R] (R⟦X⟧ ⧸ JX R ^ (k + 2)))
   | 0 => sigma2 e hD
   | k + 1 => liftStep (k + 1) (tower hD k)
-
-theorem tower_zero {D : A →ₗ[R] R} (hD : IsPointDerivation e D) : tower e hD 0 = sigma2 e hD :=
-  rfl
-
-theorem tower_succ {D : A →ₗ[R] R} (hD : IsPointDerivation e D) (k : ℕ) :
-    tower e hD (k + 1) = liftStep (k + 1) (tower e hD k) :=
-  rfl
 
 theorem tower_compat {D : A →ₗ[R] R} (hD : IsPointDerivation e D) (m : ℕ) :
     (Ideal.Quotient.factorPow (JX R) (strictMono_add_two.monotone m.le_succ)).comp

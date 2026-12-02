@@ -66,22 +66,6 @@ section Datum
 
 variable {K : Type*} [Field K]
 
-theorem IsKleinDatum.kleinH_ne_zero_s10 [CharZero K] {a b u₀ : K} (h : IsKleinDatum a b u₀) (ha : a ≠ 0) :
-    kleinH u₀ ≠ 0 := by
-  intro hH
-  obtain ⟨heq, hV⟩ := h
-  rw [hH, zero_pow three_ne_zero, zero_mul, zero_add] at heq
-  have : (6912 : K) ≠ 0 := by norm_num
-  exact hV (eq_zero_of_pow_eq_zero (eq_zero_of_ne_zero_of_mul_left_eq_zero (mul_ne_zero this (pow_ne_zero 3 ha)) heq))
-
-theorem IsKleinDatum.disc_ne_zero_s10 [CharZero K] {a b u₀ : K} (h : IsKleinDatum a b u₀) (ha : a ≠ 0) :
-    4 * a ^ 3 + 27 * b ^ 2 ≠ 0 := by
-  intro hD
-  obtain ⟨heq, hV⟩ := h
-  rw [hD, mul_zero, zero_add] at heq
-  have : (6912 : K) ≠ 0 := by norm_num
-  exact hV (eq_zero_of_pow_eq_zero (eq_zero_of_ne_zero_of_mul_left_eq_zero (mul_ne_zero this (pow_ne_zero 3 ha)) heq))
-
 namespace IsKleinDatum
 
 private theorem _root_.RubinSilverberg.IsKleinDatum.kleinT_sq_mul {a b u₀ : K} (h : IsKleinDatum a b u₀) :
@@ -91,50 +75,6 @@ private theorem _root_.RubinSilverberg.IsKleinDatum.kleinT_sq_mul {a b u₀ : K}
 
 end IsKleinDatum
 p2m_export "RubinSilverberg" "IsKleinDatum.kleinT_sq_mul"
-
-theorem IsKleinDatum.kleinT_ne_zero_s10 [CharZero K] {a b u₀ : K} (h : IsKleinDatum a b u₀) (hb : b ≠ 0) :
-    kleinT u₀ ≠ 0 := by
-  intro hT
-  have heq := h.kleinT_sq_mul
-  rw [hT, zero_pow two_ne_zero, zero_mul] at heq
-  have : (46656 : K) ≠ 0 := by norm_num
-  exact h.2 (eq_zero_of_pow_eq_zero
-    (eq_zero_of_ne_zero_of_mul_left_eq_zero (mul_ne_zero this (pow_ne_zero 2 hb)) heq.symm))
-
-theorem exists_isKleinDatum_s10 [IsAlgClosed K] [CharZero K] (a b : K)
-    (hD : 4 * a ^ 3 + 27 * b ^ 2 ≠ 0) : ∃ u₀ : K, IsKleinDatum a b u₀ := by
-
-  set P : K[X] := C (4 * a ^ 3 + 27 * b ^ 2) * kleinH X ^ 3 + C (6912 * a ^ 3) * kleinV X ^ 5 with hP
-  have hcoeff : P.coeff 60 = 4 * a ^ 3 + 27 * b ^ 2 := by
-    have h1 : (kleinH (X : K[X]) ^ 3).coeff 60 = 1 := by
-      have := coeff_pow_of_natDegree_le (natDegree_kleinH_X_le (R := K)) (m := 3)
-      rw [show 3 * 20 = 60 from rfl, coeff_kleinH_X, one_pow] at this
-      exact this
-    have h2 : (kleinV (X : K[X]) ^ 5).coeff 60 = 0 := by
-      apply coeff_eq_zero_of_natDegree_lt
-      calc (kleinV (X : K[X]) ^ 5).natDegree ≤ 5 * (kleinV (X : K[X])).natDegree := natDegree_pow_le
-        _ ≤ 5 * 11 := Nat.mul_le_mul_left 5 natDegree_kleinV_X_le
-        _ < 60 := by norm_num
-    rw [hP, coeff_add, coeff_C_mul, coeff_C_mul, h1, h2, mul_one, mul_zero, add_zero]
-  have hdeg : P.degree ≠ 0 := by
-    intro h0
-    have h60 : 60 ≤ P.natDegree := le_natDegree_of_ne_zero (by rw [hcoeff]; exact hD)
-    have := natDegree_eq_zero_iff_degree_le_zero.mpr h0.le
-    omega
-  obtain ⟨u₀, hu₀⟩ := IsAlgClosed.exists_root P hdeg
-  have heval : kleinH u₀ ^ 3 * (4 * a ^ 3 + 27 * b ^ 2) + 6912 * a ^ 3 * kleinV u₀ ^ 5 = 0 := by
-    have h := hu₀
-    rw [IsRoot.def, hP, eval_add, eval_mul, eval_mul, eval_C, eval_C, eval_pow, eval_pow,
-      ← coe_evalRingHom, map_kleinH, map_kleinV, coe_evalRingHom, eval_X] at h
-    linear_combination h
-  refine ⟨u₀, heval, fun hV ↦ ?_⟩
-
-  have hH : kleinH u₀ = 0 := by
-    rw [hV, zero_pow (by norm_num), mul_zero, add_zero] at heval
-    exact eq_zero_of_pow_eq_zero (eq_zero_of_ne_zero_of_mul_right_eq_zero hD heval)
-  have hbez := bezout_kleinH_kleinV_s10 u₀
-  rw [hH, hV, mul_zero, mul_zero, add_zero] at hbez
-  norm_num at hbez
 
 end Datum
 
@@ -396,15 +336,6 @@ theorem valuation_lt_one_iff_dvd_num (hv : v.asIdeal.comap (algebraMap ℤ (𝓞
     (valuation_intCast_eq_one_iff v hv _).mpr (by exact_mod_cast hden)
   rw [hq', map_div₀, hden1, div_one]
   exact valuation_intCast_lt_one_iff v hv _
-
-theorem valuation_le_one_of_not_dvd_den (hv : v.asIdeal.comap (algebraMap ℤ (𝓞 F)) = Ideal.span {(p : ℤ)})
-    {q : ℚ} (hden : ¬ p ∣ q.den) : v.valuation F (q : F) ≤ 1 := by
-  have hq' : (q : F) = (q.num : F) / ((q.den : ℤ) : F) := by
-    rw [Int.cast_natCast, ← Rat.cast_intCast, ← Rat.cast_natCast, ← Rat.cast_div, Rat.num_div_den]
-  have hden1 : v.valuation F ((q.den : ℤ) : F) = 1 :=
-    (valuation_intCast_eq_one_iff v hv _).mpr (by exact_mod_cast hden)
-  rw [hq', map_div₀, hden1, div_one]
-  exact valuation_intCast_le_one v _
 
 end Rational
 
@@ -766,56 +697,6 @@ private theorem _root_.RubinSilverberg.IsKleinDatum.isIntegral {a b : ℤ} {u₀
 end IsKleinDatum
 p2m_export "RubinSilverberg" "IsKleinDatum.isIntegral"
 
-theorem not_dvd_den_coeff_gen {a b l : ℤ} {u₀ : K} (h₀ : IsKleinDatum (a : K) (b : K) u₀)
-    {p : ℕ} (hp : p.Prime) (hp30 : ¬ p ∣ 30) (hpa : ¬ (p : ℤ) ∣ a) (hpb : ¬ (p : ℤ) ∣ b)
-    (hpD : ¬ (p : ℤ) ∣ 4 * a ^ 3 + 27 * b ^ 2) {pa pb : ℚ[X]}
-    (hpa' : ∀ t : K, rsFamilyA (a : K) u₀ (l : K) t = (pa.map (algebraMap ℚ K)).eval t)
-    (hpb' : ∀ t : K, rsFamilyB (b : K) u₀ (l : K) t = (pb.map (algebraMap ℚ K)).eval t) :
-    (∀ k, ¬ p ∣ (pa.coeff k).den) ∧ ∀ k, ¬ p ∣ (pb.coeff k).den := by
-  have hD : (4 * a ^ 3 + 27 * b ^ 2 : ℤ) ≠ 0 := by rintro h; rw [h] at hpD; exact hpD (dvd_zero _)
-
-  set F₀ := IntermediateField.adjoin ℚ {u₀} with hF₀
-  haveI : FiniteDimensional ℚ F₀ := IntermediateField.adjoin.finiteDimensional (h₀.isIntegral hD)
-  haveI : NumberField F₀ := ⟨⟩
-  set u : F₀ := ⟨u₀, IntermediateField.mem_adjoin_simple_self ℚ u₀⟩ with hu
-  have hcoe : (algebraMap F₀ K) u = u₀ := rfl
-  have h₀' : IsKleinDatum (a : F₀) (b : F₀) u := by
-    rw [← isKleinDatum_map_iff (algebraMap F₀ K)]
-    simpa [hcoe] using h₀
-  obtain ⟨v, hv⟩ := Val.exists_heightOneSpectrum_over (F := F₀) p hp
-  haveI : Infinite K := Infinite.of_injective _ (Nat.cast_injective (R := K))
-
-  have hidA : pa.map (Rat.castHom F₀) = polyA (a : F₀) u (l : F₀) := by
-    apply Polynomial.map_injective (algebraMap F₀ K) (algebraMap F₀ K).injective
-    rw [map_polyA, Polynomial.map_map]
-    have h1 : pa.map ((algebraMap F₀ K).comp (Rat.castHom F₀)) = pa.map (algebraMap ℚ K) := by
-      rw [Subsingleton.elim ((algebraMap F₀ K).comp (Rat.castHom F₀)) (algebraMap ℚ K)]
-    rw [h1]
-    apply Polynomial.funext
-    intro t
-    rw [← hpa' t, ← eval_polyA]
-    simp [hcoe]
-  have hidB : pb.map (Rat.castHom F₀) = polyB (b : F₀) u (l : F₀) := by
-    apply Polynomial.map_injective (algebraMap F₀ K) (algebraMap F₀ K).injective
-    rw [map_polyB, Polynomial.map_map]
-    have h1 : pb.map ((algebraMap F₀ K).comp (Rat.castHom F₀)) = pb.map (algebraMap ℚ K) := by
-      rw [Subsingleton.elim ((algebraMap F₀ K).comp (Rat.castHom F₀)) (algebraMap ℚ K)]
-    rw [h1]
-    apply Polynomial.funext
-    intro t
-    rw [← hpb' t, ← eval_polyB]
-    simp [hcoe]
-  obtain ⟨hcA, hcB⟩ := val_coeff_poly_le_one v hv hp hp30 hpa hpb hpD h₀' (l := l)
-  constructor
-  · intro k
-    apply Val.not_dvd_den_of_valuation_le_one v hv hp
-    have := hcA k
-    rwa [← hidA, coeff_map, Rat.coe_castHom] at this
-  · intro k
-    apply Val.not_dvd_den_of_valuation_le_one v hv hp
-    have := hcB k
-    rwa [← hidB, coeff_map, Rat.coe_castHom] at this
-
 theorem not_dvd_num_eval_and_gen {a b l : ℤ} {u₀ : K} (h₀ : IsKleinDatum (a : K) (b : K) u₀)
     {p : ℕ} (hp : p.Prime) (hp30 : ¬ p ∣ 30) (hpa : ¬ (p : ℤ) ∣ a) (hpb : ¬ (p : ℤ) ∣ b)
     (hpD : ¬ (p : ℤ) ∣ 4 * a ^ 3 + 27 * b ^ 2) {pa pb : ℚ[X]}
@@ -888,18 +769,6 @@ p2m_export "RubinSilverberg" "kleinV kleinH kleinT kleinHHom kleinTHom rsBeta rs
 p2m_open "RubinSilverberg"
 
 open Polynomial
-
-theorem not_dvd_den_coeff_algClosure {a b l : ℤ} {u₀ : AlgebraicClosure ℚ}
-    (h₀ : IsKleinDatum (algebraMap ℚ (AlgebraicClosure ℚ) (a : ℚ)) (algebraMap ℚ (AlgebraicClosure ℚ) (b : ℚ)) u₀)
-    {p : ℕ} (hp : p.Prime) (hp30 : ¬ p ∣ 30) (hpa : ¬ (p : ℤ) ∣ a) (hpb : ¬ (p : ℤ) ∣ b)
-    (hpD : ¬ (p : ℤ) ∣ 4 * a ^ 3 + 27 * b ^ 2) {pa pb : Polynomial ℚ}
-    (hpa' : ∀ t : AlgebraicClosure ℚ, rsFamilyA (algebraMap ℚ (AlgebraicClosure ℚ) (a : ℚ)) u₀
-      (algebraMap ℚ (AlgebraicClosure ℚ) (l : ℚ)) t = (pa.map (algebraMap ℚ (AlgebraicClosure ℚ))).eval t)
-    (hpb' : ∀ t : AlgebraicClosure ℚ, rsFamilyB (algebraMap ℚ (AlgebraicClosure ℚ) (b : ℚ)) u₀
-      (algebraMap ℚ (AlgebraicClosure ℚ) (l : ℚ)) t = (pb.map (algebraMap ℚ (AlgebraicClosure ℚ))).eval t) :
-    (∀ k, ¬ p ∣ (pa.coeff k).den) ∧ ∀ k, ¬ p ∣ (pb.coeff k).den := by
-  simp only [eq_ratCast, Rat.cast_intCast] at h₀ hpa' hpb'
-  exact not_dvd_den_coeff_gen h₀ hp hp30 hpa hpb hpD hpa' hpb'
 
 theorem not_dvd_num_eval_and_algClosure {a b l : ℤ} {u₀ : AlgebraicClosure ℚ}
     (h₀ : IsKleinDatum (algebraMap ℚ (AlgebraicClosure ℚ) (a : ℚ)) (algebraMap ℚ (AlgebraicClosure ℚ) (b : ℚ)) u₀)

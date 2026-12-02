@@ -269,11 +269,6 @@ theorem isK_mul {k k' : AdelicGL2 (𝓞 F) F} (hk : IsK F k) (hk' : IsK F k') : 
   · rw [map_mul]; exact (finiteIntegralGL2 (𝓞 F) F).mul_mem hk.1 hk'.1
   · rw [map_mul, map_mul]; exact (hk.2 w).mul (hk'.2 w)
 
-theorem isK_one : IsK F 1 := by
-  refine ⟨?_, fun w => ?_⟩
-  · rw [map_one]; exact (finiteIntegralGL2 (𝓞 F) F).one_mem
-  · rw [map_one, map_one]; exact isRowIsometry_one
-
 theorem eq_of_isInducedSection_of_eqOn_K {χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
     {f f' : AdelicGL2 (𝓞 F) F → ℂ}
     (hf : IsInducedSection (𝓞 F) F χ₁ χ₂ f) (hf' : IsInducedSection (𝓞 F) F χ₁ χ₂ f')

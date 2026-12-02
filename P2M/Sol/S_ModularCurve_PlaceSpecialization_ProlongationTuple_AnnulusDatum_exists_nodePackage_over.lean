@@ -43,10 +43,6 @@ theorem coeffSubring_mono (A : ValuationSubring Qb) {K K' : IntermediateField �
   intro c hc
   exact ⟨hc.1, h hc.2⟩
 
-theorem redRestrict_inclusion (A : ValuationSubring Qb) {k : Type*} [Field k] (red : A →+* k)
-    {K K' : IntermediateField ℚ Qb} (h : K ≤ K') (c : ↥(coeffSubring A K)) :
-    redRestrict red K' (Subring.inclusion (coeffSubring_mono A h) c) = redRestrict red K c := rfl
-
 theorem redRestrict_eq_zero_iff_not_isUnit (A : ValuationSubring Qb) {k : Type*} [Field k] (red : A →+* k)
     (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
     (K : IntermediateField ℚ Qb) (c : ↥(coeffSubring A K)) :

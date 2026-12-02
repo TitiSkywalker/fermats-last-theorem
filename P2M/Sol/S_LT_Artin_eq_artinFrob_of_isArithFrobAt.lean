@@ -38,29 +38,6 @@ theorem eq_of_isArithFrobAt_of_inertia_eq_bot {σ σ' : G} {Q : Ideal S} (H : Is
   rw [hI, Subgroup.mem_bot] at h
   exact mul_inv_eq_one.1 h
 
-theorem pow_smul_sub_pow_mem {σ : G} {Q : Ideal S} [Q.IsPrime] (H : IsArithFrobAt R σ Q) (k : ℕ) (x : S) :
-    σ ^ k • x - x ^ (Nat.card (R ⧸ Q.under R) ^ k) ∈ Q := by
-  induction k generalizing x with
-  | zero => simp
-  | succ k ih =>
-    have hσQ : ∀ y ∈ Q, σ • y ∈ Q := fun y hy => by
-      have hstab := H.mem_stabilizer
-      rw [MulAction.mem_stabilizer_iff] at hstab
-      have h := Ideal.smul_mem_pointwise_smul σ y Q hy
-      rwa [hstab] at h
-    have h1 : σ ^ (k + 1) • x - σ • x ^ (Nat.card (R ⧸ Q.under R) ^ k) ∈ Q := by
-      rw [pow_succ', mul_smul, ← smul_sub]
-      exact hσQ _ (ih x)
-    have h2 : σ • x ^ (Nat.card (R ⧸ Q.under R) ^ k) - x ^ (Nat.card (R ⧸ Q.under R) ^ (k + 1)) ∈ Q := by
-      rw [smul_pow', pow_succ', pow_mul]
-      exact Ideal.mem_of_dvd _ (sub_dvd_pow_sub_pow _ _ _) (H x)
-    have h := Q.add_mem h1 h2
-    rwa [sub_add_sub_cancel] at h
-
-theorem smul_pow_zero_sub_mem {σ : G} {Q : Ideal S} [Q.IsPrime] (H : IsArithFrobAt R σ Q) (x : S) :
-    σ ^ 0 • x - x ^ (Nat.card (R ⧸ Q.under R) ^ 0) ∈ Q :=
-  pow_smul_sub_pow_mem H 0 x
-
 variable [Finite G] [Algebra.IsInvariant R S G]
 
 theorem arithFrobAt_smul (τ : G) (Q : Ideal S) [Q.IsPrime] [Finite (S ⧸ Q)] [Finite (S ⧸ τ • Q)] (hI : Q.inertia G = ⊥) :

@@ -76,11 +76,6 @@ theorem exists_nhds_one_forall_apply_mul_mul_eq_of_hasCompactSupport_impl
       have hg1 : u * g * u' ∉ tsupport f := fun h => h2 (ht.2 h)
       rw [image_eq_zero_of_notMem_tsupport hg0, image_eq_zero_of_notMem_tsupport hg1]
 
-omit [IsTopologicalGroup G] in
-
-theorem gate_zero : ∃ V ∈ nhds (1 : G), ∀ u ∈ V, ∀ u' ∈ V, ∀ g : G, (0 : G → Y) (u * g * u') = (0 : G → Y) g :=
-  ⟨univ, univ_mem, fun _ _ _ _ _ => rfl⟩
-
 end M4aP3B.Rows.UniformLocConst
 
 theorem solution

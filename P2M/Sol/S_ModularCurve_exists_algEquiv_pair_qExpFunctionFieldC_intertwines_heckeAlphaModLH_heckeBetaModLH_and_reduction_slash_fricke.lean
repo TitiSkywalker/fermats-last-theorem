@@ -294,10 +294,6 @@ theorem coeffMap_intSeriesC {R S : Type*} [Field R] [Field S] (f : R →+* S) (u
     ModularCurve.coeffMap f (ModularCurve.intSeriesC R u) = ModularCurve.intSeriesC S u := by
   rw [ModularCurve.intSeriesC, coeffMap_ofPowerSeries, map_map_int, ModularCurve.intSeriesC]
 
-theorem intSeriesC_ne_zero_of {R S : Type*} [Field R] [Field S] (f : R →+* S) {u : PowerSeries ℤ}
-    (h : ModularCurve.intSeriesC S u ≠ 0) : ModularCurve.intSeriesC R u ≠ 0 := by
-  intro h0; apply h; rw [← coeffMap_intSeriesC f, h0, map_zero]
-
 theorem intSeriesC_ne_zero_of_ne_zero {R S : Type*} [Field R] [Field S] [CharZero R] {u : PowerSeries ℤ}
     (h : ModularCurve.intSeriesC S u ≠ 0) : ModularCurve.intSeriesC R u ≠ 0 := by
   have hu : u ≠ 0 := by rintro rfl; exact h (by rw [ModularCurve.intSeriesC, map_zero, map_zero])

@@ -99,40 +99,14 @@ def centralTwist (P : ComplexArchParam) : ℤ := P.k₁ + P.k₂
 @[simp] theorem twist_zero (P : ComplexArchParam) : P.twist 0 0 = P := by
   simp [twist]
 
-theorem twist_twist (P : ComplexArchParam) (u u' : ℂ) (k k' : ℤ) :
-    (P.twist u k).twist u' k' = P.twist (u + u') (k + k') := by
-  simp [twist, add_assoc]
-
 @[simp] theorem dual_dual (P : ComplexArchParam) : P.dual.dual = P := by
   simp [dual]
-
-theorem gammaC_dual (P : ComplexArchParam) :
-    P.dual.gammaC = {-P.u₁ + (P.k₁.natAbs : ℂ) / 2, -P.u₂ + (P.k₂.natAbs : ℂ) / 2} := by
-  simp [dual, gammaC]
-
-theorem gammaC_twist_zero (P : ComplexArchParam) (u : ℂ) :
-    (P.twist u 0).gammaC = P.gammaC.map (· + u) := by
-  simp [twist, gammaC, add_right_comm]
 
 end ComplexArchParam
 
 def RealArchParam.oddArtin : RealArchParam := .principal 0 0 0 1
 
 def ComplexArchParam.trivialArtin : ComplexArchParam := ⟨0, 0, 0, 0⟩
-
-theorem RealArchParam.gammaR_oddArtin : RealArchParam.oddArtin.gammaR = {0, 1} := by
-  simp [oddArtin, gammaR]
-
-theorem ComplexArchParam.gammaC_trivialArtin : ComplexArchParam.trivialArtin.gammaC = {0, 0} := by
-  simp [trivialArtin, gammaC]
-
-theorem RealArchParam.archFactor_oddArtin (s : ℂ) :
-    RealArchParam.oddArtin.archFactor s = Gammaℂ s := by
-  simp [oddArtin, archFactor, gammaR, gammaC, Gammaℝ_mul_Gammaℝ_add_one]
-
-theorem ComplexArchParam.archFactor_trivialArtin (s : ℂ) :
-    ComplexArchParam.trivialArtin.archFactor s = Gammaℂ s * Gammaℂ s := by
-  simp [trivialArtin, archFactor, gammaC]
 
 end LanglandsTunnell
 

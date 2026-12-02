@@ -82,9 +82,6 @@ noncomputable def theta (hst : letI := alg; IsScalarTower A C FU) :
       rw [map_smul]
       exact algebraMap_smul C a _ }
 
-theorem theta_apply (hst : letI := alg; IsScalarTower A C FU) (x : LinearMap.ExtPushout pU dU) :
-    theta pU dU lamC w h alg hst x = thetaC pU dU lamC w h x := rfl
-
 end Theta
 
 theorem isScalarTower_compHom {A C M : Type*} [CommRing A] [CommRing C] (alg : Algebra A C)
@@ -114,9 +111,6 @@ theorem strictMono_pair {i j : K.ι} (hij : i < j) : StrictMono ![i, j] := by
   · exact absurd hab (lt_irrefl _)
 
 def edge {i j : K.ι} (hij : i < j) : K.Idx 1 := ⟨![i, j], strictMono_pair K hij⟩
-
-theorem edge_val_zero {i j : K.ι} (hij : i < j) : (edge K hij).1 0 = i := rfl
-theorem edge_val_one {i j : K.ι} (hij : i < j) : (edge K hij).1 1 = j := rfl
 
 theorem face_edge_zero {i j : K.ι} (hij : i < j) : K.face (edge K hij) 0 = vtx K j :=
   Subtype.ext (funext fun k => by fin_cases k; rfl)

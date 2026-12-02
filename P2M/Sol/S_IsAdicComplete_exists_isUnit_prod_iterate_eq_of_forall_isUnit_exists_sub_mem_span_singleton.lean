@@ -34,12 +34,6 @@ theorem iterate_fix {x : D} (hx : τ x = x) (i : ℕ) : τ^[i] x = x :=
 theorem nrm_mul (x y : D) : nrm τ n (x * y) = nrm τ n x * nrm τ n y := by
   simp only [nrm, iterate_map_mul, prod_mul_distrib]
 
-theorem nrm_isUnit {x : D} (hx : IsUnit x) : IsUnit (nrm τ n x) := by
-  unfold nrm
-  refine Finset.prod_induction _ IsUnit (fun a b ha hb => ha.mul hb) isUnit_one fun i _ => ?_
-  rw [← RingHom.coe_pow]
-  exact hx.map _
-
 theorem trc_mul_of_fix (x : D) {a : D} (ha : τ a = a) : trc τ n (x * a) = trc τ n x * a := by
   simp only [trc, iterate_map_mul, iterate_fix ha, sum_mul]
 

@@ -72,8 +72,6 @@ theorem mul_mem_M (x y : LaurentSeries L) (hx : x ∈ M L F₀ b) (hy : y ∈ M 
 noncomputable def D : Subalgebra ↥F₀ (LaurentSeries L) :=
   (M L F₀ b).toSubalgebra (one_mem_M L F₀ b) (mul_mem_M L F₀ b)
 
-theorem mem_D_iff (x : LaurentSeries L) : x ∈ D L F₀ b ↔ x ∈ M L F₀ b := Iff.rfl
-
 theorem isField_D : IsField ↥(D L F₀ b) := by
   haveI : Module.Finite ↥F₀ ↥(D L F₀ b) := by
     change Module.Finite ↥F₀ ↥(M L F₀ b)

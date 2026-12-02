@@ -153,20 +153,9 @@ theorem flat_K0 [Module.Flat R C0] [Module.Flat R C1] : Module.Flat R (K0 d) :=
   haveI : Module.Flat R (C0 × (Fin (rank d) → R)) := flat_prod
   flat_ker_of_surjective (d.coprod (lift d)) (surjective_coprod d)
 
-theorem free_K0 [IsNoetherianRing R] [IsLocalRing R] [Module.Flat R C0] [Module.Flat R C1]
-    [Module.Finite R (LinearMap.ker d)] : Module.Free R (K0 d) :=
-  haveI := finite_K0 d; haveI := flat_K0 d
-  Module.free_of_flat_of_isLocalRing
-
 section BaseChange
 
 variable (A : Type u) [CommRing A] [Algebra R A]
-
-theorem d_baseChange_comp_iota0_baseChange :
-    (d.baseChange A) ∘ₗ ((iota0 d).baseChange A)
-      = -(((lift d).baseChange A) ∘ₗ ((dK d).baseChange A)) := by
-  rw [← LinearMap.baseChange_comp, comm, LinearMap.baseChange_comp, LinearMap.baseChange_neg,
-    LinearMap.neg_comp]
 
 variable [Module.Flat R C1]
 
@@ -208,16 +197,6 @@ theorem prodRight_subtype_baseChange (z : A ⊗[R] K0 d) :
     rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp]; rfl
   · show ((LinearMap.snd R C0 (Fin (rank d) → R)).baseChange A) (((K0 d).subtype.baseChange A) z) = _
     rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp]; rfl
-
-omit [Module.Flat R C1] in
-theorem coprod_baseChange_apply (w : A ⊗[R] (C0 × (Fin (rank d) → R))) :
-    ((d.coprod (lift d)).baseChange A) w
-      = (d.baseChange A) ((TensorProduct.prodRight R A A C0 (Fin (rank d) → R)) w).1
-        + ((lift d).baseChange A) ((TensorProduct.prodRight R A A C0 (Fin (rank d) → R)) w).2 := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp only [map_zero, Prod.fst_zero, Prod.snd_zero, add_zero]
-  | tmul a x => simp [TensorProduct.prodRight_tmul, LinearMap.coprod_apply, TensorProduct.tmul_add]
-  | add x y hx hy => simp only [map_add, hx, hy, Prod.fst_add, Prod.snd_add]; abel
 
 theorem kerMap_injective' [Module.Flat R C0] :
     Function.Injective (kerMapBaseChange (dK d) d (iota0 d) (-(lift d)) (comm d) A) := by
@@ -278,9 +257,6 @@ def sec : K0 d →ₗ[R] (Fin (n d) → R) :=
 theorem pi_comp_sec : pi d ∘ₗ sec d = LinearMap.id :=
   haveI := projective_K0 d
   (Module.projective_lifting_property (pi d) (LinearMap.id) (pi_surjective d)).choose_spec
-theorem pi_sec (k : K0 d) : pi d (sec d k) = k := by
-  rw [← LinearMap.comp_apply, pi_comp_sec, LinearMap.id_apply]
-
 def dG : (Fin (n d) → R) →ₗ[R] (Fin (rank d) → R) × (Fin (n d) → R) :=
   (dK d ∘ₗ pi d).prod (LinearMap.id - sec d ∘ₗ pi d)
 

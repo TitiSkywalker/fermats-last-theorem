@@ -12,14 +12,6 @@ namespace LocGlob29
 
 p2m_open "Opposite TopologicalSpace AlgebraicGeometry.Scheme IsLocalRing"
 
-theorem tail_eq_id (R : CommRingCat.{u}) [IsLocalRing R] (V : (Spec R).Opens) (hV : V = ⊤) :
-    (ΓSpecIso R).inv ≫ (Spec R).presheaf.map (homOfLE (le_top : V ≤ ⊤)).op ≫
-      ((Spec R).presheaf.mapIso (eqToIso hV.symm).op ≪≫ ΓSpecIso R).hom = 𝟙 _ := by
-  subst hV
-  have h1 : (homOfLE (le_top : (⊤ : (Spec R).Opens) ≤ ⊤)).op = 𝟙 (op (⊤ : (Spec R).Opens)) := rfl
-  rw [h1, CategoryTheory.Functor.map_id, Category.id_comp]
-  simp
-
 theorem app_germ_eq {X Z : Scheme.{u}} (f g : X ⟶ Z) (x : X)
     (h : X.fromSpecStalk x ≫ f = X.fromSpecStalk x ≫ g)
     (W : Z.Opens) (hx : f.base x ∈ W) (hx' : g.base x ∈ W) :

@@ -130,68 +130,9 @@ theorem teich_pow (a : k₀) : teich hp𝒪 f a ^ Nat.card k₀ = teich hp𝒪 f
 theorem residue_teich (a : k₀) : residue 𝒪 (teich hp𝒪 f a) = f a :=
   (existsUnique_teich hp𝒪 f a).exists.choose_spec.2
 
-theorem eq_teich {a : k₀} {x : 𝒪} (hx : x ^ Nat.card k₀ = x) (hres : residue 𝒪 x = f a) :
-    x = teich hp𝒪 f a :=
-  (existsUnique_teich hp𝒪 f a).unique ⟨hx, hres⟩
-    ⟨teich_pow hp𝒪 f a, residue_teich hp𝒪 f a⟩
-
-theorem teich_one : teich hp𝒪 f 1 = 1 :=
-  (eq_teich hp𝒪 f (one_pow _) (by rw [map_one, map_one])).symm
-
-theorem teich_zero : teich hp𝒪 f 0 = 0 :=
-  (eq_teich hp𝒪 f (zero_pow (by
-    have : 1 < Nat.card k₀ := by
-      haveI := Fintype.ofFinite k₀
-      rw [Nat.card_eq_fintype_card]; exact Fintype.one_lt_card
-    omega)) (by rw [map_zero, map_zero])).symm
-
-theorem teich_mul (a b : k₀) :
-    teich hp𝒪 f (a * b) = teich hp𝒪 f a * teich hp𝒪 f b :=
-  ((eq_teich hp𝒪 f (by rw [mul_pow, teich_pow, teich_pow])
-    (by rw [map_mul, residue_teich, residue_teich, map_mul]))).symm
-
 section CharPLeg
 
 variable [CharP 𝒪 p]
-
-include hp𝒪 in
-theorem teich_add (a b : k₀) :
-    teich hp𝒪 f (a + b) = teich hp𝒪 f a + teich hp𝒪 f b := by
-  haveI := Fintype.ofFinite k₀
-  obtain ⟨n, hpp, hcard⟩ := FiniteField.card k₀ p
-  refine ((eq_teich hp𝒪 f ?_ ?_)).symm
-  · rw [show Nat.card k₀ = p ^ (n : ℕ) by rw [Nat.card_eq_fintype_card, hcard],
-      add_pow_char_pow,
-      show (p : ℕ) ^ (n : ℕ) = Nat.card k₀ by rw [Nat.card_eq_fintype_card, hcard],
-      teich_pow, teich_pow]
-  · rw [map_add, map_add, residue_teich, residue_teich]
-
-noncomputable def teichHom : k₀ →+* 𝒪 where
-  toFun := teich hp𝒪 f
-  map_one' := teich_one hp𝒪 f
-  map_mul' := teich_mul hp𝒪 f
-  map_zero' := teich_zero hp𝒪 f
-  map_add' := teich_add hp𝒪 f
-
-include hp𝒪 in
-
-theorem cohen_of_charP :
-    ∃ g : WittVector p k₀ →+* 𝒪, IsLocalHom g ∧
-      (residue 𝒪).comp g = f.comp (WittVector.constantCoeff : WittVector p k₀ →+* k₀) := by
-  refine ⟨(teichHom hp𝒪 f).comp WittVector.constantCoeff, ?_, ?_⟩
-  · constructor
-    intro x hx
-    have hfcc : f (WittVector.constantCoeff x) ≠ 0 := by
-      rw [← residue_teich hp𝒪 f (WittVector.constantCoeff x)]
-      intro h0
-      exact (maximalIdeal.isMaximal 𝒪).ne_top
-        (Ideal.eq_top_of_isUnit_mem _ (Ideal.Quotient.eq_zero_iff_mem.mp h0) hx)
-    have hcc : x.coeff 0 ≠ 0 := fun h0 => hfcc (by
-      rw [show WittVector.constantCoeff x = x.coeff 0 from rfl, h0, map_zero])
-    exact WittVector.isUnit_of_coeff_zero_ne_zero x hcc
-  · ext x
-    simp only [RingHom.comp_apply]
-    exact residue_teich hp𝒪 f _
 
 end CharPLeg
 
@@ -463,12 +404,6 @@ theorem ker_constantCoeff_eq_span [PerfectRing k₀ p] :
         exact (dvd_pow_self ((p : ℕ) : WittVector p k₀) hm.ne').mul_right _
   · rintro ⟨y, rfl⟩
     rw [map_mul, map_natCast, CharP.cast_eq_zero, zero_mul]
-
-omit [Finite k₀] in
-
-theorem maximalIdeal_wittVector_eq_span [PerfectRing k₀ p] :
-    maximalIdeal (WittVector p k₀) = Ideal.span {(p : WittVector p k₀)} :=
-  (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mp (WittVector.irreducible p)
 
 theorem exists_pow_eq {c : k₀ˣ} (hc : ∀ a : k₀ˣ, a ∈ Subgroup.zpowers c) {a : k₀} (ha : a ≠ 0) :
     ∃ k : ℕ, (c : k₀) ^ k = a := by

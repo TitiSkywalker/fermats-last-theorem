@@ -211,52 +211,6 @@ theorem incl_mul_eps (k : rowIsometrySubgroup₀ w.Completion) :
   show (k : GL (Fin 2) w.Completion) * epsW hw = epsW hw * (epsW hw * (k : GL (Fin 2) w.Completion) * epsW hw)
   rw [← mul_assoc, ← mul_assoc, epsW_mul_epsW, one_mul]
 
-omit [NumberField F] in
-theorem val_archWeightOneAt (k : rowIsometrySubgroup₀ w.Completion) :
-    ((archWeightOneAt hw k : ℂˣ) : ℂ)
-      = ⟨ringEquivRealOfIsReal hw ((k : GL (Fin 2) w.Completion) 0 0),
-         ringEquivRealOfIsReal hw ((k : GL (Fin 2) w.Completion) 0 1)⟩ := rfl
-
-omit [NumberField F] in
-theorem archWeightOneAt_conjK (k : rowIsometrySubgroup₀ w.Completion) :
-    archWeightOneAt hw (conjK hw k) = (archWeightOneAt hw k)⁻¹ := by
-  have hmem : glEquivOfRingEquiv (ringEquivRealOfIsReal hw) (k : GL (Fin 2) w.Completion)
-      ∈ rowIsometrySubgroup₀ ℝ :=
-    map_mem_rowIsometrySubgroup₀_of_normPreserving _ (norm_ringEquivRealOfIsReal hw) _ k.2
-  have hn : Complex.normSq ((archWeightOneAt hw k : ℂˣ) : ℂ) = 1 := normSq_firstRowℂ_of_mem hmem
-  apply Units.ext
-  rw [Units.val_inv_eq_inv_val]
-  have h00 : ((conjK hw k : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) 0 0
-      = (k : GL (Fin 2) w.Completion) 0 0 := by
-    show ((epsW hw * (k : GL (Fin 2) w.Completion) * epsW hw : GL (Fin 2) w.Completion) :
-      Matrix (Fin 2) (Fin 2) w.Completion) 0 0 = _
-    rw [val_epsW_mul_mul_epsW]; rfl
-  have h01 : ((conjK hw k : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) 0 1
-      = -(k : GL (Fin 2) w.Completion) 0 1 := by
-    show ((epsW hw * (k : GL (Fin 2) w.Completion) * epsW hw : GL (Fin 2) w.Completion) :
-      Matrix (Fin 2) (Fin 2) w.Completion) 0 1 = _
-    rw [val_epsW_mul_mul_epsW]; rfl
-  rw [val_archWeightOneAt hw (conjK hw k), h00, h01, map_neg]
-  rw [val_archWeightOneAt] at hn ⊢
-  apply Complex.ext
-  · rw [Complex.inv_re, hn, div_one]
-  · rw [Complex.inv_im, hn, div_one]
-
-omit [NumberField F] in
-theorem archWeightCharAt_conjK (n : ℤ) (k : rowIsometrySubgroup₀ w.Completion) :
-    archWeightCharAt hw n (conjK hw k) = archWeightCharAt hw (-n) k := by
-  show (archWeightOneAt hw (conjK hw k)) ^ n = (archWeightOneAt hw k) ^ (-n)
-  rw [archWeightOneAt_conjK, _root_.inv_zpow, _root_.zpow_neg]
-
-theorem hasArchCharacterAt₀_neg_comp_mul_eps {φ : AdelicGL2 (𝓞 F) F → ℂ} {n : ℤ}
-    (hφ : HasArchCharacterAt₀ F w (archWeightCharAt hw n) φ) :
-    HasArchCharacterAt₀ F w (archWeightCharAt hw (-n)) (fun g => φ (g * archRealGLAt hw eps)) := by
-  intro k g
-  show φ (g * adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion) * archRealGLAt hw eps)
-    = (archWeightCharAt hw (-n) k : ℂ) * φ (g * archRealGLAt hw eps)
-  rw [mul_assoc, incl_mul_eps, ← mul_assoc, hφ (conjK hw k) (g * archRealGLAt hw eps),
-    archWeightCharAt_conjK]
-
 end RJSym.K3
 
 end
@@ -400,21 +354,6 @@ theorem isBoundedOnSiegelWindows_translate {φ : AdelicGL2 (𝓞 F) F → ℂ}
   simp only [Set.mem_iUnion, Set.mem_image, Finset.mem_image, exists_prop] at hg ⊢
   obtain ⟨x, hx, s, hs, rfl⟩ := hg
   exact ⟨x * h, ⟨x, hx, rfl⟩, s, hs, by rw [mul_assoc]⟩
-
-theorem isHeckeCosetEigenfunctionAt_translate {U : Subgroup (AdelicGL2 (𝓞 F) F)}
-    (hU : U ≤ finiteAdelicGL2Subgroup F) {v : HeightOneSpectrum (𝓞 F)}
-    {φ : AdelicGL2 (𝓞 F) F → ℂ} {a : ℂ}
-    (hφ : IsHeckeCosetEigenfunctionAt F U (heckeGen (𝓞 F) F v) v φ a)
-    (E : AdelicGL2 (𝓞 F) F) (hE : ∀ h ∈ finiteAdelicGL2Subgroup F, h * E = E * h) :
-    IsHeckeCosetEigenfunctionAt F U (heckeGen (𝓞 F) F v) v (fun g => φ (g * E)) a := by
-  obtain ⟨reps, hsys, hsum⟩ := hφ
-  refine ⟨reps, hsys, fun g => ?_⟩
-  have hcomm : ∀ i, reps i * E = E * reps i := fun i =>
-    hE _ (mem_fin_of_mem_doubleCoset hU (heckeGen_mem_fin v) (hsys.mem_doubleCoset i))
-  have := hsum (g * E)
-  unfold heckeCosetSum at this ⊢
-  simp only [mul_assoc, hcomm] at this ⊢
-  exact this
 
 end Translate
 

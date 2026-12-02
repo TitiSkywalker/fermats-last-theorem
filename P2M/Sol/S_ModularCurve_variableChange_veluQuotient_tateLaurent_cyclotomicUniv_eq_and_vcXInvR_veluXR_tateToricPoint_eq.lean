@@ -112,10 +112,6 @@ theorem lift_tB_of_charZero [CharZero F] (hℓ : Odd ℓ) : lift hz (tB N h) = -
 
 end Consts
 
-theorem isUnit_natCast_laurent (N : ℕ) {ℓ : ℕ} (h : ℓ ∣ N) : IsUnit ((ℓ : ℕ) : LaurentSeries (base N)) := by
-  rw [← map_natCast (HahnSeries.C : base N →+* LaurentSeries (base N))]
-  exact (isUnit_natCast_of_dvd N h).map _
-
 section Units
 
 variable (N : ℕ) [NeZero N]

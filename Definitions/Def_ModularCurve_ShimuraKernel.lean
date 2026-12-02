@@ -72,18 +72,6 @@ structure ShimuraCoveringInputs : Prop where
 
   hFI : haveI := hpd; FundamentalIdentityAlong (AlgebraicClosure ℚ) (shimuraInclusion p) hint
 
-variable {p} in
-
-def shimuraPicardPullback (I : ShimuraCoveringInputs p) :
-    JZero p →+ Pic0 (AlgebraicClosure ℚ) (shimuraFunctionFieldBar p) :=
-  haveI := I.hpd
-  Pic0.pullbackAlongHom (shimuraInclusion p) I.hint I.hFI
-
-variable {p} in
-
-def shimuraKernel (I : ShimuraCoveringInputs p) : AddSubgroup (JZero p) :=
-  (shimuraPicardPullback I).ker
-
 end ModularCurve
 
 end

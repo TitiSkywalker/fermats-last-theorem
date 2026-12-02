@@ -54,10 +54,6 @@ theorem heckeTLin_apply_apply (k : ℤ) (hp : p.Prime) (hpN : ¬ p ∣ N)
     (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (τ : UpperHalfPlane) :
     heckeTLin k hp hpN f τ = heckeT k p ⇑f τ := rfl
 
-theorem heckeULin_apply_apply (k : ℤ) [NeZero N] (hpN : p ∣ N)
-    (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (τ : UpperHalfPlane) :
-    heckeULin k hpN f τ = heckeU k p ⇑f τ := rfl
-
 end ModularForm
 
 namespace CuspForm

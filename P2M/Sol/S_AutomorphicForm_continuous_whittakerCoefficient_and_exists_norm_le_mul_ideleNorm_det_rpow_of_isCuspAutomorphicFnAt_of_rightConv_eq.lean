@@ -206,9 +206,6 @@ def liftChar {Z : Subgroup (AdeleRing (𝓞 K) K)ˣ} (hZ : Z = ⊤) (χ : Z →*
   map_mul' a b := by
     rw [← map_mul]; rfl
 
-theorem liftChar_apply {Z : Subgroup (AdeleRing (𝓞 K) K)ˣ} (hZ : Z = ⊤) (χ : Z →* ℂˣ) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    liftChar K hZ χ z = χ ⟨z, hZ ▸ Subgroup.mem_top z⟩ := rfl
-
 theorem isIdeleClassChar_and_continuous
     (φ : AdelicGL2 (𝓞 K) K → ℂ) (hcont : Continuous φ) (hφ0 : φ ≠ 0)
     (hleft : ∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), φ (globalPoints (𝓞 K) K γ * g) = φ g)

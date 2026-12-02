@@ -111,9 +111,6 @@ theorem det_lift_cast (g : SL(2, ZMod ℓ)) : (((lift ℓ g).det : ℤ) : ZMod �
   rw [RingHom.mapMatrix_apply, lift_map, Matrix.SpecialLinearGroup.det_coe, Int.coe_castRingHom] at h
   exact h
 
-theorem isUnit_det_lift (g : SL(2, ZMod ℓ)) : IsUnit ((lift ℓ g).map (Int.castRingHom (ZMod ℓ))).det := by
-  rw [lift_map, Matrix.SpecialLinearGroup.det_coe]; exact isUnit_one
-
 theorem dvd_det_lift_sub_one (g : SL(2, ZMod ℓ)) : (ℓ : ℤ) ∣ (lift ℓ g).det - 1 :=
   (ZMod.intCast_eq_intCast_iff_dvd_sub (1 : ℤ) ((lift ℓ g).det) ℓ).mp (by rw [Int.cast_one]; exact (det_lift_cast ℓ g).symm)
 

@@ -46,10 +46,6 @@ theorem adj_mk {i j : ι} (hij : i ≠ j) (g : CoprodI G) :
     (graph G).Adj (Vertex.mk i g) (Vertex.mk j g) :=
   ⟨hij, g, rfl, rfl⟩
 
-theorem adj_iff_exists {v w : Vertex G} :
-    (graph G).Adj v w ↔ v.1 ≠ w.1 ∧ ∃ g, Vertex.mk v.1 g = v ∧ Vertex.mk w.1 g = w :=
-  Iff.rfl
-
 theorem adj_one {i j : ι} (hij : i ≠ j) :
     (graph G).Adj (Vertex.mk i (1 : CoprodI G)) (Vertex.mk j 1) :=
   adj_mk hij 1
@@ -145,31 +141,12 @@ theorem eq_one_of_mem_range_of_mem_range {i j : ι} (hij : i ≠ j) {x : CoprodI
   simp only [MonoidHom.one_apply, MonoidHom.id_apply] at key
   rw [← key, map_one]
 
-theorem range_inf_range_eq_bot {i j : ι} (hij : i ≠ j) :
-    (of (M := G) (i := i)).range ⊓ (of (M := G) (i := j)).range = ⊥ := by
-  rw [eq_bot_iff]
-  intro x hx
-  rw [Subgroup.mem_inf] at hx
-  exact mem_bot.mpr (eq_one_of_mem_range_of_mem_range hij hx.1 hx.2)
-
 theorem eq_of_mk_eq_mk {i j : ι} (hij : i ≠ j) {g g' : CoprodI G}
     (hgi : Vertex.mk (G := G) i g = Vertex.mk i g')
     (hgj : Vertex.mk (G := G) j g = Vertex.mk j g') :
     g = g' :=
   inv_mul_eq_one.mp
     (eq_one_of_mem_range_of_mem_range hij (mk_eq_mk_iff.mp hgi) (mk_eq_mk_iff.mp hgj))
-
-theorem adj_base_iff {i : ι} {w : Vertex G} :
-    (graph G).Adj (Vertex.mk i (1 : CoprodI G)) w ↔
-      i ≠ w.1 ∧ ∃ a : G i, Vertex.mk w.1 (of a) = w := by
-  constructor
-  · rintro ⟨hiw, g, hgi, hgw⟩
-    refine ⟨hiw, ?_⟩
-    obtain ⟨a, ha⟩ := MonoidHom.mem_range.mp
-      (show g ∈ (of (M := G) (i := i)).range by simpa using mk_eq_mk_iff.mp hgi)
-    exact ⟨a, by rw [ha]; exact hgw⟩
-  · rintro ⟨hiw, a, haw⟩
-    exact ⟨hiw, of a, (mk_of_eq_mk_one a), haw⟩
 
 end BassSerre
 p2m_reactivate "P2MW.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one.GroupTheory.BassSerre"
@@ -197,85 +174,9 @@ structure IsConnectedTransversal {V : Type*} (T : SimpleGraph V) (Γ : Type*) [G
 
 variable {V : Type*} {T : SimpleGraph V} {Γ : Type*} [Group Γ] [MulAction Γ V]
 
-theorem walkConnected_singleton (T : SimpleGraph V) (v₀ : V) : WalkConnected T {v₀} := by
-  intro v hv w hw
-  rw [Set.mem_singleton_iff] at hv hw
-  subst hv; subst hw
-  exact ⟨Walk.nil, by simp⟩
-
-theorem WalkConnected.insert_of_adj {s : Set V} (hs : WalkConnected T s) {v w : V}
-    (hv : v ∈ s) (hadj : T.Adj v w) : WalkConnected T (insert w s) := by
-  have key : ∀ x ∈ insert w s, ∃ p : T.Walk v x, ∀ y ∈ p.support, y ∈ insert w s := by
-    intro x hx
-    rcases Set.mem_insert_iff.mp hx with rfl | hx
-    · refine ⟨Walk.cons hadj Walk.nil, fun y hy => ?_⟩
-      simp only [Walk.support_cons, Walk.support_nil, List.mem_cons,
-        List.not_mem_nil, or_false] at hy
-      rcases hy with rfl | rfl
-      · exact Set.mem_insert_of_mem _ hv
-      · exact Set.mem_insert _ _
-    · obtain ⟨p, hp⟩ := hs v hv x hx
-      exact ⟨p, fun y hy => Set.mem_insert_of_mem _ (hp y hy)⟩
-  intro a ha b hb
-  obtain ⟨p, hp⟩ := key a ha
-  obtain ⟨q, hq⟩ := key b hb
-  refine ⟨p.reverse.append q, fun y hy => ?_⟩
-  rw [Walk.support_append, List.mem_append] at hy
-  rcases hy with hy | hy
-  · rw [Walk.support_reverse, List.mem_reverse] at hy
-    exact hp y hy
-  · exact hq y (List.mem_of_mem_tail hy)
-
-theorem walkConnected_sUnion {c : Set (Set V)} (hchain : IsChain (· ⊆ ·) c)
-    (hwc : ∀ s ∈ c, WalkConnected T s) : WalkConnected T (⋃₀ c) := by
-  rintro v ⟨s, hs, hvs⟩ w ⟨t, ht, hwt⟩
-  rcases hchain.total hs ht with hst | hts
-  · obtain ⟨p, hp⟩ := hwc t ht v (hst hvs) w hwt
-    exact ⟨p, fun x hx => Set.mem_sUnion.mpr ⟨t, ht, hp x hx⟩⟩
-  · obtain ⟨p, hp⟩ := hwc s hs v hvs w (hts hwt)
-    exact ⟨p, fun x hx => Set.mem_sUnion.mpr ⟨s, hs, hp x hx⟩⟩
-
 private theorem mem_orbit_symm' {a b : V} (h : a ∈ orbit Γ b) : b ∈ orbit Γ a := by
   obtain ⟨γ, rfl⟩ := h
   exact ⟨γ⁻¹, inv_smul_smul γ b⟩
-
-theorem eq_of_mem_orbit_sUnion {c : Set (Set V)} (hchain : IsChain (· ⊆ ·) c)
-    (hinj : ∀ s ∈ c, ∀ v ∈ s, ∀ w ∈ s, v ∈ orbit Γ w → v = w) :
-    ∀ v ∈ ⋃₀ c, ∀ w ∈ ⋃₀ c, v ∈ orbit Γ w → v = w := by
-  rintro v ⟨s, hs, hvs⟩ w ⟨t, ht, hwt⟩ hvw
-  rcases hchain.total hs ht with hst | hts
-  · exact hinj t ht v (hst hvs) w hwt hvw
-  · exact hinj s hs v hvs w (hts hwt) hvw
-
-theorem eq_of_mem_orbit_insert {s : Set V}
-    (hs : ∀ v ∈ s, ∀ w ∈ s, v ∈ orbit Γ w → v = w) {w : V}
-    (hw : ¬∃ v ∈ s, v ∈ orbit Γ w) :
-    ∀ v ∈ insert w s, ∀ v' ∈ insert w s, v ∈ orbit Γ v' → v = v' := by
-  intro v hv v' hv' hvv'
-  rcases Set.mem_insert_iff.mp hv with rfl | hvs <;>
-    rcases Set.mem_insert_iff.mp hv' with rfl | hv's
-  · rfl
-  · exact absurd ⟨v', hv's, mem_orbit_symm' hvv'⟩ hw
-  · exact absurd ⟨v, hvs, hvv'⟩ hw
-  · exact hs v hvs v' hv's hvv'
-
-theorem exists_adj_of_walk (hsmul : ∀ (γ : Γ) {v w : V}, T.Adj v w → T.Adj (γ • v) (γ • w))
-    {s : Set V} {a b : V} (p : T.Walk a b) :
-    (∃ v ∈ s, v ∈ orbit Γ a) → (¬∃ v ∈ s, v ∈ orbit Γ b) →
-      ∃ v ∈ s, ∃ w, T.Adj v w ∧ ¬∃ v' ∈ s, v' ∈ orbit Γ w := by
-  induction p with
-  | nil => exact fun ha hb => absurd ha hb
-  | @cons a c b hac p ih =>
-    intro ha hb
-    by_cases hc : ∃ v ∈ s, v ∈ orbit Γ c
-    · exact ih hc hb
-    · obtain ⟨v, hvs, γ, hγ⟩ := ha
-      refine ⟨v, hvs, γ • c, ?_, ?_⟩
-      · rw [← hγ]
-        exact hsmul γ hac
-      · rintro ⟨v', hv's, hv'⟩
-        rw [MulAction.orbit_smul] at hv'
-        exact hc ⟨v', hv's, hv'⟩
 
 theorem exists_isConnectedTransversal
     (hsmul : ∀ (γ : Γ) {v w : V}, T.Adj v w → T.Adj (γ • v) (γ • w))
@@ -313,32 +214,6 @@ theorem orbitRepr_smul (hD : IsConnectedTransversal T Γ D) (γ : Γ) (v : V) :
   rw [MulAction.orbit_eq_iff.mpr (orbitRepr_mem_orbit hD v), ← MulAction.orbit_smul γ v]
   exact orbitRepr_mem_orbit hD (γ • v)
 
-theorem eq_of_smul_eq_smul_of_free (hfree : ∀ (γ : Γ) (v : V), γ • v = v → γ = 1)
-    {γ γ' : Γ} {v : V} (h : γ • v = γ' • v) : γ = γ' := by
-  have h1 : (γ'⁻¹ * γ) • v = v := by rw [mul_smul, h, inv_smul_smul]
-  have h2 := hfree _ _ h1
-  rwa [inv_mul_eq_one, eq_comm] at h2
-
-theorem transl_eq_one (hD : IsConnectedTransversal T Γ D)
-    (hfree : ∀ (γ : Γ) (v : V), γ • v = v → γ = 1) {v : V} (hv : v ∈ D) :
-    transl hD v = 1 := by
-  apply hfree _ v
-  have h := transl_smul_orbitRepr hD v
-  rwa [orbitRepr_eq_self hD hv] at h
-
-theorem mem_of_transl_eq_one (hD : IsConnectedTransversal T Γ D) {v : V}
-    (h : transl hD v = 1) : v ∈ D := by
-  have h1 := transl_smul_orbitRepr hD v
-  rw [h, one_smul] at h1
-  rw [← h1]
-  exact orbitRepr_mem hD v
-
-theorem transl_smul (hD : IsConnectedTransversal T Γ D)
-    (hfree : ∀ (γ : Γ) (v : V), γ • v = v → γ = 1) (γ : Γ) (v : V) :
-    transl hD (γ • v) = γ * transl hD v := by
-  refine eq_of_smul_eq_smul_of_free hfree (v := orbitRepr hD v) ?_
-  rw [mul_smul, transl_smul_orbitRepr, ← orbitRepr_smul hD γ v, transl_smul_orbitRepr]
-
 end GraphTransversal
 p2m_reactivate "P2MW.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one.GroupTheory.BassSerre P2MW.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one.GroupTheory"
 
@@ -358,53 +233,8 @@ theorem exists_transversal (H : Subgroup (CoprodI G)) (v₀ : Vertex G) :
   GraphTransversal.exists_isConnectedTransversal
     (fun η {_ _} h => smul_adj_subgroup η h) connected.preconnected v₀
 
-theorem forall_smul_eq_of_forall_mem
-    (hfree : ∀ h ∈ H, ∀ v : Vertex G, h • v = v → h = 1) :
-    ∀ (η : H) (v : Vertex G), η • v = v → η = 1 := fun η v hv =>
-  Subtype.ext (hfree (η : CoprodI G) η.2 v hv)
-
 noncomputable def edgeGen (hD : IsConnectedTransversal (graph G) H D) (g : CoprodI G) : H :=
   (transl hD (Vertex.mk 0 g))⁻¹ * transl hD (Vertex.mk 1 g)
-
-theorem transl_mk_one_eq (hD : IsConnectedTransversal (graph G) H D) (g : CoprodI G) :
-    transl hD (Vertex.mk 1 g) = transl hD (Vertex.mk 0 g) * edgeGen hD g :=
-  (mul_inv_cancel_left _ _).symm
-
-theorem transl_mk_mul (hD : IsConnectedTransversal (graph G) H D)
-    (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1) (η : H) (i : Fin 2)
-    (g : CoprodI G) :
-    transl hD (Vertex.mk i ((η : CoprodI G) * g)) = η * transl hD (Vertex.mk i g) :=
-  transl_smul hD hfree η (Vertex.mk i g)
-
-theorem edgeGen_smul (hD : IsConnectedTransversal (graph G) H D)
-    (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1) (η : H) (g : CoprodI G) :
-    edgeGen hD ((η : CoprodI G) * g) = edgeGen hD g := by
-  show (transl hD (Vertex.mk 0 ((η : CoprodI G) * g)))⁻¹ *
-      transl hD (Vertex.mk 1 ((η : CoprodI G) * g)) =
-    (transl hD (Vertex.mk 0 g))⁻¹ * transl hD (Vertex.mk 1 g)
-  rw [transl_mk_mul hD hfree, transl_mk_mul hD hfree]
-  group
-
-theorem edgeGen_eq_one_iff (hD : IsConnectedTransversal (graph G) H D)
-    (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1) (g : CoprodI G) :
-    edgeGen hD g = 1 ↔ ∃ η : H, Vertex.mk 0 ((η : CoprodI G) * g) ∈ D ∧
-      Vertex.mk 1 ((η : CoprodI G) * g) ∈ D := by
-  constructor
-  · intro h
-    have hτ : transl hD (Vertex.mk 1 g) = transl hD (Vertex.mk 0 g) := by
-      rw [transl_mk_one_eq hD g, h, mul_one]
-    refine ⟨(transl hD (Vertex.mk 0 g))⁻¹, ?_, ?_⟩
-    · exact mem_of_transl_eq_one hD
-        (by rw [transl_mk_mul hD hfree]; exact inv_mul_cancel _)
-    · exact mem_of_transl_eq_one hD
-        (by rw [transl_mk_mul hD hfree, hτ]; exact inv_mul_cancel _)
-  · rintro ⟨η, h0, h1⟩
-    have e0 := transl_eq_one hD hfree h0
-    have e1 := transl_eq_one hD hfree h1
-    rw [transl_mk_mul hD hfree] at e0 e1
-    show (transl hD (Vertex.mk 0 g))⁻¹ * transl hD (Vertex.mk 1 g) = 1
-    rw [(inv_eq_of_mul_eq_one_right e0).symm, (inv_eq_of_mul_eq_one_right e1).symm]
-    group
 
 theorem inv_mul_transl_mem_closure (hD : IsConnectedTransversal (graph G) H D)
     {v w : Vertex G} (hadj : (graph G).Adj v w) :
@@ -435,32 +265,6 @@ theorem inv_mul_transl_mem_closure_of_walk (hD : IsConnectedTransversal (graph G
         ((transl hD a)⁻¹ * transl hD c) * ((transl hD c)⁻¹ * transl hD b) := by group
     rw [key]
     exact (Subgroup.closure _).mul_mem (inv_mul_transl_mem_closure hD hac) ih
-
-theorem transl_mem_closure (hD : IsConnectedTransversal (graph G) H D)
-    (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1) (v : Vertex G) :
-    transl hD v ∈ Subgroup.closure (Set.range (edgeGen hD)) := by
-  obtain ⟨d, hd, -⟩ := hD.exists_mem_orbit v
-  obtain ⟨p⟩ := connected.preconnected d v
-  have h := inv_mul_transl_mem_closure_of_walk hD p
-  rwa [transl_eq_one hD hfree hd, inv_one, one_mul] at h
-
-theorem closure_range_edgeGen (hD : IsConnectedTransversal (graph G) H D)
-    (hfree : ∀ (η : H) (v : Vertex G), η • v = v → η = 1) :
-    Subgroup.closure (Set.range (edgeGen hD)) = ⊤ := by
-  rw [eq_top_iff]
-  intro η _
-  obtain ⟨d, hd, -⟩ := hD.exists_mem_orbit (Vertex.mk 0 1)
-  have h1 : transl hD (η • d) = η := by
-    have h1' := transl_smul hD hfree η d
-    rw [transl_eq_one hD hfree hd, mul_one] at h1'
-    exact h1'
-  rw [← h1]
-  exact transl_mem_closure hD hfree _
-
-theorem closure_range_edgeGen_of_forall_mem (hD : IsConnectedTransversal (graph G) H D)
-    (hfree : ∀ h ∈ H, ∀ v : Vertex G, h • v = v → h = 1) :
-    Subgroup.closure (Set.range (edgeGen hD)) = ⊤ :=
-  closure_range_edgeGen hD (forall_smul_eq_of_forall_mem hfree)
 
 end BassSerre
 p2m_reactivate "P2MW.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one.GroupTheory.BassSerre P2MW.S_Monoid_CoprodI_finrank_addMonoidHom_add_card_orbitRelQuotient_le_index_add_one.GroupTheory"

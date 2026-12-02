@@ -25,23 +25,11 @@ instance : MorphismProperty.IsMultiplicative @LocallyOfFinitePresentation where
 
 abbrev fppfProperty : MorphismProperty Scheme.{u} := @Flat ⊓ @LocallyOfFinitePresentation
 
-theorem fppfPrecoverage_eq_precoverage_fppfProperty :
-    fppfPrecoverage.{u} = Scheme.precoverage fppfProperty := rfl
-
 instance : fppfPrecoverage.{u}.HasIsos :=
   inferInstanceAs (Scheme.precoverage fppfProperty.{u}).HasIsos
 
 instance : fppfPrecoverage.{u}.HasPullbacks :=
   inferInstanceAs (Scheme.precoverage fppfProperty.{u}).HasPullbacks
-
-def fppfPretopology : Pretopology Scheme.{u} := Scheme.pretopology fppfProperty
-
-theorem fppfTopology_eq_grothendieckTopology :
-    fppfTopology.{u} = Scheme.grothendieckTopology fppfProperty := rfl
-
-theorem fppfTopology_eq_toGrothendieck_fppfPretopology :
-    fppfTopology.{u} = fppfPretopology.toGrothendieck :=
-  Precoverage.toGrothendieck_toPretopology_eq_toGrothendieck.symm
 
 theorem etale_le_fppfProperty : @Etale ≤ fppfProperty.{u} := by
   intro X Y f hf
@@ -53,9 +41,6 @@ theorem etalePrecoverage_le_fppfPrecoverage : etalePrecoverage.{u} ≤ fppfPreco
 
 theorem etaleTopology_le_fppfTopology : etaleTopology.{u} ≤ fppfTopology :=
   Precoverage.toGrothendieck_mono etalePrecoverage_le_fppfPrecoverage
-
-theorem zariskiTopology_le_fppfTopology : zariskiTopology.{u} ≤ fppfTopology :=
-  Precoverage.toGrothendieck_mono zariskiPrecoverage_le_fppfPrecoverage
 
 protected def Fppf (S : Scheme.{u}) : Type (u + 1) := MorphismProperty.Over fppfProperty ⊤ S
 
@@ -87,9 +72,6 @@ end Fppf
 
 def smallFppfTopology (S : Scheme.{u}) : GrothendieckTopology S.Fppf :=
   S.smallGrothendieckTopology (P := fppfProperty)
-
-theorem overGrothendieckTopology_fppfProperty_eq (S : Scheme.{u}) :
-    S.overGrothendieckTopology fppfProperty = fppfTopology.over S := rfl
 
 instance (S : Scheme.{u}) :
     (Fppf.forget S).LocallyCoverDense (fppfTopology.over S) :=
@@ -229,42 +211,6 @@ noncomputable def fppfCohomologyFunctor (n : ℕ) :
     Sheaf (smallFppfTopology S) Ab.{u + 1} ⥤ Ab.{u + 1} :=
   Sheaf.functorH (smallFppfTopology S) n
 
-theorem fppfCohomologyFunctor_obj_carrier (n : ℕ) (F : Sheaf (smallFppfTopology S) Ab.{u + 1}) :
-    ((fppfCohomologyFunctor S n).obj F : Type (u + 1)) = F.H n :=
-  rfl
-
-noncomputable def fppfBigToOverRestriction :
-    Sheaf fppfTopology.{u} Ab.{u + 1} ⥤ Sheaf (fppfTopology.{u}.over S) Ab.{u + 1} :=
-  fppfTopology.overPullback Ab.{u + 1} S
-
-noncomputable def fppfSmallToOverPushforward :
-    Sheaf (smallFppfTopology S) Ab.{u + 1} ⥤ Sheaf (fppfTopology.{u}.over S) Ab.{u + 1} :=
-  (Fppf.forget S).sheafPushforwardCocontinuous Ab.{u + 1} (smallFppfTopology S)
-    (fppfTopology.over S)
-
-open ZeroObject in
-
-theorem gate_zero_sheaf_subsingleton (n : ℕ) :
-    Subsingleton (fppfCohomology S (0 : Sheaf (smallFppfTopology S) Ab.{u + 1}) n) := by
-  show Subsingleton ((0 : Sheaf (smallFppfTopology S) Ab.{u + 1}).H n)
-  exact Sheaf.subsingleton_H_of_isZero (Limits.isZero_zero _) n
-
-theorem gate_H0_nontrivial_of_sections_nontrivial (F : Sheaf (smallFppfTopology S) Ab.{u + 1})
-    (h : Nontrivial (F.obj.obj (op (fppfTerminal S)))) :
-    Nontrivial (fppfCohomology S F 0) :=
-  (fppfCohomologyZeroAddEquiv S F).toEquiv.nontrivial
-
-open ZeroObject in
-
-theorem gate_H0_equiv_fires_on_zero_sheaf :
-    Subsingleton
-      (((0 : Sheaf (smallFppfTopology S) Ab.{u + 1}).obj.obj (op (fppfTerminal S))) :
-        Type (u + 1)) :=
-  have : Subsingleton (fppfCohomology S (0 : Sheaf (smallFppfTopology S) Ab.{u + 1}) 0) :=
-    gate_zero_sheaf_subsingleton S 0
-  (fppfCohomologyZeroAddEquiv S
-    (0 : Sheaf (smallFppfTopology S) Ab.{u + 1})).symm.toEquiv.subsingleton
-
 section SpecInt
 
 noncomputable abbrev specInt : Scheme.{0} := Spec (CommRingCat.of ℤ)
@@ -275,12 +221,6 @@ noncomputable def fppfCohomologySpecIntZeroAddEquiv
     (F : Sheaf (smallFppfTopology specInt) Ab.{1}) :
     fppfCohomology specInt F 0 ≃+ F.obj.obj (op (fppfTerminal specInt)) :=
   fppfCohomologyZeroAddEquiv specInt F
-
-open ZeroObject in
-
-theorem gate_specInt_H1_zero_sheaf_subsingleton :
-    Subsingleton (fppfCohomology specInt (0 : Sheaf (smallFppfTopology specInt) Ab.{1}) 1) :=
-  gate_zero_sheaf_subsingleton specInt 1
 
 end SpecInt
 

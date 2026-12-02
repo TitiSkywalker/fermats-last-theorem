@@ -116,10 +116,6 @@ def ThetaC (ϑ : ModularForm Γ₁(N) w) (β : SL(2, ℤ)) :
   restrictMF (GammaC_le_conj N β)
     (ModularForm.translate ϑ ((β : SL(2, ℤ)) : GL (Fin 2) ℝ))
 
-theorem coe_ThetaC (ϑ : ModularForm Γ₁(N) w) (β : SL(2, ℤ)) :
-    (⇑(ThetaC ϑ β) : ℍ → ℂ) = (⇑ϑ : ℍ → ℂ) ∣[w] ((β : SL(2, ℤ)) : GL (Fin 2) ℝ) :=
-  rfl
-
 theorem natCast_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
 
 end Forms
@@ -727,10 +723,6 @@ namespace WF1B
 theorem exp_eq_qParam_pow (q : ℕ) (z : ℂ) (n : ℕ) :
     Complex.exp (2 * Real.pi * Complex.I * n * z / q) = Function.Periodic.qParam q z ^ n := by
   rw [Function.Periodic.qParam, ← Complex.exp_nat_mul]; congr 1; push_cast; ring
-
-theorem exp_int_eq_qParam_zpow (q : ℕ) (hq : (q : ℂ) ≠ 0) (z : ℂ) (e : ℤ) :
-    Complex.exp (2 * Real.pi * Complex.I * (e : ℂ) * z / q) = Complex.exp (2 * Real.pi * Complex.I * z / q * e) := by
-  congr 1; ring
 
 theorem hasSum_finset_prod {ι : Type} [DecidableEq ι] (h : ℝ) (hh : 0 < h) (S : Finset ι)
     (A : ι → PowerSeries ℂ) (F : ι → UpperHalfPlane → ℂ)

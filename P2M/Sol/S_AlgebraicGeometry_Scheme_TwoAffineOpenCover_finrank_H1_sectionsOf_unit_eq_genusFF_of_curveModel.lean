@@ -237,29 +237,6 @@ namespace GGImpl
 namespace GenusImpl
 p2m_open "AlgebraicGeometry"
 
-theorem cover_ext {X : Scheme.{u}} {𝒱 𝒱' : X.TwoAffineOpenCover}
-    (h0 : 𝒱.U0 = 𝒱'.U0) (h1 : 𝒱.U1 = 𝒱'.U1) : 𝒱 = 𝒱' := by
-  cases 𝒱; cases 𝒱'; cases h0; cases h1; rfl
-
-theorem finrank_H0_H1_congr {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
-    (𝒱 : X.TwoAffineOpenCover) {M M' : X.Modules} (e : M ≅ M') :
-    Module.finrank k (𝒱.sectionsOf x M).H0 = Module.finrank k (𝒱.sectionsOf x M').H0 ∧
-      Module.finrank k (𝒱.sectionsOf x M).H1 = Module.finrank k (𝒱.sectionsOf x M').H1 := by
-  obtain ⟨𝒱₂, h0, h1, ⟨e0⟩, ⟨e1⟩⟩ :=
-    Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso x x (Iso.refl X) (Category.id_comp x)
-      𝒱 M' M (e ≪≫ ((Scheme.Modules.pullbackId X).app M').symm)
-  obtain rfl : 𝒱₂ = 𝒱 := cover_ext h0 h1
-  exact ⟨e0.finrank_eq, e1.finrank_eq⟩
-
-theorem finrank_H0_unit_eq_one (k : Type u) [Field k] [IsAlgClosed k] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of k))
-    [IsProper c] [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c] (𝒱 : C.TwoAffineOpenCover) :
-    Module.finrank k (𝒱.sectionsOf c (SheafOfModules.unit C.ringCatSheaf)).H0 = 1 := by
-  haveI : IsIntegral C :=
-    haveI : IsIntegral (pullback c (𝟙 (Spec (CommRingCat.of k)))) := inferInstance
-    IsIntegral.of_isIso (pullback.fst c (𝟙 (Spec (CommRingCat.of k))))
-  exact (Scheme.TwoAffineOpenCover.finrank_H1_sectionsOf_unit_eq_and_finrank_H0_eq_one k c _
-    (AlgebraicGeometry.GGImpl.WDisGenus.rr_of_cech k c _ 𝒱 rfl).1 𝒱).2
-
 end AlgebraicGeometry.GGImpl.GenusImpl
 
 end

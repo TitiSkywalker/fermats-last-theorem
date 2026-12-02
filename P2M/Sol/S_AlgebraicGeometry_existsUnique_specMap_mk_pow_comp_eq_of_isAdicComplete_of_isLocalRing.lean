@@ -40,11 +40,6 @@ scoped instance isLocalHom_truncHom (n : ℕ) : IsLocalHom (truncHom I n).hom :=
 scoped instance isLocalHom_transHom (n : ℕ) : IsLocalHom (transHom I n).hom :=
   IsLocalHom.of_surjective _ (Ideal.Quotient.factor_surjective (Ideal.pow_le_pow_right (Nat.le_succ _)))
 
-omit [IsLocalRing S] [IsAdicComplete I S] in
-theorem transHom_comp_truncHom (n : ℕ) : truncHom I (n + 1) ≫ transHom I n = truncHom I n := by
-  simp only [truncHom, transHom, ← CommRingCat.ofHom_comp, Ideal.Quotient.factorPowSucc,
-    Ideal.Quotient.factorPow, Ideal.Quotient.factor_comp_mk]
-
 variable {I}
 variable {X : Scheme.{u}}
   (x : ∀ n : ℕ, Spec (CommRingCat.of (S ⧸ I ^ (n + 1))) ⟶ X)

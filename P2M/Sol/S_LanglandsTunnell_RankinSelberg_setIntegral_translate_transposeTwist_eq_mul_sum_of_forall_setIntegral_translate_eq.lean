@@ -43,8 +43,6 @@ def Tmeq : G ≃ᵐ G where
   measurable_toFun := (continuous_T p).measurable
   measurable_invFun := (continuous_T p).measurable
 
-theorem Tmeq_apply (g : G) : Tmeq p g = transposeInvN (Fin 2) g := rfl
-
 theorem setIntegral_comp_T (μ₂ : Measure G) [μ₂.IsHaarMeasure] (S : Set G)
     (hS : (transposeInvN (Fin 2)) ⁻¹' S = S) (f : G → ℂ) :
     ∫ ω in S, f (transposeInvN (Fin 2) ω) ∂μ₂ = ∫ ω in S, f ω ∂μ₂ := by

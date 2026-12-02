@@ -21,9 +21,6 @@ theorem mem_Rw_iff_norm_le_one (x : Kw) : x ∈ Rw q Kw ↔ ‖(x : PadicAlgCl q
   rw [ValuationSubring.mem_comap, Valuation.mem_valuationSubring_iff, PadicAlgCl.valuation_def]
   exact ⟨fun h => by exact_mod_cast h, fun h => by exact_mod_cast h⟩
 
-theorem norm_coe_eq_spectralNorm (x : Kw) : ‖(x : PadicAlgCl q)‖ = spectralNorm ℚ_[q] Kw x := by
-  rw [spectralNorm.eq_of_tower (L := PadicAlgCl q), PadicAlgCl.spectralNorm_eq]; rfl
-
 end Ws26T4D
 
 namespace Ws26T4
@@ -51,9 +48,6 @@ noncomputable def intClosureEquivRw : integralClosure ℤ_[q] Kw ≃+* Rw q Kw w
 @[scoped simp] theorem coe_intClosureEquivRw (x : integralClosure ℤ_[q] Kw) :
     ((intClosureEquivRw q Kw x : Rw q Kw) : Kw) = (x : Kw) := rfl
 
-theorem norm_natCast_q : ‖((q : ℕ) : PadicAlgCl q)‖ = (q : ℝ)⁻¹ := by
-  rw [← map_natCast (algebraMap ℚ_[q] (PadicAlgCl q)), PadicAlgCl.norm_extends, Padic.norm_p]
-
 theorem norm_eq_one_of_isUnit {x : Rw q Kw} (hx : IsUnit x) : ‖((x : Kw) : PadicAlgCl q)‖ = 1 := by
   obtain ⟨u, hu⟩ := hx.exists_right_inv
   have hx1 : ‖((x : Kw) : PadicAlgCl q)‖ ≤ 1 := by exact_mod_cast (mem_padicIntegers_iff q).mp x.2
@@ -64,80 +58,6 @@ theorem norm_eq_one_of_isUnit {x : Rw q Kw} (hx : IsUnit x) : ‖((x : Kw) : Pad
     push_cast at this
     rw [this, norm_one]
   nlinarith [norm_nonneg ((x : Kw) : PadicAlgCl q), norm_nonneg ((u : Kw) : PadicAlgCl q)]
-
-theorem natCast_mem_maximalIdeal : ((q : ℕ) : Rw q Kw) ∈ maximalIdeal (Rw q Kw) := by
-  rw [mem_maximalIdeal, mem_nonunits_iff]
-  intro h
-  have h1 := norm_eq_one_of_isUnit q Kw h
-  push_cast at h1
-  rw [norm_natCast_q] at h1
-  have : (1 : ℝ) < q := by exact_mod_cast (Fact.out : q.Prime).one_lt
-  rw [inv_eq_one] at h1
-  exact absurd h1 (by exact_mod_cast (Fact.out : q.Prime).one_lt.ne')
-
-theorem natCast_ne_zero : ((q : ℕ) : Rw q Kw) ≠ 0 := by
-  intro h
-  have := congrArg (fun t : Rw q Kw => (t : Kw)) h
-  push_cast at this
-  exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-
-theorem smodEq_pow_top_iff {R : Type*} [CommRing R] (I : Ideal R) (n : ℕ) (x y : R) :
-    x ≡ y [SMOD I ^ n • (⊤ : Submodule R R)] ↔ x - y ∈ I ^ n := by
-  rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top]
-
-theorem isAdicComplete_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] [IsLocalRing A]
-    [IsLocalRing B] (e : A ≃+* B) [IsAdicComplete (maximalIdeal A) A] :
-    IsAdicComplete (maximalIdeal B) B := by
-
-  have hmap : Ideal.map (e : A →+* B) (maximalIdeal A) = maximalIdeal B := by
-    apply le_antisymm
-    · rw [Ideal.map_le_iff_le_comap]
-      intro z hz
-      rw [Ideal.mem_comap, mem_maximalIdeal, mem_nonunits_iff]
-      rw [mem_maximalIdeal, mem_nonunits_iff] at hz
-      intro hu; exact hz (by simpa using hu.map (e.symm : B →+* A))
-    · intro z hz
-      rw [Ideal.map_comap_of_equiv, Ideal.mem_comap, mem_maximalIdeal, mem_nonunits_iff]
-      rw [mem_maximalIdeal, mem_nonunits_iff] at hz
-      intro hu; exact hz (by simpa using hu.map (e : A →+* B))
-  have hmem : ∀ (n : ℕ) (z : B), z ∈ maximalIdeal B ^ n ↔ e.symm z ∈ maximalIdeal A ^ n := by
-    intro n z
-    rw [← hmap, ← Ideal.map_pow, Ideal.map_comap_of_equiv, Ideal.mem_comap]
-  have hA : IsHausdorff (maximalIdeal A) A := inferInstance
-  have hA' : IsPrecomplete (maximalIdeal A) A := inferInstance
-  haveI : IsHausdorff (maximalIdeal B) B := by
-    refine ⟨fun z hz => ?_⟩
-    have h0 : e.symm z = 0 := by
-      refine IsHausdorff.haus hA _ fun n => ?_
-      rw [smodEq_pow_top_iff, sub_zero, ← hmem]
-      have := hz n
-      rwa [smodEq_pow_top_iff, sub_zero] at this
-    simpa using congrArg e h0
-  haveI : IsPrecomplete (maximalIdeal B) B := by
-    refine ⟨fun f hf => ?_⟩
-    have hg : ∀ {m n : ℕ}, m ≤ n →
-        e.symm (f m) ≡ e.symm (f n) [SMOD maximalIdeal A ^ m • (⊤ : Submodule A A)] := by
-      intro m n hmn
-      rw [smodEq_pow_top_iff, ← map_sub, ← hmem]
-      exact (smodEq_pow_top_iff (maximalIdeal B) m _ _).mp (hf hmn)
-    obtain ⟨L, hL⟩ := IsPrecomplete.prec hA' hg
-    refine ⟨e L, fun n => ?_⟩
-    rw [smodEq_pow_top_iff, hmem, map_sub, RingEquiv.symm_apply_apply]
-    exact (smodEq_pow_top_iff (maximalIdeal A) n _ _).mp (hL n)
-  exact IsAdicComplete.mk
-
-theorem isLocalHom_algebraMap_intClosure [IsLocalRing (integralClosure ℤ_[q] Kw)] :
-    IsLocalHom (algebraMap ℤ_[q] (integralClosure ℤ_[q] Kw)) := by
-  refine ⟨fun z hz => ?_⟩
-
-  have hu : IsUnit (intClosureEquivRw q Kw (algebraMap ℤ_[q] (integralClosure ℤ_[q] Kw) z)) :=
-    hz.map (intClosureEquivRw q Kw)
-  have h1 := norm_eq_one_of_isUnit q Kw hu
-  rw [coe_intClosureEquivRw] at h1
-  have h2 : ((algebraMap ℤ_[q] (integralClosure ℤ_[q] Kw) z : Kw) : PadicAlgCl q)
-      = algebraMap ℚ_[q] (PadicAlgCl q) (z : ℚ_[q]) := rfl
-  rw [h2, PadicAlgCl.norm_extends] at h1
-  exact PadicInt.isUnit_iff.mpr h1
 
 end Ws26T4
 p2m_reactivate "P2MW.S_ExtCitation_LocalLevel_exists_normalBasis_lattice.Ws26T4"
@@ -215,9 +135,6 @@ noncomputable def fixedInt (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ
   smul_mem' := by
     rintro z x ⟨hx1, hx2⟩
     exact ⟨fun g => by rw [smul_int_smul q L G hG, hx1], int_smul_mem_Rw q L z hx2⟩
-
-theorem mem_fixedInt (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x) (x : L) :
-    x ∈ fixedInt q L G hG ↔ (∀ g : G, g • x = x) ∧ x ∈ Rw q L := Iff.rfl
 
 end Ws26HL
 p2m_reactivate "P2MW.S_ExtCitation_LocalLevel_exists_normalBasis_lattice.Ws26T4"

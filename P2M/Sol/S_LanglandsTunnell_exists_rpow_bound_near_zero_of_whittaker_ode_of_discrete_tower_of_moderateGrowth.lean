@@ -146,8 +146,6 @@ theorem hasDerivAt_g1 {y : ℝ} (hy : 0 < y) : HasDerivAt (g1 n m) (g2 n m y) y 
   unfold g1 g2
   convert this using 1; rfl; rfl; rfl; ring
 
-theorem deriv_g_eqOn : Set.EqOn (deriv (g n m)) (g1 n m) (Set.Ioi 0) := fun _ hy => (hasDerivAt_g n m hy).deriv
-
 noncomputable def F (y : ℝ) : ℂ := ((g n m y : ℝ) : ℂ)
 
 theorem hasDerivAt_F {y : ℝ} (hy : 0 < y) : HasDerivAt (F n m) ((g1 n m y : ℝ) : ℂ) y :=

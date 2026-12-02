@@ -114,9 +114,6 @@ theorem lintegral_comp_mul_adelicAddHaar (τ : (AdeleRing (𝓞 K) K)ˣ) (φ : A
       ← distribHaarChar_mul (adelicAddHaar (𝓞 K) K) τ⁻¹ s, map_inv]
   rw [← lintegral_map hφ (measurable_const_mul _), hmap, lintegral_smul_measure, smul_eq_mul]
 
-theorem heckeGen_eq_diagOne_uniformizerIdele (v : HeightOneSpectrum (𝓞 K)) :
-    heckeGen (𝓞 K) K v = diagOne (uniformizerIdele K v) := rfl
-
 theorem coe_inv_distribHaarChar_uniformizerIdele (v : HeightOneSpectrum (𝓞 K)) :
     (((distribHaarChar (AdeleRing (𝓞 K) K) (uniformizerIdele K v))⁻¹ : ℝ≥0) : ℝ≥0∞) =
       (Ideal.absNorm v.asIdeal : ℝ≥0∞) := by

@@ -231,11 +231,6 @@ def uOf (δ : SL(2, ℤ)) : ↥(GammaH N H) :=
 
 def B (φ : H1 N H A) (δ : SL(2, ℤ)) : A := φ (Additive.ofMul (uOf N H δ))
 
-theorem B_add (φ ψ : H1 N H A) (δ : SL(2, ℤ)) : B (φ + ψ) δ = B φ δ + B ψ δ := rfl
-
-theorem B_smul {R : Type*} [Semiring R] [Module R A] (c : R) (φ : H1 N H A) (δ : SL(2, ℤ)) :
-    B (c • φ) δ = c • B φ δ := rfl
-
 theorem B_mul_left (φ : H1 N H A) (γ : ↥(GammaH N H)) (δ : SL(2, ℤ)) :
     B φ ((γ : SL(2, ℤ)) * δ) = B φ δ := by
   have : uOf N H ((γ : SL(2, ℤ)) * δ) = γ * uOf N H δ * γ⁻¹ := by
@@ -668,28 +663,6 @@ theorem B_heckeT (φ : H1 N H A) (δ σ₁ σ₂ : SL(2, ℤ))
   have h1 : (((g * δ) 1 0 : ℤ) : ZMod N) = ((δ 1 0 : ℤ) : ZMod N) := congrArg Prod.snd hcol
   exact heckeT_apply_uOf (g * δ) hℓ hdvd hℓN φ σ₁ σ₂ (by rw [h0, h1]; exact hσ₂) (by rw [h0, h1]; exact hσ₁)
 
-theorem B_diamondL {𝒪 : Type} [CommRing 𝒪] (φ : H1 N H 𝒪) (d : (ZMod N)ˣ) (δ σ : SL(2, ℤ))
-    (hσ : ((σ 0 0 : ℤ) : ZMod N) = ((d⁻¹ : (ZMod N)ˣ) : ZMod N) * δ 0 0 ∧
-      ((σ 1 0 : ℤ) : ZMod N) = (d : ZMod N) * δ 1 0) :
-    B (diamondL N H 𝒪 d φ) δ = B φ σ := by
-  set σ₀ := Classical.choose (gamma0Units_surjective N d) with hσ₀def
-  have hσ₀ : gamma0Units N σ₀ = d := Classical.choose_spec (gamma0Units_surjective N d)
-  have h1 : B (diamondL N H 𝒪 d φ) δ = B φ ((σ₀ : SL(2, ℤ)) * δ) := by
-    show φ (Additive.ofMul (conjHom N H σ₀ (uOf N H δ))) = φ (Additive.ofMul (uOf N H (σ₀ * δ)))
-    congr 2
-    apply Subtype.ext
-    simp only [conjHom, MonoidHom.coe_mk, OneHom.coe_mk, coe_uOf]
-    group
-  rw [h1]
-  have hd : ((d : (ZMod N)ˣ) : ZMod N) = (((σ₀ : SL(2, ℤ)) 1 1 : ℤ) : ZMod N) := by rw [← hσ₀]; rfl
-  have hdi : ((d⁻¹ : (ZMod N)ˣ) : ZMod N) = (((σ₀ : SL(2, ℤ)) 0 0 : ℤ) : ZMod N) := by rw [← hσ₀]; rfl
-  refine B_eq_of_borel φ 1 (one_mem H)
-    ((((σ₀ : SL(2, ℤ)) 0 1 : ℤ) : ZMod N) * ((d⁻¹ : (ZMod N)ˣ) : ZMod N)) ?_ ?_
-  · rw [colRed_mul_of_mem_Gamma0 σ₀.2, colRed_fst, colRed_snd, hσ.1, hσ.2, inv_one, Units.val_one,
-      one_mul, ← hdi, mul_assoc _ ((d⁻¹ : (ZMod N)ˣ) : ZMod N), ← mul_assoc ((d⁻¹ : (ZMod N)ˣ) : ZMod N),
-      Units.inv_mul, one_mul]
-  · rw [colRed_mul_of_mem_Gamma0 σ₀.2, colRed_snd, hσ.2, Units.val_one, one_mul, hd]
-
 end Hecke
 
 section Parabolic
@@ -771,10 +744,6 @@ theorem scale_scale (x y x' y' : (ZMod N)ˣ) (p : P N) :
   apply Subtype.ext
   apply Prod.ext <;> simp [mul_assoc]
 
-theorem scale_comm (x y x' y' : (ZMod N)ˣ) (p : P N) :
-    scale x y (scale x' y' p) = scale x' y' (scale x y p) := by
-  rw [scale_scale, scale_scale, mul_comm x, mul_comm y]
-
 theorem scale_one (p : P N) : scale 1 1 p = p := by
   apply Subtype.ext
   apply Prod.ext <;> simp
@@ -785,9 +754,6 @@ noncomputable def bOf (φ : H1 N H A) (p : P N) : A := B φ (lift p)
 
 theorem bOf_toP (φ : H1 N H A) (δ : SL(2, ℤ)) : bOf φ (toP δ) = B φ δ :=
   B_congr φ (colRed_lift _)
-
-theorem bOf_smul {R : Type*} [Semiring R] [Module R A] (c : R) (φ : H1 N H A) (p : P N) :
-    bOf (c • φ) p = c • bOf φ p := rfl
 
 theorem bOf_heckeT {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (φ : H1 N H A) (p : P N) :
     bOf (haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩; heckeT N H ℓ A φ) p =
@@ -801,25 +767,6 @@ theorem bOf_heckeT {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (φ : H
   · rw [h1, h1, scale_val_snd, Units.val_one, one_mul]
   · rw [h0, h0, scale_val_fst, Units.val_one, one_mul]
   · rw [h1, h1, scale_val_snd, coe_ellUnit]
-
-theorem bOf_diamondL {𝒪 : Type} [CommRing 𝒪] (φ : H1 N H 𝒪) (d : (ZMod N)ˣ) (p : P N) :
-    bOf (diamondL N H 𝒪 d φ) p = bOf φ (scale d⁻¹ d p) := by
-  unfold bOf
-  apply B_diamondL
-  refine ⟨?_, ?_⟩
-  · rw [show (((lift (scale d⁻¹ d p)) 0 0 : ℤ) : ZMod N) = _ from congrArg Prod.fst (colRed_lift _),
-      show (((lift p) 0 0 : ℤ) : ZMod N) = _ from congrArg Prod.fst (colRed_lift _), scale_val_fst]
-  · rw [show (((lift (scale d⁻¹ d p)) 1 0 : ℤ) : ZMod N) = _ from congrArg Prod.snd (colRed_lift _),
-      show (((lift p) 1 0 : ℤ) : ZMod N) = _ from congrArg Prod.snd (colRed_lift _), scale_val_snd]
-
-theorem bOf_ne_zero (φ : H1 N H ℂ)
-    (hφ : φ ∉ ModularCurve.Period.parabolicHoms ℂ (GammaH N H) ℂ) : bOf φ ≠ 0 := by
-  intro h
-  apply hφ
-  apply mem_parabolicHoms_of_B_eq_zero
-  intro δ
-  rw [← bOf_toP φ δ, h]
-  rfl
 
 noncomputable def Sc (x y : (ZMod N)ˣ) : Module.End ℂ (P N → ℂ) := LinearMap.funLeft ℂ ℂ (scale x y)
 

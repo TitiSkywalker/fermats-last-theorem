@@ -117,9 +117,6 @@ def multiplier (P : Submodule ℤ ℂ) : Subalgebra ℤ ℂ where
     rw [show (algebraMap ℤ ℂ z) * y = z • y by simp [zsmul_eq_mul]]
     exact P.smul_mem z hy
 
-theorem mem_multiplier {P : Submodule ℤ ℂ} {x : ℂ} :
-    x ∈ multiplier P ↔ ∀ y ∈ P, x * y ∈ P := Iff.rfl
-
 section Main
 
 variable {ε : DirichletCharacter ℂ M} {h : CuspForm (Gamma1 M) 2}

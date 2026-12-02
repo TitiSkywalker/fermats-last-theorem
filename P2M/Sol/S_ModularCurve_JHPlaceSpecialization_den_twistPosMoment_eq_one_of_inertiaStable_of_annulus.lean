@@ -109,34 +109,6 @@ theorem exists_int_mul_eq_of_den_dvd (t : ℚ) (n : ℤ) (h : (t.den : ℤ) ∣ 
   calc (t.den : ℚ) * c * t = c * (t * t.den) := by ring
     _ = c * t.num := by rw [this]
 
-theorem exists_int_mul_tent (n : ℤ) (t : ℚ) (d : ℕ) (h : ∃ m : ℤ, (n : ℚ) * t = m) :
-    ∃ m : ℤ, (n : ℚ) * max 0 (1 - |t - d|) = m := by
-  obtain ⟨m, hm⟩ := h
-  rcases le_or_gt 1 |t - (d : ℚ)| with h1 | h1
-  · refine ⟨0, ?_⟩
-    rw [max_eq_left (by linarith), mul_zero, Int.cast_zero]
-  · rw [max_eq_right (by linarith)]
-
-    have habs : ∃ m' : ℤ, (n : ℚ) * |t - d| = m' := by
-      rcases lt_trichotomy n 0 with hn | hn | hn
-      · refine ⟨-|m - n * d|, ?_⟩
-        have : (n : ℚ) = -|(n : ℚ)| := by
-          rw [abs_of_neg (by exact_mod_cast hn), neg_neg]
-        rw [this, neg_mul, ← abs_mul, mul_sub, hm]
-        push_cast
-        ring_nf
-      · exact ⟨0, by rw [hn]; simp⟩
-      · refine ⟨|m - n * d|, ?_⟩
-        have : (n : ℚ) = |(n : ℚ)| := (abs_of_pos (by exact_mod_cast hn)).symm
-        rw [this, ← abs_mul, mul_sub, hm]
-        push_cast
-        ring_nf
-    obtain ⟨m', hm'⟩ := habs
-    refine ⟨n - m', ?_⟩
-    rw [mul_sub, mul_one, hm']
-    push_cast
-    ring
-
 theorem prod_zpow_eq_zpow_sum₀ {Γ : Type*} [CommGroupWithZero Γ] {ι : Type*} (s : Finset ι) (γ : Γ) (hγ : γ ≠ 0)
     (f : ι → ℤ) : ∏ i ∈ s, γ ^ f i = γ ^ (∑ i ∈ s, f i) := by
   classical

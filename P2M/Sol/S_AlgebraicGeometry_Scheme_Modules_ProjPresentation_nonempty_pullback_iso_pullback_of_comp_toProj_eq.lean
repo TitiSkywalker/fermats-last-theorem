@@ -138,11 +138,6 @@ theorem coeff_smul (i : Fin (N + 1)) (W : X'.Opens) (hW : W ≤ U' 𝔓 T i) (g 
       (g • a 𝔓 T i W)) = g • a 𝔓 T i W
   rw [← LinearEquiv.ofBijective_apply (hf := bijective_smul_a 𝔓 T i W hW), LinearEquiv.apply_symm_apply]
 
-theorem coeff_smul_a (i : Fin (N + 1)) (W : X'.Opens) (hW : W ≤ U' 𝔓 T i) (x : Γ((Scheme.Modules.pullback T).obj 𝓝, W)) :
-    coeff 𝔓 T i W hW x • a 𝔓 T i W = x := by
-  obtain ⟨g, rfl⟩ := (bijective_smul_a 𝔓 T i W hW).2 x
-  rw [coeff_smul]
-
 variable (S : X' ⟶ X) (h : T ≫ 𝔓.toProj = S ≫ 𝔓.toProj)
 
 include h in

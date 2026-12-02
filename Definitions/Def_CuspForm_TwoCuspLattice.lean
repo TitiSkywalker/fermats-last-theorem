@@ -160,11 +160,6 @@ def twoCuspReduce : twoCuspLattice M H k p A →ₗ[A] TwoCuspForms M H k p A I 
 theorem twoCuspReduce_surjective : Function.Surjective (twoCuspReduce (M := M) (H := H) (k := k) (p := p) (A := A) I) :=
   Submodule.mkQ_surjective _
 
-theorem ker_twoCuspReduce :
-    LinearMap.ker (twoCuspReduce (M := M) (H := H) (k := k) (p := p) (A := A) I) =
-      (I • ⊤ : Submodule A (twoCuspLattice M H k p A)) :=
-  Submodule.ker_mkQ _
-
 theorem twoCuspReduce_eq_zero_iff (x : twoCuspLattice M H k p A) :
     twoCuspReduce I x = 0 ↔ x ∈ (I • ⊤ : Submodule A (twoCuspLattice M H k p A)) :=
   Submodule.Quotient.mk_eq_zero _
@@ -188,11 +183,6 @@ def twoCuspEndMod (t : heckeRingH M H k) : TwoCuspForms M H k p A I →ₗ[A ⧸
 
 @[simp] theorem twoCuspEndMod_reduce (t : heckeRingH M H k) (x : twoCuspLattice M H k p A) :
     twoCuspEndMod I t (twoCuspReduce I x) = twoCuspReduce I (twoCuspEnd t x) :=
-  rfl
-
-theorem twoCuspEndMod_comp_reduce (t : heckeRingH M H k) :
-    (twoCuspEndMod (p := p) (A := A) I t).restrictScalars A ∘ₗ twoCuspReduce I =
-      twoCuspReduce I ∘ₗ twoCuspEnd t :=
   rfl
 
 variable {M H k p A} in

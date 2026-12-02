@@ -75,13 +75,6 @@ def slice (Φ : Polynomial (Polynomial ℤ)) (x : A) : Polynomial A :=
 theorem eval_slice (Φ : Polynomial (Polynomial ℤ)) (x y : A) : (slice Φ x).eval y = ev Φ x y := by
   rw [slice, map_evalRingHom_eval, ev_eq_evalEval]
 
-theorem slice_monic {Φ : Polynomial (Polynomial ℤ)} (hΦ : Φ.Monic) (x : A) : (slice Φ x).Monic :=
-  (hΦ.map _).map _
-
-theorem slice_natDegree [Nontrivial A] {Φ : Polynomial (Polynomial ℤ)} (hΦ : Φ.Monic) (x : A) :
-    (slice Φ x).natDegree = Φ.natDegree := by
-  rw [slice, (hΦ.map _).natDegree_map, hΦ.natDegree_map]
-
 theorem slice_map (Φ : Polynomial (Polynomial ℤ)) (x : A) (φ : A →+* B) :
     (slice Φ x).map φ = slice Φ (φ x) := by
   simp only [slice, Polynomial.map_map]

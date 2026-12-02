@@ -303,14 +303,6 @@ omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem continuous_of_isSchwartzBruhat {f : v.adicCompletion K → ℂ} (hf : IsSchwartzBruhat f) : Continuous f :=
   hf.1.continuous
 
-theorem integrable_mul_addChar
-    (hψn : ∀ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp n → ψ x = 1)
-    {f : v.adicCompletion K → ℂ} (hf : IsSchwartzBruhat f) (y : v.adicCompletion K) :
-    Integrable (fun z => f z * ψ (z * y)) μ := by
-  have hc : Continuous fun z => f z * ψ (z * y) :=
-    (continuous_of_isSchwartzBruhat hf).mul ((continuous_addChar ψ hψn).comp (continuous_id.mul continuous_const))
-  exact hc.integrable_of_hasCompactSupport (hf.2.mul_right)
-
 theorem tateFourier_tateFourier_of_scale
     (hψn : ∀ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp n → ψ x = 1)
     (hψn' : ∃ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp (n + 1) ∧ ψ x ≠ 1)

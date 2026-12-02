@@ -167,10 +167,6 @@ variable {M q' : ℕ} [NeZero M] (W : ModularForm.AtkinLehnerDatum M q')
 lemma _root_.ModularForm.AtkinLehnerDatum.q_mul_R_dvd : q' * W.R ∣ M :=
   ⟨1, W.hM.trans (mul_one (q' * W.R)).symm⟩
 
-abbrev rescaleLinAL (k : ℤ) :
-    CuspForm (Gamma0 W.R) k →ₗ[ℂ] CuspForm (Gamma0 M) k :=
-  rescaleLin W.q_mul_R_dvd k
-
 end AtkinLehnerSpecialization
 
 end FreyPackage.ModMCarrier

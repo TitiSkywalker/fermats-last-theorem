@@ -97,18 +97,6 @@ theorem inv_mem_localIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g : Gv (K := 
     (hg : g ∈ localIntegralSet K v) : g⁻¹ ∈ localIntegralSet K v :=
   inv_mem_integralUnitsSet _ hg
 
-theorem mul_mem_localIntegralSet_iff_left (v : HeightOneSpectrum (𝓞 K)) {g h : Gv (K := K) v}
-    (hg : g ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet v hg hh⟩
-  have := mul_mem_localIntegralSet v (inv_mem_localIntegralSet v hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
-theorem mul_mem_localIntegralSet_iff_right (v : HeightOneSpectrum (𝓞 K)) {g h : Gv (K := K) v}
-    (hh : h ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hg => mul_mem_localIntegralSet v hg hh⟩
-  have := mul_mem_localIntegralSet v hgh (inv_mem_localIntegralSet v hh)
-  rwa [mul_inv_cancel_right] at this
-
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 
 abbrev cpt (v : HeightOneSpectrum (𝓞 K)) (g : Gad K) : Gv (K := K) v :=
@@ -119,43 +107,6 @@ theorem cpt_mul (v : HeightOneSpectrum (𝓞 K)) (g h : Gad K) : cpt v (g * h) =
 
 theorem cpt_inv (v : HeightOneSpectrum (𝓞 K)) (g : Gad K) : cpt v g⁻¹ = (cpt v g)⁻¹ := by
   simp only [cpt, map_inv]
-
-theorem cpt_one (v : HeightOneSpectrum (𝓞 K)) : cpt v (1 : Gad K) = 1 := by
-  simp only [cpt, map_one]
-
-def unitsAway : Subgroup (Gad K) where
-  carrier := {g | ∀ v ∉ S, cpt v g ∈ localIntegralSet K v}
-  mul_mem' {g h} hg hh v hv := by
-    rw [cpt_mul]
-    exact mul_mem_localIntegralSet v (hg v hv) (hh v hv)
-  one_mem' v _ := by rw [cpt_one]; exact one_mem_localIntegralSet K v
-  inv_mem' {g} hg v hv := by
-    rw [cpt_inv]
-    exact inv_mem_localIntegralSet v (hg v hv)
-
-theorem mem_unitsAway_iff (g : Gad K) : g ∈ unitsAway S ↔ ∀ v ∉ S, cpt v g ∈ localIntegralSet K v :=
-  Iff.rfl
-
-theorem continuous_cpt (v : HeightOneSpectrum (𝓞 K)) : Continuous (cpt (K := K) v) :=
-  (continuous_finComponent (𝓞 K) K v).comp (continuous_glFin (𝓞 K) K)
-
-theorem isOpen_unitsAway : IsOpen (unitsAway S : Set (Gad K)) := by
-  refine Subgroup.isOpen_of_mem_nhds (unitsAway S) (g := 1) ?_
-  have h1 : (glFin (𝓞 K) K) ⁻¹' unitFinSet K ⊆ (unitsAway S : Set (Gad K)) := fun g hg v _ => hg v
-  refine Filter.mem_of_superset ?_ h1
-  exact ((isOpen_unitFinSet K).preimage (continuous_glFin (𝓞 K) K)).mem_nhds
-    (by rw [Set.mem_preimage, map_one]; exact one_mem_unitFinSet K)
-
-theorem isClosed_unitsAway : IsClosed (unitsAway S : Set (Gad K)) := by
-  have : (unitsAway S : Set (Gad K)) = ⋂ v ∈ (↑S : Set (HeightOneSpectrum (𝓞 K)))ᶜ,
-      cpt v ⁻¹' localIntegralSet K v := by
-    ext g
-    simp only [SetLike.mem_coe, mem_unitsAway_iff, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff]
-  rw [this]
-  exact isClosed_biInter fun v _ => (isCompact_localIntegralSet K v).isClosed.preimage (continuous_cpt v)
-
-theorem measurableSet_unitsAway : MeasurableSet (unitsAway S : Set (Gad K)) :=
-  (isOpen_unitsAway S).measurableSet
 
 theorem eventually_cpt_mem (g : Gad K) : ∀ᶠ v in cofinite, cpt v g ∈ localIntegralSet K v := by
   have h1 : ∀ i j : Fin 2, ∀ᶠ v : HeightOneSpectrum (𝓞 K) in cofinite,
@@ -215,16 +166,6 @@ theorem finAdeleOf_apply (a : (w : HeightOneSpectrum (𝓞 K)) → w.adicComplet
     (ha : ∀ w, a w ∈ w.adicCompletionIntegers K) (t : (v : S) → v.1.adicCompletion K)
     (w : HeightOneSpectrum (𝓞 K)) :
     finAdeleOf S a ha t w = if h : w ∈ S then t ⟨w, h⟩ else a w := rfl
-
-open scoped Classical in
-theorem continuous_finAdeleOf (a : (w : HeightOneSpectrum (𝓞 K)) → w.adicCompletion K)
-    (ha : ∀ w, a w ∈ w.adicCompletionIntegers K) : Continuous (finAdeleOf (K := K) S a ha) := by
-  refine (RestrictedProduct.continuous_inclusion _).comp ?_
-  refine RestrictedProduct.continuous_rng_of_principal_iff_forall.mpr fun w => ?_
-  show Continuous fun t : (v : S) → v.1.adicCompletion K => if h : w ∈ S then t ⟨w, h⟩ else a w
-  by_cases hw : w ∈ S
-  · simp only [dif_pos hw]; exact continuous_apply _
-  · simp only [dif_neg hw]; exact continuous_const
 
 def sMat (t : (v : S) → Matrix (Fin 2) (Fin 2) (v.1.adicCompletion K)) :
     Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K) :=
@@ -380,13 +321,6 @@ theorem cpt_fromLoc_of_mem (x : LocProd (K := K) S) {w : HeightOneSpectrum (𝓞
 theorem cpt_fromLoc_of_not_mem (x : LocProd (K := K) S) {w : HeightOneSpectrum (𝓞 K)} (hw : w ∉ S) :
     cpt w (fromLoc S x) = 1 := by
   rw [cpt, glFin_fromLoc, finComponent_sEmbedFin_of_not_mem S _ hw]
-
-def toLoc : Gad K →* LocProd (K := K) S :=
-  MonoidHom.prod (glArch (𝓞 K) K) (MonoidHom.pi fun v : S => (finComponent (𝓞 K) K v.1).comp (glFin (𝓞 K) K))
-
-theorem toLoc_apply_fst (g : Gad K) : (toLoc S g).1 = glArch (𝓞 K) K g := rfl
-
-theorem toLoc_apply_snd (g : Gad K) (v : S) : (toLoc S g).2 v = cpt v.1 g := rfl
 
 end Embedding
 

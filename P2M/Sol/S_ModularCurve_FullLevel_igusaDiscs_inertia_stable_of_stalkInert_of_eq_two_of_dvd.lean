@@ -34,24 +34,6 @@ namespace W1c
 namespace Plumbing
 p2m_open "ModularCurve.FullLevel ModularCurve"
 
-set_option synthInstance.maxHeartbeats 1600000 in
-
-def InTube (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (R₀ : ConstantReduction A ↥(modularFunctionFieldBar M') (modularFunctionFieldC (ResidueField A) M'))
-    (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')) (P : Place (AlgebraicClosure ℚ) (fieldBar q M')) : Prop :=
-  ∀ (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers),
-          (∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-            0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-              ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M'))) →
-          (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-              (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring →
-            ∀ a : A, residue A a =
-                (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) →
-              ∃ h : P.evalAt (IntermediateField.inclusion hle f : fieldBar q M') - (a : AlgebraicClosure ℚ) ∈ A,
-                (⟨_, h⟩ : A) ∈ maximalIdeal A
-
 def jBar (M' : ℕ) [NeZero M'] : ↥(modularFunctionFieldBar M') :=
   ⟨coeffEmb (AlgebraicClosure ℚ) jq,
     coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩
@@ -66,20 +48,6 @@ def jNBar (M' : ℕ) [NeZero M'] : ↥(modularFunctionFieldBar M') :=
 @[scoped simp] theorem coe_jNBar (M' : ℕ) [NeZero M'] :
     ((jNBar M' : ↥(modularFunctionFieldBar M')) : LaurentSeries (AlgebraicClosure ℚ)) =
       coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ M' jq) := rfl
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-def InTubeJ (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')) (P : Place (AlgebraicClosure ℚ) (fieldBar q M')) : Prop :=
-  ((IntermediateField.inclusion hle (jBar M') : fieldBar q M') ∈ P.toValuationSubring ∧
-    ∀ a : A, residue A a = s.evalAt (jGeomGen (ResidueField A) M') →
-      ∃ h : P.evalAt (IntermediateField.inclusion hle (jBar M') : fieldBar q M') - (a : AlgebraicClosure ℚ) ∈ A,
-        (⟨_, h⟩ : A) ∈ maximalIdeal A) ∧
-  ((IntermediateField.inclusion hle (jNBar M') : fieldBar q M') ∈ P.toValuationSubring ∧
-    ∀ a : A, residue A a = s.evalAt (jNGeomGen (ResidueField A) M') →
-      ∃ h : P.evalAt (IntermediateField.inclusion hle (jNBar M') : fieldBar q M') - (a : AlgebraicClosure ℚ) ∈ A,
-        (⟨_, h⟩ : A) ∈ maximalIdeal A)
 
 namespace Idx
 
@@ -123,65 +91,6 @@ namespace W1c
 namespace Pen
 p2m_open "ModularCurve.FullLevel ModularCurve"
 
-theorem mem_maximalIdeal_of_valuationSubring_eq {F : Type*} [Field F] {O₁ O₂ : ValuationSubring F}
-    (e : O₁ = O₂) {x : F} (h₁ : x ∈ O₁) (h₂ : x ∈ O₂) (hm : (⟨x, h₁⟩ : O₁) ∈ maximalIdeal ↥O₁) :
-    (⟨x, h₂⟩ : O₂) ∈ maximalIdeal ↥O₂ := by
-  subst e; exact hm
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem levelPin_ss_of_integers_eq
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
-    (A : ValuationSubring (AlgebraicClosure ℚ))
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (R₀ : ConstantReduction A ↥(modularFunctionFieldBar M') (modularFunctionFieldC (ResidueField A) M'))
-    (OSS : ↥W → ValuationSubring (fieldBar q M'))
-    (hSS_over : ∀ (s : ↥W) (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers),
-      (∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M'))) →
-      (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring →
-        (IntermediateField.inclusion hle f : fieldBar q M') ∈ OSS s ∧
-        ∀ a : A, residue A a =
-            (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) →
-          ∃ h : (IntermediateField.inclusion hle f : fieldBar q M')
-              - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ OSS s,
-            (⟨_, h⟩ : OSS s) ∈ maximalIdeal (OSS s))
-    (s : ↥W) {FSS : Type} [Field FSS] [Algebra (ResidueField A) FSS]
-    (C : ComponentChart A (fieldBar q M') FSS) (hCint : C.integers = OSS s)
-    (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers)
-    (hreg : ∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M')))
-    (hs : (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring) :
-    ∃ hC : (IntermediateField.inclusion hle f : fieldBar q M') ∈ C.integers,
-      C.residue ⟨_, hC⟩ = algebraMap (ResidueField A) FSS
-        ((s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩)) := by
-  obtain ⟨hO, hmax⟩ := hSS_over s f hf hreg hs
-  have hCf : (IntermediateField.inclusion hle f : fieldBar q M') ∈ C.integers := by rw [hCint]; exact hO
-  refine ⟨hCf, ?_⟩
-  obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (I := maximalIdeal ↥A)
-    ((s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩))
-  have ha' : residue A a =
-      (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) := ha
-  obtain ⟨hsub, hmx⟩ := hmax a ha'
-  have haC : algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ C.integers :=
-    (C.algebraMap_mem_iff a).mpr a.2
-  have hsubC : (IntermediateField.inclusion hle f : fieldBar q M')
-      - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ C.integers :=
-    C.integers.toSubring.sub_mem hCf haC
-  have hmxC : (⟨_, hsubC⟩ : C.integers) ∈ maximalIdeal ↥C.integers :=
-    mem_maximalIdeal_of_valuationSubring_eq hCint.symm hsub hsubC hmx
-  rw [← C.ker_residue, RingHom.mem_ker] at hmxC
-  have hsplit : (⟨_, hsubC⟩ : C.integers) = ⟨_, hCf⟩ - ⟨_, haC⟩ := Subtype.ext rfl
-  rw [hsplit, map_sub, C.residue_algebraMap a, sub_eq_zero] at hmxC
-  rw [hmxC, ha']
-
 end ModularCurve.FullLevel.W1c.Pen
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
@@ -218,11 +127,6 @@ set_option synthInstance.maxHeartbeats 1600000 in
 
 def LevelAuts : Subgroup ((fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')) :=
   Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ}
-
-set_option synthInstance.maxHeartbeats 1600000 in
-theorem levelAutBar_mem_levelAuts (ζ : Idx q) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M') :
-    levelAutBar q M' ζ γ ∈ LevelAuts q M' :=
-  Subgroup.subset_closure ⟨ζ, γ, hγ, rfl⟩
 
 end Spec
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
@@ -279,186 +183,6 @@ theorem ofAlgAut_smul_place {K F : Type*} [Field K] [Field F] [Algebra K F] (φ 
   rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem,
     SemilinearAut.inv_smul_def, SemilinearAut.toRingAut_ofAlgAut, AlgEquiv.smul_def, AlgEquiv.aut_inv]
   rfl
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem chartClauses_of_discFamily_semilinear
-    {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {Fbar : Type} [Field Fbar] [Algebra (ResidueField A) Fbar]
-    (R : RegularProlongation A (fieldBar q M') Fbar) (N : Finset (Place (ResidueField A) Fbar))
-    (disc : Place (ResidueField A) Fbar → Set (Place (AlgebraicClosure ℚ) (fieldBar q M')))
-    (C : ComponentChart A (fieldBar q M') Fbar)
-    (hint : C.integers = R.integers)
-    (hres : ∀ (f : fieldBar q M') (hC : f ∈ C.integers) (hR : f ∈ R.integers), C.residue ⟨f, hC⟩ = R.residue ⟨f, hR⟩)
-    (hdom : ∀ P, P ∈ C.dom ↔ ∃ Q, Q ∉ N ∧ P ∈ disc Q)
-    (hpm : ∀ P Q, Q ∉ N → P ∈ disc Q → C.placeMap P = Q)
-    (g : SemilinearAut (AlgebraicClosure ℚ) (fieldBar q M'))
-    (hst : ∀ f : fieldBar q M', f ∈ R.integers ↔ g • f ∈ R.integers)
-    (φ : Fbar ≃ₐ[ResidueField A] Fbar)
-    (hφ : ∀ (f : fieldBar q M') (hf : f ∈ R.integers), R.residue ⟨g • f, (hst f).mp hf⟩ = φ (R.residue ⟨f, hf⟩))
-    (hN : ∀ Q, φ • Q ∈ N ↔ Q ∈ N)
-    (hD : ∀ Q, Q ∉ N → ∀ P, g • P ∈ disc (φ • Q) ↔ P ∈ disc Q) :
-    (∀ f : fieldBar q M', f ∈ C.integers ↔ g • f ∈ C.integers) ∧
-    (∀ P, P ∈ C.dom ↔ g • P ∈ C.dom) ∧
-    SemistableCovering.InducesOnChart C g φ.toRingEquiv ∧
-    (∀ P ∈ C.dom, C.placeMap (g • P) = SemilinearAut.ofAlgAut φ • C.placeMap P) := by
-  have h1 : ∀ f : fieldBar q M', f ∈ C.integers ↔ g • f ∈ C.integers := fun f => by
-    rw [hint]; exact hst f
-  have h2 : ∀ P, P ∈ C.dom ↔ g • P ∈ C.dom := fun P => by
-    rw [hdom, hdom]
-    constructor
-    · rintro ⟨Q, hQ, hP⟩
-      exact ⟨φ • Q, fun h => hQ ((hN Q).mp h), (hD Q hQ P).mpr hP⟩
-    · rintro ⟨Q', hQ', hP'⟩
-      refine ⟨φ⁻¹ • Q', fun h => hQ' ?_, (hD (φ⁻¹ • Q') (fun h => hQ' ?_) P).mp ?_⟩
-      · rwa [← hN, smul_inv_smul] at h
-      · rwa [← hN, smul_inv_smul] at h
-      · rwa [smul_inv_smul]
-  refine ⟨h1, h2, ⟨h1, fun f hf => ?_⟩, fun P hP => ?_⟩
-  · have hR : f ∈ R.integers := hint ▸ hf
-    rw [hres _ _ ((hst f).mp hR), hres _ hf hR, hφ f hR]
-    rfl
-  · obtain ⟨Q, hQ, hPQ⟩ := (hdom P).mp hP
-    rw [hpm P Q hQ hPQ, ofAlgAut_smul_place,
-      hpm (g • P) (φ • Q) (fun h => hQ ((hN Q).mp h)) ((hD Q hQ P).mpr hPQ)]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem naturality_b_of_discFamily
-    {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {FSS : Type} [Field FSS] [Algebra (ResidueField A) FSS]
-    (R : RegularProlongation A (fieldBar q M') FSS) (O : ValuationSubring (fieldBar q M')) (hRb : R.integers = O)
-    (hfix : ∀ (ζ' : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' → O.comap (levelAutBar q M' ζ' γ).toAlgHom.toRingHom = O)
-    (xt : CuspidalType.ProjLine q → Place (ResidueField A) FSS)
-    (disc : Place (ResidueField A) FSS → Set (Place (AlgebraicClosure ℚ) (fieldBar q M')))
-    (hxt_stab : ∀ τ ∈ Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ},
-        ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-        (Q : Place (ResidueField A) FSS), R.resAut τ hτ • Q ∈ Set.range xt ↔ Q ∈ Set.range xt)
-    (hdisc_stab : ∀ τ ∈ Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ},
-        ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-        (Q : Place (ResidueField A) FSS), Q ∉ Set.range xt →
-          RegularProlongation.smulDisc τ (disc Q) = disc (R.resAut τ hτ • Q))
-    (C : ComponentChart A (fieldBar q M') FSS)
-    (hint : C.integers = R.integers)
-    (hres : ∀ (f : fieldBar q M') (hC : f ∈ C.integers) (hR : f ∈ R.integers), C.residue ⟨f, hC⟩ = R.residue ⟨f, hR⟩)
-    (hdom : ∀ P, P ∈ C.dom ↔ ∃ Q, Q ∉ Set.range xt ∧ P ∈ disc Q)
-    (hpm : ∀ P Q, Q ∉ Set.range xt → P ∈ disc Q → C.placeMap P = Q)
-    (ζ : Idx q) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
-    ∃ φ : FSS ≃ₐ[ResidueField A] FSS,
-      SemistableCovering.InducesOnChart C (SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ⁻¹)) φ.toRingEquiv ∧
-      ∀ P ∈ C.dom, C.placeMap (SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ⁻¹) • P) =
-        SemilinearAut.ofAlgAut φ • C.placeMap P := by
-  classical
-  set τ : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M') := levelAutBar q M' ζ γ⁻¹ with hτdef
-  have hγ' : γ⁻¹ ∈ Gamma0 M' := Subgroup.inv_mem _ hγ
-  have hτmem : τ ∈ Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ} :=
-    Subgroup.subset_closure ⟨ζ, γ⁻¹, hγ', rfl⟩
-  have hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers := fun f => by
-    have e := SetLike.ext_iff.mp (hfix ζ γ⁻¹ hγ') f
-    rw [hRb]
-    exact e
-  have hst : ∀ f : fieldBar q M', f ∈ R.integers ↔ SemilinearAut.ofAlgAut τ • f ∈ R.integers := fun f => by
-    rw [SemilinearAut.ofAlgAut_smul]; exact (hτ f).symm
-
-  let N : Finset (Place (ResidueField A) FSS) := (Set.finite_range xt).toFinset
-  have hN_iff : ∀ Q, Q ∈ N ↔ Q ∈ Set.range xt := fun Q => Set.Finite.mem_toFinset _
-  have hdom' : ∀ P, P ∈ C.dom ↔ ∃ Q, Q ∉ N ∧ P ∈ disc Q := fun P => by
-    rw [hdom]; simp only [hN_iff]
-  have hpm' : ∀ P Q, Q ∉ N → P ∈ disc Q → C.placeMap P = Q := fun P Q hQ hP =>
-    hpm P Q (fun h => hQ ((hN_iff Q).mpr h)) hP
-  have hφ : ∀ (f : fieldBar q M') (hf : f ∈ R.integers),
-      R.residue ⟨SemilinearAut.ofAlgAut τ • f, (hst f).mp hf⟩ = R.resAut τ hτ (R.residue ⟨f, hf⟩) := fun f hf => by
-    rw [RegularProlongation.resAut_residue]
-    rfl
-  have hN : ∀ Q, R.resAut τ hτ • Q ∈ N ↔ Q ∈ N := fun Q => by
-    rw [hN_iff, hN_iff]; exact hxt_stab τ hτmem hτ Q
-  have hD : ∀ Q, Q ∉ N → ∀ P, SemilinearAut.ofAlgAut τ • P ∈ disc (R.resAut τ hτ • Q) ↔ P ∈ disc Q := by
-    intro Q hQ P
-    rw [ofAlgAut_smul_place, ← hdisc_stab τ hτmem hτ Q (fun h => hQ ((hN_iff Q).mpr h)),
-      RegularProlongation.smul_mem_smulDisc_iff]
-  obtain ⟨-, -, hind, hplace⟩ :=
-    chartClauses_of_discFamily_semilinear R N disc C hint hres hdom' hpm' (SemilinearAut.ofAlgAut τ) hst
-      (R.resAut τ hτ) hφ hN hD
-  exact ⟨R.resAut τ hτ, hind, hplace⟩
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 1600000 in
-
-theorem naturality_c_of_discFamily
-    {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {Fbar : Type} [Field Fbar] [Algebra (ResidueField A) Fbar]
-    (R : RegularProlongation A (fieldBar q M') Fbar) (N : Finset (Place (ResidueField A) Fbar))
-    (disc : Place (ResidueField A) Fbar → Set (Place (AlgebraicClosure ℚ) (fieldBar q M')))
-    (S : Subgroup ((fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')))
-    (hNstab : ∀ τ ∈ S, ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-      (Q : Place (ResidueField A) Fbar), R.resAut τ hτ • Q ∈ N ↔ Q ∈ N)
-    (hdiscstab : ∀ τ ∈ S, ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-      (Q : Place (ResidueField A) Fbar), Q ∉ N → RegularProlongation.smulDisc τ (disc Q) = disc (R.resAut τ hτ • Q))
-    (C₀ : ComponentChart A (fieldBar q M') Fbar)
-    (hint : C₀.integers = R.integers)
-    (hres : ∀ (f : fieldBar q M') (hC : f ∈ C₀.integers) (hR : f ∈ R.integers), C₀.residue ⟨f, hC⟩ = R.residue ⟨f, hR⟩)
-    (hdom : ∀ P, P ∈ C₀.dom ↔ ∃ Q, Q ∉ N ∧ P ∈ disc Q)
-    (hpm : ∀ P Q, Q ∉ N → P ∈ disc Q → C₀.placeMap P = Q)
-    (σ : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')) (hσ : σ ∈ S)
-    (hσR : ∀ f : (fieldBar q M'), σ f ∈ R.integers ↔ f ∈ R.integers)
-    (τ : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')) (hτS : τ ∈ S)
-    (hind : SemistableCovering.InducesOnChart (C₀.comap σ) (SemilinearAut.ofAlgAut τ) (RingEquiv.refl _)) :
-    (∀ P, P ∈ (C₀.comap σ).dom ↔ SemilinearAut.ofAlgAut τ • P ∈ (C₀.comap σ).dom) ∧
-    (∀ P ∈ (C₀.comap σ).dom, (C₀.comap σ).placeMap (SemilinearAut.ofAlgAut τ • P) = (C₀.comap σ).placeMap P) := by
-  unfold SemistableCovering.InducesOnChart at hind
-  obtain ⟨hst, hresid⟩ := hind
-
-  set τ' : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M') := σ * τ * σ⁻¹ with hτ'def
-  have hτ'S : τ' ∈ S := Subgroup.mul_mem _ (Subgroup.mul_mem _ hσ hτS) (Subgroup.inv_mem _ hσ)
-  have hτ'app : ∀ f : fieldBar q M', τ' f = σ (τ (σ⁻¹ f)) := fun f => rfl
-  have hmemC : ∀ f : fieldBar q M', σ⁻¹ f ∈ (C₀.comap σ).integers ↔ f ∈ R.integers := fun f => by
-    rw [ComponentChart.mem_comap_integers, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply, hint]
-  have hτ'R : ∀ f : (fieldBar q M'), τ' f ∈ R.integers ↔ f ∈ R.integers := fun f => by
-    have e := hst (σ⁻¹ f)
-    rw [SemilinearAut.ofAlgAut_smul, hmemC, ComponentChart.mem_comap_integers, hint] at e
-    rw [hτ'app]
-    exact e.symm
-  have hres' : ∀ (f : fieldBar q M') (hf : f ∈ R.integers),
-      R.residue ⟨τ' f, (hτ'R f).mpr hf⟩ = R.residue ⟨f, hf⟩ := by
-    intro f hf
-    have hf₀ : σ⁻¹ f ∈ (C₀.comap σ).integers := (hmemC f).mpr hf
-    have e := hresid (σ⁻¹ f) hf₀
-    rw [RingEquiv.refl_apply, ComponentChart.comap_residue_apply, ComponentChart.comap_residue_apply] at e
-
-    have h1 : σ (σ⁻¹ f) = f := by rw [← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
-    have hR1 : σ (SemilinearAut.ofAlgAut τ • σ⁻¹ f) ∈ R.integers := by
-      rw [SemilinearAut.ofAlgAut_smul, ← hτ'app]; exact (hτ'R f).mpr hf
-    have hR2 : σ (σ⁻¹ f) ∈ R.integers := by rw [h1]; exact hf
-    rw [hres _ _ hR1, hres _ _ hR2] at e
-    have e1 : R.residue ⟨τ' f, (hτ'R f).mpr hf⟩ = R.residue ⟨σ (SemilinearAut.ofAlgAut τ • σ⁻¹ f), hR1⟩ := by
-      congr 1
-    have e2 : R.residue ⟨f, hf⟩ = R.residue ⟨σ (σ⁻¹ f), hR2⟩ := by
-      congr 1; exact Subtype.ext h1.symm
-    exact e1.trans (e.trans e2.symm)
-  have hres1 : R.resAut τ' hτ'R = 1 := by
-    ext x
-    obtain ⟨f, rfl⟩ := R.residue_surjective x
-    rw [RegularProlongation.resAut_residue, AlgEquiv.one_apply]
-    exact hres' f f.2
-
-  have hst₀ : ∀ f : fieldBar q M', f ∈ R.integers ↔ SemilinearAut.ofAlgAut τ' • f ∈ R.integers := fun f => by
-    rw [SemilinearAut.ofAlgAut_smul]; exact (hτ'R f).symm
-  have hφ : ∀ (f : fieldBar q M') (hf : f ∈ R.integers),
-      R.residue ⟨SemilinearAut.ofAlgAut τ' • f, (hst₀ f).mp hf⟩ = R.resAut τ' hτ'R (R.residue ⟨f, hf⟩) := fun f hf => by
-    rw [RegularProlongation.resAut_residue]; rfl
-  have hD : ∀ Q, Q ∉ N → ∀ P, SemilinearAut.ofAlgAut τ' • P ∈ disc (R.resAut τ' hτ'R • Q) ↔ P ∈ disc Q := by
-    intro Q hQ P
-    rw [ofAlgAut_smul_place, ← hdiscstab τ' hτ'S hτ'R Q hQ, RegularProlongation.smul_mem_smulDisc_iff]
-  obtain ⟨-, hdom₀, -, hplace₀⟩ :=
-    chartClauses_of_discFamily_semilinear R N disc C₀ hint hres hdom hpm (SemilinearAut.ofAlgAut τ') hst₀
-      (R.resAut τ' hτ'R) hφ (hNstab τ' hτ'S hτ'R) hD
-  have hcomm : ∀ P : Place (AlgebraicClosure ℚ) (fieldBar q M'), σ • (τ • P) = τ' • (σ • P) := fun P => by
-    rw [hτ'def, mul_smul, mul_smul, inv_smul_smul]
-  refine ⟨fun P => ?_, fun P hP => ?_⟩
-  · rw [ComponentChart.mem_comap_dom, ComponentChart.mem_comap_dom, ofAlgAut_smul_place, hcomm, ← ofAlgAut_smul_place]
-    exact hdom₀ (σ • P)
-  · rw [ComponentChart.comap_placeMap, ComponentChart.comap_placeMap, ofAlgAut_smul_place, hcomm, ← ofAlgAut_smul_place,
-      hplace₀ (σ • P) hP, ofAlgAut_smul_place, hres1, one_smul]
 
 end ModularCurve.FullLevel.W1c.Pen
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
@@ -530,13 +254,6 @@ theorem baseAut_arithmeticGalois_mem_iff {τ : L ≃ₐ[ℚ] L} (hτ : τ ∈ A.
     AlgebraicCurve.SemilinearAut.baseAut (arithmeticGalois F₀ τ) x ∈ A ↔ x ∈ A := by
   rw [baseAut_arithmeticGalois]
   exact A.mem_iff_of_mem_inertiaSubgroupIn hτ x
-
-theorem residue_baseAut_arithmeticGalois {τ : L ≃ₐ[ℚ] L} (hτ : τ ∈ A.inertiaSubgroupIn ℚ) (a : A) :
-    IsLocalRing.residue A ⟨AlgebraicCurve.SemilinearAut.baseAut (arithmeticGalois F₀ τ) a,
-        (baseAut_arithmeticGalois_mem_iff F₀ A hτ a).mpr a.2⟩ = IsLocalRing.residue A a := by
-  have := A.residue_apply_of_mem_inertiaSubgroupIn hτ a
-  rw [← this]
-  congr 1
 
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_igusaDiscs_inertia_stable_of_stalkInert_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"

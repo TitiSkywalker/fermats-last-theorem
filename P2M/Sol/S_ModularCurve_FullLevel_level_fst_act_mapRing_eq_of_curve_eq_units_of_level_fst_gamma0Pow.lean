@@ -37,21 +37,6 @@ open scoped MatrixGroups
 
 namespace H1Curve
 
-open WeierstrassCurve in
-theorem vc_scale {F : Type} [Field F] (μ : F) (hμ : μ ≠ 0) (W : WeierstrassCurve F)
-    (h1 : W.a₁ = 0) (h2 : W.a₂ = 0) (h3 : W.a₃ = 0) :
-    ((⟨Units.mk0 μ hμ, 0, 0, 0⟩ : VariableChange F) • W).a₁ = 0 ∧
-    ((⟨Units.mk0 μ hμ, 0, 0, 0⟩ : VariableChange F) • W).a₂ = 0 ∧
-    ((⟨Units.mk0 μ hμ, 0, 0, 0⟩ : VariableChange F) • W).a₃ = 0 ∧
-    ((⟨Units.mk0 μ hμ, 0, 0, 0⟩ : VariableChange F) • W).a₄ = μ⁻¹ ^ 4 * W.a₄ ∧
-    ((⟨Units.mk0 μ hμ, 0, 0, 0⟩ : VariableChange F) • W).a₆ = μ⁻¹ ^ 6 * W.a₆ := by
-  refine ⟨?_, ?_, ?_, ?_, ?_⟩
-  · rw [variableChange_a₁, h1]; simp
-  · rw [variableChange_a₂, h1, h2]; simp
-  · rw [variableChange_a₃, h1, h3]; simp
-  · rw [variableChange_a₄, h1, h2, h3]; simp [Units.val_inv_eq_inv_val]
-  · rw [variableChange_a₆, h1, h2, h3]; simp [Units.val_inv_eq_inv_val]
-
 theorem coeffMap_injective {L : Type} [Field L] (ι : L →+* ℂ) : Function.Injective (ModularCurve.coeffMap ι) := by
   intro a b h
   ext n

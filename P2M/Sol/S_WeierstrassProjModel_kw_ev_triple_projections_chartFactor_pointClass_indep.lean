@@ -53,16 +53,6 @@ theorem isDominant_genericInclusion : IsDominant (genericInclusion X) := by
 
 variable {X} {R : Type u} [CommRing R] (q : X ⟶ Spec (CommRingCat.of R))
 
-abbrev functionFieldAlgebra : Algebra R X.functionField :=
-  (Spec.preimage (genericInclusion X ≫ q)).hom.toAlgebra
-
-theorem genericInclusion_comp :
-    letI := functionFieldAlgebra q
-    genericInclusion X ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R X.functionField)) := by
-  letI := functionFieldAlgebra q
-  show genericInclusion X ≫ q = Spec.map (CommRingCat.ofHom (algebraMap R X.functionField))
-  rw [RingHom.algebraMap_toAlgebra, CommRingCat.ofHom_hom, Spec.map_preimage]
-
 end GenericPoint
 
 end WeierstrassProjModel.Density

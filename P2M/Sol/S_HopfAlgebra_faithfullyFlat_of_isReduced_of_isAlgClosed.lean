@@ -39,11 +39,6 @@ scoped instance ker_isPrime' {S : Type*} [CommRing S] [Algebra k S] (φ : S →�
     (RingHom.ker φ).IsPrime :=
   (RingHom.ker_isMaximal_of_surjective φ fun c => ⟨algebraMap k S c, φ.commutes c⟩).isPrime
 
-theorem exists_algHom [Nontrivial R] : ∃ φ : R →ₐ[k] k, True := by
-  obtain ⟨m, hm⟩ := Ideal.exists_maximal R
-  obtain ⟨φ, -⟩ := exists_algHom_ker_eq (k := k) m
-  exact ⟨φ, trivial⟩
-
 end Points
 
 section Transport

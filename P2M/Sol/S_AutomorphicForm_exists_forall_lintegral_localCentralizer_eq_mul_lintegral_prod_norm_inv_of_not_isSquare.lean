@@ -42,29 +42,7 @@ theorem continuous_tm : Continuous (tm d : Q → Matrix (Fin 2) (Fin 2) F) := by
   · exact continuous_const.mul continuous_snd
   · exact continuous_fst
 
-omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
-theorem continuous_nf : Continuous (nf d : Q → F) := by
-  unfold nf; fun_prop
-
 variable {d}
-
-omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
-
-theorem nf_eq_zero_iff (hd : ¬ IsSquare d) (q : Q) : nf d q = 0 ↔ q = 0 := by
-  constructor
-  · intro h
-    simp only [nf, sub_eq_zero] at h
-    by_cases h2 : q.2 = 0
-    · have h1 : q.1 = 0 := by
-        rw [h2] at h; simpa using h
-      exact Prod.ext h1 h2
-    · exfalso
-      apply hd
-      refine ⟨q.1 / q.2, ?_⟩
-      field_simp
-      linear_combination -h
-  · rintro rfl
-    simp [nf]
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem d_ne_zero (hd : ¬ IsSquare d) : d ≠ 0 := by
@@ -202,14 +180,6 @@ omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem continuous_coord : Continuous (coord : T → Q) :=
   ((Units.continuous_val.matrix_elem 0 0).comp continuous_subtype_val).prodMk
     ((Units.continuous_val.matrix_elem 0 1).comp continuous_subtype_val)
-
-theorem chart_coord (t : T) : chart hd hr₀ hu (coord t) = t := by
-  have hmat : (((t : G)) : Matrix (Fin 2) (Fin 2) F) = tm d (coord t) := coe_eq_tm_of_mem hd hr₀ hu t.2
-  have h : (tm d (coord t)).det ≠ 0 := by
-    rw [← hmat]; exact Matrix.GeneralLinearGroup.det_ne_zero _
-  apply Subtype.ext
-  apply Units.ext
-  rw [coe_chart_of_mem hd hr₀ hu h, hmat]
 
 theorem continuous_chart_restrict : Continuous ((good d).domRestrict (chart hd hr₀ hu : Q → T)) := by
   have hdet : Continuous fun q : (good d : Set Q) => (tm d (q : Q)).det :=

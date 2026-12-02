@@ -227,10 +227,6 @@ def rebase {k K L : Type*} [Field k] [Field K] [Field L] [Algebra K L] [Algebra 
   ne_top' := v.ne_top'
   isPrincipalIdealRing' := v.isPrincipalIdealRing'
 
-theorem ord_rebase {k K L : Type*} [Field k] [Field K] [Field L] [Algebra K L] [Algebra k L]
-    (v : Place K L) (h : ∀ a : k, algebraMap k L a ∈ v.toValuationSubring) (f : L) :
-    (rebase v h).ord f = v.ord f := rfl
-
 theorem transfer_fg {k K L : Type*} [Field k] [Field K] [Field L] [Algebra k K] [Algebra K L]
     [Algebra k L] [IsScalarTower k K L] (hk : Function.Surjective (algebraMap k K))
     {x : L} (hx : Transcendental K x)
@@ -471,22 +467,6 @@ theorem ord_algebraMap_eq_zero_of_forall_ne (w : Place K' F')
   exact hw v (eq_liftPlace hfg hfg' hgen hv.symm)
 
 end Lift
-
-theorem dvd_ord_algebraMap [IsAlgClosed K] [CharZero K] [IsCurveOver K F]
-    (hfg : ∃ x : F, Transcendental K x ∧
-      FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F)
-    (hfg' : ∃ x : F', Transcendental K' x ∧
-      FiniteDimensional (IntermediateField.adjoin K' ({x} : Set F')) F')
-    (hgen : IntermediateField.adjoin K' (Set.range (algebraMap F F')) = ⊤)
-    {n : ℤ} {g : F} (hg : ∀ v : Place K F, n ∣ v.ord g)
-    (v' : Place K' F') : n ∣ v'.ord (algebraMap F F' g) := by
-  by_cases hv : ∃ v : Place K F, v' = liftPlace hfg hfg' hgen v
-  · obtain ⟨v, rfl⟩ := hv
-    rw [ord_liftPlace]
-    exact hg v
-  · push Not at hv
-    rw [ord_algebraMap_eq_zero_of_forall_ne hfg hfg' hgen v' hv]
-    exact dvd_zero _
 
 theorem exists_of_conorm [IsAlgClosed K] [CharZero K] [IsAlgClosed K']
     (hfg : ∃ x : F, Transcendental K x ∧

@@ -47,15 +47,6 @@ theorem ofPowerSeries_expand (R : Type) [CommRing R] (N : ℕ) [NeZero N] (u : P
       intro h; apply hk; exact_mod_cast h
     · rw [ofPowerSeries_coeff_of_neg _ hk0]
 
-theorem coeffMap_ofPowerSeries {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (u : PowerSeries R) :
-    coeffMap f (HahnSeries.ofPowerSeries ℤ R u) = HahnSeries.ofPowerSeries ℤ S (u.map f) := by
-  ext k
-  rw [coeffMap_coeff]
-  rcases le_or_gt 0 k with hk | hk
-  · lift k to ℕ using hk
-    rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
-  · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
-
 theorem coeffMap_qExpand {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (N : ℕ) [NeZero N]
     (x : LaurentSeries R) : coeffMap f (qExpand R N x) = qExpand S N (coeffMap f x) := by
   ext k

@@ -67,10 +67,6 @@ noncomputable def mulSemiringActionOfSMulEq (h : ∀ g : G, g • I = I) :
   smul_one g := _root_.map_one (smulAlgHom I h g)
   smul_mul g x y := _root_.map_mul (smulAlgHom I h g) x y
 
-theorem smul_def' (h : ∀ g : G, g • I = I) (g : G) (x : AdicCompletion I C) :
-    (letI := mulSemiringActionOfSMulEq I h; g • x) = smulAlgHom I h g x :=
-  rfl
-
 theorem smul_of' (h : ∀ g : G, g • I = I) (g : G) (c : C) :
     (letI := mulSemiringActionOfSMulEq I h; g • of I C c) = of I C (g • c) :=
   smulAlgHom_of I h g c

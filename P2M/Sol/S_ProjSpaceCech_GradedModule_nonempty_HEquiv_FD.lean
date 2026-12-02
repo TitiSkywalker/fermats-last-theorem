@@ -94,22 +94,6 @@ theorem GradedModule.twistToGradSec_incl {I J : Finset (Fin (n + 1))} (hIJ : I �
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
-theorem GradedModule.sec_mk_enlarge (I : Finset (Fin (n + 1)))
-    (x : GradedModule.Frac (GradedModule.FD R n d₀) I) (c : Fin (n + 1) → ℕ)
-    (hc : ∀ j ∉ I, c j = 0) :
-    GradedModule.sec.mk _ I x
-      = GradedModule.sec.mk _ I
-          ⟨c + x.denExp, GradedModule.Frac.supp_add I hc x.hden,
-            GradedModule.monMul _ c x.num, by
-              have h := GradedModule.monMul_mem_grade (GradedModule.FD R n d₀) c _ x.num x.hnum
-              convert h using 2
-              simp only [Pi.add_apply, Nat.cast_add, Finset.sum_add_distrib]; ring⟩ := by
-  refine (GradedModule.sec_mk_eq _ I).mpr ⟨0, fun _ _ => rfl, ?_⟩
-  simp only [zero_add, ← GradedModule.monMul_add_apply]
-  exact GradedModule.monMul_congr _ (fun j => by simp [add_comm]) _
-
-p2m_open_scoped "ProjSpaceCech.GradedModule" in
-
 theorem GradedModule.FD_monMul_apply (c : Fin (n + 1) → ℕ)
     (p : MvPolynomial (Fin (n + 1)) R) :
     GradedModule.monMul (GradedModule.FD R n d₀) c p

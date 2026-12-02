@@ -40,18 +40,6 @@ theorem diagonal2_mul_upperUnipotent2 (a : (p.adicCompletion ℚ)ˣ) (x : p.adic
 noncomputable def twist (ψ : AddChar (p.adicCompletion ℚ) ℂ) (a : (p.adicCompletion ℚ)ˣ) : AddChar (p.adicCompletion ℚ) ℂ :=
   ψ.compAddMonoidHom (AddMonoidHom.mulLeft (a : p.adicCompletion ℚ))
 
-theorem twist_apply (ψ : AddChar (p.adicCompletion ℚ) ℂ) (a : (p.adicCompletion ℚ)ˣ) (x : p.adicCompletion ℚ) :
-    twist p ψ a x = ψ ((a : p.adicCompletion ℚ) * x) := rfl
-
-theorem twist_ne_one {ψ : AddChar (p.adicCompletion ℚ) ℂ} (hψ : ψ ≠ 1) (a : (p.adicCompletion ℚ)ˣ) :
-    twist p ψ a ≠ 1 := by
-  intro h
-  apply hψ
-  ext y
-  have := DFunLike.congr_fun h ((a : p.adicCompletion ℚ)⁻¹ * y)
-  rw [twist_apply, ← mul_assoc, mul_inv_cancel₀ a.ne_zero, one_mul, AddChar.one_apply] at this
-  rw [AddChar.one_apply]; exact this
-
 end WsE.IRR
 
 theorem solution

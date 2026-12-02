@@ -57,15 +57,7 @@ section TowerCompat
 variable {S : Type*} [CommRing S] [IsLocalRing S]
 variable {H : Subgroup G} [H.Normal] [MulSemiringAction (G ⧸ H) S]
 
-theorem herbrandPhi_tower_zero :
-    herbrandPhi R G (0 : ℚ) = herbrandPhi S (G ⧸ H) (herbrandPhi R H (0 : ℚ)) := by
-  simp
-
 namespace HerbrandPhiTowerCompat
-
-theorem natCast (h : HerbrandPhiTowerCompat R G S H) (n : ℕ) :
-    herbrandPhi R G (n : ℚ) = herbrandPhi S (G ⧸ H) (herbrandPhi R H (n : ℚ)) :=
-  h n (Nat.cast_nonneg n)
 
 end HerbrandPhiTowerCompat
 

@@ -36,8 +36,6 @@ theorem coe_rOp' (h : GA) (x : smoothFunctions3) :
 def wOp (w : List (Fin 3 × Fin 3)) : Module.End ℂ smoothFunctions3 :=
   w.foldr (fun ij T => archDerivₗ ij.1 ij.2 * T) 1
 
-theorem wOp_nil : wOp [] = 1 := rfl
-
 theorem wOp_cons (p : Fin 3 × Fin 3) (w : List (Fin 3 × Fin 3)) :
     wOp (p :: w) = archDerivₗ p.1 p.2 * wOp w :=
   rfl
@@ -78,18 +76,6 @@ theorem coe_pow_of_coe {K : Module.End ℂ smoothFunctions3} {c : (GA → ℂ) �
   | zero => simp
   | succ m ih =>
       rw [pow_succ', Module.End.mul_apply, hK, ih, Function.iterate_succ_apply']
-
-theorem coe_pow_K1 (m : ℕ) (x : smoothFunctions3) :
-    (((K1 ^ m) x : smoothFunctions3) : GA → ℂ) = casimir1^[m] (x : GA → ℂ) :=
-  coe_pow_of_coe coe_K1 m x
-
-theorem coe_pow_K2 (m : ℕ) (x : smoothFunctions3) :
-    (((K2 ^ m) x : smoothFunctions3) : GA → ℂ) = casimir2^[m] (x : GA → ℂ) :=
-  coe_pow_of_coe coe_K2 m x
-
-theorem coe_pow_K3 (m : ℕ) (x : smoothFunctions3) :
-    (((K3 ^ m) x : smoothFunctions3) : GA → ℂ) = casimir3^[m] (x : GA → ℂ) :=
-  coe_pow_of_coe coe_K3 m x
 
 theorem coe_poly_of_coe {K : Module.End ℂ smoothFunctions3} {c : (GA → ℂ) → (GA → ℂ)}
     (hK : ∀ x : smoothFunctions3, ((K x : smoothFunctions3) : GA → ℂ) = c (x : GA → ℂ))

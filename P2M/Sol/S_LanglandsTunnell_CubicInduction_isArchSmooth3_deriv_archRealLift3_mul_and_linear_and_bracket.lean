@@ -19,13 +19,8 @@ def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v : InfinitePlace ℚ =>
     (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 theorem ofRealHom_realCoord (x : InfiniteAdeleRing ℚ) : ofRealHom (StandardKernel.realCoord x) = x :=
   StandardKernel.ofReal_realCoord x
-
-theorem realCoord_ofRealHom (r : ℝ) : StandardKernel.realCoord (ofRealHom r) = r :=
-  (InfinitePlace.Completion.ringEquivRealOfIsReal Rat.isReal_infinitePlace).apply_symm_apply r
 
 def realM (e : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ) := e.map ofRealHom
 
@@ -188,8 +183,6 @@ def mulEL (A : MR) : E33 →L[ℝ] E33 :=
         simp only [mulE, Pi.smul_apply, Matrix.mul_apply, Matrix.of_apply, smul_eq_mul, RingHom.id_apply,
           Finset.mul_sum]
         refine Finset.sum_congr rfl (fun x _ => by ring) }
-
-theorem mulEL_apply (A : MR) (e : E33) : mulEL A e = mulE A e := rfl
 
 theorem mulE_add (A : MR) (e e' : E33) : mulE A (e + e') = mulE A e + mulE A e' := (mulEL A).map_add e e'
 theorem mulE_smul (A : MR) (c : ℝ) (e : E33) : mulE A (c • e) = c • mulE A e := (mulEL A).map_smul c e

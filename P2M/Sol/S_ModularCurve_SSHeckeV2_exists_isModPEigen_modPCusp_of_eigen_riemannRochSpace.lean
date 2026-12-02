@@ -65,55 +65,7 @@ section Places
 
 variable (K : Type*) [Field K] [IsAlgClosed K] [DecidableEq K] (N : ℕ) [NeZero N]
 
-theorem isRational (x : Place K ↥(modularFunctionFieldC K N)) : x.IsRational := by
-  haveI := isCurveOver_modularFunctionFieldC_of_perfectField K N
-  exact (Place.isRational_iff_deg_eq_one x).2 (IsCurveOver.deg_eq_one_of_isAlgClosed x)
-
 variable {K N}
-
-theorem natCast_placeRamificationJ {x : Place K ↥(modularFunctionFieldC K N)} (haff : IsAffineGeomPlace K N x) :
-    (placeRamificationJ N x : ℤ) = x.ord (jGeomGen K N -
-      algebraMap K ↥(modularFunctionFieldC K N) (x.evalAt (jGeomGen K N))) := by
-  unfold placeRamificationJ
-  exact Int.toNat_of_nonneg (ord_sub_evalAt_pos_of_isRational (isRational K N x) haff.1
-    (jGeomGen_sub_algebraMap_ne_zero K N _)).le
-
-theorem placeRamificationJ_pos {x : Place K ↥(modularFunctionFieldC K N)} (haff : IsAffineGeomPlace K N x) :
-    0 < placeRamificationJ N x := by
-  have h := ord_sub_evalAt_pos_of_isRational (isRational K N x) haff.1
-    (jGeomGen_sub_algebraMap_ne_zero K N (x.evalAt (jGeomGen K N)))
-  have h2 := natCast_placeRamificationJ haff
-  omega
-
-theorem placeWidth_pos {q : ℕ} [Fact q.Prime] [CharP K q] (hq5 : 5 ≤ q) (hqN : ¬ q ∣ N)
-    {x : Place K ↥(modularFunctionFieldC K N)} (haff : IsAffineGeomPlace K N x) : 0 < placeWidth N x := by
-  have he := placeRamificationJ_pos haff
-  have hdvd := placeRamificationJ_dvd_jWidth_of_ord_pos (q := q) (N := N) (K := K) hq5 hqN he
-  unfold placeWidth
-  exact Nat.div_pos (Nat.le_of_dvd (jWidth_pos _) hdvd) he
-
-theorem evalAt_add_of_mem (x : Place K ↥(modularFunctionFieldC K N)) {f g : ↥(modularFunctionFieldC K N)}
-    (hf : f ∈ x.toValuationSubring) (hg : g ∈ x.toValuationSubring) :
-    x.evalAt (f + g) = x.evalAt f + x.evalAt g := by
-  have hrat := isRational K N x
-  apply x.algebraMap_residueField_injective
-  rw [map_add, x.algebraMap_evalAt hrat (add_mem hf hg), x.algebraMap_evalAt hrat hf, x.algebraMap_evalAt hrat hg,
-    ← map_add]
-  rfl
-
-theorem evalAt_smul_of_mem (x : Place K ↥(modularFunctionFieldC K N)) (c : K) {f : ↥(modularFunctionFieldC K N)}
-    (hf : f ∈ x.toValuationSubring) :
-    x.evalAt (c • f) = c * x.evalAt f := by
-  have hrat := isRational K N x
-  have hcf : c • f ∈ x.toValuationSubring := by
-    rw [Algebra.smul_def]; exact mul_mem (x.algebraMap_mem' c) hf
-  apply x.algebraMap_residueField_injective
-  rw [map_mul, x.algebraMap_evalAt hrat hcf, x.algebraMap_evalAt hrat hf]
-  have : (⟨c • f, hcf⟩ : x.toValuationSubring) = algebraMap K x.toValuationSubring c * ⟨f, hf⟩ := by
-    apply Subtype.ext
-    simp [Algebra.smul_def]
-  rw [this, map_mul]
-  congr 1
 
 end Places
 
@@ -122,70 +74,8 @@ section Bridge
 variable (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K]
   (N : ℕ) [NeZero N] (hN : (N : K) ≠ 0)
 
-include hN in
-omit [IsAlgClosed K] [DecidableEq K] in
-theorem not_dvd : ¬ p ∣ N := fun h => hN ((CharP.cast_eq_zero_iff K p N).2 h)
-
 def P (k : ℤ) (φ : PowerSeries K) (G : ↥(modularFunctionFieldC K N)) : Prop :=
   (G : LaurentSeries K) = HahnSeries.ofPowerSeries ℤ K φ * thetaL K (jqModC K) ^ (-(k / 2))
-
-theorem resQFun_apply (k : ℤ) (φ : PowerSeries K) (x : SSIndex p N K hp5 k) :
-    resQFun p N K hp5 k φ x = lead N K x.1 (poleOrder p N K hp5 k x) (Classical.epsilon (P K N k φ)) := rfl
-
-include p hN in
-omit [IsAlgClosed K] [DecidableEq K] in
-
-theorem exists_P (m : ℕ) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
-    ∃ G : ↥(modularFunctionFieldC K N), IsModPFormFn K m (G : LaurentSeries K) ∧ P K N (2 * (m : ℤ)) φ G := by
-  obtain ⟨G, hGf, hGq⟩ :=
-    ModPForms.exists_isModPFormFn_qexpOfWeight_eq_of_mem_modPMod p N (not_dvd p K N hN) K m φ hφ
-  refine ⟨G, hGf, ?_⟩
-  have hθ := thetaL_jqModC_ne_zero K
-  unfold P
-  rw [show (2 * (m : ℤ)) / 2 = (m : ℤ) by omega]
-  rw [qexpOfWeight, thetaJ] at hGq
-  rw [← hGq, mul_assoc, ← zpow_add₀ hθ, add_neg_cancel, zpow_zero, mul_one]
-
-omit [Fact p.Prime] [CharP K p] [IsAlgClosed K] [DecidableEq K] in
-theorem P_unique {k : ℤ} {φ : PowerSeries K} {G G' : ↥(modularFunctionFieldC K N)}
-    (h : P K N k φ G) (h' : P K N k φ G') : G = G' :=
-  Subtype.ext (h.trans h'.symm)
-
-include p hN in
-omit [IsAlgClosed K] [DecidableEq K] in
-theorem eps_spec (m : ℕ) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
-    P K N (2 * (m : ℤ)) φ (Classical.epsilon (P K N (2 * (m : ℤ)) φ)) ∧
-      IsModPFormFn K m ((Classical.epsilon (P K N (2 * (m : ℤ)) φ) : ↥(modularFunctionFieldC K N)) : LaurentSeries K) := by
-  obtain ⟨G, hGf, hGP⟩ := exists_P p K N hN m φ hφ
-  have hε : P K N (2 * (m : ℤ)) φ (Classical.epsilon (P K N (2 * (m : ℤ)) φ)) :=
-    Classical.epsilon_spec ⟨G, hGP⟩
-  refine ⟨hε, ?_⟩
-  rw [P_unique K N hε hGP]; exact hGf
-
-include p hN in
-omit [IsAlgClosed K] [DecidableEq K] in
-theorem eps_add (m : ℕ) (φ ψ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K)
-    (hψ : ψ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
-    Classical.epsilon (P K N (2 * (m : ℤ)) (φ + ψ))
-      = Classical.epsilon (P K N (2 * (m : ℤ)) φ) + Classical.epsilon (P K N (2 * (m : ℤ)) ψ) := by
-  have h1 := (eps_spec p K N hN m φ hφ).1
-  have h2 := (eps_spec p K N hN m ψ hψ).1
-  have h12 := (eps_spec p K N hN m (φ + ψ) (add_mem hφ hψ)).1
-  refine P_unique K N h12 ?_
-  unfold P at h1 h2 ⊢
-  rw [IntermediateField.coe_add, h1, h2, map_add, add_mul]
-
-include p hN in
-omit [IsAlgClosed K] [DecidableEq K] in
-theorem eps_smul (m : ℕ) (c : K) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
-    Classical.epsilon (P K N (2 * (m : ℤ)) (c • φ)) = c • Classical.epsilon (P K N (2 * (m : ℤ)) φ) := by
-  have h1 := (eps_spec p K N hN m φ hφ).1
-  have h12 := (eps_spec p K N hN m (c • φ) (Submodule.smul_mem _ c hφ)).1
-  refine P_unique K N h12 ?_
-  unfold P at h1 ⊢
-  rw [IntermediateField.coe_smul, h1, show c • φ = PowerSeries.C c * φ by rw [PowerSeries.smul_eq_C_mul], map_mul,
-    HahnSeries.ofPowerSeries_C, Algebra.smul_def, HahnSeries.algebraMap_apply',
-    show algebraMap K (PowerSeries K) c = PowerSeries.C c by simp, HahnSeries.ofPowerSeries_C, mul_assoc]
 
 end Bridge
 
@@ -194,42 +84,6 @@ section Floor
 variable (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K]
   (N : ℕ) [NeZero N] (hN : (N : K) ≠ 0)
 
-include hN in
-theorem mul_unif_zpow_mem (m : ℕ) (x : SSIndex p N K hp5 (2 * (m : ℤ))) (G : ↥(modularFunctionFieldC K N))
-    (hG : IsModPFormFn K m (G : LaurentSeries K)) :
-    unif N K x.1 ^ (poleOrder p N K hp5 (2 * (m : ℤ)) x) * G ∈ x.1.toValuationSubring := by
-  rcases eq_or_ne G 0 with rfl | hG0
-  · rw [mul_zero]; exact zero_mem _
-  obtain ⟨hss, -, -, hdvd, -⟩ := x.2
-  have haff : IsAffineGeomPlace K N x.1 := hss.2.1
-  have hpN := not_dvd p K N hN
-  have hst := (stackOrd_nonneg_and_le_ord_of_isModPFormFn p hp5 N hpN K m G hG0 hG).1 x.1 haff
-  have hu : 0 < placeWidth N x.1 := placeWidth_pos (q := p) hp5 hpN haff
-  unfold stackOrd at hst
-  obtain ⟨t, ht⟩ := hdvd
-
-  set W : ℤ := (jWidth (x.1.evalAt (jGeomGen K N)) : ℤ) with hW
-  set u : ℤ := (placeWidth N x.1 : ℤ) with hu'
-  have hu0 : (0 : ℤ) < u := by rw [hu']; exact_mod_cast hu
-  have hm2 : (2 * (m : ℤ)) / 2 = (m : ℤ) := by omega
-  have ht' : (m : ℤ) = u * t := by linarith
-  have ha0 : (2 * (m : ℤ)) / 2 * (W - 1) / u = t * (W - 1) := by
-    rw [show (2 * (m : ℤ)) / 2 * (W - 1) = u * (t * (W - 1)) by rw [hm2, ht']; ring]
-    exact Int.mul_ediv_cancel_left _ hu0.ne'
-  have ha : poleOrder p N K hp5 (2 * (m : ℤ)) x = t * (W - 1) := by
-    unfold poleOrder; exact ha0
-
-  have h3 : (m : ℤ) * (W - 1) = u * (t * (W - 1)) := by rw [ht']; ring
-  have hord : -(t * (W - 1)) ≤ x.1.ord G := by
-    have : u * (-(t * (W - 1))) ≤ u * x.1.ord G := by linarith
-    exact le_of_mul_le_mul_left this hu0
-
-  have hπ0 : unif N K x.1 ≠ 0 := fun h => by
-    have := ord_unif K N x.1; rw [h, Place.ord_zero] at this; exact zero_ne_one this
-  apply (x.1.mem_iff_ord_nonneg (mul_ne_zero (zpow_ne_zero _ hπ0) hG0)).2
-  rw [x.1.ord_mul (zpow_ne_zero _ hπ0) hG0, x.1.ord_zpow, ord_unif, mul_one, ha]
-  omega
-
 end Floor
 
 end ResQ
@@ -237,114 +91,6 @@ end ResQ
 namespace ExitL
 
 open ResQ
-
-theorem isModPFormFn_of_mem_L_of_eq (K : Type) [Field K] (N : ℕ) [NeZero N] (m : ℕ)
-    (E : IntermediateField K (LaurentSeries K)) (hE : modularFunctionFieldFullC K N = E) (hj : jqModC K ∈ E)
-    [FiniteDimensional ↥(IntermediateField.adjoin K ({(⟨jqModC K, hj⟩ : ↥E)} : Set ↥E)) ↥E]
-    [Algebra.IsSeparable ↥(IntermediateField.adjoin K ({(⟨jqModC K, hj⟩ : ↥E)} : Set ↥E)) ↥E]
-    (D : Divisor K ↥E)
-    (hD : ∀ w : Place K ↥E,
-      D w = (if 0 < w.ord (⟨jqModC K, hj⟩ : ↥E)
-               then (2 * (m : ℤ) * w.ord (⟨jqModC K, hj⟩ : ↥E)) / 3 else 0)
-          + (if 0 < w.ord ((⟨jqModC K, hj⟩ : ↥E) - algebraMap K _ 1728)
-               then ((m : ℤ) * w.ord ((⟨jqModC K, hj⟩ : ↥E) - algebraMap K _ 1728)) / 2 else 0)
-          + (if w.ord (⟨jqModC K, hj⟩ : ↥E) < 0
-               then (m : ℤ) * w.ord (⟨jqModC K, hj⟩ : ↥E) else 0))
-    (G : ↥E) (hG : G ∈ riemannRochSpace D) : IsModPFormFn K m (G : LaurentSeries K) := by
-  subst hE
-  exact isModPFormFn_of_mem_riemannRochSpace K N m D hD G hG
-
-theorem isModPFormFn_of_mem_L (p : ℕ) [Fact p.Prime] (K : Type) [Field K] [CharP K p] [PerfectField K]
-    (N : ℕ) [NeZero N] (hN : (N : K) ≠ 0) (m : ℕ) (G : ↥(modularFunctionFieldC K N))
-    (hG : G ∈ riemannRochSpace (weightDivisor K N m)) : IsModPFormFn K m (G : LaurentSeries K) := by
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  have hpN : ¬ p ∣ N := fun h => hN ((CharP.cast_eq_zero_iff K p N).2 h)
-  obtain ⟨data⟩ := nonempty_modularPolynomialData N
-  have hfs := finiteDimensional_and_isSeparable_adjoin_jGeomGen_of_isSeparable_jqNModC K N data
-    (isSeparable_jqNModC_of_natCast_ne_zero K N hN)
-  haveI := hfs.1
-  haveI := hfs.2
-  exact isModPFormFn_of_mem_L_of_eq K N m _
-    (modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charP_pos K p N hpN).symm (jqModC_mem K N)
-    (weightDivisor K N m)
-    (fun w => by rw [weightDivisor_apply K N m (exists_divisor_forall_eq_weightFloor_fieldC K N m) w]; rfl) G hG
-
-theorem exitL (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K] (N : ℕ) [NeZero N]
-    (hN : (N : K) ≠ 0) (S₀ : Set ℕ) (hS₀p : p ∈ S₀)
-    (m : ℕ) (hm : 1 ≤ m) (G : ↥(modularFunctionFieldC K N)) (hG0 : G ≠ 0)
-    (hG : G ∈ AlgebraicCurve.riemannRochSpace (ModularCurve.weightDivisor K N m)) (lam : ℕ → K)
-    (heig : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N → ℓ ∉ S₀ →
-      haveI : Fact ℓ.Prime := ⟨hℓ⟩
-      letI := AlgebraicCurve.algebraAlong (heckeAlphaC K N ℓ)
-      algebraMap K ↥(modularFunctionFieldC K N) ((ℓ : K) ^ (m - 1)) *
-          Algebra.trace ↥(modularFunctionFieldC K N) ↥(charLDegeneracyRoof K N ℓ)
-            (heckeBetaC K N ℓ G * ModularCurve.heckeMultiplier N K ℓ ^ m)
-        = algebraMap K ↥(modularFunctionFieldC K N) (lam ℓ) * G) :
-    ∃ ψ : PowerSeries K,
-      HahnSeries.ofPowerSeries ℤ K ψ = (G : LaurentSeries K) * thetaL K (jqModC K) ^ m ∧
-      ψ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K ∧ ModPForms.IsModPEigen N S₀ (2 * (m : ℤ)) ψ lam := by
-  classical
-  have hpN : ¬ p ∣ N := fun h => hN ((CharP.cast_eq_zero_iff K p N).2 h)
-  have hθ := thetaL_jqModC_ne_zero K
-
-  have hGf : IsModPFormFn K m (G : LaurentSeries K) := isModPFormFn_of_mem_L p K N hN m G hG
-  obtain ⟨ψ, hψmem, hψq⟩ := ModPForms.exists_mem_modPMod_ofPowerSeries_eq_qexpOfWeight_of_isModPFormFn p hp5 N hpN K m G hGf
-  have hψq' : HahnSeries.ofPowerSeries ℤ K ψ = (G : LaurentSeries K) * thetaL K (jqModC K) ^ m := by
-    rw [hψq, qexpOfWeight, thetaJ, zpow_natCast]
-  refine ⟨ψ, hψq', hψmem, ?_, ?_⟩
-  ·
-    intro h0
-    rw [h0, map_zero] at hψq'
-    have : (G : LaurentSeries K) = 0 := by
-      rcases mul_eq_zero.mp hψq'.symm with h1 | h2
-      · exact h1
-      · exact absurd h2 (pow_ne_zero _ hθ)
-    exact hG0 (by exact_mod_cast this)
-  · intro ℓ hℓ hℓN hℓS
-    haveI : Fact ℓ.Prime := ⟨hℓ⟩
-    have hℓp : ℓ ≠ p := fun h => hℓS (h ▸ hS₀p)
-    have hℓK : (ℓ : K) ≠ 0 := by
-      intro h
-      have := (CharP.cast_eq_zero_iff K p ℓ).1 h
-      exact hℓp ((Nat.prime_dvd_prime_iff_eq (Fact.out) hℓ).1 this).symm
-    haveI : NeZero (ℓ : K) := ⟨hℓK⟩
-    obtain ⟨ζ0, hζ0⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot K ℓ
-    have hζne : ζ0 ≠ 0 := hζ0.ne_zero hℓ.ne_zero
-    set ζ : Kˣ := Units.mk0 ζ0 hζne with hζdef
-    have hζ : IsPrimitiveRoot (ζ : K) ℓ := hζ0
-    have hspec := ModularCurve.SSHeckeV2.heckeMultiplier_spec p hp5 K N hN ℓ hℓN hℓK
-    have hq := qexpOfWeight_trace_heckeBetaC_mul_pow_eq_heckePS_of_eq_smul_map K N ℓ hN hℓN ζ hζ m hm G ψ hψq
-      (heckeMultiplier N K ℓ) hspec
-
-    have he := heig ℓ hℓ hℓN hℓS
-    letI := AlgebraicCurve.algebraAlong (heckeAlphaC K N ℓ)
-    have he' := congrArg (fun z : ↥(modularFunctionFieldC K N) => qexpOfWeight K (m : ℤ) ((z : ↥(modularFunctionFieldC K N)) : LaurentSeries K)) he
-    beta_reduce at he'
-    have hC : ∀ c : K, ((algebraMap K ↥(modularFunctionFieldC K N) c : ↥(modularFunctionFieldC K N)) : LaurentSeries K)
-        = HahnSeries.C c := fun c => by
-      rw [show ((algebraMap K ↥(modularFunctionFieldC K N) c : ↥(modularFunctionFieldC K N)) : LaurentSeries K)
-          = algebraMap K (LaurentSeries K) c from rfl, HahnSeries.algebraMap_apply',
-        show algebraMap K (PowerSeries K) c = PowerSeries.C c by simp, HahnSeries.ofPowerSeries_C]
-    have hcoe1 : ((algebraMap K ↥(modularFunctionFieldC K N) ((ℓ : K) ^ (m - 1)) *
-        Algebra.trace ↥(modularFunctionFieldC K N) ↥(charLDegeneracyRoof K N ℓ)
-          (heckeBetaC K N ℓ G * ModularCurve.heckeMultiplier N K ℓ ^ m) : ↥(modularFunctionFieldC K N)) : LaurentSeries K)
-        = HahnSeries.C ((ℓ : K) ^ (m - 1)) *
-          ((Algebra.trace ↥(modularFunctionFieldC K N) ↥(charLDegeneracyRoof K N ℓ)
-            (heckeBetaC K N ℓ G * ModularCurve.heckeMultiplier N K ℓ ^ m) : ↥(modularFunctionFieldC K N)) : LaurentSeries K) := by
-      rw [IntermediateField.coe_mul, hC]
-    have hcoe2 : ((algebraMap K ↥(modularFunctionFieldC K N) (lam ℓ) * G : ↥(modularFunctionFieldC K N)) : LaurentSeries K)
-        = HahnSeries.C (lam ℓ) * (G : LaurentSeries K) := by
-      rw [IntermediateField.coe_mul, hC]
-    rw [hcoe1, hcoe2] at he'
-    rw [he'] at hq
-
-    have : HahnSeries.ofPowerSeries ℤ K (ModPForms.heckePS (2 * (m : ℤ)) ℓ ψ)
-        = HahnSeries.ofPowerSeries ℤ K (lam ℓ • ψ) := by
-      have hψq2 := hψq
-      rw [qexpOfWeight] at hψq2
-      rw [hq, qexpOfWeight, mul_assoc, ← hψq2,
-        show lam ℓ • ψ = PowerSeries.C (lam ℓ) * ψ by rw [PowerSeries.smul_eq_C_mul], map_mul, HahnSeries.ofPowerSeries_C]
-    exact HahnSeries.ofPowerSeries_injective this
 
 theorem exitR (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K] (N : ℕ) [NeZero N]
     (hN : (N : K) ≠ 0) (S₀ : Set ℕ) (hS₀p : p ∈ S₀)

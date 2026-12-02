@@ -55,9 +55,6 @@ theorem lt12 : (1 : Fin 3) < 2 := by decide
 theorem nlt10 : ¬ (1 : Fin 3) < 0 := by decide
 theorem nlt20 : ¬ (2 : Fin 3) < 0 := by decide
 theorem nlt21 : ¬ (2 : Fin 3) < 1 := by decide
-theorem nlt00 : ¬ (0 : Fin 3) < 0 := by decide
-theorem nlt11 : ¬ (1 : Fin 3) < 1 := by decide
-theorem nlt22 : ¬ (2 : Fin 3) < 2 := by decide
 theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> decide
 
 theorem rho0 : (![1, 0, -1] : Fin 3 → ℂ) 0 = 1 := rfl
@@ -69,9 +66,6 @@ def Xi (ν : Fin 3 → ℂ) (p : R3) : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin
     if c = d then MvPolynomial.C (2 * (ν c + (![1, 0, -1] : Fin 3 → ℂ) c)) * p
     else -(MvPolynomial.X (max c d) * MvPolynomial.pderiv (min c d) p -
       MvPolynomial.X (min c d) * MvPolynomial.pderiv (max c d) p)
-
-def lower2 (M : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℂ)) : MvPolynomial (Fin 3) ℂ :=
-  ∑ c : Fin 3, ∑ d : Fin 3, MvPolynomial.pderiv c (MvPolynomial.pderiv d (M c d))
 
 def realise (j : Fin 3) (q : R3) : R9 :=
   MvPolynomial.aeval (fun a : Fin 3 => (MvPolynomial.X (a, j) : MvPolynomial (Fin 3 × Fin 3) ℂ)) q
@@ -108,23 +102,6 @@ theorem Xi_diag (ν : Fin 3 → ℂ) (p : R3) (c : Fin 3) :
 theorem Xi_off (ν : Fin 3 → ℂ) (p : R3) (c d : Fin 3) (h : c ≠ d) :
     Xi ν p c d = -(X (max c d) * pderiv (min c d) p - X (min c d) * pderiv (max c d) p) := by
   simp [Xi, h]
-
-theorem lower2_Xi (ν : Fin 3 → ℂ) (p : R3) :
-    lower2 (Xi ν p) =
-      C (2 * (ν 0 - 1)) * pderiv 0 (pderiv 0 p) + C (2 * ν 1) * pderiv 1 (pderiv 1 p)
-        + C (2 * (ν 2 + 1)) * pderiv 2 (pderiv 2 p)
-      + C 2 * (X 0 * pderiv 1 (pderiv 1 (pderiv 0 p)) - X 1 * pderiv 1 (pderiv 0 (pderiv 0 p)))
-      + C 2 * (X 0 * pderiv 2 (pderiv 2 (pderiv 0 p)) - X 2 * pderiv 2 (pderiv 0 (pderiv 0 p)))
-      + C 2 * (X 1 * pderiv 2 (pderiv 2 (pderiv 1 p)) - X 2 * pderiv 2 (pderiv 1 (pderiv 1 p))) := by
-  simp only [lower2, Fin.sum_univ_three]
-  rw [Xi_diag, Xi_diag, Xi_diag, Xi_off ν p 0 1 ne01, Xi_off ν p 0 2 ne02, Xi_off ν p 1 0 ne10,
-    Xi_off ν p 1 2 ne12, Xi_off ν p 2 0 ne20, Xi_off ν p 2 1 ne21]
-  simp only [max01, max10, max02, max20, max12, max21, min01, min10, min02, min20, min12, min21,
-    map_add, map_sub, map_neg, pderiv_mul, pderiv_C, pderiv_X_self,
-    pderiv_X_of_ne ne01, pderiv_X_of_ne ne10, pderiv_X_of_ne ne02, pderiv_X_of_ne ne20,
-    pderiv_X_of_ne ne12, pderiv_X_of_ne ne21, zero_mul, one_mul, zero_add, sort10, sort20, sort21]
-  simp only [rho0, rho1, rho2, map_mul, map_add, map_sub, map_neg, map_ofNat, map_one, add_zero]
-  ring
 
 theorem realise_eq (j : Fin 3) (q : R3) : realise j q = rename (fun a : Fin 3 => (a, j)) q := by
   rw [realise, MvPolynomial.rename_eq, MvPolynomial.aeval_def, MvPolynomial.algebraMap_eq]; rfl
@@ -279,12 +256,6 @@ def lower1 (M : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℂ)) : MvPolynomia
     MvPolynomial.C ((((a : ℕ) : ℂ) - ((c : ℕ) : ℂ)) * (((c : ℕ) : ℂ) - ((d : ℕ) : ℂ)) *
       (((d : ℕ) : ℂ) - ((a : ℕ) : ℂ)) / 2) *
       (MvPolynomial.X c * MvPolynomial.pderiv b (MvPolynomial.pderiv d (M a b)))
-
-def same2 (M : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℂ)) : MvPolynomial (Fin 3) ℂ :=
-  MvPolynomial.C (6 : ℂ) * (∑ c : Fin 3, ∑ d : Fin 3, MvPolynomial.X c * MvPolynomial.pderiv d (M c d)) -
-    (∑ i : Fin 3, MvPolynomial.X i ^ 2) *
-      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i
-        (∑ c : Fin 3, ∑ d : Fin 3, MvPolynomial.X c * MvPolynomial.pderiv d (M c d))))
 
 end
 

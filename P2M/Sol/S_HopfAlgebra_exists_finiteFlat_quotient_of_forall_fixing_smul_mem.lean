@@ -299,10 +299,6 @@ def permPoint (σ : Qb ≃ₐ[ℚ] Qb) (hσ : ∀ a ∈ O, σ a = a)
   map_add' x y := by rw [map_add, map_add]
   commutes' r := by rw [k.commutes]; exact hσ r r.2
 
-lemma permPoint_apply (σ : Qb ≃ₐ[ℚ] Qb) (hσ : ∀ a ∈ O, σ a = a)
-    {G : Type} [CommRing G] [Algebra ↥O G] (k : G →ₐ[↥O] Qb) (x : G) :
-    permPoint O σ hσ k x = σ (k x) := rfl
-
 lemma permPoint_injective (σ : Qb ≃ₐ[ℚ] Qb) (hσ : ∀ a ∈ O, σ a = a)
     {G : Type} [CommRing G] [Algebra ↥O G] :
     Function.Injective (permPoint O σ hσ (G := G)) := by

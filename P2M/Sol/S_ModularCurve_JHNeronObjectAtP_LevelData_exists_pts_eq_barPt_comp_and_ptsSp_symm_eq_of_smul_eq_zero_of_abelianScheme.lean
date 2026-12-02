@@ -93,33 +93,6 @@ namespace REDSURJ
 
 open GoodReductionJacobian NeronModelInfra
 
-theorem comp_schemeNsmul {R : Type} [CommRing R] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
-    x.1 ≫ G.schemeNsmul n = (G.nsmul t n x).1 := by
-  have hx : schemeHomOverComp x.1 x.2 (RelativeGroupLaw.idPoint (f := f)) = x := Subtype.ext (Category.comp_id x.1)
-  have h := G.nsmul_natural f t x.1 x.2 n RelativeGroupLaw.idPoint
-  rw [hx] at h
-  rw [← h]; rfl
-
-theorem one_coe {R : Type} [CommRing R] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    (G.one t).1 = t ≫ (G.one (𝟙 _)).1 := by
-  rw [← G.one_natural (𝟙 _) t t (Category.comp_id _)]; rfl
-
-theorem isTorsionPoint_iff_exists_lift {R : Type} [CommRing R] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
-    G.IsTorsionPoint t n x ↔
-      ∃ y : T ⟶ G.schemeKer n, y ≫ pullback.fst _ _ = x.1 ∧ y ≫ G.schemeKerStr n = t := by
-  constructor
-  · intro hx
-    have hsq : x.1 ≫ G.schemeNsmul n = t ≫ (G.one (𝟙 _)).1 := by
-      rw [comp_schemeNsmul, show G.nsmul t n x = G.one t from hx, one_coe]
-    exact ⟨pullback.lift x.1 t hsq, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
-  · rintro ⟨y, hy1, hy2⟩
-    show G.nsmul t n x = G.one t
-    apply Subtype.ext
-    rw [← comp_schemeNsmul, one_coe, ← hy1, ← hy2, Category.assoc, Category.assoc, pullback.condition]
-
 theorem nsmul_eq_pow {R : Type} [CommRing R] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
     (G : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
     letI := G.pointGroup t

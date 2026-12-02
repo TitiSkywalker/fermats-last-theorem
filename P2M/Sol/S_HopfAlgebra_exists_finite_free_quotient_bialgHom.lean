@@ -103,9 +103,6 @@ noncomputable def antipodeQ : (A ⧸ torsIdeal R A) →ₐ[R] (A ⧸ torsIdeal R
     antipodeQ R A (Ideal.Quotient.mk (torsIdeal R A) a)
       = Ideal.Quotient.mk (torsIdeal R A) (HopfAlgebra.antipode R a) := rfl
 
-lemma antipodeQ_comp_mkL :
-    (antipodeQ R A).toLinearMap ∘ₗ mkL R A = mkL R A ∘ₗ HopfAlgebra.antipode R := rfl
-
 lemma mul'_rTensor_antipode_map (z : A ⊗[R] A) :
     LinearMap.mul' R (A ⧸ torsIdeal R A)
         ((antipodeQ R A).toLinearMap.rTensor (A ⧸ torsIdeal R A)
@@ -222,9 +219,6 @@ lemma isCocomm [Coalgebra.IsCocomm R A] : Coalgebra.IsCocomm R (A ⧸ torsIdeal 
 noncomputable def mkBialgHom : A →ₐc[R] (A ⧸ torsIdeal R A) :=
   BialgHom.ofAlgHom (Ideal.Quotient.mkₐ R (torsIdeal R A))
     (AlgHom.ext fun _ => rfl) (AlgHom.ext fun _ => rfl)
-
-lemma mkBialgHom_toAlgHom :
-    (mkBialgHom R A : A →ₐ[R] A ⧸ torsIdeal R A) = Ideal.Quotient.mkₐ R (torsIdeal R A) := rfl
 
 lemma mkBialgHom_surjective : Function.Surjective (mkBialgHom R A) := fun x => by
   obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x

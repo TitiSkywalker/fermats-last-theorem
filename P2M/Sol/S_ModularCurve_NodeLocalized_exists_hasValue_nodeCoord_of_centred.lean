@@ -61,9 +61,6 @@ theorem HasValue.pow (v : Place K F) {g : F} {a : K} (h : v.HasValue g a) (n : �
 theorem hasValue_intCast (v : Place K F) (n : ℤ) : v.HasValue (n : F) (n : K) := by
   simpa only [map_intCast] using v.hasValue_algebraMap (n : K)
 
-theorem hasValue_natCast (v : Place K F) (n : ℕ) : v.HasValue (n : F) (n : K) := by
-  simpa only [map_natCast] using v.hasValue_algebraMap (n : K)
-
 theorem hasValue_aeval (v : Place K F) {g : F} {a : K} (h : v.HasValue g a) (p : Polynomial ℤ) :
     v.HasValue (aeval g p) (aeval a p) := by
   induction p using Polynomial.induction_on' with
@@ -80,21 +77,6 @@ theorem hasValue_eval₂ (v : Place K F) {g₁ g₂ : F} {a₁ a₂ : K} (h₁ :
   | monomial n p =>
     simp only [eval₂_monomial, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     exact (hasValue_aeval v h₁ p).mul (HasValue.pow v h₂ n)
-
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
 
 theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
     f ∈ v.toValuationSubring := by
@@ -117,30 +99,6 @@ theorem hasValue_of_ord_sub_pos (v : Place K F) {g : F} {c : K}
   rw [hg]
   exact add_mem hmem (v.algebraMap_mem' c)
 
-theorem HasValue.sub_mem_maximalIdeal (v : Place K F) {g : F} {c : K} (h : v.HasValue g c)
-    (hm : g - algebraMap K F c ∈ v.toValuationSubring) :
-    (⟨g - algebraMap K F c, hm⟩ : v.toValuationSubring) ∈ maximalIdeal v.toValuationSubring := by
-  rw [← residue_eq_zero_iff]
-  have hx : (⟨g - algebraMap K F c, hm⟩ : v.toValuationSubring)
-      = ⟨g, h.mem⟩ - algebraMap K v.toValuationSubring c := by
-    apply Subtype.ext
-    simp only [AddSubgroupClass.coe_sub, Place.coe_algebraMap]
-  rw [hx, map_sub, h.residue_eq, Place.residue_algebraMap, sub_self]
-
-theorem adicValuation_eq_exp_neg_ord (v : Place K F) {f : F} (hf : f ≠ 0) :
-    v.adicValuation f = WithZero.exp (-v.ord f) := by
-  rw [Place.ord, neg_neg, WithZero.exp_log (v.adicValuation_ne_zero hf)]
-
-theorem mem_maximalIdeal_pow_iff (v : Place K F) (x : v.toValuationSubring) (hx : (x : F) ≠ 0) (n : ℕ) :
-    x ∈ maximalIdeal v.toValuationSubring ^ n ↔ (n : ℤ) ≤ v.ord (x : F) := by
-  rw [← Ideal.dvd_span_singleton, ← Place.heightOneSpectrum_asIdeal,
-    ← IsDedekindDomain.HeightOneSpectrum.intValuation_le_pow_iff_dvd, ← Place.adicValuation_coe,
-    adicValuation_eq_exp_neg_ord v hx, WithZero.exp_le_exp, neg_le_neg_iff]
-
-theorem ord_algebraMap_mul (v : Place K F) {c : K} (hc : c ≠ 0) {f : F} (hf : f ≠ 0) :
-    v.ord (algebraMap K F c * f) = v.ord f := by
-  rw [v.ord_mul ((_root_.map_ne_zero _).mpr hc) hf, (v.hasValue_algebraMap c).ord_eq_zero hc, zero_add]
-
 end N1cE9
 end N1cE9Generic
 
@@ -151,32 +109,6 @@ namespace N1cE9
 
 variable {T : Type*} [CommRing T]
 
-theorem evalEval_add_add (P : Polynomial (Polynomial T)) (a b s r : T) :
-    ∃ k₁ k₂ k₃ : T,
-      P.evalEval (a + s) (b + r) =
-        P.evalEval a b + (derivative (P.eval (C b))).eval a * s + (derivative P).evalEval a b * r
-          + (k₁ * s ^ 2 + k₂ * s * r + k₃ * r ^ 2) := by
-  obtain ⟨K₁, hK₁⟩ := Polynomial.binomExpansion P (C b) (C r)
-  obtain ⟨k₂, hk₂⟩ := Polynomial.binomExpansion (P.eval (C b)) a s
-  obtain ⟨z, hz⟩ := Polynomial.evalSubFactor (P.derivative.eval (C b)) (a + s) a
-  refine ⟨k₂, z, K₁.eval (a + s), ?_⟩
-  have e1 : (P.eval (C (b + r))).eval (a + s) = (P.eval (C b)).eval (a + s)
-      + (P.derivative.eval (C b)).eval (a + s) * r + K₁.eval (a + s) * r ^ 2 := by
-    rw [C_add, hK₁]
-    simp only [eval_add, eval_mul, eval_pow, eval_C]
-  have hz' : (P.derivative.eval (C b)).eval (a + s) = (P.derivative.eval (C b)).eval a + z * s := by
-    rw [add_sub_cancel_left] at hz
-    linear_combination hz
-  simp only [Polynomial.evalEval]
-  rw [e1, hk₂, hz']
-  ring
-
-theorem evalEval_add_add_first (P : Polynomial (Polynomial T)) (a b s r : T) :
-    ∃ l₁ l₂ : T, P.evalEval (a + s) (b + r) = P.evalEval a b + l₁ * s + l₂ * r := by
-  obtain ⟨k₁, k₂, k₃, h⟩ := evalEval_add_add P a b s r
-  exact ⟨(derivative (P.eval (C b))).eval a + k₁ * s + k₂ * r, (derivative P).evalEval a b + k₃ * r,
-    by rw [h]; ring⟩
-
 noncomputable def kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) : Polynomial (Polynomial T) :=
   (C X ^ q - X) * (C X - X ^ q) + C (C (q : T)) * R
 
@@ -184,20 +116,6 @@ theorem evalEval_kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) (a b : 
     (kroneckerForm q R).evalEval a b = (a ^ q - b) * (a - b ^ q) + q * R.evalEval a b := by
   simp only [kroneckerForm, Polynomial.evalEval, eval_add, eval_mul, eval_sub, eval_pow, eval_C,
     eval_X, eval_natCast]
-
-theorem taylorCoeff_kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) (a b : T) :
-    ∃ ρ : T,
-      (derivative ((kroneckerForm q R).eval (C b))).eval a
-        + (q : T) * a ^ (q - 1) * (derivative (kroneckerForm q R)).evalEval a b
-      = (a ^ q - b) + q * ρ := by
-  refine ⟨a ^ (q - 1) * (a - b ^ q) + (derivative (R.eval (C b))).eval a
-      + a ^ (q - 1) * ((a ^ q - b) * (-( (q : T) * b ^ (q - 1))) + q * (derivative R).evalEval a b)
-      - a ^ (q - 1) * (a - b ^ q), ?_⟩
-  simp only [kroneckerForm, Polynomial.evalEval, eval_add, eval_mul, eval_sub, eval_pow, eval_C,
-    eval_X, eval_natCast, eval_zero, eval_one, derivative_add, derivative_mul, derivative_sub,
-    derivative_pow, derivative_X_pow, derivative_C, derivative_X, derivative_natCast, derivative_one,
-    map_natCast, mul_zero, zero_mul, add_zero, zero_add, sub_zero, mul_one, one_mul]
-  ring
 
 end N1cE9
 end N1cE9Taylor
@@ -231,14 +149,6 @@ theorem map_twoVarEval {S S' : Type*} [CommRing S] [CommRing S'] (f : S →+* S'
   congr 1
   refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
   simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X]
-
-theorem twoVarEval_add (S : Type*) [CommRing S] (u v : S) (P Q : Polynomial (Polynomial ℤ)) :
-    twoVarEval S u v (P + Q) = twoVarEval S u v P + twoVarEval S u v Q := by
-  simp only [twoVarEval, Polynomial.map_add, eval_add]
-
-theorem twoVarEval_mul (S : Type*) [CommRing S] (u v : S) (P Q : Polynomial (Polynomial ℤ)) :
-    twoVarEval S u v (P * Q) = twoVarEval S u v P * twoVarEval S u v Q := by
-  simp only [twoVarEval, Polynomial.map_mul, eval_mul]
 
 theorem map_eq_kroneckerForm {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
     (hR : Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R) (S : Type*) [CommRing S] :

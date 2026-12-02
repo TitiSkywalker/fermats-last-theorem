@@ -28,8 +28,6 @@ def intSer (R : Type*) [CommRing R] : PowerSeries ℤ →+* LaurentSeries R :=
 theorem intSer_apply (R : Type*) [CommRing R] (p : PowerSeries ℤ) :
     intSer R p = HahnSeries.ofPowerSeries ℤ R (p.map (Int.castRingHom R)) := rfl
 
-theorem intSeriesC_eq_intSer (K : Type*) [Field K] (p : PowerSeries ℤ) : intSeriesC K p = intSer K p := rfl
-
 theorem coeffMap_intSer (f : R →+* S) (p : PowerSeries ℤ) : coeffMap f (intSer R p) = intSer S p := by
   ext m
   simp only [coeffMap_coeff, intSer_apply, PowerSeries.coeff_coe]
@@ -259,17 +257,6 @@ theorem mul_mem_wtGen {a b : ℤ} {x y : LaurentSeries L} (hx : x ∈ wtGen Γ L
   obtain ⟨f, pf, hf, rfl⟩ := hx
   obtain ⟨g, pg, hg, rfl⟩ := hy
   exact ⟨f.mul g, pf * pg, isIntegralQExp_mul hT f g hf hg, (map_mul _ _ _).symm⟩
-
-theorem pow_mem_wtGen {a : ℤ} {x : LaurentSeries L} (hx : x ∈ wtGen Γ L a) (n : ℕ) :
-    x ^ n ∈ wtGen Γ L (n * a) := by
-  induction n with
-  | zero => simpa using (one_mem_wtGen (Γ := Γ) (L := L))
-  | succ n ih =>
-    have h := mul_mem_wtGen hT ih hx
-    rw [← pow_succ] at h
-    convert h using 2
-    push_cast
-    ring
 
 theorem intSer_pow_mem_wtGen {a : ℤ} (g : ModularForm Γᴳ a) {p : PowerSeries ℤ} (hp : IsIntegralQExp g p) (n : ℕ) :
     ∃ g' : ModularForm Γᴳ (n * a), IsIntegralQExp g' (p ^ n) := by

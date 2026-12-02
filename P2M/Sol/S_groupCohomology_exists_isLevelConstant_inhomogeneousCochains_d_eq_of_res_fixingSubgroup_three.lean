@@ -266,14 +266,6 @@ lemma coe_lam_frame_mul (q : G ⧸ H) (g g' : G) :
     (τ.lam ((τ.σ q)⁻¹ * (g * g')) : G) = τ.lam ((τ.σ q)⁻¹ * g) * τ.lam ((τ.σ (g⁻¹ • q))⁻¹ * g') := by
   rw [← mul_assoc, τ.coe_lam_mul ((τ.σ q)⁻¹ * g) g', τ.qinv_σ_inv_mul]
 
-lemma hvec2_zero (q : G ⧸ H) (v w : G) : (hvec τ q ![v, w] 0 : G) = τ.lam ((τ.σ q)⁻¹ * v) := by
-  rw [coe_hvec_eq]; simp [Fin.partialProd_zero]
-lemma hvec2_one (q : G ⧸ H) (v w : G) : (hvec τ q ![v, w] 1 : G) = τ.lam ((τ.σ (v⁻¹ • q))⁻¹ * w) := by
-  rw [coe_hvec_eq]
-  have : Fin.partialProd ![v, w] (Fin.castSucc 1) = v := by
-    rw [show (Fin.castSucc (1 : Fin 2) : Fin 3) = (0 : Fin 2).succ from rfl, Fin.partialProd_succ, Fin.castSucc_zero,
-      Fin.partialProd_zero, one_mul]; rfl
-  rw [this]; rfl
 lemma hvec3_zero (q : G ⧸ H) (a c e : G) : (hvec τ q ![a, c, e] 0 : G) = τ.lam ((τ.σ q)⁻¹ * a) := by
   rw [coe_hvec_eq]; simp [Fin.partialProd_zero]
 lemma hvec3_one (q : G ⧸ H) (a c e : G) : (hvec τ q ![a, c, e] 1 : G) = τ.lam ((τ.σ (a⁻¹ • q))⁻¹ * c) := by

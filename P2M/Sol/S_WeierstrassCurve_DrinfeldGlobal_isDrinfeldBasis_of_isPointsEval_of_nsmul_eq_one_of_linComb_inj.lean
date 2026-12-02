@@ -163,12 +163,6 @@ def toGRJ (G : RelativeGroupLaw K f) : GoodReductionJacobian.RelativeGroupLaw K 
   inv_mul_cancel := G.inv_mul_cancel
   mul_natural := G.mul_natural
 
-theorem toGRJ_schemeNsmul (G : RelativeGroupLaw K f) (n : ℕ) :
-    (toGRJ G).schemeNsmul n = G.schemeNsmul n := rfl
-
-theorem toGRJ_schemeKer (G : RelativeGroupLaw K f) (n : ℕ) :
-    (toGRJ G).schemeKer n = G.schemeKer n := rfl
-
 end Bridge
 
 end P2MKcDrin

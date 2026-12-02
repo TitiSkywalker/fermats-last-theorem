@@ -185,21 +185,6 @@ def forgetPt (A : Type) [CommRing A] (ℓ M' q : ℕ)
     rintro y z ⟨C, rfl⟩
     exact Quot.sound ⟨C, forgetRaw_act A ℓ M' q hℓ hM hL 𝒢 𝒯 C y⟩) x
 
-theorem forgetPt_mk (A : Type) [CommRing A] (ℓ M' q : ℕ)
-    (hℓ : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (D : ModularCurve.LevelPData T), ModularCurve.IsGamma1Point W ℓ D →
-        ModularCurve.IsGamma1Point (C • W) ℓ (D.variableChange C))
-    (hM : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (p k : ℕ) (h : Polynomial T), ModularCurve.IsGamma0PowAt W p k h →
-        ModularCurve.IsGamma0PowAt (C • W) p k (ModularCurve.kernelVariableChangeDeg C (ModularCurve.gamma0PowDeg p k) h))
-    (hL : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (d n : ℕ) (h : Polynomial T) (x : T), h ∣ ModularCurve.inLineMulPoly W ℓ n x →
-        ModularCurve.kernelVariableChangeDeg C d h ∣
-          ModularCurve.inLineMulPoly (C • W) ℓ n (((C.u⁻¹ : Tˣ) : T) ^ 2 * (x - C.r)))
-    (𝒢 : GroupLaws A) (𝒯 : LevelTransport A 𝒢 q) {T : Type} [CommRing T] [Algebra A T]
-    (y : (WeierstrassCurve.DrinfeldGlobal.rigidDataH1Pow A ℓ M' q hℓ hM hL 𝒢 𝒯).Raw T) :
-    forgetPt A ℓ M' q hℓ hM hL 𝒢 𝒯 (Quot.mk _ y) = Quot.mk _ (forgetRaw A ℓ M' q hℓ hM hL 𝒢 𝒯 y) := rfl
-
 theorem forgetPt_map (A : Type) [CommRing A] (ℓ M' q : ℕ)
     (hℓ : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
       (D : ModularCurve.LevelPData T), ModularCurve.IsGamma1Point W ℓ D →
@@ -314,22 +299,6 @@ theorem isUnit_natCast_comap_of_coprime (n : ℕ) (hn : Nat.Coprime n q) :
   apply (maximalIdeal.isMaximal ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))).ne_top
   rw [Ideal.eq_top_iff_one, h1]
   exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hnm) (Ideal.mul_mem_left _ _ hqm)
-
-include hA in
-
-theorem isUnit_two_three_ell_M_comap (hq : 5 ≤ q) (ℓ' : ℕ) [Fact ℓ'.Prime] (hℓ'q : ℓ' ≠ q)
-    (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M') :
-    IsUnit ((2 : ℕ) : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))) ∧
-    IsUnit ((3 : ℕ) : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))) ∧
-    IsUnit ((ℓ' : ℕ) : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))) ∧
-    IsUnit ((M' : ℕ) : ↥(A.comap (algebraMap ↥k₀ (AlgebraicClosure ℚ)))) := by
-  have hqp : q.Prime := Fact.out
-  refine ⟨isUnit_natCast_comap_of_coprime q A hA k₀ 2 ?_, isUnit_natCast_comap_of_coprime q A hA k₀ 3 ?_,
-    isUnit_natCast_comap_of_coprime q A hA k₀ ℓ' ?_, isUnit_natCast_comap_of_coprime q A hA k₀ M' ?_⟩
-  · exact (Nat.coprime_primes Nat.prime_two hqp).mpr (by omega)
-  · exact (Nat.coprime_primes Nat.prime_three hqp).mpr (by omega)
-  · exact (Nat.coprime_primes (Fact.out : ℓ'.Prime) hqp).mpr hℓ'q
-  · exact (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd hqp).mpr hqM'))
 
 include hA in
 
@@ -480,40 +449,6 @@ theorem mem_ssJSet_of_frobeniusPair {K : Type} [Field K] [DecidableEq K] (q : �
 theorem coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] : coeffEmb L jq = jqModC L := by
   show (jqModC ℚ).map (algebraMap ℚ L) = jqModC L
   exact map_jqModC _
-
-theorem coeffMap_jqModC {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
-    coeffMap f (jqModC R) = jqModC S := by
-  show (jqModC R).map f = jqModC S
-  exact map_jqModC _
-
-theorem qExpand_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] (d : ℕ) [NeZero d] :
-    qExpand L d (coeffEmb L jq) = jqNModC L d := by
-  rw [coeffEmb_jq]; rfl
-
-theorem qExpand_coeffEmb_jq_mem_laurentBaseChange_xHFunctionField (L : Type*) [Field L] [Algebra ℚ L]
-    (N : ℕ) [NeZero N] (H : Subgroup (ZMod N)ˣ) (d : ℕ) [NeZero d] (hd : d ∣ N) :
-    qExpand L d (coeffEmb L jq) ∈ laurentBaseChange L (xHFunctionField N H) := by
-  have h1 : qExpand ℚ d jq ∈ xHFunctionField N H :=
-    x0_le_xHFunctionFieldC ℚ N H
-      (ModularCurve.modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0 ℚ N (jqd_mem_full N hd))
-  have h2 := coeffEmb_mem_laurentBaseChange L h1
-  rwa [coeffEmb, ModularCurve.coeffMap_qExpand] at h2
-
-theorem isIntegral_of_eq_jqNModC {k : Type*} [CommRing k] {F : Type*} [CommRing F] {S : Type*} [CommRing S] [Algebra S F]
-    (ι : F →+* LaurentSeries k) (hι : Function.Injective ι) (jS : S) (z : F) (d : ℕ) [NeZero d]
-    (D : ModularPolynomialData d) (hj : ι (algebraMap S F jS) = jqModC k) (hz : ι z = jqNModC k d) :
-    IsIntegral S z := by
-  refine ⟨D.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom S) jS), D.monic.map _, ?_⟩
-  apply hι
-  rw [map_zero, Polynomial.eval₂_map, Polynomial.hom_eval₂, hz]
-  have hhom : (ι.comp ((algebraMap S F).comp (Polynomial.eval₂RingHom (Int.castRingHom S) jS))) =
-      (Polynomial.aeval (R := ℤ) (jqNModC k 1)).toRingHom := by
-    refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp [hj, jqNModC_one]
-  rw [hhom]
-  have h := D.eval_jqNModC_mul_eq_zero k 1
-  have hd1 : jqNModC k (1 * d) = jqNModC k d := qExpand_congr (one_mul d) _
-  rwa [hd1] at h
 
 end KR
 

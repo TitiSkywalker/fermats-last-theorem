@@ -35,41 +35,6 @@ theorem IsCasimir.add {c c' : R ⊗[ℤ] R} (hc : IsCasimir c) (hc' : IsCasimir 
 theorem IsCasimir.zsmul {c : R ⊗[ℤ] R} (hc : IsCasimir c) (n : ℤ) : IsCasimir (n • c) :=
   fun x => by rw [mul_smul_comm, smul_mul_assoc, hc x]
 
-theorem IsCasimir.neg {c : R ⊗[ℤ] R} (hc : IsCasimir c) : IsCasimir (-c) := by
-  have h := hc.zsmul (-1)
-  rwa [neg_one_zsmul] at h
-
-theorem IsCasimir.sub {c c' : R ⊗[ℤ] R} (hc : IsCasimir c) (hc' : IsCasimir c') : IsCasimir (c - c') := by
-  rw [sub_eq_add_neg]; exact hc.add hc'.neg
-
-theorem IsCasimir.mul_tmul_one {c : R ⊗[ℤ] R} (hc : IsCasimir c) (z : R) : IsCasimir (c * (z ⊗ₜ[ℤ] (1 : R))) := by
-  intro x
-  rw [← mul_assoc, hc x, mul_assoc, mul_assoc, Algebra.TensorProduct.tmul_mul_tmul,
-    Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, one_mul, mul_one]
-
-theorem IsCasimir.one_tmul_mul {c : R ⊗[ℤ] R} (hc : IsCasimir c) (y : R) : IsCasimir (((1 : R) ⊗ₜ[ℤ] y) * c) := by
-  intro x
-  rw [← mul_assoc, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, mul_assoc, ← hc x, ← mul_assoc,
-    Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
-
-theorem mul'_tmul_one_mul (x : R) (c : R ⊗[ℤ] R) :
-    LinearMap.mul' ℤ R ((x ⊗ₜ[ℤ] (1 : R)) * c) = x * LinearMap.mul' ℤ R c := by
-  induction c using TensorProduct.induction_on with
-  | zero => simp
-  | tmul u v => rw [Algebra.TensorProduct.tmul_mul_tmul, LinearMap.mul'_apply, LinearMap.mul'_apply, one_mul, mul_assoc]
-  | add c c' hc hc' => rw [mul_add, map_add, map_add, hc, hc', mul_add]
-
-theorem mul'_mul_one_tmul (x : R) (c : R ⊗[ℤ] R) :
-    LinearMap.mul' ℤ R (c * ((1 : R) ⊗ₜ[ℤ] x)) = LinearMap.mul' ℤ R c * x := by
-  induction c using TensorProduct.induction_on with
-  | zero => simp
-  | tmul u v => rw [Algebra.TensorProduct.tmul_mul_tmul, LinearMap.mul'_apply, LinearMap.mul'_apply, mul_one, mul_assoc]
-  | add c c' hc hc' => rw [add_mul, map_add, map_add, hc, hc', add_mul]
-
-theorem IsCasimir.commute_mul' {c : R ⊗[ℤ] R} (hc : IsCasimir c) (x : R) :
-    x * LinearMap.mul' ℤ R c = LinearMap.mul' ℤ R c * x := by
-  rw [← mul'_tmul_one_mul, hc x, mul'_mul_one_tmul]
-
 end Casimir
 
 section BaseChange

@@ -170,8 +170,6 @@ def qEₐ : Kq →ₐ[K] Kq :=
 
 def φ₀ : ↥EE →ₐ[K] Kq := (qEₐ K N).comp (IntermediateField.val EE)
 
-theorem φ₀_apply (x : ↥EE) : φ₀ K N x = qExpand K N (x : Kq) := rfl
-
 theorem φ₀_mem (x : ↥EE) : φ₀ K N x ∈ FF := by
   have hx : φ₀ K N x ∈ (EE).map (qEₐ K N) := ⟨x, x.2, rfl⟩
   rw [IntermediateField.adjoin_map, Set.image_singleton] at hx
@@ -181,8 +179,6 @@ theorem φ₀_mem (x : ↥EE) : φ₀ K N x ∈ FF := by
   exact hle hx
 
 def iEF : ↥EE →+* ↥FF := (φ₀ K N : ↥EE →+* Kq).codRestrict FF (φ₀_mem K N)
-
-theorem coe_iEF (x : ↥EE) : ((iEF K N x : ↥FF) : Kq) = qExpand K N (x : Kq) := rfl
 
 theorem iEF_jE : iEF K N (jE K) = jNF K N := Subtype.ext rfl
 
@@ -220,23 +216,11 @@ theorem mem_LL_of_mem_FF (hN : (N : K) ≠ 0) {x : Kq} (hx : x ∈ FF) : x ∈ L
   have h : x ∈ (LL).restrictScalars K := by rw [restrictScalars_LL K N hN]; exact hx
   exact h
 
-theorem mem_FF_of_mem_LL (hN : (N : K) ≠ 0) {x : Kq} (hx : x ∈ LL) : x ∈ FF := by
-  have h : x ∈ (LL).restrictScalars K := hx
-  rwa [restrictScalars_LL K N hN] at h
-
 def toL (hN : (N : K) ≠ 0) : ↥FF →+* ↥LL where
   toFun x := ⟨x, mem_LL_of_mem_FF K N hN x.2⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
-  map_add' _ _ := rfl
-
-def toLEquiv (hN : (N : K) ≠ 0) : ↥FF ≃+* ↥LL where
-  toFun x := ⟨x, mem_LL_of_mem_FF K N hN x.2⟩
-  invFun y := ⟨y, mem_FF_of_mem_LL K N hN y.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
   map_add' _ _ := rfl
 
 theorem toL_jF (hN : (N : K) ≠ 0) : toL K N hN (jF K N) = algebraMap (↥EE) (↥LL) (jE K) := rfl

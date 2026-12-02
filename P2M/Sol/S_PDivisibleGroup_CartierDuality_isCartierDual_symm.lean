@@ -17,8 +17,6 @@ variable {R : Type} [CommRing R] {A : Type} [CommRing A] [Bialgebra R A]
 
 theorem cd_add_apply (φ ψ : CartierDual R A) (a : A) : (φ + ψ) a = φ a + ψ a := rfl
 
-theorem cd_zero_apply (a : A) : (0 : CartierDual R A) a = 0 := rfl
-
 theorem mul'_apply_apply (w : CartierDual R A ⊗[R] CartierDual R A) (a : A) :
     LinearMap.mul' R (CartierDual R A) w a =
       TensorProduct.dualDistrib R A A

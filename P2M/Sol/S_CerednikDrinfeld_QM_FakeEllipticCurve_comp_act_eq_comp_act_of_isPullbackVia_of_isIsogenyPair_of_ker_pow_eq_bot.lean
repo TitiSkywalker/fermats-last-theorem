@@ -20,12 +20,6 @@ universe u
 
 variable {R : Type} [CommRing R]
 
-theorem mul_val_congr {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t')
-    (P Q : SchemeHomOver t f) :
-    (L.mul t P Q).1 = (L.mul t' ⟨P.1, h ▸ P.2⟩ ⟨Q.1, h ▸ Q.2⟩).1 := by
-  subst h; rfl
-
 def IsHom {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (Φ : A ⟶ A') (hΦ : Φ ≫ f' = f) : Prop :=
   ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
@@ -41,16 +35,6 @@ theorem IsHom.comp {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {
   have e : ∀ X : SchemeHomOver t f, mapPt (Φ ≫ Ψ) hc X = mapPt Ψ hΨ (mapPt Φ hΦ X) := fun X =>
     Subtype.ext (by simp only [mapPt_coe, Category.assoc])
   rw [e, e, e, h1, h2]
-
-theorem IsHom.of_isPullbackVia_id {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-    (E E' : FakeEllipticCurve Λ N R) (g : E'.A ⟶ E.A) (hg : FakeEllipticCurve.IsPullbackVia (RingHom.id R) E E' g)
-    (hgo : g ≫ E.f = E'.f) : IsHom E'.L E.L g hgo := by
-  obtain ⟨hsq, hmul, -, -⟩ := hg
-  intro T t P Q
-  apply Subtype.ext
-  have hid : t ≫ Spec.map (CommRingCat.ofHom (RingHom.id R)) = t := by simp
-  rw [mapPt_coe, hmul t P Q, mul_val_congr E.L hid]
-  rfl
 
 theorem IsHom.of_act {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (E : FakeEllipticCurve Λ N R) (x : ↥Λ) :
     IsHom E.L E.L (E.act x) (E.act_over x) :=
@@ -76,44 +60,6 @@ theorem hhom_of_isHom {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f
 end RC12
 
 open RC12
-
-theorem RC12.surjective_and_isNilpotent_ker
-    {𝒪 : Type} [CommRing 𝒪] (π : 𝒪)
-    (B B₀ : Type) [CommRing B] [Algebra 𝒪 B] [CommRing B₀] [Algebra 𝒪 B₀] [Algebra B B₀] [IsScalarTower 𝒪 B B₀]
-    (hsurj : Function.Surjective (algebraMap B B₀)) (hker : IsNilpotent (RingHom.ker (algebraMap B B₀)))
-    (Bb B₀b : Type) [CommRing Bb] [CommRing B₀b] (qB : B →+* Bb) (qB₀ : B₀ →+* B₀b) (f₀₀ : Bb →+* B₀b)
-    (hqB : RingHom.ker qB = Ideal.span {algebraMap 𝒪 B π}) (hqBs : Function.Surjective qB)
-    (hqB₀ : RingHom.ker qB₀ = Ideal.span {algebraMap 𝒪 B₀ π}) (hqB₀s : Function.Surjective qB₀)
-    (hsq : f₀₀.comp qB = qB₀.comp (algebraMap B B₀)) :
-    Function.Surjective f₀₀ ∧ ∃ n : ℕ, RingHom.ker f₀₀ ^ n = ⊥ := by
-  constructor
-  · intro y
-    obtain ⟨b₀, rfl⟩ := hqB₀s y
-    obtain ⟨b, rfl⟩ := hsurj b₀
-    exact ⟨qB b, by rw [← RingHom.comp_apply, hsq, RingHom.comp_apply]⟩
-  · obtain ⟨n, hn⟩ := hker
-    refine ⟨n, ?_⟩
-
-    have hle : RingHom.ker f₀₀ ≤ Ideal.map qB (RingHom.ker (algebraMap B B₀)) := by
-      intro x hx
-      obtain ⟨s, rfl⟩ := hqBs x
-      rw [RingHom.mem_ker, ← RingHom.comp_apply, hsq, RingHom.comp_apply, ← RingHom.mem_ker, hqB₀,
-        Ideal.mem_span_singleton'] at hx
-      obtain ⟨c₀, hc₀⟩ := hx
-      obtain ⟨c, rfl⟩ := hsurj c₀
-      have hmem : s - c * algebraMap 𝒪 B π ∈ RingHom.ker (algebraMap B B₀) := by
-        rw [RingHom.mem_ker, map_sub, map_mul, ← hc₀, sub_eq_zero]
-        congr 1
-        exact IsScalarTower.algebraMap_apply 𝒪 B B₀ π
-      have hπ : qB (c * algebraMap 𝒪 B π) = 0 := by
-        rw [← RingHom.mem_ker, hqB]; exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
-      have : qB s = qB (s - c * algebraMap 𝒪 B π) := by rw [map_sub, hπ, sub_zero]
-      rw [this]
-      exact Ideal.mem_map_of_mem _ hmem
-    rw [eq_bot_iff]
-    calc RingHom.ker f₀₀ ^ n ≤ (Ideal.map qB (RingHom.ker (algebraMap B B₀))) ^ n := Ideal.pow_right_mono hle n
-      _ = Ideal.map qB (RingHom.ker (algebraMap B B₀) ^ n) := (Ideal.map_pow qB _ n).symm
-      _ = ⊥ := by rw [hn, Ideal.zero_eq_bot, Ideal.map_bot]
 
 theorem RC12.unique
     {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) {r : ℕ}
@@ -162,20 +108,6 @@ theorem RC12.unique
     rw [← Category.assoc, hm, KEY]
     symm
     rw [← Category.assoc, hm]
-
-theorem RC12.unique_exists
-    {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) {r : ℕ}
-    (Bb B₀b : Type) [CommRing Bb] [CommRing B₀b] (f₀₀ : Bb →+* B₀b) (hf : Function.Surjective f₀₀)
-    (hnil : ∃ n : ℕ, RingHom.ker f₀₀ ^ n = ⊥)
-    (Eb : FakeEllipticCurve Λ N Bb) (E₀b : FakeEllipticCurve Λ N B₀b) (Ab : FakeEllipticCurve Λ N Bb)
-    (u : E₀b.A ⟶ Eb.A) (hu' : FakeEllipticCurve.IsPullbackVia f₀₀ Eb E₀b u) :
-    ∀ (d₁ d₂ : ℕ) (φ₁ φ₂ : Eb.A ⟶ Ab.A) (φ₁' φ₂' : Ab.A ⟶ Eb.A),
-        FakeEllipticCurve.IsIsogenyPair (r ^ d₁) Eb Ab φ₁ φ₁' → FakeEllipticCurve.IsIsogenyPair (r ^ d₂) Eb Ab φ₂ φ₂' →
-        (∃ i j : ℕ, u ≫ φ₁ ≫ Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = u ≫ φ₂ ≫ Ab.act ⟨(((r ^ j : ℕ) : ℤ) : ℚ), hΛℤ _⟩) →
-        ∃ i j : ℕ, φ₁ ≫ Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = φ₂ ≫ Ab.act ⟨(((r ^ j : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-  intro d₁ d₂ φ₁ φ₂ φ₁' φ₂' hp₁ hp₂ hagree0
-  obtain ⟨i, j, hagree⟩ := hagree0
-  exact ⟨i, j, RC12.unique hΛℤ Bb B₀b f₀₀ hf hnil Eb E₀b Ab u hu' d₁ d₂ φ₁ φ₂ φ₁' φ₂' hp₁ hp₂ i j hagree⟩
 
 theorem solution
     {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (r : ℕ)

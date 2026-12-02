@@ -79,8 +79,6 @@ theorem map_id (D : LevelPData A) : D.map (RingHom.id A) = D := rfl
 theorem map_map {C : Type w} [CommRing C] (f : A →+* B) (g : B →+* C) (D : LevelPData A) :
     (D.map f).map g = D.map (g.comp f) := rfl
 
-theorem map_swap (f : A →+* B) (D : LevelPData A) : D.swap.map f = (D.map f).swap := rfl
-
 def variableChange (C : VariableChange A) (D : LevelPData A) : LevelPData A where
   xP := ((C.u⁻¹ : Aˣ) : A) ^ 2 * (D.xP - C.r)
   yP := ((C.u⁻¹ : Aˣ) : A) ^ 3 * (D.yP - C.s * (D.xP - C.r) - C.t)
@@ -339,10 +337,6 @@ theorem swapInvariant_iff_swap_eq (F : KatzLevelPForm R p k) : F.SwapInvariant �
   ⟨fun h => ext fun _ _ _ W hW D hD => h W hW D hD,
     fun h A _ _ W hW D hD => by rw [← swap_toFun, h]⟩
 
-theorem DependsOnlyOnSndLine.dependsOnlyOnLines {F : KatzLevelPForm R p k}
-    (h : F.DependsOnlyOnSndLine) : F.DependsOnlyOnLines :=
-  fun _ _ _ W hW D D' hD hD' _ hQ => h W hW D D' hD hD' hQ
-
 theorem DependsOnlyOnSndLine.dependsOnlyOnLines_swap_sub {F : KatzLevelPForm R p k}
     (h : F.DependsOnlyOnSndLine) : (F.swap - F).DependsOnlyOnLines := by
   intro A _ _ W hW D D' hD hD' hP hQ
@@ -469,10 +463,6 @@ theorem dependsOnlyOnSndLine_pullbackLevelP (g : KatzModularForm R k) (p : ℕ) 
     (g.pullbackLevelP p).DependsOnlyOnSndLine :=
   fun _ _ _ _ _ _ _ _ _ _ => rfl
 
-theorem swapInvariant_pullbackLevelP (g : KatzModularForm R k) (p : ℕ) :
-    (g.pullbackLevelP p).SwapInvariant :=
-  fun _ _ _ _ _ _ _ => rfl
-
 @[simp] theorem swap_pullbackLevelP (g : KatzModularForm R k) (p : ℕ) :
     (g.pullbackLevelP p).swap = g.pullbackLevelP p := rfl
 
@@ -497,35 +487,6 @@ namespace ModularCurve.LevelP
 
 variable (p : ℕ)
 
-def borel : Subgroup (GL (Fin 2) (ZMod p)) where
-  carrier := {g | (g : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 1 = 0}
-  mul_mem' := by
-    intro g h hg hh
-    simp only [Set.mem_setOf_eq] at hg hh ⊢
-    rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg, hh, zero_mul, mul_zero, add_zero]
-  one_mem' := by simp
-  inv_mem' := by
-    intro g hg
-    simp only [Set.mem_setOf_eq] at hg ⊢
-    rw [Matrix.coe_units_inv, Matrix.inv_def, Matrix.smul_apply, Matrix.adjugate_fin_two]
-    simp [hg]
-
-def splitTorus : Subgroup (GL (Fin 2) (ZMod p)) where
-  carrier := {g | (g : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 1 = 0 ∧
-    (g : Matrix (Fin 2) (Fin 2) (ZMod p)) 1 0 = 0}
-  mul_mem' := by
-    intro g h hg hh
-    simp only [Set.mem_setOf_eq] at hg hh ⊢
-    simp only [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hg.1, hh.1, hg.2, hh.2]
-    simp
-  one_mem' := by simp
-  inv_mem' := by
-    intro g hg
-    simp only [Set.mem_setOf_eq] at hg ⊢
-    rw [Matrix.coe_units_inv, Matrix.inv_def, Matrix.smul_apply, Matrix.smul_apply,
-      Matrix.adjugate_fin_two]
-    simp [hg.1, hg.2]
-
 def unipotentU : GL (Fin 2) (ZMod p) :=
   ⟨!![1, 1; 0, 1], !![1, -1; 0, 1],
     by rw [Matrix.mul_fin_two, Matrix.one_fin_two]; norm_num,
@@ -540,15 +501,6 @@ def swapW : GL (Fin 2) (ZMod p) :=
     (unipotentU p : Matrix (Fin 2) (Fin 2) (ZMod p)) = !![1, 1; 0, 1] := rfl
 
 @[simp] theorem coe_swapW : (swapW p : Matrix (Fin 2) (Fin 2) (ZMod p)) = !![0, 1; 1, 0] := rfl
-
-theorem mem_borel_iff (g : GL (Fin 2) (ZMod p)) :
-    g ∈ borel p ↔ (g : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 1 = 0 := Iff.rfl
-
-theorem mem_splitTorus_iff (g : GL (Fin 2) (ZMod p)) :
-    g ∈ splitTorus p ↔ (g : Matrix (Fin 2) (Fin 2) (ZMod p)) 0 1 = 0 ∧
-      (g : Matrix (Fin 2) (Fin 2) (ZMod p)) 1 0 = 0 := Iff.rfl
-
-theorem splitTorus_le_borel : splitTorus p ≤ borel p := fun _ hg => hg.1
 
 end ModularCurve.LevelP
 

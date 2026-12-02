@@ -60,64 +60,12 @@ scoped instance instACG_FO (O W : V.Opens) (h : W ≤ O) : AddCommGroup (FO F O 
 scoped instance instMod_FO (O W : V.Opens) (h : W ≤ O) : Module Γ(V, O) (FO F O W h) :=
   Module.compHom (F.obj W) (V.presheaf.map (homOfLE h).op).hom
 
-theorem FO_smul_def (O W : V.Opens) (h : W ≤ O) (a : Γ(V, O)) (x : FO F O W h) :
-    a • x = (show FO F O W h from (V.presheaf.map (homOfLE h).op).hom a • (show F.obj W from x)) := rfl
-
-def FresO (O : V.Opens) {W W' : V.Opens} (hW : W ≤ O) (hW' : W' ≤ O) (h : W' ≤ W) :
-    FO F O W hW →ₗ[Γ(V, O)] FO F O W' hW' where
-  toFun x := (show FO F O W' hW' from F.res h (show F.obj W from x))
-  map_add' x y := map_add (F.res h) _ _
-  map_smul' a x := by
-    show F.res h ((V.presheaf.map (homOfLE hW).op).hom a • (show F.obj W from x)) =
-      (V.presheaf.map (homOfLE hW').op).hom a • F.res h _
-    rw [F.res_smul, ← CommRingCat.comp_apply, ← V.presheaf.map_comp]
-    rfl
-
-theorem FresO_apply (O : V.Opens) {W W' : V.Opens} (hW : W ≤ O) (hW' : W' ≤ O) (h : W' ≤ W) (x : FO F O W hW) :
-    FresO F O hW hW' h x = (show FO F O W' hW' from F.res h (show F.obj W from x)) := rfl
-
 def Fres₀ (O : V.Opens) {W : V.Opens} (hW : W ≤ O) : F.obj O →ₗ[Γ(V, O)] FO F O W hW where
   toFun x := (show FO F O W hW from F.res hW x)
   map_add' x y := map_add (F.res hW) _ _
   map_smul' a x := F.res_smul hW a x
 
-theorem Fres₀_apply (O : V.Opens) {W : V.Opens} (hW : W ≤ O) (x : F.obj O) :
-    Fres₀ F O hW x = (show FO F O W hW from F.res hW x) := rfl
-
 variable {F}
-
-theorem isLocalizedModule_FresO (hF : F.IsQuasicoherent) (O : V.Opens) (W : V.affineOpens) (hW : W.1 ≤ O)
-    (g : Γ(V, O)) :
-    IsLocalizedModule (Submonoid.powers g)
-      (FresO F O hW ((V.basicOpen_le _).trans hW)
-        (V.basicOpen_le ((V.presheaf.map (homOfLE hW).op).hom g))) := by
-  set gW := (V.presheaf.map (homOfLE hW).op).hom g with hgW
-  have hq := hF W gW
-  have hres : ∀ n : ℕ, (V.presheaf.map (homOfLE ((V.basicOpen_le gW).trans hW)).op).hom (g ^ n) =
-      (V.presheaf.map (homOfLE (V.basicOpen_le gW)).op).hom (gW ^ n) := fun n => by
-    rw [hgW, ← map_pow, ← CommRingCat.comp_apply, ← V.presheaf.map_comp]; rfl
-  have hunit : IsUnit ((V.presheaf.map (homOfLE (V.basicOpen_le gW)).op).hom gW) :=
-    V.toLocallyRingedSpace.toRingedSpace.isUnit_res_basicOpen gW
-  refine ⟨?_, ?_, ?_⟩
-  · rintro ⟨_, n, rfl⟩
-    have hu : IsUnit ((V.presheaf.map (homOfLE ((V.basicOpen_le gW).trans hW)).op).hom (g ^ n)) := by
-      rw [hres, map_pow]; exact hunit.pow n
-    have hb : Function.Bijective (fun y : F.obj (V.basicOpen gW) =>
-        (V.presheaf.map (homOfLE ((V.basicOpen_le gW).trans hW)).op).hom (g ^ n) • y) := hu.smul_bijective
-    exact (Module.End.isUnit_iff _).mpr hb
-  · intro y
-    obtain ⟨n, x, hx⟩ := hq.1 y
-    refine ⟨((show FO F O W.1 hW from x), ⟨g ^ n, n, rfl⟩), ?_⟩
-    show (V.presheaf.map (homOfLE ((V.basicOpen_le gW).trans hW)).op).hom (g ^ n) • (show F.obj _ from y) = F.res _ x
-    rw [hres]; exact hx.symm
-  · intro x₁ x₂ h
-    have h0 : F.res (V.basicOpen_le gW) ((show F.obj W.1 from x₁) - (show F.obj W.1 from x₂)) = 0 := by
-      rw [map_sub, sub_eq_zero]; exact h
-    obtain ⟨n, hn⟩ := hq.2 _ h0
-    refine ⟨⟨g ^ n, n, rfl⟩, ?_⟩
-    show (V.presheaf.map (homOfLE hW).op).hom (g ^ n) • (show F.obj W.1 from x₁) =
-      (V.presheaf.map (homOfLE hW).op).hom (g ^ n) • (show F.obj W.1 from x₂)
-    rw [map_pow, ← hgW, ← sub_eq_zero, ← smul_sub, hn]
 
 theorem isLocalizedModule_Fres₀ (hF : F.IsQuasicoherent) (U : V.affineOpens) (g : Γ(V, U.1)) :
     IsLocalizedModule (Submonoid.powers g) (Fres₀ F U.1 (V.basicOpen_le g)) := by
@@ -147,27 +95,6 @@ theorem F_eq_of_forall_res_basicOpen_eq (hF : F.IsQuasicoherent) (U : V.affineOp
   haveI := fun i => isLocalizedModule_Fres₀ hF U (g i)
   eq_of_forall_isLocalizedModule_eq g hg (fun i => Fres₀ F U.1 (V.basicOpen_le (g i))) x y h
 
-theorem F_exists_of_forall_res_eq (hF : F.IsQuasicoherent) (U : V.affineOpens)
-    {ι : Type u} [Fintype ι] (g : ι → Γ(V, U.1)) (hg : Ideal.span (Set.range g) = ⊤)
-    (x : ∀ i, F.obj (V.basicOpen (g i)))
-    (hx : ∀ i j, F.res (V.basicOpen_le ((V.presheaf.map (homOfLE (V.basicOpen_le (g i))).op).hom (g j))) (x i) =
-      F.res (by rw [Scheme.basicOpen_res]; exact inf_le_right) (x j)) :
-    ∃ m : F.obj U.1, ∀ i, F.res (V.basicOpen_le (g i)) m = x i := by
-  haveI := fun i => isLocalizedModule_Fres₀ hF U (g i)
-  let Ui : ι → V.affineOpens := fun i => ⟨V.basicOpen (g i), U.2.basicOpen (g i)⟩
-  haveI := fun i j => isLocalizedModule_FresO hF U.1 (Ui i) (V.basicOpen_le (g i)) (g j)
-  obtain ⟨m, hm⟩ := IsLocalizedModule.exists_forall_apply_eq_of_span_range_eq_top g hg
-    (fun i => Fres₀ F U.1 (V.basicOpen_le (g i)))
-    (fun i j => FresO F U.1 (V.basicOpen_le (g i)) ((V.basicOpen_le _).trans (V.basicOpen_le (g i)))
-      (V.basicOpen_le ((V.presheaf.map (homOfLE (V.basicOpen_le (g i))).op).hom (g j))))
-    (fun i j => FresO F U.1 (V.basicOpen_le (g j)) ((V.basicOpen_le _).trans (V.basicOpen_le (g i)))
-      (by rw [Scheme.basicOpen_res]; exact inf_le_right))
-    (fun i j => LinearMap.ext fun m => by
-      show F.res _ (F.res _ m) = F.res _ (F.res _ m)
-      rw [F.res_res, F.res_res])
-    (fun i => (show FO F U.1 _ _ from x i)) (fun i j => hx i j)
-  exact ⟨m, hm⟩
-
 end FSide
 
 section Hom
@@ -178,8 +105,6 @@ def appO (Φ : OModulePresheaf.AffHom F₁ F₂) (U : V.affineOpens) : F₁.obj 
   toFun x := Φ.app U x
   map_add' x y := map_add _ x y
   map_smul' a x := Φ.app_smul U a x
-
-theorem appO_apply (Φ : OModulePresheaf.AffHom F₁ F₂) (U : V.affineOpens) (x : F₁.obj U.1) : appO Φ U x = Φ.app U x := rfl
 
 abbrev bU (U : V.affineOpens) (g : Γ(V, U.1)) : V.affineOpens := ⟨V.basicOpen g, U.2.basicOpen g⟩
 

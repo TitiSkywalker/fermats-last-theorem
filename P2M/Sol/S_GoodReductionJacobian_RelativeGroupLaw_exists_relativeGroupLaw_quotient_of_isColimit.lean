@@ -160,8 +160,6 @@ noncomputable def shearIso : pullback (ι ≫ f) f ≅ pullback (ι ≫ f) f :=
 
 scoped instance : IsIso (shear L ι) := (shearIso L ι).isIso_hom
 
-theorem action_eq_shear_snd : L.action ι = shear L ι ≫ pullback.snd _ _ := (shear_snd L ι).symm
-
 end Shear
 
 end GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid
@@ -211,99 +209,12 @@ theorem comp_action_pt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (e :
   · exact Subtype.ext (by show pt ι e x.1 hx ≫ pullback.fst _ _ ≫ ι = e ≫ ι; rw [← Category.assoc, pt_fst])
   · exact Subtype.ext (by show pt ι e x.1 hx ≫ pullback.snd _ _ = x.1; rw [pt_snd])
 
-theorem cancel_aux {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (A₁ A₂ X : SchemeHomOver t f)
-    (h : L.mul t A₁ X = L.mul t A₂ X) : A₁ = A₂ := by
-  letI := L.pointGroup t
-  change A₁ * X = A₂ * X at h
-  exact mul_right_cancel h
-
-theorem jointly_mono {T : Scheme.{u}} (a b : T ⟶ pullback (ι ≫ f) f)
-    (hs : a ≫ pullback.snd (ι ≫ f) f = b ≫ pullback.snd (ι ≫ f) f) (ht : a ≫ L.action ι = b ≫ L.action ι) : a = b := by
-  have hbase : a ≫ RelativeGroupLaw.actionSource f ι = b ≫ RelativeGroupLaw.actionSource f ι := by
-    show a ≫ (pullback.snd _ _ ≫ f) = b ≫ (pullback.snd _ _ ≫ f)
-    rw [← Category.assoc, hs, Category.assoc]
-  rw [comp_action' L ι _ a rfl, comp_action' L ι _ b hbase.symm] at ht
-  have ht' := Subtype.ext ht
-  have hx : (⟨a ≫ pullback.snd _ _, by rw [Category.assoc]⟩ : SchemeHomOver (a ≫ RelativeGroupLaw.actionSource f ι) f) =
-      ⟨b ≫ pullback.snd _ _, by rw [Category.assoc]; exact hbase.symm⟩ := Subtype.ext hs
-  rw [hx] at ht'
-  have he := congrArg Subtype.val (cancel_aux L _ _ _ _ ht')
-  change a ≫ pullback.fst _ _ ≫ ι = b ≫ pullback.fst _ _ ≫ ι at he
-  rw [← Category.assoc, ← Category.assoc] at he
-  apply pullback.hom_ext
-  · exact (cancel_mono ι).mp he
-  · exact hs
-
-theorem rel_iff {T : Scheme.{u}} (x y : T ⟶ J) :
-    (∃ φ : T ⟶ pullback (ι ≫ f) f, φ ≫ pullback.snd (ι ≫ f) f = x ∧ φ ≫ L.action ι = y) ↔
-      ∃ (e : T ⟶ E) (he : e ≫ ι ≫ f = x ≫ f), (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 = y := by
-  constructor
-  · rintro ⟨φ, rfl, rfl⟩
-    refine ⟨φ ≫ pullback.fst _ _, by rw [Category.assoc, pullback.condition, Category.assoc], ?_⟩
-    rw [comp_action' L ι ((φ ≫ pullback.snd _ _) ≫ f) φ (Category.assoc _ _ _).symm]
-    congr 2 <;> exact Subtype.ext (by simp only [Category.assoc])
-  · rintro ⟨e, he, rfl⟩
-    exact ⟨pt ι e x he, pt_snd ι e x he, comp_action_pt L ι (x ≫ f) e ⟨x, rfl⟩ he he⟩
-
 variable
   (hE_one : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)), ∃ e : T ⟶ E, e ≫ ι = (L.one t).1)
   (hE_mul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
     (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → (∃ e₂ : T ⟶ E, e₂ ≫ ι = y.1) → ∃ e : T ⟶ E, e ≫ ι = (L.mul t x y).1)
   (hE_inv : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f),
     (∃ e₁ : T ⟶ E, e₁ ≫ ι = x.1) → ∃ e : T ⟶ E, e ≫ ι = (L.inv t x).1)
-
-include hE_one hE_mul hE_inv in
-theorem equivalence (T : Scheme.{u}) :
-    _root_.Equivalence fun x y : T ⟶ J => ∃ φ : T ⟶ pullback (ι ≫ f) f, φ ≫ pullback.snd (ι ≫ f) f = x ∧ φ ≫ L.action ι = y := by
-  simp only [rel_iff L ι]
-  refine ⟨fun x => ?_, fun {x y} h => ?_, fun {x y z} h₁ h₂ => ?_⟩
-  ·
-    obtain ⟨e, he⟩ := hE_one (x ≫ f)
-    letI := L.pointGroup (x ≫ f)
-    have he' : e ≫ ι ≫ f = x ≫ f := by rw [← Category.assoc, he]; exact (L.one (x ≫ f)).2
-    refine ⟨e, he', ?_⟩
-    have : (⟨e ≫ ι, he'⟩ : SchemeHomOver (x ≫ f) f) = L.one (x ≫ f) := Subtype.ext he
-    rw [this, L.one_mul]
-  ·
-    obtain ⟨e, he, rfl⟩ := h
-    letI := L.pointGroup (x ≫ f)
-    obtain ⟨e', he'⟩ := hE_inv (x ≫ f) ⟨e ≫ ι, he⟩ ⟨e, rfl⟩
-    have hbase : (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 ≫ f = x ≫ f := (L.mul _ _ _).2
-    have he'f : e' ≫ ι ≫ f = (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1 ≫ f := by
-      rw [hbase, ← Category.assoc, he']; exact (L.inv _ _).2
-    refine ⟨e', he'f, ?_⟩
-
-    have key : ∀ (t : T ⟶ Spec (CommRingCat.of R)) (ht : t = x ≫ f) (a : SchemeHomOver t f) (b : SchemeHomOver t f)
-        (ha : a.1 = (L.inv (x ≫ f) ⟨e ≫ ι, he⟩).1) (hb : b.1 = (L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩).1),
-        (L.mul t a b).1 = x := by
-      intro t ht a b ha hb
-      subst ht
-      have ha' : a = L.inv (x ≫ f) ⟨e ≫ ι, he⟩ := Subtype.ext ha
-      have hb' : b = L.mul (x ≫ f) ⟨e ≫ ι, he⟩ ⟨x, rfl⟩ := Subtype.ext hb
-      rw [ha', hb']
-      change (((⟨e ≫ ι, he⟩ : SchemeHomOver (x ≫ f) f)⁻¹ * ((⟨e ≫ ι, he⟩ : SchemeHomOver (x ≫ f) f) * ⟨x, rfl⟩)) : SchemeHomOver _ f).1 = x
-      rw [inv_mul_cancel_left]
-    exact key _ hbase _ _ he' rfl
-  ·
-    obtain ⟨e₁, he₁, rfl⟩ := h₁
-    obtain ⟨e₂, he₂, rfl⟩ := h₂
-    letI := L.pointGroup (x ≫ f)
-    have hbase : (L.mul (x ≫ f) ⟨e₁ ≫ ι, he₁⟩ ⟨x, rfl⟩).1 ≫ f = x ≫ f := (L.mul _ _ _).2
-    have he₂' : e₂ ≫ ι ≫ f = x ≫ f := by rw [he₂, hbase]
-    obtain ⟨e, he⟩ := hE_mul (x ≫ f) ⟨e₂ ≫ ι, he₂'⟩ ⟨e₁ ≫ ι, he₁⟩ ⟨e₂, rfl⟩ ⟨e₁, rfl⟩
-    have hef : e ≫ ι ≫ f = x ≫ f := by rw [← Category.assoc, he]; exact (L.mul _ _ _).2
-    refine ⟨e, hef, ?_⟩
-    have hept : (⟨e ≫ ι, hef⟩ : SchemeHomOver (x ≫ f) f) = L.mul (x ≫ f) ⟨e₂ ≫ ι, he₂'⟩ ⟨e₁ ≫ ι, he₁⟩ := Subtype.ext he
-    rw [hept]
-    have key : ∀ (t : T ⟶ Spec (CommRingCat.of R)) (ht : t = x ≫ f) (a b : SchemeHomOver t f)
-        (ha : a.1 = e₂ ≫ ι) (hb : b.1 = (L.mul (x ≫ f) ⟨e₁ ≫ ι, he₁⟩ ⟨x, rfl⟩).1),
-        (L.mul t a b).1 = (L.mul (x ≫ f) (L.mul (x ≫ f) ⟨e₂ ≫ ι, he₂'⟩ ⟨e₁ ≫ ι, he₁⟩) ⟨x, rfl⟩).1 := by
-      intro t ht a b ha hb
-      subst ht
-      have ha' : a = ⟨e₂ ≫ ι, he₂'⟩ := Subtype.ext ha
-      have hb' : b = L.mul (x ≫ f) ⟨e₁ ≫ ι, he₁⟩ ⟨x, rfl⟩ := Subtype.ext hb
-      rw [ha', hb', L.mul_assoc]
-    exact (key _ hbase _ _ rfl rfl).symm
 
 end Relation
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid"
@@ -312,15 +223,6 @@ section Orbit
 
 variable {R : Type u} [CommRing R] {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   {E : Scheme.{u}} (ι : E ⟶ J) [IsFinite (ι ≫ f)]
-
-theorem orbit_subset (hAF : ∀ S : Finset J, ∃ U : J.Opens, IsAffineOpen U ∧ ∀ x ∈ S, x ∈ U) (x : J) :
-    ∃ U : J.Opens, IsAffineOpen U ∧ ∀ r : ↑(pullback (ι ≫ f) f), (pullback.snd (ι ≫ f) f) r = x → (L.action ι) r ∈ U := by
-  classical
-  have hfin : ((pullback.snd (ι ≫ f) f) ⁻¹' {x}).Finite := IsFinite.finite_preimage_singleton _ x
-  obtain ⟨U, hU, hmem⟩ := hAF (hfin.image (L.action ι)).toFinset
-  refine ⟨U, hU, fun r hr => hmem _ ?_⟩
-  rw [Set.Finite.mem_toFinset]
-  exact ⟨r, hr, rfl⟩
 
 end Orbit
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_relativeGroupLaw_quotient_of_isColimit.GoodReductionJacobian.RelativeGroupLaw.ActionGroupoid"
@@ -788,10 +690,6 @@ theorem lift_p_mP {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : Sc
   rw [← lift_pp L ι p w hcoeq x.1 y.1 (x.2.trans y.2.symm), Category.assoc, pp_mP, ← Category.assoc,
     comp_mJ L t _ (by rw [pullback.lift_fst_assoc]; exact x.2)]
   congr 3 <;> exact Subtype.ext (by simp only [pullback.lift_fst, pullback.lift_snd])
-
-theorem p_iP_pt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
-    x.1 ≫ p ≫ iP L ι p w hcoeq hcomm hE_inv = (L.inv t x).1 ≫ p := by
-  rw [p_iP, ← Category.assoc, comp_iJ]
 
 theorem mP_swap : pullback.lift (pullback.snd _ _) (pullback.fst _ _) pullback.condition.symm ≫ mP L ι p w hR hcoeq hcomm =
     mP L ι p w hR hcoeq hcomm := by

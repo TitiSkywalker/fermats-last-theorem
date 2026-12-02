@@ -25,9 +25,6 @@ theorem valuation_smul_sub_lt_one_of_mem_inertiaSubgroup {σ : A.decompositionSu
   have h2 := (ValuationSubring.valuation_lt_one_iff A (σ • a - a)).mp h1
   simpa using h2
 
-theorem coe_smul_eq (σ : A.decompositionSubgroup F) (a : A) :
-    ((σ • a : A) : K) = (σ : K ≃ₐ[F] K) (a : K) := rfl
-
 theorem exists_valuation_sub_coe_lt_one (x : A.valuation.Completion) (hx : Valued.v x ≤ 1) :
     ∃ a : A, Valued.v (x - ((a : K) : A.valuation.Completion)) < 1 := by
   have hnhds : {z : A.valuation.Completion | Valued.v (z - x) < 1} ∈ nhds x := by

@@ -62,244 +62,11 @@ variable (p : HeightOneSpectrum (𝓞 ℚ))
 local notation "Qp" => p.adicCompletion ℚ
 local notation "G2" => GL (Fin 2) (p.adicCompletion ℚ)
 
-def L32 (x : Qp) : LocalGL3 p where
-  val := !![1, 0, 0; 0, 1, 0; 0, x, 1]
-  inv := !![1, 0, 0; 0, 1, 0; 0, -x, 1]
-  val_inv := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
-  inv_val := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
-
 private def _root_.E3ReduceSupply.X (g : G2) : LocalGL3 p := longWeyl3 * transposeInv3 (iotaGL g) * longWeyl3
 
 p2m_export "E3ReduceSupply" "X"
-theorem X_def (g : G2) : X p g = longWeyl3 * transposeInv3 (iotaGL g) * longWeyl3 := rfl
-
-theorem unipotent_coe' (x : Qp) : ((unipotent x : G2) : Matrix (Fin 2) (Fin 2) Qp) = !![1, x; 0, 1] := rfl
-
-theorem diagUnitGL2_coe' (x : Qpˣ) : ((diagUnitGL2 x : G2) : Matrix (Fin 2) (Fin 2) Qp) = !![(x : Qp), 0; 0, 1] := rfl
-
-theorem L32_coe (x : Qp) : ((L32 p x : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp) = !![1, 0, 0; 0, 1, 0; 0, x, 1] := rfl
-
 theorem diagonal3_coe (a : Fin 3 → Qpˣ) :
     ((diagonal3 p a : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp) = Matrix.diagonal fun i => (a i : Qp) := rfl
-
-theorem diagonal3_coe' (a b c : (Qp)ˣ) :
-    ((diagonal3 p ![a, b, c] : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp) = !![(a : Qp), 0, 0; 0, (b : Qp), 0; 0, 0, (c : Qp)] := by
-  rw [diagonal3_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
-
-theorem scalar2_coe (u : Qpˣ) :
-    ((Matrix.GeneralLinearGroup.scalar (Fin 2) u : G2) : Matrix (Fin 2) (Fin 2) Qp) = !![(u : Qp), 0; 0, (u : Qp)] := by
-  show Matrix.scalar (Fin 2) (u : Qp) = _
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar]
-
-theorem w0_mul_w0 (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0]) : w₀p * w₀p = 1 := by
-  apply Units.ext
-  rw [Units.val_mul, hw₀p, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem w0_inv (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0]) : w₀p⁻¹ = w₀p :=
-  inv_eq_of_mul_eq_one_right (w0_mul_w0 p w₀p hw₀p)
-
-theorem longWeyl3_mul_longWeyl3 : (longWeyl3 : LocalGL3 p) * longWeyl3 = 1 := by
-  apply Units.ext
-  rw [Units.val_mul, longWeyl3_coe, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
-
-theorem coe_lower (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0]) (x : Qp) :
-    ((w₀p * unipotent x * w₀p : G2) : Matrix (Fin 2) (Fin 2) Qp) = !![1, 0; x, 1] := by
-  rw [Units.val_mul, Units.val_mul, hw₀p, unipotent_coe']
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem coe_cell (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0]) (d a : Qpˣ) (x : Qp) :
-    ((diagUnits2 d a * (w₀p * unipotent (-x) * w₀p) : G2) : Matrix (Fin 2) (Fin 2) Qp) =
-      !![(d : Qp), 0; -((a : Qp) * x), (a : Qp)] := by
-  rw [Units.val_mul, coe_lower p w₀p hw₀p, coe_diagUnits2]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem transposeInv3_mul (g h : LocalGL3 p) : transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
-  apply Units.ext
-  show (((g * h)⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp)ᵀ =
-    (((g⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp))ᵀ * (((h⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp))ᵀ
-  rw [mul_inv_rev, Units.val_mul, Matrix.transpose_mul]
-
-theorem transposeInv3_eq_of_mul_transpose_eq_one (u v : LocalGL3 p)
-    (h : (u : Matrix (Fin 3) (Fin 3) Qp) * (v : Matrix (Fin 3) (Fin 3) Qp)ᵀ = 1) : transposeInv3 u = v := by
-  apply Units.ext
-  show (((u⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp))ᵀ = (v : Matrix (Fin 3) (Fin 3) Qp)
-  rw [Matrix.coe_units_inv, Matrix.inv_eq_right_inv h, Matrix.transpose_transpose]
-
-theorem transposeInvN_eq_of_mul_transpose_eq_one (u v : G2)
-    (h : (u : Matrix (Fin 2) (Fin 2) Qp) * (v : Matrix (Fin 2) (Fin 2) Qp)ᵀ = 1) : transposeInvN (Fin 2) u = v := by
-  apply Units.ext
-  rw [coe_transposeInvN, Matrix.coe_units_inv, Matrix.inv_eq_right_inv h, Matrix.transpose_transpose]
-
-theorem exists_eq_unipotent_of_mem_range (n : G2) (hn : n ∈ (unipotentGL2Hom (R := Qp)).range) :
-    ∃ y : Qp, n = unipotent y := by
-  obtain ⟨m, rfl⟩ := hn
-  exact ⟨Multiplicative.toAdd m, Units.ext rfl⟩
-
-theorem unipotent_mem_range (y : Qp) : (unipotent y : G2) ∈ (unipotentGL2Hom (R := Qp)).range :=
-  ⟨Multiplicative.ofAdd y, Units.ext rfl⟩
-
-theorem entry11_unipotent_mul (y : Qp) (g : G2) :
-    ((unipotent y * g : G2) : Matrix (Fin 2) (Fin 2) Qp) 1 1 = (g : Matrix (Fin 2) (Fin 2) Qp) 1 1 := by
-  rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotent_coe']
-  simp
-
-theorem entry10_unipotent_mul (y : Qp) (g : G2) :
-    ((unipotent y * g : G2) : Matrix (Fin 2) (Fin 2) Qp) 1 0 = (g : Matrix (Fin 2) (Fin 2) Qp) 1 0 := by
-  rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotent_coe']
-  simp
-
-theorem det_unipotent' (y : Qp) : Matrix.GeneralLinearGroup.det (unipotent y : G2) = 1 := by
-  apply Units.ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, unipotent_coe', Matrix.det_fin_two_of]
-  simp
-
-theorem det_unipotent_mul (y : Qp) (g : G2) :
-    Matrix.GeneralLinearGroup.det (unipotent y * g) = Matrix.GeneralLinearGroup.det g := by
-  rw [map_mul, det_unipotent', one_mul]
-
-theorem cell_entry11 (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0])
-    (d a : Qpˣ) (x : Qp) :
-    ((diagUnits2 d a * (w₀p * unipotent (-x) * w₀p) : G2) : Matrix (Fin 2) (Fin 2) Qp) 1 1 = (a : Qp) := by
-  rw [coe_cell p w₀p hw₀p]; simp
-
-theorem cell_entry10 (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0])
-    (d a : Qpˣ) (x : Qp) :
-    ((diagUnits2 d a * (w₀p * unipotent (-x) * w₀p) : G2) : Matrix (Fin 2) (Fin 2) Qp) 1 0 = -((a : Qp) * x) := by
-  rw [coe_cell p w₀p hw₀p]; simp
-
-theorem cell_det (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0])
-    (d a : Qpˣ) (x : Qp) :
-    Matrix.GeneralLinearGroup.det (diagUnits2 d a * (w₀p * unipotent (-x) * w₀p)) = d * a := by
-  apply Units.ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_cell p w₀p hw₀p, Matrix.det_fin_two_of, Units.val_mul]
-  ring
-
-theorem cell_dualArg (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0])
-    (d a : Qpˣ) (x : Qp) :
-    w₀p * transposeInvN (Fin 2) (diagUnits2 d a * (w₀p * unipotent (-x) * w₀p)) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) a⁻¹ * (w₀p * diagUnitGL2 (a * d⁻¹) * unipotent x) := by
-  have key : transposeInvN (Fin 2) (diagUnits2 d a * (w₀p * unipotent (-x) * w₀p)) =
-      w₀p * (Matrix.GeneralLinearGroup.scalar (Fin 2) a⁻¹ * (w₀p * diagUnitGL2 (a * d⁻¹) * unipotent x)) := by
-    apply transposeInvN_eq_of_mul_transpose_eq_one
-    rw [coe_cell p w₀p hw₀p, Units.val_mul, Units.val_mul, Units.val_mul, Units.val_mul, hw₀p, scalar2_coe,
-      diagUnitGL2_coe', unipotent_coe', Units.val_inv_eq_inv_val, Units.val_mul, Units.val_inv_eq_inv_val]
-    have ha : (a : Qp) ≠ 0 := a.ne_zero
-    have hd : (d : Qp) ≠ 0 := d.ne_zero
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply] <;> ring
-  rw [key, ← mul_assoc, w0_mul_w0 p w₀p hw₀p, one_mul]
-
-theorem dualArg_unipotent_mul (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0])
-    (y : Qp) (g : G2) :
-    w₀p * transposeInvN (Fin 2) (unipotent y * g) = unipotent (-y) * (w₀p * transposeInvN (Fin 2) g) := by
-  have key : transposeInvN (Fin 2) (unipotent y : G2) = w₀p * unipotent (-y) * w₀p := by
-    apply transposeInvN_eq_of_mul_transpose_eq_one
-    rw [coe_lower p w₀p hw₀p, unipotent_coe']
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
-  rw [transposeInvN_mul, key, ← mul_assoc, ← mul_assoc, ← mul_assoc, w0_mul_w0 p w₀p hw₀p, one_mul, mul_assoc]
-
-theorem iotaGL_unipotent (y : Qp) : iotaGL (unipotent y : G2) = upperUnipotent3 y 0 0 := by
-  have : (unipotent y : G2) = unipotentGL2 y := Units.ext rfl
-  rw [this, iotaGL_unipotentGL2]
-
-theorem X_unipotent_mul (y : Qp) (g : G2) :
-    X p (unipotent y * g) = upperUnipotent3 0 (-y) 0 * X p g := by
-  have key : transposeInv3 (iotaGL (unipotent y : G2)) = longWeyl3 * upperUnipotent3 0 (-y) 0 * longWeyl3 := by
-    apply transposeInv3_eq_of_mul_transpose_eq_one
-    rw [iotaGL_unipotent, Units.val_mul, Units.val_mul, longWeyl3_coe, upperUnipotent3_coe, upperUnipotent3_coe]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply]
-  rw [X_def, X_def, map_mul, transposeInv3_mul, key]
-  have hw := longWeyl3_mul_longWeyl3 p
-  calc longWeyl3 * (longWeyl3 * upperUnipotent3 0 (-y) 0 * longWeyl3 * transposeInv3 (iotaGL g)) * longWeyl3
-      = (longWeyl3 * longWeyl3) * upperUnipotent3 0 (-y) 0 * (longWeyl3 * transposeInv3 (iotaGL g) * longWeyl3) := by
-        group
-    _ = upperUnipotent3 0 (-y) 0 * (longWeyl3 * transposeInv3 (iotaGL g) * longWeyl3) := by rw [hw, one_mul]
-
-theorem X_cell (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) Qp) = !![0, 1; 1, 0])
-    (d a : Qpˣ) (x : Qp) :
-    X p (diagUnits2 d a * (w₀p * unipotent (-x) * w₀p)) = diagonal3 p ![1, a⁻¹, d⁻¹] * L32 p x := by
-  have key : transposeInv3 (iotaGL (diagUnits2 d a * (w₀p * unipotent (-x) * w₀p) : G2)) =
-      longWeyl3 * (diagonal3 p ![1, a⁻¹, d⁻¹] * L32 p x) * longWeyl3 := by
-    apply transposeInv3_eq_of_mul_transpose_eq_one
-    rw [coe_iotaGL, coe_cell p w₀p hw₀p, Units.val_mul, Units.val_mul, Units.val_mul, longWeyl3_coe, diagonal3_coe',
-      L32_coe, Units.val_inv_eq_inv_val, Units.val_inv_eq_inv_val, Units.val_one]
-    have ha : (a : Qp) ≠ 0 := a.ne_zero
-    have hd : (d : Qp) ≠ 0 := d.ne_zero
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_three, Matrix.transpose_apply, embedMat2] <;> ring
-  rw [X_def, key]
-  have hw := longWeyl3_mul_longWeyl3 p
-  calc longWeyl3 * (longWeyl3 * (diagonal3 p ![1, a⁻¹, d⁻¹] * L32 p x) * longWeyl3) * longWeyl3
-      = (longWeyl3 * longWeyl3) * (diagonal3 p ![1, a⁻¹, d⁻¹] * L32 p x) * (longWeyl3 * longWeyl3) := by group
-    _ = diagonal3 p ![1, a⁻¹, d⁻¹] * L32 p x := by rw [hw, one_mul, mul_one]
-
-theorem modulus_eq_one_of_valued_eq_one (t : Qp) (ht : Valued.v t = 1) : modulus t = 1 := by
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ p t]
-  ext
-  rw [coe_nnnorm, NumberField.FinitePlace.norm_def, ht, map_one]
-
-theorem continuous_of_rightInvariant {G : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G]
-    (F : G → ℂ) (hF : ∃ U : Subgroup G, IsOpen (U : Set G) ∧ ∀ k ∈ U, ∀ g : G, F (g * k) = F g) :
-    Continuous F := by
-  obtain ⟨U, hU, hinv⟩ := hF
-  refine continuous_def.2 fun s _ => ?_
-  rw [isOpen_iff_forall_mem_open]
-  intro g hg
-  refine ⟨(fun k => g * k) '' (U : Set G), ?_, ?_, ⟨1, U.one_mem, mul_one g⟩⟩
-  · rintro _ ⟨k, hk, rfl⟩
-    show F (g * k) ∈ s
-    rw [hinv k hk g]; exact hg
-  · exact (Homeomorph.mulLeft g).isOpenMap _ hU
-
-theorem continuous_entry (i j : Fin 2) : Continuous (fun g : G2 => (g : Matrix (Fin 2) (Fin 2) Qp) i j) :=
-  Units.continuous_val.matrix_elem i j
-
-theorem continuous_inv_entry (i j : Fin 2) : Continuous (fun g : G2 => ((g⁻¹ : G2) : Matrix (Fin 2) (Fin 2) Qp) i j) :=
-  Units.continuous_coe_inv.matrix_elem i j
-
-theorem continuous_inv_entry' (i j : Fin 2) :
-    Continuous (fun g : G2 => ((g : Matrix (Fin 2) (Fin 2) Qp)⁻¹) i j) := by
-  have h := continuous_inv_entry p i j
-  simp only [Matrix.coe_units_inv] at h
-  exact h
-
-theorem continuous_iotaGL : Continuous (iotaGL : G2 → LocalGL3 p) := by
-  rw [Units.continuous_iff]
-  constructor
-  · show Continuous fun g : G2 => ((iotaGL g : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp)
-    simp only [coe_iotaGL, embedMat2]
-    refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp <;>
-      first | exact continuous_const | exact continuous_entry p _ _
-  · show Continuous fun g : G2 => (((iotaGL g)⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp)
-    simp only [← map_inv, coe_iotaGL, embedMat2]
-    refine continuous_pi fun i => continuous_pi fun j => ?_
-    fin_cases i <;> fin_cases j <;> simp <;>
-      first | exact continuous_const | exact continuous_inv_entry p _ _ | exact continuous_inv_entry' p _ _
-
-theorem continuous_transposeInv3 : Continuous (transposeInv3 : LocalGL3 p → LocalGL3 p) := by
-  rw [Units.continuous_iff]
-  constructor
-  · show Continuous fun g : LocalGL3 p => ((transposeInv3 g : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp)
-    exact (@Units.continuous_coe_inv (Matrix (Fin 3) (Fin 3) Qp) _ _).matrix_transpose
-  · show Continuous fun g : LocalGL3 p => (((transposeInv3 g)⁻¹ : LocalGL3 p) : Matrix (Fin 3) (Fin 3) Qp)
-    exact (@Units.continuous_val (Matrix (Fin 3) (Fin 3) Qp) _ _).matrix_transpose
 
 theorem continuous_transposeInvN : Continuous (transposeInvN (Fin 2) : G2 → G2) := by
   rw [Units.continuous_iff]
@@ -310,12 +77,6 @@ theorem continuous_transposeInvN : Continuous (transposeInvN (Fin 2) : G2 → G2
   · show Continuous fun g : G2 => (((transposeInvN (Fin 2) g)⁻¹ : G2) : Matrix (Fin 2) (Fin 2) Qp)
     simp only [coe_inv_transposeInvN]
     exact (@Units.continuous_val (Matrix (Fin 2) (Fin 2) Qp) _ _).matrix_transpose
-
-theorem continuous_X : Continuous (X p) :=
-  (continuous_const.mul ((continuous_transposeInv3 p).comp (continuous_iotaGL p))).mul continuous_const
-
-theorem continuous_dualArg (w₀p : G2) : Continuous (fun g : G2 => w₀p * transposeInvN (Fin 2) g) :=
-  continuous_const.mul (continuous_transposeInvN p)
 
 theorem continuous_modulus_det :
     Continuous (fun g : G2 => ((modulus ((Matrix.GeneralLinearGroup.det g : (Qp)ˣ) : Qp) : ℝ))) := by
@@ -330,24 +91,6 @@ theorem continuous_modulus_det :
 theorem modulus_det_pos (g : G2) : 0 < ((modulus ((Matrix.GeneralLinearGroup.det g : (Qp)ˣ) : Qp) : ℝ)) := by
   rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ p, coe_nnnorm, norm_pos_iff]
   exact (Matrix.GeneralLinearGroup.det g).ne_zero
-
-theorem isCompact_localLevelOne :
-    IsCompact (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ : Set G2) := by
-  have h : (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ : Set G2) = AutomorphicForm.localIntegralSet ℚ p := by
-    ext k
-    rw [SetLike.mem_coe, AdelicDock.mem_localLevelOne_iff, AutomorphicForm.mem_localIntegralSet]
-    constructor
-    · intro hk; exact ⟨hk.1.integral, hk.2.integral⟩
-    · intro hk
-      have aux : ∀ m : Matrix (Fin 2) (Fin 2) Qp, (∀ i j, m i j ∈ p.adicCompletionIntegers ℚ) →
-          AdelicDock.IsLocalLevelOne (𝓞 ℚ) ℚ p ⊤ m := fun m hm =>
-        ⟨hm, by rw [AdelicLevel.idealBound_top]; exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (hm 1 0),
-          by
-            rw [AdelicLevel.idealBound_top, sub_eq_add_neg]
-            exact (Valuation.map_add _ _ _).trans (max_le
-              ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (hm 1 1)) (by simp))⟩
-      exact ⟨aux _ hk.1, aux _ hk.2⟩
-  rw [h]; exact AutomorphicForm.isCompact_localIntegralSet ℚ p
 
 end E3ReduceSupply
 
@@ -372,16 +115,6 @@ theorem level_zero :
     (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
 
-theorem level_zero_inv :
-    (∀ x : Qp, Valued.v x ≤ WithZero.exp (0 : ℤ) → (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x = 1) ∧
-      ∃ x : Qp, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x ≠ 1 := by
-  obtain ⟨h0, h1⟩ := level_zero p
-  refine ⟨fun x hx => ?_, ?_⟩
-  · rw [AddChar.inv_apply]; exact h0 (-x) (by rwa [Valuation.map_neg])
-  · obtain ⟨x, hx, hne⟩ := h1
-    refine ⟨-x, by rwa [Valuation.map_neg], ?_⟩
-    rwa [AddChar.inv_apply, neg_neg]
-
 theorem selfDualHaarAt_eq :
     selfDualHaarAt ℚ p = @Measure.addHaarMeasure (p.adicCompletion ℚ) _ _ _ (localBorel ℚ p)
       (borelSpace_localBorel ℚ p) (integersPositiveCompacts ℚ p) := by
@@ -398,21 +131,6 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
   rw [selfDualHaarAt_eq p]
   infer_instance
-
-theorem isSchwartzBruhat_tateFourier_psiLocal_inv (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    IsSchwartzBruhat (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  obtain ⟨h0, h1⟩ := level_zero_inv p
-  exact LanglandsTunnell.TateLocal.isSchwartzBruhat_tateFourier ℚ p (selfDualHaarAt ℚ p)
-    ((NumberField.StandardAddChar.psiLocal ℚ p)⁻¹) 0 h0 h1 φ hφ
-
-theorem continuous_tateFourier_of_isSchwartzBruhat (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    Continuous (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) :=
-  (isSchwartzBruhat_tateFourier_psiLocal_inv p φ hφ).1.continuous
 
 end E3ReduceSupplyF
 
@@ -433,8 +151,6 @@ theorem one_lt_qR : 1 < qR v := by
 
 theorem qR_pos : 0 < qR v := zero_lt_one.trans (one_lt_qR v)
 
-theorem qR_ne_zero : qR v ≠ 0 := (qR_pos v).ne'
-
 theorem norm_le_one_iff (x : F) : ‖x‖ ≤ 1 ↔ Valued.v x ≤ 1 := by
   rw [NumberField.FinitePlace.norm_def, ← NNReal.coe_one, NNReal.coe_le_coe]
   exact WithZeroMulInt.toNNReal_le_one_iff (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal v)
@@ -444,28 +160,10 @@ theorem norm_eq_one_iff (x : F) : ‖x‖ = 1 ↔ Valued.v x = 1 := by
   exact WithZeroMulInt.toNNReal_eq_one_iff _ (NumberField.HeightOneSpectrum.absNorm_ne_zero v)
     (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal v).ne'
 
-theorem norm_eq_zpow_of_v_eq_exp (x : F) (m : ℤ) (hx : Valued.v x = WithZero.exp m) : ‖x‖ = qR v ^ m := by
-  rw [NumberField.FinitePlace.norm_def, hx, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero,
-    NNReal.coe_zpow, qR]
-  congr 1
-
 theorem coe_modulus_eq_norm (x : F) : ((LanglandsTunnell.TateLocal.modulus x : ℝ≥0) : ℝ) = ‖x‖ := by
   rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v x, coe_nnnorm]
 
 variable {v}
-
-theorem uniformizer_ne_zero {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) : ϖ ≠ 0 := by
-  intro h
-  rw [h, map_zero] at hϖ
-  exact WithZero.exp_ne_zero hϖ.symm
-
-theorem v_uniformizer_zpow {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) (k : ℤ) :
-    Valued.v (ϖ ^ k) = WithZero.exp (-k) := by
-  rw [map_zpow₀, hϖ, ← WithZero.exp_zsmul, smul_neg, zsmul_one, Int.cast_id]
-
-theorem norm_uniformizer_zpow {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) (k : ℤ) :
-    ‖ϖ ^ k‖ = qR v ^ (-k) :=
-  norm_eq_zpow_of_v_eq_exp v _ _ (v_uniformizer_zpow hϖ k)
 
 end LocalField
 
@@ -537,30 +235,6 @@ theorem v_det_eq_one {k : G} (hk : k ∈ kzero v) : Valued.v (k : Mat).det = 1 :
 theorem norm_det_eq_one {k : G} (hk : k ∈ kzero v) : ‖(k : Mat).det‖ = 1 :=
   (norm_eq_one_iff v _).mpr (v_det_eq_one hk)
 
-theorem max_norm_bottom_row_eq_one {k : G} (hk : k ∈ kzero v) :
-    max ‖(k : Mat) 1 0‖ ‖(k : Mat) 1 1‖ = 1 := by
-  have hle := v_entry_le_one hk
-
-  have hdet : (1 : WithZero (Multiplicative ℤ)) ≤ max (Valued.v ((k : Mat) 1 0)) (Valued.v ((k : Mat) 1 1)) := by
-    rw [← v_det_eq_one hk, Matrix.det_fin_two]
-    calc Valued.v ((k : Mat) 0 0 * (k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0)
-        ≤ max (Valued.v ((k : Mat) 0 0 * (k : Mat) 1 1)) (Valued.v ((k : Mat) 0 1 * (k : Mat) 1 0)) :=
-          Valuation.map_sub _ _ _
-      _ ≤ max (Valued.v ((k : Mat) 1 1)) (Valued.v ((k : Mat) 1 0)) := by
-          refine max_le_max ?_ ?_
-          · rw [map_mul]; exact mul_le_of_le_one_left' (hle 0 0)
-          · rw [map_mul]; exact mul_le_of_le_one_left' (hle 0 1)
-      _ = max (Valued.v ((k : Mat) 1 0)) (Valued.v ((k : Mat) 1 1)) := max_comm _ _
-  have hn0 : ‖(k : Mat) 1 0‖ ≤ 1 := norm_entry_le_one hk 1 0
-  have hn1 : ‖(k : Mat) 1 1‖ ≤ 1 := norm_entry_le_one hk 1 1
-  rcases le_max_iff.mp hdet with h | h
-  · have h' : Valued.v ((k : Mat) 1 0) = 1 := le_antisymm (hle 1 0) h
-    rw [(norm_eq_one_iff v _).mpr h']
-    exact max_eq_left hn1
-  · have h' : Valued.v ((k : Mat) 1 1) = 1 := le_antisymm (hle 1 1) h
-    rw [(norm_eq_one_iff v _).mpr h']
-    exact max_eq_right hn0
-
 end Kzero
 
 section Torus
@@ -586,32 +260,6 @@ def diagU (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) : G where
 @[scoped simp] theorem coe_diagU (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
     ((diagU v a b : G) : Mat) = !![(a : F), 0; 0, (b : F)] := rfl
 
-theorem diagU_inv (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
-    (diagU v a b)⁻¹ = diagU v a⁻¹ b⁻¹ := by
-  refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
-  change ((diagU v a b : G) : Mat) * ((diagU v a⁻¹ b⁻¹ : G) : Mat) = 1
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem diagU_mul (a b a' b' : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
-    diagU v a b * diagU v a' b' = diagU v (a * a') (b * b') := by
-  refine Units.ext ?_
-  change ((diagU v a b : G) : Mat) * ((diagU v a' b' : G) : Mat) = ((diagU v (a * a') (b * b') : G) : Mat)
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-def diagUHom : (HeightOneSpectrum.adicCompletion ℚ v)ˣ × (HeightOneSpectrum.adicCompletion ℚ v)ˣ →* G where
-  toFun p := diagU v p.1 p.2
-  map_one' := by
-    refine Units.ext ?_
-    change ((diagU v 1 1 : G) : Mat) = 1
-    rw [coe_diagU]
-    ext i j; fin_cases i <;> fin_cases j <;> simp
-  map_mul' p p' := (diagU_mul v p.1 p.2 p'.1 p'.2).symm
-
-theorem diagU_zpow (a b : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) (n : ℤ) :
-    (diagU v a b) ^ n = diagU v (a ^ n) (b ^ n) := by
-  change (diagUHom v (a, b)) ^ n = diagUHom v ((a, b) ^ n)
-  rw [map_zpow]
-
 variable {v}
 variable {ϖ : HeightOneSpectrum.adicCompletionIntegers ℚ v}
 
@@ -619,42 +267,6 @@ def piUnit (hπ : algebraMap (O) (F) ϖ ≠ 0) : (HeightOneSpectrum.adicCompleti
   Units.mk0 (algebraMap (O) (F) ϖ) hπ
 
 @[scoped simp] theorem coe_piUnit (hπ : algebraMap (O) (F) ϖ ≠ 0) : ((piUnit hπ : _ˣ) : F) = algebraMap (O) (F) ϖ := rfl
-
-theorem coe_piUnit_zpow (hπ : algebraMap (O) (F) ϖ ≠ 0) (k : ℤ) :
-    (((piUnit hπ) ^ k : _ˣ) : F) = (algebraMap (O) (F) ϖ) ^ k := by
-  rw [Units.val_zpow_eq_zpow_val, coe_piUnit]
-
-theorem scalarPi_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ = diagU v (piUnit hπ) (piUnit hπ) := by
-  refine Units.ext ?_
-  rw [coe_diagU]
-  simp [scalarPi, piUnit]
-
-theorem diagZ_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (d : ℤ) :
-    diagZ (algebraMap (O) (F) ϖ) hπ d = diagU v (piUnit hπ ^ d) 1 := by
-  refine Units.ext ?_
-  rw [coe_diagU]
-  simp [diagZ, piUnit, Units.val_zpow_eq_zpow_val]
-
-theorem shellRep_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
-      diagU v (piUnit hπ ^ (dn.2 + dn.1)) (piUnit hπ ^ dn.2) := by
-  rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, zpow_add, mul_one]
-
-theorem shellRep_eq_diagZ_mul (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
-      diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 := by
-  rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, diagU_mul, mul_one, one_mul, mul_comm]
-
-theorem scalarPi_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ) := by
-  refine Units.ext ?_
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarPi, piUnit, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
-
-theorem scalarPi_zpow_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) (n : ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ n = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ ^ n) := by
-  rw [scalarPi_eq_scalar hπ, map_zpow]
 
 end Torus
 
@@ -691,30 +303,6 @@ theorem exists_radius_of_isLocallyConstant_of_hasCompactSupport {X : Type*} [Met
   · exact (key y hy x (by rw [dist_comm]; exact hxy)).symm
   rw [image_eq_zero_of_notMem_tsupport hx, image_eq_zero_of_notMem_tsupport hy]
 
-theorem isLocallyConstant_psiLocal : IsLocallyConstant (fun t : F => (psiLocal ℚ p t : ℂ)) := by
-  rw [IsLocallyConstant.iff_eventually_eq]
-  intro x
-  have hopen : IsOpen ((fun y : F => y - x) ⁻¹' (p.adicCompletionIntegers ℚ : Set F)) :=
-    (Valued.isOpen_valuationSubring _).preimage (continuous_id.sub continuous_const)
-  have hmem : x ∈ (fun y : F => y - x) ⁻¹' (p.adicCompletionIntegers ℚ : Set F) := by
-    simp only [Set.mem_preimage, sub_self, SetLike.mem_coe]; exact zero_mem _
-  filter_upwards [hopen.mem_nhds hmem] with y hy
-  have h1 : psiLocal ℚ p (y - x) = 1 := by
-    apply (E3ReduceSupplyF.level_zero p).1
-    rw [WithZero.exp_zero]
-    exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 hy
-  have : y = (y - x) + x := by ring
-  rw [this, AddChar.map_add_eq_mul, h1, one_mul]
-
-theorem continuous_psiLocal : Continuous (fun t : F => (psiLocal ℚ p t : ℂ)) :=
-  (isLocallyConstant_psiLocal p).continuous
-
-theorem norm_le_zpow_iff {ϖ : O} (hϖ : Valued.v (algebraMap (O) (F) ϖ) = WithZero.exp (-1 : ℤ)) (x : F) (m : ℤ) :
-    ‖x‖ ≤ RCgB.qR p ^ m ↔ Valued.v x ≤ WithZero.exp m := by
-  have h := RCgB.norm_uniformizer_zpow (v := p) hϖ (-m)
-  rw [neg_neg] at h
-  rw [← h, Valued.toNormedField.norm_le_iff, RCgB.v_uniformizer_zpow hϖ, neg_neg]
-
 theorem exists_constancy_exponent (Φ : Mat → ℂ) (hΦ : IsLocallyConstant Φ) (hΦc : HasCompactSupport Φ) :
     ∃ c : ℤ, ∀ X Y : Mat, (∀ i j, ‖Y i j‖ ≤ RCgB.qR p ^ (-c)) → Φ (X + Y) = Φ X := by
   letI : NormedAddCommGroup Mat := Matrix.normedAddCommGroup
@@ -741,30 +329,7 @@ theorem exists_support_exponent (Φ : Mat → ℂ) (hΦc : HasCompactSupport Φ)
   rw [zpow_natCast]
   exact ((Matrix.norm_entry_le_entrywise_sup_norm X).trans h1).trans hn.le
 
-theorem exists_bound (Φ : Mat → ℂ) (hΦ : IsLocallyConstant Φ) (hΦc : HasCompactSupport Φ) :
-    ∃ A : ℝ, ∀ X : Mat, ‖Φ X‖ ≤ A :=
-  hΦ.continuous.bounded_above_of_compact_support hΦc
-
 variable {ϖ : HeightOneSpectrum.adicCompletionIntegers ℚ p}
-
-theorem diagUnitGL2_eq_diagU (w : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    (diagUnitGL2 w : G) = RCgB.diagU p w 1 :=
-  Units.ext (by rw [RCgB.coe_diagU, coe_diagUnitGL2]; simp)
-
-theorem shell_eq (hπ : algebraMap (O) (F) ϖ ≠ 0) (n₁ n₂ : ℤ) (u : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (k : G) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ n₂ * diagUnitGL2 (Units.mk0 (algebraMap (O) (F) ϖ) hπ ^ n₁ * u) * k =
-      RCgB.diagU p (RCgB.piUnit hπ ^ n₂ * (RCgB.piUnit hπ ^ n₁ * u)) (RCgB.piUnit hπ ^ n₂) * k := by
-  rw [RCgB.scalarPi_eq_diagU hπ, RCgB.diagU_zpow, diagUnitGL2_eq_diagU, RCgB.diagU_mul, mul_one]
-  rfl
-
-theorem unipotent_mul_diagU_mul_apply (x : F) (a b : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (k : G) :
-    ((unipotent x * (RCgB.diagU p a b * k) : G) : Mat) 1 0 = (b : F) * (k : Mat) 1 0 ∧
-    ((unipotent x * (RCgB.diagU p a b * k) : G) : Mat) 1 1 = (b : F) * (k : Mat) 1 1 ∧
-    ((unipotent x * (RCgB.diagU p a b * k) : G) : Mat) 0 0 = (a : F) * (k : Mat) 0 0 + x * ((b : F) * (k : Mat) 1 0) ∧
-    ((unipotent x * (RCgB.diagU p a b * k) : G) : Mat) 0 1 = (a : F) * (k : Mat) 0 1 + x * ((b : F) * (k : Mat) 1 1) := by
-  have hu : ((unipotent x : G) : Mat) = !![1, x; 0, 1] := rfl
-  simp only [Units.val_mul, hu, RCgB.coe_diagU, Matrix.mul_apply, Fin.sum_univ_two]
-  simp
 
 end BPhi
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_laurent_godementZeta2_coefficient_of_forall_torusZeta_fe.RCgB"
@@ -780,67 +345,7 @@ local notation "O" => (HeightOneSpectrum.adicCompletionIntegers ℚ p)
 local notation "G" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 local notation "Mat" => (Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 
-theorem unipotent_coe'' (x : F) : ((unipotent x : G) : Mat) = !![1, x; 0, 1] := rfl
-
-theorem unipotent_mul_apply (x : F) (g : G) (j : Fin 2) :
-    ((unipotent x * g : G) : Mat) 1 j = (g : Mat) 1 j ∧
-    ((unipotent x * g : G) : Mat) 0 j = (g : Mat) 0 j + x * (g : Mat) 1 j := by
-  simp only [Units.val_mul, unipotent_coe'', Matrix.mul_apply, Fin.sum_univ_two]
-  fin_cases j <;> simp
-
-theorem continuous_unipotent_mul_coe (g : G) : Continuous fun x : F => ((unipotent x * g : G) : Mat) := by
-  have : (fun x : F => ((unipotent x * g : G) : Mat)) = fun x => (!![(1 : F), x; 0, 1] : Mat) * (g : Mat) := by
-    funext x; rw [Units.val_mul, unipotent_coe'']
-  rw [this]
-  refine Continuous.mul ?_ continuous_const
-  refine continuous_matrix ?_
-  intro i j
-  fin_cases i <;> fin_cases j <;>
-    simp only [Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
-      Matrix.head_cons, Matrix.head_fin_const] <;>
-    first | exact continuous_const | exact continuous_id
-
-theorem norm_sub_le_max' (a b : F) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
-  simpa [sub_eq_add_neg, norm_neg] using IsUltrametricDist.norm_add_le_max a (-b)
-
-theorem norm_add_mul_le {a b c d : F} {B : ℝ} (hc : ‖c‖ ≤ 1) (hd : ‖d‖ ≤ 1) (ha : ‖a‖ ≤ B) (hb : ‖b‖ ≤ B) :
-    ‖a * c + b * d‖ ≤ B := by
-  refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
-  · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) hc).trans ha
-  · rw [norm_mul]; exact (mul_le_of_le_one_right (norm_nonneg _) hd).trans hb
-
-theorem norm_diag_le_of_kzero (x : F) (a b : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) {k : G} (hk : k ∈ RCgB.kzero p)
-    {B : ℝ} (h0 : ‖((unipotent x * (RCgB.diagU p a b * k) : G) : Mat) 0 0‖ ≤ B)
-    (h1 : ‖((unipotent x * (RCgB.diagU p a b * k) : G) : Mat) 0 1‖ ≤ B) :
-    ‖(a : F)‖ ≤ B ∧ ‖x * (b : F)‖ ≤ B := by
-  have hkinv := RCgB.norm_entry_le_one (inv_mem hk)
-  set N : Mat := ((unipotent x * (RCgB.diagU p a b * k) : G) : Mat) with hN
-  have hprod : N * ((k⁻¹ : G) : Mat) = ((unipotent x * RCgB.diagU p a b : G) : Mat) := by
-    rw [hN, ← Units.val_mul]; congr 1; group
-  have hval : ((unipotent x * RCgB.diagU p a b : G) : Mat) = !![(a : F), x * (b : F); 0, (b : F)] := by
-    rw [Units.val_mul, unipotent_coe'', RCgB.coe_diagU]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  have e00 : (a : F) = N 0 0 * ((k⁻¹ : G) : Mat) 0 0 + N 0 1 * ((k⁻¹ : G) : Mat) 1 0 := by
-    have := congrFun (congrFun hprod 0) 0
-    rw [Matrix.mul_apply, Fin.sum_univ_two, hval] at this
-    simpa using this.symm
-  have e01 : x * (b : F) = N 0 0 * ((k⁻¹ : G) : Mat) 0 1 + N 0 1 * ((k⁻¹ : G) : Mat) 1 1 := by
-    have := congrFun (congrFun hprod 0) 1
-    rw [Matrix.mul_apply, Fin.sum_univ_two, hval] at this
-    simpa using this.symm
-  exact ⟨e00 ▸ norm_add_mul_le p (hkinv 0 0) (hkinv 1 0) h0 h1, e01 ▸ norm_add_mul_le p (hkinv 0 1) (hkinv 1 1) h0 h1⟩
-
 variable {ϖ : HeightOneSpectrum.adicCompletionIntegers ℚ p}
-
-theorem norm_piUnit_zpow (hϖ : Valued.v (algebraMap (O) (F) ϖ) = WithZero.exp (-1 : ℤ))
-    (hπ : algebraMap (O) (F) ϖ ≠ 0) (n : ℤ) :
-    ‖((RCgB.piUnit hπ ^ n : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F)‖ = RCgB.qR p ^ (-n) := by
-  rw [RCgB.coe_piUnit_zpow, RCgB.norm_uniformizer_zpow hϖ]
-
-theorem shellZ_eq (hπ : algebraMap (O) (F) ϖ ≠ 0) (d n₂ : ℤ) (k : G) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ n₂ * diagZ (algebraMap (O) (F) ϖ) hπ d * k =
-      RCgB.diagU p (RCgB.piUnit hπ ^ n₂ * RCgB.piUnit hπ ^ d) (RCgB.piUnit hπ ^ n₂) * k := by
-  rw [RCgB.scalarPi_eq_diagU hπ, RCgB.diagU_zpow, RCgB.diagZ_eq_diagU hπ, RCgB.diagU_mul, mul_one]
 
 end BPhi
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_laurent_godementZeta2_coefficient_of_forall_torusZeta_fe.RCgB"
@@ -1127,51 +632,6 @@ theorem sum_mul_prod_eval_eq {n : ℕ} (β : Fin n → ℂ) (e : Fin n → ℤ) 
     _ = β i * (y ^ M * (y⁻¹) ^ (M - (e i + m i)).toNat) * (P i).eval y⁻¹ * (∏ j ∈ Finset.univ.erase i, Q j).eval y⁻¹ := by
         rw [key]; ring
     _ = _ := by ring
-
-theorem prod_ne_zero' {n : ℕ} (Q : Fin n → ℂ[X]) (hQ : ∀ i, Q i ≠ 0) : (∏ i, Q i) ≠ 0 :=
-  Finset.prod_ne_zero_iff.2 fun i _ => hQ i
-
-theorem fe_sum {n : ℕ} (β : Fin n → ℂ) (v m md : Fin n → ℤ) (P Pd Q Qd : Fin n → ℂ[X]) (E y : ℂ) (hy : y ≠ 0)
-    (hfe : ∀ i, (y ^ (md i) * (Pd i).eval y⁻¹) * (Q i).eval y = E * (y ^ (-(m i)) * (P i).eval y) * (Qd i).eval y⁻¹) :
-    (y ^ (∑ j, |(-v j) + md j|) *
-        (∑ i, C (β i) * X ^ ((∑ j, |(-v j) + md j|) - ((-v i) + md i)).toNat * Pd i * ∏ j ∈ Finset.univ.erase i, Qd j).eval y⁻¹) *
-      (∏ i, Q i).eval y =
-    E * (y ^ (-(∑ j, |v j + m j|)) *
-        (∑ i, C (β i) * X ^ ((∑ j, |v j + m j|) - (v i + m i)).toNat * P i * ∏ j ∈ Finset.univ.erase i, Q j).eval y) *
-      (∏ i, Qd i).eval y⁻¹ := by
-  classical
-  set M : ℤ := ∑ j, |v j + m j| with hM
-  set Md : ℤ := ∑ j, |(-v j) + md j| with hMd
-  have hMi : ∀ i, v i + m i ≤ M := fun i =>
-    (le_abs_self _).trans (Finset.single_le_sum (f := fun j => |v j + m j|) (fun j _ => abs_nonneg _) (Finset.mem_univ i))
-  have hMdi : ∀ i, (-v i) + md i ≤ Md := fun i =>
-    (le_abs_self _).trans (Finset.single_le_sum (f := fun j => |(-v j) + md j|) (fun j _ => abs_nonneg _) (Finset.mem_univ i))
-
-  rw [eval_finset_sum, eval_finset_sum, Finset.mul_sum, Finset.sum_mul, Finset.mul_sum, Finset.mul_sum, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have hQ : (∏ j, Q j).eval y = (Q i).eval y * (∏ j ∈ Finset.univ.erase i, Q j).eval y := by
-    rw [← eval_mul, Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
-  have hQd : (∏ j, Qd j).eval y⁻¹ = (Qd i).eval y⁻¹ * (∏ j ∈ Finset.univ.erase i, Qd j).eval y⁻¹ := by
-    rw [← eval_mul, Finset.mul_prod_erase _ _ (Finset.mem_univ i)]
-  rw [hQ, hQd]
-  simp only [eval_mul, eval_C, eval_pow, eval_X]
-  have hd : ((M - (v i + m i)).toNat : ℤ) = M - (v i + m i) := Int.toNat_of_nonneg (by linarith [hMi i])
-  have hdd : ((Md - ((-v i) + md i)).toNat : ℤ) = Md - ((-v i) + md i) := Int.toNat_of_nonneg (by linarith [hMdi i])
-  have k1 : y ^ Md * (y⁻¹) ^ (Md - ((-v i) + md i)).toNat = y ^ (-(v i)) * y ^ (md i) := by
-    rw [inv_pow, ← zpow_natCast, hdd, ← zpow_neg, ← zpow_add₀ hy, ← zpow_add₀ hy]; congr 1; ring
-  have k2 : y ^ (-M) * y ^ (M - (v i + m i)).toNat = y ^ (-(v i)) * y ^ (-(m i)) := by
-    rw [← zpow_natCast, hd, ← zpow_add₀ hy, ← zpow_add₀ hy]; congr 1; ring
-  calc y ^ Md * (β i * (y⁻¹) ^ (Md - ((-v i) + md i)).toNat * (Pd i).eval y⁻¹ * (∏ j ∈ Finset.univ.erase i, Qd j).eval y⁻¹) *
-        ((Q i).eval y * (∏ j ∈ Finset.univ.erase i, Q j).eval y)
-      = β i * (y ^ Md * (y⁻¹) ^ (Md - ((-v i) + md i)).toNat) *
-          (((Pd i).eval y⁻¹) * (Q i).eval y) * (∏ j ∈ Finset.univ.erase i, Qd j).eval y⁻¹ * (∏ j ∈ Finset.univ.erase i, Q j).eval y := by ring
-    _ = β i * y ^ (-(v i)) * ((y ^ (md i) * (Pd i).eval y⁻¹) * (Q i).eval y) *
-          (∏ j ∈ Finset.univ.erase i, Qd j).eval y⁻¹ * (∏ j ∈ Finset.univ.erase i, Q j).eval y := by rw [k1]; ring
-    _ = β i * y ^ (-(v i)) * (E * (y ^ (-(m i)) * (P i).eval y) * (Qd i).eval y⁻¹) *
-          (∏ j ∈ Finset.univ.erase i, Qd j).eval y⁻¹ * (∏ j ∈ Finset.univ.erase i, Q j).eval y := by rw [hfe i]
-    _ = E * (β i * (y ^ (-(v i)) * y ^ (-(m i))) * (P i).eval y * (∏ j ∈ Finset.univ.erase i, Q j).eval y) *
-          ((Qd i).eval y⁻¹ * (∏ j ∈ Finset.univ.erase i, Qd j).eval y⁻¹) := by ring
-    _ = _ := by rw [← k2]; ring
 
 end GJJLGlueAlg
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_exists_laurent_godementZeta2_coefficient_of_forall_torusZeta_fe.RCgB"

@@ -217,11 +217,6 @@ theorem kk_zw : kk y U m g₀ hg₀ ≫ zw y U m = mw y U m := by
   · rw [Category.assoc, pullback.lift_fst, kk_cz, pullback.lift_fst]
   · rw [Category.assoc, pullback.lift_snd, kk_cw, pullback.lift_snd, Category.comp_id]
 
-theorem UY_cond : (pullback.fst (U.ι ≫ pullback.fst y y ≫ y) y ≫ U.ι ≫ pullback.snd y y) ≫ y =
-    pullback.snd (U.ι ≫ pullback.fst y y ≫ y) y ≫ y := by
-  rw [Category.assoc, Category.assoc, ← pullback.condition (f := y) (g := y)]
-  exact pullback.condition
-
 @[reassoc]
 theorem kk_cy : kk y U m g₀ hg₀ ≫ cy y U m = pullback.fst _ _ ≫ U.ι ≫ pullback.snd y y := by
   rw [cy, kk_cxy_assoc]
@@ -229,12 +224,6 @@ theorem kk_cy : kk y U m g₀ hg₀ ≫ cy y U m = pullback.fst _ _ ≫ U.ι ≫
 @[reassoc]
 theorem kk_cx : kk y U m g₀ hg₀ ≫ cx y U m = pullback.fst _ _ ≫ U.ι ≫ pullback.fst y y := by
   rw [cx, kk_cxy_assoc]
-
-theorem kk_yw : kk y U m g₀ hg₀ ≫ yw y U m =
-    pullback.lift (pullback.fst _ _ ≫ U.ι ≫ pullback.snd y y) (pullback.snd _ _) (UY_cond y U) := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, kk_cy]
-  · rw [Category.assoc, pullback.lift_snd, kk_cw, pullback.lift_snd]
 
 def E2 : (UY y U).Opens := mw y U m ⁻¹ᵁ U
 def EE : (UY y U).Opens := kk y U m g₀ hg₀ ⁻¹ᵁ Om y U m ⊓ E2 y U m

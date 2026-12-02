@@ -72,10 +72,6 @@ def Pic0.degZeroBaseChangeHom :
   ((Divisor.pullbackConstants K' F').domRestrict (Divisor.degZero (K := K) (F := F))).codRestrict _
     (fun D => Divisor.pullbackConstants_mem_degZero D.2)
 
-theorem Pic0.coe_degZeroBaseChangeHom (D : Divisor.degZero (K := K) (F := F)) :
-    (degZeroBaseChangeHom K K' F F' D : Divisor K' F') = Divisor.pullbackConstants K' F' (D : Divisor K F) :=
-  rfl
-
 variable (K K' F F') in
 
 def Pic0.baseChange : Pic0 K F →+ Pic0 K' F' :=

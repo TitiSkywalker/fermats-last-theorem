@@ -50,11 +50,6 @@ section GaloisRep
 
 variable {A : Type} [CommRing A] [IsLocalRing A]
 
-theorem baseChangeAlong_ρ_apply {B : Type} [CommRing B] [IsLocalRing B] (φ : A →+* B)
-    (hφ : IsLocalHom φ) (ρ : GaloisRepAdic A) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    letI : Algebra A B := φ.toAlgebra
-    (ρ.baseChangeAlong φ hφ).ρ σ = (ρ.ρ σ).baseChange B := rfl
-
 theorem det_baseChangeAlong {B : Type} [CommRing B] [IsLocalRing B] (φ : A →+* B)
     (hφ : IsLocalHom φ) (ρ : GaloisRepAdic A) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
     LinearMap.det ((ρ.baseChangeAlong φ hφ).ρ σ) = φ (LinearMap.det (ρ.ρ σ)) := by

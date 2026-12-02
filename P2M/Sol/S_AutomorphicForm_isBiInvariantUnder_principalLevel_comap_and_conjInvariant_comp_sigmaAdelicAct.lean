@@ -228,13 +228,6 @@ theorem sigmaAdelicAct_mem_levelOne_iff (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)
   have := sigmaAdelicAct_mem_levelOne σ⁻¹ _ h'
   rwa [sigmaAdelicAct_apply_inv] at this
 
-theorem sigmaAdelicAct_mem_levelOne_inf_iff (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) (g : AdelicGL2 (𝓞 L) L) :
-    sigmaAdelicAct K L (Dg K L) σ g ∈ levelOne (𝓞 L) L N ⊓ finiteAdelicGL2Subgroup L ↔
-      g ∈ levelOne (𝓞 L) L (N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)) ⊓
-        finiteAdelicGL2Subgroup L := by
-  rw [Subgroup.mem_inf, Subgroup.mem_inf, sigmaAdelicAct_mem_levelOne_iff,
-    sigmaAdelicAct_mem_finiteAdelicGL2Subgroup_iff]
-
 omit [NumberField K] in
 
 theorem sigmaAdelicAct_weyl (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) :

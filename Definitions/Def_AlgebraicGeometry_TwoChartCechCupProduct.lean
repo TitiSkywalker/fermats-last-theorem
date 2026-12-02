@@ -52,10 +52,6 @@ def cupProduct : S.H0 →ₗ[R] 𝒰.structureSheaf.H1 →ₗ[R] S.H1 where
 @[simp] theorem cupProduct_apply_mk (x : S.H0) (f : 𝒰.A01) :
     S.cupProduct x (Submodule.Quotient.mk f) = Submodule.Quotient.mk (f • S.r0 x.val.1) := rfl
 
-theorem cupProduct_apply_mk' (x : S.H0) (f : 𝒰.A01) :
-    S.cupProduct x (Submodule.Quotient.mk f) = Submodule.Quotient.mk (f • S.r1 x.val.2) := by
-  rw [cupProduct_apply_mk, (S.mem_H0_iff _).mp x.2]
-
 def traceForm (t : S.M01 →ₗ[R] R) (ht : LinearMap.range S.cechDiff ≤ LinearMap.ker t) : S.H1 →ₗ[R] R :=
   (LinearMap.range S.cechDiff).liftQ t ht
 

@@ -155,10 +155,6 @@ theorem LOf_ne_zero (x : Idx H 𝒟) : LOf H 𝒟 x ≠ 0 := fun h => by
   have := 𝒟.hL (chrOf H 𝒟 x) x.2; rw [show 𝒟.L (chrOf H 𝒟 x) x.2 = 0 from h, zero_dvd_iff] at this
   exact NeZero.ne M this
 
-theorem div_ne_zero (x : Idx H 𝒟) : M / LOf H 𝒟 x ≠ 0 :=
-  Nat.ne_of_gt (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne M)) (𝒟.hL _ _))
-    (Nat.pos_of_ne_zero (LOf_ne_zero H 𝒟 x)))
-
 theorem dist (x y : Idx H 𝒟) (hxy : x ≠ y) :
     LOf H 𝒟 x ≠ LOf H 𝒟 y ∨ ∃ m : ℕ, qCoeff (𝒟.g (chrOf H 𝒟 x) x.2) m ≠ qCoeff (𝒟.g (chrOf H 𝒟 y) y.2) m := by
   obtain ⟨ε, i⟩ := x

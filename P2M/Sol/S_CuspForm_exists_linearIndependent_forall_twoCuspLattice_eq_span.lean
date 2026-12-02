@@ -37,18 +37,12 @@ def intSub (Φ : Set (Module.Dual ℂ V)) : Submodule ℤ V where
     obtain ⟨m, hm⟩ := hv φ hφ
     exact ⟨c * m, by rw [map_zsmul, hm, zsmul_eq_mul]; push_cast; ring⟩
 
-theorem mem_intSub {Φ : Set (Module.Dual ℂ V)} {v : V} :
-    v ∈ intSub Φ ↔ ∀ φ ∈ Φ, ∃ m : ℤ, φ v = (m : ℂ) := Iff.rfl
-
 def subringSub (Φ : Set (Module.Dual ℂ V)) (A : Subring ℂ) : Submodule A V where
   carrier := {v | ∀ φ ∈ Φ, φ v ∈ A}
   zero_mem' := fun φ _ => by rw [map_zero]; exact A.zero_mem
   add_mem' := fun {v w} hv hw φ hφ => by rw [map_add]; exact A.add_mem (hv φ hφ) (hw φ hφ)
   smul_mem' := fun a {v} hv φ hφ => by
     rw [Subring.smul_def, map_smul, smul_eq_mul]; exact A.mul_mem a.2 (hv φ hφ)
-
-theorem mem_subringSub {Φ : Set (Module.Dual ℂ V)} {A : Subring ℂ} {v : V} :
-    v ∈ subringSub Φ A ↔ ∀ φ ∈ Φ, φ v ∈ A := Iff.rfl
 
 def Separates (Φ : Set (Module.Dual ℂ V)) : Prop := ∀ v : V, (∀ φ ∈ Φ, φ v = 0) → v = 0
 

@@ -82,22 +82,6 @@ theorem via_symm (u v : Spec (CommRingCat.of C) ⟶ Y)
   have : c = -D := by rw [eq_neg_iff_add_eq_zero, add_comm]; exact h.symm
   rwa [this] at hc
 
-theorem via_trans (u v w : Spec (CommRingCat.of C) ⟶ Y)
-    (hu : u ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
-    (hv : v ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
-    (hw : w ≫ qY = Spec.map (CommRingCat.ofHom (algebraMap T' C)))
-    (huv : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ u
-      = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ v)
-    (hvw : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ v
-      = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (I.map (algebraMap T' C)))) ≫ w)
-    {D₁ D₂ : Γ(Ak, Ue) → (Module.Dual (ResidueField T') V →ₗ[ResidueField T'] (ResidueField T' ⊗[T'] C))}
-    (h₁ : IsTangentCoordsOfPairAtVia I V ι C u v xk Lk W aW Ue D₁)
-    (h₂ : IsTangentCoordsOfPairAtVia I V ι C v w xk Lk W aW Ue D₂) :
-    IsTangentCoordsOfPairAtVia I V ι C u w xk Lk W aW Ue (D₁ + D₂) := by
-  obtain ⟨c, hc⟩ := exists_isTangentCoordsOfPairAtVia I hI hsmall V ι hι hιI C qY u hu xk Lk W aW haW Ue hUe e₁ he₁ w hw (huv.trans hvw)
-  have h := isTangentCoordsOfPairAtVia_add I hI hsmall V ι hι hιI C qY u v w hu hv hw huv hvw xk Lk W aW haW Ue hUe e₁ he₁ D₁ D₂ c h₁ h₂ hc
-  rwa [h] at hc
-
 end ViaTorsor
 
 namespace AltReadAux

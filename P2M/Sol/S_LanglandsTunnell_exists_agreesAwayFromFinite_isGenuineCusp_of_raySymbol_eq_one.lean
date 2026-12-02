@@ -69,9 +69,6 @@ theorem mul_self_eq_one (h2 : Module.finrank F E = 2) {τ : E ≃ₐ[F] E} (hτ 
   · exact h
   · exact absurd (mul_left_cancel (h.trans (mul_one τ).symm)) hτ
 
-theorem inv_eq_self (h2 : Module.finrank F E = 2) {τ : E ≃ₐ[F] E} (hτ : τ ≠ 1) : τ⁻¹ = τ :=
-  inv_eq_of_mul_eq_one_right (mul_self_eq_one h2 hτ)
-
 theorem realEmb_eq_comp (h2 : Module.finrank F E = 2) {τ : E ≃ₐ[F] E} (hτ : τ ≠ 1)
     {φ φ' : E →+* ℝ} (hne : φ ≠ φ') (hF : φ.comp (algebraMap F E) = φ'.comp (algebraMap F E))
     (x : E) : φ' x = φ (τ x) := by
@@ -148,12 +145,6 @@ theorem under_smulHOS (τ : E ≃ₐ[F] E) (𝔓 : HeightOneSpectrum (𝓞 E)) :
   apply HeightOneSpectrum.ext
   rw [HeightOneSpectrum.under_asIdeal, HeightOneSpectrum.under_asIdeal, smulHOS_asIdeal,
     Ideal.under_smul]
-
-omit [NumberField F] [NumberField E] in
-theorem smulHOS_smulHOS {τ : E ≃ₐ[F] E} (h : τ * τ = 1) (𝔓 : HeightOneSpectrum (𝓞 E)) :
-    smulHOS τ (smulHOS τ 𝔓) = 𝔓 := by
-  apply HeightOneSpectrum.ext
-  rw [smulHOS_asIdeal, smulHOS_asIdeal, smul_smul, h, one_smul]
 
 omit [NumberField F] [NumberField E] in
 theorem smulHOS_eq_iff {τ : E ≃ₐ[F] E} (𝔓 : HeightOneSpectrum (𝓞 E)) :

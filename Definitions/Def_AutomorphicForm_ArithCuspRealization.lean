@@ -58,9 +58,6 @@ def ofRawCentral (Ψ : HeckeEigensystem F ℂ) : HeckeEigensystem F ℂ where
     funext v
     rw [← mul_assoc, inv_mul_cancel₀ (cNorm_ne_zero v), one_mul]
 
-theorem toRawCentral_injective : Function.Injective (toRawCentral (F := F)) := fun Φ Φ' h => by
-  rw [← ofRawCentral_toRawCentral Φ, h, ofRawCentral_toRawCentral]
-
 theorem AgreesAwayFromFinite.toRawCentral {Φ Φ' : HeckeEigensystem F ℂ}
     (h : AgreesAwayFromFinite Φ Φ') : AgreesAwayFromFinite Φ.toRawCentral Φ'.toRawCentral := by
   obtain ⟨S, hS⟩ := h
@@ -76,45 +73,7 @@ end HeckeEigensystem
 
 variable (F : Type) [Field F] [NumberField F]
 
-def IsArithCuspRealizable (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) : Prop :=
-  IsSmoothCuspRealizable F pins Φ.toRawCentral
-
-theorem isArithCuspRealizable_iff (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) :
-    IsArithCuspRealizable F pins Φ ↔ Nonempty (SmoothCuspRealizationAt F pins Φ.toRawCentral) :=
-  Iff.rfl
-
-theorem isSmoothCuspRealizable_iff_isArithCuspRealizable_ofRawCentral (pins : CarrierPins F)
-    (Ψ : HeckeEigensystem F ℂ) :
-    IsSmoothCuspRealizable F pins Ψ ↔ IsArithCuspRealizable F pins Ψ.ofRawCentral := by
-  unfold IsArithCuspRealizable; rw [HeckeEigensystem.toRawCentral_ofRawCentral]
-
-def IsArithCuspRealizableVia (pins : CarrierPins F) {R : Type*} [CommRing R]
-    (ι : R →+* ℂ) (Φ : HeckeEigensystem F R) : Prop :=
-  IsArithCuspRealizable F pins (Φ.map ι)
-
-theorem isArithCuspRealizableVia_id (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) :
-    IsArithCuspRealizableVia F pins (RingHom.id ℂ) Φ ↔ IsArithCuspRealizable F pins Φ := by
-  unfold IsArithCuspRealizableVia; rw [HeckeEigensystem.map_id]
-
-def arithCuspNotionOf
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F) :
-    CuspidalityNotion ℂ where
-  IsCusp := fun F _i1 _i2 Φ => @IsArithCuspRealizable F _i1 _i2 (pins F) Φ
-
-theorem arithCuspNotionOf_isCusp_iff
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F)
-    (Φ : HeckeEigensystem F ℂ) :
-    (arithCuspNotionOf pins).IsCusp F Φ ↔ IsArithCuspRealizable F (pins F) Φ := Iff.rfl
-
 variable {F}
-
-theorem IsArithCuspRealizable.congr {pins : CarrierPins F} {Φ Φ' : HeckeEigensystem F ℂ}
-    (transport : ∀ Ψ Ψ' : HeckeEigensystem F ℂ, Ψ'.level = Ψ.level →
-      HeckeEigensystem.AgreesAwayFromFinite Ψ Ψ' →
-        IsSmoothCuspRealizable F pins Ψ → IsSmoothCuspRealizable F pins Ψ')
-    (hlev : Φ'.level = Φ.level) (hagree : HeckeEigensystem.AgreesAwayFromFinite Φ Φ')
-    (h : IsArithCuspRealizable F pins Φ) : IsArithCuspRealizable F pins Φ' :=
-  transport Φ.toRawCentral Φ'.toRawCentral hlev hagree.toRawCentral h
 
 end AutomorphicForm
 

@@ -221,13 +221,6 @@ private theorem _root_.PeriodPair.kw_toPoint_add (hD : L.DiscriminantNeZero) (z 
 
 p2m_export "PeriodPair" "kw_toPoint_add"
 
-theorem kw_toPoint_surjective (hD : L.DiscriminantNeZero) : Function.Surjective (L.toPoint hD) :=
-  (L.isUniformization_toPoint hD).2.1
-
-theorem kw_toPoint_eq_zero_iff (hD : L.DiscriminantNeZero) (z : ℂ) :
-    L.toPoint hD z = 0 ↔ z ∈ L.lattice :=
-  ⟨(L.isUniformization_toPoint hD).2.2 z, fun hz => L.toPoint_of_mem hD hz⟩
-
 scoped instance kw_instIsElliptic : L.weierstrassCurve.IsElliptic :=
   ⟨isUnit_iff_ne_zero.mpr L.kw_discriminantNeZero.weierstrassCurve_Δ_ne_zero⟩
 
@@ -264,31 +257,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_z
 
 section ToPointLemmas
 
-theorem toPoint_add_mem (h : L.DiscriminantNeZero) (z : ℂ) {l : ℂ} (hl : l ∈ L.lattice) :
-    L.toPoint h (z + l) = L.toPoint h z := by
-  by_cases hz : z ∈ L.lattice
-  · rw [L.toPoint_of_mem h hz, L.toPoint_of_mem h (add_mem hz hl)]
-  · have hzl : z + l ∉ L.lattice := fun hmem => hz (by simpa using sub_mem hmem hl)
-    rw [L.toPoint_of_notMem h hz, L.toPoint_of_notMem h hzl]
-    have hP : ℘[L] (z + l) = ℘[L] z := L.weierstrassP_add_coe z ⟨l, hl⟩
-    have hP' : ℘'[L] (z + l) = ℘'[L] z := L.derivWeierstrassP_add_coe z ⟨l, hl⟩
-    simp only [WeierstrassCurve.Affine.Point.some.injEq]
-    exact ⟨hP, by rw [hP']⟩
-
-theorem toPoint_neg (h : L.DiscriminantNeZero) (z : ℂ) :
-    L.toPoint h (-z) = -L.toPoint h z := by
-  by_cases hz : z ∈ L.lattice
-  · rw [L.toPoint_of_mem h hz, L.toPoint_of_mem h (neg_mem hz)]; rfl
-  · have hnz : -z ∉ L.lattice := fun hmem => hz (by simpa using neg_mem hmem)
-    rw [L.toPoint_of_notMem h hz, L.toPoint_of_notMem h hnz,
-      WeierstrassCurve.Affine.Point.neg_some]
-    simp only [WeierstrassCurve.Affine.Point.some.injEq]
-    refine ⟨L.weierstrassP_neg z, ?_⟩
-    rw [L.derivWeierstrassP_neg]
-    show -℘'[L] z / 2 = L.weierstrassCurve.toAffine.negY (℘[L] z) (℘'[L] z / 2)
-    rw [WeierstrassCurve.Affine.negY, weierstrassCurve_a₁, weierstrassCurve_a₃]
-    ring
-
 end ToPointLemmas
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve.Affine"
 
@@ -302,67 +270,6 @@ private theorem _root_.PeriodPair.apply_eq_apply_of_continuous_of_mapsTo_lattice
   exact inferInstanceAs (DiscreteTopology L.lattice)
 
 p2m_export "PeriodPair" "apply_eq_apply_of_continuous_of_mapsTo_lattice"
-
-theorem exists_smul_mem_and_apply_eq_of_forall_sub_mem (L' : PeriodPair) {F : ℂ → ℂ}
-    (hF : Differentiable ℂ F)
-    (hper : ∀ l ∈ L.lattice, ∀ z, F (z + l) - F z ∈ L'.lattice) :
-    ∃ α : ℂ, (∀ l ∈ L.lattice, α * l ∈ L'.lattice) ∧ ∀ z, F z = F 0 + α * z := by
-
-  have hFc : Continuous F := hF.continuous
-  have hconst : ∀ l ∈ L.lattice, ∀ z, F (z + l) - F z = F l - F 0 := by
-    intro l hl z
-    have h := L'.apply_eq_apply_of_continuous_of_mapsTo_lattice
-      (f := fun u => F (u + l) - F u)
-      ((hFc.comp (continuous_id.add continuous_const)).sub hFc) (hper l hl) z 0
-    simpa using h
-
-  have hadd : ∀ z w, F (z + w) = F z + F w - F 0 := by
-    intro z w
-    have hper' : ∀ l ∈ L.lattice, ∀ u,
-        (fun u => F (u + w) - F u) (u + l) = (fun u => F (u + w) - F u) u := by
-      intro l hl u
-      have h1 := hconst l hl (u + w)
-      have h2 := hconst l hl u
-      rw [show u + w + l = u + l + w by ring] at h1
-      simp only
-      linear_combination h1 - h2
-    have h := L.apply_eq_apply_of_differentiable_of_forall_periodic
-      (f := fun u => F (u + w) - F u)
-      ((hF.comp (differentiable_id.add_const w)).sub hF) hper' z 0
-    simp only [zero_add] at h
-    linear_combination h
-
-  set α : ℂ := deriv F 0 with hα
-  have hderiv : ∀ z, deriv F z = α := by
-    intro z
-    have hfun : (fun w => F (z + w)) = fun w => F w + (F z - F 0) := by
-      funext w
-      rw [hadd z w]; ring
-    have h1 : deriv (fun w => F (z + w)) 0 = deriv F z := by
-      rw [deriv_comp_const_add]
-      simp
-    have h2 : deriv (fun w => F w + (F z - F 0)) 0 = deriv F 0 := by
-      rw [deriv_add_const]
-    rw [← h1, hfun, h2]
-
-  have haffine : ∀ z, F z = F 0 + α * z := by
-    have hG : Differentiable ℂ fun z => F z - α * z :=
-      hF.sub (differentiable_id.const_mul α)
-    have hG' : ∀ z, deriv (fun z => F z - α * z) z = 0 := by
-      intro z
-      have hd : HasDerivAt (fun z => F z - α * z) (deriv F z - α * 1) z :=
-        (hF z).hasDerivAt.sub ((hasDerivAt_id z).const_mul α)
-      rw [hd.deriv, hderiv z]
-      ring
-    intro z
-    have h := is_const_of_deriv_eq_zero hG hG' z 0
-    simp only [mul_zero, sub_zero] at h
-    linear_combination h
-
-  refine ⟨α, fun l hl => ?_, haffine⟩
-  have h := hper l hl 0
-  rw [zero_add, haffine l] at h
-  simpa using h
 
 end Isogeny
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve.Affine"
@@ -396,10 +303,6 @@ private theorem _root_.PeriodPair.scale_lattice : (L.scale α).lattice = Submodu
   · rintro ⟨w, hw | hw, rfl⟩ <;> simp [hw]
 
 p2m_export "PeriodPair" "scale_lattice"
-theorem mem_scale_lattice_iff {z : ℂ} :
-    z ∈ (L.scale α).lattice ↔ ∃ l ∈ L.lattice, z = (α : ℂ) * l := by
-  rw [scale_lattice, Submodule.mem_map]; simp only [mulLeftZ_apply]; tauto
-
 private def _root_.PeriodPair.scaleLatticeEquiv : L.lattice ≃ₗ[ℤ] (L.scale α).lattice :=
   (Submodule.equivMapOfInjective (mulLeftZ (α : ℂ))
     (fun _ _ h => mul_left_cancel₀ α.ne_zero (by simpa using h)) L.lattice).trans
@@ -441,12 +344,6 @@ theorem jLattice_scale : (L.scale α).jLattice = L.jLattice := by
   unfold jLattice
   rw [discriminant_scale, g₂_cubed_scale, mul_left_comm (1728 : ℂ), mul_div_mul_left _ _ hα]
 
-theorem discriminantNeZero_scale_iff :
-    (L.scale α).DiscriminantNeZero ↔ L.DiscriminantNeZero := by
-  unfold DiscriminantNeZero
-  rw [discriminant_scale]
-  simp only [mul_ne_zero_iff, and_iff_right (inv_ne_zero (pow_ne_zero 12 α.ne_zero))]
-
 end Homogeneity
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve.Affine"
 
@@ -460,30 +357,10 @@ private def latticeEquivOfEq (h : L.lattice = L'.lattice) : L.lattice ≃ L'.lat
   left_inv _ := rfl
   right_inv _ := rfl
 
-theorem G_eq_of_lattice_eq (h : L.lattice = L'.lattice) (n : ℕ) : L.G n = L'.G n :=
-  (latticeEquivOfEq h).tsum_eq fun l => ((l : ℂ) ^ n)⁻¹
-
-theorem g₂_eq_of_lattice_eq (h : L.lattice = L'.lattice) : L.g₂ = L'.g₂ := by
-  unfold g₂; rw [G_eq_of_lattice_eq h]
-
-theorem g₃_eq_of_lattice_eq (h : L.lattice = L'.lattice) : L.g₃ = L'.g₃ := by
-  unfold g₃; rw [G_eq_of_lattice_eq h]
-
-theorem jLattice_eq_of_lattice_eq (h : L.lattice = L'.lattice) : L.jLattice = L'.jLattice := by
-  unfold jLattice; rw [g₂_eq_of_lattice_eq h, g₃_eq_of_lattice_eq h]
-
 end LatticeDependence
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve.Affine"
 
 section Gates
-
-theorem gate_scale_mul (α β : ℂˣ) :
-    ((L.scale α).scale β).lattice = (L.scale (β * α)).lattice := by
-  ext z
-  simp only [mem_scale_lattice_iff, Units.val_mul]
-  constructor
-  · rintro ⟨-, ⟨l, hl, rfl⟩, rfl⟩; exact ⟨l, hl, (mul_assoc _ _ _).symm⟩
-  · rintro ⟨l, hl, rfl⟩; exact ⟨(α : ℂ) * l, ⟨l, hl, rfl⟩, mul_assoc _ _ _⟩
 
 end Gates
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_IsogenyEndDatum_aeval_j_diag_eq_zero_of_finrankAlong_eq.WeierstrassCurve.Affine"
@@ -502,9 +379,6 @@ private def _root_.PeriodPair.kw_toPointHom : ℂ →+ (L.weierstrassCurve.toAff
   map_add' := L.kw_toPoint_add L.kw_discriminantNeZero
 
 p2m_export "PeriodPair" "kw_toPointHom"
-theorem kw_toPointHom_apply (z : ℂ) :
-    L.kw_toPointHom z = L.toPoint L.kw_discriminantNeZero z := rfl
-
 private theorem _root_.PeriodPair.kw_ker_toPointHom :
     L.kw_toPointHom.ker = L.lattice.toAddSubgroup := by
   ext z
@@ -520,10 +394,6 @@ private def _root_.PeriodPair.kw_toPointAddEquiv : (ℂ ⧸ L.lattice.toAddSubgr
     (L.kw_isUniformization).2.1 L.kw_ker_toPointHom.symm
 
 p2m_export "PeriodPair" "kw_toPointAddEquiv"
-theorem kw_toPointAddEquiv_mk (z : ℂ) :
-    L.kw_toPointAddEquiv (QuotientAddGroup.mk z) = L.toPoint L.kw_discriminantNeZero z :=
-  rfl
-
 scoped instance kw_infinite_quotientLattice : Infinite (ℂ ⧸ L.lattice.toAddSubgroup) := by
   rw [← not_finite_iff_infinite]; intro hfin
   haveI : Countable L.lattice.toAddSubgroup :=

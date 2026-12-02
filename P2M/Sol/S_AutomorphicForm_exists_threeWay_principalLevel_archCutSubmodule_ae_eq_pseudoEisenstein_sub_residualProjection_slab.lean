@@ -63,51 +63,17 @@ theorem integrable_mul_conj {f g : X → ℂ} (hf : MemLp f 2 ν) (hg : MemLp g 
   have h := MemLp.integrable_mul hf (memLp_conj ν hg)
   exact h
 
-theorem integrable_mul' {f g : X → ℂ} (hf : MemLp f 2 ν) (hg : MemLp g 2 ν) :
-    Integrable (fun x => f x * g x) ν :=
-  MemLp.integrable_mul hf hg
-
-theorem norm_integral_mul_conj_le (f g : X → ℂ) (hf : MemLp f 2 ν) (hg : MemLp g 2 ν) :
-    ‖∫ x, f x * conj (g x) ∂ν‖ ≤ (eLpNorm f 2 ν).toReal * (eLpNorm g 2 ν).toReal := by
-  have h1 : ∫ x, f x * conj (g x) ∂ν = inner ℂ (hg.toLp g) (hf.toLp f) := by
-    rw [MeasureTheory.L2.inner_def]
-    refine integral_congr_ae ?_
-    filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hx1 hx2
-    rw [hx1, hx2, RCLike.inner_apply, mul_comm]
-  rw [h1]
-  calc ‖inner ℂ (hg.toLp g) (hf.toLp f)‖ ≤ ‖hg.toLp g‖ * ‖hf.toLp f‖ := norm_inner_le_norm _ _
-    _ = (eLpNorm f 2 ν).toReal * (eLpNorm g 2 ν).toReal := by rw [Lp.norm_toLp, Lp.norm_toLp, mul_comm]
-
 theorem integral_sub_mul_conj {f g h : X → ℂ} (hf : MemLp f 2 ν) (hg : MemLp g 2 ν) (hh : MemLp h 2 ν) :
     ∫ x, (f x - g x) * conj (h x) ∂ν = ∫ x, f x * conj (h x) ∂ν - ∫ x, g x * conj (h x) ∂ν := by
   rw [← integral_sub (integrable_mul_conj ν hf hh) (integrable_mul_conj ν hg hh)]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp only [sub_mul]
 
-theorem integral_add_mul_conj {f g h : X → ℂ} (hf : MemLp f 2 ν) (hg : MemLp g 2 ν) (hh : MemLp h 2 ν) :
-    ∫ x, (f x + g x) * conj (h x) ∂ν = ∫ x, f x * conj (h x) ∂ν + ∫ x, g x * conj (h x) ∂ν := by
-  rw [← integral_add (integrable_mul_conj ν hf hh) (integrable_mul_conj ν hg hh)]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  simp only [add_mul]
-
 theorem integral_mul_conj_comm (f g : X → ℂ) :
     ∫ x, g x * conj (f x) ∂ν = conj (∫ x, f x * conj (g x) ∂ν) := by
   rw [← integral_conj]
   refine integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
   simp [mul_comm]
-
-theorem eLpNorm_sub_le_add_of_le {E : Type*} [NormedAddCommGroup E] {p : ℝ≥0∞} (hp : 1 ≤ p)
-    {f g h : X → E} (hf : AEStronglyMeasurable f ν) (hg : AEStronglyMeasurable g ν)
-    (hh : AEStronglyMeasurable h ν) {a b : ℝ≥0∞}
-    (h1 : eLpNorm (f - g) p ν ≤ a) (h2 : eLpNorm (g - h) p ν ≤ b) :
-    eLpNorm (f - h) p ν ≤ a + b := by
-  have : f - h = (f - g) + (g - h) := by abel
-  rw [this]
-  exact (eLpNorm_add_le (hf.sub hg) (hg.sub hh) hp).trans (add_le_add h1 h2)
-
-theorem integral_mul_conj_congr_ae_left {f f' g : X → ℂ} (h : f =ᵐ[ν] f') :
-    ∫ x, f x * conj (g x) ∂ν = ∫ x, f' x * conj (g x) ∂ν :=
-  integral_congr_ae (h.mono fun x hx => by simp only [hx])
 
 end Ws31.L2Kit
 
@@ -125,10 +91,6 @@ abbrev P0 (α β : ℝ) : CarrierPins K :=
 abbrev P1 (α β : ℝ) : CarrierPins K :=
   productionPinsOf K (AutomorphicForm.canonicalTruncationDomain K α β)
     (fun M => levelOne (𝓞 K) K M) (fun v => heckeGen (𝓞 K) K v) (adelicBox K)
-
-theorem isAutomorphicFnAt_P0_iff (α β : ℝ) (ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ)
-    (f : AdelicGL2 (𝓞 K) K → ℂ) :
-    IsAutomorphicFnAt K (P0 K α β) ξ f ↔ IsAutomorphicFnAt K (P1 K α β) ξ f := Iff.rfl
 
 theorem continuous_xi (ξK : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ)
     (hξc : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((ξK ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ)) :

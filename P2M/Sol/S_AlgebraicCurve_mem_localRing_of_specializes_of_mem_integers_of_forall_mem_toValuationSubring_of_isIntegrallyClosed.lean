@@ -246,10 +246,6 @@ theorem coe_evVP' (A : ValuationSubring L) (P : Place L F) (f : ↥(VP A P)) :
     ((evVP A P f : ↥A) : L) = P.evalAt (f : F) := by
   rw [coe_evVP, evalAt_eq_evalHom P f.2.1]
 
-theorem algebraMap_mem_VP (A : ValuationSubring L) (P : Place L F) (a : ↥A) :
-    algebraMap L F (a : L) ∈ VP A P :=
-  ⟨P.algebraMap_mem' _, by rw [evalHom_algebraMap]; exact a.2⟩
-
 end VP
 
 end M3aGlue
@@ -273,11 +269,6 @@ theorem φ_locHom (z : X) (s : X.presheaf.stalk z) :
 
 theorem locHom_injective (z : X) : Function.Injective (locHom φ z) :=
   φ.symm.injective.comp (IsFractionRing.injective (X.presheaf.stalk z) X.functionField)
-
-theorem range_locHom (z : X) : (locHom φ z).range = SemistableModel.localRing X φ z := rfl
-
-theorem mem_localRing_iff (z : X) (f : F) :
-    f ∈ SemistableModel.localRing X φ z ↔ ∃ s, locHom φ z s = f := Iff.rfl
 
 theorem locHom_mem (z : X) (s : X.presheaf.stalk z) : locHom φ z s ∈ SemistableModel.localRing X φ z :=
   ⟨s, rfl⟩
@@ -317,9 +308,6 @@ noncomputable def VK (V : ValuationSubring F) : ValuationSubring X.functionField
   V.comap (φ.symm : X.functionField ≃+* F).toRingHom
 
 theorem mem_VK_iff (V : ValuationSubring F) (k : X.functionField) : k ∈ VK φ V ↔ φ.symm k ∈ V := Iff.rfl
-
-theorem algebraMap_mem_VK_iff (V : ValuationSubring F) (z : X) (s : X.presheaf.stalk z) :
-    algebraMap (X.presheaf.stalk z) X.functionField s ∈ VK φ V ↔ locHom φ z s ∈ V := Iff.rfl
 
 theorem mem_VK_nonunits_iff (V : ValuationSubring F) (k : X.functionField) :
     k ∈ (VK φ V).nonunits ↔ φ.symm k ∈ V.nonunits := by
@@ -548,12 +536,6 @@ theorem IsCentre.dom {V : ValuationSubring F} {z : X} (h : IsCentre φ V z) :
     ∀ s ∈ maximalIdeal (X.presheaf.stalk z), algebraMap (X.presheaf.stalk z) X.functionField s ∈ (VK φ V).nonunits :=
   fun s hs => (mem_VK_nonunits_iff φ V _).2 (h.2 s hs)
 
-theorem isCentre_of_VK (φ : F ≃+* X.functionField) {V : ValuationSubring F} {z : X}
-    (hsub : ∀ s : X.presheaf.stalk z, algebraMap (X.presheaf.stalk z) X.functionField s ∈ VK φ V)
-    (hdom : ∀ s ∈ maximalIdeal (X.presheaf.stalk z),
-      algebraMap (X.presheaf.stalk z) X.functionField s ∈ (VK φ V).nonunits) : IsCentre φ V z :=
-  ⟨(forall_mem_VK_iff φ V z).1 hsub, fun s hs => (mem_VK_nonunits_iff φ V _).1 (hdom s hs)⟩
-
 theorem IsCentre.mem {V : ValuationSubring F} {z : X} (h : IsCentre φ V z) (s : X.presheaf.stalk z) :
     locHom φ z s ∈ V := h.1 (locHom_mem φ z s)
 
@@ -607,21 +589,6 @@ theorem eval_clause_of_isCentre {z : X} (h : IsCentre φ (VP A P) z) :
   have hV : locHom φ z s ∈ VP A P := h.mem s
   refine ⟨mem_of_mem_VP hV, evalAt_mem_of_mem_VP hV, ?_⟩
   rw [← isUnit_VP_iff A P _ hV, ← h.isUnit_iff, isUnit_iff_exists_mul_eq_one φ z s]
-
-theorem isCentre_of_eval_clause {z : X}
-    (h : ∀ f : F, f ∈ SemistableModel.localRing X φ z →
-      f ∈ P.toValuationSubring ∧ ∃ hA : P.evalAt f ∈ A,
-        (IsUnit (⟨P.evalAt f, hA⟩ : ↥A) ↔ ∃ g ∈ SemistableModel.localRing X φ z, f * g = 1)) :
-    IsCentre φ (VP A P) z := by
-  have hmem : ∀ s : X.presheaf.stalk z, locHom φ z s ∈ VP A P := fun s => by
-    obtain ⟨hf, hA, -⟩ := h _ (locHom_mem φ z s)
-    exact ⟨hf, by rw [← evalAt_eq_evalHom P hf]; exact hA⟩
-  refine ⟨fun f ⟨s, hs⟩ => hs ▸ hmem s, fun s hs => ?_⟩
-  rw [mem_nonunits_iff_not_isUnit _ (hmem s), isUnit_VP_iff A P _ (hmem s)]
-  obtain ⟨hf, hA, hiff⟩ := h _ (locHom_mem φ z s)
-  intro hu
-  have := (isUnit_iff_exists_mul_eq_one φ z s).2 (hiff.1 hu)
-  exact hs this
 
 end EvalClause
 p2m_reactivate "P2MW.S_AlgebraicCurve_mem_localRing_of_specializes_of_mem_integers_of_forall_mem_toValuationSubring_of_isIntegrallyClosed.M3aGlue"

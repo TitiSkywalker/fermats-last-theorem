@@ -73,23 +73,6 @@ lemma exists_normal_level {X : Type} {f : G → X} (hf : IsLevelConstantSr₁ r 
   obtain ⟨F, hle, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S F₀ hF₀
   exact ⟨F, hF, hN, fun g s hs => h g s (IntermediateField.fixingSubgroup_antitone hle hs)⟩
 
-lemma exists_normal_level₂ {X : Type} {f : G × G → X} (hf : IsLevelConstantSr₂ r S f) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), F.IsUnramifiedOutside S ∧ Normal ℚ F ∧
-      ∀ g g' s s', s ∈ levelSubgroup r F → s' ∈ levelSubgroup r F → f (g * s, g' * s') = f (g, g') := by
-  obtain ⟨F₀, hF₀, h⟩ := hf
-  obtain ⟨F, hle, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S F₀ hF₀
-  exact ⟨F, hF, hN, fun g g' s s' hs hs' =>
-    h g g' s s' (IntermediateField.fixingSubgroup_antitone hle hs) (IntermediateField.fixingSubgroup_antitone hle hs')⟩
-
-lemma apply_mul_left_eq {X : Type} {f : G → X} (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F]
-    (h : ∀ g s, s ∈ levelSubgroup r F → f (g * s) = f g) (g s : G) (hs : s ∈ levelSubgroup r F) : f (s * g) = f g := by
-  haveI := levelSubgroup_normal r F
-  have h1 : g⁻¹ * s * g ∈ levelSubgroup r F := by
-    have := Subgroup.Normal.conj_mem inferInstance s hs g⁻¹
-    rwa [inv_inv] at this
-  have h2 := h g (g⁻¹ * s * g) h1
-  rwa [← mul_assoc, ← mul_assoc, mul_inv_cancel, one_mul] at h2
-
 private lemma _root_.CycBaseLES.finite_range {X : Type} {f : G → X} (hf : IsLevelConstantSr₁ r S f) : (Set.range f).Finite := by
   obtain ⟨F, hF, hN, h⟩ := exists_normal_level r S hf
   haveI := hN
@@ -162,19 +145,6 @@ lemma exists_lift (hdiv : ∀ x : E, ∃ y : E, (p : k) • y = x) {c : G → E}
   choose sec hsec using hdiv
   exact ⟨sec ∘ c, hc.comp sec, fun g => hsec (c g)⟩
 
-lemma cocycle_level {c : G → E} (hc : c ∈ cocycles₁ E) (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F]
-    (h : ∀ g s, s ∈ levelSubgroup r F → c (g * s) = c g) :
-    (∀ s ∈ levelSubgroup r F, c s = 0) ∧ ∀ g, ∀ s ∈ levelSubgroup r F, E.ρ s (c g) = c g := by
-  have h0 : ∀ s ∈ levelSubgroup r F, c s = 0 := by
-    intro s hs
-    have h1 := h 1 s hs
-    rw [one_mul, cocycles₁_map_one ⟨c, hc⟩ |> fun e => (show c 1 = 0 from e)] at h1
-    exact h1
-  refine ⟨h0, fun g s hs => ?_⟩
-  have h1 := (mem_cocycles₁_iff c).mp hc s g
-  rw [apply_mul_left_eq r F h g s hs, h0 s hs, add_zero] at h1
-  exact h1.symm
-
 end smooth
 
 end CycBaseLES
@@ -193,14 +163,11 @@ variable {k : Type} [CommRing k] {G : Type} [Group G] (r : G →* (AlgebraicClos
 private def _root_.CycBaseLES.val (t : repTorsionP p E) : E := t.1
 
 p2m_export "CycBaseLES" "val"
-lemma val_ρ (g : G) (t : repTorsionP p E) : val E p ((repTorsionP p E).ρ g t) = E.ρ g (val E p t) := rfl
-
 lemma p_smul_val (t : repTorsionP p E) : (p : k) • val E p t = 0 := (Submodule.mem_torsionBy_iff _ _).mp t.2
 
 lemma val_injective : Function.Injective (val E p) := fun _ _ h => Subtype.ext h
 
 lemma val_add (t t' : repTorsionP p E) : val E p (t + t') = val E p t + val E p t' := rfl
-lemma val_sub (t t' : repTorsionP p E) : val E p (t - t') = val E p t - val E p t' := rfl
 lemma val_zero : val E p (0 : repTorsionP p E) = 0 := rfl
 
 def mkT (e : E) (he : (p : k) • e = 0) : repTorsionP p E := ⟨e, (Submodule.mem_torsionBy_iff _ _).mpr he⟩
@@ -586,29 +553,6 @@ lemma δbar_injective : Function.Injective (δbar r S E p hsm hdiv) := by
     rfl
   rw [hx]
   exact (Submodule.Quotient.mk_eq_zero _).mpr (Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top)
-
-theorem finrank_eq :
-    (FiniteDimensional (ZMod p) (continuousH2Sr r S (repTorsionP p E)) ↔
-        (FiniteDimensional (ZMod p) (↥(continuousH1Sr r S E) ⧸ ((p : k) • (⊤ : Submodule k ↥(continuousH1Sr r S E)))) ∧
-          FiniteDimensional (ZMod p) ↥(Submodule.torsionBy k (continuousH2Sr r S E) (p : k)))) ∧
-      (FiniteDimensional (ZMod p) (continuousH2Sr r S (repTorsionP p E)) →
-        Module.finrank (ZMod p) (continuousH2Sr r S (repTorsionP p E)) =
-          Module.finrank (ZMod p) (↥(continuousH1Sr r S E) ⧸ ((p : k) • (⊤ : Submodule k ↥(continuousH1Sr r S E)))) +
-            Module.finrank (ZMod p) ↥(Submodule.torsionBy k (continuousH2Sr r S E) (p : k))) := by
-  have hinj := δbar_injective r S E p hsm hdiv
-  have hsurj := ιStar_surjective r S E p hsm hdiv
-  have hex := range_δbar_eq_ker_ιStar r S E p hsm hdiv
-  refine ⟨⟨fun hV => ⟨Module.Finite.of_injective _ hinj, Module.Finite.of_surjective _ hsurj⟩, fun ⟨hU, hW⟩ => ?_⟩, fun hV => ?_⟩
-  ·
-    haveI : Module.Finite (ZMod p) ↥(LinearMap.ker (ιStar r S E p)) := by
-      rw [← hex]; exact Module.Finite.of_surjective _ (LinearMap.surjective_rangeRestrict _)
-    haveI : Module.Finite (ZMod p) (continuousH2Sr r S (repTorsionP p E) ⧸ LinearMap.ker (ιStar r S E p)) :=
-      Module.Finite.equiv ((ιStar r S E p).quotKerEquivOfSurjective hsurj).symm
-    exact Module.Finite.of_submodule_quotient (LinearMap.ker (ιStar r S E p))
-  · haveI := hV
-    have h1 := (ιStar r S E p).finrank_range_add_finrank_ker
-    rw [LinearMap.range_eq_top.mpr hsurj, finrank_top, ← hex, LinearMap.finrank_range_of_inj hinj] at h1
-    omega
 
 end exact
 p2m_reactivate "P2MW.S_groupCohomology_exists_kummer_connecting_maps_continuousHSr_of_smooth_of_divisible.CycBaseLES"

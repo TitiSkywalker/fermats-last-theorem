@@ -304,16 +304,6 @@ theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0)
         ≫ (projModelAffineOpenCoverCR R W.toProjective).openCover.f i :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).1 x
 
-theorem kw_ev_map_one (hΔF : algebraMap R F W.Δ ≠ 0)
-    (h : (kw_lrAptb_tF (R := R) F ≫ (kwZeroSect R W).1) ≫ projModelStrCR W.toProjective
-        = kw_lrAptb_tF (R := R) F) :
-    kw_ev_e W F hΔF ⟨kw_lrAptb_tF (R := R) F ≫ (kwZeroSect R W).1, h⟩ = 0 := by
-  obtain ⟨k, ψₖ, hs⟩ := kw_ev_factor W F hΔF
-    ⟨kw_lrAptb_tF (R := R) F ≫ (kwZeroSect R W).1, h⟩
-  apply WeierstrassCurve.Projective.Point.ext
-  rw [WeierstrassCurve.Projective.Point.zero_point, kw_ev_point W F hΔF _ k ψₖ hs]
-  exact WeierstrassProjModel.kw_a2_map_one W F k ψₖ hs
-
 theorem kw_ev_pin_map_mul_of_ne (hΔF : algebraMap R F W.Δ ≠ 0)
     (m : pullback (projModelStrCR W.toProjective) (projModelStrCR W.toProjective)
           ⟶ projModelCR W.toProjective)

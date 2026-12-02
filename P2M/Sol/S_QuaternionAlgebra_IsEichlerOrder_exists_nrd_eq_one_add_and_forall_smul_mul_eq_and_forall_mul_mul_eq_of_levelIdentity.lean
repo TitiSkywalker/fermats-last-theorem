@@ -23,12 +23,6 @@ namespace DCb
 
 variable {a b : ℚ}
 
-theorem sl2Lines {F : Type*} [Field F]
-    (I I' : Submodule (Matrix (Fin 2) (Fin 2) F) (Matrix (Fin 2) (Fin 2) F))
-    (hI0 : I ≠ ⊥) (hI1 : I ≠ ⊤) (hI'0 : I' ≠ ⊥) (hI'1 : I' ≠ ⊤) :
-    ∃ g : Matrix (Fin 2) (Fin 2) F, g.det = 1 ∧ (g - 1) * (g - 1) = 0 ∧ g ≠ 1 ∧ ∀ A ∈ I, A * g ∈ I' :=
-  Matrix.exists_det_eq_one_unipotent_forall_mul_mem_of_ne_bot_of_ne_top I I' hI0 hI1 hI'0 hI'1
-
 theorem zsmul_eq_ratCast_smul (n : ℤ) (x : ℍ[ℚ, a, b]) : n • x = (n : ℚ) • x :=
   (Int.cast_smul_eq_zsmul ℚ n x).symm
 
@@ -112,23 +106,6 @@ theorem cast_eq_one_of_unipotent {p : ℕ} [Fact p.Prime] {g : Matrix (Fin 2) (F
     · have : lam = 1 := by rwa [mul_self_eq_zero, sub_eq_zero] at h
       rw [hg, this, one_smul]
     · exact absurd h one_ne_zero
-
-theorem exists_nrd_add_zsmul {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {x w : ℍ[ℚ, a, b]}
-    (hx : x ∈ Λ) (hw : w ∈ Λ) (m : ℤ) :
-    ∃ j : ℤ, nrd (x + m • w) = nrd x + (m : ℚ) * (j : ℚ) := by
-  obtain ⟨n₁, hn₁⟩ := (hΛ.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hx).1
-  obtain ⟨n₂, hn₂⟩ := (hΛ.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hw).1
-  obtain ⟨n₃, hn₃⟩ := (hΛ.exists_intCast_eq_nrd_and_exists_intCast_eq_trd (add_mem hx hw)).1
-  refine ⟨n₃ - n₁ - n₂ + m * n₂, ?_⟩
-  have key : nrd (x + m • w) = nrd x + (m : ℚ) * (nrd (x + w) - nrd x - nrd w) + (m : ℚ) ^ 2 * nrd w := by
-    rw [zsmul_eq_ratCast_smul]
-    obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-    obtain ⟨w₀, w₁, w₂, w₃⟩ := w
-    simp only [nrd, QuaternionAlgebra.re_add, QuaternionAlgebra.imI_add, QuaternionAlgebra.imJ_add,
-      QuaternionAlgebra.imK_add, QuaternionAlgebra.re_smul, QuaternionAlgebra.imI_smul,
-      QuaternionAlgebra.imJ_smul, QuaternionAlgebra.imK_smul, smul_eq_mul]
-    ring
-  rw [key, ← hn₁, ← hn₂, ← hn₃]; push_cast; ring
 
 end DCb
 

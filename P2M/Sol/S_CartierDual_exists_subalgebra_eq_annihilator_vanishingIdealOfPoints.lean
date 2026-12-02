@@ -19,12 +19,6 @@ variable {L : Type*} [CommRing L] [Algebra F L]
 
 abbrev vanishingIdeal (S : Set (A →ₐ[F] L)) : Ideal A := HopfAlgebra.vanishingIdealOfPoints S
 
-theorem mem_vanishingIdeal_iff (S : Set (A →ₐ[F] L)) (a : A) :
-    a ∈ vanishingIdeal S ↔ ∀ ν ∈ S, ν a = 0 := Iff.rfl
-
-theorem vanishingIdeal_antitone {S T : Set (A →ₐ[F] L)} (h : S ⊆ T) :
-    vanishingIdeal T ≤ vanishingIdeal S := fun _ ha ν hν => ha ν (h hν)
-
 noncomputable def convPt (ν ν' : A →ₐ[F] L) : A →ₐ[F] L :=
   (Algebra.TensorProduct.lmul' F (S := L)).comp
     ((Algebra.TensorProduct.map ν ν').comp (Bialgebra.comulAlgHom F A))
@@ -51,9 +45,6 @@ theorem counit_eq_zero_of_mem_vanishingIdeal {S : Set (A →ₐ[F] L)} (hS : one
 noncomputable abbrev liftPt (S : Set (A →ₐ[F] L)) (ν : A →ₐ[F] L) (hν : ν ∈ S) :
     (A ⧸ vanishingIdeal S) →ₐ[F] L :=
   HopfAlgebra.liftPoint S ν hν
-
-theorem liftPt_mk (S : Set (A →ₐ[F] L)) (ν : A →ₐ[F] L) (hν : ν ∈ S) (a : A) :
-    liftPt S ν hν (Ideal.Quotient.mk (vanishingIdeal S) a) = ν a := rfl
 
 private noncomputable abbrev _root_.P2MMultE.evalPair (S : Set (A →ₐ[F] L)) (ν ν' : A →ₐ[F] L) (hν : ν ∈ S) (hν' : ν' ∈ S) :
     (A ⧸ vanishingIdeal S) ⊗[F] (A ⧸ vanishingIdeal S) →ₐ[F] L :=
@@ -115,9 +106,6 @@ noncomputable def liftFun (I : Ideal A) (θ : Module.Dual F A) (hθ : ∀ a ∈ 
     Module.Dual F (A ⧸ I) :=
   (I.restrictScalars F).liftQ θ (fun a ha => (LinearMap.mem_ker).2 (hθ a ha))
 
-theorem liftFun_mk (I : Ideal A) (θ : Module.Dual F A) (hθ : ∀ a ∈ I, θ a = 0) (a : A) :
-    liftFun I θ hθ (Ideal.Quotient.mk I a) = θ a := rfl
-
 theorem dualDistrib_tmul_eq_comp_map (I : Ideal A) (θ θ' : Module.Dual F A)
     (hθ : ∀ a ∈ I, θ a = 0) (hθ' : ∀ a ∈ I, θ' a = 0) (x : A ⊗[F] A) :
     TensorProduct.dualDistrib F A A (θ ⊗ₜ[F] θ') x
@@ -154,9 +142,6 @@ noncomputable def charSub (S : Set (A →ₐ[F] L)) (hS1 : onePt ∈ S)
     intro a ha
     rw [CartierDual.algebraMap_apply, counit_eq_zero_of_mem_vanishingIdeal hS1 ha, zero_mul]
 
-theorem mem_charSub_iff {S : Set (A →ₐ[F] L)} {hS1 hSmul hsep} {θ : CartierDual F A} :
-    θ ∈ charSub S hS1 hSmul hsep ↔ ∀ a ∈ vanishingIdeal S, θ a = 0 := Iff.rfl
-
 theorem comp_antipode_mem_charSub {S : Set (A →ₐ[F] L)} {hS1 hSmul hsep}
     (hSinv : ∀ ν, ν ∈ S → ∃ ν' ∈ S, ν'.toLinearMap = ν.toLinearMap ∘ₗ HopfAlgebraStruct.antipode (R := F))
     {θ : CartierDual F A} (hθ : θ ∈ charSub S hS1 hSmul hsep) (a : A) (ha : a ∈ vanishingIdeal S) :
@@ -192,42 +177,6 @@ noncomputable abbrev evQ (S : Submonoid (WithConv (A →ₐ[F] L))) :
 theorem evQ_tmul (S : Submonoid (WithConv (A →ₐ[F] L))) (c : L) (a : A) (ν : ↥S) :
     evQ S (c ⊗ₜ[F] Ideal.Quotient.mk _ a) ν = c * (WithConv.ofConv ν.1) a :=
   HopfAlgebra.evalQuot_tmul S c a ν
-
-noncomputable def ptL (ν : A →ₐ[F] L) : L ⊗[F] A →ₐ[L] L :=
-  Algebra.TensorProduct.lift (Algebra.ofId L L) ν (fun _ _ => Commute.all _ _)
-
-theorem ptL_tmul (ν : A →ₐ[F] L) (c : L) (a : A) : ptL ν (c ⊗ₜ[F] a) = c * ν a := by
-  simp only [ptL, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.algebraMap_self,
-    RingHom.id_apply]
-
-theorem evQ_map_mk (S : Submonoid (WithConv (A →ₐ[F] L))) (x : L ⊗[F] A) (ν : ↥S) :
-    evQ S (Algebra.TensorProduct.map (AlgHom.id L L) (Ideal.Quotient.mkₐ F (vanishingIdeal (ptSet S))) x) ν
-      = ptL (WithConv.ofConv ν.1) x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero, Pi.zero_apply]
-  | tmul c a =>
-    rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Ideal.Quotient.mkₐ_eq_mk, evQ_tmul, ptL_tmul]
-  | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
-
-theorem ptL_conv (ν ν' : A →ₐ[F] L) (x : L ⊗[F] A) :
-    ptL (convPt ν ν') x
-      = Algebra.TensorProduct.lmul' L (S := L)
-          (Algebra.TensorProduct.map (ptL ν) (ptL ν') (Coalgebra.comul (R := L) x)) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul c a =>
-    rw [ptL_tmul, convPt_apply, TensorProduct.comul_tmul]
-    have hc : Coalgebra.comul (R := L) c = (1 : L) ⊗ₜ[L] c := by simp
-    rw [hc]
-    induction (Coalgebra.comul (R := F) a) using TensorProduct.induction_on with
-    | zero => simp only [map_zero, TensorProduct.tmul_zero, mul_zero]
-    | tmul a₁ a₂ =>
-      rw [TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul, Algebra.TensorProduct.map_tmul,
-        Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lmul'_apply_tmul,
-        Algebra.TensorProduct.lmul'_apply_tmul, ptL_tmul, ptL_tmul]
-      ring
-    | add x y hx hy => simp only [map_add, TensorProduct.tmul_add, mul_add, hx, hy]
-  | add x y hx hy => simp only [map_add, hx, hy]
 
 end AlgIso
 
@@ -662,44 +611,6 @@ noncomputable def Ψ [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ 
     MonoidAlgebra L ↥S ≃ₐ[L] L ⊗[F] ↥(CSub h) :=
   AlgEquiv.ofBijective (ΨHom h) (ΨHom_bijective h hev)
 
-theorem Ψ_single [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) (ν : ↥S) (c : L) :
-    Ψ h hev (MonoidAlgebra.single ν c) = c • dElt h ν := ΨHom_single h ν c
-
-noncomputable def extL (h : PtHyp S) (Φ : ↥(CSub h) →ₐ[F] L) : L ⊗[F] ↥(CSub h) →ₐ[L] L :=
-  Algebra.TensorProduct.lift (Algebra.ofId L L) Φ (fun _ _ => Commute.all _ _)
-
-theorem extL_tmul (h : PtHyp S) (Φ : ↥(CSub h) →ₐ[F] L) (c : L) (θ : ↥(CSub h)) :
-    extL h Φ (c ⊗ₜ[F] θ) = c * Φ θ := by
-  simp only [extL, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply, Algebra.algebraMap_self, RingHom.id_apply]
-
-noncomputable def resF (h : PtHyp S) (Φ' : L ⊗[F] ↥(CSub h) →ₐ[L] L) : ↥(CSub h) →ₐ[F] L :=
-  (Φ'.restrictScalars F).comp Algebra.TensorProduct.includeRight
-
-theorem resF_apply (h : PtHyp S) (Φ' : L ⊗[F] ↥(CSub h) →ₐ[L] L) (θ : ↥(CSub h)) :
-    resF h Φ' θ = Φ' ((1 : L) ⊗ₜ[F] θ) := rfl
-
-noncomputable def extEquiv (h : PtHyp S) : (↥(CSub h) →ₐ[F] L) ≃ (L ⊗[F] ↥(CSub h) →ₐ[L] L) where
-  toFun := extL h
-  invFun := resF h
-  left_inv Φ := by
-    apply AlgHom.ext; intro θ
-    rw [resF_apply, extL_tmul, one_mul]
-  right_inv Φ' := by
-    apply Algebra.TensorProduct.ext'
-    intro c θ
-    rw [extL_tmul, resF_apply]
-    have : c ⊗ₜ[F] θ = c • ((1 : L) ⊗ₜ[F] θ) := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    rw [this, map_smul, smul_eq_mul]
-
-noncomputable def ptChar [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S)) :
-    (↥(CSub h) →ₐ[F] L) ≃ (↥S →* L) :=
-  (extEquiv h).trans (((Ψ h hev).arrowCongr AlgEquiv.refl).symm.trans (MonoidAlgebra.lift L L ↥S).symm)
-
-theorem ptChar_apply [Finite ↥S] (h : PtHyp S) (hev : Function.Bijective (evQ S))
-    (Φ : ↥(CSub h) →ₐ[F] L) (ν : ↥S) : ptChar h hev Φ ν = extL h Φ (dElt h ν) := by
-  show extL h Φ ((Ψ h hev) (MonoidAlgebra.single ν 1)) = _
-  rw [Ψ_single, one_smul]
-
 end Points
 
 end P2MMultE
@@ -726,14 +637,6 @@ theorem ofDualQ_apply (h : PtHyp S) (φ : Module.Dual F (QS S)) (a : A) :
   have h2 := LinearMap.congr_fun this (Ideal.Quotient.mk _ a)
   rw [toDualQ_mk] at h2
   exact h2
-
-theorem range_ofDualQ (h : PtHyp S) : LinearMap.range (ofDualQ h) = (CSub h).toSubmodule := by
-  apply le_antisymm
-  · rintro _ ⟨φ, rfl⟩; exact ofDualQ_mem h φ
-  · intro θ hθ
-    refine ⟨toDualQ h ⟨θ, hθ⟩, ?_⟩
-    apply CartierDual.ext; intro a
-    rw [ofDualQ_apply, toDualQ_mk]
 
 noncomputable def mulDualQ (h : PtHyp S) (θ : ↥(CSub h)) : Module.Dual F (QS S ⊗[F] QS S) :=
   toDualQ h θ ∘ₗ LinearMap.mul' F (QS S)

@@ -92,10 +92,6 @@ theorem isKfSmooth_fnTwist (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     (hφ : IsKfSmooth F φ) : IsKfSmooth F (fnTwist F η φ) :=
   isSmoothVector_rightTranslationFn_mul hηKf hφ
 
-theorem twistedCentralChar_one (Z : Subgroup (AdeleRing (𝓞 F) F)ˣ) (ξ : Z →* ℂˣ) :
-    twistedCentralChar F Z ξ 1 = ξ := by
-  ext z; simp [twistedCentralChar]
-
 theorem isIdeleClassChar_one : IsIdeleClassChar (𝓞 F) F (1 : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) :=
   fun _ => rfl
 

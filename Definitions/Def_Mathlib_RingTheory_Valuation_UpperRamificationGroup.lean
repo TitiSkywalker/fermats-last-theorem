@@ -194,11 +194,6 @@ theorem upperRamificationGroup_of_nonpos {v : ℚ} (h : v ≤ 0) :
     upperRamificationGroup R G 0 = lowerRamificationGroup R G 0 :=
   upperRamificationGroup_of_nonpos le_rfl
 
-theorem upperRamificationGroup_zero_eq_ker :
-    upperRamificationGroup R G 0 =
-      MonoidHom.ker (MulSemiringAction.toRingAut G (ResidueField R)) :=
-  upperRamificationGroup_zero.trans lowerRamificationGroup_zero_eq_ker
-
 theorem upperRamificationGroup_le_zero (v : ℚ) :
     upperRamificationGroup R G v ≤ lowerRamificationGroup R G 0 :=
   lowerRamificationGroup_le_zero _
@@ -255,9 +250,6 @@ variable (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
 noncomputable def herbrandPhi (A : ValuationSubring L) (u : ℚ) : ℚ :=
   IsLocalRing.herbrandPhi A (A.decompositionSubgroup K) u
 
-noncomputable def herbrandPsi (A : ValuationSubring L) (v : ℚ) : ℚ :=
-  IsLocalRing.herbrandPsi A (A.decompositionSubgroup K) v
-
 noncomputable def upperRamificationGroup (A : ValuationSubring L) (v : ℚ) :
     Subgroup (A.decompositionSubgroup K) :=
   IsLocalRing.upperRamificationGroup A (A.decompositionSubgroup K) v
@@ -272,18 +264,6 @@ theorem upperRamificationGroup_zero :
   have h1 : A.upperRamificationGroup K 0 = A.lowerRamificationGroup K 0 :=
     IsLocalRing.upperRamificationGroup_zero
   rw [h1, lowerRamificationGroup_zero]
-
-theorem upperRamificationGroup_le_inertiaSubgroup (v : ℚ) :
-    A.upperRamificationGroup K v ≤ A.inertiaSubgroup K := by
-  have h1 : A.upperRamificationGroup K v ≤ A.lowerRamificationGroup K 0 :=
-    IsLocalRing.upperRamificationGroup_le_zero v
-  rwa [lowerRamificationGroup_zero] at h1
-
-theorem upperRamificationGroup_antitone [Finite (A.decompositionSubgroup K)] :
-    Antitone (A.upperRamificationGroup K) := by
-  intro v w hvw
-  exact IsLocalRing.upperRamificationGroup_antitone
-    (R := A) (G := A.decompositionSubgroup K) hvw
 
 end ValuationSubring
 

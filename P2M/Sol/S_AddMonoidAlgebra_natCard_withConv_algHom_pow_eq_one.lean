@@ -28,9 +28,6 @@ noncomputable def convEquivChar :
     erw [AddMonoidAlgebra.comul_single]
     simp
 
-theorem convEquivChar_apply (φ : WithConv (AddMonoidAlgebra k M →ₐ[k] A)) (x : Multiplicative M) :
-    convEquivChar k M A φ x = φ.ofConv (single (Multiplicative.toAdd x) 1) := rfl
-
 end Char
 
 section Count

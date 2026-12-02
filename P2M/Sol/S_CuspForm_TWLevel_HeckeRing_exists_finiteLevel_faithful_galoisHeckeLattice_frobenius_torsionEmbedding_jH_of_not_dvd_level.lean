@@ -612,10 +612,6 @@ p2m_reactivate "P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_ga
 noncomputable def star : Gal →* AddAut (Fin b → Tor L H p n) :=
   DistribMulAction.toAddAut' Gal (TwTor L H p n b δ)
 
-theorem coe_star_apply (σ : Gal) (x : Fin b → Tor L H p n) (i : Fin b) :
-    ((star L H p n b δ σ x i : Tor L H p n) : ModularCurve.JH L H) =
-      ModularCurve.diamondHBar L H (δ σ) (σ • ((x i : Tor L H p n) : ModularCurve.JH L H)) := rfl
-
 end Star
 p2m_reactivate "P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice.DualLattice P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice.IsSummandEmbedding P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice.TwTor"
 
@@ -628,21 +624,6 @@ theorem baseChange_comm {P Q : Module.End R V} (h : P * Q = Q * P) :
     (P.baseChange A) ∘ₗ (Q.baseChange A) = (Q.baseChange A) ∘ₗ (P.baseChange A) := by
   show P.baseChange A * Q.baseChange A = Q.baseChange A * P.baseChange A
   rw [← LinearMap.baseChange_mul, ← LinearMap.baseChange_mul, h]
-
-theorem exists_baseChange_sub_eq_smul (P : Module.End R V) (c : R)
-    (hP : ∀ v : V, ∃ w : V, P v - v = c • w) (z : A ⊗[R] V) :
-    ∃ w : A ⊗[R] V, P.baseChange A z - z = (algebraMap R A c) • w := by
-  induction z using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
-  | tmul a v =>
-    obtain ⟨w, hw⟩ := hP v
-    refine ⟨a ⊗ₜ w, ?_⟩
-    rw [LinearMap.baseChange_tmul, ← TensorProduct.tmul_sub, hw, algebraMap_smul,
-      TensorProduct.tmul_smul]
-  | add x y hx hy =>
-    obtain ⟨wx, hwx⟩ := hx
-    obtain ⟨wy, hwy⟩ := hy
-    exact ⟨wx + wy, by rw [map_add, add_sub_add_comm, hwx, hwy, smul_add]⟩
 
 end BaseChange
 p2m_reactivate "P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice.DualLattice P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice.IsSummandEmbedding P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice P2MW.S_CuspForm_TWLevel_HeckeRing_exists_finiteLevel_faithful_galoisHeckeLattice_frobenius_torsionEmbedding_jH_of_not_dvd_level.A2Lattice.TwTor"

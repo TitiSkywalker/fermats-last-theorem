@@ -62,26 +62,6 @@ theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transpos
   show ((((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ)ᵀ = _
   exact Matrix.transpose_transpose _
 
-theorem dualWhittakerFn3_translate {R : Type*} (W : GL (Fin 3) A → R) (h : GL (Fin 3) A) :
-    dualWhittakerFn3 (fun x => W (x * h)) = fun X => dualWhittakerFn3 W (X * transposeInv3 h) := by
-  funext X
-  rw [dualWhittakerFn3_apply, dualWhittakerFn3_apply, transposeInv3_mul, transposeInv3_transposeInv3, mul_assoc]
-
-theorem embedMat2_transpose (M : Matrix (Fin 2) (Fin 2) A) : embedMat2 Mᵀ = (embedMat2 M)ᵀ := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
-
-theorem transposeInv3_iotaGL (h : GL (Fin 2) A) :
-    transposeInv3 (iotaGL h) = iotaGL (transposeInvN (Fin 2) h) := by
-  refine Units.ext ?_
-  rw [transposeInv3_coe, ← map_inv, coe_iotaGL, coe_iotaGL, coe_transposeInvN, embedMat2_transpose]
-
-theorem det_transposeInvN (h : GL (Fin 2) A) :
-    Matrix.GeneralLinearGroup.det (transposeInvN (Fin 2) h) = (Matrix.GeneralLinearGroup.det h)⁻¹ := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_transposeInvN, Matrix.det_transpose,
-    ← Matrix.GeneralLinearGroup.val_det_apply, map_inv]
-
 theorem transposeInv3_upperUnipotent3 (x : A) :
     transposeInv3 (upperUnipotent3 x 0 0 : GL (Fin 3) A) = lowerUnipotent21 (-x) := by
   have h := transposeInv3_lowerUnipotent21 (A := A) (-x)
@@ -139,34 +119,6 @@ theorem qC_ne_zero : (Ideal.absNorm v.asIdeal : ℂ) ≠ 0 := by
   rw [← qC_eq, Complex.ofReal_ne_zero]
   exact (qR_pos v).ne'
 
-theorem norm_eq_zpow_of_v_eq_exp (x : v.adicCompletion ℚ) (m : ℤ) (hx : Valued.v x = WithZero.exp m) :
-    ‖x‖ = qR v ^ m := by
-  rw [NumberField.FinitePlace.norm_def, hx, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero,
-    NNReal.coe_zpow, qR]
-  congr 1
-
-theorem coe_modulus_eq_norm (x : v.adicCompletion ℚ) :
-    ((LanglandsTunnell.TateLocal.modulus x : ℝ≥0) : ℝ) = ‖x‖ := by
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v x, coe_nnnorm]
-
-theorem exists_modulus_eq_zpow {x : v.adicCompletion ℚ} (hx : x ≠ 0) :
-    ∃ d : ℤ, ((LanglandsTunnell.TateLocal.modulus x : ℝ≥0) : ℝ) = qR v ^ d := by
-  have hv : Valued.v x ≠ (0 : WithZero (Multiplicative ℤ)) := (Valuation.ne_zero_iff _).mpr hx
-  refine ⟨Multiplicative.toAdd (WithZero.unzero hv), ?_⟩
-  rw [coe_modulus_eq_norm]
-  refine norm_eq_zpow_of_v_eq_exp v x _ ?_
-  rw [WithZero.exp, ofAdd_toAdd, WithZero.coe_unzero]
-
-theorem cpow_of_eq_zpow {c : ℝ} {d : ℤ} (hc : c = qR v ^ d) (w : ℂ) :
-    ((c : ℝ) : ℂ) ^ w = (Ideal.absNorm v.asIdeal : ℂ) ^ ((d : ℂ) * w) := by
-  have hq0 : (0 : ℝ) ≤ qR v := (qR_pos v).le
-  have hlog : Complex.log ((qR v : ℝ) : ℂ) * (d : ℂ) = ((Real.log (qR v) * d : ℝ) : ℂ) := by
-    rw [← Complex.ofReal_log hq0]; push_cast; ring
-  have him : (Complex.log ((qR v : ℝ) : ℂ) * (d : ℂ)).im = 0 := by
-    rw [hlog, Complex.ofReal_im]
-  rw [← qC_eq, Complex.cpow_mul w (by rw [him]; exact neg_lt_zero.mpr Real.pi_pos) (by rw [him]; exact Real.pi_pos.le),
-    Complex.cpow_intCast, ← Complex.ofReal_zpow, ← hc]
-
 end LocalField
 
 section Topology
@@ -216,23 +168,6 @@ scoped instance : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (HeightOneSpec
 theorem secondCountableTopology_localGL : SecondCountableTopology G :=
   Units.isEmbedding_embedProduct.isInducing.secondCountableTopology
 
-theorem sFinite_unipHaar :
-    letI := localGLBorel ℚ v
-    ∀ (μN : Measure ↥(unip v)) [μN.IsHaarMeasure], SFinite μN := by
-  intro μN _
-  haveI := locallyCompactSpace_localGL ℚ v
-  haveI := secondCountableTopology_localGL v
-  haveI : SigmaCompactSpace ↥(unip v) := (isClosed_unip v).sigmaCompactSpace
-  infer_instance
-
-theorem sFinite_localHaar :
-    letI := localGLBorel ℚ v
-    ∀ (μ₂ : Measure G) [μ₂.IsHaarMeasure], SFinite μ₂ := by
-  intro μ₂ _
-  haveI := locallyCompactSpace_localGL ℚ v
-  haveI := secondCountableTopology_localGL v
-  infer_instance
-
 theorem isMulRightInvariant_unipHaar :
     letI := localGLBorel ℚ v
     ∀ (μN : Measure ↥(unip v)) [μN.IsHaarMeasure], μN.IsMulRightInvariant := by
@@ -242,37 +177,6 @@ theorem isMulRightInvariant_unipHaar :
   have h : (fun y : ↥(unip v) => y * x) = fun y => x * y := funext fun y => unip_comm v y x
   rw [h]
   exact map_mul_left_eq_self μN x
-
-theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
-  rw [Units.continuous_iff]
-  have hc : ∀ i j : Fin 2, Continuous fun g : G => (g : Mat) i j := fun i j =>
-    (Units.continuous_val).matrix_elem i j
-  have hci : ∀ i j : Fin 2, Continuous fun g : G => ((g⁻¹ : G) : Mat) i j := fun i j =>
-    (Units.continuous_coe_inv).matrix_elem i j
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
-        Matrix.cons_val_fin_one] <;>
-      first | exact continuous_const | exact hc _ _
-  · have h : ∀ g : G, ((((iotaGL g : G₃)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F) = embedMat2 ((g⁻¹ : G) : Mat) :=
-      fun g => by rw [← map_inv, coe_iotaGL]
-    simp_rw [h]
-    refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
-      first | exact continuous_const | exact hci _ _
-
-theorem continuous_transposeInvN : Continuous fun g : G => transposeInvN (Fin 2) g := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · have : (Units.val ∘ fun g : G => transposeInvN (Fin 2) g) = fun g : G => (((g⁻¹ : G) : Mat))ᵀ :=
-      funext fun g => coe_transposeInvN (Fin 2) g
-    rw [this]
-    exact Units.continuous_coe_inv.matrix_transpose
-  · have : (fun g : G => (((transposeInvN (Fin 2) g)⁻¹ : G) : Mat)) = fun g : G => ((g : G) : Mat)ᵀ :=
-      funext fun g => coe_inv_transposeInvN (Fin 2) g
-    rw [this]
-    exact Units.continuous_val.matrix_transpose
 
 theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
     {α : Type*} [TopologicalSpace α]
@@ -284,17 +188,6 @@ theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] 
   · intro y hy
     have := hf (x⁻¹ * y) hy x
     rwa [mul_inv_cancel_left] at this
-
-theorem continuous_modulus_det : Continuous fun g : G =>
-    ((LanglandsTunnell.TateLocal.modulus ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
-        HeightOneSpectrum.adicCompletion ℚ v) : ℝ) : ℂ) := by
-  have : (fun g : G => ((LanglandsTunnell.TateLocal.modulus
-      ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ v)ˣ) :
-        HeightOneSpectrum.adicCompletion ℚ v) : ℝ) : ℂ)) = fun g : G => ((‖(g : Mat).det‖ : ℝ) : ℂ) := by
-    funext g
-    rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
-  rw [this]
-  exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
 
 end Topology
 
@@ -317,80 +210,20 @@ def δR (g : G) : ℝ :=
 
 theorem δC_eq (g : G) : δC g = ((δR g : ℝ) : ℂ) := rfl
 
-theorem δR_nonneg (g : G) : 0 ≤ δR g := NNReal.coe_nonneg _
-
 theorem δR_mul (g h : G) : δR (g * h) = δR g * δR h := by
   simp only [δR, map_mul, Units.val_mul, LanglandsTunnell.TateLocal.modulus_mul, NNReal.coe_mul]
 
 theorem δC_mul (g h : G) : δC (g * h) = δC g * δC h := by
   rw [δC_eq, δR_mul, Complex.ofReal_mul, ← δC_eq, ← δC_eq]
 
-theorem δC_ne_zero (g : G) : δC g ≠ 0 := by
-  rw [δC_eq, Complex.ofReal_ne_zero, δR, NNReal.coe_ne_zero]
-  exact LanglandsTunnell.TateLocal.modulus_ne_zero (Units.ne_zero _)
-
-theorem δC_one : δC (1 : G) = 1 := by
-  simp [δC]
-
 theorem δC_unipotentGL2 (x : F) : δC (unipotentGL2 x : G) = 1 := by
   simp [δC, det_unipotentGL2]
-
-theorem δC_transposeInvN_mul (h : G) : δC (transposeInvN (Fin 2) h) * δC h = 1 := by
-  rw [← δC_mul, ← δC_one (v := v)]
-  simp only [δC, map_mul, det_transposeInvN, inv_mul_cancel, map_one]
-
-theorem δC_mul_cpow (g h : G) (r : ℂ) : (δC (g * h)) ^ r = δC g ^ r * δC h ^ r := by
-  rw [δC_mul, δC_eq, δC_eq, Complex.mul_cpow_ofReal_nonneg (δR_nonneg g) (δR_nonneg h)]
 
 def rsPrim (W : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) (g : G) : ℂ :=
   (W (iotaGL g) * w g) * δC g ^ (s - 1 / 2)
 
 def rsDual (w₀p : G) (W : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) (g : G) : ℂ :=
   (dualWhittakerFn3 W (iotaGL g) * (δC g * w (w₀p * transposeInvN (Fin 2) g))) * δC g ^ (s - 1 / 2)
-
-theorem rsPrim_add_left (W₁ W₂ : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) :
-    rsPrim (W₁ + W₂) w s = rsPrim W₁ w s + rsPrim W₂ w s := by
-  funext g; simp only [rsPrim, Pi.add_apply]; ring
-
-theorem rsPrim_add_right (W : LocalGL3 v → ℂ) (w₁ w₂ : G → ℂ) (s : ℂ) :
-    rsPrim W (w₁ + w₂) s = rsPrim W w₁ s + rsPrim W w₂ s := by
-  funext g; simp only [rsPrim, Pi.add_apply]; ring
-
-theorem rsPrim_smul_left (c : ℂ) (W : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) :
-    rsPrim (c • W) w s = fun g => c * rsPrim W w s g := by
-  funext g; simp only [rsPrim, Pi.smul_apply, smul_eq_mul]; ring
-
-theorem rsPrim_smul_right (c : ℂ) (W : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) :
-    rsPrim W (c • w) s = fun g => c * rsPrim W w s g := by
-  funext g; simp only [rsPrim, Pi.smul_apply, smul_eq_mul]; ring
-
-theorem rsPrim_zero_left (w : G → ℂ) (s : ℂ) : rsPrim (0 : LocalGL3 v → ℂ) w s = fun _ => 0 := by
-  funext g; simp [rsPrim]
-
-theorem rsPrim_zero_right (W : LocalGL3 v → ℂ) (s : ℂ) : rsPrim W (0 : G → ℂ) s = fun _ => 0 := by
-  funext g; simp [rsPrim]
-
-theorem rsDual_add_left (w₀p : G) (W₁ W₂ : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) :
-    rsDual w₀p (W₁ + W₂) w s = rsDual w₀p W₁ w s + rsDual w₀p W₂ w s := by
-  funext g; simp only [rsDual, dualWhittakerFn3_apply, Pi.add_apply]; ring
-
-theorem rsDual_add_right (w₀p : G) (W : LocalGL3 v → ℂ) (w₁ w₂ : G → ℂ) (s : ℂ) :
-    rsDual w₀p W (w₁ + w₂) s = rsDual w₀p W w₁ s + rsDual w₀p W w₂ s := by
-  funext g; simp only [rsDual, Pi.add_apply]; ring
-
-theorem rsDual_smul_left (w₀p : G) (c : ℂ) (W : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) :
-    rsDual w₀p (c • W) w s = fun g => c * rsDual w₀p W w s g := by
-  funext g; simp only [rsDual, dualWhittakerFn3_apply, Pi.smul_apply, smul_eq_mul]; ring
-
-theorem rsDual_smul_right (w₀p : G) (c : ℂ) (W : LocalGL3 v → ℂ) (w : G → ℂ) (s : ℂ) :
-    rsDual w₀p W (c • w) s = fun g => c * rsDual w₀p W w s g := by
-  funext g; simp only [rsDual, Pi.smul_apply, smul_eq_mul]; ring
-
-theorem rsDual_zero_left (w₀p : G) (w : G → ℂ) (s : ℂ) : rsDual w₀p (0 : LocalGL3 v → ℂ) w s = fun _ => 0 := by
-  funext g; simp [rsDual, dualWhittakerFn3_apply]
-
-theorem rsDual_zero_right (w₀p : G) (W : LocalGL3 v → ℂ) (s : ℂ) : rsDual w₀p W (0 : G → ℂ) s = fun _ => 0 := by
-  funext g; simp [rsDual]
 
 theorem rsPrim_unip_mul {W : LocalGL3 v → ℂ}
     (hW : IsGL3PsiWhittakerFn (NumberField.StandardAddChar.psiLocal ℚ v)⁻¹ W) {w : G → ℂ}
@@ -436,59 +269,6 @@ theorem rsDual_unip_mul {w₀p : G} (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) {W
         ring
     _ = (dualWhittakerFn3 W (iotaGL g) * (δC g * w (w₀p * transposeInvN (Fin 2) g))) * δC g ^ (s - 1 / 2) := by
         rw [← AddChar.map_add_eq_mul, add_neg_cancel, AddChar.map_zero_eq_one, one_mul]
-
-theorem measurable_rsPrim {W : LocalGL3 v → ℂ} (hWc : Continuous W) {w : G → ℂ} (hwc : Continuous w) (s : ℂ) :
-    Measurable[localGLBorel ℚ v] (rsPrim W w s) := by
-  letI : MeasurableSpace G := localGLBorel ℚ v
-  haveI : BorelSpace G := borelSpace_localGLBorel ℚ v
-  have h1 : Continuous fun g : G => W (iotaGL g) := hWc.comp (continuous_iotaGL v)
-  exact ((h1.mul hwc).measurable).mul ((continuous_modulus_det v).measurable.pow_const _)
-
-theorem measurable_rsDual (w₀p : G) {W : LocalGL3 v → ℂ} (hWc : Continuous W) {w : G → ℂ} (hwc : Continuous w)
-    (s : ℂ) : Measurable[localGLBorel ℚ v] (rsDual w₀p W w s) := by
-  letI : MeasurableSpace G := localGLBorel ℚ v
-  haveI : BorelSpace G := borelSpace_localGLBorel ℚ v
-  have h1 : Continuous fun g : G => dualWhittakerFn3 W (iotaGL g) := by
-    have : (fun g : G => dualWhittakerFn3 W (iotaGL g)) =
-        fun g : G => W ((longWeyl3 : G₃) * iotaGL (transposeInvN (Fin 2) g)) := by
-      funext g
-      rw [dualWhittakerFn3_apply, transposeInv3_iotaGL]
-    rw [this]
-    exact hWc.comp (continuous_const.mul ((continuous_iotaGL v).comp (continuous_transposeInvN v)))
-  have h2 : Continuous fun g : G => w (w₀p * transposeInvN (Fin 2) g) :=
-    hwc.comp (continuous_const.mul (continuous_transposeInvN v))
-  exact ((h1.mul ((continuous_modulus_det v).mul h2)).measurable).mul
-    ((continuous_modulus_det v).measurable.pow_const _)
-
-theorem rsPrim_translate (W : LocalGL3 v → ℂ) (w : G → ℂ) (h : G) (s : ℂ) :
-    rsPrim (fun x => W (x * iotaGL h)) (fun g => w (g * h)) s =
-      fun g => δC h ^ (1 / 2 - s) * rsPrim W w s (g * h) := by
-  funext g
-  have hc : δC h ^ (1 / 2 - s) * δC h ^ (s - 1 / 2) = 1 := by
-    rw [← Complex.cpow_add _ _ (δC_ne_zero h), sub_add_sub_cancel, sub_self, Complex.cpow_zero]
-  simp only [rsPrim]
-  rw [map_mul, δC_mul_cpow]
-  linear_combination -(W (iotaGL g * iotaGL h) * w (g * h) * δC g ^ (s - 1 / 2)) * hc
-
-theorem rsDual_translate (w₀p : G) (W : LocalGL3 v → ℂ) (w : G → ℂ) (h : G) (s : ℂ) :
-    rsDual w₀p (fun x => W (x * iotaGL h)) (fun g => w (g * h)) s =
-      fun g => δC h ^ (1 / 2 + s) * rsDual w₀p W w s (g * transposeInvN (Fin 2) h) := by
-  funext g
-  set h' : G := transposeInvN (Fin 2) h with hh'
-  have hcc : δC h' * δC h = 1 := δC_transposeInvN_mul h
-  have hpow : δC h' ^ (s - 1 / 2) * δC h ^ (s - 1 / 2) = 1 := by
-    rw [δC_eq, δC_eq, ← Complex.mul_cpow_ofReal_nonneg (δR_nonneg _) (δR_nonneg _), ← δC_eq, ← δC_eq, hcc,
-      Complex.one_cpow]
-  have hsplit : δC h ^ (1 / 2 + s) = δC h ^ (s - 1 / 2) * δC h := by
-    rw [show (1 : ℂ) / 2 + s = (s - 1 / 2) + 1 by ring, Complex.cpow_add _ _ (δC_ne_zero h), Complex.cpow_one]
-  have h1 : dualWhittakerFn3 (fun x => W (x * iotaGL h)) (iotaGL g) = dualWhittakerFn3 W (iotaGL (g * h')) := by
-    rw [dualWhittakerFn3_translate, transposeInv3_iotaGL, map_mul]
-  have h2 : w₀p * transposeInvN (Fin 2) g * h = w₀p * transposeInvN (Fin 2) (g * h') := by
-    rw [transposeInvN_mul, hh', transposeInvN_transposeInvN, mul_assoc]
-  simp only [rsDual]
-  rw [h1, h2, δC_mul_cpow, δC_mul, hsplit]
-  linear_combination (-(dualWhittakerFn3 W (iotaGL (g * h')) * δC g * w (w₀p * transposeInvN (Fin 2) (g * h')) *
-      δC g ^ (s - 1 / 2))) * ((δC h' ^ (s - 1 / 2) * δC h ^ (s - 1 / 2)) * hcc + hpow)
 
 end Integrand
 
@@ -624,9 +404,6 @@ theorem exists_lt_re_and_eval_cpow_neg_ne_zero (N : ℕ) (hN : 1 < N) (Q : Polyn
   have := pow_right_injective₀ (by positivity) hN'.ne' habs
   omega
 
-theorem exists_lt_re_and_eval_cpow_ne_zero (N : ℕ) (hN : 1 < N) (Q : Polynomial ℂ) (hQ : Q ≠ 0) :
-    ∃ s : ℂ, Q.eval (((N : ℕ) : ℂ) ^ s) ≠ 0 := exists_eval_cpow_ne_zero N hN Q hQ
-
 theorem core_fixed (N : ℕ) (hN : 1 < N)
     (M Md Λ₀ Ψ₀ Ψd₀ Λ Ψ Ψd : ℂ → ℂ)
 
@@ -747,29 +524,6 @@ section Generic
 
 variable {G : Type*} [Group G]
 
-theorem translate_mem_span (f : G → ℂ) (h : G) {W : G → ℂ}
-    (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
-    (fun g : G => W (g * h)) ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h')) := by
-  induction hW using Submodule.span_induction with
-  | mem W hWm =>
-      obtain ⟨h', rfl⟩ := hWm
-      exact Submodule.subset_span ⟨h * h', funext fun g => by simp only [mul_assoc]⟩
-  | zero => exact Submodule.zero_mem _
-  | add W₁ W₂ _ _ h₁ h₂ =>
-      have : (fun g : G => (W₁ + W₂) (g * h)) = (fun g : G => W₁ (g * h)) + fun g : G => W₂ (g * h) := rfl
-      rw [this]; exact Submodule.add_mem _ h₁ h₂
-  | smul a W _ h₁ =>
-      have : (fun g : G => (a • W) (g * h)) = a • fun g : G => W (g * h) := rfl
-      rw [this]; exact Submodule.smul_mem _ a h₁
-
-theorem span_le_span_of_mem (f W₀ : G → ℂ)
-    (h₀ : f ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h'))) :
-    Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h')) ≤
-      Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h')) := by
-  refine Submodule.span_le.mpr ?_
-  rintro _ ⟨h, rfl⟩
-  exact translate_mem_span W₀ h h₀
-
 theorem law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a * g) = χ * f g) {W : G → ℂ}
     (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
     ∀ g : G, W (a * g) = χ * W g := by
@@ -784,41 +538,6 @@ theorem law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a
   | smul c W _ h₁ => intro g; simp only [Pi.smul_apply, smul_eq_mul, h₁ g]; ring
 
 variable [TopologicalSpace G] [ContinuousMul G]
-
-theorem exists_open_stabilizer_of_mem_span (f : G → ℂ) (K : Subgroup G) (hK : IsOpen (K : Set G))
-    (hf : ∀ k ∈ K, ∀ g : G, f (g * k) = f g) {W : G → ℂ}
-    (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
-    ∃ U : Subgroup G, IsOpen (U : Set G) ∧ ∀ k ∈ U, ∀ g : G, W (g * k) = W g := by
-  induction hW using Submodule.span_induction with
-  | mem W hWm =>
-      obtain ⟨h, rfl⟩ := hWm
-      refine ⟨K.comap (MulAut.conj h⁻¹).toMonoidHom, ?_, ?_⟩
-      · have hc : Continuous fun k : G => h⁻¹ * k * h⁻¹⁻¹ :=
-          (continuous_const.mul continuous_id).mul continuous_const
-        have hset : ((K.comap (MulAut.conj h⁻¹).toMonoidHom : Subgroup G) : Set G) =
-            (fun k : G => h⁻¹ * k * h⁻¹⁻¹) ⁻¹' (K : Set G) := by
-          ext k
-          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
-            SetLike.mem_coe]
-        rw [hset]
-        exact hK.preimage hc
-      · intro k hk g
-        rw [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] at hk
-        show f (g * k * h) = f (g * h)
-        rw [show g * k * h = g * h * (h⁻¹ * k * h) by simp only [mul_assoc, mul_inv_cancel_left]]
-        exact hf _ hk (g * h)
-  | zero => exact ⟨⊤, by simp, fun _ _ _ => rfl⟩
-  | add W₁ W₂ _ _ h₁ h₂ =>
-      obtain ⟨U₁, hU₁, hW₁⟩ := h₁
-      obtain ⟨U₂, hU₂, hW₂⟩ := h₂
-      refine ⟨U₁ ⊓ U₂, ?_, ?_⟩
-      · rw [Subgroup.coe_inf]; exact hU₁.inter hU₂
-      · intro k hk g
-        rw [Subgroup.mem_inf] at hk
-        simp only [Pi.add_apply, hW₁ k hk.1 g, hW₂ k hk.2 g]
-  | smul c W _ h₁ =>
-      obtain ⟨U, hU, hWU⟩ := h₁
-      exact ⟨U, hU, fun k hk g => by simp only [Pi.smul_apply, hWU k hk g]⟩
 
 end Generic
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_mem_span_rsLocalIntegral_dual_mul_eq_mul_of_rsGlobalIntegral_realisation.ExistGlobRS"

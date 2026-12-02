@@ -228,9 +228,6 @@ theorem closure_T_U_neg_one_eq : Subgroup.closure gens = Gamma0 3 := by
   rw [← Gamma0Three.closure_schreierGens]
   exact (Subgroup.closure_le _).mpr Gamma0Three.schreierGens_subset_closure_gens
 
-theorem mem_closure_gens {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 3) : γ ∈ Subgroup.closure gens :=
-  closure_T_U_neg_one_eq ▸ hγ
-
 end A2Gamma0Three
 p2m_reactivate "P2MW.S_CongruenceSubgroup_closure_T_U_neg_one_eq_Gamma0_three.A2Gamma0Three.Gamma0Three P2MW.S_CongruenceSubgroup_closure_T_U_neg_one_eq_Gamma0_three.A2Gamma0Three"
 

@@ -28,13 +28,6 @@ theorem comapQuotientMap_injective (f : G' →* G) (K : Subgroup G) :
   rw [QuotientGroup.eq, Subgroup.mem_comap, map_mul, map_inv]
   exact hab
 
-theorem index_comap_of_quotient_surjective (f : G' →* G) (K : Subgroup G) [K.FiniteIndex]
-    (hsurj : Function.Surjective (comapQuotientMap f K)) :
-    (K.comap f).index = K.index := by
-  have e : G' ⧸ (K.comap f) ≃ G ⧸ K :=
-    Equiv.ofBijective _ ⟨comapQuotientMap_injective f K, hsurj⟩
-  simp only [Subgroup.index, Nat.card_congr e]
-
 noncomputable def seedSection (f : G' →* G) (K : Subgroup G)
     (hsurj : Function.Surjective (comapQuotientMap f K)) :
     G ⧸ K → G :=
@@ -119,19 +112,6 @@ theorem transfer_nat_inj (f : G' →* G) {K : Subgroup G} [K.FiniteIndex] (ψ : 
       = Quotient.out ((g')⁻¹ • q') from
         Subgroup.IsComplement.leftQuotientEquiv_apply Quotient.out_eq' _]
   simp only [smul_eq_mul, map_mul, map_inv]
-
-theorem comapQuotientMap_surjective_of_index_eq (f : G' →* G) (K : Subgroup G)
-    [K.FiniteIndex] [(K.comap f).FiniteIndex]
-    (hidx : (K.comap f).index = K.index) :
-    Function.Surjective (comapQuotientMap f K) := by
-  have hfin : Finite (G ⧸ K) := Nat.finite_of_card_ne_zero Subgroup.FiniteIndex.index_ne_zero
-  have hfin' : Finite (G' ⧸ K.comap f) :=
-    Nat.finite_of_card_ne_zero Subgroup.FiniteIndex.index_ne_zero
-  letI := Fintype.ofFinite (G ⧸ K)
-  letI := Fintype.ofFinite (G' ⧸ K.comap f)
-  exact ((Fintype.bijective_iff_injective_and_card _).mpr
-    ⟨comapQuotientMap_injective f K, by
-      rw [← Nat.card_eq_fintype_card, ← Nat.card_eq_fintype_card]; exact hidx⟩).surjective
 
 end NatInj
 
@@ -247,14 +227,6 @@ theorem compensator_mem_GammaH (σ' : Gamma0 M') :
     ext; exact h11
   rw [hu]
   exact H.one_mem
-
-omit [NeZero ℓ] [NeZero d] [NeZero M'] in
-
-theorem conjLowerMat_one' :
-    conjLowerMat d (1 : SL(2, ℤ)) (dvd_zero _) = 1 := by
-  apply Matrix.SpecialLinearGroup.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;> simp [conjLowerMat]
 
 omit [NeZero ℓ] [NeZero d] [NeZero M'] in
 

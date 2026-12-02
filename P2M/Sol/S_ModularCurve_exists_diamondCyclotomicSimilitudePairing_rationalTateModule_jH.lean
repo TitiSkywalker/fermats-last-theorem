@@ -199,22 +199,6 @@ theorem e_natCast_zsmul_right (k : ℕ) (c : ℕ) (u v : J) (hu : ((p ^ k : ℕ)
     rw [Nat.cast_succ, add_smul, one_smul, E.add_right k u _ _ hu (zsmul_torsion _ hv) hv, ih,
       pow_succ]
 
-omit [IsAlgClosed K] in
-
-theorem e_zsmul_left_eq_right (k : ℕ) (a : ℤ) (u v : J) (hu : ((p ^ k : ℕ) : ℤ) • u = 0)
-    (hv : ((p ^ k : ℕ) : ℤ) • v = 0) : E.e k (a • u) v = E.e k u (a • v) := by
-
-  have hpk : (0 : ℤ) < ((p ^ k : ℕ) : ℤ) := by exact_mod_cast pow_pos hp.out.pos k
-  set b : ℕ := (a % ((p ^ k : ℕ) : ℤ)).toNat with hb
-  have hb' : (b : ℤ) = a % ((p ^ k : ℕ) : ℤ) := by
-    rw [hb, Int.toNat_of_nonneg (Int.emod_nonneg _ hpk.ne')]
-  have hred : ∀ w : J, ((p ^ k : ℕ) : ℤ) • w = 0 → a • w = (b : ℤ) • w := by
-    intro w hw
-    conv_lhs => rw [← Int.mul_ediv_add_emod a ((p ^ k : ℕ) : ℤ)]
-    rw [add_smul, mul_comm, mul_smul, hw, smul_zero, zero_add, hb']
-  rw [hred u hu, hred v hv, E.e_natCast_zsmul_left k b u v hu hv,
-    E.e_natCast_zsmul_right k b u v hu hv]
-
 noncomputable def seq (x y : TateModule p J) (k : ℕ) : ℤ :=
   ((dlog p k (E.e k ((x : ℕ → J) k) ((y : ℕ → J) k))).val : ℤ)
 
@@ -338,22 +322,6 @@ theorem form_baseChange_adjoint (F F' : Module.End ℤ_[p] (TateModule p J))
     | add w w' hw hw' => rw [map_add, map_add, map_add, hw, hw']
   | add z z' hz hz' =>
     rw [map_add, map_add, LinearMap.add_apply, hz, hz', map_add, LinearMap.add_apply]
-
-theorem form_baseChange_scale (G : Module.End ℤ_[p] (TateModule p J)) (q : ℕ)
-    (h : ∀ x y, E.pair (G x) (G y) = (q : ℤ_[p]) * E.pair x y)
-    (z w : ℚ_[p] ⊗[ℤ_[p]] TateModule p J) :
-    E.form (G.baseChange ℚ_[p] z) (G.baseChange ℚ_[p] w) = (q : ℚ_[p]) • E.form z w := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp
-  | tmul a x =>
-    induction w using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a' y =>
-      rw [LinearMap.baseChange_tmul, LinearMap.baseChange_tmul, form_tmul, form_tmul, h,
-        mul_smul, Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul]
-    | add w w' hw hw' => rw [map_add, map_add, map_add, hw, hw', smul_add]
-  | add z z' hz hz' =>
-    rw [map_add, map_add, LinearMap.add_apply, hz, hz', map_add, LinearMap.add_apply, smul_add]
 
 theorem exists_smul_eq_one_tmul (z : ℚ_[p] ⊗[ℤ_[p]] TateModule p J) :
     ∃ (s : nonZeroDivisors ℤ_[p]) (t : TateModule p J),

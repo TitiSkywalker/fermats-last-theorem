@@ -120,40 +120,6 @@ theorem finrank_eq_sum_of_equiv_pi {k : Type _} [Field k] {ι : Type _} [Fintype
   haveI : ∀ i, Module.Free k (W i) := fun i => Module.Free.of_divisionRing k (W i)
   rw [e.finrank_eq, Module.finrank_pi_fintype]
 
-theorem len_zero (K : Type) [Field K] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of K))
-    (L : RelativeGroupLaw K f) (M : A.Modules) {KM : Scheme.{0}} (κ : KM ⟶ A) (N : A.Modules)
-    (𝒦 : A.OrderedAffineCover) (y' : KM) :
-    len K f L M κ N 𝒦 y' 0 =
-    letI y : A := κ.base y'
-    letI R : Type := ↥(A.presheaf.stalk y)
-    letI bR : Spec (CommRingCat.of R) ⟶ A := A.fromSpecStalk y
-    letI tR : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of K) := bR ≫ f
-    letI xR : SchemeHomOver tR f := ⟨bR, rfl⟩
-    letI FR : (pullback f tR).Modules :=
-      (Scheme.Modules.pullback (sliceAt f xR)).obj
-        (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N)
-    letI _ : IsAffineHom (pullback.fst f tR) := MorphismProperty.pullback_fst _ _ inferInstance
-    letI 𝒦R : (pullback f tR).OrderedAffineCover := 𝒦.comap (pullback.fst f tR)
-    letI G := OModulePresheaf.ofModules (pullback.snd f tR) FR
-    (Module.length R (G.H0 𝒦R)).toNat := rfl
-
-theorem len_succ (K : Type) [Field K] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of K))
-    (L : RelativeGroupLaw K f) (M : A.Modules) {KM : Scheme.{0}} (κ : KM ⟶ A) (N : A.Modules)
-    (𝒦 : A.OrderedAffineCover) (y' : KM) (i : ℕ) :
-    len K f L M κ N 𝒦 y' (i + 1) =
-    letI y : A := κ.base y'
-    letI R : Type := ↥(A.presheaf.stalk y)
-    letI bR : Spec (CommRingCat.of R) ⟶ A := A.fromSpecStalk y
-    letI tR : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of K) := bR ≫ f
-    letI xR : SchemeHomOver tR f := ⟨bR, rfl⟩
-    letI FR : (pullback f tR).Modules :=
-      (Scheme.Modules.pullback (sliceAt f xR)).obj
-        (mumfordBundle f L M ⊗ (Scheme.Modules.pullback (pullback.snd f f)).obj N)
-    letI _ : IsAffineHom (pullback.fst f tR) := MorphismProperty.pullback_fst _ _ inferInstance
-    letI 𝒦R : (pullback f tR).OrderedAffineCover := 𝒦.comap (pullback.fst f tR)
-    letI G := OModulePresheaf.ofModules (pullback.snd f tR) FR
-    (Module.length R (G.HSucc 𝒦R i)).toNat := rfl
-
 theorem alt_sum_succ (a : ℕ → ℤ) (g : ℕ) :
     ∑ q ∈ Finset.range (g + 1), (-1 : ℤ) ^ q * a q = a 0 + ∑ i ∈ Finset.range g, (-1 : ℤ) ^ (i + 1) * a (i + 1) := by
   rw [Finset.sum_range_succ', pow_zero, one_mul, add_comm]

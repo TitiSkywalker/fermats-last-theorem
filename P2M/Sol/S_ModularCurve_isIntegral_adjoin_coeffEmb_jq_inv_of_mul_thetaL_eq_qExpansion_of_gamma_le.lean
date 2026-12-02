@@ -84,24 +84,6 @@ theorem D_ne_zero : 𝓓 ≠ 0 := by
   rw [h0, map_zero] at h1
   exact zero_ne_one h1
 
-theorem E4_ne_zero : 𝓔₄ ≠ 0 := by
-  intro h
-  have h1 : PowerSeries.coeff 0 (qExpansion 1 (ModularForm.E₄ : ℍ → ℂ)) = 1 :=
-    EisensteinSeries.E_qExpansion_coeff_zero _ ⟨2, rfl⟩
-  have h0 : qExpansion 1 (ModularForm.E₄ : ℍ → ℂ) = 0 :=
-    HahnSeries.ofPowerSeries_injective (h.trans (map_zero _).symm)
-  rw [h0, map_zero] at h1
-  exact zero_ne_one h1
-
-theorem E6_ne_zero : 𝓔₆ ≠ 0 := by
-  intro h
-  have h1 : PowerSeries.coeff 0 (qExpansion 1 (ModularForm.E₆ : ℍ → ℂ)) = 1 :=
-    EisensteinSeries.E_qExpansion_coeff_zero _ ⟨3, rfl⟩
-  have h0 : qExpansion 1 (ModularForm.E₆ : ℍ → ℂ) = 0 :=
-    HahnSeries.ofPowerSeries_injective (h.trans (map_zero _).symm)
-  rw [h0, map_zero] at h1
-  exact zero_ne_one h1
-
 theorem discr_laurent : 1728 * 𝓓 = 𝓔₄ ^ 3 - 𝓔₆ ^ 2 := by
   have hfun : (1728 : ℂ) • (ModularForm.discriminant : ℍ → ℂ) =
       ⇑(ModularForm.E₄.pow 3) - ⇑(ModularForm.E₆.pow 2) := by
@@ -762,18 +744,6 @@ theorem qL_Gform_mul (f : CuspForm (Γ : Subgroup (GL (Fin 2) ℝ)) 2) :
   exact h
 
 p2m_open "ModularCurve~coeffEmb_jq"
-
-theorem thetaL_coeff' {L : Type*} [Field L] (x : LaurentSeries L) (m : ℤ) :
-    (thetaL L x).coeff m = (m : L) * x.coeff m := by
-  rw [thetaL_apply, HahnSeries.coeff_single_mul, one_mul, LaurentSeries.derivative_apply,
-    LaurentSeries.hasseDeriv_coeff]
-  simp only [Nat.cast_one, sub_add_cancel, Ring.choose_one_right, zsmul_eq_mul]
-
-theorem coeffMap_thetaL {L₁ L₂ : Type*} [Field L₁] [Field L₂] (σ : L₁ →+* L₂)
-    (x : LaurentSeries L₁) :
-    coeffMap σ (thetaL L₁ x) = thetaL L₂ (coeffMap σ x) := by
-  ext m
-  simp only [coeffMap_coeff, thetaL_coeff', map_mul, map_intCast]
 
 theorem coeffEmb_jq : coeffEmb ℂ jq = qL ⇑E₄ ^ 3 / qL Δ := by
   have h := ModularCurve.jqModC_eq_qExpansion_E4_cube_div_discriminant

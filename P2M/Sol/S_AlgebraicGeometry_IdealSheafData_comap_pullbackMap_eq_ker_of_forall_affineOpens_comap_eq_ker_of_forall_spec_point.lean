@@ -85,9 +85,6 @@ noncomputable def eV (V : H.affineOpens) : pullback f (V.2.fromSpec ≫ πH) ≅
 theorem eV_hom_ι (V : H.affineOpens) : (eV f πH V).hom ≫ ((pullback.snd f πH) ⁻¹ᵁ V.1).ι = mV f πH V :=
   IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _
 
-theorem mV_snd (V : H.affineOpens) : mV f πH V ≫ pullback.snd f πH = pullback.snd _ _ ≫ V.2.fromSpec :=
-  bcMap_snd _ _ _ _ _ _
-
 end chart
 
 theorem ker_comp_iso_comap {Z A B : Scheme.{u}} (i : Z ⟶ A) [IsClosedImmersion i] (e : A ≅ B) :

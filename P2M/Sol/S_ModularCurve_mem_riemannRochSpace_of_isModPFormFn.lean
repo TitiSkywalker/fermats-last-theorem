@@ -55,9 +55,6 @@ theorem adicValuation_algebraMap {c : K} (hc : c ≠ 0) : w.adicValuation (algeb
   rw [h1, one_mul] at this
   exact lt_irrefl _ this
 
-theorem ord_algebraMap {c : K} (hc : c ≠ 0) : w.ord (algebraMap K FF c) = 0 := by
-  rw [Place.ord, adicValuation_algebraMap w hc, WithZero.log_one, neg_zero]
-
 theorem ord_sub_algebraMap_eq_zero_of_ord_pos {t : FF} (ht : t ≠ 0) {c : K} (hc : c ≠ 0) (h : 0 < w.ord t) :
     w.ord (t - algebraMap K FF c) = 0 := by
   have hv : w.adicValuation t < w.adicValuation (algebraMap K FF c) := by
@@ -70,13 +67,6 @@ theorem ord_sub_algebraMap_eq_of_ord_neg {t : FF} (ht : t ≠ 0) (c : K) (h : w.
   have hv : w.adicValuation (algebraMap K FF c) < w.adicValuation t :=
     lt_of_le_of_lt (w.adicValuation_algebraMap_le_one c) ((ord_neg_iff w ht).1 h)
   rw [Place.ord, Place.ord, Valuation.map_sub_eq_of_lt_left _ hv]
-
-theorem ord_eq_zero_of_ord_sub_algebraMap_pos {t : FF} {c : K} (hc : c ≠ 0) (htc : t - algebraMap K FF c ≠ 0)
-    (h : 0 < w.ord (t - algebraMap K FF c)) : w.ord t = 0 := by
-  have hv : w.adicValuation (t - algebraMap K FF c) < w.adicValuation (algebraMap K FF c) := by
-    rw [adicValuation_algebraMap w hc]; exact (ord_pos_iff w htc).1 h
-  have : t = (t - algebraMap K FF c) + algebraMap K FF c := by ring
-  rw [Place.ord, this, Valuation.map_add_eq_of_lt_right _ hv, adicValuation_algebraMap w hc, WithZero.log_one, neg_zero]
 
 end Ord
 

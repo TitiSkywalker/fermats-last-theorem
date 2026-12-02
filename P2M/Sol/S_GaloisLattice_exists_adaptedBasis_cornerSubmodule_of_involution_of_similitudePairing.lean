@@ -40,11 +40,6 @@ noncomputable abbrev bc (p : ℕ) [Fact p.Prime] (T : Type) [AddCommGroup T] [Mo
 
 theorem bc_toV (f : Module.End ℤ_[p] T) (x : T) : bc p T f (toV p T x) = toV p T (f x) := rfl
 
-theorem bc_tmul (f : Module.End ℤ_[p] T) (a : ℚ_[p]) (x : T) :
-    bc p T f (a ⊗ₜ x) = a ⊗ₜ (f x) := rfl
-
-theorem bc_apply (f : Module.End ℤ_[p] T) : bc p T f = f.baseChange ℚ_[p] := rfl
-
 section inj
 variable [Module.Free ℤ_[p] T]
 
@@ -120,8 +115,6 @@ noncomputable def ψ (p : ℕ) [Fact p.Prime] (T : Type) [AddCommGroup T] [Modul
   (bc p T).comp (Algebra.lsmul ℤ_[p] ℤ_[p] T)
 
 theorem ψ_apply (t : 𝕋) : ψ p T 𝕋 t = bc p T (Algebra.lsmul ℤ_[p] ℤ_[p] T t) := rfl
-
-theorem ψ_tmul (t : 𝕋) (a : ℚ_[p]) (x : T) : ψ p T 𝕋 t (a ⊗ₜ x) = a ⊗ₜ (t • x) := rfl
 
 theorem ψ_toV (t : 𝕋) (x : T) : ψ p T 𝕋 t (toV p T x) = toV p T (t • x) := rfl
 
@@ -356,9 +349,6 @@ noncomputable def toRLin (f : Module.End ℤ_[p] T) (hf : ∀ (g : ι₀) (x : T
     show bc p T f ((r : Module.End ℚ_[p] (V p T)) v) = (r : Module.End ℚ_[p] (V p T)) (bc p T f v)
     rw [← Module.End.mul_apply, ← commute_bc_of_mem_R A f hf r.2, Module.End.mul_apply]
 
-theorem toRLin_apply (f : Module.End ℤ_[p] T) (hf : ∀ (g : ι₀) (x : T), f (A g x) = A g (f x))
-    (v : V p T) : toRLin A f hf v = bc p T f v := rfl
-
 theorem comm_A_of_comm_𝕋 {op : ι₀ → 𝕋} (hop : ∀ (g : ι₀) (x : T), op g • x = A g x)
     (f : Module.End ℤ_[p] T) (hf : ∀ (t : 𝕋) (x : T), f (t • x) = t • f x) :
     ∀ (g : ι₀) (x : T), f (A g x) = A g (f x) := by
@@ -419,10 +409,6 @@ theorem apply_eq_smul_of_toV (f : Module.End ℤ_[p] T) (c : ℤ_[p]) {v : V p T
   apply toV_injective (p := p)
   rw [← bc_toV, ← hx, map_smul, hv, toV_smul, smul_comm, hx]
 
-theorem bc_toV_eq_smul (f : Module.End ℤ_[p] T) (c : ℤ_[p]) {x : T} (hx : f x = c • x) :
-    bc p T f (toV p T x) = (c : ℚ_[p]) • toV p T x := by
-  rw [bc_toV, hx, toV_smul]
-
 end Core
 
 end OrdLat
@@ -459,9 +445,6 @@ noncomputable def cornerRestrict (f : M →ₗ[B] M) :
   map_smul' z x := Subtype.ext (by
     show f ((z : B) • (x : M)) = (z : B) • f (x : M)
     exact map_smul f _ _)
-
-theorem coe_cornerRestrict (f : M →ₗ[B] M) (x : cornerSubmodule (M := M) (S.e i)) :
-    ((cornerRestrict S i f x : cornerSubmodule (M := M) (S.e i)) : M) = f x := rfl
 
 theorem exists_smul_add_smul_of_corner (v0 v1 : cornerSubmodule (M := M) (S.e i))
     (hsp : ∀ x : cornerSubmodule (M := M) (S.e i), ∃ z0 z1 : S.CornerRing i, x = z0 • v0 + z1 • v1)

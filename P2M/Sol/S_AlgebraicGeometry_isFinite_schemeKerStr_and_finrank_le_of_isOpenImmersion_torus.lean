@@ -27,18 +27,6 @@ abbrev redHom : (Fin t → ℤ) →+ (Fin t → ZMod m) :=
 abbrev red : R k t →ₐ[k] Rm k t m :=
   AddMonoidAlgebra.mapDomainAlgHom k k (redHom t m)
 
-theorem red_surjective [NeZero m] : Function.Surjective (red k t m) := by
-  intro x
-  induction x using AddMonoidAlgebra.induction_linear with
-  | zero => exact ⟨0, map_zero _⟩
-  | add x y hx hy => obtain ⟨a, rfl⟩ := hx; obtain ⟨b, rfl⟩ := hy; exact ⟨a + b, map_add _ _ _⟩
-  | single v c =>
-    refine ⟨single (fun i => (v i).val) c, ?_⟩
-    rw [AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
-    congr 1
-    funext i
-    simp [redHom]
-
 theorem finrank_Rm [NeZero m] : Module.finrank k (Rm k t m) = m ^ t := by
   rw [show Module.finrank k (Rm k t m) = Fintype.card (Fin t → ZMod m) from ?_]
   · simp [ZMod.card]

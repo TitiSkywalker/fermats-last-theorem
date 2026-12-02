@@ -82,40 +82,6 @@ theorem mem_of_pow_eq_one {L : Type*} [Field L] (A : ValuationSubring L) {z : L}
       exact eq_inv_of_mul_eq_one_right hz
     rw [this]; exact pow_mem h m
 
-theorem isIntegral_inclusion_of_isKummerGenerator {κ Ω : Type*} [Field κ] [Field Ω] [Algebra κ Ω]
-    (S₀ : Set Ω) {e : Ω} {n : ℕ} {E : IntermediateField κ Ω}
-    (hK : ModularCurve.IgusaCover.IsKummerGenerator n (IntermediateField.adjoin κ S₀) e)
-    (hE : ModularCurve.IgusaCover.igusaFunctionField (IntermediateField.adjoin κ S₀) e = E)
-    (hle : IntermediateField.adjoin κ S₀ ≤ E) :
-    (IntermediateField.inclusion hle).toRingHom.IsIntegral := by
-  have heint : IsIntegral ↥(IntermediateField.adjoin κ S₀) e := by
-    refine ⟨Polynomial.X ^ n - Polynomial.C (⟨e ^ n, hK.pow_mem⟩ : ↥(IntermediateField.adjoin κ S₀)),
-      Polynomial.monic_X_pow_sub_C _ (Nat.pos_iff_ne_zero.1 hK.pos), ?_⟩
-    rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C]
-    exact sub_eq_zero.2 rfl
-  haveI : FiniteDimensional ↥(IntermediateField.adjoin κ S₀)
-      ↥(IntermediateField.adjoin ↥(IntermediateField.adjoin κ S₀) ({e} : Set Ω)) :=
-    IntermediateField.adjoin.finiteDimensional heint
-  have hsub : ∀ y : Ω, y ∈ E → y ∈ IntermediateField.adjoin ↥(IntermediateField.adjoin κ S₀) ({e} : Set Ω) := by
-    intro y hy
-    change y ∈ (IntermediateField.adjoin ↥(IntermediateField.adjoin κ S₀) ({e} : Set Ω)).restrictScalars κ
-    rw [IntermediateField.adjoin_adjoin_left, IntermediateField.adjoin_union]
-    rw [← hE, ModularCurve.IgusaCover.igusaFunctionField_eq_sup] at hy
-    exact hy
-  intro x
-  have hx : IsIntegral ↥(IntermediateField.adjoin κ S₀)
-      (⟨(x : Ω), hsub x x.2⟩ : ↥(IntermediateField.adjoin ↥(IntermediateField.adjoin κ S₀) ({e} : Set Ω))) :=
-    Algebra.IsIntegral.isIntegral _
-  have hxΩ : IsIntegral ↥(IntermediateField.adjoin κ S₀) (x : Ω) :=
-    hx.map (IntermediateField.val (IntermediateField.adjoin ↥(IntermediateField.adjoin κ S₀) ({e} : Set Ω)))
-  obtain ⟨p, hp, hpx⟩ := hxΩ
-  refine ⟨p, hp, ?_⟩
-  apply Subtype.ext
-  have h := Polynomial.hom_eval₂ p (IntermediateField.inclusion hle).toRingHom E.val.toRingHom x
-  rw [show (E.val.toRingHom.comp (IntermediateField.inclusion hle).toRingHom) =
-      algebraMap ↥(IntermediateField.adjoin κ S₀) Ω from RingHom.ext fun _ => rfl] at h
-  exact h.trans hpx
-
 theorem qExpand_algebraMap {K : Type*} [Field K] (N : ℕ) [NeZero N] (c : K) :
     qExpand K N (algebraMap K (LaurentSeries K) c) = algebraMap K (LaurentSeries K) c := by
   have h : algebraMap K (LaurentSeries K) c = HahnSeries.single 0 c := by

@@ -21,13 +21,6 @@ def sigmaSectionActOn (σ : E ≃ₐ[F] E)
     Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E) → ℂ :=
   φ ∘ (sigmaAdelicAct F E D σ)
 
-def sigmaPairingOn
-    [MeasurableSpace (Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E))]
-    (νK : MeasureTheory.Measure (Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E)))
-    (σ : E ≃ₐ[F] E)
-    (φ : Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E) → ℂ) : ℂ :=
-  ∫ k, φ k * starRingEnd ℂ (sigmaSectionActOn F E D σ φ k) ∂νK
-
 theorem sigmaAdelicAct_one : sigmaAdelicAct F E D 1 = MonoidHom.id _ := by
   ext g i j
   show ((D.act 1 : RingAut _).toRingHom : AdeleRing (𝓞 E) E → _) (g.val i j) = g.val i j
@@ -57,30 +50,6 @@ theorem sigmaAdelicAct_globalPoints (σ : E ≃ₐ[F] E)
         (Matrix.GeneralLinearGroup.map (σ : E →+* E) g) := by
   ext i j
   exact D.compat σ (g.val i j)
-
-theorem sigmaSectionActOn_one
-    (φ : Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E) → ℂ) :
-    sigmaSectionActOn F E D 1 φ = φ := by
-  ext g
-  show φ (sigmaAdelicAct F E D 1 g) = φ g
-  rw [sigmaAdelicAct_one]
-  rfl
-
-theorem sigmaPairingOn_one
-    [MeasurableSpace (Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E))]
-    (νK : MeasureTheory.Measure (Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E)))
-    (φ : Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E) → ℂ) :
-    sigmaPairingOn F E D νK 1 φ = ∫ k, φ k * starRingEnd ℂ (φ k) ∂νK := by
-  unfold sigmaPairingOn
-  rw [sigmaSectionActOn_one]
-
-theorem sigmaPairingOn_zero
-    [MeasurableSpace (Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E))]
-    (νK : MeasureTheory.Measure (Matrix.GeneralLinearGroup (Fin 2) (AdeleRing (𝓞 E) E)))
-    (σ : E ≃ₐ[F] E) :
-    sigmaPairingOn F E D νK σ 0 = 0 := by
-  unfold sigmaPairingOn
-  simp only [Pi.zero_apply, zero_mul, MeasureTheory.integral_zero]
 
 section Inhabitant
 

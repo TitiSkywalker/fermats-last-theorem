@@ -24,20 +24,4 @@ def ExchangeCongruence (P : FreyPackage) (q : ℕ) : Prop :=
 instance (P : FreyPackage) (q : ℕ) : Decidable (P.ExchangeCongruence q) :=
   Int.decidableDvd _ _
 
-def ExchangeCaseLowering (P : FreyPackage) (q : ℕ) : Prop :=
-  ∀ N : ℕ, 0 < N → q.Prime → q ≠ 2 → q ≠ P.p → ¬ q ∣ N →
-    P.ExchangeCongruence q →
-    GaloisRepIsIrreducible (K := AlgebraicClosure ℚ) ℚ P.freyCurve P.p →
-    GlobalGaloisRep.IsUnramifiedAt P.freyGaloisRep q →
-    P.ModularRepOfLevelNewAt (N * q) q →
-    P.ModularRepOfLevel N
-
-def MazurPrincipleNewLowering (P : FreyPackage) (q : ℕ) : Prop :=
-  ∀ N : ℕ, 0 < N → q.Prime → q ≠ 2 → q ≠ P.p → ¬ q ∣ N →
-    ¬ P.ExchangeCongruence q →
-    GaloisRepIsIrreducible (K := AlgebraicClosure ℚ) ℚ P.freyCurve P.p →
-    GlobalGaloisRep.IsUnramifiedAt P.freyGaloisRep q →
-    P.ModularRepOfLevelNewAt (N * q) q →
-    P.ModularRepOfLevel N
-
 end FreyPackage

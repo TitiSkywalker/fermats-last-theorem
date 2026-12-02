@@ -162,59 +162,6 @@ variable {a b : ℚ}
 local notation "𝔸f" => FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "𝔸ℍ" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 
-theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
-    (n : 𝓞 ℚ) ∈ w.asIdeal ↔ Rat.HeightOneSpectrum.natGenerator w ∣ n := by
-  rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
-    ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
-
-theorem asIdeal_eq_span_natGenerator (w : HeightOneSpectrum (𝓞 ℚ)) :
-    w.asIdeal = Ideal.span {((Rat.HeightOneSpectrum.natGenerator w : ℕ) : 𝓞 ℚ)} := by
-  set e := Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)
-  have h := Rat.HeightOneSpectrum.span_natGenerator (R := 𝓞 ℚ) w
-  have h1 : w.asIdeal = (w.asIdeal.map e).comap e := (Ideal.comap_map_of_bijective e e.bijective).symm
-  rw [h1, ← h, ← Ideal.map_symm, Ideal.map_span, Set.image_singleton]
-  congr 2
-  simp [e]
-
-theorem valuation_natGenerator_self (w : HeightOneSpectrum (𝓞 ℚ)) :
-    w.valuation ℚ ((Rat.HeightOneSpectrum.natGenerator w : ℕ) : ℚ) = WithZero.exp (-1 : ℤ) := by
-  rw [show ((Rat.HeightOneSpectrum.natGenerator w : ℕ) : ℚ) =
-      algebraMap (𝓞 ℚ) ℚ ((Rat.HeightOneSpectrum.natGenerator w : ℕ) : 𝓞 ℚ) from (map_natCast _ _).symm,
-    HeightOneSpectrum.valuation_of_algebraMap]
-  refine HeightOneSpectrum.intValuation_singleton w ?_ (asIdeal_eq_span_natGenerator w)
-  exact_mod_cast (Rat.HeightOneSpectrum.prime_natGenerator w).ne_zero
-
-theorem valuation_natCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ)
-    (hn : ¬ Rat.HeightOneSpectrum.natGenerator w ∣ n) : w.valuation ℚ (n : ℚ) = 1 := by
-  rw [show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ (n : 𝓞 ℚ) from (map_natCast _ _).symm]
-  refine (HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w) (r := (n : 𝓞 ℚ))).2 ?_
-  rwa [natCast_mem_asIdeal_iff]
-
-theorem valued_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) :
-    Valued.v (algebraMap ℚ (w.adicCompletion ℚ) r) = w.valuation ℚ r := by
-  rw [HeightOneSpectrum.algebraMap_adicCompletion]
-  exact HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w r
-
-theorem natGenerator_injective {w w' : HeightOneSpectrum (𝓞 ℚ)}
-    (h : Rat.HeightOneSpectrum.natGenerator w = Rat.HeightOneSpectrum.natGenerator w') : w = w' := by
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  exact Subtype.ext h
-
-open Classical in
-
-theorem valuation_natGenerator (w₀ w : HeightOneSpectrum (𝓞 ℚ)) :
-    w₀.valuation ℚ ((Rat.HeightOneSpectrum.natGenerator w : ℕ) : ℚ) =
-      if w = w₀ then WithZero.exp (-1 : ℤ) else 1 := by
-  by_cases h : w = w₀
-  · subst h; rw [if_pos rfl]; exact valuation_natGenerator_self w
-  · rw [if_neg h]
-    apply valuation_natCast_eq_one_of_not_dvd
-    intro hd
-    apply h
-    have := (Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator w₀)
-      (Rat.HeightOneSpectrum.prime_natGenerator w)).1 hd
-    exact (natGenerator_injective this).symm
-
 def bcA : 𝔸ℍ ≃+* ℍ[FiniteAdeleRing (𝓞 ℚ) ℚ, algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) a,
     algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) b] :=
   (QuaternionAlgebra.baseChangeRight (R := ℚ) (S := FiniteAdeleRing (𝓞 ℚ) ℚ) (c₁ := a) (c₂ := (0 : ℚ)) (c₃ := b)
@@ -527,11 +474,6 @@ def flip (I : Submodule ℤ ℍ[ℚ, a, b]) (M : ℕ) : Submodule ℤ ℍ[ℚ, a
 
 theorem mem_flip (I : Submodule ℤ ℍ[ℚ, a, b]) (M : ℕ) (y : ℍ[ℚ, a, b]) :
     y ∈ flip I M ↔ star (((M : ℚ))⁻¹ • y) ∈ I := Iff.rfl
-
-theorem smul_star_mem_flip (I : Submodule ℤ ℍ[ℚ, a, b]) {M : ℕ} (hM : M ≠ 0) {x : ℍ[ℚ, a, b]} (hx : x ∈ I) :
-    ((M : ℚ)) • star x ∈ flip I M := by
-  rw [mem_flip, smul_smul, inv_mul_cancel₀ (by exact_mod_cast hM : ((M : ℚ)) ≠ 0), one_smul, star_star]
-  exact hx
 
 theorem flip_spec {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (I : Submodule ℤ ℍ[ℚ, a, b]) (hIfg : I.FG)
     (hIspan : Submodule.span ℚ (I : Set ℍ[ℚ, a, b]) = ⊤) (hIstab : ∀ x ∈ Λ, ∀ y ∈ I, x * y ∈ I) :

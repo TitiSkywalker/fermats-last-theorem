@@ -420,11 +420,6 @@ theorem isBaseChangeAutOf_trans {σ₀ σ₁ : F₀ ≃ₐ[ℚ] F₀}
   rw [e]
   exact h' (σ₀ y)
 
-theorem baseChangeAut_refl :
-    baseChangeAut L (AlgEquiv.refl : F₀ ≃ₐ[ℚ] F₀) = AlgEquiv.refl := by
-  have h0 : IsBaseChangeAutOf L (AlgEquiv.refl : F₀ ≃ₐ[ℚ] F₀) AlgEquiv.refl := fun _ => rfl
-  exact isBaseChangeAutOf_unique (isBaseChangeAutOf_baseChangeAut ⟨_, h0⟩) h0
-
 theorem diamondAutBar_comm (M d e : ℕ) :
     (diamondAutBar M d).trans (diamondAutBar M e) = (diamondAutBar M e).trans (diamondAutBar M d) := by
   have hcomm := diamondAut_comm M d e

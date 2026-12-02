@@ -75,11 +75,6 @@ theorem intSeriesC_mul_of_mul_eq_one (K : Type*) [Field K] {N D Di : PowerSeries
   apply eq_inv_of_mul_eq_one_right
   rw [← intSeriesC_mul, h, intSeriesC_one]
 
-theorem intSeriesC_ne_zero_of_mul_eq_one (K : Type*) [Field K] {D Di : PowerSeries ℤ}
-    (h : D * Di = 1) : intSeriesC K Di ≠ 0 := by
-  have h1 : intSeriesC K D * intSeriesC K Di = 1 := by rw [← intSeriesC_mul, h, intSeriesC_one]
-  exact right_ne_zero_of_mul_eq_one h1
-
 end Series
 
 section Forms

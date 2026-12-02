@@ -40,9 +40,6 @@ def pmSubgroup (Γ : Subgroup SL(2, ℤ)) : Subgroup SL(2, ℤ) where
       have h2 : (-a)⁻¹ = -a⁻¹ := inv_eq_of_mul_eq_one_right (by rw [neg_mul_neg, mul_inv_cancel])
       rwa [h2] at h1
 
-theorem mem_pmSubgroup_iff {Γ : Subgroup SL(2, ℤ)} {g : SL(2, ℤ)} : g ∈ pmSubgroup Γ ↔ g ∈ Γ ∨ -g ∈ Γ :=
-  Iff.rfl
-
 theorem exists_width (Γ : Subgroup SL(2, ℤ)) (h : ℕ) (hh : 0 < h) (hT : ModularGroup.T ^ h ∈ Γ) :
     ∃ h₀ : ℕ, 0 < h₀ ∧ h₀ ∣ h ∧ (ModularGroup.T ^ h₀ ∈ Γ ∨ -(ModularGroup.T ^ h₀) ∈ Γ) ∧
       (∀ j : ℕ, 0 < j → j < h₀ → ModularGroup.T ^ j ∉ Γ ∧ -(ModularGroup.T ^ j) ∉ Γ) := by
@@ -73,11 +70,6 @@ theorem exists_width (Γ : Subgroup SL(2, ℤ)) (h : ℕ) (hh : 0 < h) (hT : Mod
 theorem slash_T_zpow_apply (X : UpperHalfPlane → ℂ) (κ : ℤ) (j : ℤ) (τ : UpperHalfPlane) :
     (X ∣[κ] ((ModularGroup.T ^ j : SL(2, ℤ)) : GL (Fin 2) ℝ)) τ = X ((j : ℝ) +ᵥ τ) := by
   rw [← ModularForm.SL_slash, ModularForm.SL_slash_apply, modular_T_zpow_smul, denom_T_zpow, one_zpow, mul_one]
-
-theorem slash_T_pow_apply (X : UpperHalfPlane → ℂ) (κ : ℤ) (j : ℕ) (τ : UpperHalfPlane) :
-    (X ∣[κ] ((ModularGroup.T ^ j : SL(2, ℤ)) : GL (Fin 2) ℝ)) τ = X (((j : ℕ) : ℝ) +ᵥ τ) := by
-  have h := slash_T_zpow_apply X κ (j : ℤ) τ
-  rwa [zpow_natCast, Int.cast_natCast] at h
 
 section Degenerate
 
@@ -468,47 +460,6 @@ section G7
 
 variable {ι : Type*} (s : Finset ι) (f : ι → UpperHalfPlane → ℂ) (h : ℝ)
 
-theorem periodic_sum (hp : ∀ i ∈ s, Function.Periodic (f i ∘ UpperHalfPlane.ofComplex) h) :
-    Function.Periodic ((∑ i ∈ s, f i) ∘ UpperHalfPlane.ofComplex) h := by
-  intro w
-  simp only [Function.comp_apply, Finset.sum_apply]
-  exact Finset.sum_congr rfl fun i hi => hp i hi w
-
-theorem mdifferentiable_sum (hh : ∀ i ∈ s, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (f i)) :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => (simp; exact mdifferentiable_const (c := (0 : ℂ)))
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha]
-      exact (hh a (Finset.mem_insert_self a s)).add (ih fun i hi => hh i (Finset.mem_insert_of_mem hi))
-
-theorem isBoundedAtImInfty_sum (hb : ∀ i ∈ s, UpperHalfPlane.IsBoundedAtImInfty (f i)) :
-    UpperHalfPlane.IsBoundedAtImInfty (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => (have h__af := (Filter.const_boundedAtFilter UpperHalfPlane.atImInfty (0 : ℂ)); simp at h__af; exact h__af)
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha]
-      exact (hb a (Finset.mem_insert_self a s)).add (ih fun i hi => hb i (Finset.mem_insert_of_mem hi))
-
-theorem qExpansion_sum (hh0 : 0 < h) (hp : ∀ i ∈ s, Function.Periodic (f i ∘ UpperHalfPlane.ofComplex) h)
-    (hh : ∀ i ∈ s, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (f i)) (hb : ∀ i ∈ s, UpperHalfPlane.IsBoundedAtImInfty (f i)) :
-    UpperHalfPlane.qExpansion h (∑ i ∈ s, f i) = ∑ i ∈ s, UpperHalfPlane.qExpansion h (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [qExpansion_zero]
-  | insert a s ha ih =>
-      have hp' : ∀ i ∈ s, Function.Periodic (f i ∘ UpperHalfPlane.ofComplex) h := fun i hi => hp i (Finset.mem_insert_of_mem hi)
-      have hh' : ∀ i ∈ s, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (f i) := fun i hi => hh i (Finset.mem_insert_of_mem hi)
-      have hb' : ∀ i ∈ s, UpperHalfPlane.IsBoundedAtImInfty (f i) := fun i hi => hb i (Finset.mem_insert_of_mem hi)
-      rw [Finset.sum_insert ha, Finset.sum_insert ha,
-        qExpansion_add (analyticAt_cuspFunction_zero hh0 (hp a (Finset.mem_insert_self a s))
-          (hh a (Finset.mem_insert_self a s)) (hb a (Finset.mem_insert_self a s)))
-          (analyticAt_cuspFunction_zero hh0 (periodic_sum s f h hp') (mdifferentiable_sum s f hh')
-            (isBoundedAtImInfty_sum s f hb')),
-        ih hp' hh' hb']
-
 end G7
 
 private theorem _root_.TRMain.denom_neg_SL (γ : SL(2, ℤ)) (τ : UpperHalfPlane) : denom (-γ : SL(2, ℤ)) τ = -denom γ τ := by
@@ -534,11 +485,6 @@ theorem periodic_of_pm_mem {Γ : Subgroup SL(2, ℤ)} {κ : ℤ} (X : ModularFor
     (hκ : Even κ) (m : ℕ) (hm : ModularGroup.T ^ m ∈ Γ ∨ -(ModularGroup.T ^ m) ∈ Γ) :
     Function.Periodic ((⇑X : UpperHalfPlane → ℂ) ∘ UpperHalfPlane.ofComplex) (m : ℝ) :=
   periodic_comp_ofComplex_of_slash_T_pow_eq _ κ m (slash_T_pow_eq_of_pm_mem X hκ m hm)
-
-theorem analyticAt_cuspFunction_one_zero (f : UpperHalfPlane → ℂ)
-    (hp : Function.Periodic (f ∘ UpperHalfPlane.ofComplex) (1 : ℝ)) (hh : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)
-    (hb : UpperHalfPlane.IsBoundedAtImInfty f) : AnalyticAt ℂ (UpperHalfPlane.cuspFunction 1 f) 0 :=
-  analyticAt_cuspFunction_zero one_pos hp hh hb
 
 theorem coeff_qExpansion_one_sum_slash_T_pow {Γ : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] (h : ℕ) (hh : 0 < h)
     (hT : ModularGroup.T ^ h ∈ Γ) {κ : ℤ} (hκ : Even κ) (X : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) κ)
@@ -617,23 +563,6 @@ theorem coeff_pow_mem {R : Subring ℂ} {P : PowerSeries ℂ} (hP : ∀ i, Power
   induction r generalizing i with
   | zero => simp only [pow_zero, PowerSeries.coeff_one]; split_ifs <;> simp [R.one_mem, R.zero_mem]
   | succ r ih => rw [pow_succ]; exact coeff_mul_mem ih hP i
-
-theorem slash_T_pow_eq_of_mem_or_neg_mem {Γ : Subgroup SL(2, ℤ)} {κ : ℤ} (hκ : Even κ)
-    (X : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) κ) (h₀ : ℕ)
-    (hT₀ : ModularGroup.T ^ h₀ ∈ Γ ∨ -(ModularGroup.T ^ h₀) ∈ Γ) :
-    (⇑X : UpperHalfPlane → ℂ) ∣[κ] ((ModularGroup.T ^ h₀ : SL(2, ℤ)) : GL (Fin 2) ℝ) = ⇑X := by
-  rcases hT₀ with h | h
-  · exact SlashInvariantForm.slash_action_eqn X _ (Subgroup.mem_map_of_mem _ h)
-  ·
-    have hmem : ((-(ModularGroup.T ^ h₀) : SL(2, ℤ)) : GL (Fin 2) ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)) :=
-      Subgroup.mem_map_of_mem _ h
-    have key := SlashInvariantForm.slash_action_eqn X _ hmem
-    funext τ
-    have h1 := congrFun key τ
-    rw [← ModularForm.SL_slash, ModularForm.SL_slash_apply, ModularGroup.SL_neg_smul, TRAssembly.denom_neg_SL,
-      Even.neg_zpow (Even.neg hκ), ← ModularForm.SL_slash_apply] at h1
-    rw [← ModularForm.SL_slash]
-    exact h1
 
 theorem pow_slash_SL2 (w : ℤ) (A : SL(2, ℤ)) (f : UpperHalfPlane → ℂ) (r : ℕ) :
     (f ^ r) ∣[(r : ℤ) * w] A = (f ∣[w] A) ^ r := by

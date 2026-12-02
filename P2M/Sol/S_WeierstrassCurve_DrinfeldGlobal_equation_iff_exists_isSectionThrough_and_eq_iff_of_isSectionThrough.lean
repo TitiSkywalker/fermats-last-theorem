@@ -76,17 +76,6 @@ theorem retraction_of_isZChartSection {S : Section W} {χ : ZChartRing W →+* T
   have := congrArg (fun φ : T →+* T => φ t) h2
   simpa only [RingHom.coe_comp, Function.comp_apply, RingHom.id_apply] using this
 
-theorem ringHom_CR_ext {g g' : CR W →+* T}
-    (hC : ∀ t : T, g (mkCR W (Polynomial.C (Polynomial.C t))) = g' (mkCR W (Polynomial.C (Polynomial.C t))))
-    (hx : g (mkCR W (Polynomial.C Polynomial.X)) = g' (mkCR W (Polynomial.C Polynomial.X)))
-    (hy : g (mkCR W Polynomial.X) = g' (mkCR W Polynomial.X)) : g = g' := by
-  apply Ideal.Quotient.ringHom_ext
-  apply Polynomial.ringHom_ext'
-  · apply Polynomial.ringHom_ext'
-    · exact RingHom.ext fun t => hC t
-    · exact hx
-  · exact hy
-
 noncomputable def ev {x y : T} (hxy : W.toAffine.Equation x y) : CR W →+* T :=
   Ideal.Quotient.lift _ (Polynomial.evalEvalRingHom x y) (by
     intro a ha

@@ -275,9 +275,6 @@ theorem e_fix (s : G) (k : ℕ) : s • X.e k = X.e k := by
 theorem e_succ (k : ℕ) : X.e (k + 1) = ((X.τ : A) : L) * X.e k := by
   simp only [e]; ring
 
-theorem e_add (j k : ℕ) : X.e j * X.e k = X.e (j + k + 1) * X.d := by
-  simp only [e]; ring
-
 noncomputable def latt (k : ℕ) : AddSubgroup L where
   carrier := {x | ∀ s : G, (X.e k)⁻¹ * X.coef x s ∈ A}
   zero_mem' s := by simp [coef_zero]
@@ -285,9 +282,6 @@ noncomputable def latt (k : ℕ) : AddSubgroup L where
     rw [coef_add, mul_add]; exact add_mem (hx s) (hy s)
   neg_mem' {x} hx s := by
     rw [coef_neg, mul_neg]; exact neg_mem (hx s)
-
-theorem mem_latt {k : ℕ} {x : L} : x ∈ X.latt k ↔ ∀ s : G, (X.e k)⁻¹ * X.coef x s ∈ A :=
-  Iff.rfl
 
 theorem latt_succ_le (k : ℕ) : X.latt (k + 1) ≤ X.latt k := by
   intro x hx s
@@ -505,10 +499,6 @@ theorem unitsAct_mem_V {k : ℕ} (s : G) {u : Aˣ} (hu : u ∈ X.V k) : unitsAct
 theorem norm_mem_V {k : ℕ} {u : Aˣ} (hu : u ∈ X.V k) : unitsNorm (K := K) A u ∈ X.V k := by
   rw [unitsNorm_apply]
   exact prod_mem fun s _ => X.unitsAct_mem_V s hu
-
-theorem derive_mem_V (g : G) {k : ℕ} {u : Aˣ} (hu : u ∈ X.V k) : unitsDerive A g u ∈ X.V k := by
-  rw [unitsDerive_apply]
-  exact div_mem (X.unitsAct_mem_V g hu) hu
 
 theorem mul_inv_mem_V {i j : ℕ} {a b : Aˣ} (hb : b ∈ X.V j)
     (hab : ((a : A) : L) - ((b : A) : L) ∈ X.latt i) : a * b⁻¹ ∈ X.V i := by

@@ -328,11 +328,6 @@ theorem kerToH0_bijective : Function.Bijective E.kerToH0 := by
 def kerEquivH0 : LinearMap.ker ((𝒱.structureSheafSections c).cechDiff.baseChange A) ≃ₗ[A] (SA c A 𝒱).H0 :=
   LinearEquiv.ofBijective _ E.kerToH0_bijective
 
-theorem kerEquivH0_apply_coe (x : LinearMap.ker ((𝒱.structureSheafSections c).cechDiff.baseChange A)) :
-    ((E.kerEquivH0 x : (SA c A 𝒱).M0 × (SA c A 𝒱).M1))
-      = (E.e0 (TensorProduct.prodRight R A A _ _ x.1).1, E.e1 (TensorProduct.prodRight R A A _ _ x.1).2) :=
-  rfl
-
 def cokerEquivH1 :
     ((A ⊗[R] (𝒱.cover c).A01) ⧸ LinearMap.range ((𝒱.structureSheafSections c).cechDiff.baseChange A))
       ≃ₗ[A] (SA c A 𝒱).H1 :=

@@ -77,8 +77,6 @@ theorem max_neg_ord_sub_algebraMap (v : Place K F) (x : F) (c : K) :
       have : 0 ≤ min (v.ord x) 0 := le_min hlt le_rfl
       omega
 
-theorem divisor_eq_of_forall {D D' : Divisor K F} (h : ∀ v, D v = D' v) : D = D' := Finsupp.ext h
-
 def total {α : Type*} (D : α →₀ ℤ) : ℤ := D.sum fun _ n => n
 
 theorem total_mapDomain {α β : Type*} (f : α → β) (D : α →₀ ℤ) : total (Finsupp.mapDomain f D) = total D := by

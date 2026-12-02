@@ -39,14 +39,6 @@ theorem coe_ratCast_mem_ratClosure (q : ℚ) :
     rw [map_ratCast, map_ratCast]
   rw [this]; exact ratCast_mem_ratClosure A q
 
-theorem coe_natCast_mem_ratClosure (n : ℕ) :
-    ((n : AlgebraicClosure ℚ) : A.valuation.Completion) ∈ ratClosure A := by
-  have : ((n : AlgebraicClosure ℚ) : A.valuation.Completion) = (n : A.valuation.Completion) := by
-    show (UniformSpace.Completion.coeRingHom : WithVal A.valuation →+* A.valuation.Completion)
-        ((WithVal.equiv A.valuation).symm (n : AlgebraicClosure ℚ)) = _
-    rw [map_natCast, map_natCast]
-  rw [this]; exact natCast_mem_ratClosure A n
-
 end ValuationSubring
 
 end

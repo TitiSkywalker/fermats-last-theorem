@@ -539,11 +539,6 @@ def pullbackSingleHom (v : Place K F) : ℤ →+ Divisor K F' where
     rw [← Finset.sum_add_distrib]
     exact Finset.sum_congr rfl fun w _ => by rw [add_mul, Finsupp.single_add]
 
-theorem pullbackSingleHom_apply (v : Place K F) (n : ℤ) :
-    pullbackSingleHom F' v n
-      = ∑ w ∈ v.fiber F', Finsupp.single w (n * w.ramificationIndex F) :=
-  rfl
-
 variable (F') in
 
 def pullback : Divisor K F →+ Divisor K F' :=

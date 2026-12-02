@@ -98,28 +98,5 @@ private lemma box_eq_smul (n : ℤ) : box n = (ModularGroup.T ^ n) • box 0 := 
   · rintro ⟨⟨h1, h2⟩, h3⟩
     exact ⟨⟨by linarith, by linarith⟩, h3⟩
 
-theorem volume_univ_eq_top : volume (Set.univ : Set ℍ) = ⊤ := by
-
-  have hdisj := pairwise_disjoint_box
-  have hmeas : ∀ n : ℤ, MeasurableSet (box n) := fun n => (isOpen_box n).measurableSet
-  have hsum : volume (⋃ n : ℤ, box n) = ∑' n : ℤ, volume (box n) :=
-    measure_iUnion hdisj hmeas
-
-  have hconst : ∀ n : ℤ, volume (box n) = volume (box 0) := fun n => by
-    rw [box_eq_smul n, volume_smul_sl2z]
-  have hpos : volume (box 0) ≠ 0 :=
-    (volume_pos_of_isOpen (isOpen_box 0) (box_nonempty 0)).ne'
-
-  have htop : volume (⋃ n : ℤ, box n) = ⊤ := by
-    rw [hsum]
-    calc ∑' n : ℤ, volume (box n) = ∑' _ : ℤ, volume (box 0) := by
-          exact tsum_congr hconst
-      _ = ⊤ := ENNReal.tsum_const_eq_top_of_ne_zero hpos
-  exact eq_top_mono (measure_mono (Set.subset_univ _)) htop
-
-theorem not_isFiniteMeasure_volume : ¬ IsFiniteMeasure (volume : Measure ℍ) := by
-  intro h
-  exact (measure_lt_top (volume : Measure ℍ) Set.univ).ne volume_univ_eq_top
-
 end FLT.HyperbolicMeasure
 end

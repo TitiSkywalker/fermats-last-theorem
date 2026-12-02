@@ -64,19 +64,9 @@ theorem Gamma1_le_GammaH : Gamma1 M ≤ CohCarrier.GammaH M H := by
 theorem T_mem_GammaH : ModularGroup.T ∈ CohCarrier.GammaH M H :=
   Gamma1_le_GammaH (by rw [Gamma1_mem]; simp [ModularGroup.T])
 
-theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 M := by
-  rw [Gamma1_mem]; simp [ModularGroup.T]
-
 theorem one_mem_strictPeriods {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ) :
     (1 : ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]; exact AddSubgroup.mem_zmultiples _
-
-theorem intSeriesC_C_mul (L : Type*) [Field L] (z : ℤ) (p : PowerSeries ℤ) :
-    intSeriesC L (PowerSeries.C z * p) = (z : L) • intSeriesC L p := by
-  rw [intSeriesC_mul]
-  have : intSeriesC L (PowerSeries.C z) = HahnSeries.C (z : L) := by
-    simp [intSeriesC]
-  rw [this, HahnSeries.C_mul_eq_smul]
 
 theorem isIntegralQExp_pow_smul {Γ : Subgroup SL(2, ℤ)} (hT : ModularGroup.T ∈ Γ) {w : ℤ}
     (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) w) {pf : PowerSeries ℤ} (hf : IsIntegralQExp f pf) (c : ℕ) :
@@ -91,23 +81,6 @@ theorem coe_real_pow_smul {Γ : Subgroup SL(2, ℤ)} {w : ℤ} (φ : ModularForm
   ext τ
   rw [ModularForm.coe_smul, Pi.smul_apply, Pi.smul_apply, Complex.real_smul, smul_eq_mul]
   push_cast
-  rfl
-
-theorem intSeriesC_ne_zero_of_ne_zero {w : ℤ} (φ : ModularForm (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)) w)
-    {p : PowerSeries ℤ} (hp : IsIntegralQExp φ p) (hφ : (⇑φ : UpperHalfPlane → ℂ) ≠ 0) : intSeriesC ℚ p ≠ 0 := by
-  intro h0
-  apply hφ
-  have hp0 : p = 0 := by
-    ext n
-    have := congrArg (fun s : LaurentSeries ℚ => s.coeff n) h0
-    simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, HahnSeries.coeff_zero,
-      eq_intCast, Int.cast_eq_zero] at this
-    simpa using this
-  have hq : UpperHalfPlane.qExpansion 1 ⇑φ = 0 := by
-    unfold IsIntegralQExp at hp
-    rw [← hp, hp0, map_zero]
-  have := (ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods T_mem_GammaH) φ).mp hq
-  rw [this]
   rfl
 
 theorem intSeriesC_eq_zero_of_eq_zero {w : ℤ} (φ : ModularForm (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)) w)

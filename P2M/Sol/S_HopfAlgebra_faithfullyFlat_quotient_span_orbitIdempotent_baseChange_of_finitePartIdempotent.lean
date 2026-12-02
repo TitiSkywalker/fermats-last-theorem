@@ -27,9 +27,6 @@ noncomputable abbrev qcK : K ⊗[R] H →ₐc[K] K ⊗[R] H' :=
 noncomputable def kerBaseChange : K ⊗[R] ↥(HopfAlgebra.hopfKer qc) →ₐ[K] K ⊗[R] H :=
   Algebra.TensorProduct.map (AlgHom.id K K) (HopfAlgebra.hopfKer qc).val
 
-theorem kerBaseChange_tmul (k : K) (b : ↥(HopfAlgebra.hopfKer qc)) :
-    kerBaseChange K qc (k ⊗ₜ[R] b) = k ⊗ₜ[R] (b : H) := rfl
-
 theorem kerBaseChange_toLinearMap :
     (kerBaseChange K qc).toLinearMap = (HopfAlgebra.hopfKer qc).val.toLinearMap.baseChange K := by
   apply TensorProduct.AlgebraTensorModule.ext

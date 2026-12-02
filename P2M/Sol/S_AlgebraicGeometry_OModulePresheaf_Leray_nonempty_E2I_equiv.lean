@@ -83,11 +83,6 @@ def colH_iso (a b : ℕ) :
   (Submodule.Quotient.equiv _ _ (ker_dV_equiv p πZ K K' a b) (colB_eq_pi p πZ K K' a b)).trans
     (Submodule.quotientPi (fun σ => relAltHB p πZ K' (K.inter σ) b))
 
-theorem colH_iso_mk (a b : ℕ) (x : LinearMap.ker ((D).dV a b)) (σ : K.Idx a) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    colH_iso p πZ K K' a b (Submodule.Quotient.mk x) σ = Submodule.Quotient.mk (ker_dV_equiv p πZ K K' a b x σ) :=
-  rfl
-
 theorem colH_iso_intertwine (a b : ℕ) :
     (colH_iso p πZ K K' (a + 1) b).toLinearMap ∘ₗ DoubleComplex.colHdH (D) a b
       = (relHPresheaf p πZ K' b).d K a ∘ₗ (colH_iso p πZ K K' a b).toLinearMap := by

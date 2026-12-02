@@ -16,18 +16,12 @@ p2m_export "ModularCurve" "ssJSet mem_ssJSet_iff ssJSet_eq_ssJSetHasse ssJSetHas
 namespace HSSBody
 p2m_open "ModularCurve"
 
-theorem ssJSet_eq_of_decEq (p : ℕ) (L : Type*) [Field L] (i₁ i₂ : DecidableEq L) :
-    @ssJSet p L _ i₁ = @ssJSet p L _ i₂ := by
-  rw [Subsingleton.elim i₁ i₂]
-
 section CharTwo
 variable (L : Type*) [Field L] [IsAlgClosed L] [CharP L 2]
 
 theorem two_eq_zero' : (2 : L) = 0 := by
   have := CharP.cast_eq_zero L 2
   exact_mod_cast this
-
-theorem neg_eq' (y : L) : -y = y := by linear_combination (-y) * two_eq_zero' L
 
 theorem a₁_eq_zero_of_j_eq_zero (W : WeierstrassCurve L) [W.IsElliptic] (hj : W.j = 0) : W.a₁ = 0 := by
   have h2 := two_eq_zero' L

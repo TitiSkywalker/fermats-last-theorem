@@ -98,47 +98,6 @@ theorem dehom_binarySubst_T_zpow (h : ℤ) (P : MvPolynomial (Fin 2) R) :
   have := congrArg (fun φ => φ P) key
   simpa [Polynomial.aeval_X, Polynomial.comp_eq_aeval] using this
 
-theorem eq_C_of_comp_X_add_C_eq [IsDomain R] {q : R[X]} (hq : q.natDegree ≤ n) {h : R} (hh : h ≠ 0)
-    (hn : ∀ j : ℕ, 1 ≤ j → j ≤ n → (j : R) ≠ 0) (hinv : q.comp (Polynomial.X + Polynomial.C h) = q) :
-    q = Polynomial.C (q.eval 0) := by
-  classical
-
-  have hper : ∀ k : ℕ, q.eval ((k : R) * h) = q.eval 0 := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-      have := congrArg (fun r => Polynomial.eval ((k : R) * h) r) hinv
-      simp only [Polynomial.eval_comp, Polynomial.eval_add, Polynomial.eval_X, Polynomial.eval_C] at this
-      rw [← ih, ← this]
-      congr 1; push_cast; ring
-
-  set q' : R[X] := q - Polynomial.C (q.eval 0) with hq'
-  have hdeg : q'.natDegree ≤ n := (Polynomial.natDegree_sub_le _ _).trans (by simpa using hq)
-  have hroots : ∀ k ∈ Finset.range (n + 1), q'.eval ((k : R) * h) = 0 := fun k _ => by
-    simp [hq', hper k]
-  have hinj : Set.InjOn (fun k : ℕ => (k : R) * h) (Finset.range (n + 1) : Set ℕ) := by
-    intro i hi j hj hij
-    simp only [Finset.coe_range, Set.mem_Iio] at hi hj
-    have : ((i : R) - (j : R)) * h = 0 := by rw [sub_mul]; exact sub_eq_zero.mpr hij
-    rcases mul_eq_zero.mp this with h0 | h0
-    ·
-      by_contra hne
-      rcases Nat.lt_or_gt_of_ne hne with hlt | hlt
-      · have := hn (j - i) (by omega) (by omega)
-        apply this; rw [Nat.cast_sub hlt.le]; linear_combination -h0
-      · have := hn (i - j) (by omega) (by omega)
-        apply this; rw [Nat.cast_sub hlt.le]; linear_combination h0
-    · exact (hh h0).elim
-  have hzero : q' = 0 := by
-    apply Polynomial.eq_zero_of_natDegree_lt_card_of_eval_eq_zero' q' ((Finset.range (n + 1)).image fun k : ℕ => (k : R) * h)
-    · intro x hx
-      obtain ⟨k, hk, rfl⟩ := Finset.mem_image.mp hx
-      exact hroots k hk
-    · rw [Finset.card_image_of_injOn hinj, Finset.card_range]; omega
-  rw [hq', sub_eq_zero] at hzero
-  exact hzero
-
 end UnipotentFixedAux
 
 end HeckeEis
@@ -170,9 +129,6 @@ theorem delta_sum (h : ℤ) {ι : Type*} (s : Finset ι) (f : ι → ℤ[X]) : d
 
 theorem natDegree_comp_le (h : ℤ) (q : ℤ[X]) : (q.comp (X + C h)).natDegree ≤ q.natDegree := by
   rw [natDegree_comp, natDegree_X_add_C, mul_one]
-
-theorem natDegree_delta_le (h : ℤ) (q : ℤ[X]) : (delta h q).natDegree ≤ q.natDegree :=
-  (natDegree_sub_le _ _).trans (max_le (natDegree_comp_le h q) le_rfl)
 
 theorem coeff_delta_eq_zero (h : ℤ) {n : ℕ} {q : ℤ[X]} (hq : q.natDegree ≤ n) : (delta h q).coeff n = 0 := by
   rw [delta, coeff_sub, sub_eq_zero]

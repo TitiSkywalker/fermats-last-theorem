@@ -53,10 +53,6 @@ theorem mem_of_adicValuation_le_one {f : F} (h : v.adicValuation f ≤ 1) :
   · exact zero_mem _
   · exact mem_of_ord_nonneg v hf (((v.adicValuation_le_one_iff).mp h).resolve_left hf)
 
-theorem mem_iff_adicValuation_le_one {f : F} :
-    f ∈ v.toValuationSubring ↔ v.adicValuation f ≤ 1 :=
-  ⟨v.adicValuation_le_one_of_mem, mem_of_adicValuation_le_one v⟩
-
 theorem adicValuation_lt_one_iff_mem_maximalIdeal (a : v.toValuationSubring) :
     v.adicValuation (a : F) < 1 ↔ a ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← v.adicValuation_coe_eq_one_iff a]
@@ -376,27 +372,6 @@ theorem single_le_single (P₀ : Place K F) {a b : ℤ} (hab : a ≤ b) :
 theorem smul_single_natCast (P₀ : Place K F) (n : ℕ) (k : ℤ) :
     n • Finsupp.single P₀ k = Finsupp.single P₀ ((n : ℤ) * k) := by
   rw [Finsupp.smul_single, nsmul_eq_mul]
-
-theorem ord_le_zero_of_mem_lSpace_single (hC : ConstantsAreBase K F) (P₀ : Place K F) {k : ℤ}
-    {u : F} (hu : u ∈ LSpace (Finsupp.single P₀ k)) (hu0 : u ≠ 0) : P₀.ord u ≤ 0 := by
-  by_contra hpos
-  push Not at hpos
-  have hu' : u ∈ LSpace (0 : Divisor K F) := by
-    intro w
-    rw [Finsupp.coe_zero, Pi.zero_apply, exp_zero]
-    by_cases hw : w = P₀
-    · subst hw
-      rw [w.adicValuation_le_one_iff]; exact Or.inr hpos.le
-    · exact ((mem_lSpace_single_iff P₀).mp hu).2 w hw
-  rw [hC] at hu'
-  obtain ⟨c, hc'⟩ := hu'
-  rw [Algebra.linearMap_apply] at hc'
-  subst hc'
-  have hc : c ≠ 0 := by rintro rfl; simp at hu0
-  have h1 : P₀.adicValuation (algebraMap K F c) = 1 :=
-    adicValuation_algebraMap_eq_one P₀ hc
-  rw [P₀.adicValuation_eq_exp_neg_ord hu0, ← exp_zero, exp_inj] at h1
-  omega
 
 theorem exists_adapted_span (hC : ConstantsAreBase K F) (P₀ : Place K F)
     (hsurj : Function.Surjective (algebraMap K P₀.ResidueField)) (k : ℕ) :

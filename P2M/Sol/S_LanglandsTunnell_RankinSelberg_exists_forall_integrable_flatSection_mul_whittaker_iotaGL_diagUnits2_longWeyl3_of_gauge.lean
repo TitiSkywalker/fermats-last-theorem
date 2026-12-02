@@ -677,9 +677,6 @@ def thetaW (z : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : ℝ :=
 
 theorem thetaW_one : thetaW p χ 1 = 1 := by simp [thetaW]
 
-theorem thetaW_nonneg (z : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : 0 ≤ thetaW p χ z := by
-  unfold thetaW; positivity
-
 theorem integrable_section (cχ : Fin 2 → ℕ) (hcχ : ∀ i, ∀ u ∈ higherUnitsAt ℚ p (cχ i), χ i u = 1)
     {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) (ε : (HeightOneSpectrum.adicCompletion ℚ p)ˣ)
     (hε : Valued.v ((ε : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) = 1) (g : G) {k₀ : ℕ}

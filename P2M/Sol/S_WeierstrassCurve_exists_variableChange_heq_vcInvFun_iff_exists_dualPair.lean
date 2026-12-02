@@ -56,24 +56,9 @@ def vcMap {E E' : WeierstrassCurve κ} {γ : VariableChange κ} (h : γ • E = 
   AddEquiv.mk' (Point.equivOfVariableChangeEq (W := E.toAffine) (V := E'.toAffine) h).symm
     (equivOfVariableChangeEq_symm_add γ E.toAffine h)
 
-theorem vcMap_apply {E E' : WeierstrassCurve κ} {γ : VariableChange κ} (h : γ • E = E') (T : E.toAffine.Point) :
-    vcMap h T = (Point.equivOfVariableChangeEq (W := E.toAffine) (V := E'.toAffine) h).symm T := rfl
-
 theorem heq_vcMap {E E' : WeierstrassCurve κ} {γ : VariableChange κ} (h : γ • E = E') (T : E.toAffine.Point) :
     HEq (vcMap h T) (Point.vcInvFun γ E.toAffine T) :=
   heq_equivOfVariableChangeEq_symm γ E.toAffine h T
-
-theorem forall_heq_iff {E E' : WeierstrassCurve κ} {γ : VariableChange κ} (h : γ • E = E')
-    (A : Set E.toAffine.Point) (B : Set E'.toAffine.Point) :
-    (∀ T ∈ A, ∃ T' ∈ B, HEq (Point.vcInvFun γ E.toAffine T) T') ↔ ∀ T ∈ A, vcMap h T ∈ B := by
-  subst h
-  constructor
-  · intro H T hT
-    obtain ⟨T', hT', hh⟩ := H T hT
-    have : vcMap (rfl : γ • E = γ • E) T = T' := eq_of_heq ((heq_vcMap rfl T).trans hh)
-    rw [this]; exact hT'
-  · intro H T hT
-    exact ⟨_, H T hT, (heq_vcMap rfl T).symm⟩
 
 theorem evalEvalBC_self (p : κ[X][Y]) (x y : κ) : evalEvalBC κ p x y = p.evalEval x y := by
   simp [evalEvalBC, Polynomial.map_id, Algebra.algebraMap_self]

@@ -416,11 +416,6 @@ theorem evalPoints_comp (ψ : Hom G H) (φ : Hom F G) (x : Points F S J) :
   ext i
   exact adicEval_subst J x.mem_radical φ.hasSubst_toPowerSeries (ψ.toPowerSeries i)
 
-theorem evalPoints_zero (x : Points F S J) : (0 : Hom F G).evalPoints x = 0 := by
-  ext i
-  show adicEval J x.val (0 : MvPowerSeries (Fin g) R) = 0
-  rw [← coe_adicEvalAlgHom J x.mem_radical, map_zero]
-
 theorem evalPoints_add [IsComm G] (φ ψ : Hom F G) (x : Points F S J) :
     (φ + ψ).evalPoints x = φ.evalPoints x + ψ.evalPoints x := by
   ext i
@@ -472,12 +467,6 @@ namespace Hom
 variable {F : MvFormalGroup g R} {G : MvFormalGroup h R}
   {S : Type*} [CommRing S] [Algebra R S] {J : Ideal S} [IsAdicComplete J S]
   {S' : Type*} [CommRing S'] [Algebra R S'] {J' : Ideal S'} [IsAdicComplete J' S']
-
-theorem evalPoints_map (ψ : Hom F G) (φ : S →ₐ[R] S') (hJ : J.FG)
-    (hφ : ∀ s ∈ J, φ s ∈ J'.radical) (x : Points F S J) :
-    ψ.evalPoints (Points.map φ hJ hφ x) = Points.map φ hJ hφ (ψ.evalPoints x) := by
-  ext i
-  exact (map_adicEval J J' φ hJ hφ x.mem_radical (ψ.toPowerSeries i)).symm
 
 end Hom
 

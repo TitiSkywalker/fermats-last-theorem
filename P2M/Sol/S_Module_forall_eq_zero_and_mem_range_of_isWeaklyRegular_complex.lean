@@ -164,10 +164,6 @@ theorem core : ∀ (rs : List R) (K : ℕ → Type v) [∀ i, AddCommGroup (K i)
         exact ih (hinj j hj' _ (by rw [map_smul, hz, smul_zero]) h)
     exact hpeel N (hN _ (Ideal.pow_mem_pow hxI N) z hz)
 
-theorem isWeaklyRegular_of_flat {M : Type v} [AddCommGroup M] [Module R M] [Module.Flat R M] {rs : List R}
-    (h : IsWeaklyRegular R rs) : IsWeaklyRegular M rs :=
-  ((TensorProduct.lid R M).isWeaklyRegular_congr rs).mp h.isWeaklyRegular_rTensor
-
 end AcyclicHelpers
 
 theorem solution

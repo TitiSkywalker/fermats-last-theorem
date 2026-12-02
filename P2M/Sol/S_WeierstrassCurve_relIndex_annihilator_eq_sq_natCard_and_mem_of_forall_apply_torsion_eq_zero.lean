@@ -53,42 +53,11 @@ section Generic
 
 variable (W : WeierstrassCurve F)
 
-def Good (B : Set k) (P : Pt k W) : Prop :=
-  ∃ (x y : k) (h : (W.baseChange k).toAffine.Nonsingular x y), P = .some x y h ∧ x ∉ B
-
 omit [DecidableEq k] in
 theorem exists_some_of_eq {Q : Pt k W} {x₁ y₁ : k} {h₁ : (W.baseChange k).toAffine.Nonsingular x₁ y₁}
     (hQ : Q = .some x₁ y₁ h₁) {x₂ y₂ : k} (hx : x₁ = x₂) (hy : y₁ = y₂) :
     ∃ h₂, Q = .some x₂ y₂ h₂ := by
   subst hx hy; exact ⟨h₁, hQ⟩
-
-omit [DecidableEq k] in
-theorem finite_setOf_equation (x : k) :
-    {y : k | (W.baseChange k).toAffine.Equation x y}.Finite := by
-  have hne : ((W.baseChange k).toAffine.polynomial.map (evalRingHom x)) ≠ 0 :=
-    (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
-  refine (Polynomial.finite_setOf_isRoot hne).subset ?_
-  intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
-  exact hy
-
-omit [DecidableEq k] in
-theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B P}.Finite := by
-  have hfin : (insert (0 : Pt k W) (⋃ x ∈ B, ⋃ y ∈ {y : k | (W.baseChange k).toAffine.Equation x y},
-      {P : Pt k W | ∃ h : (W.baseChange k).toAffine.Nonsingular x y, P = .some x y h})).Finite := by
-    refine Set.Finite.insert _ (Set.Finite.biUnion hB fun x _ => ?_)
-    refine Set.Finite.biUnion (finite_setOf_equation (k := k) W x) fun y _ => ?_
-    refine Set.Subsingleton.finite ?_
-    rintro P ⟨h1, rfl⟩ Q ⟨h2, rfl⟩
-    rfl
-  refine hfin.subset ?_
-  intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
-  rcases P with _ | ⟨x, y, h⟩
-  · exact Set.mem_insert _ _
-  · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
-    exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 omit [DecidableEq k] in
 
@@ -113,15 +82,6 @@ theorem infinite_point [IsAlgClosed k] [W.IsElliptic] : Infinite (Pt k W) := by
 end Generic
 
 variable {W₁ W₂ : WeierstrassCurve F}
-
-theorem finite_ker {α : Pt k W₁ →+ Pt k W₂} (hα : IsRationallyRepresented k W₁ W₂ α) :
-    {P | α P = 0}.Finite := by
-  obtain ⟨nX, dX, nY, dY, B, hB, hrep⟩ := hα
-  refine (finite_not_good W₁ hB).subset ?_
-  rintro P (hP : α P = 0) ⟨x, y, h, rfl, hx⟩
-  obtain ⟨-, -, h', hP'⟩ := hrep x y h hx
-  rw [hP'] at hP
-  exact absurd hP (by rintro ⟨⟩)
 
 theorem neg_mem_rationalHomSet {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) :
     -α ∈ rationalHomSet k W₁ W₂ := by
@@ -150,19 +110,6 @@ theorem sub_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsEllipti
   rw [sub_eq_add_neg]
   exact add_mem_rationalHomSet k W₁ W₂ hα (neg_mem_rationalHomSet hβ)
 
-theorem zsmul_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (c : ℤ) :
-    c • α ∈ rationalHomSet k W₁ W₂ := by
-  induction c using Int.induction_on with
-  | zero => rw [zero_zsmul]; exact zero_mem_rationalHomSet k W₁ W₂
-  | succ n ih => rw [add_zsmul, one_zsmul]; exact add_mem_rationalHomSet k W₁ W₂ ih hα
-  | pred n ih => rw [sub_zsmul, one_zsmul]; exact sub_mem_rationalHomSet ih hα
-
-theorem nsmul_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (c : ℕ) :
-    c • α ∈ rationalHomSet k W₁ W₂ := by
-  rw [← natCast_zsmul]; exact zsmul_mem_rationalHomSet hα c
-
 theorem mem_rationalHomSet_of_mem_end [IsAlgClosed k] {W : WeierstrassCurve F} [W.IsElliptic]
     {φ : AddMonoid.End (Pt k W)} (hφ : φ ∈ rationalEndSubring k W) :
     (φ : Pt k W →+ Pt k W) ∈ rationalHomSet k W W := by
@@ -173,15 +120,6 @@ theorem mem_rationalHomSet_of_mem_end [IsAlgClosed k] {W : WeierstrassCurve F} [
   | add x y _ _ hx hy => exact add_mem_rationalHomSet k W W hx hy
   | neg x _ hx => exact neg_mem_rationalHomSet hx
   | mul x y _ _ hx hy => exact comp_mem_rationalHomSet k W W W hy hx
-
-theorem eq_zero_of_finite_range [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (hfin : (Set.range α).Finite) :
-    α = 0 := by
-  by_contra hα0
-  have hsurj := WeierstrassCurve.surjective_of_mem_rationalHomSet k hα hα0
-  haveI := infinite_point (k := k) W₂
-  rw [hsurj.range_eq] at hfin
-  exact Set.infinite_univ hfin
 
 theorem exists_ne_zero_smul_eq_zero [IsAlgClosed k] (W : WeierstrassCurve F) [W.IsElliptic]
     {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓk : (ℓ : k) ≠ 0) :
@@ -285,11 +223,6 @@ theorem res_eq_zero_iff (ρ : Pt κ W →+ Pt κ X₀) :
     ext P
     exact h P (mem_tors_iff.mp P.2)
 
-theorem res_nsmul_eq_zero (ρ : Pt κ W →+ Pt κ X₀) : res W X₀ ℓ (ℓ • ρ) = 0 := by
-  rw [res_eq_zero_iff]
-  intro P hP
-  rw [AddMonoidHom.nsmul_apply, ← natCast_zsmul, ← map_zsmul, hP, map_zero]
-
 theorem exists_eq_nsmul_of_res_eq_zero [IsAlgClosed κ] [W.IsElliptic] [X₀.IsElliptic] (hℓκ : (ℓ : κ) ≠ 0)
     {ρ : Pt κ W →+ Pt κ X₀} (hρ : ρ ∈ rationalHomSet κ W X₀) (h0 : res W X₀ ℓ ρ = 0) :
     ∃ β ∈ rationalHomSet κ W X₀, ρ = ℓ • β := by
@@ -312,8 +245,6 @@ def homGrp (W X₀ : WeierstrassCurve κ) [W.IsElliptic] [X₀.IsElliptic] : Add
   neg_mem' ha := neg_mem_rationalHomSet ha
 
 variable {W X₀ : WeierstrassCurve κ} [W.IsElliptic] [X₀.IsElliptic]
-
-theorem mem_homGrp {ρ : Pt κ W →+ Pt κ X₀} : ρ ∈ homGrp W X₀ ↔ ρ ∈ rationalHomSet κ W X₀ := Iff.rfl
 
 theorem closure_rationalHomSet : AddSubgroup.closure (rationalHomSet κ W X₀) = homGrp W X₀ :=
   le_antisymm ((AddSubgroup.closure_le _).mpr fun _ h => h) fun _ h => AddSubgroup.subset_closure h
@@ -525,8 +456,6 @@ theorem mem_of_forall_jointKer [FiniteDimensional F V] [FiniteDimensional F V₀
 
 def restr (U : Submodule F V) : (V →ₗ[F] V₀) →ₗ[F] (U →ₗ[F] V₀) := LinearMap.lcomp F V₀ U.subtype
 
-theorem restr_apply (U : Submodule F V) (f : V →ₗ[F] V₀) (u : U) : restr (V₀ := V₀) U f u = f u := rfl
-
 theorem mem_ker_restr_iff (U : Submodule F V) (f : V →ₗ[F] V₀) :
     f ∈ LinearMap.ker (restr (V₀ := V₀) U) ↔ ∀ u ∈ U, f u = 0 := by
   rw [LinearMap.mem_ker]
@@ -583,9 +512,6 @@ def resL (W X₀ : WeierstrassCurve κ) (ℓ : ℕ) (ρ : Pt κ W →+ Pt κ X�
 
 @[scoped simp] theorem resL_apply (ρ : Pt κ W →+ Pt κ X₀) (P : tors W ℓ) : ((resL W X₀ ℓ ρ P : tors X₀ ℓ) : Pt κ X₀) = ρ P :=
   rfl
-
-theorem resL_add (ρ ρ' : Pt κ W →+ Pt κ X₀) : resL W X₀ ℓ (ρ + ρ') = resL W X₀ ℓ ρ + resL W X₀ ℓ ρ' := by
-  ext P; rfl
 
 theorem resL_comp {W X₀ X₁ : WeierstrassCurve κ} (α : Pt κ X₀ →+ Pt κ X₁) (ρ : Pt κ W →+ Pt κ X₀) :
     resL W X₁ ℓ (α.comp ρ) = (resL X₀ X₁ ℓ α).comp (resL W X₀ ℓ ρ) := by

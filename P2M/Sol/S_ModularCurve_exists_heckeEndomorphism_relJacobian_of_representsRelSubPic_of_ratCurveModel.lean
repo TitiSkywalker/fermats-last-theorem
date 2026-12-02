@@ -268,19 +268,6 @@ theorem stepB {Xℚ : Scheme.{0}} (bℚ : Xℚ ⟶ Spec (CommRingCat.of ℚ))
   · intro y; rw [finrank_comp_iso, hαrk]
   · intro y; rw [finrank_comp_iso, hβrk]
 
-include htrans₀ hfd₀ hfd_inv₀ in
-
-theorem stepB_obtain {Xℚ : Scheme.{0}} (bℚ : Xℚ ⟶ Spec (CommRingCat.of ℚ))
-    (M₀ : CurveModel ℚ ↥(modularFunctionFieldFull p))
-    (e₀ : M₀.C ⟶ Xℚ) [IsIso e₀] (he₀ : e₀ ≫ bℚ = M₀.toBase) :
-    ∃ (Y : Scheme.{0}) (cY : Y ⟶ Spec (CommRingCat.of ℚ)) (πα πβ : Y ⟶ Xℚ),
-      πα ≫ bℚ = cY ∧ πβ ≫ bℚ = cY ∧
-      ∃ d : ℕ, IsFinite πα ∧ Flat πα ∧ LocallyOfFinitePresentation πα ∧ (∀ y, πα.finrank y = d) ∧
-        IsFinite πβ ∧ Flat πβ ∧ LocallyOfFinitePresentation πβ := by
-  obtain ⟨πα₀, πβ₀, -, -, hα, hβ, h1, h2, h3, h4, h5, h6, h7, -⟩ :=
-    stepB p q htrans₀ bℚ M₀ e₀ he₀
-  exact ⟨_, _, πα₀ ≫ e₀, πβ₀ ≫ e₀, hα, hβ, _, h1, h2, h3, h4, h5, h6, h7⟩
-
 end Main
 
 section Inputs
@@ -547,18 +534,6 @@ noncomputable def Phi {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : 
   RigidifiedLineBundle.ofInvertible (ε := ε)
     (Scheme.Modules.normModule (curveChange πα hα t) d ((Scheme.Modules.pullback (curveChange πβ hβ t)).obj M.L))
     (hinv πα πβ hα hβ d hd t M)
-
-theorem Phi_L {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : RigidifiedLineBundle c ε t) :
-    (Phi πα πβ hα hβ d hd t M).L = (RigidifiedLineBundle.ofInvertible (ε := ε)
-      (Scheme.Modules.normModule (curveChange πα hα t) d ((Scheme.Modules.pullback (curveChange πβ hβ t)).obj M.L))
-      (hinv πα πβ hα hβ d hd t M)).L := rfl
-
-theorem Phi_L_iso {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : RigidifiedLineBundle c ε t) :
-    Nonempty ((Phi πα πβ hα hβ d hd t M).L ≅
-      Scheme.Modules.rigidify (rigSection c t ε) (pullback.snd c t)
-        (Scheme.Modules.normModule (curveChange πα hα t) d
-          ((Scheme.Modules.pullback (curveChange πβ hβ t)).obj M.L))) :=
-  ⟨Iso.refl _⟩
 
 theorem hcongr {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M M' : RigidifiedLineBundle c ε t)
     (h : Nonempty (M.L ≅ M'.L)) :

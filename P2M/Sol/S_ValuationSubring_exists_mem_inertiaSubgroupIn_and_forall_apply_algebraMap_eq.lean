@@ -753,10 +753,6 @@ noncomputable def restrictSep (σ : Ω ≃ₐ[K] Ω) (τ : L ≃+* L)
     map_mul' := fun a b => Subtype.ext (map_mul σ _ _)
     map_add' := fun a b => Subtype.ext (map_add σ _ _) }
 
-theorem coe_restrictSep (σ : Ω ≃ₐ[K] Ω) (τ : L ≃+* L)
-    (hσ : ∀ x : L, σ (algebraMap L Ω x) = algebraMap L Ω (τ x)) (s : separableClosure L Ω) :
-    ((restrictSep σ τ hσ s : separableClosure L Ω) : Ω) = σ s := rfl
-
 theorem comap_smul_of_commutes {S : Type*} [Field S] [Algebra L S] [Algebra S Ω]
     (ρΩ : Ω ≃ₐ[L] Ω) (ρS : S ≃ₐ[L] S)
     (h : ∀ s : S, ρΩ (algebraMap S Ω s) = algebraMap S Ω (ρS s)) (A : ValuationSubring Ω) :

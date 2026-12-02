@@ -81,8 +81,6 @@ namespace ArchDatumR
 
 variable {P : RealArchParam}
 
-def dualFun (D : ArchDatumR P) (g : Matrix (Fin 2) (Fin 2) ℝ) : ℂ := (ArchR.centralChar P g.det)⁻¹ * D.W g
-
 end ArchDatumR
 
 namespace ArchC
@@ -142,8 +140,6 @@ namespace ArchDatumC
 
 variable {P : ComplexArchParam}
 
-def dualFun (D : ArchDatumC P) (g : Matrix (Fin 2) (Fin 2) ℂ) : ℂ := (ArchC.centralChar P g.det)⁻¹ * D.W g
-
 end ArchDatumC
 
 end LanglandsTunnell.Converse
@@ -191,9 +187,6 @@ variable {K}
 def whittakerSeries (a : Kˣ → ℂ) (ε Winf Wf : AdelicGL2 (𝓞 K) K → ℂ) (g : AdelicGL2 (𝓞 K) K) : ℂ :=
   ∑' α : Kˣ,
     a α * ε g * Winf (globalPoints (𝓞 K) K (diagOne α) * g) * Wf (globalPoints (𝓞 K) K (diagOne α) * g)
-
-def detTwist (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (W : AdelicGL2 (𝓞 K) K → ℂ) (g : AdelicGL2 (𝓞 K) K) : ℂ :=
-  ((χ (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * W g
 
 def extendByRationalPoints (D : Set (AdelicGL2 (𝓞 K) K))
     (hD : ∀ g : AdelicGL2 (𝓞 K) K, ∃ γ : GL (Fin 2) K, globalPoints (𝓞 K) K γ * g ∈ D)
@@ -275,24 +268,6 @@ def archW (archR : (w : InfinitePlace K) → w.IsReal → RealArchParam)
 variable {S : Finset (IsDedekindDomain.HeightOneSpectrum (𝓞 K))} {Pi : HeckeEigensystem K ℂ}
   {epsS : ∀ v : IsDedekindDomain.HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ →* ℂˣ}
   {ω : (NumberField.AdeleRing (𝓞 K) K)ˣ →* ℂˣ}
-
-def jlSeries (d : JLData K S epsS ω)
-    (archR : (w : InfinitePlace K) → w.IsReal → RealArchParam)
-    (archC : (w : InfinitePlace K) → w.IsComplex → ComplexArchParam)
-    (dR : ∀ (w : InfinitePlace K) (hw : w.IsReal), ArchDatumR (archR w hw))
-    (dC : ∀ (w : InfinitePlace K) (hw : w.IsComplex), ArchDatumC (archC w hw))
-    (dF : FinWhittakerDatum K S Pi) : AdelicGL2 (𝓞 K) K → ℂ :=
-  whittakerSeries d.a d.epsChar (archW archR archC dR dC) dF.Wf
-
-def jlForm (D : Set (AdelicGL2 (𝓞 K) K))
-    (hD : ∀ g : AdelicGL2 (𝓞 K) K, ∃ γ : GL (Fin 2) K, globalPoints (𝓞 K) K γ * g ∈ D)
-    (d : JLData K S epsS ω)
-    (archR : (w : InfinitePlace K) → w.IsReal → RealArchParam)
-    (archC : (w : InfinitePlace K) → w.IsComplex → ComplexArchParam)
-    (dR : ∀ (w : InfinitePlace K) (hw : w.IsReal), ArchDatumR (archR w hw))
-    (dC : ∀ (w : InfinitePlace K) (hw : w.IsComplex), ArchDatumC (archC w hw))
-    (dF : FinWhittakerDatum K S Pi) : AdelicGL2 (𝓞 K) K → ℂ :=
-  extendByRationalPoints D hD (jlSeries d archR archC dR dC dF)
 
 end Wiring
 

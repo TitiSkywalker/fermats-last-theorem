@@ -82,23 +82,6 @@ theorem bijective_of_nondeg {T : Type} [AddCommGroup T] [Module ℤ_[p] T] {r : 
     (LinearEquiv.ofIsUnitDet hunit').bijective
   rwa [LinearEquiv.coe_ofIsUnitDet] at hb
 
-theorem exists_not_dvd_repr {M : Type} [AddCommGroup M] {r : ℕ}
-    (v : Basis (Fin r) ℤ_[p] (TateModule p M)) (a : TateModule p M) (ha : (a : ℕ → M) 1 ≠ 0) :
-    ∃ i, ¬ (p : ℤ_[p]) ∣ v.repr a i := by
-  by_contra hall
-  push Not at hall
-  apply ha
-
-  choose d hd using hall
-  have hay : a = (p : ℤ_[p]) • ∑ i, d i • v i := by
-    rw [Finset.smul_sum, ← v.sum_repr a]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hd i, smul_smul]
-  have : TateModule.proj p M 1 a = 0 := by
-    rw [TateModule.proj_eq_zero_iff, hay, pow_one, PadicInt.maximalIdeal_eq_span_p]
-    exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self _) Submodule.mem_top
-  simpa using this
-
 end TatePerf
 
 open TatePerf in

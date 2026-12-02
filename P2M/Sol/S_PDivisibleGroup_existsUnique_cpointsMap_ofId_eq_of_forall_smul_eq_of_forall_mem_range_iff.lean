@@ -122,8 +122,6 @@ noncomputable def galK (σ : Gal p) (hσ : σ ∈ K.fixingSubgroup) : PadicAlgCl
   AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) fun r =>
     (IntermediateField.mem_fixingSubgroup_iff _ _).1 hσ _ (algebraMap_mem_K p hR r)
 
-theorem galK_apply (σ : Gal p) (hσ : σ ∈ K.fixingSubgroup) (x : PadicAlgCl p) : galK p hR σ hσ x = σ x := rfl
-
 noncomputable def restrictK (σ : Gal p) (hσ : σ ∈ K.fixingSubgroup) : O p R ≃ₐ[R] O p R :=
   ((galK p hR σ hσ).subalgebraMap (O p R)).trans
     (Subalgebra.equivOfEq _ _ (integralClosure_map_algEquiv (galK p hR σ hσ)))

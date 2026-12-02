@@ -61,14 +61,6 @@ theorem sigmaAdelicAct_apply (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (
       (D.act σ : RingAut (AdeleRing (𝓞 L) L)) ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j) :=
   rfl
 
-theorem sigmaAdelicAct_inv_apply (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (g : AdelicGL2 (𝓞 L) L) : sigmaAdelicAct K L D σ (sigmaAdelicAct K L D σ⁻¹ g) = g := by
-  rw [← MonoidHom.comp_apply, ← sigmaAdelicAct_mul, mul_inv_cancel, sigmaAdelicAct_one]; rfl
-
-theorem sigmaAdelicAct_apply_inv (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (g : AdelicGL2 (𝓞 L) L) : sigmaAdelicAct K L D σ⁻¹ (sigmaAdelicAct K L D σ g) = g := by
-  rw [← MonoidHom.comp_apply, ← sigmaAdelicAct_mul, inv_mul_cancel, sigmaAdelicAct_one]; rfl
-
 theorem sigmaAdelicAct_snd (σ : L ≃ₐ[K] L) (g : AdelicGL2 (𝓞 L) L) (i j : Fin 2)
     {w w' : HeightOneSpectrum (𝓞 L)} (h : σ • w = w') :
     (((sigmaAdelicAct K L (Dg K L) σ g : AdelicGL2 (𝓞 L) L) :
@@ -95,14 +87,6 @@ theorem transport_one_matrix_apply (σ : L ≃ₐ[K] L) {u u' : InfinitePlace L}
   · exact map_one _
   · exact map_zero _
 
-omit [NumberField K] in
-
-theorem heckeGenAt_mem_finiteAdelicGL2Subgroup (v : HeightOneSpectrum (𝓞 L)) (t : (v.adicCompletion L)ˣ) :
-    heckeGenAt (𝓞 L) L v t ∈ finiteAdelicGL2Subgroup L := by
-  rw [mem_finiteAdelicGL2Subgroup_iff]
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [Units.val_one, glArch_apply, heckeGenAt_fst]
-
 theorem sigmaAdelicAct_mem_finiteAdelicGL2Subgroup (σ : L ≃ₐ[K] L) {g : AdelicGL2 (𝓞 L) L}
     (hg : g ∈ finiteAdelicGL2Subgroup L) :
     sigmaAdelicAct K L (Dg K L) σ g ∈ finiteAdelicGL2Subgroup L := by
@@ -114,12 +98,6 @@ theorem sigmaAdelicAct_mem_finiteAdelicGL2Subgroup (σ : L ≃ₐ[K] L) {g : Ade
   have hu : σ • (σ⁻¹ • u') = u' := smul_inv_smul σ u'
   rw [glArch_apply, sigmaAdelicAct_fst σ g i j hu, hg', transport_one_matrix_apply σ hu i j]
   rfl
-
-theorem sigmaAdelicAct_mem_finiteAdelicGL2Subgroup_iff (σ : L ≃ₐ[K] L) (g : AdelicGL2 (𝓞 L) L) :
-    sigmaAdelicAct K L (Dg K L) σ g ∈ finiteAdelicGL2Subgroup L ↔ g ∈ finiteAdelicGL2Subgroup L := by
-  refine ⟨fun h => ?_, sigmaAdelicAct_mem_finiteAdelicGL2Subgroup σ⟩
-  have := sigmaAdelicAct_mem_finiteAdelicGL2Subgroup σ⁻¹ h
-  rwa [sigmaAdelicAct_apply_inv] at this
 
 omit [NumberField K] in
 
@@ -234,34 +212,6 @@ theorem sigmaAdelicAct_mem_levelOne (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) {g
   rw [← map_inv] at h2
   exact isLevelOneMatrix_sigmaAdelicAct σ N g⁻¹ h2
 
-omit [NumberField K] [NumberField L] in
-
-theorem comap_comap_inv (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) :
-    (N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)).comap
-        (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ⁻¹ : 𝓞 L →+* 𝓞 L) = N := by
-  ext x
-  rw [Ideal.mem_comap, Ideal.mem_comap]
-  show σ • (σ⁻¹ • x) ∈ N ↔ x ∈ N
-  rw [smul_inv_smul]
-
-theorem sigmaAdelicAct_mem_levelOne_iff (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) (g : AdelicGL2 (𝓞 L) L) :
-    sigmaAdelicAct K L (Dg K L) σ g ∈ levelOne (𝓞 L) L N ↔
-      g ∈ levelOne (𝓞 L) L (N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)) := by
-  refine ⟨fun h => ?_, sigmaAdelicAct_mem_levelOne σ N⟩
-  have h' : sigmaAdelicAct K L (Dg K L) σ g ∈ levelOne (𝓞 L) L
-      ((N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)).comap
-        (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ⁻¹ : 𝓞 L →+* 𝓞 L)) := by
-    rwa [comap_comap_inv]
-  have := sigmaAdelicAct_mem_levelOne σ⁻¹ _ h'
-  rwa [sigmaAdelicAct_apply_inv] at this
-
-theorem sigmaAdelicAct_mem_levelOne_inf_iff (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) (g : AdelicGL2 (𝓞 L) L) :
-    sigmaAdelicAct K L (Dg K L) σ g ∈ levelOne (𝓞 L) L N ⊓ finiteAdelicGL2Subgroup L ↔
-      g ∈ levelOne (𝓞 L) L (N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)) ⊓
-        finiteAdelicGL2Subgroup L := by
-  rw [Subgroup.mem_inf, Subgroup.mem_inf, sigmaAdelicAct_mem_levelOne_iff,
-    sigmaAdelicAct_mem_finiteAdelicGL2Subgroup_iff]
-
 theorem isKfSmooth_twist (σ : L ≃ₐ[K] L) (u : AdelicGL2 (𝓞 L) L → ℂ) (hu : IsKfSmooth L u) :
     IsKfSmooth L (sigmaSectionActOn K L (Dg K L) σ u) := by
   rw [isKfSmooth_iff, FLT.SmoothVectors.isSmoothVector_iff_isOpen_stabilizer] at hu ⊢
@@ -313,9 +263,6 @@ def actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K]
   right_inv := act_apply_inv D τ
   continuous_toFun := D.continuous_act τ
   continuous_invFun := D.continuous_act τ⁻¹
-
-theorem coe_actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K] L) :
-    (actHomeo D τ : AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = (D.act τ : RingAut (AdeleRing (𝓞 L) L)) := rfl
 
 theorem regular_adelicAddHaar : (adelicAddHaar (𝓞 L) L).Regular := by
   dsimp only [adelicAddHaar, Measure.addHaar]
@@ -549,15 +496,6 @@ theorem cpowChar_unitsAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (g :
   have h : ((αL (D.unitsAct g z) : ℝˣ) : ℝ) = ((αL z : ℝˣ) : ℝ) := ideleNorm_unitsAct K L D g z
   rw [h]
 
-theorem unitsAct_symm_apply (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (z : (AdeleRing (𝓞 L) L)ˣ) : D.unitsAct σ.symm (D.unitsAct σ z) = z := by
-  rw [← MulAut.mul_apply, ← map_mul, show σ.symm * σ = 1 from mul_eq_one_iff_eq_inv.mpr rfl, map_one,
-    MulAut.one_apply]
-
-theorem unitsAct_apply_symm (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (z : (AdeleRing (𝓞 L) L)ˣ) : D.unitsAct σ (D.unitsAct σ.symm z) = z := by
-  rw [← MulAut.mul_apply, ← map_mul, show σ * σ.symm = 1 from mul_eq_one_iff_eq_inv.mpr rfl, map_one,
-    MulAut.one_apply]
 end Modulus
 
 section Arch

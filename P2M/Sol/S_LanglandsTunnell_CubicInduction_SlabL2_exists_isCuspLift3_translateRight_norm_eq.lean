@@ -35,8 +35,6 @@ abbrev pins₀ : CarrierPins ℚ :=
 def ν₀ : Measure 𝔸ℚ :=
   ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ)
 
-theorem pins₀_ν : pins₀.ν = ν₀ := rfl
-
 scoped instance : IsProbabilityMeasure ν₀ :=
   AdelicBox.isProbabilityMeasure_cond_adelicBox ℚ
 
@@ -221,10 +219,6 @@ def cuspSub : Submodule ℂ ↥(automorphicSubmodule ω a b Φ₀) where
   smul_mem' := fun c {f} hf =>
     (mem_cuspMembers_iff ω a b Φ₀ _).2 (smul_mem_cuspFunctions c ((mem_cuspMembers_iff ω a b Φ₀ _).1 hf))
 
-theorem mem_cuspSub_iff (f : ↥(automorphicSubmodule ω a b Φ₀)) :
-    f ∈ cuspSub ω a b Φ₀ ↔ (f : G3 → ℂ) ∈ cuspFunctions ω a b Φ₀ :=
-  Iff.rfl
-
 theorem coe_cuspSub : (cuspSub ω a b Φ₀ : Set ↥(automorphicSubmodule ω a b Φ₀)) = cuspMembers ω a b Φ₀ := rfl
 
 abbrev V : Type := ↥(cuspidalSubspace ω a b Φ₀)
@@ -297,15 +291,8 @@ def Rsub (g : G3) : ↥(cuspSub ω a b Φ₀) →ₗ[ℂ] ↥(cuspSub ω a b Φ�
     apply Subtype.ext
     rfl
 
-theorem coe_coe_Rsub (g : G3) (f : ↥(cuspSub ω a b Φ₀)) :
-    (((Rsub ω hω a b Φ₀ hΦ₀ g f : ↥(cuspSub ω a b Φ₀)) : ↥(automorphicSubmodule ω a b Φ₀)) : G3 → ℂ) =
-      translateRight g ((f : ↥(automorphicSubmodule ω a b Φ₀)) : G3 → ℂ) := rfl
-
 def fg (g : G3) : ↥(cuspSub ω a b Φ₀) →ₗ[ℂ] V ω a b Φ₀ :=
   (e ω a b Φ₀).comp (Rsub ω hω a b Φ₀ hΦ₀ g)
-
-theorem fg_apply (g : G3) (f : ↥(cuspSub ω a b Φ₀)) :
-    fg ω hω a b Φ₀ hΦ₀ g f = e ω a b Φ₀ (Rsub ω hω a b Φ₀ hΦ₀ g f) := rfl
 
 theorem fg_apply_coe (g : G3) (f : ↥(cuspSub ω a b Φ₀)) :
     ((fg ω hω a b Φ₀ hΦ₀ g f : V ω a b Φ₀) : Carrier a b Φ₀) =

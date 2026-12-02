@@ -19,9 +19,6 @@ noncomputable def precompGen' {P Q : ChainComplex C ℕ} (φ : P ⟶ Q) (Y : C) 
   (HomologicalComplex.unopFunctor (ModuleCat R) (ComplexShape.down ℕ)).map
     ((((linearYoneda R C).obj Y).rightOp.mapHomologicalComplex (ComplexShape.down ℕ)).map φ).op
 
-theorem precompGen'_f_apply {P Q : ChainComplex C ℕ} (φ : P ⟶ Q) (Y : C) (i : ℕ) (g : Q.X i ⟶ Y) :
-    ((precompGen' (R := R) φ Y).f i).hom g = φ.f i ≫ g := rfl
-
 theorem homologyMap_precompGen'_eq_of_homotopy {P Q : ChainComplex C ℕ} {T₁ T₂ : P ⟶ Q} (h : Homotopy T₁ T₂)
     (Y : C) (n : ℕ) :
     HomologicalComplex.homologyMap (precompGen' (R := R) T₁ Y) n =
@@ -71,10 +68,6 @@ theorem precomp_id (A : Rep.{u} k H) (P : ChainComplex (Rep.{u} k H) ℕ) : prec
   ext i g
   show (𝟙 P : P ⟶ P).f i ≫ g = g
   rw [HomologicalComplex.id_f, Category.id_comp]
-
-noncomputable def homotopyIdOfCompπRep {X : Rep.{u} k H} (P : ProjectiveResolution X) (T : P.complex ⟶ P.complex)
-    (hT : T ≫ P.π = P.π) : Homotopy T (𝟙 P.complex) :=
-  homotopyIdOfCompπ P T hT
 
 theorem homologyMap_precomp_eq_id {X : Rep.{u} k H} (A : Rep.{u} k H) (P : ProjectiveResolution X)
     (T : P.complex ⟶ P.complex) (hT : T ≫ P.π = P.π) (n : ℕ) :

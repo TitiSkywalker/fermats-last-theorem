@@ -26,10 +26,6 @@ theorem Small.bdd {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 
     (h : Small ρ C m P) : Bdd C P := fun k =>
   (h k).trans (mul_le_of_le_one_right hC (pow_le_one₀ hρ0 hρ1))
 
-theorem Small.anti {ρ C : ℝ} {m m' : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hC : 0 ≤ C)
-    (hm : m' ≤ m) (h : Small ρ C m P) : Small ρ C m' P := fun k =>
-  (h k).trans (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hρ0 hρ1 (by omega)) hC)
-
 theorem small_of_coeff_eq_zero {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hC : 0 ≤ C)
     (hb : Bdd C P) (hz : ∀ k < m, coeff k P = 0) : Small ρ C m P := by
   intro k
@@ -40,10 +36,6 @@ theorem small_of_coeff_eq_zero {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 �
 
 theorem Small.neg {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hP : Small ρ C m P) : Small ρ C m (-P) := fun k => by
   simpa using hP k
-
-theorem Small.mono_C {ρ C C' : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hCC' : C ≤ C')
-    (hP : Small ρ C m P) : Small ρ C' m P := fun k =>
-  (hP k).trans (mul_le_mul_of_nonneg_right hCC' (pow_nonneg hρ0 _))
 
 variable (r : L)
 
@@ -56,11 +48,6 @@ p2m_export "CuspDisc" "T"
   simp [T]
 
 variable {r}
-
-theorem T_neg (P : L⟦X⟧) : T r (-P) = -T r P := by
-  ext n
-  simp only [coeff_T, map_neg, tcoeff]
-  rw [← tsum_neg]; congr 1; ext k; ring
 
 @[scoped simp] theorem T_zero' : T r (0 : L⟦X⟧) = 0 := by
   ext n; simp [tcoeff]
@@ -78,10 +65,6 @@ theorem T_coe (p : L[X]) : T r (p : L⟦X⟧) = ((taylor r p : L[X]) : L⟦X⟧)
     simp only [Finset.mem_range, not_lt] at hk
     rw [Polynomial.coeff_coe, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
     simp
-
-theorem T_X : T r (PowerSeries.X : L⟦X⟧) = PowerSeries.X + PowerSeries.C r := by
-  have := T_coe (r := r) (Polynomial.X : L[X])
-  simpa [taylor_X] using this
 
 theorem T_C (a : L) : T r (PowerSeries.C a : L⟦X⟧) = PowerSeries.C a := by
   have := T_coe (r := r) (Polynomial.C a : L[X])
@@ -108,9 +91,6 @@ theorem Small.add {ρ C : ℝ} {m : ℕ} {P Q : L⟦X⟧} (hP : Small ρ C m P) 
 theorem Small.sub {ρ C : ℝ} {m : ℕ} {P Q : L⟦X⟧} (hP : Small ρ C m P) (hQ : Small ρ C m Q) :
     Small ρ C m (P - Q) := by
   simpa [sub_eq_add_neg] using hP.add hQ.neg
-
-theorem Bdd.add {C : ℝ} {P Q : L⟦X⟧} (hP : Bdd C P) (hQ : Bdd C Q) : Bdd C (P + Q) :=
-  small_zero_iff.mp ((small_zero_iff (ρ := 1)).mpr hP |>.add (small_zero_iff.mpr hQ))
 
 theorem Bdd.sub {C : ℝ} {P Q : L⟦X⟧} (hP : Bdd C P) (hQ : Bdd C Q) : Bdd C (P - Q) :=
   small_zero_iff.mp ((small_zero_iff (ρ := 1)).mpr hP |>.sub (small_zero_iff.mpr hQ))
@@ -208,10 +188,6 @@ theorem T_add {ρ C C' : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
   rw [← (summable_term hρ0 hρ1 hC hr hP n).tsum_add (summable_term hρ0 hρ1 hC' hr hQ n)]
   congr 1; ext k; ring
 
-theorem T_sub {ρ C C' : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C) (hC' : 0 ≤ C')
-    (hr : ‖r‖ ≤ ρ) (hP : Bdd C P) (hQ : Bdd C' Q) : T r (P - Q) = T r P - T r Q := by
-  rw [sub_eq_add_neg, T_add hρ0 hρ1 hC hC' hr hP (by simpa [Bdd] using hQ), T_neg, sub_eq_add_neg]
-
 theorem T_mul {ρ C C' : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C) (hC' : 0 ≤ C')
     (hr : ‖r‖ ≤ ρ) (hP : Bdd C P) (hQ : Bdd C' Q) : T r (P * Q) = T r P * T r Q := by
   rw [← sub_eq_zero]
@@ -264,56 +240,6 @@ theorem T_mul {ρ C C' : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
   refine ((hpB.T hρ0 hρ1' hC hr).mul_small hρ0 hρ1' hC hC' (hQ'S.T hρ0 hρ1' hC' hr)).add
     ((hP'S.T hρ0 hρ1' hC hr).mul hρ0 hρ1' hC hC' (hqB.T hρ0 hρ1' hC' hr)) |>.add ?_
   exact (hP'S.T hρ0 hρ1' hC hr).mul hρ0 hρ1' hC hC' (hQ'B.T hρ0 hρ1' hC' hr)
-
-theorem T_T {ρ C : ℝ} {P : L⟦X⟧} {s : L} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C)
-    (hr : ‖r‖ ≤ ρ) (hs : ‖s‖ ≤ ρ) (hP : Bdd C P) : T s (T r P) = T (s + r) P := by
-  have hρ1' := hρ1.le
-  have hsr : ‖s + r‖ ≤ ρ := (IsUltrametricDist.norm_add_le_max _ _).trans (max_le hs hr)
-  rw [← sub_eq_zero]
-  refine eq_zero_of_forall_small (ρ := ρ) (C := C) hρ0 hρ1 fun m => ?_
-  obtain ⟨p, hp⟩ : ∃ p : L⟦X⟧, p = ((trunc m P : L[X]) : L⟦X⟧) := ⟨_, rfl⟩
-  have hpB : Bdd C p := fun k => by
-    rw [hp, Polynomial.coeff_coe, coeff_trunc]
-    split_ifs
-    · exact hP k
-    · rw [norm_zero]; exact hC
-  have hP'S : Small ρ C m (P - p) := by
-    refine small_of_coeff_eq_zero hρ0 hC (hP.sub hpB) fun k hk => ?_
-    rw [map_sub, hp, Polynomial.coeff_coe, coeff_trunc, if_pos hk, sub_self]
-  have hP'B : Bdd C (P - p) := hP'S.bdd hρ0 hρ1' hC
-  have hpp : T s (T r p) = T (s + r) p := by
-    rw [hp, T_coe, T_coe, T_coe, taylor_taylor]
-  have h2 : T r P = T r p + T r (P - p) := by
-    conv_lhs => rw [show P = p + (P - p) by ring]
-    exact T_add hρ0 hρ1 hC hC hr hpB hP'B
-  have h3 : T (s + r) P = T (s + r) p + T (s + r) (P - p) := by
-    conv_lhs => rw [show P = p + (P - p) by ring]
-    exact T_add hρ0 hρ1 hC hC hsr hpB hP'B
-  have h4 : T s (T r P) - T (s + r) P = T s (T r (P - p)) - T (s + r) (P - p) := by
-    rw [h2, T_add hρ0 hρ1 hC hC hs (hpB.T hρ0 hρ1' hC hr) (hP'B.T hρ0 hρ1' hC hr), hpp, h3]
-    ring
-  rw [h4]
-  exact ((hP'S.T hρ0 hρ1' hC hr).T hρ0 hρ1' hC hs).sub (hP'S.T hρ0 hρ1' hC hsr)
-
-omit [CompleteSpace L] [IsUltrametricDist L] in
-theorem T_zero_left (P : L⟦X⟧) : T (0 : L) P = P := by
-  ext n
-  rw [coeff_T, tcoeff, tsum_eq_single 0]
-  · simp
-  · intro k hk
-    simp [zero_pow hk]
-
-theorem T_injective {ρ C : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C)
-    (hr : ‖r‖ ≤ ρ) (hP : Bdd C P) (hQ : Bdd C Q) (h : T r P = T r Q) : P = Q := by
-  have hnr : ‖-r‖ ≤ ρ := by rwa [norm_neg]
-  have := congrArg (T (-r)) h
-  rwa [T_T hρ0 hρ1 hC hr hnr hP, T_T hρ0 hρ1 hC hr hnr hQ, neg_add_cancel,
-    T_zero_left, T_zero_left] at this
-
-theorem T_eq_zero_iff {ρ C : ℝ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C)
-    (hr : ‖r‖ ≤ ρ) (hP : Bdd C P) : T r P = 0 ↔ P = 0 := by
-  refine ⟨fun h => T_injective hρ0 hρ1 hC hr hP (fun k => by simpa using hC) ?_, fun h => by simp [h]⟩
-  rw [h, T_zero']
 
 theorem constantCoeff_T_ne_zero {u : L⟦X⟧} (hu : Bdd 1 u) (hu0 : ‖constantCoeff u‖ = 1)
     (hr : ‖r‖ < 1) : constantCoeff (T r u) ≠ 0 := by
@@ -389,17 +315,6 @@ theorem norm_root_lt_one [IsLocalRing O] [IsUltrametricDist L] (ι : O →+* L)
     rw [← heval, norm_neg]; exact hlow
   rw [norm_pow] at hlt
   exact lt_irrefl _ hlt
-
-theorem le_rootMultiplicity_of_le_order {p : L[X]} (hp : p ≠ 0) {r : L} {m : ℕ}
-    (h : (m : ℕ∞) ≤ (T r (p : L⟦X⟧)).order) : m ≤ p.rootMultiplicity r := by
-  rw [rootMultiplicity_eq_natTrailingDegree, ← taylor_apply]
-  rw [T_coe] at h
-  have hne : taylor r p ≠ 0 := fun h0 => hp (by
-    have := congrArg (taylor (-r)) h0
-    rwa [taylor_taylor, neg_add_cancel, taylor_zero', LinearMap.map_zero] at this)
-  refine le_natTrailingDegree hne fun i hi => ?_
-  have := PowerSeries.coeff_of_lt_order i (lt_of_lt_of_le (by exact_mod_cast hi) h)
-  rwa [Polynomial.coeff_coe] at this
 
 variable [IsDomain O] [IsLocalRing O] [IsAdicComplete (maximalIdeal O) O]
 variable [CompleteSpace L] [IsUltrametricDist L] [IsAlgClosed L]

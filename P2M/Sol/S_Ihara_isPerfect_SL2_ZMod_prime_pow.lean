@@ -26,78 +26,6 @@ namespace SolImpl
 section Helpers
 variable {G : Type*} [Group G]
 
-theorem normal_of_generator_conj {S : Set G} {K : Subgroup G}
-    (htop : Subgroup.closure S = ⊤)
-    (hconj : ∀ g ∈ S, (∀ n ∈ K, g * n * g⁻¹ ∈ K) ∧ (∀ n ∈ K, g⁻¹ * n * g ∈ K)) :
-    K.Normal := by
-  have key : ∀ g : G, (∀ n ∈ K, g * n * g⁻¹ ∈ K) ∧ (∀ n ∈ K, g⁻¹ * n * g ∈ K) := by
-    intro g
-    have hg : g ∈ Subgroup.closure S := by rw [htop]; exact Subgroup.mem_top g
-    induction hg using Subgroup.closure_induction with
-    | mem x hx => exact hconj x hx
-    | one => refine ⟨fun n hn => ?_, fun n hn => ?_⟩ <;> simpa using hn
-    | mul x y hx hy ihx ihy =>
-      refine ⟨fun n hn => ?_, fun n hn => ?_⟩
-      · have h2 := ihx.1 _ (ihy.1 n hn)
-        have heq : x * (y * n * y⁻¹) * x⁻¹ = x * y * n * (x * y)⁻¹ := by group
-        rwa [heq] at h2
-      · have h2 := ihy.2 _ (ihx.2 n hn)
-        have heq : y⁻¹ * (x⁻¹ * n * x) * y = (x * y)⁻¹ * n * (x * y) := by group
-        rwa [heq] at h2
-    | inv x hx ihx =>
-      refine ⟨fun n hn => ?_, fun n hn => ?_⟩
-      · simpa using ihx.2 n hn
-      · simpa using ihx.1 n hn
-  exact ⟨fun n hn g => (key g).1 n hn⟩
-
-theorem commutator_le_of_pair_gen {x y : G} {K : Subgroup G}
-    (hN : K.Normal) (htop : Subgroup.closure ({x, y} : Set G) = ⊤) (hxy : ⁅x, y⁆ ∈ K) :
-    commutator G ≤ K := by
-  haveI := hN
-  set π : G →* G ⧸ K := QuotientGroup.mk' K
-  have hc : Commute (π x) (π y) := by
-    rw [← commutatorElement_eq_one_iff_commute, ← map_commutatorElement,
-      ← MonoidHom.mem_ker, QuotientGroup.ker_mk']
-    exact hxy
-  have hgen : Subgroup.closure ({π x, π y} : Set (G ⧸ K)) = ⊤ := by
-    have himg : ({π x, π y} : Set (G ⧸ K)) = π '' {x, y} := (Set.image_pair π x y).symm
-    rw [himg, ← MonoidHom.map_closure, htop]
-    exact Subgroup.map_top_of_surjective π (QuotientGroup.mk'_surjective K)
-  have hall : ∀ a b : G ⧸ K, a * b = b * a := by
-    intro a b
-    have ha : a ∈ Subgroup.centralizer ({π x, π y} : Set (G ⧸ K)) := by
-      have h1 : Subgroup.closure ({π x, π y} : Set (G ⧸ K)) ≤
-          Subgroup.centralizer ({π x, π y} : Set (G ⧸ K)) := by
-        rw [Subgroup.closure_le]
-        intro u hu
-        rw [SetLike.mem_coe, Subgroup.mem_centralizer_iff]
-        intro v hv
-        simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hu hv
-        rcases hu with rfl | rfl <;> rcases hv with rfl | rfl
-        · rfl
-        · exact hc.symm.eq
-        · exact hc.eq
-        · rfl
-      exact h1 (by rw [hgen]; exact Subgroup.mem_top a)
-    have hb : b ∈ Subgroup.centralizer ({a} : Set (G ⧸ K)) := by
-      have h2 : Subgroup.closure ({π x, π y} : Set (G ⧸ K)) ≤
-          Subgroup.centralizer ({a} : Set (G ⧸ K)) := by
-        rw [Subgroup.closure_le]
-        intro v hv
-        rw [SetLike.mem_coe, Subgroup.mem_centralizer_iff]
-        intro w hw
-        rw [Set.mem_singleton_iff] at hw; subst hw
-        exact (Subgroup.mem_centralizer_iff.mp ha v hv).symm
-      exact h2 (by rw [hgen]; exact Subgroup.mem_top b)
-    exact Subgroup.mem_centralizer_iff.mp hb a (Set.mem_singleton a)
-  rw [commutator_eq_closure, Subgroup.closure_le]
-  rintro g ⟨a, b, rfl⟩
-  have hone : π ⁅a, b⁆ = 1 := by
-    rw [map_commutatorElement]
-    exact commutatorElement_eq_one_iff_commute.mpr (hall (π a) (π b))
-  rw [SetLike.mem_coe, ← QuotientGroup.ker_mk' K, MonoidHom.mem_ker]
-  exact hone
-
 end Helpers
 
 section Unipotents
@@ -119,11 +47,6 @@ theorem upperE_coe (x : ZMod m) :
 theorem lowerE_coe (x : ZMod m) :
     ((lowerE m x : SL(2, ZMod m)) : Matrix (Fin 2) (Fin 2) (ZMod m)) = !![1, 0; x, 1] := rfl
 
-theorem upperE_mul (x y : ZMod m) : upperE m x * upperE m y = upperE m (x + y) := by
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul, upperE_coe, upperE_coe, upperE_coe, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp; ring
-
 theorem lowerE_mul (x y : ZMod m) : lowerE m x * lowerE m y = lowerE m (x + y) := by
   apply Subtype.ext
   rw [Matrix.SpecialLinearGroup.coe_mul, lowerE_coe, lowerE_coe, lowerE_coe, Matrix.mul_fin_two]
@@ -142,18 +65,9 @@ theorem lowerE_natCast (k : ℕ) : lowerE m (k : ZMod m) = lowerE m 1 ^ k := by
   | zero => simp
   | succ k ih => rw [pow_succ, ← ih, lowerE_mul, Nat.cast_succ]
 
-theorem upperE_natCast (k : ℕ) : upperE m (k : ZMod m) = upperE m 1 ^ k := by
-  induction k with
-  | zero => simp
-  | succ k ih => rw [pow_succ, ← ih, upperE_mul, Nat.cast_succ]
-
 theorem lowerE_eq_pow [NeZero m] (x : ZMod m) : lowerE m x = lowerE m 1 ^ x.val := by
   conv_lhs => rw [← ZMod.natCast_zmod_val x]
   exact lowerE_natCast x.val
-
-theorem upperE_eq_pow [NeZero m] (x : ZMod m) : upperE m x = upperE m 1 ^ x.val := by
-  conv_lhs => rw [← ZMod.natCast_zmod_val x]
-  exact upperE_natCast x.val
 
 variable (m) in
 
@@ -293,17 +207,6 @@ theorem closure_unipotents_eq_top (hm : IsPrimePow m) :
     rw [h3]
     exact Subgroup.mul_mem _ (Subgroup.subset_closure (Or.inr ⟨_, rfl⟩)) h2
 
-theorem closure_pair_eq_top (hm : IsPrimePow m) :
-    Subgroup.closure ({upperE m 1, lowerE m 1} : Set (SL(2, ZMod m))) = ⊤ := by
-  haveI : NeZero m := ⟨by have := hm.two_le; omega⟩
-  rw [eq_top_iff, ← closure_unipotents_eq_top hm, Subgroup.closure_le]
-  rintro x (⟨t, rfl⟩ | ⟨t, rfl⟩)
-  · rw [SetLike.mem_coe, upperE_eq_pow t]
-    exact Subgroup.pow_mem _ (Subgroup.subset_closure (Set.mem_insert _ _)) _
-  · rw [SetLike.mem_coe, lowerE_eq_pow t]
-    exact Subgroup.pow_mem _
-      (Subgroup.subset_closure (Set.mem_insert_of_mem _ (Set.mem_singleton _))) _
-
 end Generation
 
 section AbelianizationBound
@@ -415,15 +318,6 @@ theorem isPerfect_SL2_ZMod_prime_pow {q : ℕ} (hq : q.Prime) (h5 : 5 ≤ q) {n 
   apply isPerfect_SL2_ZMod_of_coprime ⟨q, n, hq.prime, Nat.pos_of_ne_zero hn, rfl⟩
   exact Nat.Coprime.pow_left n
     ((Nat.Prime.coprime_iff_not_dvd hq).mpr (not_dvd_twelve_of_five_le hq h5))
-
-theorem isPerfect_SL2_ZMod {q : ℕ} (hq : q.Prime) (h5 : 5 ≤ q) :
-    Group.IsPerfect (SL(2, ZMod q)) := by
-  have h := isPerfect_SL2_ZMod_prime_pow hq h5 (n := 1) one_ne_zero
-  rwa [pow_one] at h
-
-theorem commutator_SL2_ZMod_eq_top {q : ℕ} (hq : q.Prime) (h5 : 5 ≤ q) :
-    commutator (SL(2, ZMod q)) = ⊤ :=
-  (isPerfect_SL2_ZMod hq h5).commutator_eq_top
 
 end RowOne
 

@@ -440,30 +440,6 @@ theorem continuous_char {η : (HeightOneSpectrum.adicCompletion K v)ˣ →* ℂ�
   have h1 : η h = 1 := hη.1 h (higherUnitsAt_antitone K v hcb hh)
   simp [map_mul, h1]
 
-theorem continuous_diagUnitGL2 : Continuous fun u : (HeightOneSpectrum.adicCompletion K v)ˣ => (diagUnitGL2 u : G₂) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j
-    · simpa using Units.continuous_val
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using continuous_const
-  · have hinv : ∀ u : (HeightOneSpectrum.adicCompletion K v)ˣ, ((diagUnitGL2 u : G₂)⁻¹ : G₂) = diagUnitGL2 u⁻¹ := by
-      intro u; rw [← diagHom_apply, ← diagHom_apply, map_inv]
-    have hfun : (fun u : (HeightOneSpectrum.adicCompletion K v)ˣ => ((diagUnitGL2 u : G₂)⁻¹ : Units _).val) =
-        fun u => ((diagUnitGL2 u⁻¹ : G₂) : Mat) := by
-      funext u; rw [← hinv u]
-    change Continuous fun u : (HeightOneSpectrum.adicCompletion K v)ˣ => ((diagUnitGL2 u : G₂)⁻¹ : Units _).val
-    rw [hfun]
-    refine continuous_matrix fun i j => ?_
-    have hci : Continuous fun u : (HeightOneSpectrum.adicCompletion K v)ˣ => ((u⁻¹ : (HeightOneSpectrum.adicCompletion K v)ˣ) : F) :=
-      Units.continuous_coe_inv
-    fin_cases i <;> fin_cases j
-    · simpa using hci
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using continuous_const
-
 section Vanishing
 
 variable (A B : GL (Fin 2) (HeightOneSpectrum.adicCompletion K v) → ℂ)

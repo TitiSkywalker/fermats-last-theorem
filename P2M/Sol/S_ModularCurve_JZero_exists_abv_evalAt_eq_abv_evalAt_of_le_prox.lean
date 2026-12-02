@@ -318,29 +318,6 @@ variable {D : Divisor (AlgebraicClosure ℚ) F}
   (hbpf : ∀ w : Place (AlgebraicClosure ℚ) F, ∃ i, w.ord (s i) + D w = 0)
   (hrat : ∀ v : Place (AlgebraicClosure ℚ) F, v.IsRational)
 
-theorem evalAt_eq_zero_iff_ord_pos (v : Place (AlgebraicClosure ℚ) F) (hv : v.IsRational) {f : F}
-    (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) :
-    v.evalAt f = 0 ↔ 0 < v.ord f := by
-  constructor
-  · intro h0
-    by_contra hle
-    have h0' : v.ord f = 0 :=
-      le_antisymm (not_lt.mp hle)
-        (((v.adicValuation_le_one_iff).mp (v.adicValuation_le_one_of_mem hf)).resolve_left hf0)
-    exact v.evalAt_ne_zero_of_ord_eq_zero hv hf0 h0' h0
-  · intro hpos
-    have hnu : ¬IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
-      rintro ⟨u, hu⟩
-      have h := v.ord_coe_unit u
-      rw [hu] at h
-      change v.ord f = 0 at h
-      omega
-    have hres : IsLocalRing.residue v.toValuationSubring ⟨f, hf⟩ = 0 := by
-      by_contra h
-      exact hnu ((IsLocalRing.residue_ne_zero_iff_isUnit _).mp h)
-    rw [v.evalAt_of_mem hf, hres, ← map_zero (algebraMap (AlgebraicClosure ℚ) v.ResidueField),
-      v.residueInv_algebraMap]
-
 end ProjAt
 
 end P2MS4
@@ -832,42 +809,6 @@ theorem stub_C24b_abv_evalAt_eq_of_prox_ge (s : Fin r → modularFunctionFieldBa
     exact mul_le_mul_of_nonneg_right (by linarith) hLpos.le
   have := abv_add_eq_of_lt μ hμ (lt_of_lt_of_le hlt hlow)
   rwa [sub_add_cancel] at this
-
-theorem stub_C24c_one_le_abv_evalAt_of_prox_ge (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s) (h : modularFunctionFieldBar N)
-    (Q' : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hQ' : Q'.ord h < 0) (p : ℕ) (hp : p.Prime) :
-    ∃ c : ℝ, 0 ≤ c ∧ ∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ → μ (p : AlgebraicClosure ℚ) < 1 →
-      ∀ R : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), R.ord h = 0 →
-        c * (-Real.log (μ (p : AlgebraicClosure ℚ))) ≤ prox μ (evalVec s R) (evalVec s Q') →
-        1 ≤ μ (R.evalAt h) := by
-  have hh : h ≠ 0 := fun h0 => by rw [h0, Place.ord_zero] at hQ'; exact lt_irrefl _ hQ'
-  set g : modularFunctionFieldBar N := h⁻¹ with hg
-  have hg0 : g ≠ 0 := inv_ne_zero hh
-  have hordQg : 0 < Q'.ord g := by rw [hg, Place.ord_inv]; linarith
-  have hQreg : g ∈ Q'.toValuationSubring := Q'.mem_toValuationSubring_of_ord_nonneg_alt hg0 hordQg.le
-  have hratQ := isRational_bar N Q'
-  have hQval : Q'.evalAt g = 0 := (evalAt_eq_zero_iff_ord_pos Q' hratQ hQreg hg0).mpr hordQg
-  obtain ⟨c, ch, hc0, hch0, -, hcore⟩ := core hs g hg0 Q' hQreg p hp
-  refine ⟨c, hc0, fun μ hμ hμp R hR hprox => ?_⟩
-  have hratR := isRational_bar N R
-  have hordRg : R.ord g = 0 := by rw [hg, Place.ord_inv, hR, neg_zero]
-  have hRg : g ∈ R.toValuationSubring := R.mem_toValuationSubring_of_ord_nonneg_alt hg0 hordRg.ge
-  have hRh : h ∈ R.toValuationSubring := R.mem_toValuationSubring_of_ord_nonneg_alt hh hR.ge
-  have hlt := hcore μ hμ hμp R hRg hprox
-  rw [hQval, sub_zero] at hlt
-  have hp0 : (0 : ℝ) < μ (p : AlgebraicClosure ℚ) := μ.pos (Nat.cast_ne_zero.mpr hp.ne_zero)
-  have hLpos : 0 < -Real.log (μ (p : AlgebraicClosure ℚ)) := by rw [neg_pos]; exact Real.log_neg hp0 hμp
-  have hle1 : μ (R.evalAt g) ≤ 1 := by
-    refine hlt.le.trans (Real.exp_le_one_iff.mpr ?_)
-    rw [neg_nonpos]
-    exact mul_nonneg (by linarith) hLpos.le
-  have hgval0 : R.evalAt g ≠ 0 := R.evalAt_ne_zero_of_ord_eq_zero hratR hg0 hordRg
-  have hgh : g * h = 1 := by rw [hg]; exact inv_mul_cancel₀ hh
-  have hinv : R.evalAt h = (R.evalAt g)⁻¹ := by
-    have hmul := R.evalAt_mul_of_mem hratR hRg hRh
-    rw [hgh, Place.evalAt_one] at hmul
-    exact eq_inv_of_mul_eq_one_right hmul.symm
-  rw [hinv, map_inv₀]
-  exact (one_le_inv₀ (μ.pos hgval0)).mpr hle1
 
 end Curve
 

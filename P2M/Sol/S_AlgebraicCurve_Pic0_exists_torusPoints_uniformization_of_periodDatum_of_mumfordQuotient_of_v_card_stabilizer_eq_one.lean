@@ -258,9 +258,6 @@ theorem mk_eq_zero_iff (D₁ : ↥(Divisor.degZero (K := K) (F := F))) :
   rw [← Pic0.mk_zero, mk_eq_mk_iff]
   simp
 
-theorem isPrincipal_zero : Divisor.IsPrincipal (0 : Divisor K F) :=
-  ⟨1, one_ne_zero, fun v => by simp⟩
-
 theorem single_sub_single_mem_degZero (hdeg : ∀ v : Place K F, v.deg = 1) (P Q : Place K F) :
     Finsupp.single P 1 - Finsupp.single Q 1 ∈ Divisor.degZero (K := K) (F := F) := by
   rw [Divisor.mem_degZero, map_sub, Divisor.degree_single, Divisor.degree_single, hdeg, hdeg]

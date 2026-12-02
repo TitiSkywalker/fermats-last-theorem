@@ -32,91 +32,11 @@ section ValuationLemmas
 
 variable {F : Type} [Field F] (W : ValuationSubring F)
 
-theorem sub_mem_nonunits {x y : F} (hx : x ∈ W.nonunits) (hy : y ∈ W.nonunits) :
-    x - y ∈ W.nonunits := by
-  obtain ⟨hxW, hx'⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hx
-  obtain ⟨hyW, hy'⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hy
-  exact ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr
-    ⟨sub_mem hxW hyW, Ideal.sub_mem _ hx' hy'⟩
-
 theorem mul_mem_nonunits_of_mem {a x : F} (ha : a ∈ W) (hx : x ∈ W.nonunits) :
     a * x ∈ W.nonunits := by
   obtain ⟨hxW, hx'⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hx
   exact ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr
     ⟨mul_mem ha hxW, Ideal.mul_mem_left _ ⟨a, ha⟩ hx'⟩
-
-theorem mem_of_mem_nonunits {x : F} (hx : x ∈ W.nonunits) : x ∈ W :=
-  (ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hx).1
-
-theorem not_mem_nonunits_of_inv_mem {x : F} (hx0 : x ≠ 0) (hinv : x⁻¹ ∈ W) : x ∉ W.nonunits := by
-  intro hx
-  rw [ValuationSubring.mem_nonunits_iff] at hx
-  rw [← ValuationSubring.valuation_le_one_iff, map_inv₀,
-    inv_le_one₀ ((Valuation.ne_zero_iff _).mpr hx0 |> fun h => lt_of_le_of_ne zero_le' (Ne.symm h))] at hinv
-  exact absurd (lt_of_le_of_lt hinv hx) (lt_irrefl _)
-
-theorem pow_sub_one_mem_nonunits {t : F} (ht : t - 1 ∈ W.nonunits) (n : ℕ) : t ^ n - 1 ∈ W.nonunits := by
-  obtain ⟨htW, ht'⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp ht
-  have htmem : t ∈ W := by simpa using add_mem htW (one_mem W)
-  have hdvd : (⟨t, htmem⟩ - 1 : W) ∣ (⟨t, htmem⟩ ^ n - 1 ^ n) := sub_dvd_pow_sub_pow _ _ n
-  rw [one_pow] at hdvd
-  have hmem : (⟨t, htmem⟩ ^ n - 1 : W) ∈ IsLocalRing.maximalIdeal W :=
-    Ideal.mem_of_dvd _ hdvd (by convert ht' using 1; exact Subtype.ext rfl)
-  refine ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr ⟨?_, ?_⟩
-  · exact sub_mem (pow_mem htmem n) (one_mem W)
-  · convert hmem using 1; exact Subtype.ext rfl
-
-theorem not_mem_nonunits_witness (p : ℕ) [Fact p.Prime] (j : F) (hj0 : j ≠ 0)
-    (hj1 : j ^ (p ^ 2 - 1) - 1 ≠ 0)
-    (hgenW : ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
-        Polynomial.eval₂ (algebraMap ℤ F) j P ∈ W ∧ (Polynomial.eval₂ (algebraMap ℤ F) j P)⁻¹ ∈ W)
-    (t : F) (ht1 : t - 1 ∈ W.nonunits) :
-    t ^ p - (j⁻¹) ^ (p ^ 2 - 1) ∉ W.nonunits := by
-  have hprime : p.Prime := Fact.out
-  haveI : Fact (1 < p) := ⟨hprime.one_lt⟩
-  have hk : p ^ 2 - 1 ≠ 0 := by
-    have h2 : 2 ≤ p := hprime.two_le
-    have : 2 * 2 ≤ p ^ 2 := by rw [pow_two]; exact Nat.mul_le_mul h2 h2
-    omega
-
-  have hX : (Polynomial.X : Polynomial ℤ).map (Int.castRingHom (ZMod p)) ≠ 0 := by
-    rw [Polynomial.map_X]; exact Polynomial.X_ne_zero
-  obtain ⟨hjW, hjinvW⟩ := hgenW Polynomial.X hX
-  rw [Polynomial.eval₂_X] at hjW hjinvW
-
-  set P : Polynomial ℤ := Polynomial.X ^ (p ^ 2 - 1) - 1 with hP
-  have hPbar : P.map (Int.castRingHom (ZMod p)) ≠ 0 := by
-    intro h0
-    have hc := congrArg (fun Q => Polynomial.coeff Q (p ^ 2 - 1)) h0
-    simp only [hP, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_X, Polynomial.map_one,
-      Polynomial.coeff_sub, Polynomial.coeff_X_pow, if_true, Polynomial.coeff_one, hk,
-      if_false, sub_zero, Polynomial.coeff_zero] at hc
-    exact one_ne_zero hc
-  obtain ⟨hPW, hPinvW⟩ := hgenW P hPbar
-  have hPeval : Polynomial.eval₂ (algebraMap ℤ F) j P = j ^ (p ^ 2 - 1) - 1 := by
-    simp [hP, Polynomial.eval₂_sub, Polynomial.eval₂_pow, Polynomial.eval₂_X]
-  rw [hPeval] at hPW hPinvW
-
-  set u : F := j⁻¹ with hu
-  have huj : u * j = 1 := inv_mul_cancel₀ hj0
-  have hy : u ^ (p ^ 2 - 1) * (j ^ (p ^ 2 - 1) - 1) = 1 - u ^ (p ^ 2 - 1) := by
-    rw [mul_sub, ← mul_pow, huj, one_pow, mul_one]
-  have hyW : 1 - u ^ (p ^ 2 - 1) ∈ W := by rw [← hy]; exact mul_mem (pow_mem hjinvW _) hPW
-  have hyinv : (1 - u ^ (p ^ 2 - 1))⁻¹ ∈ W := by
-    rw [← hy, mul_inv, ← inv_pow, hu, inv_inv]
-    exact mul_mem (pow_mem hjW _) hPinvW
-  have hy0 : 1 - u ^ (p ^ 2 - 1) ≠ 0 := by
-    rw [← hy]; exact mul_ne_zero (pow_ne_zero _ (inv_ne_zero hj0)) hj1
-  have hyunit := not_mem_nonunits_of_inv_mem W hy0 hyinv
-
-  intro hs
-  apply hyunit
-  have h1 : u ^ (p ^ 2 - 1) - 1 ∈ W.nonunits := by
-    have := sub_mem_nonunits W (pow_sub_one_mem_nonunits W ht1 p) hs
-    convert this using 1; ring
-  have h2 : 1 - u ^ (p ^ 2 - 1) = -1 * (u ^ (p ^ 2 - 1) - 1) := by ring
-  rw [h2]
-  exact mul_mem_nonunits_of_mem W (neg_mem (one_mem W)) h1
 
 end ValuationLemmas
 

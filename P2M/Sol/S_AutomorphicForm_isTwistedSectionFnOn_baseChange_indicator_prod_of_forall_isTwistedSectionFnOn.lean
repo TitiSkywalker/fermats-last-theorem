@@ -479,14 +479,6 @@ theorem toLoc_apply_fst (x : Gt K L) : (toLoc S x).1 = tensorArch K L x := rfl
 
 theorem toLoc_apply_snd (x : Gt K L) (v : S) : (toLoc S x).2 v = tensorPlace K L v.1 x := rfl
 
-theorem toLoc_fromLoc (x : LocProd K L S) : toLoc S (fromLoc S x) = x := by
-  refine Prod.ext ?_ (funext fun v => ?_)
-  · rw [toLoc_apply_fst, tensorArch_fromLoc]
-  · rw [toLoc_apply_snd, tensorPlace_fromLoc_of_mem S x v.2]
-
-theorem continuous_toLoc : Continuous (toLoc (K := K) (L := L) S) :=
-  (continuous_tensorArch K L).prodMk (continuous_pi fun v => continuous_tensorPlace K L v.1)
-
 end Embedding
 
 section OpenKernel
@@ -506,10 +498,6 @@ def unitsAway : Subgroup (Gt K L) where
 theorem mem_unitsAway_iff (x : Gt K L) :
     x ∈ unitsAway K L S ↔ ∀ v ∉ S, tensorPlace K L v x ∈ semiLocalIntegralSet K L v :=
   Iff.rfl
-
-theorem fromLoc_mem_unitsAway (x : LocProd K L S) : fromLoc S x ∈ unitsAway K L S := fun v hv => by
-  rw [tensorPlace_fromLoc_of_not_mem S x hv]
-  exact one_mem_semiLocalIntegralSet K L v
 
 theorem isOpen_unitsAway : IsOpen (unitsAway K L S : Set (Gt K L)) := by
   refine Subgroup.isOpen_of_mem_nhds (unitsAway K L S) (g := 1) ?_

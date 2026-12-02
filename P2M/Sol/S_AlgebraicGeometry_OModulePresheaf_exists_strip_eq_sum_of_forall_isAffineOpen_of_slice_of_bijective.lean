@@ -148,11 +148,6 @@ section Generic
 
 variable {P X : Scheme.{u}} (p₁ : P ⟶ X)
 
-theorem res_res {U V W : P.Opens} (h₁ : W ≤ V) (h₂ : V ≤ U) (x : Γ(P, U)) :
-    (P.presheaf.map (homOfLE h₁).op).hom ((P.presheaf.map (homOfLE h₂).op).hom x)
-      = (P.presheaf.map (homOfLE (h₁.trans h₂)).op).hom x := by
-  rw [← CommRingCat.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
-
 theorem res_self {U : P.Opens} (h : U ≤ U) (x : Γ(P, U)) :
     (P.presheaf.map (homOfLE h).op).hom x = x := by
   rw [Subsingleton.elim (homOfLE h).op (𝟙 (op U)), P.presheaf.map_id]; rfl
@@ -225,9 +220,6 @@ noncomputable def strip (hw : p₁ ≫ fX = p₂ ≫ fY) (U : X.Opens) : OModule
   res_comp h h' := (OModulePresheaf.unit (p₁ ≫ fX)).res_comp _ _
 
 variable (hw : p₁ ≫ fX = p₂ ≫ fY)
-
-theorem strip_obj (U : X.Opens) (V : Y.Opens) :
-    (strip fX fY p₁ p₂ hw U).obj V = Γ(P, p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V) := rfl
 
 theorem strip_res_apply (U : X.Opens) {V V' : Y.Opens} (h : V ≤ V') (x : Γ(P, p₁ ⁻¹ᵁ U ⊓ p₂ ⁻¹ᵁ V')) :
     (strip fX fY p₁ p₂ hw U).res h (show (strip fX fY p₁ p₂ hw U).obj V' from x)

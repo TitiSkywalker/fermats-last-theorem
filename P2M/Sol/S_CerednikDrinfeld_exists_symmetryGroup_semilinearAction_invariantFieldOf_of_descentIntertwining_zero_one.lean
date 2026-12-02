@@ -53,9 +53,6 @@ def pw (h : H) (a : Z2) : H := if a = 1 then 1 else h
 
 @[scoped simp] theorem pw_g2 (h : H) : pw h g2 = h := if_neg g2_ne_one
 
-theorem pw_one_left (a : Z2) : pw (1 : H) a = 1 := by
-  rcases z2_cases a with rfl | rfl <;> simp
-
 theorem map_pw {H' : Type} [Monoid H'] (φ : H →* H') (h : H) (a : Z2) : φ (pw h a) = pw (φ h) a := by
   rcases z2_cases a with rfl | rfl <;> simp
 
@@ -213,21 +210,6 @@ theorem coe_nAct_smul (Γ : Subgroup G) (n : ↥(Subgroup.normalizer ((Γ : Subg
 theorem nAct_baseAut (Γ : Subgroup G) (n : ↥(Subgroup.normalizer ((Γ : Subgroup G) : Set G))) (c : K) :
     SemilinearAut.baseAut (nAct K M Γ n) c = c := rfl
 
-theorem nAct_eq_one_of_mem (Γ : Subgroup G) {n : ↥(Subgroup.normalizer ((Γ : Subgroup G) : Set G))} (hn : (n : G) ∈ Γ) :
-    nAct K M Γ n = 1 := by
-  apply semilinearAut_ext; intro y
-  apply Subtype.ext
-  rw [coe_nAct_smul, one_smul]
-  exact y.2 (n : G) hn
-
-theorem nAct_eq_of_forall (Γ : Subgroup G) {n n' : ↥(Subgroup.normalizer ((Γ : Subgroup G) : Set G))}
-    (h : ∀ y : FractionRing M, y ∈ invariantFieldOf K G M Γ → (n : G) • y = (n' : G) • y) :
-    nAct K M Γ n = nAct K M Γ n' := by
-  apply semilinearAut_ext; intro y
-  apply Subtype.ext
-  rw [coe_nAct_smul, coe_nAct_smul]
-  exact h y y.2
-
 def cAct (Γ : Subgroup G) : AmbientSemilinearAut K G M →* SemilinearAut K ↥(invariantFieldOf K G M Γ) :=
   AmbientSemilinearAut.coeffActOfHom Γ
 
@@ -236,13 +218,6 @@ theorem coe_cAct_smul (Γ : Subgroup G) (s : AmbientSemilinearAut K G M) (y : �
 
 theorem cAct_baseAut (Γ : Subgroup G) (s : AmbientSemilinearAut K G M) (c : K) :
     SemilinearAut.baseAut (cAct Γ s) c = s.base c := rfl
-
-theorem nAct_mul_cAct (Γ : Subgroup G) (n : ↥(Subgroup.normalizer ((Γ : Subgroup G) : Set G)))
-    (s : AmbientSemilinearAut K G M) : nAct K M Γ n * cAct Γ s = cAct Γ s * nAct K M Γ n := by
-  apply semilinearAut_ext; intro y
-  apply Subtype.ext
-  show ((n : G) • s.fracMap (y : FractionRing M)) = s.fracMap ((n : G) • (y : FractionRing M))
-  rw [AmbientSemilinearAut.fracMap_smul]
 
 theorem smul_mem_of_mem_normalizer (Γ : Subgroup G) {g : G} (hg : g ∈ Subgroup.normalizer ((Γ : Subgroup G) : Set G))
     {x : FractionRing M} (hx : x ∈ invariantFieldOf K G M Γ) : g • x ∈ invariantFieldOf K G M Γ :=

@@ -152,9 +152,6 @@ noncomputable def iotaInf : ↥(chartAlgInf A ↥K₀ j₀) →+* ↥(chartAlgIn
   ((inclA L A K K₀ hle₀).toRingHom.comp (chartAlgInf A ↥K₀ j₀).val.toRingHom).codRestrict (chartAlgInf A ↥K j)
     (fun b => inclA_mem_chartAlgInf L A K K₀ hle₀ j j₀ hjj b)
 
-theorem coe_iotaInf_apply (b : ↥(chartAlgInf A ↥K₀ j₀)) :
-    ((iotaInf L A K K₀ hle₀ j j₀ hjj b : ↥(chartAlgInf A ↥K j)) : ↥K) = IntermediateField.inclusion hle₀ (b : ↥K₀) := rfl
-
 end Incl
 
 theorem coeffEmb_jq_mem_gamma0 (L : Type) [Field L] [CharZero L] (M' : ℕ) :

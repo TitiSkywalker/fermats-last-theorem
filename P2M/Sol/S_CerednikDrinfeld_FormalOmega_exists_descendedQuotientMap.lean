@@ -32,9 +32,6 @@ theorem fr_mem (y : ↥(O2 Onr Fr)) : Fr (y : Onr) ∈ O2 Onr Fr := by
 
 def frO2 (y : ↥(O2 Onr Fr)) : ↥(O2 Onr Fr) := ⟨Fr (y : Onr), fr_mem Onr Fr y⟩
 
-theorem frO2_frO2 (y : ↥(O2 Onr Fr)) : frO2 Onr Fr (frO2 Onr Fr y) = y :=
-  Subtype.ext ((mem_O2 Onr Fr y).mp y.2)
-
 theorem zpow_apply_mem (z : ℤ) (y : ↥(O2 Onr Fr)) :
     ∃ y' : ↥(O2 Onr Fr), (y' : Onr) = (Fr ^ z) (y : Onr) := by
   induction z using Int.induction_on with

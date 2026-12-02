@@ -225,16 +225,6 @@ theorem exists_packet_eq {K V P ι : Type*} [Field K] [AddCommGroup V] [Module K
       (fun i hi p => hv i (Finset.mem_of_mem_erase hi) p) heig' hne'
     exact ⟨i, Finset.mem_of_mem_erase hi, hβ⟩
 
-theorem exists_packet_eq_of_mem_span {K V P : Type*} [Field K] [AddCommGroup V] [Module K V]
-    (T : P → V →ₗ[K] V) (G : Set V) (pk : V → P → K)
-    (hG : ∀ v ∈ G, ∀ p, T p v = pk v p • v) {w : V} (hw : w ∈ Submodule.span K G) (α : P → K)
-    (hα : ∀ p, T p w = α p • w) (hne : w ≠ 0) :
-    ∃ v ∈ G, ∀ p, pk v p = α p := by
-  obtain ⟨n, c, g, hsum⟩ := Submodule.mem_span_set'.mp hw
-  obtain ⟨i, -, hi⟩ := exists_packet_eq T (fun i => (g i : V)) (fun i => pk (g i)) α Finset.univ c
-    (fun i _ p => hG _ (g i).2 p) (fun p => by rw [hsum]; exact hα p) (by rw [hsum]; exact hne)
-  exact ⟨g i, (g i).2, hi⟩
-
 section Forms
 
 variable {L : ℕ} {k : ℤ}
@@ -282,11 +272,6 @@ theorem cf_injective {f g : CuspForm Γ₁(L) k} (h : cf f = cf g) : f = g :=
 theorem eq_zero_of_cf_eq_zero {f : CuspForm Γ₁(L) k} (h : cf f = 0) : f = 0 :=
   cf_injective (h.trans cf_zero.symm)
 
-theorem hasNebentypus_zero (ε : DirichletCharacter ℂ L) :
-    CuspForm.HasNebentypus ε (0 : CuspForm Γ₁(L) k) := by
-  intro γ _ τ
-  simp
-
 theorem hasNebentypus_add {ε : DirichletCharacter ℂ L} {f g : CuspForm Γ₁(L) k}
     (hf : CuspForm.HasNebentypus ε f) (hg : CuspForm.HasNebentypus ε g) :
     CuspForm.HasNebentypus ε (f + g) := by
@@ -307,17 +292,6 @@ theorem hasNebentypus_sub {ε : DirichletCharacter ℂ L} {f g : CuspForm Γ₁(
     CuspForm.HasNebentypus ε (f - g) := by
   rw [sub_eq_add_neg, ← neg_one_smul ℂ g]
   exact hasNebentypus_add hf (hasNebentypus_smul hg _)
-
-theorem hasNebentypus_sum {ε : DirichletCharacter ℂ L} {ι : Type*} (s : Finset ι)
-    (f : ι → CuspForm Γ₁(L) k) (hf : ∀ i ∈ s, CuspForm.HasNebentypus ε (f i)) :
-    CuspForm.HasNebentypus ε (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using hasNebentypus_zero ε
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    exact hasNebentypus_add (hf a (Finset.mem_insert_self a s))
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
 end Forms
 
@@ -453,8 +427,6 @@ variable {k : ℤ}
 local notation "Γ₁(" M ")" => ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
 theorem decSeq_smul (ℓ : ℕ) (c : ℂ) (s : ℕ → ℂ) : decSeq ℓ (c • s) = c • decSeq ℓ s := rfl
-
-theorem decSeq_sub (ℓ : ℕ) (s t : ℕ → ℂ) : decSeq ℓ (s - t) = decSeq ℓ s - decSeq ℓ t := rfl
 
 variable (k) in
 

@@ -254,21 +254,11 @@ def LocalAt : Subring F where
     calc f * g * (ev φ c s * ev φ c t) = (f * ev φ c s) * (g * ev φ c t) := by ring
       _ = ev φ c r * ev φ c u := by rw [hf, hg]
 
-theorem mem_localAt {f : F} : f ∈ LocalAt φ c hc hφ χ ↔
-    ∃ r s : MvPolynomial ι A₀, ptEval φ c hc hφ χ s ≠ 0 ∧ f * ev φ c s = ev φ c r := Iff.rfl
-
 theorem ev_mem_localAt (p : MvPolynomial ι A₀) : ev φ c p ∈ LocalAt φ c hc hφ χ :=
   ⟨p, 1, by rw [map_one]; exact one_ne_zero, by rw [map_one, mul_one]⟩
 
 theorem ev_ne_zero_of_ptEval_ne_zero {s : MvPolynomial ι A₀} (hs : ptEval φ c hc hφ χ s ≠ 0) : ev φ c s ≠ 0 :=
   fun h => hs (by rw [ptEval_apply, show evO φ c hc hφ s = 0 from Subtype.ext h, map_zero])
-
-theorem localAt_le (hinv : ∀ x : O, χ x ≠ 0 → (x : F)⁻¹ ∈ O) : LocalAt φ c hc hφ χ ≤ O := by
-  rintro f ⟨r, s, hs, hf⟩
-  have hs' := ev_ne_zero_of_ptEval_ne_zero φ c hc hφ χ hs
-  have : f = ev φ c r * (ev φ c s)⁻¹ := by rw [← hf, mul_inv_cancel_right₀ hs']
-  rw [this]
-  exact O.mul_mem (ev_mem φ c hc hφ r) (hinv (evO φ c hc hφ s) hs)
 
 noncomputable abbrev T : Subring F := (ev φ c).range
 
@@ -1445,16 +1435,6 @@ theorem coe_jFun : ((ProlongationTuple.jFun N q : modularFunctionFieldBar (N * q
     = jqModC (AlgebraicClosure ℚ) := coeffEmb_jq'
 theorem coe_jNQFun : ((PlaceSpecialization.jNQFun N q : modularFunctionFieldBar (N * q)) : LaurentSeries (AlgebraicClosure ℚ))
     = jqNModC (AlgebraicClosure ℚ) (N * q) := coeffEmb_qExpand_jq' (N * q)
-theorem coe_jNFun : ((PlaceSpecialization.jNFun N q : modularFunctionFieldBar (N * q)) : LaurentSeries (AlgebraicClosure ℚ))
-    = jqNModC (AlgebraicClosure ℚ) N := coeffEmb_qExpand_jq' N
-
-theorem jNFun_ne_zero : (PlaceSpecialization.jNFun N q : modularFunctionFieldBar (N * q)) ≠ 0 := by
-  intro h
-  have h' := congrArg (fun y : modularFunctionFieldBar (N * q) => (y : LaurentSeries (AlgebraicClosure ℚ)).coeff (-(N : ℤ))) h
-  simp only [ZeroMemClass.coe_zero, HahnSeries.coeff_zero] at h'
-  rw [coeffEmb_qExpand_jq' N, jqNModC, show (-(N : ℤ)) = (N : ℤ) * (-1) by ring, qExpand_coeff_mul, coeff_jqModC_neg_one] at h'
-  exact one_ne_zero h'
-
 noncomputable def jBarN : modularFunctionFieldBar N :=
   ⟨coeffEmb (AlgebraicClosure ℚ) jq, coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full N (jq_mem N))⟩
 noncomputable def jNBarN : modularFunctionFieldBar N :=

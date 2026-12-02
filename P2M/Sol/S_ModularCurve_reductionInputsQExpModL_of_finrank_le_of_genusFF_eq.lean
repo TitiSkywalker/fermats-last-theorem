@@ -248,10 +248,6 @@ theorem coeffMap_intLaurentC {R S : Type*} [CommRing R] [CommRing S] (f : R →+
     coeffMap f (intLaurentC R P) = intLaurentC S P := by
   rw [coeffMap_coeffMap, RingHom.ext_int (f.comp _) (Int.castRingHom S)]
 
-theorem intLaurentC_ofPowerSeries (K : Type*) [CommRing K] (p : PowerSeries ℤ) :
-    intLaurentC K (HahnSeries.ofPowerSeries ℤ ℤ p) = HahnSeries.ofPowerSeries ℤ K (p.map (Int.castRingHom K)) :=
-  coeffMap_ofPowerSeries _ p
-
 theorem intLaurentC_ofPowerSeries' (K : Type*) [Field K] (p : PowerSeries ℤ) :
     intLaurentC K (HahnSeries.ofPowerSeries ℤ ℤ p) = intSeriesC K p :=
   coeffMap_ofPowerSeries _ p
@@ -731,18 +727,10 @@ theorem coe_jF' : ((jF Γ : FF) : LaurentSeries L) = ι A (jqModC A) := by
 def jbar (K : Type*) [Field K] : qExpFunctionFieldC K Γ :=
   ⟨jqModC K, intFormRatiosC_subset K Γ (ModularCurve.jqModC_mem_intFormRatiosC K Γ)⟩
 
-theorem coe_jbar (K : Type*) [Field K] : ((jbar Γ K : qExpFunctionFieldC K Γ) : LaurentSeries K) = jqModC K :=
-  rfl
-
 theorem transcendental_jbar (K : Type*) [Field K] :
     Transcendental K (jbar Γ K : qExpFunctionFieldC K Γ) :=
   fun h => transcendental_jqModC K
     ((isAlgebraic_algHom_iff (qExpFunctionFieldC K Γ).val Subtype.val_injective).mpr h)
-
-theorem transcendental_jF : Transcendental L (jF Γ : FF) :=
-  fun h => transcendental_jqModC L
-    ((isAlgebraic_algHom_iff (laurentBaseChange L (qExpFunctionFieldC ℚ Γ)).val
-      Subtype.val_injective).mpr h)
 
 theorem jF_mem_gaussRing : (jF Γ : FF) ∈ gaussRing A Γ hT :=
   (mem_gaussRing_iff A Γ hT _).mpr ⟨jqModC A, 1, by rw [map_one]; exact one_ne_zero,

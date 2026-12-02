@@ -18,9 +18,6 @@ variable {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y]
 theorem inv_base_genericPoint (e : X ≅ Y) : e.inv.base (genericPoint Y) = genericPoint X :=
   genericPoint_eq_of_isOpenImmersion e.inv
 
-theorem hom_base_genericPoint (e : X ≅ Y) : e.hom.base (genericPoint X) = genericPoint Y :=
-  genericPoint_eq_of_isOpenImmersion e.hom
-
 def functionFieldHomOfIso (e : X ≅ Y) : X.functionField ⟶ Y.functionField :=
   X.presheaf.stalkSpecializes (specializes_of_eq (inv_base_genericPoint e)) ≫ e.inv.stalkMap (genericPoint Y)
 
@@ -39,22 +36,6 @@ def functionFieldIsoOfIso (e : X ≅ Y) : X.functionField ≃+* Y.functionField 
 
 theorem functionFieldIsoOfIso_apply (e : X ≅ Y) (z : X.functionField) :
     functionFieldIsoOfIso e z = (functionFieldHomOfIso e).hom z := rfl
-
-theorem ofHom_functionFieldIsoOfIso (e : X ≅ Y) :
-    CommRingCat.ofHom (functionFieldIsoOfIso e).toRingHom = functionFieldHomOfIso e :=
-  CommRingCat.hom_ext (RingHom.ext fun _ => rfl)
-
-theorem fromSpecStalk_comp_inv_eq_specMap_functionFieldIsoOfIso (e : X ≅ Y) :
-    Y.fromSpecStalk (genericPoint Y) ≫ e.inv =
-      Spec.map (CommRingCat.ofHom (functionFieldIsoOfIso e).toRingHom) ≫ X.fromSpecStalk (genericPoint X) := by
-  rw [ofHom_functionFieldIsoOfIso, functionFieldHomOfIso, Spec.map_comp, Category.assoc,
-    Scheme.SpecMap_stalkSpecializes_fromSpecStalk, Scheme.SpecMap_stalkMap_fromSpecStalk]
-
-theorem fromSpecStalk_eq_specMap_functionFieldIsoOfIso_comp_hom (e : X ≅ Y) :
-    Y.fromSpecStalk (genericPoint Y) =
-      Spec.map (CommRingCat.ofHom (functionFieldIsoOfIso e).toRingHom) ≫ X.fromSpecStalk (genericPoint X) ≫ e.hom := by
-  rw [← Category.assoc, ← fromSpecStalk_comp_inv_eq_specMap_functionFieldIsoOfIso, Category.assoc, e.inv_hom_id,
-    Category.comp_id]
 
 theorem germ_comp_functionFieldHomOfIso (e : X ≅ Y) :
     X.presheaf.germ ⊤ (genericPoint X) trivial ≫ functionFieldHomOfIso e =
@@ -190,31 +171,6 @@ def transport : CurveModel K L :=
 @[simp] theorem transport_C : (Mdl.transport c e he).C = C := rfl
 
 @[simp] theorem transport_toBase : (Mdl.transport c e he).toBase = c := rfl
-
-theorem transport_ffEquiv :
-    (Mdl.transport c e he).ffEquiv =
-      (letI := isIntegral_of_iso Mdl e; Mdl.ffEquiv.trans (functionFieldIsoOfIso e)) := rfl
-
-theorem transport_ffEquiv_apply (f : L) :
-    (Mdl.transport c e he).ffEquiv f = (letI := isIntegral_of_iso Mdl e; functionFieldIsoOfIso e (Mdl.ffEquiv f)) := rfl
-
-theorem transport_ffEquiv_symm_apply (z : (Mdl.transport c e he).C.functionField) :
-    (Mdl.transport c e he).ffEquiv.symm z =
-      (letI := isIntegral_of_iso Mdl e; Mdl.ffEquiv.symm ((functionFieldIsoOfIso e).symm z)) := rfl
-
-theorem transport_placeOfPoint (x : closedPoints C) :
-    (Mdl.transport c e he).placeOfPoint x = Mdl.placeOfPoint (closedPointsEquivOfIso e x) := rfl
-
-theorem transport_placeOfPoint' (x : closedPoints C) :
-    (Mdl.transport c e he).placeOfPoint x =
-      Mdl.placeOfPoint ⟨e.inv.base x.1, (closedPointsEquivOfIso e x).2⟩ := rfl
-
-theorem transport_pointEquivPlace [IsAlgClosed K]
-    (x : {q : Spec (CommRingCat.of K) ⟶ C // q ≫ c = 𝟙 _}) :
-    (Mdl.transport c e he).pointEquivPlace x =
-      Mdl.pointEquivPlace ⟨x.1 ≫ e.inv, by rw [Category.assoc, ← toBase_eq Mdl c e he, x.2]⟩ := by
-  rw [pointEquivPlace_apply, pointEquivPlace_apply, transport_placeOfPoint]
-  congr 1
 
 end Transport
 

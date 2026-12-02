@@ -92,11 +92,6 @@ section Charpoly
 
 variable {K : Type*} [CommRing K]
 
-theorem trace_eq_of_charpoly_eq (M : Matrix (Fin 2) (Fin 2) K) (u v : K)
-    (h : M.charpoly = X ^ 2 - C u * X + C v) : M.trace = u := by
-  rw [Matrix.trace_eq_neg_charpoly_coeff, h, Fintype.card_fin]
-  simp [coeff_C, coeff_X_pow]
-
 theorem det_eq_of_charpoly_eq (M : Matrix (Fin 2) (Fin 2) K) (u v : K)
     (h : M.charpoly = X ^ 2 - C u * X + C v) : M.det = v := by
   rw [Matrix.det_eq_sign_charpoly_coeff, h, Fintype.card_fin]
@@ -121,8 +116,6 @@ noncomputable def toEnd (ρ : Γℚ →* GL (Fin 2) F) : Γℚ →* Module.End F
 
 theorem toEnd_apply (ρ : Γℚ →* GL (Fin 2) F) (σ : Γℚ) (x : Fin 2 → F) :
     toEnd ρ σ x = (ρ σ).val.mulVec x := Matrix.toLin'_apply _ _
-
-theorem toEnd_eq (ρ : Γℚ →* GL (Fin 2) F) (σ : Γℚ) : toEnd ρ σ = Matrix.toLin' (ρ σ).val := rfl
 
 theorem charpoly_toEnd (ρ : Γℚ →* GL (Fin 2) F) (σ : Γℚ) :
     (toEnd ρ σ).charpoly = (ρ σ).val.charpoly := Matrix.charpoly_toLin' _

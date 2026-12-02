@@ -45,8 +45,6 @@ abbrev place (d : Dir K) : InfinitePlace K := Sum.elim (fun e => e.1) (fun e => 
 abbrev slab (K : Type) [Field K] [NumberField K] (a b : ℝ) : Set (AdelicGL2 (𝓞 K) K) :=
   {g | NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem Wd_append (l l' : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (l ++ l') b = Wd l (Wd l' b) :=
@@ -188,13 +186,6 @@ theorem RegL.letter {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α �
     rw [e]
     exact h.2 (l ++ [d]) (by rw [List.length_append, List.length_singleton]; omega)
 
-theorem RegL.of_mem_span {j : ℕ} {ι : Type} {f : ι → AdelicGL2 (𝓞 K) K → ℂ} (hf : ∀ i, RegL α β j (f i))
-    {c : AdelicGL2 (𝓞 K) K → ℂ} (hc : c ∈ Submodule.span ℂ (Set.range f)) : RegL α β j c := by
-  refine Submodule.span_induction (p := fun c _ => RegL α β j c) ?_ (RegL.zero j) (fun _ _ _ _ h₁ h₂ => h₁.add h₂)
-    (fun a _ _ h₁ => h₁.smul a) hc
-  rintro _ ⟨i, rfl⟩
-  exact hf i
-
 section Translate
 
 open scoped Classical
@@ -221,33 +212,6 @@ theorem incl_eq (hw : w.IsComplex) (k : rowIsometrySubgroup₀ w.Completion) : i
 
 abbrev Rk (k : rowIsometrySubgroup₀ w.Completion) (f : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (𝓞 K) K → ℂ :=
   fun x => f (x * incl w k)
-
-theorem ideleNorm_det_incl (k : rowIsometrySubgroup₀ w.Completion) :
-    NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det (incl w k)) = 1 := by
-  have hfin : glFin (𝓞 K) K (incl w k) ∈ finiteIntegralGL2 (𝓞 K) K := by
-    have : glFin (𝓞 K) K (incl w k) = 1 := glFin_adelicArchGLIncl K _
-    rw [this]
-    exact Subgroup.one_mem _
-  rw [NumberField.TateGlobal.ideleNorm_det_eq_prod_archDetNorm_pow_mult K (incl w k) hfin]
-  refine Finset.prod_eq_one fun v _ => ?_
-  have hglArch : glArch (𝓞 K) K (incl w k) = archGLIncl K w (k : GL (Fin 2) w.Completion) :=
-    glArch_adelicArchGLIncl K _
-  have h1 : NumberField.AdelicVolume.archDetNorm v (incl w k) = 1 := by
-    unfold NumberField.AdelicVolume.archDetNorm
-    rw [hglArch]
-    by_cases hv : v = w
-    · subst hv
-      rw [archComponent_archGLIncl_self]
-      obtain ⟨hd, -⟩ := (mem_rowIsometrySubgroup₀_iff _).1 k.2
-      rw [hd, norm_one]
-    · rw [archComponent_archGLIncl_of_ne K hv, Units.val_one, Matrix.det_one, norm_one]
-  rw [h1, one_pow]
-
-theorem mul_incl_mem_slab {α β : ℝ} (k : rowIsometrySubgroup₀ w.Completion) {g : AdelicGL2 (𝓞 K) K}
-    (hg : g ∈ slab K α β) : g * incl w k ∈ slab K α β := by
-  show NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det (g * incl w k)) ∈ Set.Icc α β
-  rw [map_mul, NumberField.TateGlobal.ideleNorm_mul, ideleNorm_det_incl, mul_one]
-  exact hg
 
 theorem archComplexLiftAt_mul_archComplexGLAt (hw : w.IsComplex) {e : Fin 2 → Fin 2 → ℂ}
     (h : (Matrix.of e).det ≠ 0) (m : GL (Fin 2) ℂ) :
@@ -289,45 +253,6 @@ theorem isArchSmoothAtComplex_Rk_self (hw : w.IsComplex) {f : AdelicGL2 (𝓞 K)
   refine hcomp.congr fun e he => ?_
   show f (g * archComplexLiftAt hw e * incl w k) = _
   rw [incl_eq hw k, mul_assoc, archComplexLiftAt_mul_archComplexGLAt hw he]
-
-theorem archRealLiftAt_mul_incl_comm {v : InfinitePlace K} (hv : v.IsReal) (hvw : v ≠ w) (e : Fin 2 → Fin 2 → ℝ)
-    (k : rowIsometrySubgroup₀ w.Completion) :
-    archRealLiftAt hv e * incl w k = incl w k * archRealLiftAt hv e := by
-  unfold archRealLiftAt
-  split_ifs with h
-  · exact (commute_adelicArchGLInclAt_of_ne K hvw _ _).eq
-  · rw [one_mul, mul_one]
-
-theorem archComplexLiftAt_mul_incl_comm {v : InfinitePlace K} (hv : v.IsComplex) (hvw : v ≠ w) (e : Fin 2 → Fin 2 → ℂ)
-    (k : rowIsometrySubgroup₀ w.Completion) :
-    archComplexLiftAt hv e * incl w k = incl w k * archComplexLiftAt hv e := by
-  unfold archComplexLiftAt
-  split_ifs with h
-  · exact (commute_adelicArchGLInclAt_of_ne K hvw _ _).eq
-  · rw [one_mul, mul_one]
-
-theorem isArchSmoothAt_Rk {v : InfinitePlace K} (hv : v.IsReal) (hw : w.IsComplex) {f : AdelicGL2 (𝓞 K) K → ℂ}
-    (hf : IsArchSmoothAt hv f) (k : rowIsometrySubgroup₀ w.Completion) : IsArchSmoothAt hv (Rk k f) := by
-  have hvw : v ≠ w := fun h => by
-    subst h; exact absurd hv (NumberField.InfinitePlace.not_isReal_iff_isComplex.2 hw)
-  intro g
-  show ContDiffOn ℝ (⊤ : ℕ∞) (fun e => f (g * archRealLiftAt hv e * incl w k)) _
-  have : (fun e : Fin 2 → Fin 2 → ℝ => f (g * archRealLiftAt hv e * incl w k)) =
-      fun e => f (g * incl w k * archRealLiftAt hv e) := by
-    funext e; rw [mul_assoc, archRealLiftAt_mul_incl_comm hv hvw, ← mul_assoc]
-  rw [this]
-  exact hf (g * incl w k)
-
-theorem isArchSmoothAtComplex_Rk_of_ne {v : InfinitePlace K} (hv : v.IsComplex) (hvw : v ≠ w)
-    {f : AdelicGL2 (𝓞 K) K → ℂ} (hf : IsArchSmoothAtComplex hv f) (k : rowIsometrySubgroup₀ w.Completion) :
-    IsArchSmoothAtComplex hv (Rk k f) := by
-  intro g
-  show ContDiffOn ℝ (⊤ : ℕ∞) (fun e => f (g * archComplexLiftAt hv e * incl w k)) _
-  have : (fun e : Fin 2 → Fin 2 → ℂ => f (g * archComplexLiftAt hv e * incl w k)) =
-      fun e => f (g * incl w k * archComplexLiftAt hv e) := by
-    funext e; rw [mul_assoc, archComplexLiftAt_mul_incl_comm hv hvw, ← mul_assoc]
-  rw [this]
-  exact hf (g * incl w k)
 
 abbrev comb6 (hw : w.IsComplex) (c : ArchDirComplex → ℂ) (f : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (𝓞 K) K → ℂ :=
   c .H • archDerivAtComplex hw .H f + c .iH • archDerivAtComplex hw .iH f + c .E • archDerivAtComplex hw .E f +

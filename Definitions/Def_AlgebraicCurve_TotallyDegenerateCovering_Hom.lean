@@ -28,10 +28,6 @@ theorem pushforward_pushforward {E E' V : Type*} [Fintype E] [Fintype E'] [Decid
   simp only [Function.comp_apply]
   exact ⟨fun h => ⟨by rw [h]; exact hv, h⟩, fun h => h.2⟩
 
-theorem ribbonGram_comm {E V : Type*} [Fintype E] [DecidableEq V] (D : DegeneracyData E V) (x y : ↥(ribbonKernel D)) :
-    ribbonGram D x y = ribbonGram D y x := by
-  simp only [ribbonGram_apply, mul_comm (x.1 _) (y.1 _)]
-
 structure DegeneracyData.FiniteHom (D₁ : DegeneracyData E₁ V₁) (D₂ : DegeneracyData E₂ V₂) where
 
   mapV : V₁ → V₂
@@ -70,20 +66,6 @@ theorem sum_deg_fibre (e' : E₂) : ∑ e ∈ univ.filter (fun e => μ.mapE e = 
   refine sum_congr rfl fun v hv => ?_
   rw [filter_filter, ← μ.sum_deg_a v e' (mem_filter.mp hv).2.symm]
   exact sum_congr (filter_congr fun _ _ => and_comm) fun _ _ => rfl
-
-theorem mapV_surjective : Function.Surjective μ.mapV := fun v' => by
-  by_contra h
-  have h0 : ∑ v ∈ univ.filter (fun v => μ.mapV v = v'), (μ.degV v : ℕ) = 0 :=
-    sum_eq_zero fun v hv => absurd ⟨v, (mem_filter.mp hv).2⟩ h
-  rw [μ.sum_degV] at h0
-  exact (μ.degTotal).ne_zero h0
-
-theorem mapE_surjective : Function.Surjective μ.mapE := fun e' => by
-  by_contra h
-  have h0 : ∑ e ∈ univ.filter (fun e => μ.mapE e = e'), (μ.deg e : ℕ) = 0 :=
-    sum_eq_zero fun e he => absurd ⟨e, (mem_filter.mp he).2⟩ h
-  rw [μ.sum_deg_fibre] at h0
-  exact (μ.degTotal).ne_zero h0
 
 def pullbackFun : (E₂ → ℤ) →ₗ[ℤ] (E₁ → ℤ) :=
   LinearMap.pi fun e => (μ.deg e : ℤ) • LinearMap.proj (μ.mapE e)
@@ -138,34 +120,6 @@ def pullback : ↥(ribbonKernel D₂) →ₗ[ℤ] ↥(ribbonKernel D₁) :=
 
 @[simp] theorem pullback_apply (y : ↥(ribbonKernel D₂)) (e : E₁) :
     (μ.pullback y : E₁ → ℤ) e = (μ.deg e : ℤ) * (y : E₂ → ℤ) (μ.mapE e) := rfl
-
-theorem ribbonGram_pushforward (x : ↥(ribbonKernel D₁)) (y : ↥(ribbonKernel D₂)) :
-    ribbonGram D₂ (μ.pushforward x) y = ribbonGram D₁ x (μ.pullback y) := by
-  simp only [ribbonGram_apply, pushforward_apply, pullback_apply, sum_mul, mul_sum]
-  rw [← sum_fiberwise (s := (univ : Finset E₁)) (g := μ.mapE)]
-  refine sum_congr rfl fun e' _ => sum_congr rfl fun e he => ?_
-  rw [← (mem_filter.mp he).2, μ.w_mapE, PNat.mul_coe, Nat.cast_mul]
-  ring
-
-theorem ribbonGram_pullback_left (y : ↥(ribbonKernel D₂)) (x : ↥(ribbonKernel D₁)) :
-    ribbonGram D₁ (μ.pullback y) x = ribbonGram D₂ y (μ.pushforward x) := by
-  rw [ribbonGram_comm, ← ribbonGram_pushforward, ribbonGram_comm]
-
-theorem ribbonGram_pullback (x y : ↥(ribbonKernel D₂)) :
-    ribbonGram D₁ (μ.pullback x) (μ.pullback y) = (μ.degTotal : ℤ) * ribbonGram D₂ x y := by
-  simp only [ribbonGram_apply, pullback_apply, mul_sum]
-  rw [← sum_fiberwise (s := (univ : Finset E₁)) (g := μ.mapE)]
-  refine sum_congr rfl fun e' _ => ?_
-  rw [← μ.sum_deg_fibre e', Nat.cast_sum, sum_mul]
-  refine sum_congr rfl fun e he => ?_
-  rw [← (mem_filter.mp he).2, μ.w_mapE, PNat.mul_coe, Nat.cast_mul]
-  ring
-
-theorem pushforward_pullback (y : ↥(ribbonKernel D₂)) : μ.pushforward (μ.pullback y) = (μ.degTotal : ℤ) • y := by
-  apply Subtype.ext
-  funext e'
-  rw [pushforward_apply, Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, ← μ.sum_deg_fibre e', Nat.cast_sum, sum_mul]
-  exact sum_congr rfl fun e he => by rw [pullback_apply, (mem_filter.mp he).2]
 
 section IdComp
 
@@ -277,23 +231,6 @@ namespace Hom
 
 variable {𝒞k : TotallyDegenerateCovering A Fk ϖ} {𝒞j : TotallyDegenerateCovering A Fj ϖ} (μ : 𝒞k.Hom 𝒞j)
 
-theorem src_mapE (e : 𝒞k.E) : 𝒞j.src (μ.mapE e) = μ.mapV (𝒞k.src e) := μ.a_mapE e
-theorem tgt_mapE (e : 𝒞k.E) : 𝒞j.tgt (μ.mapE e) = μ.mapV (𝒞k.tgt e) := μ.b_mapE e
-
-theorem width_mapE (e : 𝒞k.E) : 𝒞j.width (μ.mapE e) = μ.deg e * 𝒞k.width e := μ.w_mapE e
-
-theorem valuation_modulus_mapE (e : 𝒞k.E) :
-    A.valuation ((𝒞j.annOut (μ.mapE e)).modulus : L) = A.valuation ((𝒞k.annOut e).modulus : L) ^ (μ.deg e : ℕ) := by
-  rw [𝒞j.valuation_modulus, 𝒞k.valuation_modulus, ← pow_mul, μ.width_mapE, PNat.mul_coe, mul_comm]
-
-def DegreeMatches : Prop := (μ.degTotal : ℕ) = Module.finrank Fj Fk
-
-theorem degreeMatches_iff : μ.DegreeMatches ↔ (μ.degTotal : ℕ) = Module.finrank Fj Fk := Iff.rfl
-
-theorem pullback_apply_eq_zero {y : ↥(ribbonKernel 𝒞j.toDegeneracyData)} {e : 𝒞k.E}
-    (h : (y : 𝒞j.E → ℤ) (μ.mapE e) = 0) : (μ.pullback y : 𝒞k.E → ℤ) e = 0 := by
-  rw [μ.pullback_apply, h, mul_zero]
-
 theorem eq_of_placeOver {F : Type} [Field F] [Algebra L F] {P Q : Place L F} (h : PlaceOver P Q) : P = Q :=
   Place.ext ((SetLike.ext fun _ => Iff.rfl).trans h)
 
@@ -304,9 +241,6 @@ protected def id {F : Type} [Field F] [Algebra L F] (𝒞 : TotallyDegenerateCov
   dom_chart _ _ _ h hP := eq_of_placeOver h ▸ hP
   dom_ann _ _ _ h hP := eq_of_placeOver h ▸ hP
   valuation_evalAt_param _ _ _ h _ := by rw [← eq_of_placeOver h]; exact (pow_one _).symm
-
-theorem degreeMatches_id {F : Type} [Field F] [Algebra L F] (𝒞 : TotallyDegenerateCovering A F ϖ) :
-    (Hom.id 𝒞).DegreeMatches := (Module.finrank_self F).symm
 
 end Hom
 

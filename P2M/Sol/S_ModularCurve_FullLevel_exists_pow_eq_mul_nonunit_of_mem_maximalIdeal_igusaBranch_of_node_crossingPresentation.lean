@@ -72,10 +72,6 @@ theorem eq_X_mul_quotPart_add_freePart (s : Fin 2) (f : MvPowerSeries (Fin 2) W)
       · omega
     rw [hm']
 
-theorem freePart_free (s : Fin 2) (f : MvPowerSeries (Fin 2) W) (m : Fin 2 →₀ ℕ) (hm : m s ≠ 0) :
-    MvPowerSeries.coeff m (freePart s f) = 0 := by
-  rw [coeff_freePart, if_neg hm]
-
 theorem eq_single_one_of_apply_zero_eq_zero (m : Fin 2 →₀ ℕ) (hm : m 0 = 0) :
     m = Finsupp.single 1 (m 1) := by
   ext t
@@ -171,54 +167,6 @@ variable {W : Type*} [CommRing W]
 
 theorem mk_eq_mk (τ : W) (f : MvPowerSeries (Fin 2) W) :
     UVCrossingModel.mk τ f = Ideal.Quotient.mk (uvCrossingIdeal W τ) f := rfl
-
-theorem exists_mul_eq_one_of_sub_mem (τ : W) (P Z : MvPowerSeries (Fin 2) W)
-    (hP : MvPowerSeries.constantCoeff P = 0)
-    (h : P * Z - 1 ∈ uvCrossingIdeal W τ) : ∃ w : W, τ * w = 1 := by
-  rw [Ideal.mem_span_singleton] at h
-  obtain ⟨Q, hQ⟩ := h
-  have := congrArg MvPowerSeries.constantCoeff hQ
-  simp only [map_sub, map_mul, hP, zero_mul, map_one, MvPowerSeries.constantCoeff_X,
-    MvPowerSeries.constantCoeff_C, mul_zero, zero_sub] at this
-  refine ⟨MvPowerSeries.constantCoeff Q, ?_⟩
-  linear_combination this
-
-theorem not_isUnit_pow [IsDomain W] {π : W} (hπ : Irreducible π) {E : ℕ} (hE : 1 ≤ E) : ¬ IsUnit (π ^ E) := by
-  intro h
-  exact hπ.not_isUnit (isUnit_of_dvd_unit (dvd_pow_self π (by omega)) h)
-
-theorem not_isUnit_U [IsDomain W] {π : W} (hπ : Irreducible π) {E : ℕ} (hE : 1 ≤ E) : ¬ IsUnit (U (π ^ E)) := by
-  rintro ⟨z, hz⟩
-  obtain ⟨Z, hZ⟩ := mk_surjective (π ^ E) (↑z⁻¹ : UVCrossingModel W (π ^ E))
-  have h1 : U (π ^ E) * UVCrossingModel.mk (π ^ E) Z = 1 := by rw [hZ, ← hz, Units.mul_inv]
-  rw [U, ← map_mul, ← map_one (UVCrossingModel.mk (π ^ E)), mk_eq_mk, mk_eq_mk, Ideal.Quotient.eq] at h1
-  obtain ⟨w, hw⟩ := exists_mul_eq_one_of_sub_mem (π ^ E) _ Z (MvPowerSeries.constantCoeff_X 0) h1
-  exact not_isUnit_pow hπ hE (isUnit_iff_exists_inv.mpr ⟨_, hw⟩)
-
-theorem not_isUnit_V [IsDomain W] {π : W} (hπ : Irreducible π) {E : ℕ} (hE : 1 ≤ E) : ¬ IsUnit (V (π ^ E)) := by
-  rintro ⟨z, hz⟩
-  obtain ⟨Z, hZ⟩ := mk_surjective (π ^ E) (↑z⁻¹ : UVCrossingModel W (π ^ E))
-  have h1 : V (π ^ E) * UVCrossingModel.mk (π ^ E) Z = 1 := by rw [hZ, ← hz, Units.mul_inv]
-  rw [V, ← map_mul, ← map_one (UVCrossingModel.mk (π ^ E)), mk_eq_mk, mk_eq_mk, Ideal.Quotient.eq] at h1
-  obtain ⟨w, hw⟩ := exists_mul_eq_one_of_sub_mem (π ^ E) _ Z (MvPowerSeries.constantCoeff_X 1) h1
-  exact not_isUnit_pow hπ hE (isUnit_iff_exists_inv.mpr ⟨_, hw⟩)
-
-theorem not_isUnit_const [IsDomain W] {π : W} (hπ : Irreducible π) {E : ℕ} (hE : 1 ≤ E) :
-    ¬ IsUnit (const (π ^ E) π) := by
-  rintro ⟨z, hz⟩
-  obtain ⟨Z, hZ⟩ := mk_surjective (π ^ E) (↑z⁻¹ : UVCrossingModel W (π ^ E))
-  have h1 : const (π ^ E) π * UVCrossingModel.mk (π ^ E) Z = 1 := by rw [hZ, ← hz, Units.mul_inv]
-  rw [const, ← map_mul, ← map_one (UVCrossingModel.mk (π ^ E)), mk_eq_mk, mk_eq_mk, Ideal.Quotient.eq,
-    Ideal.mem_span_singleton] at h1
-  obtain ⟨Q, hQ⟩ := h1
-  have := congrArg MvPowerSeries.constantCoeff hQ
-  simp only [map_sub, map_mul, map_one, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C,
-    zero_mul, zero_sub] at this
-  apply hπ.not_isUnit
-  refine isUnit_iff_exists_inv.mpr ⟨MvPowerSeries.constantCoeff Z + π ^ (E - 1) * MvPowerSeries.constantCoeff Q, ?_⟩
-  have hE' : π ^ E = π * π ^ (E - 1) := by rw [← pow_succ']; congr 1; omega
-  rw [hE'] at this
-  linear_combination this
 
 theorem map_mk_span_pair (π : W) (E : ℕ) :
     Ideal.map (UVCrossingModel.mk (π ^ E))

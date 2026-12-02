@@ -49,8 +49,6 @@ def RN (N : ℕ) : Subring ℂ where
 
 variable {N : ℕ}
 
-theorem mem_RN_iff {x : ℂ} : x ∈ RN N ↔ ∃ b : ℕ, IsIntegral ℤ ((N : ℂ) ^ b * x) := Iff.rfl
-
 theorem mem_RN_of_isIntegral_mul {a : ℕ} {x : ℂ} (h : IsIntegral ℤ ((N : ℂ) ^ a * x)) : x ∈ RN N :=
   ⟨a, h⟩
 
@@ -211,10 +209,6 @@ theorem conj_mem_Gamma1_of_mem_GammaS {γ : SL(2, ℤ)} (h : γ ∈ GammaS N) :
   have : γ₁ = ModularGroup.S * γ * ModularGroup.S⁻¹ :=
     Matrix.SpecialLinearGroup.mapGL_injective e
   rwa [← this]
-
-theorem not_mem_GammaS_iff {γ : SL(2, ℤ)} :
-    γ ∉ GammaS N ↔ ModularGroup.S * γ * ModularGroup.S⁻¹ ∉ Gamma1 N :=
-  not_congr ⟨conj_mem_Gamma1_of_mem_GammaS, mem_GammaS_of⟩
 
 theorem Gamma_le_GammaS (N : ℕ) : CongruenceSubgroup.Gamma N ≤ GammaS N := fun _ hγ =>
   mem_GammaS_of (Gamma_le_Gamma1 N (conj_mem_Gamma ModularGroup.S hγ))

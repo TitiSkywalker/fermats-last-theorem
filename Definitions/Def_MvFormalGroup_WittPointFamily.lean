@@ -208,10 +208,6 @@ def seriesPoint : AddSubgroup (WittVector p (MvPowerSeries τ R)) where
 
 variable {p R τ}
 
-theorem mem_seriesPoint_iff (x : WittVector p (MvPowerSeries τ R)) :
-    x ∈ seriesPoint p R τ ↔ (∀ n, (x.coeff n).constantCoeff = 0) ∧ HasSubst (fun n => x.coeff n) :=
-  Iff.rfl
-
 theorem constantCoeff_coeff (w : seriesPoint p R τ) (n : ℕ) :
     ((w : WittVector p (MvPowerSeries τ R)).coeff n).constantCoeff = 0 :=
   w.2.1 n
@@ -249,18 +245,6 @@ theorem coeff_wittSMulPt (w : WittVector p R) (x : seriesPoint p R τ) (n : ℕ)
     ((wittSMulPt w x : seriesPoint p R τ) : WittVector p (MvPowerSeries τ R)).coeff n =
       subst (fun m => (x : WittVector p (MvPowerSeries τ R)).coeff m) (mulFam p w n) :=
   map_C_mul_coeff_eq_subst_mulFam w _ n
-
-theorem wittSMulPt_one (x : seriesPoint p R τ) : wittSMulPt (1 : WittVector p R) x = x :=
-  Subtype.ext (by rw [coe_wittSMulPt, map_one, one_mul])
-
-theorem wittSMulPt_mul (w w' : WittVector p R) (x : seriesPoint p R τ) :
-    wittSMulPt (w * w') x = wittSMulPt w (wittSMulPt w' x) :=
-  Subtype.ext (by rw [coe_wittSMulPt, coe_wittSMulPt, coe_wittSMulPt, map_mul, mul_assoc])
-
-theorem wittSMulPt_add (w w' : WittVector p R) (x : seriesPoint p R τ) :
-    wittSMulPt (w + w') x = wittSMulPt w x + wittSMulPt w' x :=
-  Subtype.ext (by rw [coe_wittSMulPt, AddSubgroup.coe_add, coe_wittSMulPt, coe_wittSMulPt, map_add,
-    add_mul])
 
 def teichPt (c : R) : seriesPoint p R τ →+ seriesPoint p R τ :=
   wittSMulPt (WittVector.teichmuller p c)
@@ -341,12 +325,6 @@ theorem coeff_frobPt_iterate [CharP R p] (x : seriesPoint p R τ) (m n : ℕ) :
   induction m generalizing x with
   | zero => rw [Function.iterate_zero_apply, pow_zero, pow_one]
   | succ m ih => rw [Function.iterate_succ_apply, ih, coeff_frobPt, ← pow_mul, ← pow_succ']
-
-theorem frobPt_teichPt [CharP R p] (c : R) (x : seriesPoint p R τ) :
-    frobPt (teichPt c x) = teichPt (c ^ p) (frobPt x) := by
-  refine Subtype.ext (WittVector.ext fun n => ?_)
-  rw [coeff_frobPt, coeff_teichPt, coeff_teichPt, coeff_frobPt, smul_pow, ← pow_mul, ← pow_mul,
-    mul_comm (p ^ n) p]
 
 def tautPt : seriesPoint p R ℕ :=
   ⟨WittVector.mk p fun n => (X n : MvPowerSeries ℕ R), fun n => by
@@ -464,9 +442,6 @@ def evalPt [Φ.IsComm] : CartierModule p Φ →+ WittLaw.seriesPoint p R τ →+
       fun j => subst (fun n => (w : WittVector p (MvPowerSeries τ R)).coeff n) (f.toPowerSeries j) :=
   rfl
 
-theorem evalPt_apply [Φ.IsComm] (f : CartierModule p Φ) (w : WittLaw.seriesPoint p R τ) :
-    evalPt f w = evalPtFun f w := rfl
-
 theorem val_evalPt_precomp [Φ.IsComm] {u : ℕ → MvPowerSeries ℕ R} (hu : WittLaw.IsEndo p u)
     (f : CartierModule p Φ) (w : WittLaw.seriesPoint p R τ) (j : Fin d) :
     (evalPt (precomp hu f) w).val j =
@@ -540,19 +515,6 @@ theorem substPt_evalPt [Φ.IsComm] {b : τ → MvPowerSeries τ' R} (hb : HasSub
       WittVector p (MvPowerSeries τ' R)).coeff n) (f.toPowerSeries j)
   exact subst_comp_subst_apply (WittLaw.hasSubst_coeff w) hb _
 
-theorem val_evalPt_tautPt [Φ.IsComm] (f : CartierModule p Φ) :
-    (evalPt f (WittLaw.tautPt : WittLaw.seriesPoint p R ℕ)).val = f.toPowerSeries := by
-  funext j
-  rw [val_evalPt]
-  exact congrFun subst_self _
-
-theorem val_evalPt_curveTautPt [Φ.IsComm] (f : CartierModule p Φ) :
-    (evalPt f (WittLaw.curveTautPt : WittLaw.seriesPoint p R Unit)).val = curve f := rfl
-
-theorem evalPt_tautPt_injective [Φ.IsComm] :
-    Function.Injective fun f : CartierModule p Φ => evalPt f (WittLaw.tautPt : WittLaw.seriesPoint p R ℕ) :=
-  fun f g h => CartierModule.ext (by rw [← val_evalPt_tautPt f, ← val_evalPt_tautPt g]; exact congrArg _ h)
-
 def presPi [Φ.IsComm] {ι : Type*} [Fintype ι] (f : ι → CartierModule p Φ)
     (w : ι → WittLaw.seriesPoint p R τ) : SeriesPoint Φ τ :=
   ∑ l, evalPt (f l) (w l)
@@ -568,10 +530,6 @@ theorem presPi_zero [Φ.IsComm] {ι : Type*} [Fintype ι] (f : ι → CartierMod
     presPi f (0 : ι → WittLaw.seriesPoint p R τ) = 0 := by
   simp only [presPi, Pi.zero_apply, map_zero, Finset.sum_const_zero]
 
-theorem presPi_neg [Φ.IsComm] {ι : Type*} [Fintype ι] (f : ι → CartierModule p Φ)
-    (w : ι → WittLaw.seriesPoint p R τ) : presPi f (-w) = -presPi f w := by
-  simp only [presPi, Pi.neg_apply, map_neg, Finset.sum_neg_distrib]
-
 theorem presPi_sub [Φ.IsComm] {ι : Type*} [Fintype ι] (f : ι → CartierModule p Φ)
     (w w' : ι → WittLaw.seriesPoint p R τ) : presPi f (w - w') = presPi f w - presPi f w' := by
   simp only [presPi, Pi.sub_apply, map_sub, Finset.sum_sub_distrib]
@@ -585,22 +543,12 @@ def presPiHom [Φ.IsComm] {ι : Type*} [Fintype ι] (f : ι → CartierModule p 
 @[simp] theorem presPiHom_apply [Φ.IsComm] {ι : Type*} [Fintype ι] (f : ι → CartierModule p Φ)
     (w : ι → WittLaw.seriesPoint p R τ) : presPiHom f w = presPi f w := rfl
 
-theorem presPi_add_left [Φ.IsComm] {ι : Type*} [Fintype ι] (f g : ι → CartierModule p Φ)
-    (w : ι → WittLaw.seriesPoint p R τ) : presPi (f + g) w = presPi f w + presPi g w := by
-  simp only [presPi, Pi.add_apply, map_add, AddMonoidHom.add_apply, Finset.sum_add_distrib]
-
 theorem mapPt_presPi [Φ.IsComm] [Φ'.IsComm] {ι : Type*} [Fintype ι] (φ : Φ.Hom Φ')
     (f : ι → CartierModule p Φ) (w : ι → WittLaw.seriesPoint p R τ) :
     SeriesPoint.mapPt φ (presPi f w) = presPi (fun l => map φ (f l)) w := by
   simp only [presPi, map_sum, mapPt_evalPt]
 
 namespace Examples
-
-theorem val_evalPt_addLinear (v : Fin d → R) (w : WittLaw.seriesPoint p R τ) (i : Fin d) :
-    (evalPt (addLinear p v) w).val i = v i • (w : WittVector p (MvPowerSeries τ R)).coeff 0 := by
-  change subst _ ((addLinear p v).toPowerSeries i) = _
-  rw [toPowerSeries_addLinear, subst_smul (WittLaw.hasSubst_coeff w),
-    subst_X (WittLaw.hasSubst_coeff w)]
 
 end Examples
 

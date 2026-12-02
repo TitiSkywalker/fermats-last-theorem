@@ -11,9 +11,3 @@ set_option autoImplicit false
 open scoped TensorProduct Quaternion
 open IsDedekindDomain NumberField
 
-theorem CerednikDrinfeld.CosetGraph.awayUnits_meetOrder_finiteIdeleDiagonal_eq_inf_map_conj
-    {a b : ℚ} (R : Submodule ℤ ℍ[ℚ, a, b]) (hR : QuaternionAlgebra.IsOrder R)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (s : (ℍ[ℚ, a, b])ˣ) :
-    CerednikDrinfeld.CosetGraph.awayUnits (CerednikDrinfeld.meetOrder R (Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] s)) v =
-      CerednikDrinfeld.CosetGraph.awayUnits R v ⊓
-        (CerednikDrinfeld.CosetGraph.awayUnits R v).map (MulAut.conj s).toMonoidHom := by p2m_exact_reverting @_root_.P2MW.S_CerednikDrinfeld_CosetGraph_awayUnits_meetOrder_finiteIdeleDiagonal_eq_inf_map_conj.solution

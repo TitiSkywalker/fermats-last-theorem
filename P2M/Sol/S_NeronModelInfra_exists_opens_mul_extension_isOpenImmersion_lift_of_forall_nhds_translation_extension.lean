@@ -103,13 +103,6 @@ theorem isMaxSp_comp_iff {W : Scheme.{u}} (i : W ⟶ P) [IsOpenImmersion i] (x :
     apply i.isOpenEmbedding.injective
     exact hmax _ (hy.map i.base.hom.continuous) (by simpa using hys)
 
-theorem IsMaxSp.of_opens {U : P.Opens} {x : U} (hx : IsMaxSp (U.ι ≫ p) x) : IsMaxSp p x.1 :=
-  (isMaxSp_comp_iff U.ι x).mp hx
-
-theorem IsMaxSp.to_opens (U : P.Opens) {x : P} (hx : IsMaxSp p x) (hxU : x ∈ U) :
-    IsMaxSp (U.ι ≫ p) ⟨x, hxU⟩ :=
-  (isMaxSp_comp_iff U.ι ⟨x, hxU⟩).mpr hx
-
 end MaxPts
 
 end MaxPtsOuter
@@ -166,14 +159,6 @@ theorem range_fst_specGenericFibreInclusion {P : Scheme.{u}} (p : P ⟶ Spec (Co
     Set.range (pullback.fst p (specGenericFibreInclusion R K)).base = {x | p.base x ≠ IsLocalRing.closedPoint R} := by
   rw [Scheme.Pullback.range_fst, range_specGenericFibreInclusion]
   rfl
-
-theorem base_ne_closedPoint {S : Scheme.{u}} (s : S ⟶ Spec (CommRingCat.of K)) (x : S) :
-    (s ≫ specGenericFibreInclusion R K).base x ≠ IsLocalRing.closedPoint R := by
-  have : (specGenericFibreInclusion R K).base (s.base x) ∈ Set.range (specGenericFibreInclusion R K).base :=
-    ⟨_, rfl⟩
-  rw [range_specGenericFibreInclusion] at this
-  simp at this
-  exact this
 
 end GenericPoint
 

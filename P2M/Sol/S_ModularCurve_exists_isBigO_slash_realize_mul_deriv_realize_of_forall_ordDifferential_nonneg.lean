@@ -110,10 +110,6 @@ abbrev Pres.add {x y : LaurentSeries ℂ} (P : Pres N x) (Q : Pres N y) : Pres N
   eq := by
     rw [qL_add, qL_mul, qL_mul, qL_mul, ← P.eq, ← Q.eq]; ring
 
-theorem algebraMap_laurentSeries_eq_C (c : ℂ) :
-    algebraMap ℂ (LaurentSeries ℂ) c = HahnSeries.C c := by
-  rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C]
-
 abbrev Pres.const (N : ℕ) (c : ℂ) : Pres N (algebraMap ℂ (LaurentSeries ℂ) c) where
   k := 0
   g := c • (1 : ModularForm (CongruenceSubgroup.Gamma0 N) 0)

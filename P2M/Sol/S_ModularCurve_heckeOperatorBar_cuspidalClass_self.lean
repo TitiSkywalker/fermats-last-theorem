@@ -22,27 +22,12 @@ namespace S09TOT
 
 open ModularCurve
 
-theorem heckeOperatorBar_cuspidalClass (p : ℕ) [Fact p.Prime] (ℓ : Nat.Primes) (hl : (ℓ : ℕ) ≠ p) :
-    heckeOperatorBar p ℓ (cuspidalClass p) = (1 + ℓ : ℤ) • cuspidalClass p := by
-  haveI : Fact (ℓ : ℕ).Prime := ⟨ℓ.2⟩
-  haveI : NeZero (ℓ : ℕ) := ⟨ℓ.2.ne_zero⟩
-  obtain ⟨hα, hβ, hP, hfin, hFI, hN⟩ := heckeInputsAlong_of_prime (AlgebraicClosure ℚ) p ℓ
-  haveI := hP
-  rw [heckeOperatorBar_apply, heckeOperatorAlong_eq hα hβ hFI hfin hN]
-  exact heckePic0Bar_cuspidalClass p ℓ hα hβ hFI hfin hN
-    (heckeDivBar_cuspidalDivisor_of_prime p ℓ (Ne.symm hl) hα hβ)
-
 theorem heckeOperatorBar_cuspidalClass_self (p : ℕ) [hp : Fact p.Prime] :
     heckeOperatorBar p ⟨p, Fact.out⟩ (cuspidalClass p) = cuspidalClass p := by
   obtain ⟨hα, hβ, hP, hfin, hFI, hN⟩ := heckeInputsAlong_of_prime (AlgebraicClosure ℚ) p p
   haveI := hP
   rw [heckeOperatorBar_apply, heckeOperatorAlong_eq hα hβ hFI hfin hN]
   exact heckePic0Bar_cuspidalClass_self p hα hβ hFI hfin hN (heckeDivBar_cuspidalDivisor_self_of_prime p hα hβ)
-
-theorem eisensteinKernelKillsCuspidalClass (p : ℕ) [Fact p.Prime] :
-    EisensteinKernelKillsCuspidalClass p (heckeModuleBar p) :=
-  eisensteinKernelKillsCuspidalClass_heckeModuleBar p (heckeOperatorsCommuteBar p)
-    (fun ℓ hl => heckeOperatorBar_cuspidalClass p ℓ hl) (heckeOperatorBar_cuspidalClass_self p)
 
 end S09TOT
 

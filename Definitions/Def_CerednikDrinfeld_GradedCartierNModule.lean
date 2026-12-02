@@ -104,8 +104,6 @@ def toLieQuot : D.NMod →ₗ[WittVector p B] D.LieQuot :=
     rw [Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
     exact ⟨D.ofSigma m, rfl⟩)
 
-def inrSigma : D.Sigma →ₗ[WittVector p B] D.NMod := D.nRel.mkQ.comp (LinearMap.inr _ _ _)
-
 def nVarpi : D.NMod →ₗ[WittVector p B] D.NMod :=
   D.nRel.mapQ D.nRel
     (LinearMap.prodMap D.varpi
@@ -163,11 +161,6 @@ structure IsCanonicalLMap (L : D.M →+ D.NMod) : Prop where
     (f : Dl.M →+ D.M) (hf : IsBaseChangeAlong' φ Dl D f)
     (Ll : Dl.M →+ Dl.NMod) (_ : Dl.IsCartierLMap Ll),
     ∀ x : Dl.M, L (f x) = Dl.nMap D f hf.2.2.1 hf.2.2.2.1 (Ll x)
-
-def cartierL (h : ∃ L : D.M →+ D.NMod, D.IsCanonicalLMap L) : D.M →+ D.NMod := h.choose
-
-theorem cartierL_spec (h : ∃ L : D.M →+ D.NMod, D.IsCanonicalLMap L) : D.IsCanonicalLMap (D.cartierL h) :=
-  h.choose_spec
 
 def phi (L : D.M →+ D.NMod) (hL : ∀ x : D.M, L (D.verschiebung x) = D.nMk (D.varpi x, 0)) :
     D.NMod →+ D.NMod :=

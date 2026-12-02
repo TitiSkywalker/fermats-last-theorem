@@ -417,13 +417,6 @@ theorem isotypicCuspSubmodule_le_contMemberSubmodule (W : Set (AdelicGL2 (𝓞 K
   obtain ⟨hc, hl, -, h2⟩ := mem_cuspData_iff.1 (isotypicCuspSubmodule_le_cuspData W U gen ξ N S Ψ hφ)
   exact ⟨(CuspidalSpectrum.mem_memberSubmodule_iff' K W ξ φ).2 ⟨hl, h2⟩, hc⟩
 
-theorem cuspData_le_contMemberSubmodule (W : Set (AdelicGL2 (𝓞 K) K))
-    (ξ : (⊤ : Subgroup (AdeleRing (𝓞 K) K)ˣ) →* ℂˣ) :
-    cuspData K W ξ ≤ CuspidalSpectrum.contMemberSubmodule K W ξ := by
-  intro φ hφ
-  obtain ⟨hc, hl, -, h2⟩ := mem_cuspData_iff.1 hφ
-  exact ⟨(CuspidalSpectrum.mem_memberSubmodule_iff' K W ξ φ).2 ⟨hl, h2⟩, hc⟩
-
 theorem rightConv_sum_smul_apply {n : ℕ} (e : Fin n → AdelicGL2 (𝓞 K) K → ℂ) (he : ∀ j, Continuous (e j))
     (a : Fin n → ℂ) (h : AdelicGL2 (𝓞 K) K → ℂ) (hh : Continuous h) (hhc : HasCompactSupport h)
     (d : AdelicGL2 (𝓞 K) K) :
@@ -765,12 +758,6 @@ private theorem _root_.S14HS0A.exists_notMem_finset (T : Finset (HeightOneSpectr
   exact Infinite.exists_notMem_finset T
 
 p2m_export "S14HS0A" "exists_notMem_finset"
-
-theorem ne_bot_of_forall_dvd_mem (S : Finset (HeightOneSpectrum (𝓞 K)))
-    (N : Ideal (𝓞 K)) (hN : ∀ w : HeightOneSpectrum (𝓞 K), w.asIdeal ∣ N → w ∈ S) : N ≠ ⊥ := by
-  rintro rfl
-  obtain ⟨w, hw⟩ := exists_notMem_finset S
-  exact hw (hN w ⟨⊥, by rw [Ideal.mul_bot]⟩)
 
 end Frame
 

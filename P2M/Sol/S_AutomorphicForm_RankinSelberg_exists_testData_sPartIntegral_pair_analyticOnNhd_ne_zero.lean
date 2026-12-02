@@ -112,62 +112,6 @@ namespace RS12L
 
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
-theorem diagZ_one_eq_diagPi (ϖ : v.adicCompletionIntegers K)
-    (hϖ0 : algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ ≠ 0) :
-    UnramifiedWhittaker.diagZ (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ) hϖ0 1 =
-      diagPi ϖ hϖ0 := by
-  refine Units.ext ?_
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.diagZ, coe_diagPi]
-
-theorem repSome_eq_localRepSome (ϖ : v.adicCompletionIntegers K)
-    (hϖ0 : algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ ≠ 0) (b : v.adicCompletionIntegers K) :
-    UnramifiedWhittaker.repSome (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ) hϖ0
-      (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) b) = localRepSome ϖ hϖ0 b := by
-  refine Units.ext ?_
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.repSome, localRepSome, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem repInf_eq_localRepInf (ϖ : v.adicCompletionIntegers K)
-    (hϖ0 : algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ ≠ 0) :
-    UnramifiedWhittaker.repInf (algebraMap (v.adicCompletionIntegers K) (v.adicCompletion K) ϖ) hϖ0 =
-      localRepInf (K := v.adicCompletion K) ϖ hϖ0 := by
-  refine Units.ext ?_
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [UnramifiedWhittaker.repInf, localRepInf, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem placeEmbed_unipotent (xv : v.adicCompletion K) :
-    UnramifiedWhittaker.placeEmbed K v (UnramifiedWhittaker.unipotent xv) =
-      unipotentGL2 (R := AdeleRing (𝓞 K) K) (NumberField.StandardAddChar.adeleSingleAt K v xv) := by
-  have h1 : UnramifiedWhittaker.placeEmbed K v (UnramifiedWhittaker.unipotent xv) =
-      finEmbed (𝓞 K) K (localEmbed (𝓞 K) K v (UnramifiedWhittaker.unipotent xv)) := rfl
-  rw [h1]
-  refine Units.ext ?_
-  rw [coe_finEmbed, coe_localEmbed, unipotentGL2_coe]
-  refine matrix_eq_of_mapMatrix_arch_fin_eq (𝓞 K) K ?_ ?_
-  · rw [mapMatrix_arch_finMat]
-    ext i j
-    simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply, NumberField.StandardAddChar.adeleSingleAt_apply]
-    fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply, Prod.fst_one, Prod.fst_zero] <;> rfl
-  · rw [mapMatrix_fin_finMat]
-    refine matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 K) K fun w => ?_
-    by_cases hw : w = v
-    · subst hw
-      rw [mapMatrix_localMat_self]
-      ext i j
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply,
-        NumberField.StandardAddChar.adeleSingleAt_apply]
-      fin_cases i <;> fin_cases j <;>
-        simp [UnramifiedWhittaker.unipotent, Matrix.one_apply, Prod.snd_one, Prod.snd_zero,
-          NumberField.StandardAddChar.finAdeleSingleAt_apply_self] <;> rfl
-    · rw [mapMatrix_localMat_of_ne (𝓞 K) K v _ hw]
-      ext i j
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply, finAdeleEval_apply,
-        NumberField.StandardAddChar.adeleSingleAt_apply]
-      fin_cases i <;> fin_cases j <;>
-        simp [Matrix.one_apply, Prod.snd_one, Prod.snd_zero,
-          NumberField.StandardAddChar.finAdeleSingleAt_apply_of_ne K v xv hw] <;> rfl
-
 end RS12L
 
 end
@@ -181,139 +125,18 @@ theorem whittakerCoefficient_mul_right (φ : AdelicGL2 (𝓞 F) F → ℂ) (α :
   letI := pins.nS
   simp only [whittakerCoefficient, mul_assoc]
 
-theorem whittakerCoefficient_mul_right_eq_of_forall (φ : AdelicGL2 (𝓞 F) F → ℂ) (α : F) (g k : AdelicGL2 (𝓞 F) F)
-    (hk : ∀ y, φ (y * k) = φ y) :
-    whittakerCoefficient F pins ψ φ α (g * k) = whittakerCoefficient F pins ψ φ α g := by
-  rw [whittakerCoefficient_mul_right]
-  congr 1
-  funext y
-  exact hk y
-
-theorem whittakerCoefficient_mul_central (φ : AdelicGL2 (𝓞 F) F → ℂ) (α : F) (g c : AdelicGL2 (𝓞 F) F) (ω : ℂ)
-    (hcomm : ∀ h : AdelicGL2 (𝓞 F) F, h * c = c * h) (hc : ∀ h, φ (c * h) = ω * φ h) :
-    whittakerCoefficient F pins ψ φ α (g * c) = ω * whittakerCoefficient F pins ψ φ α g := by
-  letI := pins.nS
-  simp only [whittakerCoefficient]
-  rw [← integral_const_mul]
-  congr 1
-  funext u
-  rw [← mul_assoc, hcomm (unipotentGL2 u * g), hc]
-  ring
-
-theorem sum_whittakerCoefficient_mul_right_eq {ι : Type*} [Fintype ι] (φ : AdelicGL2 (𝓞 F) F → ℂ) (α : F)
-    (g : AdelicGL2 (𝓞 F) F) (r : ι → AdelicGL2 (𝓞 F) F) (a : ℂ)
-    (hsum : ∀ h : AdelicGL2 (𝓞 F) F, (∑ j, φ (h * r j)) = a * φ h)
-    (hint : ∀ j, WhittakerCoefficientIntegrable F pins ψ (fun y => φ (y * r j)) α g) :
-    (∑ j, whittakerCoefficient F pins ψ φ α (g * r j)) = a * whittakerCoefficient F pins ψ φ α g := by
-  letI := pins.nS
-  simp only [whittakerCoefficient_mul_right]
-  simp only [whittakerCoefficient]
-  rw [← integral_finset_sum _ (fun j _ => hint j), ← integral_const_mul]
-  congr 1
-  funext u
-  rw [← Finset.sum_mul, hsum]
-  ring
-
 end RS12W
 
 namespace RS12L_e13
 
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
-noncomputable def zIdele (π : v.adicCompletion K) (hπ : π ≠ 0) : (AdeleRing (𝓞 K) K)ˣ :=
-  Units.map (finIncl (𝓞 K) K) (localUnit (𝓞 K) K v (Units.mk0 π hπ))
-
-theorem zIdele_fst (π : v.adicCompletion K) (hπ : π ≠ 0) : ((zIdele K v π hπ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = 1 := rfl
-
-theorem zIdele_snd_self (π : v.adicCompletion K) (hπ : π ≠ 0) :
-    ((zIdele K v π hπ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = π := by
-  change ((localUnit (𝓞 K) K v (Units.mk0 π hπ) : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v = π
-  rw [localUnit_apply_self]; rfl
-
-theorem zIdele_snd_of_ne (π : v.adicCompletion K) (hπ : π ≠ 0) {w : HeightOneSpectrum (𝓞 K)} (hw : w ≠ v) :
-    ((zIdele K v π hπ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 w = 1 := by
-  change ((localUnit (𝓞 K) K v (Units.mk0 π hπ) : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) w = 1
-  exact localUnit_apply_of_ne _ _ _ _ hw
-
 private theorem adele_ext {a b : AdeleRing (𝓞 K) K} (h1 : ∀ w, a.1 w = b.1 w) (h2 : ∀ u, a.2 u = b.2 u) : a = b :=
   Prod.ext (funext h1) (RestrictedProduct.ext _ _ h2)
-
-theorem placeEmbed_scalarPi (π : v.adicCompletion K) (hπ : π ≠ 0) :
-    UnramifiedWhittaker.placeEmbed K v (UnramifiedWhittaker.scalarPi π hπ) = centralScalar (𝓞 K) K (zIdele K v π hπ) := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  have lhs : ((UnramifiedWhittaker.placeEmbed K v (UnramifiedWhittaker.scalarPi π hπ) : AdelicGL2 (𝓞 K) K) :
-      Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j =
-      AdelicDock.finMat (𝓞 K) K (AdelicDock.localMat (𝓞 K) K v
-        ((UnramifiedWhittaker.scalarPi π hπ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) i j := rfl
-  have hsc : ((UnramifiedWhittaker.scalarPi π hπ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) = !![π, 0; 0, π] := rfl
-  have rhs : ((centralScalar (𝓞 K) K (zIdele K v π hπ) : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j =
-      (Matrix.scalar (Fin 2) ((zIdele K v π hπ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)) i j := rfl
-  rw [lhs, hsc, rhs, Matrix.scalar_apply, Matrix.diagonal_apply]
-  refine adele_ext K (fun w => ?_) (fun u => ?_)
-  · change (1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j w = _
-    rw [Matrix.one_apply]
-    split_ifs <;> rfl
-  · change AdelicDock.splice (𝓞 K) K v ((1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j)
-        ((!![π, 0; 0, π] : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) u = _
-    by_cases hu : u = v
-    · subst hu
-      rw [AdelicDock.splice_apply_self]
-      split_ifs with hij
-      · subst hij; rw [zIdele_snd_self]; fin_cases i <;> rfl
-      · fin_cases i <;> fin_cases j <;> first | exact absurd rfl hij | rfl
-    · rw [AdelicDock.splice_apply_of_ne _ _ _ _ _ hu, Matrix.one_apply]
-      split_ifs with hij
-      · rw [zIdele_snd_of_ne K v π hπ hu]; rfl
-      · rfl
-
-theorem det_placeEmbed_diagZ_one (π : v.adicCompletion K) (hπ : π ≠ 0) :
-    Matrix.GeneralLinearGroup.det (UnramifiedWhittaker.placeEmbed K v (UnramifiedWhittaker.diagZ π hπ 1)) = zIdele K v π hπ := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply]
-  change (AdelicDock.finMat (𝓞 K) K (AdelicDock.localMat (𝓞 K) K v (!![π ^ (1 : ℤ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)))).det = _
-  set D : Matrix (Fin 2) (Fin 2) (v.adicCompletion K) := !![π ^ (1 : ℤ), 0; 0, 1] with hD
-  set M := AdelicDock.finMat (𝓞 K) K (AdelicDock.localMat (𝓞 K) K v D) with hM
-  refine Prod.ext ?_ (RestrictedProduct.ext _ _ fun u => ?_)
-  ·
-    have h := RingHom.map_det (adeleArch (𝓞 K) K) M
-    rw [hM, AdelicDock.mapMatrix_arch_finMat, Matrix.det_one] at h
-    exact h
-  ·
-    have h := RingHom.map_det ((finAdeleEval (𝓞 K) K u).comp (adeleFin (𝓞 K) K)) M
-    have e : ((finAdeleEval (𝓞 K) K u).comp (adeleFin (𝓞 K) K)).mapMatrix M =
-        (finAdeleEval (𝓞 K) K u).mapMatrix ((adeleFin (𝓞 K) K).mapMatrix M) := by
-      rw [RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, RingHom.coe_comp, Matrix.map_map]
-    rw [e, hM, AdelicDock.mapMatrix_fin_finMat] at h
-    change ((finAdeleEval (𝓞 K) K u).comp (adeleFin (𝓞 K) K)) M.det = _
-    rw [h]
-    by_cases hu : u = v
-    · subst hu
-      rw [AdelicDock.mapMatrix_localMat_self]
-      have hdet : D.det = π := by rw [hD, Matrix.det_fin_two_of]; simp
-      exact hdet.trans (zIdele_snd_self K u π hπ).symm
-    · rw [AdelicDock.mapMatrix_localMat_of_ne _ _ _ _ hu, Matrix.det_one]
-      exact (zIdele_snd_of_ne K v π hπ hu).symm
-
-theorem centralScalar_comm (z : (AdeleRing (𝓞 K) K)ˣ) (h : AdelicGL2 (𝓞 K) K) :
-    h * centralScalar (𝓞 K) K z = centralScalar (𝓞 K) K z * h := by
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul]
-  change (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) * Matrix.scalar (Fin 2) ((z : AdeleRing (𝓞 K) K)) =
-    Matrix.scalar (Fin 2) ((z : AdeleRing (𝓞 K) K)) * (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))
-  exact (Matrix.scalar_commute _ (fun _ => Commute.all _ _) _).eq.symm
 
 end RS12L_e13
 
 namespace RS12H
-
-theorem isHeckeCosetSystem_comp_equiv {G : Type*} [Group G] {U : Subgroup G} {g : G} {ι κ : Type*}
-    (reps : ι → G) (e : κ ≃ ι) (h : HeckeIntegralSeam.IsHeckeCosetSystem U g reps) :
-    HeckeIntegralSeam.IsHeckeCosetSystem U g (reps ∘ e) where
-  mem_doubleCoset := fun k => h.mem_doubleCoset (e k)
-  covers := fun x hx => by
-    obtain ⟨i, hi⟩ := h.covers x hx
-    exact ⟨e.symm i, by simpa using hi⟩
-  mk_injective := fun k₁ k₂ hk => e.injective (h.mk_injective (by simpa using hk))
 
 end RS12H
 
@@ -385,26 +208,6 @@ theorem unipotentGL2_algebraMap_eq_globalPoints (K : Type) [Field K] [NumberFiel
   simp only [unipotentGL2_coe, globalPoints, Matrix.GeneralLinearGroup.map_apply, RingHom.mapMatrix_apply,
     Matrix.map_apply]
   fin_cases i <;> fin_cases j <;> simp
-
-theorem measurable_majorant (K : Type) [Field K] [NumberField K]
-    (φ : AdelicGL2 (𝓞 K) K → ℂ) (hφ : Continuous φ) :
-    Measurable (fun g : AdelicGL2 (𝓞 K) K => ‖φ g‖ +
-      ∑' ξ : K, ‖φ (adelicWeyl (𝓞 K) K * unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) ξ) * g)‖) := by
-  refine hφ.norm.measurable.add ?_
-  haveI : Countable K :=
-    Countable.of_equiv (Fin (Module.finrank ℚ K) → ℚ) (Module.finBasis ℚ K).equivFun.symm.toEquiv
-  have hterm : ∀ ξ : K, Measurable fun g : AdelicGL2 (𝓞 K) K =>
-      ‖φ (adelicWeyl (𝓞 K) K * unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) ξ) * g)‖₊ :=
-    fun ξ => (hφ.comp (continuous_mul_left _)).nnnorm.measurable
-  have h := (Measurable.nnreal_tsum hterm).coe_nnreal_real
-  have hfun : (fun g : AdelicGL2 (𝓞 K) K =>
-      ∑' ξ : K, ‖φ (adelicWeyl (𝓞 K) K * unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) ξ) * g)‖) =
-      fun g => ((∑' ξ : K, ‖φ (adelicWeyl (𝓞 K) K * unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) ξ) * g)‖₊ : ℝ≥0) : ℝ) := by
-    funext g
-    rw [NNReal.coe_tsum]
-    simp only [coe_nnnorm]
-  rw [hfun]
-  exact h
 
 theorem glArch_unipotentGL2_eq_one (K : Type) [Field K] [NumberField K]
     (y : AdeleRing (𝓞 K) K) (hy : y.1 = 0) : glArch (𝓞 K) K (unipotentGL2 y) = 1 := by
@@ -482,13 +285,6 @@ theorem glFin_diagOne_of_snd_eq_one (ε : (AdeleRing (𝓞 K) K)ˣ) (hε : ((ε 
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [glFin_apply, diagOne_coe_apply, Units.val_one]
   fin_cases i <;> fin_cases j <;> (try simp [Matrix.diagonal, Matrix.one_apply, hε]) <;> rfl
-
-theorem det_centralScalar (z : (AdeleRing (𝓞 K) K)ˣ) :
-    Matrix.GeneralLinearGroup.det (centralScalar (𝓞 K) K z) = z * z := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, Units.val_mul]
-  change (Matrix.scalar (Fin 2) ((z : AdeleRing (𝓞 K) K))).det = _
-  rw [Matrix.scalar_apply, Matrix.det_diagonal, Fin.prod_univ_two]
 
 end RS27
 

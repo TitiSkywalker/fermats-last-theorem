@@ -44,47 +44,6 @@ theorem periodAlongOf_eq (Γ : Subgroup SL(2, ℤ)) (f g : CuspForm Γ 2)
   rw [intervalIntegral.integral_neg]
   simp only [intervalIntegral, integral_conj, map_sub]
 
-theorem J_smul_I : UpperHalfPlane.J • UpperHalfPlane.I = UpperHalfPlane.I := by
-  apply UpperHalfPlane.ext
-  rw [UpperHalfPlane.coe_J_smul, UpperHalfPlane.coe_I, Complex.conj_I, neg_neg]
-
-theorem J_inv_mul_mapGL_mul_J (γ : SL(2, ℤ)) :
-    UpperHalfPlane.J⁻¹ * (mapGL ℝ γ : GL (Fin 2) ℝ) * UpperHalfPlane.J =
-      (mapGL ℝ (ModularCurve.Period.jConjSL γ) : GL (Fin 2) ℝ) := by
-  have hJ : UpperHalfPlane.J⁻¹ = UpperHalfPlane.J := by
-    rw [inv_eq_iff_mul_eq_one, ← sq, UpperHalfPlane.J_sq]
-  rw [hJ]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [UpperHalfPlane.J, Matrix.mul_apply, Fin.sum_univ_two, ModularCurve.Period.jConjMat,
-      Matrix.GeneralLinearGroup.mkOfDetNeZero, Matrix.vecMul, dotProduct]
-
-theorem J_smul_sl_smul (γ : SL(2, ℤ)) (τ : ℍ) :
-    UpperHalfPlane.J • (γ • τ) = ModularCurve.Period.jConjSL γ • (UpperHalfPlane.J • τ) := by
-  have hJ : UpperHalfPlane.J⁻¹ = UpperHalfPlane.J := by
-    rw [inv_eq_iff_mul_eq_one, ← sq, UpperHalfPlane.J_sq]
-  have h := J_inv_mul_mapGL_mul_J γ
-  rw [hJ] at h
-  have h2 : UpperHalfPlane.J * (mapGL ℝ γ : GL (Fin 2) ℝ) =
-      (mapGL ℝ (ModularCurve.Period.jConjSL γ) : GL (Fin 2) ℝ) * UpperHalfPlane.J := by
-    rw [← h, mul_assoc, mul_assoc, ← sq, UpperHalfPlane.J_sq, mul_one]
-  rw [MulAction.compHom_smul_def, MulAction.compHom_smul_def, ← mul_smul, ← mul_smul]
-  exact congrArg (· • τ) h2
-
-theorem periodOf_eq (Γ : Subgroup SL(2, ℤ)) (f g : CuspForm Γ 2)
-    (hg : ∀ τ : ℍ, g τ = conj (f (UpperHalfPlane.J • τ))) (γ : Γ)
-    (hγ : ModularCurve.Period.jConjSL (γ : SL(2, ℤ)) ∈ Γ) :
-    ModularCurve.periodOf Γ γ g =
-      -conj (ModularCurve.periodOf Γ ⟨ModularCurve.Period.jConjSL (γ : SL(2, ℤ)), hγ⟩ f) := by
-  rw [ModularCurve.periodOf, ModularCurve.periodOf, periodAlongOf_eq Γ f g hg, J_smul_I, J_smul_sl_smul,
-    J_smul_I]
-
-theorem periodAlongOf_I_eq (Γ : Subgroup SL(2, ℤ)) (f g : CuspForm Γ 2)
-    (hg : ∀ τ : ℍ, g τ = conj (f (UpperHalfPlane.J • τ))) (τ : ℍ) :
-    ModularCurve.periodAlongOf Γ UpperHalfPlane.I τ g =
-      -conj (ModularCurve.periodAlongOf Γ UpperHalfPlane.I (UpperHalfPlane.J • τ) f) := by
-  rw [periodAlongOf_eq Γ f g hg, J_smul_I]
-
 end ModularCurve.PeriodConj
 
 end

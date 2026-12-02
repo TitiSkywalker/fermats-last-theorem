@@ -31,9 +31,6 @@ noncomputable def post {X X' : Rep.{u} k G} (f : X ⟶ X') :
         rw [map_smul]) }
     (fun h y => rfl))
 
-lemma post_apply {X X' : Rep.{u} k G} (f : X ⟶ X') (y : Rep.coind U.subtype (Rep.res U.subtype X)) (g : G) :
-    ((post U f).hom y : G → X') g = f.hom ((y : G → X) g) := rfl
-
 variable [U.FiniteIndex]
 
 lemma trace_post {X X' : Rep.{u} k G} (f : X ⟶ X')
@@ -49,42 +46,6 @@ lemma trace_post {X X' : Rep.{u} k G} (f : X ⟶ X')
   rw [hτ', hτ, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype, map_sum]
   refine Finset.sum_congr rfl fun c _ => ?_
   rw [hYf, Rep.hom_comm_apply]
-
-omit [U.FiniteIndex] in
-
-lemma trace_surjective (X : Rep.{u} k G) (τ : Rep.coind U.subtype (Rep.res U.subtype X) ⟶ X)
-    (hτ : ∀ y : Rep.coind U.subtype (Rep.res U.subtype X), τ.hom y = ∑ᶠ c : G ⧸ U, X.ρ c.out ((y : G → X) (c.out)⁻¹)) :
-    Function.Surjective τ.hom := by
-  classical
-  intro x
-  let y : Rep.coind U.subtype (Rep.res U.subtype X) :=
-    ⟨fun g => if g ∈ U then X.ρ g x else 0, fun u g => by
-      show (if U.subtype u * g ∈ U then X.ρ (U.subtype u * g) x else 0)
-        = X.ρ (U.subtype u) (if g ∈ U then X.ρ g x else 0)
-      by_cases hg : g ∈ U
-      · have hug : U.subtype u * g ∈ U := U.mul_mem u.2 hg
-        rw [if_pos hg, if_pos hug, map_mul, Module.End.mul_apply]
-      · have hug : U.subtype u * g ∉ U := fun h => hg (by simpa using U.mul_mem (U.inv_mem u.2) h)
-        rw [if_neg hg, if_neg hug, map_zero]⟩
-  refine ⟨y, ?_⟩
-  rw [hτ]
-  have h1 : ∀ c : G ⧸ U, c ≠ (QuotientGroup.mk 1 : G ⧸ U) → X.ρ c.out ((y : G → X) (c.out)⁻¹) = 0 := by
-    intro c hc
-    have hout : c.out ∉ U := fun h => hc (by
-      rw [← QuotientGroup.out_eq' c, QuotientGroup.eq]
-      simpa using U.inv_mem h)
-    have hout' : (c.out)⁻¹ ∉ U := fun h => hout (by simpa using U.inv_mem h)
-    show X.ρ c.out (if (c.out)⁻¹ ∈ U then X.ρ (c.out)⁻¹ x else 0) = 0
-    rw [if_neg hout', map_zero]
-  rw [finsum_eq_single _ (QuotientGroup.mk 1 : G ⧸ U) h1]
-  have hone : ((QuotientGroup.mk 1 : G ⧸ U).out) ∈ U := by
-    have h := QuotientGroup.out_eq' (QuotientGroup.mk (1 : G) : G ⧸ U)
-    rw [QuotientGroup.eq, mul_one] at h
-    simpa using U.inv_mem h
-  have hone' : ((QuotientGroup.mk 1 : G ⧸ U).out)⁻¹ ∈ U := U.inv_mem hone
-  show X.ρ (QuotientGroup.mk 1 : G ⧸ U).out
-      (if ((QuotientGroup.mk 1 : G ⧸ U).out)⁻¹ ∈ U then X.ρ ((QuotientGroup.mk 1 : G ⧸ U).out)⁻¹ x else 0) = x
-  rw [if_pos hone', ← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
 
 end P2mS26R5b
 

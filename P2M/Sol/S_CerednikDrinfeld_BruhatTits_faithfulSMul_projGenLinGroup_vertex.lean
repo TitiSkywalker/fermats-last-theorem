@@ -29,9 +29,6 @@ theorem colen_eq_zero_iff (N L : Submodule R M) : colen N L = 0 ↔ L ≤ N := b
 
 theorem colen_self (L : Submodule R M) : colen L L = 0 := (colen_eq_zero_iff L L).mpr le_rfl
 
-theorem colen_pos_iff (N L : Submodule R M) : 0 < colen N L ↔ ¬ L ≤ N := by
-  rw [pos_iff_ne_zero, Ne, colen_eq_zero_iff]
-
 theorem colen_eq_add {N' N L : Submodule R M} (h1 : N' ≤ N) (h2 : N ≤ L) :
     colen N' L = colen N L + colen N' N := by
   classical
@@ -99,14 +96,6 @@ theorem colen_mono_left {N₁ N₂ L : Submodule R M} (h : N₁ ≤ N₂) (h2 : 
     colen N₂ L ≤ colen N₁ L := by
   rw [colen_eq_add h h2]
   exact le_self_add
-
-theorem colen_lt_of_lt {N₁ N₂ L : Submodule R M} (h : N₁ < N₂) (h2 : N₂ ≤ L) (hfin : colen N₁ L ≠ ⊤) :
-    colen N₂ L < colen N₁ L := by
-  rw [colen_eq_add h.le h2] at hfin ⊢
-  have hpos : 0 < colen N₁ N₂ := (colen_pos_iff _ _).mpr (not_le_of_gt h)
-  have hne : colen N₂ L ≠ ⊤ := fun h' => hfin (by rw [h', top_add])
-  have := (ENat.add_lt_add_iff_left hne).mpr hpos
-  rwa [add_zero] at this
 
 end Colen
 
@@ -188,11 +177,6 @@ theorem isFullLattice_pointwise_smul {r : R} (hr : r ≠ 0) {L : Submodule R (Fi
   rw [pointwise_smul_eq_latticeMap hr]
   exact hL.map _
 
-omit [IsDiscreteValuationRing R] in
-theorem homothetic_pointwise_smul {r : R} (hr : r ≠ 0) (L : Submodule R (Fin 2 → K)) :
-    Homothetic L (r • L) :=
-  ⟨unitOfNeZero (K := K) hr, (pointwise_smul_eq_latticeMap hr L).symm⟩
-
 end Lattices
 
 section Lattices2
@@ -219,31 +203,6 @@ theorem le_of_unit_mul_smul_le {u : Rˣ} {r : R} {A B : Submodule R (Fin 2 → K
   show r • y ∈ B
   rw [h2]
   exact B.smul_mem _ h1
-
-theorem pointwise_smul_le_ideal_smul (r : R) (L : Submodule R (Fin 2 → K)) :
-    r • L ≤ (Ideal.span {r} : Ideal R) • L := by
-  rintro _ ⟨y, hy, rfl⟩
-  exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self r) hy
-
-theorem ne_bot_of_isFullLattice {L : Submodule R (Fin 2 → K)} (hL : IsFullLattice L) : L ≠ ⊥ := by
-  rintro rfl
-  have h := hL.2
-  rw [Submodule.bot_coe, Submodule.span_singleton_eq_bot.mpr rfl] at h
-  exact bot_ne_top h
-
-theorem le_of_le_sup_smul {ϖ : R} (hϖ : Irreducible ϖ) {N L : Submodule R (Fin 2 → K)} (hL : L.FG)
-    (h : L ≤ N ⊔ ϖ • L) : L ≤ N := by
-  apply Submodule.le_of_le_smul_of_le_jacobson_bot hL (I := Ideal.span {ϖ})
-  · rw [← hϖ.maximalIdeal_eq]
-    exact IsLocalRing.maximalIdeal_le_jacobson _
-  · exact h.trans (sup_le_sup_left (pointwise_smul_le_ideal_smul ϖ L) _)
-
-theorem smul_ne_self {ϖ : R} (hϖ : Irreducible ϖ) {L : Submodule R (Fin 2 → K)} (hL : IsFullLattice L) :
-    ϖ • L ≠ L := by
-  intro h
-  apply ne_bot_of_isFullLattice hL
-  rw [eq_bot_iff]
-  exact le_of_le_sup_smul hϖ hL.1 (by rw [bot_sup_eq, h])
 
 theorem exists_smul_mem_of_isFullLattice {L : Submodule R (Fin 2 → K)} (hL : IsFullLattice L) (v : Fin 2 → K) :
     ∃ s : R, s ≠ 0 ∧ s • v ∈ L := by

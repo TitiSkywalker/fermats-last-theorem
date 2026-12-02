@@ -20,12 +20,6 @@ def rowSpace (L : AddSubgroup (Matrix (Fin 2) (Fin 2) F)) : Submodule F (Fin 2 �
 
 def rowMat (i : Fin 2) (v : Fin 2 → F) : Matrix (Fin 2) (Fin 2) F := fun a b => if a = i then v b else 0
 
-theorem rowMat_apply_same (i : Fin 2) (v : Fin 2 → F) : rowMat i v i = v := by
-  funext b; simp [rowMat]
-
-theorem rowMat_apply_ne {i a : Fin 2} (h : a ≠ i) (v : Fin 2 → F) : rowMat i v a = 0 := by
-  funext b; simp [rowMat, h]
-
 theorem single_mul_eq_rowMat (i j : Fin 2) (X : Matrix (Fin 2) (Fin 2) F) :
     Matrix.single i j (1 : F) * X = rowMat i (X j) := by
   ext a b

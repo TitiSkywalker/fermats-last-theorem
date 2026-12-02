@@ -157,15 +157,6 @@ theorem f4_ord_bound (N' : ℕ) [NeZero N'] (F : Type) [Field F] [CharP F 3] (m 
   push_cast at hYord
   linarith
 
-theorem f4_residue_eq_zero {K E : Type*} [Field K] [Field E] [Algebra K E] (x : AlgebraicCurve.Place K E)
-    (f : E) (hf : 1 ≤ x.ord f) (hmem : f ∈ x.toValuationSubring) :
-    IsLocalRing.residue x.toValuationSubring ⟨f, hmem⟩ = 0 := by
-  rw [IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  have hv : x.adicValuation f = 1 := (x.adicValuation_coe_eq_one_iff ⟨f, hmem⟩).2 hu
-  have h0 : x.ord f = 0 := by simp [AlgebraicCurve.Place.ord, hv]
-  omega
-
 theorem f4_ord_uniformizer (N' : ℕ) [NeZero N'] (F : Type) [Field F] (x : ModularCurve.ssPlaces3 F N') :
     x.1.ord (ModularCurve.SSCarrier3.uniformizer x) = 1 := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible x.1.toValuationSubring
@@ -173,33 +164,6 @@ theorem f4_ord_uniformizer (N' : ℕ) [NeZero N'] (F : Type) [Field F] (x : Modu
   exact Classical.epsilon_spec
     (⟨(π : ↥(ModularCurve.modularFunctionFieldC F N')), x.1.ord_coe_irreducible hπ⟩ :
       ∃ ϖ : ↥(ModularCurve.modularFunctionFieldC F N'), x.1.ord ϖ = 1)
-
-theorem f4_branch (N' : ℕ) [NeZero N'] (F : Type) [Field F] [CharP F 3] (m : ℕ)
-    (x : ModularCurve.ssPlaces3 F N') (g : ↥(ModularCurve.modularFunctionFieldC F N'))
-    (hfn : ModularCurve.IsModPFormFn F m (g : LaurentSeries F))
-    (hmem : g * ModularCurve.SSCarrier3.uniformizer x ^ (ModularCurve.SSCarrier3.aPole m x).toNat ∈
-      x.1.toValuationSubring) :
-    IsLocalRing.residue x.1.toValuationSubring ⟨_, hmem⟩ = 0 := by
-  by_cases hg : g = 0
-  · subst hg
-    have h0 : (⟨_, hmem⟩ : x.1.toValuationSubring) = 0 := Subtype.ext (by simp)
-    rw [h0, map_zero]
-  · apply f4_residue_eq_zero
-    have hπ1 := f4_ord_uniformizer N' F x
-    have hπ0 : ModularCurve.SSCarrier3.uniformizer x ≠ 0 := by
-      intro h0
-      rw [h0, x.1.ord_zero] at hπ1
-      exact zero_ne_one hπ1
-    have hA : 0 ≤ 7 * (m : ℤ) * x.1.ord (ModularCurve.jGeomGen F N') :=
-      mul_nonneg (mul_nonneg (by norm_num) (Int.natCast_nonneg m)) x.2.le
-    have hbound := f4_ord_bound N' F m g hg hfn x.1 x.2
-    have hn : (((ModularCurve.SSCarrier3.aPole m x).toNat : ℕ) : ℤ) = ModularCurve.SSCarrier3.aPole m x := by
-      apply Int.toNat_of_nonneg
-      unfold ModularCurve.SSCarrier3.aPole
-      omega
-    rw [x.1.ord_mul hg (pow_ne_zero _ hπ0), f4_ord_pow x.1 hπ0, hπ1, mul_one, hn]
-    unfold ModularCurve.SSCarrier3.aPole
-    omega
 
 theorem f4_ord_nonneg_iff {K E : Type*} [Field K] [Field E] [Algebra K E] (w : AlgebraicCurve.Place K E)
     {f : E} (hf : f ≠ 0) : 0 ≤ w.ord f ↔ w.adicValuation f ≤ 1 := by

@@ -79,12 +79,7 @@ def composite : ValuationSubring F where
       rw [(residue_eq_zero_iff _).mpr ((mem_maximalIdeal _).mpr hnu)]
       exact W.zero_mem
 
-theorem mem_composite_iff (x : F) : x ∈ composite O W ↔ ∃ hx : x ∈ O, residue ↥O ⟨x, hx⟩ ∈ W := Iff.rfl
-
 theorem mem_of_mem_composite {x : F} (h : x ∈ composite O W) : x ∈ O := h.1
-
-theorem mem_composite_of_residue_mem {x : F} (hx : x ∈ O) (h : residue ↥O ⟨x, hx⟩ ∈ W) :
-    x ∈ composite O W := ⟨hx, h⟩
 
 theorem mem_nonunits_composite {x : F} (hx : x ∈ O.nonunits) : x ∈ (composite O W).nonunits := by
   rw [ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal] at hx ⊢

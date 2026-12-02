@@ -62,9 +62,6 @@ variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
 theorem isUnitaryChar_one : IsUnitaryChar R K (1 : (AdeleRing R K)ˣ →* ℂˣ) := by
   intro x; simp
 
-theorem isIdeleClassChar_one : IsIdeleClassChar R K (1 : (AdeleRing R K)ˣ →* ℂˣ) := by
-  intro x; simp
-
 end Helpers
 
 theorem closedBall_subset_re_pos {s₀ : ℂ} (hs₀ : 0 < s₀.re) :

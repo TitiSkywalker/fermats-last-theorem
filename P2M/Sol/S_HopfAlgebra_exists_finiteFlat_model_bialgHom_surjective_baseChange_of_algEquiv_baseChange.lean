@@ -330,14 +330,6 @@ scoped instance HQ.instBialgebra : Bialgebra R C :=
     (HQ.comul_coassoc I hI) (HQ.comul_rTensor_counit I hI) (HQ.comul_lTensor_counit I hI)
 
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_finiteFlat_model_bialgHom_surjective_baseChange_of_algEquiv_baseChange.SupModelProof.QS P2MW.S_HopfAlgebra_exists_finiteFlat_model_bialgHom_surjective_baseChange_of_algEquiv_baseChange.SupModelProof.HQ"
-theorem HQ.comulAlgHom_eq : Bialgebra.comulAlgHom R C = HQ.comul I hI := rfl
-theorem HQ.counitAlgHom_eq : Bialgebra.counitAlgHom R C = HQ.counit I hI := rfl
-
-theorem HQ.comul_def (y : C) :
-    Coalgebra.comul (R := R) y = HQ.comul I hI y := rfl
-theorem HQ.counit_def (y : C) :
-    Coalgebra.counit (R := R) y = HQ.counit I hI y := rfl
-
 def HQ.antipode : C →ₐ[R] C :=
   HQ.liftₐ I hI ((π).comp (antipodeAlgHom R A)) fun x hx => by
     change π (HopfAlgebra.antipode R x) = 0
@@ -404,8 +396,6 @@ def HQ.mkB : A →ₐc[R] C :=
 @[scoped simp] theorem HQ.mkB_apply (x : A) : HQ.mkB I hI x = π x := rfl
 
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_finiteFlat_model_bialgHom_surjective_baseChange_of_algEquiv_baseChange.SupModelProof.QS P2MW.S_HopfAlgebra_exists_finiteFlat_model_bialgHom_surjective_baseChange_of_algEquiv_baseChange.SupModelProof.HQ"
-theorem HQ.mkB_toAlgHom : (HQ.mkB I hI : A →ₐ[R] C) = π := rfl
-
 scoped instance HQ.instModuleFinite [Module.Finite R A] : Module.Finite R C :=
   Module.Finite.of_surjective (π).toLinearMap (HQ.mkₐ_surjective I hI)
 
@@ -596,9 +586,6 @@ def incK₀ : H₀ →ₐ[R] K ⊗[R] H :=
 
 def mulMap : H₀ ⊗[R] H →ₐ[R] K ⊗[R] H :=
   Algebra.TensorProduct.productMap (incK₀ K lam) Algebra.TensorProduct.includeRight
-
-theorem mulMap_tmul (y : H₀) (h : H) :
-    mulMap K lam (y ⊗ₜ[R] h) = lam ((1 : K) ⊗ₜ[R] y) * ((1 : K) ⊗ₜ[R] h) := rfl
 
 theorem mulMap_tmul_one (y : H₀) : mulMap K lam (y ⊗ₜ[R] 1) = lam ((1 : K) ⊗ₜ[R] y) := by
   rw [mulMap, Algebra.TensorProduct.productMap_left_apply, incK₀_apply]

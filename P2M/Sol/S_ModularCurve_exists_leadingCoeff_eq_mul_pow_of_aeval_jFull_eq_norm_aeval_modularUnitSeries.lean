@@ -72,8 +72,6 @@ def ι : (FF p) →+* (FB p) where
 @[scoped simp] theorem coe_ι (x : FF p) :
     ((ι p x : FB p) : LaurentSeries (AlgebraicClosure ℚ)) = coeffEmb (AlgebraicClosure ℚ) x := rfl
 
-theorem ι_injective : Function.Injective (ι p) := (ι p).injective
-
 theorem ι_jF : ι p (IgusaScheme.jFull p) = jB p := by
   apply Subtype.ext; simp [IgusaScheme.coe_jFull]
 
@@ -133,9 +131,6 @@ theorem ord_nonneg_of_mem {f : F} (hf : f ∈ w.toValuationSubring) : 0 ≤ w.or
   rw [hcoe, w.ord_unit_smul_zpow u hπ (n : ℤ)]
   exact Int.natCast_nonneg n
 
-theorem not_mem_of_ord_neg {f : F} (hf : w.ord f < 0) : f ∉ w.toValuationSubring :=
-  fun h => absurd (ord_nonneg_of_mem w h) (not_le.mpr hf)
-
 theorem ne_zero_of_ord_ne_zero {f : F} (hf : w.ord f ≠ 0) : f ≠ 0 := by
   rintro rfl; exact hf (by simp)
 
@@ -176,23 +171,6 @@ theorem aeval_mem_of_mem {t : F} (ht : t ∈ w.toValuationSubring) (P : Polynomi
   | monomial n c =>
       rw [aeval_monomial, algebraMap_int_eq, eq_intCast]
       exact mul_mem (intCast_mem _ c) (pow_mem ht n)
-
-theorem ord_aeval_of_ord_pos [CharZero F] (t : F) (ht : 0 < w.ord t) (P : Polynomial ℤ) (h0 : P.coeff 0 ≠ 0) :
-    w.ord (aeval t P) = 0 := by
-  have ht0 : t ≠ 0 := ne_zero_of_ord_ne_zero w ht.ne'
-  have htmem : t ∈ w.toValuationSubring := Place.mem_toValuationSubring_of_ord_nonneg_alt w ht0 ht.le
-  have hdecomp := P.X_mul_divX_add
-  have hc : w.ord ((P.coeff 0 : ℤ) : F) = 0 := ord_intCast w _
-  have hc0 : ((P.coeff 0 : ℤ) : F) ≠ 0 := by exact_mod_cast h0
-  by_cases hq : t * aeval t P.divX = 0
-  · rw [← hdecomp, map_add, map_mul, aeval_X, aeval_C, algebraMap_int_eq, eq_intCast, hq, zero_add, hc]
-  · have hqmem : aeval t P.divX ∈ w.toValuationSubring := aeval_mem_of_mem w htmem _
-    have hlt : w.ord ((P.coeff 0 : ℤ) : F) < w.ord (t * aeval t P.divX) := by
-      rw [hc, w.ord_mul ht0 (right_ne_zero_of_mul hq)]
-      have := ord_nonneg_of_mem w hqmem
-      omega
-    rw [← hdecomp, map_add, map_mul, aeval_X, aeval_C, algebraMap_int_eq, eq_intCast, add_comm,
-      w.ord_add_eq_of_lt hc0 hq hlt, hc]
 
 end PolyOrd
 p2m_reactivate "P2MW.S_ModularCurve_exists_leadingCoeff_eq_mul_pow_of_aeval_jFull_eq_norm_aeval_modularUnitSeries.CU2i"
@@ -527,14 +505,6 @@ theorem evalAt_pow' (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.to
   induction n with
   | zero => simp [Place.evalAt_one]
   | succ n ih => rw [pow_succ, Place.evalAt_mul_of_mem v hv (pow_mem hf n) hf, ih, pow_succ]
-
-theorem evalAt_zpow' (v : Place K F) (hv : v.IsRational) {f : F} (hf0 : f ≠ 0) (h0 : v.ord f = 0) (n : ℤ) :
-    v.evalAt (f ^ n) = v.evalAt f ^ n := by
-  have hf := Place.mem_toValuationSubring_of_ord_nonneg_alt v hf0 h0.ge
-  rcases n with n | n
-  · simp [evalAt_pow' v hv hf]
-  · rw [zpow_negSucc, zpow_negSucc, ← evalAt_pow' v hv hf,
-      evalAt_inv' v hv (pow_ne_zero _ hf0) (by rw [ord_pow', h0, mul_zero])]
 
 theorem evalAt_div_of_ord_eq_zero (v : Place K F) (hv : v.IsRational) {f g : F}
     (hf : f ∈ v.toValuationSubring) (hg0 : g ≠ 0) (hg : v.ord g = 0) :

@@ -35,20 +35,6 @@ theorem intCoord_smul (r : ℤ_[p]) (v : ↥(stdFullLattice (𝒪 := ℤ_[p]) �
 
 variable {κ : Type} [Field κ] [Algebra ℤ_[p] κ]
 
-noncomputable def coordRed (i : Fin 2) : κ ⊗[ℤ_[p]] ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1 →ₗ[κ] κ :=
-  TensorProduct.AlgebraTensorModule.lift
-    { toFun := fun b =>
-        { toFun := fun v => b * algebraMap ℤ_[p] κ (intCoord p v i)
-          map_add' := fun v w => by rw [intCoord_add, map_add, mul_add]
-          map_smul' := fun r v => by
-            rw [intCoord_smul, map_mul, RingHom.id_apply, Algebra.smul_def, mul_left_comm] }
-      map_add' := fun a b => by ext v; simp [add_mul]
-      map_smul' := fun a b => by ext v; simp [mul_assoc] }
-
-theorem coordRed_tmul (i : Fin 2) (b : κ) (v : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) :
-    coordRed p (κ := κ) i (b ⊗ₜ[ℤ_[p]] v) = b * algebraMap ℤ_[p] κ (intCoord p v i) :=
-  TensorProduct.AlgebraTensorModule.lift_tmul _ b v
-
 theorem intCoord_stdBasisVec (i j : Fin 2) :
     intCoord p (stdBasisVec ℚ_[p] j) i = if i = j then 1 else 0 := by
   apply IsFractionRing.injective ℤ_[p] ℚ_[p]
@@ -67,35 +53,6 @@ variable (p : ℕ) [Fact p.Prime]
 noncomputable abbrev pu : ℚ_[p]ˣ := unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero
 
 theorem coe_pu : ((pu p : ℚ_[p]ˣ) : ℚ_[p]) = algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p]) := unitOfNeZero_coe _
-
-noncomputable abbrev Lone : FullLattice ℤ_[p] ℚ_[p] := FullLattice.act (scalarGL (pu p)⁻¹) (stdFullLattice ℚ_[p])
-
-theorem mem_Lone_iff (v : Fin 2 → ℚ_[p]) :
-    v ∈ (Lone p).1 ↔ algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p]) • v ∈ stdLattice ℤ_[p] ℚ_[p] := by
-  show v ∈ latticeMap (scalarGL (pu p)⁻¹) (stdLattice ℤ_[p] ℚ_[p]) ↔ _
-  rw [mem_latticeMap_scalarGL]
-  constructor
-  · rintro ⟨w, hw, rfl⟩
-    rwa [smul_smul, ← coe_pu, Units.val_inv_eq_inv_val, mul_inv_cancel₀ (pu p).ne_zero, one_smul]
-  · intro hv
-    exact ⟨_, hv, by rw [smul_smul, ← coe_pu, Units.val_inv_eq_inv_val, inv_mul_cancel₀ (pu p).ne_zero, one_smul]⟩
-
-theorem std_le_Lone : (stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1 ≤ (Lone p).1 := by
-  intro v hv
-  rw [mem_Lone_iff]
-  exact (stdLattice ℤ_[p] ℚ_[p]).smul_mem _ hv
-
-theorem smul_mem_std_of_mem_Lone (v : Fin 2 → ℚ_[p]) (hv : v ∈ (Lone p).1) :
-    algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p]) • v ∈ (stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1 :=
-  (mem_Lone_iff p v).mp hv
-
-theorem exists_eq_smul_of_dvd (w : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) (h : ∀ i, (p : ℤ_[p]) ∣ intCoord p w i) :
-    ∃ w' : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1,
-      (w : Fin 2 → ℚ_[p]) = algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p]) • (w' : Fin 2 → ℚ_[p]) := by
-  choose b hb using h
-  refine ⟨⟨fun i => algebraMap ℤ_[p] ℚ_[p] (b i), fun i => ⟨b i, rfl⟩⟩, ?_⟩
-  funext i
-  rw [Pi.smul_apply, smul_eq_mul, ← map_mul, ← hb, algebraMap_intCoord]
 
 end B25N3
 

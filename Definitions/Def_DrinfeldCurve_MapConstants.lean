@@ -34,12 +34,6 @@ theorem mapConstants_mk (f : MvPolynomial (Fin 2) k) :
     mapConstants q k k' (mk q k f) = mk q k' (MvPolynomial.map (algebraMap k k') f) :=
   rfl
 
-theorem mapConstants_x : mapConstants q k k' (x q k) = x q k' := by
-  rw [x, mapConstants_mk, MvPolynomial.map_X, x]
-
-theorem mapConstants_y : mapConstants q k k' (y q k) = y q k' := by
-  rw [y, mapConstants_mk, MvPolynomial.map_X, y]
-
 theorem mapConstants_algebraMap (c : k) :
     mapConstants q k k' (algebraMap k (CoordRing q k) c) = algebraMap k' (CoordRing q k') (algebraMap k k' c) := by
   rw [← (mk q k).commutes c, mapConstants_mk, MvPolynomial.algebraMap_eq, MvPolynomial.map_C]
@@ -253,13 +247,6 @@ theorem functionFieldMapConstants_hAction [IsDomain (CoordRing q k')] (p : hSubg
     ext a
     simp [hFunctionFieldAction_algebraMap, functionFieldMapConstants_algebraMap, CoordRing.mapConstants_hAction]
   exact RingHom.congr_fun hcomp f
-
-theorem intertwinesAlong_functionFieldMapConstants [IsDomain (CoordRing q k)] [IsDomain (CoordRing q k')]
-    (p : hSubgroup q) :
-    AlgebraicCurve.SemilinearAut.IntertwinesAlong (functionFieldMapConstants q k k')
-      (AlgebraicCurve.SemilinearAut.ofAlgAut (hFunctionFieldAction q k p))
-      (AlgebraicCurve.SemilinearAut.ofAlgAut ((hFunctionFieldAction q k' p).restrictScalars k)) :=
-  fun f => (functionFieldMapConstants_hAction q k k' p f).symm
 
 end Equivariance
 

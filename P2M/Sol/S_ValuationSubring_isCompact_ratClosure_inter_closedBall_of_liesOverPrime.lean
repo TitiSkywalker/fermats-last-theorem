@@ -122,10 +122,6 @@ section N
 
 variable (A : ValuationSubring (AlgebraicClosure ℚ)) {r : ℕ}
 
-theorem vA_ratCast_mul (x y : ℚ) :
-    A.valuation ((x * y : ℚ) : AlgebraicClosure ℚ) = A.valuation (x : AlgebraicClosure ℚ) * A.valuation (y : AlgebraicClosure ℚ) := by
-  rw [Rat.cast_mul, map_mul]
-
 theorem net (hr : r.Prime) (hA : A.LiesOverPrime r) (m n : ℕ) (q : ℚ)
     (hq : A.valuation (q : AlgebraicClosure ℚ) ≤ ((A.valuation (r : AlgebraicClosure ℚ))⁻¹) ^ m) :
     ∃ a : ℕ, a < r ^ (n + m) ∧

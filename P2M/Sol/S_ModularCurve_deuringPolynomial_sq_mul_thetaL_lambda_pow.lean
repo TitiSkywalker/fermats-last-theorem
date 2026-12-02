@@ -48,58 +48,6 @@ theorem coeff_single_one_mul_derivative (f : LaurentSeries R) (n : ℤ) :
 theorem coeff_thetaR (f : LaurentSeries R) (n : ℤ) : (thetaR f).coeff n = (n : R) * f.coeff n :=
   coeff_single_one_mul_derivative f n
 
-theorem thetaR_add (f g : LaurentSeries R) : thetaR (f + g) = thetaR f + thetaR g := by
-  ext n; simp [coeff_thetaR, mul_add]
-
-theorem thetaR_sub (f g : LaurentSeries R) : thetaR (f - g) = thetaR f - thetaR g := by
-  ext n; simp [coeff_thetaR, mul_sub]
-
-theorem thetaR_natCast_mul (m : ℕ) (f : LaurentSeries R) :
-    thetaR ((m : LaurentSeries R) * f) = (m : LaurentSeries R) * thetaR f := by
-  ext n
-  rw [← map_natCast (HahnSeries.C (Γ := ℤ) (R := R)) m, HahnSeries.C_mul_eq_smul,
-    HahnSeries.C_mul_eq_smul, coeff_thetaR, HahnSeries.coeff_smul, HahnSeries.coeff_smul,
-    coeff_thetaR, smul_eq_mul, smul_eq_mul]
-  ring
-
-theorem support_thetaR_subset (f : LaurentSeries R) : (thetaR f).support ⊆ f.support := by
-  intro n hn
-  rw [HahnSeries.mem_support, coeff_thetaR] at hn
-  rw [HahnSeries.mem_support]
-  exact right_ne_zero_of_mul hn
-
-theorem thetaR_mul (f g : LaurentSeries R) : thetaR (f * g) = thetaR f * g + f * thetaR g := by
-  ext n
-  rw [HahnSeries.coeff_add, coeff_thetaR, HahnSeries.coeff_mul,
-    HahnSeries.coeff_mul_left' f.isPWO_support (support_thetaR_subset f),
-    HahnSeries.coeff_mul_right' g.isPWO_support (support_thetaR_subset g),
-    Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun ij hij => ?_
-  rw [Finset.mem_antidiagonal] at hij
-  obtain ⟨-, -, hsum⟩ := hij
-  rw [coeff_thetaR, coeff_thetaR, ← hsum, Int.cast_add]
-  ring
-
-theorem thetaR_pow (f : LaurentSeries R) (m : ℕ) :
-    thetaR (f ^ (m + 1)) = ((m + 1 : ℕ) : LaurentSeries R) * (f ^ m * thetaR f) := by
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [pow_succ, thetaR_mul, ih]
-    push_cast
-    ring
-
-theorem thetaR_qExpand (N : ℕ) [NeZero N] (f : LaurentSeries R) :
-    thetaR (qExpand R N f) = (N : LaurentSeries R) * qExpand R N (thetaR f) := by
-  ext n
-  rw [← map_natCast (HahnSeries.C (Γ := ℤ) (R := R)) N, HahnSeries.C_mul_eq_smul,
-    HahnSeries.coeff_smul, smul_eq_mul, coeff_thetaR]
-  by_cases hn : (N : ℤ) ∣ n
-  · obtain ⟨m, rfl⟩ := hn
-    rw [qExpand_coeff_mul, qExpand_coeff_mul, coeff_thetaR, Int.cast_mul, Int.cast_natCast]
-    ring
-  · rw [qExpand_coeff_of_not_dvd N _ hn, qExpand_coeff_of_not_dvd N _ hn, mul_zero, mul_zero]
-
 theorem laurentMap_thetaR {k : Type*} [Field k] (φ : R →+* k) (f : LaurentSeries R) :
     laurentMap φ (thetaR f) = thetaL k (laurentMap φ f) := by
   ext n
@@ -132,28 +80,6 @@ theorem leadingCoeff_pow' {f : LaurentSeries k} (hf : f ≠ 0) (n : ℕ) :
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, leadingCoeff_mul' (pow_ne_zero n hf) hf, ih, pow_succ]
-
-theorem order_prod' {ι : Type*} (s : Finset ι) (f : ι → LaurentSeries k) (hf : ∀ i ∈ s, f i ≠ 0) :
-    (∏ i ∈ s, f i).order = ∑ i ∈ s, (f i).order := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.sum_insert ha,
-      order_mul' (hf a (Finset.mem_insert_self a s))
-        (Finset.prod_ne_zero_iff.mpr fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
-theorem leadingCoeff_prod' {ι : Type*} (s : Finset ι) (f : ι → LaurentSeries k) (hf : ∀ i ∈ s, f i ≠ 0) :
-    (∏ i ∈ s, f i).leadingCoeff = ∏ i ∈ s, (f i).leadingCoeff := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha,
-      leadingCoeff_mul' (hf a (Finset.mem_insert_self a s))
-        (Finset.prod_ne_zero_iff.mpr fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
 theorem order_eq_of_coeff {f : LaurentSeries k} {g : ℤ} (hg : f.coeff g ≠ 0)
     (hlt : ∀ n < g, f.coeff n = 0) : f.order = g := by
@@ -269,16 +195,6 @@ theorem coeff_lambdaModC_one : (lambdaModC k).coeff 1 = 1 := by
 theorem coeff_lambdaModC_of_lt {n : ℤ} (hn : n < 1) : (lambdaModC k).coeff n = 0 := by
   rw [lambdaModC, laurentMap_coeff, coeff_lambdaInt_of_lt hn, map_zero]
 
-theorem lambdaModC_ne_zero : lambdaModC k ≠ 0 :=
-  HahnSeries.ne_zero_of_coeff_ne_zero (by rw [coeff_lambdaModC_one]; exact one_ne_zero)
-
-theorem order_lambdaModC : (lambdaModC k).order = 1 :=
-  order_eq_of_coeff (by rw [coeff_lambdaModC_one]; exact one_ne_zero) fun n hn => coeff_lambdaModC_of_lt hn
-
-theorem leadingCoeff_lambdaModC : (lambdaModC k).leadingCoeff = 1 := by
-  rw [leadingCoeff_eq_of_coeff (by rw [coeff_lambdaModC_one]; exact one_ne_zero) fun n hn => coeff_lambdaModC_of_lt hn,
-    coeff_lambdaModC_one]
-
 end LambdaNorm
 
 section Norm
@@ -300,9 +216,6 @@ theorem Norm.pow {A : LaurentSeries k} {a : ℤ} (hA : Norm A a) (n : ℕ) : Nor
 
 theorem Norm.coeff_self {A : LaurentSeries k} {a : ℤ} (hA : Norm A a) : A.coeff a = 1 := by
   rw [← hA.2.1, ← HahnSeries.leadingCoeff_eq]; exact hA.2.2
-
-theorem Norm.coeff_lt {A : LaurentSeries k} {a : ℤ} (hA : Norm A a) {n : ℤ} (hn : n < a) : A.coeff n = 0 :=
-  HahnSeries.coeff_eq_zero_of_lt_order (by rw [hA.2.1]; exact hn)
 
 theorem eq_of_pow_six_eq {X Y : LaurentSeries k} {a : ℤ} (hX : Norm X a) (hY : Norm Y a) (h2 : (2 : k) ≠ 0) (h3 : (3 : k) ≠ 0)
     (h : X ^ 6 = Y ^ 6) : X = Y := by
@@ -392,30 +305,6 @@ theorem norm_aeval_deuring (q : ℕ) :
   · rw [hsum]
     refine Finset.sum_eq_zero fun i _ => ?_
     rw [coeff_pow_eq_zero_of_lt hMlt i (by have := Int.natCast_nonneg i; omega), mul_zero]
-
-theorem norm_delta_two :
-    Norm (ModularCurve.qExpand k 2 (HahnSeries.ofPowerSeries ℤ k (PowerSeries.map (Int.castRingHom k) (PowerSeries.X * dedekindEtaUnit)))) 2 := by
-  set D := HahnSeries.ofPowerSeries ℤ k (PowerSeries.map (Int.castRingHom k) (PowerSeries.X * dedekindEtaUnit)) with hD
-  have hnat : ∀ n : ℕ, D.coeff (n : ℤ) = PowerSeries.coeff n (PowerSeries.map (Int.castRingHom k) (PowerSeries.X * dedekindEtaUnit)) :=
-    fun n => HahnSeries.ofPowerSeries_apply_coeff _ n
-  have h1 : D.coeff 1 = 1 := by
-    rw [show (1 : ℤ) = ((1 : ℕ) : ℤ) from rfl, hnat, PowerSeries.coeff_map, PowerSeries.coeff_succ_X_mul,
-      PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_dedekindEtaUnit, map_one]
-  have h2 : ∀ n < (1 : ℤ), D.coeff n = 0 := by
-    intro n hn
-    rcases lt_or_eq_of_le (show n ≤ 0 by omega) with hneg | rfl
-    · exact ofPowerSeries_coeff_of_neg _ hneg
-    · rw [show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, hnat, PowerSeries.coeff_map, PowerSeries.coeff_zero_X_mul, map_zero]
-  refine Norm.of_coeff ?_ (fun n hn => ?_)
-  · have h := qExpand_coeff_mul (R := k) 2 D 1
-    rw [mul_one, Nat.cast_ofNat] at h
-    rw [h, h1]
-  · by_cases hd : (2 : ℤ) ∣ n
-    · obtain ⟨c, rfl⟩ := hd
-      have h := qExpand_coeff_mul (R := k) 2 D c
-      rw [Nat.cast_ofNat] at h
-      rw [h]; exact h2 c (by omega)
-    · exact qExpand_coeff_of_not_dvd 2 D (by exact_mod_cast hd)
 
 end Concrete
 

@@ -30,43 +30,8 @@ def antipodeAlgHom : H →ₐ[R] H :=
 
 @[scoped simp] theorem antipodeAlgHom_apply (x : H) : antipodeAlgHom R H x = antipode R x := rfl
 
-theorem antipodeAlgHom_toLinearMap : (antipodeAlgHom R H).toLinearMap = antipode R := rfl
-
 variable {R H}
 variable {A : Type*} [CommSemiring A] [Algebra R A]
-
-theorem lift_comp_antipodeAlgHom_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
-    Algebra.TensorProduct.lift φ (φ.comp (antipodeAlgHom R H)) (fun _ _ => .all _ _) z =
-      φ (LinearMap.mul' R H ((antipode R).lTensor H z)) := by
-  induction z with
-  | zero => simp
-  | tmul x y => simp [LinearMap.lTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
-
-theorem lift_antipodeAlgHom_comp_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
-    Algebra.TensorProduct.lift (φ.comp (antipodeAlgHom R H)) φ (fun _ _ => .all _ _) z =
-      φ (LinearMap.mul' R H ((antipode R).rTensor H z)) := by
-  induction z with
-  | zero => simp
-  | tmul x y => simp [LinearMap.rTensor_tmul]
-  | add x y hx hy => simp [map_add, hx, hy]
-
-theorem convMul_comp_antipodeAlgHom (φ : H →ₐ[R] A) :
-    toConv φ * toConv (φ.comp (antipodeAlgHom R H)) = 1 := by
-  refine WithConv.ext (AlgHom.ext fun x => ?_)
-  change (toConv φ * toConv (φ.comp (antipodeAlgHom R H))) x = (1 : WithConv (H →ₐ[R] A)) x
-  rw [AlgHom.convMul_apply, AlgHom.convOne_apply, ofConv_toConv, ofConv_toConv,
-    lift_comp_antipodeAlgHom_apply, mul_antipode_lTensor_comul_apply, AlgHom.commutes]
-
-theorem comp_antipodeAlgHom_convMul (φ : H →ₐ[R] A) :
-    toConv (φ.comp (antipodeAlgHom R H)) * toConv φ = 1 := by
-  refine WithConv.ext (AlgHom.ext fun x => ?_)
-  change (toConv (φ.comp (antipodeAlgHom R H)) * toConv φ) x = (1 : WithConv (H →ₐ[R] A)) x
-  rw [AlgHom.convMul_apply, AlgHom.convOne_apply, ofConv_toConv, ofConv_toConv,
-    lift_antipodeAlgHom_comp_apply, mul_antipode_rTensor_comul_apply, AlgHom.commutes]
-
-theorem isUnit_toConv_algHom (φ : H →ₐ[R] A) : IsUnit (toConv φ) :=
-  isUnit_iff_exists.2 ⟨_, convMul_comp_antipodeAlgHom φ, comp_antipodeAlgHom_convMul φ⟩
 
 end AntipodeAlgHom
 
@@ -164,11 +129,6 @@ private def _root_.HopfAlgebra.HopfIdealQuotient.antipode : H ⧸ I →ₐ[R] H 
     exact hI.antipode_mem x hx)
 
 p2m_export "HopfAlgebra.HopfIdealQuotient" "antipode"
-theorem antipode_comp_mkₐ :
-    (antipode R I).comp (Ideal.Quotient.mkₐ R I) =
-      (Ideal.Quotient.mkₐ R I).comp (antipodeAlgHom R H) :=
-  Ideal.Quotient.liftₐ_comp _ _ _
-
 @[scoped simp] theorem antipode_mk (x : H) :
     antipode R I (Ideal.Quotient.mk I x) = Ideal.Quotient.mk I (HopfAlgebra.antipode R x) := rfl
 
@@ -276,15 +236,6 @@ theorem coassoc :
 scoped instance instBialgebra : Bialgebra R (H ⧸ I) :=
   Bialgebra.ofAlgHom (comul R I) (counit R I) (coassoc R I) (rTensor_counit_comul R I)
     (lTensor_counit_comul R I)
-
-theorem comulAlgHom_eq : comulAlgHom R (H ⧸ I) = comul R I := rfl
-
-theorem counitAlgHom_eq : counitAlgHom R (H ⧸ I) = counit R I := rfl
-
-theorem coalgebra_comul_mk (x : H) :
-    Coalgebra.comul (R := R) (Ideal.Quotient.mk I x) =
-      Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)
-        (Coalgebra.comul (R := R) x) := rfl
 
 theorem coalgebra_counit_mk (x : H) :
     Coalgebra.counit (R := R) (Ideal.Quotient.mk I x) = Coalgebra.counit (R := R) x := rfl

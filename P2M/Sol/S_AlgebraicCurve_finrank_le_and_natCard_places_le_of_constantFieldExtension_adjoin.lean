@@ -271,41 +271,6 @@ theorem finiteDimensional_adjoin_of_coe_eq [FiniteDimensional K'⟮t⟯ E] (x : 
   rw [← he (e.symm l), AlgEquiv.apply_symm_apply]
   rfl
 
-theorem adjoin_adjoin_subset {K' : Type*} [Field K'] {L : Type*} [Field L] [Algebra K' L] (S : Set L) (t : L)
-    (ht : t ∈ IntermediateField.adjoin K' S) :
-    ((IntermediateField.adjoin K'⟮t⟯ S : IntermediateField K'⟮t⟯ L) : Set L) ⊆
-      ((IntermediateField.adjoin K' S : IntermediateField K' L) : Set L) := by
-  have h1 : ((IntermediateField.adjoin K'⟮t⟯ S : IntermediateField K'⟮t⟯ L) : Set L) =
-      (IntermediateField.restrictScalars K' (IntermediateField.adjoin K'⟮t⟯ S) : Set L) := rfl
-  rw [h1, IntermediateField.restrictScalars_adjoin]
-  have hle : IntermediateField.adjoin K' ((K'⟮t⟯ : Set L) ∪ S) ≤ IntermediateField.adjoin K' S := by
-    rw [IntermediateField.adjoin_le_iff]
-    apply Set.union_subset
-    · have : K'⟮t⟯ ≤ IntermediateField.adjoin K' S := IntermediateField.adjoin_simple_le_iff.mpr ht
-      exact SetLike.coe_subset_coe.mpr this
-    · exact IntermediateField.subset_adjoin _ _
-  exact SetLike.coe_subset_coe.mpr hle
-
-omit [IsAlgClosed k] [CharZero k] in
-
-theorem adjoin_range_eq_top
-    (hEle : (E : Set L) ⊆
-      ((IntermediateField.adjoin K' (Set.range fun u : F => (algebraMap F E u : L)) :
-        IntermediateField K' L) : Set L)) :
-    IntermediateField.adjoin K' (Set.range (algebraMap F E)) = ⊤ := by
-  let f : E →ₐ[K'] L := E.val.restrictScalars K'
-  set A := IntermediateField.adjoin K' (Set.range (algebraMap F E)) with hA
-  have hmapA : A.map f = IntermediateField.adjoin K' (Set.range fun u : F => (algebraMap F E u : L)) := by
-    rw [hA, IntermediateField.adjoin_map, ← Set.range_comp]
-    rfl
-  rw [eq_top_iff]
-  intro e _
-  have he : (e : L) ∈ A.map f := by
-    rw [hmapA]; exact hEle e.2
-  obtain ⟨a, ha, hae⟩ := (IntermediateField.mem_map A).mp he
-  have : a = e := Subtype.ext hae
-  rw [← this]; exact ha
-
 end Main
 
 end AlgebraicCurve.ConstantFieldAdjoin

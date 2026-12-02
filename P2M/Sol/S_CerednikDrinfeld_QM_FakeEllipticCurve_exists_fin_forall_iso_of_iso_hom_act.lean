@@ -35,21 +35,6 @@ namespace LevelFinite29
 
 variable {k : Type u} [Field k] [IsAlgClosed k] {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N N₁ : ℕ}
 
-theorem mapPt_comp {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)} {f' : A' ⟶ Spec (CommRingCat.of k)}
-    {f'' : A'' ⟶ Spec (CommRingCat.of k)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
-    (h : (φ ≫ ψ) ≫ f'' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (P : SchemeHomOver t f) :
-    mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
-theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)} {f' : A' ⟶ Spec (CommRingCat.of k)}
-    {φ φ' : A ⟶ A'} (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f) (h : φ = φ')
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (P : SchemeHomOver t f) :
-    mapPt φ hφ P = mapPt φ' hφ' P := by subst h; rfl
-
-theorem mapPt_id {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of k)} (h : 𝟙 A ≫ f = f)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (P : SchemeHomOver t f) : mapPt (𝟙 A) h P = P :=
-  Subtype.ext (Category.comp_id _)
-
 theorem inv_over {E : FakeEllipticCurve Λ N k} {E₁ : FakeEllipticCurve Λ N₁ k} (e : E.A ≅ E₁.A)
     (he : e.hom ≫ E₁.f = E.f) : e.inv ≫ E.f = E₁.f := by
   rw [← he, Iso.inv_hom_id_assoc]

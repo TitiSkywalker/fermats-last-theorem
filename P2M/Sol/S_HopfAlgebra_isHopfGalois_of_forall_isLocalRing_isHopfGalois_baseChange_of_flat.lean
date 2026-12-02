@@ -80,27 +80,6 @@ namespace LocalDescent
 
 variable {R : Type} [CommRing R]
 
-theorem surjective_of_forall_flat_local {M M' : Type} [AddCommGroup M] [AddCommGroup M'] [Module R M] [Module R M']
-    (f : M →ₗ[R] M')
-    (h : ∀ (p : Ideal R), p.IsMaximal →
-      ∃ (R₁ : Type) (_ : CommRing R₁) (_ : Algebra R R₁) (_ : Module.Flat R R₁) (_ : IsLocalRing R₁),
-        (IsLocalRing.maximalIdeal R₁).LiesOver p ∧ Function.Surjective (LinearMap.lTensor R₁ f)) :
-    Function.Surjective f := by
-  rw [← LinearMap.range_eq_top, ← Submodule.Quotient.subsingleton_iff]
-  refine subsingleton_of_forall_flat_local (R := R) (M' ⧸ LinearMap.range f) fun p hp => ?_
-  obtain ⟨R₁, _, _, _, _, hlies, hsurj⟩ := h p hp
-  refine ⟨R₁, inferInstance, inferInstance, inferInstance, inferInstance, hlies, ⟨fun a b => ?_⟩⟩
-
-  have hz : ∀ w : R₁ ⊗[R] (M' ⧸ LinearMap.range f), w = 0 := by
-    intro w
-    obtain ⟨v, rfl⟩ := LinearMap.lTensor_surjective R₁ (Submodule.mkQ_surjective (LinearMap.range f)) w
-    obtain ⟨u, rfl⟩ := hsurj v
-    rw [← LinearMap.comp_apply, ← LinearMap.lTensor_comp]
-    have : (LinearMap.range f).mkQ ∘ₗ f = 0 := by
-      ext m; simp
-    rw [this, LinearMap.lTensor_zero, LinearMap.zero_apply]
-  rw [hz a, hz b]
-
 theorem mem_of_forall_flat_local_one_tmul_mem {H : Type} [CommRing H] [Algebra R H] (J : Ideal H) (x : H)
     (h : ∀ (p : Ideal R), p.IsMaximal →
       ∃ (R₁ : Type) (_ : CommRing R₁) (_ : Algebra R R₁) (_ : Module.Flat R R₁) (_ : IsLocalRing R₁),

@@ -24,26 +24,14 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 def E : (L ⊗[K] v.adicCompletion K) ≃+* (Π w : v.Extension (𝓞 L), w.1.adicCompletion L) :=
   (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v).toRingEquiv
 
-theorem E_apply (x : L ⊗[K] v.adicCompletion K) :
-    E K L v x = HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v x := rfl
-
 def coordHom (w : v.Extension (𝓞 L)) : (L ⊗[K] v.adicCompletion K) →+* w.1.adicCompletion L :=
   (Pi.evalRingHom (fun w' : v.Extension (𝓞 L) => w'.1.adicCompletion L) w).comp
     (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v :
       L ⊗[K] v.adicCompletion K →+* Π w' : v.Extension (𝓞 L), w'.1.adicCompletion L)
 
-theorem coordHom_apply (w : v.Extension (𝓞 L)) (x : L ⊗[K] v.adicCompletion K) :
-    coordHom K L v w x = E K L v x w := rfl
-
 def coordGL (w : v.Extension (𝓞 L)) :
     GL (Fin 2) (L ⊗[K] v.adicCompletion K) →* GL (Fin 2) (w.1.adicCompletion L) :=
   Matrix.GeneralLinearGroup.map (coordHom K L v w)
-
-theorem coordGL_def (w : v.Extension (𝓞 L)) :
-    coordGL K L v w = Matrix.GeneralLinearGroup.map
-      ((Pi.evalRingHom (fun w' : v.Extension (𝓞 L) => w'.1.adicCompletion L) w).comp
-        (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v :
-          L ⊗[K] v.adicCompletion K →+* Π w' : v.Extension (𝓞 L), w'.1.adicCompletion L)) := rfl
 
 theorem coordGL_apply (w : v.Extension (𝓞 L)) (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) (i j : Fin 2) :
     ((coordGL K L v w g : GL (Fin 2) (w.1.adicCompletion L)) : Matrix (Fin 2) (Fin 2) (w.1.adicCompletion L)) i j =
@@ -99,12 +87,6 @@ def coordEquiv :
   left_inv g := liftGL_coordGL K L v g
   right_inv h := funext fun w => coordGL_liftGL K L v h w
   map_mul' g g' := funext fun w => map_mul (coordGL K L v w) g g'
-
-theorem coordEquiv_apply (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) (w : v.Extension (𝓞 L)) :
-    coordEquiv K L v g w = coordGL K L v w g := rfl
-
-theorem coordEquiv_symm_apply (h : ∀ w : v.Extension (𝓞 L), GL (Fin 2) (w.1.adicCompletion L)) :
-    (coordEquiv K L v).symm h = liftGL K L v h := rfl
 
 theorem mem_semiLocalIntegers_iff (x : L ⊗[K] v.adicCompletion K) :
     x ∈ semiLocalIntegers K L v ↔ ∀ w : v.Extension (𝓞 L), E K L v x w ∈ w.1.adicCompletionIntegers L := by
@@ -269,9 +251,6 @@ def coordContinuousMulEquiv :
   { coordEquiv K L v with
     continuous_toFun := continuous_pi fun w => continuous_coordGL K L v w
     continuous_invFun := continuous_liftGL K L v }
-
-theorem coordContinuousMulEquiv_apply (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) (w : v.Extension (𝓞 L)) :
-    coordContinuousMulEquiv K L v g w = coordGL K L v w g := rfl
 
 end Topology
 

@@ -27,15 +27,6 @@ variable (K : V.OrderedAffineCover) {F₁ F₂ F₃ : OModulePresheaf π} (S : A
 local notation "ιC" => AffHom.cochainMap (π := π) K S.inc
 local notation "πC" => AffHom.cochainMap (π := π) K S.proj
 
-theorem mem_comap_range_iff {F : OModulePresheaf π} {i : ℕ} (x : LinearMap.ker (F.d K (i + 1))) :
-    x ∈ (LinearMap.range (F.d K i)).comap (LinearMap.ker (F.d K (i + 1))).subtype
-      ↔ ∃ c, F.d K i c = x.1 := by
-  simp only [Submodule.mem_comap, Submodule.subtype_apply, LinearMap.mem_range]
-
-theorem d_d_apply (F : OModulePresheaf π) (i : ℕ) (c : F.cochain K i) : F.d K (i + 1) (F.d K i c) = 0 := by
-  have h := LinearMap.congr_fun (F.d_comp_d K i) c
-  rwa [LinearMap.comp_apply, LinearMap.zero_apply] at h
-
 theorem cochain_ses (i : ℕ) :
     Function.Injective (ιC i) ∧ Function.Surjective (πC i) ∧ LinearMap.range (ιC i) = LinearMap.ker (πC i) := by
   refine ⟨?_, ?_, ?_⟩

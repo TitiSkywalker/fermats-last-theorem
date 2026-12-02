@@ -20,22 +20,6 @@ theorem cls_rep_mul (x δ : Γ) : cls S (rep S (cls S x) * δ) = cls S (x * δ) 
   rw [QuotientGroup.rightRel_apply] at h ⊢
   simpa [mul_assoc] using h
 
-noncomputable def mulRight (γ : Γ) :
-    Quotient (QuotientGroup.rightRel S) ≃ Quotient (QuotientGroup.rightRel S) where
-  toFun := Quotient.map' (· * γ) fun x y h => by
-    rw [QuotientGroup.rightRel_apply] at h ⊢; simpa [mul_assoc] using h
-  invFun := Quotient.map' (· * γ⁻¹) fun x y h => by
-    rw [QuotientGroup.rightRel_apply] at h ⊢; simpa [mul_assoc] using h
-  left_inv q := Quotient.inductionOn' q fun x => by simp [Quotient.map'_mk'', mul_assoc]
-  right_inv q := Quotient.inductionOn' q fun x => by simp [Quotient.map'_mk'', mul_assoc]
-
-theorem mulRight_eq_cls_rep_mul (γ : Γ) (x : Quotient (QuotientGroup.rightRel S)) :
-    mulRight S γ x = cls S (rep S x * γ) := by
-  induction x using Quotient.inductionOn' with
-  | h y =>
-    show cls S (y * γ) = cls S (rep S (cls S y) * γ)
-    exact (cls_rep_mul S y γ).symm
-
 def toRight : Γ ⧸ S ≃ Quotient (QuotientGroup.rightRel S) :=
   (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
 

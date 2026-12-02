@@ -72,8 +72,6 @@ abbrev ser (e : Λ Φ) : Series K := (e : MvFormalGroup.End Φ.F).toPowerSeries
 theorem ser_constantCoeff (e : Λ Φ) (i : Fin 2) : constantCoeff (ser e i) = 0 :=
   (e : MvFormalGroup.End Φ.F).constantCoeff_eq_zero i
 
-theorem ser_mul (e e' : Λ Φ) : ser (e * e') = fun i => subst (ser e') (ser e i) := rfl
-
 theorem ser_natCast (n : ℕ) : ser ((n : Λ Φ)) = Φ.F.nthSeries n := by
   show ((((n : Λ Φ)) : MvFormalGroup.End Φ.F)).toPowerSeries = _
   rw [SubringClass.coe_natCast]

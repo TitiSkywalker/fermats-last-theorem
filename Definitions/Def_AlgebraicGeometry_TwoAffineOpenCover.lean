@@ -56,9 +56,6 @@ def cover : TwoChartCech.Cover.{u, u} R :=
     ρ0 := restrictAlgHom c inf_le_left
     ρ1 := restrictAlgHom c inf_le_right }
 
-theorem cover_A0 : (𝒱.cover c).A0 = Γ(X, 𝒱.U0) := rfl
-theorem cover_A1 : (𝒱.cover c).A1 = Γ(X, 𝒱.U1) := rfl
-theorem cover_A01 : (𝒱.cover c).A01 = Γ(X, 𝒱.U0 ⊓ 𝒱.U1) := rfl
 theorem cover_ρ0_apply (x : (𝒱.cover c).A0) :
     (𝒱.cover c).ρ0 x = (X.presheaf.map (homOfLE (inf_le_left : 𝒱.U0 ⊓ 𝒱.U1 ≤ 𝒱.U0)).op).hom x := rfl
 theorem cover_ρ1_apply (x : (𝒱.cover c).A1) :

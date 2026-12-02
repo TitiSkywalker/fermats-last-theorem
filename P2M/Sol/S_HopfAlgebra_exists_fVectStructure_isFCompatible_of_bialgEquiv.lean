@@ -18,8 +18,6 @@ variable {F : Type w'} [Field F] {R : Type u'} [CommRing R]
 noncomputable def conj (e : H ≃ₐc[R] H') (f : H →ₐc[R] H) : H' →ₐc[R] H' :=
   (e : H →ₐc[R] H').comp (f.comp (e.symm : H' →ₐc[R] H))
 
-theorem conj_apply (e : H ≃ₐc[R] H') (f : H →ₐc[R] H) (x : H') : conj e f x = e (f (e.symm x)) := rfl
-
 theorem toAlgHom_conj (e : H ≃ₐc[R] H') (f : H →ₐc[R] H) :
     (conj e f : H' →ₐ[R] H') =
       ((e : H →ₐc[R] H') : H →ₐ[R] H').comp ((f : H →ₐ[R] H).comp ((e.symm : H' →ₐc[R] H) : H' →ₐ[R] H)) :=

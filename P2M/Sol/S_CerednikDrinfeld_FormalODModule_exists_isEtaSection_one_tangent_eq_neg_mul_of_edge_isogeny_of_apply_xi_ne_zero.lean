@@ -105,30 +105,12 @@ theorem teichmuller_smul_verschiebungInt_eq (c : R) (f : CartierModule p Y.F) :
       verschiebungInt (WittVector.teichmuller p (c ^ p) • f) := by
   rw [smul_verschiebungInt, WittVector.frobenius_teichmuller_eq]
 
-theorem pi_one_eq_verschiebungInt_of_left_eq_zero (hξ : ξ = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    endAct Y.varpiEnd (δ 1) = verschiebungInt (δ 1) := by
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  rw [pi_apply_one j ξ η Y δ hξη hδ ha, hξ, zero_pow (Fact.out : p.Prime).ne_zero,
-    WittVector.teichmuller_zero, sub_self, zero_smul, zero_add]
-
 theorem pi_zero_eq_verschiebungInt_of_right_eq_zero (hη : η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
     (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
     endAct Y.varpiEnd (δ 0) = verschiebungInt (δ 0) := by
   have hξη : ξ * η = 0 := by rw [hη, mul_zero]
   rw [pi_apply_zero j ξ η Y δ hξη hδ ha, hη, zero_pow (Fact.out : p.Prime).ne_zero,
     WittVector.teichmuller_zero, sub_self, zero_smul, zero_add]
-
-theorem pi_eq_verschiebungInt_etaInv (hξ : ξ = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    endAct Y.varpiEnd (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1) =
-      verschiebungInt (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1) := by
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  have h0 := pi_apply_zero j ξ η Y δ hξη hδ ha
-  have h1 := pi_one_eq_verschiebungInt_of_left_eq_zero j ξ η Y δ hξ hδ ha
-  rw [map_sub, endAct_smul_witt, endAct_verschiebungInt, h0, h1,
-    teichmuller_smul_verschiebungInt_eq, map_add, sub_smul, map_sub, map_sub]
-  abel
 
 theorem pi_eq_verschiebungInt_xiInv (hη : η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
     (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
@@ -139,21 +121,6 @@ theorem pi_eq_verschiebungInt_xiInv (hη : η = 0) (hδ : Y.IsHomogeneousVBasis 
   have h0 := pi_zero_eq_verschiebungInt_of_right_eq_zero j ξ η Y δ hη hδ ha
   rw [map_sub, endAct_smul_witt, endAct_verschiebungInt, h1, h0,
     teichmuller_smul_verschiebungInt_eq, map_add, sub_smul, map_sub, map_sub]
-  abel
-
-theorem pi_etaInv_eq_natCast_smul_sub (hξ : ξ = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    endAct Y.varpiEnd (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1) =
-      (p : WittVector p R) • δ 0 -
-        verschiebungInt (WittVector.teichmuller p (η ^ p ^ 2) • δ 1) := by
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  have h0 := pi_apply_zero j ξ η Y δ hξη hδ ha
-  have h1 := pi_one_eq_verschiebungInt_of_left_eq_zero j ξ η Y δ hξ hδ ha
-  have hpp : η ^ p ^ 2 = (η ^ p) ^ p := by rw [← pow_mul, sq]
-  rw [pi_eq_verschiebungInt_etaInv j ξ η Y δ hξ hδ ha, Nat.cast_smul_eq_nsmul,
-    ← CerednikDrinfeld.FormalODModule.endAct_varpiEnd_endAct_varpiEnd Y (δ 0), h0, map_add,
-    endAct_smul_witt, endAct_verschiebungInt, h1, h0, hpp]
-  simp only [map_sub, map_add, sub_smul, teichmuller_smul_verschiebungInt_eq]
   abel
 
 theorem pi_xiInv_eq_natCast_smul_sub (hη : η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
@@ -177,12 +144,6 @@ section Lie
 
 variable {R : Type} [CommRing R] (Y : FormalODModule p R)
 
-theorem tangent_endAct_varpiEnd (f : CartierModule p Y.F) :
-    tangent (endAct Y.varpiEnd f) = Y.lieVarpi (tangent f) := by
-  show tangent (CartierModule.map Y.varpiEnd f) = Matrix.mulVecLin (linearPart Y.varpi) (tangent f)
-  rw [tangent_map]
-  rfl
-
 theorem tangent_teichmuller_sub_smul (a b : R) (f : CartierModule p Y.F) :
     tangent ((WittVector.teichmuller p a - WittVector.teichmuller p b) • f) = (a - b) • tangent f := by
   rw [tangent_smul_witt]
@@ -193,119 +154,6 @@ theorem tangent_teichmuller_sub_smul (a b : R) (f : CartierModule p Y.F) :
 
 variable [CharP R p] (j : Zp2 p →+* R) (ξ η : R) (δ : Fin 2 → CartierModule p Y.F)
 
-theorem lieVarpi_tangent_zero (hξη : ξ * η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    Y.lieVarpi (tangent (δ 0)) = (η ^ p - η) • tangent (δ 1) := by
-  rw [← tangent_endAct_varpiEnd, K82Edge.pi_apply_zero j ξ η Y δ hξη hδ ha, map_add,
-    tangent_verschiebungInt, add_zero, tangent_teichmuller_sub_smul]
-
-theorem lieVarpi_tangent_one (hξη : ξ * η = 0) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    Y.lieVarpi (tangent (δ 1)) = (ξ ^ p - ξ) • tangent (δ 0) := by
-  rw [← tangent_endAct_varpiEnd, K82Edge.pi_apply_one j ξ η Y δ hξη hδ ha, map_add,
-    tangent_verschiebungInt, add_zero, tangent_teichmuller_sub_smul]
-
-omit [CharP R p] in
-
-theorem exists_eq_smul_tangent_add (hδ : Y.IsHomogeneousVBasis j δ) (v : Y.Lie) :
-    ∃ c : Fin 2 → R, v = c 0 • tangent (δ 0) + c 1 • tangent (δ 1) := by
-  classical
-  obtain ⟨c, key⟩ : ∃ c : Fin 2 → R,
-      Matrix.vecMul c (Matrix.of fun i k => tangent (δ i) k) = v := by
-    refine ⟨Matrix.vecMul v (Matrix.of fun i k => tangent (δ i) k)⁻¹, ?_⟩
-    rw [Matrix.vecMul_vecMul, Matrix.nonsing_inv_mul _ hδ.2, Matrix.vecMul_one]
-  refine ⟨c, ?_⟩
-  rw [← key]
-  funext k
-  simp only [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Pi.add_apply, Pi.smul_apply,
-    smul_eq_mul, Matrix.of_apply]
-
-omit [CharP R p] in
-
-theorem exists_eq_smul_tangent_one_of_mem_lieOne (hR : IsNilpotent (p : R))
-    (hLie : IsCompl (Y.lieZero j) (Y.lieOne j)) (hδ : Y.IsHomogeneousVBasis j δ)
-    (v : Y.Lie) (hv : v ∈ Y.lieOne j) : ∃ c : R, v = c • tangent (δ 1) := by
-  obtain ⟨c, hc⟩ := exists_eq_smul_tangent_add Y j δ hδ v
-  have ht := CerednikDrinfeld.FormalODModule.tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent p j hR Y
-  have h0 : tangent (δ 0) ∈ Y.lieZero j := ht.1 _ (hδ.1 0)
-  have h1 : tangent (δ 1) ∈ Y.lieOne j := ht.2 _ (hδ.1 1)
-  have hmem0 : c 0 • tangent (δ 0) ∈ Y.lieZero j := Submodule.smul_mem _ _ h0
-  have hmem1 : c 0 • tangent (δ 0) ∈ Y.lieOne j := by
-    have : c 0 • tangent (δ 0) = v - c 1 • tangent (δ 1) := by rw [hc]; abel
-    rw [this]
-    exact Submodule.sub_mem _ hv (Submodule.smul_mem _ _ h1)
-  have hzero : c 0 • tangent (δ 0) = 0 := by
-    have hmem : c 0 • tangent (δ 0) ∈ Y.lieZero j ⊓ Y.lieOne j := Submodule.mem_inf.2 ⟨hmem0, hmem1⟩
-    rw [hLie.inf_eq_bot] at hmem
-    exact (Submodule.mem_bot R).1 hmem
-  exact ⟨c 1, by rw [hc, hzero, zero_add]⟩
-
-omit [CharP R p] in
-
-theorem exists_eq_smul_tangent_zero_of_mem_lieZero (hR : IsNilpotent (p : R))
-    (hLie : IsCompl (Y.lieZero j) (Y.lieOne j)) (hδ : Y.IsHomogeneousVBasis j δ)
-    (v : Y.Lie) (hv : v ∈ Y.lieZero j) : ∃ c : R, v = c • tangent (δ 0) := by
-  obtain ⟨c, hc⟩ := exists_eq_smul_tangent_add Y j δ hδ v
-  have ht := CerednikDrinfeld.FormalODModule.tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent p j hR Y
-  have h0 : tangent (δ 0) ∈ Y.lieZero j := ht.1 _ (hδ.1 0)
-  have h1 : tangent (δ 1) ∈ Y.lieOne j := ht.2 _ (hδ.1 1)
-  have hmem1 : c 1 • tangent (δ 1) ∈ Y.lieOne j := Submodule.smul_mem _ _ h1
-  have hmem0 : c 1 • tangent (δ 1) ∈ Y.lieZero j := by
-    have : c 1 • tangent (δ 1) = v - c 0 • tangent (δ 0) := by rw [hc]; abel
-    rw [this]
-    exact Submodule.sub_mem _ hv (Submodule.smul_mem _ _ h0)
-  have hzero : c 1 • tangent (δ 1) = 0 := by
-    have hmem : c 1 • tangent (δ 1) ∈ Y.lieZero j ⊓ Y.lieOne j := Submodule.mem_inf.2 ⟨hmem0, hmem1⟩
-    rw [hLie.inf_eq_bot] at hmem
-    exact (Submodule.mem_bot R).1 hmem
-  exact ⟨c 0, by rw [hc, hzero, add_zero]⟩
-
-theorem lieOne_le_ker_lieVarpi_of_left_eq_zero (hξ : ξ = 0) (hR : IsNilpotent (p : R))
-    (hLie : IsCompl (Y.lieZero j) (Y.lieOne j)) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    Y.lieOne j ≤ LinearMap.ker Y.lieVarpi := by
-  intro v hv
-  obtain ⟨c, rfl⟩ := exists_eq_smul_tangent_one_of_mem_lieOne Y j δ hR hLie hδ v hv
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  rw [LinearMap.mem_ker, map_smul, lieVarpi_tangent_one Y j ξ η δ hξη hδ ha, hξ,
-    zero_pow (Fact.out : p.Prime).ne_zero, sub_self, zero_smul, smul_zero]
-
-theorem exists_mem_lieZero_lieVarpi_eq_of_left_eq_zero (hξ : ξ = 0) (hu : IsUnit (η ^ p - η))
-    (hR : IsNilpotent (p : R)) (hLie : IsCompl (Y.lieZero j) (Y.lieOne j))
-    (hδ : Y.IsHomogeneousVBasis j δ) (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η))
-    (v : Y.Lie) (hv : v ∈ Y.lieOne j) : ∃ u ∈ Y.lieZero j, Y.lieVarpi u = v := by
-  obtain ⟨c, rfl⟩ := exists_eq_smul_tangent_one_of_mem_lieOne Y j δ hR hLie hδ v hv
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  obtain ⟨w, hw⟩ := hu
-  have h0 : tangent (δ 0) ∈ Y.lieZero j :=
-    (CerednikDrinfeld.FormalODModule.tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent p j hR Y).1 _ (hδ.1 0)
-  refine ⟨(c * (w⁻¹ : Rˣ)) • tangent (δ 0), Submodule.smul_mem _ _ h0, ?_⟩
-  rw [map_smul, lieVarpi_tangent_zero Y j ξ η δ hξη hδ ha, ← hw, smul_smul, mul_assoc,
-    Units.inv_mul, mul_one]
-
-theorem lieZero_le_ker_lieVarpi_of_right_eq_zero (hη : η = 0) (hR : IsNilpotent (p : R))
-    (hLie : IsCompl (Y.lieZero j) (Y.lieOne j)) (hδ : Y.IsHomogeneousVBasis j δ)
-    (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    Y.lieZero j ≤ LinearMap.ker Y.lieVarpi := by
-  intro v hv
-  obtain ⟨c, rfl⟩ := exists_eq_smul_tangent_zero_of_mem_lieZero Y j δ hR hLie hδ v hv
-  have hξη : ξ * η = 0 := by rw [hη, mul_zero]
-  rw [LinearMap.mem_ker, map_smul, lieVarpi_tangent_zero Y j ξ η δ hξη hδ ha, hη,
-    zero_pow (Fact.out : p.Prime).ne_zero, sub_self, zero_smul, smul_zero]
-
-theorem exists_mem_lieOne_lieVarpi_eq_of_right_eq_zero (hη : η = 0) (hu : IsUnit (ξ ^ p - ξ))
-    (hR : IsNilpotent (p : R)) (hLie : IsCompl (Y.lieZero j) (Y.lieOne j))
-    (hδ : Y.IsHomogeneousVBasis j δ) (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η))
-    (v : Y.Lie) (hv : v ∈ Y.lieZero j) : ∃ u ∈ Y.lieOne j, Y.lieVarpi u = v := by
-  obtain ⟨c, rfl⟩ := exists_eq_smul_tangent_zero_of_mem_lieZero Y j δ hR hLie hδ v hv
-  have hξη : ξ * η = 0 := by rw [hη, mul_zero]
-  obtain ⟨w, hw⟩ := hu
-  have h1 : tangent (δ 1) ∈ Y.lieOne j :=
-    (CerednikDrinfeld.FormalODModule.tangent_mem_lieZero_and_lieOne_of_mem_gradedPiece_of_isNilpotent p j hR Y).2 _ (hδ.1 1)
-  refine ⟨(c * (w⁻¹ : Rˣ)) • tangent (δ 1), Submodule.smul_mem _ _ h1, ?_⟩
-  rw [map_smul, lieVarpi_tangent_one Y j ξ η δ hξη hδ ha, ← hw, smul_smul, mul_assoc,
-    Units.inv_mul, mul_one]
-
 end Lie
 
 end K82Edge
@@ -314,130 +162,11 @@ end
 
 namespace K82EtaN
 
-theorem oddVertex_lattice (p : ℕ) [Fact p.Prime] (g : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p])
-    (hg : (g : Matrix (Fin 2) (Fin 2) ℚ_[p]) = Matrix.diagonal ![algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p]), 1])
-    (N₁ : Submodule ℤ_[p] (Fin 2 → ℚ_[p]))
-    (hmem0 : (Pi.single 0 1 : Fin 2 → ℚ_[p]) ∈ N₁)
-    (hmem1 : ((p : ℚ_[p])⁻¹ • (Pi.single 1 1 : Fin 2 → ℚ_[p])) ∈ N₁)
-    (hdet1 : HasDetIndex (K := ℚ_[p]) (p : ℤ_[p]) N₁ (-1)) :
-    N₁ = (FullLattice.act (scalarGL (unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero)⁻¹)
-          (FullLattice.act g (stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]))).1 := by
-  classical
-  have hp0 : p ≠ 0 := (Fact.out : p.Prime).ne_zero
-  have hpQ : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.2 hp0
-  have hu : ((unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero : ℚ_[p]ˣ) : ℚ_[p]) = (p : ℚ_[p]) := by
-    rw [unitOfNeZero_coe, map_natCast]
-  have hL₁ : (FullLattice.act (scalarGL (unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero)⁻¹)
-          (FullLattice.act g (stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]))).1 =
-        latticeMap (scalarGL (unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero)⁻¹ * g) (stdLattice ℤ_[p] ℚ_[p]) := by
-    show latticeMap _ (latticeMap g (stdLattice ℤ_[p] ℚ_[p])) = _
-    rw [latticeMap_mul]
-  have hginv : ((scalarGL (unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero)⁻¹ * g : Matrix.GeneralLinearGroup (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) =
-      Matrix.diagonal ![1, (p : ℚ_[p])⁻¹] := by
-    rw [Units.val_mul, scalarGL_coe, Units.val_inv_eq_inv_val, hu, hg, map_natCast, Matrix.smul_mul, Matrix.one_mul]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal_apply, hpQ]
-  have hL₁_le : latticeMap (scalarGL (unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero)⁻¹ * g) (stdLattice ℤ_[p] ℚ_[p]) ≤ N₁ := by
-    rintro v ⟨w, hw, rfl⟩
-    choose a ha using hw
-    have hv : mulVecLinR (R := ℤ_[p]) (scalarGL (unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero)⁻¹ * g) w =
-        a 0 • (Pi.single 0 1 : Fin 2 → ℚ_[p]) + a 1 • ((p : ℚ_[p])⁻¹ • (Pi.single 1 1 : Fin 2 → ℚ_[p])) := by
-      rw [mulVecLinR_apply, hginv, diagonal_mulVec]
-      funext i
-      fin_cases i
-      · simp [← ha 0, Algebra.smul_def]
-      · simp [← ha 1, Algebra.smul_def, mul_comm]
-    rw [hv]
-    exact add_mem (Submodule.smul_mem _ _ hmem0) (Submodule.smul_mem _ _ hmem1)
-  have hL₁_det : HasDetIndex (K := ℚ_[p]) (p : ℤ_[p])
-      (latticeMap (scalarGL (unitOfNeZero (K := ℚ_[p]) (PadicInt.irreducible_p (p := p)).ne_zero)⁻¹ * g) (stdLattice ℤ_[p] ℚ_[p])) (-1) := by
-    refine ⟨_, rfl, 1, ?_⟩
-    rw [Matrix.GeneralLinearGroup.val_det_apply, hginv, Matrix.det_diagonal]
-    simp [Fin.prod_univ_two, zpow_neg_one]
-  have h₁ := (eq_of_le_of_hasDetIndex_padic p _ _ hL₁_le (-1) hL₁_det hdet1).symm
-  exact hL₁ ▸ h₁
-
-theorem N₁_le_N₀_of_surjective (p : ℕ) [Fact p.Prime] {B : Type} [CommRing B] [Algebra ℤ_[p] B]
-    (Q : DrinfeldDatum (K := ℚ_[p]) (p : ℤ_[p]) B) (x : PrimeSpectrum B)
-    (hPi0 : Function.Surjective Q.Pi₀) : Q.N₁ x ≤ Q.N₀ x := by
-  intro v hv
-  refine Q.injective₁ x ⟨v, hv⟩ (Submodule.mem_sup_left ?_)
-  rw [Submodule.restrictScalars_mem, LinearMap.mem_range]
-  have hs : Function.Surjective (LocalizedModule.map x.asIdeal.primeCompl Q.Pi₀) := by
-    unfold LocalizedModule.map
-    exact IsLocalizedModule.map_surjective x.asIdeal.primeCompl _ _ Q.Pi₀ hPi0
-  exact hs _
-
-theorem nMk_mem_etaPiece (p : ℕ) [Fact p.Prime] {B : Type} [CommRing B] {j : Zp2 p →+* B}
-    (D : GradedCartierModuleData p B j) (L : D.M →+ D.NMod) (hL : D.IsCanonicalLMap L)
-    (i : Fin 2) (z : D.M) (hz : z ∈ D.piece i) (hLz : L z = D.nMk (z, 0)) :
-    D.nMk (z, 0) ∈ D.etaPiece L hL.isCartierLMap.map_verschiebung i := by
-  refine AddSubgroup.mem_inf.2 ⟨?_, ?_⟩
-  · rw [GradedCartierModuleData.mem_eta_iff, GradedCartierModuleData.phi_nMk, hLz, ← map_add,
-      Prod.mk_add_mk, add_zero, add_zero]
-  · exact AddSubgroup.mem_map.2 ⟨(z, 0), AddSubgroup.mem_prod.2 ⟨hz, zero_mem _⟩, rfl⟩
-
 end K82EtaN
 
 namespace K84Eta
 
 open MvFormalGroup MvFormalGroup.CartierModule
-
-theorem bcEq3_single_one {p : ℕ} [Fact p.Prime] {d : ℕ}
-    {R₀ R₁ R₂ R₃ : Type} [CommRing R₀] [CommRing R₁] [CommRing R₂] [CommRing R₃]
-    {Φ₀ : MvFormalGroup d R₀} {Φ₁ : MvFormalGroup d R₁} {Φ₂ : MvFormalGroup d R₂} {Φ₃ : MvFormalGroup d R₃}
-    [Φ₀.IsComm] [Φ₁.IsComm] [Φ₂.IsComm] [Φ₃.IsComm]
-    (δ : Fin 2 → CartierModule p Φ₀) (ξ : R₀)
-    (f₁ : R₀ →+* R₁) (f₂ : R₁ →+* R₂) (f₃ : R₂ →+* R₃)
-    (h₁ : Φ₀.map f₁ = Φ₁) (h₂ : Φ₁.map f₂ = Φ₂) (h₃ : Φ₂.map f₃ = Φ₃) (hξ : f₁ ξ = 0) :
-    baseChangeEq f₃ h₃ (baseChangeEq f₂ h₂ (baseChangeEq f₁ h₁
-        ((p : WittVector p R₀) • δ 1 - verschiebungInt (WittVector.teichmuller p (ξ ^ p ^ 2) • δ 0)))) =
-      (p : WittVector p R₃) • baseChangeEq f₃ h₃ (baseChangeEq f₂ h₂ (baseChangeEq f₁ h₁ (δ 1))) := by
-  have hp : p ^ 2 ≠ 0 := pow_ne_zero 2 (Fact.out : p.Prime).ne_zero
-  simp only [map_sub, baseChangeEq_smul_witt, baseChangeEq_verschiebungInt, map_natCast,
-    WittVector.map_teichmuller, map_pow, hξ, zero_pow hp, WittVector.teichmuller_zero, zero_smul,
-    map_zero, sub_zero]
-
-theorem bcEq3_single_zero {p : ℕ} [Fact p.Prime] {d : ℕ}
-    {R₀ R₁ R₂ R₃ : Type} [CommRing R₀] [CommRing R₁] [CommRing R₂] [CommRing R₃]
-    {Φ₀ : MvFormalGroup d R₀} {Φ₁ : MvFormalGroup d R₁} {Φ₂ : MvFormalGroup d R₂} {Φ₃ : MvFormalGroup d R₃}
-    [Φ₀.IsComm] [Φ₁.IsComm] [Φ₂.IsComm] [Φ₃.IsComm]
-    (δ : Fin 2 → CartierModule p Φ₀) (η : R₀)
-    (f₁ : R₀ →+* R₁) (f₂ : R₁ →+* R₂) (f₃ : R₂ →+* R₃)
-    (h₁ : Φ₀.map f₁ = Φ₁) (h₂ : Φ₁.map f₂ = Φ₂) (h₃ : Φ₂.map f₃ = Φ₃) :
-    baseChangeEq f₃ h₃ (baseChangeEq f₂ h₂ (baseChangeEq f₁ h₁
-        ((p : WittVector p R₀) • δ 0 - verschiebungInt (WittVector.teichmuller p (η ^ p ^ 2) • δ 1)))) =
-      (p : WittVector p R₃) • baseChangeEq f₃ h₃ (baseChangeEq f₂ h₂ (baseChangeEq f₁ h₁ (δ 0))) -
-        verschiebungInt (WittVector.teichmuller p ((f₃ (f₂ (f₁ η))) ^ p ^ 2) •
-          baseChangeEq f₃ h₃ (baseChangeEq f₂ h₂ (baseChangeEq f₁ h₁ (δ 1)))) := by
-  simp only [map_sub, baseChangeEq_smul_witt, baseChangeEq_verschiebungInt, map_natCast,
-    WittVector.map_teichmuller, map_pow]
-
-theorem bc3_single_one {p : ℕ} [Fact p.Prime]
-    {R₀ R₁ R₂ R₃ : Type} [CommRing R₀] [CommRing R₁] [CommRing R₂] [CommRing R₃]
-    (Y : FormalODModule p R₀) (δ : Fin 2 → CartierModule p Y.F) (ξ : R₀)
-    (f₁ : R₀ →+* R₁) (f₂ : R₁ →+* R₂) (f₃ : R₂ →+* R₃) (hξ : f₁ ξ = 0) :
-    baseChange f₃ (baseChange f₂ (baseChange f₁
-        ((p : WittVector p R₀) • δ 1 - verschiebungInt (WittVector.teichmuller p (ξ ^ p ^ 2) • δ 0)))) =
-      (p : WittVector p R₃) • baseChange f₃ (baseChange f₂ (baseChange f₁ (δ 1))) :=
-  bcEq3_single_one δ ξ f₁ f₂ f₃ rfl rfl rfl hξ
-
-theorem bc3_single_zero {p : ℕ} [Fact p.Prime]
-    {R₀ R₁ R₂ R₃ : Type} [CommRing R₀] [CommRing R₁] [CommRing R₂] [CommRing R₃]
-    (Y : FormalODModule p R₀) (δ : Fin 2 → CartierModule p Y.F) (η : R₀)
-    (f₁ : R₀ →+* R₁) (f₂ : R₁ →+* R₂) (f₃ : R₂ →+* R₃) :
-    baseChange f₃ (baseChange f₂ (baseChange f₁
-        ((p : WittVector p R₀) • δ 0 - verschiebungInt (WittVector.teichmuller p (η ^ p ^ 2) • δ 1)))) =
-      (p : WittVector p R₃) • baseChange f₃ (baseChange f₂ (baseChange f₁ (δ 0))) -
-        verschiebungInt (WittVector.teichmuller p ((f₃ (f₂ (f₁ η))) ^ p ^ 2) •
-          baseChange f₃ (baseChange f₂ (baseChange f₁ (δ 1)))) :=
-  bcEq3_single_zero δ η f₁ f₂ f₃ rfl rfl rfl
-
-theorem locmap_surjective {R : Type} [CommRing R] (S : Submonoid R) {M N : Type}
-    [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
-    (f : M →ₗ[R] N) (hf : Function.Surjective f) :
-    Function.Surjective (LocalizedModule.map S f) :=
-  IsLocalizedModule.map_surjective S (LocalizedModule.mkLinearMap S M) (LocalizedModule.mkLinearMap S N) f hf
 
 end K84Eta
 
@@ -497,103 +226,6 @@ theorem exists_eq_teichmuller_smul_add_verschiebung {γ : Fin 2 → D.M} (hγ : 
     rw [hdec, hzero, add_zero]
     rfl
 
-theorem teichmuller_coeff_unique {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ)
-    (c c' : Fin 2 → B) (y y' : D.M)
-    (h : (∑ i : Fin 2, WittVector.teichmuller p (c i) • γ i) + D.verschiebung y =
-      (∑ i : Fin 2, WittVector.teichmuller p (c' i) • γ i) + D.verschiebung y') :
-    c = c' ∧ y = y' := by
-  obtain ⟨cy, -, huniq⟩ := hγ.2 ((∑ i : Fin 2, WittVector.teichmuller p (c i) • γ i) + D.verschiebung y)
-  have h1 : (c, y) = cy := huniq (c, y) rfl
-  have h2 : (c', y') = cy := huniq (c', y') h
-  have := h1.trans h2.symm
-  exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
-
-theorem fin_two_add_one_add_one (l : Fin 2) : l + 1 + 1 = l := by
-  fin_cases l <;> rfl
-
-theorem exists_piece_split (l : Fin 2) (g : D.M) :
-    ∃ g₁ ∈ D.piece l, ∃ g₂ ∈ D.piece (l + 1), g = g₁ + g₂ := by
-  have hsup : D.piece 0 ⊔ D.piece 1 = ⊤ := D.isCompl_piece.sup_eq_top
-  have hg : g ∈ D.piece 0 ⊔ D.piece 1 := by rw [hsup]; exact Submodule.mem_top
-  obtain ⟨g0, hg0, g1, hg1, rfl⟩ := Submodule.mem_sup.1 hg
-  fin_cases l
-  · exact ⟨g0, hg0, g1, hg1, rfl⟩
-  · exact ⟨g1, hg1, g0, hg0, add_comm _ _⟩
-
-theorem eq_zero_of_mem_piece_of_mem_piece_add_one (l : Fin 2) (m : D.M) (h₁ : m ∈ D.piece l)
-    (h₂ : m ∈ D.piece (l + 1)) : m = 0 := by
-  have hd := D.isCompl_piece.disjoint
-  rw [Submodule.disjoint_def] at hd
-  fin_cases l
-  · exact hd _ h₁ h₂
-  · exact hd _ h₂ h₁
-
-theorem mem_piece_of_verschiebung_mem (hV : Function.Injective D.verschiebung) (l : Fin 2) (g : D.M)
-    (hg : D.verschiebung g ∈ D.piece (l + 1)) : g ∈ D.piece l := by
-  obtain ⟨g₁, hg₁, g₂, hg₂, rfl⟩ := exists_piece_split D l g
-  have h2 : D.verschiebung g₂ ∈ D.piece l := by
-    have := D.verschiebung_mem (l + 1) g₂ hg₂
-    rwa [fin_two_add_one_add_one] at this
-  have h2' : D.verschiebung g₂ ∈ D.piece (l + 1) := by
-    have h1 : D.verschiebung g₁ ∈ D.piece (l + 1) := D.verschiebung_mem l g₁ hg₁
-    have := Submodule.sub_mem _ hg h1
-    rwa [map_add, add_sub_cancel_left] at this
-  have hz : D.verschiebung g₂ = 0 := eq_zero_of_mem_piece_of_mem_piece_add_one D l _ h2 h2'
-  have : g₂ = 0 := hV (by rw [hz, map_zero])
-  rw [this, add_zero]
-  exact hg₁
-
-theorem exists_eq_teichmuller_smul_add_verschiebung' {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ)
-    (i : Fin 2) (x : D.M) (hx : x ∈ D.piece i) :
-    ∃ (c : B) (m : D.M), m ∈ D.piece (i + 1) ∧ x = WittVector.teichmuller p c • γ i + D.verschiebung m := by
-  obtain ⟨c, m, hxm⟩ := exists_eq_teichmuller_smul_add_verschiebung D hγ i x hx
-  refine ⟨c, m, ?_, hxm⟩
-  apply mem_piece_of_verschiebung_mem D hγ.verschiebung_injective
-  rw [fin_two_add_one_add_one]
-  have := Submodule.sub_mem _ hx (Submodule.smul_mem _ (WittVector.teichmuller p c) (hγ.1 i))
-  rwa [hxm, add_sub_cancel_left] at this
-
-theorem mem_nPiece_iff (l : Fin 2) (z : D.NMod) :
-    z ∈ D.nPiece l ↔ ∃ m m' : D.M, m ∈ D.piece l ∧ m' ∈ D.piece l ∧ D.nMk (m, m') = z := by
-  constructor
-  · rintro ⟨⟨m, m'⟩, hmm, rfl⟩
-    exact ⟨m, m', hmm.1, hmm.2, rfl⟩
-  · rintro ⟨m, m', hm, hm', rfl⟩
-    exact ⟨(m, m'), ⟨hm, hm'⟩, rfl⟩
-
-theorem nMk_mem_nPiece (l : Fin 2) {m m' : D.M} (hm : m ∈ D.piece l) (hm' : m' ∈ D.piece l) :
-    D.nMk (m, m') ∈ D.nPiece l :=
-  (mem_nPiece_iff D l _).2 ⟨m, m', hm, hm', rfl⟩
-
-theorem smul_mem_nPiece (l : Fin 2) (w : WittVector p B) {z : D.NMod} (hz : z ∈ D.nPiece l) :
-    w • z ∈ D.nPiece l := by
-  obtain ⟨m, m', hm, hm', rfl⟩ := (mem_nPiece_iff D l z).1 hz
-  rw [smul_nMk]
-  exact nMk_mem_nPiece D l (Submodule.smul_mem _ _ hm) (Submodule.smul_mem _ _ hm')
-
-theorem lambda_mem_piece (l : Fin 2) {z : D.NMod} (hz : z ∈ D.nPiece l) : D.lambda z ∈ D.piece (l + 1) := by
-  obtain ⟨m, m', hm, hm', rfl⟩ := (mem_nPiece_iff D l z).1 hz
-  rw [lambda_nMk]
-  exact Submodule.add_mem _ (D.varpi_mem l m hm) (D.verschiebung_mem l m' hm')
-
-theorem teichmuller_smul_eq_sum (γ : Fin 2 → D.M) (i : Fin 2) (c : B) :
-    WittVector.teichmuller p c • γ i =
-      ∑ r : Fin 2, WittVector.teichmuller p ((if r = i then c else 0 : B)) • γ r := by
-  fin_cases i <;> simp [Fin.sum_univ_two, WittVector.teichmuller_zero]
-
-theorem digit_unique {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ) (i : Fin 2) (c c' : B) (y y' : D.M)
-    (h : WittVector.teichmuller p c • γ i + D.verschiebung y =
-      WittVector.teichmuller p c' • γ i + D.verschiebung y') : c = c' ∧ y = y' := by
-  rw [teichmuller_smul_eq_sum D γ i c, teichmuller_smul_eq_sum D γ i c'] at h
-  obtain ⟨hcc, hyy⟩ := teichmuller_coeff_unique D hγ _ _ y y' h
-  have := congrFun hcc i
-  simp only [] at this
-  exact ⟨by simpa using this, hyy⟩
-
-theorem nsmul_eq_verschiebung_verschiebung (n : D.M) (hn : D.varpi n = D.verschiebung n) :
-    p • n = D.verschiebung (D.verschiebung n) := by
-  rw [← D.varpi_varpi, hn, D.varpi_verschiebung, hn]
-
 end Datum
 
 section Law
@@ -601,54 +233,9 @@ section Law
 variable {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] (jR : Zp2 p →+* R)
   (X : FormalODModule p R) (hc : IsCompl (X.gradedPiece jR 0) (X.gradedPiece jR 1))
 
-theorem crit_of_basis (γ : Fin 2 → (X.toGradedCartierModuleData jR hc).M)
-    (hγ : (X.toGradedCartierModuleData jR hc).IsHomogeneousVBasis γ) (i : Fin 2) (xi : (X.toGradedCartierModuleData jR hc).M)
-    (hcrit : (X.toGradedCartierModuleData jR hc).varpi (γ i) = (X.toGradedCartierModuleData jR hc).verschiebung xi) :
-    ∀ m ∈ X.gradedPiece jR (i : ℕ), ∃ g : CartierModule p X.F, verschiebungInt g = endAct X.varpiEnd m := by
-  intro m hm
-  obtain ⟨c, m', hmm⟩ := exists_eq_teichmuller_smul_add_verschiebung (X.toGradedCartierModuleData jR hc) hγ i m hm
-  refine ⟨(WittVector.frobenius (WittVector.teichmuller p c) • xi + (X.toGradedCartierModuleData jR hc).varpi m' :
-    (X.toGradedCartierModuleData jR hc).M), ?_⟩
-  have : (X.toGradedCartierModuleData jR hc).varpi m =
-      (X.toGradedCartierModuleData jR hc).verschiebung
-        (WittVector.frobenius (WittVector.teichmuller p c) • xi + (X.toGradedCartierModuleData jR hc).varpi m') := by
-    rw [hmm, map_add, map_smul, hcrit, (X.toGradedCartierModuleData jR hc).smul_verschiebung,
-      (X.toGradedCartierModuleData jR hc).varpi_verschiebung, ← map_add]
-  exact this.symm
-
 variable [CharP R p]
 
-theorem nMk_mem_etaPiece (L : (X.toGradedCartierModuleData jR hc).M →+ (X.toGradedCartierModuleData jR hc).NMod)
-    (hL : (X.toGradedCartierModuleData jR hc).IsCanonicalLMap L) (i : Fin 2)
-    (hi : ∀ m ∈ X.gradedPiece jR (i : ℕ), ∃ g : CartierModule p X.F, verschiebungInt g = endAct X.varpiEnd m)
-    (n : CartierModule p X.F) (hn : n ∈ X.gradedPiece jR (i : ℕ))
-    (hinv : endAct X.varpiEnd n = verschiebungInt n) :
-    (X.toGradedCartierModuleData jR hc).nMk (n, 0) ∈
-      (X.toGradedCartierModuleData jR hc).etaPiece L hL.isCartierLMap.map_verschiebung i := by
-  have hLe : L n = (X.toGradedCartierModuleData jR hc).nMk (n, 0) :=
-    CerednikDrinfeld.FormalODModule.isCanonicalLMap_apply_eq_nMk_of_charP p jR X hc L hL (i : ℕ) hi n n hn hinv.symm
-  refine AddSubgroup.mem_inf.2 ⟨?_, ?_⟩
-  · rw [mem_eta_iff, phi_nMk, hLe, ← map_add, Prod.mk_add_mk, add_zero, zero_add]
-  · exact AddSubgroup.mem_map.2 ⟨(n, 0), AddSubgroup.mem_prod.2 ⟨hn, zero_mem _⟩, rfl⟩
-
 end Law
-
-theorem hasHeight_map_field {p : ℕ} [Fact p.Prime] {B : Type} [CommRing B] (X : FormalODModule p B)
-    (hX4 : X.HasHeight 4) {K : Type} [Field K] (g : B →+* K) : (X.map g).HasHeight 4 := by
-  obtain ⟨-, -, hfib⟩ := hX4
-  have hK : Module.finrank K (FormalODModule.KerAlgebra ((X.act (p : Zp2 p)).map g)) = p ^ 4 := hfib K g
-  show FormalODModule.HasKernelOfDegree ((X.map g).act (p : Zp2 p)) (p ^ 4)
-  rw [FormalODModule.map_act]
-  refine ⟨?_, ?_, fun κ _ f => ?_⟩
-  · exact Module.finite_of_finrank_pos (by rw [hK]; exact pow_pos (Nat.Prime.pos Fact.out) 4)
-  · exact Module.Projective.of_free
-  · rw [CerednikDrinfeld.SpecialFormal.Series.map_map]; exact hfib κ (f.comp g)
-
-theorem isHausdorff_of_eq_zero {p : ℕ} {S : Type} [CommRing S] (hS : ((p : ℕ) : S) = 0) :
-    IsHausdorff (Ideal.span {((p : ℕ) : S)}) S := by
-  refine ⟨fun x hx => ?_⟩
-  have := hx 1
-  rwa [pow_one, hS, Ideal.span_singleton_eq_bot.mpr rfl, Submodule.bot_smul, SModEq.bot] at this
 
 end K83SD
 
@@ -676,10 +263,6 @@ theorem nVarpi_eq_nMk_lambda (z : (Y.toGradedCartierModuleData jR hc).NMod) : (Y
   have e2 : (Y.toGradedCartierModuleData jR hc).nMk ((Y.toGradedCartierModuleData jR hc).varpi x, (Y.toGradedCartierModuleData jR hc).varpi x') = (Y.toGradedCartierModuleData jR hc).nMk ((Y.toGradedCartierModuleData jR hc).varpi x, 0) + (Y.toGradedCartierModuleData jR hc).nMk (0, (Y.toGradedCartierModuleData jR hc).varpi x') := by
     rw [← map_add, Prod.mk_add_mk, add_zero, zero_add]
   rw [e1, e2, h]
-
-theorem nsmul_eq_nVarpi_nVarpi (z : (Y.toGradedCartierModuleData jR hc).NMod) : (p : ℕ) • z = (Y.toGradedCartierModuleData jR hc).nVarpi ((Y.toGradedCartierModuleData jR hc).nVarpi z) := by
-  obtain ⟨⟨x, x'⟩, rfl⟩ := (Y.toGradedCartierModuleData jR hc).nMk_surjective z
-  rw [nVarpi_nMk, nVarpi_nMk, (Y.toGradedCartierModuleData jR hc).varpi_varpi, (Y.toGradedCartierModuleData jR hc).varpi_varpi, ← map_nsmul, Prod.smul_mk]
 
 theorem exists_nMk_of_mem_nPiece (i : Fin 2) (z : (Y.toGradedCartierModuleData jR hc).NMod) (hz : z ∈ (Y.toGradedCartierModuleData jR hc).nPiece i) :
     ∃ x x' : CartierModule p Y.F, x ∈ Y.gradedPiece jR (i : ℕ) ∧ x' ∈ Y.gradedPiece jR (i : ℕ) ∧ z = (Y.toGradedCartierModuleData jR hc).nMk (x, x') := by
@@ -716,37 +299,6 @@ theorem eq_zero_of_mul_tangent_eq_zero (hδ : Y.IsHomogeneousVBasis jR δ) (i : 
 
 variable [CharP R p] (ξ η : R)
 
-include hc in
-
-theorem exists_verschiebungInt_eq_of_varpi (hξ : ξ = 0) (hu : IsUnit (η ^ p - η))
-    (hδ : Y.IsHomogeneousVBasis jR δ) (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η)) :
-    ∀ m ∈ Y.gradedPiece jR ((0 : Fin 2) : ℕ),
-      (∃ g : CartierModule p Y.F, verschiebungInt g = endAct Y.varpiEnd m) →
-        ∃ g' : CartierModule p Y.F, verschiebungInt g' = m := by
-  intro m hm hg
-  obtain ⟨g, hg⟩ := hg
-  obtain ⟨hγD, -⟩ := CerednikDrinfeld.FormalODModule.isSpecialCartierModule_toGradedCartierModuleData p jR Y δ hδ hc
-  obtain ⟨α, y, hmy⟩ := K83SD.exists_eq_teichmuller_smul_add_verschiebung (Y.toGradedCartierModuleData jR hc) hγD 0 m hm
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  have hPi0 := K82Edge.pi_apply_zero jR ξ η Y δ hξη hδ ha
-  have h0 : tangent (endAct Y.varpiEnd m) = 0 := by rw [← hg, tangent_verschiebungInt]
-  have h1 : tangent (endAct Y.varpiEnd m) = (α * (η ^ p - η)) • tangent (δ 1) := by
-    have hmy' : m = WittVector.teichmuller p α • δ 0 + verschiebungInt y := hmy
-    rw [hmy', map_add, endAct_smul_witt, endAct_verschiebungInt, hPi0, map_add, tangent_verschiebungInt, add_zero,
-      tangent_smul_witt, map_add, tangent_verschiebungInt, add_zero, K82Edge.tangent_teichmuller_sub_smul, smul_smul,
-      WittVector.teichmuller_coeff_zero]
-  have hα : α = 0 := by
-    obtain ⟨w, hw⟩ := hu
-    have h2 : α * (η ^ p - η) = 0 :=
-      eq_zero_of_mul_tangent_eq_zero jR Y δ hδ 1 _ (fun k => by
-        have := congrFun (h0 ▸ h1).symm k
-        simpa [Pi.smul_apply, smul_eq_mul] using this)
-    have : α * (η ^ p - η) * ↑w⁻¹ = 0 := by rw [h2, zero_mul]
-    rwa [← hw, mul_assoc, Units.mul_inv, mul_one] at this
-  refine ⟨y, ?_⟩
-  have hmy' : m = WittVector.teichmuller p α • δ 0 + verschiebungInt y := hmy
-  rw [hmy', hα, WittVector.teichmuller_zero, zero_smul, zero_add]
-
 omit [CharP R p] in
 
 theorem exists_smul_eq_add_verschiebungInt (c : WittVector p R) (hc1 : WittVector.constantCoeff c = 1)
@@ -766,126 +318,6 @@ theorem exists_smul_eq_add_verschiebungInt (c : WittVector p R) (hc1 : WittVecto
     rw [← hcV] at this
     exact this
   rw [key, sub_smul, one_smul, add_sub_cancel]
-
-include hc in
-
-theorem exists_sections_zero [Nontrivial R] (hξ : ξ = 0) (hu : IsUnit (η ^ p - η))
-    (hδ : Y.IsHomogeneousVBasis jR δ) (ha : Y.HasStructureConstants δ (EdgeFamily.edgeConstants p ξ η))
-    (L : (Y.toGradedCartierModuleData jR hc).M →+ (Y.toGradedCartierModuleData jR hc).NMod) (hL : (Y.toGradedCartierModuleData jR hc).IsCanonicalLMap L) :
-    ∃ (z₀ z₁ : (Y.toGradedCartierModuleData jR hc).NMod)
-      (hz₀ : z₀ ∈ (Y.toGradedCartierModuleData jR hc).etaPiece L hL.isCartierLMap.map_verschiebung 0)
-      (hz₁ : z₁ ∈ (Y.toGradedCartierModuleData jR hc).etaPiece L hL.isCartierLMap.map_verschiebung 0),
-      (Y.toGradedCartierModuleData jR hc).nVarpi z₀ = (Y.toGradedCartierModuleData jR hc).nMk (δ 1, 0) ∧
-      (Y.toGradedCartierModuleData jR hc).nVarpi z₁ = (Y.toGradedCartierModuleData jR hc).nMk (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1, 0) ∧
-      ∃ (m₀ m₁ : CartierModule p Y.F),
-        (Y.toGradedCartierModuleData jR hc).vRange.mkQ m₀ = (Y.toGradedCartierModuleData jR hc).u L hL.isCartierLMap.map_verschiebung ⟨z₀, (AddSubgroup.mem_inf.mp hz₀).1⟩ ∧
-        (Y.toGradedCartierModuleData jR hc).vRange.mkQ m₁ = (Y.toGradedCartierModuleData jR hc).u L hL.isCartierLMap.map_verschiebung ⟨z₁, (AddSubgroup.mem_inf.mp hz₁).1⟩ ∧
-        (∀ k : Fin 2, tangent m₁ k = -η * tangent m₀ k) ∧
-        ∃ k : Fin 2, tangent m₀ k ≠ 0 := by
-  classical
-  have hξη : ξ * η = 0 := by rw [hξ, zero_mul]
-  have hinj := exists_verschiebungInt_eq_of_varpi jR Y hc δ ξ η hξ hu hδ ha
-  obtain ⟨w, hw⟩ := hu
-  have hPi0 : endAct Y.varpiEnd (δ 0) =
-      (WittVector.teichmuller p (η ^ p) - WittVector.teichmuller p η) • δ 1 + verschiebungInt (δ 0) :=
-    K82Edge.pi_apply_zero jR ξ η Y δ hξη hδ ha
-  have hPi1 : endAct Y.varpiEnd (δ 1) = verschiebungInt (δ 1) :=
-    K82Edge.pi_one_eq_verschiebungInt_of_left_eq_zero jR ξ η Y δ hξ hδ ha
-  have hPiinv : endAct Y.varpiEnd (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1) =
-      verschiebungInt (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1) :=
-    K82Edge.pi_eq_verschiebungInt_etaInv jR ξ η Y δ hξ hδ ha
-  have hB := CerednikDrinfeld.FormalODModule.bijOn_lambda_etaPiece_of_isCanonicalLMap_of_forall_exists_of_charP
-    p jR Y hc L hL 0 hinj
-
-  set b : R := ((w⁻¹ : Rˣ) : R) with hb
-  have hab : (η ^ p - η) * b = 1 := by rw [hb, ← hw, Units.mul_inv]
-  set c : WittVector p R :=
-    WittVector.teichmuller p b * (WittVector.teichmuller p (η ^ p) - WittVector.teichmuller p η) with hcdef
-  have hc1 : WittVector.constantCoeff c = 1 := by
-    rw [hcdef, map_mul, map_sub, WittVector.constantCoeff_apply, WittVector.constantCoeff_apply,
-      WittVector.constantCoeff_apply, WittVector.teichmuller_coeff_zero, WittVector.teichmuller_coeff_zero,
-      WittVector.teichmuller_coeff_zero, mul_comm, hab]
-  obtain ⟨g₁, hg₁⟩ := exists_smul_eq_add_verschiebungInt Y c hc1 (δ 1)
-
-  have hPib : endAct Y.varpiEnd (WittVector.teichmuller p b • δ 0) =
-      δ 1 + verschiebungInt (g₁ + WittVector.teichmuller p (b ^ p) • δ 0) := by
-    rw [endAct_smul_witt, hPi0, smul_add, smul_smul, K82Edge.teichmuller_smul_verschiebungInt_eq, ← hcdef, hg₁, map_add,
-      add_assoc]
-
-  have hdec1 : δ 1 = endAct Y.varpiEnd (WittVector.teichmuller p b • δ 0) +
-      verschiebungInt (-(g₁ + WittVector.teichmuller p (b ^ p) • δ 0)) := by
-    rw [hPib, map_neg, add_neg_cancel_right]
-
-  have hdec2 : verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1 =
-      endAct Y.varpiEnd (-(WittVector.teichmuller p η • (WittVector.teichmuller p b • δ 0))) +
-        verschiebungInt (δ 0 + WittVector.teichmuller p (η ^ p) • (g₁ + WittVector.teichmuller p (b ^ p) • δ 0)) := by
-    rw [map_neg, endAct_smul_witt, hPib, smul_add, K82Edge.teichmuller_smul_verschiebungInt_eq, map_add]
-    abel
-
-  have hδ0 : δ 0 ∈ (Y.toGradedCartierModuleData jR hc).piece 0 := hδ.1 0
-  have hδ1 : δ 1 ∈ (Y.toGradedCartierModuleData jR hc).piece 1 := hδ.1 1
-  have hx1 : WittVector.teichmuller p b • δ 0 ∈ (Y.toGradedCartierModuleData jR hc).piece 0 := Submodule.smul_mem _ _ hδ0
-  have hx2 : -(WittVector.teichmuller p η • (WittVector.teichmuller p b • δ 0)) ∈ (Y.toGradedCartierModuleData jR hc).piece 0 :=
-    Submodule.neg_mem _ (Submodule.smul_mem _ _ hx1)
-  have hinv1 : verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1 ∈ (Y.toGradedCartierModuleData jR hc).piece 1 :=
-    Submodule.sub_mem _ ((Y.toGradedCartierModuleData jR hc).verschiebung_mem 0 _ hδ0) (Submodule.smul_mem _ _ hδ1)
-
-  have ht1 : δ 1 ∈ {m : MvFormalGroup.CartierModule p Y.F | m ∈ Y.gradedPiece jR (((0 : Fin 2) + 1 : Fin 2) : ℕ) ∧
-        MvFormalGroup.CartierModule.endAct Y.varpiEnd m = MvFormalGroup.CartierModule.verschiebungInt m ∧
-        ∃ x ∈ Y.gradedPiece jR ((0 : Fin 2) : ℕ), ∃ x' : MvFormalGroup.CartierModule p Y.F,
-          m = MvFormalGroup.CartierModule.endAct Y.varpiEnd x + MvFormalGroup.CartierModule.verschiebungInt x'} :=
-    ⟨hδ1, hPi1, _, hx1, _, hdec1⟩
-  have ht2 : verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1 ∈
-      {m : MvFormalGroup.CartierModule p Y.F | m ∈ Y.gradedPiece jR (((0 : Fin 2) + 1 : Fin 2) : ℕ) ∧
-        MvFormalGroup.CartierModule.endAct Y.varpiEnd m = MvFormalGroup.CartierModule.verschiebungInt m ∧
-        ∃ x ∈ Y.gradedPiece jR ((0 : Fin 2) : ℕ), ∃ x' : MvFormalGroup.CartierModule p Y.F,
-          m = MvFormalGroup.CartierModule.endAct Y.varpiEnd x + MvFormalGroup.CartierModule.verschiebungInt x'} :=
-    ⟨hinv1, hPiinv, _, hx2, _, hdec2⟩
-  obtain ⟨z₀, hz₀, hlz₀⟩ := hB.surjOn ht1
-  obtain ⟨z₁, hz₁, hlz₁⟩ := hB.surjOn ht2
-
-  obtain ⟨x₀, x₀', hx₀, hx₀', rfl⟩ := exists_nMk_of_mem_nPiece jR Y hc 0 z₀ (AddSubgroup.mem_inf.mp hz₀).2
-  obtain ⟨x₁, x₁', hx₁, hx₁', rfl⟩ := exists_nMk_of_mem_nPiece jR Y hc 0 z₁ (AddSubgroup.mem_inf.mp hz₁).2
-  rw [lambda_nMk] at hlz₀ hlz₁
-
-  have hV0 : ∃ g : CartierModule p Y.F, verschiebungInt g = x₀ - WittVector.teichmuller p b • δ 0 := by
-    refine hinj _ (Submodule.sub_mem _ hx₀ hx1) ⟨-(g₁ + WittVector.teichmuller p (b ^ p) • δ 0) - x₀', ?_⟩
-    have e : endAct Y.varpiEnd x₀ + verschiebungInt x₀' =
-        endAct Y.varpiEnd (WittVector.teichmuller p b • δ 0) + verschiebungInt (-(g₁ + WittVector.teichmuller p (b ^ p) • δ 0)) :=
-      hlz₀.trans hdec1
-    rw [map_sub, map_sub, sub_eq_sub_iff_add_eq_add, e, add_comm]
-  have hV1 : ∃ g : CartierModule p Y.F, verschiebungInt g = x₁ - -(WittVector.teichmuller p η • (WittVector.teichmuller p b • δ 0)) := by
-    refine hinj _ (Submodule.sub_mem _ hx₁ hx2) ⟨(δ 0 + WittVector.teichmuller p (η ^ p) • (g₁ + WittVector.teichmuller p (b ^ p) • δ 0)) - x₁', ?_⟩
-    have e : endAct Y.varpiEnd x₁ + verschiebungInt x₁' =
-        endAct Y.varpiEnd (-(WittVector.teichmuller p η • (WittVector.teichmuller p b • δ 0))) +
-          verschiebungInt (δ 0 + WittVector.teichmuller p (η ^ p) • (g₁ + WittVector.teichmuller p (b ^ p) • δ 0)) :=
-      hlz₁.trans hdec2
-    rw [map_sub, map_sub, sub_eq_sub_iff_add_eq_add, e, add_comm]
-  refine ⟨(Y.toGradedCartierModuleData jR hc).nMk (x₀, x₀'), (Y.toGradedCartierModuleData jR hc).nMk (x₁, x₁'), hz₀, hz₁, ?_, ?_, WittVector.teichmuller p b • δ 0,
-    -(WittVector.teichmuller p η • (WittVector.teichmuller p b • δ 0)), ?_, ?_, ?_, ?_⟩
-  · rw [nVarpi_eq_nMk_lambda, lambda_nMk]; exact congrArg (fun m => (Y.toGradedCartierModuleData jR hc).nMk (m, 0)) hlz₀
-  · rw [nVarpi_eq_nMk_lambda, lambda_nMk]; exact congrArg (fun m => (Y.toGradedCartierModuleData jR hc).nMk (m, 0)) hlz₁
-  ·
-    rw [u_apply_eq_mkQ]
-    obtain ⟨g, hg⟩ := hV0
-    symm
-    exact (Submodule.Quotient.eq _).2 ⟨g, hg⟩
-  · rw [u_apply_eq_mkQ]
-    obtain ⟨g, hg⟩ := hV1
-    symm
-    exact (Submodule.Quotient.eq _).2 ⟨g, hg⟩
-  · intro k
-    rw [map_neg, tangent_smul_witt, tangent_smul_witt, Pi.neg_apply, Pi.smul_apply, Pi.smul_apply, smul_eq_mul, smul_eq_mul]
-    erw [WittVector.teichmuller_coeff_zero, WittVector.teichmuller_coeff_zero]
-    rw [neg_mul]
-  · obtain ⟨k, hk⟩ := exists_tangent_ne_zero jR Y δ hδ 0
-    refine ⟨k, ?_⟩
-    rw [tangent_smul_witt, Pi.smul_apply, smul_eq_mul]
-    erw [WittVector.teichmuller_coeff_zero]
-    intro h0
-    apply hk
-    have : (η ^ p - η) * (b * tangent (δ 0) k) = 0 := by rw [h0, mul_zero]
-    rwa [← mul_assoc, hab, one_mul] at this
 
 section Xi
 
@@ -1036,50 +468,6 @@ theorem exists_sections_one [Nontrivial R] (hη : η = 0) (hu : IsUnit (ξ ^ p -
 
 end Xi
 
-theorem finish {O : Type} [CommRing O] (ι : Zp2 p →+* O)
-    (Φ : FormalODModule p (O ⧸ pIdeal p O))
-    (hcΦ : IsCompl (Φ.gradedPiece (Rigidified.jbar ι) 0) (Φ.gradedPiece (Rigidified.jbar ι) 1))
-    (rΦ : (Fin 2 → ℤ_[p]) →+ (Φ.toGradedCartierModuleData (Rigidified.jbar ι) hcΦ).NMod)
-    {B : Type} [CommRing B] [Algebra ℤ_[p] B] (ψ : O →+* B) (t : Rigidified p Φ B)
-    (hOD : FormalODModule.IsODHom (t.Φbar ψ) t.Xbar t.ρ)
-    {S : Type} [CommRing S] [CharP S p] [Nontrivial S] (g : B →+* S)
-    (hcg : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g) (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).M →+ ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).IsCanonicalLMap L)
-    (δ : Fin 2 → CartierModule p (t.XS g).F) (η : S) (hu : IsUnit (η ^ p - η))
-    (hδ : (t.XS g).IsHomogeneousVBasis (Rigidified.jS ι ψ g) δ)
-    (ha : (t.XS g).HasStructureConstants δ (EdgeFamily.edgeConstants p (0 : S) η))
-    (v₀ v₁ : Fin 2 → ℚ_[p])
-    (hrel0 : ∀ z : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod,
-      (p : ℕ) • z = ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z) →
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z = ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nMk (δ 1, 0) →
-      Rigidified.LatticeRel ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb) t.n (t.rigidNum ι hcΦ rΦ ψ hOD g hcb hcΦg)
-        (t.etaRed ι ψ g hcg hcb z) v₀)
-    (hrel1 : ∀ z : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod,
-      (p : ℕ) • z = ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z) →
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z =
-        ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nMk (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1, 0) →
-      Rigidified.LatticeRel ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb) t.n (t.rigidNum ι hcΦ rΦ ψ hOD g hcb hcΦg)
-        (t.etaRed ι ψ g hcg hcb z) v₁) :
-    ∃ (z₀ z₁ : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod)
-      (hz₀ : t.IsEtaSection ι hcΦ rΦ ψ hOD g hcg hcb hcΦg L hL 0 z₀ v₀)
-      (hz₁ : t.IsEtaSection ι hcΦ rΦ ψ hOD g hcg hcb hcΦg L hL 0 z₁ v₁)
-      (m₀ m₁ : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).M),
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).vRange.mkQ m₀ =
-        ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).u L hL.isCartierLMap.map_verschiebung ⟨z₀, (AddSubgroup.mem_inf.mp hz₀.1).1⟩ ∧
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).vRange.mkQ m₁ =
-        ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).u L hL.isCartierLMap.map_verschiebung ⟨z₁, (AddSubgroup.mem_inf.mp hz₁.1).1⟩ ∧
-      (∀ j : Fin 2, MvFormalGroup.CartierModule.tangent m₁ j = -(η) * MvFormalGroup.CartierModule.tangent m₀ j) ∧
-      ∃ j : Fin 2, MvFormalGroup.CartierModule.tangent m₀ j ≠ 0 := by
-  obtain ⟨z₀, z₁, hz₀m, hz₁m, hP0, hP1, m₀, m₁, hm₀, hm₁, htan, hne⟩ :=
-    exists_sections_zero (Rigidified.jS ι ψ g) (t.XS g) hcg δ (0 : S) η rfl hu hδ ha L hL
-  refine ⟨z₀, z₁,
-    (Rigidified.isEtaSection_zero_iff ι hcΦ rΦ ψ t hOD g hcg hcb hcΦg L hL z₀ v₀).2
-      ⟨hz₀m, hrel0 z₀ (nsmul_eq_nVarpi_nVarpi (Rigidified.jS ι ψ g) (t.XS g) hcg z₀) hP0⟩,
-    (Rigidified.isEtaSection_zero_iff ι hcΦ rΦ ψ t hOD g hcg hcb hcΦg L hL z₁ v₁).2
-      ⟨hz₁m, hrel1 z₁ (nsmul_eq_nVarpi_nVarpi (Rigidified.jS ι ψ g) (t.XS g) hcg z₁) hP1⟩,
-    m₀, m₁, hm₀, hm₁, htan, hne⟩
-
 section Rel
 
 variable {O : Type} [CommRing O] (ι : Zp2 p →+* O) (Φ : FormalODModule p (O ⧸ pIdeal p O))
@@ -1089,61 +477,6 @@ variable {O : Type} [CommRing O] (ι : Zp2 p →+* O) (Φ : FormalODModule p (O 
   (hOD : FormalODModule.IsODHom (t.Φbar ψ) t.Xbar t.ρ)
   {S : Type} [CommRing S] (g : B →+* S)
   (hcg : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g) (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
-
-theorem etaRed_nMk (x x' : CartierModule p (t.XS g).F) :
-    t.etaRed ι ψ g hcg hcb (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nMk (x, x')) =
-      ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk (t.redC g x, t.redC g x') := rfl
-
-theorem etaRed_nVarpi_nMk (x : CartierModule p (t.XS g).F) :
-    t.etaRed ι ψ g hcg hcb (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi
-        (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nMk (x, 0))) =
-      ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nVarpi
-        (((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk (t.redC g x, 0)) := by
-  rw [nVarpi_nMk, nVarpi_nMk, etaRed_nMk, map_zero, map_zero]
-  show ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk (t.redC g (endAct (t.XS g).varpiEnd x), t.redC g 0) = _
-  rw [t.redC_endAct_varpiEnd g, map_zero]
-  rfl
-
-theorem latticeRel_of_eq_pow_smul_etaRed (a m' e : ℕ) (hn : t.n = m' + 1)
-    (w : Fin 2 → ℤ_[p]) (v : Fin 2 → ℚ_[p]) (hv : (p : ℚ_[p]) ^ e • v = fun i => ((w i : ℤ_[p]) : ℚ_[p]))
-    (z : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod)
-    (X : ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).NMod)
-    (hR : p ^ a • t.rigidNum ι hcΦ rΦ ψ hOD g hcb hcΦg w = p ^ (a + m') • X)
-    (hX : X = (p ^ (1 + e) : ℕ) • t.etaRed ι ψ g hcg hcb z) :
-    Rigidified.LatticeRel ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb) t.n
-      (t.rigidNum ι hcΦ rΦ ψ hOD g hcb hcΦg) (t.etaRed ι ψ g hcg hcb z) v := by
-  refine ⟨e, a, w, hv, ?_⟩
-  rw [hR, hX, ← mul_smul, ← pow_add, hn]
-  congr 2
-  omega
-
-theorem nVarpi_nMk_smul_eq_sq_smul_etaRed (δ1 : CartierModule p (t.XS g).F) (δb1 : CartierModule p (t.XbarS g).F)
-    (hred1 : t.redC g δ1 = δb1)
-    (z : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod)
-    (hpz : (p : ℕ) • z = ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z))
-    (hPz : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z = ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nMk (δ1, 0)) :
-    ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nVarpi
-        (((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk ((p : WittVector p (S ⧸ pIdeal p S)) • δb1, 0)) =
-      (p ^ (1 + 1) : ℕ) • t.etaRed ι ψ g hcg hcb z := by
-  rw [pow_add, pow_one, mul_smul, ← map_nsmul, hpz, hPz, etaRed_nVarpi_nMk, hred1, ← map_nsmul, ← map_nsmul,
-    Prod.smul_mk, nsmul_zero, Nat.cast_smul_eq_nsmul]
-  rfl
-
-theorem nMk_sub_eq_smul_etaRed (δ0 δ1 : CartierModule p (t.XS g).F) (δb0 δb1 : CartierModule p (t.XbarS g).F)
-    (η : S) (ηb : S ⧸ pIdeal p S)
-    (hredInv : t.redC g (verschiebungInt δ0 - WittVector.teichmuller p η • δ1) = verschiebungInt δb0 - WittVector.teichmuller p ηb • δb1)
-    (hPiInvB : endAct (t.XbarS g).varpiEnd (verschiebungInt δb0 - WittVector.teichmuller p ηb • δb1) =
-      (p : WittVector p (S ⧸ pIdeal p S)) • δb0 - verschiebungInt (WittVector.teichmuller p (ηb ^ p ^ 2) • δb1))
-    (z : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod)
-    (hpz : (p : ℕ) • z = ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z))
-    (hPz : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nVarpi z =
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).nMk (verschiebungInt δ0 - WittVector.teichmuller p η • δ1, 0)) :
-    ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk
-        ((p : WittVector p (S ⧸ pIdeal p S)) • δb0 - verschiebungInt (WittVector.teichmuller p (ηb ^ p ^ 2) • δb1), 0) =
-      (p ^ (1 + 0) : ℕ) • t.etaRed ι ψ g hcg hcb z := by
-  rw [add_zero, pow_one, ← map_nsmul, hpz, hPz, etaRed_nVarpi_nMk, hredInv, nVarpi_nMk, map_zero]
-  show _ = ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk (endAct (t.XbarS g).varpiEnd (verschiebungInt δb0 - WittVector.teichmuller p ηb • δb1), 0)
-  rw [hPiInvB]
 
 end Rel
 
@@ -1157,82 +490,7 @@ variable {O : Type} [CommRing O] (ι : Zp2 p →+* O) (Φ : FormalODModule p (O 
   {S : Type} [CommRing S] (g : B →+* S)
   (hcg : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g) (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
 
-omit [Algebra ℤ_[p] B] in
-
-theorem redC_verschiebungInt_sub_teichmuller_smul (δ0 δ1 : CartierModule p (t.XS g).F) (η : S) :
-    t.redC g (verschiebungInt δ0 - WittVector.teichmuller p η • δ1) =
-      verschiebungInt (t.redC g δ0) - WittVector.teichmuller p (Ideal.Quotient.mk (pIdeal p S) η) • t.redC g δ1 := by
-  rw [map_sub, t.redC_verschiebungInt g]
-  show _ - baseChangeEq _ _ (_ • _) = _
-  rw [baseChangeEq_smul_witt, WittVector.map_teichmuller]
-
-omit [Algebra ℤ_[p] B] in
-
-theorem varpi_redInv_eq (δ0 δ1 : CartierModule p (t.XS g).F) (η : S)
-    (hPiInv : endAct (t.XS g).varpiEnd (verschiebungInt δ0 - WittVector.teichmuller p η • δ1) =
-      (p : WittVector p S) • δ0 - verschiebungInt (WittVector.teichmuller p (η ^ p ^ 2) • δ1)) :
-    endAct (t.XbarS g).varpiEnd (verschiebungInt (t.redC g δ0) - WittVector.teichmuller p (Ideal.Quotient.mk (pIdeal p S) η) • t.redC g δ1) =
-      (p : WittVector p (S ⧸ pIdeal p S)) • t.redC g δ0 -
-        verschiebungInt (WittVector.teichmuller p ((Ideal.Quotient.mk (pIdeal p S) η) ^ p ^ 2) • t.redC g δ1) := by
-  rw [← redC_verschiebungInt_sub_teichmuller_smul, ← t.redC_endAct_varpiEnd g, hPiInv, map_sub, t.redC_verschiebungInt g]
-  show baseChangeEq _ _ (_ • _) - verschiebungInt (baseChangeEq _ _ (_ • _)) = _
-  rw [baseChangeEq_smul_witt, baseChangeEq_smul_witt, WittVector.map_teichmuller, map_natCast, map_pow]
-
 variable [CharP S p] [Nontrivial S]
-
-theorem finish_of_rigidNum
-    (L : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).M →+ ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).IsCanonicalLMap L)
-    (δ : Fin 2 → CartierModule p (t.XS g).F) (η : S) (hu : IsUnit (η ^ p - η))
-    (hδ : (t.XS g).IsHomogeneousVBasis (Rigidified.jS ι ψ g) δ)
-    (ha : (t.XS g).HasStructureConstants δ (EdgeFamily.edgeConstants p (0 : S) η))
-    (a m' : ℕ) (hn : t.n = m' + 1)
-    (δb : Fin 2 → CartierModule p (t.XbarS g).F) (hredδ : ∀ i, t.redC g (δ i) = δb i)
-    (ηb : S ⧸ pIdeal p S) (hηb : Ideal.Quotient.mk (pIdeal p S) η = ηb)
-    (hR0 : p ^ a • t.rigidNum ι hcΦ rΦ ψ hOD g hcb hcΦg (Pi.single 0 1) =
-      p ^ (a + m') • ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk
-        ((p : WittVector p (S ⧸ pIdeal p S)) • δb 0 - verschiebungInt (WittVector.teichmuller p (ηb ^ p ^ 2) • δb 1), 0))
-    (hR1 : p ^ a • t.rigidNum ι hcΦ rΦ ψ hOD g hcb hcΦg (Pi.single 1 1) =
-      p ^ (a + m') • ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nVarpi
-        (((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).nMk ((p : WittVector p (S ⧸ pIdeal p S)) • δb 1, 0))) :
-    ∃ (z₀ z₁ : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).NMod)
-      (hz₀ : t.IsEtaSection ι hcΦ rΦ ψ hOD g hcg hcb hcΦg L hL 0 z₀
-        ((p : ℚ_[p])⁻¹ • ((stdBasisVec ℚ_[p] 1 : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) : Fin 2 → ℚ_[p])))
-      (hz₁ : t.IsEtaSection ι hcΦ rΦ ψ hOD g hcg hcb hcΦg L hL 0 z₁
-        ((stdBasisVec ℚ_[p] 0 : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) : Fin 2 → ℚ_[p]))
-      (m₀ m₁ : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).M),
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).vRange.mkQ m₀ =
-        ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).u L hL.isCartierLMap.map_verschiebung ⟨z₀, (AddSubgroup.mem_inf.mp hz₀.1).1⟩ ∧
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).vRange.mkQ m₁ =
-        ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hcg).u L hL.isCartierLMap.map_verschiebung ⟨z₁, (AddSubgroup.mem_inf.mp hz₁.1).1⟩ ∧
-      (∀ j : Fin 2, MvFormalGroup.CartierModule.tangent m₁ j = -(η) * MvFormalGroup.CartierModule.tangent m₀ j) ∧
-      ∃ j : Fin 2, MvFormalGroup.CartierModule.tangent m₀ j ≠ 0 := by
-  have hp : (p : ℚ_[p]) ≠ 0 := Nat.cast_ne_zero.2 (Fact.out : p.Prime).ne_zero
-  have hcoe0 : (p : ℚ_[p]) ^ 1 • ((p : ℚ_[p])⁻¹ • ((stdBasisVec ℚ_[p] 1 : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) : Fin 2 → ℚ_[p])) =
-      fun i => (((Pi.single 1 1 : Fin 2 → ℤ_[p]) i : ℤ_[p]) : ℚ_[p]) := by
-    rw [pow_one, smul_smul, mul_inv_cancel₀ hp, one_smul]
-    funext i
-    show (Pi.single (1 : Fin 2) (1 : ℚ_[p]) : Fin 2 → ℚ_[p]) i = _
-    fin_cases i <;> simp
-  have hcoe1 : (p : ℚ_[p]) ^ 0 • ((stdBasisVec ℚ_[p] 0 : ↥(stdFullLattice (𝒪 := ℤ_[p]) ℚ_[p]).1) : Fin 2 → ℚ_[p]) =
-      fun i => (((Pi.single 0 1 : Fin 2 → ℤ_[p]) i : ℤ_[p]) : ℚ_[p]) := by
-    rw [pow_zero, one_smul]
-    funext i
-    show (Pi.single (0 : Fin 2) (1 : ℚ_[p]) : Fin 2 → ℚ_[p]) i = _
-    fin_cases i <;> simp
-  have hPiInv : endAct (t.XS g).varpiEnd (verschiebungInt (δ 0) - WittVector.teichmuller p η • δ 1) =
-      (p : WittVector p S) • δ 0 - verschiebungInt (WittVector.teichmuller p (η ^ p ^ 2) • δ 1) :=
-    K82Edge.pi_etaInv_eq_natCast_smul_sub (Rigidified.jS ι ψ g) (0 : S) η (t.XS g) δ rfl hδ ha
-  have hPiInvB := varpi_redInv_eq Φ t g (δ 0) (δ 1) η hPiInv
-  have hredInv := redC_verschiebungInt_sub_teichmuller_smul Φ t g (δ 0) (δ 1) η
-  rw [hredδ 0, hredδ 1, hηb] at hPiInvB hredInv
-  refine finish ι Φ hcΦ rΦ ψ t hOD g hcg hcb hcΦg L hL δ η hu hδ ha _ _ ?_ ?_
-  · intro z hpz hPz
-    exact latticeRel_of_eq_pow_smul_etaRed ι Φ hcΦ rΦ ψ t hOD g hcg hcb hcΦg a m' 1 hn (Pi.single 1 1) _ hcoe0 z _ hR1
-      (nVarpi_nMk_smul_eq_sq_smul_etaRed ι Φ ψ t g hcg hcb (δ 1) (δb 1) (hredδ 1) z hpz hPz)
-  · intro z hpz hPz
-    exact latticeRel_of_eq_pow_smul_etaRed ι Φ hcΦ rΦ ψ t hOD g hcg hcb hcΦg a m' 0 hn (Pi.single 0 1) _ hcoe1 z _ hR0
-      (nMk_sub_eq_smul_etaRed ι Φ ψ t g hcg hcb (δ 0) (δ 1) (δb 0) (δb 1) η ηb hredInv hPiInvB z hpz hPz)
 
 end Finish2
 

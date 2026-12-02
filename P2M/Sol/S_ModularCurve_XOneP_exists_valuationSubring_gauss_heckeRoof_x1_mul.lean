@@ -108,13 +108,6 @@ theorem red_one : red A 1 = 1 := map_one _
 theorem red_X_pow (d : ℕ) : red A (PowerSeries.X ^ d) = PowerSeries.X ^ d := by
   rw [map_pow, red, PowerSeries.map_X]
 
-theorem IsPres.cross {f : LaurentSeries L} {x y x' y' : PowerSeries A} (h : IsPres f x y) (h' : IsPres f x' y') :
-    x * y' = x' * y := by
-  apply toLS_injective (A := A) (L := L)
-  unfold IsPres at h h'
-  rw [map_mul, map_mul, ← h, ← h']
-  ring
-
 theorem exists_eq_C_pow_mul {ϖ : A} (hϖ : Irreducible ϖ) {z : PowerSeries A} (hz : z ≠ 0) :
     ∃ (n : ℕ) (z' : PowerSeries A), z = PowerSeries.C (ϖ ^ n) * z' ∧ red A z' ≠ 0 := by
   classical
@@ -249,8 +242,6 @@ def gaussVS : ValuationSubring ↥K where
       rwa [show ((f⁻¹ : ↥K) : LaurentSeries L) = (f : LaurentSeries L)⁻¹ from rfl]
 
 variable {K}
-
-theorem mem_gaussVS_iff (f : ↥K) : f ∈ gaussVS K hK ↔ IsGauss A (f : LaurentSeries L) := Iff.rfl
 
 theorem inv_mem_gaussVS_of_red_ne_zero {f : ↥K} {x y : PowerSeries A} (h : IsPres (f : LaurentSeries L) x y) (hx : red A x ≠ 0) :
     f⁻¹ ∈ gaussVS K hK := by

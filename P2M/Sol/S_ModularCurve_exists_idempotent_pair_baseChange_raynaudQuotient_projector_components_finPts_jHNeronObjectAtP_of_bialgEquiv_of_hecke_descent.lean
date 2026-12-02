@@ -283,12 +283,6 @@ theorem hom_one (D : SchemeHomOver f f)
   apply eq_one_of_mul_self
   rw [← hD, L.one_mul]
 
-theorem comp_schemeHomOverComp {T T' X' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)}
-    {f' : X' ⟶ Spec (CommRingCat.of R)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) (E : SchemeHomOver f f') :
-    NeronModelInfra.schemeHomOverComp (GoodReductionJacobian.schemeHomOverComp ψ hψ x) E =
-      GoodReductionJacobian.schemeHomOverComp ψ hψ (NeronModelInfra.schemeHomOverComp x E) :=
-  Subtype.ext (Category.assoc _ _ _)
-
 end Geo
 p2m_reactivate "P2MW.S_ModularCurve_exists_idempotent_pair_baseChange_raynaudQuotient_projector_components_finPts_jHNeronObjectAtP_of_bialgEquiv_of_hecke_descent.QIdem"
 end QIdem

@@ -103,11 +103,6 @@ noncomputable def coeffEmbK (L : Type) [Field L] [CharZero L]
   map_zero' := Subtype.ext (by simp)
   map_add' b c := Subtype.ext (by simp)
 
-theorem coe_coeffEmbK (L : Type) [Field L] [CharZero L]
-    (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) (f : ↥F₀) :
-    ((coeffEmbK L F₀ f : ↥(laurentBaseChange L F₀)) : LaurentSeries L) = coeffEmb L (f : LaurentSeries ℚ) :=
-  rfl
-
 set_option maxHeartbeats 160000000 in
 set_option synthInstance.maxHeartbeats 1600000 in
 

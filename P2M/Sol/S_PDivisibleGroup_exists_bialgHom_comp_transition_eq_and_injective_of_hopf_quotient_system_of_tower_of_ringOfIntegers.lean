@@ -523,15 +523,6 @@ theorem toConv_inv_mem_mrange {p h : ℕ} (G : PDivisibleGroup R p h) (Ω : Type
   rw [← hinv]
   rfl
 
-theorem eq_comp_of_comp_symm_eq {A S' Ω : Type} [CommRing A] [Algebra R A] [CommRing S'] [Algebra R S']
-    [CommRing Ω] [Algebra R Ω] (e : A ≃ₐ[R] S') (δ : A →ₐ[R] Ω) (g : S' →ₐ[R] Ω)
-    (h : δ.comp (e.symm : S' →ₐ[R] A) = g) : δ = g.comp (e : A →ₐ[R] S') := by
-  ext z
-  have hz := DFunLike.congr_fun h (e z)
-  simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom, AlgEquiv.symm_apply_apply] at hz
-  simp only [AlgHom.comp_apply, AlgEquiv.coe_algHom]
-  exact hz
-
 theorem injective_core {p h : ℕ} [Fact p.Prime] [IsDomain R] (G : PDivisibleGroup R p h)
     (Ω : Type) [Field Ω] [IsAlgClosed Ω] [Algebra R Ω] (hR : Function.Injective (algebraMap R Ω))
     (M : Submodule ℤ_[p] (TateModule p (G.Points Ω)))

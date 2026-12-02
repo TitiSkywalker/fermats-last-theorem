@@ -39,9 +39,6 @@ variable (q : ℕ) (hq : q.Prime)
 theorem primesEquiv_place : Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) (place q hq) = ⟨q, hq⟩ := by
   simp [place]
 
-theorem natGenerator_place : Rat.HeightOneSpectrum.natGenerator (place q hq) = q :=
-  congrArg Subtype.val (primesEquiv_place q hq)
-
 theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
     (n : 𝓞 ℚ) ∈ w.asIdeal ↔ Rat.HeightOneSpectrum.natGenerator w ∣ n := by
   rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,

@@ -56,7 +56,6 @@ instance isClosedImmersion_adicThickeningι (n : ℕ) : IsClosedImmersion (adicT
     IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
   exact MorphismProperty.pullback_fst _ _ this
 
-theorem adicThickening_def (n : ℕ) : adicThickening f I n = pullback f (adicThickeningBase I n) := rfl
 theorem adicThickeningι_def (n : ℕ) : adicThickeningι f I n = pullback.fst f (adicThickeningBase I n) := rfl
 theorem adicThickeningToBase_def (n : ℕ) :
     adicThickeningToBase f I n = pullback.snd f (adicThickeningBase I n) := rfl

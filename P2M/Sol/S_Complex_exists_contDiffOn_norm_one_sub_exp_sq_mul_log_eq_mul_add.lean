@@ -92,22 +92,6 @@ lemma Φ_zmap_ne_zero (p : ℝ × ℝ) (hp : |p.2| < 1 / 2) : Φ (zmap p) ≠ 0 
     · simp [zmap_re, h0]
     · simp [zmap_im, hk, hk0]
 
-lemma zmap_eq_zero_iff (p : ℝ × ℝ) : zmap p = 0 ↔ p.1 = 0 ∧ p.2 = 0 := by
-  constructor
-  · intro h
-    have hre := congrArg Complex.re h
-    have him := congrArg Complex.im h
-    rw [zmap_re] at hre; rw [zmap_im] at him
-    simp only [Complex.zero_re, Complex.zero_im] at hre him
-    refine ⟨by linarith, ?_⟩
-    have h2π : (2 * Real.pi) ≠ 0 := by positivity
-    have : 2 * Real.pi * p.2 = 2 * Real.pi * 0 := by rw [him]; ring
-    exact mul_left_cancel₀ h2π this
-  · rintro ⟨h1, h2⟩
-    apply Complex.ext
-    · simp [zmap_re, h1]
-    · simp [zmap_im, h2]
-
 noncomputable def γ (p : ℝ × ℝ) : ℝ :=
   ‖(1 : ℂ) - Complex.exp (zmap p)‖ ^ 2 * Real.log ‖(1 : ℂ) - Complex.exp (zmap p)‖
 

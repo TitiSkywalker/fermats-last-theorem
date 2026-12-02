@@ -110,10 +110,6 @@ theorem continuous_mul_normPowChar {χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
   rw [this]
   exact hχ.mul (continuous_normPowChar F τ)
 
-theorem normPowChar_apply_of_mem_normOneIdeles (τ : ℝ) {z : (AdeleRing (𝓞 F) F)ˣ}
-    (hz : z ∈ normOneIdeles F) : normPowChar F τ z = 1 :=
-  normPowChar_eq_one_of_ideleNorm_eq_one τ ((mem_normOneIdeles_iff z).1 hz)
-
 theorem etaFst_mul_normPowChar (μ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ)
     (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (hαn : ∀ x, ((α x : ℝˣ) : ℝ) = ideleNorm F x) (τ : ℝ) (s : ℂ) :
     etaFst (μ * normPowChar F τ) α hα s = etaFst μ α hα (s + (τ : ℂ) * Complex.I) := by
@@ -204,9 +200,6 @@ theorem normPowChar_add (a b : ℝ) : normPowChar F (a + b) = normPowChar F a * 
   rw [← Complex.cpow_add _ _ hx]
   congr 1; push_cast; ring
 
-theorem normPowChar_neg_mul (a : ℝ) : normPowChar F (-a) * normPowChar F a = 1 := by
-  rw [← normPowChar_add, neg_add_cancel, normPowChar_zero]
-
 theorem ideleNorm_archUnitHom (w : InfinitePlace F) (x : (w.Completion)ˣ) :
     ideleNorm F (archUnitHom w x) = ‖(x : w.Completion)‖ ^ w.mult := by
   classical
@@ -253,14 +246,6 @@ theorem continuous_units_of_isUnitaryChar {χ : (AdeleRing (𝓞 F) F)ˣ →* �
   refine Units.continuous_iff.2 ⟨hχc, ?_⟩
   have : (fun z : (AdeleRing (𝓞 F) F)ˣ => (((χ z)⁻¹ : ℂˣ) : ℂ)) = fun z => ((χ z : ℂˣ) : ℂ)⁻¹ := by
     funext z; rw [Units.val_inv_eq_inv_val]
-  rw [this]
-  exact hχc.inv₀ fun z => (χ z).ne_zero
-
-theorem continuous_val_inv {χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
-    (hχc : Continuous fun z : (AdeleRing (𝓞 F) F)ˣ => ((χ z : ℂˣ) : ℂ)) :
-    Continuous fun z : (AdeleRing (𝓞 F) F)ˣ => ((χ⁻¹ z : ℂˣ) : ℂ) := by
-  have : (fun z : (AdeleRing (𝓞 F) F)ˣ => ((χ⁻¹ z : ℂˣ) : ℂ)) = fun z => ((χ z : ℂˣ) : ℂ)⁻¹ := by
-    funext z; rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val]
   rw [this]
   exact hχc.inv₀ fun z => (χ z).ne_zero
 

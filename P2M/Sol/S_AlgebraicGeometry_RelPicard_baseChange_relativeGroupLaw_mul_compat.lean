@@ -38,11 +38,6 @@ noncomputable def pullbackAlongComp {T T' T'' : Scheme.{u}} {t : T ⟶ Spec (Com
   (Scheme.Modules.pullbackComp (baseChangeSnd c ψ) (baseChangeSnd c φ)).app M.L ≪≫
     (Scheme.Modules.pullbackCongr (baseChangeSnd_comp c φ ψ)).app M.L
 
-noncomputable def pullbackAlongCongr {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    {t' : T' ⟶ Spec (CommRingCat.of R)} (M : RigidifiedLineBundle c ε t) {φ ψ : SchemeHomOver t' t}
-    (e : φ.1 = ψ.1) : (M.pullbackAlong φ).L ≅ (M.pullbackAlong ψ).L :=
-  eqToIso (by cases φ; cases ψ; cases e; rfl)
-
 end GrpBCLawSol
 
 open GrpBCLawSol in

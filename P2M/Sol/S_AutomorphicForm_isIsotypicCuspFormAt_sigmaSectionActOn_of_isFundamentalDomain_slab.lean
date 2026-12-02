@@ -308,11 +308,6 @@ theorem isHeckeCosetSystem_comp {U U' : Subgroup G} {g g' : G} {ι : Type*} {rep
     rw [← map_inv, ← map_mul] at hij'
     exact (hU _).1 hij'
 
-theorem heckeCosetSum_comp {L : Type} [Field L] [NumberField L] {n : ℕ}
-    (reps : Fin n → AdelicGL2 (𝓞 L) L) (θ : AdelicGL2 (𝓞 L) L → AdelicGL2 (𝓞 L) L)
-    (φ : AdelicGL2 (𝓞 L) L → ℂ) (g : AdelicGL2 (𝓞 L) L) :
-    SmoothCusp.heckeCosetSum L (θ ∘ reps) φ g = ∑ i, φ (g * θ (reps i)) := rfl
-
 end Coset
 
 section Algebraic
@@ -619,9 +614,6 @@ def actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K]
   right_inv := act_apply_inv D τ
   continuous_toFun := D.continuous_act τ
   continuous_invFun := D.continuous_act τ⁻¹
-
-theorem coe_actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K] L) :
-    (actHomeo D τ : AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = (D.act τ : RingAut (AdeleRing (𝓞 L) L)) := rfl
 
 theorem regular_adelicAddHaar : (adelicAddHaar (𝓞 L) L).Regular := by
   dsimp only [adelicAddHaar, Measure.addHaar]

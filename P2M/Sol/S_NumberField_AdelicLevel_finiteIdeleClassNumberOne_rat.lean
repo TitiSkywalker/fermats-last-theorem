@@ -86,21 +86,6 @@ lemma ideleExponentAt_eq_zero_iff (v : HeightOneSpectrum R) (x : IdeleGroup R K)
   · intro h
     rw [h, log_one]
 
-lemma ideleExponentAt_prod {ι : Type*} (v : HeightOneSpectrum R) (s : Finset ι)
-    (f : ι → IdeleGroup R K) :
-    ideleExponentAt R K v (∏ i ∈ s, f i) = ∑ i ∈ s, ideleExponentAt R K v (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.sum_insert ha, ideleExponentAt_mul, ih]
-
-lemma ideleExponentAt_pow (v : HeightOneSpectrum R) (x : IdeleGroup R K) (n : ℕ) :
-    ideleExponentAt R K v (x ^ n) = n * ideleExponentAt R K v x := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [pow_succ, ideleExponentAt_mul, ih]; push_cast; ring
-
 end ComponentExponent
 
 section FiniteSupport
@@ -113,11 +98,6 @@ private lemma eq_one_of_mul_eq_one_of_le_one {a b : ℤᵐ⁰} (hab : a * b = 1)
     _ = b := one_mul b)
   rw [hb1, mul_one] at hab
   exact hab
-
-lemma ideleEvalAt_inv (v : HeightOneSpectrum R) (x : IdeleGroup R K) :
-    ((ideleEvalAt R K v x⁻¹ : v.adicCompletion K)) =
-      ((ideleEvalAt R K v x : v.adicCompletion K))⁻¹ := by
-  rw [map_inv, Units.val_inv_eq_inv_val]
 
 theorem ideleExponentAt_eq_zero_of_integral {v : HeightOneSpectrum R} {x : IdeleGroup R K}
     (hx : Valued.v ((x : AdeleRing R K).2 v) ≤ 1)
@@ -201,16 +181,6 @@ theorem associatedFractionalIdeal_mul (x y : IdeleGroup R K) :
   intro v
   rw [ideleExponentAt_mul, zpow_add₀ (coeIdeal_asIdeal_ne_zero R K v)]
 
-theorem fractionalIdeal_eq_of_count_eq {I J : FractionalIdeal R⁰ K} (hI : I ≠ 0) (hJ : J ≠ 0)
-    (h : ∀ v : HeightOneSpectrum R, FractionalIdeal.count K v I = FractionalIdeal.count K v J) :
-    I = J :=
-  calc I = ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
-        (FractionalIdeal.count K v I) :=
-      (FractionalIdeal.finprod_heightOneSpectrum_factorization' K hI).symm
-  _ = ∏ᶠ v : HeightOneSpectrum R, (v.asIdeal : FractionalIdeal R⁰ K) ^
-        (FractionalIdeal.count K v J) := finprod_congr fun v => by rw [h v]
-  _ = J := FractionalIdeal.finprod_heightOneSpectrum_factorization' K hJ
-
 end AssociatedIdeal
 
 section ContentHom
@@ -275,21 +245,6 @@ theorem ideleExponentAt_principal (v : HeightOneSpectrum R) (u : Kˣ) :
   show log (Valued.v ((algebraMap K (AdeleRing R K) (u : K)).2 v)) = _
   rw [AdeleRing.algebraMap_snd_apply, valuedAdicCompletion_eq_valuation']
 
-theorem contentHom_principal (u : Kˣ) :
-    contentHom R K (Units.map (algebraMap K (AdeleRing R K) : K →* AdeleRing R K) u) = 1 := by
-  rw [contentHom_apply, ClassGroup.mk_eq_one_iff]
-  have key : associatedFractionalIdeal R K
-      (Units.map (algebraMap K (AdeleRing R K) : K →* AdeleRing R K) u) =
-      FractionalIdeal.spanSingleton R⁰ (u : K) := by
-    apply fractionalIdeal_eq_of_count_eq R K (associatedFractionalIdeal_ne_zero R K _)
-      (FractionalIdeal.spanSingleton_ne_zero_iff.mpr u.ne_zero)
-    intro v
-    rw [count_associatedFractionalIdeal, count_spanSingleton_eq_neg_log_valuation,
-      ideleExponentAt_principal]
-  simp only [Units.val_mk0, key]
-  rw [FractionalIdeal.coe_spanSingleton]
-  exact ⟨⟨(u : K), rfl⟩⟩
-
 end ContentHom
 
 section KernelClause
@@ -320,14 +275,6 @@ def unramifiedIdelesOutside (T : Set (HeightOneSpectrum R)) : Subgroup (IdeleGro
     unramifiedIdelesOutside R K (∅ : Set (HeightOneSpectrum R)) = unramifiedIdeles R K := by
   ext x
   simp [unramifiedIdelesOutside, unramifiedIdeles]
-
-lemma unramifiedIdelesOutside_mono {T T' : Set (HeightOneSpectrum R)} (h : T ⊆ T') :
-    unramifiedIdelesOutside R K T ≤ unramifiedIdelesOutside R K T' :=
-  fun _ hx v hv => hx v fun hvT => hv (h hvT)
-
-lemma unramifiedIdeles_le_unramifiedIdelesOutside (T : Set (HeightOneSpectrum R)) :
-    unramifiedIdeles R K ≤ unramifiedIdelesOutside R K T :=
-  fun _ hx v _ => hx v
 
 theorem ker_le_unramifiedIdeles_sup_principal :
     MonoidHom.ker (contentHom R K) ≤ unramifiedIdeles R K ⊔ principalIdeles R K := by

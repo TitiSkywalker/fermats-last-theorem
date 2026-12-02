@@ -39,9 +39,6 @@ def tr (a b c : 𝒱.ι) (hab : a < b) (hbc : b < c) : 𝒱.Idx 2 :=
     · simpa using hab
     · simpa using hbc)⟩
 
-theorem pr_val_zero (a b : 𝒱.ι) (h : a < b) : (pr 𝒱 a b h).1 0 = a := rfl
-theorem pr_val_one (a b : 𝒱.ι) (h : a < b) : (pr 𝒱 a b h).1 1 = b := rfl
-
 theorem le_inter_pr (a b : 𝒱.ι) (h : a < b) {W : Y.Opens} (ha : W ≤ 𝒱.U a) (hb : W ≤ 𝒱.U b) :
     W ≤ 𝒱.inter (pr 𝒱 a b h) := by
   unfold Scheme.OrderedAffineCover.inter

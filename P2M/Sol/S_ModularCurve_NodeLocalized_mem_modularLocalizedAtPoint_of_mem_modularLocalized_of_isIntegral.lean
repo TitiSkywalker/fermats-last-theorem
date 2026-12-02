@@ -45,18 +45,6 @@ abbrev ev (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : ↥(R₀ q A red a 
   ⟨modularEval (1 * q) (coeffSubring A K) p,
     modularEval_mem_modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) p⟩
 
-def evHom : MvPolynomial (Fin 2) ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
-  (modularEval (1 * q) (coeffSubring A K)).codRestrict (R₀ q A red a K)
-    (modularEval_mem_modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q))
-
-theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A red a K p = ev q A red a K p := rfl
-
-def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
-  (evHom q A red a K).comp MvPolynomial.C
-
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
-
 end Defs
 
 section RedLemmas

@@ -41,10 +41,6 @@ theorem mem_ordIdeal_of_coeff {n : ℕ} {a : MvPowerSeries τ R}
     (h : ∀ e : τ →₀ ℕ, e.degree < n → coeff e a = 0) : a ∈ ordIdeal τ R n :=
   nat_le_order fun e he => h e he
 
-theorem mem_ordIdeal_iff_coeff {n : ℕ} {a : MvPowerSeries τ R} :
-    a ∈ ordIdeal τ R n ↔ ∀ e : τ →₀ ℕ, e.degree < n → coeff e a = 0 :=
-  ⟨fun ha _ he => coeff_eq_zero_of_mem_ordIdeal ha he, mem_ordIdeal_of_coeff⟩
-
 theorem ordIdeal_antitone {m n : ℕ} (h : m ≤ n) : ordIdeal τ R n ≤ ordIdeal τ R m :=
   fun _ ha => le_trans (ENat.coe_le_coe.mpr h) ha
 
@@ -145,12 +141,6 @@ theorem hasFiniteSupport_linear {c : σ → MvPowerSeries τ R} (hc : HasSubst c
     Function.HasFiniteSupport fun s => coeff (Finsupp.single s 1) g * coeff e (c s) :=
   (hc.coeff_zero e).subset (Function.support_mul_subset_right _ _)
 
-theorem coeff_subst_eq_sum_linear [Fintype σ] {n : ℕ} (hn : 1 ≤ n)
-    {c : σ → MvPowerSeries τ R} (hc : HasSubst c) (hcn : ∀ s, c s ∈ ordIdeal τ R n)
-    {g : MvPowerSeries σ R} (hg : g.constantCoeff = 0) {e : τ →₀ ℕ} (he : e.degree ≤ n) :
-    coeff e (subst c g) = ∑ s, coeff (Finsupp.single s 1) g * coeff e (c s) := by
-  rw [coeff_subst_eq_finsum_linear hn hc hcn hg he, finsum_eq_sum_of_fintype]
-
 theorem subst_sub_add_mem_ordIdeal_succ {n : ℕ} (hn : 1 ≤ n) {c c₁ c₂ : σ → MvPowerSeries τ R}
     (hc : HasSubst c) (hc₁ : HasSubst c₁) (hc₂ : HasSubst c₂)
     (hcn : ∀ s, c s ∈ ordIdeal τ R n) (hc₁n : ∀ s, c₁ s ∈ ordIdeal τ R n)
@@ -232,11 +222,6 @@ theorem neg_eq_wittSMulPt (x : WittLaw.seriesPoint p R τ) :
 theorem InI.neg {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) : InI n (-x) := by
   rw [neg_eq_wittSMulPt]
   exact hx.wittSMulPt _
-
-theorem InI.sub {n : ℕ} {x y : WittLaw.seriesPoint p R τ} (hx : InI n x) (hy : InI n y) :
-    InI n (x - y) := by
-  rw [sub_eq_add_neg]
-  exact hx.add hy.neg
 
 theorem InI.sum {n : ℕ} {ι : Type*} (s : Finset ι) {x : ι → WittLaw.seriesPoint p R τ}
     (hx : ∀ i ∈ s, InI n (x i)) : InI n (∑ i ∈ s, x i) :=
@@ -675,11 +660,6 @@ theorem relPt_add [CharP R p] {N : ℕ} (c : Fin N → Fin d → Fin d → R)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [Pi.add_apply, frobPt_iterate_map_add, map_add]
-
-theorem InI.relPt [CharP R p] {n N : ℕ} (c : Fin N → Fin d → Fin d → R)
-    {u : Fin d → WittLaw.seriesPoint p R τ} (hu : ∀ i, InI n (u i)) (l : Fin d) :
-    InI n (relPt c u l) :=
-  (hu l).verPt.sub (InI.sum _ fun i _ => InI.sum _ fun m _ => ((hu i).frobPt_iterate' m).teichPt _)
 
 theorem coeff_relPt_sub_mem [CharP R p] {n : ℕ} (hn : 1 ≤ n) {N : ℕ} (hN : 0 < N)
     (c : Fin N → Fin d → Fin d → R) {u : Fin d → WittLaw.seriesPoint p R τ}

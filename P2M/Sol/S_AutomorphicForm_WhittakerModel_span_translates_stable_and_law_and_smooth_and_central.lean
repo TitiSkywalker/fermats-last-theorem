@@ -30,14 +30,6 @@ theorem translate_mem_span (f : G → ℂ) (h : G) {W : G → ℂ}
       have : (fun g : G => (a • W) (g * h)) = a • fun g : G => W (g * h) := rfl
       rw [this]; exact Submodule.smul_mem _ a h₁
 
-theorem span_le_span_of_mem (f W₀ : G → ℂ)
-    (h₀ : f ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h'))) :
-    Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h')) ≤
-      Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h')) := by
-  refine Submodule.span_le.mpr ?_
-  rintro _ ⟨h, rfl⟩
-  exact translate_mem_span W₀ h h₀
-
 theorem law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a * g) = χ * f g) {W : G → ℂ}
     (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
     ∀ g : G, W (a * g) = χ * W g := by

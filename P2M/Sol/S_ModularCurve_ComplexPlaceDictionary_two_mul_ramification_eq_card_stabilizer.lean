@@ -294,8 +294,6 @@ theorem qL_smul {a : ℤ} (c : ℂ) (f : ModularForm (CongruenceSubgroup.Gamma0 
 theorem qL_mcast {a b : ℤ} (h : a = b) (f : ModularForm (CongruenceSubgroup.Gamma0 N) a) :
     qL (ModularForm.mcast h f) = qL f := rfl
 
-theorem qL_res (N : ℕ) {k : ℤ} (f : ModularForm 𝒮ℒ k) : qL (res N f) = qL₁ f := rfl
-
 theorem qL_liftN (N : ℕ) [NeZero N] {k : ℤ} (f : ModularForm 𝒮ℒ k) :
     qL (liftN N f) = qExpand ℂ N (qL₁ f) := by
   rw [qL, coe_liftN]

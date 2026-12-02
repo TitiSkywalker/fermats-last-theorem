@@ -154,20 +154,6 @@ theorem casimir1_smul (z : ℂ) (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :
   funext g
   simp only [WhittakerBlock.casimir1, archDeriv_smul, Pi.smul_apply, smul_eq_mul, Finset.mul_sum]
 
-theorem casimir1_eq_sum (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :
-    WhittakerBlock.casimir1 φ = ∑ i : Fin 3, WhittakerBlock.archDeriv i i φ := by
-  funext g; simp only [WhittakerBlock.casimir1, Finset.sum_apply]
-
-theorem casimir2_eq_sum (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :
-    WhittakerBlock.casimir2 φ =
-      ∑ i : Fin 3, ∑ j : Fin 3, WhittakerBlock.archDeriv i j (WhittakerBlock.archDeriv j i φ) := by
-  funext g; simp only [WhittakerBlock.casimir2, Finset.sum_apply]
-
-theorem casimir3_eq_sum (φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) :
-    WhittakerBlock.casimir3 φ = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3,
-      WhittakerBlock.archDeriv i j (WhittakerBlock.archDeriv j k (WhittakerBlock.archDeriv k i φ)) := by
-  funext g; simp only [WhittakerBlock.casimir3, Finset.sum_apply]
-
 end DichoSkel39953e9d
 
 theorem solution

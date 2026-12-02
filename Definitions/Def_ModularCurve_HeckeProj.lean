@@ -27,15 +27,6 @@ theorem heckeProj_heckeGen_of_dvd (ℓ : Nat.Primes) (h : (ℓ : ℕ) ∣ N) :
 theorem heckeProj_C (c : ℤ) : heckeProj N (MvPolynomial.C c) = algebraMap ℤ (CuspForm.heckeAlgebra N 2 ∅) c := by
   simp [heckeProj]
 
-theorem ringHom_ext_heckeProj {R : Type*} [Ring R] {f g : CuspForm.heckeAlgebra N 2 ∅ →+* R}
-    (h : ∀ ℓ : Nat.Primes, f (heckeProjGen N ℓ) = g (heckeProjGen N ℓ)) :
-    f.comp (heckeProj N) = g.comp (heckeProj N) := by
-  apply MvPolynomial.ringHom_ext
-  · intro c
-    rw [RingHom.comp_apply, RingHom.comp_apply, heckeProj_C, eq_intCast, map_intCast, map_intCast]
-  · intro ℓ
-    simpa [heckeProj, heckeProjGen] using h ℓ
-
 end ModularCurve
 
 end

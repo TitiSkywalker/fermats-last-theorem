@@ -40,15 +40,6 @@ namespace P2mModpES
 
 variable (N : ℕ) [NeZero N]
 
-theorem heckeOperatorHom_smul (ℓ : ℕ) [NeZero ℓ] (c : ℂ) (φ : Additive (Gamma0 N) →+ ℂ) :
-    HeckeEis.heckeOperatorHom N ℓ ℂ (c • φ) = c • HeckeEis.heckeOperatorHom N ℓ ℂ φ := by
-  refine AddMonoidHom.ext fun g => ?_
-  have h1 := HeckeEis.heckeOperatorHom_apply N ℓ ℂ (c • φ) (Additive.toMul g)
-  have h2 := HeckeEis.heckeOperatorHom_apply N ℓ ℂ φ (Additive.toMul g)
-  simp only [ofMul_toMul] at h1 h2
-  rw [h1, AddMonoidHom.smul_apply, h2, Finset.smul_sum]
-  rfl
-
 abbrev PC := ↥(parabolicHoms ℂ (Gamma0 N) ℂ)
 
 abbrev L := ↥(parabolicHoms ℤ (Gamma0 N) ℤ)

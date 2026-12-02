@@ -50,39 +50,10 @@ theorem genSet_modPMod_eq_image (N : ℕ) (k : ℤ) :
   · rintro ⟨_, ⟨f, a, ha, rfl⟩, rfl⟩
     exact ⟨f, a, ha, ι_mk_intCast p F a⟩
 
-theorem genSet_modPCusp_eq_image (N : ℕ) (k : ℤ) :
-    {φ : PowerSeries F | ∃ (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) (a : ℕ → ℤ),
-      (∀ n, ModularFormClass.qCoeff f n = (a n : ℂ)) ∧ φ = PowerSeries.mk fun n => ((a n : ℤ) : F)} =
-    ι p F '' {φ : PowerSeries (ZMod p) | ∃ (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) (a : ℕ → ℤ),
-      (∀ n, ModularFormClass.qCoeff f n = (a n : ℂ)) ∧ φ = PowerSeries.mk fun n => ((a n : ℤ) : ZMod p)} := by
-  ext φ
-  constructor
-  · rintro ⟨f, a, ha, rfl⟩
-    exact ⟨_, ⟨f, a, ha, rfl⟩, ι_mk_intCast p F a⟩
-  · rintro ⟨_, ⟨f, a, ha, rfl⟩, rfl⟩
-    exact ⟨f, a, ha, ι_mk_intCast p F a⟩
-
 theorem modPMod_eq_span_image (N : ℕ) (k : ℤ) :
     ModPForms.modPMod N k F =
       Submodule.span F (ι p F '' (ModPForms.modPMod N k (ZMod p) : Set (PowerSeries (ZMod p)))) := by
   rw [ModPForms.modPMod, ModPForms.modPMod, span_image_span, genSet_modPMod_eq_image]
-
-theorem modPCusp_eq_span_image (N : ℕ) (k : ℤ) :
-    ModPForms.modPCusp N k F =
-      Submodule.span F (ι p F '' (ModPForms.modPCusp N k (ZMod p) : Set (PowerSeries (ZMod p)))) := by
-  rw [ModPForms.modPCusp, ModPForms.modPCusp, span_image_span, genSet_modPCusp_eq_image]
-
-theorem modPMod_le_modPMod_of_zmod (N : ℕ) (k : ℤ) (N' : ℕ) (k' : ℤ)
-    (h : ModPForms.modPMod N k (ZMod p) ≤ ModPForms.modPMod N' k' (ZMod p)) :
-    ModPForms.modPMod N k F ≤ ModPForms.modPMod N' k' F := by
-  rw [modPMod_eq_span_image p F N k, modPMod_eq_span_image p F N' k']
-  exact Submodule.span_mono (Set.image_mono h)
-
-theorem modPCusp_le_modPCusp_of_zmod (N : ℕ) (k : ℤ) (N' : ℕ) (k' : ℤ)
-    (h : ModPForms.modPCusp N k (ZMod p) ≤ ModPForms.modPCusp N' k' (ZMod p)) :
-    ModPForms.modPCusp N k F ≤ ModPForms.modPCusp N' k' F := by
-  rw [modPCusp_eq_span_image p F N k, modPCusp_eq_span_image p F N' k']
-  exact Submodule.span_mono (Set.image_mono h)
 
 section Coordinates
 variable (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [CharP F p]
@@ -120,55 +91,15 @@ theorem coordPS_mem_of_mem_span_image (lam : F →+ ZMod p)
   | add y z _ _ hy hz => intro c; rw [smul_add, map_add]; exact S.add_mem (hy c) (hz c)
   | smul c' y _ hy => intro c; rw [smul_smul]; exact hy (c * c')
 
-theorem eq_zero_of_forall_coordPS_eq_zero {B : Type} (lam : B → (F →+ ZMod p))
-    (hdet : ∀ c : F, (∀ b, lam b c = 0) → c = 0) (φ : PowerSeries F)
-    (h : ∀ b, coordPS p F (lam b) φ = 0) : φ = 0 := by
-  ext n
-  rw [map_zero]
-  refine hdet _ fun b => ?_
-  have := congrArg (PowerSeries.coeff n) (h b)
-  rwa [coeff_coordPS, map_zero] at this
-
-theorem exists_coord_family :
-    ∃ (B : Type) (lam : B → (F →+ ZMod p)),
-      (∀ b (t : ZMod p) (c : F), lam b ((ZMod.castHom (dvd_refl p) F t) * c) = t * lam b c) ∧
-      (∀ c : F, (∀ b, lam b c = 0) → c = 0) := by
-  letI : Algebra (ZMod p) F := ZMod.algebra F p
-  let bs := Module.Free.chooseBasis (ZMod p) F
-  refine ⟨Module.Free.ChooseBasisIndex (ZMod p) F, fun b => (bs.coord b).toAddMonoidHom, ?_, ?_⟩
-  · intro b t c
-    show bs.coord b (algebraMap (ZMod p) F t * c) = t * bs.coord b c
-    rw [← Algebra.smul_def, map_smul, smul_eq_mul]
-  · intro c hc
-    exact bs.forall_coord_eq_zero_iff.mp hc
-
 end Coordinates
 
 section Transfer
 variable (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [CharP F p]
 
-theorem forall_eq_zero_of_sum_eq_zero_of_forall_zmod (N : ℕ) {r : ℕ} (κ : Fin r → ℤ)
-    (h : ∀ ψ : Fin r → PowerSeries (ZMod p),
-      (∀ a, ψ a ∈ ModPForms.modPMod N (κ a) (ZMod p)) → ∑ a, ψ a = 0 → ∀ a, ψ a = 0)
-    (φ : Fin r → PowerSeries F) (hφ : ∀ a, φ a ∈ ModPForms.modPMod N (κ a) F) (hsum : ∑ a, φ a = 0) :
-    ∀ a, φ a = 0 := by
-  obtain ⟨B, lam, hlam, hdet⟩ := exists_coord_family p F
-  intro a
-  refine eq_zero_of_forall_coordPS_eq_zero p F lam hdet (φ a) fun b => ?_
-  refine h (fun a' => coordPS p F (lam b) (φ a')) (fun a' => ?_) ?_ a
-  · refine coordPS_mem_of_mem_span_image p F (lam b) (hlam b) _ (φ a') ?_
-    rw [← modPMod_eq_span_image p F N (κ a')]
-    exact hφ a'
-  · rw [← map_sum, hsum, map_zero]
-
 end Transfer
 
 section Reconstruct
 variable (p : ℕ) [Fact p.Prime] (F : Type) [Field F] [CharP F p]
-
-theorem ι_smul (t : ZMod p) (s : PowerSeries (ZMod p)) :
-    ι p F (t • s) = (ZMod.castHom (dvd_refl p) F t) • ι p F s := by
-  rw [PowerSeries.smul_eq_C_mul, map_mul, PowerSeries.map_C, ← PowerSeries.smul_eq_C_mul]
 
 theorem mem_span_image_of_forall_coordPS_mem (T : Submodule (ZMod p) (PowerSeries (ZMod p)))
     (φ : PowerSeries F) (hfin : φ ∈ Submodule.span F (Set.range (ι p F)))

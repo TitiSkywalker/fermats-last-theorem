@@ -70,12 +70,6 @@ theorem eulerChar_congr {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec 
   obtain ⟨⟨e0⟩, ⟨e1⟩⟩ := nonempty_linearEquiv_of_iso x 𝒱 e
   rw [e0.finrank_eq, e1.finrank_eq]
 
-theorem finrank_H1_congr {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
-    (𝒱 : X.TwoAffineOpenCover) {M M' : X.Modules} (e : M ≅ M') :
-    Module.finrank k (𝒱.sectionsOf x M).H1 = Module.finrank k (𝒱.sectionsOf x M').H1 := by
-  obtain ⟨-, ⟨e1⟩⟩ := nonempty_linearEquiv_of_iso x 𝒱 e
-  exact e1.finrank_eq
-
 def isoPullbackInvOfIso {X Y : Scheme.{u}} (φ : X ≅ Y) {M : X.Modules} {N : Y.Modules}
     (e : M ≅ (Scheme.Modules.pullback φ.hom).obj N) : N ≅ (Scheme.Modules.pullback φ.inv).obj M :=
   ((Scheme.Modules.pullbackId Y).app N).symm ≪≫
@@ -153,20 +147,6 @@ theorem nonempty_chartModule_iso (r : ℕ) {e : ℕ} (D : RelEffCartierDiv c e t
 
 include hεU in
 
-theorem exists_cover_chart_of_cover (r : ℕ) {e : ℕ} (D : RelEffCartierDiv c e t) (hDU : D.SupportedIn U)
-    (𝒱 : (pullback c x).TwoAffineOpenCover) :
-    ∃ 𝒲 : (pullback (pullback.snd c t) s).TwoAffineOpenCover,
-      Nonempty ((𝒲.sectionsOf (fibreAt c t s) (fibreModule c t s (sectionTwist c ε t r ⊗ D.idealModule))).H0 ≃ₗ[k]
-        (𝒱.sectionsOf (pullback.snd c x) (sectionTwist c ε x r ⊗ (D.pullbackAlong s hx).idealModule)).H0) ∧
-      Nonempty ((𝒲.sectionsOf (fibreAt c t s) (fibreModule c t s (sectionTwist c ε t r ⊗ D.idealModule))).H1 ≃ₗ[k]
-        (𝒱.sectionsOf (pullback.snd c x) (sectionTwist c ε x r ⊗ (D.pullbackAlong s hx).idealModule)).H1) := by
-  obtain ⟨eM⟩ := nonempty_chartModule_iso c t s x hx U ε hεU r D hDU
-  obtain ⟨𝒲, -, -, h0, h1⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
-    (fibreAt c t s) (pullback.snd c x) (fibreIso c t s x hx) (fibreIso_hom_snd c t s x hx) 𝒱 _ _ eM
-  exact ⟨𝒲, h0, h1⟩
-
-include hεU in
-
 theorem exists_cover_of_cover_chart (r : ℕ) {e : ℕ} (D : RelEffCartierDiv c e t) (hDU : D.SupportedIn U)
     (𝒲 : (pullback (pullback.snd c t) s).TwoAffineOpenCover) :
     ∃ 𝒱 : (pullback c x).TwoAffineOpenCover,
@@ -179,20 +159,6 @@ theorem exists_cover_of_cover_chart (r : ℕ) {e : ℕ} (D : RelEffCartierDiv c 
     (pullback.snd c x) (fibreAt c t s) (fibreIso c t s x hx).symm (fibreIso_inv_fibreAt c t s x hx) 𝒲 _ _
     (isoPullbackInvOfIso (fibreIso c t s x hx) eM)
   exact ⟨𝒱, ⟨h0.symm⟩, ⟨h1.symm⟩⟩
-
-omit [IsSeparated c] [SmoothOfRelativeDimension 1 (U.ι ≫ c)] in
-include hx in
-
-theorem exists_cover_of_cover_unit (𝒲 : (pullback (pullback.snd c t) s).TwoAffineOpenCover) :
-    ∃ 𝒱 : (pullback c x).TwoAffineOpenCover,
-      Module.finrank k (𝒲.sectionsOf (fibreAt c t s) (𝟙_ _)).H0
-          = Module.finrank k (𝒱.sectionsOf (pullback.snd c x) (𝟙_ _)).H0 ∧
-        Module.finrank k (𝒲.sectionsOf (fibreAt c t s) (𝟙_ _)).H1
-          = Module.finrank k (𝒱.sectionsOf (pullback.snd c x) (𝟙_ _)).H1 := by
-  obtain ⟨𝒱, -, -, ⟨e0⟩, ⟨e1⟩⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
-    (pullback.snd c x) (fibreAt c t s) (fibreIso c t s x hx).symm (fibreIso_inv_fibreAt c t s x hx) 𝒲 _ _
-    (isoPullbackInvOfIso (fibreIso c t s x hx) (fibreUnitIso c t s x hx))
-  exact ⟨𝒱, e0.finrank_eq.symm, e1.finrank_eq.symm⟩
 
 omit [IsSeparated c] [SmoothOfRelativeDimension 1 (U.ι ≫ c)] in
 include hx in

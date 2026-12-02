@@ -108,9 +108,6 @@ theorem A_inv (w : v.Extension (𝓞 L)) (a : (L ⊗[K] v.adicCompletion K)ˣ) :
   simp only [A, comp_inv, Units.val_inv_eq_inv_val, map_inv₀]
   exact WithZero.log_inv _
 
-theorem A_one (w : v.Extension (𝓞 L)) : A K L v w 1 = 0 := by
-  simp only [A, TwistedUnipotentTerm.semiLocalUnitComponent, map_one, Units.val_one, WithZero.log_one]
-
 theorem mem_integralUnits_iff (z : (L ⊗[K] v.adicCompletion K)ˣ) :
     z ∈ AutomorphicForm.TransversalMeasure.integralUnits K L v ↔ ∀ w, A K L v w z = 0 := by
   rw [(TwistedUnipotentTerm.isCompact_isOpen_integralUnits_and_mem_iff_forall_valued_eq_one K L v).2.2]

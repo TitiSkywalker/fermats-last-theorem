@@ -42,59 +42,15 @@ def Θ : Loc D →+* k :=
 @[scoped simp] theorem Θ_algebraMap (f : D.FreeAlg) : Θ D (algebraMap D.FreeAlg (Loc D) f) = D.thetaTilde f :=
   IsLocalization.lift_eq _ f
 
-theorem Θ_algebraMap_base (a : 𝒪) : Θ D (algebraMap 𝒪 (Loc D) a) = algebraMap 𝒪 k a := by
-  rw [IsScalarTower.algebraMap_apply 𝒪 D.FreeAlg (Loc D), Θ_algebraMap, AlgHom.commutes]
-
-theorem Θ_X (g : D.Gen) : Θ D (algebraMap D.FreeAlg (Loc D) (MvPolynomial.X g)) = D.θbar g := by
-  rw [Θ_algebraMap]
-  show MvPolynomial.aeval D.θbar (MvPolynomial.X g) = D.θbar g
-  exact MvPolynomial.aeval_X _ g
-
-theorem isUnit_iff_Θ_ne_zero (z : Loc D) : IsUnit z ↔ Θ D z ≠ 0 := by
-  constructor
-  · intro hz h0
-    exact not_isUnit_zero (h0 ▸ hz.map (Θ D))
-  · intro hz
-    obtain ⟨⟨f, s⟩, rfl⟩ := IsLocalization.mk'_surjective D.mTheta.primeCompl z
-    apply (IsLocalization.AtPrime.isUnit_mk'_iff (Loc D) D.mTheta f s).mpr
-    rw [mem_primeCompl_iff]
-    intro hf
-    apply hz
-    show Θ D (IsLocalization.mk' (Loc D) f s) = 0
-    rw [Θ, IsLocalization.lift_mk'_spec]
-    show D.thetaTilde f = D.thetaTilde s * 0
-    rw [hf, mul_zero]
-
-theorem isUnit_algebraMap_of_ne (f : D.FreeAlg) (hf : D.thetaTilde f ≠ 0) :
-    IsUnit (algebraMap D.FreeAlg (Loc D) f) :=
-  (isUnit_iff_Θ_ne_zero D _).mpr (by rwa [Θ_algebraMap])
-
-theorem mem_maximalIdeal_iff_Θ_eq_zero (z : Loc D) : z ∈ maximalIdeal (Loc D) ↔ Θ D z = 0 := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_Θ_ne_zero, not_not]
-
 end Residue
 
 section LocMod
 
 variable {R : Type} [CommRing R] {S : Submonoid R} {M : Type} [AddCommGroup M] [Module R M]
 
-theorem mk_eq_zero_iff (m : M) (s : S) :
-    LocalizedModule.mk m s = 0 ↔ ∃ u : S, (u : R) • m = 0 := by
-  rw [← LocalizedModule.zero_mk s, LocalizedModule.mk_eq]
-  simp only [smul_zero, Submonoid.smul_def]
-  constructor
-  · rintro ⟨u, hu⟩
-    exact ⟨u * s, by rw [Submonoid.coe_mul, mul_smul]; exact hu⟩
-  · rintro ⟨u, hu⟩
-    exact ⟨u, by rw [smul_comm, hu, smul_zero]⟩
-
 theorem isUnit_smul_loc (s : S) :
     IsUnit (algebraMap R (Module.End R (LocalizedModule S M)) s) :=
   IsLocalizedModule.map_units (LocalizedModule.mkLinearMap S M) s
-
-theorem smul_loc_injective (s : S) {x y : LocalizedModule S M} (h : (s : R) • x = (s : R) • y) :
-    x = y :=
-  (Module.End.isUnit_iff _).mp (isUnit_smul_loc (M := M) s) |>.1 h
 
 end LocMod
 
@@ -220,8 +176,6 @@ theorem C_smul_N (a : 𝒪) (x : N♯) : (MvPolynomial.C a : FE) • x = a • x
     toCar (A := 𝒪) (modN DV DE σ hop) (ofCar (A := 𝒪) (modN DV DE σ hop) x) = x := rfl
 theorem toCar_add (y y' : DV.ML) : toCar (A := 𝒪) (modN DV DE σ hop) (y + y') =
     toCar (A := 𝒪) (modN DV DE σ hop) y + toCar (A := 𝒪) (modN DV DE σ hop) y' := rfl
-theorem toCar_smulO (a : 𝒪) (y : DV.ML) : toCar (A := 𝒪) (modN DV DE σ hop) (a • y) =
-    a • toCar (A := 𝒪) (modN DV DE σ hop) y := rfl
 theorem toCar_injective : Function.Injective (toCar (A := 𝒪) (modN DV DE σ hop)) := fun _ _ h => h
 
 def ren : FV →ₐ[𝒪] FE := MvPolynomial.rename (fun g => σ (Sum.inl g))

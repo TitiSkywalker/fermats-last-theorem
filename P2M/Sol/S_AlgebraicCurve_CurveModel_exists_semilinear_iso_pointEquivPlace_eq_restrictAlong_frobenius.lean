@@ -95,10 +95,6 @@ def twistModel : CurveModel K (Twist F σ) where
 
 @[scoped simp] theorem twistModel_C : (twistModel M σ).C = M.C := rfl
 @[scoped simp] theorem twistModel_toBase : (twistModel M σ).toBase = M.toBase ≫ Spec.map σ.toCommRingCatIso.hom := rfl
-theorem twistModel_placeOfPoint (x : closedPoints M.C) :
-    ((twistModel M σ).placeOfPoint x).toValuationSubring = ((M.placeOfPoint x).toValuationSubring : ValuationSubring F) :=
-  rfl
-
 end TwistModel
 
 section Root

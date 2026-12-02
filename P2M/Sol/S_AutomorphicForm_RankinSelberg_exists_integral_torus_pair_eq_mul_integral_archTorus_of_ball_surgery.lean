@@ -140,21 +140,6 @@ theorem kinf_eq_self_of_glFin_eq_one {g : AdelicGL2 (𝓞 K) K} (hg : glFin (�
 theorem kinf_mul_of_glArch_eq_one (g k' : AdelicGL2 (𝓞 K) K) (hk' : glArch (𝓞 K) K k' = 1) : kinf (g * k') = kinf g := by
   rw [kinf_eq, kinf_eq, map_mul, hk', mul_one]
 
-theorem glFin_eq_one_of_mem_maximalCompactAt_empty {g : AdelicGL2 (𝓞 K) K} (hg : g ∈ maximalCompactAt K ∅) :
-    glFin (𝓞 K) K g = 1 := by
-  have h := (mem_maximalCompactAt_iff.1 hg).2
-  refine Matrix.GeneralLinearGroup.ext fun i j => RestrictedProduct.ext _ _ fun v => ?_
-  have hv := congrArg (fun m : GL (Fin 2) (v.adicCompletion K) => (m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j)
-    (h v (Finset.notMem_empty v))
-  beta_reduce at hv
-  rw [finComponent_apply] at hv
-  refine hv.trans ?_
-  rw [Units.val_one, Units.val_one]
-  by_cases hij : i = j
-  · subst hij
-    rw [Matrix.one_apply_eq, Matrix.one_apply_eq]; rfl
-  · rw [Matrix.one_apply_ne hij, Matrix.one_apply_ne hij]; rfl
-
 section Meas
 
 theorem ae_partAt_eq (S : Finset (HeightOneSpectrum (𝓞 K))) :
@@ -200,14 +185,6 @@ def Qf (t : (AdeleRing (𝓞 K) K)ˣ) : ℝ := ∏ᶠ v : HeightOneSpectrum (�
 theorem snd_ne_zero (t : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) : ((t : AdeleRing (𝓞 K) K)).2 v ≠ 0 :=
   (Valuation.ne_zero_iff _).mp (NumberField.Idele.valued_snd_ne_zero K v t)
 
-theorem Qf_pos (t : (AdeleRing (𝓞 K) K)ˣ) : 0 < Qf t :=
-  finprod_induction (fun r : ℝ => 0 < r) one_pos (fun _ _ => mul_pos) fun v => norm_pos_iff.mpr (snd_ne_zero t v)
-
-theorem prod_archnorm_pos (t : (AdeleRing (𝓞 K) K)ˣ) : 0 < ∏ pl : InfinitePlace K, ‖((t : AdeleRing (𝓞 K) K)).1 pl‖ ^ pl.mult := by
-  have h := NumberField.TateGlobal.ideleNorm_pos (F := K) t
-  rw [ideleNorm_eq_prod_mul_finprod] at h
-  exact pos_of_mul_pos_left h (Qf_pos t).le
-
 theorem ideleNorm_partAt_empty (t : (AdeleRing (𝓞 K) K)ˣ) :
     NumberField.TateGlobal.ideleNorm K (NumberField.Idele.partAt K ∅ t) = ∏ pl : InfinitePlace K, ‖((t : AdeleRing (𝓞 K) K)).1 pl‖ ^ pl.mult := by
   rw [ideleNorm_eq_prod_mul_finprod]
@@ -229,19 +206,9 @@ theorem Qf_eq_prod_of_partAt_eq (S : Finset (HeightOneSpectrum (𝓞 K))) {t : (
   by_contra hvS
   exact hv (show (fun v => ‖((t : AdeleRing (𝓞 K) K)).2 v‖) v = 1 by simp only [hmem v (by simpa using hvS), norm_one])
 
-theorem fst_ne_zero (t : (AdeleRing (𝓞 K) K)ˣ) (pl : InfinitePlace K) : ((t : AdeleRing (𝓞 K) K)).1 pl ≠ 0 := by
-  intro h0
-  have h : (((t : AdeleRing (𝓞 K) K)) * ((t⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 pl = 1 := by rw [t.mul_inv]; rfl
-  rw [show (((t : AdeleRing (𝓞 K) K)) * ((t⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 pl =
-      ((t : AdeleRing (𝓞 K) K)).1 pl * (((t⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 pl from rfl, h0, zero_mul] at h
-  exact zero_ne_one h
-
 theorem partAt_empty_snd (t : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
     ((NumberField.Idele.partAt K ∅ t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = 1 :=
   NumberField.Idele.partAt_snd_of_not_mem K ∅ t (Finset.notMem_empty v)
-
-theorem partAt_empty_snd' (t : (AdeleRing (𝓞 K) K)ˣ) : ((NumberField.Idele.partAt K ∅ t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = 1 :=
-  RestrictedProduct.ext _ _ fun v => partAt_empty_snd t v
 
 theorem partAt_empty_mul_of_fst_eq_one (t ρ : (AdeleRing (𝓞 K) K)ˣ) (hρ : ((ρ : AdeleRing (𝓞 K) K)).1 = 1) :
     NumberField.Idele.partAt K ∅ (t * ρ) = NumberField.Idele.partAt K ∅ t := by

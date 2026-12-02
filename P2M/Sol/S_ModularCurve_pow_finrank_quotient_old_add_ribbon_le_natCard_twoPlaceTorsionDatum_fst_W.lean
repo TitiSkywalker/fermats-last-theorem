@@ -209,19 +209,6 @@ theorem five_le_of_dvd_sub_one {p q : ℕ} (hp : p.Prime) (hp2 : p ≠ 2) (hq : 
 
 variable {L : Type*} [AddCommGroup L] [Module HeckeAlg L]
 
-theorem finite_quotient (p : ℕ) (hp : p.Prime) (𝔪 : Ideal HeckeAlg) [Module.Finite ℤ L]
-    (hpm : (p : HeckeAlg) ∈ 𝔪) : Finite (L ⧸ (𝔪 • (⊤ : Submodule HeckeAlg L))) := by
-  haveI : AddGroup.FG L := (Module.Finite.iff_addGroup_fg).mp inferInstance
-  haveI : AddGroup.FG (L ⧸ (𝔪 • (⊤ : Submodule HeckeAlg L))) :=
-    AddGroup.fg_of_surjective (f := (Submodule.mkQ (𝔪 • (⊤ : Submodule HeckeAlg L))).toAddMonoidHom)
-      (Submodule.mkQ_surjective _)
-  refine AddCommGroup.finite_of_fg_torsion _ fun v => ?_
-  refine isOfFinAddOrder_iff_nsmul_eq_zero.mpr ⟨p, hp.pos, ?_⟩
-  obtain ⟨l, rfl⟩ := Submodule.mkQ_surjective (𝔪 • (⊤ : Submodule HeckeAlg L)) v
-  rw [← map_nsmul, ← Nat.cast_smul_eq_nsmul HeckeAlg p l, Submodule.mkQ_apply,
-    Submodule.Quotient.mk_eq_zero]
-  exact Submodule.smul_mem_smul hpm Submodule.mem_top
-
 end Arith
 
 section Groth

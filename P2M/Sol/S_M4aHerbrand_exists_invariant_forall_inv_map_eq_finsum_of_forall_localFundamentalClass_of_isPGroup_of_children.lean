@@ -109,8 +109,6 @@ noncomputable def eLin : X.V ≃ₗ[k] Representation.invariants (Y.ρ.comp S.su
         obtain ⟨x, hx⟩ := (hrange c).mpr (fun s hs => by simpa using hc ⟨s, hs⟩)
         exact ⟨x, Subtype.ext hx⟩⟩
 
-theorem eLin_apply_val (x : X.V) : ((eLin S ι X Y j hinj hrange x : Representation.invariants (Y.ρ.comp S.subtype)) : Y.V) = j.hom x := rfl
-
 theorem jhom_rho (g : G) (x : X.V) : j.hom (X.ρ (ι (QuotientGroup.mk g)) x) = Y.ρ g (j.hom x) := by
   have := Representation.IntertwiningMap.isIntertwining _ _ j.hom g x
   simpa using this
@@ -124,8 +122,6 @@ noncomputable def eIso : Rep.res ι.toMonoidHom X ≅ Y.quotientToInvariants S :
       apply Subtype.ext
       change j.hom (X.ρ (ι.toMonoidHom (QuotientGroup.mk g)) x) = Y.ρ g (j.hom x)
       exact jhom_rho S ι X Y j g x))
-
-theorem eIso_hom_val (x : X.V) : ((Rep.Hom.hom (eIso S ι X Y j hinj hrange).hom x : Representation.invariants (Y.ρ.comp S.subtype)) : Y.V) = j.hom x := rfl
 
 theorem res_eIso_comp_lift :
     (Rep.resFunctor (QuotientGroup.mk' S)).map (eIso S ι X Y j hinj hrange).hom ≫
@@ -177,15 +173,6 @@ theorem addOrderOf_coe_one_div (n : ℕ) (hn : 0 < n) :
     addOrderOf ((((1 : ℚ) / (n : ℚ)) : ℚ) : AddCircle (1 : ℚ)) = n := by
   have h := AddCircle.addOrderOf_div_of_gcd_eq_one (p := (1 : ℚ)) (m := 1) hn (Nat.gcd_one_left n)
   simpa using h
-
-theorem nsmul_coe_one_div (a b : ℕ) (ha : 0 < a) (hb : 0 < b) :
-    a • ((((1 : ℚ) / ((a * b : ℕ) : ℚ)) : ℚ) : AddCircle (1 : ℚ)) = ((((1 : ℚ) / (b : ℚ)) : ℚ) : AddCircle (1 : ℚ)) := by
-  rw [← AddCircle.coe_nsmul, nsmul_eq_mul]
-  congr 1
-  have ha' : (a : ℚ) ≠ 0 := by exact_mod_cast ha.ne'
-  have hb' : (b : ℚ) ≠ 0 := by exact_mod_cast hb.ne'
-  push_cast
-  field_simp
 
 theorem span_singleton_eq_top_of_addOrderOf_eq_natCard {M : Type*} [AddCommGroup M] [instM : Module ℤ M] [Finite M] (y : M)
     (hy : addOrderOf y = Nat.card M) : Submodule.span ℤ {y} = ⊤ := by

@@ -60,17 +60,10 @@ def resGal (σ : ↥(levelField L' F hL'F) ≃ₐ[↥L'] ↥(levelField L' F hL'
       apply Subtype.ext
       exact congrArg Subtype.val (σ.commutes ⟨(c : AlgebraicClosure ℚ), hLL' c.2⟩) }
 
-theorem resGal_apply_coe (σ : ↥(levelField L' F hL'F) ≃ₐ[↥L'] ↥(levelField L' F hL'F)) (x : ↥(levelField L F hLF)) :
-    ((resGal L L' F hLL' hL'F hLF σ x : ↥(levelField L F hLF)) : AlgebraicClosure ℚ) =
-      ((σ (x : ↥(levelField L' F hL'F)) : ↥(levelField L' F hL'F)) : AlgebraicClosure ℚ) := rfl
-
 def resGalHom : (↥(levelField L' F hL'F) ≃ₐ[↥L'] ↥(levelField L' F hL'F)) →* (↥(levelField L F hLF) ≃ₐ[↥L] ↥(levelField L F hLF)) where
   toFun := resGal L L' F hLL' hL'F hLF
   map_one' := AlgEquiv.ext fun _ => rfl
   map_mul' _ _ := AlgEquiv.ext fun _ => rfl
-
-theorem resGalHom_apply (σ : ↥(levelField L' F hL'F) ≃ₐ[↥L'] ↥(levelField L' F hL'F)) (x : ↥(levelField L F hLF)) :
-    resGalHom L L' F hLL' hL'F hLF σ x = σ x := rfl
 
 theorem resGalHom_levelGal [Normal ↥L ↥(levelField L F hLF)] [Normal ↥L' ↥(levelField L' F hL'F)] (γ : ↥L'.fixingSubgroup) :
     resGalHom L L' F hLL' hL'F hLF (levelGal L' F hL'F γ) =

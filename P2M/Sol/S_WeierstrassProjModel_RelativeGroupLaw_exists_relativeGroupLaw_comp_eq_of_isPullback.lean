@@ -38,10 +38,6 @@ noncomputable def ofG {S : Scheme.{u}} {s : S ⟶ Spec (CommRingCat.of R')}
     ofG hP (toG hP x) = x :=
   Subtype.ext (hP.hom_ext (by rw [ofG_coe_comp, toG_coe]) (by rw [(ofG hP (toG hP x)).2, x.2]))
 
-lemma ofG_injective {S : Scheme.{u}} {s : S ⟶ Spec (CommRingCat.of R')}
-    {x' y' : SchemeHomOver (s ≫ Spec.map (CommRingCat.ofHom g)) f} (h : ofG hP x' = ofG hP y') : x' = y' := by
-  rw [← toG_ofG hP x', h, toG_ofG]
-
 lemma toG_comp {S S' : Scheme.{u}} {s : S ⟶ Spec (CommRingCat.of R')} {s' : S' ⟶ Spec (CommRingCat.of R')}
     (ψ : S' ⟶ S) (hψ : ψ ≫ s = s') (x : SchemeHomOver s f') :
     schemeHomOverComp ψ (show ψ ≫ (s ≫ Spec.map (CommRingCat.ofHom g)) = s' ≫ Spec.map (CommRingCat.ofHom g) by

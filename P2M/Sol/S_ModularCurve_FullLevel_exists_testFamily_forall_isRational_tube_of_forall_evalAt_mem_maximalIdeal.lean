@@ -164,8 +164,6 @@ variable (κ : Type*) [Field κ] (N : ℕ) [NeZero N]
 
 abbrev jC : ↥(modularFunctionFieldC κ N) := ⟨jqModC κ, jqModC_mem κ N⟩
 
-theorem jC_eq_jGeomGen : jC κ N = jGeomGen κ N := rfl
-
 theorem transcendental_jC : Transcendental κ (jC κ N) := fun h =>
   transcendental_jqModC κ
     ((isAlgebraic_algHom_iff (modularFunctionFieldC κ N).val Subtype.val_injective).mpr h)

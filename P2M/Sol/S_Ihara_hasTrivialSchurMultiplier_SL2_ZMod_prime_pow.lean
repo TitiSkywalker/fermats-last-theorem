@@ -100,44 +100,6 @@ universe u v
 
 variable {E : Type u} {G : Type v} [Group E] [Group G]
 
-theorem ker_inf_commutator_comap_eq_bot_of_local (π : E →* G) (hπ : Function.Surjective π)
-    (hcen : π.ker ≤ center E) (H : Subgroup G)
-    (hH : ∀ (E' : Type u) [Group E'] (π' : E' →* ↥H), Function.Surjective π' →
-      π'.ker ≤ center E' → π'.ker ⊓ commutator E' = ⊥) :
-    π.ker ⊓ ⁅H.comap π, H.comap π⁆ = ⊥ := by
-  set H' := H.comap π with hH'
-  let π' : ↥H' →* ↥H := π.subgroupComap H
-  have hsurj' : Function.Surjective π' := π.subgroupComap_surjective_of_surjective H hπ
-  have hker' : ∀ y : ↥H', y ∈ π'.ker ↔ (y : E) ∈ π.ker := fun y => by
-    rw [MonoidHom.mem_ker, MonoidHom.mem_ker, Subtype.ext_iff]
-    rfl
-  have hcen' : π'.ker ≤ center ↥H' := fun y hy => by
-    rw [mem_center_iff]
-    intro z
-    apply Subtype.ext
-    change (z : E) * y = y * z
-    exact mem_center_iff.mp (hcen ((hker' y).mp hy)) z
-  have h := hH (↥H') π' hsurj' hcen'
-  have hmap : (commutator ↥H').map H'.subtype = ⁅H', H'⁆ := by
-    rw [_root_.commutator_def, map_commutator, ← MonoidHom.range_eq_map, H'.range_subtype]
-  rw [eq_bot_iff]
-  rintro x ⟨hx, hxc⟩
-  rw [← hmap] at hxc
-  obtain ⟨y, hy, rfl⟩ := hxc
-  have hy' : y ∈ π'.ker ⊓ commutator ↥H' := ⟨(hker' y).mpr hx, hy⟩
-  rw [h, mem_bot] at hy'
-  rw [mem_bot, hy']
-  rfl
-
-theorem pow_index_eq_one_of_local (π : E →* G) (hπ : Function.Surjective π)
-    (hcen : π.ker ≤ center E) (H : Subgroup G) [H.FiniteIndex]
-    (hH : ∀ (E' : Type u) [Group E'] (π' : E' →* ↥H), Function.Surjective π' →
-      π'.ker ≤ center E' → π'.ker ⊓ commutator E' = ⊥)
-    {x : E} (hx : x ∈ π.ker) (hxcomm : x ∈ commutator E) : x ^ H.index = 1 := by
-  have h := pow_index_mem_ker_inf_commutator_comap π hπ hcen H hx hxcomm
-  rw [ker_inf_commutator_comap_eq_bot_of_local π hπ hcen H hH, mem_bot] at h
-  exact h
-
 end LocalTriviality
 
 end Ihara

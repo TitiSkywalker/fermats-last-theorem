@@ -160,16 +160,6 @@ theorem red_smulPt (O : JHNeronObjectAtP p M H hpM A hA Λ) {φ : AlgebraicClosu
     Spec.map (CommRingCat.ofHom (frobenius (ResidueField ↥A) p)) ≫ resPt A ≫ s.1
   rw [← Category.assoc, resPt_comp_specMap_decAut hφ hφD, Category.assoc]
 
-theorem frobTwist_mul (O : JHNeronObjectAtP p M H hpM A hA Λ) {φ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
-    (hφ : A.IsFrobeniusAt φ p) (hφD : φ ∈ A.decompositionSubgroup ℚ) (a b : SchemeHomOver (resPt A ≫ Λ.σA) O.g) :
-    frobTwist O hφ hφD (O.L.mul _ a b) = O.L.mul _ (frobTwist O hφ hφD a) (frobTwist O hφ hφD b) :=
-  O.L.mul_natural _ _ _ _ a b
-
-omit [Fact p.Prime] [NeZero M] [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] in
-
-theorem ofMul_units_pow (u : (ResidueField ↥A)ˣ) (n : ℕ) : Additive.ofMul (u ^ n) = n • Additive.ofMul u := by
-  rw [ofMul_pow]
-
 end TorusT2H
 
 end

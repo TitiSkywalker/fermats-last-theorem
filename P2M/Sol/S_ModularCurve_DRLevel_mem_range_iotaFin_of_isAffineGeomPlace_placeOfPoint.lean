@@ -42,14 +42,6 @@ theorem ιFin_eq_ιInf_iff (x₀ : XFin N ℓ) (xi : XInf N ℓ) :
     change (fFin N ℓ ≫ ιFin N ℓ).base u = (fInf N ℓ ≫ ιInf N ℓ).base u
     rw [glue_condition]
 
-theorem range_fFin : Set.range (fFin N ℓ).base =
-    ((PrimeSpectrum.basicOpen (jChartFin N ℓ) :
-        TopologicalSpace.Opens (PrimeSpectrum (chartAlgFin N ℓ))) :
-      Set (PrimeSpectrum (chartAlgFin N ℓ))) := by
-  letI := (inclFin N ℓ).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclFin N ℓ
-  exact PrimeSpectrum.localization_away_comap_range (chartAlgMid N ℓ) (jChartFin N ℓ)
-
 theorem range_fInf : Set.range (fInf N ℓ).base =
     ((PrimeSpectrum.basicOpen (jInvChartInf N ℓ) :
         TopologicalSpace.Opens (PrimeSpectrum (chartAlgInf N ℓ))) :
@@ -85,11 +77,6 @@ def f : Γ(X₀, U N ℓ) := ((ιFin N ℓ).appIso ⊤).inv (sF N ℓ)
 
 def g : Γ(X₀, V N ℓ) := ((ιInf N ℓ).appIso ⊤).inv (sI N ℓ)
 
-theorem basicOpen_sF : (XFin N ℓ).basicOpen (sF N ℓ) = (fFin N ℓ).opensRange := by
-  apply TopologicalSpace.Opens.ext
-  rw [sF, basicOpen_eq_of_affine]
-  exact (range_fFin N ℓ).symm
-
 theorem basicOpen_sI : (XInf N ℓ).basicOpen (sI N ℓ) = (fInf N ℓ).opensRange := by
   apply TopologicalSpace.Opens.ext
   rw [sI, basicOpen_eq_of_affine]
@@ -105,9 +92,6 @@ theorem image_opensRange {A B C : Scheme.{0}} (a : A ⟶ B) (b : B ⟶ C) [IsOpe
     exact ⟨u, (Scheme.Hom.comp_apply a b u).symm⟩
   · rintro ⟨u, rfl⟩
     exact ⟨a.base u, ⟨u, rfl⟩, (Scheme.Hom.comp_apply a b u).symm⟩
-
-theorem basicOpen_f : (X₀).basicOpen (f N ℓ) = (ιMid N ℓ).opensRange := by
-  rw [f, ← Scheme.image_basicOpen, basicOpen_sF, image_opensRange]
 
 theorem opensRange_ιMid' : (fInf N ℓ ≫ ιInf N ℓ).opensRange = (ιMid N ℓ).opensRange := by
   apply TopologicalSpace.Opens.ext
@@ -202,14 +186,6 @@ theorem res_f_mul_res_g :
   apply hinj
   rw [map_mul, map_one, app_res_f, app_res_g, appTop_sF, appTop_sI, ← map_mul, ← map_mul,
     inclFin_j_mul_inclInf_jInv, map_one, map_one]
-
-theorem charts_aux :
-    ∃ (f' : Γ(X₀, U N ℓ)) (g' : Γ(X₀, V N ℓ)),
-      U N ℓ ⊓ V N ℓ = (X₀).basicOpen f' ∧ U N ℓ ⊓ V N ℓ = (X₀).basicOpen g' ∧
-      ((X₀).presheaf.map (homOfLE (inf_le_left : U N ℓ ⊓ V N ℓ ≤ U N ℓ)).op).hom f' *
-        ((X₀).presheaf.map (homOfLE (inf_le_right : U N ℓ ⊓ V N ℓ ≤ V N ℓ)).op).hom g' = 1 :=
-  ⟨f N ℓ, g N ℓ, (U_inf_V N ℓ).trans (basicOpen_f N ℓ).symm, (U_inf_V N ℓ).trans (basicOpen_g N ℓ).symm,
-    res_f_mul_res_g N ℓ⟩
 
 end ModularCurve.IgusaScheme.Charts
 p2m_reactivate "P2MW.S_ModularCurve_DRLevel_mem_range_iotaFin_of_isAffineGeomPlace_placeOfPoint.ModularCurve P2MW.S_ModularCurve_DRLevel_mem_range_iotaFin_of_isAffineGeomPlace_placeOfPoint.ModularCurve.IgusaScheme P2MW.S_ModularCurve_DRLevel_mem_range_iotaFin_of_isAffineGeomPlace_placeOfPoint.ModularCurve.IgusaScheme.Charts"

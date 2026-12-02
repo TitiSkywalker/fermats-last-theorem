@@ -73,7 +73,6 @@ section RSec
 variable {X A : Scheme.{u}} (p : A ⟶ X) [IsOpenImmersion p] (M : X.Modules) (V : A.Opens)
 
 theorem rsec_usec (x : Γ(M, p ''ᵁ V)) : rsec p M V (usec p M V x) = x := rfl
-theorem usec_rsec (x : Γ(M.restrict p, V)) : usec p M V (rsec p M V x) = x := rfl
 theorem rsec_injective : Function.Injective (rsec p M V) := fun _ _ h => h
 theorem rsec_add (x y : Γ(M.restrict p, V)) : rsec p M V (x + y) = rsec p M V x + rsec p M V y := rfl
 theorem usec_add (x y : Γ(M, p ''ᵁ V)) : usec p M V (x + y) = usec p M V x + usec p M V y := rfl
@@ -170,13 +169,8 @@ abbrev ΓR : ModuleCat (X.presheaf.obj (op U)) :=
 def toΓ : ΓR U hU L → Γ(L, hU.fromSpec ''ᵁ ⊤) := fun s => s
 def ofΓ : Γ(L, hU.fromSpec ''ᵁ ⊤) → ΓR U hU L := fun s => s
 
-theorem toΓ_ofΓ (x : Γ(L, hU.fromSpec ''ᵁ ⊤)) : toΓ U hU L (ofΓ U hU L x) = x := rfl
-theorem ofΓ_toΓ (s : ΓR U hU L) : ofΓ U hU L (toΓ U hU L s) = s := rfl
 theorem toΓ_add (s t : ΓR U hU L) : toΓ U hU L (s + t) = toΓ U hU L s + toΓ U hU L t := rfl
-theorem ofΓ_add (s t : Γ(L, hU.fromSpec ''ᵁ ⊤)) : ofΓ U hU L (s + t) = ofΓ U hU L s + ofΓ U hU L t := rfl
 theorem toΓ_injective : Function.Injective (toΓ U hU L) := fun _ _ h => h
-
-theorem toΓ_eq (s : ΓR U hU L) : (show Γ(RL U hU L, ⊤) from s) = toΓ U hU L s := rfl
 
 theorem toΓ_smul (r : X.presheaf.obj (op U)) (s : ΓR U hU L) :
     toΓ U hU L (r • s) = (X.presheaf.map (ιd U hU) r) • toΓ U hU L s := by
@@ -338,10 +332,6 @@ theorem image_eq_of_eq {A : Scheme.{u}} {p q : A ⟶ X} [IsOpenImmersion p] [IsO
 
 theorem opensRange_eq_of_eq {A : Scheme.{u}} {p q : A ⟶ X} [IsOpenImmersion p] [IsOpenImmersion q] (h : p = q) :
     p.opensRange = q.opensRange := by subst h; rfl
-
-theorem restrict_app_apply {A : Scheme.{u}} (p : A ⟶ X) [IsOpenImmersion p] {M N : X.Modules} (φ : M ⟶ N)
-    (V : A.Opens) (x : Γ(M.restrict p, V)) :
-    ((Scheme.Modules.restrictFunctor p).map φ).app V x = φ.app (p ''ᵁ V) x := rfl
 
 theorem bijective_app_of_iso {Y : Scheme.{u}} {M N : Y.Modules} (e : M ≅ N) (U : Y.Opens) :
     Function.Bijective (e.hom.app U) := by

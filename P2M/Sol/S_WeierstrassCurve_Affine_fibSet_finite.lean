@@ -30,16 +30,6 @@ theorem torsion_finite {n : ℕ} (hn : (n : K) ≠ 0) :
   rw [hset]
   exact Set.toFinite _
 
-theorem card_torsion_toFinset {n : ℕ} (hn : (n : K) ≠ 0) :
-    (torsion_finite W hn).toFinset.card = n ^ 2 := by
-  rw [← WeierstrassCurve.card_torsion_of_isAlgClosed (K := K) W hn, ← Nat.card_eq_card_finite_toFinset]
-  have hset : {S : (W⁄K).Point | (n : ℤ) • S = 0} =
-      ((Submodule.torsionBy ℤ (W⁄K).Point n : Submodule ℤ (W⁄K).Point) : Set (W⁄K).Point) := by
-    ext S
-    rw [Set.mem_setOf_eq, SetLike.mem_coe, Submodule.mem_torsionBy_iff]
-  rw [hset]
-  rfl
-
 theorem fibSet_finite' {n : ℕ} (hn : (n : K) ≠ 0) (Q : (W⁄K).Point) : (fibSet W K n Q).Finite := by
   by_cases hne : ∃ P₀ : (W⁄K).Point, (n : ℤ) • P₀ = Q
   · obtain ⟨P₀, hP₀⟩ := hne

@@ -112,9 +112,6 @@ theorem γOf_liftMat (γ : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) : γOf ℓ (liftMa
   ext i j
   simp [γOf, liftMat, Matrix.map_apply]
 
-theorem γOf_mul (g h : Matrix (Fin 2) (Fin 2) ℤ) : γOf ℓ (g * h) = γOf ℓ g * γOf ℓ h := by
-  unfold γOf; exact Matrix.map_mul
-
 theorem γOf_one : γOf ℓ 1 = 1 := by
   simp [γOf]
 

@@ -75,26 +75,6 @@ theorem archWeightCharℝ_rotK (k : ℤ) (θ : ℝ) :
   rw [h1, Units.val_zpow_eq_zpow_val, archWeightOneℝ_rotK, ← Complex.exp_int_mul]
   congr 1; ring
 
-theorem cos_add_I_sin (θ : ℝ) :
-    ((Real.cos θ : ℝ) : ℂ) + Complex.I * ((Real.sin θ : ℝ) : ℂ) = Complex.exp ((θ : ℂ) * Complex.I) := by
-  rw [Complex.exp_mul_I, Complex.ofReal_cos, Complex.ofReal_sin]; ring
-
-theorem col_factor (θ y₂ ε' : ℝ) (hε' : ε' = 1 ∨ ε' = -1) :
-    ((y₂ * Real.sin θ : ℝ) : ℂ) + (ε' : ℂ) * Complex.I * ((y₂ * Real.cos θ : ℝ) : ℂ) =
-      ((ε' : ℂ) * Complex.I * (y₂ : ℂ)) * Complex.exp (-((ε' : ℂ) * (θ : ℂ)) * Complex.I) := by
-  have hI : Complex.I * Complex.I = -1 := Complex.I_mul_I
-  rcases hε' with h | h
-  · subst h
-    push_cast
-    rw [show -((1 : ℂ) * (θ : ℂ)) * Complex.I = (-(θ : ℂ)) * Complex.I by ring, Complex.exp_mul_I,
-      Complex.cos_neg, Complex.sin_neg, ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-    linear_combination ((y₂ : ℂ) * (Real.sin θ : ℂ)) * hI
-  · subst h
-    push_cast
-    rw [show -((-1 : ℂ) * (θ : ℂ)) * Complex.I = (θ : ℂ) * Complex.I by ring, Complex.exp_mul_I,
-      ← Complex.ofReal_cos, ← Complex.ofReal_sin]
-    linear_combination ((y₂ : ℂ) * (Real.sin θ : ℂ)) * hI
-
 theorem phase_eq_one (m n : ℕ) (k₀ : ℤ) (ε' θ : ℝ)
     (hcol : (ε' = -1 ∧ (n : ℤ) = k₀ - m) ∨ (ε' = 1 ∧ (n : ℤ) = m - k₀)) :
     Complex.exp ((θ : ℂ) * Complex.I) ^ m * Complex.exp (-((ε' : ℂ) * (θ : ℂ)) * Complex.I) ^ n *

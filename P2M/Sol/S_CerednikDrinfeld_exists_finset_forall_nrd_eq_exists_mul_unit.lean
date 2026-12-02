@@ -14,13 +14,6 @@ namespace CPTd
 
 variable {a b : ℚ}
 
-theorem isTorsionFree_int : Module.IsTorsionFree ℤ ℍ[ℚ, a, b] :=
-  Module.IsTorsionFree.of_smul_eq_zero fun z m h => by
-    rw [← Int.cast_smul_eq_zsmul ℚ] at h
-    rcases smul_eq_zero.mp h with h | h
-    · left; exact_mod_cast h
-    · right; exact h
-
 theorem star_mem {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {r : ℍ[ℚ, a, b]} (hr : r ∈ R) : star r ∈ R := by
   obtain ⟨-, t, ht⟩ := hR.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hr
   have h : star r = ((trd r : ℚ) : ℍ[ℚ, a, b]) - r := by

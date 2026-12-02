@@ -29,23 +29,10 @@ theorem mapPt_id {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {h : 𝟙 
     {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) : mapPt (𝟙 A) h P = P := by
   apply Subtype.ext; simp [mapPt]
 
-theorem eq_of_mapPt_id_eq {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {φ ψ : A ⟶ A'} {hφ : φ ≫ f' = f} {hψ : ψ ≫ f' = f}
-    (h : mapPt φ hφ (⟨𝟙 A, Category.id_comp f⟩ : SchemeHomOver f f) = mapPt ψ hψ ⟨𝟙 A, Category.id_comp f⟩) : φ = ψ := by
-  have := congrArg Subtype.val h
-  simpa [mapPt] using this
-
 def IsHom {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
     (LX : RelativeGroupLaw R gX) (LY : RelativeGroupLaw R gY) (α : X ⟶ Y) (hα : α ≫ gY = gX) : Prop :=
   ∀ ⦃T : Scheme.{0}⦄ (t : T ⟶ Spec (CommRingCat.of R)) (u v : SchemeHomOver t gX),
     mapPt α hα (LX.mul t u v) = LY.mul t (mapPt α hα u) (mapPt α hα v)
-
-theorem IsHom.comp {X Y Z : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    {gZ : Z ⟶ Spec (CommRingCat.of R)} {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {LZ : RelativeGroupLaw R gZ}
-    {α : X ⟶ Y} {hα : α ≫ gY = gX} {β : Y ⟶ Z} {hβ : β ≫ gZ = gY} (h₁ : IsHom LX LY α hα) (h₂ : IsHom LY LZ β hβ)
-    {h : (α ≫ β) ≫ gZ = gX} : IsHom LX LZ (α ≫ β) h := by
-  intro T t u v
-  rw [mapPt_comp α hα β hβ, h₁, h₂, ← mapPt_comp α hα β hβ, ← mapPt_comp α hα β hβ]
 
 theorem IsHom.map_one {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
     {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : X ⟶ Y} {hα : α ≫ gY = gX} (h : IsHom LX LY α hα)
@@ -55,54 +42,6 @@ theorem IsHom.map_one {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {g
   have := congrArg (LY.mul t (LY.inv t (mapPt α hα (LX.one t)))) h'
   rw [← LY.mul_assoc, LY.inv_mul_cancel, LY.one_mul] at this
   exact this.symm
-
-theorem IsHom.map_inv {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : X ⟶ Y} {hα : α ≫ gY = gX} (h : IsHom LX LY α hα)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t gX) :
-    mapPt α hα (LX.inv t P) = LY.inv t (mapPt α hα P) := by
-  letI := LY.pointGroup t
-  have h' := h t (LX.inv t P) P
-  rw [LX.inv_mul_cancel, h.map_one] at h'
-  exact (inv_eq_of_mul_eq_one_left h'.symm).symm
-
-theorem IsHom.map_nsmulPt {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : X ⟶ Y} {hα : α ≫ gY = gX} (h : IsHom LX LY α hα)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t gX) :
-    mapPt α hα (nsmulPt LX t n P) = nsmulPt LY t n (mapPt α hα P) := by
-  induction n with
-  | zero => exact h.map_one t
-  | succ n ih => simp only [nsmulPt]; rw [h, ih]
-
-theorem mapPt_iso_eq_iff {X Y : Scheme.{0}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    (e : X ≅ Y) (he : e.hom ≫ gY = gX) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P Q : SchemeHomOver t gX) :
-    mapPt e.hom he P = mapPt e.hom he Q ↔ P = Q := by
-  constructor
-  · intro h
-    have := congrArg (fun S : SchemeHomOver t gY => S.1 ≫ e.inv) h
-    simp only [mapPt, Category.assoc, e.hom_inv_id, Category.comp_id] at this
-    exact Subtype.ext this
-  · rintro rfl; rfl
-
-theorem inv_unique {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f) (h : L.mul t y x = L.one t) :
-    y = L.inv t x := by
-  have := congrArg (fun z => L.mul t z (L.inv t x)) h
-  rw [L.mul_assoc, L.mul_inv_cancel, L.mul_one, L.one_mul] at this
-  exact this
-
-theorem mapPt_invHom {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f) :
-    mapPt (L.inv f ⟨𝟙 A, Category.id_comp f⟩).1 (L.inv f ⟨𝟙 A, Category.id_comp f⟩).2 P = L.inv t P := by
-  apply inv_unique
-  have hn := L.mul_natural f t P.1 P.2 (L.inv f ⟨𝟙 A, Category.id_comp f⟩) ⟨𝟙 A, Category.id_comp f⟩
-  rw [L.inv_mul_cancel, L.one_natural] at hn
-  have e1 : GoodReductionJacobian.schemeHomOverComp P.1 P.2 (L.inv f ⟨𝟙 A, Category.id_comp f⟩) =
-      mapPt (L.inv f ⟨𝟙 A, Category.id_comp f⟩).1 (L.inv f ⟨𝟙 A, Category.id_comp f⟩).2 P := by
-    apply Subtype.ext; rfl
-  have e2 : GoodReductionJacobian.schemeHomOverComp P.1 P.2 (⟨𝟙 A, Category.id_comp f⟩ : SchemeHomOver f f) = P := by
-    apply Subtype.ext; show P.1 ≫ 𝟙 A = P.1; exact Category.comp_id _
-  rw [e1, e2] at hn
-  exact hn.symm
 
 theorem factorsThrough_transfer {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (hN : (N : ℂ) ≠ 0)
     (E E' : FakeEllipticCurve Λ N ℂ) (g : E.A ⟶ E'.A) (hg : g ≫ E'.f = E.f)
@@ -122,20 +61,6 @@ theorem factorsThrough_transfer {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} 
       exact ⟨w, by rw [hw]; simp [mapPt]⟩)
   obtain ⟨P₀, hP₀⟩ := hP
   exact ⟨P₀ ≫ φ₀, by simp [mapPt, hφ₀, ← hP₀]⟩
-
-theorem not_forall_smul_mem (L : Submodule ℤ (Fin 2 → ℂ)) (b₀ : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ))
-    (hL : L = Submodule.span ℤ (Set.range b₀)) {d : ℂ} (hd : d ≠ 0) : ¬ ∀ v : Fin 2 → ℂ, d • v ∈ L := by
-  intro h
-  have hmem : ((1 / 2 : ℝ) • b₀ 0 : Fin 2 → ℂ) ∈ Submodule.span ℤ (Set.range b₀) := by
-    rw [← hL]
-    have := h (d⁻¹ • ((1 / 2 : ℝ) • b₀ 0))
-    rwa [smul_smul, mul_inv_cancel₀ hd, one_smul] at this
-  rw [Module.Basis.mem_span_iff_repr_mem] at hmem
-  obtain ⟨n, hn⟩ := hmem 0
-  rw [map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one, Finsupp.single_eq_same] at hn
-  have hn' : (n : ℝ) = 1 / 2 := hn
-  have h2 : (2 * n : ℤ) = 1 := by exact_mod_cast (by rw [hn']; norm_num : (2 : ℝ) * n = 1)
-  omega
 
 end IsoHom16
 

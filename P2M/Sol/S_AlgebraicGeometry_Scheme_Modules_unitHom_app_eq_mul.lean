@@ -14,13 +14,6 @@ namespace P2mWs30UnitEnd
 
 variable {X : Scheme.{u}}
 
-theorem smul_unit_eq_mul (U : X.Opens) (r : Γ(X, U)) (x : Γ(𝟙_ X.Modules, U)) :
-    (show Γ(X, U) from r • x) = r * (show Γ(X, U) from x) := rfl
-
-theorem unit_map_eq (U V : X.Opens) (i : V ≤ U) (x : Γ(𝟙_ X.Modules, U)) :
-    (show Γ(X, V) from (𝟙_ X.Modules).presheaf.map (homOfLE i).op x) =
-      X.presheaf.map (homOfLE i).op (show Γ(X, U) from x) := rfl
-
 end P2mWs30UnitEnd
 
 open P2mWs30UnitEnd in

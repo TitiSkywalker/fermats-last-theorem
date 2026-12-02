@@ -110,12 +110,6 @@ open scoped TensorProduct
   smul_zero := fun σ => map_zero (Submodule.mapQ V V (ρ σ) (fun y hy => hV σ y hy))
   smul_add := fun σ x y => map_add (Submodule.mapQ V V (ρ σ) (fun y hy => hV σ y hy)) x y
 
-theorem quotAction_smul_def {κ N : Type} [Field κ] [AddCommGroup N] [Module κ N]
-    (ρ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* (N →ₗ[κ] N))
-    (V : Submodule κ N) (hV : ∀ (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), ∀ x ∈ V, ρ σ x ∈ V)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : N ⧸ V) :
-    (letI := quotAction ρ V hV; σ • x) = Submodule.mapQ V V (ρ σ) (fun y hy => hV σ y hy) x := rfl
-
 set_option maxHeartbeats 3200000 in
 
 theorem points_hopfKer

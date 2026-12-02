@@ -31,35 +31,4 @@ theorem solution
       (ModularCurve.frobOnPlacesGeomLevel K N data hKr w)]
   exact ModularCurve.frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed K N hqN data hKr w hw
 
-theorem solution_hyp
-    (q N : ℕ) [Fact q.Prime] [NeZero N] (hqN : ¬ q ∣ N) (K : Type*) [Field K] [CharP K q] [IsAlgClosed K]
-    [DecidableEq K]
-    (hSSFIX : ∀ (data : ModularCurve.ModularPolynomialData q) (hKr : ModularCurve.KroneckerCongruence q data),
-      ∀ w ∈ ModularCurve.ssPlaces q N K,
-        ModularCurve.frobOnPlacesGeomLevel K N data hKr (ModularCurve.frobOnPlacesGeomLevel K N data hKr w) = w)
-    (w : AlgebraicCurve.Place K (ModularCurve.modularFunctionFieldC K N))
-    (hw : w ∈ ModularCurve.ssPlaces q N K) :
-    ModularCurve.arithFrobC q K N • (ModularCurve.arithFrobC q K N • w) = w := by
-  obtain ⟨data, hKr⟩ := ModularCurve.exists_kroneckerCongruence_of_prime q
-  rw [ModularCurve.arithFrobC_smul_eq_frobOnPlacesGeomLevel q K N data hKr w,
-    ModularCurve.arithFrobC_smul_eq_frobOnPlacesGeomLevel q K N data hKr
-      (ModularCurve.frobOnPlacesGeomLevel K N data hKr w)]
-  exact hSSFIX data hKr w hw
-
-theorem frobOnPlacesGeomLevel_packet_irrel
-    (q N : ℕ) [Fact q.Prime] [NeZero N] (K : Type*) [Field K] [CharP K q]
-    (data data' : ModularCurve.ModularPolynomialData q)
-    (hKr : ModularCurve.KroneckerCongruence q data) (hKr' : ModularCurve.KroneckerCongruence q data')
-    (w : AlgebraicCurve.Place K (ModularCurve.modularFunctionFieldC K N)) :
-    ModularCurve.frobOnPlacesGeomLevel K N data hKr w = ModularCurve.frobOnPlacesGeomLevel K N data' hKr' w := rfl
-
 namespace ModularCurve p2m_export "ModularCurve" "ssPlaces ModularPolynomialData modularFunctionFieldC frobOnPlacesGeomLevel KroneckerCongruence arithFrobC arithFrobC_smul_eq_frobOnPlacesGeomLevel exists_kroneckerCongruence_of_prime frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed" end ModularCurve
-p2m_open_scoped "ModularCurve" in
-
-theorem ModularCurve.arithFrobC_smul_arithFrobC_smul_eq_self_of_mem_ssPlaces
-    (q N : ℕ) [Fact q.Prime] [NeZero N] (hqN : ¬ q ∣ N) (K : Type*) [Field K] [CharP K q] [IsAlgClosed K]
-    [DecidableEq K] (w : AlgebraicCurve.Place K (ModularCurve.modularFunctionFieldC K N))
-    (hw : w ∈ ModularCurve.ssPlaces q N K) :
-    ModularCurve.arithFrobC q K N • (ModularCurve.arithFrobC q K N • w) = w :=
-  _root_.P2MW.S_ModularCurve_arithFrobC_smul_arithFrobC_smul_eq_self_of_mem_ssPlaces.solution q N hqN K w hw
-

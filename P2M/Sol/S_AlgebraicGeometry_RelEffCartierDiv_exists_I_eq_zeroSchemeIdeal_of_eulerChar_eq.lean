@@ -28,10 +28,6 @@ theorem cover_ext {X : Scheme.{u}} (𝒱 𝒲 : X.TwoAffineOpenCover) (h0 : 𝒱
     𝒱 = 𝒲 := by
   cases 𝒱; cases 𝒲; cases h0; cases h1; rfl
 
-theorem invModuleSection_comp_eqToHom {X : Scheme.{u}} {I J : X.IdealSheafData} (h : I = J) :
-    I.invModuleSection ≫ eqToHom (by rw [h]) = J.invModuleSection := by
-  subst h; simp
-
 end T1Ws13
 
 set_option maxHeartbeats 6400000 in

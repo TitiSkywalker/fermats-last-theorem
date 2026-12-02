@@ -78,12 +78,6 @@ theorem lead_add (x : Place K ↥(modularFunctionFieldC K N)) (hx : x.IsRational
   unfold ModularCurve.lead
   rw [mul_add, evalAt_add' x hx hs ht]
 
-theorem lead_algebraMap_mul (x : Place K ↥(modularFunctionFieldC K N)) (hx : x.IsRational) (a : ℤ) (c : K) (t : ↥(modularFunctionFieldC K N))
-    (ht : ModularCurve.unif N K x ^ a * t ∈ x.toValuationSubring) :
-    ModularCurve.lead N K x a (algebraMap K _ c * t) = c * ModularCurve.lead N K x a t := by
-  unfold ModularCurve.lead
-  rw [mul_left_comm, Place.evalAt_mul x hx (x.algebraMap_mem' c) ht, Place.evalAt_algebraMap]
-
 end ModularCurve.SSHLin
 
 open ModularCurve.SSHLin in

@@ -275,28 +275,6 @@ theorem hasseContent_nonneg_of_chart (Φ : FamData p r) (l : Fin r) (hex : ∃ n
 
 include hA hint_iff hres hnodes hzero_not hcrit in
 
-theorem one_le_hasseExp_of_chart (Φ : FamData p r) (l : Fin r) (hex : ∃ n : ℤ, IsContent Φ l n)
-    (ht0 : Φ.t l ≠ 0) (ht_int : Φ.t l ∈ C.integers)
-    (htpole : ∀ W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)), W.ord (Φ.t l) < 0 → W = cuspInftyBar (1 * p))
-    (hnode : ∃ a ∈ ssJSet p (ResidueField ↥A), (charLGeomPlaceOfPoint (ResidueField ↥A) a).HasValue (C.residue ⟨Φ.t l, ht_int⟩) 0) :
-    1 ≤ hasseExp Φ l := by
-  have h0 := hasseContent_nonneg_of_chart A hA C hint_iff hres hnodes hzero_not hcrit Φ l hex ht0 ht_int htpole
-  by_contra hlt
-  push_neg at hlt
-  have hE : hasseExp Φ l = 0 := by omega
-  have hc0 : hasseContent Φ l = 0 := by
-    have := hasseExp_cast Φ l h0; rw [hE] at this; exact_mod_cast this.symm
-  have hnI := isContent_hasseContent Φ l hex
-  rw [hc0] at hnI
-  have key := exists_frickeInvolutionBar_smul_mem_integers A hA C hcrit Φ l hnI
-  have h1 : algebraMap ℚ (AlgebraicClosure ℚ) (((p : ℚ) ^ (0 : ℤ))⁻¹) = 1 := by simp
-  rw [h1, map_one, one_mul (Φ.t l)] at key
-  obtain ⟨hwf_int, hwf_res⟩ := key
-  obtain ⟨a, ha, hval⟩ := hnode
-  exact hwf_res (ComponentChart.residue_frickeInvolutionBar_eq_zero_of_hasValue_zero_of_forall_pole_eq_cuspInftyBar A hA C hint_iff hres hnodes hzero_not _ ht0 htpole ht_int hwf_int a ha hval)
-
-include hA hint_iff hres hnodes hzero_not hcrit in
-
 theorem goodFamilyZero_mem_comap_integers_residue_ne_zero_of_chart (Φ : FamData p r) (l : Fin r)
     (hex : ∃ n : ℤ, IsContent Φ l n) (ht0 : Φ.t l ≠ 0) (ht_int : Φ.t l ∈ C.integers)
     (htpole : ∀ W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)), W.ord (Φ.t l) < 0 → W = cuspInftyBar (1 * p)) :
@@ -399,73 +377,6 @@ theorem exists_isContent_goodFamily (l : Fin r) : ∃ n : ℤ, IsContent Φ.toFa
 
 include hA in
 
-theorem hasValue_zero_infChart_residue (l : Fin r) (hl : 1 ≤ (l : ℕ)) (hint : ∀ l, Φ.t l ∈ (infChart Γ).integers)
-    (P : Fin r → Polynomial (ResidueField ↥A))
-    (hP : (infChart Γ).residue ⟨Φ.t l, hint l⟩
-      = ssPolyBar Γ * Polynomial.aeval (jBar (ResidueField ↥A)) (P l))
-    (e : Fin (mAnnuli p)) :
-    (charLGeomPlaceOfPoint (ResidueField ↥A) (ssValue Γ e)).HasValue ((infChart Γ).residue ⟨Φ.t l, hint l⟩) 0 := by
-  haveI : IsAlgClosed (ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  set v := charLGeomPlaceOfPoint (ResidueField ↥A) (ssValue Γ e) with hv
-  have hvrat : v.IsRational := isRational_place_modularFunctionFieldC_one (ResidueField ↥A) v
-
-  have hfac : ∀ c : ResidueField ↥A, (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ c) ∈ v.toValuationSubring := by
-    intro c
-    by_cases h0 : (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ c) = 0
-    · rw [h0]; exact zero_mem _
-    · apply Place.mem_of_ord_nonneg _ h0
-      rw [hv, ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap]
-      split_ifs <;> omega
-  have hj0 : v.HasValue (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ (ssValue Γ e)) 0 := by
-    rw [Place.hasValue_iff_mem_and_eq_or_ord_sub_pos, map_zero, sub_zero]
-    refine ⟨hfac _, ?_⟩
-    by_cases h0 : (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ (ssValue Γ e)) = 0
-    · exact Or.inl h0
-    · right; rw [hv, ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap, if_pos rfl]; exact zero_lt_one
-
-  have hjmem : jBar (ResidueField ↥A) ∈ v.toValuationSubring := by
-    have := add_mem (hfac (ssValue Γ e)) (v.algebraMap_mem' (ssValue Γ e))
-    rwa [sub_add_cancel] at this
-  have haeval : ∀ Q : Polynomial (ResidueField ↥A), Polynomial.aeval (jBar (ResidueField ↥A)) Q ∈ v.toValuationSubring := by
-    intro Q
-    rw [Polynomial.aeval_eq_sum_range]
-    refine sum_mem fun n _ => ?_
-    rw [Algebra.smul_def]
-    exact mul_mem (v.algebraMap_mem' _) (pow_mem hjmem n)
-
-  have hrest : (∏ e' ∈ Finset.univ.erase e, (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ (ssValue Γ e'))) ∈ v.toValuationSubring :=
-    prod_mem fun e' _ => hfac _
-  obtain ⟨r₁, hr₁, -⟩ := v.exists_hasValue_of_surjective hvrat hrest
-  obtain ⟨r₂, hr₂, -⟩ := v.exists_hasValue_of_surjective hvrat (haeval (P l))
-  have hss : v.HasValue (ssPolyBar Γ) 0 := by
-    have hsplit : ssPolyBar Γ = (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ (ssValue Γ e)) *
-        ∏ e' ∈ Finset.univ.erase e, (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ (ssValue Γ e')) := by
-      show (∏ e' : Fin (mAnnuli p), (jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ (ssValue Γ e'))) = _
-      exact (Finset.mul_prod_erase (Finset.univ)
-        (fun e' => jBar (ResidueField ↥A) - algebraMap (ResidueField ↥A) _ (ssValue Γ e')) (Finset.mem_univ e)).symm
-    rw [hsplit]
-    have := hj0.mul hr₁
-    rwa [zero_mul] at this
-  rw [hP]
-  have := hss.mul hr₂
-  rwa [zero_mul] at this
-
-include hA Γ in
-
-theorem hasseContent_nonneg (l : Fin r) : 0 ≤ hasseContent Φ.toFamData l := by
-  haveI : IsAlgClosed (ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  obtain ⟨hint, -, -⟩ := Φ.t_inf A hA Γ
-  exact hasseContent_nonneg_of_chart A hA (infChart Γ) (infChart_mem_integers_iff p A Γ)
-    (infChart_residue_eq_modularRedLocHom' p A Γ) (infChart_mem_nodes_iff p A Γ)
-    (cuspZeroBar_not_mem_infChart_dom' p A Γ) (infChart_criterion p A Γ)
-    Φ.toFamData l (exists_isContent_goodFamily p A hA Φ l) (t_ne_zero p Φ l) (hint l) (t_pole p Φ l)
-
-include hA Γ in
-theorem hasseExp_eq_hasseContent (l : Fin r) : (hasseExp Φ.toFamData l : ℤ) = hasseContent Φ.toFamData l :=
-  hasseExp_cast Φ.toFamData l (hasseContent_nonneg p A hA Γ Φ l)
-
-include hA in
-
 theorem zeroChart_residue_goodFamilyZero_ne_zero :
     ∃ hint : ∀ i, goodFamilyZero Φ.toFamData i ∈ (zeroChart Γ).integers,
       ∀ i, (zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData i, hint i⟩ ≠ 0 := by
@@ -478,26 +389,6 @@ theorem zeroChart_residue_goodFamilyZero_ne_zero :
       (cuspZeroBar_not_mem_infChart_dom' p A Γ) (infChart_criterion p A Γ)
       Φ.toFamData i (exists_isContent_goodFamily p A hA Φ i) (t_ne_zero p Φ i) (hint i) (t_pole p Φ i)
   exact ⟨fun i => (key i).1, fun i => (key i).2⟩
-
-include hA in
-
-theorem goodFamilyZero_mem_zeroChart_integers : ∀ l : Fin r, goodFamilyZero Φ.toFamData l ∈ (zeroChart Γ).integers :=
-  (zeroChart_residue_goodFamilyZero_ne_zero p A hA Γ Φ).1
-
-include hA Γ in
-
-theorem one_le_hasseExp : ∀ l : Fin r, 1 ≤ (l : ℕ) → 1 ≤ hasseExp Φ.toFamData l := by
-  haveI : IsAlgClosed (ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  intro l hl
-  obtain ⟨hint, -, P, hP, -, -⟩ := Φ.t_inf A hA Γ
-  obtain ⟨a, ha⟩ := ssJSet_nonempty (q := p) (k := ResidueField ↥A)
-  obtain ⟨e, he⟩ := exists_ssValue_eq Γ a ha
-  have hval := hasValue_zero_infChart_residue p A hA Γ Φ l hl hint P (hP l hl).2 e
-  refine one_le_hasseExp_of_chart A hA (infChart Γ) (infChart_mem_integers_iff p A Γ)
-    (infChart_residue_eq_modularRedLocHom' p A Γ) (infChart_mem_nodes_iff p A Γ)
-    (cuspZeroBar_not_mem_infChart_dom' p A Γ) (infChart_criterion p A Γ)
-    Φ.toFamData l (exists_isContent_goodFamily p A hA Φ l) (t_ne_zero p Φ l) (hint l) (t_pole p Φ l)
-    ⟨ssValue Γ e, ssValue_mem_ssJSet Γ e, hval⟩
 
 theorem hasseExp_zero : ∀ l : Fin r, (l : ℕ) = 0 → hasseExp Φ.toFamData l = 0 := fun l hl =>
   hasseExp_eq_zero_of_t_eq_one Φ.toFamData l (Φ.t_zero l hl)
@@ -638,139 +529,6 @@ open ModularCurve.PlaceSpecialization ModularCurve.PlaceSpecialization.LevelOneP
 
 variable (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
   [DecidableEq (ResidueField ↥A)] [CharP (ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
-
-include hA Δ in
-
-theorem twoEnd_bounds (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμp : μ (p : AlgebraicClosure ℚ) < 1)
-    (hμA : ∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1)
-    (hint : ∀ l, goodFamily Φ l ∈ (infChart Γ).integers) (hres : ∀ l, (infChart Γ).residue ⟨goodFamily Φ l, hint l⟩ ≠ 0)
-    (hint0 : ∀ l, goodFamilyZero Φ.toFamData l ∈ (zeroChart Γ).integers)
-    (hres0 : ∀ l, (zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData l, hint0 l⟩ ≠ 0)
-    (e : Fin (mAnnuli p)) (l : Fin r) :
-    (μ (p : AlgebraicClosure ℚ) ^ jWidth (ssValue Γ e)) ^ (nodeTgt Γ e).ord ((infChart Γ).residue ⟨goodFamily Φ l, hint l⟩)
-        ≤ μ (p : AlgebraicClosure ℚ) ^ hasseExp Φ.toFamData l ∧
-      μ (p : AlgebraicClosure ℚ) ^ hasseExp Φ.toFamData l *
-        (μ (p : AlgebraicClosure ℚ) ^ jWidth (ssValue Γ e))
-          ^ (nodeSrc Γ e).ord ((zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData l, hint0 l⟩) ≤ 1 := by
-  haveI : IsAlgClosed (ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  haveI := hasPrincipalDivisors_modularFunctionFieldBar_unconditional (1 * p)
-  set n := hasseExp Φ.toFamData l with hn
-  have hp0 : (p : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
-  have hdom : (Δ.annIn e).dom = (Δ.annOut e).dom := (Δ.dom_eq e).symm
-  have hmodq : (Δ.annIn e).modulus = (Δ.annOut e).modulus := (Δ.modulus_eq' e).symm
-  have hmod0 : ((Δ.annOut e).modulus : AlgebraicClosure ℚ) ≠ 0 := by
-    rw [Δ.modulus_eq' e]; exact Δ.modulus_ne_zero e
-  have htwo : (Δ.annIn e).param * (Δ.annOut e).param
-      = algebraMap (AlgebraicClosure ℚ) _ ((Δ.annOut e).modulus : AlgebraicClosure ℚ) := by
-    rw [mul_comm (Δ.annIn e).param (Δ.annOut e).param, Δ.modulus_eq' e]; exact Δ.param_mul_param e
-  have hatt : (Δ.annOut e).IsAttached (infChart Γ) (nodeTgt Γ e) := Δ.attached_tgt e
-  have hatt' : (Δ.annIn e).IsAttached (zeroChart Γ) (nodeSrc Γ e) := Δ.attached_src e
-  have hwide := annOut_wide p A hA Γ Δ μ hμp e
-  have hpole : ∀ Q ∈ (Δ.annOut e).dom, 0 ≤ Q.ord (Φ.t l) := by
-    intro Q hQ
-    by_contra hneg
-    push_neg at hneg
-    obtain rfl := t_pole p Φ l Q hneg
-    rw [← hdom, Δ.mem_dom_iff] at hQ
-    exact not_isSSCentred_of_mem_chartFst_dom Γ.R Γ.S₁ Γ.Wn Γ.hWn Γ.supply _
-      (cuspInftyBar_mem_chartFst_dom Γ.R Γ.S₁ Γ.Wn Γ.hWn Γ.supply) _ (ssValue_mem_ssJSet Γ e) hQ
-  have hcA : (p : AlgebraicClosure ℚ) ^ n ∈ A := pow_mem (natCast_mem A p) n
-  have hmodval : ((Δ.annOut e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) ^ jWidth (ssValue Γ e) := by
-    rw [Δ.modulus_eq' e, Δ.modulus_eq e]; push_cast; rfl
-  have hb := AlgebraicCurve.Annulus.abv_modulus_zpow_ord_residue_le_abv_of_isAttached_both_ends μ hμA
-    (Δ.annOut e) (Δ.annIn e) hdom hmodq hmod0 htwo (infChart Γ) (nodeTgt Γ e) hatt (zeroChart Γ) (nodeSrc Γ e) hatt'
-    hwide (Φ.t l) (hint l) (hres l) ((p : AlgebraicClosure ℚ) ^ n) (pow_ne_zero _ hp0) hcA
-    (hint0 l) (hres0 l) hpole
-  have hb' := AlgebraicCurve.Annulus.abv_mul_abv_modulus_zpow_ord_residue_le_one_of_isAttached_both_ends μ hμA
-    (Δ.annOut e) (Δ.annIn e) hdom hmodq hmod0 htwo (infChart Γ) (nodeTgt Γ e) hatt (zeroChart Γ) (nodeSrc Γ e) hatt'
-    hwide (Φ.t l) (hint l) (hres l) ((p : AlgebraicClosure ℚ) ^ n) (pow_ne_zero _ hp0) hcA
-    (hint0 l) (hres0 l) hpole
-  rw [hmodval, map_pow, map_pow] at hb hb'
-  exact ⟨hb, hb'⟩
-
-include hA Δ in
-
-theorem exists_node_hasseExp_le_jWidth : ∀ l : Fin r, 1 ≤ (l : ℕ) → ∃ e : Fin (mAnnuli p),
-    hasseExp Φ.toFamData l ≤ jWidth (ssValue Γ e) := by
-  intro l hl1
-  obtain ⟨μ, -, hμp, hμA⟩ :=
-    ValuationSubring.exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime (Fact.out : p.Prime) A hA
-  obtain ⟨hint, hnode⟩ := infChart_nodeData_exists_node_of_member p A hA Γ Φ
-  obtain ⟨e, he1⟩ := hnode l hl1
-  obtain ⟨hint2, hres_ne⟩ := infChart_goodFamily_residue_ne_zero p A hA Γ Φ
-  obtain ⟨hint0, hres0⟩ := zeroChart_residue_goodFamilyZero_ne_zero p A hA Γ Φ
-  obtain ⟨hb, -⟩ := twoEnd_bounds p A hA Γ Δ Φ μ hμp hμA hint hres_ne hint0 hres0 e l
-  refine ⟨e, ?_⟩
-  rw [he1, zpow_one] at hb
-  have hμp0 : 0 < μ (p : AlgebraicClosure ℚ) := μ.pos (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
-  exact (pow_le_pow_iff_right_of_lt_one₀ hμp0 hμp).mp hb
-
-include hA Δ in
-
-theorem hasseExp_le_one_of_forall_widthOne (hw : ∀ e, ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728) :
-    ∀ l : Fin r, hasseExp Φ.toFamData l ≤ 1 := by
-  intro l
-  by_cases hl : (l : ℕ) = 0
-  · rw [hasseExp_zero p Φ l hl]; omega
-  obtain ⟨e, he⟩ := exists_node_hasseExp_le_jWidth p A hA Γ Δ Φ l (by omega)
-  rw [jWidth_of_ne (hw e).1 (hw e).2] at he
-  exact he
-
-include hA Δ in
-
-theorem neg_one_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero (hw : ∀ e, ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728) :
-    ∃ hint : ∀ l, goodFamilyZero Φ.toFamData l ∈ (zeroChart Γ).integers,
-      ∀ (e : Fin (mAnnuli p)) (l : Fin r),
-        -1 ≤ (nodeSrc Γ e).ord ((zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData l, hint l⟩) := by
-  obtain ⟨μ, -, hμp, hμA⟩ :=
-    ValuationSubring.exists_absoluteValue_isNonarchimedean_mem_iff_le_one_of_liesOverPrime (Fact.out : p.Prime) A hA
-  obtain ⟨hint2, hres_ne⟩ := infChart_goodFamily_residue_ne_zero p A hA Γ Φ
-  obtain ⟨hint0, hres0⟩ := zeroChart_residue_goodFamilyZero_ne_zero p A hA Γ Φ
-  refine ⟨hint0, fun e l => ?_⟩
-  obtain ⟨-, hb'⟩ := twoEnd_bounds p A hA Γ Δ Φ μ hμp hμA hint2 hres_ne hint0 hres0 e l
-  have hn1 := hasseExp_le_one_of_forall_widthOne p A hA Γ Δ Φ hw l
-  rw [jWidth_of_ne (hw e).1 (hw e).2, pow_one] at hb'
-  set a' := (nodeSrc Γ e).ord ((zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData l, hint0 l⟩) with ha'
-  set n := hasseExp Φ.toFamData l with hn
-  have hμp0 : 0 < μ (p : AlgebraicClosure ℚ) := μ.pos (by exact_mod_cast (Fact.out : p.Prime).ne_zero)
-
-  have hz : μ (p : AlgebraicClosure ℚ) ^ ((n : ℤ) + a') ≤ 1 := by
-    rw [zpow_add₀ hμp0.ne', zpow_natCast]; exact hb'
-  have h0 : 0 ≤ (n : ℤ) + a' := (zpow_le_one_iff_right_of_lt_one₀ hμp0 hμp).mp hz
-  omega
-
-include hA in
-
-theorem zeroChart_residue_goodFamilyZero_ord_nonneg_of_not_mem_nodes :
-    ∃ hint : ∀ l, goodFamilyZero Φ.toFamData l ∈ (zeroChart Γ).integers,
-      ∀ (l : Fin r) (v : Place (ResidueField ↥A) ↥(modularFunctionFieldC (ResidueField ↥A) 1)),
-        v ∉ (zeroChart Γ).nodes → 0 ≤ v.ord ((zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData l, hint l⟩) := by
-  haveI : IsAlgClosed (ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  haveI := hasPrincipalDivisors_modularFunctionFieldBar_unconditional (1 * p)
-  obtain ⟨hint0, hres0⟩ := zeroChart_residue_goodFamilyZero_ne_zero p A hA Γ Φ
-  refine ⟨hint0, fun l v hv => ?_⟩
-  have hp0 : (p : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
-  have hx0 : (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p))
-      ((p : AlgebraicClosure ℚ) ^ hasseExp Φ.toFamData l))⁻¹ ≠ 0 :=
-    inv_ne_zero ((map_ne_zero _).mpr (pow_ne_zero _ hp0))
-  have hg0 : goodFamilyZero Φ.toFamData l ≠ 0 := mul_ne_zero hx0 (t_ne_zero p Φ l)
-  apply AlgebraicCurve.ComponentChart.ord_residue_nonneg_of_not_mem_nodes_of_forall_mem_dom_ord_nonneg
-    (zeroChart Γ) (goodFamilyZero Φ.toFamData l) hg0 (hint0 l) (hres0 l) _ v hv
-
-  intro P hP
-  have hord : P.ord (goodFamilyZero Φ.toFamData l) = P.ord (Φ.t l) := by
-    show P.ord (_ * Φ.t l) = _
-    rw [P.ord_mul hx0 (t_ne_zero p Φ l), Place.ord_inv, Place.ord_algebraMap, neg_zero, zero_add]
-  rw [hord]
-  by_contra hneg
-  push_neg at hneg
-  obtain rfl := t_pole p Φ l P hneg
-
-  apply cuspZeroBar_not_mem_infChart_dom' p A Γ
-  have hP' : frickeInvolutionBar (1 * p) • cuspInftyBar (1 * p) ∈ (infChart Γ).dom :=
-    (ComponentChart.mem_comap_dom (frickeInvolutionBar (1 * p)) (infChart Γ) _).mp hP
-  rw [cuspZeroBar_def]
-  exact hP'
 
 end WidthOne
 

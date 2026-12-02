@@ -92,78 +92,12 @@ theorem fricke_smul_fricke_smul (hσ : IsFrickeBar N σ) (z : JZero N) :
     AlgEquiv.ext fun x => (AlgEquiv.mul_apply σ σ x).trans ((fricke_fricke hσ x).trans (AlgEquiv.one_apply x).symm)
   rw [← mul_smul, ← map_mul, hσσ, map_one, one_smul]
 
-theorem arithmeticRingAut_jBarGen (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    arithmeticRingAut (modularFunctionFieldFull N) τ (jBarGen N) = jBarGen N :=
-  Subtype.ext (coeffMap_coeffEmb τ jq)
-
-theorem arithmeticRingAut_jNBarGen (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    arithmeticRingAut (modularFunctionFieldFull N) τ (jNBarGen N) = jNBarGen N :=
-  Subtype.ext (coeffMap_coeffEmb τ (qExpand ℚ N jq))
-
-theorem arithmeticRingAut_fricke (hσ : IsFrickeBar N σ) (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (x : modularFunctionFieldBar N) :
-    arithmeticRingAut (modularFunctionFieldFull N) τ (σ x) = σ (arithmeticRingAut (modularFunctionFieldFull N) τ x) := by
-
-  let ψ : modularFunctionFieldBar N →ₐ[AlgebraicClosure ℚ] modularFunctionFieldBar N :=
-    { (((arithmeticRingAut (modularFunctionFieldFull N) τ).symm : modularFunctionFieldBar N ≃+* modularFunctionFieldBar N) :
-          modularFunctionFieldBar N →+* modularFunctionFieldBar N).comp
-        ((σ : modularFunctionFieldBar N →+* modularFunctionFieldBar N).comp
-          ((arithmeticRingAut (modularFunctionFieldFull N) τ : modularFunctionFieldBar N ≃+* modularFunctionFieldBar N) :
-            modularFunctionFieldBar N →+* modularFunctionFieldBar N)) with
-      commutes' := fun c => by
-        show (arithmeticRingAut (modularFunctionFieldFull N) τ).symm (σ (arithmeticRingAut (modularFunctionFieldFull N) τ (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) c)))
-          = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) c
-        rw [arithmeticRingAut_algebraMap, AlgEquiv.commutes, RingEquiv.symm_apply_eq,
-          arithmeticRingAut_algebraMap] }
-  have key : ψ = σ.toAlgHom := by
-    refine algHom_ext_gens ?_ ?_
-    · show (arithmeticRingAut (modularFunctionFieldFull N) τ).symm (σ (arithmeticRingAut (modularFunctionFieldFull N) τ (jBarGen N))) = σ (jBarGen N)
-      rw [arithmeticRingAut_jBarGen, fricke_jBarGen hσ, RingEquiv.symm_apply_eq, arithmeticRingAut_jNBarGen]
-    · show (arithmeticRingAut (modularFunctionFieldFull N) τ).symm (σ (arithmeticRingAut (modularFunctionFieldFull N) τ (jNBarGen N))) = σ (jNBarGen N)
-      rw [arithmeticRingAut_jNBarGen, fricke_jNBarGen hσ, RingEquiv.symm_apply_eq, arithmeticRingAut_jBarGen]
-  have hx : (arithmeticRingAut (modularFunctionFieldFull N) τ).symm (σ (arithmeticRingAut (modularFunctionFieldFull N) τ x)) = σ x := AlgHom.congr_fun key x
-  rw [RingEquiv.symm_apply_eq] at hx
-  exact hx.symm
-
-theorem arithmeticGalois_mul_ofAlgAut (hσ : IsFrickeBar N σ) (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    arithmeticGalois (modularFunctionFieldFull N) τ * SemilinearAut.ofAlgAut σ
-      = SemilinearAut.ofAlgAut σ * arithmeticGalois (modularFunctionFieldFull N) τ := by
-  refine Subtype.ext (Prod.ext (RingEquiv.ext fun x => ?_) ?_)
-  · exact arithmeticRingAut_fricke hσ τ x
-  · show τ.toRingEquiv * 1 = 1 * τ.toRingEquiv
-    rw [mul_one, one_mul]
-
-theorem galois_smul_fricke_smul (hσ : IsFrickeBar N σ) (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (z : JZero N) :
-    τ • (SemilinearAut.ofAlgAut σ • z) = SemilinearAut.ofAlgAut σ • (τ • z) := by
-  rw [galois_smul_pic0_def, galois_smul_pic0_def, ← mul_smul, ← mul_smul, arithmeticGalois_mul_ofAlgAut hσ]
-
 end Fricke
 
 section FrobLevel
 
 variable {N : ℕ} [NeZero N] {n : ℕ} [NeZero n]
 variable {σ : modularFunctionFieldBar N ≃ₐ[AlgebraicClosure ℚ] modularFunctionFieldBar N}
-
-theorem pair_galois_fricke [HasPrincipalDivisors (AlgebraicClosure ℚ) (modularFunctionFieldBar N)]
-    (hσ : IsFrickeBar N σ)
-    (e : DivisorialWeilPairingData (AlgebraicClosure ℚ) (modularFunctionFieldBar N) n)
-    (hgal : ∀ (g : SemilinearAut (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-      (x y : Pic0.torsion (AlgebraicClosure ℚ) (modularFunctionFieldBar N) n),
-        e.pair (g • x) (g • y) = SemilinearAut.baseAut g (e.pair x y))
-    (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (x y τx wy wτy : Pic0.torsion (AlgebraicClosure ℚ) (modularFunctionFieldBar N) n)
-    (hτx : (τx : JZero N) = τ • (x : JZero N))
-    (hwy : (wy : JZero N) = SemilinearAut.ofAlgAut σ • (y : JZero N))
-    (hwτy : (wτy : JZero N) = SemilinearAut.ofAlgAut σ • (τ • (y : JZero N))) :
-    e.pair τx wτy = τ (e.pair x wy) := by
-  have h1 : τx = arithmeticGalois (modularFunctionFieldFull N) τ • x :=
-    Subtype.ext (by rw [SemilinearAut.coe_torsion_smul, hτx, galois_smul_pic0_def])
-  have h2 : wτy = arithmeticGalois (modularFunctionFieldFull N) τ • wy :=
-    Subtype.ext (by
-      rw [SemilinearAut.coe_torsion_smul, hwτy, hwy, ← galois_smul_fricke_smul hσ, galois_smul_pic0_def])
-  rw [h1, h2, hgal]
-  rfl
 
 end FrobLevel
 

@@ -74,15 +74,7 @@ namespace SameDivisor
 
 variable {f}
 
-theorem iff {a : Fin r → (T ⟶ 𝒞)} {ha : ∀ i, a i ≫ f = g} {b : Fin r → (T ⟶ 𝒞)}
-    {hb : ∀ i, b i ≫ f = g} :
-    SameDivisor f a ha b hb ↔ prodKerGraph f a ha = prodKerGraph f b hb :=
-  Iff.rfl
-
 theorem refl (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) : SameDivisor f a ha a ha :=
-  Eq.refl _
-
-theorem rfl {a : Fin r → (T ⟶ 𝒞)} {ha : ∀ i, a i ≫ f = g} : SameDivisor f a ha a ha :=
   Eq.refl _
 
 theorem symm {a : Fin r → (T ⟶ 𝒞)} {ha : ∀ i, a i ≫ f = g} {b : Fin r → (T ⟶ 𝒞)}
@@ -93,10 +85,6 @@ theorem trans {a : Fin r → (T ⟶ 𝒞)} {ha : ∀ i, a i ≫ f = g} {b : Fin 
     {hb : ∀ i, b i ≫ f = g} {c : Fin r → (T ⟶ 𝒞)} {hc : ∀ i, c i ≫ f = g}
     (h₁ : SameDivisor f a ha b hb) (h₂ : SameDivisor f b hb c hc) : SameDivisor f a ha c hc :=
   Eq.trans h₁ h₂
-
-theorem comp_equiv (σ : Equiv.Perm (Fin r)) (a : Fin r → (T ⟶ 𝒞)) (ha : ∀ i, a i ≫ f = g) :
-    SameDivisor f (fun i => a (σ i)) (fun i => ha (σ i)) a ha :=
-  prodKerGraph_comp_equiv f σ a ha
 
 end SameDivisor
 
@@ -147,9 +135,6 @@ theorem RelEffCartierDiv.I_eq_top_of_degree_zero (D : RelEffCartierDiv f 0 g) : 
 instance RelEffCartierDiv.subsingleton_of_degree_zero : Subsingleton (RelEffCartierDiv f 0 g) :=
   ⟨fun D E => RelEffCartierDiv.ext (by rw [D.I_eq_top_of_degree_zero, E.I_eq_top_of_degree_zero])⟩
 
-theorem RelEffCartierDiv.eq_empty (D : RelEffCartierDiv f 0 g) : D = RelEffCartierDiv.empty f g :=
-  Subsingleton.elim _ _
-
 end Empty
 
 namespace fibrePowOver
@@ -164,19 +149,6 @@ end fibrePowOver
 section FieldComparison
 
 variable {k : Type u} [Field k] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of k)) (r : ℕ)
-
-theorem fibrePowOver_eq_finFibrePow : fibrePowOver c r = finFibrePow c r := rfl
-
-theorem fibrePowOver.proj_eq_finFibrePow_proj (i : Fin r) :
-    fibrePowOver.proj c r i = finFibrePow.proj c r i := rfl
-
-theorem fibrePowOver.toBase_eq_finFibrePow_toBase :
-    fibrePowOver.toBase c r = finFibrePow.toBase c r := rfl
-
-theorem fibrePowOver.tautIdeal_eq_prod_ker_lift :
-    fibrePowOver.tautIdeal c r = ∏ i : Fin r,
-      (pullback.lift (WidePullback.π (fun _ : Fin r => c) i) (𝟙 (finFibrePow c r))
-        (by rw [Category.id_comp]; exact WidePullback.π_arrow _ i)).ker := rfl
 
 end FieldComparison
 

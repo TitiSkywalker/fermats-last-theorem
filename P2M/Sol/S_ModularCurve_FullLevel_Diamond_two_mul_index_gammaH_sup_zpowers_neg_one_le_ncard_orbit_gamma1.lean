@@ -51,37 +51,6 @@ theorem dedekindPsi_sq_mul (N₀ M' : ℕ) (h0 : N₀ ≠ 0) (hcop : Nat.Coprime
     dedekindPsi (N₀ ^ 2 * M') = N₀ * dedekindPsi N₀ * dedekindPsi M' := by
   rw [ModularCurve.dedekindPsi_mul_of_coprime _ _ (hcop.pow_left 2), dedekindPsi_sq N₀ h0]
 
-theorem index_levelH (N₀ M' : ℕ) [NeZero (N₀ ^ 2 * M')] [NeZero N₀] :
-    (ModularCurve.FullLevel.levelH N₀ M').index = Nat.totient N₀ := by
-  unfold ModularCurve.FullLevel.levelH
-  rw [Subgroup.index_ker, MonoidHom.range_eq_top.mpr (ZMod.unitsMap_surjective _),
-    Subgroup.card_top, Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
-
-theorem neg_one_notMem_gammaH (N₀ M' : ℕ) (hN₀ : 3 ≤ N₀) [NeZero (N₀ ^ 2 * M')] :
-    (-1 : SL(2, ℤ)) ∉ CohCarrier.GammaH (N₀ ^ 2 * M') (ModularCurve.FullLevel.levelH N₀ M') := by
-  intro h
-  obtain ⟨h0, hu⟩ := CohCarrier.mem_GammaH_iff.mp h
-  rw [ModularCurve.FullLevel.mem_levelH_iff] at hu
-  have hv := congrArg (fun u : (ZMod N₀)ˣ => (u : ZMod N₀)) hu
-  simp only [ZMod.unitsMap_def, Units.coe_map, MonoidHom.coe_coe, CohCarrier.val_gamma0Units,
-    Units.val_one] at hv
-  have hG : (CongruenceSubgroup.Gamma0Map (N₀ ^ 2 * M') ⟨-1, h0⟩ : ZMod (N₀ ^ 2 * M')) = -1 := by
-    show (((-1 : SL(2, ℤ)) 1 1 : ℤ) : ZMod (N₀ ^ 2 * M')) = -1
-    rw [Matrix.SpecialLinearGroup.coe_neg, Matrix.neg_apply, Matrix.SpecialLinearGroup.coe_one,
-      Matrix.one_apply_eq]
-    push_cast
-    rfl
-  rw [hG, map_neg, map_one] at hv
-
-  have h2 : ((2 : ℕ) : ZMod N₀) = 0 := by
-    have : (1 : ZMod N₀) + 1 = 0 := by
-      nth_rewrite 1 [← hv]
-      rw [neg_add_cancel]
-    rw [Nat.cast_two, ← this, one_add_one_eq_two]
-  rw [ZMod.natCast_eq_zero_iff] at h2
-  have := Nat.le_of_dvd two_pos h2
-  omega
-
 theorem two_mul_index_sup_zpowers_neg_one (Γ : Subgroup SL(2, ℤ)) (hΓ : (-1 : SL(2, ℤ)) ∉ Γ) :
     2 * (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).index = Γ.index := by
   have hrel : Γ.relIndex (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) = 2 := by
@@ -97,17 +66,6 @@ theorem two_mul_index_sup_zpowers_neg_one (Γ : Subgroup SL(2, ℤ)) (hΓ : (-1 
       have := Γ.mul_mem hb (Γ.inv_mem hb')
       rwa [neg_mul, mul_inv_cancel] at this
   rw [← Subgroup.relIndex_mul_index (le_sup_left : Γ ≤ Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))), hrel]
-
-theorem lhs_eq (N₀ : ℕ) (hN₀ : 3 ≤ N₀) (M' : ℕ) [NeZero M'] (hcop : Nat.Coprime N₀ M') :
-    2 * (CohCarrier.GammaH (N₀ ^ 2 * M') (ModularCurve.FullLevel.levelH N₀ M') ⊔
-        Subgroup.zpowers (-1 : SL(2, ℤ))).index =
-      N₀ * Nat.totient N₀ * dedekindPsi N₀ * dedekindPsi M' := by
-  haveI : NeZero N₀ := ⟨by omega⟩
-  haveI : NeZero (N₀ ^ 2 * M') := ⟨mul_ne_zero (pow_ne_zero _ (NeZero.ne N₀)) (NeZero.ne M')⟩
-  rw [two_mul_index_sup_zpowers_neg_one _ (neg_one_notMem_gammaH N₀ M' hN₀),
-    CohCarrier.index_gammaH_eq_index_gamma0_mul_index, ModularCurve.Gamma0_index, index_levelH,
-    dedekindPsi_sq_mul N₀ M' (NeZero.ne N₀) hcop]
-  ring
 
 end LeftSide
 
@@ -199,9 +157,6 @@ variable {V : Type*} [AddCommGroup V] {n : ℕ} [NeZero n]
 
 theorem nsmul_eq_mod_nsmul {E : V} (hE : n • E = 0) (k : ℕ) : k • E = (k % n) • E := by
   conv_lhs => rw [← Nat.mod_add_div k n, add_nsmul, mul_nsmul, hE, nsmul_zero, add_zero]
-
-theorem val_natCast_nsmul {E : V} (hE : n • E = 0) (k : ℕ) : ((k : ZMod n).val) • E = k • E := by
-  rw [ZMod.val_natCast, ← nsmul_eq_mod_nsmul hE]
 
 theorem val_add_nsmul {E : V} (hE : n • E = 0) (u v : ZMod n) :
     (u + v).val • E = u.val • E + v.val • E := by
@@ -452,12 +407,6 @@ theorem orbit_eq_setOf_isAddCyclic (C₁ : AddSubgroup (ZMod m × ZMod m)) (hC :
     refine ⟨γ' * γw⁻¹, ?_⟩
     rw [smul_zmultiples, smul_def, ← hγw, ← act_mul, inv_mul_cancel_right, hγ']
 
-theorem ncard_orbit_cyclic (C₁ : AddSubgroup (ZMod m × ZMod m)) (hC : IsAddCyclic C₁)
-    (hcard : Nat.card C₁ = m) : (MulAction.orbit SL(2, ℤ) C₁).ncard = dedekindPsi m := by
-  rw [orbit_eq_setOf_isAddCyclic C₁ hC hcard, ← Nat.card_coe_set_eq,
-    ← ZMod.natCard_isAddCyclic_addSubgroup_prod_eq_dedekindPsi m]
-  rfl
-
 end Orbits
 
 section Assembly
@@ -495,131 +444,6 @@ theorem basis_of_cofactor (n m : ℕ) (hn : n ≠ 0) (hm : m ≠ 0) (B₁ B₂ :
 theorem realise_nsmul (g : V →+ V) (m : ℕ) {B : V} (B₁ B₂ : V) (a c : ℤ)
     (h : g B = a • B₁ + c • B₂) : g (m • B) = a • (m • B₁) + c • (m • B₂) := by
   rw [map_nsmul, h, smul_add, smul_comm m a B₁, smul_comm m c B₂]
-
-theorem main (N₀ : ℕ) (hN₀ : 3 ≤ N₀) (M' : ℕ) [NeZero M'] (hcop : Nat.Coprime N₀ M')
-    (V : Type) [AddCommGroup V]
-    (B₁ B₂ : V) (hB₁ : (N₀ * M') • B₁ = 0) (hB₂ : (N₀ * M') • B₂ = 0)
-    (hBi : ∀ a b : ℤ, a • B₁ + b • B₂ = 0 → ((N₀ * M' : ℕ) : ℤ) ∣ a ∧ ((N₀ * M' : ℕ) : ℤ) ∣ b)
-    (hBs : ∀ v : V, (N₀ * M') • v = 0 → ∃ a b : ℤ, v = a • B₁ + b • B₂)
-    (P₁ P₂ : V) (hP₁ : N₀ • P₁ = 0) (hP₂ : N₀ • P₂ = 0)
-    (hPi : ∀ a b : ℤ, a • P₁ + b • P₂ = 0 → (N₀ : ℤ) ∣ a ∧ (N₀ : ℤ) ∣ b)
-    (C : AddSubgroup V) (hC : IsAddCyclic C) (hCM : Nat.card C = M')
-    (G : Set (V ≃+ V))
-    (hG : ∀ a b c d : ℤ, ((N₀ * M' : ℕ) : ℤ) ∣ a * d - b * c - 1 →
-      ∃ g ∈ G, g B₁ = a • B₁ + c • B₂ ∧ g B₂ = b • B₁ + d • B₂) :
-    N₀ * Nat.totient N₀ * dedekindPsi N₀ * dedekindPsi M' ≤
-      {t : V × V × AddSubgroup V | ∃ g ∈ G, t = (g P₁, g P₂, C.map (g : V →+ V))}.ncard := by
-  haveI : NeZero N₀ := ⟨by omega⟩
-  have hM' : M' ≠ 0 := NeZero.ne M'
-
-  obtain ⟨hE₁, hE₂, hEi, hEs⟩ := basis_of_cofactor N₀ M' (NeZero.ne N₀) hM' B₁ B₂ hB₁ hB₂ hBi hBs
-  obtain ⟨hF₁, hF₂, hFi, hFs⟩ := basis_of_cofactor M' N₀ hM' (NeZero.ne N₀) B₁ B₂
-    (by rwa [mul_comm]) (by rwa [mul_comm]) (by rwa [mul_comm]) (by rwa [mul_comm])
-  set ι₀ : ZMod N₀ × ZMod N₀ →+ V := iota hE₁ hE₂ with hι₀_def
-  set ι₁ : ZMod M' × ZMod M' →+ V := iota hF₁ hF₂ with hι₁_def
-  have hι₀ : Function.Injective ι₀ := iota_injective hE₁ hE₂ hEi
-  have hι₁ : Function.Injective ι₁ := iota_injective hF₁ hF₂ hFi
-
-  obtain ⟨p₁, hp₁⟩ := exists_iota_eq hE₁ hE₂ hEs hP₁
-  obtain ⟨p₂, hp₂⟩ := exists_iota_eq hE₁ hE₂ hEs hP₂
-  have hpi : ∀ a b : ℤ, a • p₁ + b • p₂ = 0 → (N₀ : ℤ) ∣ a ∧ (N₀ : ℤ) ∣ b := fun a b h =>
-    hPi a b (by
-      have := congrArg ι₀ h
-      rw [map_add, map_zsmul, map_zsmul, map_zero] at this
-      rw [← hp₁, ← hp₂]
-      exact this)
-
-  have hCtor : ∀ c ∈ C, M' • c = 0 := fun c hc => by
-    have := card_nsmul_eq_zero' (G := C) (x := ⟨c, hc⟩)
-    rw [hCM] at this
-    exact congrArg Subtype.val this
-  have hCle : C ≤ ι₁.range := fun c hc => exists_iota_eq hF₁ hF₂ hFs (hCtor c hc)
-  set C₁ : AddSubgroup (ZMod M' × ZMod M') := C.comap ι₁ with hC₁_def
-  have hC₁ : C₁.map ι₁ = C := AddSubgroup.map_comap_eq_self hCle
-  have eC : C₁ ≃+ C := (C₁.equivMapOfInjective ι₁ hι₁).trans (AddEquiv.addSubgroupCongr hC₁)
-  have hC₁cyc : IsAddCyclic C₁ := isAddCyclic_of_surjective eC.symm eC.symm.surjective
-  have hC₁card : Nat.card C₁ = M' := by rw [Nat.card_congr eC.toEquiv, hCM]
-
-  set x₀ : (ZMod N₀ × ZMod N₀) × (ZMod N₀ × ZMod N₀) := (p₁, p₂) with hx₀_def
-  have hOp : (MulAction.orbit SL(2, ℤ) x₀).ncard = N₀ * Nat.totient N₀ * dedekindPsi N₀ :=
-    ncard_orbit_pair p₁ p₂ hpi
-  have hOc : (MulAction.orbit SL(2, ℤ) C₁).ncard = dedekindPsi M' :=
-    ncard_orbit_cyclic C₁ hC₁cyc hC₁card
-
-  let F : ((ZMod N₀ × ZMod N₀) × (ZMod N₀ × ZMod N₀)) × AddSubgroup (ZMod M' × ZMod M') →
-      V × V × AddSubgroup V := fun z => (ι₀ z.1.1, ι₀ z.1.2, z.2.map ι₁)
-  have hF : ∀ z, F z = (ι₀ z.1.1, ι₀ z.1.2, z.2.map ι₁) := fun _ => rfl
-  have hFinj : Function.Injective F := by
-    rintro ⟨⟨q₁, q₂⟩, D⟩ ⟨⟨q₁', q₂'⟩, D'⟩ h
-    simp only [hF, Prod.mk.injEq] at h
-    obtain ⟨h1, h2, h3⟩ := h
-    rw [hι₀ h1, hι₀ h2, AddSubgroup.map_injective hι₁ h3]
-
-  have hFS : F '' (MulAction.orbit SL(2, ℤ) x₀ ×ˢ MulAction.orbit SL(2, ℤ) C₁) ⊆
-      {t : V × V × AddSubgroup V | ∃ g ∈ G, t = (g P₁, g P₂, C.map (g : V →+ V))} := by
-    rintro _ ⟨⟨q, D⟩, ⟨hq, hD⟩, rfl⟩
-    obtain ⟨γ, rfl⟩ := MulAction.mem_orbit_iff.mp hq
-    obtain ⟨δ, rfl⟩ := MulAction.mem_orbit_iff.mp hD
-    obtain ⟨ε, hεγ, hεδ⟩ := Matrix.SpecialLinearGroup.exists_map_eq_and_map_eq_of_coprime N₀ M'
-      hcop (red N₀ γ) (red M' δ)
-    have hdet : ((N₀ * M' : ℕ) : ℤ) ∣ (ε 0 0 : ℤ) * ε 1 1 - ε 0 1 * ε 1 0 - 1 := by
-      have h := Matrix.SpecialLinearGroup.det_coe ε
-      rw [Matrix.det_fin_two] at h
-      rw [h, sub_self]
-      exact dvd_zero _
-    obtain ⟨g, hg, hg₁, hg₂⟩ := hG (ε 0 0) (ε 0 1) (ε 1 0) (ε 1 1) hdet
-    refine ⟨g, hg, ?_⟩
-    have hg0 : ∀ w, g (ι₀ w) = ι₀ (act N₀ ε w) := fun w =>
-      apply_iota hE₁ hE₂ (g : V →+ V) ε (realise_nsmul (g : V →+ V) M' B₁ B₂ _ _ hg₁)
-        (realise_nsmul (g : V →+ V) M' B₁ B₂ _ _ hg₂) w
-    have hg1 : ∀ w, g (ι₁ w) = ι₁ (act M' ε w) := fun w =>
-      apply_iota hF₁ hF₂ (g : V →+ V) ε (realise_nsmul (g : V →+ V) N₀ B₁ B₂ _ _ hg₁)
-        (realise_nsmul (g : V →+ V) N₀ B₁ B₂ _ _ hg₂) w
-    rw [hF]
-    refine Prod.ext ?_ (Prod.ext ?_ ?_)
-    · show ι₀ (γ • x₀).1 = g P₁
-      rw [hx₀_def, Prod.smul_fst, smul_def, ← act_congr N₀ hεγ, ← hg0, hp₁]
-    · show ι₀ (γ • x₀).2 = g P₂
-      rw [hx₀_def, Prod.smul_snd, smul_def, ← act_congr N₀ hεγ, ← hg0, hp₂]
-    · show (δ • C₁).map ι₁ = C.map (g : V →+ V)
-      ext v
-      simp only [AddSubgroup.mem_map]
-      constructor
-      · rintro ⟨u, hu, rfl⟩
-        obtain ⟨c, hc, rfl⟩ := (AddSubgroup.mem_smul_pointwise_iff_exists u δ C₁).mp hu
-        refine ⟨ι₁ c, ?_, ?_⟩
-        · rw [← hC₁]
-          exact AddSubgroup.mem_map_of_mem _ hc
-        · rw [AddMonoidHom.coe_coe, hg1, smul_def, act_congr M' hεδ]
-      · rintro ⟨v', hv', rfl⟩
-        rw [← hC₁] at hv'
-        obtain ⟨c, hc, rfl⟩ := AddSubgroup.mem_map.mp hv'
-        refine ⟨δ • c, (AddSubgroup.mem_smul_pointwise_iff_exists _ δ C₁).mpr ⟨c, hc, rfl⟩, ?_⟩
-        rw [AddMonoidHom.coe_coe, hg1, smul_def, act_congr M' hεδ]
-
-  haveI : Finite (AddSubgroup (ZMod M' × ZMod M')) :=
-    Finite.of_injective (fun D : AddSubgroup (ZMod M' × ZMod M') => (D : Set (ZMod M' × ZMod M')))
-      SetLike.coe_injective
-  have hSfin : {t : V × V × AddSubgroup V | ∃ g ∈ G, t = (g P₁, g P₂, C.map (g : V →+ V))}.Finite := by
-    refine (Set.finite_range F).subset ?_
-    rintro _ ⟨g, hg, rfl⟩
-    obtain ⟨q₁, hq₁⟩ := exists_iota_eq hE₁ hE₂ hEs (v := g P₁) (by rw [← map_nsmul, hP₁, map_zero])
-    obtain ⟨q₂, hq₂⟩ := exists_iota_eq hE₁ hE₂ hEs (v := g P₂) (by rw [← map_nsmul, hP₂, map_zero])
-    refine ⟨((q₁, q₂), (C.map (g : V →+ V)).comap ι₁), ?_⟩
-    rw [hF]
-    refine Prod.ext hq₁ (Prod.ext hq₂ ?_)
-    show ((C.map (g : V →+ V)).comap ι₁).map ι₁ = C.map (g : V →+ V)
-    refine AddSubgroup.map_comap_eq_self ?_
-    rintro _ ⟨c, hc, rfl⟩
-    exact exists_iota_eq hF₁ hF₂ hFs
-      (by rw [AddMonoidHom.coe_coe, ← map_nsmul, hCtor c hc, map_zero])
-
-  calc N₀ * Nat.totient N₀ * dedekindPsi N₀ * dedekindPsi M'
-      = (MulAction.orbit SL(2, ℤ) x₀ ×ˢ MulAction.orbit SL(2, ℤ) C₁).ncard := by
-        rw [Set.ncard_prod, hOp, hOc]
-    _ = (F '' (MulAction.orbit SL(2, ℤ) x₀ ×ˢ MulAction.orbit SL(2, ℤ) C₁)).ncard :=
-        (Set.ncard_image_of_injective _ hFinj).symm
-    _ ≤ _ := Set.ncard_le_ncard hFS hSfin
 
 end Assembly
 

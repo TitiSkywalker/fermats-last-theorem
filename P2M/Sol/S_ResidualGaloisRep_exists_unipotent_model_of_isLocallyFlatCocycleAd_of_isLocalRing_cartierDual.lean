@@ -31,34 +31,6 @@ namespace ExtUnip
 
 variable (p : ℕ) [Fact p.Prime]
 
-theorem mem_decompositionSubgroup (τ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
-    τ ∈ (padicIntegers p).decompositionSubgroup ℚ_[p] := by
-  rw [MulAction.mem_stabilizer_iff]
-  apply SetLike.ext
-  intro x
-  rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def,
-    mem_padicIntegers_iff, mem_padicIntegers_iff, nnnorm_padicAlgCl_algEquiv]
-
-theorem conj_mem_inertiaSubgroupIn {σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p}
-    (hσ : σ ∈ (padicIntegers p).inertiaSubgroupIn ℚ_[p]) (τ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
-    τ * σ * τ⁻¹ ∈ (padicIntegers p).inertiaSubgroupIn ℚ_[p] := by
-  change σ ∈ Subgroup.map _ _ at hσ
-  change τ * σ * τ⁻¹ ∈ Subgroup.map _ _
-  rw [Subgroup.mem_map] at hσ ⊢
-  obtain ⟨d, hd, rfl⟩ := hσ
-  have hN : ((padicIntegers p).inertiaSubgroup ℚ_[p]).Normal := MonoidHom.normal_ker _
-  let t : ↥((padicIntegers p).decompositionSubgroup ℚ_[p]) := ⟨τ, mem_decompositionSubgroup p τ⟩
-  refine ⟨t * d * t⁻¹, hN.conj_mem d hd t, ?_⟩
-  simp [t]
-
-theorem conj_pow_clause {σ τ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p} {c : ℕ}
-    (hc : ∀ ζ : PadicAlgCl p, ζ ^ p = 1 → σ ζ = ζ ^ c) :
-    ∀ ζ : PadicAlgCl p, ζ ^ p = 1 → (τ⁻¹ * σ * τ) ζ = ζ ^ c := by
-  intro ζ hζ
-  have hτζ : (τ ζ) ^ p = 1 := by rw [← map_pow, hζ, map_one]
-  rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, hc _ hτζ, map_pow, AlgEquiv.aut_inv,
-    AlgEquiv.symm_apply_apply]
-
 theorem no_omega_vector {k : Type} [Field k] [Finite k] (hp2 : p ≠ 2) [CharP k p]
     [Algebra ℤ_[p] (ZMod p)] (hker : RingHom.ker (algebraMap ℤ_[p] (ZMod p)) = Ideal.span {(p : ℤ_[p])})
     (ρbar : ResidualGaloisRep k)

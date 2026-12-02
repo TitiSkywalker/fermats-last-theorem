@@ -55,12 +55,6 @@ abbrev FF : IntermediateField ℚ (LaurentSeries ℚ) := qExpFunctionFieldC ℚ 
 abbrev FF' : IntermediateField ℚ (LaurentSeries ℚ) := qExpFunctionFieldC ℚ (Gam' M H ℓ)
 
 omit [NeZero M] in
-theorem FF_eq : FF M H = xHFunctionField M H := rfl
-
-omit [NeZero M] in
-theorem FF'_eq : FF' M H ℓ = xHTopFunctionFieldC ℚ M H (M * ℓ) := rfl
-
-omit [NeZero M] in
 theorem FF_le : FF M H ≤ FF' M H ℓ := qExpFunctionFieldC_mono ℚ (Gam'_le M H ℓ)
 
 theorem relfinrank_adjoin_eq_finrank {K E : Type*} [Field K] [Field E] [Algebra K E]

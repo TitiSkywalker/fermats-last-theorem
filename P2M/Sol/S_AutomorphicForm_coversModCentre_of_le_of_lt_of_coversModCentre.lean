@@ -116,11 +116,6 @@ theorem exists_central_adjust {c u d₁ d₂ d₁' : ℝ} (hle : d₁ ≤ d₁')
       rw [archDetNorm_acu_of_ne w₀ a hne]
       exact hzS w hwS
 
-theorem window_mono {c u d₁ d₂ d₁' : ℝ} (hle : d₁ ≤ d₁') :
-    centreCutSiegelSet K c u d₁' d₂ ⊆ centreCutSiegelSet K c u d₁ d₂ := fun g hg => by
-  rw [mem_centreCutSiegelSet_iff] at hg ⊢
-  exact ⟨hg.1, hg.2.1, hg.2.2.1, fun w => Set.Icc_subset_Icc hle le_rfl (hg.2.2.2 w)⟩
-
 theorem covers_narrow {c u d₁ d₂ d₁' : ℝ} (hle : d₁ ≤ d₁') (hlt : d₁' < d₂)
     (T : Finset (AdelicGL2 (𝓞 K) K))
     (hcov : CoversModCentre K (⋃ x ∈ T, (· * x) '' centreCutSiegelSet K c u d₁ d₂)) :

@@ -54,10 +54,6 @@ theorem congr_apply_eq_sigmaTensor (τ : L ≃ₐ[K] L) (x : L ⊗[K] A) :
   | add x y hx hy => rw [map_add, map_add, hx, hy]
   | tmul l a => rw [sigmaTensor_tmul, Algebra.TensorProduct.congr_apply, Algebra.TensorProduct.map_tmul]; rfl
 
-theorem sigmaTensor_includeRight (τ : L ≃ₐ[K] L) (a : A) :
-    AutomorphicForm.sigmaTensor K L A τ ((1 : L) ⊗ₜ[K] a) = (1 : L) ⊗ₜ[K] a := by
-  rw [sigmaTensor_tmul, map_one]
-
 end Sigma
 
 section Galois

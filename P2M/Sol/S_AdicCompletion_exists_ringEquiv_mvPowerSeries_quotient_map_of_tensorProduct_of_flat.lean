@@ -189,19 +189,6 @@ theorem mem_span_pair_of_constantCoeff_eq_zero (s : MvPowerSeries (Fin 2) K)
   rw [span_pair_eq_span_range, MvPowerSeries.span_range_X_eq_ker_constantCoeff, RingHom.mem_ker]
   exact hs
 
-theorem map_mem_span_pair {L : Type*} [CommRing L] (f : K →+* L) (s : MvPowerSeries (Fin 2) K)
-    (hs : s ∈ Ideal.span {(X 0 : MvPowerSeries (Fin 2) K), X 1}) :
-    MvPowerSeries.map f s ∈ Ideal.span {(X 0 : MvPowerSeries (Fin 2) L), X 1} := by
-  have : (Ideal.span {(X 0 : MvPowerSeries (Fin 2) K), X 1}).map (MvPowerSeries.map f) ≤
-      Ideal.span {(X 0 : MvPowerSeries (Fin 2) L), X 1} := by
-    rw [Ideal.map_span, Ideal.span_le]
-    rintro _ ⟨t, ht, rfl⟩
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at ht
-    rcases ht with rfl | rfl
-    · rw [map_X]; exact Ideal.subset_span (by simp)
-    · rw [map_X]; exact Ideal.subset_span (by simp)
-  exact this (Ideal.mem_map_of_mem _ hs)
-
 variable [IsLocalRing K]
 
 theorem mem_maximalIdeal_iff_constantCoeff (s : MvPowerSeries (Fin 2) K) :
@@ -240,36 +227,6 @@ theorem mem_map_maximalIdeal_of_resL_eq_zero (g : MvPowerSeries (Fin 2) K) (hg :
   obtain ⟨s, rfl⟩ := Ideal.Quotient.mk_surjective t
   rw [resL_mk, residue_eq_zero_iff] at ht
   exact Ideal.mem_map_of_mem _ ((mem_maximalIdeal_iff_constantCoeff s).mpr ht)
-
-theorem resL_eq_zero_of_mem_map_maximalIdeal (g : MvPowerSeries (Fin 2) K) (hg : constantCoeff g ∈ maximalIdeal K)
-    (t : MvPowerSeries (Fin 2) K ⧸ Ideal.span {g})
-    (ht : t ∈ (maximalIdeal (MvPowerSeries (Fin 2) K)).map (Ideal.Quotient.mk (Ideal.span {g}))) :
-    resL g hg t = 0 := by
-  have hle : (maximalIdeal (MvPowerSeries (Fin 2) K)).map (Ideal.Quotient.mk (Ideal.span {g})) ≤
-      RingHom.ker (resL g hg) := by
-    rw [Ideal.map_le_iff_le_comap]
-    intro s hs
-    rw [Ideal.mem_comap, RingHom.mem_ker, resL_mk, residue_eq_zero_iff]
-    exact (mem_maximalIdeal_iff_constantCoeff s).mp hs
-  exact hle ht
-
-theorem resL_eq_zero_of_mem_map_span_pair_sup (g : MvPowerSeries (Fin 2) K) (hg : constantCoeff g ∈ maximalIdeal K)
-    (t : MvPowerSeries (Fin 2) K ⧸ Ideal.span {g})
-    (ht : t ∈ (Ideal.span {(X 0 : MvPowerSeries (Fin 2) K), X 1} ⊔
-      (maximalIdeal K).map (C : K →+* MvPowerSeries (Fin 2) K)).map (Ideal.Quotient.mk (Ideal.span {g}))) :
-    resL g hg t = 0 := by
-  apply resL_eq_zero_of_mem_map_maximalIdeal g hg t
-  refine Ideal.map_mono ?_ ht
-  refine sup_le ?_ ?_
-  · rw [Ideal.span_le]
-    rintro f hf
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hf
-    rcases hf with rfl | rfl <;>
-      simp only [SetLike.mem_coe, mem_maximalIdeal_iff_constantCoeff, constantCoeff_X, Ideal.zero_mem]
-  · rw [Ideal.map_le_iff_le_comap]
-    intro a ha
-    rw [Ideal.mem_comap, mem_maximalIdeal_iff_constantCoeff, constantCoeff_C]
-    exact ha
 
 theorem isAdicComplete_quotient_local [IsNoetherianRing K] [IsAdicComplete (maximalIdeal K) K]
     (g : MvPowerSeries (Fin 2) K) :

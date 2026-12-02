@@ -345,9 +345,6 @@ p2m_export "G2ChartData" "flip"
 theorem flip_comp_ρ₁ (i j : Fin k) : (flip S B i j).comp (ρ₁ S B j i).toRingHom = (ρ₂ S B i j).toRingHom :=
   RingHom.ext fun _ => rfl
 
-theorem flip_comp_ρ₂ (i j : Fin k) : (flip S B i j).comp (ρ₂ S B j i).toRingHom = (ρ₁ S B i j).toRingHom :=
-  RingHom.ext fun _ => rfl
-
 include hover in
 
 theorem exists_κ (i j : Fin k) :
@@ -381,12 +378,6 @@ section PolLocal
 
 variable {R T T' : Type} [CommRing R] [CommRing T] [CommRing T'] {φ : R →+* T} {ψ : T →+* T'}
   {X : PolarisedAbelianScheme g d n R} {X'' : PolarisedAbelianScheme g d n T} {X' : PolarisedAbelianScheme g d n T'}
-
-theorem locIsoOnBase_iff (g₀ : X'.A ⟶ X.A) :
-    LocIsoOnBase X'.f ((Scheme.Modules.pullback g₀).obj X.pol) X'.pol ↔
-      ∀ s : ↥(Spec (CommRingCat.of T')), ∃ U : (Spec (CommRingCat.of T')).Opens, s ∈ U ∧
-        Nonempty ((Scheme.Modules.pullback (X'.f ⁻¹ᵁ U).ι).obj ((Scheme.Modules.pullback g₀).obj X.pol) ≅
-          (Scheme.Modules.pullback (X'.f ⁻¹ᵁ U).ι).obj X'.pol) := Iff.rfl
 
 theorem locIsoOnBase_of_iso {Y : Scheme.{0}} (gY : Y ⟶ Spec (CommRingCat.of T')) {M M' : Y.Modules} (i : M ≅ M') :
     LocIsoOnBase gY M M' :=

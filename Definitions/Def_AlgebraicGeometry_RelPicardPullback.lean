@@ -66,11 +66,6 @@ def RigidifiedLineBundle.pullbackAlongPullbackAlongIso' {T T' T'' : Scheme.{u}} 
   (Scheme.Modules.pullbackComp _ _).app M.L ≪≫
     (Scheme.Modules.pullbackCongr (baseChangeSnd_comp c ψ φ)).app M.L
 
-def RigidifiedLineBundle.unitPullbackCurveIso {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    ((RigidifiedLineBundle.unit (c := c) (ε := ε) t).pullbackCurve f hf hε).L ≅
-      (RigidifiedLineBundle.unit (c := c') (ε := ε') t).L :=
-  Scheme.Modules.pullbackUnitIso _
-
 include hf in
 theorem FibrewiseAlgEquivZero.pullbackCurve {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
     {M : RigidifiedLineBundle c ε t} (hM : FibrewiseAlgEquivZero M) :
@@ -122,27 +117,6 @@ theorem pullbackHom_unique (g : SchemeHomOver D.toBase D'.toBase)
   refine Eq.trans ?_ this
   apply Subtype.ext
   simp [postComp]
-
-theorem zeroSection_pullbackHom :
-    D.zeroSection ≫ (pullbackHom f hf hε h h').1 = D'.zeroSection := by
-  have key := h'.ext_of_iso (𝟙 _)
-    (postComp (pullbackHom f hf hε h h') ⟨D.zeroSection, D.zeroSection_toBase⟩)
-    ⟨D'.zeroSection, D'.zeroSection_toBase⟩ ⟨?_⟩
-  · exact congrArg Subtype.val key
-  · exact (h'.poincare.pullbackAlongPullbackAlongIso' _ _).symm ≪≫
-      (Scheme.Modules.pullback _).mapIso (h'.classify_spec D.toBase _ _).some ≪≫
-      (h.poincare.pullbackCurvePullbackAlongIso f hf hε _) ≪≫
-      (Scheme.Modules.pullback _).mapIso h.zero.some ≪≫
-      RigidifiedLineBundle.unitPullbackCurveIso f hf hε _ ≪≫ h'.zero.some.symm
-
-theorem existsUnique_pullbackHom :
-    ∃! fstar : SchemeHomOver D.toBase D'.toBase,
-      ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : RigidifiedLineBundle c ε t)
-        (hM : (algEquivZeroCut c ε).P t M),
-        postComp fstar (h.classify t M hM) =
-          h'.classify t (M.pullbackCurve f hf hε) (FibrewiseAlgEquivZero.pullbackCurve f hf hε hM) :=
-  ⟨pullbackHom f hf hε h h', fun t M hM => postComp_pullbackHom_classify f hf hε h h' t M hM,
-    fun g hg => pullbackHom_unique f hf hε h h' g hg⟩
 
 end RepresentsRelSubPic
 

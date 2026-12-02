@@ -130,14 +130,8 @@ variable {L}
 theorem add {g u v : F} (hu : InT L g u) (hv : InT L g v) : InT L g (u + v) :=
   fun V hV hg => add_mem (hu V hV hg) (hv V hV hg)
 
-theorem sub {g u v : F} (hu : InT L g u) (hv : InT L g v) : InT L g (u - v) :=
-  fun V hV hg => sub_mem (hu V hV hg) (hv V hV hg)
-
 theorem mul {g u v : F} (hu : InT L g u) (hv : InT L g v) : InT L g (u * v) :=
   fun V hV hg => mul_mem (hu V hV hg) (hv V hV hg)
-
-theorem pow {g u : F} (hu : InT L g u) (n : ℕ) : InT L g (u ^ n) :=
-  fun V hV hg => pow_mem (hu V hV hg) n
 
 theorem smul {g u : F} (hu : InT L g u) (c : L) : InT L g (c • u) := by
   rw [Algebra.smul_def]; exact (const L g c).mul hu
@@ -226,17 +220,11 @@ def Sg (g : F) : Subalgebra A F where
   zero_mem' := ⟨fun _ => zero_mem _, InT.zero L _⟩
   algebraMap_mem' := fun a => ⟨fun i => algebraMap_mem (R i) a.2, InT.const L _ _⟩
 
-theorem mem_Sg_iff {g u : F} : u ∈ Sg R g ↔ (∀ i, u ∈ (R i).integers) ∧ InT L g u := Iff.rfl
-
 theorem aeval_mem_Sg {g : F} (hg : ∀ i, g ∈ (R i).integers) {p : L[X]} (hp : ∀ j, p.coeff j ∈ A) :
     aeval g p ∈ Sg R g :=
   ⟨fun i => aeval_mem_valuationSubring (hg i) fun j => algebraMap_mem (R i) (hp j), InT.aeval _ _⟩
 
 theorem self_mem_Sg {g : F} (hg : ∀ i, g ∈ (R i).integers) : g ∈ Sg R g := ⟨hg, InT.self L g⟩
-
-theorem smul_mem_Sg {g u : F} (hu : u ∈ Sg R g) {c : L} (hc : c ∈ A) : c • u ∈ Sg R g := by
-  rw [Algebra.smul_def]
-  exact mul_mem ((Sg R g).algebraMap_mem ⟨c, hc⟩) hu
 
 def Pg (g : F) (hg : ∀ i, g ∈ (R i).integers) : Subalgebra A F where
   carrier := {x | ∃ t : L[X], IsGoodAt A 0 t ∧ x * aeval g t ∈ Sg R g}

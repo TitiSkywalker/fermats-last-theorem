@@ -34,13 +34,6 @@ theorem map_aeval_comp_mapRingHom_intCast {K E : Type*} [Field K] [CommRing E] [
   refine congrArg (fun f : Polynomial ℤ →+* E => Φ.map f) ?_
   exact Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp)
 
-theorem natCast_ne_zero_algClosure_zmod (ℓ N : ℕ) [Fact ℓ.Prime] (hℓ : ¬ ℓ ∣ N) :
-    (N : AlgebraicClosure (ZMod ℓ)) ≠ 0 := by
-  haveI : CharP (AlgebraicClosure (ZMod ℓ)) ℓ :=
-    charP_of_injective_algebraMap (algebraMap (ZMod ℓ) (AlgebraicClosure (ZMod ℓ))).injective ℓ
-  intro h
-  exact hℓ ((CharP.cast_eq_zero_iff (AlgebraicClosure (ZMod ℓ)) ℓ N).mp h)
-
 theorem separable_map_ratFunc_of_prime (K : Type*) [Field K] (N : ℕ) [Fact N.Prime]
     (data : ModularCurve.ModularPolynomialData N) (hNK : (N : K) ≠ 0) :
     ((data.Φ.map (Polynomial.mapRingHom (Int.castRingHom K))).map
@@ -48,12 +41,6 @@ theorem separable_map_ratFunc_of_prime (K : Type*) [Field K] (N : ℕ) [Fact N.P
   apply separable_map_ratFunc_of_transcendental (jqModC K) (ModularCurve.transcendental_jqModC K)
   rw [map_aeval_comp_mapRingHom_intCast]
   exact ModularCurve.ModularPolynomialData.separable_map_jqModC_of_prime K data hNK
-
-theorem separable_map_ratFunc_of_prime_of_not_dvd (N : ℕ) [Fact N.Prime] (data : ModularCurve.ModularPolynomialData N)
-    (ℓ : ℕ) [Fact ℓ.Prime] (hℓ : ¬ ℓ ∣ N) :
-    ((data.Φ.map (Polynomial.mapRingHom (Int.castRingHom (AlgebraicClosure (ZMod ℓ))))).map
-      (algebraMap (Polynomial (AlgebraicClosure (ZMod ℓ))) (RatFunc (AlgebraicClosure (ZMod ℓ))))).Separable :=
-  separable_map_ratFunc_of_prime (AlgebraicClosure (ZMod ℓ)) N data (natCast_ne_zero_algClosure_zmod ℓ N hℓ)
 
 end Zeta
 end ModularCurve

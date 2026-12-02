@@ -214,19 +214,6 @@ theorem normCoset_index_eq_tateCard (Nrm : (AdeleRing (𝓞 L) L)ˣ →* (AdeleR
   rw [← toTate_ker D β Nrm hβ hβinj hfix hnorm σ, Subgroup.index_ker,
     MonoidHom.range_eq_top.mpr (toTate_surjective D β hfix σ hσ h90), Subgroup.card_top]
 
-theorem finrank_dvd_normCoset_index_of_dvd_tateCard (Nrm : (AdeleRing (𝓞 L) L)ˣ →* (AdeleRing (𝓞 K) K)ˣ)
-    (σ : L ≃ₐ[K] L) (hσ : ∀ τ, τ ∈ Subgroup.zpowers σ)
-    (hβ : ∀ x : K, β (algebraMap K (AdeleRing (𝓞 K) K) x) = algebraMap L (AdeleRing (𝓞 L) L) (algebraMap K L x))
-    (hβinj : Function.Injective β)
-    (hfix : ∀ u : (AdeleRing (𝓞 L) L)ˣ, (∀ τ : L ≃ₐ[K] L, D.unitsAct τ u = u) ↔ u ∈ (Units.map β.toMonoidHom).range)
-    (h90 : ∀ u : (AdeleRing (𝓞 L) L)ˣ, (∀ τ : L ≃ₐ[K] L, (D.unitsAct τ u)⁻¹ * u ∈ principalIdeles (𝓞 L) L) →
-      u ∈ (Units.map β.toMonoidHom).range ⊔ principalIdeles (𝓞 L) L)
-    (hnorm : ∀ u : (AdeleRing (𝓞 L) L)ˣ, ∏ τ : L ≃ₐ[K] L, D.unitsAct τ u = Units.map β.toMonoidHom (Nrm u))
-    (hdiv : Module.finrank K L ∣
-      Nat.card ((ideleClassDerive D σ).ker ⧸ ((ideleClassNorm D).range.subgroupOf (ideleClassDerive D σ).ker))) :
-    Module.finrank K L ∣ (principalIdeles (𝓞 K) K ⊔ Nrm.range).index := by
-  rwa [normCoset_index_eq_tateCard D β Nrm σ hσ hβ hβinj hfix h90 hnorm]
-
 end Main
 
 end

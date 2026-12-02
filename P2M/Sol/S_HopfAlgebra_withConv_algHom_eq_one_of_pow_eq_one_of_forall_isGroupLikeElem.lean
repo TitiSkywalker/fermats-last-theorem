@@ -158,8 +158,6 @@ noncomputable def rhoHom : WithConv (H →ₗ[k] k) →* Module.End k H where
     rw [Module.End.mul_eq_comp]
     exact rho_convMul ξ ξ'
 
-theorem rhoHom_apply (ξ : WithConv (H →ₗ[k] k)) : rhoHom ξ = rho k H ξ.ofConv := rfl
-
 theorem counit_rho (ξ : H →ₗ[k] k) (a : H) : Coalgebra.counit (rho k H ξ a) = ξ a := by
   rw [rho_apply_repr _ (ℛ k a), map_sum]
   simp only [map_smul, smul_eq_mul]

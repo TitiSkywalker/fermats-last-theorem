@@ -55,37 +55,6 @@ open CategoryTheory AlgebraicGeometry AlgebraicCurve.TwoChartIntegralModel
 open scoped TensorProduct
 
 namespace IsLocalization p2m_export "IsLocalization" "surj commutes isNoetherianRing map map_units isLocalization_of_is_exists_mul_mem isLocalization_of_submonoid_le" end IsLocalization
-p2m_open_scoped "IsLocalization" in
-open _root_.IsLocalization in
-
-theorem IsLocalization.isLocalization_atPrime_of_isLocalization_of_atPrime_comap
-    {A : Type*} [CommRing A] (M : Submonoid A)
-    (C : Type*) [CommRing C] [Algebra A C] [IsLocalization M C]
-    (𝔫 : Ideal C) [𝔫.IsPrime] (𝔭 : Ideal A) [𝔭.IsPrime] (h𝔭 : 𝔫.comap (algebraMap A C) = 𝔭)
-    (T : Type*) [CommRing T] [Algebra A T] [IsLocalization.AtPrime T 𝔭]
-    [Algebra C T] [IsScalarTower A C T] :
-    IsLocalization.AtPrime T 𝔫 := by
-  subst h𝔭
-  have hM : M ≤ (𝔫.comap (algebraMap A C)).primeCompl := by
-    intro m hm hm𝔫
-    exact (inferInstance : 𝔫.IsPrime).ne_top (𝔫.eq_top_of_isUnit_mem hm𝔫 (IsLocalization.map_units C ⟨m, hm⟩))
-  have h1 : IsLocalization (((𝔫.comap (algebraMap A C)).primeCompl).map (algebraMap A C)) T :=
-    isLocalization_of_submonoid_le C T M (𝔫.comap (algebraMap A C)).primeCompl hM
-  refine isLocalization_of_is_exists_mul_mem T
-    (((𝔫.comap (algebraMap A C)).primeCompl).map (algebraMap A C)) 𝔫.primeCompl ?_ ?_
-  · rintro _ ⟨a, ha, rfl⟩
-    exact ha
-  · rintro ⟨x, hx⟩
-    obtain ⟨⟨a, s⟩, e⟩ := IsLocalization.surj M x
-    dsimp only at e
-    refine ⟨algebraMap A C s, ?_⟩
-    refine ⟨a, ?_, by rw [mul_comm]; exact e.symm⟩
-    intro ha
-    apply hx
-    have hmem : x * algebraMap A C s ∈ 𝔫 := by
-      rw [e]; exact ha
-    exact ((inferInstance : 𝔫.IsPrime).mem_or_mem hmem).resolve_right (fun hs => (hM s.2) hs)
-
 namespace FloorCoverLoc
 
 theorem ringHom_finite_of_comp_eq {E K₁ K : Type*} [CommRing E] [CommRing K₁] [CommRing K]

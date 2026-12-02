@@ -306,9 +306,6 @@ def unitAt {F : Type} [Field F] [NumberField F] (b : (FiniteAdeleRing (𝓞 F) F
     by rw [← coe_mul_apply, Units.mul_inv, coe_one_apply],
     by rw [← coe_mul_apply, Units.inv_mul, coe_one_apply]⟩
 
-theorem coe_unitAt {F : Type} [Field F] [NumberField F] (b : (FiniteAdeleRing (𝓞 F) F)ˣ)
-    (w : HeightOneSpectrum (𝓞 F)) : (unitAt b w : w.adicCompletion F) = (b : FiniteAdeleRing (𝓞 F) F) w := rfl
-
 theorem main
     (F : Type) [Field F] [NumberField F] [DecidableEq (HeightOneSpectrum (𝓞 F))]
     [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)]

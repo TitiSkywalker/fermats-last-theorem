@@ -62,11 +62,6 @@ theorem dickson_one_eval_add (a x y : R) (h : x * y = a) :
     simp only [dickson_add_two, eval_sub, eval_mul, eval_X, eval_C, h₁, h₀]
     rw [← h]; ring
 
-theorem dickson_one_eval_eq_of_pow_eq (c u v : R) (M : ℕ) (huv : u * v = c)
-    (hu : u ^ M = c ^ M) (hv : v ^ M = 1) :
-    (dickson 1 c M).eval (u + v) = c ^ M + 1 := by
-  rw [dickson_one_eval_add c u v huv M, hu, hv]
-
 theorem dickson_one_eval_map {S : Type*} [CommRing S] (f : R →+* S) (c a : R) (M : ℕ)
     (h : (dickson 1 c M).eval a = c ^ M + 1) :
     (dickson 1 (f c) M).eval (f a) = f c ^ M + 1 := by

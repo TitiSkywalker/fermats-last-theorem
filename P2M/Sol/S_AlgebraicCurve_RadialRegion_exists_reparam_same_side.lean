@@ -56,16 +56,6 @@ theorem eq_horiz {z : ℂ} {y₀ x : ℝ} (hre : z.re = x) (him : z.im = y₀) :
   · rw [horiz_im]
     exact him
 
-theorem comp_anti_of_mono_anti {g f : ℝ → ℝ} {J : Set ℝ} (hg : StrictMono g)
-    (hf : StrictAntiOn f J) : StrictAntiOn (fun t => g (f t)) J := by
-  intro t ht t' ht' htt'
-  exact hg (hf ht ht' htt')
-
-theorem comp_anti_of_anti_mono {g f : ℝ → ℝ} {J : Set ℝ} (hg : StrictAnti g)
-    (hf : StrictMonoOn f J) : StrictAntiOn (fun t => g (f t)) J := by
-  intro t ht t' ht' htt'
-  exact hg (hf ht ht' htt')
-
 theorem comp_mono_of_mono_mono {g f : ℝ → ℝ} {J : Set ℝ} (hg : StrictMono g)
     (hf : StrictMonoOn f J) : StrictMonoOn (fun t => g (f t)) J := by
   intro t ht t' ht' htt'
@@ -384,48 +374,6 @@ theorem bottom_shape (R : RadialRegion) (k : Fin R.N) {d y₀ : ℝ} (hd : 0 < d
     refine ContDiffOn.sub contDiffOn_const ?_
     exact Real.contDiff_arctan.comp_contDiffOn hinner
 
-theorem core_anti {R R' : RadialRegion} {k : Fin R.N} {k' : Fin R'.N} {P : ℝ → ℂ}
-    (hP : Function.Injective P) {h h' g : ℝ → ℝ}
-    (hL : ∀ s ∈ R.arcIcc k, R.loop s = P (h s))
-    (hL' : ∀ t ∈ R'.arcIcc k', R'.loop t = P (h' t))
-    (hgh : ∀ s ∈ R.arcIcc k, g (h s) = s) (hhg : ∀ y : ℝ, h (g y) = y)
-    (hψ : StrictAntiOn (fun t => g (h' t)) (R'.arcIcc k'))
-    (hψC : ContDiffOn ℝ 1 (fun t => g (h' t)) (R'.arcIcc k'))
-    (h₁ : R.loop (R.φs k.castSucc) = R'.loop (R'.φs k'.succ))
-    (h₂ : R.loop (R.φs k.succ) = R'.loop (R'.φs k'.castSucc)) :
-    ∃ ψ : ℝ → ℝ, StrictAntiOn ψ (R'.arcIcc k') ∧ ContDiffOn ℝ 1 ψ (R'.arcIcc k') ∧
-      ψ (R'.φs k'.castSucc) = R.φs k.succ ∧ ψ (R'.φs k'.succ) = R.φs k.castSucc ∧
-      ∀ t ∈ R'.arcIcc k', R'.loop t = R.loop (ψ t) := by
-  have hαβ : R.φs k.castSucc ≤ R.φs k.succ := (R.hmono Fin.castSucc_lt_succ).le
-  have hαβ' : R'.φs k'.castSucc ≤ R'.φs k'.succ := (R'.hmono Fin.castSucc_lt_succ).le
-  have hα : R.φs k.castSucc ∈ R.arcIcc k := Set.left_mem_Icc.mpr hαβ
-  have hβ : R.φs k.succ ∈ R.arcIcc k := Set.right_mem_Icc.mpr hαβ
-  have hα' : R'.φs k'.castSucc ∈ R'.arcIcc k' := Set.left_mem_Icc.mpr hαβ'
-  have hβ' : R'.φs k'.succ ∈ R'.arcIcc k' := Set.right_mem_Icc.mpr hαβ'
-  have e₁ : h' (R'.φs k'.succ) = h (R.φs k.castSucc) := by
-    apply hP
-    rw [← hL' _ hβ', ← hL _ hα]
-    exact h₁.symm
-  have e₂ : h' (R'.φs k'.castSucc) = h (R.φs k.succ) := by
-    apply hP
-    rw [← hL' _ hα', ← hL _ hβ]
-    exact h₂.symm
-  have hψα : g (h' (R'.φs k'.castSucc)) = R.φs k.succ := by
-    rw [e₂, hgh _ hβ]
-  have hψβ : g (h' (R'.φs k'.succ)) = R.φs k.castSucc := by
-    rw [e₁, hgh _ hα]
-  refine ⟨fun t => g (h' t), hψ, hψC, hψα, hψβ, fun t ht => ?_⟩
-  have ht' : t ∈ Set.Icc (R'.φs k'.castSucc) (R'.φs k'.succ) := ht
-  have hlo : g (h' (R'.φs k'.succ)) ≤ g (h' t) := hψ.antitoneOn ht hβ' ht'.2
-  have hhi : g (h' t) ≤ g (h' (R'.φs k'.castSucc)) := hψ.antitoneOn hα' ht ht'.1
-  rw [hψβ] at hlo
-  rw [hψα] at hhi
-  have hmem : g (h' t) ∈ R.arcIcc k := by
-    rw [arcIcc_eq]
-    exact ⟨hlo, hhi⟩
-  show R'.loop t = R.loop (g (h' t))
-  rw [hL' t ht, hL _ hmem, hhg]
-
 theorem core_mono {R R' : RadialRegion} {k : Fin R.N} {k' : Fin R'.N} {P : ℝ → ℂ}
     (hP : Function.Injective P) {h h' g : ℝ → ℝ}
     (hL : ∀ s ∈ R.arcIcc k, R.loop s = P (h s))
@@ -467,37 +415,6 @@ theorem core_mono {R R' : RadialRegion} {k : Fin R.N} {k' : Fin R'.N} {P : ℝ �
     exact ⟨hlo, hhi⟩
   show R'.loop t = R.loop (g (h' t))
   rw [hL' t ht, hL _ hmem, hhg]
-
-theorem opposite_vertical (R R' : RadialRegion) (k : Fin R.N) (k' : Fin R'.N) (a b : ℝ)
-    (ha : 0 < a) (hb : 0 < b) (hline : R.q.re + a = R'.q.re - b)
-    (hr : ∀ t ∈ R.arcIcc k, R.r t = (Real.cos t / a)⁻¹)
-    (hw : R.arcIcc k ⊆ Set.Ioo (-(π / 2)) (π / 2) ∨ R.arcIcc k ⊆ Set.Ioo (3 * π / 2) (5 * π / 2))
-    (hr' : ∀ t ∈ R'.arcIcc k', R'.r t = (-Real.cos t / b)⁻¹)
-    (hw' : R'.arcIcc k' ⊆ Set.Ioo (π / 2) (3 * π / 2))
-    (h₁ : R.loop (R.φs k.castSucc) = R'.loop (R'.φs k'.succ))
-    (h₂ : R.loop (R.φs k.succ) = R'.loop (R'.φs k'.castSucc)) :
-    ∃ ψ : ℝ → ℝ, StrictAntiOn ψ (R'.arcIcc k') ∧ ContDiffOn ℝ 1 ψ (R'.arcIcc k') ∧
-      ψ (R'.φs k'.castSucc) = R.φs k.succ ∧ ψ (R'.φs k'.succ) = R.φs k.castSucc ∧
-      ∀ t ∈ R'.arcIcc k', R'.loop t = R.loop (ψ t) := by
-  obtain ⟨h, g, hl, -, -, hgh, hhg, hg, hgC⟩ := right_shape R k ha rfl hr hw
-  obtain ⟨h', _, hl', hm', hC', -, -, -, -⟩ := left_shape R' k' hb hline.symm hr' hw'
-  exact core_anti (vert_injective (R.q.re + a)) hl hl' hgh hhg (comp_anti_of_mono_anti hg hm')
-    (hgC h' _ hC') h₁ h₂
-
-theorem opposite_horizontal (R R' : RadialRegion) (k : Fin R.N) (k' : Fin R'.N) (c d : ℝ)
-    (hc : 0 < c) (hd : 0 < d) (hline : R.q.im + c = R'.q.im - d)
-    (hr : ∀ t ∈ R.arcIcc k, R.r t = (Real.sin t / c)⁻¹) (hw : R.arcIcc k ⊆ Set.Ioo 0 π)
-    (hr' : ∀ t ∈ R'.arcIcc k', R'.r t = (-Real.sin t / d)⁻¹)
-    (hw' : R'.arcIcc k' ⊆ Set.Ioo π (2 * π))
-    (h₁ : R.loop (R.φs k.castSucc) = R'.loop (R'.φs k'.succ))
-    (h₂ : R.loop (R.φs k.succ) = R'.loop (R'.φs k'.castSucc)) :
-    ∃ ψ : ℝ → ℝ, StrictAntiOn ψ (R'.arcIcc k') ∧ ContDiffOn ℝ 1 ψ (R'.arcIcc k') ∧
-      ψ (R'.φs k'.castSucc) = R.φs k.succ ∧ ψ (R'.φs k'.succ) = R.φs k.castSucc ∧
-      ∀ t ∈ R'.arcIcc k', R'.loop t = R.loop (ψ t) := by
-  obtain ⟨h, g, hl, -, -, hgh, hhg, hg, hgC⟩ := top_shape R k hc rfl hr hw
-  obtain ⟨h', _, hl', hm', hC', -, -, -, -⟩ := bottom_shape R' k' hd hline.symm hr' hw'
-  exact core_anti (horiz_injective (R.q.im + c)) hl hl' hgh hhg (comp_anti_of_anti_mono hg hm')
-    (hgC h' _ hC') h₁ h₂
 
 theorem same_right (R R' : RadialRegion) (k : Fin R.N) (k' : Fin R'.N) (a a' : ℝ)
     (ha : 0 < a) (ha' : 0 < a') (hline : R.q.re + a = R'.q.re + a')
@@ -561,95 +478,9 @@ theorem same_bottom (R R' : RadialRegion) (k : Fin R.N) (k' : Fin R'.N) (d d' : 
   exact core_mono (horiz_injective (R.q.im - d)) hl hl' hgh hhg (comp_mono_of_mono_mono hg hm')
     (hgC h' _ hC') h₁ h₂
 
-theorem anti_affine_pos {L : ℝ → ℂ} {g : ℝ → ℂ} {α β α' β' m c₀ : ℝ} {J : Set ℝ} {u v : ℝ}
-    (hJ : J = Set.Icc u v) (huv : u < v) (hm : 0 < m) (hα : m * α' + c₀ = α) (hβ : m * β' + c₀ = β)
-    (h : ∃ ψ : ℝ → ℝ, StrictAntiOn ψ J ∧ ContDiffOn ℝ 1 ψ J ∧ ψ u = β ∧ ψ v = α ∧ ∀ t ∈ J, g t = L (ψ t)) :
-    ∃ ψ' : ℝ → ℝ, StrictAntiOn ψ' J ∧ ContDiffOn ℝ 1 ψ' J ∧ ψ' u = β' ∧ ψ' v = α' ∧
-      ∀ t ∈ J, g t = L (m * ψ' t + c₀) := by
-  have _ := hJ
-  have _ := huv
-  obtain ⟨ψ, hanti, hC, hu, hv, hL⟩ := h
-  have key : ∀ t : ℝ, m * ((ψ t - c₀) / m) + c₀ = ψ t := by
-    intro t
-    rw [mul_div_cancel₀ _ hm.ne']
-    ring
-  refine ⟨fun t => (ψ t - c₀) / m, ?_, ?_, ?_, ?_, ?_⟩
-  · intro t ht t' ht' htt'
-    have h1 := hanti ht ht' htt'
-    show (ψ t' - c₀) / m < (ψ t - c₀) / m
-    apply div_lt_div_of_pos_right ?_ hm
-    linarith
-  · refine ContDiffOn.div_const ?_ m
-    exact ContDiffOn.sub hC contDiffOn_const
-  · show (ψ u - c₀) / m = β'
-    rw [hu, show β - c₀ = m * β' by linarith, mul_div_cancel_left₀ _ hm.ne']
-  · show (ψ v - c₀) / m = α'
-    rw [hv, show α - c₀ = m * α' by linarith, mul_div_cancel_left₀ _ hm.ne']
-  · intro t ht
-    show g t = L (m * ((ψ t - c₀) / m) + c₀)
-    rw [key]
-    exact hL t ht
-
-theorem anti_of_mono_affine_neg {L : ℝ → ℂ} {g : ℝ → ℂ} {α β α' β' m c₀ : ℝ} {J : Set ℝ} {u v : ℝ}
-    (hJ : J = Set.Icc u v) (huv : u < v) (hm : m < 0) (hα : m * α' + c₀ = β) (hβ : m * β' + c₀ = α)
-    (h : ∃ ψ : ℝ → ℝ, StrictMonoOn ψ J ∧ ContDiffOn ℝ 1 ψ J ∧ ψ u = α ∧ ψ v = β ∧ ∀ t ∈ J, g t = L (ψ t)) :
-    ∃ ψ' : ℝ → ℝ, StrictAntiOn ψ' J ∧ ContDiffOn ℝ 1 ψ' J ∧ ψ' u = β' ∧ ψ' v = α' ∧
-      ∀ t ∈ J, g t = L (m * ψ' t + c₀) := by
-  have _ := hJ
-  have _ := huv
-  obtain ⟨ψ, hmono, hC, hu, hv, hL⟩ := h
-  have hm' : 0 < -m := by linarith
-  have key : ∀ t : ℝ, m * ((c₀ - ψ t) / -m) + c₀ = ψ t := by
-    intro t
-    have e : -m * ((c₀ - ψ t) / -m) = c₀ - ψ t := mul_div_cancel₀ _ hm'.ne'
-    linarith
-  refine ⟨fun t => (c₀ - ψ t) / -m, ?_, ?_, ?_, ?_, ?_⟩
-  · intro t ht t' ht' htt'
-    have h1 := hmono ht ht' htt'
-    show (c₀ - ψ t') / -m < (c₀ - ψ t) / -m
-    apply div_lt_div_of_pos_right ?_ hm'
-    linarith
-  · refine ContDiffOn.div_const ?_ (-m)
-    exact ContDiffOn.sub contDiffOn_const hC
-  · show (c₀ - ψ u) / -m = β'
-    rw [hu, show c₀ - α = -m * β' by linarith, mul_div_cancel_left₀ _ hm'.ne']
-  · show (c₀ - ψ v) / -m = α'
-    rw [hv, show c₀ - β = -m * α' by linarith, mul_div_cancel_left₀ _ hm'.ne']
-  · intro t ht
-    show g t = L (m * ((c₀ - ψ t) / -m) + c₀)
-    rw [key]
-    exact hL t ht
-
 end SegmentTransport
 
 namespace SegmentReparam
-
-theorem exists_reparam_across_edge :
-    (∀ (R R' : RadialRegion) (k : Fin R.N) (k' : Fin R'.N) (a b : ℝ), 0 < a → 0 < b →
-      R.q.re + a = R'.q.re - b →
-      (∀ t ∈ R.arcIcc k, R.r t = (Real.cos t / a)⁻¹) →
-      (R.arcIcc k ⊆ Ioo (-(π / 2)) (π / 2) ∨ R.arcIcc k ⊆ Ioo (3 * π / 2) (5 * π / 2)) →
-      (∀ t ∈ R'.arcIcc k', R'.r t = (-Real.cos t / b)⁻¹) →
-      R'.arcIcc k' ⊆ Ioo (π / 2) (3 * π / 2) →
-      R.loop (R.φs k.castSucc) = R'.loop (R'.φs k'.succ) →
-      R.loop (R.φs k.succ) = R'.loop (R'.φs k'.castSucc) →
-      ∃ ψ : ℝ → ℝ, StrictAntiOn ψ (R'.arcIcc k') ∧ ContDiffOn ℝ 1 ψ (R'.arcIcc k') ∧
-        ψ (R'.φs k'.castSucc) = R.φs k.succ ∧ ψ (R'.φs k'.succ) = R.φs k.castSucc ∧
-        ∀ t ∈ R'.arcIcc k', R'.loop t = R.loop (ψ t)) ∧
-    (∀ (R R' : RadialRegion) (k : Fin R.N) (k' : Fin R'.N) (c d : ℝ), 0 < c → 0 < d →
-      R.q.im + c = R'.q.im - d →
-      (∀ t ∈ R.arcIcc k, R.r t = (Real.sin t / c)⁻¹) → R.arcIcc k ⊆ Ioo 0 π →
-      (∀ t ∈ R'.arcIcc k', R'.r t = (-Real.sin t / d)⁻¹) → R'.arcIcc k' ⊆ Ioo π (2 * π) →
-      R.loop (R.φs k.castSucc) = R'.loop (R'.φs k'.succ) →
-      R.loop (R.φs k.succ) = R'.loop (R'.φs k'.castSucc) →
-      ∃ ψ : ℝ → ℝ, StrictAntiOn ψ (R'.arcIcc k') ∧ ContDiffOn ℝ 1 ψ (R'.arcIcc k') ∧
-        ψ (R'.φs k'.castSucc) = R.φs k.succ ∧ ψ (R'.φs k'.succ) = R.φs k.castSucc ∧
-        ∀ t ∈ R'.arcIcc k', R'.loop t = R.loop (ψ t)) := by
-  refine ⟨?_, ?_⟩
-  · intro R R' k k' a b ha hb hline hr hw hr' hw' h₁ h₂
-    exact SegmentTransport.opposite_vertical R R' k k' a b ha hb hline hr hw hr' hw' h₁ h₂
-  · intro R R' k k' c d hc hd hline hr hw hr' hw' h₁ h₂
-    exact SegmentTransport.opposite_horizontal R R' k k' c d hc hd hline hr hw hr' hw' h₁ h₂
 
 theorem exists_reparam_same_side :
     (∀ (R R' : RadialRegion) (k : Fin R.N) (k' : Fin R'.N) (a a' : ℝ), 0 < a → 0 < a' →

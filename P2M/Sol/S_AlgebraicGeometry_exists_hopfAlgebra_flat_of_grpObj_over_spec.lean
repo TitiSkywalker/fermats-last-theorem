@@ -59,9 +59,6 @@ noncomputable scoped instance hopfAlgebraUnop (A : (CommAlgCat.{u} R)ᵒᵖ) [Gr
     rw [comul_unop_def, counit_unop_def, LinearMap.lTensor_def, ← LinearMap.comp_assoc]
     exact h
 
-lemma antipode_unop_def (A : (CommAlgCat.{u} R)ᵒᵖ) [GrpObj A] :
-    HopfAlgebra.antipode R (A := A.unop) = ι[A].unop.hom.toLinearMap := rfl
-
 scoped instance isCocommUnop (A : (CommAlgCat.{u} R)ᵒᵖ) [MonObj A] [IsCommMonObj A] :
     Coalgebra.IsCocomm R A.unop where
   comm_comp_comul := by
@@ -85,20 +82,10 @@ lemma map_hom_mul {X : C} [MonObj X] [MonObj (F.obj X)]
     F.map (f * g) = F.map f * F.map g := by
   simp only [Hom.mul_def, Functor.map_comp, hμ, lift_δ_assoc]
 
-lemma map_hom_one {X : C} [MonObj X] [MonObj (F.obj X)]
-    (hη : F.map η[X] = OplaxMonoidal.η F ≫ η[F.obj X]) (Y : C) :
-    F.map (1 : Y ⟶ X) = 1 := by
-  simp only [Hom.one_def, Functor.map_comp, hη, η_of_cartesianMonoidalCategory,
-    CartesianMonoidalCategory.terminalComparison, comp_toUnit_assoc]
-
 variable (hF : F.FullyFaithful) (X : C)
 
 lemma map_mul_monObj [MonObj (F.obj X)] :
     letI := hF.monObj X; F.map μ[X] = δ F X X ≫ μ[F.obj X] := by
-  simp
-
-lemma map_one_monObj [MonObj (F.obj X)] :
-    letI := hF.monObj X; F.map η[X] = OplaxMonoidal.η F ≫ η[F.obj X] := by
   simp
 
 abbrev grpObjOfFullyFaithful [GrpObj (F.obj X)] : GrpObj X where
@@ -125,24 +112,10 @@ lemma isCommMonObj_of_fullyFaithful [BraidedCategory C] [BraidedCategory D] [Mon
   simp only [Functor.map_comp, FullyFaithful.monObj_mul, FullyFaithful.map_preimage]
   rw [map_braiding_hom_comp_δ_assoc, IsCommMonObj.mul_comm]
 
-noncomputable def homMulEquivOfFullyFaithful [MonObj (F.obj X)] (Y : C) :
-    letI := hF.monObj X; (Y ⟶ X) ≃* (F.obj Y ⟶ F.obj X) :=
-  letI := hF.monObj X
-  { hF.homEquiv with
-    map_mul' := map_hom_mul F (map_mul_monObj F hF X) }
-
-lemma homMulEquivOfFullyFaithful_apply [MonObj (F.obj X)] {Y : C} (f : Y ⟶ X) :
-    homMulEquivOfFullyFaithful F hF X Y f = F.map f := rfl
-
 lemma map_mul_of_fullyFaithful [MonObj (F.obj X)] {Y : C} (f g : Y ⟶ X) :
     letI := hF.monObj X; F.map (f * g) = F.map f * F.map g :=
   letI := hF.monObj X
   map_hom_mul F (map_mul_monObj F hF X) f g
-
-lemma map_one_of_fullyFaithful [MonObj (F.obj X)] (Y : C) :
-    letI := hF.monObj X; F.map (1 : Y ⟶ X) = 1 :=
-  letI := hF.monObj X
-  map_hom_one F (map_one_monObj F hF X) Y
 
 omit [F.OplaxMonoidal] in
 
@@ -158,12 +131,6 @@ lemma isCommMonObj_ofIso [BraidedCategory D] {M X' : D} [MonObj M] [IsCommMonObj
   letI := MonObj.ofIso e
   refine ⟨?_⟩
   rw [MonObj.ofIso_mul, ← BraidedCategory.braiding_naturality_assoc, IsCommMonObj.mul_comm_assoc]
-
-omit [F.OplaxMonoidal] in
-lemma one_comp_ofIso_inv {M X' Y : D} [MonObj M] (e : M ≅ X') :
-    letI := MonObj.ofIso e; (1 : Y ⟶ X') ≫ e.inv = 1 := by
-  letI := MonObj.ofIso e
-  exact MonObj.one_comp e.inv
 
 end epsilon
 
@@ -318,10 +285,6 @@ attribute [local instance] secAlgebra
 noncomputable scoped instance : (specOver R).OplaxMonoidal := .ofChosenFiniteProducts _
 
 noncomputable abbrev ΓOp : (CommAlgCat.{u} R)ᵒᵖ := op (CommAlgCat.of R Γ(G.left, ⊤))
-
-lemma specOver_obj_ΓOp :
-    (specOver R).obj (ΓOp G) =
-      Over.mk (Spec.map (CommRingCat.ofHom (algebraMap R Γ(G.left, ⊤)))) := rfl
 
 variable [GrpObj G] [IsAffine G.left]
 

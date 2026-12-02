@@ -145,10 +145,6 @@ theorem weight_eq (g : G) :
   rw [dif_pos ⟨inferInstance, inferInstance⟩]
   rfl
 
-omit [IsTopologicalGroup G] [BorelSpace G] in
-theorem coeff_le (n : ℕ) : coeff H μH n ≤ (2⁻¹ : ℝ≥0∞) ^ n :=
-  mul_le_of_le_one_right (by simp) (ENNReal.inv_le_one.mpr le_self_add)
-
 theorem lintegral_term_le [μH.IsMulRightInvariant] (n : ℕ) (g : G) :
     ∫⁻ x : H, coeff H μH n *
         (interior (CompactExhaustion.choice G (n + 1) : Set G)).indicator (fun _ => (1 : ℝ≥0∞)) ((x : G) * g) ∂μH ≤
@@ -195,52 +191,6 @@ theorem lintegral_weight_mul_ne_top [μH.IsMulRightInvariant] (g : G) :
   refine ne_top_of_le_ne_top ?_ (ENNReal.tsum_le_tsum fun n => lintegral_term_le H μH n g)
   rw [ENNReal.tsum_geometric]
   simp
-
-theorem lintegral_weight_mul_ne_zero [μH.IsHaarMeasure] (hH : IsClosed (H : Set G)) (g : G) :
-    ∫⁻ x : H, weight H μH ((x : G) * g) ∂μH ≠ 0 := by
-  obtain ⟨n, hn⟩ := (CompactExhaustion.choice G).exists_mem g
-  have hg : g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G) :=
-    (CompactExhaustion.choice G).subset_interior_succ n hn
-  set U : Set H := {x : H | (x : G) * g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G)} with hU
-  have hUopen : IsOpen U := isOpen_interior.preimage (continuous_subtype_val.mul continuous_const)
-  have hU1 : (1 : H) ∈ U := by
-    show ((1 : H) : G) * g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G)
-    simpa using hg
-
-  have hcompact : IsCompact (((↑) : H → G) ⁻¹'
-      ((CompactExhaustion.choice G (n + 1) : Set G) * (CompactExhaustion.choice G (n + 1) : Set G)⁻¹)) :=
-    (hH.isClosedEmbedding_subtypeVal).isCompact_preimage
-      (((CompactExhaustion.choice G).isCompact (n + 1)).mul ((CompactExhaustion.choice G).isCompact (n + 1)).inv)
-  have hcoeff : coeff H μH n ≠ 0 := by
-    unfold coeff
-    refine mul_ne_zero (pow_ne_zero _ (by simp)) (ENNReal.inv_ne_zero.mpr ?_)
-    exact ENNReal.add_ne_top.mpr ⟨ENNReal.one_ne_top, hcompact.measure_lt_top.ne⟩
-
-  have hterm : coeff H μH n * μH U ≤ ∫⁻ x : H, weight H μH ((x : G) * g) ∂μH := by
-    rw [← lintegral_indicator_const hUopen.measurableSet]
-    refine lintegral_mono fun x => ?_
-    rw [weight_eq H μH]
-    refine le_trans ?_ (ENNReal.le_tsum n)
-    by_cases hx : x ∈ U
-    · have hxg : (x : G) * g ∈ interior (CompactExhaustion.choice G (n + 1) : Set G) := hx
-      simp [Set.indicator_of_mem hx, Set.indicator_of_mem hxg]
-    · simp [Set.indicator_of_notMem hx]
-  refine ne_of_gt (lt_of_lt_of_le ?_ hterm)
-  exact ENNReal.mul_pos hcoeff (hUopen.measure_pos μH ⟨1, hU1⟩).ne'
-
-omit [IsTopologicalGroup G] [BorelSpace G] in
-
-theorem weight_ne_top (g : G) : weight H μH g ≠ ⊤ := by
-  rw [weight_eq]
-  refine ne_top_of_le_ne_top (b := ∑' n : ℕ, (2⁻¹ : ℝ≥0∞) ^ n) ?_ ?_
-  · rw [ENNReal.tsum_geometric, ENNReal.one_sub_inv_two]
-    exact ENNReal.inv_ne_top.mpr (by simp)
-  · refine ENNReal.tsum_le_tsum fun n => ?_
-    refine le_trans (mul_le_of_le_one_right (by simp) ?_) (coeff_le H μH n)
-    exact Set.indicator_le_self' (fun _ _ => zero_le_one) g |>.trans le_rfl
-
-theorem density_ne_top [μH.IsHaarMeasure] (hH : IsClosed (H : Set G)) (g : G) : density H μH g ≠ ⊤ :=
-  ENNReal.div_ne_top (weight_ne_top H μH g) (lintegral_weight_mul_ne_zero H μH hH g)
 
 end Norm
 

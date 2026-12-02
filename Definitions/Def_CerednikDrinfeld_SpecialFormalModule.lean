@@ -598,12 +598,6 @@ def twist (τ : O →+* O) (M : ModuliPackage.{u, v} p O) : ModuliPackage.{u, v}
 @[simp] theorem twist_obj (τ : O →+* O) (M : ModuliPackage.{u, v} p O) (B : Type u) [CommRing B]
     (ψ : O →+* B) (hB : IsNilpotent (p : B)) : (M.twist τ).obj B ψ hB = M.obj B (ψ.comp τ) hB := rfl
 
-theorem twist_map (τ : O →+* O) (M : ModuliPackage.{u, v} p O) {B B' : Type u} [CommRing B]
-    [CommRing B'] {ψ : O →+* B} {ψ' : O →+* B'} (hB : IsNilpotent (p : B))
-    (hB' : IsNilpotent (p : B')) (f : B →+* B') (hf : f.comp ψ = ψ') (x : (M.twist τ).obj B ψ hB) :
-    (M.twist τ).map hB hB' f hf x =
-      M.map (ψ := ψ.comp τ) (ψ' := ψ'.comp τ) hB hB' f (by rw [← RingHom.comp_assoc, hf]) x := rfl
-
 def IsZariskiSheaf (M : ModuliPackage.{u, v} p O) : Prop :=
   ∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B))
     (n : ℕ) (f : Fin n → B) (_hf : Ideal.span (Set.range f) = ⊤)
@@ -627,26 +621,6 @@ def IsZariskiSheaf (M : ModuliPackage.{u, v} p O) : Prop :=
             (RingHom.ext fun b => hr i j (ψ b)) (x j)) →
       ∃ m : M.obj B ψ hB, ∀ i,
         M.map (ψ' := (algebraMap B (L i)).comp ψ) hB (hL i) (algebraMap B (L i)) rfl m = x i)
-
-def IsModuli (ι : Zp2 p →+* O) (Φ : FormalODModule p (O ⧸ pIdeal p O))
-    (M : ModuliPackage.{u, v} p O) : Prop :=
-  M.IsZariskiSheaf ∧
-  ∃ η : ∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B)),
-      Rigidified p Φ B → M.obj B ψ hB,
-    (∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B))
-        (t t' : Rigidified p Φ B), t.IsAdmissible ι ψ → t'.IsAdmissible ι ψ →
-        (η B ψ hB t = η B ψ hB t' ↔ t.IsIsomorphic t')) ∧
-    (∀ (B B' : Type u) [CommRing B] [CommRing B'] (ψ : O →+* B) (ψ' : O →+* B')
-        (hB : IsNilpotent (p : B)) (hB' : IsNilpotent (p : B')) (f : B →+* B')
-        (hf : f.comp ψ = ψ') (t : Rigidified p Φ B), t.IsAdmissible ι ψ →
-        η B' ψ' hB' (t.map f) = M.map hB hB' f hf (η B ψ hB t)) ∧
-    (∀ (B : Type u) [CommRing B] (ψ : O →+* B) (hB : IsNilpotent (p : B)) (m : M.obj B ψ hB),
-        ∃ (n : ℕ) (f : Fin n → B), Ideal.span (Set.range f) = ⊤ ∧
-          ∀ (i : Fin n) (L : Type u) [CommRing L] [Algebra B L] [IsLocalization.Away (f i) L]
-            (hL : IsNilpotent (p : L)),
-            ∃ t : Rigidified p Φ L, t.IsAdmissible ι ((algebraMap B L).comp ψ) ∧
-              η L ((algebraMap B L).comp ψ) hL t =
-                M.map (ψ' := (algebraMap B L).comp ψ) hB hL (algebraMap B L) rfl m)
 
 end ModuliPackage
 

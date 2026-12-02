@@ -27,15 +27,9 @@ variable {Y : Scheme.{u}} {M : Y.Modules} (V : Y.Opens) (f : Γ(M, V))
 def fr (W' : (V : Scheme.{u}).Opens) : Γ(M.restrict V.ι, W') :=
   M.presheaf.map (homOfLE (V.ι_image_le W')).op f
 
-theorem fr_def (W' : (V : Scheme.{u}).Opens) :
-    fr V f W' = (M.presheaf.map (homOfLE (V.ι_image_le W')).op f : Γ(M, V.ι ''ᵁ W')) := rfl
-
 theorem map_map (M : Y.Modules) {A B C : Y.Opens} (i : B ⟶ A) (j : C ⟶ B) (x : Γ(M, A)) :
     M.presheaf.map j.op (M.presheaf.map i.op x) = M.presheaf.map (j ≫ i).op x := by
   rw [← CategoryTheory.comp_apply, ← M.presheaf.map_comp]; rfl
-
-theorem map_irrel (M : Y.Modules) {A B : Y.Opens} (i j : B ⟶ A) (x : Γ(M, A)) :
-    M.presheaf.map i.op x = M.presheaf.map j.op x := by rw [Subsingleton.elim i j]
 
 theorem map_fr {W' W'' : (V : Scheme.{u}).Opens} (i : W'' ⟶ W') :
     (M.restrict V.ι).presheaf.map i.op (fr V f W') = fr V f W'' := by

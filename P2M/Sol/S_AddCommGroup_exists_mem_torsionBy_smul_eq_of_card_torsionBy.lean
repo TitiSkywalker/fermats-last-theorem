@@ -17,41 +17,6 @@ namespace Pres
 
 variable {M : Type*} [AddCommGroup M] {n : ℕ} {V : Type*} [AddCommGroup V]
 
-theorem nsmul_ι (P : Pres M n V) (v : V) : n • P.ι v = 0 := by
-  have := (P.hιr (P.ι v)).1 ⟨v, rfl⟩
-  rwa [natCast_zsmul] at this
-
-theorem nsmul_self (P : Pres M n V) (v : V) : n • v = 0 :=
-  P.hι (by rw [map_nsmul, P.nsmul_ι, map_zero])
-
-theorem exists_eq (P : Pres M n V) {x : M} (hx : n • x = 0) : ∃ v, P.ι v = x := by
-  obtain ⟨v, hv⟩ := (P.hιr x).2 (by rwa [natCast_zsmul])
-  exact ⟨v, hv⟩
-
-theorem mem_torsionBy (P : Pres M n V) (v : V) : P.ι v ∈ torsionBy ℤ M ((n : ℕ) : ℤ) :=
-  (mem_torsionBy_iff _ _).2 ((P.hιr _).1 ⟨v, rfl⟩)
-
-noncomputable def equiv (P : Pres M n V) : V ≃ torsionBy ℤ M ((n : ℕ) : ℤ) :=
-  Equiv.ofBijective (fun v => ⟨P.ι v, P.mem_torsionBy v⟩)
-    ⟨fun v w h => P.hι (Subtype.ext_iff.1 h), fun x => by
-      obtain ⟨v, hv⟩ := (P.hιr x.1).2 ((mem_torsionBy_iff _ _).1 x.2)
-      exact ⟨v, Subtype.ext hv⟩⟩
-
-theorem natCard_eq (P : Pres M n V) : Nat.card V = Nat.card (torsionBy ℤ M ((n : ℕ) : ℤ)) :=
-  Nat.card_congr P.equiv
-
-variable (M) in
-
-def self (n : ℕ) : Pres M n (torsionBy ℤ M ((n : ℕ) : ℤ)) where
-  ι := (torsionBy ℤ M ((n : ℕ) : ℤ)).subtype.toAddMonoidHom
-  hι := Subtype.val_injective
-  hιr x := by
-    constructor
-    · rintro ⟨v, rfl⟩
-      exact (mem_torsionBy_iff _ _).1 v.2
-    · intro hx
-      exact ⟨⟨x, (mem_torsionBy_iff _ _).2 hx⟩, rfl⟩
-
 end Pres
 
 section S

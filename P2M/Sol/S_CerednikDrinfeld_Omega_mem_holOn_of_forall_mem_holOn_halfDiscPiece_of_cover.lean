@@ -153,42 +153,9 @@ theorem mem_of_sphere_generic
 
 variable [IsAlgClosed K]
 
-theorem no_proper_cover
-    (hP : ∀ z : K, z ∈ P ↔ 𝓋 (z - c₀) ≤ 𝓋 R₀ ∧ ∀ h ∈ H, 𝓋 (ρ h) ≤ 𝓋 (z - h))
-    {z₀ : K} (hz₀ : z₀ ∈ P) (b : K) (hb : b ≠ 0) (hbR : 𝓋 b ≤ 𝓋 R₀)
-    (I : Finset (K × K)) (hI0 : ∀ er ∈ I, er.2 ≠ 0) (hI : ∀ er ∈ I, 𝓋 er.2 < 𝓋 b)
-    (hcov : ∀ z ∈ P, 𝓋 (z - z₀) < 𝓋 b → ∃ er ∈ I, 𝓋 (z - er.1) ≤ 𝓋 er.2) : False := by
-  classical
-  by_cases hIe : I = ∅
-  · obtain ⟨er, her, -⟩ := hcov z₀ hz₀ (by rw [sub_self, Valuation.map_zero]; exact (Valuation.pos_iff _).mpr hb)
-    simp [hIe] at her
-  obtain ⟨erm, herm, hmax⟩ := Finset.exists_max_image I (fun er => 𝓋 er.2) (Finset.nonempty_of_ne_empty hIe)
-  obtain ⟨s, hs0, has, hsb⟩ := exists_v_between (K := K) (hI0 erm herm) (hI erm herm)
-  obtain ⟨z, hzs, hgen⟩ := exists_generic (K := K) z₀ s hs0 (H ∪ I.image Prod.fst)
-
-  have hzP : z ∈ P := by
-    rw [hP]
-    obtain ⟨hz₀c, hz₀H⟩ := (hP z₀).mp hz₀
-    refine ⟨?_, fun h hh => ?_⟩
-    · calc 𝓋 (z - c₀) ≤ max (𝓋 (z - z₀)) (𝓋 (z₀ - c₀)) := v_sub_le_max z z₀ c₀
-        _ ≤ 𝓋 R₀ := max_le (by rw [hzs]; exact hsb.le.trans hbR) hz₀c
-    · rcases lt_or_ge (𝓋 s) (𝓋 (z₀ - h)) with hlt | hle
-      · rw [v_sub_eq_of_lt (by rw [hzs]; exact hlt)]; exact hz₀H h hh
-      · exact ((hz₀H h hh).trans hle).trans (hgen h (Finset.mem_union_left _ hh))
-
-  obtain ⟨er, her, hzer⟩ := hcov z hzP (by rw [hzs]; exact hsb)
-  have h1 : 𝓋 s ≤ 𝓋 (z - er.1) := hgen er.1 (Finset.mem_union_right _ (Finset.mem_image_of_mem _ her))
-  have h2 : 𝓋 (z - er.1) < 𝓋 s := lt_of_le_of_lt (hzer.trans (hmax er her)) has
-  exact absurd h1 (not_le.mpr h2)
-
 end Tube
 
 section Vacuity
-
-theorem exists_v_eq_one_forall_le_v_sub
-    (K : Type) [Field K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [IsAlgClosed K]
-    (B : Finset K) : ∃ u : K, Valued.v u = 1 ∧ ∀ b ∈ B, 1 ≤ Valued.v (u - b) :=
-  exists_unit_generic B
 
 theorem exists_mem_tube_forall_lt_v_sub
     (K : Type) [Field K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [IsAlgClosed K]
@@ -278,11 +245,6 @@ variable {K : Type} [Field K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ�
 
 def tube (c₀ R₀ : K) (H : Finset K) (ρ : K → K) (z : K) : Prop :=
   Valued.v (z - c₀) ≤ Valued.v R₀ ∧ ∀ h ∈ H, Valued.v (ρ h) ≤ Valued.v (z - h)
-
-def sat (p : Finset (K × K) × Finset (K × K)) (z : K) : Prop :=
-  (∀ er ∈ p.1, Valued.v er.2 ≤ Valued.v (z - er.1)) ∧ (∀ er ∈ p.2, Valued.v (z - er.1) ≤ Valued.v er.2)
-
-def weight (s : Finset (Finset (K × K) × Finset (K × K))) : ℕ := s.sum fun p => p.1.card + p.2.card
 
 section Mono
 variable (K)

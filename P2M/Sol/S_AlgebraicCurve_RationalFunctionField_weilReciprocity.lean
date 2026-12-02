@@ -58,9 +58,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 theorem isRational_of_deg_eq_one (h : v.deg = 1) : v.IsRational :=
   (AlgebraicCurve.Place.isRational_iff_deg_eq_one v).2 h
 
-theorem deg_eq_one_of_isRational (hv : v.IsRational) : v.deg = 1 :=
-  (AlgebraicCurve.Place.isRational_iff_deg_eq_one v).1 hv
-
 end Place
 
 namespace RationalFunctionField
@@ -191,14 +188,6 @@ end DegInfty
 
 end RationalFunctionField
 
-theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : ℤ) := by
-  rcases eq_or_ne x 0 with rfl | hx0
-  · exact zero_le'
-  · rw [← exp_log hx0] at hx ⊢
-    rw [show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_lt_exp] at hx
-    rw [exp_le_exp]
-    omega
-
 namespace Place
 p2m_export "AlgebraicCurve.Place" "adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq mem_maximalIdeal_iff_adicValuation_lt_one ord_ofHeightOneSpectrum_ne_zero_iff ext coe_algebraMap ResidueField deg adicValuation adicValuation_coe_eq_one_iff ord ord_mul ord_inv ord_coe_irreducible ord_zpow ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring algebraMap_mem' toValuationSubring IsRational evalAt mem_of_ord_nonneg ord_nonneg_of_mem ord_algebraMap ord_eq_neg_log_of_valuationSubring_eq evalAt_congr evalAt_algebraMap evalAt_mul evalAt_ne_zero evalAt_inv isRational_iff_deg_eq_one"
 p2m_open "AlgebraicCurve.Place~algebraMap_ne_zero"
@@ -210,11 +199,6 @@ private theorem _root_.AlgebraicCurve.Place.isUnit_algebraMap {c : K} (hc : c �
   (isUnit_iff_ne_zero.mpr hc).map _
 
 p2m_export "AlgebraicCurve.Place" "isUnit_algebraMap"
-
-theorem adicValuation_algebraMap {c : K} (hc : c ≠ 0) :
-    v.adicValuation (algebraMap K F c) = 1 := by
-  rw [← v.coe_algebraMap]
-  exact (v.adicValuation_coe_eq_one_iff _).mpr (v.isUnit_algebraMap hc)
 
 end Place
 
@@ -289,13 +273,6 @@ theorem single_add_single_apply_eq_ord {p : K[X]} (hp : Irreducible p)
       Finsupp.single_eq_same, zero_add]
     exact (ord_placeInfty_algebraMap hp0).symm
 
-theorem degree_single_add_single {p : K[X]} (hp : Irreducible p) :
-    Divisor.degree (Finsupp.single (finitePlace K hp) (1 : ℤ)
-        + Finsupp.single (placeInfty K) (-(p.natDegree : ℤ))) = 0 := by
-  rw [map_add, Divisor.degree_single, Divisor.degree_single, deg_finitePlace, deg_placeInfty]
-  push_cast
-  ring
-
 end IrreducibleDivisor
 
 def principalDivisor {f : RatFunc K} (hf : f ≠ 0) : Divisor K (RatFunc K) :=
@@ -305,10 +282,6 @@ def principalDivisor {f : RatFunc K} (hf : f ≠ 0) : Divisor K (RatFunc K) :=
 @[scoped simp]
 theorem principalDivisor_apply {f : RatFunc K} (hf : f ≠ 0) (v : Place K (RatFunc K)) :
     principalDivisor hf v = v.ord f := rfl
-
-theorem principalDivisor_isPrincipal {f : RatFunc K} (hf : f ≠ 0) :
-    (principalDivisor hf).IsPrincipal :=
-  ⟨f, hf, fun _ => rfl⟩
 
 theorem degree_principalDivisor {f : RatFunc K} (hf : f ≠ 0) :
     Divisor.degree (principalDivisor hf) = 0 :=
@@ -630,12 +603,6 @@ theorem ord_X_sub_C_placeOfPoint_self (b : K) :
     (placeOfPoint K b).ord (algebraMap K[X] (RatFunc K) (X - C b)) = 1 := by
   rw [ord_X_sub_C, Finsupp.add_apply, Finsupp.single_eq_same,
     Finsupp.single_eq_of_ne (placeOfPoint_ne_placeInfty K b), add_zero]
-
-theorem ord_X_sub_C_placeInfty (b : K) :
-    (placeInfty K).ord (algebraMap K[X] (RatFunc K) (X - C b)) = -1 := by
-  rw [ord_X_sub_C, Finsupp.add_apply,
-    Finsupp.single_eq_of_ne (Ne.symm (placeOfPoint_ne_placeInfty K b)),
-    Finsupp.single_eq_same, zero_add]
 
 omit [DecidableEq (RatFunc K)] in
 

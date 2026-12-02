@@ -98,8 +98,6 @@ noncomputable def frobBialgHom : B →ₐc[ZMod p] B :=
 
 theorem frobBialgHom_apply (x : B) : frobBialgHom p B x = x ^ p := frobAlgHom_apply p B x
 
-theorem toAlgHom_frobBialgHom : (frobBialgHom p B : B →ₐ[ZMod p] B) = frobAlgHom p B := rfl
-
 variable {B}
 
 theorem bialgHom_comp_frobBialgHom (f : B →ₐc[ZMod p] C) :
@@ -151,19 +149,6 @@ section Triv
 
 variable (k : Type*) [CommRing k] (X : Type*) [CommRing X] [Bialgebra k X]
 
-theorem rTensor_counit_algHom :
-    (Algebra.TensorProduct.map (Bialgebra.counitAlgHom k X) (AlgHom.id k X)).comp (Bialgebra.comulAlgHom k X) =
-      (Algebra.TensorProduct.lid k X).symm.toAlgHom := by
-  refine AlgHom.ext fun b => ?_
-  rw [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
-  have e1 : (Algebra.TensorProduct.map (Bialgebra.counitAlgHom k X) (AlgHom.id k X)).toLinearMap =
-      (Coalgebra.counit (R := k) (A := X)).rTensor X := TensorProduct.ext' fun _ _ => rfl
-  have h := Coalgebra.rTensor_counit_comul (R := k) b
-  rw [← e1] at h
-  rw [AlgHom.toLinearMap_apply] at h
-  rw [h]
-  rfl
-
 theorem lTensor_counit_algHom :
     (Algebra.TensorProduct.map (AlgHom.id k X) (Bialgebra.counitAlgHom k X)).comp (Bialgebra.comulAlgHom k X) =
       (Algebra.TensorProduct.rid k k X).symm.toAlgHom := by
@@ -177,47 +162,8 @@ theorem lTensor_counit_algHom :
   rw [h]
   rfl
 
-theorem map_counit_counit_comul (x : X) :
-    Algebra.TensorProduct.map (Bialgebra.counitAlgHom k X) (Bialgebra.counitAlgHom k X) (Coalgebra.comul (R := k) x) =
-      (1 : k) ⊗ₜ[k] Coalgebra.counit (R := k) x := by
-  have h1 : Algebra.TensorProduct.map (Bialgebra.counitAlgHom k X) (Bialgebra.counitAlgHom k X) =
-      (Algebra.TensorProduct.map (AlgHom.id k k) (Bialgebra.counitAlgHom k X)).comp
-        (Algebra.TensorProduct.map (Bialgebra.counitAlgHom k X) (AlgHom.id k X)) := by
-    rw [← Algebra.TensorProduct.map_comp, AlgHom.id_comp, AlgHom.comp_id]
-  rw [h1, AlgHom.comp_apply, ← Bialgebra.comulAlgHom_apply,
-    ← AlgHom.comp_apply (Algebra.TensorProduct.map (Bialgebra.counitAlgHom k X) (AlgHom.id k X)), rTensor_counit_algHom]
-  show Algebra.TensorProduct.map (AlgHom.id k k) (Bialgebra.counitAlgHom k X) ((1 : k) ⊗ₜ[k] x) = _
-  rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Bialgebra.counitAlgHom_apply]
-
-noncomputable def triv : X →ₐc[k] X :=
-  BialgHom.ofAlgHom ((Algebra.ofId k X).comp (Bialgebra.counitAlgHom k X))
-    (AlgHom.ext fun x => by
-      simp only [AlgHom.comp_apply, Bialgebra.counitAlgHom_apply, Algebra.ofId_apply, Bialgebra.counit_algebraMap])
-    (AlgHom.ext fun x => by
-      show Algebra.TensorProduct.map ((Algebra.ofId k X).comp (Bialgebra.counitAlgHom k X))
-          ((Algebra.ofId k X).comp (Bialgebra.counitAlgHom k X)) (Coalgebra.comul (R := k) x) =
-        Coalgebra.comul (R := k) (algebraMap k X (Coalgebra.counit (R := k) x))
-      rw [Algebra.TensorProduct.map_comp, AlgHom.comp_apply, map_counit_counit_comul, Algebra.TensorProduct.map_tmul,
-        map_one, Algebra.ofId_apply, ← Bialgebra.comulAlgHom_apply, AlgHom.commutes,
-        Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul])
-
-theorem triv_apply (x : X) : triv k X x = algebraMap k X (Coalgebra.counit (R := k) x) := rfl
-
 variable {k X}
 variable {Y : Type*} [CommRing Y] [Bialgebra k Y]
-
-theorem comp_triv (f : X →ₐc[k] Y) : f.comp (triv k X) = (triv k Y).comp f :=
-  BialgHom.ext fun x => by
-    show f (algebraMap k X (Coalgebra.counit (R := k) x)) = algebraMap k Y (Coalgebra.counit (R := k) (f x))
-    rw [AlgHomClass.commutes, CoalgHomClass.counit_comp_apply]
-
-theorem triv_comp (f : X →ₐc[k] X) : (triv k X).comp f = triv k X :=
-  BialgHom.ext fun x => by
-    show algebraMap k X (Coalgebra.counit (R := k) (f x)) = algebraMap k X (Coalgebra.counit (R := k) x)
-    rw [CoalgHomClass.counit_comp_apply]
-
-theorem comp_triv_self (f : X →ₐc[k] X) : f.comp (triv k X) = triv k X := by
-  rw [comp_triv, triv_comp]
 
 theorem pow_apply_of_comp_eq {M N : Type*} [AddCommGroup M] [Module k M] [AddCommGroup N] [Module k N]
     (f : Module.End k M) (g : Module.End k N) (t : M →ₗ[k] N) (h : t ∘ₗ f = g ∘ₗ t) (n : ℕ) (x : M) :
@@ -287,17 +233,12 @@ noncomputable def inlB : Bc →ₐc[k] Bc ⊗[k] Be :=
           TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]
       | add x y hx hy => rw [map_add, TensorProduct.add_tmul, LinearEquiv.map_add, hx, hy])
 
-theorem inlB_apply (x : Bc) : inlB k Bc Be x = x ⊗ₜ[k] (1 : Be) := rfl
-
 noncomputable def sect (Θ : B →ₐc[k] Bc ⊗[k] Be) (hΘ : Function.Bijective Θ) : Bc →ₐc[k] B :=
   ((BialgEquiv.ofBijective Θ hΘ).symm : Bc ⊗[k] Be →ₐc[k] B).comp (inlB k Bc Be)
 
 theorem apply_sect (Θ : B →ₐc[k] Bc ⊗[k] Be) (hΘ : Function.Bijective Θ) (x : Bc) :
     Θ (sect k Θ hΘ x) = x ⊗ₜ[k] (1 : Be) :=
   (BialgEquiv.ofBijective Θ hΘ).apply_symm_apply (x ⊗ₜ[k] (1 : Be))
-
-theorem sect_eq (Θ : B →ₐc[k] Bc ⊗[k] Be) (hΘ : Function.Bijective Θ) (x : Bc) :
-    sect k Θ hΘ x = (BialgEquiv.ofBijective Θ hΘ).symm (x ⊗ₜ[k] (1 : Be)) := rfl
 
 theorem comp_sect (qc : B →ₐc[k] Bc) (πe : B →ₐc[k] Be) (Θ : B →ₐc[k] Bc ⊗[k] Be) (hΘ : Function.Bijective Θ)
     (hΘ' : ∀ b, Θ b = Algebra.TensorProduct.map (qc : B →ₐ[k] Bc) (πe : B →ₐ[k] Be) (Coalgebra.comul (R := k) b)) :

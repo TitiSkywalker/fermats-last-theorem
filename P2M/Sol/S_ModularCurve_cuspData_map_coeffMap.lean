@@ -97,8 +97,6 @@ theorem coeffMap_ofPowerSeries (x : PowerSeries R) :
 theorem map_units_inv (c : Rˣ) : f ((c⁻¹ : Rˣ) : R) = (((Units.map (f : R →* S) c)⁻¹ : Sˣ) : S) :=
   (Units.coe_map_inv (f : R →* S) c).symm
 
-theorem map_units (c : Rˣ) : f (c : R) = ((Units.map (f : R →* S) c : Sˣ) : S) := rfl
-
 theorem map_ring_inverse_of_isUnit_or_eq_zero {x : R} (hx : IsUnit x ∨ x = 0) :
     f (Ring.inverse x) = Ring.inverse (f x) := by
   rcases hx with hx | rfl

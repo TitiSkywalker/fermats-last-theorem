@@ -37,21 +37,6 @@ theorem iterateV_add (m : ℕ) (f g : CartierModule p Φ) : (⇑V)^[m] (f + g) =
   | zero => rfl
   | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', Function.iterate_succ_apply', ih, map_add]
 
-theorem iterateV_zero (m : ℕ) : (⇑V)^[m] (0 : CartierModule p Φ) = 0 := by
-  induction m with
-  | zero => rfl
-  | succ m ih => rw [Function.iterate_succ_apply', ih, map_zero]
-
-theorem iterateV_sum {ι : Type} (s : Finset ι) (m : ℕ) (f : ι → CartierModule p Φ) :
-    (⇑V)^[m] (∑ x ∈ s, f x) = ∑ x ∈ s, (⇑V)^[m] (f x) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [iterateV_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, iterateV_add, ih]
-
-theorem iterateV_add_apply (m n : ℕ) (f : CartierModule p Φ) : (⇑V)^[m + n] f = (⇑V)^[m] ((⇑V)^[n] f) := by
-  rw [Function.iterate_add_apply]
-
 theorem endAct_iterateV (φ : MvFormalGroup.End Φ) (m : ℕ) (f : CartierModule p Φ) :
     endAct φ ((⇑V)^[m] f) = (⇑V)^[m] (endAct φ f) := by
   induction m generalizing f with

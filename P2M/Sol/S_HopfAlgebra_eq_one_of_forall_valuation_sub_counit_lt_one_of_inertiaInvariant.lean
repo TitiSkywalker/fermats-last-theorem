@@ -23,11 +23,6 @@ def liftEquiv {O : Type} [CommRing O] [Algebra O (AlgebraicClosure ℚ)]
     AlgebraicClosure ℚ ≃ₐ[O] AlgebraicClosure ℚ :=
   AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) hσ
 
-theorem liftEquiv_apply {O : Type} [CommRing O] [Algebra O (AlgebraicClosure ℚ)]
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (hσ : ∀ x : O, σ (algebraMap O (AlgebraicClosure ℚ) x) = algebraMap O (AlgebraicClosure ℚ) x)
-    (z : AlgebraicClosure ℚ) : liftEquiv σ hσ z = σ z := rfl
-
 theorem liftEquiv_symm_apply_apply {O : Type} [CommRing O] [Algebra O (AlgebraicClosure ℚ)]
     (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
     (hσ : ∀ x : O, σ (algebraMap O (AlgebraicClosure ℚ) x) = algebraMap O (AlgebraicClosure ℚ) x)
@@ -294,24 +289,6 @@ theorem counit_coeffElem (p₀ : CartierDual O HO →ₐc[O] MonoidAlgebra O Γ)
   by_cases hγ : γ = 1
   · subst hγ; simp
   · rw [if_neg (Ne.symm hγ), if_neg hγ]
-
-omit [DecidableEq Γ] in
-
-theorem counit_eq_sum_coeffAt (m : MonoidAlgebra O Γ) : Coalgebra.counit (R := O) m = ∑ γ, coeffAt γ m := by
-  classical
-  have hm : m = ∑ γ, MonoidAlgebra.single γ (coeffAt γ m) := eq_sum_single_coeffAt m
-  conv_lhs => rw [hm, map_sum]
-  refine Finset.sum_congr rfl fun γ _ => ?_
-  rw [MonoidAlgebra.counit_single, CommSemiring.counit_apply]
-
-theorem sum_coeffElem (p₀ : CartierDual O HO →ₐc[O] MonoidAlgebra O Γ) : ∑ γ, coeffElem p₀ γ = 1 := by
-  refine eq_of_forall_cartierDual_apply (O := O) _ _ fun θ => ?_
-  rw [map_sum]
-  simp_rw [apply_coeffElem]
-  rw [← counit_eq_sum_coeffAt]
-  have h := LinearMap.congr_fun (CoalgHomClass.counit_comp (p₀ : CartierDual O HO →ₐc[O] MonoidAlgebra O Γ)) θ
-  simp only [LinearMap.coe_comp, Function.comp_apply] at h
-  rw [show Coalgebra.counit (R := O) (p₀ θ) = Coalgebra.counit (R := O) θ from h, CartierDual.counit_apply]
 
 theorem mul'_map_coeffAt_comul (α β : Γ) (m : MonoidAlgebra O Γ) :
     LinearMap.mul' O O (TensorProduct.map (coeffAt α) (coeffAt β) (Coalgebra.comul (R := O) m)) =

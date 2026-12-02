@@ -26,9 +26,6 @@ theorem eval_map_apply_root (χ : AdjoinRoot g →ₐ[W₀] T) :
 noncomputable def toPts (χ : AdjoinRoot g →ₐ[W₀] T) : Pts W₀ g T :=
   ⟨(χ.comp (AdjoinRoot.ofAlgHom W₀ g), χ (AdjoinRoot.root g)), eval_map_apply_root W₀ g χ⟩
 
-theorem toPts_fst (χ : AdjoinRoot g →ₐ[W₀] T) : (toPts W₀ g χ).1.1 = χ.comp (AdjoinRoot.ofAlgHom W₀ g) := rfl
-theorem toPts_snd (χ : AdjoinRoot g →ₐ[W₀] T) : (toPts W₀ g χ).1.2 = χ (AdjoinRoot.root g) := rfl
-
 theorem eval₂_eq_zero_of_pts (p : Pts W₀ g T) : g.eval₂ (p.1.1 : S →ₐ[W₀] T) p.1.2 = 0 := by
   have := p.2
   rwa [← Polynomial.eval₂_eq_eval_map] at this
@@ -60,11 +57,6 @@ noncomputable def equiv : (AdjoinRoot g →ₐ[W₀] T) ≃ Pts W₀ g T where
   invFun := ofPts W₀ g
   left_inv := ofPts_toPts W₀ g
   right_inv := toPts_ofPts W₀ g
-
-theorem equiv_naturality {T' : Type w} [CommRing T'] [Algebra W₀ T'] (f : T →ₐ[W₀] T')
-    (χ : AdjoinRoot g →ₐ[W₀] T) :
-    ((equiv W₀ g (f.comp χ)).1.1 = f.comp (equiv W₀ g χ).1.1) ∧ (equiv W₀ g (f.comp χ)).1.2 = f ((equiv W₀ g χ).1.2) :=
-  ⟨rfl, rfl⟩
 
 end AdjoinRootPointsAux
 

@@ -305,12 +305,6 @@ theorem slice_eq_tensor (p : GL𝔸 × GL𝔸) :
   simp only [sliceFin, apply_eq_archFactor_mul_finFactor hf, map_mul, glArch_unipotentGL2, glFin_unipotentGL2,
     mul_assoc]
 
-include hf in
-theorem slice_mem_pureTensorSet (p : GL𝔸 × GL𝔸) :
-    (fun s : 𝔸 => f (p.1 * unipotentGL2 s * p.2)) ∈ pureTensorSet F := by
-  rw [slice_eq_tensor hf p]
-  exact tensor_mem_pureTensorSet _ _ (isLocallyConstant_sliceFin hf p) (hasCompactSupport_sliceFin hf p)
-
 end Family
 
 section FourierDecay

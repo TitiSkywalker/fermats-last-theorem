@@ -19,13 +19,6 @@ noncomputable def precompGen {X : C} (P Q : ProjectiveResolution X) (φ : P.comp
   (HomologicalComplex.unopFunctor (ModuleCat R) (ComplexShape.down ℕ)).map
     ((((linearYoneda R C).obj Y).rightOp.mapHomologicalComplex (ComplexShape.down ℕ)).map φ).op
 
-theorem precompGen_f {X : C} (P Q : ProjectiveResolution X) (φ : P.complex ⟶ Q.complex) (Y : C) (i : ℕ) :
-    (precompGen (R := R) P Q φ Y).f i = ((linearYoneda R C).obj Y).map (φ.f i).op := rfl
-
-theorem precompGen_f_apply {X : C} (P Q : ProjectiveResolution X) (φ : P.complex ⟶ Q.complex) (Y : C) (i : ℕ)
-    (g : Q.complex.X i ⟶ Y) :
-    ((precompGen (R := R) P Q φ Y).f i).hom g = φ.f i ≫ g := rfl
-
 variable [EnoughProjectives C]
 
 set_option maxHeartbeats 3200000 in

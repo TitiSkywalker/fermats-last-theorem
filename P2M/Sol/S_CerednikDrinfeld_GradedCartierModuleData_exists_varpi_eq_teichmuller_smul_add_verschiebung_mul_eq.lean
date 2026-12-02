@@ -30,12 +30,6 @@ private theorem frobenius_teichmuller_aux₂ {R : Type} (x : MvPolynomial R ℤ)
   rw [WittVector.IsPoly.map (WittVector.frobenius_isPoly p), map_teichmuller, map_teichmuller, map_pow,
     frobenius_teichmuller_aux₁]
 
-theorem frobenius_teichmuller {S : Type} [CommRing S] (a : S) :
-    frobenius (teichmuller p a) = teichmuller p (a ^ p) := by
-  obtain ⟨x, rfl⟩ := MvPolynomial.counit_surjective S a
-  rw [← map_teichmuller, ← WittVector.IsPoly.map (WittVector.frobenius_isPoly p), frobenius_teichmuller_aux₂,
-    map_teichmuller, map_pow]
-
 theorem exists_natCast_eq_teichmuller_add_verschiebung {S : Type} [CommRing S] :
     ∃ ε : WittVector p S, ((p : ℕ) : WittVector p S) = teichmuller p (p : S) + verschiebung ε := by
   have h0 : (((p : ℕ) : WittVector p S) - teichmuller p (p : S)).coeff 0 = 0 := by
@@ -130,60 +124,6 @@ section More
 variable {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] {jS : Zp2 p →+* S}
 
 open WittVector
-
-theorem mem_piece_succ_of_verschiebung_mem (D : GradedCartierModuleData p S jS) {γ : Fin 2 → D.M}
-    (hγ : D.IsHomogeneousVBasis γ) (l : Fin 2) (y : D.M) (hy : D.verschiebung y ∈ D.piece l) :
-    y ∈ D.piece (l + 1) := by
-  obtain ⟨y₀, y₁, hy₀, hy₁, rfl⟩ := exists_piece_decomp D (l + 1) y
-
-  rw [fin2_add_one_add_one] at hy₁
-  have hV1 : D.verschiebung y₁ ∈ D.piece (l + 1) := D.verschiebung_mem l y₁ hy₁
-  have hV0 : D.verschiebung y₀ ∈ D.piece l := by
-    have := D.verschiebung_mem (l + 1) y₀ hy₀
-    rwa [fin2_add_one_add_one] at this
-  have hV1' : D.verschiebung y₁ ∈ D.piece l := by
-    have : D.verschiebung y₁ = D.verschiebung (y₀ + y₁) - D.verschiebung y₀ := by rw [map_add]; abel
-    rw [this]
-    exact Submodule.sub_mem _ hy hV0
-  have h0 : D.verschiebung y₁ = 0 := eq_zero_of_mem_piece_of_mem_piece_succ D l _ hV1' hV1
-  have hy1 : y₁ = 0 := hγ.verschiebung_injective (by rw [h0, map_zero])
-  rw [hy1, add_zero]
-  exact hy₀
-
-theorem exists_eq_teichmuller_add_verschiebung' (w : WittVector p S) :
-    ∃ w₁ : WittVector p S, w = teichmuller p (w.coeff 0) + verschiebung w₁ := by
-  have h0 : (w - teichmuller p (w.coeff 0)).coeff 0 = 0 := by
-    have h := add_coeff_zero (teichmuller p (w.coeff 0)) (w - teichmuller p (w.coeff 0))
-    rw [add_sub_cancel, teichmuller_coeff_zero] at h
-    exact left_eq_add.mp h
-  refine ⟨(w - teichmuller p (w.coeff 0)).shift 1, ?_⟩
-  have := eq_iterate_verschiebung (x := w - teichmuller p (w.coeff 0)) (n := 1)
-    (by intro i hi; interval_cases i; exact h0)
-  rw [Function.iterate_one] at this
-  rw [← this, add_sub_cancel]
-
-theorem eq_verschiebung_shift_of_coeff_zero (w : WittVector p S) (h : w.coeff 0 = 0) :
-    w = verschiebung (w.shift 1) ∧ (w.shift 1).coeff 0 = w.coeff 1 := by
-  refine ⟨?_, by rw [shift_coeff, add_zero]⟩
-  have := eq_iterate_verschiebung (x := w) (n := 1) (by intro i hi; interval_cases i; exact h)
-  rwa [Function.iterate_one] at this
-
-theorem smul_teichmuller_smul_add_verschiebung (D : GradedCartierModuleData p S jS) (w w₁ : WittVector p S)
-    (hw : w = teichmuller p (w.coeff 0) + verschiebung w₁) (k : S) (g y : D.M) :
-    w • (teichmuller p k • g + D.verschiebung y) =
-      teichmuller p (w.coeff 0 * k) • g +
-        D.verschiebung (WittVector.frobenius (teichmuller p (w.coeff 0)) • y +
-          w₁ • D.frobenius (teichmuller p k • g + D.verschiebung y)) := by
-  conv_lhs => rw [hw]
-  rw [add_smul, ← D.verschiebung_smul_frobenius, smul_add, smul_smul, ← map_mul, D.smul_verschiebung, map_add, map_add]
-  abel
-
-theorem coeff_one_teichmuller_add_mem_span (α β : S) :
-    (teichmuller p α + teichmuller p β - teichmuller p (α + β)).coeff 1 ∈ Ideal.span {α} := by
-  rw [← Ideal.Quotient.eq_zero_iff_mem, ← WittVector.map_coeff (Ideal.Quotient.mk (Ideal.span {α}))]
-  have hα : Ideal.Quotient.mk (Ideal.span {α}) α = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self α)
-  rw [map_sub, map_add, map_teichmuller, map_teichmuller, map_teichmuller, map_add, hα, teichmuller_zero, zero_add, zero_add,
-    sub_self, WittVector.zero_coeff]
 
 end More
 

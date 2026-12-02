@@ -151,10 +151,6 @@ theorem AB_unipotent (x : F) (g : G₂) : A (unipotent x * g) * B (unipotent x *
   refine finsum_congr fun i => ?_
   rw [mul_left_comm, hAE i x g, mul_left_comm]
 
-include hEK hB in
-theorem continuous_B (hKb : IsOpen (Kb : Set G₂)) : Continuous B :=
-  continuous_of_rightInvariant hKb (B_mul_right Kb E hEK cf B hB)
-
 include hEK in
 theorem continuous_E (hKb : IsOpen (Kb : Set G₂)) (i : ℤ) : Continuous (E i) :=
   continuous_of_rightInvariant hKb (hEK i)

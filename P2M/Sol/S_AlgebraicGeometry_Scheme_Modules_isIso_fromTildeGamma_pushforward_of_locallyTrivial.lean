@@ -48,9 +48,6 @@ lemma res_smul {W W' : X.Opens} (h : W' ≤ W) (t : Γ(X, W)) (s : Γ(M, W)) :
     res M h (t • s) = rres X h t • res M h s :=
   Scheme.Modules.map_smul M (homOfLE h) t s
 
-lemma res_add {W W' : X.Opens} (h : W' ≤ W) (s s' : Γ(M, W)) : res M h (s + s') = res M h s + res M h s' :=
-  map_add _ _ _
-
 lemma res_sub {W W' : X.Opens} (h : W' ≤ W) (s s' : Γ(M, W)) : res M h (s - s') = res M h s - res M h s' :=
   map_sub _ _ _
 

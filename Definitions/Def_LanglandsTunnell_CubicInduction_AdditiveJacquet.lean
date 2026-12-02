@@ -23,16 +23,6 @@ def translateFn (y : v.adicCompletion ℚ) : Module.End ℂ (v.adicCompletion �
 @[simp] theorem translateFn_apply (y : v.adicCompletion ℚ) (φ : v.adicCompletion ℚ → ℂ)
     (x : v.adicCompletion ℚ) : translateFn v y φ x = φ (x + y) := rfl
 
-def translateRep :
-    Representation ℂ (Multiplicative (v.adicCompletion ℚ)) (v.adicCompletion ℚ → ℂ) where
-  toFun y := translateFn v (Multiplicative.toAdd y)
-  map_one' := by
-    refine LinearMap.ext fun φ => funext fun x => ?_
-    simp
-  map_mul' y z := by
-    refine LinearMap.ext fun φ => funext fun x => ?_
-    simp [add_assoc]
-
 def stepFunctions : Submodule ℂ (v.adicCompletion ℚ → ℂ) where
   carrier := {φ | IsLocallyConstant φ ∧ HasCompactSupport φ}
   add_mem' := fun {φ ψ} hφ hψ => ⟨hφ.1.add hψ.1, hφ.2.add hψ.2⟩
@@ -66,14 +56,6 @@ def translateRepStep :
     (φ : ↥(stepFunctions v)) (x : v.adicCompletion ℚ) :
     (translateRepStep v y φ : v.adicCompletion ℚ → ℂ) x = (φ : v.adicCompletion ℚ → ℂ)
       (x + Multiplicative.toAdd y) := rfl
-
-def translationKer : Submodule ℂ ↥(stepFunctions v) :=
-  Submodule.span ℂ (Set.range fun p : Multiplicative (v.adicCompletion ℚ) × ↥(stepFunctions v) =>
-    translateRepStep v p.1 p.2 - p.2)
-
-theorem sub_mem_translationKer (y : Multiplicative (v.adicCompletion ℚ)) (φ : ↥(stepFunctions v)) :
-    translateRepStep v y φ - φ ∈ translationKer v :=
-  Submodule.subset_span ⟨(y, φ), rfl⟩
 
 def ballIndicator (y : v.adicCompletion ℚ) (k : ℤ) : v.adicCompletion ℚ → ℂ :=
   fun x => if Valued.v (x - y) ≤ WithZero.exp (-k) then 1 else 0
@@ -240,24 +222,6 @@ theorem isClopen_setOf_valued_sub_le (y : v.adicCompletion ℚ) (k : ℤ) :
   rw [hpre]
   exact (Valued.isClopen_integer (v.adicCompletion ℚ)).preimage
     (continuous_const.mul (continuous_id.sub continuous_const))
-
-theorem ballIndicator_mem_stepFunctions (y : v.adicCompletion ℚ) (k : ℤ) :
-    ballIndicator v y k ∈ stepFunctions v := by
-  have hB := isClopen_setOf_valued_sub_le v y k
-  refine (mem_stepFunctions_iff v _).mpr ⟨(IsLocallyConstant.iff_eventually_eq _).mpr fun x => ?_, ?_⟩
-  · by_cases hx : Valued.v (x - y) ≤ WithZero.exp (-k)
-    · filter_upwards [hB.isOpen.mem_nhds hx] with z hz
-      have hz' : Valued.v (z - y) ≤ WithZero.exp (-k) := hz
-      show (if Valued.v (z - y) ≤ WithZero.exp (-k) then (1 : ℂ) else 0) =
-        (if Valued.v (x - y) ≤ WithZero.exp (-k) then (1 : ℂ) else 0)
-      rw [if_pos hz', if_pos hx]
-    · filter_upwards [hB.isClosed.isOpen_compl.mem_nhds hx] with z hz
-      have hz' : ¬ Valued.v (z - y) ≤ WithZero.exp (-k) := hz
-      show (if Valued.v (z - y) ≤ WithZero.exp (-k) then (1 : ℂ) else 0) =
-        (if Valued.v (x - y) ≤ WithZero.exp (-k) then (1 : ℂ) else 0)
-      rw [if_neg hz', if_neg hx]
-  · exact HasCompactSupport.intro (isCompact_setOf_valued_sub_le v y k)
-      fun x hx => if_neg (hx : ¬ Valued.v (x - y) ≤ WithZero.exp (-k))
 
 theorem exists_setOf_valued_sub_le_subset_of_isOpen {U : Set (v.adicCompletion ℚ)} (hU : IsOpen U)
     {x : v.adicCompletion ℚ} (hx : x ∈ U) :
@@ -543,44 +507,6 @@ theorem exists_finset_ball_representatives (k m : ℤ) (hkm : k ≤ m) :
     (k' := k) (m' := m) (by simp) (by rw [hmk]; ring)
   exact ⟨X, hX, hX', by rw [hXcard, hX₀card]⟩
 
-theorem translateFn_ballIndicator (c y : v.adicCompletion ℚ) (k : ℤ) :
-    translateFn v c (ballIndicator v y k) = ballIndicator v (y - c) k := by
-  funext x
-  simp only [translateFn_apply, ballIndicator]
-  rw [show x + c - y = x - (y - c) by ring]
-
-theorem ballIndicator_eq_sum_ballIndicator (y : v.adicCompletion ℚ) {k m : ℤ} (hkm : k ≤ m)
-    {X : Finset (v.adicCompletion ℚ)} (hX : ∀ r ∈ X, Valued.v r ≤ WithZero.exp (-k))
-    (hX' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
-      ∃! r, r ∈ X ∧ Valued.v (x - r) ≤ WithZero.exp (-m)) :
-    ballIndicator v y k = ∑ r ∈ X, ballIndicator v (y + r) m := by
-  have hmk : WithZero.exp (-m) ≤ WithZero.exp (-k) := WithZero.exp_le_exp.mpr (by omega)
-  funext x
-  rw [Finset.sum_apply]
-  simp only [ballIndicator]
-  by_cases hx : Valued.v (x - y) ≤ WithZero.exp (-k)
-  · rw [if_pos hx]
-    obtain ⟨r₀, ⟨hr₀, hxr₀⟩, huniq⟩ := hX' (x - y) hx
-    rw [Finset.sum_eq_single_of_mem r₀ hr₀]
-    · rw [if_pos]
-      rw [show x - (y + r₀) = x - y - r₀ by ring]
-      exact hxr₀
-    · intro r hr hne
-      rw [if_neg]
-      intro h
-      apply hne
-      refine huniq r ⟨hr, ?_⟩
-      rw [show x - y - r = x - (y + r) by ring]
-      exact h
-  · rw [if_neg hx]
-    symm
-    refine Finset.sum_eq_zero fun r hr => ?_
-    rw [if_neg]
-    intro h
-    apply hx
-    rw [show x - y = (x - (y + r)) + r by ring]
-    exact (Valuation.map_add _ _ _).trans (max_le (h.trans hmk) (hX r hr))
-
 theorem stepFunctions_le_span_ballIndicator :
     stepFunctions v ≤ Submodule.span ℂ
       (Set.range fun p : v.adicCompletion ℚ × ℤ => ballIndicator v p.1 p.2) := by
@@ -618,25 +544,6 @@ theorem stepFunctions_le_span_ballIndicator :
   exact Submodule.sum_mem _ fun r _ =>
     Submodule.smul_mem _ _ (Submodule.subset_span ⟨(r, k₁), rfl⟩)
 
-theorem span_ballIndicator_eq_top :
-    Submodule.span ℂ (Set.range fun p : v.adicCompletion ℚ × ℤ =>
-      (⟨ballIndicator v p.1 p.2, ballIndicator_mem_stepFunctions v p.1 p.2⟩ :
-        ↥(stepFunctions v))) = ⊤ := by
-  rw [eq_top_iff]
-  rintro ⟨φ, hφ⟩ -
-  have hle : Submodule.span ℂ (Set.range fun p : v.adicCompletion ℚ × ℤ => ballIndicator v p.1 p.2) ≤
-      Submodule.map (stepFunctions v).subtype (Submodule.span ℂ
-        (Set.range fun p : v.adicCompletion ℚ × ℤ =>
-          (⟨ballIndicator v p.1 p.2, ballIndicator_mem_stepFunctions v p.1 p.2⟩ : ↥(stepFunctions v)))) := by
-    rw [Submodule.span_le]
-    rintro _ ⟨⟨y, k⟩, rfl⟩
-    exact ⟨⟨ballIndicator v y k, ballIndicator_mem_stepFunctions v y k⟩,
-      Submodule.subset_span ⟨(y, k), rfl⟩, rfl⟩
-  obtain ⟨ψ, hψ, hψφ⟩ := hle (stepFunctions_le_span_ballIndicator v hφ)
-  have hεq : (⟨φ, hφ⟩ : ↥(stepFunctions v)) = ψ := Subtype.ext (by simpa using hψφ.symm)
-  rw [hεq]
-  exact hψ
-
 theorem sum_ite_valued_sub_le {k m : ℤ} {X : Finset (v.adicCompletion ℚ)}
     (hX' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
       ∃! r, r ∈ X ∧ Valued.v (x - r) ≤ WithZero.exp (-m))
@@ -671,52 +578,6 @@ theorem sum_eq_sum_of_ball_representatives {φ : v.adicCompletion ℚ → ℂ} {
         refine Eq.trans (Finset.sum_congr rfl fun r _ => ?_) (sum_ite_valued_sub_le v hX' (hY r' hr') (φ r'))
         rw [Valuation.map_sub_swap]
 
-theorem inv_zpow_mul_sum_eq_of_eq_add_one {φ : v.adicCompletion ℚ → ℂ} {k m : ℤ} (hkm : k ≤ m)
-    (hconst : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m) → φ x = φ y)
-    {X : Finset (v.adicCompletion ℚ)} (hX : ∀ r ∈ X, Valued.v r ≤ WithZero.exp (-k))
-    (hX' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
-      ∃! r, r ∈ X ∧ Valued.v (x - r) ≤ WithZero.exp (-m))
-    {m₁ : ℤ} (hm₁ : m₁ = m + 1)
-    {X₁ : Finset (v.adicCompletion ℚ)} (hX₁ : ∀ r ∈ X₁, Valued.v r ≤ WithZero.exp (-k))
-    (hX₁' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
-      ∃! r, r ∈ X₁ ∧ Valued.v (x - r) ≤ WithZero.exp (-m₁)) :
-    ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m₁)⁻¹ * ∑ r ∈ X₁, φ r =
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m)⁻¹ * ∑ r ∈ X, φ r := by
-  subst hm₁
-  have hq := natCast_natCard_quot_ne_zero v
-  obtain ⟨Y, hY, hY', hYcard⟩ := exists_finset_ball_representatives v m (m + 1) (by omega)
-  obtain ⟨Z, hZ, hZ', -, hZsum⟩ := exists_ball_representatives_add v hkm hX hX' hY hY'
-  have hconst' : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-(m + 1)) → φ x = φ y :=
-    fun x y hxy => hconst x y (hxy.trans (WithZero.exp_le_exp.mpr (by omega)))
-  have hYq : Y.card = Nat.card (𝓞 ℚ ⧸ v.asIdeal) := by rw [hYcard]; simp
-  have hinner : ∀ r, ∑ s ∈ Y, φ (r + s) = (Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) * φ r := fun r => by
-    rw [Finset.sum_congr rfl fun s hs => hconst (r + s) r (by rw [add_sub_cancel_left]; exact hY s hs),
-      Finset.sum_const, hYq, nsmul_eq_mul]
-  rw [sum_eq_sum_of_ball_representatives v hconst' hX₁ hX₁' hZ hZ', hZsum,
-    Finset.sum_congr rfl fun r _ => hinner r, ← Finset.mul_sum, zpow_add_one₀ hq, mul_inv, mul_assoc,
-    inv_mul_cancel_left₀ hq]
-
-theorem inv_zpow_mul_sum_eq_of_le {φ : v.adicCompletion ℚ → ℂ} {k m : ℤ} (hkm : k ≤ m)
-    (hconst : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m) → φ x = φ y)
-    {X : Finset (v.adicCompletion ℚ)} (hX : ∀ r ∈ X, Valued.v r ≤ WithZero.exp (-k))
-    (hX' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
-      ∃! r, r ∈ X ∧ Valued.v (x - r) ≤ WithZero.exp (-m)) (j : ℕ) {m' : ℤ} (hm' : m' = m + j)
-    {X' : Finset (v.adicCompletion ℚ)} (hY : ∀ r ∈ X', Valued.v r ≤ WithZero.exp (-k))
-    (hY' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
-      ∃! r, r ∈ X' ∧ Valued.v (x - r) ≤ WithZero.exp (-m')) :
-    ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m')⁻¹ * ∑ r ∈ X', φ r =
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m)⁻¹ * ∑ r ∈ X, φ r := by
-  induction j generalizing m' X' with
-  | zero =>
-    obtain rfl : m' = m := by simpa using hm'
-    rw [sum_eq_sum_of_ball_representatives v hconst hY hY' hX hX']
-  | succ j ih =>
-    obtain ⟨X₁, hX₁, hX₁', -⟩ := exists_finset_ball_representatives v k (m + j) (by omega)
-    have hconst₁ : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-(m + j)) → φ x = φ y :=
-      fun x y hxy => hconst x y (hxy.trans (WithZero.exp_le_exp.mpr (by omega)))
-    rw [inv_zpow_mul_sum_eq_of_eq_add_one v (by omega : k ≤ m + j) hconst₁ hX₁ hX₁' (by omega) hY hY',
-      ih (m' := m + (j : ℤ)) (X' := X₁) rfl hX₁ hX₁']
-
 theorem sum_eq_sum_of_ball_representatives_of_le {φ : v.adicCompletion ℚ → ℂ} {k k' m : ℤ}
     (hk'k : k' ≤ k) (hkm : k ≤ m) (hsupp : ∀ x, φ x ≠ 0 → Valued.v x ≤ WithZero.exp (-k))
     (hconst : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m) → φ x = φ y)
@@ -740,204 +601,6 @@ theorem sum_eq_sum_of_ball_representatives_of_le {φ : v.adicCompletion ℚ → 
   exact ⟨r, ⟨Finset.mem_filter.mpr ⟨hr, hrk⟩, hxr⟩,
     fun r' hr' => huniq r' ⟨(Finset.mem_filter.mp hr'.1).1, hr'.2⟩⟩
 
-theorem inv_zpow_mul_sum_eq {φ : v.adicCompletion ℚ → ℂ} {k m : ℤ} (hkm : k ≤ m)
-    (hsupp : ∀ x, φ x ≠ 0 → Valued.v x ≤ WithZero.exp (-k))
-    (hconst : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m) → φ x = φ y)
-    {X : Finset (v.adicCompletion ℚ)} (hX : ∀ r ∈ X, Valued.v r ≤ WithZero.exp (-k))
-    (hX' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
-      ∃! r, r ∈ X ∧ Valued.v (x - r) ≤ WithZero.exp (-m))
-    {k' m' : ℤ} (hk'm' : k' ≤ m') (hsupp' : ∀ x, φ x ≠ 0 → Valued.v x ≤ WithZero.exp (-k'))
-    (hconst' : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m') → φ x = φ y)
-    {X' : Finset (v.adicCompletion ℚ)} (hY : ∀ r ∈ X', Valued.v r ≤ WithZero.exp (-k'))
-    (hY' : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k') →
-      ∃! r, r ∈ X' ∧ Valued.v (x - r) ≤ WithZero.exp (-m')) :
-    ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m)⁻¹ * ∑ r ∈ X, φ r =
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m')⁻¹ * ∑ r ∈ X', φ r := by
-  obtain ⟨X₁, hX₁, hX₁', -⟩ := exists_finset_ball_representatives v (min k k') m (by omega)
-  obtain ⟨X₁', hY₁, hY₁', -⟩ := exists_finset_ball_representatives v (min k k') m' (by omega)
-  obtain ⟨X₂, hX₂, hX₂', -⟩ := exists_finset_ball_representatives v (min k k') (max m m') (by omega)
-  have h1 : ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m)⁻¹ * ∑ r ∈ X, φ r =
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ max m m')⁻¹ * ∑ r ∈ X₂, φ r := by
-    rw [← sum_eq_sum_of_ball_representatives_of_le v (min_le_left k k') hkm hsupp hconst hX hX' hX₁']
-    exact (inv_zpow_mul_sum_eq_of_le v (by omega : min k k' ≤ m) hconst hX₁ hX₁' (max m m' - m).toNat
-      (by rw [Int.toNat_of_nonneg (by omega)]; ring) hX₂ hX₂').symm
-  have h2 : ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m')⁻¹ * ∑ r ∈ X', φ r =
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ max m m')⁻¹ * ∑ r ∈ X₂, φ r := by
-    rw [← sum_eq_sum_of_ball_representatives_of_le v (min_le_right k k') hk'm' hsupp' hconst' hY hY' hY₁']
-    exact (inv_zpow_mul_sum_eq_of_le v (by omega : min k k' ≤ m') hconst' hY₁ hY₁' (max m m' - m').toNat
-      (by rw [Int.toNat_of_nonneg (by omega)]; ring) hX₂ hX₂').symm
-  rw [h1, h2]
-
-theorem exists_ball_data (φ : ↥(stepFunctions v)) :
-    ∃ (k m : ℤ) (X : Finset (v.adicCompletion ℚ)), k ≤ m ∧
-      (∀ x, (φ : v.adicCompletion ℚ → ℂ) x ≠ 0 → Valued.v x ≤ WithZero.exp (-k)) ∧
-      (∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m) →
-        (φ : v.adicCompletion ℚ → ℂ) x = (φ : v.adicCompletion ℚ → ℂ) y) ∧
-      (∀ r ∈ X, Valued.v r ≤ WithZero.exp (-k)) ∧
-      ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k) →
-        ∃! r, r ∈ X ∧ Valued.v (x - r) ≤ WithZero.exp (-m) := by
-  obtain ⟨k₀, m₀, hsupp, hconst⟩ := exists_level_of_mem_stepFunctions v φ.2
-  obtain ⟨X, hX, hX', -⟩ := exists_finset_ball_representatives v (-m₀) (max k₀ (-m₀)) (le_max_right _ _)
-  refine ⟨-m₀, max k₀ (-m₀), X, le_max_right _ _, fun x hx => ?_, fun x y hxy => ?_, hX, hX'⟩
-  · rw [neg_neg]
-    exact hsupp x hx
-  · exact hconst x y (hxy.trans (WithZero.exp_le_exp.mpr (by omega)))
-
-def IsCountingFunctional (Λ : ↥(stepFunctions v) →ₗ[ℂ] ℂ) : Prop :=
-  ∀ (y : v.adicCompletion ℚ) (k : ℤ),
-    Λ ⟨ballIndicator v y k, ballIndicator_mem_stepFunctions v y k⟩ =
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ k)⁻¹
-
-theorem exists_isCountingFunctional : ∃ Λ, IsCountingFunctional v Λ := by
-  choose k m X hkm hsupp hconst hX hX' using exists_ball_data v
-
-  have key : ∀ (φ : ↥(stepFunctions v)) {k' m' : ℤ}, k' ≤ m' →
-      (∀ x, (φ : v.adicCompletion ℚ → ℂ) x ≠ 0 → Valued.v x ≤ WithZero.exp (-k')) →
-      (∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m') →
-        (φ : v.adicCompletion ℚ → ℂ) x = (φ : v.adicCompletion ℚ → ℂ) y) →
-      ∀ {X' : Finset (v.adicCompletion ℚ)}, (∀ r ∈ X', Valued.v r ≤ WithZero.exp (-k')) →
-      (∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-k') →
-        ∃! r, r ∈ X' ∧ Valued.v (x - r) ≤ WithZero.exp (-m')) →
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m φ)⁻¹ * ∑ r ∈ X φ, (φ : v.adicCompletion ℚ → ℂ) r =
-        ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m')⁻¹ * ∑ r ∈ X', (φ : v.adicCompletion ℚ → ℂ) r :=
-    by
-      intro φ k' m' hk'm' hsupp' hconst' X' hY hY'
-      exact inv_zpow_mul_sum_eq v (hkm φ) (hsupp φ) (hconst φ) (hX φ) (hX' φ) hk'm' hsupp' hconst' hY hY'
-  refine ⟨{ toFun := fun φ =>
-              ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m φ)⁻¹ * ∑ r ∈ X φ, (φ : v.adicCompletion ℚ → ℂ) r
-            map_add' := ?_
-            map_smul' := ?_ }, ?_⟩
-  · intro φ ψ
-    show ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m (φ + ψ))⁻¹ *
-          ∑ r ∈ X (φ + ψ), ((φ + ψ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) r =
-        ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m φ)⁻¹ * ∑ r ∈ X φ, (φ : v.adicCompletion ℚ → ℂ) r +
-          ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m ψ)⁻¹ * ∑ r ∈ X ψ, (ψ : v.adicCompletion ℚ → ℂ) r
-    have hkφ := hkm φ
-    have hkψ := hkm ψ
-    obtain ⟨Z, hZ, hZ', -⟩ :=
-      exists_finset_ball_representatives v (min (k φ) (k ψ)) (max (m φ) (m ψ)) (by omega)
-    have hsφ : ∀ x, (φ : v.adicCompletion ℚ → ℂ) x ≠ 0 →
-        Valued.v x ≤ WithZero.exp (-min (k φ) (k ψ)) :=
-      fun x hx => (hsupp φ x hx).trans (WithZero.exp_le_exp.mpr (by omega))
-    have hsψ : ∀ x, (ψ : v.adicCompletion ℚ → ℂ) x ≠ 0 →
-        Valued.v x ≤ WithZero.exp (-min (k φ) (k ψ)) :=
-      fun x hx => (hsupp ψ x hx).trans (WithZero.exp_le_exp.mpr (by omega))
-    have hcφ : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-max (m φ) (m ψ)) →
-        (φ : v.adicCompletion ℚ → ℂ) x = (φ : v.adicCompletion ℚ → ℂ) y :=
-      fun x y hxy => hconst φ x y (hxy.trans (WithZero.exp_le_exp.mpr (by omega)))
-    have hcψ : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-max (m φ) (m ψ)) →
-        (ψ : v.adicCompletion ℚ → ℂ) x = (ψ : v.adicCompletion ℚ → ℂ) y :=
-      fun x y hxy => hconst ψ x y (hxy.trans (WithZero.exp_le_exp.mpr (by omega)))
-    have hsadd : ∀ x, ((φ + ψ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) x ≠ 0 →
-        Valued.v x ≤ WithZero.exp (-min (k φ) (k ψ)) := by
-      intro x hx
-      by_contra hcon
-      apply hx
-      have h1 : (φ : v.adicCompletion ℚ → ℂ) x = 0 := of_not_not (mt (hsφ x) hcon)
-      have h2 : (ψ : v.adicCompletion ℚ → ℂ) x = 0 := of_not_not (mt (hsψ x) hcon)
-      rw [Submodule.coe_add, Pi.add_apply, h1, h2, add_zero]
-    have hcadd : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-max (m φ) (m ψ)) →
-        ((φ + ψ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) x =
-          ((φ + ψ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) y := by
-      intro x y hxy
-      rw [Submodule.coe_add, Pi.add_apply, Pi.add_apply, hcφ x y hxy, hcψ x y hxy]
-    rw [key (φ + ψ) (by omega) hsadd hcadd hZ hZ', key φ (by omega) hsφ hcφ hZ hZ',
-      key ψ (by omega) hsψ hcψ hZ hZ']
-    simp only [Submodule.coe_add, Pi.add_apply, Finset.sum_add_distrib, mul_add]
-  · intro c φ
-    show ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m (c • φ))⁻¹ *
-          ∑ r ∈ X (c • φ), ((c • φ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) r =
-        (RingHom.id ℂ) c •
-          (((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ m φ)⁻¹ * ∑ r ∈ X φ, (φ : v.adicCompletion ℚ → ℂ) r)
-    have hs : ∀ x, ((c • φ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) x ≠ 0 →
-        Valued.v x ≤ WithZero.exp (-k φ) := by
-      intro x hx
-      refine hsupp φ x fun h => hx ?_
-      rw [Submodule.coe_smul, Pi.smul_apply, h, smul_zero]
-    have hc : ∀ x y, Valued.v (x - y) ≤ WithZero.exp (-m φ) →
-        ((c • φ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) x =
-          ((c • φ : ↥(stepFunctions v)) : v.adicCompletion ℚ → ℂ) y := by
-      intro x y hxy
-      rw [Submodule.coe_smul, Pi.smul_apply, Pi.smul_apply, hconst φ x y hxy]
-    rw [key (c • φ) (hkm φ) hs hc (hX φ) (hX' φ), RingHom.id_apply, smul_eq_mul]
-    simp only [Submodule.coe_smul, Pi.smul_apply, smul_eq_mul, ← Finset.mul_sum]
-    ring
-  · intro y j
-    simp only [LinearMap.coe_mk, AddHom.coe_mk]
-    obtain ⟨n, hn⟩ := exists_valued_le_exp v y
-    have hk₁ : min (-(n : ℤ)) j ≤ j := min_le_right _ _
-    obtain ⟨Z, hZ, hZ', -⟩ := exists_finset_ball_representatives v (min (-(n : ℤ)) j) j hk₁
-    have hy : Valued.v y ≤ WithZero.exp (-min (-(n : ℤ)) j) :=
-      hn.trans (WithZero.exp_le_exp.mpr (by omega))
-    have hsb : ∀ x, ballIndicator v y j x ≠ 0 → Valued.v x ≤ WithZero.exp (-min (-(n : ℤ)) j) := by
-      intro x hx
-      have h : Valued.v (x - y) ≤ WithZero.exp (-j) := by
-        by_contra hcon
-        exact hx (by simp only [ballIndicator]; exact if_neg hcon)
-      rw [show x = (x - y) + y by ring]
-      exact (Valuation.map_add _ _ _).trans
-        (max_le (h.trans (WithZero.exp_le_exp.mpr (by omega))) hy)
-    have hcb : ∀ x x', Valued.v (x - x') ≤ WithZero.exp (-j) →
-        ballIndicator v y j x = ballIndicator v y j x' := by
-      intro x x' hxx'
-      have hiff : Valued.v (x - y) ≤ WithZero.exp (-j) ↔ Valued.v (x' - y) ≤ WithZero.exp (-j) := by
-        constructor
-        · intro h
-          rw [show x' - y = (x - y) - (x - x') by ring]
-          exact (Valuation.map_sub _ _ _).trans (max_le h hxx')
-        · intro h
-          rw [show x - y = (x' - y) + (x - x') by ring]
-          exact (Valuation.map_add _ _ _).trans (max_le h hxx')
-      by_cases h : Valued.v (x - y) ≤ WithZero.exp (-j)
-      · simp only [ballIndicator, if_pos h, if_pos (hiff.mp h)]
-      · simp only [ballIndicator, if_neg h, if_neg (mt hiff.mpr h)]
-    have hcount : ∑ r ∈ Z, ballIndicator v y j r = 1 := by
-      refine Eq.trans (Finset.sum_congr rfl fun r _ => ?_) (sum_ite_valued_sub_le v hZ' hy (1 : ℂ))
-      simp only [ballIndicator]
-      rw [Valuation.map_sub_swap]
-    refine (key ⟨ballIndicator v y j, ballIndicator_mem_stepFunctions v y j⟩ hk₁ hsb hcb hZ hZ').trans ?_
-    show ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ j)⁻¹ * ∑ r ∈ Z, ballIndicator v y j r = _
-    rw [hcount, mul_one]
-
-theorem IsCountingFunctional.unique {Λ Λ' : ↥(stepFunctions v) →ₗ[ℂ] ℂ}
-    (hΛ : IsCountingFunctional v Λ) (hΛ' : IsCountingFunctional v Λ') : Λ = Λ' := by
-  refine LinearMap.ext_on_range (span_ballIndicator_eq_top v) fun p => ?_
-  exact (hΛ p.1 p.2).trans (hΛ' p.1 p.2).symm
-
-def countingFunctional : ↥(stepFunctions v) →ₗ[ℂ] ℂ :=
-  (exists_isCountingFunctional v).choose
-
-theorem countingFunctional_ballIndicator (y : v.adicCompletion ℚ) (k : ℤ) :
-    countingFunctional v ⟨ballIndicator v y k, ballIndicator_mem_stepFunctions v y k⟩ =
-      ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ k)⁻¹ :=
-  (exists_isCountingFunctional v).choose_spec y k
-
-theorem countingFunctional_ballIndicator_zero_zero :
-    countingFunctional v ⟨ballIndicator v 0 0, ballIndicator_mem_stepFunctions v 0 0⟩ = 1 := by
-  have h := countingFunctional_ballIndicator v 0 0
-  simpa using h
-
-theorem countingFunctional_translate (y : Multiplicative (v.adicCompletion ℚ))
-    (φ : ↥(stepFunctions v)) :
-    countingFunctional v (translateRepStep v y φ) = countingFunctional v φ := by
-  have h : countingFunctional v ∘ₗ translateRepStep v y = countingFunctional v := by
-    refine LinearMap.ext_on_range (span_ballIndicator_eq_top v) fun p => ?_
-    have hτ : translateRepStep v y ⟨ballIndicator v p.1 p.2, ballIndicator_mem_stepFunctions v p.1 p.2⟩ =
-        ⟨ballIndicator v (p.1 - Multiplicative.toAdd y) p.2,
-          ballIndicator_mem_stepFunctions v (p.1 - Multiplicative.toAdd y) p.2⟩ :=
-      Subtype.ext (translateFn_ballIndicator v (Multiplicative.toAdd y) p.1 p.2)
-    show countingFunctional v (translateRepStep v y ⟨ballIndicator v p.1 p.2, _⟩) =
-      countingFunctional v ⟨ballIndicator v p.1 p.2, _⟩
-    rw [hτ, countingFunctional_ballIndicator, countingFunctional_ballIndicator]
-  exact LinearMap.congr_fun h φ
-
-theorem comp_mul_left_mem_stepFunctions {t : v.adicCompletion ℚ} (ht : t ≠ 0)
-    {φ : v.adicCompletion ℚ → ℂ} (hφ : φ ∈ stepFunctions v) :
-    (fun x => φ (t * x)) ∈ stepFunctions v := by
-  obtain ⟨hlc, hcs⟩ := (mem_stepFunctions_iff v φ).mp hφ
-  exact (mem_stepFunctions_iff v _).mpr
-    ⟨hlc.comp_continuous (continuous_const_mul t), hcs.comp_homeomorph (Homeomorph.mulLeft₀ t ht)⟩
-
 theorem ofReal_norm_eq_of_valued_eq {t : v.adicCompletion ℚ} {a : ℤ}
     (hta : Valued.v t = WithZero.exp (-a)) :
     ((‖t‖ : ℝ) : ℂ) = ((Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ a)⁻¹ := by
@@ -960,48 +623,6 @@ theorem ballIndicator_comp_mul_left {t : v.adicCompletion ℚ} (ht : t ≠ 0) {a
   by_cases h : Valued.v (t * x - y) ≤ WithZero.exp (-k)
   · simp only [ballIndicator, if_pos h, if_pos (hiff.mp h)]
   · simp only [ballIndicator, if_neg h, if_neg (mt hiff.mpr h)]
-
-theorem countingFunctional_comp_mul_left {t : v.adicCompletion ℚ} (ht : t ≠ 0)
-    {φ : v.adicCompletion ℚ → ℂ} (hφ : φ ∈ stepFunctions v) :
-    countingFunctional v ⟨fun x => φ (t * x), comp_mul_left_mem_stepFunctions v ht hφ⟩ =
-      ((‖t‖ : ℂ))⁻¹ * countingFunctional v ⟨φ, hφ⟩ := by
-  have ht' : Valued.v t ≠ 0 := (Valuation.ne_zero_iff _).mpr ht
-  obtain ⟨a, hta⟩ : ∃ a : ℤ, Valued.v t = WithZero.exp (-a) :=
-    ⟨-WithZero.log (Valued.v t), by rw [neg_neg, WithZero.exp_log ht']⟩
-  have hq := natCast_natCard_quot_ne_zero v
-  rw [ofReal_norm_eq_of_valued_eq v hta, inv_inv]
-
-  let D : ↥(stepFunctions v) → ↥(stepFunctions v) := fun ψ =>
-    ⟨fun x => (ψ : v.adicCompletion ℚ → ℂ) (t * x), comp_mul_left_mem_stepFunctions v ht ψ.2⟩
-  suffices H : ∀ ψ : ↥(stepFunctions v),
-      countingFunctional v (D ψ) = (Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ a * countingFunctional v ψ from
-    H ⟨φ, hφ⟩
-  intro ψ
-  have hψ : ψ ∈ Submodule.span ℂ (Set.range fun p : v.adicCompletion ℚ × ℤ =>
-      (⟨ballIndicator v p.1 p.2, ballIndicator_mem_stepFunctions v p.1 p.2⟩ : ↥(stepFunctions v))) := by
-    rw [span_ballIndicator_eq_top v]
-    exact Submodule.mem_top
-  induction hψ using Submodule.span_induction with
-  | mem ψ hψ =>
-    obtain ⟨⟨y, k⟩, rfl⟩ := hψ
-    have hD : D ⟨ballIndicator v y k, ballIndicator_mem_stepFunctions v y k⟩ =
-        ⟨ballIndicator v (t⁻¹ * y) (k - a), ballIndicator_mem_stepFunctions v (t⁻¹ * y) (k - a)⟩ :=
-      Subtype.ext (ballIndicator_comp_mul_left v ht hta y k)
-    show countingFunctional v (D ⟨ballIndicator v y k, ballIndicator_mem_stepFunctions v y k⟩) =
-      (Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ) ^ a *
-        countingFunctional v ⟨ballIndicator v y k, ballIndicator_mem_stepFunctions v y k⟩
-    rw [hD, countingFunctional_ballIndicator, countingFunctional_ballIndicator, zpow_sub₀ hq, inv_div,
-      div_eq_mul_inv]
-  | zero =>
-    have hD : D 0 = 0 := Subtype.ext (funext fun x => by simp [D])
-    rw [hD, map_zero, mul_zero]
-  | add ψ₁ ψ₂ _ _ ih₁ ih₂ =>
-    have hD : D (ψ₁ + ψ₂) = D ψ₁ + D ψ₂ := Subtype.ext (funext fun x => by simp [D])
-    rw [hD, map_add, map_add, ih₁, ih₂, mul_add]
-  | smul c ψ _ ih =>
-    have hD : D (c • ψ) = c • D ψ := Subtype.ext (funext fun x => by simp [D])
-    rw [hD, map_smul, map_smul, ih, smul_eq_mul, smul_eq_mul]
-    ring
 
 end AdditiveJacquet
 

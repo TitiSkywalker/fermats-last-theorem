@@ -29,14 +29,6 @@ theorem eigenLift_mem_eigenCoeffRing (ℓ : Nat.Primes) : eigenLift hint ℓ ∈
 
 variable (𝔪w : Ideal (integralClosure ℤ ℂ))
 
-def eigenResidueIdeal : Ideal (eigenCoeffRing hint) :=
-  Ideal.comap (algebraMap (eigenCoeffRing hint) (integralClosure ℤ ℂ)) 𝔪w
-
-abbrev EigenResidueRing : Type := eigenCoeffRing hint ⧸ eigenResidueIdeal hint 𝔪w
-
-def eigenSystemMod : Nat.Primes → EigenResidueRing hint 𝔪w :=
-  fun ℓ => Ideal.Quotient.mk _ ⟨eigenLift hint ℓ, eigenLift_mem_eigenCoeffRing hint ℓ⟩
-
 end CuspForm
 
 end

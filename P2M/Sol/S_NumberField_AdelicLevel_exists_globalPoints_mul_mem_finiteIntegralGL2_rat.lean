@@ -155,26 +155,6 @@ theorem one_matrix_apply_mem (i j : Fin 2) (v : HeightOneSpectrum R) :
   · rw [Matrix.one_apply_ne h]
     exact zero_apply_mem R K v
 
-theorem unipotentGL2_mem {a : FiniteAdeleRing R K}
-    (ha : ∀ v : HeightOneSpectrum R, a v ∈ v.adicCompletionIntegers K) :
-    unipotentGL2 a ∈ finiteIntegralGL2 R K := by
-  rw [mem_finiteIntegralGL2_iff]
-  constructor
-  · intro i j v
-    fin_cases i <;> fin_cases j
-    · exact one_apply_mem R K v
-    · exact ha v
-    · exact zero_apply_mem R K v
-    · exact one_apply_mem R K v
-  · intro i j v
-    fin_cases i <;> fin_cases j
-    · exact one_apply_mem R K v
-    · show (-a) v ∈ v.adicCompletionIntegers K
-      rw [coe_neg_apply]
-      exact neg_mem (ha v)
-    · exact zero_apply_mem R K v
-    · exact one_apply_mem R K v
-
 theorem lowerUnipGL2_mem {a : FiniteAdeleRing R K}
     (ha : ∀ v : HeightOneSpectrum R, a v ∈ v.adicCompletionIntegers K) :
     lowerUnipGL2 a ∈ finiteIntegralGL2 R K := by

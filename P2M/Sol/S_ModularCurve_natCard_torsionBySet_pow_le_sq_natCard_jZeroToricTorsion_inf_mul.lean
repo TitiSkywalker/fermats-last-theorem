@@ -48,45 +48,6 @@ theorem card_le_mul_card_inf (T K V : AddSubgroup G) (hKV : K ≤ V) (B : ℕ)
   rw [← h2, h3, h4, mul_comm]
   exact Nat.mul_le_mul_right _ h1
 
-theorem card_le_mul_sq (f : G →+ G) (S T V : AddSubgroup G)
-    (hS : ∀ x ∈ S, f x ∈ S) (hT : ∀ x ∈ S, f x ∈ T) (hTk : ∀ x ∈ T, f x = 0)
-    (hKV : ∀ x ∈ S, f x = 0 → x ∈ V)
-    (B : ℕ) (hfin : T.relIndex V ≠ 0) (hB : T.relIndex V ≤ B) :
-    Nat.card S ≤ B * Nat.card ↥(T ⊓ S) ^ 2 := by
-  classical
-  rcases finite_or_infinite S with hSfin | hSinf
-  · let fS : S →+ G := f.comp S.subtype
-    let K : AddSubgroup G := S ⊓ f.ker
-    have hker : fS.ker = K.addSubgroupOf S := by
-      ext x
-      simp only [AddMonoidHom.mem_ker, AddSubgroup.mem_addSubgroupOf, K, AddSubgroup.mem_inf, fS,
-        AddMonoidHom.coe_comp, Function.comp_apply, AddSubgroup.coe_subtype]
-      exact ⟨fun h => ⟨x.2, h⟩, fun h => h.2⟩
-    have hKS : K ≤ S := inf_le_left
-    have hcardK : Nat.card fS.ker = Nat.card K := by
-      rw [hker]; exact Nat.card_congr (AddSubgroup.addSubgroupOfEquivOfLe hKS).toEquiv
-    have hrange : fS.range ≤ T ⊓ S := by
-      rintro _ ⟨x, rfl⟩
-      exact ⟨hT x x.2, hS x x.2⟩
-    haveI : Finite ↥(T ⊓ S) := Finite.of_injective (AddSubgroup.inclusion (inf_le_right : T ⊓ S ≤ S))
-      (AddSubgroup.inclusion_injective _)
-    have hcardS : Nat.card S = Nat.card K * Nat.card fS.range := by
-      rw [← hcardK, ← AddSubgroup.index_ker, AddSubgroup.card_mul_index]
-    have hr : Nat.card fS.range ≤ Nat.card ↥(T ⊓ S) := AddSubgroup.card_le_of_le hrange
-    have hKV' : K ≤ V := fun x hx => hKV x hx.1 hx.2
-    have hTK : T ⊓ K = T ⊓ S := by
-      ext x
-      simp only [AddSubgroup.mem_inf, K, AddMonoidHom.mem_ker]
-      exact ⟨fun ⟨h1, h2, _⟩ => ⟨h1, h2⟩, fun ⟨h1, h2⟩ => ⟨h1, h2, hTk x h1⟩⟩
-    have hK : Nat.card K ≤ B * Nat.card ↥(T ⊓ S) := by
-      have := card_le_mul_card_inf T K V hKV' B hfin hB
-      rwa [hTK] at this
-    calc Nat.card S = Nat.card K * Nat.card fS.range := hcardS
-      _ ≤ (B * Nat.card ↥(T ⊓ S)) * Nat.card ↥(T ⊓ S) := Nat.mul_le_mul hK hr
-      _ = B * Nat.card ↥(T ⊓ S) ^ 2 := by ring
-  · rw [Nat.card_eq_zero_of_infinite]
-    exact Nat.zero_le _
-
 theorem card_le_sq_mul_sq (f : G →+ G) (S T V : AddSubgroup G)
     (hS : ∀ x ∈ S, f x ∈ S) (hV : ∀ x ∈ S, f x ∈ V) (hTk : ∀ x ∈ T, f x = 0)
     (hKV : ∀ x ∈ S, f x = 0 → x ∈ V)
@@ -195,10 +156,6 @@ theorem smul_eq_of_mem_jZeroToricTorsion (A : ValuationSubring (AlgebraicClosure
   rw [show σ • (eisensteinNumerator p • y) = eisensteinNumerator p • (σ • y) from
     map_nsmul (DistribSMul.toAddMonoidHom (JZero p) σ) (eisensteinNumerator p) y,
     (mem_inertiaInvariantPoints.mp hy) σ hσ]
-
-theorem jZeroToricTorsion_le_inertiaInvariantTorsion (A : ValuationSubring (AlgebraicClosure ℚ)) (n : ℕ) :
-    jZeroToricTorsion p A n ≤ inertiaInvariantTorsion p A n := fun x hx =>
-  ⟨(mem_jZeroToricTorsion.mp hx).1, fun σ hσ => smul_eq_of_mem_jZeroToricTorsion p A n σ hσ x hx⟩
 
 end Hecke
 

@@ -22,9 +22,6 @@ def conjNeg (γ : SL(2, ℤ)) : SL(2, ℤ) :=
 @[scoped simp] theorem conjNeg_apply_10 (γ : SL(2, ℤ)) : (conjNeg γ) 1 0 = -γ 1 0 := rfl
 @[scoped simp] theorem conjNeg_apply_11 (γ : SL(2, ℤ)) : (conjNeg γ) 1 1 = γ 1 1 := rfl
 
-theorem conjNeg_conjNeg (γ : SL(2, ℤ)) : conjNeg (conjNeg γ) = γ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
 theorem conjNeg_mem_Gamma1_iff (M : ℕ) (γ : SL(2, ℤ)) :
     conjNeg γ ∈ Gamma1 M ↔ γ ∈ Gamma1 M := by
   simp only [Gamma1_mem, conjNeg_apply_00, conjNeg_apply_11, conjNeg_apply_10, Int.cast_neg,

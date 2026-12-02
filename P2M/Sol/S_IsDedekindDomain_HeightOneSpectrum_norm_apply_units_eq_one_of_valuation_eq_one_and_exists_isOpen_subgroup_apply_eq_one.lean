@@ -70,9 +70,6 @@ def unitSphere : Subgroup (v.adicCompletion K)ˣ where
     simp only [Set.mem_setOf_eq] at *
     rw [Units.val_inv_eq_inv_val, map_inv₀, ha, inv_one]
 
-theorem mem_unitSphere_iff (t : (v.adicCompletion K)ˣ) :
-    t ∈ unitSphere K v ↔ Valued.v (t : v.adicCompletion K) = 1 := Iff.rfl
-
 theorem sphere_eq :
     {x : v.adicCompletion K | (Valued.v).restrict x = 1} = {x : v.adicCompletion K | Valued.v x = 1} := by
   ext x

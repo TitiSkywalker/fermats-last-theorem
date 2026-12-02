@@ -178,11 +178,6 @@ theorem evalEvalBC_self (p : k[X][Y]) (x y : k) :
   unfold WeierstrassCurve.evalEvalBC
   rw [Algebra.algebraMap_self, Polynomial.mapRingHom_id, Polynomial.map_id]
 
-theorem some_congr_gen {V : Affine k} {x y x' y' : k}
-    (h : V.Nonsingular x y) (h' : V.Nonsingular x' y') (hx : x = x') (hy : y = y') :
-    (WeierstrassCurve.Affine.Point.some x y h : V.Point) = .some x' y' h' := by
-  subst hx hy; rfl
-
 theorem exists_some_of_eq_gen {V : Affine k} {Q : V.Point} {x₁ y₁ : k}
     {h₁ : V.Nonsingular x₁ y₁} (hQ : Q = .some x₁ y₁ h₁) {x₂ y₂ : k} (hx : x₁ = x₂) (hy : y₁ = y₂) :
     ∃ h₂, Q = .some x₂ y₂ h₂ := by

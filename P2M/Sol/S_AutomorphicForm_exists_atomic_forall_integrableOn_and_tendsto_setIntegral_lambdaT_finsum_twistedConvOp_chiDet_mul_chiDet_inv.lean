@@ -570,14 +570,6 @@ theorem continuous_uAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : 
   Continuous.units_map _ (D.continuous_act σ)
 
 omit [NumberField K] in
-theorem uAct_principal (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (u : Lˣ) :
-    uAct D σ (Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L) u) =
-      Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L) (Units.map (σ : L →* L) u) := by
-  apply Units.ext
-  rw [coe_uAct]
-  exact D.compat σ u
-
-omit [NumberField K] in
 theorem det_sigmaAdelicAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (g : AdelicGL2 (𝓞 L) L) :
     Matrix.GeneralLinearGroup.det (sigmaAdelicAct K L D σ g) = uAct D σ (Matrix.GeneralLinearGroup.det g) :=
   Matrix.GeneralLinearGroup.map_det _ _

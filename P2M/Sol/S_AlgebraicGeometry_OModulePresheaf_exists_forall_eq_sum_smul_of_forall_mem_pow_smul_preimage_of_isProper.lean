@@ -31,8 +31,6 @@ abbrev pW : V'.Opens := p ⁻¹ᵁ (W : P.Opens)
 def qW : ((pW p W) : Scheme.{u}) ⟶ Spec (CommRingCat.of Γ(P, (W : P.Opens))) :=
   (p ∣_ (W : P.Opens)) ≫ W.2.isoSpec.hom
 
-theorem qW_def : qW p W = (p ∣_ (W : P.Opens)) ≫ W.2.isoSpec.hom := rfl
-
 abbrev Bch : Type u := Γ(P, (W : P.Opens))
 
 abbrev ΓW (O : ((pW p W) : Scheme.{u}).Opens) : Type u := Γ(((pW p W) : Scheme.{u}), O)
@@ -137,9 +135,6 @@ def resW {O O' : ((pW p W) : Scheme.{u}).Opens} (h : O ≤ O') :
     map_smul' := fun b x => by
       rw [RingHom.id_apply, modB_smul_def, modB_smul_def, res_smul_piece q p W G h, map_algebraMap_qW] }
 
-theorem resW_apply {O O' : ((pW p W) : Scheme.{u}).Opens} (h : O ≤ O') (x : G.obj ((pW p W).ι ''ᵁ O')) :
-    resW q p W G h x = G.res ((pW p W).ι.image_mono h) x := rfl
-
 theorem resW_smul {O O' : ((pW p W) : Scheme.{u}).Opens} (h : O ≤ O') (a : ΓW p W O')
     (x : G.obj ((pW p W).ι ''ᵁ O')) :
     resW q p W G h (a • x) = (((pW p W) : Scheme.{u}).presheaf.map (homOfLE h).op).hom a • resW q p W G h x :=
@@ -162,8 +157,6 @@ def GW : OModulePresheaf (qW p W) where
   res_smul h a x := resW_smul q p W G h a x
   res_refl O := resW_refl q p W G O
   res_comp h h' := resW_comp q p W G h h'
-
-theorem GW_obj (O : ((pW p W) : Scheme.{u}).Opens) : (GW q p W G).obj O = G.obj ((pW p W).ι ''ᵁ O) := rfl
 
 theorem GW_res_apply {O O' : ((pW p W) : Scheme.{u}).Opens} (h : O ≤ O') (x : (GW q p W G).obj O') :
     (GW q p W G).res h x = G.res ((pW p W).ι.image_mono h) (show G.obj ((pW p W).ι ''ᵁ O') from x) := rfl
@@ -208,8 +201,6 @@ def KW [IsSeparated q] : Scheme.OrderedAffineCover ((pW p W) : Scheme.{u}) where
   iSup_eq_top := by
     rw [← Scheme.Hom.preimage_iSup, K'.iSup_eq_top]
     rfl
-
-theorem KW_ι [IsSeparated q] : (KW q p W K').ι = K'.ι := rfl
 
 theorem KW_U [IsSeparated q] (i : K'.ι) : (KW q p W K').U i = (pW p W).ι ⁻¹ᵁ K'.U i := rfl
 
@@ -372,14 +363,6 @@ theorem e0_add (x y : (GW q p W G).cochain (KW q p W K') 0) :
 theorem e0_zero : e0 q p W G K' (0 : (GW q p W G).cochain (KW q p W K') 0) = 0 :=
   funext fun _ => map_zero (G.res _)
 
-theorem e0_neg (x : (GW q p W G).cochain (KW q p W K') 0) :
-    e0 q p W G K' (-x) = -e0 q p W G K' x :=
-  funext fun _ => map_neg (G.res _) _
-
-theorem e0_sub (x y : (GW q p W G).cochain (KW q p W K') 0) :
-    e0 q p W G K' (x - y) = e0 q p W G K' x - e0 q p W G K' y :=
-  funext fun _ => map_sub (G.res _) _ _
-
 def e0Hom : (GW q p W G).cochain (KW q p W K') 0 →+ (∀ i : K'.ι, G.obj ((K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens)))) where
   toFun := e0 q p W G K'
   map_zero' := e0_zero q p W G K'
@@ -387,14 +370,6 @@ def e0Hom : (GW q p W G).cochain (KW q p W K') 0 →+ (∀ i : K'.ι, G.obj ((K'
 
 @[scoped simp] theorem e0Hom_apply (x : (GW q p W G).cochain (KW q p W K') 0) :
     e0Hom q p W G K' x = e0 q p W G K' x := rfl
-
-theorem e0_smulB (b : Bch W) (x : (GW q p W G).cochain (KW q p W K') 0) (i : K'.ι) :
-    e0 q p W G K' (b • x) i =
-      (p.appLE (W : P.Opens) ((K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens))) inf_le_right).hom b • e0 q p W G K' x i := by
-  rw [e0_apply, e0_apply, Pi.smul_apply, GW_smul_def]
-  erw [G.res_smul]
-  congr 1
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
 
 theorem e0_smulA (a : A) (x : (GW q p W G).cochain (KW q p W K') 0) (i : K'.ι) :
     e0 q p W G K' (fun s => (letI := modA q p W G ((KW q p W K').inter s); a • x s)) i =
@@ -410,9 +385,6 @@ theorem e0_e0inv (y : ∀ i : K'.ι, G.obj ((K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens)
   show G.res _ (G.res _ (y i)) = y i
   rw [G.res_res]
   exact G.res_refl_apply _ _
-
-theorem e0_surjective : Function.Surjective (e0 q p W G K') :=
-  fun y => ⟨e0inv q p W G K' y, e0_e0inv q p W G K' y⟩
 
 theorem res_congr_idx (x : (GW q p W G).cochain (KW q p W K') 0) {t t' : (KW q p W K').Idx 0} (h : t = t')
     {O : V'.Opens} (h1 : O ≤ (pW p W).ι ''ᵁ (KW q p W K').inter t) :
@@ -439,9 +411,6 @@ theorem d0_apply (x : (GW q p W G).cochain (KW q p W K') 0) (s : (KW q p W K').I
 
 def σ₂ {i j : K'.ι} (hij : i < j) : (KW q p W K').Idx 1 :=
   ⟨![i, j], Fin.strictMono_iff_lt_succ.mpr fun k => by fin_cases k; exact hij⟩
-
-theorem σ₂_fst {i j : K'.ι} (hij : i < j) : (σ₂ q p W K' hij).1 0 = i := rfl
-theorem σ₂_snd {i j : K'.ι} (hij : i < j) : (σ₂ q p W K' hij).1 1 = j := rfl
 
 theorem d0_eq_zero_iff (x : (GW q p W G).cochain (KW q p W K') 0) :
     (GW q p W G).d (KW q p W K') 0 x = 0 ↔ ∀ i j : K'.ι,
@@ -500,43 +469,7 @@ attribute [local instance] modSec modB modA
 
 variable [IsSeparated q] (G : OModulePresheaf (p ≫ q)) (K' : V'.OrderedAffineCover)
 
-theorem d0_apply_eq_neg_res (x : (GW q p W G).cochain (KW q p W K') 0) (s : (KW q p W K').Idx 1) :
-    ((GW q p W G).d (KW q p W K') 0 x s : G.obj ((pW p W).ι ''ᵁ (KW q p W K').inter s)) =
-      - G.res (image_inter_le_inf q p W K' s)
-          (G.res (U := (K'.U (s.1 0) ⊓ p ⁻¹ᵁ (W : P.Opens)) ⊓ (K'.U (s.1 1) ⊓ p ⁻¹ᵁ (W : P.Opens))) inf_le_left
-              (e0 q p W G K' x (s.1 0)) -
-            G.res (U := (K'.U (s.1 0) ⊓ p ⁻¹ᵁ (W : P.Opens)) ⊓ (K'.U (s.1 1) ⊓ p ⁻¹ᵁ (W : P.Opens))) inf_le_right
-              (e0 q p W G K' x (s.1 1))) := by
-  rw [map_sub, neg_sub, e0_apply, e0_apply]
-  simp only [G.res_res]
-  rw [d0_apply, GW_res_apply, GW_res_apply,
-    res_congr_idx q p W G K' x (face_zero_eq q p W K' s), res_congr_idx q p W G K' x (face_one_eq q p W K' s)]
-  rfl
-
 variable (I : Ideal A)
-
-theorem d0_mem_pow_smul_top_of_forall (m : ℕ) (x : (GW q p W G).cochain (KW q p W K') 0)
-    (h : ∀ i j : K'.ι,
-      G.res (U := (K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens)) ⊓ (K'.U j ⊓ p ⁻¹ᵁ (W : P.Opens))) inf_le_left (e0 q p W G K' x i)
-          - G.res (U := (K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens)) ⊓ (K'.U j ⊓ p ⁻¹ᵁ (W : P.Opens))) inf_le_right
-              (e0 q p W G K' x j)
-        ∈ I ^ m • (⊤ : Submodule A (G.obj ((K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens)) ⊓ (K'.U j ⊓ p ⁻¹ᵁ (W : P.Opens)))))) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom q (W : P.Opens)
-    (GW q p W G).d (KW q p W K') 0 x ∈
-      (I.map (algebraMap A (Bch W))) ^ m • (⊤ : Submodule (Bch W) ((GW q p W G).cochain (KW q p W K') 1)) := by
-  rw [cochain_mem_pow_smul_top_iff]
-  intro s
-  rw [d0_apply_eq_neg_res]
-  exact Submodule.neg_mem _ (smul_top_mem_map (I ^ m) (G.res (image_inter_le_inf q p W K' s)) (h (s.1 0) (s.1 1)))
-
-theorem e0_mem_pow_smul_top (m : ℕ) (x : (GW q p W G).cochain (KW q p W K') 0)
-    (hx : letI := Scheme.TwoAffineOpenCover.algebraOfHom q (W : P.Opens)
-      x ∈ (I.map (algebraMap A (Bch W))) ^ m • (⊤ : Submodule (Bch W) ((GW q p W G).cochain (KW q p W K') 0)))
-    (i : K'.ι) :
-    e0 q p W G K' x i ∈ I ^ m • (⊤ : Submodule A (G.obj (K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens)))) := by
-  rw [cochain_mem_pow_smul_top_iff] at hx
-  rw [e0_apply]
-  exact smul_top_mem_map (I ^ m) (G.res _) (hx (σ q p W K' i))
 
 theorem e0inv_mem_pow_smul_top (m : ℕ) (y : ∀ i : K'.ι, G.obj (K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens)))
     (hy : ∀ i, y i ∈ I ^ m • (⊤ : Submodule A (G.obj (K'.U i ⊓ p ⁻¹ᵁ (W : P.Opens))))) :

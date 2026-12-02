@@ -80,12 +80,6 @@ private theorem _root_.QLBook21.mapPt_nsmulPt (L₀ : RelativeGroupLaw R f₀) (
   | succ n ih => rw [nsmulPt_succ, nsmulPt_succ, hφ_hom, ih]
 
 p2m_export "QLBook21" "mapPt_nsmulPt"
-theorem nsmulPt_one (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) :
-    nsmulPt L t n (L.one t) = L.one t := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [nsmulPt_succ, ih, L.mul_one]
-
 theorem nsmulPt_add (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (m n : ℕ) (P : SchemeHomOver t f) :
     nsmulPt L t (m + n) P = L.mul t (nsmulPt L t m P) (nsmulPt L t n P) := by
@@ -101,13 +95,6 @@ private theorem _root_.QLBook21.nsmulPt_mul (L : RelativeGroupLaw R f) {T : Sche
   | succ n ih => rw [Nat.mul_succ, nsmulPt_add, ih, nsmulPt_succ]
 
 p2m_export "QLBook21" "nsmulPt_mul"
-
-theorem pred_nsmulPt (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (S : SchemeHomOver t f → Prop) (hone : S (L.one t)) (hmul : ∀ P Q, S P → S Q → S (L.mul t P Q))
-    (n : ℕ) (P : SchemeHomOver t f) (hP : S P) : S (nsmulPt L t n P) := by
-  induction n with
-  | zero => exact hone
-  | succ n ih => exact hmul _ _ ih hP
 
 def castPt {B T : Scheme.{u}} {s s' : T ⟶ B} (h : s = s') {X : Scheme.{u}} {g : X ⟶ B}
     (P : SchemeHomOver s g) : SchemeHomOver s' g := ⟨P.1, h ▸ P.2⟩
@@ -129,26 +116,6 @@ variable {A₀ A : Scheme.{0}} {f₀ : A₀ ⟶ Spec (CommRingCat.of k)} {f : A 
 variable (L₀ : RelativeGroupLaw k f₀) (L : RelativeGroupLaw k f)
 variable (p : A₀ ⟶ A) (hp : p ≫ f = f₀)
 variable {Ct : Scheme.{0}} (levt : Ct ⟶ A₀) {K₀ : Scheme.{0}} (levK : K₀ ⟶ A₀)
-
-theorem nsmulPt_mapPt_eq_one_of_levelLift
-    (hp_hom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t f₀),
-      mapPt p hp (L₀.mul t P Q) = L.mul t (mapPt p hp P) (mapPt p hp Q))
-    (N ℓ : ℕ)
-    (hCt_one : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)), FactorsThrough levt (L₀.one t))
-    (hCt_sub : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t f₀),
-        FactorsThrough levt P → FactorsThrough levt Q →
-          FactorsThrough levt (L₀.mul t P Q) ∧ FactorsThrough levt (L₀.inv t P))
-    (hCt_torsion : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t f₀),
-        FactorsThrough levt P → nsmulPt L₀ t (N * ℓ) P = L₀.one t)
-    (hK_points : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t f₀),
-        FactorsThrough levK P ↔ (FactorsThrough levt P ∧ nsmulPt L₀ t ℓ P = L₀.one t))
-    (p_ker : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t f₀),
-        mapPt p hp P = L.one t ↔ FactorsThrough levK P)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t f₀) (hP : FactorsThrough levt P) :
-    nsmulPt L t N (mapPt p hp P) = L.one t := by
-  rw [← mapPt_nsmulPt L₀ L p hp hp_hom, p_ker, hK_points]
-  refine ⟨pred_nsmulPt L₀ t (FactorsThrough levt) (hCt_one t) (fun P Q hP hQ => (hCt_sub t P Q hP hQ).1) N P hP, ?_⟩
-  rw [← nsmulPt_mul, hCt_torsion t P hP]
 
 theorem mapPt_eq_one_of_levelLift_of_mapPt_mapPt_eq_one
     (ψ : A ⟶ A₀) (hψ : ψ ≫ f₀ = f) (ℓ : ℕ)
@@ -406,29 +373,6 @@ theorem nsmulPt_nsmulPt (m n : ℕ) (P : SchemeHomOver t f) :
 theorem one_coe (t : T ⟶ Spec (CommRingCat.of S)) :
     (L.one t).1 = t ≫ (L.one (𝟙 (Spec (CommRingCat.of S)))).1 :=
   (congrArg Subtype.val (L.one_natural (𝟙 _) t t (Category.comp_id _))).symm
-
-theorem factorsThrough_pullback_fst_one_iff (m : A ⟶ A) (hm : m ≫ f = f) (P : SchemeHomOver t f) :
-    FactorsThrough (pullback.fst m (L.one (𝟙 (Spec (CommRingCat.of S)))).1) P ↔ mapPt m hm P = L.one t := by
-  constructor
-  · rintro ⟨Q₀, hQ₀⟩
-    apply Subtype.ext
-    rw [one_coe]
-    show P.1 ≫ m = _
-    have h2 : Q₀ ≫ pullback.snd m (L.one (𝟙 (Spec (CommRingCat.of S)))).1 = t := by
-      symm
-      calc t = P.1 ≫ f := P.2.symm
-        _ = (Q₀ ≫ pullback.fst m (L.one (𝟙 (Spec (CommRingCat.of S)))).1) ≫ (m ≫ f) := by rw [hQ₀, hm]
-        _ = Q₀ ≫ (pullback.fst m (L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ m) ≫ f := by
-          simp only [Category.assoc]
-        _ = Q₀ ≫ (pullback.snd m (L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ (L.one (𝟙 (Spec (CommRingCat.of S)))).1) ≫ f := by
-          rw [pullback.condition]
-        _ = Q₀ ≫ pullback.snd m (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
-          rw [Category.assoc, (L.one _).2, Category.comp_id]
-    rw [← hQ₀, Category.assoc, pullback.condition, ← Category.assoc, h2]
-  · intro h
-    have h1 : P.1 ≫ m = t ≫ (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
-      rw [← one_coe]; exact congrArg Subtype.val h
-    exact ⟨pullback.lift P.1 t h1, pullback.lift_fst _ _ _⟩
 
 end Generic
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_withExtraLevel_isLevelIsogeny_of_levelLift.QLBook21"

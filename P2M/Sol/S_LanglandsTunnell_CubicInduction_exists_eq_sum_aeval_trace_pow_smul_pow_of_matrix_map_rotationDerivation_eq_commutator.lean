@@ -712,61 +712,6 @@ theorem exists_third (a b : Fin 3) (hab : a ≠ b) : ∃ c : Fin 3, a ≠ c ∧ 
   revert a b
   decide
 
-theorem eq_zero_of_restrictDiag_eq_zero {p : admP} (hp : ∀ i j : Fin 3, admD i j p = 0)
-    (h0 : restrictDiag p = 0) : p = 0 := by
-  classical
-  by_contra hne
-  have hex : ∃ n, wcomp n p ≠ 0 := by
-    by_contra hall
-    push Not at hall
-    apply hne
-    rw [← sum_weightedHomogeneousComponent wt p]
-    exact finsum_eq_zero_of_forall_eq_zero hall
-  set d := Nat.find hex with hd_def
-  have hd : wcomp d p ≠ 0 := Nat.find_spec hex
-  have hmin : ∀ n, n < d → wcomp n p = 0 := fun n hn => by
-    have := Nat.find_min hex hn
-    push Not at this
-    exact this
-  have hd0 : d ≠ 0 := by
-    intro h
-    apply hd
-    rw [h]
-    exact comp_zero_eq_zero_of_restrictDiag h0
-  set h := wcomp d p with hh
-  have hhom : IsWH h d := weightedHomogeneousComponent_isWeightedHomogeneous d p
-  have htail : ∀ n ≤ d, wcomp n (p - h) = 0 := by
-    intro n hn
-    rw [map_sub]
-    rcases hn.lt_or_eq with hlt | rfl
-    · rw [hmin n hlt, hhom.weightedHomogeneousComponent_ne n hlt.ne, sub_zero]
-    · rw [hhom.weightedHomogeneousComponent_same]
-      exact sub_self _
-
-  have hoff : ∀ v : admIdx, wt v ≠ 0 → pderiv v h = 0 := by
-    intro v hv
-    obtain ⟨⟨a, b⟩, hab⟩ := v
-    have hab' : a ≠ b := by
-      intro h
-      apply hv
-      simp [wt, h]
-    obtain ⟨c, hac, hbc⟩ := exists_third a b hab'
-    have hz : zidx a b = ⟨(a, b), hab⟩ := zidx_eq_of_le hab
-    rw [← hz]
-    have h1 := comp_D_of_isWH a b c hab' hac hbc hhom (n := d - 1) (by omega)
-    rw [if_pos (by omega)] at h1
-    have h2 : admD a b h = -admD a b (p - h) := by rw [map_sub, hp, zero_sub, neg_neg]
-    rw [h2, map_neg, comp_D_tail a b c hab' hac hbc hd0 htail, neg_zero] at h1
-    exact (mul_eq_zero.1 h1.symm).resolve_left (D_zidx_ne_zero a b hab')
-
-  have heuler := hhom.sum_weight_X_mul_pderiv
-  rw [Finset.sum_eq_zero (fun v _ => ?_)] at heuler
-  · rw [← Nat.cast_smul_eq_nsmul ℂ] at heuler
-    exact hd ((smul_eq_zero.1 heuler.symm).resolve_left (Nat.cast_ne_zero.2 hd0))
-  · by_cases hv : wt v = 0
-    · rw [hv, zero_smul]
-    · rw [hoff v hv, mul_zero, smul_zero]
-
 def traces (n : Fin 3) : admP := (admY ^ ((n : ℕ) + 1)).trace
 
 def psums (n : Fin 3) : MvPolynomial (Fin 3) ℂ := psum (Fin 3) ℂ ((n : ℕ) + 1)
@@ -794,16 +739,6 @@ theorem D_aeval_traces (i j : Fin 3) (G : MvPolynomial (Fin 3) ℂ) : admD i j (
   | add p q hp hq => rw [map_add, map_add, hp, hq, add_zero]
   | mul_X p n hp =>
     rw [map_mul, aeval_X, Derivation.leibniz, hp, smul_zero, add_zero, traces, D_trace_Y_pow, smul_zero]
-
-theorem isSymmetric_restrictDiag {p : admP} (hp : ∀ i j : Fin 3, admD i j p = 0) :
-    (restrictDiag p).IsSymmetric := by
-  intro e
-  induction e using Equiv.Perm.swap_induction_on with
-  | one => simp
-  | swap_mul f x y hxy hf =>
-    rw [Equiv.Perm.coe_mul, ← rename_rename, hf]
-    obtain ⟨z, hxz, hyz⟩ := exists_third x y hxy
-    exact rename_swap_restrictDiag x y z hxy hxz hyz p (hp x y)
 
 abbrev R3 : Subalgebra ℂ (MvPolynomial (Fin 3) ℂ) := (aeval (R := ℂ) psums).range
 
@@ -845,26 +780,6 @@ theorem aeval_esymm_mem (φ : MvPolynomial (Fin 3) ℂ) :
   | mul_X p n hp =>
     rw [map_mul, aeval_X]
     exact R3.mul_mem hp (esymm_mem _ (by omega))
-
-theorem exists_eq_aeval_traces {p : admP} (hp : ∀ i j : Fin 3, admD i j p = 0) :
-    ∃ G : MvPolynomial (Fin 3) ℂ, p = aeval traces G := by
-  obtain ⟨φ, hφ⟩ :=
-    esymmAlgHom_surjective (σ := Fin 3) (n := 3) ℂ (by simp) ⟨restrictDiag p, isSymmetric_restrictDiag hp⟩
-  have hq : restrictDiag p = aeval (fun i : Fin 3 => esymm (Fin 3) ℂ ((i : ℕ) + 1)) φ := by
-    have h := congrArg Subtype.val hφ
-    rw [esymmAlgHom_apply] at h
-    exact h.symm
-  have hmem : restrictDiag p ∈ R3 := hq ▸ aeval_esymm_mem φ
-  obtain ⟨G, hG⟩ := (AlgHom.mem_range _).1 hmem
-  refine ⟨G, ?_⟩
-  have h2 : restrictDiag (aeval traces G) = aeval psums G := by
-    rw [← AlgHom.comp_apply, comp_aeval]
-    simp only [restrictDiag_traces]
-  have hinv : ∀ i j : Fin 3, admD i j (p - aeval traces G) = 0 := fun i j => by
-    rw [map_sub, hp, D_aeval_traces, sub_zero]
-  have hres : restrictDiag (p - aeval traces G) = 0 := by
-    rw [map_sub, h2, hG, sub_self]
-  exact sub_eq_zero.1 (eq_zero_of_restrictDiag_eq_zero hinv hres)
 
 end SymRestriction
 
@@ -1257,9 +1172,6 @@ theorem InW.X2_mul {g : P3} (hg : InW g) : InW (X 2 * g) := by
   simp only [map_add, map_sub, map_mul, evE_X0, evE_X1, evE_X2]
   linear_combination (evE c) * vieta_two
 
-theorem InW.X2 : InW (X 2 : P3) := by
-  have := InW.X2_mul (InW.const 1); rwa [C_1, mul_one] at this
-
 theorem InW.X2_pow_mul (n : ℕ) {g : P3} (hg : InW g) : InW (X 2 ^ n * g) := by
   induction n with
   | zero => rwa [pow_zero, one_mul]
@@ -1417,9 +1329,6 @@ theorem IsEqv.sub {A B : Matrix (Fin 3) (Fin 3) admP} (hA : IsEqv A) (hB : IsEqv
   intro i j
   have : DM i j (A - B) = DM i j A - DM i j B := by ext c e; simp [DM]
   rw [this, hA i j, hB i j, Matrix.mul_sub, Matrix.sub_mul]; abel
-
-theorem IsEqv.zero : IsEqv (0 : Matrix (Fin 3) (Fin 3) admP) := by
-  intro i j; ext c e; simp [DM]
 
 theorem IsEqv.sum (A : Fin 3 → Matrix (Fin 3) (Fin 3) admP) (hA : ∀ n, IsEqv (A n)) : IsEqv (∑ n : Fin 3, A n) := by
   rw [Fin.sum_univ_three]; exact ((hA 0).add (hA 1)).add (hA 2)

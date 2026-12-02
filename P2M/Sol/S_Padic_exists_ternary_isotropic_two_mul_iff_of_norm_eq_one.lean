@@ -61,11 +61,6 @@ theorem norm_two : ‖(2 : ℤ_[2])‖ = 2⁻¹ := by
   have := PadicInt.norm_p (p := 2)
   simpa using this
 
-theorem r_two_mul_eq_zero_iff (x : ℤ_[2]) : r (2 * x) = 0 ↔ ‖x‖ ≤ (2 : ℝ) ^ (-2 : ℤ) := by
-  rw [r_eq_zero_iff, norm_mul, norm_two]
-  norm_num
-  constructor <;> intro h <;> linarith
-
 theorem r_mul_self_of_norm_eq_one {x : ℤ_[2]} (hx : ‖x‖ = 1) : r x * r x = 1 := by
   obtain ⟨y, hy⟩ := IsUnit.exists_right_inv (PadicInt.isUnit_iff.mpr hx)
   have hr : r x * r y = 1 := by rw [← map_mul, hy, map_one]

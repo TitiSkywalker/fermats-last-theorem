@@ -33,12 +33,3 @@ theorem solution
   exact ModularCurve.frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed K N hqN data hKr w hw
 
 namespace ModularCurve p2m_export "ModularCurve" "ssPlaces frobOnPlacesGeomLevel arithFrobC arithFrobC_smul_eq_frobOnPlacesGeomLevel exists_kroneckerCongruence_of_prime frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed" end ModularCurve
-p2m_open_scoped "ModularCurve" in
-
-theorem ModularCurve.arithFrobC_smul_arithFrobC_smul_of_mem_ssPlaces_of_not_dvd
-    (q N : ℕ) [NeZero N] (hqN : ¬ q ∣ N) (K : Type) [Field K] [DecidableEq K] [Fact q.Prime]
-    [CharP K q] [IsAlgClosed K] :
-    ∀ w ∈ ModularCurve.ssPlaces q N K,
-      ModularCurve.arithFrobC q K N • (ModularCurve.arithFrobC q K N • w) = w :=
-  _root_.P2MW.S_ModularCurve_arithFrobC_smul_arithFrobC_smul_of_mem_ssPlaces_of_not_dvd.solution q N hqN K
-

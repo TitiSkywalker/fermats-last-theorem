@@ -35,14 +35,6 @@ theorem isClopen_le {γ : WithZero (Multiplicative ℤ)} (hγ : γ ≠ 0) :
     intro h0; rw [h0, Valuation.map_zero] at hy; exact hγ hy.symm
   exact Valued.isClopen_closedBall _ ((Valuation.ne_zero_iff _).mpr hy0)
 
-theorem isClopen_lt (γ : WithZero (Multiplicative ℤ)) :
-    IsClopen {x : 𝕂 | Valued.v x < γ} := by
-  obtain ⟨y, hy⟩ := surjV v γ
-  have h : {x : 𝕂 | Valued.v x < γ} = {x : 𝕂 | Valued.v.restrict x < Valued.v.restrict y} := by
-    ext x; simp [Valuation.restrict_lt_iff, hy]
-  rw [h]
-  exact Valued.isClopen_ball _ _
-
 theorem isClopen_eq {γ : WithZero (Multiplicative ℤ)} (hγ : γ ≠ 0) :
     IsClopen {x : 𝕂 | Valued.v x = γ} := by
   obtain ⟨y, hy⟩ := surjV v γ

@@ -86,16 +86,6 @@ theorem Manifold.analyticAt_extChartAt_of_forall_differentiableAt
   obtain ⟨S, hS, hmem, hdiff⟩ := Manifold.exists_isOpen_differentiableOn_extChartAt_symm_of_forall_differentiableAt hO G hG v hv
   exact hdiff.analyticAt (hS.mem_nhds hmem)
 
-theorem eventually_analyticAt_extChartAt_symm_of_forall_differentiableAt
-    {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℂ, ℂ) ω M]
-    (G : M → ℂ) (O : Set M) (hO : IsOpen O)
-    (hG : ∀ v ∈ O, DifferentiableAt ℂ (fun z : ℂ => G ((extChartAt 𝓘(ℂ, ℂ) v).symm z)) (extChartAt 𝓘(ℂ, ℂ) v v))
-    (v : M) (hv : v ∈ O) :
-    ∀ᶠ z in 𝓝 (extChartAt 𝓘(ℂ, ℂ) v v), AnalyticAt ℂ (fun z : ℂ => G ((extChartAt 𝓘(ℂ, ℂ) v).symm z)) z := by
-  obtain ⟨S, hS, hmem, hdiff⟩ := Manifold.exists_isOpen_differentiableOn_extChartAt_symm_of_forall_differentiableAt hO G hG v hv
-  filter_upwards [hS.mem_nhds hmem] with z hz
-  exact hdiff.analyticAt (hS.mem_nhds hz)
-
 theorem analyticAt_extChartAt_symm_of_forall_differentiableAt
     {M : Type*} [TopologicalSpace M] [ChartedSpace ℂ M] [IsManifold 𝓘(ℂ, ℂ) ω M]
     (G : M → ℂ) (O : Set M) (hO : IsOpen O)

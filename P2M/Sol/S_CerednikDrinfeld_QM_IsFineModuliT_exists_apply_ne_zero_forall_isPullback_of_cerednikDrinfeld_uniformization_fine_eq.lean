@@ -307,10 +307,6 @@ abbrev Src : AlgFunctor 𝒪 := AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.cor
 
 variable {π Onr G}
 
-theorem src_map_mk {B : Type} [CommRing B] [Algebra 𝒪 B] {B' : Type} [CommRing B'] [Algebra 𝒪 B'] (φ : B →ₐ[𝒪] B')
-    (ψ : Onr →ₐ[𝒪] B) (P : DeligneDatum (K := K₀) π B) (g : G) :
-    (Src (K₀ := K₀) π Onr G).map φ ((ψ, P), g) = ((φ.comp ψ, P.map π φ), g) := rfl
-
 theorem core (T : AlgFunctor 𝒪)
     (Θ : ∀ (B : Type) [CommRing B] [Algebra 𝒪 B], IsNilpotent (algebraMap 𝒪 B π) → (Src (K₀ := K₀) π Onr G).obj B → T.obj B)
     (hnat : ∀ (B : Type) [CommRing B] [Algebra 𝒪 B] (B' : Type) [CommRing B'] [Algebra 𝒪 B'] (hB : IsNilpotent (algebraMap 𝒪 B π))

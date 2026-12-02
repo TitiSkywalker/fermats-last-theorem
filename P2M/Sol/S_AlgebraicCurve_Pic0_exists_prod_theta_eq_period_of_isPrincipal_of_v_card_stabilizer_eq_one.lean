@@ -339,14 +339,6 @@ end QuotFinite
 
 section Frac
 
-theorem prod_mk_eq_mk_prod {R : Type} [CommRing R] {S : Submonoid R} {ι : Type} (s : Finset ι)
-    (f : ι → R) (d : ι → ↥S) :
-    ∏ i ∈ s, Localization.mk (f i) (d i) = Localization.mk (∏ i ∈ s, f i) (∏ i ∈ s, d i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [Localization.mk_one]
-  | insert i s hi ih => rw [Finset.prod_insert hi, Finset.prod_insert hi, Finset.prod_insert hi, ih, Localization.mk_mul]
-
 end Frac
 
 section OrdAt
@@ -400,38 +392,9 @@ end Actions
 
 section Generic
 
-theorem map_prod_eq_algebraMap_inv_prod_mul {K L : Type} [Field K] [CommRing L] [Algebra K L] (φ : L ≃+* L)
-    {ι : Type} (s : Finset ι) (θ : ι → L) (k : ι → Kˣ)
-    (h : ∀ i ∈ s, φ (θ i) = algebraMap K L (((k i)⁻¹ : Kˣ) : K) * θ i) :
-    φ (∏ i ∈ s, θ i) = algebraMap K L (∏ i ∈ s, (k i : K))⁻¹ * ∏ i ∈ s, θ i := by
-  rw [map_prod, Finset.prod_congr rfl h, Finset.prod_mul_distrib, ← Finset.prod_inv_distrib, map_prod]
-  congr 1
-  exact Finset.prod_congr rfl (fun i _ => by rw [Units.val_inv_eq_inv_val])
-
-theorem eq_zero_of_mk_eq_zero {R : Type} [CommRing R] [IsDomain R] {a : R} {s : ↥(nonZeroDivisors R)}
-    (h : (Localization.mk a s : Localization (nonZeroDivisors R)) = 0) : a = 0 := by
-  rw [← Localization.mk_zero s, Localization.mk_eq_mk_iff, Localization.r_iff_exists] at h
-  obtain ⟨c, hc⟩ := h
-  simp only [mul_zero] at hc
-  exact (mul_eq_zero.mp hc).elim (fun h => absurd h (nonZeroDivisors.coe_ne_zero c)) (fun h =>
-    (mul_eq_zero.mp h).elim (fun h => absurd h (nonZeroDivisors.coe_ne_zero _)) id)
-
 end Generic
 
 section Generic2
-
-theorem prod_mk_div_prod_mk {R : Type} [CommRing R] [IsDomain R] {ι κ : Type} (s : Finset ι) (t : Finset κ)
-    (F Hh : ι → R) (F' Hh' : κ → R) (hH : ∀ i, Hh i ∈ nonZeroDivisors R) (hH' : ∀ j, Hh' j ∈ nonZeroDivisors R)
-    (hF' : ∀ j ∈ t, F' j ≠ 0) (hden : (∏ i ∈ s, Hh i) * ∏ j ∈ t, F' j ∈ nonZeroDivisors R) :
-    ((∏ i ∈ s, Localization.mk (F i) ⟨Hh i, hH i⟩) / (∏ j ∈ t, Localization.mk (F' j) ⟨Hh' j, hH' j⟩) : FractionRing R) =
-      Localization.mk ((∏ i ∈ s, F i) * ∏ j ∈ t, Hh' j) ⟨(∏ i ∈ s, Hh i) * ∏ j ∈ t, F' j, hden⟩ := by
-  rw [prod_mk_eq_mk_prod, prod_mk_eq_mk_prod]
-  have hY0 : (Localization.mk (∏ j ∈ t, F' j) (∏ j ∈ t, (⟨Hh' j, hH' j⟩ : ↥(nonZeroDivisors R))) : FractionRing R) ≠ 0 :=
-    fun h0 => (Finset.prod_ne_zero_iff.mpr hF') (eq_zero_of_mk_eq_zero h0)
-  rw [div_eq_iff hY0, Localization.mk_mul, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  refine ⟨1, ?_⟩
-  simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul, Submonoid.coe_finset_prod]
-  ring
 
 end Generic2
 
@@ -442,62 +405,6 @@ variable {K₀ : Type} [Field K₀] {C : Type} [Field C] [Algebra K₀ C] [Decid
   (ϖ : Omega.PseudoUniformizer K₀ C) (hex : Omega.IsExhausted ϖ)
   (H : Subgroup PGL(2, K₀)) (hdisc : Omega.IsDiscrete C H.subtype)
 
-include hex hdisc in
-
-theorem mk_mem_invariantFieldOf_of_prod_theta_eq [IsDomain ↥(Omega.holRing ϖ)]
-    {n m : ℕ} (a b z : Fin n → C) (a' b' z' : Fin m → C)
-    (ha : ∀ i, a i ∈ Omega.upperHalfPlane K₀ C) (hb : ∀ i, b i ∈ Omega.upperHalfPlane K₀ C)
-    (hz : ∀ i, z i ∈ Omega.upperHalfPlane K₀ C)
-    (ha' : ∀ j, a' j ∈ Omega.upperHalfPlane K₀ C) (hb' : ∀ j, b' j ∈ Omega.upperHalfPlane K₀ C)
-    (hz' : ∀ j, z' j ∈ Omega.upperHalfPlane K₀ C)
-    (hza : ∀ i (γ : ↥H), Omega.pmoebius K₀ (γ : PGL(2, K₀)) (a i) ≠ z i)
-    (hzb : ∀ i (γ : ↥H), Omega.pmoebius K₀ (γ : PGL(2, K₀)) (b i) ≠ z i)
-    (hza' : ∀ j (γ : ↥H), Omega.pmoebius K₀ (γ : PGL(2, K₀)) (a' j) ≠ z' j)
-    (hzb' : ∀ j (γ : ↥H), Omega.pmoebius K₀ (γ : PGL(2, K₀)) (b' j) ≠ z' j)
-    (hmult : ∀ β : ↥H,
-      ∏ i, Omega.theta H.subtype (a i) (b i) (z i) (Omega.pmoebius K₀ (β : PGL(2, K₀)) (z i)) =
-        ∏ j, Omega.theta H.subtype (a' j) (b' j) (z' j) (Omega.pmoebius K₀ (β : PGL(2, K₀)) (z' j)))
-    (F Hh : Fin n → ↥(Omega.holRing ϖ)) (F' Hh' : Fin m → ↥(Omega.holRing ϖ))
-    (hpair : ∀ i, Omega.IsThetaPair ϖ H.subtype (a i) (b i) (z i) (F i) (Hh i))
-    (hpair' : ∀ j, Omega.IsThetaPair ϖ H.subtype (a' j) (b' j) (z' j) (F' j) (Hh' j))
-    (hF0' : ∀ j, F' j ≠ 0)
-    (hden : (∏ i, Hh i) * ∏ j, F' j ∈ nonZeroDivisors ↥(Omega.holRing ϖ)) :
-    (Localization.mk ((∏ i, F i) * ∏ j, Hh' j) ⟨(∏ i, Hh i) * ∏ j, F' j, hden⟩ : Omega.merField ϖ) ∈
-      Mumford.invariantFieldOf C PGL(2, K₀) ↥(Omega.holRing ϖ) H := by
-  classical
-  letI iField : Field (Omega.merField ϖ) := inferInstance
-  letI iCR : CommRing (Omega.merField ϖ) := iField.toCommRing
-  letI iAlg : Algebra C (Omega.merField ϖ) := inferInstance
-
-  have haut := fun (x y w : C) (hx : x ∈ Omega.upperHalfPlane K₀ C) (hy : y ∈ Omega.upperHalfPlane K₀ C)
-      (hw : w ∈ Omega.upperHalfPlane K₀ C) (hxa : ∀ γ : ↥H, Omega.pmoebius K₀ (γ : PGL(2, K₀)) x ≠ w)
-      (hyb : ∀ γ : ↥H, Omega.pmoebius K₀ (γ : PGL(2, K₀)) y ≠ w) =>
-    CerednikDrinfeld.Omega.exists_monoidHom_fracAct_thetaMer_eq K₀ C ϖ hex H.subtype hdisc hx hy hw hxa hyb
-  choose c hc hcact using fun i => haut (a i) (b i) (z i) (ha i) (hb i) (hz i) (hza i) (hzb i)
-  choose c' hc' hcact' using fun j => haut (a' j) (b' j) (z' j) (ha' j) (hb' j) (hz' j) (hza' j) (hzb' j)
-  have hcc : ∀ β : ↥H, ∏ i, ((c i β : Cˣ) : C) = ∏ j, ((c' j β : Cˣ) : C) := fun β => by
-    simp only [hc, hc']
-    exact hmult β
-
-  have hθ : ∀ i, Omega.thetaMer ϖ H.subtype (a i) (b i) (z i) = Localization.mk (F i) ⟨Hh i, (hpair i).1⟩ :=
-    fun i => CerednikDrinfeld.Omega.thetaMer_eq_mk_of_isThetaPair ϖ H.subtype (a i) (b i) (z i) (F i) (Hh i) (hpair i)
-  have hθ' : ∀ j, Omega.thetaMer ϖ H.subtype (a' j) (b' j) (z' j) = Localization.mk (F' j) ⟨Hh' j, (hpair' j).1⟩ :=
-    fun j => CerednikDrinfeld.Omega.thetaMer_eq_mk_of_isThetaPair ϖ H.subtype (a' j) (b' j) (z' j) (F' j) (Hh' j) (hpair' j)
-  have hXY := prod_mk_div_prod_mk (R := ↥(Omega.holRing ϖ)) Finset.univ Finset.univ F Hh F' Hh'
-    (fun i => (hpair i).1) (fun j => (hpair' j).1) (fun j _ => hF0' j) hden
-  rw [← hXY, ← Finset.prod_congr rfl (fun i _ => hθ i), ← Finset.prod_congr rfl (fun j _ => hθ' j)]
-  let uP : PGL(2, K₀) → C := fun δ => if hδ : δ ∈ H then (∏ i, ((c i ⟨δ, hδ⟩ : Cˣ) : C))⁻¹ else 1
-  apply CerednikDrinfeld.Mumford.div_mem_invariantFieldOf_of_smul_eq_algebraMap_mul C PGL(2, K₀) ↥(Omega.holRing ϖ) H uP
-  · intro δ hδ
-    rw [Mumford.frac_smul_def]
-    simp only [uP, dif_pos hδ]
-    exact map_prod_eq_algebraMap_inv_prod_mul _ _ _ (fun i => c i ⟨δ, hδ⟩) (fun i _ => hcact i ⟨δ, hδ⟩)
-  · intro δ hδ
-    rw [Mumford.frac_smul_def]
-    simp only [uP, dif_pos hδ]
-    rw [hcc ⟨δ, hδ⟩]
-    exact map_prod_eq_algebraMap_inv_prod_mul _ _ _ (fun j => c' j ⟨δ, hδ⟩) (fun j _ => hcact' j ⟨δ, hδ⟩)
-
 end ThetaQuot
 
 section Transport
@@ -505,17 +412,6 @@ section Transport
 variable {K₀ : Type} [Field K₀] {C : Type} [Field C] [Algebra K₀ C] [DecidableEq C]
   {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued C Γ₀]
   (ϖ : Omega.PseudoUniformizer K₀ C) {G : Type} [Group G] (ρ : G →* PGL(2, K₀)) (Γ : Subgroup G)
-
-theorem mem_invariantFieldOf_of_mem_map [IsDomain ↥(Omega.holRing ϖ)] [IsDomain (Omega.HolRingOf ϖ ρ)]
-    (x : Omega.merField ϖ) (hx : x ∈ Mumford.invariantFieldOf C PGL(2, K₀) ↥(Omega.holRing ϖ) (Γ.map ρ)) :
-    (show FractionRing (Omega.HolRingOf ϖ ρ) from x) ∈ Mumford.invariantFieldOf C G (Omega.HolRingOf ϖ ρ) Γ := by
-  rw [Mumford.mem_invariantFieldOf_iff]
-  intro γ hγ
-  rw [Mumford.frac_smul_def, fracAct_holRingOf ϖ ρ]
-  have := (Mumford.mem_invariantFieldOf_iff C PGL(2, K₀) ↥(Omega.holRing ϖ) (Γ.map ρ) x).mp hx (ρ γ)
-    (Subgroup.mem_map_of_mem ρ hγ)
-  rw [Mumford.frac_smul_def] at this
-  exact this
 
 end Transport
 
@@ -663,25 +559,6 @@ theorem apply_smul_eq_mul_of_fracAct_eq [IsDomain ↥(Omega.holRing ϖ)] (u : �
     rw [Algebra.smul_def, Subring.coe_mul, Pi.mul_apply, Omega.algebraMap_holRing_apply]
   rw [h5, Units.val_inv_eq_inv_val] at h4
   rw [h4, ← mul_assoc, mul_inv_cancel₀ k.ne_zero, one_mul]
-
-include hex in
-
-theorem prod_multiplier_eq_one_of_isOfFinOrder [IsDomain ↥(Omega.holRing ϖ)] (H : Subgroup PGL(2, K₀))
-    (hdisc : Omega.IsDiscrete C H.subtype) {n : ℕ} (a b z : Fin n → C)
-    (ha : ∀ i, a i ∈ Omega.upperHalfPlane K₀ C) (hb : ∀ i, b i ∈ Omega.upperHalfPlane K₀ C)
-    (hz : ∀ i, z i ∈ Omega.upperHalfPlane K₀ C)
-    (hza : ∀ i (γ : ↥H), Omega.pmoebius K₀ (γ : PGL(2, K₀)) (a i) ≠ z i)
-    (hzb : ∀ i (γ : ↥H), Omega.pmoebius K₀ (γ : PGL(2, K₀)) (b i) ≠ z i)
-    (c : Fin n → (↥H →* Cˣ))
-    (hc : ∀ i (β : ↥H), ((c i β : Cˣ) : C) = Omega.theta H.subtype (a i) (b i) (z i) (Omega.pmoebius K₀ (H.subtype β) (z i)))
-    (γ : ↥H) (hγ : IsOfFinOrder γ) : (∏ i, c i) γ = 1 := by
-  rw [MonoidHom.finset_prod_apply]
-  refine Finset.prod_eq_one (fun i _ => Units.ext ?_)
-  rw [hc, Units.val_one]
-  exact CerednikDrinfeld.Omega.theta_apply_pmoebius_basePoint_eq_one_of_isOfFinOrder K₀ C ϖ hex H.subtype hdisc
-    (ha i) (hb i) (hz i) (hza i) (hzb i) γ hγ
-
-theorem ne_of_type (H : Subgroup PGL(2, K₀)) : True := trivial
 
 end AbelConverse
 

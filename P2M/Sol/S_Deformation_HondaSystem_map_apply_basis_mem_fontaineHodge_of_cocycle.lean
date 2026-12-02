@@ -34,95 +34,6 @@ p2m_open "Deformation.HondaSystem Deformation"
 
 open Function
 
-theorem exists_unique_factor {M D A : Type*} [AddCommGroup M] [AddCommGroup D] [AddCommGroup A]
-    (π : M →+ D) (hπ : Surjective π) (η : M →+ A) (hη : ∀ x, π x = 0 → η x = 0) :
-    ∃! ηbar : D →+ A, ηbar.comp π = η := by
-  classical
-  set s := surjInv hπ with hsdef
-  have hs : ∀ d, π (s d) = d := surjInv_eq hπ
-  have key : ∀ x y, π x = π y → η x = η y := fun x y h => by
-    have := hη (x - y) (by rw [map_sub, h, sub_self])
-    rwa [map_sub, sub_eq_zero] at this
-  refine ⟨{ toFun := fun d => η (s d), map_zero' := ?_, map_add' := ?_ }, ?_, ?_⟩
-  · exact (key _ 0 (by rw [hs, map_zero])).trans (map_zero η)
-  · intro d d'
-    rw [← map_add]
-    exact key _ _ (by rw [hs, map_add, hs, hs])
-  · ext x
-    exact key _ _ (hs (π x))
-  · intro η' h'
-    ext d
-    show η' d = η (s d)
-    rw [← h', AddMonoidHom.comp_apply, hs]
-
-theorem exists_factor {M D A : Type*} [AddCommGroup M] [AddCommGroup D] [AddCommGroup A]
-    (π : M →+ D) (hπ : Surjective π) (η : M →+ A) (hη : ∀ x, π x = 0 → η x = 0) :
-    ∃ ηbar : D →+ A, ∀ x, ηbar (π x) = η x := by
-  obtain ⟨ηbar, h, -⟩ := exists_unique_factor π hπ η hη
-  exact ⟨ηbar, fun x => DFunLike.congr_fun h x⟩
-
-theorem semiconj_of_factor {M D A : Type*} (π : M → D) (hπ : Surjective π) (ηbar : D → A)
-    (FM : M → M) (FD : D → D) (FA : A → A) (hπF : ∀ x, π (FM x) = FD (π x))
-    (h : ∀ x, ηbar (π (FM x)) = FA (ηbar (π x))) : ∀ z, ηbar (FD z) = FA (ηbar z) := by
-  intro z
-  obtain ⟨x, rfl⟩ := hπ z
-  rw [← hπF, h]
-
-theorem ker_le_of_pow_smul {𝓞 : Type u} [CommRing 𝓞] {M D A : Type*} [AddCommGroup M] [Module 𝓞 M]
-    [AddCommGroup D] [AddCommGroup A] (p : 𝓞) (v : ℕ) (π : M →+ D)
-    (hπker : ∀ x, π x = 0 ↔ ∃ y, x = p ^ v • y) (η : M →+ A) (hη : ∀ y : M, η (p ^ v • y) = 0) :
-    ∀ x, π x = 0 → η x = 0 := by
-  intro x hx
-  obtain ⟨y, rfl⟩ := (hπker x).1 hx
-  exact hη y
-
-theorem algHom_eq_of_eval_comp_eq (p : ℕ) [Fact p.Prime] {B C S M : Type*} [CommRing B]
-    [Bialgebra (ZMod p) B] [CommRing C] [Bialgebra (ZMod p) C] [CommRing S] [Algebra (ZMod p) S]
-    [AddCommGroup M]
-    (hinj : ∀ f g : B →ₐ[ZMod p] S,
-      Deformation.DieudonneModule.eval (ZMod p) p f = Deformation.DieudonneModule.eval (ZMod p) p g →
-        f = g)
-    (q : B →ₐc[ZMod p] C) (hq : Surjective q)
-    (π : M →+ Deformation.DieudonneModule (ZMod p) p B) (hπ : Surjective π)
-    (f f' : C →ₐ[ZMod p] S)
-    (h : (Deformation.DieudonneModule.eval (ZMod p) p (f.comp (q : B →ₐ[ZMod p] C))).comp π =
-      (Deformation.DieudonneModule.eval (ZMod p) p (f'.comp (q : B →ₐ[ZMod p] C))).comp π) :
-    f = f' := by
-  have h1 : Deformation.DieudonneModule.eval (ZMod p) p (f.comp (q : B →ₐ[ZMod p] C)) =
-      Deformation.DieudonneModule.eval (ZMod p) p (f'.comp (q : B →ₐ[ZMod p] C)) := by
-    refine AddMonoidHom.ext fun z => ?_
-    obtain ⟨x, rfl⟩ := hπ z
-    exact DFunLike.congr_fun h x
-  have h2 := hinj _ _ h1
-  refine AlgHom.ext fun c => ?_
-  obtain ⟨b, rfl⟩ := hq c
-  exact DFunLike.congr_fun h2 b
-
-theorem eval_comp_level_succ (p : ℕ) [Fact p.Prime] {S M : Type*} [CommRing S] [Algebra (ZMod p) S]
-    [AddCommGroup M]
-    (G Gc : ℕ → Type v) [∀ v, CommRing (G v)] [∀ v, Bialgebra (ZMod p) (G v)]
-    [∀ v, CommRing (Gc v)] [∀ v, Bialgebra (ZMod p) (Gc v)]
-    (s : ∀ v, G (v + 1) →ₐc[ZMod p] G v) (sc : ∀ v, Gc (v + 1) →ₐc[ZMod p] Gc v)
-    (qc : ∀ v, G v →ₐc[ZMod p] Gc v)
-    (hqcs : ∀ v, (qc v).comp (s v) = (sc v).comp (qc (v + 1)))
-    (π : ∀ v, M →+ Deformation.DieudonneModule (ZMod p) p (G v))
-    (hπs : ∀ v x, Deformation.DieudonneModule.map (ZMod p) p (s v) (π (v + 1) x) = π v x)
-    (v : ℕ) (f : Gc v →ₐ[ZMod p] S) :
-    (Deformation.DieudonneModule.eval (ZMod p) p (f.comp (qc v : G v →ₐ[ZMod p] Gc v))).comp (π v) =
-      (Deformation.DieudonneModule.eval (ZMod p) p
-        ((f.comp (sc v : Gc (v + 1) →ₐ[ZMod p] Gc v)).comp
-          (qc (v + 1) : G (v + 1) →ₐ[ZMod p] Gc (v + 1)))).comp (π (v + 1)) := by
-  refine AddMonoidHom.ext fun x => ?_
-  rw [AddMonoidHom.comp_apply, AddMonoidHom.comp_apply, ← hπs v x,
-    ← Deformation.DieudonneModule.eval_comp_bialgHom]
-
-  have key : f.comp ((qc v : G v →ₐ[ZMod p] Gc v).comp (s v : G (v + 1) →ₐ[ZMod p] G v)) =
-      f.comp ((sc v : Gc (v + 1) →ₐ[ZMod p] Gc v).comp (qc (v + 1) : G (v + 1) →ₐ[ZMod p] Gc (v + 1))) := by
-    have := congrArg (fun φ : G (v + 1) →ₐc[ZMod p] Gc v => f.comp (φ : G (v + 1) →ₐ[ZMod p] Gc v))
-      (hqcs v)
-    simpa [AlgHom.comp_assoc] using this
-  rw [AlgHom.comp_assoc, key, ← AlgHom.comp_assoc]
-
 theorem map_mem_radical_span_natCast {B C : Type*} [CommRing B] [CommRing C] {Φ : Type*} [FunLike Φ B C]
     [RingHomClass Φ B C] (φ : Φ) (p : ℕ) :
     ∀ t ∈ Ideal.span {(p : B)}, φ t ∈ (Ideal.span {(p : C)}).radical := by
@@ -162,66 +73,7 @@ variable (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S] [Algebra (ZMod p) S]
 variable (Gc : ℕ → Type v) [∀ v, CommRing (Gc v)] [∀ v, Bialgebra (ZMod p) (Gc v)]
 variable (sc : ∀ v, Gc (v + 1) →ₐc[ZMod p] Gc v)
 
-def liftTo {v : ℕ} (f : Gc v →ₐ[ZMod p] S) : ∀ w : ℕ, v ≤ w → (Gc w →ₐ[ZMod p] S)
-  | 0, h => (Nat.le_zero.mp h) ▸ f
-  | w + 1, h =>
-    if hv : v = w + 1 then hv ▸ f
-    else (liftTo f w (by omega)).comp (sc w : Gc (w + 1) →ₐ[ZMod p] Gc w)
-
 variable {p Gc sc}
-
-theorem liftTo_self {v : ℕ} (f : Gc v →ₐ[ZMod p] S) (h : v ≤ v) : liftTo p Gc sc f v h = f := by
-  cases v with
-  | zero => rfl
-  | succ w =>
-    show (if hv : w + 1 = w + 1 then _ else _) = f
-    rw [dif_pos rfl]
-
-theorem liftTo_succ {v w : ℕ} (f : Gc v →ₐ[ZMod p] S) (h : v ≤ w) (h' : v ≤ w + 1) :
-    liftTo p Gc sc f (w + 1) h' = (liftTo p Gc sc f w h).comp (sc w : Gc (w + 1) →ₐ[ZMod p] Gc w) := by
-  show (if hv : v = w + 1 then _ else _) = _
-  rw [dif_neg (by omega)]
-
-theorem liftTo_apply_κ {d : ℕ} (κ : ∀ v, MvPowerSeries (Fin d) (ZMod p) →ₐ[ZMod p] Gc v)
-    (hscκ : ∀ v, (sc v : Gc (v + 1) →ₐ[ZMod p] Gc v).comp (κ (v + 1)) = κ v)
-    {v : ℕ} (f : Gc v →ₐ[ZMod p] S) :
-    ∀ (w : ℕ) (h : v ≤ w) (F : MvPowerSeries (Fin d) (ZMod p)), liftTo p Gc sc f w h (κ w F) = f (κ v F) := by
-  intro w
-  induction w with
-  | zero =>
-    intro h F
-    obtain rfl := Nat.le_zero.mp h
-    rw [liftTo_self]
-  | succ w ih =>
-    intro h F
-    by_cases hv : v = w + 1
-    · subst hv; rw [liftTo_self]
-    · rw [liftTo_succ f (by omega) h]
-      change liftTo p Gc sc f w _ (((sc w : Gc (w + 1) →ₐ[ZMod p] Gc w).comp (κ (w + 1))) F) = _
-      rw [hscκ, ih]
-
-theorem eval_comp_liftTo {M : Type*} [AddCommGroup M]
-    (G : ℕ → Type v) [∀ v, CommRing (G v)] [∀ v, Bialgebra (ZMod p) (G v)]
-    (s : ∀ v, G (v + 1) →ₐc[ZMod p] G v) (qc : ∀ v, G v →ₐc[ZMod p] Gc v)
-    (hqcs : ∀ v, (qc v).comp (s v) = (sc v).comp (qc (v + 1)))
-    (π : ∀ v, M →+ Deformation.DieudonneModule (ZMod p) p (G v))
-    (hπs : ∀ v x, Deformation.DieudonneModule.map (ZMod p) p (s v) (π (v + 1) x) = π v x)
-    {v : ℕ} (f : Gc v →ₐ[ZMod p] S) :
-    ∀ (w : ℕ) (h : v ≤ w),
-      (Deformation.DieudonneModule.eval (ZMod p) p
-          ((liftTo p Gc sc f w h).comp (qc w : G w →ₐ[ZMod p] Gc w))).comp (π w) =
-        (Deformation.DieudonneModule.eval (ZMod p) p (f.comp (qc v : G v →ₐ[ZMod p] Gc v))).comp (π v) := by
-  intro w
-  induction w with
-  | zero =>
-    intro h
-    obtain rfl := Nat.le_zero.mp h
-    rw [liftTo_self]
-  | succ w ih =>
-    intro h
-    by_cases hv : v = w + 1
-    · subst hv; rw [liftTo_self]
-    · rw [liftTo_succ f (by omega) h, ← eval_comp_level_succ p G Gc s sc qc hqcs π hπs, ih]
 
 end LiftTo
 
@@ -305,30 +157,6 @@ end AdicEvalNil
 section AdicEvalMisc
 
 variable {R : Type*} [CommRing R] {S : Type*} [CommRing S] [Algebra R S]
-
-theorem isAdicComplete_span_singleton_of_eq_zero {a : S} (ha : a = 0) :
-    IsAdicComplete (Ideal.span {a}) S := by
-  have h : Ideal.span ({a} : Set S) = ⊥ := Ideal.span_singleton_eq_bot.2 ha
-  rw [h]
-  exact ⟨⟩
-
-theorem adicEval_map_algebraMap {k : Type*} [CommRing k] [Algebra R k] [Algebra k S]
-    [IsScalarTower R k S] {σ : Type*} [Finite σ] (J : Ideal S) [IsAdicComplete J S]
-    {x : σ → S} (hx : ∀ s, x s ∈ J.radical) (f : MvPowerSeries σ R) :
-    MvFormalGroup.adicEval J x (f.map (algebraMap R k)) = MvFormalGroup.adicEval J x f := by
-  letI : TopologicalSpace S := J.adicTopology
-  letI : WithIdeal S := ⟨J⟩
-  haveI : T2Space S :=
-    ((IsAdic.isAdicComplete_iff (show IsAdic J from rfl)).mp ‹IsAdicComplete J S›).2
-  have h1 := hasSum_adicEval (R := k) J hx (f.map (algebraMap R k))
-  have h2 := hasSum_adicEval (R := R) J hx f
-  have heq : (fun e : σ →₀ ℕ => algebraMap k S (coeff e (f.map (algebraMap R k))) *
-      e.prod fun s n => x s ^ n) =
-      fun e : σ →₀ ℕ => algebraMap R S (coeff e f) * e.prod fun s n => x s ^ n := by
-    funext e
-    rw [MvPowerSeries.coeff_map, ← IsScalarTower.algebraMap_apply]
-  rw [heq] at h1
-  exact h1.unique h2
 
 end AdicEvalMisc
 
@@ -428,19 +256,6 @@ theorem eq_lift_comp_includeLeft_includeRight (h : A ⊗[R] B →ₐ[R] C) :
       Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-theorem eq_and_eq_of_lift_eq_lift {f f' : A →ₐ[R] C} {e e' : B →ₐ[R] C}
-    (h : Algebra.TensorProduct.lift f e (fun _ _ => Commute.all _ _) =
-      Algebra.TensorProduct.lift f' e' (fun _ _ => Commute.all _ _)) : f = f' ∧ e = e' := by
-  constructor
-  · refine AlgHom.ext fun a => ?_
-    have := DFunLike.congr_fun h (a ⊗ₜ[R] (1 : B))
-    rwa [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lift_tmul, map_one, map_one, mul_one,
-      mul_one] at this
-  · refine AlgHom.ext fun b => ?_
-    have := DFunLike.congr_fun h ((1 : A) ⊗ₜ[R] b)
-    rwa [Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lift_tmul, map_one, map_one, one_mul,
-      one_mul] at this
-
 theorem lift_map_apply (f : A' →ₐ[R] C) (e : B' →ₐ[R] C) (φ : A →ₐ[R] A') (ψ : B →ₐ[R] B') (t : A ⊗[R] B) :
     Algebra.TensorProduct.lift f e (fun _ _ => Commute.all _ _) (Algebra.TensorProduct.map φ ψ t) =
       Algebra.TensorProduct.lift (f.comp φ) (e.comp ψ) (fun _ _ => Commute.all _ _) t := by
@@ -535,36 +350,6 @@ theorem exists_covector_lift (p : ℕ) [Fact p.Prime] {g : Type u} [CommRing g] 
     congr 2
     exact Fin.ext (by simp only; omega)
   · exact hc_ge _ (by omega)
-
-theorem fst_sub_add_wSeries_mem_pSub (p : ℕ) [Fact p.Prime] {𝓞 : Type u} [CommRing 𝓞]
-    {M : Type*} [AddCommGroup M] [Module 𝓞 M] (H : HondaSystem (p : 𝓞) M)
-    {g : Type*} [CommRing g] [Algebra 𝓞 g] {S : Type*} [CommRing S] [Algebra (ZMod p) S]
-    (red : g →+* S) (hred : RingHom.ker red ≤ Ideal.span {(p : g)})
-    {z : (H.L →ₗ[𝓞] Localization.Away (p : g)) × (M →+ UnipotentWittCovector p S)}
-    (hz : z ∈ HondaSystem.fontaineFunctor p H (ZMod p) red) (l : H.L)
-    {B : Type*} [CommRing B] (f : B →+* S) {n : ℕ} (u : TruncatedWittVector p n B)
-    {B' : Type*} [CommRing B'] (f' : B' →+* S) {n' : ℕ} (u' : TruncatedWittVector p n' B')
-    (hu : z.2 l = UnipotentWittCovector.of p S n (TruncWitt.map f u) +
-      UnipotentWittCovector.of p S n' (TruncWitt.map f' u'))
-    (c : ℕ → g) (hc_lt : ∀ (k : ℕ) (hk : k < n), red (c k) = f (u.coeff ⟨n - 1 - k, by omega⟩))
-    (hc_ge : ∀ k, n ≤ k → red (c k) = 0)
-    (c' : ℕ → g) (hc'_lt : ∀ (k : ℕ) (hk : k < n'), red (c' k) = f' (u'.coeff ⟨n' - 1 - k, by omega⟩))
-    (hc'_ge : ∀ k, n' ≤ k → red (c' k) = 0)
-    {N : ℕ} (htail : ∀ m, N ≤ m → PLoc.wSeries p c - PLoc.wPartialSum p c m ∈ PLoc.pSub p g)
-    {N' : ℕ} (htail' : ∀ m, N' ≤ m → PLoc.wSeries p c' - PLoc.wPartialSum p c' m ∈ PLoc.pSub p g) :
-    z.1 l - (PLoc.wSeries p c + PLoc.wSeries p c') ∈ PLoc.pSub p g := by
-  obtain ⟨Z, hZ1, hZ2⟩ := exists_covector_lift p red f u c hc_lt hc_ge N
-  obtain ⟨Z', hZ'1, hZ'2⟩ := exists_covector_lift p red f' u' c' hc'_lt hc'_ge N'
-  have hZred : UnipotentWittCovector.map p red (Z + Z') = z.2 l := by rw [map_add, hZ1, hZ'1, hu]
-  have h1 := HondaSystem.fst_sub_wUp_mem_pSub hred hz l hZred
-  have h3 := htail (n + N) (Nat.le_add_left N n)
-  have h3' := htail' (n' + N') (Nat.le_add_left N' n')
-  have : z.1 l - (PLoc.wSeries p c + PLoc.wSeries p c') =
-      (z.1 l - UnipotentWittCovector.wUp p g (Z + Z')) - (PLoc.wSeries p c - PLoc.wPartialSum p c (n + N))
-        - (PLoc.wSeries p c' - PLoc.wPartialSum p c' (n' + N')) := by
-    rw [map_add, hZ2, hZ'2]; abel
-  rw [this]
-  exact sub_mem (sub_mem h1 h3) h3'
 
 end Deformation.HondaSystem.LVe
 

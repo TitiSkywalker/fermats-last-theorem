@@ -27,10 +27,6 @@ noncomputable def gal {A : Type} [CommRing A] [Algebra ℤ_[p] A]
 
 variable {p}
 
-theorem gal_apply {A : Type} [CommRing A] [Algebra ℤ_[p] A]
-    (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) (f : WithConv (A →ₐ[ℤ_[p]] PadicAlgCl p)) (a : A) :
-    gal p σ f a = σ (f a) := rfl
-
 theorem pt_ext {A : Type} [CommRing A] [Algebra ℤ_[p] A] (f g : WithConv (A →ₐ[ℤ_[p]] PadicAlgCl p))
     (hfg : ∀ a, f a = g a) : f = g := by
   rw [← WithConv.toConv_ofConv f, ← WithConv.toConv_ofConv g]

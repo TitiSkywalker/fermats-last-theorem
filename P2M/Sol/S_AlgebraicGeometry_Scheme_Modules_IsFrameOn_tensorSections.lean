@@ -61,14 +61,6 @@ lemma tsApp_smul {W : X.Opens} (g : Γ(X, W)) (z : (L.val ⊗ M.val).obj (op W))
     tsApp L M W (g • z) = g • tsApp L M W z := by
   exact ((tensorSectionsHom L M).app (op W)).hom.map_smul g z
 
-lemma tsApp_add {W : X.Opens} (z z' : (L.val ⊗ M.val).obj (op W)) :
-    tsApp L M W (z + z') = tsApp L M W z + tsApp L M W z' := by
-  exact ((tensorSectionsHom L M).app (op W)).hom.map_add z z'
-
-lemma map_tsApp {W W' : X.Opens} (i : W' ⟶ W) (z : (L.val ⊗ M.val).obj (op W)) :
-    (L ⊗ M).presheaf.map i.op (tsApp L M W z) = tsApp L M W' ((L.val ⊗ M.val).map i.op z) :=
-  (PresheafOfModules.naturality_apply (tensorSectionsHom L M) i.op z).symm
-
 lemma map_smul_tmul {W W' : X.Opens} (i : W' ⟶ W) (g : Γ(X, W)) (s : Γ(L, W)) (t : Γ(M, W)) :
     (L.val ⊗ M.val).map i.op (g • ((s : L.val.obj (op W)) ⊗ₜ[Γ(X, W)] (t : M.val.obj (op W)))) =
       X.presheaf.map i.op g • ((L.presheaf.map i.op s : L.val.obj (op W')) ⊗ₜ[Γ(X, W')]
@@ -161,10 +153,6 @@ def smulSectionHom : SheafOfModules.unit ((W : X.Opens) : Scheme.{u}).ringCatShe
        change _ = (N.presheaf.map _ ≫ N.presheaf.map _) τ
        rw [← N.presheaf.map_comp]
        rfl }⟩
-
-lemma smulSectionHom_app_apply (W' : (((W : X.Opens) : Scheme.{u}).Opens)ᵒᵖ) (a : Γ(W, W'.unop)) :
-    (smulSectionHom N W τ).val.app W' a =
-      secX W W'.unop a • N.presheaf.map (homOfLE (image_le W W'.unop)).op τ := rfl
 
 variable {N W τ}
 

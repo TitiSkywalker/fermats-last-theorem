@@ -42,12 +42,6 @@ theorem frob_comp_frob (R : Type) [CommRing R] (a b : ℕ) :
   show ((MvPowerSeries.X i : MvPowerSeries (Fin 2) R) ^ (p ^ b)) ^ (p ^ a) = _
   rw [← pow_mul, ← pow_add]
 
-theorem map_frob {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (j : ℕ) :
-    Series.map f (frobSeries (p := p) R j) = frobSeries (p := p) S j := by
-  funext i
-  show MvPowerSeries.map f ((MvPowerSeries.X i : MvPowerSeries (Fin 2) R) ^ (p ^ j)) = (MvPowerSeries.X i) ^ (p ^ j)
-  rw [map_pow, MvPowerSeries.map_X]
-
 theorem map_const {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (φ : Series R)
     (h : ∀ i, MvPowerSeries.constantCoeff (φ i) = 0) (i : Fin 2) :
     MvPowerSeries.constantCoeff (Series.map f φ i) = 0 := by

@@ -69,29 +69,3 @@ theorem solution
     _ ∣ Nat.card ↥(H ⊓ NumberField.PlaceDecomp.decomp E K (g • w)) := Subgroup.card_dvd_of_le (le_inf h1 h2)
 
 namespace NumberField p2m_export "NumberField" "place PlaceTransport.mem_smul_asIdeal_iff PlaceDecomp.decomp LevelArith.placesOverPrimes PlaceTransport.stabilizer_eq_decomp" namespace PlaceTransport p2m_export "NumberField.PlaceTransport" "mem_smul_asIdeal_iff stabilizer_eq_decomp" end NumberField.PlaceTransport
-p2m_open_scoped "NumberField NumberField.PlaceTransport" in
-
-theorem NumberField.PlaceTransport.smul_mem_placesOverPrimes
-    (E K : Type) [Field E] [Field K] [NumberField K] [Algebra E K] (S : Set Nat.Primes)
-    (σ : K ≃ₐ[E] K) {w : HeightOneSpectrum (𝓞 K)} (hw : w ∈ NumberField.LevelArith.placesOverPrimes K S) :
-    σ • w ∈ NumberField.LevelArith.placesOverPrimes K S := by
-  obtain ⟨q, hq, hqw⟩ := hw
-  refine ⟨q, hq, ?_⟩
-  rw [NumberField.PlaceTransport.mem_smul_asIdeal_iff]
-  have : σ⁻¹ • (((q : ℕ) : 𝓞 K)) = ((q : ℕ) : 𝓞 K) :=
-    map_natCast (MulSemiringAction.toRingHom (K ≃ₐ[E] K) (𝓞 K) σ⁻¹) q
-  rw [this]
-  exact hqw
-
-p2m_open_scoped "NumberField NumberField.PlaceTransport" in
-
-theorem NumberField.PlaceTransport.exists_mem_pow_dvd_natCard_inf_decomp_of_isPGroup_of_not_dvd_index
-    (p : ℕ) [Fact p.Prime] (E K : Type) [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K]
-    (H : Subgroup (K ≃ₐ[E] K)) (hH : IsPGroup p ↥H) (hidx : ¬ p ∣ H.index)
-    (T : Set (HeightOneSpectrum (𝓞 K))) (hT : ∀ (σ : K ≃ₐ[E] K) (w : HeightOneSpectrum (𝓞 K)), w ∈ T → σ • w ∈ T)
-    (k : ℕ) (hk : ∀ w ∈ T, p ^ k ∣ Nat.card ↥(NumberField.PlaceDecomp.decomp E K w)) (hne : T.Nonempty) :
-    ∃ w ∈ T, p ^ k ∣ Nat.card ↥(H ⊓ NumberField.PlaceDecomp.decomp E K w) := by
-  obtain ⟨w₀, hw₀⟩ := hne
-  obtain ⟨g, hg⟩ :=
-    solution p E K H hH hidx w₀ k (hk w₀ hw₀)
-  exact ⟨g • w₀, hT g w₀ hw₀, hg⟩

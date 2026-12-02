@@ -320,12 +320,6 @@ lemma hasSum_qCoeff {N : ℕ} {k : ℤ} (f : CuspForm (CongruenceSubgroup.Gamma0
     (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f) τ
   first | exact this | simpa only [smul_eq_mul] using this | simpa +zetaDelta only [smul_eq_mul] using this
 
-lemma qCoeff_zero {N : ℕ} {k : ℤ} (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
-    ModularFormClass.qCoeff f 0 = 0 := by
-  have h1 : (1 : ℝ) ∈ (CongruenceSubgroup.Gamma0 N : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
-    simp
-  exact CuspFormClass.qExpansion_coeff_zero f one_pos h1
-
 theorem eq_of_qCoeff_eq {N : ℕ} {k : ℤ} (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k)
     (h : ∀ n, ModularFormClass.qCoeff f n = ModularFormClass.qCoeff g n) : f = g := by
   refine DFunLike.ext _ _ fun τ => ?_
@@ -401,9 +395,6 @@ theorem heckeOperatorBar_eq_correspondence (hin : HeckeInputsAll N) :
   show (heckeOperatorAlong ℚ̄ N ℓ).toIntLinearMap = _
   rw [heckeOperatorAlong_eq (hα hin ℓ) (hβ hin ℓ) (hFI hin ℓ) (hfin hin ℓ) (hNF hin ℓ)]
   rfl
-
-theorem heckeDiffBar_eq_correspondence :
-    heckeDiffBar N = fun ℓ => Differential.correspondence (legβ N ℓ) (legα N ℓ) := rfl
 
 theorem heckeDiffBar_mem (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
     ∀ ω ∈ regularDifferentialsBar N, heckeDiffBar N ℓ ω ∈ regularDifferentialsBar N := by

@@ -155,13 +155,6 @@ theorem valuation_map_lt_one (σ : L ≃+* L) (hA : ∀ x, σ x ∈ A ↔ x ∈ 
     exact fun hu => hm ((MulEquiv.isUnit_map (baseRestrict A σ hA).toMulEquiv).mp hu)
   exact (A.valuation_lt_one_iff _).mp hm'
 
-theorem valuation_map_lt_one_iff (σ : L ≃+* L) (hA : ∀ x, σ x ∈ A ↔ x ∈ A) (c : L) :
-    A.valuation (σ c) < 1 ↔ A.valuation c < 1 := by
-  refine ⟨fun h => ?_, valuation_map_lt_one A σ hA⟩
-  have hA' : ∀ x, σ.symm x ∈ A ↔ x ∈ A := fun x => by rw [← hA (σ.symm x), RingEquiv.apply_symm_apply]
-  have := valuation_map_lt_one A σ.symm hA' h
-  rwa [RingEquiv.symm_apply_apply] at this
-
 theorem valuation_map_eq_of_eq (σ : L ≃+* L) (hA : ∀ x, σ x ∈ A ↔ x ∈ A) {x c : L}
     (h : A.valuation x = A.valuation c) : A.valuation (σ x) = A.valuation (σ c) := by
   obtain ⟨a, ha⟩ := (A.valuation_eq_iff x c).mp h
@@ -461,17 +454,6 @@ private theorem _root_.AlgebraicCurve.RegularProlongation.isResidueDisc_semiSymm
 
 p2m_export "AlgebraicCurve.RegularProlongation" "isResidueDisc_semiSymm"
 
-theorem inDiscFibre_semiSmul_iff (hA : ∀ x : L, SemilinearAut.baseAut g x ∈ A ↔ x ∈ A)
-    (hres : ∀ a : A, IsLocalRing.residue A ⟨SemilinearAut.baseAut g a, (hA a).mpr a.2⟩ = IsLocalRing.residue A a)
-    (Q : Place (ResidueField A) Fbar) (P : Place L F) :
-    R.InDiscFibre (R.semiResAut g hg hA hres • Q) (g • P) ↔ R.InDiscFibre Q P := by
-  constructor
-  · rintro ⟨D, z, h, hP⟩
-    refine ⟨_, _, R.isResidueDisc_semiSymm g hg hA hres h, ?_⟩
-    rw [SemilinearAut.mem_semiSmulDisc_iff, inv_inv]
-    exact hP
-  · exact R.inDiscFibre_semiSmul g hg hA hres
-
 end Semilinear
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_SemistableCovering_naturality_inertia_supersingular_of_discTransport_of_inTube_of_perm_drinfeld_of_eq_two_of_dvd.AlgebraicCurve.SemilinearAut"
 
@@ -632,144 +614,6 @@ theorem chartClauses_of_discFamily_semilinear
   · obtain ⟨Q, hQ, hPQ⟩ := (hdom P).mp hP
     rw [hpm P Q hQ hPQ, ofAlgAut_smul_place,
       hpm (g • P) (φ • Q) (fun h => hQ ((hN Q).mp h)) ((hD Q hQ P).mpr hPQ)]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem naturality_b_of_discFamily
-    {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {FSS : Type} [Field FSS] [Algebra (ResidueField A) FSS]
-    (R : RegularProlongation A (fieldBar q M') FSS) (O : ValuationSubring (fieldBar q M')) (hRb : R.integers = O)
-    (hfix : ∀ (ζ' : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' → O.comap (levelAutBar q M' ζ' γ).toAlgHom.toRingHom = O)
-    (xt : CuspidalType.ProjLine q → Place (ResidueField A) FSS)
-    (disc : Place (ResidueField A) FSS → Set (Place (AlgebraicClosure ℚ) (fieldBar q M')))
-    (hxt_stab : ∀ τ ∈ Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ},
-        ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-        (Q : Place (ResidueField A) FSS), R.resAut τ hτ • Q ∈ Set.range xt ↔ Q ∈ Set.range xt)
-    (hdisc_stab : ∀ τ ∈ Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ},
-        ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-        (Q : Place (ResidueField A) FSS), Q ∉ Set.range xt →
-          RegularProlongation.smulDisc τ (disc Q) = disc (R.resAut τ hτ • Q))
-    (C : ComponentChart A (fieldBar q M') FSS)
-    (hint : C.integers = R.integers)
-    (hres : ∀ (f : fieldBar q M') (hC : f ∈ C.integers) (hR : f ∈ R.integers), C.residue ⟨f, hC⟩ = R.residue ⟨f, hR⟩)
-    (hdom : ∀ P, P ∈ C.dom ↔ ∃ Q, Q ∉ Set.range xt ∧ P ∈ disc Q)
-    (hpm : ∀ P Q, Q ∉ Set.range xt → P ∈ disc Q → C.placeMap P = Q)
-    (ζ : Idx q) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
-    ∃ φ : FSS ≃ₐ[ResidueField A] FSS,
-      SemistableCovering.InducesOnChart C (SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ⁻¹)) φ.toRingEquiv ∧
-      ∀ P ∈ C.dom, C.placeMap (SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ⁻¹) • P) =
-        SemilinearAut.ofAlgAut φ • C.placeMap P := by
-  classical
-  set τ : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M') := levelAutBar q M' ζ γ⁻¹ with hτdef
-  have hγ' : γ⁻¹ ∈ Gamma0 M' := Subgroup.inv_mem _ hγ
-  have hτmem : τ ∈ Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ} :=
-    Subgroup.subset_closure ⟨ζ, γ⁻¹, hγ', rfl⟩
-  have hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers := fun f => by
-    have e := SetLike.ext_iff.mp (hfix ζ γ⁻¹ hγ') f
-    rw [hRb]
-    exact e
-  have hst : ∀ f : fieldBar q M', f ∈ R.integers ↔ SemilinearAut.ofAlgAut τ • f ∈ R.integers := fun f => by
-    rw [SemilinearAut.ofAlgAut_smul]; exact (hτ f).symm
-
-  let N : Finset (Place (ResidueField A) FSS) := (Set.finite_range xt).toFinset
-  have hN_iff : ∀ Q, Q ∈ N ↔ Q ∈ Set.range xt := fun Q => Set.Finite.mem_toFinset _
-  have hdom' : ∀ P, P ∈ C.dom ↔ ∃ Q, Q ∉ N ∧ P ∈ disc Q := fun P => by
-    rw [hdom]; simp only [hN_iff]
-  have hpm' : ∀ P Q, Q ∉ N → P ∈ disc Q → C.placeMap P = Q := fun P Q hQ hP =>
-    hpm P Q (fun h => hQ ((hN_iff Q).mpr h)) hP
-  have hφ : ∀ (f : fieldBar q M') (hf : f ∈ R.integers),
-      R.residue ⟨SemilinearAut.ofAlgAut τ • f, (hst f).mp hf⟩ = R.resAut τ hτ (R.residue ⟨f, hf⟩) := fun f hf => by
-    rw [RegularProlongation.resAut_residue]
-    rfl
-  have hN : ∀ Q, R.resAut τ hτ • Q ∈ N ↔ Q ∈ N := fun Q => by
-    rw [hN_iff, hN_iff]; exact hxt_stab τ hτmem hτ Q
-  have hD : ∀ Q, Q ∉ N → ∀ P, SemilinearAut.ofAlgAut τ • P ∈ disc (R.resAut τ hτ • Q) ↔ P ∈ disc Q := by
-    intro Q hQ P
-    rw [ofAlgAut_smul_place, ← hdisc_stab τ hτmem hτ Q (fun h => hQ ((hN_iff Q).mpr h)),
-      RegularProlongation.smul_mem_smulDisc_iff]
-  obtain ⟨-, -, hind, hplace⟩ :=
-    chartClauses_of_discFamily_semilinear R N disc C hint hres hdom' hpm' (SemilinearAut.ofAlgAut τ) hst
-      (R.resAut τ hτ) hφ hN hD
-  exact ⟨R.resAut τ hτ, hind, hplace⟩
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 1600000 in
-
-theorem naturality_c_of_discFamily
-    {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {Fbar : Type} [Field Fbar] [Algebra (ResidueField A) Fbar]
-    (R : RegularProlongation A (fieldBar q M') Fbar) (N : Finset (Place (ResidueField A) Fbar))
-    (disc : Place (ResidueField A) Fbar → Set (Place (AlgebraicClosure ℚ) (fieldBar q M')))
-    (S : Subgroup ((fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')))
-    (hNstab : ∀ τ ∈ S, ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-      (Q : Place (ResidueField A) Fbar), R.resAut τ hτ • Q ∈ N ↔ Q ∈ N)
-    (hdiscstab : ∀ τ ∈ S, ∀ (hτ : ∀ f : (fieldBar q M'), τ f ∈ R.integers ↔ f ∈ R.integers)
-      (Q : Place (ResidueField A) Fbar), Q ∉ N → RegularProlongation.smulDisc τ (disc Q) = disc (R.resAut τ hτ • Q))
-    (C₀ : ComponentChart A (fieldBar q M') Fbar)
-    (hint : C₀.integers = R.integers)
-    (hres : ∀ (f : fieldBar q M') (hC : f ∈ C₀.integers) (hR : f ∈ R.integers), C₀.residue ⟨f, hC⟩ = R.residue ⟨f, hR⟩)
-    (hdom : ∀ P, P ∈ C₀.dom ↔ ∃ Q, Q ∉ N ∧ P ∈ disc Q)
-    (hpm : ∀ P Q, Q ∉ N → P ∈ disc Q → C₀.placeMap P = Q)
-    (σ : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')) (hσ : σ ∈ S)
-    (hσR : ∀ f : (fieldBar q M'), σ f ∈ R.integers ↔ f ∈ R.integers)
-    (τ : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')) (hτS : τ ∈ S)
-    (hind : SemistableCovering.InducesOnChart (C₀.comap σ) (SemilinearAut.ofAlgAut τ) (RingEquiv.refl _)) :
-    (∀ P, P ∈ (C₀.comap σ).dom ↔ SemilinearAut.ofAlgAut τ • P ∈ (C₀.comap σ).dom) ∧
-    (∀ P ∈ (C₀.comap σ).dom, (C₀.comap σ).placeMap (SemilinearAut.ofAlgAut τ • P) = (C₀.comap σ).placeMap P) := by
-  unfold SemistableCovering.InducesOnChart at hind
-  obtain ⟨hst, hresid⟩ := hind
-
-  set τ' : (fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M') := σ * τ * σ⁻¹ with hτ'def
-  have hτ'S : τ' ∈ S := Subgroup.mul_mem _ (Subgroup.mul_mem _ hσ hτS) (Subgroup.inv_mem _ hσ)
-  have hτ'app : ∀ f : fieldBar q M', τ' f = σ (τ (σ⁻¹ f)) := fun f => rfl
-  have hmemC : ∀ f : fieldBar q M', σ⁻¹ f ∈ (C₀.comap σ).integers ↔ f ∈ R.integers := fun f => by
-    rw [ComponentChart.mem_comap_integers, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply, hint]
-  have hτ'R : ∀ f : (fieldBar q M'), τ' f ∈ R.integers ↔ f ∈ R.integers := fun f => by
-    have e := hst (σ⁻¹ f)
-    rw [SemilinearAut.ofAlgAut_smul, hmemC, ComponentChart.mem_comap_integers, hint] at e
-    rw [hτ'app]
-    exact e.symm
-  have hres' : ∀ (f : fieldBar q M') (hf : f ∈ R.integers),
-      R.residue ⟨τ' f, (hτ'R f).mpr hf⟩ = R.residue ⟨f, hf⟩ := by
-    intro f hf
-    have hf₀ : σ⁻¹ f ∈ (C₀.comap σ).integers := (hmemC f).mpr hf
-    have e := hresid (σ⁻¹ f) hf₀
-    rw [RingEquiv.refl_apply, ComponentChart.comap_residue_apply, ComponentChart.comap_residue_apply] at e
-
-    have h1 : σ (σ⁻¹ f) = f := by rw [← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
-    have hR1 : σ (SemilinearAut.ofAlgAut τ • σ⁻¹ f) ∈ R.integers := by
-      rw [SemilinearAut.ofAlgAut_smul, ← hτ'app]; exact (hτ'R f).mpr hf
-    have hR2 : σ (σ⁻¹ f) ∈ R.integers := by rw [h1]; exact hf
-    rw [hres _ _ hR1, hres _ _ hR2] at e
-    have e1 : R.residue ⟨τ' f, (hτ'R f).mpr hf⟩ = R.residue ⟨σ (SemilinearAut.ofAlgAut τ • σ⁻¹ f), hR1⟩ := by
-      congr 1
-    have e2 : R.residue ⟨f, hf⟩ = R.residue ⟨σ (σ⁻¹ f), hR2⟩ := by
-      congr 1; exact Subtype.ext h1.symm
-    exact e1.trans (e.trans e2.symm)
-  have hres1 : R.resAut τ' hτ'R = 1 := by
-    ext x
-    obtain ⟨f, rfl⟩ := R.residue_surjective x
-    rw [RegularProlongation.resAut_residue, AlgEquiv.one_apply]
-    exact hres' f f.2
-
-  have hst₀ : ∀ f : fieldBar q M', f ∈ R.integers ↔ SemilinearAut.ofAlgAut τ' • f ∈ R.integers := fun f => by
-    rw [SemilinearAut.ofAlgAut_smul]; exact (hτ'R f).symm
-  have hφ : ∀ (f : fieldBar q M') (hf : f ∈ R.integers),
-      R.residue ⟨SemilinearAut.ofAlgAut τ' • f, (hst₀ f).mp hf⟩ = R.resAut τ' hτ'R (R.residue ⟨f, hf⟩) := fun f hf => by
-    rw [RegularProlongation.resAut_residue]; rfl
-  have hD : ∀ Q, Q ∉ N → ∀ P, SemilinearAut.ofAlgAut τ' • P ∈ disc (R.resAut τ' hτ'R • Q) ↔ P ∈ disc Q := by
-    intro Q hQ P
-    rw [ofAlgAut_smul_place, ← hdiscstab τ' hτ'S hτ'R Q hQ, RegularProlongation.smul_mem_smulDisc_iff]
-  obtain ⟨-, hdom₀, -, hplace₀⟩ :=
-    chartClauses_of_discFamily_semilinear R N disc C₀ hint hres hdom hpm (SemilinearAut.ofAlgAut τ') hst₀
-      (R.resAut τ' hτ'R) hφ (hNstab τ' hτ'S hτ'R) hD
-  have hcomm : ∀ P : Place (AlgebraicClosure ℚ) (fieldBar q M'), σ • (τ • P) = τ' • (σ • P) := fun P => by
-    rw [hτ'def, mul_smul, mul_smul, inv_smul_smul]
-  refine ⟨fun P => ?_, fun P hP => ?_⟩
-  · rw [ComponentChart.mem_comap_dom, ComponentChart.mem_comap_dom, ofAlgAut_smul_place, hcomm, ← ofAlgAut_smul_place]
-    exact hdom₀ (σ • P)
-  · rw [ComponentChart.comap_placeMap, ComponentChart.comap_placeMap, ofAlgAut_smul_place, hcomm, ← ofAlgAut_smul_place,
-      hplace₀ (σ • P) hP, ofAlgAut_smul_place, hres1, one_smul]
 
 end ModularCurve.FullLevel.W1c.Pen
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_SemistableCovering_naturality_inertia_supersingular_of_discTransport_of_inTube_of_perm_drinfeld_of_eq_two_of_dvd.AlgebraicCurve.SemilinearAut P2MW.S_ModularCurve_FullLevel_SemistableCovering_naturality_inertia_supersingular_of_discTransport_of_inTube_of_perm_drinfeld_of_eq_two_of_dvd.AlgebraicCurve.RegularProlongation P2MW.S_ModularCurve_FullLevel_SemistableCovering_naturality_inertia_supersingular_of_discTransport_of_inTube_of_perm_drinfeld_of_eq_two_of_dvd.AlgebraicCurve"

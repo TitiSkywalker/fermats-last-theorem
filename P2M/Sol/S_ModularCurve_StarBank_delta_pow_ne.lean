@@ -112,11 +112,6 @@ theorem map_intCast_pow_char_pow_eq_qExpand (K : Type*) [CommRing K] (ℓ : ℕ)
       _ = qExpand K (ℓ ^ (c + 1)) (s.map (Int.castRingHom K)) := by
           rw [ih, qExpand_qExpand, qExpand_congr (pow_succ' ℓ c).symm]
 
-theorem etaC_pow_char (K : Type*) [CommRing K] (ℓ : ℕ) [Fact ℓ.Prime] [CharP K ℓ] :
-    𝓔[K] ^ ℓ = qExpand K ℓ 𝓔[K] := by
-  rw [← ofPowerSeries_map]
-  exact map_intCast_pow_char_eq_qExpand ℓ _
-
 theorem etaC_pow_char_pow (K : Type*) [CommRing K] (ℓ : ℕ) [Fact ℓ.Prime] [CharP K ℓ] (c : ℕ) :
     𝓔[K] ^ (ℓ ^ c) = qExpand K (ℓ ^ c) 𝓔[K] := by
   rw [← ofPowerSeries_map]

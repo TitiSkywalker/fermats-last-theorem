@@ -53,14 +53,6 @@ theorem ringHom_ext_zp {P : Type*} [Semiring P] (f g : ℤp →+* P) : f = g := 
   haveI : IsLocalization.AtPrime ℤp (Ideal.span {(p : ℤ)}) := GaloisRep.isLocalization_ratLocalizedAt Fact.out
   exact IsLocalization.ringHom_ext (Ideal.span {(p : ℤ)}).primeCompl (RingHom.ext_int _ _)
 
-def algHomOfRingHom {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤp A] [Algebra ℤp B] (f : A →+* B) :
-    A →ₐ[ℤp] B :=
-  { f with
-    commutes' := fun c => RingHom.congr_fun (ringHom_ext_zp (p := p) (f.comp (algebraMap ℤp A)) (algebraMap ℤp B)) c }
-
-theorem algHomOfRingHom_apply {A B : Type*} [CommRing A] [CommRing B] [Algebra ℤp A] [Algebra ℤp B]
-    (f : A →+* B) (a : A) : algHomOfRingHom (p := p) f a = f a := rfl
-
 def tensorAddHom {A M L : Type*} [CommRing A] [Algebra ℤp A] [CommRing M] [Algebra ℤp M] [CommRing L]
     (F : A →+* L) (G : M →+* L) : A ⊗[ℤp] M →+ L :=
   TensorProduct.liftAddHom
@@ -195,32 +187,6 @@ theorem map_ker_mul_map_ker_le
   rw [← Ideal.sInf_minimalPrimes, hmin, sInf_pair]
   exact Ideal.mul_le_inf
 
-theorem case_zero
-    (ι : ↥(chartAlgFin N p) →ₐ[ℤp] ↥(chartAlgFin (N * p) p))
-    (w : ↥(chartAlgFin (N * p) p) ≃ₐ[ℤp] ↥(chartAlgFin (N * p) p))
-    {L : Type*} [CommRing L] (θ₀ : ↥(chartAlgFin (N * p) p) →+* L)
-    (hfrob : ∀ b : ↥(chartAlgFin N p), θ₀ (w (ι b)) = θ₀ (ι b) ^ p)
-    (σ : Fin 2 → (κ ⊗[ℤp] ↥(chartAlgFin (N * p) p) →ₐ[κ] κ ⊗[ℤp] ↥(chartAlgFin N p)))
-    (h0 : ∀ z, σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) ι z) = z)
-    (h1 : ∀ z, σ 1 z = σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) w.toAlgHom z))
-    (hI0 : Ideal.map (Algebra.TensorProduct.includeRight : ↥(chartAlgFin (N * p) p) →ₐ[ℤp] κ ⊗[ℤp] ↥(chartAlgFin (N * p) p))
-        (RingHom.ker θ₀) ≤ RingHom.ker (σ 0).toRingHom)
-    (b : ↥(chartAlgFin N p)) :
-    σ 1 ((1 : κ) ⊗ₜ[ℤp] ι b) = ((1 : κ) ⊗ₜ[ℤp] b) ^ p := by
-  have hu : (1 : κ) ⊗ₜ[ℤp] (w (ι b) - (ι b) ^ p) ∈ RingHom.ker (σ 0).toRingHom :=
-    hI0 (Ideal.mem_map_of_mem _ (by rw [RingHom.mem_ker, map_sub, map_pow, hfrob b, sub_self]))
-  have hu' : σ 0 ((1 : κ) ⊗ₜ[ℤp] w (ι b)) = σ 0 ((1 : κ) ⊗ₜ[ℤp] ((ι b) ^ p)) := by
-    rw [← sub_eq_zero, ← map_sub, ← TensorProduct.tmul_sub]
-    exact hu
-  calc σ 1 ((1 : κ) ⊗ₜ[ℤp] ι b)
-      = σ 0 ((1 : κ) ⊗ₜ[ℤp] w (ι b)) := by
-        rw [h1, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, AlgEquiv.toAlgHom_apply]
-    _ = σ 0 ((1 : κ) ⊗ₜ[ℤp] ((ι b) ^ p)) := hu'
-    _ = σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) ι (((1 : κ) ⊗ₜ[ℤp] b) ^ p)) := by
-        rw [map_pow (Algebra.TensorProduct.map (AlgHom.id κ κ) ι), Algebra.TensorProduct.map_tmul, AlgHom.id_apply,
-          Algebra.TensorProduct.tmul_pow, one_pow]
-    _ = ((1 : κ) ⊗ₜ[ℤp] b) ^ p := h0 _
-
 theorem one_tmul_j_eq_pow_of_case_one
     (ι : ↥(chartAlgFin N p) →ₐ[ℤp] ↥(chartAlgFin (N * p) p)) (hιj : ι (jChartFin N p) = jChartFin (N * p) p)
     (w : ↥(chartAlgFin (N * p) p) ≃ₐ[ℤp] ↥(chartAlgFin (N * p) p))
@@ -271,28 +237,6 @@ theorem case_one_false
   · exact coeffMap_jqModC (Int.castRingHom K)
   · show jq = _
     rw [coeffMap_jqModC, jqModC_rat]
-
-theorem main (hpN : ¬ p ∣ N)
-    (ι : ↥(chartAlgFin N p) →ₐ[ℤp] ↥(chartAlgFin (N * p) p))
-    (hι : ∀ b, (((ι b : ↥(chartAlgFin (N * p) p)) : ↥(modularFunctionFieldFull (N * p))) : LaurentSeries ℚ) =
-      ((b : ↥(modularFunctionFieldFull N)) : LaurentSeries ℚ))
-    (w : ↥(chartAlgFin (N * p) p) ≃ₐ[ℤp] ↥(chartAlgFin (N * p) p))
-    (hw : ∀ b, ((w b : ↥(chartAlgFin (N * p) p)) : ↥(modularFunctionFieldFull (N * p))) =
-      atkinLehnerInvolutionFull N p (b : ↥(modularFunctionFieldFull (N * p))))
-    (σ : Fin 2 → (κ ⊗[ℤp] ↥(chartAlgFin (N * p) p) →ₐ[κ] κ ⊗[ℤp] ↥(chartAlgFin N p)))
-    (h0 : ∀ z, σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) ι z) = z)
-    (h1 : ∀ z, σ 1 z = σ 0 (Algebra.TensorProduct.map (AlgHom.id κ κ) w.toAlgHom z))
-    (b : ↥(chartAlgFin N p)) :
-    σ 1 ((1 : κ) ⊗ₜ[ℤp] ι b) = ((1 : κ) ⊗ₜ[ℤp] b) ^ p := by
-  haveI : IsDomain (κ ⊗[ℤp] ↥(chartAlgFin N p)) := isDomain_tensor_chartAlgFin N κ hpN
-  haveI : CharP (AlgebraicClosure κ) p :=
-    charP_of_injective_algebraMap (algebraMap κ (AlgebraicClosure κ)).injective p
-  obtain ⟨θ, hθ1, hpin, -, hmin, hfrob, -⟩ :=
-    exists_ringHom_laurentSeries_pair_chartAlgFin_mul_frobenius_of_not_dvd N p hpN ι hι w hw (AlgebraicClosure κ)
-  haveI hP : (RingHom.ker (σ 0).toRingHom).IsPrime := RingHom.ker_isPrime _
-  rcases hP.mul_le.mp (map_ker_mul_map_ker_le N κ θ hmin (RingHom.ker (σ 0).toRingHom)) with hI0 | hI1
-  · exact case_zero N κ ι w (θ 0) hfrob σ h0 h1 hI0 b
-  · exact (case_one_false N κ ι hι w σ h0 (AlgebraicClosure κ) θ hθ1 hpin hfrob hI1).elim
 
 end Main
 

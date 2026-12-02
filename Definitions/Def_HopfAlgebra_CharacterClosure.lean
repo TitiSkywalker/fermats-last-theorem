@@ -182,11 +182,6 @@ theorem characterGenericFibre_mono {S T : Set (F ⊗[O] A →ₐ[F] L)} (h : S �
   intro w hw x hx
   exact hw x (vanishingIdealOfPoints_antitone h hx)
 
-theorem subset_characterGenericFibre (S : Set (F ⊗[O] A →ₐ[F] L)) :
-    {w | ∀ x ∈ vanishingIdealOfPoints S, CartierDual.dualBaseChangeLin O F A w x = 0}
-      ⊆ (characterGenericFibre O F A L S : Set (F ⊗[O] CartierDual O A)) :=
-  Algebra.subset_adjoin
-
 end Character
 
 section Closure
@@ -199,9 +194,6 @@ variable (L : Type*) [CommRing L] [Algebra F L]
 
 noncomputable abbrev characterClosure (S : Set (F ⊗[O] A →ₐ[F] L)) : Subalgebra O (CartierDual O A) :=
   flatClosure (characterGenericFibre O F A L S)
-
-theorem mem_characterClosure_iff (S : Set (F ⊗[O] A →ₐ[F] L)) (g : CartierDual O A) :
-    g ∈ characterClosure O F A L S ↔ (1 : F) ⊗ₜ[O] g ∈ characterGenericFibre O F A L S := Iff.rfl
 
 theorem characterClosure_mono {S T : Set (F ⊗[O] A →ₐ[F] L)} (h : S ⊆ T) :
     characterClosure O F A L S ≤ characterClosure O F A L T :=

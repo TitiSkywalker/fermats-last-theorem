@@ -231,13 +231,6 @@ theorem sigmaAdelicAct_mem_levelOne_iff (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)
   have := sigmaAdelicAct_mem_levelOne σ⁻¹ _ h'
   rwa [sigmaAdelicAct_apply_inv] at this
 
-theorem sigmaAdelicAct_mem_levelOne_inf_iff (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) (g : AdelicGL2 (𝓞 L) L) :
-    sigmaAdelicAct K L (Dg K L) σ g ∈ levelOne (𝓞 L) L N ⊓ finiteAdelicGL2Subgroup L ↔
-      g ∈ levelOne (𝓞 L) L (N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)) ⊓
-        finiteAdelicGL2Subgroup L := by
-  rw [Subgroup.mem_inf, Subgroup.mem_inf, sigmaAdelicAct_mem_levelOne_iff,
-    sigmaAdelicAct_mem_finiteAdelicGL2Subgroup_iff]
-
 theorem sigmaAdelicAct_weyl (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) :
     sigmaAdelicAct K L D σ (weyl (𝓞 L) L) = weyl (𝓞 L) L := by
   refine Units.ext (Matrix.ext fun i j => ?_)
@@ -434,11 +427,6 @@ theorem isHeckeCosetSystem_comp {U U' : Subgroup G} {g g' : G} {ι : Type*} {rep
     rw [← map_inv, ← map_mul] at hij'
     exact (hU _).1 hij'
 
-theorem heckeCosetSum_comp {L : Type} [Field L] [NumberField L] {n : ℕ}
-    (reps : Fin n → AdelicGL2 (𝓞 L) L) (θ : AdelicGL2 (𝓞 L) L → AdelicGL2 (𝓞 L) L)
-    (φ : AdelicGL2 (𝓞 L) L → ℂ) (g : AdelicGL2 (𝓞 L) L) :
-    SmoothCusp.heckeCosetSum L (θ ∘ reps) φ g = ∑ i, φ (g * θ (reps i)) := rfl
-
 end Coset
 
 section Algebraic
@@ -512,43 +500,6 @@ theorem heckeGen_inv_mul_sigmaAdelicAct_inv_heckeGen_mem (σ : L ≃ₐ[K] L) (w
     rw [NumberField.PlaceTransport.valued_transport, valued_uniformizerUnit]
   · exact mul_mem (inv_mem (heckeGenAt_mem_finiteAdelicGL2Subgroup w _))
       (heckeGenAt_mem_finiteAdelicGL2Subgroup w _)
-
-theorem isHeckeCosetEigenfunctionAt_twist (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) (w : HeightOneSpectrum (𝓞 L))
-    (u : AdelicGL2 (𝓞 L) L → ℂ) (c : ℂ)
-    (hu : SmoothCusp.IsHeckeCosetEigenfunctionAt L (levelOne (𝓞 L) L N ⊓ finiteAdelicGL2Subgroup L)
-      (heckeGen (𝓞 L) L (σ • w)) (σ • w) u c) :
-    SmoothCusp.IsHeckeCosetEigenfunctionAt L
-      (levelOne (𝓞 L) L (N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)) ⊓
-        finiteAdelicGL2Subgroup L)
-      (heckeGen (𝓞 L) L w) w (sigmaSectionActOn K L (Dg K L) σ u) c := by
-  classical
-  obtain ⟨reps, hsys, hsum⟩ := hu
-  set N' := N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L) with hN'
-
-  let e : Fin (Ideal.absNorm w.asIdeal + 1) ≃ Fin (Ideal.absNorm (σ • w).asIdeal + 1) :=
-    finCongr (by rw [absNorm_smul])
-
-  have hU : ∀ x, thetaInv (Dg K L) σ x ∈ levelOne (𝓞 L) L N' ⊓ finiteAdelicGL2Subgroup L ↔
-      x ∈ levelOne (𝓞 L) L N ⊓ finiteAdelicGL2Subgroup L := by
-    intro x
-    rw [thetaInv_apply, ← sigmaAdelicAct_mem_levelOne_inf_iff σ N, sigmaAdelicAct_inv_apply]
-  have hg : HeckePair.doubleCoset (levelOne (𝓞 L) L N' ⊓ finiteAdelicGL2Subgroup L)
-      (thetaInv (Dg K L) σ (heckeGen (𝓞 L) L (σ • w))) =
-        HeckePair.doubleCoset (levelOne (𝓞 L) L N' ⊓ finiteAdelicGL2Subgroup L) (heckeGen (𝓞 L) L w) :=
-    doubleCoset_eq_of_inv_mul_mem (heckeGen_inv_mul_sigmaAdelicAct_inv_heckeGen_mem σ w N')
-  have hsys' := isHeckeCosetSystem_reindex e (isHeckeCosetSystem_comp (thetaInv (Dg K L) σ) hU hg hsys)
-  refine ⟨(thetaInv (Dg K L) σ ∘ reps) ∘ e, hsys', fun g => ?_⟩
-
-  have hval : ∀ i, sigmaSectionActOn K L (Dg K L) σ u (g * ((thetaInv (Dg K L) σ ∘ reps) ∘ e) i) =
-      u (sigmaAdelicAct K L (Dg K L) σ g * reps (e i)) := by
-    intro i
-    show u (sigmaAdelicAct K L (Dg K L) σ (g * sigmaAdelicAct K L (Dg K L) σ⁻¹ (reps (e i)))) = _
-    rw [map_mul, sigmaAdelicAct_inv_apply]
-  unfold SmoothCusp.heckeCosetSum
-  simp_rw [hval]
-  rw [Fintype.sum_equiv e (fun i => u (sigmaAdelicAct K L (Dg K L) σ g * reps (e i)))
-    (fun j => u (sigmaAdelicAct K L (Dg K L) σ g * reps j)) (fun _ => rfl)]
-  exact hsum (sigmaAdelicAct K L (Dg K L) σ g)
 
 theorem smul_dvd_of_dvd_comap (σ : L ≃ₐ[K] L) (N : Ideal (𝓞 L)) (w : HeightOneSpectrum (𝓞 L))
     (h : w.asIdeal ∣ N.comap (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ : 𝓞 L →+* 𝓞 L)) :
@@ -813,9 +764,6 @@ def actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K]
   right_inv := act_apply_inv D τ
   continuous_toFun := D.continuous_act τ
   continuous_invFun := D.continuous_act τ⁻¹
-
-theorem coe_actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K] L) :
-    (actHomeo D τ : AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = (D.act τ : RingAut (AdeleRing (𝓞 L) L)) := rfl
 
 theorem regular_adelicAddHaar : (adelicAddHaar (𝓞 L) L).Regular := by
   dsimp only [adelicAddHaar, Measure.addHaar]

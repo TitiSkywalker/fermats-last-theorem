@@ -167,12 +167,6 @@ theorem diamondLinH_inv_diamondLinH {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)�
   rw [diamondLinH_diamondLinH, mul_inv_cancel]
   exact diamondLinH_of_mem k (one_mem H) g
 
-theorem diamondLinH_diamondLinH_inv {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (k : ℤ) (d : (ZMod M)ˣ)
-    (g : CuspForm (CohCarrier.GammaH M H) k) :
-    CuspForm.diamondLinH k d (CuspForm.diamondLinH k d⁻¹ g) = g := by
-  rw [diamondLinH_diamondLinH, inv_mul_cancel]
-  exact diamondLinH_of_mem k (one_mem H) g
-
 theorem one_mem_strictPeriods_GammaH (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
     (1 : ℝ) ∈ (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ) (CohCarrier.GammaH M H)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (ModularCurve.translation_mem_GammaH M H)]

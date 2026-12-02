@@ -68,10 +68,6 @@ def ρ : ↥𝒪 →+* ℚ where
 
 @[scoped simp] theorem ρ_apply (f : ↥𝒪) : ρ f = (f : LaurentSeries ℚ).coeff 0 := rfl
 
-theorem ρ_C (c : ℚ) : ρ ⟨HahnSeries.C c, C_mem_𝒪 c⟩ = c := by
-  change (HahnSeries.C c : LaurentSeries ℚ).coeff 0 = c
-  rw [HahnSeries.C_apply, HahnSeries.coeff_single_same]
-
 theorem coeff_zero_single_mul_of_mem_𝒪 {f : LaurentSeries ℚ} (hf : f ∈ 𝒪) {m : ℤ} (hm : 0 < m) :
     (HahnSeries.single m (1 : ℚ) * f).coeff 0 = 0 := by
   rw [HahnSeries.coeff_single_mul, one_mul]
@@ -90,48 +86,6 @@ section Zl
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 
-theorem mem_ratLocalizedAt_iff (x : ℚ) :
-    x ∈ GaloisRep.ratLocalizedAt ℓ ↔ x ∈ (Rat.padicValuation ℓ).integer := by
-  have hℓ : ℓ.Prime := Fact.out
-  rw [Valuation.mem_integer_iff]
-  change x.den.Coprime ℓ ↔ _
-  simp only [Rat.padicValuation, Valuation.coe_mk, MonoidWithZeroHom.coe_mk, ZeroHom.coe_mk]
-  by_cases hx : x = 0
-  · subst hx; simp
-  rw [if_neg hx, ← WithZero.exp_zero, WithZero.exp_le_exp, neg_nonpos, padicValRat_def]
-  constructor
-  · intro hcop
-    have hnd : ¬ ℓ ∣ x.den := fun hd =>
-      hℓ.one_lt.ne' (Nat.Coprime.eq_one_of_dvd (Nat.Coprime.symm hcop) hd)
-    rw [padicValNat.eq_zero_of_not_dvd hnd]
-    simp
-  · intro hval
-    by_contra hcop
-    have hd : ℓ ∣ x.den := by
-      by_contra hnd
-      exact hcop ((Nat.Prime.coprime_iff_not_dvd hℓ).mpr hnd).symm
-
-    have hnum : ¬ (ℓ : ℤ) ∣ x.num := by
-      intro hn
-      have h1 : ℓ ∣ x.num.natAbs := Int.natCast_dvd.mp (by simpa using hn)
-      have h2 := Nat.Coprime.eq_one_of_dvd (Nat.Coprime.coprime_dvd_left h1 x.reduced) hd
-      exact hℓ.one_lt.ne' h2
-    rw [padicValInt.eq_zero_of_not_dvd hnum] at hval
-    have h3 : 1 ≤ padicValNat ℓ x.den :=
-      one_le_padicValNat_of_dvd x.den_ne_zero hd
-    have h4 : ((padicValNat ℓ x.den : ℕ) : ℤ) ≤ 0 := by
-      simpa using hval
-    omega
-
-theorem mem_ratLocalizedAt_of_isIntegral {x : ℚ}
-    (hx : IsIntegral ↥(GaloisRep.ratLocalizedAt ℓ) x) : x ∈ GaloisRep.ratLocalizedAt ℓ := by
-  rw [mem_ratLocalizedAt_iff]
-  have hle : (GaloisRep.ratLocalizedAt ℓ) ≤ (Rat.padicValuation ℓ).integer :=
-    fun y hy => (mem_ratLocalizedAt_iff ℓ y).mp hy
-  have hx' : IsIntegral ↥(Rat.padicValuation ℓ).integer x :=
-    hx.map_of_comp_eq (Subring.inclusion hle) (RingHom.id ℚ) (by ext; rfl)
-  exact (Valuation.integer.integers (Rat.padicValuation ℓ)).mem_of_integral hx'
-
 end Zl
 
 section Bivariate
@@ -142,13 +96,6 @@ set_option quotPrecheck false in
 local notation "F" => (↥K : Type)
 set_option quotPrecheck false in
 local notation "ℤℓ" => (↥(GaloisRep.ratLocalizedAt ℓ) : Type)
-
-theorem algebraMap_Zl_apply (c : ℤℓ) :
-    algebraMap ℤℓ F c = algebraMap ℚ F (c : ℚ) := rfl
-
-theorem coe_algebraMap_rat (q : ℚ) :
-    ((algebraMap ℚ F q : F) : LaurentSeries ℚ) = HahnSeries.C q := by
-  simp
 
 theorem algebraMap_comp_aeval_adjoin (s : F) :
     (algebraMap ↥(Algebra.adjoin ℤℓ ({s} : Set F)) F).comp
@@ -167,39 +114,6 @@ theorem isIntegral_adjoin_of_bivariate {s b : F} (P : Polynomial (Polynomial ℤ
     ↥(Algebra.adjoin ℤℓ ({s} : Set F)))).toRingHom, hm.map _, ?_⟩
   rw [eval₂_map, algebraMap_comp_aeval_adjoin, h0]
 
-theorem exists_bivariate_of_isIntegral_adjoin {s b : F}
-    (h : IsIntegral ↥(Algebra.adjoin ℤℓ ({s} : Set F)) b) :
-    ∃ P : Polynomial (Polynomial ℤℓ), P.Monic ∧ P.eval₂ (aeval (R := ℤℓ) s).toRingHom b = 0 := by
-  obtain ⟨Q, hQm, hQ⟩ := h
-  set Q' : Polynomial F := Q.map (algebraMap ↥(Algebra.adjoin ℤℓ ({s} : Set F)) F) with hQ'
-  have hQ'm : Q'.Monic := hQm.map _
-  have hlifts : Q' ∈ Polynomial.lifts (aeval (R := ℤℓ) s).toRingHom := by
-    rw [Polynomial.lifts_iff_coeff_lifts]
-    intro n
-    rw [hQ', Polynomial.coeff_map]
-    have hmem : ((Q.coeff n : ↥(Algebra.adjoin ℤℓ ({s} : Set F))) : F) ∈ (aeval (R := ℤℓ) s).range := by
-      rw [← Algebra.adjoin_singleton_eq_range_aeval]; exact (Q.coeff n).2
-    obtain ⟨q, hq⟩ := hmem
-    exact ⟨q, hq⟩
-  obtain ⟨P, hPmap, -, hPm⟩ := Polynomial.lifts_and_natDegree_eq_and_monic hlifts hQ'm
-  refine ⟨P, hPm, ?_⟩
-  rw [Polynomial.eval₂_eq_eval_map, hPmap, hQ', Polynomial.eval_map, hQ]
-
-theorem isIntegral_adjoin_map (σ : F ≃ₐ[ℚ] F) {s b : F}
-    (h : IsIntegral ↥(Algebra.adjoin ℤℓ ({s} : Set F)) b) :
-    IsIntegral ↥(Algebra.adjoin ℤℓ ({σ s} : Set F)) (σ b) := by
-  obtain ⟨P, hPm, hP⟩ := exists_bivariate_of_isIntegral_adjoin h
-  refine isIntegral_adjoin_of_bivariate P hPm ?_
-  have hcomp : ((σ : F ≃ₐ[ℚ] F) : F →+* F).comp (aeval (R := ℤℓ) s).toRingHom = (aeval (R := ℤℓ) (σ s)).toRingHom := by
-    refine Polynomial.ringHom_ext (fun c => ?_) ?_
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, aeval_C,
-        RingHom.coe_coe, algebraMap_Zl_apply, AlgEquiv.commutes]
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, aeval_X,
-        RingHom.coe_coe]
-  have h1 := Polynomial.hom_eval₂ P (aeval (R := ℤℓ) s).toRingHom ((σ : F ≃ₐ[ℚ] F) : F →+* F) b
-  rw [hP, map_zero, hcomp] at h1
-  exact h1.symm
-
 def constO : ℤℓ →+* ↥𝒪 :=
   ((algebraMap ℚ (LaurentSeries ℚ)).comp (GaloisRep.ratLocalizedAt ℓ).subtype).codRestrict 𝒪
     (fun c => by
@@ -210,53 +124,6 @@ def constO : ℤℓ →+* ↥𝒪 :=
     ((constO c : ↥𝒪) : LaurentSeries ℚ) = HahnSeries.C (c : ℚ) := by
   change algebraMap ℚ (LaurentSeries ℚ) (c : ℚ) = _
   rw [algebraMap_laurentSeries_eq_single, HahnSeries.C_apply]
-
-theorem coe_mem_𝒪_and_coeff_zero_mem {s b : F} (hs : ((s : F) : LaurentSeries ℚ) ∈ 𝒪)
-    (hs0 : ((s : F) : LaurentSeries ℚ).coeff 0 = 0)
-    (hb : IsIntegral ↥(Algebra.adjoin ℤℓ ({s} : Set F)) b) :
-    ((b : F) : LaurentSeries ℚ) ∈ 𝒪 ∧
-      ((b : F) : LaurentSeries ℚ).coeff 0 ∈ GaloisRep.ratLocalizedAt ℓ := by
-  obtain ⟨P, hPm, hP⟩ := exists_bivariate_of_isIntegral_adjoin hb
-
-  set κ : Polynomial ℤℓ →+* ↥𝒪 := eval₂RingHom (constO (ℓ := ℓ)) ⟨_, hs⟩ with hκ
-  set ιF : F →+* LaurentSeries ℚ := K.toSubalgebra.val.toRingHom
-    with hιF
-  have hιF_apply : ∀ x : F, ιF x = (x : LaurentSeries ℚ) := fun x => rfl
-  have hcompat : (𝒪.subtype).comp κ = ιF.comp (aeval (R := ℤℓ) s).toRingHom := by
-    refine Polynomial.ringHom_ext (fun c => ?_) ?_
-    · rw [RingHom.comp_apply, RingHom.comp_apply, hκ, coe_eval₂RingHom, eval₂_C, Subring.subtype_apply,
-        coe_constO, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_C, hιF_apply,
-        algebraMap_Zl_apply, coe_algebraMap_rat]
-    · rw [RingHom.comp_apply, RingHom.comp_apply, hκ, coe_eval₂RingHom, eval₂_X, Subring.subtype_apply,
-        AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, aeval_X, hιF_apply]
-
-  have hroot : eval₂ (algebraMap ↥𝒪 (LaurentSeries ℚ)) ((b : F) : LaurentSeries ℚ) (P.map κ) = 0 := by
-    rw [eval₂_map, show algebraMap ↥𝒪 (LaurentSeries ℚ) = 𝒪.subtype from rfl, hcompat,
-      ← hιF_apply b, ← Polynomial.hom_eval₂, hP, map_zero]
-  have hbO : ((b : F) : LaurentSeries ℚ) ∈ 𝒪 :=
-    (Valuation.integer.integers (Valued.v : Valuation (LaurentSeries ℚ) ℤᵐ⁰)).mem_of_integral
-      ⟨P.map κ, hPm.map κ, hroot⟩
-  refine ⟨hbO, ?_⟩
-
-  set b' : ↥𝒪 := ⟨_, hbO⟩ with hb'
-  have hroot' : P.eval₂ κ b' = 0 := by
-    apply Subtype.ext
-    change 𝒪.subtype (P.eval₂ κ b') = 0
-    rw [Polynomial.hom_eval₂, hcompat, show 𝒪.subtype b' = ιF b from rfl, ← Polynomial.hom_eval₂,
-      hP, map_zero]
-  have hcompat' : (algebraMap ℤℓ ℚ).comp (evalRingHom 0) = ρ.comp κ := by
-    refine Polynomial.ringHom_ext (fun c => ?_) ?_
-    · rw [RingHom.comp_apply, RingHom.comp_apply, coe_evalRingHom, eval_C, hκ, coe_eval₂RingHom, eval₂_C,
-        ρ_apply, coe_constO, HahnSeries.C_apply, HahnSeries.coeff_single_same]
-      rfl
-    · rw [RingHom.comp_apply, RingHom.comp_apply, coe_evalRingHom, eval_X, hκ, coe_eval₂RingHom, eval₂_X,
-        ρ_apply, map_zero]
-      exact hs0.symm
-  have hint : IsIntegral ℤℓ (((b : F) : LaurentSeries ℚ).coeff 0) := by
-    refine ⟨P.map (evalRingHom 0), hPm.map _, ?_⟩
-    rw [eval₂_map, hcompat', show ((b : F) : LaurentSeries ℚ).coeff 0 = ρ b' from rfl,
-      ← Polynomial.hom_eval₂, hroot', map_zero]
-  exact mem_ratLocalizedAt_of_isIntegral ℓ hint
 
 end Bivariate
 
@@ -344,14 +211,6 @@ theorem jq_inv_mem_𝒪_and_coeff : jq⁻¹ ∈ 𝒪 ∧ jq⁻¹.coeff 0 = 0 := 
   rw [jq_inv_eq]
   exact ⟨𝔮_pow_mul_mem_𝒪 1 h.1, coeff_zero_𝔮_pow_mul one_pos h.1⟩
 
-theorem jp_inv_eq : (qExpand ℚ p jq)⁻¹ = 𝔮 ^ p * (𝔮 ^ p * qExpand ℚ p jq)⁻¹ := by
-  rw [mul_inv, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ 𝔮_ne_zero), one_mul]
-
-theorem jp_inv_mem_𝒪_and_coeff : (qExpand ℚ p jq)⁻¹ ∈ 𝒪 ∧ (qExpand ℚ p jq)⁻¹.coeff 0 = 0 := by
-  have h := inv_mem_𝒪_and_coeff (E_mem_𝒪 p) (by rw [coeff_zero_E]; exact one_ne_zero)
-  rw [jp_inv_eq]
-  exact ⟨𝔮_pow_mul_mem_𝒪 p h.1, coeff_zero_𝔮_pow_mul (Fact.out : p.Prime).pos h.1⟩
-
 theorem t_series_eq : qExpand ℚ p jq * (jq⁻¹) ^ p
     = (𝔮 ^ p * qExpand ℚ p jq) * ((𝔮 * jq) ^ p)⁻¹ := by
   rw [mul_pow, mul_inv, inv_pow]
@@ -438,21 +297,6 @@ theorem hPoly_monic (p : ℕ) (Φ : Polynomial (Polynomial ℤ)) : (hPoly p Φ).
   refine (degree_C_mul_X_pow_le _ _).trans ?_
   exact_mod_cast Nat.lt_succ_iff.mp (Finset.mem_range.mp hb)
 
-theorem hPoly_map_evalRingHom_zero {p : ℕ} [Fact p.Prime] (data : ModularPolynomialData p) :
-    (hPoly p data.Φ).map (evalRingHom 0) = X ^ (p + 1) - X ^ p := by
-  rw [hPoly, Polynomial.map_add, Polynomial.map_sub, Polynomial.map_pow, Polynomial.map_pow, map_X,
-    add_eq_left, Polynomial.map_sum]
-  refine Finset.sum_eq_zero fun b hb => ?_
-  rw [Polynomial.map_sum]
-  refine Finset.sum_eq_zero fun a ha => ?_
-  rw [Polynomial.map_mul, Polynomial.map_pow, map_X, map_C, coe_evalRingHom, eval_mul, eval_C,
-    eval_pow, eval_X]
-  by_cases hd : dcoef p data.Φ a b = 0
-  · rw [hd, zero_mul, C_0, zero_mul]
-  · have hle := dcoef_bound data hd
-    have hpos : Mx p - a - p * b ≠ 0 := by omega
-    rw [zero_pow hpos, mul_zero, C_0, zero_mul]
-
 end HPoly
 
 section ModEq
@@ -486,13 +330,8 @@ theorem jF_ne_zero : j ≠ 0 := fun h => by
   exact one_ne_zero h1
 include hj in
 theorem uF_ne_zero : uF j ≠ 0 := inv_ne_zero (jF_ne_zero j hj)
-include hj' in
-theorem jpF_ne_zero : j' ≠ 0 := fun h =>
-  jp_ne_zero p (by rw [← coe_jpF p j' hj', h]; rfl)
 include hj in
 theorem uF_mul_jF : uF j * j = 1 := inv_mul_cancel₀ (jF_ne_zero j hj)
-theorem uF_eq_inv : uF j = j⁻¹ := rfl
-
 def ιF : F →+* LaurentSeries ℚ := K.toSubalgebra.val.toRingHom
 
 @[scoped simp] theorem ιF_apply (x : F) : ιF (K := K) x = (x : LaurentSeries ℚ) := rfl
@@ -512,8 +351,6 @@ theorem modularEquation (data : ModularPolynomialData p) :
   exact data.eval_eq_zero
 
 def θu : Polynomial ℤ →+* F := eval₂RingHom (algebraMap ℤ F) (uF j)
-
-def θj : Polynomial ℤ →+* F := eval₂RingHom (algebraMap ℤ F) j
 
 include hj in
 

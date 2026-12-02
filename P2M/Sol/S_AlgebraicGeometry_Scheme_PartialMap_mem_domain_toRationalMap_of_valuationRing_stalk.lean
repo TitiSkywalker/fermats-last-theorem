@@ -41,12 +41,6 @@ theorem ofHom_algebraMap_stalk_functionField [IrreducibleSpace X] (x : X) :
   simp_rw [RingHom.algebraMap_toAlgebra]
   exact CommRingCat.ofHom_hom _
 
-theorem existence_of_universallyClosed (f : Y ⟶ S) [hf : UniversallyClosed f] :
-    ValuativeCriterion.Existence f := by
-  apply ValuativeCriterion.Existence.of_specializingMap
-  intro X' Y' i₁ i₂ f' hpb
-  exact IsClosedMap.specializingMap (hf.universally_isClosedMap i₁ i₂ f' hpb)
-
 end ValuativePartialMap
 
 open ValuativePartialMap in

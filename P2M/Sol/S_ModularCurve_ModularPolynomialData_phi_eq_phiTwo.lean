@@ -53,9 +53,6 @@ theorem LowCoeffs.mul {f g : R⟦X⟧} {L M : List R} (hf : LowCoeffs f L) (hg :
   rw [Finset.mem_range] at hi
   rw [hf i (by omega), hg (k - i) (by omega)]
 
-theorem LowCoeffs.congr {f : R⟦X⟧} {L M : List R} (hf : LowCoeffs f L) (h : L = M) : LowCoeffs f M :=
-  h ▸ hf
-
 theorem getD_map_intCast (l : List ℤ) (i : ℕ) : (l.map (Int.cast : ℤ → R)).getD i 0 = ((l.getD i 0 : ℤ) : R) := by
   rw [List.getD_eq_getElem?_getD, List.getElem?_map, List.getD_eq_getElem?_getD]
   cases l[i]? <;> simp

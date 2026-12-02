@@ -53,9 +53,6 @@ noncomputable def archIdele (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) : (A
     · change (1 : FiniteAdeleRing (𝓞 K) K) * 1 = 1
       exact one_mul 1
 
-theorem archIdele_fst (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) (w : InfinitePlace K) :
-    ((archIdele K t : (AdeleRing (𝓞 K) K))).1 w = t w := rfl
-
 theorem archIdele_snd (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) :
     ((archIdele K t : (AdeleRing (𝓞 K) K))).2 = 1 := rfl
 
@@ -78,9 +75,6 @@ theorem archIdele_archComp (a : (AdeleRing (𝓞 K) K)ˣ) (ha : ((a : AdeleRing 
   refine Prod.ext ?_ ?_
   · funext w; rfl
   · exact ha.symm
-
-theorem archComp_archIdele (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) : archComp K (archIdele K t) = t := by
-  funext w; apply Units.ext; rfl
 
 end AutomorphicForm.CoreFSIdele
 
@@ -149,37 +143,6 @@ namespace AutomorphicForm
 p2m_export "AutomorphicForm" "CarrierPins productionPinsOf AdelicGL2 globalPoints centralScalar finiteAdelicGL2Subgroup unipotentGL2 unipotentGL2_coe unipotentGL2_add archRealGLAt archRealLiftAt IsArchSmoothAt ArchDir archDerivAt archCasimirAt archDerivAt_smul archDerivAt_comp_mul_left norm_ringEquivRealOfIsReal archWeightCharAt HasArchCharacterAt₀ whittakerCoefficient whittakerCoefficient_diagOne_satisfies_whittaker_ode_of_archCasimirAt_eq_smul_of_hasArchCharacterAt whittakerCoefficient_detOneTorus_eq_zero_of_iterate_lower_eq_zero archDerivAt_E_sub_archDerivAt_Fm_eq_smul_of_hasArchCharacterAt whittakerCoefficient_unipotentGL2_mul exists_ne_zero_forall_linearCombination_whittakerCoefficient_diagOne_eq_zero_of_archCasimirAt_eq_smul"
 namespace CoreFSJP
 p2m_open "AutomorphicForm"
-
-theorem prod_min_rpow_le {ι : Type} [Fintype ι] (u : ι → ℝ) (hu : ∀ i, 0 < u i) (m : ι → ℕ)
-    (δs : ι → ℝ) (δ : ℝ) (hδ : 0 ≤ δ) (hδle : ∀ i, δ * m i ≤ δs i) :
-    ∏ i, (min 1 (u i)) ^ δs i ≤ (min 1 (∏ i, u i ^ (m i))) ^ δ := by
-  classical
-  have hmin_pos : ∀ i, 0 < min 1 (u i) := fun i => lt_min one_pos (hu i)
-  have hmin_le : ∀ i, min 1 (u i) ≤ 1 := fun i => min_le_left _ _
-
-  have h1 : ∀ i, (min 1 (u i)) ^ δs i ≤ ((min 1 (u i)) ^ (m i)) ^ δ := by
-    intro i
-    calc (min 1 (u i)) ^ δs i ≤ (min 1 (u i)) ^ (δ * m i) :=
-          Real.rpow_le_rpow_of_exponent_ge (hmin_pos i) (hmin_le i) (hδle i)
-      _ = (min 1 (u i)) ^ ((m i : ℝ) * δ) := by rw [mul_comm]
-      _ = ((min 1 (u i)) ^ (m i : ℝ)) ^ δ := Real.rpow_mul (hmin_pos i).le _ _
-      _ = ((min 1 (u i)) ^ (m i)) ^ δ := by rw [Real.rpow_natCast]
-  have h2 : ∏ i, (min 1 (u i)) ^ δs i ≤ ∏ i, ((min 1 (u i)) ^ (m i)) ^ δ :=
-    Finset.prod_le_prod (fun i _ => Real.rpow_nonneg (hmin_pos i).le _) fun i _ => h1 i
-  refine h2.trans ?_
-  rw [Real.finsetProd_rpow _ _ (fun i _ => pow_nonneg (hmin_pos i).le _)]
-  apply Real.rpow_le_rpow (Finset.prod_nonneg fun i _ => pow_nonneg (hmin_pos i).le _) _ hδ
-  refine le_min ?_ ?_
-  · exact Finset.prod_le_one (fun i _ => pow_nonneg (hmin_pos i).le _) fun i _ => pow_le_one₀ (hmin_pos i).le (hmin_le i)
-  · exact Finset.prod_le_prod (fun i _ => pow_nonneg (hmin_pos i).le _)
-      fun i _ => pow_le_pow_left₀ (hmin_pos i).le (min_le_right _ _) _
-
-theorem prod_rpow_natCast_mul {ι : Type} [Fintype ι] (u : ι → ℝ) (hu : ∀ i, 0 ≤ u i) (m : ι → ℕ) (r : ℝ) :
-    ∏ i, u i ^ ((m i : ℝ) * r) = (∏ i, u i ^ (m i)) ^ r := by
-  have : ∀ i, u i ^ ((m i : ℝ) * r) = (u i ^ (m i)) ^ r := fun i => by
-    rw [Real.rpow_mul (hu i), Real.rpow_natCast]
-  simp_rw [this]
-  exact Real.finsetProd_rpow _ _ (fun i _ => pow_nonneg (hu i) _) r
 
 end AutomorphicForm.CoreFSJP
 

@@ -56,33 +56,6 @@ private lemma _root_.P2mS26HB0.lmapDomain_apply (h : G) (f : G →₀ A) (y : G)
 p2m_export "P2mS26HB0" "lmapDomain_apply"
 variable [Fintype G]
 
-lemma norm_E [DecidableEq G] (f : G →₀ A) :
-    (Representation.ind (⊥ : Subgroup G).subtype ρ).norm (E ρ f) = E ρ (∑ h, Finsupp.lmapDomain A k (fun x => x * h⁻¹) f) := by
-  simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply, map_sum, ind_E]
-
-lemma sum_lmapDomain_apply (f : G →₀ A) (y : G) :
-    (∑ h, Finsupp.lmapDomain A k (fun x => x * h⁻¹) f) y = ∑ x, f x := by
-  rw [Finsupp.finsetSum_apply]
-  simp only [lmapDomain_apply]
-  exact Fintype.sum_equiv (Equiv.mulLeft y) _ _ (fun _ => rfl)
-
-omit [Fintype G] in
-
-lemma apply_eq_apply_one_of_invariant [DecidableEq G] (f : G →₀ A)
-    (hf : ∀ h, Representation.ind (⊥ : Subgroup G).subtype ρ h (E ρ f) = E ρ f) (y : G) : f y = f 1 := by
-  have := hf y
-  rw [ind_E, (E ρ).injective.eq_iff] at this
-  have := DFunLike.congr_fun this 1
-  rw [lmapDomain_apply, one_mul] at this
-  exact this
-
-lemma norm_E_single_one [DecidableEq G] (c : A) :
-    (Representation.ind (⊥ : Subgroup G).subtype ρ).norm (E ρ (Finsupp.single 1 c)) = E ρ (∑ y, Finsupp.single y c) := by
-  rw [norm_E]
-  congr 1
-  simp only [Finsupp.lmapDomain_apply, Finsupp.mapDomain_single, one_mul]
-  exact Fintype.sum_equiv (Equiv.inv G) _ _ (fun _ => rfl)
-
 end model
 end P2mS26HB0
 

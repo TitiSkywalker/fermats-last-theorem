@@ -52,8 +52,6 @@ lemma eq_zero_of_neg_eq_self {j : ℚb} (h : -j = j) : j = 0 := by
 
 def cconj (g : Γ) : Γ := g * complexConjugation * g⁻¹
 
-lemma cconj_def (g : Γ) : cconj g = g * complexConjugation * g⁻¹ := rfl
-
 lemma cconj_mul_self (g : Γ) : cconj g * cconj g = 1 := by
   simp only [cconj]
   calc g * complexConjugation * g⁻¹ * (g * complexConjugation * g⁻¹)
@@ -140,10 +138,6 @@ lemma isLevelConstant₁_all {X : Type*} (u : ↥(D U g) → X) : IsLevelConstan
   obtain ⟨F₀, hF₀, h⟩ := exists_level U g
   exact ⟨F₀, hF₀, fun x s hs => by rw [h s hs, mul_one]⟩
 
-lemma isLevelConstant₂_all {X : Type*} (f : ↥(D U g) × ↥(D U g) → X) : IsLevelConstant₂ (D U g).subtype f := by
-  obtain ⟨F₀, hF₀, h⟩ := exists_level U g
-  exact ⟨F₀, hF₀, fun x x' s s' hs hs' => by rw [h s hs, h s' hs', mul_one, mul_one]⟩
-
 abbrev M : Rep ℤ ↥(D U g) := Rep.res (D U g).subtype (Rep.ofAlgebraAutOnUnits ℚ ℚb)
 
 abbrev Y : Type := continuousH2 (D U g).subtype (M U g)
@@ -220,10 +214,6 @@ lemma ρ_inv2 {f : ↥(D U g) × ↥(D U g) → M U g} (hf : f ∈ cocycles₂ (
   rw [γ₀_mul_self, h1, h2, ← map_add] at h
   rw [inv2, ← h, add_comm]
 
-lemma inv2_d₁₂ (u : ↥(D U g) → M U g) : inv2 U g hU ((d₁₂ (M U g)).hom u) = nm U g hU (u (γ₀ U g hU)) := by
-  rw [inv2, nm, d₁₂_apply', d₁₂_apply', γ₀_mul_self, mul_one, ρ_one_apply]
-  abel
-
 def lift (f : ↥(D U g) × ↥(D U g) → M U g) (m : M U g) : ↥(D U g) → M U g :=
   fun d => by classical exact if d = 1 then f (1, 1) else m
 
@@ -271,13 +261,6 @@ lemma val_ρ_γ₀ (x : M U g) : val U g ((M U g).ρ (γ₀ U g hU) x) = starRin
 
 lemma val_im_eq_zero_of_fixed {x : M U g} (hx : (M U g).ρ (γ₀ U g hU) x = x) : (val U g x).im = 0 := by
   rw [← Complex.conj_eq_iff_im, ← val_ρ_γ₀ U g hU, hx]
-
-lemma val_nm (m : M U g) : val U g (nm U g hU m) = (Complex.normSq (val U g m) : ℂ) := by
-  rw [nm, val_add, val_ρ_γ₀, mul_comm, Complex.mul_conj]
-
-lemma val_nm_re_pos (m : M U g) : 0 < (val U g (nm U g hU m)).re := by
-  rw [val_nm, Complex.ofReal_re]
-  exact Complex.normSq_pos.2 (val_ne_zero U g m)
 
 lemma im_eq_zero_of_sq {w : ℂ} (him : (w ^ 2).im = 0) (hre : 0 < (w ^ 2).re) : w.im = 0 := by
   have h1 : (w ^ 2).im = 2 * w.re * w.im := by simp [sq, Complex.mul_im]; ring

@@ -29,19 +29,6 @@ namespace CapInj
 section L1
 variable {R : Type} [CommRing R] [IsDedekindDomain R] (K : Type) [Field K] [Algebra R K] [IsFractionRing R K]
 
-lemma exists_eq_spanSingleton_mul_of_mk_eq (I J : (FractionalIdeal (nonZeroDivisors R) K)ˣ)
-    (h : ClassGroup.mk K I = ClassGroup.mk K J) :
-    ∃ x : K, x ≠ 0 ∧ (I : FractionalIdeal (nonZeroDivisors R) K) = FractionalIdeal.spanSingleton (nonZeroDivisors R) x * J := by
-  have h1 : ClassGroup.mk K (I * J⁻¹) = 1 := by rw [map_mul, map_inv, h, mul_inv_cancel]
-  rw [ClassGroup.mk_eq_one_iff] at h1
-  obtain ⟨x, hx⟩ := (FractionalIdeal.isPrincipal_iff _).1 h1
-  refine ⟨x, fun hx0 => ?_, ?_⟩
-  · rw [hx0, FractionalIdeal.spanSingleton_zero] at hx
-    exact (I * J⁻¹).ne_zero hx
-  · have : ((I * J⁻¹ : (FractionalIdeal (nonZeroDivisors R) K)ˣ) : FractionalIdeal (nonZeroDivisors R) K) * J = I := by
-      rw [Units.val_mul, Units.inv_mul_cancel_right]
-    rw [← this, hx]
-
 lemma valuation_eq_exp_neg_count (v : HeightOneSpectrum R) (x : K) (hx : x ≠ 0) :
     v.valuation K x = WithZero.exp (-(FractionalIdeal.count K v (FractionalIdeal.spanSingleton (nonZeroDivisors R) x))) := by
   obtain ⟨r, s, hs, rfl⟩ := IsFractionRing.div_surjective (A := R) x
@@ -66,29 +53,6 @@ end L1
 
 section L3
 variable (F : Type) [Field F] [NumberField F] (S : Set Nat.Primes)
-
-lemma exists_sSupported_of_mem_closure (c : ClassGroup (𝓞 F))
-    (hc : c ∈ Subgroup.closure (primeClass F '' placesOverPrimes F S)) :
-    ∃ I : (FractionalIdeal (nonZeroDivisors (𝓞 F)) F)ˣ, ClassGroup.mk F I = c ∧
-      ∀ w : HeightOneSpectrum (𝓞 F), w ∉ placesOverPrimes F S → FractionalIdeal.count F w (I : FractionalIdeal (nonZeroDivisors (𝓞 F)) F) = 0 := by
-  induction hc using Subgroup.closure_induction with
-  | mem x hx =>
-    obtain ⟨w₀, hw₀, rfl⟩ := hx
-    refine ⟨FractionalIdeal.mk0 F ⟨w₀.asIdeal, mem_nonZeroDivisors_iff_ne_zero.2 (by simpa using w₀.ne_bot)⟩, ?_, fun w hw => ?_⟩
-    · rw [ClassGroup.mk_mk0]; rfl
-    · have hne : w₀ ≠ w := fun h => hw (h ▸ hw₀)
-      rw [FractionalIdeal.coe_mk0]
-      exact FractionalIdeal.count_maximal_coprime F w hne
-  | one => exact ⟨1, map_one _, fun w _ => by rw [Units.val_one, FractionalIdeal.count_one]⟩
-  | mul x y _ _ hx hy =>
-    obtain ⟨I, rfl, hI⟩ := hx
-    obtain ⟨J, rfl, hJ⟩ := hy
-    refine ⟨I * J, map_mul _ _ _, fun w hw => ?_⟩
-    rw [Units.val_mul, FractionalIdeal.count_mul F w I.ne_zero J.ne_zero, hI w hw, hJ w hw, add_zero]
-  | inv x _ hx =>
-    obtain ⟨I, rfl, hI⟩ := hx
-    refine ⟨I⁻¹, map_inv _ _, fun w hw => ?_⟩
-    rw [Units.val_inv_eq_inv_val, FractionalIdeal.count_inv, hI w hw, neg_zero]
 
 end L3
 
@@ -206,14 +170,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes)
 
 noncomputable abbrev φ {F E : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : F ≤ E) : 𝓞 ↥F →+* 𝓞 ↥E :=
   RingOfIntegers.mapRingHom (IntermediateField.inclusion h).toRingHom
-
-lemma φ_comp {F E E' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : F ≤ E) (h' : E ≤ E') :
-    (φ h').comp (φ h) = φ (h.trans h') := by
-  ext x
-  rfl
-
-lemma coe_φ {F E : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : F ≤ E) (x : 𝓞 ↥F) :
-    (((φ h x : 𝓞 ↥E) : ↥E) : AlgebraicClosure ℚ) = ((x : ↥F) : AlgebraicClosure ℚ) := rfl
 
 lemma span_eq_pow_of_pow_eq {F E : IntermediateField ℚ (AlgebraicClosure ℚ)} [FiniteDimensional ℚ ↥F] [FiniteDimensional ℚ ↥E] (h : F ≤ E)
     (I : Ideal (𝓞 ↥F)) (k j : ℕ) (hjk : j ≤ k) (a : 𝓞 ↥F) (hI : I ^ p ^ k = Ideal.span {a})

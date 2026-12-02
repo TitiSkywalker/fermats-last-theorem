@@ -97,8 +97,6 @@ theorem integral_addChar_mul_eq_zero {ψ : AddChar (AdeleRing (𝓞 F) F) ℂ} (
 variable (D : Set (AdelicGL2 (𝓞 F) F)) (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
   (gen : IsDedekindDomain.HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F)
 
-theorem productionPinsOf_ν_eq : (productionPinsOf F D U gen (adelicBox F)).ν = nuBox F := rfl
-
 variable {ψ : AddChar (AdeleRing (𝓞 F) F) ℂ}
 
 def ech (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (α : F) (u : AdeleRing (𝓞 F) F) : ℂ :=

@@ -190,11 +190,6 @@ theorem BasisRing.lift_ofTwoPoint (z : TwoPointRing W p) :
   rw [BasisRing.lift, BasisRing.ofTwoPoint]
   exact IsLocalization.Away.lift_eq _ _ _
 
-p2m_open_scoped "ModularCurve.LevelP.BasisRing" in
-theorem BasisRing.lift_comp_ofTwoPoint :
-    (BasisRing.lift W p φ D hD).comp (BasisRing.ofTwoPoint W p) = BasisRing.liftTwo W p φ D hD :=
-  RingHom.ext (BasisRing.lift_ofTwoPoint W p φ D hD)
-
 namespace BasisRing
 p2m_open_scoped "ModularCurve.LevelP.BasisRing" in
 @[scoped simp] private theorem _root_.ModularCurve.LevelP.BasisRing.lift_ofBase (b : B) :
@@ -225,11 +220,6 @@ theorem BasisRing.basisData_map_lift :
     rw [BasisRing.lift_ofTwoPoint, BasisRing.liftTwo_xQ]
   · show BasisRing.lift W p φ D hD (BasisRing.ofTwoPoint W p (TwoPointRing.yQ W p)) = D.yQ
     rw [BasisRing.lift_ofTwoPoint, BasisRing.liftTwo_yQ]
-
-p2m_open_scoped "ModularCurve.LevelP.BasisRing" in
-theorem BasisRing.basisCurve_map_lift :
-    (basisCurve W p).map (BasisRing.lift W p φ D hD) = W.map φ := by
-  rw [basisCurve, WeierstrassCurve.map_map, BasisRing.lift_comp_ofBase]
 
 end Basis
 p2m_reactivate "P2MW.S_ModularCurve_LevelP_TorsionPointRing_exists_ringHom_apply_torsionPt_eq.ModularCurve.LevelP.PsiRoot P2MW.S_ModularCurve_LevelP_TorsionPointRing_exists_ringHom_apply_torsionPt_eq.ModularCurve.LevelP.TorsionPointRing P2MW.S_ModularCurve_LevelP_TorsionPointRing_exists_ringHom_apply_torsionPt_eq.ModularCurve.LevelP.BasisRing"

@@ -368,8 +368,6 @@ variable {R : Type u} [CommRing R] (I : Ideal R) {X : Scheme.{u}} (f : X ⟶ Spe
 abbrev Fsh (n : ℕ) : OModulePresheaf f :=
   pushforward f (adicThickeningι f I n) (ofModules (adicThickeningι f I n ≫ f) (L n))
 
-theorem Fsh_obj (n : ℕ) (U : X.Opens) : (Fsh I f L n).obj U = Γ(L n, adicThickeningι f I n ⁻¹ᵁ U) := rfl
-
 theorem pre_eq (n : ℕ) (U : X.Opens) :
     adicThickeningTransition f I n ⁻¹ᵁ (adicThickeningι f I (n + 1) ⁻¹ᵁ U) = adicThickeningι f I n ⁻¹ᵁ U := by
   rw [← Scheme.Hom.comp_preimage, adicThickeningTransition_ι]
@@ -492,9 +490,6 @@ def phiLin (n : ℕ) (U : X.Opens) : (Fsh I f L (n + 1)).obj U →ₗ[R] (Fsh I 
         phiFun I f L e n U s
     rw [phiFun_smul, appLE_algebraMap]
 
-theorem phiLin_apply (n : ℕ) (U : X.Opens) (s : (Fsh I f L (n + 1)).obj U) :
-    phiLin I f L e n U s = (show Γ(L n, adicThickeningι f I n ⁻¹ᵁ U) from phiFun I f L e n U s) := rfl
-
 def phi (n : ℕ) : AffHom (Fsh I f L (n + 1)) (Fsh I f L n) where
   app U := phiLin I f L e n U.1
   app_smul U a s := by
@@ -506,9 +501,6 @@ def phi (n : ℕ) : AffHom (Fsh I f L (n + 1)) (Fsh I f L n) where
   naturality {U U'} h := by
     refine LinearMap.ext fun s => ?_
     exact phiFun_map I f L e n h s
-
-theorem phi_app (n : ℕ) (U : X.affineOpens) (s : (Fsh I f L (n + 1)).obj U.1) :
-    (phi I f L e n).app U s = (show Γ(L n, adicThickeningι f I n ⁻¹ᵁ U.1) from phiFun I f L e n U.1 s) := rfl
 
 end Phi
 

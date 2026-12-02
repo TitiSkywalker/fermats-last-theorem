@@ -52,22 +52,6 @@ theorem mem_cornerSubmodule_iff (e : B) (he : IsIdempotentElem e) (v : M) :
   · intro h
     exact ⟨v, h⟩
 
-theorem mem_corner_iff_forall_smul_eq_zero (i : Fin S.n) (v : M) :
-    v ∈ cornerSubmodule (M := M) (S.e i) ↔ ∀ j, j ≠ i → S.e j • v = 0 := by
-  rw [mem_cornerSubmodule_iff _ (S.idem i)]
-  constructor
-  · intro h j hji
-    rw [← h, smul_smul, S.coi.ortho hji, zero_smul]
-  · intro h
-    classical
-    have hsum : ∑ j, S.e j = 1 := S.coi.complete
-    calc S.e i • v = (∑ j, S.e j) • v - ∑ j ∈ Finset.univ.erase i, S.e j • v := by
-            rw [← Finset.sum_erase_add _ _ (Finset.mem_univ i), add_smul, Finset.sum_smul,
-              add_sub_cancel_left]
-      _ = v := by
-            rw [hsum, one_smul, Finset.sum_eq_zero (fun j hj => h j (Finset.ne_of_mem_erase hj)),
-              sub_zero]
-
 theorem e_smul_eq_zero_of_smul_eq_zero (j : Fin S.n) {s : B} (hs : s ∉ S.𝔪 j) {v : M}
     (hv : s • v = 0) : S.e j • v = 0 := by
   obtain ⟨t, ht⟩ := exists_mul_mul_eq_of_notMem (S.idem j) (S.𝔪 j) (S.mem_of_isMaximal_of_ne j) hs
@@ -107,58 +91,11 @@ theorem comap_eq_of_span_le (ψ : F →+* B)
   subst hj₀i
   rw [hj₀, hQ', Ideal.comap_comap, ← halg, hQ]
 
-theorem map_mem_cornerSubmodule_of_comap_eq (ψ : F →+* B) (ψ' : F →+* B')
-    (hψ : ∀ b : B, ∃ p : Polynomial F, p.Monic ∧ Polynomial.eval₂ ψ b p = 0)
-    (hψ' : Function.Surjective ψ')
-    (i : Fin S.n) (i' : Fin S'.n) (hcomap : (S.𝔪 i).comap ψ = (S'.𝔪 i').comap ψ')
-    (w : M →+ M') (hw : ∀ (f : F) (v : M), w (ψ f • v) = ψ' f • w v)
-    (v : M) (hv : v ∈ cornerSubmodule (M := M) (S.e i)) :
-    w v ∈ cornerSubmodule (M := M') (S'.e i') := by
-  rw [mem_corner_iff_forall_smul_eq_zero]
-  intro j hj
-
-  have hex : ∃ g : F, ψ g ∈ Ideal.span {1 - S.e i} ∧ ψ' g ∉ S'.𝔪 j := by
-    by_contra hne
-    push Not at hne
-    have hle : (Ideal.span {1 - S.e i}).comap ψ ≤ (S'.𝔪 j).comap ψ' := fun g hg => hne g hg
-    haveI hPmax : ((S'.𝔪 j).comap ψ').IsMaximal := Ideal.comap_isMaximal_of_surjective ψ' hψ'
-    have hcm : (S'.𝔪 j).comap ψ' = (S'.𝔪 i').comap ψ' := by
-      rw [← hcomap, comap_eq_of_span_le S ψ hψ i ((S'.𝔪 j).comap ψ') hle]
-    have : S'.𝔪 j = S'.𝔪 i' := by
-      rw [← Ideal.map_comap_of_surjective ψ' hψ' (S'.𝔪 j), hcm,
-        Ideal.map_comap_of_surjective ψ' hψ']
-    exact hj (S'.𝔪_injective this)
-  obtain ⟨g, hg, hg'⟩ := hex
-  obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.mp hg
-  refine e_smul_eq_zero_of_smul_eq_zero S' j hg' ?_
-  rw [← hw, ← hb]
-  have hv' : (1 - S.e i) • v = 0 := by
-    rw [sub_smul, one_smul, (mem_cornerSubmodule_iff _ (S.idem i) v).mp hv, sub_self]
-  rw [mul_smul, hv', smul_zero, map_zero]
-
 end Abstract
 
 section DiamondTop
 
 variable (M : ℕ) [NeZero M] (A : Type) [AddCommGroup A]
-
-theorem diamondRaw_top_eq_self (σ : Gamma0 M) (φ : H1 M ⊤ A) : diamondRaw M ⊤ A σ φ = φ := by
-  have hσ : (σ : SL(2, ℤ)) ∈ GammaH M ⊤ := mem_GammaH_iff.mpr ⟨σ.2, Subgroup.mem_top _⟩
-  set κ : ↥(GammaH M ⊤) := ⟨(σ : SL(2, ℤ)), hσ⟩ with hκ
-  refine AddMonoidHom.ext fun a => ?_
-  show φ (Additive.ofMul (conjHom M ⊤ σ (Additive.toMul a))) = φ a
-  have hconj : conjHom M ⊤ σ (Additive.toMul a) = κ * Additive.toMul a * κ⁻¹ := by
-    apply Subtype.ext
-    simp [conjHom, hκ]
-  rw [hconj, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg, ofMul_toMul]
-  abel
-
-theorem diamondL_top_eq_one (𝒪 : Type) [CommRing 𝒪] (d : (ZMod M)ˣ) :
-    diamondL M ⊤ 𝒪 d = 1 := by
-  obtain ⟨σ, hσ⟩ := gamma0Units_surjective M d
-  refine LinearMap.ext fun φ => ?_
-  rw [diamondL_eq_diamondRaw M ⊤ 𝒪 d σ hσ φ, diamondRaw_top_eq_self]
-  rfl
 
 end DiamondTop
 
@@ -179,39 +116,6 @@ noncomputable def gOp (g : Gen M S) : ↥𝕋 :=
 
 theorem subalg_smul_def (b : ↥𝕋) (m : H1 M ⊤ 𝒪) :
     b • m = (b : Module.End 𝒪 (H1 M ⊤ 𝒪)) m := rfl
-
-theorem gOp_dia_eq_one (d : (ZMod M)ˣ) : gOp M S 𝒪 k hcomm θbar (Gen.dia d) = 1 := by
-  apply Subtype.ext
-  rw [coe_gOp, Subalgebra.coe_one]
-  exact diamondL_top_eq_one M 𝒪 d
-
-noncomputable def freeToT : MvPolynomial (Gen M S) 𝒪 →ₐ[𝒪] ↥𝕋 :=
-  MvPolynomial.aeval (gOp M S 𝒪 k hcomm θbar)
-
-theorem freeToT_X (g : Gen M S) : freeToT M S 𝒪 k hcomm θbar (MvPolynomial.X g) = gOp M S 𝒪 k hcomm θbar g := by
-  simp [freeToT]
-
-theorem freeToT_C (r : 𝒪) : freeToT M S 𝒪 k hcomm θbar (MvPolynomial.C r) = algebraMap 𝒪 ↥𝕋 r :=
-  MvPolynomial.aeval_C _ r
-
-theorem surjective_of_forall_gOp_mem_range {G : Type} (ψ : MvPolynomial G 𝒪 →ₐ[𝒪] ↥𝕋)
-    (hψ : ∀ g : Gen M S, ∃ f, ψ f = gOp M S 𝒪 k hcomm θbar g) : Function.Surjective ψ := by
-  intro x
-  obtain ⟨x, hx⟩ := x
-  refine Algebra.adjoin_induction (hx := hx) ?_ ?_ ?_ ?_
-  · rintro _ ⟨g, rfl⟩
-    obtain ⟨f, hf⟩ := hψ g
-    exact ⟨f, hf⟩
-  · intro r
-    exact ⟨algebraMap 𝒪 _ r, by rw [AlgHom.commutes]; rfl⟩
-  · rintro x y hx hy ⟨f, hf⟩ ⟨g, hg⟩
-    exact ⟨f + g, by rw [map_add, hf, hg]; rfl⟩
-  · rintro x y hx hy ⟨f, hf⟩ ⟨g, hg⟩
-    exact ⟨f * g, by rw [map_mul, hf, hg]; rfl⟩
-
-theorem freeToT_surjective : Function.Surjective (freeToT M S 𝒪 k hcomm θbar) :=
-  surjective_of_forall_gOp_mem_range M S 𝒪 k hcomm θbar _ fun g =>
-    ⟨MvPolynomial.X g, freeToT_X M S 𝒪 k hcomm θbar g⟩
 
 theorem isIntegral_of_algHom [IsNoetherianRing 𝒪] {F : Type} [CommRing F] [Algebra 𝒪 F]
     (ψ : F →ₐ[𝒪] ↥𝕋) :
@@ -260,19 +164,6 @@ theorem 𝔪_eq_ker (hk : Function.Surjective (algebraMap 𝒪 k)) :
     rw [RingHom.mem_ker, hχ, AlgHom.comp_apply, toCornerAlg_apply, toCornerRing_one_sub_e, map_zero]
   rw [← hj] at h1e ⊢
   rw [(one_sub_e_mem_iff Sp i₀ j).mp h1e]
-
-theorem gOp_T_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S) (hℓM : ¬ ℓ ∣ M) [NeZero ℓ] (v : H1 M ⊤ 𝒪) :
-    (gOp M S 𝒪 k hcomm θbar (Gen.T ℓ hℓ hℓS hℓM)) • v = heckeT M ⊤ ℓ 𝒪 v := rfl
-
-theorem gOp_U_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓM : ℓ ∣ M) [NeZero ℓ] (v : H1 M ⊤ 𝒪) :
-    (gOp M S 𝒪 k hcomm θbar (Gen.U ℓ hℓ hℓM)) • v = heckeT M ⊤ ℓ 𝒪 v := rfl
-
-theorem gOp_dia_smul (d : (ZMod M)ˣ) (v : H1 M ⊤ 𝒪) :
-    (gOp M S 𝒪 k hcomm θbar (Gen.dia d)) • v = v := by
-  rw [gOp_dia_eq_one, one_smul]
-
-theorem algebraMap_smul_eq (r : 𝒪) (v : H1 M ⊤ 𝒪) : (algebraMap 𝒪 ↥𝕋 r) • v = r • v :=
-  algebraMap_smul _ r v
 
 theorem comap_𝔪_eq_ker_aeval (hk : Function.Surjective (algebraMap 𝒪 k)) {G : Type}
     (ψ : MvPolynomial G 𝒪 →ₐ[𝒪] ↥𝕋) :

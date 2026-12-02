@@ -150,13 +150,6 @@ theorem coeff_evalAtJ_neg_natDegree (c : Polynomial ℤ) :
     rw [coeff_jq_pow_of_lt (by omega), mul_zero]
   · intro h; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self _)) h
 
-theorem coeff_evalAtJ_of_lt (c : Polynomial ℤ) {k : ℤ} (hk : k < -(c.natDegree : ℤ)) :
-    (evalAtJ c).coeff k = 0 := by
-  rw [coeff_evalAtJ]
-  refine Finset.sum_eq_zero fun i hi => ?_
-  have hle : i ≤ c.natDegree := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-  rw [coeff_jq_pow_of_lt (by omega), mul_zero]
-
 end Orders
 
 theorem main (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (i : ℕ) :

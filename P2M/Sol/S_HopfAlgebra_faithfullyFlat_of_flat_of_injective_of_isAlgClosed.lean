@@ -95,9 +95,6 @@ noncomputable def antipodeAlgHom : K →ₐ[k] K :=
 
 theorem antipodeAlgHom_apply (a : K) : antipodeAlgHom (k := k) K a = HopfAlgebra.antipode k a := rfl
 
-theorem antipodeAlgHom_bijective : Function.Bijective (antipodeAlgHom (k := k) K) :=
-  Function.Involutive.bijective (fun a => HopfAlgebra.antipode_antipode (R := k) a)
-
 noncomputable def transl (g : K →ₐ[k] k) : K →ₐ[k] K :=
   (Algebra.TensorProduct.lid k K).toAlgHom.comp
     ((Algebra.TensorProduct.map g (AlgHom.id k K)).comp (Bialgebra.comulAlgHom k K))
@@ -152,9 +149,6 @@ theorem mul_comp_antipode_self (x : K →ₐ[k] A) :
   rw [h, HopfAlgebra.mul_antipode_lTensor_comul_apply, AlgHom.commutes]
 
 def pt (z : K →ₐ[k] k) : PrimeSpectrum K := ⟨RingHom.ker z.toRingHom, RingHom.ker_isPrime _⟩
-
-theorem pt_isMaximal (z : K →ₐ[k] k) : (pt z).asIdeal.IsMaximal :=
-  RingHom.ker_isMaximal_of_surjective z.toRingHom (fun c => ⟨algebraMap k K c, by simp⟩)
 
 theorem comap_pt (β : K →ₐ[k] K) (z : K →ₐ[k] k) :
     PrimeSpectrum.comap β.toRingHom (pt z) = pt (z.comp β) := by

@@ -59,9 +59,6 @@ noncomputable def antipodeQ : (A ⧸ I) →ₐ[F] (A ⧸ I) :=
     (fun a ha => by
       simpa [antipodeAlgHom_apply] using (Ideal.Quotient.eq_zero_iff_mem).mpr (hanti a ha))
 
-lemma antipodeQ_mk (a : A) :
-    antipodeQ I hanti (Ideal.Quotient.mk I a) = Ideal.Quotient.mk I (HopfAlgebraStruct.antipode (R := F) a) := rfl
-
 omit hcomul hcounit hanti in
 lemma algMap_apply {B C B' C' : Type*} [CommRing B] [CommRing C] [CommRing B'] [CommRing C']
     [Algebra F B] [Algebra F C] [Algebra F B'] [Algebra F C'] (f : B →ₐ[F] B') (g : C →ₐ[F] C')

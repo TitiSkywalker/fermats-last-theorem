@@ -163,8 +163,6 @@ def Omega (c : ℝ) (hc0 : 0 ≤ c) (hc1 : c ≤ 1) : Subgroup G2 where
     intro g hg
     exact ⟨hg.2, by rw [inv_inv]; exact hg.1⟩
 
-theorem mem_Omega {c : ℝ} {hc0 : 0 ≤ c} {hc1 : c ≤ 1} {g : G2} : g ∈ Omega p c hc0 hc1 ↔ Small p c g := Iff.rfl
-
 theorem continuous_entry (i j : Fin 2) : Continuous (fun g : G2 => (g : M2) i j) :=
   Units.continuous_val.matrix_elem i j
 

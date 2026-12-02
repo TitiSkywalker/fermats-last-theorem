@@ -93,15 +93,6 @@ theorem ord_prod {ι : Type*} (s : Finset ι) (g : ι → F) (hg : ∀ i ∈ s, 
         (Finset.prod_ne_zero_iff.mpr fun i hi => hg i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hg i (Finset.mem_insert_of_mem hi)]
 
-theorem finite_ord_ne_zero [HasPrincipalDivisors K F] {f : F} (hf : f ≠ 0) :
-    {v : Place K F | v.ord f ≠ 0}.Finite := by
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) (F := F) f hf
-  refine (D.support.finite_toSet).subset ?_
-  intro w hw
-  simp only [Set.mem_setOf_eq] at hw
-  simp only [Finset.mem_coe, Finsupp.mem_support_iff, hD w]
-  exact hw
-
 theorem evalAt_zero : v.evalAt (0 : F) = 0 := by
   have := AlgebraicCurve.Place.evalAt_algebraMap v (0 : K)
   rwa [map_zero] at this

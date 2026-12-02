@@ -81,11 +81,6 @@ theorem T_le_succ (n : ℕ) : T (A := A) ℓ n ≤ T ℓ (n + 1) := by
   rw [T, T, pow_succ']
   exact tor_le_tor_mul _ _
 
-theorem T_mono {n m : ℕ} (h : n ≤ m) : T (A := A) ℓ n ≤ T ℓ m := by
-  obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le h
-  rw [T, T, add_comm, pow_add]
-  exact tor_le_tor_mul _ _
-
 theorem T_zero : T (A := A) ℓ 0 = ⊥ := by
   ext x
   rw [mem_tor, pow_zero, one_nsmul, mem_bot]
@@ -438,10 +433,6 @@ theorem res_pow (n₀ : ℕ) (σ : AddMonoid.End A) (j : ℕ) :
   induction j with
   | zero => rw [pow_zero, pow_zero, res_one]
   | succ j ih => rw [pow_succ, pow_succ, res_mul, ih]
-
-theorem coe_res_pow (n₀ : ℕ) (σ : AddMonoid.End A) (j : ℕ) (x : Hs (A := A) ℓ n₀) :
-    (((res ℓ n₀ σ ^ j) x : Hs (A := A) ℓ n₀) : A) = (σ ^ j) x := by
-  rw [← res_pow, coe_res]
 
 variable [Finite (tor A ℓ)]
 

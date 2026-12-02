@@ -218,50 +218,6 @@ variable (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) 
 
 open _root_.AlgebraicCurve.TwoChartIntegralModel in
 
-theorem mem_chartFinOpenBC_and_not_isUnit_germ_of_not_mem_jNeLocus (c : S) (y : ↥(baseChange R F j S))
-    (hy : y ∉ jNeLocus R F j S c) :
-    ∃ hyF : y ∈ chartFinOpenBC R F j S,
-      ¬ IsUnit ((baseChange R F j S).presheaf.germ (chartFinOpenBC R F j S) y hyF
-        (jCoordBC R F j S - ((baseChange R F j S).presheaf.map (homOfLE (le_top : chartFinOpenBC R F j S ≤ ⊤)).op).hom
-          (constSection R F j S c))) := by
-  classical
-  have hy' := hy
-  rw [jNeLocus] at hy'
-  simp only [TopologicalSpace.Opens.mem_sup, not_or] at hy'
-  obtain ⟨hy₁, hy₂⟩ := hy'
-
-  have hcov : y ∈ chartFinOpenBC R F j S ⊔ chartInfOpenBC R F j S := by
-    rw [chartFinOpenBC_sup_chartInfOpenBC]; trivial
-  rw [TopologicalSpace.Opens.mem_sup] at hcov
-  have hyF : y ∈ chartFinOpenBC R F j S := by
-    by_contra hnot
-    have hyI : y ∈ chartInfOpenBC R F j S := hcov.resolve_left hnot
-
-    apply hy₂
-    rw [Scheme.mem_basicOpen'']
-    refine ⟨hyI, ?_⟩
-    have hninv : ¬ IsUnit ((baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI (jInvCoordBC R F j S)) := by
-      intro hu
-      apply hnot
-      have : y ∈ (baseChange R F j S).basicOpen (jInvCoordBC R F j S) := (Scheme.mem_basicOpen'' _ _ _).mpr ⟨hyI, hu⟩
-      rw [← chartFinOpenBC_inf_chartInfOpenBC_eq_basicOpen_jInvCoordBC] at this
-      exact this.1
-    haveI : IsLocalRing ((baseChange R F j S).presheaf.stalk y) := inferInstance
-    have hmem : (baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI (jInvCoordBC R F j S) ∈
-        IsLocalRing.maximalIdeal _ := (IsLocalRing.mem_maximalIdeal _).mpr hninv
-    rw [map_sub, map_one, map_mul]
-
-    have hm : (baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI
-        (((baseChange R F j S).presheaf.map (homOfLE (le_top : chartInfOpenBC R F j S ≤ ⊤)).op).hom (constSection R F j S c)) *
-        (baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI (jInvCoordBC R F j S) ∈ IsLocalRing.maximalIdeal _ :=
-      Ideal.mul_mem_left _ _ hmem
-    exact IsLocalRing.isUnit_one_sub_self_of_mem_nonunits _ ((IsLocalRing.mem_maximalIdeal _).mp hm)
-  refine ⟨hyF, ?_⟩
-  intro hu
-  exact hy₁ ((Scheme.mem_basicOpen'' _ _ _).mpr ⟨hyF, hu⟩)
-
-open _root_.AlgebraicCurve.TwoChartIntegralModel in
-
 theorem not_mem_jNeLocus_of_not_isUnit_germ (c : S) (y : ↥(baseChange R F j S)) (hyF : y ∈ chartFinOpenBC R F j S)
     (h : ¬ IsUnit ((baseChange R F j S).presheaf.germ (chartFinOpenBC R F j S) y hyF
         (jCoordBC R F j S - ((baseChange R F j S).presheaf.map (homOfLE (le_top : chartFinOpenBC R F j S ≤ ⊤)).op).hom

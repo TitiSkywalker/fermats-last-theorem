@@ -26,13 +26,6 @@ section Fibre
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
 
-theorem isFundamentalDomain_univ_of_subsingleton {K α : Type*} [Group K] [Subsingleton K]
-    [MulAction K α] [MeasurableSpace α] (μ : Measure α) :
-    IsFundamentalDomain K (Set.univ : Set α) μ where
-  nullMeasurableSet := MeasurableSet.univ.nullMeasurableSet
-  ae_covers := Filter.Eventually.of_forall fun _ => ⟨1, Set.mem_univ _⟩
-  aedisjoint := Subsingleton.pairwise
-
 theorem fibre_unfold_lint
     (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
     (H : Subgroup G) (hH : IsClosed (H : Set G))

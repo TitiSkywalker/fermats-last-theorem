@@ -258,11 +258,6 @@ def lin (M : Matrix σ σ W) : σ → MvPowerSeries σ W := fun i => ∑ j, M i 
 omit [DecidableEq σ] in
 theorem lin_apply (M : Matrix σ σ W) (i : σ) : lin M i = ∑ j, M i j • (X j : MvPowerSeries σ W) := rfl
 
-theorem coeff_single_lin (M : Matrix σ σ W) (i k : σ) : coeff (Finsupp.single k 1) (lin M i) = M i k := by
-  rw [lin_apply, map_sum]
-  simp only [coeff_smul, coeff_index_single_X, mul_ite, mul_one, mul_zero]
-  rw [Finset.sum_ite_eq Finset.univ k (fun j => M i j), if_pos (Finset.mem_univ k)]
-
 theorem constantCoeff_lin (M : Matrix σ σ W) (i : σ) : constantCoeff (lin M i) = 0 := by
   rw [← coeff_zero_eq_constantCoeff_apply, lin_apply, map_sum]
   refine Finset.sum_eq_zero fun j _ => ?_

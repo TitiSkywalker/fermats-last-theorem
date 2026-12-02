@@ -41,10 +41,6 @@ def toPoint (x : L.AlgPoints hc T) :
 theorem toPoint_injective : Function.Injective (toPoint : L.AlgPoints hc T → _) :=
   fun _ _ h => h
 
-theorem ofPoint_injective :
-    Function.Injective (ofPoint : _ → L.AlgPoints hc T) :=
-  fun _ _ h => h
-
 @[ext] theorem ext {x y : L.AlgPoints hc T} (h : toPoint x = toPoint y) : x = y := h
 
 def equivPoint : L.AlgPoints hc T ≃ SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f where
@@ -79,14 +75,6 @@ theorem toPoint_nsmul (n : ℕ) (x : L.AlgPoints hc T) :
   induction n with
   | zero => rw [zero_nsmul, nsmul_zero]; rfl
   | succ n ih => rw [succ_nsmul, toPoint_add, ih, nsmul_succ]
-
-theorem ofPoint_nsmul (n : ℕ) (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
-    (ofPoint (L.nsmul _ n x) : L.AlgPoints hc T) = n • ofPoint x :=
-  toPoint_injective (by rw [toPoint_nsmul]; rfl)
-
-theorem toPoint_natCast_zsmul (n : ℕ) (x : L.AlgPoints hc T) :
-    toPoint ((n : ℤ) • x) = L.nsmul _ n (toPoint x) := by
-  rw [natCast_zsmul, toPoint_nsmul]
 
 theorem nsmul_eq_zero_iff (n : ℕ) (x : L.AlgPoints hc T) :
     n • x = 0 ↔ L.IsTorsionPoint _ n (toPoint x) := by
@@ -154,10 +142,6 @@ theorem mapPoint_mul (a : T →ₐ[R] T')
     mapPoint a (L.mul _ x y) = L.mul _ (mapPoint a x) (mapPoint a y) :=
   L.mul_natural _ _ _ (specMap_comp_algebraMap a) _ _
 
-theorem mapPoint_one (a : T →ₐ[R] T') :
-    mapPoint (f := f) a (L.one _) = L.one _ :=
-  L.one_natural _ _ _ (specMap_comp_algebraMap a)
-
 def map (a : T →ₐ[R] T') : L.AlgPoints hc T →+ L.AlgPoints hc T' :=
   AddMonoidHom.mk' (fun x => ofPoint (mapPoint a (toPoint x))) fun x y => by
     apply toPoint_injective
@@ -165,15 +149,8 @@ def map (a : T →ₐ[R] T') : L.AlgPoints hc T →+ L.AlgPoints hc T' :=
     rw [toPoint_add]
     exact mapPoint_mul a _ _
 
-theorem toPoint_map (a : T →ₐ[R] T') (x : L.AlgPoints hc T) :
-    toPoint (map a x) = mapPoint a (toPoint x) := rfl
-
 @[simp] theorem toPoint_map_coe (a : T →ₐ[R] T') (x : L.AlgPoints hc T) :
     (toPoint (map a x)).1 = Spec.map (CommRingCat.ofHom a.toRingHom) ≫ (toPoint x).1 := rfl
-
-theorem map_ofPoint (a : T →ₐ[R] T')
-    (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
-    map a (ofPoint x : L.AlgPoints hc T) = ofPoint (mapPoint a x) := rfl
 
 theorem map_id : map (AlgHom.id R T) = AddMonoidHom.id (L.AlgPoints hc T) := by
   refine AddMonoidHom.ext fun x => toPoint_injective (Subtype.ext ?_)
@@ -189,11 +166,6 @@ theorem map_comp (a : T →ₐ[R] T') (b : T' →ₐ[R] T'') :
   rw [toPoint_map_coe, AddMonoidHom.comp_apply, toPoint_map_coe, toPoint_map_coe, ← Category.assoc,
     ← Spec.map_comp, ← CommRingCat.ofHom_comp]
   rfl
-
-theorem isTorsionPoint_toPoint_map (a : T →ₐ[R] T') (n : ℕ) {x : L.AlgPoints hc T}
-    (hx : L.IsTorsionPoint _ n (toPoint x)) : L.IsTorsionPoint _ n (toPoint (map a x)) := by
-  rw [← nsmul_eq_zero_iff] at hx ⊢
-  rw [← map_nsmul, hx, map_zero]
 
 end Map
 
@@ -220,10 +192,6 @@ theorem smul_def (σ : T ≃ₐ[R] T) (x : L.AlgPoints hc T) : σ • x = map (�
 theorem smul_ofPoint (σ : T ≃ₐ[R] T)
     (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap R T))) f) :
     σ • (ofPoint x : L.AlgPoints hc T) = ofPoint (mapPoint (σ : T →ₐ[R] T) x) := rfl
-
-theorem nsmul_smul_eq_zero (σ : T ≃ₐ[R] T) (n : ℕ) {x : L.AlgPoints hc T} (hx : n • x = 0) :
-    n • (σ • x) = 0 := by
-  rw [smul_def, ← map_nsmul, hx, map_zero]
 
 end AlgPoints
 

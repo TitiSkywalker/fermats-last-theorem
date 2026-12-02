@@ -132,16 +132,6 @@ theorem isMaximal_map_of_surjective {R T : Type} [CommRing R] [CommRing T] (φ :
     exact h𝔪.ne_top (top_le_iff.mp (hc.le.trans (sup_le le_rfl hk)))
   · exact h
 
-theorem apply_not_mem_map {R T : Type} [CommRing R] [CommRing T] (φ : R →+* T)
-    (hφ : Function.Surjective φ) (hsq : RingHom.ker φ * RingHom.ker φ = ⊥)
-    (𝔪 : Ideal R) (h𝔪 : 𝔪.IsMaximal) (a : R) (ha : a ∉ 𝔪) : φ a ∉ Ideal.map φ 𝔪 := by
-  intro h
-  rw [Ideal.mem_map_iff_of_surjective φ hφ] at h
-  obtain ⟨m, hm, hma⟩ := h
-  have : a - m ∈ RingHom.ker φ := by rw [RingHom.mem_ker, map_sub, hma, sub_self]
-  have := ker_le_of_isPrime φ hsq 𝔪 h𝔪.isPrime this
-  exact ha (by simpa using 𝔪.add_mem this hm)
-
 theorem isBaseChange_iff_eq_map {𝒪 : Type} [CommRing 𝒪] {K : Type} [Field K] [Algebra 𝒪 K] {π : 𝒪}
     {B B' : Type} [CommRing B] [Algebra 𝒪 B] [CommRing B'] [Algebra 𝒪 B'] (f : B →ₐ[𝒪] B')
     (d : FormalOmega.DeligneDatum (K := K) π B) (d' : FormalOmega.DeligneDatum (K := K) π B') :

@@ -28,47 +28,7 @@ def realEquiv : InfiniteAdeleRing ℚ ≃+* ℝ where
   map_mul' := map_mul _
   map_add' := map_add _
 
-theorem realEquiv_apply (x : InfiniteAdeleRing ℚ) : realEquiv x = StandardKernel.realCoord x := rfl
-
 theorem realEquiv_symm_apply (r : ℝ) : realEquiv.symm r = StandardKernel.ofReal r := rfl
-
-theorem continuous_realCoord : Continuous StandardKernel.realCoord :=
-  (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal Rat.isReal_infinitePlace).continuous.comp
-    (continuous_apply Rat.infinitePlace)
-
-def realHomeo : InfiniteAdeleRing ℚ ≃ₜ ℝ where
-  toEquiv := realEquiv.toEquiv
-  continuous_toFun := continuous_realCoord
-  continuous_invFun := StandardKernel.continuous_ofReal
-
-def ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : E33 :=
-  fun a b => StandardKernel.realCoord ((h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b)
-
-theorem ent_apply (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) (a b : Fin 3) :
-    ent h a b = StandardKernel.realCoord ((h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b) := rfl
-
-theorem of_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent h) = ((StandardKernel.realGL h : GL (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ) := by
-  ext a b; rfl
-
-theorem of_ent_mul (h h' : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent (h * h')) = Matrix.of (ent h) * Matrix.of (ent h') := by
-  rw [of_ent, of_ent, of_ent, map_mul, Units.val_mul]
-
-theorem of_ent_inv (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent h⁻¹) = (Matrix.of (ent h))⁻¹ := by
-  rw [of_ent, of_ent, map_inv, Matrix.coe_units_inv]
-
-theorem det_of_ent_ne_zero (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : (Matrix.of (ent h)).det ≠ 0 := by
-  rw [of_ent]
-  exact Matrix.GeneralLinearGroup.det_ne_zero _
-
-theorem continuous_ent : Continuous ent :=
-  continuous_pi fun a => continuous_pi fun b =>
-    continuous_realCoord.comp (Units.continuous_val.matrix_elem a b)
-
-theorem archEntries_archInclN (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    SlabL2.archEntries (archInclN (Fin 3) ℚ h) = ent h := rfl
 
 def toGinf : GL (Fin 3) ℝ →* GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Matrix.GeneralLinearGroup.map (realEquiv.symm : ℝ ≃+* InfiniteAdeleRing ℚ).toRingHom
@@ -79,22 +39,6 @@ def liftE (e : E33) (he : (Matrix.of e).det ≠ 0) : GL (Fin 3) (InfiniteAdeleRi
 theorem coe_liftE (e : E33) (he : (Matrix.of e).det ≠ 0) (a b : Fin 3) :
     (liftE e he : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b = StandardKernel.ofReal (e a b) := rfl
 
-theorem ent_liftE (e : E33) (he : (Matrix.of e).det ≠ 0) : ent (liftE e he) = e := by
-  funext a b
-  rw [ent_apply, coe_liftE, realCoord_ofReal]
-
-theorem realGL_toGinf (u : GL (Fin 3) ℝ) : StandardKernel.realGL (toGinf u) = u := by
-  ext a b
-  exact realCoord_ofReal _
-
-theorem toGinf_realGL (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : toGinf (StandardKernel.realGL h) = h := by
-  ext a b
-  exact StandardKernel.ofReal_realCoord _
-
-theorem liftE_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : liftE (ent h) (det_of_ent_ne_zero h) = h := by
-  refine Units.ext (Matrix.ext fun a b => ?_)
-  rw [coe_liftE, ent_apply, StandardKernel.ofReal_realCoord]
-
 theorem archRealLift3_eq (e : E33) (he : (Matrix.of e).det ≠ 0) :
     WhittakerBlock.archRealLift3 e = archInclN (Fin 3) ℚ (liftE e he) := by
   have hval : WhittakerBlock.archRealMat3 e =
@@ -104,58 +48,6 @@ theorem archRealLift3_eq (e : E33) (he : (Matrix.of e).det ≠ 0) :
   unfold WhittakerBlock.archRealLift3
   rw [dif_pos hu]
   exact Units.ext (by rw [hu.unit_spec, hval])
-
-theorem archInclN_eq_archRealLift3 (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    archInclN (Fin 3) ℚ h = WhittakerBlock.archRealLift3 (ent h) := by
-  rw [archRealLift3_eq (ent h) (det_of_ent_ne_zero h), liftE_ent]
-
-theorem continuous_archInclN : Continuous (archInclN (Fin 3) ℚ) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_matrix fun i j => ?_
-    show Continuous fun a : GL (Fin 3) (InfiniteAdeleRing ℚ) =>
-      (((a : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) i j,
-        (1 : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j) : AdeleRing (𝓞 ℚ) ℚ)
-    exact (Units.continuous_val.matrix_elem i j).prodMk continuous_const
-  · refine continuous_matrix fun i j => ?_
-    show Continuous fun a : GL (Fin 3) (InfiniteAdeleRing ℚ) =>
-      ((((a⁻¹ : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) i j,
-        (1 : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j) : AdeleRing (𝓞 ℚ) ℚ)
-    exact (Units.continuous_coe_inv.matrix_elem i j).prodMk continuous_const
-
-theorem continuous_toGinf : Continuous toGinf :=
-  Continuous.units_map _
-    ((continuous_id.matrix_map StandardKernel.continuous_ofReal :
-      Continuous fun m : Matrix (Fin 3) (Fin 3) ℝ => m.map StandardKernel.ofReal))
-
-theorem continuous_liftE_subtype {T : Set E33} (hTloc : T ⊆ {m | (Matrix.of m).det ≠ 0}) :
-    Continuous fun x : T => liftE x.1 (hTloc x.2) := by
-  refine continuous_toGinf.comp ?_
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · exact continuous_subtype_val
-  · have hfun : (fun x : T => (((Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of x.1) (hTloc x.2))⁻¹ :
-        GL (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ)) = fun x : T => (Matrix.of x.1)⁻¹ :=
-      funext fun x => Matrix.coe_units_inv _
-    rw [hfun]
-    refine continuous_iff_continuousAt.mpr fun x => ?_
-    have hdet : IsUnit (Matrix.of x.1).det := isUnit_iff_ne_zero.mpr (hTloc x.2)
-    have hc : ContinuousAt Ring.inverse (Matrix.of x.1).det := by
-      simpa using NormedRing.inverse_continuousAt hdet.unit
-    exact (continuousAt_matrix_inv (Matrix.of x.1) hc).comp (f := fun x : T => Matrix.of x.1)
-      continuous_subtype_val.continuousAt
-
-theorem isCompact_preimage_ent {T : Set E33} (hT : IsCompact T) (hTloc : T ⊆ {m | (Matrix.of m).det ≠ 0}) :
-    IsCompact (ent ⁻¹' T) := by
-  haveI : CompactSpace T := isCompact_iff_compactSpace.mp hT
-  have hj := continuous_liftE_subtype hTloc
-  have hsub : ent ⁻¹' T ⊆ Set.range fun x : T => liftE x.1 (hTloc x.2) := by
-    intro a ha
-    exact ⟨⟨ent a, ha⟩, liftE_ent a⟩
-  exact (isCompact_range hj).of_isClosed_subset (hT.isClosed.preimage continuous_ent) hsub
-
-theorem hasCompactSupport_comp_ent {β : E33 → ℂ} (hβ : SlabL2.IsSmoothArchFactor β) :
-    HasCompactSupport fun h => β (ent h) :=
-  (isCompact_preimage_ent hβ.2.1 hβ.2.2).of_isClosed_subset (isClosed_tsupport _)
-    (closure_minimal (fun _ ha => subset_closure ha) ((isClosed_tsupport β).preimage continuous_ent))
 
 def dirE (i j : Fin 3) (s : ℝ) : E33 :=
   fun a b => (if a = b then (1 : ℝ) else 0) + if a = i ∧ b = j then s else 0
@@ -169,9 +61,6 @@ theorem of_dirE (i j : Fin 3) (s : ℝ) : Matrix.of (dirE i j s) = 1 + s • Mat
   · rw [if_pos h, if_pos ⟨h.1.symm, h.2.symm⟩]
   · rw [if_neg h, if_neg fun h' => h ⟨h'.1.symm, h'.2.symm⟩]
 
-theorem dirE_zero (i j : Fin 3) : Matrix.of (dirE i j 0) = 1 := by
-  rw [of_dirE, zero_smul, add_zero]
-
 theorem of_dirE_mul_of_dirE (i j : Fin 3) (s t : ℝ) :
     Matrix.of (dirE i j s) * Matrix.of (dirE i j t) =
       1 + (s + t) • Matrix.single i j (1 : ℝ) + (s * t) • (Matrix.single i j (1 : ℝ) * Matrix.single i j 1) := by
@@ -179,22 +68,6 @@ theorem of_dirE_mul_of_dirE (i j : Fin 3) (s t : ℝ) :
   abel
 
 def invParam (i j : Fin 3) (s : ℝ) : ℝ := if i = j then -s / (1 + s) else -s
-
-theorem invParam_zero (i j : Fin 3) : invParam i j 0 = 0 := by
-  simp [invParam]
-
-theorem of_dirE_mul_of_dirE_invParam (i j : Fin 3) {s : ℝ} (hs : 1 + s ≠ 0) :
-    Matrix.of (dirE i j s) * Matrix.of (dirE i j (invParam i j s)) = 1 := by
-  rw [of_dirE_mul_of_dirE]
-  by_cases hij : i = j
-  · subst hij
-    have hσ : s + invParam i i s = -(s * invParam i i s) := by
-      simp only [invParam, if_true]
-      field_simp
-      ring
-    rw [Matrix.single_mul_single_same, mul_one, hσ, neg_smul, add_assoc, neg_add_cancel, add_zero]
-  · have hσ : s + invParam i j s = 0 := by simp [invParam, hij]
-    rw [Matrix.single_mul_single_of_ne (h := Ne.symm hij), hσ, zero_smul, smul_zero, add_zero, add_zero]
 
 theorem of_dirE_invParam_mul_of_dirE (i j : Fin 3) {s : ℝ} (hs : 1 + s ≠ 0) :
     Matrix.of (dirE i j (invParam i j s)) * Matrix.of (dirE i j s) = 1 := by
@@ -215,16 +88,6 @@ theorem det_of_dirE_ne_zero (i j : Fin 3) {s : ℝ} (hs : 1 + s ≠ 0) : (Matrix
   rw [Matrix.det_mul, h0, mul_zero, Matrix.det_one] at h
   exact zero_ne_one h
 
-theorem det_of_dirE_invParam_ne_zero (i j : Fin 3) {s : ℝ} (hs : 1 + s ≠ 0) :
-    (Matrix.of (dirE i j (invParam i j s))).det ≠ 0 := by
-  intro h0
-  have h := congrArg Matrix.det (of_dirE_invParam_mul_of_dirE i j hs)
-  rw [Matrix.det_mul, h0, zero_mul, Matrix.det_one] at h
-  exact zero_ne_one h
-
-def lineElt (i j : Fin 3) (s : ℝ) (hs : 1 + s ≠ 0) : GL (Fin 3) (InfiniteAdeleRing ℚ) :=
-  liftE (dirE i j s) (det_of_dirE_ne_zero i j hs)
-
 theorem liftE_mul_liftE (e e' : E33) (he : (Matrix.of e).det ≠ 0) (he' : (Matrix.of e').det ≠ 0)
     (hee' : (Matrix.of e * Matrix.of e').det ≠ 0) :
     liftE e he * liftE e' he' = liftE (fun a b => (Matrix.of e * Matrix.of e') a b) hee' := by
@@ -233,51 +96,8 @@ theorem liftE_mul_liftE (e e' : E33) (he : (Matrix.of e).det ≠ 0) (he' : (Matr
   congr 1
   exact Units.ext rfl
 
-theorem lineElt_inv (i j : Fin 3) (s : ℝ) (hs : 1 + s ≠ 0) :
-    (lineElt i j s hs)⁻¹ = liftE (dirE i j (invParam i j s)) (det_of_dirE_invParam_ne_zero i j hs) := by
-  refine inv_eq_of_mul_eq_one_right ?_
-  unfold lineElt liftE
-  rw [← map_mul]
-  convert map_one toGinf
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_one]
-  exact of_dirE_mul_of_dirE_invParam i j hs
-
-def shear (i j : Fin 3) (t : ℝ) (m : E33) : E33 :=
-  fun a b => m a b + t * (if a = i then m j b else 0)
-
 def rowDir (i j : Fin 3) (m : E33) : E33 :=
   fun a b => if a = i then m j b else 0
-
-theorem shear_eq (i j : Fin 3) (t : ℝ) (m : E33) : shear i j t m = m + t • rowDir i j m := by
-  funext a b
-  simp [shear, rowDir]
-
-theorem of_dirE_mul (i j : Fin 3) (t : ℝ) (m : E33) :
-    (fun a b => (Matrix.of (dirE i j t) * Matrix.of m) a b) = shear i j t m := by
-  funext a b
-  rw [of_dirE, add_mul, one_mul, Matrix.add_apply, Matrix.of_apply, Matrix.smul_mul, Matrix.smul_apply,
-    smul_eq_mul, shear]
-  congr 1
-  by_cases ha : a = i
-  · subst ha
-    rw [Matrix.single_mul_apply_same, one_mul, if_pos rfl, Matrix.of_apply]
-  · rw [Matrix.single_mul_apply_of_ne (h := ha), if_neg ha]
-
-theorem ent_liftE_mul (e : E33) (he : (Matrix.of e).det ≠ 0) (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    ent (liftE e he * h) = fun a b => (Matrix.of e * Matrix.of (ent h)) a b := by
-  have := of_ent_mul (liftE e he) h
-  rw [ent_liftE] at this
-  funext a b
-  rw [← Matrix.of_apply (ent (liftE e he * h)) a b, this]
-
-theorem ent_lineElt_inv_mul (i j : Fin 3) (s : ℝ) (hs : 1 + s ≠ 0) (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    ent ((lineElt i j s hs)⁻¹ * h) = shear i j (invParam i j s) (ent h) := by
-  rw [lineElt_inv, ent_liftE_mul, of_dirE_mul]
-
-theorem archRealLift3_dirE (i j : Fin 3) (s : ℝ) (hs : 1 + s ≠ 0) :
-    WhittakerBlock.archRealLift3 (dirE i j s) = archInclN (Fin 3) ℚ (lineElt i j s hs) :=
-  archRealLift3_eq _ _
 
 def rowDirL (i j : Fin 3) : E33 →L[ℝ] E33 :=
   LinearMap.toContinuousLinearMap
@@ -288,36 +108,11 @@ def rowDirL (i j : Fin 3) : E33 →L[ℝ] E33 :=
 
 theorem rowDirL_apply (i j : Fin 3) (m : E33) : rowDirL i j m = rowDir i j m := rfl
 
-theorem norm_rowDir_le (i j : Fin 3) (m : E33) : ‖rowDir i j m‖ ≤ ‖m‖ := by
-  refine (pi_norm_le_iff_of_nonneg (norm_nonneg m)).mpr fun a => ?_
-  refine (pi_norm_le_iff_of_nonneg (norm_nonneg m)).mpr fun b => ?_
-  simp only [rowDir]
-  split_ifs with ha
-  · exact (norm_le_pi_norm (m j) b).trans (norm_le_pi_norm m j)
-  · rw [norm_zero]; exact norm_nonneg m
-
 def leftDeriv (i j : Fin 3) (β : E33 → ℂ) : E33 → ℂ :=
   fun m => -(fderiv ℝ β m (rowDir i j m))
 
 theorem leftDeriv_apply (i j : Fin 3) (β : E33 → ℂ) (m : E33) :
     leftDeriv i j β m = -(fderiv ℝ β m (rowDir i j m)) := rfl
-
-theorem support_leftDeriv_subset (i j : Fin 3) (β : E33 → ℂ) :
-    Function.support (leftDeriv i j β) ⊆ tsupport β := by
-  intro m hm
-  by_contra h
-  exact hm (by rw [leftDeriv_apply, fderiv_of_notMem_tsupport ℝ h, ContinuousLinearMap.zero_apply, neg_zero])
-
-theorem tsupport_leftDeriv_subset (i j : Fin 3) (β : E33 → ℂ) : tsupport (leftDeriv i j β) ⊆ tsupport β :=
-  closure_minimal (support_leftDeriv_subset i j β) (isClosed_tsupport β)
-
-theorem isSmoothArchFactor_leftDeriv (i j : Fin 3) {β : E33 → ℂ} (hβ : SlabL2.IsSmoothArchFactor β) :
-    SlabL2.IsSmoothArchFactor (leftDeriv i j β) := by
-  refine ⟨?_, ?_, (tsupport_leftDeriv_subset i j β).trans hβ.2.2⟩
-  · have h1 : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ β) := hβ.1.fderiv_right (by norm_cast)
-    have h2 : ContDiff ℝ (⊤ : ℕ∞) fun m : E33 => rowDirL i j m := (rowDirL i j).contDiff
-    exact (h1.clm_apply h2).neg
-  · exact HasCompactSupport.of_support_subset_isCompact hβ.2.1 (support_leftDeriv_subset i j β)
 
 theorem one_add_ne_zero_of_abs_le {s : ℝ} (hs : |s| ≤ 1 / 2) : 1 + s ≠ 0 := by
   have := neg_abs_le s
@@ -332,41 +127,12 @@ def omega1 (β : E33 → ℂ) : E33 → ℂ := fun m => ∑ i : Fin 3, leftDeriv
 
 def omega2 (β : E33 → ℂ) : E33 → ℂ := fun m => ∑ i : Fin 3, ∑ j : Fin 3, leftDeriv i j (leftDeriv j i β) m
 
-def omega3 (β : E33 → ℂ) : E33 → ℂ :=
-  fun m => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, leftDeriv i j (leftDeriv j k (leftDeriv k i β)) m
-
 def invLocus : Set E33 := {m | (Matrix.of m).det ≠ 0}
 
 theorem isOpen_invLocus : IsOpen invLocus := by
   have hc : Continuous fun e : E33 => (Matrix.of e).det :=
     (continuous_id : Continuous fun e : E33 => (Matrix.of e : Matrix (Fin 3) (Fin 3) ℝ)).matrix_det
   exact isOpen_ne_fun hc continuous_const
-
-theorem ent_mem_invLocus (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : ent h ∈ invLocus := det_of_ent_ne_zero h
-
-theorem continuous_archComponent3 : Continuous (archComponent3 (𝓞 ℚ) ℚ) :=
-  Continuous.units_map _ ((continuous_id.matrix_map (AdelicLevel.continuous_adeleArch (𝓞 ℚ) ℚ) :
-    Continuous fun m : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ) => m.map (AdelicLevel.adeleArch (𝓞 ℚ) ℚ)))
-
-theorem archEntries_eq_ent (g : AdelicGL 3 (𝓞 ℚ) ℚ) : SlabL2.archEntries g = ent (archComponent3 (𝓞 ℚ) ℚ g) := by
-  funext a b
-  change SlabL2.realCoordinate ((g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) a b).1 =
-    StandardKernel.realCoord (AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) a b))
-  rw [AdelicLevel.adeleArch_apply]
-  rfl
-
-theorem continuous_archEntries : Continuous (SlabL2.archEntries) := by
-  have : SlabL2.archEntries = fun g => ent (archComponent3 (𝓞 ℚ) ℚ g) := funext archEntries_eq_ent
-  rw [this]
-  exact continuous_ent.comp continuous_archComponent3
-
-theorem archEntries_mem_invLocus (g : AdelicGL 3 (𝓞 ℚ) ℚ) : SlabL2.archEntries g ∈ invLocus := by
-  rw [archEntries_eq_ent]
-  exact ent_mem_invLocus _
-
-theorem continuous_comp_archEntries {f : E33 → ℂ} (hf : ContinuousOn f invLocus) :
-    Continuous fun g : AdelicGL 3 (𝓞 ℚ) ℚ => f (SlabL2.archEntries g) :=
-  hf.comp_continuous continuous_archEntries archEntries_mem_invLocus
 
 def omega3T (f : E33 → ℂ) : E33 → ℂ :=
   fun m => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, leftDeriv k i (leftDeriv j k (leftDeriv i j f)) m
@@ -379,9 +145,6 @@ theorem of_idE : Matrix.of idE = (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
 theorem idE_mem_invLocus : idE ∈ invLocus := by
   show (Matrix.of idE).det ≠ 0
   rw [of_idE, Matrix.det_one]; exact one_ne_zero
-
-theorem dirE_eq_zero_add (i j : Fin 3) : dirE i j 0 = idE := by
-  funext a b; simp [dirE, idE]
 
 def stdE (i j : Fin 3) : E33 := fun a b => if a = i ∧ b = j then 1 else 0
 
@@ -765,8 +528,6 @@ theorem casimir3_eq_neg_omega3T_chart {F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (h
     exact hsymm3 _ _ _
   rw [e1, e2, e3, e4]
   abel
-
-theorem chart_eq_archChart : chart = SlabL2.archChart := rfl
 
 end LanglandsTunnell.CubicInduction.ArchConvCalculus
 

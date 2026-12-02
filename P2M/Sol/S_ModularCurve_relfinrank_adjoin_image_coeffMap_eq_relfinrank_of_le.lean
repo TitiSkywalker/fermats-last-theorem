@@ -19,12 +19,6 @@ variable {k : Type*} [Field k] {K : Type*} [Field K] [Algebra k K]
 abbrev ι (k K : Type*) [Field k] [Field K] [Algebra k K] : LaurentSeries k →+* LaurentSeries K :=
   coeffMap (algebraMap k K)
 
-theorem ι_injective : Function.Injective (ι k K) := by
-  intro x y h
-  ext t
-  have := congrArg (fun z => HahnSeries.coeff z t) h
-  simpa [coeffMap_coeff] using this
-
 theorem smul_ι (a : k) (x : LaurentSeries k) : algebraMap k K a • ι k K x = ι k K (a • x) := by
   ext t
   simp [coeffMap_coeff, Algebra.smul_def]
@@ -80,10 +74,6 @@ theorem smul_mem_intermediateField (E : IntermediateField k (LaurentSeries k)) (
     c • x ∈ E := by
   rw [← algebraMap_mul_eq_smul]
   exact E.mul_mem (E.algebraMap_mem c) hx
-
-theorem algebraMap_smul_eq (c : k) (z : LaurentSeries K) : algebraMap k K c • z = c • z := by
-  ext t
-  simp [Algebra.smul_def]
 
 theorem smul_mul_assoc' (a : K) (x y : LaurentSeries K) : (a • x) * y = a • (x * y) := by
   rw [← HahnSeries.C_mul_eq_smul, ← HahnSeries.C_mul_eq_smul, mul_assoc]

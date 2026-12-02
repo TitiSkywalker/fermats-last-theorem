@@ -102,12 +102,6 @@ theorem j_mem_FF' : jqModC K ∈ FF' K N H' ℓ :=
 theorem JJ_le_FF : JJ K ≤ FF K N H' :=
   adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr (j_mem_FF K N H'))
 
-theorem JJ_le_FF' : JJ K ≤ FF' K N H' ℓ :=
-  adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr (j_mem_FF' K N H' ℓ))
-
-theorem FF_le_FF' : FF K N H' ≤ FF' K N H' ℓ :=
-  qExpFunctionFieldC_mono K inf_le_left
-
 theorem FFβ_le_FF' (hβ : HeckeBetaModLHDefined K N H' ℓ) : FFβ K N H' ℓ ≤ FF' K N H' ℓ := by
   rintro x ⟨y, hy, rfl⟩
   exact hβ y hy

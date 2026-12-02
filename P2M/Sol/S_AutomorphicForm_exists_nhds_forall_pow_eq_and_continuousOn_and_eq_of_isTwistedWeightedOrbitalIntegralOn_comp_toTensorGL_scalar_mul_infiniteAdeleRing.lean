@@ -67,38 +67,6 @@ theorem isUnit_sub_of_isRegularSemisimple (T : GL (Fin 2) R)
   rw [h] at h2
   exact (IsUnit.mul_iff.mp h2).1
 
-theorem diag_comm {x y : GL (Fin 2) R} (hx : IsDiag x) (hy : IsDiag y) : x * y = y * x := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j
-  · simp only [Fin.zero_eta, Fin.isValue, val_mul_apply, hx.1, hy.1, hx.2, hy.2, mul_zero, zero_mul, add_zero]
-    exact mul_comm _ _
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, mul_zero, zero_mul, add_zero]
-  · simp only [Fin.zero_eta, Fin.isValue, Fin.mk_one, val_mul_apply, hx.2, hy.2, mul_zero, zero_mul, add_zero]
-  · simp only [Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, hx.2, hy.2, mul_zero, zero_mul, zero_add]
-    exact mul_comm _ _
-
-theorem isDiag_mul {x y : GL (Fin 2) R} (hx : IsDiag x) (hy : IsDiag y) : IsDiag (x * y) := by
-  constructor
-  · rw [val_mul_apply, hx.1, hy.1, mul_zero, zero_mul, add_zero]
-  · rw [val_mul_apply, hx.2, hy.2, mul_zero, zero_mul, add_zero]
-
-theorem isUnit_diag_entries {x : GL (Fin 2) R} (hx : IsDiag x) :
-    IsUnit ((x : Matrix (Fin 2) (Fin 2) R) 0 0) ∧ IsUnit ((x : Matrix (Fin 2) (Fin 2) R) 1 1) := by
-  have hdet : IsUnit (x : Matrix (Fin 2) (Fin 2) R).det := by
-    rw [← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.isUnit _
-  rw [Matrix.det_fin_two, hx.1, zero_mul, sub_zero] at hdet
-  exact ⟨isUnit_of_mul_isUnit_left hdet, isUnit_of_mul_isUnit_right hdet⟩
-
-theorem isDiag_inv {x : GL (Fin 2) R} (hx : IsDiag x) : IsDiag x⁻¹ := by
-  obtain ⟨h00, h11⟩ := isUnit_diag_entries hx
-  have hone := congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R)) (mul_inv_cancel x)
-  have e01 := congrFun (congrFun hone 0) 1
-  have e10 := congrFun (congrFun hone 1) 0
-  rw [val_mul_apply, hx.1, zero_mul, add_zero, Units.val_one, Matrix.one_apply_ne (by decide)] at e01
-  rw [val_mul_apply, hx.2, zero_mul, zero_add, Units.val_one, Matrix.one_apply_ne (by decide)] at e10
-  exact ⟨(h00.mul_right_eq_zero).mp e01, (h11.mul_right_eq_zero).mp e10⟩
-
 def mkDiag (a b : Rˣ) : GL (Fin 2) R where
   val := !![(a : R), 0; 0, (b : R)]
   inv := !![((a⁻¹ : Rˣ) : R), 0; 0, ((b⁻¹ : Rˣ) : R)]
@@ -116,65 +84,7 @@ def mkDiag (a b : Rˣ) : GL (Fin 2) R where
 @[scoped simp] theorem mkDiag_apply11 (a b : Rˣ) :
     ((mkDiag a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 1 = b := rfl
 
-theorem coe_mkDiag_inv (a b : Rˣ) :
-    (((mkDiag a b)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = !![((a⁻¹ : Rˣ) : R), 0; 0, ((b⁻¹ : Rˣ) : R)] :=
-  rfl
-
-theorem mkDiag_inv_apply00 (a b : Rˣ) :
-    (((mkDiag a b)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 0 = ((a⁻¹ : Rˣ) : R) := rfl
-theorem mkDiag_inv_apply11 (a b : Rˣ) :
-    (((mkDiag a b)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 1 = ((b⁻¹ : Rˣ) : R) := rfl
-
-theorem isDiag_mkDiag (a b : Rˣ) : IsDiag (mkDiag a b) := ⟨rfl, rfl⟩
-
 end generic
-
-theorem weight_diag_mul {F : Type*} [NormedField F] (d y : GL (Fin 2) F) (hd : IsDiag d) :
-    LocalWeight.weight (d * y) = LocalWeight.weight y := by
-  have hdet : (d : Matrix (Fin 2) (Fin 2) F).det ≠ 0 := by
-    rw [← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.ne_zero _
-  have hdet' : (d : Matrix (Fin 2) (Fin 2) F).det =
-      (d : Matrix (Fin 2) (Fin 2) F) 0 0 * (d : Matrix (Fin 2) (Fin 2) F) 1 1 := by
-    rw [Matrix.det_fin_two, hd.1, hd.2, mul_zero, sub_zero]
-  rw [hdet'] at hdet
-  obtain ⟨h0, h1⟩ := mul_ne_zero_iff.mp hdet
-  have n0 : 0 < ‖(d : Matrix (Fin 2) (Fin 2) F) 0 0‖ := norm_pos_iff.mpr h0
-  have n1 : 0 < ‖(d : Matrix (Fin 2) (Fin 2) F) 1 1‖ := norm_pos_iff.mpr h1
-  unfold LocalWeight.weight AdelicHeight.rowMaxNorm
-  simp only [val_mul_apply, hd.1, hd.2, zero_mul, add_zero, zero_add, norm_mul, Units.val_mul, Matrix.det_mul,
-    hdet']
-  rw [← mul_max_of_nonneg _ _ n0.le, ← mul_max_of_nonneg _ _ n1.le]
-  congr 1
-  field_simp
-
-theorem continuous_weight {F : Type*} [NormedField F] :
-    Continuous (LocalWeight.weight : GL (Fin 2) F → ℝ) := by
-  have hc : Continuous fun x : GL (Fin 2) F => (x : Matrix (Fin 2) (Fin 2) F) := Units.continuous_val
-  have he : ∀ i j : Fin 2, Continuous fun x : GL (Fin 2) F => (x : Matrix (Fin 2) (Fin 2) F) i j :=
-    fun i j => (continuous_apply j).comp ((continuous_apply i).comp hc)
-  have hdet : Continuous fun x : GL (Fin 2) F => ‖(x : Matrix (Fin 2) (Fin 2) F).det‖ := (hc.matrix_det).norm
-  have htop : Continuous fun x : GL (Fin 2) F =>
-      max ‖(x : Matrix (Fin 2) (Fin 2) F) 0 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) 0 1‖ :=
-    ((he 0 0).norm).max ((he 0 1).norm)
-  have hbot : Continuous fun x : GL (Fin 2) F =>
-      NumberField.AdelicHeight.rowMaxNorm (x : Matrix (Fin 2) (Fin 2) F) :=
-    ((he 1 0).norm).max ((he 1 1).norm)
-  have hdet0 : ∀ x : GL (Fin 2) F, ‖(x : Matrix (Fin 2) (Fin 2) F).det‖ ≠ 0 := fun x =>
-    (norm_pos_iff.mpr (Matrix.isUnits_det_units x).ne_zero).ne'
-  have htop0 : ∀ x : GL (Fin 2) F,
-      max ‖(x : Matrix (Fin 2) (Fin 2) F) 0 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) 0 1‖ ≠ 0 := by
-    intro x h0
-    have h00 : (x : Matrix (Fin 2) (Fin 2) F) 0 0 = 0 :=
-      norm_eq_zero.mp (le_antisymm (le_trans (le_max_left _ _) h0.le) (norm_nonneg _))
-    have h01 : (x : Matrix (Fin 2) (Fin 2) F) 0 1 = 0 :=
-      norm_eq_zero.mp (le_antisymm (le_trans (le_max_right _ _) h0.le) (norm_nonneg _))
-    have hd : (x : Matrix (Fin 2) (Fin 2) F).det = 0 := by
-      rw [Matrix.det_fin_two, h00, h01, zero_mul, zero_mul, sub_zero]
-    exact (Matrix.isUnits_det_units x).ne_zero hd
-  unfold AutomorphicForm.LocalWeight.weight
-  exact continuous_const.mul
-    (((htop.mul hbot).div hdet hdet0).log fun x =>
-      div_ne_zero (mul_ne_zero (htop0 x) (NumberField.AdelicHeight.rowMaxNorm_pos x).ne') (hdet0 x))
 
 section sigma
 
@@ -236,12 +146,6 @@ theorem sigmaGL_toTensorGL (σ : L ≃ₐ[K] L) (γ : GL (Fin 2) A) :
   ext i j
   rw [sigmaGL_apply, toTensorGL_apply, sigmaTensor_one_tmul]
 
-theorem isDiag_sigmaGL (σ : L ≃ₐ[K] L) {x : GL (Fin 2) (L ⊗[K] A)} (hx : IsDiag x) :
-    IsDiag (sigmaGL K L A σ x) := by
-  constructor
-  · rw [sigmaGL_apply, hx.1, map_zero]
-  · rw [sigmaGL_apply, hx.2, map_zero]
-
 theorem sigmaGL_iterate_finrank [FiniteDimensional K L] (σ : L ≃ₐ[K] L) (x : GL (Fin 2) (L ⊗[K] A)) :
     (⇑(sigmaGL K L A σ))^[Module.finrank K L] x = x := by
   have hdvd : orderOf σ ∣ Module.finrank K L := by
@@ -296,66 +200,6 @@ theorem P_succ' (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] A)) (n : ℕ) :
 def Nm (σ : L ≃ₐ[K] L) (n : ℕ) (x : L ⊗[K] A) : L ⊗[K] A :=
   ((List.range n).map fun i => (⇑(sigmaTensor K L A σ))^[i] x).prod
 
-theorem Nm_succ (σ : L ≃ₐ[K] L) (n : ℕ) (x : L ⊗[K] A) :
-    Nm K L A σ (n + 1) x = Nm K L A σ n x * (⇑(sigmaTensor K L A σ))^[n] x := by
-  simp only [Nm, List.range_succ, List.map_append, List.map_singleton, List.prod_append, List.prod_singleton]
-
-theorem sigmaTensor_iterate_mul (σ : L ≃ₐ[K] L) (k : ℕ) (x y : L ⊗[K] A) :
-    (⇑(sigmaTensor K L A σ))^[k] (x * y) = (⇑(sigmaTensor K L A σ))^[k] x * (⇑(sigmaTensor K L A σ))^[k] y := by
-  induction k with
-  | zero => rfl
-  | succ k ih => simp only [Function.iterate_succ_apply', ih, map_mul]
-
-theorem sigmaTensor_iterate_one (σ : L ≃ₐ[K] L) (k : ℕ) :
-    (⇑(sigmaTensor K L A σ))^[k] (1 : L ⊗[K] A) = 1 :=
-  Function.iterate_fixed (map_one _) k
-
-theorem sigmaTensor_iterate_zero (σ : L ≃ₐ[K] L) (k : ℕ) :
-    (⇑(sigmaTensor K L A σ))^[k] (0 : L ⊗[K] A) = 0 :=
-  Function.iterate_fixed (map_zero _) k
-
-theorem Nm_mul (σ : L ≃ₐ[K] L) (n : ℕ) (x y : L ⊗[K] A) :
-    Nm K L A σ n (x * y) = Nm K L A σ n x * Nm K L A σ n y := by
-  induction n with
-  | zero => simp [Nm]
-  | succ n ih => rw [Nm_succ, Nm_succ, Nm_succ, ih, sigmaTensor_iterate_mul]; ring
-
-theorem Nm_one (σ : L ≃ₐ[K] L) (n : ℕ) : Nm K L A σ n (1 : L ⊗[K] A) = 1 := by
-  induction n with
-  | zero => simp [Nm]
-  | succ n ih => rw [Nm_succ, ih, sigmaTensor_iterate_one, one_mul]
-
-theorem isUnit_Nm (σ : L ≃ₐ[K] L) (n : ℕ) {x : L ⊗[K] A} (hx : IsUnit x) : IsUnit (Nm K L A σ n x) := by
-  obtain ⟨u, rfl⟩ := hx
-  have h : Nm K L A σ n (u : L ⊗[K] A) * Nm K L A σ n ((u⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) = 1 := by
-    rw [← Nm_mul, Units.mul_inv, Nm_one]
-  exact isUnit_iff_exists_inv.mpr ⟨_, h⟩
-
-theorem P_entries (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] A)) (hδ : IsDiag δ) (n : ℕ) :
-    IsDiag (P K L A σ δ n) ∧
-    ((P K L A σ δ n : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 0 =
-      Nm K L A σ n ((δ : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 0) ∧
-    ((P K L A σ δ n : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 1 =
-      Nm K L A σ n ((δ : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 1) := by
-  induction n with
-  | zero =>
-    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
-    · simp [P]
-    · simp [P]
-    · simp [P, Nm]
-    · simp [P, Nm]
-  | succ n ih =>
-    obtain ⟨⟨ih01, ih10⟩, ih00, ih11⟩ := ih
-    have e01 : (((⇑(sigmaGL K L A σ))^[n] δ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 1 = 0 := by
-      rw [sigmaGL_iterate_apply, hδ.1, sigmaTensor_iterate_zero]
-    have e10 : (((⇑(sigmaGL K L A σ))^[n] δ : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 0 = 0 := by
-      rw [sigmaGL_iterate_apply, hδ.2, sigmaTensor_iterate_zero]
-    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
-    · rw [P_succ, val_mul_apply, ih01, e01, mul_zero, zero_mul, add_zero]
-    · rw [P_succ, val_mul_apply, ih10, e10, mul_zero, zero_mul, add_zero]
-    · rw [P_succ, val_mul_apply, ih00, e10, mul_zero, add_zero, sigmaGL_iterate_apply, Nm_succ]
-    · rw [P_succ, val_mul_apply, ih11, e01, mul_zero, zero_add, sigmaGL_iterate_apply, Nm_succ]
-
 theorem commute_of_normString_eq [FiniteDimensional K L] (σ : L ≃ₐ[K] L) (δ : GL (Fin 2) (L ⊗[K] A))
     (γ : GL (Fin 2) A) (h : normString K L A σ δ = toTensorGL K L A γ) :
     toTensorGL K L A γ * δ = δ * toTensorGL K L A γ := by
@@ -386,20 +230,6 @@ theorem mul_normString_comm [FiniteDimensional K L] (σ : L ≃ₐ[K] L) (δ t :
   exact h.symm
 
 variable {K L A}
-
-theorem mem_twistedCentralizer_conj [FiniteDimensional K L] (σ : L ≃ₐ[K] L)
-    (δ g t : GL (Fin 2) (L ⊗[K] A)) (hg : IsDiag g) (hg' : IsDiag g⁻¹) (htd : IsDiag t)
-    (ht : t ∈ twistedCentralizer K L A σ δ) :
-    t ∈ twistedCentralizer K L A σ (g⁻¹ * δ * sigmaGL K L A σ g) := by
-  rw [mem_sigmaCentralizer_iff] at ht ⊢
-  have h1 : t * g⁻¹ = g⁻¹ * t := diag_comm htd hg'
-  have h2 : sigmaGL K L A σ g * (sigmaGL K L A σ t)⁻¹ = (sigmaGL K L A σ t)⁻¹ * sigmaGL K L A σ g :=
-    diag_comm (isDiag_sigmaGL K L A σ hg) (isDiag_inv (isDiag_sigmaGL K L A σ htd))
-  calc t * (g⁻¹ * δ * sigmaGL K L A σ g) * (sigmaGL K L A σ t)⁻¹
-      = (t * g⁻¹) * δ * (sigmaGL K L A σ g * (sigmaGL K L A σ t)⁻¹) := by group
-    _ = (g⁻¹ * t) * δ * ((sigmaGL K L A σ t)⁻¹ * sigmaGL K L A σ g) := by rw [h1, h2]
-    _ = g⁻¹ * (t * δ * (sigmaGL K L A σ t)⁻¹) * sigmaGL K L A σ g := by group
-    _ = g⁻¹ * δ * sigmaGL K L A σ g := by rw [ht]
 
 end sigma
 

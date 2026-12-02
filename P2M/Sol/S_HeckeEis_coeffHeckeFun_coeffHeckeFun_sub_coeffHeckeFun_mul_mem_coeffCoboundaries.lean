@@ -20,21 +20,8 @@ section Entries
 
 variable (N ℓ : ℕ) [NeZero ℓ]
 
-theorem conj_apply00 (u : ↥(heckeUpper N ℓ)) :
-    ((heckeConj N ℓ u : Gamma0 N) : SL(2, ℤ)) 0 0 = ((u : Gamma0 N) : SL(2, ℤ)) 0 0 := rfl
-
 theorem conj_apply01 (u : ↥(heckeUpper N ℓ)) :
     ((heckeConj N ℓ u : Gamma0 N) : SL(2, ℤ)) 0 1 = ((u : Gamma0 N) : SL(2, ℤ)) 0 1 / (ℓ : ℤ) := rfl
-
-theorem conj_apply10 (u : ↥(heckeUpper N ℓ)) :
-    ((heckeConj N ℓ u : Gamma0 N) : SL(2, ℤ)) 1 0 = ((u : Gamma0 N) : SL(2, ℤ)) 1 0 * (ℓ : ℤ) := rfl
-
-theorem conj_apply11 (u : ↥(heckeUpper N ℓ)) :
-    ((heckeConj N ℓ u : Gamma0 N) : SL(2, ℤ)) 1 1 = ((u : Gamma0 N) : SL(2, ℤ)) 1 1 := rfl
-
-theorem dvd_conj_apply10 (u : ↥(heckeUpper N ℓ)) :
-    (ℓ : ℤ) ∣ ((heckeConj N ℓ u : Gamma0 N) : SL(2, ℤ)) 1 0 := by
-  rw [conj_apply10]; exact dvd_mul_left _ _
 
 end Entries
 
@@ -47,13 +34,6 @@ theorem heckeUpper_le_left (hm : m = ℓ * ℓ') : heckeUpper N m ≤ heckeUpper
   intro w hw
   rw [mem_heckeUpper] at hw ⊢
   have h : (ℓ : ℤ) ∣ (m : ℤ) := ⟨(ℓ' : ℤ), by rw [hm]; push_cast; ring⟩
-  exact h.trans hw
-
-omit [NeZero ℓ] [NeZero ℓ'] [NeZero m] in
-theorem heckeUpper_le_right (hm : m = ℓ * ℓ') : heckeUpper N m ≤ heckeUpper N ℓ' := by
-  intro w hw
-  rw [mem_heckeUpper] at hw ⊢
-  have h : (ℓ' : ℤ) ∣ (m : ℤ) := ⟨(ℓ : ℤ), by rw [hm]; push_cast; ring⟩
   exact h.trans hw
 
 theorem mem_heckeUpper_mul_iff (hm : m = ℓ * ℓ') (u : ↥(heckeUpper N ℓ)) :

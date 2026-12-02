@@ -73,9 +73,6 @@ theorem sumElim_tsub (f f' : α →₀ ℕ) (g g' : β →₀ ℕ) :
   · simp only [Finsupp.tsub_apply, Finsupp.sumElim_inl]
   · simp only [Finsupp.tsub_apply, Finsupp.sumElim_inr]
 
-theorem sumElim_zero_zero : (0 : α →₀ ℕ).sumElim (0 : β →₀ ℕ) = 0 := by
-  ext v; rcases v with x | y <;> simp
-
 theorem eq_embDomain_inr (g : β →₀ ℕ) :
     (0 : α →₀ ℕ).sumElim g = Finsupp.embDomain Function.Embedding.inr g := by
   ext v
@@ -332,10 +329,6 @@ def sl (V : MvPowerSeries ((Fin d ⊕ Fin q) ⊕ Fin n) B) (δ : Fin d →₀ �
 
 theorem coeff_sl (V : MvPowerSeries ((Fin d ⊕ Fin q) ⊕ Fin n) B) (δ : Fin d →₀ ℕ) (ν : Fin n →₀ ℕ)
     (γ : Fin q →₀ ℕ) : coeff γ (sl V δ ν) = coeff ((δ.sumElim γ).sumElim ν) V := rfl
-
-theorem sl_add (V W : MvPowerSeries ((Fin d ⊕ Fin q) ⊕ Fin n) B) (δ : Fin d →₀ ℕ) (ν : Fin n →₀ ℕ) :
-    sl (V + W) δ ν = sl V δ ν + sl W δ ν := by
-  ext γ; simp only [coeff_sl, map_add]
 
 theorem sl_sum {κ : Type*} (s : Finset κ) (V : κ → MvPowerSeries ((Fin d ⊕ Fin q) ⊕ Fin n) B)
     (δ : Fin d →₀ ℕ) (ν : Fin n →₀ ℕ) : sl (∑ k ∈ s, V k) δ ν = ∑ k ∈ s, sl (V k) δ ν := by

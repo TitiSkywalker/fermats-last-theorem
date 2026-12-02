@@ -41,17 +41,6 @@ private lemma cocycles₁_apply_pow' (f : cocycles₁ A) (g : G) (m : ℕ) :
   | succ m ih =>
       rw [pow_succ, (mem_cocycles₁_iff (⇑f)).1 f.2 (g ^ m) g, ih, pSum'_succ_apply]
 
-lemma rho_pow_sub_one_apply_mem (t : G) (j : ℕ) (x : A) :
-    A.ρ (t ^ j) x - x ∈ LinearMap.range (A.ρ t - 1) := by
-  refine ⟨pSum' A t j x, ?_⟩
-  have h : (A.ρ t - 1) * pSum' A t j = A.ρ (t ^ j) - 1 := by
-    rw [map_pow, ← mul_geom_sum (A.ρ t) j]
-    congr 1
-    exact Finset.sum_congr rfl fun i _ => map_pow _ _ _
-  calc (A.ρ t - 1) (pSum' A t j x) = ((A.ρ t - 1) * pSum' A t j) x := rfl
-    _ = (A.ρ (t ^ j) - 1) x := by rw [h]
-    _ = A.ρ (t ^ j) x - x := rfl
-
 private lemma pSum'_rho_sub_one_apply (t : G) (j : ℕ) (y : A) :
     pSum' A t j (A.ρ t y - y) = A.ρ (t ^ j) y - y := by
   have h : pSum' A t j * (A.ρ t - 1) = A.ρ (t ^ j) - 1 := by
@@ -62,86 +51,11 @@ private lemma pSum'_rho_sub_one_apply (t : G) (j : ℕ) (y : A) :
     _ = (A.ρ (t ^ j) - 1) y := by rw [h]
     _ = A.ρ (t ^ j) y - y := rfl
 
-lemma pSum_sub_nsmul_mem (t : G) (m : ℕ) (x : A) :
-    pSum' A t m x - m • x ∈ LinearMap.range (A.ρ t - 1) := by
-  induction m with
-  | zero => simp [pSum'_apply]
-  | succ m ih =>
-      have h : pSum' A t (m + 1) x - (m + 1) • x =
-          (pSum' A t m x - m • x) + (A.ρ (t ^ m) x - x) := by
-        rw [pSum'_succ_apply, succ_nsmul]
-        abel
-      rw [h]
-      exact Submodule.add_mem _ ih (rho_pow_sub_one_apply_mem t m x)
-
-lemma cocycles₁_apply_conj (f : cocycles₁ A) (g s : G) :
-    A.ρ g (f (g⁻¹ * s * g)) = f s + (A.ρ s (f g) - f g) := by
-  have h1 : f (s * g) = A.ρ s (f g) + f s := (mem_cocycles₁_iff (⇑f)).1 f.2 s g
-  have h2 : f (g * (g⁻¹ * s * g)) = A.ρ g (f (g⁻¹ * s * g)) + f g :=
-    (mem_cocycles₁_iff (⇑f)).1 f.2 g (g⁻¹ * s * g)
-  have h3 : g * (g⁻¹ * s * g) = s * g := by group
-  rw [h3, h1] at h2
-  rw [eq_sub_of_add_eq h2.symm]
-  abel
-
-lemma range_rho_sub_one_le_comap [Finite G] (t g : G)
-    (h : g * t * g⁻¹ ∈ Subgroup.zpowers t) :
-    LinearMap.range (A.ρ t - 1) ≤ (LinearMap.range (A.ρ t - 1)).comap (A.ρ g) := by
-  obtain ⟨j, hj⟩ := (isOfFinOrder_of_finite t).mem_powers_iff_mem_zpowers.2 h
-  replace hj : t ^ j = g * t * g⁻¹ := hj
-  have hgt : g * t = t ^ j * g := by rw [hj]; group
-  rintro _ ⟨x, rfl⟩
-  simp only [Submodule.mem_comap]
-  have key : A.ρ g ((A.ρ t - 1) x) = A.ρ (t ^ j) (A.ρ g x) - A.ρ g x := by
-    have e1 : A.ρ g (A.ρ t x) = A.ρ (t ^ j) (A.ρ g x) := by
-      rw [← Module.End.mul_apply, ← map_mul, hgt, map_mul, Module.End.mul_apply]
-    simp only [LinearMap.sub_apply, Module.End.one_apply, map_sub, e1]
-  rw [key]
-  exact rho_pow_sub_one_apply_mem t j (A.ρ g x)
-
 end Conjugation
 
 section TateOperator
 
 variable {k G : Type u} [CommRing k] [Group G] (A : Rep k G)
-
-variable {A} in
-
-lemma nsmul_rho_apply_sub_apply_mem [Finite G] (f : cocycles₁ A) {t φ : G} {m : ℕ}
-    (hm : φ⁻¹ * t * φ = t ^ m) (hst : φ * t * φ⁻¹ ∈ Subgroup.zpowers t) :
-    m • A.ρ φ (f t) - f t ∈ LinearMap.range (A.ρ t - 1) := by
-
-  have hconj : A.ρ φ (f (t ^ m)) - f t ∈ LinearMap.range (A.ρ t - 1) := by
-    rw [← hm, cocycles₁_apply_conj f φ t]
-    exact ⟨f φ, by simp⟩
-
-  have htel : A.ρ φ (f (t ^ m)) - m • A.ρ φ (f t) ∈ LinearMap.range (A.ρ t - 1) := by
-    have h1 : A.ρ φ (f (t ^ m)) - m • A.ρ φ (f t) =
-        A.ρ φ (pSum' A t m (f t) - m • f t) := by
-      rw [map_sub, map_nsmul, cocycles₁_apply_pow']
-    rw [h1]
-    exact range_rho_sub_one_le_comap t φ hst (pSum_sub_nsmul_mem t m (f t))
-
-  have h2 : m • A.ρ φ (f t) - f t =
-      (A.ρ φ (f (t ^ m)) - f t) - (A.ρ φ (f (t ^ m)) - m • A.ρ φ (f t)) := by abel
-  rw [h2]
-  exact Submodule.sub_mem _ hconj htel
-
-lemma range_evalAtGen_le_ker [Finite G] (t φ : G) (m : ℕ)
-    (hm : φ⁻¹ * t * φ = t ^ m) (hst : φ * t * φ⁻¹ ∈ Subgroup.zpowers t) :
-    LinearMap.range (evalAtGen A t) ≤
-      LinearMap.ker (m • frobeniusOnCoinvariants A t φ hst - 1) := by
-  rintro _ ⟨f, rfl⟩
-  rw [LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero,
-    evalAtGen_apply]
-  calc (m • frobeniusOnCoinvariants A t φ hst) (Submodule.Quotient.mk (f t))
-      = m • (frobeniusOnCoinvariants A t φ hst) (Submodule.Quotient.mk (f t)) :=
-        LinearMap.smul_apply m _ _
-    _ = m • (Submodule.Quotient.mk (A.ρ φ (f t)) : A ⧸ LinearMap.range (A.ρ t - 1)) := rfl
-    _ = Submodule.Quotient.mk (m • A.ρ φ (f t)) :=
-        (map_nsmul ((LinearMap.range (A.ρ t - 1)).mkQ) m (A.ρ φ (f t))).symm
-    _ = Submodule.Quotient.mk (f t) :=
-        (Submodule.Quotient.eq _).2 (nsmul_rho_apply_sub_apply_mem f hm hst)
 
 end TateOperator
 
@@ -197,39 +111,6 @@ scoped instance [Finite G] [FiniteDimensional k A] : FiniteDimensional k (H1 A) 
     ((ModuleCat.epi_iff_surjective _).1 inferInstance)
 end Finiteness
 
-def invariantsQuotientToInvariantsEquiv' {k G : Type u} [CommRing k] [Group G] (A : Rep k G) (S : Subgroup G) [S.Normal] :
-    (A.quotientToInvariants S).ρ.invariants ≃ₗ[k] A.ρ.invariants where
-  toFun x := ⟨x.1.1, fun g => congrArg Subtype.val (x.2 (QuotientGroup.mk g))⟩
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-  invFun y := ⟨⟨y.1, fun s => y.2 s.1⟩, fun q => QuotientGroup.induction_on q
-    fun g => Subtype.ext (y.2 g)⟩
-  left_inv _ := Subtype.ext (Subtype.ext rfl)
-  right_inv _ := rfl
-
-theorem finrank_H1_eq_finrank_range_inf_add_finrank_range_res {G : Type u} [Group G] (S : Subgroup G) [S.Normal]
-    {k : Type u} [Field k] (A : Rep k G) [FiniteDimensional k (groupCohomology.H1 A)] :
-    finrank k (groupCohomology.H1 A) = finrank k (LinearMap.range (ModuleCat.Hom.hom (groupCohomology.H1InfRes A S).f)) +
-      finrank k (LinearMap.range (ModuleCat.Hom.hom (H1InfRes A S).g)) := by
-  have hexact := (ShortComplex.moduleCat_exact_iff_range_eq_ker _).1 (H1InfRes_exact A S)
-  haveI : FiniteDimensional k ((H1InfRes A S).X₂ : Type u) := ‹FiniteDimensional k (H1 A)›
-  have h := LinearMap.finrank_range_add_finrank_ker (ModuleCat.Hom.hom (H1InfRes A S).g)
-  rw [← hexact, add_comm] at h
-  exact h.symm
-
-theorem finrank_range_inf_eq_finrank_invariants {G : Type u} [Group G] (S : Subgroup G) [S.Normal]
-    {k : Type u} [Field k] (A : Rep k G) [Finite G] [Fintype (G ⧸ S)]
-    [FiniteDimensional k A]
-    {φ : G} (hφ : ∀ x : G ⧸ S, x ∈ Subgroup.zpowers (QuotientGroup.mk φ : G ⧸ S))
-    (hN : (A.quotientToInvariants S).ρ.norm = 0) :
-    finrank k (LinearMap.range (ModuleCat.Hom.hom (groupCohomology.H1InfRes A S).f)) = finrank k A.ρ.invariants := by
-  haveI hfd : FiniteDimensional k (A.quotientToInvariants S) :=
-    inferInstanceAs (FiniteDimensional k (Representation.invariants (A.ρ.comp S.subtype)))
-  have e : finrank k (LinearMap.range (ModuleCat.Hom.hom (groupCohomology.H1InfRes A S).f)) = finrank k (groupCohomology.H1 (A.quotientToInvariants S)) :=
-    LinearMap.finrank_range_of_inj ((ModuleCat.mono_iff_injective _).1 (inferInstance : Mono (H1InfRes A S).f))
-  rw [e, _root_.groupCohomology.finrank_H1_eq_finrank_invariants_of_norm_eq_zero (A.quotientToInvariants S) hφ hN,
-    (invariantsQuotientToInvariantsEquiv' A S).finrank_eq]
-
 end FromTameDevissage
 
 section DimensionCount
@@ -256,26 +137,6 @@ lemma finrank_range_res_eq_finrank_range_evalAtGen [Finite G] [FiniteDimensional
 
   have h7 : finrank k (ModuleCat.of k (cocycles₁ A) : Type u) = finrank k (cocycles₁ A) := rfl
   rw [← h3]
-  omega
-
-theorem finrank_H1_le_finrank_invariants_add_finrank_ker
-    [Finite G] [FiniteDimensional k A] (S : Subgroup G) [S.Normal] [Fintype (G ⧸ S)]
-    (t : G) (ht : t ∈ S) (htS : S ≤ Subgroup.zpowers t)
-    {φ : G} (hφ : ∀ x : G ⧸ S, x ∈ Subgroup.zpowers (QuotientGroup.mk φ : G ⧸ S))
-    (hN : (A.quotientToInvariants S).ρ.norm = 0)
-    (m : ℕ) (hm : φ⁻¹ * t * φ = t ^ m)
-    (hst : φ * t * φ⁻¹ ∈ Subgroup.zpowers t) :
-    finrank k (H1 A) ≤ finrank k A.ρ.invariants +
-      finrank k (LinearMap.ker (m • frobeniusOnCoinvariants A t φ hst - 1)) := by
-
-  have h1 := finrank_H1_eq_finrank_range_inf_add_finrank_range_res S A
-  have h2 := finrank_range_inf_eq_finrank_invariants S A hφ hN
-  rw [h1, h2]
-
-  have h3 := finrank_range_res_eq_finrank_range_evalAtGen A S t ht htS
-  have h4 : finrank k (LinearMap.range (evalAtGen A t)) ≤
-      finrank k (LinearMap.ker (m • frobeniusOnCoinvariants A t φ hst - 1)) :=
-    Submodule.finrank_mono (range_evalAtGen_le_ker A t φ m hm hst)
   omega
 
 end DimensionCount

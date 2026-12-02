@@ -30,12 +30,6 @@ def pushHom (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (φ : A ⟶ A) (h�
         RelativeGroupLaw.AlgPoints.toPoint_ofPoint]
       exact hhom _ _
 
-theorem toPoint_pushHom (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (φ : A ⟶ A) (hφ : φ ≫ f = f)
-    (hhom : ∀ (P Q : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k Ω))) f),
-      pushPt φ hφ (L.mul _ P Q) = L.mul _ (pushPt φ hφ P) (pushPt φ hφ Q)) (Q : L.AlgPoints hc Ω) :
-    RelativeGroupLaw.AlgPoints.toPoint (pushHom L hc φ hφ hhom Q) =
-      pushPt φ hφ (RelativeGroupLaw.AlgPoints.toPoint Q) := rfl
-
 theorem tateModule_ext {p : ℕ} {M : Type} [AddCommGroup M] {x y : TateModule p M}
     (h : ∀ n : ℕ, (x : ℕ → M) n = (y : ℕ → M) n) : x = y :=
   Subtype.ext (funext h)

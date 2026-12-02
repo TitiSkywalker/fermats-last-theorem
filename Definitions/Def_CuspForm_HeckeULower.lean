@@ -37,10 +37,6 @@ def heckeULowerLin (k : ℤ) [NeZero N] (hp2N : p ^ 2 ∣ N) :
     (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
     ⇑(heckeULowerLin k hp2N f) = heckeU k p ⇑f := rfl
 
-theorem heckeULowerLin_apply_apply (k : ℤ) [NeZero N] (hp2N : p ^ 2 ∣ N)
-    (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : UpperHalfPlane) :
-    heckeULowerLin k hp2N f τ = heckeU k p ⇑f τ := rfl
-
 end CuspForm
 
 end

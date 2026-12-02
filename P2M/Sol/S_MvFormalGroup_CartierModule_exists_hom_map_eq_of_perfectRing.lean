@@ -129,38 +129,8 @@ theorem inI_iff_wmap_eq_zero {n : ℕ} {x : WittLaw.seriesPoint p R τ} :
     InI n x ↔ wmap p τ R n (x : WittVector p (MvPowerSeries τ R)) = 0 :=
   wmap_eq_zero_iff.symm
 
-theorem InI.mono {m n : ℕ} (h : m ≤ n) {x : WittLaw.seriesPoint p R τ} (hx : InI n x) : InI m x :=
-  fun k => ordIdeal_antitone h (hx k)
-
 theorem inI_one (x : WittLaw.seriesPoint p R τ) : InI 1 x :=
   fun k => mem_ordIdeal_one_iff.mpr (WittLaw.constantCoeff_coeff x k)
-
-theorem InI.zero (n : ℕ) : InI n (0 : WittLaw.seriesPoint p R τ) := fun k => by
-  rw [ZeroMemClass.coe_zero, WittVector.zero_coeff]
-  exact zero_mem _
-
-theorem pairSeries_mem {n : ℕ} {a b : ℕ → MvPowerSeries τ R} (ha : ∀ m, a m ∈ ordIdeal τ R n)
-    (hb : ∀ m, b m ∈ ordIdeal τ R n) : ∀ s, WittLaw.pairSeries a b s ∈ ordIdeal τ R n :=
-  fun ⟨i, m⟩ => Fin.cases (ha m) (fun _ => hb m) i
-
-theorem InI.add {n : ℕ} {x y : WittLaw.seriesPoint p R τ} (hx : InI n x) (hy : InI n y) :
-    InI n (x + y) := fun k => by
-  rw [WittLaw.coe_add_coeff]
-  exact subst_mem_ordIdeal (WittLaw.hasSubst_pairSeries (WittLaw.hasSubst_coeff x)
-    (WittLaw.hasSubst_coeff y)) (pairSeries_mem hx hy) (WittLaw.constantCoeff_addFam p R k)
-
-theorem InI.wittSMulPt {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) (w : WittVector p R) :
-    InI n (WittLaw.wittSMulPt w x) := fun k => by
-  rw [WittLaw.coeff_wittSMulPt]
-  exact subst_mem_ordIdeal (WittLaw.hasSubst_coeff x) hx (WittLaw.constantCoeff_mulFam w k)
-
-theorem InI.teichPt {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) (c : R) :
-    InI n (WittLaw.teichPt c x) :=
-  hx.wittSMulPt _
-
-theorem InI.sum {n : ℕ} {ι : Type*} (s : Finset ι) {x : ι → WittLaw.seriesPoint p R τ}
-    (hx : ∀ i ∈ s, InI n (x i)) : InI n (∑ i ∈ s, x i) :=
-  Finset.sum_induction _ (InI n) (fun _ _ ha hb => ha.add hb) (InI.zero n) hx
 
 theorem InI.frobPt_iterate [CharP R p] {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x)
     (m : ℕ) : InI (p ^ m * n) ((⇑(WittLaw.frobPt (p := p) (R := R) (τ := τ)))^[m] x) := fun k => by
@@ -263,12 +233,6 @@ theorem iterate_map_sum {M : Type*} [AddCommMonoid M] (g : M →+ M) (m : ℕ) {
   | succ m ih =>
     rw [Function.iterate_succ_apply, map_sum, ih]
     rfl
-
-theorem iterate_map_add {M : Type*} [AddCommMonoid M] (g : M →+ M) (m : ℕ) (x y : M) :
-    (⇑g)^[m] (x + y) = (⇑g)^[m] x + (⇑g)^[m] y := by
-  induction m generalizing x y with
-  | zero => rfl
-  | succ m ih => rw [Function.iterate_succ_apply, map_add, ih]; rfl
 
 theorem semiconj_iterate {M M' : Type*} [AddCommMonoid M] [AddCommMonoid M'] (θ : M →+ M')
     (g : M →+ M) (g' : M' →+ M') (h : ∀ x, θ (g x) = g' (θ x)) (m : ℕ) (x : M) :

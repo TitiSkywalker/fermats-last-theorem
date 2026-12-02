@@ -56,9 +56,6 @@ def iota : W.1.adicCompletion K →ₐ[ℚ_[qOf v₀]] PadicAlgCl (qOf v₀) :=
 def phi (f : W.1.adicCompletion K →ₐ[ℚ_[qOf v₀]] PadicAlgCl (qOf v₀)) : W.1.adicCompletion K ≃ₐ[ℚ_[qOf v₀]] f.fieldRange :=
   AlgEquiv.ofInjectiveField f
 
-theorem coe_phi (f : W.1.adicCompletion K →ₐ[ℚ_[qOf v₀]] PadicAlgCl (qOf v₀)) (x : W.1.adicCompletion K) :
-    ((phi K v₀ W f x : f.fieldRange) : PadicAlgCl (qOf v₀)) = f x := rfl
-
 scoped instance finImg (f : W.1.adicCompletion K →ₐ[ℚ_[qOf v₀]] PadicAlgCl (qOf v₀)) : FiniteDimensional ℚ_[qOf v₀] f.fieldRange :=
   Module.Finite.equiv (phi K v₀ W f).toLinearEquiv
 

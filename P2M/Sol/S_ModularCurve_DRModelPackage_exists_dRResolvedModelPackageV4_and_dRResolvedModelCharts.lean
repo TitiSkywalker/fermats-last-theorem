@@ -138,8 +138,6 @@ theorem flat_toCrossing_comp_Spec_map :
   rw [ι_toSpec]
   exact HasRingHomProperty.Spec_iff.mpr (flat_algebraMap t)
 
-theorem flat_toSpec : Flat (toSpec t e) := flat_toCrossing_comp_Spec_map t e
-
 private theorem _root_.MvPolynomial.CrossingQuotient.Resolution.isLocallyNoetherian [IsNoetherianRing W] : IsLocallyNoetherian (Resolution t e) := by
   rw [isLocallyNoetherian_iff_openCover (openCover t e)]
   intro i
@@ -239,13 +237,6 @@ theorem comap_vanishingIdeal_of_isOpenImmersion {X Y : Scheme.{u}} (f : X ⟶ Y)
   haveI := v3_isReduced_pullback_subschemeι_of_isOpenImmersion f (vanishingIdeal Z)
   exact (v3_comap_eq_vanishingIdeal_of_isReduced (vanishingIdeal Z) f).trans rfl
 
-theorem comap_finset_prod {X Y : Scheme.{u}} (f : X ⟶ Y) {ι : Type*} (s : Finset ι) (I : ι → Y.IdealSheafData) :
-    (∏ i ∈ s, I i).comap f = ∏ i ∈ s, (I i).comap f := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [comap_top]
-  | insert a s ha ih => rw [Finset.prod_insert ha, Finset.prod_insert ha, comap_mul, ih]
-
 end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme"
@@ -297,39 +288,6 @@ private theorem _root_.V3Glue.ChartInput.comap_ιX0_compG_inl (j : Fin 2) :
 
 p2m_export "V3Glue.ChartInput" "comap_ιX0_compG_inl"
 
-theorem compG_prod_comap_ιX0_eq [Fintype N] (hx : ∀ n, IsClosed ({C.x n} : Set X))
-    (J : (C.X0 : Scheme.{0}).IdealSheafData) (hrad : J.radical = J)
-    (hdisj : Disjoint (⟨closure ({(⟨ξ 0, hξ 0⟩ : C.X0)} : Set C.X0), isClosed_closure⟩ : Closeds C.X0)
-      ⟨closure ({(⟨ξ 1, hξ 1⟩ : C.X0)} : Set C.X0), isClosed_closure⟩)
-    (hsupp : J.support = (⟨closure ({(⟨ξ 0, hξ 0⟩ : C.X0)} : Set C.X0), isClosed_closure⟩ : Closeds C.X0) ⊔
-      ⟨closure ({(⟨ξ 1, hξ 1⟩ : C.X0)} : Set C.X0), isClosed_closure⟩) :
-    (∏ v, C.compG hRF gRes hgRes ξ hξ v).comap C.toGlueInput.ιX0 = J := by
-  classical
-  rw [comap_finset_prod, Fintype.prod_sum_type]
-  have hinr : ∏ b : (Σ n : N, Fin (C.thick n - 1)), (C.compG hRF gRes hgRes ξ hξ (Sum.inr b)).comap C.toGlueInput.ιX0 = 1 :=
-    Finset.prod_eq_one fun b _ => by
-      obtain ⟨n, k⟩ := b
-      rw [C.comap_ιX0_compG_inr hRF gRes hgRes ξ hξ hx n k]; rfl
-  rw [hinr, mul_one]
-  simp_rw [C.comap_ιX0_compG_inl hRF gRes hgRes ξ hξ]
-  let Z : Fin 2 → Closeds C.X0 := fun j => ⟨closure ({(⟨ξ j, hξ j⟩ : C.X0)} : Set C.X0), isClosed_closure⟩
-  change ∏ j, vanishingIdeal (Z j) = J
-  apply prod_vanishingIdeal_eq_of_pairwise_disjoint_of_support_eq_iSup Z
-  · intro i j hij
-    fin_cases i <;> fin_cases j
-    · exact absurd rfl hij
-    · exact hdisj
-    · exact hdisj.symm
-    · exact absurd rfl hij
-  · exact hrad
-  · rw [hsupp]
-    apply le_antisymm
-    · exact sup_le (le_iSup Z 0) (le_iSup Z 1)
-    · refine iSup_le fun j => ?_
-      fin_cases j
-      · exact le_sup_left
-      · exact le_sup_right
-
 end V3Glue.ChartInput
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
@@ -373,16 +331,6 @@ private theorem _root_.V3Glue.ChartInput.compG_prod_eq_ofIdealTop_span (r : Γ(T
   rw [C.compG_prod_eq_comap hRF gRes hgRes ξ hξ b _ hX0 hY, comap_ofIdealTop, Ideal.map_span, Set.image_singleton]
 
 p2m_export "V3Glue.ChartInput" "compG_prod_eq_ofIdealTop_span"
-
-theorem compG_prod_ideal_eq_span_natCast' (p : ℕ)
-    (hX0 : (∏ v, C.compG hRF gRes hgRes ξ hξ v).comap C.toGlueInput.ιX0 =
-      (ofIdealTop (Ideal.span {((p : ℕ) : Γ(T, ⊤))})).comap (C.toGlueInput.ιX0 ≫ b))
-    (hY : ∀ n, (∏ v, C.compG hRF gRes hgRes ξ hξ v).comap (C.toGlueInput.ιY n) =
-      (ofIdealTop (Ideal.span {((p : ℕ) : Γ(T, ⊤))})).comap (C.toGlueInput.ιY n ≫ b))
-    (U : C.toGlueInput.glued.affineOpens) :
-    (∏ v, C.compG hRF gRes hgRes ξ hξ v).ideal U = Ideal.span {((p : ℕ) : Γ(C.toGlueInput.glued, U))} := by
-  rw [C.compG_prod_eq_ofIdealTop_span hRF gRes hgRes ξ hξ b _ hX0 hY, ofIdealTop_ideal, Ideal.map_span,
-    Set.image_singleton, map_natCast, map_natCast]
 
 end glue
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
@@ -430,16 +378,6 @@ private theorem _root_.V3Glue.ChartInput.compG_prod_eq_comap_toBase (P : C.B.Ide
 
 p2m_export "V3Glue.ChartInput" "compG_prod_eq_comap_toBase"
 
-theorem compG_prod_ideal_eq_span_natCast (p : ℕ)
-    (hX0 : (∏ v, C.compG hRF gRes hgRes ξ hξ v).comap C.toGlueInput.ιX0 =
-      (ofIdealTop (Ideal.span {((p : ℕ) : Γ(C.B, ⊤))})).comap ((C.X0 : X.Opens).ι ≫ C.πX))
-    (hY : ∀ n, (∏ v, C.compG hRF gRes hgRes ξ hξ v).comap (C.toGlueInput.ιY n) =
-      (ofIdealTop (Ideal.span {((p : ℕ) : Γ(C.B, ⊤))})).comap (C.toB n))
-    (U : C.toGlueInput.glued.affineOpens) :
-    (∏ v, C.compG hRF gRes hgRes ξ hξ v).ideal U = Ideal.span {((p : ℕ) : Γ(C.toGlueInput.glued, U))} := by
-  rw [C.compG_prod_eq_comap_toBase hRF gRes hgRes ξ hξ _ hX0 hY, comap_ofIdealTop, Ideal.map_span, Set.image_singleton,
-    ofIdealTop_ideal, Ideal.map_span, Set.image_singleton, map_natCast, map_natCast]
-
 end glueBase
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
 
@@ -452,11 +390,6 @@ p2m_export "AlgebraicGeometry" "IsLocallyNoetherian LocallyOfFiniteType.stalkMap
 p2m_open "AlgebraicGeometry~Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal~IsOpenImmersion.isRegularLocalRing_stalk_iff~IsOpenImmersion.ringKrullDim_stalk_eq"
 
 open V3Glue.Aux
-
-theorem isReduced_pullback_comp_iso_hom {X Y F F' : Scheme.{u}} (f : X ⟶ Y) (i' : F' ⟶ Y) (e : F ≅ F')
-    [IsReduced (Limits.pullback f i')] : IsReduced (Limits.pullback f (e.hom ≫ i')) :=
-  isReduced_of_isOpenImmersion
-    ((Limits.pullbackLeftPullbackSndIso f i' e.hom).inv ≫ Limits.pullback.fst (Limits.pullback.snd f i') e.hom)
 
 end AlgebraicGeometry
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
@@ -500,43 +433,6 @@ private theorem _root_.V3Glue.ChartInput.eq_j_of_q_mem_X0 (y : C.Y n) (hy : ((C.
 
 p2m_export "V3Glue.ChartInput" "eq_j_of_q_mem_X0"
 
-theorem preimage_g_singleton_eq (lam : C.Res n) (u : ↥(C.U n)) (hu : (u : X) ∈ C.X0)
-    (hf : (C.f n).base ⁻¹' {C.ρ n lam} = {u}) (hρ : (C.ρ n).base ⁻¹' {C.ρ n lam} = {lam}) :
-    (C.g n).base ⁻¹' {lam} = {C.j n ⟨u, u.2, hu⟩} := by
-  have hfq : ∀ y : C.Y n, C.f n (C.q n y) = C.ρ n (C.g n y) := fun y => by
-    rw [← Scheme.Hom.comp_apply, C.q_f, Scheme.Hom.comp_apply]
-  ext y
-  simp only [Set.mem_preimage, Set.mem_singleton_iff]
-  constructor
-  · intro hy
-    have hqu : C.q n y = u := by
-      have : C.q n y ∈ (C.f n).base ⁻¹' {C.ρ n lam} := by
-        rw [Set.mem_preimage, Set.mem_singleton_iff]
-        change C.f n (C.q n y) = _
-        rw [hfq, show C.g n y = lam from hy]
-      rw [hf] at this
-      exact this
-    have hy0 : ((C.q n).base y).1 ∈ C.X0 := by
-      rw [show (C.q n).base y = u from hqu]; exact hu
-    rw [C.eq_j_of_q_mem_X0 n y hy0]
-    congr 2
-    exact congrArg Subtype.val hqu
-  · rintro rfl
-    have h1 : C.g n (C.j n ⟨u, u.2, hu⟩) ∈ (C.ρ n).base ⁻¹' {C.ρ n lam} := by
-      rw [Set.mem_preimage, Set.mem_singleton_iff]
-      change C.ρ n (C.g n _) = _
-      rw [← hfq]
-      have hq : C.q n (C.j n ⟨u, u.2, hu⟩) = u := by
-        rw [← Scheme.Hom.comp_apply, C.j_q]
-        exact Subtype.ext (by
-          have h2 := congrArg (fun φ => φ.base ⟨u, u.2, hu⟩) (X.homOfLE_ι (inf_le_left : C.U n ⊓ C.X0 ≤ C.U n))
-          simpa using h2)
-      rw [hq]
-      have hu' : u ∈ (C.f n).base ⁻¹' {C.ρ n lam} := by rw [hf]; rfl
-      exact hu'
-    rw [hρ] at h1
-    exact h1
-
 end strictPoints
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
 
@@ -575,15 +471,6 @@ private theorem _root_.V3Glue.ChartInput.comap_ιY_compG_inl (n : N) (j : Fin 2)
   rw [h1, hLsupp, (C.g n).isOpenMap.preimage_closure_eq_closure_preimage (C.g n).continuous, hlam]
 
 p2m_export "V3Glue.ChartInput" "comap_ιY_compG_inl"
-
-theorem comap_ιY_compG_inr' (n : N) (k : Fin (C.thick n - 1))
-    (hfib : IsIso ((C.f n).fiberToSpecResidueField (C.vertex n)))
-    (L : (C.Res n).IdealSheafData) [IsReduced L.subscheme]
-    (t : L.subscheme ⟶ Spec ((C.S n).residueField (C.vertex n)))
-    (ht : L.subschemeι ≫ C.ρ n = t ≫ (C.S n).fromSpecResidueField (C.vertex n))
-    (hLsupp : (L.support : Set (C.Res n)) = closure {gRes n k}) :
-    (C.compG hRF gRes hgRes ξ hξ (Sum.inr ⟨n, k⟩)).comap (C.toGlueInput.ιY n) = L.comap (C.g n) :=
-  C.comap_ιY_compG_inr hRF gRes hgRes ξ hξ n k hfib L t ht hLsupp (by unfold compG; infer_instance)
 
 end strictBridge
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
@@ -662,17 +549,6 @@ private theorem _root_.V3Glue.ChartInput.isReduced_pullback_g_of_etale (n : N) [
 
 p2m_export "V3Glue.ChartInput" "isReduced_pullback_g_of_etale"
 
-theorem comap_ιY_compG_inl_of_etale
-    (hRF : ∀ n, IsIso ((C.f n).residueFieldMap (C.xU n)))
-    (gRes : ∀ n, Fin (C.thick n - 1) → C.Res n) (hgRes : ∀ n k, C.ρ n (gRes n k) = C.vertex n)
-    (ξ : Fin 2 → X) (hξ : ∀ j, ξ j ∈ C.X0)
-    (n : N) [Etale (C.f n)] (j : Fin 2) (hU : ξ j ∈ C.U n) (L : (C.Res n).IdealSheafData) [IsIntegral L.subscheme]
-    (lam : C.Res n) (hLsupp : (L.support : Set (C.Res n)) = closure {lam})
-    (hlam : (C.g n).base ⁻¹' {lam} = {C.ξY ξ hξ n j hU}) :
-    (C.compG hRF gRes hgRes ξ hξ (Sum.inl j)).comap (C.toGlueInput.ιY n) = L.comap (C.g n) :=
-  haveI := C.isReduced_pullback_g_of_etale n L.subschemeι
-  C.comap_ιY_compG_inl hRF gRes hgRes ξ hξ n j hU L lam hLsupp hlam
-
 end V3Glue.ChartInput
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"
@@ -695,18 +571,6 @@ private theorem _root_.V3Glue.ChartInput.isReduced_pullback_g_of_etale' (n : N) 
   exact Smooth.isReduced_of_isReduced_of_isLocallyNoetherian (pullback.snd (C.f n) (i ≫ C.ρ n))
 
 p2m_export "V3Glue.ChartInput" "isReduced_pullback_g_of_etale'"
-
-theorem comap_ιY_compG_inl_of_etale'
-    (hRF : ∀ n, IsIso ((C.f n).residueFieldMap (C.xU n)))
-    (gRes : ∀ n, Fin (C.thick n - 1) → C.Res n) (hgRes : ∀ n k, C.ρ n (gRes n k) = C.vertex n)
-    (ξ : Fin 2 → X) (hξ : ∀ j, ξ j ∈ C.X0)
-    (n : N) [Etale (C.f n)] (j : Fin 2) (hU : ξ j ∈ C.U n) (L : (C.Res n).IdealSheafData)
-    [IsReduced L.subscheme] [IsLocallyNoetherian L.subscheme]
-    (lam : C.Res n) (hLsupp : (L.support : Set (C.Res n)) = closure {lam})
-    (hlam : (C.g n).base ⁻¹' {lam} = {C.ξY ξ hξ n j hU}) :
-    (C.compG hRF gRes hgRes ξ hξ (Sum.inl j)).comap (C.toGlueInput.ιY n) = L.comap (C.g n) :=
-  haveI := C.isReduced_pullback_g_of_etale' n L.subschemeι
-  C.comap_ιY_compG_inl hRF gRes hgRes ξ hξ n j hU L lam hLsupp hlam
 
 end V3Glue.ChartInput
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.MvPolynomial.CrossingQuotient P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_DRModelPackage_exists_dRResolvedModelPackageV4_and_dRResolvedModelCharts.AlgebraicGeometry.Scheme.IdealSheafData"

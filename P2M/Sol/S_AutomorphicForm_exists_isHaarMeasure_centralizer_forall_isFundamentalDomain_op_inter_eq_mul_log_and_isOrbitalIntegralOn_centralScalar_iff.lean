@@ -116,11 +116,6 @@ def centEquiv : Subgroup.centralizer ({AutomorphicForm.centralScalar (𝓞 K) K 
   continuous_toFun := continuous_subtype_val
   continuous_invFun := Continuous.subtype_mk continuous_id _
 
-theorem centEquiv_apply (t : Subgroup.centralizer ({AutomorphicForm.centralScalar (𝓞 K) K u} : Set 𝔾)) :
-    centEquiv K u t = (t : 𝔾) := rfl
-
-theorem coe_centEquiv_symm_apply (g : 𝔾) : ((centEquiv K u).symm g : 𝔾) = g := rfl
-
 abbrev ΓZ : Subgroup (Subgroup.centralizer ({AutomorphicForm.centralScalar (𝓞 K) K u} : Set 𝔾)) :=
   ((globalPoints (𝓞 K) K).range).subgroupOf
     (Subgroup.centralizer ({AutomorphicForm.centralScalar (𝓞 K) K u} : Set 𝔾))

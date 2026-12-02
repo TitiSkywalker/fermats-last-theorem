@@ -21,14 +21,6 @@ namespace C1Kit
 
 variable {τ : Type*} (F : MvFormalGroup g R) {Γ : MvPowerSeries (Fin g ⊕ Fin g) R}
 
-theorem constantCoeff_XL (l : Fin g) :
-    constantCoeff ((fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ Fin g) R)) l) = 0 :=
-  constantCoeff_X _
-
-theorem constantCoeff_XR (l : Fin g) :
-    constantCoeff ((fun l => (X (Sum.inr l) : MvPowerSeries (Fin g ⊕ Fin g) R)) l) = 0 :=
-  constantCoeff_X _
-
 theorem symm_elim (hΓ : F.IsSymmTwoCocycle Γ) {a b : Fin g → MvPowerSeries τ R}
     (ha : ∀ i, (a i).constantCoeff = 0) (hb : ∀ i, (b i).constantCoeff = 0) :
     subst (Sum.elim b a) Γ = subst (Sum.elim a b) Γ := by
@@ -253,34 +245,9 @@ theorem pull_addVia [IsComm F] (hΓ : F.IsSymmTwoCocycle Γ)
     (constantCoeff_inR hψ)
   linear_combination h4
 
-theorem constantCoeff_subst_elim_cocycle (hΓ : F.IsSymmTwoCocycle Γ) {τ : Type*}
-    {a b : Fin g → MvPowerSeries τ R}
-    (ha : ∀ i, (a i).constantCoeff = 0) (hb : ∀ i, (b i).constantCoeff = 0) :
-    (subst (Sum.elim a b) Γ).constantCoeff = 0 :=
-  constantCoeff_subst_eq_zero (hasSubst_elim ha hb) (by rintro (s | s); exacts [ha s, hb s])
-    hΓ.constantCoeff_eq_zero
-
 end MvFormalGroup.C1Kit
 
 namespace CerednikDrinfeld p2m_export "CerednikDrinfeld" "Zp2 FormalODModule" namespace FormalODModule p2m_export "CerednikDrinfeld.FormalODModule" "map act_natCast Hom varpi_comp_act F varpi act_mul varpi_comp_varpi isLawHom_act act_add act_one isComm act isLawHom_varpi" end CerednikDrinfeld.FormalODModule
-p2m_open_scoped "CerednikDrinfeld CerednikDrinfeld.FormalODModule" in
-open MvPowerSeries _root_.MvFormalGroup _root_.P2MW.S_CerednikDrinfeld_FormalODModule_connectingSum_smul_add_and_addCoboundary_and_subst_act_and_addCoboundary_eq_subst_nthSeries_and_mem_span.MvFormalGroup MvFormalGroup.C1Kit _root_.CerednikDrinfeld CerednikDrinfeld.SpecialFormal in
-
-theorem CerednikDrinfeld.FormalODModule.exists_pull_act_add
-    {q : ℕ} [Fact q.Prime] {k : Type u} [Field k]
-    (X₀ : FormalODModule q k) (a b : Zp2 q) (Γ : MvPowerSeries (Fin 2 ⊕ Fin 2) k)
-    (hΓ : X₀.F.IsSymmTwoCocycle Γ) :
-    ∃ g : MvPowerSeries (Fin 2) k, MvPowerSeries.constantCoeff g = 0 ∧
-      subst (Sum.elim (inL (X₀.act (a + b))) (inR (X₀.act (a + b)))) Γ
-        = subst (Sum.elim (inL (X₀.act a)) (inR (X₀.act a))) Γ
-          + subst (Sum.elim (inL (X₀.act b)) (inR (X₀.act b))) Γ + X₀.F.addCoboundary g := by
-  haveI := X₀.isComm
-  refine ⟨subst (Sum.elim (X₀.act a) (X₀.act b)) Γ,
-    constantCoeff_subst_elim_cocycle X₀.F hΓ (X₀.isLawHom_act a).1 (X₀.isLawHom_act b).1, ?_⟩
-  rw [X₀.act_add]
-  exact pull_addVia X₀.F hΓ (X₀.isLawHom_act a).1 (X₀.isLawHom_act b).1 (X₀.isLawHom_act a).2
-    (X₀.isLawHom_act b).2
-
 namespace MvFormalGroup
 p2m_export "MvFormalGroup" "subst_zero_of_constantCoeff_eq_zero hasSubst_elim constantCoeff_subst_elim subst_elim_assoc subst_elim_comm constantCoeff_nthSeries IsComm hasSubst_toPowerSeries Hom map nthSeries nthSeries_zero toPowerSeries constantCoeff_eq_zero addCoboundary IsSymmTwoCocycle"
 namespace C1Kit
@@ -304,20 +271,6 @@ theorem subst_subst_pull {τ : Type*} {T : Fin g ⊕ Fin g → MvPowerSeries τ 
     rw [subst_comp_subst_apply hasSubst_XR hT]
     congr 1; funext m; exact subst_X hT _
 
-theorem pull_comp (hφ : ∀ i, (φ i).constantCoeff = 0) (hψ : ∀ i, (ψ i).constantCoeff = 0)
-    (f : MvPowerSeries (Fin g ⊕ Fin g) R) :
-    subst (Sum.elim (inL fun i => subst ψ (φ i)) (inR fun i => subst ψ (φ i))) f
-      = subst (Sum.elim (inL ψ) (inR ψ)) (subst (Sum.elim (inL φ) (inR φ)) f) := by
-  rw [subst_subst_pull (hasSubst_elim (constantCoeff_inL hψ) (constantCoeff_inR hψ)) hφ]
-  congr 1
-  funext s; rcases s with j | j
-  · show subst _ (subst ψ (φ j)) = _
-    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hψ) hasSubst_XL]
-    rfl
-  · show subst _ (subst ψ (φ j)) = _
-    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero hψ) hasSubst_XR]
-    rfl
-
 theorem pull_X (f : MvPowerSeries (Fin g ⊕ Fin g) R) :
     subst (Sum.elim (inL fun i => (X i : MvPowerSeries (Fin g) R)) (inR fun i => X i)) f = f := by
   have h : Sum.elim (inL fun i => (X i : MvPowerSeries (Fin g) R)) (inR fun i => X i)
@@ -327,123 +280,9 @@ theorem pull_X (f : MvPowerSeries (Fin g ⊕ Fin g) R) :
     · exact subst_X hasSubst_XR j
   rw [h, subst_self]; rfl
 
-theorem symm_pull (hΓ : F.IsSymmTwoCocycle Γ) (hφ : ∀ i, (φ i).constantCoeff = 0) :
-    subst (Sum.elim (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R)) fun j => X (Sum.inl j))
-        (subst (Sum.elim (inL φ) (inR φ)) Γ)
-      = subst (Sum.elim (inL φ) (inR φ)) Γ := by
-  have hswap : HasSubst (Sum.elim
-      (fun j => (X (Sum.inr j) : MvPowerSeries (Fin g ⊕ Fin g) R)) fun j => X (Sum.inl j)) :=
-    hasSubst_of_constantCoeff_zero (by rintro (j | j) <;> simp [constantCoeff_X])
-  rw [subst_subst_pull hswap hφ]
-  exact symm_elim F hΓ (constantCoeff_inL hφ) (constantCoeff_inR hφ)
-
 section ThreeBlocks
 
-noncomputable abbrev B1 : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R := fun l => X (Sum.inl l)
-noncomputable abbrev B2 : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R := fun l => X (Sum.inr (Sum.inl l))
-noncomputable abbrev B3 : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R := fun l => X (Sum.inr (Sum.inr l))
-
-theorem cB1 (l : Fin g) : ((B1 : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R) l).constantCoeff = 0 :=
-  constantCoeff_X _
-theorem cB2 (l : Fin g) : ((B2 : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R) l).constantCoeff = 0 :=
-  constantCoeff_X _
-theorem cB3 (l : Fin g) : ((B3 : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R) l).constantCoeff = 0 :=
-  constantCoeff_X _
-
-noncomputable abbrev atB (B : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R)
-    (φ : Fin g → MvPowerSeries (Fin g) R) : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R :=
-  fun i => subst B (φ i)
-
-theorem constantCoeff_atB {B : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R}
-    (hB : ∀ l, (B l).constantCoeff = 0) (hφ : ∀ i, (φ i).constantCoeff = 0) (i : Fin g) :
-    (atB B φ i).constantCoeff = 0 :=
-  constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero hB) hB (hφ i)
-
-theorem subst_lawpair (hφ : ∀ i, (φ i).constantCoeff = 0)
-    (hφF : ∀ i, subst F.toPowerSeries (φ i) = subst (Sum.elim (inL φ) (inR φ)) (F.toPowerSeries i))
-    {Bi Bj : Fin g → MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R}
-    (hBi : ∀ l, (Bi l).constantCoeff = 0) (hBj : ∀ l, (Bj l).constantCoeff = 0) (i : Fin g) :
-    subst (fun m => subst (Sum.elim Bi Bj) (F.toPowerSeries m)) (φ i)
-      = subst (Sum.elim (atB Bi φ) (atB Bj φ)) (F.toPowerSeries i) := by
-  rw [← subst_comp_subst_apply F.hasSubst_toPowerSeries (hasSubst_elim hBi hBj), hφF i,
-    subst_subst_pull (hasSubst_elim hBi hBj) hφ]
-  rfl
-
-theorem cocycle_pull (hΓ : F.IsSymmTwoCocycle Γ) (hφ : ∀ i, (φ i).constantCoeff = 0)
-    (hφF : ∀ i, subst F.toPowerSeries (φ i) = subst (Sum.elim (inL φ) (inR φ)) (F.toPowerSeries i)) :
-    subst
-        (Sum.elim
-          (fun j => subst
-            (Sum.elim
-              (fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
-              fun l => X (Sum.inr (Sum.inl l)))
-            (F.toPowerSeries j))
-          fun j => X (Sum.inr (Sum.inr j)))
-        (subst (Sum.elim (inL φ) (inR φ)) Γ)
-      + subst
-        (Sum.elim
-          (fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
-          fun l => X (Sum.inr (Sum.inl l)))
-        (subst (Sum.elim (inL φ) (inR φ)) Γ)
-      =
-    subst
-        (Sum.elim
-          (fun j => (X (Sum.inl j) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
-          fun j => subst
-            (Sum.elim
-              (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
-              fun l => X (Sum.inr (Sum.inr l)))
-            (F.toPowerSeries j))
-        (subst (Sum.elim (inL φ) (inR φ)) Γ)
-      + subst
-        (Sum.elim
-          (fun l => (X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin g ⊕ (Fin g ⊕ Fin g)) R))
-          fun l => X (Sum.inr (Sum.inr l)))
-        (subst (Sum.elim (inL φ) (inR φ)) Γ) := by
-  have hB12 : HasSubst (Sum.elim (B1 (g := g) (R := R)) B2) := hasSubst_elim cB1 cB2
-  have hB23 : HasSubst (Sum.elim (B2 (g := g) (R := R)) B3) := hasSubst_elim cB2 cB3
-  have hA : HasSubst (Sum.elim (fun j => subst (Sum.elim (B1 (g := g) (R := R)) B2) (F.toPowerSeries j)) B3) :=
-    hasSubst_elim (constantCoeff_subst_elim F cB1 cB2) cB3
-  have hA' : HasSubst (Sum.elim B1 fun j => subst (Sum.elim (B2 (g := g) (R := R)) B3) (F.toPowerSeries j)) :=
-    hasSubst_elim cB1 (constantCoeff_subst_elim F cB2 cB3)
-  show subst (Sum.elim (fun j => subst (Sum.elim B1 B2) (F.toPowerSeries j)) B3) _
-      + subst (Sum.elim B1 B2) _
-      = subst (Sum.elim B1 fun j => subst (Sum.elim B2 B3) (F.toPowerSeries j)) _ + subst (Sum.elim B2 B3) _
-  rw [subst_subst_pull hA hφ, subst_subst_pull hB12 hφ, subst_subst_pull hA' hφ, subst_subst_pull hB23 hφ]
-  have k := cocycle_elim F hΓ (constantCoeff_atB cB1 hφ) (constantCoeff_atB cB2 hφ) (constantCoeff_atB cB3 hφ)
-  have h1 : (fun i => subst (fun m => Sum.elim (fun j => subst (Sum.elim B1 B2) (F.toPowerSeries j)) B3 (Sum.inl m))
-      (φ i)) = fun i => subst (Sum.elim (atB B1 φ) (atB B2 φ)) (F.toPowerSeries i) :=
-    funext fun i => subst_lawpair F hφ hφF cB1 cB2 i
-  have h2 : (fun i => subst (fun m => Sum.elim B1 (fun j => subst (Sum.elim B2 B3) (F.toPowerSeries j)) (Sum.inr m))
-      (φ i)) = fun i => subst (Sum.elim (atB B2 φ) (atB B3 φ)) (F.toPowerSeries i) :=
-    funext fun i => subst_lawpair F hφ hφF cB2 cB3 i
-  simp only [Sum.elim_inl, Sum.elim_inr] at h1 h2 ⊢
-  rw [h1, h2]
-  exact k
-
 end ThreeBlocks
-
-theorem isSymmTwoCocycle_pull (hΓ : F.IsSymmTwoCocycle Γ) (hφ : ∀ i, (φ i).constantCoeff = 0)
-    (hφF : ∀ i, subst F.toPowerSeries (φ i) = subst (Sum.elim (inL φ) (inR φ)) (F.toPowerSeries i)) :
-    F.IsSymmTwoCocycle (subst (Sum.elim (inL φ) (inR φ)) Γ) where
-  constantCoeff_eq_zero := constantCoeff_subst_elim_cocycle F hΓ (constantCoeff_inL hφ) (constantCoeff_inR hφ)
-  symm := symm_pull F hΓ hφ
-  cocycle := cocycle_pull F hΓ hφ hφF
-
-theorem pull_addCoboundary (hφ : ∀ i, (φ i).constantCoeff = 0)
-    (hφF : ∀ i, subst F.toPowerSeries (φ i) = subst (Sum.elim (inL φ) (inR φ)) (F.toPowerSeries i))
-    (g₁ : MvPowerSeries (Fin g) R) :
-    subst (Sum.elim (inL φ) (inR φ)) (F.addCoboundary g₁) = F.addCoboundary (subst φ g₁) := by
-  have hP : HasSubst (Sum.elim (inL φ) (inR φ)) := hasSubst_elim (constantCoeff_inL hφ) (constantCoeff_inR hφ)
-  have hφs : HasSubst φ := hasSubst_of_constantCoeff_zero hφ
-  rw [addCoboundary, addCoboundary, subst_sub hP, subst_sub hP,
-    subst_comp_subst_apply F.hasSubst_toPowerSeries hP, subst_comp_subst_apply hasSubst_XL hP,
-    subst_comp_subst_apply hasSubst_XR hP, subst_comp_subst_apply hφs F.hasSubst_toPowerSeries,
-    subst_comp_subst_apply hφs hasSubst_XL, subst_comp_subst_apply hφs hasSubst_XR]
-  congr 2
-  · congr 1; funext i; exact (hφF i).symm
-  · congr 1; funext m; exact subst_X hP _
-  · congr 1; funext m; exact subst_X hP _
 
 end MvFormalGroup.C1Kit
 
@@ -456,23 +295,6 @@ variable {g : ℕ} {R : Type*} [CommRing R] {φ : Fin g → MvPowerSeries (Fin g
 
 theorem hasSubst_pull (hφ : ∀ i, (φ i).constantCoeff = 0) : HasSubst (Sum.elim (inL φ) (inR φ)) :=
   hasSubst_elim (constantCoeff_inL hφ) (constantCoeff_inR hφ)
-
-theorem pull_smul_add (hφ : ∀ i, (φ i).constantCoeff = 0) (c : R) (Γ Γ' : MvPowerSeries (Fin g ⊕ Fin g) R) :
-    subst (Sum.elim (inL φ) (inR φ)) (c • Γ + Γ')
-      = c • subst (Sum.elim (inL φ) (inR φ)) Γ + subst (Sum.elim (inL φ) (inR φ)) Γ' := by
-  rw [← coe_substAlgHom (hasSubst_pull hφ), map_add, map_smul]
-
-theorem pull_add (hφ : ∀ i, (φ i).constantCoeff = 0) (Γ Γ' : MvPowerSeries (Fin g ⊕ Fin g) R) :
-    subst (Sum.elim (inL φ) (inR φ)) (Γ + Γ') = subst (Sum.elim (inL φ) (inR φ)) Γ + subst (Sum.elim (inL φ) (inR φ)) Γ' :=
-  subst_add (hasSubst_pull hφ) Γ Γ'
-
-theorem pull_smul (hφ : ∀ i, (φ i).constantCoeff = 0) (c : R) (Γ : MvPowerSeries (Fin g ⊕ Fin g) R) :
-    subst (Sum.elim (inL φ) (inR φ)) (c • Γ) = c • subst (Sum.elim (inL φ) (inR φ)) Γ := by
-  rw [← coe_substAlgHom (hasSubst_pull hφ), map_smul]
-
-theorem pull_zero (hφ : ∀ i, (φ i).constantCoeff = 0) :
-    subst (Sum.elim (inL φ) (inR φ)) (0 : MvPowerSeries (Fin g ⊕ Fin g) R) = 0 := by
-  rw [← coe_substAlgHom (hasSubst_pull hφ), map_zero]
 
 end MvFormalGroup.C1Kit
 
@@ -488,12 +310,6 @@ theorem addCoboundary_add (g₁ g₂ : MvPowerSeries (Fin g) R) :
   simp only [addCoboundary, subst_add F.hasSubst_toPowerSeries, subst_add hasSubst_XL, subst_add hasSubst_XR]
   ring
 
-theorem addCoboundary_neg (g₁ : MvPowerSeries (Fin g) R) :
-    F.addCoboundary (-g₁) = -F.addCoboundary g₁ := by
-  simp only [addCoboundary, ← coe_substAlgHom F.hasSubst_toPowerSeries, ← coe_substAlgHom hasSubst_XL,
-    ← coe_substAlgHom hasSubst_XR, map_neg]
-  ring
-
 end MvFormalGroup.C1Kit
 
 namespace CerednikDrinfeld
@@ -505,65 +321,6 @@ p2m_open "CerednikDrinfeld.FormalODModule CerednikDrinfeld"
 p2m_open "MvPowerSeries MvFormalGroup P2MW.S_CerednikDrinfeld_FormalODModule_connectingSum_smul_add_and_addCoboundary_and_subst_act_and_addCoboundary_eq_subst_nthSeries_and_mem_span.MvFormalGroup P2MW.S_CerednikDrinfeld_FormalODModule_connectingSum_smul_add_and_addCoboundary_and_subst_act_and_addCoboundary_eq_subst_nthSeries_and_mem_span.MvFormalGroup.C1Kit CerednikDrinfeld P2MW.S_CerednikDrinfeld_FormalODModule_connectingSum_smul_add_and_addCoboundary_and_subst_act_and_addCoboundary_eq_subst_nthSeries_and_mem_span.CerednikDrinfeld CerednikDrinfeld.SpecialFormal"
 
 variable {q : ℕ} [Fact q.Prime] {k : Type u} [Field k]
-
-theorem exists_pull_act_natCast (X₀ : FormalODModule q k) (Γ : MvPowerSeries (Fin 2 ⊕ Fin 2) k)
-    (hΓ : X₀.F.IsSymmTwoCocycle Γ) (n : ℕ) :
-    ∃ g : MvPowerSeries (Fin 2) k, MvPowerSeries.constantCoeff g = 0 ∧
-      subst (Sum.elim (inL (X₀.act (n : Zp2 q))) (inR (X₀.act (n : Zp2 q)))) Γ
-        = (n : k) • Γ + X₀.F.addCoboundary g := by
-  induction n with
-  | zero =>
-    obtain ⟨g, hg0, hg⟩ := exists_pull_act_add X₀ 0 0 Γ hΓ
-    rw [add_zero] at hg
-    refine ⟨-g, by rw [map_neg, hg0, neg_zero], ?_⟩
-    rw [Nat.cast_zero, Nat.cast_zero, zero_smul, zero_add, addCoboundary_neg]
-    linear_combination -hg
-  | succ n ih =>
-    obtain ⟨g₁, hg₁0, hg₁⟩ := ih
-    obtain ⟨g₂, hg₂0, hg₂⟩ := exists_pull_act_add X₀ (n : Zp2 q) 1 Γ hΓ
-    refine ⟨g₁ + g₂, by rw [map_add, hg₁0, hg₂0, add_zero], ?_⟩
-    rw [Nat.cast_succ, Nat.cast_succ, hg₂, hg₁, X₀.act_one, addCoboundary_add]
-    have h1 : subst (Sum.elim (inL (Series.id k)) (inR (Series.id k))) Γ = Γ := pull_X Γ
-    rw [h1, add_smul, one_smul]
-    ring
-
-theorem exists_pull_act_char [CharP k q] (X₀ : FormalODModule q k) (Γ : MvPowerSeries (Fin 2 ⊕ Fin 2) k)
-    (hΓ : X₀.F.IsSymmTwoCocycle Γ) :
-    ∃ g : MvPowerSeries (Fin 2) k, MvPowerSeries.constantCoeff g = 0 ∧
-      subst (Sum.elim (inL (X₀.act (q : Zp2 q))) (inR (X₀.act (q : Zp2 q)))) Γ = X₀.F.addCoboundary g := by
-  obtain ⟨g, hg0, hg⟩ := exists_pull_act_natCast X₀ Γ hΓ q
-  refine ⟨g, hg0, ?_⟩
-  rw [hg, CharP.cast_eq_zero, zero_smul, zero_add]
-
-theorem exists_pull_varpi_pull_varpi [CharP k q] (X₀ : FormalODModule q k) (Γ : MvPowerSeries (Fin 2 ⊕ Fin 2) k)
-    (hΓ : X₀.F.IsSymmTwoCocycle Γ) :
-    ∃ g : MvPowerSeries (Fin 2) k, MvPowerSeries.constantCoeff g = 0 ∧
-      subst (Sum.elim (inL X₀.varpi) (inR X₀.varpi)) (subst (Sum.elim (inL X₀.varpi) (inR X₀.varpi)) Γ)
-        = X₀.F.addCoboundary g := by
-  rw [← pull_comp X₀.isLawHom_varpi.1 X₀.isLawHom_varpi.1]
-  have h : (fun i => subst X₀.varpi (X₀.varpi i)) = X₀.varpi.comp X₀.varpi := rfl
-  rw [h, X₀.varpi_comp_varpi]
-  exact exists_pull_act_char X₀ Γ hΓ
-
-theorem exists_pull_act_pull_varpi_of_type (X₀ : FormalODModule q k) (χ : Zp2 q →+* k)
-    (Γ : MvPowerSeries (Fin 2 ⊕ Fin 2) k)
-    (hχ : ∀ a : Zp2 q, ∃ g : MvPowerSeries (Fin 2) k, MvPowerSeries.constantCoeff g = 0 ∧
-      subst (Sum.elim (inL (X₀.act a)) (inR (X₀.act a))) Γ = χ a • Γ + X₀.F.addCoboundary g) (a : Zp2 q) :
-    ∃ g : MvPowerSeries (Fin 2) k, MvPowerSeries.constantCoeff g = 0 ∧
-      subst (Sum.elim (inL (X₀.act a)) (inR (X₀.act a))) (subst (Sum.elim (inL X₀.varpi) (inR X₀.varpi)) Γ)
-        = χ (WittVector.frobenius a) • subst (Sum.elim (inL X₀.varpi) (inR X₀.varpi)) Γ
-          + X₀.F.addCoboundary g := by
-  obtain ⟨g, hg0, hg⟩ := hχ (WittVector.frobenius a)
-  have hv := X₀.isLawHom_varpi
-  have ha := X₀.isLawHom_act a
-  have hσ := X₀.isLawHom_act (WittVector.frobenius a)
-  refine ⟨subst X₀.varpi g, constantCoeff_subst_eq_zero hv.hasSubst hv.1 hg0, ?_⟩
-  rw [← pull_comp hv.1 ha.1]
-  have h : (fun i => subst (X₀.act a) (X₀.varpi i)) = X₀.varpi.comp (X₀.act a) := rfl
-  rw [h, X₀.varpi_comp_act a]
-  show subst (Sum.elim (inL fun i => subst X₀.varpi (X₀.act (WittVector.frobenius a) i))
-      (inR fun i => subst X₀.varpi (X₀.act (WittVector.frobenius a) i))) Γ = _
-  rw [pull_comp hσ.1 hv.1, hg, pull_smul_add hv.1, pull_addCoboundary X₀.F hv.1 hv.2]
 
 end CerednikDrinfeld.FormalODModule
 
@@ -578,11 +335,6 @@ variable {g : ℕ} {R : Type*} [CommRing R] (F : MvFormalGroup g R)
 theorem addCoboundary_zero : F.addCoboundary 0 = 0 := by
   rw [addCoboundary, ← coe_substAlgHom F.hasSubst_toPowerSeries, ← coe_substAlgHom hasSubst_XL,
     ← coe_substAlgHom hasSubst_XR, map_zero, map_zero, map_zero, sub_zero, sub_zero]
-
-theorem addCoboundary_smul (c : R) (h : MvPowerSeries (Fin g) R) :
-    F.addCoboundary (c • h) = c • F.addCoboundary h := by
-  rw [addCoboundary, addCoboundary, subst_smul F.hasSubst_toPowerSeries, subst_smul hasSubst_XL,
-    subst_smul hasSubst_XR, smul_sub, smul_sub]
 
 end C1Kit
 

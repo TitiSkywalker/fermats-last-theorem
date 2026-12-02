@@ -23,14 +23,6 @@ section PlaceGeneric
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem vb_ord_irreducible_pow_mul_unit {π : v.toValuationSubring} (hπ : Irreducible π) (n : ℕ)
-    {u : v.toValuationSubring} (hu : IsUnit u) :
-    v.ord ((π : F) ^ n * (u : F)) = n := by
-  have h := v.ord_unit_smul_zpow hu.unit hπ (n : ℤ)
-  rw [IsUnit.unit_spec, zpow_natCast] at h
-  rw [mul_comm]
-  exact h
-
 private theorem _root_.AlgebraicCurve.Place.vb_one_le_ord_of_mem_maximalIdeal {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0)
     (hm : (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring) :
     1 ≤ v.ord f := by

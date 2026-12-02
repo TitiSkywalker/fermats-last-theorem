@@ -503,24 +503,6 @@ theorem eq_one_of_zpow_mul_zpow_eq_one {G : Type*} [Group G] (a b : G) (q : ℕ)
   rw [ham, one_mul] at h
   exact eq_one_of_zpow_eq_one_of_zpow_eq_one_of_isCoprime b n q h hb hn
 
-theorem eq_one_of_zpow_mul_zpow_eq_one_of_prime {G : Type*} [Group G] (a b : G) (q : ℕ) (hq : q.Prime) (m n : ℤ)
-    (ha : a ^ (q : ℤ) = 1) (hb : b ^ (q : ℤ) = 1) (hm : (q : ℤ) ∣ m) (hn : ¬ (q : ℤ) ∣ n)
-    (h : a ^ m * b ^ n = 1) : b = 1 := by
-  have hprime : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
-  have hcop : IsCoprime n (q : ℤ) := (Irreducible.coprime_iff_not_dvd hprime.irreducible).mpr hn |>.symm
-  exact eq_one_of_zpow_mul_zpow_eq_one a b q m n ha hb hm hcop h
-
-theorem eq_zpow_of_eq_zpow_mul_zpow {G : Type*} [Group G] (a b c : G) (q : ℕ) (m n u : ℤ)
-    (ha : a ^ (q : ℤ) = 1) (hb : b ^ (q : ℤ) = 1) (hm : (q : ℤ) ∣ m) (hu : (q : ℤ) ∣ u * n - 1)
-    (hc : c = a ^ m * b ^ n) : b = c ^ u := by
-  obtain ⟨k, rfl⟩ := hm
-  obtain ⟨w, hw⟩ := hu
-  have ham : a ^ ((q : ℤ) * k) = 1 := by rw [zpow_mul, ha, one_zpow]
-  rw [ham, one_mul] at hc
-  rw [hc, ← zpow_mul]
-  have : n * u = 1 + (q : ℤ) * w := by linear_combination hw
-  rw [this, zpow_add, zpow_one, zpow_mul, hb, one_zpow, mul_one]
-
 end RelabelQZeroAux
 
 namespace TD1ConnAux
@@ -767,11 +749,6 @@ theorem coe_inv_apply_00 (γ : SL(2, ℤ)) :
 theorem coe_inv_apply_10 (γ : SL(2, ℤ)) :
     ((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 =
       -((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
-
-theorem coe_inv_apply_11 (γ : SL(2, ℤ)) :
-    ((γ⁻¹ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 1 1 =
-      ((γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
 
 theorem dvd_inv_00_and_isCoprime_inv_10 (q : ℕ) (γ : SL(2, ℤ))

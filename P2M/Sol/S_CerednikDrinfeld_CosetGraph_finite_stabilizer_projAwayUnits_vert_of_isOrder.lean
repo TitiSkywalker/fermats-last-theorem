@@ -42,8 +42,6 @@ theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
   rw [pgen, Rat.HeightOneSpectrum.natGenerator_dvd_iff,
     ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
 
-theorem pgen_mem_asIdeal : (pgen v : 𝓞 ℚ) ∈ v.asIdeal := (natCast_mem_asIdeal_iff v _).2 dvd_rfl
-
 theorem eq_of_pgen_mem (w : HeightOneSpectrum (𝓞 ℚ)) (hw : (pgen v : 𝓞 ℚ) ∈ w.asIdeal) : w = v := by
   apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
   apply Subtype.ext
@@ -197,20 +195,8 @@ theorem ev_tmul_one (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) :
     ev w (z ⊗ₜ[ℚ] (1 : 𝔸f)) = z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) := by
   rw [Submodule.finiteAdeleEvalAt_tmul]; rfl
 
-theorem ev_units_mul_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    ev w (g : 𝔹) * ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) = 1 := by rw [← map_mul, Units.mul_inv, map_one]
-
 theorem ev_units_inv_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
     ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) * ev w (g : 𝔹) = 1 := by rw [← map_mul, Units.inv_mul, map_one]
-
-theorem coe_units_map_ev (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    ((Units.map (ev w).toRingHom.toMonoidHom g : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = ev w (g : 𝔹) := rfl
-
-theorem coe_units_map_ev_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    (((Units.map (ev w).toRingHom.toMonoidHom g)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) := by
-  rw [← map_inv]; rfl
 
 theorem mem_conj_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔹)ˣ) (y : ℍ[ℚ, a, b]) :
     y ∈ Submodule.conjByFiniteIdele Λ g ↔

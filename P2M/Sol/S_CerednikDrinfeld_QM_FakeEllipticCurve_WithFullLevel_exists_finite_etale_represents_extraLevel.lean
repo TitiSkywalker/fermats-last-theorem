@@ -300,10 +300,6 @@ theorem mul_coe_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h
   obtain rfl : y = y' := Subtype.ext hy
   rfl
 
-theorem one_coe_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
-    (L.one t).1 = (L.one t').1 := by
-  subst h; rfl
-
 end KerOps
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_finite_etale_represents_extraLevel.L1Asm22.KerOps P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_WithFullLevel_exists_finite_etale_represents_extraLevel.L1Asm22.Loci"
 
@@ -341,24 +337,9 @@ theorem push_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R₂)) (P : Sc
   apply KerOps.inv_eq_of_mul_eq_one
   rw [← hk, KerOps.mul_inv_cancel, push_one ψ L₁ L₂ kA hkA hk]
 
-theorem push_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R₂)} {t' : T' ⟶ Spec (CommRingCat.of R₂)}
-    (g : T' ⟶ T) (hg : g ≫ t = t') (P : SchemeHomOver t f₂) :
-    push ψ kA hkA (schemeHomOverComp g hg P) =
-      schemeHomOverComp g (by rw [← Category.assoc, hg]) (push ψ kA hkA P) :=
-  Subtype.ext (Category.assoc _ _ _)
-
 variable (n : ℕ) (kN : L₂.schemeKer n ⟶ L₁.schemeKer n)
   (hkN : IsPullback kN (L₂.schemeKerStr n) (L₁.schemeKerStr n) (Spec.map (CommRingCat.ofHom ψ)))
   (hkNι : kN ≫ KerOps.ι L₁ n = KerOps.ι L₂ n ≫ kA)
-
-include hkN hkNι in
-
-theorem push_toPt {T : Scheme.{u}} (x : T ⟶ L₂.schemeKer n) (t : T ⟶ Spec (CommRingCat.of R₂))
-    (hx : x ≫ L₂.schemeKerStr n = t) :
-    push ψ kA hkA (KerOps.toPt L₂ n x hx) =
-      KerOps.toPt L₁ n (x ≫ kN) (by rw [Category.assoc, hkN.w, ← Category.assoc, hx]) := by
-  apply Subtype.ext
-  simp only [push_coe, KerOps.toPt_coe, Category.assoc, hkNι]
 
 include hk hkN hkNι in
 theorem kN_invK (hc₁ : L₁.IsCommutative) (hc₂ : L₂.IsCommutative) :
@@ -1321,13 +1302,6 @@ include hW in
 theorem isFinite_piece : IsFinite (W.ι ≫ p) := by
   haveI := isClosedImmersion_ι_of_isClosed W hW
   infer_instance
-
-omit hW in
-theorem flat_piece : Flat (W.ι ≫ p) := inferInstance
-omit hW in
-theorem lofp_piece : LocallyOfFinitePresentation (W.ι ≫ p) := inferInstance
-omit hW in
-theorem etale_piece : Etale (W.ι ≫ p) := inferInstance
 
 def rankLoc (c : ℕ) : Set ↥(Spec (CommRingCat.of R)) := {t | (W.ι ≫ p).finrank t = c}
 

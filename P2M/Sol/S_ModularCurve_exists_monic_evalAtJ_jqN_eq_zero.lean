@@ -30,10 +30,6 @@ theorem phiAtSeed_monic {R : Type*} [CommRing R] [Nontrivial R] {n : ℕ} [NeZer
     (data : ModularPolynomialData n) (x : R) : (phiAtSeed data x).Monic :=
   data.monic.map _
 
-theorem phiAtSeed_natDegree {R : Type*} [CommRing R] [Nontrivial R] {n : ℕ} [NeZero n]
-    (data : ModularPolynomialData n) (x : R) : (phiAtSeed data x).natDegree = dedekindPsi n := by
-  rw [phiAtSeed, data.monic.natDegree_map, data.natDegree_eq]
-
 theorem phiAtSeed_jq_eval (n : ℕ) [NeZero n] (data : ModularPolynomialData n) :
     (phiAtSeed data jq).eval (jqN n) = 0 := by
   have h := data.eval_eq_zero

@@ -26,11 +26,6 @@ theorem normal_comap_fixingSubgroup (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ
     (F.fixingSubgroup.comap r).Normal := by
   rw [comap_fixingSubgroup_eq_ker]; exact MonoidHom.normal_ker _
 
-theorem finiteIndex_comap_fixingSubgroup (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ F] [Normal ℚ F] :
-    (F.fixingSubgroup.comap r).FiniteIndex := by
-  rw [comap_fixingSubgroup_eq_ker]; exact Subgroup.finiteIndex_ker _
-
 end P2mS26U1
 
 namespace P2mS26U1

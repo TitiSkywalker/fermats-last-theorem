@@ -147,23 +147,6 @@ lemma surjective_q (n : ℕ) (hn : n ≠ 0) :
 
 variable (M : RigidifiedLineBundle c ε t)
 
-lemma isInvertible_G (r : ℕ) : IsInvertible (M.L ⊗ sectionTwist c ε t r) :=
-  M.isInvertible.tensor ((isInvertible_sectionIdeal k c ε t).pow r).isInvertible_invModule
-
-theorem lf [LocallyOfFiniteType t] (r n : ℕ) (hn : n ≠ 0) :
-    IsLocallyFreeOfRank n
-      ((Scheme.Modules.pushforward (pullback.snd c t)).obj
-        ((Scheme.Modules.pushforward ((sectionIdeal c ε t ^ n).subschemeι)).obj
-          ((Scheme.Modules.pullback ((sectionIdeal c ε t ^ n).subschemeι)).obj (M.L ⊗ sectionTwist c ε t r)))) := by
-  obtain ⟨hfin, hrk, hflat, hlfp⟩ := pker k c ε t n
-  haveI := hfin; haveI := hflat; haveI := hlfp
-  have hN := locallyTrivialOver ((sectionIdeal c ε t ^ n).subschemeι ≫ pullback.snd c t)
-    (injective_q k c ε t n hn) (surjective_q k c ε t n hn) _
-    ((isInvertible_G k c ε t M r).pullback ((sectionIdeal c ε t ^ n).subschemeι))
-  have h := Scheme.Modules.isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver ((sectionIdeal c ε t ^ n).subschemeι ≫ pullback.snd c t) n hrk _ hN
-  exact IsLocallyFreeOfRank.of_iso
-    ((pushforwardComp ((sectionIdeal c ε t ^ n).subschemeι) (pullback.snd c t)).app _).symm h
-
 end setting
 
 end Ws31ThetaF
@@ -278,12 +261,6 @@ theorem nonempty_pushforward_thickening_one_iso (H : (pullback c t).Modules) :
     (Scheme.Modules.pullbackCongr he).app H
   exact ⟨i₁ ≪≫ i₂ ≪≫ i₃ ≪≫ i₄ ≪≫ i₅⟩
 
-theorem nonempty_pullback_rigSection_G_iso (M : RigidifiedLineBundle c ε t) (r : ℕ) :
-    Nonempty ((Scheme.Modules.pullback (rigSection c t ε)).obj (M.L ⊗ sectionTwist c ε t r) ≅ 𝟙_ T.Modules) := by
-  obtain ⟨eM⟩ := M.rigidified
-  obtain ⟨eS⟩ := nonempty_pullback_rigSection_sectionTwist_iso k c ε t r
-  exact ⟨Scheme.Modules.pullbackTensorObjIso _ _ _ ≪≫ (eM ⊗ᵢ eS) ≪≫ λ_ (𝟙_ T.Modules)⟩
-
 end setting2
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_shortExact_map_pushforward_thickening.Ws31ThetaF"
 
@@ -386,50 +363,6 @@ namespace BaseCase
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry Opposite TopologicalSpace CategoryTheory.MonoidalCategory"
 open AlgebraicGeometry.Scheme.Modules
-
-theorem subsingleton_sections_of_isEmpty {Z : Scheme.{u}} [IsEmpty Z] (N : Z.Modules) (U : Z.Opens) :
-    Subsingleton Γ(N, U) := by
-  have hU : U = ⊥ := le_bot_iff.mp fun x _ => isEmptyElim x
-  let D : TopCat.Sheaf Ab Z.toTopCat := ⟨N.presheaf, N.isSheaf⟩
-  have hT : IsTerminal (D.obj.obj (op U)) := D.isTerminalOfEqEmpty hU
-  exact AddCommGrpCat.subsingleton_of_isZero hT.isZero
-
-theorem isZero_of_subsingleton {X : Scheme.{u}} (M : X.Modules) (h : ∀ U : X.Opens, Subsingleton Γ(M, U)) :
-    IsZero M :=
-  (IsZero.iff_id_eq_zero M).mpr (Scheme.Modules.hom_ext _ _ fun U => by
-    haveI := h U
-    ext x
-    exact Subsingleton.elim _ _)
-
-theorem isZero_of_isEmpty {Z : Scheme.{u}} [IsEmpty Z] (N : Z.Modules) : IsZero N :=
-  isZero_of_subsingleton N (subsingleton_sections_of_isEmpty N)
-
-theorem isZero_free_fin_zero (X : Scheme.{u}) :
-    IsZero (SheafOfModules.free.{u} (R := X.ringCatSheaf) (ULift.{u} (Fin 0))) :=
-  (IsZero.iff_id_eq_zero _).mpr
-    ((SheafOfModules.freeHomEquiv (R := X.ringCatSheaf) (SheafOfModules.free.{u} (ULift.{u} (Fin 0)))
-      (I := ULift.{u} (Fin 0))).injective (funext fun i => isEmptyElim i))
-
-theorem isLocallyFreeOfRank_zero_of_isZero {X : Scheme.{u}} {F : X.Modules} (hF : IsZero F) :
-    IsLocallyFreeOfRank 0 F :=
-  ⟨fun _ => ⟨⊤, trivial, ⟨((Scheme.Modules.pullback (⊤ : X.Opens).ι).map_isZero hF).iso (isZero_free_fin_zero _)⟩⟩⟩
-
-theorem nonempty_det_zero_iso_of_isZero {X : Scheme.{u}} {F : X.Modules} (hF : IsZero F) :
-    Nonempty (Scheme.Modules.det 0 F ≅ SheafOfModules.unit X.ringCatSheaf) := by
-  obtain ⟨e⟩ := nonempty_exteriorPower_free_iso_unit X 0
-  exact ⟨(exteriorPower X 0).mapIso (hF.iso (isZero_free_fin_zero X)) ≪≫ e⟩
-
-theorem support_pow_zero {X : Scheme.{u}} (I : X.IdealSheafData) : (I ^ 0).support = ⊥ := by
-  have h : I ^ 0 = ⊤ := pow_zero I
-  rw [h]
-  exact Scheme.IdealSheafData.support_top
-
-theorem isEmpty_subscheme_of_support_eq_bot {X : Scheme.{u}} (I : X.IdealSheafData) (hI : I.support = ⊥) :
-    IsEmpty I.subscheme := by
-  refine ⟨fun z => ?_⟩
-  have hz : I.subschemeι z ∈ Set.range I.subschemeι := ⟨z, rfl⟩
-  rw [Scheme.IdealSheafData.range_subschemeι, hI] at hz
-  simp at hz
 
 end BaseCase
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_shortExact_map_pushforward_thickening.Ws31ThetaF P2MW.S_AlgebraicGeometry_RelPicard_shortExact_map_pushforward_thickening.Ws31ThetaF.E6"
@@ -553,21 +486,6 @@ private theorem _root_.Ws31ThetaF.nonempty_pushforward_thickening_one_iso (H : (
   Ws31ThetaF.E6.nonempty_pushforward_thickening_one_iso k c ε t H
 
 p2m_export "Ws31ThetaF" "nonempty_pushforward_thickening_one_iso"
-
-noncomputable abbrev Fm (m : ℕ) (H : (pullback c t).Modules) : T.Modules :=
-  (Scheme.Modules.pushforward (pullback.snd c t)).obj
-    ((Scheme.Modules.pushforward ((sectionIdeal c ε t ^ m).subschemeι)).obj
-      ((Scheme.Modules.pullback ((sectionIdeal c ε t ^ m).subschemeι)).obj H))
-
-theorem lf_gen [LocallyOfFiniteType t] (H : (pullback c t).Modules) (hH : IsInvertible H) (m : ℕ) (hm : m ≠ 0) :
-    IsLocallyFreeOfRank m (Fm k c ε t m H) := by
-  obtain ⟨hfin, hrk, hflat, hlfp⟩ := pker k c ε t m
-  haveI := hfin; haveI := hflat; haveI := hlfp
-  have hN := locallyTrivialOver ((sectionIdeal c ε t ^ m).subschemeι ≫ pullback.snd c t)
-    (injective_q k c ε t m hm) (surjective_q k c ε t m hm) _ (hH.pullback ((sectionIdeal c ε t ^ m).subschemeι))
-  have h := Scheme.Modules.isLocallyFreeOfRank_pushforward_of_isFinite_of_flat_of_locallyTrivialOver ((sectionIdeal c ε t ^ m).subschemeι ≫ pullback.snd c t) m hrk _ hN
-  exact IsLocallyFreeOfRank.of_iso
-    ((pushforwardComp ((sectionIdeal c ε t ^ m).subschemeι) (pullback.snd c t)).app _).symm h
 
 lemma pow_succ_le (m : ℕ) : sectionIdeal c ε t ^ (m + 1) ≤ sectionIdeal c ε t := by
   rw [pow_succ]

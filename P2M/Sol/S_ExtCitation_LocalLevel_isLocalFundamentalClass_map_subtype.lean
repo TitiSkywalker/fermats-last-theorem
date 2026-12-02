@@ -250,9 +250,6 @@ variable [NeZero N]
 
 theorem chiVal_lt (χ : G →* Multiplicative (ZMod N)) (g : G) : chiVal χ g < N := ZMod.val_lt _
 
-theorem chiVal_one (χ : G →* Multiplicative (ZMod N)) : chiVal χ 1 = 0 := by
-  simp [chiVal]
-
 theorem chiVal_one_hom (g : G) : chiVal (1 : G →* Multiplicative (ZMod N)) g = 0 := by
   simp [chiVal]
 
@@ -474,78 +471,7 @@ theorem chiOf_eq_one_of_mem (S : Subgroup G) [S.Normal] (t : G ⧸ S) (ht : ∀ 
   have : (QuotientGroup.mk g : G ⧸ S) = 1 := (QuotientGroup.eq_one_iff g).mpr hg
   simp only [chiOf, MonoidHom.coe_mk, OneHom.coe_mk, this, cyclicLog_one, mul_zero, Nat.cast_zero, ofAdd_zero]
 
-theorem exists_eq_natCast_div_mul {d : ℕ} (hd : d ∣ N) (hd0 : 0 < d) (w : ZMod N) (hw : d • w = 0) :
-    ∃ i : ℕ, w = ((N / d * i : ℕ) : ZMod N) := by
-  have h1 : ((d * w.val : ℕ) : ZMod N) = 0 := by
-    rw [Nat.cast_mul, ZMod.natCast_zmod_val, ← nsmul_eq_mul, hw]
-  rw [ZMod.natCast_eq_zero_iff] at h1
-  obtain ⟨e, he⟩ := hd
-  have hNd : N / d = e := by rw [he, Nat.mul_div_cancel_left _ hd0]
-  obtain ⟨k, hk⟩ := h1
-  have h2 : d * e ∣ d * w.val := ⟨k, by rw [hk, he]⟩
-  obtain ⟨i, hi⟩ := Nat.dvd_of_mul_dvd_mul_left hd0 h2
-  refine ⟨i, ?_⟩
-  rw [hNd, ← hi, ZMod.natCast_zmod_val]
-
 variable [Finite G]
-
-theorem exists_chiOf_eq (χ : G →* Multiplicative (ZMod N)) :
-    ∃ (t : G ⧸ χ.ker) (ht : ∀ g : G ⧸ χ.ker, g ∈ Subgroup.zpowers t) (htfin : IsOfFinOrder t)
-      (hN : orderOf t ∣ N), χ = chiOf χ.ker t ht htfin hN := by
-  classical
-  set d := Nat.card (G ⧸ χ.ker) with hd
-  have hd0 : 0 < d := Nat.card_pos
-  have hN0 : N ≠ 0 := NeZero.ne N
-
-  have hdN : d ∣ N := by
-    have h1 : d = Nat.card χ.range := Nat.card_congr (QuotientGroup.quotientKerEquivRange χ).toEquiv
-    rw [h1]
-    have := Subgroup.card_subgroup_dvd_card χ.range
-    rwa [Nat.card_eq_fintype_card (α := Multiplicative (ZMod N)), Fintype.card_multiplicative, ZMod.card] at this
-
-  have hval : ∀ g : G, ∃ i : ℕ, χ g = Multiplicative.ofAdd ((N / d * i : ℕ) : ZMod N) := by
-    intro g
-    have hgd : χ g ^ d = 1 := by
-      rw [← map_pow, ← QuotientGroup.kerLift_mk, QuotientGroup.mk_pow, pow_card_eq_one', map_one]
-    obtain ⟨i, hi⟩ := exists_eq_natCast_div_mul hdN hd0 (Multiplicative.toAdd (χ g))
-      (by rw [← toAdd_pow, hgd, toAdd_one])
-    exact ⟨i, by rw [← hi, ofAdd_toAdd]⟩
-
-  set z : Multiplicative (ZMod N) := Multiplicative.ofAdd ((N / d : ℕ) : ZMod N) with hz
-  have hzord : orderOf z = d := by
-    rw [hz, orderOf_ofAdd_eq_addOrderOf, ZMod.addOrderOf_coe _ hN0, Nat.gcd_eq_right (Nat.div_dvd_of_dvd hdN),
-      Nat.div_div_self hdN hN0]
-  have hrange : χ.range = Subgroup.zpowers z := by
-    apply Subgroup.eq_of_le_of_card_ge
-    · rintro _ ⟨g, rfl⟩
-      obtain ⟨i, hi⟩ := hval g
-      refine ⟨(i : ℤ), ?_⟩
-      change z ^ (i : ℤ) = χ g
-      rw [zpow_natCast, hi, hz, ← ofAdd_nsmul, nsmul_eq_mul, Nat.cast_mul, mul_comm]
-    · rw [Nat.card_zpowers, hzord]
-      exact (Nat.card_congr (QuotientGroup.quotientKerEquivRange χ).toEquiv).le
-  have hzmem : z ∈ χ.range := by rw [hrange]; exact Subgroup.mem_zpowers z
-  obtain ⟨g₁, hg₁⟩ := hzmem
-
-  set t : G ⧸ χ.ker := QuotientGroup.mk g₁ with htdef
-  have htord : orderOf t = d := by
-    rw [← orderOf_injective (QuotientGroup.kerLift χ) (QuotientGroup.kerLift_injective χ) t, htdef,
-      QuotientGroup.kerLift_mk, hg₁, hzord]
-  have htop : Subgroup.zpowers t = ⊤ := by
-    apply Subgroup.eq_top_of_card_eq
-    rw [Nat.card_zpowers, htord]
-  have ht : ∀ g : G ⧸ χ.ker, g ∈ Subgroup.zpowers t := fun g => by rw [htop]; exact Subgroup.mem_top g
-  have htfin : IsOfFinOrder t := isOfFinOrder_of_finite t
-  refine ⟨t, ht, htfin, htord ▸ hdN, ?_⟩
-  ext g
-  have hj := cyclicLog_spec t ht htfin (QuotientGroup.mk g)
-  set j := cyclicLog t ht htfin (QuotientGroup.mk g)
-  rw [chiOf_apply_mk_eq χ.ker t ht htfin (htord ▸ hdN) g j hj.symm, htord]
-
-  have hmem : (g₁ ^ j)⁻¹ * g ∈ χ.ker := by
-    rw [← QuotientGroup.eq, QuotientGroup.mk_pow, ← htdef, hj]
-  rw [MonoidHom.mem_ker, map_mul, map_inv, map_pow, hg₁, inv_mul_eq_one] at hmem
-  rw [← hmem, hz, ← ofAdd_nsmul, nsmul_eq_mul, Nat.cast_mul, mul_comm]
 
 end P4
 
@@ -577,10 +503,6 @@ theorem chi_ext_of_gen {Q : Type} [Group Q] (Nm : Subgroup Q) [Nm.Normal] (t : Q
     rw [map_mul, map_inv, map_zpow, inv_mul_eq_one] at this
     exact this.symm
   rw [e1, e2, ht]
-
-theorem chiOf_apply_of_mem {G : Type} [Group G] (S : Subgroup G) [S.Normal] (t : G ⧸ S) (ht : ∀ g : G ⧸ S, g ∈ Subgroup.zpowers t)
-    (htfin : IsOfFinOrder t) (hN : orderOf t ∣ N) (g : G) (hg : g ∈ S) : chiOf S t ht htfin hN g = 1 :=
-  chiOf_eq_one_of_mem S t ht htfin hN g hg
 
 end ResChi
 

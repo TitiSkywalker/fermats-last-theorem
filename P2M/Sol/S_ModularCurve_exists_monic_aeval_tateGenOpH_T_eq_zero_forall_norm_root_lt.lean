@@ -163,11 +163,6 @@ theorem dualMap_heckeTLinH_mem {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ �
     rw [dualMap_heckeTLinH_periodOf]
     exact Subtype.mem _
 
-theorem span_perL_eq_top : Submodule.span ℤ (Set.range (perL M H)) = ⊤ := by
-  apply Submodule.map_injective_of_injective (Lat M H).injective_subtype
-  rw [Submodule.map_span, Submodule.map_subtype_top, ← Set.range_comp]
-  rfl
-
 variable {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M)
 
 def TV : Module.Dual ℂ (CuspForm (GammaH M H) 2) →ₗ[ℂ] Module.Dual ℂ (CuspForm (GammaH M H) 2) :=
@@ -177,9 +172,6 @@ theorem TV_mem : ∀ v ∈ Lat M H, TV M H hℓ hℓM v ∈ Lat M H := dualMap_h
 
 def TΛ : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M H) :=
   ((TV M H hℓ hℓM).restrictScalars ℤ).restrict (TV_mem M H hℓ hℓM)
-
-theorem coe_TΛ (l : ↥(Lat M H)) :
-    ((TΛ M H hℓ hℓM l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) = TV M H hℓ hℓM l := rfl
 
 variable {p : ℕ} [Fact p.Prime]
 

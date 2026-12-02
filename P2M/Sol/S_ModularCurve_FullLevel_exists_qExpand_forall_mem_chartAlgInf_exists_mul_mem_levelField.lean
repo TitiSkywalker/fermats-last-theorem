@@ -34,79 +34,13 @@ section Closure
 
 variable {G : Type*} [Group G]
 
-theorem forall_mem_closure_of_generators (s : Set G) (p : G → Prop)
-    (h1 : p 1) (hmul : ∀ x y, p x → p y → p (x * y))
-    (hgen : ∀ x ∈ s, p x) (hfin : ∀ x ∈ s, IsOfFinOrder x) :
-    ∀ g ∈ Subgroup.closure s, p g := by
-  have hpow : ∀ x, p x → ∀ n : ℕ, p (x ^ n) := by
-    intro x hx n
-    induction n with
-    | zero => simpa using h1
-    | succ n ih => rw [pow_succ]; exact hmul _ _ ih hx
-  intro g hg
-  induction hg using Subgroup.closure_induction'' with
-  | mem x hx => exact hgen x hx
-  | inv_mem x hx =>
-      have h := hfin x hx
-      have : x⁻¹ = x ^ (orderOf x - 1) := by
-        rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← pow_succ, tsub_add_cancel_of_le (by exact h.orderOf_pos),
-          pow_orderOf_eq_one]
-      rw [this]
-      exact hpow x (hgen x hx) _
-  | one => exact h1
-  | mul x y _ _ hx hy => exact hmul x y hx hy
-
 end Closure
 
 section Comap
 
-theorem mem_nonunits_comap_iff
-    {F : Type} [Field F] (V : ValuationSubring F) (g : F ≃+* F) (f : F) :
-    f ∈ (V.comap g.toRingHom).nonunits ↔ g f ∈ V.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_comap,
-    RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, map_inv₀, map_eq_zero_iff _ g.injective]
-
-theorem mem_comap_iff'
-    {F : Type} [Field F] (V : ValuationSubring F) (g : F ≃+* F) (f : F) :
-    f ∈ V.comap g.toRingHom ↔ g f ∈ V :=
-  ValuationSubring.mem_comap
-
 end Comap
 
 section W1
-
-theorem closure_comap_igusaRing_perm
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
-    (OIg : CuspidalType.ProjLine q → ValuationSubring ↥(fieldBar q M'))
-    (hIg_perm : ∀ (ζ' : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' →
-      ∃ σ : Equiv.Perm (CuspidalType.ProjLine q),
-        ∀ ℓ, (OIg ℓ).comap (levelAutBar q M' ζ' γ).toAlgHom.toRingHom = OIg (σ ℓ))
-    (g : ↥(fieldBar q M') ≃ₐ[AlgebraicClosure ℚ] ↥(fieldBar q M'))
-    (hg : g ∈ Subgroup.closure {τ : ↥(fieldBar q M') ≃ₐ[AlgebraicClosure ℚ] ↥(fieldBar q M') | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ}) :
-    ∃ σ : Equiv.Perm (CuspidalType.ProjLine q), ∀ ℓ, (OIg ℓ).comap g.toAlgHom.toRingHom = OIg (σ ℓ) := by
-  induction hg using Subgroup.closure_induction with
-  | mem x hx =>
-      obtain ⟨ζ', γ, hγ, rfl⟩ := hx
-      exact hIg_perm ζ' γ hγ
-  | one => exact ⟨1, fun i => by ext f; rfl⟩
-  | mul x y _ _ hx hy =>
-      obtain ⟨σ, hσ⟩ := hx
-      obtain ⟨ρ, hρ⟩ := hy
-      refine ⟨ρ * σ, fun i => ?_⟩
-      have : (OIg i).comap (x * y).toAlgHom.toRingHom =
-          ((OIg i).comap x.toAlgHom.toRingHom).comap y.toAlgHom.toRingHom := by
-        ext f; rfl
-      rw [this, hσ, hρ, Equiv.Perm.mul_apply]
-  | inv x _ hx =>
-      obtain ⟨σ, hσ⟩ := hx
-      refine ⟨σ⁻¹, fun i => ?_⟩
-      have h := hσ (σ⁻¹ i)
-      rw [show σ (σ⁻¹ i) = i from by simp] at h
-      have : ((OIg (σ⁻¹ i)).comap x.toAlgHom.toRingHom).comap x⁻¹.toAlgHom.toRingHom = OIg (σ⁻¹ i) := by
-        ext f
-        show x (x⁻¹ f) ∈ OIg (σ⁻¹ i) ↔ f ∈ OIg (σ⁻¹ i)
-        rw [show x (x⁻¹ f) = f from by simp]
-      rw [← this, h]
 
 end W1
 
@@ -272,67 +206,15 @@ section ModEq
 
 variable {L : Type} [Field L] [CharZero L]
 
-theorem exists_monic_eval₂_coeffEmb (p : ℕ) [Fact p.Prime] [NeZero p] :
-    ∃ Φ : Polynomial (Polynomial ℤ), Φ.Monic ∧
-      Φ.eval₂ (aeval (ModularCurve.coeffEmb L ModularCurve.jq)).toRingHom
-        (ModularCurve.coeffEmb L (ModularCurve.qExpand ℚ p ModularCurve.jq)) = 0 ∧
-      Φ.eval₂ (aeval (ModularCurve.coeffEmb L (ModularCurve.qExpand ℚ p ModularCurve.jq))).toRingHom
-        (ModularCurve.coeffEmb L ModularCurve.jq) = 0 := by
-  obtain ⟨data, hsymm⟩ := ModularCurve.exists_modularPolynomialData_evalSymm p
-  have h0 : data.Φ.eval₂ (aeval ModularCurve.jq).toRingHom (ModularCurve.qExpand ℚ p ModularCurve.jq) = 0 := by
-    have := data.eval_eq_zero
-    rwa [ModularCurve.evalAtJ_def] at this
-  have h1 : data.Φ.eval₂ (aeval (ModularCurve.qExpand ℚ p ModularCurve.jq)).toRingHom ModularCurve.jq = 0 := by
-    rw [← hsymm]; exact h0
-  have key : ∀ x y : LaurentSeries ℚ,
-      (ModularCurve.coeffEmb L) (data.Φ.eval₂ (aeval x).toRingHom y)
-        = data.Φ.eval₂ (aeval (ModularCurve.coeffEmb L x)).toRingHom (ModularCurve.coeffEmb L y) := by
-    intro x y
-    rw [hom_eval₂]
-    congr 1
-    refine Polynomial.ringHom_ext (fun a => ?_) ?_
-    · simp
-    · simp
-  refine ⟨data.Φ, data.monic, ?_, ?_⟩
-  · rw [← key, h0, map_zero]
-  · rw [← key, h1, map_zero]
-
 end ModEq
 
 section Generic
 
 variable {A T S : Type} [CommRing A] [Field T] [CommRing S] [Algebra A T]
 
-theorem isIntegral_adjoin_of_eval₂_hom (ι : T →+* S) (hι : Function.Injective ι) (a b : T)
-    (Φ : Polynomial (Polynomial ℤ)) (hm : Φ.Monic)
-    (h : Φ.eval₂ (aeval (ι a)).toRingHom (ι b) = 0) :
-    IsIntegral (Algebra.adjoin A ({a} : Set T)) b := by
-  let a' : Algebra.adjoin A ({a} : Set T) := ⟨a, Algebra.self_mem_adjoin_singleton A a⟩
-  let θ : Polynomial ℤ →+* Algebra.adjoin A ({a} : Set T) := (aeval a').toRingHom
-  refine ⟨Φ.map θ, hm.map θ, ?_⟩
-  rw [eval₂_map]
-  apply hι
-  rw [hom_eval₂, map_zero]
-  convert h using 2
-  refine Polynomial.ringHom_ext (fun n => by simp) ?_
-  simp [θ, a']
-
 end Generic
 
 section JQ
-
-theorem isIntegral_adjoin_jq_qExpand {A T : Type} [CommRing A] [Field T] [Algebra A T]
-    (p : ℕ) [Fact p.Prime] (a b : T)
-    (ι : T →+* LaurentSeries (AlgebraicClosure ℚ)) (hι : Function.Injective ι)
-    (ha : ι a = ModularCurve.coeffEmb (AlgebraicClosure ℚ) ModularCurve.jq)
-    (hb : haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-      ι b = ModularCurve.coeffEmb (AlgebraicClosure ℚ) (ModularCurve.qExpand ℚ p ModularCurve.jq)) :
-    IsIntegral (Algebra.adjoin A ({a} : Set T)) b ∧ IsIntegral (Algebra.adjoin A ({b} : Set T)) a := by
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  obtain ⟨Φ, hm, h1, h2⟩ := exists_monic_eval₂_coeffEmb (L := AlgebraicClosure ℚ) p
-  refine ⟨isIntegral_adjoin_of_eval₂_hom ι hι a b Φ hm ?_, isIntegral_adjoin_of_eval₂_hom ι hι b a Φ hm ?_⟩
-  · convert h1 using 2 <;> first | rfl | exact Polynomial.ringHom_ext (fun n => by simp) (by simp [ha])
-  · convert h2 using 2 <;> first | rfl | exact Polynomial.ringHom_ext (fun n => by simp) (by simp [hb])
 
 end JQ
 

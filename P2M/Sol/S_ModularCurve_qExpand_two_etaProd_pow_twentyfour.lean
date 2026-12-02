@@ -49,9 +49,6 @@ theorem hasSum_coeff_single (k : ℤ) (c q : ℂ) :
 theorem QS_single_one : QS (HahnSeries.single (1 : ℤ) (1 : ℂ)) (fun τ => 𝕢 2 (τ : ℂ)) := fun τ => by
   simpa using hasSum_coeff_single 1 1 (𝕢 2 (τ : ℂ))
 
-theorem QS_single_two : QS (HahnSeries.single (2 : ℤ) (1 : ℂ)) (fun τ => 𝕢 2 (τ : ℂ) ^ 2) := fun τ => by
-  simpa using hasSum_coeff_single 2 1 (𝕢 2 (τ : ℂ))
-
 theorem ofNat_eq_single (a : ℕ) [a.AtLeastTwo] :
     (OfNat.ofNat a : LaurentSeries ℂ) = HahnSeries.single (0 : ℤ) (OfNat.ofNat a : ℂ) := by
   rw [← map_ofNat (HahnSeries.C (Γ := ℤ) (R := ℂ)) a, HahnSeries.C_apply]
@@ -120,13 +117,6 @@ theorem pref_F1_a (τ : ℂ) : 𝕢 24 (τ / 2) ^ 16 * 𝕢 24 (2 * τ) ^ 8 = �
   simp only [Function.Periodic.qParam, ← exp_nat_mul, ← exp_add]; congr 1; push_cast; ring
 theorem pref_F1_b (τ : ℂ) : 𝕢 24 (τ / 2) ^ 8 * 𝕢 24 (2 * τ) ^ 16 = 𝕢 24 τ ^ 24 * 𝕢 2 τ := by
   simp only [Function.Periodic.qParam, ← exp_nat_mul, ← exp_add]; congr 1; push_cast; ring
-theorem pref_F2_a (τ : ℂ) : 𝕢 24 (τ / 2) ^ 16 = 𝕢 24 τ ^ 8 := by
-  simp only [Function.Periodic.qParam, ← exp_nat_mul]; congr 1; push_cast; ring
-theorem pref_F2_b (τ : ℂ) : 𝕢 24 (τ / 2) ^ 8 * 𝕢 24 (2 * τ) ^ 8 = 𝕢 24 τ ^ 8 * 𝕢 2 τ := by
-  simp only [Function.Periodic.qParam, ← exp_nat_mul, ← exp_add]; congr 1; push_cast; ring
-theorem pref_F2_c (τ : ℂ) : 𝕢 24 (2 * τ) ^ 16 = 𝕢 24 τ ^ 8 * 𝕢 2 τ ^ 2 := by
-  simp only [Function.Periodic.qParam, ← exp_nat_mul, ← exp_add]; congr 1; push_cast; ring
-
 theorem euler_F1 (τ : UpperHalfPlane) :
     (∏' n : ℕ, (1 - (𝕢 2 (τ : ℂ) ^ 2) ^ (n + 1))) ^ 24 =
       (∏' n : ℕ, (1 - (𝕢 2 (τ : ℂ) ^ 1) ^ (n + 1))) ^ 16 * (∏' n : ℕ, (1 - (𝕢 2 (τ : ℂ) ^ 4) ^ (n + 1))) ^ 8 +

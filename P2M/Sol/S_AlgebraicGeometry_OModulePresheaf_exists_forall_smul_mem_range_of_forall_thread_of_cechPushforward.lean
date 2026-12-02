@@ -77,30 +77,6 @@ theorem exists_isThread (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surj
       rw [seqMod_of_le F φ hφs U m x y m le_rfl, ← hxn]
     · exact Classical.choose_spec (hφs m U (seqMod F φ hφs U n x y m))
 
-theorem IsThread.sub_mem (I : Ideal A)
-    (hφs : ∀ (k : ℕ) (U : P.affineOpens), Function.Surjective ((φ k).app U))
-    (hφk : ∀ (k : ℕ) (U : P.affineOpens),
-      LinearMap.ker ((φ k).app U) = I ^ (k + 1) • (⊤ : Submodule A ((F (k + 1)).obj U.1)))
-    {U : P.affineOpens} {s s' : ∀ n, (F n).obj U.1} (hs : IsThread F φ U s) (hs' : IsThread F φ U s')
-    {k : ℕ} (h : s k = s' k) : ∀ n, k ≤ n → s n - s' n ∈ I ^ (k + 1) • (⊤ : Submodule A ((F n).obj U.1)) := by
-  intro n hn
-  induction n, hn using Nat.le_induction with
-  | base => rw [h, sub_self]; exact Submodule.zero_mem _
-  | succ n hn ih =>
-
-    have himg : (φ n).app U (s (n + 1) - s' (n + 1)) ∈
-        Submodule.map ((φ n).app U) (I ^ (k + 1) • (⊤ : Submodule A ((F (n + 1)).obj U.1))) := by
-      rw [Submodule.map_smul'', Submodule.map_top, LinearMap.range_eq_top.mpr (hφs n U), map_sub, hs n, hs' n]
-      exact ih
-    obtain ⟨w, hw, hφw⟩ := himg
-    have hker : s (n + 1) - s' (n + 1) - w ∈ LinearMap.ker ((φ n).app U) := by
-      rw [LinearMap.mem_ker, map_sub, hφw, sub_self]
-    rw [hφk] at hker
-    have hle : I ^ (n + 1) • (⊤ : Submodule A ((F (n + 1)).obj U.1)) ≤ I ^ (k + 1) • ⊤ :=
-      Submodule.smul_mono_left (Ideal.pow_le_pow_right (by omega))
-    have := Submodule.add_mem _ (hle hker) hw
-    rwa [sub_add_cancel] at this
-
 end Threads
 
 section Levels

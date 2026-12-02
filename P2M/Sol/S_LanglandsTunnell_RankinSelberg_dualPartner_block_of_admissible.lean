@@ -107,8 +107,6 @@ def tI : G2 →* G2 where
   map_one' := Units.ext (by rw [AutomorphicForm.coe_transposeInvN, inv_one, Units.val_one, Matrix.transpose_one])
   map_mul' := AutomorphicForm.transposeInvN_mul (Fin 2)
 
-theorem tI_apply (g : G2) : tI p g = AutomorphicForm.transposeInvN (Fin 2) g := rfl
-
 theorem tI_tI (g : G2) : tI p (tI p g) = g := AutomorphicForm.transposeInvN_transposeInvN (Fin 2) g
 
 theorem continuous_tI : Continuous (tI p) := by

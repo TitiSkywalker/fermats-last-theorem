@@ -223,11 +223,6 @@ abbrev Psi : (U : Scheme.{u}) ⟶ pullback y y :=
 
 @[reassoc] theorem m_y : m.1 ≫ y = U.ι ≫ pullback.fst y y ≫ y := m.2
 
-theorem m_eq_Phi_snd : m.1 = Phi y U m ≫ pullback.snd y y := (pullback.lift_snd _ _ _).symm
-
-theorem universallyOpen_m [Smooth y] [IsOpenImmersion (Phi y U m)] : UniversallyOpen m.1 := by
-  rw [m_eq_Phi_snd y U m]; infer_instance
-
 variable (a : Spec (CommRingCat.of R) ⟶ Y) (ha : a ≫ y = 𝟙 _)
 
 def jA : Y ⟶ pullback y y :=
@@ -240,12 +235,6 @@ def kA : Y ⟶ pullback y y :=
 @[reassoc (attr := simp)] theorem jA_snd : jA y a ha ≫ pullback.snd y y = 𝟙 Y := pullback.lift_snd _ _ _
 @[reassoc (attr := simp)] theorem kA_fst : kA y a ha ≫ pullback.fst y y = 𝟙 Y := pullback.lift_fst _ _ _
 @[reassoc (attr := simp)] theorem kA_snd : kA y a ha ≫ pullback.snd y y = y ≫ a := pullback.lift_snd _ _ _
-
-theorem isPullback_jA : IsPullback (jA y a ha) y (pullback.fst y y) a := by
-  refine IsPullback.of_right (h₁₂ := pullback.snd y y) (v₁₃ := y) (h₂₂ := y) ?_ (jA_fst y a ha)
-    (IsPullback.of_hasPullback y y).flip
-  rw [jA_snd, ha]
-  exact IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, Category.comp_id]⟩
 
 theorem isPullback_kA : IsPullback (kA y a ha) y (pullback.snd y y) a := by
   refine IsPullback.of_right (h₁₂ := pullback.fst y y) (v₁₃ := y) (h₂₂ := y) ?_ (kA_snd y a ha)
@@ -260,8 +249,6 @@ scoped instance isClosedImmersion_jA [IsSeparated y] : IsClosedImmersion (jA y a
 scoped instance isClosedImmersion_kA [IsSeparated y] : IsClosedImmersion (kA y a ha) := by
   have : IsClosedImmersion (kA y a ha ≫ pullback.fst y y) := by rw [kA_fst]; infer_instance
   exact IsClosedImmersion.of_comp (kA y a ha) (pullback.fst y y)
-
-def Ub : Y.Opens := jA y a ha ⁻¹ᵁ U
 
 def Ua : Y.Opens := kA y a ha ⁻¹ᵁ U
 
@@ -361,9 +348,6 @@ theorem range_ch [IsOpenImmersion i₁.1] [IsOpenImmersion i₂.1] :
       (pullback.fst y' y') ⁻¹' Set.range i₁.1 ∩ (pullback.snd y' y') ⁻¹' Set.range i₂.1 :=
 by
   unfold ch; exact Scheme.Pullback.range_map y y y' y' i₁.1 i₂.1 (𝟙 _) _ _
-
-theorem ch_fst_y' : ch y y' i₁ i₂ ≫ pullback.fst y' y' ≫ y' = pullback.fst y y ≫ y := by
-  rw [ch_fst_assoc, i₁.2]
 
 end Charts
 

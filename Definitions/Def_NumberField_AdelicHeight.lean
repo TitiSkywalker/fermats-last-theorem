@@ -307,15 +307,6 @@ theorem adelicHeight_globalPoints_mul_mul_adelicHeight_le_one (γ : GL (Fin 2) F
   refine (mul_le_mul hA hB hBnn hQnn).trans (le_of_eq ?_)
   rw [div_mul_div_comm, ← mul_pow, prod_abs_eq_one hdet0, prod_abs_eq_one hγ, one_pow, div_one]
 
-theorem archHeight_le_of_adelicHeight {γ : GL (Fin 2) F}
-    (hγ : (γ : Matrix (Fin 2) (Fin 2) F) 1 0 ≠ 0)
-    {g : AdelicGL2 (𝓞 F) F} (hg : glFin (𝓞 F) F g ∈ finiteIntegralGL2 (𝓞 F) F)
-    (hγg : glFin (𝓞 F) F (globalPoints (𝓞 F) F γ * g) ∈ finiteIntegralGL2 (𝓞 F) F) :
-    archHeight F (glArch (𝓞 F) F (globalPoints (𝓞 F) F γ * g)) * archHeight F (glArch (𝓞 F) F g)
-      ≤ 1 := by
-  have h := adelicHeight_globalPoints_mul_mul_adelicHeight_le_one γ hγ g
-  rwa [adelicHeight_eq_archHeight_of_mem hγg, adelicHeight_eq_archHeight_of_mem hg] at h
-
 end Adelic
 
 end AdelicHeight

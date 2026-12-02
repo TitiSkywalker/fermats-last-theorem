@@ -1415,15 +1415,6 @@ p2m_reactivate "P2MW.S_CuspForm_IsNewform_exists_torLine_of_eigenPlane_tateModul
 
 namespace G2TorHeads
 
-theorem natCast_mem_maximalIdeal_of_isLocalHom {O' O'' : Type} [CommRing O'] [IsLocalRing O']
-    [CommRing O''] [IsLocalRing O''] [Algebra O' O''] (h : IsLocalHom (algebraMap O' O'')) (lam : ℕ)
-    (hlam : (lam : O') ∈ IsLocalRing.maximalIdeal O') : (lam : O'') ∈ IsLocalRing.maximalIdeal O'' := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hlam ⊢
-  intro hu
-  apply hlam
-  rw [← map_natCast (algebraMap O' O'') lam] at hu
-  exact h.map_nonunit _ hu
-
 theorem false_of_goodEigensystemOccursAt {N q : ℕ} [NeZero N] (hq : q.Prime)
     {g : CuspForm (CongruenceSubgroup.Gamma0 (N * q)) 2} (hg : g.IsNewform)
     (h : g.GoodEigensystemOccursAt N) : False := by
@@ -1465,13 +1456,6 @@ section Echelon
 
 variable {K V : Type} [Field K] [AddCommGroup V] [Module K V]
 
-theorem bc_eq_self_of_sub_mem (W Vt : Submodule K V) (hbot : W ⊓ Vt = ⊥) (g : Module.End K V)
-    (hgW : ∀ w ∈ W, g w ∈ W) (hech : ∀ v : V, g v - v ∈ Vt) : ∀ w ∈ W, g w = w := by
-  intro w hw
-  have h : g w - w ∈ W ⊓ Vt := ⟨W.sub_mem (hgW w hw) hw, hech w⟩
-  rw [hbot, Submodule.mem_bot, sub_eq_zero] at h
-  exact h
-
 end Echelon
 p2m_reactivate "P2MW.S_CuspForm_IsNewform_exists_torLine_of_eigenPlane_tateModule_jZero.Aux4G2Tor"
 
@@ -1480,20 +1464,6 @@ section HneFat
 variable {N q : ℕ} [NeZero N] [Fact q.Prime]
   {hqN : ¬ q ∣ N} {A : ValuationSubring (AlgebraicClosure ℚ)} {hA : A.LiesOverPrime q}
   (lam : ℕ) [Module HeckeAlg (JZero (N * q))]
-
-def toricFun (𝒟 : SemistableToricDatum.ToricDatum N q hqN A hA) : AddSubgroup (ℕ → JZero (N * q)) where
-  carrier := {f | ∀ n : ℕ, f n ∈ 𝒟.toric (lam ^ n)}
-  zero_mem' := fun n => (𝒟.toric (lam ^ n)).zero_mem
-  add_mem' := fun hx hy n => (𝒟.toric (lam ^ n)).add_mem (hx n) (hy n)
-  neg_mem' := fun hx n => (𝒟.toric (lam ^ n)).neg_mem (hx n)
-
-noncomputable def toricTate (𝒟 : SemistableToricDatum.ToricDatum N q hqN A hA) :
-    AddSubgroup ↥(ModularCurve.TateModule lam (JZero (N * q))) :=
-  (toricFun lam 𝒟).comap (ModularCurve.TateModule lam (JZero (N * q))).subtype.toAddMonoidHom
-
-theorem mem_toricTate_iff (𝒟 : SemistableToricDatum.ToricDatum N q hqN A hA) {x : ↥(ModularCurve.TateModule lam (JZero (N * q)))} :
-    x ∈ toricTate lam 𝒟 ↔ ∀ n : ℕ, (x : ℕ → JZero (N * q)) n ∈ 𝒟.toric (lam ^ n) :=
-  Iff.rfl
 
 variable [Fact lam.Prime]
   (O'' : Type) [CommRing O''] [Algebra ℤ_[lam] O'']

@@ -53,30 +53,6 @@ theorem gamma1_le : CongruenceSubgroup.Gamma1 (q ^ 2 * M') ≤ Γ q M' := by
   have h1 : CohCarrier.gamma0Units (q ^ 2 * M') ⟨A, (CongruenceSubgroup.Gamma0_mem).mpr hc⟩ = 1 := Units.ext hval
   rw [h1, map_one]
 
-theorem mem_gamma1_q_of_mem {A : SL(2, ℤ)} (hA : A ∈ Γ q M') : A ∈ CongruenceSubgroup.Gamma1 q := by
-  rw [CohCarrier.mem_GammaH_iff] at hA
-  obtain ⟨h0, hH⟩ := hA
-  rw [mem_levelH_iff] at hH
-
-  have hd : ((A 1 1 : ℤ) : ZMod q) = 1 := by
-    have := congrArg (fun u : (ZMod q)ˣ => (u : ZMod q)) hH
-    simpa [ZMod.unitsMap, CohCarrier.val_gamma0Units, CongruenceSubgroup.Gamma0Map, ZMod.castHom_apply,
-      ZMod.cast_intCast (dvd_sq_mul q M')] using this
-
-  have hc : ((A 1 0 : ℤ) : ZMod q) = 0 := by
-    have hc' : ((A 1 0 : ℤ) : ZMod (q ^ 2 * M')) = 0 := (CongruenceSubgroup.Gamma0_mem).mp h0
-    rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hc' ⊢
-    exact (Int.natCast_dvd_natCast.mpr (dvd_sq_mul q M')).trans hc'
-
-  have hdet := Matrix.SpecialLinearGroup.det_coe A
-  rw [Matrix.det_fin_two] at hdet
-  have ha : ((A 0 0 : ℤ) : ZMod q) = 1 := by
-    have := congrArg (fun z : ℤ => (z : ZMod q)) hdet
-    simp only [Int.cast_sub, Int.cast_mul, Int.cast_one, hd, hc, mul_one, mul_zero, sub_zero] at this
-    exact this
-  rw [CongruenceSubgroup.Gamma1_mem]
-  exact ⟨ha, hd, hc⟩
-
 set_option linter.unusedSectionVars false
 
 theorem sq_trace_lt_four_or_eq_of_smul_eq (γ : SL(2, ℤ)) (τ : UpperHalfPlane) (hτ : γ • τ = τ) :

@@ -46,38 +46,10 @@ theorem pgen_eq_of_prime_mem {p : ℕ} (hp : p.Prime) (v : HeightOneSpectrum (�
     (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) : pgen v = p :=
   (Nat.prime_dvd_prime_iff_eq (pgen_prime v) hp).1 ((natCast_mem_asIdeal_iff v p).1 hv)
 
-theorem pgen_injective : Function.Injective pgen := by
-  intro w w' h
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  exact Subtype.ext h
-
 theorem valued_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) :
     Valued.v (algebraMap ℚ (w.adicCompletion ℚ) c) = w.valuation ℚ c := by
   rw [HeightOneSpectrum.algebraMap_adicCompletion]
   exact HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w c
-
-theorem valuation_natCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : ¬ pgen w ∣ n) :
-    w.valuation ℚ (n : ℚ) = 1 := by
-  rw [show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
-  refine (HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w) (r := (n : 𝓞 ℚ))).2 ?_
-  rwa [natCast_mem_asIdeal_iff]
-
-theorem mem_integers_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
-    x ∈ w.adicCompletionIntegers ℚ ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
-
-theorem zpow_natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : ¬ pgen w ∣ n) (i : ℤ) :
-    algebraMap ℚ (w.adicCompletion ℚ) ((n : ℚ) ^ i) ∈ w.adicCompletionIntegers ℚ := by
-  rw [mem_integers_iff, valued_algebraMap, map_zpow₀, valuation_natCast_eq_one_of_not_dvd w hn, one_zpow]
-
-theorem cst_zpow' (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℚ) (n : ℤ) :
-    algebraMap ℚ (w.adicCompletion ℚ) (x ^ n) = algebraMap ℚ (w.adicCompletion ℚ) x ^ n :=
-  map_zpow₀ _ x n
-
-theorem intCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (t : ℤ) :
-    (t : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := intCast_mem _ t
-
-theorem natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (t : ℕ) :
-    (t : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := natCast_mem _ t
 
 end Places
 

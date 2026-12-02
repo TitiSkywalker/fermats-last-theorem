@@ -163,9 +163,6 @@ noncomputable def toBar (c : k) :
   map_zero' := Subtype.ext rfl
   map_add' _ _ := Subtype.ext rfl
 
-theorem coe_toBar (c : k) (g : modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) c (c ^ q)) :
-    ((toBar red K c g : modularFunctionFieldBar (1 * q)) : LaurentSeries (AlgebraicClosure ℚ)) = g := rfl
-
 theorem toBar_modularEvalAt (c : k) (p : MvPolynomial (Fin 2) (coeffSubring A K)) :
     toBar red K c (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) c (c ^ q) p)
       = EF q (coeffSubring A K) p :=

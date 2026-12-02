@@ -21,73 +21,15 @@ open NumberField.InfinitePlace NumberField.InfinitePlace.Completion
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem map_diagOne {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (a : Aˣ) :
-    Matrix.GeneralLinearGroup.map f (diagOne a) = diagOne (Units.map f.toMonoidHom a) := by
-  ext i j
-  change f ((diagOne a : Matrix (Fin 2) (Fin 2) A) i j) =
-    (diagOne (Units.map f.toMonoidHom a) : Matrix (Fin 2) (Fin 2) B) i j
-  rw [diagOne_coe_apply, diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem map_scalar {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (a : Aˣ) :
-    Matrix.GeneralLinearGroup.map f (Matrix.GeneralLinearGroup.scalar (Fin 2) a) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map f.toMonoidHom a) := by
-  ext i j
-  change f ((Matrix.scalar (Fin 2) (a : A)) i j) = (Matrix.scalar (Fin 2) ((Units.map f.toMonoidHom a : Bˣ) : B)) i j
-  rw [Matrix.scalar_apply, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
-  split_ifs
-  · rfl
-  · exact map_zero f
-
-theorem scalar_coe_apply {A : Type*} [CommRing A] (a : Aˣ) (i j : Fin 2) :
-    ((Matrix.GeneralLinearGroup.scalar (Fin 2) a : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j =
-      if i = j then (a : A) else 0 := by
-  change (Matrix.scalar (Fin 2) (a : A)) i j = _
-  rw [Matrix.scalar_apply, Matrix.diagonal_apply]
-
 omit [NumberField F] in
 theorem glArch_ext {x y : GL (Fin 2) (InfiniteAdeleRing F)}
     (h : ∀ w : InfinitePlace F, archComponent F w x = archComponent F w y) : x = y := by
   refine Matrix.GeneralLinearGroup.ext fun i j => funext fun w => ?_
   exact congrArg (fun g : GL (Fin 2) w.Completion => (g : Matrix (Fin 2) (Fin 2) w.Completion) i j) (h w)
 
-theorem archComponent_glArch_diagOne (w : InfinitePlace F) (a : (AdeleRing (𝓞 F) F)ˣ) :
-    archComponent F w (glArch (𝓞 F) F (diagOne a)) =
-      diagOne (Units.map (archEval F w).toMonoidHom (Units.map (adeleArch (𝓞 F) F).toMonoidHom a)) := by
-  change Matrix.GeneralLinearGroup.map (archEval F w)
-    (Matrix.GeneralLinearGroup.map (adeleArch (𝓞 F) F) (diagOne a)) = _
-  rw [map_diagOne, map_diagOne]
-
-theorem glFin_diagOne_of_snd_eq_one (a : (AdeleRing (𝓞 F) F)ˣ) (ha : ((a : AdeleRing (𝓞 F) F)).2 = 1) :
-    glFin (𝓞 F) F (diagOne a) = 1 := by
-  change Matrix.GeneralLinearGroup.map (adeleFin (𝓞 F) F) (diagOne a) = 1
-  rw [map_diagOne]
-  have : Units.map (adeleFin (𝓞 F) F).toMonoidHom a = 1 := Units.ext ha
-  rw [this, map_one]
-
-theorem archComponent_glArch_centralScalar (w : InfinitePlace F) (z : (AdeleRing (𝓞 F) F)ˣ) :
-    archComponent F w (glArch (𝓞 F) F (centralScalar (𝓞 F) F z)) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2)
-        (Units.map (archEval F w).toMonoidHom (Units.map (adeleArch (𝓞 F) F).toMonoidHom z)) := by
-  change Matrix.GeneralLinearGroup.map (archEval F w)
-    (Matrix.GeneralLinearGroup.map (adeleArch (𝓞 F) F) (Matrix.GeneralLinearGroup.scalar (Fin 2) z)) = _
-  rw [map_scalar, map_scalar]
-
-theorem glFin_centralScalar_of_snd_eq_one (z : (AdeleRing (𝓞 F) F)ˣ) (hz : ((z : AdeleRing (𝓞 F) F)).2 = 1) :
-    glFin (𝓞 F) F (centralScalar (𝓞 F) F z) = 1 := by
-  change Matrix.GeneralLinearGroup.map (adeleFin (𝓞 F) F) (Matrix.GeneralLinearGroup.scalar (Fin 2) z) = 1
-  rw [map_scalar]
-  have : Units.map (adeleFin (𝓞 F) F).toMonoidHom z = 1 := Units.ext hz
-  rw [this, map_one]
-
 theorem glArch_archRealGLAt {w : InfinitePlace F} (hw : w.IsReal) (m : GL (Fin 2) ℝ) :
     glArch (𝓞 F) F (archRealGLAt hw m) = archGLIncl F w (glEquivOfRingEquiv (ringEquivRealOfIsReal hw).symm m) :=
   glArch_adelicArchGLIncl F _
-
-theorem archComponent_glArch_archRealGLAt_self {w : InfinitePlace F} (hw : w.IsReal) (m : GL (Fin 2) ℝ) :
-    archComponent F w (glArch (𝓞 F) F (archRealGLAt hw m)) =
-      glEquivOfRingEquiv (ringEquivRealOfIsReal hw).symm m := by
-  rw [glArch_archRealGLAt, archComponent_archGLIncl_self]
 
 theorem archComponent_glArch_archRealGLAt_of_ne {w w' : InfinitePlace F} (hw : w.IsReal) (hw' : w' ≠ w)
     (m : GL (Fin 2) ℝ) : archComponent F w' (glArch (𝓞 F) F (archRealGLAt hw m)) = 1 := by

@@ -45,8 +45,6 @@ def rM (M : X.Modules) {U V : X.Opens} (h : V ≤ U) (m : Γ(M, U)) : Γ(M, V) :
 def rX {U V : X.Opens} (h : V ≤ U) (g : Γ(X, U)) : Γ(X, V) :=
   X.presheaf.map (homOfLE h).op g
 
-lemma rM_def {U V : X.Opens} (h : V ≤ U) (m : Γ(M, U)) : rM M h m = M.presheaf.map (homOfLE h).op m := rfl
-
 lemma rX_def {U V : X.Opens} (h : V ≤ U) (g : Γ(X, U)) : rX h g = X.presheaf.map (homOfLE h).op g := rfl
 
 lemma rM_rM {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) (m : Γ(M, U)) :
@@ -66,22 +64,12 @@ lemma rM_refl {U : X.Opens} (h : U ≤ U) (m : Γ(M, U)) : rM M h m = m := by
   rw [Subsingleton.elim (homOfLE h).op (𝟙 (op U)), M.presheaf.map_id]
   rfl
 
-lemma rX_refl {U : X.Opens} (h : U ≤ U) (g : Γ(X, U)) : rX h g = g := by
-  change X.presheaf.map (homOfLE h).op g = g
-  rw [Subsingleton.elim (homOfLE h).op (𝟙 (op U)), X.presheaf.map_id]
-  rfl
-
 lemma rM_smul {U V : X.Opens} (h : V ≤ U) (g : Γ(X, U)) (m : Γ(M, U)) :
     rM M h (g • m) = rX h g • rM M h m :=
   Scheme.Modules.map_smul M _ g m
 
-lemma rM_add {U V : X.Opens} (h : V ≤ U) (m m' : Γ(M, U)) :
-    rM M h (m + m') = rM M h m + rM M h m' := map_add _ _ _
-
 lemma rM_sub {U V : X.Opens} (h : V ≤ U) (m m' : Γ(M, U)) :
     rM M h (m - m') = rM M h m - rM M h m' := map_sub _ _ _
-
-lemma rM_zero {U V : X.Opens} (h : V ≤ U) : rM M h (0 : Γ(M, U)) = 0 := map_zero _
 
 lemma rX_mul {U V : X.Opens} (h : V ≤ U) (g g' : Γ(X, U)) : rX h (g * g') = rX h g * rX h g' :=
   map_mul _ _ _
@@ -104,10 +92,6 @@ lemma tensorPowSection_smul' {L : X.Modules} {U : X.Opens} (g : Γ(X, U)) (s : �
     rw [tensorPowSection_succ, tensorPowSection_succ, ih, tensorSections_smul_left,
       tensorSections_smul_right, smul_smul, pow_succ]
     rfl
-
-lemma tensorSections_sub_left {L N' : X.Modules} {U : X.Opens} (s s' : Γ(L, U)) (t : Γ(N', U)) :
-    tensorSections (s - s') t = tensorSections s t - tensorSections s' t := by
-  rw [sub_eq_add_neg, tensorSections_add_left, tensorSections_neg_left, ← sub_eq_add_neg]
 
 lemma rM_tensorSections {L N' : X.Modules} {U V : X.Opens} (h : V ≤ U) (s : Γ(L, U)) (t : Γ(N', U)) :
     rM (L ⊗ N') h (tensorSections s t) = tensorSections (rM L h s) (rM N' h t) :=

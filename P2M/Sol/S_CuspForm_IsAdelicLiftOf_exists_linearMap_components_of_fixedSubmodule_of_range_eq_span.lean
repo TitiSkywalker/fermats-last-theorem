@@ -73,35 +73,6 @@ theorem glFin_archEmbed (g : GL (Fin 2) (InfiniteAdeleRing K)) : glFin R K (arch
   rw [glFin_apply, coe_archEmbed, Units.val_one]
   rfl
 
-theorem ext_arch_fin {g h : GL (Fin 2) (AdeleRing R K)} (h₁ : glArch R K g = glArch R K h)
-    (h₂ : glFin R K g = glFin R K h) : g = h := by
-  apply Units.ext
-  apply matrix_eq_of_mapMatrix_arch_fin_eq R K
-  · refine Matrix.ext fun i j => ?_
-    have e := congrFun (congrFun (congrArg (fun x : GL (Fin 2) (InfiniteAdeleRing K) =>
-      (x : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K))) h₁) i) j
-    simpa [glArch_apply, RingHom.mapMatrix_apply, adeleArch_apply] using e
-  · refine Matrix.ext fun i j => ?_
-    have e := congrFun (congrFun (congrArg (fun x : GL (Fin 2) (FiniteAdeleRing R K) =>
-      (x : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K))) h₂) i) j
-    simpa [glFin_apply, RingHom.mapMatrix_apply, adeleFin_apply] using e
-
-theorem archEmbed_glArch_mul_finEmbed_glFin (g : GL (Fin 2) (AdeleRing R K)) :
-    archEmbed R K (glArch R K g) * finEmbed R K (glFin R K g) = g := by
-  apply ext_arch_fin R K
-  · rw [map_mul, glArch_archEmbed, glArch_finEmbed, mul_one]
-  · rw [map_mul, glFin_archEmbed, glFin_finEmbed, one_mul]
-
-theorem archEmbed_mul_finEmbed_comm (a : GL (Fin 2) (InfiniteAdeleRing K)) (b : GL (Fin 2) (FiniteAdeleRing R K)) :
-    archEmbed R K a * finEmbed R K b = finEmbed R K b * archEmbed R K a := by
-  apply ext_arch_fin R K
-  · rw [map_mul, map_mul, glArch_archEmbed, glArch_finEmbed, mul_one, one_mul]
-  · rw [map_mul, map_mul, glFin_archEmbed, glFin_finEmbed, one_mul, mul_one]
-
-theorem eq_archEmbed_of_glFin_eq_one {h : GL (Fin 2) (AdeleRing R K)} (hh : glFin R K h = 1) :
-    h = archEmbed R K (glArch R K h) := by
-  conv_lhs => rw [← archEmbed_glArch_mul_finEmbed_glFin R K h, hh, map_one, mul_one]
-
 end Generic
 
 section Rat
@@ -129,25 +100,10 @@ theorem glArch_realToArch (M : GL (Fin 2) ℝ) :
 theorem ratArchGL2_def (g : 𝔸GL) : LanglandsTunnell.ratArchGL2 g =
     Matrix.GeneralLinearGroup.map (realEquiv default).toRingHom (archComponent ℚ default (glArch (𝓞 ℚ) ℚ g)) := rfl
 
-theorem ratArchGL2_inv (g : 𝔸GL) : LanglandsTunnell.ratArchGL2 g⁻¹ = (LanglandsTunnell.ratArchGL2 g)⁻¹ := by
-  rw [ratArchGL2_def, ratArchGL2_def, map_inv, map_inv, map_inv]
-
 theorem ratArchGL2_realToArch (M : GL (Fin 2) ℝ) : LanglandsTunnell.ratArchGL2 (realToArch M) = M := by
   rw [ratArchGL2_def, glArch_realToArch]
   ext i j
   simp [archComponent_apply, Matrix.GeneralLinearGroup.map_apply, realToInfAdele_apply]
-
-theorem eq_realToArch_of_glFin_eq_one {h : 𝔸GL} (hh : glFin (𝓞 ℚ) ℚ h = 1) :
-    h = realToArch (LanglandsTunnell.ratArchGL2 h) := by
-  rw [eq_archEmbed_of_glFin_eq_one (𝓞 ℚ) ℚ hh, realToArch, MonoidHom.comp_apply]
-  congr 1
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  funext w
-  have hw : w = default := Subsingleton.elim _ _
-  subst hw
-  rw [Matrix.GeneralLinearGroup.map_apply, realToInfAdele_apply, ratArchGL2_def,
-    Matrix.GeneralLinearGroup.map_apply, archComponent_apply, glArch_archEmbed]
-  simp
 
 end Rat
 
@@ -224,32 +180,6 @@ namespace W7E3
 
 variable (q : ℕ) [Fact q.Prime]
 
-noncomputable abbrev diagQ (u : ℤ_[q]ˣ) : GL (Fin 2) ℚ_[q] :=
-  NumberField.AdelicLevel.diagOne (Units.map PadicInt.Coe.ringHom.toMonoidHom u)
-
-noncomputable abbrev diagZ (u : ℤ_[q]ˣ) : GL (Fin 2) ℤ_[q] := NumberField.AdelicLevel.diagOne u
-
-theorem map_diagZ (u : ℤ_[q]ˣ) :
-    Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := q)) (diagZ q u) = diagQ q u := by
-  ext i j
-  simp only [Matrix.GeneralLinearGroup.map_apply, NumberField.AdelicLevel.diagOne_coe_apply, diagZ, diagQ]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem map_toZMod_diagZ (u : ℤ_[q]ˣ) :
-    Matrix.GeneralLinearGroup.map (PadicInt.toZMod (p := q)) (diagZ q u) =
-      CuspidalType.diagElem q (Units.map PadicInt.toZMod.toMonoidHom u) := by
-  ext i j
-  simp only [Matrix.GeneralLinearGroup.map_apply, NumberField.AdelicLevel.diagOne_coe_apply, diagZ,
-    CuspidalType.diagElem]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem map_gl2IntegralLift (k : ↥(FLT.SmoothVectors.gl2CongruenceSubgroup q 0)) :
-    Matrix.GeneralLinearGroup.map (PadicInt.Coe.ringHom (p := q)) (LocalNewvector.gl2IntegralLift q k) =
-      (k : GL (Fin 2) ℚ_[q]) := by
-  ext i j
-  rw [Matrix.GeneralLinearGroup.map_apply]
-  exact LocalNewvector.coe_gl2IntegralLift_apply q k i j
-
 theorem map_toZMod_gl2IntegralLift (k : ↥(FLT.SmoothVectors.gl2CongruenceSubgroup q 0)) :
     Matrix.GeneralLinearGroup.map (PadicInt.toZMod (p := q)) (LocalNewvector.gl2IntegralLift q k) =
       LocalNewvector.gl2ReductionHom q k := by
@@ -313,11 +243,6 @@ theorem IsComp.smul {y : LocalNewvector.AdelicSpan Φ} {u : ℤ_[q]ˣ} {F : Uppe
   rw [ModularForm.smul_slash, Pi.smul_apply, sigma_apply_of_mem_GLPos h2, smul_eq_mul, ← hF h h1 h2]
   rfl
 
-theorem IsComp.zero (u : ℤ_[q]ˣ) : IsComp q (0 : LocalNewvector.AdelicSpan Φ) u 0 := by
-  intro h h1 h2
-  rw [SlashAction.zero_slash, Pi.zero_apply]
-  rfl
-
 theorem IsComp.of_diagOne_smul {y : LocalNewvector.AdelicSpan Φ} {u : ℤ_[q]ˣ} {F : UpperHalfPlane → ℂ}
     (hF : IsComp q y u F) :
     IsComp q ((NumberField.AdelicLevel.diagOne (Units.map PadicInt.Coe.ringHom.toMonoidHom u) : GL (Fin 2) ℚ_[q]) • y) 1 F := by
@@ -349,19 +274,6 @@ theorem map_mem_span
       Submodule.span ℂ (Set.range fun x : GL (Fin 2) ℚ_[q] => x • LocalNewvector.AdelicSpan.self Φ)) (v : V) :
     f v ∈ Submodule.span ℂ (Set.range fun x : GL (Fin 2) ℚ_[q] => x • LocalNewvector.AdelicSpan.self Φ) := by
   rw [← hfr]; exact LinearMap.mem_range_self f v
-
-theorem eq_zero_of_forall_isComp_zero (hΦg : g.IsAdelicLiftOf Φ)
-    (hf : ∀ (x : GL (Fin 2) ℚ_[q]) (v : V), f (x • v) = x • f v) (hfi : Function.Injective f)
-    (hfr : LinearMap.range f =
-      Submodule.span ℂ (Set.range fun x : GL (Fin 2) ℚ_[q] => x • LocalNewvector.AdelicSpan.self Φ))
-    (w : ↥(LocalNewvector.fixedSubmodule (FLT.SmoothVectors.gl2CongruenceSubgroup q 1) V))
-    (h0 : ∀ u : ℤ_[q]ˣ, IsComp q (f (w : V)) u 0) : w = 0 := by
-  have hfw : f (w : V) = 0 := by
-    refine CuspForm.IsAdelicLiftOf.eq_zero_of_forall_apply_mul_padicToAdelic_diagOne_eq_zero_of_mem_span_of_mem_fixedSubmodule
-      q hΦg (f (w : V)) (map_mem_span q V f hfr _) (map_mem_fixedSubmodule q V f hf w) fun u h hh hpos => ?_
-    rw [h0 u h hh hpos, SlashAction.zero_slash, Pi.zero_apply]
-  have hw : (w : V) = 0 := hfi (by rw [hfw, map_zero])
-  exact Subtype.ext hw
 
 theorem mapGL_mem_gl2CongruenceSubgroup_zero (γ : SL(2, ℤ)) :
     Matrix.SpecialLinearGroup.mapGL ℚ_[q] γ ∈ FLT.SmoothVectors.gl2CongruenceSubgroup q 0 := by

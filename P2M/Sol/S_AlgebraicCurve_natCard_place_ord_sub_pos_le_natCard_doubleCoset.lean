@@ -20,23 +20,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K : Type*} [Field K] {L : Type*} [Field L] [Algebra K L]
 
-theorem apply_eq_self_of_mem_adjoin (ψ : L →ₐ[K] L) (t : L) (hψ : ψ t = t) {x : L}
-    (hx : x ∈ K⟮t⟯) : ψ x = x := by
-  let S : IntermediateField K L := (AlgHom.equalizer ψ (AlgHom.id K L)).toIntermediateField
-    (fun y hy => by
-      rw [AlgHom.mem_equalizer] at hy ⊢
-      simp only [AlgHom.coe_id, id_eq] at hy ⊢
-      rw [map_inv₀, hy])
-  have hle : K⟮t⟯ ≤ S := by
-    rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
-    change t ∈ AlgHom.equalizer ψ (AlgHom.id K L)
-    rw [AlgHom.mem_equalizer]
-    simpa using hψ
-  have := hle hx
-  change x ∈ AlgHom.equalizer ψ (AlgHom.id K L) at this
-  rw [AlgHom.mem_equalizer] at this
-  simpa using this
-
 theorem algHom_apply_algebraMap (t : L) (E : IntermediateField K⟮t⟯ L) (x : E) (hx : (x : L) = t)
     (ψ : E →ₐ[K] L) (hψ : ψ x = t) (l : K⟮t⟯) : ψ (algebraMap K⟮t⟯ E l) = l := by
   let θ : K⟮t⟯ →ₐ[K] L := ψ.comp (IsScalarTower.toAlgHom K K⟮t⟯ E)

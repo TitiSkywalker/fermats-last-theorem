@@ -238,12 +238,6 @@ theorem integrableOn_Lf_Iic (s : ℂ) (e : ZMod 2) (hs : q₀ P u₃ < s.re) :
     simpa only [Function.comp_def, neg_preimage, neg_Iio, neg_zero] using h
   exact h'.congr_set_ae Iio_ae_eq_Iic.symm
 
-include ha hpsiInf hS in
-theorem integrable_Lf (s : ℂ) (e : ZMod 2) (hs : q₀ P u₃ < s.re) : Integrable (Lf a psiInf D u₃ a₃ S s e) := by
-  have h := (integrableOn_Lf_Iic a ha psiInf hpsiInf D u₃ a₃ S hS s e hs).union
-    (integrableOn_Lf_Ioi a ha psiInf hpsiInf D u₃ a₃ S hS s e hs)
-  rwa [Iic_union_Ioi, integrableOn_univ] at h
-
 theorem quasiChar_zero_neg' {e : ZMod 2} {t : ℝ} (ht : 0 < t) : quasiChar 0 e (-t) = (-1 : ℂ) ^ e.val := by
   unfold quasiChar
   rw [Complex.cpow_zero, one_mul]
@@ -487,11 +481,6 @@ theorem rpow_le_tw {x : ℝ} (hx : 0 < x) {t B : ℝ} (ht : |t| ≤ B) : x ^ t �
       _ ≤ x ^ B + x ^ (-B) := le_add_of_nonneg_right (Real.rpow_nonneg hx.le _)
   · calc x ^ t ≤ x ^ (-B) := Real.rpow_le_rpow_of_exponent_ge hx h.le hB2
       _ ≤ x ^ B + x ^ (-B) := le_add_of_nonneg_left (Real.rpow_nonneg hx.le _)
-
-theorem tw_le_tw {x : ℝ} (hx : 0 < x) {A B : ℝ} (hA : 0 ≤ A) (hAB : A ≤ B) : tw x A ≤ 2 * tw x B := by
-  have h1 : x ^ A ≤ tw x B := rpow_le_tw hx (by rw [abs_of_nonneg hA]; exact hAB)
-  have h2 : x ^ (-A) ≤ tw x B := rpow_le_tw hx (by rw [abs_neg, abs_of_nonneg hA]; exact hAB)
-  unfold tw at *; linarith
 
 theorem tw_mul_tw_le {x : ℝ} (hx : 0 < x) {A B : ℝ} (hA : 0 ≤ A) (hB : 0 ≤ B) :
     tw x A * tw x B ≤ 3 * tw x (A + B) := by

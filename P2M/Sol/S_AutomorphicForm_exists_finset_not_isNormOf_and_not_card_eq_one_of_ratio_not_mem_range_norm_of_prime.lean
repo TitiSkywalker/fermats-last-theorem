@@ -50,55 +50,6 @@ open scoped TensorProduct.RightActions
 variable {K L : Type*} [Field K] [Field L] [Algebra K L]
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-theorem repr_tmul {B : Type*} [CommRing B] [Algebra K B] (b : Module.Basis n K L) (l : L) (x : B) (i : n) :
-    (b.rightBaseChange L (B := B)).repr (l ⊗ₜ[K] x) i = b.repr l i • x := by
-  classical
-  conv_lhs => rw [← b.sum_repr l]
-  simp only [TensorProduct.sum_tmul, TensorProduct.smul_tmul, map_sum, Finsupp.coe_finsetSum, Finset.sum_apply,
-    Module.Basis.rightBaseChange_repr, Finsupp.single_apply]
-  rw [Finset.sum_eq_single i (fun k _ hk => if_neg hk)]
-  · rw [if_pos rfl]
-  · intro hi; exact absurd (Finset.mem_univ i) hi
-
-theorem repr_map {E F : Type*} [CommRing E] [Algebra K E] [CommRing F] [Algebra K F]
-    (b : Module.Basis n K L) (φ : E →ₐ[K] F) (y : L ⊗[K] E) (i : n) :
-    (b.rightBaseChange L (B := F)).repr (Algebra.TensorProduct.map (AlgHom.id K L) φ y) i =
-      φ ((b.rightBaseChange L (B := E)).repr y i) := by
-  induction y using TensorProduct.induction_on with
-  | zero => simp
-  | tmul l e =>
-      rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, repr_tmul, repr_tmul, Algebra.smul_def,
-        Algebra.smul_def, map_mul, φ.commutes]
-  | add y z hy hz => simp only [map_add, Finsupp.add_apply, hy, hz]
-
-theorem map_norm_eq_norm_map [FiniteDimensional K L] {E F : Type*} [CommRing E] [Algebra K E]
-    [CommRing F] [Algebra K F] (ι : E →ₐ[K] F) (x : L ⊗[K] E) :
-    ι (Algebra.norm E x) = Algebra.norm F (Algebra.TensorProduct.map (AlgHom.id K L) ι x) := by
-  classical
-  let b := Module.finBasis K L
-  rw [Algebra.norm_eq_matrix_det (b.rightBaseChange L (B := E)) x,
-    Algebra.norm_eq_matrix_det (b.rightBaseChange L (B := F)), AlgHom.map_det]
-  congr 1
-  ext i j
-  rw [AlgHom.mapMatrix_apply, Matrix.map_apply, Algebra.leftMulMatrix_eq_repr_mul, Algebra.leftMulMatrix_eq_repr_mul,
-    Module.Basis.rightBaseChange_apply, Module.Basis.rightBaseChange_apply]
-  have hm : Algebra.TensorProduct.map (AlgHom.id K L) ι x * b j ⊗ₜ[K] (1 : F)
-      = Algebra.TensorProduct.map (AlgHom.id K L) ι (x * b j ⊗ₜ[K] (1 : E)) := by
-    rw [map_mul, Algebra.TensorProduct.map_tmul, AlgHom.id_apply, map_one]
-  rw [hm, repr_map]
-
-theorem norm_tmul_one [FiniteDimensional K L] {A : Type*} [CommRing A] [Algebra K A] (l : L) :
-    Algebra.norm A (l ⊗ₜ[K] (1 : A)) = algebraMap K A (Algebra.norm K l) := by
-  classical
-  let b := Module.finBasis K L
-  rw [Algebra.norm_eq_matrix_det (b.rightBaseChange L (B := A)), Algebra.norm_eq_matrix_det b,
-    RingHom.map_det]
-  congr 1
-  ext i j
-  rw [RingHom.mapMatrix_apply, Matrix.map_apply, Algebra.leftMulMatrix_eq_repr_mul,
-    Algebra.leftMulMatrix_eq_repr_mul, Module.Basis.rightBaseChange_apply,
-    Algebra.TensorProduct.tmul_mul_tmul, one_mul, repr_tmul, Algebra.smul_def, mul_one]
-
 theorem mem_normSet_mul {A : Type*} [CommRing A] [Algebra K A] {a b : A}
     (ha : a ∈ Set.range (fun t : (L ⊗[K] A)ˣ => Algebra.norm A (t : L ⊗[K] A)))
     (hb : b ∈ Set.range (fun t : (L ⊗[K] A)ˣ => Algebra.norm A (t : L ⊗[K] A))) :
@@ -118,28 +69,6 @@ theorem mem_normSet_inv {A : Type*} [CommRing A] [Algebra K A] (u : Aˣ)
   rw [← ht]
   show Algebra.norm A ((t⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) * Algebra.norm A (t : L ⊗[K] A) = 1
   rw [← map_mul, Units.inv_mul, map_one]
-
-theorem mem_normSet_one {A : Type*} [CommRing A] [Algebra K A] :
-    (1 : A) ∈ Set.range (fun t : (L ⊗[K] A)ˣ => Algebra.norm A (t : L ⊗[K] A)) :=
-  ⟨1, by simp⟩
-
-theorem algebraMap_norm_mem_normSet [FiniteDimensional K L] {A : Type*} [CommRing A] [Algebra K A]
-    (l : L) (hl : l ≠ 0) :
-    algebraMap K A (Algebra.norm K l) ∈
-      Set.range (fun t : (L ⊗[K] A)ˣ => Algebra.norm A (t : L ⊗[K] A)) := by
-  have hu : IsUnit (l ⊗ₜ[K] (1 : A) : L ⊗[K] A) :=
-    (isUnit_iff_ne_zero.mpr hl).map (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] A)
-  obtain ⟨t, ht⟩ := hu
-  exact ⟨t, by rw [← norm_tmul_one, ← ht]⟩
-
-theorem map_mem_normSet [FiniteDimensional K L] {E F : Type*} [CommRing E] [Algebra K E]
-    [CommRing F] [Algebra K F] (ι : E →ₐ[K] F) {a : E}
-    (ha : a ∈ Set.range (fun t : (L ⊗[K] E)ˣ => Algebra.norm E (t : L ⊗[K] E))) :
-    ι a ∈ Set.range (fun t : (L ⊗[K] F)ˣ => Algebra.norm F (t : L ⊗[K] F)) := by
-  obtain ⟨t, rfl⟩ := ha
-  refine ⟨Units.map (Algebra.TensorProduct.map (AlgHom.id K L) ι : L ⊗[K] E →* L ⊗[K] F) t, ?_⟩
-  show Algebra.norm F (Algebra.TensorProduct.map (AlgHom.id K L) ι (t : L ⊗[K] E)) = ι (Algebra.norm E (t : L ⊗[K] E))
-  rw [map_norm_eq_norm_map]
 
 theorem exists_norm_eq_of_mem_normSet [FiniteDimensional K L] {A : Type*} [CommRing A] [Algebra K A] {a : A}
     (ha : a ∈ Set.range (fun t : (L ⊗[K] A)ˣ => Algebra.norm A (t : L ⊗[K] A))) :

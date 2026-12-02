@@ -650,11 +650,6 @@ def invSubmodule (N : Ideal (𝓞 L)) : Submodule ℂ (AdelicGL2 (𝓞 L) L → 
   add_mem' := fun hu hv g k hk => by simp only [Pi.add_apply, hu g k hk, hv g k hk]
   smul_mem' := fun c u hu g k hk => by simp only [Pi.smul_apply, hu g k hk]
 
-theorem mem_invSubmodule_iff (u : AdelicGL2 (𝓞 L) L → ℂ) :
-    u ∈ invSubmodule N ↔
-      ∀ g : AdelicGL2 (𝓞 L) L, ∀ k ∈ levelOne (𝓞 L) L N ⊓ finiteAdelicGL2Subgroup L, u (g * k) = u g :=
-  Iff.rfl
-
 theorem Mw_mem_of_mem
     (hMT : ∀ (Ψ : HeckeEigensystem L ℂ) (u : AdelicGL2 (𝓞 L) L → ℂ),
       IsIsotypicCuspFormAt L

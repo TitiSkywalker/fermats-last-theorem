@@ -36,19 +36,6 @@ noncomputable def readHom (g : Z ⟶ X) {B : Type u} [CommRing B] (ι : Spec (Co
     [Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ (ι ''ᵁ ⊤)))] : CommRingCat.of B ⟶ Z.functionField :=
   (Scheme.ΓSpecIso (CommRingCat.of B)).inv ≫ (ι.appIso ⊤).inv ≫ g.app (ι ''ᵁ ⊤) ≫ Z.germToFunctionField (g ⁻¹ᵁ (ι ''ᵁ ⊤))
 
-theorem readHom_apply (g : Z ⟶ X) {B : Type u} [CommRing B] (ι : Spec (CommRingCat.of B) ⟶ X) [IsOpenImmersion ι]
-    [Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ (ι ''ᵁ ⊤)))] (b : B) :
-    (readHom g ι).hom b =
-      Z.germToFunctionField (g ⁻¹ᵁ (ι ''ᵁ ⊤)) ((g.app (ι ''ᵁ ⊤)).hom ((ι.appIso ⊤).inv ((Scheme.ΓSpecIso (CommRingCat.of B)).inv b))) :=
-  rfl
-
-theorem readHom_apply' (g : Z ⟶ X) {B : Type u} [CommRing B] (ι : Spec (CommRingCat.of B) ⟶ X) [IsOpenImmersion ι]
-    [Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ (ι ''ᵁ ⊤)))] (hη : genericPoint Z ∈ g ⁻¹ᵁ (ι ''ᵁ ⊤)) (b : B) :
-    (readHom g ι).hom b =
-      Z.presheaf.germ (g ⁻¹ᵁ (ι ''ᵁ ⊤)) (genericPoint Z) hη
-        ((g.app (ι ''ᵁ ⊤)).hom ((ι.appIso ⊤).inv ((Scheme.ΓSpecIso (CommRingCat.of B)).inv b))) :=
-  rfl
-
 theorem readHom_congr {g g' : Z ⟶ X} (h : g = g') {B : Type u} [CommRing B] (ι : Spec (CommRingCat.of B) ⟶ X)
     [IsOpenImmersion ι] [Nonempty (Scheme.Opens.toScheme (g ⁻¹ᵁ (ι ''ᵁ ⊤)))]
     [Nonempty (Scheme.Opens.toScheme (g' ⁻¹ᵁ (ι ''ᵁ ⊤)))] :

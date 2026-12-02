@@ -447,25 +447,6 @@ p2m_open "AlgebraicCurve.Annulus"
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
 
-theorem ord_param_eq_zero_mp (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) :
-    P.ord An.param = 0 := by
-  obtain ⟨-, hz, -, hne, -⟩ := An.mem_dom P hP
-  exact P.ord_eq_zero_of_evalAt_ne_zero_mp hz hne
-
-theorem ord_param_sub_evalAt_mp (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) :
-    P.ord (An.param - algebraMap L F (P.evalAt An.param)) = 1 :=
-  An.ord_param_sub P hP
-
-theorem ord_param_sub_evalAt_mp_of_ne (An : Annulus A F) {P Q : Place L F} (hP : P ∈ An.dom)
-    (hQ : Q ∈ An.dom) (hPQ : P ≠ Q) : Q.ord (An.param - algebraMap L F (P.evalAt An.param)) = 0 := by
-  obtain ⟨hQrat, hzQ, -, -, -⟩ := An.mem_dom Q hQ
-  obtain ⟨-, -, ⟨hPA, hPm⟩, hP0, hPmod⟩ := An.mem_dom P hP
-  refine Q.ord_eq_zero_of_evalAt_ne_zero_mp (sub_mem hzQ (Q.algebraMap_mem' _)) ?_
-  rw [Q.evalAt_sub_of_mem_mp hQrat hzQ (Q.algebraMap_mem' _), Q.evalAt_algebraMap_mp, sub_ne_zero]
-  intro hEq
-  obtain ⟨R, -, huniq⟩ := An.existsUnique_evalAt_eq ⟨P.evalAt An.param, hPA⟩ hPm hP0 hPmod
-  exact hPQ ((huniq P ⟨hP, rfl⟩).trans (huniq Q ⟨hQ, hEq⟩).symm)
-
 private theorem _root_.AlgebraicCurve.Annulus.depth_pos_and_lt_mp (An : Annulus A F) {π : A} (hπ0 : π ≠ 0)
     {w : ℕ} (hw : ∃ u : Aˣ, An.modulus = u * π ^ w)
     {P : Place L F} (hP : P ∈ An.dom) {d : ℕ} {u : Aˣ} {h : P.evalAt An.param ∈ A}

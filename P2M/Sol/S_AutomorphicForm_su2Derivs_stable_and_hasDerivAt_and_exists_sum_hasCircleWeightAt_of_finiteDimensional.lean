@@ -26,10 +26,6 @@ theorem hasDerivAt_const_mul_ofReal (μ : ℂ) (s : ℝ) :
     HasDerivAt (fun t : ℝ => μ * (t : ℂ)) μ s := by
   simpa using (Complex.ofRealCLM.hasDerivAt (x := s)).const_mul μ
 
-theorem hasDerivAt_cexp_const_mul_ofReal (μ : ℂ) (s : ℝ) :
-    HasDerivAt (fun t : ℝ => exp (μ * (t : ℂ))) (exp (μ * (s : ℂ)) * μ) s :=
-  (hasDerivAt_const_mul_ofReal μ s).cexp
-
 theorem hasDerivAt_cexp_neg_const_mul_ofReal (μ : ℂ) (s : ℝ) :
     HasDerivAt (fun t : ℝ => exp (-(μ * (t : ℂ)))) (exp (-(μ * (s : ℂ))) * (-μ)) s :=
   (hasDerivAt_const_mul_ofReal μ s).neg.cexp

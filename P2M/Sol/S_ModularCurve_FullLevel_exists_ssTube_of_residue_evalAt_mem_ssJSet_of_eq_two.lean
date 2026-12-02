@@ -163,19 +163,6 @@ theorem cuspPole_data (hA : A.LiesOverPrime q) (hqM' : ¬ q ∣ M')
     rw [AlgebraicCurve.Place.deg_eq_one_of_isRational (ModularCurve.isRational_place_modularFunctionFieldBar M' P)]
     exact Nat.one_pos
 
-theorem ord_residue_j_neg (hA : A.LiesOverPrime q) (hqM' : ¬ q ∣ M') (hR₀ : ∀ (y : LaurentSeries ↥A) (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar M'),
-      ∃ h : (⟨coeffMap A.subtype y, hy⟩ : ↥(modularFunctionFieldBar M')) ∈ R₀.integers,
-        ((R₀.residue ⟨_, h⟩ : modularFunctionFieldC (ResidueField A) M') : LaurentSeries (ResidueField A)) =
-          coeffMap (IsLocalRing.residue ↥A) y)
-    (hjO : (⟨coeffEmb (AlgebraicClosure ℚ) jq, coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ : ↥(modularFunctionFieldBar M')) ∈ R₀.integers) :
-    ∀ P' : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'), P'.ord (⟨coeffEmb (AlgebraicClosure ℚ) jq, coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ : ↥(modularFunctionFieldBar M')) < 0 →
-      (R₀.placeMap P').ord (R₀.residue ⟨(⟨coeffEmb (AlgebraicClosure ℚ) jq, coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ : ↥(modularFunctionFieldBar M')), hjO⟩) < 0 := by
-  obtain ⟨hjO', hres⟩ := mem_integers_j M' A R₀ hR₀
-  obtain ⟨Du, Dū, hDu, hDū, hdeg, hnc, hfin⟩ := cuspPole_data q M' A R₀ hA hqM' hjO hres
-  haveI := ModularCurve.hasPrincipalDivisors_modularFunctionFieldBar_unconditional M'
-  exact (AlgebraicCurve.ConstantReduction.mapDomain_placeMap_poleDivisor_eq_and_ord_residue_neg_and_placeMap_ne_of_degree_eq_of_deg_pos
-    R₀ (⟨coeffEmb (AlgebraicClosure ℚ) jq, coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ : ↥(modularFunctionFieldBar M')) hjO Du hDu Dū hDū hdeg hnc hfin).2.1
-
 theorem placeMap_ne_of_ord_j_neg (hA : A.LiesOverPrime q) (hqM' : ¬ q ∣ M') (hR₀ : ∀ (y : LaurentSeries ↥A) (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar M'),
       ∃ h : (⟨coeffMap A.subtype y, hy⟩ : ↥(modularFunctionFieldBar M')) ∈ R₀.integers,
         ((R₀.residue ⟨_, h⟩ : modularFunctionFieldC (ResidueField A) M') : LaurentSeries (ResidueField A)) =

@@ -161,11 +161,6 @@ def heckePic0OneBar
       Pic0 L (laurentBaseChange L (x1FunctionField M)) :=
   Pic0.correspondence (heckeBetaOneBar L M ℓ) (heckeAlphaOneBar L M ℓ) hβ hα hFI hfin hN
 
-def heckeDivOneBarTranspose :
-    Divisor L (laurentBaseChange L (x1FunctionField M)) →+
-      Divisor L (laurentBaseChange L (x1FunctionField M)) :=
-  Divisor.correspondence (heckeAlphaOneBar L M ℓ) (heckeBetaOneBar L M ℓ) hα hβ
-
 def heckePic0OneBarTranspose
     (hFI : FundamentalIdentityAlong L (heckeAlphaOneBar L M ℓ) hα)
     (hfin : FiniteAlong L (heckeBetaOneBar L M ℓ))

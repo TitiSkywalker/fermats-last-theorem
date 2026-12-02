@@ -90,9 +90,6 @@ def iota : E₀ (K₀ := K₀) Γ →+* E (K := K) Γ where
 @[scoped simp] theorem coe_iota (y : E₀ (K₀ := K₀) Γ) :
     ((iota φ Γ y : E (K := K) Γ) : LaurentSeries K) = coeffMap φ y := rfl
 
-theorem iota_injective : Function.Injective (iota φ Γ) := fun a b h =>
-  Subtype.ext (coeffMap_injective φ (congrArg Subtype.val h))
-
 theorem iota_smul (c : K₀) (y : E₀ (K₀ := K₀) Γ) : iota φ Γ (c • y) = φ c • iota φ Γ y := by
   apply Subtype.ext
   rw [coe_iota, IntermediateField.coe_smul, IntermediateField.coe_smul, Algebra.smul_def, Algebra.smul_def,
@@ -180,8 +177,6 @@ def Rsub : Subalgebra K (E (K := K) Γ) where
     refine Submodule.smul_mem _ c (Submodule.subset_span ⟨1, ?_⟩)
     rw [map_one]
 
-theorem mem_Rsub_iff (a : E (K := K) Γ) : a ∈ Rsub φ Γ ↔ a ∈ Submodule.span K (Set.range (iota φ Γ)) := Iff.rfl
-
 theorem iota_mem_Rsub (y : E₀ (K₀ := K₀) Γ) : iota φ Γ y ∈ Rsub φ Γ :=
   Submodule.subset_span ⟨y, rfl⟩
 
@@ -220,8 +215,6 @@ def toLaurent : Rsub φ Γ →ₗ[K] LaurentSeries K where
   map_smul' c a := by
     rw [RingHom.id_apply, Subalgebra.coe_smul, IntermediateField.coe_smul]
 
-theorem toLaurent_apply (r : Rsub φ Γ) : toLaurent φ Γ r = ((r : E (K := K) Γ) : LaurentSeries K) := rfl
-
 theorem toLaurent_w (j : ιb) :
     toLaurent φ Γ (w φ Γ b j) = coeffMap φ ((b j : E₀ Γ) : LaurentSeries K₀) := rfl
 
@@ -255,9 +248,6 @@ theorem iota_mem_span (y : E₀ (K₀ := K₀) Γ) :
     exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨j, rfl⟩)
   have := key (b.repr y)
   rwa [b.linearCombination_repr y] at this
-
-theorem range_val_w : Set.range (fun j => ((w φ Γ b j : Rsub φ Γ) : E (K := K) Γ)) =
-    Set.range fun j => iota φ Γ (b j) := rfl
 
 theorem span_w : ⊤ ≤ Submodule.span K (Set.range (w φ Γ b)) := by
   intro r _
@@ -328,8 +318,6 @@ def sigmaRequiv : Rsub φ Γ ≃ₗ[K] Rsub φ Γ :=
 
 def eR : Rsub φ Γ ≃ₐ[K] Rsub φ Γ :=
   AlgEquiv.ofLinearEquiv (sigmaRequiv φ Γ b σ₀) (sigmaR_one φ Γ b σ₀) (sigmaR_mul φ Γ b σ₀)
-
-theorem eR_apply (r : Rsub φ Γ) : eR φ Γ b σ₀ r = sigmaR φ Γ b σ₀ r := rfl
 
 theorem eR_iotaR (y : E₀ (K₀ := K₀) Γ) : eR φ Γ b σ₀ (iotaR φ Γ y) = iotaR φ Γ (σ₀ y) :=
   sigmaR_iotaR φ Γ b σ₀ y

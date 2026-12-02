@@ -40,9 +40,6 @@ variable {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k
 def scal (c : k) (U : A.Opens) : Γ(A, U) :=
   A.presheaf.map (homOfLE (le_top (a := U))).op (f.appTop ((Scheme.ΓSpecIso (CommRingCat.of k)).inv c))
 
-theorem isConstScalar_iff {M : A.Modules} (σ : M ⟶ M) (c : k) :
-    IsConstScalar f σ c ↔ ∀ (U : A.Opens) (s : Γ(M, U)), σ.app U s = scal f c U • s := Iff.rfl
-
 theorem scal_mul (c d : k) (U : A.Opens) : scal f (c * d) U = scal f c U * scal f d U := by
   simp [scal, map_mul]
 

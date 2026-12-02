@@ -48,10 +48,6 @@ theorem smul_fixedProd (t : G) (y : L) : t • fixedProd K A y = fixedProd K A y
   simp_rw [← mul_smul]
   exact Fintype.prod_bijective (t * ·) (Group.mulLeft_bijective t) _ _ (fun _ => rfl)
 
-theorem fixedProd_mem {y : L} (hy : y ∈ A) : fixedProd K A y ∈ A := by
-  unfold fixedProd
-  exact prod_mem fun s _ => smul_mem K A s hy
-
 theorem fixedProd_ne_zero {y : L} (hy : y ≠ 0) : fixedProd K A y ≠ 0 := by
   unfold fixedProd
   exact Finset.prod_ne_zero_iff.2 fun s _ => (smul_ne_zero_iff_ne s).2 hy

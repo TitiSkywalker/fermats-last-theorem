@@ -74,9 +74,6 @@ def descentMF (DM : IdeleGaloisDescent (𝓞 M) E M) : IdeleGaloisDescent (𝓞 
   compat g x := DM.compat (resHom E F M g) x
   continuous_act g := DM.continuous_act (resHom E F M g)
 
-theorem descentMF_unitsAct (DM : IdeleGaloisDescent (𝓞 M) E M) (g : M ≃ₐ[F] M) (u : (AdeleRing (𝓞 M) M)ˣ) :
-    (descentMF DM).unitsAct g u = DM.unitsAct (resHom E F M g) u := rfl
-
 end Descent
 
 section ClassAct
@@ -217,14 +214,6 @@ noncomputable def JRep
     rw [hactI, hactIM]
     exact congrArg Additive.ofMul (βU_unitsAct E F M (ι (QuotientGroup.mk g)) g (hι g) _)⟩
 
-theorem JRep_hom_apply
-    [MulDistribMulAction (F ≃ₐ[E] F) (AdeleRing (𝓞 F) F)ˣ]
-    (hactI : ∀ (g : (F ≃ₐ[E] F)) (x : (AdeleRing (𝓞 F) F)ˣ), g • x = D.unitsAct g x)
-    [MulDistribMulAction (M ≃ₐ[E] M) (AdeleRing (𝓞 M) M)ˣ]
-    (hactIM : ∀ (g : (M ≃ₐ[E] M)) (x : (AdeleRing (𝓞 M) M)ˣ), g • x = DM.unitsAct g x)
-    (x : (AdeleRing (𝓞 F) F)ˣ) :
-    (JRep E F M D DM S ι hι hactI hactIM).hom (Additive.ofMul x) = Additive.ofMul (βU F M x) := rfl
-
 noncomputable def jRep
     [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)]
     (hact : ∀ (g : (F ≃ₐ[E] F)) (c : IdeleClassGroup (𝓞 F) F), g • c = D.classAct g c)
@@ -242,14 +231,6 @@ noncomputable def jRep
       = Additive.ofMul (g • jHom F M ((Additive.toMul : Additive (IdeleClassGroup (𝓞 F) F) ≃ IdeleClassGroup (𝓞 F) F) a))
     rw [hact, hactM]
     exact congrArg Additive.ofMul (jHom_classAct E F M (ι (QuotientGroup.mk g)) g (hι g) _)⟩
-
-theorem jRep_hom_apply
-    [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)]
-    (hact : ∀ (g : (F ≃ₐ[E] F)) (c : IdeleClassGroup (𝓞 F) F), g • c = D.classAct g c)
-    [MulDistribMulAction (M ≃ₐ[E] M) (IdeleClassGroup (𝓞 M) M)]
-    (hactM : ∀ (g : (M ≃ₐ[E] M)) (c : IdeleClassGroup (𝓞 M) M), g • c = DM.classAct g c)
-    (c : IdeleClassGroup (𝓞 F) F) :
-    (jRep E F M D DM S ι hι hact hactM).hom (Additive.ofMul c) = Additive.ofMul (jHom F M c) := rfl
 
 end Reps
 

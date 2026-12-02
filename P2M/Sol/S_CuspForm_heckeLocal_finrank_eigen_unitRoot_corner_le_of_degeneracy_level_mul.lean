@@ -95,15 +95,6 @@ theorem transfer_comp [K.FiniteIndex] (ψ : C →* C') (ϕ : K →* C) :
   rw [MonoidHom.comp_apply, MonoidHom.transfer_def _ default, MonoidHom.transfer_def _ default]
   simp only [diff, map_prod, MonoidHom.comp_apply]
 
-theorem coresAdd_comp_left (Ksub : Subgroup G) [Ksub.FiniteIndex] {B B' : Type*} [AddCommGroup B] [AddCommGroup B']
-    (f : B →+ B') (φ : Additive ↥Ksub →+ B) :
-    coresAdd Ksub (f.comp φ) = f.comp (coresAdd Ksub φ) := by
-  have h1 : AddMonoidHom.toMultiplicativeRight (f.comp φ) =
-      (AddMonoidHom.toMultiplicative f).comp (AddMonoidHom.toMultiplicativeRight φ) := by
-    ext; rfl
-  simp only [coresAdd, h1, transfer_comp]
-  ext; rfl
-
 end Transfer
 
 section Coeff
@@ -132,25 +123,11 @@ theorem heckeT_mapCoeff (ℓ : ℕ) [NeZero ℓ] (f : A →+ B) (φ : H1 M Hs A)
   rw [h1, transfer_comp]
   ext; rfl
 
-theorem iDeg'_mapCoeff {M' d : ℕ} {Hs' : Subgroup (ZMod M')ˣ} [NeZero d] (h : LevelLE M M' Hs Hs' d)
-    (f : A →+ B) (φ : H1 M Hs A) :
-    iDeg' M M' Hs Hs' d B h (f.comp φ) = f.comp (iDeg' M M' Hs Hs' d A h φ) := rfl
-
-theorem diamondRaw_mapCoeff (σ : Gamma0 M) (f : A →+ B) (φ : H1 M Hs A) :
-    diamondRaw M Hs B σ (f.comp φ) = f.comp (diamondRaw M Hs A σ φ) := rfl
-
 theorem isParabolicHom_comp {f : A →+ B} {φ : H1 M Hs A}
     (hφ : ModularCurve.Period.IsParabolicHom (GammaH M Hs) φ) :
     ModularCurve.Period.IsParabolicHom (GammaH M Hs) (f.comp φ) := by
   intro γ hγ
   simp [hφ γ hγ]
-
-theorem isParabolicHom_of_comp {f : A →+ B} (hf : Function.Injective f) {φ : H1 M Hs A}
-    (hφ : ModularCurve.Period.IsParabolicHom (GammaH M Hs) (f.comp φ)) :
-    ModularCurve.Period.IsParabolicHom (GammaH M Hs) φ := by
-  intro γ hγ
-  apply hf
-  simpa using hφ γ hγ
 
 theorem mem_parabolicHoms_iff_int {R : Type*} [Semiring R] [Module R A] {Γ : Subgroup SL(2, ℤ)}
     (φ : Additive ↥Γ →+ A) :
@@ -174,10 +151,6 @@ def castL : H1 M Hs 𝒪 →ₗ[𝒪] H1 M Hs K where
 theorem castL_injective (hinj : Function.Injective (algebraMap 𝒪 K)) :
     Function.Injective (castL 𝒪 K M Hs) :=
   mapCoeff_injective M Hs _ hinj
-
-theorem castL_smul' (c : 𝒪) (φ : H1 M Hs 𝒪) :
-    castL 𝒪 K M Hs (c • φ) = algebraMap 𝒪 K c • castL 𝒪 K M Hs φ := by
-  rw [LinearMap.map_smul, algebraMap_smul]
 
 theorem heckeT_castL (ℓ : ℕ) [NeZero ℓ] (φ : H1 M Hs 𝒪) :
     heckeT M Hs ℓ K (castL 𝒪 K M Hs φ) = castL 𝒪 K M Hs (heckeT M Hs ℓ 𝒪 φ) :=

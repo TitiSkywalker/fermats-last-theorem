@@ -676,19 +676,6 @@ section Witt
 
 variable (L : Type) [Field L] [CharP L ℓ] [PerfectRing L ℓ]
 
-omit [PerfectRing L ℓ] in
-
-theorem natCast_witt_ne_zero (n : ℕ) (hn : n ≠ 0) : (n : WittVector ℓ L) ≠ 0 := by
-  obtain ⟨k, m, hm, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn ℓ (Fact.out : ℓ.Prime).ne_one
-  rw [Nat.cast_mul, Nat.cast_pow]
-  refine mul_ne_zero (pow_ne_zero _ (WittVector.p_nonzero ℓ L)) ?_
-  have hunit : IsUnit (m : WittVector ℓ L) := by
-    apply WittVector.isUnit_of_coeff_zero_ne_zero
-    rw [← WittVector.constantCoeff_apply, map_natCast]
-    intro h
-    exact hm ((CharP.cast_eq_zero_iff L ℓ m).mp h)
-  exact hunit.ne_zero
-
 def φ : ℤℓ →+* WittVector ℓ L :=
   haveI := GaloisRep.isLocalization_ratLocalizedAt (p := ℓ) Fact.out
   IsLocalization.lift (M := (Ideal.span {(ℓ : ℤ)}).primeCompl) (S := ℤℓ) (g := Int.castRingHom (WittVector ℓ L))

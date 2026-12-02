@@ -47,18 +47,10 @@ theorem exists_SpecMap_comp_eq_of_mem_range (ι : Spec (CommRingCat.of A) ⟶ X)
   refine ⟨(Spec.preimage (IsOpenImmersion.lift ι p hrange)).hom, ?_⟩
   rw [CommRingCat.ofHom_hom, Spec.map_preimage, IsOpenImmersion.lift_fac]
 
-theorem ringHom_unique_of_SpecMap_comp_eq (ι : Spec (CommRingCat.of A) ⟶ X) [Mono ι] (φ φ' : A →+* F')
-    (h : Spec.map (CommRingCat.ofHom φ') ≫ ι = Spec.map (CommRingCat.ofHom φ) ≫ ι) : φ' = φ :=
-  congrArg CommRingCat.Hom.hom (Spec.map_injective ((cancel_mono ι).mp h))
-
 theorem SpecMap_comp_base_closedPoint (ι : Spec (CommRingCat.of A) ⟶ X) (φ : A →+* F') :
     (Spec.map (CommRingCat.ofHom φ) ≫ ι).base (IsLocalRing.closedPoint F') =
       ι.base ((Spec.map (CommRingCat.ofHom φ)).base (IsLocalRing.closedPoint F')) :=
   rfl
-
-theorem SpecMap_comp_base_closedPoint_mem_range (ι : Spec (CommRingCat.of A) ⟶ X) (φ : A →+* F') :
-    (Spec.map (CommRingCat.ofHom φ) ≫ ι).base (IsLocalRing.closedPoint F') ∈ Set.range ι.base :=
-  ⟨_, (SpecMap_comp_base_closedPoint ι φ).symm⟩
 
 theorem asIdeal_SpecMap_base_closedPoint {R : Type u} [CommRing R] (φ : R →+* F') :
     ((Spec.map (CommRingCat.ofHom φ)).base (IsLocalRing.closedPoint F')).asIdeal = RingHom.ker φ := by
@@ -240,21 +232,6 @@ theorem comp_eq_of_forall_apply_one_tmul
       Algebra.TensorProduct.includeRight_apply]
     exact hcomm a
 
-theorem forall_apply_one_tmul_of_comp_eq
-    {R A k₀ k S₀ S : Type*} [CommRing R] [CommRing A] [Algebra R A]
-    [CommRing k₀] [Algebra R k₀] [CommRing k] [Algebra R k]
-    [CommRing S₀] [Algebra k₀ S₀] [CommRing S] [Algebra k S]
-    (e₀ : k₀ ⊗[R] A ≃ₐ[k₀] S₀) (e : k ⊗[R] A ≃ₐ[k] S) (ψ₀ : S₀ →+* S)
-    (h : ψ₀.comp (e₀.toAlgHom.toRingHom.comp
-        (Algebra.TensorProduct.includeRight (R := R) (A := k₀) (B := A)).toRingHom)
-      = e.toAlgHom.toRingHom.comp
-        (Algebra.TensorProduct.includeRight (R := R) (A := k) (B := A)).toRingHom) (a : A) :
-    ψ₀ (e₀ (1 ⊗ₜ a)) = e (1 ⊗ₜ a) := by
-  have := RingHom.congr_fun h a
-  simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom,
-    Algebra.TensorProduct.includeRight_apply] at this
-  exact this
-
 end P3prime
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_ratPlaceCompat_of_chartPins.AlgebraicCurve P2MW.S_ModularCurve_IgusaScheme_ratPlaceCompat_of_chartPins.AlgebraicCurve.CurveModel"
 
@@ -308,9 +285,6 @@ def ψInf : ↥(chartRing ℚ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFu
 
 @[scoped simp] theorem coe_ψInf_apply (a : ↥(chartRing ℚ ({(jFull N)⁻¹} : Set ↥(modularFunctionFieldFull N)))) :
     (ψInf N a : modularFunctionFieldBar N) = φF N a := rfl
-
-theorem ψ₀_tChart : ψ₀ N (tChart ℚ (jFull N)) = tChart (AlgebraicClosure ℚ) (jBar N) :=
-  Subtype.ext (φF_jFull N)
 
 theorem ψInf_tInvChart : ψInf N (tInvChart ℚ (jFull N)) = tInvChart (AlgebraicClosure ℚ) (jBar N) :=
   Subtype.ext (by rw [coe_ψInf_apply, coe_tInvChart, coe_tInvChart, φF_jFull_inv])

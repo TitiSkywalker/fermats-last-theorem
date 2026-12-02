@@ -33,32 +33,6 @@ theorem isTwist_trans_iso {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N m :
     rw [hlev₁, hlev₂, hmap]
   · rw [hmap, hP₁, hP₂]
 
-theorem iso_symm {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N m : ℕ} {S : Type} [CommRing S]
-    (u u' : FakeEllipticCurve.WithFullLevel Λ N m S) (h : FakeEllipticCurve.WithFullLevel.Iso u u') :
-    FakeEllipticCurve.WithFullLevel.Iso u' u := by
-  obtain ⟨e, he, hmul, hact, hlev, hP⟩ := h
-  have he' : e.inv ≫ u.1.f = u'.1.f := by rw [Iso.inv_comp_eq, he]
-  have hround : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t u'.1.f),
-      mapPt e.hom he (mapPt e.inv he' P) = P := by
-    intro T t P; apply Subtype.ext; simp [mapPt]
-  have hround' : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t u.1.f),
-      mapPt e.inv he' (mapPt e.hom he P) = P := by
-    intro T t P; apply Subtype.ext; simp [mapPt]
-  refine ⟨e.symm, he', ?_, ?_, ?_, ?_⟩
-  · intro T t P Q
-    show mapPt e.inv he' (u'.1.L.mul t P Q) = u.1.L.mul t (mapPt e.inv he' P) (mapPt e.inv he' Q)
-    have := hmul t (mapPt e.inv he' P) (mapPt e.inv he' Q)
-    rw [hround, hround] at this
-    rw [← this, hround']
-  · intro x
-    show u'.1.act x ≫ e.inv = e.inv ≫ u.1.act x
-    rw [Iso.eq_inv_comp, ← Category.assoc, ← hact, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  · intro T t P
-    show _ ↔ FactorsThrough u.1.lev (mapPt e.inv he' P)
-    rw [hlev, hround]
-  · show mapPt e.inv he' u'.2.P = u.2.P
-    rw [← hP, hround']
-
 theorem comp_eq_iff_isTwist {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {N m : ℕ}
     {𝒪 : Type} [CommRing 𝒪] {M : Scheme.{0}} {πM : M ⟶ Spec (CommRingCat.of 𝒪)}
     {ptF : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),
@@ -102,15 +76,6 @@ theorem comp_eq_iff_isTwist {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ
 section beta
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-
-theorem pushPt_act_pushPt_act (E : FakeEllipticCurve Λ N S) (x y : ↥Λ)
-    (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]) ∈ Λ)
-    {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (Q : SchemeHomOver t E.f) :
-    pushPt (E.act x) (E.act_over x) (pushPt (E.act y) (E.act_over y) Q) =
-      pushPt (E.act ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩) (E.act_over _) Q := by
-  apply Subtype.ext
-  simp only [mapPt_coe, Category.assoc]
-  rw [E.act_mul x y h]
 
 theorem mapPt_pushPt_act (E' E : FakeEllipticCurve Λ N S) (φ : E'.A ⟶ E.A) (hφ : φ ≫ E.f = E'.f)
     (hact : ∀ x : ↥Λ, E'.act x ≫ φ = φ ≫ E.act x) (x : ↥Λ)

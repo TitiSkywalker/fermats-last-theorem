@@ -44,9 +44,6 @@ theorem qC_smul {a : ℤ} (c : ℂ) (f : ModularForm Γ₁(M) a) : qC (⇑(c •
     ModularForm.qExpansion_smul one_pos (one_mem_strictPeriods M) c f, qC,
     PowerSeries.smul_eq_C_mul, map_mul, HahnSeries.ofPowerSeries_C, HahnSeries.C_mul_eq_smul]
 
-theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by
-  rw [qC, qExpansion_zero, map_zero]
-
 theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by
   rw [qC, qExpansion_one, map_one]
 
@@ -252,11 +249,6 @@ theorem intSeriesC_ne_zero_of_qC_ne_zero {G : ℍ → ℂ} {pg : PowerSeries ℤ
   apply hg0
   rw [← toC_intSeriesC hg, h, map_zero]
 
-theorem toC_algebraMap (c : ℚ) :
-    toC (algebraMap ℚ (LaurentSeries ℚ) c) = HahnSeries.C (algebraMap ℚ ℂ c) := by
-  rw [algebraMap_laurentSeries_eq_single, coeffMap_single]
-  rfl
-
 theorem isIntegralQExp_mul {a b : ℤ} {f : ModularForm Γ₁(M) a} {g : ModularForm Γ₁(M) b}
     {pf pg : PowerSeries ℤ} (hf : IsIntegralQExp f pf) (hg : IsIntegralQExp g pg) :
     IsIntegralQExp (⇑(f.mul g)) (pf * pg) := by
@@ -432,17 +424,6 @@ theorem diamondAut_congr {d e : ℕ} (hd : Nat.Coprime d M) (he : Nat.Coprime e 
     (hde : (d : ZMod M) = (e : ZMod M)) : diamondAut M d = diamondAut M e :=
   eq_of_isDiamondAut (isDiamondAut_congr he hde (isDiamondAut_diamondAut' hex hd))
     (isDiamondAut_diamondAut' hex he)
-
-theorem diamondAut_one : diamondAut M 1 = 1 := by
-  refine eq_of_isDiamondAut (isDiamondAut_diamondAut' hex (Nat.coprime_one_left M)) ⟨Nat.coprime_one_left M, ?_⟩
-  intro k f g pf pg hf hg hg0 γ hγ hγ1
-  have h1 : (⇑f : ℍ → ℂ) ∣[k] γ = ⇑f := by
-    rw [slash_eq_of_apply_eq f hγ (one_mem _) (by rw [hγ1]; simp), SlashAction.slash_one]
-  have h2 : (⇑g : ℍ → ℂ) ∣[k] γ = ⇑g := by
-    rw [slash_eq_of_apply_eq g hγ (one_mem _) (by rw [hγ1]; simp), SlashAction.slash_one]
-  rw [slashQExpC_eq, slashQExpC_eq, h1, h2, AlgEquiv.one_apply]
-  change toC (intSeriesC ℚ pf / intSeriesC ℚ pg) * qC ⇑g = qC ⇑f
-  rw [toC_ratio hf hg, div_mul_cancel₀ _ (qC_ne_zero_of_intSeriesC_ne_zero hg hg0)]
 
 theorem exists_apply_generator_eq {e : ℕ} (he : Nat.Coprime e M) {γe : SL(2, ℤ)}
     (hγe : γe ∈ Gamma0 M) (hγee : ((γe 0 0 : ℤ) : ZMod M) = (e : ZMod M))
@@ -670,8 +651,6 @@ def delta : H →* (x1FunctionField M ≃ₐ[ℚ] x1FunctionField M) :=
     apply diamondAut_congr hex (kval_coprime _) (Nat.Coprime.mul_left (kval_coprime u) (kval_coprime v))
     rw [natCast_kval, Nat.cast_mul, natCast_kval, natCast_kval]
     rfl)
-
-theorem delta_apply (u : H) : delta M H hex u = diamondAut M (kval u) := rfl
 
 end Groups
 

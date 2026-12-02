@@ -42,10 +42,6 @@ include hstab
 theorem mem_iff_apply_mem (z : AlgebraicClosure ℚ) : z ∈ A ↔ σ z ∈ A := by
   rw [← ValuationSubring.smul_mem_pointwise_smul_iff (g := σ) (S := A), hstab, AlgEquiv.smul_def]
 
-theorem mem_iff_symm_apply_mem (z : AlgebraicClosure ℚ) : z ∈ A ↔ σ⁻¹ z ∈ A := by
-  conv_lhs => rw [← hstab]
-  rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def]
-
 theorem valuation_apply_eq_one {z : AlgebraicClosure ℚ} (hz : A.valuation z = 1) :
     A.valuation (σ z) = 1 := by
   have hz0 : z ≠ 0 := fun h => by rw [h, map_zero] at hz; exact zero_ne_one hz
@@ -58,22 +54,6 @@ theorem valuation_apply_eq_one {z : AlgebraicClosure ℚ} (hz : A.valuation z = 
   have hσz0 : A.valuation (σ z) ≠ 0 := (Valuation.ne_zero_iff _).mpr (by simpa using hz0)
   rw [map_inv₀, inv_le_one₀ (zero_lt_iff.mpr hσz0)] at h2
   exact le_antisymm h1 h2
-
-theorem valuation_apply_lt_one {z : AlgebraicClosure ℚ} (hzA : z ∈ A) (hz : A.valuation z < 1) :
-    A.valuation (σ z) < 1 := by
-  have h1 : A.valuation (σ z) ≤ 1 := (A.valuation_le_one_iff _).mpr ((mem_iff_apply_mem A hstab z).mp hzA)
-  refine lt_of_le_of_ne h1 fun heq => ?_
-
-  have hz0 : z ≠ 0 := by
-    rintro rfl
-    rw [map_zero, map_zero] at heq; exact zero_ne_one heq
-  have hinvA : (σ z)⁻¹ ∈ A := (A.valuation_le_one_iff _).mp (by rw [map_inv₀, heq, inv_one])
-  have hzinvA : z⁻¹ ∈ A := by
-    have := (mem_iff_symm_apply_mem A hstab _).mp hinvA
-    rwa [map_inv₀, ← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply] at this
-  have : A.valuation z⁻¹ ≤ 1 := (A.valuation_le_one_iff _).mpr hzinvA
-  rw [map_inv₀, inv_le_one₀ (zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hz0))] at this
-  exact absurd hz (not_lt.mpr this)
 
 theorem valuation_apply_eq {z r : AlgebraicClosure ℚ} (hr : σ r = r) (hzr : A.valuation z = A.valuation r) :
     A.valuation (σ z) = A.valuation z := by

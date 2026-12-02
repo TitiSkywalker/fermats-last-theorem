@@ -169,10 +169,6 @@ theorem baseChangeEquiv_one_tmul (f : F₀) :
     baseChangeEquiv L F₀ (1 ⊗ₜ f) = ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.2⟩ :=
   Subtype.ext (baseChangeHom_one_tmul L F₀ f)
 
-theorem baseChangeEquiv_symm_coeffEmb (f : F₀) :
-    (baseChangeEquiv L F₀).symm ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L f.2⟩ = 1 ⊗ₜ f := by
-  rw [← baseChangeEquiv_one_tmul, AlgEquiv.symm_apply_apply]
-
 theorem baseChangeEquiv_tmul (c : L) (f : F₀) :
     baseChangeEquiv L F₀ (c ⊗ₜ f) =
       algebraMap L (laurentBaseChange L F₀) c *

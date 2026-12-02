@@ -210,9 +210,6 @@ def toricPointHom {m : ℕ} (hm : 0 < m) :
     rw [h0]; rfl
   map_mul' χ χ' := by rw [← ofAdd_add, ← toricPoint_mul]
 
-theorem toricPointHom_apply {m : ℕ} (hm : 0 < m) (χ : WithConv (muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ)) :
-    toricPointHom O hm χ = Multiplicative.ofAdd (O.toricPoint m hm χ.ofConv) := rfl
-
 theorem nsmul_toricPoint_eq_zero {m : ℕ} (hm : 0 < m) (χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) :
     m • O.toricPoint m hm χ = 0 := by
   have h := (toricPointHom O hm).map_pow (WithConv.toConv χ) m

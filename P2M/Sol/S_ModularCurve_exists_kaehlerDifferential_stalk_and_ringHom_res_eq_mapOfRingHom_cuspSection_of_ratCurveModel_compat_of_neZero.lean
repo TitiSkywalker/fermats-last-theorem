@@ -113,14 +113,6 @@ theorem iota0_res {U V : X.Opens} (hU : genericPoint X ∈ U) (hV : genericPoint
   congr 2
   exact TopCat.Presheaf.germ_res_apply X.presheaf (homOfLE hle) (genericPoint X) hV s
 
-theorem iota0_injective (U : X.Opens) (hU : genericPoint X ∈ U) : Function.Injective (iota0 p q c M₀ e₀ U hU) := by
-  haveI := isOpenImmersion_hImm p q c M₀ e₀
-  intro a b hab
-  simp only [iota0_apply, EquivLike.apply_eq_iff_eq] at hab
-  have hinj : Function.Injective (ffIso (hImm p q c M₀ e₀)).hom.hom :=
-    (ffIso (hImm p q c M₀ e₀)).commRingCatIsoToRingEquiv.injective
-  exact germ_injective_of_isIntegral X (genericPoint X) hU (hinj hab)
-
 noncomputable def iota (U : X.Opens) (hU : genericPoint X ∈ U) : Γ(X, U) →+* ↥(modularFunctionFieldBar p) :=
   RingHom.codRestrict
     ((coeffEmb (AlgebraicClosure ℚ)).comp
@@ -133,42 +125,6 @@ theorem coe_iota_apply (U : X.Opens) (hU : genericPoint X ∈ U) (s : Γ(X, U)) 
     (iota p q c M₀ e₀ U hU s : LaurentSeries (AlgebraicClosure ℚ)) =
       coeffEmb (AlgebraicClosure ℚ) ((iota0 p q c M₀ e₀ U hU s : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ) :=
   rfl
-
-theorem iota_injective (U : X.Opens) (hU : genericPoint X ∈ U) : Function.Injective (iota p q c M₀ e₀ U hU) := by
-  intro a b hab
-  have h1 := congrArg (fun z : ↥(modularFunctionFieldBar p) => (z : LaurentSeries (AlgebraicClosure ℚ))) hab
-  simp only [coe_iota_apply] at h1
-  exact iota0_injective p q c M₀ e₀ U hU (Subtype.ext ((coeffEmb (AlgebraicClosure ℚ)).injective h1))
-
-theorem iota_rat (U : X.Opens) (hU : genericPoint X ∈ U) (a : Γ(X, U)) :
-    ∃ x ∈ modularFunctionFieldFull p,
-      coeffEmb (AlgebraicClosure ℚ) x = (iota p q c M₀ e₀ U hU a : LaurentSeries (AlgebraicClosure ℚ)) :=
-  ⟨(iota0 p q c M₀ e₀ U hU a : LaurentSeries ℚ), (iota0 p q c M₀ e₀ U hU a).2, rfl⟩
-
-theorem iota_frac (U : X.Opens) (hUaff : IsAffineOpen U) [Nonempty U] (hU : genericPoint X ∈ U)
-    (x : LaurentSeries ℚ) (hx : x ∈ modularFunctionFieldFull p) :
-    ∃ a b : Γ(X, U), iota p q c M₀ e₀ U hU b ≠ 0 ∧
-      coeffEmb (AlgebraicClosure ℚ) x * (iota p q c M₀ e₀ U hU b : LaurentSeries (AlgebraicClosure ℚ)) =
-        iota p q c M₀ e₀ U hU a := by
-  haveI := isOpenImmersion_hImm p q c M₀ e₀
-  haveI := functionField_isFractionRing_of_isAffineOpen X U hUaff
-
-  set z : X.functionField := (ffIso (hImm p q c M₀ e₀)).inv.hom (M₀.ffEquiv ⟨x, hx⟩) with hz
-  obtain ⟨⟨a, b⟩, hab⟩ := IsLocalization.surj (nonZeroDivisors Γ(X, U)) z
-
-  refine ⟨a, b, ?_, ?_⟩
-  · intro hb0
-    have hb : (b : Γ(X, U)) ≠ 0 := nonZeroDivisors.ne_zero b.2
-    exact hb ((iota_injective p q c M₀ e₀ U hU) (hb0.trans (map_zero _).symm))
-  ·
-    have hΦ : ∀ s : Γ(X, U), M₀.ffEquiv.symm ((ffIso (hImm p q c M₀ e₀)).hom.hom (algebraMap Γ(X, U) X.functionField s)) =
-        iota0 p q c M₀ e₀ U hU s := fun s => rfl
-    have hzΦ : M₀.ffEquiv.symm ((ffIso (hImm p q c M₀ e₀)).hom.hom z) = ⟨x, hx⟩ := by
-      rw [hz, ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply, RingEquiv.symm_apply_apply]
-    have key : (⟨x, hx⟩ : ↥(modularFunctionFieldFull p)) * iota0 p q c M₀ e₀ U hU b = iota0 p q c M₀ e₀ U hU a := by
-      rw [← hzΦ, ← hΦ, ← hΦ, ← map_mul, ← map_mul, hab]
-    have key' := congrArg (fun y : ↥(modularFunctionFieldFull p) => coeffEmb (AlgebraicClosure ℚ) (y : LaurentSeries ℚ)) key
-    simpa only [coe_iota_apply, IntermediateField.coe_mul, map_mul] using key'
 
 end Iota
 

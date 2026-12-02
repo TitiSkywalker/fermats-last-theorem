@@ -18,14 +18,6 @@ theorem mapGL_coe_eq (s : SL(2, ℤ)) :
     ((Matrix.SpecialLinearGroup.mapGL ℝ s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = (s : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) := rfl
 
-theorem mapGL_injective : Function.Injective
-    (fun s : SL(2, ℤ) => (Matrix.SpecialLinearGroup.mapGL ℝ s : GL (Fin 2) ℝ)) := by
-  intro s t h
-  apply Subtype.ext
-  ext i j
-  have := congrArg (fun g : GL (Fin 2) ℝ => (g : Matrix (Fin 2) (Fin 2) ℝ) i j) h
-  simpa [mapGL_coe_eq, Matrix.map_apply] using this
-
 theorem mem_Gamma0_iff_dvd (M : ℕ) (γ : SL(2, ℤ)) :
     γ ∈ CongruenceSubgroup.Gamma0 M ↔ (M : ℤ) ∣ (γ : Matrix (Fin 2) (Fin 2) ℤ) 1 0 := by
   rw [CongruenceSubgroup.Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -510,9 +502,6 @@ def splitEquiv : SL(2, ℤ) ≃ (SL(2, ℤ) ⧸ Λ) × Λ where
     simp only [hq]
     rw [inv_mul_cancel_left]
 
-theorem splitEquiv_symm_apply (x : (SL(2, ℤ) ⧸ Λ) × Λ) :
-    (splitEquiv Λ).symm x = x.1.out * x.2 := rfl
-
 theorem tsum_SL_eq (F : SL(2, ℤ) → ℝ≥0∞) :
     ∑' σ : SL(2, ℤ), F σ = ∑' q : SL(2, ℤ) ⧸ Λ, ∑' h : Λ, F (q.out * (h : SL(2, ℤ))) := by
   rw [← (splitEquiv Λ).symm.tsum_eq, ENNReal.tsum_prod']
@@ -711,14 +700,6 @@ variable [NeZero L]
 def cosum (g : GL (Fin 2) ℝ) (Φ : ℍ → ℂ) (x : ℍ) : ℂ :=
   ∑ q : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 L, Φ (g • (q.out⁻¹ : SL(2, ℤ)) • x)
 
-theorem cosum_add (g : GL (Fin 2) ℝ) (Φ Ψ : ℍ → ℂ) :
-    cosum (L := L) g (Φ + Ψ) = cosum (L := L) g Φ + cosum (L := L) g Ψ := by
-  funext x; simp [cosum, Finset.sum_add_distrib]
-
-theorem cosum_smul (g : GL (Fin 2) ℝ) (c : ℂ) (Φ : ℍ → ℂ) :
-    cosum (L := L) g (c • Φ) = c • cosum (L := L) g Φ := by
-  funext x; simp [cosum, Finset.mul_sum]
-
 theorem integral_cosum_self (κ : GL (Fin 2) ℝ)
     (c : CongruenceSubgroup.Gamma0 L ≃ CongruenceSubgroup.Gamma0 L)
     (hc : ∀ h : CongruenceSubgroup.Gamma0 L,
@@ -913,11 +894,6 @@ theorem et_spec : ((N * p : ℕ) : ℤ) * et h = ec h :=
 
 theorem eta : (((h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) = !![ea h, eb h; ec h, ed h] :=
   Matrix.eta_fin_two _
-
-theorem det_entries : ea h * ed h - eb h * ec h = 1 := by
-  have := Matrix.SpecialLinearGroup.det_coe (h : SL(2, ℤ))
-  rw [eta, Matrix.det_fin_two_of] at this
-  exact this
 
 end entries
 

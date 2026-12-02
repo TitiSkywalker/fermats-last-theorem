@@ -29,10 +29,6 @@ theorem evalRange_le : evalRange N A ≤ modularLocalizedAtPoint N A red a b := 
 instance algebraEvalRange : Algebra (evalRange N A) (modularLocalizedAtPoint N A red a b) :=
   (Subring.inclusion (evalRange_le N A red a b)).toAlgebra
 
-theorem algebraMap_evalRange_coe (y : evalRange N A) :
-    ((algebraMap (evalRange N A) (modularLocalizedAtPoint N A red a b) y : modularLocalizedAtPoint N A red a b) :
-      LaurentSeries L) = y := rfl
-
 theorem algebraMap_evalRange_rangeRestrict (p : MvPolynomial (Fin 2) A) :
     algebraMap (evalRange N A) (modularLocalizedAtPoint N A red a b) ((modularEval N A).rangeRestrict p)
       = modularEvalAt N A red a b p := rfl
@@ -47,12 +43,6 @@ def nodeDenominators : Submonoid (evalRange N A) where
 theorem rangeRestrict_mem_nodeDenominators {s : MvPolynomial (Fin 2) A} (hs : pointEval A red a b s ≠ 0) :
     (modularEval N A).rangeRestrict s ∈ nodeDenominators N A red a b :=
   ⟨s, hs, rfl⟩
-
-theorem mem_nodeDenominators_iff (y : evalRange N A) :
-    y ∈ nodeDenominators N A red a b ↔ ∃ s : MvPolynomial (Fin 2) A, pointEval A red a b s ≠ 0 ∧ modularEval N A s = y := by
-  constructor
-  · rintro ⟨s, hs, rfl⟩; exact ⟨s, hs, rfl⟩
-  · rintro ⟨s, hs, h⟩; exact ⟨s, hs, Subtype.ext h⟩
 
 section KerLE
 

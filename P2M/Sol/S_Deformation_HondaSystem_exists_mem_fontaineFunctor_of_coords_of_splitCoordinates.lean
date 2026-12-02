@@ -37,70 +37,6 @@ p2m_open "Deformation.HondaSystem Deformation"
 
 open Function
 
-theorem exists_unique_factor {M D A : Type*} [AddCommGroup M] [AddCommGroup D] [AddCommGroup A]
-    (π : M →+ D) (hπ : Surjective π) (η : M →+ A) (hη : ∀ x, π x = 0 → η x = 0) :
-    ∃! ηbar : D →+ A, ηbar.comp π = η := by
-  classical
-  set s := surjInv hπ with hsdef
-  have hs : ∀ d, π (s d) = d := surjInv_eq hπ
-  have key : ∀ x y, π x = π y → η x = η y := fun x y h => by
-    have := hη (x - y) (by rw [map_sub, h, sub_self])
-    rwa [map_sub, sub_eq_zero] at this
-  refine ⟨{ toFun := fun d => η (s d), map_zero' := ?_, map_add' := ?_ }, ?_, ?_⟩
-  · exact (key _ 0 (by rw [hs, map_zero])).trans (map_zero η)
-  · intro d d'
-    rw [← map_add]
-    exact key _ _ (by rw [hs, map_add, hs, hs])
-  · ext x
-    exact key _ _ (hs (π x))
-  · intro η' h'
-    ext d
-    show η' d = η (s d)
-    rw [← h', AddMonoidHom.comp_apply, hs]
-
-theorem exists_factor {M D A : Type*} [AddCommGroup M] [AddCommGroup D] [AddCommGroup A]
-    (π : M →+ D) (hπ : Surjective π) (η : M →+ A) (hη : ∀ x, π x = 0 → η x = 0) :
-    ∃ ηbar : D →+ A, ∀ x, ηbar (π x) = η x := by
-  obtain ⟨ηbar, h, -⟩ := exists_unique_factor π hπ η hη
-  exact ⟨ηbar, fun x => DFunLike.congr_fun h x⟩
-
-theorem semiconj_of_factor {M D A : Type*} (π : M → D) (hπ : Surjective π) (ηbar : D → A)
-    (FM : M → M) (FD : D → D) (FA : A → A) (hπF : ∀ x, π (FM x) = FD (π x))
-    (h : ∀ x, ηbar (π (FM x)) = FA (ηbar (π x))) : ∀ z, ηbar (FD z) = FA (ηbar z) := by
-  intro z
-  obtain ⟨x, rfl⟩ := hπ z
-  rw [← hπF, h]
-
-theorem ker_le_of_pow_smul {𝓞 : Type u} [CommRing 𝓞] {M D A : Type*} [AddCommGroup M] [Module 𝓞 M]
-    [AddCommGroup D] [AddCommGroup A] (p : 𝓞) (v : ℕ) (π : M →+ D)
-    (hπker : ∀ x, π x = 0 ↔ ∃ y, x = p ^ v • y) (η : M →+ A) (hη : ∀ y : M, η (p ^ v • y) = 0) :
-    ∀ x, π x = 0 → η x = 0 := by
-  intro x hx
-  obtain ⟨y, rfl⟩ := (hπker x).1 hx
-  exact hη y
-
-theorem algHom_eq_of_eval_comp_eq (p : ℕ) [Fact p.Prime] {B C S M : Type*} [CommRing B]
-    [Bialgebra (ZMod p) B] [CommRing C] [Bialgebra (ZMod p) C] [CommRing S] [Algebra (ZMod p) S]
-    [AddCommGroup M]
-    (hinj : ∀ f g : B →ₐ[ZMod p] S,
-      Deformation.DieudonneModule.eval (ZMod p) p f = Deformation.DieudonneModule.eval (ZMod p) p g →
-        f = g)
-    (q : B →ₐc[ZMod p] C) (hq : Surjective q)
-    (π : M →+ Deformation.DieudonneModule (ZMod p) p B) (hπ : Surjective π)
-    (f f' : C →ₐ[ZMod p] S)
-    (h : (Deformation.DieudonneModule.eval (ZMod p) p (f.comp (q : B →ₐ[ZMod p] C))).comp π =
-      (Deformation.DieudonneModule.eval (ZMod p) p (f'.comp (q : B →ₐ[ZMod p] C))).comp π) :
-    f = f' := by
-  have h1 : Deformation.DieudonneModule.eval (ZMod p) p (f.comp (q : B →ₐ[ZMod p] C)) =
-      Deformation.DieudonneModule.eval (ZMod p) p (f'.comp (q : B →ₐ[ZMod p] C)) := by
-    refine AddMonoidHom.ext fun z => ?_
-    obtain ⟨x, rfl⟩ := hπ z
-    exact DFunLike.congr_fun h x
-  have h2 := hinj _ _ h1
-  refine AlgHom.ext fun c => ?_
-  obtain ⟨b, rfl⟩ := hq c
-  exact DFunLike.congr_fun h2 b
-
 theorem eval_comp_level_succ (p : ℕ) [Fact p.Prime] {S M : Type*} [CommRing S] [Algebra (ZMod p) S]
     [AddCommGroup M]
     (G Gc : ℕ → Type v) [∀ v, CommRing (G v)] [∀ v, Bialgebra (ZMod p) (G v)]
@@ -246,14 +182,6 @@ theorem wUp_of_truncate_mk_eq_wPartialSum (p : ℕ) [Fact p.Prime] {ℛ : Type u
     congr 1
     omega
 
-theorem exists_forall_wSeries_sub_wPartialSum_mem_pSub (p : ℕ) {ℛ : Type u} [CommRing ℛ] (c : ℕ → ℛ)
-    (hlim : PLoc.IsPadicLimit p (PLoc.wPartialSum p c) (PLoc.wSeries p c)) :
-    ∃ N : ℕ, ∀ n', N ≤ n' → PLoc.wSeries p c - PLoc.wPartialSum p c n' ∈ PLoc.pSub p ℛ := by
-  obtain ⟨N, hN⟩ := hlim 1
-  refine ⟨N, fun n' hn' => ?_⟩
-  rw [← neg_sub]
-  exact neg_mem (hN n' hn')
-
 end Deformation.HondaSystem.CMixed2
 
 namespace Deformation
@@ -387,18 +315,6 @@ section Tensor
 variable {R : Type*} [CommSemiring R] {A B C A' B' : Type*} [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
   [Semiring A'] [Algebra R A'] [Semiring B'] [Algebra R B'] [CommSemiring C] [Algebra R C]
 
-theorem eq_lift_comp_includeLeft_includeRight (h : A ⊗[R] B →ₐ[R] C) :
-    h = Algebra.TensorProduct.lift (h.comp Algebra.TensorProduct.includeLeft)
-      (h.comp Algebra.TensorProduct.includeRight) (fun _ _ => Commute.all _ _) := by
-  refine AlgHom.ext fun t => ?_
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul a b =>
-    rw [Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply, AlgHom.comp_apply,
-      Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply, ← map_mul,
-      Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
 theorem eq_and_eq_of_lift_eq_lift {f f' : A →ₐ[R] C} {e e' : B →ₐ[R] C}
     (h : Algebra.TensorProduct.lift f e (fun _ _ => Commute.all _ _) =
       Algebra.TensorProduct.lift f' e' (fun _ _ => Commute.all _ _)) : f = f' ∧ e = e' := by
@@ -470,29 +386,6 @@ variable {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime] [Algebra 𝓞 
   (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)})
   {g : Type*} [CommRing g] [Algebra 𝓞 g]
 
-include hker in
-
-theorem exists_algHom_tmul_eq_mk :
-    ∃ Ψ : ZMod p ⊗[𝓞] g →ₐ[𝓞] g ⧸ Ideal.span {(p : g)},
-      ∀ r : g, Ψ ((1 : ZMod p) ⊗ₜ[𝓞] r) = Ideal.Quotient.mk _ r := by
-  have hk : Surjective (algebraMap 𝓞 (ZMod p)) := ZMod.ringHom_surjective _
-  have hle : RingHom.ker (algebraMap 𝓞 (ZMod p)) ≤
-      RingHom.ker ((Ideal.Quotient.mk (Ideal.span {(p : g)})).comp (algebraMap 𝓞 g)) := by
-    intro o ho
-    rw [hker] at ho
-    obtain ⟨t, rfl⟩ := Ideal.mem_span_singleton'.1 ho
-    rw [RingHom.mem_ker, RingHom.comp_apply, map_mul, map_natCast, Ideal.Quotient.eq_zero_iff_mem]
-    exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
-  let κ₀ : ZMod p →+* g ⧸ Ideal.span {(p : g)} := (algebraMap 𝓞 (ZMod p)).liftOfSurjective hk ⟨_, hle⟩
-  have hκ₀ : ∀ o, κ₀ (algebraMap 𝓞 (ZMod p) o) =
-      Ideal.Quotient.mk (Ideal.span {(p : g)}) (algebraMap 𝓞 g o) := fun o =>
-    (algebraMap 𝓞 (ZMod p)).liftOfRightInverse_comp_apply _ _ ⟨_, hle⟩ o
-  let κ : ZMod p →ₐ[𝓞] g ⧸ Ideal.span {(p : g)} := { κ₀ with commutes' := fun o => (hκ₀ o).trans rfl }
-  refine ⟨Algebra.TensorProduct.lift κ (Ideal.Quotient.mkₐ 𝓞 (Ideal.span {(p : g)})) fun _ _ => Commute.all _ _,
-    fun r => ?_⟩
-  rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
-  rfl
-
 variable {p}
 variable {Et : Type u} [CommRing Et] [Algebra 𝓞 Et] {Ge : Type*} [CommRing Ge] [Algebra (ZMod p) Ge]
 
@@ -530,28 +423,6 @@ theorem eq_of_map_id_eq [IsAdicComplete (Ideal.span {(p : g)}) g]
     SpecialFibre.reduction_apply]
   have := DFunLike.congr_fun h ((1 : ZMod p) ⊗ₜ[𝓞] t)
   rwa [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, AlgHom.id_apply] at this
-
-include hker in
-
-theorem exists_comp_θe_eq_map [IsAdicComplete (Ideal.span {(p : g)}) g]
-    (hbij : Bijective fun f : Et →ₐ[𝓞] g => (Ideal.Quotient.mkₐ 𝓞 (Ideal.span {(p : g)})).comp f)
-    (θe : ZMod p ⊗[𝓞] Et →ₐ[ZMod p] Ge) (e : Ge →ₐ[ZMod p] ZMod p ⊗[𝓞] g) :
-    ∃ y : Et →ₐ[𝓞] g, e.comp θe = Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) y := by
-  have hk : Surjective (algebraMap 𝓞 (ZMod p)) := ZMod.ringHom_surjective _
-  have hred_surj := SpecialFibre.reduction_surjective (ℛ := g) hk (k := ZMod p)
-  have hred_ker := SpecialFibre.ker_reduction_eq_span (ℛ := g) hk hker
-  obtain ⟨Ψ, hΨ⟩ := exists_algHom_tmul_eq_mk p hker (g := g)
-  let ψ : Et →ₐ[𝓞] ZMod p ⊗[𝓞] g :=
-    ((e.comp θe).restrictScalars 𝓞).comp (Algebra.TensorProduct.includeRight : Et →ₐ[𝓞] ZMod p ⊗[𝓞] Et)
-  have hψ : ∀ t, ψ t = e (θe ((1 : ZMod p) ⊗ₜ[𝓞] t)) := fun t => rfl
-  obtain ⟨y, hy⟩ := hbij.2 (Ψ.comp ψ)
-  refine ⟨y, comp_eq_map_of_apply_one_tmul θe e y fun t => ?_⟩
-  have hyt : Ideal.Quotient.mk (Ideal.span {(p : g)}) (y t) = Ψ (ψ t) := DFunLike.congr_fun hy t
-  obtain ⟨r, hr⟩ := hred_surj (ψ t)
-  rw [SpecialFibre.reduction_apply] at hr
-  rw [← hr, hΨ, Ideal.Quotient.eq, ← hred_ker, RingHom.mem_ker, map_sub, sub_eq_zero,
-    SpecialFibre.reduction_apply, SpecialFibre.reduction_apply] at hyt
-  rw [← hψ, ← hr, hyt]
 
 end Residue
 
@@ -708,36 +579,6 @@ theorem exists_covector_lift (p : ℕ) [Fact p.Prime] {g : Type u} [CommRing g] 
     exact Fin.ext (by simp only; omega)
   · exact hc_ge _ (by omega)
 
-theorem fst_sub_add_wSeries_mem_pSub (p : ℕ) [Fact p.Prime] {𝓞 : Type u} [CommRing 𝓞]
-    {M : Type*} [AddCommGroup M] [Module 𝓞 M] (H : HondaSystem (p : 𝓞) M)
-    {g : Type*} [CommRing g] [Algebra 𝓞 g] {S : Type*} [CommRing S] [Algebra (ZMod p) S]
-    (red : g →+* S) (hred : RingHom.ker red ≤ Ideal.span {(p : g)})
-    {z : (H.L →ₗ[𝓞] Localization.Away (p : g)) × (M →+ UnipotentWittCovector p S)}
-    (hz : z ∈ HondaSystem.fontaineFunctor p H (ZMod p) red) (l : H.L)
-    {B : Type*} [CommRing B] (f : B →+* S) {n : ℕ} (u : TruncatedWittVector p n B)
-    {B' : Type*} [CommRing B'] (f' : B' →+* S) {n' : ℕ} (u' : TruncatedWittVector p n' B')
-    (hu : z.2 l = UnipotentWittCovector.of p S n (TruncWitt.map f u) +
-      UnipotentWittCovector.of p S n' (TruncWitt.map f' u'))
-    (c : ℕ → g) (hc_lt : ∀ (k : ℕ) (hk : k < n), red (c k) = f (u.coeff ⟨n - 1 - k, by omega⟩))
-    (hc_ge : ∀ k, n ≤ k → red (c k) = 0)
-    (c' : ℕ → g) (hc'_lt : ∀ (k : ℕ) (hk : k < n'), red (c' k) = f' (u'.coeff ⟨n' - 1 - k, by omega⟩))
-    (hc'_ge : ∀ k, n' ≤ k → red (c' k) = 0)
-    {N : ℕ} (htail : ∀ m, N ≤ m → PLoc.wSeries p c - PLoc.wPartialSum p c m ∈ PLoc.pSub p g)
-    {N' : ℕ} (htail' : ∀ m, N' ≤ m → PLoc.wSeries p c' - PLoc.wPartialSum p c' m ∈ PLoc.pSub p g) :
-    z.1 l - (PLoc.wSeries p c + PLoc.wSeries p c') ∈ PLoc.pSub p g := by
-  obtain ⟨Z, hZ1, hZ2⟩ := exists_covector_lift p red f u c hc_lt hc_ge N
-  obtain ⟨Z', hZ'1, hZ'2⟩ := exists_covector_lift p red f' u' c' hc'_lt hc'_ge N'
-  have hZred : UnipotentWittCovector.map p red (Z + Z') = z.2 l := by rw [map_add, hZ1, hZ'1, hu]
-  have h1 := HondaSystem.fst_sub_wUp_mem_pSub hred hz l hZred
-  have h3 := htail (n + N) (Nat.le_add_left N n)
-  have h3' := htail' (n' + N') (Nat.le_add_left N' n')
-  have : z.1 l - (PLoc.wSeries p c + PLoc.wSeries p c') =
-      (z.1 l - UnipotentWittCovector.wUp p g (Z + Z')) - (PLoc.wSeries p c - PLoc.wPartialSum p c (n + N))
-        - (PLoc.wSeries p c' - PLoc.wPartialSum p c' (n' + N')) := by
-    rw [map_add, hZ2, hZ'2]; abel
-  rw [this]
-  exact sub_mem (sub_mem h1 h3) h3'
-
 end Deformation.HondaSystem.CMixed2
 
 namespace Deformation
@@ -810,27 +651,6 @@ section Thm2Free
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-theorem exists_lift_of_realisation {g S : Type*} [CommRing g] [CommRing S] (red : g →+* S)
-    {n : ℕ} (w : TruncatedWittVector p n S) (c : ℕ → g)
-    (hc_lt : ∀ (k : ℕ) (hk : k < n), red (c k) = w.coeff ⟨n - 1 - k, by omega⟩)
-    (hc_ge : ∀ k, n ≤ k → red (c k) = 0) (N : ℕ) :
-    ∃ Z : UnipotentWittCovector p g,
-      UnipotentWittCovector.map p red Z = UnipotentWittCovector.of p S n w ∧
-      UnipotentWittCovector.wUp p g Z = PLoc.wPartialSum p c (n + N) := by
-  refine ⟨UnipotentWittCovector.of p g (n + N)
-      (WittVector.truncate (n + N) (WittVector.mk p fun j => c (n + N - 1 - j))), ?_,
-    wUp_of_truncate_mk_eq_wPartialSum p (n + N) c⟩
-  rw [UnipotentWittCovector.map_of, ← UnipotentWittCovector.of_shiftLE (Nat.le_add_right n N) w]
-  congr 1
-  refine TruncatedWittVector.ext fun j => ?_
-  rw [TruncWitt.coeff_map, WittVector.coeff_truncate, WittVector.coeff_mk, TruncWitt.coeff_shiftLE]
-  split_ifs with hj
-  · have hk : n + N - 1 - (j : ℕ) < n := by have := j.2; omega
-    rw [hc_lt _ hk]
-    congr 1
-    exact Fin.ext (by simp only []; have := j.2; omega)
-  · exact hc_ge _ (by have := j.2; omega)
-
 theorem includeRight_mem_radical {𝓞 : Type*} [CommRing 𝓞] [Algebra 𝓞 (ZMod p)]
     {g : Type*} [CommRing g] [Algebra 𝓞 g] {y : g} (hy : y ∈ (Ideal.span {(p : g)}).radical) :
     (Algebra.TensorProduct.includeRight (R := 𝓞) (A := ZMod p) y : ZMod p ⊗[𝓞] g) ∈
@@ -840,17 +660,6 @@ theorem includeRight_mem_radical {𝓞 : Type*} [CommRing 𝓞] [Algebra 𝓞 (Z
   refine ⟨k, ?_⟩
   rw [← map_pow, ← ht, map_mul, map_natCast]
   exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
-
-theorem isNilpotent_includeRight {𝓞 : Type*} [CommRing 𝓞] [Algebra 𝓞 (ZMod p)]
-    {g : Type*} [CommRing g] [Algebra 𝓞 g] {y : g} (hy : y ∈ (Ideal.span {(p : g)}).radical) :
-    IsNilpotent (Algebra.TensorProduct.includeRight (R := 𝓞) (A := ZMod p) y : ZMod p ⊗[𝓞] g) := by
-  obtain ⟨k, hk⟩ := hy
-  obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.1 hk
-  refine ⟨k, ?_⟩
-  rw [← map_pow, ← ht, map_mul, map_natCast,
-    show ((p : ℕ) : ZMod p ⊗[𝓞] g) = 0 by
-      rw [← map_natCast (algebraMap (ZMod p) (ZMod p ⊗[𝓞] g)), ZMod.natCast_self, map_zero],
-    mul_zero]
 
 theorem natCast_tensor_eq_zero {𝓞 : Type*} [CommRing 𝓞] [Algebra 𝓞 (ZMod p)]
     (g : Type*) [CommRing g] [Algebra 𝓞 g] : ((p : ℕ) : ZMod p ⊗[𝓞] g) = 0 := by

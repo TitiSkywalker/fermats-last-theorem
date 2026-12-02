@@ -180,18 +180,3 @@ theorem solution
     fun σ z => pointsEquiv_smul G σ z⟩
 
 namespace AlgEquiv p2m_export "AlgEquiv" "ext ofAlgHom mul_apply trans restrictScalars ofRingEquiv refl commutes symm toAlgHom toRingEquiv" end AlgEquiv
-p2m_open_scoped "AlgEquiv" in
-theorem AlgEquiv.exists_unique_restrictScalars_eq_of_isFractionRing
-    (R : Type) [CommRing R] (K : Type) [Field K] [Algebra R K] [IsFractionRing R K]
-    (L : Type) [Field L] [Algebra R L] [Algebra K L] [IsScalarTower R K L]
-    (τ : L ≃ₐ[R] L) :
-    ∃! σ : L ≃ₐ[K] L, σ.restrictScalars R = τ := by
-
-  have hK : τ.toAlgHom.toRingHom.comp (algebraMap K L) = algebraMap K L := by
-    refine IsLocalization.ringHom_ext (nonZeroDivisors R) ?_
-    ext r
-    simp only [RingHom.comp_apply, ← IsScalarTower.algebraMap_apply R K L]
-    exact τ.commutes r
-  let σ : L ≃ₐ[K] L := AlgEquiv.ofRingEquiv (f := τ.toRingEquiv) (fun k => RingHom.congr_fun hK k)
-  refine ⟨σ, AlgEquiv.ext fun x => rfl, fun σ' hσ' => AlgEquiv.ext fun x => ?_⟩
-  exact (AlgEquiv.congr_fun hσ' x).trans rfl

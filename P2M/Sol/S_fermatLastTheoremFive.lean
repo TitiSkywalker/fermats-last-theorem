@@ -100,8 +100,6 @@ scoped instance commRing : CommRing Zphi := by
 @[scoped simp] theorem im_ofNat (n : ℕ) [n.AtLeastTwo] :
     (ofNat(n) : Zphi).im = 0 := rfl
 
-theorem intCast_val (n : ℤ) : (n : Zphi) = ⟨n, 0⟩ := by ext <;> simp
-
 scoped instance : CharZero Zphi where
   cast_injective _ _ h := by simpa [Zphi.ext_iff] using h
 
@@ -112,8 +110,6 @@ def sqrt5 : Zphi := ⟨-1, 2⟩
 
 @[scoped simp] theorem re_sqrt5 : sqrt5.re = -1 := rfl
 @[scoped simp] theorem im_sqrt5 : sqrt5.im = 2 := rfl
-
-theorem sqrt5_eq : sqrt5 = 2 * phi - 1 := by ext <;> simp
 
 @[scoped simp] theorem sqrt5_sq : sqrt5 * sqrt5 = 5 := by ext <;> simp
 
@@ -134,10 +130,6 @@ def conj : Zphi →+* Zphi where
 
 @[scoped simp] theorem conj_intCast (n : ℤ) : conj (n : Zphi) = n := by ext <;> simp
 
-theorem conj_phi : conj phi = 1 - phi := by ext <;> simp
-
-theorem conj_sqrt5 : conj sqrt5 = -sqrt5 := by ext <;> simp
-
 def norm (z : Zphi) : ℤ := z.re * z.re + z.re * z.im - z.im * z.im
 
 @[scoped simp] theorem norm_mk (a b : ℤ) : norm ⟨a, b⟩ = a * a + a * b - b * b := rfl
@@ -153,10 +145,6 @@ theorem mul_conj (z : Zphi) : z * conj z = (norm z : Zphi) := by
 
 theorem norm_mul (z w : Zphi) : norm (z * w) = norm z * norm w := by
   simp [norm] ; ring
-
-theorem norm_neg (z : Zphi) : norm (-z) = norm z := by simp [norm]; try ring
-
-theorem norm_conj (z : Zphi) : norm (conj z) = norm z := by simp [norm] ; ring
 
 theorem sq_ne_five_mul_sq (x y : ℤ) (hy : y ≠ 0) : x ^ 2 ≠ 5 * y ^ 2 := by
   induction hn : y.natAbs using Nat.strong_induction_on generalizing x y with
@@ -218,24 +206,12 @@ def ofPair (a b : ℤ) : Zphi := ⟨a - b, 2 * b⟩
 @[scoped simp] theorem re_ofPair (a b : ℤ) : (ofPair a b).re = a - b := rfl
 @[scoped simp] theorem im_ofPair (a b : ℤ) : (ofPair a b).im = 2 * b := rfl
 
-theorem ofPair_eq (a b : ℤ) : ofPair a b = a + b * sqrt5 := by
-  ext <;> simp [ofPair, sqrt5] <;> ring
-
 @[scoped simp] theorem norm_ofPair (a b : ℤ) : norm (ofPair a b) = a ^ 2 - 5 * b ^ 2 := by
   simp [ofPair, norm]; ring
-
-theorem conj_ofPair (a b : ℤ) : conj (ofPair a b) = ofPair a (-b) := by
-  (ext <;> simp [ofPair]); ring
 
 def sA (z : Zphi) : ℤ := 2 * z.re + z.im
 
 def sB (z : Zphi) : ℤ := z.im
-
-theorem two_mul_eq_ofPair (z : Zphi) : 2 * z = ofPair (sA z) (sB z) := by
-  ext <;> simp [ofPair, sA, sB]
-
-theorem sA_conj (z : Zphi) : sA (conj z) = sA z := by simp [sA]; ring
-theorem sB_conj (z : Zphi) : sB (conj z) = -sB z := by simp [sB]
 
 theorem four_mul_norm (z : Zphi) : 4 * norm z = (sA z) ^ 2 - 5 * (sB z) ^ 2 := by
   simp [norm, sA, sB]; ring
@@ -260,95 +236,6 @@ theorem five_dvd_iff (z : Zphi) :
     · exact ⟨w.im, by simp⟩
   · rintro ⟨⟨u, hu⟩, ⟨v, hv⟩⟩
     exact ⟨⟨u, v⟩, by ext <;> simp [hu, hv]⟩
-
-theorem two_dvd_iff (z : Zphi) :
-    (2 : Zphi) ∣ z ↔ (2:ℤ) ∣ z.re ∧ (2:ℤ) ∣ z.im := by
-  constructor
-  · rintro ⟨w, rfl⟩
-    exact ⟨⟨w.re, by simp⟩, ⟨w.im, by simp⟩⟩
-  · rintro ⟨⟨u, hu⟩, ⟨v, hv⟩⟩
-    exact ⟨⟨u, v⟩, by ext <;> simp [hu, hv]⟩
-
-theorem sqrt5_dvd_iff (z : Zphi) :
-    sqrt5 ∣ z ↔ (5:ℤ) ∣ (z.re + 3 * z.im) := by
-  constructor
-  · rintro ⟨w, rfl⟩
-    exact ⟨w.re + w.im, by simp; ring⟩
-  · rintro ⟨k, hk⟩
-    exact ⟨⟨z.im - k, 2 * k - z.im⟩, by ext <;> simp <;> omega⟩
-
-theorem prime_sqrt5 : Prime sqrt5 := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro h
-    have := congrArg im h
-    simp at this
-  · rintro ⟨u, hu⟩
-    have h1 : sqrt5 ∣ 1 := hu ▸ ⟨↑u⁻¹, by simp [← Units.val_mul]⟩
-    obtain ⟨w, hw⟩ := h1
-    have := congrArg norm hw
-    rw [norm_mul] at this
-    simp at this
-    omega
-  · intro a b h
-    rw [sqrt5_dvd_iff] at h
-    rw [sqrt5_dvd_iff, sqrt5_dvd_iff]
-    have h5 : Prime (5:ℤ) := by norm_num
-    have key : (5:ℤ) ∣ (a.re + 3 * a.im) * (b.re + 3 * b.im) := by
-      obtain ⟨k, hk⟩ := h
-      simp at hk
-      exact ⟨k + a.im * b.im, by linear_combination hk⟩
-    exact h5.dvd_mul.mp key
-
-theorem no_norm_two (z : Zphi) : norm z ≠ 2 ∧ norm z ≠ -2 := by
-  have hsq : ∀ x : ZMod 5, x ^ 2 ≠ 3 ∧ x ^ 2 ≠ 2 := by decide
-  have h4 : (2 * z.re + z.im) ^ 2 = 4 * norm z + 5 * z.im ^ 2 := by
-    simp [norm]; ring
-  have h5 : (5 : ZMod 5) = 0 := by decide
-  constructor <;> intro h <;> rw [h] at h4
-  · refine (hsq ((2 * z.re + z.im : ℤ) : ZMod 5)).1 ?_
-    have := congrArg (Int.cast : ℤ → ZMod 5) h4
-    push_cast at this ⊢
-    rw [this, h5]
-    ring_nf
-    decide
-  · refine (hsq ((2 * z.re + z.im : ℤ) : ZMod 5)).2 ?_
-    have := congrArg (Int.cast : ℤ → ZMod 5) h4
-    push_cast at this ⊢
-    rw [this, h5]
-    ring_nf
-    decide
-
-theorem prime_two : Prime (2 : Zphi) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro h
-    have := congrArg re h
-    simp at this
-  · rintro ⟨u, hu⟩
-    have h1 : (2 : Zphi) ∣ 1 := hu ▸ ⟨↑u⁻¹, by simp [← Units.val_mul]⟩
-    obtain ⟨w, hw⟩ := h1
-    have := congrArg norm hw
-    rw [norm_mul] at this
-    simp [norm] at this
-    omega
-  · intro a b h
-    rw [two_dvd_iff] at h
-    rw [two_dvd_iff, two_dvd_iff]
-    simp only [re_mul, im_mul] at h
-    obtain ⟨h1, h2⟩ := h
-    have key : ∀ x y u v : ZMod 2, x * u + y * v = 0 →
-        x * v + y * u + y * v = 0 →
-        (x = 0 ∧ y = 0) ∨ (u = 0 ∧ v = 0) := by decide
-    have c1 : ((a.re * b.re + a.im * b.im : ℤ) : ZMod 2) = 0 :=
-      (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mpr h1
-    have c2 : ((a.re * b.im + a.im * b.re + a.im * b.im : ℤ) : ZMod 2) = 0 :=
-      (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mpr h2
-    push_cast at c1 c2
-    rcases key (a.re : ZMod 2) (a.im : ZMod 2) (b.re : ZMod 2) (b.im : ZMod 2)
-        c1 c2 with ⟨hx, hy⟩ | ⟨hu, hv⟩
-    · exact Or.inl ⟨(ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp hx,
-        (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp hy⟩
-    · exact Or.inr ⟨(ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp hu,
-        (ZMod.intCast_zmod_eq_zero_iff_dvd _ 2).mp hv⟩
 
 theorem sA_pow_five (z : Zphi) :
     16 * sA (z ^ 5) =
@@ -740,15 +627,6 @@ namespace FLT5
 
 def IsFifthPower (n : ℤ) : Prop := ∃ m : ℤ, n = m ^ 5
 
-theorem IsFifthPower.neg {n : ℤ} : IsFifthPower n → IsFifthPower (-n) :=
-  fun ⟨m, hm⟩ => ⟨-m, by rw [hm]; ring⟩
-
-theorem isFifthPower_pow_five (m : ℤ) : IsFifthPower (m ^ 5) := ⟨m, rfl⟩
-
-theorem pow_five_add_pow_five_sub (p q : ℤ) :
-    (p + q) ^ 5 + (p - q) ^ 5 = 2 * p * (p ^ 4 + 10 * p ^ 2 * q ^ 2 + 5 * q ^ 4) := by
-  ring
-
 theorem quartic_eq_sq_sub_five_sq (q r : ℤ) :
     q ^ 4 + 50 * q ^ 2 * r ^ 2 + 125 * r ^ 4 =
       (q ^ 2 + 25 * r ^ 2) ^ 2 - 5 * (10 * r ^ 2) ^ 2 := by
@@ -776,16 +654,6 @@ theorem int_pow_pow_of_coprime_of_mul_eq_pow {a b c : ℤ} (hab : IsCoprime a b)
     (h : a * b = c ^ 5) : IsFifthPower a ∧ IsFifthPower b :=
   ⟨int_pow_of_coprime_of_mul_eq_pow hab h,
    int_pow_of_coprime_of_mul_eq_pow hab.symm (by rwa [mul_comm] at h)⟩
-
-theorem odd_pow_four_mod_32 {n : ℤ} (hn : Odd n) :
-    n ^ 4 % 32 = 1 ∨ n ^ 4 % 32 = 17 := by
-  have key : ∀ r : ℤ, 0 ≤ r → r < 32 → r % 2 = 1 →
-      r ^ 4 % 32 = 1 ∨ r ^ 4 % 32 = 17 := by
-    intro r h0 h32 hodd
-    interval_cases r <;> simp_all
-  rw [← Int.ModEq.pow 4 (Int.emod_emod_of_dvd n dvd_rfl)]
-  exact key _ (Int.emod_nonneg n (by norm_num)) (Int.emod_lt_of_pos n (by norm_num))
-    (by rw [Int.emod_emod_of_dvd n (by norm_num : (2:ℤ) ∣ 32)]; exact Int.odd_iff.mp hn)
 
 theorem quartic_mod_32 {h k : ℤ} (hh : Odd h) (hk : Odd k) :
     (h ^ 4 + 10 * h ^ 2 * k ^ 2 + 5 * k ^ 4) % 32 = 16 := by

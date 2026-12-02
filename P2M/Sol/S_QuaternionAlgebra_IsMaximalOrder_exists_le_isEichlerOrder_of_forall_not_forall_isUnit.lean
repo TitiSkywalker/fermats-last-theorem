@@ -79,13 +79,6 @@ theorem exists_primeOf_eq (p : ℕ) (hp : p.Prime) : ∃ v : HeightOneSpectrum (
   have h2 := (natCast_mem_asIdeal_iff v p).mp h1
   exact (Nat.prime_dvd_prime_iff_eq (primeOf_prime v) hp).mp h2
 
-theorem natCast_not_mem_of_not_dvd {q N : ℕ} (hq : q.Prime) (hqN : ¬ q ∣ N)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hNv : ((N : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) : ((q : ℕ) : 𝓞 ℚ) ∉ v.asIdeal := by
-  intro hqv
-  rw [natCast_mem_asIdeal_iff] at hNv hqv
-  have : primeOf v = q := (Nat.prime_dvd_prime_iff_eq (primeOf_prime v) hq).mp hqv
-  exact hqN (this ▸ hNv)
-
 theorem exists_ringEquiv_matrix_of_not_forall_isUnit (ha : a ≠ 0) (hb : b ≠ 0) (v : HeightOneSpectrum (𝓞 ℚ))
     (hnd : ¬ ∀ x : ℍ[ℚ, a, b] ⊗[ℚ] (Kv v), x ≠ 0 → IsUnit x) :
     ∃ φ : ℍ[ℚ, a, b] ⊗[ℚ] (Kv v) ≃+* Matrix (Fin 2) (Fin 2) (Kv v),

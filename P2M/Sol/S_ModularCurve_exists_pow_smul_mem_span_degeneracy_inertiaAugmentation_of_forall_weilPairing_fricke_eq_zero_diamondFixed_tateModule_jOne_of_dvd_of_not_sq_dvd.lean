@@ -122,39 +122,6 @@ noncomputable def tmap (f : A →+ B) : TateModule p A →ₗ[ℤ_[p]] TateModul
 @[scoped simp] theorem tmap_apply (f : A →+ B) (x : TateModule p A) (n : ℕ) :
     ((tmap p f x : TateModule p B) : ℕ → B) n = f ((x : ℕ → A) n) := rfl
 
-theorem tmap_comp (g : B →+ C) (f : A →+ B) : tmap p (g.comp f) = tmap p g ∘ₗ tmap p f :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_comp_apply (g : B →+ C) (f : A →+ B) (x : TateModule p A) :
-    tmap p g (tmap p f x) = tmap p (g.comp f) x := rfl
-
-theorem tmap_id : tmap p (AddMonoidHom.id A) = LinearMap.id :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_zero : tmap p (0 : A →+ B) = 0 :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_add (f f' : A →+ B) : tmap p (f + f') = tmap p f + tmap p f' :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_sum {ι : Type} (S : Finset ι) (D : ι → (A →+ B)) :
-    tmap p (∑ i ∈ S, D i) = ∑ i ∈ S, tmap p (D i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, tmap_zero]
-  | insert i S hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, tmap_add, ih]
-
-theorem tmap_tmap_eq_natCast_smul_of_comp_eq_nsmul (f : A →+ B) (g : B →+ A) (c : ℕ)
-    (hgf : ∀ a : A, g (f a) = c • a) (x : TateModule p A) :
-    tmap p g (tmap p f x) = (c : ℤ_[p]) • x := by
-  refine Subtype.ext (funext fun n => ?_)
-  rw [tmap_apply, tmap_apply, hgf, TateModule.natCast_padicInt_smul_apply, natCast_zsmul]
-
-theorem eq_tmap_of_forall_apply (f : A →+ B) (e : TateModule p A →ₗ[ℤ_[p]] TateModule p B)
-    (he : ∀ (x : TateModule p A) (n : ℕ), ((e x : TateModule p B) : ℕ → B) n = f ((x : ℕ → A) n)) :
-    e = tmap p f :=
-  LinearMap.ext fun x => Subtype.ext (funext fun n => he x n)
-
 theorem eq_zero_of_natCast_p_smul_eq_zero (x : TateModule p A) (h : (p : ℤ_[p]) • x = 0) : x = 0 := by
   refine Subtype.ext (funext fun n => ?_)
   have hn := congrArg (fun y : TateModule p A => (y : ℕ → A) (n + 1)) h
@@ -183,15 +150,6 @@ theorem eq_zero_of_natCast_smul_eq_zero {c : ℕ} (hc : c ≠ 0) (x : TateModule
   have h' : ((p : ℤ_[p]) ^ e) • x = 0 :=
     ((isUnit_natCast_padicInt_of_not_dvd hu).smul_eq_zero).mp h
   exact eq_zero_of_pow_p_smul_eq_zero e x h'
-
-theorem tmap_injective_of_comp_eq_nsmul (f : A →+ B) (g : B →+ A) {c : ℕ} (hc : c ≠ 0)
-    (hgf : ∀ a : A, g (f a) = c • a) : Function.Injective (tmap p f) := by
-  intro x y hxy
-  rw [← sub_eq_zero] at hxy ⊢
-  rw [← map_sub] at hxy
-  have h := congrArg (tmap p g) hxy
-  rw [map_zero, tmap_tmap_eq_natCast_smul_of_comp_eq_nsmul f g c hgf] at h
-  exact eq_zero_of_natCast_smul_eq_zero hc _ h
 
 theorem tmap_comp_rep_eq_rep_comp_tmap {G : Type} [Monoid G] [DistribMulAction G A] [DistribMulAction G B]
     (f : A →+ B) (σ : G) (hf : ∀ a : A, f (σ • a) = σ • f a) :
@@ -399,14 +357,6 @@ theorem existsUnique_mem_singleton_one_natCast_eq (N : ℕ) [NeZero N] (H' : Sub
   refine ⟨1, ⟨Finset.mem_singleton_self 1, by rw [Nat.cast_one, Units.val_one]⟩, ?_⟩
   rintro d ⟨hd, -⟩
   exact Finset.mem_singleton.1 hd
-
-theorem eq_one_and_eq_one_of_mul_eq_card_singleton {c m : ℕ} (h : c * m = ({1} : Finset ℕ).card) : c = 1 ∧ m = 1 := by
-  rw [Finset.card_singleton] at h
-  exact ⟨Nat.eq_one_of_mul_eq_one_right h, Nat.eq_one_of_mul_eq_one_left h⟩
-
-theorem sum_singleton_one_diamondOneBar (N : ℕ) (y : ModularCurve.JOne N) :
-    ∑ d ∈ ({1} : Finset ℕ), ModularCurve.diamondOneBar N d y = ModularCurve.diamondOneBar N 1 y :=
-  Finset.sum_singleton _ _
 
 end C1Body
 p2m_reactivate "P2MW.S_ModularCurve_exists_pow_smul_mem_span_degeneracy_inertiaAugmentation_of_forall_weilPairing_fricke_eq_zero_diamondFixed_tateModule_jOne_of_dvd_of_not_sq_dvd.TateTransfer"

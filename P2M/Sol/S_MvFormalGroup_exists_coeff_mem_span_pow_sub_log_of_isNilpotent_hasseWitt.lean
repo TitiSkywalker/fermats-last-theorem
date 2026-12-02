@@ -29,8 +29,6 @@ theorem coeff_rho (p : ℕ) (f : MvPowerSeries σ 𝓞) (m : σ →₀ ℕ) :
   rw [Finsupp.prod, Finset.prod_pow_eq_pow_sum, Finsupp.degree]
   rfl
 
-theorem rho_natCast (p n : ℕ) : rho (σ := σ) (𝓞 := 𝓞) p (n : MvPowerSeries σ 𝓞) = n := map_natCast _ n
-
 theorem rho_eq_subst (p : ℕ) (f : MvPowerSeries σ 𝓞) :
     rho p f = subst ((fun _ : σ => (p : 𝓞)) • (X : σ → MvPowerSeries σ 𝓞)) f :=
   rescale_eq_subst _ f
@@ -53,11 +51,6 @@ theorem subst_smul_family (p : ℕ) {τ : Type*} {a : σ → MvPowerSeries τ �
   funext s
   show (p : 𝓞) • a s = subst a (((fun _ : σ => (p : 𝓞)) • (X : σ → MvPowerSeries σ 𝓞)) s)
   rw [Pi.smul_apply', subst_smul ha, subst_X ha]
-
-theorem coeff_eq_zero_of_coeff_rho {p : ℕ} (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) {f : MvPowerSeries σ 𝓞}
-    {m : σ →₀ ℕ} (h : coeff m (rho p f) = 0) : coeff m f = 0 := by
-  rw [coeff_rho] at h
-  exact (mem_nonZeroDivisors_iff.1 (pow_mem hp m.degree)).1 _ h
 
 theorem subst_zero_family {τ : Type*} (f : MvPowerSeries σ 𝓞) :
     subst (fun _ : σ => (0 : MvPowerSeries τ 𝓞)) f = C (constantCoeff f) := by
@@ -212,44 +205,6 @@ theorem natCast_mul_coeff_mem (φi : MvPowerSeries (Fin d) 𝓞)
   have := hint i m
   rwa [h1, hM, h2] at this
 
-theorem pow_degree_mul_coeff_eq (hpR : (p : 𝓞) ∈ nonZeroDivisors 𝓞) (φi : MvPowerSeries (Fin d) 𝓞)
-    (hint : ∀ (j : Fin d) (m : Fin d →₀ ℕ),
-      ((m j + 1 : ℕ) : 𝓞) * coeff (m + Finsupp.single j 1) φi ∈ Ideal.span {(p : 𝓞) ^ m.degree})
-    (N : ℕ) (G : MvPowerSeries (Fin d) 𝓞)
-    (hG : ∀ m : Fin d →₀ ℕ,
-      (m.degree ≤ N → G.coeff m = (p : 𝓞) ^ (N - m.degree) * φi.coeff m) ∧
-      (N < m.degree → G.coeff m * (p : 𝓞) ^ (m.degree - N) = φi.coeff m ∨
-        (G.coeff m = 0 ∧ ¬ (p : 𝓞) ^ (m.degree - N) ∣ φi.coeff m)))
-    (m : Fin d →₀ ℕ) (hm : m.degree < p ^ N) :
-    (p : 𝓞) ^ m.degree * coeff m G = (p : 𝓞) ^ N * coeff m φi := by
-  rcases le_or_gt m.degree N with hle | hlt
-  · rw [show coeff m G = G.coeff m from rfl, (hG m).1 hle, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' hle]
-  ·
-    have hdiv : (p : 𝓞) ^ (m.degree - N) ∣ coeff m φi := by
-      have hm0 : m ≠ 0 := by rintro rfl; simp at hlt
-      obtain ⟨j, hj⟩ : ∃ j, m j ≠ 0 := by
-        by_contra h
-        exact hm0 (Finsupp.ext fun j => not_not.1 (not_exists.1 h j))
-      obtain ⟨k, u, hu, hk⟩ := Nat.exists_eq_pow_mul_and_not_dvd hj p hp.out.ne_one
-      have hu0 : u ≠ 0 := fun h => hj (by rw [hk, h, mul_zero])
-      have hkj : p ^ k ≤ m j := by rw [hk]; exact Nat.le_mul_of_pos_right _ (Nat.pos_of_ne_zero hu0)
-      have hjdeg : m j ≤ m.degree := Finsupp.le_degree j m
-      have hkN : k < N := (Nat.pow_lt_pow_iff_right hp.out.one_lt).1 (lt_of_le_of_lt (hkj.trans hjdeg) hm)
-      have hkdeg : k < m.degree := lt_of_lt_of_le (Nat.lt_pow_self hp.out.one_lt) (hkj.trans hjdeg)
-      have hA := natCast_mul_coeff_mem φi hint m j (Nat.one_le_iff_ne_zero.2 hj)
-      rw [hk, Nat.cast_mul, Nat.cast_pow, mul_comm ((p : 𝓞) ^ k) (u : 𝓞), mul_assoc] at hA
-      have hB := mem_span_pow_of_pow_mul_mem hpR (by omega) (mem_span_pow_of_natCast_mul_mem hu hA)
-      obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hB
-      refine ⟨(p : 𝓞) ^ (m.degree - 1 - k - (m.degree - N)) * b, ?_⟩
-      rw [← hb, mul_comm b, ← mul_assoc, ← pow_add, show m.degree - N + (m.degree - 1 - k - (m.degree - N)) =
-        m.degree - 1 - k by omega]
-    rcases (hG m).2 hlt with h | ⟨-, h⟩
-    · obtain ⟨t, ht⟩ : ∃ t, m.degree = N + t := ⟨m.degree - N, by omega⟩
-      rw [show coeff m φi = φi.coeff m from rfl, ← h, show G.coeff m = coeff m G from rfl, ht,
-        Nat.add_sub_cancel_left, pow_add]
-      ring
-    · exact absurd hdiv h
-
 end Arith
 
 section LowDeg
@@ -323,11 +278,6 @@ theorem Wt.prod {ι : Type*} (s : Finset ι) {c : ι → ℕ} {S : ι → MvPowe
     rw [Finset.sum_insert ha, Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
-theorem Wt.natCast_mul {c : ℕ} {S : MvPowerSeries σ 𝓞} (hS : Wt p c S) (k : ℕ) : Wt p c ((k : MvPowerSeries σ 𝓞) * S) := by
-  intro n
-  rw [← nsmul_eq_mul, map_nsmul, nsmul_eq_mul]
-  exact Ideal.mul_mem_left _ _ (hS n)
-
 theorem OrdGe.mul {D D' : ℕ} {S T : MvPowerSeries σ 𝓞} (hS : OrdGe D S) (hT : OrdGe D' T) : OrdGe (D + D') (S * T) := by
   classical
   intro n hn
@@ -354,10 +304,6 @@ theorem OrdGe.prod {ι : Type*} (s : Finset ι) {D : ι → ℕ} {S : ι → MvP
   | insert a s ha ih =>
     rw [Finset.sum_insert ha, Finset.prod_insert ha]
     exact (h a (Finset.mem_insert_self a s)).mul (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem OrdGe.natCast_mul {D : ℕ} {S : MvPowerSeries σ 𝓞} (hS : OrdGe D S) (k : ℕ) : OrdGe D ((k : MvPowerSeries σ 𝓞) * S) := by
-  intro n hn
-  rw [← nsmul_eq_mul, map_nsmul, hS n hn, smul_zero]
 
 theorem OrdGe.one_of_constantCoeff {S : MvPowerSeries σ 𝓞} (h : constantCoeff S = 0) : OrdGe 1 S := by
   intro n hn

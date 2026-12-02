@@ -21,9 +21,6 @@ abbrev indBot (A : Rep.{u} k G) : Rep.{u} k G :=
 def indBotMk (A : Rep.{u} k G) (g : G) : A →ₗ[k] A.indBot :=
   Representation.IndV.mk (⊥ : Subgroup G).subtype (Rep.res (⊥ : Subgroup G).subtype A).ρ g
 
-lemma indBotMk_apply (A : Rep.{u} k G) (g : G) (a : A) :
-    A.indBotMk g a = Representation.IndV.mk (⊥ : Subgroup G).subtype (Rep.res (⊥ : Subgroup G).subtype A).ρ g a := rfl
-
 def indBotπ (A : Rep.{u} k G) : A.indBot ⟶ A :=
   (Rep.indResHomEquiv (⊥ : Subgroup G).subtype (Rep.res (⊥ : Subgroup G).subtype A) A).symm (𝟙 _)
 

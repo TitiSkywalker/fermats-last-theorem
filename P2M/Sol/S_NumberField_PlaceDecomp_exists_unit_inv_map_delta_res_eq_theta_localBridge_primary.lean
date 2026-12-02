@@ -56,25 +56,6 @@ lemma addMonoidHom_zsmul_nsmul {X : ModuleCat.{0} ℤ} {B : Type*} [AddCommGroup
     g (k • (n • x)) = k • (n • g x) := by
   rw [map_zsmul, map_nsmul]
 
-lemma addCircle_arith (p : ℕ) [Fact p.Prime] (N d : ℕ) (hd : N = p * d) (hN : 0 < N) (k : ℤ) :
-    (((k • ((N / p) • ((1:ℚ) / (N:ℚ)))) : ℚ) : AddCircle (1:ℚ)) =
-      (((((k : ZMod p)).val : ℚ) / (p : ℚ) : ℚ) : AddCircle (1 : ℚ)) := by
-  have hdp : N / p = d := by rw [hd]; exact Nat.mul_div_cancel_left d (Fact.out : p.Prime).pos
-  have hd0 : (d : ℚ) ≠ 0 := by
-    rw [hd] at hN
-    exact_mod_cast (Nat.pos_of_mul_pos_left hN).ne'
-  have hp0 : (p : ℚ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  have hval : (((k : ZMod p)).val : ℚ) = ((k % p : ℤ) : ℚ) := by exact_mod_cast ZMod.val_intCast (n := p) k
-  rw [hdp, hval, Int.emod_def, eq_comm, ← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff]
-  refine ⟨-(k / p), ?_⟩
-  have h1 : (d : ℚ) • ((1:ℚ) / (N:ℚ)) = (p : ℚ)⁻¹ := by
-    rw [hd, Nat.cast_mul, smul_eq_mul, one_div, mul_inv, mul_comm (p:ℚ)⁻¹, ← mul_assoc, mul_inv_cancel₀ hd0, one_mul]
-  rw [← Nat.cast_smul_eq_nsmul ℚ, h1, zsmul_eq_mul, zsmul_eq_mul, mul_one]
-  push_cast
-  rw [sub_div, mul_div_cancel_left₀ _ hp0, div_eq_mul_inv]
-  ring
-
 lemma addCircle_arith' (p : ℕ) [Fact p.Prime] (N m a : ℕ) (hN : m * p ^ (a + 1) = N) (hN0 : 0 < N) (k : ℤ) :
     k • (p ^ a • ((((m : ℚ) / (N : ℚ) : ℚ)) : AddCircle (1 : ℚ))) =
       (((((k : ZMod p)).val : ℚ) / (p : ℚ) : ℚ) : AddCircle (1 : ℚ)) := by
@@ -178,13 +159,6 @@ noncomputable def cupLevelCocycle₂ (r : H →* (AlgebraicClosure ℚ ≃ₐ[�
     levelCocycles₂ r N :=
   ⟨cupCochain φ (⇑f) (⇑g), (mem_levelCocycles₂_iff r N _).2
     ⟨by rw [← cup_coe φ hφ f g]; exact (cup φ hφ f g).2, isLevelConstant₂_cupCochain r φ (⇑f) hf g F c₀ hg⟩⟩
-
-lemma cupLevelCocycle₂_apply (r : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (φ : A →ₗ[k] B →ₗ[k] N) (hφ : Rep.IsEquivariantBilinear A B N φ)
-    (f : cocycles₁ A) (hf : IsLevelConstant₁ r (⇑f)) (g : cocycles₁ B)
-    (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ F] [Normal ℚ F]
-    (c₀ : (F ≃ₐ[ℚ] F) → B) (hg : ∀ h, g h = c₀ (AlgEquiv.restrictNormalHom F (r h))) (st : H × H) :
-    (cupLevelCocycle₂ r φ hφ f hf g F c₀ hg : H × H → N) st = cupCochain φ (⇑f) (⇑g) st := rfl
 
 end cupLevel
 

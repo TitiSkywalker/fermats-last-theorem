@@ -42,19 +42,8 @@ section Nil
 
 variable {R : Type} [CommRing R] {C : Type} [CommRing C] [Algebra R C]
 
-theorem exists_pow_succ_eq_bot {J : Ideal C} (hJ : IsNilpotent J) : ∃ n : ℕ, J ^ (n + 1) = ⊥ := by
-  obtain ⟨n, hn⟩ := hJ
-  exact ⟨n, by rw [pow_succ, hn, zero_mul]; rfl⟩
-
 theorem isNilpotent_of_pow_succ_eq_bot {J : Ideal C} {n : ℕ} (hJ : J ^ (n + 1) = ⊥) : IsNilpotent J :=
   ⟨n + 1, hJ⟩
-
-theorem isNilpotent_of_mem {J : Ideal C} (hJ : IsNilpotent J) {x : C} (hx : x ∈ J) : IsNilpotent x := by
-  obtain ⟨n, hn⟩ := hJ
-  refine ⟨n, ?_⟩
-  have : x ^ n ∈ J ^ n := Ideal.pow_mem_pow hx n
-  rw [hn] at this
-  exact (Submodule.mem_bot C).1 this
 
 theorem isAdicComplete_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) : IsAdicComplete J C := by
   obtain ⟨n, hn⟩ := hJ
@@ -101,17 +90,6 @@ theorem nilEval_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal C) (n :
   refine aeval_mem_of_coeff_zero J _ ?_ a ha
   rw [MvPowerSeries.coeff_trunc', if_pos (Finsupp.le_def.2 fun _ => Nat.zero_le _),
     MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hφ]
-
-theorem adicEval_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥)
-    (φ : MvPowerSeries σ R) (hφ : constantCoeff φ = 0) (a : σ → C) (ha : ∀ i, a i ∈ J) :
-    MvFormalGroup.adicEval J a φ ∈ J := by
-  rw [← MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ φ a ha]
-  exact nilEval_mem J n φ hφ a ha
-
-theorem forall_sumElim {M : Type} {p : M → Prop} {x y : Fin 2 → M} (hx : ∀ i, p (x i)) (hy : ∀ i, p (y i)) :
-    ∀ c, p (Sum.elim x y c) := by
-  rintro (i | i)
-  exacts [hx i, hy i]
 
 theorem adicEval_subst_of_isNilpotent (J : Ideal C) (hJ : IsNilpotent J) {x : Fin 2 → C} (hx : ∀ j, x j ∈ J)
     {φ : Series R} (hφ : ∀ i, constantCoeff (φ i) = 0) (g : MvPowerSeries (Fin 2) R) :

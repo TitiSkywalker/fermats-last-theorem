@@ -144,36 +144,6 @@ theorem disjoint_range_zOf {I J : Ideal AF} (hIJ : I ⊔ J = ⊤) :
   rw [← PrimeSpectrum.zeroLocus_sup, hIJ]
   exact PrimeSpectrum.zeroLocus_empty_of_one_mem (show (1 : AF) ∈ ((⊤ : Ideal AF) : Set AF) from trivial)
 
-theorem mem_smoothLocus_of_not_mem (𝔛 : DRModelPackage p) (x : ↥(DRModel p))
-    (hx : ((DRModel.toBase p).base x) ∈ PrimeSpectrum.basicOpen (p : ℤ)) : x ∈ 𝔛.smoothLocus := by
-
-  let ιp : Spec (CommRingCat.of (Localization.Away (p : ℤ))) ⟶ Spec (CommRingCat.of ℤ) :=
-    Spec.map (CommRingCat.ofHom (algebraMap ℤ (Localization.Away (p : ℤ))))
-  haveI : IsOpenImmersion ιp := IsOpenImmersion.of_isLocalization (p : ℤ)
-  let g := pullback.fst (DRModel.toBase p) ιp
-  let U : (DRModel p).Opens := Scheme.Hom.opensRange g
-  have hsm : Smooth (U.ι ≫ DRModel.toBase p) := by
-
-    haveI : Smooth (pullback.snd (DRModel.toBase p) ιp) := 𝔛.smooth_away
-    have hU : U.ι = (Scheme.Hom.isoOpensRange g).inv ≫ g :=
-      (Iso.eq_inv_comp _).mpr (Scheme.Hom.isoOpensRange_hom_ι g)
-    have hfac : U.ι ≫ DRModel.toBase p = (Scheme.Hom.isoOpensRange g).inv ≫ pullback.snd (DRModel.toBase p) ιp ≫ ιp := by
-      rw [hU, Category.assoc]
-      congr 1
-      exact pullback.condition
-    rw [hfac]
-    infer_instance
-  have hU : U ≤ 𝔛.smoothLocus := 𝔛.smoothLocus_maximal U hsm
-  apply hU
-
-  show x ∈ Set.range g.base
-  rw [Scheme.Pullback.range_fst]
-  show (DRModel.toBase p).base x ∈ Set.range ιp.base
-  have : Set.range ιp.base = (PrimeSpectrum.basicOpen (p : ℤ) : Set (PrimeSpectrum ℤ)) :=
-    PrimeSpectrum.localization_away_comap_range (Localization.Away (p : ℤ)) (p : ℤ)
-  rw [this]
-  exact hx
-
 theorem sup_span_aeval_eq_top (v : AA) {g₁ g₂ : Polynomial ℤ}
     (h : IsCoprime (g₁.map (algebraMap ℤ LL)) (g₂.map (algebraMap ℤ LL))) :
     Ideal.span {Polynomial.aeval (algebraMap AA AF v) g₁} ⊔ Ideal.span {Polynomial.aeval (algebraMap AA AF v) g₂} =
@@ -187,93 +157,6 @@ theorem sup_span_aeval_eq_top (v : AA) {g₁ g₂ : Polynomial ℤ}
   have hc := h.map (Polynomial.aeval x : Polynomial LL →ₐ[LL] AF).toRingHom
   simp only [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, key] at hc
   exact Ideal.isCoprime_iff_sup_eq.mp ((Ideal.isCoprime_span_singleton_iff _ _).mpr hc)
-
-omit [Fact p.Prime] in
-
-theorem specMap_point_mem_basicOpen (k : Type) [Field k] (hk : (p : k) ≠ 0)
-    (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of ℤ)) (t : ↥(Spec (CommRingCat.of k))) :
-    s.base t ∈ PrimeSpectrum.basicOpen (p : ℤ) := by
-  rw [← Spec.map_preimage s]
-  show (p : ℤ) ∉ (PrimeSpectrum.comap (Spec.preimage s).hom t).asIdeal
-  rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap, eq_intCast]
-  intro h
-  apply hk
-  have : t.asIdeal = ⊥ := by
-    haveI : Subsingleton ↥(Spec (CommRingCat.of k)) := inferInstance
-    rw [Subsingleton.elim t (⊥ : PrimeSpectrum k)]
-    rfl
-  rw [this] at h
-  simpa using h
-
-theorem mem_smoothLocus_and_mem_connectedComponentIn_of_cast_ne_zero (𝔛 : DRModelPackage p)
-    (k : Type) [Field k] (hk : (p : k) ≠ 0) (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of ℤ))
-    (y x₀ : ↥(pullback (DRModel.toBase p) s)) :
-    (pullback.fst (DRModel.toBase p) s).base y ∈ 𝔛.smoothLocus ∧
-      y ∈ connectedComponentIn
-        ((pullback.fst (DRModel.toBase p) s ⁻¹ᵁ 𝔛.smoothLocus : (pullback (DRModel.toBase p) s).Opens) :
-          Set ↥(pullback (DRModel.toBase p) s)) x₀ := by
-  have hall : ∀ z : ↥(pullback (DRModel.toBase p) s), (pullback.fst (DRModel.toBase p) s).base z ∈ 𝔛.smoothLocus := by
-    intro z
-    apply mem_smoothLocus_of_not_mem p 𝔛
-    have : (DRModel.toBase p).base ((pullback.fst (DRModel.toBase p) s).base z) =
-        s.base ((pullback.snd (DRModel.toBase p) s).base z) := by
-      change (pullback.fst (DRModel.toBase p) s ≫ DRModel.toBase p).base z = (pullback.snd (DRModel.toBase p) s ≫ s).base z
-      rw [pullback.condition]
-    rw [this]
-    exact specMap_point_mem_basicOpen p k hk s _
-  refine ⟨hall y, ?_⟩
-  have htop : ((pullback.fst (DRModel.toBase p) s ⁻¹ᵁ 𝔛.smoothLocus : (pullback (DRModel.toBase p) s).Opens) :
-      Set ↥(pullback (DRModel.toBase p) s)) = Set.univ :=
-    Set.eq_univ_of_forall fun z => hall z
-  rw [htop, connectedComponentIn_univ]
-  haveI : GeometricallyConnected (DRModel.toBase p) := ModularCurve.IgusaScheme.geometricallyConnected_toBase_int p
-  haveI : ConnectedSpace ↥(pullback (DRModel.toBase p) s) :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (pullback.snd (DRModel.toBase p) s)
-  rw [PreconnectedSpace.connectedComponent_eq_univ]
-  exact Set.mem_univ y
-
-omit [Fact p.Prime] in
-
-theorem mem_basicOpen_of_dvd {f : ℤ} (hpf : (p : ℤ) ∣ f) (x : PrimeSpectrum ℤ)
-    (hx : x ∈ PrimeSpectrum.basicOpen f) : x ∈ PrimeSpectrum.basicOpen (p : ℤ) :=
-  fun h => hx (by
-    obtain ⟨c, rfl⟩ := hpf
-    exact x.asIdeal.mul_mem_right c h)
-
-theorem connectedComponentIn_smoothLocus_eq_univ_of_dvd (𝔛 : DRModelPackage p) (f : ℤ) (hpf : (p : ℤ) ∣ f)
-    (k : Type) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of (Localization.Away f))) :
-    connectedComponentIn
-      (((pullback.fst (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s ≫ pullback.fst (DRModel.toBase p) (specMap ℤ (Localization.Away f))) ⁻¹ᵁ 𝔛.smoothLocus :
-          (pullback (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s).Opens) : Set ↥(pullback (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s))
-      (((sectionFibrePoint (sectionBaseChange (Localization.Away f) 𝔛.εinf) s).1).base (IsLocalRing.closedPoint k)) = Set.univ := by
-  set g := pullback.fst (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s ≫
-    pullback.fst (DRModel.toBase p) (specMap ℤ (Localization.Away f)) with hg
-  have hall : ∀ y, g.base y ∈ 𝔛.smoothLocus := by
-    intro y
-    apply mem_smoothLocus_of_not_mem p 𝔛
-    have hfac : g ≫ DRModel.toBase p =
-        (pullback.snd (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s ≫ s) ≫ specMap ℤ (Localization.Away f) := by
-      rw [hg, Category.assoc, pullback.condition, ← Category.assoc, pullback.condition]
-    have : (DRModel.toBase p).base (g.base y) =
-        (specMap ℤ (Localization.Away f)).base ((pullback.snd _ s ≫ s).base y) := by
-      change (g ≫ DRModel.toBase p).base y = _
-      rw [hfac]
-      rfl
-    rw [this]
-    apply mem_basicOpen_of_dvd p hpf
-    have hr : Set.range (specMap ℤ (Localization.Away f)).base = (PrimeSpectrum.basicOpen f : Set (PrimeSpectrum ℤ)) :=
-      PrimeSpectrum.localization_away_comap_range (Localization.Away f) f
-    have hm := Set.mem_range_self (f := (specMap ℤ (Localization.Away f)).base) ((pullback.snd _ s ≫ s).base y)
-    rw [hr] at hm
-    exact hm
-  have htop : (((pullback.fst (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s ≫ pullback.fst (DRModel.toBase p) (specMap ℤ (Localization.Away f))) ⁻¹ᵁ 𝔛.smoothLocus :
-          (pullback (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s).Opens) : Set ↥(pullback (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s)) = Set.univ :=
-    Set.eq_univ_of_forall fun y => hall y
-  rw [htop, connectedComponentIn_univ]
-  haveI : GeometricallyConnected (DRModel.toBase p) := ModularCurve.IgusaScheme.geometricallyConnected_toBase_int p
-  haveI : ConnectedSpace ↥(pullback (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s) :=
-    GeometricallyConnected.connectedSpace_of_subsingleton (pullback.snd (baseChange ℤ (DRModel.toBase p) (Localization.Away f)) s)
-  exact PreconnectedSpace.connectedComponent_eq_univ _
 
 theorem exists_prime_of_mem_range_zOf (v : HpoolLevelRing.Afin p) (g : Polynomial ℤ)
     {x : ↥(pullback (DRModel.toBase p) (specMap ℤ (Localization.Away f)))}
@@ -343,21 +226,6 @@ theorem not_dvd_resultant_and_isCoprime_map (p : ℕ) [Fact p.Prime] {D : ℕ} {
     rw [hg₁.natDegree_map (algebraMap ℤ R), hg₂.natDegree_map (algebraMap ℤ R), hD₁, hD₂,
       resultant_map_map] at key
     exact key.mp hunit
-
-theorem exists_prime_ne_of_not_le {p : ℕ} (𝔭 : PrimeSpectrum ℤ) (h : ¬ 𝔭.asIdeal ≤ Ideal.span {(p : ℤ)}) :
-    ∃ ℓ : ℕ, ℓ.Prime ∧ ℓ ≠ p ∧ 𝔭.asIdeal ≤ Ideal.span {(ℓ : ℤ)} := by
-  have hne : 𝔭.asIdeal ≠ ⊥ := fun hb => h (hb ▸ bot_le)
-  haveI : 𝔭.asIdeal.IsMaximal := 𝔭.isPrime.isMaximal hne
-  obtain ⟨a, ha⟩ := (IsPrincipalIdealRing.principal 𝔭.asIdeal).principal
-  have ha' : 𝔭.asIdeal = Ideal.span {a} := ha
-  have hpa : Prime a := by
-    rw [← Ideal.span_singleton_prime (by rintro rfl; simp [ha'] at hne), ← ha']
-    exact 𝔭.isPrime
-  refine ⟨a.natAbs, Int.prime_iff_natAbs_prime.mp hpa, ?_, ?_⟩
-  · rintro habs
-    apply h
-    rw [ha', ← Int.span_natAbs, habs]
-  · rw [ha', Int.span_natAbs]
 
 end HpoolAsm
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_exists_locallySplitPools_of_le_span_prime.ModularCurve P2MW.S_ModularCurve_DRModelPackage_exists_locallySplitPools_of_le_span_prime.ModularCurve.HpoolGeo"

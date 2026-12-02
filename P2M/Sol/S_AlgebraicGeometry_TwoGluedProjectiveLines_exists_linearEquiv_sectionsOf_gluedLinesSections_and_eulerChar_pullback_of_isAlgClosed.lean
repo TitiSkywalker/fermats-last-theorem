@@ -569,12 +569,6 @@ theorem sec_injective (M : CurveModel k (RatFunc k)) (W : M.C.Opens) [Nonempty W
     Function.Injective (sec M W) :=
   M.ffEquiv.symm.injective.comp (M.C.germToFunctionField_injective W)
 
-theorem sec_map (M : CurveModel k (RatFunc k)) {W W' : M.C.Opens} [Nonempty W] [Nonempty W'] (ι : W' ⟶ W)
-    (g : Γ(M.C, W)) : sec M W' (M.C.presheaf.map ι.op g) = sec M W g := by
-  rw [sec_apply, sec_apply]
-  congr 1
-  exact TopCat.Presheaf.germ_res_apply M.C.presheaf ι _ _ g
-
 theorem sec_algebraMap (M : CurveModel k (RatFunc k)) (W : M.C.Opens) [Nonempty W] (r : k) :
     sec M W ((algebraOfHom M.toBase W).algebraMap r) = algebraMap k (RatFunc k) r := by
   rw [algebraMap_algebraOfHom, sec_apply]
@@ -647,19 +641,8 @@ noncomputable def ιₐ : LaurentPolynomial k →ₐ[k] RatFunc k :=
       change LaurentPolynomial.eval₂ _ _ (algebraMap k (LaurentPolynomial k) r) = _
       rw [LaurentPolynomial.algebraMap_apply, LaurentPolynomial.eval₂_C]; rfl }
 
-theorem ιₐ_apply (p : LaurentPolynomial k) :
-    ιₐ k p = LaurentPolynomial.eval₂ (algebraMap k (RatFunc k)) (Units.mk0 (RatFunc.X : RatFunc k) RatFunc.X_ne_zero) p :=
-  rfl
-
 noncomputable def ιι : (LaurentPolynomial k × LaurentPolynomial k) →ₐ[k] (RatFunc k × RatFunc k) :=
   ((ιₐ k).comp (AlgHom.fst k _ _)).prod ((ιₐ k).comp (AlgHom.snd k _ _))
-
-theorem ιι_apply (f : LaurentPolynomial k × LaurentPolynomial k) : ιι k f = (ιₐ k f.1, ιₐ k f.2) := rfl
-
-theorem ιι_injective (hι : Function.Injective (ιₐ k)) : Function.Injective (ιι k) := by
-  rintro ⟨p, q⟩ ⟨p', q'⟩ h
-  simp only [ιι_apply, Prod.mk.injEq] at h
-  exact Prod.ext (hι h.1) (hι h.2)
 
 variable {k}
 
@@ -801,15 +784,6 @@ theorem exists_psi [DecidableEq (RatFunc k)] (M : CurveModel k (RatFunc k)) (U V
       exact h')
   exact ⟨ψ₀, ψ₁, ψ₀₁, hψ₀, hψ₁, hψ₀₁⟩
 
-theorem psi_res {M : CurveModel k (RatFunc k)} {U W : M.C.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U)
-    (hι : Function.Injective (ιₐ k)) (T : Subalgebra k (LaurentPolynomial k))
-    (ψU : letI := algebraOfHom M.toBase U; Γ(M.C, U) ≃ₐ[k] T)
-    (ψW : letI := algebraOfHom M.toBase W; Γ(M.C, W) ≃ₐ[k] LaurentPolynomial k)
-    (hψU : ∀ g, ιₐ k (ψU g) = sec M U g) (hψW : ∀ g, ιₐ k (ψW g) = sec M W g) (g : Γ(M.C, U)) :
-    ψW (M.C.presheaf.map (homOfLE h).op g) = (ψU g : LaurentPolynomial k) := by
-  apply hι
-  rw [hψW, sec_map, ← hψU]
-
 theorem eq_psi_of_iota_eq {M : CurveModel k (RatFunc k)} {U : M.C.Opens} [Nonempty U]
     (hι : Function.Injective (ιₐ k)) (T : Subalgebra k (LaurentPolynomial k))
     (ψU : letI := algebraOfHom M.toBase U; Γ(M.C, U) ≃ₐ[k] T) (hψU : ∀ g, ιₐ k (ψU g) = sec M U g)
@@ -845,43 +819,6 @@ theorem unit_app_map {X Y : Scheme.{u}} (i : Y ⟶ X) (M : X.Modules) {U V : X.O
         ((((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).app U).hom t) := by
   have nat := ((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).val.naturality (homOfLE h).op
   exact congrArg (fun φ => (ModuleCat.Hom.hom φ) t) nat
-
-theorem ciSect_res_compat {X Y : Scheme.{u}} (i : Y ⟶ X) (M : X.Modules) {U V : X.Opens} (h : V ≤ U)
-    (eU : letI := (i.app U).hom.toAlgebra
-      Γ(Y, i ⁻¹ᵁ U) ⊗[Γ(X, U)] Γ(M, U) ≃ₗ[Γ(Y, i ⁻¹ᵁ U)] Γ((Scheme.Modules.pullback i).obj M, i ⁻¹ᵁ U))
-    (heU : letI := (i.app U).hom.toAlgebra
-      ∀ m : Γ(M, U), eU (1 ⊗ₜ m) = (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).app U).hom m)
-    (eV : letI := (i.app V).hom.toAlgebra
-      Γ(Y, i ⁻¹ᵁ V) ⊗[Γ(X, V)] Γ(M, V) ≃ₗ[Γ(Y, i ⁻¹ᵁ V)] Γ((Scheme.Modules.pullback i).obj M, i ⁻¹ᵁ V))
-    (heV : letI := (i.app V).hom.toAlgebra
-      ∀ m : Γ(M, V), eV (1 ⊗ₜ m) = (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).app V).hom m)
-    (g : Γ(Y, i ⁻¹ᵁ U)) (t : Γ(M, U)) :
-    letI := (i.app U).hom.toAlgebra; letI := (i.app V).hom.toAlgebra
-    ((Scheme.Modules.pullback i).obj M).presheaf.map (homOfLE (i.preimage_mono h)).op (eU (g ⊗ₜ t)) =
-      eV (Y.presheaf.map (homOfLE (i.preimage_mono h)).op g ⊗ₜ M.presheaf.map (homOfLE h).op t) := by
-  letI := (i.app U).hom.toAlgebra; letI := (i.app V).hom.toAlgebra
-  have hU : eU (g ⊗ₜ t) = g • eU (1 ⊗ₜ t) := by
-    rw [← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-  have hV : eV (Y.presheaf.map (homOfLE (i.preimage_mono h)).op g ⊗ₜ M.presheaf.map (homOfLE h).op t) =
-      Y.presheaf.map (homOfLE (i.preimage_mono h)).op g • eV (1 ⊗ₜ M.presheaf.map (homOfLE h).op t) := by
-    rw [← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-  rw [hU, hV, heU, heV, Scheme.Modules.map_smul, unit_app_map i M h t]
-
-theorem ciSect_res_compat_one {X Y : Scheme.{u}} (i : Y ⟶ X) (M : X.Modules) {U V : X.Opens} (h : V ≤ U)
-    (eU : letI := (i.app U).hom.toAlgebra
-      Γ(Y, i ⁻¹ᵁ U) ⊗[Γ(X, U)] Γ(M, U) ≃ₗ[Γ(Y, i ⁻¹ᵁ U)] Γ((Scheme.Modules.pullback i).obj M, i ⁻¹ᵁ U))
-    (heU : letI := (i.app U).hom.toAlgebra
-      ∀ m : Γ(M, U), eU (1 ⊗ₜ m) = (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).app U).hom m)
-    (eV : letI := (i.app V).hom.toAlgebra
-      Γ(Y, i ⁻¹ᵁ V) ⊗[Γ(X, V)] Γ(M, V) ≃ₗ[Γ(Y, i ⁻¹ᵁ V)] Γ((Scheme.Modules.pullback i).obj M, i ⁻¹ᵁ V))
-    (heV : letI := (i.app V).hom.toAlgebra
-      ∀ m : Γ(M, V), eV (1 ⊗ₜ m) = (((Scheme.Modules.pullbackPushforwardAdjunction i).unit.app M).app V).hom m)
-    (t : Γ(M, U)) :
-    letI := (i.app U).hom.toAlgebra; letI := (i.app V).hom.toAlgebra
-    ((Scheme.Modules.pullback i).obj M).presheaf.map (homOfLE (i.preimage_mono h)).op (eU (1 ⊗ₜ t)) =
-      eV (1 ⊗ₜ M.presheaf.map (homOfLE h).op t) := by
-  have := ciSect_res_compat i M h eU heU eV heV 1 t
-  rwa [map_one] at this
 
 end AlgebraicGeometry.TwoGluedProjectiveLines.S2e
 p2m_reactivate "P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines.S2e"
@@ -1203,9 +1140,6 @@ def π01 : (gluedLinesCover K a b).A01 →ₐ[K] K[T;T⁻¹] :=
 @[scoped simp] theorem π1_apply (g : (gluedLinesCover K a b).A1) : π1 K a b g = g.1.1 := rfl
 @[scoped simp] theorem π01_apply (g : (gluedLinesCover K a b).A01) : π01 K a b g = g.1.1 := rfl
 
-theorem π01_ρ0 (g : (gluedLinesCover K a b).A0) : π01 K a b ((gluedLinesCover K a b).ρ0 g) = π0 K a b g := rfl
-theorem π01_ρ1 (g : (gluedLinesCover K a b).A1) : π01 K a b ((gluedLinesCover K a b).ρ1 g) = π1 K a b g := rfl
-
 theorem mem_ker_π0_iff (g : (gluedLinesCover K a b).A0) : g ∈ RingHom.ker (π0 K a b) ↔ g.1.1 = 0 := RingHom.mem_ker
 theorem mem_ker_π1_iff (g : (gluedLinesCover K a b).A1) : g ∈ RingHom.ker (π1 K a b) ↔ g.1.1 = 0 := RingHom.mem_ker
 theorem mem_ker_π01_iff (g : (gluedLinesCover K a b).A01) : g ∈ RingHom.ker (π01 K a b) ↔ g.1.1 = 0 :=
@@ -1236,13 +1170,6 @@ theorem fst01_r0 (f : (gluedLinesSections K a b lam n m).M0) :
     fst01 K a b lam n m ((gluedLinesSections K a b lam n m).r0 f) = (fst0 K a b lam n m f : K[T;T⁻¹]) := rfl
 theorem fst01_r1 (f : (gluedLinesSections K a b lam n m).M1) :
     fst01 K a b lam n m ((gluedLinesSections K a b lam n m).r1 f) = (fst1 K a b lam n m f : K[T;T⁻¹]) := rfl
-
-theorem fst0_smul (g : (gluedLinesCover K a b).A0) (f : (gluedLinesSections K a b lam n m).M0) :
-    (fst0 K a b lam n m (g • f) : K[T;T⁻¹]) = π0 K a b g * fst0 K a b lam n m f := rfl
-theorem fst1_smul (g : (gluedLinesCover K a b).A1) (f : (gluedLinesSections K a b lam n m).M1) :
-    (fst1 K a b lam n m (g • f) : K[T;T⁻¹]) = π1 K a b g * fst1 K a b lam n m f := rfl
-theorem fst01_smul (g : (gluedLinesCover K a b).A01) (f : (gluedLinesSections K a b lam n m).M01) :
-    fst01 K a b lam n m (g • f) = π01 K a b g * fst01 K a b lam n m f := rfl
 
 theorem exists_partner (hb : Function.Injective b) (p : K[T;T⁻¹]) (d : ℤ) :
     ∃ q : K[T;T⁻¹], (∀ j ∈ q.coeff.support, d - s ≤ j ∧ j < d) ∧ GluedCond a b lam (p, q) := by
@@ -1459,17 +1386,6 @@ def vanishing01 : Submodule K (gluedLinesSections K a b lam n m).M01 :=
   (RingHom.ker (π01 K a b) •
     (⊤ : Submodule (gluedLinesCover K a b).A01 (gluedLinesSections K a b lam n m).M01)).restrictScalars K
 
-theorem mem_vanishing0_iff (f : (gluedLinesSections K a b lam n m).M0) : f ∈ vanishing0 K a b lam n m ↔
-    f ∈ RingHom.ker (π0 K a b) • (⊤ : Submodule (gluedLinesCover K a b).A0 (gluedLinesSections K a b lam n m).M0) :=
-  Iff.rfl
-theorem mem_vanishing1_iff (f : (gluedLinesSections K a b lam n m).M1) : f ∈ vanishing1 K a b lam n m ↔
-    f ∈ RingHom.ker (π1 K a b) • (⊤ : Submodule (gluedLinesCover K a b).A1 (gluedLinesSections K a b lam n m).M1) :=
-  Iff.rfl
-theorem mem_vanishing01_iff (f : (gluedLinesSections K a b lam n m).M01) : f ∈ vanishing01 K a b lam n m ↔
-    f ∈ RingHom.ker (π01 K a b) •
-      (⊤ : Submodule (gluedLinesCover K a b).A01 (gluedLinesSections K a b lam n m).M01) :=
-  Iff.rfl
-
 theorem ker_fst0 (ha : Function.Injective a) : LinearMap.ker (fst0 K a b lam n m) = vanishing0 K a b lam n m :=
   Submodule.ext fun f => (LinearMap.mem_ker.trans (fst0_eq_zero_iff K a b lam n m ha f))
 theorem ker_fst1 (ha : Function.Injective a) : LinearMap.ker (fst1 K a b lam n m) = vanishing1 K a b lam n m :=
@@ -1534,46 +1450,6 @@ def quotFst01 (ha : Function.Injective a) (hb : Function.Injective b) :
     (f : (gluedLinesSections K a b lam n m).M01) :
     quotFst01 K a b lam n m ha hb (Submodule.Quotient.mk f) = fst01 K a b lam n m f := rfl
 
-theorem vanishing0_le_comap_r0 :
-    vanishing0 K a b lam n m ≤ (vanishing01 K a b lam n m).comap (gluedLinesSections K a b lam n m).r0 := by
-  intro f hf
-  rw [Submodule.mem_comap, mem_vanishing01_iff]
-  refine Submodule.smul_induction_on ((mem_vanishing0_iff K a b lam n m f).mp hf) (fun g hg e _ => ?_)
-    (fun x y hx hy => ?_)
-  · rw [(gluedLinesSections K a b lam n m).r0_smul]
-    exact Submodule.smul_mem_smul ((mem_ker_π01_iff K a b _).mpr ((mem_ker_π0_iff K a b g).mp hg)) Submodule.mem_top
-  · rw [map_add]; exact Submodule.add_mem _ hx hy
-
-theorem vanishing1_le_comap_r1 :
-    vanishing1 K a b lam n m ≤ (vanishing01 K a b lam n m).comap (gluedLinesSections K a b lam n m).r1 := by
-  intro f hf
-  rw [Submodule.mem_comap, mem_vanishing01_iff]
-  refine Submodule.smul_induction_on ((mem_vanishing1_iff K a b lam n m f).mp hf) (fun g hg e _ => ?_)
-    (fun x y hx hy => ?_)
-  · rw [(gluedLinesSections K a b lam n m).r1_smul]
-    exact Submodule.smul_mem_smul ((mem_ker_π01_iff K a b _).mpr ((mem_ker_π1_iff K a b g).mp hg)) Submodule.mem_top
-  · rw [map_add]; exact Submodule.add_mem _ hx hy
-
-def quotR0 : ((gluedLinesSections K a b lam n m).M0 ⧸ vanishing0 K a b lam n m) →ₗ[K]
-    ((gluedLinesSections K a b lam n m).M01 ⧸ vanishing01 K a b lam n m) :=
-  Submodule.mapQ _ _ (gluedLinesSections K a b lam n m).r0 (vanishing0_le_comap_r0 K a b lam n m)
-
-def quotR1 : ((gluedLinesSections K a b lam n m).M1 ⧸ vanishing1 K a b lam n m) →ₗ[K]
-    ((gluedLinesSections K a b lam n m).M01 ⧸ vanishing01 K a b lam n m) :=
-  Submodule.mapQ _ _ (gluedLinesSections K a b lam n m).r1 (vanishing1_le_comap_r1 K a b lam n m)
-
-theorem quotFst01_quotR0 (ha : Function.Injective a) (hb : Function.Injective b)
-    (z : (gluedLinesSections K a b lam n m).M0 ⧸ vanishing0 K a b lam n m) :
-    quotFst01 K a b lam n m ha hb (quotR0 K a b lam n m z) = (quotFst0 K a b lam n m ha hb z : K[T;T⁻¹]) := by
-  induction z using Submodule.Quotient.induction_on with
-  | H f => rfl
-
-theorem quotFst01_quotR1 (ha : Function.Injective a) (hb : Function.Injective b)
-    (z : (gluedLinesSections K a b lam n m).M1 ⧸ vanishing1 K a b lam n m) :
-    quotFst01 K a b lam n m ha hb (quotR1 K a b lam n m z) = (quotFst1 K a b lam n m ha hb z : K[T;T⁻¹]) := by
-  induction z using Submodule.Quotient.induction_on with
-  | H f => rfl
-
 end FirstComponent
 p2m_reactivate "P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines.S2e P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines.S2e.Stitch"
 
@@ -1593,9 +1469,6 @@ def π01' : (gluedLinesCover K a b).A01 →ₐ[K] K[T;T⁻¹] :=
 @[scoped simp] theorem π0'_apply (g : (gluedLinesCover K a b).A0) : π0' K a b g = g.1.2 := rfl
 @[scoped simp] theorem π1'_apply (g : (gluedLinesCover K a b).A1) : π1' K a b g = g.1.2 := rfl
 @[scoped simp] theorem π01'_apply (g : (gluedLinesCover K a b).A01) : π01' K a b g = g.1.2 := rfl
-
-theorem π01'_ρ0 (g : (gluedLinesCover K a b).A0) : π01' K a b ((gluedLinesCover K a b).ρ0 g) = π0' K a b g := rfl
-theorem π01'_ρ1 (g : (gluedLinesCover K a b).A1) : π01' K a b ((gluedLinesCover K a b).ρ1 g) = π1' K a b g := rfl
 
 theorem mem_ker_π0'_iff (g : (gluedLinesCover K a b).A0) : g ∈ RingHom.ker (π0' K a b) ↔ g.1.2 = 0 := RingHom.mem_ker
 theorem mem_ker_π1'_iff (g : (gluedLinesCover K a b).A1) : g ∈ RingHom.ker (π1' K a b) ↔ g.1.2 = 0 := RingHom.mem_ker
@@ -1627,13 +1500,6 @@ theorem snd01_r0 (f : (gluedLinesSections K a b lam n m).M0) :
     snd01 K a b lam n m ((gluedLinesSections K a b lam n m).r0 f) = (snd0 K a b lam n m f : K[T;T⁻¹]) := rfl
 theorem snd01_r1 (f : (gluedLinesSections K a b lam n m).M1) :
     snd01 K a b lam n m ((gluedLinesSections K a b lam n m).r1 f) = (snd1 K a b lam n m f : K[T;T⁻¹]) := rfl
-
-theorem snd0_smul (g : (gluedLinesCover K a b).A0) (f : (gluedLinesSections K a b lam n m).M0) :
-    (snd0 K a b lam n m (g • f) : K[T;T⁻¹]) = π0' K a b g * snd0 K a b lam n m f := rfl
-theorem snd1_smul (g : (gluedLinesCover K a b).A1) (f : (gluedLinesSections K a b lam n m).M1) :
-    (snd1 K a b lam n m (g • f) : K[T;T⁻¹]) = π1' K a b g * snd1 K a b lam n m f := rfl
-theorem snd01_smul (g : (gluedLinesCover K a b).A01) (f : (gluedLinesSections K a b lam n m).M01) :
-    snd01 K a b lam n m (g • f) = π01' K a b g * snd01 K a b lam n m f := rfl
 
 theorem exists_partner' (ha : Function.Injective a) (q : K[T;T⁻¹]) (d : ℤ) :
     ∃ p : K[T;T⁻¹], (∀ j ∈ p.coeff.support, d - s ≤ j ∧ j < d) ∧ GluedCond a b lam (p, q) := by
@@ -1820,17 +1686,6 @@ def vanishing01' : Submodule K (gluedLinesSections K a b lam n m).M01 :=
   (RingHom.ker (π01' K a b) •
     (⊤ : Submodule (gluedLinesCover K a b).A01 (gluedLinesSections K a b lam n m).M01)).restrictScalars K
 
-theorem mem_vanishing0'_iff (f : (gluedLinesSections K a b lam n m).M0) : f ∈ vanishing0' K a b lam n m ↔
-    f ∈ RingHom.ker (π0' K a b) • (⊤ : Submodule (gluedLinesCover K a b).A0 (gluedLinesSections K a b lam n m).M0) :=
-  Iff.rfl
-theorem mem_vanishing1'_iff (f : (gluedLinesSections K a b lam n m).M1) : f ∈ vanishing1' K a b lam n m ↔
-    f ∈ RingHom.ker (π1' K a b) • (⊤ : Submodule (gluedLinesCover K a b).A1 (gluedLinesSections K a b lam n m).M1) :=
-  Iff.rfl
-theorem mem_vanishing01'_iff (f : (gluedLinesSections K a b lam n m).M01) : f ∈ vanishing01' K a b lam n m ↔
-    f ∈ RingHom.ker (π01' K a b) •
-      (⊤ : Submodule (gluedLinesCover K a b).A01 (gluedLinesSections K a b lam n m).M01) :=
-  Iff.rfl
-
 theorem ker_snd0 (hb : Function.Injective b) : LinearMap.ker (snd0 K a b lam n m) = vanishing0' K a b lam n m :=
   Submodule.ext fun f => (LinearMap.mem_ker.trans (snd0_eq_zero_iff K a b lam n m hb f))
 theorem ker_snd1 (hb : Function.Injective b) : LinearMap.ker (snd1 K a b lam n m) = vanishing1' K a b lam n m :=
@@ -1892,47 +1747,6 @@ def quotSnd01 (ha : Function.Injective a) (hb : Function.Injective b) :
 @[scoped simp] theorem quotSnd01_mk (ha : Function.Injective a) (hb : Function.Injective b)
     (f : (gluedLinesSections K a b lam n m).M01) :
     quotSnd01 K a b lam n m ha hb (Submodule.Quotient.mk f) = snd01 K a b lam n m f := rfl
-
-theorem vanishing0'_le_comap_r0 :
-    vanishing0' K a b lam n m ≤ (vanishing01' K a b lam n m).comap (gluedLinesSections K a b lam n m).r0 := by
-  intro f hf
-  rw [Submodule.mem_comap, mem_vanishing01'_iff]
-  refine Submodule.smul_induction_on ((mem_vanishing0'_iff K a b lam n m f).mp hf) (fun g hg e _ => ?_)
-    (fun x y hx hy => ?_)
-  · rw [(gluedLinesSections K a b lam n m).r0_smul]
-    exact Submodule.smul_mem_smul ((mem_ker_π01'_iff K a b _).mpr ((mem_ker_π0'_iff K a b g).mp hg))
-      Submodule.mem_top
-  · rw [map_add]; exact Submodule.add_mem _ hx hy
-
-theorem vanishing1'_le_comap_r1 :
-    vanishing1' K a b lam n m ≤ (vanishing01' K a b lam n m).comap (gluedLinesSections K a b lam n m).r1 := by
-  intro f hf
-  rw [Submodule.mem_comap, mem_vanishing01'_iff]
-  refine Submodule.smul_induction_on ((mem_vanishing1'_iff K a b lam n m f).mp hf) (fun g hg e _ => ?_)
-    (fun x y hx hy => ?_)
-  · rw [(gluedLinesSections K a b lam n m).r1_smul]
-    exact Submodule.smul_mem_smul ((mem_ker_π01'_iff K a b _).mpr ((mem_ker_π1'_iff K a b g).mp hg))
-      Submodule.mem_top
-  · rw [map_add]; exact Submodule.add_mem _ hx hy
-
-def quotR0' : ((gluedLinesSections K a b lam n m).M0 ⧸ vanishing0' K a b lam n m) →ₗ[K]
-    ((gluedLinesSections K a b lam n m).M01 ⧸ vanishing01' K a b lam n m) :=
-  Submodule.mapQ _ _ (gluedLinesSections K a b lam n m).r0 (vanishing0'_le_comap_r0 K a b lam n m)
-def quotR1' : ((gluedLinesSections K a b lam n m).M1 ⧸ vanishing1' K a b lam n m) →ₗ[K]
-    ((gluedLinesSections K a b lam n m).M01 ⧸ vanishing01' K a b lam n m) :=
-  Submodule.mapQ _ _ (gluedLinesSections K a b lam n m).r1 (vanishing1'_le_comap_r1 K a b lam n m)
-
-theorem quotSnd01_quotR0' (ha : Function.Injective a) (hb : Function.Injective b)
-    (z : (gluedLinesSections K a b lam n m).M0 ⧸ vanishing0' K a b lam n m) :
-    quotSnd01 K a b lam n m ha hb (quotR0' K a b lam n m z) = (quotSnd0 K a b lam n m ha hb z : K[T;T⁻¹]) := by
-  induction z using Submodule.Quotient.induction_on with
-  | H f => rfl
-
-theorem quotSnd01_quotR1' (ha : Function.Injective a) (hb : Function.Injective b)
-    (z : (gluedLinesSections K a b lam n m).M1 ⧸ vanishing1' K a b lam n m) :
-    quotSnd01 K a b lam n m ha hb (quotR1' K a b lam n m z) = (quotSnd1 K a b lam n m ha hb z : K[T;T⁻¹]) := by
-  induction z using Submodule.Quotient.induction_on with
-  | H f => rfl
 
 end SecondComponent
 p2m_reactivate "P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines.S2e P2MW.S_AlgebraicGeometry_TwoGluedProjectiveLines_exists_linearEquiv_sectionsOf_gluedLinesSections_and_eulerChar_pullback_of_isAlgClosed.AlgebraicGeometry.TwoGluedProjectiveLines.S2e.Stitch"

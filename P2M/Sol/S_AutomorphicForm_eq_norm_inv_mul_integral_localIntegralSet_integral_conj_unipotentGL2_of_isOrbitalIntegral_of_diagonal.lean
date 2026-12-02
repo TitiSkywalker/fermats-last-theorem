@@ -686,10 +686,6 @@ attribute [local instance] locallyCompactSpace_localCentralizer borelSpace_local
 def centralizerUnits (γ : GL (Fin 2) (v.adicCompletion K)) : Set (localCentralizer K v γ) :=
   {t | (t : GL (Fin 2) (v.adicCompletion K)) ∈ localIntegralSet K v}
 
-theorem centralizerUnits_eq_preimage (γ : GL (Fin 2) (v.adicCompletion K)) :
-    centralizerUnits K v γ =
-      ((↑) : localCentralizer K v γ → GL (Fin 2) (v.adicCompletion K)) ⁻¹' localIntegralSet K v := rfl
-
 theorem isCompact_centralizerUnits (γ : GL (Fin 2) (v.adicCompletion K)) : IsCompact (centralizerUnits K v γ) :=
   (isClosedEmbedding_localCentralizer K v γ).isCompact_preimage (isCompact_localIntegralSet K v)
 
@@ -699,10 +695,6 @@ theorem isOpen_centralizerUnits (γ : GL (Fin 2) (v.adicCompletion K)) : IsOpen 
 theorem one_mem_centralizerUnits (γ : GL (Fin 2) (v.adicCompletion K)) : (1 : localCentralizer K v γ) ∈
     centralizerUnits K v γ :=
   one_mem_localIntegralSet K v
-
-theorem measurableSet_centralizerUnits (γ : GL (Fin 2) (v.adicCompletion K)) :
-    MeasurableSet (centralizerUnits K v γ) :=
-  (isOpen_centralizerUnits K v γ).measurableSet
 
 theorem measure_centralizerUnits_ne (γ : GL (Fin 2) (v.adicCompletion K)) (τ : Measure (localCentralizer K v γ))
     [τ.IsHaarMeasure] : τ (centralizerUnits K v γ) ≠ 0 ∧ τ (centralizerUnits K v γ) ≠ ⊤ :=
@@ -783,15 +775,6 @@ theorem hasCompactSupport_sectionFn (γ : GL (Fin 2) (v.adicCompletion K)) (τ :
     (C : ℝ) : HasCompactSupport (sectionFn K v γ τ C) :=
   HasCompactSupport.intro (isCompact_unipKSet K v C) fun x hx => by
     simp [sectionFn, Set.indicator_of_notMem hx]
-
-theorem sectionFn_of_not_mem (γ : GL (Fin 2) (v.adicCompletion K)) (τ : Measure (localCentralizer K v γ)) {C : ℝ}
-    {x : GL (Fin 2) (v.adicCompletion K)} (hx : x ∉ unipKSet K v C) : sectionFn K v γ τ C x = 0 := by
-  simp [sectionFn, Set.indicator_of_notMem hx]
-
-theorem sectionFn_of_mem (γ : GL (Fin 2) (v.adicCompletion K)) (τ : Measure (localCentralizer K v γ)) {C : ℝ}
-    {x : GL (Fin 2) (v.adicCompletion K)} (hx : x ∈ unipKSet K v C) :
-    sectionFn K v γ τ C x = (τ (centralizerUnits K v γ)).toReal⁻¹ := by
-  simp [sectionFn, Set.indicator_of_mem hx]
 
 theorem integral_sectionFn_mul_eq_one {γ : GL (Fin 2) (v.adicCompletion K)} (hT : IsDiagTorus γ)
     (τ : Measure (localCentralizer K v γ)) [τ.IsHaarMeasure]

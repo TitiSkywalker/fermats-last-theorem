@@ -148,17 +148,6 @@ theorem heckeT_smul (k : ℤ) (p : ℕ) (c : ℂ) (f : UpperHalfPlane → ℂ) :
 theorem heckeU_neg (k : ℤ) (p : ℕ) (f : UpperHalfPlane → ℂ) : heckeU k p (-f) = -heckeU k p f := by
   simp [heckeU, Finset.sum_neg_distrib]
 
-theorem heckeT_neg (k : ℤ) (p : ℕ) (f : UpperHalfPlane → ℂ) : heckeT k p (-f) = -heckeT k p f := by
-  simp only [heckeT, heckeU_neg, SlashAction.neg_slash, neg_add]
-
-theorem heckeU_sub (k : ℤ) (p : ℕ) (f g : UpperHalfPlane → ℂ) :
-    heckeU k p (f - g) = heckeU k p f - heckeU k p g := by
-  rw [sub_eq_add_neg, heckeU_add, heckeU_neg, ← sub_eq_add_neg]
-
-theorem heckeT_sub (k : ℤ) (p : ℕ) (f g : UpperHalfPlane → ℂ) :
-    heckeT k p (f - g) = heckeT k p f - heckeT k p g := by
-  rw [sub_eq_add_neg, heckeT_add, heckeT_neg, ← sub_eq_add_neg]
-
 def coeffHeckeT (k : ℤ) (p : ℕ) (a : ℕ → ℂ) (n : ℕ) : ℂ :=
   a (n * p) + if p ∣ n then (p : ℂ) ^ (k - 1) * a (n / p) else 0
 
@@ -178,23 +167,11 @@ theorem coeffHeckeT_of_not_dvd (k : ℤ) {p n : ℕ} (h : ¬ p ∣ n) (a : ℕ �
     coeffHeckeT k p a n = a (n * p) := by
   rw [coeffHeckeT, if_neg h, add_zero]
 
-theorem coeffHeckeT_eq_coeffHeckeU_add (k : ℤ) (p : ℕ) (a : ℕ → ℂ) (n : ℕ) :
-    coeffHeckeT k p a n = coeffHeckeU p a n + if p ∣ n then (p : ℂ) ^ (k - 1) * a (n / p) else 0 := rfl
-
-theorem coeffHeckeT_add (k : ℤ) (p : ℕ) (a b : ℕ → ℂ) :
-    coeffHeckeT k p (a + b) = coeffHeckeT k p a + coeffHeckeT k p b := by
-  funext n
-  simp only [coeffHeckeT, Pi.add_apply]
-  split_ifs <;> ring
-
 theorem coeffHeckeT_smul (k : ℤ) (p : ℕ) (c : ℂ) (a : ℕ → ℂ) :
     coeffHeckeT k p (c • a) = c • coeffHeckeT k p a := by
   funext n
   simp only [coeffHeckeT, Pi.smul_apply, smul_eq_mul]
   split_ifs <;> ring
-
-theorem coeffHeckeU_add (p : ℕ) (a b : ℕ → ℂ) :
-    coeffHeckeU p (a + b) = coeffHeckeU p a + coeffHeckeU p b := rfl
 
 theorem coeffHeckeU_smul (p : ℕ) (c : ℂ) (a : ℕ → ℂ) :
     coeffHeckeU p (c • a) = c • coeffHeckeU p a := rfl

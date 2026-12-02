@@ -29,13 +29,6 @@ def smoothLocalRingFst (R : LevelOneProlongationPair P) (v : Place k ↥(modular
             P.IsStrictTypeOne W ∧ P.redFst W = v},
       (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))).toValuationSubring.toSubring
 
-def smoothLocalRingSnd (R : LevelOneProlongationPair P) (v : Place k ↥(modularFunctionFieldC k 1)) :
-    Subring ↥(modularFunctionFieldBar (1 * q)) :=
-  R.R₂.integers.toSubring ⊓
-    ⨅ W : {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) //
-            P.IsStrictTypeTwo W ∧ P.redSnd W = v},
-      (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))).toValuationSubring.toSubring
-
 variable (R : LevelOneProlongationPair P)
 
 theorem mem_smoothLocalRingFst_iff (v : Place k ↥(modularFunctionFieldC k 1)) (r : ↥(modularFunctionFieldBar (1 * q))) :
@@ -46,31 +39,9 @@ theorem mem_smoothLocalRingFst_iff (v : Place k ↥(modularFunctionFieldC k 1)) 
   simp only [smoothLocalRingFst, Subring.mem_inf, Subring.mem_iInf, Subtype.forall, and_imp]
   rfl
 
-theorem mem_smoothLocalRingSnd_iff (v : Place k ↥(modularFunctionFieldC k 1)) (r : ↥(modularFunctionFieldBar (1 * q))) :
-    r ∈ R.smoothLocalRingSnd v ↔
-      r ∈ R.R₂.integers ∧
-        ∀ W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)),
-          P.IsStrictTypeTwo W → P.redSnd W = v → r ∈ W.toValuationSubring := by
-  simp only [smoothLocalRingSnd, Subring.mem_inf, Subring.mem_iInf, Subtype.forall, and_imp]
-  rfl
-
 theorem mem_integers_of_mem_smoothLocalRingFst {v : Place k ↥(modularFunctionFieldC k 1)} {r : ↥(modularFunctionFieldBar (1 * q))}
     (h : r ∈ R.smoothLocalRingFst v) : r ∈ R.R₁.integers :=
   ((R.mem_smoothLocalRingFst_iff v r).mp h).1
-
-theorem mem_integers_of_mem_smoothLocalRingSnd {v : Place k ↥(modularFunctionFieldC k 1)} {r : ↥(modularFunctionFieldBar (1 * q))}
-    (h : r ∈ R.smoothLocalRingSnd v) : r ∈ R.R₂.integers :=
-  ((R.mem_smoothLocalRingSnd_iff v r).mp h).1
-
-theorem mem_toValuationSubring_of_mem_smoothLocalRingFst {v : Place k ↥(modularFunctionFieldC k 1)} {r : ↥(modularFunctionFieldBar (1 * q))}
-    (h : r ∈ R.smoothLocalRingFst v) {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))}
-    (hW : P.IsStrictTypeOne W) (hv : P.redFst W = v) : r ∈ W.toValuationSubring :=
-  ((R.mem_smoothLocalRingFst_iff v r).mp h).2 W hW hv
-
-theorem mem_toValuationSubring_of_mem_smoothLocalRingSnd {v : Place k ↥(modularFunctionFieldC k 1)} {r : ↥(modularFunctionFieldBar (1 * q))}
-    (h : r ∈ R.smoothLocalRingSnd v) {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))}
-    (hW : P.IsStrictTypeTwo W) (hv : P.redSnd W = v) : r ∈ W.toValuationSubring :=
-  ((R.mem_smoothLocalRingSnd_iff v r).mp h).2 W hW hv
 
 end LevelOneProlongationPair
 

@@ -132,28 +132,6 @@ section MatrixForm
 
 variable {Ω : Type} [Field Ω] (τ : ResidualGaloisRep Ω)
 
-theorem charpoly_fin_two {K : Type*} [CommRing K] (M : Matrix (Fin 2) (Fin 2) K) :
-    M.charpoly = X ^ 2 - C M.trace * X + C M.det := by
-  nontriviality K
-  have hdeg : M.charpoly.natDegree = 2 := by rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
-  have hmonic := M.charpoly_monic
-  have hc0 : M.charpoly.coeff 0 = M.det := by
-    rw [Matrix.det_eq_sign_charpoly_coeff, Fintype.card_fin]; ring
-  have hc1 : M.charpoly.coeff 1 = -M.trace := by
-    rw [Matrix.trace_eq_neg_charpoly_coeff, Fintype.card_fin]; simp
-  apply Polynomial.ext
-  intro n
-  rcases n with _ | _ | _ | n
-  · simp [hc0]
-  · simp [hc1, coeff_X_pow, coeff_C]
-  · have : M.charpoly.coeff 2 = 1 := by
-      have := hmonic.leadingCoeff
-      rwa [Polynomial.leadingCoeff, hdeg] at this
-    simp [this]
-  · have hlt : M.charpoly.natDegree < n + 3 := by omega
-    rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt]
-    simp [coeff_X_pow]
-
 theorem trace_eq_of_charpoly_eq {K : Type*} [CommRing K] (M : Matrix (Fin 2) (Fin 2) K) (u v : K)
     (h : M.charpoly = X ^ 2 - C u * X + C v) : M.trace = u := by
   rw [Matrix.trace_eq_neg_charpoly_coeff, h, Fintype.card_fin]

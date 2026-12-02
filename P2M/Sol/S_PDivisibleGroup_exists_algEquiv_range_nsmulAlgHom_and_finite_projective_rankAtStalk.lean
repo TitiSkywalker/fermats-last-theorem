@@ -487,8 +487,6 @@ def canC : A ⊗[↥(hopfKer π)] A →ₗ[A] A ⊗[R] B :=
         rw [canMap_tmul, canMap_tmul, smul_eq_mul, ← smul_mul_assoc, TensorProduct.smul_tmul',
           smul_eq_mul] }
 
-theorem canC_tmul (a a' : A) : canC π (a ⊗ₜ[↥(hopfKer π)] a') = canMap π (a ⊗ₜ[R] a') := rfl
-
 theorem canC_qC (z : A ⊗[R] A) : canC π (qC π z) = canMap π z := by
   induction z using TensorProduct.induction_on with
   | zero => simp only [map_zero]

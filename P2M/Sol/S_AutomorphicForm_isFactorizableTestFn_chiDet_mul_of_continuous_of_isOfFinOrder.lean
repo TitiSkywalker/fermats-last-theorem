@@ -37,13 +37,6 @@ theorem isLocallyConstant_coe_of_isOfFinOrder {G : Type*} [Group G] [Topological
     (hc : Continuous η) (ho : IsOfFinOrder η) : IsLocallyConstant (fun x => ((η x : ℂˣ) : ℂ)) :=
   isLocallyConstant_of_continuous_of_finite_range (Units.continuous_val.comp hc) (finite_range_coe_of_isOfFinOrder η ho)
 
-theorem isOfFinOrder_comp {G H : Type*} [Group G] [Group H] (η : G →* ℂˣ) (ho : IsOfFinOrder η) (φ : H →* G) :
-    IsOfFinOrder (η.comp φ) := by
-  obtain ⟨n, hn, hηn⟩ := (isOfFinOrder_iff_pow_eq_one).mp ho
-  refine (isOfFinOrder_iff_pow_eq_one).mpr ⟨n, hn, ?_⟩
-  ext x
-  rw [MonoidHom.pow_apply, MonoidHom.comp_apply, ← MonoidHom.pow_apply, hηn, MonoidHom.one_apply, MonoidHom.one_apply]
-
 variable (F : Type) [Field F] [NumberField F]
 
 def etaArch (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) : (InfiniteAdeleRing F)ˣ →* ℂˣ :=

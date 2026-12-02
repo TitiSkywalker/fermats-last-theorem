@@ -46,78 +46,6 @@ theorem evalAt_algebraMap_D {K F : Type*} [Field K] [Field F] [Algebra K F]
   rw [h, ← IsLocalRing.ResidueField.algebraMap_eq, ← IsScalarTower.algebraMap_apply,
     v.residueInv_algebraMap]
 
-theorem chart_isUnit_of_residue_ne_zero_D
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0) :
-    IsUnit (⟨f, hf⟩ : C.integers) := by
-  by_contra hnu
-  apply hres
-  have : (⟨f, hf⟩ : C.integers) ∈ RingHom.ker C.residue := by
-    rw [C.ker_residue]; exact (IsLocalRing.mem_maximalIdeal _).2 hnu
-  exact this
-
-theorem vs_inv_mem_of_isUnit_D {F : Type*} [Field F] {O : ValuationSubring F} {x : F}
-    (hx : x ∈ O) (hu : IsUnit (⟨x, hx⟩ : O)) : x⁻¹ ∈ O := by
-  obtain ⟨u, hu⟩ := hu
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    have : (u : O) = 0 := by rw [hu]; rfl
-    exact u.ne_zero this
-  have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
-    have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
-    rw [hu] at h1
-    exact (eq_inv_of_mul_eq_one_right h1)
-  exact hval ▸ ((u⁻¹ : Oˣ) : O).2
-
-theorem chart_residue_inv_D
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0)
-    (hfi : f⁻¹ ∈ C.integers) : C.residue ⟨f⁻¹, hfi⟩ = (C.residue ⟨f, hf⟩)⁻¹ := by
-  have hf0 : f ≠ 0 := by
-    rintro rfl; apply hres
-    have : (⟨(0 : F), hf⟩ : C.integers) = 0 := rfl
-    rw [this, map_zero]
-  have h1 : C.residue ⟨f⁻¹, hfi⟩ * C.residue ⟨f, hf⟩ = 1 := by
-    rw [← map_mul]
-    have : (⟨f⁻¹, hfi⟩ : C.integers) * ⟨f, hf⟩ = 1 := Subtype.ext (inv_mul_cancel₀ hf0)
-    rw [this, map_one]
-  exact eq_inv_of_mul_eq_one_left h1
-
-theorem ord_eq_zero_of_evalAt_ne_zero_D {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) (h : v.evalAt f ≠ 0) :
-    v.ord f = 0 := by
-  have h0 : 0 ≤ v.ord f := by
-    rcases (v.adicValuation_le_one_iff).1 (v.adicValuation_le_one_of_mem hf) with h' | h'
-    · simp [h']
-    · exact h'
-  by_contra hne
-  have hpos : 0 < v.ord f := lt_of_le_of_ne h0 (Ne.symm hne)
-  apply h
-  have hnu : ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
-    intro hu
-    obtain ⟨u, hu⟩ := hu
-    have : v.ord f = 0 := by
-      have := v.ord_coe_unit u
-      rwa [hu] at this
-    omega
-  have hmax : (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal _ :=
-    (IsLocalRing.mem_maximalIdeal _).2 hnu
-  rw [v.evalAt_of_mem hf, (IsLocalRing.residue_eq_zero_iff _).2 hmax, ← map_zero (algebraMap K _),
-    v.residueInv_algebraMap]
-
-theorem abv_lt_one_of_mem_maximalIdeal_D {A : ValuationSubring (AlgebraicClosure ℚ)}
-    (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμA : ∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1)
-    {m : ↥A} (hm : m ∈ IsLocalRing.maximalIdeal ↥A) : μ (m : AlgebraicClosure ℚ) < 1 := by
-  have hle : μ (m : AlgebraicClosure ℚ) ≤ 1 := (hμA _).1 m.2
-  refine lt_of_le_of_ne hle fun h1 => ?_
-  apply (IsLocalRing.mem_maximalIdeal _).1 hm
-  have hm0 : (m : AlgebraicClosure ℚ) ≠ 0 := fun h0 => by rw [h0, map_zero] at h1; exact zero_ne_one h1
-  have hinv : (m : AlgebraicClosure ℚ)⁻¹ ∈ A := (hμA _).2 (by rw [map_inv₀, h1, inv_one])
-  exact isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hm0)⟩
-
 theorem isRational_of_deg_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) (h : v.deg = 1) :
     v.IsRational := by
   intro x
@@ -129,17 +57,6 @@ theorem isRational_of_deg_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F]
 theorem isRational_modularFunctionFieldBar {p : ℕ} [Fact p.Prime] (v : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) :
     v.IsRational :=
   isRational_of_deg_eq_one v (ModularCurve.deg_eq_one_modularFunctionFieldBar (1 * p) v)
-
-theorem minor_mulVec_D {K : Type*} [Field K] {r : ℕ} (M : Matrix (Fin r) (Fin r) K)
-    (x y : Fin r → K) (i j : Fin r) :
-    M.mulVec x i * M.mulVec y j - M.mulVec x j * M.mulVec y i
-      = ∑ p : Fin r × Fin r, M i p.1 * M j p.2 * (x p.1 * y p.2 - x p.2 * y p.1) := by
-  have hswap : ∑ p : Fin r × Fin r, M j p.1 * x p.1 * (M i p.2 * y p.2)
-      = ∑ p : Fin r × Fin r, M j p.2 * x p.2 * (M i p.1 * y p.1) := by
-    rw [← Finset.univ_product_univ, Finset.sum_product, Finset.sum_product, Finset.sum_comm]
-  simp only [Matrix.mulVec, dotProduct, Finset.sum_mul_sum, ← Finset.sum_product', Finset.univ_product_univ]
-  rw [hswap, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun p _ => by ring
 
 end GenericHelpers
 
@@ -173,41 +90,6 @@ section CtxFacts
 variable {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p]
   (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
-
-theorem not_isSSCentred_cuspInftyBar (a : IsLocalRing.ResidueField ↥A) : ¬ IsSSCentred p A (cuspInftyBar (1 * p)) a := by
-  rintro ⟨⟨x, -, hx⟩, -⟩
-
-  have hj : (cuspInftyBar (1 * p)).ord (PlaceSpecialization.jFun (q := p)) = -1 :=
-    ModularCurve.ord_cuspInftyBar_coeffEmb_jq (1 * p)
-  have hj0 : (PlaceSpecialization.jFun (q := p) : ↥(modularFunctionFieldBar (1 * p))) ≠ 0 := by
-    intro h0; rw [h0, Place.ord_zero] at hj; norm_num at hj
-  by_cases hx0 : (x : AlgebraicClosure ℚ) = 0
-  · rw [hx0, map_zero, sub_zero, hj] at hx; norm_num at hx
-  · have hc0 : algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (-(x : AlgebraicClosure ℚ)) ≠ 0 :=
-      (map_ne_zero _).2 (neg_ne_zero.2 hx0)
-    have hlt : (cuspInftyBar (1 * p)).ord (PlaceSpecialization.jFun (q := p))
-        < (cuspInftyBar (1 * p)).ord (algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (-(x : AlgebraicClosure ℚ))) := by
-      rw [Place.ord_algebraMap, hj]; norm_num
-    have := Place.ord_add_eq_of_lt (cuspInftyBar (1 * p)) hj0 hc0 hlt
-    rw [map_neg, ← sub_eq_add_neg, hj] at this
-    rw [this] at hx; norm_num at hx
-
-theorem ne_cuspInftyBar_of_mem_annIn_dom (e : Fin (mAnnuli p))
-    (P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) (hP : P ∈ (Δ.annIn e).dom) : P ≠ cuspInftyBar (1 * p) := by
-  intro h
-  have := (Δ.mem_dom_iff e P).mp hP
-  rw [h] at this
-  exact not_isSSCentred_cuspInftyBar _ this
-
-theorem modulus_dvd' (e : Fin (mAnnuli p)) : ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-    (p : AlgebraicClosure ℚ) ^ modulusExp = ((Δ.annIn e).modulus : AlgebraicClosure ℚ) * a := by
-  have hw : jWidth (ssValue Γ e) ≤ 3 := by
-    unfold jWidth; split_ifs <;> norm_num
-  refine ⟨(p : AlgebraicClosure ℚ) ^ (3 - jWidth (ssValue Γ e)), pow_mem (natCast_mem A p) _, ?_⟩
-  have hm : ((Δ.annIn e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) ^ jWidth (ssValue Γ e) := by
-    show (((Δ.An e).modulus : ↥A) : AlgebraicClosure ℚ) = _
-    rw [Δ.modulus_eq e]; push_cast; rfl
-  rw [hm, ← pow_add, show modulusExp = 3 from rfl, Nat.add_sub_cancel' hw]
 
 end CtxFacts
 

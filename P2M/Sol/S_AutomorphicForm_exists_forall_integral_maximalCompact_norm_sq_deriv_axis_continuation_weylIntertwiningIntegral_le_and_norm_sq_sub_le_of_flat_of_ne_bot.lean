@@ -171,14 +171,6 @@ theorem principalLevel_le_levelZero (N : Ideal (𝓞 K)) :
     principalLevel (𝓞 K) K N ≤ levelZero (𝓞 K) K N :=
   (principalLevel_le_levelOne (𝓞 K) K N).trans (levelOne_le_levelZero (𝓞 K) K N)
 
-theorem levelZero_le_levelZero_top (N : Ideal (𝓞 K)) :
-    levelZero (𝓞 K) K N ≤ levelZero (𝓞 K) K ⊤ := by
-  intro g hg
-  rw [mem_levelZero_iff, mem_finiteLevelZero_iff] at hg ⊢
-  refine ⟨⟨hg.1.integral, ?_⟩, ⟨hg.2.integral, ?_⟩⟩
-  · exact fun v => (idealBound_top v).symm ▸ valued_apply_le_one (hg.1.integral 1 0) v
-  · exact fun v => (idealBound_top v).symm ▸ valued_apply_le_one (hg.2.integral 1 0) v
-
 section Eta
 
 variable (η : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hηc : Continuous η)

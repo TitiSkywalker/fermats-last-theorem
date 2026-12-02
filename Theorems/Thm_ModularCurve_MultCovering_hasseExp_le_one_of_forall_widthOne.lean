@@ -15,8 +15,3 @@ set_option synthInstance.maxHeartbeats 400000
 
 open AlgebraicCurve IsLocalRing ModularCurve.MultCovering
 
-theorem ModularCurve.MultCovering.hasseExp_le_one_of_forall_widthOne (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
-    {r : ℕ} (Φ : FamCtx p r)
-    (hw : ∀ e, ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728) :
-    ∀ l : Fin r, hasseExp Φ.toFamData l ≤ 1 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_hasseExp_le_one_of_forall_widthOne.solution

@@ -34,18 +34,6 @@ attribute [local instance] ModularCurve.DRModelPackageLevel.neZero_mul
 
 namespace INERTIAEXT
 
-theorem inv_natural {Rr : Type} [CommRing Rr] {Xx T T' : Scheme.{0}} {f : Xx ⟶ Spec (CommRingCat.of Rr)}
-    (L : RelativeGroupLaw Rr f) (t : T ⟶ Spec (CommRingCat.of Rr)) (t' : T' ⟶ Spec (CommRingCat.of Rr))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (a : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t a) =
-      L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ a) := by
-  letI := L.pointGroup t'
-  have h : (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t a) : SchemeHomOver t' f) *
-      GoodReductionJacobian.schemeHomOverComp ψ hψ a = 1 := by
-    show L.mul t' _ _ = L.one t'
-    rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, L.one_natural t t' ψ hψ]
-  exact eq_inv_of_mul_eq_one_left h
-
 end INERTIAEXT
 
 theorem solution

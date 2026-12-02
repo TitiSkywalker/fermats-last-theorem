@@ -25,17 +25,6 @@ namespace SuppGE
 
 variable {n a b : ℤ} {x y : LaurentSeries R}
 
-theorem mono {m : ℤ} (h : m ≤ n) (hx : SuppGE n x) : SuppGE m x := fun k hk => hx k (lt_of_lt_of_le hk h)
-
-theorem add (hx : SuppGE n x) (hy : SuppGE n y) : SuppGE n (x + y) :=
-  fun k hk => by rw [HahnSeries.coeff_add, hx k hk, hy k hk, add_zero]
-
-theorem neg (hx : SuppGE n x) : SuppGE n (-x) :=
-  fun k hk => by rw [HahnSeries.coeff_neg, hx k hk, neg_zero]
-
-theorem sub (hx : SuppGE n x) (hy : SuppGE n y) : SuppGE n (x - y) := by
-  rw [sub_eq_add_neg]; exact hx.add hy.neg
-
 theorem single' (m : ℤ) (r : R) : SuppGE m (HahnSeries.single m r) :=
   fun k hk => HahnSeries.coeff_single_of_ne (ne_of_lt hk)
 
@@ -44,10 +33,6 @@ theorem C' (r : R) : SuppGE 0 (HahnSeries.C r : LaurentSeries R) := single' 0 r
 theorem one' : SuppGE 0 (1 : LaurentSeries R) := by
   have h := C' (1 : R)
   rwa [map_one] at h
-
-theorem ofNat' (m : ℕ) [m.AtLeastTwo] : SuppGE 0 (OfNat.ofNat m : LaurentSeries R) := by
-  have h := C' (R := R) (OfNat.ofNat m)
-  rwa [map_ofNat] at h
 
 theorem mul (hx : SuppGE a x) (hy : SuppGE b y) : SuppGE (a + b) (x * y) := by
   intro k hk
@@ -75,10 +60,6 @@ theorem qExpand' (hx : SuppGE a x) (N : ℕ) [NeZero N] : SuppGE (N * a) (Modula
     have hN : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
     exact lt_of_mul_lt_mul_left hk hN.le
   · exact qExpand_coeff_of_not_dvd N x hd
-
-theorem laurentMap' (hx : SuppGE a x) {S : Type*} [CommRing S] (f : R →+* S) :
-    SuppGE a (ModularCurve.laurentMap f x) :=
-  fun k hk => by rw [laurentMap_coeff, hx k hk, map_zero]
 
 theorem ofPowerSeries' (p : PowerSeries R) : SuppGE 0 (HahnSeries.ofPowerSeries ℤ R p) :=
   fun k hk => ofPowerSeries_coeff_of_neg p hk
@@ -120,17 +101,6 @@ theorem coeff_pow_of_suppGE_zero {x : LaurentSeries R} (hx : SuppGE 0 x) :
       rw [pow_succ, pow_succ, ← coeff_pow_of_suppGE_zero hx m]
       have h := coeff_mul_of_suppGE (hx.pow0 m) hx
       rwa [add_zero] at h
-
-theorem coeff_C_zero (r : R) : (HahnSeries.C r : LaurentSeries R).coeff 0 = r := by
-  rw [HahnSeries.C_apply, HahnSeries.coeff_single_same]
-
-theorem coeff_one_zero : (1 : LaurentSeries R).coeff 0 = 1 := by
-  have h := coeff_C_zero (1 : R); rwa [map_one] at h
-
-theorem coeff_ofNat_zero (m : ℕ) [m.AtLeastTwo] : (OfNat.ofNat m : LaurentSeries R).coeff 0 = (OfNat.ofNat m : R) := by
-  have h := coeff_C_zero (R := R) (OfNat.ofNat m); rwa [map_ofNat] at h
-
-theorem coeff_zero_of_suppGE_one {x : LaurentSeries R} (hx : SuppGE 1 x) : x.coeff 0 = 0 := hx 0 zero_lt_one
 
 end Supp
 

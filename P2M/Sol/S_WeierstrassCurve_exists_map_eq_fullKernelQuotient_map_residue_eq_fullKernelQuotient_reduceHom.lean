@@ -45,13 +45,6 @@ section Points
 
 variable {R : Type*} [CommRing R] {V : WeierstrassCurve R}
 
-theorem eq_some_of_coordsOrZero_eq {P : V.toAffine.Point} (hP : P ≠ 0) :
-    ∃ h : V.toAffine.Nonsingular P.coordsOrZero.1 P.coordsOrZero.2,
-      P = .some P.coordsOrZero.1 P.coordsOrZero.2 h := by
-  rcases P with _ | ⟨x, y, h⟩
-  · exact absurd rfl hP
-  · exact ⟨h, rfl⟩
-
 theorem j_congr {V₁ V₂ : WeierstrassCurve R} (h : V₁ = V₂)
     (i₁ : V₁.IsElliptic) (i₂ : V₂.IsElliptic) :
     @WeierstrassCurve.j R _ V₁ i₁ = @WeierstrassCurve.j R _ V₂ i₂ := by

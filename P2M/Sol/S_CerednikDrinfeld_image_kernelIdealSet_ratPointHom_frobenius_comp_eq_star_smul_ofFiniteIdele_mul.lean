@@ -34,25 +34,9 @@ namespace Poly
 
 variable {k : Type*} [Field k]
 
-theorem wronskian_C_mul (a : k) (u v : k[X]) :
-    wronskian (C a * u) (C a * v) = C a ^ 2 * wronskian u v := by
-  simp only [wronskian, derivative_mul, derivative_C, zero_mul, zero_add]
-  ring
-
 theorem wronskian_map {S : Type*} [Field S] (f : k →+* S) (u v : k[X]) :
     wronskian (u.map f) (v.map f) = (wronskian u v).map f := by
   simp only [wronskian, derivative_map, Polynomial.map_mul, Polynomial.map_sub]
-
-theorem derivative_expand_pow_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p] {j : ℕ} (hj : j ≠ 0)
-    (f : k[X]) : derivative (expand k (p ^ j) f) = 0 := by
-  rw [derivative_expand]
-  have : ((p ^ j : ℕ) : k[X]) = 0 := by
-    rw [Nat.cast_pow, CharP.cast_eq_zero k[X] p, zero_pow hj]
-  rw [this, zero_mul, mul_zero]
-
-theorem wronskian_expand_pow_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p] {j : ℕ} (hj : j ≠ 0)
-    (f g : k[X]) : wronskian (expand k (p ^ j) f) (expand k (p ^ j) g) = 0 := by
-  simp only [wronskian, derivative_expand_pow_eq_zero p hj, mul_zero, zero_mul, sub_self]
 
 theorem ne_C_mul_of_isCoprime_of_pos {u v : k[X]} (huv : IsCoprime u v)
     (h : 0 < max u.natDegree v.natDegree) (c : k) : u ≠ C c * v := by
@@ -71,18 +55,6 @@ theorem eval_ne_zero_of_isCoprime {u v : k[X]} (huv : IsCoprime u v) {x : k} (hv
   obtain ⟨a, b, hab⟩ := huv
   have := congr_arg (eval x) hab
   simp [hu, hv] at this
-
-theorem exists_C_mul_of_mul_eq_mul {u₁ v₁ u₂ v₂ : k[X]} (h₁ : IsCoprime u₁ v₁) (h₂ : IsCoprime u₂ v₂)
-    (hu₁ : u₁ ≠ 0) (hu₂ : u₂ ≠ 0) (heq : u₁ * v₂ = u₂ * v₁) :
-    ∃ c : k, c ≠ 0 ∧ u₂ = C c * u₁ ∧ v₂ = C c * v₁ := by
-  have d12 : u₁ ∣ u₂ := h₁.dvd_of_dvd_mul_right ⟨v₂, by rw [heq]⟩
-  have d21 : u₂ ∣ u₁ := h₂.dvd_of_dvd_mul_right ⟨v₁, by rw [← heq]⟩
-  obtain ⟨w, hw⟩ := associated_of_dvd_dvd d12 d21
-  obtain ⟨c, hc, hcw⟩ := Polynomial.isUnit_iff.mp w.isUnit
-  refine ⟨c, hc.ne_zero, by rw [← hw, ← hcw, mul_comm], ?_⟩
-  have : u₁ * v₂ = u₁ * (C c * v₁) := by
-    rw [heq, ← hw, ← hcw]; ring
-  exact mul_left_cancel₀ hu₁ this
 
 section CharP
 
@@ -129,50 +101,6 @@ theorem exists_expand_wronskian_ne_zero {u v : k[X]} (huv : IsCoprime u v)
     refine ⟨e + 1, u₀, v₀, ?_, ?_, hc₀, hpos₀, hw₀⟩
     · rw [hu, hu₀, expand_expand, pow_succ']
     · rw [hv, hv₀, expand_expand, pow_succ']
-
-theorem expand_exponent_le {u₁ v₁ u₂ v₂ c₁ c₁' c₂ c₂' : k[X]} {a b : ℕ}
-    (h₁ : IsCoprime u₁ v₁) (h₂ : IsCoprime u₂ v₂) (heq : u₁ * v₂ = u₂ * v₁)
-    (ha : u₁ = expand k (p ^ a) c₁) (ha' : v₁ = expand k (p ^ a) c₁')
-    (hb : u₂ = expand k (p ^ b) c₂) (hb' : v₂ = expand k (p ^ b) c₂')
-    (hw₁ : wronskian c₁ c₁' ≠ 0) (hw₂ : wronskian c₂ c₂' ≠ 0) : b ≤ a := by
-  have hp : 0 < p := (Fact.out : p.Prime).pos
-  by_contra hlt
-  push Not at hlt
-  have hu₁ : u₁ ≠ 0 := by
-    intro h0; apply hw₁
-    have : c₁ = 0 := expand_injective (pow_pos hp a) (by rw [← ha, h0, map_zero])
-    rw [this, wronskian_zero_left]
-  have hu₂ : u₂ ≠ 0 := by
-    intro h0; apply hw₂
-    have : c₂ = 0 := expand_injective (pow_pos hp b) (by rw [← hb, h0, map_zero])
-    rw [this, wronskian_zero_left]
-  obtain ⟨c, hc, hcu, hcv⟩ := exists_C_mul_of_mul_eq_mul h₁ h₂ hu₁ hu₂ heq
-
-  obtain ⟨j, hj⟩ : ∃ j, b = a + j := ⟨b - a, by omega⟩
-  have hj0 : j ≠ 0 := by omega
-  have e1 : C c * c₁ = expand k (p ^ j) c₂ := by
-    apply expand_injective (pow_pos hp a)
-    rw [map_mul, expand_C, ← ha, ← hcu, hb, hj, pow_add, mul_comm (p ^ a), ← expand_expand,
-      expand_expand, expand_expand, mul_comm]
-  have e2 : C c * c₁' = expand k (p ^ j) c₂' := by
-    apply expand_injective (pow_pos hp a)
-    rw [map_mul, expand_C, ← ha', ← hcv, hb', hj, pow_add, mul_comm (p ^ a), ← expand_expand,
-      expand_expand, expand_expand, mul_comm]
-  have hz : wronskian (C c * c₁) (C c * c₁') = 0 := by
-    rw [e1, e2, wronskian_expand_pow_eq_zero p hj0]
-  rw [wronskian_C_mul] at hz
-  rcases mul_eq_zero.mp hz with h | h
-  · exact hc (by simpa using h)
-  · exact hw₁ h
-
-theorem expand_exponent_unique {u₁ v₁ u₂ v₂ c₁ c₁' c₂ c₂' : k[X]} {a b : ℕ}
-    (h₁ : IsCoprime u₁ v₁) (h₂ : IsCoprime u₂ v₂) (heq : u₁ * v₂ = u₂ * v₁)
-    (ha : u₁ = expand k (p ^ a) c₁) (ha' : v₁ = expand k (p ^ a) c₁')
-    (hb : u₂ = expand k (p ^ b) c₂) (hb' : v₂ = expand k (p ^ b) c₂')
-    (hw₁ : wronskian c₁ c₁' ≠ 0) (hw₂ : wronskian c₂ c₂' ≠ 0) : a = b :=
-  le_antisymm
-    (expand_exponent_le p h₂ h₁ (by rw [mul_comm, heq, mul_comm]) hb hb' ha ha' hw₂ hw₁)
-    (expand_exponent_le p h₁ h₂ heq ha ha' hb hb' hw₁ hw₂)
 
 end CharP
 
@@ -268,13 +196,6 @@ theorem exists_comp_expand {u v s t a₁ a₂ b₁ b₂ : k[X]} {a b : ℕ}
 
 end Comp
 
-theorem eq_of_eval_eq_off_finite [Infinite k] {f g : k[X]} {S : Set k} (hS : S.Finite)
-    (h : ∀ x, x ∉ S → f.eval x = g.eval x) : f = g := by
-  apply eq_of_infinite_eval_eq
-  apply Set.Infinite.mono (s := Sᶜ)
-  · intro x hx; exact h x hx
-  · exact hS.infinite_compl
-
 theorem finite_fibre {u v : k[X]} (huv : IsCoprime u v) (h : 0 < max u.natDegree v.natDegree)
     (c : k) : {x : k | u.eval x = c * v.eval x}.Finite := by
   have hne : u - C c * v ≠ 0 := sub_ne_zero.mpr (ne_C_mul_of_isCoprime_of_pos huv h c)
@@ -324,19 +245,6 @@ theorem IsXPair.eval_ne_zero {f : W₁.toAffine.Point → W₂.toAffine.Point} {
   rw [hv, mul_zero] at hx'
   exact eval_ne_zero_of_isCoprime hf.1 hv hx'.symm
 
-theorem IsXPair.mul_eq_mul {f : W₁.toAffine.Point → W₂.toAffine.Point} {u₁ v₁ u₂ v₂ : k[X]}
-    {B₁ B₂ : Set k} (h₁ : IsXPair f u₁ v₁ B₁) (h₂ : IsXPair f u₂ v₂ B₂) :
-    u₁ * v₂ = u₂ * v₁ := by
-  apply eq_of_eval_eq_off_finite (h₁.2.2.1.union h₂.2.2.1)
-  intro x hx
-  rw [Set.mem_union, not_or] at hx
-  obtain ⟨y, hy⟩ := exists_nonsingular W₁ x
-  obtain ⟨x₁, y₁, h₁', e₁, r₁⟩ := h₁.2.2.2 x y hy hx.1
-  obtain ⟨x₂, y₂, h₂', e₂, r₂⟩ := h₂.2.2.2 x y hy hx.2
-  rw [e₁] at e₂
-  obtain ⟨rfl, -⟩ := (Affine.Point.some.injEq _ _ _ _ _ _).mp e₂
-  rw [eval_mul, eval_mul, ← r₁, ← r₂]; ring
-
 omit [W₂.IsElliptic] in
 
 theorem exists_isXPair {α : W₁.toAffine.Point →+ W₂.toAffine.Point} [W₂.IsElliptic]
@@ -360,12 +268,6 @@ def HasHeight (f : W₁.toAffine.Point → W₂.toAffine.Point) (e : ℕ) : Prop
     IsCoprime u₀ v₀ ∧ 0 < max u₀.natDegree v₀.natDegree ∧ wronskian u₀ v₀ ≠ 0
 
 variable [W₁.IsElliptic] [W₂.IsElliptic] [W₃.IsElliptic]
-
-theorem hasHeight_unique {f : W₁.toAffine.Point → W₂.toAffine.Point} {a b : ℕ}
-    (ha : HasHeight p f a) (hb : HasHeight p f b) : a = b := by
-  obtain ⟨u₁, v₁, B₁, c₁, c₁', h₁, hu₁, hv₁, -, -, hw₁⟩ := ha
-  obtain ⟨u₂, v₂, B₂, c₂, c₂', h₂, hu₂, hv₂, -, -, hw₂⟩ := hb
-  exact expand_exponent_unique p h₁.1 h₂.1 (h₁.mul_eq_mul h₂) hu₁ hv₁ hu₂ hv₂ hw₁ hw₂
 
 omit [W₂.IsElliptic] in
 theorem exists_hasHeight [W₂.IsElliptic] {α : W₁.toAffine.Point →+ W₂.toAffine.Point}
@@ -401,13 +303,6 @@ theorem HasHeight.comp {f : W₂.toAffine.Point → W₃.toAffine.Point}
     refine ⟨x'', y'', h'', by rw [Function.comp_apply, e₁, e₂], ?_⟩
     rw [← hx'] at hUV
     rw [← eq_div_iff hV, hUV, eq_div_iff htx, r₂]
-
-theorem hasHeight_id : HasHeight p (id : W₁.toAffine.Point → W₁.toAffine.Point) 0 := by
-  refine ⟨X, 1, ∅, X, 1, ⟨isCoprime_one_right, by simp, Set.finite_empty, ?_⟩, by simp, by simp,
-    isCoprime_one_right, by simp, ?_⟩
-  · intro x y h _
-    exact ⟨x, y, h, rfl, by simp⟩
-  · simp [wronskian]
 
 end Height
 

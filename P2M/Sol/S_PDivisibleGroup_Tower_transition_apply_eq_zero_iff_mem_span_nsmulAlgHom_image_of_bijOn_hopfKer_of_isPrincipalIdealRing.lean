@@ -48,11 +48,6 @@ theorem apply_eq_algebraMap_counit_of_mem_hopfKer {A : Type} [CommRing A] [Bialg
   rw [TensorProduct.lid_tmul, TensorProduct.lid_tmul, one_smul] at h3
   rw [h3, Algebra.algebraMap_eq_smul_one]
 
-theorem apply_eq_zero_of_mem_hopfKer_of_counit_eq_zero {A : Type} [CommRing A] [Bialgebra R A]
-    {C : Type} [CommRing C] [Bialgebra R C] (π : A →ₐc[R] C) {a : A} (ha : a ∈ HopfAlgebra.hopfKer π)
-    (h0 : counit (R := R) a = 0) : π a = 0 := by
-  rw [apply_eq_algebraMap_counit_of_mem_hopfKer π ha, h0, map_zero]
-
 theorem apply_mem_hopfKer_of_mem_hopfKer_comp {A : Type} [CommRing A] [Bialgebra R A]
     {A' : Type} [CommRing A'] [Bialgebra R A'] {C : Type} [CommRing C] [Bialgebra R C]
     (σ : A →ₐc[R] A') (π : A' →ₐc[R] C) {x : A} (hx : x ∈ HopfAlgebra.hopfKer (π.comp σ)) :
@@ -72,24 +67,6 @@ theorem apply_mem_hopfKer_of_mem_hopfKer_comp {A : Type} [CommRing A] [Bialgebra
   simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply] at this
   erw [this, h, TensorProduct.map_tmul]
   rfl
-
-theorem hopfKer_le_hopfKer_comp {A : Type} [CommRing A] [Bialgebra R A]
-    {A' : Type} [CommRing A'] [Bialgebra R A'] {C : Type} [CommRing C] [Bialgebra R C]
-    (π : A →ₐc[R] A') (ρ : A' →ₐc[R] C) : HopfAlgebra.hopfKer π ≤ HopfAlgebra.hopfKer (ρ.comp π) := by
-  intro d hd
-  have h : Algebra.TensorProduct.map (AlgHom.id R A) (π : A →ₐ[R] A') (comul (R := R) d) = d ⊗ₜ[R] (1 : A') := hd
-  show Algebra.TensorProduct.map (AlgHom.id R A) ((ρ.comp π : A →ₐc[R] C) : A →ₐ[R] C) (comul (R := R) d) = d ⊗ₜ[R] (1 : C)
-  have hcomp : (Algebra.TensorProduct.map (AlgHom.id R A) ((ρ.comp π : A →ₐc[R] C) : A →ₐ[R] C)).toLinearMap =
-      (TensorProduct.map (LinearMap.id : A →ₗ[R] A) (ρ : A' →ₐc[R] C).toLinearMap).comp
-        (Algebra.TensorProduct.map (AlgHom.id R A) (π : A →ₐ[R] A')).toLinearMap := by
-    ext a b
-    simp only [AlgHom.toLinearMap_apply, LinearMap.coe_comp, Function.comp_apply, TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply, LinearMap.coe_restrictScalars, TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq, LinearMap.id_coe]
-    rfl
-  have := LinearMap.congr_fun hcomp (comul (R := R) d)
-  simp only [LinearMap.comp_apply, AlgHom.toLinearMap_apply] at this
-  rw [this, h, TensorProduct.map_tmul]
-  change d ⊗ₜ[R] ρ 1 = d ⊗ₜ[R] (1 : C)
-  rw [map_one]
 
 theorem counit_bialgHom {A : Type} [CommRing A] [Bialgebra R A] {C : Type} [CommRing C] [Bialgebra R C]
     (π : A →ₐc[R] C) (a : A) : counit (R := R) (π a) = counit (R := R) a :=

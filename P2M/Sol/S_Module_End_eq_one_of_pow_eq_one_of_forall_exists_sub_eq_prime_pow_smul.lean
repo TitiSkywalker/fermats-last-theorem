@@ -17,12 +17,6 @@ namespace PCong
 
 variable {p : ℕ}
 
-theorem zero_right (D : Module.End R M) : PCong p D 0 :=
-  fun x => ⟨D x, by rw [pow_zero, one_smul]⟩
-
-theorem zero_left (k : ℕ) : PCong p (0 : Module.End R M) k :=
-  fun _ => ⟨0, by rw [LinearMap.zero_apply, smul_zero]⟩
-
 theorem mono {D : Module.End R M} {k j : ℕ} (h : PCong p D k) (hjk : j ≤ k) : PCong p D j := by
   intro x
   obtain ⟨y, hy⟩ := h x
@@ -46,12 +40,6 @@ theorem mul_left {D : Module.End R M} {k : ℕ} (h : PCong p D k) (D' : Module.E
   intro x
   obtain ⟨y, hy⟩ := h x
   exact ⟨D' y, by rw [Module.End.mul_apply, hy, map_nsmul]⟩
-
-theorem mul_right {D : Module.End R M} {k : ℕ} (h : PCong p D k) (D' : Module.End R M) :
-    PCong p (D * D') k := by
-  intro x
-  obtain ⟨y, hy⟩ := h (D' x)
-  exact ⟨y, by rw [Module.End.mul_apply, hy]⟩
 
 theorem natCast_mul (X : Module.End R M) (j : ℕ) :
     PCong p (((p ^ j : ℕ) : Module.End R M) * X) j :=
@@ -94,15 +82,6 @@ theorem PCong.exists_eq_natCast_mul {p : ℕ} (htf : ∀ x : M, p • x = 0 → 
   · ext x
     rw [Module.End.mul_apply, Module.End.natCast_apply]
     exact hw x
-
-theorem PCong.of_natCast_mul_succ {p : ℕ} (htf : ∀ x : M, p • x = 0 → x = 0)
-    {W : Module.End R M} {b : ℕ}
-    (h : PCong p (((p ^ b : ℕ) : Module.End R M) * W) (b + 1)) : PCong p W 1 := by
-  intro x
-  obtain ⟨y, hy⟩ := h x
-  refine ⟨y, smul_pow_cancel htf b ?_⟩
-  rw [Module.End.mul_apply, Module.End.natCast_apply] at hy
-  rw [hy, ← mul_smul, ← pow_add]
 
 theorem exists_one_add_X_pow (n : ℕ) :
     ∃ Q : ℤ[X], ((1 : ℤ[X]) + X) ^ n = 1 + (n : ℤ[X]) * X + (n.choose 2 : ℤ[X]) * X ^ 2 + X ^ 3 * Q := by

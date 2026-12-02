@@ -540,11 +540,6 @@ theorem tendsto_T_inv_smul : Tendsto (fun w : ℍ => ModularGroup.T⁻¹ • w) 
   rw [this]
   exact tendsto_comap
 
-theorem tendsto_comp_T_inv (σ : SL(2, ℤ)) {L : ℂ}
-    (hL : Tendsto (fun w : ℍ => U (σ • w)) atImInfty (𝓝 L)) :
-    Tendsto (fun w : ℍ => U ((σ * ModularGroup.T⁻¹) • w)) atImInfty (𝓝 L) := by
-  simpa [mul_smul, Function.comp_def] using hL.comp tendsto_T_inv_smul
-
 end Limits
 
 section EdgesRead

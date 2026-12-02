@@ -25,10 +25,6 @@ variable {A : Type} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algeb
 abbrev psL (L : Type) [Field L] {A : Type} [CommRing A] [Algebra A L] (x : PowerSeries A) : LaurentSeries L :=
   HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap A L))
 
-theorem psL_one : psL L (1 : PowerSeries A) = 1 := by simp [psL]
-
-theorem psL_mul (x y : PowerSeries A) : psL L (x * y) = psL L x * psL L y := by simp [psL]
-
 theorem map_map_ps {R S T : Type*} [CommSemiring R] [CommSemiring S] [CommSemiring T] (f : R →+* S) (g : S →+* T)
     (x : PowerSeries R) : (x.map f).map g = x.map (g.comp f) := by
   ext n
@@ -111,13 +107,6 @@ theorem inv_j_mem : (j⁻¹ : ↥K) ∈ W₀ := by
   rw [jNum_mapA_map, PowerSeries.map_X, HahnSeries.ofPowerSeries_X, ← single_one_mul_jqModC, ← coe_j_eq K j hj]
   push_cast
   rw [mul_left_comm, inv_mul_cancel₀ ((coe_j_eq K j hj) ▸ jqModC_ne_zero L), mul_one]
-
-include hj hW₀ in
-
-theorem j_mem : (j : ↥K) ∈ W₀ := by
-  rw [hW₀]
-  refine ⟨jNum.map (Int.castRingHom A), PowerSeries.X, by rw [PowerSeries.map_X]; exact PowerSeries.X_ne_zero, ?_⟩
-  rw [jNum_mapA_map, PowerSeries.map_X, HahnSeries.ofPowerSeries_X, ← single_one_mul_jqModC, ← coe_j_eq K j hj, mul_comm]
 
 include hj hW₀ in
 

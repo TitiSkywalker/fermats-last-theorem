@@ -36,9 +36,6 @@ def jLineBarRingEquiv : RatFunc (AlgebraicClosure ℚ) ≃+* ↥(jLineBar N) :=
     (RatFunc.algEquivOfTranscendental _ (transcendental_jLineBar_gen N))
     (EquivLike.bijective _)
 
-theorem jLineBarRingEquiv_apply (f : RatFunc (AlgebraicClosure ℚ)) :
-    jLineBarRingEquiv N f = RatFunc.algEquivOfTranscendental _ (transcendental_jLineBar_gen N) f := rfl
-
 theorem jLineBarRingEquiv_algebraMap (a : AlgebraicClosure ℚ) :
     jLineBarRingEquiv N (algebraMap (AlgebraicClosure ℚ) (RatFunc (AlgebraicClosure ℚ)) a) = algebraMap (AlgebraicClosure ℚ) ↥(jLineBar N) a :=
   (RatFunc.algEquivOfTranscendental _ (transcendental_jLineBar_gen N)).commutes a
@@ -51,12 +48,6 @@ theorem jLineBarRingEquiv_X :
 @[reducible] def instDecidableEqRatFuncAlgebraicClosure : DecidableEq (RatFunc (AlgebraicClosure ℚ)) := Classical.decEq _
 
 attribute [local instance] instDecidableEqRatFuncAlgebraicClosure
-
-def jLineBarPlace1728 : Place (AlgebraicClosure ℚ) ↥(jLineBar N) :=
-  Place.congrRingEquiv (jLineBarRingEquiv N) (jLineBarRingEquiv_algebraMap N) (placeOfPoint (AlgebraicClosure ℚ) 1728)
-
-def jLineBarPlaceZero : Place (AlgebraicClosure ℚ) ↥(jLineBar N) :=
-  Place.congrRingEquiv (jLineBarRingEquiv N) (jLineBarRingEquiv_algebraMap N) (placeOfPoint (AlgebraicClosure ℚ) 0)
 
 def jLineBarPlaceInfty : Place (AlgebraicClosure ℚ) ↥(jLineBar N) :=
   Place.congrRingEquiv (jLineBarRingEquiv N) (jLineBarRingEquiv_algebraMap N) (placeInfty (AlgebraicClosure ℚ))

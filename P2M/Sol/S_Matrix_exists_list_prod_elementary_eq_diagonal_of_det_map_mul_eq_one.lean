@@ -19,10 +19,6 @@ def E (p : Bool × A) : Matrix (Fin 2) (Fin 2) A :=
 
 def W (l : List (Bool × A)) : Matrix (Fin 2) (Fin 2) A := (l.map E).prod
 
-theorem W_def (l : List (Bool × A)) :
-    W l = (l.map fun p : Bool × A => if p.1 then !![(1 : A), p.2; 0, 1] else !![(1 : A), 0; p.2, 1]).prod :=
-  rfl
-
 @[scoped simp] theorem W_nil : W ([] : List (Bool × A)) = 1 := by simp [W]
 
 @[scoped simp] theorem W_cons (p : Bool × A) (l : List (Bool × A)) : W (p :: l) = E p * W l := by

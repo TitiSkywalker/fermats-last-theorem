@@ -19,31 +19,3 @@ set_option autoImplicit false
 
 open AlgebraicCurve IsLocalRing ModularCurve
 
-theorem ModularCurve.exists_ssAnnulus_centred_of_widthOne_level
-    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type*} [Field k] [CharP k q] [IsAlgClosed k] [DecidableEq k] (red : A →+* k)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
-    (hq : 5 ≤ q) (a : k) (ha : a ∈ ssJSet q k) (ha2 : a ^ (q ^ 2) = a) (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    ∃ (An An' : Annulus A ↥(modularFunctionFieldBar q)),
-      (An'.dom = An.dom ∧ An'.modulus = An.modulus ∧
-        ((An.modulus : AlgebraicClosure ℚ) ≠ 0) ∧
-        An'.param * An.param
-          = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar q)
-              ((An.modulus : AlgebraicClosure ℚ))) ∧
-      (∀ W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar q),
-        W ∈ An.dom ↔
-          ((∃ x : A, red x = a ∧
-            0 < W.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full q (jq_mem q))⟩ : modularFunctionFieldBar q) - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar q) (x : AlgebraicClosure ℚ))) ∧
-         (∃ y : A, red y = a ^ q ∧
-            0 < W.ord ((⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ q jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (jqd_mem_full q (dvd_refl q))⟩ : modularFunctionFieldBar q) - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar q) (y : AlgebraicClosure ℚ))))) ∧
-      An.param = (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ q jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (jqd_mem_full q (dvd_refl q))⟩ : modularFunctionFieldBar q)
-          - (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full q (jq_mem q))⟩ : modularFunctionFieldBar q) ^ q ∧
-      An.modulus = ((q : ℕ) : A) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_ssAnnulus_centred_of_widthOne_level.solution

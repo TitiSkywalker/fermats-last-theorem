@@ -145,9 +145,6 @@ noncomputable def J' : Ideal (MvPolynomial (Fin (n + 1)) A) := Ideal.span {p | p
 
 theorem J'_le : J' h P e ≤ P.I := Ideal.span_le.mpr fun _ hp => hp.1
 
-theorem J'_generated : ∃ s : Set (MvPolynomial (Fin (n + 1)) A), (∀ p ∈ s, p.IsHomogeneous e) ∧ J' h P e = Ideal.span s :=
-  ⟨_, fun _ hp => hp.2, rfl⟩
-
 theorem J'_homogeneous : ∀ p ∈ J' h P e, ∀ d : ℕ, homogeneousComponent d p ∈ J' h P e :=
   span_homogeneous A _ e fun _ hp => hp.2
 

@@ -227,12 +227,6 @@ theorem slice_jqNModC_separable : (slice data.Φ (jqNModC K N)).Separable := by
   rw [slice_jqNModC_eq_prod K data hsymm ζ hζ]
   exact separable_prod_X_sub_C_iff.mpr (root_injective K ζ hζ)
 
-include hsymm hζ in
-
-theorem slice_jqModC_separable_of_prim : (slice data.Φ (jqModC K)).Separable := by
-  rw [← separable_map (qExpand K N), slice_map]
-  exact slice_jqNModC_separable K data hsymm ζ hζ
-
 end roots
 
 section Transc
@@ -246,8 +240,6 @@ def qExpandAlg : LaurentSeries K →ₐ[K] LaurentSeries K :=
         have h1 : algebraMap K (PowerSeries K) r = PowerSeries.C r := by simp
         rw [HahnSeries.algebraMap_apply', h1, HahnSeries.ofPowerSeries_C]
       rw [h]; exact qExpand_C p r }
-
-theorem qExpandAlg_apply (f : LaurentSeries K) : qExpandAlg K p f = qExpand K p f := rfl
 
 theorem transcendental_jqNModC : Transcendental K (jqNModC K p) := by
   rw [transcendental_iff_injective, show jqNModC K p = qExpandAlg K p (jqModC K) from rfl,
@@ -271,45 +263,10 @@ section OrdArith
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_add_eq_zero (w : Place K F) {u z : F} (hu0 : u ≠ 0) (hu : w.ord u = 0)
-    (humem : u ∈ w.toValuationSubring) (hz : z ∈ w.toValuationSubring) (hzpos : z = 0 ∨ 0 < w.ord z) :
-    u + z ≠ 0 ∧ w.ord (u + z) = 0 := by
-  rcases hzpos with rfl | hzpos
-  · simpa using ⟨hu0, hu⟩
-  have hz0 : z ≠ 0 := by rintro rfl; simp at hzpos
-  have hzmax : (⟨z, hz⟩ : w.toValuationSubring) ∈ IsLocalRing.maximalIdeal w.toValuationSubring :=
-    (w.mem_maximalIdeal_iff_ord_pos hz0 hz).mpr hzpos
-  have humax : (⟨u, humem⟩ : w.toValuationSubring) ∉ IsLocalRing.maximalIdeal w.toValuationSubring := by
-    rw [w.mem_maximalIdeal_iff_ord_pos hu0 humem]; omega
-  have hsmem : u + z ∈ w.toValuationSubring := add_mem humem hz
-  have hne : u + z ≠ 0 := by
-    intro h
-    apply humax
-    have : (⟨u, humem⟩ : w.toValuationSubring) = -⟨z, hz⟩ :=
-      Subtype.ext (eq_neg_of_add_eq_zero_left h)
-    rw [this]; exact neg_mem hzmax
-  refine ⟨hne, ?_⟩
-  have hnonneg : 0 ≤ w.ord (u + z) := (w.mem_iff_ord_nonneg hne).mp hsmem
-  by_contra hcon
-  have hpos : 0 < w.ord (u + z) := lt_of_le_of_ne hnonneg (Ne.symm hcon)
-  have hsmax : (⟨u + z, hsmem⟩ : w.toValuationSubring) ∈ IsLocalRing.maximalIdeal w.toValuationSubring :=
-    (w.mem_maximalIdeal_iff_ord_pos hne hsmem).mpr hpos
-  apply humax
-  have : (⟨u, humem⟩ : w.toValuationSubring) = ⟨u + z, hsmem⟩ - ⟨z, hz⟩ := Subtype.ext (by simp)
-  rw [this]; exact sub_mem hsmax hzmax
-
-theorem ord_eq_zero_of_ord_sub_one_pos (w : Place K F) {g : F} (hg : 0 < w.ord (g - 1)) : g ≠ 0 ∧ w.ord g = 0 := by
-  have hz0 : g - 1 ≠ 0 := by rintro h; rw [h, Place.ord_zero] at hg; exact lt_irrefl _ hg
-  have h := ord_add_eq_zero w one_ne_zero w.ord_one (one_mem _) ((w.mem_iff_ord_nonneg hz0).mpr hg.le) (Or.inr hg)
-  rwa [add_sub_cancel] at h
-
 theorem ord_pow (w : Place K F) {g : F} (hg : g ≠ 0) (n : ℕ) : w.ord (g ^ n) = n * w.ord g := by
   induction n with
   | zero => simp [Place.ord_one]
   | succ n ih => rw [pow_succ, w.ord_mul (pow_ne_zero _ hg) hg, ih]; push_cast; ring
-
-theorem ord_div (w : Place K F) {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) : w.ord (a / b) = w.ord a - w.ord b := by
-  rw [div_eq_mul_inv, w.ord_mul ha (inv_ne_zero hb), Place.ord_inv, sub_eq_add_neg]
 
 end OrdArith
 

@@ -502,16 +502,6 @@ theorem S42SLP.cartierDual_map_baseChange_biter (p : ℕ) [Fact p.Prime] {O : Ty
     rw [S42SLP.biter_succ, S42SLP.baseChange_map_comp, CartierDual.map_comp, pow_succ, Module.End.mul_eq_comp, ← ih]
     rfl
 
-theorem S42SLP.bialgHom_toLinearMap_comp {R A B C : Type*} [CommRing R] [CommRing A] [CommRing B] [CommRing C]
-    [Bialgebra R A] [Bialgebra R B] [Bialgebra R C] (g : B →ₐc[R] C) (f : A →ₐc[R] B) :
-    ((g.comp f : A →ₐc[R] C) : A →ₗ[R] C) = (g : B →ₗ[R] C) ∘ₗ (f : A →ₗ[R] B) :=
-  LinearMap.ext fun _ => rfl
-
-theorem S42SLP.bialgHom_toCoalgHom_toLinearMap {R A B : Type*} [CommRing R] [CommRing A] [CommRing B]
-    [Bialgebra R A] [Bialgebra R B] (f : A →ₐc[R] B) :
-    f.toCoalgHom.toLinearMap = (f : A →ₗ[R] B) :=
-  LinearMap.ext fun _ => rfl
-
 theorem S42SLP.cartierDual_map_baseChange_comp_biter (p : ℕ) [Fact p.Prime] {O : Type} [CommRing O] [Algebra O (ZMod p)]
     {A : Type} [CommRing A] [HopfAlgebra O A] [Module.Finite O A] [Module.Free O A] (u₁ β : A →ₐc[O] A) (n : ℕ) :
     (CartierDual.map (Bialgebra.TensorProduct.map (BialgHom.id (ZMod p) (ZMod p)) (β.comp (S42SLP.biter u₁ n))) :

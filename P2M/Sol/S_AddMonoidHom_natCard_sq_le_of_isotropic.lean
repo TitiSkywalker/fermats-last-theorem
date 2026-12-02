@@ -117,45 +117,6 @@ section TorsionBounds
 
 variable {Q : Type v} [AddCommGroup Q]
 
-theorem encard_torsion_le_of_injective {Q' : Type w} [AddCommGroup Q'] (ι : Q →+ Q')
-    (hι : Function.Injective ι)
-    (hQ' : ∀ n : ℕ, n ≠ 0 → ({x : Q' | n • x = 0} : Set Q').encard ≤ n) (n : ℕ) (hn : n ≠ 0) :
-    ({x : Q | n • x = 0} : Set Q).encard ≤ n := by
-  refine le_trans ?_ (hQ' n hn)
-  rw [← hι.encard_image]
-  refine Set.encard_le_encard ?_
-  rintro _ ⟨x, hx, rfl⟩
-  simp only [Set.mem_setOf_eq] at hx ⊢
-  rw [← map_nsmul, hx, map_zero]
-
-theorem encard_torsion_addCircle_le {𝕜 : Type w} [AddCommGroup 𝕜] [IsAddTorsionFree 𝕜] (p : 𝕜)
-    (n : ℕ) (hn : n ≠ 0) :
-    ({x : AddCircle p | n • x = 0} : Set (AddCircle p)).encard ≤ n :=
-  AddCircle.card_torsion_le_of_isSMulRegular p n hn (nsmul_right_injective hn)
-
-theorem encard_torsion_zmod_le (m : ℕ) [NeZero m] (n : ℕ) (hn : n ≠ 0) :
-    ({x : ZMod m | n • x = 0} : Set (ZMod m)).encard ≤ n :=
-  encard_torsion_le_of_injective ZMod.toAddCircle (ZMod.toAddCircle_injective m)
-    (encard_torsion_addCircle_le (1 : ℝ)) n hn
-
-theorem encard_torsion_additive_units_le (L : Type w) [CommRing L] [IsDomain L] (n : ℕ) (hn : n ≠ 0) :
-    ({x : Additive Lˣ | n • x = 0} : Set (Additive Lˣ)).encard ≤ n := by
-  haveI : NeZero n := ⟨hn⟩
-  let e : ({x : Additive Lˣ | n • x = 0} : Set (Additive Lˣ)) ≃ rootsOfUnity n L :=
-    { toFun := fun x => ⟨Additive.toMul x.1, x.2⟩
-      invFun := fun u => ⟨Additive.ofMul u.1, u.2⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-  have hfin : Finite ({x : Additive Lˣ | n • x = 0} : Set (Additive Lˣ)) := Finite.of_equiv _ e.symm
-  rw [Set.encard_le_coe_iff_finite_ncard_le, ← Nat.card_coe_set_eq, Nat.card_congr e]
-  exact ⟨Set.finite_coe_iff.mp hfin, card_rootsOfUnity (R := L) (k := n)⟩
-
-theorem encard_torsion_additive_subgroup_units_le (L : Type w) [CommRing L] [IsDomain L]
-    (S : Subgroup Lˣ) (n : ℕ) (hn : n ≠ 0) :
-    ({x : Additive S | n • x = 0} : Set (Additive S)).encard ≤ n :=
-  encard_torsion_le_of_injective (MonoidHom.toAdditive S.subtype)
-    (fun _ _ h => Subtype.val_injective h) (encard_torsion_additive_units_le L) n hn
-
 end TorsionBounds
 
 section Pairing
@@ -167,9 +128,6 @@ def orthogonal (β : V →+ V →+ Q) (K : AddSubgroup V) : AddSubgroup V where
   zero_mem' := fun k _ => map_zero (β k)
   add_mem' := fun {a b} ha hb k hk => by rw [map_add, ha k hk, hb k hk, add_zero]
   neg_mem' := fun {a} ha k hk => by rw [map_neg, ha k hk, neg_zero]
-
-theorem mem_orthogonal {β : V →+ V →+ Q} {K : AddSubgroup V} {v : V} :
-    v ∈ orthogonal β K ↔ ∀ k ∈ K, β k v = 0 := Iff.rfl
 
 theorem le_orthogonal_of_isotropic (β : V →+ V →+ Q) (K : AddSubgroup V)
     (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) : K ≤ orthogonal β K :=
@@ -206,45 +164,6 @@ theorem natCard_sq_le_of_isotropic
   calc Nat.card K ^ 2 = Nat.card K * Nat.card K := sq _
     _ ≤ Nat.card (V ⧸ orthogonal β K) * Nat.card (orthogonal β K) := Nat.mul_le_mul (h1.trans h2) h3
     _ = Nat.card V := (AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup _).symm
-
-theorem natCard_mul_natCard_le_of_isotropic
-    (hQ : ∀ n : ℕ, n ≠ 0 → ({x : Q | n • x = 0} : Set Q).encard ≤ n)
-    (β : V →+ V →+ Q) (hβ : ∀ v, β v = 0 → v = 0)
-    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
-    Nat.card K * Nat.card K ≤ Nat.card V := by
-  rw [← sq]; exact natCard_sq_le_of_isotropic hQ β hβ K hK
-
-theorem natCard_sq_le_of_isotropic_addCircle {𝕜 : Type w} [AddCommGroup 𝕜] [IsAddTorsionFree 𝕜]
-    (p : 𝕜) (β : V →+ V →+ AddCircle p) (hβ : ∀ v, β v = 0 → v = 0)
-    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
-    Nat.card K ^ 2 ≤ Nat.card V :=
-  natCard_sq_le_of_isotropic (encard_torsion_addCircle_le p) β hβ K hK
-
-theorem natCard_sq_le_of_isotropic_zmod (m : ℕ) [NeZero m]
-    (β : V →+ V →+ ZMod m) (hβ : ∀ v, β v = 0 → v = 0)
-    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
-    Nat.card K ^ 2 ≤ Nat.card V :=
-  natCard_sq_le_of_isotropic (encard_torsion_zmod_le m) β hβ K hK
-
-theorem natCard_sq_le_of_isotropic_of_injective {Q' : Type w} [AddCommGroup Q'] (ι : Q →+ Q')
-    (hι : Function.Injective ι)
-    (hQ' : ∀ n : ℕ, n ≠ 0 → ({x : Q' | n • x = 0} : Set Q').encard ≤ n)
-    (β : V →+ V →+ Q) (hβ : ∀ v, β v = 0 → v = 0)
-    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
-    Nat.card K ^ 2 ≤ Nat.card V :=
-  natCard_sq_le_of_isotropic (encard_torsion_le_of_injective ι hι hQ') β hβ K hK
-
-theorem natCard_sq_le_of_isotropic_units (L : Type w) [CommRing L] [IsDomain L]
-    (β : V →+ V →+ Additive Lˣ) (hβ : ∀ v, β v = 0 → v = 0)
-    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
-    Nat.card K ^ 2 ≤ Nat.card V :=
-  natCard_sq_le_of_isotropic (encard_torsion_additive_units_le L) β hβ K hK
-
-theorem natCard_sq_le_of_isotropic_subgroup_units (L : Type w) [CommRing L] [IsDomain L]
-    (S : Subgroup Lˣ) (β : V →+ V →+ Additive S) (hβ : ∀ v, β v = 0 → v = 0)
-    (K : AddSubgroup V) (hK : ∀ k ∈ K, ∀ k' ∈ K, β k k' = 0) :
-    Nat.card K ^ 2 ≤ Nat.card V :=
-  natCard_sq_le_of_isotropic (encard_torsion_additive_subgroup_units_le L S) β hβ K hK
 
 end Pairing
 

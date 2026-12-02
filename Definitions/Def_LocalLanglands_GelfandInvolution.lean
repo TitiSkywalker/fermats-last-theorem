@@ -58,9 +58,6 @@ theorem map_inv (x : G) : τ x⁻¹ = (τ x)⁻¹ := by
   have h : τ x⁻¹ * τ x = 1 := by rw [← hτ.map_mul, mul_inv_cancel, hτ.map_one]
   exact eq_inv_of_mul_eq_one_left h
 
-theorem bijective : Function.Bijective τ :=
-  Function.Involutive.bijective hτ.involutive
-
 theorem apply_tau (f : HeckeAlgebra U R₀) (x : G) : (f : G → R₀) (τ x) = (f : G → R₀) x :=
   apply_eq_of_mem_doubleCoset f (hτ.mem_doubleCoset x)
 

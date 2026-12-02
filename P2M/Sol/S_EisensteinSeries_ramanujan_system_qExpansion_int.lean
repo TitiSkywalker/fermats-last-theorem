@@ -60,9 +60,6 @@ theorem PolyGrowth.summable {a : ℕ → ℂ} (ha : PolyGrowth a) (τ : ℍ) :
     Summable fun n => a n * 𝕢₁ τ ^ n :=
   (ha.summable_norm τ).of_norm
 
-theorem PolyGrowth.of_le {a : ℕ → ℂ} (C : ℝ) (k : ℕ) (hC : 0 ≤ C)
-    (h : ∀ n, ‖a n‖ ≤ C * ((n : ℝ) + 1) ^ k) : PolyGrowth a := ⟨C, k, hC, h⟩
-
 theorem PolyGrowth.theta {a : ℕ → ℂ} (ha : PolyGrowth a) : PolyGrowth fun n => (n : ℂ) * a n := by
   obtain ⟨C, k, hC, h⟩ := ha
   refine ⟨C, k + 1, hC, fun n => ?_⟩
@@ -92,11 +89,6 @@ theorem PolyGrowth.eisenstein (c : ℂ) (k : ℕ) :
           gcongr; exact sigma_le_succ_pow k n
       _ ≤ (‖c‖ + 1) * ((n : ℝ) + 1) ^ (k + 1) := by
           gcongr; linarith
-
-theorem IsQS.add {a b : ℕ → ℂ} {f g : ℍ → ℂ} (hf : IsQS a f) (hg : IsQS b g) :
-    IsQS (fun n => a n + b n) (fun τ => f τ + g τ) := by
-  intro τ
-  simpa [add_mul] using (hf τ).add (hg τ)
 
 theorem IsQS.sub {a b : ℕ → ℂ} {f g : ℍ → ℂ} (hf : IsQS a f) (hg : IsQS b g) :
     IsQS (fun n => a n - b n) (fun τ => f τ - g τ) := by

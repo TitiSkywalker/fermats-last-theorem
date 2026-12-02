@@ -217,9 +217,6 @@ theorem mem_modulusPrimes {𝔣 : Ideal (𝓞 F)} (h𝔣 : 𝔣 ≠ ⊥) (v : He
     v ∈ modulusPrimes F 𝔣 ↔ v.asIdeal ∣ 𝔣 := by
   rw [modulusPrimes, dif_neg h𝔣, Set.Finite.mem_toFinset, Set.mem_setOf_eq]
 
-theorem modulusPrimes_bot : modulusPrimes F ⊥ = ∅ := by
-  rw [modulusPrimes, dif_pos rfl]
-
 abbrev LocalGaussFactor (𝔣 : Ideal (𝓞 F)) (𝔭 : HeightOneSpectrum (𝓞 F)) : Type :=
   ((𝔭.adicCompletionIntegers F) ⧸
     (IsLocalRing.maximalIdeal (𝔭.adicCompletionIntegers F))
@@ -366,81 +363,6 @@ private theorem unitIdele_inv_snd_apply_of_mem (𝔣 : Ideal (𝓞 F))
   have h := inv_snd_apply_mul_snd_apply F (unitIdele F 𝔣 r) 𝔭
   rw [unitIdele_snd_apply_of_mem F 𝔣 r h𝔭] at h
   exact eq_inv_of_mul_eq_one_left h
-
-theorem eta_unitIdele_eq_of_mk_eq (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (𝔣 : Ideal (𝓞 F))
-    (hmod : HeckeCharacter.AdmitsModulus F η 𝔣)
-    {r r' : ∀ 𝔭 : modulusPrimes F 𝔣, (𝔭.1.adicCompletionIntegers F)ˣ}
-    (h : ∀ 𝔭 : modulusPrimes F 𝔣,
-      Ideal.Quotient.mk ((IsLocalRing.maximalIdeal (𝔭.1.adicCompletionIntegers F))
-          ^ (HeckeCharacter.idealMultiplicity F 𝔭.1 𝔣))
-        ((r 𝔭 : (𝔭.1.adicCompletionIntegers F)ˣ) : 𝔭.1.adicCompletionIntegers F)
-      = Ideal.Quotient.mk ((IsLocalRing.maximalIdeal (𝔭.1.adicCompletionIntegers F))
-          ^ (HeckeCharacter.idealMultiplicity F 𝔭.1 𝔣))
-        ((r' 𝔭 : (𝔭.1.adicCompletionIntegers F)ˣ) : 𝔭.1.adicCompletionIntegers F)) :
-    η (unitIdele F 𝔣 r) = η (unitIdele F 𝔣 r') := by
-
-  have hsnd : ∀ w : HeightOneSpectrum (𝓞 F),
-      ((unitIdele F 𝔣 r * (unitIdele F 𝔣 r')⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 w
-        = ((unitIdele F 𝔣 r : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 w
-          * (((unitIdele F 𝔣 r')⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 w :=
-    fun _ => rfl
-  have harch : ((unitIdele F 𝔣 r * (unitIdele F 𝔣 r')⁻¹ : (AdeleRing (𝓞 F) F)ˣ)
-      : AdeleRing (𝓞 F) F).1 = 1 := by
-    have e : ((unitIdele F 𝔣 r * (unitIdele F 𝔣 r')⁻¹ : (AdeleRing (𝓞 F) F)ˣ)
-          : AdeleRing (𝓞 F) F).1
-        = ((unitIdele F 𝔣 r : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1
-          * (((unitIdele F 𝔣 r')⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 := rfl
-    rw [e, unitIdele_fst, unitIdele_inv_fst, mul_one]
-  have hunit : ∀ w : HeightOneSpectrum (𝓞 F),
-      Valued.v (((unitIdele F 𝔣 r * (unitIdele F 𝔣 r')⁻¹ : (AdeleRing (𝓞 F) F)ˣ)
-        : AdeleRing (𝓞 F) F).2 w) = 1 := fun w => by
-    rw [hsnd, map_mul, valued_unitIdele_snd_apply, valued_unitIdele_inv_snd_apply, mul_one]
-  have hcong : ∀ w : HeightOneSpectrum (𝓞 F),
-      Valued.v (((unitIdele F 𝔣 r * (unitIdele F 𝔣 r')⁻¹ : (AdeleRing (𝓞 F) F)ˣ)
-          : AdeleRing (𝓞 F) F).2 w - 1)
-        ≤ WithZero.exp (-(HeckeCharacter.idealMultiplicity F w 𝔣 : ℤ)) := fun w => by
-    rw [hsnd]
-    by_cases hw : w ∈ modulusPrimes F 𝔣
-    · rw [unitIdele_snd_apply_of_mem F 𝔣 r hw, unitIdele_inv_snd_apply_of_mem F 𝔣 r' hw]
-      have hy : Valued.v (((r' ⟨w, hw⟩ : (w.adicCompletionIntegers F)ˣ)
-          : w.adicCompletionIntegers F) : w.adicCompletion F) = 1 := valued_units_coe F w _
-      have hy0 : (((r' ⟨w, hw⟩ : (w.adicCompletionIntegers F)ˣ)
-          : w.adicCompletionIntegers F) : w.adicCompletion F) ≠ 0 :=
-        (Valuation.ne_zero_iff _).mp (by rw [hy]; exact one_ne_zero)
-      rw [show (((r ⟨w, hw⟩ : (w.adicCompletionIntegers F)ˣ) : w.adicCompletionIntegers F)
-            : w.adicCompletion F)
-          * ((((r' ⟨w, hw⟩ : (w.adicCompletionIntegers F)ˣ) : w.adicCompletionIntegers F)
-            : w.adicCompletion F))⁻¹ - 1
-        = ((((r ⟨w, hw⟩ : (w.adicCompletionIntegers F)ˣ) : w.adicCompletionIntegers F)
-            : w.adicCompletion F)
-          - (((r' ⟨w, hw⟩ : (w.adicCompletionIntegers F)ˣ) : w.adicCompletionIntegers F)
-            : w.adicCompletion F))
-          * ((((r' ⟨w, hw⟩ : (w.adicCompletionIntegers F)ˣ) : w.adicCompletionIntegers F)
-            : w.adicCompletion F))⁻¹ from by rw [sub_mul, mul_inv_cancel₀ hy0],
-        map_mul, map_inv₀, hy, inv_one, mul_one]
-      exact valued_coe_sub_le_of_mk_eq F w (h ⟨w, hw⟩)
-    · rw [unitIdele_snd_apply_of_not_mem F 𝔣 r hw, unitIdele_inv_snd_apply_of_not_mem F 𝔣 r' hw,
-        mul_one, sub_self, map_zero]
-      exact zero_le'
-  have hη : η (unitIdele F 𝔣 r * (unitIdele F 𝔣 r')⁻¹) = 1 :=
-    hmod _ harch fun w => ⟨hunit w, hcong w⟩
-  rwa [map_mul, map_inv, mul_inv_eq_one] at hη
-
-theorem gaussWt_eq_of_mk_eq (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (𝔣 : Ideal (𝓞 F))
-    (hmod : HeckeCharacter.AdmitsModulus F η 𝔣) (u : GaussIndex F 𝔣)
-    (r : ∀ 𝔭 : modulusPrimes F 𝔣, (𝔭.1.adicCompletionIntegers F)ˣ)
-    (hr : ∀ 𝔭 : modulusPrimes F 𝔣,
-      Ideal.Quotient.mk ((IsLocalRing.maximalIdeal (𝔭.1.adicCompletionIntegers F))
-          ^ (HeckeCharacter.idealMultiplicity F 𝔭.1 𝔣))
-        ((r 𝔭 : (𝔭.1.adicCompletionIntegers F)ˣ) : 𝔭.1.adicCompletionIntegers F)
-      = ((u 𝔭 : LocalGaussFactor F 𝔣 𝔭.1) : 𝔭.1.adicCompletionIntegers F
-          ⧸ (IsLocalRing.maximalIdeal (𝔭.1.adicCompletionIntegers F))
-            ^ (HeckeCharacter.idealMultiplicity F 𝔭.1 𝔣))) :
-    gaussWt F η 𝔣 u = ((η (unitIdele F 𝔣 r) : ℂˣ) : ℂ) := by
-  unfold gaussWt
-  rw [gaussUnitIdele_eq]
-  congr 1
-  exact eta_unitIdele_eq_of_mk_eq F η 𝔣 hmod fun 𝔭 => (mk_coe_gaussRep F 𝔣 u 𝔭).trans (hr 𝔭).symm
 
 private theorem gaussSumFn_one_const (𝔣 : Ideal (𝓞 F)) (g : AdelicGL2 (𝓞 F) F) :
     gaussSumFn F 1 𝔣 (fun _ => 1) g = (Fintype.card (GaussIndex F 𝔣) : ℂ) := by

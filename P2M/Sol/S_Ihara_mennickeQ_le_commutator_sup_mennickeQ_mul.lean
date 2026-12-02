@@ -65,16 +65,6 @@ def mennickeB : SL(2, ℤ) :=
 theorem mennickeB_coe :
     ((mennickeB : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![0, 1; -1, 0] := rfl
 
-theorem mennickeB_inv_eq :
-    (mennickeB)⁻¹ =
-      (⟨!![0, -1; 1, 0], by norm_num [Matrix.det_fin_two_of]⟩ : SL(2, ℤ)) := by
-  apply inv_eq_of_mul_eq_one_right
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul]
-  show (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) ℤ) * !![0, -1; 1, 0] = _
-  rw [Matrix.mul_fin_two, Matrix.SpecialLinearGroup.coe_one, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
 theorem slToAway_mennickeB_coe :
     ((slToAway q mennickeB : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![0, 1; -1, 0] := by

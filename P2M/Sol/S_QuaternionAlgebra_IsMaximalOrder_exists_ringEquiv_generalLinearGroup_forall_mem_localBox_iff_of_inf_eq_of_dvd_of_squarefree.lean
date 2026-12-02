@@ -82,16 +82,6 @@ variable {a b : ℚ} {q' : ℕ}
 theorem isEichlerOrder_one {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsMaximalOrder Λ) : IsEichlerOrder Λ 1 :=
   ⟨Λ, Λ, hΛ, hΛ, (inf_idem Λ).symm, AddSubgroup.relIndex_self _⟩
 
-theorem one_mem_localBox {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : (1 : ℍ[ℚ, a, b]) ∈ X) (v : HOS) :
-    (1 : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox X v := by
-  rw [Algebra.TensorProduct.one_def]
-  exact AddSubgroup.subset_closure ⟨1, hX, 1, one_mem _, rfl⟩
-
-theorem one_mem_localBoxUnits {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : (1 : ℍ[ℚ, a, b]) ∈ X) (v : HOS) :
-    (1 : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) ∈ Submodule.localBoxUnits X v := by
-  rw [Submodule.mem_localBoxUnits_iff, inv_one, Units.val_one]
-  exact ⟨one_mem_localBox hX v, one_mem_localBox hX v⟩
-
 theorem relIndex_localBox_inf_eq_pow_factorization [Fact q'.Prime]
     (hdef : IsDefiniteRamifiedExactlyAt a b q')
     {Λ Λ₂ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsMaximalOrder Λ) (hΛ₂ : IsMaximalOrder Λ₂)

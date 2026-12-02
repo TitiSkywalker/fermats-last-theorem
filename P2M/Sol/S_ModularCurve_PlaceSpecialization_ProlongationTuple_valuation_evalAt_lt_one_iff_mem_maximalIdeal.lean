@@ -47,9 +47,6 @@ private noncomputable def _root_.AlgebraicCurve.Place.evalRingHom (hv : v.IsRati
   map_add' a b := by rw [AddMemClass.coe_add, v.evalAt_add_of_mem hv (hB _ a.2) (hB _ b.2)]
 
 p2m_export "AlgebraicCurve.Place" "evalRingHom"
-theorem evalRingHom_apply (hv : v.IsRational) (B : Subring F) (hB : ∀ g ∈ B, g ∈ v.toValuationSubring) (g : B) :
-    v.evalRingHom hv B hB g = v.evalAt (g : F) := rfl
-
 end AlgebraicCurve.Place
 
 theorem isField_of_forall_exists_pow_eq_self {S : Type*} [CommRing S] [IsDomain S]

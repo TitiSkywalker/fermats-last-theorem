@@ -90,8 +90,6 @@ def chartMap : chartAlgFin A K₁ j₁ →ₐ[A] chartAlgFin A K j :=
     show IsIntegral (Algebra.adjoin A ({j} : Set K)) (ι (x : K₁))
     exact hx.map_of_comp_eq (adjoinMap ι j₁ j hιj).toRingHom (ι : K₁ →+* K) (by ext; rfl))
 
-theorem coe_chartMap (x : chartAlgFin A K₁ j₁) : ((chartMap ι j₁ j hιj x : chartAlgFin A K j) : K) = ι x := rfl
-
 end Incl
 
 end CrossAux

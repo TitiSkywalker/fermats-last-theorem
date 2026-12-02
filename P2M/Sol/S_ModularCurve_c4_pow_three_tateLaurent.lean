@@ -110,9 +110,6 @@ private theorem j_tateLaurent (K : Type*) [CommRing K] :
   rw [WeierstrassCurve.j, c₄_pow_three_tateLaurent K, ← WeierstrassCurve.coe_Δ',
     mul_comm (jqModC K), Units.inv_mul_cancel_left]
 
-theorem j_tateLaurent_rat : (tateLaurent ℚ).j = jq := by
-  rw [j_tateLaurent ℚ, jqModC_rat]
-
 private theorem j_map_qExpand_tateLaurent (K : Type*) [CommRing K] (N : ℕ) [NeZero N] :
     ((tateLaurent K).map (qExpand K N)).j = jqNModC K N := by
   rw [WeierstrassCurve.map_j, j_tateLaurent K, jqNModC]

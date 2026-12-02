@@ -107,9 +107,6 @@ noncomputable def T'' :
       rw [NumberField.PlaceDecomp.coe_smul_units, Units.coe_map, Units.coe_map, NumberField.PlaceDecomp.coe_smul_units]
       exact transport_smul H w σ x _⟩
 
-theorem T''_apply (u : (w.adicCompletion F)ˣ) :
-    ((Additive.toMul ((T'' H w σ).hom (Additive.ofMul u)) : ((σ • w).adicCompletion F)ˣ) : (σ • w).adicCompletion F) = transport σ rfl (u : w.adicCompletion F) := rfl
-
 end NumberField.PlaceDecomp.ConjSubgroupOfProof
 
 theorem solution

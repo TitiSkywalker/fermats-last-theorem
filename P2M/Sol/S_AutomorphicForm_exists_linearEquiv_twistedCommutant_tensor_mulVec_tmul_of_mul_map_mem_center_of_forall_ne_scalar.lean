@@ -81,9 +81,6 @@ def colLin (S R : Type) [CommSemiring S] [CommSemiring R] [Algebra S R] (b : Fin
   map_add' X Y := Matrix.add_mulVec X Y b
   map_smul' s X := Matrix.smul_mulVec s X b
 
-theorem colLin_apply (S R : Type) [CommSemiring S] [CommSemiring R] [Algebra S R] (b : Fin 2 → R)
-    (X : Matrix (Fin 2) (Fin 2) R) : colLin S R b X = X.mulVec b := rfl
-
 noncomputable def Theta : A ⊗[K] Matrix (Fin 2) (Fin 2) L ≃ₗ[A] Matrix (Fin 2) (Fin 2) (L ⊗[K] A) :=
   (LinearEquiv.baseChange K A _ _ (Matrix.ofLinearEquiv K).symm) ≪≫ₗ
   (TensorProduct.piRight K A A (fun _ : Fin 2 => Fin 2 → L)) ≪≫ₗ

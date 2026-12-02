@@ -86,9 +86,6 @@ scoped instance continuousSMul_RF : ContinuousSMul ℝ (F K) :=
 theorem algebraMap_FE_apply (a : F K) :
     algebraMap (F K) (E K L) a = (1 : L) ⊗ₜ a := rfl
 
-theorem algebraMap_RE_eq :
-    algebraMap ℝ (E K L) = (algebraMap (F K) (E K L)).comp (algebraMap ℝ (F K)) := rfl
-
 scoped instance isScalarTower_RFE : IsScalarTower ℝ (F K) (E K L) :=
   IsScalarTower.of_algebraMap_eq (R := ℝ) (S := F K) (A := E K L) fun _ => rfl
 
@@ -145,15 +142,8 @@ theorem continuous_algebraMap_FE : Continuous (algebraMap (F K) (E K L)) :=
 theorem continuous_proj : Continuous (proj K L) :=
   IsModuleTopology.continuous_of_linearMap (proj K L)
 
-theorem injective_algebraMap_FE (h2 : Module.finrank K L = 2) : Function.Injective (algebraMap (F K) (E K L)) :=
-  Function.LeftInverse.injective (g := proj K L) fun a => proj_algebraMap K L h2 a
-
 def iotaM : Matrix (Fin 2) (Fin 2) (F K) →ₗ[ℝ] Matrix (Fin 2) (Fin 2) (E K L) :=
   ((Algebra.linearMap (F K) (E K L)).restrictScalars ℝ).mapMatrix
-
-theorem iotaM_apply (Y : Matrix (Fin 2) (Fin 2) (F K)) :
-    iotaM K L Y = Y.map (Algebra.TensorProduct.includeRight :
-      InfiniteAdeleRing K →ₐ[K] L ⊗[K] InfiniteAdeleRing K) := rfl
 
 theorem iotaM_apply' (Y : Matrix (Fin 2) (Fin 2) (F K)) :
     iotaM K L Y = (algebraMap (F K) (E K L)).mapMatrix Y := rfl

@@ -339,12 +339,6 @@ theorem dirichlet_pow_totient (ε : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ 
 
 theorem totient_ne_zero : Nat.totient M ≠ 0 := (Nat.totient_pos.2 (NeZero.pos M)).ne'
 
-theorem dirichlet_ne_zero (ε : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
-    ε (ℓ : ZMod M) ≠ 0 := fun h0 => by
-  have h := dirichlet_pow_totient ε hℓ
-  rw [h0, zero_pow totient_ne_zero] at h
-  exact zero_ne_one h
-
 theorem conj_dirichlet (ε : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
     conj (ε (ℓ : ZMod M)) = (ε (ℓ : ZMod M))⁻¹ :=
   (Complex.inv_eq_conj (Complex.norm_eq_one_of_pow_eq_one (dirichlet_pow_totient ε hℓ)

@@ -32,9 +32,6 @@ noncomputable def T (q : Nat.Primes) (N : ℕ) : Subgroup (primeLocalGaloisGroup
   (((IntermediateField.adjoin ℚ_[(q : ℕ)] {ζ : PadicAlgCl (q : ℕ) | ζ ^ ((q : ℕ) ^ N - 1) = 1}).fixingSubgroup
       : Subgroup (PadicAlgCl (q : ℕ) ≃ₐ[ℚ_[(q : ℕ)]] PadicAlgCl (q : ℕ))) : Subgroup (primeLocalGaloisGroup q))
 
-noncomputable def UN (q : Nat.Primes) (S : Subgroup (primeLocalGaloisGroup q)) (N : ℕ) : Subgroup S :=
-  Subgroup.comap S.subtype (T q N)
-
 universe w
 variable {k Γ : Type w} [CommRing k] [Group Γ]
 
@@ -61,12 +58,6 @@ theorem restrict_mem_levelCocycles₂ (U : Subgroup Γ) (M : Rep.{w} k Γ) {b : 
     (hb : b ∈ levelCocycles₂ r M) :
     (fun g : U × U => b ((g.1 : Γ), (g.2 : Γ))) ∈ levelCocycles₂ (r.comp U.subtype) (Rep.res U.subtype M) :=
   cochainsPullPush₂_mem_levelCocycles₂ (rH := r) (rG := r.comp U.subtype) (A := M) (B := Rep.res U.subtype M)
-    U.subtype (fun _ => rfl) LinearMap.id (fun _ _ => rfl) hb
-
-theorem restrict_mem_levelCoboundaries₂ (U : Subgroup Γ) (M : Rep.{w} k Γ) {b : Γ × Γ → M}
-    (hb : b ∈ levelCoboundaries₂ r M) :
-    (fun g : U × U => b ((g.1 : Γ), (g.2 : Γ))) ∈ levelCoboundaries₂ (r.comp U.subtype) (Rep.res U.subtype M) :=
-  cochainsPullPush₂_mem_levelCoboundaries₂ (rH := r) (rG := r.comp U.subtype) (A := M) (B := Rep.res U.subtype M)
     U.subtype (fun _ => rfl) LinearMap.id (fun _ _ => rfl) hb
 
 theorem push_mem_levelCocycles₂ {M M' : Rep.{w} k Γ} (f : M ⟶ M') {b : Γ × Γ → M}

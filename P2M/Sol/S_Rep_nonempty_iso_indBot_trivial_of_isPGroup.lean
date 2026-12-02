@@ -64,9 +64,6 @@ noncomputable def toZModRep {P : Type*} [Group P] (p : ℕ) {Q : Type*} [AddComm
   map_one' := by apply LinearMap.ext; intro x; simp
   map_mul' g h := by apply LinearMap.ext; intro x; simp
 
-lemma toZModRep_apply {P : Type*} [Group P] (p : ℕ) {Q : Type*} [AddCommGroup Q] [Module (ZMod p) Q]
-    (σ : Representation ℤ P Q) (g : P) (x : Q) : toZModRep p σ g x = σ g x := rfl
-
 lemma ker_le_ker_toZModRep {P : Type*} [Group P] (p : ℕ) {Q : Type*} [AddCommGroup Q] [Module (ZMod p) Q]
     (σ : Representation ℤ P Q) (x : Q) (hx : x ∈ Coinvariants.ker σ) : x ∈ Coinvariants.ker (toZModRep p σ) := by
   refine Submodule.span_induction ?_ (Submodule.zero_mem _) (fun a b _ _ ha hb => Submodule.add_mem _ ha hb)

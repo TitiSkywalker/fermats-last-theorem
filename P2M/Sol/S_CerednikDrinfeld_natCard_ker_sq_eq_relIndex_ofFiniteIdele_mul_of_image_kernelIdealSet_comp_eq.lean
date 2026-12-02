@@ -133,57 +133,6 @@ theorem natCard_addMonoidHom_zmod (A : Type*) [AddCommGroup A] [Finite A] (n : �
   refine Finset.prod_congr rfl fun i _ => ?_
   rw [natCard_zmod_addMonoidHom, natCard_nsmul_eq_zero_zmod (hdvd i), Nat.card_zmod]
 
-theorem natCard_addMonoidHom_prod (A B C : Type*) [AddCommGroup A] [AddCommGroup B] [AddCommGroup C] :
-    Nat.card (A →+ B × C) = Nat.card (A →+ B) * Nat.card (A →+ C) := by
-  rw [← Nat.card_prod]
-  exact Nat.card_congr
-    { toFun := fun f => ((AddMonoidHom.fst B C).comp f, (AddMonoidHom.snd B C).comp f)
-      invFun := fun g => g.1.prod g.2
-      left_inv := fun f => by ext a <;> rfl
-      right_inv := fun g => by ext a <;> rfl }
-
-theorem exists_addMonoidHom_zmod_apply_ne_zero (A : Type*) [AddCommGroup A] [Finite A] (n : ℕ) [NeZero n]
-    (hA : ∀ a : A, n • a = 0) {a : A} (ha : a ≠ 0) : ∃ f : A →+ ZMod n, f a ≠ 0 := by
-  classical
-  by_contra hcon
-  push Not at hcon
-
-  let Q := A ⧸ AddSubgroup.zmultiples a
-  have hQ : ∀ q : Q, n • q = 0 := by
-    intro q
-    obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective q
-    rw [← QuotientAddGroup.mk_nsmul, hA, QuotientAddGroup.mk_zero]
-  have hcard : Nat.card (A →+ ZMod n) = Nat.card (Q →+ ZMod n) := by
-    refine Nat.card_congr
-      { toFun := fun f => QuotientAddGroup.lift _ f (by
-          intro x hx
-          obtain ⟨k, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hx
-          rw [AddMonoidHom.mem_ker, map_zsmul, hcon f, zsmul_zero])
-        invFun := fun g => g.comp (QuotientAddGroup.mk' _)
-        left_inv := fun f => by ext x; rfl
-        right_inv := fun g => by ext x; rfl }
-  rw [natCard_addMonoidHom_zmod A n hA, natCard_addMonoidHom_zmod Q n hQ] at hcard
-  have hlag := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup (AddSubgroup.zmultiples a)
-  rw [← hcard, Nat.card_zmultiples] at hlag
-  have hpos : 0 < Nat.card A := Nat.card_pos
-  have hord : 1 < addOrderOf a := by
-    rcases Nat.lt_or_ge 1 (addOrderOf a) with h | h
-    · exact h
-    · exfalso
-      have hfin : 0 < addOrderOf a := addOrderOf_pos a
-      have : addOrderOf a = 1 := by omega
-      exact ha (AddMonoid.addOrderOf_eq_one_iff.mp this)
-  nlinarith
-
-theorem bijective_of_injective_of_natCard_eq {α β : Type*} [Finite α] [Finite β] (f : α → β)
-    (hf : Function.Injective f) (h : Nat.card α = Nat.card β) : Function.Bijective f := by
-  obtain ⟨e⟩ : Nonempty (β ≃ α) := Finite.card_eq.mp h.symm
-  have hg : Function.Injective (e ∘ f) := e.injective.comp hf
-  have hgs : Function.Surjective (e ∘ f) := Finite.surjective_of_injective hg
-  refine ⟨hf, fun b => ?_⟩
-  obtain ⟨a, ha⟩ := hgs (e b)
-  exact ⟨a, e.injective ha⟩
-
 end Ws47.CharCount
 
 set_option autoImplicit false
@@ -377,16 +326,6 @@ theorem snd_comp_mem_rowSpace {σ : V →+ ZMod n × ZMod n} (hσ : σ ∈ L) :
     (AddMonoidHom.snd _ _).comp σ ∈ rowSpace L := by
   rw [mem_rowSpace, ← AddMonoidHom.comp_assoc]; exact hL _ _ hσ
 
-theorem mem_iff_rows (σ : V →+ ZMod n × ZMod n) :
-    σ ∈ L ↔ (AddMonoidHom.fst _ _).comp σ ∈ rowSpace L ∧ (AddMonoidHom.snd _ _).comp σ ∈ rowSpace L := by
-  refine ⟨fun h => ⟨fst_comp_mem_rowSpace L hL h, snd_comp_mem_rowSpace L hL h⟩, ?_⟩
-  rintro ⟨h1, h2⟩
-  have : σ = (AddMonoidHom.inl _ _).comp ((AddMonoidHom.fst _ _).comp σ) +
-      (AddMonoidHom.inr _ _).comp ((AddMonoidHom.snd _ _).comp σ) := by
-    ext v <;> simp
-  rw [this]
-  exact L.add_mem h1 (inr_comp_mem_of_mem_rowSpace L hL h2)
-
 theorem iInf_ker_eq :
     (⨅ σ ∈ L, AddMonoidHom.ker σ) = ⨅ f ∈ rowSpace L, AddMonoidHom.ker f := by
   apply le_antisymm
@@ -481,17 +420,6 @@ section Main
 
 variable {n : ℕ} [NeZero n] {V : Type} [AddCommGroup V] [Finite V]
 
-theorem mem_of_iInf_ker_le (hCC : CharCountHyp n) (hV : ∀ v : V, n • v = 0)
-    (L : AddSubgroup (V →+ ZMod n × ZMod n))
-    (hL : ∀ (α : ZMod n × ZMod n →+ ZMod n × ZMod n) (σ : V →+ ZMod n × ZMod n), σ ∈ L → α.comp σ ∈ L)
-    (σ : V →+ ZMod n × ZMod n) (hσ : (⨅ τ ∈ L, AddMonoidHom.ker τ) ≤ AddMonoidHom.ker σ) : σ ∈ L := by
-  rw [iInf_ker_eq L hL] at hσ
-  obtain ⟨hdual, -⟩ := dual_rowSpace hCC hV (rowSpace L)
-  rw [mem_iff_rows L hL]
-  constructor
-  · apply hdual; intro v hv; rw [AddMonoidHom.mem_ker, AddMonoidHom.comp_apply, (AddMonoidHom.mem_ker).mp (hσ hv)]; rfl
-  · apply hdual; intro v hv; rw [AddMonoidHom.mem_ker, AddMonoidHom.comp_apply, (AddMonoidHom.mem_ker).mp (hσ hv)]; rfl
-
 omit [NeZero n] [Finite V] in
 
 theorem natCard_eq_sq_rowSpace (L : AddSubgroup (V →+ ZMod n × ZMod n))
@@ -548,31 +476,6 @@ section Group
 
 variable {A B C : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
 
-theorem natCard_ker_comp (f : A →+ B) (hf : Function.Surjective f) (g : B →+ C) :
-    Nat.card (g.comp f).ker = Nat.card f.ker * Nat.card g.ker := by
-
-  let φ : (g.comp f).ker →+ g.ker :=
-    { toFun := fun x => ⟨f x.1, by
-        have := x.2; rw [AddMonoidHom.mem_ker] at this ⊢; exact this⟩
-      map_zero' := Subtype.ext (by simp)
-      map_add' := fun x y => Subtype.ext (by simp) }
-  have hφsurj : Function.Surjective φ := by
-    rintro ⟨y, hy⟩
-    obtain ⟨x, rfl⟩ := hf y
-    exact ⟨⟨x, by rw [AddMonoidHom.mem_ker, AddMonoidHom.comp_apply]; exact hy⟩, rfl⟩
-  have hker : Nat.card φ.ker = Nat.card f.ker := by
-    refine Nat.card_congr
-      { toFun := fun x => ⟨x.1.1, by
-          have h := x.2; rw [AddMonoidHom.mem_ker] at h
-          exact (AddMonoidHom.mem_ker).mpr (congrArg Subtype.val h)⟩
-        invFun := fun x => ⟨⟨x.1, by
-          rw [AddMonoidHom.mem_ker, AddMonoidHom.comp_apply, (AddMonoidHom.mem_ker).mp x.2, map_zero]⟩,
-          by rw [AddMonoidHom.mem_ker]; exact Subtype.ext ((AddMonoidHom.mem_ker).mp x.2)⟩
-        left_inv := fun x => rfl
-        right_inv := fun x => rfl }
-  rw [AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup φ.ker, hker,
-    Nat.card_congr (QuotientAddGroup.quotientKerEquivOfSurjective φ hφsurj).toEquiv, Nat.mul_comm]
-
 end Group
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47 P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47.TorsRestrict"
 
@@ -602,112 +505,6 @@ theorem natCard_torsion_eq_sq (E : WeierstrassCurve κ) [E.IsElliptic] (n : ℕ)
   refine ⟨⟨P, hinj ?_⟩, Subtype.ext hP⟩
   rw [map_nsmul, hP, Q.2, map_zero]
 
-theorem isAddCyclic_of_forall_not_torsion_le (E : WeierstrassCurve κ) [E.IsElliptic]
-    (K : AddSubgroup E.toAffine.Point) [Finite K]
-    (hchar : ∀ p : ℕ, p.Prime → p ∣ Nat.card K → (p : κ) ≠ 0)
-    (hprim : ∀ p : ℕ, p.Prime → p ∣ Nat.card K → ¬ ∀ P : E.toAffine.Point, p • P = 0 → P ∈ K) :
-    IsAddCyclic K := by
-  classical
-
-  let T : ℕ → AddSubgroup E.toAffine.Point := fun n =>
-    { carrier := {P | P ∈ K ∧ n • P = 0}
-      zero_mem' := ⟨K.zero_mem, by simp⟩
-      add_mem' := fun {x y} hx hy => ⟨K.add_mem hx.1 hy.1, by rw [nsmul_add, hx.2, hy.2, add_zero]⟩
-      neg_mem' := fun {x} hx => ⟨K.neg_mem hx.1, by rw [smul_neg, hx.2, neg_zero]⟩ }
-  have hTmem : ∀ n P, P ∈ T n ↔ P ∈ K ∧ n • P = 0 := fun n P => Iff.rfl
-  have hTle : ∀ n, T n ≤ K := fun n P hP => hP.1
-  haveI hTfin : ∀ n, Finite (T n) := fun n => Finite.of_injective _ (AddSubgroup.inclusion_injective (hTle n))
-
-  have hprime : ∀ p : ℕ, p.Prime → p ∣ Nat.card K → Nat.card (T p) ≤ p := by
-    intro p hp hpK
-    let Ep : AddSubgroup E.toAffine.Point :=
-      { carrier := {P | p • P = 0}
-        zero_mem' := by simp
-        add_mem' := fun {x y} hx hy => by
-          simp only [Set.mem_setOf_eq] at *; rw [nsmul_add, hx, hy, add_zero]
-        neg_mem' := fun {x} hx => by simp only [Set.mem_setOf_eq] at *; rw [smul_neg, hx, neg_zero] }
-    have hEp : Nat.card Ep = p ^ 2 := by
-      rw [← natCard_torsion_eq_sq E p (hchar p hp hpK)]
-      exact Nat.card_congr (Equiv.refl _)
-    haveI : Finite Ep := Nat.finite_of_card_ne_zero (by rw [hEp]; exact pow_ne_zero 2 hp.ne_zero)
-    have hle : T p ≤ Ep := fun P hP => hP.2
-    have hdvd : Nat.card (T p) ∣ p ^ 2 := hEp ▸ AddSubgroup.card_dvd_of_le hle
-    have hne : Nat.card (T p) ≠ p ^ 2 := by
-      intro h
-      apply hprim p hp hpK
-      intro P hP
-      have heq : T p = Ep := AddSubgroup.eq_of_le_of_card_ge hle (by rw [h, hEp])
-      have : P ∈ T p := by rw [heq]; exact hP
-      exact this.1
-    obtain ⟨i, hi, hcard⟩ := (Nat.dvd_prime_pow hp).mp hdvd
-    interval_cases i
-    · rw [hcard, pow_zero]; exact hp.one_lt.le
-    · rw [hcard, pow_one]
-    · exact absurd hcard hne
-
-  have hall : ∀ g : ℕ, 0 < g → (∀ p : ℕ, p.Prime → p ∣ g → p ∣ Nat.card K) → Nat.card (T g) ≤ g := by
-    intro g
-    induction g using Nat.strong_induction_on with
-    | _ g ih =>
-      intro hg hgK
-      by_cases hg1 : g = 1
-      · subst hg1
-        have : T 1 = ⊥ := by
-          rw [eq_bot_iff]; intro P hP; exact (AddSubgroup.mem_bot).mpr (by simpa using hP.2)
-        rw [this, AddSubgroup.card_bot]
-      obtain ⟨p, hp, hpg⟩ := Nat.exists_prime_and_dvd hg1
-      obtain ⟨g', rfl⟩ := hpg
-      have hg' : 0 < g' := Nat.pos_of_mul_pos_left hg
-      have hlt : g' < p * g' := lt_mul_left hg' hp.one_lt
-      let f : T (p * g') →+ T p :=
-        { toFun := fun P => ⟨g' • P.1, ⟨K.nsmul_mem P.2.1 g', by
-              have h : (p * g') • (P : E.toAffine.Point) = 0 := P.2.2
-              rwa [smul_smul]⟩⟩
-          map_zero' := Subtype.ext (by simp)
-          map_add' := fun x y => Subtype.ext (by simp) }
-      have hkerle : Nat.card f.ker ≤ Nat.card (T g') := by
-        refine Nat.card_le_card_of_injective (fun P => (⟨P.1.1, ⟨P.1.2.1, ?_⟩⟩ : T g')) ?_
-        · have h := P.2; rw [AddMonoidHom.mem_ker] at h; exact congrArg Subtype.val h
-        · intro P Q h
-          have h' := congrArg (fun x : T g' => (x : E.toAffine.Point)) h
-          exact Subtype.ext (Subtype.ext h')
-      have h1 := ih g' hlt hg' (fun r hr hrg' => hgK r hr (Dvd.dvd.mul_left hrg' p))
-      have h2 := hprime p hp (hgK p hp (Dvd.intro g' rfl))
-      calc Nat.card (T (p * g')) = Nat.card f.ker * Nat.card f.range := by
-              rw [AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup f.ker,
-                Nat.card_congr (QuotientAddGroup.quotientKerEquivRange f).toEquiv, Nat.mul_comm]
-        _ ≤ Nat.card (T g') * Nat.card (T p) :=
-              Nat.mul_le_mul hkerle (Nat.card_le_card_of_injective _ (AddSubgroup.subtype_injective f.range))
-        _ ≤ g' * p := Nat.mul_le_mul h1 h2
-        _ = p * g' := Nat.mul_comm _ _
-
-  haveI : Fintype K := Fintype.ofFinite K
-  apply isAddCyclic_of_card_nsmul_eq_zero_le
-  intro n hn
-  set g := Nat.gcd n (Nat.card K) with hgdef
-  have hgpos : 0 < g := Nat.gcd_pos_of_pos_left _ hn
-  have hgle : g ≤ n := Nat.le_of_dvd hn (Nat.gcd_dvd_left _ _)
-  have hKg : ∀ a : K, n • a = 0 → g • (a : E.toAffine.Point) = 0 := by
-    intro a ha
-    have hbez : (g : ℤ) = n * Nat.gcdA n (Nat.card K) + (Nat.card K : ℕ) * Nat.gcdB n (Nat.card K) :=
-      Nat.gcd_eq_gcd_ab n (Nat.card K)
-    have h1 : n • (a : E.toAffine.Point) = 0 := by rw [← AddSubgroup.coe_nsmul, ha]; rfl
-    have h2 : (Nat.card K) • (a : E.toAffine.Point) = 0 := by
-      rw [← AddSubgroup.coe_nsmul, card_nsmul_eq_zero']; rfl
-    have : (g : ℤ) • (a : E.toAffine.Point) = 0 := by
-      rw [hbez, add_zsmul, mul_comm (n : ℤ), mul_comm ((Nat.card K : ℕ) : ℤ), mul_zsmul, mul_zsmul,
-        natCast_zsmul, natCast_zsmul, h1, h2, zsmul_zero, zsmul_zero, add_zero]
-    rwa [natCast_zsmul] at this
-  have hinj : (Finset.univ.filter fun a : K => n • a = 0).card ≤ Nat.card (T g) := by
-    rw [← Fintype.card_coe]
-    rw [Fintype.card_eq_nat_card]
-    refine Nat.card_le_card_of_injective
-      (fun a => (⟨(a.1 : E.toAffine.Point), ⟨a.1.2, hKg a.1 (Finset.mem_filter.mp a.2).2⟩⟩ : T g)) ?_
-    intro a b h
-    have h' := congrArg (fun x : T g => (x : E.toAffine.Point)) h
-    exact Subtype.ext (Subtype.ext h')
-  exact hinj.trans ((hall g hgpos (fun p hp hpg => hpg.trans (Nat.gcd_dvd_right _ _))).trans hgle)
-
 end Curve
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47 P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47.TorsRestrict"
 
@@ -715,122 +512,12 @@ section Dual
 
 variable {κ : Type} [Field κ] [DecidableEq κ]
 
-theorem dualPair_comp (W₀ W₁ W₂ : WeierstrassCurve κ)
-    (φ₁ : W₀.toAffine.Point →+ W₁.toAffine.Point) (φ₁' : W₁.toAffine.Point →+ W₀.toAffine.Point)
-    (φ₂ : W₁.toAffine.Point →+ W₂.toAffine.Point) (φ₂' : W₂.toAffine.Point →+ W₁.toAffine.Point)
-    (n₁ n₂ : ℕ)
-    (h₁ : φ₁ ∈ WeierstrassCurve.rationalHomSet κ W₀ W₁) (h₁' : φ₁' ∈ WeierstrassCurve.rationalHomSet κ W₁ W₀)
-    (h₂ : φ₂ ∈ WeierstrassCurve.rationalHomSet κ W₁ W₂) (h₂' : φ₂' ∈ WeierstrassCurve.rationalHomSet κ W₂ W₁)
-    (hd₁ : φ₁'.comp φ₁ = n₁ • AddMonoidHom.id _) (hd₁' : φ₁.comp φ₁' = n₁ • AddMonoidHom.id _)
-    (hd₂ : φ₂'.comp φ₂ = n₂ • AddMonoidHom.id _) (hd₂' : φ₂.comp φ₂' = n₂ • AddMonoidHom.id _) :
-    φ₂.comp φ₁ ∈ WeierstrassCurve.rationalHomSet κ W₀ W₂ ∧ φ₁'.comp φ₂' ∈ WeierstrassCurve.rationalHomSet κ W₂ W₀ ∧
-      (φ₁'.comp φ₂').comp (φ₂.comp φ₁) = (n₁ * n₂) • AddMonoidHom.id _ ∧
-      (φ₂.comp φ₁).comp (φ₁'.comp φ₂') = (n₁ * n₂) • AddMonoidHom.id _ := by
-  refine ⟨WeierstrassCurve.comp_mem_rationalHomSet κ W₀ W₁ W₂ h₁ h₂,
-    WeierstrassCurve.comp_mem_rationalHomSet κ W₂ W₁ W₀ h₂' h₁', ?_, ?_⟩
-  · ext P
-    show φ₁' (φ₂' (φ₂ (φ₁ P))) = (n₁ * n₂) • P
-    have e2 : φ₂' (φ₂ (φ₁ P)) = n₂ • φ₁ P := by
-      have := congrArg (fun f : W₁.toAffine.Point →+ W₁.toAffine.Point => f (φ₁ P)) hd₂; simpa using this
-    have e1 : φ₁' (φ₁ P) = n₁ • P := by
-      have := congrArg (fun f : W₀.toAffine.Point →+ W₀.toAffine.Point => f P) hd₁; simpa using this
-    rw [e2, map_nsmul, e1, ← mul_nsmul, Nat.mul_comm]
-  · ext P
-    show φ₂ (φ₁ (φ₁' (φ₂' P))) = (n₁ * n₂) • P
-    have e1 : φ₁ (φ₁' (φ₂' P)) = n₁ • φ₂' P := by
-      have := congrArg (fun f : W₁.toAffine.Point →+ W₁.toAffine.Point => f (φ₂' P)) hd₁'; simpa using this
-    have e2 : φ₂ (φ₂' P) = n₂ • P := by
-      have := congrArg (fun f : W₂.toAffine.Point →+ W₂.toAffine.Point => f P) hd₂'; simpa using this
-    rw [e1, map_nsmul, e2, ← mul_nsmul, Nat.mul_comm]
-
 end Dual
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47 P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47.TorsRestrict"
 
 section Step
 
 variable {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]
-
-theorem step_cyclic (W₀ : WeierstrassCurve κ) [W₀.IsElliptic] {W₁ W₂ : Type*} [AddCommGroup W₁] [AddCommGroup W₂]
-    (ψ : W₀.toAffine.Point →+ W₁) (hψs : Function.Surjective ψ) (φ : W₁ →+ W₂)
-    (n r : ℕ) (hcyc : IsAddCyclic ψ.ker) (hn : Nat.card ψ.ker = n) (hr : Nat.card φ.ker = r) (hrp : r.Prime)
-    (hchar : ((n * r : ℕ) : κ) ≠ 0)
-    (hnb : ¬ ∀ P : W₀.toAffine.Point, r • P = 0 → P ∈ (φ.comp ψ).ker) :
-    IsAddCyclic (φ.comp ψ).ker ∧ Nat.card (φ.comp ψ).ker = n * r := by
-  classical
-  have hcard : Nat.card (φ.comp ψ).ker = n * r := by rw [natCard_ker_comp ψ hψs φ, hn, hr]
-  have hn0 : n ≠ 0 := fun h => by apply hchar; rw [h, zero_mul, Nat.cast_zero]
-  haveI : Finite ψ.ker := Nat.finite_of_card_ne_zero (by rw [hn]; exact hn0)
-  haveI : Finite (φ.comp ψ).ker := Nat.finite_of_card_ne_zero (by rw [hcard]; exact mul_ne_zero hn0 hrp.ne_zero)
-  refine ⟨isAddCyclic_of_forall_not_torsion_le W₀ (φ.comp ψ).ker ?_ ?_, hcard⟩
-  ·
-    intro p hp hpd hp0
-    apply hchar
-    rw [hcard] at hpd
-    obtain ⟨c, hc⟩ := hpd
-    rw [hc, Nat.cast_mul, hp0, zero_mul]
-  · intro p hp hpd hall
-    rw [hcard] at hpd
-    by_cases hpr : p = r
-    · subst hpr; exact hnb hall
-    ·
-      have hpn : p ∣ n := (Or.resolve_right ((Nat.Prime.dvd_mul hp).mp hpd)
-        (fun h => hpr ((Nat.prime_dvd_prime_iff_eq hp hrp).mp h)))
-      have hp0 : (p : κ) ≠ 0 := by
-        intro h; apply hchar
-        obtain ⟨c, hc⟩ := hpn
-        rw [hc, Nat.cast_mul, Nat.cast_mul, h, zero_mul, zero_mul]
-
-      let T : AddSubgroup W₀.toAffine.Point :=
-        { carrier := {P | p • P = 0}
-          zero_mem' := by simp
-          add_mem' := fun {x y} hx hy => by
-            simp only [Set.mem_setOf_eq] at *; rw [nsmul_add, hx, hy, add_zero]
-          neg_mem' := fun {x} hx => by simp only [Set.mem_setOf_eq] at *; rw [smul_neg, hx, neg_zero] }
-      have hT : Nat.card T = p ^ 2 := by
-        rw [← natCard_torsion_eq_sq W₀ p hp0]; exact Nat.card_congr (Equiv.refl _)
-      haveI : Finite T := Nat.finite_of_card_ne_zero (by rw [hT]; exact pow_ne_zero 2 hp.ne_zero)
-
-      let g : T →+ φ.ker :=
-        { toFun := fun P => ⟨ψ P.1, by
-            have := hall P.1 P.2
-            rw [AddMonoidHom.mem_ker, AddMonoidHom.comp_apply] at this
-            exact (AddMonoidHom.mem_ker).mpr this⟩
-          map_zero' := Subtype.ext (by simp)
-          map_add' := fun x y => Subtype.ext (by simp) }
-
-      have hker_le : Nat.card g.ker ≤ p := by
-
-        have hsub : Nat.card g.ker ≤ Nat.card {x : ψ.ker // p • x = 0} := by
-          refine Nat.card_le_card_of_injective
-            (fun P => ⟨⟨P.1.1, ?_⟩, ?_⟩) ?_
-          · have h := P.2; rw [AddMonoidHom.mem_ker] at h
-            exact (AddMonoidHom.mem_ker).mpr (congrArg Subtype.val h)
-          · exact Subtype.ext (P.1.2)
-          · intro P Q h
-            have h' := congrArg (fun x : {x : ψ.ker // p • x = 0} => ((x : ψ.ker) : W₀.toAffine.Point)) h
-            exact Subtype.ext (Subtype.ext h')
-        refine hsub.trans ?_
-        haveI : Fintype ψ.ker := Fintype.ofFinite _
-        rw [Nat.card_eq_fintype_card, Fintype.card_subtype]
-        exact IsAddCyclic.card_nsmul_eq_zero_le hp.pos
-      have hrange_dvd : Nat.card g.range ∣ r := hr ▸ AddSubgroup.card_addSubgroup_dvd_card g.range
-      have hrange_dvd' : Nat.card g.range ∣ p ^ 2 := by
-        have := AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup g.ker
-        rw [Nat.card_congr (QuotientAddGroup.quotientKerEquivRange g).toEquiv, hT] at this
-        exact Dvd.intro _ this.symm
-      have hrange1 : Nat.card g.range = 1 := by
-        have h1 : Nat.card g.range ∣ Nat.gcd r (p ^ 2) := Nat.dvd_gcd hrange_dvd hrange_dvd'
-        have hcop : Nat.Coprime r (p ^ 2) :=
-          (Nat.Coprime.pow_right 2 ((Nat.coprime_primes hrp hp).mpr (Ne.symm hpr)))
-        rw [Nat.Coprime.gcd_eq_one hcop] at h1
-        exact Nat.dvd_one.mp h1
-      have hTeq : Nat.card T = Nat.card g.ker * Nat.card g.range := by
-        rw [AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup g.ker,
-          Nat.card_congr (QuotientAddGroup.quotientKerEquivRange g).toEquiv, Nat.mul_comm]
-      rw [hT, hrange1, mul_one] at hTeq
-      have : p ^ 2 ≤ p := hTeq ▸ hker_le
-      have hp2 : p < p ^ 2 := by nlinarith [hp.one_lt]
-      omega
 
 end Step
 p2m_reactivate "P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47 P2MW.S_CerednikDrinfeld_natCard_ker_sq_eq_relIndex_ofFiniteIdele_mul_of_image_kernelIdealSet_comp_eq.Ws47.TorsRestrict"
@@ -1018,8 +705,6 @@ theorem torsionFree (ρ : W.toAffine.Point →+ X₀.toAffine.Point) (hρ : ρ �
 def HomS (H : Frame q' X₀ W Hom N n) : Submodule ℤ (W.toAffine.Point →+ X₀.toAffine.Point) :=
   AddSubgroup.toIntSubmodule Hom
 
-theorem mem_HomS (ρ : W.toAffine.Point →+ X₀.toAffine.Point) : ρ ∈ H.HomS ↔ ρ ∈ Hom := Iff.rfl
-
 theorem finite_HomS : Module.Finite ℤ ↥H.HomS := by
   rw [Module.Finite.iff_fg]
   show (AddSubgroup.toIntSubmodule Hom).FG
@@ -1152,200 +837,6 @@ def resAdd (G X : Type*) [AddCommGroup G] [AddCommGroup X] (m : ℕ) :
 omit H in
 theorem charCountHyp (m : ℕ) [NeZero m] : Annihilator.CharCountHyp m :=
   fun A _ _ hA => CharCount.natCard_addMonoidHom_zmod A m hA
-
-omit H in
-
-theorem not_isAddCyclic_zmod_prod (p : ℕ) (hp : p.Prime) : ¬ IsAddCyclic (ZMod p × ZMod p) := by
-  intro hc
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.ne_zero⟩
-  have hexp : AddMonoid.exponent (ZMod p × ZMod p) = Nat.card (ZMod p × ZMod p) := @IsAddCyclic.exponent_eq_card _ _ hc
-  rw [Nat.card_prod, Nat.card_zmod] at hexp
-  have hdvd : AddMonoid.exponent (ZMod p × ZMod p) ∣ p := by
-    apply AddMonoid.exponent_dvd_of_forall_nsmul_eq_zero
-    intro g; ext <;> simp
-  rw [hexp] at hdvd
-  have : p * p ≤ p := Nat.le_of_dvd hp.pos hdvd
-  nlinarith [hp.one_lt]
-
-theorem not_forall_qprime_multiple : ¬ ∀ ρ ∈ N, ∃ σ ∈ Hom, ρ = (q' : ℤ) • σ := by
-  intro hall
-  have hp : q'.Prime := Fact.out
-
-  have hdivq : ∀ ρ ∈ Hom, ∃ σ ∈ Hom, ρ = (q' : ℤ) • σ := by
-    intro ρ hρ
-    obtain ⟨σ₁, hσ₁, h1⟩ := hall _ (H.hNn ρ hρ)
-    have hcop : Nat.Coprime n q' := by
-      rw [Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd hp]
-      intro h; exact H.hn ((CharP.cast_eq_zero_iff κ q' n).mpr h)
-    have hbez : (1 : ℤ) = n * Nat.gcdA n q' + q' * Nat.gcdB n q' := by
-      have := Nat.gcd_eq_gcd_ab n q'
-      rw [Nat.Coprime.gcd_eq_one hcop] at this; exact_mod_cast this
-    refine ⟨Nat.gcdA n q' • σ₁ + Nat.gcdB n q' • ρ, Hom.add_mem (Hom.zsmul_mem hσ₁ _) (Hom.zsmul_mem hρ _), ?_⟩
-    calc ρ = (1 : ℤ) • ρ := (one_zsmul ρ).symm
-      _ = (Nat.gcdA n q') • ((n : ℤ) • ρ) + (q' : ℤ) • (Nat.gcdB n q' • ρ) := by
-          rw [hbez, add_zsmul, mul_comm (n : ℤ), mul_zsmul, mul_zsmul]
-      _ = (q' : ℤ) • (Nat.gcdA n q' • σ₁ + Nat.gcdB n q' • ρ) := by
-          rw [h1, zsmul_add, smul_comm]
-
-  haveI := H.free_HomS
-  haveI := H.finite_HomS
-  let b := Module.finBasisOfFinrankEq ℤ (↥H.HomS) H.finrank_HomS
-  obtain ⟨σ, hσ, hbσ⟩ := hdivq (b 0).1 (b 0).2
-  have hrepr : b.repr (b 0) 0 = (q' : ℤ) * b.repr ⟨σ, hσ⟩ 0 := by
-    have : (b 0 : ↥H.HomS) = (q' : ℤ) • (⟨σ, hσ⟩ : ↥H.HomS) := Subtype.ext (by simpa using hbσ)
-    conv_lhs => rw [this]
-    rw [map_zsmul, Finsupp.smul_apply, smul_eq_mul]
-  rw [Module.Basis.repr_self, Finsupp.single_eq_same] at hrepr
-  have : (q' : ℤ) ∣ 1 := ⟨_, hrepr⟩
-  have := Int.eq_one_of_dvd_one (by positivity) this
-  have : q' = 1 := by exact_mod_cast this
-  exact hp.one_lt.ne' this
-
-theorem isAddCyclic_iff :
-    IsAddCyclic ↥(⨅ ρ ∈ N, AddMonoidHom.ker ρ) ↔ ∀ p : ℕ, p.Prime → ¬ (∀ ρ ∈ N, ∃ σ ∈ Hom, ρ = (p : ℤ) • σ) := by
-  classical
-  set K := ⨅ ρ ∈ N, AddMonoidHom.ker ρ with hKdef
-  haveI : NeZero n := ⟨H.n_ne_zero⟩
-  have hKtors : K ≤ TorsRestrict.tors W.toAffine.Point n := H.iInf_ker_le_tors
-  haveI : Finite ↥(TorsRestrict.tors W.toAffine.Point n) :=
-    Nat.finite_of_card_ne_zero (by rw [natCard_tors_eq_sq W n H.hn]; exact pow_ne_zero 2 H.n_ne_zero)
-  haveI hKfin : Finite ↥K := Finite.of_injective _ (AddSubgroup.inclusion_injective hKtors)
-
-  have htorsle : ∀ p : ℕ, (∀ ρ ∈ N, ∃ σ ∈ Hom, ρ = (p : ℤ) • σ) → ∀ P : W.toAffine.Point, p • P = 0 → P ∈ K := by
-    intro p hall P hP
-    rw [hKdef, AddSubgroup.mem_iInf]; intro ρ; rw [AddSubgroup.mem_iInf]; intro hρ
-    obtain ⟨σ, -, rfl⟩ := hall ρ hρ
-    rw [AddMonoidHom.mem_ker, AddMonoidHom.zsmul_apply, natCast_zsmul, ← map_nsmul, hP, map_zero]
-  constructor
-  · intro hcyc p hp hall
-    by_cases hpq : p = q'
-    · subst hpq; exact H.not_forall_qprime_multiple hall
-    · have hpκ : (p : κ) ≠ 0 := by
-        intro h
-        exact hpq ((Nat.prime_dvd_prime_iff_eq Fact.out hp).mp ((CharP.cast_eq_zero_iff κ q' p).mp h)).symm
-      haveI : NeZero p := ⟨hp.ne_zero⟩
-      obtain ⟨eW⟩ := nonempty_torsEquiv W p hpκ
-
-      let ι : TorsRestrict.tors W.toAffine.Point p →+ ↥K :=
-        { toFun := fun P => ⟨P.1, htorsle p hall P.1 P.2⟩
-          map_zero' := rfl
-          map_add' := fun P Q => rfl }
-      have hι : Function.Injective ι := by
-        intro P Q h
-        have h' := congrArg (fun x : ↥K => (x : W.toAffine.Point)) h
-        exact Subtype.ext h'
-      have hc1 : IsAddCyclic (TorsRestrict.tors W.toAffine.Point p) := isAddCyclic_of_injective ι hι
-      have hc2 : IsAddCyclic (ZMod p × ZMod p) := isAddCyclic_of_injective eW.toAddMonoidHom eW.injective
-      exact not_isAddCyclic_zmod_prod p hp hc2
-  · intro hprim
-    apply C0B1.isAddCyclic_of_forall_not_torsion_le W K
-    ·
-      intro p hp hpK hpκ
-      have hKdvd : Nat.card ↥K ∣ n ^ 2 := by
-        rw [← natCard_tors_eq_sq W n H.hn]; exact AddSubgroup.card_dvd_of_le hKtors
-      have hpn : p ∣ n := Nat.Prime.dvd_of_dvd_pow hp (hpK.trans hKdvd)
-      apply H.hn
-      obtain ⟨c, hc⟩ := hpn
-      rw [hc, Nat.cast_mul, hpκ, zero_mul]
-    · intro p hp hpK hall
-
-      have hKdvd : Nat.card ↥K ∣ n ^ 2 := by
-        rw [← natCard_tors_eq_sq W n H.hn]; exact AddSubgroup.card_dvd_of_le hKtors
-      have hpn : p ∣ n := Nat.Prime.dvd_of_dvd_pow hp (hpK.trans hKdvd)
-      have hpκ : (p : κ) ≠ 0 := by
-        intro h; apply H.hn
-        obtain ⟨c, hc⟩ := hpn
-        rw [hc, Nat.cast_mul, h, zero_mul]
-      apply hprim p hp
-      intro ρ hρ
-      have hkill : ∀ P : W.toAffine.Point, p • P = 0 → ρ P = 0 := by
-        intro P hP
-        have hPK := hall P hP
-        rw [hKdef, AddSubgroup.mem_iInf] at hPK
-        have := hPK ρ; rw [AddSubgroup.mem_iInf] at this
-        exact (AddMonoidHom.mem_ker).mp (this hρ)
-      obtain ⟨σ, hσ, hρσ⟩ := H.hdiv p hpκ ρ (H.hNle hρ) hkill
-      exact ⟨σ, hσ, hρσ⟩
-
-theorem mem_N_of_iInf_ker_le (σ : W.toAffine.Point →+ X₀.toAffine.Point) (hσ : σ ∈ rationalHomSet κ W X₀)
-    (hK : (⨅ ρ ∈ N, AddMonoidHom.ker ρ) ≤ AddMonoidHom.ker σ) : σ ∈ N := by
-  classical
-  haveI : NeZero n := ⟨H.n_ne_zero⟩
-  obtain ⟨eX⟩ := nonempty_torsEquiv X₀ n H.hn
-  set V := TorsRestrict.tors W.toAffine.Point n with hVdef
-  haveI : Finite V := Nat.finite_of_card_ne_zero (by rw [natCard_tors_eq_sq W n H.hn]; exact pow_ne_zero 2 H.n_ne_zero)
-  have hVn : ∀ v : V, n • v = 0 := fun v => Subtype.ext v.2
-
-  let Φ : (W.toAffine.Point →+ X₀.toAffine.Point) →+ (V →+ ZMod n × ZMod n) :=
-    (AddMonoidHom.compHom eX.symm.toAddMonoidHom).comp (resAdd W.toAffine.Point X₀.toAffine.Point n)
-  have hΦ : ∀ ρ (P : V), Φ ρ P = eX.symm ⟨ρ P.1, by rw [TorsRestrict.mem_tors, ← map_nsmul, P.2, map_zero]⟩ :=
-    fun ρ P => rfl
-  have hΦ0 : ∀ ρ (P : V), Φ ρ P = 0 ↔ ρ P.1 = 0 := by
-    intro ρ P
-    rw [hΦ, map_eq_zero_iff _ eX.symm.injective]
-    exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
-  let L : AddSubgroup (V →+ ZMod n × ZMod n) := N.map Φ
-
-  have hL : ∀ (α₂ : ZMod n × ZMod n →+ ZMod n × ZMod n) (τ : V →+ ZMod n × ZMod n), τ ∈ L → α₂.comp τ ∈ L := by
-    intro α₂ τ hτ
-    obtain ⟨σ', hσ', rfl⟩ := AddSubgroup.mem_map.mp hτ
-    let g : TorsRestrict.tors X₀.toAffine.Point n →+ TorsRestrict.tors X₀.toAffine.Point n :=
-      eX.toAddMonoidHom.comp (α₂.comp eX.symm.toAddMonoidHom)
-    obtain ⟨α, hα⟩ := H.resE_surjective n H.hn g
-    refine AddSubgroup.mem_map.mpr ⟨(α : X₀.toAffine.Point →+ X₀.toAffine.Point).comp σ',
-      H.hNst _ ((H.mem_EndS _).mp α.2) σ' hσ', ?_⟩
-    ext P
-    · show (eX.symm ⟨(α : X₀.toAffine.Point →+ X₀.toAffine.Point) (σ' P.1), _⟩).1 = (α₂ (eX.symm ⟨σ' P.1, _⟩)).1
-      have : (⟨(α : X₀.toAffine.Point →+ X₀.toAffine.Point) (σ' P.1), by rw [TorsRestrict.mem_tors, ← map_nsmul, ← map_nsmul, P.2, map_zero, map_zero]⟩ :
-          TorsRestrict.tors X₀.toAffine.Point n) =
-          g ⟨σ' P.1, by rw [TorsRestrict.mem_tors, ← map_nsmul, P.2, map_zero]⟩ := by
-        rw [← hα]; rfl
-      rw [this]; simp [g]
-    · show (eX.symm ⟨(α : X₀.toAffine.Point →+ X₀.toAffine.Point) (σ' P.1), _⟩).2 = (α₂ (eX.symm ⟨σ' P.1, _⟩)).2
-      have : (⟨(α : X₀.toAffine.Point →+ X₀.toAffine.Point) (σ' P.1), by rw [TorsRestrict.mem_tors, ← map_nsmul, ← map_nsmul, P.2, map_zero, map_zero]⟩ :
-          TorsRestrict.tors X₀.toAffine.Point n) =
-          g ⟨σ' P.1, by rw [TorsRestrict.mem_tors, ← map_nsmul, P.2, map_zero]⟩ := by
-        rw [← hα]; rfl
-      rw [this]; simp [g]
-
-  have hkill : (⨅ τ ∈ L, AddMonoidHom.ker τ) ≤ AddMonoidHom.ker (Φ σ) := by
-    intro P hP
-    rw [AddMonoidHom.mem_ker, hΦ0]
-    apply (AddMonoidHom.mem_ker).mp (hK _)
-    rw [AddSubgroup.mem_iInf]; intro ρ; rw [AddSubgroup.mem_iInf]; intro hρ
-    rw [AddSubgroup.mem_iInf] at hP
-    have := hP (Φ ρ); rw [AddSubgroup.mem_iInf] at this
-    have h := this (AddSubgroup.mem_map.mpr ⟨ρ, hρ, rfl⟩)
-    rw [AddMonoidHom.mem_ker, hΦ0] at h
-    exact h
-
-  have hmem : Φ σ ∈ L := Annihilator.mem_of_iInf_ker_le (charCountHyp n) hVn L hL (Φ σ) hkill
-  obtain ⟨τ', hτ', hΦτ'⟩ := AddSubgroup.mem_map.mp hmem
-
-  have hσHom : σ ∈ Hom := (H.mem_Hom_iff σ).mpr hσ
-  have hδHom : σ - τ' ∈ Hom := Hom.sub_mem hσHom (H.hNle hτ')
-  have hδkill : ∀ P : W.toAffine.Point, n • P = 0 → (σ - τ') P = 0 := by
-    intro P hP
-    have := congrArg (fun f : V →+ ZMod n × ZMod n => f ⟨P, hP⟩) hΦτ'
-    rw [hΦ, hΦ] at this
-    have h2 := eX.symm.injective this
-    have h3 : τ' P = σ P := congrArg Subtype.val h2
-    rw [AddMonoidHom.sub_apply, h3, sub_self]
-  obtain ⟨δ', hδ', hδδ'⟩ := H.hdiv n H.hn (σ - τ') hδHom hδkill
-  have : σ = (n : ℤ) • δ' + τ' := by rw [← hδδ', sub_add_cancel]
-  rw [this]
-  exact N.add_mem (H.hNn δ' hδ') hτ'
-
-theorem setOf_eq :
-    {σ : W.toAffine.Point →+ X₀.toAffine.Point |
-        σ ∈ rationalHomSet κ W X₀ ∧ (⨅ ρ ∈ N, AddMonoidHom.ker ρ) ≤ AddMonoidHom.ker σ} = (N : Set _) := by
-  ext σ
-  constructor
-  · rintro ⟨hσ, hK⟩; exact H.mem_N_of_iInf_ker_le σ hσ hK
-  · intro hσ
-    refine ⟨(H.mem_Hom_iff σ).mp (H.hNle hσ), ?_⟩
-    exact biInf_le (fun ρ => AddMonoidHom.ker ρ) hσ
 
 theorem natCard_sq_eq_relIndex :
     (Nat.card ↥(⨅ ρ ∈ N, AddMonoidHom.ker ρ)) ^ 2 = N.relIndex Hom := by
@@ -1666,9 +1157,6 @@ def N (R : RFrame q' X₁ Λ₁ θ₁ x W χ d g W' ψ ψ') : AddSubgroup (W.toA
     rintro ρ ⟨ρ', hρ', rfl⟩
     exact ⟨-ρ', neg_mem_rationalHomSet κ W' X₁ hρ', by ext P; rfl⟩
 
-theorem mem_N (ρ : W.toAffine.Point →+ X₁.toAffine.Point) : ρ ∈ R.N ↔ ∃ ρ' ∈ rationalHomSet κ W' X₁, ρ = ρ'.comp ψ :=
-  Iff.rfl
-
 theorem N_le : R.N ≤ ratHom W X₁ := by
   rintro ρ ⟨ρ', hρ', rfl⟩
   exact comp_mem_rationalHomSet κ W W' X₁ R.hψ hρ'
@@ -1790,22 +1278,6 @@ theorem hNn : ∀ ρ ∈ ratHom W X₁, ((Nat.card ψ.ker : ℕ) : ℤ) • ρ �
 theorem frame : Frame q' X₁ W (ratHom W X₁) R.N (Nat.card ψ.ker) :=
   ⟨R.hssW, (closure_rationalHomSet_eq W X₁).symm, R.hfg, R.hrk, R.N_le, R.hNst, R.n_cast_ne_zero, R.hNn⟩
 
-theorem exists_eq_zsmul_of_le (ℓ : ℕ)
-    (hJI : Submodule.ofFiniteIdele Λ₁ (x * g) ≤ ((ℓ : ℕ) : ℤ) • Submodule.ofFiniteIdele Λ₁ x)
-    (σ : W'.toAffine.Point →+ X₁.toAffine.Point) (hσ : σ ∈ rationalHomSet κ W' X₁) :
-    ∃ ρ ∈ ratHom W X₁, σ.comp ψ = ((ℓ : ℕ) : ℤ) • ρ := by
-  have hmem : σ.comp ψ ∈ ratHom W X₁ := comp_mem_rationalHomSet κ W W' X₁ R.hψ hσ
-  have hJ : R.Φ ⟨σ.comp ψ, hmem⟩ ∈ Submodule.ofFiniteIdele Λ₁ (x * g) := R.Φ_mem_J ⟨σ.comp ψ, hmem⟩ ⟨σ, hσ, rfl⟩
-  have hI := hJI hJ
-  rw [Submodule.mem_smul_pointwise_iff_exists] at hI
-  obtain ⟨z', hz', hz'eq⟩ := hI
-  obtain ⟨ρ₀, hρ₀⟩ := R.exists_Φ_eq z' hz'
-  refine ⟨ρ₀.1, ρ₀.2, ?_⟩
-  have : R.Φ ⟨σ.comp ψ, hmem⟩ = R.Φ (((ℓ : ℕ) : ℤ) • ρ₀) := by
-    rw [map_zsmul, hρ₀, hz'eq]
-  have h2 := R.Φ_injective this
-  exact congrArg Subtype.val h2
-
 theorem ψχ_ne_zero : ψ.comp χ ≠ 0 := by
   intro h
   apply R.ψ_ne_zero
@@ -1813,47 +1285,6 @@ theorem ψχ_ne_zero : ψ.comp χ ≠ 0 := by
   obtain ⟨P, rfl⟩ := R.χ_surjective Q
   have := congrArg (fun f : X₁.toAffine.Point →+ W'.toAffine.Point => f P) h
   exact this
-
-theorem forall_inv_smul_not_mem_of_isAddCyclic (hcyc : IsAddCyclic ψ.ker) :
-    ∀ ℓ : ℕ, ℓ.Prime → ((ℓ : ℚ)⁻¹ • ((g : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) :
-      (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ))) ∉ Submodule.finiteAdeleBox Λ₁ := by
-  intro ℓ hℓ hmem
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  have hJI := (IsOrder.ofFiniteIdele_mul_le_zsmul_ofFiniteIdele_iff_inv_smul_mem_finiteAdeleBox R.hΛo x g ℓ).mpr hmem
-  by_cases hℓq : ℓ = q'
-  · subst hℓq
-    apply R.frame.not_forall_qprime_multiple
-    rintro ρ ⟨σ, hσ, rfl⟩
-    obtain ⟨ρ₀, hρ₀, h⟩ := R.exists_eq_zsmul_of_le _ hJI σ hσ
-    exact ⟨ρ₀, hρ₀, h⟩
-  · have hℓκ : (ℓ : κ) ≠ 0 := by
-      intro h
-      exact hℓq ((Nat.prime_dvd_prime_iff_eq Fact.out hℓ).mp ((CharP.cast_eq_zero_iff κ q' ℓ).mp h)).symm
-
-    have htors : ∀ P : W.toAffine.Point, ℓ • P = 0 → ψ P = 0 := by
-      intro P hP
-      by_contra hQ0
-      obtain ⟨σ, hσ, hσQ⟩ := exists_mem_rationalHomSet_apply_ne_zero_of_prime_nsmul_eq_zero q' X₁ a b Λ₁ R.hΛo θ₁
-        R.hθ₁ R.hθ₁Λ W' (ψ.comp χ) (comp_mem_rationalHomSet κ X₁ W W' R.hχ R.hψ) R.ψχ_ne_zero ℓ hℓ hℓq (ψ P)
-        (by have h := map_nsmul ψ ℓ P; rw [hP, map_zero] at h; exact h.symm) hQ0
-      obtain ⟨ρ, -, hσψ⟩ := R.exists_eq_zsmul_of_le ℓ hJI σ hσ
-      apply hσQ
-      have h1 : σ (ψ P) = ((ℓ : ℕ) : ℤ) • ρ P := congrArg (fun f : W.toAffine.Point →+ X₁.toAffine.Point => f P) hσψ
-      have h2 : ρ (ℓ • P) = ℓ • ρ P := map_nsmul ρ ℓ P
-      rw [hP, map_zero] at h2
-      rw [h1, natCast_zsmul]; exact h2.symm
-    obtain ⟨eW⟩ := nonempty_torsEquiv W ℓ hℓκ
-    let ι : TorsRestrict.tors W.toAffine.Point ℓ →+ ↥ψ.ker :=
-      { toFun := fun P => ⟨P.1, (AddMonoidHom.mem_ker).mpr (htors P.1 P.2)⟩
-        map_zero' := rfl
-        map_add' := fun P Q => rfl }
-    have hι : Function.Injective ι := by
-      intro P Q h
-      have h' := congrArg (fun x : ↥ψ.ker => (x : W.toAffine.Point)) h
-      exact Subtype.ext h'
-    have hc1 : IsAddCyclic (TorsRestrict.tors W.toAffine.Point ℓ) := isAddCyclic_of_injective ι hι
-    have hc2 : IsAddCyclic (ZMod ℓ × ZMod ℓ) := isAddCyclic_of_injective eW.toAddMonoidHom eW.injective
-    exact Frame.not_isAddCyclic_zmod_prod ℓ hℓ hc2
 
 theorem iInf_ker_N_eq : (⨅ ρ ∈ R.N, AddMonoidHom.ker ρ) = ψ.ker := by
   haveI : NeZero (Nat.card ψ.ker) := ⟨fun h => R.n_cast_ne_zero (by rw [h, Nat.cast_zero])⟩

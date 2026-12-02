@@ -83,10 +83,6 @@ theorem finite_setOf_ord_ne_zero {f : RatFunc K} (hf : f ≠ 0) :
         w).eq_one_iff_eq_one.mp hone)
   · exact Or.inr fun w h => hcase ⟨w, h⟩
 
-theorem finite_support_ord {f : RatFunc K} (hf : f ≠ 0) :
-    {v : Place K (RatFunc K) | v.ord f ≠ 0}.Finite :=
-  finite_setOf_ord_ne_zero hf
-
 section DegInfty
 
 variable (K) [DecidableEq (RatFunc K)]
@@ -402,10 +398,6 @@ def principalDivisor {f : RatFunc K} (hf : f ≠ 0) : Divisor K (RatFunc K) :=
 theorem principalDivisor_apply {f : RatFunc K} (hf : f ≠ 0) (v : Place K (RatFunc K)) :
     principalDivisor hf v = v.ord f := rfl
 
-theorem principalDivisor_isPrincipal {f : RatFunc K} (hf : f ≠ 0) :
-    (principalDivisor hf).IsPrincipal :=
-  ⟨f, hf, fun _ => rfl⟩
-
 theorem degree_eq_zero_of_forall_eq_ord {f : RatFunc K} (D : Divisor K (RatFunc K))
     (hD : ∀ v : Place K (RatFunc K), D v = v.ord f) : Divisor.degree D = 0 := by
   rcases eq_or_ne f 0 with rfl | hf
@@ -436,25 +428,6 @@ theorem degree_eq_zero_of_forall_eq_ord {f : RatFunc K} (D : Divisor K (RatFunc 
 theorem degree_principalDivisor {f : RatFunc K} (hf : f ≠ 0) :
     Divisor.degree (principalDivisor hf) = 0 :=
   degree_eq_zero_of_forall_eq_ord (principalDivisor hf) fun _ => rfl
-
-theorem sum_ord_mul_deg_eq_zero {f : RatFunc K} (hf : f ≠ 0) :
-    ∑ v ∈ (finite_setOf_ord_ne_zero hf).toFinset, v.ord f * (v.deg : ℤ) = 0 := by
-  have h1 : (principalDivisor hf : Divisor K (RatFunc K))
-      = ∑ v ∈ (finite_setOf_ord_ne_zero hf).toFinset, Finsupp.single v (v.ord f) :=
-    (Finsupp.sum_single (principalDivisor hf)).symm
-  have h2 := degree_principalDivisor hf
-  rw [h1, map_sum] at h2
-  simp only [Divisor.degree_single] at h2
-  exact h2
-
-theorem degree_eq_zero_of_isPrincipal {D : Divisor K (RatFunc K)} (hD : D.IsPrincipal) :
-    Divisor.degree D = 0 := by
-  obtain ⟨f, -, hDf⟩ := hD
-  exact degree_eq_zero_of_forall_eq_ord D hDf
-
-theorem principal_le_degZero :
-    Divisor.principal (K := K) (F := RatFunc K) ≤ Divisor.degZero (K := K) (F := RatFunc K) :=
-  fun _ hD => degree_eq_zero_of_isPrincipal hD
 
 scoped instance instHasPrincipalDivisors : HasPrincipalDivisors K (RatFunc K) where
   exists_divisor _ hf := ⟨principalDivisor hf, fun _ => rfl, degree_principalDivisor hf⟩
@@ -488,9 +461,6 @@ private theorem _root_.AlgebraicCurve.Place.deg_pos [v.FiniteResidue] : 0 < v.de
   exact Module.finrank_pos
 
 p2m_export "AlgebraicCurve.Place" "deg_pos"
-
-theorem deg_ne_zero [v.FiniteResidue] : v.deg ≠ 0 :=
-  v.deg_pos.ne'
 
 end DegPos
 p2m_reactivate "P2MW.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_isCurveOver_ratFunc.AlgebraicCurve"

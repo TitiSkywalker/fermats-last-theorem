@@ -79,20 +79,6 @@ def jNBar (M' : ℕ) [NeZero M'] : ↥(modularFunctionFieldBar M') :=
     ((jNBar M' : ↥(modularFunctionFieldBar M')) : LaurentSeries (AlgebraicClosure ℚ)) =
       coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ M' jq) := rfl
 
-set_option synthInstance.maxHeartbeats 1600000 in
-
-def InTubeJ (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')) (P : Place (AlgebraicClosure ℚ) (fieldBar q M')) : Prop :=
-  ((IntermediateField.inclusion hle (jBar M') : fieldBar q M') ∈ P.toValuationSubring ∧
-    ∀ a : A, residue A a = s.evalAt (jGeomGen (ResidueField A) M') →
-      ∃ h : P.evalAt (IntermediateField.inclusion hle (jBar M') : fieldBar q M') - (a : AlgebraicClosure ℚ) ∈ A,
-        (⟨_, h⟩ : A) ∈ maximalIdeal A) ∧
-  ((IntermediateField.inclusion hle (jNBar M') : fieldBar q M') ∈ P.toValuationSubring ∧
-    ∀ a : A, residue A a = s.evalAt (jNGeomGen (ResidueField A) M') →
-      ∃ h : P.evalAt (IntermediateField.inclusion hle (jNBar M') : fieldBar q M') - (a : AlgebraicClosure ℚ) ∈ A,
-        (⟨_, h⟩ : A) ∈ maximalIdeal A)
-
 namespace Idx
 
 private def _root_.ModularCurve.FullLevel.W1c.Plumbing.Idx.unit {q : ℕ} [Fact q.Prime] (ζ : Idx q) : (AlgebraicClosure ℚ)ˣ :=
@@ -135,99 +121,6 @@ namespace W1c
 namespace Plumbing
 p2m_open "ModularCurve.FullLevel ModularCurve"
 
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem fieldBar_isRational (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] :
-    ∀ P : Place (AlgebraicClosure ℚ) (fieldBar q M'), P.IsRational := by
-  intro P
-  haveI : NeZero (q ^ 2 * M') := ⟨mul_ne_zero (pow_ne_zero _ (Fact.out : q.Prime).ne_zero) (NeZero.ne M')⟩
-  haveI : IsCurveOver (AlgebraicClosure ℚ) (fieldBar q M') :=
-    (ModularCurve.isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-      (AlgebraicClosure ℚ) (q ^ 2 * M') (levelH q M')).1
-  haveI : Module.Finite (AlgebraicClosure ℚ) P.ResidueField := IsCurveOver.finiteResidue P
-  haveI : Algebra.IsIntegral (AlgebraicClosure ℚ) P.ResidueField :=
-    Algebra.IsIntegral.of_finite (AlgebraicClosure ℚ) P.ResidueField
-  show Function.Surjective (algebraMap (AlgebraicClosure ℚ) P.ResidueField)
-  exact IsAlgClosed.algebraMap_bijective_of_isIntegral.2
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem igusaField_transcendental (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime q) :
-    ∃ t : (xHFunctionFieldC (ResidueField A) (q ^ 2 * M') (levelH q M')), Transcendental (ResidueField A) t := by
-  refine ⟨⟨jqModC (ResidueField A), ?_⟩, ?_⟩
-  · show jqModC (ResidueField A) ∈
-      qExpFunctionFieldC (ResidueField A) (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))
-    exact intFormRatiosC_subset _ _ (jqModC_mem_intFormRatiosC _ _)
-  · exact (transcendental_algebraMap_iff
-      (algebraMap (↥(xHFunctionFieldC (ResidueField A) (q ^ 2 * M') (levelH q M')))
-        (LaurentSeries (ResidueField A))).injective).1 (transcendental_jqModC (ResidueField A))
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem exists_inftyProlongation
-    (q : ℕ) [Fact q.Prime] (hq2 : q = 2) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q M' (ResidueField A))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (R₀ : ConstantReduction A ↥(modularFunctionFieldBar M') (modularFunctionFieldC (ResidueField A) M'))
-    (hR₀ : ∀ (y : LaurentSeries ↥A) (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar M'),
-      ∃ h : (⟨coeffMap A.subtype y, hy⟩ : ↥(modularFunctionFieldBar M')) ∈ R₀.integers,
-        ((R₀.residue ⟨_, h⟩ : modularFunctionFieldC (ResidueField A) M') : LaurentSeries (ResidueField A)) =
-          coeffMap (IsLocalRing.residue ↥A) y)
-    (ζ : Idx q)
-    (OIg : CuspidalType.ProjLine q → ValuationSubring (fieldBar q M'))
-    (OSS : ↥W → ValuationSubring (fieldBar q M'))
-
-    (hIg_inf : ∀ f : fieldBar q M', f ∈ OIg (lineInfty q) ↔
-      ∃ x y : LaurentSeries A, coeffMap (IsLocalRing.residue A) y ≠ 0 ∧
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x)
-    (hIg : ∀ ℓ, ∃ γ : SL(2, ℤ), γ ∈ Gamma0 M' ∧ redQ q γ • lineInfty q = ℓ ∧
-      OIg ℓ = (OIg (lineInfty q)).comap (levelAutBar q M' ζ γ).toAlgHom.toRingHom)
-    (hIg_inj : Function.Injective OIg)
-    (hIg_perm : ∀ (ζ' : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' →
-      ∃ σ : Equiv.Perm (CuspidalType.ProjLine q),
-        ∀ ℓ, (OIg ℓ).comap (levelAutBar q M' ζ' γ).toAlgHom.toRingHom = OIg (σ ℓ))
-
-    (hSS_A : ∀ s (x : AlgebraicClosure ℚ), algebraMap (AlgebraicClosure ℚ) (fieldBar q M') x ∈ OSS s ↔ x ∈ A)
-    (hSS_over : ∀ (s : ↥W) (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers),
-      (∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M'))) →
-      (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring →
-        (IntermediateField.inclusion hle f : fieldBar q M') ∈ OSS s ∧
-        ∀ a : A, residue A a =
-            (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) →
-          ∃ h : (IntermediateField.inclusion hle f : fieldBar q M')
-              - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ OSS s,
-            (⟨_, h⟩ : OSS s) ∈ maximalIdeal (OSS s))
-    (hSS_fix : ∀ (s : ↥W) (ζ' : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' →
-      (OSS s).comap (levelAutBar q M' ζ' γ).toAlgHom.toRingHom = OSS s)
-
-    (hSS_tr : ∀ s : ↥W, ∃ t : fieldBar q M', t ∈ OSS s ∧ ∀ a : A,
-      ∃ h : t - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ OSS s, IsUnit (⟨_, h⟩ : OSS s))
-    :
-    ∃ R : RegularProlongation A (fieldBar q M') (xHFunctionFieldC (ResidueField A) (q ^ 2 * M') (levelH q M')), R.integers = OIg (lineInfty q) := by
-  obtain ⟨OIg', R, hR, hinf', -, -, -, -⟩ := exists_igusaValuationSubrings_of_eq_two q hq2 M' hqM' A hA ζ
-  refine ⟨R, ?_⟩
-  rw [hR]
-  ext f
-  rw [hinf', hIg_inf]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem W_card_pos (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M') (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime q)
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q M' (ResidueField A)) : 0 < W.card := by
-  haveI : CharP (ResidueField A) q := ValuationSubring.charP_residueField_of_liesOverPrime_def (Fact.out : q.Prime) hA
-  haveI : IsAlgClosed (ResidueField A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  obtain ⟨w, hw⟩ := ModularCurve.ssPlaces_nonempty q M' hqM' (ResidueField A)
-  exact Finset.card_pos.2 ⟨w, (hW w).2 hw⟩
-
 end ModularCurve.FullLevel.W1c.Plumbing
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
@@ -265,60 +158,6 @@ theorem mem_maximalIdeal_of_valuationSubring_eq {F : Type*} [Field F] {O₁ O₂
     (⟨x, h₂⟩ : O₂) ∈ maximalIdeal ↥O₂ := by
   subst e; exact hm
 
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem levelPin_ss_of_integers_eq
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
-    (A : ValuationSubring (AlgebraicClosure ℚ))
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (R₀ : ConstantReduction A ↥(modularFunctionFieldBar M') (modularFunctionFieldC (ResidueField A) M'))
-    (OSS : ↥W → ValuationSubring (fieldBar q M'))
-    (hSS_over : ∀ (s : ↥W) (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers),
-      (∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M'))) →
-      (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring →
-        (IntermediateField.inclusion hle f : fieldBar q M') ∈ OSS s ∧
-        ∀ a : A, residue A a =
-            (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) →
-          ∃ h : (IntermediateField.inclusion hle f : fieldBar q M')
-              - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ OSS s,
-            (⟨_, h⟩ : OSS s) ∈ maximalIdeal (OSS s))
-    (s : ↥W) {FSS : Type} [Field FSS] [Algebra (ResidueField A) FSS]
-    (C : ComponentChart A (fieldBar q M') FSS) (hCint : C.integers = OSS s)
-    (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers)
-    (hreg : ∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M')))
-    (hs : (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring) :
-    ∃ hC : (IntermediateField.inclusion hle f : fieldBar q M') ∈ C.integers,
-      C.residue ⟨_, hC⟩ = algebraMap (ResidueField A) FSS
-        ((s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩)) := by
-  obtain ⟨hO, hmax⟩ := hSS_over s f hf hreg hs
-  have hCf : (IntermediateField.inclusion hle f : fieldBar q M') ∈ C.integers := by rw [hCint]; exact hO
-  refine ⟨hCf, ?_⟩
-  obtain ⟨a, ha⟩ := Ideal.Quotient.mk_surjective (I := maximalIdeal ↥A)
-    ((s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩))
-  have ha' : residue A a =
-      (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) := ha
-  obtain ⟨hsub, hmx⟩ := hmax a ha'
-  have haC : algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ C.integers :=
-    (C.algebraMap_mem_iff a).mpr a.2
-  have hsubC : (IntermediateField.inclusion hle f : fieldBar q M')
-      - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ C.integers :=
-    C.integers.toSubring.sub_mem hCf haC
-  have hmxC : (⟨_, hsubC⟩ : C.integers) ∈ maximalIdeal ↥C.integers :=
-    mem_maximalIdeal_of_valuationSubring_eq hCint.symm hsub hsubC hmx
-  rw [← C.ker_residue, RingHom.mem_ker] at hmxC
-  have hsplit : (⟨_, hsubC⟩ : C.integers) = ⟨_, hCf⟩ - ⟨_, haC⟩ := Subtype.ext rfl
-  rw [hsplit, map_sub, C.residue_algebraMap a, sub_eq_zero] at hmxC
-  rw [hmxC, ha']
-
 end ModularCurve.FullLevel.W1c.Pen
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
@@ -350,16 +189,6 @@ p2m_open "ModularCurve.FullLevel ModularCurve"
 section Spec
 
 variable (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (A : ValuationSubring (AlgebraicClosure ℚ))
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-def LevelAuts : Subgroup ((fieldBar q M') ≃ₐ[(AlgebraicClosure ℚ)] (fieldBar q M')) :=
-  Subgroup.closure {τ | ∃ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' ∧ τ = levelAutBar q M' ζ γ}
-
-set_option synthInstance.maxHeartbeats 1600000 in
-theorem levelAutBar_mem_levelAuts (ζ : Idx q) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M') :
-    levelAutBar q M' ζ γ ∈ LevelAuts q M' :=
-  Subgroup.subset_closure ⟨ζ, γ, hγ, rfl⟩
 
 end Spec
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"
@@ -536,85 +365,6 @@ theorem drinfeldDiscs_inTube_proof
   have hsub : (⟨P.evalAt (IntermediateField.inclusion hle f : fieldBar q M') - (a : AlgebraicClosure ℚ), hev ▸ hA'⟩ : A)
       = ⟨_, hA'⟩ := Subtype.ext hev.symm
   rw [hsub]; exact e
-
-open scoped Classical in
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem tube_exhaustion_proof
-    (q : ℕ) [Fact q.Prime] (hq2 : q = 2) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q M' (ResidueField A))
-    (hle : modularFunctionFieldBar M' ≤ fieldBar q M')
-    (R₀ : ConstantReduction A ↥(modularFunctionFieldBar M') (modularFunctionFieldC (ResidueField A) M'))
-    (hR₀ : ∀ (y : LaurentSeries ↥A) (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar M'),
-      ∃ h : (⟨coeffMap A.subtype y, hy⟩ : ↥(modularFunctionFieldBar M')) ∈ R₀.integers,
-        ((R₀.residue ⟨_, h⟩ : modularFunctionFieldC (ResidueField A) M') : LaurentSeries (ResidueField A)) =
-          coeffMap (IsLocalRing.residue ↥A) y)
-    (ζ : Idx q)
-    (OIg : CuspidalType.ProjLine q → ValuationSubring (fieldBar q M'))
-    (OSS : ↥W → ValuationSubring (fieldBar q M'))
-
-    (hIg_inf : ∀ f : fieldBar q M', f ∈ OIg (lineInfty q) ↔
-      ∃ x y : LaurentSeries A, coeffMap (IsLocalRing.residue A) y ≠ 0 ∧
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x)
-    (hIg : ∀ ℓ, ∃ γ : SL(2, ℤ), γ ∈ Gamma0 M' ∧ redQ q γ • lineInfty q = ℓ ∧
-      OIg ℓ = (OIg (lineInfty q)).comap (levelAutBar q M' ζ γ).toAlgHom.toRingHom)
-    (hIg_inj : Function.Injective OIg)
-    (hIg_perm : ∀ (ζ' : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' →
-      ∃ σ : Equiv.Perm (CuspidalType.ProjLine q),
-        ∀ ℓ, (OIg ℓ).comap (levelAutBar q M' ζ' γ).toAlgHom.toRingHom = OIg (σ ℓ))
-
-    (hSS_A : ∀ s (x : AlgebraicClosure ℚ), algebraMap (AlgebraicClosure ℚ) (fieldBar q M') x ∈ OSS s ↔ x ∈ A)
-    (hSS_over : ∀ (s : ↥W) (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers),
-      (∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-        0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-          ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M'))) →
-      (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-          (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring →
-        (IntermediateField.inclusion hle f : fieldBar q M') ∈ OSS s ∧
-        ∀ a : A, residue A a =
-            (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) →
-          ∃ h : (IntermediateField.inclusion hle f : fieldBar q M')
-              - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ OSS s,
-            (⟨_, h⟩ : OSS s) ∈ maximalIdeal (OSS s))
-    (hSS_fix : ∀ (s : ↥W) (ζ' : Idx q) (γ : SL(2, ℤ)), γ ∈ Gamma0 M' →
-      (OSS s).comap (levelAutBar q M' ζ' γ).toAlgHom.toRingHom = OSS s)
-
-    (hSS_tr : ∀ s : ↥W, ∃ t : fieldBar q M', t ∈ OSS s ∧ ∀ a : A,
-      ∃ h : t - algebraMap (AlgebraicClosure ℚ) (fieldBar q M') (a : AlgebraicClosure ℚ) ∈ OSS s, IsUnit (⟨_, h⟩ : OSS s))
-    (s : ↥W) {FSS : Type} [Field FSS] [Algebra (ResidueField A) FSS]
-    (Cb : ComponentChart A (fieldBar q M') FSS) (hCb : Cb.integers = OSS s)
-    (An' : CuspidalType.ProjLine q → Annulus A (fieldBar q M')) (xt : CuspidalType.ProjLine q → Place (ResidueField A) FSS)
-    (hxt_att : ∀ ℓ, ∃ hz : (An' ℓ).param ∈ Cb.toRegularProlongation.integers, (xt ℓ).ord (Cb.toRegularProlongation.residue ⟨(An' ℓ).param, hz⟩) = 1 ∧
-          ∀ (f : fieldBar q M') (hf : f ∈ Cb.toRegularProlongation.integers), Cb.toRegularProlongation.residue ⟨f, hf⟩ ≠ 0 →
-            (∀ P ∈ (An' ℓ).dom, P.ord f = 0) →
-              ∀ P ∈ (An' ℓ).dom,
-                ∃ h : P.evalAt f * (P.evalAt (An' ℓ).param) ^ (-((xt ℓ).ord (Cb.toRegularProlongation.residue ⟨f, hf⟩))) ∈ A,
-                  IsUnit (⟨_, h⟩ : A))
-    (hAn_tube : ∀ ℓ, ∀ P ∈ (An' ℓ).dom, InTube q M' A hle R₀ s P)
-    (disc : Place (ResidueField A) FSS → Set (Place (AlgebraicClosure ℚ) (fieldBar q M'))) (coord : Place (ResidueField A) FSS → (fieldBar q M'))
-    (hfam : haveI := Fintype.ofFinite (CuspidalType.ProjLine q);
-      Cb.toRegularProlongation.DiscFamily (Finset.univ.image xt) disc coord)
-
-    (hcover : ∀ P : Place (AlgebraicClosure ℚ) ↥(fieldBar q M'), P.IsRational →
-        (∀ (f : ↥(modularFunctionFieldBar M')) (hf : f ∈ R₀.integers),
-          (∀ P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar M'),
-            0 ≤ P.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full M' (jq_mem M'))⟩ :
-              ↥(modularFunctionFieldBar M')) : ↥(modularFunctionFieldBar M')) → 0 ≤ P.ord (f : ↥(modularFunctionFieldBar M'))) →
-          (R₀.residue ⟨f, hf⟩ : modularFunctionFieldC (ResidueField A) M') ∈
-              (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).toValuationSubring →
-            ∀ a : A, residue A a =
-                (s : Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')).evalAt (R₀.residue ⟨f, hf⟩) →
-              ∃ h : P.evalAt (IntermediateField.inclusion hle f : fieldBar q M') - (a : AlgebraicClosure ℚ) ∈ A,
-                (⟨_, h⟩ : A) ∈ maximalIdeal A) →
-        (∃ Q : Place (ResidueField A) FSS, Q ∉ Set.range xt ∧ P ∈ disc Q) ∨ ∃ ℓ : CuspidalType.ProjLine q, P ∈ (An' ℓ).dom) :
-    ∀ P : Place (AlgebraicClosure ℚ) (fieldBar q M'), InTube q M' A hle R₀ s P →
-      (∃ Q, Q ∉ Set.range xt ∧ P ∈ disc Q) ∨ ∃ ℓ, P ∈ (An' ℓ).dom := by
-  intro P hP
-  exact hcover P (ModularCurve.FullLevel.W1c.Plumbing.fieldBar_isRational q M' P) hP
 
 end ModularCurve.FullLevel.W1c.Pen
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing.Idx P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c P2MW.S_ModularCurve_FullLevel_inTube_of_mem_drinfeldDisc_of_cuspFree_of_eq_two_of_dvd.ModularCurve.FullLevel.W1c.Plumbing"

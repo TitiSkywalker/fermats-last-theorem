@@ -49,10 +49,6 @@ def mat : Matrix (Fin 2) (Fin 2) ℤ := !![(q : ℤ) * W.a, W.b; (q : ℤ) * (W.
   rw [mat, Matrix.det_fin_two_of]
   linear_combination (q : ℤ) * W.bezout
 
-lemma mat_lowerLeft : W.mat 1 0 = (M : ℤ) := by
-  rw [mat, W.hM_int]
-  simp
-
 def sqUnit : Matrix (Fin 2) (Fin 2) ℤ :=
   !![(q : ℤ) * W.a ^ 2 + (W.R : ℤ) * W.b, W.b * (W.a + 1);
      (q : ℤ) * (W.R : ℤ) * (W.a + 1), (W.R : ℤ) * W.b + (q : ℤ)]

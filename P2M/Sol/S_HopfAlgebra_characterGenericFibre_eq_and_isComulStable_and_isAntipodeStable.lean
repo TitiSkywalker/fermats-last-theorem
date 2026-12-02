@@ -21,18 +21,6 @@ section Generic
 variable {R : Type*} [CommRing R] {F : Type*} [Field F] [Algebra R F]
 variable {G : Type*} [CommRing G] [Bialgebra R G]
 
-theorem tensorToGenericFibre_comul (g : G) :
-    tensorToGenericFibre R F (Coalgebra.comul (R := R) g)
-      = Coalgebra.comul (R := F) ((1 : F) ⊗ₜ[R] g) := by
-  rw [TensorProduct.comul_tmul]
-  have h1 : Coalgebra.comul (R := F) (1 : F) = (1 : F) ⊗ₜ[F] (1 : F) := by simp
-  rw [h1]
-  induction (Coalgebra.comul (R := R) g) using TensorProduct.induction_on with
-  | zero => rw [tensorToGenericFibre_zero, TensorProduct.tmul_zero, map_zero]
-  | tmul g₁ g₂ =>
-    rw [tensorToGenericFibre_tmul, TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul]
-  | add x y hx hy => rw [tensorToGenericFibre_add, TensorProduct.tmul_add, map_add, hx, hy]
-
 end Generic
 
 section AntipodeVanishing
@@ -65,9 +53,6 @@ variable (hone : CartierDual.dualBaseChangeLin O F A 1 = 1)
 
 noncomputable def bcAlgHom : F ⊗[O] CartierDual O A →ₐ[F] CartierDual F (F ⊗[O] A) :=
   AlgHom.ofLinearMap (CartierDual.dualBaseChangeLin O F A) hone hmul
-
-theorem bcAlgHom_apply (x : F ⊗[O] CartierDual O A) :
-    bcAlgHom hone hmul x = CartierDual.dualBaseChangeLin O F A x := rfl
 
 end BC
 

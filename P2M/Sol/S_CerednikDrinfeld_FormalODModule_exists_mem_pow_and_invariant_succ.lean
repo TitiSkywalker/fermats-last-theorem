@@ -21,11 +21,6 @@ section Calculus
 
 variable {B : Type} [CommRing B]
 
-theorem mem_radical_bot_of_isNilpotent {S : Type} [CommRing S] {s : S} (h : IsNilpotent s) :
-    s ∈ (⊥ : Ideal S).radical := by
-  obtain ⟨n, hn⟩ := h
-  exact ⟨n, by simp [hn]⟩
-
 abbrev wpt {S L : Type} [CommRing S] [Algebra B S] [CommRing L] [Algebra B L]
     (a : Fin 2 → S) (b : Fin 2 → L) : Fin 2 ⊕ Fin 2 → S ⊗[B] L :=
   Sum.elim (fun j => a j ⊗ₜ[B] (1 : L)) (fun j => (1 : S) ⊗ₜ[B] b j)
@@ -128,12 +123,6 @@ theorem map_id_eq_rTensor {S' : Type} [CommRing S'] [Algebra B S'] (φ : S →�
   | tmul s l => simp
 
 end Generic
-
-theorem assoc_sub {R : Type} [CommRing R] {M N P : Type} [AddCommGroup M] [AddCommGroup N] [AddCommGroup P]
-    [Module R M] [Module R N] [Module R P] (u v : (M ⊗[R] N) ⊗[R] P) :
-    _root_.TensorProduct.assoc R M N P (u - v) =
-      _root_.TensorProduct.assoc R M N P u - _root_.TensorProduct.assoc R M N P v :=
-  map_sub _ u v
 
 end LiftStep
 

@@ -217,8 +217,6 @@ theorem i_inv_cube : ((i⁻¹ : Kˣ) : K) ^ 3 = (i : K) := by
   rw [i_inv i hi]
   linear_combination (-(i : K)) * hi
 
-theorem one_inv_val : (((1 : Kˣ)⁻¹ : Kˣ) : K) = 1 := by simp
-
 theorem zero_cube : (0 : K) ^ 3 = 0 := by norm_num
 theorem one_cube : (1 : K) ^ 3 = 1 := by norm_num
 theorem neg_one_cube : (-1 : K) ^ 3 = -1 := by norm_num

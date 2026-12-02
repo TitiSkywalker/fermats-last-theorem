@@ -67,10 +67,6 @@ private theorem _root_.PeriodPair.scale_lattice : (L.scale α).lattice = Submodu
   · rintro ⟨w, hw | hw, rfl⟩ <;> simp [hw]
 
 p2m_export "PeriodPair" "scale_lattice"
-theorem mem_scale_lattice_iff {z : ℂ} :
-    z ∈ (L.scale α).lattice ↔ ∃ l ∈ L.lattice, z = (α : ℂ) * l := by
-  rw [scale_lattice, Submodule.mem_map]; simp only [mulLeftZ_apply]; tauto
-
 private def _root_.PeriodPair.scaleLatticeEquiv : L.lattice ≃ₗ[ℤ] (L.scale α).lattice :=
   (Submodule.equivMapOfInjective (mulLeftZ (α : ℂ))
     (fun _ _ h => mul_left_cancel₀ α.ne_zero (by simpa using h)) L.lattice).trans
@@ -110,12 +106,6 @@ theorem jLattice_scale : (L.scale α).jLattice = L.jLattice := by
   have hα : ((α : ℂ) ^ 12)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ α.ne_zero)
   unfold jLattice
   rw [discriminant_scale, g₂_cubed_scale, mul_left_comm (1728 : ℂ), mul_div_mul_left _ _ hα]
-
-theorem discriminantNeZero_scale_iff :
-    (L.scale α).DiscriminantNeZero ↔ L.DiscriminantNeZero := by
-  unfold DiscriminantNeZero
-  rw [discriminant_scale]
-  simp only [mul_ne_zero_iff, and_iff_right (inv_ne_zero (pow_ne_zero 12 α.ne_zero))]
 
 end Homogeneity
 end PeriodPair

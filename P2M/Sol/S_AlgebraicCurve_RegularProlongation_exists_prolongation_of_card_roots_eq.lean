@@ -32,12 +32,6 @@ theorem residue_eq_zero_iff_lt (x : R.integers) :
     R.residue x = 0 ↔ R.integers.valuation (x : F) < 1 := by
   rw [residue_eq_zero_iff, ValuationSubring.valuation_lt_one_iff]
 
-theorem residue_ne_zero_iff_isUnit (x : R.integers) : R.residue x ≠ 0 ↔ IsUnit x :=
-  ⟨R.isUnit_of_residue_ne_zero, R.residue_ne_zero_of_isUnit⟩
-
-theorem exists_residue_eq (t : Fbar) : ∃ y : R.integers, R.residue y = t :=
-  R.residue_surjective t
-
 section Numerics
 
 variable {q : ℕ} [hq : Fact q.Prime] (f : R.integers) (S : Finset Fbar) (hS : S.card = q)
@@ -248,8 +242,6 @@ include hV
 
 theorem algebraMap_mem (y : R.integers) : algebraMap F F' (y : F) ∈ V := by
   simpa using hV.mem (C y)
-
-theorem root_mem : α ∈ V := by simpa using hV.mem X
 
 theorem valuation_lt_one_of_residue_eq_zero {y : R.integers} (hy : R.residue y = 0) :
     V.valuation (algebraMap F F' (y : F)) < 1 := by

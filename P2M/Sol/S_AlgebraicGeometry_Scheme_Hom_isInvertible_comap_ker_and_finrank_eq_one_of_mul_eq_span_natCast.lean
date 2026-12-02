@@ -17,27 +17,6 @@ p2m_export "AlgebraicGeometry" "Surjective Scheme.IdealSheafData.ideal_mul Schem
 namespace S1Y
 p2m_open "AlgebraicGeometry"
 
-theorem mem_support_of_map_germ_ne_top {X : Scheme.{u}} (I : X.IdealSheafData) {x : X} (V : X.affineOpens)
-    (hxV : x ∈ (V : X.Opens))
-    (h : Ideal.map (X.presheaf.germ (V : X.Opens) x hxV).hom (I.ideal V) ≠ ⊤) : x ∈ I.support := by
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := V) hxV, Scheme.mem_zeroLocus_iff]
-  intro f hf hxf
-  exact h (Ideal.eq_top_of_isUnit_mem _ (Ideal.mem_map_of_mem _ hf) ((X.mem_basicOpen f x hxV).mp hxf))
-
-theorem not_mem_support_of_map_germ_eq_top {X : Scheme.{u}} (I : X.IdealSheafData) {x : X} (V : X.affineOpens)
-    (hxV : x ∈ (V : X.Opens))
-    (h : Ideal.map (X.presheaf.germ (V : X.Opens) x hxV).hom (I.ideal V) = ⊤) : x ∉ I.support := by
-  rw [Scheme.IdealSheafData.mem_support_iff_of_mem (U := V) hxV, Scheme.mem_zeroLocus_iff]
-  intro hall
-
-  have hle : Ideal.map (X.presheaf.germ (V : X.Opens) x hxV).hom (I.ideal V) ≤
-      IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
-    rw [Ideal.map_le_iff_le_comap]
-    intro f hf
-    rw [Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-    exact fun hu => hall f hf ((X.mem_basicOpen f x hxV).mpr hu)
-  exact (IsLocalRing.maximalIdeal.isMaximal _).ne_top (top_le_iff.mp (h ▸ hle))
-
 theorem map_mem_nonZeroDivisors_basicOpen {X : Scheme.{u}} (U : X.affineOpens) (f : Γ(X, U))
     {g : Γ(X, U)} (hg : g ∈ nonZeroDivisors Γ(X, U)) :
     (X.presheaf.map (homOfLE (X.basicOpen_le f)).op).hom g ∈ nonZeroDivisors Γ(X, X.affineBasicOpen f) := by

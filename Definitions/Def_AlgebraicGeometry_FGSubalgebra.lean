@@ -28,9 +28,6 @@ instance (A₀ : Subalgebra R A) : IsDirected {A₁ : FGSubalgebra R A // A₀ �
 
 instance (A₀ : FGSubalgebra R A) : Nonempty {A₁ : FGSubalgebra R A // A₀.1 ≤ A₁.1} := ⟨⟨A₀, le_rfl⟩⟩
 
-lemma nonempty_subtype_le (A₀ : Subalgebra R A) (h : A₀.FG) :
-    Nonempty {A₁ : FGSubalgebra R A // A₀ ≤ A₁.1} := ⟨⟨⟨A₀, h⟩, le_rfl⟩⟩
-
 instance : IsCofiltered (FGSubalgebra R A)ᵒᵖ := inferInstance
 
 noncomputable def diagram : FGSubalgebra R A ⥤ CommRingCat.{u} where
@@ -49,11 +46,6 @@ lemma diagram_obj (A₀ : FGSubalgebra R A) : (diagram R A).obj A₀ = CommRingC
 lemma diagram_map {A₀ A₁ : FGSubalgebra R A} (h : A₀ ⟶ A₁) :
     (diagram R A).map h =
       CommRingCat.ofHom (Subalgebra.inclusion (R := R) (show A₀.1 ≤ A₁.1 from h.le)).toRingHom := rfl
-
-lemma cocone_pt : (cocone R A).pt = CommRingCat.of A := rfl
-
-lemma cocone_ι_app (A₀ : FGSubalgebra R A) :
-    (cocone R A).ι.app A₀ = CommRingCat.ofHom A₀.1.val.toRingHom := rfl
 
 @[simp] lemma cocone_ι_app_apply (A₀ : FGSubalgebra R A) (x : A₀.1) :
     (cocone R A).ι.app A₀ x = (x : A) := rfl
@@ -85,12 +77,6 @@ lemma specDiagram_map {A₀ A₁ : FGSubalgebra R A} (h : A₀ ⟶ A₁) :
   rfl
 
 lemma specCone_pt : (specCone R A).pt = Spec (CommRingCat.of A) := rfl
-
-lemma specCone_π_app (A₀ : FGSubalgebra R A) :
-    (specCone R A).π.app (op A₀) = Spec.map (CommRingCat.ofHom A₀.1.val.toRingHom) := rfl
-
-lemma specOver_app (A₀ : FGSubalgebra R A) :
-    (specOver R A).app (op A₀) = Spec.map (CommRingCat.ofHom (algebraMap R A₀.1)) := rfl
 
 lemma specCone_π_comp_specOver :
     (specCone R A).π ≫ specOver R A =

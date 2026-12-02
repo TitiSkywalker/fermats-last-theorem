@@ -213,12 +213,6 @@ theorem isTorsionPoint_schemeHomOverComp (G : RelativeGroupLaw R f) {T T' : Sche
   rw [← G.nsmul_natural t t' ψ hψ n x, hx]
   exact G.one_natural t t' ψ hψ
 
-theorem mapsTo_torsionSubset_schemeHomOverComp (G : RelativeGroupLaw R f) {T T' : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) :
-    Set.MapsTo (schemeHomOverComp ψ hψ) (G.torsionSubset t n) (G.torsionSubset t' n) :=
-  fun _ hx => G.isTorsionPoint_schemeHomOverComp t t' ψ hψ n hx
-
 end RelativeGroupLaw
 
 end WeierstrassProjModel

@@ -15,10 +15,6 @@ def velu2XNum (x : R) : R :=
 def velu2YNum (x y : R) : R :=
   y * (x - x₀) ^ 3 - W.veluGx x₀ y₀ * (W.a₁ * (x - x₀) + y - y₀) * (x - x₀)
 
-lemma velu2XNum_eq_mul (x : R) :
-    W.velu2XNum x₀ y₀ x = (x - x₀) * (x * (x - x₀) + W.veluGx x₀ y₀) := by
-  simp only [velu2XNum]; ring
-
 theorem velu2_equation_cleared_four {x₀ y₀ x y : R}
     (hP : W.toAffine.Equation x y) (hQ : W.toAffine.Equation x₀ y₀)
     (hgy : W.veluGy x₀ y₀ = 0) :

@@ -114,12 +114,6 @@ theorem U_pow_mul_J_pow_of_lt {i k : ℕ} (h : k < i) : J N ℓ ^ i * U N ℓ ^ 
 abbrev W : Submodule ℤℓ ↥(chartAlgMid N ℓ) :=
   LinearMap.range (inclFin N ℓ).toLinearMap ⊔ LinearMap.range (inclInf N ℓ).toLinearMap
 
-theorem inclFin_mem_W (a : ↥(chartAlgFin N ℓ)) : inclFin N ℓ a ∈ W N ℓ :=
-  Submodule.mem_sup_left ⟨a, rfl⟩
-
-theorem inclInf_mem_W (b : ↥(chartAlgInf N ℓ)) : inclInf N ℓ b ∈ W N ℓ :=
-  Submodule.mem_sup_right ⟨b, rfl⟩
-
 theorem exists_mul_J_pow_eq (x : ↥(chartAlgMid N ℓ)) :
     ∃ (a : ↥(chartAlgFin N ℓ)) (k : ℕ), x * J N ℓ ^ k = inclFin N ℓ a := by
   letI := (inclFin N ℓ).toRingHom.toAlgebra

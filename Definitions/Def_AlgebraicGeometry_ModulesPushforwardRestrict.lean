@@ -42,12 +42,4 @@ noncomputable def pushforwardRestrictIso :
     erw [← CategoryTheory.comp_apply, Scheme.Hom.appLE_map, Scheme.Hom.appLE_eq_app]
     rfl
 
-lemma pushforwardRestrictIso_hom_app_app (M : X.Modules) (U : W.toScheme.Opens) :
-    ((pushforwardRestrictIso g W).hom.app M).app U =
-      M.presheaf.map (eqToHom (image_morphismRestrict_preimage g W U).symm).op := by
-  first
-    | rfl
-    | (ext x; simp [pushforwardRestrictIso, restrictPushforwardOpensIso, SheafOfModules.pushforwardCongr,
-        SheafOfModules.pushforwardNatIso, SheafOfModules.pushforwardComp, eqToHom_op, Scheme.Modules.Hom.app])
-
 end AlgebraicGeometry.Scheme.Modules

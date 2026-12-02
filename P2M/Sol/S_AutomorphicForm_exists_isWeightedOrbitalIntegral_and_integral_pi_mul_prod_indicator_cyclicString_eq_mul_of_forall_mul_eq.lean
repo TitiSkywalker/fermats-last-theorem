@@ -104,12 +104,6 @@ theorem inv_mem_localIntegralSet {g : GL (Fin 2) Kv} (hg : g ∈ localIntegralSe
   rw [inv_inv]
   exact ⟨hg.2, hg.1⟩
 
-theorem mul_mem_localIntegralSet_iff_right {g h : GL (Fin 2) Kv} (hg : g ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v (inv_mem_localIntegralSet K v hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
 end IntegralPoints
 
 section Algebra
@@ -368,11 +362,6 @@ theorem listProd_mem {S : Set G} (h1 : (1 : G) ∈ S) (hmul : ∀ a ∈ S, ∀ b
       rw [listProd_succ]
       exact hmul _ (listProd_mem h1 hmul _ fun k => hg _) _ (hg _)
 
-theorem finRotate_castSucc {m : ℕ} (k : Fin m) : finRotate (m + 1) (Fin.castSucc k) = Fin.succ k := by
-  have hk : (Fin.castSucc k : Fin (m + 1)) = ⟨(k : ℕ), Nat.lt_succ_of_lt k.2⟩ := rfl
-  rw [hk, finRotate_of_lt k.2]
-  rfl
-
 end Strings
 
 section Theta
@@ -558,8 +547,6 @@ theorem exists_reversal {G : Type*} [MeasurableSpace G] (μ : Measure G) [SigmaF
 theorem sub_last_sub_one {n : ℕ} (j₀ : Fin (n + 1)) : j₀ - Fin.last n - 1 = j₀ := by
   rw [sub_sub, Fin.last_add_one, sub_zero]
 
-theorem sub_sub_self' {n : ℕ} (j₀ i : Fin (n + 1)) : j₀ - (j₀ - i) = i := sub_sub_cancel j₀ i
-
 theorem reversed_factor {G : Type*} [Group G] {n : ℕ} (j₀ : Fin (n + 1)) (δ : Fin (n + 1) → G)
     (y : Fin (n + 1) → G) (i : Fin (n + 1)) :
     (y (j₀ - (j₀ - i - 1)))⁻¹ * δ (j₀ - i - 1) * y (j₀ - (j₀ - i - 1 + 1)) =
@@ -567,82 +554,6 @@ theorem reversed_factor {G : Type*} [Group G] {n : ℕ} (j₀ : Fin (n + 1)) (δ
   have h1 : j₀ - (j₀ - i - 1) = i + 1 := by rw [sub_sub, sub_sub_cancel]
   have h2 : j₀ - (j₀ - i - 1 + 1) = i := by rw [sub_add_cancel, sub_sub_cancel]
   rw [h1, h2]
-  group
-
-theorem indicator_localIntegralSet_inv (u : GL (Fin 2) Kv) :
-    (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) u⁻¹ = (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) u := by
-  by_cases hu : u ∈ localIntegralSet K v
-  · rw [Set.indicator_of_mem hu, Set.indicator_of_mem (inv_mem_localIntegralSet K v hu)]
-  · have hu' : u⁻¹ ∉ localIntegralSet K v := fun h => hu (by simpa using inv_mem_localIntegralSet K v h)
-    rw [Set.indicator_of_notMem hu, Set.indicator_of_notMem hu']
-
-theorem exists_shear_ref {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul₂ G] [MeasurableInv G]
-    (μ : Measure G) [SigmaFinite μ] [μ.IsMulLeftInvariant] {n : ℕ} (j₀ : Fin (n + 1)) (δ : Fin (n + 1) → G) :
-    ∃ Θ : (Fin (n + 1) → G) ≃ᵐ (Fin (n + 1) → G),
-      MeasurePreserving Θ (Measure.pi fun _ => μ) (Measure.pi fun _ => μ) ∧
-      ∀ x : Fin (n + 1) → G, Θ x 0 = x j₀ ∧
-        ∀ k : Fin n, Θ x k.succ = (x (j₀ - k.castSucc))⁻¹ * (δ (j₀ - k.castSucc - 1))⁻¹ * x (j₀ - k.castSucc - 1) := by
-  let e : Fin (n + 1) ≃ Fin (n + 1) := Equiv.subLeft j₀
-  let ρ : (Fin (n + 1) → G) ≃ᵐ (Fin (n + 1) → G) := MeasurableEquiv.piCongrLeft (fun _ => G) e
-  have hρ : ∀ (x : Fin (n + 1) → G) (k : Fin (n + 1)), ρ x k = x (j₀ - k) := by
-    intro x k
-    have hk : e (j₀ - k) = k := sub_sub_cancel j₀ k
-    have h := MeasurableEquiv.piCongrLeft_apply_apply e (β := fun _ => G) x (j₀ - k)
-    rw [hk] at h
-    exact h
-  have hρmp : MeasurePreserving ρ (Measure.pi fun _ => μ) (Measure.pi fun _ => μ) :=
-    MeasureTheory.measurePreserving_piCongrLeft (fun _ : Fin (n + 1) => μ) e
-  obtain ⟨Θ, hΘmp, hΘ⟩ :=
-    MeasureTheory.exists_measurableEquiv_measurePreserving_pi_apply_succ_eq_inv_mul_mul μ
-      (fun k => (δ (j₀ - k - 1))⁻¹)
-  refine ⟨ρ.trans Θ, hΘmp.comp hρmp, fun x => ⟨?_, fun k => ?_⟩⟩
-  · show Θ (ρ x) 0 = x j₀
-    rw [(hΘ (ρ x)).1, hρ, sub_zero]
-  · show Θ (ρ x) k.succ = _
-    rw [(hΘ (ρ x)).2 k, hρ, hρ, ← Fin.coeSucc_eq_succ, ← sub_sub]
-
-theorem prod_ofFn_rev_inv {G : Type*} [Group G] : ∀ {m : ℕ} (d : Fin m → G),
-    (List.ofFn fun k : Fin m => (d (Fin.rev k))⁻¹).prod = ((List.ofFn d).prod)⁻¹
-  | 0, d => by simp
-  | m + 1, d => by
-      rw [List.ofFn_succ', List.prod_concat, List.ofFn_succ, List.prod_cons, mul_inv_rev, Fin.rev_last]
-      have h : (fun i : Fin m => (d (Fin.rev (Fin.castSucc i)))⁻¹) = fun i => ((fun j => d (Fin.succ j)) (Fin.rev i))⁻¹ := by
-        funext i; rw [Fin.rev_castSucc]
-      rw [h, prod_ofFn_rev_inv (fun j => d (Fin.succ j))]
-
-theorem listProd_reversed_inv {G : Type*} [Group G] {n : ℕ} (j₀ : Fin (n + 1)) (δ : Fin (n + 1) → G) (γ : G)
-    (hγ : (List.ofFn fun k : Fin (n + 1) => δ (j₀ + k)).prod = γ) :
-    listProd (fun k : Fin (n + 1) => (δ (j₀ - k - 1))⁻¹) = γ⁻¹ := by
-  have hlast : (Fin.last n : Fin (n + 1)) = -1 := by rw [eq_neg_iff_add_eq_zero, Fin.last_add_one]
-  have hidx : ∀ k : Fin (n + 1), j₀ - k - 1 = j₀ + Fin.rev k := by
-    intro k
-    rw [← Fin.last_sub, hlast]
-    abel
-  have hfun : (fun k : Fin (n + 1) => (δ (j₀ - k - 1))⁻¹) = fun k => ((fun i => δ (j₀ + i)) (Fin.rev k))⁻¹ := by
-    funext k; rw [hidx]
-  rw [hfun, listProd]
-  exact (prod_ofFn_rev_inv (fun i => δ (j₀ + i))).trans (congrArg Inv.inv hγ)
-
-theorem telescope_ref {G : Type*} [Group G] {n : ℕ} (j₀ : Fin (n + 1)) (δ : Fin (n + 1) → G) (γ : G)
-    (hγ : (List.ofFn fun k : Fin (n + 1) => δ (j₀ + k)).prod = γ)
-    (Θ : (Fin (n + 1) → G) → Fin (n + 1) → G)
-    (hΘs : ∀ x (k : Fin n), Θ x k.succ = (x (j₀ - k.castSucc))⁻¹ * (δ (j₀ - k.castSucc - 1))⁻¹ * x (j₀ - k.castSucc - 1))
-    (x : Fin (n + 1) → G) :
-    (x j₀)⁻¹ * δ j₀ * x (j₀ + 1) = ((x j₀)⁻¹ * γ * x j₀) * listProd (fun k : Fin n => Θ x k.succ) := by
-  have htail : (fun k : Fin n => Θ x k.succ) =
-      fun k : Fin n => ((fun i : Fin (n + 1) => x (j₀ - i)) (Fin.castSucc k))⁻¹ * (δ (j₀ - Fin.castSucc k - 1))⁻¹ *
-        (fun i : Fin (n + 1) => x (j₀ - i)) (Fin.succ k) := by
-    funext k
-    beta_reduce
-    rw [hΘs, sub_sub, Fin.coeSucc_eq_succ]
-  have hε : listProd (fun k : Fin n => (δ (j₀ - Fin.castSucc k - 1))⁻¹) * (δ (j₀ - Fin.last n - 1))⁻¹ = γ⁻¹ := by
-    rw [← listProd_succ (fun k : Fin (n + 1) => (δ (j₀ - k - 1))⁻¹)]
-    exact listProd_reversed_inv j₀ δ γ hγ
-  rw [sub_last_sub_one] at hε
-  have hl : j₀ - Fin.last n = j₀ + 1 := by
-    rw [sub_eq_iff_eq_add, add_assoc, add_comm 1, Fin.last_add_one, add_zero]
-  rw [htail, listProd_telescope (fun i : Fin (n + 1) => x (j₀ - i)) (fun k => (δ (j₀ - Fin.castSucc k - 1))⁻¹)]
-  rw [sub_zero, eq_mul_inv_of_mul_eq hε, hl]
   group
 
 def part (m : Fin 4) (f : GL (Fin 2) Kv → ℂ) : GL (Fin 2) Kv → ℝ := fun y =>
@@ -761,31 +672,6 @@ theorem woi_unique {a b : Kvˣ} (hab : a ≠ b)
   exact (MeasureTheory.integrable_and_integral_mul_mul_eq_of_integral_subgroup_translate_eq_one_of_continuous
     (localCentralizer K v (diagUnits2 a b)) (isClosed_centralizer K v _) (localHaar K v) τ F hFm hFb hFT
     weight WeightKit.continuous_weight hWT w₁ w₂ hw₁ hw₂).2
-
-theorem exists_woi {a b : Kvˣ} (hab : a ≠ b)
-    (τ : Measure (localCentralizer K v (diagUnits2 a b))) [τ.IsHaarMeasure]
-    {f : GL (Fin 2) Kv → ℂ} (hf : IsLocalTestFn K v f) :
-    ∃ J : ℂ, IsWeightedOrbitalIntegral K v (diagUnits2 a b) τ f J := by
-  obtain ⟨w, hw, -⟩ :=
-    AutomorphicForm.exists_isSectionFn_and_isLocallyConstant_of_isRegularSemisimple_of_isLocalTestFn K v
-      (diagUnits2 a b) (isRegularSemisimple_diagUnits2 hab) τ f hf
-  exact ⟨_, w, hw, rfl⟩
-
-theorem coset_average (f : GL (Fin 2) Kv → ℂ)
-    (hfK : ∀ (y k : GL (Fin 2) Kv), k ∈ localIntegralSet K v → f (y * k) = f y) (y : GL (Fin 2) Kv) :
-    ∫ u, f u * (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) (y⁻¹ * u) ∂(localHaar K v) = f y := by
-  have h1 : (fun u => f u * (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) (y⁻¹ * u)) =
-      fun u => (fun k => f (y * k) * (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) k) (y⁻¹ * u) := by
-    funext u; simp only [mul_inv_cancel_left]
-  rw [h1, integral_mul_left_eq_self (fun k => f (y * k) * (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) k) y⁻¹]
-  have h2 : (fun k => f (y * k) * (localIntegralSet K v).indicator (fun _ => (1 : ℂ)) k) =
-      (localIntegralSet K v).indicator (fun _ => f y) := by
-    funext k
-    by_cases hk : k ∈ localIntegralSet K v
-    · rw [Set.indicator_of_mem hk, Set.indicator_of_mem hk, hfK y k hk, mul_one]
-    · rw [Set.indicator_of_notMem hk, Set.indicator_of_notMem hk, mul_zero]
-  rw [h2, integral_indicator_const _ (isOpen_localIntegralSet K v).measurableSet, measureReal_def,
-    localHaar_localIntegralSet, ENNReal.toReal_one, one_smul]
 
 theorem continuous_cons {X : Type*} [TopologicalSpace X] {m : ℕ} :
     Continuous fun p : X × (Fin m → X) => (Fin.cons p.1 p.2 : Fin (m + 1) → X) := by

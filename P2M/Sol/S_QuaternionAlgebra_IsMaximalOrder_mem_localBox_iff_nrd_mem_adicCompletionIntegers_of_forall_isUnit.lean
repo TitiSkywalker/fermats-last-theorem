@@ -162,11 +162,6 @@ end LaL1c
 section LocalBoxRing
 variable {D : Type*} [Ring D] [Algebra ℚ D]
 
-theorem mq_one_mem_localBox (Λ : Submodule ℤ D) (h1 : (1 : D) ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : D ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [Algebra.TensorProduct.one_def]
-  exact AddSubgroup.subset_closure ⟨1, h1, 1, (v.adicCompletionIntegers ℚ).one_mem, rfl⟩
-
 theorem mq_gen_mul_mem_localBox (Λ : Submodule ℤ D)
     (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     {z : D} (hz : z ∈ Λ) {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
@@ -436,16 +431,6 @@ theorem w_rat_smul_eq_one_tmul_mul {S : Type*} [CommRing S] [Algebra ℚ S] (q :
     rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, ← Algebra.smul_def, TensorProduct.smul_tmul', TensorProduct.smul_tmul]
   | add x y hx hy => rw [smul_add, mul_add, hx, hy]
 
-theorem w_coord_one_tmul_mul {S : Type*} [CommRing S] [Algebra ℚ S] {ι : Type*} (bM : Module.Basis ι ℚ ℍ[ℚ, a, b])
-    (i : ι) (s : S) (x : ℍ[ℚ, a, b] ⊗[ℚ] S) :
-    la_coord S bM i (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] s) * x) = s * la_coord S bM i x := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [mul_zero, map_zero, mul_zero]
-  | tmul z t =>
-    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, la_coord_tmul, la_coord_tmul, Algebra.smul_def, Algebra.smul_def]
-    ring
-  | add x y hx hy => rw [mul_add, map_add, map_add, hx, hy, mul_add]
-
 variable (v : HOS) (O : Subring (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ))
   (hOsmul : ∀ {c : v.adicCompletion ℚ}, c ∈ v.adicCompletionIntegers ℚ →
     ∀ {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ}, x ∈ O → ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * x ∈ O)
@@ -459,10 +444,6 @@ def LambdaPrime (Λ : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a, 
     fun w hw => by rw [TensorProduct.add_tmul]; exact add_mem (hx.2 w hw) (hy.2 w hw)⟩
   smul_mem' := fun n x hx => ⟨by rw [← TensorProduct.smul_tmul']; exact zsmul_mem hx.1 n,
     fun w hw => by rw [← TensorProduct.smul_tmul']; exact AddSubgroup.zsmul_mem _ (hx.2 w hw) n⟩
-
-theorem mem_LambdaPrime_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (z : ℍ[ℚ, a, b]) :
-    z ∈ LambdaPrime v O Λ ↔ z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) ∈ O ∧
-      ∀ w : HOS, w ≠ v → z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w := Iff.rfl
 
 theorem tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (w : HOS) :
     z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w :=

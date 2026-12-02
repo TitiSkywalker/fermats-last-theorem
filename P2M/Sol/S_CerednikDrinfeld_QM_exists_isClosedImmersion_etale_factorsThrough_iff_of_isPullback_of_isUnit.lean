@@ -59,10 +59,6 @@ theorem coe_one_eq_comp (L : RelativeGroupLaw S f) {T : Scheme.{u}} (t : T ⟶ S
   rw [← h]
   rfl
 
-theorem pushPt_eq_schemeHomOverComp {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)}
-    (φ : A ⟶ A) (hφ : φ ≫ f = f) (w : SchemeHomOver t f) :
-    pushPt φ hφ w = NeronModelInfra.schemeHomOverComp w ⟨φ, hφ⟩ := rfl
-
 end Powers
 
 section Transport
@@ -81,13 +77,6 @@ noncomputable def ofP {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of K)} (w :
 
 @[scoped simp] theorem ofP_coe {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of K)} (w : SchemeHomOver t' fP) :
     (ofP hg w).1 = w.1 ≫ hg.isoPullback.hom := rfl
-
-theorem ofP_injective {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of K)) :
-    Function.Injective (fun w : SchemeHomOver t' fP => ofP hg w) := by
-  intro x y h
-  have h' := congrArg Subtype.val h
-  simp only [ofP_coe] at h'
-  exact Subtype.ext ((cancel_mono hg.isoPullback.hom).1 h')
 
 def overG {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of K)} (w : SchemeHomOver t' fP) :
     SchemeHomOver (t' ≫ specGenericFibreInclusion R K) f :=

@@ -286,10 +286,6 @@ def restrictP {X H : Submodule ℂ Fn} (hHX : H ≤ X) (P₀ : ↥X →ₗ[ℂ] 
     rw [h, map_smul]
     rfl
 
-theorem restrictP_coe {X H : Submodule ℂ Fn} (hHX : H ≤ X) (P₀ : ↥X →ₗ[ℂ] ↥X)
-    (hP1 : ∀ u : ↥X, ((P₀ u : ↥X) : Fn) ∈ Submodule.span ℂ (trSet (u : Fn))) (hK : KSt H) (u : ↥H) :
-    ((restrictP hHX P₀ hP1 hK u : ↥H) : Fn) = ((P₀ ⟨(u : Fn), hHX u.2⟩ : ↥X) : Fn) := rfl
-
 theorem finite_range_of_forall_mem {H : Submodule ℂ Fn} (P : ↥H →ₗ[ℂ] ↥H) (E : Submodule ℂ Fn)
     [FiniteDimensional ℂ ↥E] (hPE : ∀ u : ↥H, ((P u : ↥H) : Fn) ∈ E) :
     FiniteDimensional ℂ ↥(LinearMap.range P) := by

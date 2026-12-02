@@ -57,12 +57,6 @@ theorem coe_eq_basicOpen_idemOf {A : Type} [CommRing A] (V : (Spec (CommRingCat.
       ((PrimeSpectrum.basicOpen (idemOf V hV) : TopologicalSpace.Opens (PrimeSpectrum A)) : Set (PrimeSpectrum A)) :=
   (PrimeSpectrum.isClopen_iff.mp (⟨hV, V.isOpen⟩ : IsClopen (V : Set ↥(Spec (CommRingCat.of A))))).choose_spec.2
 
-theorem mem_iff_idemOf_notMem {A : Type} [CommRing A] (V : (Spec (CommRingCat.of A)).Opens)
-    (hV : IsClosed (V : Set ↥(Spec (CommRingCat.of A)))) (x : ↥(Spec (CommRingCat.of A))) :
-    x ∈ V ↔ idemOf V hV ∉ x.asIdeal := by
-  have := Set.ext_iff.mp (coe_eq_basicOpen_idemOf V hV) x
-  exact this
-
 theorem eq_basicOpen_idemOf {A : Type} [CommRing A] (V : (Spec (CommRingCat.of A)).Opens)
     (hV : IsClosed (V : Set ↥(Spec (CommRingCat.of A)))) :
     V = (PrimeSpectrum.basicOpen (idemOf V hV) : TopologicalSpace.Opens (PrimeSpectrum A)) :=
@@ -90,15 +84,6 @@ theorem preimage_basicOpen {A B : Type} [CommRing A] [CommRing B] (f : A →+* B
   rw [Spec.map_apply]
   exact Iff.rfl
 
-theorem idemOf_preimage {A B : Type} [CommRing A] [CommRing B] (f : A →+* B)
-    (V : (Spec (CommRingCat.of A)).Opens) (hV : IsClosed (V : Set ↥(Spec (CommRingCat.of A))))
-    (hV' : IsClosed ((Spec.map (CommRingCat.ofHom f) ⁻¹ᵁ V : (Spec (CommRingCat.of B)).Opens) :
-      Set ↥(Spec (CommRingCat.of B)))) :
-    idemOf (Spec.map (CommRingCat.ofHom f) ⁻¹ᵁ V) hV' = f (idemOf V hV) := by
-  apply idemOf_unique _ _ _ ((idemOf_isIdempotentElem V hV).map f)
-  conv_lhs => rw [eq_basicOpen_idemOf V hV]
-  exact preimage_basicOpen f _
-
 variable {S : Type} [CommRing S] {X : Scheme.{0}} (p : X ⟶ Spec (CommRingCat.of S))
 
 def Q (_p : X ⟶ Spec (CommRingCat.of S)) : Type := ↑Γ(X, ⊤)
@@ -108,8 +93,6 @@ scoped instance : CommRing (Q p) := inferInstanceAs (CommRing ↑Γ(X, ⊤))
 def algHomQ : S →+* Q p := ((Scheme.ΓSpecIso (CommRingCat.of S)).inv ≫ p.appTop).hom
 
 scoped instance : Algebra S (Q p) := (algHomQ p).toAlgebra
-
-theorem algebraMap_Q : algebraMap S (Q p) = algHomQ p := rfl
 
 def pQ : Spec (CommRingCat.of (Q p)) ⟶ Spec (CommRingCat.of S) :=
   Spec.map (CommRingCat.ofHom (algebraMap S (Q p)))

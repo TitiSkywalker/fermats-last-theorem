@@ -88,11 +88,6 @@ def gFam : Fin N → MvPowerSeries (Fin N) R :=
 
 abbrev fwt : Fin N → ℕ := fun i => i.val + 1
 
-theorem hasSubst_gFam : HasSubst (gFam N R) :=
-  hasSubst_of_constantCoeff_zero fun i => by
-    rw [gFam, ← coeff_zero_eq_constantCoeff_apply, MvPolynomial.coeff_coe]
-    exact (isHomogeneous_esymm N R _).coeff_eq_zero (by rw [map_zero]; omega)
-
 theorem prod_gFam_eq_coe (f : Fin N →₀ ℕ) :
     (f.prod fun i k => gFam N R i ^ k)
       = ((f.prod fun i k => MvPolynomial.esymm (Fin N) R (i.val + 1) ^ k : MvPolynomial (Fin N) R) :
@@ -112,122 +107,12 @@ theorem isHomogeneous_prod_esymm (f : Fin N →₀ ℕ) :
   intro m _
   simpa [smul_eq_mul, mul_comm] using (isHomogeneous_esymm N R (m.val + 1)).pow (f m)
 
-theorem coeff_subst_gFam (Q : MvPowerSeries (Fin N) R) (s : Fin N →₀ ℕ) (F : Finset (Fin N →₀ ℕ))
-    (hF : ∀ f : Fin N →₀ ℕ, Finsupp.weight (fwt N) f = s.degree → f ∈ F) :
-    coeff s (subst (gFam N R) Q)
-      = MvPolynomial.coeff s (MvPolynomial.aeval (fun i : Fin N => MvPolynomial.esymm (Fin N) R (i.val + 1))
-          (∑ f ∈ F, MvPolynomial.monomial f (coeff f Q))) := by
-  classical
-  rw [coeff_subst (hasSubst_gFam N R)]
-  have hsupp : Function.support (fun f : Fin N →₀ ℕ => coeff f Q • coeff s (f.prod fun i k => gFam N R i ^ k))
-      ⊆ (F : Set (Fin N →₀ ℕ)) := by
-    intro f hf
-    rw [Function.mem_support] at hf
-    apply hF
-    by_contra hne
-    apply hf
-    rw [prod_gFam_eq_coe, MvPolynomial.coeff_coe,
-      (isHomogeneous_prod_esymm N R f).coeff_eq_zero (fun h => hne h.symm), smul_zero]
-  rw [finsum_eq_sum_of_support_subset _ hsupp, map_sum, MvPolynomial.coeff_sum]
-  refine Finset.sum_congr rfl fun f _ => ?_
-  rw [MvPolynomial.aeval_monomial, MvPolynomial.algebraMap_eq, MvPolynomial.coeff_C_mul, prod_gFam_eq_coe,
-    MvPolynomial.coeff_coe, smul_eq_mul]
-
-theorem coeff_eq_zero_of_coeff_subst_gFam_eq_zero (Q : MvPowerSeries (Fin N) R) (w : ℕ)
-    (h : ∀ s : Fin N →₀ ℕ, s.degree = w → coeff s (subst (gFam N R) Q) = 0)
-    (f : Fin N →₀ ℕ) (hf : Finsupp.weight (fwt N) f = w) : coeff f Q = 0 := by
-  classical
-
-  set F : Finset (Fin N →₀ ℕ) :=
-    ((Finset.range (w + 1)).biUnion fun dd => (Finset.univ : Finset (Fin N)).finsuppAntidiag dd).filter
-      (fun f => Finsupp.weight (fwt N) f = w) with hFdef
-  have hF : ∀ g : Fin N →₀ ℕ, Finsupp.weight (fwt N) g = w → g ∈ F := by
-    intro g hg
-    rw [hFdef, Finset.mem_filter]
-    refine ⟨Finset.mem_biUnion.mpr ⟨g.degree, ?_, ?_⟩, hg⟩
-    · rw [Finset.mem_range]
-      have : g.degree ≤ Finsupp.weight (fwt N) g := by
-        rw [Finsupp.degree_eq_weight_one, Finsupp.weight_apply, Finsupp.weight_apply]
-        exact Finsupp.sum_le_sum fun i _ => by
-          simp only [fwt, smul_eq_mul, mul_one]
-          exact Nat.le_mul_of_pos_right _ (Nat.succ_pos _)
-      omega
-    · rw [Finset.mem_finsuppAntidiag]
-      exact ⟨(Finsupp.degree_eq_sum g).symm, Finset.subset_univ _⟩
-
-  set T : MvPolynomial (Fin N) R := ∑ g ∈ F, MvPolynomial.monomial g (coeff g Q) with hT
-  have hcoeffT : ∀ s : Fin N →₀ ℕ, MvPolynomial.coeff s
-      (MvPolynomial.aeval (fun i : Fin N => MvPolynomial.esymm (Fin N) R (i.val + 1)) T) = 0 := by
-    intro s
-    by_cases hs : s.degree = w
-    · rw [← coeff_subst_gFam N R Q s F (fun g hg => hF g (by rw [hg, hs]))]
-      exact h s hs
-    · have hhom : (MvPolynomial.aeval (fun i : Fin N => MvPolynomial.esymm (Fin N) R (i.val + 1)) T).IsHomogeneous w := by
-        rw [hT, map_sum]
-        apply MvPolynomial.IsHomogeneous.sum
-        intro g hg
-        have hgw : Finsupp.weight (fwt N) g = w := (Finset.mem_filter.mp hg).2
-        rw [MvPolynomial.aeval_monomial, MvPolynomial.algebraMap_eq, ← zero_add w, ← hgw]
-        exact (MvPolynomial.isHomogeneous_C _ _).mul (isHomogeneous_prod_esymm N R g)
-      exact hhom.coeff_eq_zero hs
-  have hTeval : MvPolynomial.esymmAlgHom (Fin N) R N T = 0 := by
-    apply Subtype.ext
-    rw [MvPolynomial.esymmAlgHom_apply]
-    ext s
-    rw [hcoeffT]
-    simp
-  have hT0 : T = 0 := MvPolynomial.esymmAlgHom_fin_injective R le_rfl (by rw [hTeval, map_zero])
-  have hread : MvPolynomial.coeff f T = coeff f Q := by
-    rw [hT, MvPolynomial.coeff_sum]
-    simp only [MvPolynomial.coeff_monomial]
-    rw [Finset.sum_ite_eq', if_pos (hF f hf)]
-  rw [← hread, hT0, MvPolynomial.coeff_zero]
-
-theorem esymm_succ_fin (k : ℕ) :
-    MvPolynomial.esymm (Fin (N + 1)) R (k + 1)
-      = MvPolynomial.rename Fin.castSucc (MvPolynomial.esymm (Fin N) R (k + 1))
-        + MvPolynomial.X (Fin.last N) * MvPolynomial.rename Fin.castSucc (MvPolynomial.esymm (Fin N) R k) := by
-  classical
-  have hren : ∀ n, MvPolynomial.rename Fin.castSucc (MvPolynomial.esymm (Fin N) R n)
-      = ∑ t ∈ Finset.powersetCard n (Finset.univ.map Fin.castSuccEmb), ∏ i ∈ t, MvPolynomial.X i := by
-    intro n
-    rw [MvPolynomial.esymm, map_sum, Finset.powersetCard_map, Finset.sum_map]
-    refine Finset.sum_congr rfl fun t _ => ?_
-    rw [map_prod]
-    change ∏ x ∈ t, (MvPolynomial.rename Fin.castSucc) (MvPolynomial.X x) = ∏ i ∈ t.map Fin.castSuccEmb, MvPolynomial.X i
-    rw [Finset.prod_map]
-    simp [MvPolynomial.rename_X]
-  rw [MvPolynomial.esymm, Fin.univ_castSuccEmb, Finset.cons_eq_insert, Finset.powersetCard_succ_insert (by simp),
-    Finset.sum_union, hren, hren, Finset.sum_image, Finset.mul_sum]
-  · congr 1
-    refine Finset.sum_congr rfl fun t ht => ?_
-    rw [Finset.prod_insert]
-    intro hmem
-    have := (Finset.mem_powersetCard.mp ht).1 hmem
-    simp at this
-  ·
-    intro t ht t' ht' h
-    have hl : Fin.last N ∉ t := fun hm => by simpa using (Finset.mem_powersetCard.mp ht).1 hm
-    have hl' : Fin.last N ∉ t' := fun hm => by simpa using (Finset.mem_powersetCard.mp ht').1 hm
-    rw [← Finset.erase_insert hl, ← Finset.erase_insert hl', h]
-  ·
-    rw [Finset.disjoint_left]
-    intro t ht himg
-    obtain ⟨t', ht', rfl⟩ := Finset.mem_image.mp himg
-    have := (Finset.mem_powersetCard.mp ht).1 (Finset.mem_insert_self _ _)
-    simp at this
-
 section UpTo
 
 variable (M : ℕ)
 
 def esymmUpTo (N k : ℕ) : MvPolynomial (Fin M) R :=
   ∑ t ∈ Finset.powersetCard k ((Finset.univ : Finset (Fin M)).filter fun i => i.val < N), ∏ i ∈ t, MvPolynomial.X i
-
-theorem esymmUpTo_zero_left (k : ℕ) : esymmUpTo R M 0 (k + 1) = 0 := by
-  classical
-  rw [esymmUpTo, Finset.powersetCard_eq_empty.mpr, Finset.sum_empty]
-  simp
 
 theorem esymmUpTo_eq_zero_of_lt {N k : ℕ} (h : N < k) : esymmUpTo R M N k = 0 := by
   classical

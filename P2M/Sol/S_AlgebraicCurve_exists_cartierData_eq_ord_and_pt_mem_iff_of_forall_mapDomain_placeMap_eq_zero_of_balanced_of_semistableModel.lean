@@ -452,13 +452,6 @@ theorem resOne_div_of_residue_eq (hker : RingHom.ker res = maximalIdeal O) {f g 
     Subtype.ext (by simp [div_eq_mul_inv])
   rw [this, map_mul, hrinv, heq, mul_inv_cancel₀ h0]
 
-theorem ResOne.ne_zero {f : F} (hf : ResOne O res f) : f ≠ 0 := by
-  obtain ⟨hf, hf1⟩ := hf
-  intro h
-  have : (⟨f, hf⟩ : O) = 0 := Subtype.ext h
-  rw [this, map_zero] at hf1
-  exact zero_ne_one hf1
-
 end ResOne
 
 section Chart

@@ -92,14 +92,6 @@ theorem ptFC_snd (hM : IsFineModuli Λ N n M fM ptF) (S : Type) [CommRing S] [Al
     (ptFC C hM S u).1 ≫ πC fM C = Spec.map (CommRingCat.ofHom (algebraMap C S)) :=
   (ptFC C hM S u).2
 
-theorem ptFC_iso (hM : IsFineModuli Λ N n M fM ptF) (S : Type) [CommRing S] [Algebra C S] [Algebra 𝒪 S] [IsScalarTower 𝒪 C S]
-    (u u' : FakeEllipticCurve.WithFullLevel Λ N n S) (h : FakeEllipticCurve.WithFullLevel.Iso u u') :
-    ptFC C hM S u = ptFC C hM S u' := by
-  apply Subtype.ext
-  apply pullback.hom_ext
-  · rw [ptFC_fst, ptFC_fst, hM.ptF_iso S _ u u' h]
-  · rw [ptFC_snd, ptFC_snd]
-
 theorem algHom_comp_algebraMap_tower {S S' : Type} [CommRing S] [Algebra C S] [Algebra 𝒪 S] [IsScalarTower 𝒪 C S]
     [CommRing S'] [Algebra C S'] [Algebra 𝒪 S'] [IsScalarTower 𝒪 C S'] (φ : S →ₐ[C] S') :
     (φ : S →+* S').comp (algebraMap 𝒪 S) = algebraMap 𝒪 S' := by
@@ -158,23 +150,9 @@ attribute [scoped instance] algebraC algebraO
 scoped instance isScalarTower_ringOf (U : (MC fM C).affineOpens) : IsScalarTower 𝒪 C (ringOf (fM := fM) C U) :=
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
-theorem algebraMap_ringOf_eq (U : (MC fM C).affineOpens) : algebraMap C (ringOf (fM := fM) C U) = toRingOfC C U := rfl
-
 theorem spec_algebraMap_C (U : (MC fM C).affineOpens) :
     Spec.map (CommRingCat.ofHom (algebraMap C (ringOf (fM := fM) C U))) = chartι C U ≫ πC fM C :=
   spec_toRingOfC C U
-
-theorem isNilpotent_algebraMap_ringOf {π : 𝒪} (hC : IsNilpotent (algebraMap 𝒪 C π)) (U : (MC fM C).affineOpens) :
-    IsNilpotent (algebraMap 𝒪 (ringOf (fM := fM) C U) π) := by
-  rw [IsScalarTower.algebraMap_apply 𝒪 C]
-  exact hC.map (algebraMap C (ringOf (fM := fM) C U))
-
-noncomputable def ψU {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr] (ψ : Onr →ₐ[𝒪] C) (U : (MC fM C).affineOpens) :
-    Onr →ₐ[𝒪] ringOf (fM := fM) C U :=
-  (IsScalarTower.toAlgHom 𝒪 C (ringOf (fM := fM) C U)).comp ψ
-
-theorem ψU_eq {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr] (ψ : Onr →ₐ[𝒪] C) (U : (MC fM C).affineOpens) :
-    ψU C ψ U = (IsScalarTower.toAlgHom 𝒪 C (ringOf (fM := fM) C U)).comp ψ := rfl
 
 theorem exists_uof (hM : IsFineModuli Λ N n M fM ptF) (U : (MC fM C).affineOpens) :
     ∃ uU : FakeEllipticCurve.WithFullLevel Λ N n (ringOf (fM := fM) C U), (ptFC C hM (ringOf C U) uU).1 = chartι C U := by
@@ -300,8 +278,6 @@ theorem spec_rW (p : SecIdx C t₁) : Spec.map (CommRingCat.ofHom (rW C t₁ p))
 @[reducible] noncomputable def algebraWS (p : SecIdx C t₁) : Algebra S (Wring C t₁ p) := (rW C t₁ p).toAlgebra
 
 attribute [scoped instance] algebraWS
-
-theorem algebraMap_W_eq (p : SecIdx C t₁) : algebraMap S (Wring C t₁ p) = rW C t₁ p := rfl
 
 theorem spec_algebraMap_W (p : SecIdx C t₁) :
     Spec.map (CommRingCat.ofHom (algebraMap S (Wring C t₁ p))) = Wι C t₁ p :=
@@ -467,10 +443,6 @@ theorem ιR_isPullback (U : (MC fM C).affineOpens) :
   (ιR_isPullback' C D U).of_iso (Iso.refl _) U.2.isoSpec (Iso.refl _) (Iso.refl _)
     (by simp) (by simp) (by simp only [Iso.refl_hom, Category.comp_id, chartι, Iso.hom_inv_id_assoc]) (by simp)
 
-theorem ιR_hom_ext {Y : Scheme.{0}} (f g : R C D ⟶ Y) (h : ∀ U : (MC fM C).affineOpens, ιR C D U ≫ f = ιR C D U ≫ g) :
-    f = g :=
-  Scheme.Cover.hom_ext (gluingData C D).cover f g h
-
 theorem qR_of_forall (P : MorphismProperty Scheme.{0}) [IsZariskiLocalAtTarget P]
     (h : ∀ U : (MC fM C).affineOpens, P (D.ζ U)) : P (qR C D) := by
   apply IsZariskiLocalAtTarget.of_openCover (MC fM C).directedAffineCover
@@ -483,13 +455,6 @@ theorem qR_of_forall (P : MorphismProperty Scheme.{0}) [IsZariskiLocalAtTarget P
     exact (P.cancel_right_of_respectsIso _ _).mpr (h U)
   rw [← e] at hP
   exact (P.cancel_left_of_respectsIso _ _).mp hP
-
-theorem etale_qR (h : ∀ U : (MC fM C).affineOpens, Etale (D.ζ U)) : Etale (qR C D) :=
-  qR_of_forall C D @Etale h
-
-theorem locallyOfFinitePresentation_qR (h : ∀ U : (MC fM C).affineOpens, LocallyOfFinitePresentation (D.ζ U)) :
-    LocallyOfFinitePresentation (qR C D) :=
-  qR_of_forall C D @LocallyOfFinitePresentation h
 
 end S2Generic
 
@@ -537,8 +502,6 @@ theorem spec_φW_res {k p : SecIdx C t₁} (h : k ≤ p) :
   rw [← cancel_mono (chartι C p.1.2), Category.assoc, Category.assoc, spec_φW_chartι, spec_resRing_comp_chartι,
     spec_φW_chartι, ← Category.assoc, spec_ρW_Wι]
 
-theorem secCover_f (p : SecIdx C t₁) : (secCover C t₁).f p = (p.1.1 : (Spec (CommRingCat.of S)).Opens).ι := rfl
-
 noncomputable def isoW (p : SecIdx C t₁) : (secCover C t₁).X p ≅ Spec (CommRingCat.of (Wring C t₁ p)) :=
   p.1.1.2.isoSpec
 
@@ -549,8 +512,6 @@ noncomputable def isoW (p : SecIdx C t₁) : (secCover C t₁).X p ≅ Spec (Com
 noncomputable def transW {k p : SecIdx C t₁} (hkp : k ⟶ p) : (secCover C t₁).X k ⟶ (secCover C t₁).X p :=
   Scheme.Cover.trans (secCover C t₁) hkp
 
-theorem transW_eq {k p : SecIdx C t₁} (hkp : k ⟶ p) : transW C t₁ hkp = Scheme.Cover.trans (secCover C t₁) hkp := rfl
-
 @[reassoc] theorem transW_isoW {k p : SecIdx C t₁} (hkp : k ⟶ p) :
     transW C t₁ hkp ≫ (isoW C t₁ p).hom =
       (isoW C t₁ k).hom ≫ Spec.map (CommRingCat.ofHom (ρW C t₁ (leOfHom hkp))) :=
@@ -560,14 +521,9 @@ variable (D : ChartData fM C) {ZS : Scheme.{0}} (ζS : ZS ⟶ Spec (CommRingCat.
 
 noncomputable abbrev zsCover : ZS.OpenCover := (secCover C t₁).pullback₁ ζS
 
-theorem zsCover_f (p : SecIdx C t₁) : (zsCover C t₁ ζS).f p = pullback.fst ζS ((secCover C t₁).f p) := rfl
-
 noncomputable def transP {k p : SecIdx C t₁} (hkp : k ⟶ p) :
     pullback ζS ((secCover C t₁).f k) ⟶ pullback ζS ((secCover C t₁).f p) :=
   Scheme.Cover.trans (zsCover C t₁ ζS) hkp
-
-theorem transP_eq {k p : SecIdx C t₁} (hkp : k ⟶ p) : transP C t₁ ζS hkp = Scheme.Cover.trans (zsCover C t₁ ζS) hkp :=
-  rfl
 
 @[reassoc] theorem transP_fst {k p : SecIdx C t₁} (hkp : k ⟶ p) :
     transP C t₁ ζS hkp ≫ pullback.fst ζS ((secCover C t₁).f p) = pullback.fst ζS ((secCover C t₁).f k) := by
@@ -806,13 +762,6 @@ theorem isPullback_kappa : IsPullback (kappa C t₁ L) ζS (qR C D) t₁ := by
   exact liftT_unique C t₁ L s.snd s.fst s.condition m hm₁ hm₂
 
 end LocalComparison
-
-theorem exists_hom_isPullback_of_localComparison :
-    ∃ κ : ZS ⟶ R C D,
-      (∀ p, L.ιW p ≫ κ = L.c p ≫ ιR C D p.1.2) ∧ κ ≫ qR C D = ζS ≫ t₁ ∧ IsPullback κ ζS (qR C D) t₁ ∧
-      ∀ κ' : ZS ⟶ R C D, (∀ p, L.ιW p ≫ κ' = L.c p ≫ ιR C D p.1.2) → κ' = κ :=
-  ⟨LocalComparison.kappa C t₁ L, LocalComparison.ιW_kappa C t₁ L, LocalComparison.kappa_qR C t₁ L,
-    LocalComparison.isPullback_kappa C t₁ L, LocalComparison.kappa_unique C t₁ L⟩
 
 end KeyGeneric
 
@@ -2087,14 +2036,6 @@ theorem φW_comp_algebraMap_up (p : SecIdx C (tu C hM S u)) :
     (φW C (tu C hM S u) p).comp (algebraMap C (ringOf (fM := fM) C p.1.2)) = algebraMap C (Wring C (tu C hM S u) p) :=
   φW_comp_algebraMap C (tu C hM S u) (tu_snd C hM S u) p
 
-theorem genIota_eq_iota (p : SecIdx C (tu C hM S u)) :
-    genIota S u A X ξ pt hX (Wring C (tu C hM S u) p) (up C hM S u p) (gp C hM S u p) (gp_via C hM S u p)
-        (Ap C hM S u A p) (hAp C hM S u A p) (hAp_via C hM S u A p) (Dp C 𝔄 hloc hM S u A gA₀ hgA₀ p) =
-      iota C 𝔄 hloc hM S u A gA₀ hgA₀ X ξ pt hX p :=
-  iota_unique C 𝔄 hloc hM S u A gA₀ hgA₀ X ξ pt hX p _
-    (genIota_spec S u A X ξ pt hX (Wring C (tu C hM S u) p) (up C hM S u p) (gp C hM S u p) (gp_via C hM S u p)
-      (Ap C hM S u A p) (hAp C hM S u A p) (hAp_via C hM S u A p) (Dp C 𝔄 hloc hM S u A gA₀ hgA₀ p))
-
 include hrig in
 
 theorem kvU_eq_kU (p : SecIdx C (tu C hM S u)) :
@@ -2104,33 +2045,6 @@ theorem kvU_eq_kU (p : SecIdx C (tu C hM S u)) :
   (kvU_unique C hM hrig (Wring C (tu C hM S u) p) (up C hM S u p) p.1.2 (φW C (tu C hM S u) p)
     (spec_φW_chartι_eq_ptFC_up C hM S u p) (φW_comp_algebraMap_up C hM S u p) (kU C hM S u p) (kU_via C hM S u p)
     (kU_P C hM S u p)).symm
-
-theorem kAU_eq_kA (p : SecIdx C (tu C hM S u)) :
-    kAU C 𝔄 S A gA₀ hgA₀ (Wring C (tu C hM S u) p) (Ap C hM S u A p) (hAp C hM S u A p) (hAp_via C hM S u A p) p.1.2
-        (φW C (tu C hM S u) p) (φW_comp_algebraMap_up C hM S u p) =
-      kA C 𝔄 hM S u A gA₀ hgA₀ p :=
-  (kAU_unique C 𝔄 S A gA₀ hgA₀ (Wring C (tu C hM S u) p) (Ap C hM S u A p) (hAp C hM S u A p) (hAp_via C hM S u A p) p.1.2
-    (φW C (tu C hM S u) p) (φW_comp_algebraMap_up C hM S u p) (kA C 𝔄 hM S u A gA₀ hgA₀ p)
-    (kA_gAof C 𝔄 hM S u A gA₀ hgA₀ p) (kA_over C 𝔄 hM S u A gA₀ hgA₀ p)).symm
-
-include hrig in
-
-theorem genC_eq_cmp (p : SecIdx C (tu C hM S u)) :
-    genC C 𝔄 hloc hM S A gA₀ hgA₀ (Wring C (tu C hM S u) p) (up C hM S u p) (Ap C hM S u A p) (hAp C hM S u A p)
-        (hAp_via C hM S u A p) (Dp C 𝔄 hloc hM S u A gA₀ hgA₀ p) p.1.2 (φW C (tu C hM S u) p)
-        (spec_φW_chartι_eq_ptFC_up C hM S u p) (φW_comp_algebraMap_up C hM S u p) =
-      cmp C 𝔄 hloc hM S u A gA₀ hgA₀ p := by
-  apply cmp_unique
-  have hs := genC_spec C 𝔄 hloc hM S A gA₀ hgA₀ (Wring C (tu C hM S u) p) (up C hM S u p) (Ap C hM S u A p)
-    (hAp C hM S u A p) (hAp_via C hM S u A p) (Dp C 𝔄 hloc hM S u A gA₀ hgA₀ p) p.1.2 (φW C (tu C hM S u) p)
-    (spec_φW_chartι_eq_ptFC_up C hM S u p) (φW_comp_algebraMap_up C hM S u p)
-  refine ⟨hs.1, ?_⟩
-  intro T _ _ _ _ E' A' gE' hgE' gA' hgA' hgE hgA φ φ' hφ hp hl
-  have hgEU := isPullbackVia_of_eq (congrArg (gE' ≫ ·) (kvU_eq_kU C hM hrig S u p).symm) hgE
-  have hgAU := isPullbackVia_of_eq (congrArg (gA' ≫ ·) (kAU_eq_kA C 𝔄 hM S u A gA₀ hgA₀ p).symm) hgA
-  rw [hs.2 T E' A' gE' hgE' gA' hgA' hgEU hgAU φ φ' hφ hp hl]
-  exact PairDatum.pt_congr _ E' A' (congrArg (gE' ≫ ·) (kvU_eq_kU C hM hrig S u p)) hgEU hgE
-    (congrArg (gA' ≫ ·) (kAU_eq_kA C 𝔄 hM S u A gA₀ hgA₀ p)) hgAU hgA φ φ' hφ hp hl
 
 end Bridges
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_locallyOfFinitePresentation_forall_representsOn_hom_isPullback_of_forall_withFullLevel.RelRepGlue"
@@ -2462,8 +2376,6 @@ local notation "mu_gp'" => mu_gp C hM hrig S u B v gv hgv hgvP U
 def kvUs (j : CIdx') : (upB (𝓈 j)).1.A ⟶ (uof C hM U).1.A := kvU C hM (WrB (𝓈 j)) (upB (𝓈 j)) U (ψs' j) (hψs' j) (hψsC' j)
 
 local notation "kvUs'" => kvUs C hM S u B v gv hgv hgvP U ψ hψ hψC
-
-theorem kvUs_def (j : CIdx') : kvUs' j = kvU C hM (WrB (𝓈 j)) (upB (𝓈 j)) U (ψs' j) (hψs' j) (hψsC' j) := rfl
 
 def kAUs (j : CIdx') : (ApB (𝓈 j)).A ⟶ (Aof (fM := fM) C 𝔄 U).A :=
   letI := algSW' j

@@ -61,17 +61,7 @@ abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
 abbrev 𝔸 : Type := AdeleRing (𝓞 ℚ) ℚ
 abbrev w0 : InfinitePlace ℚ := default
 theorem hw0 : (w0).IsReal := IsTotallyReal.isReal _
-abbrev eR : (w0).Completion ≃+* ℝ := ringEquivRealOfIsReal hw0
 abbrev ιR : GL (Fin 2) ℝ →* G2 := archRealGLAt hw0
-
-theorem infinitePlace_eq (v : InfinitePlace ℚ) : v = w0 := Subsingleton.elim _ _
-
-theorem iotaR_fst (M : GL (Fin 2) ℝ) (i j : Fin 2) (v : InfinitePlace ℚ) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 v =
-      (ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm ((M : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
-  obtain rfl := infinitePlace_eq v
-  show archMatrixUpdate ℚ w0 ((glEquivOfRingEquiv (eR).symm M : GL (Fin 2) (w0).Completion) : Matrix _ _ _) i j w0 = _
-  rw [archMatrixUpdate_apply_self, glEquivOfRingEquiv_apply_entry]
 
 theorem iotaR_snd (M : GL (Fin 2) ℝ) (i j : Fin 2) :
     (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).2 = (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j := rfl
@@ -93,10 +83,6 @@ theorem fstM_eq_one_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : f
   rw [mem_finiteAdelicGL2Subgroup_iff] at hg
   exact congrArg (fun u : GL (Fin 2) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ))) hg
 
-theorem mem_of_fstM_eq_one {g : G2} (hg : fstM g = 1) : g ∈ finiteAdelicGL2Subgroup ℚ := by
-  rw [mem_finiteAdelicGL2Subgroup_iff]
-  exact Units.ext hg
-
 theorem sndM_iotaR (M : GL (Fin 2) ℝ) : sndM (ιR M) = 1 := Matrix.ext fun i j => iotaR_snd M i j
 
 theorem iotaR_mul_comm {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) (M : GL (Fin 2) ℝ) : ιR M * g = g * ιR M := by
@@ -104,25 +90,12 @@ theorem iotaR_mul_comm {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) (M : GL
   · rw [fstM_mul, fstM_mul, fstM_eq_one_of_mem hg, mul_one, one_mul]
   · rw [sndM_mul, sndM_mul, sndM_iotaR, mul_one, one_mul]
 
-theorem ratArchGL2_apply (g : G2) (i j : Fin 2) :
-    ((ratArchGL2 g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = eR (((g : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 w0) := rfl
-
 theorem ratArchGL2_mul (g h : G2) : ratArchGL2 (g * h) = ratArchGL2 g * ratArchGL2 h := by
   unfold LanglandsTunnell.ratArchGL2; rw [map_mul, map_mul, map_mul]
-
-theorem ratArchGL2_inv (g : G2) : ratArchGL2 g⁻¹ = (ratArchGL2 g)⁻¹ := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_inv, map_inv, map_inv]
 
 theorem ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ratArchGL2 g = 1 := by
   unfold LanglandsTunnell.ratArchGL2
   rw [(mem_finiteAdelicGL2Subgroup_iff ℚ g).1 hg, map_one, map_one]
-
-theorem ratArchGL2_iotaR (M : GL (Fin 2) ℝ) : ratArchGL2 (ιR M) = M := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [ratArchGL2_apply, iotaR_fst]
-  exact (eR).apply_symm_apply _
-
-theorem coe_finFactor (g : G2) : (RSCarrier.finFactor g : G2) = (ιR (ratArchGL2 g))⁻¹ * g := rfl
 
 end Ws23FactPhiDual
 
@@ -166,11 +139,6 @@ theorem placeEmbed_eq (x : GL (Fin 2) (Kp p)) :
 
 theorem placeEmbed_mem_fin (x : GL (Fin 2) (Kp p)) : placeEmbed ℚ p x ∈ finiteAdelicGL2Subgroup ℚ := by
   rw [mem_finiteAdelicGL2Subgroup_iff, placeEmbed_eq, AdelicDock.glArch_finEmbed]
-
-theorem localAt_placeEmbed (x : GL (Fin 2) (Kp p)) : localAt ℚ p (placeEmbed ℚ p x) = x := by
-  show AdelicLevel.finComponent (𝓞 ℚ) ℚ p (AdelicLevel.glFin (𝓞 ℚ) ℚ
-    (AdelicDock.finEmbed (𝓞 ℚ) ℚ (AdelicDock.localEmbed (𝓞 ℚ) ℚ p x))) = x
-  rw [AdelicDock.glFin_finEmbed, AdelicDock.finComponent_localEmbed_self]
 
 abbrev archM (g : G2) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ) :=
   (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
@@ -442,23 +410,6 @@ theorem det_scalarPi : Matrix.GeneralLinearGroup.det (scalarPi π hπ) = Units.m
   rw [Matrix.GeneralLinearGroup.val_det_apply]
   show Matrix.det !![π, 0; 0, π] = π * π
   rw [Matrix.det_fin_two_of]; ring
-
-theorem det_of_mem_K {κ : GL (Fin 2) (Kp p)} (hκ : κ ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤) :
-    Valued.v ((Matrix.GeneralLinearGroup.det κ : (Kp p)ˣ) : Kp p) = 1 := by
-  obtain ⟨h1, h2⟩ := entries_of_mem_K hκ
-  have hle : ∀ m : Matrix (Fin 2) (Fin 2) (Kp p), (∀ i j, m i j ∈ p.adicCompletionIntegers ℚ) →
-      Valued.v m.det ≤ 1 := by
-    intro m hm
-    rw [Matrix.det_fin_two]
-    exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1
-      (sub_mem (mul_mem (hm 0 0) (hm 1 1)) (mul_mem (hm 0 1) (hm 1 0)))
-  have hA := hle _ h1
-  have hB := hle _ h2
-  rw [← Matrix.GeneralLinearGroup.val_det_apply] at hA hB
-  rw [map_inv, Units.val_inv_eq_inv_val, map_inv₀] at hB
-  have hne : Valued.v ((Matrix.GeneralLinearGroup.det κ : (Kp p)ˣ) : Kp p) ≠ 0 :=
-    (Valuation.ne_zero_iff _).2 (Matrix.GeneralLinearGroup.det κ).ne_zero
-  exact le_antisymm hA (by rwa [inv_le_one₀ (zero_lt_iff.2 hne)] at hB)
 
 theorem unipotent_mem_K {c : Kp p} (hc : c ∈ p.adicCompletionIntegers ℚ) :
     unipotent c ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ := by

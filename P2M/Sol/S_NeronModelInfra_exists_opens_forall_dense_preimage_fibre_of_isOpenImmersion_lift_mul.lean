@@ -229,13 +229,6 @@ theorem isMaxSp_comp_iff {W : Scheme.{u}} (i : W ⟶ P) [IsOpenImmersion i] (x :
     apply i.isOpenEmbedding.injective
     exact hmax _ (hy.map i.base.hom.continuous) (by simpa using hys)
 
-theorem IsMaxSp.of_opens {U : P.Opens} {x : U} (hx : IsMaxSp (U.ι ≫ p) x) : IsMaxSp p x.1 :=
-  (isMaxSp_comp_iff U.ι x).mp hx
-
-theorem IsMaxSp.to_opens (U : P.Opens) {x : P} (hx : IsMaxSp p x) (hxU : x ∈ U) :
-    IsMaxSp (U.ι ≫ p) ⟨x, hxU⟩ :=
-  (isMaxSp_comp_iff U.ι ⟨x, hxU⟩).mpr hx
-
 end MaxPts
 
 section GenericPoint
@@ -291,14 +284,6 @@ theorem range_fst_specGenericFibreInclusion {P : Scheme.{u}} (p : P ⟶ Spec (Co
   rw [Scheme.Pullback.range_fst, range_specGenericFibreInclusion]
   rfl
 
-theorem base_ne_closedPoint {S : Scheme.{u}} (s : S ⟶ Spec (CommRingCat.of K)) (x : S) :
-    (s ≫ specGenericFibreInclusion R K).base x ≠ IsLocalRing.closedPoint R := by
-  have : (specGenericFibreInclusion R K).base (s.base x) ∈ Set.range (specGenericFibreInclusion R K).base :=
-    ⟨_, rfl⟩
-  rw [range_specGenericFibreInclusion] at this
-  simp at this
-  exact this
-
 end GenericPoint
 
 section Algebra
@@ -320,47 +305,12 @@ theorem grj_comp_eq {B T' T A : Scheme.{u}} {t : T ⟶ B} {t' : T' ⟶ B} {g : A
     (ψ : SchemeHomOver t' t) (x : SchemeHomOver t g) :
     GoodReductionJacobian.schemeHomOverComp ψ.1 ψ.2 x = NeronModelInfra.schemeHomOverComp ψ x := rfl
 
-theorem MulRel.comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)}
-    {a b τ : SchemeHomOver t f} (h : MulRel K LXK f e a b τ) (ψ : SchemeHomOver t' t) :
-    MulRel K LXK f e (NeronModelInfra.schemeHomOverComp ψ a) (NeronModelInfra.schemeHomOverComp ψ b)
-      (NeronModelInfra.schemeHomOverComp ψ τ) := by
-  unfold MulRel at h ⊢
-  have h2 := congrArg (NeronModelInfra.schemeHomOverComp (genericFibreRestrict R K t t' ψ)) h
-  rw [← schemeHomOverComp_assoc, ← genericFibreRestrict_schemeHomOverComp] at h2
-  rw [h2, ← grj_comp_eq, LXK.mul_natural, grj_comp_eq, grj_comp_eq, ← schemeHomOverComp_assoc,
-    ← schemeHomOverComp_assoc, ← genericFibreRestrict_schemeHomOverComp, ← genericFibreRestrict_schemeHomOverComp]
-
 theorem comp_e_injective [IsIso e.1] {S : Scheme.{u}} {s : S ⟶ Spec (CommRingCat.of K)}
     {x y : SchemeHomOver s (pullback.snd f (specGenericFibreInclusion R K))}
     (h : NeronModelInfra.schemeHomOverComp x e = NeronModelInfra.schemeHomOverComp y e) : x = y := by
   apply Subtype.ext
   rw [← cancel_mono e.1]
   exact congrArg Subtype.val h
-
-theorem MulRel.gfr_eq [IsIso e.1] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {a b τ τ' : SchemeHomOver t f}
-    (h : MulRel K LXK f e a b τ) (h' : MulRel K LXK f e a b τ') :
-    genericFibreRestrict R K f t τ = genericFibreRestrict R K f t τ' :=
-  comp_e_injective (h.trans h'.symm)
-
-theorem MulRel.gfr_snd_eq [IsIso e.1] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    {a b τ a' b' τ' : SchemeHomOver t f} (h : MulRel K LXK f e a b τ) (h' : MulRel K LXK f e a' b' τ')
-    (hτ : genericFibreRestrict R K f t τ = genericFibreRestrict R K f t τ')
-    (ha : genericFibreRestrict R K f t a = genericFibreRestrict R K f t a') :
-    genericFibreRestrict R K f t b = genericFibreRestrict R K f t b' := by
-  unfold MulRel at h h'
-  rw [hτ, ha, h'] at h
-  letI := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
-  exact comp_e_injective (mul_left_cancel h).symm
-
-theorem MulRel.gfr_fst_eq [IsIso e.1] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    {a b τ a' b' τ' : SchemeHomOver t f} (h : MulRel K LXK f e a b τ) (h' : MulRel K LXK f e a' b' τ')
-    (hτ : genericFibreRestrict R K f t τ = genericFibreRestrict R K f t τ')
-    (hb : genericFibreRestrict R K f t b = genericFibreRestrict R K f t b') :
-    genericFibreRestrict R K f t a = genericFibreRestrict R K f t a' := by
-  unfold MulRel at h h'
-  rw [hτ, hb, h'] at h
-  letI := LXK.pointGroup (pullback.snd t (specGenericFibreInclusion R K))
-  exact comp_e_injective (mul_right_cancel h).symm
 
 theorem mulRel_iff_display (U : (pullback f f).Opens) (τ : SchemeHomOver (U.ι ≫ pullback.fst f f ≫ f) f)
     (c d : SchemeHomOver (pullback.fst f f ≫ f) f) :

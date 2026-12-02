@@ -94,24 +94,7 @@ theorem mapSmul_comp_algebraMap (k : Type) [Field k] (c : k) :
     ((TrivSqZeroExt.map (c • (LinearMap.id : k →ₗ[k] k))).toRingHom z).snd = c * z.snd := by
   simp
 
-theorem mapSmul_apply {k : Type} [Field k] (c : k) (z : DualNumber k) :
-    (TrivSqZeroExt.map (c • (LinearMap.id : k →ₗ[k] k))).toRingHom z =
-      TrivSqZeroExt.inl z.fst + TrivSqZeroExt.inr (c * z.snd) := by
-  ext <;> simp
-
-theorem mapSmul_eps {k : Type} [Field k] (c : k) :
-    (TrivSqZeroExt.map (c • (LinearMap.id : k →ₗ[k] k))).toRingHom (ε : DualNumber k) = c • (ε : DualNumber k) := by
-  ext <;> simp
-
-theorem fstHom_comp_mapSmul (k : Type) [Field k] (c : k) :
-    (TrivSqZeroExt.fstHom k k k).toRingHom.comp (TrivSqZeroExt.map (c • (LinearMap.id : k →ₗ[k] k))).toRingHom =
-      (TrivSqZeroExt.fstHom k k k).toRingHom :=
-  RingHom.ext fun z => by simp
-
 theorem algebraMap_dualNumber_snd {k : Type} [Field k] (a : k) : (algebraMap k (DualNumber k) a).snd = 0 := by
-  simp [TrivSqZeroExt.algebraMap_eq_inl]
-
-theorem algebraMap_dualNumber_fst {k : Type} [Field k] (a : k) : (algebraMap k (DualNumber k) a).fst = a := by
   simp [TrivSqZeroExt.algebraMap_eq_inl]
 
 theorem specMap_fstHom_comp_specMap_algebraMap (k : Type) [Field k] :

@@ -65,13 +65,6 @@ theorem yF_ne_zero : yF q k ≠ 0 := by
   rw [h, zero_pow hq, mul_zero, mul_zero, sub_zero] at h1
   exact zero_ne_one h1
 
-theorem xF_ne_zero : xF q k ≠ 0 := by
-  intro h
-  have h1 := relF q k
-  have hq : q ≠ 0 := (Fact.out : q.Prime).ne_zero
-  rw [h, zero_pow hq, zero_mul, zero_mul, sub_zero] at h1
-  exact zero_ne_one h1
-
 noncomputable def uFF : drinfeldFunctionField q k :=
   algebraMap (CoordRing q k) (drinfeldFunctionField q k) (x q k) /
     algebraMap (CoordRing q k) (drinfeldFunctionField q k) (y q k)
@@ -85,9 +78,6 @@ theorem wFF_def : wFF q k = (yF q k)⁻¹ := rfl
 
 theorem wFF_ne_zero : wFF q k ≠ 0 := by
   rw [wFF_def]; exact inv_ne_zero (yF_ne_zero q k)
-
-theorem uFF_ne_zero : uFF q k ≠ 0 := by
-  rw [uFF_def]; exact div_ne_zero (xF_ne_zero q k) (yF_ne_zero q k)
 
 theorem xF_eq : xF q k = uFF q k / wFF q k := by
   rw [uFF_def, wFF_def, div_inv_eq_mul, div_mul_cancel₀ _ (yF_ne_zero q k)]
@@ -107,10 +97,6 @@ theorem wFF_pow : wFF q k ^ (q + 1) = uFF q k - uFF q k ^ q := by
     _ = (xF q k * yF q k ^ q - xF q k ^ q * yF q k) * (yF q k)⁻¹ ^ (q + 1) := by rw [h]
     _ = xF q k * (yF q k ^ q * (yF q k)⁻¹ ^ (q + 1)) - xF q k ^ q * (yF q k * (yF q k)⁻¹ ^ (q + 1)) := by ring
     _ = uFF q k - uFF q k ^ q := by rw [h1, h2, uFF_def, div_eq_mul_inv, mul_pow]
-
-theorem uFF_sub_pow_ne_zero : uFF q k - uFF q k ^ q ≠ 0 := by
-  rw [← wFF_pow]
-  exact pow_ne_zero _ (wFF_ne_zero q k)
 
 theorem q_add_one_le_totalDegree : q + 1 ≤ (drinfeldPoly q k - 1).totalDegree := by
   classical
@@ -199,9 +185,6 @@ noncomputable def phi : RatFunc k →ₐ[k] drinfeldFunctionField q k :=
   RatFunc.liftAlgHom (Polynomial.aeval (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k))
 
-theorem phi_injective : Function.Injective (phi q k) :=
-  RatFunc.liftAlgHom_injective _ (aeval_uFF_injective q k)
-
 theorem phi_algebraMap (p : k[X]) : phi q k (algebraMap k[X] (RatFunc k) p) = Polynomial.aeval (uFF q k) p := by
   have h := RatFunc.liftAlgHom_apply_div (Polynomial.aeval (R := k) (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k)) p 1
@@ -219,14 +202,10 @@ theorem phi_X_sub_X_pow : phi q k (RatFunc.X - RatFunc.X ^ q) = wFF q k ^ (q + 1
 
 noncomputable scoped instance algRatFunc : Algebra (RatFunc k) (drinfeldFunctionField q k) := (phi q k).toRingHom.toAlgebra
 
-theorem algebraMap_ratFunc_eq : algebraMap (RatFunc k) (drinfeldFunctionField q k) = (phi q k).toRingHom := rfl
-
 theorem algebraMap_ratFunc_apply (f : RatFunc k) : algebraMap (RatFunc k) (drinfeldFunctionField q k) f = phi q k f := rfl
 
 scoped instance isScalarTower_ratFunc : IsScalarTower k (RatFunc k) (drinfeldFunctionField q k) :=
   AlgebraicCurve.isScalarTower_along (phi q k)
-
-theorem algebraAlong_phi_eq : AlgebraicCurve.algebraAlong (phi q k) = algRatFunc q k := rfl
 
 theorem algebraMap_coordRing_mem_adjoin (a : CoordRing q k) :
     algebraMap (CoordRing q k) (drinfeldFunctionField q k) a ∈

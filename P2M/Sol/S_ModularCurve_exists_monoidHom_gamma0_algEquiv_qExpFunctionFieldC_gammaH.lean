@@ -44,9 +44,6 @@ theorem Gamma1_le_GammaH : CongruenceSubgroup.Gamma1 M ≤ CohCarrier.GammaH M H
 scoped instance GammaH_finiteIndex' : (CohCarrier.GammaH M H).FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH M H)
 
-theorem T_mem_GammaH : ModularGroup.T ∈ CohCarrier.GammaH M H :=
-  Gamma1_le_GammaH M H (by simp [CongruenceSubgroup.Gamma1_mem, ModularGroup.T])
-
 theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γᴴℝ M, H).strictPeriods := by
   have h1 : (1 : ℝ) ∈ (Γ₁ℝ M).strictPeriods := by
     rw [CongruenceSubgroup.strictPeriods_Gamma1]; exact AddSubgroup.mem_zmultiples _
@@ -902,9 +899,6 @@ def Efield (K : Type*) [Field K] (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) 
       simp [hl]
     · exact ⟨w, l', l, hl, by rw [inv_div]⟩
 
-theorem mem_Efield_iff {x : LaurentSeries K} :
-    x ∈ Efield K M H ↔ ∃ (w : ℤ) (l l' : IDatum M H w →₀ K), IsRep K x w l l' := Iff.rfl
-
 theorem exists_mem_support_ne_zero {l : IDatum M H w →₀ K} (h : ev K w l ≠ 0) :
     ∃ G ∈ l.support, intSeriesC K G.p ≠ 0 := by
   by_contra! hcon
@@ -1158,8 +1152,6 @@ theorem slash_neg_one (F : ℍ → ℂ) (k : ℤ) : F ∣[k] (-1 : SL(2, ℤ)) =
   rw [zpow_neg, ← inv_zpow, inv_neg, inv_one]
 
 def sgn (w : ℤ) : ℤ := if Even w then 1 else -1
-
-theorem sgn_ne_zero (w : ℤ) : sgn w ≠ 0 := by unfold sgn; split_ifs <;> decide
 
 theorem cast_sgn (w : ℤ) : ((sgn w : ℤ) : ℂ) = (-1 : ℂ) ^ w := by
   unfold sgn

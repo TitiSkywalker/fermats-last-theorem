@@ -35,10 +35,6 @@ namespace LiftSpec
 
 variable (p : ℕ) [hp : Fact p.Prime] (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K] (N : ℕ) [NeZero N]
 
-theorem isRational (x : Place K ↥(modularFunctionFieldC K N)) : x.IsRational := by
-  haveI := isCurveOver_modularFunctionFieldC_of_perfectField K N
-  exact (Place.isRational_iff_deg_eq_one x).2 (IsCurveOver.deg_eq_one_of_isAlgClosed x)
-
 omit hp [CharP K p] [IsAlgClosed K] [DecidableEq K] in
 theorem jlit : (⟨jqModC K, jqModC_mem K N⟩ : ↥(modularFunctionFieldC K N)) = jGeomGen K N := rfl
 

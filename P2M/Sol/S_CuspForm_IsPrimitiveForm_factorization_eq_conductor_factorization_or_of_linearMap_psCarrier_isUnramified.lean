@@ -258,14 +258,6 @@ open LocalNewvector
 
 variable {ν₁ ν₂ : ℚ_[q]ˣ →* ℂˣ}
 
-theorem fixedSubmodule_padicK1_mono {V : Type*} [AddCommGroup V] [Module ℂ V]
-    [DistribMulAction (GL (Fin 2) ℚ_[q]) V] [SMulCommClass (GL (Fin 2) ℚ_[q]) ℂ V]
-    {a b : ℕ} (hab : a ≤ b) :
-    fixedSubmodule (padicK1 q a) V ≤ fixedSubmodule (padicK1 q b) V := by
-  intro v hv
-  rw [mem_fixedSubmodule_iff] at hv ⊢
-  exact fun g hg => hv g (congruenceK1_antitone hab hg)
-
 theorem norm_det_eq_one_of_mem_padicK1 {m : ℕ} {k : GL (Fin 2) ℚ_[q]} (hk : k ∈ padicK1 q m) :
     ‖((Matrix.GeneralLinearGroup.det k : ℚ_[q]ˣ) : ℚ_[q])‖ = 1 := by
   obtain ⟨y, rfl, -, -⟩ := hk

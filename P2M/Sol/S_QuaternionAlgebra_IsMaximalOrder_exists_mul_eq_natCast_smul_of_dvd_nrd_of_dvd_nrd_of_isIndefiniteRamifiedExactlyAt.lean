@@ -37,37 +37,8 @@ noncomputable def N (x : ℍ[ℚ_[p], α, β]) : ℝ := ‖nrd x‖
 theorem N_mul (x y : ℍ[ℚ_[p], α, β]) : N (x * y) = N x * N y := by
   unfold N; rw [nrdP_mul, norm_mul]
 
-theorem N_one : N (1 : ℍ[ℚ_[p], α, β]) = 1 := by unfold N; rw [nrd_one, norm_one]
-
-theorem N_nonneg (x : ℍ[ℚ_[p], α, β]) : 0 ≤ N x := norm_nonneg _
-
 theorem N_coe (r : ℚ_[p]) : N ((r : ℚ_[p]) : ℍ[ℚ_[p], α, β]) = ‖r‖ ^ 2 := by
   unfold N; rw [nrd_coe, norm_pow]
-
-theorem nrd_ne_zero (hdiv : ∀ x : ℍ[ℚ_[p], α, β], x ≠ 0 → IsUnit x) {x : ℍ[ℚ_[p], α, β]} (hx : x ≠ 0) :
-    nrd x ≠ 0 := by
-  intro h0
-  have hsx : star x ≠ 0 := fun h => hx (by rw [← star_star x, h, star_zero])
-  have hu : IsUnit (x * star x) := (hdiv x hx).mul (hdiv _ hsx)
-  rw [mul_star_eq_coe_nrd, h0] at hu
-  simp at hu
-
-theorem N_pos (hdiv : ∀ x : ℍ[ℚ_[p], α, β], x ≠ 0 → IsUnit x) {x : ℍ[ℚ_[p], α, β]} (hx : x ≠ 0) :
-    0 < N x := norm_pos_iff.mpr (nrd_ne_zero hdiv hx)
-
-theorem N_inv (hdiv : ∀ x : ℍ[ℚ_[p], α, β], x ≠ 0 → IsUnit x) (u : (ℍ[ℚ_[p], α, β])ˣ) :
-    N ((u⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β]) = (N (u : ℍ[ℚ_[p], α, β]))⁻¹ := by
-  have h : N (u : ℍ[ℚ_[p], α, β]) * N ((u⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β]) = 1 := by
-    rw [← N_mul, Units.mul_inv, N_one]
-  have h0 : N (u : ℍ[ℚ_[p], α, β]) ≠ 0 := (N_pos hdiv u.ne_zero).ne'
-  field_simp
-  linarith [h]
-
-theorem N_eq_zpow (hdiv : ∀ x : ℍ[ℚ_[p], α, β], x ≠ 0 → IsUnit x) {x : ℍ[ℚ_[p], α, β]} (hx : x ≠ 0) :
-    ∃ m : ℤ, N x = (p : ℝ) ^ m := by
-  refine ⟨-(nrd x).valuation, ?_⟩
-  unfold N
-  rw [Padic.norm_eq_zpow_neg_valuation (nrd_ne_zero hdiv hx)]
 
 end Local
 
@@ -81,68 +52,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {α β : ℚ_[p]}
 
 theorem N_smul (r : ℚ_[p]) (x : ℍ[ℚ_[p], α, β]) : N (r • x) = ‖r‖ ^ 2 * N x := by
   rw [← QuaternionAlgebra.coe_mul_eq_smul, N_mul, N_coe]
-
-theorem one_lt_p : (1 : ℝ) < p := by exact_mod_cast hp.out.one_lt
-
-theorem p_pos : (0 : ℝ) < p := lt_trans zero_lt_one one_lt_p
-
-theorem N_unit_eq_one_iff (hdiv : ∀ x : ℍ[ℚ_[p], α, β], x ≠ 0 → IsUnit x) (u : (ℍ[ℚ_[p], α, β])ˣ) :
-    (N (u : ℍ[ℚ_[p], α, β]) ≤ 1 ∧ N ((u⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β]) ≤ 1) ↔
-      N (u : ℍ[ℚ_[p], α, β]) = 1 := by
-  rw [N_inv hdiv]
-  have h0 := N_pos hdiv u.ne_zero
-  constructor
-  · rintro ⟨h1, h2⟩
-    have : 1 ≤ N (u : ℍ[ℚ_[p], α, β]) := by rwa [inv_le_one₀ h0] at h2
-    linarith
-  · intro h
-    rw [h, inv_one]
-    exact ⟨le_rfl, le_rfl⟩
-
-theorem N_conj (hdiv : ∀ x : ℍ[ℚ_[p], α, β], x ≠ 0 → IsUnit x) (π : (ℍ[ℚ_[p], α, β])ˣ) (x : ℍ[ℚ_[p], α, β]) :
-    N ((π : ℍ[ℚ_[p], α, β]) * x * ((π⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β])) = N x := by
-  rw [N_mul, N_mul, N_inv hdiv]
-  have h0 := (N_pos hdiv π.ne_zero).ne'
-  field_simp
-
-theorem hecke_conditions_iff (hdiv : ∀ x : ℍ[ℚ_[p], α, β], x ≠ 0 → IsUnit x) (h : (ℍ[ℚ_[p], α, β])ˣ) :
-    (N (h : ℍ[ℚ_[p], α, β]) ≤ 1 ∧
-      N ((p : ℚ_[p]) • ((h⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β])) ≤ 1 ∧
-      ¬ N ((h⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β]) ≤ 1 ∧
-      ¬ N ((p : ℚ_[p])⁻¹ • (h : ℍ[ℚ_[p], α, β])) ≤ 1) ↔
-    N (h : ℍ[ℚ_[p], α, β]) = (p : ℝ) ^ (-1 : ℤ) := by
-  obtain ⟨m, hm⟩ := N_eq_zpow hdiv h.ne_zero
-  have hP : (p : ℝ) ≠ 0 := p_pos.ne'
-  have h1p := one_lt_p (p := p)
-  have e1 : N ((h⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β]) = (p : ℝ) ^ (-m) := by
-    rw [N_inv hdiv, hm, zpow_neg]
-  have e2 : N ((p : ℚ_[p]) • ((h⁻¹ : (ℍ[ℚ_[p], α, β])ˣ) : ℍ[ℚ_[p], α, β])) = (p : ℝ) ^ (-2 - m) := by
-    rw [N_smul, e1, Padic.norm_p, zpow_sub₀ hP, zpow_neg, zpow_neg, zpow_two, inv_pow]
-    ring
-  have e3 : N ((p : ℚ_[p])⁻¹ • (h : ℍ[ℚ_[p], α, β])) = (p : ℝ) ^ (2 + m) := by
-    rw [N_smul, hm, norm_inv, Padic.norm_p, inv_inv, zpow_add₀ hP, zpow_two]
-    ring
-  rw [hm, e1, e2, e3, ← zpow_zero (p : ℝ), zpow_le_zpow_iff_right₀ h1p, zpow_le_zpow_iff_right₀ h1p,
-    zpow_le_zpow_iff_right₀ h1p, zpow_le_zpow_iff_right₀ h1p, (zpow_right_injective₀ p_pos h1p.ne').eq_iff]
-  omega
-
-theorem N_inv_p_smul_sq (π : ℍ[ℚ_[p], α, β]) (hπ : N π = (p : ℝ) ^ (-1 : ℤ)) :
-    N ((p : ℚ_[p])⁻¹ • (π * π)) = 1 := by
-  have hP : (p : ℝ) ≠ 0 := p_pos.ne'
-  rw [N_smul, N_mul, hπ, norm_inv, Padic.norm_p, inv_inv, ← zpow_add₀ hP,
-    show (-1 : ℤ) + -1 = -2 by norm_num, zpow_neg, zpow_two]
-  field_simp
-
-theorem N_eq_of_mul_self_eq_neg_p (x : ℍ[ℚ_[p], α, β]) (hx : x * x = -((p : ℚ_[p]) : ℍ[ℚ_[p], α, β])) :
-    N x = (p : ℝ) ^ (-1 : ℤ) := by
-  have h := congrArg N hx
-  rw [N_mul] at h
-  have hN : N (-((p : ℚ_[p]) : ℍ[ℚ_[p], α, β])) = ((p : ℝ) ^ (-1 : ℤ)) ^ 2 := by
-    unfold N
-    rw [nrd_neg, nrd_coe, norm_pow, Padic.norm_p, zpow_neg, zpow_one]
-  have h' : N x ^ 2 = ((p : ℝ) ^ (-1 : ℤ)) ^ 2 := by
-    rw [sq, h, hN]
-  exact (pow_left_inj₀ (N_nonneg x) (by positivity) two_ne_zero).mp h'
 
 end LocalB
 
@@ -204,11 +113,6 @@ theorem inv_natCast_mem_adicCompletionIntegers {ℓ : ℕ} (hℓ : ℓ ≠ 0)
     exact le_antisymm hle (not_lt.mp hnlt)
   rw [h1, inv_one]
 
-theorem natCast_mem_adicCompletionIntegers (ℓ : ℕ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    algebraMap ℚ (v.adicCompletion ℚ) (ℓ : ℚ) ∈ v.adicCompletionIntegers ℚ := by
-  rw [map_natCast]
-  exact natCast_mem _ ℓ
-
 end Places
 
 section Components
@@ -220,10 +124,6 @@ local notation "ev" v => Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v
 
 noncomputable abbrev evU (v : HeightOneSpectrum (𝓞 ℚ)) : (ℍ𝔸)ˣ →* (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ :=
   Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v).toRingHom.toMonoidHom
-
-theorem ev_smul (v : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ𝔸) : (ev v) (c • x) = c • (ev v) x := map_smul _ _ _
-
-theorem coe_evU (v : HeightOneSpectrum (𝓞 ℚ)) (x : (ℍ𝔸)ˣ) : ((evU (a := a) (b := b) v x : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = (ev v) (x : ℍ𝔸) := rfl
 
 theorem coe_inv_evU (v : HeightOneSpectrum (𝓞 ℚ)) (x : (ℍ𝔸)ˣ) :
     (((evU (a := a) (b := b) v x)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = (ev v) ((x⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
@@ -245,10 +145,6 @@ theorem smul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpec
 theorem tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
     z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) ∈ Submodule.localBox Λ v :=
   AddSubgroup.subset_closure ⟨z, hz, 1, one_mem _, rfl⟩
-
-theorem one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [Algebra.TensorProduct.one_def]; exact tmul_one_mem_localBox hΛ.one_mem v
 
 end Components
 
@@ -311,42 +207,9 @@ theorem p_prime (D : RamData O v₀) : D.p.Prime := (Rat.HeightOneSpectrum.prime
 
 theorem p_ne_zero (D : RamData O v₀) : D.p ≠ 0 := D.p_prime.ne_zero
 
-theorem hdivP (D : RamData O v₀) :
-    ∀ x : ℍ[ℚ_[Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v₀], (a : ℚ_[Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v₀]),
-        (b : ℚ_[Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v₀])], x ≠ 0 → IsUnit x := by
-  intro x hx
-  have h0 : D.Θ.symm x ≠ 0 := fun h => hx (by simpa using congrArg D.Θ h)
-  simpa using (D.hdiv _ h0).map D.Θ
-
 theorem not_mem_of_ne (D : RamData O v₀) {w : HeightOneSpectrum (𝓞 ℚ)} (hw : w ≠ v₀) :
     ((D.p : ℕ) : 𝓞 ℚ) ∉ w.asIdeal :=
   fun h => hw (place_eq_of_mem D.p_prime h D.hv₀)
-
-theorem ne_of_not_mem (D : RamData O v₀) {w : HeightOneSpectrum (𝓞 ℚ)} (hw : ((D.p : ℕ) : 𝓞 ℚ) ∉ w.asIdeal) :
-    w ≠ v₀ := fun h => hw (h ▸ D.hv₀)
-
-theorem inv_mem_localBox_of_ne (D : RamData O v₀) {w : HeightOneSpectrum (𝓞 ℚ)} (hw : w ≠ v₀)
-    (x : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ)
-    (h2 : (D.p : ℚ) • ((x⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) ∈ Submodule.localBox O w) :
-    ((x⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) ∈ Submodule.localBox O w := by
-  have := smul_mem_localBox w (inv_natCast_mem_adicCompletionIntegers D.p_ne_zero (D.not_mem_of_ne hw)) h2
-  rwa [smul_smul, inv_mul_cancel₀ (by exact_mod_cast D.p_ne_zero : (D.p : ℚ) ≠ 0), one_smul] at this
-
-theorem mem_localBoxUnits_iff_N (D : RamData O v₀) (y : (ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ)ˣ) :
-    y ∈ Submodule.localBoxUnits O v₀ ↔ N (D.Θ y) = 1 := by
-  rw [Submodule.mem_localBoxUnits_iff, SetLike.mem_coe, SetLike.mem_coe, D.hbox, D.hbox]
-  have := N_unit_eq_one_iff D.hdivP (Units.map D.Θ.toMonoidHom y)
-  simpa using this
-
-theorem hecke_iff_N (D : RamData O v₀) (y : (ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ)ˣ) :
-    ((y : ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ) ∈ Submodule.localBox O v₀ ∧
-      (D.p : ℚ) • ((y⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ) ∈ Submodule.localBox O v₀ ∧
-      ((y⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ) ∉ Submodule.localBox O v₀ ∧
-      (D.p : ℚ)⁻¹ • (y : ℍ[ℚ, a, b] ⊗[ℚ] v₀.adicCompletion ℚ) ∉ Submodule.localBox O v₀) ↔
-    N (D.Θ y) = (D.p : ℝ) ^ (-1 : ℤ) := by
-  rw [D.hbox, D.hbox, D.hbox, D.hbox, theta_natCast_smul, theta_inv_natCast_smul _ D.p_ne_zero]
-  have := hecke_conditions_iff D.hdivP (Units.map D.Θ.toMonoidHom y)
-  simpa using this
 
 end RamData
 p2m_reactivate "P2MW.S_QuaternionAlgebra_IsMaximalOrder_exists_mul_eq_natCast_smul_of_dvd_nrd_of_dvd_nrd_of_isIndefiniteRamifiedExactlyAt.RamIdealKit"
@@ -566,35 +429,6 @@ theorem mem_ofFiniteIdele_iff_local (D : RamData O v₀) (g : (ℍ𝔸)ˣ) (z : 
     · rw [key]; exact h w
     · rw [AddMonoidHom.coe_mulLeft, ← mul_assoc, Units.mul_inv, one_mul]
 
-theorem N_evU_of_mem_primeHeckeSet (D : RamData O v₀) (h : (ℍ𝔸)ˣ) (hh : h ∈ primeHeckeSet O D.p) :
-    N (D.Θ (evU v₀ h)) = (D.p : ℝ) ^ (-1 : ℤ) := by
-  obtain ⟨c1, c2, c3, c4⟩ := hh
-  rw [D.mem_box_iff] at c1 c2 c3 c4
-  push Not at c3 c4
-  have hinv_away : ∀ w, w ≠ v₀ →
-      (((evU w h)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) ∈ Submodule.localBox O w := by
-    intro w hw
-    refine D.inv_mem_localBox_of_ne hw _ ?_
-    have := c2 w
-    rwa [ev_smul, ← coe_inv_evU] at this
-  obtain ⟨w₃, hw₃⟩ := c3
-  have hw₃v : w₃ = v₀ := by
-    by_contra hne
-    exact hw₃ (by rw [← coe_inv_evU]; exact hinv_away w₃ hne)
-  subst hw₃v
-  obtain ⟨w₄, hw₄⟩ := c4
-  have hw₄v : w₄ = w₃ := by
-    by_contra hne
-    apply hw₄
-    rw [ev_smul]
-    exact smul_mem_localBox w₄ (inv_natCast_mem_adicCompletionIntegers D.p_ne_zero (D.not_mem_of_ne hne)) (c1 w₄)
-  subst hw₄v
-  rw [← D.hecke_iff_N]
-  refine ⟨c1 w₄, ?_, ?_, ?_⟩
-  · have := c2 w₄; rwa [ev_smul, ← coe_inv_evU] at this
-  · rwa [← coe_inv_evU] at hw₃
-  · rwa [ev_smul] at hw₄
-
 theorem N_theta_tmul_one_eq' (D : RamData O v₀) {z : ℍ[ℚ, a, b]} (hn : nrd z ≠ 0) :
     N (D.Θ (z ⊗ₜ[ℚ] (1 : v₀.adicCompletion ℚ))) = (D.p : ℝ) ^ (-padicValRat D.p (nrd z)) := by
   unfold N
@@ -607,9 +441,6 @@ theorem N_theta_tmul_one_eq_zero (D : RamData O v₀) {z : ℍ[ℚ, a, b]} (hn :
   unfold N
   rw [nrd_theta_tmul_one v₀ D.Θ D.hΘc, hn]
   simp
-
-theorem N_theta_zero (D : RamData O v₀) : N (D.Θ 0) = 0 := by
-  unfold N; rw [map_zero, nrd_zero, norm_zero]
 
 theorem one_lt_p' (D : RamData O v₀) : (1 : ℝ) < D.p := by exact_mod_cast D.p_prime.one_lt
 theorem p_pos' (D : RamData O v₀) : (0 : ℝ) < D.p := lt_trans zero_lt_one D.one_lt_p'

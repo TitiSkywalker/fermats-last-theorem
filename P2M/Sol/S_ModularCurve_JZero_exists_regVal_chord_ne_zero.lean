@@ -60,12 +60,6 @@ theorem ord_nonneg_of_mem (Q : Place K F) {f : F} (hf0 : f ≠ 0) (hf : f ∈ Q.
   show 0 ≤ -(WithZero.log (Q.adicValuation f))
   omega
 
-theorem mem_of_eq_zero_or_ord_nonneg (Q : Place K F) {f : F} (h : f = 0 ∨ 0 ≤ Q.ord f) :
-    f ∈ Q.toValuationSubring := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact zero_mem _
-  · exact Q.mem_toValuationSubring_of_ord_nonneg_alt hf0 (h.resolve_left hf0)
-
 theorem ord_eq_zero_of_evalAt_ne_zero (Q : Place K F) (hQ : Q.IsRational) {f : F}
     (hf : f ∈ Q.toValuationSubring) (h : Q.evalAt f ≠ 0) : Q.ord f = 0 := by
   have hres : IsLocalRing.residue Q.toValuationSubring ⟨f, hf⟩ ≠ 0 := by
@@ -75,9 +69,6 @@ theorem ord_eq_zero_of_evalAt_ne_zero (Q : Place K F) (hQ : Q.IsRational) {f : F
   obtain ⟨u, hu⟩ := (IsLocalRing.residue_ne_zero_iff_isUnit _).mp hres
   have := Q.ord_coe_unit u
   rwa [hu] at this
-
-theorem ne_zero_of_evalAt_ne_zero (Q : Place K F) {f : F} (h : Q.evalAt f ≠ 0) : f ≠ 0 := by
-  rintro rfl; exact h (evalAt_zero Q)
 
 theorem evalAt_eq_zero_of_ord_pos (Q : Place K F) (hQ : Q.IsRational) {f : F}
     (hf : f ∈ Q.toValuationSubring) (h : 0 < Q.ord f) : Q.evalAt f = 0 := by
@@ -128,19 +119,6 @@ theorem evalAt_sum_smul_of_mem {ι : Type*} (S : Finset ι) (Q : Place K F) (hQ 
     rw [Finset.sum_insert ha, Finset.sum_insert ha,
       evalAt_add_of_mem Q hQ (smul_mem_of_mem Q _ (hf a)) (sum_mem fun i _ => smul_mem_of_mem Q _ (hf i)),
       evalAt_smul_of_mem Q hQ _ (hf a), ih]
-
-theorem inv_mem_of_ord_eq_zero (Q : Place K F) {f : F} (hf0 : f ≠ 0) (h : Q.ord f = 0) :
-    f⁻¹ ∈ Q.toValuationSubring :=
-  Q.mem_toValuationSubring_of_ord_nonneg_alt (inv_ne_zero hf0) (by rw [Q.ord_inv, h, neg_zero])
-
-theorem evalAt_mul_evalAt_inv (Q : Place K F) (hQ : Q.IsRational) {f : F} (hf0 : f ≠ 0) (h : Q.ord f = 0) :
-    Q.evalAt f * Q.evalAt f⁻¹ = 1 := by
-  rw [← Q.evalAt_mul_of_mem hQ (Q.mem_toValuationSubring_of_ord_nonneg_alt hf0 h.ge) (inv_mem_of_ord_eq_zero Q hf0 h),
-    mul_inv_cancel₀ hf0, Q.evalAt_one]
-
-theorem exists_ord_eq_one (Q : Place K F) : ∃ t : F, Q.ord t = 1 := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible Q.toValuationSubring
-  exact ⟨(π : F), Q.ord_coe_irreducible hπ⟩
 
 end Eval
 
@@ -315,12 +293,6 @@ section BarPiv
 
 variable (N : ℕ) [NeZero N]
 
-theorem regVal_apply {r : ℕ} (hr : 0 < r) (s : Fin r → modularFunctionFieldBar N)
-    (o : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (t : modularFunctionFieldBar N) (k e : ℕ)
-    (u : modularFunctionFieldBar N) :
-    regVal s o t k e u = o.evalAt (u * ((s (pivotIndex s o hr))⁻¹) ^ k * (t⁻¹) ^ e) := by
-  rw [regVal]; simp only [dif_pos hr]
-
 theorem evalVec_apply {r : ℕ} (hr : 0 < r) (s : Fin r → modularFunctionFieldBar N)
     (v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (i : Fin r) :
     evalVec s v i = v.evalAt (s i * (s (pivotIndex s v hr))⁻¹) := by
@@ -334,19 +306,6 @@ theorem ord_pivot_le {r : ℕ} (hr : 0 < r) (s : Fin r → modularFunctionFieldB
   have : pivotIndex s v hr = Classical.choose hex := by rw [pivotIndex, dif_pos hex]
   rw [this]
   exact Classical.choose_spec hex j
-
-theorem exists_family_span_eq (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-    [FiniteDimensional (AlgebraicClosure ℚ) (riemannRochSpace D)] :
-    ∃ (c : ℕ) (t : Fin c → modularFunctionFieldBar N), (∀ i, t i ≠ 0) ∧
-      Submodule.span (AlgebraicClosure ℚ) (Set.range t) = riemannRochSpace D := by
-  let bs := Module.finBasis (AlgebraicClosure ℚ) (riemannRochSpace D)
-  refine ⟨_, fun i => (bs i : modularFunctionFieldBar N), fun i => ?_, ?_⟩
-  · intro h0
-    apply bs.ne_zero i
-    exact Subtype.ext h0
-  · have hr : Set.range (fun i => (bs i : modularFunctionFieldBar N)) = (riemannRochSpace D).subtype '' Set.range bs := by
-      rw [← Set.range_comp]; rfl
-    rw [hr, Submodule.span_image, bs.span_eq, Submodule.map_top, Submodule.range_subtype]
 
 end BarPiv
 p2m_reactivate "P2MW.S_ModularCurve_JZero_exists_regVal_chord_ne_zero.P2MW"

@@ -78,16 +78,6 @@ open CongruenceSubgroup
 
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ) (A : Type*) [AddCommGroup A]
 
-theorem diamondRaw_mem_parabolicHoms (σ : Gamma0 M) (φ : H1 M H A)
-    (hφ : φ ∈ ModularCurve.Period.parabolicHoms ℤ (GammaH M H) A) :
-    diamondRaw M H A σ φ ∈ ModularCurve.Period.parabolicHoms ℤ (GammaH M H) A := by
-  intro γ hγ
-  show φ (Additive.ofMul (conjHom M H σ γ)) = 0
-  apply hφ
-  have : ((conjHom M H σ γ : GammaH M H) : SL(2, ℤ)) = (σ : SL(2, ℤ)) * (γ : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹ := rfl
-  rw [this, ParabolicAux.trace_conj]
-  exact hγ
-
 theorem trace_conjUpperMat (ℓ : ℕ) (B : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ B 0 1) :
     ((conjUpperMat ℓ B h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace = (B : Matrix (Fin 2) (Fin 2) ℤ).trace := by
   simp [conjUpperMat, Matrix.trace_fin_two]
@@ -121,22 +111,6 @@ theorem heckeT_mem_parabolicHoms' (ℓ : ℕ) [NeZero ℓ] (φ : H1 M H A)
     rw [inv_inv, Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_pow]
   rw [hc, ParabolicAux.trace_conj, Matrix.SpecialLinearGroup.coe_pow]
   exact ParabolicAux.trace_pow_sq_eq_four _ hγ m
-
-theorem opFamily_apply_mem_parabolicHoms_gammaH' (N : ℕ) [NeZero N] (H : Subgroup (ZMod N)ˣ) (S : Set ℕ)
-    (𝒪 : Type) [CommRing 𝒪] (g : Gen N S) (φ : H1 N H 𝒪)
-    (hφ : φ ∈ ModularCurve.Period.parabolicHoms ℤ (GammaH N H) 𝒪) :
-    opFamily N H S 𝒪 g φ ∈ ModularCurve.Period.parabolicHoms ℤ (GammaH N H) 𝒪 := by
-  cases g with
-  | T ℓ hℓ hℓS hℓN =>
-    haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-    have h := heckeT_mem_parabolicHoms' N H 𝒪 ℓ φ hφ
-    exact h
-  | U q hq hqN =>
-    haveI : NeZero q := ⟨hq.ne_zero⟩
-    have h := heckeT_mem_parabolicHoms' N H 𝒪 q φ hφ
-    exact h
-  | dia d =>
-    exact diamondRaw_mem_parabolicHoms N H 𝒪 _ φ hφ
 
 end CohCarrier
 

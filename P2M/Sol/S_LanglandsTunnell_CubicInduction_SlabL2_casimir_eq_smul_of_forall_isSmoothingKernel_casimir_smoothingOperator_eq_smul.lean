@@ -34,18 +34,9 @@ def realEquiv : InfiniteAdeleRing ℚ ≃+* ℝ where
   map_mul' := map_mul _
   map_add' := map_add _
 
-theorem realEquiv_apply (x : InfiniteAdeleRing ℚ) : realEquiv x = StandardKernel.realCoord x := rfl
-
-theorem realEquiv_symm_apply (r : ℝ) : realEquiv.symm r = StandardKernel.ofReal r := rfl
-
 theorem continuous_realCoord : Continuous StandardKernel.realCoord :=
   (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal Rat.isReal_infinitePlace).continuous.comp
     (continuous_apply Rat.infinitePlace)
-
-def realHomeo : InfiniteAdeleRing ℚ ≃ₜ ℝ where
-  toEquiv := realEquiv.toEquiv
-  continuous_toFun := continuous_realCoord
-  continuous_invFun := StandardKernel.continuous_ofReal
 
 def ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : E33 :=
   fun a b => StandardKernel.realCoord ((h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b)
@@ -57,14 +48,6 @@ theorem of_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
     Matrix.of (ent h) = ((StandardKernel.realGL h : GL (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext a b; rfl
 
-theorem of_ent_mul (h h' : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent (h * h')) = Matrix.of (ent h) * Matrix.of (ent h') := by
-  rw [of_ent, of_ent, of_ent, map_mul, Units.val_mul]
-
-theorem of_ent_inv (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent h⁻¹) = (Matrix.of (ent h))⁻¹ := by
-  rw [of_ent, of_ent, map_inv, Matrix.coe_units_inv]
-
 theorem det_of_ent_ne_zero (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : (Matrix.of (ent h)).det ≠ 0 := by
   rw [of_ent]
   exact Matrix.GeneralLinearGroup.det_ne_zero _
@@ -72,9 +55,6 @@ theorem det_of_ent_ne_zero (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : (Matrix.of
 theorem continuous_ent : Continuous ent :=
   continuous_pi fun a => continuous_pi fun b =>
     continuous_realCoord.comp (Units.continuous_val.matrix_elem a b)
-
-theorem archEntries_archInclN (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    SlabL2.archEntries (archInclN (Fin 3) ℚ h) = ent h := rfl
 
 def toGinf : GL (Fin 3) ℝ →* GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Matrix.GeneralLinearGroup.map (realEquiv.symm : ℝ ≃+* InfiniteAdeleRing ℚ).toRingHom
@@ -84,18 +64,6 @@ def liftE (e : E33) (he : (Matrix.of e).det ≠ 0) : GL (Fin 3) (InfiniteAdeleRi
 
 theorem coe_liftE (e : E33) (he : (Matrix.of e).det ≠ 0) (a b : Fin 3) :
     (liftE e he : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b = StandardKernel.ofReal (e a b) := rfl
-
-theorem ent_liftE (e : E33) (he : (Matrix.of e).det ≠ 0) : ent (liftE e he) = e := by
-  funext a b
-  rw [ent_apply, coe_liftE, realCoord_ofReal]
-
-theorem realGL_toGinf (u : GL (Fin 3) ℝ) : StandardKernel.realGL (toGinf u) = u := by
-  ext a b
-  exact realCoord_ofReal _
-
-theorem toGinf_realGL (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : toGinf (StandardKernel.realGL h) = h := by
-  ext a b
-  exact StandardKernel.ofReal_realCoord _
 
 theorem liftE_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : liftE (ent h) (det_of_ent_ne_zero h) = h := by
   refine Units.ext (Matrix.ext fun a b => ?_)
@@ -187,13 +155,6 @@ attribute [local instance] isHaarMeasure_μ
 theorem archConvN_eq (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (α : GL (Fin 3) (InfiniteAdeleRing ℚ) → ℂ)
     (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     archConvN (Fin 3) ℚ Φ α g = ∫ h, Φ (g * archInclN (Fin 3) ℚ h) * α h ∂muInf := rfl
-
-theorem archConvN_mul_archInclN (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (α : GL (Fin 3) (InfiniteAdeleRing ℚ) → ℂ)
-    (y : AdelicGL 3 (𝓞 ℚ) ℚ) (l : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    archConvN (Fin 3) ℚ Φ α (y * archInclN (Fin 3) ℚ l) = archConvN (Fin 3) ℚ Φ (fun h => α (l⁻¹ * h)) y := by
-  rw [archConvN_eq, archConvN_eq,
-    ← integral_mul_left_eq_self (fun h => Φ (y * archInclN (Fin 3) ℚ h) * α (l⁻¹ * h)) l]
-  simp only [map_mul, mul_assoc, inv_mul_cancel_left]
 
 theorem integrable_mul_kernel (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hΦ : Continuous Φ) {β : E33 → ℂ}
     (hβ : SlabL2.IsSmoothArchFactor β) (y : AdelicGL 3 (𝓞 ℚ) ℚ) :

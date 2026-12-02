@@ -340,36 +340,6 @@ theorem heckeU_add_slash_eq_sum (k : ℤ) (ℓ : ℕ) (σ : GL (Fin 2) ℝ) (f :
 end ALTCommute
 
 namespace CuspForm p2m_export "CuspForm" "ext gammaLift unitOfPrimeNotDvd heckeTLinH coe_heckeTLinH_apply coe_heckeTLinH_eq stableT" end CuspForm
-p2m_open_scoped "CuspForm" in
-open ALTCommute in
-
-theorem CuspForm.alSlash_coe_heckeTLinH_eq_coe_heckeTLinH_of_reps
-    (M : ℕ) [NeZero M] (p : ℕ) [Fact p.Prime] (hpM : p ∣ M) (H : Subgroup (ZMod M)ˣ)
-    (W : ModularForm.AtkinLehnerDatum M p) (k : ℤ) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M)
-    (hreps : ∃ (π : Option (Fin ℓ) ≃ Option (Fin ℓ)) (g : Option (Fin ℓ) → SL(2, ℤ)),
-      (∀ i, g i ∈ CohCarrier.GammaH M H) ∧
-      ∀ i, rep ℓ ((Matrix.SpecialLinearGroup.mapGL ℝ
-            (CuspForm.gammaLift M (CuspForm.unitOfPrimeNotDvd hℓ hℓM) : SL(2, ℤ)) : GL (Fin 2) ℝ)) i * W.alGL =
-        (Matrix.SpecialLinearGroup.mapGL ℝ (g i) : GL (Fin 2) ℝ) *
-          (W.alGL * rep ℓ ((Matrix.SpecialLinearGroup.mapGL ℝ
-              (CuspForm.gammaLift M (CuspForm.unitOfPrimeNotDvd hℓ hℓM) : SL(2, ℤ)) : GL (Fin 2) ℝ)) (π i)))
-    (f X : CuspForm (CohCarrier.GammaH M H) k) (hX : ⇑X = ModularForm.alSlash W k ⇑f) :
-    ModularForm.alSlash W k ⇑(CuspForm.heckeTLinH k hℓ hℓM f) = ⇑(CuspForm.heckeTLinH k hℓ hℓM X) := by
-  haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-  have hT := CuspForm.stableT M H k hℓ hℓM
-  set σℓ : GL (Fin 2) ℝ := (Matrix.SpecialLinearGroup.mapGL ℝ
-    (CuspForm.gammaLift M (CuspForm.unitOfPrimeNotDvd hℓ hℓM) : SL(2, ℤ)) : GL (Fin 2) ℝ) with hσℓ
-  rw [CuspForm.coe_heckeTLinH_apply k hℓ hℓM hT, CuspForm.coe_heckeTLinH_apply k hℓ hℓM hT,
-    hX, ModularForm.alSlash_def, ModularForm.alSlash_def,
-    heckeU_add_slash_eq_sum, heckeU_add_slash_eq_sum, sum_slash]
-  simp only [← SlashAction.slash_mul]
-  obtain ⟨π, g, hg, hrel⟩ := hreps
-  rw [← Equiv.sum_comp π (fun i => (⇑f) ∣[k] (W.alGL * rep ℓ σℓ i))]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [hrel i, SlashAction.slash_mul]
-  congr 1
-  exact SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ (hg i))
-
 namespace ALTCommute
 
 def rho0 (M : ℕ) (ℓ : ℕ) (x y z : ℤ) (hρ : x * ℓ - y * (M * z) = 1) : SL(2, ℤ) :=

@@ -69,9 +69,6 @@ def lin (p q : R) : Matrix (Fin 2) (Fin 2) R := p • (1 : Matrix (Fin 2) (Fin 2
 @[scoped simp] theorem lin_apply_01 (p q : R) : lin t d p q 0 1 = -(q * d) := by simp [lin]
 @[scoped simp] theorem lin_apply_11 (p q : R) : lin t d p q 1 1 = p + q * t := by simp [lin]
 
-theorem det_lin (p q : R) : (lin t d p q).det = p ^ 2 + p * q * t + q ^ 2 * d := by
-  simp [Matrix.det_fin_two]; ring
-
 theorem eq_lin_of_comm (Y : Matrix (Fin 2) (Fin 2) R) (h : comp t d * Y = Y * comp t d) :
     Y = lin t d (Y 0 0) (Y 1 0) := by
   have h00 := congrFun (congrFun h 0) 0
@@ -658,8 +655,6 @@ theorem psiGen_tmul (up : A →ₐ[K] R) (l : L) (a : A) :
     psiGen K L E M A R up (l ⊗ₜ[K] a) = up a ⊗ₜ[E] algebraMap L M l := by
   rw [psiGen, Algebra.TensorProduct.lift_tmul]
   simp [Algebra.TensorProduct.tmul_mul_tmul]
-
-theorem tauR_tmul (τ : M ≃ₐ[E] M) (r : R) (m : M) : tauR E M R τ (r ⊗ₜ[E] m) = r ⊗ₜ[E] τ m := rfl
 
 include hgen in
 

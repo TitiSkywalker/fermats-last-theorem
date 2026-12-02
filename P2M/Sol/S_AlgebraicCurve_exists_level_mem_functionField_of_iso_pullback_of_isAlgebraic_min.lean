@@ -148,37 +148,6 @@ end P2mGenEngine
 
 namespace P2mGenEngine
 
-theorem exists_finset_mem_closure_union_image {L E : Type*} [Field L] [Field E] [Algebra L E]
-    (S : Set E) {x : E} (hx : x ∈ Subfield.closure (S ∪ Set.range (algebraMap L E))) :
-    ∃ T : Finset L, x ∈ Subfield.closure (S ∪ algebraMap L E '' (T : Set L)) := by
-  classical
-
-  have mono : ∀ (T T' : Finset L), T ⊆ T' →
-      Subfield.closure (S ∪ algebraMap L E '' (T : Set L)) ≤
-        Subfield.closure (S ∪ algebraMap L E '' (T' : Set L)) := by
-    intro T T' h
-    apply Subfield.closure_mono
-    apply Set.union_subset_union_right
-    exact Set.image_mono (Finset.coe_subset.mpr h)
-  refine Subfield.closure_induction
-    (p := fun y _ => ∃ T : Finset L, y ∈ Subfield.closure (S ∪ algebraMap L E '' (T : Set L)))
-    ?_ ?_ ?_ ?_ ?_ ?_ hx
-  · rintro y (hyS | ⟨l, rfl⟩)
-    · exact ⟨∅, Subfield.subset_closure (Or.inl hyS)⟩
-    · refine ⟨{l}, Subfield.subset_closure (Or.inr ⟨l, ?_, rfl⟩)⟩
-      simp
-  · exact ⟨∅, Subfield.one_mem _⟩
-  · rintro y z - - ⟨T₁, h₁⟩ ⟨T₂, h₂⟩
-    exact ⟨T₁ ∪ T₂, Subfield.add_mem _ (mono T₁ _ Finset.subset_union_left h₁)
-      (mono T₂ _ Finset.subset_union_right h₂)⟩
-  · rintro y - ⟨T, h⟩
-    exact ⟨T, Subfield.neg_mem _ h⟩
-  · rintro y - ⟨T, h⟩
-    exact ⟨T, Subfield.inv_mem _ h⟩
-  · rintro y z - - ⟨T₁, h₁⟩ ⟨T₂, h₂⟩
-    exact ⟨T₁ ∪ T₂, Subfield.mul_mem _ (mono T₁ _ Finset.subset_union_left h₁)
-      (mono T₂ _ Finset.subset_union_right h₂)⟩
-
 end P2mGenEngine
 
 namespace P2mGenEngine
@@ -217,12 +186,6 @@ end P2mGenEngine
 open AlgebraicCurve
 
 namespace LevelExistsE133
-
-theorem alg_tower {F : Type*} [Field F] (F₀ F₁ : Subfield F) (h : F₀ ≤ F₁) [Algebra.IsAlgebraic F₀ F] :
-    Algebra.IsAlgebraic F₁ F := by
-  letI : Algebra F₀ F₁ := (Subfield.inclusion h).toAlgebra
-  haveI : IsScalarTower F₀ F₁ F := IsScalarTower.of_algebraMap_eq (fun x => rfl)
-  exact Algebra.IsAlgebraic.tower_top (K := F₀) (L := F₁) (A := F)
 
 theorem base_genericPoint_eq {X Y : Scheme.{u}} [IsIntegral X] [IsIntegral Y] (g : X ⟶ Y) [Surjective g] :
     g.base (genericPoint X) = genericPoint Y := by

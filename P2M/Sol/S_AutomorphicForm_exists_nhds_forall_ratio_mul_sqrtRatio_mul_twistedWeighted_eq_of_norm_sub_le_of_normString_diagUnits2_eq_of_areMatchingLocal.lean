@@ -234,10 +234,6 @@ theorem diagUnits2_one : diagUnits2 (1 : Rˣ) 1 = 1 := by
 theorem diagUnits2_inv (x y : Rˣ) : (diagUnits2 x y)⁻¹ = diagUnits2 x⁻¹ y⁻¹ := by
   rw [inv_eq_iff_mul_eq_one, diagUnits2_mul_diagUnits2, mul_inv_cancel, mul_inv_cancel, diagUnits2_one]
 
-theorem diagUnits2_comm (x y x' y' : Rˣ) :
-    diagUnits2 x y * diagUnits2 x' y' = diagUnits2 x' y' * diagUnits2 x y := by
-  rw [diagUnits2_mul_diagUnits2, diagUnits2_mul_diagUnits2, mul_comm x, mul_comm y]
-
 end TwShiftDiag
 
 namespace TwShiftTop
@@ -373,9 +369,6 @@ theorem NmU_sigma_mul_inv [FiniteDimensional K L] (z : (L ⊗[K] v.adicCompletio
   have h := iterate_telescope (Units.map (sigmaTensor K L (v.adicCompletion K) σ : L ⊗[K] v.adicCompletion K →* L ⊗[K] v.adicCompletion K)) z (Module.finrank K L)
   unfold NmU
   rw [h, unitsMap_iterate_finrank, mul_inv_cancel]
-
-theorem unitsMap_toMonoidHom_eq :
-    Units.map (sigmaTensor K L (v.adicCompletion K) σ).toMonoidHom = Units.map (sigmaTensor K L (v.adicCompletion K) σ : L ⊗[K] v.adicCompletion K →* L ⊗[K] v.adicCompletion K) := rfl
 
 private theorem _root_.TwXi.coe_iotaU (d : (v.adicCompletion K)ˣ) :
     ((iotaU K L v d : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) = Algebra.TensorProduct.includeRight (R := K) (A := L) (d : v.adicCompletion K) := rfl
@@ -517,93 +510,6 @@ theorem du_inv00 (p q : (L ⊗[K] v.adicCompletion K)ˣ) (η : L ⊗[K] v.adicCo
   rw [h]
   simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-noncomputable def Fxi (z : (v.adicCompletion K)ˣ × (L ⊗[K] v.adicCompletion K × L ⊗[K] v.adicCompletion K)) : L ⊗[K] v.adicCompletion K :=
-  ι K L v (((1 : v.adicCompletion K) - (z.1 : v.adicCompletion K))⁻¹) * Sk K L σ v z.2.1 z.2.2 (Module.finrank K L)
-
-theorem continuous_iota [FiniteDimensional K L] : Continuous (ι K L v) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L (v.adicCompletion K)
-  have h : Continuous (algebraMap (v.adicCompletion K) (L ⊗[K] v.adicCompletion K)) :=
-    IsModuleTopology.continuous_of_linearMap (Algebra.linearMap (v.adicCompletion K) (L ⊗[K] v.adicCompletion K))
-  have heq : (ι K L v : v.adicCompletion K → L ⊗[K] v.adicCompletion K) = algebraMap (v.adicCompletion K) (L ⊗[K] v.adicCompletion K) := by
-    funext r
-    show Algebra.TensorProduct.includeRight (R := K) (A := L) r = algebraMap (v.adicCompletion K) (L ⊗[K] v.adicCompletion K) r
-    rw [Algebra.TensorProduct.includeRight_apply, TensorProduct.RightActions.algebraMap_eval]
-  rw [heq]; exact h
-
-theorem continuousOn_Fxi [FiniteDimensional K L] (Cc : Set (v.adicCompletion K)ˣ) (h1 : (1 : (v.adicCompletion K)ˣ) ∉ Cc)
-    (T : Set (L ⊗[K] v.adicCompletion K × L ⊗[K] v.adicCompletion K)) : ContinuousOn (Fxi K L σ v) (Cc ×ˢ T) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L (v.adicCompletion K)
-  unfold Fxi
-  refine ContinuousOn.mul ?_ ((continuous_Sk K L σ v (Module.finrank K L)).comp continuous_snd).continuousOn
-  refine (continuous_iota K L v).comp_continuousOn ?_
-  refine ContinuousOn.inv₀ ((continuous_const.sub (Units.continuous_val.comp continuous_fst)).continuousOn) ?_
-  rintro ⟨c, w⟩ ⟨hc, -⟩
-  show (1 : v.adicCompletion K) - (c : v.adicCompletion K) ≠ 0
-  intro h0
-  apply h1
-  have : c = 1 := Units.ext ((sub_eq_zero.1 h0).symm)
-  rwa [this] at hc
-
-theorem Fxi_eq_of_key [FiniteDimensional K L] {u η ξ : L ⊗[K] v.adicCompletion K} {c : (v.adicCompletion K)ˣ}
-    (hkey : ξ = ι K L v (c : v.adicCompletion K) * ξ + Sk K L σ v u η (Module.finrank K L))
-    (h1c : (1 : v.adicCompletion K) - (c : v.adicCompletion K) ≠ 0) :
-    Fxi K L σ v (c, (u, η)) = ξ := by
-  unfold Fxi
-  have hS : Sk K L σ v u η (Module.finrank K L) = ι K L v ((1 : v.adicCompletion K) - (c : v.adicCompletion K)) * ξ := by
-    rw [map_sub, map_one, sub_mul, one_mul]
-    linear_combination (-1 : L ⊗[K] v.adicCompletion K) * hkey
-  show ι K L v (((1 : v.adicCompletion K) - (c : v.adicCompletion K))⁻¹) * Sk K L σ v u η (Module.finrank K L) = ξ
-  rw [hS, ← mul_assoc, ← map_mul, inv_mul_cancel₀ h1c, map_one, one_mul]
-
-theorem exists_isCompact_forall_xi_mem [FiniteDimensional K L]
-    (Ω' : Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K))) (hΩ' : IsCompact Ω')
-    (Cc : Set (v.adicCompletion K)ˣ) (hCc : IsCompact Cc) (h1 : (1 : (v.adicCompletion K)ˣ) ∉ Cc) :
-    ∃ Ξ : Set (L ⊗[K] v.adicCompletion K), IsCompact Ξ ∧
-      ∀ (p q : (L ⊗[K] v.adicCompletion K)ˣ) (ξ : L ⊗[K] v.adicCompletion K) (c : (v.adicCompletion K)ˣ), c ∈ Cc →
-        Nm K L σ v ((q * p⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) = ι K L v (c : v.adicCompletion K) →
-        (diagUnits2 p q * unipotentGL2 (sigmaTensor K L (v.adicCompletion K) σ ξ - ((q * p⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) * ξ) :
-          GL (Fin 2) (L ⊗[K] v.adicCompletion K)) ∈ Ω' → ξ ∈ Ξ := by
-  classical
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L (v.adicCompletion K)
-
-  set e11 : GL (Fin 2) (L ⊗[K] v.adicCompletion K) → L ⊗[K] v.adicCompletion K := fun g => ((g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) 1 1 with he11
-  set e01 : GL (Fin 2) (L ⊗[K] v.adicCompletion K) → L ⊗[K] v.adicCompletion K := fun g => ((g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) 0 1 with he01
-  set i00 : GL (Fin 2) (L ⊗[K] v.adicCompletion K) → L ⊗[K] v.adicCompletion K := fun g => ((g⁻¹ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) 0 0 with hi00
-  have he11c : Continuous e11 := Units.continuous_val.matrix_elem 1 1
-  have he01c : Continuous e01 := Units.continuous_val.matrix_elem 0 1
-  have hi00c : Continuous i00 := Units.continuous_coe_inv.matrix_elem 0 0
-  set U₀ : Set (L ⊗[K] v.adicCompletion K) := (e11 '' Ω') * (i00 '' Ω') with hU₀
-  set H₀ : Set (L ⊗[K] v.adicCompletion K) := (i00 '' Ω') * (e01 '' Ω') with hH₀
-  have hU₀c : IsCompact U₀ := (hΩ'.image he11c).mul (hΩ'.image hi00c)
-  have hH₀c : IsCompact H₀ := (hΩ'.image hi00c).mul (hΩ'.image he01c)
-  refine ⟨Fxi K L σ v '' (Cc ×ˢ (U₀ ×ˢ H₀)),
-    (hCc.prod (hU₀c.prod hH₀c)).image_of_continuousOn (continuousOn_Fxi K L σ v Cc h1 _), ?_⟩
-  intro p q ξ c hc hN hΩ
-  set u : L ⊗[K] v.adicCompletion K := ((q * p⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) with hu
-  set η : L ⊗[K] v.adicCompletion K := sigmaTensor K L (v.adicCompletion K) σ ξ - u * ξ with hη
-  set g : GL (Fin 2) (L ⊗[K] v.adicCompletion K) := diagUnits2 p q * unipotentGL2 η with hg
-  have hg11 : e11 g = (q : L ⊗[K] v.adicCompletion K) := du_e11 K L v p q η
-  have hg01 : e01 g = (p : L ⊗[K] v.adicCompletion K) * η := du_e01 K L v p q η
-  have hgi00 : i00 g = ((p⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) := du_inv00 K L v p q η
-  have huU : u ∈ U₀ := by
-    have : u = e11 g * i00 g := by rw [hg11, hgi00, hu, Units.val_mul]
-    rw [this]
-    exact Set.mul_mem_mul ⟨g, hΩ, rfl⟩ ⟨g, hΩ, rfl⟩
-  have hηH : η ∈ H₀ := by
-    have : η = i00 g * e01 g := by
-      rw [hgi00, hg01, ← mul_assoc, Units.inv_mul, one_mul]
-    rw [this]
-    exact Set.mul_mem_mul ⟨g, hΩ, rfl⟩ ⟨g, hΩ, rfl⟩
-  refine ⟨(c, (u, η)), ⟨hc, huU, hηH⟩, ?_⟩
-  have hrec : sigmaTensor K L (v.adicCompletion K) σ ξ = u * ξ + η := by rw [hη]; ring
-  have hkey := iterate_eq_Pk_mul_add_Sk K L σ v hrec (Module.finrank K L)
-  rw [sigmaTensor_iterate_finrank, Pk_finrank_eq_Nm, hN] at hkey
-  have h1c : (1 : v.adicCompletion K) - (c : v.adicCompletion K) ≠ 0 := by
-    intro h0; apply h1
-    have : c = 1 := Units.ext ((sub_eq_zero.1 h0).symm)
-    rwa [this] at hc
-  exact Fxi_eq_of_key K L σ v hkey h1c
-
 theorem exists_isCompact_forall_one_sub_Nm_mul_xi_mem [FiniteDimensional K L]
     (Ω' : Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K))) (hΩ' : IsCompact Ω') :
     ∃ C : Set (L ⊗[K] v.adicCompletion K), IsCompact C ∧ ∀ (p q : (L ⊗[K] v.adicCompletion K)ˣ) (ξ : L ⊗[K] v.adicCompletion K),
@@ -694,103 +600,7 @@ theorem secondCountableTopology_E : SecondCountableTopology E :=
 
 attribute [local instance] secondCountableTopology_E
 
-theorem continuous_algebraNorm : Continuous (Algebra.norm F : E → F) := by
-  classical
-  let b := Module.finBasis F E
-  have h1 : Continuous fun x : E => Algebra.leftMulMatrix b x :=
-    IsModuleTopology.continuous_of_linearMap (Algebra.leftMulMatrix b).toLinearMap
-  have h2 : (Algebra.norm F : E → F) = fun x => (Algebra.leftMulMatrix b x).det := by
-    funext x; exact Algebra.norm_eq_matrix_det b x
-  rw [h2]
-  exact h1.matrix_det
-
-theorem isUnit_iff_norm_ne_zero (x : E) : IsUnit x ↔ Algebra.norm F x ≠ 0 := by
-  constructor
-  · intro hx h0
-    obtain ⟨u, rfl⟩ := hx
-    have h1 : Algebra.norm F ((u : E)) * Algebra.norm F ((u⁻¹ : Eˣ) : E) = 1 := by
-      rw [← map_mul, Units.mul_inv, map_one]
-    rw [h0, zero_mul] at h1
-    exact zero_ne_one h1
-  · intro h
-    have hdet : LinearMap.det (Algebra.lmul F E x) ≠ 0 := by
-      rwa [← Algebra.norm_apply]
-    have hbij : Function.Bijective (Algebra.lmul F E x) := by
-      have hu : IsUnit (Algebra.lmul F E x) :=
-        (LinearMap.isUnit_iff_isUnit_det _).2 (isUnit_iff_ne_zero.2 hdet)
-      exact (Module.End.isUnit_iff _).1 hu
-    obtain ⟨y, hy⟩ := hbij.2 1
-    have hy' : x * y = 1 := by
-      rw [Algebra.coe_lmul_eq_mul, LinearMap.mul_apply'] at hy; exact hy
-    exact IsUnit.of_mul_eq_one y hy'
-
-theorem isClosed_nonunits : IsClosed {x : E | ¬ IsUnit x} := by
-  have : {x : E | ¬ IsUnit x} = (Algebra.norm F : E → F) ⁻¹' {0} := by
-    ext x
-    simp only [mem_setOf_eq, mem_preimage, mem_singleton_iff, isUnit_iff_norm_ne_zero, not_not]
-  rw [this]
-  exact isClosed_singleton.preimage continuous_algebraNorm
-
-theorem isOpen_units : IsOpen {x : E | IsUnit x} := by
-  have : {x : E | IsUnit x} = {x : E | ¬ IsUnit x}ᶜ := by ext; simp
-  rw [this]; exact isClosed_nonunits.isOpen_compl
-
 section Inverse
-
-open scoped Classical in
-
-def adjLin : Matrix (Fin (Module.finrank F E)) (Fin (Module.finrank F E)) F →ₗ[F] E :=
-  (LinearMap.applyₗ (1 : E)) ∘ₗ
-    (Matrix.toLin (Module.finBasis F E) (Module.finBasis F E)).toLinearMap
-
-open scoped Classical in
-
-def adjE (y : E) : E := adjLin (K := K) (L := L) (v := v) (Algebra.leftMulMatrix (Module.finBasis F E) y).adjugate
-
-theorem adjE_eq (y : E) :
-    adjE y = Matrix.toLin (Module.finBasis F E) (Module.finBasis F E)
-      (Algebra.leftMulMatrix (Module.finBasis F E) y).adjugate 1 := rfl
-
-theorem mul_adjE (y : E) : y * adjE y = algebraMap F E (Algebra.norm F y) := by
-  classical
-  set b := Module.finBasis F E with hb
-  have h1 : Matrix.toLin b b (Algebra.leftMulMatrix b y) = Algebra.lmul F E y := by
-    rw [Algebra.leftMulMatrix_apply, Matrix.toLin_toMatrix]
-  have h2 : Matrix.toLin b b (Algebra.leftMulMatrix b y * (Algebra.leftMulMatrix b y).adjugate) =
-      (Algebra.lmul F E y) ∘ₗ Matrix.toLin b b (Algebra.leftMulMatrix b y).adjugate := by
-    rw [Matrix.toLin_mul b b b, h1]
-  have h3 : y * adjE y = Matrix.toLin b b
-      (Algebra.leftMulMatrix b y * (Algebra.leftMulMatrix b y).adjugate) 1 := by
-    rw [h2, LinearMap.comp_apply, Algebra.coe_lmul_eq_mul, LinearMap.mul_apply', adjE_eq]
-  rw [h3, Matrix.mul_adjugate, map_smul, Matrix.toLin_one, LinearMap.smul_apply, LinearMap.id_apply,
-    Algebra.norm_eq_matrix_det b, Algebra.algebraMap_eq_smul_one]
-
-theorem continuous_adjE : Continuous (adjE : E → E) := by
-  classical
-  have h1 : Continuous fun y : E => Algebra.leftMulMatrix (Module.finBasis F E) y :=
-    IsModuleTopology.continuous_of_linearMap (Algebra.leftMulMatrix (Module.finBasis F E)).toLinearMap
-  haveI : IsModuleTopology F (Matrix (Fin (Module.finrank F E)) (Fin (Module.finrank F E)) F) :=
-    inferInstanceAs (IsModuleTopology F (Fin (Module.finrank F E) → Fin (Module.finrank F E) → F))
-  have h2 : Continuous (adjLin (K := K) (L := L) (v := v)) := IsModuleTopology.continuous_of_linearMap _
-  exact h2.comp h1.matrix_adjugate
-
-theorem ringInverse_eq {y : E} (hy : IsUnit y) :
-    Ring.inverse y = (Algebra.norm F y)⁻¹ • adjE y := by
-  have hN : Algebra.norm F y ≠ 0 := (isUnit_iff_norm_ne_zero y).1 hy
-  have hmul := mul_adjE (K := K) (L := L) (v := v) y
-  have h1 : Ring.inverse y * (y * adjE y) = adjE y := by
-    rw [← mul_assoc, Ring.inverse_mul_cancel _ hy, one_mul]
-  rw [hmul, Algebra.algebraMap_eq_smul_one, mul_smul_comm, mul_one] at h1
-  rw [← h1, smul_smul, inv_mul_cancel₀ hN, one_smul]
-
-theorem continuous_ringInverse_comp {X : Type*} [TopologicalSpace X] {f : X → E}
-    (hf : Continuous f) (hu : ∀ x, IsUnit (f x)) :
-    Continuous fun x => Ring.inverse (f x) := by
-  have : (fun x => Ring.inverse (f x)) = fun x => (Algebra.norm F (f x))⁻¹ • adjE (f x) := by
-    funext x; exact ringInverse_eq (hu x)
-  rw [this]
-  refine (Continuous.inv₀ (continuous_algebraNorm.comp hf) fun x => ?_).smul (continuous_adjE.comp hf)
-  exact (isUnit_iff_norm_ne_zero _).1 (hu x)
 
 end Inverse
 
@@ -845,26 +655,10 @@ def tm (p : Q) : Matrix (Fin 2) (Fin 2) E := !![p.1, 0; 0, p.2]
 theorem det_tm (p : Q) : (tm p).det = p.1 * p.2 := by
   simp [tm, Matrix.det_fin_two_of]
 
-theorem continuous_tm : Continuous (tm : Q → Matrix (Fin 2) (Fin 2) E) := by
-  refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j
-  · exact continuous_fst
-  · exact continuous_const
-  · exact continuous_const
-  · exact continuous_snd
-
-theorem continuous_det_tm : Continuous fun p : Q => (tm p).det := continuous_tm.matrix_det
-
 def goodT : Set Q := {p | IsUnit (tm p).det}
 
 theorem mem_goodT_iff (p : Q) : p ∈ goodT ↔ IsUnit p.1 ∧ IsUnit p.2 := by
   simp only [goodT, mem_setOf_eq, det_tm, IsUnit.mul_iff]
-
-theorem isOpen_goodT : IsOpen (goodT : Set Q) :=
-  (isOpen_units (K := K) (L := L) (v := v)).preimage continuous_det_tm
-
-theorem one_mem_goodT : ((1, 1) : Q) ∈ goodT := by
-  rw [mem_goodT_iff]; exact ⟨isUnit_one, isUnit_one⟩
 
 def uGL (p : Q) : G := if h : IsUnit (tm p).det then Matrix.GeneralLinearGroup.mk'' (tm p) h else 1
 
@@ -873,48 +667,6 @@ theorem uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : uGL p = Matrix.GeneralLinea
 
 theorem coe_uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) = tm p := by
   rw [uGL_of_mem h]; rfl
-
-theorem uGL_of_not {p : Q} (h : ¬ IsUnit (tm p).det) : uGL p = 1 := by
-  simp [uGL, h]
-
-theorem coe_uGL_inv_of_mem {p : Q} (h : IsUnit (tm p).det) :
-    (((uGL p)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) = Ring.inverse (tm p).det • (tm p).adjugate := by
-  rw [Matrix.coe_units_inv, coe_uGL_of_mem h, Matrix.inv_def]
-
-theorem continuous_uGL_restrict : Continuous ((goodT : Set Q).restrict (uGL : Q → G)) := by
-  have hent : ∀ i j, Continuous fun x : (goodT : Set Q) => tm (x : Q) i j := fun i j =>
-    (continuous_tm.matrix_elem i j).comp continuous_subtype_val
-  refine continuous_GL_of (fun i j => ?_) (fun i j => ?_)
-  · have : (fun x : (goodT : Set Q) => (((goodT : Set Q).restrict uGL x : G) : Matrix (Fin 2) (Fin 2) E) i j)
-        = fun x : (goodT : Set Q) => tm (x : Q) i j := by
-      funext x; rw [show (goodT : Set Q).restrict uGL x = uGL x from rfl, coe_uGL_of_mem x.2]
-    rw [this]; exact hent i j
-  · have : (fun x : (goodT : Set Q) =>
-        ((((goodT : Set Q).restrict uGL x)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) i j)
-        = fun x : (goodT : Set Q) => Ring.inverse (tm (x : Q)).det * (tm (x : Q)).adjugate i j := by
-      funext x
-      rw [show (goodT : Set Q).restrict uGL x = uGL x from rfl, coe_uGL_inv_of_mem x.2, Matrix.smul_apply, smul_eq_mul]
-    rw [this]
-    have hdet : Continuous fun x : (goodT : Set Q) => (tm (x : Q)).det :=
-      continuous_det_tm.comp continuous_subtype_val
-    have hri : Continuous fun x : (goodT : Set Q) => Ring.inverse (tm (x : Q)).det :=
-      continuous_ringInverse_comp hdet fun x => x.2
-    refine hri.mul ?_
-    have hadj : Continuous fun x : (goodT : Set Q) => (tm (x : Q)).adjugate :=
-      (continuous_tm.comp continuous_subtype_val).matrix_adjugate
-    exact hadj.matrix_elem i j
-
-theorem uGL_mul_uGL {a q : Q} (ha : a ∈ goodT) (hq : q ∈ goodT) :
-    uGL a * uGL q = uGL (a.1 * q.1, a.2 * q.2) := by
-  have haq : ((a.1 * q.1, a.2 * q.2) : Q) ∈ goodT := by
-    rw [mem_goodT_iff] at ha hq ⊢
-    exact ⟨ha.1.mul hq.1, ha.2.mul hq.2⟩
-  apply Units.ext
-  rw [Units.val_mul, coe_uGL_of_mem (show IsUnit (tm a).det from ha),
-    coe_uGL_of_mem (show IsUnit (tm q).det from hq),
-    coe_uGL_of_mem (show IsUnit (tm ((a.1 * q.1, a.2 * q.2) : Q)).det from haq)]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two]
 
 def nGL (x : E) : G := AutomorphicForm.unipotentGL2 x
 
@@ -945,104 +697,12 @@ theorem continuous_nGL : Continuous (nGL : E → G) := by
     · exact continuous_const
     · exact continuous_const
 
-theorem nGL_mul_uGL {q : Q} (hq : q ∈ goodT) (c : E) :
-    nGL c * uGL q = uGL q * nGL (Ring.inverse q.1 * c * q.2) := by
-  have h1 : IsUnit q.1 := ((mem_goodT_iff q).1 hq).1
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, coe_uGL_of_mem (show IsUnit (tm q).det from hq), coe_nGL, coe_nGL]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two]
-  rw [← mul_assoc, ← mul_assoc, Ring.mul_inverse_cancel _ h1, one_mul]
-
 def ι (z : Q × E) : G := uGL z.1 * nGL z.2
-
-theorem ι_apply (p : Q) (x : E) : ι (p, x) = uGL p * nGL x := rfl
-
-theorem coe_ι_of_mem {p : Q} (hp : p ∈ goodT) (x : E) :
-    ((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) = !![p.1, p.1 * x; 0, p.2] := by
-  rw [ι_apply, Units.val_mul, coe_uGL_of_mem (show IsUnit (tm p).det from hp), coe_nGL]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem coe_ι_inv_of_mem {p : Q} (hp : p ∈ goodT) (x : E) :
-    (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) =
-      !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2] := by
-  have h1 : IsUnit p.1 := ((mem_goodT_iff p).1 hp).1
-  have h2 : IsUnit p.2 := ((mem_goodT_iff p).1 hp).2
-
-  have hmul : ((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) *
-      !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2] = 1 := by
-    rw [coe_ι_of_mem hp]
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Ring.mul_inverse_cancel _ h1, Ring.mul_inverse_cancel _ h2]
-    ring_nf
-  have hinv : (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) * ((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) = 1 := by
-    rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-  calc (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E)
-      = (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) *
-          (((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) *
-            !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2]) := by rw [hmul, mul_one]
-    _ = !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2] := by
-          rw [← mul_assoc, hinv, one_mul]
 
 end Charts
 
 section Kgroup
 
-theorem intg_zero_mem : (0 : E) ∈ 𝒪 := AutomorphicForm.zero_mem_semiLocalIntegers K L v
-theorem intg_one_mem : (1 : E) ∈ 𝒪 := AutomorphicForm.one_mem_semiLocalIntegers K L v
-
-theorem intg_add_mem {a b : E} (ha : a ∈ 𝒪) (hb : b ∈ 𝒪) : a + b ∈ 𝒪 := by
-  obtain ⟨x, rfl⟩ := ha; obtain ⟨y, rfl⟩ := hb; exact ⟨x + y, map_add _ _ _⟩
-
-theorem intg_mul_mem {a b : E} (ha : a ∈ 𝒪) (hb : b ∈ 𝒪) : a * b ∈ 𝒪 := by
-  obtain ⟨x, rfl⟩ := ha; obtain ⟨y, rfl⟩ := hb; exact ⟨x * y, map_mul _ _ _⟩
-
-theorem intg_neg_mem {a : E} (ha : a ∈ 𝒪) : -a ∈ 𝒪 := by
-  obtain ⟨x, rfl⟩ := ha; exact ⟨-x, map_neg _ _⟩
-
-theorem isCompact_intg : IsCompact (𝒪 : Set E) := AutomorphicForm.isCompact_semiLocalIntegers K L v
-theorem isOpen_intg : IsOpen (𝒪 : Set E) := AutomorphicForm.isOpen_semiLocalIntegers K L v
-
-theorem mem_K_iff (g : G) : g ∈ 𝒦 ↔ (∀ i j, (g : Matrix (Fin 2) (Fin 2) E) i j ∈ 𝒪) ∧
-    ∀ i j, ((g⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) i j ∈ 𝒪 := Iff.rfl
-
-theorem matrix_mul_mem {A B : Matrix (Fin 2) (Fin 2) E} (hA : ∀ i j, A i j ∈ 𝒪) (hB : ∀ i j, B i j ∈ 𝒪)
-    (i j : Fin 2) : (A * B) i j ∈ 𝒪 := by
-  rw [Matrix.mul_apply, Fin.sum_univ_two]
-  exact intg_add_mem (intg_mul_mem (hA _ _) (hB _ _)) (intg_mul_mem (hA _ _) (hB _ _))
-
-theorem K_mul_mem {g h : G} (hg : g ∈ 𝒦) (hh : h ∈ 𝒦) : g * h ∈ 𝒦 := by
-  rw [mem_K_iff] at hg hh ⊢
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Units.val_mul]; exact matrix_mul_mem hg.1 hh.1 i j
-  · rw [mul_inv_rev, Units.val_mul]; exact matrix_mul_mem hh.2 hg.2 i j
-
-theorem K_inv_mem {g : G} (hg : g ∈ 𝒦) : g⁻¹ ∈ 𝒦 := by
-  rw [mem_K_iff] at hg ⊢
-  refine ⟨hg.2, fun i j => ?_⟩
-  rw [inv_inv]; exact hg.1 i j
-
-theorem K_one_mem : (1 : G) ∈ 𝒦 := AutomorphicForm.one_mem_semiLocalIntegralSet K L v
-
-def Kgrp : Subgroup G where
-  carrier := 𝒦
-  mul_mem' := K_mul_mem
-  one_mem' := K_one_mem
-  inv_mem' := K_inv_mem
-
-theorem mem_Kgrp {g : G} : g ∈ (Kgrp : Subgroup G) ↔ g ∈ 𝒦 := Iff.rfl
-
-theorem K_mul_mem_iff_right {g k : G} (hk : k ∈ 𝒦) : g * k ∈ 𝒦 ↔ g ∈ 𝒦 :=
-  (Kgrp (K := K) (L := L) (v := v)).mul_mem_cancel_right (mem_Kgrp.2 hk)
-
-theorem K_mul_mem_iff_left {g k : G} (hk : k ∈ 𝒦) : k * g ∈ 𝒦 ↔ g ∈ 𝒦 :=
-  (Kgrp (K := K) (L := L) (v := v)).mul_mem_cancel_left (mem_Kgrp.2 hk)
-
-theorem K_inv_mem_iff {g : G} : g⁻¹ ∈ 𝒦 ↔ g ∈ 𝒦 := (Kgrp (K := K) (L := L) (v := v)).inv_mem_iff
-
-theorem isOpen_K : IsOpen (𝒦 : Set G) := AutomorphicForm.isOpen_semiLocalIntegralSet K L v
 theorem isCompact_K : IsCompact (𝒦 : Set G) := AutomorphicForm.isCompact_semiLocalIntegralSet K L v
 
 end Kgroup
@@ -1125,14 +785,6 @@ theorem π_symm_apply (w : W) (y : Π w' : W, w'.1.adicCompletion L) :
 theorem eq_of_forall_π_eq {x y : E} (h : ∀ w : W, π w x = π w y) : x = y := by
   apply (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v).injective
   funext w; exact h w
-
-theorem isUnit_of_forall_π_ne_zero {x : E} (h : ∀ w : W, π w x ≠ 0) : IsUnit x := by
-  set e := HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v with he
-  have hu : IsUnit (e x) := by
-    rw [Pi.isUnit_iff]
-    intro w; exact isUnit_iff_ne_zero.2 (h w)
-  have := hu.map e.symm
-  rwa [AlgEquiv.symm_apply_apply] at this
 
 theorem mem_K_iff_forall_π (g : G) :
     g ∈ 𝒦 ↔ ∀ w : W, Matrix.GeneralLinearGroup.map (π w) g ∈ AutomorphicForm.localIntegralSet L w.1 := by
@@ -1285,35 +937,6 @@ theorem continuous_toTensorGL_diagUnits2 :
     · exact (hι.comp (Units.continuous_coe_inv.comp continuous_snd)).congr fun d => by
         simp [AutomorphicForm.toTensorGL, Matrix.GeneralLinearGroup.map, LanglandsTunnell.CubicInduction.coe_diagUnits2]
 
-theorem continuous_Theta [FiniteDimensional K L] : Continuous (Theta (K := K) (L := L) (v := v) σ) := by
-  have hσG := TwShiftTop.continuous_sigmaGL K L F σ
-  have hσE := TwShiftTop.continuous_sigmaTensor K L F σ
-  unfold Theta
-  refine ((hσG.comp (continuous_snd.comp continuous_snd)).inv.mul ?_).mul (hσG.comp (continuous_snd.comp continuous_snd))
-  refine ((continuous_nGL.comp (hσE.comp (continuous_fst.comp continuous_snd))).inv.mul ?_).mul
-    (continuous_nGL.comp (hσE.comp (continuous_fst.comp continuous_snd)))
-  exact (continuous_toTensorGL_diagUnits2 (K := K) (L := L) (v := v)).comp continuous_fst
-
-theorem Theta_one (ξ : E) (k : G) : Theta (K := K) (L := L) (v := v) σ (((1 : Fˣ), (1 : Fˣ)), (ξ, k)) = 1 := by
-  unfold Theta
-  simp only [TwShiftDiag.diagUnits2_one, map_one, mul_one, inv_mul_cancel]
-
-theorem exists_nhds_forall_Theta_mem [FiniteDimensional K L] {W : Set G} (hWo : IsOpen W) (h1W : (1 : G) ∈ W)
-    {Ξ : Set E} (hΞ : IsCompact Ξ) :
-    ∃ D ∈ nhds ((1 : Fˣ), (1 : Fˣ)), ∀ d ∈ D, ∀ ξ ∈ Ξ, ∀ k ∈ 𝒦, Theta (K := K) (L := L) (v := v) σ (d, (ξ, k)) ∈ W := by
-  have hcont := continuous_Theta (K := K) (L := L) (v := v) σ
-  have hopen : IsOpen ((Theta (K := K) (L := L) (v := v) σ) ⁻¹' W) := hWo.preimage hcont
-  have hsub : ({((1 : Fˣ), (1 : Fˣ))} : Set (Fˣ × Fˣ)) ×ˢ (Ξ ×ˢ 𝒦) ⊆ (Theta (K := K) (L := L) (v := v) σ) ⁻¹' W := by
-    rintro ⟨d, ⟨ξ, k⟩⟩ ⟨hd, -⟩
-    have hd' : d = ((1 : Fˣ), (1 : Fˣ)) := hd
-    subst hd'
-    show Theta (K := K) (L := L) (v := v) σ (((1 : Fˣ), (1 : Fˣ)), (ξ, k)) ∈ W
-    rw [Theta_one]; exact h1W
-  obtain ⟨u, w, hu, -, h1u, hsub2, huw⟩ :=
-    generalized_tube_lemma isCompact_singleton (hΞ.prod isCompact_K) hopen hsub
-  refine ⟨u, hu.mem_nhds (h1u (Set.mem_singleton _)), fun d hd ξ hξ k hk => ?_⟩
-  exact huw (Set.mk_mem_prod hd (hsub2 (Set.mk_mem_prod hξ hk)))
-
 theorem conj_shift_eq_Theta (a₁ a₂ : Eˣ) (ξ : E) (k : G) (d₁ d₂ : Fˣ) :
     (AutomorphicForm.sigmaGL K L F σ (diagUnits2 a₁ a₂ * nGL ξ * k))⁻¹ *
         AutomorphicForm.toTensorGL K L F (diagUnits2 d₁ d₂) *
@@ -1351,17 +974,6 @@ theorem unitsMap_toMonoidHom_eq :
       Units.map (AutomorphicForm.sigmaTensor K L F σ : E →* E) := rfl
 
 theorem NmU_eq_TwXi (x : Eˣ) : NmU (K := K) (L := L) (v := v) σ x = TwXi.NmU K L σ v x := rfl
-
-theorem xi_bound [FiniteDimensional K L] (Ω' : Set G) (hΩ' : IsCompact Ω') (Cc : Set Fˣ) (hCc : IsCompact Cc)
-    (h1 : (1 : Fˣ) ∉ Cc) :
-    ∃ Ξ : Set E, IsCompact Ξ ∧ ∀ (p q : Eˣ) (ξ : E) (c : Fˣ), c ∈ Cc →
-      NmU (K := K) (L := L) (v := v) σ (q * p⁻¹) = TwWindow.iotaU K L v c →
-      diagUnits2 p q * nGL (AutomorphicForm.sigmaTensor K L F σ ξ - ((q * p⁻¹ : Eˣ) : E) * ξ) ∈ Ω' → ξ ∈ Ξ := by
-  obtain ⟨Ξ, hΞ, h⟩ := TwXi.exists_isCompact_forall_xi_mem K L σ v Ω' hΩ' Cc hCc h1
-  refine ⟨Ξ, hΞ, fun p q ξ c hc hN hmem => h p q ξ c hc ?_ hmem⟩
-  have h' := congrArg (Units.val : Eˣ → E) hN
-  rw [NmU_eq_TwXi, TwXi.coe_NmU] at h'
-  exact h'
 
 private theorem _root_.KcSemiLocalIwasawaHaar.NmU_mul (x y : Eˣ) :
     NmU (K := K) (L := L) (v := v) σ (x * y) = NmU (K := K) (L := L) (v := v) σ x * NmU (K := K) (L := L) (v := v) σ y := by
@@ -1409,145 +1021,6 @@ theorem NmU_of_normString_eq (α β : Eˣ) (a b : Fˣ)
       NmU (K := K) (L := L) (v := v) σ β = TwWindow.iotaU K L v b := by
   rw [NmU_eq_TwXi, NmU_eq_TwXi]
   exact TwXi.NmU_eq_of_normString_diagUnits2 K L σ v hN
-
-theorem isCompact_units_preimage_closedBall (c₀ : Fˣ) {r : ℝ} (hr : r < ‖(c₀ : F)‖) :
-    IsCompact ((Units.val : Fˣ → F) ⁻¹' Metric.closedBall (c₀ : F) r) := by
-  rw [Units.isEmbedding_val₀.isCompact_iff, Set.image_preimage_eq_inter_range]
-  have hsub : Metric.closedBall (c₀ : F) r ⊆ Set.range (Units.val : Fˣ → F) := by
-    intro x hx
-    rw [Metric.mem_closedBall, dist_eq_norm] at hx
-    have hx0 : x ≠ 0 := by
-      intro h0
-      rw [h0, zero_sub, norm_neg] at hx
-      linarith
-    exact ⟨Units.mk0 x hx0, rfl⟩
-  rw [Set.inter_eq_left.2 hsub]
-  exact isCompact_closedBall _ _
-
-theorem twShift_main [FiniteDimensional K L] (φ : G → ℂ) (hφ : AutomorphicForm.IsSemiLocalTestFn K L v φ)
-    (a₀ b₀ : Fˣ) (hab : a₀ ≠ b₀) :
-    ∃ U ∈ nhds (a₀, b₀), ∃ D ∈ nhds ((1 : Fˣ), (1 : Fˣ)),
-      ∀ ab : Fˣ × Fˣ, ab ∈ U → ∀ d : Fˣ × Fˣ, d ∈ D → ∀ α β : Eˣ,
-        AutomorphicForm.normString K L F σ (diagUnits2 α β) = AutomorphicForm.toTensorGL K L F (diagUnits2 ab.1 ab.2) →
-        ∀ x : G, φ (x⁻¹ * (diagUnits2 α β * AutomorphicForm.toTensorGL K L F (diagUnits2 d.1 d.2)) *
-            AutomorphicForm.sigmaGL K L F σ x) =
-          φ (x⁻¹ * diagUnits2 α β * AutomorphicForm.sigmaGL K L F σ x) := by
-  classical
-  obtain ⟨hlc, hcs⟩ := hφ
-  have hσG := TwShiftTop.continuous_sigmaGL K L F σ
-
-  obtain ⟨W, hWo, h1W, hW⟩ := IsLocallyConstant.exists_isOpen_one_mem_forall_mul_eq_of_hasCompactSupport φ hlc hcs
-
-  set Ω' : Set G := (fun p : G × G => p.1 * p.2 * (AutomorphicForm.sigmaGL K L F σ p.1)⁻¹) '' ((𝒦 : Set G) ×ˢ tsupport φ)
-    with hΩ'def
-  have hΩ'c : IsCompact Ω' := by
-    refine (isCompact_K.prod hcs).image ?_
-    exact (continuous_fst.mul continuous_snd).mul (hσG.comp continuous_fst).inv
-  have hΩ'mem : ∀ k ∈ (𝒦 : Set G), ∀ B : G,
-      φ (k⁻¹ * B * AutomorphicForm.sigmaGL K L F σ k) ≠ 0 → B ∈ Ω' := by
-    intro k hk B hB
-    refine ⟨(k, k⁻¹ * B * AutomorphicForm.sigmaGL K L F σ k), Set.mk_mem_prod hk (subset_tsupport _ hB), ?_⟩
-    show k * (k⁻¹ * B * AutomorphicForm.sigmaGL K L F σ k) * (AutomorphicForm.sigmaGL K L F σ k)⁻¹ = B
-    group
-
-  set c₀ : Fˣ := b₀ * a₀⁻¹ with hc₀
-  have hc₀1 : (c₀ : F) ≠ 1 := by
-    intro h
-    apply hab
-    have h' : c₀ = 1 := Units.val_eq_one.1 h
-    rw [hc₀, mul_inv_eq_one] at h'
-    exact h'.symm
-  set r : ℝ := min (‖(c₀ : F) - 1‖ / 2) (‖(c₀ : F)‖ / 2) with hr
-  have hr0 : 0 < r := by
-    have h1 : 0 < ‖(c₀ : F) - 1‖ := norm_pos_iff.2 (sub_ne_zero.2 hc₀1)
-    have h2 : 0 < ‖(c₀ : F)‖ := norm_pos_iff.2 c₀.ne_zero
-    rw [hr]; positivity
-  have hrlt : r < ‖(c₀ : F)‖ := by
-    have h2 : 0 < ‖(c₀ : F)‖ := norm_pos_iff.2 c₀.ne_zero
-    exact lt_of_le_of_lt (min_le_right _ _) (by linarith)
-  set Cc : Set Fˣ := (Units.val : Fˣ → F) ⁻¹' Metric.closedBall (c₀ : F) r with hCc
-  have hCcc : IsCompact Cc := isCompact_units_preimage_closedBall c₀ hrlt
-  have h1Cc : (1 : Fˣ) ∉ Cc := by
-    intro h
-    have h' : ‖(1 : F) - (c₀ : F)‖ ≤ r := by
-      simpa [hCc, Metric.mem_closedBall, dist_eq_norm] using h
-    have h1 : 0 < ‖(c₀ : F) - 1‖ := norm_pos_iff.2 (sub_ne_zero.2 hc₀1)
-    rw [norm_sub_rev] at h'
-    have : r ≤ ‖(c₀ : F) - 1‖ / 2 := min_le_left _ _
-    linarith
-
-  obtain ⟨Ξ, hΞc, hΞ⟩ := xi_bound (K := K) (L := L) (v := v) σ Ω' hΩ'c Cc hCcc h1Cc
-  obtain ⟨D₁, hD₁, hΘ⟩ := exists_nhds_forall_Theta_mem (K := K) (L := L) (v := v) σ hWo h1W hΞc
-
-  set sc : (Fˣ × Fˣ) × (Fˣ × Fˣ) → Fˣ := fun z =>
-    z.1.2 * z.2.2 ^ Module.finrank K L * (z.1.1 * z.2.1 ^ Module.finrank K L)⁻¹ with hsc
-  have hsc_cont : Continuous sc := by
-    rw [hsc]
-    exact ((continuous_snd.comp continuous_fst).mul ((continuous_snd.comp continuous_snd).pow _)).mul
-      ((continuous_fst.comp continuous_fst).mul ((continuous_fst.comp continuous_snd).pow _)).inv
-  have hsc0 : sc ((a₀, b₀), ((1 : Fˣ), (1 : Fˣ))) = c₀ := by
-    simp [hsc, hc₀]
-  have hCcnhds : Cc ∈ nhds c₀ := by
-    rw [hCc]
-    refine Units.continuous_val.continuousAt.preimage_mem_nhds ?_
-    exact Metric.closedBall_mem_nhds _ hr0
-  have hpre : sc ⁻¹' Cc ∈ nhds ((a₀, b₀), ((1 : Fˣ), (1 : Fˣ))) :=
-    hsc_cont.continuousAt.preimage_mem_nhds (by rw [hsc0]; exact hCcnhds)
-  obtain ⟨U, hU, D₀, hD₀, hUD₀⟩ := mem_nhds_prod_iff.1 hpre
-  refine ⟨U, hU, D₀ ∩ D₁, Filter.inter_mem hD₀ hD₁, ?_⟩
-  rintro ab hab d ⟨hd₀, hd₁⟩ α β hN x
-  have h11 : ((1 : Fˣ), (1 : Fˣ)) ∈ D₀ := mem_of_mem_nhds hD₀
-  have hc_mem : ∀ d' ∈ D₀, sc (ab, d') ∈ Cc := fun d' hd' => hUD₀ (Set.mk_mem_prod hab hd')
-
-  obtain ⟨aq, haq, ξ, k, hk, hx⟩ := iwasawa x
-  rw [uGL_eq_diagUnits2 haq] at hx
-  set a₁ : Eˣ := ((mem_goodT_iff aq).1 haq).1.unit with ha₁
-  set a₂ : Eˣ := ((mem_goodT_iff aq).1 haq).2.unit with ha₂
-  obtain ⟨hNα, hNβ⟩ := NmU_of_normString_eq (K := K) (L := L) (v := v) σ α β ab.1 ab.2 hN
-
-  have hvanish : ξ ∉ Ξ → ∀ (α' β' : Eˣ) (c : Fˣ), c ∈ Cc →
-      NmU (K := K) (L := L) (v := v) σ β' * (NmU (K := K) (L := L) (v := v) σ α')⁻¹ = TwWindow.iotaU K L v c →
-      φ (x⁻¹ * diagUnits2 α' β' * AutomorphicForm.sigmaGL K L F σ x) = 0 := by
-    intro hξ α' β' c hc hNc
-    by_contra hne
-    apply hξ
-    rw [hx] at hne
-    rw [show (nGL ξ : G) = AutomorphicForm.unipotentGL2 ξ from rfl,
-      AutomorphicForm.inv_mul_diagUnits2_mul_sigmaGL_of_diagUnits2_mul_unipotentGL2_mul K L F σ α' β' a₁ a₂ ξ k,
-      unitsMap_toMonoidHom_eq] at hne
-    set p : Eˣ := α' * Units.map (AutomorphicForm.sigmaTensor K L F σ : E →* E) a₁ * a₁⁻¹ with hp
-    set q : Eˣ := β' * Units.map (AutomorphicForm.sigmaTensor K L F σ : E →* E) a₂ * a₂⁻¹ with hq
-    have hB := hΩ'mem k hk (diagUnits2 p q * nGL (AutomorphicForm.sigmaTensor K L F σ ξ - ((q * p⁻¹ : Eˣ) : E) * ξ)) hne
-    refine hΞ p q ξ c hc ?_ hB
-
-    rw [NmU_mul, NmU_inv, hq, hp, NmU_mul_sigma_div, NmU_mul_sigma_div]
-    exact hNc
-  by_cases hξ : ξ ∈ Ξ
-  ·
-    have hsplit : x⁻¹ * (diagUnits2 α β * AutomorphicForm.toTensorGL K L F (diagUnits2 d.1 d.2)) *
-        AutomorphicForm.sigmaGL K L F σ x =
-        (x⁻¹ * diagUnits2 α β * AutomorphicForm.sigmaGL K L F σ x) *
-          ((AutomorphicForm.sigmaGL K L F σ x)⁻¹ * AutomorphicForm.toTensorGL K L F (diagUnits2 d.1 d.2) *
-            AutomorphicForm.sigmaGL K L F σ x) := by
-      group
-    rw [hsplit]
-    have hT : (AutomorphicForm.sigmaGL K L F σ x)⁻¹ * AutomorphicForm.toTensorGL K L F (diagUnits2 d.1 d.2) *
-        AutomorphicForm.sigmaGL K L F σ x = Theta (K := K) (L := L) (v := v) σ ((d.1, d.2), (ξ, k)) := by
-      rw [hx]; exact conj_shift_eq_Theta (K := K) (L := L) (v := v) σ a₁ a₂ ξ k d.1 d.2
-    rw [hT]
-    exact (hW _ _ (hΘ (d.1, d.2) hd₁ ξ hξ k hk)).1
-  ·
-    have h0 : φ (x⁻¹ * diagUnits2 α β * AutomorphicForm.sigmaGL K L F σ x) = 0 := by
-      refine hvanish hξ α β (sc (ab, ((1 : Fˣ), (1 : Fˣ)))) (hc_mem _ h11) ?_
-      rw [hNα, hNβ, ← map_inv, ← map_mul]
-      congr 1
-      simp [hsc]
-    have h0' : φ (x⁻¹ * (diagUnits2 α β * AutomorphicForm.toTensorGL K L F (diagUnits2 d.1 d.2)) *
-        AutomorphicForm.sigmaGL K L F σ x) = 0 := by
-      rw [TwWindow.diagUnits2_mul_toTensorGL_diagUnits2]
-      refine hvanish hξ _ _ (sc (ab, d)) (hc_mem _ hd₀) ?_
-      rw [NmU_mul, NmU_mul, hNα, hNβ, NmU_iotaU, NmU_iotaU, ← map_mul, ← map_mul, ← map_inv, ← map_mul]
-    rw [h0, h0']
 
 end TwShiftMain
 
@@ -1897,14 +1370,6 @@ open AutomorphicForm
 
 section algebra
 variable {R : Type*} [CommRing R]
-
-theorem diag_eq_scalar_mul (a t : Rˣ) :
-    diagUnits2 a (a * t) = Matrix.GeneralLinearGroup.scalar (Fin 2) (a * t) * diagUnits2 t⁻¹ 1 := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.GeneralLinearGroup.scalar, Matrix.mul_apply,
-      Fin.sum_univ_two]
 
 theorem diag_offdiag (a b : Rˣ) :
     ((diagUnits2 a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1 = 0 ∧

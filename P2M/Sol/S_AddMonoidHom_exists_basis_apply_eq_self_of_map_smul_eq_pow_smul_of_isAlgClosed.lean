@@ -28,15 +28,6 @@ def iter (φ : V →+ V) : ℕ → (V →+ V)
 
 theorem iter_zero (φ : V →+ V) (x : V) : iter φ 0 x = x := rfl
 
-theorem iter_succ (φ : V →+ V) (n : ℕ) (x : V) : iter φ (n + 1) x = φ (iter φ n x) := rfl
-
-omit hp [IsAlgClosed k] [CharP k p] in
-theorem iter_smul (φ : V →+ V) (hφ : ∀ (c : k) (x : V), φ (c • x) = c ^ p • φ x)
-    (n : ℕ) (c : k) (x : V) : iter φ n (c • x) = c ^ p ^ n • iter φ n x := by
-  induction n generalizing c x with
-  | zero => rw [iter_zero, iter_zero, pow_zero, pow_one]
-  | succ n ih => rw [iter_succ, iter_succ, ih, hφ, ← pow_mul, pow_succ]
-
 def pseq (p : ℕ) (a : ℕ → k) : ℕ → k[X]
   | 0 => C (a 0) * X ^ p
   | i + 1 => pseq p a i ^ p + C (a (i + 1)) * X ^ p
@@ -58,10 +49,6 @@ omit [IsAlgClosed k] [CharP k p] in
 theorem coeff_pseq_eq_zero (a : ℕ → k) (i : ℕ) {n : ℕ} (hn : n < p) : (pseq p a i).coeff n = 0 := by
   obtain ⟨q, hq⟩ := X_pow_dvd_pseq (p := p) a i
   rw [hq, coeff_X_pow_mul', if_neg (not_le.mpr hn)]
-
-omit [IsAlgClosed k] [CharP k p] in
-theorem eval_zero_pseq (a : ℕ → k) (i : ℕ) : (pseq p a i).eval 0 = 0 := by
-  rw [← coeff_zero_eq_eval_zero, coeff_pseq_eq_zero a i hp.out.pos]
 
 omit [IsAlgClosed k] [CharP k p] in
 theorem natDegree_pseq (a : ℕ → k) (ha : a 0 ≠ 0) (i : ℕ) :

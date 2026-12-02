@@ -37,10 +37,6 @@ theorem transportIso_hom : (transportIso φ hW).hom = φ.appLE W W' hW.ge := by
   change φ.app W ≫ Y'.presheaf.map (eqToHom hW.symm).op = φ.app W ≫ Y'.presheaf.map (homOfLE hW.ge).op
   exact congrArg (fun k : W' ⟶ φ ⁻¹ᵁ W => φ.app W ≫ Y'.presheaf.map k.op) (Subsingleton.elim _ _)
 
-theorem transportIso_hom_apply (t : Γ(Y, W)) :
-    (transportIso φ hW).hom.hom t = (φ.appLE W W' hW.ge).hom t := by
-  rw [transportIso_hom]
-
 variable {S : Type u} [CommRing S] (p : Y ⟶ Spec (.of S)) (p' : Y' ⟶ Spec (.of S)) (hφ : φ ≫ p = p')
 
 def transportAlgEquiv :
@@ -87,9 +83,6 @@ abbrev CA (A : Type u) [CommRing A] [Algebra R A] : Scheme.{u} := pullback c (sp
 abbrev prA (A : Type u) [CommRing A] [Algebra R A] : CA R c A ⟶ Spec (.of A) := pullback.snd c (specMap R A)
 
 abbrev σ : CA R c A' ⟶ CA R c A₀ := RelPicard.baseChangeSnd c (stageHom R (IsScalarTower.toAlgHom R A₀ A'))
-
-theorem stageHom_toAlgHom_val :
-    (stageHom R (IsScalarTower.toAlgHom R A₀ A')).1 = specMap A₀ A' := rfl
 
 theorem hsq : IsPullback (σ R c A₀ A') (prA R c A') (prA R c A₀) (specMap A₀ A') :=
   RelPicard.isPullback_baseChangeSnd c (stageHom R (IsScalarTower.toAlgHom R A₀ A'))

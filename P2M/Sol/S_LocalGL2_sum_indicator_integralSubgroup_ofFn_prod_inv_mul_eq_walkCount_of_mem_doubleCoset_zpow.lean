@@ -57,13 +57,6 @@ theorem mem_doubleCoset_central_mul_iff {c g x : G} (hc : ∀ y : G, c * y = y *
     rw [show u * (c * g) * v = c * (u * g * v) by rw [← mul_assoc, ← hc u]; group, huv,
       mul_inv_cancel_left]
 
-theorem heckeIndicator_congr {R₀ : Type*} [CommRing R₀] {g g' : G} (hgg' : doubleCoset U g = doubleCoset U g')
-    (h₁) (h₂) : (heckeIndicator R₀ g h₁ : HeckeAlgebra U R₀) = heckeIndicator R₀ g' h₂ := by
-  apply HeckePair.ext
-  intro x
-  show Set.indicator (doubleCoset U g) 1 x = Set.indicator (doubleCoset U g') 1 x
-  rw [hgg']
-
 theorem indicator_mul_apply {R₀ : Type*} [CommRing R₀] {g : G} {ι : Type*} [Fintype ι]
     {r : ι → G} (hr : HeckeIntegralSeam.IsHeckeCosetSystem U g r) (hfin)
     (f : HeckeAlgebra U R₀) (x : G) :
@@ -91,11 +84,6 @@ theorem indicator_one_apply (s : Set G) (x : G) [Decidable (x ∈ s)] :
     Set.indicator s (1 : G → ℤ) x = if x ∈ s then 1 else 0 := by
   rw [Set.indicator_apply]
   rfl
-
-theorem indicator_one_nonneg (s : Set G) (x : G) : 0 ≤ Set.indicator s (1 : G → ℤ) x := by
-  classical
-  rw [indicator_one_apply]
-  split_ifs <;> norm_num
 
 theorem indicator_one_le_one (s : Set G) (x : G) : Set.indicator s (1 : G → ℤ) x ≤ 1 := by
   classical
@@ -182,13 +170,6 @@ theorem doubleCoset_diagPi_eq :
 def HasType (y : GL (Fin 2) K) (m : ℤ) (e : ℕ) : Prop :=
   y ∈ doubleCoset (integralSubgroup R K)
     ((diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ m * localRepInf ϖ hϖ0 ^ e)
-
-theorem hasType_exists (hϖ : Irreducible ϖ) (y : GL (Fin 2) K) : ∃ (m : ℤ) (e : ℕ), HasType ϖ hϖ0 y m e := by
-  obtain ⟨p, ⟨hp, hmem⟩, -⟩ := LocalGL2.existsUnique_mem_doubleCoset_zpow ϖ hϖ0 hϖ y
-  refine ⟨p.1, (p.2 - p.1).toNat, ?_⟩
-  unfold HasType
-  rw [zpow_z_mul_pow_localRepInf, Int.toNat_sub_of_le hp, add_sub_cancel]
-  exact hmem
 
 theorem hasType_unique (hϖ : Irreducible ϖ) {y : GL (Fin 2) K} {m m' : ℤ} {e e' : ℕ}
     (h : HasType ϖ hϖ0 y m e) (h' : HasType ϖ hϖ0 y m' e') : m = m' ∧ e = e' := by
@@ -497,22 +478,6 @@ theorem wordCount_succ (k : ℕ) (y : GL (Fin 2) K) :
   refine (Fintype.sum_equiv (Fin.consEquiv fun _ => ι) _ _ fun p => ?_).symm
   simp only [Fin.consEquiv_apply, List.ofFn_succ, Fin.cons_zero, Fin.cons_succ, List.prod_cons,
     mul_inv_rev, mul_assoc]
-
-omit [Finite (R ⧸ Ideal.span {ϖ})] [IsFractionRing R K] [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem walk_eq_zero_of_lt {q : ℕ} (W : ℕ → ℕ → ℕ) (h0s : ∀ d : ℕ, W 0 (d + 1) = 0)
-    (hstep : ∀ k d : ℕ, W (k + 1) (d + 1) = W k d + q * W k (d + 2)) :
-    ∀ k d : ℕ, k < d → W k d = 0 := by
-  intro k
-  induction k with
-  | zero =>
-      intro d hd
-      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (by omega : d ≠ 0)
-      exact h0s d
-  | succ k ih =>
-      intro d hd
-      obtain ⟨d, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero (by omega : d ≠ 0)
-      rw [hstep, ih d (by omega), ih (d + 2) (by omega), mul_zero, add_zero]
 
 theorem wordCount_eq_of_hasType (hϖ : Irreducible ϖ)
     (hr : HeckeIntegralSeam.IsHeckeCosetSystem (integralSubgroup R K) (diagPi ϖ hϖ0) r)

@@ -308,10 +308,6 @@ theorem coeff_log_subst_negXpow {n : ℕ} (hn : n ≠ 0) (k : ℕ) :
 
 end Glue
 
-theorem constantCoeff_artinHasseExpSeries : constantCoeff (artinHasseExpSeries p) = 1 := by
-  unfold artinHasseExpSeries
-  rw [constantCoeff_subst_self' (constantCoeff_artinHasseArg p), constantCoeff_exp]
-
 theorem map_binomialSeries (r : ℤ_[p]) :
     PowerSeries.map (algebraMap ℤ_[p] ℚ_[p]) (PowerSeries.binomialSeries ℤ_[p] r)
       = PowerSeries.binomialSeries ℚ_[p] (algebraMap ℤ_[p] ℚ_[p] r) := by
@@ -341,53 +337,6 @@ theorem sum_moebius_coprime_divisors (N : ℕ) (hN : 1 ≤ N) :
     exact h
   rw [key]
   simp only [isPPow_iff_ordCompl_eq_one p hN, ← hM]
-
-theorem trunc_moebFactor_eq_one {k m : ℕ} (hm : k < m) :
-    trunc (k + 1) (moebFactor p m) = 1 := by
-  have hm0 : m ≠ 0 := by omega
-  have hord : ((k : ℕ∞) + 1) ≤ (moebFactor p m - 1).order := by
-    unfold moebFactor; rw [if_neg hm0]
-    have hsub1 : (1 : ℤ_[p]⟦X⟧) = subst (-(X : ℤ_[p]⟦X⟧) ^ m) (1 : ℤ_[p]⟦X⟧) := by
-      rw [← coe_substAlgHom (hasSubst_negXpow hm0)]; exact (map_one _).symm
-    rw [hsub1, ← subst_sub (hasSubst_negXpow hm0)]
-    calc ((k : ℕ∞) + 1) ≤ (m : ℕ∞) := by exact_mod_cast hm
-      _ = ((-(X : ℤ_[p]⟦X⟧) ^ m)).order := by rw [order_neg, order_X_pow]
-      _ ≤ _ := le_order_subst_right' (by simp [hm0]) (by simp)
-  ext j
-  rw [coeff_trunc, Polynomial.coeff_one]
-  rcases lt_or_ge j (k + 1) with hjk | hjk
-  · rw [if_pos hjk]
-    have hj : (j : ℕ∞) < (moebFactor p m - 1).order :=
-      lt_of_lt_of_le (by exact_mod_cast hjk) hord
-    have := coeff_of_lt_order j hj
-    rw [map_sub, sub_eq_zero] at this
-    rw [this, coeff_one]
-  · rw [if_neg (not_lt.mpr hjk), eq_comm, if_neg (by omega)]
-
-theorem trunc_prod_eq_one {R : Type*} [CommRing R] {ι : Type*} (s : Finset ι) (f : ι → R⟦X⟧)
-    (k : ℕ) (hf : ∀ i ∈ s, trunc (k + 1) (f i) = 1) :
-    trunc (k + 1) (∏ i ∈ s, f i) = 1 := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, ← trunc_trunc_mul, hf a (Finset.mem_insert_self _ _),
-      Polynomial.coe_one, one_mul, ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))]
-
-theorem coeff_moebProd_stable (k N : ℕ) (hN : k ≤ N) :
-    coeff k (moebProd p N) = coeff k (moebProd p k) := by
-  classical
-  unfold moebProd
-  have hsplit : (Finset.Ioc 0 N).filter (¬ p ∣ ·) =
-      (Finset.Ioc 0 k).filter (¬ p ∣ ·) ∪ (Finset.Ioc k N).filter (¬ p ∣ ·) := by
-    rw [← Finset.filter_union, Finset.Ioc_union_Ioc_eq_Ioc (Nat.zero_le k) hN]
-  rw [hsplit, Finset.prod_union
-    ((Finset.disjoint_filter_filter (Finset.Ioc_disjoint_Ioc_of_le le_rfl)) )]
-  have htr : trunc (k + 1) (∏ n ∈ (Finset.Ioc k N).filter (¬ p ∣ ·), moebFactor p n) = 1 :=
-    trunc_prod_eq_one _ _ k fun m hm =>
-      trunc_moebFactor_eq_one p (Finset.mem_Ioc.mp (Finset.mem_filter.mp hm).1).1
-  rw [← coeff_coe_trunc_of_lt (Nat.lt_succ_self k), ← trunc_mul_trunc, htr,
-    Polynomial.coe_one, mul_one, coeff_coe_trunc_of_lt (Nat.lt_succ_self k)]
 
 private noncomputable abbrev ι := algebraMap ℤ_[p] ℚ_[p]
 

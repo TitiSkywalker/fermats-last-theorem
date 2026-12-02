@@ -20,11 +20,6 @@ p2m_export "CerednikDrinfeld.QM" "FakeEllipticCurve.WithExtraLevel mapPt pushPt 
 namespace CombineExistsBody
 p2m_open "CerednikDrinfeld.QM CerednikDrinfeld"
 
-theorem zpow_mem_of_closed {G : Type*} [Group G] (M : G → Prop) (h1 : M 1)
-    (hmul : ∀ x y, M x → M y → M (x * y)) (hinv : ∀ x, M x → M x⁻¹) {x : G} (hx : M x) (z : ℤ) : M (x ^ z) := by
-  let H : Subgroup G := { carrier := {x | M x}, one_mem' := h1, mul_mem' := fun ha hb => hmul _ _ ha hb, inv_mem' := fun ha => hinv _ ha }
-  exact H.zpow_mem (x := x) hx z
-
 theorem bezout_int {N ℓ : ℕ} (h : N.Coprime ℓ) : ∃ α β : ℤ, (N : ℤ) * α + (ℓ : ℤ) * β = 1 := by
   refine ⟨N.gcdA ℓ, N.gcdB ℓ, ?_⟩
   have := Nat.gcd_eq_gcd_ab N ℓ

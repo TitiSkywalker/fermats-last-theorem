@@ -42,9 +42,6 @@ def slashV (γ : SL(2, ℤ)) (G : CuspForm 𝒢(N) k) : CuspForm 𝒢(N) k where
     rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z] at hc ⊢
     exact hc.smul_of_mem ⟨γ, rfl⟩
 
-lemma coe_slashV (γ : SL(2, ℤ)) (G : CuspForm 𝒢(N) k) :
-    ⇑(slashV N γ G) = (⇑G : ℍ → ℂ) ∣[k] γ := rfl
-
 lemma slashV_apply_coe (γ : SL(2, ℤ)) (G : CuspForm 𝒢(N) k) (τ : ℍ) :
     slashV N γ G τ = ((⇑G : ℍ → ℂ) ∣[k] γ) τ := rfl
 
@@ -68,10 +65,6 @@ lemma slashV_one (G : CuspForm 𝒢(N) k) : slashV N (1 : SL(2, ℤ)) G = G :=
 lemma slashV_inv_slashV (γ : SL(2, ℤ)) (G : CuspForm 𝒢(N) k) :
     slashV N γ⁻¹ (slashV N γ G) = G := by
   rw [← slashV_mul, mul_inv_cancel, slashV_one]
-
-lemma slashV_slashV_inv (γ : SL(2, ℤ)) (G : CuspForm 𝒢(N) k) :
-    slashV N γ (slashV N γ⁻¹ G) = G := by
-  rw [← slashV_mul, inv_mul_cancel, slashV_one]
 
 lemma slashV_add (γ : SL(2, ℤ)) (G H : CuspForm 𝒢(N) k) :
     slashV N γ (G + H) = slashV N γ G + slashV N γ H :=
@@ -342,19 +335,6 @@ def USub (J : Finset ℕ) : Submodule ℂ (CuspForm 𝒢(N) k) where
     · rw [Pi.smul_apply, slashV_smul, hx j hj]
     · rw [Finset.smul_sum]; rfl
 
-lemma mem_USub_iff (J : Finset ℕ) (u : CuspForm 𝒢(N) k) :
-    u ∈ USub N J ↔ ∃ x : ℕ → CuspForm 𝒢(N) k,
-      (∀ j ∈ J, slashV N (g N j) (x j) = x j) ∧ u = ∑ j ∈ J, x j := Iff.rfl
-
-lemma single_mem_USub (J : Finset ℕ) {j : ℕ} (hj : j ∈ J) {x : CuspForm 𝒢(N) k}
-    (hx : slashV N (g N j) x = x) : x ∈ USub N J := by
-  classical
-  refine ⟨Function.update 0 j x, fun i hi => ?_, ?_⟩
-  · by_cases h : i = j
-    · subst h; rwa [Function.update_self]
-    · rw [Function.update_of_ne h, Pi.zero_apply, slashV_zero]
-  · rw [Finset.sum_update_of_mem hj]; simp
-
 lemma sum_mem_USub (J : Finset ℕ) (x : ℕ → CuspForm 𝒢(N) k)
     (hx : ∀ j ∈ J, slashV N (g N j) (x j) = x j) : ∑ j ∈ J, x j ∈ USub N J := ⟨x, hx, rfl⟩
 
@@ -520,10 +500,6 @@ lemma slashV_eq_of_gamma1_of_Gamma {p : ℕ} (w : CuspForm 𝒢(N) k)
   have h1 : m = ModularGroup.T ^ (m 0 1) * (ModularGroup.T ^ (-(m 0 1)) * m) := by
     rw [← mul_assoc, ← _root_.zpow_add, add_neg_cancel, zpow_zero, one_mul]
   rw [h1, slashV_mul, hH _ (T_zpow_mem_Gamma1 N _), hΛ _ (T_zpow_neg_mul_mem_Gamma hm)]
-
-lemma coe_finset_sum {Γ : Subgroup (GL (Fin 2) ℝ)} {ι : Type*} (s : Finset ι)
-    (F : ι → CuspForm Γ k) : ⇑(∑ i ∈ s, F i) = ∑ i ∈ s, ⇑(F i) :=
-  map_sum (FunLike.coeAddMonoidHom (CuspForm Γ k) UpperHalfPlane ℂ) F s
 
 theorem main (F : ℕ → CuspForm 𝒢(N) k)
     (hF : ∀ p ∈ N.primeFactors,

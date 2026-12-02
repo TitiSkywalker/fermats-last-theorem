@@ -11,15 +11,6 @@ p2m_open "ValuationSubring"
 
 variable {L : Type*} [Field L] (A : ValuationSubring L)
 
-theorem inv_natCast_notMem_of_liesOverPrime [CharZero L] {p : ℕ} (hp : p ≠ 0) (hA : A.LiesOverPrime p) :
-    ((p : L))⁻¹ ∉ A := by
-  intro h
-  have hlt : A.valuation (p : L) < 1 := (A.mem_nonunits_iff).mp hA
-  have hle : A.valuation ((p : L))⁻¹ ≤ 1 := (A.valuation_le_one_iff _).mpr h
-  have hp0 : (p : L) ≠ 0 := by exact_mod_cast hp
-  rw [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).mpr hp0)] at hle
-  exact (not_lt.mpr hle) hlt
-
 private theorem _root_.ValuationSubring.inv_natCast_mem_of_coprime_of_liesOverPrime {p : ℕ} (hA : A.LiesOverPrime p) {n : ℕ} (hn : n.Coprime p) :
     ((n : L))⁻¹ ∈ A := by
   have hlt : A.valuation (p : L) < 1 := (A.mem_nonunits_iff).mp hA

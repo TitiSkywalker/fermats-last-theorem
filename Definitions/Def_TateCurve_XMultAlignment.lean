@@ -313,19 +313,6 @@ theorem nsmul_prime_eq_zero_of_forall_ne_zero
       exact succ_nsmul P (p - 1)
     rw [hsucc, hQP, neg_add_cancel]
 
-theorem nsmul_prime_eq_zero_or_exists_nsmul_eq_zero
-    {p : ℕ} (hyps : SymAddHyps q) (hq0 : q ≠ 0) (hu0 : u ≠ 0)
-    (hu : OffLattice q u) {s : ℤ} (hpow : u ^ p = q ^ s) (hp : p.Prime) (hodd : Odd p)
-    (hns : (curve q).toAffine.Nonsingular (pointX q u) (pointY q u)) :
-    p • (Point.some (pointX q u) (pointY q u) hns : (curve q).toAffine.Point) = 0 ∨
-      ∃ m : ℕ, 2 ≤ m ∧ m ≤ p - 1 ∧
-        m • (Point.some (pointX q u) (pointY q u) hns : (curve q).toAffine.Point) = 0 := by
-  by_cases h : ∃ m : ℕ, 2 ≤ m ∧ m ≤ p - 1 ∧
-      m • (Point.some (pointX q u) (pointY q u) hns : (curve q).toAffine.Point) = 0
-  · exact Or.inr h
-  · refine Or.inl (nsmul_prime_eq_zero_of_forall_ne_zero hyps hq0 hu0 hu hpow hp hodd hns
-      (fun m hm1 hm2 hm0 => h ⟨m, hm1, hm2, hm0⟩))
-
 end Endgame
 
 end TateCurve

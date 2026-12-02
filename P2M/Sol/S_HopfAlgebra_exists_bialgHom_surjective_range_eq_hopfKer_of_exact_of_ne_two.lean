@@ -34,11 +34,6 @@ variable {X Y Z : Type} [CommRing X] [HopfAlgebra ℤ_[p] X] [CommRing Y] [HopfA
 noncomputable def pre (f : X →ₐc[ℤ_[p]] Y) (F : Pts p Y) : Pts p X :=
   WithConv.toConv ((WithConv.ofConv F).comp (f : X →ₐ[ℤ_[p]] Y))
 
-theorem pre_def (f : X →ₐc[ℤ_[p]] Y) (F : Pts p Y) :
-    pre p f F = WithConv.toConv ((WithConv.ofConv F).comp (f : X →ₐ[ℤ_[p]] Y)) := rfl
-
-theorem pre_apply (f : X →ₐc[ℤ_[p]] Y) (F : Pts p Y) (x : X) : pre p f F x = F (f x) := rfl
-
 theorem pre_mul (f : X →ₐc[ℤ_[p]] Y) (F G : Pts p Y) : pre p f (F * G) = pre p f F * pre p f G := by
   apply WithConv.ext
   simp only [pre, WithConv.ofConv_toConv]
@@ -53,8 +48,6 @@ theorem pre_id (F : Pts p X) : pre p (BialgHom.id ℤ_[p] X) F = F :=
 
 noncomputable def galComp (σ : Gal p) (F : Pts p X) : Pts p X :=
   WithConv.toConv ((σ.toAlgHom.restrictScalars ℤ_[p]).comp (WithConv.ofConv F))
-
-theorem galComp_apply (σ : Gal p) (F : Pts p X) (x : X) : galComp p σ F x = σ (F x) := rfl
 
 theorem pre_galComp (f : X →ₐc[ℤ_[p]] Y) (σ : Gal p) (F : Pts p Y) :
     pre p f (galComp p σ F) = galComp p σ (pre p f F) :=

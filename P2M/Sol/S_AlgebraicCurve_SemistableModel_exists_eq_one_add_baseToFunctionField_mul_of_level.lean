@@ -39,15 +39,6 @@ theorem stalkMap_baseToFunctionField {X Y : Scheme.{u}} [IsIntegral X] [IsIntegr
   erw [Scheme.Hom.germ_stalkMap_apply]
   rfl
 
-theorem base_asIdeal_eq_comap {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) (x : X) :
-    (f.base x).asIdeal = Ideal.comap ((X.presheaf.Γgerm x).hom.comp (f.appTop.hom.comp
-      (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom)) (IsLocalRing.maximalIdeal (X.presheaf.stalk x)) := by
-  have hfac : f = X.toSpecΓ ≫ Spec.map ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appTop) := by
-    rw [Spec.map_comp, ← Scheme.toSpecΓ_naturality_assoc, toSpecΓ_SpecMap_ΓSpecIso_inv,
-      Category.comp_id]
-  conv_lhs => rw [hfac]
-  rfl
-
 end Generic
 
 section Core

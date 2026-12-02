@@ -46,14 +46,6 @@ local notation "𝕂" => AlgebraicClosure ℚ
 section Generic
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_nonneg_iff (P : Place K F) (x : F) : 0 ≤ P.ord x ↔ x ∈ P.toValuationSubring := by
-  constructor
-  · intro h
-    by_cases hx : x = 0
-    · rw [hx]; exact zero_mem _
-    · exact P.mem_of_ord_nonneg hx h
-  · exact fun h => P.ord_nonneg_of_mem h
-
 theorem evalAt_eq_iff (P : Place K F) (hP : P.IsRational) {f : F} (hf : f ∈ P.toValuationSubring) (c : K) :
     P.evalAt f = c ↔ IsLocalRing.residue P.toValuationSubring ⟨f, hf⟩ = algebraMap K P.ResidueField c := by
   constructor
@@ -62,19 +54,9 @@ theorem evalAt_eq_iff (P : Place K F) (hP : P.IsRational) {f : F} (hf : f ∈ P.
     apply P.algebraMap_residueField_injective
     rw [P.algebraMap_evalAt hP hf, h]
 
-theorem evalAt_add (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring)
-    (hg : g ∈ P.toValuationSubring) : P.evalAt (f + g) = P.evalAt f + P.evalAt g := by
-  rw [evalAt_eq_iff P hP (add_mem hf hg), map_add, P.algebraMap_evalAt hP hf, P.algebraMap_evalAt hP hg, ← map_add]
-  rfl
-
 theorem evalAt_mul (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring)
     (hg : g ∈ P.toValuationSubring) : P.evalAt (f * g) = P.evalAt f * P.evalAt g := by
   rw [evalAt_eq_iff P hP (mul_mem hf hg), map_mul, P.algebraMap_evalAt hP hf, P.algebraMap_evalAt hP hg, ← map_mul]
-  rfl
-
-theorem evalAt_sub (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring)
-    (hg : g ∈ P.toValuationSubring) : P.evalAt (f - g) = P.evalAt f - P.evalAt g := by
-  rw [evalAt_eq_iff P hP (sub_mem hf hg), map_sub, P.algebraMap_evalAt hP hf, P.algebraMap_evalAt hP hg, ← map_sub]
   rfl
 
 private theorem _root_.ModularCurve.FullLevel.WClassCharted.algebraMap_mem (P : Place K F) (c : K) : algebraMap K F c ∈ P.toValuationSubring :=
@@ -86,35 +68,13 @@ theorem evalAt_algebraMap (P : Place K F) (hP : P.IsRational) (c : K) :
   rw [evalAt_eq_iff P hP (algebraMap_mem P c)]
   exact (IsScalarTower.algebraMap_apply K (↥P.toValuationSubring) P.ResidueField c).symm
 
-theorem evalAt_sum (P : Place K F) (hP : P.IsRational) {ι : Type*} (t : Finset ι) (f : ι → F)
-    (hf : ∀ i ∈ t, f i ∈ P.toValuationSubring) :
-    P.evalAt (∑ i ∈ t, f i) = ∑ i ∈ t, P.evalAt (f i) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    rw [evalAt_eq_iff P hP (zero_mem _), map_zero]; rfl
-  | insert a t ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha,
-      evalAt_add P hP (hf a (Finset.mem_insert_self a t))
-        (sum_mem fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
 end Generic
 
 def Small (A : ValuationSubring 𝕂) (x : 𝕂) : Prop := ∃ h : x ∈ A, (⟨x, h⟩ : ↥A) ∈ maximalIdeal ↥A
 
-theorem Small.mem {A : ValuationSubring 𝕂} {x : 𝕂} (h : Small A x) : x ∈ A := h.1
-
 theorem Small.zero (A : ValuationSubring 𝕂) : Small A 0 := ⟨zero_mem _, by
   have : (⟨(0:𝕂), zero_mem A⟩ : ↥A) = 0 := rfl
   rw [this]; exact Ideal.zero_mem _⟩
-
-theorem Small.add {A : ValuationSubring 𝕂} {x y : 𝕂} (hx : Small A x) (hy : Small A y) : Small A (x + y) := by
-  obtain ⟨hx, hx'⟩ := hx; obtain ⟨hy, hy'⟩ := hy
-  refine ⟨add_mem hx hy, ?_⟩
-  have : (⟨x + y, add_mem hx hy⟩ : ↥A) = ⟨x, hx⟩ + ⟨y, hy⟩ := rfl
-  rw [this]; exact Ideal.add_mem _ hx' hy'
 
 theorem Small.mul_left {A : ValuationSubring 𝕂} {x y : 𝕂} (hy : y ∈ A) (hx : Small A x) : Small A (y * x) := by
   obtain ⟨hx, hx'⟩ := hx
@@ -124,15 +84,6 @@ theorem Small.mul_left {A : ValuationSubring 𝕂} {x y : 𝕂} (hy : y ∈ A) (
 
 theorem Small.mul_right {A : ValuationSubring 𝕂} {x y : 𝕂} (hx : Small A x) (hy : y ∈ A) : Small A (x * y) := by
   rw [mul_comm]; exact hx.mul_left hy
-
-theorem Small.sum {A : ValuationSubring 𝕂} {ι : Type*} (t : Finset ι) (f : ι → 𝕂) (hf : ∀ i ∈ t, Small A (f i)) :
-    Small A (∑ i ∈ t, f i) := by
-  classical
-  induction t using Finset.induction_on with
-  | empty => simpa using Small.zero A
-  | insert a t ha ih =>
-    rw [Finset.sum_insert ha]
-    exact (hf a (Finset.mem_insert_self a t)).add (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
 section Places
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]

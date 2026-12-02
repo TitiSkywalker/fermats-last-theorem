@@ -36,10 +36,6 @@ theorem archFlowAt_eq_iota (d : ArchDir) (t : ℝ) : archFlowAt hw d t = iota hw
 theorem iwasawaSectionGL_val (z : UpperHalfPlane) :
     (iwasawaSectionGL z : Matrix (Fin 2) (Fin 2) ℝ) = !![z.im, z.re; 0, 1] := rfl
 
-theorem mk_im' (ζ : ℂ) (h : 0 < ζ.im) : (UpperHalfPlane.mk ζ h).im = ζ.im := rfl
-
-theorem mk_re' (ζ : ℂ) (h : 0 < ζ.im) : (UpperHalfPlane.mk ζ h).re = ζ.re := rfl
-
 theorem im_coe_add_ofReal (z : UpperHalfPlane) (a : ℝ) : ((z : ℂ) + (a : ℂ)).im = z.im := by
   rw [Complex.add_im, Complex.ofReal_im, add_zero]; rfl
 
@@ -58,8 +54,6 @@ theorem iwasawaSectionGL_I : iwasawaSectionGL UpperHalfPlane.I = 1 := by
 def ptE (z : UpperHalfPlane) (t : ℝ) : UpperHalfPlane :=
   ⟨(z : ℂ) + (t * z.im : ℝ), by rw [im_coe_add_ofReal]; exact z.im_pos⟩
 
-theorem ptE_coe (z : UpperHalfPlane) (t : ℝ) : (ptE z t : ℂ) = (z : ℂ) + (t * z.im : ℝ) := rfl
-
 theorem ptE_im (z : UpperHalfPlane) (t : ℝ) : (ptE z t).im = z.im := im_coe_add_ofReal z _
 
 theorem ptE_re (z : UpperHalfPlane) (t : ℝ) : (ptE z t).re = z.re + t * z.im := by
@@ -70,9 +64,6 @@ theorem ptE_re (z : UpperHalfPlane) (t : ℝ) : (ptE z t).re = z.re + t * z.im :
 def ptH (z : UpperHalfPlane) (τ : ℝ) : UpperHalfPlane :=
   ⟨(z.re : ℂ) + (z.im * Real.exp (2 * τ) : ℝ) * Complex.I,
     by rw [im_ofReal_add_ofReal_mul_I]; exact mul_pos z.im_pos (Real.exp_pos _)⟩
-
-theorem ptH_coe (z : UpperHalfPlane) (τ : ℝ) :
-    (ptH z τ : ℂ) = (z.re : ℂ) + (z.im * Real.exp (2 * τ) : ℝ) * Complex.I := rfl
 
 theorem ptH_im (z : UpperHalfPlane) (τ : ℝ) : (ptH z τ).im = z.im * Real.exp (2 * τ) :=
   im_ofReal_add_ofReal_mul_I _ _

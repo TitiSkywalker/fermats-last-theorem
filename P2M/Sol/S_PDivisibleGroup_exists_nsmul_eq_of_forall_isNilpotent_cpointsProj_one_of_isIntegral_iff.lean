@@ -250,10 +250,6 @@ theorem fibQ_one_tmul_coe (c : ↥(C p G w)) :
   rw [fibQ_apply, fibQ_apply, eq_comm, Ideal.Quotient.eq]
   exact Ideal.subset_span ⟨c, rfl⟩
 
-theorem fibMk_coe (c : ↥(C p G w)) :
-    fibMk p G w φ (c : G.level (w + 1)) = (algebraMap S (Fib p G w φ) : S →+* Fib p G w φ) (φ c) :=
-  fibQ_one_tmul_coe p G w φ c
-
 theorem fibQ_one_tmul_nsmulAlgHom (a : G.level (w + 1)) :
     fibQ p G w φ (1 ⊗ₜ[R] Hopf.nsmulAlgHom R (G.level (w + 1)) p a) =
       fibQ p G w φ (φ (eC p G w (G.transition w a)) ⊗ₜ[R] 1) := by
@@ -263,15 +259,6 @@ theorem fibMk_nsmulAlgHom (a : G.level (w + 1)) :
     fibMk p G w φ (Hopf.nsmulAlgHom R (G.level (w + 1)) p a) =
       (algebraMap S (Fib p G w φ) : S →+* Fib p G w φ) (φ (eC p G w (G.transition w a))) :=
   fibQ_one_tmul_nsmulAlgHom p G w φ a
-
-theorem fibQ_tmul (s : S) (a : G.level (w + 1)) :
-    fibQ p G w φ (s ⊗ₜ[R] a) = s • fibMk p G w φ a := by
-  rw [fibMk_apply, ← map_smul (fibQ p G w φ), TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-
-theorem fibQ_tmul_eq_mul (s : S) (a : G.level (w + 1)) :
-    fibQ p G w φ (s ⊗ₜ[R] a) =
-      (algebraMap S (Fib p G w φ) : S →+* Fib p G w φ) s * fibMk p G w φ a := by
-  rw [algebraMap_fib, fibMk_apply, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
 
 scoped instance fib_finite : Module.Finite S (Fib p G w φ) :=
   Module.Finite.of_surjective (fibQ p G w φ).toLinearMap (fibQ_surjective p G w φ)
@@ -305,17 +292,6 @@ theorem fibLift_mk (a : G.level (w + 1)) : fibLift p G w φ g hg (fibMk p G w φ
   rw [fibMk_apply, fibLift_fibQ, preLift_tmul, map_one, one_mul]
 
 end Lift
-
-theorem fib_algHom_ext {S' : Type} [CommRing S'] [Algebra S S'] [Algebra R S'] [IsScalarTower R S S']
-    {u u' : Fib p G w φ →ₐ[S] S'}
-    (huu : ∀ a, u (fibMk p G w φ a) = u' (fibMk p G w φ a)) : u = u' := by
-  have h : u.comp (fibQ p G w φ) = u'.comp (fibQ p G w φ) := by
-    apply Algebra.TensorProduct.ext'
-    intro s a
-    rw [AlgHom.comp_apply, AlgHom.comp_apply, fibQ_tmul, map_smul, map_smul, huu]
-  refine AlgHom.ext fun x => ?_
-  obtain ⟨y, rfl⟩ := fibQ_surjective p G w φ x
-  exact DFunLike.congr_fun h y
 
 end Fib
 
@@ -781,8 +757,6 @@ theorem span_pow_one_le_mS : Ideal.span {(p : S) ^ 1} ≤ mS p S := by
   rw [pow_one]; exact Ideal.le_radical
 
 def resid : T p S 1 →ₐ[R] S ⧸ mS p S := Ideal.Quotient.factorₐ R (span_pow_one_le_mS p S)
-
-theorem resid_mkq (x : S) : resid p R S (mkq p R S 1 x) = Ideal.Quotient.mk _ x := rfl
 
 theorem resid_eq_zero_of_isNilpotent {s : T p S 1} (hs : IsNilpotent s) : resid p R S s = 0 := by
   haveI : IsReduced (S ⧸ mS p S) :=

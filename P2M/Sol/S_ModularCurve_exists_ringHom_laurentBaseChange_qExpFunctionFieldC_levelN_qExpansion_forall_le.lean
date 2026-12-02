@@ -43,9 +43,6 @@ variable {G G₁ G₂ : ℍ → ℂ}
 theorem analyticAt (hG : Good h G) (hh : 0 < h) : AnalyticAt ℂ (cuspFunction h G) 0 :=
   analyticAt_cuspFunction_zero hh hG.periodic hG.mdiff hG.bdd
 
-theorem continuousAt (hG : Good h G) (hh : 0 < h) : ContinuousAt (cuspFunction h G) 0 :=
-  (hG.analyticAt hh).continuousAt
-
 theorem mul (h₁ : Good h G₁) (h₂ : Good h G₂) : Good h (G₁ * G₂) where
   periodic := by
     have : (G₁ * G₂) ∘ ofComplex = (G₁ ∘ ofComplex) * (G₂ ∘ ofComplex) := rfl
@@ -53,14 +50,6 @@ theorem mul (h₁ : Good h G₁) (h₂ : Good h G₂) : Good h (G₁ * G₂) whe
     exact h₁.periodic.mul h₂.periodic
   mdiff := h₁.mdiff.mul h₂.mdiff
   bdd := h₁.bdd.mul h₂.bdd
-
-theorem add (h₁ : Good h G₁) (h₂ : Good h G₂) : Good h (G₁ + G₂) where
-  periodic := by
-    have : (G₁ + G₂) ∘ ofComplex = (G₁ ∘ ofComplex) + (G₂ ∘ ofComplex) := rfl
-    rw [this]
-    exact h₁.periodic.add h₂.periodic
-  mdiff := h₁.mdiff.add h₂.mdiff
-  bdd := h₁.bdd.add h₂.bdd
 
 theorem const (h : ℝ) (c : ℂ) : Good h (fun _ : ℍ => c) where
   periodic := fun _ => rfl
@@ -77,32 +66,15 @@ end Good
 
 variable {G G₁ G₂ : ℍ → ℂ}
 
-theorem cuspFunction_mul_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) :
-    cuspFunction h (G₁ * G₂) = cuspFunction h G₁ * cuspFunction h G₂ :=
-  cuspFunction_mul (h₁.continuousAt hh) (h₂.continuousAt hh)
-
-theorem cuspFunction_add_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) :
-    cuspFunction h (G₁ + G₂) = cuspFunction h G₁ + cuspFunction h G₂ :=
-  cuspFunction_add (h₁.continuousAt hh) (h₂.continuousAt hh)
-
 theorem qExpansion_mul_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) :
     qExpansion h (G₁ * G₂) = qExpansion h G₁ * qExpansion h G₂ :=
   qExpansion_mul (h₁.analyticAt hh) (h₂.analyticAt hh)
-
-theorem qExpansion_add_of_good (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) :
-    qExpansion h (G₁ + G₂) = qExpansion h G₁ + qExpansion h G₂ :=
-  qExpansion_add (h₁.analyticAt hh) (h₂.analyticAt hh)
 
 theorem qExpansion_pow_of_good (hh : 0 < h) (hG : Good h G) :
     ∀ n : ℕ, qExpansion h (G ^ n) = qExpansion h G ^ n
   | 0 => by rw [pow_zero, pow_zero, qExpansion_one]
   | n + 1 => by rw [pow_succ, pow_succ, qExpansion_mul_of_good hh (hG.pow n) hG,
       qExpansion_pow_of_good hh hG n]
-
-theorem qExpansion_const (hh : 0 < h) (c : ℂ) : qExpansion h (fun _ : ℍ => c) = PowerSeries.C c := by
-  have h1 : (fun _ : ℍ => c) = c • (1 : ℍ → ℂ) := by funext τ; simp
-  rw [h1, qExpansion_smul ((Good.one h).analyticAt hh), qExpansion_one, Algebra.smul_def, mul_one]
-  simp
 
 theorem Good.eq_zero_of_qExpansion_eq_zero (hG : Good h G) (hh : 0 < h) (h0 : qExpansion h G = 0) :
     G = 0 :=
@@ -113,17 +85,8 @@ def Q (h : ℝ) (G : ℍ → ℂ) : LaurentSeries ℂ := HahnSeries.ofPowerSerie
 theorem Q_mul (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) : Q h (G₁ * G₂) = Q h G₁ * Q h G₂ := by
   simp only [Q, qExpansion_mul_of_good hh h₁ h₂, map_mul]
 
-theorem Q_add (hh : 0 < h) (h₁ : Good h G₁) (h₂ : Good h G₂) : Q h (G₁ + G₂) = Q h G₁ + Q h G₂ := by
-  simp only [Q, qExpansion_add_of_good hh h₁ h₂, map_add]
-
 theorem Q_pow (hh : 0 < h) (hG : Good h G) (n : ℕ) : Q h (G ^ n) = Q h G ^ n := by
   simp only [Q, qExpansion_pow_of_good hh hG n, map_pow]
-
-theorem Q_one (h : ℝ) : Q h (1 : ℍ → ℂ) = 1 := by
-  simp only [Q, qExpansion_one, map_one]
-
-theorem Q_const (hh : 0 < h) (c : ℂ) : Q h (fun _ : ℍ => c) = HahnSeries.C c := by
-  simp only [Q, qExpansion_const hh c, HahnSeries.ofPowerSeries_C]
 
 theorem Q_eq_zero_iff (hh : 0 < h) (hG : Good h G) : Q h G = 0 ↔ G = 0 := by
   constructor
@@ -152,22 +115,10 @@ theorem good_discriminant (N : ℕ) : Good N Δ where
   mdiff := CuspForm.discriminant.holo'
   bdd := ModularForm.discriminant_isZeroAtImInfty.isBoundedAtImInfty
 
-theorem good_E₄ (N : ℕ) : Good N (ModularForm.E₄ : ℍ → ℂ) where
-  periodic := SlashInvariantFormClass.periodic_comp_ofComplex ModularForm.E₄
-      (natCast_mem_strictPeriods N)
-  mdiff := ModularForm.E₄.holo'
-  bdd := ModularFormClass.bdd_at_infty ModularForm.E₄
-
 theorem discriminant_ne_zero' : (Δ : ℍ → ℂ) ≠ 0 := by
   intro h0
   have := congrFun h0 UpperHalfPlane.I
   exact ModularForm.discriminant_ne_zero _ this
-
-theorem discriminant_pow_ne_zero (m : ℕ) : ((Δ : ℍ → ℂ) ^ m) ≠ 0 := by
-  intro h0
-  have := congrFun h0 UpperHalfPlane.I
-  simp only [Pi.pow_apply, Pi.zero_apply, pow_eq_zero_iff', ne_eq] at this
-  exact ModularForm.discriminant_ne_zero _ this.1
 
 theorem mul_discriminant_pow_eq_zero_iff (F : ℍ → ℂ) (m : ℕ) :
     F * (Δ : ℍ → ℂ) ^ m = 0 ↔ F = 0 := by
@@ -200,15 +151,6 @@ theorem mdifferentiable_of_mem {F : ℍ → ℂ} (hF : F ∈ ring N) : MDifferen
   have h := WLight.levelN_structure_package N PeriodPair.ofTau (fun τ => ⟨rfl, rfl⟩) (wp N)
     (fun v τ => rfl) (fricke N) (fun v τ => rfl) jAnalytic (fun τ => rfl)
   exact h.2.2.2.2.1 F hF
-
-theorem eq_zero_or_eq_zero_of_mul_eq_zero {a b : ℍ → ℂ} (ha : a ∈ ring N) (hb : b ∈ ring N)
-    (hab : a * b = 0) : a = 0 ∨ b = 0 := by
-  have h := WLight.levelN_structure_package N PeriodPair.ofTau (fun τ => ⟨rfl, rfl⟩) (wp N)
-    (fun v τ => rfl) (fricke N) (fun v τ => rfl) jAnalytic (fun τ => rfl)
-  exact h.2.2.2.2.2 a b ha hb hab
-
-abbrev redMat (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod N) :=
-  (γ : Matrix (Fin 2) (Fin 2) ℤ).map ((↑) : ℤ → ZMod N)
 
 theorem fricke_smul_of_mem (v : Fin 2 → ZMod N) {γ : SL(2, ℤ)}
     (hγ : γ ∈ CongruenceSubgroup.Gamma N) (τ : ℍ) : fricke N v (γ • τ) = fricke N v τ :=
@@ -409,12 +351,6 @@ theorem discriminant_smul (γ : SL(2, ℤ)) (τ : ℍ) : Δ (γ • τ) = den γ
   have := SlashInvariantForm.slash_action_eqn'' CuspForm.discriminant hmem τ
   simpa [ModularGroup.sl_moeb] using this
 
-theorem apply_smul_of_mem (f : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k) {δ : SL(2, ℤ)} (hδ : δ ∈ Γ)
-    (τ : ℍ) : f (δ • τ) = den δ τ ^ k * f τ := by
-  have hmem : (δ : GL (Fin 2) ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)) := ⟨δ, hδ, rfl⟩
-  have := SlashInvariantForm.slash_action_eqn'' f hmem τ
-  simpa [ModularGroup.sl_moeb] using this
-
 theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) :
     (1 : ℝ) ∈ (Γ : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]
@@ -526,11 +462,6 @@ variable (M : ℕ) [NeZero M]
 theorem castM_pos : (0 : ℝ) < M := Nat.cast_pos.mpr (NeZero.pos M)
 
 def PB (F : ℍ → ℂ) (m : ℕ) : Prop := IsBoundedAtImInfty (F * (Δ : ℍ → ℂ) ^ m)
-
-theorem PB.add_right {F : ℍ → ℂ} {m : ℕ} (hm : PB F m) (k : ℕ) : PB F (m + k) := by
-  unfold PB at hm ⊢
-  rw [pow_add, ← mul_assoc]
-  exact hm.mul ((good_discriminant 1).pow k).bdd
 
 theorem good_of_PB {F : ℍ → ℂ} (hF : F ∈ ring M) {m : ℕ} (hm : PB F m) :
     Good M (F * (Δ : ℍ → ℂ) ^ m) where
@@ -895,49 +826,6 @@ theorem E_Phi (hΓ : CongruenceSubgroup.Gamma M ≤ Γ) (hT : ModularGroup.T ∈
 theorem Phi_mem (hΓ : CongruenceSubgroup.Gamma M ≤ Γ) (hT : ModularGroup.T ∈ Γ) [Γ.FiniteIndex] (u : FFq) :
     Phi M K Γ ι hΓ hT u ∈ fixedSub M K Γ :=
   (exists_kappa_of_mem M K Γ ι hΓ hT u).choose_spec.1
-
-theorem main (hΓ : CongruenceSubgroup.Gamma M ≤ Γ) (hT : ModularGroup.T ∈ Γ) :
-    ∃ Φ : FFq →+* K,
-      (∀ c : ℚ̄, Φ (algebraMap ℚ̄ FFq c) = algebraMap ℂ K (ι c)) ∧
-      (∀ y : FFq, (y : LaurentSeries ℚ̄) = jqModC ℚ̄ → Φ y = algebraMap (ring M) K (jGen M)) ∧
-      ∀ γ ∈ Γ, ∀ (hst : ∀ G ∈ ring M, (fun τ : ℍ => G (γ⁻¹ • τ)) ∈ ring M) (φ : K ≃ₐ[ℂ] K),
-        (∀ (G : ℍ → ℂ) (hG : G ∈ ring M),
-            φ (algebraMap (ring M) K ⟨G, hG⟩) = algebraMap (ring M) K ⟨fun τ : ℍ => G (γ⁻¹ • τ), hst G hG⟩) →
-        ∀ u, φ (Φ u) = Φ u := by
-  haveI : Γ.FiniteIndex := Subgroup.finiteIndex_of_le hΓ
-  refine ⟨Phi M K Γ ι hΓ hT, fun c => ?_, fun y hy => ?_,
-    fun γ hγ hst φ hφ u => (Phi_mem M K Γ ι hΓ hT u) γ hγ hst φ hφ⟩
-  · apply E_injective M K
-    rw [E_Phi]
-    change iotaM M ι (algebraMap ℚ̄ (LaurentSeries ℚ̄) c) = _
-    rw [iotaM_algebraMap, AlgHom.commutes, algebraMap_laurentSeries]
-  · apply E_injective M K
-    rw [E_Phi, hy, E_jGen, iotaM, RingHom.comp_apply]
-    congr 1
-    exact map_jqModC ι
-
-theorem main2 (hΓ : CongruenceSubgroup.Gamma M ≤ Γ) (hT : ModularGroup.T ∈ Γ) :
-    ∃ (Φ : FFq →+* K) (E' : K →ₐ[ℂ] LaurentSeries ℂ),
-      E' (algebraMap (ring M) K (jGen M)) = ModularCurve.qExpand ℂ M (jqModC ℂ) ∧
-      (∀ u : FFq, E' (Φ u) = ModularCurve.qExpand ℂ M (ModularCurve.coeffMap ι (u : LaurentSeries ℚ̄))) ∧
-      (∀ c : ℚ̄, Φ (algebraMap ℚ̄ FFq c) = algebraMap ℂ K (ι c)) ∧
-      (∀ y : FFq, (y : LaurentSeries ℚ̄) = jqModC ℚ̄ → Φ y = algebraMap (ring M) K (jGen M)) ∧
-      ∀ γ ∈ Γ, ∀ (hst : ∀ G ∈ ring M, (fun τ : ℍ => G (γ⁻¹ • τ)) ∈ ring M) (φ : K ≃ₐ[ℂ] K),
-        (∀ (G : ℍ → ℂ) (hG : G ∈ ring M),
-            φ (algebraMap (ring M) K ⟨G, hG⟩) = algebraMap (ring M) K ⟨fun τ : ℍ => G (γ⁻¹ • τ), hst G hG⟩) →
-        ∀ u, φ (Φ u) = Φ u := by
-  haveI : Γ.FiniteIndex := Subgroup.finiteIndex_of_le hΓ
-  refine ⟨Phi M K Γ ι hΓ hT, E M K, E_jGen M K, fun u => ?_, fun c => ?_, fun y hy => ?_,
-    fun γ hγ hst φ hφ u => (Phi_mem M K Γ ι hΓ hT u) γ hγ hst φ hφ⟩
-  · rw [E_Phi]; rfl
-  · apply E_injective M K
-    rw [E_Phi]
-    change iotaM M ι (algebraMap ℚ̄ (LaurentSeries ℚ̄) c) = _
-    rw [iotaM_algebraMap, AlgHom.commutes, algebraMap_laurentSeries]
-  · apply E_injective M K
-    rw [E_Phi, hy, E_jGen, iotaM, RingHom.comp_apply]
-    congr 1
-    exact map_jqModC ι
 
 theorem main3 (hΓ : CongruenceSubgroup.Gamma M ≤ Γ) (hT : ModularGroup.T ∈ Γ) :
     ∃ (Φ : FFq →+* K) (E' : K →ₐ[ℂ] LaurentSeries ℂ),

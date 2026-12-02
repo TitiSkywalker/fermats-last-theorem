@@ -126,27 +126,12 @@ theorem comp_lawMul (LY : RelativeGroupLaw k fY) {T : Scheme.{u}}
   rw [comp_eq_transition, LY.mul_natural fX t x.1 x.2 P Q]
   rfl
 
-theorem comp_lawOne (LY : RelativeGroupLaw k fY) {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t fX) :
-    NeronModelInfra.schemeHomOverComp x (LY.one fX) = LY.one t := by
-  rw [comp_eq_transition, LY.one_natural fX t x.1 x.2]
-
 theorem comp_lawNsmul (LY : RelativeGroupLaw k fY) {T : Scheme.{u}}
     {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t fX) (n : ℕ) (P : SchemeHomOver fX fY) :
     NeronModelInfra.schemeHomOverComp x (LY.nsmul fX n P) =
       LY.nsmul t n (NeronModelInfra.schemeHomOverComp x P) := by
   rw [comp_eq_transition, LY.nsmul_natural fX t x.1 x.2 n P]
   rfl
-
-theorem comp_lawInv (LY : RelativeGroupLaw k fY) {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t fX) (P : SchemeHomOver fX fY) :
-    NeronModelInfra.schemeHomOverComp x (LY.inv fX P) =
-      LY.inv t (NeronModelInfra.schemeHomOverComp x P) := by
-  letI := LY.pointGroup t
-  have h : LY.mul t (NeronModelInfra.schemeHomOverComp x (LY.inv fX P))
-      (NeronModelInfra.schemeHomOverComp x P) = LY.one t := by
-    rw [← comp_lawMul, LY.inv_mul_cancel, comp_lawOne]
-  exact (inv_eq_of_mul_eq_one_left h).symm
 
 def IsHom (LX : RelativeGroupLaw k fX) (LY : RelativeGroupLaw k fY) (φ : SchemeHomOver fX fY) :
     Prop :=
@@ -180,14 +165,6 @@ theorem inv {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
     rw [← h, LX.inv_mul_cancel, h.one]
   exact (inv_eq_of_mul_eq_one_left h1).symm
 
-theorem nsmul {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
-    NeronModelInfra.schemeHomOverComp (LX.nsmul t n x) φ =
-      LY.nsmul t n (NeronModelInfra.schemeHomOverComp x φ) := by
-  induction n with
-  | zero => exact h.one t
-  | succ n ih => rw [LX.nsmul_succ, LY.nsmul_succ, h, ih]
-
 theorem comp {φ : SchemeHomOver fX fY} {ψ : SchemeHomOver fY fZ} (h₁ : IsHom LX LY φ)
     (h₂ : IsHom LY LZ ψ) : IsHom LX LZ (NeronModelInfra.schemeHomOverComp φ ψ) := by
   intro T t x y
@@ -214,19 +191,6 @@ theorem isCommutative_of_isHom_mono {LX : RelativeGroupLaw k fX} {LY : RelativeG
 def castLaw {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂) (L : RelativeGroupLaw k f₁) :
     RelativeGroupLaw k f₂ :=
   e ▸ L
-
-theorem castLaw_mul_val {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂)
-    (L : RelativeGroupLaw k f₁) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
-    (x y : SchemeHomOver t f₂) :
-    ((castLaw e L).mul t x y).1 =
-      (L.mul t ⟨x.1, by rw [e]; exact x.2⟩ ⟨y.1, by rw [e]; exact y.2⟩).1 := by
-  subst e
-  rfl
-
-theorem castLaw_isCommutative {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂)
-    (L : RelativeGroupLaw k f₁) (hc : L.IsCommutative) : (castLaw e L).IsCommutative := by
-  subst e
-  exact hc
 
 theorem castLaw_isHom {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂)
     (L : RelativeGroupLaw k f₁) (LY : RelativeGroupLaw k fY) (φ : SchemeHomOver f₁ fY)

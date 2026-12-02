@@ -80,12 +80,6 @@ theorem eq_sum_monomial {F : MvPolynomial (Fin 2) K} {n : ℕ} (hF : F.IsHomogen
       simp only [mem_range] at h
       omega
 
-theorem coeff_monomial_e_e (i j i' j' : ℕ) (c : K) :
-    coeff (e i' j') (monomial (e i j) c : MvPolynomial (Fin 2) K) = if i = i' ∧ j = j' then c else 0 := by
-  classical
-  rw [coeff_monomial]
-  simp only [e_eq_iff]
-
 end Monomials
 
 section Eval
@@ -118,16 +112,6 @@ theorem castHom_pow_card (x : ZMod p) :
   rw [← map_pow, ZMod.pow_card]
 
 noncomputable def theta : MvPolynomial (Fin 2) K := X 0 ^ p * X 1 - X 0 * X 1 ^ p
-
-theorem theta_eq : theta p K = monomial (e p 1) 1 - monomial (e 1 p) 1 := by
-  rw [theta, monomial_e, monomial_e]
-  simp
-
-theorem isHomogeneous_theta : (theta p K).IsHomogeneous (p + 1) := by
-  rw [theta_eq]
-  refine (isHomogeneous_monomial_e K p 1 1).sub ?_
-  rw [add_comm]
-  exact isHomogeneous_monomial_e K 1 p 1
 
 theorem ev_theta (v : Fin 2 → ZMod p) : ev p K (theta p K) v = 0 := by
   simp only [theta, ev, map_sub, map_mul, map_pow, eval_X, castHom_pow_card]

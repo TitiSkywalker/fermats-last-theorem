@@ -183,8 +183,6 @@ def N₀ : Subring (LaurentSeries ℚ) where
       have e3 : (⟨_, hK⟩ : ↥K) = -⟨_, hK₁⟩ := Subtype.ext (by push_cast; rw [map_neg, map_neg])
       rw [e3]; exact neg_mem hC₁
 
-theorem mem_N₀ (g : LaurentSeries ℚ) : g ∈ N₀ M' A R₀ k₀ ℓ' K j ↔ Adm M' A R₀ k₀ ℓ' K j g := Iff.rfl
-
 def ιR : ↥(N₀ M' A R₀ k₀ ℓ' K j) →+* ↥R₀.integers where
   toFun g := ⟨gbar M' (g : LaurentSeries ℚ) g.2.1, g.2.2.1⟩
   map_one' := Subtype.ext (gbar_one M')
@@ -198,9 +196,6 @@ def Ψ : ↥(N₀ M' A R₀ k₀ ℓ' K j) →+* ↥(AlgebraicCurve.TwoChartInte
   map_mul' g₁ g₂ := Subtype.ext (Subtype.ext (by push_cast; rw [map_mul, map_mul]))
   map_zero' := Subtype.ext (Subtype.ext (by push_cast; rw [map_zero, map_zero]))
   map_add' g₁ g₂ := Subtype.ext (Subtype.ext (by push_cast; rw [map_add, map_add]))
-
-theorem Ψ_apply (g : ↥(N₀ M' A R₀ k₀ ℓ' K j)) :
-    Ψ M' A R₀ k₀ ℓ' K j g = ⟨⟨ModularCurve.qExpand ↥k₀ ℓ' (coeffEmb ↥k₀ (g : LaurentSeries ℚ)), g.2.2.2.2.1⟩, g.2.2.2.2.2⟩ := rfl
 
 end Frame
 
@@ -224,30 +219,6 @@ theorem coeffMap_subtype_liftA (A : ValuationSubring (AlgebraicClosure ℚ)) (g 
   ext m
   rw [coeffMap_coeff, coeffEmb_coeff, coeff_liftA]
   rfl
-
-theorem coeff_sum_C_mul (k : Type) [Field k] {ι : Type} [DecidableEq ι] (s : Finset ι) (c : ι → k)
-    (f : ι → LaurentSeries k) (n : ℤ) :
-    (∑ i ∈ s, HahnSeries.C (c i) * f i).coeff n = ∑ i ∈ s, c i * (f i).coeff n := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, HahnSeries.coeff_add, ih, HahnSeries.C_mul_eq_smul,
-        HahnSeries.coeff_smul, smul_eq_mul]
-
-theorem coe_sum_algebraMap_mul (k : Type) [Field k] (F : IntermediateField k (LaurentSeries k))
-    {ι : Type} (s : Finset ι) (c : ι → k) (x : ι → ↥F) :
-    ((∑ i ∈ s, algebraMap k ↥F (c i) * x i : ↥F) : LaurentSeries k) =
-      ∑ i ∈ s, HahnSeries.C (c i) * ((x i : ↥F) : LaurentSeries k) := by
-  rw [show ((∑ i ∈ s, algebraMap k ↥F (c i) * x i : ↥F) : LaurentSeries k) =
-      ∑ i ∈ s, (((algebraMap k ↥F (c i) * x i) : ↥F) : LaurentSeries k) from
-    map_sum (F.val : ↥F →+* LaurentSeries k) _ s]
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [show (((algebraMap k ↥F (c i) * x i) : ↥F) : LaurentSeries k) =
-      ((algebraMap k ↥F (c i) : ↥F) : LaurentSeries k) * ((x i : ↥F) : LaurentSeries k) from rfl]
-  congr 1
-  show algebraMap k (LaurentSeries k) (c i) = HahnSeries.C (c i)
-  rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply,
-    HahnSeries.ofPowerSeries_C]
 
 end S3A
 
@@ -339,12 +310,6 @@ theorem isIntegral_adjoin_jNGeomGen
     IsIntegral ↥(IntermediateField.adjoin K ({jGeomGen K N} : Set ↥(modularFunctionFieldC K N))) (jNGeomGen K N) :=
   isIntegral_jNGeomGen_of_modularPolynomialData K N data _
     ⟨jGeomGen K N, IntermediateField.mem_adjoin_simple_self K (jGeomGen K N)⟩ rfl
-
-theorem isIntegral_algebraAdjoin_jNGeomGen
-    (K : Type) [Field K] (N : ℕ) [NeZero N] (data : ModularPolynomialData N) :
-    IsIntegral ↥(Algebra.adjoin K ({jGeomGen K N} : Set ↥(modularFunctionFieldC K N))) (jNGeomGen K N) :=
-  isIntegral_jNGeomGen_of_modularPolynomialData K N data _
-    ⟨jGeomGen K N, Algebra.subset_adjoin (Set.mem_singleton (jGeomGen K N))⟩ rfl
 
 theorem finiteDimensional_adjoin_jGeomGen
     (K : Type) [Field K] (N : ℕ) [NeZero N] (data : ModularPolynomialData N) :

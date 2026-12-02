@@ -28,18 +28,6 @@ def legendreVariableChange (W : WeierstrassCurve F) (x₁ w : F) (hw : w ≠ 0) 
 theorem legendreLambda_def (W : WeierstrassCurve F) (x₁ x₂ : F) :
     W.legendreLambda x₁ x₂ = (-W.b₂ / 4 - x₁ - x₂ - x₁) / (x₂ - x₁) := rfl
 
-theorem thirdTwoTorsionX_legendreCurve (h2 : (2 : F) ≠ 0) (t : F) :
-    (legendreCurve t).thirdTwoTorsionX 0 1 = t := by
-  have h4 : (4 : F) ≠ 0 := by
-    rw [show (4 : F) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
-  simp only [thirdTwoTorsionX, legendreCurve, WeierstrassCurve.b₂]
-  field_simp
-  ring
-
-theorem legendreLambda_legendreCurve (h2 : (2 : F) ≠ 0) (t : F) :
-    (legendreCurve t).legendreLambda 0 1 = t := by
-  rw [legendreLambda, thirdTwoTorsionX_legendreCurve h2]; simp
-
 theorem thirdTwoTorsionX_variableChange (h2 : (2 : F) ≠ 0) (C : VariableChange F)
     (W : WeierstrassCurve F) (x₁ x₂ : F) :
     W.thirdTwoTorsionX ((C.u : F) ^ 2 * x₁ + C.r) ((C.u : F) ^ 2 * x₂ + C.r)
@@ -62,15 +50,5 @@ theorem legendreLambda_variableChange (h2 : (2 : F) ≠ 0) (C : VariableChange F
       = (C.u : F) ^ 2 * ((C • W).thirdTwoTorsionX x₁ x₂ - x₁) by ring,
     show (C.u : F) ^ 2 * x₂ + C.r - ((C.u : F) ^ 2 * x₁ + C.r) = (C.u : F) ^ 2 * (x₂ - x₁) by ring,
     mul_div_mul_left _ _ hu2]
-
-theorem thirdTwoTorsionX_map {K : Type*} [Field K] (φ : F →+* K) (W : WeierstrassCurve F)
-    (x₁ x₂ : F) :
-    (W.map φ).thirdTwoTorsionX (φ x₁) (φ x₂) = φ (W.thirdTwoTorsionX x₁ x₂) := by
-  simp [thirdTwoTorsionX, WeierstrassCurve.map_b₂, map_div₀, map_sub, map_neg, map_ofNat]
-
-theorem legendreLambda_map {K : Type*} [Field K] (φ : F →+* K) (W : WeierstrassCurve F)
-    (x₁ x₂ : F) :
-    (W.map φ).legendreLambda (φ x₁) (φ x₂) = φ (W.legendreLambda x₁ x₂) := by
-  rw [legendreLambda, legendreLambda, thirdTwoTorsionX_map, map_div₀, map_sub, map_sub]
 
 end WeierstrassCurve

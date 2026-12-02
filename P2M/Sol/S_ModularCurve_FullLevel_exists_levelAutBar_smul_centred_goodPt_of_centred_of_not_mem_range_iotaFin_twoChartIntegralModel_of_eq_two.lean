@@ -582,10 +582,6 @@ theorem evalAt_neg (P : Place K F) (hP : P.IsRational) {f : F} (hf : f ∈ P.toV
     P.evalAt (-f) = -P.evalAt f := by
   rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP (-f) (neg_mem hf), ← map_neg]; rfl
 
-theorem evalAt_sub (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f - g) = P.evalAt f - P.evalAt g := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f - g) (sub_mem hf hg), ← map_sub]; rfl
-
 theorem evalAt_eq_zero_iff (P : Place K F) (hP : P.IsRational) {f : F} (hf : f ∈ P.toValuationSubring) :
     P.evalAt f = 0 ↔ (⟨f, hf⟩ : ↥P.toValuationSubring) ∈ maximalIdeal ↥P.toValuationSubring := by
   rw [← ev_eq_evalAt P hP f hf, ev_eq_zero_iff]
@@ -632,9 +628,6 @@ noncomputable def compVal : ValuationSubring F where
     · right
       obtain ⟨hfi, hm⟩ := mem_maximalIdeal_inv_of_not_mem hf
       exact ⟨hfi, by rw [(evalAt_eq_zero_iff P hP hfi).mpr hm]; exact zero_mem _⟩
-
-theorem mem_compVal_iff {f : F} : f ∈ compVal P hP A ↔ f ∈ P.toValuationSubring ∧ P.evalAt f ∈ A :=
-  ⟨fun h => h, fun h => h⟩
 
 theorem algebraMap_mem_compVal {a : K} (ha : a ∈ A) : algebraMap K F a ∈ compVal P hP A :=
   ⟨P.algebraMap_mem' a, by rw [evalAt_algebraMap P hP]; exact ha⟩

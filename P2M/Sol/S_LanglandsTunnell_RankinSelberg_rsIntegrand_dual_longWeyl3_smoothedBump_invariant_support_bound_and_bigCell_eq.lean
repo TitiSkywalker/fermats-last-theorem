@@ -287,10 +287,6 @@ theorem continuous_transposeInvN : Continuous fun g : G => transposeInvN (Fin 2)
   rw [Units.continuous_iff]
   exact ⟨Units.continuous_coe_inv.matrix_transpose, Units.continuous_val.matrix_transpose⟩
 
-theorem continuous_transposeInv3 : Continuous fun g : G₃ => transposeInv3 g := by
-  rw [Units.continuous_iff]
-  exact ⟨Units.continuous_coe_inv.matrix_transpose, Units.continuous_val.matrix_transpose⟩
-
 theorem continuous_entry (i j : Fin 2) : Continuous fun g : G => (g : Mat) i j :=
   (Units.continuous_val).matrix_elem i j
 
@@ -395,9 +391,6 @@ section KTwo
 theorem isCompact_K2 : IsCompact ((K₂ : Subgroup G) : Set G) :=
   (AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p ⊤ top_ne_bot).1
 
-theorem isOpen_K2 : IsOpen ((K₂ : Subgroup G) : Set G) :=
-  (AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p ⊤ top_ne_bot).2
-
 theorem mem_K2_iff (k : G) :
     k ∈ K₂ ↔ (∀ i j, Valued.v ((k : Mat) i j) ≤ 1) ∧ (∀ i j, Valued.v (((k⁻¹ : G) : Mat) i j) ≤ 1) := by
   rw [AdelicDock.mem_localLevelOne_iff]
@@ -432,36 +425,6 @@ theorem norm_eq_one_of_v_eq_one {x : F} (h : Valued.v x = 1) : ‖x‖ = 1 := by
 theorem modulus_eq_one_of_v_eq_one {x : F} (h : Valued.v x = 1) : modulus x = 1 := by
   have h1 : ((modulus x : ℝ≥0) : ℝ) = 1 := by rw [coe_modulus_eq_norm, norm_eq_one_of_v_eq_one p h]
   exact_mod_cast h1
-
-theorem v_det_le_one {m : Mat} (h : ∀ i j, Valued.v (m i j) ≤ 1) : Valued.v m.det ≤ 1 := by
-  rw [Matrix.det_fin_two]
-  refine le_trans (Valuation.map_sub _ _ _) (max_le ?_ ?_)
-  · rw [Valuation.map_mul]
-    exact mul_le_one' (h 0 0) (h 1 1)
-  · rw [Valuation.map_mul]
-    exact mul_le_one' (h 0 1) (h 1 0)
-
-theorem v_det_eq_one_of_mem_K2 {k : G} (hk : k ∈ K₂) :
-    Valued.v ((Matrix.GeneralLinearGroup.det k : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) = 1 := by
-  rw [mem_K2_iff] at hk
-  have h1 : Valued.v ((Matrix.GeneralLinearGroup.det k : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) ≤ 1 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply]; exact v_det_le_one p hk.1
-  have h2 : Valued.v ((Matrix.GeneralLinearGroup.det k⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) ≤ 1 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply]; exact v_det_le_one p hk.2
-  have hprod : Valued.v ((Matrix.GeneralLinearGroup.det k : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) *
-      Valued.v ((Matrix.GeneralLinearGroup.det k⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) = 1 := by
-    rw [← Valuation.map_mul, ← Units.val_mul, ← map_mul, mul_inv_cancel, map_one, Units.val_one, Valuation.map_one]
-  refine le_antisymm h1 ?_
-  calc (1 : WithZero (Multiplicative ℤ))
-      = Valued.v ((Matrix.GeneralLinearGroup.det k : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) *
-          Valued.v ((Matrix.GeneralLinearGroup.det k⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) := hprod.symm
-    _ ≤ Valued.v ((Matrix.GeneralLinearGroup.det k : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) * 1 :=
-          mul_le_mul_right h2 _
-    _ = _ := mul_one _
-
-theorem modulus_det_eq_one_of_mem_K2 {k : G} (hk : k ∈ K₂) :
-    modulus ((Matrix.GeneralLinearGroup.det k : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) = 1 :=
-  modulus_eq_one_of_v_eq_one p (v_det_eq_one_of_mem_K2 p hk)
 
 theorem diagUnits2_mem_K2 {x y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ}
     (hx : Valued.v (x : F) = 1) (hy : Valued.v (y : F) = 1) : (diagUnits2 x y : G) ∈ K₂ := by

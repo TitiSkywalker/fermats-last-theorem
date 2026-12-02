@@ -322,9 +322,6 @@ theorem qE1_injective : Function.Injective qE1 := by
 def qECoeff (n : ℤ) : Ω[F1 M⁄ℚbar] →ₗ[ℚbar] ℚbar :=
   (HahnSeries.coeff.linearMap (Γ := ℤ) (R := ℚbar) (V := ℚbar) n) ∘ₗ qE1
 
-omit [NeZero M] in
-theorem qECoeff_apply (n : ℤ) (ω : Ω[F1 M⁄ℚbar]) : qECoeff M n ω = (qE1 ω).coeff n := rfl
-
 def regCoeff (n : ℤ) : ↥(Reg M) →ₗ[ℚbar] ℚbar := (qECoeff M n) ∘ₗ (Reg M).subtype
 
 omit [NeZero M] in

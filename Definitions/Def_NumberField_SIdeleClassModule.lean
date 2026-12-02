@@ -92,11 +92,6 @@ noncomputable def diagFunOut (v : {v // v ∉ S}) :
     change loc E K v.1 ((g • (val E K S x ^ n) : Kˣ) : K) = loc E K v.1 ((g • val E K S x : Kˣ) : K) ^ n
     rw [smul_zpow', Units.val_zpow_eq_zpow_val, map_zpow₀]
 
-theorem diagFunOut_apply_coe (v : {v // v ∉ S}) (x : sUnitsRep E K S) (g : K ≃ₐ[E] K) :
-    (((Additive.toMul (diagFunOut E K S v x g) : ((NumberField.PlaceAbove.above E K v.1).adicCompletionIntegers K)ˣ) :
-      (NumberField.PlaceAbove.above E K v.1).adicCompletionIntegers K) : (NumberField.PlaceAbove.above E K v.1).adicCompletion K) =
-      loc E K v.1 ((g • val E K S x : Kˣ) : K) := rfl
-
 theorem diagFunOut_mem_coindV (v : {v // v ∉ S}) (x : sUnitsRep E K S) :
     diagFunOut E K S v x ∈ Representation.coindV (FiniteSIdele.D E K v.1).subtype (FiniteSIdele.localIntegerUnits E K v.1).ρ := by
   intro d h
@@ -123,22 +118,5 @@ theorem diagOut_hom_apply_apply_coe (v : {v // v ∉ S}) (x : sUnitsRep E K S) (
 noncomputable def diagComponent : (i : FiniteSIdele.Index E S) → (sUnitsRep E K S ⟶ FiniteSIdele.fibre E K S i)
   | Sum.inl v => diagIn E K S v
   | Sum.inr v => diagOut E K S v
-
-noncomputable def diag : sUnitsRep E K S ⟶ FiniteSIdele.obj E K S :=
-  GroupCohomology.RepPi.lift (FiniteSIdele.fibre E K S) (diagComponent E K S)
-
-theorem diag_hom_apply_inl (x : sUnitsRep E K S) (v : {v // v ∈ S}) : (diag E K S).hom x (Sum.inl v) = (diagIn E K S v).hom x := rfl
-
-theorem diag_hom_apply_inr (x : sUnitsRep E K S) (v : {v // v ∉ S}) : (diag E K S).hom x (Sum.inr v) = (diagOut E K S v).hom x := rfl
-
-noncomputable abbrev sClassObj : Rep ℤ (K ≃ₐ[E] K) := GroupCohomology.RepCokernel.obj (diag E K S)
-
-noncomputable abbrev toSClass : FiniteSIdele.obj E K S ⟶ sClassObj E K S := GroupCohomology.RepCokernel.π (diag E K S)
-
-theorem toSClass_hom_apply_eq_zero_iff (y : FiniteSIdele.obj E K S) :
-    (toSClass E K S).hom y = 0 ↔ y ∈ Set.range (diag E K S).hom :=
-  GroupCohomology.RepCokernel.π_hom_apply_eq_zero_iff (diag E K S) y
-
-noncomputable abbrev sClassSeq : ShortComplex (Rep ℤ (K ≃ₐ[E] K)) := GroupCohomology.RepCokernel.seq (diag E K S)
 
 end NumberField.SUnits

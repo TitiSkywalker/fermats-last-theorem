@@ -22,49 +22,13 @@ open scoped Pointwise
 section inertia_smul
 variable {M R : Type*} [Group M] [Ring R] [MulSemiringAction M R]
 
-theorem mem_inertia_smul_iff (I : Ideal R) (g σ : M) : σ ∈ (g • I).inertia M ↔ g⁻¹ * σ * g ∈ I.inertia M := by
-  constructor
-  · intro h x
-    have := h (g • x)
-    rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, inv_smul_smul, ← mul_smul,
-      ← mul_smul] at this
-    rw [Submodule.mem_toAddSubgroup]
-    simpa [mul_assoc] using this
-  · intro h x
-    have := h (g⁻¹ • x)
-    rw [Submodule.mem_toAddSubgroup] at this
-    rw [Submodule.mem_toAddSubgroup, Ideal.mem_pointwise_smul_iff_inv_smul_mem, smul_sub, ← mul_smul]
-    simpa [mul_smul, mul_assoc] using this
-
-theorem mem_stabilizer_smul_iff (I : Ideal R) (g σ : M) :
-    σ ∈ MulAction.stabilizer M (g • I) ↔ g⁻¹ * σ * g ∈ MulAction.stabilizer M I := by
-  rw [MulAction.mem_stabilizer_iff, MulAction.mem_stabilizer_iff, mul_smul, mul_smul, inv_smul_eq_iff]
-
 end inertia_smul
 
 section transfer
 variable (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField F]
   (K : IntermediateField ℚ F)
 
-theorem restrictScalars_smul (σ' : F ≃ₐ[↥K] F) (x : 𝓞 F) : σ'.restrictScalars ℚ • x = σ' • x := rfl
-
-theorem mem_inertia_iff_restrictScalars (Q : Ideal (𝓞 F)) (σ' : F ≃ₐ[↥K] F) :
-    σ' ∈ Q.inertia (F ≃ₐ[↥K] F) ↔ σ'.restrictScalars ℚ ∈ Q.inertia (F ≃ₐ[ℚ] F) := Iff.rfl
-
-theorem mem_stabilizer_iff_restrictScalars (Q : Ideal (𝓞 F)) (σ' : F ≃ₐ[↥K] F) :
-    σ' ∈ MulAction.stabilizer (F ≃ₐ[↥K] F) Q ↔ σ'.restrictScalars ℚ ∈ MulAction.stabilizer (F ≃ₐ[ℚ] F) Q := Iff.rfl
-
 variable [IsGalois ℚ F]
-
-theorem exists_restrictScalars_eq_of_mem (H : Subgroup (F ≃ₐ[ℚ] F)) (σ : F ≃ₐ[ℚ] F) (hσ : σ ∈ H) :
-    ∃ σ' : F ≃ₐ[↥(IntermediateField.fixedField H)] F, σ'.restrictScalars ℚ = σ :=
-  ⟨IntermediateField.fixingSubgroupEquiv (IntermediateField.fixedField H)
-      ⟨σ, (IntermediateField.fixingSubgroup_fixedField H).symm ▸ hσ⟩,
-    ArtinL.Abelian.restrictScalars_fixingSubgroupEquiv _ _⟩
-
-theorem restrictScalars_mem (H : Subgroup (F ≃ₐ[ℚ] F)) (σ' : F ≃ₐ[↥(IntermediateField.fixedField H)] F) :
-    σ'.restrictScalars ℚ ∈ H :=
-  (IntermediateField.fixingSubgroup_fixedField H).le fun x => σ'.commutes x
 
 end transfer
 
@@ -124,34 +88,6 @@ theorem frob_pow_smul_sub_pow_mem (j : ℕ) (x : 𝓞 F) :
       rwa [hQ] at this
     rw [h1, smul_pow', map_pow, hx, ← map_pow, ← pow_mul, ← pow_mul, mul_comm]
 
-include hp in
-
-theorem isArithFrobAt_of_inv_mul_frob_pow_mem (v : IsDedekindDomain.HeightOneSpectrum (𝓞 ↥K)) (hv : Q.under (𝓞 ↥K) = v.asIdeal)
-    (σ' : F ≃ₐ[↥K] F)
-    (h : (σ'.restrictScalars ℚ)⁻¹ * arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal ∈
-      Q.inertia (F ≃ₐ[ℚ] F)) :
-    IsArithFrobAt (𝓞 ↥K) σ' Q := by
-  intro x
-  change σ' • x - x ^ Nat.card (𝓞 ↥K ⧸ Q.under (𝓞 ↥K)) ∈ Q
-  rw [hv, card_quot_place F K hp Q v hv, ← restrictScalars_smul]
-  set ι := (σ'.restrictScalars ℚ)⁻¹ * arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal with hι
-  have hσ : σ'.restrictScalars ℚ = arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal * ι⁻¹ := by
-    rw [hι]; group
-  rw [hσ, mul_smul]
-
-  have h1 : ι⁻¹ • x - x ∈ Q := (Q.inertia (F ≃ₐ[ℚ] F)).inv_mem h x
-  have hstab := (IsArithFrobAt.arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q).mem_stabilizer
-  have h2 : (arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal) • (ι⁻¹ • x) -
-      (arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal) • x ∈ Q := by
-    rw [← smul_sub]
-    have hstabj : arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal ∈
-        MulAction.stabilizer (F ≃ₐ[ℚ] F) Q := Subgroup.pow_mem _ hstab _
-    have := Ideal.smul_mem_pointwise_smul (arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal) _ Q h1
-    rwa [MulAction.mem_stabilizer_iff.1 hstabj] at this
-  have h3 := frob_pow_smul_sub_pow_mem F hp Q ((Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal) x
-  have := Q.add_mem h2 h3
-  simpa using this
-
 end frob
 
 end ArtinL.C3
@@ -175,30 +111,9 @@ theorem charOf_prime (v : HeightOneSpectrum (𝓞 K)) : (charOf K v).Prime := by
   letI := Ideal.Quotient.field v.asIdeal
   exact CharP.char_is_prime (𝓞 K ⧸ v.asIdeal) _
 
-theorem natCast_mem_iff (v : HeightOneSpectrum (𝓞 K)) (p : ℕ) (hp : p.Prime) :
-    ((p : ℕ) : 𝓞 K) ∈ v.asIdeal ↔ charOf K v = p := by
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_natCast, CharP.cast_eq_zero_iff (𝓞 K ⧸ v.asIdeal) (charOf K v)]
-  constructor
-  · intro h
-    exact (Nat.prime_dvd_prime_iff_eq (charOf_prime K v) hp).1 h
-  · rintro rfl
-    exact dvd_rfl
-
-theorem charOf_mem (v : HeightOneSpectrum (𝓞 K)) : ((charOf K v : ℕ) : 𝓞 K) ∈ v.asIdeal :=
-  (natCast_mem_iff K v _ (charOf_prime K v)).2 rfl
-
 private noncomputable def _root_.ArtinL.Abelian.C5.under (v : HeightOneSpectrum (𝓞 K)) : Nat.Primes := ⟨charOf K v, charOf_prime K v⟩
 
 p2m_export "ArtinL.Abelian.C5" "under"
-theorem under_eq_iff (v : HeightOneSpectrum (𝓞 K)) (p : Nat.Primes) :
-    under K v = p ↔ ((p : ℕ) : 𝓞 K) ∈ v.asIdeal := by
-  rw [natCast_mem_iff K v p p.2, under]
-  constructor
-  · intro h
-    exact congrArg Subtype.val h
-  · intro h
-    exact Subtype.ext h
-
 theorem liesOver_of_mem (v : HeightOneSpectrum (𝓞 K)) (p : ℕ) (hp : p.Prime) (hv : ((p : ℕ) : 𝓞 K) ∈ v.asIdeal) :
     v.asIdeal.LiesOver (Ideal.span {(p : ℤ)}) := by
   haveI := v.isMaximal
@@ -211,31 +126,6 @@ theorem liesOver_of_mem (v : HeightOneSpectrum (𝓞 K)) (p : ℕ) (hp : p.Prime
   rw [Ideal.span_le, Set.singleton_subset_iff]
   change algebraMap ℤ (𝓞 K) (p : ℤ) ∈ v.asIdeal
   rwa [map_natCast]
-
-theorem finite_fibre (p : Nat.Primes) : Finite {v : HeightOneSpectrum (𝓞 K) // under K v = p} := by
-  haveI : (Ideal.span {((p : ℕ) : ℤ)}).IsMaximal :=
-    Ideal.IsPrime.isMaximal (Ideal.span_singleton_prime (by exact_mod_cast p.2.ne_zero) |>.2
-      (Nat.prime_iff_prime_int.1 p.2)) (by simpa using p.2.ne_zero)
-  have hinj : Set.InjOn (fun w : HeightOneSpectrum (𝓞 K) => w.asIdeal)
-      ((fun w : HeightOneSpectrum (𝓞 K) => w.asIdeal) ⁻¹' ((Ideal.span {((p : ℕ) : ℤ)}).primesOver (𝓞 K))) :=
-    fun _ _ _ _ h => HeightOneSpectrum.ext h
-  have hfin : {w : HeightOneSpectrum (𝓞 K) | under K w = p}.Finite :=
-    ((IsDedekindDomain.primesOver_finite (Ideal.span {((p : ℕ) : ℤ)}) (𝓞 K)).preimage hinj).subset
-      fun w hw => by
-        have hw' : ((p : ℕ) : 𝓞 K) ∈ w.asIdeal := (under_eq_iff K w p).1 hw
-        exact ⟨w.isPrime, liesOver_of_mem K w p p.2 hw'⟩
-  exact hfin.to_subtype
-
-theorem natCast_pow_cpow (p f : ℕ) (w : ℂ) : (((p ^ f : ℕ) : ℂ)) ^ w = (((p : ℕ) : ℂ) ^ w) ^ f := by
-  induction f with
-  | zero => simp
-  | succ f ih => rw [pow_succ, Nat.cast_mul, Complex.natCast_mul_natCast_cpow, ih, pow_succ]
-
-theorem absNorm_eq (v : HeightOneSpectrum (𝓞 K)) (p : ℕ) (hp : p.Prime) (hv : ((p : ℕ) : 𝓞 K) ∈ v.asIdeal) :
-    Ideal.absNorm v.asIdeal = p ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal := by
-  haveI := liesOver_of_mem K v p hp hv
-  have h := Ideal.absNorm_eq_pow_inertiaDeg v.asIdeal (p := (p : ℤ)) (Nat.prime_iff_prime_int.1 hp)
-  simpa using h
 
 end ArtinL.Abelian.C5
 
@@ -337,20 +227,6 @@ theorem exists_smul_eq_of_liesOver {p : ℕ} (hp : p.Prime) (P Q : Ideal (𝓞 F
     ∃ x : F ≃ₐ[ℚ] F, Q = x • P :=
   Algebra.IsInvariant.exists_smul_of_under_eq ℤ (𝓞 F) (F ≃ₐ[ℚ] F) P Q
     ((Ideal.LiesOver.over (P := P) (p := Ideal.span {(p : ℤ)})).symm.trans (Ideal.LiesOver.over (P := Q)))
-
-theorem card_quot_place (v : HeightOneSpectrum (𝓞 ↥(IntermediateField.fixedField H))) {p : ℕ} (hp : p.Prime)
-    (hv : ((p : ℕ) : 𝓞 ↥(IntermediateField.fixedField H)) ∈ v.asIdeal) :
-    Nat.card (𝓞 ↥(IntermediateField.fixedField H) ⧸ v.asIdeal) = p ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal := by
-  haveI : NumberField ↥(IntermediateField.fixedField H) :=
-    { to_charZero := inferInstance, to_finiteDimensional := inferInstance }
-  haveI := ArtinL.Abelian.C5.liesOver_of_mem ↥(IntermediateField.fixedField H) v p hp hv
-  have h := Ideal.absNorm_eq_pow_inertiaDeg v.asIdeal (p := (p : ℤ)) (Nat.prime_iff_prime_int.1 hp)
-  rw [Ideal.absNorm_apply, Submodule.cardQuot_apply] at h
-  simpa using h
-
-theorem card_int_quot_under (Q : Ideal (𝓞 F)) {p : ℕ} (hp : p.Prime) [hQ : Q.LiesOver (Ideal.span {(p : ℤ)})] :
-    Nat.card (ℤ ⧸ Q.under ℤ) = p := by
-  rw [← hQ.over, Nat.card_congr (Int.quotientSpanNatEquivZMod p).toEquiv, Nat.card_zmod]
 
 theorem isSeparable_residue_int {p : ℕ} (hp : p.Prime) (Q : Ideal (𝓞 F)) [Q.IsMaximal] [Q.LiesOver (Ideal.span {(p : ℤ)})] :
     @Algebra.IsSeparable (ℤ ⧸ Ideal.span {(p : ℤ)}) (𝓞 F ⧸ Q) _ _ _ := by
@@ -483,24 +359,6 @@ theorem dvd_of_pow_sub_one_dvd {p f j : ℕ} (hp : 2 ≤ p) (hf : 0 < f) (h : p 
       · have := ih (j - f) (by omega) hdvd
         have : f ∣ j - f + f := dvd_add this dvd_rfl
         rwa [Nat.sub_add_cancel hjf] at this
-
-theorem inv_mul_frob_pow_mem_inertia_of_isArithFrobAt (Q : Ideal (𝓞 F)) [Q.IsMaximal] {p : ℕ} (hp : p.Prime)
-    [Q.LiesOver (Ideal.span {(p : ℤ)})]
-    (v : HeightOneSpectrum (𝓞 ↥(IntermediateField.fixedField H)))
-    (hv : Q.under (𝓞 ↥(IntermediateField.fixedField H)) = v.asIdeal)
-    (τ : F ≃ₐ[↥(IntermediateField.fixedField H)] F) (hτ : IsArithFrobAt (𝓞 ↥(IntermediateField.fixedField H)) τ Q) :
-    (resK F H τ)⁻¹ * arithFrobAt ℤ (F ≃ₐ[ℚ] F) Q ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal ∈
-      Q.inertia (F ≃ₐ[ℚ] F) := by
-  have hstab : resK F H τ ∈ MulAction.stabilizer (F ≃ₐ[ℚ] F) Q := hτ.mem_stabilizer
-  apply inv_mul_mem_inertia_of_forall Q _ _ hstab
-  intro x
-  have h1 := ArtinL.C3.frob_pow_smul_sub_pow_mem F hp Q ((Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal) x
-  have h2 : resK F H τ • x - x ^ p ^ (Ideal.span {(p : ℤ)}).inertiaDeg' v.asIdeal ∈ Q := by
-    have := hτ x
-    change τ • x - x ^ Nat.card (𝓞 ↥(IntermediateField.fixedField H) ⧸ Q.under (𝓞 ↥(IntermediateField.fixedField H))) ∈ Q at this
-    rwa [hv, ArtinL.C3.card_quot_place F (IntermediateField.fixedField H) hp Q v hv] at this
-  have := Q.sub_mem h1 h2
-  rwa [sub_sub_sub_cancel_right] at this
 
 theorem inertiaDeg_dvd_of_forall_smul_sub_pow_mem (Q : Ideal (𝓞 F)) [Q.IsMaximal] {p : ℕ} (hp : p.Prime)
     [Q.LiesOver (Ideal.span {(p : ℤ)})]

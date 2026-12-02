@@ -97,9 +97,6 @@ variable (N : ℕ)
 
 def Gamma0Q : Subgroup (GL (Fin 2) ℚ) := (Gamma0 N).map (mapGL ℚ)
 
-lemma mem_Gamma0Q {g : GL (Fin 2) ℚ} :
-    g ∈ Gamma0Q N ↔ ∃ γ ∈ Gamma0 N, mapGL ℚ γ = g := Iff.rfl
-
 abbrev CuspSpace : Type := MulAction.orbitRel.Quotient (Gamma0Q N) (OnePoint ℚ)
 
 namespace CuspSpace
@@ -243,13 +240,6 @@ lemma cuspDenom_dvd (x : CuspSpace N) : cuspDenom N x ∣ N := by
   rw [cuspDenom_mk_ratPoint hac]
   simpa using Int.gcd_dvd_natAbs_right c (N : ℤ)
 
-lemma cuspDenom_pos [NeZero N] (x : CuspSpace N) : 0 < cuspDenom N x :=
-  Nat.pos_of_dvd_of_pos (cuspDenom_dvd x) (Nat.pos_of_ne_zero (NeZero.ne N))
-
-lemma cuspDenom_mk_ratPoint_one_dvd {e : ℕ} (he : e ∣ N) :
-    cuspDenom N (mk N (ratPoint 1 e)) = e := by
-  rw [cuspDenom_mk_ratPoint isCoprime_one_left, Int.gcd_natCast_natCast, Nat.gcd_eq_left he]
-
 def NormalFormCriterion (N : ℕ) : Prop :=
   ∀ (a a' : ℤ) (e : ℕ), e ∣ N → IsCoprime a (e : ℤ) → IsCoprime a' (e : ℤ) →
     (mk N (ratPoint a e) = mk N (ratPoint a' e) ↔
@@ -307,34 +297,9 @@ theorem gcd_sq_gcd_left (c N : ℕ) : Nat.gcd (Nat.gcd c N ^ 2) N = Nat.gcd (c ^
 
 def cuspWidthOfDenom (N d : ℕ) : ℕ := N / Nat.gcd (d ^ 2) N
 
-theorem gcd_mul_cuspWidthOfDenom (N d : ℕ) :
-    Nat.gcd (d ^ 2) N * cuspWidthOfDenom N d = N :=
-  Nat.mul_div_cancel' (Nat.gcd_dvd_right _ _)
-
-theorem cuspWidthOfDenom_dvd (N d : ℕ) : cuspWidthOfDenom N d ∣ N :=
-  Nat.div_dvd_of_dvd (Nat.gcd_dvd_right _ _)
-
 theorem cuspWidthOfDenom_pos {N : ℕ} (hN : N ≠ 0) (d : ℕ) : 0 < cuspWidthOfDenom N d :=
   Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hN) (Nat.gcd_dvd_right _ _))
     (Nat.gcd_pos_of_pos_right _ (Nat.pos_of_ne_zero hN))
-
-theorem cuspWidthOfDenom_eq_div_div {N d : ℕ} (hd : d ∣ N) :
-    cuspWidthOfDenom N d = N / d / Nat.gcd d (N / d) := by
-  unfold cuspWidthOfDenom
-  rw [gcd_sq_eq_mul_gcd_div hd, Nat.div_div_eq_div_mul]
-
-theorem cuspWidthOfDenom_gcd (N d : ℕ) :
-    cuspWidthOfDenom N (Nat.gcd d N) = cuspWidthOfDenom N d := by
-  unfold cuspWidthOfDenom
-  rw [gcd_sq_gcd_left]
-
-theorem cuspWidthOfDenom_self {N : ℕ} (hN : N ≠ 0) : cuspWidthOfDenom N N = 1 := by
-  unfold cuspWidthOfDenom
-  rw [Nat.gcd_eq_right (dvd_pow_self N two_ne_zero), Nat.div_self (Nat.pos_of_ne_zero hN)]
-
-theorem cuspWidthOfDenom_one (N : ℕ) : cuspWidthOfDenom N 1 = N := by
-  unfold cuspWidthOfDenom
-  rw [one_pow, Nat.gcd_one_left, Nat.div_one]
 
 namespace CuspSpace
 
@@ -352,18 +317,6 @@ theorem cuspWidth_mk_ratPoint {a c : ℤ} (h : IsCoprime a c) :
   rw [h1]
   show N / Nat.gcd (Nat.gcd c.natAbs N ^ 2) N = _
   rw [gcd_sq_gcd_left]
-
-theorem cuspWidth_mk_infty (hN : N ≠ 0) : cuspWidth (mk N ∞) = 1 := by
-  show cuspWidthOfDenom N (cuspDenom N (mk N ∞)) = 1
-  rw [cuspDenom_mk_infty]
-  exact cuspWidthOfDenom_self hN
-
-theorem cuspWidth_mk_zero : cuspWidth (mk N ((0 : ℚ) : OnePoint ℚ)) = N := by
-  show cuspWidthOfDenom N (cuspDenom N (mk N ((0 : ℚ) : OnePoint ℚ))) = N
-  rw [cuspDenom_mk_zero]
-  exact cuspWidthOfDenom_one N
-
-theorem cuspWidth_dvd (x : CuspSpace N) : cuspWidth x ∣ N := cuspWidthOfDenom_dvd _ _
 
 theorem cuspWidth_pos (hN : N ≠ 0) (x : CuspSpace N) : 0 < cuspWidth x :=
   cuspWidthOfDenom_pos hN _

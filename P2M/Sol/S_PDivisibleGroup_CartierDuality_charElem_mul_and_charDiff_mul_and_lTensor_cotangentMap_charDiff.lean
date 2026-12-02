@@ -169,9 +169,6 @@ noncomputable abbrev bas (G : PDivisibleGroup R p h) (v : ℕ) := Module.Free.ch
 noncomputable def lam (v : ℕ) (ψ : G'.Point S v) : Module.Dual R (G.level v) →ₗ[R] S :=
   (Point.toAlgHom ψ).toLinearMap ∘ₗ (D.toDualEquiv v).symm.toLinearMap
 
-theorem lam_apply (v : ℕ) (ψ : G'.Point S v) (φ : Module.Dual R (G.level v)) :
-    lam D S v ψ φ = Point.toAlgHom ψ ((D.toDualEquiv v).symm φ) := rfl
-
 theorem charElem_eq (v : ℕ) (ψ : G'.Point S v) :
     D.charElem S v ψ = ∑ i, lam D S v ψ ((bas G v).coord i) ⊗ₜ[R] bas G v i := rfl
 

@@ -105,14 +105,6 @@ theorem translate_mem_span (f : G → ℂ) (h : G) {W : G → ℂ}
       have : (fun g : G => (a • W) (g * h)) = a • fun g : G => W (g * h) := rfl
       rw [this]; exact Submodule.smul_mem _ a h₁
 
-theorem span_le_span_of_mem (f W₀ : G → ℂ)
-    (h₀ : f ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h'))) :
-    Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h')) ≤
-      Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h')) := by
-  refine Submodule.span_le.mpr ?_
-  rintro _ ⟨h, rfl⟩
-  exact translate_mem_span W₀ h h₀
-
 private theorem _root_.SSFK.law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a * g) = χ * f g) {W : G → ℂ}
     (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
     ∀ g : G, W (a * g) = χ * W g := by
@@ -282,8 +274,6 @@ private def _root_.WBFKSlotA.lvl (n : ℕ) : ℤᵐ⁰ := WithZero.exp (-((n : �
 p2m_export "WBFKSlotA" "lvl"
 theorem lvl_le_one (n : ℕ) : lvl n ≤ 1 := exp_neg_succ_le_one n
 
-theorem lvl_lt_one (n : ℕ) : lvl n < 1 := exp_neg_succ_lt_one n
-
 theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
@@ -309,20 +299,6 @@ theorem IsCong.integral {n : ℕ} {m : Mat} (h : IsCong n m) (i j : Fin 2) : Val
   · exact h.h01.trans (lvl_le_one n)
   · exact h.h10.trans (lvl_le_one n)
   · exact h.v11.le
-
-theorem IsCong.sub_one {n : ℕ} {m : Mat} (h : IsCong n m) (i j : Fin 2) : Valued.v ((m - 1) i j) ≤ lvl n := by
-  fin_cases i <;> fin_cases j
-  · simpa [Matrix.sub_apply] using h.h00
-  · simpa [Matrix.sub_apply] using h.h01
-  · simpa [Matrix.sub_apply] using h.h10
-  · simpa [Matrix.sub_apply] using h.h11
-
-theorem isCong_of_sub_one {n : ℕ} {m : Mat} (h : ∀ i j, Valued.v ((m - 1) i j) ≤ lvl n) : IsCong n m := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · simpa [Matrix.sub_apply] using h 0 0
-  · simpa [Matrix.sub_apply] using h 0 1
-  · simpa [Matrix.sub_apply] using h 1 0
-  · simpa [Matrix.sub_apply] using h 1 1
 
 theorem isCong_one (n : ℕ) : IsCong n (1 : Mat) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
@@ -386,23 +362,6 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h00 h.v_det_sub_one
-
-theorem IsCong.conj {n : ℕ} {m k kinv : Mat} (hm : IsCong n m)
-    (hk : ∀ i j, Valued.v (k i j) ≤ 1) (hkinv : ∀ i j, Valued.v (kinv i j) ≤ 1) (hkk : kinv * k = 1) :
-    IsCong n (kinv * m * k) := by
-  apply isCong_of_sub_one
-  have hE : kinv * m * k - 1 = kinv * (m - 1) * k := by
-    rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, hkk]
-  intro i j
-  rw [hE, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
-    Fin.sum_univ_two]
-  have t : ∀ a b : Fin 2, Valued.v (kinv i a * (m - 1) a b * k b j) ≤ lvl n := fun a b =>
-    v_mul_le_lvl_left (v_mul_le_lvl_right (hkinv i a) (hm.sub_one a b)) (hk b j)
-  have t' : ∀ b : Fin 2, Valued.v ((kinv i 0 * (m - 1) 0 b + kinv i 1 * (m - 1) 1 b) * k b j) ≤ lvl n := by
-    intro b
-    rw [add_mul]
-    exact v_add_le (t 0 b) (t 1 b)
-  exact v_add_le (t' 0) (t' 1)
 
 variable (K v) in
 
@@ -489,15 +448,6 @@ private theorem _root_.WBFKSlotA.exists_congr_subset {U : Set G} (hU : IsOpen U)
   exact hU.mem_nhds h1
 
 p2m_export "WBFKSlotA" "exists_congr_subset"
-
-theorem conj_mem_congr {n : ℕ} {N : Ideal (𝓞 K)} {u k : G} (hu : u ∈ congr K v n)
-    (hk : k ∈ AdelicDock.localLevelOne (𝓞 K) K v N) : k⁻¹ * u * k ∈ congr K v n := by
-  rw [AdelicDock.mem_localLevelOne_iff] at hk
-  rw [mem_congr, Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul]
-  refine (mem_congr.mp hu).conj (fun i j => ?_) (fun i j => ?_) ?_
-  · exact (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 K) K v).mp (hk.1.integral i j)
-  · exact (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 K) K v).mp (hk.2.integral i j)
-  · rw [← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel]; rfl
 
 end GLtwo
 
@@ -661,16 +611,6 @@ private theorem _root_.WBFKChart.SupplyF.level_zero :
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
 
 p2m_export "WBFKChart.SupplyF" "level_zero"
-theorem level_zero_inv :
-    (∀ x : Qp, Valued.v x ≤ WithZero.exp (0 : ℤ) → (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x = 1) ∧
-      ∃ x : Qp, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x ≠ 1 := by
-  obtain ⟨h0, h1⟩ := level_zero p
-  refine ⟨fun x hx => ?_, ?_⟩
-  · rw [AddChar.inv_apply]; exact h0 (-x) (by rwa [Valuation.map_neg])
-  · obtain ⟨x, hx, hne⟩ := h1
-    refine ⟨-x, by rwa [Valuation.map_neg], ?_⟩
-    rwa [AddChar.inv_apply, neg_neg]
-
 theorem selfDualHaarAt_eq :
     selfDualHaarAt ℚ p = @Measure.addHaarMeasure (p.adicCompletion ℚ) _ _ _ (localBorel ℚ p)
       (borelSpace_localBorel ℚ p) (integersPositiveCompacts ℚ p) := by
@@ -689,21 +629,6 @@ private theorem _root_.WBFKChart.SupplyF.isAddHaarMeasure_selfDualHaarAt :
   infer_instance
 
 p2m_export "WBFKChart.SupplyF" "isAddHaarMeasure_selfDualHaarAt"
-theorem isSchwartzBruhat_tateFourier_psiLocal_inv (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    IsSchwartzBruhat (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  obtain ⟨h0, h1⟩ := level_zero_inv p
-  exact LanglandsTunnell.TateLocal.isSchwartzBruhat_tateFourier ℚ p (selfDualHaarAt ℚ p)
-    ((NumberField.StandardAddChar.psiLocal ℚ p)⁻¹) 0 h0 h1 φ hφ
-
-theorem continuous_tateFourier_of_isSchwartzBruhat (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    Continuous (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) :=
-  (isSchwartzBruhat_tateFourier_psiLocal_inv p φ hφ).1.continuous
-
 end WBFKChart.SupplyF
 
 namespace WBFKChart
@@ -719,8 +644,6 @@ def shuffle : (α × α) × (α × α) ≃ᵐ (α × α) × (α × α) :=
       ((MeasurableEquiv.prodAssoc.symm.trans (MeasurableEquiv.prodComm.prodCongr (MeasurableEquiv.refl α))).trans
         MeasurableEquiv.prodAssoc))).trans
   MeasurableEquiv.prodAssoc.symm
-
-theorem shuffle_apply (x : (α × α) × (α × α)) : shuffle x = ((x.1.1, x.2.1), (x.1.2, x.2.2)) := rfl
 
 theorem measurePreserving_shuffle (μ : Measure α) [SFinite μ] :
     MeasurePreserving (shuffle (α := α)) ((μ.prod μ).prod (μ.prod μ)) ((μ.prod μ).prod (μ.prod μ)) := by
@@ -748,8 +671,6 @@ theorem measurePreserving_shuffle (μ : Measure α) [SFinite μ] :
 def rowEquiv : (Fin 2 → Fin 2 → α) ≃ᵐ (α × α) × (α × α) :=
   (MeasurableEquiv.finTwoArrow (α := Fin 2 → α)).trans
     (MeasurableEquiv.finTwoArrow.prodCongr MeasurableEquiv.finTwoArrow)
-
-theorem rowEquiv_apply (X : Fin 2 → Fin 2 → α) : rowEquiv X = ((X 0 0, X 0 1), (X 1 0, X 1 1)) := rfl
 
 theorem measurePreserving_rowEquiv (μ : Measure α) [SigmaFinite μ] :
     MeasurePreserving (rowEquiv : (Fin 2 → Fin 2 → α) → (α × α) × (α × α))
@@ -817,30 +738,6 @@ open MeasureTheory
 section Transpose
 
 variable {α : Type*} [MeasurableSpace α]
-
-def transposeEquiv : (Fin 2 → Fin 2 → α) ≃ᵐ (Fin 2 → Fin 2 → α) := colEquiv.trans rowEquiv.symm
-
-theorem transposeEquiv_apply (X : Fin 2 → Fin 2 → α) : transposeEquiv X = fun i j => X j i := by
-  apply rowEquiv.injective
-  show rowEquiv (rowEquiv.symm (colEquiv X)) = _
-  rw [MeasurableEquiv.apply_symm_apply, colEquiv_apply, rowEquiv_apply]
-
-theorem measurePreserving_transposeEquiv (μ : Measure α) [SigmaFinite μ] :
-    MeasurePreserving (transposeEquiv : (Fin 2 → Fin 2 → α) → (Fin 2 → Fin 2 → α))
-      (Measure.pi fun _ : Fin 2 => Measure.pi fun _ : Fin 2 => μ)
-      (Measure.pi fun _ : Fin 2 => Measure.pi fun _ : Fin 2 => μ) := by
-  have : (transposeEquiv : (Fin 2 → Fin 2 → α) → (Fin 2 → Fin 2 → α)) =
-      (rowEquiv.symm : (α × α) × (α × α) → (Fin 2 → Fin 2 → α)) ∘
-        (colEquiv : (Fin 2 → Fin 2 → α) → (α × α) × (α × α)) := rfl
-  rw [this]
-  exact ((measurePreserving_rowEquiv μ).symm rowEquiv).comp (measurePreserving_colEquiv μ)
-
-theorem integral_comp_transpose {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (μ : Measure α) [SigmaFinite μ] (f : (Fin 2 → Fin 2 → α) → E) :
-    ∫ X, f (fun i j => X j i) ∂(Measure.pi fun _ : Fin 2 => Measure.pi fun _ : Fin 2 => μ) =
-      ∫ X, f X ∂(Measure.pi fun _ : Fin 2 => Measure.pi fun _ : Fin 2 => μ) := by
-  have h := (measurePreserving_transposeEquiv μ).integral_comp' (f := transposeEquiv) f
-  simpa only [transposeEquiv_apply] using h
 
 end Transpose
 
@@ -926,68 +823,12 @@ theorem matFourier22_eq_integral
   simp only
   rw [setCol22_setCol22_colEquiv p X Y, ← AddChar.map_add_eq_mul]
 
-theorem integral_comp_transpose_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (f : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) → E) :
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∫ X : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ), f (Matrix.transpose X)
-        ∂(Measure.pi fun _ : Fin 2 => Measure.pi fun _ : Fin 2 => selfDualHaarAt ℚ p) =
-      ∫ X : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ), f X
-        ∂(Measure.pi fun _ : Fin 2 => Measure.pi fun _ : Fin 2 => selfDualHaarAt ℚ p) := by
-  letI iF : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI hν : (selfDualHaarAt ℚ p).IsAddHaarMeasure := WBFKChart.SupplyF.isAddHaarMeasure_selfDualHaarAt p
-  exact integral_comp_transpose (selfDualHaarAt ℚ p) f
-
-theorem matFourier22_comp_transpose (Φ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hΦ : IsLocallyConstant Φ) (hΦc : HasCompactSupport Φ)
-    (X : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) :
-    matFourier22 p (NumberField.StandardAddChar.psiLocal ℚ p) (fun Y => Φ (Matrix.transpose Y)) X =
-      matFourier22 p (NumberField.StandardAddChar.psiLocal ℚ p) Φ (Matrix.transpose X) := by
-  letI iF : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI hν : (selfDualHaarAt ℚ p).IsAddHaarMeasure := WBFKChart.SupplyF.isAddHaarMeasure_selfDualHaarAt p
-
-  have hTc : Continuous (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) => Matrix.transpose Y) :=
-    continuous_id.matrix_transpose
-  let T : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) ≃ₜ Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) :=
-    { toEquiv := ⟨Matrix.transpose, Matrix.transpose, fun Y => Matrix.transpose_transpose Y,
-        fun Y => Matrix.transpose_transpose Y⟩
-      continuous_toFun := hTc
-      continuous_invFun := hTc }
-  have hΦT : IsLocallyConstant (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) => Φ (Matrix.transpose Y)) :=
-    hΦ.comp_continuous hTc
-  have hΦTc : HasCompactSupport (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) => Φ (Matrix.transpose Y)) :=
-    hΦc.comp_homeomorph T
-  rw [matFourier22_eq_integral p _ hΦT hΦTc, matFourier22_eq_integral p _ hΦ hΦc]
-  rw [← integral_comp_transpose_eq p (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) =>
-    Φ Y * NumberField.StandardAddChar.psiLocal ℚ p
-      (Y 0 1 * (Matrix.transpose X) 0 1 + Y 1 1 * (Matrix.transpose X) 1 1 +
-        (Y 0 0 * (Matrix.transpose X) 0 0 + Y 1 0 * (Matrix.transpose X) 1 0)))]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun Y => ?_)
-  simp only [Matrix.transpose_apply, Matrix.transpose_transpose]
-  congr 1
-  congr 1
-  ring
-
 end WBFKChart.Parseval
 
 namespace WBFKChart
 namespace Parseval
 
 variable (p : HeightOneSpectrum (𝓞 ℚ))
-
-theorem isLocallyConstant_and_hasCompactSupport_comp_transpose
-    (Φ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) → ℂ) (hΦ : IsLocallyConstant Φ) (hΦc : HasCompactSupport Φ) :
-    IsLocallyConstant (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) => Φ (Matrix.transpose Y)) ∧
-      HasCompactSupport (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) => Φ (Matrix.transpose Y)) := by
-  have hTc : Continuous (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) => Matrix.transpose Y) :=
-    continuous_id.matrix_transpose
-  let T : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) ≃ₜ Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) :=
-    { toEquiv := ⟨Matrix.transpose, Matrix.transpose, fun Y => Matrix.transpose_transpose Y,
-        fun Y => Matrix.transpose_transpose Y⟩
-      continuous_toFun := hTc
-      continuous_invFun := hTc }
-  exact ⟨hΦ.comp_continuous hTc, hΦc.comp_homeomorph T⟩
 
 end WBFKChart.Parseval
 
@@ -1129,28 +970,6 @@ theorem integral_prod4 {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpa
   filter_upwards [hb.prod_right_ae] with x hx
   rw [integral_prod _ hx]
 
-theorem ae_integrable_section₁ {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
-    [MeasurableSpace δ] (μ : Measure α) (ν : Measure β) (κ : Measure γ) (lam : Measure δ)
-    [SFinite μ] [SFinite ν] [SFinite κ] [SFinite lam]
-    (G : α × β × γ × δ → ℂ) (hG : Integrable G (μ.prod (ν.prod (κ.prod lam)))) :
-    ∀ᵐ b ∂μ, Integrable (fun r : β × γ × δ => G (b, r)) (ν.prod (κ.prod lam)) :=
-  hG.prod_right_ae
-
-theorem ae_integrable_section₂ {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
-    [MeasurableSpace δ] (μ : Measure α) (ν : Measure β) (κ : Measure γ) (lam : Measure δ)
-    [SFinite μ] [SFinite ν] [SFinite κ] [SFinite lam]
-    (G : α × β × γ × δ → ℂ) (hG : Integrable G (μ.prod (ν.prod (κ.prod lam)))) :
-    ∀ᵐ b ∂μ, ∀ᵐ x ∂ν, Integrable (fun s : γ × δ => G (b, x, s)) (κ.prod lam) := by
-  filter_upwards [hG.prod_right_ae] with b hb
-  exact hb.prod_right_ae
-
-theorem integrable_integral_section {α β γ δ : Type*} [MeasurableSpace α] [MeasurableSpace β] [MeasurableSpace γ]
-    [MeasurableSpace δ] (μ : Measure α) (ν : Measure β) (κ : Measure γ) (lam : Measure δ)
-    [SFinite μ] [SFinite ν] [SFinite κ] [SFinite lam]
-    (G : α × β × γ × δ → ℂ) (hG : Integrable G (μ.prod (ν.prod (κ.prod lam)))) :
-    Integrable (fun b => ∫ r : β × γ × δ, G (b, r) ∂(ν.prod (κ.prod lam))) μ :=
-  hG.integral_prod_left
-
 variable (p : HeightOneSpectrum (𝓞 ℚ))
 
 attribute [local instance] LanglandsTunnell.TateLocal.localBorel
@@ -1249,14 +1068,6 @@ theorem matFourier22_finset_sum {ι : Type*} (S : Finset ι) (c : ι → ℂ)
   refine Finset.sum_congr rfl fun i hi => ?_
   rw [WBFKChart.Parseval.matFourier22_eq_integral p _ (hφ i hi).1 (hφ i hi).2 X]
   exact integral_const_mul _ _
-
-theorem matFourier22_one_finset_sum {ι : Type*} (S : Finset ι) (c : ι → ℂ)
-    (φ : ι → Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hφ : ∀ i ∈ S, IsLocallyConstant (φ i) ∧ HasCompactSupport (φ i)) :
-    matFourier22 p (NumberField.StandardAddChar.psiLocal ℚ p)
-        (fun Y : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) => ∑ i ∈ S, c i * φ i Y) 1 =
-      ∑ i ∈ S, c i * matFourier22 p (NumberField.StandardAddChar.psiLocal ℚ p) (φ i) 1 :=
-  matFourier22_finset_sum p S c φ hφ 1
 
 end WBFKLin
 
@@ -1434,14 +1245,6 @@ private theorem _root_.WBFKReg.S.translate_mem_span (f : G → ℂ) (h : G) {W :
 
 p2m_export "WBFKReg.S" "translate_mem_span"
 
-theorem span_le_span_of_mem (f W₀ : G → ℂ)
-    (h₀ : f ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h'))) :
-    Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h')) ≤
-      Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h')) := by
-  refine Submodule.span_le.mpr ?_
-  rintro _ ⟨h, rfl⟩
-  exact translate_mem_span W₀ h h₀
-
 private theorem _root_.WBFKReg.S.law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a * g) = χ * f g) {W : G → ℂ}
     (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
     ∀ g : G, W (a * g) = χ * W g := by
@@ -1617,8 +1420,6 @@ theorem gl_eq_of_entries {g h : G}
 def lvl (n : ℕ) : ℤᵐ⁰ := WithZero.exp (-((n : ℤ) + 1))
 
 theorem lvl_le_one (n : ℕ) : lvl n ≤ 1 := exp_neg_succ_le_one n
-
-theorem lvl_lt_one (n : ℕ) : lvl n < 1 := exp_neg_succ_lt_one n
 
 theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
@@ -1858,15 +1659,6 @@ private theorem _root_.WBFKReg.A.exists_congr_subset {U : Set G} (hU : IsOpen U)
   exact hU.mem_nhds h1
 
 p2m_export "WBFKReg.A" "exists_congr_subset"
-
-theorem conj_mem_congr {n : ℕ} {N : Ideal (𝓞 K)} {u k : G} (hu : u ∈ congr K v n)
-    (hk : k ∈ AdelicDock.localLevelOne (𝓞 K) K v N) : k⁻¹ * u * k ∈ congr K v n := by
-  rw [AdelicDock.mem_localLevelOne_iff] at hk
-  rw [mem_congr, Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul]
-  refine (mem_congr.mp hu).conj (fun i j => ?_) (fun i j => ?_) ?_
-  · exact (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 K) K v).mp (hk.1.integral i j)
-  · exact (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 K) K v).mp (hk.2.integral i j)
-  · rw [← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel]; rfl
 
 end GLtwo
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal.E3cHR"
@@ -2449,11 +2241,6 @@ theorem unipotent_inv (x : F) : (unipotent x : G2)⁻¹ = unipotent (-x) := by
   rw [Units.val_mul, coe_unipotent, coe_unipotent, Units.val_one]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem unipotent_add (x y : F) : (unipotent (x + y) : G2) = unipotent x * unipotent y := by
-  apply Units.ext
-  rw [Units.val_mul, coe_unipotent, coe_unipotent, coe_unipotent]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]; ring
-
 theorem diagOne_mul_unipotent (t : (F)ˣ) (z : F) :
     (diagOne t : G2) * unipotent z = unipotent ((t : F) * z) * diagOne t := by
   apply Units.ext
@@ -2461,11 +2248,6 @@ theorem diagOne_mul_unipotent (t : (F)ˣ) (z : F) :
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 include hwJ
-
-theorem wJ_mul_wJ : wJ * wJ = Matrix.GeneralLinearGroup.scalar (Fin 2) (-1 : (F)ˣ) := by
-  apply Units.ext
-  rw [Units.val_mul, hwJ, coe_scalar p, Units.val_neg, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem wJ_inv : wJ⁻¹ = Matrix.GeneralLinearGroup.scalar (Fin 2) (-1 : (F)ˣ) * wJ := by
   apply inv_eq_of_mul_eq_one_right
@@ -2476,22 +2258,6 @@ theorem wJ_inv : wJ⁻¹ = Matrix.GeneralLinearGroup.scalar (Fin 2) (-1 : (F)ˣ)
 theorem coe_wJ_inv : ((wJ⁻¹ : G2) : M2) = !![0, -1; 1, 0] := by
   rw [wJ_inv p wJ hwJ, Units.val_mul, coe_scalar p, hwJ, Units.val_neg, Units.val_one]
   ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem wJ_inv_mul_diagOne (c : (F)ˣ) :
-    wJ⁻¹ * (diagOne c : G2) = Matrix.GeneralLinearGroup.scalar (Fin 2) c * diagOne c⁻¹ * wJ⁻¹ := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, Units.val_mul, coe_wJ_inv p wJ hwJ, coe_scalar p, coe_diagOne, coe_diagOne,
-    Units.val_inv_eq_inv_val, Matrix.smul_mul, one_mul]
-  have hc : (c : F) ≠ 0 := c.ne_zero
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc]
-
-theorem wJ_mul_diagOne (c : (F)ˣ) :
-    wJ * (diagOne c : G2) = Matrix.GeneralLinearGroup.scalar (Fin 2) c * diagOne c⁻¹ * wJ := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, Units.val_mul, hwJ, coe_scalar p, coe_diagOne, coe_diagOne,
-    Units.val_inv_eq_inv_val, Matrix.smul_mul, one_mul]
-  have hc : (c : F) ≠ 0 := c.ne_zero
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc]
 
 theorem coe_chart (b a : (F)ˣ) (x y : F) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) b * (unipotent (-x) * diagOne a * wJ * unipotent y) : G2) : M2) =
@@ -2555,28 +2321,6 @@ theorem v_zpow_mul (ϖ' : (F)ˣ) (hϖ' : Valued.v (ϖ' : F) = WithZero.exp (-1 :
     Valued.v (((ϖ' ^ n * u : (F)ˣ)) : F) = WithZero.exp (-n) * Valued.v (u : F) := by
   rw [Units.val_mul, Units.val_zpow_eq_zpow_val, Valuation.map_mul, map_zpow₀, hϖ', ← WithZero.exp_zsmul]
   simp
-
-theorem setIntegral_shell_eq (ϖ' : (F)ˣ) (hϖ' : Valued.v (ϖ' : F) = WithZero.exp (-1 : ℤ)) (n : ℤ) (f : (F)ˣ → ℂ) :
-    ∫ s in {y : (F)ˣ | Valued.v (y : F) = WithZero.exp (-n)}, f s ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) =
-      ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1}, f (ϖ' ^ n * u) ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-  rw [← integral_indicator (measurableSet_shell p n), ← integral_indicator (measurableSet_units p),
-    ← integral_comp_mul_left p (ϖ' ^ n)]
-  congr 1
-  funext u
-  simp only [Set.indicator, Set.mem_setOf_eq, v_zpow_mul p ϖ' hϖ' n u]
-  have hne : (WithZero.exp (-n) : WithZero (Multiplicative ℤ)) ≠ 0 := WithZero.exp_ne_zero
-  by_cases hu : Valued.v (u : F) = 1
-  · rw [if_pos (by rw [hu, mul_one]), if_pos hu]
-  · rw [if_neg (by rwa [mul_right_eq_self₀, not_or, and_iff_left hne]), if_neg hu]
-
-theorem setIntegral_units_comp_mul (β : (F)ˣ) (hβ : Valued.v (β : F) = 1) (f : (F)ˣ → ℂ) :
-    ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1}, f (β * u) ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) =
-      ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1}, f u ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-  rw [← integral_indicator (measurableSet_units p), ← integral_indicator (measurableSet_units p),
-    ← integral_comp_mul_left p β (Set.indicator _ f)]
-  congr 1
-  funext u
-  simp only [Set.indicator, Set.mem_setOf_eq, Units.val_mul, Valuation.map_mul, hβ, one_mul]
 
 end Haar
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_matFourier22_kirillov_det_mul_coefficient_eq_of_cuspidal.E3cHR"

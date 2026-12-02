@@ -152,20 +152,6 @@ theorem normString_diagUnits2 (x y : (L ⊗[K] A)ˣ) :
       List.map_congr_left fun i _ => sigmaGL_iterate_diagUnits2 K L A σ i x y,
     list_prod_map_diagUnits2]
 
-theorem unitNorm_mul (u u' : (L ⊗[K] A)ˣ) :
-    unitNorm K L A σ (u * u') = unitNorm K L A σ u * unitNorm K L A σ u' := by
-  unfold unitNorm
-  rw [← Finset.prod_mul_distrib]
-  exact Finset.prod_congr rfl fun i _ => iterate_map_mul (sigmaUnits K L A σ) i u u'
-
-theorem unitNorm_one : unitNorm K L A σ 1 = 1 := by
-  unfold unitNorm
-  exact Finset.prod_eq_one fun i _ => iterate_map_one (sigmaUnits K L A σ) i
-
-theorem unitNorm_inv (u : (L ⊗[K] A)ˣ) : unitNorm K L A σ u⁻¹ = (unitNorm K L A σ u)⁻¹ := by
-  refine eq_inv_of_mul_eq_one_left ?_
-  rw [← unitNorm_mul, inv_mul_cancel, unitNorm_one]
-
 theorem coe_iterate_sigmaUnits (i : ℕ) (u : (L ⊗[K] A)ˣ) :
     (((⇑(sigmaUnits K L A σ))^[i] u : (L ⊗[K] A)ˣ) : L ⊗[K] A) =
       (⇑(AutomorphicForm.sigmaTensor K L A σ))^[i] (u : L ⊗[K] A) := by
@@ -199,17 +185,6 @@ theorem diagUnits2_injective {x y x' y' : (L ⊗[K] A)ˣ} (h : diagUnits2 x y = 
   simp only [LanglandsTunnell.CubicInduction.coe_diagUnits2, Matrix.of_apply, Matrix.cons_val',
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one] at h00 h11
   exact ⟨Units.ext h00, Units.ext h11⟩
-
-theorem prod_iterate_sigmaTensor_div_eq (α β : (L ⊗[K] A)ˣ) (a b : Aˣ)
-    (hN : AutomorphicForm.normString K L A σ (diagUnits2 α β) =
-      AutomorphicForm.toTensorGL K L A (diagUnits2 a b)) :
-    ∏ i ∈ Finset.range (Module.finrank K L),
-        (⇑(AutomorphicForm.sigmaTensor K L A σ))^[i] ((β * α⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) =
-      (1 : L) ⊗ₜ[K] ((b * a⁻¹ : Aˣ) : A) := by
-  rw [normString_diagUnits2, toTensorGL_diagUnits2] at hN
-  obtain ⟨hα, hβ⟩ := diagUnits2_injective K L A hN
-  rw [← coe_unitNorm, unitNorm_mul, unitNorm_inv, hα, hβ, ← map_inv, ← map_mul]
-  rfl
 
 theorem prod_iterate_sigmaTensor_eq (α β : (L ⊗[K] A)ˣ) (a b : Aˣ)
     (hN : AutomorphicForm.normString K L A σ (diagUnits2 α β) =
@@ -291,42 +266,6 @@ theorem heckeWord_semiLocal_eq_comp_symm
       e ((((List.ofFn fun m => rL (ι m)).prod * z ^ j))⁻¹ * e.symm x) := by
     rw [map_mul e _ (e.symm x), map_inv, MulEquiv.apply_symm_apply]
   rw [hx, key]
-
-theorem exists_addHaar_integers_eq_one (L : Type) [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 L))
-    [MeasurableSpace (w.adicCompletion L)] [BorelSpace (w.adicCompletion L)] :
-    ∃ μE : Measure (w.adicCompletion L),
-      μE.IsAddHaarMeasure ∧ μE (w.adicCompletionIntegers L : Set (w.adicCompletion L)) = 1 := by
-  have hc : IsCompact (w.adicCompletionIntegers L : Set (w.adicCompletion L)) :=
-    isCompact_iff_compactSpace.2 (AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 L) L w)
-  have ho : IsOpen (w.adicCompletionIntegers L : Set (w.adicCompletion L)) :=
-    (AdelicHaar.fact_isOpen_adicCompletionIntegers (𝓞 L) L).out w
-  let K₀ : TopologicalSpace.PositiveCompacts (w.adicCompletion L) :=
-    { carrier := (w.adicCompletionIntegers L : Set (w.adicCompletion L))
-      isCompact' := hc
-      interior_nonempty' := by
-        rw [ho.interior_eq]; exact ⟨0, (w.adicCompletionIntegers L).zero_mem⟩ }
-  refine ⟨Measure.addHaarMeasure K₀, Measure.isAddHaarMeasure_addHaarMeasure K₀, ?_⟩
-  exact Measure.addHaarMeasure_self
-
-theorem exists_norm_eq_absNorm_inv (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
-    ∃ ϖ : v.adicCompletion K, ‖ϖ‖ = (Ideal.absNorm v.asIdeal : ℝ)⁻¹ := by
-  obtain ⟨x, hx⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective K v (WithZero.exp (-1))
-  have hx0 : x ≠ 0 := by
-    intro h0
-    rw [h0, map_zero] at hx
-    exact WithZero.coe_ne_zero hx.symm
-  have hv0 : (Valued.v x : WithZero (Multiplicative ℤ)) ≠ 0 := (Valuation.ne_zero_iff _).2 hx0
-  have hk : ‖x‖ = (Ideal.absNorm v.asIdeal : ℝ) ^ (Multiplicative.toAdd (WithZero.unzero hv0)) := by
-    rw [NumberField.FinitePlace.norm_def, WithZeroMulInt.toNNReal_neg_apply _ hv0]
-    push_cast
-    rfl
-  have hexp : (Valued.v x : WithZero (Multiplicative ℤ)) = WithZero.exp (Multiplicative.toAdd (WithZero.unzero hv0)) := by
-    conv_lhs => rw [← WithZero.coe_unzero hv0]
-    rfl
-  have hm1 : Multiplicative.toAdd (WithZero.unzero hv0) = -1 :=
-    WithZero.exp_injective (hexp.symm.trans hx)
-  refine ⟨x, ?_⟩
-  rw [hk, hm1, zpow_neg, zpow_one]
 
 theorem sigmaCentralizer_map_eq_map_centralizer
     (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] (σ : L ≃ₐ[K] L)

@@ -12,24 +12,6 @@ namespace ArchBridge
 
 section ArchE1
 
-theorem distribHaarChar_complex_eq_nnnorm_sq (z : ℂˣ) :
-    distribHaarChar ℂ z = ‖(z : ℂ)‖₊ ^ 2 := by
-  refine distribHaarChar_eq_of_measure_smul_eq_mul (s := closedBall (0:ℂ) 1) (μ := volume)
-    (measure_closedBall_pos volume (0:ℂ) one_pos).ne'
-    measure_closedBall_lt_top.ne ?_
-  rw [Units.smul_def, smul_closedBall' z.ne_zero, smul_zero, mul_one,
-    show ‖(z:ℂ)‖ = ‖(z:ℂ)‖ * 1 from (mul_one _).symm,
-    Measure.addHaar_closedBall_mul volume (0:ℂ) (norm_nonneg _) zero_le_one,
-    Complex.finrank_real_complex]
-  simp [ENNReal.ofReal_pow (norm_nonneg _), enorm_eq_nnnorm]
-
-theorem modulus_complex_eq_nnnorm_sq : ∀ (z : ℂ), modulus z = ‖z‖₊ ^ 2 := by
-  intro z
-  rcases eq_or_ne z 0 with rfl | hz
-  · simp
-  · rw [modulus_of_ne_zero hz, distribHaarChar_complex_eq_nnnorm_sq]
-    simp
-
 theorem distribHaarChar_real_eq_nnnorm (x : ℝˣ) :
     distribHaarChar ℝ x = ‖(x : ℝ)‖₊ := by
   refine distribHaarChar_eq_of_measure_smul_eq_mul (s := closedBall (0:ℝ) 1) (μ := volume)
@@ -71,38 +53,6 @@ end BR
 
 section BridgeComplex
 
-theorem complexZeta_eq_localZeta_impl (μ : Measure ℂ) (f : ℂ → ℂ) (χ : ℂˣ →* ℂˣ) (s : ℂ)
-    (hm : AEMeasurable (fun z : ℂ => (modulus z)⁻¹) (μ.restrict {0}ᶜ)) :
-    complexZeta μ f χ s = localZeta μ f χ s := by
-  rw [localZeta, integral_mulMeasure μ _ hm, complexZeta]
-  rw [← MeasureTheory.integral_indicator (MeasurableSet.singleton (0:ℂ)).compl]
-  congr 1
-  funext z
-  rcases eq_or_ne z 0 with rfl | hz
-  · simp
-  · rw [Set.indicator_of_mem (show z ∈ ({0}ᶜ : Set ℂ) by simpa using hz)]
-    have hmz : modulus z = ‖z‖₊ ^ 2 := modulus_complex_eq_nnnorm_sq z
-    have hnz : (‖z‖ : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (norm_ne_zero_iff.mpr hz)
-    simp only [NNReal.smul_def, Complex.real_smul, hmz]
-    rw [show (f z * charExt χ z * (‖z‖ : ℂ) ^ (2 * s - 2) : ℂ)
-          = (f z * charExt χ z) * ((‖z‖ : ℂ) ^ (2 * s - 2)) from by ring,
-       show ((((‖z‖₊ ^ 2)⁻¹ : ℝ≥0) : ℝ) : ℂ) * (f z * charExt χ z * ((((‖z‖₊^2 : ℝ≥0) : ℝ) : ℂ)) ^ s)
-          = (f z * charExt χ z) * (((((‖z‖₊^2 : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) : ℂ)
-              * ((((‖z‖₊^2 : ℝ≥0) : ℝ) : ℂ)) ^ s) from by ring]
-    congr 1
-    have hsq : ((((‖z‖₊^2 : ℝ≥0) : ℝ) : ℂ)) = ((‖z‖ * ‖z‖ : ℝ) : ℂ) := by
-      push_cast; ring
-    have h1 : ((((‖z‖₊^2 : ℝ≥0) : ℝ) : ℂ))^s = (‖z‖ : ℂ)^((2:ℂ)*s) := by
-      rw [hsq, Complex.ofReal_mul,
-        Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _),
-        ← Complex.cpow_add _ _ hnz]; ring_nf
-    have h2 : ((((‖z‖₊^2 : ℝ≥0)⁻¹ : ℝ≥0) : ℝ) : ℂ) = (‖z‖ : ℂ)^(-(2:ℂ)) := by
-      rw [show (-(2:ℂ)) = (-1) + (-1) from by ring, Complex.cpow_add _ _ hnz,
-        Complex.cpow_neg_one]
-      push_cast; ring
-    rw [h1, h2, ← Complex.cpow_add _ _ hnz]
-    ring_nf
-
 end BridgeComplex
 
 section BridgeReal
@@ -135,23 +85,12 @@ end BridgeReal
 
 section HmDerived
 
-theorem hm_complex_any (μ : Measure ℂ) :
-    AEMeasurable (fun z : ℂ => (modulus z)⁻¹) (μ.restrict {0}ᶜ) := by
-  have heq : (fun z : ℂ => (modulus z)⁻¹) = fun z => (‖z‖₊ ^ 2)⁻¹ :=
-    funext fun z => by rw [modulus_complex_eq_nnnorm_sq]
-  rw [heq]
-  exact ((measurable_nnnorm.pow_const 2).inv).aemeasurable
-
 theorem hm_real_any (μ : Measure ℝ) :
     AEMeasurable (fun x : ℝ => (modulus x)⁻¹) (μ.restrict {0}ᶜ) := by
   have heq : (fun x : ℝ => (modulus x)⁻¹) = fun x => (‖x‖₊)⁻¹ :=
     funext fun x => by rw [modulus_real_eq_nnnorm]
   rw [heq]
   exact (measurable_nnnorm.inv).aemeasurable
-
-theorem complexZeta_eq_localZeta_unc (μ : Measure ℂ) (f : ℂ → ℂ) (χ : ℂˣ →* ℂˣ) (s : ℂ) :
-    complexZeta μ f χ s = localZeta μ f χ s :=
-  complexZeta_eq_localZeta_impl μ f χ s (hm_complex_any μ)
 
 theorem realZeta_eq_localZeta_unc (μ : Measure ℝ) (f : ℝ → ℂ) (χ : ℝˣ →* ℂˣ) (s : ℂ) :
     realZeta μ f χ s = localZeta μ f χ s :=

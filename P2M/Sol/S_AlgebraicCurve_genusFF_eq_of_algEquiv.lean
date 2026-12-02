@@ -74,10 +74,6 @@ private def _root_.AlgebraicCurve.Place.congr (v : Place K F₁) : Place K F₂ 
 
 end Place
 p2m_export "AlgebraicCurve" "Place.congr"
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.congr_toValuationSubring (v : Place K F₁) :
-    (v.congr e).toValuationSubring = v.toValuationSubring.comap e.symm := rfl
-
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
 private theorem _root_.AlgebraicCurve.Place.mem_congr_iff (v : Place K F₁) (x : F₁) :

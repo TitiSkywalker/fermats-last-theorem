@@ -70,13 +70,6 @@ theorem glOf_symm_coe (g : GL (Fin 2) ℂ) : glOf (Matrix.of.symm (g : Matrix (F
 
 def regSet : Set (Fin 2 → Fin 2 → ℂ) := {A | (Matrix.of A).det ≠ 0}
 
-theorem isOpen_regSet : IsOpen regSet := by
-  have h : regSet = {A : Fin 2 → Fin 2 → ℂ | A 0 0 * A 1 1 - A 0 1 * A 1 0 ≠ 0} := by
-    ext A
-    simp only [regSet, Set.mem_setOf_eq, det_of_apply]
-  rw [h]
-  exact isOpen_ne_fun (by fun_prop) continuous_const
-
 theorem continuousOn_glOf : ContinuousOn glOf regSet := by
   rw [isEmbedding_glVal.continuousOn_iff]
   have hof : Continuous fun A : Fin 2 → Fin 2 → ℂ => Matrix.of A :=
@@ -125,10 +118,6 @@ theorem normSq_exp_mul_I (ξ : ℝ) : Complex.normSq (Complex.exp (ξ * Complex.
 theorem normSq_det_unitaryElt (ψ η ξ₁ ξ₂ : ℝ) :
     Complex.normSq ((unitaryElt ψ η ξ₁ ξ₂ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ).det = 1 := by
   rw [det_unitaryElt, map_pow, normSq_exp_mul_I, one_pow]
-
-theorem norm_det_unitaryElt (ψ η ξ₁ ξ₂ : ℝ) :
-    ‖((unitaryElt ψ η ξ₁ ξ₂ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ).det‖ = 1 := by
-  rw [det_unitaryElt, norm_pow, norm_exp_mul_I, one_pow]
 
 theorem conj_exp_mul_I (ξ : ℝ) : (starRingEnd ℂ) (Complex.exp (ξ * Complex.I)) = Complex.exp (-(ξ * Complex.I)) := by
   rw [← Complex.exp_conj, map_mul, Complex.conj_ofReal, Complex.conj_I, mul_neg]
@@ -562,8 +551,6 @@ theorem continuous_χc (R : ℝ) : Continuous (χc R) := by
 
 theorem χc_nonneg (R s : ℝ) : 0 ≤ χc R s := le_max_left _ _
 
-theorem χc_le_one (R s : ℝ) : χc R s ≤ 1 := max_le zero_le_one (min_le_left _ _)
-
 theorem χc_eq_one {R s : ℝ} (h : s ≤ R) : χc R s = 1 := by
   unfold χc
   rw [min_eq_left (by linarith), max_eq_right zero_le_one]
@@ -831,12 +818,6 @@ def kk (r : (ℝ × ℝ) × (ℝ × ℝ)) : GL (Fin 2) ℂ := unitaryElt r.1.1 r
 theorem continuous_kk : Continuous kk := by
   have h : kk = (fun q : ℝ × ℝ × ℝ × ℝ => unitaryElt q.1 q.2.1 q.2.2.1 q.2.2.2) ∘
       (fun r : (ℝ × ℝ) × (ℝ × ℝ) => (r.1.1, r.1.2, r.2.1, r.2.2)) := rfl
-  rw [h]
-  exact continuous_unitaryElt.comp (by fun_prop)
-
-theorem continuous_ka : Continuous ka := by
-  have h : ka = (fun q : ℝ × ℝ × ℝ × ℝ => unitaryElt q.1 q.2.1 q.2.2.1 q.2.2.2) ∘
-      (fun a : ℂ × ℂ => (a.1.re, a.1.im, a.2.re, a.2.im)) := rfl
   rw [h]
   exact continuous_unitaryElt.comp (by fun_prop)
 

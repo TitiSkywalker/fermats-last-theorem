@@ -140,10 +140,6 @@ noncomputable def lift (g : ∀ n, TruncatedWittVector p n S →+ P)
     (x : TruncatedWittVector p n S) : lift p S g hg (of p S n x) = g n x :=
   AddCommGroup.DirectLimit.lift_of _ _ _ _ _
 
-theorem hom_ext {f g : UnipotentWittCovector p S →+ P}
-    (h : ∀ (n : ℕ) (x : TruncatedWittVector p n S), f (of p S n x) = g (of p S n x)) : f = g :=
-  AddMonoidHom.ext fun z => UnipotentWittCovector.induction_on z h
-
 end Lift
 
 variable (p S) in
@@ -172,17 +168,6 @@ theorem verschiebung_iterate_of_le (h : n ≤ m) (y : TruncatedWittVector p m S)
     rw [Nat.succ_sub h, Function.iterate_succ_apply, verschiebung_of_succ, ih,
       TruncatedWittVector.truncate_truncate]
 
-theorem verschiebung_iterate_of (x : TruncatedWittVector p n S) :
-    (verschiebung p S)^[n] (of p S n x) = 0 := by
-  induction n with
-  | zero => rw [Function.iterate_zero_apply, of_zero_eq_zero]
-  | succ n ih => rw [Function.iterate_succ_apply, verschiebung_of_succ, ih]
-
-theorem exists_verschiebung_iterate_eq_zero (z : UnipotentWittCovector p S) :
-    ∃ n : ℕ, (verschiebung p S)^[n] z = 0 := by
-  obtain ⟨n, x, rfl⟩ := exists_of z
-  exact ⟨n, verschiebung_iterate_of x⟩
-
 theorem exists_of_eq_of_verschiebung_iterate_eq_zero {z : UnipotentWittCovector p S}
     (hz : (verschiebung p S)^[n] z = 0) : ∃ x : TruncatedWittVector p n S, of p S n x = z := by
   obtain ⟨m, y, rfl⟩ := exists_of z
@@ -202,14 +187,6 @@ theorem exists_of_eq_of_verschiebung_iterate_eq_zero {z : UnipotentWittCovector 
       simpa only [TruncatedWittVector.coeff_truncate, TruncatedWittVector.coeff_zero, Fin.castLE_mk,
         Fin.eta] using this)
   exact ⟨x, by rw [← hyy', ← hx, of_shiftLE]⟩
-
-theorem verschiebung_iterate_eq_zero_iff (z : UnipotentWittCovector p S) :
-    (verschiebung p S)^[n] z = 0 ↔ ∃ x : TruncatedWittVector p n S, of p S n x = z :=
-  ⟨exists_of_eq_of_verschiebung_iterate_eq_zero, by rintro ⟨x, rfl⟩; exact verschiebung_iterate_of x⟩
-
-theorem verschiebung_eq_zero_iff (z : UnipotentWittCovector p S) :
-    verschiebung p S z = 0 ↔ ∃ x : TruncatedWittVector p 1 S, of p S 1 x = z :=
-  verschiebung_iterate_eq_zero_iff (n := 1) z
 
 section Map
 
@@ -236,21 +213,10 @@ theorem map_map (f : S →+* T) (g : T →+* U) (z : UnipotentWittCovector p S) 
   induction z using UnipotentWittCovector.induction_on with
   | ih n x => rw [map_of, map_of, map_of, TruncWitt.map_map]
 
-theorem map_comp (f : S →+* T) (g : T →+* U) :
-    (map p g).comp (map p f) = map p (g.comp f) :=
-  AddMonoidHom.ext fun z => map_map f g z
-
 theorem map_verschiebung (f : S →+* T) (z : UnipotentWittCovector p S) :
     map p f (verschiebung p S z) = verschiebung p T (map p f z) := by
   induction z using UnipotentWittCovector.induction_on with
   | ih n x => rw [verschiebung_of, map_of, map_of, verschiebung_of, TruncWitt.map_verschiebung]
-
-theorem map_injective {f : S →+* T} (hf : Injective f) : Injective (map p f) := by
-  refine (injective_iff_map_eq_zero _).2 fun z hz => ?_
-  obtain ⟨n, x, rfl⟩ := exists_of z
-  rw [map_of] at hz
-  have hx : TruncWitt.map f x = 0 := of_injective n (by rw [hz, map_zero])
-  rw [TruncWitt.map_injective hf (hx.trans (map_zero _).symm), map_zero]
 
 end Map
 
@@ -287,10 +253,6 @@ theorem verschiebung_frobenius (z : UnipotentWittCovector p S) :
     rw [frobenius_of, verschiebung_of,
       TruncWitt.verschiebung_frobeniusFun (natCast_eq_zero_of_algebra R p S), map_zsmul]
 
-theorem frobenius_verschiebung_comm (z : UnipotentWittCovector p S) :
-    frobenius R p S (verschiebung p S z) = verschiebung p S (frobenius R p S z) := by
-  rw [frobenius_verschiebung, verschiebung_frobenius]
-
 variable (p S) in
 
 noncomputable def dieudonneDatum : DieudonneDatum (p : ℤ) (UnipotentWittCovector p S) where
@@ -304,14 +266,6 @@ noncomputable def dieudonneDatum : DieudonneDatum (p : ℤ) (UnipotentWittCovect
 
 @[simp] theorem dieudonneDatum_V_apply (z : UnipotentWittCovector p S) :
     (dieudonneDatum R p S).V z = verschiebung p S z := rfl
-
-theorem pow_nsmul_of (hS : (p : S) = 0) (x : TruncatedWittVector p n S) : p ^ n • of p S n x = 0 := by
-  rw [← map_nsmul, TruncWitt.pow_card_nsmul_eq_zero hS, map_zero]
-
-theorem exists_pow_nsmul_eq_zero (hS : (p : S) = 0) (z : UnipotentWittCovector p S) :
-    ∃ n : ℕ, p ^ n • z = 0 := by
-  obtain ⟨n, x, rfl⟩ := exists_of z
-  exact ⟨n, pow_nsmul_of hS x⟩
 
 theorem map_frobenius {T : Type w} [CommRing T] (R' : Type u') [CommRing R'] [CharP R' p]
     [Algebra R' T] (f : S →+* T) (z : UnipotentWittCovector p S) :
@@ -341,11 +295,6 @@ noncomputable def wKer (π : ℛ →+* A) : AddSubgroup (UnipotentWittCovector p
 
 variable {p} {π : ℛ →+* A}
 
-theorem mem_wKer_iff (z : UnipotentWittCovector p A) :
-    z ∈ wKer p π ↔ ∃ (n : ℕ) (x : TruncatedWittVector p n A),
-      x ∈ TruncWitt.fontaineKer p n π ∧ of p A n x = z :=
-  Iff.rfl
-
 theorem of_mem_wKer {x : TruncatedWittVector p n A} (hx : x ∈ TruncWitt.fontaineKer p n π) :
     of p A n x ∈ wKer p π :=
   ⟨n, x, hx, rfl⟩
@@ -360,18 +309,6 @@ theorem of_mem_wKer_iff (hp' : (p : ℛ) ∈ nonZeroDivisors ℛ)
     TruncWitt.shiftLE_mem_fontaineKer _ hy
   rw [hxy] at hy'
   exact TruncWitt.mem_fontaineKer_of_shiftLE_mem hp' hπ hπs (le_max_right m n) hy'
-
-theorem map_wKer_le {ℛ' : Type w} [CommRing ℛ'] {A' : Type u'} [CommRing A']
-    (f : ℛ →+* ℛ') (g : A →+* A') (π' : ℛ' →+* A') (hcomm : π'.comp f = g.comp π) :
-    (wKer p π).map (map p g) ≤ wKer p π' := by
-  rintro _ ⟨z, hz, rfl⟩
-  obtain ⟨n, x, hx, rfl⟩ := hz
-  exact ⟨n, TruncWitt.map g x, TruncWitt.map_mem_fontaineKer f g π' hcomm hx, (map_of g x).symm⟩
-
-theorem map_mem_wKer {ℛ' : Type w} [CommRing ℛ'] {A' : Type u'} [CommRing A']
-    (f : ℛ →+* ℛ') (g : A →+* A') (π' : ℛ' →+* A') (hcomm : π'.comp f = g.comp π)
-    {z : UnipotentWittCovector p A} (hz : z ∈ wKer p π) : map p g z ∈ wKer p π' :=
-  map_wKer_le f g π' hcomm ⟨z, hz, rfl⟩
 
 end WKer
 
@@ -393,14 +330,6 @@ variable {n : ℕ}
 @[simp] theorem toCovector_of (x : wittHom R p n A) :
     toCovector R p A (of R p A n x) = UnipotentWittCovector.of p A n x :=
   lift_of _ _ _
-
-theorem toCovector_injective : Injective (toCovector R p A) := by
-  refine (injective_iff_map_eq_zero _).2 fun z hz => ?_
-  obtain ⟨n, x, rfl⟩ := exists_of z
-  rw [toCovector_of] at hz
-  have : (x : TruncatedWittVector p n A) = 0 :=
-    UnipotentWittCovector.of_injective n (hz.trans (map_zero _).symm)
-  rw [show x = 0 from Subtype.ext this, map_zero]
 
 theorem toCovector_verschiebung (z : DieudonneModule R p A) :
     toCovector R p A (verschiebung R p A z) =
@@ -459,10 +388,6 @@ theorem eval_apply (f : A →ₐ[R] T) (z : DieudonneModule R p A) :
       UnipotentWittCovector.of p T n (TruncWitt.map f.toRingHom (x : TruncatedWittVector p n A)) := by
   rw [eval_apply, toCovector_of, UnipotentWittCovector.map_of]
 
-theorem eval_id (z : DieudonneModule R p A) : eval R p (AlgHom.id R A) z = toCovector R p A z := by
-  rw [eval_apply]
-  exact UnipotentWittCovector.map_id _
-
 theorem eval_convMul (f g : WithConv (A →ₐ[R] T)) (z : DieudonneModule R p A) :
     eval R p (f * g).ofConv z = eval R p f.ofConv z + eval R p g.ofConv z := by
   induction z using DieudonneModule.induction_on with
@@ -508,29 +433,11 @@ theorem map_comp_eval {T' : Type u'} [CommRing T'] [Algebra R T'] (g : T →ₐ[
   rw [AddMonoidHom.comp_apply, eval_apply, eval_apply, UnipotentWittCovector.map_map]
   rfl
 
-theorem map_eval {T' : Type u'} [CommRing T'] [Algebra R T'] (g : T →ₐ[R] T') (f : A →ₐ[R] T)
-    (z : DieudonneModule R p A) :
-    UnipotentWittCovector.map p g.toRingHom (eval R p f z) = eval R p (g.comp f) z :=
-  DFunLike.congr_fun (map_comp_eval g f) z
-
-theorem map_eval_ringHom {T' : Type u'} [CommRing T'] (g : T →+* T') (f : A →ₐ[R] T)
-    (z : DieudonneModule R p A) :
-    UnipotentWittCovector.map p g (eval R p f z) =
-      UnipotentWittCovector.map p (g.comp f.toRingHom) (toCovector R p A z) := by
-  rw [eval_apply, UnipotentWittCovector.map_map]
-
 theorem eval_comp_bialgHom {B : Type u'} [CommRing B] [Bialgebra R B] (φ : A →ₐc[R] B)
     (f : B →ₐ[R] T) (z : DieudonneModule R p A) :
     eval R p (f.comp (φ : A →ₐ[R] B)) z = eval R p f (map R p φ z) := by
   rw [eval_apply, eval_apply, toCovector_map, UnipotentWittCovector.map_map]
   rfl
-
-theorem eval_mem_wKer_of_mem_fontaineHodge {ℛ : Type u'} [CommRing ℛ] {ℛ' : Type v'} [CommRing ℛ']
-    (π : ℛ →+* A) (π' : ℛ' →+* T) (F : ℛ →+* ℛ') (f : A →ₐ[R] T)
-    (hcomm : π'.comp F = f.toRingHom.comp π) {z : DieudonneModule R p A}
-    (hz : z ∈ fontaineHodge R p π) : eval R p f z ∈ UnipotentWittCovector.wKer p π' :=
-  UnipotentWittCovector.map_mem_wKer F f.toRingHom π' hcomm
-    (toCovector_mem_wKer_of_mem_fontaineHodge hz)
 
 end Eval
 
@@ -542,26 +449,6 @@ variable (p : ℕ) [hp : Fact p.Prime] (S : Type v) [CommRing S]
 
 noncomputable def one : UnipotentWittCovector p S :=
   of p S 1 (TruncatedWittVector.mk p fun _ : Fin 1 => (1 : S))
-
-theorem of_one_ne_zero [Nontrivial S] : one p S ≠ 0 := by
-  intro h
-  have h1 := of_injective (p := p) (S := S) 1 (h.trans (map_zero _).symm)
-  have h2 := congrArg (TruncatedWittVector.coeff (0 : Fin 1)) h1
-  rw [TruncatedWittVector.coeff_mk, TruncatedWittVector.coeff_zero] at h2
-  exact one_ne_zero h2
-
-theorem verschiebung_one : verschiebung p S (one p S) = 0 :=
-  (verschiebung_eq_zero_iff _).2 ⟨_, rfl⟩
-
-theorem eval_coordinate_ne_zero (R : Type u) [CommRing R] [Nontrivial R] :
-    DieudonneModule.eval R p (AlgHom.id R (DieudonneModule.Examples.Ga R))
-      (DieudonneModule.of R p (DieudonneModule.Examples.Ga R) 1
-        ⟨TruncatedWittVector.mk p (fun _ : Fin 1 => DieudonneModule.Examples.coordinate R),
-          DieudonneModule.Examples.coordinate_mem_wittHom R p⟩) ≠ 0 := by
-  rw [DieudonneModule.eval_id]
-  intro h
-  exact DieudonneModule.Examples.of_coordinate_ne_zero R p (DieudonneModule.toCovector_injective
-    (h.trans (map_zero _).symm))
 
 end UnipotentWittCovector.Examples
 

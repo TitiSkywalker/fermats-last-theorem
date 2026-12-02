@@ -347,8 +347,6 @@ theorem iwasawa' (g : G) : ∃ (x : F) (a : Fin 2 → Fˣ), ∃ k ∈ iwasawaSet
 
 local notation "ρ" => rightTranslate2 p
 
-theorem rho_apply (h : G) (f : G → ℂ) : ρ h f = fun g => f (g * h) := rfl
-
 theorem rho_rho (h h' : G) (f : G → ℂ) : ρ h (ρ h' f) = ρ (h * h') f := by
   rw [rightTranslate2_mul]
   rfl
@@ -363,9 +361,6 @@ def cyc (w : G → ℂ) : Submodule ℂ (G → ℂ) :=
 theorem rho_mem_cyc_self (w : G → ℂ) (h : G) : ρ h w ∈ cyc p w :=
   Submodule.subset_span ⟨h, rfl⟩
 
-theorem self_mem_cyc (w : G → ℂ) : w ∈ cyc p w := by
-  simpa using rho_mem_cyc_self p w 1
-
 theorem rho_mem_cyc {w f : G → ℂ} (hf : f ∈ cyc p w) (h : G) : ρ h f ∈ cyc p w := by
   have hle : Submodule.map (ρ h) (cyc p w) ≤ cyc p w := by
     rw [cyc, Submodule.map_span_le]
@@ -374,11 +369,6 @@ theorem rho_mem_cyc {w f : G → ℂ} (hf : f ∈ cyc p w) (h : G) : ρ h f ∈ 
     rw [rho_rho]
     exact rho_mem_cyc_self p w _
   exact hle ⟨f, hf, rfl⟩
-
-theorem cyc_le_of_mem {w w' : G → ℂ} (h : w' ∈ cyc p w) : cyc p w' ≤ cyc p w := by
-  rw [cyc, Submodule.span_le]
-  rintro _ ⟨h', rfl⟩
-  exact rho_mem_cyc p h h'
 
 def diff (w : G → ℂ) : Submodule ℂ (G → ℂ) :=
   Submodule.span ℂ {D : G → ℂ | ∃ W' ∈ cyc p w, ∃ t : F,

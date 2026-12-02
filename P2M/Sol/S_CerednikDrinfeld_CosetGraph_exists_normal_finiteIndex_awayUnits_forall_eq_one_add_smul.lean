@@ -282,10 +282,6 @@ def awayRing {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) (r : ℕ) : Sub
     rintro x ⟨k, hk⟩
     exact ⟨k, by rw [smul_neg]; exact R.neg_mem hk⟩
 
-theorem mem_awayRing_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) (r : ℕ) (x : ℍ[ℚ, a, b]) :
-    x ∈ awayRing hR r ↔ ∃ k : ℕ, ((r ^ k : ℕ) : ℚ) • x ∈ R :=
-  Iff.rfl
-
 theorem mem_awayRing_of_mem {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) (r : ℕ) {x : ℍ[ℚ, a, b]}
     (hx : x ∈ R) : x ∈ awayRing hR r :=
   ⟨0, by rw [pow_zero, Nat.cast_one, one_smul]; exact hx⟩

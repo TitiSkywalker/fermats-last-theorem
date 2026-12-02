@@ -196,8 +196,6 @@ def red : ↥W →+* LaurentSeries (ZMod p) where
     have hy' := h'.1
     field_simp
 
-theorem red_apply (f : ↥W) : red p F₀ W hW f = redFun p F₀ W hW f := rfl
-
 theorem p_inv_notMem : ((p : ℕ) : ↥F₀)⁻¹ ∉ W := by
   intro h
   obtain ⟨x, y, hy, hxy⟩ := (hW _).mp h

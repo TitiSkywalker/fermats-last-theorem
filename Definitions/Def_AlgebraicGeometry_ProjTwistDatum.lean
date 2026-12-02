@@ -47,12 +47,6 @@ theorem awayMap_ratio_mul (i i' j : Fin (N + 1)) :
   simp only [OneMemClass.coe_one, one_mul, Submonoid.coe_mul]
   ring
 
-theorem awayMap_ratio_mul_swap (i i' : Fin (N + 1)) :
-    awayMap 𝒜 (X_mem_one A N i') rfl (ratio A N i i')
-        * awayMap 𝒜 (X_mem_one A N i) (mul_comm (X i) (X i') : (X i * X i' : S) = X i' * X i) (ratio A N i' i)
-      = 1 := by
-  rw [awayMap_ratio_mul, ratio_self, map_one]
-
 end AlgebraicGeometry.ProjSpace
 
 namespace AlgebraicGeometry
@@ -92,9 +86,6 @@ def twistSections (m : ℕ) (U : X.Opens) : AddSubgroup (∀ i : Fin (N + 1), Γ
   neg_mem' := by
     intro g hg i j
     simp only [Pi.neg_apply, map_neg, hg i j, mul_neg]
-
-theorem mem_twistSections {m : ℕ} {U : X.Opens} (g : ∀ i : Fin (N + 1), Γ(X, U ⊓ pullbackChart φ i)) :
-    g ∈ twistSections φ m U ↔ TwistCompat φ m U g := Iff.rfl
 
 theorem smul_mem_twistSections {m : ℕ} {U : X.Opens} (a : Γ(X, U)) {g : ∀ i, Γ(X, U ⊓ pullbackChart φ i)}
     (hg : g ∈ twistSections φ m U) :
@@ -179,10 +170,6 @@ def twistObj.equivSections (π : X ⟶ Spec (.of A)) (φ : X ⟶ Proj (MvPolynom
 
 instance twistObj.addCommGroup (π : X ⟶ Spec (.of A)) (φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)) (m : ℕ) (U : X.Opens) : AddCommGroup (twistObj π φ m U) :=
   (twistObj.equivSections π φ m U).addCommGroup
-
-theorem twistObj.val_injective {π : X ⟶ Spec (.of A)} {φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)} {m : ℕ} {U : X.Opens} :
-    Function.Injective (twistObj.val (π := π) (φ := φ) (m := m) (U := U)) :=
-  fun _ _ h => twistObj.ext h
 
 instance twistObj.moduleSections (π : X ⟶ Spec (.of A)) (φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)) (m : ℕ) (U : X.Opens) : Module Γ(X, U) (twistObj π φ m U) where
   smul a g := ⟨fun i => restrictFun inf_le_left a * g.val i, smul_mem_twistSections φ a g.compat⟩
@@ -369,12 +356,6 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
     {U : X.Opens} (a : Γ(X, U)) (g : (twist π φ m).obj U) (i : Fin (N + 1)) :
     (a • g : twistObj π φ m U).val i = restrictFun inf_le_left a * (g : twistObj π φ m U).val i := rfl
 
-theorem twist_algebraMap_smul_val {π : X ⟶ Spec (.of A)} {φ : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) A)} {m : ℕ}
-    {U : X.Opens} (r : A) (g : (twist π φ m).obj U) (i : Fin (N + 1)) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom π U
-    (r • g : twistObj π φ m U).val i = restrictFun inf_le_left (algebraMap A (Γ(X, U) : Type u) r) * (g : twistObj π φ m U).val i :=
-  rfl
-
 end AlgebraicGeometry.ProjSpace
 
 namespace AlgebraicGeometry.ProjSpace
@@ -509,10 +490,6 @@ def twistGradedModule (π : X ⟶ Spec (.of A)) : ProjSpaceCech.GradedModule A N
   xMul_mem_grade j d f hf := twistXMul_mem φ π j d f hf
   xMul_comm j k := twistXMul_comm φ π j k
 
-theorem twistGradedModule_M (π : X ⟶ Spec (.of A)) : (twistGradedModule φ π).M = twistFam π φ := rfl
-theorem twistGradedModule_grade (π : X ⟶ Spec (.of A)) (d : ℤ) : (twistGradedModule φ π).grade d = twistGrade φ π d := rfl
-theorem twistGradedModule_xMul (π : X ⟶ Spec (.of A)) (j : Fin (N + 1)) : (twistGradedModule φ π).xMul j = twistXMul φ π j := rfl
-
 def twistGradeToObj (π : X ⟶ Spec (.of A)) {d : ℤ} (hd : 0 ≤ d) (f : twistFam π φ) (hf : f ∈ twistGrade φ π d) : twistObj π φ d.toNat ⊤ :=
   ⟨f d, hf.2.2 hd⟩
 
@@ -538,9 +515,6 @@ variable {A : Type u} [CommRing A] {N : ℕ} {X : Scheme.{u}}
 theorem isUnit_restrictFun_frameUnit (i i' : Fin (N + 1)) :
     IsUnit (restrictFun (pullbackOverlap_le_left φ i i') (frameUnit φ i i')) :=
   ⟨⟨_, _, frameUnit_mul_swap φ i i', by rw [mul_comm]; exact frameUnit_mul_swap φ i i'⟩, rfl⟩
-
-theorem pullbackChart_eq_stdCoverPullback_U [IsAffineHom φ] (i : Fin (N + 1)) :
-    pullbackChart φ i = (ProjSpace.stdCoverPullback φ).U ⟨i⟩ := rfl
 
 theorem isAffineOpen_pullbackChart [IsAffineHom φ] (i : Fin (N + 1)) : IsAffineOpen (pullbackChart φ i) :=
   ((ProjSpace.stdCover A N).isAffineOpen ⟨i⟩).preimage φ

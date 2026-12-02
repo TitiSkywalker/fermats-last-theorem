@@ -710,10 +710,6 @@ noncomputable def algHomEquivStep (j : Fin (flag.n + 1)) :
   Equiv.ofBijective (toStep p q A hA C m flag j)
     ⟨toStep_injective p q A hA C m flag j, toStep_surjective p q A hA C m flag j⟩
 
-theorem natCard_algHom_eq_natCard_step (j : Fin (flag.n + 1)) :
-    Nat.card (flag.G j →ₐ[ℤ] AlgebraicClosure ℚ) = Nat.card ↥(flag.genericStep j) :=
-  Nat.card_congr (algHomEquivStep p q A hA C m flag j)
-
 theorem finite_algHom_algebraicClosure (j : Fin (flag.n + 1)) :
     Finite (flag.G j →ₐ[ℤ] AlgebraicClosure ℚ) :=
   haveI := finite_genericStep p q A hA C m flag j

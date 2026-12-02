@@ -35,9 +35,6 @@ theorem rot_zero : rot 0 = 1 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [rot]
 
-theorem secM_mul_rot_zero (ζ : ℂ) : secM ζ * rot 0 = secM ζ := by
-  rw [rot_zero, mul_one]
-
 theorem secM_mul_matH (ζ : ℂ) : secM ζ * matH = -secM ζ + (2 * ζ.im) • e00 := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [secM, matH, e00, Matrix.mul_apply, Fin.sum_univ_two] <;> ring

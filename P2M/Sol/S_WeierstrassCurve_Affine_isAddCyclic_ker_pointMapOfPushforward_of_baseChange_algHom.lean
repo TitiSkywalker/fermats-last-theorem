@@ -53,15 +53,6 @@ p2m_open_scoped "Polynomial.Bivariate P2MW.S_WeierstrassCurve_Affine_isAddCyclic
 
 variable {F : Type*} [Field F] {W : Affine F}
 
-theorem S13_ofHeightOneSpectrum_injective {R : Type*} [CommRing R] [IsDedekindDomain R]
-    [Algebra R W.FunctionField] [IsFractionRing R W.FunctionField] [Algebra F R]
-    [IsScalarTower F R W.FunctionField] :
-    Function.Injective (AlgebraicCurve.Place.ofHeightOneSpectrum (K := F) (R := R) (F := W.FunctionField)) := by
-  intro w₁ w₂ h
-  refine HeightOneSpectrum.eq_of_valuation_isEquiv_valuation (K := W.FunctionField) ?_
-  rw [Valuation.isEquiv_iff_valuationSubring]
-  exact congrArg AlgebraicCurve.Place.toValuationSubring h
-
 namespace CoordinateRing
 p2m_export "WeierstrassCurve.Affine.CoordinateRing" "XYIdeal quotientXYIdealEquiv XClass_ne_zero YClass mk map basis_apply map_injective map_mk exists_smul_basis_eq XClass smul_basis_mul_Y YClass_ne_zero isDedekindDomain exists_eq_XYIdeal XYIdeal_isMaximal XYIdeal_ne_bot"
 p2m_open "WeierstrassCurve.Affine.CoordinateRing~evalAt"
@@ -193,12 +184,6 @@ def placeOfEquation {x y : F} (h : W.Equation x y) :
     AlgebraicCurve.Place F W.FunctionField :=
   AlgebraicCurve.Place.ofHeightOneSpectrum (heightOneSpectrumOfEquation h)
 
-theorem placeOfEquation_injective {x₁ y₁ x₂ y₂ : F} (h₁ : W.Equation x₁ y₁)
-    (h₂ : W.Equation x₂ y₂) (h : placeOfEquation h₁ = placeOfEquation h₂) :
-    x₁ = x₂ ∧ y₁ = y₂ :=
-  eq_of_XYIdeal_eq h₂
-    (congrArg HeightOneSpectrum.asIdeal (S13_ofHeightOneSpectrum_injective h))
-
 theorem isFinitePlace_placeOfEquation {x y : F} (h : W.Equation x y) :
     IsFinitePlace (placeOfEquation h) := fun r =>
   (heightOneSpectrumOfEquation h).valuation_le_one r
@@ -300,16 +285,8 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushfor
 @[scoped simp]
 theorem placeOfPoint_zero : placeOfPoint (.zero : W.Point) = InfinitePlace.place := rfl
 
-theorem placeOfPoint_zero' : placeOfPoint (0 : W.Point) = InfinitePlace.place := rfl
-
 theorem placeOfPoint_injective : Function.Injective (placeOfPoint (W := W)) :=
   (pointEquivPlace (W := W)).injective
-
-theorem placeOfPoint_surjective (_hΔ : W.Δ ≠ 0) : Function.Surjective (placeOfPoint (W := W)) :=
-  (pointEquivPlace (W := W)).surjective
-
-theorem placeOfPoint_surjective' : Function.Surjective (placeOfPoint (W := W)) :=
-  (pointEquivPlace (W := W)).surjective
 
 end CentredGate
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace"
@@ -383,19 +360,6 @@ p2m_export "WeierstrassCurve.Affine.IsogenyEndDatum" "normFormulaAlong_auto"
 private def _root_.WeierstrassCurve.Affine.IsogenyEndDatum.pointEnd' (D : IsogenyEndDatum W) : AddMonoid.End W.Point := D.pointEnd D.normFormulaAlong_auto
 
 p2m_export "WeierstrassCurve.Affine.IsogenyEndDatum" "pointEnd'"
-theorem pointEnd_eq_pointEnd' (D : IsogenyEndDatum W) (hN : NormFormulaAlong F D.ι D.hfin) :
-    D.pointEnd hN = D.pointEnd' := rfl
-
-theorem pointEnd'_apply (D : IsogenyEndDatum W) (P : W.Point) :
-    D.pointEnd' P = genusOnePic0Equiv W
-      (Pic0.pushforwardAlongHom D.ι D.hι D.hfin D.normFormulaAlong_auto (pointClass P)) :=
-  pointEnd_apply D _ P
-
-theorem pointEnd'_eq_of_seam (D : IsogenyEndDatum W) (g : W.Point → W.Point) (hg0 : g 0 = 0)
-    (hg : ∀ P, (placeOfPoint P).restrictAlong D.ι D.hι = placeOfPoint (g P)) (P : W.Point) :
-    D.pointEnd' P = g P :=
-  pointEnd_eq_of_seam D _ g hg0 hg P
-
 end IsogenyEndDatum
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
 
@@ -426,33 +390,6 @@ section SinglePlace
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
-theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
-theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
-
 end SinglePlace
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
 end Place
@@ -470,24 +407,6 @@ p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~mem_iff_ord_n
 section MoreSinglePlace
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem min_ord_le_ord_add {f g : F} (hfg : f + g ≠ 0) :
-    min (v.ord f) (v.ord g) ≤ v.ord (f + g) := by
-  rcases eq_or_ne f 0 with rfl | hf
-  · simp
-  rcases eq_or_ne g 0 with rfl | hg
-  · simp
-  have h1 : v.adicValuation (f + g) ≤ max (v.adicValuation f) (v.adicValuation g) :=
-    Valuation.map_add _ f g
-  have hje : v.adicValuation (f + g) ≠ 0 := v.adicValuation_ne_zero hfg
-  rcases max_cases (v.adicValuation f) (v.adicValuation g) with ⟨hmax, -⟩ | ⟨hmax, -⟩ <;>
-    rw [hmax] at h1
-  · have h2 := (WithZero.log_le_log hje (v.adicValuation_ne_zero hf)).mpr h1
-    simp only [ord]
-    omega
-  · have h2 := (WithZero.log_le_log hje (v.adicValuation_ne_zero hg)).mpr h1
-    simp only [ord]
-    omega
-
 private theorem _root_.AlgebraicCurve.Place.isRational_of_deg_eq_one (h : v.deg = 1) : v.IsRational := by
   intro x
   have hbot : (⊥ : Subalgebra K v.ResidueField) = ⊤ :=
@@ -498,13 +417,6 @@ private theorem _root_.AlgebraicCurve.Place.isRational_of_deg_eq_one (h : v.deg 
   exact Algebra.mem_bot.mp hx
 
 p2m_export "AlgebraicCurve.Place" "isRational_of_deg_eq_one"
-
-theorem evalAt_div (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring)
-    (hg : g ≠ 0) (hg0 : v.ord g = 0) :
-    v.evalAt (f / g) = v.evalAt f / v.evalAt g := by
-  have hginv : g⁻¹ ∈ v.toValuationSubring :=
-    v.mem_of_ord_nonneg (inv_ne_zero hg) (by rw [v.ord_inv, hg0]; exact neg_nonneg.mpr le_rfl)
-  rw [div_eq_mul_inv, v.evalAt_mul hv hf hginv, v.evalAt_inv hv hg hg0, div_eq_mul_inv]
 
 end MoreSinglePlace
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
@@ -597,11 +509,6 @@ section RationalPlaceOfEquation
 variable {F : Type*} [Field F] [DecidableEq F] {W : Affine F} [W.IsElliptic]
   [GenusOnePlaceGate W] [GenusOnePlaceGate.IsCentred W] [IsDedekindDomain W.CoordinateRing]
 
-theorem isRational_placeOfEquation {r s : F} (hrs : W.Equation r s) : (placeOfEquation hrs).IsRational := by
-  apply (placeOfEquation hrs).isRational_of_deg_eq_one
-  rw [← placeOfPoint_some (equation_iff_nonsingular.mp hrs)]
-  exact GenusOnePlaceGate.deg_eq_one _
-
 end RationalPlaceOfEquation
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
 end WeierstrassCurve.Affine
@@ -653,13 +560,6 @@ private theorem _root_.PeriodPair.kw_toPoint_add (hD : L.DiscriminantNeZero) (z 
 
 p2m_export "PeriodPair" "kw_toPoint_add"
 
-theorem kw_toPoint_surjective (hD : L.DiscriminantNeZero) : Function.Surjective (L.toPoint hD) :=
-  (L.isUniformization_toPoint hD).2.1
-
-theorem kw_toPoint_eq_zero_iff (hD : L.DiscriminantNeZero) (z : ℂ) :
-    L.toPoint hD z = 0 ↔ z ∈ L.lattice :=
-  ⟨(L.isUniformization_toPoint hD).2.2 z, fun hz => L.toPoint_of_mem hD hz⟩
-
 scoped instance kw_instIsElliptic : L.weierstrassCurve.IsElliptic :=
   ⟨isUnit_iff_ne_zero.mpr L.kw_discriminantNeZero.weierstrassCurve_Δ_ne_zero⟩
 
@@ -696,31 +596,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushfor
 
 section ToPointLemmas
 
-theorem toPoint_add_mem (h : L.DiscriminantNeZero) (z : ℂ) {l : ℂ} (hl : l ∈ L.lattice) :
-    L.toPoint h (z + l) = L.toPoint h z := by
-  by_cases hz : z ∈ L.lattice
-  · rw [L.toPoint_of_mem h hz, L.toPoint_of_mem h (add_mem hz hl)]
-  · have hzl : z + l ∉ L.lattice := fun hmem => hz (by simpa using sub_mem hmem hl)
-    rw [L.toPoint_of_notMem h hz, L.toPoint_of_notMem h hzl]
-    have hP : ℘[L] (z + l) = ℘[L] z := L.weierstrassP_add_coe z ⟨l, hl⟩
-    have hP' : ℘'[L] (z + l) = ℘'[L] z := L.derivWeierstrassP_add_coe z ⟨l, hl⟩
-    simp only [WeierstrassCurve.Affine.Point.some.injEq]
-    exact ⟨hP, by rw [hP']⟩
-
-theorem toPoint_neg (h : L.DiscriminantNeZero) (z : ℂ) :
-    L.toPoint h (-z) = -L.toPoint h z := by
-  by_cases hz : z ∈ L.lattice
-  · rw [L.toPoint_of_mem h hz, L.toPoint_of_mem h (neg_mem hz)]; rfl
-  · have hnz : -z ∉ L.lattice := fun hmem => hz (by simpa using neg_mem hmem)
-    rw [L.toPoint_of_notMem h hz, L.toPoint_of_notMem h hnz,
-      WeierstrassCurve.Affine.Point.neg_some]
-    simp only [WeierstrassCurve.Affine.Point.some.injEq]
-    refine ⟨L.weierstrassP_neg z, ?_⟩
-    rw [L.derivWeierstrassP_neg]
-    show -℘'[L] z / 2 = L.weierstrassCurve.toAffine.negY (℘[L] z) (℘'[L] z / 2)
-    rw [WeierstrassCurve.Affine.negY, weierstrassCurve_a₁, weierstrassCurve_a₃]
-    ring
-
 end ToPointLemmas
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
 
@@ -734,67 +609,6 @@ private theorem _root_.PeriodPair.apply_eq_apply_of_continuous_of_mapsTo_lattice
   exact inferInstanceAs (DiscreteTopology L.lattice)
 
 p2m_export "PeriodPair" "apply_eq_apply_of_continuous_of_mapsTo_lattice"
-
-theorem exists_smul_mem_and_apply_eq_of_forall_sub_mem (L' : PeriodPair) {F : ℂ → ℂ}
-    (hF : Differentiable ℂ F)
-    (hper : ∀ l ∈ L.lattice, ∀ z, F (z + l) - F z ∈ L'.lattice) :
-    ∃ α : ℂ, (∀ l ∈ L.lattice, α * l ∈ L'.lattice) ∧ ∀ z, F z = F 0 + α * z := by
-
-  have hFc : Continuous F := hF.continuous
-  have hconst : ∀ l ∈ L.lattice, ∀ z, F (z + l) - F z = F l - F 0 := by
-    intro l hl z
-    have h := L'.apply_eq_apply_of_continuous_of_mapsTo_lattice
-      (f := fun u => F (u + l) - F u)
-      ((hFc.comp (continuous_id.add continuous_const)).sub hFc) (hper l hl) z 0
-    simpa using h
-
-  have hadd : ∀ z w, F (z + w) = F z + F w - F 0 := by
-    intro z w
-    have hper' : ∀ l ∈ L.lattice, ∀ u,
-        (fun u => F (u + w) - F u) (u + l) = (fun u => F (u + w) - F u) u := by
-      intro l hl u
-      have h1 := hconst l hl (u + w)
-      have h2 := hconst l hl u
-      rw [show u + w + l = u + l + w by ring] at h1
-      simp only
-      linear_combination h1 - h2
-    have h := L.apply_eq_apply_of_differentiable_of_forall_periodic
-      (f := fun u => F (u + w) - F u)
-      ((hF.comp (differentiable_id.add_const w)).sub hF) hper' z 0
-    simp only [zero_add] at h
-    linear_combination h
-
-  set α : ℂ := deriv F 0 with hα
-  have hderiv : ∀ z, deriv F z = α := by
-    intro z
-    have hfun : (fun w => F (z + w)) = fun w => F w + (F z - F 0) := by
-      funext w
-      rw [hadd z w]; ring
-    have h1 : deriv (fun w => F (z + w)) 0 = deriv F z := by
-      rw [deriv_comp_const_add]
-      simp
-    have h2 : deriv (fun w => F w + (F z - F 0)) 0 = deriv F 0 := by
-      rw [deriv_add_const]
-    rw [← h1, hfun, h2]
-
-  have haffine : ∀ z, F z = F 0 + α * z := by
-    have hG : Differentiable ℂ fun z => F z - α * z :=
-      hF.sub (differentiable_id.const_mul α)
-    have hG' : ∀ z, deriv (fun z => F z - α * z) z = 0 := by
-      intro z
-      have hd : HasDerivAt (fun z => F z - α * z) (deriv F z - α * 1) z :=
-        (hF z).hasDerivAt.sub ((hasDerivAt_id z).const_mul α)
-      rw [hd.deriv, hderiv z]
-      ring
-    intro z
-    have h := is_const_of_deriv_eq_zero hG hG' z 0
-    simp only [mul_zero, sub_zero] at h
-    linear_combination h
-
-  refine ⟨α, fun l hl => ?_, haffine⟩
-  have h := hper l hl 0
-  rw [zero_add, haffine l] at h
-  simpa using h
 
 end Isogeny
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
@@ -828,10 +642,6 @@ private theorem _root_.PeriodPair.scale_lattice : (L.scale α).lattice = Submodu
   · rintro ⟨w, hw | hw, rfl⟩ <;> simp [hw]
 
 p2m_export "PeriodPair" "scale_lattice"
-theorem mem_scale_lattice_iff {z : ℂ} :
-    z ∈ (L.scale α).lattice ↔ ∃ l ∈ L.lattice, z = (α : ℂ) * l := by
-  rw [scale_lattice, Submodule.mem_map]; simp only [mulLeftZ_apply]; tauto
-
 private def _root_.PeriodPair.scaleLatticeEquiv : L.lattice ≃ₗ[ℤ] (L.scale α).lattice :=
   (Submodule.equivMapOfInjective (mulLeftZ (α : ℂ))
     (fun _ _ h => mul_left_cancel₀ α.ne_zero (by simpa using h)) L.lattice).trans
@@ -848,37 +658,6 @@ section Homogeneity
 
 variable (α : ℂˣ)
 
-theorem G_scale (n : ℕ) : (L.scale α).G n = ((α : ℂ) ^ n)⁻¹ * L.G n := by
-  unfold G
-  rw [← (L.scaleLatticeEquiv α).toEquiv.tsum_eq]
-  simp only [LinearEquiv.coe_toEquiv, scaleLatticeEquiv_apply, mul_pow, mul_inv]
-  exact tsum_mul_left
-
-theorem g₂_scale : (L.scale α).g₂ = ((α : ℂ) ^ 4)⁻¹ * L.g₂ := by
-  unfold g₂; rw [G_scale]; ring
-
-theorem g₃_scale : (L.scale α).g₃ = ((α : ℂ) ^ 6)⁻¹ * L.g₃ := by
-  unfold g₃; rw [G_scale]; ring
-
-theorem discriminant_scale :
-    (L.scale α).g₂ ^ 3 - 27 * (L.scale α).g₃ ^ 2
-      = ((α : ℂ) ^ 12)⁻¹ * (L.g₂ ^ 3 - 27 * L.g₃ ^ 2) := by
-  rw [g₂_scale, g₃_scale]; ring
-
-theorem g₂_cubed_scale : (L.scale α).g₂ ^ 3 = ((α : ℂ) ^ 12)⁻¹ * L.g₂ ^ 3 := by
-  rw [g₂_scale, mul_pow, inv_pow, ← pow_mul]
-
-theorem jLattice_scale : (L.scale α).jLattice = L.jLattice := by
-  have hα : ((α : ℂ) ^ 12)⁻¹ ≠ 0 := inv_ne_zero (pow_ne_zero _ α.ne_zero)
-  unfold jLattice
-  rw [discriminant_scale, g₂_cubed_scale, mul_left_comm (1728 : ℂ), mul_div_mul_left _ _ hα]
-
-theorem discriminantNeZero_scale_iff :
-    (L.scale α).DiscriminantNeZero ↔ L.DiscriminantNeZero := by
-  unfold DiscriminantNeZero
-  rw [discriminant_scale]
-  simp only [mul_ne_zero_iff, and_iff_right (inv_ne_zero (pow_ne_zero 12 α.ne_zero))]
-
 end Homogeneity
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
 
@@ -892,30 +671,10 @@ private def latticeEquivOfEq (h : L.lattice = L'.lattice) : L.lattice ≃ L'.lat
   left_inv _ := rfl
   right_inv _ := rfl
 
-theorem G_eq_of_lattice_eq (h : L.lattice = L'.lattice) (n : ℕ) : L.G n = L'.G n :=
-  (latticeEquivOfEq h).tsum_eq fun l => ((l : ℂ) ^ n)⁻¹
-
-theorem g₂_eq_of_lattice_eq (h : L.lattice = L'.lattice) : L.g₂ = L'.g₂ := by
-  unfold g₂; rw [G_eq_of_lattice_eq h]
-
-theorem g₃_eq_of_lattice_eq (h : L.lattice = L'.lattice) : L.g₃ = L'.g₃ := by
-  unfold g₃; rw [G_eq_of_lattice_eq h]
-
-theorem jLattice_eq_of_lattice_eq (h : L.lattice = L'.lattice) : L.jLattice = L'.jLattice := by
-  unfold jLattice; rw [g₂_eq_of_lattice_eq h, g₃_eq_of_lattice_eq h]
-
 end LatticeDependence
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
 
 section Gates
-
-theorem gate_scale_mul (α β : ℂˣ) :
-    ((L.scale α).scale β).lattice = (L.scale (β * α)).lattice := by
-  ext z
-  simp only [mem_scale_lattice_iff, Units.val_mul]
-  constructor
-  · rintro ⟨-, ⟨l, hl, rfl⟩, rfl⟩; exact ⟨l, hl, (mul_assoc _ _ _).symm⟩
-  · rintro ⟨l, hl, rfl⟩; exact ⟨(α : ℂ) * l, ⟨l, hl, rfl⟩, mul_assoc _ _ _⟩
 
 end Gates
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine"
@@ -934,9 +693,6 @@ private def _root_.PeriodPair.kw_toPointHom : ℂ →+ (L.weierstrassCurve.toAff
   map_add' := L.kw_toPoint_add L.kw_discriminantNeZero
 
 p2m_export "PeriodPair" "kw_toPointHom"
-theorem kw_toPointHom_apply (z : ℂ) :
-    L.kw_toPointHom z = L.toPoint L.kw_discriminantNeZero z := rfl
-
 private theorem _root_.PeriodPair.kw_ker_toPointHom :
     L.kw_toPointHom.ker = L.lattice.toAddSubgroup := by
   ext z
@@ -952,10 +708,6 @@ private def _root_.PeriodPair.kw_toPointAddEquiv : (ℂ ⧸ L.lattice.toAddSubgr
     (L.kw_isUniformization).2.1 L.kw_ker_toPointHom.symm
 
 p2m_export "PeriodPair" "kw_toPointAddEquiv"
-theorem kw_toPointAddEquiv_mk (z : ℂ) :
-    L.kw_toPointAddEquiv (QuotientAddGroup.mk z) = L.toPoint L.kw_discriminantNeZero z :=
-  rfl
-
 scoped instance kw_infinite_quotientLattice : Infinite (ℂ ⧸ L.lattice.toAddSubgroup) := by
   rw [← not_finite_iff_infinite]; intro hfin
   haveI : Countable L.lattice.toAddSubgroup :=
@@ -978,17 +730,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushfor
 
 namespace ModularCurve
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.mem_iff_ord_nonneg P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve PeriodPair P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.PeriodPair"
-
-def KwD5BetweenCurvesHoloLift : Prop :=
-  ∀ (L L' : PeriodPair)
-    [L.weierstrassCurve.IsElliptic] [WeierstrassCurve.Affine.GenusOnePlaceGate L.weierstrassCurve] [WeierstrassCurve.Affine.GenusOnePlaceGate.IsCentred L.weierstrassCurve] [WeierstrassCurve.Affine.AbelTheorem L.weierstrassCurve] [L'.weierstrassCurve.IsElliptic] [WeierstrassCurve.Affine.GenusOnePlaceGate L'.weierstrassCurve] [WeierstrassCurve.Affine.GenusOnePlaceGate.IsCentred L'.weierstrassCurve] [WeierstrassCurve.Affine.AbelTheorem L'.weierstrassCurve]
-    (ι'' : L'.weierstrassCurve.toAffine.FunctionField →ₐ[ℂ]
-      L.weierstrassCurve.toAffine.FunctionField)
-    (hι'' : ι''.toRingHom.IsIntegral) (hfin'' : FiniteAlong ℂ ι''),
-    ∃ (F : ℂ → ℂ), Differentiable ℂ F ∧ F 0 ∈ L'.lattice ∧
-      ∀ z, L'.kw_toPointHom (F z)
-        = (pointMapOfPushforward ι'' hι'' hfin''
-            (normFormulaAlong_of_elliptic ι'' hfin'')) (L.kw_toPointHom z)
 
 end ModularCurve
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.PeriodPair"
@@ -4033,28 +3774,6 @@ end FGFieldDescentMint
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.PeriodPair P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.ModularCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve.Place P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve"
 section BaseChangeMint
 
-def KwD5BetweenCurvesFFSeamBaseChange : Prop :=
-  ∀ (R₀ : Type) [Field R₀]
-    (E₀ E₀' : WeierstrassCurve R₀) [E₀.IsElliptic] [E₀'.IsElliptic]
-    (F F' : Type) [Field F] [Field F'] [Algebra R₀ F] [Algebra R₀ F']
-    [DecidableEq F] [DecidableEq F'] [IsAlgClosed F] [IsAlgClosed F']
-    [CharZero F] [CharZero F']
-    [(E₀⁄F).IsElliptic] [WeierstrassCurve.Affine.GenusOnePlaceGate (E₀⁄F).toAffine] [WeierstrassCurve.Affine.GenusOnePlaceGate.IsCentred (E₀⁄F).toAffine] [WeierstrassCurve.Affine.AbelTheorem (E₀⁄F).toAffine] [(E₀'⁄F).IsElliptic] [WeierstrassCurve.Affine.GenusOnePlaceGate (E₀'⁄F).toAffine] [WeierstrassCurve.Affine.GenusOnePlaceGate.IsCentred (E₀'⁄F).toAffine] [WeierstrassCurve.Affine.AbelTheorem (E₀'⁄F).toAffine] [(E₀⁄F').IsElliptic] [WeierstrassCurve.Affine.GenusOnePlaceGate (E₀⁄F').toAffine] [WeierstrassCurve.Affine.GenusOnePlaceGate.IsCentred (E₀⁄F').toAffine] [WeierstrassCurve.Affine.AbelTheorem (E₀⁄F').toAffine] [(E₀'⁄F').IsElliptic] [WeierstrassCurve.Affine.GenusOnePlaceGate (E₀'⁄F').toAffine] [WeierstrassCurve.Affine.GenusOnePlaceGate.IsCentred (E₀'⁄F').toAffine] [WeierstrassCurve.Affine.AbelTheorem (E₀'⁄F').toAffine]
-    (_σ : F →ₐ[R₀] F')
-    (ι₀ : (E₀'⁄F).toAffine.FunctionField →ₐ[F] (E₀⁄F).toAffine.FunctionField)
-    (hι₀ : ι₀.toRingHom.IsIntegral) (hfin₀ : FiniteAlong F ι₀)
-    (N : ℕ) [NeZero N],
-    IsAddCyclic (AddMonoidHom.ker
-      (pointMapOfPushforward ι₀ hι₀ hfin₀ (normFormulaAlong_of_elliptic ι₀ hfin₀))) →
-    Nat.card (AddMonoidHom.ker
-      (pointMapOfPushforward ι₀ hι₀ hfin₀ (normFormulaAlong_of_elliptic ι₀ hfin₀))) = N →
-    ∃ (ι₁ : (E₀'⁄F').toAffine.FunctionField →ₐ[F'] (E₀⁄F').toAffine.FunctionField)
-      (hι₁ : ι₁.toRingHom.IsIntegral) (hfin₁ : FiniteAlong F' ι₁),
-      IsAddCyclic (AddMonoidHom.ker
-        (pointMapOfPushforward ι₁ hι₁ hfin₁ (normFormulaAlong_of_elliptic ι₁ hfin₁))) ∧
-      Nat.card (AddMonoidHom.ker
-        (pointMapOfPushforward ι₁ hι₁ hfin₁ (normFormulaAlong_of_elliptic ι₁ hfin₁))) = N
-
 end BaseChangeMint
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.PeriodPair P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.ModularCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve.Place P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve"
 
@@ -5021,74 +4740,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushfor
 end BetweenCurvesTensor
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.PeriodPair P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.ModularCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve.Place P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve"
 
-theorem kw_surge_hgf4_hBC_proved : KwD5BetweenCurvesFFSeamBaseChange := by
-  have _ := kw_surge_hgf4_hBC_axiomAnchor
-  intro R₀ _ E₀ E₀' _ _ F F' _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ σ ι₀ hι₀ hfin₀ N _ hcyc hcard
-
-  letI : Algebra F F' := σ.toRingHom.toAlgebra
-  haveI : IsScalarTower R₀ F F' := IsScalarTower.of_algebraMap_eq fun r =>
-    (σ.commutes r).symm
-
-  haveI : IsDomain ((E₀⁄F).toAffine.FunctionField ⊗[F] F') :=
-    kw_functionFieldTensorIsDomain_dischargeGeneral E₀ F F'
-  haveI : IsDomain ((E₀'⁄F).toAffine.FunctionField ⊗[F] F') :=
-    kw_functionFieldTensorIsDomain_dischargeGeneral E₀' F F'
-
-  let ι₁ := kw_surge_hgf4_bcIota₁ E₀ E₀' F F' ι₀
-  have hι₁ := kw_surge_hgf4_bcIota₁_isIntegral E₀ E₀' F F' ι₀ hfin₀
-  have hfin₁ := kw_surge_hgf4_bcIota₁_finiteAlong E₀ E₀' F F' ι₀ hfin₀
-
-  have hD := kw_surge_hgf4_bcIota₁_finrankAlong E₀ E₀' F F' ι₀ hfin₀
-  have hker₁ : Nat.card (AddMonoidHom.ker
-      (pointMapOfPushforward ι₁ hι₁ hfin₁ (normFormulaAlong_of_elliptic ι₁ hfin₁))) = N := by
-    rw [kw_fdn2_qephod_hend7_pmopKerCard_proved F' (E₀⁄F').toAffine (E₀'⁄F').toAffine
-        ι₁ hι₁ hfin₁, hD,
-      ← kw_fdn2_qephod_hend7_pmopKerCard_proved F (E₀⁄F).toAffine (E₀'⁄F).toAffine
-        ι₀ hι₀ hfin₀, hcard]
-
-  let σE : (E₀⁄F).toAffine.Point →+ (E₀⁄F').toAffine.Point :=
-    WeierstrassCurve.Affine.Point.map (W' := E₀.toAffine) σ
-  let σE' : (E₀'⁄F).toAffine.Point →+ (E₀'⁄F').toAffine.Point :=
-    WeierstrassCurve.Affine.Point.map (W' := E₀'.toAffine) σ
-  have hσE_inj : Function.Injective σE :=
-    WeierstrassCurve.Affine.Point.map_injective (W' := E₀.toAffine) σ
-  let φ₀ := pointMapOfPushforward ι₀ hι₀ hfin₀ (normFormulaAlong_of_elliptic ι₀ hfin₀)
-  let φ₁ := pointMapOfPushforward ι₁ hι₁ hfin₁ (normFormulaAlong_of_elliptic ι₁ hfin₁)
-
-  have hnat : ∀ P, φ₁ (σE P) = σE' (φ₀ P) := by
-
-    exact kw_surge_hgf4_pmop_naturality E₀ E₀' F F' ι₀ hι₀ hfin₀ σ (fun _ => rfl)
-
-  have hker_sub : ∀ P ∈ AddMonoidHom.ker φ₀, σE P ∈ AddMonoidHom.ker φ₁ := by
-    intro P hP
-    rw [AddMonoidHom.mem_ker] at hP ⊢
-    rw [hnat P, hP, map_zero]
-
-  let σE_ker : (AddMonoidHom.ker φ₀) →+ (AddMonoidHom.ker φ₁) :=
-    { toFun := fun ⟨P, hP⟩ => ⟨σE P, hker_sub P hP⟩
-      map_zero' := Subtype.ext (map_zero σE)
-      map_add' := fun ⟨P, _⟩ ⟨Q, _⟩ => Subtype.ext (map_add σE P Q) }
-  have hσE_ker_inj : Function.Injective σE_ker := fun ⟨P, _⟩ ⟨Q, _⟩ hPQ =>
-    Subtype.ext (hσE_inj (Subtype.ext_iff.mp hPQ))
-
-  have hcard_eq : Nat.card (AddMonoidHom.ker φ₀) = Nat.card (AddMonoidHom.ker φ₁) := by
-    rw [hcard, hker₁]
-  have hfin_ker₀ : Finite (AddMonoidHom.ker φ₀) :=
-    Nat.finite_of_card_ne_zero (hcard ▸ (NeZero.ne N))
-  have hfin_ker₁ : Finite (AddMonoidHom.ker φ₁) :=
-    Nat.finite_of_card_ne_zero (hker₁ ▸ (NeZero.ne N))
-  have hσE_ker_bij : Function.Bijective σE_ker :=
-    (Nat.bijective_iff_injective_and_card _).mpr ⟨hσE_ker_inj, hcard_eq⟩
-
-  have hcyc₁ : IsAddCyclic (AddMonoidHom.ker φ₁) := by
-    let e : (AddMonoidHom.ker φ₀) ≃+ (AddMonoidHom.ker φ₁) :=
-      AddEquiv.ofBijective σE_ker hσE_ker_bij
-    obtain ⟨⟨g₀, hg₀⟩⟩ := hcyc
-    exact ⟨⟨e g₀, fun y => by
-      obtain ⟨k, hk⟩ := hg₀ (e.symm y)
-      exact ⟨k, by rw [← e.apply_symm_apply y, ← hk, map_zsmul]⟩⟩⟩
-  exact ⟨ι₁, hι₁, hfin₁, hcyc₁, hker₁⟩
-
 end ModularCurve
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.PeriodPair P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.ModularCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve.Place P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve"
 
@@ -5304,7 +4955,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushfor
 end
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.PeriodPair P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.ModularCurve P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve.Place P2MW.S_WeierstrassCurve_Affine_isAddCyclic_ker_pointMapOfPushforward_of_baseChange_algHom.AlgebraicCurve"
 
-theorem hBC_s17 : ModularCurve.KwD5BetweenCurvesFFSeamBaseChange := ModularCurve.kw_surge_hgf4_hBC_proved
 universe u_kt in
 theorem kerTransport_s17 : ModularCurve.KwD5BetweenCurvesKerTransportAlongEmbed.{u_kt} := ModularCurve.kw_surgehgf4_hfgkd_ktd_kerTransport_proved.{u_kt}
 

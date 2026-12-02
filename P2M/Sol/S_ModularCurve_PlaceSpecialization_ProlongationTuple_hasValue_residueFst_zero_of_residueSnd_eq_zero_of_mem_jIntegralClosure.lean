@@ -75,11 +75,6 @@ noncomputable def emb (K : IntermediateField ℚ (AlgebraicClosure ℚ)) :
 @[scoped simp] theorem coe_emb (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (c : ↥(jIntegralClosure (N * q) A K)) :
     ((emb (N := N) (q := q) K c : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries (AlgebraicClosure ℚ)) = c := rfl
 
-theorem emb_injective (K : IntermediateField ℚ (AlgebraicClosure ℚ)) :
-    Function.Injective (emb (A := A) (N := N) (q := q) K) := by
-  intro c d h
-  exact Subtype.ext (congrArg (fun x : ↥(modularFunctionFieldBar (N * q)) => (x : LaurentSeries (AlgebraicClosure ℚ))) h)
-
 variable (R : ProlongationTuple P) [IsAlgClosed k] [DecidableEq k] (hqN : ¬ q ∣ N)
   (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ K]
   (w : Place k (modularFunctionFieldC k N)) (hw : w ∈ ssPlaces q N k)
@@ -467,12 +462,6 @@ theorem pointEval_eq_of_modularEval_eq {a : k} (ha : w.evalAt (jGeomGen k N) = a
   have h1 := hasValue_ψ_mEC R hqN K w hw ha p
   rw [hC] at h1
   exact h1.unique (hasValue_ψ_mEC R hqN K w hw ha r)
-
-theorem mEC_notMem_P₁ {a : k} (ha : w.evalAt (jGeomGen k N) = a) {p : MvPolynomial (Fin 2) ↥(coeffSubring A K)}
-    (hp : pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) p ≠ 0) :
-    mEC (N := N) data K p ∉ P₁ R hqN K w hw := by
-  rw [mem_P₁_iff]
-  exact (hasValue_ψ_mEC R hqN K w hw ha p).ne_zero hp
 
 end S4Tuple
 

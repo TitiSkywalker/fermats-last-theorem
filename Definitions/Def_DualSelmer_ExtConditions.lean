@@ -21,12 +21,4 @@ noncomputable def extConditions (P : Set ι)
     Submodule k (H1 (Rep.res (loc v) M)) :=
   if v ∈ P then ⊥ else U v
 
-lemma extConditions_of_mem {P : Set ι} {U : ∀ v, Submodule k (H1 (Rep.res (loc v) M))}
-    {v : ι} (hv : v ∈ P) : extConditions loc M P U v = ⊥ := by
-  simp [extConditions, hv]
-
-lemma extConditions_of_not_mem {P : Set ι} {U : ∀ v, Submodule k (H1 (Rep.res (loc v) M))}
-    {v : ι} (hv : v ∉ P) : extConditions loc M P U v = U v := by
-  simp [extConditions, hv]
-
 end groupCohomology

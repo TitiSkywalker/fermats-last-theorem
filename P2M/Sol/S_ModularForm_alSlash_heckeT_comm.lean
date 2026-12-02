@@ -245,11 +245,6 @@ private lemma map_int_mul (M P : Matrix (Fin 2) (Fin 2) ℤ) :
 def heckeSlashSum (k : ℤ) (ℓ : ℕ) [NeZero ℓ] (f : ℍ → ℂ) : ℍ → ℂ :=
   ∑ i : Option (Fin ℓ), f ∣[k] repGL ℓ i
 
-lemma heckeSlashSum_add (k : ℤ) (ℓ : ℕ) [NeZero ℓ] (f g : ℍ → ℂ) :
-    heckeSlashSum k ℓ (f + g) = heckeSlashSum k ℓ f + heckeSlashSum k ℓ g := by
-  simp only [heckeSlashSum, SlashAction.add_slash]
-  exact Finset.sum_add_distrib
-
 theorem heckeSlashSum_slash {N : ℕ} {k : ℤ} {ℓ : ℕ} [NeZero ℓ] (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N)
     {f : ℍ → ℂ}
     (hf : ∀ γ ∈ ((Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)), f ∣[k] γ = f)
@@ -492,11 +487,6 @@ namespace HeckeAnalytic
 
 variable {ℓ : ℕ} [NeZero ℓ]
 
-lemma repGL_entry (i : Option (Fin ℓ)) (a b : Fin 2) :
-    (repGL ℓ i) a b = algebraMap ℤ ℝ ((repMat ℓ i) a b) := by
-  show ((repGL ℓ i : Matrix (Fin 2) (Fin 2) ℝ)) a b = _
-  rw [repGL_coe, Matrix.map_apply]
-
 lemma val_det_repGL (i : Option (Fin ℓ)) : ((repGL ℓ i).det : ℝ) = (ℓ : ℝ) := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, repGL_coe]
   have h : ((repMat ℓ i).map (algebraMap ℤ ℝ)).det = (algebraMap ℤ ℝ) (repMat ℓ i).det := by
@@ -508,76 +498,11 @@ lemma det_repGL_pos (i : Option (Fin ℓ)) : 0 < ((repGL ℓ i).det : ℝ) := by
   rw [val_det_repGL]
   exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne ℓ)
 
-lemma denom_repGL_some (j : Fin ℓ) (z : ℂ) : denom (repGL ℓ (some j)) z = (ℓ : ℂ) := by
-  simp [UpperHalfPlane.denom, repGL_entry, repMat]
-
-lemma denom_repGL_none (z : ℂ) : denom (repGL ℓ none) z = 1 := by
-  simp [UpperHalfPlane.denom, repGL_entry, repMat]
-
-lemma num_repGL_some (j : Fin ℓ) (z : ℂ) : num (repGL ℓ (some j)) z = z + (j : ℕ) := by
-  simp [UpperHalfPlane.num, repGL_entry, repMat]
-
-lemma num_repGL_none (z : ℂ) : num (repGL ℓ none) z = (ℓ : ℂ) * z := by
-  simp [UpperHalfPlane.num, repGL_entry, repMat]
-
-lemma coe_smul_repGL_some (j : Fin ℓ) (τ : ℍ) :
-    ((repGL ℓ (some j) • τ : ℍ) : ℂ) = ((τ : ℂ) + (j : ℕ)) / (ℓ : ℂ) := by
-  rw [coe_smul_of_det_pos (det_repGL_pos _), num_repGL_some, denom_repGL_some]
-
-lemma coe_smul_repGL_none (τ : ℍ) :
-    ((repGL ℓ none • τ : ℍ) : ℂ) = (ℓ : ℂ) * τ := by
-  rw [coe_smul_of_det_pos (det_repGL_pos _), num_repGL_none, denom_repGL_none, div_one]
-
 lemma σ_repGL_apply (i : Option (Fin ℓ)) (z : ℂ) : σ (repGL ℓ i) z = z := by
   rw [UpperHalfPlane.σ, if_pos (det_repGL_pos i)]
   simp
 
-lemma slash_repGL_some_apply (k : ℤ) (f : ℍ → ℂ) (j : Fin ℓ) (τ : ℍ) :
-    (f ∣[k] repGL ℓ (some j)) τ = (ℓ : ℂ)⁻¹ * f (repGL ℓ (some j) • τ) := by
-  have hℓR : (0 : ℝ) < (ℓ : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne ℓ)
-  have hℓC : (ℓ : ℂ) ≠ 0 := by exact_mod_cast (NeZero.ne ℓ)
-  rw [ModularForm.slash_apply, σ_repGL_apply, val_det_repGL, denom_repGL_some,
-    abs_of_pos hℓR]
-  push_cast
-  have hexp : (k - 1) + (-k) = (-1 : ℤ) := by ring
-  rw [mul_assoc, ← zpow_add₀ hℓC, hexp, _root_.zpow_neg_one]
-  ring
-
-lemma slash_repGL_none_apply (k : ℤ) (f : ℍ → ℂ) (τ : ℍ) :
-    (f ∣[k] repGL ℓ none) τ = (ℓ : ℂ) ^ (k - 1) * f (repGL ℓ none • τ) := by
-  have hℓR : (0 : ℝ) < (ℓ : ℝ) := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne ℓ)
-  rw [ModularForm.slash_apply, σ_repGL_apply, val_det_repGL, denom_repGL_none,
-    abs_of_pos hℓR, _root_.one_zpow, mul_one]
-  push_cast
-  ring
-
 local notation "𝕢" => Function.Periodic.qParam
-
-lemma qParam_one_eq (z : ℂ) : 𝕢 1 z = Complex.exp (2 * π * Complex.I * z) := by
-  simp [Function.Periodic.qParam]
-
-lemma qParam_eq (h : ℝ) (z : ℂ) : 𝕢 h z = Complex.exp (2 * π * Complex.I * z / h) := rfl
-
-lemma qParam_one_smul_none (τ : ℍ) :
-    𝕢 1 ((repGL ℓ none • τ : ℍ) : ℂ) = (𝕢 1 (τ : ℂ)) ^ ℓ := by
-  rw [coe_smul_repGL_none, qParam_one_eq, qParam_one_eq, ← Complex.exp_nat_mul]
-  congr 1
-  ring
-
-lemma qParam_one_smul_some (j : Fin ℓ) (τ : ℍ) :
-    𝕢 1 ((repGL ℓ (some j) • τ : ℍ) : ℂ)
-      = Complex.exp (2 * π * Complex.I * (j : ℕ) / ℓ) * 𝕢 (ℓ : ℝ) (τ : ℂ) := by
-  rw [coe_smul_repGL_some, qParam_one_eq, qParam_eq, ← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
-lemma qParam_pow_period (τ : ℍ) : (𝕢 (ℓ : ℝ) (τ : ℂ)) ^ ℓ = 𝕢 1 (τ : ℂ) := by
-  have hℓC : (ℓ : ℂ) ≠ 0 := by exact_mod_cast (NeZero.ne ℓ)
-  rw [qParam_eq, qParam_one_eq, ← Complex.exp_nat_mul]
-  congr 1
-  push_cast
-  field_simp
 
 end HeckeAnalytic
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic"
@@ -969,10 +894,6 @@ def mat : Matrix (Fin 2) (Fin 2) ℤ := !![(q : ℤ) * W.a, W.b; (q : ℤ) * (W.
   rw [mat, Matrix.det_fin_two_of]
   linear_combination (q : ℤ) * W.bezout
 
-lemma mat_lowerLeft : W.mat 1 0 = (M : ℤ) := by
-  rw [mat, W.hM_int]
-  simp
-
 theorem mat_mul_normalizes (α β c δ : ℤ)
     (hdet : α * δ - β * ((q : ℤ) * (W.R : ℤ) * c) = 1) :
     ∃ p r s t : ℤ, p * t - r * ((q : ℤ) * (W.R : ℤ) * s) = 1 ∧
@@ -1054,29 +975,6 @@ lemma sqUnitSL_mem : W.sqUnitSL ∈ Gamma0 M := by
   push_cast
   simp
 
-theorem nonempty_of_prime_of_dvd_of_not_sq_dvd (hq : q.Prime) (hqM : q ∣ M)
-    (hsq : ¬ q ^ 2 ∣ M) : Nonempty (ALData M q) := by
-  obtain ⟨R, hR⟩ := hqM
-
-  have hqR : ¬ q ∣ R := by
-    rintro ⟨t, rfl⟩
-    exact hsq ⟨t, by rw [hR]; ring⟩
-
-  have hqR' : ¬ (q : ℤ) ∣ (R : ℤ) := by exact_mod_cast hqR
-  have hcop : IsCoprime (q : ℤ) (R : ℤ) :=
-    (Nat.prime_iff_prime_int.mp hq).coprime_iff_not_dvd.mpr hqR'
-  obtain ⟨u, v, huv⟩ := hcop
-  exact ⟨⟨R, hR, u, -v, by linear_combination huv⟩⟩
-
-theorem isEmpty_four_two : IsEmpty (ALData 4 2) := by
-  constructor
-  rintro ⟨R, hM, a, b, hbez⟩
-
-  have hR : R = 2 := by omega
-  subst hR
-
-  omega
-
 end ALData
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.CuspForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve.ALData"
 
@@ -1099,11 +997,6 @@ private def _root_.WcPort.HeckeAnalytic.alGL [NeZero M] : GL (Fin 2) ℝ :=
 p2m_export "WcPort.HeckeAnalytic" "alGL"
 @[scoped simp] lemma alGL_coe [NeZero M] :
     (alGL W : Matrix (Fin 2) (Fin 2) ℝ) = (W.mat).map (algebraMap ℤ ℝ) := rfl
-
-lemma alGL_entry [NeZero M] (i j : Fin 2) :
-    (alGL W) i j = algebraMap ℤ ℝ (W.mat i j) := by
-  show ((alGL W : Matrix (Fin 2) (Fin 2) ℝ)) i j = _
-  rw [alGL_coe, Matrix.map_apply]
 
 lemma val_det_alGL [NeZero M] : ((alGL W).det : ℝ) = (q : ℝ) := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, alGL_coe]
@@ -1368,24 +1261,6 @@ p2m_export "WcPort.ModularForm" "atkinLehner"
 @[scoped simp] lemma atkinLehner_coe [NeZero M] (W : ALData M q) (f : ModularForm (Gamma0 M) k) :
     ⇑(atkinLehner W f) = alSlash W k f := rfl
 
-lemma atkinLehner_add [NeZero M] (W : ALData M q) (f g : ModularForm (Gamma0 M) k) :
-    atkinLehner W (f + g) = atkinLehner W f + atkinLehner W g := by
-  ext τ
-  show alSlash W k (⇑f + ⇑g) τ = (alSlash W k ⇑f + alSlash W k ⇑g) τ
-  rw [HeckeAnalytic.alSlash_add]
-
-lemma atkinLehner_smul [NeZero M] (W : ALData M q) (c : ℂ) (f : ModularForm (Gamma0 M) k) :
-    atkinLehner W (c • f) = c • atkinLehner W f := by
-  ext τ
-  show alSlash W k (c • ⇑f) τ = (c • alSlash W k ⇑f) τ
-  rw [HeckeAnalytic.alSlash_smul]
-
-def atkinLehnerHom [NeZero M] (W : ALData M q) :
-    ModularForm (Gamma0 M) k →ₗ[ℂ] ModularForm (Gamma0 M) k where
-  toFun := atkinLehner W
-  map_add' := atkinLehner_add W
-  map_smul' := atkinLehner_smul W
-
 end ModularForm
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.CuspForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve.ALData P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.SlashInvariantForm"
 
@@ -1426,34 +1301,6 @@ def atkinLehnerHom [NeZero M] (W : ALData M q) :
 @[scoped simp] lemma atkinLehnerHom_apply [NeZero M] (W : ALData M q) (f : CuspForm (Gamma0 M) k) :
     atkinLehnerHom W f = atkinLehner W f := rfl
 
-theorem atkinLehner_atkinLehner_eq_smul [NeZero M] (W : ALData M q)
-    (f : CuspForm (Gamma0 M) k) :
-    atkinLehner W (atkinLehner W f) = ((q : ℂ) ^ (k - 2)) • f := by
-  ext τ
-  exact congrFun (alSlash_alSlash W k f.slash_action_eq') τ
-
-theorem atkinLehner_atkinLehner [NeZero M] (W : ALData M q) (f : CuspForm (Gamma0 M) 2) :
-    atkinLehner W (atkinLehner W f) = f := by
-  rw [atkinLehner_atkinLehner_eq_smul]
-  norm_num
-
-theorem sq_eq_one_of_atkinLehner_eq_smul [NeZero M] (W : ALData M q)
-    {f : CuspForm (Gamma0 M) 2} (hf : f ≠ 0) {lam : ℂ}
-    (hlam : atkinLehner W f = lam • f) : lam ^ 2 = 1 := by
-
-  have h1 : atkinLehner W (atkinLehner W f) = (lam ^ 2) • f := by
-    rw [hlam, atkinLehner_smul, hlam, smul_smul, pow_two]
-  rw [atkinLehner_atkinLehner] at h1
-
-  by_contra hne
-  have h2 : (lam ^ 2 - 1) • f = 0 := by
-    rw [sub_smul, one_smul, ← h1, sub_self]
-  have hne' : lam ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hne
-  refine hf ?_
-  calc f = (lam ^ 2 - 1)⁻¹ • ((lam ^ 2 - 1) • f) := by
-        rw [smul_smul, inv_mul_cancel₀ hne', one_smul]
-    _ = 0 := by rw [h2, smul_zero]
-
 end CuspForm
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.CuspForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve.ALData P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.SlashInvariantForm"
 
@@ -1478,11 +1325,6 @@ def traceRepMat : Option (Fin q) → Matrix (Fin 2) (Fin 2) ℤ
 
 @[scoped simp] lemma traceRepMat_some (j : Fin q) :
     W.traceRepMat (some j) = !![1, (j : ℤ); 0, (q : ℤ)] := rfl
-
-lemma det_traceRepMat (i : Option (Fin q)) : (W.traceRepMat i).det = (q : ℤ) := by
-  cases i with
-  | none => exact W.det_mat
-  | some j => exact HeckeAnalytic.det_repMat q (some j)
 
 lemma not_dvd_b (hq : 1 < q) : ¬ (q : ℤ) ∣ W.b := by
   intro hdvd
@@ -1844,58 +1686,6 @@ theorem traceSlashSum_slash [NeZero M] [NeZero q] (hq : q.Prime) {f : ℍ → �
     _ = ∑ i : Option (Fin q), (alSlash W 2 f) ∣[(2 : ℤ)] traceRepGL W i :=
         hbij.sum_comp fun i => (alSlash W 2 f) ∣[(2 : ℤ)] traceRepGL W i
 
-lemma slash_alGL_inv_two [NeZero M] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)),
-      f ∣[(2 : ℤ)] γ = f) :
-    f ∣[(2 : ℤ)] (alGL W)⁻¹ = alSlash W 2 f := by
-  conv_lhs => rw [← alSlash_alSlash_two W hf]
-  show ((alSlash W 2 f) ∣[(2 : ℤ)] alGL W) ∣[(2 : ℤ)] (alGL W)⁻¹ = alSlash W 2 f
-  rw [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one]
-
-theorem slash_eq_traceTerm_of_classified [NeZero M] [NeZero q] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)),
-      f ∣[(2 : ℤ)] γ = f)
-    {g δ : SL(2, ℤ)} (hδ : δ ∈ Gamma0 M) {i : Option (Fin q)}
-    (hint : W.mat * (g : Matrix (Fin 2) (Fin 2) ℤ)
-      = (δ : Matrix (Fin 2) (Fin 2) ℤ) * W.traceRepMat i) :
-    f ∣[(2 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ g)
-      = (alSlash W 2 f) ∣[(2 : ℤ)] traceRepGL W i := by
-
-  have hGL : alGL W * Matrix.SpecialLinearGroup.mapGL ℝ g
-      = Matrix.SpecialLinearGroup.mapGL ℝ δ * traceRepGL W i :=
-    traceRepGL_cocycle_of_int W (i := none) hint
-  have hsolve : Matrix.SpecialLinearGroup.mapGL ℝ g
-      = (alGL W)⁻¹ * (Matrix.SpecialLinearGroup.mapGL ℝ δ * traceRepGL W i) := by
-    rw [← hGL, ← mul_assoc, inv_mul_cancel, one_mul]
-  rw [hsolve, SlashAction.slash_mul, slash_alGL_inv_two W hf, SlashAction.slash_mul,
-    alSlash_slash W hf (Subgroup.mem_map.mpr ⟨δ, hδ, rfl⟩)]
-
-theorem traceSlashSum_eq_sum_repr [NeZero M] [NeZero q] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)),
-      f ∣[(2 : ℤ)] γ = f)
-    {ρ : Option (Fin q) → SL(2, ℤ)} {δ : Option (Fin q) → SL(2, ℤ)}
-    (hδ : ∀ i, δ i ∈ Gamma0 M)
-    (hclass : ∀ i, W.mat * (ρ i : Matrix (Fin 2) (Fin 2) ℤ)
-      = (δ i : Matrix (Fin 2) (Fin 2) ℤ) * W.traceRepMat i) :
-    traceSlashSum W 2 f
-      = ∑ i : Option (Fin q), f ∣[(2 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ (ρ i)) := by
-  rw [traceSlashSum_eq_sum_traceRepGL W hf]
-  exact (Finset.sum_congr rfl fun i _ =>
-    slash_eq_traceTerm_of_classified W hf (hδ i) (hclass i)).symm
-
-theorem traceSlashSum_alSlash (k : ℤ) [NeZero M] [NeZero q] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)), f ∣[k] γ = f) :
-    traceSlashSum W k (alSlash W k f)
-      = alSlash W k f + ((q : ℂ) ^ (k - 2)) • heckeUSlashSum k q f := by
-  rw [traceSlashSum_def, alSlash_alSlash W k hf, heckeUSlashSum_smul]
-
-theorem traceSlashSum_alSlash_two [NeZero M] [NeZero q] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)),
-      f ∣[(2 : ℤ)] γ = f) :
-    traceSlashSum W 2 (alSlash W 2 f) = alSlash W 2 f + heckeUSlashSum 2 q f := by
-  rw [traceSlashSum_alSlash W 2 hf]
-  norm_num
-
 open OnePoint
 
 lemma traceSlashSum_mdiff (k : ℤ) [NeZero M] [NeZero q] {f : ℍ → ℂ}
@@ -1940,10 +1730,6 @@ def traceMap (W : ALData M q) (hq : q.Prime) (f : CuspForm (Gamma0 M) 2) :
     zero_at_cusps' := fun hc =>
       traceSlashSum_isZeroAt W 2 (fun _ hc' => f.zero_at_cusps' hc') hc }
 
-lemma traceMap_coe (W : ALData M q) (hq : q.Prime) (f : CuspForm (Gamma0 M) 2) :
-    haveI : NeZero q := ⟨hq.ne_zero⟩
-    ⇑(traceMap W hq f) = traceSlashSum W 2 ⇑f := rfl
-
 lemma traceMap_add (W : ALData M q) (hq : q.Prime) (f g : CuspForm (Gamma0 M) 2) :
     traceMap W hq (f + g) = traceMap W hq f + traceMap W hq g := by
   haveI : NeZero q := ⟨hq.ne_zero⟩
@@ -1966,13 +1752,6 @@ def traceMapHom (W : ALData M q) (hq : q.Prime) :
 
 @[scoped simp] lemma traceMapHom_apply (W : ALData M q) (hq : q.Prime) (f : CuspForm (Gamma0 M) 2) :
     traceMapHom W hq f = traceMap W hq f := rfl
-
-theorem traceMap_atkinLehner (W : ALData M q) (hq : q.Prime) (f : CuspForm (Gamma0 M) 2) :
-    ⇑(traceMap W hq (atkinLehner W f))
-      = ⇑(atkinLehner W f) + ⇑(heckeU q hq ⟨W.R, W.hM⟩ f) := by
-  haveI : NeZero q := ⟨hq.ne_zero⟩
-  show traceSlashSum W 2 (alSlash W 2 ⇑f) = alSlash W 2 ⇑f + heckeUSlashSum 2 q ⇑f
-  exact traceSlashSum_alSlash_two W f.slash_action_eq'
 
 end CuspForm
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.CuspForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve.ALData P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.SlashInvariantForm"
@@ -2275,36 +2054,6 @@ namespace ALData
 
 variable {M q : ℕ}
 
-theorem exists_gamma_mat_eq_mul [NeZero M] (W₁ W₂ : ALData M q) :
-    ∃ u : SL(2, ℤ), u ∈ Gamma0 M ∧
-      W₁.mat = (u : Matrix (Fin 2) (Fin 2) ℤ) * W₂.mat := by
-
-  have hR : (W₁.R : ℤ) = (W₂.R : ℤ) := by
-    exact_mod_cast congrArg (Nat.cast (R := ℤ))
-      (Nat.eq_of_mul_eq_mul_left W₁.q_pos (W₁.hM.symm.trans W₂.hM))
-  set t : ℤ := W₂.a * W₁.b - W₁.a * W₂.b with ht
-  have hdetu : Matrix.det !![(1 : ℤ), t; 0, 1] = 1 := by
-    rw [Matrix.det_fin_two_of]; ring
-  refine ⟨⟨_, hdetu⟩, ?_, ?_⟩
-  · rw [Gamma0_mem]
-    show (((0 : ℤ)) : ZMod M) = 0
-    simp
-  · show W₁.mat = !![(1 : ℤ), t; 0, 1] * W₂.mat
-    rw [ALData.mat, ALData.mat, Matrix.mul_fin_two]
-    refine Matrix.ext fun x y => ?_
-    fin_cases x <;> fin_cases y
-    · show ((q : ℤ) * W₁.a : ℤ) = 1 * ((q : ℤ) * W₂.a) + t * ((q : ℤ) * (W₂.R : ℤ))
-      rw [ht]
-      linear_combination ((W₂.R : ℤ) * W₂.b + 1) * W₁.bezout
-        + (-(W₂.R : ℤ) * W₁.b - 1) * W₂.bezout + (W₁.b * ((W₂.R : ℤ) * W₂.b + 1)) * hR
-    · show (W₁.b : ℤ) = 1 * W₂.b + t * (q : ℤ)
-      rw [ht]
-      linear_combination W₂.b * W₁.bezout + (-W₁.b) * W₂.bezout + (W₁.b * W₂.b) * hR
-    · show ((q : ℤ) * (W₁.R : ℤ) : ℤ) = 0 * ((q : ℤ) * W₂.a) + 1 * ((q : ℤ) * (W₂.R : ℤ))
-      linear_combination (q : ℤ) * hR
-    · show ((q : ℤ) : ℤ) = 0 * W₂.b + 1 * (q : ℤ)
-      ring
-
 end ModularCurve.ALData
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.CuspForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve.ALData P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.SlashInvariantForm"
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.CuspForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve.ALData P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.SlashInvariantForm"
@@ -2369,10 +2118,6 @@ theorem alGL_toALData {M q : ℕ} [NeZero M] (W : _root_.ModularForm.AtkinLehner
 theorem alSlash_toALData {M q : ℕ} [NeZero M] (W : _root_.ModularForm.AtkinLehnerDatum M q) (k : ℤ) (f : ℍ → ℂ) :
     HeckeAnalytic.alSlash (toALData W) k f = _root_.ModularForm.alSlash W k f := by
   rw [HeckeAnalytic.alSlash, alGL_toALData]; rfl
-
-theorem traceSlashSum_toALData {M q : ℕ} [NeZero M] [NeZero q] (W : _root_.ModularForm.AtkinLehnerDatum M q) (k : ℤ) (f : ℍ → ℂ) :
-    HeckeAnalytic.traceSlashSum (toALData W) k f = f + _root_.ModularForm.heckeU k q (_root_.ModularForm.alSlash W k f) := by
-  rw [HeckeAnalytic.traceSlashSum_def, HeckeAnalytic.heckeUSlashSum_eq_heckeU, alSlash_toALData]
 
 end WcPort
 p2m_reactivate "P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.HeckeAnalytic P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.CuspForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve.ALData P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.ModularCurve P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort.SlashInvariantForm P2MW.S_ModularForm_alSlash_heckeT_comm.WcPort"

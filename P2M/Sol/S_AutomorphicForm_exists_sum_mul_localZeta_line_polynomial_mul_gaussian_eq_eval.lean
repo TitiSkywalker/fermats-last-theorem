@@ -63,8 +63,6 @@ def unitSphere (w : InfinitePlace F) : Subgroup (w.Completion)ˣ where
     simp only [Set.mem_setOf_eq, Units.val_inv_eq_inv_val, norm_inv] at *
     rw [hu, inv_one]
 
-theorem mem_unitSphere {u : (w.Completion)ˣ} : u ∈ unitSphere w ↔ ‖(u : w.Completion)‖ = 1 := Iff.rfl
-
 def typeChar (w : InfinitePlace F) (m : (Fin 2 ⊕ Fin 2) →₀ ℕ) : ↥(unitSphere w) →* ℂ where
   toFun u := extensionEmbedding w ((u : (w.Completion)ˣ) : w.Completion) ^ da m
     * conj (extensionEmbedding w ((u : (w.Completion)ˣ) : w.Completion)) ^ db m

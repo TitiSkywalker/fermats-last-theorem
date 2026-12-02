@@ -55,10 +55,6 @@ def tateMap (p : ℕ) [Fact p.Prime] (f : M →+ M') : TateModule p M →ₗ[ℤ
 @[scoped simp] theorem coe_tateMap_apply (f : M →+ M') (x : TateModule p M) (n : ℕ) :
     ((tateMap p f x : TateModule p M') : ℕ → M') n = f ((x : ℕ → M) n) := rfl
 
-theorem tateMap_comp_apply (f : M →+ M') (g : M' →+ M'') (x : TateModule p M) :
-    tateMap p (g.comp f) x = tateMap p g (tateMap p f x) :=
-  Subtype.ext (funext fun _ => rfl)
-
 theorem tateMap_injective (f : M →+ M') (hf : Function.Injective f) :
     Function.Injective (tateMap p f) := by
   intro x y h
@@ -126,9 +122,6 @@ theorem divLevel_succ_natCast_smul (n : ℕ) (v : V) :
     divLevel K p Λ (n + 1) (((p : ℕ) : ℤ) • v) = divLevel K p Λ n v := by
   rw [divLevel_apply, divLevel_apply, natCast_zsmul_eq K p, smul_smul, pow_succ, mul_inv,
     inv_mul_cancel_right₀ (natCast_ne_zero_K K p)]
-
-theorem divLevel_zero (v : V) : divLevel K p Λ 0 v = Submodule.Quotient.mk v := by
-  rw [divLevel_apply, pow_zero, inv_one, one_smul]
 
 theorem divLevel_coe_eq_of_eq_add (n : ℕ) (l₁ l₂ μ : Λ) (h : l₁ = l₂ + ((p ^ n : ℕ) : ℤ) • μ) :
     divLevel K p Λ n (l₁ : V) = divLevel K p Λ n (l₂ : V) := by
@@ -369,12 +362,8 @@ variable {n : ℕ} (bΛ : Module.Basis (Fin n) ℤ Λ)
 def M : HeckeAlgOne →+* Matrix (Fin n) (Fin n) ℤ :=
   (LinearMap.toMatrixAlgEquiv bΛ).toRingEquiv.toRingHom.comp ρΛ
 
-theorem M_apply (t : HeckeAlgOne) : M ρΛ bΛ t = LinearMap.toMatrix bΛ bΛ (ρΛ t) := rfl
-
 def Mp : HeckeAlgOne →+* Matrix (Fin n) (Fin n) ℚ_[p] :=
   ((Int.castRingHom ℚ_[p]).mapMatrix).comp (M ρΛ bΛ)
-
-theorem Mp_apply (t : HeckeAlgOne) : Mp p ρΛ bΛ t = (M ρΛ bΛ t).map (Int.cast : ℤ → ℚ_[p]) := rfl
 
 variable (e₁ : TateModule p J ≃ₗ[ℤ_[p]] ℤ_[p] ⊗[ℤ] Λ)
 
@@ -736,25 +725,6 @@ theorem hspan {n : ℕ} (b : Module.Basis (Fin n) ℤ (Λ M))
   apply LinearMap.ext; intro v
   have := congrArg (fun F : D M →ₗ[ℝ] D M => F v) key
   simpa using this
-
-theorem isDiamondAut_congr {d d' : ℕ} (h : (d : ZMod M) = (d' : ZMod M)) :
-    IsDiamondAut M d = IsDiamondAut M d' := by
-  have hc : Nat.Coprime d M ↔ Nat.Coprime d' M := by
-    rw [← ZMod.isUnit_iff_coprime, ← ZMod.isUnit_iff_coprime, h]
-  funext σ
-  apply propext
-  simp only [IsDiamondAut, hc, h]
-
-theorem diamondAut_congr {d d' : ℕ} (h : (d : ZMod M) = (d' : ZMod M)) : diamondAut M d = diamondAut M d' := by
-  have key : ∀ P Q : (x1FunctionField M ≃ₐ[ℚ] x1FunctionField M) → Prop, P = Q →
-      (haveI := Classical.dec (∃ σ, P σ); if h : ∃ σ, P σ then h.choose else AlgEquiv.refl) =
-        (haveI := Classical.dec (∃ σ, Q σ); if h : ∃ σ, Q σ then h.choose else AlgEquiv.refl) := by
-    intro P Q hPQ; subst hPQ; rfl
-  exact key _ _ (isDiamondAut_congr M h)
-
-theorem diamondOneBar_congr {d d' : ℕ} (h : (d : ZMod M) = (d' : ZMod M)) :
-    diamondOneBar M d = diamondOneBar M d' := by
-  simp only [diamondOneBar, diamondAutBar, diamondAut_congr M h]
 
 theorem isBaseChangeAutOf_diamondAutBar (d : ℕ) :
     IsBaseChangeAutOf (AlgebraicClosure ℚ) (diamondAut M d) (diamondAutBar M d) := by

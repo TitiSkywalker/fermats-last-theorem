@@ -133,17 +133,6 @@ theorem natCard_cycSubH [E.IsElliptic] [NeZero p] : Nat.card (CycSubH E p) = ded
   exact Nat.card_congr (Equiv.subtypeEquivRight fun G =>
     exists_addOrderOf_eq_and_eq_zmultiples_iff G)
 
-theorem le_dedekindPsi (N : ℕ) (hN : N ≠ 0) : N ≤ dedekindPsi N := by
-  unfold dedekindPsi
-  have h1 : (1 : ℕ) ∈ N.divisors.filter Squarefree :=
-    Finset.mem_filter.mpr ⟨Nat.one_mem_divisors.mpr hN, squarefree_one⟩
-  simpa using Finset.single_le_sum (f := fun d => N / d) (fun _ _ => Nat.zero_le _) h1
-
-theorem finite_cycSubH [E.IsElliptic] [NeZero p] : Finite (CycSubH E p) :=
-  Nat.finite_of_card_ne_zero (by
-    rw [natCard_cycSubH]
-    exact (Nat.lt_of_lt_of_le (Nat.pos_of_ne_zero (NeZero.ne p)) (le_dedekindPsi p (NeZero.ne p))).ne')
-
 def rootsAtEquivMemRootsToFinset [NeZero p] (data : ModularPolynomialData p) (jv : H) :
     RootsAt data jv ≃
       {y : H // y ∈ (data.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom H) jv)).roots.toFinset} := by

@@ -62,10 +62,6 @@ theorem ord_algebraMap (v : Place K F) (c : K) : v.ord (algebraMap K F c) = 0 :=
   · simp
   · exact (Place.hasValue_algebraMap v c).ord_eq_zero hc
 
-theorem ord_pow (v : Place K F) (f : F) (n : ℕ) : v.ord (f ^ n) = n * v.ord f := by
-  have h := v.ord_zpow f n
-  rwa [zpow_natCast] at h
-
 theorem hasValue_zero_of_ord_pos (v : Place K F) {f : F} (h : f = 0 ∨ 0 < v.ord f) :
     v.HasValue f 0 := by
   rcases h with rfl | h
@@ -454,11 +450,6 @@ theorem xinv_mem₂ : ∃ h : x⁻¹ ∈ Rpd.R₂.integers, IsUnit (⟨x⁻¹, h
   refine isUnit₂_of_theta Rpd _ (isUnit₁_of_coe_eq Rpd _ _ (coe_theta_xinv hα_coe hβ_coe hx) ?_)
   rw [coeffMap_qExpand, coeffMap_residue_xinv]
   exact (map_ne_zero_iff _ (qExpand_injective p)).mpr (inv_ne_zero jqModC_residueField_ne_zero)
-
-include hx in
-omit [Fact p.Prime] in
-theorem galois_smul_xinv (σ : (AlgebraicClosure ℚ) ≃ₐ[ℚ] (AlgebraicClosure ℚ)) : arithmeticGalois (L := (AlgebraicClosure ℚ)) (xHFunctionField M H) σ • x⁻¹ = x⁻¹ := by
-  rw [SemilinearAut.smul_def, map_inv₀, ← SemilinearAut.smul_def, galois_smul_x hx σ]
 
 end Units
 

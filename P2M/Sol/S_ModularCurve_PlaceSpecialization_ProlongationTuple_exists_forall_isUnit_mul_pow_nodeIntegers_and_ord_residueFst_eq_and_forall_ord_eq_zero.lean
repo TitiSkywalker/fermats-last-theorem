@@ -140,12 +140,6 @@ theorem residue_ne_zero_of_residue₂_ne_zero {f : 𝔽} {h₂ : f ∈ R.R₂.in
     R.R₂.residue ⟨f, h₂⟩ ≠ 0 := fun h0 => h (by rw [residue₂_apply, h0, map_zero])
 
 omit [IsAlgClosed k] [DecidableEq k] in
-theorem residue₂_ne_zero_of_residue_ne_zero {f : 𝔽} {h₂ : f ∈ R.R₂.integers} (h : R.R₂.residue ⟨f, h₂⟩ ≠ 0) :
-    R.residue₂ ⟨f, h₂⟩ ≠ 0 := by
-  rw [residue₂_apply]
-  exact (map_ne_zero R.ι).mpr h
-
-omit [IsAlgClosed k] [DecidableEq k] in
 theorem forall_ord_nonneg_of_mem_nodeIntegers {w : Plk} {g : 𝔽} (hg : g ∈ R.nodeIntegers w) :
     ∀ V : Pl0, P.reduceFst V = w → 0 ≤ V.ord g :=
   fun _ hV => R.ord_nonneg_of_mem_nodeIntegers hg hV

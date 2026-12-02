@@ -16,142 +16,11 @@ p2m_open "M4aHerbrand"
 
 variable {A : Type*} [CommRing A]
 
-def IsMinIdempotent (e : A) : Prop :=
-  IsIdempotentElem e ∧ e ≠ 0 ∧ ∀ f : A, IsIdempotentElem f → f * e = f → f ≠ 0 → f = e
-
-theorem IsMinIdempotent.map_ringEquiv {B : Type*} [CommRing B] (φ : A ≃+* B) {e : A}
-    (he : IsMinIdempotent e) : IsMinIdempotent (φ e) := by
-  obtain ⟨hid, hne, hmin⟩ := he
-  refine ⟨?_, ?_, ?_⟩
-  · show φ e * φ e = φ e
-    rw [← map_mul, hid.eq]
-  · intro h
-    exact hne (by simpa using congrArg φ.symm h)
-  · intro f hf hfe hfne
-    have hf' : IsIdempotentElem (φ.symm f) := by
-      show φ.symm f * φ.symm f = φ.symm f
-      rw [← map_mul, hf.eq]
-    have hfe' : φ.symm f * e = φ.symm f := by
-      apply φ.injective
-      rw [map_mul, RingEquiv.apply_symm_apply, hfe]
-    have hfne' : φ.symm f ≠ 0 := fun h => hfne (by simpa using congrArg φ h)
-    have := hmin (φ.symm f) hf' hfe' hfne'
-    simpa using congrArg φ this
-
 section Coordinates
 
 variable {ι : Type*} {K : ι → Type*} [∀ i, CommRing (K i)] [∀ i, NoZeroDivisors (K i)]
   (ev : ∀ i, A →+* K i) (hev : ∀ a b : A, (∀ i, ev i a = ev i b) → a = b)
   (δ : ι → A) (hδ₁ : ∀ i, ev i (δ i) = 1) (hδ₀ : ∀ i j, j ≠ i → ev j (δ i) = 0)
-
-omit [∀ i, NoZeroDivisors (K i)] in
-include hev in
-theorem eq_zero_of_coord (a : A) (h : ∀ i, ev i a = 0) : a = 0 :=
-  hev a 0 fun i => by rw [h i, map_zero]
-
-theorem coord_idempotent {e : A} (he : IsIdempotentElem e) (i : ι) : ev i e = 0 ∨ ev i e = 1 := by
-  have h : ev i e * (ev i e - 1) = 0 := by
-    rw [mul_sub, mul_one, ← map_mul, he.eq, sub_self]
-  rcases mul_eq_zero.mp h with h0 | h1
-  · exact Or.inl h0
-  · exact Or.inr (sub_eq_zero.mp h1)
-
-omit [∀ i, NoZeroDivisors (K i)] in
-include hδ₁ hδ₀ in
-theorem coord_delta [DecidableEq ι] (i j : ι) : ev j (δ i) = if j = i then 1 else 0 := by
-  split_ifs with h
-  · rw [h]; exact hδ₁ i
-  · exact hδ₀ i j h
-
-omit [∀ i, NoZeroDivisors (K i)] in
-include hev hδ₁ hδ₀ in
-theorem isIdempotentElem_delta (i : ι) : IsIdempotentElem (δ i) := by
-  classical
-  show δ i * δ i = δ i
-  apply hev; intro j
-  rw [map_mul, coord_delta ev δ hδ₁ hδ₀]
-  split_ifs <;> simp
-
-omit [∀ i, NoZeroDivisors (K i)] in
-include hδ₁ in
-theorem delta_ne_zero [∀ i, Nontrivial (K i)] (i : ι) : δ i ≠ 0 := by
-  intro h
-  have := hδ₁ i
-  rw [h, map_zero] at this
-  exact zero_ne_one this
-
-include hev hδ₁ hδ₀ in
-
-theorem eq_delta_of_mul_delta {f : A} (hf : IsIdempotentElem f) (i : ι) (hfe : f * δ i = f)
-    (hfne : f ≠ 0) : f = δ i := by
-  classical
-
-  have hoff : ∀ j, j ≠ i → ev j f = 0 := by
-    intro j hj
-    have := congrArg (ev j) hfe
-    rw [map_mul, coord_delta ev δ hδ₁ hδ₀, if_neg hj, mul_zero] at this
-    exact this.symm
-  rcases coord_idempotent ev hf i with h0 | h1
-  · exact absurd (eq_zero_of_coord ev hev f fun j => by
-      by_cases hj : j = i
-      · subst hj; exact h0
-      · exact hoff j hj) hfne
-  · apply hev; intro j
-    rw [coord_delta ev δ hδ₁ hδ₀]
-    split_ifs with hj
-    · subst hj; exact h1
-    · exact hoff j hj
-
-include hev hδ₁ hδ₀ in
-theorem isMinIdempotent_delta [∀ i, Nontrivial (K i)] (i : ι) : IsMinIdempotent (δ i) :=
-  ⟨isIdempotentElem_delta ev hev δ hδ₁ hδ₀ i, delta_ne_zero ev δ hδ₁ i,
-    fun _ hf hfe hfne => eq_delta_of_mul_delta ev hev δ hδ₁ hδ₀ hf i hfe hfne⟩
-
-omit [∀ i, NoZeroDivisors (K i)] in
-include hev hδ₁ hδ₀ in
-
-theorem delta_mul_eq_delta_of_coord_eq_one {e : A} (i : ι) (hi : ev i e = 1) :
-    δ i * e = δ i := by
-  classical
-  apply hev; intro j
-  rw [map_mul, coord_delta ev δ hδ₁ hδ₀]
-  split_ifs with hj
-  · subst hj; rw [hi, one_mul]
-  · rw [zero_mul]
-
-include hev hδ₁ hδ₀ in
-
-theorem exists_eq_delta_of_isMinIdempotent [∀ i, Nontrivial (K i)] {e : A} (he : IsMinIdempotent e) :
-    ∃ i, e = δ i := by
-  obtain ⟨hid, hne, hmin⟩ := he
-
-  have : ∃ i, ev i e ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hne (eq_zero_of_coord ev hev e h)
-  obtain ⟨i, hi⟩ := this
-  have hi1 : ev i e = 1 := (coord_idempotent ev hid i).resolve_left hi
-  refine ⟨i, ?_⟩
-
-  exact (hmin (δ i) (isIdempotentElem_delta ev hev δ hδ₁ hδ₀ i)
-    (delta_mul_eq_delta_of_coord_eq_one ev hev δ hδ₁ hδ₀ i hi1) (delta_ne_zero ev δ hδ₁ i)).symm
-
-include hev hδ₁ hδ₀ in
-
-theorem exists_ringEquiv_delta_eq_delta [∀ i, Nontrivial (K i)] (φ : A ≃+* A) (i : ι) :
-    ∃ j, φ (δ i) = δ j :=
-  exists_eq_delta_of_isMinIdempotent ev hev δ hδ₁ hδ₀
-    ((isMinIdempotent_delta ev hev δ hδ₁ hδ₀ i).map_ringEquiv φ)
-
-omit [∀ i, NoZeroDivisors (K i)] in
-include hδ₁ hδ₀ in
-
-theorem delta_injective [∀ i, Nontrivial (K i)] : Function.Injective δ := by
-  intro i j h
-  by_contra hij
-  have := hδ₀ j i hij
-  rw [← h, hδ₁ i] at this
-  exact one_ne_zero this
 
 end Coordinates
 
@@ -172,33 +41,6 @@ variable {A : Type*} [CommRing A] {ι : Type*} (δ : ι → A)
   (hid : ∀ i, IsIdempotentElem (δ i)) (hne : ∀ i, δ i ≠ 0)
   (hfaith : ∀ a : A, (∀ i, a * δ i = 0) → a = 0)
   (hcorner : ∀ (e : A), IsIdempotentElem e → ∀ i, e * δ i = 0 ∨ e * δ i = δ i)
-
-include hid hne hcorner in
-theorem isMinIdempotent_of_corner (i : ι) : IsMinIdempotent (δ i) := by
-  refine ⟨hid i, hne i, fun f hf hfe hfne => ?_⟩
-  rcases hcorner f hf i with h0 | h1
-  · exact absurd (hfe ▸ h0) hfne
-  · exact hfe ▸ h1
-
-include hid hfaith hcorner in
-theorem exists_eq_delta_of_isMinIdempotent' {e : A} (he : IsMinIdempotent e) : ∃ i, e = δ i := by
-  obtain ⟨heid, hene, hmin⟩ := he
-  have : ∃ i, e * δ i ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hene (hfaith e h)
-  obtain ⟨i, hi⟩ := this
-  have h1 : e * δ i = δ i := (hcorner e heid i).resolve_left hi
-
-  have hne' : δ i ≠ 0 := fun h => hi (by rw [h, mul_zero])
-  refine ⟨i, (hmin (δ i) (hid i) ?_ hne').symm⟩
-  rw [mul_comm]; exact h1
-
-include hid hne hfaith hcorner in
-
-theorem exists_ringEquiv_delta_eq_delta' (φ : A ≃+* A) (i : ι) : ∃ j, φ (δ i) = δ j :=
-  exists_eq_delta_of_isMinIdempotent' δ hid hfaith hcorner
-    ((isMinIdempotent_of_corner δ hid hne hcorner i).map_ringEquiv φ)
 
 end FamilyFree
 
@@ -308,51 +150,6 @@ theorem eq_zero_or_one_of_mul_self {K : Type*} [Ring K] [NoZeroDivisors K] {x : 
   · exact Or.inl h0
   · exact Or.inr (sub_eq_zero.mp h1)
 
-theorem corner_indicator (e : AdeleRing R F) (he : IsIdempotentElem e) (P : PlaceIndex R F) :
-    e * indicator R F P = 0 ∨ e * indicator R F P = indicator R F P := by
-  rcases P with v | w
-  · have hev : e.1 v * e.1 v = e.1 v := by
-      have h1 := congrArg (fun x : AdeleRing R F => x.1 v) he.eq
-      rwa [adele_fst_mul, infAdele_mul_apply] at h1
-    rcases eq_zero_or_one_of_mul_self hev with h0 | h1
-    · left
-      refine adele_ext R F (fun u => ?_) (fun u => ?_)
-      · rw [adele_fst_mul, infAdele_mul_apply, adele_fst_zero, infAdele_zero_apply]
-        by_cases hu : u = v
-        · subst hu; rw [h0, zero_mul]
-        · rw [indicator_inl_fst_ne R F hu, mul_zero]
-      · rw [adele_snd_mul, indicator_inl_snd, mul_zero, adele_snd_zero]
-    · right
-      refine adele_ext R F (fun u => ?_) (fun u => ?_)
-      · rw [adele_fst_mul, infAdele_mul_apply]
-        by_cases hu : u = v
-        · subst hu; rw [h1, one_mul]
-        · rw [indicator_inl_fst_ne R F hu, mul_zero]
-      · rw [adele_snd_mul, indicator_inl_snd, mul_zero]
-  · have hev : e.2 w * e.2 w = e.2 w := by
-      have h1 := congrArg (fun x : AdeleRing R F => x.2 w) he.eq
-      rwa [adele_snd_mul, finiteAdele_mul_apply] at h1
-    rcases eq_zero_or_one_of_mul_self hev with h0 | h1
-    · left
-      refine adele_ext R F (fun u => ?_) (fun u => ?_)
-      · rw [adele_fst_mul, indicator_inr_fst, mul_zero, adele_fst_zero]
-      · rw [adele_snd_mul, finiteAdele_mul_apply, indicator_inr_snd, adele_snd_zero, finiteAdele_zero_apply]
-        by_cases hu : u = w
-        · subst hu; rw [h0, zero_mul]
-        · rw [finiteIndicator_apply_ne R F hu, mul_zero]
-    · right
-      refine adele_ext R F (fun u => ?_) (fun u => ?_)
-      · rw [adele_fst_mul, indicator_inr_fst, mul_zero]
-      · rw [adele_snd_mul, finiteAdele_mul_apply, indicator_inr_snd]
-        by_cases hu : u = w
-        · subst hu; rw [h1, one_mul]
-        · rw [finiteIndicator_apply_ne R F hu, mul_zero]
-
-theorem AdeleRing.exists_ringEquiv_indicator_eq (φ : AdeleRing R F ≃+* AdeleRing R F) (P : PlaceIndex R F) :
-    ∃ Q, φ (indicator R F P) = indicator R F Q :=
-  exists_ringEquiv_delta_eq_delta' (indicator R F) (isIdempotentElem_indicator R F) (indicator_ne_zero R F)
-    (faithful_indicator R F) (corner_indicator R F) φ P
-
 end Adele
 
 end M4aHerbrand.Rigidity
@@ -389,19 +186,6 @@ noncomputable def evalFin (w : HeightOneSpectrum R) : AdeleRing R F →+* w.adic
 theorem evalInf_apply (v : InfinitePlace F) (a : AdeleRing R F) : evalInf R F v a = a.1 v := rfl
 theorem evalFin_apply (w : HeightOneSpectrum R) (a : AdeleRing R F) : evalFin R F w a = a.2 w := rfl
 
-theorem continuous_evalInf (v : InfinitePlace F) : Continuous (evalInf R F v) := by
-  have h1 : Continuous (fun a : InfiniteAdeleRing F × FiniteAdeleRing R F => a.1) := continuous_fst
-  have h2 : Continuous (fun b : (InfiniteAdeleRing F) => b v) :=
-    continuous_apply (A := fun u : InfinitePlace F => u.Completion) v
-  exact h2.comp h1
-
-theorem continuous_evalFin (w : HeightOneSpectrum R) : Continuous (evalFin R F w) := by
-  have h1 : Continuous (fun a : InfiniteAdeleRing F × FiniteAdeleRing R F => a.2) := continuous_snd
-  have h2 : Continuous (fun b : FiniteAdeleRing R F => b w) :=
-    RestrictedProduct.continuous_eval (R := fun u : HeightOneSpectrum R => u.adicCompletion F)
-      (A := fun u => (u.adicCompletionIntegers F : Set (u.adicCompletion F))) w
-  exact h2.comp h1
-
 variable [DecidableEq (InfinitePlace F)] [DecidableEq (HeightOneSpectrum R)]
 
 noncomputable def singleInf (v : InfinitePlace F) (t : v.Completion) : AdeleRing R F := (Pi.single v t, 0)
@@ -433,28 +217,6 @@ omit [DecidableEq (InfinitePlace F)] in
 theorem singleFin_snd_apply (w u : HeightOneSpectrum R) (t : w.adicCompletion F) :
     (singleFin R F w t).2 u = Pi.single (M := fun u => u.adicCompletion F) w t u := rfl
 
-omit [DecidableEq (HeightOneSpectrum R)] in
-theorem continuous_singleInf (v : InfinitePlace F) : Continuous (singleInf R F v) := by
-  have h1 : Continuous (fun t : v.Completion => (Pi.single v t : (u : InfinitePlace F) → u.Completion)) :=
-    continuous_single v
-  have h2 : Continuous (fun t : v.Completion =>
-      ((Pi.single v t : (u : InfinitePlace F) → u.Completion), (0 : FiniteAdeleRing R F))) :=
-    h1.prodMk continuous_const
-  exact h2
-
-omit [DecidableEq (InfinitePlace F)] in
-theorem continuous_singleFin (w : HeightOneSpectrum R) : Continuous (singleFin R F w) := by
-  have h0 : Continuous (singleFinStratum R F w) := by
-    rw [RestrictedProduct.continuous_rng_of_principal]
-    exact continuous_single w
-  have h1 : Continuous (fun t => RestrictedProduct.inclusion _ _ (cofinite_le_principal_compl R w)
-      (singleFinStratum R F w t)) :=
-    (RestrictedProduct.continuous_inclusion (cofinite_le_principal_compl R w)).comp h0
-  have h2 : Continuous (fun t : w.adicCompletion F => ((0 : InfiniteAdeleRing F),
-      RestrictedProduct.inclusion _ _ (cofinite_le_principal_compl R w) (singleFinStratum R F w t))) :=
-    continuous_const.prodMk h1
-  exact h2
-
 theorem mul_indicator_inl (a : AdeleRing R F) (v : InfinitePlace F) :
     a * indicator R F (Sum.inl v) = singleInf R F v (evalInf R F v a) := by
   refine adele_ext R F (fun u => ?_) (fun u => ?_)
@@ -473,30 +235,9 @@ theorem mul_indicator_inr (a : AdeleRing R F) (w : HeightOneSpectrum R) :
     · subst hu; rw [finiteIndicator_apply_same, mul_one, Pi.single_eq_same]
     · rw [finiteIndicator_apply_ne R F hu, mul_zero, Pi.single_eq_of_ne hu]
 
-omit [DecidableEq (InfinitePlace F)] [DecidableEq (HeightOneSpectrum R)] in
-theorem evalInf_algebraMap (v : InfinitePlace F) (x : F) :
-    evalInf R F v (algebraMap F (AdeleRing R F) x) = (x : v.Completion) := rfl
-
-omit [DecidableEq (InfinitePlace F)] [DecidableEq (HeightOneSpectrum R)] in
-theorem evalFin_algebraMap (w : HeightOneSpectrum R) (x : F) :
-    evalFin R F w (algebraMap F (AdeleRing R F) x) = (x : w.adicCompletion F) := rfl
-
 omit [DecidableEq (HeightOneSpectrum R)] in
 theorem evalInf_singleInf (v : InfinitePlace F) (t : v.Completion) : evalInf R F v (singleInf R F v t) = t := by
   rw [evalInf_apply, singleInf_fst, Pi.single_eq_same]
-
-omit [DecidableEq (InfinitePlace F)] in
-theorem evalFin_singleFin (w : HeightOneSpectrum R) (t : w.adicCompletion F) :
-    evalFin R F w (singleFin R F w t) = t := by
-  rw [evalFin_apply, singleFin_snd_apply, Pi.single_eq_same]
-
-theorem singleInf_mul_indicator (v : InfinitePlace F) (t : v.Completion) :
-    singleInf R F v t * indicator R F (Sum.inl v) = singleInf R F v t := by
-  rw [mul_indicator_inl, evalInf_singleInf]
-
-theorem singleFin_mul_indicator (w : HeightOneSpectrum R) (t : w.adicCompletion F) :
-    singleFin R F w t * indicator R F (Sum.inr w) = singleFin R F w t := by
-  rw [mul_indicator_inr, evalFin_singleFin]
 
 end Corners
 
@@ -766,14 +507,6 @@ theorem valued_map_lt_one {z : u.adicCompletion K} (hz : Valued.v z < 1) : Value
   have h1 := valued_map_sub_one_lt w φ h
   rwa [map_add, map_one, add_sub_cancel_left] at h1
 
-theorem valued_map_le_one {z : u.adicCompletion K} (hz : Valued.v z ≤ 1) : Valued.v (φ z) ≤ 1 := by
-  rcases hz.lt_or_eq with hlt | heq
-  · exact (valued_map_lt_one w φ hlt).le
-  ·
-    have h1 := valued_map_eq_one_of_sub_one_lt w φ (valued_pow_teichExp_sub_one_lt u heq)
-    rw [map_pow, Valuation.map_pow] at h1
-    exact (eq_one_of_pow_eq_one_of_ne_zero (teichExp_ne_zero u) h1).le
-
 include hφ in
 
 theorem valued_map_lt_pow (π : 𝓞 K) (hπ0 : π ≠ 0) (k : ℕ) {y : u.adicCompletion K}
@@ -835,20 +568,6 @@ theorem eq_adicCompletionSemialgHom (z : u.adicCompletion K) :
   have h3 : Valued.v (φ z - ι z) < Valued.v πw ^ k := by
     rw [heq]; exact Valuation.map_sub_lt _ h1 h2
   exact lt_irrefl _ (h3.trans hk)
-
-include hφ in
-
-theorem coe_eq_adicCompletionSemialgHom :
-    (φ : u.adicCompletion K → w.1.adicCompletion L) = HeightOneSpectrum.Extension.adicCompletionSemialgHom K L w :=
-  funext (eq_adicCompletionSemialgHom w φ hφ)
-
-include hφ in
-
-theorem continuous_of_compat : Continuous φ := by
-  have h : Continuous (φ : u.adicCompletion K → w.1.adicCompletion L) := by
-    rw [coe_eq_adicCompletionSemialgHom w φ hφ]
-    exact HeightOneSpectrum.Extension.adicCompletionSemialgHom_continuous K L w
-  exact h
 
 end TwoCompletions
 

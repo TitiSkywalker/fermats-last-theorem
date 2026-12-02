@@ -15,11 +15,6 @@ namespace FineFlatTransportX6
 
 abbrev Zaway (N m : ℕ) : Type := Localization.Away ((6 * N * m : ℕ) : ℤ)
 
-theorem natCast_mul_eq (N m : ℕ) :
-    ((6 : ℕ) : Zaway N m) * ((N : ℕ) : Zaway N m) * ((m : ℕ) : Zaway N m) = algebraMap ℤ (Zaway N m) ((6 * N * m : ℕ) : ℤ) := by
-  push_cast
-  simp
-
 theorem ne_zero_NM (N m : ℕ) [NeZero N] [NeZero m] : ((6 * N * m : ℕ) : ℤ) ≠ 0 := by
   exact_mod_cast Nat.mul_ne_zero (Nat.mul_ne_zero (by norm_num) (NeZero.ne N)) (NeZero.ne m)
 

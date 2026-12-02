@@ -81,12 +81,6 @@ theorem isTorsionPoint_unit (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     G.IsTorsionPoint t n (G.one t) :=
   G.nsmul_unit t n
 
-theorem isTorsionPoint_one_iff (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) :
-    G.IsTorsionPoint t 1 x ↔ x = G.one t := by
-  show G.nsmul t 1 x = G.one t ↔ x = G.one t
-  rw [G.nsmul_one_apply]
-
 theorem isTorsionPoint_schemeHomOverComp (G : RelativeGroupLaw R f) {T T' : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) {x : SchemeHomOver t f}
@@ -95,12 +89,6 @@ theorem isTorsionPoint_schemeHomOverComp (G : RelativeGroupLaw R f) {T T' : Sche
   show G.nsmul t' n (schemeHomOverComp ψ hψ x) = G.one t'
   rw [← G.nsmul_natural t t' ψ hψ n x, hx]
   exact G.one_natural t t' ψ hψ
-
-theorem mapsTo_torsionSubset_schemeHomOverComp (G : RelativeGroupLaw R f) {T T' : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) :
-    Set.MapsTo (schemeHomOverComp ψ hψ) (G.torsionSubset t n) (G.torsionSubset t' n) :=
-  fun _ hx => G.isTorsionPoint_schemeHomOverComp t t' ψ hψ n hx
 
 abbrev idPoint : SchemeHomOver f f :=
   ⟨𝟙 A, Category.id_comp f⟩

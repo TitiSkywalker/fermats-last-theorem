@@ -26,11 +26,6 @@ open AlgebraicCurve ModularCurve
 
 namespace X1Trio
 
-theorem pullbackAlong_congr {K E F : Type*} [Field K] [Field E] [Field F] [Algebra K E] [Algebra K F]
-    [HasPrincipalDivisors K F] {φ ψ : E →ₐ[K] F} (h : φ = ψ) (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
-    (D : Divisor K E) : Divisor.pullbackAlong φ hφ D = Divisor.pullbackAlong ψ hψ D := by
-  subst h; rfl
-
 theorem pushforwardAlong_congr {K E F : Type*} [Field K] [Field E] [Field F] [Algebra K E] [Algebra K F]
     {φ ψ : E →ₐ[K] F} (h : φ = ψ) (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
     (D : Divisor K F) : Divisor.pushforwardAlong φ hφ D = Divisor.pushforwardAlong ψ hψ D := by

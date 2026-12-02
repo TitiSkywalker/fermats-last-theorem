@@ -24,22 +24,6 @@ theorem cls_rep_mul (x δ : Γ) : cls S (rep S (cls S x) * δ) = cls S (x * δ) 
   rw [QuotientGroup.rightRel_apply] at h ⊢
   simpa [mul_assoc] using h
 
-noncomputable def mulRight (γ : Γ) :
-    Quotient (QuotientGroup.rightRel S) ≃ Quotient (QuotientGroup.rightRel S) where
-  toFun := Quotient.map' (· * γ) fun x y h => by
-    rw [QuotientGroup.rightRel_apply] at h ⊢; simpa [mul_assoc] using h
-  invFun := Quotient.map' (· * γ⁻¹) fun x y h => by
-    rw [QuotientGroup.rightRel_apply] at h ⊢; simpa [mul_assoc] using h
-  left_inv q := Quotient.inductionOn' q fun x => by simp [Quotient.map'_mk'', mul_assoc]
-  right_inv q := Quotient.inductionOn' q fun x => by simp [Quotient.map'_mk'', mul_assoc]
-
-theorem mulRight_eq_cls_rep_mul (γ : Γ) (x : Quotient (QuotientGroup.rightRel S)) :
-    mulRight S γ x = cls S (rep S x * γ) := by
-  induction x using Quotient.inductionOn' with
-  | h y =>
-    show cls S (y * γ) = cls S (rep S (cls S y) * γ)
-    exact (cls_rep_mul S y γ).symm
-
 def toRight : Γ ⧸ S ≃ Quotient (QuotientGroup.rightRel S) :=
   (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
 
@@ -152,14 +136,6 @@ noncomputable def T (F : Additive Γ →+ A) : Additive Γ →+ A where
 
 theorem T_apply (F : Additive Γ →+ A) (g : Additive Γ) :
     D.T A F g = ∑ k : D.K, F (Additive.ofMul (D.η k g.toMul)) := rfl
-
-theorem T_add (F F' : Additive Γ →+ A) : D.T A (F + F') = D.T A F + D.T A F' :=
-  AddMonoidHom.ext fun g => by
-    simp only [T_apply, AddMonoidHom.add_apply, Finset.sum_add_distrib]
-
-theorem T_zero : D.T A 0 = 0 :=
-  AddMonoidHom.ext fun g => by
-    simp only [T_apply, AddMonoidHom.zero_apply, Finset.sum_const_zero]
 
 end Operator
 
@@ -562,44 +538,6 @@ section Diamond
 
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ)
 
-theorem ιQ_mul_ιΓ (σ : Gamma0 M) (γ : ↥(CohCarrier.GammaH M H)) :
-    ιQ (σ : SL(2, ℤ)) * ιΓ M H γ = ιΓ M H (CohCarrier.conjHom M H σ γ) * ιQ (σ : SL(2, ℤ)) := by
-  show ιQ (σ : SL(2, ℤ)) * ιQ (γ : SL(2, ℤ)) =
-    ιQ ((σ : SL(2, ℤ)) * (γ : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹) * ιQ (σ : SL(2, ℤ))
-  rw [map_mul, map_mul, map_inv, inv_mul_cancel_right]
-
-def famD (σ : Gamma0 M) : HeckeFamily (ιΓ M H) where
-  K := Unit
-  δ _ := ιQ (σ : SL(2, ℤ))
-  act _ _ := ()
-  η _ γ := CohCarrier.conjHom M H σ γ
-  transport _ γ := ιQ_mul_ιΓ M H σ γ
-  act_one _ := rfl
-  act_mul _ _ _ := rfl
-  η_mul _ γ γ' := map_mul (CohCarrier.conjHom M H σ) γ γ'
-
-theorem diamondRaw_eq_famD (σ : Gamma0 M) (V : Type) [AddCommGroup V] (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.diamondRaw M H V σ F = (famD M H σ).T V F := by
-  refine AddMonoidHom.ext fun g => ?_
-  show _ = ∑ _k : Unit, F (Additive.ofMul (CohCarrier.conjHom M H σ g.toMul))
-  rw [Fintype.sum_unique]
-  rfl
-
-theorem diamondRaw_congr (σ σ' : Gamma0 M) (h : (σ' : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹ ∈ CohCarrier.GammaH M H)
-    (V : Type) [AddCommGroup V] (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.diamondRaw M H V σ' F = CohCarrier.diamondRaw M H V σ F := by
-  refine AddMonoidHom.ext fun g => ?_
-  have key : CohCarrier.conjHom M H σ' g.toMul =
-      (⟨_, h⟩ : ↥(CohCarrier.GammaH M H)) * CohCarrier.conjHom M H σ g.toMul * (⟨_, h⟩ : ↥(CohCarrier.GammaH M H))⁻¹ := by
-    apply Subtype.ext
-    show (σ' : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * (σ' : SL(2, ℤ))⁻¹ =
-      (σ' : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹ * ((σ : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹) *
-        ((σ' : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹)⁻¹
-    group
-  show F (Additive.ofMul (CohCarrier.conjHom M H σ' g.toMul)) = F (Additive.ofMul (CohCarrier.conjHom M H σ g.toMul))
-  rw [key, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg]
-  abel
-
 variable (ℓ : ℕ) [NeZero ℓ]
 
 omit [NeZero ℓ] in
@@ -623,17 +561,6 @@ theorem gamma0Units_sigmaLow (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ 
     CohCarrier.gamma0Units M (sigmaLow M ℓ σ hσ) = CohCarrier.gamma0Units M σ := by
   apply Units.ext
   simp [CohCarrier.gamma0Units, Gamma0Map, sigmaLow, CohCarrier.conjLowerMat]
-
-theorem ιQ_mul_alpha (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)) 1 0) :
-    ιQ (σ : SL(2, ℤ)) * alpha ℓ = alpha ℓ * ιQ ((sigmaLow M ℓ σ hσ : Gamma0 M) : SL(2, ℤ)) := by
-  have hdvd := dvd_of_dvd_mulLevel M ℓ σ hσ
-  have e10 : (ℓ : ℚ) * ((((σ : SL(2, ℤ)) 1 0 / (ℓ : ℤ) : ℤ)) : ℚ) = (((σ : SL(2, ℤ)) 1 0 : ℤ) : ℚ) := by
-    rw [← Int.cast_natCast (R := ℚ) ℓ, ← Int.cast_mul, Int.mul_ediv_cancel' hdvd]
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, alpha_coe, ιQ_coe_apply, sigmaLow_coe]
-  fin_cases i <;> fin_cases j <;>
-    simp [CohCarrier.conjLowerMat, e10, mul_comm]
 
 noncomputable def sfac (S : Subgroup ↥(CohCarrier.GammaH M H)) (g : ↥(CohCarrier.GammaH M H)) : S :=
   ⟨g * (CohCarrier.rep S (CohCarrier.cls S g))⁻¹, by
@@ -674,72 +601,6 @@ def gDia (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)) 1 
   rfl
 
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
-
-theorem heckeDiamond_impl (σ : Gamma0 M) (hσ : ((ℓ * M : ℕ) : ℤ) ∣ (σ : SL(2, ℤ)) 1 0)
-    (V : Type) [AddCommGroup V] (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.heckeT M H ℓ V (CohCarrier.diamondRaw M H V σ F) =
-      CohCarrier.diamondRaw M H V σ (CohCarrier.heckeT M H ℓ V F) := by
-  rw [diamondRaw_eq_famD, diamondRaw_eq_famD]
-  simp only [heckeT_eq_famT]
-
-  have hdist : ((famD M H σ).comp (famT M H ℓ)).Distinct := by
-    rintro ⟨u, q⟩ ⟨u', q'⟩ ⟨γ₀, hγ₀⟩
-    change ιΓ M H γ₀ = alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q) * ιQ (σ : SL(2, ℤ)) *
-      (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q') * ιQ (σ : SL(2, ℤ)))⁻¹ at hγ₀
-    have hq : q = q' := alpha_rep_distinct M H ℓ q q' ⟨γ₀, by rw [hγ₀]; group⟩
-    subst hq
-    rfl
-  have h₂ : ((famT M H ℓ).comp (famD M H σ)).Distinct := by
-    rintro ⟨q, u⟩ ⟨q', u'⟩ ⟨γ₀, hγ₀⟩
-    change ιΓ M H γ₀ = ιQ (σ : SL(2, ℤ)) * (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q)) *
-      (ιQ (σ : SL(2, ℤ)) * (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q')))⁻¹ at hγ₀
-    have key := ιQ_mul_ιΓ M H σ⁻¹ γ₀
-    have hq : q = q' := alpha_rep_distinct M H ℓ q q' ⟨CohCarrier.conjHom M H σ⁻¹ γ₀, by
-      have e : ιΓ M H (CohCarrier.conjHom M H σ⁻¹ γ₀) =
-          ιQ ((σ⁻¹ : Gamma0 M) : SL(2, ℤ)) * ιΓ M H γ₀ * (ιQ ((σ⁻¹ : Gamma0 M) : SL(2, ℤ)))⁻¹ := by
-        rw [key, mul_inv_cancel_right]
-      rw [e, hγ₀, Subgroup.coe_inv, map_inv]
-      group⟩
-    subst hq
-    rfl
-  have hcard : Fintype.card ((famT M H ℓ).comp (famD M H σ)).K = Fintype.card ((famD M H σ).comp (famT M H ℓ)).K :=
-    Fintype.card_congr (Equiv.prodComm _ _)
-
-  obtain ⟨π, ε, hε⟩ := HeckeFamily.sameCosets_of_exhibit ((famD M H σ).comp (famT M H ℓ)) ((famT M H ℓ).comp (famD M H σ))
-    h₂ hcard
-    (fun p => ((), CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ)
-      (gDia M H ℓ σ hσ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) p.1))))
-    (fun p => ((CohCarrier.conjL M H ℓ (sfac M H (CohCarrier.GammaHUpper M H ℓ)
-      (gDia M H ℓ σ hσ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) p.1))))⁻¹ : ↥(CohCarrier.GammaH M H)))
-    (by
-      rintro ⟨q, u⟩
-      change alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ)
-            (gDia M H ℓ σ hσ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q)))) * ιQ (σ : SL(2, ℤ)) =
-        ιΓ M H ((CohCarrier.conjL M H ℓ (sfac M H (CohCarrier.GammaHUpper M H ℓ)
-            (gDia M H ℓ σ hσ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q))))⁻¹ : ↥(CohCarrier.GammaH M H)) *
-          (ιQ (σ : SL(2, ℤ)) * (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q)))
-      generalize hg : gDia M H ℓ σ hσ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q) = g
-      have hgσ : ιΓ M H g * ιQ (σ : SL(2, ℤ)) =
-          ιQ ((sigmaLow M ℓ σ hσ : Gamma0 M) : SL(2, ℤ)) * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q) := by
-        rw [← hg]
-        show ιQ ((gDia M H ℓ σ hσ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q) : ↥(CohCarrier.GammaH M H)) : SL(2, ℤ)) *
-            ιQ (σ : SL(2, ℤ)) =
-          ιQ ((sigmaLow M ℓ σ hσ : Gamma0 M) : SL(2, ℤ)) *
-            ιQ ((CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q : ↥(CohCarrier.GammaH M H)) : SL(2, ℤ))
-        rw [gDia_coe, map_mul, map_mul, map_inv, inv_mul_cancel_right]
-      have hs := sfac_spec M H (CohCarrier.GammaHUpper M H ℓ) g
-      generalize hsd : sfac M H (CohCarrier.GammaHUpper M H ℓ) g = s at hs ⊢
-      have hιg : ιΓ M H g = ιΓ M H (s : ↥(CohCarrier.GammaH M H)) *
-          ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) g)) := by
-        rw [← map_mul, hs]
-      have chain : ιQ (σ : SL(2, ℤ)) * (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) q)) =
-          ιΓ M H (CohCarrier.conjL M H ℓ s : ↥(CohCarrier.GammaH M H)) *
-            (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) g)) *
-              ιQ (σ : SL(2, ℤ))) := by
-        rw [← mul_assoc, ιQ_mul_alpha M ℓ σ hσ, mul_assoc, ← hgσ, hιg]
-        simp only [← mul_assoc, alpha_mul_ιΓ]
-      rw [chain, map_inv, inv_mul_cancel_left])
-  exact HeckeFamily.T_comm_of_sameCosets (ιΓ_injective M H) (famT M H ℓ) (famD M H σ) hdist π ε hε V F
 
 end Diamond
 p2m_reactivate "P2MW.S_CohCarrier_heckeT_comm_of_prime.IharaSolComm.HeckeFamily P2MW.S_CohCarrier_heckeT_comm_of_prime.IharaSolComm"
@@ -954,34 +815,6 @@ p2m_reactivate "P2MW.S_CohCarrier_heckeT_comm_of_prime.IharaSolComm.HeckeFamily 
 section DiamondDiamond
 
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ)
-
-theorem diamondRaw_diamondRaw (σ σ' : Gamma0 M) (V : Type) [AddCommGroup V]
-    (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.diamondRaw M H V σ (CohCarrier.diamondRaw M H V σ' F) = CohCarrier.diamondRaw M H V (σ' * σ) F := by
-  refine AddMonoidHom.ext fun g => ?_
-  show F (Additive.ofMul (CohCarrier.conjHom M H σ' (CohCarrier.conjHom M H σ g.toMul))) =
-    F (Additive.ofMul (CohCarrier.conjHom M H (σ' * σ) g.toMul))
-  congr 2
-  apply Subtype.ext
-  show (σ' : SL(2, ℤ)) * ((σ : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹) * (σ' : SL(2, ℤ))⁻¹ =
-    ((σ' * σ : Gamma0 M) : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * ((σ' * σ : Gamma0 M) : SL(2, ℤ))⁻¹
-  rw [Subgroup.coe_mul]
-  group
-
-theorem commutator_mem_GammaH (σ σ' : Gamma0 M) :
-    ((σ * σ' : Gamma0 M) : SL(2, ℤ)) * ((σ' * σ : Gamma0 M) : SL(2, ℤ))⁻¹ ∈ CohCarrier.GammaH M H := by
-  refine CohCarrier.mem_GammaH_iff.mpr ⟨(σ * σ' * (σ' * σ)⁻¹).2, ?_⟩
-  have e : CohCarrier.gamma0Units M ⟨((σ * σ' : Gamma0 M) : SL(2, ℤ)) * ((σ' * σ : Gamma0 M) : SL(2, ℤ))⁻¹,
-      (σ * σ' * (σ' * σ)⁻¹).2⟩ = CohCarrier.gamma0Units M (σ * σ' * (σ' * σ)⁻¹) := rfl
-  rw [e, map_mul, map_inv, map_mul, map_mul, mul_comm (CohCarrier.gamma0Units M σ') (CohCarrier.gamma0Units M σ),
-    mul_inv_cancel]
-  exact H.one_mem
-
-theorem twoDiamonds_impl (σ σ' : Gamma0 M) (V : Type) [AddCommGroup V] (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.diamondRaw M H V σ (CohCarrier.diamondRaw M H V σ' F) =
-      CohCarrier.diamondRaw M H V σ' (CohCarrier.diamondRaw M H V σ F) := by
-  rw [diamondRaw_diamondRaw, diamondRaw_diamondRaw]
-  exact diamondRaw_congr M H (σ * σ') (σ' * σ) (commutator_mem_GammaH M H σ' σ) V F
 
 end DiamondDiamond
 p2m_reactivate "P2MW.S_CohCarrier_heckeT_comm_of_prime.IharaSolComm.HeckeFamily P2MW.S_CohCarrier_heckeT_comm_of_prime.IharaSolComm"

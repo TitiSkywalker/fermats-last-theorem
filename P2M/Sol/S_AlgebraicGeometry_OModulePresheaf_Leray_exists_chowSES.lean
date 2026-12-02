@@ -128,10 +128,6 @@ def unitToPullOpen : Hom (unit πZ) (pullOpen p πZ (⊤ : V'.Opens)) where
     rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply,
       Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
 
-theorem unitToPullOpen_app (U : Z.Opens) (s : Γ(Z, U)) :
-    (unitToPullOpen p πZ).app U s
-      = (p.appLE U ((⊤ : V'.Opens) ⊓ (Opens.map p.base).obj U) inf_le_right).hom s := rfl
-
 end UnitToPullOpen
 
 section Chow

@@ -138,14 +138,6 @@ theorem exists_chart_factorisation_inf {O : Type u} [CommRing O] [IsLocalRing O]
     rw [Spec.map_apply]
     exact hnot
 
-theorem exists_chart_factorisation {O : Type u} [CommRing O] [IsLocalRing O]
-    (g : Spec (CommRingCat.of O) ⟶ AlgebraicCurve.TwoChartIntegralModel R F j) :
-    (∃ β : chartAlgFin R F j →+* O, g = Spec.map (CommRingCat.ofHom β) ≫ ιFin R F j) ∨
-      (∃ β : chartAlgInf R F j →+* O, g = Spec.map (CommRingCat.ofHom β) ≫ ιInf R F j) := by
-  rcases exists_chart_factorisation_fin g with h | ⟨β, hβ, -⟩
-  · exact Or.inl h
-  · exact Or.inr ⟨β, hβ⟩
-
 end TwoChart
 
 section Valuation

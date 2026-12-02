@@ -77,9 +77,6 @@ lemma ρ_comp {U V W : P.Opens} (h : W ≤ V) (h' : V ≤ U) : (ρ F h).comp (ρ
     rw [← CommRingCat.comp_apply, ← P.presheaf.map_comp]; rfl
   · exact F.res_res h h' x.snd
 
-lemma ρ_ρ {U V W : P.Opens} (h : W ≤ V) (h' : V ≤ U) (x : T F U) : ρ F h (ρ F h' x) = ρ F (h.trans h') x :=
-  RingHom.congr_fun (ρ_comp F h h') x
-
 def Tfun : P.AffineZariskiSiteᵒᵖ ⥤ CommRingCat.{u} where
   obj U := CommRingCat.of (T F U.unop.1)
   map {U V} i := CommRingCat.ofHom (ρ F (toOpens_mono i.unop.le))
@@ -179,9 +176,6 @@ lemma D_cover_f (U : P.AffineZariskiSite) : (D hq).cover.f U = ιU hq U := by
 
 scoped instance ιU_isOpenImmersion (U : P.AffineZariskiSite) : IsOpenImmersion (ιU hq U) := by
   rw [← D_cover_f]; exact (D hq).cover.map_prop U
-
-lemma D_functor_map {U V : P.AffineZariskiSite} (i : U ⟶ V) :
-    (D hq).functor.map i = Spec.map (CommRingCat.ofHom (ρ F (toOpens_mono i.le))) := rfl
 
 include hq in
 

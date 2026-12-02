@@ -145,11 +145,6 @@ theorem ratArchGL2_archRealGLAt (h : GL (Fin 2) ℝ) :
   rw [glEquivOfRingEquiv_apply_entry]
   exact (InfinitePlace.Completion.ringEquivRealOfIsReal _).apply_symm_apply _
 
-theorem coe_mul_archRealGLAt (a : finiteAdelicGL2Subgroup ℚ) (h : GL (Fin 2) ℝ) :
-    (a : AdelicGL2 (𝓞 ℚ) ℚ) * archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) h =
-      archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) h * a :=
-  mul_comm_of_glArch_eq_one_of_glFin_eq_one ((mem_finiteAdelicGL2Subgroup_iff ℚ _).mp a.2) (glFin_archRealGLAt h)
-
 theorem ratArchGL2_archRealGLAt_mul_coe (h : GL (Fin 2) ℝ) (a : finiteAdelicGL2Subgroup ℚ) :
     ratArchGL2 (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) h * a) = h := by
   rw [ratArchGL2_mul_of_mem _ a.2, ratArchGL2_archRealGLAt]
@@ -158,10 +153,6 @@ theorem finFactor_archRealGLAt_mul_coe (h : GL (Fin 2) ℝ) (a : finiteAdelicGL2
     finFactor (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) h * a) = a := by
   refine Subtype.ext ?_
   rw [coe_finFactor, ratArchGL2_archRealGLAt_mul_coe, inv_mul_cancel_left]
-
-theorem coe_mul_adelicArchGLInclAt (a : finiteAdelicGL2Subgroup ℚ) (w : InfinitePlace ℚ) (k : GL (Fin 2) w.Completion) :
-    (a : AdelicGL2 (𝓞 ℚ) ℚ) * adelicArchGLInclAt ℚ w k = adelicArchGLInclAt ℚ w k * a :=
-  mul_comm_of_glArch_eq_one_of_glFin_eq_one ((mem_finiteAdelicGL2Subgroup_iff ℚ _).mp a.2) (glFin_adelicArchGLIncl ℚ _)
 
 theorem globalPoints_unipotentGL2 (β : ℚ) :
     globalPoints (𝓞 ℚ) ℚ (unipotentGL2 β) = unipotentGL2 (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) β) := by
@@ -241,9 +232,6 @@ noncomputable def Wsh (Wf : finiteAdelicGL2Subgroup ℚ → ℂ) (p : HeightOneS
 
 theorem pe_mem (p : HeightOneSpectrum (𝓞 ℚ)) (x₀ : p.adicCompletion ℚ) :
     placeEmbed ℚ p (unipotent x₀) ∈ finiteAdelicGL2Subgroup ℚ := R3bAux.placeEmbed_mem p _
-
-theorem φsh_apply (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ) (p : HeightOneSpectrum (𝓞 ℚ)) (x₀ : p.adicCompletion ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    φsh φ p x₀ g = φ (g * placeEmbed ℚ p (unipotent x₀)) - φ g := rfl
 
 theorem Wsh_finFactor (Wf : finiteAdelicGL2Subgroup ℚ → ℂ) (p : HeightOneSpectrum (𝓞 ℚ)) (x₀ : p.adicCompletion ℚ)
     (X : AdelicGL2 (𝓞 ℚ) ℚ) :

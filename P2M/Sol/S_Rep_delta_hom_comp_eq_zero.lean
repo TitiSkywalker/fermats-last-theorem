@@ -42,37 +42,12 @@ lemma map_clsE {Y Z : Rep k G} (φ : Y ⟶ Z) (t : R ⟶ Y) :
 variable {T : ShortComplex (Rep k G)} (hT : (T.map (ihom R)).ShortExact)
 include hT
 
-lemma map_f_delta (z : groupCohomology ((ihom R).obj T.X₃) 0) :
-    (map (MonoidHom.id G) ((ihom R).map T.f) 1).hom ((δ hT 0 1 rfl).hom z) = 0 := by
-  have := (map_cochainsFunctor_shortExact hT).δ_comp 0 1 rfl
-  have h := congrArg (fun ψ => ψ.hom z) this
-  simp at h
-  exact h
-
 lemma delta_map_g (y : groupCohomology ((ihom R).obj T.X₂) 0) :
     (δ hT 0 1 rfl).hom ((map (MonoidHom.id G) ((ihom R).map T.g) 0).hom y) = 0 := by
   have := (map_cochainsFunctor_shortExact hT).comp_δ 0 1 rfl
   have h := congrArg (fun ψ => ψ.hom y) this
   simp at h
   exact h
-
-lemma exists_delta_eq (x : groupCohomology ((ihom R).obj T.X₁) 1)
-    (hx : (map (MonoidHom.id G) ((ihom R).map T.f) 1).hom x = 0) :
-    ∃ z : groupCohomology ((ihom R).obj T.X₃) 0, (δ hT 0 1 rfl).hom z = x := by
-  have hex := (map_cochainsFunctor_shortExact hT).homology_exact₁ 0 1 rfl
-  rw [ShortComplex.moduleCat_exact_iff] at hex
-  exact hex x hx
-
-lemma exists_map_g_eq (z : groupCohomology ((ihom R).obj T.X₃) 0) (hz : (δ hT 0 1 rfl).hom z = 0) :
-    ∃ y : groupCohomology ((ihom R).obj T.X₂) 0, (map (MonoidHom.id G) ((ihom R).map T.g) 0).hom y = z := by
-  have hex := (map_cochainsFunctor_shortExact hT).homology_exact₃ 0 1 rfl
-  rw [ShortComplex.moduleCat_exact_iff] at hex
-  exact hex z hz
-
-lemma delta_clsE_add (t t' : R ⟶ T.X₃) :
-    (δ hT 0 1 rfl).hom (clsE R T.X₃ (t + t')) = (δ hT 0 1 rfl).hom (clsE R T.X₃ t) + (δ hT 0 1 rfl).hom (clsE R T.X₃ t') := by
-  rw [map_add]
-  exact (δ hT 0 1 rfl).hom.map_add _ _
 
 end ExtLes1
 

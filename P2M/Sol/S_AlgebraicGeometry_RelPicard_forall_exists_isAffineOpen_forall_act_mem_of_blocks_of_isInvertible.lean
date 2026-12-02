@@ -128,12 +128,6 @@ p2m_export "CategoryTheory.Functor.RepresentableBy" "toOverTotalIso"
 lemma uliftYonedaEquiv_toOverTotalIso_hom :
     uliftYonedaEquiv.{max w v} e.toOverTotalIso.hom = e.toOverTotalFun (𝟙 Y) := rfl
 
-lemma uliftYoneda_map_comp_toOverTotalIso_hom {T : C} (k : T ⟶ Y) :
-    uliftYonedaEquiv.{max w v} (uliftYoneda.{max w v}.map k ≫ e.toOverTotalIso.hom) = e.toOverTotalFun k := by
-  have h := uliftYonedaEquiv_naturality e.toOverTotalIso.hom k.op
-  rw [Quiver.Hom.unop_op] at h
-  rw [← h, uliftYonedaEquiv_toOverTotalIso_hom, ← toOverTotalFun_comp, comp_id]
-
 lemma toOverTotalFun_id : e.toOverTotalFun (𝟙 Y) = ⟨p, e.homEquiv (𝟙 (Over.mk p))⟩ := by
   refine OverTotal.ext' (by simp) ?_
   change G.map _ (e.homEquiv _) = e.homEquiv _
@@ -466,11 +460,6 @@ variable {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat
   {Ω : Type u} [Field Ω] [Algebra R Ω]
   (t' : Spec (CommRingCat.of Ω) ⟶ Spec (CommRingCat.of R')) (ht' : t' ≫ specMap R R' = specMap R Ω)
 
-omit [IsSeparated c] in
-
-theorem rigSection_eq_sectionFibrePoint :
-    rigSection c (specMap R Ω) ε = (sectionFibrePoint ε (specMap R Ω)).1 := rfl
-
 theorem sectionIdeal_comap_Ψ_inv :
     (sectionIdeal (baseChange R c R') (sectionBaseChange R' ε) t').comap (Ψ c R' t' ht').inv =
       (sectionFibrePoint ε (specMap R Ω)).1.ker := by
@@ -514,11 +503,6 @@ def v (σ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) (baseChange R c R'))
 @[scoped simp] theorem v_fst (σ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) (baseChange R c R')) :
     (v c R' t' ht' σ).1 ≫ pullback.fst c (specMap R Ω) = t' ≫ σ.1 ≫ pullback.fst c (specMap R R') :=
   pullback.lift_fst _ _ _
-
-theorem v_eq_graphOver_comp_Ψ (σ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) (baseChange R c R')) :
-    (v c R' t' ht' σ).1 = graphOver (baseChange R c R') (t' ≫ σ.1) (by rw [Category.assoc, σ.2, Category.comp_id]) ≫
-      (Ψ c R' t' ht').hom :=
-  (graphOver_section_comp_Ψ_hom c R' t' ht' σ).symm
 
 theorem nonempty_pullback_Ψ_inv_twist_iso [IsSeparated c]
     (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (r : ℕ) {n : ℕ}
@@ -616,9 +600,6 @@ theorem fibreIso_hom_fst :
   subst hx
   simp [fibreIso, pullback.congrHom_hom]
 
-theorem fibreIso_inv_fibreAt : (fibreIso c'' t₀ y x hx).inv ≫ fibreAt c'' t₀ y = pullback.snd c'' x := by
-  rw [← fibreIso_hom_snd c'' t₀ y x hx, Iso.inv_hom_id_assoc]
-
 theorem fibreIso_hom_baseChangeSnd :
     (fibreIso c'' t₀ y x hx).hom ≫ baseChangeSnd c'' (⟨y, hx⟩ : SchemeHomOver x t₀)
       = pullback.fst (pullback.snd c'' t₀) y := by
@@ -637,11 +618,6 @@ def fibreModuleIso (M : (pullback c'' t₀).Modules) :
   (Scheme.Modules.pullbackCongr (fibreIso_hom_baseChangeSnd c'' t₀ y x hx).symm).app M ≪≫
     ((Scheme.Modules.pullbackComp (fibreIso c'' t₀ y x hx).hom
       (baseChangeSnd c'' (⟨y, hx⟩ : SchemeHomOver x t₀))).app M).symm
-
-def fibreUnitIso :
-    (𝟙_ (pullback (pullback.snd c'' t₀) y).Modules) ≅
-      (Scheme.Modules.pullback (fibreIso c'' t₀ y x hx).hom).obj (𝟙_ (pullback c'' x).Modules) :=
-  (Scheme.Modules.pullbackTensorUnitObjIso (fibreIso c'' t₀ y x hx).hom).symm
 
 def fibreModuleTensorIso (M N : (pullback c'' t₀).Modules) :
     fibreModule c'' t₀ y (M ⊗ N) ≅ (Scheme.Modules.pullback (fibreIso c'' t₀ y x hx).hom).obj

@@ -39,9 +39,6 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f �
     zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
-theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 end Place
 end AlgebraicCurve
 
@@ -62,25 +59,6 @@ theorem Divisor.degree_nonneg_of_nonneg_port [IsCurveOver K F]
     {D : Divisor K F} (hD : ∀ v, 0 ≤ D v) : 0 ≤ Divisor.degree D := by
   rw [Divisor.degree_eq_sum_support]
   exact Finset.sum_nonneg fun v _ => mul_nonneg (hD v) (Int.natCast_nonneg _)
-theorem lSpace_eq_bot_of_degree_neg [IsCurveOver K F]
-    (hD : Divisor.degree D < 0) : LSpace D = ⊥ := by
-  rw [eq_bot_iff]
-  intro f hf
-  rw [Submodule.mem_bot]
-  by_contra hf0
-  obtain ⟨P, hPord, hPdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
-  have heff : ∀ v : Place K F, 0 ≤ (P + D) v := by
-    intro v
-    rw [Finsupp.add_apply, hPord]
-    rcases mem_lSpace_iff_ord.mp hf with rfl | h
-    · exact absurd rfl hf0
-    · linarith [h v]
-  have hdegPD : 0 ≤ Divisor.degree (P + D) := Divisor.degree_nonneg_of_nonneg_port heff
-  rw [map_add, hPdeg, zero_add] at hdegPD
-  exact absurd hdegPD (not_le.mpr hD)
-theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
-    ell D = 0 := by
-  rw [ell, lSpace_eq_bot_of_degree_neg hD, finrank_bot]
 end AlgebraicCurve
 
 open _root_.AlgebraicCurve _root_.P2MW.S_AlgebraicCurve_Divisor_degree_nonneg_of_nonneg.AlgebraicCurve in

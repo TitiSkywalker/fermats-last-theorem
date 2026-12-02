@@ -103,9 +103,6 @@ theorem mul_mem_nonunits_of_mem {a x : F} (ha : a ∈ W) (hx : x ∈ W.nonunits)
   exact ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr
     ⟨mul_mem ha hxW, Ideal.mul_mem_left _ ⟨a, ha⟩ hx'⟩
 
-theorem mem_of_mem_nonunits {x : F} (hx : x ∈ W.nonunits) : x ∈ W :=
-  (ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hx).1
-
 theorem not_mem_nonunits_of_inv_mem {x : F} (hx0 : x ≠ 0) (hinv : x⁻¹ ∈ W) : x ∉ W.nonunits := by
   intro hx
   rw [ValuationSubring.mem_nonunits_iff] at hx

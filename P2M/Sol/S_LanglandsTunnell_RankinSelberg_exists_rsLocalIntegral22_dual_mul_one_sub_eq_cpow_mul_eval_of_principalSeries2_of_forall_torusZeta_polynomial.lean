@@ -801,17 +801,6 @@ theorem antidiag_mem_kzero (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) :
   refine ⟨fun i j => ?_, fun i j => ?_⟩ <;>
     fin_cases i <;> fin_cases j <;> simp [zero_mem, one_mem]
 
-theorem diagOne_mem_kzero (u : Fˣ) (hu : Valued.v (u : F) = 1) :
-    (diagOne u : G) ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ := by
-  have hu' : (u : F) ∈ (OO) := (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr hu.le
-  have hui : ((u : F))⁻¹ ∈ (OO) := by
-    refine (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr ?_
-    rw [map_inv₀, hu, inv_one]
-  have hui' : ((u⁻¹ : Fˣ) : F) ∈ (OO) := by rw [Units.val_inv_eq_inv_val]; exact hui
-  rw [mem_kzero_iff, ← map_inv, RS22DualShell.coe_diagOne, RS22DualShell.coe_diagOne]
-  refine ⟨fun i j => ?_, fun i j => ?_⟩ <;>
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, zero_mem, one_mem, hu', hui, hui']
-
 theorem valuation_det_of_mem_kzero {k : G} (hk : k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤) :
     Valued.v ((Matrix.GeneralLinearGroup.det k : Fˣ) : F) = 1 := by
   rw [mem_kzero_iff] at hk

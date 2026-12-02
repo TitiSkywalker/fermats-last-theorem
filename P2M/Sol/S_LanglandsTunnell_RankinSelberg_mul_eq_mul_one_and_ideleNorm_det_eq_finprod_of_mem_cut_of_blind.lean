@@ -52,9 +52,6 @@ theorem det_unipotentGL2 {A : Type*} [CommRing A] (a : A) : Matrix.GeneralLinear
 noncomputable def uniAt (x : v.adicCompletion ℚ) : G2 :=
   unipotentGL2 (((0 : InfiniteAdeleRing ℚ), AdelicDock.splice (𝓞 ℚ) ℚ v 0 x) : AA)
 
-theorem localAt_apply (w : HeightOneSpectrum (𝓞 ℚ)) (g : G2) (i j : Fin 2) :
-    (localAt ℚ w g : Matrix (Fin 2) (Fin 2) (w.adicCompletion ℚ)) i j = ((g : Matrix (Fin 2) (Fin 2) AA) i j).2 w := rfl
-
 theorem localAt_eq_map (w : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
     localAt ℚ w g = Matrix.GeneralLinearGroup.map ((AdelicLevel.finAdeleEval (𝓞 ℚ) ℚ w).comp (AdelicLevel.adeleFin (𝓞 ℚ) ℚ)) g := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_

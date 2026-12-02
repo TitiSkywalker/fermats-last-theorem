@@ -79,20 +79,6 @@ theorem relIndex_smul {c : ℂ} (hc : c ≠ 0) (A B : Submodule ℤ (Fin 2 → �
     Submodule.map_toAddSubgroup]
   exact AddSubgroup.relIndex_map_map_of_injective _ _ hinj
 
-theorem smul_full {c : ℂ} (hc : c ≠ 0) {L : Submodule ℤ (Fin 2 → ℂ)}
-    (h : ∃ b₀ : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ), L = Submodule.span ℤ (Set.range b₀)) :
-    ∃ b₀ : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ), c • L = Submodule.span ℤ (Set.range b₀) := by
-  obtain ⟨b₀, rfl⟩ := h
-  let eC : (Fin 2 → ℂ) ≃ₗ[ℝ] (Fin 2 → ℂ) := (LinearEquiv.smulOfNeZero ℂ (Fin 2 → ℂ) c hc).restrictScalars ℝ
-  refine ⟨b₀.map eC, ?_⟩
-  rw [Submodule.pointwise_smul_def, Submodule.map_span]
-  congr 1
-  ext x
-  simp only [Set.mem_image, Set.mem_range, Module.Basis.map_apply]
-  constructor
-  · rintro ⟨_, ⟨i, rfl⟩, rfl⟩; exact ⟨i, rfl⟩
-  · rintro ⟨i, rfl⟩; exact ⟨b₀ i, ⟨i, rfl⟩, rfl⟩
-
 end Law4
 
 theorem solution

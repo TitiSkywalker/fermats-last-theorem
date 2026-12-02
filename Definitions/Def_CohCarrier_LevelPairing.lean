@@ -81,13 +81,6 @@ theorem toLegDatum_iLeg (D : DegeneracyDescent cd cd' n) (table : Fin n → Fin 
       D.jLeg k (D.iLeg k' m) = table k k' • m) :
     (D.toLegDatum table adjoint_leg htable).iLeg = D.iLeg := rfl
 
-theorem toLegDatum_jLeg (D : DegeneracyDescent cd cd' n) (table : Fin n → Fin n → cd.cornerRing)
-    (adjoint_leg : ∀ (k : Fin n) (m' : cd'.cornerModule) (m : cd.cornerModule),
-      cd.pairing.B (D.jLeg k m') m = cd'.pairing.B m' (D.iLeg k m))
-    (htable : ∀ (k k' : Fin n) (m : cd.cornerModule),
-      D.jLeg k (D.iLeg k' m) = table k k' • m) :
-    (D.toLegDatum table adjoint_leg htable).jLeg = D.jLeg := rfl
-
 theorem toLegDatum_table (D : DegeneracyDescent cd cd' n) (table : Fin n → Fin n → cd.cornerRing)
     (adjoint_leg : ∀ (k : Fin n) (m' : cd'.cornerModule) (m : cd.cornerModule),
       cd.pairing.B (D.jLeg k m') m = cd'.pairing.B m' (D.iLeg k m))

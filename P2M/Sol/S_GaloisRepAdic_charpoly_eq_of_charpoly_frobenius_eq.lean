@@ -87,53 +87,6 @@ lemma charpoly_map_quotient_eq_pow_of_fixes {A : Type} [CommRing A] [IsLocalRing
   rw [← map_mul, ← hσ] at hmain
   rw [hmain, hc, charpoly_conj ρ.ρ γ (τ ^ j), map_pow]
 
-lemma det_map_quotient_eq_pow_of_fixes {A : Type} [CommRing A] [IsLocalRing A]
-    (ρ : GaloisRepAdic A) (I : Ideal A) {L : IntermediateField ℚ (AlgebraicClosure ℚ)}
-    (hL : ∀ σ' : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, (∀ x ∈ L, σ' x = x) →
-      ∀ v : ρ.V, ρ.ρ σ' v - v ∈ I • (⊤ : Submodule A ρ.V))
-    {σ τ γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} {j : ℕ}
-    (hfix : ∀ x ∈ L, σ x = (γ * τ ^ j * γ⁻¹) x) :
-    Ideal.Quotient.mk I (LinearMap.det (ρ.ρ σ)) =
-      Ideal.Quotient.mk I (LinearMap.det (ρ.ρ τ) ^ j) := by
-  have h := charpoly_map_quotient_eq_pow_of_fixes ρ I hL hfix
-  have h0 : Ideal.Quotient.mk I ((LinearMap.charpoly (ρ.ρ σ)).coeff 0) =
-      Ideal.Quotient.mk I ((LinearMap.charpoly ((ρ.ρ τ) ^ j)).coeff 0) := by
-    have hc := congrArg (fun P => P.coeff 0) h
-    simpa [Polynomial.coeff_map] using hc
-  have hd1 : LinearMap.det (ρ.ρ σ) = (LinearMap.charpoly (ρ.ρ σ)).coeff 0 := by
-    rw [LinearMap.det_eq_sign_charpoly_coeff, ρ.finrank_eq, neg_one_sq, one_mul]
-  have hd2 : LinearMap.det ((ρ.ρ τ) ^ j) = (LinearMap.charpoly ((ρ.ρ τ) ^ j)).coeff 0 := by
-    rw [LinearMap.det_eq_sign_charpoly_coeff, ρ.finrank_eq, neg_one_sq, one_mul]
-  calc Ideal.Quotient.mk I (LinearMap.det (ρ.ρ σ))
-      = Ideal.Quotient.mk I ((LinearMap.charpoly (ρ.ρ σ)).coeff 0) := by rw [hd1]
-    _ = Ideal.Quotient.mk I ((LinearMap.charpoly ((ρ.ρ τ) ^ j)).coeff 0) := h0
-    _ = Ideal.Quotient.mk I (LinearMap.det ((ρ.ρ τ) ^ j)) := by rw [hd2]
-    _ = Ideal.Quotient.mk I (LinearMap.det (ρ.ρ τ) ^ j) := by rw [map_pow]
-
-lemma det_sub_mem_of_forall_eq {A : Type} [CommRing A] [IsLocalRing A]
-    (ρ : GaloisRepAdic A) (I : Ideal A) {L : IntermediateField ℚ (AlgebraicClosure ℚ)}
-    (hL : ∀ σ'' : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, (∀ x ∈ L, σ'' x = x) →
-      ∀ v : ρ.V, ρ.ρ σ'' v - v ∈ I • (⊤ : Submodule A ρ.V))
-    {σ σ' : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
-    (hagree : ∀ x ∈ L, σ x = σ' x) :
-    LinearMap.det (ρ.ρ σ) - LinearMap.det (ρ.ρ σ') ∈ I := by
-  have hσ : σ = σ' * (σ'⁻¹ * σ) := by rw [mul_inv_cancel_left]
-  have hfixc : ∀ x ∈ L, (σ'⁻¹ * σ) x = x := by
-    intro x hx
-    rw [AlgEquiv.mul_apply, hagree x hx, ← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
-  have hmain := charpoly_mul_map_quotient_eq I (ρ.ρ σ') (ρ.ρ (σ'⁻¹ * σ)) (hL _ hfixc)
-  rw [← map_mul, ← hσ] at hmain
-  have h0 : Ideal.Quotient.mk I ((LinearMap.charpoly (ρ.ρ σ)).coeff 0) =
-      Ideal.Quotient.mk I ((LinearMap.charpoly (ρ.ρ σ')).coeff 0) := by
-    have hc := congrArg (fun P => P.coeff 0) hmain
-    simpa [Polynomial.coeff_map] using hc
-  have hd1 : LinearMap.det (ρ.ρ σ) = (LinearMap.charpoly (ρ.ρ σ)).coeff 0 := by
-    rw [LinearMap.det_eq_sign_charpoly_coeff, ρ.finrank_eq, neg_one_sq, one_mul]
-  have hd2 : LinearMap.det (ρ.ρ σ') = (LinearMap.charpoly (ρ.ρ σ')).coeff 0 := by
-    rw [LinearMap.det_eq_sign_charpoly_coeff, ρ.finrank_eq, neg_one_sq, one_mul]
-  rw [hd1, hd2]
-  exact Ideal.Quotient.eq.mp h0
-
 end RT2DenAux4
 
 open RT2DenAux4 in

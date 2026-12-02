@@ -264,43 +264,11 @@ theorem unipotent_smul_lineInfty (t : ZMod q) : CuspidalType.unipotent q t • l
 
 variable {A : ValuationSubring (AlgebraicClosure ℚ)}
 
-theorem apply_eq_of_tameCharacter_eq_one (hP : A.LiesOverPrime q) (π : AlgebraicClosure ℚ)
-    (hπ : π ^ (q ^ 2 - 1) = (q : AlgebraicClosure ℚ)) {τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
-    (hχ : A.tameCharacter π τ = 1) : τ π = π :=
-  ((ValuationSubring.tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
-    q A hP π hπ).1 τ).mp hχ
-
 theorem smul_idx_eq_of_tameCharacter_eq_one (hP : A.LiesOverPrime q) (π : AlgebraicClosure ℚ)
     (hπ : π ^ (q ^ 2 - 1) = (q : AlgebraicClosure ℚ)) {τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
     (hτ : τ ∈ A.inertiaSubgroupIn ℚ) (hχ : A.tameCharacter π τ = 1) (ζ : Idx q) : τ • ζ = ζ :=
   Idx.ext (ValuationSubring.apply_eq_self_of_pow_eq_one_of_tameCharacter_eq_one q A hP π hπ hτ hχ
     ζ.isPrimitiveRoot.pow_eq_one)
-
-theorem mem_iff_of_smul_eq (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hstab : σ • A = A)
-    (a : AlgebraicClosure ℚ) : a ∈ A ↔ σ a ∈ A := by
-  constructor
-  · intro ha
-    have := ValuationSubring.smul_mem_pointwise_smul σ a A ha
-    rwa [hstab] at this
-  · intro ha
-    rw [← hstab, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def, AlgEquiv.aut_inv,
-      AlgEquiv.symm_apply_apply] at ha
-    exact ha
-
-theorem inertia_laws {τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hτ : τ ∈ A.inertiaSubgroupIn ℚ)
-    (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) (hσ : ∀ a, σ a = τ a) :
-    (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ σ a ∈ A) ∧
-    ∀ (a : A) (h : σ (a : AlgebraicClosure ℚ) ∈ A), IsLocalRing.residue A ⟨σ a, h⟩ = IsLocalRing.residue A a := by
-  obtain ⟨d, hd, rfl⟩ := Subgroup.mem_map.mp hτ
-  refine ⟨fun a => ?_, fun a h => ?_⟩
-  · rw [hσ]
-    exact mem_iff_of_smul_eq _ d.prop a
-  · have hk := MonoidHom.mem_ker.mp hd
-    have h1 := congrArg (fun f => f (IsLocalRing.residue A a)) hk
-    simp only [MulSemiringAction.toRingAut_apply, RingAut.one_apply] at h1
-    have h3 : (⟨σ a, h⟩ : A) = d • a := Subtype.ext (hσ a)
-    rw [h3]
-    convert h1 using 2 <;> first | rfl | (rw [MulSemiringAction.toRingEquiv_apply, ← IsLocalRing.ResidueField.residue_smul]) | (rw [MulSemiringAction.toRingEquiv_apply, ← IsLocalRing.ResidueField.residue_smul]; rfl) | simp [MulSemiringAction.toRingEquiv_apply, IsLocalRing.ResidueField.residue_smul]
 
 end ModularCurve.FullLevel.TNSpan
 
@@ -319,9 +287,6 @@ variable {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (
 
 abbrev AG (q M' : ℕ) (τ : Gal) : ↥(SemilinearAut Qbar ↥(fieldBar q M')) :=
   ModularCurve.arithmeticGalois (xHFunctionField (q ^ 2 * M') (levelH q M')) τ
-
-omit [Fact q.Prime] [NeZero M'] in
-theorem baseAut_AG_apply (τ : Gal) (a : Qbar) : SemilinearAut.baseAut (AG q M' τ) a = τ a := rfl
 
 theorem chart_dom_levelAut (𝒞 : SemistableCovering q M' A W) (hEq : 𝒞.EquivClauses) {ζ₀ : Idx q}
     (hd : ∀ (γ : SL(2, ℤ)), γ ∈ CongruenceSubgroup.Gamma0 M' → ∀ ℓ,

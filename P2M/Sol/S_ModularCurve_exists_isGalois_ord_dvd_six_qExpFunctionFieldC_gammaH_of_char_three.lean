@@ -300,11 +300,6 @@ abbrev resK (K : Type*) [Field K] [Algebra K k] [Algebra K M] [IsScalarTower K k
 
 @[scoped simp] theorem resK_apply (σ : M ≃ₐ[k] M) (x : M) : resK K σ x = σ x := rfl
 
-theorem resK_mul (σ τ : M ≃ₐ[k] M) : resK K (σ * τ) = (resK K σ).comp (resK K τ) := by
-  ext x; rfl
-
-theorem resK_one : resK K (1 : M ≃ₐ[k] M) = AlgHom.id K M := by ext x; rfl
-
 @[reducible] def homAction (K k M F : Type*) [Field K] [Field k] [Field M] [Field F] [Algebra K k]
     [Algebra K M] [Algebra k M] [IsScalarTower K k M] [Algebra K F] :
     MulAction (M ≃ₐ[k] M) (F →ₐ[K] M) where
@@ -313,8 +308,6 @@ theorem resK_one : resK K (1 : M ≃ₐ[k] M) = AlgHom.id K M := by ext x; rfl
   mul_smul σ τ ψ := by ext x; rfl
 
 attribute [local instance] homAction
-
-theorem smul_hom_def (σ : M ≃ₐ[k] M) (ψ : F →ₐ[K] M) : σ • ψ = (resK K σ).comp ψ := rfl
 
 @[scoped simp] theorem smul_hom_apply (σ : M ≃ₐ[k] M) (ψ : F →ₐ[K] M) (x : F) : (σ • ψ) x = σ (ψ x) := rfl
 
@@ -339,18 +332,12 @@ def decomp (K : Type*) [Field K] [Algebra K k] [Algebra K M] [IsScalarTower K k 
     rw [map_inv, map_inv, inv_smul_eq_iff]
     exact hσ.symm
 
-theorem mem_decomp {W₀ : Place K M} {σ : M ≃ₐ[k] M} :
-    σ ∈ decomp K W₀ ↔ SemilinearAut.ofAlgAut (σ.restrictScalars K) • W₀ = W₀ := Iff.rfl
-
 def fixer (S : Set (F →ₐ[K] M)) (hS : ∀ (σ : M ≃ₐ[k] M), ∀ ψ ∈ S, σ • ψ ∈ S) :
     Subgroup (M ≃ₐ[k] M) where
   carrier := {σ | ∀ ψ ∈ S, σ • ψ = ψ}
   mul_mem' {σ τ} hσ hτ ψ hψ := by rw [mul_smul, hτ ψ hψ, hσ ψ hψ]
   one_mem' ψ hψ := one_smul _ ψ
   inv_mem' {σ} hσ ψ hψ := by rw [inv_smul_eq_iff, hσ ψ hψ]
-
-theorem mem_fixer {S : Set (F →ₐ[K] M)} {hS : ∀ (σ : M ≃ₐ[k] M), ∀ ψ ∈ S, σ • ψ ∈ S}
-    {σ : M ≃ₐ[k] M} : σ ∈ fixer S hS ↔ ∀ ψ ∈ S, σ • ψ = ψ := Iff.rfl
 
 scoped instance fixer_normal (S : Set (F →ₐ[K] M)) (hS : ∀ (σ : M ≃ₐ[k] M), ∀ ψ ∈ S, σ • ψ ∈ S) :
     (fixer S hS).Normal := by

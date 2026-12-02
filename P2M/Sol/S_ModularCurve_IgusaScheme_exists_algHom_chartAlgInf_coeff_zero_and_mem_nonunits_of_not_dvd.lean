@@ -66,10 +66,6 @@ def ρ : ↥𝒪 →+* ℚ where
 
 @[scoped simp] theorem ρ_apply (f : ↥𝒪) : ρ f = (f : LaurentSeries ℚ).coeff 0 := rfl
 
-theorem ρ_C (c : ℚ) : ρ ⟨HahnSeries.C c, C_mem_𝒪 c⟩ = c := by
-  change (HahnSeries.C c : LaurentSeries ℚ).coeff 0 = c
-  rw [HahnSeries.C_apply, HahnSeries.coeff_single_same]
-
 theorem coeff_zero_single_mul_of_mem_𝒪 {f : LaurentSeries ℚ} (hf : f ∈ 𝒪) {m : ℤ} (hm : 0 < m) :
     (HahnSeries.single m (1 : ℚ) * f).coeff 0 = 0 := by
   rw [HahnSeries.coeff_single_mul, one_mul]
@@ -475,7 +471,6 @@ def tF : F := jpF N p * uF N p ^ p
 @[scoped simp] theorem coe_tF : ((tF N p : F) : LaurentSeries ℚ) = qExpand ℚ p jq * (jq⁻¹) ^ p := by
   rw [tF, IntermediateField.coe_mul, IntermediateField.coe_pow, coe_jpF, coe_uF]
 
-theorem jF_ne_zero : jF N p ≠ 0 := jFull_ne_zero (N * p)
 theorem uF_ne_zero : uF N p ≠ 0 := inv_ne_zero (jFull_ne_zero (N * p))
 theorem jpF_ne_zero : jpF N p ≠ 0 := fun h =>
   jp_ne_zero p (by simpa using congrArg (fun z : F => (z : LaurentSeries ℚ)) h)
@@ -499,8 +494,6 @@ theorem modularEquation (data : ModularPolynomialData p) :
   exact data.eval_eq_zero
 
 def θu : Polynomial ℤ →+* F := eval₂RingHom (algebraMap ℤ F) (uF N p)
-
-def θj : Polynomial ℤ →+* F := eval₂RingHom (algebraMap ℤ F) (jF N p)
 
 theorem monomial_twist {a b : ℕ} (hab : a + p * b ≤ Mx p) (d : ℤ) :
     uF N p ^ Mx p * (algebraMap ℤ F d * jF N p ^ a * jpF N p ^ b)
@@ -699,9 +692,6 @@ def cuspRetraction (φ : F →ₐ[ℚ] F)
       LaurentSeries ℚ).coeff 0 = (c : ℚ)
     rw [Subalgebra.coe_algebraMap, algebraMap_Zl_apply, AlgHom.commutes, coe_algebraMap_rat,
       HahnSeries.C_apply, HahnSeries.coeff_single_same])
-
-theorem cuspRetraction_apply (φ : F →ₐ[ℚ] F) (hφ) (b : ↥(chartAlgInf (N * p) p)) :
-    ((cuspRetraction N p φ hφ b : ℤp) : ℚ) = ((φ (b : F) : F) : LaurentSeries ℚ).coeff 0 := rfl
 
 end Charts
 

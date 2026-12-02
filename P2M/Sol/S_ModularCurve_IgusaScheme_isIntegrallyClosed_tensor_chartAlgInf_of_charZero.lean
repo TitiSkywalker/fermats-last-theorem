@@ -74,21 +74,6 @@ theorem adjoin_jFull_jNFull_le_chartAlgFin :
   · exact subset_chartAlg N ℓ _ rfl
   · exact jNFull_mem_chartAlgFin N ℓ
 
-theorem isFractionRing_chartAlgFin : IsFractionRing (chartAlgFin N ℓ) FN := by
-  refine (isLocalization_iff _ _).mpr ⟨?_, ?_, ?_⟩
-  · rintro ⟨y, hy⟩
-    exact isUnit_iff_ne_zero.mpr fun h => nonZeroDivisors.ne_zero hy (Subtype.ext h)
-  · intro x
-    obtain ⟨g, hg, hg0, hgx⟩ := exists_mul_mem_adjoin_jFull_jqN N ℓ x
-    have hgA : g ∈ chartAlgFin N ℓ := adjoin_le_chartAlg N ℓ _ hg
-    have hgxA : g * x ∈ chartAlgFin N ℓ := adjoin_jFull_jNFull_le_chartAlgFin N ℓ hgx
-    refine ⟨(⟨g * x, hgxA⟩, ⟨⟨g, hgA⟩, mem_nonZeroDivisors_of_ne_zero fun h => hg0 ?_⟩), ?_⟩
-    · exact congrArg Subtype.val h
-    · show x * g = g * x
-      exact mul_comm _ _
-  · intro a b h
-    exact ⟨1, by rw [Subtype.ext h]⟩
-
 theorem isFractionRing_chartAlgInf : IsFractionRing (chartAlgInf N ℓ) FN := by
   refine (isLocalization_iff _ _).mpr ⟨?_, ?_, ?_⟩
   · rintro ⟨y, hy⟩

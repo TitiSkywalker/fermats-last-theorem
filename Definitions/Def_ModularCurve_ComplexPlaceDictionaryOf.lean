@@ -72,14 +72,7 @@ theorem pt_smul_of_mem (D : ComplexPlaceDictionaryOf Γ F₀) {γ : SL(2, ℤ)} 
     D.pt (γ • τ) = D.pt τ :=
   D.pt_smul ⟨γ, hγ⟩ τ
 
-theorem ramification_ne_zero (D : ComplexPlaceDictionaryOf Γ F₀) (τ : ℍ) : D.ramification τ ≠ 0 :=
-  (D.ramification_pos τ).ne'
-
 end ComplexPlaceDictionaryOf
-
-theorem realizeOf_gamma0 (N : ℕ) (x : LaurentSeries ℂ) (τ : ℍ) :
-    realizeOf (CongruenceSubgroup.Gamma0 N) x τ = realize N x τ :=
-  rfl
 
 def ComplexPlaceDictionaryOf.ofGamma0 {N : ℕ} [NeZero N] (D : ComplexPlaceDictionary N) :
     ComplexPlaceDictionaryOf (CongruenceSubgroup.Gamma0 N) (modularFunctionFieldFull N) where

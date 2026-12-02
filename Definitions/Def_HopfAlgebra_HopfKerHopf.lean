@@ -119,12 +119,6 @@ theorem comul_antipode (a : A) :
   have h := LinearMap.congr_fun (comul_comp_antipode (R := R) (A := A)) a
   simpa only [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap] using h
 
-theorem comul_antipode_eq_sum {a : A} {ι : Type*} (𝓡 : Coalgebra.Repr R a ι) :
-    comul (antipode R a)
-      = ∑ i ∈ 𝓡.index, antipode R (𝓡.right i) ⊗ₜ[R] antipode R (𝓡.left i) := by
-  rw [comul_antipode a, ← 𝓡.eq]
-  simp only [map_sum, TensorProduct.map_tmul, TensorProduct.comm_tmul]
-
 end
 
 end AntiCoalgebra
@@ -477,8 +471,6 @@ noncomputable instance instCoalgebra : Coalgebra R ↥(hopfKer π) where
     simp only [LinearMap.comp_apply, LinearMap.flip_apply, TensorProduct.mk_apply, LinearMap.rTensor_tmul,
       valL_apply]
     rw [lTensor_counitK, ι₂_comulK, Coalgebra.lTensor_counit_comul]
-
-theorem comul_def (s : ↥(hopfKer π)) : Coalgebra.comul (R := R) s = comulK π s := rfl
 
 theorem counit_coe (s : ↥(hopfKer π)) : Coalgebra.counit (R := R) s = Coalgebra.counit (R := R) (s : A) := rfl
 

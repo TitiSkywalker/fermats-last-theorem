@@ -50,11 +50,6 @@ section Generic
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ne_zero_of_ord_pos (v : Place K F) {f : F} (h : 0 < v.ord f) : f ≠ 0 := by
-  rintro rfl
-  rw [Place.ord_zero] at h
-  exact lt_irrefl 0 h
-
 theorem ord_algebraMap_eq_zero {w : Place K F} {c : K} (_hc : c ≠ 0) : w.ord (algebraMap K F c) = 0 := by
   have h1 := w.ord_nonneg_of_mem (w.algebraMap_mem' c)
   have h2 : (algebraMap K F c)⁻¹ ∈ w.toValuationSubring := by

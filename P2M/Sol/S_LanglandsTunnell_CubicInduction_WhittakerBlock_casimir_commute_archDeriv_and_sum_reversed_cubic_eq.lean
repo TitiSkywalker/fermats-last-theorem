@@ -19,9 +19,6 @@ variable {R : Type*} [Ring R] (D : Fin 3 → Fin 3 → R)
 theorem lie_mul₂ (x y z : R) : ⁅x, y * z⁆ = ⁅x, y⁆ * z + y * ⁅x, z⁆ := by
   simp only [Ring.lie_def]; noncomm_ring
 
-theorem lie_mul₃ (x y z w : R) : ⁅x, y * z * w⁆ = ⁅x, y⁆ * z * w + y * ⁅x, z⁆ * w + y * z * ⁅x, w⁆ := by
-  simp only [Ring.lie_def]; noncomm_ring
-
 theorem sum_sum_ite_eq_outer (b : Fin 3) (f : Fin 3 → Fin 3 → R) :
     (∑ i : Fin 3, ∑ j : Fin 3, if b = i then f i j else 0) = ∑ j : Fin 3, f b j := by
   rw [Finset.sum_eq_single b]

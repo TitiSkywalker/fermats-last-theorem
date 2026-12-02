@@ -234,16 +234,6 @@ theorem mapDomain_frob_agree
 
 omit [Fact ℓ.Prime] [CharP k ℓ] [PerfectRing k ℓ] in
 
-theorem degree_eq_zero_of_mem_principal {K F : Type*} [Field K] [Field F] [Algebra K F]
-    [HasPrincipalDivisors K F] {D : Divisor K F}
-    (hD : D ∈ Divisor.principal (K := K) (F := F)) : Divisor.degree D = 0 := by
-  obtain ⟨f, hf, hDf⟩ := hD
-  obtain ⟨D', hD', hdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf
-  have : D = D' := Finsupp.ext fun v => by rw [hDf v, hD' v]
-  rw [this, hdeg]
-
-omit [Fact ℓ.Prime] [CharP k ℓ] [PerfectRing k ℓ] in
-
 theorem mapDomain_eq_zero_of_const {K F K' F' : Type*} [Field K] [Field F] [Algebra K F] [Field K'] [Field F']
     [Algebra K' F'] {r : Place K F → Place K' F'} (hconst : ∀ P Q, r P = r Q) (hdeg : ∀ P : Place K F, P.deg = 1)
     {D : Divisor K F} (hD : D ∈ Divisor.degZero (K := K) (F := F)) : Finsupp.mapDomain r D = 0 := by

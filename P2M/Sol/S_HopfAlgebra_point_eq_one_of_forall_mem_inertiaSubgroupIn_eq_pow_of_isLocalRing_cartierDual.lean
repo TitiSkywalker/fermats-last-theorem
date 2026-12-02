@@ -32,11 +32,6 @@ variable {p : ℕ} (O : Subring (AlgebraicClosure ℚ))
   ((algebraMap (GaloisRep.ratLocalizedAt p) (AlgebraicClosure ℚ)).codRestrict O
     (fun r => hOrat r r.2)).toAlgebra
 
-theorem algebraMap_ratLocalizedAt_coe (r : GaloisRep.ratLocalizedAt p) :
-    letI := algebraRatLocalizedAt O hOrat
-    ((algebraMap (GaloisRep.ratLocalizedAt p) O r : O) : AlgebraicClosure ℚ)
-      = algebraMap ℚ (AlgebraicClosure ℚ) (r : ℚ) := rfl
-
 theorem isScalarTower_ratLocalizedAt :
     letI := algebraRatLocalizedAt O hOrat
     @IsScalarTower (GaloisRep.ratLocalizedAt p) O (AlgebraicClosure ℚ)
@@ -112,18 +107,6 @@ theorem liftPt_restrPt (ψ : WithConv (S ⊗[R] H →ₐ[S] L)) : liftPt (restrP
       smul_eq_mul, mul_one]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-theorem comp_liftPt (σ : L →ₐ[S] L) (φ : WithConv (H →ₐ[R] L)) :
-    σ.comp (liftPt (S := S) φ).ofConv
-      = (liftPt (S := S) (toConv ((σ.restrictScalars R).comp φ.ofConv))).ofConv := by
-  apply AlgHom.ext
-  intro x
-  induction x using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero]
-  | tmul s h =>
-    rw [AlgHom.comp_apply, liftPt_tmul, liftPt_tmul, map_mul, AlgHom.commutes]
-    rfl
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
 end alg
 
 section bialg
@@ -152,43 +135,12 @@ theorem liftPt_mul (φ ψ : WithConv (H →ₐ[R] L)) :
     ring
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-theorem liftPt_one : liftPt (S := S) (1 : WithConv (H →ₐ[R] L)) = 1 := by
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro x
-  induction x using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero]
-  | tmul s h =>
-    rw [liftPt_tmul, AlgHom.convOne_apply, AlgHom.convOne_apply, TensorProduct.counit_tmul,
-      CommSemiring.counit_apply, Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply,
-      mul_comm]
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
-theorem liftPt_pow (φ : WithConv (H →ₐ[R] L)) (n : ℕ) :
-    liftPt (S := S) (φ ^ n) = liftPt (S := S) φ ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, liftPt_one]
-  | succ n ih => rw [pow_succ, pow_succ, liftPt_mul, ih]
-
 noncomputable def liftPtEquiv : WithConv (H →ₐ[R] L) ≃* WithConv (S ⊗[R] H →ₐ[S] L) where
   toFun := liftPt
   invFun := restrPt
   left_inv := restrPt_liftPt
   right_inv := liftPt_restrPt
   map_mul' := liftPt_mul
-
-theorem transport_eq_pow {Γ : Type*} (I : Set Γ) (act : Γ → L → L) (n : Γ → ℕ)
-    (f : WithConv (H →ₐ[R] L))
-    (hf : ∀ σ ∈ I, ∀ g : WithConv (H →ₐ[R] L),
-      (∀ h : H, g.ofConv h = act σ (f.ofConv h)) → g = f ^ n σ) :
-    ∀ σ ∈ I, ∀ g : WithConv (S ⊗[R] H →ₐ[S] L),
-      (∀ x : S ⊗[R] H, g.ofConv x = act σ ((liftPt (S := S) f).ofConv x)) →
-        g = liftPt (S := S) f ^ n σ := by
-  intro σ hσ g hg
-  have h1 : restrPt (R := R) g = f ^ n σ := by
-    refine hf σ hσ _ fun h => ?_
-    rw [restrPt_apply, hg, liftPt_one_tmul]
-  rw [← liftPt_restrPt (R := R) g, h1, liftPt_pow]
 
 end bialg
 
@@ -231,8 +183,6 @@ noncomputable scoped instance instCommGroupPoints [Coalgebra.IsCocomm R H] :
     inv := invPt
     inv_mul_cancel := invPt_mul }
 
-theorem inv_def [Coalgebra.IsCocomm R H] (κ : WithConv (H →ₐ[R] L)) : κ⁻¹ = invPt κ := rfl
-
 end S1b
 
 section S7
@@ -260,10 +210,6 @@ end S7
 section SMisc
 
 open WithConv
-
-theorem nontrivial_of_bialgebra (R H : Type*) [CommRing R] [Nontrivial R] [Semiring H]
-    [Bialgebra R H] : Nontrivial H :=
-  (Bialgebra.counitAlgHom R H).toRingHom.domain_nontrivial
 
 section compPt
 variable {R L L' H : Type*} [CommRing R] [CommRing L] [CommRing L'] [Algebra R L] [Algebra R L']
@@ -297,19 +243,6 @@ theorem pow_eq_pow_of_forall_rootOfUnity {p : ℕ} [hp : Fact p.Prime] {a b : �
     rw [pow_eq_pow_mod a hζ.pow_eq_one, pow_eq_pow_mod b hζ.pow_eq_one] at this
     exact hζ.pow_inj (Nat.mod_lt _ hp0) (Nat.mod_lt _ hp0) this
   rw [pow_eq_pow_mod a hx, pow_eq_pow_mod b hx, hab]
-
-def withConvEquiv (X : Type*) : WithConv X ≃ X := ⟨WithConv.ofConv, WithConv.toConv, fun _ => rfl, fun _ => rfl⟩
-
-theorem finite_points_of_natCard (R H K : Type*) [CommRing R] [Nontrivial R] [CommRing H]
-    [Bialgebra R H] [Module.Finite R H] [Module.Free R H] [CommRing K] [Algebra R K]
-    (hcard : Nat.card (H →ₐ[R] K) = Module.finrank R H) :
-    Finite (WithConv (H →ₐ[R] K)) := by
-  haveI := nontrivial_of_bialgebra R H
-  have hpos : 0 < Module.finrank R H := by
-    rw [Module.finrank_eq_card_chooseBasisIndex]
-    exact Fintype.card_pos_iff.mpr (Module.Free.chooseBasis R H).index_nonempty
-  haveI : Finite (H →ₐ[R] K) := Nat.finite_of_card_ne_zero (hcard ▸ hpos.ne')
-  exact Finite.of_equiv _ (withConvEquiv (H →ₐ[R] K)).symm
 
 def AlgEquiv.toAlgHomOfForallMemEq {K L : Type*} [Field K] [Field L] [Algebra K L]
     (O : Subring L) (σ : L ≃ₐ[K] L) (hσ : ∀ x ∈ O, σ x = x) : L →ₐ[O] L :=
@@ -345,16 +278,6 @@ noncomputable def precompPt (θ : H →ₐc[R] H') : WithConv (H' →ₐ[R] L) �
 @[scoped simp] theorem precompPt_apply (θ : H →ₐc[R] H') (φ : WithConv (H' →ₐ[R] L)) (h : H) :
     (precompPt θ φ).ofConv h = φ.ofConv (θ h) := rfl
 
-theorem precompPt_injective (θ : H →ₐc[R] H') (hθ : Function.Surjective θ) :
-    Function.Injective (precompPt (L := L) θ) := by
-  intro φ ψ h
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro x
-  obtain ⟨a, rfl⟩ := hθ x
-  have := congrArg (fun χ : WithConv (H →ₐ[R] L) => χ.ofConv a) h
-  simpa using this
-
 end S1c
 p2m_reactivate "P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_eq_pow_of_isLocalRing_cartierDual.A2Glue.AlgEquiv"
 
@@ -384,11 +307,6 @@ variable {G R L H : Type*} [Monoid G] [CommRing R] [CommRing L] [Algebra R L]
     show Additive.ofMul (compPt (ρ g) (Additive.toMul (m + m'))) = _
     rw [toMul_add, map_mul, ofMul_mul]
     rfl
-
-theorem pointsDistribMulAction_smul_def (ρ : G →* (L →ₐ[R] L)) (g : G)
-    (m : Additive (WithConv (H →ₐ[R] L))) :
-    letI := pointsDistribMulAction (H := H) ρ
-    g • m = Additive.ofMul (compPt (ρ g) (Additive.toMul m)) := rfl
 
 end S1d
 p2m_reactivate "P2MW.S_HopfAlgebra_point_eq_one_of_forall_mem_inertiaSubgroupIn_eq_pow_of_isLocalRing_cartierDual.A2Glue.AlgEquiv"

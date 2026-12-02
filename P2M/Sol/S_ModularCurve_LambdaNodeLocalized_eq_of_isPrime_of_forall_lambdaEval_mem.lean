@@ -334,13 +334,6 @@ local notation "Qb" => AlgebraicClosure ℚ
 
 variable {A : ValuationSubring Qb} {k : Type*} [Field k]
 
-theorem redRestrict_ne_zero_of_isUnit (red : A →+* k) (K : IntermediateField ℚ Qb)
-    (c : ↥(coeffSubring A K)) (hu : IsUnit c) : redRestrict red K c ≠ 0 := by
-  intro h0
-  have := hu.map (redRestrict red K)
-  rw [h0] at this
-  exact not_isUnit_zero this
-
 theorem isUnit_of_redRestrict_ne_zero (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+* k)
     (K : IntermediateField ℚ Qb) [FiniteDimensional ℚ K]
     (c : ↥(coeffSubring A K)) (hc : redRestrict red K c ≠ 0) : IsUnit c := by

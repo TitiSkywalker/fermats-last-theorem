@@ -197,9 +197,6 @@ variable {V : Type*} [AddCommGroup V] {n : ℕ} [NeZero n]
 theorem nsmul_eq_mod_nsmul {E : V} (hE : n • E = 0) (k : ℕ) : k • E = (k % n) • E := by
   conv_lhs => rw [← Nat.mod_add_div k n, add_nsmul, mul_nsmul, hE, nsmul_zero, add_zero]
 
-theorem val_natCast_nsmul {E : V} (hE : n • E = 0) (k : ℕ) : ((k : ZMod n).val) • E = k • E := by
-  rw [ZMod.val_natCast, ← nsmul_eq_mod_nsmul hE]
-
 theorem val_add_nsmul {E : V} (hE : n • E = 0) (u v : ZMod n) :
     (u + v).val • E = u.val • E + v.val • E := by
   rw [ZMod.val_add, ← nsmul_eq_mod_nsmul hE, add_nsmul]

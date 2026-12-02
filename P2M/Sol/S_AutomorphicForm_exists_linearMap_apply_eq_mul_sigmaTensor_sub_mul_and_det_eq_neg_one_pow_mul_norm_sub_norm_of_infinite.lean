@@ -111,10 +111,6 @@ abbrev βA : Module.Basis (Fin (Module.finrank K L)) A (L ⊗[K] A) := (β K L).
 theorem βA_apply (j : Fin (Module.finrank K L)) : βA K L A j = (β K L j) ⊗ₜ[K] (1 : A) :=
   Module.Basis.rightBaseChange_apply L (β K L) j
 
-theorem smul_tmul_one (r : A) (l : L) : r • (l ⊗ₜ[K] (1 : A) : L ⊗[K] A) = l ⊗ₜ[K] r := by
-  rw [Algebra.smul_def, TensorProduct.RightActions.algebraMap_eval, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
-    mul_one]
-
 theorem repr_tmul_one (l : L) (k : Fin (Module.finrank K L)) :
     (βA K L A).repr (l ⊗ₜ[K] (1 : A)) k = algebraMap K A ((β K L).repr l k) := by
   classical

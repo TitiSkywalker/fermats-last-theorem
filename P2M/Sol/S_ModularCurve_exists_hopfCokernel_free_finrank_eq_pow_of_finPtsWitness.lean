@@ -63,12 +63,6 @@ noncomputable scoped instance : Group (WithConv (G →ₐ[R] C)) where
   inv φ := toConv (φ.ofConv.comp (antipodeAlgHom R G))
   inv_mul_cancel φ := convMul_comp_antipode_left φ
 
-lemma convInv_def (φ : WithConv (G →ₐ[R] C)) :
-    φ⁻¹ = toConv (φ.ofConv.comp (antipodeAlgHom R G)) := rfl
-
-lemma convInv_apply (φ : WithConv (G →ₐ[R] C)) (g : G) :
-    φ⁻¹ g = φ (HopfAlgebra.antipode R g) := rfl
-
 noncomputable scoped instance [Coalgebra.IsCocomm R G] : CommGroup (WithConv (G →ₐ[R] C)) where
   mul_comm := mul_comm
 
@@ -247,24 +241,6 @@ private lemma mul'_lTensor_qAntipode_map (c : A ⊗[R] A) :
         qCounit_mk]
       rfl }
 
-theorem quot_isCocomm [Coalgebra.IsCocomm R A] :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    Coalgebra.IsCocomm R (A ⧸ I) := by
-  letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-  refine ⟨LinearMap.ext fun x => ?_⟩
-  obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-  show TensorProduct.comm R (A ⧸ I) (A ⧸ I) (qComul I h₂ (Ideal.Quotient.mk I a)) =
-    qComul I h₂ (Ideal.Quotient.mk I a)
-  rw [qComul_mk]
-  conv_rhs => rw [← Coalgebra.comm_comul R a]
-  generalize Coalgebra.comul (R := R) a = c
-  induction c using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul x y =>
-    rw [Algebra.TensorProduct.map_tmul, TensorProduct.comm_tmul, TensorProduct.comm_tmul,
-      Algebra.TensorProduct.map_tmul]
-  | add x y hx hy => simp only [map_add, hx, hy]
-
 noncomputable def mkBialgHom :
     letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
     A →ₐc[R] (A ⧸ I) :=
@@ -280,10 +256,6 @@ noncomputable def mkBialgHom :
       intro a
       exact (qComul_mk I h₂ a).symm }
 
-lemma mkBialgHom_apply (a : A) :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    mkBialgHom I h₁ h₂ a = Ideal.Quotient.mk I a := rfl
-
 variable {L : Type} [CommRing L] [Algebra R L]
 
 noncomputable def ptOfQuot (χ : WithConv ((A ⧸ I) →ₐ[R] L)) : WithConv (A →ₐ[R] L) :=
@@ -291,39 +263,6 @@ noncomputable def ptOfQuot (χ : WithConv ((A ⧸ I) →ₐ[R] L)) : WithConv (A
 
 @[scoped simp] lemma ptOfQuot_apply (χ : WithConv ((A ⧸ I) →ₐ[R] L)) (a : A) :
     ptOfQuot I χ a = χ (Ideal.Quotient.mk I a) := rfl
-
-theorem ptOfQuot_injective : Function.Injective (ptOfQuot (R := R) I (L := L)) := by
-  intro χ χ' h
-  apply WithConv.ext
-  refine Ideal.Quotient.algHom_ext R ?_
-  exact congrArg WithConv.ofConv h
-
-theorem mem_range_ptOfQuot_iff (φ : WithConv (A →ₐ[R] L)) :
-    φ ∈ Set.range (ptOfQuot (R := R) I (L := L)) ↔ ∀ a ∈ I, φ a = 0 := by
-  constructor
-  · rintro ⟨χ, rfl⟩ a ha
-    rw [ptOfQuot_apply, Ideal.Quotient.eq_zero_iff_mem.mpr ha, map_zero]
-  · intro h
-    exact ⟨toConv (Ideal.Quotient.liftₐ I φ.ofConv h),
-      WithConv.ext (Ideal.Quotient.liftₐ_comp I φ.ofConv h)⟩
-
-theorem ptOfQuot_mul (χ χ' : WithConv ((A ⧸ I) →ₐ[R] L)) :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    ptOfQuot I (χ * χ') = ptOfQuot I χ * ptOfQuot I χ' := by
-  letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-  apply WithConv.ext
-  exact AlgHom.convMul_comp_bialgHom_distrib χ χ' (mkBialgHom I h₁ h₂)
-
-theorem ptOfQuot_one :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    ptOfQuot I (1 : WithConv ((A ⧸ I) →ₐ[R] L)) = 1 := by
-  letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro a
-  show (1 : WithConv ((A ⧸ I) →ₐ[R] L)) (Ideal.Quotient.mk I a) = (1 : WithConv (A →ₐ[R] L)) a
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply]
-  exact congrArg (algebraMap R L) (qCounit_mk I h₁ a)
 
 end Quot
 

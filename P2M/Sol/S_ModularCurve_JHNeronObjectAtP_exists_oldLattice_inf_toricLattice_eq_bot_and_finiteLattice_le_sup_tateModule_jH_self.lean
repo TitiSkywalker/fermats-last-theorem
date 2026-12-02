@@ -63,9 +63,6 @@ noncomputable def tmap (f : M →+ N) : TateModule p M →ₗ[ℤ_[p]] TateModul
 theorem tmap_apply_coe (f : M →+ N) (x : TateModule p M) (n : ℕ) :
     ((tmap f x : TateModule p N) : ℕ → N) n = f ((x : ℕ → M) n) := rfl
 
-theorem proj_tmap (f : M →+ N) (x : TateModule p M) (n : ℕ) :
-    TateModule.proj p N n (tmap f x) = f (TateModule.proj p M n x) := rfl
-
 end Functoriality
 
 section BoundedKernel
@@ -285,23 +282,6 @@ noncomputable def prodIso (p : ℕ) [Fact p.Prime] (P : Type) [AddCommGroup P] :
 @[scoped simp] theorem prodIso_apply_coe (z : TateModule p P × TateModule p P) (n : ℕ) :
     ((prodIso p P z : TateModule p (P × P)) : ℕ → P × P) n = (((z.1 : TateModule p P) : ℕ → P) n, ((z.2 : TateModule p P) : ℕ → P) n) :=
   rfl
-
-theorem pow_smul_mem_of_natCast_smul_mem {V : Type} [AddCommGroup V] [Module ℤ_[p] V] (S : Submodule ℤ_[p] V)
-    {c : ℕ} (hc : c ≠ 0) {x : V} (hx : ((c : ℕ) : ℤ_[p]) • x ∈ S) :
-    ∃ v : ℕ, (((p : ℕ) : ℤ_[p]) ^ v) • x ∈ S := by
-  have hc' : ((c : ℕ) : ℤ_[p]) ≠ 0 := by exact_mod_cast hc
-  refine ⟨((c : ℕ) : ℤ_[p]).valuation, ?_⟩
-  have hspec := PadicInt.unitCoeff_spec hc'
-  set u := PadicInt.unitCoeff hc'
-  have : (((p : ℕ) : ℤ_[p]) ^ ((c : ℕ) : ℤ_[p]).valuation) • x = ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) • (((c : ℕ) : ℤ_[p]) • x) := by
-    rw [← mul_smul]
-    congr 1
-    calc (((p : ℕ) : ℤ_[p]) ^ ((c : ℕ) : ℤ_[p]).valuation)
-        = ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * ((u : ℤ_[p]) * ((p : ℕ) : ℤ_[p]) ^ ((c : ℕ) : ℤ_[p]).valuation) := by
-          rw [← mul_assoc, Units.inv_mul, one_mul]
-      _ = ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) * ((c : ℕ) : ℤ_[p]) := by rw [← hspec]
-  rw [this]
-  exact S.smul_mem _ hx
 
 set_option maxHeartbeats 3200000 in
 

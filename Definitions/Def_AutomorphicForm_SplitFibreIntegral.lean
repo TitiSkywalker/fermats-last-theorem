@@ -189,15 +189,6 @@ variable {K L} in
     psiEquiv A σ ι hdeg hσ z = psi K L A σ ι z := rfl
 
 variable {K L} in
-
-theorem psiEquiv_symm_smul (hdeg : (Module.finrank K L).Prime) (hσ : σ ≠ 1) (a : A)
-    (t : Fin (Module.finrank K L) → A) :
-    (psiEquiv A σ ι hdeg hσ).symm (a • t) = a • (psiEquiv A σ ι hdeg hσ).symm t := by
-  apply (psiEquiv A σ ι hdeg hσ).injective
-  rw [AlgEquiv.apply_symm_apply, psiEquiv_apply, psi_smul, ← psiEquiv_apply A σ ι hdeg hσ,
-    AlgEquiv.apply_symm_apply]
-
-variable {K L} in
 theorem psiEquiv_symm_const (hdeg : (Module.finrank K L).Prime) (hσ : σ ≠ 1) (a : A) :
     (psiEquiv A σ ι hdeg hσ).symm (fun _ => a) = 1 ⊗ₜ a := by
   apply (psiEquiv A σ ι hdeg hσ).injective
@@ -274,9 +265,6 @@ def reindex (G : Type*) [Mul G] :
 
 def coords : GL (Fin 2) (L ⊗[K] A) ≃* (Fin (Module.finrank K L - 1 + 1) → GL (Fin 2) A) :=
   (psiGL A σ ι hdeg hσ).trans (reindex K L (GL (Fin 2) A))
-
-theorem coords_apply (g : GL (Fin 2) (L ⊗[K] A)) (j : Fin (Module.finrank K L - 1 + 1)) :
-    coords A σ ι hdeg hσ g j = psiGL A σ ι hdeg hσ g (Fin.cast (finrank_eq_succ K L).symm j) := rfl
 
 @[simp] theorem coords_apply_val (g : GL (Fin 2) (L ⊗[K] A)) (j : Fin (Module.finrank K L - 1 + 1))
     (p q : Fin 2) :

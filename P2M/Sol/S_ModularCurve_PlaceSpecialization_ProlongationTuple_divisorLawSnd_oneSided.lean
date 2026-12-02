@@ -138,11 +138,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.ProlongationTuple.coe_un
 
 p2m_export "ModularCurve.PlaceSpecialization.ProlongationTuple" "coe_units_zpow"
 
-theorem divisor_inv {x : modularFunctionFieldBar (N * q)}
-    {Dx : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
-    (hDx : ∀ W, Dx W = W.ord x) : ∀ W, (-Dx) W = W.ord x⁻¹ := fun W => by
-  rw [Finsupp.neg_apply, hDx, Place.ord_inv]
-
 theorem divisor_zpow {x : modularFunctionFieldBar (N * q)} (hx : x ≠ 0) (j : ℤ)
     {Dx : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
     (hDx : ∀ W, Dx W = W.ord x) : ∀ W, (j • Dx) W = W.ord (x ^ j) := fun W => by
@@ -675,38 +670,6 @@ theorem dls_divisorLawSnd_oneSided_of_fst (hqN : ¬ q ∣ N)
     rw [AlgebraicCurve.Divisor.smul_apply, hD,
       ← Place.ord_smul (atkinLehnerBar N q) ((atkinLehnerBar N q)⁻¹ • W), smul_inv_smul]
   have key := hFst (atkinLehnerBar N q f) hg₁ (hres₁g ▸ hf) (atkinLehnerBar N q • D) hD' v hv
-  rw [dls_mapDomain_reduceFst_filter_atkinLehnerBar_smul P hqN D] at key
-  rw [key, residue₁_apply, residue₂_apply, hres₁g]
-
-open Classical in
-
-theorem dls_divisorLawSnd_oneSided_of_fst_on (hqN : ¬ q ∣ N)
-    (P : PlaceSpecialization A q N data hKr k red hα hβ) (R : ProlongationTuple P)
-    (S : Place k (modularFunctionFieldC k N) → Prop)
-    (hFst : ∀ (f : modularFunctionFieldBar (N * q)) (h₁ : f ∈ R.R₁.integers),
-      R.R₁.residue ⟨f, h₁⟩ ≠ 0 →
-      ∀ D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)),
-        (∀ W, D W = W.ord f) →
-        ∀ v : Place k (modularFunctionFieldC k N), S v →
-          frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr v) ≠ v →
-          Finsupp.mapDomain P.reduceFst (D.filter P.IsStrictFst) v
-            = v.ord (R.residue₁ ⟨f, h₁⟩)) :
-    ∀ (f : modularFunctionFieldBar (N * q)) (h₂ : f ∈ R.R₂.integers),
-      R.R₂.residue ⟨f, h₂⟩ ≠ 0 →
-      ∀ D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)),
-        (∀ W, D W = W.ord f) →
-        ∀ v : Place k (modularFunctionFieldC k N), S v →
-          frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr v) ≠ v →
-          Finsupp.mapDomain P.reduceSnd (D.filter P.IsStrictSnd) v
-            = v.ord (R.residue₂ ⟨f, h₂⟩) := by
-  intro f h₂ hf D hD v hSv hv
-  have hg₁ : atkinLehnerBar N q f ∈ R.R₁.integers := (R.mem_integers₂_iff f).mp h₂
-  have hres₁g : R.R₁.residue ⟨atkinLehnerBar N q f, hg₁⟩ = R.R₂.residue ⟨f, h₂⟩ :=
-    (R.residue₂_eq f h₂).symm
-  have hD' : ∀ W, (atkinLehnerBar N q • D) W = W.ord (atkinLehnerBar N q f) := fun W => by
-    rw [AlgebraicCurve.Divisor.smul_apply, hD,
-      ← Place.ord_smul (atkinLehnerBar N q) ((atkinLehnerBar N q)⁻¹ • W), smul_inv_smul]
-  have key := hFst (atkinLehnerBar N q f) hg₁ (hres₁g ▸ hf) (atkinLehnerBar N q • D) hD' v hSv hv
   rw [dls_mapDomain_reduceFst_filter_atkinLehnerBar_smul P hqN D] at key
   rw [key, residue₁_apply, residue₂_apply, hres₁g]
 

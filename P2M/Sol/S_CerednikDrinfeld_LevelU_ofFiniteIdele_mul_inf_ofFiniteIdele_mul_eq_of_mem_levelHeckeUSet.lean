@@ -91,10 +91,6 @@ theorem le_conjByFiniteIdele_of_forall {O Λ : Submodule ℤ ℍ[ℚ, a, b]}
   simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulRight]
   rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
 
-theorem levelHeckeUSet_subset_primeHeckeSet_self (Λ O : Submodule ℤ ℍ[ℚ, a, b]) (ℓ : ℕ) :
-    CerednikDrinfeld.levelHeckeUSet Λ O ℓ ⊆ QuaternionAlgebra.primeHeckeSet O ℓ :=
-  fun _ hh => hh.1
-
 theorem levelHeckeUSet_subset_primeHeckeSet (Λ O : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder Λ)
     (hOΛ : O ≤ Λ) (ℓ : ℕ) :
     CerednikDrinfeld.levelHeckeUSet Λ O ℓ ⊆ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
@@ -172,8 +168,6 @@ theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
   rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
     ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
 
-theorem natCast_mem_asIdeal_iff_pr_dvd (n : ℕ) : (n : 𝓞 ℚ) ∈ v.asIdeal ↔ pr v ∣ n := by
-  rw [natCast_mem_asIdeal_iff, natGenerator_eq_pr]
 theorem pr_mem_asIdeal : (pr v : 𝓞 ℚ) ∈ v.asIdeal := by
   rw [natCast_mem_asIdeal_iff, natGenerator_eq_pr]
 theorem pr_notMem_asIdeal_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ v) :
@@ -295,11 +289,6 @@ theorem tmul_one_mem_localBox {z : D} (hz : z ∈ Λ) :
     z ⊗ₜ[ℚ] (1 : 𝕂) ∈ Submodule.localBox Λ v :=
   tmul_mem_localBox Λ v hz (one_mem _)
 
-omit Λ in
-theorem localBox_mono {Λ Λ' : Submodule ℤ D} (h : Λ ≤ Λ') :
-    Submodule.localBox Λ v ≤ Submodule.localBox Λ' v :=
-  AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, hx⟩ => ⟨z, h hz, c, hc, hx⟩
-
 theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) {c : 𝕂}
     (hc : c ∈ 𝓞v) : ((1 : D) ⊗ₜ[ℚ] c) * x ∈ Submodule.localBox Λ v := by
   induction hx using AddSubgroup.closure_induction with
@@ -339,19 +328,6 @@ theorem ratCast_smul_eq_one_tmul_mul (r : ℚ) (x : D ⊗[ℚ] 𝕂) :
       Algebra.smul_def]
   | add x y hx hy => rw [smul_add, mul_add, hx, hy]
 
-theorem localBox_le_of_nsmul_mem {Λ Λ' : Submodule ℤ D} {m : ℕ} (hm : (m : 𝓞 ℚ) ∉ v.asIdeal)
-    (h : ∀ z ∈ Λ', (m : ℤ) • z ∈ Λ) :
-    Submodule.localBox Λ' v ≤ Submodule.localBox Λ v := by
-  unfold Submodule.localBox
-  rw [AddSubgroup.closure_le]
-  rintro _ ⟨z, hz, c, hc, rfl⟩
-  have hm0 := natCast_ne_zero_of_notMem v hm
-  have : z ⊗ₜ[ℚ] c = ((m : ℤ) • z) ⊗ₜ[ℚ] ((m : 𝕂)⁻¹ * c) := by
-    rw [← Int.cast_smul_eq_zsmul ℚ, TensorProduct.smul_tmul, Int.cast_natCast, Algebra.smul_def,
-      map_natCast, ← mul_assoc, mul_inv_cancel₀ hm0, one_mul]
-  rw [this]
-  exact AddSubgroup.subset_closure ⟨(m : ℤ) • z, h z hz, _, mul_mem (natCast_inv_mem_integers v hm) hc, rfl⟩
-
 end Box
 
 section LocalMatrix
@@ -382,15 +358,6 @@ theorem det_mem_integers {M : M₂} (hM : M ∈ intMat v) : M.det ∈ 𝓞v := b
   rw [Matrix.det_fin_two]
   exact sub_mem (mul_mem (hM 0 0) (hM 1 1)) (mul_mem (hM 0 1) (hM 1 0))
 
-theorem adjugate_mem_intMat {M : M₂} (hM : M ∈ intMat v) : M.adjugate ∈ intMat v := by
-  rw [Matrix.adjugate_fin_two]
-  intro i j
-  fin_cases i <;> fin_cases j
-  · simpa using hM 1 1
-  · simpa using neg_mem (hM 0 1)
-  · simpa using neg_mem (hM 1 0)
-  · simpa using hM 0 0
-
 theorem eq_smul_adjugate {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
     Mi = M.det⁻¹ • M.adjugate := by
   have hdet : M.det ≠ 0 := by
@@ -410,11 +377,6 @@ theorem valued_det_eq_one {M Mi : M₂} (hM : M ∈ intMat v) (hMi : Mi ∈ intM
     Valued.v M.det = 1 :=
   valued_eq_one_of_mul_eq_one v (det_mem_integers v hM) (det_mem_integers v hMi) (det_mul_det_eq_one v h1)
 
-theorem inv_mem_intMat_of_valued_det {M Mi : M₂} (hM : M ∈ intMat v) (h1 : M * Mi = 1) (h2 : Mi * M = 1)
-    (hdet : Valued.v M.det = 1) : Mi ∈ intMat v := by
-  rw [eq_smul_adjugate v h1 h2]
-  exact smul_mem_intMat v (inv_mem_integers_of_valued_eq_one v hdet) (adjugate_mem_intMat v hM)
-
 theorem inv_apply_one_zero {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
     Mi 1 0 = -(M.det⁻¹ * M 1 0) := by
   rw [eq_smul_adjugate v h1 h2, Matrix.adjugate_fin_two]
@@ -427,137 +389,7 @@ theorem inv_apply_zero_zero {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
 
 def tM : M₂ := !![1, 0; 0, ϖ]
 
-def tMi : M₂ := !![1, 0; 0, ϖ⁻¹]
-
-def tbM : M₂ := !![ϖ, 0; 0, 1]
-
-def tbMi : M₂ := !![ϖ⁻¹, 0; 0, 1]
-
-def wM : M₂ := !![0, 1; 1, 0]
-
-theorem tM_mul_tMi : tM v * tMi v = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ (pr_ne_zero' v)]
-
-theorem tMi_mul_tM : tMi v * tM v = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ (pr_ne_zero' v)]
-
-theorem tbM_mul_tM : tbM v * tM v = ϖ • (1 : M₂) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tM, tbM, Matrix.mul_apply, Fin.sum_univ_two]
-theorem tM_mul_tbM : tM v * tbM v = ϖ • (1 : M₂) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tM, tbM, Matrix.mul_apply, Fin.sum_univ_two]
-theorem tMi_mul_tbMi : tMi v * tbMi v = ϖ⁻¹ • (1 : M₂) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, tbMi, Matrix.mul_apply, Fin.sum_univ_two]
-theorem smul_tMi : ϖ • tMi v = tbM v := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, tbM, mul_inv_cancel₀ (pr_ne_zero' v)]
-theorem smul_tbMi : ϖ • tbMi v = tM v := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tbMi, tM, mul_inv_cancel₀ (pr_ne_zero' v)]
-theorem wM_mul_wM : wM v * wM v = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [wM, Matrix.mul_apply, Fin.sum_univ_two]
-theorem tM_mul_wM : tM v * wM v = wM v * tbM v := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [wM, tM, tbM, Matrix.mul_apply, Fin.sum_univ_two]
-theorem wM_mul_tMi : wM v * tMi v = tbMi v * wM v := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [wM, tMi, tbMi, Matrix.mul_apply, Fin.sum_univ_two]
 theorem det_tM : (tM v).det = ϖ := by simp [tM, Matrix.det_fin_two_of]
-
-theorem det_tbM : (tbM v).det = ϖ := by simp [tbM, Matrix.det_fin_two_of]
-
-theorem tM_mem : tM v ∈ intMat v := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [tM, one_mem, zero_mem, pr_mem_integers v]
-
-theorem tbM_mem : tbM v ∈ intMat v := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [tbM, one_mem, zero_mem, pr_mem_integers v]
-
-theorem wM_mem : wM v ∈ intMat v := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [wM, one_mem, zero_mem]
-
-theorem wM_apply_one_one (k : M₂) : (k * wM v) 1 1 = k 1 0 := by
-  simp [wM, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem tMi_mul_mul_tM (Y : M₂) : tMi v * Y * tM v = !![Y 0 0, ϖ * Y 0 1; ϖ⁻¹ * Y 1 0, Y 1 1] := by
-  ext i j
-  rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
-    Fin.sum_univ_two]
-  have hp := pr_ne_zero' v
-  fin_cases i <;> fin_cases j <;> simp [tM, tMi] <;> field_simp
-
-theorem tMi_mul_mul_tbM (Y : M₂) : tMi v * Y * tbM v = !![ϖ * Y 0 0, Y 0 1; Y 1 0, ϖ⁻¹ * Y 1 1] := by
-  ext i j
-  rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
-    Fin.sum_univ_two]
-  have hp := pr_ne_zero' v
-  fin_cases i <;> fin_cases j <;> simp [tbM, tMi] <;> field_simp
-
-theorem tbMi_mul_mul_tM (Y : M₂) : tbMi v * Y * tM v = !![ϖ⁻¹ * Y 0 0, Y 0 1; Y 1 0, ϖ * Y 1 1] := by
-  ext i j
-  rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
-    Fin.sum_univ_two]
-  have hp := pr_ne_zero' v
-  fin_cases i <;> fin_cases j <;> simp [tM, tbMi] <;> field_simp
-
-theorem tMi_mul_mul_tM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
-    tMi v * Y * tM v ∈ intMat v ↔ Valued.v (Y 1 0) < 1 := by
-  rw [← pr_inv_mul_mem_integers_iff v (hY 1 0), tMi_mul_mul_tM, mem_intMat_iff]
-  constructor
-  · intro h; simpa using h 1 0
-  · intro h i j
-    fin_cases i <;> fin_cases j
-    · simpa using hY 0 0
-    · simpa using mul_mem (pr_mem_integers v) (hY 0 1)
-    · simpa using h
-    · simpa using hY 1 1
-
-theorem tMi_mul_mul_tbM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
-    tMi v * Y * tbM v ∈ intMat v ↔ Valued.v (Y 1 1) < 1 := by
-  rw [← pr_inv_mul_mem_integers_iff v (hY 1 1), tMi_mul_mul_tbM, mem_intMat_iff]
-  constructor
-  · intro h; simpa using h 1 1
-  · intro h i j
-    fin_cases i <;> fin_cases j
-    · simpa using mul_mem (pr_mem_integers v) (hY 0 0)
-    · simpa using hY 0 1
-    · simpa using hY 1 0
-    · simpa using h
-
-theorem tbMi_mul_mul_tM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
-    tbMi v * Y * tM v ∈ intMat v ↔ Valued.v (Y 0 0) < 1 := by
-  rw [← pr_inv_mul_mem_integers_iff v (hY 0 0), tbMi_mul_mul_tM, mem_intMat_iff]
-  constructor
-  · intro h; simpa using h 0 0
-  · intro h i j
-    fin_cases i <;> fin_cases j
-    · simpa using h
-    · simpa using hY 0 1
-    · simpa using hY 1 0
-    · simpa using mul_mem (pr_mem_integers v) (hY 1 1)
-
-theorem exists_exp_valued_det {Y : M₂} (hY : Y ∈ intMat v) (hdet : Y.det ≠ 0) :
-    ∃ m : ℤ, m ≤ 0 ∧ Valued.v Y.det = WithZero.exp m := by
-  have h0 : Valued.v Y.det ≠ 0 := (Valuation.ne_zero_iff _).2 hdet
-  have hm : Valued.v Y.det = WithZero.exp (WithZero.log (Valued.v Y.det)) := (WithZero.exp_log h0).symm
-  refine ⟨WithZero.log (Valued.v Y.det), ?_, hm⟩
-  have := valued_le_one_of_mem v (det_mem_integers v hY)
-  rw [hm, ← WithZero.exp_zero, WithZero.exp_le_exp] at this
-  exact this
-
-theorem valued_det_bounds {Y Yi : M₂} (h1 : Y * Yi = 1) (hY : Y ∈ intMat v) (hpYi : ϖ • Yi ∈ intMat v) :
-    ∃ m : ℤ, -2 ≤ m ∧ m ≤ 0 ∧ Valued.v Y.det = WithZero.exp m := by
-  have hdet0 : Y.det ≠ 0 := fun h => by
-    have := det_mul_det_eq_one v h1; rw [h, zero_mul] at this; exact zero_ne_one this
-  obtain ⟨m, hm0, hm⟩ := exists_exp_valued_det v hY hdet0
-  refine ⟨m, ?_, hm0, hm⟩
-
-  have h2 := valued_le_one_of_mem v (det_mem_integers v hpYi)
-  rw [Matrix.det_smul, Fintype.card_fin, map_mul, map_pow, valued_pr] at h2
-  have hYi : Valued.v Yi.det = (Valued.v Y.det)⁻¹ := by
-    have := det_mul_det_eq_one v h1
-    have h' : Valued.v Y.det * Valued.v Yi.det = 1 := by rw [← map_mul, this, map_one]
-    exact eq_inv_of_mul_eq_one_right h'
-  rw [hYi, hm, ← WithZero.exp_nsmul, ← WithZero.exp_neg, ← WithZero.exp_add, ← WithZero.exp_zero,
-    WithZero.exp_le_exp] at h2
-  simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat] at h2
-  omega
 
 theorem exists_eq_mul_tM_mul {Y Yi : M₂} (h1 : Y * Yi = 1) (h2 : Yi * Y = 1) (hY : Y ∈ intMat v)
     (hpYi : ϖ • Yi ∈ intMat v) (hYi : Yi ∉ intMat v) (hpY : ϖ⁻¹ • Y ∉ intMat v) :
@@ -577,13 +409,6 @@ local notation "𝓞v" => HeightOneSpectrum.adicCompletionIntegers ℚ v
 local notation "M₂" => Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletion ℚ v)
 local notation "ϖ" => (((pr v : ℕ) : HeightOneSpectrum.adicCompletion ℚ v))
 
-theorem tbMi_mul_tMi : tbMi v * tMi v = ϖ⁻¹ • (1 : M₂) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, tbMi, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem det_tbMi : (tbMi v).det = ϖ⁻¹ := by simp [tbMi, Matrix.det_fin_two_of]
-
-theorem det_tMi : (tMi v).det = ϖ⁻¹ := by simp [tMi, Matrix.det_fin_two_of]
-
 theorem conj_mem_intMat {P Pi Y : M₂} (hP : P ∈ intMat v) (hPi : Pi ∈ intMat v) (hY : Y ∈ intMat v) :
     Pi * Y * P ∈ intMat v :=
   (intMat v).mul_mem ((intMat v).mul_mem hPi hY) hP
@@ -594,16 +419,6 @@ theorem conj_mem_intMat_iff {P Pi Y : M₂} (hP : P ∈ intMat v) (hPi : Pi ∈ 
   have := conj_mem_intMat v hPi hP h
   have e : P * (Pi * Y * P) * Pi = (P * Pi) * Y * (P * Pi) := by noncomm_ring
   rwa [e, h1, one_mul, mul_one] at this
-
-theorem valued_det_eq_sq {X Xi : M₂} {c : 𝕂} (hc : c ≠ 0) (h1 : X * Xi = 1)
-    (hX : c⁻¹ • X ∈ intMat v) (hXi : c • Xi ∈ intMat v) : Valued.v X.det = Valued.v c ^ 2 := by
-  have hprod : (c⁻¹ • X) * (c • Xi) = 1 := by
-    rw [Matrix.smul_mul, Matrix.mul_smul, smul_smul, inv_mul_cancel₀ hc, one_smul, h1]
-  have := valued_det_eq_one v hX hXi hprod
-  rw [Matrix.det_smul, Fintype.card_fin, map_mul, map_pow, map_inv₀] at this
-  have hcv : Valued.v c ≠ 0 := (Valuation.ne_zero_iff _).2 hc
-  calc Valued.v X.det = Valued.v c ^ 2 * ((Valued.v c)⁻¹ ^ 2 * Valued.v X.det) := by field_simp
-    _ = Valued.v c ^ 2 := by rw [this, mul_one]
 
 end LocalMatrix2
 
@@ -626,13 +441,6 @@ theorem mem_box_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (x : 
     x ∈ Submodule.finiteAdeleBox Λ ↔ ∀ w, ev w x ∈ Submodule.localBox Λ w :=
   Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox Λ hΛ.fg hΛ.spanTop x
 
-theorem mem_stab_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (u : (𝔹)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ ↔ ∀ w, ev w (u : 𝔹) ∈ Submodule.localBox Λ w ∧
-      ev w ((u⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox Λ w := by
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-    Λ hΛ u]
-  exact forall_congr' fun w => Iff.rfl
-
 theorem ev_tmul_one (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) :
     ev w (z ⊗ₜ[ℚ] (1 : 𝔸f)) = z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) := by
   rw [Submodule.finiteAdeleEvalAt_tmul]; rfl
@@ -646,12 +454,6 @@ theorem ev_units_mul_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
 
 theorem ev_units_inv_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
     ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) * ev w (g : 𝔹) = 1 := by rw [← map_mul, Units.inv_mul, map_one]
-
-theorem mem_iff_tmul_one_mem_box {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (z : ℍ[ℚ, a, b]) :
-    z ∈ Λ ↔ z ⊗ₜ[ℚ] (1 : 𝔸f) ∈ Submodule.finiteAdeleBox Λ := by
-  conv_lhs => rw [← Submodule.ofFiniteIdele_one Λ hΛ.fg hΛ.spanTop]
-  rw [Submodule.mem_ofFiniteIdele_iff, AddSubgroup.mem_map]
-  simp
 
 theorem mem_conj_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔹)ˣ) (z : ℍ[ℚ, a, b]) :
     z ∈ Submodule.conjByFiniteIdele Λ g ↔
@@ -690,76 +492,6 @@ theorem mem_map_conj_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔹)ˣ) (x :
       AddMonoidHom.coe_mulRight]
     rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
 
-theorem conj_mem_box_iff_of_conj_eq {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {g₁ g₂ : (𝔹)ˣ}
-    (h : Submodule.conjByFiniteIdele Λ g₁ = Submodule.conjByFiniteIdele Λ g₂) (x : 𝔹) :
-    ((g₁⁻¹ : (𝔹)ˣ) : 𝔹) * x * (g₁ : 𝔹) ∈ Submodule.finiteAdeleBox Λ ↔
-      ((g₂⁻¹ : (𝔹)ˣ) : 𝔹) * x * (g₂ : 𝔹) ∈ Submodule.finiteAdeleBox Λ := by
-  have h1 := Submodule.finiteAdeleBox_conjByFiniteIdele Λ hΛ.fg hΛ.spanTop g₁
-  have h2 := Submodule.finiteAdeleBox_conjByFiniteIdele Λ hΛ.fg hΛ.spanTop g₂
-  rw [← mem_map_conj_iff, ← mem_map_conj_iff, ← h1, ← h2, h]
-
-theorem conj_conj_eq {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (g h : (𝔹)ˣ) :
-    Submodule.conjByFiniteIdele (Submodule.conjByFiniteIdele Λ g) h =
-      Submodule.conjByFiniteIdele Λ (h * g) := by
-  ext z
-  rw [mem_conj_iff, mem_conj_iff, Submodule.finiteAdeleBox_conjByFiniteIdele Λ hΛ.fg hΛ.spanTop g,
-    mem_map_conj_iff, _root_.mul_inv_rev, Units.val_mul, Units.val_mul]
-  constructor <;> intro H
-  · have e : ((g⁻¹ : (𝔹)ˣ) : 𝔹) * ((h⁻¹ : (𝔹)ˣ) : 𝔹) * z ⊗ₜ[ℚ] (1 : 𝔸f) * ((h : 𝔹) * (g : 𝔹)) =
-        ((g⁻¹ : (𝔹)ˣ) : 𝔹) * (((h⁻¹ : (𝔹)ˣ) : 𝔹) * z ⊗ₜ[ℚ] (1 : 𝔸f) * (h : 𝔹)) * (g : 𝔹) := by
-      noncomm_ring
-    rw [e]; exact H
-  · have e : ((g⁻¹ : (𝔹)ˣ) : 𝔹) * (((h⁻¹ : (𝔹)ˣ) : 𝔹) * z ⊗ₜ[ℚ] (1 : 𝔸f) * (h : 𝔹)) * (g : 𝔹) =
-        ((g⁻¹ : (𝔹)ˣ) : 𝔹) * ((h⁻¹ : (𝔹)ˣ) : 𝔹) * z ⊗ₜ[ℚ] (1 : 𝔸f) * ((h : 𝔹) * (g : 𝔹)) := by
-      noncomm_ring
-    rw [e]; exact H
-
-theorem conj_one_eq {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) : Submodule.conjByFiniteIdele Λ 1 = Λ := by
-  ext z
-  rw [mem_conj_iff, inv_one, Units.val_one, one_mul, mul_one, ← mem_iff_tmul_one_mem_box hΛ]
-
-theorem exists_adele_at {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
-    (Y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
-    ∃ x : 𝔹, ev v x = Y ∧ ∀ w, w ≠ v → ev w x = 0 := by
-  classical
-  let X : (w : HeightOneSpectrum (𝓞 ℚ)) → ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ :=
-    fun w => if hw : w = v then cast (by rw [hw]) Y else 0
-  have hXv : X v = Y := by simp [X]
-  have hXw : ∀ w, w ≠ v → X w = 0 := fun w hw => by simp [X, hw]
-  have hev : ∀ᶠ w in Filter.cofinite, X w ∈ Submodule.localBox Λ w := by
-    refine Filter.eventually_cofinite.2 ((Set.finite_singleton v).subset fun w hw => ?_)
-    by_contra hne
-    exact hw (by rw [hXw w hne]; exact zero_mem _)
-  obtain ⟨x, hx⟩ := Submodule.exists_forall_finiteAdeleEvalAt_eq Λ hΛ.fg hΛ.spanTop X hev
-  exact ⟨x, by rw [hx, hXv], fun w hw => by rw [hx, hXw w hw]⟩
-
-theorem exists_unit_patch {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
-    (y yi : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (hy : y * yi = 1) (hy' : yi * y = 1) (g : (𝔹)ˣ)
-    (hg : ∀ w, w ≠ v → ev w (g : 𝔹) ∈ Submodule.localBox Λ w ∧
-      ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox Λ w) :
-    ∃ h : (𝔹)ˣ, ev v (h : 𝔹) = y ∧ ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹) = yi ∧
-      ∀ w, w ≠ v → ev w (h : 𝔹) = ev w (g : 𝔹) ∧ ev w ((h⁻¹ : (𝔹)ˣ) : 𝔹) = ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) :=
-  Submodule.exists_units_finiteAdeleEvalAt_eq_of_forall_ne Λ hΛ.fg hΛ.spanTop v y yi hy hy' g hg
-
-theorem units_conj_mem_localBox_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    (w : HeightOneSpectrum (𝓞 ℚ)) {u ui y : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ}
-    (hu : u ∈ Submodule.localBox Λ w) (hui : ui ∈ Submodule.localBox Λ w) (h1 : u * ui = 1) (h2 : ui * u = 1) :
-    ui * y * u ∈ Submodule.localBox Λ w ↔ y ∈ Submodule.localBox Λ w := by
-  have hmul : ∀ x y : ℍ[ℚ, a, b], x ∈ Λ → y ∈ Λ → x * y ∈ Λ := fun x y hx hy => hΛ.mul_mem hx hy
-  refine ⟨fun h => ?_, fun h => mul_mem_localBox Λ w hmul (mul_mem_localBox Λ w hmul hui h) hu⟩
-  have := mul_mem_localBox Λ w hmul (mul_mem_localBox Λ w hmul hu h) hui
-  have e : u * (ui * y * u) * ui = (u * ui) * y * (u * ui) := by noncomm_ring
-  rwa [e, h1, one_mul, mul_one] at this
-
-theorem exists_approx {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
-    {Y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hY : Y ∈ Submodule.localBox Λ v) :
-    ∃ z ∈ Λ, ∃ E ∈ Submodule.localBox Λ v,
-      Y = z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) +
-        ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] ((pr v : ℕ) : v.adicCompletion ℚ)) * E := by
-  obtain ⟨z, hz, E, hE, h⟩ := Submodule.exists_mem_add_one_tmul_pow_mul_of_mem_localBox Λ hΛ.fg
-    hΛ.spanTop (pr v) (pr_prime v) v (pr_mem_asIdeal v) 1 hY
-  exact ⟨z, hz, E, hE, by rw [h, pow_one]⟩
-
 end Global
 
 section Eichler
@@ -792,9 +524,6 @@ theorem dM_mem (e : ℕ) : dM v e ∈ intMat v := by
   intro i j; fin_cases i <;> fin_cases j <;> simp [dM, one_mem, zero_mem, prpow_mem_integers v e]
 theorem E00_mem : E00 v ∈ intMat v := by
   intro i j; fin_cases i <;> fin_cases j <;> simp [E00, one_mem, zero_mem]
-theorem E01_mem : E01 v ∈ intMat v := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [E01, one_mem, zero_mem]
-
 theorem mul_E00_apply (Y : M₂) :
     (Y * E00 v) 0 0 = Y 0 0 ∧ (Y * E00 v) 0 1 = 0 ∧ (Y * E00 v) 1 0 = Y 1 0 ∧ (Y * E00 v) 1 1 = 0 := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [E00, Matrix.mul_apply, Fin.sum_univ_two]
@@ -810,12 +539,6 @@ theorem mul_E00_mem_iff (Y : M₂) : Y * E00 v ∈ intMat v ↔ Y 0 0 ∈ 𝓞v 
     · simp [h01, zero_mem]
     · simpa [h10] using a1
     · simp [h11, zero_mem]
-
-theorem E00_mul_mul_eq (X : M₂) : E00 v * X * (1 - E00 v) = (X 0 1) • E01 v := by
-  ext i j
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.sub_apply, Matrix.one_apply, Matrix.smul_apply,
-    smul_eq_mul]
-  fin_cases i <;> fin_cases j <;> simp [E00, E01]
 
 theorem dMi_mul_mul_dM (e : ℕ) (Y : M₂) :
     dMi v e * Y * dM v e = !![Y 0 0, ϖ ^ e * Y 0 1; (ϖ ^ e)⁻¹ * Y 1 0, Y 1 1] := by
@@ -892,62 +615,6 @@ theorem conj_mem_intMat_of_inv_mul_dM_mem (e : ℕ) {η ηi X : M₂} (h2 : ηi 
   rw [hdec, Matrix.mul_add, Matrix.mul_add, Matrix.add_mul, Matrix.add_mul]
   exact add_mem (add_mem h1 h2') h3
 
-theorem valued_mul_lt_one_of_lt {x y : 𝕂} (hx : Valued.v x < 1) (hy : Valued.v y ≤ 1) : Valued.v (x * y) < 1 := by
-  rw [map_mul]
-  calc Valued.v x * Valued.v y ≤ Valued.v x * 1 := mul_le_mul_right hy _
-    _ = Valued.v x := mul_one _
-    _ < 1 := hx
-
-theorem valued_eq_one_or {K1 K1i : M₂} (hK1 : K1 ∈ intMat v) (hK1i : K1i ∈ intMat v) (hKK1 : K1 * K1i = 1) :
-    Valued.v (K1 0 0) = 1 ∨ Valued.v (K1 1 0) = 1 := by
-  by_contra hne
-  push Not at hne
-  have h00 : Valued.v (K1 0 0) < 1 := lt_of_le_of_ne (valued_le_one_of_mem v (hK1 0 0)) hne.1
-  have h10 : Valued.v (K1 1 0) < 1 := lt_of_le_of_ne (valued_le_one_of_mem v (hK1 1 0)) hne.2
-  have hdet := valued_det_eq_one v hK1 hK1i hKK1
-  rw [Matrix.det_fin_two] at hdet
-  have hlt : Valued.v (K1 0 0 * K1 1 1 - K1 0 1 * K1 1 0) < 1 := by
-    refine lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt ?_ ?_)
-    · exact valued_mul_lt_one_of_lt v h00 (valued_le_one_of_mem v (hK1 1 1))
-    · rw [mul_comm]; exact valued_mul_lt_one_of_lt v h10 (valued_le_one_of_mem v (hK1 0 1))
-  rw [hdet] at hlt
-  exact lt_irrefl _ hlt
-
-theorem inv_mul_E00_mem_of_conj_mem {η ηi K1 K1i K2 K2i : M₂}
-    (hK1 : K1 ∈ intMat v) (hK1i : K1i ∈ intMat v) (hK2i : K2i ∈ intMat v)
-    (hKK1 : K1 * K1i = 1) (hKK2 : K2 * K2i = 1) (hη : η = K1 * tM v * K2)
-    (hc00 : ηi * E00 v * η ∈ intMat v) (hc01 : ηi * E01 v * η ∈ intMat v) :
-    ηi * E00 v ∈ intMat v := by
-  have m00 : E00 v * (K1 * tM v * K2) * K2i * E00 v = (K1 0 0) • E00 v := by
-    have : E00 v * (K1 * tM v * K2) * K2i * E00 v = E00 v * K1 * tM v * (K2 * K2i) * E00 v := by noncomm_ring
-    rw [this, hKK2, mul_one]
-    ext i j
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul]
-    fin_cases i <;> fin_cases j <;> simp [E00, tM]
-  have m01 : E01 v * (K1 * tM v * K2) * K2i * E00 v = (K1 1 0) • E00 v := by
-    have : E01 v * (K1 * tM v * K2) * K2i * E00 v = E01 v * K1 * tM v * (K2 * K2i) * E00 v := by noncomm_ring
-    rw [this, hKK2, mul_one]
-    ext i j
-    simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply, smul_eq_mul]
-    fin_cases i <;> fin_cases j <;> simp [E00, E01, tM]
-  have hα : (K1 0 0) • (ηi * E00 v) ∈ intMat v := by
-    have eq : (K1 0 0) • (ηi * E00 v) = (ηi * E00 v * η) * K2i * E00 v := by
-      rw [hη, ← Matrix.mul_smul, ← m00]; noncomm_ring
-    rw [eq]; exact (intMat v).mul_mem ((intMat v).mul_mem hc00 hK2i) (E00_mem v)
-  have hγ : (K1 1 0) • (ηi * E00 v) ∈ intMat v := by
-    have eq : (K1 1 0) • (ηi * E00 v) = (ηi * E01 v * η) * K2i * E00 v := by
-      rw [hη, ← Matrix.mul_smul, ← m01]; noncomm_ring
-    rw [eq]; exact (intMat v).mul_mem ((intMat v).mul_mem hc01 hK2i) (E00_mem v)
-  rcases valued_eq_one_or v hK1 hK1i hKK1 with hu | hu
-  · have hne : K1 0 0 ≠ 0 := fun h0 => by rw [h0, map_zero] at hu; exact zero_ne_one hu
-    have : ηi * E00 v = (K1 0 0)⁻¹ • ((K1 0 0) • (ηi * E00 v)) := by
-      rw [smul_smul, inv_mul_cancel₀ hne, one_smul]
-    rw [this]; exact smul_mem_intMat v (inv_mem_integers_of_valued_eq_one v hu) hα
-  · have hne : K1 1 0 ≠ 0 := fun h0 => by rw [h0, map_zero] at hu; exact zero_ne_one hu
-    have : ηi * E00 v = (K1 1 0)⁻¹ • ((K1 1 0) • (ηi * E00 v)) := by
-      rw [smul_smul, inv_mul_cancel₀ hne, one_smul]
-    rw [this]; exact smul_mem_intMat v (inv_mem_integers_of_valued_eq_one v hu) hγ
-
 theorem inv_mul_dM_mem_of_inv_mul_E00_mem {e : ℕ} (he : 1 ≤ e) {ηi : M₂}
     (hpηi : ϖ • ηi ∈ intMat v) (h00 : ηi * E00 v ∈ intMat v) : ηi * dM v e ∈ intMat v := by
   have hd : dM v e = E00 v + (ϖ ^ (e - 1)) • (ϖ • ((1 : M₂) - E00 v)) := by
@@ -1016,23 +683,6 @@ local notation "ev" => Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b]
 
 p2m_open "QuaternionAlgebra CerednikDrinfeld P2MW.S_CerednikDrinfeld_LevelU_ofFiniteIdele_mul_inf_ofFiniteIdele_mul_eq_of_mem_levelHeckeUSet.CerednikDrinfeld"
 
-theorem box_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {x y : 𝔹}
-    (hx : x ∈ Submodule.finiteAdeleBox Λ) (hy : y ∈ Submodule.finiteAdeleBox Λ) :
-    x * y ∈ Submodule.finiteAdeleBox Λ := by
-  rw [mem_box_iff hΛ] at hx hy ⊢
-  intro w
-  rw [map_mul]
-  exact mul_mem_localBox Λ w (fun x y hx hy => hΛ.mul_mem hx hy) (hx w) (hy w)
-
-theorem one_mem_box {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) : (1 : 𝔹) ∈ Submodule.finiteAdeleBox Λ := by
-  rw [Algebra.TensorProduct.one_def, ← mem_iff_tmul_one_mem_box hΛ]; exact hΛ.one_mem
-
-theorem conj_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (hle : Λ ≤ Λ') (g : (𝔹)ˣ) :
-    Submodule.conjByFiniteIdele Λ g ≤ Submodule.conjByFiniteIdele Λ' g := by
-  intro z hz
-  rw [mem_conj_iff] at hz ⊢
-  exact box_mono hle hz
-
 theorem mem_ofFiniteIdele_iff_inv_mul_mem (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔹)ˣ) (z : ℍ[ℚ, a, b]) :
     z ∈ Submodule.ofFiniteIdele Λ g ↔ ((g⁻¹ : (𝔹)ˣ) : 𝔹) * (z ⊗ₜ[ℚ] (1 : 𝔸f)) ∈ Submodule.finiteAdeleBox Λ := by
   rw [Submodule.mem_ofFiniteIdele_iff, AddSubgroup.mem_map]
@@ -1044,30 +694,6 @@ theorem mem_ofFiniteIdele_iff_inv_mul_mem (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g
   · intro hz
     refine ⟨_, hz, ?_⟩
     rw [AddMonoidHom.coe_mulLeft, ← mul_assoc, Units.mul_inv, one_mul]
-
-theorem ofFiniteIdele_mul_le_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (x g g' : (𝔹)ˣ) :
-    Submodule.ofFiniteIdele Λ (x * g) ≤ Submodule.ofFiniteIdele Λ (x * g') ↔
-      ((g'⁻¹ * g : (𝔹)ˣ) : 𝔹) ∈ Submodule.finiteAdeleBox Λ := by
-  constructor
-  · intro hle
-    have hb : Submodule.finiteAdeleBox (Submodule.ofFiniteIdele Λ (x * g)) ≤
-        Submodule.finiteAdeleBox (Submodule.ofFiniteIdele Λ (x * g')) := box_mono hle
-    rw [Submodule.finiteAdeleBox_ofFiniteIdele Λ hΛ.fg hΛ.spanTop (x * g),
-      Submodule.finiteAdeleBox_ofFiniteIdele Λ hΛ.fg hΛ.spanTop (x * g')] at hb
-    have h1 : ((x * g : (𝔹)ˣ) : 𝔹) ∈ (Submodule.finiteAdeleBox Λ).map (AddMonoidHom.mulLeft ((x * g : (𝔹)ˣ) : 𝔹)) :=
-      ⟨1, one_mem_box hΛ, by rw [AddMonoidHom.coe_mulLeft, mul_one]⟩
-    obtain ⟨w, hw, hwg⟩ := hb h1
-    rw [AddMonoidHom.coe_mulLeft] at hwg
-    have : ((g'⁻¹ * g : (𝔹)ˣ) : 𝔹) = w := by
-      rw [show g'⁻¹ * g = (x * g')⁻¹ * (x * g) by group, Units.val_mul, ← hwg, ← mul_assoc, Units.inv_mul, one_mul]
-    rw [this]; exact hw
-  · intro hb z hz
-    rw [mem_ofFiniteIdele_iff_inv_mul_mem] at hz ⊢
-    have : (((x * g')⁻¹ : (𝔹)ˣ) : 𝔹) * (z ⊗ₜ[ℚ] (1 : 𝔸f)) =
-        ((g'⁻¹ * g : (𝔹)ˣ) : 𝔹) * ((((x * g)⁻¹ : (𝔹)ˣ) : 𝔹) * (z ⊗ₜ[ℚ] (1 : 𝔸f))) := by
-      rw [← mul_assoc, ← Units.val_mul]
-      congr 2; group
-    rw [this]; exact box_mul_mem hΛ hb hz
 
 theorem conj_mem_box_of_mem_box_meetOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (m : (𝔹)ˣ) {x : 𝔹}
     (hx : x ∈ Submodule.finiteAdeleBox (meetOrder Λ m)) :
@@ -1232,23 +858,6 @@ theorem mem_localBox_meetOrder_iff (Y : ℍv) :
 
 include hΛo hφ1 hφΛ hK hKi hKK hKK' hmv in
 
-theorem conj_mem_of_le_conj {h : (𝔹)ˣ} (hle : meetOrder Λ₁ m ≤ Submodule.conjByFiniteIdele Λ₁ h)
-    {X : M₂} (hX : X ∈ intMat v) (hXd : dMi v e * X * dM v e ∈ intMat v) :
-    φ (ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹)) * X * φ (ev v (h : 𝔹)) ∈ intMat v := by
-  set Y := φ.symm X with hYdef
-  have hY : Y ∈ Submodule.localBox (meetOrder Λ₁ m) v :=
-    (mem_localBox_meetOrder_iff Λ₁ hΛo v φ hφ1 hφΛ m e K Ki hK hKi hKK hKK' hmv Y).2
-      (by rw [hYdef, RingEquiv.apply_symm_apply]; exact ⟨hX, hXd⟩)
-  have hY' : Y ∈ Submodule.localBox (Submodule.conjByFiniteIdele Λ₁ h) v := localBox_mono v hle hY
-  obtain ⟨y, hy, hYeq⟩ := (Submodule.mem_localBox_conjByFiniteIdele_iff Λ₁ hΛo.fg hΛo.spanTop h v Y).1 hY'
-  have hyeq : ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹) * Y * ev v (h : 𝔹) = y := by
-    rw [hYeq, ← mul_assoc, ← mul_assoc, ev_units_inv_mul, one_mul, mul_assoc, ev_units_inv_mul, mul_one]
-  have hint := (hφΛ y).1 hy
-  rw [← hyeq, map_mul, map_mul, hYdef, RingEquiv.apply_symm_apply] at hint
-  exact hint
-
-include hΛo hφ1 hφΛ hK hKi hKK hKK' hmv in
-
 theorem le_conj_of_forall_conj_mem {h : (𝔹)ˣ}
     (hw : ∀ w, w ≠ v → ev w (h : 𝔹) ∈ Submodule.localBox Λ₁ w ∧ ev w ((h⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox Λ₁ w)
     (H : ∀ X : M₂, X ∈ intMat v → dMi v e * X * dM v e ∈ intMat v →
@@ -1268,68 +877,6 @@ theorem le_conj_of_forall_conj_mem {h : (𝔹)ˣ}
     have hmul : ∀ x y : ℍ[ℚ, a, b], x ∈ Λ₁ → y ∈ Λ₁ → x * y ∈ Λ₁ := fun x y hx hy => hΛo.mul_mem hx hy
     exact mul_mem_localBox Λ₁ w hmul
       (mul_mem_localBox Λ₁ w hmul (hw w hw').2 (tmul_one_mem_localBox Λ₁ w hzΛ)) (hw w hw').1
-
-include hΛo hφΛ hm₁ hK hKi hKK hmv in
-
-theorem inv_mul_mem_box_iff {h : (𝔹)ˣ}
-    (hw : ∀ w, w ≠ v → ev w (h : 𝔹) ∈ Submodule.localBox Λ₁ w ∧ ev w ((h⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox Λ₁ w) :
-    ((h⁻¹ * m : (𝔹)ˣ) : 𝔹) ∈ Submodule.finiteAdeleBox Λ₁ ↔ φ (ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹)) * dM v e ∈ intMat v := by
-  rw [mem_box_iff hΛo]
-  constructor
-  · intro H
-    have := H v
-    rw [hφΛ, Units.val_mul, map_mul, map_mul, hmv, ← mul_assoc] at this
-    have e1 : φ (ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹)) * dM v e = (φ (ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹)) * dM v e * K) * Ki := by
-      rw [mul_assoc _ K, hKK, mul_one]
-    rw [e1]; exact (intMat v).mul_mem this hKi
-  · intro H w
-    rw [Units.val_mul, map_mul]
-    by_cases hw' : w = v
-    · obtain rfl : v = w := (‹w = v›).symm
-      rw [hφΛ, map_mul, hmv, ← mul_assoc]; exact (intMat v).mul_mem H hK
-    · have hmul : ∀ x y : ℍ[ℚ, a, b], x ∈ Λ₁ → y ∈ Λ₁ → x * y ∈ Λ₁ := fun x y hx hy => hΛo.mul_mem hx hy
-      exact mul_mem_localBox Λ₁ w hmul (hw w hw').2 ((mem_box_iff hΛo _).1 hm₁ w)
-
-include hΛo hφ1 hφΛ hm₁ hK hKi hKK hKK' hmv in
-
-theorem not_le_at {h : (𝔹)ˣ} (hh : h ∈ levelHeckeUSet Λ₁ (meetOrder Λ₁ m) (pr v))
-    (hhT : h ∈ primeHeckeSet Λ₁ (pr v)) (x : (𝔹)ˣ) :
-    ¬ Submodule.ofFiniteIdele Λ₁ (x * m) ≤ Submodule.ofFiniteIdele Λ₁ (x * h) := by
-  intro hle
-  obtain ⟨-, -, hU3⟩ := hh
-  obtain ⟨hw, hη, -, -, -⟩ := local_of_mem_primeHeckeSet Λ₁ v φ hφ1 hφΛ hΛo hhT
-  have h2 : φ (ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹)) * φ (ev v (h : 𝔹)) = 1 := by rw [← map_mul, ev_units_inv_mul, map_one]
-  have hbox : ((h⁻¹ * m : (𝔹)ˣ) : 𝔹) ∈ Submodule.finiteAdeleBox Λ₁ := (ofFiniteIdele_mul_le_iff hΛo x m h).1 hle
-  have hηid := (inv_mul_mem_box_iff Λ₁ hΛo v φ hφΛ m hm₁ e K Ki hK hKi hKK hmv hw).1 hbox
-  exact hU3 (le_conj_of_forall_conj_mem Λ₁ hΛo v φ hφ1 hφΛ m e K Ki hK hKi hKK hKK' hmv hw
-    (fun X hX hXd => conj_mem_intMat_of_inv_mul_dM_mem v e h2 hη hηid hX hXd))
-
-include hΛo hφ1 hφΛ hm₁ he hK hKi hKK hKK' hmv in
-
-theorem mem_levelHeckeUSet_at {h : (𝔹)ˣ} (hhT : h ∈ primeHeckeSet Λ₁ (pr v))
-    (hhR : h ∈ primeHeckeSet (meetOrder Λ₁ m) (pr v)) (x : (𝔹)ˣ)
-    (hoff : ¬ Submodule.ofFiniteIdele Λ₁ (x * m) ≤ Submodule.ofFiniteIdele Λ₁ (x * h)) :
-    h ∈ levelHeckeUSet Λ₁ (meetOrder Λ₁ m) (pr v) := by
-  obtain ⟨hw, hη, hpηi, hηi_not, hpη_not⟩ := local_of_mem_primeHeckeSet Λ₁ v φ hφ1 hφΛ hΛo hhT
-  set η := φ (ev v (h : 𝔹)) with hηdef
-  set ηi := φ (ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹)) with hηidef
-  have h1 : η * ηi = 1 := by rw [hηdef, hηidef, ← map_mul, ev_units_mul_inv, map_one]
-  have h2 : ηi * η = 1 := by rw [hηdef, hηidef, ← map_mul, ev_units_inv_mul, map_one]
-  obtain ⟨K1, K1i, K2, K2i, hK1, hK1i, hK2, hK2i, hKK1, hKK1', hKK2, hKK2', hcart⟩ :=
-    exists_eq_mul_tM_mul v h1 h2 hη hpηi hηi_not hpη_not
-  have not3 : ¬ meetOrder Λ₁ m ≤ Submodule.conjByFiniteIdele Λ₁ h := by
-    intro hle
-    have hc00 := conj_mem_of_le_conj Λ₁ hΛo v φ hφ1 hφΛ m e K Ki hK hKi hKK hKK' hmv hle (E00_mem v)
-      ((dMi_mul_mul_dM_mem_iff v e (E00_mem v)).2 (by simp [E00, zero_mem]))
-    have hc01 := conj_mem_of_le_conj Λ₁ hΛo v φ hφ1 hφΛ m e K Ki hK hKi hKK hKK' hmv hle (E01_mem v)
-      ((dMi_mul_mul_dM_mem_iff v e (E01_mem v)).2 (by simp [E01, zero_mem]))
-    have h00 : ηi * E00 v ∈ intMat v := inv_mul_E00_mem_of_conj_mem v hK1 hK1i hK2i hKK1 hKK2 hcart hc00 hc01
-    have hηid : ηi * dM v e ∈ intMat v := inv_mul_dM_mem_of_inv_mul_E00_mem v he hpηi h00
-    exact hoff ((ofFiniteIdele_mul_le_iff hΛo x m h).2
-      ((inv_mul_mem_box_iff Λ₁ hΛo v φ hφΛ m hm₁ e K Ki hK hKi hKK hmv hw).2 hηid))
-  refine ⟨hhR, fun heq => not3 ?_, not3⟩
-  calc meetOrder Λ₁ m = Submodule.conjByFiniteIdele (meetOrder Λ₁ m) h := heq.symm
-    _ ≤ Submodule.conjByFiniteIdele Λ₁ h := conj_mono inf_le_left h
 
 include hΛo hφ1 hφΛ hm₁ he hK hKi hKK hKK' hmv in
 

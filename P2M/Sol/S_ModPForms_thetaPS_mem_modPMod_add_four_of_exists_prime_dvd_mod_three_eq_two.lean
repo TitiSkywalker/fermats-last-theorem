@@ -96,12 +96,6 @@ theorem thetaPS_add (φ ψ : PowerSeries F) : thetaPS (φ + ψ) = thetaPS φ + t
 theorem thetaPS_smul (c : F) (φ : PowerSeries F) : thetaPS (c • φ) = c • thetaPS φ := by
   ext n; simp only [coeff_thetaPS, coeff_smul, smul_eq_mul]; ring
 
-theorem thetaPS_neg (φ : PowerSeries F) : thetaPS (-φ) = -thetaPS φ := by
-  rw [← neg_one_smul F φ, thetaPS_smul, neg_one_smul]
-
-theorem thetaPS_sub (φ ψ : PowerSeries F) : thetaPS (φ - ψ) = thetaPS φ - thetaPS ψ := by
-  rw [sub_eq_add_neg, thetaPS_add, thetaPS_neg, ← sub_eq_add_neg]
-
 @[scoped simp] theorem thetaPS_one : thetaPS (1 : PowerSeries F) = 0 := by
   ext n
   rw [coeff_thetaPS, coeff_one, map_zero]
@@ -122,23 +116,6 @@ noncomputable def thetaPSₗ : PowerSeries F →ₗ[F] PowerSeries F where
   map_smul' := thetaPS_smul
 
 @[scoped simp] theorem thetaPSₗ_apply (φ : PowerSeries F) : thetaPSₗ φ = thetaPS φ := rfl
-
-theorem thetaPS_sum {ι : Type} (s : Finset ι) (φ : ι → PowerSeries F) :
-    thetaPS (∑ i ∈ s, φ i) = ∑ i ∈ s, thetaPS (φ i) := by
-  simpa only [thetaPSₗ_apply] using map_sum (thetaPSₗ (F := F)) φ s
-
-theorem thetaPS_mul (φ ψ : PowerSeries F) : thetaPS (φ * ψ) = thetaPS φ * ψ + φ * thetaPS ψ := by
-  ext n
-  rw [map_add, coeff_thetaPS, coeff_mul, coeff_mul, coeff_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun x hx => ?_
-  rw [coeff_thetaPS, coeff_thetaPS]
-  have hx' : (x.1 : F) + x.2 = n := by
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hx
-    have := congrArg (Nat.cast (R := F)) hx
-    push_cast at this
-    exact this
-  rw [← hx']
-  ring
 
 end ModPForms
 p2m_reactivate "P2MW.S_ModPForms_thetaPS_mem_modPMod_add_four_of_exists_prime_dvd_mod_three_eq_two.ModPForms"

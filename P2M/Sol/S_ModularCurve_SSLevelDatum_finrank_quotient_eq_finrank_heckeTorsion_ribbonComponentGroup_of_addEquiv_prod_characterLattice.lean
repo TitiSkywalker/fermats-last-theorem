@@ -110,12 +110,6 @@ theorem dvd (hA : IsWidthAdjoint w T A) (i j : ι) : (w j : ℤ) ∣ (w i : ℤ)
 theorem widthAdjoint_eq (hw : ∀ i, 0 < w i) (hA : IsWidthAdjoint w T A) : widthAdjoint w T = A :=
   (isWidthAdjoint_widthAdjoint hA.dvd).unique hw hA
 
-theorem symm (hA : IsWidthAdjoint w T A) : IsWidthAdjoint w A T := fun i j => (hA j i).symm
-
-theorem apply_eq (hw : ∀ i, 0 < w i) (hA : IsWidthAdjoint w T A) (j i : ι) :
-    A j i = ((w i : ℤ) * T i j) / (w j : ℤ) := by
-  rw [← hA.widthAdjoint_eq hw, widthAdjoint_apply]
-
 theorem mul [Fintype ι] (hA : IsWidthAdjoint w T A) (hB : IsWidthAdjoint w S B) :
     IsWidthAdjoint w (T * S) (B * A) := by
   intro i j
@@ -221,14 +215,6 @@ theorem permMat_rowsum [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι) (i : �
   · intro h
     exact absurd (Finset.mem_univ _) h
 
-theorem isWidthAdjoint_permMat_transpose [DecidableEq ι] {w : ι → ℕ} (σ : Equiv.Perm ι)
-    (hw : ∀ j, w (σ j) = w j) : IsWidthAdjoint w (permMat σ) (permMat σ).transpose := by
-  intro i j
-  simp only [Matrix.transpose_apply, permMat_apply]
-  by_cases h : i = σ j
-  · subst h; simp [hw]
-  · simp [h]
-
 theorem intertwine_transpose_of_perm [Fintype ι] [DecidableEq ι] {ι' : Type*} [Fintype ι'] [DecidableEq ι']
     (Am : Matrix ι' ι ℤ) (σ : Equiv.Perm ι) (τ : Equiv.Perm ι')
     (h : Am * permMat σ = permMat τ * Am) :
@@ -289,12 +275,6 @@ theorem mem_badPrimes_iff (ℓ : Nat.Primes) : ℓ ∈ badPrimes M s q' ↔ (ℓ
   have hne : (M * q') * s ≠ 0 :=
     Nat.mul_ne_zero (Nat.mul_ne_zero (NeZero.ne M) (Fact.out : q'.Prime).ne_zero) (NeZero.ne s)
   exact ⟨fun h => h.2.1, fun h => ⟨ℓ.2, h, hne⟩⟩
-
-theorem s_mem_badPrimes : (⟨s, hs⟩ : Nat.Primes) ∈ badPrimes M s q' :=
-  (mem_badPrimes_iff M s q' _).2 (dvd_mul_left s _)
-
-theorem q'_mem_badPrimes : (⟨q', Fact.out⟩ : Nat.Primes) ∈ badPrimes M s q' :=
-  (mem_badPrimes_iff M s q' _).2 ((dvd_mul_left q' M).mul_right s)
 
 include hs in
 theorem mem_badPrimes_cases (ℓ : Nat.Primes) (h : ℓ ∈ badPrimes M s q') :
@@ -849,11 +829,6 @@ theorem heckeOffDiagDivides_pair (ℓ : Nat.Primes) (hℓ : ¬ (ℓ : ℕ) ∣ (
   ⟨divE M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb)),
     divV M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb))⟩
 
-theorem heckeWeightSymm_pair (ℓ : Nat.Primes) (hℓ : ¬ (ℓ : ℕ) ∣ (M * q') * s) :
-    HeckeWeightSymm (fun e : ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A)) => ((SSLevelDatum.degeneracyData X).w e : ℕ)) (X.edgeHecke ℓ).transpose ∧ HeckeWeightSymm (fun v : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) => ((Nat.toPNat' (placeWidth M v.1)) : ℕ)) (X.vertexHecke ℓ).transpose :=
-  ⟨symE_off M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb)),
-    symV_off M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb))⟩
-
 end Laws
 
 end Frame
@@ -1036,11 +1011,6 @@ theorem tVadj_comm (ℓ ℓ' : Nat.Primes) (x : ↥(characterLattice V)) : Q.tVa
   apply Subtype.ext
   show (Q.adjV ℓ).mulVec ((Q.adjV ℓ').mulVec x.1) = (Q.adjV ℓ').mulVec ((Q.adjV ℓ).mulVec x.1)
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, (Q.commAdjV ℓ ℓ').eq]
-
-theorem tVadj_s : Q.tVadj Q.s = Q.tV Q.s := by
-  apply LinearMap.ext; intro x; apply Subtype.ext
-  show (Q.adjV Q.s).mulVec x.1 = (Q.TV Q.s).mulVec x.1
-  rw [Q.adjV_s]
 
 theorem compS_diag_comm (ℓ : Nat.Primes) (x : ↥(characterLattice V) × ↥(characterLattice V)) :
     Q.compS (LinearMap.prodMap (Q.tV ℓ) (Q.tV ℓ) x) = LinearMap.prodMap (Q.tV ℓ) (Q.tV ℓ) (Q.compS x) := by

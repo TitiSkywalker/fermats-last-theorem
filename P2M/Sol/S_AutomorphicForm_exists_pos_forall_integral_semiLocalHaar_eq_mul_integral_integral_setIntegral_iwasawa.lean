@@ -223,9 +223,6 @@ theorem mem_goodT_iff (p : Q) : p ∈ goodT ↔ IsUnit p.1 ∧ IsUnit p.2 := by
 theorem isOpen_goodT : IsOpen (goodT : Set Q) :=
   (isOpen_units (K := K) (L := L) (v := v)).preimage continuous_det_tm
 
-theorem one_mem_goodT : ((1, 1) : Q) ∈ goodT := by
-  rw [mem_goodT_iff]; exact ⟨isUnit_one, isUnit_one⟩
-
 def uGL (p : Q) : G := if h : IsUnit (tm p).det then Matrix.GeneralLinearGroup.mk'' (tm p) h else 1
 
 theorem uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : uGL p = Matrix.GeneralLinearGroup.mk'' (tm p) h := by
@@ -233,9 +230,6 @@ theorem uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : uGL p = Matrix.GeneralLinea
 
 theorem coe_uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) = tm p := by
   rw [uGL_of_mem h]; rfl
-
-theorem uGL_of_not {p : Q} (h : ¬ IsUnit (tm p).det) : uGL p = 1 := by
-  simp [uGL, h]
 
 theorem coe_uGL_inv_of_mem {p : Q} (h : IsUnit (tm p).det) :
     (((uGL p)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) = Ring.inverse (tm p).det • (tm p).adjugate := by
@@ -263,18 +257,6 @@ theorem continuous_uGL_restrict : Continuous ((goodT : Set Q).domRestrict (uGL :
     have hadj : Continuous fun x : (goodT : Set Q) => (tm (x : Q)).adjugate :=
       (continuous_tm.comp continuous_subtype_val).matrix_adjugate
     exact hadj.matrix_elem i j
-
-theorem uGL_mul_uGL {a q : Q} (ha : a ∈ goodT) (hq : q ∈ goodT) :
-    uGL a * uGL q = uGL (a.1 * q.1, a.2 * q.2) := by
-  have haq : ((a.1 * q.1, a.2 * q.2) : Q) ∈ goodT := by
-    rw [mem_goodT_iff] at ha hq ⊢
-    exact ⟨ha.1.mul hq.1, ha.2.mul hq.2⟩
-  apply Units.ext
-  rw [Units.val_mul, coe_uGL_of_mem (show IsUnit (tm a).det from ha),
-    coe_uGL_of_mem (show IsUnit (tm q).det from hq),
-    coe_uGL_of_mem (show IsUnit (tm ((a.1 * q.1, a.2 * q.2) : Q)).det from haq)]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two]
 
 def nGL (x : E) : G := AutomorphicForm.unipotentGL2 x
 
@@ -305,46 +287,7 @@ theorem continuous_nGL : Continuous (nGL : E → G) := by
     · exact continuous_const
     · exact continuous_const
 
-theorem nGL_mul_uGL {q : Q} (hq : q ∈ goodT) (c : E) :
-    nGL c * uGL q = uGL q * nGL (Ring.inverse q.1 * c * q.2) := by
-  have h1 : IsUnit q.1 := ((mem_goodT_iff q).1 hq).1
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, coe_uGL_of_mem (show IsUnit (tm q).det from hq), coe_nGL, coe_nGL]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two]
-  rw [← mul_assoc, ← mul_assoc, Ring.mul_inverse_cancel _ h1, one_mul]
-
 def ι (z : Q × E) : G := uGL z.1 * nGL z.2
-
-theorem ι_apply (p : Q) (x : E) : ι (p, x) = uGL p * nGL x := rfl
-
-theorem coe_ι_of_mem {p : Q} (hp : p ∈ goodT) (x : E) :
-    ((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) = !![p.1, p.1 * x; 0, p.2] := by
-  rw [ι_apply, Units.val_mul, coe_uGL_of_mem (show IsUnit (tm p).det from hp), coe_nGL]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [tm, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem coe_ι_inv_of_mem {p : Q} (hp : p ∈ goodT) (x : E) :
-    (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) =
-      !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2] := by
-  have h1 : IsUnit p.1 := ((mem_goodT_iff p).1 hp).1
-  have h2 : IsUnit p.2 := ((mem_goodT_iff p).1 hp).2
-
-  have hmul : ((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) *
-      !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2] = 1 := by
-    rw [coe_ι_of_mem hp]
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, Ring.mul_inverse_cancel _ h1, Ring.mul_inverse_cancel _ h2]
-    ring_nf
-  have hinv : (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) * ((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) = 1 := by
-    rw [← Units.val_mul, inv_mul_cancel, Units.val_one]
-  calc (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E)
-      = (((ι (p, x))⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) *
-          (((ι (p, x) : G) : Matrix (Fin 2) (Fin 2) E) *
-            !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2]) := by rw [hmul, mul_one]
-    _ = !![Ring.inverse p.1, -x * Ring.inverse p.2; 0, Ring.inverse p.2] := by
-          rw [← mul_assoc, hinv, one_mul]
 
 section Meas
 
@@ -365,75 +308,13 @@ theorem measurable_uGL : Measurable (uGL : Q → G) := by
 
 theorem measurable_nGL : Measurable (nGL : E → G) := continuous_nGL.measurable
 
-theorem measurable_ι : Measurable (ι : Q × E → G) :=
-  (measurable_uGL.comp measurable_fst).mul (measurable_nGL.comp measurable_snd)
-
 end Meas
 
 end Charts
 
 section Kgroup
 
-theorem intg_zero_mem : (0 : E) ∈ 𝒪 := AutomorphicForm.zero_mem_semiLocalIntegers K L v
-theorem intg_one_mem : (1 : E) ∈ 𝒪 := AutomorphicForm.one_mem_semiLocalIntegers K L v
-
-theorem intg_add_mem {a b : E} (ha : a ∈ 𝒪) (hb : b ∈ 𝒪) : a + b ∈ 𝒪 := by
-  obtain ⟨x, rfl⟩ := ha; obtain ⟨y, rfl⟩ := hb; exact ⟨x + y, map_add _ _ _⟩
-
-theorem intg_mul_mem {a b : E} (ha : a ∈ 𝒪) (hb : b ∈ 𝒪) : a * b ∈ 𝒪 := by
-  obtain ⟨x, rfl⟩ := ha; obtain ⟨y, rfl⟩ := hb; exact ⟨x * y, map_mul _ _ _⟩
-
-theorem intg_neg_mem {a : E} (ha : a ∈ 𝒪) : -a ∈ 𝒪 := by
-  obtain ⟨x, rfl⟩ := ha; exact ⟨-x, map_neg _ _⟩
-
-theorem isCompact_intg : IsCompact (𝒪 : Set E) := AutomorphicForm.isCompact_semiLocalIntegers K L v
-theorem isOpen_intg : IsOpen (𝒪 : Set E) := AutomorphicForm.isOpen_semiLocalIntegers K L v
-
-theorem mem_K_iff (g : G) : g ∈ 𝒦 ↔ (∀ i j, (g : Matrix (Fin 2) (Fin 2) E) i j ∈ 𝒪) ∧
-    ∀ i j, ((g⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) i j ∈ 𝒪 := Iff.rfl
-
-theorem matrix_mul_mem {A B : Matrix (Fin 2) (Fin 2) E} (hA : ∀ i j, A i j ∈ 𝒪) (hB : ∀ i j, B i j ∈ 𝒪)
-    (i j : Fin 2) : (A * B) i j ∈ 𝒪 := by
-  rw [Matrix.mul_apply, Fin.sum_univ_two]
-  exact intg_add_mem (intg_mul_mem (hA _ _) (hB _ _)) (intg_mul_mem (hA _ _) (hB _ _))
-
-theorem K_mul_mem {g h : G} (hg : g ∈ 𝒦) (hh : h ∈ 𝒦) : g * h ∈ 𝒦 := by
-  rw [mem_K_iff] at hg hh ⊢
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Units.val_mul]; exact matrix_mul_mem hg.1 hh.1 i j
-  · rw [mul_inv_rev, Units.val_mul]; exact matrix_mul_mem hh.2 hg.2 i j
-
-theorem K_inv_mem {g : G} (hg : g ∈ 𝒦) : g⁻¹ ∈ 𝒦 := by
-  rw [mem_K_iff] at hg ⊢
-  refine ⟨hg.2, fun i j => ?_⟩
-  rw [inv_inv]; exact hg.1 i j
-
-theorem K_one_mem : (1 : G) ∈ 𝒦 := AutomorphicForm.one_mem_semiLocalIntegralSet K L v
-
-def Kgrp : Subgroup G where
-  carrier := 𝒦
-  mul_mem' := K_mul_mem
-  one_mem' := K_one_mem
-  inv_mem' := K_inv_mem
-
-theorem mem_Kgrp {g : G} : g ∈ (Kgrp : Subgroup G) ↔ g ∈ 𝒦 := Iff.rfl
-
-theorem K_mul_mem_iff_right {g k : G} (hk : k ∈ 𝒦) : g * k ∈ 𝒦 ↔ g ∈ 𝒦 :=
-  (Kgrp (K := K) (L := L) (v := v)).mul_mem_cancel_right (mem_Kgrp.2 hk)
-
-theorem K_mul_mem_iff_left {g k : G} (hk : k ∈ 𝒦) : k * g ∈ 𝒦 ↔ g ∈ 𝒦 :=
-  (Kgrp (K := K) (L := L) (v := v)).mul_mem_cancel_left (mem_Kgrp.2 hk)
-
-theorem K_inv_mem_iff {g : G} : g⁻¹ ∈ 𝒦 ↔ g ∈ 𝒦 := (Kgrp (K := K) (L := L) (v := v)).inv_mem_iff
-
-theorem isOpen_K : IsOpen (𝒦 : Set G) := AutomorphicForm.isOpen_semiLocalIntegralSet K L v
-theorem isCompact_K : IsCompact (𝒦 : Set G) := AutomorphicForm.isCompact_semiLocalIntegralSet K L v
-
 variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)]
-
-theorem measurableSet_K : MeasurableSet (𝒦 : Set G) := isOpen_K.measurableSet
-
-theorem muK : μG 𝒦 = 1 := AutomorphicForm.semiLocalHaar_semiLocalIntegralSet K L v
 
 theorem isLocallyFiniteMeasure_μ : IsLocallyFiniteMeasure μG := isLocallyFiniteMeasure_of_isFiniteMeasureOnCompacts
 theorem sigmaFinite_μ : SigmaFinite μG := by
@@ -442,22 +323,6 @@ theorem sigmaFinite_μ : SigmaFinite μG := by
 theorem sFinite_μ : SFinite μG := @instSFiniteOfSigmaFinite _ _ _ (sigmaFinite_μ (K := K) (L := L) (v := v))
 
 attribute [local instance] sigmaFinite_μ sFinite_μ
-
-theorem map_mul_right_K {k : G} (hk : k ∈ 𝒦) : Measure.map (fun g : G => g * k) μG = μG := by
-  have h := Measure.isMulLeftInvariant_eq_smul (Measure.map (fun g : G => g * k) μG) μG
-  set c := Measure.haarScalarFactor (Measure.map (fun g : G => g * k) μG) μG with hc
-  have hpre : (fun g : G => g * k) ⁻¹' (𝒦 : Set G) = 𝒦 := by
-    ext g; exact K_mul_mem_iff_right hk
-  have h1 : (Measure.map (fun g : G => g * k) μG) 𝒦 = (c : ℝ≥0∞) * μG 𝒦 := by
-    conv_lhs => rw [h]
-    rw [Measure.smul_apply, ENNReal.smul_def, smul_eq_mul]
-  rw [Measure.map_apply (measurable_mul_const k) measurableSet_K, hpre, muK, mul_one] at h1
-  have hc1 : c = 1 := ENNReal.coe_eq_one.1 h1.symm
-  rw [h, hc1, one_smul]
-
-theorem lintegral_mul_right_K (f : G → ℝ≥0∞) (hf : Measurable f) {k : G} (hk : k ∈ 𝒦) :
-    ∫⁻ g, f (g * k) ∂μG = ∫⁻ g, f g ∂μG := by
-  rw [← lintegral_map hf (measurable_mul_const k), map_mul_right_K hk]
 
 end Kgroup
 
@@ -488,18 +353,11 @@ theorem D_of_mem {p : Q} (hp : p ∈ goodT) : D (K := K) (L := L) (v := v) p = E
 theorem D_of_not {p : Q} (hp : p ∉ goodT) : D (K := K) (L := L) (v := v) p = 0 := by
   rw [D, Dr_of_not hp, ENNReal.ofReal_zero]
 
-theorem D_pos_of_mem {p : Q} (hp : p ∈ goodT) : 0 < D (K := K) (L := L) (v := v) p := by
-  rw [D_of_mem hp, ENNReal.ofReal_pos, inv_pos, norm_pos_iff]
-  have h := (mem_goodT_iff p).1 hp
-  exact (isUnit_iff_norm_ne_zero _).1 (h.1.mul h.2)
-
 theorem measurable_Dr : Measurable (Dr : Q → ℝ) := by
   refine Measurable.ite measurableSet_goodT ?_ measurable_const
   exact ((continuous_algebraNorm.comp (continuous_fst.mul continuous_snd)).norm).measurable.inv
 
 theorem measurable_D : Measurable (D : Q → ℝ≥0∞) := ENNReal.measurable_ofReal.comp measurable_Dr
-
-theorem D_ne_top (p : Q) : D (K := K) (L := L) (v := v) p ≠ ⊤ := ENNReal.ofReal_ne_top
 
 def T (z : Q × ((L ⊗[K] v.adicCompletion K) × G)) : G := uGL z.1 * nGL z.2.1 * z.2.2
 

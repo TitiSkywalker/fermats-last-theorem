@@ -133,13 +133,6 @@ theorem span_gens_eq_top : Submodule.span K (gens M H p K) = ⊤ := by
       rw [this, TensorProduct.tmul_smul]
       exact zsmul_mem ihf m
 
-theorem mem_gens_iff {t : K ⊗[ZMod p] CuspForm.IntTwoCuspForms M H p} :
-    t ∈ gens M H p K ↔ ∃ (f : CuspForm (GammaH M H) 2)
-      (hf : f ∈ CuspForm.twoCuspIntegralSet M H 2 p (⊥ : Subring ℂ)),
-      t = (1 : K) ⊗ₜ[ZMod p] CuspForm.intTwoCuspReduce M H p
-        ⟨f, CuspForm.twoCuspIntegralSet_subset_twoCuspLattice M H 2 p ⊥ hf⟩ :=
-  Iff.rfl
-
 end Lattice
 
 theorem diffQExp_smul (K : Type*) [Field K] (F : IntermediateField K (LaurentSeries K)) (c : K) (ω : Ω[F⁄K]) :

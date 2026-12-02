@@ -235,9 +235,6 @@ def archHom : AdeleRing (𝓞 F) F →+* mixedEmbedding.mixedSpace F :=
   (InfiniteAdeleRing.ringEquiv_mixedSpace F).toRingHom.comp
     (RingHom.fst (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F))
 
-theorem archHom_apply (x : AdeleRing (𝓞 F) F) :
-    archHom F x = InfiniteAdeleRing.ringEquiv_mixedSpace F x.1 := rfl
-
 theorem continuous_archHom : Continuous (archHom F) :=
   continuous_ringEquiv_mixedSpace.comp continuous_fst
 
@@ -509,10 +506,6 @@ def archBump : 𝓢(mixedEmbedding.mixedSpace F, ℂ) :=
 
 theorem archBump_apply (y : mixedEmbedding.mixedSpace F) : archBump F y = (((archBumpData F) y : ℝ) : ℂ) := rfl
 
-theorem norm_archBump_le_one (y : mixedEmbedding.mixedSpace F) : ‖archBump F y‖ ≤ 1 := by
-  rw [archBump_apply, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (archBumpData F).nonneg]
-  exact (archBumpData F).le_one
-
 theorem norm_archBump_eq_one {y : mixedEmbedding.mixedSpace F} (hy : ‖y‖ ≤ 2) : ‖archBump F y‖ = 1 := by
   rw [archBump_apply, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (archBumpData F).nonneg]
   apply (archBumpData F).one_of_mem_closedBall
@@ -540,9 +533,6 @@ theorem archHom_archScalar (r : ℝ) (hr : r ≠ 0) :
   show InfiniteAdeleRing.ringEquiv_mixedSpace F
       ((InfiniteAdeleRing.ringEquiv_mixedSpace F).symm (r • 1)) = r • 1
   exact (InfiniteAdeleRing.ringEquiv_mixedSpace F).apply_symm_apply _
-
-theorem archScalar_snd (r : ℝ) (hr : r ≠ 0) : ((archScalar F r hr : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 = 1 :=
-  rfl
 
 theorem archHom_archScalar_pow_mul (r : ℝ) (hr : r ≠ 0) (k : ℕ) (t : (AdeleRing (𝓞 F) F)ˣ) :
     archHom F (((archScalar F r hr) ^ k * t : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)

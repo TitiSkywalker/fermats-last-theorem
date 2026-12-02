@@ -620,15 +620,6 @@ theorem smoothing_mem_Kof {V : Submodule ℂ (Carrier a b Φ₀)}
     ∀ x ∈ Kof ω a b Φ₀ V, T x ∈ Kof ω a b Φ₀ V :=
   lifts_stable hgen hT fun f hf hfV h => hsm f hf hfV φ hφ h
 
-theorem smoothingOperator_smul (φ H : GA → ℂ) (c : ℂ) :
-    smoothingOperator φ (c • H) = c • smoothingOperator φ H := by
-  funext x
-  simp only [smoothingOperator_apply, Pi.smul_apply, smul_eq_mul]
-  rw [← integral_const_mul]
-  congr 1
-  funext g
-  ring
-
 theorem locallyIntegrable_of_continuous {F : GA → ℂ} (hF : Continuous F) :
     LocallyIntegrable F (NumberField.AdelicHaar.adelicGLHaar (Fin 3) (𝓞 ℚ) ℚ) := by
   haveI := NumberField.AdelicHaar.borelSpace_glBorel (Fin 3) (𝓞 ℚ) ℚ
@@ -933,10 +924,6 @@ def opLin (W : WordSum) (E' : Submodule ℂ ↥(cuspidalSubspace ω a b Φ₀))
     apply Subtype.ext
     show W.op (c • (G : GA → ℂ)) = c • W.op G
     exact W.op_smul c G
-
-theorem coe_opLin (W : WordSum) (E' : Submodule ℂ ↥(cuspidalSubspace ω a b Φ₀))
-    (h : ∀ G ∈ Mspace ω a b Φ₀ E', W.op G ∈ Mspace ω a b Φ₀ E') (G : ↥(Mspace ω a b Φ₀ E')) :
-    ((opLin W E' h G : ↥(Mspace ω a b Φ₀ E')) : GA → ℂ) = W.op (G : GA → ℂ) := rfl
 
 theorem adjoint_eq_of_lifts (hω : ∀ z : (AdeleRing (𝓞 ℚ) ℚ)ˣ, ‖(ω z : ℂ)‖ = 1) (hΦ : IsSlabDomain a b Φ₀)
     {φ : GA → ℂ} (hφ : IsSmoothingKernel φ)

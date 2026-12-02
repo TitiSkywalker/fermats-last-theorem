@@ -181,14 +181,6 @@ theorem coeff_zero_inv_of_coe_eq_qExpand (jp : FF) (hjp : ((jp : FF) : LaurentSe
     ((jp⁻¹ : FF) : LaurentSeries ℚ).coeff 0 = 0 := by
   rw [coe_inv_of_coe_eq_qExpand p jp hjp, coeff_zero_qExpand, coeff_zero_jq_inv]
 
-theorem coeff_zero_mul_of_mem_chartAlgInf (g : FF)
-    (hg : ∃ y : PowerSeries ℚ, HahnSeries.ofPowerSeries ℤ ℚ y = ((g⁻¹ : FF) : LaurentSeries ℚ))
-    (x x' : FF) (hx : x ∈ chartAlgInf ℤ FF g) (hx' : x' ∈ chartAlgInf ℤ FF g) :
-    ((x * x' : FF) : LaurentSeries ℚ).coeff 0 = (x : LaurentSeries ℚ).coeff 0 * (x' : LaurentSeries ℚ).coeff 0 := by
-  rw [MulMemClass.coe_mul]
-  exact coeff_zero_mul_of_ofPowerSeries (exists_ofPowerSeries_eq_of_mem_chartAlgInf p g hg x hx)
-    (exists_ofPowerSeries_eq_of_mem_chartAlgInf p g hg x' hx')
-
 end Chart
 
 end G4INST

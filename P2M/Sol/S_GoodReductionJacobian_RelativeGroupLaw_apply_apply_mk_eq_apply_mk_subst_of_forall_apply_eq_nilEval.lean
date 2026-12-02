@@ -68,20 +68,6 @@ theorem nilEval_level (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (J' : Ide
   rw [← nilEval_mono J n hJ a ha φ (max n n') (le_max_left _ _),
     nilEval_mono J' n' hJ' a ha' φ (max n n') (le_max_right _ _)]
 
-theorem nilEval_add (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
-    MvFormalGroup.nilEval n (φ + ψ) a = MvFormalGroup.nilEval n φ a + MvFormalGroup.nilEval n ψ a := by
-  rw [nilEval_def, nilEval_def, nilEval_def, ← map_add]
-  congr 1
-  ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_add, map_add]
-
-theorem nilEval_sub (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
-    MvFormalGroup.nilEval n (φ - ψ) a = MvFormalGroup.nilEval n φ a - MvFormalGroup.nilEval n ψ a := by
-  rw [nilEval_def, nilEval_def, nilEval_def, ← map_sub]
-  congr 1
-  ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_sub, map_sub]
-
 theorem sup_pow_eq_bot (J₁ J₂ : Ideal C) (n₁ n₂ : ℕ) (h₁ : J₁ ^ (n₁ + 1) = ⊥) (h₂ : J₂ ^ (n₂ + 1) = ⊥) :
     (J₁ ⊔ J₂) ^ ((n₁ + n₂ + 1) + 1) = ⊥ := by
   have h := Ideal.sup_pow_add_le_pow_sup_pow (I := J₁) (J := J₂) (m := n₂ + 1) (n := n₁ + 1)

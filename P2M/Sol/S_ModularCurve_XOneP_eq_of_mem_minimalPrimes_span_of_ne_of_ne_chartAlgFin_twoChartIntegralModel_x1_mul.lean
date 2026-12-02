@@ -40,11 +40,6 @@ namespace GaussCentres
 
 p2m_open "ModularCurve~coeffEmb_jq"
 
-theorem jq_mem (Γ : Subgroup SL(2, ℤ)) : jq ∈ qExpFunctionFieldC ℚ Γ := by
-  have h := jqModC_mem_intFormRatiosC ℚ Γ
-  rw [jqModC_rat] at h
-  exact intFormRatiosC_subset ℚ Γ h
-
 theorem coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] : coeffEmb L jq = jqModC L := by
   show (jqModC ℚ).map (algebraMap ℚ L) = jqModC L
   exact map_jqModC (algebraMap ℚ L)

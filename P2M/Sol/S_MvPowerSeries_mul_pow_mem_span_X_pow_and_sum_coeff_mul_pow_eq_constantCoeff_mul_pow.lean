@@ -39,86 +39,6 @@ theorem coeff_eq_zero_of_mem_pow (e : ℕ) (g : MvPowerSeries (Fin 2) W)
     (n : Fin 2 →₀ ℕ) (hn : n 0 + n 1 < e) : MvPowerSeries.coeff n g = 0 :=
   (MvPowerSeries.mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt W e g).mp hg n hn
 
-theorem mem_pow_of_coeff_eq_zero (e : ℕ) (g : MvPowerSeries (Fin 2) W)
-    (hg : ∀ n : Fin 2 →₀ ℕ, n 0 + n 1 < e → MvPowerSeries.coeff n g = 0) :
-    g ∈ (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1}) ^ e :=
-  (MvPowerSeries.mem_span_X_pow_iff_forall_coeff_eq_zero_of_degree_lt W e g).mpr hg
-
-theorem mem_span_X_of_coeff_zero (g : MvPowerSeries (Fin 2) W)
-    (hg : MvPowerSeries.coeff (0 : Fin 2 →₀ ℕ) g = 0) :
-    g ∈ Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1} := by
-  rw [← pow_one (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1})]
-  refine mem_pow_of_coeff_eq_zero W 1 g fun n hn => ?_
-  have : n = 0 := by
-    ext j; fin_cases j <;> simp <;> omega
-  rw [this]; exact hg
-
-theorem pow_mul_pow_mem_pow (x y : MvPowerSeries (Fin 2) W)
-    (hx : x ∈ Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1})
-    (hy : y ∈ Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1})
-    (i j e : ℕ) (he : i + j = e) :
-    x ^ i * y ^ j ∈ (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1}) ^ e := by
-  have := Ideal.mul_mem_mul (Ideal.pow_mem_pow hx i) (Ideal.pow_mem_pow hy j)
-  rwa [← pow_add, he] at this
-
-noncomputable def low (e : ℕ) (g : MvPowerSeries (Fin 2) W) : MvPowerSeries (Fin 2) W :=
-  ∑ i ∈ Finset.range (e + 1), MvPowerSeries.monomial (nd e i) (MvPowerSeries.coeff (nd e i) g)
-
-theorem coeff_low (e : ℕ) (g : MvPowerSeries (Fin 2) W) (n : Fin 2 →₀ ℕ) :
-    MvPowerSeries.coeff n (low W e g) = if n 0 + n 1 = e then MvPowerSeries.coeff n g else 0 := by
-  classical
-  rw [low, map_sum]
-  simp only [MvPowerSeries.coeff_monomial]
-  by_cases h : n 0 + n 1 = e
-  · rw [if_pos h, Finset.sum_eq_single (n 0)]
-    · have hn : n = nd e (n 0) := by
-        have := eq_nd n; rwa [h] at this
-      rw [if_pos hn, ← hn]
-    · intro i _ hne
-      rw [if_neg]
-      intro hni
-      apply hne
-      have := congrArg (fun m : Fin 2 →₀ ℕ => m 0) hni
-      simp at this
-      exact this.symm
-    · intro hn0
-      exfalso; apply hn0
-      simp only [Finset.mem_range]; omega
-  · rw [if_neg h]
-    refine Finset.sum_eq_zero fun i hi => ?_
-    rw [if_neg]
-    intro hni
-    apply h
-    simp only [Finset.mem_range] at hi
-    rw [hni, nd_zero, nd_one]; omega
-
-theorem sub_low_mem_pow (e : ℕ) (g : MvPowerSeries (Fin 2) W)
-    (hg : ∀ n : Fin 2 →₀ ℕ, n 0 + n 1 < e → MvPowerSeries.coeff n g = 0) :
-    g - low W e g ∈ (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1}) ^ (e + 1) := by
-  refine mem_pow_of_coeff_eq_zero W (e + 1) _ fun n hn => ?_
-  rw [map_sub, coeff_low]
-  split_ifs with h
-  · exact sub_self _
-  · rw [hg n (by omega), sub_zero]
-
-theorem low_mem_pow (e : ℕ) (g : MvPowerSeries (Fin 2) W) :
-    low W e g ∈ (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1}) ^ e := by
-  refine mem_pow_of_coeff_eq_zero W e _ fun n hn => ?_
-  rw [coeff_low, if_neg (by omega)]
-
-theorem monomial_nd_eq (e i : ℕ) (c : W) :
-    MvPowerSeries.monomial (nd e i) c =
-      MvPowerSeries.C c * MvPowerSeries.X 0 ^ i * MvPowerSeries.X 1 ^ (e - i) := by
-  rw [MvPowerSeries.X_pow_eq, MvPowerSeries.X_pow_eq, ← MvPowerSeries.monomial_zero_eq_C_apply,
-    MvPowerSeries.monomial_mul_monomial, MvPowerSeries.monomial_mul_monomial]
-  simp [nd]
-
-theorem low_eq_sum_C_mul (e : ℕ) (g : MvPowerSeries (Fin 2) W) :
-    low W e g = ∑ i ∈ Finset.range (e + 1),
-      MvPowerSeries.C (MvPowerSeries.coeff (nd e i) g) * MvPowerSeries.X 0 ^ i * MvPowerSeries.X 1 ^ (e - i) := by
-  unfold low
-  exact Finset.sum_congr rfl fun i _ => monomial_nd_eq W e i _
-
 end Graded
 
 section Line
@@ -144,17 +64,6 @@ theorem lineEval_mul (a b : W) (G H : MvPowerSeries (Fin 2) W) :
 theorem lineEval_pow (a b : W) (G : MvPowerSeries (Fin 2) W) (n : ℕ) :
     lineEval W a b (G ^ n) = lineEval W a b G ^ n :=
   MvPowerSeries.subst_pow (hasSubst_lineSubst W a b) G n
-
-theorem lineEval_sum (a b : W) (s : Finset ℕ) (G : ℕ → MvPowerSeries (Fin 2) W) :
-    lineEval W a b (∑ i ∈ s, G i) = ∑ i ∈ s, lineEval W a b (G i) := by
-  unfold lineEval
-  rw [← MvPowerSeries.coe_substAlgHom (hasSubst_lineSubst W a b), map_sum]
-
-theorem lineEval_C (a b w : W) :
-    lineEval W a b (MvPowerSeries.C w) = PowerSeries.C w := by
-  unfold lineEval
-  rw [MvPowerSeries.subst_C]
-  rfl
 
 theorem mvcoeff_C_mul_X_pow (c : W) (e m : ℕ) :
     MvPowerSeries.coeff (Finsupp.single () e) (PowerSeries.C c * PowerSeries.X ^ m) = if e = m then c else 0 :=
@@ -197,28 +106,6 @@ theorem constantCoeff_lineEval (a b : W) (G : MvPowerSeries (Fin 2) W) :
     PowerSeries.constantCoeff (lineEval W a b G) = MvPowerSeries.coeff (0 : Fin 2 →₀ ℕ) G := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_lineEval]
   simp [nd]
-
-theorem coeff_one_lineEval (a b : W) (G : MvPowerSeries (Fin 2) W) :
-    PowerSeries.coeff 1 (lineEval W a b G) =
-      MvPowerSeries.coeff (Finsupp.single (0 : Fin 2) 1) G * a +
-        MvPowerSeries.coeff (Finsupp.single (1 : Fin 2) 1) G * b := by
-  rw [coeff_lineEval, Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero]
-  simp [nd, add_comm]
-
-theorem coeff_pow_mul_pow (φ χ : PowerSeries W) (hφ : PowerSeries.constantCoeff φ = 0)
-    (hχ : PowerSeries.constantCoeff χ = 0) (j k : ℕ) :
-    PowerSeries.coeff (j + k) (φ ^ j * χ ^ k) = PowerSeries.coeff 1 φ ^ j * PowerSeries.coeff 1 χ ^ k := by
-  obtain ⟨φ', rfl⟩ := PowerSeries.X_dvd_iff.mpr hφ
-  obtain ⟨χ', rfl⟩ := PowerSeries.X_dvd_iff.mpr hχ
-  have h1 : (PowerSeries.X * φ') ^ j * (PowerSeries.X * χ') ^ k =
-      PowerSeries.X ^ (j + k) * (φ' ^ j * χ' ^ k) := by ring
-  have h2 := PowerSeries.coeff_X_pow_mul (φ' ^ j * χ' ^ k) (j + k) 0
-  rw [zero_add] at h2
-  rw [h1, h2]
-  have h3 : ∀ ψ : PowerSeries W, PowerSeries.coeff 1 (PowerSeries.X * ψ) = PowerSeries.coeff 0 ψ :=
-    fun ψ => PowerSeries.coeff_succ_X_mul 0 ψ
-  rw [h3, h3]
-  simp only [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_mul, map_pow]
 
 end Line
 

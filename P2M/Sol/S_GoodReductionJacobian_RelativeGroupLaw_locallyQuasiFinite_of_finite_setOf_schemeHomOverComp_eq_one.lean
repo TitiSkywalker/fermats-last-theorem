@@ -31,31 +31,6 @@ noncomputable def pointHom (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R
   letI := LH.pointGroup t
   MonoidHom.mk' (fun x => NeronModelInfra.schemeHomOverComp x u) (fun x y => hu t x y)
 
-theorem hom_one (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
-    (u : SchemeHomOver gG gH)
-    (hu : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t gG),
-      NeronModelInfra.schemeHomOverComp (LG.mul t x y) u =
-        LH.mul t (NeronModelInfra.schemeHomOverComp x u)
-          (NeronModelInfra.schemeHomOverComp y u))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    NeronModelInfra.schemeHomOverComp (LG.one t) u = LH.one t := by
-  letI := LG.pointGroup t
-  letI := LH.pointGroup t
-  exact (pointHom LG LH u hu t).map_one
-
-theorem hom_inv (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
-    (u : SchemeHomOver gG gH)
-    (hu : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t gG),
-      NeronModelInfra.schemeHomOverComp (LG.mul t x y) u =
-        LH.mul t (NeronModelInfra.schemeHomOverComp x u)
-          (NeronModelInfra.schemeHomOverComp y u))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t gG) :
-    NeronModelInfra.schemeHomOverComp (LG.inv t x) u =
-      LH.inv t (NeronModelInfra.schemeHomOverComp x u) := by
-  letI := LG.pointGroup t
-  letI := LH.pointGroup t
-  exact (pointHom LG LH u hu t).map_inv x
-
 theorem finite_setOf_schemeHomOverComp_eq (LG : RelativeGroupLaw R gG) (LH : RelativeGroupLaw R gH)
     (u : SchemeHomOver gG gH)
     (hu : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t gG),

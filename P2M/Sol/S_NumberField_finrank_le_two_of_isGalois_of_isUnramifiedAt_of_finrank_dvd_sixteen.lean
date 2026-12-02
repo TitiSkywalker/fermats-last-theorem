@@ -33,29 +33,6 @@ def _root_.AlgebraicClosure.map {K L : Type*} [Field K] [Field L] (f : K →+* L
 end AlgebraicClosure
 p2m_export "" "AlgebraicClosure.map"
 namespace IsModuleTopology p2m_export "IsModuleTopology" "continuous_of_linearMap toContinuousAdd mk instPi" end IsModuleTopology
-p2m_open_scoped "IsModuleTopology" in
-nonrec
-lemma IsModuleTopology.continuous_det {A : Type*} [CommRing A] [TopologicalSpace A]
-    [IsTopologicalRing A] {M : Type*} [AddCommGroup M] [Module A M]
-    [TopologicalSpace (Module.End A M)] [IsModuleTopology A (Module.End A M)] :
-    Continuous (LinearMap.det : Module.End A M →* A) := by
-  classical
-  by_cases H : ∃ s : Finset M, Nonempty (Module.Basis s A M)
-  · obtain ⟨s, ⟨b⟩⟩ := H
-    have : IsModuleTopology A (Matrix s s A) := IsModuleTopology.instPi
-    have : ContinuousAdd (Module.End A M) := IsModuleTopology.toContinuousAdd A _
-    letI e : Module.End A M ≃A[A] Matrix s s A :=
-    { __ := algEquivMatrix b,
-      continuous_toFun := continuous_of_linearMap (algEquivMatrix b).toLinearMap,
-      continuous_invFun := continuous_of_linearMap (algEquivMatrix b).symm.toLinearMap }
-    rw [e.symm.isQuotientMap.continuous_iff]
-    convert continuous_id.matrix_det (R := A) (n := s)
-    first
-      | (ext M; exact LinearMap.det_toLin b M)
-      | exact LinearMap.det_toLin b _
-  rw [LinearMap.det, dif_neg H]
-  exact continuous_of_const fun x ↦ congrFun rfl
-
 scoped instance {K L : Type*} [Field K] [Field L] [Algebra K L] [NumberField K]
     (E : IntermediateField K L) [FiniteDimensional K E] : NumberField E where
   to_finiteDimensional := .trans ℚ K E
@@ -89,9 +66,6 @@ local instance normalQbar_complexConjugation : Normal ℚ (AlgebraicClosure ℚ)
 noncomputable def complexEmbedding : AlgebraicClosure ℚ →ₐ[ℚ] ℂ :=
   IsAlgClosed.lift
 
-lemma complexEmbedding_injective : Function.Injective complexEmbedding :=
-  complexEmbedding.injective
-
 noncomputable local instance instAlgebraQbarComplex : Algebra (AlgebraicClosure ℚ) ℂ :=
   complexEmbedding.toRingHom.toAlgebra
 
@@ -114,51 +88,7 @@ theorem complexEmbedding_complexConjugation (x : AlgebraicClosure ℚ) :
 theorem complexConjugation_mul_self : complexConjugation * complexConjugation = 1 := by
   rw [complexConjugation, ← map_mul, complexConjAlgEquiv_mul_self, map_one]
 
-lemma map_complexEmbedding_mem_rootsOfUnity {n : ℕ} {t : (AlgebraicClosure ℚ)ˣ}
-    (ht : t ∈ rootsOfUnity n (AlgebraicClosure ℚ)) :
-    Units.map (complexEmbedding : AlgebraicClosure ℚ →* ℂ) t ∈ rootsOfUnity n ℂ := by
-  rw [mem_rootsOfUnity] at ht ⊢
-  rw [← map_pow, ht, map_one]
-
-theorem complexConjugation_rootsOfUnity {n : ℕ} [NeZero n] {t : (AlgebraicClosure ℚ)ˣ}
-    (ht : t ∈ rootsOfUnity n (AlgebraicClosure ℚ)) :
-    complexConjugation (t : AlgebraicClosure ℚ) = ((t⁻¹ : (AlgebraicClosure ℚ)ˣ) :
-      AlgebraicClosure ℚ) := by
-  apply complexEmbedding_injective
-  rw [complexEmbedding_complexConjugation]
-  have h1 : complexEmbedding (t : AlgebraicClosure ℚ) =
-      ((Units.map (complexEmbedding : AlgebraicClosure ℚ →* ℂ) t : ℂˣ) : ℂ) := rfl
-  have h2 : complexEmbedding ((t⁻¹ : (AlgebraicClosure ℚ)ˣ) : AlgebraicClosure ℚ) =
-      (((Units.map (complexEmbedding : AlgebraicClosure ℚ →* ℂ) t)⁻¹ : ℂˣ) : ℂ) := by
-    rw [← map_inv]; rfl
-  rw [h1, h2]
-  exact Complex.conj_rootsOfUnity (map_complexEmbedding_mem_rootsOfUnity ht)
-
-lemma rootsOfUnity_inv_eq_pow {M : Type*} [CommMonoid M] {n : ℕ} [NeZero n] {t : Mˣ}
-    (ht : t ∈ rootsOfUnity n M) : t⁻¹ = t ^ (n - 1) := by
-  rw [mem_rootsOfUnity] at ht
-  rw [eq_comm, ← mul_eq_one_iff_eq_inv, ← pow_succ, Nat.sub_add_cancel (NeZero.one_le), ht]
-
 namespace ZMod p2m_export "ZMod" "nontrivial_iff lift card val val_neg_one val_one repr smul_mem map_smul" end ZMod
-p2m_open_scoped "ZMod" in
-lemma ZMod.val_neg_one' (n : ℕ) [NeZero n] : (-1 : ZMod n).val = n - 1 := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero (NeZero.ne n)
-  exact (ZMod.val_neg_one m).trans (Nat.succ_sub_one m).symm
-
-theorem modularCyclotomicCharacter_complexConjugation (n : ℕ) [NeZero n]
-    (hn : Nat.card (rootsOfUnity n (AlgebraicClosure ℚ)) = n) :
-    modularCyclotomicCharacter (AlgebraicClosure ℚ) hn
-      (complexConjugation : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) = -1 := by
-  have key : (-1 : ZMod n) = (modularCyclotomicCharacter (AlgebraicClosure ℚ) hn
-      (complexConjugation : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) : ZMod n) := by
-    refine modularCyclotomicCharacter.unique _ _ _ fun t ht => ?_
-    show complexConjugation (t : AlgebraicClosure ℚ) = _
-    rw [complexConjugation_rootsOfUnity ht, rootsOfUnity_inv_eq_pow ht, ZMod.val_neg_one' n]
-    exact Units.val_pow_eq_pow_val t (n - 1)
-  refine Units.ext ?_
-  rw [Units.val_neg, Units.val_one]
-  exact key.symm
-
 namespace FreyPackage
 
 p2m_open "WeierstrassCurve.Affine.Point P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.WeierstrassCurve.Affine.Point"
@@ -196,12 +126,6 @@ p2m_reactivate "P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_
 section AlgClosed
 
 namespace IsAlgClosed p2m_export "IsAlgClosed" "lift mk" end IsAlgClosed
-p2m_open_scoped "IsAlgClosed" in
-theorem IsAlgClosed.card_rootsOfUnity_eq (K : Type v) [Field K] [IsAlgClosed K] [CharZero K]
-    (n : ℕ) [NeZero n] : Nat.card (rootsOfUnity n K) = n :=
-  haveI : NeZero (n : K) := ⟨Nat.cast_ne_zero.mpr (NeZero.ne n)⟩
-  HasEnoughRootsOfUnity.natCard_rootsOfUnity K n
-
 end AlgClosed
 p2m_reactivate "P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.ContinuousAlgHom P2MW.S_NumberField_finrank_le_two_of_isGalois_of_isUnramifiedAt_of_finrank_dvd_sixteen.Additive"
 

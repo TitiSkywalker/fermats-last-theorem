@@ -82,12 +82,6 @@ abbrev overAlgebra (B : ValuationSubring F) (h : ∀ c : C, algebraMap C F c ∈
   ((algebraMap C F).codRestrict B h).toAlgebra
 
 omit K in
-theorem coe_algebraMap_overAlgebra (B : ValuationSubring F) (h : ∀ c : C, algebraMap C F c ∈ B)
-    (c : C) :
-    letI := overAlgebra B h
-    ((algebraMap C B c : B) : F) = algebraMap C F c := rfl
-
-omit K in
 theorem isScalarTower_overAlgebra (B : ValuationSubring F) (h : ∀ c : C, algebraMap C F c ∈ B) :
     letI := overAlgebra B h
     IsScalarTower C B F := by
@@ -108,16 +102,6 @@ theorem algebraMap_overAlgebra_injective (B : ValuationSubring F)
   intro a b hab
   have h' : algebraMap C F a = algebraMap C F b := congrArg (fun z : B => (z : F)) hab
   exact algebraMap_injective (C := C) K h'
-
-omit K in
-
-theorem comap_maximalIdeal_overAlgebra (B : ValuationSubring F) (h : Over C B) :
-    letI := overAlgebra B h.1
-    (maximalIdeal B).comap (algebraMap C B) = maximalIdeal C := by
-  letI := overAlgebra B h.1
-  ext c
-  rw [Ideal.mem_comap, ← h.2 c, ← ValuationSubring.coe_mem_nonunits_iff]
-  rfl
 
 omit K in
 
@@ -239,10 +223,6 @@ theorem isDiscreteValuationRing_W (v : HeightOneSpectrum (integralClosure C F)) 
     v.ne_bot (W v)
 
 omit K in
-theorem coe_algebraMap_W (v : HeightOneSpectrum (integralClosure C F)) (s : integralClosure C F) :
-    ((algebraMap (integralClosure C F) (W v) s : W v) : F) = (s : F) := rfl
-
-omit K in
 
 theorem over_W (v : HeightOneSpectrum (integralClosure C F)) : Over C (W v) := by
   have key : ∀ c : C, algebraMap C F c =
@@ -269,13 +249,6 @@ theorem W_vOf_le (B : ValuationSubring F) (h : Over C B) : W (vOf K B h) ≤ B :
 
 theorem W_vOf_eq (B : ValuationSubring F) (h : Over C B) : W (vOf K B h) = B :=
   ValuationSubring.eq_of_le_of_ne_top _ (W_vOf_le K B h) (ne_top_of_over K B h)
-
-theorem vOf_W (v : HeightOneSpectrum (integralClosure C F)) : vOf K (W v) (over_W v) = v := by
-  apply HeightOneSpectrum.ext
-  ext s
-  change s ∈ center (W v) (over_W v).1 ↔ s ∈ v.asIdeal
-  rw [mem_center_iff, ← coe_algebraMap_W v s, ValuationSubring.coe_mem_nonunits_iff,
-    IsLocalization.AtPrime.to_map_mem_maximal_iff (W v) v.asIdeal]
 
 include K in
 

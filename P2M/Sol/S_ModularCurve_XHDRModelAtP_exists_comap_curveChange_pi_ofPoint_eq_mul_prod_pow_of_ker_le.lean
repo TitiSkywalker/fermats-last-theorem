@@ -69,46 +69,6 @@ theorem eq_of_isSaturated_of_map_eq {R : Type*} [CommRing R] (ϖ : R) {I J : Ide
     (hIJ : I.map (algebraMap R S) = J.map (algebraMap R S)) : I = J :=
   le_antisymm (le_of_isSaturated_of_map_le ϖ S hJ hIJ.le) (le_of_isSaturated_of_map_le ϖ S hI hIJ.ge)
 
-theorem isSaturated_iff_forall_mk_eq_zero {R : Type*} [CommRing R] (ϖ : R) (J : Ideal R) :
-    IsSaturated ϖ J ↔ ∀ f : R, (Ideal.Quotient.mk J ϖ) * Ideal.Quotient.mk J f = 0 → Ideal.Quotient.mk J f = 0 := by
-  simp only [IsSaturated, ← map_mul, Ideal.Quotient.eq_zero_iff_mem]
-
-theorem isSaturated_span_singleton_of_mem_nonZeroDivisors {R : Type*} [CommRing R] {ϖ g : R}
-    (hϖ : ϖ ∈ nonZeroDivisors R)
-    (hg : Ideal.Quotient.mk (Ideal.span {ϖ}) g ∈ nonZeroDivisors (R ⧸ Ideal.span ({ϖ} : Set R))) :
-    IsSaturated ϖ (Ideal.span {g}) := by
-  intro f hf
-  obtain ⟨h, hh⟩ := Ideal.mem_span_singleton'.1 hf
-
-  have h0 : Ideal.Quotient.mk (Ideal.span {ϖ}) h * Ideal.Quotient.mk (Ideal.span {ϖ}) g = 0 := by
-    rw [← map_mul, hh, Ideal.Quotient.eq_zero_iff_mem]
-    exact Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self ϖ)
-  have hh0 : Ideal.Quotient.mk (Ideal.span {ϖ}) h = 0 := by
-    first
-      | exact (mem_nonZeroDivisors_iff.mp hg).1 _ h0
-      | exact (mem_nonZeroDivisors_iff.mp hg) _ h0
-      | exact (mem_nonZeroDivisors_iff_right.mp hg) _ h0
-  obtain ⟨h₁, hh₁⟩ := Ideal.mem_span_singleton'.1 ((Ideal.Quotient.eq_zero_iff_mem).1 hh0)
-
-  have key : ϖ * f = ϖ * (h₁ * g) := by rw [← hh, ← hh₁]; ring
-  have hf' : f = h₁ * g := by
-    have := sub_eq_zero.2 key
-    rw [← mul_sub] at this
-    have h2 := (mem_nonZeroDivisors_iff_right.mp hϖ) _ (by rwa [mul_comm] at this)
-    exact sub_eq_zero.1 h2
-  rw [hf']
-  exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self g)
-
-theorem idealSheafData_eq_of_saturated {X : Scheme} {A : Type*} [CommRing A] (ϖ : A)
-    (alg : ∀ U : X.affineOpens, A →+* Γ(X, U))
-    {I J : X.IdealSheafData}
-    (hI : ∀ U : X.affineOpens, IsSaturated (alg U ϖ) (I.ideal U))
-    (hJ : ∀ U : X.affineOpens, IsSaturated (alg U ϖ) (J.ideal U))
-    (hgen : ∀ U : X.affineOpens, (I.ideal U).map (algebraMap Γ(X, U) (Localization.Away (alg U ϖ))) =
-      (J.ideal U).map (algebraMap Γ(X, U) (Localization.Away (alg U ϖ)))) : I = J := by
-  refine Scheme.IdealSheafData.ext (funext fun U => ?_)
-  exact eq_of_isSaturated_of_map_eq (alg U ϖ) (Localization.Away (alg U ϖ)) (hI U) (hJ U) (hgen U)
-
 end HPSplitTools
 
 namespace HPSplitTools

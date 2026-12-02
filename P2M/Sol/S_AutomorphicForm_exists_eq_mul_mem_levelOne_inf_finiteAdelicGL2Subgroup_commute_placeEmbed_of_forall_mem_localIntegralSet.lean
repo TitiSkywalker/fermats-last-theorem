@@ -89,12 +89,6 @@ def offSGL (S : Finset (HeightOneSpectrum (𝓞 K))) (g : GL (Fin 2) (FiniteAdel
   val_inv := offS_mul_offS_inv S g
   inv_val := offS_inv_mul_offS S g
 
-theorem finComponent_offSGL_of_mem {S : Finset (HeightOneSpectrum (𝓞 K))} (g : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K))
-    {v : HeightOneSpectrum (𝓞 K)} (hv : v ∈ S) : finComponent (𝓞 K) K v (offSGL S g) = 1 := by
-  refine Units.ext ?_
-  show (finAdeleEval (𝓞 K) K v).mapMatrix (offS S (g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K))) = _
-  rw [mapMatrix_offS_of_mem _ hv, Matrix.GeneralLinearGroup.coe_one]
-
 theorem finComponent_offSGL_of_not_mem {S : Finset (HeightOneSpectrum (𝓞 K))} (g : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K))
     {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) : finComponent (𝓞 K) K v (offSGL S g) = finComponent (𝓞 K) K v g := by
   refine Units.ext ?_

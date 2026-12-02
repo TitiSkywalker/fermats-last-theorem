@@ -23,21 +23,6 @@ theorem eval_deuringPolynomial_map {R : Type*} [CommRing R] (q : ℕ) (t : R) :
       = ∑ i ∈ range ((q - 1) / 2 + 1), (((q - 1) / 2).choose i : R) ^ 2 * t ^ i := by
   simp [deuringPolynomial_map_eq, eval_finsetSum]
 
-theorem pow_mul_eval_inv_deuringPolynomial_map {F : Type*} [Field F] (q : ℕ) (t : F) (ht : t ≠ 0) :
-    t ^ ((q - 1) / 2) * ((deuringPolynomial q).map (Int.castRingHom F)).eval t⁻¹
-      = ((deuringPolynomial q).map (Int.castRingHom F)).eval t := by
-  set m := (q - 1) / 2 with hm
-  rw [eval_deuringPolynomial_map, eval_deuringPolynomial_map, ← hm, Finset.mul_sum]
-  calc ∑ i ∈ range (m + 1), t ^ m * ((m.choose i : F) ^ 2 * t⁻¹ ^ i)
-      = ∑ i ∈ range (m + 1), (m.choose (m - i) : F) ^ 2 * t ^ (m - i) := by
-        refine Finset.sum_congr rfl fun i hi => ?_
-        have hi' : i ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-        rw [Nat.choose_symm hi', pow_sub₀ t ht hi', inv_pow]
-        ring
-    _ = ∑ i ∈ range (m + 1), (m.choose i : F) ^ 2 * t ^ i := by
-        have h := Finset.sum_range_reflect (fun i => (m.choose i : F) ^ 2 * t ^ i) (m + 1)
-        simpa only [Nat.add_sub_cancel] using h
-
 namespace C2Aux
 
 variable {R : Type*} [CommRing R]

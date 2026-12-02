@@ -130,8 +130,6 @@ theorem evalPts_one : evalPts R A Γ y 1 = 1 := by
 noncomputable def evalPtsAlgHom : A →ₐ[R] CartierDual R (MonoidAlgebra R Γ) :=
   AlgHom.ofLinearMap (evalPts R A Γ y) (evalPts_one R A Γ y) (evalPts_mul R A Γ y)
 
-theorem evalPtsAlgHom_apply (a : A) : evalPtsAlgHom R A Γ y a = evalPts R A Γ y a := rfl
-
 theorem evalPts_bijective (hy : Function.Bijective fun (a : A) (x : Γ) => y x a) :
     Function.Bijective (evalPts R A Γ y) := by
   have hE : ∀ a, (fun x : Γ => evalPts R A Γ y a (MonoidAlgebra.single x 1)) = fun x => y x a := by
@@ -205,8 +203,6 @@ noncomputable def evalPtsBialgHom : A →ₐc[R] CartierDual R (MonoidAlgebra R 
       ext a
       exact (comul_evalPts R A Γ y a).symm
     map_smul' := fun r a => map_smul (evalPts R A Γ y) r a }
-
-theorem evalPtsBialgHom_apply (a : A) : evalPtsBialgHom R A Γ y a = evalPts R A Γ y a := rfl
 
 end Main
 

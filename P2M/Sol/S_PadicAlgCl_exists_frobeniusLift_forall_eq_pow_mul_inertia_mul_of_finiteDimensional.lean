@@ -45,8 +45,6 @@ def O (M : IntermediateField ℚ_[p] ℚ̄) : Subring ℚ̄ where
 
 variable {p}
 
-theorem mem_O {M : IntermediateField ℚ_[p] ℚ̄} {b : ℚ̄} : b ∈ O p M ↔ b ∈ M ∧ ‖b‖ ≤ 1 := Iff.rfl
-
 def m (M : IntermediateField ℚ_[p] ℚ̄) : Ideal (O p M) where
   carrier := {b | ‖(b : ℚ̄)‖ < 1}
   add_mem' := by
@@ -184,18 +182,12 @@ theorem smul_m_eq {M : IntermediateField ℚ_[p] ℚ̄} [Normal ℚ_[p] M] (g : 
   ext b
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, mem_m, mem_m, coe_smulO, norm_coe_algEquiv]
 
-theorem mem_stabilizer_m {M : IntermediateField ℚ_[p] ℚ̄} [Normal ℚ_[p] M] (g : M ≃ₐ[ℚ_[p]] M) :
-    g ∈ MulAction.stabilizer (M ≃ₐ[ℚ_[p]] M) (m M) :=
-  smul_m_eq g
-
 def inclO {E M : IntermediateField ℚ_[p] ℚ̄} (hEM : E ≤ M) : O p E →+* O p M where
   toFun a := ⟨(a : ℚ̄), hEM a.2.1, a.2.2⟩
   map_one' := rfl
   map_mul' _ _ := rfl
   map_zero' := rfl
   map_add' _ _ := rfl
-
-theorem coe_inclO {E M : IntermediateField ℚ_[p] ℚ̄} (hEM : E ≤ M) (a : O p E) : ((inclO hEM a : O p M) : ℚ̄) = a := rfl
 
 abbrev H {E M : IntermediateField ℚ_[p] ℚ̄} (hEM : E ≤ M) : Subgroup (M ≃ₐ[ℚ_[p]] M) :=
   (IntermediateField.restrict hEM).fixingSubgroup
@@ -209,17 +201,11 @@ theorem mem_H_iff {E M : IntermediateField ℚ_[p] ℚ̄} (hEM : E ≤ M) {g : M
 scoped instance algO {E M : IntermediateField ℚ_[p] ℚ̄} [hEM : Fact (E ≤ M)] : Algebra (O p E) (O p M) :=
   (inclO hEM.out).toAlgebra
 
-theorem algebraMap_O {E M : IntermediateField ℚ_[p] ℚ̄} [hEM : Fact (E ≤ M)] (a : O p E) :
-    ((algebraMap (O p E) (O p M) a : O p M) : ℚ̄) = a := rfl
-
 scoped instance liesOver_m {E M : IntermediateField ℚ_[p] ℚ̄} [hEM : Fact (E ≤ M)] : (m M).LiesOver (m E) := by
   refine ⟨?_⟩
   ext a
   rw [Ideal.under, Ideal.mem_comap, mem_m, mem_m]
   rfl
-
-theorem coe_smulH {E M : IntermediateField ℚ_[p] ℚ̄} [Normal ℚ_[p] M] [hEM : Fact (E ≤ M)] (h : H hEM.out) (b : O p M) :
-    ((h • b : O p M) : ℚ̄) = (((h : M ≃ₐ[ℚ_[p]] M) ⟨(b : ℚ̄), b.2.1⟩ : M) : ℚ̄) := rfl
 
 scoped instance smulCommClass_H {E M : IntermediateField ℚ_[p] ℚ̄} [Normal ℚ_[p] M] [hEM : Fact (E ≤ M)] :
     SMulCommClass (H hEM.out) (O p E) (O p M) := by
@@ -242,11 +228,6 @@ scoped instance isInvariant_H {E M : IntermediateField ℚ_[p] ℚ̄} [Normal �
   rw [IsGalois.fixedField_fixingSubgroup] at hfix
   have hbE : (b : ℚ̄) ∈ E := (IntermediateField.mem_restrict hEM.out _).1 hfix
   exact ⟨⟨(b : ℚ̄), hbE, b.2.2⟩, Subtype.ext rfl⟩
-
-theorem mem_stabilizer_H {E M : IntermediateField ℚ_[p] ℚ̄} [Normal ℚ_[p] M] [hEM : Fact (E ≤ M)] (h : H hEM.out) :
-    h ∈ MulAction.stabilizer (H hEM.out) (m M) := by
-  show h • m M = m M
-  exact smul_m_eq (h : M ≃ₐ[ℚ_[p]] M)
 
 theorem exists_mem_H_frob {E M : IntermediateField ℚ_[p] ℚ̄} [Normal ℚ_[p] M] [FiniteDimensional ℚ_[p] E]
     [FiniteDimensional ℚ_[p] M] (hEM : E ≤ M) :

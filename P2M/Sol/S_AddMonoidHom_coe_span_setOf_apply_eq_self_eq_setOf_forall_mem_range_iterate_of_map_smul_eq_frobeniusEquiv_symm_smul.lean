@@ -484,9 +484,6 @@ section Stable
 variable (C : V →+ V) (hC : ∀ (a : K) (v : V), C (a • v) = (frobeniusEquiv K p).symm a • C v)
 include hC
 
-omit hC in
-theorem map_sum' {ι : Type*} (s : Finset ι) (f : ι → V) : C (∑ i ∈ s, f i) = ∑ i ∈ s, C (f i) := map_sum C f s
-
 variable [FiniteDimensional K V]
 
 noncomputable def stable : Submodule K V := rangeIter C hC (finrank K V)

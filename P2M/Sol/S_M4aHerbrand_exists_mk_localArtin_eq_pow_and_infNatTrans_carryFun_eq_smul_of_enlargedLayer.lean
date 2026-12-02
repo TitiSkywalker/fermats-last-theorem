@@ -47,67 +47,7 @@ open scoped Classical
 
 variable (E : Type) [Field E] [NumberField E] (v : HeightOneSpectrum (𝓞 E))
 
-noncomputable def singleFin (a : (v.adicCompletion E)ˣ) : FiniteAdeleRing (𝓞 E) E :=
-  RestrictedProduct.mulSingle (fun w : HeightOneSpectrum (𝓞 E) => w.adicCompletionIntegers E) v (a : v.adicCompletion E)
-
-theorem singleFin_mul (a b : (v.adicCompletion E)ˣ) : singleFin E v (a * b) = singleFin E v a * singleFin E v b := by
-  simp only [singleFin, Units.val_mul, RestrictedProduct.mulSingle_mul]
-  rfl
-
-theorem singleFin_one : singleFin E v 1 = 1 := by
-  simp only [singleFin, Units.val_one, RestrictedProduct.mulSingle_one]
-  rfl
-
-noncomputable def singleIdele : (v.adicCompletion E)ˣ →* (AdeleRing (𝓞 E) E)ˣ where
-  toFun a := ⟨((1 : InfiniteAdeleRing E), singleFin E v a), ((1 : InfiniteAdeleRing E), singleFin E v a⁻¹),
-    Prod.ext (mul_one 1) (show singleFin E v a * singleFin E v a⁻¹ = 1 by rw [← singleFin_mul, mul_inv_cancel, singleFin_one]),
-    Prod.ext (mul_one 1) (show singleFin E v a⁻¹ * singleFin E v a = 1 by rw [← singleFin_mul, inv_mul_cancel, singleFin_one])⟩
-  map_one' := Units.ext (Prod.ext rfl (show singleFin E v 1 = 1 from singleFin_one E v))
-  map_mul' a b := Units.ext (Prod.ext (show (1 : InfiniteAdeleRing E) = 1 * 1 from (mul_one 1).symm)
-    (show singleFin E v (a * b) = singleFin E v a * singleFin E v b from singleFin_mul E v a b))
-
 variable {E v}
-
-theorem coe_singleIdele (a : (v.adicCompletion E)ˣ) :
-    ((singleIdele E v a : (AdeleRing (𝓞 E) E)ˣ) : AdeleRing (𝓞 E) E) = ((1 : InfiniteAdeleRing E), singleFin E v a) := rfl
-
-theorem infPart_singleIdele (a : (v.adicCompletion E)ˣ) : infPart (singleIdele E v a) = 1 :=
-  Units.ext rfl
-
-theorem finPart_singleIdele_self (a : (v.adicCompletion E)ˣ) : finPart v (singleIdele E v a) = a := by
-  apply Units.ext
-  rw [coe_finPart_apply, coe_singleIdele]
-  show (singleFin E v a) v = (a : v.adicCompletion E)
-  exact RestrictedProduct.mulSingle_eq_same _ _ _
-
-theorem finPart_singleIdele_of_ne (a : (v.adicCompletion E)ˣ) {w : HeightOneSpectrum (𝓞 E)} (hw : w ≠ v) :
-    finPart w (singleIdele E v a) = 1 := by
-  apply Units.ext
-  rw [coe_finPart_apply, coe_singleIdele, Units.val_one]
-  show (singleFin E v a) w = 1
-  exact RestrictedProduct.mulSingle_eq_of_ne _ _ hw
-
-theorem singleIdele_mem_idelesTrivialOn (a : (v.adicCompletion E)ˣ) :
-    singleIdele E v a ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E))) :=
-  (mem_idelesTrivialOn_iff _ _).2 ⟨infPart_singleIdele a, fun _ hw => finPart_singleIdele_of_ne a (Set.mem_compl_singleton_iff.1 hw)⟩
-
-theorem idele_ext {x y : (AdeleRing (𝓞 E) E)ˣ} (hinf : infPart x = infPart y)
-    (hfin : ∀ w : HeightOneSpectrum (𝓞 E), finPart w x = finPart w y) : x = y := by
-  apply Units.ext
-  apply Prod.ext
-  · exact congrArg Units.val hinf
-  · apply RestrictedProduct.ext
-    intro w
-    exact congrArg Units.val (hfin w)
-
-theorem eq_singleIdele_of_pins {x : (AdeleRing (𝓞 E) E)ˣ} {a : (v.adicCompletion E)ˣ}
-    (hx : x ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E)))) (hxv : finPart v x = a) :
-    x = singleIdele E v a := by
-  rw [mem_idelesTrivialOn_iff] at hx
-  refine idele_ext (hx.1.trans (infPart_singleIdele a).symm) fun w => ?_
-  by_cases hw : w = v
-  · subst hw; rw [hxv, finPart_singleIdele_self]
-  · rw [hx.2 w (Set.mem_compl_singleton_iff.2 hw), finPart_singleIdele_of_ne a hw]
 
 end single
 
@@ -142,63 +82,7 @@ theorem stabilizer_le_decomp' :
     MulAction.stabilizer (F ≃ₐ[E] F) w.asIdeal ≤ NumberField.PlaceDecomp.decomp E F w :=
   fun σ hσ => mem_decomp_of_smul_asIdeal_eq E F w σ hσ
 
-theorem inertia_le_decomp' :
-    w.asIdeal.inertia (F ≃ₐ[E] F) ≤ NumberField.PlaceDecomp.decomp E F w :=
-  (Ideal.inertia_le_stabilizer w.asIdeal).trans (stabilizer_le_decomp' E F w)
-
 end decomp
-
-theorem idelicArtinMap_mem_decomp
-    (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    [IsMulCommutative (F ≃ₐ[E] F)]
-    (𝔣 : Ideal (𝓞 E)) (hadm : NumberField.NormIndex.IsAdmissibleModulusOfDegree E F (Module.finrank E F) 𝔣)
-    (r : (AdeleRing (𝓞 E) E)ˣ →* (F ≃ₐ[E] F))
-    (hr₁ : principalIdeles (𝓞 E) E ≤ r.ker)
-    (hr₂ : r.ker = principalIdeles (𝓞 E) E ⊔ (genuineBaseChange E F).idelicNorm.range)
-    (hr₃ : Function.Surjective r)
-    (hr₄ : ∀ u : (AdeleRing (𝓞 E) E)ˣ, IsAdjuster E 𝔣 u 1 →
-      r u = ∏ᶠ v : HeightOneSpectrum (𝓞 E), artinFrob E F v ^ placeOrd E (projFin E u) v)
-    (v : HeightOneSpectrum (𝓞 E)) (a : (v.adicCompletion E)ˣ) (x : (AdeleRing (𝓞 E) E)ˣ)
-    (hx : x ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E)))) (hxv : finPart v x = a)
-    (w : HeightOneSpectrum (𝓞 F)) (hw : w.under (𝓞 E) = v) :
-    r x ∈ NumberField.PlaceDecomp.decomp E F w := by
-  haveI : w.asIdeal.IsPrime := w.isPrime
-  obtain ⟨φ, hφ⟩ := IsArithFrobAt.exists_of_isInvariant (𝓞 E) (F ≃ₐ[E] F) w.asIdeal
-  have h1 := M4aHerbrand.idelicArtinMap_single_mul_zpow_inv_mem_inertia_of_isArithFrobAt E F 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v a x hx hxv w hw φ hφ
-  have h2 : r x * (φ ^ placeOrd E (projFin E x) v)⁻¹ ∈ NumberField.PlaceDecomp.decomp E F w := inertia_le_decomp' E F w h1
-  have h3 : φ ∈ NumberField.PlaceDecomp.decomp E F w := stabilizer_le_decomp' E F w hφ.mem_stabilizer
-  have h4 : φ ^ placeOrd E (projFin E x) v ∈ NumberField.PlaceDecomp.decomp E F w := Subgroup.zpow_mem _ h3 _
-  simpa using Subgroup.mul_mem _ h2 h4
-
-noncomputable def localArtinHom
-    (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    [IsMulCommutative (F ≃ₐ[E] F)]
-    (𝔣 : Ideal (𝓞 E)) (hadm : NumberField.NormIndex.IsAdmissibleModulusOfDegree E F (Module.finrank E F) 𝔣)
-    (r : (AdeleRing (𝓞 E) E)ˣ →* (F ≃ₐ[E] F))
-    (hr₁ : principalIdeles (𝓞 E) E ≤ r.ker)
-    (hr₂ : r.ker = principalIdeles (𝓞 E) E ⊔ (genuineBaseChange E F).idelicNorm.range)
-    (hr₃ : Function.Surjective r)
-    (hr₄ : ∀ u : (AdeleRing (𝓞 E) E)ˣ, IsAdjuster E 𝔣 u 1 →
-      r u = ∏ᶠ v : HeightOneSpectrum (𝓞 E), artinFrob E F v ^ placeOrd E (projFin E u) v)
-    (v : HeightOneSpectrum (𝓞 E)) (w : HeightOneSpectrum (𝓞 F)) (hw : w.under (𝓞 E) = v) :
-    (v.adicCompletion E)ˣ →* ↥(NumberField.PlaceDecomp.decomp E F w) :=
-  (r.comp (singleIdele E v)).codRestrict _ fun a =>
-    idelicArtinMap_mem_decomp E F 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v a (singleIdele E v a)
-      (singleIdele_mem_idelesTrivialOn a) (finPart_singleIdele_self a) w hw
-
-theorem coe_localArtinHom_apply
-    (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    [IsMulCommutative (F ≃ₐ[E] F)]
-    (𝔣 : Ideal (𝓞 E)) (hadm : NumberField.NormIndex.IsAdmissibleModulusOfDegree E F (Module.finrank E F) 𝔣)
-    (r : (AdeleRing (𝓞 E) E)ˣ →* (F ≃ₐ[E] F))
-    (hr₁ : principalIdeles (𝓞 E) E ≤ r.ker)
-    (hr₂ : r.ker = principalIdeles (𝓞 E) E ⊔ (genuineBaseChange E F).idelicNorm.range)
-    (hr₃ : Function.Surjective r)
-    (hr₄ : ∀ u : (AdeleRing (𝓞 E) E)ˣ, IsAdjuster E 𝔣 u 1 →
-      r u = ∏ᶠ v : HeightOneSpectrum (𝓞 E), artinFrob E F v ^ placeOrd E (projFin E u) v)
-    (v : HeightOneSpectrum (𝓞 E)) (w : HeightOneSpectrum (𝓞 F)) (hw : w.under (𝓞 E) = v) (a : (v.adicCompletion E)ˣ) :
-    ((localArtinHom E F 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v w hw a : ↥(NumberField.PlaceDecomp.decomp E F w)) : F ≃ₐ[E] F)
-      = r (singleIdele E v a) := rfl
 
 end M4aHerbrand.ArtInv
 
@@ -469,13 +353,6 @@ theorem bv_lt (y : w.adicCompletion F) : Valued.v y < 1 ↔ ‖((Φ y : ↥L') :
     · intro hlt; by_contra hge; exact (not_le.mpr hlt) (h.mpr (not_lt.mp hge))
     · intro hlt; by_contra hge; exact (not_le.mpr hlt) (h.mp (not_lt.mp hge))
 
-theorem bv_lt₂ (y z : w.adicCompletion F) (hy : y ≠ 0) :
-    Valued.v y < Valued.v z ↔ ‖((Φ y : ↥L') : PadicAlgCl q)‖ < ‖((Φ z : ↥L') : PadicAlgCl q)‖ := by
-  have h := bv_le₂ F w q L' Φ z y hy
-  constructor
-  · intro hlt; by_contra hge; exact (not_le.mpr hlt) (h.mpr (not_lt.mp hge))
-  · intro hlt; by_contra hge; exact (not_le.mpr hlt) (h.mp (not_lt.mp hge))
-
 theorem bv_eq (y z : w.adicCompletion F) :
     Valued.v y = Valued.v z ↔ ‖((Φ y : ↥L') : PadicAlgCl q)‖ = ‖((Φ z : ↥L') : PadicAlgCl q)‖ := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -517,10 +394,6 @@ theorem smul_map_ιK (g : ↥(NumberField.PlaceDecomp.decomp E K wK)) (z : (wK.u
 noncomputable def toPadic : (wK.under (𝓞 E)).adicCompletion E →+* PadicAlgCl q :=
   (algebraMap (↥L'') (PadicAlgCl q)).comp ((Φ : wK.adicCompletion K →+* ↥L'').comp (ιK E K wK))
 
-omit [FiniteDimensional ℚ_[q] L''] [IsGalois E K] [MulSemiringAction ↥(NumberField.PlaceDecomp.decomp E K wK) L''] in
-theorem toPadic_apply (z : (wK.under (𝓞 E)).adicCompletion E) : toPadic E K wK q L'' Φ z = ((Φ (ιK E K wK z) : ↥L'') : PadicAlgCl q) :=
-  rfl
-
 omit [FiniteDimensional ℚ_[q] L''] in
 include hΦ₃ hbase in
 theorem toPadic_mem (z : (wK.under (𝓞 E)).adicCompletion E) : toPadic E K wK q L'' Φ z ∈ K₀ :=
@@ -542,11 +415,6 @@ noncomputable def baseBridge : (wK.under (𝓞 E)).adicCompletion E ≃+* ↥K�
       refine ⟨z, Subtype.ext ?_⟩
       show ((Φ (ιK E K wK z) : ↥L'') : PadicAlgCl q) = x
       rw [show ιK E K wK z = Φ.symm xL from hz, RingEquiv.apply_symm_apply]⟩
-
-omit [FiniteDimensional ℚ_[q] L''] in
-theorem coe_baseBridge (z : (wK.under (𝓞 E)).adicCompletion E) :
-    ((baseBridge E K wK q L'' Φ hΦ₃ K₀ hbase z : ↥K₀) : PadicAlgCl q) = ((Φ (ιK E K wK z) : ↥L'') : PadicAlgCl q) :=
-  rfl
 
 omit [FiniteDimensional ℚ_[q] L''] in
 theorem inclusion_baseBridge (z : (wK.under (𝓞 E)).adicCompletion E) :

@@ -29,23 +29,8 @@ p2m_open "AutomorphicForm.CuspidalSpectrum AutomorphicForm"
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem cuspMember_le_member (Φ₀ : Set (AdelicGL2 (𝓞 F) F)) (ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ) :
-    cuspMemberSubmodule F Φ₀ ξ ≤ memberSubmodule F Φ₀ ξ := fun _ h => h.1.1.1
-
 theorem cuspMember_le_contMember (Φ₀ : Set (AdelicGL2 (𝓞 F) F)) (ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ) :
     cuspMemberSubmodule F Φ₀ ξ ≤ contMemberSubmodule F Φ₀ ξ := fun _ h => ⟨h.1.1.1, h.2⟩
-
-def ιc {α β : ℝ} {Φ₀ : Set (AdelicGL2 (𝓞 F) F)} (hΦ₀ : IsSlabFundamentalDomain F α β Φ₀) (σ : ℝ) (ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ) :
-    ↥(cuspMemberSubmodule F Φ₀ ξ) →ₗ[ℂ] ↥(cuspSubcarrier F hΦ₀ σ ξ) :=
-  LinearMap.codRestrict _ ((toCarrier F hΦ₀ σ ξ).comp (Submodule.inclusion (cuspMember_le_member Φ₀ ξ)))
-    (fun φ => Submodule.le_topologicalClosure _
-      ⟨Submodule.inclusion (cuspMember_le_member Φ₀ ξ) φ, by
-        show (Submodule.inclusion (cuspMember_le_member Φ₀ ξ) φ : AdelicGL2 (𝓞 F) F → ℂ) ∈ cuspMemberSubmodule F Φ₀ ξ
-        exact φ.2, rfl⟩)
-
-theorem toCuspSubcarrier_apply_coe {α β : ℝ} {Φ₀ : Set (AdelicGL2 (𝓞 F) F)} (hΦ₀ : IsSlabFundamentalDomain F α β Φ₀) (σ : ℝ)
-    (ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ) (φ : ↥(cuspMemberSubmodule F Φ₀ ξ)) :
-    (toCuspSubcarrier F hΦ₀ σ ξ φ : Carrier F Φ₀ σ) = toCarrier F hΦ₀ σ ξ ⟨φ, cuspMember_le_member Φ₀ ξ φ.2⟩ := rfl
 
 theorem eqOn_cuspSubcarrier_of_isLift {α β : ℝ} {Φ₀ : Set (AdelicGL2 (𝓞 F) F)}
     (hΦ₀ : IsSlabFundamentalDomain F α β Φ₀) (σ : ℝ) (ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ)

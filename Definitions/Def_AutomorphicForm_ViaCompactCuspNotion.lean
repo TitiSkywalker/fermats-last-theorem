@@ -50,25 +50,6 @@ def viaCompactCuspNotion : CuspidalityNotion (ℤ√(-2)) where
     ∃ S : Finset (HeightOneSpectrum (𝓞 F)), ∀ v ∉ S,
       Φ.b v = ((chiNegThree (Ideal.absNorm v.asIdeal) : ℤ) : ℤ√(-2))
 
-theorem viaCompactCuspNotion_isCusp_iff {F : Type} [Field F] [NumberField F]
-    (Φ : HeckeEigensystem F (ℤ√(-2))) :
-    viaCompactCuspNotion.IsCusp F Φ ↔
-      (∃ R : SmoothCuspRealizationAt F (productionPinsCompact F)
-          ((Φ.map iotaZsqrtdNegTwo).toRawCentral),
-        (∀ w : InfinitePlace F, ∀ hw : w.IsReal,
-          HasArchCharacterAt₀ F w (archWeightOneAt hw) R.toFun) ∧
-        (∀ w : InfinitePlace F, ∀ hw : w.IsReal,
-          IsArchHolomorphicAt w hw R.toFun)) ∧
-      (∃ S : Finset (HeightOneSpectrum (𝓞 F)), ∀ v ∉ S,
-        Φ.b v = ((chiNegThree (Ideal.absNorm v.asIdeal) : ℤ) : ℤ√(-2))) :=
-  Iff.rfl
-
-theorem isArithCuspRealizableVia_of_viaCompactCuspNotion {F : Type} [Field F]
-    [NumberField F] (Φ : HeckeEigensystem F (ℤ√(-2)))
-    (h : viaCompactCuspNotion.IsCusp F Φ) :
-    IsArithCuspRealizableVia F (productionPinsCompact F) iotaZsqrtdNegTwo Φ :=
-  ⟨h.1.choose⟩
-
 end AutomorphicForm
 
 end

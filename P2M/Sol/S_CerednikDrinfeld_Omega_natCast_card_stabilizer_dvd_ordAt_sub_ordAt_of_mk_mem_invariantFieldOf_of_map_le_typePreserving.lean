@@ -518,8 +518,6 @@ def toHol : 𝓞 →+* ↥(holRing ϖ) where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem toHol_apply (F : 𝓞) : toHol ϖ ρ F = (show ↥(holRing ϖ) from F) := rfl
-
 theorem toHol_injective : Function.Injective (toHol ϖ ρ) := fun _ _ h => h
 
 theorem toHol_smul (g : G) (F : 𝓞) : toHol ϖ ρ (g • F) = ρ g • toHol ϖ ρ F := rfl

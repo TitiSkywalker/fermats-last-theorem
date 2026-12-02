@@ -93,13 +93,6 @@ def ratCentralHom : Fˣ →* AdelicGL2 (𝓞 F) F :=
 def diagHom : Fˣ →* AdelicGL2 (𝓞 F) F :=
   (globalPoints (𝓞 F) F).comp (diagOne (A := F))
 
-theorem ratCentralHom_apply_entry (a : Fˣ) (i j : Fin 2) :
-    ((ratCentralHom F a : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j =
-      if i = j then algebraMap F (AdeleRing (𝓞 F) F) a else 0 := by
-  change algebraMap F (AdeleRing (𝓞 F) F) ((Matrix.scalar (Fin 2) (a : F)) i j) = _
-  rw [Matrix.scalar_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp
-
 theorem diagHom_apply_entry (a : Fˣ) (i j : Fin 2) :
     ((diagHom F a : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j =
       if i = j then (if i = 0 then algebraMap F (AdeleRing (𝓞 F) F) a else 1) else 0 := by

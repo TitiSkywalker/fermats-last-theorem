@@ -117,15 +117,6 @@ noncomputable def U' (phi : Pt →* Pt) : Qb ⊗[F′] A →ₐ[Qb] Qb ⊗[F′]
 noncomputable def galFun (σ : Qb ≃ₐ[ℚ] Qb) (hσ : σ ∈ D) (g : Pt → Qb) : Pt → Qb :=
   fun ν => σ (g (galPt D A σ⁻¹ (inv_mem hσ) ν))
 
-theorem galPt_inv_galPt (σ : Qb ≃ₐ[ℚ] Qb) (hσ : σ ∈ D) (ν : Pt) :
-    galPt D A σ⁻¹ (inv_mem hσ) (galPt D A σ hσ ν) = ν := by
-  apply (WithConv.toConv_ofConv ν).symm.trans ?_ |>.symm
-  show WithConv.toConv _ = WithConv.toConv _
-  congr 1
-  apply AlgHom.ext
-  intro a
-  simp [galPt]
-
 theorem E_apply (x : Qb ⊗[F′] A) : E D A hev x = L D A x := rfl
 
 theorem E_τ (σ : Qb ≃ₐ[ℚ] Qb) (hσ : σ ∈ D) (x : Qb ⊗[F′] A) :

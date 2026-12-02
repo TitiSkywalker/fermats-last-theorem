@@ -534,28 +534,6 @@ private theorem _root_.WeierstrassCurve.valuation_of_nsmul_eq_zero_of_coeff_preP
 
 p2m_export "WeierstrassCurve" "valuation_of_nsmul_eq_zero_of_coeff_prePsi_dvd"
 
-theorem one_lt_valuation_of_nsmul_eq_zero_of_coeff_prePsi_dvd (hp2 : p ≠ 2)
-    (hA : A.LiesOverPrime p) (hres : IsAlgClosed (IsLocalRing.ResidueField A))
-    (hΔres : (W.map (Int.castRingHom (IsLocalRing.ResidueField A))).Δ ≠ 0)
-    (hPsi : ∀ {F : Type} [Field F] [DecidableEq F] (W : WeierstrassCurve F) [W.IsElliptic]
-      {n : ℕ}, Odd n → ∀ {x y : F} (h : W.toAffine.Nonsingular x y),
-      n • Point.some x y h = 0 ↔ (W.preΨ' n).eval x = 0)
-    (hTwo : ∀ {F : Type} [Field F] [DecidableEq F] (W : WeierstrassCurve F) {x y : F}
-      (h : W.toAffine.Nonsingular x y), 2 • Point.some x y h = 0 ↔ W.Ψ₂Sq.eval x = 0)
-    (hss : ∀ i, 1 ≤ i → i < (p ^ 2 - 1) / 2 → (p : ℤ) ∣ (W.preΨ' p).coeff i)
-    {x y : AlgebraicClosure ℚ}
-    (h : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).toAffine.Nonsingular x y)
-    (hP : p • Point.some x y h = 0) :
-    1 < A.valuation x ∧ 1 < A.valuation y := by
-  obtain ⟨hxN, hy⟩ :=
-    W.valuation_of_nsmul_eq_zero_of_coeff_prePsi_dvd A hp2 hA hres hΔres hPsi hTwo hss h hP
-  have hx : 1 < A.valuation x := one_lt_of_pow_mul_eq_one hxN (A.mem_nonunits_iff.mp hA)
-  refine ⟨hx, ?_⟩
-  by_contra hy1
-  push Not at hy1
-  have h1 : A.valuation x ^ 3 ≤ 1 := hy ▸ pow_le_one₀ zero_le' hy1
-  exact absurd (lt_of_lt_of_le (one_lt_pow₀ hx three_ne_zero) h1) (lt_irrefl _)
-
 end Setting
 
 end WeierstrassCurve

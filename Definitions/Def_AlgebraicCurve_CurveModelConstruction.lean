@@ -889,10 +889,6 @@ theorem liftOfRange_spec (j : R →+* F) (hj : Function.Injective j) (g : B →+
   have : e (e.symm ⟨g b, h b⟩) = ⟨g b, h b⟩ := e.apply_symm_apply _
   exact congrArg Subtype.val this
 
-theorem comp_liftOfRange (j : R →+* F) (hj : Function.Injective j) (g : B →+* F)
-    (h : ∀ b, g b ∈ j.range) : j.comp (liftOfRange j hj g h) = g :=
-  RingHom.ext (liftOfRange_spec j hj g h)
-
 end RingLemmas
 
 section SpecLemmas
@@ -2010,39 +2006,6 @@ section TowerPack
 
 variable [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L]
 
-def towerGenerator : L := algebraMap (RatFunc K) L RatFunc.X
-
-omit [Algebra K L] [IsScalarTower K (RatFunc K) L] in
-theorem towerGenerator_ne_zero : towerGenerator K (L := L) ≠ 0 := by
-  rw [towerGenerator, map_ne_zero_iff _ (algebraMap (RatFunc K) L).injective]
-  exact RatFunc.X_ne_zero
-
-theorem transcendental_towerGenerator : Transcendental K (towerGenerator K (L := L)) := by
-  rw [towerGenerator, transcendental_algebraMap_iff (algebraMap (RatFunc K) L).injective]
-  exact RatFunc.transcendental_X
-
-theorem coe_algEquivOfTranscendental_towerGenerator (u : RatFunc K) :
-    ((RatFunc.algEquivOfTranscendental (towerGenerator K (L := L))
-        (transcendental_towerGenerator K) u : K⟮towerGenerator K (L := L)⟯) : L) =
-      algebraMap (RatFunc K) L u := by
-  set e := RatFunc.algEquivOfTranscendental (towerGenerator K (L := L))
-    (transcendental_towerGenerator K) with he
-  let φ₁ : RatFunc K →+* L :=
-    (algebraMap K⟮towerGenerator K (L := L)⟯ L).comp e.toRingEquiv.toRingHom
-  suffices h : φ₁ = algebraMap (RatFunc K) L from RingHom.congr_fun h u
-  apply IsLocalization.ringHom_ext (nonZeroDivisors (Polynomial K))
-  apply Polynomial.ringHom_ext
-  · intro a
-    simp only [φ₁, RingHom.comp_apply, Polynomial.C_eq_algebraMap]
-    rw [← IsScalarTower.algebraMap_apply K (Polynomial K) (RatFunc K),
-      ← IsScalarTower.algebraMap_apply K (RatFunc K) L]
-    show algebraMap (↥K⟮towerGenerator K (L := L)⟯) L (e (algebraMap K (RatFunc K) a)) = _
-    rw [e.commutes, ← IsScalarTower.algebraMap_apply]
-  · simp only [φ₁, RingHom.comp_apply, RatFunc.algebraMap_X]
-    show algebraMap (↥K⟮towerGenerator K (L := L)⟯) L (e RatFunc.X) = _
-    rw [IntermediateField.algebraMap_apply, he, RatFunc.algEquivOfTranscendental_X]
-    rfl
-
 omit [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L] in
 
 theorem adjoin_simple_inv_eq (x : L) : K⟮x⁻¹⟯ = K⟮x⟯ :=
@@ -2053,28 +2016,6 @@ omit [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L] in
 theorem finiteDimensional_congr {F F' : IntermediateField K L} (h : F = F')
     [hF : FiniteDimensional F L] : FiniteDimensional F' L := by
   subst h; exact hF
-
-theorem finiteDimensional_adjoin_towerGenerator [FiniteDimensional (RatFunc K) L] :
-    FiniteDimensional K⟮towerGenerator K (L := L)⟯ L ∧
-      FiniteDimensional K⟮(towerGenerator K (L := L))⁻¹⟯ L := by
-  have h₁ : FiniteDimensional K⟮towerGenerator K (L := L)⟯ L := by
-    let e := RatFunc.algEquivOfTranscendental (towerGenerator K (L := L))
-      (transcendental_towerGenerator K)
-    letI : Algebra (RatFunc K) K⟮towerGenerator K (L := L)⟯ := e.toAlgHom.toRingHom.toAlgebra
-    haveI : IsScalarTower (RatFunc K) K⟮towerGenerator K (L := L)⟯ L :=
-      IsScalarTower.of_algebraMap_eq
-        (fun u => (coe_algEquivOfTranscendental_towerGenerator K u).symm)
-    exact Module.Finite.of_restrictScalars_finite (RatFunc K) _ L
-  exact ⟨h₁, finiteDimensional_congr K (adjoin_simple_inv_eq K _).symm⟩
-
-theorem nonempty_body (K L : Type u) [Field K] [IsAlgClosed K] [CharZero K] [Field L]
-    [Algebra K L] [Algebra (RatFunc K) L] [IsScalarTower K (RatFunc K) L]
-    [FiniteDimensional (RatFunc K) L] : Nonempty (CurveModel K L) := by
-  haveI : Fact (towerGenerator K (L := L) ≠ 0) := ⟨towerGenerator_ne_zero K⟩
-  obtain ⟨h₁, h₂⟩ := finiteDimensional_adjoin_towerGenerator K (L := L)
-  haveI := h₁
-  haveI := h₂
-  exact ⟨ofGenerator K (towerGenerator K (L := L)) (transcendental_towerGenerator K)⟩
 
 end TowerPack
 

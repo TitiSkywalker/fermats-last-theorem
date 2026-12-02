@@ -216,9 +216,6 @@ theorem nonempty_iso_tensor_pow_zero {Z : Scheme.{u}} (𝓐 𝓑 : Z.Modules) (m
     Nonempty (𝓐.tensorPow m ⊗ 𝓑.tensorPow 0 ≅ 𝓐.tensorPow m) :=
   ⟨ρ_ _⟩
 
-theorem nonempty_iso_unit_tensor {Z : Scheme.{u}} (𝓐 : Z.Modules) : Nonempty (𝟙_ Z.Modules ⊗ 𝓐 ≅ 𝓐) :=
-  ⟨λ_ _⟩
-
 end Skel
 
 section Geometry

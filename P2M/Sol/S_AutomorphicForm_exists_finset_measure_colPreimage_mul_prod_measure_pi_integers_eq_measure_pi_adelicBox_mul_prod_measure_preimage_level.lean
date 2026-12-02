@@ -315,19 +315,6 @@ scoped instance secondCountable_infiniteAdeleRing_l3 : SecondCountableTopology (
     exact UniformSpace.secondCountable_of_separable _
   exact inferInstanceAs <| SecondCountableTopology <| (v : NumberField.InfinitePlace K) → v.Completion
 
-theorem not_discreteTopology_adicCompletion (v : HeightOneSpectrum (𝓞 K)) :
-    ¬ DiscreteTopology (v.adicCompletion K) := by
-  intro hd
-  have hc : IsCompact ((v.adicCompletionIntegers K : Set (v.adicCompletion K))) :=
-    isCompact_iff_compactSpace.2 (NumberField.AdelicHaar.compactSpace_adicCompletionIntegers (𝓞 K) K v)
-  have hfin : ((v.adicCompletionIntegers K : Set (v.adicCompletion K))).Finite := hc.finite_of_discrete
-  have hinj : Function.Injective (fun r : 𝓞 K => algebraMap K (v.adicCompletion K) (algebraMap (𝓞 K) K r)) :=
-    (algebraMap K (v.adicCompletion K)).injective.comp (IsFractionRing.injective (𝓞 K) K)
-  have hinf : ((v.adicCompletionIntegers K : Set (v.adicCompletion K))).Infinite :=
-    Set.infinite_of_injective_forall_mem hinj
-      (fun r => NumberField.AdelicBox.algebraMap_mem_adicCompletionIntegers (𝓞 K) K v r)
-  exact hinf hfin
-
 variable {ι : Type} [Fintype ι]
 
 def HS (S : Finset (HeightOneSpectrum (𝓞 K))) : Set (ι → FiniteAdeleRing (𝓞 K) K) :=
@@ -450,109 +437,16 @@ theorem Amat_map {R R' : Type} [CommRing R] [Algebra K R] [CommRing R'] [Algebra
   ext i j
   simp only [Amat, Matrix.map_apply, Matrix.sum_apply, map_sum, hφ]
 
-omit [NumberField K] [NumberField L] in
-theorem Amat_algebraMap_eq_one {R : Type} [CommRing R] [Algebra K R] (β : ι → K) (hβ : ∑ k, β k • b k = 1)
-    (a : ι → R) (ha : ∀ k, a k = algebraMap K R (β k)) : Amat K L b R a = 1 := by
-  have h : Amat K L b R a = (∑ k, β k • b k).map (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] R) := by
-    unfold Amat
-    rw [← RingHom.mapMatrix_apply, map_sum]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [RingHom.mapMatrix_apply]
-    ext i j
-    simp only [Matrix.map_apply, Matrix.smul_apply, ha k]
-    show b k i j ⊗ₜ[K] algebraMap K R (β k) = (β k • b k i j) ⊗ₜ[K] (1 : R)
-    rw [Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, TensorProduct.smul_tmul']
-  rw [h, hβ]
-  exact Matrix.map_one _ (map_zero _) (map_one _)
-
-theorem matrix_eq_of_map_tensorArchHom_eq_of_forall_map_tensorPlaceHom_eq
-    {M N : Matrix (Fin 2) (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)}
-    (h₁ : M.map (AutomorphicForm.tensorArchHom K L) = N.map (AutomorphicForm.tensorArchHom K L))
-    (h₂ : ∀ w : HeightOneSpectrum (𝓞 K),
-      M.map (AutomorphicForm.tensorPlaceHom K L w) = N.map (AutomorphicForm.tensorPlaceHom K L w)) :
-    M = N := by
-  ext i j
-  apply (AutomorphicForm.baseChangeEquiv K L).injective
-  refine Prod.ext ?_ ?_
-  · rw [AutomorphicForm.fst_baseChangeEquiv, AutomorphicForm.fst_baseChangeEquiv]
-    exact congrArg _ (congrFun (congrFun h₁ i) j)
-  · have key := AutomorphicForm.matrix_eq_of_forall_semiLocalEval_mapMatrix_eq K L
-      (M := fun i j => (AutomorphicForm.baseChangeEquiv K L (M i j)).2)
-      (N := fun i j => (AutomorphicForm.baseChangeEquiv K L (N i j)).2) (fun w => ?_)
-    · exact congrFun (congrFun key i) j
-    · ext i' j'
-      simp only [RingHom.mapMatrix_apply, Matrix.map_apply]
-      rw [AutomorphicForm.semiLocalEval_snd_baseChangeEquiv, AutomorphicForm.semiLocalEval_snd_baseChangeEquiv]
-      exact congrFun (congrFun (h₂ w) i') j'
-
 variable (σ : L ≃ₐ[K] L) (δ₀ : GL (Fin 2) L) (c : (L ⊗[K] AdeleRing (𝓞 K) K)ˣ)
 
 local notation "δA" => (Matrix.GeneralLinearGroup.map
   (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] AdeleRing (𝓞 K) K) δ₀ *
     Matrix.GeneralLinearGroup.scalar (Fin 2) c)
 
-def cAt (w : HeightOneSpectrum (𝓞 K)) : (L ⊗[K] w.adicCompletion K)ˣ :=
-  Units.map (AutomorphicForm.tensorPlaceHom K L w).toRingHom.toMonoidHom c
-
-omit [NumberField L] in
-theorem tensorPlace_map_includeLeft (w : HeightOneSpectrum (𝓞 K)) :
-    AutomorphicForm.tensorPlace K L w (Matrix.GeneralLinearGroup.map
-        (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] AdeleRing (𝓞 K) K) δ₀) =
-      Matrix.GeneralLinearGroup.map
-        (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] w.adicCompletion K) δ₀ := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [AutomorphicForm.tensorPlace_apply]
-  show AutomorphicForm.tensorPlaceHom K L w ((δ₀ : Matrix (Fin 2) (Fin 2) L) i j ⊗ₜ[K] (1 : AdeleRing (𝓞 K) K)) =
-    (δ₀ : Matrix (Fin 2) (Fin 2) L) i j ⊗ₜ[K] (1 : w.adicCompletion K)
-  rw [AutomorphicForm.tensorPlaceHom_tmul]
-  rfl
-
-omit [NumberField L] in
-theorem tensorPlace_scalar (w : HeightOneSpectrum (𝓞 K)) :
-    AutomorphicForm.tensorPlace K L w (Matrix.GeneralLinearGroup.scalar (Fin 2) c) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (cAt K L c w) := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [AutomorphicForm.tensorPlace_apply]
-  show AutomorphicForm.tensorPlaceHom K L w (Matrix.scalar (Fin 2) (c : L ⊗[K] AdeleRing (𝓞 K) K) i j) =
-    Matrix.scalar (Fin 2) ((cAt K L c w : (L ⊗[K] w.adicCompletion K)ˣ) : L ⊗[K] w.adicCompletion K) i j
-  simp only [Matrix.scalar_apply, Matrix.diagonal_apply]
-  split_ifs
-  · rfl
-  · exact map_zero _
-
-theorem tensorPlace_delta (w : HeightOneSpectrum (𝓞 K)) :
-    AutomorphicForm.tensorPlace K L w δA =
-      Matrix.GeneralLinearGroup.map
-        (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] w.adicCompletion K) δ₀ *
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (cAt K L c w) := by
-  rw [map_mul, tensorPlace_map_includeLeft, tensorPlace_scalar]
-
 variable (hb : LinearIndependent K b)
   (hbspan : ∀ X : Matrix (Fin 2) (Fin 2) L,
     X * (δ₀ : Matrix (Fin 2) (Fin 2) L) = (δ₀ : Matrix (Fin 2) (Fin 2) L) * X.map σ ↔
       X ∈ Submodule.span K (Set.range b))
-
-include hb hbspan in
-
-theorem exists_homeomorph_local [FiniteDimensional K L] (w : HeightOneSpectrum (𝓞 K)) :
-    ∃ e : (ι → w.adicCompletion K) ≃ₜ ↥(AutomorphicForm.twistedCommutant K L (w.adicCompletion K) σ
-        (AutomorphicForm.tensorPlace K L w δA)),
-      ∀ a : ι → w.adicCompletion K,
-        ((e a : AutomorphicForm.twistedCommutant K L (w.adicCompletion K) σ
-            (AutomorphicForm.tensorPlace K L w δA)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] w.adicCompletion K)) =
-          Amat K L b (w.adicCompletion K) a := by
-  rw [tensorPlace_delta]
-  exact AutomorphicForm.exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
-    K L (w.adicCompletion K) σ δ₀ (cAt K L c w) ι b hb hbspan
-
-include hb hbspan in
-theorem exists_homeomorph_adelic [FiniteDimensional K L] :
-    ∃ e : (ι → AdeleRing (𝓞 K) K) ≃ₜ ↥(AutomorphicForm.twistedCommutant K L (AdeleRing (𝓞 K) K) σ δA),
-      ∀ a : ι → AdeleRing (𝓞 K) K,
-        ((e a : AutomorphicForm.twistedCommutant K L (AdeleRing (𝓞 K) K) σ δA) :
-            Matrix (Fin 2) (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) = Amat K L b (AdeleRing (𝓞 K) K) a :=
-  AutomorphicForm.exists_homeomorph_twistedCommutant_map_mul_scalar_forall_coe_eq_sum_map_tmul_of_linearIndependent
-    K L (AdeleRing (𝓞 K) K) σ δ₀ c ι b hb hbspan
 
 end AdelicPoint
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_finset_measure_colPreimage_mul_prod_measure_pi_integers_eq_measure_pi_adelicBox_mul_prod_measure_preimage_level.Ws25L3.Mu1"
@@ -694,9 +588,6 @@ theorem setOf_forall_mem_integralFiniteAdeles_eq (S : Finset (HeightOneSpectrum 
 omit [Fintype ι] in
 theorem sub_apply' (a b : FiniteAdeleRing (𝓞 K) K) (v : HeightOneSpectrum (𝓞 K)) : (a - b) v = a v - b v := rfl
 
-omit [Fintype ι] in
-theorem add_apply' (a b : FiniteAdeleRing (𝓞 K) K) (v : HeightOneSpectrum (𝓞 K)) : (a + b) v = a v + b v := rfl
-
 theorem eq_preimage_image_inter_HS {S T_V T_C : Finset (HeightOneSpectrum (𝓞 K))}
     (hV : T_V ⊆ S) (hC : T_C ⊆ S) {C V : Set (ι → FiniteAdeleRing (𝓞 K) K)} (hCV : C + V ⊆ C)
     (hVbox : ∀ z : ι → FiniteAdeleRing (𝓞 K) K,
@@ -727,14 +618,6 @@ theorem eq_preimage_image_inter_HS {S T_V T_C : Finset (HeightOneSpectrum (𝓞 
     rw [this]
     exact hCV (Set.add_mem_add hc' hzV)
 
-theorem isCompact_setOf_forall_mem_integralFiniteAdeles :
-    IsCompact {y : ι → FiniteAdeleRing (𝓞 K) K | ∀ k, y k ∈ NumberField.AdelicBox.integralFiniteAdeles (𝓞 K) K} := by
-  have h : {y : ι → FiniteAdeleRing (𝓞 K) K | ∀ k, y k ∈ NumberField.AdelicBox.integralFiniteAdeles (𝓞 K) K} =
-      Set.pi Set.univ fun _ => NumberField.AdelicBox.integralFiniteAdeles (𝓞 K) K := by
-    ext y; simp only [Set.mem_setOf_eq, Set.mem_univ_pi]
-  rw [h]
-  exact isCompact_univ_pi fun _ => NumberField.AdelicBox.isCompact_integralFiniteAdeles K
-
 theorem isOpen_setOf_forall_mem_integralFiniteAdeles :
     IsOpen {y : ι → FiniteAdeleRing (𝓞 K) K | ∀ k, y k ∈ NumberField.AdelicBox.integralFiniteAdeles (𝓞 K) K} := by
   have h : {y : ι → FiniteAdeleRing (𝓞 K) K | ∀ k, y k ∈ NumberField.AdelicBox.integralFiniteAdeles (𝓞 K) K} =
@@ -742,15 +625,6 @@ theorem isOpen_setOf_forall_mem_integralFiniteAdeles :
     ext y; simp only [Set.mem_setOf_eq, Set.mem_univ_pi]
   rw [h]
   exact isOpen_set_pi Set.finite_univ fun _ _ => NumberField.AdelicBox.isOpen_integralFiniteAdeles K
-
-theorem zero_mem_setOf_forall_mem_integralFiniteAdeles :
-    (0 : ι → FiniteAdeleRing (𝓞 K) K) ∈
-      {y : ι → FiniteAdeleRing (𝓞 K) K | ∀ k, y k ∈ NumberField.AdelicBox.integralFiniteAdeles (𝓞 K) K} :=
-  fun _ _ => zero_mem _
-
-theorem nonempty_setOf_forall_mem_integralFiniteAdeles :
-    {y : ι → FiniteAdeleRing (𝓞 K) K | ∀ k, y k ∈ NumberField.AdelicBox.integralFiniteAdeles (𝓞 K) K}.Nonempty :=
-  ⟨0, zero_mem_setOf_forall_mem_integralFiniteAdeles K⟩
 
 end P4Set
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_finset_measure_colPreimage_mul_prod_measure_pi_integers_eq_measure_pi_adelicBox_mul_prod_measure_preimage_level.Ws25L3.Mu1"

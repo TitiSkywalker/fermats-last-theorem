@@ -239,9 +239,6 @@ noncomputable def Kinf (A : ValuationSubring L) (p q : ℕ) : IntermediateField 
 
 variable {k}
 
-theorem K0_le_Kinf (A : ValuationSubring L) (p q : ℕ) : K0 k A ≤ Kinf k A p q :=
-  fun _ hx => IntermediateField.subset_adjoin k _ (Or.inl hx)
-
 theorem mem_Kinf_of_pow_eq (A : ValuationSubring L) {p q : ℕ} {α : L} {n : ℕ} (h : α ^ (p ^ n) = (q : L)) :
     α ∈ Kinf k A p q :=
   IntermediateField.subset_adjoin k _ (Or.inr ⟨n, h⟩)

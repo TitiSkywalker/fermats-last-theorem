@@ -51,9 +51,6 @@ instance (priority := 100) :
 lemma isOpen_maximalIdeal_pow'' (n : ℕ) : IsOpen (X := R) ↑(maximalIdeal R ^ n) :=
   (isAdic_iff.mp IsLocalRing.IsAdicTopology.isAdic).1 _
 
-lemma isOpen_maximalIdeal' : IsOpen (X := R) (maximalIdeal R) :=
-  pow_one (maximalIdeal R) ▸ isOpen_maximalIdeal_pow'' R 1
-
 open Filter Topology in
 lemma hasBasis_maximalIdeal_pow :
     Filter.HasBasis (𝓝 (0 : R)) (fun _ ↦ True) fun n ↦ ↑(maximalIdeal R ^ n) :=

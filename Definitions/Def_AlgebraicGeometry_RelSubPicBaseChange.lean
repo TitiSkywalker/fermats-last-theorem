@@ -275,15 +275,6 @@ noncomputable def representableByRestrict {D' : RelativePic0Designation R' (base
       (Over.mk D'.toBase) :=
   h'.representableBy.ofIso (relSubPicPresheafAlgEquivZeroCutIso c ε R')
 
-omit [Algebra R R'] in
-
-theorem relSubPicPresheaf_eqToHom_app_coe {cc : C ⟶ Spec (CommRingCat.of R')}
-    {e : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) cc} {P₁ P₂ : SubPicCondition cc e} (h : P₁ = P₂)
-    (X : (Over (Spec (CommRingCat.of R')))ᵒᵖ) (x : (relSubPicPresheaf cc e P₁).obj X) :
-    ((eqToHom (congrArg (relSubPicPresheaf cc e) h)).app X x).1 = x.1 := by
-  subst h
-  rfl
-
 @[simp] theorem relSubPicPresheafRestrictIso_hom_app_coe (P : SubPicCondition c ε)
     (X : (Over (Spec (CommRingCat.of R')))ᵒᵖ)
     (x : (relSubPicPresheaf (baseChange R c R') (sectionBaseChange R' ε) (restrict c ε R' P)).obj X) :

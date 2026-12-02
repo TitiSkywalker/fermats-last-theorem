@@ -146,35 +146,6 @@ end TransportGlue
 
 namespace TransportGlue
 
-theorem transport_rung' {𝒪 T₀ T₀' T₁ T₁' M₀ M₁ : Type} [CommRing 𝒪]
-    [CommRing T₀] [CommRing T₀'] [Algebra 𝒪 T₀] [Algebra 𝒪 T₀']
-    [CommRing T₁] [CommRing T₁'] [Algebra 𝒪 T₁] [Algebra 𝒪 T₁']
-    [AddCommGroup M₀] [Module 𝒪 M₀] [Module T₀ M₀] [IsScalarTower 𝒪 T₀ M₀]
-    [AddCommGroup M₁] [Module 𝒪 M₁] [Module T₁ M₁] [IsScalarTower 𝒪 T₁ M₁]
-    (e₀ : T₀ ≃ₐ[𝒪] T₀') (e₁ : T₁ ≃ₐ[𝒪] T₁') (π₀' : T₀' →ₐ[𝒪] 𝒪) (π₁' : T₁' →ₐ[𝒪] 𝒪)
-    (i : M₁ →ₗ[𝒪] M₀) (j : M₀ →ₗ[𝒪] M₁) (Δ : T₁)
-    (hji : ∀ m : M₁, j (i m) = Δ • m)
-    (hIhara : Submodule.map i ((Submodule.torsionBySet T₁ M₁ ↑(RingHom.ker (π₁'.comp (e₁ : T₁ →ₐ[𝒪] T₁')))).restrictScalars 𝒪) =
-      (Submodule.torsionBySet T₀ M₀ ↑(RingHom.ker (π₀'.comp (e₀ : T₀ →ₐ[𝒪] T₀')))).restrictScalars 𝒪) :
-    letI : Module T₀' M₀ := Module.compHom M₀ (e₀.symm : T₀' →+* T₀)
-    letI : Module T₁' M₁ := Module.compHom M₁ (e₁.symm : T₁' →+* T₁)
-    haveI : IsScalarTower 𝒪 T₀' M₀ :=
-      ⟨fun r t' m => show e₀.symm (r • t') • m = r • (e₀.symm t' • m) by rw [map_smul, smul_assoc]⟩
-    haveI : IsScalarTower 𝒪 T₁' M₁ :=
-      ⟨fun r t' m => show e₁.symm (r • t') • m = r • (e₁.symm t' • m) by rw [map_smul, smul_assoc]⟩
-    (∀ m : M₁, j (i m) = (e₁ Δ) • m) ∧
-    Submodule.map i ((Submodule.torsionBySet T₁' M₁ ↑(RingHom.ker π₁')).restrictScalars 𝒪) =
-      (Submodule.torsionBySet T₀' M₀ ↑(RingHom.ker π₀')).restrictScalars 𝒪 := by
-  obtain ⟨-, h0, h0'⟩ := transport_along_algEquiv' (M := M₀) e₀ π₀' 0 (fun _ _ _ => rfl)
-  obtain ⟨-, h1, h1'⟩ := transport_along_algEquiv' (M := M₁) e₁ π₁' 0 (fun _ _ _ => rfl)
-  refine ⟨fun m => ?_, ?_⟩
-  · rw [h1', hji]
-  · rw [h0, h1]; exact hIhara
-
-theorem finrank_eq_of_algEquiv' {𝒪 T T' : Type} [CommRing 𝒪] [CommRing T] [CommRing T'] [Algebra 𝒪 T] [Algebra 𝒪 T']
-    (e : T ≃ₐ[𝒪] T') : Module.finrank 𝒪 T = Module.finrank 𝒪 T' :=
-  LinearEquiv.finrank_eq e.toLinearEquiv
-
 end TransportGlue
 
 namespace TransportGlue

@@ -39,10 +39,6 @@ def E : MvPolynomial (Fin 2) ↥(coeffSubring A K) →+* ↥(S q A red l K) :=
   (lambdaEval q (coeffSubring A K)).codRestrict (S q A red l K)
     (lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))
 
-theorem E_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
-    E q A red l K p = ⟨lambdaEval q (coeffSubring A K) p,
-      lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) p⟩ := rfl
-
 theorem coe_E (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
     ((E q A red l K p : ↥(S q A red l K)) : LQ) = lambdaEval q (coeffSubring A K) p := rfl
 
@@ -58,12 +54,6 @@ end Defs
 
 section FieldFacts
 variable (q : ℕ) [Fact q.Prime]
-
-omit [Fact q.Prime] in
-
-theorem qExpand_algebraMap (N : ℕ) [NeZero N] (c : Qb) :
-    qExpand Qb N (algebraMap Qb LQ c) = algebraMap Qb LQ c := by
-  rw [ModularCurve.algebraMap_laurentSeries_eq_single, qExpand_single, mul_zero]
 
 omit [Fact q.Prime] in
 

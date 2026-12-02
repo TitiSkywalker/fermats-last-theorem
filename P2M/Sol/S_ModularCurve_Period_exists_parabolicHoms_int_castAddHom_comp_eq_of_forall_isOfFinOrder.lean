@@ -33,12 +33,6 @@ theorem tr_add (g : G) (F F' : Ω → A) : tr g (F + F') = tr g F + tr g F' := r
 
 theorem tr_sub (g : G) (F F' : Ω → A) : tr g (F - F') = tr g F - tr g F' := rfl
 
-theorem tr_neg (g : G) (F : Ω → A) : tr g (-F) = -tr g F := rfl
-
-theorem tr_zero (g : G) : tr g (0 : Ω → A) = 0 := rfl
-
-theorem tr_zsmul (g : G) (n : ℤ) (F : Ω → A) : tr g (n • F) = n • tr g F := rfl
-
 def IsCrossed (c : G → Ω → A) : Prop := ∀ g h : G, c (g * h) = c g + tr g (c h)
 
 namespace IsCrossed
@@ -68,23 +62,6 @@ theorem conj_apply (hc : IsCrossed c) (g γ : G) (y : Ω) (hy : γ • y = y) :
   simp only [Pi.add_apply, tr_apply, Pi.neg_apply, inv_smul_smul, mul_inv_rev, inv_inv, mul_smul,
     hy']
   abel
-
-theorem add (hc : IsCrossed c) (hc' : IsCrossed c') : IsCrossed (c + c') := by
-  intro g h
-  simp only [Pi.add_apply, hc g h, hc' g h, tr_add]
-  abel
-
-theorem neg (hc : IsCrossed c) : IsCrossed (-c) := by
-  intro g h
-  simp only [Pi.neg_apply, hc g h, tr_neg]
-  abel
-
-theorem sub (hc : IsCrossed c) (hc' : IsCrossed c') : IsCrossed (c - c') := by
-  rw [sub_eq_add_neg]; exact hc.add hc'.neg
-
-theorem zsmul (hc : IsCrossed c) (n : ℤ) : IsCrossed (n • c) := by
-  intro g h
-  simp only [Pi.smul_apply, hc g h, smul_add, tr_zsmul]
 
 theorem map (hc : IsCrossed c) (π : A →+ B) : IsCrossed (fun g x => π (c g x)) := by
   intro g h
@@ -233,14 +210,6 @@ def evalBase (c : G → (G ⧸ H) → A) (hc : IsCrossed c) : Additive H →+ A 
 
 theorem evalBase_map (c : G → (G ⧸ H) → A) (hc : IsCrossed c) (π : A →+ B) :
     π.comp (evalBase H c hc) = evalBase H (fun g x => π (c g x)) (hc.map π) := by
-  ext γ; rfl
-
-theorem evalBase_sub (c c' : G → (G ⧸ H) → A) (hc : IsCrossed c) (hc' : IsCrossed c') :
-    evalBase H (c - c') (hc.sub hc') = evalBase H c hc - evalBase H c' hc' := by
-  ext γ; rfl
-
-theorem evalBase_zsmul (c : G → (G ⧸ H) → A) (hc : IsCrossed c) (n : ℤ) :
-    evalBase H (n • c) (hc.zsmul n) = n • evalBase H c hc := by
   ext γ; rfl
 
 theorem evalBase_conj (c : G → (G ⧸ H) → A) (hc : IsCrossed c) (g γ : G)

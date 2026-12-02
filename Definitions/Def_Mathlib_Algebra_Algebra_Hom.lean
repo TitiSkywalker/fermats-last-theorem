@@ -89,9 +89,6 @@ lemma SemialgHom.commutes (ψ : A →ₛₐ[φ] B) (r : R) :
 theorem SemialgHom.toLinearMap_eq_coe (f : A →ₛₐ[φ] B) : f.toLinearMap = f :=
   rfl
 
-theorem SemialgHom.toRingHom_eq_coe (f : A →ₛₐ[φ] B) : f.toRingHom = f :=
-  rfl
-
 theorem SemialgHom.algebraMap_apply {A B : Type*} [CommSemiring A] [CommSemiring B]
     [Algebra R A] [Algebra S B] (f : A →ₛₐ[φ] B) (a : A) :
     letI := f.toAlgebra
@@ -104,27 +101,11 @@ def SemialgHom.comp {T : Type*} [CommSemiring T] {C : Type*} [Semiring C]
   __ := LinearMap.comp (SemialgHom.toLinearMap g) (SemialgHom.toLinearMap f)
   __ := RingHom.comp g.toRingHom f.toRingHom
 
-def AlgHom.toSemialgHom {R : Type*} [CommSemiring R] {A B : Type*} [Semiring A] [Semiring B]
-    [Algebra R A] [Algebra R B] (f : A →ₐ[R] B) :
-    A →ₛₐ[RingHom.id R] B where
-  __ := f
-  map_smul' _ _ := by simp
-
-def SemialgHom.compAlgHom {T : Type*} [CommSemiring T] {C : Type*} [Semiring C]
-    [Algebra T C] {ψ : S →+* T} [Algebra S A] (g : B →ₛₐ[ψ] C) (f : A →ₐ[S] B) :
-    A →ₛₐ[ψ] C :=
-  g.comp f.toSemialgHom
-
 def SemialgHom.prod {C : Type*} [Semiring C] [Algebra S C] (f : A →ₛₐ[φ] B)
     (g : A →ₛₐ[φ] C) :
     A →ₛₐ[φ] B × C where
   __ := RingHom.prod f.toRingHom g.toRingHom
   map_smul' r x := by simp
-
-def SemialgHom.prodMap {C D : Type*} [Semiring C] [Semiring D]
-    [Algebra S C] [Algebra S D] [Algebra R B] (f : A →ₛₐ[φ] C) (g : B →ₛₐ[φ] D) :
-    A × B →ₛₐ[φ] C × D :=
-  (f.compAlgHom (AlgHom.fst R A B)).prod (g.compAlgHom (AlgHom.snd R A B))
 
 @[simps!]
 def SemialgHom.restrictScalars {R S R' S' : Type*} [CommSemiring R] [CommSemiring S]

@@ -127,12 +127,6 @@ def twistedCentralizerEquivUnits (δ : GL (Fin 2) (L ⊗[K] A)) :
   right_inv u := Units.ext (Subtype.ext rfl)
   map_mul' t t' := Units.ext (Subtype.ext (Matrix.GeneralLinearGroup.coe_mul _ _))
 
-theorem coe_twistedCentralizerEquivUnits (δ : GL (Fin 2) (L ⊗[K] A)) (t : twistedCentralizer K L A σ δ) :
-    (((twistedCentralizerEquivUnits δ t : (twistedCommutant K L A σ δ)ˣ) : twistedCommutant K L A σ δ) :
-        Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
-      ((t : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) :=
-  rfl
-
 theorem det_mul_det_eq_det_mul_sigmaTensor_det {δ : GL (Fin 2) (L ⊗[K] A)} {X : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)}
     (hX : X ∈ twistedCommutant K L A σ δ) :
     X.det * (δ : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).det =
@@ -190,11 +184,6 @@ omit [IsTopologicalRing A] in
 
 @[reducible] def twistedCommutantBorel (δ : GL (Fin 2) (L ⊗[K] A)) :
     MeasurableSpace (twistedCommutant K L A σ δ) := borel _
-
-omit [IsTopologicalRing A] in
-theorem borelSpace_twistedCommutantBorel (δ : GL (Fin 2) (L ⊗[K] A)) :
-    @BorelSpace (twistedCommutant K L A σ δ) _ (twistedCommutantBorel K L A σ δ) :=
-  @BorelSpace.mk _ _ (twistedCommutantBorel K L A σ δ) rfl
 
 end Topology
 

@@ -33,81 +33,11 @@ def img (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ))) {T : Scheme.{
 @[scoped simp] theorem img_coe (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ))) {T : Scheme.{0}}
     {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' f') : (img hg P).1 = P.1 ≫ g := rfl
 
-theorem img_injective (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ))) {T : Scheme.{0}}
-    {t' : T ⟶ Spec (CommRingCat.of S')} {P Q : SchemeHomOver t' f'} (h : img hg P = img hg Q) : P = Q := by
-  apply Subtype.ext
-  apply hg.hom_ext
-  · exact congrArg Subtype.val h
-  · rw [P.2, Q.2]
-
-theorem img_one (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
-    (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
-      (L'.mul t' P Q).1 ≫ g = (L.mul (t' ≫ Spec.map (CommRingCat.ofHom φ)) (img hg P) (img hg Q)).1)
-    {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    img hg (L'.one t') = L.one (t' ≫ Spec.map (CommRingCat.ofHom φ)) := by
-  set x := img hg (L'.one t') with hx
-  have hxx : L.mul _ x x = x := by
-    apply Subtype.ext
-    rw [hx, ← hg_mul, L'.one_mul]
-    rfl
-  letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
-  have h2 : x * x = x * 1 := by rw [mul_one]; exact hxx
-  exact mul_left_cancel h2
-
-theorem img_mul (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
-    (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
-      (L'.mul t' P Q).1 ≫ g = (L.mul (t' ≫ Spec.map (CommRingCat.ofHom φ)) (img hg P) (img hg Q)).1)
-    {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    img hg (L'.mul t' P Q) = L.mul _ (img hg P) (img hg Q) :=
-  Subtype.ext (hg_mul t' P Q)
-
-theorem img_pushPt (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (e : A ⟶ A) (he : e ≫ f = f) (e' : A' ⟶ A') (he' : e' ≫ f' = f') (hcomm : e' ≫ g = g ≫ e)
-    {T : Scheme.{0}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' f') :
-    img hg (pushPt e' he' P) = pushPt e he (img hg P) := by
-  apply Subtype.ext
-  simp only [img_coe, pushPt, mapPt_coe, Category.assoc, hcomm]
-
-theorem img_pow (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
-    (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
-      (L'.mul t' P Q).1 ≫ g = (L.mul (t' ≫ Spec.map (CommRingCat.ofHom φ)) (img hg P) (img hg Q)).1)
-    {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') (n : ℕ) :
-    letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ)); letI := L'.pointGroup t'
-    img hg (P ^ n) = (img hg P) ^ n := by
-  letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ)); letI := L'.pointGroup t'
-  let F : SchemeHomOver t' f' →* SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) f :=
-    { toFun := img hg, map_one' := img_one hg L L' hg_mul t', map_mul' := fun X Y => img_mul hg L L' hg_mul t' X Y }
-  exact map_pow F P n
-
 end Square
 
 section OneBase
 
 variable {S : Type} [CommRing S] {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-
-theorem mapPt_one {E E' : FakeEllipticCurve Λ N S} (φ : E.A ⟶ E'.A) (hφ : φ ≫ E'.f = E.f)
-    (hmul : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
-      mapPt φ hφ (E.L.mul t P Q) = E'.L.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : mapPt φ hφ (E.L.one t) = E'.L.one t := by
-  set x := mapPt φ hφ (E.L.one t) with hx
-  have hxx : E'.L.mul t x x = x := by rw [hx, ← hmul, E.L.one_mul]
-  letI := E'.L.pointGroup t
-  have h2 : x * x = x * 1 := by rw [mul_one]; exact hxx
-  exact mul_left_cancel h2
-
-theorem mapPt_pow {E E' : FakeEllipticCurve Λ N S} (φ : E.A ⟶ E'.A) (hφ : φ ≫ E'.f = E.f)
-    (hmul : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
-      mapPt φ hφ (E.L.mul t P Q) = E'.L.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f) (n : ℕ) :
-    letI := E.L.pointGroup t; letI := E'.L.pointGroup t
-    mapPt φ hφ (P ^ n) = (mapPt φ hφ P) ^ n := by
-  letI := E.L.pointGroup t; letI := E'.L.pointGroup t
-  let F : SchemeHomOver t E.f →* SchemeHomOver t E'.f :=
-    { toFun := mapPt φ hφ, map_one' := mapPt_one φ hφ hmul t, map_mul' := fun X Y => hmul t X Y }
-  exact map_pow F P n
 
 theorem nsmulPt_eq_pow {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
     {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (P : SchemeHomOver t f) :
@@ -121,10 +51,6 @@ end OneBase
 
 section Natural
 variable {S : Type} [CommRing S]
-
-theorem act_congr {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (E : FakeEllipticCurve Λ N S) {x y : ℍ[ℚ, a, b]}
-    (h : x = y) (hx : x ∈ Λ) (hy : y ∈ Λ) : E.act ⟨x, hx⟩ = E.act ⟨y, hy⟩ := by
-  subst h; rfl
 
 theorem pow_natural {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
     {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')

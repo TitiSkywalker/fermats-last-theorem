@@ -69,17 +69,6 @@ noncomputable def bcComp (ρ : GaloisRepAdic A) (f : A →+* B) (hf : IsLocalHom
         ((ρ.ρ σ).baseChange C) (TensorProduct.AlgebraTensorModule.cancelBaseChange A B C C ρ.V x)
       exact cancel_naturality (ρ.ρ σ) x }
 
-noncomputable def bcId (ρ : GaloisRepAdic A) (h : IsLocalHom (RingHom.id A)) :
-    GaloisRepAdic.Equiv (ρ.baseChangeAlong (RingHom.id A) h) ρ :=
-  letI : Algebra A A := (RingHom.id A).toAlgebra
-  { toLinearEquiv := TensorProduct.lid A ρ.V
-    map_apply := fun σ x => by
-      change TensorProduct.lid A ρ.V (((ρ.ρ σ).baseChange A) x) = ρ.ρ σ (TensorProduct.lid A ρ.V x)
-      induction x using TensorProduct.induction_on with
-      | zero => simp only [map_zero]
-      | tmul a v => simp only [LinearMap.baseChange_tmul, TensorProduct.lid_tmul, map_smul]
-      | add x y hx hy => simp only [map_add, hx, hy] }
-
 theorem isEquiv_bc_congr (ρ : GaloisRepAdic A) {f g : A →+* B} (hfg : f = g)
     (hf : IsLocalHom f) (hg : IsLocalHom g) :
     (ρ.baseChangeAlong f hf).IsEquiv (ρ.baseChangeAlong g hg) := by

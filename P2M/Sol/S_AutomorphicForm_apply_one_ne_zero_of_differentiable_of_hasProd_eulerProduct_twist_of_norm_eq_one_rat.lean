@@ -64,9 +64,6 @@ theorem conj_natCast_cpow (n : ℕ) (s : ℂ) : (starRingEnd ℂ) ((n : ℂ) ^ s
   rw [Complex.conj_natCast] at h
   exact h.symm
 
-theorem hasProd_cexp_of_hasSum {ι : Type} {f : ι → ℂ} {a : ℂ} (h : HasSum f a) :
-    HasProd (fun i => Complex.exp (f i)) (Complex.exp a) := h.cexp
-
 theorem exists_differentiable_eq_sub_mul {f : ℂ → ℂ} (hf : Differentiable ℂ f) (z₀ : ℂ) (h0 : f z₀ = 0) :
     ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ ∀ z : ℂ, f z = (z - z₀) * g z := by
   refine ⟨dslope f z₀, ?_, ?_⟩

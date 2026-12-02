@@ -61,14 +61,6 @@ instance instSMulAway (f : ℤ) : SMul (Localization.Away f) (AfinAway p f) := A
 set_option synthInstance.maxHeartbeats 200000 in
 instance instModuleAway (f : ℤ) : Module (Localization.Away f) (AfinAway p f) := Algebra.toModule
 
-set_option synthInstance.maxHeartbeats 200000 in
-
-theorem algebraMap_awayMap_algebraMap (f : ℤ) (x : ℤ) :
-    algebraMap (Localization.Away f) (AfinAway p f) (algebraMap ℤ (Localization.Away f) x) =
-      algebraMap ℤ (AfinAway p f) x :=
-  RingHom.congr_fun (Subsingleton.elim ((algebraMap (Localization.Away f) (AfinAway p f)).comp
-    (algebraMap ℤ (Localization.Away f))) (algebraMap ℤ (AfinAway p f))) x
-
 abbrev levelRing (f : ℤ) (u : Afin p) (g : Polynomial ℤ) : Type :=
   AfinAway p f ⧸ Ideal.span {Polynomial.aeval (algebraMap (Afin p) (AfinAway p f) u) g}
 

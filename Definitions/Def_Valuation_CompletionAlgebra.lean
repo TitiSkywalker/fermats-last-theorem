@@ -20,9 +20,6 @@ instance algebraCompletion : Algebra K v.Completion := inferInstance
 
 @[simp] theorem algebraMap_completion_apply (a : K) : algebraMap K v.Completion a = (a : v.Completion) := rfl
 
-theorem smul_completion_def (a : K) (x : v.Completion) : a • x = (a : v.Completion) * x :=
-  Algebra.smul_def a x
-
 end Valuation
 
 end

@@ -76,9 +76,6 @@ open AutomorphicForm NumberField
 
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
 
-theorem isUnitaryChar_one : IsUnitaryChar R K (1 : (AdeleRing R K)ˣ →* ℂˣ) := by
-  intro x; simp
-
 theorem norm_etaFst_unitary {μ : (AdeleRing R K)ˣ →* ℂˣ} (hμ : IsUnitaryChar R K μ)
     (α : (AdeleRing R K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
     (s : ℂ) (x : (AdeleRing R K)ˣ) :

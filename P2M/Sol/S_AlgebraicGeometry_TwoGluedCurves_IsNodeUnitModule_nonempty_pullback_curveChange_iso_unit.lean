@@ -65,8 +65,6 @@ def subMod (W : Y.Opens) : Submodule Γ(Y, W) (Γ(P₁, W) × Γ(P₂, W)) where
   add_mem' := fun {p q} hp hq => hS.add_mem W p q hp hq
   smul_mem' := fun r {p} hp => hS.smul_mem W r p hp
 
-lemma mem_subMod {W : Y.Opens} (p : Γ(P₁, W) × Γ(P₂, W)) : p ∈ subMod hS W ↔ p ∈ S W := Iff.rfl
-
 def subRes {W W' : Y.Opens} (h : W' ≤ W) : subMod hS W →+ subMod hS W' where
   toFun p := ⟨resPair h p.1, hS.res h p.1 p.2⟩
   map_zero' := by
@@ -151,21 +149,6 @@ def sndHom : subModule hS ⟶ P₂ :=
 @[scoped simp] lemma sndHom_app (W : Y.Opens) (m : Γ(subModule hS, W)) :
     (sndHom hS).app W m = (show subMod hS W from m).1.2 := rfl
 
-theorem exists_injective_and_range_eq (S : ∀ W : Y.Opens, Set (Γ(P₁, W) × Γ(P₂, W)))
-    (hS : IsLocalSubmoduleFamily P₁ P₂ S) :
-    ∃ (M : Y.Modules) (j₁ : M ⟶ P₁) (j₂ : M ⟶ P₂), ∀ W : Y.Opens,
-      Function.Injective (fun m : Γ(M, W) => (j₁.app W m, j₂.app W m)) ∧
-      Set.range (fun m : Γ(M, W) => (j₁.app W m, j₂.app W m)) = S W := by
-  refine ⟨subModule hS, fstHom hS, sndHom hS, fun W => ⟨?_, ?_⟩⟩
-  · intro m m' h
-    exact Subtype.ext h
-  · ext p
-    constructor
-    · rintro ⟨m, rfl⟩
-      exact (show subMod hS W from m).2
-    · intro hp
-      exact ⟨(show subMod hS W from ⟨p, hp⟩), rfl⟩
-
 end TwoGluedCurvesSubsheafAux
 p2m_reactivate "P2MW.S_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_pullback_curveChange_iso_unit.TwoGluedCurvesSubsheafAux"
 
@@ -236,28 +219,6 @@ lemma IsFrame.smul_isUnit (hfr : IsFrame m₀) {r : Γ(X, U)} (hr : IsUnit r) : 
   refine (hfr hWU).comp ⟨hr'.mul_left_injective, fun y => ?_⟩
   obtain ⟨r'', hr''⟩ := hr'.exists_left_inv
   exact ⟨y * r'', show y * r'' * X.presheaf.map (homOfLE hWU).op r = y by rw [mul_assoc, hr'', mul_one]⟩
-
-lemma bijective_mulFrame (hfr : IsFrame m₀) (W : U.toScheme.Opens) :
-    Function.Bijective (mulFrame m₀ W) :=
-  hfr (U.ι_image_le W)
-
-lemma isIso_mulFrameHom (hfr : IsFrame m₀) : IsIso (mulFrameHom m₀) := by
-  rw [Scheme.Modules.Hom.isIso_iff_isIso_app]
-  intro W
-  have : IsIso ((forget Ab).map ((mulFrameHom m₀).app W)) :=
-    (isIso_iff_bijective _).mpr (bijective_mulFrame m₀ hfr W)
-  exact isIso_of_reflects_iso _ (forget Ab)
-
-theorem nonempty_pullback_iso_unit (hfr : IsFrame m₀) :
-    Nonempty ((Scheme.Modules.pullback U.ι).obj M ≅ SheafOfModules.unit U.toScheme.ringCatSheaf) := by
-  haveI := isIso_mulFrameHom m₀ hfr
-  exact ⟨((Scheme.Modules.restrictFunctorIsoPullback U.ι).app M).symm ≪≫ (asIso (mulFrameHom m₀)).symm⟩
-
-theorem isInvertible_of_forall_exists_isFrame {Y : Scheme.{u}} {N : Y.Modules}
-    (hN : ∀ y : Y, ∃ (U : Y.Opens) (m₀ : Γ(N, U)), y ∈ U ∧ IsFrame m₀) : Scheme.Modules.IsInvertible N := by
-  refine ⟨fun y => ?_⟩
-  obtain ⟨U, m₀, hyU, hfr⟩ := hN y
-  exact ⟨U, hyU, nonempty_pullback_iso_unit m₀ hfr⟩
 
 end TwoGluedCurvesFrameAux
 p2m_reactivate "P2MW.S_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_pullback_curveChange_iso_unit.TwoGluedCurvesSubsheafAux P2MW.S_AlgebraicGeometry_TwoGluedCurves_IsNodeUnitModule_nonempty_pullback_curveChange_iso_unit.TwoGluedCurvesFrameAux"
@@ -331,9 +292,6 @@ def toFun' (W : (XT).Opens) (r : Γ(unitMod XT, W)) : Γ(XT, W) := r
 
 @[scoped simp] lemma ofFun_toFun' (W : (XT).Opens) (r : Γ(unitMod XT, W)) : ofFun W (toFun' W r) = r := rfl
 lemma ofFun_mul (W : (XT).Opens) (r r' : Γ(XT, W)) : ofFun W (r * r') = r • ofFun W r' := rfl
-lemma ofFun_map {W W' : (XT).Opens} (hW : W' ≤ W) (r : Γ(XT, W)) :
-    (unitMod XT).presheaf.map (homOfLE hW).op (ofFun W r) = ofFun W' ((XT).presheaf.map (homOfLE hW).op r) := rfl
-
 def ures (i : ι) (V : T.Opens) : Γ(T, V) := T.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (u i : Γ(T, ⊤))
 
 lemma nodeCondition_iff (W : (XT).Opens) (i : ι) (f : Γ(C₁T, (i₁T) ⁻¹ᵁ W)) (g : Γ(C₂T, (i₂T) ⁻¹ᵁ W)) :
@@ -363,180 +321,9 @@ lemma nodeCondition_one_one (W : (XT).Opens) (i : ι) :
     NodeCondition x i₁ i₂ p₁ p₂ h 1 W i (1 : Γ(C₁T, (i₁T) ⁻¹ᵁ W)) 1 := by
   rw [nodeCondition_one_iff, map_one, map_one]
 
-lemma nodeLocus_mono (i : ι) {W W' : (XT).Opens} (hW : W' ≤ W) : nl i W' ≤ nl i W :=
-  inf_le_inf (preimage_mono _ (preimage_mono _ hW)) (preimage_mono _ (preimage_mono _ hW))
-
-lemma appLE_fst_res (i : ι) {W W' : (XT).Opens} (hW : W' ≤ W) (f : Γ(C₁T, (i₁T) ⁻¹ᵁ W)) :
-    (σ¹ i).appLE ((i₁T) ⁻¹ᵁ W') (nl i W') inf_le_left
-        ((C₁T).presheaf.map (homOfLE (preimage_mono (i₁T) hW)).op f) =
-      T.presheaf.map (homOfLE (nodeLocus_mono i hW)).op
-        ((σ¹ i).appLE ((i₁T) ⁻¹ᵁ W) (nl i W) inf_le_left f) := by
-  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, Scheme.Hom.map_appLE,
-    Scheme.Hom.appLE_map]
-
-lemma appLE_snd_res (i : ι) {W W' : (XT).Opens} (hW : W' ≤ W) (g : Γ(C₂T, (i₂T) ⁻¹ᵁ W)) :
-    (σ² i).appLE ((i₂T) ⁻¹ᵁ W') (nl i W') inf_le_right
-        ((C₂T).presheaf.map (homOfLE (preimage_mono (i₂T) hW)).op g) =
-      T.presheaf.map (homOfLE (nodeLocus_mono i hW)).op
-        ((σ² i).appLE ((i₂T) ⁻¹ᵁ W) (nl i W) inf_le_right g) := by
-  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, Scheme.Hom.map_appLE,
-    Scheme.Hom.appLE_map]
-
-lemma ures_res (u' : ι → Γ(T, ⊤)ˣ) {V V' : T.Opens} (hV : V' ≤ V) (i : ι) :
-    T.presheaf.map (homOfLE hV).op (ures u' i V) = ures u' i V' := by
-  unfold ures
-  rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]; rfl
-
-lemma unit_res {V V' : T.Opens} (hV : V' ≤ V) (i : ι) :
-    T.presheaf.map (homOfLE hV).op (T.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (u i : Γ(T, ⊤))) =
-      T.presheaf.map (homOfLE (le_top : V' ≤ ⊤)).op (u i : Γ(T, ⊤)) := by
-  rw [← ConcreteCategory.comp_apply, ← Functor.map_comp]; rfl
-
-theorem nodeCondition_res (u' : ι → Γ(T, ⊤)ˣ) (i : ι) {W W' : (XT).Opens} (hW : W' ≤ W)
-    (f : Γ(C₁T, (i₁T) ⁻¹ᵁ W)) (g : Γ(C₂T, (i₂T) ⁻¹ᵁ W))
-    (hfg : NodeCondition x i₁ i₂ p₁ p₂ h u' W i f g) :
-    NodeCondition x i₁ i₂ p₁ p₂ h u' W' i
-      ((C₁T).presheaf.map (homOfLE (preimage_mono (i₁T) hW)).op f)
-      ((C₂T).presheaf.map (homOfLE (preimage_mono (i₂T) hW)).op g) := by
-  rw [nodeCondition_iff] at hfg ⊢
-  rw [appLE_fst_res i hW f, appLE_snd_res i hW g, hfg, map_mul, ures_res]
-
 lemma appLE_congr_hom {Y Z : Scheme.{u}} {f g : Y ⟶ Z} (e : f = g) (U : Z.Opens) (V : Y.Opens)
     (h₁ : V ≤ f ⁻¹ᵁ U) (h₂ : V ≤ g ⁻¹ᵁ U) : f.appLE U V h₁ = g.appLE U V h₂ := by
   subst e; rfl
-
-lemma appLE_fst_app_eq_appLE_snd_app
-    (hν : ∀ i : ι, nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h =
-      nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h)
-    (i : ι) (W : (XT).Opens) (r : Γ(XT, W)) :
-    (σ¹ i).appLE ((i₁T) ⁻¹ᵁ W) (nl i W) inf_le_left ((i₁T).app W r) =
-      (σ² i).appLE ((i₂T) ⁻¹ᵁ W) (nl i W) inf_le_right ((i₂T).app W r) := by
-  rw [← ConcreteCategory.comp_apply, ← ConcreteCategory.comp_apply, ← Scheme.Hom.comp_appLE,
-    ← Scheme.Hom.comp_appLE]
-  rw [appLE_congr_hom (hν i)]
-
-def nodeFamily (W : (XT).Opens) : Set (Γ(P¹, W) × Γ(P², W)) :=
-  {fg | ∀ i : ι, NodeCondition x i₁ i₂ p₁ p₂ h u W i (fn₁ W fg.1) (fn₂ W fg.2)}
-
-lemma nodeFamily_eq (W : (XT).Opens) :
-    nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W =
-      {fg | ∀ i : ι, NodeCondition x i₁ i₂ p₁ p₂ h u W i fg.1 fg.2} := rfl
-
-theorem nodeFamily_res {W W' : (XT).Opens} (hW : W' ≤ W) (p : Γ(P¹, W) × Γ(P², W))
-    (hp : p ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W) :
-    resPair hW p ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W' := by
-  intro i
-  change NodeCondition x i₁ i₂ p₁ p₂ h u W' i (fn₁ W' ((P¹).presheaf.map (homOfLE hW).op p.1))
-    (fn₂ W' ((P²).presheaf.map (homOfLE hW).op p.2))
-  rw [fn₁_map, fn₂_map]
-  exact nodeCondition_res u i hW _ _ (hp i)
-
-theorem nodeFamily_zero (W : (XT).Opens) :
-    (0 : Γ(P¹, W) × Γ(P², W)) ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W := by
-  intro i
-  change NodeCondition x i₁ i₂ p₁ p₂ h u W i (fn₁ W 0) (fn₂ W 0)
-  unfold NodeCondition
-  rw [fn₁_zero, fn₂_zero, map_zero, map_zero, mul_zero]
-
-theorem nodeFamily_add (W : (XT).Opens) (p q : Γ(P¹, W) × Γ(P², W))
-    (hp : p ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W)
-    (hq : q ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W) :
-    p + q ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W := by
-  intro i
-  have hp' := hp i
-  have hq' := hq i
-  change NodeCondition x i₁ i₂ p₁ p₂ h u W i (fn₁ W (p.1 + q.1)) (fn₂ W (p.2 + q.2))
-  unfold NodeCondition at hp' hq' ⊢
-  rw [fn₁_add, fn₂_add, map_add, map_add, mul_add, hp', hq']
-
-theorem nodeFamily_smul
-    (hν : ∀ i : ι, nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h =
-      nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h)
-    (W : (XT).Opens) (r : Γ(XT, W)) (p : Γ(P¹, W) × Γ(P², W))
-    (hp : p ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W) :
-    r • p ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u W := by
-  intro i
-  have hp' := hp i
-  change NodeCondition x i₁ i₂ p₁ p₂ h u W i (fn₁ W (r • p.1)) (fn₂ W (r • p.2))
-  unfold NodeCondition at hp' ⊢
-  rw [fn₁_smul, fn₂_smul, map_mul, map_mul, hp', appLE_fst_app_eq_appLE_snd_app hν i W r]
-  ring
-
-lemma nodeLocus_eq
-    (hν : ∀ i : ι, nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h =
-      nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h)
-    (i : ι) (W : (XT).Opens) : nl i W = ((σ¹ i) ≫ (i₁T)) ⁻¹ᵁ W := by
-  change (σ¹ i) ⁻¹ᵁ ((i₁T) ⁻¹ᵁ W) ⊓ (σ² i) ⁻¹ᵁ ((i₂T) ⁻¹ᵁ W) = _
-  have h1 : (σ¹ i) ⁻¹ᵁ ((i₁T) ⁻¹ᵁ W) = ((σ¹ i) ≫ (i₁T)) ⁻¹ᵁ W := rfl
-  have h2 : (σ² i) ⁻¹ᵁ ((i₂T) ⁻¹ᵁ W) = ((σ² i) ≫ (i₂T)) ⁻¹ᵁ W := rfl
-  rw [h1, h2, ← hν i, inf_idem]
-
-lemma nodeLocus_iSup_le
-    (hν : ∀ i : ι, nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h =
-      nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h)
-    (i : ι) {ι' : Type u} (U : ι' → (XT).Opens) :
-    nl i (iSup U) ≤ ⨆ k, nl i (U k) := by
-  rw [nodeLocus_eq hν, Scheme.Hom.preimage_iSup]
-  refine iSup_le fun k => ?_
-  rw [← nodeLocus_eq hν]
-  exact le_iSup (fun k => nl i (U k)) k
-
-theorem nodeCondition_glue
-    (hν : ∀ i : ι, nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h =
-      nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h)
-    (i : ι) {ι' : Type u} (U : ι' → (XT).Opens)
-    (f : Γ(C₁T, (i₁T) ⁻¹ᵁ (iSup U))) (g : Γ(C₂T, (i₂T) ⁻¹ᵁ (iSup U)))
-    (hloc : ∀ k, NodeCondition x i₁ i₂ p₁ p₂ h u (U k) i
-      ((C₁T).presheaf.map (homOfLE (preimage_mono (i₁T) (le_iSup U k))).op f)
-      ((C₂T).presheaf.map (homOfLE (preimage_mono (i₂T) (le_iSup U k))).op g)) :
-    NodeCondition x i₁ i₂ p₁ p₂ h u (iSup U) i f g := by
-  unfold NodeCondition at hloc ⊢
-  refine TopCat.Sheaf.eq_of_locally_eq' T.sheaf (fun k => nl i (U k)) (nl i (iSup U))
-    (fun k => homOfLE (nodeLocus_mono i (le_iSup U k))) (nodeLocus_iSup_le hν i U) _ _ fun k => ?_
-  have := hloc k
-  rw [appLE_fst_res i (le_iSup U k) f, appLE_snd_res i (le_iSup U k) g] at this
-  change T.presheaf.map _ _ = T.presheaf.map _ _
-  rw [this, map_mul, unit_res u]
-
-theorem nodeFamily_glue
-    (hν : ∀ i : ι, nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h =
-      nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h)
-    {ι' : Type u} (U : ι' → (XT).Opens) (p : Γ(P¹, iSup U) × Γ(P², iSup U))
-    (hp : ∀ k, resPair (le_iSup U k) p ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u (U k)) :
-    p ∈ nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u (iSup U) := by
-  intro i
-  refine nodeCondition_glue u hν i U (fn₁ _ p.1) (fn₂ _ p.2) fun k => ?_
-  rw [← fn₁_map, ← fn₂_map]
-  exact hp k i
-
-theorem isLocalSubmoduleFamily_nodeFamily
-    (hν : ∀ i : ι, nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h =
-      nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h) :
-    IsLocalSubmoduleFamily (P¹) (P²) (nodeFamily (i₁ := i₁) (i₂ := i₂) (p₁ := p₁) (p₂ := p₂) u) where
-  zero_mem := nodeFamily_zero u
-  add_mem := nodeFamily_add u
-  smul_mem := nodeFamily_smul u hν
-  res := nodeFamily_res u
-  glue := nodeFamily_glue u hν
-
-theorem nodeSectionFst_comp_eq_nodeSectionSnd_comp
-    (hnode : ∀ i, (p₁ i).1 ≫ i₁.1 = (p₂ i).1 ≫ i₂.1) (i : ι) :
-    nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h = nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h := by
-  let ν : SchemeHomOver (𝟙 (Spec (.of κ))) x :=
-    ⟨(p₁ i).1 ≫ i₁.1, by rw [Category.assoc, i₁.2, (p₁ i).2]⟩
-  have h1 : nodeSectionFst p₁ h i ≫ curveChange i₁.1 i₁.2 h = rigSection x h ν :=
-    rigSection_curveChange i₁.1 i₁.2 (ε' := p₁ i) (ε := ν) rfl h
-  have h2 : nodeSectionSnd p₂ h i ≫ curveChange i₂.1 i₂.2 h = rigSection x h ν :=
-    rigSection_curveChange i₂.1 i₂.2 (ε' := p₂ i) (ε := ν) (hnode i).symm h
-  rw [h1, h2]
-
-theorem exists_isNodeUnitModule
-    (hnode : ∀ i, (p₁ i).1 ≫ i₁.1 = (p₂ i).1 ≫ i₂.1) :
-    ∃ M : (XT).Modules, IsNodeUnitModule x i₁ i₂ p₁ p₂ h u M := by
-  have hν := nodeSectionFst_comp_eq_nodeSectionSnd_comp (x := x) (i₁ := i₁) (i₂ := i₂) (h := h) hnode
-  obtain ⟨M, j₁, j₂, hj⟩ := TwoGluedCurvesSubsheafAux.exists_injective_and_range_eq _
-    (isLocalSubmoduleFamily_nodeFamily u hν)
-  exact ⟨M, j₁, j₂, fun W => hj W⟩
 
 section Conductor
 

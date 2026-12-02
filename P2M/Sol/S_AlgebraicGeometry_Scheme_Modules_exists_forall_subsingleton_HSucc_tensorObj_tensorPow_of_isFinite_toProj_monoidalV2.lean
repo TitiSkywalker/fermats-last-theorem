@@ -42,8 +42,6 @@ def fam (𝓕 : X.Modules) : ℕ → OModulePresheaf f
   | 0 => OModulePresheaf.ofModules f 𝓕
   | _ + 1 => OModulePresheaf.zero f
 
-theorem fam_zero (𝓕 : X.Modules) : fam f 𝓕 0 = OModulePresheaf.ofModules f 𝓕 := rfl
-
 theorem fam_succ (𝓕 : X.Modules) (n : ℕ) : fam f 𝓕 (n + 1) = OModulePresheaf.zero f := rfl
 
 scoped instance fam_succ_subsingleton (𝓕 : X.Modules) (n : ℕ) (U : X.Opens) : Subsingleton ((fam f 𝓕 (n + 1)).obj U) := by

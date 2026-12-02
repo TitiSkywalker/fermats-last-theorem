@@ -141,27 +141,6 @@ namespace SCsaAux
 noncomputable abbrev cyc {G : Type*} [Group G] (W₀ : G → ℂ) : Submodule ℂ (G → ℂ) :=
   Submodule.span ℂ (Set.range fun h : G => fun g : G => W₀ (g * h))
 
-theorem law_of_mem_cyc {G : Type*} [Group G] {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → ℂ)
-    (hlaw : ∀ (x : X) (g : G), W₀ (n x * g) = ψ x * W₀ g) :
-    ∀ W ∈ cyc W₀, ∀ (x : X) (g : G), W (n x * g) = ψ x * W g := by
-  intro W hW
-  induction hW using Submodule.span_induction with
-  | mem W' hW' =>
-    obtain ⟨h, rfl⟩ := hW'
-    intro x g
-    show W₀ (n x * g * h) = ψ x * W₀ (g * h)
-    rw [mul_assoc, hlaw]
-  | zero => intro x g; simp
-  | add W₁ W₂ _ _ ih₁ ih₂ =>
-    intro x g
-    simp only [Pi.add_apply]
-    rw [ih₁, ih₂, mul_add]
-  | smul a W' _ ih =>
-    intro x g
-    simp only [Pi.smul_apply, smul_eq_mul]
-    rw [ih]
-    ring
-
 private theorem _root_.SCsaAux.smooth_of_mem_cyc {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     (W₀ : G → ℂ) (K₀ : Subgroup G) (hK₀ : IsOpen (K₀ : Set G))
     (hfix : ∀ k ∈ K₀, ∀ g : G, W₀ (g * k) = W₀ g) :
@@ -228,207 +207,9 @@ private theorem _root_.SCsaAux.isAddHaarMeasure_selfDualHaarAt (K : Type) [Field
 p2m_export "SCsaAux" "isAddHaarMeasure_selfDualHaarAt"
 end SCsaAux
 
-theorem SCsa.SC7 (p : HeightOneSpectrum (𝓞 ℚ))
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ) (hΦ₂ : IsLocallyConstant Φ₂ ∧ HasCompactSupport Φ₂) :
-    letI := localGLBorel ℚ p
-    haveI := borelSpace_localGLBorel ℚ p
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure]
-      (μN₂ : Measure ↥(unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN₂.IsHaarMeasure],
-    ∃ cU : ℝ, 0 < cU ∧ ∀ (Ψ : (Fin 2 → p.adicCompletion ℚ) → ℂ), IsLocallyConstant Ψ → HasCompactSupport Ψ →
-      ∀ (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ), IsLocallyConstant χa → IsLocallyConstant χb →
-      ∀ (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ),
-      ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∀ (s : ℂ),
-        Integrable (fun q : GL (Fin 2) (p.adicCompletion ℚ) × (p.adicCompletion ℚ)ˣ =>
-            Ψ ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) *
-                (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) *
-                ((χa (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-                ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + 1 / 2) *
-              (ω (Valued.v (q.2 : p.adicCompletion ℚ)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) *
-                w (diagOne q.2 * q.1) * ((χb q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)))
-          (μ₂.prod (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) →
-        ∫ h, ((fun (Ψ : (Fin 2 → (p.adicCompletion ℚ)) → ℂ) (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-              (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (h : GL (Fin 2) (p.adicCompletion ℚ)) =>
-            ((χa (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-              ∫ t : (p.adicCompletion ℚ)ˣ,
-                ω (Valued.v (t : (p.adicCompletion ℚ)))⁻¹ (Valued.v (t : (p.adicCompletion ℚ)) * Valued.v ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))) *
-                  (∫ y : (p.adicCompletion ℚ), Ψ (fun j : Fin 2 => (t : (p.adicCompletion ℚ)) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) *
-                      NumberField.StandardAddChar.psiLocal ℚ p ((t : (p.adicCompletion ℚ))⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-                  ((χa t : ℂˣ) : ℂ) * (((χb t : ℂˣ) : ℂ))⁻¹ ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) Ψ χa χb ω h) *
-            (w h * (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) *
-            ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s
-          ∂(μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂)) =
-          cU * ∫ g, Ψ ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) *
-                (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) *
-                ((χa (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) *
-                ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s + 1 / 2) *
-              (∫ y : (p.adicCompletion ℚ)ˣ,
-                ω (Valued.v (y : (p.adicCompletion ℚ))) (Valued.v ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))) *
-                  w (diagOne y * g) * ((χb y : ℂˣ) : ℂ) * ((modulus (y : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s - 1 / 2)
-                ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∂μ₂ := by
-  intro μ₂ _ μN₂ _
-  letI : MeasurableSpace (GL (Fin 2) (p.adicCompletion ℚ)) := localGLBorel ℚ p
-  haveI := borelSpace_localGLBorel ℚ p
-  letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  haveI : (selfDualHaarAt ℚ p).IsAddHaarMeasure := SCsaAux.isAddHaarMeasure_selfDualHaarAt ℚ p
-  obtain ⟨c, hc, hU⟩ :=
-    LanglandsTunnell.RankinSelberg.exists_pos_forall_integral_weightedGodementWhittaker2_mul_row_eq_mul_integral_row_mul_row_mul_weightedTorusZeta
-      p μ₂ μN₂ (selfDualHaarAt ℚ p)
-  refine ⟨c, hc, fun Ψ hΨ hΨc χa χb hχa hχb ω w hw s hint => ?_⟩
-
-  obtain ⟨-, hKopen⟩ := AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN
-  have hwlc : IsLocallyConstant w :=
-    SCsaAux.isLocallyConstant_of_rightSmooth w (SCsaAux.smooth_of_mem_cyc w₂base _ hKopen hw₂K w hw)
-  have hwlaw : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w (unipotentGL2 x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w g := by
-    intro x g
-    have : (unipotentGL2 x : GL (Fin 2) (p.adicCompletion ℚ)) = unipotent x := Units.ext rfl
-    rw [this]
-    exact SCsaAux.law_of_mem_cyc w₂base unipotent _ hw₂law w hw x g
-  have hΦ₂r : IsLocallyConstant (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) :=
-    hΦ₂.1.comp_continuous ((continuous_apply 0).prodMk (continuous_apply 1))
-  have h := hU w hwlc hwlaw ![χa, χb] (by intro i; fin_cases i <;> simpa) Ψ ⟨hΨ, hΨc⟩
-    (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) hΦ₂r ω s
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at h
-  exact (h hint).2
-
 namespace SCsaAux
 
-open Topology Filter in
-
-theorem exists_ball_subset_of_mem_nhds (p : HeightOneSpectrum (𝓞 ℚ)) {x₀ : p.adicCompletion ℚ}
-    {s : Set (p.adicCompletion ℚ)} (hs : s ∈ 𝓝 x₀) :
-    ∃ n : ℕ, ∀ y : p.adicCompletion ℚ, Valued.v (y - x₀) ≤ WithZero.exp (-(n : ℤ)) → y ∈ s := by
-  obtain ⟨γ, hγ⟩ := Valued.mem_nhds.mp hs
-  have key : ∀ y : p.adicCompletion ℚ,
-      Valued.v.restrict (y - x₀) < γ.1 ↔ Valued.v (y - x₀) < MonoidWithZeroHom.ValueGroup₀.embedding γ.1 :=
-    fun y => Valuation.restrict_lt_iff_lt_embedding _
-  have hne : MonoidWithZeroHom.ValueGroup₀.embedding γ.1 ≠ (0 : WithZero (Multiplicative ℤ)) :=
-    (map_ne_zero MonoidWithZeroHom.ValueGroup₀.embedding).mpr γ.ne_zero
-  obtain ⟨m, hm⟩ : ∃ m : ℤ, MonoidWithZeroHom.ValueGroup₀.embedding γ.1 =
-      (WithZero.exp m : WithZero (Multiplicative ℤ)) :=
-    ⟨_, (WithZero.exp_log hne).symm⟩
-  refine ⟨(-m).toNat + 1, fun y hy => hγ ?_⟩
-  show Valued.v.restrict (y - x₀) < γ.1
-  rw [key, hm]
-  refine lt_of_le_of_lt hy ?_
-  rw [WithZero.exp_lt_exp]
-  have : -m ≤ ((-m).toNat : ℤ) := Int.self_le_toNat (-m)
-  push_cast
-  omega
-
-open Topology Filter in
-
-theorem exists_ball_subset_of_mem_nhds_units (p : HeightOneSpectrum (𝓞 ℚ)) {s : Set (p.adicCompletion ℚ)ˣ}
-    (hs : s ∈ 𝓝 (1 : (p.adicCompletion ℚ)ˣ)) :
-    ∃ n : ℕ, ∀ u : (p.adicCompletion ℚ)ˣ, Valued.v ((u : p.adicCompletion ℚ) - 1) ≤ WithZero.exp (-(n : ℤ)) → u ∈ s := by
-  rw [Units.isEmbedding_val₀.isInducing.nhds_eq_comap, Filter.mem_comap] at hs
-  obtain ⟨t, ht, hts⟩ := hs
-  rw [Units.val_one] at ht
-  obtain ⟨n, hn⟩ := exists_ball_subset_of_mem_nhds p ht
-  exact ⟨n, fun u hu => hts (hn u hu)⟩
-
-theorem exists_depth_of_isLocallyConstant (p : HeightOneSpectrum (𝓞 ℚ)) (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (hχ : IsLocallyConstant χ) :
-    ∃ n : ℕ, ∀ u : (p.adicCompletion ℚ)ˣ, Valued.v ((u : p.adicCompletion ℚ) - 1) ≤ WithZero.exp (-(n : ℤ)) → χ u = 1 := by
-  have hopen : IsOpen (χ ⁻¹' {1}) := hχ.isOpen_fiber 1
-  have hmem : (χ ⁻¹' {1}) ∈ nhds (1 : (p.adicCompletion ℚ)ˣ) := hopen.mem_nhds (by simp)
-  obtain ⟨n, hn⟩ := exists_ball_subset_of_mem_nhds_units p hmem
-  exact ⟨n, fun u hu => hn u hu⟩
-
 end SCsaAux
-
-theorem SCsa.SC4 (p : HeightOneSpectrum (𝓞 ℚ))
-    (θ₀ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (hw₂ne : w₂base ≠ 0)
-    (hw₂irr : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      w ≠ 0 → w₂base ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w (g * h)))
-    (hw₂adm : ∀ U : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)), IsOpen (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) →
-      ∃ B : Finset (GL (Fin 2) (p.adicCompletion ℚ) → ℂ),
-        ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-          (∀ k ∈ U, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w (g * k) = w g) →
-            w ∈ Submodule.span ℂ (B : Set (GL (Fin 2) (p.adicCompletion ℚ) → ℂ)))
-    (hcentral : ∀ (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = ((θ₀ z : ℂˣ) : ℂ) * w₂base g)
-    (wJ : GL (Fin 2) (p.adicCompletion ℚ)) (hwJ : (wJ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; -1, 0])
-    (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (hχ : IsLocallyConstant χ)
-    (E₀ : ℂ) (e₀ : ℤ)
-(hfe : letI := localBorel ℚ p
-      ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ (P Pd : Polynomial ℂ) (m md : ℤ) (σ₀ σ₁ : ℝ),
-        (∀ s : ℂ, σ₀ < s.re →
-          Integrable (fun y : (p.adicCompletion ℚ)ˣ =>
-            w (diagOne y) * ((χ y : ℂˣ) : ℂ) * ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2))
-            (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∧
-        (∀ s : ℂ, σ₀ < s.re →
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-              w (diagOne y) * ((χ y : ℂˣ) : ℂ) * ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-            (Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s) * P.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s))) ∧
-        (∀ s : ℂ, s.re < σ₁ →
-          Integrable (fun y : (p.adicCompletion ℚ)ˣ =>
-            w (diagOne y * wJ) * (((χ y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-              ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 - s))
-            (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∧
-        (∀ s : ℂ, s.re < σ₁ →
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-              w (diagOne y * wJ) * (((χ y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-                ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 - s)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-            (Ideal.absNorm p.asIdeal : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s))) ∧
-        (∀ s : ℂ,
-          (Ideal.absNorm p.asIdeal : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) =
-            (E₀ * (Ideal.absNorm p.asIdeal : ℂ) ^ ((e₀ : ℂ) * s)) *
-              ((Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s) * P.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)))))
-    (hcusp : ∀ v ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ N₀ : ℤ, ∀ y : (p.adicCompletion ℚ)ˣ, Valued.v (y : (p.adicCompletion ℚ)) ≤ WithZero.exp N₀ → v (diagOne y) = 0) :
-    ∀ m : ℤ, ∃ v ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      (∀ a : (p.adicCompletion ℚ)ˣ, v (diagOne a) = (((χ a : ℂˣ) : ℂ))⁻¹ * (if Valued.v (a : p.adicCompletion ℚ) = WithZero.exp (-m) then (1 : ℂ) else 0)) ∧
-      (∀ a : (p.adicCompletion ℚ)ˣ, v (diagOne a * wJ) =
-        E₀ * (Ideal.absNorm p.asIdeal : ℂ) ^ (((e₀ : ℤ) : ℂ) / 2) * ((χ a : ℂˣ) : ℂ) * ((θ₀ a : ℂˣ) : ℂ) *
-          (if Valued.v (a : p.adicCompletion ℚ) = WithZero.exp (-(e₀ - m)) then (1 : ℂ) else 0)) := by
-  classical
-  intro m
-
-  obtain ⟨M, hM⟩ := SCsaAux.exists_depth_of_isLocallyConstant p χ hχ
-
-  obtain ⟨f, hf⟩ : ∃ f : (p.adicCompletion ℚ)ˣ → ℂ, f = fun a =>
-      (((χ a : ℂˣ) : ℂ))⁻¹ * (if Valued.v (a : p.adicCompletion ℚ) = WithZero.exp (-m) then (1 : ℂ) else 0) := ⟨_, rfl⟩
-  have hf₀ : ∀ y : (p.adicCompletion ℚ)ˣ,
-      WithZero.exp (-m) < Valued.v (y : p.adicCompletion ℚ) ∨ Valued.v (y : p.adicCompletion ℚ) < WithZero.exp (-m) → f y = 0 := by
-    intro y hy
-    have hne : Valued.v (y : p.adicCompletion ℚ) ≠ WithZero.exp (-m) := by
-      rcases hy with h | h
-      · exact ne_of_gt h
-      · exact ne_of_lt h
-    rw [hf]
-    simp only [if_neg hne, mul_zero]
-  have hf₁ : ∀ y u : (p.adicCompletion ℚ)ˣ, Valued.v (u : p.adicCompletion ℚ) = 1 →
-      Valued.v ((u : p.adicCompletion ℚ) - 1) ≤ WithZero.exp (-(M : ℤ)) → f (y * u) = f y := by
-    intro y u hu1 hu
-    have hv : Valued.v (((y * u : (p.adicCompletion ℚ)ˣ)) : p.adicCompletion ℚ) = Valued.v (y : p.adicCompletion ℚ) := by
-      rw [Units.val_mul, Valuation.map_mul, hu1, mul_one]
-    rw [hf]
-    simp only [hv, map_mul, hM u hu, mul_one]
-  obtain ⟨v, hvV, hvK⟩ :=
-    AutomorphicForm.WhittakerModel.exists_mem_span_forall_diagOne_eq_of_shell_window_of_localLevelOne p N hN w₂base
-      hw₂law hw₂K hw₂ne hw₂irr f m m M hf₀ hf₁
-  have hvK' : ∀ a : (p.adicCompletion ℚ)ˣ, v (diagOne a) =
-      (((χ a : ℂˣ) : ℂ))⁻¹ * (if Valued.v (a : p.adicCompletion ℚ) = WithZero.exp (-m) then (1 : ℂ) else 0) := by
-    intro a; rw [hvK a, hf]
-  refine ⟨v, hvV, hvK', ?_⟩
-  exact LanglandsTunnell.RankinSelberg.forall_apply_diagOne_mul_weylJ_eq_of_apply_diagOne_eq_inv_mul_indicator_shell_of_cuspidal
-    p θ₀ N hN w₂base hw₂law hw₂K hw₂ne hw₂irr hw₂adm hcentral wJ hwJ χ hχ E₀ e₀ hfe hcusp m v hvV hvK'
 
 theorem SCsa.SC7v4 (p : HeightOneSpectrum (𝓞 ℚ)) :
     letI := localGLBorel ℚ p
@@ -513,9 +294,6 @@ theorem translate_mem_cyc (W₀ : G → ℂ) {W : G → ℂ} (hW : W ∈ cyc W�
     rw [this]
     exact Submodule.smul_mem _ a ihx
 
-theorem self_translate_mem_cyc (W₀ : G → ℂ) (h : G) : (fun g => W₀ (g * h)) ∈ cyc W₀ :=
-  Submodule.subset_span ⟨h, rfl⟩
-
 private theorem _root_.TorusMultOneSA.law_of_mem_cyc {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → ℂ)
     (hlaw : ∀ (x : X) (g : G), W₀ (n x * g) = ψ x * W₀ g) :
     ∀ W ∈ cyc W₀, ∀ (x : X) (g : G), W (n x * g) = ψ x * W g := by
@@ -580,50 +358,7 @@ section GL2
 
 variable {F : Type*} [Field F]
 
-theorem unipotent_val (x : F) :
-    ((unipotent x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = !![1, x; 0, 1] := rfl
-
-theorem unipotent_add (x y : F) : unipotent (x + y) = unipotent x * unipotent y := by
-  apply Units.ext
-  simp only [Units.val_mul, unipotent_val]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] ; ring
-
-theorem unipotent_zero : (unipotent (0 : F)) = 1 := by
-  apply Units.ext
-  simp only [unipotent_val, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem unipotent_inv (x : F) : (unipotent x)⁻¹ = unipotent (-x) := by
-  symm
-  apply eq_inv_of_mul_eq_one_left
-  rw [← unipotent_add, neg_add_cancel, unipotent_zero]
-
-theorem diagOne_val (y : Fˣ) :
-    ((diagOne y : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) = Matrix.diagonal ![(y : F), 1] := rfl
-
-theorem diagOne_mul_unipotent (y : Fˣ) (x : F) :
-    diagOne y * unipotent x = unipotent ((y : F) * x) * diagOne y := by
-  apply Units.ext
-  simp only [Units.val_mul, unipotent_val, diagOne_val]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
-
 variable [TopologicalSpace F] [IsTopologicalRing F]
-
-theorem continuous_unipotent : Continuous (unipotent : F → GL (Fin 2) F) := by
-  have hval : Continuous fun x : F => ((unipotent x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
-    refine continuous_matrix fun i j => ?_
-    simp only [unipotent_val]
-    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
-  refine Units.continuous_iff.2 ⟨hval, ?_⟩
-  have h : (fun x : F => ((unipotent x)⁻¹ : GL (Fin 2) F).val) =
-      fun x : F => ((unipotent (-x) : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
-    funext x; rw [unipotent_inv]
-  show Continuous fun x : F => ((unipotent x)⁻¹ : GL (Fin 2) F).val
-  rw [h]
-  exact hval.comp continuous_neg
 
 variable [ContinuousInv₀ F]
 
@@ -664,14 +399,6 @@ theorem valued_varpi_zpow (m : ℤ) : Valued.v (varpi p ^ m) = WithZero.exp (-m)
   rw [map_zpow₀, valued_varpi, ← WithZero.exp_zsmul]
   congr 1
   simp
-
-theorem valued_varpi_pow (n : ℕ) : Valued.v (varpi p ^ n) = WithZero.exp (-(n : ℤ)) := by
-  rw [← zpow_natCast, valued_varpi_zpow]
-
-theorem natCast_natGenerator : ((natGenerator p : ℕ) : F) = varpi p := by
-  rw [varpi, map_natCast]
-
-theorem primesEquiv_val : ((primesEquiv p : Nat.Primes) : ℕ) = natGenerator p := rfl
 
 theorem psiLocal_eq_one_iff (s : F) :
     NumberField.StandardAddChar.psiLocal ℚ p s = 1 ↔ Valued.v s ≤ 1 := by
@@ -723,44 +450,6 @@ theorem psiLocal_eq_one_iff (s : F) :
     exact NumberField.StandardAddChar.psiV_eq_one_of_mem_integers p
       ((HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ p).mpr h)
 
-theorem exists_ball_subset_of_mem_nhds {x₀ : F} {s : Set F} (hs : s ∈ 𝓝 x₀) :
-    ∃ n : ℕ, ∀ y : F, Valued.v (y - x₀) ≤ WithZero.exp (-(n : ℤ)) → y ∈ s := by
-  obtain ⟨γ, hγ⟩ := Valued.mem_nhds.mp hs
-  have key : ∀ y : F,
-      Valued.v.restrict (y - x₀) < γ.1 ↔ Valued.v (y - x₀) < MonoidWithZeroHom.ValueGroup₀.embedding γ.1 :=
-    fun y => Valuation.restrict_lt_iff_lt_embedding _
-  have hne : MonoidWithZeroHom.ValueGroup₀.embedding γ.1 ≠ (0 : WithZero (Multiplicative ℤ)) :=
-    (map_ne_zero MonoidWithZeroHom.ValueGroup₀.embedding).mpr γ.ne_zero
-  obtain ⟨m, hm⟩ : ∃ m : ℤ, MonoidWithZeroHom.ValueGroup₀.embedding γ.1 =
-      (WithZero.exp m : WithZero (Multiplicative ℤ)) :=
-    ⟨_, (WithZero.exp_log hne).symm⟩
-  refine ⟨(-m).toNat + 1, fun y hy => hγ ?_⟩
-  show Valued.v.restrict (y - x₀) < γ.1
-  rw [key, hm]
-  refine lt_of_le_of_lt hy ?_
-  rw [WithZero.exp_lt_exp]
-  have : -m ≤ ((-m).toNat : ℤ) := Int.self_le_toNat (-m)
-  push_cast
-  omega
-
-theorem exists_ball_subset_of_mem_nhds_units {s : Set Fˣ} (hs : s ∈ 𝓝 (1 : Fˣ)) :
-    ∃ n : ℕ, ∀ u : Fˣ, Valued.v ((u : F) - 1) ≤ WithZero.exp (-(n : ℤ)) → u ∈ s := by
-  rw [Units.isEmbedding_val₀.isInducing.nhds_eq_comap, Filter.mem_comap] at hs
-  obtain ⟨t, ht, hts⟩ := hs
-  rw [Units.val_one] at ht
-  obtain ⟨n, hn⟩ := exists_ball_subset_of_mem_nhds p ht
-  exact ⟨n, fun u hu => hts (hn u hu)⟩
-
-theorem valued_eq_one_of_valued_sub_one_lt {x : F} (hx : Valued.v (x - 1) < 1) : Valued.v x = 1 := by
-  have := Valuation.map_one_add_of_lt Valued.v hx
-  rwa [show (1 : F) + (x - 1) = x by ring] at this
-
-theorem exp_neg_natCast_lt_one {n : ℕ} (hn : 1 ≤ n) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) < 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-
-theorem exp_neg_natCast_le_one (n : ℕ) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) ≤ 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
-
 end Local
 
 section KirillovF
@@ -775,118 +464,11 @@ variable (w₀ : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
   (hlaw : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
     w₀ (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₀ g)
 
-include hlaw in
-
-theorem apply_diagOne_eq_zero_of_le {w : G₂ → ℂ} (hw : w ∈ cyc w₀)
-    {k : ℕ} (hk : ∀ x : F, Valued.v x ≤ WithZero.exp (-(k : ℤ)) → ∀ g : G₂, w (g * unipotent x) = w g)
-    (y : Fˣ) (hy : WithZero.exp ((k : ℤ) + 1) ≤ Valued.v (y : F)) : w (diagOne y) = 0 := by
-  have hy0 : Valued.v (y : F) ≠ 0 := (Valuation.ne_zero_iff _).mpr y.ne_zero
-  obtain ⟨e, he⟩ : ∃ e : ℤ, Valued.v (y : F) = WithZero.exp e := ⟨_, (WithZero.exp_log hy0).symm⟩
-  set x : F := ((y : F))⁻¹ * (varpi p)⁻¹ with hxdef
-  have hx : Valued.v x ≤ WithZero.exp (-(k : ℤ)) := by
-    rw [he, WithZero.exp_le_exp] at hy
-    rw [hxdef, Valuation.map_mul, map_inv₀, map_inv₀, valued_varpi, he, ← WithZero.exp_neg, ← WithZero.exp_neg,
-      ← WithZero.exp_add, WithZero.exp_le_exp]
-    omega
-  have h1 := hk x hx (diagOne y)
-  rw [diagOne_mul_unipotent, law_of_mem_cyc w₀ unipotent ψ hlaw w hw] at h1
-  have hyx : (y : F) * x = (varpi p)⁻¹ := by
-    rw [hxdef, ← mul_assoc, mul_inv_cancel₀ y.ne_zero, one_mul]
-  rw [hyx] at h1
-  have hne : ψ (varpi p)⁻¹ ≠ 1 := by
-    rw [Ne, psiLocal_eq_one_iff, map_inv₀, valued_varpi, ← WithZero.exp_neg, ← WithZero.exp_zero,
-      WithZero.exp_le_exp]
-    omega
-  have h2 : (ψ (varpi p)⁻¹ - 1) * w (diagOne y) = 0 := by rw [sub_mul, one_mul, h1, sub_self]
-  exact (mul_eq_zero.mp h2).resolve_left (sub_ne_zero.mpr hne)
-
-theorem exists_stabilizers (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (hK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : G₂, w₀ (g * k) = w₀ g)
-    {w : G₂ → ℂ} (hw : w ∈ cyc w₀) :
-    (∃ k : ℕ, ∀ x : F, Valued.v x ≤ WithZero.exp (-(k : ℤ)) → ∀ g : G₂, w (g * unipotent x) = w g) ∧
-    (∃ m₁ : ℕ, 1 ≤ m₁ ∧ ∀ u : Fˣ, Valued.v ((u : F) - 1) ≤ WithZero.exp (-(m₁ : ℤ)) →
-      ∀ g : G₂, w (g * diagOne u) = w g) := by
-  obtain ⟨-, hKopen⟩ := AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN
-  obtain ⟨U, hUopen, hU⟩ := smooth_of_mem_cyc w₀ (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N) hKopen hK w hw
-  constructor
-  · have hmem : (unipotent : F → _) ⁻¹' (U : Set G₂) ∈ 𝓝 (0 : F) := by
-      refine (hUopen.preimage continuous_unipotent).mem_nhds ?_
-      show unipotent (0 : F) ∈ U
-      rw [unipotent_zero]; exact U.one_mem
-    obtain ⟨k, hk⟩ := exists_ball_subset_of_mem_nhds p hmem
-    exact ⟨k, fun x hx g => hU _ (hk x (by simpa using hx)) g⟩
-  · have hmem : (diagOne : Fˣ → _) ⁻¹' (U : Set G₂) ∈ 𝓝 (1 : Fˣ) := by
-      refine (hUopen.preimage continuous_diagOne).mem_nhds ?_
-      show diagOne (1 : Fˣ) ∈ U
-      rw [map_one]; exact U.one_mem
-    obtain ⟨m₁, hm₁⟩ := exists_ball_subset_of_mem_nhds_units p hmem
-    refine ⟨max m₁ 1, le_max_right _ _, fun u hu g => hU _ (hm₁ u ?_) g⟩
-    exact hu.trans (by rw [WithZero.exp_le_exp]; omega)
-
 end KirillovF
 
 end TorusMultOneSA
 
 end
-
-open UnramifiedWhittaker in
-
-theorem SCsa.exists_uniform_kirillov_window (p : HeightOneSpectrum (𝓞 ℚ))
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (hcusp : ∀ v ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ N₀ : ℤ, ∀ y : (p.adicCompletion ℚ)ˣ, Valued.v (y : (p.adicCompletion ℚ)) ≤ WithZero.exp N₀ → v (diagOne y) = 0) :
-    ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ n₁ n₀ : ℤ, ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤, ∀ y : (p.adicCompletion ℚ)ˣ,
-        w (diagOne y * k) ≠ 0 →
-          WithZero.exp n₁ ≤ Valued.v (y : p.adicCompletion ℚ) ∧ Valued.v (y : p.adicCompletion ℚ) ≤ WithZero.exp n₀ := by
-  classical
-  intro w hw
-
-  obtain ⟨-, hKNopen⟩ := AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN
-  obtain ⟨U, hUo, hU⟩ := TorusMultOneSA.smooth_of_mem_cyc w₂base _ hKNopen hw₂K w hw
-  obtain ⟨hK0c, -⟩ := AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p ⊤ top_ne_bot
-  have hcover : (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ : Set (GL (Fin 2) (p.adicCompletion ℚ))) ⊆
-      ⋃ t : GL (Fin 2) (p.adicCompletion ℚ), (fun u => t * u) '' (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) :=
-    fun k _ => Set.mem_iUnion.mpr ⟨k, ⟨1, U.one_mem, mul_one k⟩⟩
-  obtain ⟨T, hT⟩ := hK0c.elim_finite_subcover _ (fun t => isOpenMap_mul_left t _ hUo) hcover
-
-  have hwin : ∀ t : GL (Fin 2) (p.adicCompletion ℚ), ∃ n₁ n₀ : ℤ, ∀ y : (p.adicCompletion ℚ)ˣ,
-      w (diagOne y * t) ≠ 0 →
-        WithZero.exp n₁ ≤ Valued.v (y : p.adicCompletion ℚ) ∧ Valued.v (y : p.adicCompletion ℚ) ≤ WithZero.exp n₀ := by
-    intro t
-    have htV := TorusMultOneSA.translate_mem_cyc w₂base hw t
-    obtain ⟨⟨kk, hkk⟩, -⟩ := TorusMultOneSA.exists_stabilizers p w₂base N hN hw₂K htV
-    obtain ⟨N₀, hN₀⟩ := hcusp _ htV
-    refine ⟨N₀ + 1, (kk : ℤ), fun y hy => ?_⟩
-    have hy0 : Valued.v (y : p.adicCompletion ℚ) ≠ 0 := (Valuation.ne_zero_iff _).mpr y.ne_zero
-    obtain ⟨d, hd⟩ : ∃ d : ℤ, Valued.v (y : p.adicCompletion ℚ) = WithZero.exp d := ⟨_, (WithZero.exp_log hy0).symm⟩
-    rw [hd, WithZero.exp_le_exp, WithZero.exp_le_exp]
-    constructor
-    · by_contra h
-      exact hy (hN₀ y (by rw [hd, WithZero.exp_le_exp]; omega))
-    · by_contra h
-      exact hy (TorusMultOneSA.apply_diagOne_eq_zero_of_le p w₂base hw₂law htV hkk y
-        (by rw [hd, WithZero.exp_le_exp]; omega))
-  choose n₁ n₀ hn using hwin
-
-  refine ⟨-(∑ t ∈ T, |n₁ t|), ∑ t ∈ T, |n₀ t|, fun k hk y hy => ?_⟩
-  obtain ⟨t, htT, hkt⟩ : ∃ t ∈ T, k ∈ (fun u => t * u) '' (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) := by
-    simpa only [Set.mem_iUnion, exists_prop] using hT hk
-  obtain ⟨u, hu, rfl⟩ := hkt
-  have hrew : w (diagOne y * (t * u)) = w (diagOne y * t) := by rw [← mul_assoc]; exact hU u hu _
-  rw [hrew] at hy
-  obtain ⟨h1, h2⟩ := hn t y hy
-  have hb1 : |n₁ t| ≤ ∑ t ∈ T, |n₁ t| := Finset.single_le_sum (f := fun t => |n₁ t|) (fun _ _ => abs_nonneg _) htT
-  have hb2 : |n₀ t| ≤ ∑ t ∈ T, |n₀ t| := Finset.single_le_sum (f := fun t => |n₀ t|) (fun _ _ => abs_nonneg _) htT
-  have ha1 := neg_abs_le (n₁ t)
-  have ha2 := le_abs_self (n₀ t)
-  constructor
-  · exact le_trans (WithZero.exp_le_exp.mpr (by omega)) h1
-  · exact le_trans h2 (WithZero.exp_le_exp.mpr (by omega))
 
 namespace SCsaAux
 
@@ -921,223 +503,7 @@ theorem exists_uniform_scale (p : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ)
   · rw [Set.indicator_of_notMem (show (v + δ) j ∉ {x | Valued.v (x - c j) ≤ WithZero.exp N} from fun h => hm (hiff.mp h)),
       Set.indicator_of_notMem (show v j ∉ {x | Valued.v (x - c j) ≤ WithZero.exp N} from hm)]
 
-theorem integral_mul_psiLocal_eq_zero_of_invariant (p : HeightOneSpectrum (𝓞 ℚ))
-    (f : p.adicCompletion ℚ → ℂ) (c : p.adicCompletion ℚ) (m : ℤ)
-    (hf : ∀ y δ : p.adicCompletion ℚ, Valued.v δ ≤ WithZero.exp m → f (y + δ) = f y)
-    (hc : WithZero.exp (1 - m) ≤ Valued.v c) :
-    letI := localBorel ℚ p
-    ∫ y, f y * NumberField.StandardAddChar.psiLocal ℚ p (c * y) ∂(selfDualHaarAt ℚ p) = 0 := by
-  letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI : (selfDualHaarAt ℚ p).IsAddHaarMeasure := isAddHaarMeasure_selfDualHaarAt ℚ p
-  have hc0 : c ≠ 0 := by
-    intro h; rw [h, Valuation.map_zero] at hc; exact WithZero.exp_ne_zero (le_antisymm hc zero_le')
-  set δ₀ : p.adicCompletion ℚ := c⁻¹ * (TorusMultOneSA.varpi p)⁻¹ with hδ₀
-  have hδ₀v : Valued.v δ₀ ≤ WithZero.exp m := by
-    have hvc : Valued.v c ≠ 0 := (Valuation.ne_zero_iff _).mpr hc0
-    obtain ⟨e, he⟩ : ∃ e : ℤ, Valued.v c = WithZero.exp e := ⟨_, (WithZero.exp_log hvc).symm⟩
-    rw [he, WithZero.exp_le_exp] at hc
-    rw [hδ₀, Valuation.map_mul, map_inv₀, map_inv₀, he, TorusMultOneSA.valued_varpi, ← WithZero.exp_neg, ← WithZero.exp_neg,
-      ← WithZero.exp_add, WithZero.exp_le_exp]
-    omega
-  have hψ : NumberField.StandardAddChar.psiLocal ℚ p (c * δ₀) ≠ 1 := by
-    rw [hδ₀, ← mul_assoc, mul_inv_cancel₀ hc0, one_mul, Ne, TorusMultOneSA.psiLocal_eq_one_iff, map_inv₀,
-      TorusMultOneSA.valued_varpi, ← WithZero.exp_neg, ← WithZero.exp_zero, WithZero.exp_le_exp]
-    omega
-  have key : (∫ y, f y * NumberField.StandardAddChar.psiLocal ℚ p (c * y) ∂(selfDualHaarAt ℚ p)) =
-      NumberField.StandardAddChar.psiLocal ℚ p (c * δ₀) *
-        ∫ y, f y * NumberField.StandardAddChar.psiLocal ℚ p (c * y) ∂(selfDualHaarAt ℚ p) := by
-    rw [← integral_const_mul]
-    rw [← integral_add_left_eq_self (μ := selfDualHaarAt ℚ p) _ δ₀]
-    congr 1
-    funext y
-    rw [add_comm δ₀ y, hf y δ₀ hδ₀v, mul_add, AddChar.map_add_eq_mul]
-    ring
-  have : (1 - NumberField.StandardAddChar.psiLocal ℚ p (c * δ₀)) *
-      ∫ y, f y * NumberField.StandardAddChar.psiLocal ℚ p (c * y) ∂(selfDualHaarAt ℚ p) = 0 := by
-    rw [sub_mul, one_mul, ← key, sub_self]
-  exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr (Ne.symm hψ))
-
-theorem integral_prod_mul_psiLocal_eq_zero_of_invariant (p : HeightOneSpectrum (𝓞 ℚ))
-    (f : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ) (a b : p.adicCompletion ℚ) (m : ℤ)
-    (hf : ∀ (u : p.adicCompletion ℚ × p.adicCompletion ℚ) (δ₁ δ₂ : p.adicCompletion ℚ),
-      Valued.v δ₁ ≤ WithZero.exp m → Valued.v δ₂ ≤ WithZero.exp m → f (u + (δ₁, δ₂)) = f u)
-    (hab : WithZero.exp (1 - m) ≤ Valued.v a ∨ WithZero.exp (1 - m) ≤ Valued.v b) :
-    letI := localBorel ℚ p
-    ∫ u, f u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * a + u.2 * b) ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p)) = 0 := by
-  letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI : (selfDualHaarAt ℚ p).IsAddHaarMeasure := isAddHaarMeasure_selfDualHaarAt ℚ p
-
-  obtain ⟨d, hdv, hψ⟩ : ∃ d : p.adicCompletion ℚ × p.adicCompletion ℚ,
-      (Valued.v d.1 ≤ WithZero.exp m ∧ Valued.v d.2 ≤ WithZero.exp m) ∧
-      NumberField.StandardAddChar.psiLocal ℚ p (d.1 * a + d.2 * b) ≠ 1 := by
-    have build : ∀ c : p.adicCompletion ℚ, WithZero.exp (1 - m) ≤ Valued.v c →
-        ∃ δ : p.adicCompletion ℚ, Valued.v δ ≤ WithZero.exp m ∧ NumberField.StandardAddChar.psiLocal ℚ p (δ * c) ≠ 1 := by
-      intro c hc
-      have hc0 : c ≠ 0 := by
-        intro h; rw [h, Valuation.map_zero] at hc; exact WithZero.exp_ne_zero (le_antisymm hc zero_le')
-      have hvc : Valued.v c ≠ 0 := (Valuation.ne_zero_iff _).mpr hc0
-      obtain ⟨e, he⟩ : ∃ e : ℤ, Valued.v c = WithZero.exp e := ⟨_, (WithZero.exp_log hvc).symm⟩
-      rw [he, WithZero.exp_le_exp] at hc
-      refine ⟨c⁻¹ * (TorusMultOneSA.varpi p)⁻¹, ?_, ?_⟩
-      · rw [Valuation.map_mul, map_inv₀, map_inv₀, he, TorusMultOneSA.valued_varpi, ← WithZero.exp_neg, ← WithZero.exp_neg,
-          ← WithZero.exp_add, WithZero.exp_le_exp]
-        omega
-      · rw [mul_comm, ← mul_assoc, mul_inv_cancel₀ hc0, one_mul, Ne, TorusMultOneSA.psiLocal_eq_one_iff, map_inv₀,
-          TorusMultOneSA.valued_varpi, ← WithZero.exp_neg, ← WithZero.exp_zero, WithZero.exp_le_exp]
-        omega
-    rcases hab with ha | hb
-    · obtain ⟨δ, hδ, hne⟩ := build a ha
-      exact ⟨(δ, 0), ⟨hδ, by rw [Valuation.map_zero]; exact zero_le'⟩, by simpa using hne⟩
-    · obtain ⟨δ, hδ, hne⟩ := build b hb
-      exact ⟨(0, δ), ⟨by rw [Valuation.map_zero]; exact zero_le', hδ⟩, by simpa using hne⟩
-  have key : (∫ u, f u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * a + u.2 * b) ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) =
-      NumberField.StandardAddChar.psiLocal ℚ p (d.1 * a + d.2 * b) *
-        ∫ u, f u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * a + u.2 * b) ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p)) := by
-    rw [← integral_const_mul]
-    rw [← integral_add_left_eq_self (μ := (selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p)) _ d]
-    congr 1
-    funext u
-    have hfu : f (d + u) = f u := by
-      rw [add_comm, show u + d = u + (d.1, d.2) from rfl]; exact hf u d.1 d.2 hdv.1 hdv.2
-    rw [hfu, Prod.fst_add, Prod.snd_add,
-      show (d.1 + u.1) * a + (d.2 + u.2) * b = (d.1 * a + d.2 * b) + (u.1 * a + u.2 * b) by ring,
-      AddChar.map_add_eq_mul]
-    ring
-  have : (1 - NumberField.StandardAddChar.psiLocal ℚ p (d.1 * a + d.2 * b)) *
-      ∫ u, f u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * a + u.2 * b) ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p)) = 0 := by
-    rw [sub_mul, one_mul, ← key, sub_self]
-  exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr (Ne.symm hψ))
-
 end SCsaAux
-
-theorem SCsa.step_shell_finite (p : HeightOneSpectrum (𝓞 ℚ))
-    (Φ₁D : (Fin 2 → p.adicCompletion ℚ) → ℂ) (hΦ₁Dlc : IsLocallyConstant Φ₁D) (hΦ₁Dcs : HasCompactSupport Φ₁D)
-    (hΦ₁Dsupp : ∀ v : Fin 2 → p.adicCompletion ℚ, Φ₁D v ≠ 0 →
-        (∀ j : Fin 2, Valued.v (v j) ≤ 1) ∧ ∃ j : Fin 2, Valued.v (v j) = 1)
-    (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ) (hΦ₂ : IsLocallyConstant Φ₂ ∧ HasCompactSupport Φ₂)
-    (W : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) :
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ ℓ : ℤ, ∃ S : Finset ℤ, ∀ (n : ℤ), n ∉ S →
-      ∀ (h : GL (Fin 2) (p.adicCompletion ℚ)) (t : (p.adicCompletion ℚ)ˣ),
-        Valued.v ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) = WithZero.exp (-ℓ) →
-        (Valued.v (t : p.adicCompletion ℚ))⁻¹ = WithZero.exp (-n) →
-        (∫ y : p.adicCompletion ℚ, Φ₁D (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) *
-            NumberField.StandardAddChar.psiLocal ℚ p ((t : p.adicCompletion ℚ)⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-          (W h * (fun v : Fin 2 → p.adicCompletion ℚ =>
-              (fun ab : p.adicCompletion ℚ × p.adicCompletion ℚ =>
-                ∫ u : p.adicCompletion ℚ × p.adicCompletion ℚ, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * ab.1 + u.2 * ab.2)
-                  ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) (-(v 1), -(v 0)))
-            ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) = 0 := by
-  classical
-  letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-
-  obtain ⟨N₁, hN₁⟩ := SCsaAux.exists_uniform_scale p 2 Φ₁D hΦ₁Dlc hΦ₁Dcs
-  have hΦ₂' : IsLocallyConstant (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) :=
-    hΦ₂.1.comp_continuous ((continuous_apply 0).prodMk (continuous_apply 1))
-  have hΦ₂'c : HasCompactSupport (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) := by
-    have : (fun v : Fin 2 → p.adicCompletion ℚ => Φ₂ (v 0, v 1)) = Φ₂ ∘ (Homeomorph.finTwoArrow : (Fin 2 → p.adicCompletion ℚ) ≃ₜ _) := rfl
-    rw [this]; exact hΦ₂.2.comp_homeomorph _
-  obtain ⟨N₂, hN₂⟩ := SCsaAux.exists_uniform_scale p 2 _ hΦ₂' hΦ₂'c
-  have hΦ₂inv : ∀ (u : p.adicCompletion ℚ × p.adicCompletion ℚ) (δ₁ δ₂ : p.adicCompletion ℚ),
-      Valued.v δ₁ ≤ WithZero.exp N₂ → Valued.v δ₂ ≤ WithZero.exp N₂ → Φ₂ (u + (δ₁, δ₂)) = Φ₂ u := by
-    intro u δ₁ δ₂ h1 h2
-    have := hN₂ ![u.1, u.2] ![δ₁, δ₂] (by intro j; fin_cases j <;> simpa)
-    first | simpa using this | (have h_1 := this; simp at h_1; exact h_1) | (have h_1 := this; simp at h_1 ⊢; exact h_1) | exact (this)
-
-  have hC : ∀ a b : p.adicCompletion ℚ,
-      (∫ u : p.adicCompletion ℚ × p.adicCompletion ℚ, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * a + u.2 * b)
-          ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) ≠ 0 →
-        Valued.v a ≤ WithZero.exp (-N₂) ∧ Valued.v b ≤ WithZero.exp (-N₂) := by
-    intro a b hne
-    by_contra hcon
-    apply hne
-    apply SCsaAux.integral_prod_mul_psiLocal_eq_zero_of_invariant p Φ₂ a b N₂ hΦ₂inv
-    rcases not_and_or.mp hcon with ha | hb
-    · left
-      rw [not_le] at ha
-      have hva : Valued.v a ≠ 0 := fun h0 => by rw [h0] at ha; exact absurd ha (not_lt.mpr zero_le')
-      obtain ⟨e, he⟩ : ∃ e : ℤ, Valued.v a = WithZero.exp e := ⟨_, (WithZero.exp_log hva).symm⟩
-      rw [he, WithZero.exp_lt_exp] at ha; rw [he, WithZero.exp_le_exp]; omega
-    · right
-      rw [not_le] at hb
-      have hvb : Valued.v b ≠ 0 := fun h0 => by rw [h0] at hb; exact absurd hb (not_lt.mpr zero_le')
-      obtain ⟨e, he⟩ : ∃ e : ℤ, Valued.v b = WithZero.exp e := ⟨_, (WithZero.exp_log hvb).symm⟩
-      rw [he, WithZero.exp_lt_exp] at hb; rw [he, WithZero.exp_le_exp]; omega
-  intro ℓ
-  refine ⟨Finset.Icc (N₁ + N₂) (-N₂ + ℓ), fun n hn h t hdet ht => ?_⟩
-
-  by_cases hΦ2 : (∫ u : p.adicCompletion ℚ × p.adicCompletion ℚ, Φ₂ u *
-      NumberField.StandardAddChar.psiLocal ℚ p (u.1 * (-((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1)) +
-        u.2 * (-((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0))) ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) = 0
-  · simp only [hΦ2, mul_zero]
-
-  obtain ⟨hb1, hb0⟩ := hC _ _ hΦ2
-  rw [Valuation.map_neg] at hb1 hb0
-  have hrow : ∀ j : Fin 2, Valued.v ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) ≤ WithZero.exp (-N₂) := by
-    intro j; fin_cases j <;> assumption
-
-  have ht0 : Valued.v (t : p.adicCompletion ℚ) ≠ 0 := (Valuation.ne_zero_iff _).mpr t.ne_zero
-  have hvt : Valued.v (t : p.adicCompletion ℚ) = WithZero.exp n := by
-    have := congrArg Inv.inv ht
-    rwa [inv_inv, ← WithZero.exp_neg, neg_neg] at this
-  rw [Finset.mem_Icc, not_and_or, not_le, not_le] at hn
-
-  suffices hI : (∫ y : p.adicCompletion ℚ, Φ₁D (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) *
-      NumberField.StandardAddChar.psiLocal ℚ p ((t : p.adicCompletion ℚ)⁻¹ * y) ∂(selfDualHaarAt ℚ p)) = 0 by
-    rw [hI, zero_mul]
-  rcases hn with hsmall | hlarge
-  ·
-    refine SCsaAux.integral_mul_psiLocal_eq_zero_of_invariant p _ _ (N₁ + N₂) ?_ ?_
-    · intro y δ hδ
-      have heq : (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j +
-            (y + δ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) =
-          (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j +
-            y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) +
-          (fun j : Fin 2 => δ * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) := by
-        funext j; simp only [Pi.add_apply]; ring
-      rw [heq]
-      refine hN₁ _ _ (fun j => ?_)
-      rw [Valuation.map_mul]
-      calc Valued.v δ * Valued.v ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j)
-          ≤ WithZero.exp (N₁ + N₂) * WithZero.exp (-N₂) := mul_le_mul' hδ (hrow j)
-        _ = WithZero.exp N₁ := by rw [← WithZero.exp_add]; congr 1; ring
-    · rw [show ((t : p.adicCompletion ℚ))⁻¹ = ((t⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) from
-        (Units.val_inv_eq_inv_val t).symm, Units.val_inv_eq_inv_val, map_inv₀, hvt, ← WithZero.exp_neg, WithZero.exp_le_exp]
-      omega
-  ·
-    have hzero : ∀ y : p.adicCompletion ℚ,
-        Φ₁D (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j +
-          y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) = 0 := by
-      intro y
-      by_contra hne
-      obtain ⟨hle, -⟩ := hΦ₁Dsupp _ hne
-
-      have hdet' : (t : p.adicCompletion ℚ) * (((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) =
-          ((t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 0 + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0) *
-              (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1 -
-            ((t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1 + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1) *
-              (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0 := by
-        rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]; ring
-      have hv := congrArg Valued.v hdet'
-      rw [Valuation.map_mul, hvt, hdet] at hv
-      have hbound : WithZero.exp n * WithZero.exp (-ℓ) ≤ WithZero.exp (-N₂) := by
-        rw [hv]
-        refine (Valuation.map_sub Valued.v _ _).trans (max_le ?_ ?_)
-        · rw [Valuation.map_mul]
-          calc Valued.v ((t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 0 + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0) *
-                Valued.v ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1)
-              ≤ 1 * WithZero.exp (-N₂) := mul_le_mul' (hle 0) (hrow 1)
-            _ = WithZero.exp (-N₂) := one_mul _
-        · rw [Valuation.map_mul]
-          calc Valued.v ((t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1 + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1) *
-                Valued.v ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0)
-              ≤ 1 * WithZero.exp (-N₂) := mul_le_mul' (hle 1) (hrow 0)
-            _ = WithZero.exp (-N₂) := one_mul _
-      rw [← WithZero.exp_add, WithZero.exp_le_exp] at hbound
-      omega
-    simp only [hzero, zero_mul, integral_zero]
 
 noncomputable section
 
@@ -1367,100 +733,6 @@ theorem isLocallyConstant_sharp (p : HeightOneSpectrum (𝓞 ℚ)) (Φ : (Fin 2 
 
 end SCsaAux
 
-theorem SCsa.primal_toGJ (p : HeightOneSpectrum (𝓞 ℚ))
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (μ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (hμ : ∀ i, IsLocallyConstant (μ i))
-    (Φ₁ : (Fin 2 → p.adicCompletion ℚ) → ℂ) (hΦ₁lc : IsLocallyConstant Φ₁) (hΦ₁cs : HasCompactSupport Φ₁)
-    (hΦ₁supp : ∀ v : Fin 2 → p.adicCompletion ℚ, Φ₁ v ≠ 0 →
-        (∀ j : Fin 2, Valued.v (v j) ≤ 1) ∧ ∃ j : Fin 2, Valued.v (v j) = 1)
-    (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ) (hΦ₂ : IsLocallyConstant Φ₂ ∧ HasCompactSupport Φ₂) :
-    letI := localGLBorel ℚ p
-    haveI := borelSpace_localGLBorel ℚ p
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure]
-      (μN₂ : Measure ↥(unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN₂.IsHaarMeasure],
-    let WD : Measure (GL (Fin 2) (p.adicCompletion ℚ)) :=
-      μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂)
-    let Φ₂r : (Fin 2 → p.adicCompletion ℚ) → ℂ := fun v => Φ₂ (v 0, v 1)
-    let sharp : ((Fin 2 → p.adicCompletion ℚ) → ℂ) → (Fin 2 → p.adicCompletion ℚ) → ℂ := fun (Ψ : (Fin 2 → (p.adicCompletion ℚ)) → ℂ) (v : Fin 2 → (p.adicCompletion ℚ)) =>
-      ∫ u : Fin 2 → (p.adicCompletion ℚ), Ψ u * NumberField.StandardAddChar.psiLocal ℚ p (u 1 * v 0 - u 0 * v 1) ∂(Measure.pi fun _ : Fin 2 => selfDualHaarAt ℚ p)
-    let Vgen := fun (Ψ : (Fin 2 → (p.adicCompletion ℚ)) → ℂ) (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ) (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (h : GL (Fin 2) (p.adicCompletion ℚ)) =>
-      ((χa (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-        ∫ t : (p.adicCompletion ℚ)ˣ,
-          ω (Valued.v (t : (p.adicCompletion ℚ)))⁻¹ (Valued.v (t : (p.adicCompletion ℚ)) * Valued.v ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))) *
-            (∫ y : (p.adicCompletion ℚ), Ψ (fun j : Fin 2 => (t : (p.adicCompletion ℚ)) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) *
-                NumberField.StandardAddChar.psiLocal ℚ p ((t : (p.adicCompletion ℚ))⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-            ((χa t : ℂˣ) : ℂ) * (((χb t : ℂˣ) : ℂ))⁻¹ ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))
-    let GJgen := fun (Ψ Θ : (Fin 2 → (p.adicCompletion ℚ)) → ℂ) (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ) (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (w : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) (s : ℂ) =>
-      ∫ g, Ψ ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) * Θ ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) * ((χa (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) *
-            ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s + 1 / 2) *
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-            ω (Valued.v (y : (p.adicCompletion ℚ))) (Valued.v ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))) *
-              w (diagOne y * g) * ((χb y : ℂˣ) : ℂ) * ((modulus (y : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s - 1 / 2)
-            ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∂μ₂
-    let ωT : ℤ → WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ := fun n a _ => if a = WithZero.exp (-n) then (1 : ℂ) else 0
-    let ωTD : ℤ → WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ := fun m _ b => if b = WithZero.exp (-m) then (1 : ℂ) else 0
-    ∀ w₂ ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-    ∀ (cU : ℝ),
-      (∀ (Ψ Θ : (Fin 2 → p.adicCompletion ℚ) → ℂ), IsLocallyConstant Ψ → HasCompactSupport Ψ → IsLocallyConstant Θ →
-        ∀ (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ), IsLocallyConstant χa → IsLocallyConstant χb →
-        ∀ (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (w : GL (Fin 2) (p.adicCompletion ℚ) → ℂ), IsLocallyConstant w →
-          (∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)), w (unipotentGL2 x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w g) →
-          ∀ (s : ℂ),
-          Integrable (fun q : GL (Fin 2) (p.adicCompletion ℚ) × (p.adicCompletion ℚ)ˣ =>
-              Ψ ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) * Θ ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) *
-                  ((χa (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-                  ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + 1 / 2) *
-                (ω (Valued.v (q.2 : p.adicCompletion ℚ)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) *
-                  w (diagOne q.2 * q.1) * ((χb q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)))
-            (μ₂.prod (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) →
-          ∫ h, Vgen Ψ χa χb ω h * (w h * Θ ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) *
-              ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s ∂WD =
-            cU * GJgen Ψ Θ χa χb ω w s) →
-    ∀ (σP : ℝ),
-      (∀ (m : ℤ) (s : ℂ), σP < s.re →
-          Integrable (fun q : GL (Fin 2) (p.adicCompletion ℚ) × (p.adicCompletion ℚ)ˣ =>
-              sharp Φ₁ ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) * Φ₂r ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) *
-                  ((μ 1 (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-                  ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + 1 / 2) *
-                (ωT m (Valued.v (q.2 : p.adicCompletion ℚ)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) *
-                  w₂ (diagOne q.2 * q.1) * ((μ 0 q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)))
-            (μ₂.prod (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))))) →
-      ∃ σP' : ℝ, ∀ (m : ℤ) (s : ℂ), σP' < s.re →
-        (∫ h, Vgen Φ₁ (μ 0) (μ 1) (ωTD m) h * (w₂ h * Φ₂r ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) *
-            ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s ∂WD) =
-          cU * GJgen (sharp Φ₁) Φ₂r (μ 1) (μ 0) (ωT m) w₂ s := by
-  intro μ₂ _ μN₂ _ WD Φ₂r sharp Vgen GJgen ωT ωTD w₂ hw₂ cU hSC7 σP hH
-  refine ⟨σP, fun m s hs => ?_⟩
-
-  have hshlc : IsLocallyConstant (sharp Φ₁) :=
-    SCsaAux.isLocallyConstant_sharp p Φ₁ 0 (fun u hu j => by simpa using (hΦ₁supp u hu).1 j)
-  have hshcs : HasCompactSupport (sharp Φ₁) := SCsaAux.hasCompactSupport_sharp p Φ₁ hΦ₁lc hΦ₁cs
-  have hΦ₂rlc : IsLocallyConstant Φ₂r := hΦ₂.1.comp_continuous ((continuous_apply 0).prodMk (continuous_apply 1))
-  obtain ⟨-, hKopen⟩ := AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN
-  have hw₂lc : IsLocallyConstant w₂ :=
-    SCsaAux.isLocallyConstant_of_rightSmooth w₂ (SCsaAux.smooth_of_mem_cyc w₂base _ hKopen hw₂K w₂ hw₂)
-  have hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂ (unipotentGL2 x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂ g := by
-    intro x g
-    have : (unipotentGL2 x : GL (Fin 2) (p.adicCompletion ℚ)) = unipotent x := Units.ext rfl
-    rw [this]
-    exact SCsaAux.law_of_mem_cyc w₂base unipotent _ hw₂law w₂ hw₂ x g
-
-  have h8 : ∀ h : GL (Fin 2) (p.adicCompletion ℚ), Vgen Φ₁ (μ 0) (μ 1) (ωTD m) h = Vgen (sharp Φ₁) (μ 1) (μ 0) (ωT m) h :=
-    fun h => (SCsa.SC8 p Φ₁ hΦ₁lc hΦ₁cs (μ 0) (μ 1) (hμ 0) (hμ 1) (ωT m) h).symm
-  have hrw : (∫ h, Vgen Φ₁ (μ 0) (μ 1) (ωTD m) h * (w₂ h * Φ₂r ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) *
-        ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s ∂WD) =
-      ∫ h, Vgen (sharp Φ₁) (μ 1) (μ 0) (ωT m) h * (w₂ h * Φ₂r ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) *
-        ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s ∂WD := by
-    congr 1; funext h; rw [h8 h]
-  rw [hrw]
-  exact hSC7 (sharp Φ₁) Φ₂r hshlc hshcs hΦ₂rlc (μ 1) (μ 0) (hμ 1) (hμ 0) (ωT m) w₂ hw₂lc hw₂law s (hH m s hs)
-
 namespace SCsaAux
 
 open Topology in
@@ -1515,17 +787,6 @@ theorem isLocallyConstant_modulus_det (p : HeightOneSpectrum (𝓞 ℚ)) :
       exact Units.continuous_coe_inv.matrix_det
   exact hlc.comp_continuous hdet
 
-theorem continuous_transposeInvN (p : HeightOneSpectrum (𝓞 ℚ)) :
-    Continuous (transposeInvN (Fin 2) : GL (Fin 2) (p.adicCompletion ℚ) → GL (Fin 2) (p.adicCompletion ℚ)) := by
-  rw [Units.continuous_iff]
-  refine ⟨?_, ?_⟩
-  · show Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) => ((transposeInvN (Fin 2) g : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))
-    simp only [coe_transposeInvN]
-    exact Units.continuous_coe_inv.matrix_transpose
-  · show Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) => (((transposeInvN (Fin 2) g)⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))
-    simp only [coe_inv_transposeInvN]
-    exact Units.continuous_val.matrix_transpose
-
 theorem exists_support_bound_prod (p : HeightOneSpectrum (𝓞 ℚ)) (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ)
     (hΦ₂ : HasCompactSupport Φ₂) :
     ∃ A : ℤ, ∀ u, Φ₂ u ≠ 0 → Valued.v u.1 ≤ WithZero.exp A ∧ Valued.v u.2 ≤ WithZero.exp A := by
@@ -1557,180 +818,7 @@ theorem exists_support_bound_prod (p : HeightOneSpectrum (𝓞 ℚ)) (Φ₂ : p.
   have hle : (n : ℤ) ≤ ((T.sup id : ℕ) : ℤ) := by exact_mod_cast Finset.le_sup (f := id) hnT
   exact ⟨hn.1.trans (WithZero.exp_le_exp.mpr hle), hn.2.trans (WithZero.exp_le_exp.mpr hle)⟩
 
-theorem isLocallyConstant_hat (p : HeightOneSpectrum (𝓞 ℚ)) (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ)
-    (hΦ₂ : HasCompactSupport Φ₂) :
-    letI := localBorel ℚ p
-    IsLocallyConstant (fun ab : p.adicCompletion ℚ × p.adicCompletion ℚ =>
-      ∫ u : p.adicCompletion ℚ × p.adicCompletion ℚ, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * ab.1 + u.2 * ab.2)
-        ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) := by
-  letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  obtain ⟨A, hA⟩ := exists_support_bound_prod p Φ₂ hΦ₂
-  refine isLocallyConstant_of_forall_add _ {ε : p.adicCompletion ℚ × p.adicCompletion ℚ |
-      Valued.v ε.1 ≤ WithZero.exp (-A) ∧ Valued.v ε.2 ≤ WithZero.exp (-A)}
-    (((TorusMultOneSA.isOpen_ball p (-A)).preimage continuous_fst).inter ((TorusMultOneSA.isOpen_ball p (-A)).preimage continuous_snd))
-    (by simp) (fun v ε hε => ?_)
-  simp only [Set.mem_setOf_eq] at hε
-  congr 1
-  funext u
-  by_cases hu : Φ₂ u = 0
-  · simp [hu]
-  · obtain ⟨hb1, hb2⟩ := hA u hu
-    rw [Prod.fst_add, Prod.snd_add,
-      show u.1 * (v.1 + ε.1) + u.2 * (v.2 + ε.2) = (u.1 * v.1 + u.2 * v.2) + (u.1 * ε.1 + u.2 * ε.2) by ring,
-      AddChar.map_add_eq_mul]
-    have h1 : NumberField.StandardAddChar.psiLocal ℚ p (u.1 * ε.1 + u.2 * ε.2) = 1 := by
-      rw [TorusMultOneSA.psiLocal_eq_one_iff]
-      refine (Valuation.map_add Valued.v _ _).trans (max_le ?_ ?_)
-      · rw [Valuation.map_mul]
-        calc Valued.v u.1 * Valued.v ε.1 ≤ WithZero.exp A * WithZero.exp (-A) := mul_le_mul' hb1 hε.1
-          _ = 1 := by rw [← WithZero.exp_add, add_neg_cancel, WithZero.exp_zero]
-      · rw [Valuation.map_mul]
-        calc Valued.v u.2 * Valued.v ε.2 ≤ WithZero.exp A * WithZero.exp (-A) := mul_le_mul' hb2 hε.2
-          _ = 1 := by rw [← WithZero.exp_add, add_neg_cancel, WithZero.exp_zero]
-    rw [h1, mul_one]
-
-theorem wflat_conj_identity (p : HeightOneSpectrum (𝓞 ℚ))
-    (w₀p : GL (Fin 2) (p.adicCompletion ℚ)) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; 1, 0])
-    (dflip : GL (Fin 2) (p.adicCompletion ℚ)) (hdflip : dflip = diagonal2 p ![1, -1])
-    (x : p.adicCompletion ℚ) :
-    w₀p * transposeInvN (Fin 2) dflip * transposeInvN (Fin 2) (unipotentGL2 x) =
-      unipotent x * (w₀p * transposeInvN (Fin 2) dflip) := by
-  subst hdflip
-  have hι1 : ((transposeInvN (Fin 2) (diagonal2 p ![1, -1]) : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) =
-      !![1, 0; 0, -1] := by
-    rw [coe_transposeInvN]
-    show (Matrix.diagonal fun i : Fin 2 =>
-        ((((![(1 : (p.adicCompletion ℚ)ˣ), -1] : Fin 2 → (p.adicCompletion ℚ)ˣ) i)⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)).transpose =
-      !![1, 0; 0, -1]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
-  have hι2 : ((transposeInvN (Fin 2) (unipotentGL2 x) : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) =
-      !![1, 0; -x, 1] := by
-    rw [coe_transposeInvN]
-    change (!![1, -x; 0, 1] : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)).transpose = !![1, 0; -x, 1]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, Units.val_mul, Units.val_mul, hι1, hι2, hw₀p,
-    show ((unipotent x : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![1, x; 0, 1] from rfl]
-  simp only [Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
 end SCsaAux
-
-theorem SCsa.dual_toGJ (p : HeightOneSpectrum (𝓞 ℚ))
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (μ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (hμ : ∀ i, IsLocallyConstant (μ i))
-    (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ) (hΦ₂ : IsLocallyConstant Φ₂ ∧ HasCompactSupport Φ₂)
-    (w₀p : GL (Fin 2) (p.adicCompletion ℚ)) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; 1, 0])
-    (Φ₁D : (Fin 2 → p.adicCompletion ℚ) → ℂ) (hΦ₁Dlc : IsLocallyConstant Φ₁D) (hΦ₁Dcs : HasCompactSupport Φ₁D) :
-    letI := localGLBorel ℚ p
-    haveI := borelSpace_localGLBorel ℚ p
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure]
-      (μN₂ : Measure ↥(unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN₂.IsHaarMeasure],
-    let WD : Measure (GL (Fin 2) (p.adicCompletion ℚ)) :=
-      μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂)
-    let Vgen := fun (Ψ : (Fin 2 → (p.adicCompletion ℚ)) → ℂ) (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ) (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (h : GL (Fin 2) (p.adicCompletion ℚ)) =>
-      ((χa (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-        ∫ t : (p.adicCompletion ℚ)ˣ,
-          ω (Valued.v (t : (p.adicCompletion ℚ)))⁻¹ (Valued.v (t : (p.adicCompletion ℚ)) * Valued.v ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))) *
-            (∫ y : (p.adicCompletion ℚ), Ψ (fun j : Fin 2 => (t : (p.adicCompletion ℚ)) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) *
-                NumberField.StandardAddChar.psiLocal ℚ p ((t : (p.adicCompletion ℚ))⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-            ((χa t : ℂˣ) : ℂ) * (((χb t : ℂˣ) : ℂ))⁻¹ ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))
-    let GJgen := fun (Ψ Θ : (Fin 2 → (p.adicCompletion ℚ)) → ℂ) (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ) (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (w : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) (s : ℂ) =>
-      ∫ g, Ψ ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) * Θ ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) * ((χa (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) *
-            ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s + 1 / 2) *
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-            ω (Valued.v (y : (p.adicCompletion ℚ))) (Valued.v ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))) *
-              w (diagOne y * g) * ((χb y : ℂˣ) : ℂ) * ((modulus (y : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s - 1 / 2)
-            ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∂μ₂
-    let χD : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ) := ![(μ 1)⁻¹, (μ 0)⁻¹]
-    let dflip : GL (Fin 2) (p.adicCompletion ℚ) := diagonal2 p ![1, -1]
-    ∀ w₂ ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-    let wflat : GL (Fin 2) (p.adicCompletion ℚ) → ℂ := fun h =>
-      ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) * w₂ (w₀p * transposeInvN (Fin 2) (dflip * h * w₀p))
-    let Φ₂hat : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ := fun ab =>
-      ∫ u : p.adicCompletion ℚ × p.adicCompletion ℚ, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * ab.1 + u.2 * ab.2) ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))
-    let Φ₂flat : (Fin 2 → p.adicCompletion ℚ) → ℂ := fun v => Φ₂hat (-(v 1), -(v 0))
-    let ωT : ℤ → WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ := fun n a _ => if a = WithZero.exp (-n) then (1 : ℂ) else 0
-    ∀ (cU : ℝ),
-      (∀ (Ψ Θ : (Fin 2 → p.adicCompletion ℚ) → ℂ), IsLocallyConstant Ψ → HasCompactSupport Ψ → IsLocallyConstant Θ →
-        ∀ (χa χb : (p.adicCompletion ℚ)ˣ →* ℂˣ), IsLocallyConstant χa → IsLocallyConstant χb →
-        ∀ (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (w : GL (Fin 2) (p.adicCompletion ℚ) → ℂ), IsLocallyConstant w →
-          (∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)), w (unipotentGL2 x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w g) →
-          ∀ (s : ℂ),
-          Integrable (fun q : GL (Fin 2) (p.adicCompletion ℚ) × (p.adicCompletion ℚ)ˣ =>
-              Ψ ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) * Θ ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) *
-                  ((χa (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-                  ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + 1 / 2) *
-                (ω (Valued.v (q.2 : p.adicCompletion ℚ)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) *
-                  w (diagOne q.2 * q.1) * ((χb q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)))
-            (μ₂.prod (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) →
-          ∫ h, Vgen Ψ χa χb ω h * (w h * Θ ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) *
-              ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s ∂WD =
-            cU * GJgen Ψ Θ χa χb ω w s) →
-    ∀ (σD : ℝ),
-      (∀ (n : ℤ) (s : ℂ), σD < s.re →
-          Integrable (fun q : GL (Fin 2) (p.adicCompletion ℚ) × (p.adicCompletion ℚ)ˣ =>
-              Φ₁D ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0) * Φ₂flat ((q.1 : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1) *
-                  ((χD 0 (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-                  ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + 1 / 2) *
-                (ωT n (Valued.v (q.2 : p.adicCompletion ℚ)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) *
-                  wflat (diagOne q.2 * q.1) * ((χD 1 q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)))
-            (μ₂.prod (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))))) →
-      ∃ σD' : ℝ, ∀ (n : ℤ) (s : ℂ), σD' < s.re →
-        (∫ h, Vgen Φ₁D (χD 0) (χD 1) (ωT n) h * (wflat h * Φ₂flat ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1)) *
-            ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s ∂WD) =
-          cU * GJgen Φ₁D Φ₂flat (χD 0) (χD 1) (ωT n) wflat s := by
-  intro μ₂ _ μN₂ _ WD Vgen GJgen χD dflip w₂ hw₂ wflat Φ₂hat Φ₂flat ωT cU hSC7 σD hH
-  refine ⟨σD, fun n s hs => ?_⟩
-
-  have hΦ₂flatlc : IsLocallyConstant Φ₂flat :=
-    (SCsaAux.isLocallyConstant_hat p Φ₂ hΦ₂.2).comp_continuous
-      (((continuous_apply 1).neg).prodMk ((continuous_apply 0).neg))
-  have hχD0 : IsLocallyConstant (χD 0) := by
-    have : (⇑(χD 0) : (p.adicCompletion ℚ)ˣ → ℂˣ) = (fun z => z⁻¹) ∘ (⇑(μ 1)) := by funext z; rfl
-    rw [this]; exact (hμ 1).comp _
-  have hχD1 : IsLocallyConstant (χD 1) := by
-    have : (⇑(χD 1) : (p.adicCompletion ℚ)ˣ → ℂˣ) = (fun z => z⁻¹) ∘ (⇑(μ 0)) := by funext z; rfl
-    rw [this]; exact (hμ 0).comp _
-  obtain ⟨-, hKopen⟩ := AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN
-  have hw₂lc : IsLocallyConstant w₂ :=
-    SCsaAux.isLocallyConstant_of_rightSmooth w₂ (SCsaAux.smooth_of_mem_cyc w₂base _ hKopen hw₂K w₂ hw₂)
-  have hwflatlc : IsLocallyConstant wflat := by
-    have h1 : IsLocallyConstant (fun h : GL (Fin 2) (p.adicCompletion ℚ) => w₂ (w₀p * transposeInvN (Fin 2) (dflip * h * w₀p))) :=
-      hw₂lc.comp_continuous ((continuous_const.mul ((SCsaAux.continuous_transposeInvN p).comp
-        ((continuous_const.mul continuous_id).mul continuous_const))))
-    exact (SCsaAux.isLocallyConstant_modulus_det p).mul h1
-  have hwflatlaw : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      wflat (unipotentGL2 x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * wflat g := by
-    intro x g
-    have hdet : Matrix.GeneralLinearGroup.det (unipotentGL2 x * g) = Matrix.GeneralLinearGroup.det g := by
-      rw [map_mul]
-      have : Matrix.GeneralLinearGroup.det (unipotentGL2 x : GL (Fin 2) (p.adicCompletion ℚ)) = 1 := by
-        apply Units.ext
-        rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
-        simp
-      rw [this, one_mul]
-    have hι : w₀p * transposeInvN (Fin 2) (dflip * (unipotentGL2 x * g) * w₀p) =
-        unipotent x * (w₀p * transposeInvN (Fin 2) (dflip * g * w₀p)) := by
-      rw [transposeInvN_mul, transposeInvN_mul, transposeInvN_mul, transposeInvN_mul, transposeInvN_mul,
-        ← mul_assoc, ← mul_assoc, ← mul_assoc, SCsaAux.wflat_conj_identity p w₀p hw₀p dflip rfl x]
-      simp only [mul_assoc]
-    show ((modulus ((Matrix.GeneralLinearGroup.det (unipotentGL2 x * g) : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) *
-        w₂ (w₀p * transposeInvN (Fin 2) (dflip * (unipotentGL2 x * g) * w₀p)) =
-      NumberField.StandardAddChar.psiLocal ℚ p x *
-        (((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) *
-          w₂ (w₀p * transposeInvN (Fin 2) (dflip * g * w₀p)))
-    rw [hdet, hι, SCsaAux.law_of_mem_cyc w₂base unipotent _ hw₂law w₂ hw₂ x]
-    ring
-  exact hSC7 Φ₁D Φ₂flat hΦ₁Dlc hΦ₁Dcs hΦ₂flatlc (χD 0) (χD 1) hχD0 hχD1 (ωT n) wflat hwflatlc hwflatlaw s (hH n s hs)
 
 theorem SCsa.sharp_lc_cs (p : HeightOneSpectrum (𝓞 ℚ))
     (Φ₁ : (Fin 2 → p.adicCompletion ℚ) → ℂ) (hΦ₁lc : IsLocallyConstant Φ₁) (hΦ₁cs : HasCompactSupport Φ₁)
@@ -2373,15 +1461,6 @@ theorem antidiag_mul_self (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) 
   rw [Units.val_mul, hw₀p, Units.val_one]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem coe_inv_antidiag (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) : ((w₀p⁻¹ : G) : Mat) = !![0, 1; 1, 0] := by
-  have : w₀p⁻¹ = w₀p := inv_eq_of_mul_eq_one_right (antidiag_mul_self p w₀p hw₀p)
-  rw [this, hw₀p]
-
-theorem coe_transposeInvN_antidiag (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) :
-    ((transposeInvN (Fin 2) w₀p : G) : Mat) = !![0, 1; 1, 0] := by
-  rw [coe_transposeInvN, coe_inv_antidiag p w₀p hw₀p]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
 theorem coe_diag' : ((diagonal2 p ![1, -1] : G) : Mat) = !![1, 0; 0, -1] := by
   rw [diagonal2_coe]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal]
@@ -2466,9 +1545,6 @@ scoped instance locallyCompactSpace_localGL' : LocallyCompactSpace G := locallyC
 theorem continuous_entry (i j : Fin 2) : Continuous fun g : G => (g : Mat) i j :=
   (Units.continuous_val).matrix_elem i j
 
-theorem continuous_row (i : Fin 2) : Continuous fun g : G => (g : Mat) i :=
-  continuous_pi fun j => continuous_entry p i j
-
 abbrev unip : Subgroup G := (unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion ℚ p)).range
 
 theorem coe_unip_eq :
@@ -2548,8 +1624,6 @@ private theorem _root_.SC1D2R.coe_modulus_eq_norm (x : F) : ((modulus x : ℝ≥
 
 p2m_export "SC1D2R" "coe_modulus_eq_norm"
 theorem upperUnipotent2_eq_unipotentGL2 (x : F) : upperUnipotent2 p x = (unipotentGL2 x : G) := Units.ext rfl
-
-theorem antidiagonal2_coe' : ((antidiagonal2 p : G) : Mat) = !![0, 1; 1, 0] := antidiagonal2_coe p
 
 theorem conj_cancel (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) (g : G) :
     diagonal2 p ![1, -1] * (diagonal2 p ![1, -1] * g * w₀p) * w₀p = g := by
@@ -2845,43 +1919,9 @@ theorem sc1_main
 
 theorem coe_diagOne (y : (F)ˣ) : ((diagOne y : G) : Mat) = Matrix.diagonal ![(y : F), 1] := rfl
 
-theorem det_diagOne (y : (F)ˣ) : Matrix.GeneralLinearGroup.det (diagOne y : G) = y := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_diagOne, Matrix.det_diagonal]
-  simp [Fin.prod_univ_two]
-
-theorem transposeInvN_diagOne (y : (F)ˣ) : transposeInvN (Fin 2) (diagOne y : G) = diagOne y⁻¹ := by
-  refine Units.ext ?_
-  rw [coe_transposeInvN, ← map_inv, coe_diagOne, Matrix.diagonal_transpose]
-
-theorem transposeInvN_diag' : transposeInvN (Fin 2) (diagonal2 p ![1, -1] : G) = diagonal2 p ![1, -1] :=
-  Units.ext (by rw [WflatD2R.coe_transposeInvN_diag', WflatD2R.coe_diag'])
-
-theorem transposeInvN_antidiag (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) : transposeInvN (Fin 2) w₀p = w₀p :=
-  Units.ext (by rw [WflatD2R.coe_transposeInvN_antidiag p w₀p hw₀p, hw₀p])
-
 theorem coe_scalar (z : (F)ˣ) : ((Matrix.GeneralLinearGroup.scalar (Fin 2) z : G) : Mat) = Matrix.diagonal fun _ => (z : F) := by
   show (Matrix.scalar (Fin 2)) (z : F) = _
   rw [Matrix.scalar_apply]
-
-theorem bracket (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) (wJ : G) (hwJ : (wJ : Mat) = !![0, 1; -1, 0]) (y : (F)ˣ) :
-    w₀p * diagonal2 p ![1, -1] * diagOne y⁻¹ = Matrix.GeneralLinearGroup.scalar (Fin 2) (-y⁻¹) * diagOne y * wJ := by
-  refine Units.ext ?_
-  simp only [Units.val_mul, hw₀p, WflatD2R.coe_diag', coe_diagOne, coe_scalar, hwJ, Units.val_neg, Units.val_inv_eq_inv_val]
-  have hy : (y : F) ≠ 0 := y.ne_zero
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, hy]
-
-theorem antidiag_mul_transposeInvN_diagOne (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) (wJ : G) (hwJ : (wJ : Mat) = !![0, 1; -1, 0])
-    (y : (F)ˣ) (X : G) :
-    w₀p * transposeInvN (Fin 2) (diagonal2 p ![1, -1] * (diagOne y * X) * w₀p) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (-y⁻¹) * (diagOne y * wJ * (transposeInvN (Fin 2) X * w₀p)) := by
-  rw [WflatD2R.transposeInvN_mul, WflatD2R.transposeInvN_mul, WflatD2R.transposeInvN_mul, transposeInvN_diag',
-    transposeInvN_antidiag p w₀p hw₀p, transposeInvN_diagOne]
-  calc w₀p * (diagonal2 p ![1, -1] * (diagOne y⁻¹ * transposeInvN (Fin 2) X) * w₀p)
-      = (w₀p * diagonal2 p ![1, -1] * diagOne y⁻¹) * (transposeInvN (Fin 2) X * w₀p) := by simp only [mul_assoc]
-    _ = Matrix.GeneralLinearGroup.scalar (Fin 2) (-y⁻¹) * diagOne y * wJ * (transposeInvN (Fin 2) X * w₀p) := by
-        rw [bracket p w₀p hw₀p wJ hwJ y]
-    _ = _ := by simp only [mul_assoc]
 
 theorem norm_eq_zpow_of_valued' {y : F} {k : ℤ} (h : Valued.v y = WithZero.exp k) :
     ‖y‖ = ((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ k := by
@@ -2895,64 +1935,6 @@ theorem measurableSet_unitShell : MeasurableSet {u : (F)ˣ | Valued.v (u : F) = 
     ext u; simp
   rw [this]
   exact ((isClosed_shell p 0).preimage Units.continuous_val).measurableSet
-
-theorem sc1b (w₂ : G → ℂ) (θ₀ : (F)ˣ →* ℂˣ)
-    (hcentral : ∀ (z : (F)ˣ) (g : G), w₂ (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = ((θ₀ z : ℂˣ) : ℂ) * w₂ g)
-    (w₀p : G) (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) (wJ : G) (hwJ : (wJ : Mat) = !![0, 1; -1, 0])
-    (χ : (F)ˣ →* ℂˣ)
-    {ϖ : HeightOneSpectrum.adicCompletionIntegers ℚ p}
-    (hπ : algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ p) F ϖ ≠ 0)
-    (hϖ : Valued.v (algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ p) F ϖ) = WithZero.exp (-1 : ℤ))
-    (n : ℤ) (X : G) :
-    (∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
-        (fun h : G => ((modulus ((Matrix.GeneralLinearGroup.det h : (F)ˣ) : F) : ℝ) : ℂ) *
-            w₂ (w₀p * transposeInvN (Fin 2) (diagonal2 p ![1, -1] * h * w₀p)))
-          (diagOne ((Units.mk0 (algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ p) F ϖ) hπ) ^ n * u) * X) *
-        (((χ u : ℂˣ) : ℂ))⁻¹ ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-      (Ideal.absNorm p.asIdeal : ℂ) ^ (-(n : ℂ)) *
-        (((θ₀ (Units.mk0 (algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ p) F ϖ) hπ) : ℂˣ) : ℂ))⁻¹ ^ n *
-        ((θ₀ (-1) : ℂˣ) : ℂ) *
-        ((modulus ((Matrix.GeneralLinearGroup.det X : (F)ˣ) : F) : ℝ) : ℂ) *
-        ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
-          w₂ (diagOne ((Units.mk0 (algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ p) F ϖ) hπ) ^ n * u) * wJ *
-                (transposeInvN (Fin 2) X * w₀p)) *
-            ((((χ u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹) ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-  set ϖ₀ : (F)ˣ := Units.mk0 (algebraMap (HeightOneSpectrum.adicCompletionIntegers ℚ p) F ϖ) hπ with hϖ₀
-  have hvϖ₀ : Valued.v (ϖ₀ : F) = WithZero.exp (-1 : ℤ) := by rw [hϖ₀, Units.val_mk0]; exact hϖ
-
-  have hNpow : ∀ u : (F)ˣ, Valued.v (u : F) = 1 →
-      ((‖((ϖ₀ ^ n * u : (F)ˣ) : F)‖ : ℝ) : ℂ) = (Ideal.absNorm p.asIdeal : ℂ) ^ (-(n : ℂ)) := by
-    intro u hu
-    have hv : Valued.v (((ϖ₀ ^ n * u : (F)ˣ)) : F) = WithZero.exp (-n) := by
-      rw [Units.val_mul, map_mul, hu, mul_one, Units.val_zpow_eq_zpow_val, map_zpow₀, hvϖ₀, ← WithZero.exp_zsmul]
-      congr 1; ring
-    rw [norm_eq_zpow_of_valued' p hv, Complex.ofReal_zpow]
-    have hN : (((Ideal.absNorm p.asIdeal : ℕ) : ℝ) : ℂ) = (Ideal.absNorm p.asIdeal : ℂ) := by push_cast; rfl
-    rw [hN, ← Complex.cpow_intCast]
-    push_cast
-    rfl
-
-  have hpt : ∀ u ∈ {u : (F)ˣ | Valued.v (u : F) = 1},
-      (fun h : G => ((modulus ((Matrix.GeneralLinearGroup.det h : (F)ˣ) : F) : ℝ) : ℂ) *
-            w₂ (w₀p * transposeInvN (Fin 2) (diagonal2 p ![1, -1] * h * w₀p))) (diagOne (ϖ₀ ^ n * u) * X) *
-        (((χ u : ℂˣ) : ℂ))⁻¹ =
-      ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(n : ℂ)) * (((θ₀ ϖ₀ : ℂˣ) : ℂ))⁻¹ ^ n * ((θ₀ (-1) : ℂˣ) : ℂ) *
-        ((modulus ((Matrix.GeneralLinearGroup.det X : (F)ˣ) : F) : ℝ) : ℂ)) *
-        (w₂ (diagOne (ϖ₀ ^ n * u) * wJ * (transposeInvN (Fin 2) X * w₀p)) *
-          ((((χ u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹)) := by
-    intro u hu
-    rw [Set.mem_setOf_eq] at hu
-    simp only
-    rw [antidiag_mul_transposeInvN_diagOne p w₀p hw₀p wJ hwJ (ϖ₀ ^ n * u) X, hcentral, map_mul, det_diagOne]
-
-    rw [Units.val_mul, show ∀ a b : F, ((modulus (a * b) : ℝ) : ℂ) = ((modulus a : ℝ) : ℂ) * ((modulus b : ℝ) : ℂ) from
-      fun a b => by rw [coe_modulus_eq_norm, coe_modulus_eq_norm, coe_modulus_eq_norm, norm_mul, Complex.ofReal_mul],
-      coe_modulus_eq_norm p (((ϖ₀ ^ n * u : (F)ˣ)) : F), hNpow u hu]
-
-    rw [show (-(ϖ₀ ^ n * u)⁻¹ : (F)ˣ) = -1 * (ϖ₀ ^ n * u)⁻¹ by rw [neg_one_mul], map_mul, map_inv, map_mul, map_zpow]
-    simp only [Units.val_mul, Units.val_inv_eq_inv_val, Units.val_zpow_eq_zpow_val, mul_inv, ← inv_zpow]
-    ring
-  rw [setIntegral_congr_fun (measurableSet_unitShell p) hpt, integral_const_mul]
 
 private theorem _root_.SC1D2R.continuous_diagOne : Continuous fun y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ => (diagOne y : G) := by
   rw [Units.continuous_iff]
@@ -2998,270 +1980,10 @@ theorem isCompact_ball0 (N : ℤ) : IsCompact {y : F | Valued.v y ≤ WithZero.e
   rw [this, ← coe_integersPositiveCompacts ℚ p]
   exact (integersPositiveCompacts ℚ p).isCompact.smul _
 
-theorem isOpen_ball0 (N : ℤ) : IsOpen {y : F | Valued.v y ≤ WithZero.exp N} := by
-  obtain ⟨t₁, ht₁, hvt₁⟩ := AdelicLevel.exists_valued_eq_exp_neg (K := ℚ) p 1
-  have ht0 : t₁ ^ (-N) ≠ 0 := zpow_ne_zero _ ht₁
-  have hvt : Valued.v (t₁ ^ (-N)) = WithZero.exp N := by
-    rw [map_zpow₀, hvt₁, ← WithZero.exp_zsmul]; congr 1; simp
-  rw [← hvt]
-  exact AdelicLevel.isOpen_setOf_valued_le p _ ht0
-
 private theorem _root_.SC1D2R.isCompact_shell (m : ℤ) : IsCompact {y : F | Valued.v y = WithZero.exp m} :=
   (isCompact_ball0 p m).of_isClosed_subset (isClosed_shell p m) (fun _ hy => le_of_eq hy)
 
 p2m_export "SC1D2R" "isCompact_shell"
-theorem isCompact_unitShell (m : ℤ) : IsCompact {y : (F)ˣ | Valued.v (y : F) = WithZero.exp m} := by
-  rw [(Units.isEmbedding_val₀ (G₀ := F)).isCompact_iff]
-  have : Units.val '' {y : (F)ˣ | Valued.v (y : F) = WithZero.exp m} = {y : F | Valued.v y = WithZero.exp m} := by
-    ext x
-    simp only [Set.mem_image, Set.mem_setOf_eq]
-    constructor
-    · rintro ⟨u, hu, rfl⟩; exact hu
-    · intro hx
-      have hx0 : x ≠ 0 := fun h => by rw [h, map_zero] at hx; exact WithZero.exp_ne_zero hx.symm
-      exact ⟨Units.mk0 x hx0, hx, rfl⟩
-  rw [this]
-  exact isCompact_shell p m
-
-theorem exists_valued_le_of_isCompact {K : Set (Fin 2 → F)} (hK : IsCompact K) :
-    ∃ k : ℕ, ∀ x ∈ K, ∀ j : Fin 2, Valued.v (x j) ≤ WithZero.exp (k : ℤ) := by
-  set U : ℕ → Set (Fin 2 → F) := fun k => {x | ∀ j : Fin 2, Valued.v (x j) ≤ WithZero.exp (k : ℤ)} with hU
-  have hUo : ∀ k, IsOpen (U k) := by
-    intro k
-    have : U k = ⋂ j : Fin 2, (fun x : Fin 2 → F => x j) ⁻¹' {y : F | Valued.v y ≤ WithZero.exp (k : ℤ)} := by
-      ext x; simp [hU]
-    rw [this]
-    exact isOpen_iInter_of_finite fun j => (isOpen_ball0 p k).preimage (continuous_apply j)
-  have hcover : K ⊆ ⋃ k, U k := by
-    intro x _
-    have hx : ∀ j : Fin 2, ∃ k : ℕ, Valued.v (x j) ≤ WithZero.exp (k : ℤ) := by
-      intro j
-      by_cases h0 : x j = 0
-      · exact ⟨0, by simp [h0]⟩
-      · refine ⟨(WithZero.log (Valued.v (x j))).toNat, ?_⟩
-        have hne : Valued.v (x j) ≠ 0 := (Valuation.ne_zero_iff _).mpr h0
-        rw [show Valued.v (x j) = WithZero.exp (WithZero.log (Valued.v (x j))) from (WithZero.exp_log hne).symm,
-          WithZero.exp_le_exp, WithZero.log_exp]
-        exact Int.self_le_toNat _
-    obtain ⟨k0, hk0⟩ := hx 0
-    obtain ⟨k1, hk1⟩ := hx 1
-    refine Set.mem_iUnion.mpr ⟨max k0 k1, ?_⟩
-    intro j
-    fin_cases j
-    · exact hk0.trans (WithZero.exp_le_exp.mpr (by exact_mod_cast le_max_left k0 k1))
-    · exact hk1.trans (WithZero.exp_le_exp.mpr (by exact_mod_cast le_max_right k0 k1))
-  have hdir : Directed (· ⊆ ·) U := by
-    refine Monotone.directed_le fun a b hab x hx j => (hx j).trans (WithZero.exp_le_exp.mpr (by exact_mod_cast hab))
-  obtain ⟨k, hk⟩ := hK.elim_directed_cover U hUo hcover hdir
-  exact ⟨k, fun x hx => hk hx⟩
-
-theorem isCompact_units_of_val_mem (A B : Set Mat) (hA : IsCompact A) (hB : IsCompact B) :
-    IsCompact {g : G | (g : Mat) ∈ A ∧ ((g⁻¹ : G) : Mat) ∈ B} := by
-  have hB' : IsCompact (MulOpposite.unop ⁻¹' B : Set (Mat)ᵐᵒᵖ) :=
-    (MulOpposite.opHomeomorph.symm.isCompact_preimage).mpr hB
-  have hset : {g : G | (g : Mat) ∈ A ∧ ((g⁻¹ : G) : Mat) ∈ B} = Units.embedProduct Mat ⁻¹' (A ×ˢ (MulOpposite.unop ⁻¹' B)) := by
-    ext g; simp [Units.embedProduct]
-  rw [hset]
-  exact Units.isEmbedding_embedProduct.isInducing.isCompact_preimage
-    Units.isClosedEmbedding_embedProduct.isClosed_range (hA.prod hB')
-
-theorem continuous_GLdet : Continuous (Matrix.GeneralLinearGroup.det : G → (F)ˣ) :=
-  Matrix.GeneralLinearGroup.continuous_det
-
-def Hω (ℓ n : ℤ) (q : G × (F)ˣ) : ℂ :=
-  (if Valued.v (q.2 : F) = WithZero.exp (-n) then (1 : ℂ) else 0) *
-    (if Valued.v (q.2 : F) * Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) = WithZero.exp (-ℓ) then (1 : ℂ) else 0)
-
-def Hf0 (Ψ Θ : (Fin 2 → F) → ℂ) (w : G → ℂ) (χa χb : (F)ˣ →* ℂˣ) (s : ℂ) (q : G × (F)ˣ) : ℂ :=
-  Ψ ((q.1 : Mat) 0) * Θ ((q.1 : Mat) 1) *
-      ((χa (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-      ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2) *
-    (w (diagOne q.2 * q.1) * ((χb q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : F) : ℝ) : ℂ) ^ (s - 1 / 2))
-
-theorem hprod_pinned
-    (Ψ Θ : (Fin 2 → F) → ℂ) (hΨ : IsLocallyConstant Ψ) (hΨc : HasCompactSupport Ψ)
-    (hΘ : IsLocallyConstant Θ) (hΘc : HasCompactSupport Θ)
-    (w : G → ℂ) (hw : IsLocallyConstant w)
-    (χa χb : (F)ˣ →* ℂˣ) (hχa : IsLocallyConstant χa) (hχb : IsLocallyConstant χb)
-    (ℓ n : ℤ) (s : ℂ)
-    (μ₂ : Measure G) [μ₂.IsHaarMeasure] :
-    Integrable (fun q : G × (F)ˣ =>
-        Ψ ((q.1 : Mat) 0) * Θ ((q.1 : Mat) 1) *
-            ((χa (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-            ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2) *
-          ((fun a b : WithZero (Multiplicative ℤ) =>
-              (if a = WithZero.exp (-n) then (1 : ℂ) else 0) * (if a * b = WithZero.exp (-ℓ) then (1 : ℂ) else 0))
-              (Valued.v (q.2 : F)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F)) *
-            w (diagOne q.2 * q.1) * ((χb q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : F) : ℝ) : ℂ) ^ (s - 1 / 2)))
-      (μ₂.prod (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) := by
-  haveI : (selfDualHaarAt ℚ p).IsAddHaarMeasure := isAddHaarMeasure_sd p
-  haveI hBU : BorelSpace (F)ˣ := RS22GodementRefoldKit.borelSpace_units
-  haveI : SecondCountableTopology (F)ˣ := Units.isEmbedding_val₀.secondCountableTopology
-  haveI : LocallyCompactSpace (F)ˣ := by
-    refine (⟨Units.isEmbedding_val₀, ?_⟩ : Topology.IsOpenEmbedding (Units.val : (F)ˣ → F)).locallyCompactSpace
-    have : Set.range (Units.val : (F)ˣ → F) = {x | x ≠ 0} := by
-      ext x
-      simp only [Set.mem_range, Set.mem_setOf_eq]
-      exact ⟨by rintro ⟨u, rfl⟩; exact u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
-    rw [this]; exact isOpen_ne
-  haveI : (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) : Measure (F)ˣ).IsHaarMeasure :=
-    LanglandsTunnell.TateLocal.isHaarMeasure_comap_val_mulMeasure ℚ p (selfDualHaarAt ℚ p)
-  have hfeq : (fun q : G × (F)ˣ =>
-        Ψ ((q.1 : Mat) 0) * Θ ((q.1 : Mat) 1) *
-            ((χa (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-            ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2) *
-          ((fun a b : WithZero (Multiplicative ℤ) =>
-              (if a = WithZero.exp (-n) then (1 : ℂ) else 0) * (if a * b = WithZero.exp (-ℓ) then (1 : ℂ) else 0))
-              (Valued.v (q.2 : F)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F)) *
-            w (diagOne q.2 * q.1) * ((χb q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : F) : ℝ) : ℂ) ^ (s - 1 / 2))) =
-      fun q => Hω p ℓ n q * Hf0 p Ψ Θ w χa χb s q := by
-    funext q; simp only [Hf0, Hω]; ring
-  rw [hfeq]
-
-  have hmoddet : Continuous fun q : G × (F)ˣ => ((modulus ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) : ℝ) : ℂ) :=
-    (continuous_modulus_det p).comp continuous_fst
-  have hmody : Continuous fun q : G × (F)ˣ => ((modulus (q.2 : F) : ℝ) : ℂ) := by
-    have : (fun q : G × (F)ˣ => ((modulus (q.2 : F) : ℝ) : ℂ)) = fun q => ((‖(q.2 : F)‖ : ℝ) : ℂ) := by
-      funext q; rw [coe_modulus_eq_norm]
-    rw [this]
-    exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.comp continuous_snd))
-  have hf0c : Continuous (Hf0 p Ψ Θ w χa χb s) := by
-    unfold Hf0
-    refine ((((hΨ.continuous.comp ((continuous_row p 0).comp continuous_fst)).mul
-      (hΘ.continuous.comp ((continuous_row p 1).comp continuous_fst))).mul
-      (Units.continuous_val.comp (hχa.continuous.comp ((continuous_GLdet p).comp continuous_fst)))).mul
-      (hmoddet.cpow continuous_const fun q => ?_)).mul
-      (((hw.continuous.comp (((continuous_diagOne p).comp continuous_snd).mul continuous_fst)).mul
-        (Units.continuous_val.comp (hχb.continuous.comp continuous_snd))).mul
-        (hmody.cpow continuous_const fun q => ?_))
-    · rw [coe_modulus_eq_norm]; exact Complex.ofReal_mem_slitPlane.mpr (norm_pos_iff.mpr (Units.ne_zero _))
-    · rw [coe_modulus_eq_norm]; exact Complex.ofReal_mem_slitPlane.mpr (norm_pos_iff.mpr (Units.ne_zero _))
-
-  have hS1 : MeasurableSet {q : G × (F)ˣ | Valued.v (q.2 : F) = WithZero.exp (-n)} :=
-    ((isClosed_shell p (-n)).preimage (Units.continuous_val.comp continuous_snd)).measurableSet
-  have hS2 : MeasurableSet {q : G × (F)ˣ | Valued.v (q.2 : F) * Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) = WithZero.exp (-ℓ)} := by
-    have : {q : G × (F)ˣ | Valued.v (q.2 : F) * Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) = WithZero.exp (-ℓ)} =
-        (fun q : G × (F)ˣ => (q.2 : F) * ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F)) ⁻¹' {x : F | Valued.v x = WithZero.exp (-ℓ)} := by
-      ext q; simp [map_mul]
-    rw [this]
-    exact ((isClosed_shell p (-ℓ)).preimage ((Units.continuous_val.comp continuous_snd).mul
-      ((continuous_coe_det p).comp continuous_fst))).measurableSet
-  have hωm : Measurable (Hω p ℓ n) := by
-    unfold Hω
-    exact (Measurable.ite hS1 measurable_const measurable_const).mul (Measurable.ite hS2 measurable_const measurable_const)
-  have hmeas : Measurable fun q => Hω p ℓ n q * Hf0 p Ψ Θ w χa χb s q := hωm.mul hf0c.measurable
-
-  have hω1 : ∀ q, ‖Hω p ℓ n q‖ ≤ 1 := by
-    intro q; unfold Hω
-    split_ifs <;> simp
-
-  set KΨ := tsupport Ψ with hKΨ
-  set KΘ := tsupport Θ with hKΘ
-  obtain ⟨kΨ, hkΨ⟩ := exists_valued_le_of_isCompact p hΨc
-  obtain ⟨kΘ, hkΘ⟩ := exists_valued_le_of_isCompact p hΘc
-  set k : ℤ := max (kΨ : ℤ) (kΘ : ℤ) with hk
-  set A : Set Mat := {M : Mat | M 0 ∈ KΨ ∧ M 1 ∈ KΘ} ∩ {M : Mat | Valued.v M.det = WithZero.exp (n - ℓ)} with hAdef
-  set B : Set Mat := {N : Mat | ∀ i j, Valued.v (N i j) ≤ WithZero.exp (k - (n - ℓ))} with hBdef
-  have hAc : IsCompact A := by
-    refine IsCompact.inter_right ?_ ((isClosed_shell p (n - ℓ)).preimage (continuous_id.matrix_det))
-    have hpi : IsCompact (Set.pi Set.univ (fun i : Fin 2 => if i = 0 then KΨ else KΘ) : Set (Fin 2 → Fin 2 → F)) := by
-      refine isCompact_univ_pi fun i => ?_
-      by_cases hi : i = 0
-      · rw [if_pos hi, hKΨ]; exact hΨc
-      · rw [if_neg hi, hKΘ]; exact hΘc
-    have hEq : ({M : Mat | M 0 ∈ KΨ ∧ M 1 ∈ KΘ} : Set Mat) =
-        (Set.pi Set.univ (fun i : Fin 2 => if i = 0 then KΨ else KΘ) : Set (Fin 2 → Fin 2 → F)) := by
-      ext M
-      change (M 0 ∈ KΨ ∧ M 1 ∈ KΘ) ↔ ∀ i ∈ (Set.univ : Set (Fin 2)), M i ∈ (if i = 0 then KΨ else KΘ)
-      constructor
-      · rintro ⟨h0, h1⟩ i _
-        by_cases hi : i = 0
-        · subst hi; rw [if_pos rfl]; exact h0
-        · rw [if_neg hi, Fin.eq_one_of_ne_zero i hi]; exact h1
-      · intro h
-        exact ⟨by simpa using h 0 (Set.mem_univ _), by simpa using h 1 (Set.mem_univ _)⟩
-    rw [hEq]; exact hpi
-  have hBc : IsCompact B := by
-    have hpi : IsCompact (Set.pi Set.univ (fun _ : Fin 2 => Set.pi Set.univ (fun _ : Fin 2 =>
-        {y : F | Valued.v y ≤ WithZero.exp (k - (n - ℓ))})) : Set (Fin 2 → Fin 2 → F)) :=
-      isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_ball0 p _
-    have hEq : B = (Set.pi Set.univ (fun _ : Fin 2 => Set.pi Set.univ (fun _ : Fin 2 =>
-        {y : F | Valued.v y ≤ WithZero.exp (k - (n - ℓ))})) : Set (Fin 2 → Fin 2 → F)) := by
-      ext N
-      change (∀ i j, Valued.v (N i j) ≤ WithZero.exp (k - (n - ℓ))) ↔
-        ∀ i ∈ (Set.univ : Set (Fin 2)), ∀ j ∈ (Set.univ : Set (Fin 2)), Valued.v (N i j) ≤ WithZero.exp (k - (n - ℓ))
-      exact ⟨fun h i _ j _ => h i j, fun h i j => h i (Set.mem_univ _) j (Set.mem_univ _)⟩
-    rw [hEq]; exact hpi
-  set E : Set G := {g : G | (g : Mat) ∈ A ∧ ((g⁻¹ : G) : Mat) ∈ B} with hE
-  have hEc : IsCompact E := isCompact_units_of_val_mem p A B hAc hBc
-  set K₂ : Set (F)ˣ := {y : (F)ˣ | Valued.v (y : F) = WithZero.exp (-n)} with hK₂
-  have hK₂c : IsCompact K₂ := isCompact_unitShell p (-n)
-
-  have hsupp : Function.support (fun q => Hω p ℓ n q * Hf0 p Ψ Θ w χa χb s q) ⊆ E ×ˢ K₂ := by
-    intro q hq
-    rw [Function.mem_support] at hq
-    have hω0 : Hω p ℓ n q ≠ 0 := fun h => hq (by rw [h, zero_mul])
-    have hf00 : Hf0 p Ψ Θ w χa χb s q ≠ 0 := fun h => hq (by rw [h, mul_zero])
-    unfold Hω at hω0
-    have h1 : Valued.v (q.2 : F) = WithZero.exp (-n) := by
-      by_contra h; exact hω0 (by rw [if_neg h, zero_mul])
-    have h2 : Valued.v (q.2 : F) * Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) = WithZero.exp (-ℓ) := by
-      by_contra h; exact hω0 (by rw [if_neg h, mul_zero])
-    have hdet : Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F) = WithZero.exp (n - ℓ) := by
-      rw [h1] at h2
-      calc Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F)
-          = (WithZero.exp (-n))⁻¹ * (WithZero.exp (-n) * Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (F)ˣ) : F)) := by
-            rw [← mul_assoc, inv_mul_cancel₀ WithZero.exp_ne_zero, one_mul]
-        _ = (WithZero.exp (-n))⁻¹ * WithZero.exp (-ℓ) := by rw [h2]
-        _ = WithZero.exp (n - ℓ) := by rw [← WithZero.exp_neg, neg_neg, ← WithZero.exp_add]; congr 1
-    unfold Hf0 at hf00
-    have hΨ0 : Ψ ((q.1 : Mat) 0) ≠ 0 := by
-      intro h; exact hf00 (by rw [h]; ring)
-    have hΘ0 : Θ ((q.1 : Mat) 1) ≠ 0 := by
-      intro h; exact hf00 (by rw [h]; ring)
-    have hrow0 : (q.1 : Mat) 0 ∈ KΨ := subset_tsupport _ hΨ0
-    have hrow1 : (q.1 : Mat) 1 ∈ KΘ := subset_tsupport _ hΘ0
-    refine ⟨⟨⟨⟨hrow0, hrow1⟩, ?_⟩, ?_⟩, h1⟩
-    ·
-      show Valued.v (q.1 : Mat).det = WithZero.exp (n - ℓ)
-      rw [← Matrix.GeneralLinearGroup.val_det_apply]; exact hdet
-    ·
-      have hbd : ∀ i j, Valued.v ((q.1 : Mat) i j) ≤ WithZero.exp k := by
-        intro i j
-        fin_cases i
-        · exact (hkΨ _ hrow0 j).trans (WithZero.exp_le_exp.mpr (le_max_left _ _))
-        · exact (hkΘ _ hrow1 j).trans (WithZero.exp_le_exp.mpr (le_max_right _ _))
-      have hinv : ((q.1⁻¹ : G) : Mat) = ((q.1 : Mat).det)⁻¹ • (q.1 : Mat).adjugate := by
-        rw [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv']
-      have hvdet : Valued.v ((q.1 : Mat).det) = WithZero.exp (n - ℓ) := by
-        rw [← Matrix.GeneralLinearGroup.val_det_apply]; exact hdet
-      have key : ∀ x : F, Valued.v x ≤ WithZero.exp k →
-          (WithZero.exp (n - ℓ))⁻¹ * Valued.v x ≤ WithZero.exp (k - (n - ℓ)) := by
-        intro x hx
-        rw [← WithZero.exp_neg, show k - (n - ℓ) = -(n - ℓ) + k by ring, WithZero.exp_add]
-        exact mul_le_mul_right hx _
-      show ∀ i j, Valued.v (((q.1⁻¹ : G) : Mat) i j) ≤ WithZero.exp (k - (n - ℓ))
-      rw [hinv, Matrix.adjugate_fin_two]
-      simp only [Fin.forall_fin_two, Matrix.smul_apply, smul_eq_mul, map_mul, map_inv₀, hvdet, Matrix.of_apply,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons, Valuation.map_neg]
-      exact ⟨⟨key _ (hbd 1 1), key _ (hbd 0 1)⟩, ⟨key _ (hbd 1 0), key _ (hbd 0 0)⟩⟩
-
-  obtain ⟨M, hM⟩ := (hEc.prod hK₂c).exists_bound_of_continuousOn hf0c.continuousOn
-  have hbound : ∀ q ∈ E ×ˢ K₂, ‖Hω p ℓ n q * Hf0 p Ψ Θ w χa χb s q‖ ≤ M := by
-    intro q hq
-    rw [norm_mul]
-    calc ‖Hω p ℓ n q‖ * ‖Hf0 p Ψ Θ w χa χb s q‖ ≤ 1 * ‖Hf0 p Ψ Θ w χa χb s q‖ := by gcongr; exact hω1 q
-      _ = ‖Hf0 p Ψ Θ w χa χb s q‖ := one_mul _
-      _ ≤ M := hM q hq
-
-  have hKm : MeasurableSet (E ×ˢ K₂) := (hEc.prod hK₂c).isClosed.measurableSet
-  have hfin : (μ₂.prod (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) (E ×ˢ K₂) ≠ ⊤ := by
-    rw [Measure.prod_prod]
-    exact ENNReal.mul_ne_top hEc.measure_lt_top.ne hK₂c.measure_lt_top.ne
-  rw [← integrableOn_iff_integrable_of_support_subset hsupp]
-  exact Measure.integrableOn_of_bounded (M := M) hfin hmeas.aestronglyMeasurable
-    (ae_restrict_of_forall_mem hKm hbound)
-
 end Main
 
 end SC1D2R
@@ -3395,20 +2117,6 @@ theorem unipotent_eq_unipotentGL2 (x : F) : (unipotent x : G2) = unipotentGL2 x 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [unipotent]
 
-theorem upperUnipotent2_eq_unipotentGL2 (x : F) : (upperUnipotent2 p x : G2) = unipotentGL2 x :=
-  Units.ext rfl
-
-theorem eq_antidiagonal2 (w₀ : G2) (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) :
-    w₀ = antidiagonal2 p := by
-  apply Units.ext
-  rw [hw₀, antidiagonal2_coe]
-
-theorem diagUnitGL2_eq_diagOne (x : (F)ˣ) : (diagUnitGL2 x : G2) = diagOne x := by
-  apply Units.ext
-  ext i j
-  rw [coe_diagUnitGL2, NumberField.AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp
-
 variable (θ₀ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)
     (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
     (w₂base : GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p) → ℂ)
@@ -3445,54 +2153,6 @@ theorem w_central :
   exact law_of_mem_span w₂base (fun z : (F)ˣ => (Matrix.GeneralLinearGroup.scalar (Fin 2) z : G2))
     (fun z : (F)ˣ => (((θ₀ z : ℂˣ) : ℂ))) hcentral w hw z g
 
-theorem jacquet_bridge (φ : G2 → ℂ) (w₀p : G2) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) (g : G2) :
-    letI : MeasurableSpace F := localBorel ℚ p
-    (∫ x : F, NumberField.StandardAddChar.psiLocal ℚ p x * φ (antidiagonal2 p * upperUnipotent2 p x * g) ∂(selfDualHaarAt ℚ p)) =
-      ∫ y : F, φ (w₀p * unipotentGL2 y * g) * NumberField.StandardAddChar.psiLocal ℚ p y ∂(selfDualHaarAt ℚ p) := by
-  letI : MeasurableSpace F := localBorel ℚ p
-  rw [eq_antidiagonal2 p w₀p hw₀p]
-  congr 1
-  funext x
-  rw [upperUnipotent2_eq_unipotentGL2, mul_comm]
-
-theorem row_datum (Φ₂ : F × F → ℂ) (hΦ₂ : IsLocallyConstant Φ₂ ∧ HasCompactSupport Φ₂) :
-    IsLocallyConstant (fun v : Fin 2 → F => Φ₂ (v 0, v 1)) ∧ HasCompactSupport (fun v : Fin 2 → F => Φ₂ (v 0, v 1)) ∧
-      ∀ g : G2, Φ₂ ((g : Matrix (Fin 2) (Fin 2) F) 1 0, (g : Matrix (Fin 2) (Fin 2) F) 1 1) =
-        (fun v : Fin 2 → F => Φ₂ (v 0, v 1)) ((g : Matrix (Fin 2) (Fin 2) F) 1) := by
-  have he : (fun v : Fin 2 → F => Φ₂ (v 0, v 1)) = Φ₂ ∘ (Homeomorph.piFinTwo fun _ : Fin 2 => F) := by
-    funext v; rfl
-  refine ⟨?_, ?_, fun g => rfl⟩
-  · rw [he]; exact hΦ₂.1.comp_continuous (Homeomorph.piFinTwo fun _ : Fin 2 => F).continuous
-  · rw [he]; exact hΦ₂.2.comp_homeomorph _
-
-theorem rowFourier_datum (Φ₂ : F × F → ℂ) (hΦ₂ : IsLocallyConstant Φ₂ ∧ HasCompactSupport Φ₂) :
-    letI : MeasurableSpace F := localBorel ℚ p
-    IsLocallyConstant (fun v : Fin 2 → F =>
-        ∫ u : F × F, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * v 0 + u.2 * v 1)
-          ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) ∧
-      HasCompactSupport (fun v : Fin 2 → F =>
-        ∫ u : F × F, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * v 0 + u.2 * v 1)
-          ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) ∧
-      ∀ g : G2,
-        (∫ u : F × F, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p
-            (u.1 * (g : Matrix (Fin 2) (Fin 2) F) 1 0 + u.2 * (g : Matrix (Fin 2) (Fin 2) F) 1 1)
-          ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) =
-        (fun v : Fin 2 → F =>
-          ∫ u : F × F, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * v 0 + u.2 * v 1)
-            ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) ((g : Matrix (Fin 2) (Fin 2) F) 1) := by
-  letI : MeasurableSpace F := localBorel ℚ p
-  obtain ⟨hsb, -⟩ :=
-    LanglandsTunnell.TateLocal.isSchwartzBruhat_prodFourier_and_prodFourier_prodFourier_selfDualHaarAt_eq p Φ₂ hΦ₂
-  have he : (fun v : Fin 2 → F =>
-      ∫ u : F × F, Φ₂ u * NumberField.StandardAddChar.psiLocal ℚ p (u.1 * v 0 + u.2 * v 1)
-        ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) =
-      (fun y : F × F => ∫ x : F × F, Φ₂ x * NumberField.StandardAddChar.psiLocal ℚ p (x.1 * y.1 + x.2 * y.2)
-        ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p))) ∘ (Homeomorph.piFinTwo fun _ : Fin 2 => F) := by
-    funext v; rfl
-  refine ⟨?_, ?_, fun g => rfl⟩
-  · rw [he]; exact hsb.1.comp_continuous (Homeomorph.piFinTwo fun _ : Fin 2 => F).continuous
-  · rw [he]; exact hsb.2.comp_homeomorph _
-
 private theorem _root_.GlueQ.isAddHaarMeasure_selfDualHaarAt :
     letI := localBorel ℚ p
     (selfDualHaarAt ℚ p).IsAddHaarMeasure := by
@@ -3518,15 +2178,6 @@ private theorem _root_.GlueQ.borelSpace_units {G₀ : Type*} [GroupWithZero G₀
   rw [BorelSpace.measurable_eq (α := G₀), ← borel_comap, ← hind]
 
 p2m_export "GlueQ" "borelSpace_units"
-theorem isHaarMeasure_mulSelfDual :
-    letI := localBorel ℚ p
-    (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) : Measure (F)ˣ).IsHaarMeasure := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace F := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  haveI : BorelSpace (F)ˣ := borelSpace_units
-  exact LanglandsTunnell.TateLocal.isHaarMeasure_comap_val_mulMeasure ℚ p (selfDualHaarAt ℚ p)
-
 end Main
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R"
 end GlueQ
@@ -3859,28 +2510,6 @@ theorem RepL.unique (hN : 1 < N) {f : ℂ → ℂ} {r r' : RatFunc ℂ} (h : Rep
     (fun s hs => hf s (lt_of_lt_of_le hs (min_le_left _ _)))
     (fun s hs => hf' s (lt_of_lt_of_le hs (min_le_right _ _)))
 
-theorem Rep.congr {f g : ℂ → ℂ} {r : RatFunc ℂ} (σ' : ℝ) (hfg : ∀ s : ℂ, σ' < s.re → f s = g s)
-    (h : Rep N f r) : Rep N g r := by
-  obtain ⟨σ, P, Q, m, hQ, rfl, hf⟩ := h
-  refine ⟨max σ σ', P, Q, m, hQ, rfl, fun s hs => ?_⟩
-  rw [← hfg s (lt_of_le_of_lt (le_max_right _ _) hs)]
-  exact hf s (lt_of_le_of_lt (le_max_left _ _) hs)
-
-theorem RepL.congr {f g : ℂ → ℂ} {r : RatFunc ℂ} (σ' : ℝ) (hfg : ∀ s : ℂ, s.re < σ' → f s = g s)
-    (h : RepL N f r) : RepL N g r := by
-  obtain ⟨σ, P, Q, m, hQ, rfl, hf⟩ := h
-  refine ⟨min σ σ', P, Q, m, hQ, rfl, fun s hs => ?_⟩
-  rw [← hfg s (lt_of_lt_of_le hs (min_le_right _ _))]
-  exact hf s (lt_of_lt_of_le hs (min_le_left _ _))
-
-theorem Rep.const (c : ℂ) : Rep N (fun _ => c) (algebraMap ℂ (RatFunc ℂ) c) := by
-  refine ⟨0, Polynomial.C c, 1, 0, one_ne_zero, ?_, fun s _ => by simp⟩
-  simp [IsScalarTower.algebraMap_apply ℂ (Polynomial ℂ) (RatFunc ℂ)]
-
-theorem RepL.const (c : ℂ) : RepL N (fun _ => c) (algebraMap ℂ (RatFunc ℂ) c) := by
-  refine ⟨0, Polynomial.C c, 1, 0, one_ne_zero, ?_, fun s _ => by simp⟩
-  simp [IsScalarTower.algebraMap_apply ℂ (Polynomial ℂ) (RatFunc ℂ)]
-
 noncomputable def laurentRF (lo : ℤ) (d : ℕ) (γ : ℤ → ℂ) : RatFunc ℂ :=
   (RatFunc.X : RatFunc ℂ) ^ lo *
     algebraMap (Polynomial ℂ) (RatFunc ℂ) (∑ j ∈ Finset.range d, Polynomial.C (γ (lo + j)) * Polynomial.X ^ j)
@@ -3944,47 +2573,6 @@ theorem coeff_X_pow_mul_laurentPoly (lo : ℤ) (d : ℕ) (γ : ℤ → ℂ)
     have : ((i - a : ℕ) : ℤ) = (i : ℤ) - a := by push_cast [Nat.cast_sub hai]; rfl
     omega
   · exact (h0 _ (Or.inl (by omega))).symm
-
-theorem laurentRF_eq_monomial_of_mul_eq_const (lo lo' : ℤ) (d d' : ℕ) (γ γ' : ℤ → ℂ) (κ : ℂ) (hκ : κ ≠ 0)
-    (h : laurentRF lo d γ * laurentRF lo' d' γ' = algebraMap ℂ (RatFunc ℂ) κ) :
-    ∃ (E : ℂ) (k : ℤ), E ≠ 0 ∧ laurentRF lo d γ = algebraMap ℂ (RatFunc ℂ) E * (RatFunc.X : RatFunc ℂ) ^ k := by
-  classical
-  set P : Polynomial ℂ := ∑ j ∈ Finset.range d, Polynomial.C (γ (lo + j)) * Polynomial.X ^ j with hP
-  set P' : Polynomial ℂ := ∑ j ∈ Finset.range d', Polynomial.C (γ' (lo' + j)) * Polynomial.X ^ j with hP'
-  have hXne : (RatFunc.X : RatFunc ℂ) ≠ 0 := RatFunc.X_ne_zero
-  have hinj : Function.Injective (algebraMap (Polynomial ℂ) (RatFunc ℂ)) := IsFractionRing.injective _ _
-  set t : ℕ := (lo + lo').toNat with ht
-  set t' : ℕ := (-(lo + lo')).toNat with ht'
-  have htt : (t : ℤ) = lo + lo' + t' := by
-    simp only [ht, ht']; omega
-
-  have h1 : algebraMap (Polynomial ℂ) (RatFunc ℂ) P * algebraMap (Polynomial ℂ) (RatFunc ℂ) P' *
-      (RatFunc.X : RatFunc ℂ) ^ (lo + lo') = algebraMap ℂ (RatFunc ℂ) κ := by
-    rw [← h, laurentRF, laurentRF, zpow_add₀ hXne]; ring
-  have hpoly : P * P' * Polynomial.X ^ t = Polynomial.C κ * Polynomial.X ^ t' := by
-    apply hinj
-    simp only [map_mul, map_pow, RatFunc.algebraMap_X, algebraMap_C]
-    rw [← h1, ← zpow_natCast, ← zpow_natCast, htt, zpow_add₀ hXne]
-    push_cast
-    ring
-
-  have hdvd : P ∣ Polynomial.X ^ t' := by
-    refine ⟨P' * Polynomial.X ^ t * Polynomial.C κ⁻¹, ?_⟩
-    calc Polynomial.X ^ t' = Polynomial.C κ * Polynomial.X ^ t' * Polynomial.C κ⁻¹ := by
-          rw [mul_comm, ← mul_assoc, ← Polynomial.C_mul, inv_mul_cancel₀ hκ, Polynomial.C_1, one_mul]
-      _ = P * P' * Polynomial.X ^ t * Polynomial.C κ⁻¹ := by rw [hpoly]
-      _ = P * (P' * Polynomial.X ^ t * Polynomial.C κ⁻¹) := by ring
-  obtain ⟨i, -, u, hu⟩ := (dvd_prime_pow Polynomial.prime_X t').1 hdvd
-  obtain ⟨r, hr, hru⟩ := Polynomial.isUnit_iff.1 u.isUnit
-  have hr0 : r ≠ 0 := hr.ne_zero
-  have hPeq : P = Polynomial.X ^ i * Polynomial.C r⁻¹ := by
-    calc P = P * (u : Polynomial ℂ) * Polynomial.C r⁻¹ := by
-          rw [← hru, mul_assoc, ← Polynomial.C_mul, mul_inv_cancel₀ hr0, Polynomial.C_1, mul_one]
-      _ = Polynomial.X ^ i * Polynomial.C r⁻¹ := by rw [hu]
-  refine ⟨r⁻¹, lo + i, inv_ne_zero hr0, ?_⟩
-  show (RatFunc.X : RatFunc ℂ) ^ lo * algebraMap (Polynomial ℂ) (RatFunc ℂ) P = _
-  rw [hPeq, map_mul, map_pow, RatFunc.algebraMap_X, algebraMap_C, zpow_add₀ hXne, zpow_natCast]
-  ring
 
 theorem coeff_eq_of_laurentRF_eq (lo₁ lo₂ : ℤ) (d₁ d₂ : ℕ) (γ₁ γ₂ : ℤ → ℂ) (E : ℂ) (k : ℤ)
     (h₁ : ∀ m : ℤ, (m < lo₁ ∨ lo₁ + d₁ ≤ m) → γ₁ m = 0)
@@ -4075,10 +2663,6 @@ theorem coe_modulus_of_valued {x : (v.adicCompletion K)} {m : ℤ} (hx : Valued.
     (modulus x : ℝ) = (Ideal.absNorm v.asIdeal : ℝ) ^ m := by
   rw [modulus_adicCompletion_eq_nnnorm K v x, coe_nnnorm, norm_eq_zpow_of_valued v hx]
 
-theorem modulus_of_valued {x : (v.adicCompletion K)} {m : ℤ} (hx : Valued.v x = WithZero.exp m) :
-    modulus x = (Ideal.absNorm v.asIdeal : ℝ≥0) ^ m := by
-  rw [← NNReal.coe_inj, coe_modulus_of_valued v hx, NNReal.coe_zpow, NNReal.coe_natCast]
-
 theorem absNorm_pos : (0 : ℝ) < (Ideal.absNorm v.asIdeal : ℝ) := by
   have : Ideal.absNorm v.asIdeal ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot
   positivity
@@ -4092,14 +2676,6 @@ private theorem _root_.KW47.TSE.one_lt_absNorm : (1 : ℝ) < (Ideal.absNorm v.as
   exact_mod_cast h2
 
 p2m_export "KW47.TSE" "one_lt_absNorm"
-theorem two_le_absNorm : (2 : ℝ) ≤ (Ideal.absNorm v.asIdeal : ℝ) := by
-  have h2 : 2 ≤ Ideal.absNorm v.asIdeal := by
-    have hne1 : Ideal.absNorm v.asIdeal ≠ 1 := by
-      rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
-    have hne0 : Ideal.absNorm v.asIdeal ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot
-    omega
-  exact_mod_cast h2
-
 theorem isClosed_ball (k : ℤ) : IsClosed {x : (v.adicCompletion K) | Valued.v x ≤ WithZero.exp k} := by
   have ht : ((uniformizerUnit K v ^ (-k) : (v.adicCompletion K)ˣ) : (v.adicCompletion K)) ≠ 0 := Units.ne_zero _
   have h := isClosed_setOf_valued_le v _ ht
@@ -4137,29 +2713,6 @@ private theorem _root_.KW47.TSE.isClosed_sphere (k : ℤ) : IsClosed {u : (v.adi
   exact (isClosed_ball v _).sdiff (isOpen_ball v _)
 
 p2m_export "KW47.TSE" "isClosed_sphere"
-theorem isOpen_sphere (k : ℤ) : IsOpen {u : (v.adicCompletion K) | Valued.v u = WithZero.exp k} := by
-  rw [sphere_eq_diff]
-  exact (isOpen_ball v _).sdiff (isClosed_ball v _)
-
-theorem coe_integers_eq :
-    (v.adicCompletionIntegers K : Set (v.adicCompletion K)) = {x | Valued.v x ≤ WithZero.exp 0} := by
-  ext x
-  rw [WithZero.exp_zero]
-  exact HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 K) K v
-
-theorem isCompact_ball_zero : IsCompact {x : (v.adicCompletion K) | Valued.v x ≤ WithZero.exp 0} := by
-  rw [← coe_integers_eq]
-  exact isCompact_iff_compactSpace.mpr (show CompactSpace (v.adicCompletionIntegers K) from inferInstance)
-
-theorem isCompact_units_setF : IsCompact {u : (v.adicCompletion K) | Valued.v u = 1} := by
-  refine (isCompact_ball_zero v).of_isClosed_subset ?_ ?_
-  · have := isClosed_sphere v 0
-    rwa [WithZero.exp_zero] at this
-  · intro u hu
-    have hu' : Valued.v u = 1 := hu
-    show Valued.v u ≤ WithZero.exp 0
-    rw [hu', WithZero.exp_zero]
-
 def USet : Set (v.adicCompletion K)ˣ := {u : (v.adicCompletion K)ˣ | Valued.v (u : (v.adicCompletion K)) = 1}
 
 private def _root_.KW47.TSE.shell (n : ℤ) : Set (v.adicCompletion K)ˣ :=
@@ -4169,85 +2722,10 @@ p2m_export "KW47.TSE" "shell"
 theorem shell_zero : shell v 0 = USet v := by
   ext y; simp [shell, USet]
 
-theorem image_val_USet : Units.val '' USet v = {u : (v.adicCompletion K) | Valued.v u = 1} := by
-  ext x
-  simp only [Set.mem_image, USet, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨u, hu, rfl⟩; exact hu
-  · intro hx
-    have hx0 : x ≠ 0 := (Valuation.ne_zero_iff _).mp (by rw [hx]; exact one_ne_zero)
-    exact ⟨Units.mk0 x hx0, hx, rfl⟩
-
-theorem isCompact_USet : IsCompact (USet v) := by
-  rw [Units.isEmbedding_val₀.isCompact_iff, image_val_USet]
-  exact isCompact_units_setF v
-
 private theorem _root_.KW47.TSE.isClosed_shell (n : ℤ) : IsClosed (shell v n) :=
   (isClosed_sphere v (-n)).preimage Units.continuous_val
 
 p2m_export "KW47.TSE" "isClosed_shell"
-theorem isOpen_shell (n : ℤ) : IsOpen (shell v n) :=
-  (isOpen_sphere v (-n)).preimage Units.continuous_val
-
-theorem isOpen_USet : IsOpen (USet v) := by rw [← shell_zero]; exact isOpen_shell v 0
-
-theorem pairwise_disjoint_shell : Pairwise (Function.onFun Disjoint (shell v)) := by
-  intro m n hmn
-  rw [Function.onFun, Set.disjoint_left]
-  intro y hym hyn
-  simp only [shell, Set.mem_setOf_eq] at hym hyn
-  rw [hym] at hyn
-  exact hmn (by have := WithZero.exp_injective hyn; omega)
-
-theorem iUnion_shell : (⋃ n, shell v n) = Set.univ := by
-  ext y
-  simp only [Set.mem_iUnion, shell, Set.mem_setOf_eq, Set.mem_univ, iff_true]
-  have hne : Valued.v (y : (v.adicCompletion K)) ≠ 0 := (Valuation.ne_zero_iff _).mpr y.ne_zero
-  obtain ⟨m, hm⟩ : ∃ m : ℤ, Valued.v (y : (v.adicCompletion K)) = WithZero.exp m :=
-    ⟨_, (WithZero.exp_log hne).symm⟩
-  exact ⟨-m, by rw [hm, neg_neg]⟩
-
-theorem exists_valued_eq_exp (y : (v.adicCompletion K)ˣ) :
-    ∃ m : ℤ, Valued.v (y : (v.adicCompletion K)) = WithZero.exp m := by
-  have hne : Valued.v (y : (v.adicCompletion K)) ≠ 0 := (Valuation.ne_zero_iff _).mpr y.ne_zero
-  exact ⟨_, (WithZero.exp_log hne).symm⟩
-
-theorem preimage_shell (n : ℤ) :
-    (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u) ⁻¹' shell v n = USet v := by
-  ext u
-  simp only [Set.mem_preimage, shell, USet, Set.mem_setOf_eq, Units.val_mul, map_mul,
-    valued_uniformizerUnit_zpow]
-  constructor
-  · intro h
-    have hne : (WithZero.exp (-n) : WithZero (Multiplicative ℤ)) ≠ 0 := WithZero.exp_ne_zero
-    calc Valued.v (u : (v.adicCompletion K))
-        = (WithZero.exp (-n))⁻¹ * (WithZero.exp (-n) * Valued.v (u : (v.adicCompletion K))) := by
-          rw [← mul_assoc, inv_mul_cancel₀ hne, one_mul]
-      _ = 1 := by rw [h, inv_mul_cancel₀ hne]
-  · intro h
-    rw [h, mul_one]
-
-theorem mul_mem_shell (n : ℤ) {u : (v.adicCompletion K)ˣ} (hu : u ∈ USet v) :
-    uniformizerUnit K v ^ n * u ∈ shell v n := by
-  have := preimage_shell v n
-  rw [Set.ext_iff] at this
-  exact (this u).mpr hu
-
-theorem preimage_mul_left_shell (n : ℤ) {u₀ : (v.adicCompletion K)ˣ} (hu₀ : u₀ ∈ USet v) :
-    (fun y : (v.adicCompletion K)ˣ => u₀ * y) ⁻¹' shell v n = shell v n := by
-  ext y
-  have hu₀' : Valued.v (u₀ : (v.adicCompletion K)) = 1 := hu₀
-  simp only [Set.mem_preimage, shell, Set.mem_setOf_eq, Units.val_mul, map_mul, hu₀', one_mul]
-
-theorem modulus_shell {n : ℤ} {y : (v.adicCompletion K)ˣ} (hy : y ∈ shell v n) :
-    modulus (y : (v.adicCompletion K)) = (Ideal.absNorm v.asIdeal : ℝ≥0) ^ (-n) :=
-  modulus_of_valued v hy
-
-theorem modulus_uniformizer_zpow_mul {n : ℤ} {u : (v.adicCompletion K)ˣ} (hu : u ∈ USet v) :
-    modulus ((uniformizerUnit K v ^ n * u : (v.adicCompletion K)ˣ) : (v.adicCompletion K))
-      = (Ideal.absNorm v.asIdeal : ℝ≥0) ^ (-n) :=
-  modulus_shell v (n := n) (mul_mem_shell v n hu)
-
 theorem isLocallyConstant_of_forall_mul {X : Type*} (f : (v.adicCompletion K)ˣ → X)
     (W : Set (v.adicCompletion K)ˣ) (hW : IsOpen W) (h1 : (1 : (v.adicCompletion K)ˣ) ∈ W)
     (h : ∀ y, ∀ u ∈ W, f (y * u) = f y) : IsLocallyConstant f := by
@@ -4258,26 +2736,6 @@ theorem isLocallyConstant_of_forall_mul {X : Type*} (f : (v.adicCompletion K)ˣ 
   filter_upwards [hopen.mem_nhds hmem] with z hz
   obtain ⟨u, hu, rfl⟩ := hz
   exact h y u hu
-
-theorem isOpen_setOf_valued_sub_one_le (k : ℤ) :
-    IsOpen {u : (v.adicCompletion K)ˣ | Valued.v ((u : v.adicCompletion K) - 1) ≤ WithZero.exp k} := by
-  have hc : Continuous fun u : (v.adicCompletion K)ˣ => (u : v.adicCompletion K) - 1 :=
-    Units.continuous_val.sub continuous_const
-  exact (isOpen_ball v k).preimage hc
-
-theorem valued_eq_one_of_valued_sub_one_lt {x : v.adicCompletion K} (hx : Valued.v (x - 1) < 1) :
-    Valued.v x = 1 := by
-  have := Valuation.map_one_add_of_lt Valued.v hx
-  rwa [show (1 : v.adicCompletion K) + (x - 1) = x by ring] at this
-
-theorem valued_sub_one_le_one_of_valued_eq_one {x : v.adicCompletion K} (hx : Valued.v x = 1) :
-    Valued.v (x - 1) ≤ 1 := by
-  refine (Valuation.map_sub Valued.v x 1).trans ?_
-  rw [hx, Valuation.map_one, max_self]
-
-theorem exists_bound_USet (f : (v.adicCompletion K)ˣ → ℂ) (hf : IsLocallyConstant f) :
-    ∃ B : ℝ, ∀ u ∈ USet v, ‖f u‖ ≤ B :=
-  (isCompact_USet v).exists_bound_of_continuousOn hf.continuous.continuousOn
 
 theorem continuous_diagOne :
     Continuous (diagOne : (v.adicCompletion K)ˣ → GL (Fin 2) (v.adicCompletion K)) := by
@@ -4312,47 +2770,6 @@ noncomputable abbrev mulHaar : Measure (v.adicCompletion K)ˣ := Measure.comap U
 scoped instance isHaarMeasure_mulHaar : (mulHaar v μ).IsHaarMeasure :=
   isHaarMeasure_comap_val_mulMeasure K v μ
 
-theorem mulHaar_USet_lt_top : mulHaar v μ (USet v) < ⊤ := (isCompact_USet v).measure_lt_top
-
-theorem setIntegral_shell_eq {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℤ)
-    (f : (v.adicCompletion K)ˣ → E) :
-    ∫ y in shell v n, f y ∂(mulHaar v μ)
-      = ∫ u in USet v, f (uniformizerUnit K v ^ n * u) ∂(mulHaar v μ) := by
-  have h₁ : MeasurePreserving (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u)
-      (mulHaar v μ) (mulHaar v μ) :=
-    measurePreserving_mul_left (mulHaar v μ) _
-  have h₂ : MeasurableEmbedding (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u) :=
-    (MeasurableEquiv.mulLeft (uniformizerUnit K v ^ n)).measurableEmbedding
-  rw [← h₁.setIntegral_preimage_emb h₂ f (shell v n), preimage_shell]
-
-theorem setIntegral_shell_mul_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (n : ℤ)
-    {u₀ : (v.adicCompletion K)ˣ} (hu₀ : u₀ ∈ USet v) (f : (v.adicCompletion K)ˣ → E) :
-    ∫ y in shell v n, f (u₀ * y) ∂(mulHaar v μ) = ∫ y in shell v n, f y ∂(mulHaar v μ) := by
-  have h₁ : MeasurePreserving (fun y : (v.adicCompletion K)ˣ => u₀ * y) (mulHaar v μ) (mulHaar v μ) :=
-    measurePreserving_mul_left (mulHaar v μ) _
-  have h₂ : MeasurableEmbedding (fun y : (v.adicCompletion K)ˣ => u₀ * y) :=
-    (MeasurableEquiv.mulLeft u₀).measurableEmbedding
-  rw [← h₁.setIntegral_preimage_emb h₂ f (shell v n), preimage_mul_left_shell v n hu₀]
-
-theorem integrableOn_shell_iff {E : Type*} [NormedAddCommGroup E] (n : ℤ) (f : (v.adicCompletion K)ˣ → E) :
-    IntegrableOn f (shell v n) (mulHaar v μ) ↔
-      IntegrableOn (fun u => f (uniformizerUnit K v ^ n * u)) (USet v) (mulHaar v μ) := by
-  have h₁ : MeasurePreserving (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u)
-      (mulHaar v μ) (mulHaar v μ) :=
-    measurePreserving_mul_left (mulHaar v μ) _
-  have h₂ : MeasurableEmbedding (fun u : (v.adicCompletion K)ˣ => uniformizerUnit K v ^ n * u) :=
-    (MeasurableEquiv.mulLeft (uniformizerUnit K v ^ n)).measurableEmbedding
-  rw [← h₁.integrableOn_comp_preimage h₂ (f := f) (s := shell v n), preimage_shell]
-  rfl
-
-theorem integrableOn_USet_of_bound (g : (v.adicCompletion K)ˣ → ℂ) (hg : Measurable g) (R : ℝ)
-    (hR : ∀ u ∈ USet v, ‖g u‖ ≤ R) : IntegrableOn g (USet v) (mulHaar v μ) := by
-  have hfin : mulHaar v μ (USet v) < ⊤ := mulHaar_USet_lt_top v μ
-  haveI : IsFiniteMeasure ((mulHaar v μ).restrict (USet v)) := ⟨by rwa [Measure.restrict_apply_univ]⟩
-  refine Integrable.mono' (integrable_const R) hg.aestronglyMeasurable ?_
-  rw [ae_restrict_iff' (measurableSet_USet v)]
-  exact Filter.Eventually.of_forall hR
-
 end Kv
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R"
 
@@ -4380,12 +2797,6 @@ private theorem _root_.KW47.TSE.translate_mem_span (W₀ : G → ℂ) {W : G →
     exact Submodule.smul_mem _ a ihx
 
 p2m_export "KW47.TSE" "translate_mem_span"
-theorem span_le_span_of_mem (W₀ W₁ : G → ℂ)
-    (h : W₀ ∈ Submodule.span ℂ (Set.range fun h : G => fun g : G => W₁ (g * h))) :
-    Submodule.span ℂ (Set.range fun h : G => fun g : G => W₀ (g * h))
-      ≤ Submodule.span ℂ (Set.range fun h : G => fun g : G => W₁ (g * h)) :=
-  Submodule.span_le.mpr (by rintro _ ⟨h', rfl⟩; exact translate_mem_span W₁ h h')
-
 theorem law_of_mem_span {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → ℂ)
     (hlaw : ∀ (x : X) (g : G), W₀ (n x * g) = ψ x * W₀ g) :
     ∀ W ∈ Submodule.span ℂ (Set.range fun h : G => fun g : G => W₀ (g * h)),
@@ -4538,12 +2949,6 @@ variable (p : HeightOneSpectrum (𝓞 ℚ))
 local notation "F" => (HeightOneSpectrum.adicCompletion ℚ p)
 local notation "G2" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 
-theorem diagUnitGL2_eq_diagOne (x : (F)ˣ) : (diagUnitGL2 x : G2) = diagOne x := by
-  apply Units.ext
-  ext i j
-  rw [coe_diagUnitGL2, NumberField.AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem diagOne_eq_diagUnits2 (a : (F)ˣ) : (diagOne a : G2) = diagUnits2 a 1 := by
   apply Units.ext
   rw [coe_diagUnits2, Units.val_one]
@@ -4584,20 +2989,6 @@ theorem diagOne_zpow_eq_diagZ (π : (F)ˣ) (m : ℤ) :
   rw [coe_diagUnits2, Units.val_zpow_eq_zpow_val, Units.val_one]
   rfl
 
-theorem isLocallyConstant_of_hasConductorExponentAt (η : (F)ˣ →* ℂˣ) (c : ℕ)
-    (hη : HasConductorExponentAt ℚ p η c) : IsLocallyConstant η := by
-  refine TSE.isLocallyConstant_of_forall_mul (v := p) η
-    (TSE.USet p ∩ {u : (F)ˣ | Valued.v ((u : F) - 1) ≤ WithZero.exp (-(c : ℤ))})
-    ((TSE.isOpen_USet p).inter (TSE.isOpen_setOf_valued_sub_one_le p _)) ⟨?_, ?_⟩ ?_
-  · show Valued.v (((1 : (F)ˣ)) : F) = 1
-    simp
-  · show Valued.v (((1 : (F)ˣ) : F) - 1) ≤ WithZero.exp (-(c : ℤ))
-    simp
-  · intro y u hu
-    have hu1 : Valued.v (u : F) = 1 := hu.1
-    have h1 : η u = 1 := hη.1 u ((mem_higherUnitsAt_iff ℚ p).2 ⟨hu1, Or.inr hu.2⟩)
-    rw [map_mul, h1, mul_one]
-
 theorem ofReal_zpow_cpow (q : ℝ) (hq : 0 < q) (j : ℤ) (z : ℂ) :
     (((q ^ j : ℝ)) : ℂ) ^ z = (q : ℂ) ^ ((j : ℂ) * z) := by
   have hq0 : (q : ℂ) ≠ 0 := by exact_mod_cast hq.ne'
@@ -4624,449 +3015,6 @@ theorem cpow_shell_dual (q : ℂ) (hq : q ≠ 0) (n : ℤ) (s : ℂ) :
   congr 1
   push_cast
   ring
-
-theorem shell_finsum (φ : (F)ˣ → ℂ) (cπ : ℂ)
-    (π : (F)ˣ) (hπv : Valued.v (π : F) = WithZero.exp (-1 : ℤ))
-    (hφ : ∀ (n : ℤ) (u : (F)ˣ), Valued.v (u : F) = 1 → φ (π ^ n * u) = cπ ^ n * φ u)
-    (W : (F)ˣ → ℂ) (lo : ℤ) (d : ℕ)
-    (hwin : ∀ m : ℤ, (m < lo ∨ lo + d ≤ m) → ∀ u : (F)ˣ, Valued.v (u : F) = 1 → W (π ^ m * u) = 0)
-    (z : ℂ) :
-    letI : MeasurableSpace F := localBorel ℚ p
-    Integrable (fun y : (F)ˣ => W y * φ y * ((modulus (y : F) : ℝ) : ℂ) ^ z)
-        (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) →
-      (∫ y : (F)ˣ, W y * φ y * ((modulus (y : F) : ℝ) : ℂ) ^ z
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-        ∑ j ∈ Finset.range d,
-          cπ ^ (lo + (j : ℤ)) * (Ideal.absNorm p.asIdeal : ℂ) ^ (((-(lo + (j : ℤ)) : ℤ) : ℂ) * z) *
-            ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1}, W (π ^ (lo + (j : ℤ)) * u) * φ u
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-  letI : MeasurableSpace F := localBorel ℚ p
-  haveI : BorelSpace F := borelSpace_localBorel ℚ p
-  haveI := TSE.isAddHaarMeasure_selfDualHaarAt ℚ p
-  intro hint
-  obtain ⟨-, -, -, -, hsum⟩ :=
-    LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
-  have hS := hsum _ hint
-
-  set μ : Measure (F)ˣ := Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) with hμ
-  set q : ℂ := (Ideal.absNorm p.asIdeal : ℂ) with hq
-  have hqR : (0 : ℝ) < (Ideal.absNorm p.asIdeal : ℝ) := TSE.absNorm_pos p
-  set A : ℤ → ℂ := fun m => ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1}, W (π ^ m * u) * φ u ∂μ with hA
-  set T : ℤ → ℂ := fun n => cπ ^ n * q ^ (((-n : ℤ) : ℂ) * z) * A n with hT
-
-  have hshell : ∀ n : ℤ,
-      ∫ y in {y : (F)ˣ | Valued.v (y : F) = WithZero.exp (-(n))}, W y * φ y * ((modulus (y : F) : ℝ) : ℂ) ^ z ∂μ
-        = T n := by
-    intro n
-    have e1 := TSE.setIntegral_shell_eq_pi p π hπv (selfDualHaarAt ℚ p) n
-      (fun y : (F)ˣ => W y * φ y * ((modulus (y : F) : ℝ) : ℂ) ^ z)
-    simp only [TSE.shell, TSE.mulHaar] at e1
-    rw [e1]
-    have e2 : ∀ u ∈ TSE.USet p,
-        W (π ^ n * u) * φ (π ^ n * u) * ((modulus ((π ^ n * u : (F)ˣ) : F) : ℝ) : ℂ) ^ z
-          = (cπ ^ n * q ^ (((-n : ℤ) : ℂ) * z)) * (W (π ^ n * u) * φ u) := by
-      intro u hu
-      have hu' : Valued.v (u : F) = 1 := hu
-      rw [TSE.modulus_pi_zpow_mul p π hπv hu, ofReal_zpow_cpow _ hqR, hφ n u hu']
-      push_cast
-      simp only [hq]
-      ring
-    rw [setIntegral_congr_fun (TSE.measurableSet_USet p) e2, integral_const_mul]
-    simp only [hT, hA]
-    rfl
-
-  have hT0 : ∀ n ∉ Finset.image (fun j : ℕ => lo + (j : ℤ)) (Finset.range d), T n = 0 := by
-    intro n hn
-    have hn' : n < lo ∨ lo + d ≤ n := by
-      by_contra hc
-      push Not at hc
-      apply hn
-      rw [Finset.mem_image]
-      exact ⟨(n - lo).toNat, Finset.mem_range.2 (by omega), by omega⟩
-    have hA0 : A n = 0 := by
-      simp only [hA]
-      rw [setIntegral_congr_fun (μ := μ) (s := {u : (F)ˣ | Valued.v (u : F) = 1}) (f := fun u => W (π ^ n * u) * φ u)
-        (g := fun _ => (0 : ℂ)) (TSE.measurableSet_USet p) (fun u hu => by
-          show W (π ^ n * u) * φ u = 0
-          rw [hwin n hn' u hu, zero_mul])]
-      simp
-    simp only [hT, hA0, mul_zero]
-  have hS' : HasSum T (∫ y : (F)ˣ, W y * φ y * ((modulus (y : F) : ℝ) : ℂ) ^ z ∂μ) := by
-    have hfun : (fun n : ℤ => ∫ y in {y : (F)ˣ | Valued.v (y : F) = WithZero.exp (-(n))},
-        W y * φ y * ((modulus (y : F) : ℝ) : ℂ) ^ z ∂μ) = T := funext hshell
-    rw [← hfun]
-    exact hS
-  rw [hS'.unique (hasSum_sum_of_ne_finset_zero hT0), Finset.sum_image (fun a _ b _ h => by simpa using h)]
-
-theorem exists_window_of_cusp
-    (θ₀ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (hw₂ne : w₂base ≠ 0)
-    (hw₂irr : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      w ≠ 0 → w₂base ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w (g * h)))
-    (hw₂adm : ∀ U : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)), IsOpen (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) →
-      ∃ B : Finset (GL (Fin 2) (p.adicCompletion ℚ) → ℂ),
-        ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-          (∀ k ∈ U, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w (g * k) = w g) →
-            w ∈ Submodule.span ℂ (B : Set (GL (Fin 2) (p.adicCompletion ℚ) → ℂ)))
-    (hcentral : ∀ (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = ((θ₀ z : ℂˣ) : ℂ) * w₂base g)
-    (wJ : GL (Fin 2) (p.adicCompletion ℚ)) (hwJ : (wJ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; -1, 0])
-    (hcusp : ∀ v ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ N₀ : ℤ, ∀ y : (p.adicCompletion ℚ)ˣ, Valued.v (y : (p.adicCompletion ℚ)) ≤ WithZero.exp N₀ → v (diagOne y) = 0)
-    (π : (F)ˣ) (hπv : Valued.v (π : F) = WithZero.exp (-1 : ℤ)) :
-    ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ (lo : ℤ) (d : ℕ), ∀ m : ℤ, (m < lo ∨ lo + d ≤ m) →
-        ∀ u : (F)ˣ, Valued.v (u : F) = 1 → w (diagOne (π ^ m * u)) = 0 := by
-  intro w hw
-
-  have hstab : ∀ W ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∀ h : G2, (fun g => W (g * h)) ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)) :=
-    fun W hW h => TSE.translate_mem_span w₂base hW h
-  have hlaw : ∀ W ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∀ (x : F) (g : G2),
-      W (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * W g :=
-    TSE.law_of_mem_span w₂base (fun x : F => (unipotent x : G2))
-      (fun x : F => (NumberField.StandardAddChar.psiLocal ℚ p x : ℂ)) hw₂law
-  have hK0 := AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p N hN
-  have hsm : ∀ W ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∃ U : Subgroup G2, IsOpen (U : Set G2) ∧ ∀ k ∈ U, ∀ g : G2, W (g * k) = W g :=
-    TSE.smooth_of_mem_span w₂base (AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N) hK0.2 hw₂K
-
-  have hπint : (π : F) ∈ p.adicCompletionIntegers ℚ := by
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers, hπv]
-    exact le_of_lt (WithZero.exp_lt_exp.2 (by norm_num))
-  set ϖ' : p.adicCompletionIntegers ℚ := ⟨(π : F), hπint⟩ with hϖ'
-  have hϖ'c : algebraMap (p.adicCompletionIntegers ℚ) F ϖ' = (π : F) := rfl
-  have hπ' : algebraMap (p.adicCompletionIntegers ℚ) F ϖ' ≠ 0 := by rw [hϖ'c]; exact π.ne_zero
-  have hϖ'v : Valued.v (algebraMap (p.adicCompletionIntegers ℚ) F ϖ') = WithZero.exp (-1 : ℤ) := by
-    rw [hϖ'c]; exact hπv
-  obtain ⟨N₁, C, R, -, -, hvan⟩ :=
-    AutomorphicForm.WhittakerModel.exists_forall_diagZ_mul_eq_zero_and_norm_le_mul_zpow_of_admissible p
-      (Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h))) hstab hlaw hsm hw₂adm hπ' hϖ'v w hw
-  obtain ⟨N₀, hN₀⟩ := hcusp w hw
-  refine ⟨N₁, (-N₀ - N₁).toNat, fun m hm u hu => ?_⟩
-  rcases hm with hm | hm
-  ·
-    have h1 := (hvan (diagOne u) (diagOne_unit_mem p u hu) m).1 hm
-    have h2 : (diagOne (π ^ m * u) : G2) = diagZ (algebraMap (p.adicCompletionIntegers ℚ) F ϖ') hπ' m * diagOne u := by
-      rw [map_mul, diagOne_zpow_eq_diagZ]
-      first
-        | rfl
-        | simp only [hϖ'c]
-    rw [h2]; exact h1
-  ·
-    apply hN₀
-    rw [TSE.valued_zpow_pi_mul p π hπv m (show u ∈ TSE.USet p from hu), WithZero.exp_le_exp]
-    omega
-
-theorem kw0
-    (θ₀ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (hw₂ne : w₂base ≠ 0)
-    (hw₂irr : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      w ≠ 0 → w₂base ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w (g * h)))
-    (hw₂adm : ∀ U : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)), IsOpen (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) →
-      ∃ B : Finset (GL (Fin 2) (p.adicCompletion ℚ) → ℂ),
-        ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-          (∀ k ∈ U, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w (g * k) = w g) →
-            w ∈ Submodule.span ℂ (B : Set (GL (Fin 2) (p.adicCompletion ℚ) → ℂ)))
-    (hcentral : ∀ (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = ((θ₀ z : ℂˣ) : ℂ) * w₂base g)
-    (wJ : GL (Fin 2) (p.adicCompletion ℚ)) (hwJ : (wJ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; -1, 0])
-    (hcusp : ∀ v ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ N₀ : ℤ, ∀ y : (p.adicCompletion ℚ)ˣ, Valued.v (y : (p.adicCompletion ℚ)) ≤ WithZero.exp N₀ → v (diagOne y) = 0)
-    (η : (p.adicCompletion ℚ)ˣ →* ℂˣ) (E0 : ℂ) (e0 : ℤ)
-    (hfe : letI := localBorel ℚ p
-      ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ (P Pd : Polynomial ℂ) (m md : ℤ) (σ₀ σ₁ : ℝ),
-        (∀ s : ℂ, σ₀ < s.re →
-          Integrable (fun y : (p.adicCompletion ℚ)ˣ =>
-            w (diagOne y) * ((η y : ℂˣ) : ℂ) * ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2))
-            (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∧
-        (∀ s : ℂ, σ₀ < s.re →
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-              w (diagOne y) * ((η y : ℂˣ) : ℂ) * ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-            (Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s) * P.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s))) ∧
-        (∀ s : ℂ, s.re < σ₁ →
-          Integrable (fun y : (p.adicCompletion ℚ)ˣ =>
-            w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-              ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 - s))
-            (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∧
-        (∀ s : ℂ, s.re < σ₁ →
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-              w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-                ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 - s)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-            (Ideal.absNorm p.asIdeal : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s))) ∧
-        (∀ s : ℂ,
-          (Ideal.absNorm p.asIdeal : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) =
-            (E0 * (Ideal.absNorm p.asIdeal : ℂ) ^ (((e0 : ℤ) : ℂ) * s)) *
-              ((Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s) * P.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)))))
-    (π : (p.adicCompletion ℚ)ˣ) (hπv : Valued.v (π : p.adicCompletion ℚ) = WithZero.exp (-1 : ℤ)) :
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∀ n : ℤ,
-        ∫ u in {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1},
-            w (diagOne (π ^ n * u) * wJ) * ((((η u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹)
-            ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) =
-          (E0 * (((η π : ℂˣ) : ℂ)) ^ e0 * (Ideal.absNorm p.asIdeal : ℂ) ^ (((e0 : ℤ) : ℂ) * 2⁻¹)) *
-            (((θ₀ π : ℂˣ) : ℂ)) ^ n *
-            ∫ u in {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1},
-              w (diagOne (π ^ (e0 - n) * u)) * ((η u : ℂˣ) : ℂ)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-  classical
-  letI instMS : MeasurableSpace F := localBorel ℚ p
-  haveI : BorelSpace F := borelSpace_localBorel ℚ p
-  haveI := TSE.isAddHaarMeasure_selfDualHaarAt ℚ p
-  set μ : Measure (F)ˣ := Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) with hμ
-  set q : ℂ := (Ideal.absNorm p.asIdeal : ℂ) with hq
-  have hN1 : 1 < Ideal.absNorm p.asIdeal := by exact_mod_cast TSE.one_lt_absNorm p
-  have hq0 : q ≠ 0 := by rw [hq]; exact_mod_cast (show Ideal.absNorm p.asIdeal ≠ 0 by omega)
-  have hXne : (RatFunc.X : RatFunc ℂ) ≠ 0 := RatFunc.X_ne_zero
-  have hηπ : (((η π : ℂˣ) : ℂ)) ≠ 0 := Units.ne_zero _
-  have hθπ : (((θ₀ π : ℂˣ) : ℂ)) ≠ 0 := Units.ne_zero _
-
-  set Zf : (G2 → ℂ) → ℂ → ℂ := fun w s =>
-    ∫ y : (F)ˣ, w (diagOne y) * ((η y : ℂˣ) : ℂ) * ((modulus (y : F) : ℝ) : ℂ) ^ (s - 1 / 2) ∂μ with hZf
-  set Zdf : (G2 → ℂ) → ℂ → ℂ := fun w s =>
-    ∫ y : (F)ˣ, w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-      ((modulus (y : F) : ℝ) : ℂ) ^ (1 / 2 - s) ∂μ with hZdf
-  set A : (G2 → ℂ) → ℤ → ℂ := fun w m =>
-    ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1}, w (diagOne (π ^ m * u)) * ((η u : ℂˣ) : ℂ) ∂μ with hA
-  set B : (G2 → ℂ) → ℤ → ℂ := fun w n =>
-    ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
-      w (diagOne (π ^ n * u) * wJ) * ((((η u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹) ∂μ with hB
-  set γ : (G2 → ℂ) → ℤ → ℂ := fun w m =>
-    (((η π : ℂˣ) : ℂ)) ^ m * q ^ ((m : ℂ) * 2⁻¹) * A w m with hγ
-  set γd : (G2 → ℂ) → ℤ → ℂ := fun w m =>
-    ((((η π : ℂˣ) : ℂ)) * (((θ₀ π : ℂˣ) : ℂ))) ^ m * q ^ ((m : ℂ) * 2⁻¹) * B w (-m) with hγd
-
-  have hφ : ∀ (n : ℤ) (u : (F)ˣ), Valued.v (u : F) = 1 →
-      ((η (π ^ n * u) : ℂˣ) : ℂ) = (((η π : ℂˣ) : ℂ)) ^ n * ((η u : ℂˣ) : ℂ) := by
-    intro n u _
-    rw [map_mul, map_zpow, Units.val_mul, Units.val_zpow_eq_zpow_val]
-  have hφd : ∀ (n : ℤ) (u : (F)ˣ), Valued.v (u : F) = 1 →
-      (((η (π ^ n * u) : ℂˣ) : ℂ))⁻¹ * (((θ₀ (π ^ n * u) : ℂˣ) : ℂ))⁻¹ =
-        (((((η π : ℂˣ) : ℂ)) * (((θ₀ π : ℂˣ) : ℂ)))⁻¹) ^ n * ((((η u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹) := by
-    intro n u _
-    rw [map_mul, map_zpow, Units.val_mul, Units.val_zpow_eq_zpow_val, map_mul, map_zpow, Units.val_mul,
-      Units.val_zpow_eq_zpow_val, inv_zpow, mul_zpow, mul_inv, mul_inv]
-    ring
-
-  have hwin := exists_window_of_cusp p θ₀ N hN w₂base hw₂law hw₂K hw₂ne hw₂irr hw₂adm hcentral wJ hwJ hcusp π hπv
-  have step1 : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ (lo : ℤ) (d : ℕ) (lo' : ℤ) (d' : ℕ),
-        (∀ m : ℤ, (m < lo ∨ lo + d ≤ m) → γ w m = 0) ∧ (∀ m : ℤ, (m < lo' ∨ lo' + d' ≤ m) → γd w m = 0) ∧
-        Rep (Ideal.absNorm p.asIdeal) (Zf w) (laurentRF lo d (γ w)) ∧
-        RepL (Ideal.absNorm p.asIdeal) (Zdf w) (laurentRF lo' d' (γd w)) := by
-    intro w hw
-    obtain ⟨lo, d, hlo⟩ := hwin w hw
-    obtain ⟨lo₂, d₂, hlo₂⟩ := hwin _ (TSE.translate_mem_span w₂base hw wJ)
-    have hlo₂' : ∀ m : ℤ, (m < lo₂ ∨ lo₂ + d₂ ≤ m) → ∀ u : (F)ˣ, Valued.v (u : F) = 1 →
-        w (diagOne (π ^ m * u) * wJ) = 0 := fun m hm u hu => hlo₂ m hm u hu
-    obtain ⟨P, Pd, m, md, σ₀, σ₁, h1, h2, h3, h4, h5⟩ := hfe w hw
-    refine ⟨lo, d, 1 - lo₂ - d₂, d₂, ?_, ?_, ?_, ?_⟩
-    · intro n hn
-      have : A w n = 0 := by
-        simp only [hA]
-        rw [setIntegral_congr_fun (μ := μ) (s := {u : (F)ˣ | Valued.v (u : F) = 1})
-          (f := fun u => w (diagOne (π ^ n * u)) * ((η u : ℂˣ) : ℂ)) (g := fun _ => (0 : ℂ))
-          (TSE.measurableSet_USet p) (fun u hu => by
-            show w (diagOne (π ^ n * u)) * ((η u : ℂˣ) : ℂ) = 0
-            rw [hlo n hn u hu, zero_mul])]
-        simp
-      simp only [hγ, this, mul_zero]
-    · intro n hn
-      have : B w (-n) = 0 := by
-        simp only [hB]
-        rw [setIntegral_congr_fun (μ := μ) (s := {u : (F)ˣ | Valued.v (u : F) = 1})
-          (f := fun u => w (diagOne (π ^ (-n) * u) * wJ) * ((((η u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹))
-          (g := fun _ => (0 : ℂ)) (TSE.measurableSet_USet p) (fun u hu => by
-            show w (diagOne (π ^ (-n) * u) * wJ) * ((((η u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹) = 0
-            rw [hlo₂' (-n) (by omega) u hu, zero_mul])]
-        simp
-      simp only [hγd, this, mul_zero]
-    · refine Rep.laurent hN1 σ₀ _ lo d (γ w) (fun s hs => ?_)
-      have := shell_finsum p (fun y => ((η y : ℂˣ) : ℂ)) _ π hπv hφ (fun y => w (diagOne y)) lo d hlo (s - 1 / 2) (h1 s hs)
-      simp only [hZf]
-      rw [this]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [cpow_shell_primal q hq0]
-      simp only [hγ, hA]
-      ring
-    · refine RepL.laurent hN1 σ₁ _ (1 - lo₂ - d₂) d₂ (γd w) (fun s hs => ?_)
-      have hint := h3 s hs
-      have hresh : (fun y : (F)ˣ => w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-          ((modulus (y : F) : ℝ) : ℂ) ^ (1 / 2 - s)) =
-          (fun y : (F)ˣ => w (diagOne y * wJ) * ((((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹) *
-          ((modulus (y : F) : ℝ) : ℂ) ^ (1 / 2 - s)) := by
-        funext y; ring
-      rw [hresh] at hint
-      have := shell_finsum p (fun y => (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹) _ π hπv hφd
-        (fun y => w (diagOne y * wJ)) lo₂ d₂ hlo₂' (1 / 2 - s) hint
-      simp only [hZdf]
-      rw [show (∫ y : (F)ˣ, w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-          ((modulus (y : F) : ℝ) : ℂ) ^ (1 / 2 - s) ∂μ) = ∫ y : (F)ˣ, w (diagOne y * wJ) *
-          ((((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹) * ((modulus (y : F) : ℝ) : ℂ) ^ (1 / 2 - s) ∂μ by
-        simp only [hμ]; exact congrArg (fun f => ∫ y, f y ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) hresh]
-      rw [this]
-
-      set g : ℕ → ℂ := fun j => γd w (1 - lo₂ - d₂ + (j : ℤ)) * (q ^ (-s)) ^ (1 - lo₂ - d₂ + (j : ℤ)) with hg
-      rw [show (∑ j ∈ Finset.range d₂, γd w (1 - lo₂ - ↑d₂ + ↑j) *
-          ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) ^ (1 - lo₂ - ↑d₂ + (j : ℤ))) = ∑ j ∈ Finset.range d₂, g j by rfl,
-        ← Finset.sum_range_reflect g d₂]
-      refine Finset.sum_congr rfl fun j hj => ?_
-      have hj' : j < d₂ := Finset.mem_range.1 hj
-      have e : (1 - lo₂ - (d₂ : ℤ)) + ((d₂ - 1 - j : ℕ) : ℤ) = -(lo₂ + (j : ℤ)) := by omega
-      simp only [hg]
-      rw [e]
-      simp only [hγd, neg_neg]
-      rw [cpow_shell_dual q hq0, inv_zpow']
-      push_cast
-      ring
-
-  have step2 : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∀ (r rd : RatFunc ℂ),
-      Rep (Ideal.absNorm p.asIdeal) (Zf w) r → RepL (Ideal.absNorm p.asIdeal) (Zdf w) rd →
-        rd = algebraMap ℂ (RatFunc ℂ) E0 * (RatFunc.X : RatFunc ℂ) ^ (-e0) * r := by
-    intro w hw r rd hr hrd
-    obtain ⟨P, Pd, m, md, σ₀, σ₁, h1, h2, h3, h4, h5⟩ := hfe w hw
-    have er : r = (RatFunc.X : RatFunc ℂ) ^ (-m) *
-        (algebraMap (Polynomial ℂ) (RatFunc ℂ) P / algebraMap (Polynomial ℂ) (RatFunc ℂ) 1) :=
-      Rep.unique hN1 hr ⟨σ₀, P, 1, m, one_ne_zero, rfl, fun s hs => by
-        rw [Polynomial.eval_one, mul_one]; simpa only [hZf] using h2 s hs⟩
-    have erd : rd = (RatFunc.X : RatFunc ℂ) ^ (-md) *
-        (algebraMap (Polynomial ℂ) (RatFunc ℂ) Pd / algebraMap (Polynomial ℂ) (RatFunc ℂ) 1) :=
-      RepL.unique hN1 hrd ⟨σ₁, Pd, 1, md, one_ne_zero, rfl, fun s hs => by
-        rw [Polynomial.eval_one, mul_one]; simpa only [hZdf] using h4 s hs⟩
-    have hid := ratFunc_eq_of_forall_cpow_mul_eval_eq hN1 Pd (Polynomial.C E0 * P) md (e0 + m) (fun s => by
-      have e : ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (((e0 + m : ℤ) : ℂ) * s) =
-          ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (((e0 : ℤ) : ℂ) * s) * ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ ((m : ℂ) * s) := by
-        rw [← Complex.cpow_add _ _ hq0]; congr 1; push_cast; ring
-      rw [Polynomial.eval_mul, Polynomial.eval_C, e]
-      linear_combination h5 s)
-    rw [er, erd, map_one, div_one, div_one, hid, map_mul, algebraMap_C, neg_add, zpow_add₀ hXne]
-    ring
-
-  intro w hw n
-  obtain ⟨lo, d, lo', d', hz, hz', hr, hrd⟩ := step1 w hw
-  have f := step2 w hw _ _ hr hrd
-  have hcoef := coeff_eq_of_laurentRF_eq lo' lo d' d (γd w) (γ w) E0 (-e0) hz' hz f (-n)
-
-  simp only [hγd, hγ, neg_neg, sub_neg_eq_add] at hcoef
-  show B w n = E0 * (((η π : ℂˣ) : ℂ)) ^ e0 * q ^ (((e0 : ℤ) : ℂ) * 2⁻¹) * (((θ₀ π : ℂˣ) : ℂ)) ^ n * A w (e0 - n)
-  have u1 : (((η π : ℂˣ) : ℂ)) ^ (-n) ≠ 0 := zpow_ne_zero _ hηπ
-  have u2 : (((θ₀ π : ℂˣ) : ℂ)) ^ (-n) ≠ 0 := zpow_ne_zero _ hθπ
-  have u3 : q ^ (((-n : ℤ) : ℂ) * 2⁻¹) ≠ 0 := Complex.cpow_ne_zero_iff.2 (Or.inl hq0)
-  have u4 : (((θ₀ π : ℂˣ) : ℂ)) ^ (-n) * (((θ₀ π : ℂˣ) : ℂ)) ^ n = 1 := by
-    rw [zpow_neg]; exact inv_mul_cancel₀ (zpow_ne_zero _ hθπ)
-  have esplit : q ^ (((-n + e0 : ℤ) : ℂ) * 2⁻¹) = q ^ (((-n : ℤ) : ℂ) * 2⁻¹) * q ^ (((e0 : ℤ) : ℂ) * 2⁻¹) := by
-    rw [← Complex.cpow_add _ _ hq0]; congr 1; push_cast; ring
-  have zsplit : (((η π : ℂˣ) : ℂ)) ^ (-n + e0) = (((η π : ℂˣ) : ℂ)) ^ (-n) * (((η π : ℂˣ) : ℂ)) ^ e0 := by
-    rw [zpow_add₀ hηπ]
-  rw [mul_zpow, esplit, zsplit, show -n + e0 = e0 - n by ring] at hcoef
-  apply mul_left_cancel₀ (mul_ne_zero (mul_ne_zero u1 u2) u3)
-  linear_combination hcoef - (E0 * (((η π : ℂˣ) : ℂ)) ^ e0 * q ^ (((e0 : ℤ) : ℂ) * 2⁻¹) *
-    (((η π : ℂˣ) : ℂ)) ^ (-n) * q ^ (((-n : ℤ) : ℂ) * 2⁻¹) * A w (e0 - n)) * u4
-
-theorem kw0'
-        (θ₀ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (hw₂ne : w₂base ≠ 0)
-    (hw₂irr : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      w ≠ 0 → w₂base ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w (g * h)))
-    (hw₂adm : ∀ U : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)), IsOpen (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) →
-      ∃ B : Finset (GL (Fin 2) (p.adicCompletion ℚ) → ℂ),
-        ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-          (∀ k ∈ U, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w (g * k) = w g) →
-            w ∈ Submodule.span ℂ (B : Set (GL (Fin 2) (p.adicCompletion ℚ) → ℂ)))
-    (hcentral : ∀ (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = ((θ₀ z : ℂˣ) : ℂ) * w₂base g)
-    (wJ : GL (Fin 2) (p.adicCompletion ℚ)) (hwJ : (wJ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = !![0, 1; -1, 0])
-        (hcusp : ∀ v ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ N₀ : ℤ, ∀ y : (p.adicCompletion ℚ)ˣ, Valued.v (y : (p.adicCompletion ℚ)) ≤ WithZero.exp N₀ → v (diagOne y) = 0)
-    (η : (p.adicCompletion ℚ)ˣ →* ℂˣ) (E0 : ℂ) (e0 : ℤ)
-    (hfe : letI := localBorel ℚ p
-      ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      ∃ (P Pd : Polynomial ℂ) (m md : ℤ) (σ₀ σ₁ : ℝ),
-        (∀ s : ℂ, σ₀ < s.re →
-          Integrable (fun y : (p.adicCompletion ℚ)ˣ =>
-            w (diagOne y) * ((η y : ℂˣ) : ℂ) * ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2))
-            (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∧
-        (∀ s : ℂ, σ₀ < s.re →
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-              w (diagOne y) * ((η y : ℂˣ) : ℂ) * ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1 / 2)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-            (Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s) * P.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s))) ∧
-        (∀ s : ℂ, s.re < σ₁ →
-          Integrable (fun y : (p.adicCompletion ℚ)ˣ =>
-            w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-              ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 - s))
-            (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) ∧
-        (∀ s : ℂ, s.re < σ₁ →
-          (∫ y : (p.adicCompletion ℚ)ˣ,
-              w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹ *
-                ((modulus (y : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 - s)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) =
-            (Ideal.absNorm p.asIdeal : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s))) ∧
-        (∀ s : ℂ,
-          (Ideal.absNorm p.asIdeal : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) =
-            (E0 * (Ideal.absNorm p.asIdeal : ℂ) ^ (((e0 : ℤ) : ℂ) * s)) *
-              ((Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s) * P.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)))))
-    (π : (p.adicCompletion ℚ)ˣ) (hπv : Valued.v (π : p.adicCompletion ℚ) = WithZero.exp (-1 : ℤ)) :
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)), ∀ n : ℤ,
-        ∫ u in {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1},
-            (fun y : (p.adicCompletion ℚ)ˣ => w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹) (π ^ n * u)
-            ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) =
-          (E0 * (Ideal.absNorm p.asIdeal : ℂ) ^ (((e0 : ℤ) : ℂ) * 2⁻¹)) *
-            ∫ u in {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1},
-              (fun y : (p.adicCompletion ℚ)ˣ => w (diagOne y) * ((η y : ℂˣ) : ℂ)) (π ^ (e0 - n) * u)
-              ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-  letI instMS : MeasurableSpace F := localBorel ℚ p
-  haveI : BorelSpace F := borelSpace_localBorel ℚ p
-  intro w hw n
-  have h := kw0 p θ₀ N hN w₂base hw₂law hw₂K hw₂ne hw₂irr hw₂adm hcentral wJ hwJ hcusp η E0 e0 hfe π hπv w hw n
-  have hηπ : (((η π : ℂˣ) : ℂ)) ≠ 0 := Units.ne_zero _
-  have hθπ : (((θ₀ π : ℂˣ) : ℂ)) ≠ 0 := Units.ne_zero _
-  have hU := TSE.measurableSet_USet p
-
-  have eB : ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
-        (fun y : (F)ˣ => w (diagOne y * wJ) * (((η y : ℂˣ) : ℂ))⁻¹ * (((θ₀ y : ℂˣ) : ℂ))⁻¹) (π ^ n * u)
-        ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) =
-      ((((η π : ℂˣ) : ℂ)) ^ n)⁻¹ * ((((θ₀ π : ℂˣ) : ℂ)) ^ n)⁻¹ *
-        ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
-          w (diagOne (π ^ n * u) * wJ) * ((((η u : ℂˣ) : ℂ))⁻¹ * (((θ₀ u : ℂˣ) : ℂ))⁻¹)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-    rw [← integral_const_mul]
-    refine setIntegral_congr_fun hU fun u _ => ?_
-    simp only [map_mul, map_zpow, Units.val_mul, Units.val_zpow_eq_zpow_val, mul_inv]
-    ring
-  have eA : ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
-        (fun y : (F)ˣ => w (diagOne y) * ((η y : ℂˣ) : ℂ)) (π ^ (e0 - n) * u)
-        ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) =
-      (((η π : ℂˣ) : ℂ)) ^ (e0 - n) *
-        ∫ u in {u : (F)ˣ | Valued.v (u : F) = 1},
-          w (diagOne (π ^ (e0 - n) * u)) * ((η u : ℂˣ) : ℂ)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) := by
-    rw [← integral_const_mul]
-    refine setIntegral_congr_fun hU fun u _ => ?_
-    simp only [map_mul, map_zpow, Units.val_mul, Units.val_zpow_eq_zpow_val]
-    ring
-  rw [eB, eA, h]
-  have zs : (((η π : ℂˣ) : ℂ)) ^ (e0 - n) = (((η π : ℂˣ) : ℂ)) ^ e0 * ((((η π : ℂˣ) : ℂ)) ^ n)⁻¹ := by
-    rw [zpow_sub₀ hηπ, div_eq_mul_inv]
-  rw [zs]
-  field_simp
 
 theorem shell_finsum' (φ : (F)ˣ → ℂ) (cπ : ℂ)
     (π : (F)ˣ) (hπv : Valued.v (π : F) = WithZero.exp (-1 : ℤ))
@@ -5574,63 +3522,6 @@ theorem integral_detShell_mul_cpow_eq [MeasurableSpace G₂] (WD : Measure G₂)
     ring
   · rw [if_neg h]
     ring
-
-theorem exists_finite_support_of_eq_cpow_mul (D : ℤ → ℂ → ℂ) (C : ℤ → ℂ)
-    (hD : ∀ (ℓ : ℤ) (s : ℂ), D ℓ s = (Ideal.absNorm p.asIdeal : ℂ) ^ (-(ℓ : ℂ) * s) * C ℓ) :
-    ∀ ℓ : ℤ, ∃ a : ℤ → ℂ, (Function.support a).Finite ∧
-      ∀ s : ℂ, D ℓ s = ∑ᶠ i : ℤ, (Ideal.absNorm p.asIdeal : ℂ) ^ (-(i : ℂ) * s) * a i := by
-  intro ℓ
-  refine ⟨fun i => if i = ℓ then C ℓ else 0, ?_, ?_⟩
-  · refine (Set.finite_singleton ℓ).subset ?_
-    intro i hi
-    rw [Function.mem_support] at hi
-    by_contra h
-    exact hi (if_neg fun h' => h (Set.mem_singleton_iff.mpr h'))
-  · intro s
-    rw [finsum_eq_single (fun i : ℤ => (Ideal.absNorm p.asIdeal : ℂ) ^ (-(i : ℂ) * s) * (if i = ℓ then C ℓ else 0)) ℓ
-      (fun i hi => by simp only [if_neg hi, mul_zero])]
-    rw [if_pos rfl, hD]
-
-theorem step_piece_finite_core
-    (φ : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ)
-    (w₀p : GL (Fin 2) (p.adicCompletion ℚ)) :
-    letI := localGLBorel ℚ p
-    haveI := borelSpace_localGLBorel ℚ p
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure]
-          (μN₂ : Measure ↥(unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN₂.IsHaarMeasure]
-          (w₂ : GL (Fin 2) (p.adicCompletion ℚ) → ℂ),
-  let WD : Measure (GL (Fin 2) (p.adicCompletion ℚ)) :=
-    μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂)
-  let dualPiece : ℤ → ℂ → ℂ := fun ℓ s => ∫ g,
-      (if Valued.v ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) = WithZero.exp (-ℓ) then (1 : ℂ) else 0) *
-      (                ((fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-                  ∫ x : p.adicCompletion ℚ, NumberField.StandardAddChar.psiLocal ℚ p x *
-                    φ (antidiagonal2 p * upperUnipotent2 p x * (w₀p * transposeInvN (Fin 2) g)) ∂(selfDualHaarAt ℚ p)) g * (fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-                  ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) * w₂ (w₀p * transposeInvN (Fin 2) g) *
-                    (∫ u : p.adicCompletion ℚ × p.adicCompletion ℚ, Φ₂ u *
-                      NumberField.StandardAddChar.psiLocal ℚ p
-                        (u.1 * (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0 + u.2 * (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1)
-                    ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p)))) g) * ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + 1 / 2 - 1 / 2)) ∂WD
-  ∀ ℓ : ℤ, ∃ a : ℤ → ℂ, (Function.support a).Finite ∧
-      ∀ s : ℂ, dualPiece ℓ s = ∑ᶠ i : ℤ, (Ideal.absNorm p.asIdeal : ℂ) ^ (-(i : ℂ) * s) * a i := by
-  letI := localGLBorel ℚ p
-  haveI := borelSpace_localGLBorel ℚ p
-  letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  intro μ₂ _ μN₂ _ w₂ WD dualPiece
-  refine exists_finite_support_of_eq_cpow_mul p dualPiece (fun ℓ => ∫ g,
-      (if Valued.v ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) = WithZero.exp (-ℓ) then (1 : ℂ) else 0) *
-                      (((fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-                  ∫ x : p.adicCompletion ℚ, NumberField.StandardAddChar.psiLocal ℚ p x *
-                    φ (antidiagonal2 p * upperUnipotent2 p x * (w₀p * transposeInvN (Fin 2) g)) ∂(selfDualHaarAt ℚ p)) g * (fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-                  ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) * w₂ (w₀p * transposeInvN (Fin 2) g) *
-                    (∫ u : p.adicCompletion ℚ × p.adicCompletion ℚ, Φ₂ u *
-                      NumberField.StandardAddChar.psiLocal ℚ p
-                        (u.1 * (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0 + u.2 * (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1)
-                    ∂((selfDualHaarAt ℚ p).prod (selfDualHaarAt ℚ p)))) g)) ∂WD) ?_
-  intro ℓ s
-  exact integral_detShell_mul_cpow_eq p WD _ ℓ s
 
 end
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE"
@@ -6577,224 +4468,6 @@ theorem mem_shellP_iff (m : ℤ) (q : G₂ × Fˣ) : q ∈ shellP p m ↔ Valued
 theorem mu_neg_one_sq (χ : Fˣ →* ℂˣ) : ((χ (-1) : ℂˣ) : ℂ) * ((χ (-1) : ℂˣ) : ℂ) = 1 := by
   rw [← Units.val_mul, ← map_mul, neg_mul_neg, one_mul, map_one, Units.val_one]
 
-theorem step_primal_sum
-    (μ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (hμ : ∀ i, IsLocallyConstant (μ i))
-    (σ : Fin 2 → ℝ)
-    (hσ : ∀ (i : Fin 2) (a : (p.adicCompletion ℚ)ˣ), ‖((μ i a : ℂˣ) : ℂ)‖ = ‖(a : p.adicCompletion ℚ)‖ ^ (σ i))
-    (h01 : σ 1 < σ 0)
-    (φ : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (Φ₂ : p.adicCompletion ℚ × p.adicCompletion ℚ → ℂ) (hΦ₂ : IsLocallyConstant Φ₂ ∧ HasCompactSupport Φ₂)
-    (θ₀ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
-    (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    (hw₂law : ∀ (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w₂base g)
-    (hw₂K : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p N, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w₂base (g * k) = w₂base g)
-    (hw₂ne : w₂base ≠ 0)
-    (hw₂irr : ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-      w ≠ 0 → w₂base ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w (g * h)))
-    (hw₂adm : ∀ U : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)), IsOpen (U : Set (GL (Fin 2) (p.adicCompletion ℚ))) →
-      ∃ B : Finset (GL (Fin 2) (p.adicCompletion ℚ) → ℂ),
-        ∀ w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-          (∀ k ∈ U, ∀ g : GL (Fin 2) (p.adicCompletion ℚ), w (g * k) = w g) →
-            w ∈ Submodule.span ℂ (B : Set (GL (Fin 2) (p.adicCompletion ℚ) → ℂ)))
-    (hcentral : ∀ (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)),
-      w₂base (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = ((θ₀ z : ℂˣ) : ℂ) * w₂base g) :
-    letI := localGLBorel ℚ p
-    haveI := borelSpace_localGLBorel ℚ p
-    letI : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-    ∀ (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure]
-      (μN₂ : Measure ↥(unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN₂.IsHaarMeasure],
-    ∀ w₂ ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)),
-    ∀ (Φ₁ : (Fin 2 → p.adicCompletion ℚ) → ℂ), IsLocallyConstant Φ₁ → HasCompactSupport Φ₁ →
-    (∀ g : GL (Fin 2) (p.adicCompletion ℚ),
-        Integrable (fun t : (p.adicCompletion ℚ)ˣ => Φ₁ (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) * ((μ 0 t : ℂˣ) : ℂ) * (((μ 1 t : ℂˣ) : ℂ))⁻¹ * ((modulus (t : p.adicCompletion ℚ) : ℝ) : ℂ)) (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) ∧
-        φ g = ((μ 0 (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-          ∫ t : (p.adicCompletion ℚ)ˣ, Φ₁ (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) * ((μ 0 t : ℂˣ) : ℂ) * (((μ 1 t : ℂˣ) : ℂ))⁻¹ * ((modulus (t : p.adicCompletion ℚ) : ℝ) : ℂ) ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) →
-    ∃ σP : ℝ, ∀ s : ℂ, σP < s.re →
-      HasSum (fun m : ℤ => ∫ h,
-        (((μ 0 (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-              ∫ t : (p.adicCompletion ℚ)ˣ,
-                (if (Valued.v (t : p.adicCompletion ℚ))⁻¹ = WithZero.exp (-m) then (1 : ℂ) else 0) *
-                  (∫ y : p.adicCompletion ℚ, Φ₁ (fun j : Fin 2 => (t : p.adicCompletion ℚ) * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 j + y * (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 j) *
-                      NumberField.StandardAddChar.psiLocal ℚ p ((t : p.adicCompletion ℚ)⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-                  ((μ 0 t : ℂˣ) : ℂ) * (((μ 1 t : ℂˣ) : ℂ))⁻¹ ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) *
-          (w₂ h * Φ₂ ((h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0, (h : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1)) *
-          ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ s
-        ∂(μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂)))
-      (((μ 0 (-1) : ℂˣ) : ℂ) *
-        ∫ g,
-          ((fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-            ∫ x : p.adicCompletion ℚ, NumberField.StandardAddChar.psiLocal ℚ p x *
-              φ (antidiagonal2 p * upperUnipotent2 p x * g) ∂(selfDualHaarAt ℚ p)) g * (fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-            w₂ g * Φ₂ ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0, (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1)) g) * ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + 1 / 2 - 1 / 2)
-        ∂(μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂))) := by
-  intro μ₂ _ μN₂ _ w₂ hw₂ Φ₁ hΦ₁lc hΦ₁cs hΦ₁God
-
-  letI iGL : MeasurableSpace G₂ := localGLBorel ℚ p
-  haveI iBGL : BorelSpace G₂ := borelSpace_localGLBorel ℚ p
-  letI iF : MeasurableSpace F := localBorel ℚ p
-  haveI iBF : BorelSpace F := borelSpace_localBorel ℚ p
-  haveI iBU : BorelSpace Fˣ := borelSpace_units p
-  obtain ⟨hSC, hLC, -, -⟩ :=
-    AutomorphicForm.secondCountableTopology_and_locallyCompactSpace_gl_two_and_isClosed_range_unipotentGL2Hom ℚ p
-  haveI := hSC
-  haveI := hLC
-  haveI hν : (selfDualHaarAt ℚ p).IsAddHaarMeasure := isAddHaarMeasure_selfDualHaarAt p
-  haveI hρσ : SigmaFinite (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) : Measure Fˣ) := sigmaFinite_rho p
-
-  set ν' : Measure Fˣ := Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) with hν'
-  set WD : Measure G₂ := μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := p.adicCompletion ℚ)).range μN₂) with hWD
-  set Φ₂r : (Fin 2 → F) → ℂ := fun v => Φ₂ (v 0, v 1) with hΦ₂r
-
-  obtain ⟨hlaw, U, hU, hwU⟩ := law_and_lc_of_mem_span p N hN w₂base hw₂law hw₂K hw₂
-  have hwlc : IsLocallyConstant w₂ := isLocallyConstant_of_stabiliser p U hU hwU
-  have hΦ₂r_lc : IsLocallyConstant Φ₂r :=
-    hΦ₂.1.comp_continuous ((continuous_apply 0).prodMk (continuous_apply 1))
-  have hΦ₂r_cs : HasCompactSupport Φ₂r := by
-    have h := hΦ₂.2.comp_homeomorph (Homeomorph.piFinTwo fun _ : Fin 2 => F)
-    convert h using 1 <;> try rfl
-
-  obtain ⟨σP, hH⟩ :=
-    LanglandsTunnell.RankinSelberg.exists_forall_integrable_prod_row_mul_row_mul_cpow_mul_whittaker_diagOne_mul_cpow_of_chamber
-      p μ hμ σ hσ h01 Φ₁ ⟨hΦ₁lc, hΦ₁cs⟩ Φ₂r ⟨hΦ₂r_lc, hΦ₂r_cs⟩ θ₀ N hN w₂base hw₂law hw₂K hw₂ne hw₂irr hw₂adm hcentral
-      w₂ hw₂
-  refine ⟨σP, fun s hs => ?_⟩
-
-  set A : G₂ → ℂ := fun g =>
-    Φ₁ ((g : Matrix (Fin 2) (Fin 2) F) 0) * Φ₂r ((g : Matrix (Fin 2) (Fin 2) F) 1) *
-      ((μ 0 (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) *
-      ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2) with hA
-  set B : G₂ → Fˣ → ℂ := fun g y =>
-    w₂ (diagOne y * g) * ((μ 1 y : ℂˣ) : ℂ) * ((modulus (y : F) : ℝ) : ℂ) ^ (s - 1 / 2) with hB
-  set K : G₂ × Fˣ → ℂ := fun q => A q.1 * B q.1 q.2 with hK
-  have hKint : Integrable K (μ₂.prod ν') := by
-    have h := hH μ₂ s hs
-    simpa only [hA, hB, hK, hν'] using h
-
-  set ω1 : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ := fun _ _ => 1 with hω1
-  set ωm : ℤ → WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ :=
-    fun m a _ => if a = WithZero.exp (-m) then (1 : ℂ) else 0 with hωm
-
-  set Kw : (WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) → G₂ × Fˣ → ℂ := fun ω q =>
-    Φ₁ ((q.1 : Matrix (Fin 2) (Fin 2) F) 0) * Φ₂r ((q.1 : Matrix (Fin 2) (Fin 2) F) 1) *
-        ((μ 0 (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) *
-        ((modulus ((Matrix.GeneralLinearGroup.det q.1 : Fˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2) *
-      (ω (Valued.v (q.2 : F)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : Fˣ) : F)) *
-        w₂ (diagOne q.2 * q.1) * ((μ 1 q.2 : ℂˣ) : ℂ) * ((modulus (q.2 : F) : ℝ) : ℂ) ^ (s - 1 / 2)) with hKw
-  have hKw1 : Kw ω1 = K := by
-    funext q
-    simp only [hKw, hK, hA, hB, hω1, one_mul]
-  have hKwm : ∀ m : ℤ, Kw (ωm m) = (shellP p m).indicator K := by
-    intro m
-    funext q
-    by_cases hq : Valued.v (q.2 : F) = WithZero.exp (-m)
-    · have hq' : q ∈ shellP p m := (mem_shellP_iff p m q).mpr hq
-      simp only [hKw, hK, hA, hB, hωm, hq, if_true, one_mul, Set.indicator_of_mem hq']
-    · have hq' : q ∉ shellP p m := fun h => hq ((mem_shellP_iff p m q).mp h)
-      simp only [hKw, hK, hA, hB, hωm, hq, if_false, zero_mul, mul_zero, Set.indicator_of_notMem hq']
-  have hKw1_int : Integrable (Kw ω1) (μ₂.prod ν') := by rw [hKw1]; exact hKint
-  have hKwm_int : ∀ m : ℤ, Integrable (Kw (ωm m)) (μ₂.prod ν') := fun m => by
-    rw [hKwm m]; exact hKint.indicator (measurableSet_shellP p m)
-
-  have hGJ : ∀ ω, Integrable (Kw ω) (μ₂.prod ν') →
-      (∫ g, Φ₁ ((g : Matrix (Fin 2) (Fin 2) F) 0) * Φ₂r ((g : Matrix (Fin 2) (Fin 2) F) 1) *
-            ((μ 0 (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) *
-            ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2) *
-          (∫ y : Fˣ, ω (Valued.v (y : F)) (Valued.v ((Matrix.GeneralLinearGroup.det g : Fˣ) : F)) *
-              w₂ (diagOne y * g) * ((μ 1 y : ℂˣ) : ℂ) * ((modulus (y : F) : ℝ) : ℂ) ^ (s - 1 / 2) ∂ν') ∂μ₂) =
-        ∫ q, Kw ω q ∂(μ₂.prod ν') := by
-    intro ω hI
-    rw [integral_prod _ hI]
-    congr 1
-    funext g
-    simp only [hKw]
-    exact (integral_const_mul _ _).symm
-
-  have hsumK : HasSum (fun m : ℤ => ∫ q, Kw (ωm m) q ∂(μ₂.prod ν')) (∫ q, Kw ω1 q ∂(μ₂.prod ν')) := by
-    have h0 := hasSum_integral_iUnion (μ := μ₂.prod ν') (f := K)
-      (fun m => measurableSet_shellP p m) (pairwise_disjoint_shellP p) hKint.integrableOn
-    rw [iUnion_shellP, Measure.restrict_univ] at h0
-    have e : (fun m : ℤ => ∫ q, Kw (ωm m) q ∂(μ₂.prod ν')) = fun m => ∫ q in shellP p m, K q ∂(μ₂.prod ν') := by
-      funext m
-      rw [hKwm m, integral_indicator (measurableSet_shellP p m)]
-    rw [e, hKw1]
-    exact h0
-
-  obtain ⟨c, hc, HU⟩ :=
-    LanglandsTunnell.RankinSelberg.exists_pos_forall_integral_weightedGodementWhittaker2_mul_row_eq_mul_integral_row_mul_row_mul_weightedTorusZeta
-      p μ₂ μN₂ (selfDualHaarAt ℚ p)
-
-  have hPm : ∀ m : ℤ,
-      (∫ h,
-        (((μ 0 (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det h : Fˣ) : F) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-              ∫ t : Fˣ,
-                (if (Valued.v (t : F))⁻¹ = WithZero.exp (-m) then (1 : ℂ) else 0) *
-                  (∫ y : F, Φ₁ (fun j : Fin 2 => (t : F) * (h : Matrix (Fin 2) (Fin 2) F) 0 j + y * (h : Matrix (Fin 2) (Fin 2) F) 1 j) *
-                      NumberField.StandardAddChar.psiLocal ℚ p ((t : F)⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-                  ((μ 0 t : ℂˣ) : ℂ) * (((μ 1 t : ℂˣ) : ℂ))⁻¹ ∂ν') *
-          (w₂ h * Φ₂ ((h : Matrix (Fin 2) (Fin 2) F) 1 0, (h : Matrix (Fin 2) (Fin 2) F) 1 1)) *
-          ((modulus ((Matrix.GeneralLinearGroup.det h : Fˣ) : F) : ℝ) : ℂ) ^ s ∂WD) =
-        (c : ℂ) * ∫ q, Kw (ωm m) q ∂(μ₂.prod ν') := by
-    intro m
-    have h := (HU w₂ hwlc hlaw μ hμ Φ₁ ⟨hΦ₁lc, hΦ₁cs⟩ Φ₂r hΦ₂r_lc (ωm m) s
-      (by simpa only [hKw, hν'] using hKwm_int m)).2
-    rw [← hGJ (ωm m) (hKwm_int m)]
-    simpa only [hωm, hΦ₂r, hν', hWD] using h
-
-  have hJ : ∀ g : G₂,
-      (∫ x : F, NumberField.StandardAddChar.psiLocal ℚ p x * φ (antidiagonal2 p * upperUnipotent2 p x * g) ∂(selfDualHaarAt ℚ p)) =
-        ((μ 0 (-1) : ℂˣ) : ℂ) *
-          (((μ 0 (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-            ∫ t : Fˣ,
-              (∫ y : F, Φ₁ (fun j : Fin 2 => (t : F) * (g : Matrix (Fin 2) (Fin 2) F) 0 j + y * (g : Matrix (Fin 2) (Fin 2) F) 1 j) *
-                  NumberField.StandardAddChar.psiLocal ℚ p ((t : F)⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-                ((μ 0 t : ℂˣ) : ℂ) * (((μ 1 t : ℂˣ) : ℂ))⁻¹ ∂ν') := by
-    intro g
-    have hWG := (LanglandsTunnell.CubicInduction.integral_godementSection_antidiagonal_mul_unipotentGL2_mul_psiLocal_eq_godementWhittaker2_of_chamber
-      p μ hμ σ hσ h01 Φ₁ ⟨hΦ₁lc, hΦ₁cs⟩ φ hΦ₁God (antidiagonal2 p) (antidiagonal2_coe p) (selfDualHaarAt ℚ p) g).2
-    have e : (fun x : F => NumberField.StandardAddChar.psiLocal ℚ p x * φ (antidiagonal2 p * upperUnipotent2 p x * g)) =
-        fun x : F => φ (antidiagonal2 p * unipotentGL2 x * g) * NumberField.StandardAddChar.psiLocal ℚ p x := by
-      funext x
-      rw [unipotentGL2_eq_upperUnipotent2, mul_comm]
-    rw [e, hWG]
-  have hP1 :
-      ((μ 0 (-1) : ℂˣ) : ℂ) *
-        ∫ g,
-          ((fun g : G₂ =>
-            ∫ x : F, NumberField.StandardAddChar.psiLocal ℚ p x *
-              φ (antidiagonal2 p * upperUnipotent2 p x * g) ∂(selfDualHaarAt ℚ p)) g * (fun g : G₂ =>
-            w₂ g * Φ₂ ((g : Matrix (Fin 2) (Fin 2) F) 1 0, (g : Matrix (Fin 2) (Fin 2) F) 1 1)) g) * ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2 - 1 / 2)
-        ∂WD =
-      (c : ℂ) * ∫ q, Kw ω1 q ∂(μ₂.prod ν') := by
-
-    have h := (HU w₂ hwlc hlaw μ hμ Φ₁ ⟨hΦ₁lc, hΦ₁cs⟩ Φ₂r hΦ₂r_lc ω1 s
-      (by simpa only [hKw, hν'] using hKw1_int)).2
-    rw [← hGJ ω1 hKw1_int, ← h]
-    simp only [hω1, one_mul, hΦ₂r, hWD, hν']
-
-    have e : (fun g : G₂ =>
-          (∫ x : F, NumberField.StandardAddChar.psiLocal ℚ p x *
-              φ (antidiagonal2 p * upperUnipotent2 p x * g) ∂(selfDualHaarAt ℚ p)) *
-            (w₂ g * Φ₂ ((g : Matrix (Fin 2) (Fin 2) F) 1 0, (g : Matrix (Fin 2) (Fin 2) F) 1 1)) *
-            ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ (s + 1 / 2 - 1 / 2)) =
-        fun g : G₂ => ((μ 0 (-1) : ℂˣ) : ℂ) *
-          ((((μ 0 (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ (1 / 2 : ℂ) *
-            ∫ t : Fˣ,
-              (∫ y : F, Φ₁ (fun j : Fin 2 => (t : F) * (g : Matrix (Fin 2) (Fin 2) F) 0 j + y * (g : Matrix (Fin 2) (Fin 2) F) 1 j) *
-                  NumberField.StandardAddChar.psiLocal ℚ p ((t : F)⁻¹ * y) ∂(selfDualHaarAt ℚ p)) *
-                ((μ 0 t : ℂˣ) : ℂ) * (((μ 1 t : ℂˣ) : ℂ))⁻¹ ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))) *
-            (w₂ g * Φ₂ ((g : Matrix (Fin 2) (Fin 2) F) 1 0, (g : Matrix (Fin 2) (Fin 2) F) 1 1)) *
-            ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ s) := by
-      funext g
-      rw [hJ g, add_sub_cancel_right, hν']
-      ring
-    rw [e, integral_const_mul, ← mul_assoc, mu_neg_one_sq, one_mul]
-
-  have key := hsumK.mul_left (c : ℂ)
-  rw [← hP1] at key
-  convert key using 2 with m <;> first | rfl | exact hPm _ | (intro m; exact hPm m) | exact funext hPm
-
 end D2AA
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.D2T_PS"
 
@@ -7318,13 +4991,6 @@ theorem row1_diagOne_mul (a : Fˣ) (g : G) : ((diagOne a * g : G) : M2) 1 = (g :
   rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, diagOne_coe]
   simp
 
-theorem det_diagOne_mul (a : Fˣ) (g : G) : Matrix.GeneralLinearGroup.det (diagOne a * g : G) = a * Matrix.GeneralLinearGroup.det g := by
-  rw [map_mul]
-  congr 1
-  apply Units.ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, diagOne_coe, Matrix.det_fin_two_of]
-  ring
-
 theorem det_diagOne (a : Fˣ) : Matrix.GeneralLinearGroup.det (diagOne a : G) = a := by
   apply Units.ext
   rw [Matrix.GeneralLinearGroup.val_det_apply, diagOne_coe, Matrix.det_fin_two_of]
@@ -7657,50 +5323,6 @@ p2m_export "CorePsV" "secondCountableTopology_localGL"
 theorem secondCountableTopology_units : SecondCountableTopology (p.adicCompletion ℚ)ˣ :=
   (Units.isEmbedding_val₀ (G₀ := p.adicCompletion ℚ)).secondCountableTopology
 
-theorem coe_unip_eq :
-    (((unipotentGL2Hom (R := p.adicCompletion ℚ)).range : Subgroup (GL (Fin 2) (p.adicCompletion ℚ))) :
-      Set (GL (Fin 2) (p.adicCompletion ℚ))) =
-      {g : GL (Fin 2) (p.adicCompletion ℚ) | (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 0 = 1 ∧
-        (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0 = 0 ∧
-        (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1 = 1} := by
-  ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨x, rfl⟩
-    simp [unipotentGL2Hom, unipotentGL2_coe]
-  · rintro ⟨h00, h10, h11⟩
-    refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1), Units.ext ?_⟩
-    change ((unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1) : GL (Fin 2) (p.adicCompletion ℚ)) :
-      Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))
-    rw [unipotentGL2_coe]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [h00, h10, h11]
-
-theorem isClosed_unip :
-    IsClosed (((unipotentGL2Hom (R := p.adicCompletion ℚ)).range : Subgroup (GL (Fin 2) (p.adicCompletion ℚ))) :
-      Set (GL (Fin 2) (p.adicCompletion ℚ))) := by
-  rw [coe_unip_eq]
-  have hc : ∀ i j : Fin 2, Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-      (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i j := fun i j => (Units.continuous_val).matrix_elem i j
-  exact ((isClosed_singleton.preimage (hc 0 0)).inter
-    ((isClosed_singleton.preimage (hc 1 0)).inter (isClosed_singleton.preimage (hc 1 1))))
-
-theorem unip_comm (a b : (unipotentGL2Hom (R := p.adicCompletion ℚ)).range) : a * b = b * a := by
-  obtain ⟨x, hx⟩ := a.2
-  obtain ⟨y, hy⟩ := b.2
-  refine Subtype.ext ?_
-  change (a : GL (Fin 2) (p.adicCompletion ℚ)) * b = b * a
-  rw [← hx, ← hy, ← map_mul, ← map_mul, mul_comm]
-
-theorem isMulRightInvariant_unip [MeasurableSpace (GL (Fin 2) (p.adicCompletion ℚ))]
-    (μN : Measure (unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN.IsMulLeftInvariant] :
-    μN.IsMulRightInvariant := by
-  constructor
-  intro g
-  have : (fun x : (unipotentGL2Hom (R := p.adicCompletion ℚ)).range => x * g) = fun x => g * x :=
-    funext fun x => unip_comm p x g
-  rw [this]
-  exact map_mul_left_eq_self μN g
-
 private theorem _root_.CorePsV.borelSpace_units [MeasurableSpace (p.adicCompletion ℚ)] [BorelSpace (p.adicCompletion ℚ)] :
     BorelSpace (p.adicCompletion ℚ)ˣ :=
   ⟨by
@@ -7725,38 +5347,6 @@ private theorem _root_.CorePsV.isAddHaarMeasure_selfDualHaarAt :
   exact Measure.IsAddHaarMeasure.smul _ (by exact_mod_cast hc0) ENNReal.coe_ne_top
 
 p2m_export "CorePsV" "isAddHaarMeasure_selfDualHaarAt"
-theorem continuous_diagUnits2 :
-    Continuous fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ => diagUnits2 q.1 q.2 := by
-  have hval : Continuous fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-      ((diagUnits2 q.1 q.2 : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) := by
-    refine continuous_matrix (f := fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-      ((diagUnits2 q.1 q.2 : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) ?_
-    intro i j
-    fin_cases i <;> fin_cases j
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
-      exact Units.continuous_val.comp continuous_fst
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      exact continuous_const
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      exact continuous_const
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      exact Units.continuous_val.comp continuous_snd
-  rw [Units.continuous_iff]
-  refine ⟨hval, ?_⟩
-  have : (fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-      (((diagUnits2 q.1 q.2)⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) =
-      (fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-        ((diagUnits2 q.1 q.2 : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) ∘
-      (fun q => (q.1⁻¹, q.2⁻¹)) := by
-    funext q; rfl
-  rw [this]
-  exact hval.comp ((continuous_inv.comp continuous_fst).prodMk (continuous_inv.comp continuous_snd))
-
-theorem continuous_chart :
-    Continuous fun q : GL (Fin 2) (p.adicCompletion ℚ) × ((p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ) =>
-      diagUnits2 q.2.1 q.2.2 * q.1 :=
-  ((continuous_diagUnits2 p).comp continuous_snd).mul continuous_fst
-
 end Local
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.D2T_PS P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV.C4A P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV"
 end CorePsV
@@ -8420,52 +6010,6 @@ local notation "F" => (p.adicCompletion ℚ)
 local notation "G₂" => (GL (Fin 2) (p.adicCompletion ℚ))
 local notation "Mat" => (Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))
 
-theorem exists_open_stabilizer_of_mem_span {G : Type*} [Group G] [TopologicalSpace G] [ContinuousMul G]
-    (f : G → ℂ) (K : Subgroup G) (hK : IsOpen (K : Set G))
-    (hf : ∀ k ∈ K, ∀ g : G, f (g * k) = f g) {W : G → ℂ}
-    (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
-    ∃ U : Subgroup G, IsOpen (U : Set G) ∧ ∀ k ∈ U, ∀ g : G, W (g * k) = W g := by
-  induction hW using Submodule.span_induction with
-  | mem W hWm =>
-      obtain ⟨h, rfl⟩ := hWm
-      refine ⟨K.comap (MulAut.conj h⁻¹).toMonoidHom, ?_, ?_⟩
-      · have hc : Continuous fun k : G => h⁻¹ * k * h⁻¹⁻¹ :=
-          (continuous_const.mul continuous_id).mul continuous_const
-        have hset : ((K.comap (MulAut.conj h⁻¹).toMonoidHom : Subgroup G) : Set G) =
-            (fun k : G => h⁻¹ * k * h⁻¹⁻¹) ⁻¹' (K : Set G) := by
-          ext k
-          simp only [Subgroup.coe_comap, Set.mem_preimage, MulEquiv.coe_toMonoidHom, MulAut.conj_apply,
-            SetLike.mem_coe]
-        rw [hset]
-        exact hK.preimage hc
-      · intro k hk g
-        rw [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, MulAut.conj_apply, inv_inv] at hk
-        show f (g * k * h) = f (g * h)
-        rw [show g * k * h = g * h * (h⁻¹ * k * h) by simp only [mul_assoc, mul_inv_cancel_left]]
-        exact hf _ hk (g * h)
-  | zero => exact ⟨⊤, by simp, fun _ _ _ => rfl⟩
-  | add W₁ W₂ _ _ h₁ h₂ =>
-      obtain ⟨U₁, hU₁, hW₁⟩ := h₁
-      obtain ⟨U₂, hU₂, hW₂⟩ := h₂
-      refine ⟨U₁ ⊓ U₂, ?_, ?_⟩
-      · rw [Subgroup.coe_inf]; exact hU₁.inter hU₂
-      · intro k hk g
-        rw [Subgroup.mem_inf] at hk
-        simp only [Pi.add_apply, hW₁ k hk.1 g, hW₂ k hk.2 g]
-  | smul c W _ h₁ =>
-      obtain ⟨U, hU, hWU⟩ := h₁
-      exact ⟨U, hU, fun k hk g => by simp only [Pi.smul_apply, hWU k hk g]⟩
-
-theorem isLocallyConstant_of_open_stabiliser {f : G₂ → ℂ} (U : Subgroup G₂) (hU : IsOpen (U : Set G₂))
-    (hinv : ∀ k ∈ U, ∀ g : G₂, f (g * k) = f g) : IsLocallyConstant f := by
-  rw [IsLocallyConstant.iff_eventually_eq]
-  intro g
-  have hopen : IsOpen ((fun u : G₂ => g * u) '' (U : Set G₂)) := (isOpenMap_mul_left g) _ hU
-  have hmem : g ∈ (fun u : G₂ => g * u) '' (U : Set G₂) := ⟨1, U.one_mem, mul_one g⟩
-  filter_upwards [hopen.mem_nhds hmem] with x hx
-  obtain ⟨u, hu, rfl⟩ := hx
-  exact hinv u hu g
-
 def mulLeftHomeo (wJ : G₂) : Mat ≃ₜ Mat where
   toFun X := (wJ : Mat) * X
   invFun X := ((wJ⁻¹ : G₂) : Mat) * X
@@ -8922,13 +6466,6 @@ private theorem _root_.LanglandsTunnell.RankinSelberg.R2.one_lt_absNorm : 1 < Id
   exact_mod_cast this
 
 p2m_export "LanglandsTunnell.RankinSelberg.R2" "one_lt_absNorm"
-theorem v_eq_one_of_v_sub_one_le {a : F} {M : ℤ} (hM : 1 ≤ M) (h : Valued.v (a - 1) ≤ WithZero.exp (-M)) : Valued.v a = 1 := by
-  have hlt : Valued.v (a - 1) < 1 := by
-    refine lt_of_le_of_lt h ?_
-    rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-  have := Valuation.map_one_add_of_lt (Valued.v : Valuation F _) hlt
-  rwa [add_sub_cancel] at this
-
 theorem exists_uniformizer : ∃ ϖ : F, Valued.v ϖ = WithZero.exp (-1 : ℤ) := by
   obtain ⟨π, hπ⟩ := HeightOneSpectrum.valuation_exists_uniformizer ℚ p
   exact ⟨((WithVal.equiv (HeightOneSpectrum.valuation ℚ p)).symm π : F),
@@ -8958,49 +6495,6 @@ theorem isOpen_vball (m : ℤ) : IsOpen {x : F | Valued.v x ≤ WithZero.exp m} 
   rw [hset]
   exact (Valued.isOpen_valuationSubring _).preimage (continuous_const_mul _)
 
-theorem isLocallyConstant_of_higherUnitsAt (lam : (F)ˣ →* ℂˣ) (c : ℕ)
-    (h : ∀ u ∈ LanglandsTunnell.TateLocal.higherUnitsAt ℚ p c, lam u = 1) : IsLocallyConstant lam := by
-  set B : Set (F)ˣ := {u | Valued.v ((u : F) - 1) ≤ WithZero.exp (-((c + 1 : ℕ) : ℤ))} with hB
-  have hBopen : IsOpen B :=
-    (isOpen_vball p (-((c + 1 : ℕ) : ℤ))).preimage ((Units.continuous_val.sub continuous_const))
-  have hBsub : B ⊆ LanglandsTunnell.TateLocal.higherUnitsAt ℚ p c := by
-    intro u hu
-    refine ⟨v_eq_one_of_v_sub_one_le p (M := ((c + 1 : ℕ) : ℤ)) (by push_cast; omega) hu, ?_⟩
-    rcases Nat.eq_zero_or_pos c with h0 | h0
-    · exact Or.inl h0
-    · right; exact hu.trans (WithZero.exp_le_exp.2 (by push_cast; omega))
-  have h1B : (1 : (F)ˣ) ∈ B := by simp [hB]
-  rw [IsLocallyConstant.iff_eventually_eq]
-  intro a
-  have hcont : Continuous fun y : (F)ˣ => a⁻¹ * y := continuous_const.mul continuous_id
-  have hmem : (fun y : (F)ˣ => a⁻¹ * y) ⁻¹' B ∈ 𝓝 a :=
-    (hBopen.preimage hcont).mem_nhds (by simp [h1B])
-  filter_upwards [hmem] with y hy
-  have := h _ (hBsub hy)
-  calc lam y = lam (a * (a⁻¹ * y)) := by rw [mul_inv_cancel_left]
-    _ = lam a * lam (a⁻¹ * y) := map_mul _ _ _
-    _ = lam a := by rw [this, mul_one]
-
-def mulLeftHomeo (t : G2) : Mat ≃ₜ Mat where
-  toFun X := ((t⁻¹ : G2) : Mat) * X
-  invFun X := (t : Mat) * X
-  left_inv X := by
-    show (t : Mat) * (((t⁻¹ : G2) : Mat) * X) = X
-    rw [← Matrix.mul_assoc, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.one_mul]
-  right_inv X := by
-    show ((t⁻¹ : G2) : Mat) * ((t : Mat) * X) = X
-    rw [← Matrix.mul_assoc, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mul]
-  continuous_toFun := continuous_const.mul continuous_id
-  continuous_invFun := continuous_const.mul continuous_id
-
-theorem lc_translate (Φ : Mat → ℂ) (hΦ : IsLocallyConstant Φ) (t : G2) :
-    IsLocallyConstant (fun X : Mat => Φ (((t⁻¹ : G2) : Mat) * X)) :=
-  hΦ.comp_continuous (continuous_const.mul continuous_id)
-
-theorem cs_translate (Φ : Mat → ℂ) (hΦc : HasCompactSupport Φ) (t : G2) :
-    HasCompactSupport (fun X : Mat => Φ (((t⁻¹ : G2) : Mat) * X)) :=
-  hΦc.comp_homeomorph (mulLeftHomeo p t)
-
 theorem psi_level_zero :
     (∀ x : F, Valued.v x ≤ WithZero.exp (0 : ℤ) → NumberField.StandardAddChar.psiLocal ℚ p x = 1) ∧
       ∃ x : F, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ NumberField.StandardAddChar.psiLocal ℚ p x ≠ 1 := by
@@ -9017,9 +6511,6 @@ theorem lc_cs_matFourier22 (Φ : Mat → ℂ) (hΦ : IsLocallyConstant Φ) (hΦc
       HasCompactSupport (matFourier22 p (NumberField.StandardAddChar.psiLocal ℚ p) Φ) :=
   LanglandsTunnell.CubicInduction.isSchwartzBruhat_matFourier22 p _ 0 (psi_level_zero p).1 (psi_level_zero p).2 Φ ⟨hΦ, hΦc⟩
 
-theorem le_sum_abs {ι : Type*} (S : Finset ι) (f : ι → ℝ) {t : ι} (ht : t ∈ S) : f t ≤ ∑ i ∈ S, |f i| :=
-  (le_abs_self _).trans (Finset.single_le_sum (f := fun i => |f i|) (fun _ _ => abs_nonneg _) ht)
-
 end Helpers
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.D2T_PS P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV.C4A P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV"
 
@@ -9031,28 +6522,6 @@ end
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.D2T_PS P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV.C4A P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV"
 
 namespace CorePsV
-
-theorem mem_span_translate (p : HeightOneSpectrum (𝓞 ℚ)) (w₂base : GL (Fin 2) (p.adicCompletion ℚ) → ℂ)
-    {w : GL (Fin 2) (p.adicCompletion ℚ) → ℂ}
-    (hw : w ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)))
-    (h₀ : GL (Fin 2) (p.adicCompletion ℚ)) :
-    (fun x : GL (Fin 2) (p.adicCompletion ℚ) => w (x * h₀)) ∈
-      Submodule.span ℂ (Set.range fun h : GL (Fin 2) (p.adicCompletion ℚ) => fun g : GL (Fin 2) (p.adicCompletion ℚ) => w₂base (g * h)) := by
-  induction hw using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨h, rfl⟩ := hx
-    refine Submodule.subset_span ⟨h₀ * h, ?_⟩
-    funext g; simp [mul_assoc]
-  | zero =>
-    have : (fun x : GL (Fin 2) (p.adicCompletion ℚ) => (0 : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) (x * h₀)) = 0 := by funext g; rfl
-    rw [this]; exact Submodule.zero_mem _
-  | add x y _ _ hx hy =>
-    have : (fun g : GL (Fin 2) (p.adicCompletion ℚ) => (x + y) (g * h₀)) =
-        (fun g => x (g * h₀)) + (fun g => y (g * h₀)) := by funext g; rfl
-    rw [this]; exact Submodule.add_mem _ hx hy
-  | smul c x _ hx =>
-    have : (fun g : GL (Fin 2) (p.adicCompletion ℚ) => (c • x) (g * h₀)) = c • (fun g => x (g * h₀)) := by funext g; rfl
-    rw [this]; exact Submodule.smul_mem _ c hx
 
 theorem matFourier22_preimage (p : HeightOneSpectrum (𝓞 ℚ)) (Θ : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ) → ℂ)
     (hΘ : IsLocallyConstant Θ) (hΘc : HasCompactSupport Θ) :
@@ -9575,38 +7044,6 @@ theorem finsum_pos_shift (N : ℂ) (hN : N ≠ 0) (a : ℤ → ℂ) (c : ℂ) (�
   simp only [Equiv.coe_addRight, add_sub_cancel_right, Int.cast_add]
   rw [show ((j : ℂ) + (κ : ℂ)) * s = (κ : ℂ) * s + (j : ℂ) * s by ring, Complex.cpow_add _ _ hN]
   ring
-
-theorem assemble (N : ℂ) (hN : N ≠ 0) {Z G : ℂ → ℂ} {a ad : ℤ → ℂ} (ha : (Function.support a).Finite)
-    {σ₁ σ₂ : ℝ} {E₀ E₁ K C : ℂ} {e₀ e₁ : ℤ} (hK : K ≠ 0)
-    (hZ : ∀ s : ℂ, σ₁ < s.re → Z s = ∑ᶠ i : ℤ, N ^ (-(i : ℂ) * s) * a i)
-    (hfe : ∀ s : ℂ, ∑ᶠ i : ℤ, N ^ (-(i : ℂ) * s) * ad i = E₁ * N ^ (((-e₁ : ℤ) : ℂ) * s) * ∑ᶠ i : ℤ, N ^ ((i : ℂ) * s) * a i)
-    (hG : ∀ s : ℂ, σ₂ < s.re → Z s = K * N ^ (((e₀ : ℤ) : ℂ) * s) * G s) :
-    (Function.support fun j : ℤ => K⁻¹ * a (j - e₀)).Finite ∧
-    (∀ s : ℂ, max σ₁ σ₂ < s.re → G s = ∑ᶠ i : ℤ, N ^ (-(i : ℂ) * s) * (K⁻¹ * a (i - e₀))) ∧
-    (∀ s : ℂ, (C * E₀ * K⁻¹) * ∑ᶠ i : ℤ, N ^ (-(i : ℂ) * s) * ad i =
-      (C * (E₀ * E₁) * N ^ (((-(e₀ + e₁) : ℤ) : ℂ) * s)) * ∑ᶠ i : ℤ, N ^ ((i : ℂ) * s) * (K⁻¹ * a (i - e₀))) := by
-  refine ⟨support_shift_finite ha K⁻¹ e₀, ?_, ?_⟩
-  · intro s hs
-    have h1 := hZ s (lt_of_le_of_lt (le_max_left _ _) hs)
-    have h2 := hG s (lt_of_le_of_lt (le_max_right _ _) hs)
-    have hNe : N ^ (((e₀ : ℤ) : ℂ) * s) ≠ 0 := by
-      rw [Ne, Complex.cpow_eq_zero_iff, not_and_or]; exact Or.inl hN
-    rw [finsum_neg_shift N hN a K⁻¹ e₀ s, ← h1, h2]
-    have hcancel : N ^ (-(e₀ : ℂ) * s) * N ^ (((e₀ : ℤ) : ℂ) * s) = 1 := by
-      rw [← Complex.cpow_add _ _ hN]; ring_nf; exact Complex.cpow_zero N
-    calc G s = (K⁻¹ * K) * (N ^ (-(e₀ : ℂ) * s) * N ^ (((e₀ : ℤ) : ℂ) * s)) * G s := by
-          rw [inv_mul_cancel₀ hK, hcancel, one_mul, one_mul]
-      _ = K⁻¹ * N ^ (-(e₀ : ℂ) * s) * (K * N ^ (((e₀ : ℤ) : ℂ) * s) * G s) := by ring
-  · intro s
-    rw [hfe s, finsum_pos_shift N hN a K⁻¹ e₀ s]
-    have hsplit : N ^ (((-(e₀ + e₁) : ℤ) : ℂ) * s) * N ^ ((e₀ : ℂ) * s) = N ^ (((-e₁ : ℤ) : ℂ) * s) := by
-      rw [← Complex.cpow_add _ _ hN]; push_cast; ring_nf
-    calc C * E₀ * K⁻¹ * (E₁ * N ^ (((-e₁ : ℤ) : ℂ) * s) * ∑ᶠ i : ℤ, N ^ ((i : ℂ) * s) * a i)
-        = C * (E₀ * E₁) * K⁻¹ * N ^ (((-e₁ : ℤ) : ℂ) * s) * ∑ᶠ i : ℤ, N ^ ((i : ℂ) * s) * a i := by ring
-      _ = C * (E₀ * E₁) * K⁻¹ * (N ^ (((-(e₀ + e₁) : ℤ) : ℂ) * s) * N ^ ((e₀ : ℂ) * s)) * ∑ᶠ i : ℤ, N ^ ((i : ℂ) * s) * a i := by
-          rw [hsplit]
-      _ = C * (E₀ * E₁) * N ^ (((-(e₀ + e₁) : ℤ) : ℂ) * s) * (K⁻¹ * N ^ ((e₀ : ℂ) * s) * ∑ᶠ i : ℤ, N ^ ((i : ℂ) * s) * a i) := by
-          ring
 
 end VPSE
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.D2T_PS P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV.C4A P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV"
@@ -10913,75 +8350,11 @@ local notation "F" => (HeightOneSpectrum.adicCompletion ℚ p)
 local notation "G" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 local notation "M2" => (Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 
-theorem rows_wJ_mul (wJ : G) (hwJ : (wJ : M2) = !![0, 1; -1, 0]) (g : G) :
-    ((wJ * g : G) : M2) 0 = (g : M2) 1 ∧ ((wJ * g : G) : M2) 1 = -(g : M2) 0 := by
-  constructor
-  · funext j
-    rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hwJ]
-    simp
-  · funext j
-    rw [Matrix.GeneralLinearGroup.coe_mul, Pi.neg_apply, Matrix.mul_apply, Fin.sum_univ_two, hwJ]
-    simp
-
-theorem det_wJ_mul (wJ : G) (hwJ : (wJ : M2) = !![0, 1; -1, 0]) (g : G) :
-    Matrix.GeneralLinearGroup.det (wJ * g : G) = Matrix.GeneralLinearGroup.det g := by
-  rw [map_mul]
-  have : Matrix.GeneralLinearGroup.det wJ = 1 := by
-    apply Units.ext
-    rw [Matrix.GeneralLinearGroup.val_det_apply, hwJ, Matrix.det_fin_two_of, Units.val_one]
-    ring
-  rw [this, one_mul]
-
-theorem rows_mul_w0 (w₀ : G) (hw₀ : (w₀ : M2) = !![0, 1; 1, 0]) (g : G) (i : Fin 2) :
-    ((g * w₀ : G) : M2) i = ![(g : M2) i 1, (g : M2) i 0] := by
-  funext j
-  rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, hw₀]
-  fin_cases j <;> simp
-
-theorem det_mul_w0 (w₀ : G) (hw₀ : (w₀ : M2) = !![0, 1; 1, 0]) (g : G) :
-    Matrix.GeneralLinearGroup.det (g * w₀ : G) = -Matrix.GeneralLinearGroup.det g := by
-  rw [map_mul]
-  have : Matrix.GeneralLinearGroup.det w₀ = -1 := by
-    apply Units.ext
-    rw [Matrix.GeneralLinearGroup.val_det_apply, hw₀, Matrix.det_fin_two_of, Units.val_neg, Units.val_one]
-    ring
-  rw [this, mul_neg, mul_one]
-
 theorem w0_mul_w0 (w₀ : G) (hw₀ : (w₀ : M2) = !![0, 1; 1, 0]) : w₀ * w₀ = 1 := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j
   rw [Matrix.GeneralLinearGroup.coe_mul, hw₀, Units.val_one]
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem rows_diagUnits2_one_mul (c : Fˣ) (g : G) :
-    ((diagUnits2 1 c * g : G) : M2) 0 = (g : M2) 0 ∧ ((diagUnits2 1 c * g : G) : M2) 1 = fun j => (c : F) * (g : M2) 1 j := by
-  constructor
-  · funext j
-    rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, coe_diagUnits2, Units.val_one]
-    simp
-  · funext j
-    rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, coe_diagUnits2, Units.val_one]
-    simp
-
-theorem det_diagUnits2_one_mul (c : Fˣ) (g : G) :
-    Matrix.GeneralLinearGroup.det (diagUnits2 1 c * g : G) = c * Matrix.GeneralLinearGroup.det g := by
-  rw [map_mul]
-  congr 1
-  apply Units.ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_diagUnits2, Matrix.det_fin_two_of, Units.val_one]
-  ring
-
-theorem diagUnits2_one_eq_scalar_mul_diagOne (c : Fˣ) :
-    (diagUnits2 1 c : G) = Matrix.GeneralLinearGroup.scalar (Fin 2) c * diagOne c⁻¹ := by
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  rw [coe_diagUnits2, Matrix.GeneralLinearGroup.coe_mul, Units.val_one]
-  have hd : ((diagOne c⁻¹ : G) : M2) = !![((c⁻¹ : Fˣ) : F), 0; 0, 1] := by
-    ext i j; rw [AdelicLevel.diagOne_coe_apply]; fin_cases i <;> fin_cases j <;> simp
-  rw [hd]
-  show !![(1 : F), 0; 0, (c : F)] i j = (Matrix.scalar (Fin 2) (c : F) * !![((c⁻¹ : Fˣ) : F), 0; 0, 1]) i j
-  rw [Matrix.scalar_apply, Matrix.diagonal_mul, Units.val_inv_eq_inv_val]
-  fin_cases i <;> fin_cases j <;> simp
 
 end RowOps
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.D2T_PS P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV.C4A P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.VPSdD2R"
@@ -11041,34 +8414,6 @@ theorem transScalar_inv (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
       (((χ (Matrix.GeneralLinearGroup.det a) : ℂˣ) : ℂ))⁻¹ * ((modulus ((Matrix.GeneralLinearGroup.det a : Fˣ) : F) : ℝ) : ℂ) ^ (-s) := by
   rw [transScalar, mul_inv, Complex.cpow_neg]
 
-theorem modulus_det_mul_cpow (a g : G) (s : ℂ) :
-    ((modulus ((Matrix.GeneralLinearGroup.det (a * g) : Fˣ) : F) : ℝ) : ℂ) ^ s =
-      ((modulus ((Matrix.GeneralLinearGroup.det a : Fˣ) : F) : ℝ) : ℂ) ^ s *
-        ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ) : ℂ) ^ s := by
-  rw [map_mul, Units.val_mul, modulus_mul, NNReal.coe_mul, Complex.ofReal_mul,
-    Complex.mul_cpow_ofReal_nonneg (NNReal.coe_nonneg _) (NNReal.coe_nonneg _)]
-
-theorem transScalar_mul (χ : Fˣ →* ℂˣ) (s : ℂ) (a b : G) :
-    transScalar p χ s (a * b) = transScalar p χ s a * transScalar p χ s b := by
-  simp only [transScalar, modulus_det_mul_cpow]
-  rw [map_mul, map_mul, Units.val_mul]
-  ring
-
-theorem transScalar_one (χ : Fˣ →* ℂˣ) (s : ℂ) : transScalar p χ s 1 = 1 := by
-  simp only [transScalar, map_one, Units.val_one, modulus_one, NNReal.coe_one, Complex.ofReal_one, Complex.one_cpow, mul_one]
-
-theorem transScalar_inv_eq (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) : transScalar p χ s a⁻¹ = (transScalar p χ s a)⁻¹ := by
-  refine eq_inv_of_mul_eq_one_left ?_
-  rw [← transScalar_mul, inv_mul_cancel, transScalar_one]
-
-theorem gjIntegrand_mul_left (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a g : G) :
-    gjIntegrand p c (fun X : M2 => φ (((a⁻¹ : G) : M2) * X)) χ s (a * g) =
-      transScalar p χ s a * gjIntegrand p (fun h : G => c (a * h)) φ χ s g := by
-  simp only [gjIntegrand, transScalar, Units.val_mul, Units.inv_mul_cancel_left, map_mul, modulus_mul, NNReal.coe_mul,
-    Complex.ofReal_mul]
-  rw [Complex.mul_cpow_ofReal_nonneg (NNReal.coe_nonneg _) (NNReal.coe_nonneg _)]
-  ring
-
 theorem gjIntegrand_mul_right (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a g : G) :
     gjIntegrand p c (fun X : M2 => φ (X * ((a⁻¹ : G) : M2))) χ s (g * a) =
       transScalar p χ s a * gjIntegrand p (fun h : G => c (h * a)) φ χ s g := by
@@ -11076,15 +8421,6 @@ theorem gjIntegrand_mul_right (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* �
     Complex.ofReal_mul]
   rw [Complex.mul_cpow_ofReal_nonneg (NNReal.coe_nonneg _) (NNReal.coe_nonneg _)]
   ring
-
-theorem godementZeta2_comp_mul_left' (μ₂ : Measure G) [μ₂.IsHaarMeasure]
-    (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
-    godementZeta2 p μ₂ (fun h : G => c (a * h)) φ χ s =
-      (transScalar p χ s a)⁻¹ * godementZeta2 p μ₂ c (fun X : M2 => φ (((a⁻¹ : G) : M2) * X)) χ s := by
-  rw [godementZeta2_eq_integral_gjIntegrand, godementZeta2_eq_integral_gjIntegrand,
-    ← integral_mul_left_eq_self (gjIntegrand p c (fun X : M2 => φ (((a⁻¹ : G) : M2) * X)) χ s) a]
-  simp_rw [gjIntegrand_mul_left p c φ χ s a]
-  rw [integral_const_mul, ← mul_assoc, inv_mul_cancel₀ (transScalar_ne_zero p χ s a), one_mul]
 
 theorem godementZeta2_comp_mul_right' (μ₂ : Measure G) [μ₂.IsHaarMeasure]
     (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
@@ -11096,30 +8432,6 @@ theorem godementZeta2_comp_mul_right' (μ₂ : Measure G) [μ₂.IsHaarMeasure]
   simp_rw [gjIntegrand_mul_right p c φ χ s a]
   rw [integral_const_mul, ← mul_assoc, inv_mul_cancel₀ (transScalar_ne_zero p χ s a), one_mul]
 
-theorem godementZeta2_testFn_mul_left' (μ₂ : Measure G) [μ₂.IsHaarMeasure]
-    (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
-    godementZeta2 p μ₂ c (fun X : M2 => φ ((a : M2) * X)) χ s =
-      (transScalar p χ s a)⁻¹ * godementZeta2 p μ₂ (fun h : G => c (a⁻¹ * h)) φ χ s := by
-  have h := godementZeta2_comp_mul_left' p μ₂ c φ χ s a⁻¹
-  rw [inv_inv, transScalar_inv_eq, inv_inv] at h
-  rw [h, ← mul_assoc, inv_mul_cancel₀ (transScalar_ne_zero p χ s a), one_mul]
-
-theorem godementZeta2_testFn_mul_right' (μ₂ : Measure G) [μ₂.IsHaarMeasure]
-    (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
-    godementZeta2 p μ₂ c (fun X : M2 => φ (X * (a : M2))) χ s =
-      (transScalar p χ s a)⁻¹ * godementZeta2 p μ₂ (fun h : G => c (h * a⁻¹)) φ χ s := by
-  have h := godementZeta2_comp_mul_right' p μ₂ c φ χ s a⁻¹
-  rw [inv_inv, transScalar_inv_eq, inv_inv] at h
-  rw [h, ← mul_assoc, inv_mul_cancel₀ (transScalar_ne_zero p χ s a), one_mul]
-
-theorem godementZeta2_comp_mul_left (μ₂ : Measure G) [μ₂.IsHaarMeasure]
-    (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
-    godementZeta2 p μ₂ (fun h : G => c (a * h)) φ χ s =
-      ((((χ (Matrix.GeneralLinearGroup.det a) : ℂˣ) : ℂ))⁻¹ *
-          ((modulus ((Matrix.GeneralLinearGroup.det a : Fˣ) : F) : ℝ) : ℂ) ^ (-s)) *
-        godementZeta2 p μ₂ c (fun X : M2 => φ (((a⁻¹ : G) : M2) * X)) χ s := by
-  rw [← transScalar_inv]; exact godementZeta2_comp_mul_left' p μ₂ c φ χ s a
-
 theorem godementZeta2_comp_mul_right (μ₂ : Measure G) [μ₂.IsHaarMeasure]
     (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
     godementZeta2 p μ₂ (fun h : G => c (h * a)) φ χ s =
@@ -11127,22 +8439,6 @@ theorem godementZeta2_comp_mul_right (μ₂ : Measure G) [μ₂.IsHaarMeasure]
           ((modulus ((Matrix.GeneralLinearGroup.det a : Fˣ) : F) : ℝ) : ℂ) ^ (-s)) *
         godementZeta2 p μ₂ c (fun X : M2 => φ (X * ((a⁻¹ : G) : M2))) χ s := by
   rw [← transScalar_inv]; exact godementZeta2_comp_mul_right' p μ₂ c φ χ s a
-
-theorem godementZeta2_testFn_mul_left (μ₂ : Measure G) [μ₂.IsHaarMeasure]
-    (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
-    godementZeta2 p μ₂ c (fun X : M2 => φ ((a : M2) * X)) χ s =
-      ((((χ (Matrix.GeneralLinearGroup.det a) : ℂˣ) : ℂ))⁻¹ *
-          ((modulus ((Matrix.GeneralLinearGroup.det a : Fˣ) : F) : ℝ) : ℂ) ^ (-s)) *
-        godementZeta2 p μ₂ (fun h : G => c (a⁻¹ * h)) φ χ s := by
-  rw [← transScalar_inv]; exact godementZeta2_testFn_mul_left' p μ₂ c φ χ s a
-
-theorem godementZeta2_testFn_mul_right (μ₂ : Measure G) [μ₂.IsHaarMeasure]
-    (c : G → ℂ) (φ : M2 → ℂ) (χ : Fˣ →* ℂˣ) (s : ℂ) (a : G) :
-    godementZeta2 p μ₂ c (fun X : M2 => φ (X * (a : M2))) χ s =
-      ((((χ (Matrix.GeneralLinearGroup.det a) : ℂˣ) : ℂ))⁻¹ *
-          ((modulus ((Matrix.GeneralLinearGroup.det a : Fˣ) : F) : ℝ) : ℂ) ^ (-s)) *
-        godementZeta2 p μ₂ (fun h : G => c (h * a⁻¹)) φ χ s := by
-  rw [← transScalar_inv]; exact godementZeta2_testFn_mul_right' p μ₂ c φ χ s a
 
 end GZ2
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.SC1D2R P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47 P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.KW47.TSE P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.D2T_PS P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV.C4A P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.CorePsV P2MW.S_LanglandsTunnell_RankinSelberg_forall_rsLocalIntegral22_schwartz_centralCleared_laurentFE_of_principalSeries2_of_forall_torusZeta_fe_of_borelEigenfunctional.VPSdD2R"
@@ -12829,9 +10125,6 @@ theorem lb_norm_eq_zpow_of_valued {x : F} {m : ℤ} (hx : Valued.v x = WithZero.
       from rfl,
     WithZeroMulInt.toNNReal_neg_apply _ WithZero.coe_ne_zero, WithZero.unzero_coe, toAdd_ofAdd,
     NNReal.coe_zpow, NNReal.coe_natCast]
-
-theorem lb_norm_le_one_of_valued_le_one {x : F} (hx : Valued.v x ≤ 1) : ‖x‖ ≤ 1 :=
-  Valued.toNormedField.norm_le_one_iff.mpr hx
 
 theorem lb_isAddHaarMeasure_selfDualHaarAt :
     letI := localBorel ℚ p

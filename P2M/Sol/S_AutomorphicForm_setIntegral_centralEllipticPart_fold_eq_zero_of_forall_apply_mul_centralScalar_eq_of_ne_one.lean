@@ -49,32 +49,6 @@ theorem val_mul_scalar' (γ : GL (Fin 2) k) (u : kˣ) :
   change (γ : Matrix (Fin 2) (Fin 2) k) * Matrix.scalar (Fin 2) (u : k) = _
   rw [Matrix.scalar_apply, ← smul_eq_mul_diagonal]
 
-theorem charpoly_eq_mul_iff' (M : Matrix (Fin 2) (Fin 2) k) (a b : k) :
-    M.charpoly = (X - C a) * (X - C b) ↔ M.trace = a + b ∧ M.det = a * b := by
-  have e2 : ((X - C a) * (X - C b) : k[X]) = X ^ 2 - C (a + b) * X + C (a * b) := by
-    simp only [map_add, map_mul]; ring
-  rw [Matrix.charpoly_fin_two, e2]
-  constructor
-  · intro e
-    have h0 := congrArg (fun p : k[X] => p.coeff 0) e
-    have h1 := congrArg (fun p : k[X] => p.coeff 1) e
-    simp [coeff_C] at h0 h1
-    exact ⟨by linear_combination (-1 : k) * h1, h0⟩
-  · rintro ⟨ht, hd⟩
-    rw [ht, hd]
-
-theorem mul_scalar_mem_hyperbolicCell' {γ : GL (Fin 2) k} (hγ : γ ∈ hyperbolicCell k) (u : kˣ) :
-    γ * Matrix.GeneralLinearGroup.scalar (Fin 2) u ∈ hyperbolicCell k := by
-  rw [mem_hyperbolicCell_iff] at hγ ⊢
-  rw [val_mul_scalar']
-  obtain ⟨a, b, hab, hch⟩ := hγ
-  have hu : (u : k) ≠ 0 := u.ne_zero
-  refine ⟨(u : k) * a, (u : k) * b, fun h => hab (mul_left_cancel₀ hu h), ?_⟩
-  rw [charpoly_eq_mul_iff'] at hch ⊢
-  rw [Matrix.trace_smul, Matrix.det_smul, hch.1, hch.2, Fintype.card_fin]
-  simp only [smul_eq_mul]
-  constructor <;> ring
-
 theorem bijOn_mul_scalar' (S : Set (GL (Fin 2) k))
     (hS : ∀ γ ∈ S, ∀ u : kˣ, γ * Matrix.GeneralLinearGroup.scalar (Fin 2) u ∈ S) (u : kˣ) :
     Set.BijOn (fun γ : GL (Fin 2) k => γ * Matrix.GeneralLinearGroup.scalar (Fin 2) u) S S := by

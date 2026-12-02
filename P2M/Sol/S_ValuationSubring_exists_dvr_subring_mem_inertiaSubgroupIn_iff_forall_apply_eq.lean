@@ -334,17 +334,6 @@ theorem mem_inertiaSubgroupIn_of_forall_fix
   rw [fixingSubgroup_fixedField_inertia A] at hT
   exact hT
 
-theorem fix_of_mem_fixedField_inertia
-    {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (hσ : σ ∈ A.inertiaSubgroupIn ℚ)
-    {x : AlgebraicClosure ℚ}
-    (hx : x ∈ IntermediateField.fixedField (A.inertiaSubgroupIn ℚ)) : σ x = x :=
-  (IntermediateField.mem_fixedField_iff _ _).mp hx σ hσ
-
-theorem mem_fixedField_inertia_of_forall_fix (y : AlgebraicClosure ℚ)
-    (h : ∀ σ ∈ A.inertiaSubgroupIn ℚ, σ y = y) :
-    y ∈ IntermediateField.fixedField (A.inertiaSubgroupIn ℚ) :=
-  (IntermediateField.mem_fixedField_iff _ _).mpr h
-
 theorem exists_finiteDimensional_isGalois_mem (x : AlgebraicClosure ℚ) :
     ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ),
       FiniteDimensional ℚ F ∧ IsGalois ℚ F ∧ x ∈ F := by

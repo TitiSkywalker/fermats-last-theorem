@@ -154,10 +154,6 @@ theorem cyclicQuotientJ_def (V : WeierstrassCurve L) (H : AddSubgroup V.toAffine
     V.cyclicQuotientJ H N =
       (V.cyclicQuotientCurve H N).c₄ ^ 3 / (V.cyclicQuotientCurve H N).Δ := rfl
 
-theorem cqjStep_apply (V : WeierstrassCurve L) (H : AddSubgroup V.toAffine.Point) (n : ℕ) :
-    cqjStep ⟨⟨V, H⟩, n⟩ =
-      ⟨⟨V.stepCurve H n.minFac, V.stepSubgroup H n.minFac⟩, n / n.minFac⟩ := rfl
-
 theorem cqjIterate_one (V : WeierstrassCurve L) (H : AddSubgroup V.toAffine.Point) :
     V.cqjIterate H 1 = ⟨⟨V, H⟩, 1⟩ := by
   simp [cqjIterate, Nat.primeFactorsList_one]
@@ -193,12 +189,6 @@ theorem cyclicQuotientJ_eq_of_two_le (V : WeierstrassCurve L)
     V.cyclicQuotientJ H N =
       (V.stepCurve H N.minFac).cyclicQuotientJ (V.stepSubgroup H N.minFac) (N / N.minFac) := by
   rw [cyclicQuotientJ_def, cyclicQuotientCurve_eq_of_two_le V H hN, cyclicQuotientJ_def]
-
-theorem cyclicQuotientJ_eq_j (V : WeierstrassCurve L) (H : AddSubgroup V.toAffine.Point) (N : ℕ)
-    [(V.cyclicQuotientCurve H N).IsElliptic] :
-    V.cyclicQuotientJ H N = (V.cyclicQuotientCurve H N).j := by
-  rw [cyclicQuotientJ_def, WeierstrassCurve.j, div_eq_mul_inv, mul_comm, Units.val_inv_eq_inv_val,
-    WeierstrassCurve.coe_Δ']
 
 end Field
 

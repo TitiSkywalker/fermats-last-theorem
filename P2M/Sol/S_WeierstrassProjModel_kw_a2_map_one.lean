@@ -47,11 +47,6 @@ local notation "awayι₃" i => Proj.awayι (projModelGradingCR W.toProjective)
 set_option quotPrecheck false in
 local notation "W_F" => kw_lrApt_WF W F
 
-theorem kw_lrApt_coverE_f (i : Fin 3) :
-    (coverE).f i = Proj.awayι (projModelGradingCR W.toProjective)
-      (mk₃ (X i : MvPolynomial (Fin 3) R)) (kw_pbac_mk_X_mem_one_CR R W.toProjective i) one_pos :=
-  rfl
-
 theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
     (coverE).f i ≫ π = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective i
@@ -66,33 +61,6 @@ theorem kw_lrApt_chartEval_self (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
     kw_lrApt_chartEval W F i ψ i = 1 := by
   unfold kw_lrApt_chartEval
   rw [kw_lrApt_gen_self W i, map_one]
-
-theorem kw_lrApt_chartEval_ne_zero (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
-    kw_lrApt_chartEval W F i ψ ≠ 0 := by
-  intro h
-  exact one_ne_zero ((kw_lrApt_chartEval_self W F i ψ).symm.trans (congr_fun h i))
-
-theorem kw_lrApt_aeval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
-    (aeval (kw_lrApt_chartEval W F i ψ) : MvPolynomial (Fin 3) R →ₐ[R] F)
-      = ψ.comp (dehom i) := by
-  refine MvPolynomial.algHom_ext fun m => ?_
-  show aeval _ (X m) = ψ (aeval _ (X m))
-  rw [aeval_X, aeval_X]; rfl
-
-theorem kw_lrApt_eval_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F)
-    (p : MvPolynomial (Fin 3) R) :
-    eval (kw_lrApt_chartEval W F i ψ) (MvPolynomial.map (algebraMap R F) p) = ψ (dehom i p) := by
-  have h := congr_fun (congr_arg DFunLike.coe (kw_lrApt_aeval_chartEval W F i ψ)) p
-  rw [AlgHom.comp_apply] at h
-  rw [MvPolynomial.eval_map, ← aeval_def, h]
-
-theorem kw_lrApt_chartEval_equation (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
-    (W_F).Equation (kw_lrApt_chartEval W F i ψ) := by
-
-  show eval _ (W_F).polynomial = 0
-  rw [show (W_F).polynomial = MvPolynomial.map (algebraMap R F) W.toProjective.polynomial
-        from Projective.map_polynomial (W' := W.toProjective) (f := algebraMap R F),
-    kw_lrApt_eval_chartEval W F i ψ, kw_lrChart_dehom_polynomial W i, map_zero]
 
 section AddZeroSectInline
 
@@ -158,13 +126,6 @@ theorem kw_lrAddZeroSect_YChartEval_section :
 noncomputable def kw_lrAddZeroSect_zeroMor : Spec (CommRingCat.of R) ⟶ E :=
   Spec.map (CommRingCat.ofHom (kw_lrAddZeroSect_YChartEval W)) ≫
     Proj.awayι (projModelGradingCR W.toProjective) _ (kw_lrChart_mkX_mem_one W 1) one_pos
-
-theorem kw_lrAddZeroSect_zeroMor_over :
-    kw_lrAddZeroSect_zeroMor W ≫ π = 𝟙 (Spec (CommRingCat.of R)) := by
-  simp only [kw_lrAddZeroSect_zeroMor, projModelStrCR, Category.assoc]
-  rw [← Category.assoc (Proj.awayι ..), Proj.awayι_toSpecZero, ← Spec.map_comp,
-    ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
-    kw_lrAddZeroSect_YChartEval_section, CommRingCat.ofHom_id, Spec.map_id]
 
 end LocalZeroSect
 
@@ -234,15 +195,6 @@ theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
     φ.1 = Spec.map (CommRingCat.ofHom (kw_lrApt_chartHom W F φ).toRingHom)
             ≫ (coverE).f (kw_lrApt_chartIdx W F φ) :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose_spec
-
-theorem kw_lrApt_factor_unique (φ : Spec (CommRingCat.of F) ⟶ E) {i : Fin 3}
-    {ψ ψ' : (𝒜 i) →ₐ[R] F}
-    (hψ : φ = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i)
-    (hψ' : φ = Spec.map (CommRingCat.ofHom ψ'.toRingHom) ≫ (coverE).f i) :
-    ψ = ψ' := by
-  have h := hψ.symm.trans hψ'
-  rw [show (coverE).f i = (awayι₃ i) from rfl, cancel_mono] at h
-  exact AlgHom.ext (RingHom.congr_fun (CommRingCat.hom_ext_iff.mp (Spec.map_injective h)))
 
 theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
     gen i m = HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
@@ -343,14 +295,6 @@ section Forward
 
 noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
   kw_lrApt_chartEval W F (kw_lrApt_chartIdx W F φ) (kw_lrApt_chartHom W F φ)
-
-theorem kw_lrApt_toVec_equation (φ : SchemeHomOver (t_F) π) :
-    (W_F).Equation (kw_lrApt_toVec W F φ) :=
-  kw_lrApt_chartEval_equation W F _ _
-
-theorem kw_lrApt_toVec_ne_zero (φ : SchemeHomOver (t_F) π) :
-    kw_lrApt_toVec W F φ ≠ 0 :=
-  kw_lrApt_chartEval_ne_zero W F _ _
 
 noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
     Projective.PointClass F :=

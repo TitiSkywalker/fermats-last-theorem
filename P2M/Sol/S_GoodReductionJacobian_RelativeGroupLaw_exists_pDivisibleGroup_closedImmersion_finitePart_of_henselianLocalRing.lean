@@ -45,10 +45,6 @@ theorem torsionIdeal_le_ker_of_toConv_pow_eq_one (f : A →ₐ[R] L) (n : ℕ)
     (h : (toConv f) ^ n = 1) : torsionIdeal R A n ≤ RingHom.ker f := fun _ ha =>
   apply_eq_zero_of_mem_torsionIdeal_of_pow_eq_one R A (toConv f) n h ha
 
-theorem toConv_pow_eq_one_iff (f : A →ₐ[R] L) (n : ℕ) :
-    (toConv f) ^ n = 1 ↔ torsionIdeal R A n ≤ RingHom.ker f :=
-  ⟨torsionIdeal_le_ker_of_toConv_pow_eq_one f n, toConv_pow_eq_one_of_torsionIdeal_le_ker f n⟩
-
 noncomputable def quotientPointEquiv (n : ℕ) :
     (A ⧸ torsionIdeal R A n →ₐ[R] L) ≃ {f : A →ₐ[R] L // (toConv f) ^ n = 1} where
   toFun g := ⟨g.comp (Ideal.Quotient.mkₐ R (torsionIdeal R A n)),
@@ -70,10 +66,6 @@ noncomputable def quotientPointEquiv (n : ℕ) :
 @[scoped simp] theorem quotientPointEquiv_apply_coe (n : ℕ) (g : A ⧸ torsionIdeal R A n →ₐ[R] L) :
     ((quotientPointEquiv (L := L) n g : {f : A →ₐ[R] L // (toConv f) ^ n = 1}) : A →ₐ[R] L) =
       g.comp (Ideal.Quotient.mkₐ R (torsionIdeal R A n)) := rfl
-
-theorem quotientPointEquiv_symm_apply_mk (n : ℕ) (f : {f : A →ₐ[R] L // (toConv f) ^ n = 1})
-    (a : A) :
-    (quotientPointEquiv (L := L) n).symm f (Ideal.Quotient.mk (torsionIdeal R A n) a) = f.1 a := rfl
 
 end Hopf
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_pDivisibleGroup_closedImmersion_finitePart_of_henselianLocalRing.YF.Hopf"
@@ -116,10 +108,6 @@ theorem torsionSubset_pow_succ (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     G.torsionSubset t (p ^ v) ⊆ G.torsionSubset t (p ^ (v + 1)) := by
   rw [pow_succ]
   exact torsionSubset_mono G t (p ^ v) p
-
-theorem isTorsionPoint_pow_iff (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
-    G.IsTorsionPoint t n x ↔ G.nsmul t n x = G.one t := Iff.rfl
 
 end Law
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_pDivisibleGroup_closedImmersion_finitePart_of_henselianLocalRing.YF.Hopf"
@@ -255,10 +243,6 @@ noncomputable def transBialgHom : HJ →ₐc[R] HB :=
   BialgHom.ofAlgHom (trans L m n hmn HB HJ eB eJ)
     (counit_comp_trans L m n hmn HB HJ eB eB_mul eB_nat eJ eJ_mul eJ_nat)
     (map_comp_comul_trans L m n hmn HB HJ eB eB_mul eB_nat eJ eJ_mul eJ_nat)
-
-theorem transBialgHom_coe :
-    (transBialgHom L m n hmn HB HJ eB eB_mul eB_nat eJ eJ_mul eJ_nat : HJ →ₐ[R] HB) =
-      trans L m n hmn HB HJ eB eJ := rfl
 
 include eJ_mul in
 theorem eJ_one (T : Type) [CommRing T] [Algebra R T] [Module.Finite R T] :
@@ -510,10 +494,6 @@ noncomputable def eFin (v : ℕ) (T : Type) [CommRing T] [Algebra R T] [Module.F
   Equiv.ofBijective ((D L hc p hlqf hqc hflat v).e T)
     ⟨(D L hc p hlqf hqc hflat v).e_inj T, (D L hc p hlqf hqc hflat v).e_surj T⟩
 
-theorem eFin_apply (v : ℕ) (T : Type) [CommRing T] [Algebra R T] [Module.Finite R T]
-    (φ : WithConv ((D L hc p hlqf hqc hflat v).H →ₐ[R] T)) :
-    eFin L hc p hlqf hqc hflat v T φ = (D L hc p hlqf hqc hflat v).e T φ := rfl
-
 theorem eFin_mul (v : ℕ) : ∀ (T : Type) [CommRing T] [Algebra R T] [Module.Finite R T]
     (φ ψ : WithConv ((D L hc p hlqf hqc hflat v).H →ₐ[R] T)),
     ((eFin L hc p hlqf hqc hflat v T (φ * ψ)).val : SchemeHomOver _ f) =
@@ -586,39 +566,6 @@ universe u
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
   (L : RelativeGroupLaw R f)
 
-theorem schemeHomOverComp_idPoint {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp x.1 x.2 (RelativeGroupLaw.idPoint (f := f)) = x := by
-  apply Subtype.ext
-  simp [GoodReductionJacobian.schemeHomOverComp_coe]
-
-theorem nsmul_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (x : SchemeHomOver t f) :
-    (L.nsmul t n x).1 = x.1 ≫ L.schemeNsmul n := by
-  have h := L.nsmul_natural f t x.1 x.2 n RelativeGroupLaw.idPoint
-  rw [schemeHomOverComp_idPoint] at h
-  rw [← h]
-  rfl
-
-theorem one_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    (L.one t).1 = t ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  have h := L.one_natural (𝟙 (Spec (CommRingCat.of R))) t t (Category.comp_id t)
-  rw [← h]
-  rfl
-
-theorem isTorsionPoint_iff_comp {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (x : SchemeHomOver t f) :
-    L.IsTorsionPoint t n x ↔
-      x.1 ≫ L.schemeNsmul n = t ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  rw [RelativeGroupLaw.isTorsionPoint_def, ← nsmul_val, ← one_val]
-  exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
-
-theorem mem_torsionSubset_iff_comp {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (x : SchemeHomOver t f) :
-    x ∈ L.torsionSubset t n ↔
-      x.1 ≫ L.schemeNsmul n = t ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 :=
-  isTorsionPoint_iff_comp L t n x
-
 theorem isClosedImmersion_one [IsSeparated f] :
     IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
   have h2 := (L.one (𝟙 (Spec (CommRingCat.of R)))).2
@@ -643,13 +590,6 @@ variable {R : Type} [CommRing R] {J : Scheme.{0}} {f : J ⟶ Spec (CommRingCat.o
   (hι : ∀ v : ℕ, ι v =
     (e v (G.level v) (PDivisibleGroup.Point.ofAlgHom (AlgHom.id R (G.level v)))).val.1)
 
-include hι in
-
-theorem ι_comp (v : ℕ) :
-    ι v ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R (G.level v))) := by
-  rw [hι]
-  exact (e v (G.level v) _).val.2
-
 include he_nat hι in
 
 theorem val_eq (v : ℕ) (T : Type) [CommRing T] [Algebra R T] [Module.Finite R T] (x : G.Point T v) :
@@ -663,16 +603,6 @@ theorem val_eq (v : ℕ) (T : Type) [CommRing T] [Algebra R T] [Module.Finite R 
   rw [hx] at this
   rw [hι]
   exact this
-
-include hι in
-
-theorem ι_comp_schemeNsmul (v : ℕ) :
-    ι v ≫ L.schemeNsmul (p ^ v) =
-      (ι v ≫ f) ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  have hmem := (e v (G.level v) (PDivisibleGroup.Point.ofAlgHom (AlgHom.id R (G.level v)))).2
-  rw [mem_torsionSubset_iff_comp] at hmem
-  rw [ι_comp L G e ι hι v, hι]
-  exact hmem
 
 theorem kernel_fst_comp (n : ℕ) :
     pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f =

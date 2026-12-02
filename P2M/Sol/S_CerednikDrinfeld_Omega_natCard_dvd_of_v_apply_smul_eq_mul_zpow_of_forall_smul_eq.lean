@@ -129,16 +129,6 @@ variable (R K₀) in
 def repFinset (ϖ : R) [Fintype (R ⧸ Ideal.span {ϖ})] : Finset K₀ :=
   Finset.univ.image fun x : R ⧸ Ideal.span {ϖ} => algebraMap R K₀ (Quotient.out x)
 
-theorem rep_injective (ϖ : R) :
-    Function.Injective fun x : R ⧸ Ideal.span {ϖ} => algebraMap R K₀ (Quotient.out x) := by
-  intro x y h
-  have h' : (Quotient.out x : R) = Quotient.out y := IsFractionRing.injective R K₀ h
-  rw [← Ideal.Quotient.mk_out x, ← Ideal.Quotient.mk_out y, h']
-
-theorem sum_repFinset (ϖ : R) [Fintype (R ⧸ Ideal.span {ϖ})] (m : K₀ → ℤ) :
-    ∑ t ∈ repFinset R K₀ ϖ, m t = ∑ x : R ⧸ Ideal.span {ϖ}, m (algebraMap R K₀ (Quotient.out x)) := by
-  rw [repFinset, Finset.sum_image fun x _ y _ h => rep_injective ϖ h]
-
 theorem repFinset_le_one (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
     (ϖ : R) [Fintype (R ⧸ Ideal.span {ϖ})] :
     ∀ t ∈ repFinset R K₀ ϖ, Valued.v (algebraMap K₀ K t) ≤ 1 := by
@@ -222,10 +212,6 @@ theorem sub_mem_upperHalfPlane {z : K} (hz : z ∈ upperHalfPlane K₀ K) (t : K
   rw [mem_upperHalfPlane_iff] at hz ⊢
   intro a ha
   exact hz (a + t) (by rw [map_add, ha, sub_add_cancel])
-
-theorem add_mem_upperHalfPlane {z : K} (hz : z ∈ upperHalfPlane K₀ K) (t : K₀) :
-    z + algebraMap K₀ K t ∈ upperHalfPlane K₀ K := by
-  simpa using sub_mem_upperHalfPlane K₀ hz (-t)
 
 theorem pmoebius_nMat (π : K₀) (hπ : π ≠ 0) {z : K} (hz : z ∈ upperHalfPlane K₀ K) :
     pmoebius K₀ (Matrix.ProjGenLinGroup.mk (nMat π hπ)) z = z * (algebraMap K₀ K π)⁻¹ := by

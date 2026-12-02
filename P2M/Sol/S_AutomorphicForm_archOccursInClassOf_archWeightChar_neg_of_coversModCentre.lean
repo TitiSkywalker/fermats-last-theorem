@@ -263,32 +263,6 @@ theorem rightConv_left_eigen {φ : AdelicGL2 (𝓞 F) F → ℂ} {h : AdelicGL2 
   have : (fun x => φ (h * x)) = fun x => b * φ x := funext hφ
   rw [this, rightConv_const_mul]
 
-theorem hasArchCharacterAt₀_rightConv' (w : InfinitePlace F)
-    (χ : rowIsometrySubgroup₀ w.Completion →* ℂˣ) (φ f : AdelicGL2 (𝓞 F) F → ℂ)
-    (hf : ∀ (k : rowIsometrySubgroup₀ w.Completion) (y : AdelicGL2 (𝓞 F) F),
-      f (adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion) * y) = ((χ k⁻¹ : ℂˣ) : ℂ) * f y) :
-    HasArchCharacterAt₀ F w χ (rightConv F φ f) := by
-  intro k g
-  letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.glBorel (Fin 2) (𝓞 F) F
-  haveI : BorelSpace (AdelicGL2 (𝓞 F) F) := AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 F) F
-  haveI : (AdelicHaar.adelicGLHaar (Fin 2) (𝓞 F) F).IsHaarMeasure :=
-    AdelicHaar.isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 F) F
-  set E : AdelicGL2 (𝓞 F) F := adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion) with hE
-  have hlaw : ∀ y : AdelicGL2 (𝓞 F) F, f (E⁻¹ * y) = ((χ k : ℂˣ) : ℂ) * f y := by
-    intro y
-    have := hf k⁻¹ y
-    rw [inv_inv] at this
-    rw [hE, ← map_inv]
-    exact this
-  rw [rightConv_apply, rightConv_apply]
-  have key : (fun x => φ (g * E * x) * f x) =
-      fun x => (fun y => φ (g * y) * f (E⁻¹ * y)) (E * x) := by
-    funext x
-    simp only [mul_assoc, inv_mul_cancel_left]
-  rw [key, MeasureTheory.integral_mul_left_eq_self (fun y => φ (g * y) * f (E⁻¹ * y)) E]
-  simp only [hlaw, mul_left_comm _ (((χ k : ℂˣ) : ℂ))]
-  exact MeasureTheory.integral_const_mul _ _
-
 end Conv
 
 section Translate

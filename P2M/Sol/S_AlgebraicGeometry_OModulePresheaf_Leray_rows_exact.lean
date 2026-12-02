@@ -29,14 +29,6 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}}
 theorem res_self' {O : V.Opens} (h : O ≤ O) (x : Γ(V, O)) : (V.presheaf.map (homOfLE h).op).hom x = x := by
   rw [show (homOfLE h : O ⟶ O) = 𝟙 O from rfl, op_id, V.presheaf.map_id]; rfl
 
-theorem unit_d_apply' (π : V ⟶ Spec (.of R)) (K : V.OrderedAffineCover) (i : ℕ)
-    (f : (OModulePresheaf.unit π).cochain K i) (s : K.Idx (i + 1)) :
-    ((OModulePresheaf.unit π).d K i f s : Γ(V, K.inter s))
-      = ∑ j : Fin (i + 2), ((-1 : ℤ) ^ (j : ℕ)) •
-          (V.presheaf.map (homOfLE (K.inter_le_inter_face s j)).op).hom (f (K.face s j)) := by
-  rw [← Scheme.OrderedAffineCover.d_toCoverOf]
-  exact Scheme.OrderedAffineCoverOf.d_apply π K.toCoverOf i f s
-
 end Aux
 
 variable {R : Type u} [CommRing R] {V' Z : Scheme.{u}}

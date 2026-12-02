@@ -32,12 +32,6 @@ abbrev Cos (Γ : Subgroup SL(2, ℤ)) : Type := ↥𝒮ℒ ⧸ (Γ : Subgroup (G
 
 noncomputable scoped instance : Fintype (Cos Γ) := Fintype.ofFinite _
 
-theorem card_cos_eq_index : Nat.card (Cos Γ) = Γ.index := by
-  rw [← Subgroup.index, ← Subgroup.relIndex, MonoidHom.range_eq_map,
-    show ((Γ : Subgroup (GL (Fin 2) ℝ))) = Γ.map (Matrix.SpecialLinearGroup.mapGL ℝ) from rfl,
-    Subgroup.relIndex_map_map_of_injective _ _ Matrix.SpecialLinearGroup.mapGL_injective,
-    Subgroup.relIndex_top_right]
-
 section Linear
 
 variable (f g : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) k)
@@ -234,13 +228,6 @@ theorem natCast_mem_strictPeriods_Gamma1 :
     (M : ℝ) ∈ ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
   simpa using nsmul_mem (one_mem_strictPeriods_Gamma1 M) M
 
-theorem T_zpow_mem_Gamma1 : ModularGroup.T ^ (M : ℤ) ∈ Gamma1 M := by
-  have h := ModularGroup_T_pow_mem_Gamma (M : ℤ) (M : ℤ) dvd_rfl
-  rw [Int.natAbs_natCast] at h
-  rw [Gamma_mem] at h
-  rw [Gamma1_mem]
-  exact ⟨h.1, h.2.2.2, h.2.2.1⟩
-
 theorem conj_T_zpow_mem_Gamma1 (r : SL(2, ℤ)) : r⁻¹ * ModularGroup.T ^ (M : ℤ) * r ∈ Gamma1 M := by
   have hT : ModularGroup.T ^ (M : ℤ) ∈ Gamma M := by
     have h := ModularGroup_T_pow_mem_Gamma (M : ℤ) (M : ℤ) dvd_rfl
@@ -308,9 +295,6 @@ noncomputable def f₀ : ModularForm ((Gamma1 M : Subgroup SL(2, ℤ)) : Subgrou
 
 theorem coe_f₀ : (f₀ g : ℍ → ℂ) = (g : ℍ → ℂ) ^ 12 := by
   rw [f₀, coe_mcast, ModularForm.coe_pow]
-
-theorem coe_g₀ : (g₀ M k : ℍ → ℂ) = (ModularForm.discriminant : ℍ → ℂ) ^ k := by
-  rw [g₀, coe_restrictForm, deltaPow, coe_mcast, ModularForm.coe_pow]; rfl
 
 theorem pow_slash (F : ℍ → ℂ) (k' : ℤ) (A : SL(2, ℤ)) :
     ∀ n : ℕ, (F ^ n) ∣[(n : ℤ) * k'] A = (F ∣[k'] A) ^ n
@@ -504,18 +488,11 @@ def Rint : Subring ℂ where
     rintro z ⟨a, ha⟩
     exact ⟨a, by rw [mul_neg]; exact ha.neg⟩
 
-theorem mem_Rint_iff {z : ℂ} : z ∈ Rint M ↔ ∃ a : ℕ, IsIntegral ℤ ((M : ℂ) ^ a * z) := Iff.rfl
-
-theorem intCast_mem_Rint (n : ℤ) : (n : ℂ) ∈ Rint M := intCast_mem _ n
-
 abbrev Tint : Subring (LaurentSeries ℂ) := ModularCurve.CharPReduction.integralCoeffs (Rint M)
 
 theorem laurentMap_int_mem_Tint (z : LaurentSeries ℤ) : laurentMap (Int.castRingHom ℂ) z ∈ Tint M := fun n => by
   rw [laurentMap_coeff, eq_intCast]
   exact intCast_mem _ _
-
-theorem intSeriesC_mem_Tint (q : PowerSeries ℤ) : intSeriesC ℂ q ∈ Tint M := by
-  rw [← laurentMap_ofPowerSeries_int]; exact laurentMap_int_mem_Tint M _
 
 theorem delta_inv_mem_Tint : (intSeriesC ℂ (PowerSeries.X * dedekindEtaUnit))⁻¹ ∈ Tint M := by
   rw [delta_inv_eq]; exact laurentMap_int_mem_Tint M _

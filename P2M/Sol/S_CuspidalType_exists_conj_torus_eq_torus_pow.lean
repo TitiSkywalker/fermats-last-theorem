@@ -20,8 +20,6 @@ noncomputable def frob : GaloisField q 2 →ₐ[ZMod q] GaloisField q 2 :=
       show (algebraMap (ZMod q) (GaloisField q 2) c) ^ q = algebraMap (ZMod q) (GaloisField q 2) c
       rw [← map_pow, ZMod.pow_card] }
 
-theorem frob_apply (x : GaloisField q 2) : frob q x = x ^ q := rfl
-
 theorem frob_bijective : Function.Bijective (frob q) :=
   ⟨(frob q).toRingHom.injective, Finite.injective_iff_surjective.mp (frob q).toRingHom.injective⟩
 

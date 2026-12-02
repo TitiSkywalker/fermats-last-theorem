@@ -122,21 +122,7 @@ private theorem _root_.AlgebraicGeometry.IsSeparated.of_comp_eq {X Y S : Scheme.
 end IsSeparated
 p2m_export "AlgebraicGeometry" "IsSeparated.of_comp_eq"
 namespace IsFinite p2m_export "AlgebraicGeometry.IsFinite" "of_comp of_isProper_of_locallyQuasiFinite" end IsFinite
-p2m_open_scoped "AlgebraicGeometry.IsFinite" in
-
-theorem IsFinite.of_comp_eq_of_locallyQuasiFinite_comp {X Y S : Scheme.{u}} (Φ : X ⟶ Y) (Ψ : Y ⟶ X)
-    (f : X ⟶ S) (g : Y ⟶ S) (hΦ : Φ ≫ g = f) [IsProper f] [IsSeparated g]
-    [LocallyQuasiFinite (Φ ≫ Ψ)] : IsFinite Φ := by
-  have : IsProper Φ := .of_comp_eq Φ f g hΦ
-  have : LocallyQuasiFinite Φ := .of_comp Φ Ψ
-  exact .of_isProper_of_locallyQuasiFinite Φ
-
 namespace Surjective p2m_export "AlgebraicGeometry.Surjective" "of_comp surj" end Surjective
-p2m_open_scoped "AlgebraicGeometry.Surjective" in
-
-theorem Surjective.of_comp_eq' {X Y : Scheme.{u}} (Φ : X ⟶ Y) (Ψ : Y ⟶ X) [Surjective (Ψ ≫ Φ)] :
-    Surjective Φ := .of_comp Ψ Φ
-
 end AlgebraicGeometry
 
 namespace K1vAux
@@ -237,18 +223,6 @@ theorem fibreHom_iff_pullback_snd_fiberι (P : MorphismProperty Scheme.{u}) [P.R
   rw [key]
   exact (P.cancel_left_of_respectsIso _ _).symm
 
-theorem fibreHom_comp (Ψ : A' ⟶ A'') (hΨ : Ψ ≫ f'' = f') :
-    fibreHom Φ hΦ s ≫ fibreHom Ψ hΨ s = fibreHom (Φ ≫ Ψ) (by rw [Category.assoc, hΨ, hΦ]) s := by
-  apply pullback.hom_ext
-  · simp only [Category.assoc, fibreHom_fst]
-    rw [← Category.assoc, fibreHom_fst, Category.assoc]
-  · simp only [Category.assoc, fibreHom_over]
-
-theorem fibreHom_id : fibreHom (𝟙 A) (Category.id_comp f) s = 𝟙 (fibreScheme f s) := by
-  apply pullback.hom_ext
-  · rw [fibreHom_fst, Category.comp_id, Category.id_comp]
-  · rw [fibreHom_over, Category.id_comp]
-
 theorem fibrePointToBase_mapPt_fibreHom {T : Scheme.{u}}
     {t' : T ⟶ Spec (CommRingCat.of (baseResidueField s))} (x : SchemeHomOver t' (fibreStr f s)) :
     fibrePointToBase s (mapPt (fibreHom Φ hΦ s) (fibreHom_over Φ hΦ s) x) =
@@ -260,17 +234,6 @@ theorem mapPt_fibreHom_eq {T : Scheme.{u}}
     mapPt (fibreHom Φ hΦ s) (fibreHom_over Φ hΦ s) x =
       fibrePointOfBase s (mapPt Φ hΦ (fibrePointToBase s x)) := by
   rw [← fibrePointToBase_mapPt_fibreHom, fibrePointOfBase_toBase]
-
-theorem mapPt_fibreHom_mul (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f')
-    (hΦmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      mapPt Φ hΦ (L.mul t P Q) = L'.mul t (mapPt Φ hΦ P) (mapPt Φ hΦ Q))
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of (baseResidueField s)))
-    (x y : SchemeHomOver t' (fibreStr f s)) :
-    mapPt (fibreHom Φ hΦ s) (fibreHom_over Φ hΦ s) ((L.fibre s).mul t' x y) =
-      (L'.fibre s).mul t' (mapPt (fibreHom Φ hΦ s) (fibreHom_over Φ hΦ s) x)
-        (mapPt (fibreHom Φ hΦ s) (fibreHom_over Φ hΦ s) y) := by
-  rw [mapPt_fibreHom_eq, fibre_mul, fibre_mul, fibrePointToBase_ofBase, hΦmul,
-    fibrePointToBase_mapPt_fibreHom, fibrePointToBase_mapPt_fibreHom]
 
 theorem nsmulPt_fibre (L : RelativeGroupLaw R f) {T : Scheme.{u}}
     (t' : T ⟶ Spec (CommRingCat.of (baseResidueField s))) (n : ℕ) (x : SchemeHomOver t' (fibreStr f s)) :

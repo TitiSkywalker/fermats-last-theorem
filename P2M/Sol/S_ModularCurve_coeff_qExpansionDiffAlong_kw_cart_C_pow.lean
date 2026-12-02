@@ -175,9 +175,6 @@ variable {K : Type*} [Field K]
 
 def VanishLT (x : LaurentSeries K) (M : ℤ) : Prop := ∀ m < M, x.coeff m = 0
 
-theorem VanishLT.add {x y : LaurentSeries K} {M : ℤ} (hx : VanishLT x M) (hy : VanishLT y M) :
-    VanishLT (x + y) M := fun m hm => by rw [coeff_add, hx m hm, hy m hm, add_zero]
-
 theorem VanishLT.sub {x y : LaurentSeries K} {M : ℤ} (hx : VanishLT x M) (hy : VanishLT y M) :
     VanishLT (x - y) M := fun m hm => by rw [coeff_sub, hx m hm, hy m hm, sub_zero]
 
@@ -206,10 +203,6 @@ theorem VanishLT.pow {x : LaurentSeries K} {A : ℤ} (hx : VanishLT x A) (k : �
 
 theorem VanishLT.thetaL {x : LaurentSeries K} {M : ℤ} (hx : VanishLT x M) :
     VanishLT (thetaL K x) M := fun m hm => by rw [coeff_thetaL, hx m hm, mul_zero]
-
-theorem VanishLT.thetaL_iterate {x : LaurentSeries K} {M : ℤ} (hx : VanishLT x M) (k : ℕ) :
-    VanishLT ((ModularCurve.thetaL K)^[k] x) M := fun m hm => by
-  rw [coeff_thetaL_iterate, hx m hm, mul_zero]
 
 theorem VanishLT.projP (p : ℕ) [Fact p.Prime] {x : LaurentSeries K} {M : ℤ} (hx : VanishLT x M) :
     VanishLT (projP K p x) M := fun m hm => by rw [coeff_projP, hx m hm, mul_zero]
@@ -491,8 +484,6 @@ noncomputable def derF : Derivation K F (LaurentSeries K) where
       = x • thetaL K (y : LaurentSeries K) + y • thetaL K (x : LaurentSeries K)
     rw [IntermediateField.coe_mul, thetaL_mul, IntermediateField.smul_def,
       IntermediateField.smul_def, smul_eq_mul, smul_eq_mul, mul_comm (thetaL K (x : LaurentSeries K))]
-
-theorem derF_apply (x : F) : derF F x = thetaL K (x : LaurentSeries K) := rfl
 
 theorem exists_isQExpansionDiffAlong :
     ∃ φ, IsQExpansionDiffAlong F.val φ :=

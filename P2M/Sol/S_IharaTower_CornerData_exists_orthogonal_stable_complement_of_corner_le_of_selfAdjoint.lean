@@ -15,18 +15,6 @@ theorem mem_cornerSubmodule_iff {B V : Type} [CommRing B] [AddCommGroup V] [Modu
     v ∈ cornerSubmodule (M := V) (S.e i) ↔ S.e i • v = v :=
   ⟨fun h => S.e_smul_coe i ⟨v, h⟩, fun h => ⟨v, h⟩⟩
 
-theorem stab_of_hom {𝒪 : Type} [CommRing 𝒪]
-    {𝕋ₐ 𝕋₁ : Type} [CommRing 𝕋ₐ] [CommRing 𝕋₁] [Algebra 𝒪 𝕋ₐ] [Algebra 𝒪 𝕋₁]
-    {V : Type} [AddCommGroup V] [Module 𝒪 V] [Module 𝕋ₐ V] [Module 𝕋₁ V]
-    [IsScalarTower 𝒪 𝕋ₐ V] [IsScalarTower 𝒪 𝕋₁ V]
-    (ι : 𝕋ₐ →ₐ[𝒪] 𝕋₁) (hι : ∀ (t : 𝕋ₐ) (v : V), ι t • v = t • v)
-    (cdₐ : CornerData (𝒪 := 𝒪) 𝕋ₐ V) :
-    ∀ (t : 𝕋₁) (v : V), v ∈ cornerSubmodule (M := V) (cdₐ.split.e cdₐ.idx) →
-      t • v ∈ cornerSubmodule (M := V) (cdₐ.split.e cdₐ.idx) := by
-  intro t v hv
-  rw [mem_cornerSubmodule_iff] at hv ⊢
-  rw [← hι, smul_smul, mul_comm, ← smul_smul, hι, hv]
-
 theorem clause_e {𝒪 : Type} [CommRing 𝒪]
     {𝕋ₐ 𝕋₁ : Type} [CommRing 𝕋ₐ] [CommRing 𝕋₁] [Algebra 𝒪 𝕋ₐ] [Algebra 𝒪 𝕋₁]
     {V : Type} [AddCommGroup V] [Module 𝒪 V] [Module 𝕋ₐ V] [Module 𝕋₁ V]

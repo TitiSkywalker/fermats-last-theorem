@@ -285,8 +285,6 @@ noncomputable abbrev liftHom : GL (Fin 2) (ZMod 3) →* GL (Fin 2) ℂ :=
 noncomputable abbrev liftC : Γℚ →* GL (Fin 2) ℂ :=
   (Matrix.GeneralLinearGroup.map (n := Fin 2) ι).comp (Ψ.comp ρ)
 
-theorem liftC_apply (σ : Γℚ) : liftC ι ρ Ψ σ = liftHom ι Ψ (ρ σ) := rfl
-
 theorem liftC_eq_comp : liftC ι ρ Ψ = (liftHom ι Ψ).comp ρ := rfl
 
 theorem coe_liftC (σ : Γℚ) :

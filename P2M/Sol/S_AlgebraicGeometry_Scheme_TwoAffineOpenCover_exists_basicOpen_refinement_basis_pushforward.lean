@@ -32,8 +32,6 @@ def Bmod (_φ : A ⟶ B) : Type u := B
 noncomputable scoped instance : CommRing (Bmod φ) := inferInstanceAs (CommRing B)
 noncomputable scoped instance algB : Algebra A (Bmod φ) := φ.hom.toAlgebra
 
-lemma algebraMap_Bmod (a : A) : algebraMap A (Bmod φ) a = (φ.hom a : B) := rfl
-
 theorem finite_Bmod [IsFinite (Spec.map φ)] : Module.Finite A (Bmod φ) := by
   have h : φ.hom.Finite := (IsFinite.SpecMap_iff φ).mp inferInstance
   exact h
@@ -41,13 +39,6 @@ theorem finite_Bmod [IsFinite (Spec.map φ)] : Module.Finite A (Bmod φ) := by
 theorem flat_Bmod [Flat (Spec.map φ)] : Module.Flat A (Bmod φ) := by
   have h : φ.hom.Flat := Flat.SpecMap_iff.mp inferInstance
   exact h
-
-theorem finitePresentation_Bmod [IsFinite (Spec.map φ)] [LocallyOfFinitePresentation (Spec.map φ)] :
-    Module.FinitePresentation A (Bmod φ) := by
-  have h : φ.hom.FinitePresentation := (LocallyOfFinitePresentation.SpecMap_iff φ).mp inferInstance
-  haveI : Algebra.FinitePresentation A (Bmod φ) := h
-  haveI := finite_Bmod φ
-  exact Module.FinitePresentation.of_finite_of_finitePresentation A (Bmod φ)
 
 theorem finrank_Bmod [IsFinite (Spec.map φ)] [Flat (Spec.map φ)] (n : ℕ)
     (hn : ∀ p : Spec A, (Spec.map φ).finrank p = n)
@@ -105,26 +96,6 @@ theorem finite_sections_pushforward_unit [IsFinite π] {U : X.Opens} (hU : IsAff
   haveI := finite_Bmod (chartMap π U)
   exact Module.Finite.equiv (sectionsEquiv π U).symm
 
-theorem flat_sections_pushforward_unit [IsAffineHom π] [Flat π] {U : X.Opens} (hU : IsAffineOpen U) :
-    Module.Flat Γ(X, U) Γ((Scheme.Modules.pushforward π).obj (𝟙_ Y.Modules), U) := by
-  have hsq := isPullback_chart π hU
-  haveI : Flat (Spec.map (chartMap π U)) := MorphismProperty.of_isPullback hsq inferInstance
-  haveI := flat_Bmod (chartMap π U)
-  exact Module.Flat.of_linearEquiv (sectionsEquiv π U)
-
-theorem projective_sections_pushforward_unit [IsFinite π] [Flat π] [LocallyOfFinitePresentation π]
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    Module.Projective Γ(X, U) Γ((Scheme.Modules.pushforward π).obj (𝟙_ Y.Modules), U) := by
-  have hsq := isPullback_chart π hU
-  haveI : IsFinite (Spec.map (chartMap π U)) := MorphismProperty.of_isPullback hsq inferInstance
-  haveI : Flat (Spec.map (chartMap π U)) := MorphismProperty.of_isPullback hsq inferInstance
-  haveI : LocallyOfFinitePresentation (Spec.map (chartMap π U)) := MorphismProperty.of_isPullback hsq inferInstance
-  haveI := finite_Bmod (chartMap π U)
-  haveI := flat_Bmod (chartMap π U)
-  haveI := finitePresentation_Bmod (chartMap π U)
-  haveI : Module.Projective Γ(X, U) (Bmod (chartMap π U)) := Module.Flat.projective_of_finitePresentation
-  exact Module.Projective.of_equiv (sectionsEquiv π U).symm
-
 theorem finrank_baseChange_sections_pushforward_unit [IsFinite π] [Flat π] [LocallyOfFinitePresentation π]
     (d : ℕ) (hd : ∀ x : X, π.finrank x = d) {U : X.Opens} (hU : IsAffineOpen U)
     (K : Type u) [Field K] [Algebra Γ(X, U) K] :
@@ -151,37 +122,6 @@ namespace Topo
 p2m_open "AlgebraicGeometry"
 
 variable {X : Scheme.{u}}
-
-theorem compl_finite_of_nonempty
-    (hX : ∀ Z : Set X, IsClosed Z → Z ≠ Set.univ → Z.Finite ∧ ∀ z ∈ Z, IsClosed ({z} : Set X))
-    (O : X.Opens) (hO : (O : Set X).Nonempty) :
-    ((O : Set X)ᶜ).Finite ∧ ∀ z ∈ (O : Set X)ᶜ, IsClosed ({z} : Set X) := by
-  refine hX _ O.isOpen.isClosed_compl ?_
-  intro h
-  obtain ⟨x, hx⟩ := hO
-  have : x ∈ (O : Set X)ᶜ := h ▸ Set.mem_univ x
-  exact this hx
-
-theorem exists_finset_isMaximal {U : X.Opens} (hU : IsAffineOpen U) {T : Set X} (hT : T.Finite)
-    (hTU : T ⊆ U) (hTc : ∀ z ∈ T, IsClosed ({z} : Set X)) :
-    ∃ S : Finset (Ideal Γ(X, U)), (∀ 𝔭 ∈ S, 𝔭.IsMaximal) ∧
-      ∀ f : Γ(X, U), (∀ 𝔭 ∈ S, f ∉ 𝔭) → T ⊆ X.basicOpen f := by
-  classical
-  let ι : hT.toFinset → Ideal Γ(X, U) := fun x =>
-    (hU.primeIdealOf ⟨x.1, hTU (hT.mem_toFinset.mp x.2)⟩).asIdeal
-  refine ⟨Finset.univ.image ι, ?_, ?_⟩
-  · intro 𝔭 h𝔭
-    obtain ⟨x, -, rfl⟩ := Finset.mem_image.mp h𝔭
-    exact hU.primeIdealOf_isMaximal_of_isClosed _ (hTc _ (hT.mem_toFinset.mp x.2))
-  · intro f hf z hz
-    have hz' : z ∈ hT.toFinset := hT.mem_toFinset.mpr hz
-    have h1 : f ∉ ι ⟨z, hz'⟩ := hf _ (Finset.mem_image_of_mem ι (Finset.mem_univ _))
-
-    have h2 : hU.primeIdealOf ⟨z, hTU hz⟩ ∈ PrimeSpectrum.basicOpen f :=
-      (PrimeSpectrum.mem_basicOpen _ _).mpr h1
-    rw [← hU.fromSpec_preimage_basicOpen] at h2
-    have h3 : hU.fromSpec (hU.primeIdealOf ⟨z, hTU hz⟩) ∈ X.basicOpen f := h2
-    rwa [hU.fromSpec_primeIdealOf] at h3
 
 theorem exists_finset_isMaximal' {U : X.Opens} (hU : IsAffineOpen U) {Z : Set X} (hZ : IsClosed Z)
     (hfin : (Z ∩ (U : Set X)).Finite) :

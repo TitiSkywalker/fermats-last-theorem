@@ -89,13 +89,6 @@ variable (N : ℕ) (κ : Type) [CommRing κ] (X : Rep κ ↥(CohCarrier.GammaH N
 def mInv (σ : CongruenceSubgroup.Gamma0 N) : M :=
   ⟨(((σ⁻¹ : CongruenceSubgroup.Gamma0 N) : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ), hΓ _ (σ⁻¹).2⟩
 
-theorem mInv_mul (σ τ : CongruenceSubgroup.Gamma0 N) : mInv N M hΓ σ * mInv N M hΓ τ = mInv N M hΓ (τ * σ) := by
-  apply Subtype.ext
-  show (((σ⁻¹ : CongruenceSubgroup.Gamma0 N) : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) *
-      (((τ⁻¹ : CongruenceSubgroup.Gamma0 N) : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ) =
-    ((((τ * σ)⁻¹ : CongruenceSubgroup.Gamma0 N) : Matrix.SpecialLinearGroup (Fin 2) ℤ) : Matrix (Fin 2) (Fin 2) ℤ)
-  rw [mul_inv_rev, Subgroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul]
-
 theorem comm_mem (σ τ : CongruenceSubgroup.Gamma0 N) :
     (((τ * σ)⁻¹ * (σ * τ) : CongruenceSubgroup.Gamma0 N) : Matrix.SpecialLinearGroup (Fin 2) ℤ) ∈ CohCarrier.GammaH N ⊥ := by
   rw [CohCarrier.mem_GammaH_iff]

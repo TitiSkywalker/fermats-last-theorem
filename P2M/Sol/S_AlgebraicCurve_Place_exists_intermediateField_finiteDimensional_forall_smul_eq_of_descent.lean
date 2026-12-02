@@ -86,23 +86,6 @@ theorem smul_mem_nonunits_smul (g : SemilinearAut K F) (P : Place K F) {x : F}
     rw [← smul_inv'', ValuationSubring.smul_mem_pointwise_smul_iff]
     exact hinv
 
-theorem exists_sub_algebraMap_mem_nonunits [IsAlgClosed K] (P : Place K F) [Module.Finite K P.ResidueField]
-    (y : F) (hy : y ∈ P.toValuationSubring) :
-    ∃ a : K, y - algebraMap K F a ∈ P.toValuationSubring.nonunits := by
-  have : Algebra.IsIntegral K P.ResidueField := Algebra.IsIntegral.of_finite K P.ResidueField
-  have hbij : Function.Bijective (algebraMap K P.ResidueField) := IsAlgClosed.algebraMap_bijective_of_isIntegral
-  obtain ⟨a, ha⟩ := hbij.2 (IsLocalRing.residue P.toValuationSubring ⟨y, hy⟩)
-  refine ⟨a, ?_⟩
-  have hmem : (⟨y, hy⟩ : P.toValuationSubring) - algebraMap K P.toValuationSubring a ∈
-      IsLocalRing.maximalIdeal P.toValuationSubring := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub]
-    change IsLocalRing.residue P.toValuationSubring ⟨y, hy⟩ -
-      IsLocalRing.residue P.toValuationSubring (algebraMap K P.toValuationSubring a) = 0
-    rw [sub_eq_zero, ← ha]
-    rfl
-  have := (ValuationSubring.coe_mem_nonunits_iff).mpr hmem
-  simpa using this
-
 theorem algebraMap_eq_of_sub_mem_nonunits (P : Place K F) {y : F} (hy : y ∈ P.toValuationSubring) {a a' : K}
     (ha : y - algebraMap K F a ∈ P.toValuationSubring.nonunits)
     (ha' : y - algebraMap K F a' ∈ P.toValuationSubring.nonunits) : a = a' := by

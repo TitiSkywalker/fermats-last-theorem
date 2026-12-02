@@ -152,10 +152,6 @@ def centralizerCsEquiv (u : (AdeleRing (𝓞 K) K)ˣ) :
     continuous_invFun := by
       apply Continuous.subtype_mk continuous_id }
 
-theorem centralizerCsEquiv_apply (u : (AdeleRing (𝓞 K) K)ˣ)
-    (t : Subgroup.centralizer ({centralScalar (𝓞 K) K u} : Set (Gad K))) :
-    centralizerCsEquiv u t = (t : Gad K) := rfl
-
 theorem mem_centralizer_centralScalar (u : (AdeleRing (𝓞 K) K)ˣ) (g : Gad K) :
     g ∈ Subgroup.centralizer ({centralScalar (𝓞 K) K u} : Set (Gad K)) := by
   rw [show centralScalar (𝓞 K) K u = sc u from rfl, centralizer_scalar_eq_top]; trivial
@@ -163,16 +159,6 @@ theorem mem_centralizer_centralScalar (u : (AdeleRing (𝓞 K) K)ˣ) (g : Gad K)
 def centralizerCsMeasEquiv (u : (AdeleRing (𝓞 K) K)ˣ) :
     Subgroup.centralizer ({centralScalar (𝓞 K) K u} : Set (Gad K)) ≃ᵐ Gad K :=
   (centralizerCsEquiv u).toHomeomorph.toMeasurableEquiv
-
-theorem centralizerCsMeasEquiv_apply (u : (AdeleRing (𝓞 K) K)ˣ)
-    (t : Subgroup.centralizer ({centralScalar (𝓞 K) K u} : Set (Gad K))) :
-    centralizerCsMeasEquiv u t = (t : Gad K) := rfl
-
-theorem coe_centralizerCsMeasEquiv (u : (AdeleRing (𝓞 K) K)ˣ) :
-    (centralizerCsMeasEquiv u : _ → Gad K) = centralizerCsEquiv u := rfl
-
-def band (K : Type) [Field K] [NumberField K] (a b : ℝ) : Set (Gad K) :=
-  {g | NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}
 
 variable (u : (AdeleRing (𝓞 K) K)ˣ)
   (τ : Measure (Subgroup.centralizer ({centralScalar (𝓞 K) K u} : Set (Gad K)))) [τ.IsHaarMeasure]

@@ -225,10 +225,6 @@ theorem evalEval_ψ_sq (E : WeierstrassCurve K) (n : ℤ) {x y : K} (hxy : E.toA
     rw [map_pow, Affine.CoordinateRing.mk_ψ, Affine.CoordinateRing.mk_Ψ_sq]
   rw [← evalEval_pow, evalEval_eq_of_mk_eq E hmk hxy, evalEval_C]
 
-theorem evalEval_φ (E : WeierstrassCurve K) (n : ℤ) {x y : K} (hxy : E.toAffine.Equation x y) :
-    (E.φ n).evalEval x y = (E.Φ n).eval x := by
-  rw [evalEval_eq_of_mk_eq E (Affine.CoordinateRing.mk_φ (W := E) n) hxy, evalEval_C]
-
 theorem evalEval_ψ₂ (E : WeierstrassCurve K) (x y : K) :
     E.ψ₂.evalEval x y = 2 * y + E.a₁ * x + E.a₃ :=
   Affine.evalEval_polynomialY ..

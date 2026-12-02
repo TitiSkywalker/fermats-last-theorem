@@ -162,11 +162,6 @@ noncomputable def exteriorPowerMap (n : ℕ) {M N : PresheafOfModules.{u} (R ⋙
   homMk (ExteriorPower.mapAb n φ) (fun X r m =>
     (exteriorPower.map n (ExteriorPower.appₗ φ X)).map_smul (show R.obj X from r) m)
 
-lemma exteriorPowerMap_app_apply (n : ℕ) {M N : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat)}
-    (φ : M ⟶ N) (X : Cᵒᵖ) (x : ⋀[R.obj X]^n (M.obj X)) :
-    ((exteriorPowerMap n φ).app X (show (exteriorPower n M).obj X from x) : ⋀[R.obj X]^n (N.obj X)) =
-      exteriorPower.map n (ExteriorPower.appₗ φ X) x := rfl
-
 lemma exteriorPowerMap_app_ιMulti (n : ℕ) {M N : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat)}
     (φ : M ⟶ N) (X : Cᵒᵖ) (m : Fin n → M.obj X) :
     ((exteriorPowerMap n φ).app X (show (exteriorPower n M).obj X from exteriorPower.ιMulti (R.obj X) n m) :

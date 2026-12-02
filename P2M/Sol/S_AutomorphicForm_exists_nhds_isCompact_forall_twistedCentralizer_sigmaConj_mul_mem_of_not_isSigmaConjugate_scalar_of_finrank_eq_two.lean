@@ -22,11 +22,6 @@ theorem sigmaTensor_tmul (l : L) (a : A) :
     AutomorphicForm.sigmaTensor K L A σ (l ⊗ₜ[K] a) = σ l ⊗ₜ[K] a := by
   simp [AutomorphicForm.sigmaTensor]
 
-theorem sigmaTensor_algebraMap (a : A) :
-    AutomorphicForm.sigmaTensor K L A σ (algebraMap A (L ⊗[K] A) a) = algebraMap A (L ⊗[K] A) a := by
-  change AutomorphicForm.sigmaTensor K L A σ ((1 : L) ⊗ₜ[K] a) = (1 : L) ⊗ₜ[K] a
-  rw [sigmaTensor_tmul, map_one]
-
 theorem sigmaTensor_sigmaTensor (hσ : ∀ l : L, σ (σ l) = l) (b : L ⊗[K] A) :
     AutomorphicForm.sigmaTensor K L A σ (AutomorphicForm.sigmaTensor K L A σ b) = b := by
   induction b using TensorProduct.induction_on with

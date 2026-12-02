@@ -22,8 +22,6 @@ def corr (n : ℕ) : ℂ :=
 
 variable {S R}
 
-theorem corr_zero : corr S R 0 = 0 := by simp [corr]
-
 theorem corr_one (h0 : ∀ p ∈ S, (R p).coeff 0 = 1) : corr S R 1 = 1 := by
   simp only [corr, ne_eq, one_ne_zero, not_false_eq_true, Nat.primeFactors_one,
     Finset.empty_subset, and_self, ↓reduceIte, Nat.factorization_one, Finsupp.coe_zero,

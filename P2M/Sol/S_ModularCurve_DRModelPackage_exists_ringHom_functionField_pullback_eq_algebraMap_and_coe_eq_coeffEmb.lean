@@ -33,12 +33,6 @@ p2m_open "ModularCurve.DRModelPackage ModularCurve"
 
 universe u
 
-theorem germ_app_congr {X Y : Scheme.{u}} {f f' : X ⟶ Y} (e : f = f') (W : Y.Opens) (x : X)
-    (hx : x ∈ f ⁻¹ᵁ W) (hx' : x ∈ f' ⁻¹ᵁ W) (t : Γ(Y, W)) :
-    (X.presheaf.germ (f ⁻¹ᵁ W) x hx).hom ((f.app W).hom t) =
-      (X.presheaf.germ (f' ⁻¹ᵁ W) x hx').hom ((f'.app W).hom t) := by
-  subst e; rfl
-
 theorem coe_equivOfEq {F E : Type*} [Field F] [Field E] [Algebra F E] {S T : IntermediateField F E}
     (e : S = T) (x : S) : ((IntermediateField.equivOfEq e x : T) : E) = x := by
   subst e; rfl

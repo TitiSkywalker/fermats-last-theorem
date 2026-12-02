@@ -270,31 +270,6 @@ theorem coe_trd {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M)
     (F : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
     ⇑(trd hLp hp F) = ∑ j ∈ Finset.range p, ⇑F ∣[(2 : ℤ)] β L j := rfl
 
-theorem trd_add {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M) (hp : p ∣ L)
-    (F G : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
-    trd hLp hp (F + G) = trd hLp hp F + trd hLp hp G := by
-  refine DFunLike.coe_injective ?_
-  show ⇑(trd hLp hp (F + G)) = ⇑(trd hLp hp F + trd hLp hp G)
-  rw [CuspForm.coe_add, coe_trd, coe_trd, coe_trd, CuspForm.coe_add, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [SlashAction.add_slash]
-
-theorem trd_smul {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M) (hp : p ∣ L)
-    (c : ℂ) (F : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
-    trd hLp hp (c • F) = c • trd hLp hp F := by
-  refine DFunLike.coe_injective ?_
-  show ⇑(trd hLp hp (c • F)) = ⇑(c • trd hLp hp F)
-  rw [CuspForm.IsGLPos.coe_smul, coe_trd, coe_trd, CuspForm.IsGLPos.coe_smul, Finset.smul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  unfold β
-  exact ModularForm.SL_smul_slash (2 : ℤ) (lowSL ((L : ℤ) * j)) ⇑F c
-
-def trdLin {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M) (hp : p ∣ L) :
-    CuspForm (CongruenceSubgroup.Gamma0 M) 2 →ₗ[ℂ] CuspForm (CongruenceSubgroup.Gamma0 L) 2 where
-  toFun := trd hLp hp
-  map_add' := trd_add hLp hp
-  map_smul' := trd_smul hLp hp
-
 theorem mapGL_coe_eq (s : SL(2, ℤ)) :
     ((Matrix.SpecialLinearGroup.mapGL ℝ s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
       = (s : Matrix (Fin 2) (Fin 2) ℤ).map (algebraMap ℤ ℝ) := rfl
@@ -310,12 +285,6 @@ theorem β_zero (L : ℕ) : β L 0 = 1 := by
   rw [β_val, Units.val_one]
   ext i k; fin_cases i <;> fin_cases k <;> simp
 
-theorem lowSL_mem_Gamma0 (L : ℕ) (j : ℕ) : lowSL ((L : ℤ) * j) ∈ CongruenceSubgroup.Gamma0 L := by
-  rw [CongruenceSubgroup.Gamma0_mem, lowSL_coe]
-  show ((((L : ℤ) * j : ℤ)) : ZMod L) = 0
-  push_cast
-  rw [ZMod.natCast_self, zero_mul]
-
 set_option linter.unnecessarySeqFocus false in
 
 theorem diag_mul_β {q R M : ℕ} (hq : q ≠ 0) (h : q * R = M) (j : ℕ) :
@@ -324,11 +293,6 @@ theorem diag_mul_β {q R M : ℕ} (hq : q ≠ 0) (h : q * R = M) (j : ℕ) :
   rw [Units.val_mul, Units.val_mul, val_heckeDiagMatrix hq, β_val, β_val]
   have hM : (M : ℝ) = (q : ℝ) * R := by exact_mod_cast h.symm
   ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hM] <;> ring
-
-theorem heckeDiagMatrix_one : heckeDiagMatrix 1 = 1 := by
-  apply Units.ext
-  rw [val_heckeDiagMatrix one_ne_zero, Units.val_one]
-  ext i k; fin_cases i <;> fin_cases k <;> simp
 
 def Sc (p : ℕ) (hp : p ≠ 0) : GL (Fin 2) ℝ :=
   upperTriangularGL p 0 p (by exact_mod_cast Nat.mul_ne_zero hp hp)
@@ -370,11 +334,6 @@ def δSL (j : ℕ) : SL(2, ℤ) :=
 theorem δSL_coe (j : ℕ) :
     ((δSL W j : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![W.a, W.a * j + W.b; (W.R : ℤ), (W.R : ℤ) * j + p] :=
   rfl
-
-theorem δSL_mem (j : ℕ) : δSL W j ∈ CongruenceSubgroup.Gamma0 W.R := by
-  rw [CongruenceSubgroup.Gamma0_mem, δSL_coe]
-  show (((W.R : ℤ) : ℤ) : ZMod W.R) = 0
-  rw [Int.cast_natCast, ZMod.natCast_self]
 
 theorem mat_eq : W.mat = !![(p : ℤ) * W.a, W.b; (p : ℤ) * (W.R : ℤ), (p : ℤ)] := rfl
 
@@ -538,43 +497,6 @@ theorem trd_rescaleLin_p [NeZero m] [NeZero p] (hp : p.Prime) (hpm : p ∣ m) (h
   rw [Finset.sum_congr rfl hterm, ← sum_slash, sum_slash_β_eq W hp g, sub_slash,
     ← SlashAction.slash_mul, δSL_zero_mul_heckeDiagMatrix W hp.ne_zero]
 
-theorem atkinLehnerLin_rescaleLin_one [NeZero m] (hp : p.Prime) (h1 : 1 * W.R ∣ m)
-    (f : CuspForm (CongruenceSubgroup.Gamma0 W.R) 2) :
-    CuspForm.atkinLehnerLin W 2 (FreyPackage.ModMCarrier.rescaleLin h1 2 f)
-      = FreyPackage.ModMCarrier.rescaleLin W.q_mul_R_dvd 2 f := by
-  haveI : NeZero W.R := ⟨W.R_pos.ne'⟩
-  refine DFunLike.coe_injective ?_
-  show ⇑(CuspForm.atkinLehnerLin W 2 (FreyPackage.ModMCarrier.rescaleLin h1 2 f))
-    = ⇑(FreyPackage.ModMCarrier.rescaleLin W.q_mul_R_dvd 2 f)
-  rw [CuspForm.coe_atkinLehnerLin_apply, FreyPackage.ModMCarrier.coe_rescaleLin_apply,
-    FreyPackage.ModMCarrier.coe_rescaleLin_apply, alSlash_def, heckeDiagMatrix_one,
-    SlashAction.slash_one, ← δSL_zero_mul_heckeDiagMatrix W hp.ne_zero, SlashAction.slash_mul]
-  congr 1
-  exact SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map.mpr ⟨δSL W 0, δSL_mem W 0, rfl⟩)
-
-theorem atkinLehnerLin_atkinLehnerLin [NeZero m] (F : CuspForm (CongruenceSubgroup.Gamma0 m) 2) :
-    CuspForm.atkinLehnerLin W 2 (CuspForm.atkinLehnerLin W 2 F) = F := by
-  refine DFunLike.coe_injective ?_
-  show ⇑(CuspForm.atkinLehnerLin W 2 (CuspForm.atkinLehnerLin W 2 F)) = ⇑F
-  rw [CuspForm.coe_atkinLehnerLin_apply, CuspForm.coe_atkinLehnerLin_apply,
-    alSlash_alSlash W 2 (fun γ hγ => SlashInvariantFormClass.slash_action_eq F γ hγ)]
-  norm_num
-
-theorem rescaleLin_one_traceLin_atkinLehnerLin [NeZero m] (hp : p.Prime) (hpm : p ∣ m) (h1 : 1 * W.R ∣ m)
-    (F : CuspForm (CongruenceSubgroup.Gamma0 m) 2) :
-    FreyPackage.ModMCarrier.rescaleLin h1 2 (CuspForm.traceLin W hp (CuspForm.atkinLehnerLin W 2 F))
-      = CuspForm.atkinLehnerLin W 2 F + CuspForm.heckeULin 2 hpm F := by
-  haveI : NeZero W.R := ⟨W.R_pos.ne'⟩
-  refine DFunLike.coe_injective ?_
-  show ⇑(FreyPackage.ModMCarrier.rescaleLin h1 2
-      (CuspForm.traceLin W hp (CuspForm.atkinLehnerLin W 2 F)))
-    = ⇑(CuspForm.atkinLehnerLin W 2 F + CuspForm.heckeULin 2 hpm F)
-  rw [FreyPackage.ModMCarrier.coe_rescaleLin_apply, heckeDiagMatrix_one, SlashAction.slash_one,
-    CuspForm.coe_traceLin_apply, CuspForm.coe_atkinLehnerLin_apply, CuspForm.coe_add,
-    CuspForm.coe_atkinLehnerLin_apply, CuspForm.coe_heckeULin_apply,
-    alSlash_alSlash W 2 (fun γ hγ => SlashInvariantFormClass.slash_action_eq F γ hγ)]
-  norm_num
-
 end T3b
 
 theorem lowSL_mul_S (c : ℤ) : lowSL c * ModularGroup.S = ModularGroup.S * ModularGroup.T ^ (-c) := by
@@ -597,9 +519,6 @@ def datum {N N₀ q : ℕ} (hq : q.Prime) (hqN : q * N₀ = N) (hqN₀ : ¬ q �
       have h := (Nat.gcd_eq_gcd_ab q N₀).symm
       rw [Nat.Coprime.gcd_eq_one hcop, Nat.cast_one] at h
       linear_combination h }
-
-theorem datum_R {N N₀ q : ℕ} (hq : q.Prime) (hqN : q * N₀ = N) (hqN₀ : ¬ q ∣ N₀) :
-    (datum hq hqN hqN₀).R = N₀ := rfl
 
 theorem main {N N₀ q : ℕ} [NeZero N] [NeZero q] [NeZero (N * q)]
     {f : CuspForm (CongruenceSubgroup.Gamma0 N) 2} (hf : CuspForm.IsNewform f)

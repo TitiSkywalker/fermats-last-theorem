@@ -551,9 +551,6 @@ noncomputable def sY (n : ℕ) : 𝒪 →+* Γ(D.Y n, V n) :=
     ((Scheme.ΓSpecIso (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))).inv.hom.comp
       (Ideal.Quotient.mk (Ideal.span {π ^ (n + 1)})))
 
-theorem sY_apply (n : ℕ) (o : 𝒪) : sY D V n o =
-    (D.yb n).appLE ⊤ (V n) le_top ((Scheme.ΓSpecIso (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))).inv (Ideal.Quotient.mk _ o)) := rfl
-
 theorem ρY_sY (n : ℕ) (o : 𝒪) : ρY D V hV n (sY D V (n + 1) o) = sY D V n o := by
   let φ : CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1 + 1)}) ⟶ CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}) :=
     CommRingCat.ofHom (Ideal.Quotient.factor (Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow π (Nat.le_succ (n + 1)))))
@@ -587,8 +584,6 @@ noncomputable def sB : 𝒪 →+* ↥(Bsub D V hV) where
   map_mul' o o' := Subtype.ext (funext fun n => by simp)
   map_zero' := Subtype.ext (funext fun n => by simp)
   map_add' o o' := Subtype.ext (funext fun n => by simp)
-
-theorem sB_apply (o : 𝒪) (n : ℕ) : (sB D V hV o).1 n = sY D V n o := rfl
 
 theorem sY_pow_eq_zero (m : ℕ) : (sY D V m π) ^ (m + 1) = 0 := by
   rw [← map_pow, sY, RingHom.comp_apply, RingHom.comp_apply,
@@ -651,10 +646,6 @@ noncomputable def sX (n : ℕ) : 𝒪 →+* Γ(X n, (D.p n) ⁻¹ᵁ (V n)) :=
   ((xb n).appLE ⊤ ((D.p n) ⁻¹ᵁ (V n)) le_top).hom.comp
     ((Scheme.ΓSpecIso (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))).inv.hom.comp
       (Ideal.Quotient.mk (Ideal.span {π ^ (n + 1)})))
-
-theorem sX_apply (n : ℕ) (o : 𝒪) : sX D V n o =
-    (xb n).appLE ⊤ ((D.p n) ⁻¹ᵁ (V n)) le_top
-      ((Scheme.ΓSpecIso (CommRingCat.of (𝒪 ⧸ Ideal.span {π ^ (n + 1)}))).inv (Ideal.Quotient.mk _ o)) := rfl
 
 theorem ρX_sX
     (hcart : ∀ n : ℕ, IsPullback (xt n) (xb n) (xb (n + 1))
@@ -754,11 +745,6 @@ theorem τX_sX (ha_over : ∀ (n : ℕ) (g : G), (a n g).hom ≫ xb n = xb n) (n
   smul_add g f f' := Subtype.ext (funext fun n => by show τX D V n g (f.1 n + f'.1 n) = _; exact map_add _ _ _)
   smul_one g := Subtype.ext (funext fun n => by show τX D V n g 1 = 1; exact map_one _)
   smul_mul g f f' := Subtype.ext (funext fun n => by show τX D V n g (f.1 n * f'.1 n) = _; exact map_mul _ _ _)
-
-theorem actR_smul_apply (ha_xt : ∀ (n : ℕ) (g : G), (a n g).hom ≫ xt n = xt n ≫ (a (n + 1) g).hom)
-    (g : G) (f : ↥(Rsub D V hV)) (n : ℕ) :
-    letI := actR D V hV ha_xt
-    (g • f).1 n = τX D V n g (f.1 n) := rfl
 
 theorem sX_pow_eq_zero (m : ℕ) : (sX D V m π) ^ (m + 1) = 0 := by
   rw [← map_pow, sX, RingHom.comp_apply, RingHom.comp_apply,

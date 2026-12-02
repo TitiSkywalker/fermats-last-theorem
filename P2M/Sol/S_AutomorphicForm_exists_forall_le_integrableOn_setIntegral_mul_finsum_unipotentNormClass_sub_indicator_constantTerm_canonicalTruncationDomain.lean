@@ -139,14 +139,6 @@ open Polynomial Matrix
 
 variable {F : Type*} [Field F]
 
-theorem diag_ne_zero (γ : GL (Fin 2) F) (h10 : (γ : Matrix (Fin 2) (Fin 2) F) 1 0 = 0) :
-    (γ : Matrix (Fin 2) (Fin 2) F) 0 0 ≠ 0 ∧ (γ : Matrix (Fin 2) (Fin 2) F) 1 1 ≠ 0 := by
-  have hdet : (γ : Matrix (Fin 2) (Fin 2) F).det ≠ 0 := by
-    rw [← Matrix.GeneralLinearGroup.val_det_apply]
-    exact (Matrix.GeneralLinearGroup.det γ).ne_zero
-  rw [Matrix.det_fin_two, h10, mul_zero, sub_zero] at hdet
-  exact ⟨left_ne_zero_of_mul hdet, right_ne_zero_of_mul hdet⟩
-
 theorem eq_of_mul_eq_sq {a b e : F} (h : (X - C a) * (X - C b) = (X - C e) * (X - C e)) : a = e ∧ b = e := by
   have ha := congrArg (Polynomial.eval a) h
   have hb := congrArg (Polynomial.eval b) h

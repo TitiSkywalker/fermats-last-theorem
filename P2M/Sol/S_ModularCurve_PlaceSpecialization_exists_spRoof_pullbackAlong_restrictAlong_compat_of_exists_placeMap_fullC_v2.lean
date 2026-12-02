@@ -156,25 +156,6 @@ theorem pullbackAlong_single_apply_self (w : Place K F') :
       = Place.ramificationIndexAlong φ w := by
   rw [Divisor.pullbackAlong_apply, Finsupp.single_eq_same, mul_one]
 
-theorem pullbackAlong_single_apply_le (v : Place K F) (w : Place K F') :
-    Divisor.pullbackAlong φ hφ (single v 1) w ≤ Place.ramificationIndexAlong φ w := by
-  classical
-  rw [Divisor.pullbackAlong_apply, Finsupp.single_apply]
-  split_ifs
-  · rw [mul_one]
-  · rw [mul_zero]; exact Int.natCast_nonneg _
-
-theorem pullbackAlong_apply_le_mul_sum {E : Divisor K F} (hE : ∀ v, 0 ≤ E v) (w : Place K F') :
-    Divisor.pullbackAlong φ hφ E w
-      ≤ Place.ramificationIndexAlong φ w * ∑ v ∈ E.support, E v := by
-  classical
-  rw [Divisor.pullbackAlong_apply]
-  refine mul_le_mul_of_nonneg_left ?_ (Int.natCast_nonneg _)
-  by_cases hx : w.restrictAlong φ hφ ∈ E.support
-  · exact Finset.single_le_sum (f := fun v => E v) (fun v _ => hE v) hx
-  · rw [Finsupp.notMem_support_iff.mp hx]
-    exact Finset.sum_nonneg fun v _ => hE v
-
 end Along
 
 section Engine

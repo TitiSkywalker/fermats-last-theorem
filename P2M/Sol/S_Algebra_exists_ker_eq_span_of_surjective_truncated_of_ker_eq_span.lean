@@ -240,9 +240,6 @@ theorem lin_add (c c' : Fin n → k) : lin n (c + c') = lin n c + lin n c' := by
 theorem lin_smul (a : k) (c : Fin n → k) : lin n (a • c) = MvPolynomial.C a * lin n c := by
   simp only [lin, Pi.smul_apply, smul_eq_mul, MvPolynomial.C_mul, mul_assoc, Finset.mul_sum]
 
-theorem lin_sub (c c' : Fin n → k) : lin n (c - c') = lin n c - lin n c' := by
-  simp only [lin, Pi.sub_apply, MvPolynomial.C_sub, sub_mul, Finset.sum_sub_distrib]
-
 theorem coeff_single_lin (c : Fin n → k) (j : Fin n) :
     MvPolynomial.coeff (Finsupp.single j 1) (lin n c) = c j := by
   classical

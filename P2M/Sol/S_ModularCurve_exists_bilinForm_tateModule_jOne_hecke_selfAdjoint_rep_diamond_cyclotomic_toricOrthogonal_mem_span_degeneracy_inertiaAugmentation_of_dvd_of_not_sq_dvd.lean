@@ -135,52 +135,6 @@ theorem isPrimitiveRoot_zeta : ∀ k : ℕ, IsPrimitiveRoot (zeta K p k) (p ^ k)
 
 variable {K}
 
-open Classical in
-
-def dlog (k : ℕ) (u : K) : ZMod (p ^ k) :=
-  if h : ∃ i : ℕ, zeta K p k ^ i = u then (h.choose : ZMod (p ^ k)) else 0
-
-theorem zeta_pow_dlog_val {k : ℕ} {u : K} (hu : u ^ p ^ k = 1) :
-    zeta K p k ^ (dlog p k u).val = u := by
-  have h : ∃ i : ℕ, zeta K p k ^ i = u := by
-    obtain ⟨i, -, hi⟩ := (isPrimitiveRoot_zeta K p k).eq_pow_of_pow_eq_one hu
-    exact ⟨i, hi⟩
-  have ho : orderOf (zeta K p k) = p ^ k := (isPrimitiveRoot_zeta K p k).eq_orderOf.symm
-  rw [dlog, dif_pos h, ZMod.val_natCast]
-  conv_rhs => rw [← h.choose_spec, ← pow_mod_orderOf, ho]
-
-theorem dlog_eq_natCast {k c : ℕ} {u : K} (hc : zeta K p k ^ c = u) : dlog p k u = c := by
-  have h : ∃ i : ℕ, zeta K p k ^ i = u := ⟨c, hc⟩
-  have hζ := isPrimitiveRoot_zeta K p k
-  have ho : orderOf (zeta K p k) = p ^ k := hζ.eq_orderOf.symm
-  have hpos : 0 < p ^ k := pow_pos hp.out.pos k
-  rw [dlog, dif_pos h, ZMod.natCast_eq_natCast_iff]
-  show h.choose % p ^ k = c % p ^ k
-  apply hζ.pow_inj (Nat.mod_lt _ hpos) (Nat.mod_lt _ hpos)
-  rw [← ho, pow_mod_orderOf, pow_mod_orderOf, h.choose_spec, hc]
-
-theorem dlog_mul {k : ℕ} {u v : K} (hu : u ^ p ^ k = 1) (hv : v ^ p ^ k = 1) :
-    dlog p k (u * v) = dlog p k u + dlog p k v := by
-  have h := dlog_eq_natCast p (k := k) (u := u * v) (c := (dlog p k u).val + (dlog p k v).val)
-    (by rw [pow_add, zeta_pow_dlog_val p hu, zeta_pow_dlog_val p hv])
-  rw [h, Nat.cast_add, ZMod.natCast_zmod_val, ZMod.natCast_zmod_val]
-
-theorem dlog_pow {k : ℕ} {u : K} (hu : u ^ p ^ k = 1) (c : ℕ) :
-    dlog p k (u ^ c) = c * dlog p k u := by
-  have h := dlog_eq_natCast p (k := k) (u := u ^ c) (c := (dlog p k u).val * c)
-    (by rw [pow_mul, zeta_pow_dlog_val p hu])
-  rw [h, Nat.cast_mul, ZMod.natCast_zmod_val, mul_comm]
-
-theorem eq_one_of_dlog_eq_zero {k : ℕ} {u : K} (hu : u ^ p ^ k = 1) (h : dlog p k u = 0) :
-    u = 1 := by
-  rw [← zeta_pow_dlog_val p hu, h, ZMod.val_zero, pow_zero]
-
-theorem natCast_dlog_succ_val {k : ℕ} {u : K} (hu : u ^ p ^ (k + 1) = 1) :
-    (((dlog p (k + 1) u).val : ℕ) : ZMod (p ^ k)) = dlog p k (u ^ p) := by
-  have h2 : zeta K p k ^ (dlog p (k + 1) u).val = u ^ p := by
-    rw [← zeta_succ_pow K p k, ← pow_mul, mul_comm, pow_mul, zeta_pow_dlog_val p hu]
-  exact (dlog_eq_natCast p h2).symm
-
 end RootTower
 
 section BC
@@ -192,10 +146,6 @@ def BV (P : LinearMap.BilinForm R T) : LinearMap.BilinForm K (K ⊗[R] T) := P.b
 
 theorem BV_tmul (P : LinearMap.BilinForm R T) (c c' : K) (x y : T) :
     BV K P (c ⊗ₜ x) (c' ⊗ₜ y) = (P x y) • (c * c') := rfl
-
-theorem tmul_eq_smul_one_tmul (c : K) (x : T) :
-    c ⊗ₜ[R] x = c • ((1 : K) ⊗ₜ[R] x) := by
-  rw [smul_tmul', smul_eq_mul, mul_one]
 
 theorem BV_adjoint (P : LinearMap.BilinForm R T) (φ φ' : T →ₗ[R] T)
     (h : ∀ x y, P (φ x) y = P x (φ' y)) (v w : K ⊗[R] T) :
@@ -210,21 +160,6 @@ theorem BV_adjoint (P : LinearMap.BilinForm R T) (φ φ' : T →ₗ[R] T)
     | add w w' hw hw' => rw [map_add, map_add, map_add, hw, hw']
   | add v v' hv hv' =>
     rw [map_add, map_add, LinearMap.add_apply, hv, hv', map_add, LinearMap.add_apply]
-
-theorem BV_scale (P : LinearMap.BilinForm R T) (φ : T →ₗ[R] T) (r : R)
-    (h : ∀ x y, P (φ x) (φ y) = r * P x y) (v w : K ⊗[R] T) :
-    BV K P (φ.baseChange K v) (φ.baseChange K w) = algebraMap R K r * BV K P v w := by
-  induction v using TensorProduct.induction_on with
-  | zero => simp only [map_zero, LinearMap.zero_apply, mul_zero]
-  | tmul c x =>
-    induction w using TensorProduct.induction_on with
-    | zero => simp only [map_zero, mul_zero]
-    | tmul c' y =>
-      rw [LinearMap.baseChange_tmul, LinearMap.baseChange_tmul, BV_tmul, BV_tmul, h,
-        Algebra.smul_def, Algebra.smul_def, map_mul, mul_assoc]
-    | add w w' hw hw' => rw [map_add, map_add, map_add, hw, hw', mul_add]
-  | add v v' hv hv' =>
-    rw [map_add, map_add, LinearMap.add_apply, hv, hv', map_add, LinearMap.add_apply, mul_add]
 
 theorem BV_separating {ι : Type*} [Fintype ι] [DecidableEq ι] [IsDomain R]
     (P : LinearMap.BilinForm R T) (b : Module.Basis ι R T)
@@ -293,15 +228,6 @@ theorem BV_separating {ι : Type*} [Fintype ι] [DecidableEq ι] [IsDomain R]
     by_contra hne
     have hc0 : bK.equivFun v ≠ 0 := fun h0 => hne (bK.equivFun.injective (by rw [h0, map_zero]))
     exact hdetK (Matrix.exists_vecMul_eq_zero_iff.mp ⟨_, hc0, hc⟩)
-
-theorem mem_span_one_tmul (v : K ⊗[R] T) :
-    v ∈ Submodule.span K ((fun x : T => (1 : K) ⊗ₜ[R] x) '' Set.univ) := by
-  induction v using TensorProduct.induction_on with
-  | zero => exact Submodule.zero_mem _
-  | tmul c x =>
-    rw [tmul_eq_smul_one_tmul]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, Set.mem_univ _, rfl⟩)
-  | add v w hv hw => exact Submodule.add_mem _ hv hw
 
 end BC
 
@@ -426,17 +352,6 @@ end WeilCycOne
 namespace PiHead
 
 p2m_open "ModularCurve~isCurveOver_x1FunctionFieldBar P2MW.S_ModularCurve_exists_bilinForm_tateModule_jOne_hecke_selfAdjoint_rep_diamond_cyclotomic_toricOrthogonal_mem_span_degeneracy_inertiaAugmentation_of_dvd_of_not_sq_dvd.WeilCycOne"
-
-theorem xHFunctionFieldBar_bot (M : ℕ) :
-    ModularCurve.xHFunctionFieldBar M ⊥ = ModularCurve.x1FunctionFieldBar M := by
-  show ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.xHFunctionFieldC ℚ M ⊥) =
-    ModularCurve.laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.x1FunctionFieldC ℚ M)
-  rw [ModularCurve.xHFunctionFieldC_bot]
-
-theorem hasPrincipalDivisors_x1FunctionFieldBar (M : ℕ) [NeZero M] :
-    AlgebraicCurve.HasPrincipalDivisors (AlgebraicClosure ℚ) ↥(ModularCurve.x1FunctionFieldBar M) := by
-  have h := ModularCurve.hasPrincipalDivisors_xHFunctionFieldBar M ⊥
-  rwa [xHFunctionFieldBar_bot] at h
 
 theorem xHFunctionFieldBar_le_x1FunctionFieldBar (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
     ModularCurve.xHFunctionFieldBar M H ≤ ModularCurve.x1FunctionFieldBar M := by

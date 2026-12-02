@@ -86,14 +86,6 @@ theorem exists_geometricPoint (T : Scheme.{u}) (x : T) :
       T.fromSpecResidueField x, ?_⟩
   exact Scheme.fromSpecResidueField_apply x _
 
-theorem finrank_H0_sectionsOf_eq {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
-    (M : X.Modules) (𝒲 𝒲' : X.TwoAffineOpenCover) :
-    Module.finrank k (𝒲.sectionsOf x M).H0 = Module.finrank k (𝒲'.sectionsOf x M).H0 := by
-  letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M ⊤
-  obtain ⟨e, -⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_H0 𝒲 x M
-  obtain ⟨e', -⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_H0 𝒲' x M
-  exact (e.symm.trans e').finrank_eq
-
 theorem finrank_H1_sectionsOf_eq {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k)) [IsSeparated x]
     (M : X.Modules) (hM : Scheme.Modules.IsInvertible M) (𝒲 𝒲' : X.TwoAffineOpenCover) :
     Module.finrank k (𝒲.sectionsOf x M).H1 = Module.finrank k (𝒲'.sectionsOf x M).H1 := by

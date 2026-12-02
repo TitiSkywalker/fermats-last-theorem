@@ -43,8 +43,6 @@ abbrev AO : Over (Spec (CommRingCat.of k)) := Over.mk f
 
 abbrev T : Scheme.{0} := pullback (pullback.fst f f ≫ f) f
 
-theorem tensor3_left : (AO f ⊗ AO f ⊗ AO f).left = pullback f (pullback.fst f f ≫ f) := rfl
-
 noncomputable def frameIso : T f ≅ (AO f ⊗ AO f ⊗ AO f).left :=
   pullbackSymmetry (pullback.fst f f ≫ f) f
 

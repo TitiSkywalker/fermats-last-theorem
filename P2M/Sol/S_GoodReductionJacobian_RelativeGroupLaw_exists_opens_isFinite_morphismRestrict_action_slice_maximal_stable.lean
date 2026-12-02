@@ -84,15 +84,6 @@ theorem comp_amap {T : Scheme.{u}} (z : T ⟶ pullback (i ≫ f) (j ≫ f)) (t :
   · simp only [GoodReductionJacobian.schemeHomOverComp_coe, RelativeGroupLaw.actionSndPoint_coe, Category.assoc]
     rw [hm_snd]
 
-theorem pairNS_amap {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (n : SchemeHomOver t (i ≫ f))
-    (s : T ⟶ S) (hs : s ≫ j ≫ f = t) :
-    pairNS i j n s hs ≫ amap L i j = (L.mul t (ipt i n) ⟨s ≫ j, hs⟩).1 := by
-  rw [comp_amap L i j (pairNS i j n s hs) t (by rw [← Category.assoc, pairNS_fst, n.2])]
-  apply mul_coe_congr L rfl
-  · simp only [ipt_coe]; rw [pairNS_fst]
-  · show (pairNS i j n s hs ≫ pullback.snd _ _) ≫ j = s ≫ j
-    rw [pairNS_snd]
-
 theorem ipt_mul
     (hi : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)),
       NeronModelInfra.schemeHomOverComp (LN.mul t x y) (⟨i, rfl⟩ : SchemeHomOver (i ≫ f) f) =
@@ -101,13 +92,6 @@ theorem ipt_mul
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (i ≫ f)) :
     ipt i (LN.mul t x y) = L.mul t (ipt i x) (ipt i y) := by
   simp only [ipt_eq_comp]; exact hi t x y
-
-theorem ipt_injective [IsClosedImmersion i] {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
-    (x y : SchemeHomOver t (i ≫ f)) (h : ipt i x = ipt i y) : x = y := by
-  apply Subtype.ext
-  have := congrArg Subtype.val h
-  simp only [ipt_coe] at this
-  exact (cancel_mono i).1 this
 
 end Points
 

@@ -213,8 +213,6 @@ theorem sE_algebraMap_real (r : ℝ) : sE K L F σ (algebraMap ℝ (E K L F) r) 
 def sEa : E K L F →ₐ[ℝ] E K L F :=
   { sE K L F σ with commutes' := sE_algebraMap_real K L F σ }
 
-theorem sEa_apply (z : E K L F) : sEa K L F σ z = sE K L F σ z := rfl
-
 theorem continuous_sE : Continuous (sE K L F σ) :=
   IsModuleTopology.continuous_of_linearMap
     (TensorProduct.RightActions.AlgebraMap.baseChange K L L F σ.toAlgHom).toLinearMap
@@ -266,8 +264,6 @@ theorem trace_sE (z : E K L F) : Algebra.trace ℝ (E K L F) (sE K L F σ z) = A
   rw [← sEe_apply]; exact Algebra.trace_eq_of_algEquiv (sEe K L F σ) z
 
 abbrev sR : ME K L F →+* ME K L F := (sE K L F σ).mapMatrix
-
-theorem sR_apply (X : ME K L F) : sR K L F σ X = X.map (sE K L F σ) := rfl
 
 theorem trace_sR (X : ME K L F) : (sR K L F σ X).trace = sE K L F σ X.trace := by
   rw [RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace]
@@ -672,8 +668,6 @@ def WtoA : W K L F σ δ ≃ₗ[ℝ] Aδ K L F σ δ where
   map_smul' _ _ := rfl
   left_inv _ := rfl
   right_inv _ := rfl
-
-theorem coe_WtoA (x : W K L F σ δ) : ((WtoA K L F σ δ x : Aδ K L F σ δ) : ME K L F) = (x : ME K L F) := rfl
 
 def bA : Module.Basis (Fin (Module.finrank ℝ (W K L F σ δ))) ℝ (Aδ K L F σ δ) := (bW K L F σ δ).map (WtoA K L F σ δ)
 

@@ -34,31 +34,6 @@ theorem img_injective (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
   · exact congrArg Subtype.val h
   · rw [P.2, Q.2]
 
-theorem img_one (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
-    (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
-      (L'.mul t' P Q).1 ≫ g = (L.mul (t' ≫ Spec.map (CommRingCat.ofHom φ)) (img hg P) (img hg Q)).1)
-    {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) :
-    img hg (L'.one t') = L.one (t' ≫ Spec.map (CommRingCat.ofHom φ)) := by
-  set x := img hg (L'.one t') with hx
-  have hxx : L.mul _ x x = x := by
-    apply Subtype.ext
-    rw [hx, ← hg_mul, L'.one_mul]
-    rfl
-  letI := L.pointGroup (t' ≫ Spec.map (CommRingCat.ofHom φ))
-  have h2 : x * x = x * 1 := by rw [mul_one]; exact hxx
-  exact mul_left_cancel h2
-
-theorem eq_one_iff (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
-    (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
-      (L'.mul t' P Q).1 ≫ g = (L.mul (t' ≫ Spec.map (CommRingCat.ofHom φ)) (img hg P) (img hg Q)).1)
-    {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
-    P = L'.one t' ↔ img hg P = L.one (t' ≫ Spec.map (CommRingCat.ofHom φ)) := by
-  constructor
-  · rintro rfl; exact img_one hg L L' hg_mul t'
-  · intro h; exact img_injective hg (h.trans (img_one hg L L' hg_mul t').symm)
-
 theorem img_mul (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
     (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
     (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
@@ -67,27 +42,12 @@ theorem img_mul (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
     img hg (L'.mul t' P Q) = L.mul _ (img hg P) (img hg Q) :=
   Subtype.ext (hg_mul t' P Q)
 
-theorem img_pushPt (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (a : A ⟶ A) (ha : a ≫ f = f) (a' : A' ⟶ A') (ha' : a' ≫ f' = f') (hcomm : a' ≫ g = g ≫ a)
-    {T : Scheme.{0}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' f') :
-    img hg (pushPt a' ha' P) = pushPt a ha (img hg P) := by
-  apply Subtype.ext
-  simp only [img_coe, pushPt, mapPt_coe, Category.assoc, hcomm]
-
 end Square
 
 section TwoSquares
 
 variable {A A' B B' : Scheme.{0}} {fA : A ⟶ Spec (CommRingCat.of S)} {fA' : A' ⟶ Spec (CommRingCat.of S')}
   {fB : B ⟶ Spec (CommRingCat.of S)} {fB' : B' ⟶ Spec (CommRingCat.of S')} {gA : A' ⟶ A} {gB : B' ⟶ B}
-
-theorem img_mapPt (hgA : IsPullback gA fA' fA (Spec.map (CommRingCat.ofHom φ)))
-    (hgB : IsPullback gB fB' fB (Spec.map (CommRingCat.ofHom φ)))
-    (θ : A ⟶ B) (hθ : θ ≫ fB = fA) (θ' : A' ⟶ B') (hθ' : θ' ≫ fB' = fA') (hcomm : θ' ≫ gB = gA ≫ θ)
-    {T : Scheme.{0}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' fA') :
-    img hgB (mapPt θ' hθ' P) = mapPt θ hθ (img hgA P) := by
-  apply Subtype.ext
-  simp only [img_coe, mapPt_coe, Category.assoc, hcomm]
 
 end TwoSquares
 

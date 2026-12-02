@@ -100,14 +100,6 @@ theorem toA_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : Sche
     toA ι ((restrict L ι hone hmul).mul t x y) = L.mul t (toA ι x) (toA ι y) :=
   toA_mulPt L ι hmul t x y
 
-theorem toA_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) :
-    toA ι ((restrict L ι hone hmul).one t) = L.one t :=
-  toA_onePt L ι hone t
-
-theorem toA_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x : SchemeHomOver t (ι ≫ f)) :
-    toA ι ((restrict L ι hone hmul).inv t x) = L.inv t (toA ι x) :=
-  toA_invPt L ι hmul t x
-
 theorem restrict_comm
     (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t f), L.mul t x y = L.mul t y x)
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (x y : SchemeHomOver t (ι ≫ f)) :

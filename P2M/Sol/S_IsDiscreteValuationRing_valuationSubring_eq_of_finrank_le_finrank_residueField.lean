@@ -31,18 +31,6 @@ theorem not_mem_nonunits_of_isUnit {O E : Type*} [CommRing O] [Field E] [Algebra
   have hmem' := (ValuationSubring.coe_mem_nonunits_iff (a := ⟨algebraMap O E ↑u, hOV ↑u⟩)).mp hmem
   exact (IsLocalRing.mem_maximalIdeal _ |>.mp hmem') hunit
 
-theorem inv_not_mem_of_mem_nonunits {E : Type*} [Field E] (V : ValuationSubring E) {x : E}
-    (hx : x ∈ V.nonunits) (hx0 : x ≠ 0) : x⁻¹ ∉ V := by
-  intro hinv
-  rw [ValuationSubring.mem_nonunits_iff] at hx
-  have hle : V.valuation x⁻¹ ≤ 1 := (V.valuation_le_one_iff _).mpr hinv
-  have : V.valuation (x * x⁻¹) < 1 := by
-    rw [map_mul]
-    calc V.valuation x * V.valuation x⁻¹ ≤ V.valuation x * 1 := mul_le_mul_right hle _
-      _ < 1 := by rw [mul_one]; exact hx
-  rw [mul_inv_cancel₀ hx0, map_one] at this
-  exact lt_irrefl _ this
-
 end UniqValAux
 
 set_option synthInstance.maxHeartbeats 1600000 in

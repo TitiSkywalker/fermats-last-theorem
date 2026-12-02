@@ -79,13 +79,6 @@ theorem isUnit_iff_of_iso {X Y : CommRingCat} (e : X ≅ Y) (x : X) : IsUnit (e.
       simpa using this
     rw [← hx]; exact h.map _
   · exact fun h => h.map _
-theorem injective_of_iso {X Y : CommRingCat} (e : X ≅ Y) : Function.Injective e.hom.hom := by
-  intro a b h
-  have ha : e.inv.hom (e.hom.hom a) = a := by
-    have := congrArg (fun φ : X ⟶ X => φ.hom a) e.hom_inv_id; simpa using this
-  have hb : e.inv.hom (e.hom.hom b) = b := by
-    have := congrArg (fun φ : X ⟶ X => φ.hom b) e.hom_inv_id; simpa using this
-  rw [← ha, ← hb, h]
 end BCAsm
 
 set_option maxHeartbeats 16000000 in

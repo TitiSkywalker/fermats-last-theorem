@@ -21,8 +21,6 @@ def R (h : G) : (G → ℂ) →ₗ[ℂ] (G → ℂ) where
 
 theorem R_apply (h : G) (w : G → ℂ) (g : G) : R h w g = w (g * h) := rfl
 
-theorem R_coe (h : G) (w : G → ℂ) : (R h w : G → ℂ) = fun g => w (g * h) := rfl
-
 theorem R_mul (h h' : G) (w : G → ℂ) : R h (R h' w) = R (h * h') w := by
   funext g
   simp only [R_apply, mul_assoc]
@@ -32,12 +30,6 @@ theorem R_one (w : G → ℂ) : R (1 : G) w = w := by
   simp only [R_apply, mul_one]
 
 def cyc (w : G → ℂ) : Submodule ℂ (G → ℂ) := Submodule.span ℂ (Set.range fun h : G => R h w)
-
-theorem range_R_eq (w : G → ℂ) :
-    (Set.range fun h : G => R h w) = Set.range fun h : G => fun g : G => w (g * h) := rfl
-
-theorem cyc_eq (w : G → ℂ) :
-    cyc w = Submodule.span ℂ (Set.range fun h : G => fun g : G => w (g * h)) := rfl
 
 theorem R_mem_cyc (h : G) (w : G → ℂ) : R h w ∈ cyc w := Submodule.subset_span ⟨h, rfl⟩
 
@@ -55,11 +47,6 @@ theorem R_mem_cyc_of_mem {w u : G → ℂ} (h : G) (hu : u ∈ cyc w) : R h u �
   | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
   | smul a x _ hx => rw [map_smul]; exact Submodule.smul_mem _ _ hx
 
-theorem cyc_le_of_mem {w u : G → ℂ} (hu : u ∈ cyc w) : cyc u ≤ cyc w :=
-  Submodule.span_le.mpr (by
-    rintro _ ⟨h, rfl⟩
-    exact R_mem_cyc_of_mem h hu)
-
 section Central
 
 variable (z : G) (hz : ∀ g : G, z * g = g * z)
@@ -67,19 +54,6 @@ include hz
 
 theorem R_comm (h : G) (w : G → ℂ) : R z (R h w) = R h (R z w) := by
   rw [R_mul, R_mul, hz]
-
-theorem pow_R_comm (h : G) (n : ℕ) (w : G → ℂ) : (R z ^ n) (R h w) = R h ((R z ^ n) w) := by
-  induction n generalizing w with
-  | zero => simp
-  | succ n ih =>
-    simp only [pow_succ, Module.End.mul_apply]
-    rw [R_comm z hz, ih]
-
-theorem aeval_R_comm (P : ℂ[X]) (h : G) (w : G → ℂ) :
-    aeval (R z) P (R h w) = R h (aeval (R z) P w) := by
-  rw [aeval_eq_sum_range, LinearMap.sum_apply, LinearMap.sum_apply, map_sum]
-  refine Finset.sum_congr rfl fun n _ => ?_
-  rw [LinearMap.smul_apply, LinearMap.smul_apply, pow_R_comm z hz, map_smul]
 
 end Central
 

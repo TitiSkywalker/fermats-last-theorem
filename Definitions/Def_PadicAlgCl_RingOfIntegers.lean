@@ -16,9 +16,6 @@ variable (K : IntermediateField ℚ_[p] (PadicAlgCl p))
 theorem mem_ringOfIntegers_iff (x : PadicAlgCl p) :
     x ∈ ringOfIntegers p K ↔ IsIntegral ℤ_[p] x ∧ x ∈ K := Iff.rfl
 
-theorem ringOfIntegers_le_integralClosure :
-    ringOfIntegers p K ≤ integralClosure ℤ_[p] (PadicAlgCl p) := inf_le_left
-
 namespace ringOfIntegers
 
 variable {p K}
@@ -103,10 +100,6 @@ theorem not_isUnit_natCast : ¬ IsUnit ((p : ℕ) : ringOfIntegers p K) := by
   rw [hnorm] at hlt
   exact lt_irrefl _ hlt
 
-theorem span_natCast_ne_top : Ideal.span {((p : ℕ) : ringOfIntegers p K)} ≠ ⊤ := by
-  rw [Ne, Ideal.span_singleton_eq_top]
-  exact not_isUnit_natCast p K
-
 theorem apply_coe_eq_of_mem_fixingSubgroup {σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p}
     (hσ : σ ∈ K.fixingSubgroup) (x : ringOfIntegers p K) : σ (x : PadicAlgCl p) = x :=
   (IntermediateField.mem_fixingSubgroup_iff _ _).1 hσ _ (coe_mem x)
@@ -114,10 +107,6 @@ theorem apply_coe_eq_of_mem_fixingSubgroup {σ : PadicAlgCl p ≃ₐ[ℚ_[p]] Pa
 def algEquivOfMemFixingSubgroup (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)
     (hσ : σ ∈ K.fixingSubgroup) : PadicAlgCl p ≃ₐ[ringOfIntegers p K] PadicAlgCl p :=
   AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) fun x => apply_coe_eq_of_mem_fixingSubgroup p K hσ x
-
-theorem algEquivOfMemFixingSubgroup_apply (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)
-    (hσ : σ ∈ K.fixingSubgroup) (x : PadicAlgCl p) :
-    algEquivOfMemFixingSubgroup p K σ hσ x = σ x := rfl
 
 def galToAlgEquiv : K.fixingSubgroup →* (PadicAlgCl p ≃ₐ[ringOfIntegers p K] PadicAlgCl p) where
   toFun σ := algEquivOfMemFixingSubgroup p K σ σ.2
@@ -165,15 +154,6 @@ theorem restrictScalarsRat_apply (τ : PadicAlgCl p ≃ₐ[ringOfIntegers p K] P
 theorem restrictScalarsRat_mem_fixingSubgroup (τ : PadicAlgCl p ≃ₐ[ringOfIntegers p K] PadicAlgCl p) :
     restrictScalarsRat p K τ ∈ K.fixingSubgroup :=
   (IntermediateField.mem_fixingSubgroup_iff _ _).2 fun _ hx => apply_eq_self_of_mem p K τ hx
-
-theorem algEquivOfMemFixingSubgroup_restrictScalarsRat
-    (τ : PadicAlgCl p ≃ₐ[ringOfIntegers p K] PadicAlgCl p) :
-    algEquivOfMemFixingSubgroup p K (restrictScalarsRat p K τ)
-      (restrictScalarsRat_mem_fixingSubgroup p K τ) = τ := AlgEquiv.ext fun _ => rfl
-
-theorem restrictScalarsRat_algEquivOfMemFixingSubgroup (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p)
-    (hσ : σ ∈ K.fixingSubgroup) :
-    restrictScalarsRat p K (algEquivOfMemFixingSubgroup p K σ hσ) = σ := AlgEquiv.ext fun _ => rfl
 
 end ringOfIntegers
 

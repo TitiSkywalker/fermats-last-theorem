@@ -63,9 +63,6 @@ noncomputable def appTopLinear {M N : X.Modules} (φ : M ⟶ N) :
       show φ.app ⊤ ((algebraMap K Γ(X, ⊤) k) • v) = (algebraMap K Γ(X, ⊤) k) • φ.app ⊤ v
       exact Scheme.Modules.Hom.app_smul φ _ v }
 
-theorem appTopLinear_apply {M N : X.Modules} (φ : M ⟶ N) (v : Γ(M, ⊤)) :
-    appTopLinear x φ v = φ.app ⊤ v := rfl
-
 noncomputable def isoSections {M N : X.Modules} (e : M ≅ N) :
     letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M ⊤
     letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x N ⊤

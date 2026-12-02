@@ -60,9 +60,6 @@ def φ : K₀ t →+* K L t := (coeffEmb L).restrict _ _ fun _ hx => coeffEmb_me
 def ψ (ht : t ∈ F₀) : E₀ F₀ t ht →+* E L F₀ t ht :=
   (coeffEmb L).restrict _ _ fun _ hx => coeffEmb_mem_laurentBaseChange L ((mem_extendScalars _).mp hx)
 
-theorem coe_φ (x : K₀ t) : (φ L x : LaurentSeries L) = coeffEmb L x := rfl
-theorem coe_ψ (ht : t ∈ F₀) (x : E₀ F₀ t ht) : (ψ L ht x : LaurentSeries L) = coeffEmb L x := rfl
-
 theorem ψ_compat (ht : t ∈ F₀) :
     (algebraMap (K L t) (E L F₀ t ht)).comp (φ L) = (ψ L ht).comp (algebraMap (K₀ t) (E₀ F₀ t ht)) := by
   apply RingHom.ext
@@ -76,8 +73,6 @@ theorem isAlgebraic_coeffEmb (ht : t ∈ F₀) [FiniteDimensional (K₀ t) (E₀
   have h2 := h1.map_of_comp_eq (φ L) (ψ L ht) (ψ_compat L ht)
   have h3 : IsIntegral (K L t) ((ψ L ht ⟨f, (mem_extendScalars _).mpr hf⟩ : E L F₀ t ht) : LaurentSeries L) := h2.algebraMap
   exact h3.isAlgebraic
-
-theorem laurentBaseChange_eq_adjoin : laurentBaseChange L F₀ = IntermediateField.adjoin L (coeffEmb L '' (F₀ : Set (LaurentSeries ℚ))) := rfl
 
 theorem restrictScalars_adjoin_K (ht : t ∈ F₀) :
     (IntermediateField.adjoin (K L t) (coeffEmb L '' (F₀ : Set (LaurentSeries ℚ)))).restrictScalars L
@@ -302,12 +297,6 @@ end TransportDev
 namespace TransportRows
 
 open TransportDev
-
-theorem relfinrank_laurentBaseChange (L : Type*) [Field L] [Algebra ℚ L]
-    (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) (t : LaurentSeries ℚ) (ht : t ∈ F₀) (htr : Transcendental ℚ t) :
-    IntermediateField.relfinrank (IntermediateField.adjoin L ({coeffEmb L t} : Set (LaurentSeries L))) (laurentBaseChange L F₀)
-      = IntermediateField.relfinrank (IntermediateField.adjoin ℚ ({t} : Set (LaurentSeries ℚ))) F₀ :=
-  relfinrank_eq L ht htr
 
 theorem relfinrank_laurentBaseChange_full (L : Type*) [Field L] [Algebra ℚ L] (N : ℕ) [NeZero N] :
     IntermediateField.relfinrank (IntermediateField.adjoin L ({coeffEmb L jq} : Set (LaurentSeries L)))

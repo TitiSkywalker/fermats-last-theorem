@@ -132,16 +132,6 @@ theorem hasSum_etaProduct (a b c e : ℕ) (he : a + 2 * b + 4 * c = 24 * e) (z :
   rw [← qParam24_prefactor (z : ℂ) a b c e he]
   ring
 
-theorem qExpansion_coeff_eq {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 4) k) (a b c e : ℕ)
-    (he : a + 2 * b + 4 * c = 24 * e)
-    (hf : ∀ z : UpperHalfPlane, f z = ModularForm.eta (z : ℂ) ^ a * ModularForm.eta (2 * (z : ℂ)) ^ b *
-      ModularForm.eta (4 * (z : ℂ)) ^ c) (m : ℕ) :
-    (UpperHalfPlane.qExpansion 1 f).coeff m = ((PowerSeries.coeff m (S a b c e) : ℤ) : ℂ) := by
-  symm
-  refine ModularFormClass.qExpansion_coeff_unique one_pos (one_mem_strictPeriods_Gamma0 4) (f := f)
-    (c := fun m => ((PowerSeries.coeff m (S a b c e) : ℤ) : ℂ)) (fun τ => ?_) m
-  simpa only [smul_eq_mul, hf] using hasSum_etaProduct a b c e he τ
-
 def Rep (N : ℕ) (L : List ℤ) (F : PowerSeries ℤ) : Prop := ∀ m, m < N → L.getD m 0 = PowerSeries.coeff m F
 
 def oneL (N : ℕ) : List ℤ := (List.range N).map fun m => if m = 0 then 1 else 0
@@ -271,12 +261,6 @@ theorem Rep.etaProd (N : ℕ) : Rep N (etaL N) etaProd := by
   have hr : Finset.range N = (List.range N).toFinset := by ext; simp
   rw [coeff_etaProd_eq_coeff_prod N m hm, hr, List.prod_toFinset _ List.nodup_range]
   exact h' m hm
-
-theorem Rep.S (N a b c e : ℕ) :
-    Rep N (mulL N (XpowL N e) (mulL N (mulL N (powL N (etaL N) a) (expandL N 2 (powL N (etaL N) b)))
-      (expandL N 4 (powL N (etaL N) c)))) (S a b c e) :=
-  (Rep.Xpow N e).mul ((((Rep.etaProd N).pow a).mul (Rep.expand two_ne_zero ((Rep.etaProd N).pow b))).mul
-    (Rep.expand (by norm_num) ((Rep.etaProd N).pow c)))
 
 end ARails
 p2m_reactivate "P2MW.S_ModularForm_E4_mul_etaProduct_eq.ModularCurve.ARails"

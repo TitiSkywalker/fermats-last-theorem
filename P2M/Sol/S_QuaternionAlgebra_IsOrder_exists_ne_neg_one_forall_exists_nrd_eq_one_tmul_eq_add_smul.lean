@@ -42,15 +42,6 @@ theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
   rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
     ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
 
-theorem intCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℤ) :
-    (z : 𝓞 ℚ) ∈ w.asIdeal ↔ (pgen w : ℤ) ∣ z := by
-  rw [Int.natCast_dvd, ← natCast_mem_asIdeal_iff]
-  rcases Int.natAbs_eq z with h | h
-  · conv_lhs => rw [h]
-    simp
-  · conv_lhs => rw [h]
-    simp
-
 theorem asIdeal_eq_span_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.asIdeal = Ideal.span {((pgen w : ℕ) : 𝓞 ℚ)} := by
   set e := Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)
@@ -83,26 +74,12 @@ theorem valuation_natCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) {
   refine (HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w) (r := (n : 𝓞 ℚ))).2 ?_
   rwa [natCast_mem_asIdeal_iff]
 
-theorem valuation_intCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) {z : ℤ}
-    (hz : ¬ (pgen w : ℤ) ∣ z) : w.valuation ℚ (z : ℚ) = 1 := by
-  rw [show (z : ℚ) = algebraMap (𝓞 ℚ) ℚ z from (map_intCast _ _).symm]
-  refine (HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w) (r := (z : 𝓞 ℚ))).2 ?_
-  rwa [intCast_mem_asIdeal_iff]
-
 theorem valuation_intCast_le_one (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℤ) : w.valuation ℚ (z : ℚ) ≤ 1 := by
   rw [show (z : ℚ) = algebraMap (𝓞 ℚ) ℚ z from (map_intCast _ _).symm]
   exact HeightOneSpectrum.valuation_le_one w _
 
-theorem valuation_natCast_le_one (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) : w.valuation ℚ (n : ℚ) ≤ 1 := by
-  exact_mod_cast valuation_intCast_le_one w n
-
 theorem mem_integers_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
     x ∈ w.adicCompletionIntegers ℚ ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
-
-theorem natCast_adicCompletion_ne_zero (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : n ≠ 0) :
-    (n : w.adicCompletion ℚ) ≠ 0 := by
-  rw [show (n : w.adicCompletion ℚ) = algebraMap ℚ (w.adicCompletion ℚ) (n : ℚ) from (map_natCast _ _).symm]
-  exact (map_ne_zero_iff _ (algebraMap ℚ (w.adicCompletion ℚ)).injective).2 (Nat.cast_ne_zero.2 hn)
 
 theorem inv_natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : ¬ pgen w ∣ n) :
     (algebraMap ℚ (w.adicCompletion ℚ) ((n : ℚ)⁻¹)) ∈ w.adicCompletionIntegers ℚ := by
@@ -125,11 +102,6 @@ abbrev cst (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) : w.adicCompletion ℚ :
 
 def hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : ℍ[w.adicCompletion ℚ, cst w a, cst w b] :=
   ⟨cst w x.re, cst w x.imI, cst w x.imJ, cst w x.imK⟩
-
-theorem nrd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
-    QuaternionAlgebra.nrd (hatQ w x) = cst w (QuaternionAlgebra.nrd x) := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul, map_pow]
 
 def IsCoord (a b : ℚ) (w : HeightOneSpectrum (𝓞 ℚ))
     (φ : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+*
@@ -181,19 +153,6 @@ theorem tmul_mem_localBox {z : ℍ[ℚ, a, b]} (hz : z ∈ O) (w : HeightOneSpec
     {c : w.adicCompletion ℚ} (hc : c ∈ w.adicCompletionIntegers ℚ) :
     z ⊗ₜ[ℚ] c ∈ Submodule.localBox O w :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
-
-theorem smul_mem_localBox (w : HeightOneSpectrum (𝓞 ℚ)) {r : ℚ}
-    (hr : cst w r ∈ w.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ} (hx : x ∈ Submodule.localBox O w) :
-    r • x ∈ Submodule.localBox O w := by
-  induction hx using AddSubgroup.closure_induction with
-  | mem x' hx' =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hx'
-    rw [TensorProduct.smul_tmul', TensorProduct.smul_tmul, Algebra.smul_def]
-    exact tmul_mem_localBox hz w (mul_mem hr hc)
-  | zero => rw [smul_zero]; exact AddSubgroup.zero_mem _
-  | add u u' _ _ hu hu' => rw [smul_add]; exact AddSubgroup.add_mem _ hu hu'
-  | neg u _ hu => rw [smul_neg]; exact AddSubgroup.neg_mem _ hu
 
 theorem exists_natCast_smul_mem_of_mem_span (Λ : Submodule ℤ ℍ[ℚ, a, b]) {y : ℍ[ℚ, a, b]}
     (hy : y ∈ Submodule.span ℚ (Λ : Set ℍ[ℚ, a, b])) : ∃ n : ℕ, n ≠ 0 ∧ (n : ℚ) • y ∈ Λ := by

@@ -21,11 +21,6 @@ theorem hom_Spec_ext (S : Scheme.{0}) (B : CommRingCat.{0}) (f g : S ⟶ Spec B)
     (h : (Scheme.ΓSpecIso B).inv ≫ f.appTop = (Scheme.ΓSpecIso B).inv ≫ g.appTop) : f = g :=
   ext_of_isAffine ((cancel_epi (Scheme.ΓSpecIso B).inv).mp h)
 
-theorem eq_homSpecOf (S : Scheme.{0}) (B : CommRingCat.{0}) (f : S ⟶ Spec B) :
-    f = homSpecOf S B ((Scheme.ΓSpecIso B).inv ≫ f.appTop) := by
-  apply ext_of_isAffine
-  rw [homSpecOf_appTop, Iso.hom_inv_id_assoc]
-
 noncomputable def secOf {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (w : (↑V : Scheme.{0}) ⟶ Spec B) :
     B →+* Γ(Z, V) :=
   ((Scheme.ΓSpecIso B).inv ≫ w.appTop ≫ V.topIso.hom).hom

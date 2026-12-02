@@ -31,8 +31,6 @@ private abbrev _root_.Q1WtOneProj.rot (θ : ℝ) : GL (Fin 2) ℝ :=
         exact one_ne_zero)
 
 p2m_export "Q1WtOneProj" "rot"
-theorem rot_eq_R (θ : ℝ) : rot θ = R (Real.cos θ) (Real.sin θ) (Real.cos_sq_add_sin_sq θ) := rfl
-
 abbrev eps : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(1 : ℝ), 0; 0, -1] (by simp [Matrix.det_fin_two_of])
 
@@ -367,9 +365,6 @@ theorem num_uform (u : ℂ) (hu : u ≠ 0) :
   unfold Nf; field_simp
 
 end Mobius
-
-theorem norm_exp_mul_I_sq (θ : ℝ) : ‖cexp (θ * Complex.I) ^ 2‖ = 1 := by
-  rw [norm_pow, Complex.norm_exp_ofReal_mul_I, one_pow]
 
 theorem exp_sq_eq_circleMap (θ : ℝ) : cexp (θ * Complex.I) ^ 2 = circleMap 0 1 (2 * θ) := by
   rw [circleMap, ← Complex.exp_nat_mul]; push_cast; ring_nf

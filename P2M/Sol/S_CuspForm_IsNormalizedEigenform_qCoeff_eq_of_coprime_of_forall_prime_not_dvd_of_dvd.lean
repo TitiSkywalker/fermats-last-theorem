@@ -35,10 +35,6 @@ def qCoeffLin (M n : ℕ) [NeZero M] : CuspForm (CongruenceSubgroup.Gamma0 M) 2 
 theorem qCoeffLin_apply (M n : ℕ) [NeZero M] (G : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
     qCoeffLin M n G = ModularFormClass.qCoeff G n := rfl
 
-theorem qCoeff_zero' (M n : ℕ) [NeZero M] :
-    ModularFormClass.qCoeff (0 : CuspForm (CongruenceSubgroup.Gamma0 M) 2) n = 0 := by
-  rw [← qCoeffLin_apply, map_zero]
-
 theorem qCoeff_sub_smul {M : ℕ} [NeZero M] (A B : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (c : ℂ)
     (n : ℕ) : ModularFormClass.qCoeff (⇑(A - c • B)) n
       = ModularFormClass.qCoeff (⇑A) n - c * ModularFormClass.qCoeff (⇑B) n := by

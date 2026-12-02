@@ -45,7 +45,6 @@ variable {F : Type*} [Field F] [Algebra ℂ F] [TopologicalSpace (Place ℂ F)]
 
 private def _root_.AlgebraicCurve.Cell.U (C : Cell F) : Set ℂ := C.ζ.target
 p2m_export "AlgebraicCurve.Cell" "U"
-theorem hU (C : Cell F) : IsOpen C.U := C.ζ.open_target
 private theorem _root_.AlgebraicCurve.Cell.hKU (C : Cell F) : C.R.K ⊆ C.U := C.hKt
 p2m_export "AlgebraicCurve.Cell" "hKU"
 private theorem _root_.AlgebraicCurve.Cell.hUt (C : Cell F) : C.U ⊆ C.ζ.target := fun _ h => h
@@ -269,8 +268,6 @@ theorem loop_mem_K (R : AlgebraicCurve.RadialRegion) (s : ℝ) : R.loop s ∈ R.
 
 theorem arc_lt (R : AlgebraicCurve.RadialRegion) (k : Fin R.N) : R.φs k.castSucc < R.φs k.succ :=
   R.hmono Fin.castSucc_lt_succ
-
-noncomputable abbrev gθ (C : AlgebraicCurve.Cell F) (θ : Ω[F⁄ℂ]) (s : ℝ) : ℂ := C.bdryIntegrand θ s
 
 theorem bdry_mem (C : AlgebraicCurve.Cell F) (s : ℝ) :
     C.bdry s ∈ C.ζ.source ∧ C.ζ (C.bdry s) = C.R.loop s := by
@@ -1471,34 +1468,6 @@ theorem eq_of_mem_interior' {x : Place ℂ F} {C D : 𝒟.ιC} (hC : x ∈ (𝒟
     exact ⟨z, Kint_subset_K _ hz, rfl⟩
   obtain ⟨k, hk⟩ := exists_mem_arc_of_ne 𝒟 hD hxC hDC
   exact not_mem_interior_of_mem_arc 𝒟 hk C hC
-
-omit [IsCurveOver ℂ F] [Algebra.EssFiniteType ℂ F] [T2Space (Place ℂ F)]
-  [IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F)] [Fintype κ] in
-theorem cellOf_eq_of_mem_interior' {x : Place ℂ F} {C : 𝒟.ιC} (hC : x ∈ (𝒟.cell C).interior') :
-    cellOf 𝒟 x = C :=
-  eq_of_mem_interior' hC (mem_cellOf 𝒟 x)
-
-omit [IsCurveOver ℂ F] [Algebra.EssFiniteType ℂ F] [T2Space (Place ℂ F)]
-  [IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F)] [Fintype κ] in
-open scoped Classical in
-
-theorem sum_cells_collapse (S : Finset (Place ℂ F)) (hS : ∀ v ∈ S, ∃ C : 𝒟.ιC, v ∈ (𝒟.cell C).interior')
-    (f : 𝒟.ιC → Place ℂ F → ℂ) :
-    ∑ C : 𝒟.ιC, ∑ v ∈ S.filter (fun v => v ∈ (𝒟.cell C).interior'), f C v =
-      ∑ v ∈ S, f (cellOf 𝒟 v) v := by
-  classical
-  simp_rw [Finset.sum_filter]
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun v hv => ?_
-  obtain ⟨C, hC⟩ := hS v hv
-  have hcv : cellOf 𝒟 v = C := cellOf_eq_of_mem_interior' hC
-  have hiff : ∀ D : 𝒟.ιC, v ∈ (𝒟.cell D).interior' ↔ D = C :=
-    fun D => ⟨fun hD => eq_of_mem_interior' hC (by
-        obtain ⟨z, hz, rfl⟩ := hD
-        exact ⟨z, Kint_subset_K _ hz, rfl⟩),
-      fun h => h ▸ hC⟩
-  simp_rw [hiff]
-  simp [Finset.sum_ite_eq', hcv]
 
 variable {η : κ → Ω[F⁄ℂ]} {V : 𝒟.ιC → Set ℂ} {Ψ : κ → 𝒟.ιC → ℂ → ℂ}
 

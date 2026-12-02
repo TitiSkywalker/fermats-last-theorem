@@ -66,18 +66,6 @@ def invariantIntermediateField [IsDomain M] : IntermediateField K (FractionRing 
 
 def invariantField [IsDomain M] : Subfield (FractionRing M) := (invariantIntermediateField K G M).toSubfield
 
-theorem mem_invariantField_iff [IsDomain M] (x : FractionRing M) :
-    x ∈ invariantField K G M ↔ ∀ g : G, g • x = x := Iff.rfl
-
-theorem mem_invariantIntermediateField_iff [IsDomain M] (x : FractionRing M) :
-    x ∈ invariantIntermediateField K G M ↔ ∀ g : G, g • x = x := Iff.rfl
-
-theorem invariantField_eq_fixedPoints [IsDomain M] :
-    invariantField K G M = FixedPoints.subfield G (FractionRing M) := rfl
-
-theorem coe_invariantIntermediateField [IsDomain M] :
-    (invariantIntermediateField K G M : Set (FractionRing M)) = invariantField K G M := rfl
-
 instance invariantFieldAlgebra [IsDomain M] : Algebra K ↥(invariantField K G M) :=
   (invariantIntermediateField K G M).algebra
 
@@ -103,57 +91,8 @@ theorem algebraMap_invariantFieldOf_coe [IsDomain M] (Γ : Subgroup G) (c : K) :
     ((algebraMap K ↥(invariantFieldOf K G M Γ) c : ↥(invariantFieldOf K G M Γ)) : FractionRing M) =
       algebraMap K (FractionRing M) c := rfl
 
-theorem invariantFieldOf_top [IsDomain M] : invariantFieldOf K G M ⊤ = invariantField K G M :=
-  Subfield.ext fun _ => ⟨fun h g => h g trivial, fun h g _ => h g⟩
-
-theorem algebraMap_invariantField_coe [IsDomain M] (c : K) :
-    ((algebraMap K ↥(invariantField K G M) c : ↥(invariantField K G M)) : FractionRing M) =
-      algebraMap K (FractionRing M) c := rfl
-
 theorem invariantFieldOf_mono_of_le [IsDomain M] {Γ Γ' : Subgroup G} (h : Γ' ≤ Γ) :
     invariantFieldOf K G M Γ ≤ invariantFieldOf K G M Γ' := fun _ hx γ hγ => hx γ (h hγ)
-
-theorem invariantField_le_invariantFieldOf [IsDomain M] (Γ : Subgroup G) :
-    invariantField K G M ≤ invariantFieldOf K G M Γ := fun _ hx γ _ => hx γ
-
-def residualActRingEquiv [IsDomain M] (N : Subgroup G) [hN : N.Normal] (g : G) :
-    ↥(invariantFieldOf K G M N) ≃+* ↥(invariantFieldOf K G M N) where
-  toFun x := ⟨g • (x : FractionRing M), fun n hn => by
-    rw [← mul_smul, show n * g = g * (g⁻¹ * n * g) from by group, mul_smul]
-    congr 1
-    exact x.2 (g⁻¹ * n * g) (by simpa using hN.conj_mem n hn g⁻¹)⟩
-  invFun x := ⟨g⁻¹ • (x : FractionRing M), fun n hn => by
-    rw [← mul_smul, show n * g⁻¹ = g⁻¹ * (g * n * g⁻¹) from by group, mul_smul]
-    congr 1
-    exact x.2 (g * n * g⁻¹) (hN.conj_mem n hn g)⟩
-  left_inv x := Subtype.ext (inv_smul_smul g (x : FractionRing M))
-  right_inv x := Subtype.ext (smul_inv_smul g (x : FractionRing M))
-  map_mul' x y := Subtype.ext (smul_mul' g (x : FractionRing M) y)
-  map_add' x y := Subtype.ext (smul_add g (x : FractionRing M) y)
-
-theorem coe_residualActRingEquiv [IsDomain M] (N : Subgroup G) [N.Normal] (g : G) (x : ↥(invariantFieldOf K G M N)) :
-    ((residualActRingEquiv K G M N g x : ↥(invariantFieldOf K G M N)) : FractionRing M) =
-      g • (x : FractionRing M) := rfl
-
-def residualAct [IsDomain M] (N : Subgroup G) [N.Normal] :
-    G →* (↥(invariantFieldOf K G M N) ≃ₐ[K] ↥(invariantFieldOf K G M N)) where
-  toFun g := AlgEquiv.ofRingEquiv (f := residualActRingEquiv K G M N g) (fun c => Subtype.ext (by
-    rw [coe_residualActRingEquiv]
-    exact smul_algebraMap_const K G M g c))
-  map_one' := AlgEquiv.ext fun x => Subtype.ext (one_smul G (x : FractionRing M))
-  map_mul' g h := AlgEquiv.ext fun x => Subtype.ext (mul_smul g h (x : FractionRing M))
-
-theorem coe_residualAct [IsDomain M] (N : Subgroup G) [N.Normal] (g : G) (x : ↥(invariantFieldOf K G M N)) :
-    ((residualAct K G M N g x : ↥(invariantFieldOf K G M N)) : FractionRing M) = g • (x : FractionRing M) := rfl
-
-theorem residualAct_eq_one_of_mem [IsDomain M] (N : Subgroup G) [N.Normal] {g : G} (hg : g ∈ N) :
-    residualAct K G M N g = 1 :=
-  AlgEquiv.ext fun x => Subtype.ext (x.2 g hg)
-
-theorem mem_invariantField_iff_forall_residualAct [IsDomain M] (N : Subgroup G) [N.Normal]
-    (x : ↥(invariantFieldOf K G M N)) :
-    (x : FractionRing M) ∈ invariantField K G M ↔ ∀ g : G, residualAct K G M N g x = x :=
-  ⟨fun h g => Subtype.ext (h g), fun h g => congrArg Subtype.val (h g)⟩
 
 structure AmbientSemilinearAut where
 
@@ -260,13 +199,6 @@ def coeffAct [IsDomain M] (s : AmbientSemilinearAut K G M) : AlgebraicCurve.Semi
     show s.fracMap (algebraMap K (FractionRing M) c) = ((algebraMap K ↥(invariantField K G M) (s.base c) : _) : FractionRing M)
     rw [fracMap_algebraMap_const]; rfl)⟩
 
-theorem coeffAct_baseAut [IsDomain M] (s : AmbientSemilinearAut K G M) :
-    AlgebraicCurve.SemilinearAut.baseAut (coeffAct s) = s.base := rfl
-
-theorem coe_coeffAct_toRingAut [IsDomain M] (s : AmbientSemilinearAut K G M) (x : ↥(invariantField K G M)) :
-    ((AlgebraicCurve.SemilinearAut.toRingAut (coeffAct s) x : ↥(invariantField K G M)) : FractionRing M) =
-      s.fracMap (x : FractionRing M) := rfl
-
 def coeffActHom [IsDomain M] : AmbientSemilinearAut K G M →* AlgebraicCurve.SemilinearAut K ↥(invariantField K G M) where
   toFun := coeffAct
   map_one' := Subtype.ext (Prod.ext (RingEquiv.ext fun x => Subtype.ext (by
@@ -277,18 +209,6 @@ def coeffActHom [IsDomain M] : AmbientSemilinearAut K G M →* AlgebraicCurve.Se
     rw [fracMap_mul]; rfl)) rfl)
 
 @[simp] theorem coeffActHom_apply [IsDomain M] (s : AmbientSemilinearAut K G M) : coeffActHom s = coeffAct s := rfl
-
-theorem coeffAct_comm_smul [IsDomain M] (s : AmbientSemilinearAut K G M) (g : G) (x : ↥(invariantField K G M)) :
-    ((AlgebraicCurve.SemilinearAut.toRingAut (coeffAct s) x : ↥(invariantField K G M)) : FractionRing M) =
-      s.fracMap (x : FractionRing M) ∧
-    s.fracMap (g • (x : FractionRing M)) = g • s.fracMap (x : FractionRing M) :=
-  ⟨rfl, fracMap_smul s g x⟩
-
-theorem fracMap_comm_residualAct [IsDomain M] (s : AmbientSemilinearAut K G M) (N : Subgroup G) [N.Normal] (g : G)
-    (x : ↥(invariantFieldOf K G M N)) :
-    s.fracMap ((residualAct K G M N g x : ↥(invariantFieldOf K G M N)) : FractionRing M) =
-      g • s.fracMap (x : FractionRing M) := by
-  rw [coe_residualAct, fracMap_smul]
 
 def invMapOf [IsDomain M] (Γ : Subgroup G) (s : AmbientSemilinearAut K G M) :
     ↥(invariantFieldOf K G M Γ) ≃+* ↥(invariantFieldOf K G M Γ) where
@@ -311,9 +231,6 @@ def coeffActOf [IsDomain M] (Γ : Subgroup G) (s : AmbientSemilinearAut K G M) :
       ((algebraMap K ↥(invariantFieldOf K G M Γ) (s.base c) : _) : FractionRing M)
     rw [fracMap_algebraMap_const]; rfl)⟩
 
-theorem coeffActOf_baseAut [IsDomain M] (Γ : Subgroup G) (s : AmbientSemilinearAut K G M) :
-    AlgebraicCurve.SemilinearAut.baseAut (coeffActOf Γ s) = s.base := rfl
-
 theorem coe_coeffActOf_toRingAut [IsDomain M] (Γ : Subgroup G) (s : AmbientSemilinearAut K G M)
     (x : ↥(invariantFieldOf K G M Γ)) :
     ((AlgebraicCurve.SemilinearAut.toRingAut (coeffActOf Γ s) x : ↥(invariantFieldOf K G M Γ)) : FractionRing M) =
@@ -332,13 +249,6 @@ def coeffActOfHom [IsDomain M] (Γ : Subgroup G) :
 @[simp] theorem coeffActOfHom_apply [IsDomain M] (Γ : Subgroup G) (s : AmbientSemilinearAut K G M) :
     coeffActOfHom Γ s = coeffActOf Γ s := rfl
 
-theorem coeffActOf_comm_residualAct [IsDomain M] (N : Subgroup G) [N.Normal] (s : AmbientSemilinearAut K G M) (g : G)
-    (x : ↥(invariantFieldOf K G M N)) :
-    AlgebraicCurve.SemilinearAut.toRingAut (coeffActOf N s) (residualAct K G M N g x) =
-      residualAct K G M N g (AlgebraicCurve.SemilinearAut.toRingAut (coeffActOf N s) x) :=
-  Subtype.ext (by
-    rw [coe_coeffActOf_toRingAut, coe_residualAct, coe_residualAct, coe_coeffActOf_toRingAut, fracMap_smul])
-
 end Coeff
 
 end AmbientSemilinearAut
@@ -350,24 +260,7 @@ section MumfordLayer
 variable (K : Type) [Field K] (G : Type) [Group G] (M : Type) [CommRing M] [IsDomain M] [Algebra K M]
 variable [MulSemiringAction G M] [SMulCommClass G K M]
 
-abbrev mumfordField : Subfield (FractionRing M) := invariantField K G M
-
 variable {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) (w₀ : W)
-
-def HasTypeExchanger : Prop := ∃ g : G, g ∉ typePreserving G 𝒯 w₀
-
-abbrev mumfordFieldPlus : Subfield (FractionRing M) := invariantFieldOf K G M (typePreserving G 𝒯 w₀)
-
-theorem mumfordField_le_mumfordFieldPlus : mumfordField K G M ≤ mumfordFieldPlus K G M 𝒯 w₀ :=
-  invariantField_le_invariantFieldOf K G M _
-
-abbrev exchangerAct [(typePreserving G 𝒯 w₀).Normal] :
-    G →* (↥(mumfordFieldPlus K G M 𝒯 w₀) ≃ₐ[K] ↥(mumfordFieldPlus K G M 𝒯 w₀)) :=
-  residualAct K G M (typePreserving G 𝒯 w₀)
-
-theorem exchangerAct_eq_one_of_mem [(typePreserving G 𝒯 w₀).Normal] {g : G} (hg : g ∈ typePreserving G 𝒯 w₀) :
-    exchangerAct K G M 𝒯 w₀ g = 1 :=
-  residualAct_eq_one_of_mem K G M _ hg
 
 end MumfordLayer
 

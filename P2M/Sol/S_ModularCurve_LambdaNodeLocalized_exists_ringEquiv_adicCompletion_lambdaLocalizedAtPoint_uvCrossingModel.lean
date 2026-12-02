@@ -66,8 +66,6 @@ def evHom : MvPolynomial (Fin 2) ↥(coeffSubring A K) →+* ↥(R₀ q A red a 
   (lambdaEval q (coeffSubring A K)).codRestrict (R₀ q A red a K)
     (lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) a (a ^ q))
 
-theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A red a K p = ev q A red a K p := rfl
-
 def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
   (evHom q A red a K).comp MvPolynomial.C
 
@@ -142,33 +140,6 @@ theorem stepA_dvr (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fa
     apply this
     rw [map_natCast, CharP.cast_eq_zero]
   · exact h
-
-theorem stepA_uniformizer (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fact q.Prime] [CharP k q]
-    [FiniteDimensional ℚ K] :
-    ∃ ϖ : ↥(coeffSubring A K), Irreducible ϖ ∧ (∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d) ∧
-      ∃ (e : ℕ) (ε : ↥(coeffSubring A K)), 1 ≤ e ∧ IsUnit ε ∧ ((q : ℕ) : ↥(coeffSubring A K)) = ϖ ^ e * ε := by
-  classical
-  haveI := stepA_dvr red K q
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible ↥(coeffSubring A K)
-  have hker : ∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d := by
-    intro c
-    have h1 : redRestrict red K c = 0 ↔ ¬ IsUnit c := by
-      rw [isUnit_coeffSubring_iff red K q c, not_not]
-    rw [h1, ← mem_nonunits_iff, ← IsLocalRing.mem_maximalIdeal, hϖ.maximalIdeal_eq, Ideal.mem_span_singleton]
-    exact Iff.rfl
-  refine ⟨ϖ, hϖ, hker, ?_⟩
-  have hq0 : ((q : ℕ) : ↥(coeffSubring A K)) ≠ 0 := by
-    intro h
-    have := congrArg (fun z : ↥(coeffSubring A K) => (z : Qb)) h
-    push_cast at this
-    exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-  obtain ⟨n, u, hn⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hq0 hϖ
-  refine ⟨n, u, ?_, u.isUnit, by rw [hn, mul_comm]⟩
-  by_contra hlt
-  have hn0 : n = 0 := by omega
-  rw [hn0, pow_zero, mul_one] at hn
-  have hu : IsUnit ((q : ℕ) : ↥(coeffSubring A K)) := hn ▸ u.isUnit
-  exact ((isUnit_coeffSubring_iff red K q _).mp hu) (by rw [map_natCast, CharP.cast_eq_zero])
 
 end RedLemmas
 

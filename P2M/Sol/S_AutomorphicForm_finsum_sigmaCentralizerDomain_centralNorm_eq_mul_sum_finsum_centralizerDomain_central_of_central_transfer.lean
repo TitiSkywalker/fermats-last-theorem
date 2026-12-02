@@ -277,9 +277,6 @@ theorem eq_scalar_of_isConj {γ : GL (Fin 2) K} {b : Kˣ} (h : IsConj γ (sc b))
   calc γ = c⁻¹ * (c * γ * c⁻¹) * c := by group
     _ = sc b := by rw [hc, conj_scalar]
 
-theorem det_scalar_two (b : Kˣ) : Matrix.GeneralLinearGroup.det (sc b) = b ^ 2 := by
-  rw [Matrix.GeneralLinearGroup.det_scalar, Fintype.card_fin]
-
 end GL2
 
 section Enum
@@ -407,33 +404,6 @@ theorem exists_rel_of_norm_eq_mul (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgrou
     exact scalar_mul_comm _ _
   obtain ⟨h, hh⟩ := LT.TwistedNorm.exists_eq_sigmaConj_of_sigmaNormPow_eq_of_forall_mem_zpowers hgen hN
   exact ⟨h, by rw [hh, conj_scalar_mul]⟩
-
-theorem exists_nu_eq_of_odd (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    (hodd : Odd (Module.finrank F L)) {δ : GL (Fin 2) L} {b : Fˣ} (hδ : Nσ δ = sc (ιF b)) :
-    ∃ v : Lˣ, b = nu F L v := by
-  obtain ⟨m, hm⟩ := hodd
-
-  have hdet := congrArg Matrix.GeneralLinearGroup.det hδ
-  rw [det_sigmaNormPow, det_scalar_two] at hdet
-  have hdet' : ιF (nu F L (Matrix.GeneralLinearGroup.det δ)) = ιF b ^ 2 := by
-    rw [← hdet]
-    refine Units.ext ?_
-    simp only [Units.coe_map, MonoidHom.coe_coe]
-    exact (coe_sigmaNormPow_units_eq_algebraMap_norm hgen _).symm
-  have hinj : Function.Injective (Units.map ((algebraMap F L : F →+* L) : F →* L)) := by
-    intro x y hxy
-    refine Units.ext ((algebraMap F L).injective ?_)
-    have := congrArg (fun z : Lˣ => (z : L)) hxy
-    simpa only [Units.coe_map, MonoidHom.coe_coe] using this
-  have h2 : nu F L (Matrix.GeneralLinearGroup.det δ) = b ^ 2 := hinj (by rw [hdet', map_pow])
-
-  have hℓ : nu F L (ιF b) = b ^ Module.finrank F L := by
-    refine Units.ext ?_
-    simp only [Units.coe_map, MonoidHom.coe_coe, Units.val_pow_eq_pow_val]
-    exact Algebra.norm_algebraMap (b : F)
-  refine ⟨ιF b * ((Matrix.GeneralLinearGroup.det δ) ^ m)⁻¹, ?_⟩
-  rw [map_mul, map_inv, map_pow, hℓ, h2, hm, ← pow_mul, pow_succ, mul_comm (b ^ (2 * m)) b,
-    mul_inv_cancel_right]
 
 omit [FiniteDimensional F L] [IsGalois F L] in
 

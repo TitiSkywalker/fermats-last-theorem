@@ -106,9 +106,6 @@ theorem π_map_ne_zero {q : Polynomial A} (hq : q.map red ≠ 0) : π (q.map ι)
 def carrier : Set (RatFunc L) :=
   {f | ∃ p q : Polynomial A, q.map red ≠ 0 ∧ f = π (p.map ι) / π (q.map ι)}
 
-theorem mem_carrier_iff {f : RatFunc L} :
-    f ∈ carrier A ↔ ∃ p q : Polynomial A, q.map red ≠ 0 ∧ f = π (p.map ι) / π (q.map ι) := Iff.rfl
-
 theorem mk_mem (p q : Polynomial A) (hq : q.map red ≠ 0) : π (p.map ι) / π (q.map ι) ∈ carrier A :=
   ⟨p, q, hq, rfl⟩
 
@@ -129,8 +126,6 @@ def subring : Subring (RatFunc L) where
   neg_mem' := by
     rintro _ ⟨p, q, hq, rfl⟩
     exact ⟨-p, q, hq, by rw [Polynomial.map_neg, map_neg, neg_div]⟩
-
-theorem mem_subring_iff {f : RatFunc L} : f ∈ subring A ↔ f ∈ carrier A := Iff.rfl
 
 theorem algebraMap_eq_π_C (c : L) : algebraMap L (RatFunc L) c = π (C c) := by
   rw [IsScalarTower.algebraMap_apply L (Polynomial L) (RatFunc L), Polynomial.algebraMap_eq]

@@ -135,9 +135,6 @@ section Restrict
 
 abbrev E₂ (q : ℕ) [Fact q.Prime] : Subfield LQ := (IntermediateField.adjoin (↥F₁) ({μq q} : Set LQ)).toSubfield
 
-theorem constSeries_eq (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (c : ↥K.toSubalgebra.toSubring) :
-    CharPReduction.constSeries K.toSubalgebra.toSubring c = algebraMap Qb LQ (c : Qb) := rfl
-
 theorem lambdaFieldOver_le (q : ℕ) [Fact q.Prime] (K : IntermediateField ℚ (AlgebraicClosure ℚ)) : lambdaFieldOver q K ≤ E₂ q := by
   unfold lambdaFieldOver
   rw [Subfield.closure_le]

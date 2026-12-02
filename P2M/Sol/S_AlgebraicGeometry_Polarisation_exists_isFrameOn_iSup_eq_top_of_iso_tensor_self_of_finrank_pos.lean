@@ -105,22 +105,11 @@ theorem pt_inv (x : Pt t) :
   rw [← h, Over.comp_left]
   rfl
 
-theorem T_inv_comp (x : Pt t) :
-    (𝟙 (Over.mk t) * (CartesianMonoidalCategory.toUnit (Over.mk t) ≫ x⁻¹)) ≫
-      (𝟙 (Over.mk t) * (CartesianMonoidalCategory.toUnit (Over.mk t) ≫ x)) = 𝟙 (Over.mk t) := by
-  rw [MonObj.comp_mul, Category.comp_id, ← Category.assoc, CartesianMonoidalCategory.comp_toUnit,
-    mul_assoc, GrpObj.comp_inv, inv_mul_cancel, mul_one]
-
 theorem T'_inv_comp (z : Pt t) :
     ((CartesianMonoidalCategory.toUnit (Over.mk t) ≫ z⁻¹) * 𝟙 (Over.mk t)) ≫
       ((CartesianMonoidalCategory.toUnit (Over.mk t) ≫ z) * 𝟙 (Over.mk t)) = 𝟙 (Over.mk t) := by
   rw [MonObj.comp_mul, Category.comp_id, ← Category.assoc, CartesianMonoidalCategory.comp_toUnit,
     ← mul_assoc, GrpObj.comp_inv, mul_inv_cancel, one_mul]
-
-theorem surjective_T (x : Pt t) : Function.Surjective (T t x).base := by
-  intro y
-  refine ⟨(T t x⁻¹).base y, ?_⟩
-  exact congrArg (fun f : Over.mk t ⟶ Over.mk t => f.left.base y) (T_inv_comp t x)
 
 theorem surjective_T' (z : Pt t) : Function.Surjective (T' t z).base := by
   intro y

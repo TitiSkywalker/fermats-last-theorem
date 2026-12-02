@@ -173,11 +173,6 @@ theorem tm_smul (b : B) (c : A) (v : ρ.V) : tm φ hφ ρ b (c • v) = φ c •
     TensorProduct.smul_tmul']
   rfl
 
-theorem smul_tm (b b' : B) (v : ρ.V) : b' • tm φ hφ ρ b v = tm φ hφ ρ (b' * b) v := by
-  letI : Algebra A B := φ.toAlgebra
-  show b' • (b ⊗ₜ[A] v) = (b' * b) ⊗ₜ[A] v
-  rw [TensorProduct.smul_tmul', smul_eq_mul]
-
 theorem rho_tm (σ : Γ) (b : B) (v : ρ.V) :
     (ρ.baseChangeAlong φ hφ).ρ σ (tm φ hφ ρ b v) = tm φ hφ ρ b (ρ.ρ σ v) := by
   letI : Algebra A B := φ.toAlgebra
@@ -195,30 +190,6 @@ theorem bcBasis_apply (e : Module.Basis ι A ρ.V) (i : ι) :
   letI : Algebra A B := φ.toAlgebra
   show Algebra.TensorProduct.basis B e i = (1 : B) ⊗ₜ[A] e i
   exact Algebra.TensorProduct.basis_apply e i
-
-theorem bcBasis_repr_tm (e : Module.Basis ι A ρ.V) (b : B) (v : ρ.V) (i : ι) :
-    (bcBasis φ hφ ρ e).repr (tm φ hφ ρ b v) i = b * φ (e.repr v i) := by
-  letI : Algebra A B := φ.toAlgebra
-  show (Algebra.TensorProduct.basis B e).repr (b ⊗ₜ[A] v) i = b * φ (e.repr v i)
-  rw [Algebra.TensorProduct.basis_repr_tmul, Finsupp.smul_apply, Finsupp.mapRange_apply,
-    smul_eq_mul]
-  rfl
-
-theorem linearMap_eq_zero_of_tm (e : Module.Basis ι A ρ.V)
-    (f : Module.End B (ρ.baseChangeAlong φ hφ).V) (hf : ∀ i, f (tm φ hφ ρ 1 (e i)) = 0) : f = 0 := by
-  refine (bcBasis φ hφ ρ e).ext fun i => ?_
-  rw [bcBasis_apply, hf i, LinearMap.zero_apply]
-
-theorem tm_one_injective (hinj : Function.Injective φ) (e : Module.Basis ι A ρ.V)
-    {v w : ρ.V} (h : tm φ hφ ρ 1 v = tm φ hφ ρ 1 w) : v = w := by
-  rw [← sub_eq_zero, ← tm_sub] at h
-  rw [← sub_eq_zero]
-  set u := v - w
-  refine e.ext_elem fun i => ?_
-  have hi := congrArg (fun x => (bcBasis φ hφ ρ e).repr x i) h
-  simp only [bcBasis_repr_tm, one_mul, map_zero, Finsupp.zero_apply] at hi
-  rw [map_zero, Finsupp.zero_apply]
-  exact hinj (by rw [hi, map_zero])
 
 end BC
 

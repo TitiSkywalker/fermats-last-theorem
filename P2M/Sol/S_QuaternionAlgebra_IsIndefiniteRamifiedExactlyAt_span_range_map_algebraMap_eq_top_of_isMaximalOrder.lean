@@ -34,10 +34,6 @@ theorem φ_add (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (x y
     φ ι (x + y) = φ ι x + φ ι y := by
   unfold φ; rw [map_add, Matrix.map_add _ (fun _ _ => map_add _ _ _)]
 
-theorem φ_sub (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (x y : ℍ[ℚ, a, b]) :
-    φ ι (x - y) = φ ι x - φ ι y := by
-  unfold φ; rw [map_sub, Matrix.map_sub _ (fun _ _ => map_sub _ _ _)]
-
 theorem φ_zero (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) : φ ι 0 = 0 := by
   unfold φ; rw [map_zero, Matrix.map_zero _ (map_zero _)]
 

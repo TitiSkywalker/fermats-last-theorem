@@ -114,22 +114,6 @@ theorem secUnit_eq (T : Scheme.{u}) (x : ToType ((muPAbelianSheafLifted.{u} p).o
   rw [muPSectionsKernelIso_hom_apply_val]
   rfl
 
-theorem secUnit_pow (T : Scheme.{u}) (x : ToType ((muPAbelianSheafLifted.{u} p).obj.obj (op T))) :
-    secUnit p T x ^ p = 1 := by
-  rw [secUnit_eq]
-  exact (mem_gmPowSelfApp_ker_iff p T _).mp ((muPSectionsKernelIso.{u} p T).hom x).2
-
-theorem secUnit_add (T : Scheme.{u})
-    (x y : ToType ((muPAbelianSheafLifted.{u} p).obj.obj (op T))) :
-    secUnit p T (x + y) = secUnit p T x * secUnit p T y := by
-  simp only [secUnit]
-  have hadd : (ConcreteCategory.hom ((kernel.ι (gmPowSelf.{u} p)).hom.app (op T))) (x + y) =
-      (ConcreteCategory.hom ((kernel.ι (gmPowSelf.{u} p)).hom.app (op T))) x +
-        (ConcreteCategory.hom ((kernel.ι (gmPowSelf.{u} p)).hom.app (op T))) y :=
-    map_add _ x y
-  rw [hadd]
-  rfl
-
 theorem secUnit_map {T V : Scheme.{u}} (h : V ⟶ T)
     (x : ToType ((muPAbelianSheafLifted.{u} p).obj.obj (op T))) :
     secUnit p V ((muPAbelianSheafLifted.{u} p).obj.map h.op x) =
@@ -205,20 +189,12 @@ attribute [local instance 10000] Algebra.toModule
 def uGen (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) : K :=
   f.symm (MonoidAlgebra.of ℤ (Cn n) (gen n))
 
-theorem uGen_eq (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) :
-    uGen n f = f.symm (MonoidAlgebra.single (Multiplicative.ofAdd 1) 1) := rfl
-
 theorem f_uGen (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) :
     f (uGen n f) = MonoidAlgebra.of ℤ (Cn n) (gen n) :=
   f.apply_symm_apply _
 
 theorem uGen_pow (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) : uGen n f ^ n = 1 := by
   rw [uGen, ← map_pow, ← map_pow, gen_pow_n, map_one, map_one]
-
-theorem counit_uGen (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) :
-    Coalgebra.counit (R := ℤ) (uGen n f) = 1 := by
-  rw [uGen, CoalgHomClass.counit_comp_apply, MonoidAlgebra.of_apply, MonoidAlgebra.counit_single]
-  rfl
 
 theorem comul_of_gen :
     Coalgebra.comul (R := ℤ) (MonoidAlgebra.of ℤ (Cn n) (gen n)) =
@@ -236,10 +212,6 @@ theorem convMul_apply_uGen (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) {R : Ty
     (φ * ψ) (uGen n f) = φ.ofConv (uGen n f) * ψ.ofConv (uGen n f) := by
   rw [AlgHom.convMul_apply, comul_uGen]
   simp only [Algebra.TensorProduct.lift_tmul]
-
-theorem convOne_apply_uGen (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) {R : Type} [CommRing R] :
-    (1 : WithConv (K →ₐ[ℤ] R)) (uGen n f) = 1 := by
-  rw [AlgHom.convOne_apply, counit_uGen, map_one]
 
 theorem apply_uGen_pow (f : K ≃ₐc[ℤ] MonoidAlgebra ℤ (Cn n)) {R : Type} [CommRing R]
     (φ : K →ₐ[ℤ] R) : φ (uGen n f) ^ n = 1 := by

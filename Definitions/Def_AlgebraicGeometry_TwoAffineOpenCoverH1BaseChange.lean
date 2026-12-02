@@ -189,12 +189,6 @@ theorem H1baseChangeMap_mk (y : (𝒱.cover c).A01) :
     H1baseChangeMap 𝒱 c A (Submodule.Quotient.mk y) =
       Submodule.Quotient.mk ((HomOver.baseChange 𝒱 c A).map01 y) := rfl
 
-theorem stage_map01_apply (g : A →ₐ[R] B) (f : ((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).A01) :
-    (HomOver.stage 𝒱 c g).map01 f =
-      ((RelPicard.baseChangeSnd c (RelPicard.LFP.stageHom R g)).appLE
-        ((𝒱.pullback c A).U0 ⊓ (𝒱.pullback c A).U1) ((𝒱.pullback c B).U0 ⊓ (𝒱.pullback c B).U1)
-        (HomOver.stage 𝒱 c g).inf_le).hom f := rfl
-
 theorem H1stageMap_mk (g : A →ₐ[R] B) (f : ((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).A01) :
     H1stageMap 𝒱 c g (Submodule.Quotient.mk f) = Submodule.Quotient.mk ((HomOver.stage 𝒱 c g).map01 f) := rfl
 
@@ -202,30 +196,6 @@ theorem H1stageMap_H1baseChangeMap (g : A →ₐ[R] B) (x : (𝒱.structureSheaf
     H1stageMap 𝒱 c g (H1baseChangeMap 𝒱 c A x) = H1baseChangeMap 𝒱 c B x := by
   rw [H1stageMap, H1baseChangeMap, H1baseChangeMap, ← HomOver.comp_H1map]
   exact HomOver.H1map_congr (baseChangeSnd_fst c (RelPicard.LFP.stageHom R g)) x
-
-theorem H1stageMap_id (x : ((𝒱.pullback c A).structureSheafSections (pullback.snd c (specMap R A))).H1) :
-    H1stageMap 𝒱 c (AlgHom.id R A) x = x := by
-  refine (HomOver.H1map_congr (f := HomOver.stage 𝒱 c (AlgHom.id R A))
-    (g := HomOver.id (𝒱.pullback c A) (pullback.snd c (specMap R A))) ?_ x).trans (HomOver.id_H1map x)
-  change RelPicard.baseChangeSnd c _ = 𝟙 _
-  rw [← RelPicard.baseChangeSnd_id c (specMap R A)]
-  congr 1
-  apply Subtype.ext
-  change Spec.map (CommRingCat.ofHom (RingHom.id A)) = 𝟙 _
-  exact Spec.map_id _
-
-theorem H1stageMap_comp (g : A →ₐ[R] B) (g' : B →ₐ[R] B')
-    (x : ((𝒱.pullback c A).structureSheafSections (pullback.snd c (specMap R A))).H1) :
-    H1stageMap 𝒱 c g' (H1stageMap 𝒱 c g x) = H1stageMap 𝒱 c (g'.comp g) x := by
-  rw [H1stageMap, H1stageMap, H1stageMap, ← HomOver.comp_H1map]
-  refine HomOver.H1map_congr ?_ x
-  change RelPicard.baseChangeSnd c _ ≫ RelPicard.baseChangeSnd c _ = RelPicard.baseChangeSnd c _
-  rw [RelPicard.baseChangeSnd_comp]
-  congr 1
-  apply Subtype.ext
-  change Spec.map _ ≫ Spec.map _ = Spec.map _
-  rw [← Spec.map_comp]
-  rfl
 
 end BaseChange
 

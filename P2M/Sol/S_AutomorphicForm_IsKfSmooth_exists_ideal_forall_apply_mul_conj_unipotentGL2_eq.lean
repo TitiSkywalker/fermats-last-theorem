@@ -33,9 +33,6 @@ def sm (z : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F) : Fin
   RestrictedProduct.structureMap (fun v : HeightOneSpectrum (𝓞 F) => v.adicCompletion F)
     (fun v => (v.adicCompletionIntegers F : Set (v.adicCompletion F))) Filter.cofinite z
 
-theorem sm_apply (z : Π v : HeightOneSpectrum (𝓞 F), v.adicCompletionIntegers F) (v : HeightOneSpectrum (𝓞 F)) :
-    sm F z v = (z v : v.adicCompletion F) := rfl
-
 theorem sm_zero : sm F 0 = 0 := RestrictedProduct.ext _ _ fun _ => rfl
 
 theorem nhds_zero_eq_map_sm : 𝓝 (0 : FiniteAdeleRing (𝓞 F) F) = Filter.map (sm F) (𝓝 0) := by

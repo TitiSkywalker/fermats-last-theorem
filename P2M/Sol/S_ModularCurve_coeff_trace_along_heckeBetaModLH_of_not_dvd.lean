@@ -88,20 +88,6 @@ theorem twist_qExpand_of_pow_eq_one (c : Rˣ) (m : ℕ) [NeZero m] (hc : c ^ m =
     rw [zpow_mul, zpow_natCast, hc, one_zpow, Units.val_one, one_mul]
   · rw [qExpand_coeff_of_not_dvd m _ h, mul_zero]
 
-theorem twist_C (c : Rˣ) (r : R) : twist c (C r) = C r := by
-  show twistFun c (single 0 r) = single 0 r
-  rw [twistFun_single]; simp
-
-theorem twist_injective (c : Rˣ) : Function.Injective (twist c) := by
-  intro a b hab
-  ext n
-  have := congrArg (fun s : LaurentSeries R => s.coeff n) hab
-  simp only [twist_coeff] at this
-  exact (mul_right_inj' (Units.ne_zero _)).mp this
-
-theorem twist_ne_zero (c : Rˣ) {x : LaurentSeries R} (hx : x ≠ 0) : twist c x ≠ 0 :=
-  fun h => hx (twist_injective c (by rw [h, map_zero]))
-
 end Twist
 
 section RootSum
@@ -113,19 +99,6 @@ def rootSum (u : Rˣ) (ℓ : ℕ) (x : LaurentSeries R) : LaurentSeries R :=
 
 theorem rootSum_apply (u : Rˣ) (ℓ : ℕ) (x : LaurentSeries R) :
     rootSum u ℓ x = ∑ j ∈ Finset.range ℓ, twist (u ^ j) x := rfl
-
-theorem rootSum_add (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R) :
-    rootSum u ℓ (x + y) = rootSum u ℓ x + rootSum u ℓ y := by
-  simp only [rootSum, map_add, Finset.sum_add_distrib]
-
-theorem rootSum_zero (u : Rˣ) (ℓ : ℕ) : rootSum u ℓ (0 : LaurentSeries R) = 0 := by
-  simp only [rootSum, map_zero, Finset.sum_const_zero]
-
-theorem rootSum_mul_of_fixed (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R)
-    (hy : ∀ j : ℕ, twist (u ^ j) y = y) : rootSum u ℓ (x * y) = rootSum u ℓ x * y := by
-  rw [rootSum_apply, rootSum_apply, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_mul, hy]
 
 theorem sum_zpow_pow {ζ : R} {ℓ : ℕ} (hζ : IsPrimitiveRoot ζ ℓ) (n : ℤ) :
     ∑ j ∈ Finset.range ℓ, (ζ ^ n) ^ j = if (ℓ : ℤ) ∣ n then (ℓ : R) else 0 := by

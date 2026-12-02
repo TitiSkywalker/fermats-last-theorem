@@ -114,10 +114,6 @@ theorem relfinrank_adjoin_ne_zero {K E : Type*} [Field K] [Field E] [Algebra K E
   rw [relfinrank_adjoin_eq_finrank]
   exact Module.finrank_pos.ne'
 
-theorem transcendental_of_subsingleton_ratAlgebra {F : Type*} [Field F] {i₁ : Algebra ℚ F}
-    (i₂ : Algebra ℚ F) {x : F} (h : @Transcendental ℚ F _ _ i₁ x) : @Transcendental ℚ F _ _ i₂ x := by
-  have := Subsingleton.elim i₁ i₂; subst this; exact h
-
 theorem isAlgebraic_of_subsingleton_ratAlgebra {F : Type*} [Field F] {i₁ : Algebra ℚ F}
     (i₂ : Algebra ℚ F) {x : F} (h : @IsAlgebraic ℚ F _ _ i₁ x) : @IsAlgebraic ℚ F _ _ i₂ x := by
   have := Subsingleton.elim i₁ i₂; subst this; exact h

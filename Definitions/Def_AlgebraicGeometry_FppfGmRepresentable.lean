@@ -26,40 +26,9 @@ theorem isSheaf_fppf_of_isRepresentable (P : Scheme.{u}ᵒᵖ ⥤ Type u) [P.IsR
   rw [isSheaf_iff_isSheaf_of_type]
   exact GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable P
 
-theorem isSheaf_fpqc_of_isRepresentable (P : Scheme.{u}ᵒᵖ ⥤ Type u) [P.IsRepresentable] :
-    Presheaf.IsSheaf Scheme.fpqcTopology P := by
-  rw [isSheaf_iff_isSheaf_of_type]
-  exact GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable P
-
-theorem isSheaf_fppf_yoneda (G : Scheme.{u}) :
-    Presheaf.IsSheaf Scheme.fppfTopology (yoneda.obj G) :=
-  isSheaf_fppf_of_isRepresentable _
-
-theorem isSheaf_fppf_of_representableBy (P : Scheme.{u}ᵒᵖ ⥤ Type u) {G : Scheme.{u}}
-    (h : P.RepresentableBy G) :
-    Presheaf.IsSheaf Scheme.fppfTopology P :=
-  have : P.IsRepresentable := h.isRepresentable
-  isSheaf_fppf_of_isRepresentable P
-
-theorem presieve_isSheaf_fppf_of_isRepresentable (P : Scheme.{u}ᵒᵖ ⥤ Type u)
-    [P.IsRepresentable] : Presieve.IsSheaf Scheme.fppfTopology P :=
-  GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable P
-
 end TypeValued
 
 section StructuredValues
-
-theorem isSheaf_fppf_monCat_of_forget_isRepresentable (F : Scheme.{u}ᵒᵖ ⥤ MonCat.{u})
-    [(F ⋙ forget MonCat).IsRepresentable] :
-    Presheaf.IsSheaf Scheme.fppfTopology F :=
-  Presheaf.isSheaf_of_isSheaf_comp _ _ (forget MonCat)
-    (isSheaf_fppf_of_isRepresentable (F ⋙ forget MonCat))
-
-theorem isSheaf_fppf_grpCat_of_forget_isRepresentable (F : Scheme.{u}ᵒᵖ ⥤ GrpCat.{u})
-    [(F ⋙ forget GrpCat).IsRepresentable] :
-    Presheaf.IsSheaf Scheme.fppfTopology F :=
-  Presheaf.isSheaf_of_isSheaf_comp _ _ (forget GrpCat)
-    (isSheaf_fppf_of_isRepresentable (F ⋙ forget GrpCat))
 
 theorem isSheaf_fppf_commGrpCat_of_forget_isRepresentable (F : Scheme.{u}ᵒᵖ ⥤ CommGrpCat.{u})
     [(F ⋙ forget CommGrpCat).IsRepresentable] :
@@ -78,15 +47,6 @@ end StructuredValues
 section GroupSchemeOverZ
 
 variable (G : Scheme.{u}) [GrpObj G]
-
-theorem isSheaf_fppf_yonedaGrpObj :
-    Presheaf.IsSheaf Scheme.fppfTopology (yonedaGrpObj G) :=
-  have : (yonedaGrpObj G ⋙ forget GrpCat).IsRepresentable :=
-    (yonedaGrpObjRepresentableBy G).isRepresentable
-  isSheaf_fppf_grpCat_of_forget_isRepresentable _
-
-def fppfGrpSheaf : Sheaf Scheme.fppfTopology GrpCat.{u} :=
-  ⟨yonedaGrpObj G, isSheaf_fppf_yonedaGrpObj G⟩
 
 variable [IsCommMonObj G]
 
@@ -107,9 +67,6 @@ theorem isSheaf_fppf_yonedaCommGrpObj :
     (yonedaCommGrpObjRepresentableBy G).isRepresentable
   isSheaf_fppf_commGrpCat_of_forget_isRepresentable _
 
-def fppfCommGrpSheaf : Sheaf Scheme.fppfTopology CommGrpCat.{u} :=
-  ⟨yonedaCommGrpObj G, isSheaf_fppf_yonedaCommGrpObj G⟩
-
 def yonedaAddCommGrpObj : Scheme.{u}ᵒᵖ ⥤ AddCommGrpCat.{u} :=
   yonedaCommGrpObj G ⋙ commGroupAddCommGroupEquivalence.functor
 
@@ -127,23 +84,11 @@ section SectionsIdentification
 
 variable (G : Scheme.{u}) [GrpObj G]
 
-def fppfGrpSheafSectionsMulEquiv (T : Scheme.{u}) :
-    ((fppfGrpSheaf G).obj.obj (op T)) ≃* (T ⟶ G) :=
-  MulEquiv.refl _
-
 variable [IsCommMonObj G]
-
-def fppfCommGrpSheafSectionsMulEquiv (T : Scheme.{u}) :
-    ((fppfCommGrpSheaf G).obj.obj (op T)) ≃* (T ⟶ G) :=
-  MulEquiv.refl _
 
 def fppfAbelianSheafSectionsAddEquiv (T : Scheme.{u}) :
     ((fppfAbelianSheaf G).obj.obj (op T)) ≃+ Additive (T ⟶ G) :=
   AddEquiv.refl _
-
-def fppfAbelianSheafGlobalSectionsAddEquiv :
-    ((fppfAbelianSheaf G).obj.obj (op (𝟙_ Scheme.{u}))) ≃+ Additive (𝟙_ Scheme.{u} ⟶ G) :=
-  fppfAbelianSheafSectionsAddEquiv G (𝟙_ Scheme.{u})
 
 end SectionsIdentification
 
@@ -151,57 +96,9 @@ section GroupSchemeOverBase
 
 variable (S : Scheme.{u})
 
-abbrev fppfTopologyOver : GrothendieckTopology (Over S) :=
-  Scheme.fppfTopology.over S
-
 variable (G : Over S) [GrpObj G]
 
-theorem isSheaf_fppfOver_yonedaGrpObj :
-    Presheaf.IsSheaf (fppfTopologyOver S) (yonedaGrpObj G) :=
-  have : (yonedaGrpObj G ⋙ forget GrpCat).IsRepresentable :=
-    (yonedaGrpObjRepresentableBy G).isRepresentable
-  Presheaf.isSheaf_of_isSheaf_comp _ _ (forget GrpCat) (by
-    rw [isSheaf_iff_isSheaf_of_type]
-    exact GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _)
-
-def fppfOverGrpSheaf : Sheaf (fppfTopologyOver S) GrpCat.{u} :=
-  ⟨yonedaGrpObj G, isSheaf_fppfOver_yonedaGrpObj S G⟩
-
 variable [IsCommMonObj G]
-
-def yonedaCommGrpObjOver : (Over S)ᵒᵖ ⥤ CommGrpCat.{u} where
-  obj T := CommGrpCat.of (unop T ⟶ G)
-  map φ := CommGrpCat.ofHom ((yonedaGrpObj G).map φ).hom
-  map_id _ := CommGrpCat.hom_ext (MonoidHom.ext fun g => Category.id_comp g)
-  map_comp φ ψ := CommGrpCat.hom_ext (MonoidHom.ext fun g => Category.assoc ψ.unop φ.unop g)
-
-def yonedaCommGrpObjOverRepresentableBy :
-    (yonedaCommGrpObjOver S G ⋙ forget CommGrpCat).RepresentableBy G where
-  homEquiv := Equiv.refl _
-  homEquiv_comp _ _ := rfl
-
-theorem isSheaf_fppfOver_yonedaCommGrpObjOver :
-    Presheaf.IsSheaf (fppfTopologyOver S) (yonedaCommGrpObjOver S G) :=
-  have : (yonedaCommGrpObjOver S G ⋙ forget CommGrpCat).IsRepresentable :=
-    (yonedaCommGrpObjOverRepresentableBy S G).isRepresentable
-  Presheaf.isSheaf_of_isSheaf_comp _ _ (forget CommGrpCat) (by
-    rw [isSheaf_iff_isSheaf_of_type]
-    exact GrothendieckTopology.Subcanonical.isSheaf_of_isRepresentable _)
-
-def yonedaAddCommGrpObjOver : (Over S)ᵒᵖ ⥤ AddCommGrpCat.{u} :=
-  yonedaCommGrpObjOver S G ⋙ commGroupAddCommGroupEquivalence.functor
-
-theorem isSheaf_fppfOver_yonedaAddCommGrpObjOver :
-    Presheaf.IsSheaf (fppfTopologyOver S) (yonedaAddCommGrpObjOver S G) :=
-  Presheaf.isSheaf_comp_of_isSheaf _ _ commGroupAddCommGroupEquivalence.functor
-    (isSheaf_fppfOver_yonedaCommGrpObjOver S G)
-
-def fppfOverAbelianSheaf : Sheaf (fppfTopologyOver S) AddCommGrpCat.{u} :=
-  ⟨yonedaAddCommGrpObjOver S G, isSheaf_fppfOver_yonedaAddCommGrpObjOver S G⟩
-
-def fppfOverAbelianSheafSectionsAddEquiv (T : Over S) :
-    ((fppfOverAbelianSheaf S G).obj.obj (op T)) ≃+ Additive (T ⟶ G) :=
-  AddEquiv.refl _
 
 end GroupSchemeOverBase
 
@@ -297,9 +194,6 @@ theorem isSheaf_fppf_Gm : Presheaf.IsSheaf Scheme.fppfTopology.{u} Gm.{u} := by
   rw [isSheaf_iff_isSheaf_of_type]
   exact presieve_isSheaf_units presieve_isSheaf_fppf_gammaForget
 
-def GmSheaf : Sheaf Scheme.fppfTopology.{u} CommGrpCat.{u} :=
-  ⟨Gm, isSheaf_fppf_Gm⟩
-
 def GmSectionsMulEquiv (X : Scheme.{u}) :
     ((Gm.{u}).obj (op X) : Type u) ≃* ((Γ(X, ⊤) : Type u))ˣ :=
   MulEquiv.refl _
@@ -311,15 +205,6 @@ def GmAbelianSheaf : Sheaf Scheme.fppfTopology.{u} AddCommGrpCat.{u} :=
 
 def mu (n : ℕ) : Scheme.{u}ᵒᵖ ⥤ Type u :=
   Gm ⋙ coyoneda.obj (op (CommGrpCat.of (ULift.{u} (Multiplicative (ZMod n)))))
-
-theorem presieve_isSheaf_fppf_mu (n : ℕ) :
-    Presieve.IsSheaf Scheme.fppfTopology.{u} (mu.{u} n) :=
-  isSheaf_fppf_Gm (CommGrpCat.of (ULift.{u} (Multiplicative (ZMod n))))
-
-theorem mu_obj (n : ℕ) (X : Scheme.{u}) :
-    (mu.{u} n).obj (op X) =
-      (CommGrpCat.of (ULift.{u} (Multiplicative (ZMod n))) ⟶ Gm.{u}.obj (op X)) :=
-  rfl
 
 section ConstantZMod
 
@@ -363,20 +248,10 @@ instance gateTrivialSheafSectionsSubsingleton (T : Scheme.{u}) :
       congrArg Additive.ofMul (isTerminalTensorUnit.hom_ext x.toMul y.toMul)
     exact (fppfAbelianSheafSectionsAddEquiv (𝟙_ Scheme.{u}) T).injective (h _ _)⟩
 
-theorem gate_singleton_generates_fppf_cover {X Y : Scheme.{u}} (f : X ⟶ Y) [Flat f]
-    [Surjective f] [LocallyOfFinitePresentation f] :
-    Sieve.generate (Presieve.singleton f) ∈ Scheme.fppfTopology Y :=
-  Precoverage.generate_mem_toGrothendieck (Scheme.Hom.singleton_mem_fppfPrecoverage f)
-
 def gateGmSectionsSpecZ :
     ((Gm.{0}).obj (op (Spec (CommRingCat.of ℤ))) : Type 0) ≃* ℤˣ :=
   (GmSectionsMulEquiv (Spec (CommRingCat.of ℤ))).trans
     (Units.mapEquiv (Scheme.ΓSpecIso (CommRingCat.of ℤ)).commRingCatIsoToRingEquiv.toMulEquiv)
-
-theorem gate_Gm_sections_nontrivial :
-    Nontrivial ((Gm.{0}).obj (op (Spec (CommRingCat.of ℤ))) : Type 0) :=
-  haveI : Nontrivial ℤˣ := ⟨1, -1, by decide⟩
-  gateGmSectionsSpecZ.toEquiv.nontrivial
 
 end Gates
 

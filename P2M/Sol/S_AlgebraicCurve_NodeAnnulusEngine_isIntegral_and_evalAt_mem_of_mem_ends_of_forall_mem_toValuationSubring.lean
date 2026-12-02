@@ -49,9 +49,6 @@ theorem inv_mem_of_not_mem_nonunits {K : Type*} [Field K] (O : ValuationSubring 
   by_contra h
   exact hs ((mem_nonunits_iff_inv_not_mem O hs0).mpr h)
 
-theorem nonunits_subset {K : Type*} [Field K] (O : ValuationSubring K) {s : K} (hs : s ∈ O.nonunits) : s ∈ O :=
-  O.nonunits_le hs
-
 theorem zero_mem_nonunits {K : Type*} [Field K] (O : ValuationSubring K) : (0 : K) ∈ O.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff, map_zero]; exact zero_lt_one
 
@@ -59,17 +56,6 @@ theorem ne_top_of_mem_nonunits {K : Type*} [Field K] (O : ValuationSubring K) {s
   intro h
   have : s⁻¹ ∉ O := (mem_nonunits_iff_inv_not_mem O hs0).mp hs
   exact this (h ▸ ValuationSubring.mem_top _)
-
-theorem eq_of_le_of_nonunits {K : Type*} [Field K] (V O : ValuationSubring K) (hle : ∀ z, z ∈ V → z ∈ O)
-    (hdom : ∀ z, z ∈ V.nonunits → z ∈ O.nonunits) : V = O := by
-  refine le_antisymm (fun z hz => hle z hz) fun z hz => ?_
-  by_contra hzV
-  have hz0 : z ≠ 0 := fun h => hzV (h ▸ V.zero_mem)
-  have h1 : z⁻¹ ∈ V.nonunits := (V.inv_mem_nonunits_iff).mpr (Or.inr hzV)
-  have h2 : z⁻¹ ∈ O.nonunits := hdom _ h1
-  rcases (O.inv_mem_nonunits_iff).mp h2 with h | h
-  · exact hz0 h
-  · exact h hz
 
 end ValSub
 
@@ -92,9 +78,6 @@ theorem mem_cen_iff {F : Type*} [Field F] (N : Subring F) (O : ValuationSubring 
 scoped instance cen_isPrime {F : Type*} [Field F] (N : Subring F) (O : ValuationSubring F) (h : ∀ g : F, g ∈ N → g ∈ O) :
     (cen N O h).IsPrime :=
   Ideal.comap_isPrime _ _
-
-theorem cen_ne_top {F : Type*} [Field F] (N : Subring F) (O : ValuationSubring F) (h : ∀ g : F, g ∈ N → g ∈ O) : cen N O h ≠ ⊤ :=
-  (cen_isPrime N O h).ne_top
 
 theorem inv_mem_of_not_mem_cen {F : Type*} [Field F] (N : Subring F) (O : ValuationSubring F) (h : ∀ g : F, g ∈ N → g ∈ O)
     {s : N} (hs : s ∉ cen N O h) (hs0 : (s : F) ≠ 0) : (s : F)⁻¹ ∈ O :=
@@ -134,18 +117,6 @@ theorem evalHom_algebraMap {L : Type*} [Field L] {F : Type*} [Field F] [Algebra 
 theorem evalAt_algebraMap {L : Type*} [Field L] {F : Type*} [Field F] [Algebra L F] (P : Place L F) (hP : P.IsRational) (c : L) : P.evalAt (algebraMap L F c) = c := by
   rw [evalAt_eq_evalHom P hP (P.algebraMap_mem' c)]
   exact evalHom_algebraMap P hP c
-
-theorem evalHom_eq_zero_iff {L : Type*} [Field L] {F : Type*} [Field F] [Algebra L F] (P : Place L F) (hP : P.IsRational) (g : P.toValuationSubring) :
-    evalHom P hP g = 0 ↔ g ∈ maximalIdeal P.toValuationSubring := by
-  rw [← IsLocalRing.residue_eq_zero_iff]
-  constructor
-  · intro h
-    apply (resEquiv P hP).symm.injective
-    rw [map_zero]
-    exact h
-  · intro h
-    change (resEquiv P hP).symm (IsLocalRing.residue P.toValuationSubring g) = 0
-    rw [h, map_zero]
 
 end Eval
 

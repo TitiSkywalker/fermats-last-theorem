@@ -13,10 +13,6 @@ omit [IsLocalRing A] in
 theorem nontrivial_quotient_of_ne_top {I : Ideal A} (hI : I ≠ ⊤) : Nontrivial (A ⧸ I) :=
   Ideal.Quotient.nontrivial_iff.mpr hI
 
-theorem isLocalRing_quotient_of_ne_top {I : Ideal A} (hI : I ≠ ⊤) : IsLocalRing (A ⧸ I) :=
-  haveI := nontrivial_quotient_of_ne_top hI
-  IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
-
 theorem isLocalHom_mk_of_ne_top {I : Ideal A} (hI : I ≠ ⊤) : IsLocalHom (Ideal.Quotient.mk I) :=
   haveI := nontrivial_quotient_of_ne_top hI
   IsLocalHom.of_surjective _ Ideal.Quotient.mk_surjective

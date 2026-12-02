@@ -67,76 +67,11 @@ theorem eq_pow_nsmul_add (q : ℕ) (y : ℕ → G) (hdiv : ∀ n, q • y (n + 1
       rw [pow_succ, mul_smul, show n + (m + 1) = (n + m) + 1 from rfl, hdiv (n + m)]
       exact ih
 
-theorem nsmul_eq_mod_nsmul {N : ℕ} {g : G} (hg : N • g = 0) (a : ℕ) : a • g = (a % N) • g := by
-  conv_lhs => rw [← Nat.div_add_mod a N]
-  rw [add_nsmul, mul_comm, mul_smul, hg, smul_zero, zero_add]
-
-theorem nsmul_eq_nsmul_of_modEq {N : ℕ} {g : G} (hg : N • g = 0) {a b : ℕ} (h : a ≡ b [MOD N]) :
-    a • g = b • g := by
-  rw [nsmul_eq_mod_nsmul hg a, nsmul_eq_mod_nsmul hg b, h]
-
-theorem exists_lt_pow_modEq_pow (q N : ℕ) (hN : 0 < N) : ∃ a b : ℕ, a < b ∧ q ^ a ≡ q ^ b [MOD N] := by
-  haveI : NeZero N := ⟨hN.ne'⟩
-  have hcard : Fintype.card (ZMod N) < Fintype.card (Fin (N + 1)) := by
-    rw [ZMod.card, Fintype.card_fin]; exact Nat.lt_succ_self N
-  obtain ⟨i, j, hij, hq⟩ :=
-    Fintype.exists_ne_map_eq_of_card_lt (fun i : Fin (N + 1) => ((q ^ (i : ℕ) : ℕ) : ZMod N)) hcard
-  have hmod : q ^ (i : ℕ) ≡ q ^ (j : ℕ) [MOD N] := (ZMod.natCast_eq_natCast_iff _ _ _).mp hq
-  rcases lt_or_gt_of_ne (Fin.val_ne_of_ne hij) with h | h
-  · exact ⟨i, j, h, hmod⟩
-  · exact ⟨j, i, h, hmod.symm⟩
-
-theorem eq_zero_of_nsmul_eq_zero {q N : ℕ} (hN : 0 < N) {y : ℕ → G}
-    (hdiv : ∀ n, q • y (n + 1) = y n) (htor : ∀ n, ∃ k, q ^ k • y n = 0) (hkill : ∀ n, N • y n = 0) (n : ℕ) :
-    y n = 0 := by
-  obtain ⟨a, b, hab, hmod⟩ := exists_lt_pow_modEq_pow q N hN
-
-  have hper : ∀ n, y n = y (n + (b - a)) := by
-    intro n
-    have h1 : y (n + (b - a)) = q ^ a • y (n + (b - a) + a) := eq_pow_nsmul_add q y hdiv _ a
-    have h2 : y n = q ^ b • y (n + b) := eq_pow_nsmul_add q y hdiv n b
-    have hidx : n + (b - a) + a = n + b := by omega
-    rw [h1, hidx, h2]
-    exact (nsmul_eq_nsmul_of_modEq (hkill (n + b)) hmod).symm
-  have hperk : ∀ j, y n = y (n + (b - a) * j) := by
-    intro j
-    induction j with
-    | zero => simp
-    | succ j ih => rw [ih, hper (n + (b - a) * j), Nat.mul_succ, Nat.add_assoc]
-
-  obtain ⟨k, hk⟩ := htor n
-  have hd : 0 < b - a := Nat.sub_pos_of_lt hab
-  have hbig : k ≤ (b - a) * k := Nat.le_mul_of_pos_left k hd
-  calc y n = q ^ ((b - a) * k) • y (n + (b - a) * k) := eq_pow_nsmul_add q y hdiv n _
-    _ = q ^ ((b - a) * k) • y n := by rw [← hperk k]
-    _ = q ^ ((b - a) * k - k) • (q ^ k • y n) := by
-        rw [← mul_smul, ← pow_add, Nat.sub_add_cancel hbig]
-    _ = 0 := by rw [hk, smul_zero]
-
-theorem eq_zero_of_nsmul_eq_zero' {q N : ℕ} (hN : 0 < N) {y : ℕ → G}
-    (hdiv : ∀ n, q • y (n + 1) = y n) (htor : ∀ n, q ^ (n + 1) • y n = 0) (hkill : ∀ n, N • y n = 0) (n : ℕ) :
-    y n = 0 :=
-  eq_zero_of_nsmul_eq_zero hN hdiv (fun n => ⟨n + 1, htor n⟩) hkill n
-
 theorem pow_succ_nsmul_eq_zero {q : ℕ} {y : ℕ → G} (h0 : q • y 0 = 0) (hdiv : ∀ n, q • y (n + 1) = y n) (n : ℕ) :
     q ^ (n + 1) • y n = 0 := by
   induction n with
   | zero => simpa using h0
   | succ n ih => rw [pow_succ, mul_smul, hdiv n, ih]
-
-theorem eq_zero_of_finite [Finite G] {q : ℕ} {y : ℕ → G}
-    (hdiv : ∀ n, q • y (n + 1) = y n) (htor : ∀ n, ∃ k, q ^ k • y n = 0) (n : ℕ) : y n = 0 :=
-  eq_zero_of_nsmul_eq_zero (N := Nat.card G) Nat.card_pos hdiv htor
-    (fun n => (addOrderOf_dvd_iff_nsmul_eq_zero.mp (addOrderOf_dvd_natCard (y n)))) n
-
-theorem eq_zero_of_sub_one_nsmul_eq_zero {p q : ℕ} (hp : 2 ≤ p) {y : ℕ → G}
-    (hdiv : ∀ n, q • y (n + 1) = y n) (htor : ∀ n, ∃ k, q ^ k • y n = 0) (hkill : ∀ n, (p - 1) • y n = 0) (n : ℕ) :
-    y n = 0 :=
-  eq_zero_of_nsmul_eq_zero (N := p - 1) (by omega) hdiv htor hkill n
-
-theorem map_chain {H : Type*} [AddCommGroup H] (f : G →+ H) {q : ℕ} {x : ℕ → G}
-    (hdiv : ∀ n, q • x (n + 1) = x n) (n : ℕ) : q • f (x (n + 1)) = f (x n) := by
-  rw [← map_nsmul, hdiv]
 
 theorem eq_zero_of_finite_range {q : ℕ} {y : ℕ → G}
     (hdiv : ∀ n, q • y (n + 1) = y n) (htor : ∀ n, ∃ k, q ^ k • y n = 0) (hfin : (Set.range y).Finite) (n : ℕ) :

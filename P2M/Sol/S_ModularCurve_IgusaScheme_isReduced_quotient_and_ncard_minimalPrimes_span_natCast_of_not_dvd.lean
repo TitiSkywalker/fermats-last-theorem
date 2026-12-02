@@ -108,12 +108,6 @@ theorem mem_nonunits_or_of_mul (A : ValuationSubring K) {a b : K} (ha : a ∈ A)
   rw [map_mul, ha1, hb1, mul_one] at h
   exact lt_irrefl _ h
 
-theorem pow_mem_nonunits (A : ValuationSubring K) {a : K} (ha : a ∈ A.nonunits) {n : ℕ}
-    (hn : n ≠ 0) : a ^ n ∈ A.nonunits := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  rw [pow_succ']
-  exact mul_mem_nonunits A ha (pow_mem (mem_of_mem_nonunits A ha) m)
-
 theorem mem_nonunits_of_pow_mem_nonunits (A : ValuationSubring K) {a : K} (ha : a ∈ A) {n : ℕ}
     (h : a ^ n ∈ A.nonunits) : a ∈ A.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff] at h ⊢
@@ -147,9 +141,6 @@ set_option quotPrecheck false in
 local notation "ℤp" => (↥(GaloisRep.ratLocalizedAt p) : Type)
 
 scoped instance instNeZeroP : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-
-theorem jFull_eq : (jFull (N * p) : F) =
-    ⟨jq, modularFunctionField_le_full (N * p) (jq_mem (N * p))⟩ := rfl
 
 abbrev evZ (z : F) (P : ℤ[X]) : F := P.eval₂ (algebraMap ℤ F) z
 
@@ -560,10 +551,6 @@ omit hy in
 attribute [local instance] algRO
 
 omit hy in
-theorem coe_algebraMap_RO (r : Rz) : ((algebraMap (↥(Rz) : Type) (↥(𝒪) : Type) r : 𝒪) : F) = (r : F) :=
-  rfl
-
-omit hy in
 theorem towerRO : IsScalarTower (↥(Rz) : Type) (↥(𝒪) : Type) F :=
   IsScalarTower.of_algebraMap_eq (R := (↥(Rz) : Type)) (S := (↥(𝒪) : Type)) (A := F) (fun _ => rfl)
 
@@ -840,8 +827,6 @@ theorem transcendental_jFull : Transcendental ℚ jF := by
   rw [aeval_def, Polynomial.hom_eval₂, hg, map_zero] at h
   rw [aeval_def]
   exact h
-
-theorem jFull_ne_zero' : jF ≠ 0 := jFull_ne_zero (N * p)
 
 theorem transcendental_jFull_inv : Transcendental ℚ jF⁻¹ := fun h =>
   transcendental_jFull (N := N) (p := p) (IsAlgebraic.inv_iff.mp h)

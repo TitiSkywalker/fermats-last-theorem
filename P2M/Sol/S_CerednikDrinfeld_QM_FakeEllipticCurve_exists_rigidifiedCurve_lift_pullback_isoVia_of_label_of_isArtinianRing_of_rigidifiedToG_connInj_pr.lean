@@ -77,20 +77,6 @@ theorem isAlgClosed_residueField_of_surjective [IsLocalRing S] [IsLocalRing S₀
   haveI : IsLocalHom (p : S →+* S₀) := IsLocalHom.of_surjective (p : S →+* S₀) hp
   exact IsAlgClosed.of_ringEquiv (IsLocalRing.ResidueField S) _ (residueFieldEquivOfSurjective (p : S →+* S₀) hp)
 
-theorem isIdempotentElem_eq_zero_or_one [IsLocalRing S] (e : S) (he : IsIdempotentElem e) : e = 0 ∨ e = 1 := by
-  have hmul : e * (1 - e) = 0 := by rw [mul_sub, mul_one, he.eq, sub_self]
-  rcases IsLocalRing.isUnit_or_isUnit_one_sub_self e with hu | hu
-  · right
-    obtain ⟨u, hu⟩ := hu
-    have h1 : 1 - e = 0 := by
-      have := congrArg (fun x => (↑u⁻¹ : S) * x) hmul
-      simpa only [← mul_assoc, ← hu, Units.inv_mul, one_mul, mul_zero] using this
-    exact (sub_eq_zero.mp h1).symm
-  · left
-    obtain ⟨u, hu⟩ := hu
-    have := congrArg (fun x => x * (↑u⁻¹ : S)) hmul
-    simpa only [mul_assoc, ← hu, Units.mul_inv, mul_one, zero_mul] using this
-
 theorem ker_le_maximalIdeal [IsLocalRing S] [Nontrivial S₀] (p : S →ₐ[C] S₀) :
     RingHom.ker (p : S →+* S₀) ≤ IsLocalRing.maximalIdeal S := by
   intro x hx
@@ -112,15 +98,6 @@ theorem isNilpotent_algebraMap_of_isScalarTower (π : 𝒪) (hCπ : IsNilpotent 
   rw [IsScalarTower.algebraMap_apply 𝒪 C S π]
   exact hCπ.map (algebraMap C S)
 
-theorem isNilpotent_natCast_of_span_eq {r : ℕ} (π : 𝒪) (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π})
-    (hS : IsNilpotent (algebraMap 𝒪 S π)) : IsNilpotent ((r : ℕ) : S) := by
-  have hr : ((r : ℕ) : 𝒪) ∈ Ideal.span {π} := hunr ▸ Ideal.mem_span_singleton_self _
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hr
-  have : ((r : ℕ) : S) = algebraMap 𝒪 S c * algebraMap 𝒪 S π := by
-    rw [← map_mul, hc, map_natCast]
-  rw [this]
-  exact Commute.isNilpotent_mul_left (Commute.all _ _) hS
-
 theorem restrictScalars_comp_leg {Onr S₀ : Type} [CommRing Onr] [Algebra 𝒪 Onr] [CommRing S₀] [Algebra C S₀]
     [Algebra 𝒪 S₀] [IsScalarTower 𝒪 C S₀] (χC : Onr →ₐ[𝒪] C) (p : S →ₐ[C] S₀) :
     (p.restrictScalars 𝒪).comp ((IsScalarTower.toAlgHom 𝒪 C S).comp χC) =
@@ -132,17 +109,6 @@ end Nilp
 
 section Frob
 variable {𝒪 : Type} [CommRing 𝒪] (Onr : Type) [CommRing Onr] [Algebra 𝒪 Onr] (Fr : Onr ≃ₐ[𝒪] Onr)
-
-theorem comp_frobTwist (n : ℤ) {B B' : Type} [CommRing B] [Algebra 𝒪 B] [CommRing B'] [Algebra 𝒪 B']
-    (φ : B →ₐ[𝒪] B') (ψ : Onr →ₐ[𝒪] B) :
-    φ.comp (frobTwist Onr Fr n ψ) = frobTwist Onr Fr n (φ.comp ψ) := rfl
-
-theorem frobTwist_frobTwist_neg (n : ℤ) {B : Type} [CommRing B] [Algebra 𝒪 B] (ψ : Onr →ₐ[𝒪] B) :
-    frobTwist Onr Fr n (frobTwist Onr Fr (-n) ψ) = ψ := by
-  ext x
-  show ψ ((Fr ^ (-n)) ((Fr ^ n) x)) = ψ x
-  congr 1
-  rw [← AlgEquiv.mul_apply, ← zpow_add, neg_add_cancel, zpow_zero, AlgEquiv.one_apply]
 
 end Frob
 

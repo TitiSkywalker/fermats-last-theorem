@@ -136,11 +136,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.ProlongationTuple.coe_un
 
 p2m_export "ModularCurve.PlaceSpecialization.ProlongationTuple" "coe_units_zpow"
 
-theorem divisor_inv {x : modularFunctionFieldBar (N * q)}
-    {Dx : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
-    (hDx : ∀ W, Dx W = W.ord x) : ∀ W, (-Dx) W = W.ord x⁻¹ := fun W => by
-  rw [Finsupp.neg_apply, hDx, Place.ord_inv]
-
 theorem divisor_zpow {x : modularFunctionFieldBar (N * q)} (hx : x ≠ 0) (j : ℤ)
     {Dx : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))}
     (hDx : ∀ W, Dx W = W.ord x) : ∀ W, (j • Dx) W = W.ord (x ^ j) := fun W => by

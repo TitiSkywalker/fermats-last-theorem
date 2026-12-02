@@ -84,10 +84,6 @@ noncomputable def toAut : GL (Fin 2) k →* ((Fin 2 → k) ≃ₗ[k] (Fin 2 → 
   (LinearMap.GeneralLinearGroup.generalLinearEquiv k (Fin 2 → k)).toMonoidHom.comp
     Matrix.GeneralLinearGroup.toLin.toMonoidHom
 
-theorem toAut_coe (M : GL (Fin 2) k) :
-    ((toAut M : (Fin 2 → k) ≃ₗ[k] (Fin 2 → k)) : (Fin 2 → k) →ₗ[k] (Fin 2 → k)) =
-      Matrix.toLin' M.val := rfl
-
 noncomputable def liftChar (χ : G →* Ωˣ) (h : ∀ g, (χ g : Ω) ∈ ι.range) : G →* k where
   toFun g := (h g).choose
   map_one' := ι.injective (by rw [(h 1).choose_spec, map_one, map_one, Units.val_one])
@@ -154,8 +150,6 @@ def fixedSubfield (φ : Ω →+* Ω) : Subfield Ω where
     simp only [Set.mem_setOf_eq] at ha ⊢; rw [map_neg, ha]
   inv_mem' a ha := by
     simp only [Set.mem_setOf_eq] at ha ⊢; rw [map_inv₀, ha]
-
-theorem mem_fixedSubfield {φ : Ω →+* Ω} {y : Ω} : y ∈ fixedSubfield φ ↔ φ y = y := Iff.rfl
 
 variable {G : Type*} [Group G] {k : Type} [Field k] [Fintype k] (ι : k →+* Ω)
   (p n : ℕ) [Fact p.Prime] [CharP Ω p]

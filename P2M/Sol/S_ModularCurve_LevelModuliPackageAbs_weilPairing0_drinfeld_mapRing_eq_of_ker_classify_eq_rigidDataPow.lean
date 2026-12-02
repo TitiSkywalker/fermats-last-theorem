@@ -105,17 +105,6 @@ theorem coords_unique {W : WeierstrassCurve.Projective T} {S : Section W} {x y x
     (h : IsSectionThrough S x y) (h' : IsSectionThrough S x' y') : x = x' ∧ y = y' :=
   ((equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough W).2 S S x y x' y' h h').mp rfl
 
-theorem section_unique {W : WeierstrassCurve.Projective T} {S S' : Section W} {x y : T}
-    (h : IsSectionThrough S x y) (h' : IsSectionThrough S' x y) : S = S' :=
-  ((equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough W).2 S S' x y x y h h').mpr ⟨rfl, rfl⟩
-
-def sectionThrough (W : WeierstrassCurve.Projective T) (x y : T) (h : W.toAffine.Equation x y) : Section W :=
-  (((equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough W).1 x y).mp h).choose
-
-theorem sectionThrough_spec (W : WeierstrassCurve.Projective T) (x y : T) (h : W.toAffine.Equation x y) :
-    IsSectionThrough (sectionThrough W x y h) x y :=
-  (((equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough W).1 x y).mp h).choose_spec
-
 theorem equation_of_isSectionThrough {W : WeierstrassCurve.Projective T} {S : Section W} {x y : T}
     (h : IsSectionThrough S x y) : W.toAffine.Equation x y :=
   ((equation_iff_exists_isSectionThrough_and_eq_iff_of_isSectionThrough W).1 x y).mpr ⟨S, h⟩
@@ -123,24 +112,6 @@ theorem equation_of_isSectionThrough {W : WeierstrassCurve.Projective T} {S : Se
 end Through
 
 section Main
-
-def coords (q : ℕ) [Fact q.Prime] (A₀ : Type) [CommRing A₀]
-    (𝒢 : GroupLaws A₀) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
-    (𝒯 : LevelTransport A₀ 𝒢 q) (h𝒯 : 𝒯.IsSectionTransport)
-    {T : Type} [CommRing T] [Algebra A₀ T] (E : WeierstrassCurve T) (hq : IsUnit ((q : ℕ) : T)) (x : RawDrinfeldPair T)
-    (hx : RawDrinfeldPair.IsLevel 𝒢 q E x) : LevelPData T :=
-  let h := RawDrinfeldPair.IsLevel.exists_isSectionThrough_of_isUnit q A₀ 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 E hq x hx
-  ⟨h.1.choose, h.1.choose_spec.choose, h.2.choose, h.2.choose_spec.choose⟩
-
-theorem coords_spec (q : ℕ) [Fact q.Prime] (A₀ : Type) [CommRing A₀]
-    (𝒢 : GroupLaws A₀) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
-    (𝒯 : LevelTransport A₀ 𝒢 q) (h𝒯 : 𝒯.IsSectionTransport)
-    {T : Type} [CommRing T] [Algebra A₀ T] (E : WeierstrassCurve T) (hq : IsUnit ((q : ℕ) : T)) (x : RawDrinfeldPair T)
-    (hx : RawDrinfeldPair.IsLevel 𝒢 q E x) :
-    IsSectionThrough x.P (coords q A₀ 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 E hq x hx).xP (coords q A₀ 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 E hq x hx).yP ∧
-    IsSectionThrough x.Q (coords q A₀ 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 E hq x hx).xQ (coords q A₀ 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 E hq x hx).yQ :=
-  let h := RawDrinfeldPair.IsLevel.exists_isSectionThrough_of_isUnit q A₀ 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 E hq x hx
-  ⟨h.1.choose_spec.choose_spec, h.2.choose_spec.choose_spec⟩
 
 theorem isLevelPStructure_of_isSectionThrough (q : ℕ) [Fact q.Prime] (A₀ : Type) [CommRing A₀]
     (𝒢 : GroupLaws A₀) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
@@ -170,21 +141,6 @@ open ModularCurve ModularCurve.LevelRelabelling WeierstrassCurve.DrinfeldGlobal 
 attribute [local instance] MvPolynomial.gradedAlgebra
 
 namespace K8EQA
-
-theorem drinVCInv (A : Type) [CommRing A] (𝒢 : GroupLaws A) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
-    (q : ℕ) [Fact q.Prime] (hq3 : 3 ≤ q) (𝒯 : LevelTransport A 𝒢 q) (h𝒯 : 𝒯.IsSectionTransport)
-    {Ω : Type} [Field Ω] [IsAlgClosed Ω] [DecidableEq Ω] [Algebra A Ω] (hqΩ : ((q : ℕ) : Ω) ≠ 0)
-    (W : WeierstrassCurve Ω) [W.IsElliptic] (C : WeierstrassCurve.VariableChange Ω) [(C • W).IsElliptic]
-    (u : RawDrinfeldPair Ω) (hu : RawDrinfeldPair.IsLevel 𝒢 q W u) (D : ModularCurve.LevelPData Ω)
-    (hP : IsSectionThrough u.P D.xP D.yP) (hQ : IsSectionThrough u.Q D.xQ D.yQ) :
-    weilPairing0 (C • W) Ω (q : ℤ)
-        (toPoint ((C • W).baseChange Ω) (D.variableChange C).xP (D.variableChange C).yP)
-        (toPoint ((C • W).baseChange Ω) (D.variableChange C).xQ (D.variableChange C).yQ) =
-      weilPairing0 W Ω (q : ℤ) (toPoint (W.baseChange Ω) D.xP D.yP) (toPoint (W.baseChange Ω) D.xQ D.yQ) := by
-  have hq2 : q ≠ 2 := by omega
-  have hD : ModularCurve.IsLevelPStructure W q D :=
-    K8EQ.isLevelPStructure_of_isSectionThrough q A 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 hq2 W (isUnit_iff_ne_zero.mpr hqΩ) u hu D hP hQ
-  exact WeierstrassCurve.Affine.weilPairing0_toPoint_variableChange W C q hq3 hqΩ D hD
 
 end K8EQA
 

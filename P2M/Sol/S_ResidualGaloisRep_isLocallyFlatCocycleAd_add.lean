@@ -58,9 +58,6 @@ theorem cocycle_mul (c : Z1) (σ τ : Γp) :
         (c : Γp → Module.End k ρbar.V) σ :=
   (mem_cocycles₁_iff (c : Γp → Module.End k ρbar.V)).mp c.2 σ τ
 
-theorem cocycle_one (c : Z1) : (c : Γp → Module.End k ρbar.V) 1 = 0 :=
-  cocycles₁_map_one c
-
 theorem act_def (c : Z1) (σ : Γp) (x : ρbar.V × ρbar.V) :
     ρbar.dualLiftModuleActAd p c σ x =
       (A σ x.1, (c : Γp → Module.End k ρbar.V) σ (A σ x.1) + A σ x.2) := rfl

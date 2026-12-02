@@ -134,21 +134,6 @@ private theorem _root_.AlgebraicCurve.Place.ord_eq_zero_of_evalAt_ne_zero_G {K F
 
 end Place
 p2m_export "AlgebraicCurve" "Place.ord_eq_zero_of_evalAt_ne_zero_G"
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-theorem Place.ord_pos_of_evalAt_eq_zero_G {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) (h : v.evalAt f = 0) :
-    0 < v.ord f := by
-  have h0 := v.ord_nonneg_of_mem_G hf
-  rcases h0.lt_or_eq with hlt | heq
-  · exact hlt
-  · exfalso
-    obtain ⟨hm, hu⟩ := v.exists_isUnit_of_ord_eq_zero_G hf0 heq.symm
-    have hres : IsLocalRing.residue v.toValuationSubring ⟨f, hm⟩ ≠ 0 :=
-      (IsLocalRing.residue_ne_zero_iff_isUnit _).2 hu
-    apply hres
-    rw [← v.algebraMap_evalAt hv hm, h, map_zero]
-
 namespace ComponentChart p2m_export "AlgebraicCurve.ComponentChart" "integers algebraMap_mem_iff residue residue_algebraMap ker_residue dom" end ComponentChart
 namespace ComponentChart
 p2m_open_scoped "AlgebraicCurve.ComponentChart" in
@@ -253,63 +238,7 @@ theorem residue_ne_zero_of_abv_eq_one_G {L : Type*} [Field L] {A : ValuationSubr
   have hinv : x⁻¹ ∈ A := (hμA _).2 (by rw [map_inv₀, h, inv_one])
   exact isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
 
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.evalAt_add_G {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [v.algebraMap_evalAt hv (add_mem hf hg), map_add, v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_add]
-  rfl
-
 namespace Annulus p2m_export "AlgebraicCurve.Annulus" "IsAttached existsUnique_evalAt_eq modulus modulus_mem dom mem_dom param ord_param_sub sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends ord_residue_add_nonneg_and_abv_le_one_of_isAttached_both_ends residue_evalAt_eq_evalAt_residue_of_isAttached_both_ends" end Annulus
-p2m_open_scoped "AlgebraicCurve.Annulus" in
-
-theorem Annulus.exists_mem_dom_abv_evalAt_param_ne_G {L : Type*} [Field L] [IsAlgClosed L] {A : ValuationSubring L}
-    {F : Type*} [Field F] [Algebra L F]
-    (μ : AbsoluteValue L ℝ) (hμA : ∀ a : L, a ∈ A ↔ μ a ≤ 1)
-    (An : Annulus A F) (hmod0 : (An.modulus : L) ≠ 0) :
-    ∃ Q₁ ∈ An.dom, ∃ Q₂ ∈ An.dom, μ (Q₁.evalAt An.param) ≠ μ (Q₂.evalAt An.param) := by
-  set π : L := (An.modulus : L) with hπ
-  have hμπ0 : 0 < μ π := μ.pos hmod0
-  have hμπ1 : μ π < 1 := abv_lt_one_of_mem_maximalIdeal_G μ hμA An.modulus_mem
-  obtain ⟨c₂, hc₂⟩ := IsAlgClosed.exists_pow_nat_eq π (by norm_num : 0 < 2)
-  obtain ⟨c₃, hc₃⟩ := IsAlgClosed.exists_pow_nat_eq π (by norm_num : 0 < 3)
-  have hμc₂ : μ c₂ ^ 2 = μ π := by rw [← map_pow, hc₂]
-  have hμc₃ : μ c₃ ^ 3 = μ π := by rw [← map_pow, hc₃]
-  have hc₂0 : c₂ ≠ 0 := by rintro rfl; apply hmod0; rw [← hc₂]; norm_num
-  have hc₃0 : c₃ ≠ 0 := by rintro rfl; apply hmod0; rw [← hc₃]; norm_num
-  have hμc₂1 : μ c₂ < 1 := by
-    by_contra h; push Not at h
-    have : 1 ≤ μ c₂ ^ 2 := one_le_pow₀ h
-    linarith
-  have hμc₃1 : μ c₃ < 1 := by
-    by_contra h; push Not at h
-    have : 1 ≤ μ c₃ ^ 3 := one_le_pow₀ h
-    linarith
-  have hc₂A : c₂ ∈ A := (hμA _).2 hμc₂1.le
-  have hc₃A : c₃ ∈ A := (hμA _).2 hμc₃1.le
-  have hc₂𝔪 := mem_maximalIdeal_of_abv_lt_one_G μ hμA hc₂A hμc₂1
-  have hc₃𝔪 := mem_maximalIdeal_of_abv_lt_one_G μ hμA hc₃A hμc₃1
-  have hc₃sqA : c₃ ^ 2 ∈ A := pow_mem hc₃A 2
-  have hc₃sq𝔪 : (⟨c₃ ^ 2, hc₃sqA⟩ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
-    have e1 : (⟨c₃ ^ 2, hc₃sqA⟩ : ↥A) = (⟨c₃, hc₃A⟩ : ↥A) ^ 2 := Subtype.ext (by simp)
-    rw [e1]; exact Ideal.pow_mem_of_mem _ hc₃𝔪 2 (by norm_num)
-  obtain ⟨Q₂, ⟨hQ₂, hzQ₂⟩, -⟩ := An.existsUnique_evalAt_eq ⟨c₂, hc₂A⟩ hc₂𝔪 hc₂0
-    ⟨⟨c₂, hc₂A⟩, hc₂𝔪, by rw [← hπ, ← hc₂]; ring⟩
-  obtain ⟨Q₃, ⟨hQ₃, hzQ₃⟩, -⟩ := An.existsUnique_evalAt_eq ⟨c₃, hc₃A⟩ hc₃𝔪 hc₃0
-    ⟨⟨c₃ ^ 2, hc₃sqA⟩, hc₃sq𝔪, by rw [← hπ, ← hc₃]; ring⟩
-  refine ⟨Q₂, hQ₂, Q₃, hQ₃, ?_⟩
-  rw [hzQ₂, hzQ₃]
-  show μ c₂ ≠ μ c₃
-  intro heq
-  have h0 : 0 < μ c₂ := μ.pos hc₂0
-  have h23 : μ c₂ ^ 2 = μ c₂ ^ 3 := by rw [hμc₂, ← hμc₃, heq]
-  have : μ c₂ ^ 2 * (1 - μ c₂) = 0 := by ring_nf; linarith [h23]
-  rcases mul_eq_zero.1 this with h | h
-  · exact (pow_pos h0 2).ne' h
-  · exact hμc₂1.ne (by linarith)
-
 end IsometryHelpers
 
 end AlgebraicCurve

@@ -220,8 +220,6 @@ def Sg (g : F) : Subalgebra A F where
   zero_mem' := ⟨fun _ => zero_mem _, InT.zero L _⟩
   algebraMap_mem' := fun a => ⟨fun i => algebraMap_mem (R i) a.2, InT.const L _ _⟩
 
-theorem mem_Sg_iff {g u : F} : u ∈ Sg R g ↔ (∀ i, u ∈ (R i).integers) ∧ InT L g u := Iff.rfl
-
 theorem aeval_mem_Sg {g : F} (hg : ∀ i, g ∈ (R i).integers) {p : L[X]} (hp : ∀ j, p.coeff j ∈ A) :
     aeval g p ∈ Sg R g :=
   ⟨fun i => aeval_mem_valuationSubring (hg i) fun j => algebraMap_mem (R i) (hp j), InT.aeval _ _⟩
@@ -540,11 +538,6 @@ theorem isUnit₁_of_isUnit {i : ι} {x : F} (hx : x ∈ (R i).integers)
     (hu : IsUnit (⟨x, hx⟩ : (R i).integers)) : IsUnit (⟨x, hle i hx⟩ : (R₁ i).integers) :=
   hu.map (ValuationSubring.inclusion _ _ (hle i))
 
-theorem valuation_lt_one_of_valuation₁_lt_one {i : ι} {x : F} (hx : (R₁ i).integers.valuation x < 1) :
-    (R i).integers.valuation x < 1 :=
-  ((R i).integers.mem_nonunits_iff).mp
-    ((ValuationSubring.nonunits_le_nonunits.mpr (hle i)) (((R₁ i).integers.mem_nonunits_iff).mpr hx))
-
 omit hle in
 
 theorem valuation₁_algebraMap_eq_one (i : ι) {s : L} (hs : A₁.valuation s = 1) :
@@ -592,10 +585,6 @@ def rho₁ (h₁ : A ≤ A₁) (M : Subalgebra A F) : Submodule (ResidueField A�
       rfl
 
 variable {R₁}
-
-theorem mem_rho₁_iff {M : Subalgebra A F} {h : ∀ i, Fb₁ i} :
-    h ∈ rho₁ R₁ h₁ M ↔ ∃ y : F, ∃ hy : ∀ i, y ∈ (R₁ i).integers, y ∈ Loc h₁ M ∧
-      ∀ i, (R₁ i).residue ⟨y, hy i⟩ = h i := Iff.rfl
 
 theorem mul_mem_rho₁ {M : Subalgebra A F} {x y : ∀ i, Fb₁ i} (hx : x ∈ rho₁ R₁ h₁ M)
     (hy : y ∈ rho₁ R₁ h₁ M) : x * y ∈ rho₁ R₁ h₁ M := by

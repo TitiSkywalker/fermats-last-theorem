@@ -30,20 +30,8 @@ noncomputable def locHom (z : X) : X.presheaf.stalk z →+* F :=
 theorem locHom_apply (z : X) (s : X.presheaf.stalk z) :
     locHom φ z s = φ.symm (algebraMap (X.presheaf.stalk z) X.functionField s) := rfl
 
-theorem φ_locHom (z : X) (s : X.presheaf.stalk z) :
-    φ (locHom φ z s) = algebraMap (X.presheaf.stalk z) X.functionField s := by
-  rw [locHom_apply, RingEquiv.apply_symm_apply]
-
 theorem locHom_injective (z : X) : Function.Injective (locHom φ z) :=
   φ.symm.injective.comp (IsFractionRing.injective (X.presheaf.stalk z) X.functionField)
-
-theorem range_locHom (z : X) : (locHom φ z).range = SemistableModel.localRing X φ z := rfl
-
-theorem mem_localRing_iff (z : X) (f : F) :
-    f ∈ SemistableModel.localRing X φ z ↔ ∃ s, locHom φ z s = f := Iff.rfl
-
-theorem locHom_mem (z : X) (s : X.presheaf.stalk z) : locHom φ z s ∈ SemistableModel.localRing X φ z :=
-  ⟨s, rfl⟩
 
 noncomputable def locEquiv (z : X) : X.presheaf.stalk z ≃+* ↥(SemistableModel.localRing X φ z) :=
   RingEquiv.ofBijective (locHom φ z).rangeRestrict
@@ -51,55 +39,6 @@ noncomputable def locEquiv (z : X) : X.presheaf.stalk z ≃+* ↥(SemistableMode
 
 @[scoped simp] theorem coe_locEquiv (z : X) (s : X.presheaf.stalk z) :
     ((locEquiv φ z s : ↥(SemistableModel.localRing X φ z)) : F) = locHom φ z s := rfl
-
-theorem isUnit_iff_exists_mul_eq_one (z : X) (s : X.presheaf.stalk z) :
-    IsUnit s ↔ ∃ g ∈ SemistableModel.localRing X φ z, locHom φ z s * g = 1 := by
-  constructor
-  · rintro ⟨u, rfl⟩
-    refine ⟨locHom φ z ((u⁻¹ : (X.presheaf.stalk z)ˣ) : X.presheaf.stalk z), locHom_mem φ z _, ?_⟩
-    rw [← map_mul, Units.mul_inv, map_one]
-  · rintro ⟨g, ⟨t, rfl⟩, h⟩
-    change locHom φ z s * locHom φ z t = 1 at h
-    rw [← map_mul] at h
-    have h1 : s * t = 1 := locHom_injective φ z (by rw [h, map_one])
-    exact IsUnit.of_mul_eq_one t h1
-
-theorem locHom_stalkSpecializes {z₁ z₂ : X} (h : z₁ ⤳ z₂) (s : X.presheaf.stalk z₂) :
-    locHom φ z₁ ((X.presheaf.stalkSpecializes h).hom s) = locHom φ z₂ s := by
-  simp only [locHom_apply, RingHom.algebraMap_toAlgebra]
-  congr 1
-  change (X.presheaf.stalkSpecializes h ≫ X.presheaf.stalkSpecializes _).hom s = _
-  rw [TopCat.Presheaf.stalkSpecializes_comp]
-
-theorem localRing_le_of_specializes {z₁ z₂ : X} (h : z₁ ⤳ z₂) :
-    SemistableModel.localRing X φ z₂ ≤ SemistableModel.localRing X φ z₁ := by
-  rintro f ⟨s, rfl⟩
-  exact ⟨(X.presheaf.stalkSpecializes h).hom s, locHom_stalkSpecializes φ h s⟩
-
-noncomputable def VK (V : ValuationSubring F) : ValuationSubring X.functionField :=
-  V.comap (φ.symm : X.functionField ≃+* F).toRingHom
-
-theorem mem_VK_iff (V : ValuationSubring F) (k : X.functionField) : k ∈ VK φ V ↔ φ.symm k ∈ V := Iff.rfl
-
-theorem algebraMap_mem_VK_iff (V : ValuationSubring F) (z : X) (s : X.presheaf.stalk z) :
-    algebraMap (X.presheaf.stalk z) X.functionField s ∈ VK φ V ↔ locHom φ z s ∈ V := Iff.rfl
-
-theorem mem_VK_nonunits_iff (V : ValuationSubring F) (k : X.functionField) :
-    k ∈ (VK φ V).nonunits ↔ φ.symm k ∈ V.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, mem_VK_iff, map_inv₀,
-    map_eq_zero_iff _ φ.symm.injective]
-
-theorem forall_mem_VK_iff (V : ValuationSubring F) (z : X) :
-    (∀ s : X.presheaf.stalk z, algebraMap (X.presheaf.stalk z) X.functionField s ∈ VK φ V) ↔
-      SemistableModel.localRing X φ z ≤ V.toSubring := by
-  constructor
-  · rintro h f ⟨s, rfl⟩; exact h s
-  · intro h s; exact h (locHom_mem φ z s)
-
-theorem mem_nonunits_iff_not_isUnit (V : ValuationSubring F) {f : F} (hf : f ∈ V) :
-    f ∈ V.nonunits ↔ ¬ IsUnit (⟨f, hf⟩ : ↥V) := by
-  have := (ValuationSubring.coe_mem_nonunits_iff (A := V) (a := ⟨f, hf⟩))
-  exact this
 
 end Transport
 
@@ -260,110 +199,6 @@ theorem not_isUnit_const_of_mem_maximalIdeal
     Subtype.ext (by rw [NRU345.coe_locEquiv, hs])
   rw [← heq] at hu
   simpa using hu.map (NRU345.locEquiv φ η).symm.toRingHom
-
-theorem exists_frac_of_mem_ofPrime
-    {L F : Type} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
-    (C' : Subring L) (hC'A : ∀ c : L, c ∈ C' → c ∈ A)
-    (N₀ : Subring F)
-    (T : Subring F) (hT : T = Subring.closure ((N₀ : Set F) ∪ Set.range (fun a : ↥A => algebraMap L F (a : L))))
-    (𝔭 : Ideal ↥T) [𝔭.IsPrime]
-    (Bx : Subring F) (hBxN₀ : ∀ f : F, f ∈ Bx → f ∈ N₀)
-    (hN₀Bx : ∀ f : F, f ∈ N₀ ↔ ∃ g h : F, g ∈ Bx ∧ h ∈ Bx ∧ (∀ hh : h ∈ N₀, IsUnit (⟨h, hh⟩ : ↥N₀)) ∧ f * h = g)
-    (T₀ : Finset F)
-    (hT₀ : Bx = Subring.closure ({f : F | ∃ c : L, c ∈ C' ∧ f = algebraMap L F c} ∪ (↑T₀ : Set F)))
-    (B : Subring F) (hB : B = Subring.closure (Set.range (fun a : ↥A => algebraMap L F (a : L)) ∪ (↑T₀ : Set F))) :
-    ∃ hBLx : B ≤ (LocalSubring.ofPrime T 𝔭).toSubring,
-      ∀ f : F, f ∈ (LocalSubring.ofPrime T 𝔭).toSubring →
-        ∃ b c : F, b ∈ B ∧ ∃ hc : c ∈ B,
-          (⟨c, hBLx hc⟩ : ↥(LocalSubring.ofPrime T 𝔭).toSubring) ∉
-              IsLocalRing.maximalIdeal ↥(LocalSubring.ofPrime T 𝔭).toSubring ∧ f * c = b := by
-  classical
-
-  have hAT : ∀ a : ↥A, algebraMap L F (a : L) ∈ T := fun a => by
-    rw [hT]; exact Subring.subset_closure (Set.mem_union_right _ ⟨a, rfl⟩)
-  have hN₀T : ∀ f : F, f ∈ N₀ → f ∈ T := fun f hf => by
-    rw [hT]; exact Subring.subset_closure (Set.mem_union_left _ hf)
-  have hT₀Bx : (↑T₀ : Set F) ⊆ Bx := fun f hf => by
-    rw [hT₀]; exact Subring.subset_closure (Set.mem_union_right _ hf)
-  have hBxB : Bx ≤ B := by
-    rw [hT₀, hB]
-    apply Subring.closure_mono
-    rintro f (⟨c, hc, rfl⟩ | hf)
-    · exact Set.mem_union_left _ ⟨⟨c, hC'A c hc⟩, rfl⟩
-    · exact Set.mem_union_right _ hf
-  have hBT : B ≤ T := by
-    rw [hB]
-    refine (Subring.closure_le (t := T)).2 ?_
-    rintro f (⟨a, rfl⟩ | hf)
-    · exact hAT a
-    · exact hN₀T f (hBxN₀ f (hT₀Bx hf))
-  have hTLx : T ≤ (LocalSubring.ofPrime T 𝔭).toSubring := LocalSubring.le_ofPrime T 𝔭
-  refine ⟨hBT.trans hTLx, ?_⟩
-
-  have key : ∀ t : F, t ∈ T → ∃ b h : F, b ∈ B ∧ h ∈ B ∧ ∃ hh : h ∈ N₀, IsUnit (⟨h, hh⟩ : ↥N₀) ∧ t * h = b := by
-    intro t ht
-    rw [hT] at ht
-    induction ht using Subring.closure_induction with
-    | mem f hf =>
-      rcases hf with hf | ⟨a, rfl⟩
-      · obtain ⟨g, h, hg, hh, hu, hfh⟩ := (hN₀Bx f).1 hf
-        exact ⟨g, h, hBxB hg, hBxB hh, hBxN₀ h hh, hu (hBxN₀ h hh), hfh⟩
-      · refine ⟨algebraMap L F (a : L), 1, ?_, B.one_mem, N₀.one_mem, isUnit_one, mul_one _⟩
-        rw [hB]; exact Subring.subset_closure (Set.mem_union_left _ ⟨a, rfl⟩)
-    | zero => exact ⟨0, 1, B.zero_mem, B.one_mem, N₀.one_mem, isUnit_one, by rw [zero_mul]⟩
-    | one => exact ⟨1, 1, B.one_mem, B.one_mem, N₀.one_mem, isUnit_one, by rw [one_mul]⟩
-    | add f g _ _ ihf ihg =>
-      obtain ⟨b₁, h₁, hb₁, hh₁, hh₁N, hu₁, e₁⟩ := ihf
-      obtain ⟨b₂, h₂, hb₂, hh₂, hh₂N, hu₂, e₂⟩ := ihg
-      refine ⟨b₁ * h₂ + b₂ * h₁, h₁ * h₂, B.add_mem (B.mul_mem hb₁ hh₂) (B.mul_mem hb₂ hh₁), B.mul_mem hh₁ hh₂,
-        N₀.mul_mem hh₁N hh₂N, ?_, ?_⟩
-      · have : (⟨h₁ * h₂, N₀.mul_mem hh₁N hh₂N⟩ : ↥N₀) = ⟨h₁, hh₁N⟩ * ⟨h₂, hh₂N⟩ := rfl
-        rw [this]; exact hu₁.mul hu₂
-      · rw [← e₁, ← e₂]; ring
-    | neg f _ ihf =>
-      obtain ⟨b, h, hb, hh, hhN, hu, e⟩ := ihf
-      exact ⟨-b, h, B.neg_mem hb, hh, hhN, hu, by rw [← e]; ring⟩
-    | mul f g _ _ ihf ihg =>
-      obtain ⟨b₁, h₁, hb₁, hh₁, hh₁N, hu₁, e₁⟩ := ihf
-      obtain ⟨b₂, h₂, hb₂, hh₂, hh₂N, hu₂, e₂⟩ := ihg
-      refine ⟨b₁ * b₂, h₁ * h₂, B.mul_mem hb₁ hb₂, B.mul_mem hh₁ hh₂, N₀.mul_mem hh₁N hh₂N, ?_, ?_⟩
-      · have : (⟨h₁ * h₂, N₀.mul_mem hh₁N hh₂N⟩ : ↥N₀) = ⟨h₁, hh₁N⟩ * ⟨h₂, hh₂N⟩ := rfl
-        rw [this]; exact hu₁.mul hu₂
-      · rw [← e₁, ← e₂]; ring
-
-  have hunitN₀ : ∀ (h : F) (hh : h ∈ N₀), IsUnit (⟨h, hh⟩ : ↥N₀) → ∀ hh' : h ∈ (LocalSubring.ofPrime T 𝔭).toSubring,
-      IsUnit (⟨h, hh'⟩ : ↥(LocalSubring.ofPrime T 𝔭).toSubring) := by
-    intro h hh hu hh'
-    let ι : ↥N₀ →+* ↥(LocalSubring.ofPrime T 𝔭).toSubring :=
-      Subring.inclusion (fun f hf => hTLx (hN₀T f hf))
-    have : ι ⟨h, hh⟩ = ⟨h, hh'⟩ := rfl
-    rw [← this]; exact hu.map ι
-
-  intro f hf
-  obtain ⟨⟨t₁, ⟨t₂, ht₂⟩⟩, e⟩ :=
-    IsLocalization.surj 𝔭.primeCompl (⟨f, hf⟩ : ↥(LocalSubring.ofPrime T 𝔭).toSubring)
-  have e' : f * (t₂ : F) = (t₁ : F) := by
-    have := congrArg Subtype.val e
-    simp at this
-    exact this
-  obtain ⟨b₁, h₁, hb₁, hh₁, hh₁N, hu₁, e₁⟩ := key _ t₁.2
-  obtain ⟨b₂, h₂, hb₂, hh₂, hh₂N, hu₂, e₂⟩ := key _ t₂.2
-  refine ⟨b₁ * h₂, b₂ * h₁, B.mul_mem hb₁ hh₂, B.mul_mem hb₂ hh₁, ?_, ?_⟩
-  · rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not]
-    have ht₂u : IsUnit (algebraMap ↥T ↥(LocalSubring.ofPrime T 𝔭).toSubring t₂) :=
-      IsLocalization.map_units _ (⟨t₂, ht₂⟩ : 𝔭.primeCompl)
-    have hval : (⟨b₂ * h₁, (hBT.trans hTLx) (B.mul_mem hb₂ hh₁)⟩ : ↥(LocalSubring.ofPrime T 𝔭).toSubring) =
-        algebraMap ↥T ↥(LocalSubring.ofPrime T 𝔭).toSubring t₂ *
-          ⟨h₂, hTLx (hN₀T _ hh₂N)⟩ * ⟨h₁, hTLx (hN₀T _ hh₁N)⟩ := by
-      apply Subtype.ext
-      change b₂ * h₁ = (t₂ : F) * h₂ * h₁
-      rw [← e₂]
-    rw [hval]
-    exact (ht₂u.mul (hunitN₀ h₂ hh₂N hu₂ _)).mul (hunitN₀ h₁ hh₁N hu₁ _)
-  · calc f * (b₂ * h₁) = f * ((t₂ : F) * h₂ * h₁) := by rw [← e₂]
-      _ = (f * (t₂ : F)) * h₁ * h₂ := by ring
-      _ = (t₁ : F) * h₁ * h₂ := by rw [e']
-      _ = b₁ * h₂ := by rw [e₁]
 
 end NRU
 p2m_reactivate "P2MW.S_AlgebraicGeometry_forall_mem_iff_not_exists_or_of_isPrime_of_ne_nodeIdeal_of_nodeChart.NRU345"
@@ -952,10 +787,6 @@ theorem CS_mono (A : ValuationSubring L) (C' : Subring L) {S S' : Finset L} (h :
   intro c hc
   rw [mem_CS_iff] at hc ⊢
   exact ⟨hc.1, Subfield.closure_mono (Set.union_subset_union_right _ (Finset.coe_subset.mpr h)) hc.2⟩
-
-theorem le_CS (A : ValuationSubring L) (C' : Subring L) (hC'A : ∀ c : L, c ∈ C' → c ∈ A) (S : Finset L) :
-    C' ≤ CS A C' S := fun c hc =>
-  (mem_CS_iff A C' S c).mpr ⟨hC'A c hc, Subfield.subset_closure (Set.mem_union_left _ hc)⟩
 
 theorem mem_CS_of_mem (A : ValuationSubring L) (C' : Subring L) (S : Finset L) (hS : ∀ s ∈ S, s ∈ A)
     {s : L} (hs : s ∈ S) : s ∈ CS A C' S :=

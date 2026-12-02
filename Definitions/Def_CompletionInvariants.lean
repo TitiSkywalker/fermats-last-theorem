@@ -47,15 +47,6 @@ theorem stabilizer_smulCommClass (𝔓 : Ideal B) :
   show stabAut A B G 𝔓 g (a • x) = a • stabAut A B G 𝔓 g x
   exact map_smul (stabAut A B G 𝔓 g) a x
 
-theorem selfCompletion_smulCommClass :
-    letI := selfCompletionMulSemiringAction A B G 𝔭
-    SMulCommClass G A (AdicCompletion (𝔭.map (algebraMap A B)) B) := by
-  letI := selfCompletionMulSemiringAction A B G 𝔭
-  refine ⟨fun g a x => ?_⟩
-  show stabAut A B G _ (toStabilizerExtended A B G 𝔭 g) (a • x) =
-    a • stabAut A B G _ (toStabilizerExtended A B G 𝔭 g) x
-  exact map_smul (stabAut A B G _ (toStabilizerExtended A B G 𝔭 g)) a x
-
 theorem selfCompletion_smul_completionBaseChangeHom (g : G) (x : AdicCompletion 𝔭 A) :
     letI := selfCompletionMulSemiringAction A B G 𝔭
     g • completionBaseChangeHom B 𝔭 x = completionBaseChangeHom B 𝔭 x := by
@@ -96,19 +87,6 @@ variable {k : Type*} {S₁ : Type*} {S₂ : Type*} [CommSemiring k] [Semiring S�
   [Algebra k S₁] [Algebra k S₂] (M : Type*) [Monoid M]
   [MulSemiringAction M S₁] [MulSemiringAction M S₂]
   [SMulCommClass M k S₁] [SMulCommClass M k S₂]
-
-noncomputable def fixedPointsCongr (e : S₁ ≃ₐ[k] S₂)
-    (he : ∀ (m : M) (s : S₁), e (m • s) = m • e s) :
-    FixedPoints.subalgebra k S₁ M ≃ₐ[k] FixedPoints.subalgebra k S₂ M where
-  toFun x := ⟨e x, fun m => by rw [← he, x.2 m]⟩
-  invFun y := ⟨e.symm y, fun m => by
-    apply e.injective
-    rw [he, e.apply_symm_apply, y.2 m]⟩
-  left_inv x := Subtype.ext (e.symm_apply_apply _)
-  right_inv y := Subtype.ext (e.apply_symm_apply _)
-  map_mul' x y := Subtype.ext (map_mul e _ _)
-  map_add' x y := Subtype.ext (map_add e _ _)
-  commutes' r := Subtype.ext (e.commutes r)
 
 end FixedTransport
 

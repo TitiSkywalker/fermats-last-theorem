@@ -47,16 +47,6 @@ noncomputable def pmap {K F : Type} [Field K] [Field F] [Algebra K F] (W : Weier
 theorem pmap_zero {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) :
     pmap (F := F) W 0 = 0 := map_zero _
 
-theorem pmap_some {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) {x y : K}
-    (h : W.toAffine.Nonsingular x y) :
-    pmap (F := F) W (WeierstrassCurve.Affine.Point.some x y h) =
-      WeierstrassCurve.Affine.Point.some (algebraMap K F x) (algebraMap K F y)
-        ((WeierstrassCurve.Affine.map_nonsingular W (algebraMap K F).injective x y).mpr h) := rfl
-
-theorem pmap_injective {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) :
-    Function.Injective (pmap (F := F) W) :=
-  WeierstrassCurve.Affine.Point.map_injective (W' := W) (Algebra.ofId K F)
-
 theorem toPoint_baseChange {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) (x y : K) :
     toPoint (W.map (algebraMap K F)) (algebraMap K F x) (algebraMap K F y) = pmap W (toPoint W x y) := by
   by_cases h : W.toAffine.Nonsingular x y
@@ -157,33 +147,6 @@ theorem fst_coeff_zero (L : Type) [Field L] (q : ℕ) (c : Lˣ) :
     (ModularCurve.tateToricPoint L q c).1.coeff 0 = (c : L) / (1 - (c : L)) ^ 2 := by
   rw [ModularCurve.tateToricPoint_eq_toricPoint, ModularCurve.toricPoint_fst,
     show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_mk, if_pos rfl]
-
-theorem snd_coeff_zero (L : Type) [Field L] (q : ℕ) (c : Lˣ) :
-    (ModularCurve.tateToricPoint L q c).2.coeff 0 = (c : L) ^ 2 / (1 - (c : L)) ^ 3 := by
-  rw [ModularCurve.tateToricPoint_eq_toricPoint, ModularCurve.toricPoint_snd,
-    show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_mk, if_pos rfl]
-
-theorem R_ne_zero (L : Type) [Field L] [CharZero L] (q : ℕ) (ℓ : ℕ) (hℓ : Odd ℓ)
-    (c : Lˣ) (hc : c ^ ℓ = 1) (hc1 : c ≠ 1) :
-    2 * (ModularCurve.tateToricPoint L q c).2 + (ModularCurve.tateToricPoint L q c).1 ≠ 0 := by
-  intro h0
-  have h := congrArg (fun s : LaurentSeries L => s.coeff 0) h0
-  simp only [HahnSeries.coeff_zero] at h
-  rw [HahnSeries.coeff_add, show (2 : LaurentSeries L) = HahnSeries.C (2 : L) from (map_ofNat HahnSeries.C 2).symm,
-    HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, snd_coeff_zero, fst_coeff_zero, smul_eq_mul] at h
-  have hc1' : (1 : L) - (c : L) ≠ 0 := by
-    rw [sub_ne_zero]; intro e; apply hc1; ext; rw [Units.val_one]; exact e.symm
-  have hc0 : (c : L) ≠ 0 := c.ne_zero
-  have hcm1 : (c : L) ≠ -1 := by
-    intro e
-    have : ((c : L)) ^ ℓ = 1 := by rw [← Units.val_pow_eq_pow_val, hc, Units.val_one]
-    rw [e, hℓ.neg_one_pow] at this
-    norm_num at this
-  field_simp at h
-  have : (c : L) * ((c : L) + 1) = 0 := by linear_combination h
-  rcases mul_eq_zero.mp this with e | e
-  · exact hc0 e
-  · exact hcm1 (by linear_combination e)
 
 theorem X_ne_zero (L : Type) [Field L] [CharZero L] (ι : L →+* ℂ) (q : ℕ) (ℓ : ℕ) (hℓ : ℓ ≠ 0)
     (c : Lˣ) (hc : c ^ ℓ = 1) (hc1 : c ≠ 1) :

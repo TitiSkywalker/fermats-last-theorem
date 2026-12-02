@@ -190,10 +190,6 @@ theorem isClosed_units_set : IsClosed {u : v.adicCompletion K | Valued.v u = 1} 
   rw [units_set_eq_diff]
   exact (isClosed_ball v _).sdiff (isOpen_ball v _)
 
-theorem isOpen_units_set : IsOpen {u : v.adicCompletion K | Valued.v u = 1} := by
-  rw [units_set_eq_diff]
-  exact (isOpen_ball v _).sdiff (isClosed_ball v _)
-
 theorem units_set_subset_ball_zero :
     {u : v.adicCompletion K | Valued.v u = 1} ⊆ {x : v.adicCompletion K | Valued.v x ≤ WithZero.exp 0} := by
   intro u hu
@@ -234,10 +230,6 @@ theorem exp_mul_le_iff {k m r : ℤ} (hr : k + r = m) (X : WithZero (Multiplicat
   · obtain ⟨j, rfl⟩ : ∃ j : ℤ, X = WithZero.exp j := ⟨_, (WithZero.exp_log hX).symm⟩
     rw [← WithZero.exp_add, WithZero.exp_le_exp, WithZero.exp_le_exp]
     omega
-
-theorem exp_mul_lt_iff {k m r : ℤ} (hr : k + r = m) (X : WithZero (Multiplicative ℤ)) :
-    WithZero.exp m < WithZero.exp k * X ↔ WithZero.exp r < X := by
-  rw [← not_le, ← not_le, exp_mul_le_iff hr]
 
 theorem charExt_eq_of_valued_sub_le {χ : (v.adicCompletion K)ˣ →* ℂˣ} {a : ℕ}
     (hχ : ∀ u ∈ higherUnitsAt K v a, χ u = 1) {y₀ y : v.adicCompletion K} (hy₀ : y₀ ≠ 0)
@@ -373,10 +365,6 @@ def goodSet : Set (v.adicCompletion K) :=
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem badSet_subset_units : badSet v n h c z ⊆ {u : v.adicCompletion K | Valued.v u = 1} :=
-  fun _ hu => hu.1
-
-omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
-theorem goodSet_subset_units : goodSet v n h c z ⊆ {u : v.adicCompletion K | Valued.v u = 1} :=
   fun _ hu => hu.1
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in

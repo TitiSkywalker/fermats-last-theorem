@@ -36,17 +36,6 @@ theorem mul_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T
   obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
   rfl
 
-theorem one_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) : (G.one t₁).1 = (G.one t₂).1 := by
-  subst h; rfl
-
-theorem inv_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) (P₁ : SchemeHomOver t₁ f) (P₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) :
-    (G.inv t₁ P₁).1 = (G.inv t₂ P₂).1 := by
-  subst h
-  obtain rfl : P₁ = P₂ := Subtype.ext hP
-  rfl
-
 theorem toBase_injective {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
     Function.Injective
       (baseChangePointToBase ι : SchemeHomOver t' (baseChangeStr ι f) → SchemeHomOver (t' ≫ ι) f) :=
@@ -69,10 +58,6 @@ theorem bcEndo_snd : bcEndo ι φ hφ ≫ pullback.snd f ι = pullback.snd f ι 
 
 theorem bcEndo_over : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f :=
   pullback.lift_snd _ _ _
-
-theorem bcEndo_congr {φ ψ : A ⟶ A} (h : φ = ψ) (hφ : φ ≫ f = f) (hψ : ψ ≫ f = f) :
-    bcEndo ι φ hφ = bcEndo ι ψ hψ := by
-  subst h; rfl
 
 theorem bcEndo_eq_id {φ : A ⟶ A} (h : φ = 𝟙 A) (hφ : φ ≫ f = f) : bcEndo ι φ hφ = 𝟙 _ := by
   subst h
@@ -224,10 +209,6 @@ theorem lev_stable_bc (φ : A ⟶ A) (hφ : φ ≫ f = f)
   exact H _ _ hP
 
 end Lev
-
-theorem geometricallyConnected_baseChangeStr [GeometricallyConnected f] :
-    GeometricallyConnected (baseChangeStr ι f) :=
-  inferInstance
 
 theorem abelianSchemePropertyBundle_bc (hb : AbelianSchemePropertyBundle R f) [GeometricallyConnected f]
     (G' : RelativeGroupLaw R' (baseChangeStr ι f)) :

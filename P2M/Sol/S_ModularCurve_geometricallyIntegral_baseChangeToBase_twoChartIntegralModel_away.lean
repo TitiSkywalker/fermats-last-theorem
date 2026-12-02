@@ -83,16 +83,6 @@ theorem isIntegral_of_isPullback (S : Type) [CommRing S] [Algebra ℤ S]
   haveI : Nonempty Z := ⟨E.inv.base (Classical.arbitrary _)⟩
   exact isIntegral_of_isOpenImmersion E.hom
 
-theorem charZero_of_ringHom_rat {K : Type} [Field K] (f : ℚ →+* K) : CharZero K := by
-  obtain ⟨p, hp⟩ := CharP.exists K
-  rcases CharP.char_is_prime_or_zero K p with hpr | rfl
-  · exfalso
-    have h1 : (p : K) = 0 := CharP.cast_eq_zero K p
-    have h2 : f (p : ℚ) = (p : K) := map_natCast f p
-    have h3 : (p : ℚ) ≠ 0 := by exact_mod_cast hpr.ne_zero
-    exact h3 (f.injective (by rw [h2, h1, map_zero]))
-  · exact CharP.charP_to_charZero K
-
 end ModularCurve.GeomIntAux
 
 end

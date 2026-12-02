@@ -95,12 +95,6 @@ theorem compT_pow {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : Sche
   letI := L.pointGroup f; letI := L.pointGroup t
   exact map_pow (evalHom L z) β n
 
-theorem compT_zpow {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f)
-    (β : SchemeHomOver f f) (n : ℤ) :
-    letI := L.pointGroup f; letI := L.pointGroup t; z ⊚ (β ^ n) = (z ⊚ β) ^ n := by
-  letI := L.pointGroup f; letI := L.pointGroup t
-  exact map_zpow (evalHom L z) β n
-
 theorem pow_eq_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f) (n : ℕ) :
     letI := L.pointGroup t; x ^ n = L.nsmul t n x := by
   letI := L.pointGroup t
@@ -183,14 +177,6 @@ def homSubgroup : letI := L.pointCommGroup hc f; Subgroup (SchemeHomOver f f) :=
       rw [compT_inv', compT_inv', compT_inv', hβ]
       change (x ⊚ β * (y ⊚ β))⁻¹ = (x ⊚ β)⁻¹ * (y ⊚ β)⁻¹
       rw [mul_inv] }
-
-include hc in
-theorem isHom_zpow {γ : SchemeHomOver f f} (hγ : IsHom L γ) (n : ℤ) :
-    IsHom L (letI := L.pointCommGroup hc f; γ ^ n) := by
-  letI := L.pointCommGroup hc f
-  have hm : γ ^ n ∈ homSubgroup L hc :=
-    Subgroup.zpow_mem (homSubgroup L hc) (show γ ∈ homSubgroup L hc from hγ) n
-  exact fun {T} t x y => hm t x y
 
 include hc in
 theorem isHom_pow {γ : SchemeHomOver f f} (hγ : IsHom L γ) (n : ℕ) :

@@ -56,10 +56,6 @@ theorem scalar_mem_center (u : Rˣ) :
   rw [Matrix.GeneralLinearGroup.center_eq_range_scalar]
   exact ⟨u, rfl⟩
 
-theorem scalar_comm (u : Rˣ) (g : GL (Fin 2) R) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) u * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) u :=
-  ((Subgroup.mem_center_iff.mp (scalar_mem_center u)) g).symm
-
 theorem exists_scalar_of_mem_center {z : GL (Fin 2) R} (hz : z ∈ Subgroup.center (GL (Fin 2) R)) :
     ∃ u : Rˣ, z = Matrix.GeneralLinearGroup.scalar (Fin 2) u := by
   rw [Matrix.GeneralLinearGroup.center_eq_range_scalar] at hz

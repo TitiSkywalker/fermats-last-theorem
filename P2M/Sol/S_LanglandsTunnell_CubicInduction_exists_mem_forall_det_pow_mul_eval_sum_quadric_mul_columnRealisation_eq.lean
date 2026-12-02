@@ -19,8 +19,6 @@ private def _root_.WsB.QT.ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
     (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
 p2m_export "WsB.QT" "ofRealHom"
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 def realM (e : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ) := e.map ofRealHom
 
 theorem archRealMat3_eq (e : Fin 3 → Fin 3 → ℝ) :
@@ -47,10 +45,6 @@ theorem val_lift (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
 
 def unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) : GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Matrix.GeneralLinearGroup.map ofRealHom (e.nonsingInvUnit (isUnit_iff_ne_zero.mpr h))
-
-theorem val_unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) :
-    ((unitInf e h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) = realM e :=
-  rfl
 
 theorem lift_eq_archInclN (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
     WhittakerBlock.archRealLift3 e = archInclN (Fin 3) ℚ (unitInf (Matrix.of e) h) := by
@@ -232,8 +226,6 @@ abbrev R3 := MvPolynomial (Fin 3) ℂ
 
 def Lsub (o : Fin 3 → Fin 3 → ℝ) : Fin 3 → R3 := fun i => ∑ c : Fin 3, C ((o i c : ℝ) : ℂ) * X c
 
-def qo (o : Fin 3 → Fin 3 → ℝ) (p : R3) : R3 := aeval (Lsub o) p
-
 theorem pderiv_Lsub (o : Fin 3 → Fin 3 → ℝ) (b i : Fin 3) : pderiv b (Lsub o i) = C ((o i b : ℝ) : ℂ) := by
   unfold Lsub
   rw [map_sum]
@@ -324,53 +316,6 @@ theorem target_eq_Λ (o : Fin 3 → Fin 3 → ℝ) (p : R3) (a b j : Fin 3) :
   refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun i' _ => ?_))
   rw [pderiv_comm i' i]
   ring
-
-theorem main
-    (V : Submodule ℂ (AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)) (k₁ : AdelicGL 3 (𝓞 ℚ) ℚ) (hk₁ : archComponent3 (𝓞 ℚ) ℚ k₁ = 1)
-    (hstab : ∀ G ∈ V, ∀ k' : AdelicGL 3 (𝓞 ℚ) ℚ, (∀ q : HeightOneSpectrum (𝓞 ℚ), componentAt3 (𝓞 ℚ) ℚ q k' = 1) →
-      archComponent3 (𝓞 ℚ) ℚ k' ∈ orth3 → (fun g => G (g * k')) ∈ V)
-    (ℓ : ℕ) (p : MvPolynomial (Fin 3) ℂ) (hp : p.IsHomogeneous ℓ) (j : Fin 3)
-    (G : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hG : G ∈ V)
-    (hreal : ∀ o : Fin 3 → Fin 3 → ℝ, (∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0) →
-      MvPolynomial.eval (fun ij : Fin 3 × Fin 3 => ((o ij.1 ij.2 : ℝ) : ℂ)) (MvPolynomial.aeval (fun a : Fin 3 => (MvPolynomial.X (a, j) : MvPolynomial (Fin 3 × Fin 3) ℂ)) p) = G (WhittakerBlock.archRealLift3 o * k₁)) :
-    ∀ a b : Fin 3, ∃ G' ∈ V, ∀ o : Fin 3 → Fin 3 → ℝ, (∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0) →
-      MvPolynomial.eval (fun ij : Fin 3 × Fin 3 => ((o ij.1 ij.2 : ℝ) : ℂ))
-        (∑ i : Fin 3, ∑ i' : Fin 3, MvPolynomial.X (i, a) * MvPolynomial.X (i', b) *
-          MvPolynomial.aeval (fun a : Fin 3 => (MvPolynomial.X (a, j) : MvPolynomial (Fin 3 × Fin 3) ℂ)) (MvPolynomial.pderiv i (MvPolynomial.pderiv i' p))) =
-      G' (WhittakerBlock.archRealLift3 o * k₁) := by
-  intro a b
-  obtain ⟨N, u, c, hu, hΛ⟩ :=
-    LanglandsTunnell.CubicInduction.exists_sum_mul_eval_sphere_eq_of_isHomogeneous ℓ (Λ a b j)
-
-  set kk : Fin N → AdelicGL 3 (𝓞 ℚ) ℚ := fun n => WhittakerBlock.archRealLift3 (HH j (u n)) with hkk
-  refine ⟨∑ n : Fin N, c n • (fun g => G (g * kk n)), ?_, ?_⟩
-  · refine Submodule.sum_mem _ (fun n _ => Submodule.smul_mem _ _ ?_)
-    refine hstab G hG (kk n) (fun q => ?_) ?_
-    · exact componentAt3_lift (HH j (u n)) (HH_det_ne_zero j (u n) (hu n)) q
-    · exact archComponent3_lift_mem_orth3 (HH j (u n)) (HH_det_ne_zero j (u n) (hu n))
-        ((colOrth_iff _).mp (HH_colOrth j (u n) (hu n)))
-  · intro o ho
-    rw [target_eq_Λ, hΛ _ (qo_isHomogeneous o hp)]
-    simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-    refine Finset.sum_congr rfl (fun n _ => ?_)
-    congr 1
-
-    have ho' : ColOrth o := ho
-    have hoH : ColOrth (Matrix.of o * HH j (u n)) := colOrth_mul _ _ ho' (HH_colOrth j (u n) (hu n))
-    have h1 := hreal (Matrix.of o * HH j (u n)) hoH
-    have hdo : (Matrix.of o).det ≠ 0 := det_ne_zero_of_colOrth _ ho'
-    have hdH : (HH j (u n)).det ≠ 0 := HH_det_ne_zero j (u n) (hu n)
-    have h2 : WhittakerBlock.archRealLift3 (Matrix.of o * HH j (u n)) * k₁ =
-        WhittakerBlock.archRealLift3 o * k₁ * kk n := by
-      rw [lift_mul _ _ hdo hdH, mul_assoc, mul_assoc,
-        lift_mul_comm_of_archComponent3_eq_one (HH j (u n)) hdH k₁ hk₁]
-      rfl
-    rw [← h2, ← h1, eval_aeval_Lsub]
-    rw [← show rename (fun a : Fin 3 => (a, j)) p =
-        aeval (fun a : Fin 3 => (X (a, j) : MvPolynomial (Fin 3 × Fin 3) ℂ)) p from by
-      rw [rename_eq_aeval]; rfl, eval_rename]
-    exact congrArg (fun f : Fin 3 → ℂ => eval f p) (funext fun i => by
-      simp [Function.comp_apply, Matrix.mul_apply, HH_col j (u n) (hu n), Complex.ofReal_sum, Complex.ofReal_mul])
 
 end
 

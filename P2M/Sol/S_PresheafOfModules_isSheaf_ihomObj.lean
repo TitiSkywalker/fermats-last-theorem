@@ -58,10 +58,6 @@ noncomputable def ofPresheafHom (X : Cᵒᵖ) (s : (linearSub F N).obj X) : natu
     have := s.1.naturality (Over.homMk g.unop rfl : Over.mk (g.unop ≫ f.unop) ⟶ Over.mk f.unop).op
     exact (ConcreteCategory.congr_hom this x).symm⟩
 
-lemma ofPresheafHom_app (X : Cᵒᵖ) (s : (linearSub F N).obj X) {Y : Cᵒᵖ} (f : X ⟶ Y)
-    (x : F.obj Y) :
-    (ofPresheafHom F N X s).1 f x = appAt s.1 (Opposite.op (Over.mk f.unop)) x := rfl
-
 noncomputable def equivLinearSub (X : Cᵒᵖ) : naturalFamilies F N X ≃ (linearSub F N).obj X where
   toFun φ := ⟨toPresheafHom F N X φ, fun Y r x => (φ.1 Y.unop.hom.op).map_smul r x⟩
   invFun s := ofPresheafHom F N X s

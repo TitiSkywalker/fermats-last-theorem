@@ -410,44 +410,6 @@ theorem not_isStrictSnd_of_isStrictFst {V : Place 𝕂 FM} (h : Psp.IsStrictFst 
 theorem not_isStrictFst_of_isStrictSnd {V : Place 𝕂 FM} (h : Psp.IsStrictSnd α β hα hβ δ V) :
     ¬ Psp.IsStrictFst α β hα hβ δ V := fun h' => not_isStrictSnd_of_isStrictFst h' h
 
-theorem aux_not_isStrictSnd_of_fstKind (I : Iface Psp Rpd α β hα hβ δ SS) {V₀ : Place 𝕂 FM}
-    (hV₀ : JHPlaceSpecialization.IsInftySide (p := p) (M := M) (H := H) (A := A) V₀ ∨ Psp.IsStrictFst α β hα hβ δ V₀) :
-    ¬ Psp.IsStrictSnd α β hα hβ δ V₀ := by
-  intro hs
-  rcases hV₀ with hinf | hsf
-  · have h1 := I.Rinf V₀ hinf
-    apply hs.2
-    unfold JHPlaceSpecialization.Fixed
-    have h2 := hs.1
-
-    conv_rhs => rw [← h1, h2, I.comm]
-  · exact not_isStrictSnd_of_isStrictFst hsf hs
-
-theorem aux_not_isZeroSide_of_fstKind (hA : A.LiesOverPrime p) (I : Iface Psp Rpd α β hα hβ δ SS) {V₀ : Place 𝕂 FM}
-    (hV₀ : JHPlaceSpecialization.IsInftySide (p := p) (M := M) (H := H) (A := A) V₀ ∨ Psp.IsStrictFst α β hα hβ δ V₀) :
-    ¬ JHPlaceSpecialization.IsZeroSide (p := p) (M := M) (H := H) (A := A) V₀ := by
-  intro hz
-  rcases hV₀ with hinf | hsf
-  · exact ModularCurve.JHPlaceSpecialization.not_isInftySide_of_isZeroSide p M H hpM A hA V₀ hz hinf
-  · apply hsf.2
-    unfold JHPlaceSpecialization.Fixed
-    rw [hsf.1]
-    exact (I.Rzero V₀ hz).symm
-
-theorem aux_reduceFst_ne_of_fstKind (I : Iface Psp Rpd α β hα hβ δ SS) {V₀ : Place 𝕂 FM}
-    (hV₀ : JHPlaceSpecialization.IsInftySide (p := p) (M := M) (H := H) (A := A) V₀ ∨ Psp.IsStrictFst α β hα hβ δ V₀)
-    (v : Place κ Fb) (hv : JHPlaceSpecialization.Fixed (p := p) (M := M) (H := H) (hpM := hpM) (A := A) δ v)
-    (haff : JHPlaceSpecialization.IsAffinePlace (p := p) (M := M) (H := H) (hpM := hpM) (A := A) v) :
-    Psp.reduceFst α hα V₀ ≠ v := by
-  intro h
-  rcases hV₀ with hinf | hsf
-  · refine I.Rpole V₀ hinf.1 ?_
-    rw [h]
-    exact haff
-  · apply hsf.2
-    rw [h]
-    exact hv
-
 theorem aux_apply_eq_zero_of_isGoodDiv (I : Iface Psp Rpd α β hα hβ δ SS) {E : Divisor 𝕂 FM} (hE : Psp.IsGoodDiv α β hα hβ δ E) {V : Place 𝕂 FM}
     (hfix : JHPlaceSpecialization.Fixed (p := p) (M := M) (H := H) (hpM := hpM) (A := A) δ (Psp.reduceFst α hα V)) : E V = 0 := by
   by_contra hne
@@ -564,87 +526,6 @@ theorem exists_sub_algebraMap_residue_ne_zero
 end bookkeeping
 
 section addFst
-
-theorem aux_pairCond_residue_add_fst (hA : A.LiesOverPrime p)
-    (I : Iface Psp Rpd α β hα hβ δ SS)
-    (hmodel : Rpd.IsModel α β hα hβ δ) (hO : Rpd.OrderLawFixed α β hα hβ δ)
-    (hSS : ∀ s, s ∈ SS ↔ s ∈ ssNodePairsQExp (ResidueField ↥A) (JHNeronObjectAtP.ΓN p M H hpM) p)
-    (hRL : Rpd.RegularityLaw α β hα hβ δ SS)
-    (E : Divisor 𝕂 FM) (hE : IsGoodAux Psp α β hα hβ δ E)
-    (V₀ : Place 𝕂 FM)
-    (hV₀ : JHPlaceSpecialization.IsInftySide (p := p) (M := M) (H := H) (A := A) V₀ ∨ Psp.IsStrictFst α β hα hβ δ V₀)
-    (hEV₀ : ∀ V ∈ E.support, Psp.reduceFst α hα V ≠ Psp.reduceFst α hα V₀)
-    (f : FM) (hf : f ∈ riemannRochSpace (E + Finsupp.single V₀ 1))
-    (h₁ : f ∈ Rpd.R₁.integers) (h₂ : f ∈ Rpd.R₂.integers) :
-    PairCond (fibreDivFst Psp α β hα hβ δ E + Finsupp.single (Psp.reduceFst α hα V₀) 1) (fibreDivSnd Psp α β hα hβ δ E) SS
-      (Rpd.R₁.residue ⟨f, h₁⟩, Rpd.R₂.residue ⟨f, h₂⟩) := by
-  classical
-  have hE' := aux_add_single_nonneg E hE.1 V₀
-  have hne : ∀ v, JHPlaceSpecialization.Fixed (p := p) (M := M) (H := H) (hpM := hpM) (A := A) δ v →
-      JHPlaceSpecialization.IsAffinePlace (p := p) (M := M) (H := H) (hpM := hpM) (A := A) v → Psp.reduceFst α hα V₀ ≠ v :=
-    fun v hv haff => aux_reduceFst_ne_of_fstKind I hV₀ v hv haff
-  have haffmass : ∀ v, JHPlaceSpecialization.Fixed (p := p) (M := M) (H := H) (hpM := hpM) (A := A) δ v →
-      JHPlaceSpecialization.IsAffinePlace (p := p) (M := M) (H := H) (hpM := hpM) (A := A) v →
-      Finsupp.mapDomain (Psp.reduceFst α hα) (E + Finsupp.single V₀ 1) v = 0 :=
-    fun v hv haff => aux_mapDomain_add_single_eq_zero I hE.2 (hne v hv haff) hv
-  have hD₁ : ∀ u, 0 ≤ fibreDivFst Psp α β hα hβ δ E u := fun u => by
-    unfold fibreDivFst JHPlaceSpecialization.fstDiv
-    exact mapDomain_filter_nonneg _ _ _ hE.1 u
-  have hD₂ : ∀ u, 0 ≤ fibreDivSnd Psp α β hα hβ δ E u := fun u => by
-    unfold fibreDivSnd JHPlaceSpecialization.sndDiv
-    exact mapDomain_filter_nonneg _ _ _ hE.1 u
-  have hsingle : ∀ u, 0 ≤ Finsupp.single (Psp.reduceFst α hα V₀) (1 : ℤ) u := fun u => by
-    rw [Finsupp.single_apply]
-    split_ifs <;> omega
-  unfold PairCond
-  refine ⟨fun w => ?_, fun w => ?_, fun nd hnd => ?_⟩
-  · refine (I.Prim _ hE' _ hf h₁ h₂).1 _ ?_ ?_ ?_ (fun v hv haff => le_of_eq (haffmass v hv haff) |>.trans ?_) w
-    · intro u
-      rw [Finsupp.add_apply]
-      have := hD₁ u
-      have := hsingle u
-      omega
-    · intro u _
-      rw [Finsupp.add_apply]
-      unfold fibreDivFst
-      unfold JHPlaceSpecialization.fstDiv
-      exact aux_mapDomain_filter_add_single_le _ _ _ V₀ u
-    · intro u hu _
-      rw [Finsupp.add_apply]
-      exact le_trans (aux_mapDomain_filter_add_single_le (Psp.reduceFst α hα) E
-          (fun V => ¬ JHPlaceSpecialization.IsZeroSide (p := p) (M := M) (H := H) (A := A) V) V₀ u)
-        (add_le_add (le_trans (le_of_eq (aux_mapDomain_reduceFst_eq_zero I hE.2
-          (support_filter_subset E (fun V => ¬ JHPlaceSpecialization.IsZeroSide (p := p) (M := M) (H := H) (A := A) V)) u hu)) (hD₁ u)) le_rfl)
-    · rw [Finsupp.add_apply]
-      have := hD₁ v
-      have := hsingle v
-      omega
-  · refine (I.Prim _ hE' _ hf h₁ h₂).2.1 (fibreDivSnd Psp α β hα hβ δ E) hD₂ ?_ ?_ (fun v hv haff => le_of_eq (haffmass v hv haff) |>.trans (hD₂ _)) w
-    · intro u _
-      unfold fibreDivSnd
-      unfold JHPlaceSpecialization.sndDiv
-      exact le_of_eq (aux_mapDomain_filter_add_single_of_not (Psp.reduceSnd β hβ δ) E (Psp.IsStrictSnd α β hα hβ δ)
-        (aux_not_isStrictSnd_of_fstKind I hV₀) u)
-    · intro u hu _
-      refine le_trans (le_of_eq (aux_mapDomain_filter_add_single_of_not (Psp.reduceSnd β hβ δ) E
-        (JHPlaceSpecialization.IsZeroSide (p := p) (M := M) (H := H) (A := A))
-        (aux_not_isZeroSide_of_fstKind hA I hV₀) u)) ?_
-      exact le_trans (le_of_eq (aux_mapDomain_reduceSnd_eq_zero I hE.2
-        (support_filter_subset E (JHPlaceSpecialization.IsZeroSide (p := p) (M := M) (H := H) (A := A))) u hu)) (hD₂ u)
-  · refine (I.Prim _ hE' _ hf h₁ h₂).2.2 nd hnd (fun V hVs => ?_)
-    obtain ⟨hfix, haff⟩ := I.SSfix nd hnd
-    have hEV : (E + Finsupp.single V₀ 1 : Divisor 𝕂 FM) V = 0 := by
-      refine aux_add_single_apply_eq_zero E (aux_apply_eq_zero_of_isGoodDiv I hE.2 ?_) ?_
-      · rw [hVs]
-        exact hfix
-      · intro h
-        apply hne nd.1 hfix haff
-        rw [h]
-        exact hVs
-    rcases (mem_riemannRochSpace_iff.mp hf) V with h0 | hle
-    · rw [h0, Place.ord_zero]
-    · rw [hEV, neg_zero] at hle
-      exact hle
 
 end addFst
 

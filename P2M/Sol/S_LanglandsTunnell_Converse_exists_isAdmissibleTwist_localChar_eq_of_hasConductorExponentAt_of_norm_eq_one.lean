@@ -67,9 +67,6 @@ variable (p : HeightOneSpectrum (𝓞 ℚ))
 def ιp : (p.adicCompletion ℚ)ˣ →* (AdeleRing (𝓞 ℚ) ℚ)ˣ :=
   (Units.map (finIncl (𝓞 ℚ) ℚ)).comp (localUnit (𝓞 ℚ) ℚ p)
 
-theorem ιp_apply (t : (p.adicCompletion ℚ)ˣ) :
-    ιp p t = Units.map (finIncl (𝓞 ℚ) ℚ) (localUnit (𝓞 ℚ) ℚ p t) := rfl
-
 theorem localChar_eq_comp (χ : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) : localChar χ p = χ.comp (ιp p) := rfl
 
 theorem placeEmbed_diagOne (t : (p.adicCompletion ℚ)ˣ) :
@@ -159,9 +156,6 @@ theorem norm_coe_normPow (s : ℂ) (hs : s.re = 0) (x : (AdeleRing (𝓞 ℚ) �
     ‖((normPow s x : ℂˣ) : ℂ)‖ = 1 := by
   rw [coe_normPow, Complex.norm_exp, Complex.re_ofReal_mul, hs, mul_zero, Real.exp_zero]
 
-theorem isUnitaryChar_normPow (s : ℂ) (hs : s.re = 0) : IsUnitaryChar (𝓞 ℚ) ℚ (normPow s) :=
-  fun x => norm_coe_normPow s hs x
-
 end NormChar
 
 section Seam
@@ -213,9 +207,6 @@ theorem coe_e (x : ℚ_[q]ˣ) : ((e q x : ((padicPlace q).adicCompletion ℚ)ˣ)
 
 def eZ : ℤ_[q]ˣ →* ((padicPlace q).adicCompletion ℚ)ˣ :=
   (e q).comp (Units.map PadicInt.Coe.ringHom.toMonoidHom)
-
-theorem eZ_apply (u : ℤ_[q]ˣ) :
-    eZ q u = Units.map (padicRingEquiv q).toMonoidHom (Units.map PadicInt.Coe.ringHom.toMonoidHom u) := rfl
 
 theorem coe_eZ (u : ℤ_[q]ˣ) :
     ((eZ q u : ((padicPlace q).adicCompletion ℚ)ˣ) : (padicPlace q).adicCompletion ℚ)

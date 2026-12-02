@@ -224,44 +224,12 @@ theorem mul {f g : ℂ → ℂ → ℂ} (hf : LRep f) (hg : LRep g) :
   rw [← hM x y hx hy, ← hM' x y hx hy]
   ring
 
-theorem neg {f : ℂ → ℂ → ℂ} (hf : LRep f) : LRep fun x y => -f x y := by
-  have := (const (-1)).mul hf
-  refine (this.elim fun M h => ⟨M, ?_⟩)
-  obtain ⟨A, B, h⟩ := h
-  exact ⟨A, B, fun x y hx hy => by rw [← h x y hx hy]; ring⟩
-
-theorem sub {f g : ℂ → ℂ → ℂ} (hf : LRep f) (hg : LRep g) :
-    LRep fun x y => f x y - g x y := by
-  have := hf.add hg.neg
-  obtain ⟨M, A, B, h⟩ := this
-  exact ⟨M, A, B, fun x y hx hy => by rw [← h x y hx hy]; ring⟩
-
 theorem pow {f : ℂ → ℂ → ℂ} (hf : LRep f) (n : ℕ) : LRep fun x y => f x y ^ n := by
   induction n with
   | zero => simpa using const 1
   | succ n ih =>
     obtain ⟨M, A, B, h⟩ := ih.mul hf
     exact ⟨M, A, B, fun x y hx hy => by rw [← h x y hx hy]; ring⟩
-
-theorem const_mul {f : ℂ → ℂ → ℂ} (c : ℂ) (hf : LRep f) : LRep fun x y => c * f x y :=
-  (const c).mul hf
-
-theorem zpow_fst (i : ℤ) : LRep fun x _ => x ^ i := by
-  obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg i
-  · obtain ⟨M, A, B, h⟩ := fst.pow n
-    exact ⟨M, A, B, fun x y hx hy => by beta_reduce; rw [zpow_natCast]; exact h x y hx hy⟩
-  · refine ⟨1, n, 0, fun x y hx _ => ?_⟩
-    simp [zpow_neg, zpow_natCast, hx]
-
-theorem zpow_snd (j : ℤ) : LRep fun _ y => y ^ j := by
-  obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg j
-  · obtain ⟨M, A, B, h⟩ := snd.pow n
-    exact ⟨M, A, B, fun x y hx hy => by beta_reduce; rw [zpow_natCast]; exact h x y hx hy⟩
-  · refine ⟨1, 0, n, fun x y _ hy => ?_⟩
-    simp [zpow_neg, zpow_natCast, hy]
-
-theorem monomial (a : ℂ) (i j : ℤ) : LRep fun x y => a * x ^ i * y ^ j :=
-  ((const a).mul (zpow_fst i)).mul (zpow_snd j)
 
 theorem polynomial_eval {g : ℂ → ℂ → ℂ} (hg : LRep g) (E : Polynomial ℂ) :
     LRep fun x y => E.eval (g x y) := by
@@ -272,10 +240,6 @@ theorem polynomial_eval {g : ℂ → ℂ → ℂ} (hg : LRep g) (E : Polynomial 
   | monomial n a =>
     simp only [Polynomial.eval_monomial]
     exact (const a).mul (hg.pow n)
-
-theorem polynomial_eval_monomial (E : Polynomial ℂ) (a : ℂ) (i j : ℤ) :
-    LRep fun x y => E.eval (a * x ^ i * y ^ j) :=
-  (monomial a i j).polynomial_eval E
 
 theorem mvPolynomial_eval {g₁ g₂ : ℂ → ℂ → ℂ} (h₁ : LRep g₁) (h₂ : LRep g₂)
     (P : MvPolynomial (Fin 2) ℂ) :
@@ -290,18 +254,6 @@ theorem mvPolynomial_eval {g₁ g₂ : ℂ → ℂ → ℂ} (h₁ : LRep g₁) (
     fin_cases i
     · simpa using hp.mul h₁
     · simpa using hp.mul h₂
-
-theorem mvPolynomial_eval_self (P : MvPolynomial (Fin 2) ℂ) :
-    LRep fun x y => MvPolynomial.eval ![x, y] P :=
-  mvPolynomial_eval fst snd P
-
-theorem mvPolynomial_eval_inv_fst (c : ℂ) (P : MvPolynomial (Fin 2) ℂ) :
-    LRep fun x y => MvPolynomial.eval ![c * x⁻¹, y] P :=
-  mvPolynomial_eval ((const c).mul fst_inv) snd P
-
-theorem mvPolynomial_eval_monomial (P : MvPolynomial (Fin 2) ℂ) (a b : ℂ) (i j k l : ℤ) :
-    LRep fun x y => MvPolynomial.eval ![a * x ^ i * y ^ j, b * x ^ k * y ^ l] P :=
-  mvPolynomial_eval (monomial a i j) (monomial b k l) P
 
 end LRep
 
@@ -321,35 +273,6 @@ theorem eq_of_LRep_of_forall_cpow_neg_rpow (N : ℕ) (hN : 1 < N) (u₀ : ℝ) (
       simp only [map_mul, map_pow, MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one]
       rw [← hM _ _ hx hy, ← hM' _ _ hx hy, h s u hu]
       ring
-  intro x y hx hy
-  have e := congrArg (MvPolynomial.eval ![x, y]) key
-  simp only [map_mul, map_pow, MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one] at e
-  rw [← hM x y hx hy, ← hM' x y hx hy] at e
-  have hne : x ^ A * y ^ B * (x ^ A' * y ^ B') ≠ 0 :=
-    mul_ne_zero (mul_ne_zero (pow_ne_zero _ hx) (pow_ne_zero _ hy))
-      (mul_ne_zero (pow_ne_zero _ hx) (pow_ne_zero _ hy))
-  have : (f x y - g x y) * (x ^ A * y ^ B * (x ^ A' * y ^ B')) = 0 := by
-    linear_combination e
-  exact sub_eq_zero.1 ((mul_eq_zero.1 this).resolve_right hne)
-
-theorem eq_of_LRep_of_forall_exists_forall_lt_re (N : ℕ) (hN : 1 < N) (u₀ : ℝ)
-    (f g : ℂ → ℂ → ℂ) (hf : LRep f) (hg : LRep g)
-    (h : ∀ u : ℝ, u₀ < u → ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      f ((N : ℂ) ^ (-s)) (((N : ℝ) ^ u : ℝ) : ℂ) = g ((N : ℂ) ^ (-s)) (((N : ℝ) ^ u : ℝ) : ℂ)) :
-    ∀ x y : ℂ, x ≠ 0 → y ≠ 0 → f x y = g x y := by
-  obtain ⟨M, A, B, hM⟩ := hf
-  obtain ⟨M', A', B', hM'⟩ := hg
-  have key : M * (X 0 ^ A' * X 1 ^ B') = M' * (X 0 ^ A * X 1 ^ B) := by
-    refine mv_eq_of_forall_rpow_infinite_setOf_eval_eq N hN u₀ _ _ fun u hu => ?_
-    obtain ⟨σ, hσ⟩ := h u hu
-    refine infinite_setOf_of_forall_lt_re N hN σ
-      (fun x => MvPolynomial.eval ![x, (((N : ℝ) ^ u : ℝ) : ℂ)] (M * (X 0 ^ A' * X 1 ^ B')) =
-        MvPolynomial.eval ![x, (((N : ℝ) ^ u : ℝ) : ℂ)] (M' * (X 0 ^ A * X 1 ^ B))) fun s hs => ?_
-    have hx : (N : ℂ) ^ (-s) ≠ 0 := natCast_cpow_neg_ne_zero N hN s
-    have hy : (((N : ℝ) ^ u : ℝ) : ℂ) ≠ 0 := ofReal_rpow_natCast_ne_zero N hN u
-    simp only [map_mul, map_pow, MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [← hM _ _ hx hy, ← hM' _ _ hx hy, hσ s hs]
-    ring
   intro x y hx hy
   have e := congrArg (MvPolynomial.eval ![x, y]) key
   simp only [map_mul, map_pow, MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one] at e
@@ -382,81 +305,10 @@ theorem ofReal_rpow_natCast_inv (N : ℕ) (u : ℝ) :
     ((((N : ℝ) ^ u : ℝ) : ℂ))⁻¹ = (((N : ℝ) ^ (-u) : ℝ) : ℂ) := by
   rw [Real.rpow_neg (Nat.cast_nonneg N), Complex.ofReal_inv]
 
-theorem ofReal_rpow_mul_cpow_neg (N : ℕ) (hN : 1 < N) (u : ℝ) (s : ℂ) :
-    (((N : ℝ) ^ u : ℝ) : ℂ) * (N : ℂ) ^ (-s) = (N : ℂ) ^ ((u : ℂ) - s) := by
-  have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  rw [ofReal_rpow_natCast, sub_eq_add_neg, Complex.cpow_add _ _ hN0]
-
 theorem natCast_cpow_half_sub (N : ℕ) (hN : 1 < N) (s : ℂ) :
     (N : ℂ) ^ (1 / 2 - s) = (N : ℂ) ^ (1 / 2 : ℂ) * (N : ℂ) ^ (-s) := by
   have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
   rw [sub_eq_add_neg, Complex.cpow_add _ _ hN0]
-
-theorem natCast_cpow_neg_sq (N : ℕ) (hN : 1 < N) (s : ℂ) :
-    ((N : ℂ) ^ (-s)) ^ 2 = (N : ℂ) ^ (-(2 * s)) := by
-  have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  rw [sq, ← Complex.cpow_add _ _ hN0]
-  ring_nf
-
-theorem natCast_cpow_ofReal_mul_cpow_neg_ofReal (N : ℕ) (hN : 1 < N) (u : ℝ) :
-    (N : ℂ) ^ (u : ℂ) * (N : ℂ) ^ (-(u : ℂ)) = 1 := by
-  have hN0 : (N : ℂ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-  rw [← Complex.cpow_add _ _ hN0, add_neg_cancel, Complex.cpow_zero]
-
-theorem mul_ofReal_rpow_neg_eq_mul_inv (N : ℕ) (a : ℂ) (u : ℝ) :
-    a * (((N : ℝ) ^ (-u) : ℝ) : ℂ) = a * ((((N : ℝ) ^ u : ℝ) : ℂ))⁻¹ := by
-  rw [ofReal_rpow_natCast_inv]
-
-theorem ofReal_rpow_one_add (N : ℕ) (hN : 1 < N) (u : ℝ) :
-    (((N : ℝ) ^ (1 + u) : ℝ) : ℂ) = (N : ℂ) * (((N : ℝ) ^ u : ℝ) : ℂ) := by
-  have hNpos : (0 : ℝ) < (N : ℝ) := by exact_mod_cast (show 0 < N by omega)
-  rw [Real.rpow_add hNpos, Real.rpow_one]
-  push_cast
-  ring
-
-theorem exists_forall_lt_re_mul_eval_eq_of_deformation (N : ℕ) (hN : 1 < N) (u₀ : ℝ)
-    (F : ℝ → ℂ → ℂ) (p q R D : MvPolynomial (Fin 2) ℂ)
-    (h1 : ∀ u : ℝ, u₀ < u → ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      F u s * MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] q =
-        MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] p)
-    (h2 : ∀ u : ℝ, ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      F u s * MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] D =
-        MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] R)
-    (hD1 : MvPolynomial.aeval ![Polynomial.X, Polynomial.C (1 : ℂ)] D ≠ 0) :
-    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      F 0 s * MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] q =
-        MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] p := by
-
-  have key : p * D = R * q := by
-    refine mv_eq_of_forall_rpow_infinite_setOf_eval_eq N hN u₀ _ _ fun u hu => ?_
-    obtain ⟨σ1, h1'⟩ := h1 u hu
-    obtain ⟨σ2, h2'⟩ := h2 u
-    refine infinite_setOf_of_forall_lt_re N hN (max σ1 σ2)
-      (fun x => MvPolynomial.eval ![x, (((N : ℝ) ^ u : ℝ) : ℂ)] (p * D) =
-        MvPolynomial.eval ![x, (((N : ℝ) ^ u : ℝ) : ℂ)] (R * q)) fun s hs => ?_
-    have e1 := h1' s (lt_of_le_of_lt (le_max_left _ _) hs)
-    have e2 := h2' s (lt_of_le_of_lt (le_max_right _ _) hs)
-    simp only [map_mul]
-    rw [← e1, ← e2]
-    ring
-
-  obtain ⟨σ0, h0⟩ := h2 0
-  obtain ⟨σD, hD⟩ := exists_forall_lt_re_eval_cpow_neg_ne_zero N hN _ hD1
-  refine ⟨max σ0 σD, fun s hs => ?_⟩
-  have e0 := h0 s (lt_of_le_of_lt (le_max_left _ _) hs)
-  simp only [Real.rpow_zero, Complex.ofReal_one] at e0
-  have eD := hD s (lt_of_le_of_lt (le_max_right _ _) hs)
-  rw [eval_aeval_X_C] at eD
-  have ek := congrArg (MvPolynomial.eval ![(N : ℂ) ^ (-s), (1 : ℂ)]) key
-  simp only [map_mul] at ek
-  apply mul_right_cancel₀ eD
-  calc F 0 s * MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] q * MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] D
-      = F 0 s * MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] D *
-          MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] q := by ring
-    _ = MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] R * MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] q := by
-          rw [e0]
-    _ = MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] p * MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] D :=
-          ek.symm
 
 theorem aeval_X_C_ne_zero_of_exists_eval_ne_zero (q : MvPolynomial (Fin 2) ℂ) (y : ℂ)
     (h : ∃ x : ℂ, MvPolynomial.eval ![x, y] q ≠ 0) :
@@ -476,48 +328,6 @@ theorem eval_at_one_eq_polynomial_eval (q : MvPolynomial (Fin 2) ℂ) (x : ℂ) 
       Polynomial.eval x (MvPolynomial.aeval ![Polynomial.X, Polynomial.C (1 : ℂ)] q) :=
   (eval_aeval_X_C q x 1).symm
 
-theorem exists_forall_lt_re_mul_eval_eq_of_deformation_LRep (N : ℕ) (hN : 1 < N) (u₀ : ℝ)
-    (F : ℝ → ℂ → ℂ) (p q : MvPolynomial (Fin 2) ℂ) (den num : ℂ → ℂ → ℂ)
-    (hden : LRep den) (hnum : LRep num)
-    (h1 : ∀ u : ℝ, u₀ < u → ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      F u s * MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] q =
-        MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] p)
-    (h2 : ∀ u : ℝ, ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      F u s * den ((N : ℂ) ^ (-s)) (((N : ℝ) ^ u : ℝ) : ℂ) =
-        num ((N : ℂ) ^ (-s)) (((N : ℝ) ^ u : ℝ) : ℂ))
-    (hden1 : ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → den ((N : ℂ) ^ (-s)) 1 ≠ 0) :
-    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      F 0 s * MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] q =
-        MvPolynomial.eval ![(N : ℂ) ^ (-s), 1] p := by
-  obtain ⟨M, A, B, hM⟩ := hden
-  obtain ⟨M', A', B', hM'⟩ := hnum
-
-  let D : MvPolynomial (Fin 2) ℂ := M * (X 0 ^ A' * X 1 ^ B')
-  let R : MvPolynomial (Fin 2) ℂ := M' * (X 0 ^ A * X 1 ^ B)
-  have h2' : ∀ u : ℝ, ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      F u s * MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] D =
-        MvPolynomial.eval ![(N : ℂ) ^ (-s), (((N : ℝ) ^ u : ℝ) : ℂ)] R := by
-    intro u
-    obtain ⟨σ, hσ⟩ := h2 u
-    refine ⟨σ, fun s hs => ?_⟩
-    have hx : (N : ℂ) ^ (-s) ≠ 0 := natCast_cpow_neg_ne_zero N hN s
-    have hy : (((N : ℝ) ^ u : ℝ) : ℂ) ≠ 0 := ofReal_rpow_natCast_ne_zero N hN u
-    simp only [D, R, map_mul, map_pow, MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [← hM _ _ hx hy, ← hM' _ _ hx hy, ← hσ s hs]
-    ring
-  have hD1 : MvPolynomial.aeval ![Polynomial.X, Polynomial.C (1 : ℂ)] D ≠ 0 := by
-    obtain ⟨σ, hσ⟩ := hden1
-
-    have hs : σ < (((σ + 1 : ℝ) : ℂ)).re := by simp
-    apply aeval_X_C_ne_zero_of_exists_eval_ne_zero
-    refine ⟨(N : ℂ) ^ (-((σ + 1 : ℝ) : ℂ)), ?_⟩
-    have hx : (N : ℂ) ^ (-((σ + 1 : ℝ) : ℂ)) ≠ 0 := natCast_cpow_neg_ne_zero N hN _
-    simp only [D, map_mul, map_pow, MvPolynomial.eval_X, Matrix.cons_val_zero, Matrix.cons_val_one]
-    rw [← hM _ _ hx one_ne_zero]
-    simp only [one_pow, mul_one]
-    exact mul_ne_zero (mul_ne_zero (hσ _ hs) (pow_ne_zero _ hx)) (pow_ne_zero _ hx)
-  exact exists_forall_lt_re_mul_eval_eq_of_deformation N hN u₀ F p q R D h1 h2' hD1
-
 namespace LRep
 
 theorem mvPolynomial_eval₃ {g₁ g₂ g₃ : ℂ → ℂ → ℂ} (h₁ : LRep g₁) (h₂ : LRep g₂) (h₃ : LRep g₃)
@@ -536,14 +346,6 @@ theorem mvPolynomial_eval₃ {g₁ g₂ g₃ : ℂ → ℂ → ℂ} (h₁ : LRep
     · simpa using hp.mul h₃
 
 end LRep
-
-theorem exists_forall_lt_re_and {P Q : ℂ → Prop}
-    (hP : ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → P s) (hQ : ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → Q s) :
-    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → P s ∧ Q s := by
-  obtain ⟨σ₁, h₁⟩ := hP
-  obtain ⟨σ₂, h₂⟩ := hQ
-  exact ⟨max σ₁ σ₂, fun s hs =>
-    ⟨h₁ s (lt_of_le_of_lt (le_max_left _ _) hs), h₂ s (lt_of_le_of_lt (le_max_right _ _) hs)⟩⟩
 
 theorem exists_forall_lt_re_eval_mul_cpow_neg_ne_zero (N : ℕ) (hN : 1 < N) (D : Polynomial ℂ)
     (hD : D.eval 0 ≠ 0) (a : ℂ) :
@@ -608,11 +410,6 @@ namespace BprimeS45
 
 namespace LRep
 
-theorem congr_off_axes {f g : ℂ → ℂ → ℂ} (hf : LRep f)
-    (h : ∀ x y : ℂ, x ≠ 0 → y ≠ 0 → g x y = f x y) : LRep g := by
-  obtain ⟨M, A, B, hM⟩ := hf
-  exact ⟨M, A, B, fun x y hx hy => by rw [h x y hx hy]; exact hM x y hx hy⟩
-
 theorem div_const {f : ℂ → ℂ → ℂ} (hf : LRep f) (c : ℂ) : LRep fun x y => f x y / c := by
   have h := hf.mul (const c⁻¹)
   simpa only [div_eq_mul_inv] using h
@@ -624,8 +421,6 @@ theorem inv_mul' {f g : ℂ → ℂ → ℂ} (hf : LRep fun x y => (f x y)⁻¹)
     LRep fun x y => (f x y * g x y)⁻¹ := by
   have h := hf.mul hg
   simpa only [mul_inv] using h
-
-theorem inv_const (c : ℂ) : LRep fun _ _ => c⁻¹ := const c⁻¹
 
 end LRep
 

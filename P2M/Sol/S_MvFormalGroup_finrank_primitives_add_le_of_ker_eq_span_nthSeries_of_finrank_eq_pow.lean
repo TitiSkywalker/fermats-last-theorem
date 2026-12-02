@@ -222,13 +222,6 @@ theorem finite_quot : Module.Finite k ((MvPowerSeries (Fin n) k) ⧸ Ip p F) :=
 def quotEquiv : ((MvPowerSeries (Fin n) k) ⧸ Ip p F) ≃ₐ[k] L :=
   (Ideal.quotientEquivAlgOfEq k hker.symm).trans (Ideal.quotientKerAlgEquivOfSurjective hπ)
 
-theorem quotEquiv_mk (G : (MvPowerSeries (Fin n) k)) : quotEquiv p F π hπ hker (Ideal.Quotient.mk _ G) = π G := by
-  rw [quotEquiv, AlgEquiv.trans_apply]
-  change Ideal.quotientKerAlgEquivOfSurjective hπ
-    (Ideal.quotientEquivAlgOfEq k hker.symm (Ideal.Quotient.mk (Ip p F) G)) = π G
-  rw [Ideal.quotientEquivAlgOfEq_mk]
-  rfl
-
 include hh hπ hker in
 theorem finrank_L : Module.finrank k L = p ^ h := by
   rw [← hh]

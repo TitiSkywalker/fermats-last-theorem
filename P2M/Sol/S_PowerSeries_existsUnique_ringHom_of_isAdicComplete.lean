@@ -87,28 +87,7 @@ theorem liftOfIsAdicComplete_eq_of_forall_sub_mem (J : Ideal S) [IsHausdorff J S
   rw [SModEq.zero]
   simpa [smul_eq_mul, Ideal.mul_top] using h n
 
-theorem liftOfIsAdicComplete_coe (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J)
-    (P : Polynomial A) :
-    PowerSeries.liftOfIsAdicComplete J θ x hx (P : PowerSeries A) = Polynomial.eval₂ θ x P := by
-  refine liftOfIsAdicComplete_eq_of_forall_sub_mem J fun n => ?_
-  have h1 := PowerSeries.liftOfIsAdicComplete_sub_sum_mem J θ x hx (P : PowerSeries A) n
-  have h2 := liftOfIsAdicComplete_eval₂_sub_eval₂_trunc_mem J θ x hx P n
-  rw [PowerSeries.eval₂_trunc_eq_sum_range] at h2
-  simpa using sub_mem h1 h2
-
 end PowerSeries
-
-p2m_open_scoped "PowerSeries" in
-theorem PowerSeries.liftOfIsAdicComplete_C {A S : Type*} [CommRing A] [CommRing S]
-    (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J) (a : A) :
-    PowerSeries.liftOfIsAdicComplete J θ x hx (PowerSeries.C a) = θ a := by
-  rw [← Polynomial.coe_C, PowerSeries.liftOfIsAdicComplete_coe, Polynomial.eval₂_C]
-
-p2m_open_scoped "PowerSeries" in
-theorem PowerSeries.liftOfIsAdicComplete_X {A S : Type*} [CommRing A] [CommRing S]
-    (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J) :
-    PowerSeries.liftOfIsAdicComplete J θ x hx PowerSeries.X = x := by
-  rw [← Polynomial.coe_X, PowerSeries.liftOfIsAdicComplete_coe, Polynomial.eval₂_X]
 
 p2m_open_scoped "PowerSeries" in
 

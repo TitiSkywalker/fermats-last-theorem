@@ -234,9 +234,6 @@ theorem lTensor_counitQ :
 noncomputable scoped instance bialgebraQ : Bialgebra R (Q φ) :=
   Bialgebra.ofAlgHom (comulQ φ) (counitQ φ) (coassocQ φ) (rTensor_counitQ φ) (lTensor_counitQ φ)
 
-theorem comul_def : (Coalgebra.comul : Q φ →ₗ[R] Q φ ⊗[R] Q φ) = (comulQ φ).toLinearMap := rfl
-theorem counit_def : (Coalgebra.counit : Q φ →ₗ[R] R) = (counitQ φ).toLinearMap := rfl
-
 end HopfAlgebra.ImageFactor
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq.HopfAlgebra P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq.HopfAlgebra.ImageFactor"
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq.HopfAlgebra P2MW.S_HopfAlgebra_exists_hopfAlgebra_surjective_injective_comp_eq.HopfAlgebra.ImageFactor"
@@ -339,8 +336,6 @@ noncomputable def antipodeQ : Q φ →ₐ[R] Q φ :=
 
 noncomputable scoped instance hopfStructQ : HopfAlgebraStruct R (Q φ) where
   antipode := (antipodeQ φ).toLinearMap
-
-theorem antipode_def : (HopfAlgebra.antipode R : Q φ →ₗ[R] Q φ) = (antipodeQ φ).toLinearMap := rfl
 
 open TensorProduct in
 noncomputable scoped instance hopfQ : HopfAlgebra R (Q φ) where

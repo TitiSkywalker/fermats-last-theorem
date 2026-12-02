@@ -48,9 +48,6 @@ theorem toPic0End_mk (T : Divisor K F →+ Divisor K F) (h : DescendsToPic0 T)
   rw [toPic0End_eq T h]
   rfl
 
-theorem toPic0End_of_not (T : Divisor K F →+ Divisor K F) (h : ¬ DescendsToPic0 T) : toPic0End T = 0 := by
-  rw [toPic0End, dif_neg h]
-
 end Divisor
 
 end AlgebraicCurve
@@ -67,14 +64,6 @@ def heckePic0FibreChar : Module.End ℤ (Pic0 K (modularFunctionFieldC K N)) :=
 
 theorem heckePic0FibreChar_apply (x : Pic0 K (modularFunctionFieldC K N)) :
     heckePic0FibreChar K N data hKr x = Divisor.toPic0End (heckeFibreGeomLevel K N data hKr) x :=
-  rfl
-
-theorem heckeFibreGeomLevel_indep (data' : ModularPolynomialData ℓ) (hKr' : KroneckerCongruence ℓ data') :
-    heckeFibreGeomLevel K N data hKr = heckeFibreGeomLevel K N data' hKr' :=
-  rfl
-
-theorem heckePic0FibreChar_indep (data' : ModularPolynomialData ℓ) (hKr' : KroneckerCongruence ℓ data') :
-    heckePic0FibreChar K N data hKr = heckePic0FibreChar K N data' hKr' :=
   rfl
 
 theorem descendsToPic0_heckeFibreGeomLevel (hperf : ∀ c : K, ∃ d : K, d ^ ℓ = c)
@@ -133,54 +122,9 @@ def heckeModuleFibreOf : Module HeckeAlg (Pic0 K (modularFunctionFieldC K N)) :=
 
 variable {K N data hKr Tne}
 
-theorem heckeModuleFibreOf_smul_def (h : HeckeOperatorsCommuteFibreOf K N data hKr Tne) (t : HeckeAlg)
-    (x : Pic0 K (modularFunctionFieldC K N)) :
-    (letI := heckeModuleFibreOf K N data hKr Tne; t • x) = (heckeCommutingFamilyFibreOf h).endHom t x := by
-  have e : heckeModuleFibreOf K N data hKr Tne = (heckeCommutingFamilyFibreOf h).module := dif_pos h
-  rw [e]
-  rfl
-
-theorem heckeModuleFibreOf_heckeGen_smul (h : HeckeOperatorsCommuteFibreOf K N data hKr Tne) (q : Nat.Primes)
-    (x : Pic0 K (modularFunctionFieldC K N)) :
-    (letI := heckeModuleFibreOf K N data hKr Tne; heckeGen q • x) = heckeFamilyFibreOf K N data hKr Tne q x := by
-  rw [heckeModuleFibreOf_smul_def h, CommutingHeckeFamily.endHom_heckeGen]
-  rfl
-
-theorem heckeModuleFibreOf_heckeGen_smul_char (h : HeckeOperatorsCommuteFibreOf K N data hKr Tne) {q : Nat.Primes}
-    (hq : (q : ℕ) = ℓ) (x : Pic0 K (modularFunctionFieldC K N)) :
-    (letI := heckeModuleFibreOf K N data hKr Tne; heckeGen q • x) = heckePic0FibreChar K N data hKr x := by
-  rw [heckeModuleFibreOf_heckeGen_smul h, heckeFamilyFibreOf_of_eq K N data hKr Tne hq]
-
-theorem heckeModuleFibreOf_heckeGen_smul_of_ne (h : HeckeOperatorsCommuteFibreOf K N data hKr Tne) {q : Nat.Primes}
-    (hq : (q : ℕ) ≠ ℓ) (x : Pic0 K (modularFunctionFieldC K N)) :
-    (letI := heckeModuleFibreOf K N data hKr Tne; heckeGen q • x) = Tne q x := by
-  rw [heckeModuleFibreOf_heckeGen_smul h, heckeFamilyFibreOf_of_ne K N data hKr Tne hq]
-
-theorem heckeModuleFibreOf_smul_of_not (h : ¬ HeckeOperatorsCommuteFibreOf K N data hKr Tne) (t : HeckeAlg)
-    (x : Pic0 K (modularFunctionFieldC K N)) :
-    (letI := heckeModuleFibreOf K N data hKr Tne; t • x) = MvPolynomial.constantCoeff t • x := by
-  have e : heckeModuleFibreOf K N data hKr Tne =
-      Module.compHom (Pic0 K (modularFunctionFieldC K N))
-        (MvPolynomial.eval₂Hom (Int.castRingHom ℤ) (0 : Nat.Primes → ℤ)) :=
-    dif_neg h
-  rw [e]
-  show (MvPolynomial.eval₂Hom (Int.castRingHom ℤ) (0 : Nat.Primes → ℤ) t) • x = _
-  rw [MvPolynomial.eval₂Hom_zero_apply, eq_intCast, Int.cast_id]
-
-theorem heckeModuleFibreOf_heckeGen_smul_of_not (h : ¬ HeckeOperatorsCommuteFibreOf K N data hKr Tne)
-    (q : Nat.Primes) (x : Pic0 K (modularFunctionFieldC K N)) :
-    (letI := heckeModuleFibreOf K N data hKr Tne; heckeGen q • x) = 0 := by
-  rw [heckeModuleFibreOf_smul_of_not h, heckeGen, MvPolynomial.constantCoeff_X, zero_zsmul]
-
 private theorem endHom_C' {J' : Type*} [AddCommGroup J'] (fam : CommutingHeckeFamily J') (a : ℤ) :
     fam.endHom (MvPolynomial.C a) = (a : Module.End ℤ J') := by
   rw [← MvPolynomial.algebraMap_eq, eq_intCast, map_intCast]
-
-theorem heckeModuleFibreOf_C_smul (a : ℤ) (x : Pic0 K (modularFunctionFieldC K N)) :
-    (letI := heckeModuleFibreOf K N data hKr Tne; (MvPolynomial.C a : HeckeAlg) • x) = a • x := by
-  by_cases h : HeckeOperatorsCommuteFibreOf K N data hKr Tne
-  · rw [heckeModuleFibreOf_smul_def h, endHom_C', Module.End.intCast_apply]
-  · rw [heckeModuleFibreOf_smul_of_not h, MvPolynomial.constantCoeff_C]
 
 end Family
 
@@ -190,20 +134,6 @@ variable (K : Type*) [Field K] (N : ℕ) [NeZero N] [IsAlgClosed K] [IsCurveOver
 variable {ℓ : ℕ} [hℓ : Fact ℓ.Prime] [CharP K ℓ]
 variable (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
 variable (Tne : Nat.Primes → Module.End ℤ (Pic0 K (modularFunctionFieldC K N)))
-
-theorem pic0SpecialFibreCommutingFamilyMatch_heckeCommutingFamilyFibreOf
-    (h : HeckeOperatorsCommuteFibreOf K N data hKr Tne) :
-    Pic0SpecialFibreCommutingFamilyMatch K N data hKr (heckeCommutingFamilyFibreOf h) := by
-  show heckeFamilyFibreOf K N data hKr Tne ⟨ℓ, hℓ.out⟩ = _
-  rw [heckeFamilyFibreOf_of_eq K N data hKr Tne rfl,
-    heckePic0FibreChar_eq_heckeFibreGeomLevelPic0OfIsCurveOver K N data hKr]
-
-theorem specialFibreHeckeModuleMatch_heckeModuleFibreOf (h : HeckeOperatorsCommuteFibreOf K N data hKr Tne) :
-    SpecialFibreHeckeModuleMatch K N data hKr (heckeModuleFibreOf K N data hKr Tne) := by
-  have e : heckeModuleFibreOf K N data hKr Tne = (heckeCommutingFamilyFibreOf h).module := dif_pos h
-  rw [e]
-  exact specialFibreHeckeModuleMatch_of_commutingFamily K N data hKr _
-    (pic0SpecialFibreCommutingFamilyMatch_heckeCommutingFamilyFibreOf K N data hKr Tne h)
 
 end Match
 
@@ -319,9 +249,6 @@ theorem heckePic0Fibre_eq
       = (AlgebraicCurve.Divisor.toPic0End (heckeDivFibre k N q hβ hα)).toIntLinearMap := by
   rw [heckePic0Fibre, dif_pos (heckeInputsFibre_intro k N q hβ hα hdesc)]
 
-theorem heckePic0Fibre_of_not (h : ¬ HeckeInputsFibre k N q) : heckePic0Fibre k N q = 0 := by
-  rw [heckePic0Fibre, dif_neg h]
-
 section Instantiated
 
 variable {ℓ : ℕ} [hℓ : Fact ℓ.Prime] [CharP k ℓ]
@@ -331,28 +258,10 @@ def heckeFamilyFibre (q' : Nat.Primes) : Module.End ℤ (Pic0 k (modularFunction
   heckeFamilyFibreOf k N data hKr
     (fun p' => letI : NeZero (p' : ℕ) := ⟨p'.2.pos.ne'⟩; heckePic0Fibre k N (p' : ℕ)) q'
 
-def HeckeOperatorsCommuteFibre : Prop :=
-  HeckeOperatorsCommuteFibreOf k N data hKr
-    (fun p' => letI : NeZero (p' : ℕ) := ⟨p'.2.pos.ne'⟩; heckePic0Fibre k N (p' : ℕ))
-
 @[implicit_reducible]
 def heckeModuleFibre : Module HeckeAlg (Pic0 k (modularFunctionFieldC k N)) :=
   heckeModuleFibreOf k N data hKr
     (fun p' => letI : NeZero (p' : ℕ) := ⟨p'.2.pos.ne'⟩; heckePic0Fibre k N (p' : ℕ))
-
-theorem heckeModuleFibre_heckeGen_smul (h : HeckeOperatorsCommuteFibre k N data hKr)
-    (q' : Nat.Primes) (x : Pic0 k (modularFunctionFieldC k N)) :
-    (letI := heckeModuleFibre k N data hKr; heckeGen q' • x)
-      = heckeFamilyFibre k N data hKr q' x :=
-  heckeModuleFibreOf_heckeGen_smul (K := k) (N := N) (data := data) (hKr := hKr)
-    (Tne := fun p' => letI : NeZero (p' : ℕ) := ⟨p'.2.pos.ne'⟩; heckePic0Fibre k N (p' : ℕ)) h q' x
-
-theorem specialFibreHeckeModuleMatch_heckeModuleFibre [IsAlgClosed k]
-    [AlgebraicCurve.IsCurveOver k (modularFunctionFieldC k N)]
-    (h : HeckeOperatorsCommuteFibre k N data hKr) :
-    SpecialFibreHeckeModuleMatch k N data hKr (heckeModuleFibre k N data hKr) :=
-  specialFibreHeckeModuleMatch_heckeModuleFibreOf k N data hKr
-    (fun p' => letI : NeZero (p' : ℕ) := ⟨p'.2.pos.ne'⟩; heckePic0Fibre k N (p' : ℕ)) h
 
 end Instantiated
 

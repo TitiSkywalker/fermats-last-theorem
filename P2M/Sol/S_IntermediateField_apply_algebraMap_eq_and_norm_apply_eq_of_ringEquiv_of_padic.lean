@@ -179,8 +179,6 @@ noncomputable def normBall : ValuationSubring K where
       rw [map_inv₀, norm_inv]
       exact inv_le_one_of_one_le₀ h.le
 
-theorem mem_normBall_iff (y : K) : y ∈ normBall q Ψ ↔ ‖Ψ y‖ ≤ 1 := Iff.rfl
-
 end Ball
 
 open ExtCitation.LocalLevel in

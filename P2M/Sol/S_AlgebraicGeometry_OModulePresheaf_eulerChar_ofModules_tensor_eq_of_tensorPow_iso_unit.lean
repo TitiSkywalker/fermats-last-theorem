@@ -49,9 +49,6 @@ def homOfModulesMap {M N : V.Modules} (φ : M ⟶ N) :
     have hnat := φ.mapPresheaf.naturality (homOfLE h).op
     exact ConcreteCategory.congr_hom hnat x
 
-theorem homOfModulesMap_app {M N : V.Modules} (φ : M ⟶ N) (U : V.Opens) (x : Γ(M, U)) :
-    (homOfModulesMap π φ).app U x = φ.app U x := rfl
-
 theorem eulerChar_ofModules_eq_of_iso [IsSeparated π] {M N : V.Modules} (e : M ≅ N)
     (K : V.OrderedAffineCover) :
     (OModulePresheaf.ofModules π M).eulerChar K = (OModulePresheaf.ofModules π N).eulerChar K := by

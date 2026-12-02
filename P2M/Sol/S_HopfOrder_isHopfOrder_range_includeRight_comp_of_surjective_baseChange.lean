@@ -29,18 +29,6 @@ lemma tmul_mem_range_tensorSqHom {S : Subalgebra R A} {x y : A} (hx : x ∈ S) (
     x ⊗ₜ[K] y ∈ (tensorSqHom S).range :=
   ((tensorSqHom S).mem_range).mpr ⟨(⟨x, hx⟩ : S) ⊗ₜ[R] (⟨y, hy⟩ : S), by rw [tensorSqHom_tmul]⟩
 
-lemma range_tensorSqHom_mono {S S' : Subalgebra R A} (h : S ≤ S') :
-    (tensorSqHom (K := K) S).range ≤ (tensorSqHom (K := K) S').range := by
-  rintro w hw
-  obtain ⟨z, rfl⟩ := ((tensorSqHom (K := K) S).mem_range).mp hw
-  clear hw
-  induction z with
-  | zero => rw [map_zero]; exact Subalgebra.zero_mem _
-  | tmul t t' =>
-      rw [tensorSqHom_tmul]
-      exact tmul_mem_range_tensorSqHom (h t.2) (h t'.2)
-  | add z₁ z₂ h₁ h₂ => rw [map_add]; exact Subalgebra.add_mem _ h₁ h₂
-
 end HopfOrder.Aux
 p2m_reactivate "P2MW.S_HopfOrder_isHopfOrder_range_includeRight_comp_of_surjective_baseChange.HopfOrder P2MW.S_HopfOrder_isHopfOrder_range_includeRight_comp_of_surjective_baseChange.HopfOrder.Aux"
 p2m_reactivate "P2MW.S_HopfOrder_isHopfOrder_range_includeRight_comp_of_surjective_baseChange.HopfOrder"

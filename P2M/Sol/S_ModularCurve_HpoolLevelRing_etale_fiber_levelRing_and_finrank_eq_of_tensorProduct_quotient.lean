@@ -27,8 +27,6 @@ noncomputable def KA.equiv : KA k A ≃ₐ[k] (k ⊗[ℤ] A) := AlgEquiv.refl
 noncomputable def KA.ι : A →+* KA k A :=
   (Algebra.TensorProduct.includeRight : A →ₐ[ℤ] (k ⊗[ℤ] A)).toRingHom
 
-theorem KA.equiv_ι (a : A) : KA.equiv k A (KA.ι k A a) = (1 : k) ⊗ₜ[ℤ] a := rfl
-
 variable {k A}
 variable {C : Type} [CommRing C] [Algebra k C]
 
@@ -74,20 +72,10 @@ noncomputable scoped instance algebraRT2 : Algebra Rf T₂ :=
     (fun r x y => by rw [← IsScalarTower.algebraMap_smul K r x, ← IsScalarTower.algebraMap_smul K r (x * y), smul_mul_assoc])
     (fun r x y => by rw [← IsScalarTower.algebraMap_smul K r y, ← IsScalarTower.algebraMap_smul K r (x * y), mul_smul_comm])
 
-theorem algebraMap_R_T2 (r : Rf) : algebraMap Rf T₂ r = algebraMap K T₂ (algebraMap Rf K r) :=
-  calc algebraMap Rf T₂ r = r • (1 : T₂) := rfl
-    _ = algebraMap Rf K r • (1 : T₂) := (IsScalarTower.algebraMap_smul K r (1 : T₂)).symm
-    _ = algebraMap K T₂ (algebraMap Rf K r) := (Algebra.algebraMap_eq_smul_one _).symm
-
 noncomputable scoped instance algebrakT1 : Algebra k T₁ :=
   Algebra.ofModule
     (fun r x y => by rw [← IsScalarTower.algebraMap_smul K r x, ← IsScalarTower.algebraMap_smul K r (x * y), smul_mul_assoc])
     (fun r x y => by rw [← IsScalarTower.algebraMap_smul K r y, ← IsScalarTower.algebraMap_smul K r (x * y), mul_smul_comm])
-
-theorem algebraMap_k_T1 (c : k) : algebraMap k T₁ c = algebraMap K T₁ (algebraMap k K c) :=
-  calc algebraMap k T₁ c = c • (1 : T₁) := rfl
-    _ = algebraMap k K c • (1 : T₁) := (IsScalarTower.algebraMap_smul K c (1 : T₁)).symm
-    _ = algebraMap K T₁ (algebraMap k K c) := (Algebra.algebraMap_eq_smul_one _).symm
 
 noncomputable def legA2 : A →+* T₂ :=
   (Algebra.TensorProduct.includeRight : KA k A →ₐ[k] T₂).toRingHom.comp (KA.ι k A)
@@ -126,8 +114,6 @@ theorem phi_tmul (x : K) (y : Af) : phi A f K k (x ⊗ₜ[Rf] y) = algebraMap K 
 
 noncomputable def legA1 : A →+* T₁ :=
   (Algebra.TensorProduct.includeRight : Af →ₐ[Rf] T₁).toRingHom.comp (algebraMap A Af)
-
-theorem legA1_apply (a : A) : legA1 A f K a = (1 : K) ⊗ₜ[Rf] (algebraMap A Af a) := rfl
 
 noncomputable def legkA1 : KA k A →ₐ[k] T₁ := KA.lift (legA1 A f K)
 
@@ -174,8 +160,6 @@ noncomputable def e0 : T₁ ≃ₐ[K] T₂ :=
   AlgEquiv.ofAlgHom (phi A f K k) (psi A f K k) (phi_comp_psi A f K k) (psi_comp_phi A f K k)
 
 theorem e0_apply (y : T₁) : e0 A f K k y = phi A f K k y := rfl
-
-theorem e0_symm_apply (z : T₂) : (e0 A f K k).symm z = psi A f K k z := rfl
 
 theorem e0_tmul_algebraMap (x : K) (a : A) : e0 A f K k (x ⊗ₜ[Rf] algebraMap A Af a) = x ⊗ₜ[k] KA.ι k A a := by
   rw [e0_apply, phi_tmul, legAf2_algebraMap, legA2_apply, Algebra.TensorProduct.algebraMap_apply,

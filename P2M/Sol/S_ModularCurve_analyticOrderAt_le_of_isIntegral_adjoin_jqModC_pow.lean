@@ -88,8 +88,6 @@ def toC : 𝒩 →ₐ[ℂ] (ℂ → ℂ) where
   map_add' _ _ := rfl
   commutes' _ := rfl
 
-theorem toC_apply (f : 𝒩) : toC f = (f : ℍ → ℂ) ∘ ofComplex := rfl
-
 theorem analyticAt_toC (f : 𝒩) (τ : ℍ) : AnalyticAt ℂ (toC f) (τ : ℂ) := by
   have hd : DifferentiableOn ℂ ((f : ℍ → ℂ) ∘ ofComplex) {z : ℂ | 0 < z.im} :=
     UpperHalfPlane.mdifferentiable_iff.mp f.2.2.1
@@ -121,7 +119,6 @@ def 𝔟 : 𝒩 := ofMF ModularForm.E₆ one_mem_strictPeriods_SL
 def 𝔡 : 𝒩 := ofMF CuspForm.discriminant one_mem_strictPeriods_SL
 
 theorem ψ𝔞 : ψ 𝔞 = HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (ModularForm.E₄ : ℍ → ℂ)) := rfl
-theorem ψ𝔟 : ψ 𝔟 = HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (ModularForm.E₆ : ℍ → ℂ)) := rfl
 theorem ψ𝔡 : ψ 𝔡 = HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 ModularForm.discriminant) := rfl
 theorem toC𝔡_apply (τ : ℍ) : toC 𝔡 (τ : ℂ) = ModularForm.discriminant τ := by
   change ModularForm.discriminant (ofComplex (τ : ℂ)) = _
@@ -150,11 +147,6 @@ theorem qB1 : PowerSeries.coeff 1 (qExpansion 1 (ModularForm.E₆ : ℍ → ℂ)
   have h := ModularForm.levelOne_weight_six_qCoeff_one ModularForm.E₆
   simp only [ModularFormClass.qCoeff] at h
   rw [h, qB0, mul_one]
-theorem qD1 : PowerSeries.coeff 1 (qExpansion 1 ModularForm.discriminant) = 1 := by
-  rw [ModularCurve.qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit, PowerSeries.coeff_map,
-    PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply,
-    ModularCurve.constantCoeff_dedekindEtaUnit, map_one]
-
 theorem A_cube_sub_B_sq : ψ 𝔞 ^ 3 - ψ 𝔟 ^ 2 = 1728 * ψ 𝔡 := by
   let T : ModularForm 𝒮ℒ 12 := ModularForm.E₄.mul (ModularForm.E₄.mul ModularForm.E₄)
   let U : ModularForm 𝒮ℒ 12 := ModularForm.E₆.mul ModularForm.E₆

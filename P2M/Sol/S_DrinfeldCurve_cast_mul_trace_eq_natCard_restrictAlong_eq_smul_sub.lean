@@ -488,11 +488,6 @@ theorem isNilpotent_baseChange_rationalGaloisRep_mul_add {J : Type} [AddCommGrou
 end Operator
 p2m_reactivate "P2MW.S_DrinfeldCurve_cast_mul_trace_eq_natCard_restrictAlong_eq_smul_sub.TwoB"
 
-theorem isNilpotent_baseChange {R : Type*} (A : Type*) {M : Type*} [CommRing R] [CommRing A] [Algebra R A]
-    [AddCommGroup M] [Module R M] {f : Module.End R M} (hf : IsNilpotent f) :
-    IsNilpotent (f.baseChange A) :=
-  hf.map (Module.End.baseChangeHom R A M)
-
 end TwoB
 p2m_reactivate "P2MW.S_DrinfeldCurve_cast_mul_trace_eq_natCard_restrictAlong_eq_smul_sub.TwoB"
 

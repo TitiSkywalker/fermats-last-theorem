@@ -44,10 +44,6 @@ def liftR : GL (Fin 3) ℝ →* GL (Fin 3) (InfiniteAdeleRing ℚ) :=
 
 def E : GL (Fin 3) ℝ →* G3 := (archInclN (Fin 3) ℚ).comp liftR
 
-theorem E_apply (g : GL (Fin 3) ℝ) (i j : Fin 3) :
-    ((E g : G3) : Matrix (Fin 3) (Fin 3) A) i j =
-      ((ofReal ((g : M3) i j), (1 : Matrix (Fin 3) (Fin 3) Af) i j) : InfiniteAdeleRing ℚ × Af) := rfl
-
 def toGL (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) : GL (Fin 3) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of e) h
 

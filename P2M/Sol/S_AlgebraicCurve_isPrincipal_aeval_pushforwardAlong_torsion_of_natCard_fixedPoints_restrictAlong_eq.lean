@@ -72,17 +72,6 @@ theorem exists_fin_map_eq {S : Type*} {n : ℕ} (s : Multiset S) (hn : Multiset.
   subst hlen
   exact ⟨s.toList.get, by rw [Fin.univ_val_map, List.ofFn_get, hl]⟩
 
-theorem natDegree_prod_one_sub_C_mul_X [IsDomain R] {ι : Type*} (s : Finset ι) (a : ι → R)
-    (ha : ∀ i ∈ s, a i ≠ 0) : (∏ i ∈ s, (1 - C (a i) * X)).natDegree = s.card := by
-  have h1 : ∀ i ∈ s, (1 - C (a i) * X : R[X]).natDegree = 1 := by
-    intro i hi
-    have : (1 - C (a i) * X : R[X]) = C (-a i) * X + C 1 := by
-      simp only [map_neg, map_one, neg_mul]
-      ring
-    rw [this, natDegree_linear (neg_ne_zero.mpr (ha i hi))]
-  rw [natDegree_prod _ _ (fun i hi h0 => by have := h1 i hi; rw [h0, natDegree_zero] at this; omega)]
-  rw [Finset.sum_congr rfl h1, Finset.sum_const, smul_eq_mul, mul_one]
-
 end Reflect
 
 section Series
@@ -406,10 +395,6 @@ def twistSL (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime] [Ch
 theorem twistSL_smul (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime] [CharP F p]
     [CharP K p] (hq : Nat.card k = p ^ r) (x : F) : twistSL φ h hq • x = rootTwist φ h hq x := rfl
 
-theorem twistSL_inv_smul (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime] [CharP F p]
-    [CharP K p] (hq : Nat.card k = p ^ r) (x : F) :
-    (twistSL φ h hq)⁻¹ • x = (rootTwistEquiv φ h hq).symm x := rfl
-
 theorem restrictAlong_twist_smul (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime]
     [CharP F p] [CharP K p] (hq : Nat.card k = p ^ r) (v : Place K F) :
     (twistSL φ h hq • v).restrictAlong φ hφi = v := by
@@ -531,23 +516,10 @@ def frTorsion (ℓ : ℕ) : Pic0.torsion K F ℓ →ₗ[ZMod ℓ] Pic0.torsion K
     (fun x => by
       rw [Pic0.mem_torsion, AddMonoidHom.domRestrict_apply, ← map_zsmul, Pic0.mem_torsion.mp x.2, map_zero])).toZModLinearMap ℓ
 
-theorem coe_frTorsion (ℓ : ℕ) (x : Pic0.torsion K F ℓ) :
-    ((frTorsion hgen φ hφi hφ ℓ x : Pic0.torsion K F ℓ) : Pic0 K F) = frPic0 hgen φ hφi hφ x := rfl
-
 theorem frTorsion_mk (ℓ : ℕ) (D : Divisor.degZero (K := K) (F := F))
     (hD : Pic0.mk D ∈ Pic0.torsion K F ℓ) :
     ((frTorsion hgen φ hφi hφ ℓ ⟨Pic0.mk D, hD⟩ : Pic0.torsion K F ℓ) : Pic0 K F) =
       Pic0.mk ⟨Divisor.pushforwardAlong φ hφi D, Divisor.pushforwardAlong_mem_degZero φ hφi D.2⟩ := rfl
-
-theorem frTorsion_injective (ℓ : ℕ) (hcop : IsCoprime (Nat.card k : ℤ) ℓ) :
-    Function.Injective (frTorsion hgen φ hφi hφ ℓ) := by
-  intro x y hxy
-  have h : frTorsion hgen φ hφi hφ ℓ (x - y) = 0 := by rw [map_sub, hxy, sub_self]
-  have h' : frPic0 hgen φ hφi hφ ((x - y : Pic0.torsion K F ℓ) : Pic0 K F) = 0 := by
-    rw [← coe_frTorsion, h]; rfl
-  have := eq_zero_of_frPic0_eq_zero hgen φ hφi hφ h' (Pic0.mem_torsion.mp (x - y).2) hcop
-  rw [← sub_eq_zero]
-  exact_mod_cast this
 
 end Frobenius
 

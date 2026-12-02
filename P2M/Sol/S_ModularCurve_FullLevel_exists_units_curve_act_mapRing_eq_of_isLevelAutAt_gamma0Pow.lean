@@ -252,12 +252,6 @@ theorem det_conjElemN_val (m : ℕ) [NeZero m] (γ : SL(2, ℤ)) :
   field_simp
   linear_combination hdet
 
-open scoped MatrixGroups ModularForm in
-theorem σ_conjElemN_apply (m : ℕ) [NeZero m] (γ : SL(2, ℤ)) (z : ℂ) :
-    UpperHalfPlane.σ (ModularCurve.FullLevel.conjElemN m γ) z = z := by
-  rw [UpperHalfPlane.σ, if_pos (by rw [det_conjElemN_val]; exact one_pos)]
-  rfl
-
 open scoped MatrixGroups in
 theorem inv_apply_11 (γ : SL(2, ℤ)) : (γ⁻¹ : SL(2, ℤ)) 1 1 = γ 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp

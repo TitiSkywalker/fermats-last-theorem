@@ -31,10 +31,6 @@ theorem tPoleOrderLE_zero {K : Type*} [Field K] (n : ℕ) :
     TPoleOrderLE (0 : LaurentSeries K) n :=
   fun _ _ => rfl
 
-theorem tPoleOrderLE_one {K : Type*} [Field K] : TPoleOrderLE (1 : LaurentSeries K) 0 := by
-  intro m hm
-  rw [HahnSeries.coeff_one, if_neg (by omega)]
-
 namespace TPoleOrderLE
 private theorem _root_.ModularCurve.PhiGen.TPoleOrderLE.neg {K : Type*} [Field K] {f : LaurentSeries K} {n : ℕ}
     (hf : TPoleOrderLE f n) : TPoleOrderLE (-f) n := by
@@ -43,11 +39,6 @@ private theorem _root_.ModularCurve.PhiGen.TPoleOrderLE.neg {K : Type*} [Field K
 
 end TPoleOrderLE
 p2m_export "ModularCurve.PhiGen" "TPoleOrderLE.neg"
-theorem TPoleOrderLE.add {K : Type*} [Field K] {f g : LaurentSeries K} {n : ℕ}
-    (hf : TPoleOrderLE f n) (hg : TPoleOrderLE g n) : TPoleOrderLE (f + g) n := by
-  intro m hm
-  rw [HahnSeries.coeff_add, hf m hm, hg m hm, add_zero]
-
 namespace TPoleOrderLE
 
 private theorem _root_.ModularCurve.PhiGen.TPoleOrderLE.mul {K : Type*} [Field K] {f g : LaurentSeries K} {m n : ℕ}
@@ -140,62 +131,9 @@ private theorem tPoleOrderLE_conj {K : Type*} [Field K] {ℓ : ℕ} [hℓ : Fact
   · rw [conjPoleBound_succ]
     exact tPoleOrderLE_conj_succ hconjS hJ b
 
-theorem tPoleOrderLE_coeff_X_sub_C {K : Type*} [Field K] {a : LaurentSeries K} {n : ℕ}
-    (ha : TPoleOrderLE a n) (k : ℕ) :
-    TPoleOrderLE ((Polynomial.X - Polynomial.C a).coeff k) n := by
-  match k with
-  | 0 =>
-    simp only [Polynomial.coeff_sub, Polynomial.coeff_X_zero, Polynomial.coeff_C_zero,
-      zero_sub]
-    exact ha.neg
-  | 1 =>
-    simp only [Polynomial.coeff_sub, Polynomial.coeff_X_one, Polynomial.coeff_C,
-      if_neg (one_ne_zero), sub_zero]
-    exact tPoleOrderLE_one.mono (Nat.zero_le _)
-  | (k + 2) =>
-    simp only [Polynomial.coeff_sub, Polynomial.coeff_X, Polynomial.coeff_C]
-    rw [if_neg (by omega), if_neg (by omega), sub_zero]
-    exact tPoleOrderLE_zero _
-
-theorem tPoleOrderLE_coeff_mul {K : Type*} [Field K] {p q : Polynomial (LaurentSeries K)}
-    {m n : ℕ} (hp : ∀ k, TPoleOrderLE (p.coeff k) m) (hq : ∀ k, TPoleOrderLE (q.coeff k) n)
-    (k : ℕ) : TPoleOrderLE ((p * q).coeff k) (m + n) := by
-  rw [Polynomial.coeff_mul]
-  intro a ha
-  rw [HahnSeries.coeff_sum]
-  exact Finset.sum_eq_zero fun ij _ => (hp ij.1).mul (hq ij.2) a ha
-
-theorem tPoleOrderLE_coeff_prod {K : Type*} [Field K] {ι : Type*} (s : Finset ι)
-    (p : ι → Polynomial (LaurentSeries K)) (n : ι → ℕ)
-    (hp : ∀ i ∈ s, ∀ k, TPoleOrderLE ((p i).coeff k) (n i)) :
-    ∀ k, TPoleOrderLE ((∏ i ∈ s, p i).coeff k) (∑ i ∈ s, n i) := by
-  induction s using Finset.cons_induction with
-  | empty =>
-    intro k
-    simp only [Finset.prod_empty, Finset.sum_empty]
-    rcases Nat.eq_zero_or_pos k with rfl | hk
-    · simpa using tPoleOrderLE_one
-    · rw [Polynomial.coeff_one, if_neg (by omega)]
-      exact tPoleOrderLE_zero 0
-  | cons a s ha ih =>
-    intro k
-    rw [Finset.prod_cons, Finset.sum_cons]
-    exact tPoleOrderLE_coeff_mul (hp a (Finset.mem_cons_self a s))
-      (ih fun i hi k => hp i (Finset.mem_cons_of_mem hi) k) k
-
 private theorem phiProd_def {K : Type*} [Field K] (ℓ : ℕ)
     (conj : Fin (ℓ + 1) → LaurentSeries K) :
     phiProd ℓ conj = ∏ i : Fin (ℓ + 1), (Polynomial.X - Polynomial.C (conj i)) := rfl
-
-theorem tPoleOrderLE_phiProd_coeff {K : Type*} [Field K] (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)]
-    (ζ : Kˣ) (J : LaurentSeries K) (conj : Fin (ℓ + 1) → LaurentSeries K)
-    (hconj0 : conj 0 = qExpand K (ℓ * ℓ) J)
-    (hconjS : ∀ b : Fin ℓ, conj b.succ = qTwist (ζ ^ (b : ℕ)) J)
-    (hJ : JSimplePole J) (k : ℕ) :
-    TPoleOrderLE ((phiProd ℓ conj).coeff k) (ℓ * ℓ + ℓ) := by
-  rw [phiProd_def, ← sum_conjPoleBound ℓ]
-  exact tPoleOrderLE_coeff_prod Finset.univ _ (conjPoleBound ℓ)
-    (fun i _ k => tPoleOrderLE_coeff_X_sub_C (tPoleOrderLE_conj hconj0 hconjS hJ i) k) k
 
 namespace IntCoeffs
 private theorem _root_.ModularCurve.PhiGen.IntCoeffs.sub {f g : LaurentSeries ℚ} (hf : IntCoeffs f) (hg : IntCoeffs g) :
@@ -220,10 +158,6 @@ theorem intCoeffs_jq_pow (n : ℕ) : IntCoeffs (jq ^ n) := by
     show PowerSeries.coeff _ (jNumQ ^ n) = _
     rw [jNumQ, ← map_pow, PowerSeries.coeff_map]
     rfl
-
-theorem intCoeffs_jq : IntCoeffs jq := by
-  have h := intCoeffs_jq_pow 1
-  rwa [pow_one] at h
 
 theorem intCoeffs_algebraMap_int_mul_jq_pow (z : ℤ) (n : ℕ) :
     IntCoeffs (algebraMap ℚ (LaurentSeries ℚ) ((z : ℚ)) * jq ^ n) := by

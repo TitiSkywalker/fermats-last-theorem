@@ -164,12 +164,6 @@ theorem eps_smul_lift_injective {q q' : MvPowerSeries τ k}
   have := congrArg (fun Ψ => TrivSqZeroExt.snd (coeff d Ψ)) h
   simpa [coeff_eps_smul, coeff_map] using this
 
-theorem subst_lift_lift {σ : Type*} {a : σ → MvPowerSeries τ k} (ha : HasSubst a)
-    (q : MvPowerSeries σ k) :
-    subst (fun s => MvPowerSeries.map ιk (a s)) (MvPowerSeries.map ιk q) =
-      MvPowerSeries.map ιk (subst a q) := by
-  rw [map_subst ha]
-
 theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha : HasSubst a)
     {a₀ : σ → MvPowerSeries τ k} (h : ∀ s, MvPowerSeries.map φk (a s) = a₀ s)
     (q : MvPowerSeries σ k) :
@@ -181,9 +175,6 @@ theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha 
     exact h s
   conv_lhs => rw [eq_lift_add_eps_smul (subst a (MvPowerSeries.map ιk q)), hfst, smul_add,
     eps_smul_eps_smul, add_zero]
-
-theorem map_lift_X {σ : Type*} (s : σ) :
-    MvPowerSeries.map ιk (X s : MvPowerSeries σ k) = X s := map_X _ _
 
 variable {n : ℕ} (F₀ : MvFormalGroup n k)
 
@@ -203,16 +194,6 @@ theorem constantCoeff_L (j : Fin n) : ((L).toPowerSeries j).constantCoeff = 0 :=
 
 theorem map_fst_L : (L).map φk = F₀ := by
   rw [map_map, fst_comp_inl, map_id]
-
-theorem subst_elim_X_X {R : Type*} [CommRing R] (G : MvFormalGroup n R) (i : Fin n) :
-    subst (Sum.elim (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) R))
-      fun l => X (Sum.inr l)) (G.toPowerSeries i) = G.toPowerSeries i := by
-  have hX : (Sum.elim (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) R))
-      fun l => X (Sum.inr l)) = X := by
-    funext s
-    rcases s with l | l <;> rfl
-  rw [hX, subst_self]
-  rfl
 
 def tr (Γ : Fin n → MvPowerSeries (Fin n ⊕ Fin n) k) :
     Fin n → MvPowerSeries (Fin n ⊕ Fin n) 𝔻 :=

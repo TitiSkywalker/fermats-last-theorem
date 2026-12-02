@@ -22,12 +22,6 @@ theorem sh_one_sh (k : ℕ) (f : ℕ → ℂ) : sh 1 (sh k f) = sh (k + 1) f := 
 def ShiftFinite (s : ℕ → ℂ) : Prop :=
   ∃ W : Submodule ℂ (ℕ → ℂ), FiniteDimensional ℂ W ∧ (∀ f ∈ W, sh 1 f ∈ W) ∧ ∃ K : ℕ, ∀ k, K ≤ k → sh k s ∈ W
 
-theorem sh_mem_of_stable {W : Submodule ℂ (ℕ → ℂ)} (hW : ∀ f ∈ W, sh 1 f ∈ W) {f : ℕ → ℂ} (hf : f ∈ W) (j : ℕ) :
-    sh j f ∈ W := by
-  induction j with
-  | zero => rwa [sh_zero]
-  | succ j ih => rw [← sh_one_sh]; exact hW _ ih
-
 def SR (x : ℤ → ℂ) : Prop :=
   ∃ (N : ℤ) (E : Polynomial ℂ) (M : ℕ), E.eval 0 ≠ 0 ∧ (∀ m : ℤ, m < N → x m = 0) ∧
     (∀ m : ℕ, M ≤ m → ∑ i ∈ Finset.range (E.natDegree + 1), E.coeff i * x (N + (m : ℤ) - (i : ℤ)) = 0)
@@ -330,22 +324,6 @@ theorem sr_data {x : ℤ → ℂ} (hx : SR x) :
     ∃ N : ℤ, (∀ m : ℤ, m < N → x m = 0) ∧ ∀ N', N' ≤ N → ShiftFinite (seqAt x N') := by
   obtain ⟨N, E, M, hE, hz, hr⟩ := hx
   exact ⟨N, hz, fun N' hN' => shiftFinite_seqAt_of_le x hN' (shiftFinite_of_rec x N E M hE hr)⟩
-
-theorem sr_add {x y : ℤ → ℂ} (hx : SR x) (hy : SR y) : SR (x + y) := by
-  obtain ⟨N₁, hz₁, hs₁⟩ := sr_data hx
-  obtain ⟨N₂, hz₂, hs₂⟩ := sr_data hy
-  refine sr_of_shiftFinite (x + y) (min N₁ N₂) (fun m hm => ?_) ?_
-  · rw [Pi.add_apply, hz₁ m (lt_of_lt_of_le hm (min_le_left _ _)), hz₂ m (lt_of_lt_of_le hm (min_le_right _ _)), add_zero]
-  · have : seqAt (x + y) (min N₁ N₂) = seqAt x (min N₁ N₂) + seqAt y (min N₁ N₂) := by funext m; rfl
-    rw [this]; exact shiftFinite_add (hs₁ _ (min_le_left _ _)) (hs₂ _ (min_le_right _ _))
-
-theorem sr_mul {x y : ℤ → ℂ} (hx : SR x) (hy : SR y) : SR (x * y) := by
-  obtain ⟨N₁, hz₁, hs₁⟩ := sr_data hx
-  obtain ⟨N₂, hz₂, hs₂⟩ := sr_data hy
-  refine sr_of_shiftFinite (x * y) (min N₁ N₂) (fun m hm => ?_) ?_
-  · rw [Pi.mul_apply, hz₁ m (lt_of_lt_of_le hm (min_le_left _ _)), zero_mul]
-  · have : seqAt (x * y) (min N₁ N₂) = seqAt x (min N₁ N₂) * seqAt y (min N₁ N₂) := by funext m; rfl
-    rw [this]; exact shiftFinite_mul (hs₁ _ (min_le_left _ _)) (hs₂ _ (min_le_right _ _))
 
 theorem shiftFinite_zero : ShiftFinite (0 : ℕ → ℂ) :=
   ⟨⊥, inferInstance, fun f hf => by rw [(Submodule.mem_bot ℂ).1 hf, map_zero]; exact Submodule.zero_mem _, 0,

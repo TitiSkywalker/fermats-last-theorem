@@ -183,11 +183,6 @@ noncomputable def cG : (𝒪 ⧸ Ideal.span {π ^ (0 + 1)}) →+* (((chartERing 
         exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
       rw [RingHom.comp_apply, RingHom.comp_apply, Ideal.Quotient.eq_zero_iff_mem.2 h, map_zero])
 
-theorem cG_mk (a : 𝒪) :
-    cG 𝒪 π r i (Ideal.Quotient.mk (Ideal.span {π ^ (0 + 1)}) a) =
-      Ideal.Quotient.mk (Ideal.span {Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (0 + 1)}) (chartERing.ofPoly 𝒪 π r (MvPolynomial.X i))}) (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (0 + 1)}) (algebraMap 𝒪 (chartERing 𝒪 π r) a)) :=
-  rfl
-
 noncomputable def gG : MvPolynomial Unit (𝒪 ⧸ Ideal.span {π ^ (0 + 1)}) →+* (((chartERing 𝒪 π r) ⧸ (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (0 + 1)})) ⧸ (Ideal.span {Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (0 + 1)}) (chartERing.ofPoly 𝒪 π r (MvPolynomial.X i))})) :=
   MvPolynomial.eval₂Hom (cG 𝒪 π r i)
     (fun _ => Ideal.Quotient.mk (Ideal.span {Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (0 + 1)}) (chartERing.ofPoly 𝒪 π r (MvPolynomial.X i))}) (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (0 + 1)}) (chartERing.ofPoly 𝒪 π r (MvPolynomial.X (1 - i)))))

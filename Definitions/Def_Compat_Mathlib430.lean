@@ -36,8 +36,6 @@ noncomputable def ofMulActionFinsupp : Representation k G (H →₀ k) where
 
 noncomputable abbrev leftRegularFinsupp := ofMulActionFinsupp k G G
 
-noncomputable abbrev diagonalFinsupp (n : ℕ) := ofMulActionFinsupp k G (Fin n → G)
-
 variable {k G H}
 
 theorem ofMulActionFinsupp_def (g : G) : ofMulActionFinsupp k G H g = Finsupp.lmapDomain k k (g • ·) :=
@@ -103,9 +101,6 @@ noncomputable abbrev ofMulActionFinsupp (H : Type w') [MulAction G H] : Rep k G 
 noncomputable abbrev leftRegularFinsupp : Rep k G := -- [port] noncomputable
   ofMulActionFinsupp k G G
 
-noncomputable abbrev diagonalFinsupp (n : ℕ) : Rep k G := -- [port] noncomputable
-  ofMulActionFinsupp k G (Fin n → G)
-
 noncomputable def ofMulActionFinsuppIso (H : Type w') [MulAction G H] :
     ofMulActionFinsupp k G H ≅ ofMulAction k G H :=
   mkIso (Representation.ofMulActionFinsuppEquiv k G H)
@@ -152,12 +147,6 @@ theorem coe_one' : ⇑(1 : AddAut A) = id :=
 @[simp]
 theorem coe_inv' (e : AddAut A) : ⇑e⁻¹ = e.symm := rfl
 
-theorem mul_def' (e₁ e₂ : AddAut A) : e₁ * e₂ = e₂.trans e₁ :=
-  rfl
-
-theorem one_def' : (1 : AddAut A) = AddEquiv.refl _ :=
-  rfl
-
 theorem inv_def' (e₁ : AddAut A) : e₁⁻¹ = e₁.symm :=
   rfl
 
@@ -177,12 +166,6 @@ theorem symm_inv' (e : AddAut A) : e.symm⁻¹ = e := rfl
 
 @[simp]
 theorem inv_apply' (e : AddAut A) (a : A) : e⁻¹ a = e.symm a := rfl
-
-theorem inv_apply_self' (e : AddAut A) (a : A) : e⁻¹ (e a) = a :=
-  AddEquiv.apply_symm_apply _ _
-
-theorem apply_inv_self' (e : AddAut A) (a : A) : e (e⁻¹ a) = a :=
-  AddEquiv.apply_symm_apply _ _
 
 end Compat430
 
@@ -243,23 +226,7 @@ def IsEllDivSequence' : Prop :=
 lemma isEllSequence'_id : IsEllSequence' id :=
   fun _ _ _ => by simp_rw [id_eq]; ring1
 
-lemma isDivSequence'_id : IsDivSequence' id :=
-  fun _ _ => Int.ofNat_dvd.mpr
-
-theorem isEllDivSequence'_id : IsEllDivSequence' id :=
-  ⟨isEllSequence'_id, isDivSequence'_id⟩
-
 variable {W}
-
-lemma IsEllSequence'.smul (h : IsEllSequence' W) (x : R) : IsEllSequence' (x • W) :=
-  fun m n r => by
-    linear_combination (norm := (simp_rw [Pi.smul_apply, smul_eq_mul]; ring1)) x ^ 4 * h m n r
-
-lemma IsDivSequence'.smul (h : IsDivSequence' W) (x : R) : IsDivSequence' (x • W) :=
-  fun m n r => mul_dvd_mul_left x <| h m n r
-
-lemma IsEllDivSequence'.smul (h : IsEllDivSequence' W) (x : R) : IsEllDivSequence' (x • W) :=
-  ⟨h.left.smul x, h.right.smul x⟩
 
 end IsEllDivSequence430
 
@@ -321,15 +288,6 @@ lemma card_inertia_eq_ramificationIdxIn'
   dsimp only
   rw [H, mul_assoc, ← inertiaDeg_eq_of_isMaximal p P, ← inertiaDegIn_eq_inertiaDeg p P G,
     ncard_primesOver_mul_ramificationIdxIn_mul_inertiaDegIn p S G]
-
-attribute [local instance] Ideal.Quotient.field in
-lemma card_stabilizer_eq' [IsDedekindDomain R] [IsDedekindDomain S] [Module.Finite R S]
-    [Module.IsTorsionFree R S] (p : Ideal R) (hp : p ≠ ⊥) (P : Ideal S) [P.LiesOver p] [P.IsMaximal]
-    [Algebra.IsSeparable (R ⧸ p) (S ⧸ P)] :
-    Nat.card (MulAction.stabilizer G P) = p.ramificationIdxIn S * p.inertiaDegIn S := by
-  have := (show p.IsPrime from P.over_def p ▸ inferInstance).isMaximal hp
-  rw [card_stabilizer_eq_card_inertia_mul_finrank' p P, card_inertia_eq_ramificationIdxIn' p hp,
-    inertiaDegIn_eq_inertiaDeg p P G, inertiaDeg_eq_of_isMaximal p P]
 
 end inertia430
 

@@ -198,14 +198,6 @@ theorem IsT.const (f : F) (c : L) : IsT (L := L) f (algebraMap L F c) := fun _ h
 omit [Algebra (ResidueField A) Fbar] in
 theorem IsT.self (f : F) : IsT (L := L) f f := fun _ _ hfV => hfV
 
-omit [Algebra (ResidueField A) Fbar] in
-theorem IsT.aeval (f : F) (p : L[X]) : IsT (L := L) f (aeval f p) := by
-  intro V hV hfV
-  rw [aeval_eq_sum_range]
-  refine V.toSubring.sum_mem fun j _ => ?_
-  rw [Algebra.smul_def]
-  exact mul_mem (hV _) (pow_mem hfV _)
-
 variable (A) in
 
 def IsW (f w : F) : Prop :=

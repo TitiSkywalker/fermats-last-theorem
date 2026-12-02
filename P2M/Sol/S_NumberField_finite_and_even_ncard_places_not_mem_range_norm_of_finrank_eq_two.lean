@@ -32,9 +32,6 @@ variable (K : Type) [Field K] [NumberField K]
 def localIdele (v : HeightOneSpectrum (𝓞 K)) : (v.adicCompletion K)ˣ →* (AdeleRing (𝓞 K) K)ˣ :=
   (Units.map (finIncl (𝓞 K) K)).comp (localUnit (𝓞 K) K v)
 
-theorem localIdele_apply (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ) :
-    localIdele K v t = Units.map (finIncl (𝓞 K) K) (localUnit (𝓞 K) K v t) := rfl
-
 theorem fst_prod {ι : Type*} (s : Finset ι) (f : ι → AdeleRing (𝓞 K) K) :
     (∏ i ∈ s, f i).1 = ∏ i ∈ s, (f i).1 :=
   map_prod (RingHom.fst (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)) f s
@@ -141,9 +138,6 @@ abbrev UnitPi (K : Type) [Field K] [NumberField K] : Type :=
 def finOf (x : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) : FiniteAdeleRing (𝓞 K) K :=
   ⟨fun v => (x v : v.adicCompletion K), Filter.Eventually.of_forall fun v => (x v).2⟩
 
-theorem finOf_apply (x : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) (v : HeightOneSpectrum (𝓞 K)) :
-    finOf K x v = (x v : v.adicCompletion K) := rfl
-
 theorem finOf_one : finOf K 1 = 1 := FiniteAdeleRing.ext K fun _ => rfl
 
 theorem finOf_mul (x y : ∀ v : HeightOneSpectrum (𝓞 K), v.adicCompletionIntegers K) :
@@ -181,14 +175,6 @@ def unitIdele : UnitPi K →* (AdeleRing (𝓞 K) K)ˣ where
         exact Units.inv_mul (u v))⟩
   map_one' := Units.ext (Prod.ext rfl (FiniteAdeleRing.ext K fun _ => rfl))
   map_mul' _ _ := Units.ext (Prod.ext (one_mul _).symm (FiniteAdeleRing.ext K fun _ => rfl))
-
-theorem val_unitIdele_fst (u : UnitPi K) : ((unitIdele K u : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = 1 :=
-  rfl
-
-theorem val_unitIdele_snd_apply (u : UnitPi K) (v : HeightOneSpectrum (𝓞 K)) :
-    ((unitIdele K u : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = ((u v : v.adicCompletionIntegers K) :
-      v.adicCompletion K) :=
-  rfl
 
 theorem continuous_unitIdele : Continuous (unitIdele K) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
@@ -300,9 +286,6 @@ abbrev diag : (AdeleRing (𝓞 K) K)ˣ := Units.map (algebraMap K (AdeleRing (�
 abbrev locF (v : HeightOneSpectrum (𝓞 K)) : (v.adicCompletion K)ˣ := Units.map (algebraMap K (v.adicCompletion K)) a
 
 abbrev locI (w : InfinitePlace K) : (w.Completion)ˣ := Units.map (algebraMap K w.Completion) a
-
-theorem val_diag_fst (w : InfinitePlace K) : ((diag a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w =
-    ((locI a w : (w.Completion)ˣ) : w.Completion) := rfl
 
 theorem val_diag_snd (v : HeightOneSpectrum (𝓞 K)) : ((diag a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v =
     ((locF a v : (v.adicCompletion K)ˣ) : v.adicCompletion K) := rfl

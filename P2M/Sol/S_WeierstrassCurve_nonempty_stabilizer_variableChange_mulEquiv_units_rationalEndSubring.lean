@@ -539,10 +539,6 @@ noncomputable def toUnit (γ : MulAction.stabilizer (VariableChange F) W) :
   inv_val := Subtype.ext (ptMap_comp_inv γ)
 
 omit [IsAlgClosed k] [W.IsElliptic] in
-theorem coe_toUnit (γ : MulAction.stabilizer (VariableChange F) W) :
-    ((toUnit k W γ : rationalEndSubring k W) : AddMonoid.End (Pt k W)) = ptMap k W γ⁻¹ := rfl
-
-omit [IsAlgClosed k] [W.IsElliptic] in
 theorem coe_toUnit_inv (γ : MulAction.stabilizer (VariableChange F) W) :
     (((toUnit k W γ)⁻¹ : (rationalEndSubring k W)ˣ) : rationalEndSubring k W)
       = ⟨ptMap k W γ, ptMap_mem_rationalEndSubring W γ⟩ := rfl

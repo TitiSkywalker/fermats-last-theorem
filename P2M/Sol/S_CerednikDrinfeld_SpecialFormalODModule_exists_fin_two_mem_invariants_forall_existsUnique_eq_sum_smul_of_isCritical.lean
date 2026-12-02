@@ -186,10 +186,6 @@ noncomputable def basis (n : ℕ) : Module.Basis (Fin 2) (WittVector p k) (piece
     rw [this]
     exact Submodule.sum_mem _ fun r _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨r, rfl⟩)
 
-theorem basis_apply (n : ℕ) (r : Fin 2) :
-    ((basis Φ n r : piece Φ n) : CartierModule p Φ.F) = bvec Φ n r := by
-  rw [basis, Module.Basis.mk_apply]
-
 scoped instance free_piece (n : ℕ) : Module.Free (WittVector p k) (piece Φ n) :=
   Module.Free.of_basis (basis Φ n)
 
@@ -279,44 +275,6 @@ def cImg (n : ℕ) (N : Submodule (WittVector p k) (piece Φ n)) : Submodule k (
     rintro a _ ⟨f, hf, rfl⟩
     exact ⟨WittVector.teichmuller p a • f, N.smul_mem _ hf, cbar_teichmuller_smul Φ n a f⟩
 
-theorem mem_cImg {n : ℕ} {N : Submodule (WittVector p k) (piece Φ n)} {v : Fin 2 → k} :
-    v ∈ cImg Φ n N ↔ ∃ f ∈ N, cbar Φ n f = v := Iff.rfl
-
-noncomputable def LPi : Matrix (Fin 2) (Fin 2) k := linearPartHom Φ.F Φ.varpiEnd
-
-omit [CharP k p] [PerfectRing k p] in
-theorem tangent_pi (f : CartierModule p Φ.F) :
-    tangent (endAct Φ.varpiEnd f) = (LPi Φ).mulVec (tangent f) := by
-  rw [endAct_apply, tangent_map]
-  rfl
-
-omit [PerfectRing k p] in
-
-theorem LPi_mul_LPi : LPi Φ * LPi Φ = 0 := by
-  rw [LPi, ← map_mul, varpiEnd_mul_varpiEnd, map_natCast, linearPartHom_natCast, nsmul_eq_mul,
-    CharP.cast_eq_zero, zero_mul]
-
-omit [PerfectRing k p] in
-theorem tangent_pi_pi (f : CartierModule p Φ.F) :
-    (LPi Φ).mulVec ((LPi Φ).mulVec (tangent f)) = 0 := by
-  rw [Matrix.mulVec_mulVec, LPi_mul_LPi, Matrix.zero_mulVec]
-
-omit [PerfectRing k p] in
-theorem tangent_mem_lieZero {f : CartierModule p Φ.F} (hf : f ∈ piece Φ 0) :
-    tangent f ∈ Φ.lieZero j := by
-  have h := (grading Φ).2.2.2.2.2.2.1
-  have : tangent f ∈ (Φ.toFormalODModule.gradedPiece j 0).map tangent := ⟨f, hf, rfl⟩
-  rw [h] at this
-  exact this
-
-omit [PerfectRing k p] in
-theorem tangent_mem_lieOne {f : CartierModule p Φ.F} (hf : f ∈ piece Φ 1) :
-    tangent f ∈ Φ.lieOne j := by
-  have h := (grading Φ).2.2.2.2.2.2.2
-  have : tangent f ∈ (Φ.toFormalODModule.gradedPiece j 1).map tangent := ⟨f, hf, rfl⟩
-  rw [h] at this
-  exact this
-
 omit [PerfectRing k p] in
 theorem exists_tangent_eq_of_mem_lieZero {v : Fin 2 → k} (hv : v ∈ Φ.lieZero j) :
     ∃ f ∈ piece Φ 0, tangent f = v := by
@@ -371,43 +329,6 @@ theorem exists_tangent_ne_zero (n : ℕ) : ∃ f ∈ piece Φ n, tangent f ≠ 0
 
 def Crit (i : ℕ) : Prop :=
   ∀ f ∈ piece Φ i, ∃ g ∈ piece Φ i, verschiebung g = endAct Φ.varpiEnd f
-
-omit [PerfectRing k p] in
-theorem crit_of_tangent (i : ℕ) (h : ∀ f ∈ piece Φ i, (LPi Φ).mulVec (tangent f) = 0) :
-    Crit Φ i := by
-  intro f hf
-  have h0 : tangent (endAct Φ.varpiEnd f) = 0 := by rw [tangent_pi]; exact h f hf
-  obtain ⟨g, hg⟩ := (tangent_eq_zero_iff_exists_verschiebung_eq p Φ.F _).mp h0
-  refine ⟨g, ?_, hg⟩
-  rw [← verschiebung_mem_iff, hg]
-  exact pi_mem Φ i hf
-
-omit [PerfectRing k p] in
-
-theorem crit_zero_or_one : Crit Φ 0 ∨ Crit Φ 1 := by
-  by_contra hcon
-  rw [not_or] at hcon
-  obtain ⟨h0, h1⟩ := hcon
-  have h0' : ∃ f ∈ piece Φ 0, (LPi Φ).mulVec (tangent f) ≠ 0 := by
-    by_contra hh
-    push Not at hh
-    exact h0 (crit_of_tangent Φ 0 hh)
-  have h1' : ∃ f ∈ piece Φ 1, (LPi Φ).mulVec (tangent f) ≠ 0 := by
-    by_contra hh
-    push Not at hh
-    exact h1 (crit_of_tangent Φ 1 hh)
-  obtain ⟨f₀, hf₀, hne₀⟩ := h0'
-  obtain ⟨f₁, hf₁, hne₁⟩ := h1'
-
-  have hmem : (LPi Φ).mulVec (tangent f₀) ∈ Φ.lieOne j := by
-    rw [← tangent_pi]
-    exact tangent_mem_lieOne Φ (pi_mem Φ 0 hf₀)
-  have hline := (finrank_eq_one_iff_of_nonzero' (⟨_, hmem⟩ : Φ.lieOne j)
-    (fun h => hne₀ (congrArg Subtype.val h))).mp (finrank_lieOne Φ)
-  obtain ⟨c, hc⟩ := hline ⟨tangent f₁, tangent_mem_lieOne Φ hf₁⟩
-  have hc' : c • (LPi Φ).mulVec (tangent f₀) = tangent f₁ := congrArg Subtype.val hc
-  apply hne₁
-  rw [← hc', Matrix.mulVec_smul, tangent_pi_pi, smul_zero]
 
 noncomputable def piRes (n : ℕ) : piece Φ n →ₗ[WittVector p k] piece Φ (n + 1) where
   toFun f := ⟨endAct Φ.varpiEnd (f : CartierModule p Φ.F), pi_mem Φ n f.2⟩

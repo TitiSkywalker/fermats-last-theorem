@@ -72,14 +72,9 @@ noncomputable def θ (x : X) : X.presheaf.stalk x →+* F :=
 theorem θ_injective (x : X) : Function.Injective (θ X φ x) :=
   φ.symm.injective.comp (IsFractionRing.injective (X.presheaf.stalk x) X.functionField)
 
-theorem range_θ (x : X) : (θ X φ x).range = SemistableModel.localRing X φ x := rfl
-
 noncomputable def locEquiv (x : X) : X.presheaf.stalk x ≃+* ↥(SemistableModel.localRing X φ x) :=
   RingEquiv.ofBijective ((θ X φ x).rangeRestrict) ⟨fun a b h => θ_injective X φ x (congrArg Subtype.val h),
     fun y => by obtain ⟨s, hs⟩ := y.2; exact ⟨s, Subtype.ext hs⟩⟩
-
-theorem coe_locEquiv (x : X) (s : X.presheaf.stalk x) :
-    ((locEquiv X φ x s : ↥(SemistableModel.localRing X φ x)) : F) = φ.symm (algebraMap _ X.functionField s) := rfl
 
 scoped instance isLocalRing_localRing (x : X) : IsLocalRing ↥(SemistableModel.localRing X φ x) :=
   IsLocalRing.of_surjective' (locEquiv X φ x).toRingHom (locEquiv X φ x).surjective
@@ -240,28 +235,6 @@ theorem LR_le_of_forall_iff' {R : Type} [CommRing R] [Algebra R F] (B : Subalgeb
       exact ⟨b, c, b.2, c.2, fun ⟨_, hm⟩ => hc hm, hfc⟩
     · rintro ⟨b, c, hb, hc, hcM, hfc⟩
       exact ⟨⟨b, hb⟩, ⟨c, hc⟩, fun hm => hcM ⟨hc, hm⟩, hfc⟩
-
-omit [IsIntegral X] in
-
-theorem mem_of_isIntegral_adjoin {R : Type} [CommRing R] [Algebra R F] (B : Subalgebra R F)
-    (hBn : ∀ x : F, _root_.IsIntegral ↥B x → x ∈ B) (j : F) (hj : j ∈ B) (g : F)
-    (hg : _root_.IsIntegral ↥(Algebra.adjoin R ({j} : Set F)) g) : g ∈ B := by
-  apply hBn
-  have hle : Algebra.adjoin R ({j} : Set F) ≤ B := Algebra.adjoin_le (Set.singleton_subset_iff.mpr hj)
-  obtain ⟨p, hp, hp0⟩ := hg
-  refine ⟨p.map (Subalgebra.inclusion hle).toRingHom, hp.map _, ?_⟩
-  rw [Polynomial.eval₂_map]
-  exact hp0
-
-omit [IsIntegral X] in
-
-theorem isUnit_of_isUnit_subring {K : Type} [Field K] (ψ : F →+* K) (S : Subring F) (O : ValuationSubring K)
-    (hSO : ∀ f ∈ S, ψ f ∈ O) (g : F) (hg : g ∈ S) (hu : IsUnit (⟨g, hg⟩ : ↥S)) :
-    IsUnit (⟨ψ g, hSO g hg⟩ : ↥O) := by
-  obtain ⟨w, hw⟩ := hu.exists_right_inv
-  have hw' : g * (w : F) = 1 := congrArg Subtype.val hw
-  have h : ψ g * ψ w = 1 := by rw [← map_mul, hw', map_one]
-  exact ⟨⟨⟨ψ g, hSO g hg⟩, ⟨ψ w, hSO _ w.2⟩, Subtype.ext h, Subtype.ext (by rw [mul_comm] at h; exact h)⟩, rfl⟩
 
 end SSN
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_drinfeldChart_localRing_eq_localization_formallySmooth_of_normalModel_gen_j_of_eq_two_of_dvd.SSN"

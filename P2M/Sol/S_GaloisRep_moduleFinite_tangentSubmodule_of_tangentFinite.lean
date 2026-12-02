@@ -355,9 +355,6 @@ noncomputable def tangentHom {D : R → ResidueField 𝒪} (hD : IsTangentVector
       cont := (IsLocallyConstant.iff_continuous _).mp
         (isLocallyConstant_residueMap.prodMk hD.isLocallyConstant) }
 
-lemma snd_tangentHom_apply {D : R → ResidueField 𝒪} (hD : IsTangentVector R D) (r : R) :
-    ((tangentHom R hD).hom r : (ResidueField 𝒪)[ε]).snd = D r := rfl
-
 theorem tangentHom_injective :
     Function.Injective (fun D : tangentSubmodule R => tangentHom R D.2) := by
   intro D D' h

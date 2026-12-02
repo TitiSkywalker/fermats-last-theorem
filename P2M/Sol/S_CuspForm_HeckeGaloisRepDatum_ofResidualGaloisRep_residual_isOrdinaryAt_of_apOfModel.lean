@@ -19,11 +19,6 @@ namespace GaloisRepAdic
 p2m_export "GaloisRepAdic" "baseChangeAlong residual Equiv IsEquiv Equiv.refl ofResidualGaloisRep ρ V IsOrdinaryAt isOrdinaryAt_baseChangeAlong isOrdinaryAt_of_isEquiv"
 p2m_open "GaloisRepAdic"
 
-theorem isLocalHom_residueFieldMap {A B : Type} [CommRing A] [IsLocalRing A] [CommRing B]
-    [IsLocalRing B] (f : A →+* B) [IsLocalHom f] :
-    IsLocalHom (IsLocalRing.ResidueField.map f) :=
-  inferInstance
-
 namespace Equiv p2m_export "GaloisRepAdic.Equiv" "refl symm baseChangeAlong residual toLinearEquiv map_apply" end Equiv
 namespace Equiv
 p2m_open_scoped "GaloisRepAdic.Equiv" in
@@ -52,11 +47,6 @@ theorem isOrdinaryAt_ofResidualGaloisRep_of_isEquiv {k : Type} [Field k]
     {ρ₁ ρ₂ : ResidualGaloisRep k} (e : ρ₁.IsEquiv ρ₂) {p : ℕ}
     (h : (ofResidualGaloisRep ρ₁).IsOrdinaryAt p) : (ofResidualGaloisRep ρ₂).IsOrdinaryAt p :=
   isOrdinaryAt_of_isEquiv (isEquiv_ofResidualGaloisRep_of_isEquiv e) h
-
-theorem ofResidualGaloisRep_baseChangeAlong {k k' : Type} [Field k] [Field k']
-    (φ : k →+* k') (ρ : ResidualGaloisRep k) :
-    (ofResidualGaloisRep ρ).baseChangeAlong φ inferInstance =
-      ofResidualGaloisRep (ρ.baseChangeAlong φ) := rfl
 
 theorem ofResidualGaloisRep_baseChangeAlong_isEquiv {k k' : Type} [Field k] [Field k']
     (φ : k →+* k') (hφ : IsLocalHom φ) (ρ : ResidualGaloisRep k) :

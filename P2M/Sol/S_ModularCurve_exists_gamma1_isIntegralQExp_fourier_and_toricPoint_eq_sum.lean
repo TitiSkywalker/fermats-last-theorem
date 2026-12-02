@@ -39,15 +39,6 @@ theorem sum_ψ_mul (b : ZMod M) : ∑ a : ZMod M, ψ hz (a * b) = if b = 0 then 
 theorem ψ_pow (a : ZMod M) (j : ℕ) : ψ hz a ^ j = ψ hz ((j : ZMod M) * a) := by
   rw [← nsmul_eq_mul, AddChar.map_nsmul_eq_pow]
 
-include hz in
-theorem natCast_ne_zero : (M : F) ≠ 0 :=
-  haveI : NeZero (M : F) := IsPrimitiveRoot.neZero' hz
-  NeZero.ne (M : F)
-
-theorem ψ_ne_zero (a : ZMod M) : ψ hz a ≠ 0 := by
-  rw [ψ_apply]
-  exact pow_ne_zero _ (hz.ne_zero (NeZero.ne M))
-
 theorem ψ_pow_M (a : ZMod M) : ψ hz a ^ M = 1 := by
   rw [ψ_apply, ← pow_mul, mul_comm, pow_mul, hz.pow_eq_one, one_pow]
 

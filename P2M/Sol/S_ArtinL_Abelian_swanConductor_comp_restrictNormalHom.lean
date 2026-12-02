@@ -82,8 +82,6 @@ noncomputable scoped instance mulSemiringActionStabilizerLocalization :
     MulSemiringAction (MulAction.stabilizer G P) (Localization.AtPrime P) :=
   MulSemiringAction.compHom _ (locAutHom P)
 
-theorem stabilizer_smul_def (σ : MulAction.stabilizer G P) (y : Localization.AtPrime P) : σ • y = locAut P σ y := rfl
-
 theorem stabilizer_smul_algebraMap (σ : MulAction.stabilizer G P) (x : B) :
     σ • algebraMap B (Localization.AtPrime P) x = algebraMap B (Localization.AtPrime P) ((σ : G) • x) :=
   locAut_algebraMap P σ x
@@ -203,8 +201,6 @@ theorem fixingSubgroup_ZF : (ZF L M 𝔓).fixingSubgroup = Hst L M 𝔓 :=
 
 noncomputable def ψZ : ↥(Hst L M 𝔓) ≃* (M ≃ₐ[↥(ZF L M 𝔓)] M) :=
   (MulEquiv.subgroupCongr (fixingSubgroup_ZF L M 𝔓).symm).trans (IntermediateField.fixingSubgroupEquiv (ZF L M 𝔓))
-
-theorem ψZ_restrictScalars (h : ↥(Hst L M 𝔓)) : (ψZ L M 𝔓 h).restrictScalars L = (h : M ≃ₐ[L] M) := rfl
 
 theorem ψZ_smul (h : ↥(Hst L M 𝔓)) (x : 𝓞 M) : ψZ L M 𝔓 h • x = h • x :=
   RingOfIntegers.coe_injective rfl
@@ -377,8 +373,6 @@ section tower
 variable (K L M : Type*) [Field K] [Field L] [Field M] [NumberField K] [NumberField L] [NumberField M]
   [Algebra K L] [Algebra K M] [Algebra L M] [IsScalarTower K L M] [IsGalois K L] [IsGalois K M]
 
-theorem coe_smul_ringOfIntegers (σ : M ≃ₐ[K] M) (x : 𝓞 M) : ((σ • x : 𝓞 M) : M) = σ (x : M) := rfl
-
 theorem algebraMap_restrictNormalHom_smul (σ : M ≃ₐ[K] M) (x : 𝓞 L) :
     algebraMap (𝓞 L) (𝓞 M) (AlgEquiv.restrictNormalHom L σ • x) = σ • algebraMap (𝓞 L) (𝓞 M) x := by
   apply RingOfIntegers.coe_injective
@@ -395,12 +389,6 @@ theorem under_smul (σ : M ≃ₐ[K] M) (𝔓 : Ideal (𝓞 M)) :
   ext y
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, Ideal.under_def, Ideal.under_def, Ideal.mem_comap, Ideal.mem_comap,
     Ideal.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv, algebraMap_restrictNormalHom_smul]
-
-theorem restrictNormalHom_mem_stabilizer {𝔓 : Ideal (𝓞 M)} {σ : M ≃ₐ[K] M}
-    (hσ : σ ∈ MulAction.stabilizer (M ≃ₐ[K] M) 𝔓) :
-    AlgEquiv.restrictNormalHom L σ ∈ MulAction.stabilizer (L ≃ₐ[K] L) (𝔓.under (𝓞 L)) := by
-  rw [MulAction.mem_stabilizer_iff] at hσ ⊢
-  rw [← under_smul, hσ]
 
 theorem restrictScalars_smul (g : M ≃ₐ[L] M) (x : 𝓞 M) : (g.restrictScalars K : M ≃ₐ[K] M) • x = g • x :=
   RingOfIntegers.coe_injective rfl
@@ -433,17 +421,6 @@ theorem exists_mem_stabilizer_restrictNormalHom_eq (𝔓 : Ideal (𝓞 M)) [𝔓
   · rw [MulAction.mem_stabilizer_iff, mul_smul, restrictScalars_smul_ideal]
     exact hg.symm
   · rw [map_mul, restrictNormalHom_restrictScalars, one_mul]
-
-theorem stabilizer_map_restrictNormalHom_eq (𝔓 : Ideal (𝓞 M)) [𝔓.IsMaximal] :
-    (MulAction.stabilizer (M ≃ₐ[K] M) 𝔓).map (AlgEquiv.restrictNormalHom (K₁ := M) L) =
-      MulAction.stabilizer (L ≃ₐ[K] L) (𝔓.under (𝓞 L)) := by
-  ext ρ
-  rw [Subgroup.mem_map]
-  constructor
-  · rintro ⟨σ, hσ, rfl⟩
-    exact restrictNormalHom_mem_stabilizer K L M hσ
-  · intro hρ
-    exact exists_mem_stabilizer_restrictNormalHom_eq K L M 𝔓 hρ
 
 end tower
 end ArtinL.Abelian.SwanInfl
@@ -517,8 +494,6 @@ theorem exists_integer_of_mem_ZF (c : 𝓞 M) (hc : (c : M) ∈ ZF L M 𝔓) :
 
 theorem coe_algebraMap_integer_ZF (z : 𝓞 ↥(ZF L M 𝔓)) :
     ((algebraMap (𝓞 ↥(ZF L M 𝔓)) (𝓞 M) z : 𝓞 M) : M) = ((z : ↥(ZF L M 𝔓)) : M) := rfl
-
-theorem coe_algebraMap_integer_L (x : 𝓞 L) : ((algebraMap (𝓞 L) (𝓞 M) x : 𝓞 M) : M) = algebraMap L M (x : L) := rfl
 
 theorem smul_algebraMap_integer_ZF (h : ↥(HK K L M 𝔓)) (z : 𝓞 ↥(ZF L M 𝔓)) :
     (((h : ↥(DK K M 𝔓)) : M ≃ₐ[K] M)) • algebraMap (𝓞 ↥(ZF L M 𝔓)) (𝓞 M) z = algebraMap (𝓞 ↥(ZF L M 𝔓)) (𝓞 M) z :=
@@ -626,8 +601,6 @@ theorem Phi0_surjective : Function.Surjective (Phi0 K L M 𝔓) := by
 
 noncomputable def Phi : Localization.AtPrime (PZ L M 𝔓) ≃+* ↥(SS K L M 𝔓) :=
   RingEquiv.ofBijective (Phi0 K L M 𝔓) ⟨Phi0_injective K L M 𝔓, Phi0_surjective K L M 𝔓⟩
-
-theorem Phi_apply (y : Localization.AtPrime (PZ L M 𝔓)) : Phi K L M 𝔓 y = Phi0 K L M 𝔓 y := rfl
 
 theorem comap_maximalIdeal_Phi :
     (IsLocalRing.maximalIdeal ↥(SS K L M 𝔓)).comap (Phi K L M 𝔓) =
@@ -780,33 +753,6 @@ theorem card_inertia_pow_succ_eq (hP0 : P ≠ ⊥) (n : ℕ) : Nat.card ((P ^ (n
     Nat.card (IsLocalRing.lowerRamificationGroup (Localization.AtPrime P) (MulAction.stabilizer G P) n) := by
   rw [inertia_pow_succ_eq_map_localization P hP0 n]
   exact Subgroup.card_map_of_injective Subtype.coe_injective
-
-open scoped Classical in
-
-theorem finsum_inertia_eq_finsum_local (hP0 : P ≠ ⊥) {A : Type*} [CommGroup A] (ψ : G →* A) :
-    ∑ᶠ i : ℕ, (Nat.card ((P ^ (i + 1 + 1)).inertia G) : ℚ) / (Nat.card (P.inertia G) : ℚ) *
-        (if ∀ σ ∈ (P ^ (i + 1 + 1)).inertia G, ψ σ = 1 then 0 else 1) =
-      ∑ᶠ i : ℕ, (Nat.card (IsLocalRing.lowerRamificationGroup (Localization.AtPrime P) (MulAction.stabilizer G P) (i + 1)) : ℚ) /
-          (Nat.card (IsLocalRing.lowerRamificationGroup (Localization.AtPrime P) (MulAction.stabilizer G P) 0) : ℚ) *
-        (if ∀ γ ∈ IsLocalRing.lowerRamificationGroup (Localization.AtPrime P) (MulAction.stabilizer G P) (i + 1),
-            ψ ((MulAction.stabilizer G P).subtype γ) = 1 then 0 else 1) := by
-  have hcard : ∀ n, Nat.card ((P ^ (n + 1)).inertia G) =
-      Nat.card (IsLocalRing.lowerRamificationGroup (Localization.AtPrime P) (MulAction.stabilizer G P) n) := fun n => by
-    rw [inertia_pow_succ_eq_map_localization P hP0 n]
-    exact Subgroup.card_map_of_injective Subtype.coe_injective
-  have hcard0 : Nat.card (P.inertia G) = Nat.card (IsLocalRing.lowerRamificationGroup (Localization.AtPrime P) (MulAction.stabilizer G P) 0) := by
-    rw [← hcard 0, zero_add, pow_one]
-  refine finsum_congr fun i => ?_
-  rw [hcard, hcard0]
-  congr 1
-  refine if_congr ?_ rfl rfl
-  rw [inertia_pow_succ_eq_map_localization P hP0 (i + 1)]
-  constructor
-  · intro h γ hγ
-    exact h _ (Subgroup.mem_map_of_mem _ hγ)
-  · intro h σ hσ
-    obtain ⟨γ, hγ, rfl⟩ := Subgroup.mem_map.mp hσ
-    exact h γ hγ
 
 end Mside
 p2m_reactivate "P2MW.S_ArtinL_Abelian_swanConductor_comp_restrictNormalHom.ArtinL P2MW.S_ArtinL_Abelian_swanConductor_comp_restrictNormalHom.ArtinL.Abelian P2MW.S_ArtinL_Abelian_swanConductor_comp_restrictNormalHom.ArtinL.Abelian.SwanInfl"

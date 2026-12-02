@@ -77,9 +77,6 @@ def sliceCover [IsSeparated π] (O : Z.Opens) (hO : IsAffineOpen O) : (O : Schem
     obtain ⟨k, hk⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
     exact TopologicalSpace.Opens.mem_iSup.mpr ⟨k, ⟨x.2, hk⟩⟩
 
-theorem sliceCover_U [IsSeparated π] (O : Z.Opens) (hO : IsAffineOpen O) (k : ℭ.ι) :
-    (sliceCover π ℭ O hO).U k = O.ι ⁻¹ᵁ (O ⊓ ℭ.U k) := rfl
-
 theorem image_inter_sliceCover_le [IsSeparated π] (O : Z.Opens) (hO : IsAffineOpen O) {r : ℕ} (K : ℭ.Idx r) :
     O.ι ''ᵁ (sliceCover π ℭ O hO).inter (show (sliceCover π ℭ O hO).Idx r from K) ≤ O ⊓ ℭ.toOpenFamily.inter K := by
   refine le_inf ((Scheme.Hom.image_le_opensRange _ _).trans (by rw [Scheme.Opens.opensRange_ι]))

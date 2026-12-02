@@ -82,51 +82,6 @@ theorem leadingResidue_mul (c d : W) : leadingResidue ϖ (c * d) = leadingResidu
   rw [show ϖ ^ m * u * (ϖ ^ n * v) = ϖ ^ (m + n) * (u * v) by ring, leadingResidue_pow_mul_of_isUnit ϖ hϖ (hu.mul hv),
     leadingResidue_pow_mul_of_isUnit ϖ hϖ hu, leadingResidue_pow_mul_of_isUnit ϖ hϖ hv, map_mul]
 
-theorem leadingResidue_uniformizer_pow_mul (n : ℕ) (c : W) : leadingResidue ϖ (ϖ ^ n * c) = leadingResidue ϖ c := by
-  by_cases hc : c = 0
-  · rw [hc, mul_zero]
-  obtain ⟨m, u, hu, rfl⟩ := exists_eq_pow_mul_of_ne_zero ϖ hϖ hc
-  rw [show ϖ ^ n * (ϖ ^ m * u) = ϖ ^ (n + m) * u by ring, leadingResidue_pow_mul_of_isUnit ϖ hϖ hu,
-    leadingResidue_pow_mul_of_isUnit ϖ hϖ hu]
-
-theorem leadingResidue_neg (c : W) : leadingResidue ϖ (-c) = -leadingResidue ϖ c := by
-  by_cases hc : c = 0
-  · rw [hc, neg_zero, (leadingResidue_eq_zero_iff ϖ hϖ 0).2 rfl, neg_zero]
-  obtain ⟨m, u, hu, rfl⟩ := exists_eq_pow_mul_of_ne_zero ϖ hϖ hc
-  rw [← mul_neg, leadingResidue_pow_mul_of_isUnit ϖ hϖ hu.neg, leadingResidue_pow_mul_of_isUnit ϖ hϖ hu, map_neg]
-
-theorem leadingResidue_add_of_addVal_lt {c d : W}
-    (h : IsDiscreteValuationRing.addVal W c < IsDiscreteValuationRing.addVal W d) :
-    leadingResidue ϖ (c + d) = leadingResidue ϖ c := by
-  have hc : c ≠ 0 := by
-    rintro rfl
-    rw [IsDiscreteValuationRing.addVal_zero] at h
-    exact not_top_lt h
-  by_cases hd : d = 0
-  · rw [hd, add_zero]
-  obtain ⟨m, u, hu, rfl⟩ := exists_eq_pow_mul_of_ne_zero ϖ hϖ hc
-  obtain ⟨n, v, hv, rfl⟩ := exists_eq_pow_mul_of_ne_zero ϖ hϖ hd
-  have hm : IsDiscreteValuationRing.addVal W (ϖ ^ m * u) = m :=
-    IsDiscreteValuationRing.addVal_def _ hu.unit hϖ m (by rw [IsUnit.unit_spec, mul_comm])
-  have hn : IsDiscreteValuationRing.addVal W (ϖ ^ n * v) = n :=
-    IsDiscreteValuationRing.addVal_def _ hv.unit hϖ n (by rw [IsUnit.unit_spec, mul_comm])
-  rw [hm, hn] at h
-  have hmn : m < n := by exact_mod_cast h
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_lt hmn
-
-  have hsum : ϖ ^ m * u + ϖ ^ (m + k + 1) * v = ϖ ^ m * (u + ϖ ^ (k + 1) * v) := by ring
-  have hmem : ϖ ^ (k + 1) * v ∈ maximalIdeal W := by
-    rw [pow_succ]
-    exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ ((mem_maximalIdeal _).2 hϖ.not_isUnit))
-  have hres : residue W (u + ϖ ^ (k + 1) * v) = residue W u := by
-    rw [map_add, (residue_eq_zero_iff _).2 hmem, add_zero]
-  have hu' : IsUnit (u + ϖ ^ (k + 1) * v) := by
-    rw [← residue_ne_zero_iff_isUnit, hres]
-    exact (residue_ne_zero_iff_isUnit u).2 hu
-  rw [show m + k + 1 = m + (k + 1) by ring] at hsum ⊢
-  rw [show ϖ ^ m * u + ϖ ^ (m + (k + 1)) * v = ϖ ^ m * (u + ϖ ^ (k + 1) * v) by ring,
-    leadingResidue_pow_mul_of_isUnit ϖ hϖ hu', leadingResidue_pow_mul_of_isUnit ϖ hϖ hu, hres]
-
 end LeadingResidue
 
 end ModularCurve.UVCrossingModel

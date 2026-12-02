@@ -94,10 +94,6 @@ def RedPt {w : ℕ} (f : H.Point ℚbar w) : Prop :=
 
 variable {P H}
 
-theorem redPt_one (w : ℕ) : RedPt P H (1 : H.Point ℚbar w) := fun a => by
-  rw [PDivisibleGroup.Point.one_apply, sub_self, Valuation.map_zero]
-  exact zero_lt_one
-
 theorem redPt_iff {w : ℕ} (f : H.Point ℚbar w) :
     RedPt P H f ↔ ∀ a, P.valuation (PDivisibleGroup.Point.toAlgHom f a -
       PDivisibleGroup.Point.toAlgHom (1 : H.Point ℚbar w) a) < 1 := by
@@ -107,68 +103,6 @@ theorem toAlgHom_mul {w : ℕ} (f g : H.Point ℚbar w) (a : H.level w) :
     PDivisibleGroup.Point.toAlgHom (f * g) a =
       (WithConv.toConv (PDivisibleGroup.Point.toAlgHom f) *
         WithConv.toConv (PDivisibleGroup.Point.toAlgHom g)) a := rfl
-
-include hOP in
-theorem redPt_mul {w : ℕ} {f g : H.Point ℚbar w} (hf : RedPt P H f) (hg : RedPt P H g) :
-    RedPt P H (f * g) := by
-  rw [redPt_iff] at hf hg ⊢
-  intro a
-  have key := valuation_mul_sub_mul_lt_one P hOP (PDivisibleGroup.Point.toAlgHom f)
-    (PDivisibleGroup.Point.toAlgHom (1 : H.Point ℚbar w)) (PDivisibleGroup.Point.toAlgHom g)
-    (PDivisibleGroup.Point.toAlgHom (1 : H.Point ℚbar w)) hf hg a
-  rwa [← toAlgHom_mul, ← toAlgHom_mul, mul_one] at key
-
-include hOP in
-theorem redPt_pow {w : ℕ} {f : H.Point ℚbar w} (hf : RedPt P H f) (m : ℕ) : RedPt P H (f ^ m) := by
-  induction m with
-  | zero => rw [pow_zero]; exact redPt_one w
-  | succ m ih => rw [pow_succ]; exact redPt_mul hOP ih hf
-
-include hOP in
-
-theorem redPt_inv {w : ℕ} {f : H.Point ℚbar w} (hf : RedPt P H f) : RedPt P H f⁻¹ := by
-  rw [redPt_iff] at hf ⊢
-  intro a
-  have h1 : ∀ b, P.valuation (PDivisibleGroup.Point.toAlgHom f⁻¹ b -
-      PDivisibleGroup.Point.toAlgHom f⁻¹ b) < 1 := fun b => by
-    rw [sub_self, Valuation.map_zero]; exact zero_lt_one
-  have h2 : ∀ b, P.valuation (PDivisibleGroup.Point.toAlgHom (1 : H.Point ℚbar w) b -
-      PDivisibleGroup.Point.toAlgHom f b) < 1 := fun b => by
-    rw [← Valuation.map_neg, neg_sub]; exact hf b
-  have key := valuation_mul_sub_mul_lt_one P hOP _ _ _ _ h1 h2 a
-  rwa [← toAlgHom_mul, ← toAlgHom_mul, mul_one, inv_mul_cancel] at key
-
-include hOP in
-theorem redPt_div {w : ℕ} {f g : H.Point ℚbar w} (hf : RedPt P H f) (hg : RedPt P H g) :
-    RedPt P H (f / g) := by
-  rw [div_eq_mul_inv]; exact redPt_mul hOP hf (redPt_inv hOP hg)
-
-theorem redPt_pointIncl {w : ℕ} {f : H.Point ℚbar w} (hf : RedPt P H f) :
-    RedPt P H (H.pointIncl ℚbar w f) := fun a => by
-  rw [PDivisibleGroup.pointIncl_apply, ← H.counit_transition w a]
-  exact hf _
-
-theorem redPt_pointInclLE {v w : ℕ} (hvw : v ≤ w) {f : H.Point ℚbar v} (hf : RedPt P H f) :
-    RedPt P H (H.pointInclLE ℚbar hvw f) := by
-  induction hvw with
-  | refl => rwa [H.pointInclLE_self]
-  | step hvw ih => rw [H.pointInclLE_succ hvw]; exact redPt_pointIncl ih
-
-include hOP in
-
-theorem redPt_pointMap_div (τ' : ℚbar ≃ₐ[O] ℚbar) (hτ : ∀ x ∈ P, P.valuation (τ' x - x) < 1)
-    {w : ℕ} (f : H.Point ℚbar w) : RedPt P H (H.pointMap (τ' : ℚbar →ₐ[O] ℚbar) w f / f) := by
-  rw [redPt_iff]
-  intro a
-  have h1 : ∀ b, P.valuation (PDivisibleGroup.Point.toAlgHom (H.pointMap (τ' : ℚbar →ₐ[O] ℚbar) w f) b -
-      PDivisibleGroup.Point.toAlgHom f b) < 1 := fun b => by
-    rw [PDivisibleGroup.toAlgHom_pointMap, AlgHom.comp_apply]
-    exact hτ _ (apply_mem P hOP _ b)
-  have h2 : ∀ b, P.valuation (PDivisibleGroup.Point.toAlgHom f⁻¹ b -
-      PDivisibleGroup.Point.toAlgHom f⁻¹ b) < 1 := fun b => by
-    rw [sub_self, Valuation.map_zero]; exact zero_lt_one
-  have key := valuation_mul_sub_mul_lt_one P hOP _ _ _ _ h1 h2 a
-  rwa [← toAlgHom_mul, ← toAlgHom_mul, mul_inv_cancel, ← div_eq_mul_inv] at key
 
 include hOP in
 theorem redPt_div_of_forall {w : ℕ} (f g : H.Point ℚbar w)

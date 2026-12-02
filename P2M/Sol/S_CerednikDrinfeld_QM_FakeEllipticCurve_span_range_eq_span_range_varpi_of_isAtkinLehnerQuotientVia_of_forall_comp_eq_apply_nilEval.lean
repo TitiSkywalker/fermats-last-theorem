@@ -67,13 +67,6 @@ theorem nilEval_add (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
   ext m
   simp only [coeff_trunc', MvPolynomial.coeff_add, map_add]
 
-theorem nilEval_sub (n : ℕ) (a : σ → C) (φ ψ : MvPowerSeries σ B) :
-    MvFormalGroup.nilEval n (φ - ψ) a = MvFormalGroup.nilEval n φ a - MvFormalGroup.nilEval n ψ a := by
-  rw [nilEval_def, nilEval_def, nilEval_def, ← map_sub]
-  congr 1
-  ext m
-  simp only [coeff_trunc', MvPolynomial.coeff_sub, map_sub]
-
 theorem nilEval_mul (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥) (a : σ → C) (ha : ∀ i, a i ∈ J)
     (φ ψ : MvPowerSeries σ B) :
     MvFormalGroup.nilEval n (φ * ψ) a = MvFormalGroup.nilEval n φ a * MvFormalGroup.nilEval n ψ a := by

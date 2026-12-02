@@ -236,14 +236,6 @@ namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Place.adicValuation Place.ord Place.ord_zero Divisor Divisor.degree Divisor.degree_single Divisor.IsPrincipal HasPrincipalDivisors Pic Pic0 Pic0.torsion AbelJacobiCard Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring HasPrincipalDivisors.exists_divisor Place.ne_top' Place.ramificationIndex Place.restrict Place.ord_restrict Place.restrict_fiber_finite Place.ofHeightOneSpectrum_injective Place.ord_ofHeightOneSpectrum_ne_zero_iff Place.ord_eq_neg_log_of_valuationSubring_eq"
 p2m_open "AlgebraicCurve"
 
-theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : ℤ) := by
-  rcases eq_or_ne x 0 with rfl | hx0
-  · exact zero_le'
-  · rw [← exp_log hx0] at hx ⊢
-    rw [show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_lt_exp] at hx
-    rw [exp_le_exp]
-    omega
-
 namespace Place
 p2m_export "AlgebraicCurve.Place" "ext coe_algebraMap ResidueField deg adicValuation adicValuation_ne_zero ord ord_zero ord_mul ord_inv ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring ne_top' algebraMap_mem' toValuationSubring mk ramificationIndex ramificationIndex_pos ramificationIndex_dvd_ord restrict ord_restrict ord_algebraMap_ne_zero_of_restrict_eq restrict_fiber_finite fiber ord_neg mem_of_eval_monic_eq_zero mem_maximalIdeal_iff_ord_pos ofHeightOneSpectrum_injective ord_ofHeightOneSpectrum_ne_zero_iff ord_eq_neg_log_of_valuationSubring_eq"
 p2m_open "AlgebraicCurve.Place"

@@ -104,22 +104,10 @@ noncomputable def trunc (k : ℕ) : OModulePresheaf q where
   res_comp {U U' U''} hle hle' := LinearMap.ext fun z => z.inductionOn' fun x =>
     congrArg Submodule.Quotient.mk (LinearMap.congr_fun (E.res_comp hle hle') x)
 
-theorem trunc_obj (k : ℕ) (U : P.Opens) : (trunc I E k).obj U = (E.obj U ⧸ T I E k U) := rfl
-
-theorem trunc_res_mk (k : ℕ) {U U' : P.Opens} (hle : U ≤ U') (x : E.obj U') :
-    (trunc I E k).res hle (Submodule.Quotient.mk x) = Submodule.Quotient.mk (E.res hle x) := rfl
-
-theorem trunc_smul_mk (k : ℕ) (U : P.Opens) (a : Γ(P, U)) (x : E.obj U) :
-    (a • (show (trunc I E k).obj U from Submodule.Quotient.mk x))
-      = (show (trunc I E k).obj U from Submodule.Quotient.mk (a • x)) := rfl
-
 noncomputable def truncπ (k : ℕ) : AffHom E (trunc I E k) where
   app U := (T I E k U.1).mkQ
   app_smul _ _ _ := rfl
   naturality _ := rfl
-
-theorem truncπ_app (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncπ I E k).app U x = (show (trunc I E k).obj U.1 from Submodule.Quotient.mk x) := rfl
 
 theorem truncπ_surjective (k : ℕ) (U : P.affineOpens) : Function.Surjective ((truncπ I E k).app U) :=
   Submodule.mkQ_surjective _
@@ -132,13 +120,6 @@ noncomputable def truncτ (k : ℕ) : AffHom (trunc I E (k + 1)) (trunc I E k) w
   app U := Submodule.mapQ (T I E (k + 1) U.1) (T I E k U.1) LinearMap.id (T_anti I E k U.1)
   app_smul _ _ z := z.inductionOn' fun _ => rfl
   naturality _ := LinearMap.ext fun z => z.inductionOn' fun _ => rfl
-
-theorem truncτ_app_mk (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncτ I E k).app U (Submodule.Quotient.mk x) = (show (trunc I E k).obj U.1 from Submodule.Quotient.mk x) :=
-  rfl
-
-theorem truncτ_truncπ (k : ℕ) (U : P.affineOpens) (x : E.obj U.1) :
-    (truncτ I E k).app U ((truncπ I E (k + 1)).app U x) = (truncπ I E k).app U x := rfl
 
 theorem truncτ_comp_truncπ (k : ℕ) : (truncτ I E k).comp (truncπ I E (k + 1)) = truncπ I E k :=
   affHom_ext _ _ fun _ _ => rfl

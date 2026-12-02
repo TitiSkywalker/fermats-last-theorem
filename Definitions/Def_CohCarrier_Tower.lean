@@ -108,12 +108,6 @@ theorem embComb_apply (q : R) (T : V →ₗ[R] V) (v : V) :
 theorem embComb_injective (q : R) (T : V →ₗ[R] V) : Function.Injective (embComb q T) :=
   fun v v' h => by simpa [embComb] using congrArg (fun w : V × V × V => w.2.2) h
 
-theorem threeCopy_embComb_apply (rL d : V →ₗ[R] L) (i j : L →ₗ[R] L2) (q : R) (T : V →ₗ[R] V)
-    (v : V) :
-    threeCopy rL d i j (embComb q T v) = q • i (rL v) - j (rL (T v)) + j (d v) := by
-  rw [embComb_apply, threeCopy_apply, map_smul, map_smul, map_neg, map_neg]
-  abel
-
 end ThreeCopy
 
 end CohCarrier

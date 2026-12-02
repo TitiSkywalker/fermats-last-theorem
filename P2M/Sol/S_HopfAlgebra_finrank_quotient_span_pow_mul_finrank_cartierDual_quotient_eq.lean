@@ -38,8 +38,6 @@ def antipodeAlgHom : H →ₐ[R] H :=
 
 @[scoped simp] theorem antipodeAlgHom_apply (x : H) : antipodeAlgHom R H x = antipode R x := rfl
 
-theorem antipodeAlgHom_toLinearMap : (antipodeAlgHom R H).toLinearMap = antipode R := rfl
-
 variable {R H}
 variable {A : Type*} [CommSemiring A] [Algebra R A]
 
@@ -58,23 +56,6 @@ theorem lift_antipodeAlgHom_comp_apply (φ : H →ₐ[R] A) (z : H ⊗[R] H) :
   | zero => simp
   | tmul x y => simp [LinearMap.rTensor_tmul]
   | add x y hx hy => simp [map_add, hx, hy]
-
-theorem convMul_comp_antipodeAlgHom (φ : H →ₐ[R] A) :
-    toConv φ * toConv (φ.comp (antipodeAlgHom R H)) = 1 := by
-  refine WithConv.ext (AlgHom.ext fun x => ?_)
-  change (toConv φ * toConv (φ.comp (antipodeAlgHom R H))) x = (1 : WithConv (H →ₐ[R] A)) x
-  rw [AlgHom.convMul_apply, AlgHom.convOne_apply, ofConv_toConv, ofConv_toConv,
-    lift_comp_antipodeAlgHom_apply, mul_antipode_lTensor_comul_apply, AlgHom.commutes]
-
-theorem comp_antipodeAlgHom_convMul (φ : H →ₐ[R] A) :
-    toConv (φ.comp (antipodeAlgHom R H)) * toConv φ = 1 := by
-  refine WithConv.ext (AlgHom.ext fun x => ?_)
-  change (toConv (φ.comp (antipodeAlgHom R H)) * toConv φ) x = (1 : WithConv (H →ₐ[R] A)) x
-  rw [AlgHom.convMul_apply, AlgHom.convOne_apply, ofConv_toConv, ofConv_toConv,
-    lift_antipodeAlgHom_comp_apply, mul_antipode_rTensor_comul_apply, AlgHom.commutes]
-
-theorem isUnit_toConv_algHom (φ : H →ₐ[R] A) : IsUnit (toConv φ) :=
-  isUnit_iff_exists.2 ⟨_, convMul_comp_antipodeAlgHom φ, comp_antipodeAlgHom_convMul φ⟩
 
 end AntipodeAlgHom
 
@@ -172,11 +153,6 @@ private def _root_.HopfAlgebra.HopfIdealQuotient.antipode : H ⧸ I →ₐ[R] H 
     exact hI.antipode_mem x hx)
 
 p2m_export "HopfAlgebra.HopfIdealQuotient" "antipode"
-theorem antipode_comp_mkₐ :
-    (antipode R I).comp (Ideal.Quotient.mkₐ R I) =
-      (Ideal.Quotient.mkₐ R I).comp (antipodeAlgHom R H) :=
-  Ideal.Quotient.liftₐ_comp _ _ _
-
 @[scoped simp] theorem antipode_mk (x : H) :
     antipode R I (Ideal.Quotient.mk I x) = Ideal.Quotient.mk I (HopfAlgebra.antipode R x) := rfl
 
@@ -294,9 +270,6 @@ theorem coalgebra_comul_mk (x : H) :
       Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)
         (Coalgebra.comul (R := R) x) := rfl
 
-theorem coalgebra_counit_mk (x : H) :
-    Coalgebra.counit (R := R) (Ideal.Quotient.mk I x) = Coalgebra.counit (R := R) x := rfl
-
 private theorem lift_antipode_id_comp_map :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
         (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)) =
@@ -357,10 +330,6 @@ scoped instance instHopfAlgebra : HopfAlgebra R (H ⧸ I) :=
   HopfAlgebra.ofAlgHom (antipode R I) (mul_antipode_rTensor_comul R I)
     (mul_antipode_lTensor_comul R I)
 
-theorem hopf_antipode_mk (x : H) :
-    HopfAlgebra.antipode R (Ideal.Quotient.mk I x) =
-      Ideal.Quotient.mk I (HopfAlgebra.antipode R x) := rfl
-
 scoped instance instIsCocomm [Coalgebra.IsCocomm R H] : Coalgebra.IsCocomm R (H ⧸ I) where
   comm_comp_comul := by
     refine LinearMap.ext fun y => ?_
@@ -387,13 +356,6 @@ def quotientBialgHom (I : Ideal H) [I.IsHopfIdeal' R] : H →ₐc[R] H ⧸ I :=
 
 @[scoped simp] theorem quotientBialgHom_apply (I : Ideal H) [I.IsHopfIdeal' R] (x : H) :
     quotientBialgHom R I x = Ideal.Quotient.mk I x := rfl
-
-theorem quotientBialgHom_toAlgHom (I : Ideal H) [I.IsHopfIdeal' R] :
-    (quotientBialgHom R I : H →ₐ[R] H ⧸ I) = Ideal.Quotient.mkₐ R I := rfl
-
-theorem quotientBialgHom_surjective (I : Ideal H) [I.IsHopfIdeal' R] :
-    Function.Surjective (quotientBialgHom R I) :=
-  Ideal.Quotient.mk_surjective
 
 end Maps
 p2m_reactivate "P2MW.S_HopfAlgebra_finrank_quotient_span_pow_mul_finrank_cartierDual_quotient_eq.HopfAlgebra P2MW.S_HopfAlgebra_finrank_quotient_span_pow_mul_finrank_cartierDual_quotient_eq.Ideal P2MW.S_HopfAlgebra_finrank_quotient_span_pow_mul_finrank_cartierDual_quotient_eq.HopfAlgebra.HopfIdealQuotient"

@@ -44,14 +44,6 @@ def endAeval (G : RelativeGroupLaw R f) (hc : G.IsCommutative) (β : SchemeHomOv
   letI := G.pointCommGroup hc f
   ∏ i ∈ Finset.range (p.natDegree + 1), NeronModelInfra.schemeHomOverNpow β i ^ p.coeff i
 
-theorem endAeval_X (G : RelativeGroupLaw R f) (hc : G.IsCommutative) (β : SchemeHomOver f f) :
-    G.endAeval hc β Polynomial.X = β := by
-  letI := G.pointCommGroup hc f
-  rw [endAeval, Polynomial.natDegree_X, Finset.prod_range_succ, Finset.prod_range_succ,
-    Finset.prod_range_zero, Polynomial.coeff_X_zero, Polynomial.coeff_X_one, zpow_zero, zpow_one,
-    _root_.one_mul, _root_.one_mul, NeronModelInfra.schemeHomOverNpow_succ,
-    NeronModelInfra.schemeHomOverNpow_zero, NeronModelInfra.schemeHomOverComp_id_left]
-
 abbrev endKer (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) : Scheme.{u} :=
   pullback β.1 (G.one (𝟙 (Spec (CommRingCat.of R)))).1
 
@@ -61,10 +53,6 @@ abbrev endKerStr (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) :
 
 abbrev endKerι (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) : G.endKer β ⟶ A :=
   pullback.fst β.1 (G.one (𝟙 (Spec (CommRingCat.of R)))).1
-
-theorem endKer_nsmul_idPoint (G : RelativeGroupLaw R f) (n : ℕ) :
-    G.endKer (G.nsmul f n idPoint) = G.schemeKer n :=
-  rfl
 
 theorem endKerι_comp (G : RelativeGroupLaw R f) (β : SchemeHomOver f f) :
     G.endKerι β ≫ β.1 = G.endKerStr β ≫ (G.one (𝟙 (Spec (CommRingCat.of R)))).1 :=

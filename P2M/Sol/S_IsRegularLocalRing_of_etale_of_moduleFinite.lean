@@ -141,17 +141,6 @@ theorem core (B : Type u) [CommRing B] [IsLocalRing B] [IsNoetherianRing B]
     exact_mod_cast h4.symm
   · exact le_antisymm (KFRDDim.dim_le (FaithfulSMul.algebraMap_injective B B')) KFRDDim.le_dim
 
-theorem ascent (B : Type u) [CommRing B] [IsRegularLocalRing B]
-    (B' : Type v) [CommRing B'] [IsLocalRing B'] [Algebra B B'] [Module.Finite B B'] [FaithfulSMul B B']
-    [Algebra.Etale B B'] : IsRegularLocalRing B' := by
-  haveI : IsNoetherianRing B := inferInstance
-  haveI : IsLocalRing B := inferInstance
-  haveI : IsNoetherianRing B' := isNoetherian_of_tower B (inferInstance : IsNoetherian B B')
-  obtain ⟨hsf, hd⟩ := core B B'
-  apply IsRegularLocalRing.of_spanFinrank_maximalIdeal_le
-  rw [← hsf, ← hd]
-  exact le_of_eq ((isRegularLocalRing_iff B).mp inferInstance)
-
 end KFRD
 
 theorem solution

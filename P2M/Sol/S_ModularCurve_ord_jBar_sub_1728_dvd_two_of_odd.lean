@@ -215,19 +215,6 @@ theorem ord_jb_sub_1728_dvd_two (hN : Odd N)
     rwa [this] at hr) v hpos
   exact_mod_cast h
 
-theorem ord_jb_dvd_three (hN : Odd N)
-    (v : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N))
-    (hpos : 0 < v.ord (jb N)) :
-    v.ord (jb N) ∣ 3 := by
-  obtain ⟨data⟩ := ModularCurve.nonempty_modularPolynomialData N
-  have hpos' : 0 < v.ord (jb N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) 0) := by
-    rwa [map_zero, sub_zero]
-  have h := ord_jb_sub_dvd N data 0 (d := 3) three_pos (fun r hr => by
-    refine ModularCurve.ModularPolynomialData.hasRamBound_three_of_isRoot_at_zero_of_odd hN data r ?_
-    rwa [map_zero, zero_add] at hr) v hpos'
-  rw [map_zero, sub_zero] at h
-  exact_mod_cast h
-
 end S12U
 
 end

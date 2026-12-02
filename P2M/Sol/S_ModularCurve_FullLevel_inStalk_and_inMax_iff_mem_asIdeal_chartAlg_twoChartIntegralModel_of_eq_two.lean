@@ -49,32 +49,6 @@ theorem exists_comap_eq_of_ιFin_eq_ιInf (y : XFin R F j) (y' : XInf R F j)
   obtain ⟨z, h1, h2⟩ := exists_mid_of_ιFin_eq_ιInf R F j y y' h
   exact ⟨z, by rw [← h1]; rfl, by rw [← h2]; rfl⟩
 
-theorem jInvChartInf_mem_of_not_mem_range (y' : XInf R F j)
-    (hx : (ιInf R F j).base y' ∉ Set.range (ιFin R F j).base) :
-    jInvChartInf R F j ∈ y'.asIdeal := by
-  by_contra hj
-  letI : Algebra (chartAlgInf R F j) (chartAlgMid R F j) := (inclInf R F j).toRingHom.toAlgebra
-  haveI : IsLocalization.Away (jInvChartInf R F j) (chartAlgMid R F j) :=
-    isLocalization_away_inclInf R F j
-  have hdisj : Disjoint (↑(Submonoid.powers (jInvChartInf R F j)) : Set (chartAlgInf R F j))
-      (↑y'.asIdeal : Set (chartAlgInf R F j)) := by
-    rw [Set.disjoint_left]
-    rintro _ ⟨n, rfl⟩ hn
-    exact hj (y'.isPrime.mem_of_pow_mem n hn)
-  have hmem : y' ∈ Set.range (PrimeSpectrum.comap
-      (algebraMap (chartAlgInf R F j) (chartAlgMid R F j))) := by
-    rw [PrimeSpectrum.localization_comap_range (chartAlgMid R F j)
-      (Submonoid.powers (jInvChartInf R F j))]
-    exact hdisj
-  obtain ⟨z, hz⟩ := hmem
-  apply hx
-  have hglue : (ιFin R F j).base ((fFin R F j).base z) = (ιInf R F j).base ((fInf R F j).base z) :=
-    congrArg (fun f => f.base z) (glue_condition R F j)
-  refine ⟨(fFin R F j).base z, hglue.trans ?_⟩
-  show (ιInf R F j).base (PrimeSpectrum.comap (inclInf R F j).toRingHom z) = _
-  rw [← hz]
-  rfl
-
 theorem exists_inf_witness (z : XMid R F j) (b : chartAlgFin R F j) :
     ∃ (n : ℕ) (g : chartAlgInf R F j),
       (b : F) * ((jInvChartInf R F j ^ n : chartAlgInf R F j) : F) = (g : F) ∧

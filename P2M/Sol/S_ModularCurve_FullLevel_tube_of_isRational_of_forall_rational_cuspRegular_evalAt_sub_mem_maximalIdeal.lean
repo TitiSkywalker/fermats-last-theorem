@@ -164,8 +164,6 @@ variable (κ : Type*) [Field κ] (N : ℕ) [NeZero N]
 
 abbrev jC : ↥(modularFunctionFieldC κ N) := ⟨jqModC κ, jqModC_mem κ N⟩
 
-theorem jC_eq_jGeomGen : jC κ N = jGeomGen κ N := rfl
-
 theorem transcendental_jC : Transcendental κ (jC κ N) := fun h =>
   transcendental_jqModC κ
     ((isAlgebraic_algHom_iff (modularFunctionFieldC κ N).val Subtype.val_injective).mpr h)
@@ -194,33 +192,11 @@ theorem isRational_of_isCurveOver [IsAlgClosed K] [IsCurveOver K F] (v : Place K
   haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
-theorem residue_mk_algebraMap (v : Place K F) (c : K) :
-    IsLocalRing.residue v.toValuationSubring ⟨algebraMap K F c, v.algebraMap_mem' c⟩ =
-      algebraMap K v.ResidueField c := by
-  rw [IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField, IsLocalRing.ResidueField.algebraMap_eq]
-  rfl
-
 theorem evalAt_eq_of_algebraMap_eq (v : Place K F) (hv : v.IsRational) {x : F} (hx : x ∈ v.toValuationSubring)
     {c : K} (h : algebraMap K v.ResidueField c = IsLocalRing.residue v.toValuationSubring ⟨x, hx⟩) :
     v.evalAt x = c := by
   apply (algebraMap K v.ResidueField).injective
   rw [v.algebraMap_evalAt hv hx, h]
-
-theorem evalAt_sub_algebraMap (v : Place K F) (hv : v.IsRational) {x : F} (hx : x ∈ v.toValuationSubring) (c : K) :
-    v.evalAt (x - algebraMap K F c) = v.evalAt x - c := by
-  have hmem : x - algebraMap K F c ∈ v.toValuationSubring := sub_mem hx (v.algebraMap_mem' c)
-  refine evalAt_eq_of_algebraMap_eq v hv hmem ?_
-  have hcoe : (⟨x - algebraMap K F c, hmem⟩ : v.toValuationSubring) =
-      ⟨x, hx⟩ - ⟨algebraMap K F c, v.algebraMap_mem' c⟩ := Subtype.ext rfl
-  rw [hcoe, map_sub, map_sub, v.algebraMap_evalAt hv hx, residue_mk_algebraMap]
-
-theorem evalAt_add_algebraMap (v : Place K F) (hv : v.IsRational) {x : F} (hx : x ∈ v.toValuationSubring) (c : K) :
-    v.evalAt (x + algebraMap K F c) = v.evalAt x + c := by
-  have hmem : x + algebraMap K F c ∈ v.toValuationSubring := add_mem hx (v.algebraMap_mem' c)
-  refine evalAt_eq_of_algebraMap_eq v hv hmem ?_
-  have hcoe : (⟨x + algebraMap K F c, hmem⟩ : v.toValuationSubring) =
-      ⟨x, hx⟩ + ⟨algebraMap K F c, v.algebraMap_mem' c⟩ := Subtype.ext rfl
-  rw [hcoe, map_add, map_add, v.algebraMap_evalAt hv hx, residue_mk_algebraMap]
 
 theorem evalAt_mul (v : Place K F) (hv : v.IsRational) {x y : F} (hx : x ∈ v.toValuationSubring)
     (hy : y ∈ v.toValuationSubring) : v.evalAt (x * y) = v.evalAt x * v.evalAt y := by
@@ -228,11 +204,6 @@ theorem evalAt_mul (v : Place K F) (hv : v.IsRational) {x y : F} (hx : x ∈ v.t
   refine evalAt_eq_of_algebraMap_eq v hv hmem ?_
   have hcoe : (⟨x * y, hmem⟩ : v.toValuationSubring) = ⟨x, hx⟩ * ⟨y, hy⟩ := Subtype.ext rfl
   rw [hcoe, map_mul, map_mul, v.algebraMap_evalAt hv hx, v.algebraMap_evalAt hv hy]
-
-theorem evalAt_eq_zero_iff_ord_pos (v : Place K F) (hv : v.IsRational) {x : F} (hx : x ∈ v.toValuationSubring)
-    (hx0 : x ≠ 0) : v.evalAt x = 0 ↔ 0 < v.ord x := by
-  rw [← v.mem_maximalIdeal_iff_ord_pos hx0 hx, ← IsLocalRing.residue_eq_zero_iff,
-    ← v.algebraMap_evalAt hv hx, map_eq_zero_iff _ (algebraMap K v.ResidueField).injective]
 
 theorem residue_mk_eq_zero_iff_ord_pos (v : Place K F) {x : F} (hx : x ∈ v.toValuationSubring) (hx0 : x ≠ 0) :
     IsLocalRing.residue v.toValuationSubring ⟨x, hx⟩ = 0 ↔ 0 < v.ord x := by

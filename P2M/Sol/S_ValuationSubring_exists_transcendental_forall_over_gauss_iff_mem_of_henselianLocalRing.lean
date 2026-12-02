@@ -43,18 +43,6 @@ theorem not_C_dvd {R : Type u} [CommRing R] [IsLocalRing R] (ϖ : R)
   rw [Polynomial.coeff_C_mul] at hi
   exact not_isUnit_unif ϖ hϖ (isUnit_of_mul_isUnit_left hi)
 
-theorem exists_isUnit_coeff {R : Type u} [CommRing R] [IsLocalRing R] (ϖ : R)
-    (hϖ : maximalIdeal R = Ideal.span {ϖ}) (p : Polynomial R) (hp : ¬ (Polynomial.C ϖ ∣ p)) :
-    ∃ i, IsUnit (p.coeff i) := by
-  by_contra h
-  push Not at h
-  apply hp
-  rw [Polynomial.C_dvd_iff_dvd_coeff]
-  intro i
-  have : p.coeff i ∈ maximalIdeal R := (IsLocalRing.mem_maximalIdeal _).mpr (h i)
-  rw [hϖ] at this
-  exact Ideal.mem_span_singleton.mp this
-
 end PenC4
 
 namespace PenSwitch

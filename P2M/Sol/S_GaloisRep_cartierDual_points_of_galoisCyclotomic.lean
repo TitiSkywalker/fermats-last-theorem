@@ -72,11 +72,6 @@ theorem lin_injective : Function.Injective (lin : WithConv (A →ₐ[R] K) → (
 noncomputable def postComp (τ : K →ₐ[R] K) (f : WithConv (A →ₐ[R] K)) : WithConv (A →ₐ[R] K) :=
   WithConv.toConv (τ.comp (WithConv.ofConv f))
 
-theorem postComp_apply (τ : K →ₐ[R] K) (f : WithConv (A →ₐ[R] K)) (a : A) : postComp τ f a = τ (f a) := rfl
-
-theorem lin_postComp (τ : K →ₐ[R] K) (f : WithConv (A →ₐ[R] K)) :
-    lin (postComp τ f) = τ.toLinearMap ∘ₗ lin f := rfl
-
 end PointsK
 
 section Generic
@@ -435,14 +430,6 @@ variable (H : Type) [CommRing H] [HopfAlgebra (GaloisRep.ratLocalizedAt q) H]
 noncomputable def galR (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
     AlgebraicClosure ℚ ≃ₐ[GaloisRep.ratLocalizedAt q] AlgebraicClosure ℚ :=
   { σ.toRingEquiv with commutes' := fun r => σ.commutes (r : ℚ) }
-
-omit [Fact q.Prime] in
-theorem galR_apply (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : AlgebraicClosure ℚ) :
-    galR q σ x = σ x := rfl
-
-omit [Fact q.Prime] in
-theorem galR_symm_apply (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : AlgebraicClosure ℚ) :
-    (galR q σ).symm x = σ.symm x := rfl
 
 end GaloisAssembly
 

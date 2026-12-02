@@ -43,10 +43,6 @@ theorem newton [DecidableEq σ] (ρ : σ → A) (k : ℕ) :
   have := congrArg (MvPolynomial.aeval ρ) (MvPolynomial.mul_esymm_eq_sum σ ℤ k)
   simpa [esymmF, aeval_psum, map_sum, map_mul, map_pow, map_neg] using this
 
-theorem map_esymmF (f : A →+* B) (ρ : σ → A) (k : ℕ) :
-    f (esymmF ρ k) = esymmF (fun i ↦ f (ρ i)) k := by
-  exact MvPolynomial.comp_aeval_apply f.toIntAlgHom (f := ρ) (MvPolynomial.esymm σ ℤ k)
-
 theorem esymmF_eq_multiset_esymm (ρ : σ → A) (k : ℕ) :
     esymmF ρ k = ((Finset.univ : Finset σ).val.map ρ).esymm k :=
   MvPolynomial.aeval_esymm_eq_multiset_esymm σ ℤ k ρ
@@ -88,13 +84,6 @@ def Useries (p : ℕ) (D : PowerSeries R) : PowerSeries R :=
 theorem map_Useries (f : R →+* S) (p : ℕ) (D : PowerSeries R) :
     (Useries p D).map f = Useries p (D.map f) := by
   ext n; simp [coeff_map]
-
-theorem rescale_C_eq (a c : R) : rescale a (C c) = C c := by
-  ext n
-  rw [coeff_rescale, coeff_C]
-  split_ifs with h
-  · simp [h]
-  · simp
 
 theorem sum_rescale_eq {K : Type*} [Field K] {p : ℕ} (hp : p.Prime) {ζ : K}
     (hζ : IsPrimitiveRoot ζ p) (D : PowerSeries K) :

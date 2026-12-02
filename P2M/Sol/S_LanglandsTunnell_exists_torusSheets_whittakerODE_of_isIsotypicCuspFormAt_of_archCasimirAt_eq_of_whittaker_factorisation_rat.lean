@@ -43,8 +43,6 @@ open LanglandsTunnell LanglandsTunnell.RankinSelberg RSCarrier UnramifiedWhittak
 
 namespace TorusLinkAux
 
-theorem hw0 : (default : InfinitePlace ℚ).IsReal := IsTotallyReal.isReal _
-
 theorem ratArchGL2_eq (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     ratArchGL2 g = archRealProjAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) g := by
   rfl

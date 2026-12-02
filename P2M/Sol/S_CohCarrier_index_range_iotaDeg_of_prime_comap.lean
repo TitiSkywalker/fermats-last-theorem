@@ -249,11 +249,3 @@ theorem solution (N q : ℕ) [NeZero N] [NeZero q]
   · rw [e1, Subgroup.subgroupOf_self, Subgroup.index_top]
 
 namespace CohCarrier p2m_export "CohCarrier" "coe_iotaDeg_one GammaHLower mem_Gamma0Upper gamma0Units val_gamma0Units GammaH mem_GammaH_iff conjUpperMat conjUpperMat_apply_11 conjUpperMat_apply_10 GammaHUpper dvd_of_mem_GammaHUpper conjLowerMat LevelLE iotaDeg conjLowerMat_conjUpperMat index_GammaHUpper_of_prime" end CohCarrier
-p2m_open_scoped "CohCarrier" in
-open _root_.CohCarrier _root_.P2MW.S_CohCarrier_index_range_iotaDeg_of_prime_comap.CohCarrier in
-
-theorem CohCarrier.levelLE_comap_one_and_q (N q : ℕ) [NeZero N] [NeZero q] (H : Subgroup (ZMod N)ˣ) :
-    LevelLE N (N * q) H (H.comap (ZMod.unitsMap (dvd_mul_right N q))) 1 ∧
-    LevelLE N (N * q) H (H.comap (ZMod.unitsMap (dvd_mul_right N q))) q :=
-  ⟨⟨dvd_mul_right N q, one_dvd _, fun u hu => hu⟩,
-   ⟨dvd_mul_right N q, by rw [Nat.mul_div_cancel_left q (Nat.pos_of_ne_zero (NeZero.ne N))], fun u hu => hu⟩⟩

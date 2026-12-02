@@ -134,36 +134,6 @@ theorem heckeIndicator_center_mul_heckeIndicator {z : G} (hz : z ∈ Subgroup.ce
   · rw [heckeIndicator_apply_of_notMem hg (fun h => hx (key.mp h)),
       heckeIndicator_apply_of_notMem hzg hx]
 
-theorem heckeIndicator_center_mul_inv {z : G} (hz : z ∈ Subgroup.center G)
-    (hfin : (QuotientGroup.mk '' ((U : Set G) * {z}) : Set (G ⧸ U)).Finite)
-    (hfin' : (QuotientGroup.mk '' ((U : Set G) * {z⁻¹}) : Set (G ⧸ U)).Finite) :
-    heckeIndicator R₀ z hfin * heckeIndicator R₀ z⁻¹ hfin' = (1 : HeckeAlgebra U R₀) := by
-  have h1 : (QuotientGroup.mk '' ((U : Set G) * {z * z⁻¹}) : Set (G ⧸ U)).Finite := by
-    rw [mul_inv_cancel]
-    exact finite_image_mk_mul_singleton_of_mem_center (Subgroup.one_mem _)
-  rw [heckeIndicator_center_mul_heckeIndicator hz hfin z⁻¹ hfin' h1]
-  have : ∀ (h : (QuotientGroup.mk '' ((U : Set G) * {z * z⁻¹}) : Set (G ⧸ U)).Finite),
-      heckeIndicator R₀ (z * z⁻¹) h = (1 : HeckeAlgebra U R₀) := by
-    rw [mul_inv_cancel]
-    intro h
-    exact heckeIndicator_of_mem (one_mem U) h
-  exact this h1
-
-theorem heckeIndicator_inv_mul_center {z : G} (hz : z ∈ Subgroup.center G)
-    (hfin : (QuotientGroup.mk '' ((U : Set G) * {z}) : Set (G ⧸ U)).Finite)
-    (hfin' : (QuotientGroup.mk '' ((U : Set G) * {z⁻¹}) : Set (G ⧸ U)).Finite) :
-    heckeIndicator R₀ z⁻¹ hfin' * heckeIndicator R₀ z hfin = (1 : HeckeAlgebra U R₀) := by
-  have hz' : z⁻¹ ∈ Subgroup.center G := inv_mem hz
-  have := heckeIndicator_center_mul_inv (U := U) (R₀ := R₀) hz' hfin' (by rw [inv_inv]; exact hfin)
-  simpa only [inv_inv] using this
-
-theorem isUnit_heckeIndicator_of_mem_center {z : G} (hz : z ∈ Subgroup.center G)
-    (hfin : (QuotientGroup.mk '' ((U : Set G) * {z}) : Set (G ⧸ U)).Finite) :
-    IsUnit (heckeIndicator R₀ z hfin : HeckeAlgebra U R₀) :=
-  isUnit_iff_exists.mpr ⟨heckeIndicator R₀ z⁻¹
-      (finite_image_mk_mul_singleton_of_mem_center (inv_mem hz)),
-    heckeIndicator_center_mul_inv hz hfin _, heckeIndicator_inv_mul_center hz hfin _⟩
-
 end
 
 end HeckePair
@@ -192,28 +162,6 @@ theorem diagPi_mul_localRepInf_mem_center :
   simp only [Units.val_mul]
   rw [coe_diagPi_mul_coe_localRepInf, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
     Matrix.one_mul]
-
-theorem finite_image_mul_diagPi_mul_localRepInf :
-    (QuotientGroup.mk '' ((integralSubgroup R K : Set (GL (Fin 2) K))
-        * {diagPi ϖ hϖ0 * localRepInf ϖ hϖ0}) :
-      Set (GL (Fin 2) K ⧸ integralSubgroup R K)).Finite :=
-  HeckePair.finite_image_mk_mul_singleton_of_mem_center
-    (diagPi_mul_localRepInf_mem_center ϖ hϖ0)
-
-theorem heckeIndicator_diagPi_mul_localRepInf_central_isUnit_impl
-    {R₀ : Type*} [CommRing R₀]
-    (hfin : (QuotientGroup.mk '' ((integralSubgroup R K : Set (GL (Fin 2) K))
-        * {diagPi ϖ hϖ0 * localRepInf ϖ hϖ0}) :
-      Set (GL (Fin 2) K ⧸ integralSubgroup R K)).Finite) :
-    (∀ f : HeckePair.HeckeAlgebra (integralSubgroup R K) R₀,
-        HeckePair.heckeIndicator R₀ (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) hfin * f
-          = f * HeckePair.heckeIndicator R₀ (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) hfin) ∧
-      IsUnit (HeckePair.heckeIndicator R₀ (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) hfin :
-        HeckePair.HeckeAlgebra (integralSubgroup R K) R₀) :=
-  ⟨fun f => HeckePair.heckeIndicator_mul_comm_of_mem_center
-      (diagPi_mul_localRepInf_mem_center ϖ hϖ0) hfin f,
-    HeckePair.isUnit_heckeIndicator_of_mem_center
-      (diagPi_mul_localRepInf_mem_center ϖ hϖ0) hfin⟩
 
 end
 
@@ -1557,31 +1505,6 @@ p2m_export "LocalGL2" "unipotentInt unipotentInt_mem coe_unipotentInt weylInt we
 p2m_open "LocalGL2"
 
 noncomputable section
-
-theorem existsUnique_mem_doubleCoset_zpow_impl
-    {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K]
-    (ϖ : R) (hϖ0 : algebraMap R K ϖ ≠ 0) (hϖ : Irreducible ϖ) (g : GL (Fin 2) K) :
-    ∃! p : ℤ × ℤ, p.1 ≤ p.2 ∧
-      g ∈ HeckePair.doubleCoset (integralSubgroup R K)
-        (diagPi ϖ hϖ0 ^ p.1 * localRepInf ϖ hϖ0 ^ p.2) := by
-  obtain ⟨m, n, hmn, hg⟩ := exists_mem_doubleCoset_zpow ϖ hϖ0 hϖ g
-  refine ⟨(m, n), ⟨hmn, hg⟩, ?_⟩
-  rintro ⟨m', n'⟩ ⟨hmn', hg'⟩
-
-  obtain ⟨u, hu, v, hv, rfl⟩ := HeckePair.mem_doubleCoset_iff.mp hg
-  have h1 : diagPi ϖ hϖ0 ^ m * localRepInf ϖ hϖ0 ^ n ∈ HeckePair.doubleCoset (integralSubgroup R K)
-      (u * (diagPi ϖ hϖ0 ^ m * localRepInf ϖ hϖ0 ^ n) * v) :=
-    HeckePair.mem_doubleCoset_iff.mpr ⟨u⁻¹, inv_mem hu, v⁻¹, inv_mem hv, by group⟩
-  have h2 : diagPi ϖ hϖ0 ^ m * localRepInf ϖ hϖ0 ^ n ∈ HeckePair.doubleCoset (integralSubgroup R K)
-      (diagPi ϖ hϖ0 ^ m' * localRepInf ϖ hϖ0 ^ n') := by
-    obtain ⟨u', hu', v', hv', huv'⟩ := HeckePair.mem_doubleCoset_iff.mp hg'
-    obtain ⟨u₁, hu₁, v₁, hv₁, h₁⟩ := HeckePair.mem_doubleCoset_iff.mp h1
-    refine HeckePair.mem_doubleCoset_iff.mpr ⟨u₁ * u', mul_mem hu₁ hu', v' * v₁, mul_mem hv' hv₁, ?_⟩
-    rw [← h₁, ← huv']
-    group
-  obtain ⟨rfl, rfl⟩ := zpow_pair_unique ϖ hϖ0 hϖ hmn hmn' h2
-  rfl
 
 end
 p2m_reactivate "P2MW.S_LocalGL2_existsUnique_algHom_heckeIndicator_eq.LocalGL2"

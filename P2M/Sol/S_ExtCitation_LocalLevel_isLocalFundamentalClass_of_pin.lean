@@ -67,8 +67,6 @@ def fwd : Rep.res (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (Rep.ofMulDis
         rw [o.coe_smul_eq g h hh]
         rfl }
 
-theorem fwd_hom_apply (v : (↥L)ˣ) : (fwd hcompat o).hom (Additive.ofMul v) = Additive.ofMul (fwdUnit (hLM := hLM) v) := rfl
-
 theorem fwd_char (v : (↥L)ˣ) : (((Additive.toMul ((fwd hcompat o).hom (Additive.ofMul v)) : (↥M)ˣ) : M) : PadicAlgCl q) = ((v : L) : PadicAlgCl q) := rfl
 
 theorem eq_fwd (ι : Rep.res (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (Rep.ofMulDistribMulAction G (↥L)ˣ) ⟶ Rep.ofMulDistribMulAction H (↥M)ˣ)
@@ -131,12 +129,6 @@ def backUnit (v : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL
 
 theorem backUnit_fwd (w : (↥L)ˣ) (hw) : backUnit hcompat o ⟨(fwd hcompat o).hom (Additive.ofMul w), hw⟩ = w := by
   apply Units.ext; apply Subtype.ext; rfl
-
-theorem fwd_backUnit (v : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL) :
-    (fwd hcompat o).hom (Additive.ofMul (backUnit hcompat o v)) = (v.1 : Additive (↥M)ˣ) := by
-  have : fwdUnit (hLM := hLM) (backUnit hcompat o v) = uM v := by
-    apply Units.ext; apply Subtype.ext; rfl
-  exact congrArg Additive.ofMul this
 
 theorem map_fwd_eq_inf_map (c : cocycles₂ (Rep.ofMulDistribMulAction G (↥L)ˣ)) :
     (groupCohomology.map (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (fwd hcompat o) 2).hom ((H2π (Rep.ofMulDistribMulAction G (↥L)ˣ)).hom c) =
@@ -240,11 +232,6 @@ namespace Ws25IND
 p2m_open "ExtCitation.LocalLevel ExtCitation"
 
 variable {q : ℕ} [Fact q.Prime]
-
-theorem cyclicLog_congr {Γ : Type} [Group Γ] {s s' : Γ} (h : s = s') (hs : ∀ g : Γ, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    (hs' : ∀ g : Γ, g ∈ Subgroup.zpowers s') (hfin' : IsOfFinOrder s') (g : Γ) :
-    cyclicLog s hs hfin g = cyclicLog s' hs' hfin' g := by
-  subst h; rfl
 
 theorem pow_cyclicLog {Γ : Type} [Group Γ] (s : Γ) (hs : ∀ g : Γ, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s) (g : Γ) :
     s ^ cyclicLog s hs hfin g = g := by

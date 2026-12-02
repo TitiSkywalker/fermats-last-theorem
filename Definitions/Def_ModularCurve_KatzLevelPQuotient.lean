@@ -58,20 +58,6 @@ theorem quotientByLine_a₄ : (quotientByLine W p x).a₄ = W.a₄ - 5 * veluTLi
 theorem quotientByLine_a₆ :
     (quotientByLine W p x).a₆ = W.a₆ - W.b₂ * veluTLine W p x - 7 * veluWLine W p x := rfl
 
-theorem quotientByLine_b₂ : (quotientByLine W p x).b₂ = W.b₂ := by
-  simp [WeierstrassCurve.b₂]
-
-theorem quotientByLine_b₄ : (quotientByLine W p x).b₄ = W.b₄ - 10 * veluTLine W p x := by
-  simp only [WeierstrassCurve.b₄, quotientByLine_a₁, quotientByLine_a₃, quotientByLine_a₄]; ring
-
-theorem quotientByLine_b₆ :
-    (quotientByLine W p x).b₆ = W.b₆ - 4 * W.b₂ * veluTLine W p x - 28 * veluWLine W p x := by
-  simp only [WeierstrassCurve.b₆, WeierstrassCurve.b₂, quotientByLine_a₃, quotientByLine_a₆]; ring
-
-theorem quotientByLine_of_le_two (hp : p ≤ 2) : quotientByLine W p x = W := by
-  have h0 : (p - 1) / 2 = 0 := by omega
-  ext <;> simp [quotientByLine, veluTLine, veluWLine, h0]
-
 theorem quotientByLine_map (f : A →+* B)
     (h : ∀ a ∈ Finset.Icc 1 ((p - 1) / 2), IsUnit ((W.ΨSq a).eval x)) :
     (quotientByLine W p x).map f = quotientByLine (W.map f) p (f x) := by
@@ -107,10 +93,6 @@ def quotientByFstLine : WeierstrassCurve A := LevelP.quotientByLine W p D.xP
 @[simp] theorem quotientBySndLine_swap : D.swap.quotientBySndLine W p = D.quotientByFstLine W p := rfl
 
 @[simp] theorem quotientByFstLine_swap : D.swap.quotientByFstLine W p = D.quotientBySndLine W p := rfl
-
-theorem quotientBySndLine_eq : D.quotientBySndLine W p = LevelP.quotientByLine W p D.xQ := rfl
-
-theorem quotientByFstLine_eq : D.quotientByFstLine W p = LevelP.quotientByLine W p D.xP := rfl
 
 end LevelPData
 

@@ -309,10 +309,6 @@ noncomputable def actApp (U : V.affineOpens) : (unit π).obj U.1 →ₗ[R] (push
       algebraMap R Γ(Z, ι ⁻¹ᵁ U.1) r * ι.appLE U.1 (ι ⁻¹ᵁ U.1) le_rfl (show Γ(V, U.1) from a)
     rw [map_mul, OModulePresheaf.appLE_algebraMap]
 
-theorem actApp_apply (U : V.affineOpens) (a : Γ(V, U.1)) :
-    actApp π ι U (show (unit π).obj U.1 from a) =
-      (show (pushforwardUnit π ι).obj U.1 from ι.appLE U.1 (ι ⁻¹ᵁ U.1) le_rfl a) := rfl
-
 noncomputable def actHom : AffHom (unit π) (pushforwardUnit π ι) where
   app U := actApp π ι U
   app_smul U a x := by
@@ -324,8 +320,6 @@ noncomputable def actHom : AffHom (unit π) (pushforwardUnit π ι) where
     show ι.appLE U.1 (ι ⁻¹ᵁ U.1) le_rfl ((V.presheaf.map (homOfLE h).op) a) =
       Z.presheaf.map (homOfLE ((Opens.map ι.base).monotone h)).op (ι.appLE U'.1 (ι ⁻¹ᵁ U'.1) le_rfl a)
     rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE, Scheme.Hom.appLE_map]
-
-theorem actHom_app (U : V.affineOpens) : (actHom π ι).app U = actApp π ι U := rfl
 
 theorem actHom_bijective [IsReduced V] (U : V.affineOpens) :
     Function.Bijective ((actHom π (Scheme.IdealSheafData.vanishingIdeal (⊤ : Closeds V)).subschemeι).app U) := by
@@ -395,9 +389,6 @@ noncomputable def lidApp (U : V.affineOpens) : ((unit π).twist N).obj U.1 →�
     show TensorProduct.lid Γ(V, U.1) Γ(N, U.1) (algebraMap R Γ(V, U.1) r • (show Γ(V, U.1) ⊗[Γ(V, U.1)] Γ(N, U.1) from t))
       = algebraMap R Γ(V, U.1) r • TensorProduct.lid Γ(V, U.1) Γ(N, U.1) _
     exact map_smul _ _ _
-
-theorem lidApp_tmul (U : V.affineOpens) (a : Γ(V, U.1)) (n : Γ(N, U.1)) :
-    lidApp π N U (show ((unit π).twist N).obj U.1 from a ⊗ₜ[Γ(V, U.1)] n) = (show Γ(N, U.1) from a • n) := rfl
 
 noncomputable def lidHom : AffHom ((unit π).twist N) (ofModules π N) where
   app U := lidApp π N U

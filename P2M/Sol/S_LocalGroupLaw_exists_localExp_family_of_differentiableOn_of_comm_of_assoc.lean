@@ -63,9 +63,6 @@ theorem hasFDerivAt_D1 (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) {p : E × E} (hp :
   (((contDiffOn_D1 hF2).differentiableOn one_ne_zero).differentiableAt
     ((isOpen_S ρ).mem_nhds hp)).hasFDerivAt
 
-theorem continuousOn_D1 (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) : ContinuousOn (D1 F) (S ρ) :=
-  (contDiffOn_D1 hF2).continuousOn
-
 theorem hasFDerivAt_right (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) {x y : E}
     (hx : x ∈ ball (0 : E) ρ) (hy : y ∈ ball (0 : E) ρ) :
     HasFDerivAt (fun y' => F x y') (P2 F (x, y)) y := by
@@ -104,26 +101,9 @@ theorem contDiffOn_Φ (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) : ContDiffOn ℂ 1 
     exact mem_S hu (by simpa using (lt_of_le_of_lt (norm_nonneg u) (mem_ball_zero_iff.mp hu)))
   exact h1.clm_comp contDiffOn_const
 
-theorem continuousOn_Φ (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ)) : ContinuousOn (Φ F) (ball (0 : E) ρ) :=
-  (contDiffOn_Φ hF2).continuousOn
-
 theorem isUnit_of_norm_sub_one_lt {A : E →L[ℂ] E} (h : ‖A - 1‖ < 1) : IsUnit A := by
   have := (Units.oneSub (1 - A) (by rw [norm_sub_rev]; exact h)).isUnit
   simpa using this
-
-theorem exists_radius_isUnit (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
-    (hzero_left : ∀ v ∈ ball (0 : E) ρ, F 0 v = v) :
-    ∃ r₀ : ℝ, 0 < r₀ ∧ r₀ ≤ ρ ∧ ∀ u ∈ ball (0 : E) r₀, IsUnit (Φ F u) := by
-  have hc : ContinuousAt (Φ F) 0 :=
-    (continuousOn_Φ hF2).continuousAt (ball_mem_nhds (0 : E) hρ)
-  have hev : ∀ᶠ u in 𝓝 (0 : E), ‖Φ F u - 1‖ < 1 := by
-    have : ∀ᶠ u in 𝓝 (0 : E), Φ F u ∈ ball (Φ F 0) 1 := hc.preimage_mem_nhds (ball_mem_nhds _ one_pos)
-    filter_upwards [this] with u hu
-    rw [Φ_zero hρ hF2 hzero_left] at hu
-    simpa [dist_eq_norm] using hu
-  obtain ⟨r, hr, hball⟩ := Metric.eventually_nhds_iff_ball.mp hev
-  refine ⟨min r ρ, lt_min hr hρ, min_le_right _ _, fun u hu => ?_⟩
-  exact isUnit_of_norm_sub_one_lt (hball u (ball_subset_ball (min_le_left _ _) hu))
 
 theorem ω_mul_Φ {u : E} (hu : IsUnit (Φ F u)) : ω F u * Φ F u = 1 :=
   Ring.inverse_mul_cancel _ hu
@@ -133,10 +113,6 @@ theorem Φ_mul_ω {u : E} (hu : IsUnit (Φ F u)) : Φ F u * ω F u = 1 :=
 
 theorem Φ_ω_apply {u : E} (hu : IsUnit (Φ F u)) (a : E) : Φ F u (ω F u a) = a := by
   have := congrArg (fun T : E →L[ℂ] E => T a) (Φ_mul_ω hu)
-  simpa using this
-
-theorem ω_Φ_apply {u : E} (hu : IsUnit (Φ F u)) (a : E) : ω F u (Φ F u a) = a := by
-  have := congrArg (fun T : E →L[ℂ] E => T a) (ω_mul_Φ hu)
   simpa using this
 
 theorem ω_zero (hρ : 0 < ρ) (hF2 : ContDiffOn ℂ 2 (uc F) (S ρ))
@@ -677,14 +653,6 @@ theorem mem_ball_prod {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] 
   rw [mem_ball, Prod.dist_eq]
   exact max_lt hx hy
 
-theorem mem_ball_of_prod_left {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {x₀ x : X} {y₀ y : Y}
-    {ε : ℝ} (h : ((x, y) : X × Y) ∈ ball ((x₀, y₀) : X × Y) ε) : x ∈ ball x₀ ε := by
-  rw [mem_ball, Prod.dist_eq] at h; exact lt_of_le_of_lt (le_max_left _ _) h
-
-theorem mem_ball_of_prod_right {X Y : Type*} [PseudoMetricSpace X] [PseudoMetricSpace Y] {x₀ x : X} {y₀ y : Y}
-    {ε : ℝ} (h : ((x, y) : X × Y) ∈ ball ((x₀, y₀) : X × Y) ε) : y ∈ ball y₀ ε := by
-  rw [mem_ball, Prod.dist_eq] at h; exact lt_of_le_of_lt (le_max_right _ _) h
-
 section fibre
 
 variable {F : P → E → E → E} {z₀ : P} {σ ρ : ℝ}
@@ -830,9 +798,6 @@ theorem seg_mem_prod {q : P × E} (hq : q ∈ ball z₀ σ₂ ×ˢ ball (0 : E) 
   ⟨hq.1, seg_mem hq.2 ht⟩
 
 def LOG (W : P × E → (E →L[ℂ] E)) (q : P × E) : E := lineInt (fun x => W (q.1, x)) q.2
-
-theorem LOG_apply (W : P × E → (E →L[ℂ] E)) (z : P) (x : E) :
-    LOG W (z, x) = lineInt (fun x => W (z, x)) x := rfl
 
 def LOG' (W : P × E → (E →L[ℂ] E)) (W' : P × E → (P × E →L[ℂ] (E →L[ℂ] E))) (q : P × E) (t : ℝ) :
     P × E →L[ℂ] E :=
@@ -1004,9 +969,6 @@ theorem mem_ball_prod' {q : P × E} {ε : ℝ} (h1 : q.1 ∈ ball z₀ ε) (h2 :
 
 theorem snd_mem_ball {q : P × E} {ε : ℝ} (h : q ∈ ball ((z₀, (0 : E)) : P × E) ε) : q.2 ∈ ball (0 : E) ε := by
   rw [mem_ball, Prod.dist_eq] at h; exact lt_of_le_of_lt (le_max_right _ _) h
-
-theorem fst_mem_ball {q : P × E} {ε : ℝ} (h : q ∈ ball ((z₀, (0 : E)) : P × E) ε) : q.1 ∈ ball z₀ ε := by
-  rw [mem_ball, Prod.dist_eq] at h; exact lt_of_le_of_lt (le_max_left _ _) h
 
 theorem exists_uniform_mul_mem (hσ : 0 < σ) (hρ : 0 < ρ) (hF3 : ContDiffOn ℂ 2 (F3 F) (N z₀ σ ρ))
     (hzero_left : ∀ z ∈ ball z₀ σ, ∀ v ∈ ball (0 : E) ρ, F z 0 v = v) {T : Set E} (hT : T ∈ 𝓝 (0 : E)) :

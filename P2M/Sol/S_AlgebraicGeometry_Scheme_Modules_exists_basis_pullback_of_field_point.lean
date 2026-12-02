@@ -36,9 +36,6 @@ lemma res_smul {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) 
     res M h (r • s) = Z.presheaf.map (homOfLE h).op r • res M h s :=
   Scheme.Modules.map_smul M (homOfLE h) r s
 
-lemma res_add {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) (s t : Γ(M, W)) :
-    res M h (s + t) = res M h s + res M h t := map_add _ s t
-
 lemma res_sum {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) {ι : Type*} (T : Finset ι)
     (s : ι → Γ(M, W)) : res M h (∑ t ∈ T, s t) = ∑ t ∈ T, res M h (s t) := map_sum _ s T
 
@@ -96,9 +93,6 @@ noncomputable abbrev N : (Spec (CommRingCat.of K)).Modules := (Scheme.Modules.pu
 
 noncomputable def eta (V : X.Opens) (m : Γ(M, V)) : Γ(N s (M := M), s ⁻¹ᵁ V) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction s).unit.app M).app V m
-
-lemma eta_add (V : X.Opens) (m m' : Γ(M, V)) : eta s V (m + m') = eta s V m + eta s V m' :=
-  map_add _ m m'
 
 lemma eta_sum (V : X.Opens) {ι : Type*} (T : Finset ι) (f : ι → Γ(M, V)) :
     eta s V (∑ t ∈ T, f t) = ∑ t ∈ T, eta s V (f t) :=
@@ -176,9 +170,6 @@ lemma kapFun_res (j : Fin n) {W W' : X.Opens} (h : W' ≤ W) (m : Γ(M, W)) :
   rw [str_map_map _ _ h₃, str_map_map _ _ h₃]
 
 def toP (W : X.Opens) (t : Γ(Spec (CommRingCat.of K), s ⁻¹ᵁ W)) : Γ(P s, W) := t
-
-lemma toP_add (W : X.Opens) (t t' : Γ(Spec (CommRingCat.of K), s ⁻¹ᵁ W)) :
-    toP s W (t + t') = toP s W t + toP s W t' := rfl
 
 lemma smul_toP (W : X.Opens) (r : Γ(X, W)) (t : Γ(Spec (CommRingCat.of K), s ⁻¹ᵁ W)) :
     r • toP s W t = toP s W (s.app W r * t) := rfl

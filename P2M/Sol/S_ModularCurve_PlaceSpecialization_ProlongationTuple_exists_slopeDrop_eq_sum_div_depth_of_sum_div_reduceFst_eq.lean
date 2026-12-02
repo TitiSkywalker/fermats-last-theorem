@@ -69,53 +69,6 @@ theorem res₁_apply (R : ProlongationTuple P) (K : IntermediateField ℚ (Algeb
     (w : Place k (modularFunctionFieldC k N)) (b : ↥(R.nodeIntegersOver K w)) :
     res₁ R K w b = R.nodeResidue₁ w ⟨b, b.2.1⟩ := rfl
 
-def toR₁ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) : ↥(R.nodeIntegersOver K w) →+* ↥R.R₁.integers where
-  toFun v := ⟨v, v.2.1.1⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
-theorem res₁_eq (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    res₁ R K w v = R.ι (R.R₁.residue (toR₁ R K w v)) := rfl
-
-theorem coe_toR₁ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    ((toR₁ R K w v : ↥R.R₁.integers) : ↥(modularFunctionFieldBar (N * q))) = v := rfl
-
-theorem not_isUnit_toR₁_nodeConst (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :
-    ¬ IsUnit (toR₁ R K w (R.nodeConst K w ϖ)) := by
-  set a : A := ⟨(ϖ : AlgebraicClosure ℚ), ϖ.2.1⟩ with ha
-  have hred : red a = 0 := hϖ
-  have hanu : ¬ IsUnit a := fun hu => by
-    have := hu.map red
-    rw [hred] at this
-    exact not_isUnit_zero this
-  have hfval : ((toR₁ R K w (R.nodeConst K w ϖ) : ↥R.R₁.integers) : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ (a : AlgebraicClosure ℚ) := rfl
-  intro hu
-  obtain ⟨g, hg⟩ := hu.exists_right_inv
-  have hg' : ((toR₁ R K w (R.nodeConst K w ϖ) : ↥R.R₁.integers) : ↥(modularFunctionFieldBar (N * q))) *
-      (g : ↥(modularFunctionFieldBar (N * q))) = 1 := by
-    rw [← MulMemClass.coe_mul, hg]; rfl
-  have ha0 : (a : AlgebraicClosure ℚ) ≠ 0 := by
-    intro h0
-    rw [hfval, h0, map_zero, zero_mul] at hg'
-    exact zero_ne_one hg'
-  have hginv : (g : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ ((a : AlgebraicClosure ℚ)⁻¹) := by
-    rw [map_inv₀, ← hfval]
-    exact (eq_inv_of_mul_eq_one_right hg')
-  have hmemA : (a : AlgebraicClosure ℚ)⁻¹ ∈ A := by
-    have := g.2
-    rw [hginv] at this
-    exact (R.R₁.algebraMap_mem_iff _).mp this
-  exact hanu (isUnit_iff_exists_inv.mpr ⟨⟨(a : AlgebraicClosure ℚ)⁻¹, hmemA⟩, Subtype.ext (mul_inv_cancel₀ ha0)⟩)
-
 theorem res₁_nodeConst_eq_zero (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
     (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :
@@ -154,23 +107,6 @@ theorem res₁_nodeConst_eq_zero (R : ProlongationTuple P) (K : IntermediateFiel
   rw [← R.R₁.ker_residue, RingHom.mem_ker] at hmem
   show R.ι (R.R₁.residue f) = 0
   rw [hmem, map_zero]
-
-theorem valuation_nodeConst_lt_one (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :
-    R.R₁.integers.valuation ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) < 1 := by
-  have hmem : toR₁ R K w (R.nodeConst K w ϖ) ∈ maximalIdeal ↥R.R₁.integers :=
-    (mem_maximalIdeal _).mpr (not_isUnit_toR₁_nodeConst R K w ϖ hϖ)
-  exact (ValuationSubring.valuation_lt_one_iff _ _).mp hmem
-
-theorem valuation_eq_one_of_res₁_ne_zero (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) (h : res₁ R K w v ≠ 0) :
-    R.R₁.integers.valuation (v : ↥(modularFunctionFieldBar (N * q))) = 1 := by
-  have h1 : IsUnit (toR₁ R K w v) := by
-    apply R.R₁.isUnit_of_residue_ne_zero
-    intro h0
-    exact h (by rw [res₁_eq, h0, map_zero])
-  exact (ValuationSubring.valuation_eq_one_iff _ _).mp h1
 
 section BranchKer
 
@@ -431,105 +367,6 @@ private theorem _root_.AnnulusLocBranch.exists_mul_eq_pow_mul [IsNoetherianRing 
 
 p2m_export "AnnulusLocBranch" "exists_mul_eq_pow_mul"
 
-theorem cross_identity (a b sa ta sb tb ϖB : ↥(R.nodeIntegersOver K w)) (ma mb : ℕ) (z : ↥(modularFunctionFieldBar (N * q)))
-    (hzab : z * (b : ↥(modularFunctionFieldBar (N * q))) = a)
-    (hfa : a * sa = ϖB ^ ma * ta) (hfb : b * sb = ϖB ^ mb * tb) :
-    z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) := by
-  have h1 : (b : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) := by
-    have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfb
-    simpa using this
-  have h2 : (a : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) := by
-    have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfa
-    simpa using this
-  calc z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * ↑tb * ↑sa = z * (↑b * ↑sb) * ↑sa := by rw [h1]; ring
-    _ = (↑a * ↑sa) * ↑sb := by rw [← hzab]; ring
-    _ = _ := by rw [h2]
-
-theorem good_case (ta sb tb sa ϖB : ↥(R.nodeIntegersOver K w)) (ma mb : ℕ) (hle : mb ≤ ma) (z : ↥(modularFunctionFieldBar (N * q)))
-    (hϖ0 : (ϖB : ↥(modularFunctionFieldBar (N * q))) ≠ 0)
-    (key : z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) :
-    z * ((tb * sa : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) = ((ϖB ^ (ma - mb) * ta * sb : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) := by
-  have hpow : (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (ma - mb) := by
-    rw [← pow_add, Nat.add_sub_cancel' hle]
-  have hmul : (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (z * ((tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * ((ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (ma - mb) * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) := by
-    linear_combination key + ((ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) * hpow
-  have hfin := mul_left_cancel₀ (pow_ne_zero _ hϖ0) hmul
-  push_cast
-  exact hfin
-
-theorem bad_case {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] (val : Valuation ↥(modularFunctionFieldBar (N * q)) Γ)
-    (ta sb tb sa ϖB : ↥(R.nodeIntegersOver K w)) (ma mb : ℕ) (hlt : ma < mb) (z : ↥(modularFunctionFieldBar (N * q)))
-    (hϖ0 : (ϖB : ↥(modularFunctionFieldBar (N * q))) ≠ 0) (hϖlt : val (ϖB : ↥(modularFunctionFieldBar (N * q))) < 1) (hz : val z ≤ 1)
-    (hta : val (ta : ↥(modularFunctionFieldBar (N * q))) = 1) (hsb : val (sb : ↥(modularFunctionFieldBar (N * q))) = 1)
-    (htb : val (tb : ↥(modularFunctionFieldBar (N * q))) = 1) (hsa : val (sa : ↥(modularFunctionFieldBar (N * q))) = 1)
-    (key : z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) : False := by
-  have hpow : (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) := by
-    rw [← pow_add, Nat.add_sub_cancel' hlt.le]
-  have key2 : z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) = (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) := by
-    apply mul_left_cancel₀ (pow_ne_zero ma hϖ0)
-    linear_combination key - (z * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q)))) * hpow
-  have hv := congrArg val key2
-  rw [map_mul, map_mul, map_mul, map_pow, map_mul, hta, hsb, htb, hsa, mul_one, mul_one, mul_one] at hv
-  have hpk : val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) < 1 := pow_lt_one₀ zero_le' hϖlt (by omega)
-  have hle1 : val z * val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) ≤
-      val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) := by
-    have := mul_le_mul_left hz (val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma))
-    rwa [one_mul] at this
-  rw [hv] at hle1
-  exact absurd (lt_of_le_of_lt hle1 hpk) (lt_irrefl _)
-
-theorem exists_mul_eq_of_mem_integers [IsNoetherianRing ↥(R.nodeIntegersOver K w)]
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0)
-    (hmax : (Ideal.span {R.nodeConst K w ϖ, c.x, c.y}).IsMaximal ∧
-      ∀ M : Ideal ↥(R.nodeIntegersOver K w), M.IsMaximal → M = Ideal.span {R.nodeConst K w ϖ, c.x, c.y})
-    (hbr : (Ideal.span {R.nodeConst K w ϖ, c.x}).IsPrime ∧ (Ideal.span {R.nodeConst K w ϖ, c.y}).IsPrime ∧
-      c.y ∉ Ideal.span {R.nodeConst K w ϖ, c.x} ∧ c.x ∉ Ideal.span {R.nodeConst K w ϖ, c.y})
-    (E : ℕ) (hE : 1 ≤ E) (u : ↥(R.nodeIntegersOver K w)) (hu : IsUnit u)
-    (hxy : c.x * c.y = R.nodeConst K w ϖ ^ E * u)
-    (a b : ↥(R.nodeIntegersOver K w)) (hb : b ≠ 0)
-    (z : ↥(modularFunctionFieldBar (N * q))) (hz : z ∈ R.R₁.integers)
-    (hzab : z * (b : ↥(modularFunctionFieldBar (N * q))) = a) :
-    ∃ a' b' : ↥(R.nodeIntegersOver K w), R.nodeResidue₁ w ⟨b', b'.2.1⟩ ≠ 0 ∧ z * (b' : ↥(modularFunctionFieldBar (N * q))) = a' := by
-  classical
-  have hker := ker_res₁_eq R K w c ϖ hϖ hmax hbr.1 hbr.2.2.1
-  have hres_of_notmem : ∀ v : ↥(R.nodeIntegersOver K w), v ∉ Ideal.span {R.nodeConst K w ϖ, c.x} → res₁ R K w v ≠ 0 := by
-    intro v hv h0
-    exact hv (by rw [← hker]; exact h0)
-  by_cases ha : a = 0
-  · refine ⟨0, 1, ?_, ?_⟩
-    · have : res₁ R K w 1 ≠ 0 := by rw [map_one]; exact one_ne_zero
-      exact this
-    · have hb' : (b : ↥(modularFunctionFieldBar (N * q))) ≠ 0 := fun h => hb (Subtype.ext h)
-      have hz0 : z = 0 := by
-        have : z * (b : ↥(modularFunctionFieldBar (N * q))) = 0 := by rw [hzab, ha]; rfl
-        exact (mul_eq_zero.mp this).resolve_right hb'
-      rw [hz0, zero_mul]; rfl
-  obtain ⟨ma, sa, ta, hsa, hta, hfa⟩ :=
-    exists_mul_eq_pow_mul R K w c ϖ hbr.1 hbr.2.2.1 hbr.2.2.2 E hE u hu hxy a ha
-  obtain ⟨mb, sb, tb, hsb, htb, hfb⟩ :=
-    exists_mul_eq_pow_mul R K w c ϖ hbr.1 hbr.2.2.1 hbr.2.2.2 E hE u hu hxy b hb
-  have hϖB0 := nodeConst_ne_zero R K w c ϖ hbr.2.2.1 hbr.2.2.2 E hE u hxy
-  have hϖF0 : ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ≠ 0 := fun h0 => hϖB0 (Subtype.ext h0)
-  have key := cross_identity R K w a b sa ta sb tb (R.nodeConst K w ϖ) ma mb z hzab hfa hfb
-  rcases le_or_gt mb ma with hle | hlt
-  · refine ⟨R.nodeConst K w ϖ ^ (ma - mb) * ta * sb, tb * sa, ?_,
-      good_case R K w ta sb tb sa (R.nodeConst K w ϖ) ma mb hle z hϖF0 key⟩
-    have : res₁ R K w (tb * sa) ≠ 0 := by
-      rw [map_mul]
-      exact mul_ne_zero (hres_of_notmem tb htb) (hres_of_notmem sa hsa)
-    exact this
-  · exact (bad_case R K w R.R₁.integers.valuation ta sb tb sa (R.nodeConst K w ϖ) ma mb hlt z hϖF0
-      (valuation_nodeConst_lt_one R K w ϖ hϖ)
-      ((ValuationSubring.valuation_le_one_iff R.R₁.integers z).mpr hz)
-      (valuation_eq_one_of_res₁_ne_zero R K w ta (hres_of_notmem ta hta))
-      (valuation_eq_one_of_res₁_ne_zero R K w sb (hres_of_notmem sb hsb))
-      (valuation_eq_one_of_res₁_ne_zero R K w tb (hres_of_notmem tb htb))
-      (valuation_eq_one_of_res₁_ne_zero R K w sa (hres_of_notmem sa hsa)) key).elim
-
 end Loc
 
 end AnnulusLocBranch
@@ -550,53 +387,6 @@ noncomputable def res₂ (R : ProlongationTuple P) (K : IntermediateField ℚ (A
 theorem res₂_apply (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (b : ↥(R.nodeIntegersOver K w)) :
     res₂ R K w b = R.nodeResidue₂ w ⟨b, b.2.1⟩ := rfl
-
-def toR₂ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) : ↥(R.nodeIntegersOver K w) →+* ↥R.R₂.integers where
-  toFun v := ⟨v, v.2.1.2.1⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
-theorem res₂_eq (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    res₂ R K w v = R.ι (R.R₂.residue (toR₂ R K w v)) := rfl
-
-theorem coe_toR₂ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    ((toR₂ R K w v : ↥R.R₂.integers) : ↥(modularFunctionFieldBar (N * q))) = v := rfl
-
-theorem not_isUnit_toR₂_nodeConst (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :
-    ¬ IsUnit (toR₂ R K w (R.nodeConst K w ϖ)) := by
-  set a : A := ⟨(ϖ : AlgebraicClosure ℚ), ϖ.2.1⟩ with ha
-  have hred : red a = 0 := hϖ
-  have hanu : ¬ IsUnit a := fun hu => by
-    have := hu.map red
-    rw [hred] at this
-    exact not_isUnit_zero this
-  have hfval : ((toR₂ R K w (R.nodeConst K w ϖ) : ↥R.R₂.integers) : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ (a : AlgebraicClosure ℚ) := rfl
-  intro hu
-  obtain ⟨g, hg⟩ := hu.exists_right_inv
-  have hg' : ((toR₂ R K w (R.nodeConst K w ϖ) : ↥R.R₂.integers) : ↥(modularFunctionFieldBar (N * q))) *
-      (g : ↥(modularFunctionFieldBar (N * q))) = 1 := by
-    rw [← MulMemClass.coe_mul, hg]; rfl
-  have ha0 : (a : AlgebraicClosure ℚ) ≠ 0 := by
-    intro h0
-    rw [hfval, h0, map_zero, zero_mul] at hg'
-    exact zero_ne_one hg'
-  have hginv : (g : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ ((a : AlgebraicClosure ℚ)⁻¹) := by
-    rw [map_inv₀, ← hfval]
-    exact (eq_inv_of_mul_eq_one_right hg')
-  have hmemA : (a : AlgebraicClosure ℚ)⁻¹ ∈ A := by
-    have := g.2
-    rw [hginv] at this
-    exact (R.R₂.algebraMap_mem_iff _).mp this
-  exact hanu (isUnit_iff_exists_inv.mpr ⟨⟨(a : AlgebraicClosure ℚ)⁻¹, hmemA⟩, Subtype.ext (mul_inv_cancel₀ ha0)⟩)
 
 theorem res₂_nodeConst_eq_zero (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
@@ -636,23 +426,6 @@ theorem res₂_nodeConst_eq_zero (R : ProlongationTuple P) (K : IntermediateFiel
   rw [← R.R₂.ker_residue, RingHom.mem_ker] at hmem
   show R.ι (R.R₂.residue f) = 0
   rw [hmem, map_zero]
-
-theorem valuation_nodeConst_lt_one (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :
-    R.R₂.integers.valuation ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) < 1 := by
-  have hmem : toR₂ R K w (R.nodeConst K w ϖ) ∈ maximalIdeal ↥R.R₂.integers :=
-    (mem_maximalIdeal _).mpr (not_isUnit_toR₂_nodeConst R K w ϖ hϖ)
-  exact (ValuationSubring.valuation_lt_one_iff _ _).mp hmem
-
-theorem valuation_eq_one_of_res₂_ne_zero (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) (h : res₂ R K w v ≠ 0) :
-    R.R₂.integers.valuation (v : ↥(modularFunctionFieldBar (N * q))) = 1 := by
-  have h1 : IsUnit (toR₂ R K w v) := by
-    apply R.R₂.isUnit_of_residue_ne_zero
-    intro h0
-    exact h (by rw [res₂_eq, h0, map_zero])
-  exact (ValuationSubring.valuation_eq_one_iff _ _).mp h1
 
 section BranchKer
 
@@ -913,105 +686,6 @@ private theorem _root_.AnnulusLocBranchSnd.exists_mul_eq_pow_mul [IsNoetherianRi
 
 p2m_export "AnnulusLocBranchSnd" "exists_mul_eq_pow_mul"
 
-theorem cross_identity (a b sa ta sb tb ϖB : ↥(R.nodeIntegersOver K w)) (ma mb : ℕ) (z : ↥(modularFunctionFieldBar (N * q)))
-    (hzab : z * (b : ↥(modularFunctionFieldBar (N * q))) = a)
-    (hfa : a * sa = ϖB ^ ma * ta) (hfb : b * sb = ϖB ^ mb * tb) :
-    z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) := by
-  have h1 : (b : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) := by
-    have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfb
-    simpa using this
-  have h2 : (a : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) := by
-    have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfa
-    simpa using this
-  calc z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * ↑tb * ↑sa = z * (↑b * ↑sb) * ↑sa := by rw [h1]; ring
-    _ = (↑a * ↑sa) * ↑sb := by rw [← hzab]; ring
-    _ = _ := by rw [h2]
-
-theorem good_case (ta sb tb sa ϖB : ↥(R.nodeIntegersOver K w)) (ma mb : ℕ) (hle : mb ≤ ma) (z : ↥(modularFunctionFieldBar (N * q)))
-    (hϖ0 : (ϖB : ↥(modularFunctionFieldBar (N * q))) ≠ 0)
-    (key : z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) :
-    z * ((tb * sa : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) = ((ϖB ^ (ma - mb) * ta * sb : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) := by
-  have hpow : (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (ma - mb) := by
-    rw [← pow_add, Nat.add_sub_cancel' hle]
-  have hmul : (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (z * ((tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * ((ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (ma - mb) * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) := by
-    linear_combination key + ((ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) * hpow
-  have hfin := mul_left_cancel₀ (pow_ne_zero _ hϖ0) hmul
-  push_cast
-  exact hfin
-
-theorem bad_case {Γ : Type*} [LinearOrderedCommGroupWithZero Γ] (val : Valuation ↥(modularFunctionFieldBar (N * q)) Γ)
-    (ta sb tb sa ϖB : ↥(R.nodeIntegersOver K w)) (ma mb : ℕ) (hlt : ma < mb) (z : ↥(modularFunctionFieldBar (N * q)))
-    (hϖ0 : (ϖB : ↥(modularFunctionFieldBar (N * q))) ≠ 0) (hϖlt : val (ϖB : ↥(modularFunctionFieldBar (N * q))) < 1) (hz : val z ≤ 1)
-    (hta : val (ta : ↥(modularFunctionFieldBar (N * q))) = 1) (hsb : val (sb : ↥(modularFunctionFieldBar (N * q))) = 1)
-    (htb : val (tb : ↥(modularFunctionFieldBar (N * q))) = 1) (hsa : val (sa : ↥(modularFunctionFieldBar (N * q))) = 1)
-    (key : z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) =
-      (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q)))) : False := by
-  have hpow : (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ mb = (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ ma * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) := by
-    rw [← pow_add, Nat.add_sub_cancel' hlt.le]
-  have key2 : z * (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q))) = (ta : ↥(modularFunctionFieldBar (N * q))) * (sb : ↥(modularFunctionFieldBar (N * q))) := by
-    apply mul_left_cancel₀ (pow_ne_zero ma hϖ0)
-    linear_combination key - (z * (tb : ↥(modularFunctionFieldBar (N * q))) * (sa : ↥(modularFunctionFieldBar (N * q)))) * hpow
-  have hv := congrArg val key2
-  rw [map_mul, map_mul, map_mul, map_pow, map_mul, hta, hsb, htb, hsa, mul_one, mul_one, mul_one] at hv
-  have hpk : val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) < 1 := pow_lt_one₀ zero_le' hϖlt (by omega)
-  have hle1 : val z * val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) ≤
-      val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma) := by
-    have := mul_le_mul_left hz (val (ϖB : ↥(modularFunctionFieldBar (N * q))) ^ (mb - ma))
-    rwa [one_mul] at this
-  rw [hv] at hle1
-  exact absurd (lt_of_le_of_lt hle1 hpk) (lt_irrefl _)
-
-theorem exists_mul_eq_of_mem_integers [IsNoetherianRing ↥(R.nodeIntegersOver K w)]
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0)
-    (hmax : (Ideal.span {R.nodeConst K w ϖ, c.y, c.x}).IsMaximal ∧
-      ∀ M : Ideal ↥(R.nodeIntegersOver K w), M.IsMaximal → M = Ideal.span {R.nodeConst K w ϖ, c.y, c.x})
-    (hbr : (Ideal.span {R.nodeConst K w ϖ, c.y}).IsPrime ∧ (Ideal.span {R.nodeConst K w ϖ, c.x}).IsPrime ∧
-      c.x ∉ Ideal.span {R.nodeConst K w ϖ, c.y} ∧ c.y ∉ Ideal.span {R.nodeConst K w ϖ, c.x})
-    (E : ℕ) (hE : 1 ≤ E) (u : ↥(R.nodeIntegersOver K w)) (hu : IsUnit u)
-    (hxy : c.y * c.x = R.nodeConst K w ϖ ^ E * u)
-    (a b : ↥(R.nodeIntegersOver K w)) (hb : b ≠ 0)
-    (z : ↥(modularFunctionFieldBar (N * q))) (hz : z ∈ R.R₂.integers)
-    (hzab : z * (b : ↥(modularFunctionFieldBar (N * q))) = a) :
-    ∃ a' b' : ↥(R.nodeIntegersOver K w), R.nodeResidue₂ w ⟨b', b'.2.1⟩ ≠ 0 ∧ z * (b' : ↥(modularFunctionFieldBar (N * q))) = a' := by
-  classical
-  have hker := ker_res₂_eq R K w c ϖ hϖ hmax hbr.1 hbr.2.2.1
-  have hres_of_notmem : ∀ v : ↥(R.nodeIntegersOver K w), v ∉ Ideal.span {R.nodeConst K w ϖ, c.y} → res₂ R K w v ≠ 0 := by
-    intro v hv h0
-    exact hv (by rw [← hker]; exact h0)
-  by_cases ha : a = 0
-  · refine ⟨0, 1, ?_, ?_⟩
-    · have : res₂ R K w 1 ≠ 0 := by rw [map_one]; exact one_ne_zero
-      exact this
-    · have hb' : (b : ↥(modularFunctionFieldBar (N * q))) ≠ 0 := fun h => hb (Subtype.ext h)
-      have hz0 : z = 0 := by
-        have : z * (b : ↥(modularFunctionFieldBar (N * q))) = 0 := by rw [hzab, ha]; rfl
-        exact (mul_eq_zero.mp this).resolve_right hb'
-      rw [hz0, zero_mul]; rfl
-  obtain ⟨ma, sa, ta, hsa, hta, hfa⟩ :=
-    exists_mul_eq_pow_mul R K w c ϖ hbr.1 hbr.2.2.1 hbr.2.2.2 E hE u hu hxy a ha
-  obtain ⟨mb, sb, tb, hsb, htb, hfb⟩ :=
-    exists_mul_eq_pow_mul R K w c ϖ hbr.1 hbr.2.2.1 hbr.2.2.2 E hE u hu hxy b hb
-  have hϖB0 := nodeConst_ne_zero R K w c ϖ hbr.2.2.1 hbr.2.2.2 E hE u hxy
-  have hϖF0 : ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ≠ 0 := fun h0 => hϖB0 (Subtype.ext h0)
-  have key := cross_identity R K w a b sa ta sb tb (R.nodeConst K w ϖ) ma mb z hzab hfa hfb
-  rcases le_or_gt mb ma with hle | hlt
-  · refine ⟨R.nodeConst K w ϖ ^ (ma - mb) * ta * sb, tb * sa, ?_,
-      good_case R K w ta sb tb sa (R.nodeConst K w ϖ) ma mb hle z hϖF0 key⟩
-    have : res₂ R K w (tb * sa) ≠ 0 := by
-      rw [map_mul]
-      exact mul_ne_zero (hres_of_notmem tb htb) (hres_of_notmem sa hsa)
-    exact this
-  · exact (bad_case R K w R.R₂.integers.valuation ta sb tb sa (R.nodeConst K w ϖ) ma mb hlt z hϖF0
-      (valuation_nodeConst_lt_one R K w ϖ hϖ)
-      ((ValuationSubring.valuation_le_one_iff R.R₂.integers z).mpr hz)
-      (valuation_eq_one_of_res₂_ne_zero R K w ta (hres_of_notmem ta hta))
-      (valuation_eq_one_of_res₂_ne_zero R K w sb (hres_of_notmem sb hsb))
-      (valuation_eq_one_of_res₂_ne_zero R K w tb (hres_of_notmem tb htb))
-      (valuation_eq_one_of_res₂_ne_zero R K w sa (hres_of_notmem sa hsa)) key).elim
-
 end Loc
 
 end AnnulusLocBranchSnd
@@ -1154,90 +828,6 @@ namespace AnnulusPair
 
 variable {W : Type u} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
 
-theorem gaussOrder_const [IsAdicComplete (maximalIdeal W) W] (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (c : W) (t : ℕ) (ht : t ≤ e) :
-    gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t (const (ϖ ^ e) c) =
-      IsDiscreteValuationRing.addVal W c := by
-  classical
-  have hnf : inU (PowerSeries.C c) + inV (0 : PowerSeries W) = MvPowerSeries.C c := by
-    ext d
-    rw [map_add, coeff_inU, coeff_inV, MvPowerSeries.coeff_C, (PowerSeries.coeff (d 1)).map_zero,
-      PowerSeries.coeff_C]
-    simp only [ite_self, add_zero]
-    by_cases hd : d = 0
-    · subst hd; simp
-    · rw [if_neg hd]
-      have hne : ¬ (d 1 = 0 ∧ d 0 = 0) := by
-        rintro ⟨h1, h0⟩; apply hd; ext i; fin_cases i <;> simp [h0, h1]
-      by_cases h1 : d 1 = 0
-      · rw [if_pos h1, if_neg (fun h0 => hne ⟨h1, h0⟩)]
-      · rw [if_neg h1]
-  have hA := gaussOrder_scaled_eq_repGaussOrder_normalForm ϖ hϖ e he 1 le_rfl (const (ϖ ^ e) c)
-    (PowerSeries.C c, 0) (by simp) (by rw [hnf]; rfl) t (by simpa using ht)
-  simp only [Nat.cast_one, one_mul, Nat.one_mul] at hA
-  rw [hA, hnf]
-
-  apply le_antisymm
-  · refine le_trans (repGaussOrder_le _ _ _ _ 0) ?_
-    simp [annulusWeight, MvPowerSeries.coeff_C]
-  · rw [le_repGaussOrder_iff]
-    intro d
-    by_cases hd : d = 0
-    · subst hd; simp [annulusWeight, MvPowerSeries.coeff_C]
-    · rw [MvPowerSeries.coeff_C, if_neg hd, IsDiscreteValuationRing.addVal_zero, top_add]
-      exact le_top
-
-theorem gaussOrder_add_eq_addVal_add_of_mul_eq_const_mul [IsAdicComplete (maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (X₁ Y₁ X₂ Y₂ : UVCrossingModel W (ϖ ^ e)) (c : W) (hrel : X₁ * Y₂ = const (ϖ ^ e) c * (X₂ * Y₁))
-    (t : ℕ) (ht : t ≤ e) :
-    gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t X₁ +
-        gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t Y₂ =
-      IsDiscreteValuationRing.addVal W c +
-        (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t X₂ +
-          gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t Y₁) := by
-  have h := congrArg (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t) hrel
-  rw [gaussOrder_mul ϖ hϖ e t he ht, gaussOrder_mul ϖ hϖ e t he ht, gaussOrder_mul ϖ hϖ e t he ht,
-    gaussOrder_const ϖ hϖ e he c t ht] at h
-  exact h
-
-theorem sub_sub_eq_of_mul_eq_const_mul [IsAdicComplete (maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (X₁ Y₁ X₂ Y₂ : UVCrossingModel W (ϖ ^ e)) (c : W) (hc : c ≠ 0) (hrel : X₁ * Y₂ = const (ϖ ^ e) c * (X₂ * Y₁))
-    (hfin : ∀ t, t ≤ e → gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t X₁ ≠ ⊤ ∧
-      gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t Y₁ ≠ ⊤ ∧
-      gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t X₂ ≠ ⊤ ∧
-      gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t Y₂ ≠ ⊤)
-    (t t' : ℕ) (ht : t ≤ e) (ht' : t' ≤ e) :
-    (((gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t X₁).toNat : ℤ)
-        - (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t Y₁).toNat)
-      - (((gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t' X₁).toNat : ℤ)
-        - (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t' Y₁).toNat) =
-    (((gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t X₂).toNat : ℤ)
-        - (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t Y₂).toNat)
-      - (((gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t' X₂).toNat : ℤ)
-        - (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t' Y₂).toNat) := by
-  have hvc : IsDiscreteValuationRing.addVal W c ≠ ⊤ := by
-    rw [ne_eq, IsDiscreteValuationRing.addVal_eq_top_iff]; exact hc
-
-  have key : ∀ s, s ≤ e →
-      ((gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e s X₁).toNat : ℤ)
-        + (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e s Y₂).toNat =
-      ((IsDiscreteValuationRing.addVal W c).toNat : ℤ)
-        + ((gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e s X₂).toNat
-          + (gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e s Y₁).toNat) := by
-    intro s hs
-    obtain ⟨h1, h2, h3, h4⟩ := hfin s hs
-    have h := gaussOrder_add_eq_addVal_add_of_mul_eq_const_mul ϖ hϖ e he X₁ Y₁ X₂ Y₂ c hrel s hs
-    have h' := congrArg ENat.toNat h
-    have h32 : gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e s X₂ +
-        gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e s Y₁ ≠ ⊤ := WithTop.add_ne_top.mpr ⟨h3, h2⟩
-    rw [ENat.toNat_add h1 h4, ENat.toNat_add hvc h32, ENat.toNat_add h3 h2] at h'
-    exact_mod_cast h'
-  have k1 := key t ht
-  have k2 := key t' ht'
-  linear_combination k1 - k2
-
 end AnnulusPair
 end
 
@@ -1292,64 +882,6 @@ end
 section
 p2m_open "ModularCurve P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_slopeDrop_eq_sum_div_depth_of_sum_div_reduceFst_eq.ModularCurve ModularCurve.UVCrossingModel P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_slopeDrop_eq_sum_div_depth_of_sum_div_reduceFst_eq.ModularCurve.UVCrossingModel IsLocalRing"
 
-theorem Ws30.mem_span_of_const_eq_zero {W : Type*} [CommRing W] (π c : W) (h : const π c = 0) : c ∈ Ideal.span {π} := by
-  classical
-  have hker : ∀ f ∈ uvCrossingIdeal W π, ((Ideal.Quotient.mk (Ideal.span {π})).comp MvPowerSeries.constantCoeff) f = 0 := by
-    intro f hf
-    obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.mp hf
-    have hP : MvPowerSeries.constantCoeff (MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C π :
-        MvPowerSeries (Fin 2) W) = -π := by
-      rw [map_sub, map_mul, MvPowerSeries.constantCoeff_X, zero_mul, MvPowerSeries.constantCoeff_C, zero_sub]
-    rw [RingHom.comp_apply, map_mul, hP, map_mul, map_neg, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self π),
-      neg_zero, mul_zero]
-  have hρ : Ideal.Quotient.lift _ _ hker (const π c) = Ideal.Quotient.mk (Ideal.span {π}) c := by
-    show Ideal.Quotient.lift _ _ hker (UVCrossingModel.mk π (MvPowerSeries.C c)) = _
-    rw [UVCrossingModel.mk, Ideal.Quotient.lift_mk, RingHom.comp_apply, MvPowerSeries.constantCoeff_C]
-  have := congrArg (Ideal.Quotient.lift _ _ hker) h
-  rw [hρ, map_zero] at this
-  exact Ideal.Quotient.eq_zero_iff_mem.mp this
-
-theorem Ws30.const_ne_zero {W : Type*} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) (c : W) (hc : c ≠ 0) : const (ϖ ^ e) c ≠ 0 := by
-  classical
-  have hπ0 : ϖ ^ e ∈ nonZeroDivisors W := mem_nonZeroDivisors_of_ne_zero (pow_ne_zero _ hϖ.ne_zero)
-  have hnzd := ModularCurve.UVCrossingModel.const_mem_nonZeroDivisors (W := W) hπ0
-
-  suffices key : ∀ (n : ℕ) (c : W), c ≠ 0 → IsDiscreteValuationRing.addVal W c ≤ n → const (ϖ ^ e) c ≠ 0 by
-    obtain ⟨n, hn⟩ := ENat.ne_top_iff_exists.mp ((IsDiscreteValuationRing.addVal_eq_top_iff.not).mpr hc)
-    exact key n c hc (by rw [← hn])
-  intro n
-  induction n with
-  | zero =>
-    intro c hc hv h0
-    have hcm : c ∈ Ideal.span {ϖ} :=
-      Ideal.span_singleton_le_span_singleton.mpr (dvd_pow_self ϖ (by omega)) (Ws30.mem_span_of_const_eq_zero _ _ h0)
-    rw [Ideal.mem_span_singleton] at hcm
-    have h1 : (1 : ℕ∞) ≤ IsDiscreteValuationRing.addVal W c := by
-      rw [← IsDiscreteValuationRing.addVal_uniformizer hϖ]
-      exact IsDiscreteValuationRing.addVal_le_iff_dvd.mpr hcm
-    have := h1.trans hv
-    simp at this
-  | succ n ih =>
-    intro c hc hv h0
-    obtain ⟨c₁, rfl⟩ := Ideal.mem_span_singleton'.mp (Ws30.mem_span_of_const_eq_zero _ _ h0)
-    have hc₁ : c₁ ≠ 0 := fun h => hc (by rw [h, zero_mul])
-    have h0' : const (ϖ ^ e) c₁ = 0 := by
-      have : const (ϖ ^ e) c₁ * const (ϖ ^ e) (ϖ ^ e) = 0 := by
-        rw [← UVCrossingModel.constHom_apply, ← UVCrossingModel.constHom_apply, ← map_mul]; exact h0
-      exact (mul_right_mem_nonZeroDivisors_eq_zero_iff hnzd).mp this
-    have hv₁ : IsDiscreteValuationRing.addVal W c₁ ≤ n := by
-      have hadd : IsDiscreteValuationRing.addVal W (c₁ * ϖ ^ e) =
-          IsDiscreteValuationRing.addVal W c₁ + (e : ℕ∞) := by
-        rw [IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_pow, IsDiscreteValuationRing.addVal_uniformizer hϖ]
-        simp
-      rw [hadd] at hv
-      obtain ⟨m, hm⟩ := ENat.ne_top_iff_exists.mp ((IsDiscreteValuationRing.addVal_eq_top_iff.not).mpr hc₁)
-      rw [← hm] at hv ⊢
-      have : (m : ℕ∞) + (e : ℕ∞) ≤ ((n + 1 : ℕ) : ℕ∞) := hv
-      norm_cast at this ⊢
-      omega
-    exact ih c₁ hc₁ hv₁ h0'
 end
 
 namespace R1Skel
@@ -1365,16 +897,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
 theorem red_eq_zero_iff (R : ProlongationTuple P) (c : A) : red c = 0 ↔ c ∈ maximalIdeal A := by
   rw [← R.redBar_residue, map_eq_zero_iff _ R.redBar.injective, IsLocalRing.residue_eq_zero_iff]
 
-omit [Fact q.Prime] in
-
-theorem fieldOver_mono (M : ℕ) [NeZero M] {K K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (hKK' : K ≤ K') :
-    NodeLocalized.fieldOver M K ≤ NodeLocalized.fieldOver M K' := by
-  unfold NodeLocalized.fieldOver
-  apply Subfield.closure_mono
-  apply Set.union_subset_union_left
-  rintro _ ⟨x, rfl⟩
-  exact ⟨⟨x.1, hKK' x.2⟩, rfl⟩
-
 end Wiring
 
 section Enlarge
@@ -1384,19 +906,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
   {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q}
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
   {P : PlaceSpecialization A q N data hKr k red hα hβ}
-
-theorem nodeIntegersOver_mono (R : ProlongationTuple P) {K K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (hKK' : K ≤ K')
-    (w : Place k (modularFunctionFieldC k N)) : R.nodeIntegersOver K w ≤ R.nodeIntegersOver K' w :=
-  fun _ hf => ⟨hf.1, fieldOver_mono (N * q) hKK' hf.2⟩
-
-def enlargeCoordinates (R : ProlongationTuple P) [PerfectField k] {K K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (hKK' : K ≤ K')
-    {w : Place k (modularFunctionFieldC k N)} (c : R.NodeCoordinates K w) : R.NodeCoordinates K' w where
-  x := ⟨c.x.1, nodeIntegersOver_mono R hKK' w c.x.2⟩
-  y := ⟨c.y.1, nodeIntegersOver_mono R hKK' w c.y.2⟩
-  x_fst := c.x_fst
-  x_snd := c.x_snd
-  y_snd := c.y_snd
-  y_fst := c.y_fst
 
 set_option maxHeartbeats 0 in
 
@@ -1535,51 +1044,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
   {P : PlaceSpecialization A q N data hKr k red hα hβ}
 
-set_option maxHeartbeats 3200000 in
-
-theorem rep_fst (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (c : R.NodeCoordinates K w) [IsNoetherianRing ↥(R.nodeIntegersOver K w)]
-    (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : ∀ d : ↥(NodeLocalized.coeffSubring A K), NodeLocalized.redRestrict red K d = 0 ↔ ∃ d', d = ϖ * d')
-    (hmax : (Ideal.span {R.nodeConst K w ϖ, c.x, c.y}).IsMaximal ∧
-      ∀ M : Ideal ↥(R.nodeIntegersOver K w), M.IsMaximal → M = Ideal.span {R.nodeConst K w ϖ, c.x, c.y})
-    (hbr : (Ideal.span {R.nodeConst K w ϖ, c.x}).IsPrime ∧ (Ideal.span {R.nodeConst K w ϖ, c.y}).IsPrime ∧
-      c.y ∉ Ideal.span {R.nodeConst K w ϖ, c.x} ∧ c.x ∉ Ideal.span {R.nodeConst K w ϖ, c.y})
-    (E : ℕ) (hE : 1 ≤ E) (u : ↥(R.nodeIntegersOver K w)) (hu : IsUnit u) (hxy : c.x * c.y = R.nodeConst K w ϖ ^ E * u)
-    (f : ↥(modularFunctionFieldBar (N * q))) (hf : f ≠ 0) (a b : ↥(R.nodeIntegersOver K w)) (hb : b ≠ 0) (hfab : f * (b : ↥(modularFunctionFieldBar (N * q))) = a) :
-    ∃ (m m' : ℕ) (x x' : ↥(R.nodeIntegersOver K w)), R.nodeResidue₁ w ⟨x, x.2.1⟩ ≠ 0 ∧ R.nodeResidue₁ w ⟨x', x'.2.1⟩ ≠ 0 ∧
-      ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m' * (f * (x' : ↥(modularFunctionFieldBar (N * q)))) =
-        ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m * (x : ↥(modularFunctionFieldBar (N * q))) := by
-  classical
-  have hϖ0 : NodeLocalized.redRestrict red K ϖ = 0 := (hϖ ϖ).mpr ⟨1, (mul_one _).symm⟩
-  have hker := AnnulusLocBranch.ker_res₁_eq R K w c ϖ hϖ0 hmax hbr.1 hbr.2.2.1
-  have hres_of_notmem : ∀ v : ↥(R.nodeIntegersOver K w), v ∉ Ideal.span {R.nodeConst K w ϖ, c.x} →
-      R.nodeResidue₁ w ⟨v, v.2.1⟩ ≠ 0 := by
-    intro v hv h0
-    exact hv (by rw [← hker]; exact h0)
-  have ha : a ≠ 0 := by
-    intro ha0
-    have hb' : (b : ↥(modularFunctionFieldBar (N * q))) ≠ 0 := fun h => hb (Subtype.ext h)
-    have : f * (b : ↥(modularFunctionFieldBar (N * q))) = 0 := by rw [hfab, ha0]; rfl
-    exact hf ((mul_eq_zero.mp this).resolve_right hb')
-  obtain ⟨m, s, t, hs, ht, hfa⟩ :=
-    AnnulusLocBranch.exists_mul_eq_pow_mul R K w c ϖ hbr.1 hbr.2.2.1 hbr.2.2.2 E hE u hu hxy a ha
-  obtain ⟨m', s', t', hs', ht', hfb⟩ :=
-    AnnulusLocBranch.exists_mul_eq_pow_mul R K w c ϖ hbr.1 hbr.2.2.1 hbr.2.2.2 E hE u hu hxy b hb
-  refine ⟨m, m', t * s', s * t', ?_, ?_, ?_⟩
-  · exact hres_of_notmem _ (fun h => ((hbr.1.mem_or_mem h).elim ht hs'))
-  · exact hres_of_notmem _ (fun h => ((hbr.1.mem_or_mem h).elim hs ht'))
-  · have h1 : (b : ↥(modularFunctionFieldBar (N * q))) * (s' : ↥(modularFunctionFieldBar (N * q))) =
-        ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m' * (t' : ↥(modularFunctionFieldBar (N * q))) := by
-      have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfb
-      simpa using this
-    have h2 : (a : ↥(modularFunctionFieldBar (N * q))) * (s : ↥(modularFunctionFieldBar (N * q))) =
-        ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m * (t : ↥(modularFunctionFieldBar (N * q))) := by
-      have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfa
-      simpa using this
-    push_cast
-    linear_combination (-(f * (s : ↥(modularFunctionFieldBar (N * q))))) * h1 + ((s : ↥(modularFunctionFieldBar (N * q))) * (s' : ↥(modularFunctionFieldBar (N * q)))) * hfab + (s' : ↥(modularFunctionFieldBar (N * q))) * h2
-
 end Rep
 
 section RepSnd
@@ -1589,58 +1053,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
   {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q}
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
   {P : PlaceSpecialization A q N data hKr k red hα hβ}
-
-set_option maxHeartbeats 3200000 in
-
-theorem rep_snd (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (c : R.NodeCoordinates K w) [IsNoetherianRing ↥(R.nodeIntegersOver K w)]
-    (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : ∀ d : ↥(NodeLocalized.coeffSubring A K), NodeLocalized.redRestrict red K d = 0 ↔ ∃ d', d = ϖ * d')
-    (hmax : (Ideal.span {R.nodeConst K w ϖ, c.x, c.y}).IsMaximal ∧
-      ∀ M : Ideal ↥(R.nodeIntegersOver K w), M.IsMaximal → M = Ideal.span {R.nodeConst K w ϖ, c.x, c.y})
-    (hbr : (Ideal.span {R.nodeConst K w ϖ, c.x}).IsPrime ∧ (Ideal.span {R.nodeConst K w ϖ, c.y}).IsPrime ∧
-      c.y ∉ Ideal.span {R.nodeConst K w ϖ, c.x} ∧ c.x ∉ Ideal.span {R.nodeConst K w ϖ, c.y})
-    (E : ℕ) (hE : 1 ≤ E) (u : ↥(R.nodeIntegersOver K w)) (hu : IsUnit u) (hxy : c.x * c.y = R.nodeConst K w ϖ ^ E * u)
-    (f : ↥(modularFunctionFieldBar (N * q))) (hf : f ≠ 0) (a b : ↥(R.nodeIntegersOver K w)) (hb : b ≠ 0) (hfab : f * (b : ↥(modularFunctionFieldBar (N * q))) = a) :
-    ∃ (m m' : ℕ) (x x' : ↥(R.nodeIntegersOver K w)), R.nodeResidue₂ w ⟨x, x.2.1⟩ ≠ 0 ∧ R.nodeResidue₂ w ⟨x', x'.2.1⟩ ≠ 0 ∧
-      ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m' * (f * (x' : ↥(modularFunctionFieldBar (N * q)))) =
-        ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m * (x : ↥(modularFunctionFieldBar (N * q))) := by
-  classical
-  have hϖ0 : NodeLocalized.redRestrict red K ϖ = 0 := (hϖ ϖ).mpr ⟨1, (mul_one _).symm⟩
-  have hS : (Ideal.span {R.nodeConst K w ϖ, c.y, c.x} : Ideal ↥(R.nodeIntegersOver K w)) =
-      Ideal.span {R.nodeConst K w ϖ, c.x, c.y} := by
-    show Ideal.span (insert _ {c.y, c.x}) = Ideal.span (insert _ {c.x, c.y})
-    rw [Set.pair_comm]
-  have hmax' : (Ideal.span {R.nodeConst K w ϖ, c.y, c.x}).IsMaximal ∧
-      ∀ M : Ideal ↥(R.nodeIntegersOver K w), M.IsMaximal → M = Ideal.span {R.nodeConst K w ϖ, c.y, c.x} := by
-    rw [hS]; exact hmax
-  have hker := AnnulusLocBranchSnd.ker_res₂_eq R K w c ϖ hϖ0 hmax' hbr.2.1 hbr.2.2.2
-  have hres_of_notmem : ∀ v : ↥(R.nodeIntegersOver K w), v ∉ Ideal.span {R.nodeConst K w ϖ, c.y} →
-      R.nodeResidue₂ w ⟨v, v.2.1⟩ ≠ 0 := by
-    intro v hv h0
-    exact hv (by rw [← hker]; exact h0)
-  have ha : a ≠ 0 := by
-    intro ha0
-    have hb' : (b : ↥(modularFunctionFieldBar (N * q))) ≠ 0 := fun h => hb (Subtype.ext h)
-    have : f * (b : ↥(modularFunctionFieldBar (N * q))) = 0 := by rw [hfab, ha0]; rfl
-    exact hf ((mul_eq_zero.mp this).resolve_right hb')
-  obtain ⟨m, s, t, hs, ht, hfa⟩ :=
-    AnnulusLocBranchSnd.exists_mul_eq_pow_mul R K w c ϖ hbr.2.1 hbr.2.2.2 hbr.2.2.1 E hE u hu ((mul_comm c.y c.x).trans hxy) a ha
-  obtain ⟨m', s', t', hs', ht', hfb⟩ :=
-    AnnulusLocBranchSnd.exists_mul_eq_pow_mul R K w c ϖ hbr.2.1 hbr.2.2.2 hbr.2.2.1 E hE u hu ((mul_comm c.y c.x).trans hxy) b hb
-  refine ⟨m, m', t * s', s * t', ?_, ?_, ?_⟩
-  · exact hres_of_notmem _ (fun h => ((hbr.2.1.mem_or_mem h).elim ht hs'))
-  · exact hres_of_notmem _ (fun h => ((hbr.2.1.mem_or_mem h).elim hs ht'))
-  · have h1 : (b : ↥(modularFunctionFieldBar (N * q))) * (s' : ↥(modularFunctionFieldBar (N * q))) =
-        ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m' * (t' : ↥(modularFunctionFieldBar (N * q))) := by
-      have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfb
-      simpa using this
-    have h2 : (a : ↥(modularFunctionFieldBar (N * q))) * (s : ↥(modularFunctionFieldBar (N * q))) =
-        ((R.nodeConst K w ϖ : ↥(R.nodeIntegersOver K w)) : ↥(modularFunctionFieldBar (N * q))) ^ m * (t : ↥(modularFunctionFieldBar (N * q))) := by
-      have := congrArg (fun v : ↥(R.nodeIntegersOver K w) => (v : ↥(modularFunctionFieldBar (N * q)))) hfa
-      simpa using this
-    push_cast
-    linear_combination (-(f * (s : ↥(modularFunctionFieldBar (N * q))))) * h1 + ((s : ↥(modularFunctionFieldBar (N * q))) * (s' : ↥(modularFunctionFieldBar (N * q)))) * hfab + (s' : ↥(modularFunctionFieldBar (N * q))) * h2
 
 end RepSnd
 

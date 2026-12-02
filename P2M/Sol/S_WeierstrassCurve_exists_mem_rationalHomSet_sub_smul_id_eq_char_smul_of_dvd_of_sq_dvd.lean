@@ -45,33 +45,6 @@ theorem wronskian_expand_pow_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p] {j : �
     (f g : k[X]) : wronskian (expand k (p ^ j) f) (expand k (p ^ j) g) = 0 := by
   simp only [wronskian, derivative_expand_pow_eq_zero p hj, mul_zero, zero_mul, sub_self]
 
-theorem ne_C_mul_of_wronskian_ne_zero {u v : k[X]} (hw : wronskian u v ≠ 0) (c : k) :
-    u ≠ C c * v := by
-  rintro rfl
-  apply hw
-  simp only [wronskian, derivative_mul, derivative_C, zero_mul, zero_add]
-  ring
-
-theorem max_natDegree_pos_of_wronskian_ne_zero {u v : k[X]} (hw : wronskian u v ≠ 0) :
-    0 < max u.natDegree v.natDegree := by
-  by_contra h
-  push Not at h
-  have hu : u.natDegree = 0 := by omega
-  have hv : v.natDegree = 0 := by omega
-  apply hw
-  rw [eq_C_of_natDegree_eq_zero hu, eq_C_of_natDegree_eq_zero hv]
-  simp [wronskian]
-
-theorem ne_zero_of_isCoprime_of_pos {u v : k[X]} (huv : IsCoprime u v)
-    (h : 0 < max u.natDegree v.natDegree) : u ≠ 0 ∧ v ≠ 0 := by
-  constructor
-  · rintro rfl
-    have := natDegree_eq_zero_of_isUnit (isCoprime_zero_left.mp huv)
-    simp [this] at h
-  · rintro rfl
-    have := natDegree_eq_zero_of_isUnit (isCoprime_zero_right.mp huv)
-    simp [this] at h
-
 theorem ne_C_mul_of_isCoprime_of_pos {u v : k[X]} (huv : IsCoprime u v)
     (h : 0 < max u.natDegree v.natDegree) (c : k) : u ≠ C c * v := by
   intro huc
@@ -231,9 +204,6 @@ theorem eval_pow_eq_eval_map_iterateFrobenius (u : k[X]) (y : k) (j : ℕ) :
     (u.eval y) ^ (p ^ j) = (u.map (iterateFrobenius k p j)).eval (y ^ (p ^ j)) := by
   rw [eval_map, ← iterateFrobenius_def, ← iterateFrobenius_def p j y, eval₂_at_apply]
 
-theorem isCoprime_map_iff {u v : k[X]} (f : k →+* k) : IsCoprime (u.map f) (v.map f) ↔ IsCoprime u v :=
-  isCoprime_map f
-
 theorem natDegree_map' (u : k[X]) (f : k →+* k) : (u.map f).natDegree = u.natDegree :=
   natDegree_map_eq_of_injective f.injective u
 
@@ -392,11 +362,6 @@ omit [W₂.IsElliptic] in
 theorem exists_hasHeight [W₂.IsElliptic] {α : W₁.toAffine.Point →+ W₂.toAffine.Point}
     (hα : α ∈ rationalHomSet k W₁ W₂) (hα0 : α ≠ 0) : ∃ e, HasHeight p α e := by
   obtain ⟨u, v, B, h⟩ := exists_isXPair hα hα0
-  obtain ⟨e, u₀, v₀, hu, hv, hc, hpos, hw⟩ := exists_expand_wronskian_ne_zero p h.1 h.2.1
-  exact ⟨e, u, v, B, u₀, v₀, h, hu, hv, hc, hpos, hw⟩
-
-theorem HasHeight.of_isXPair {f : W₁.toAffine.Point → W₂.toAffine.Point} {u v : k[X]} {B : Set k}
-    (h : IsXPair f u v B) : ∃ e, HasHeight p f e := by
   obtain ⟨e, u₀, v₀, hu, hv, hc, hpos, hw⟩ := exists_expand_wronskian_ne_zero p h.1 h.2.1
   exact ⟨e, u, v, B, u₀, v₀, h, hu, hv, hc, hpos, hw⟩
 

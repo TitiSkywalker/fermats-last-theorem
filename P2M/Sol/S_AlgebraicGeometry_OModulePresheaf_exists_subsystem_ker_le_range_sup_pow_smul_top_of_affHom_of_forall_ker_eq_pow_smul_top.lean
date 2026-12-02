@@ -97,12 +97,6 @@ def Khat (U : P.Opens) : Submodule A (∀ m, (S.F m).obj U) where
     · rw [Pi.smul_apply, Pi.smul_apply, map_smul, map_smul, map_smul, (hs m W hW).1]
     · rw [Pi.smul_apply, map_smul, map_smul, (hs m W hW).2, smul_zero]
 
-theorem mem_Khat {U : P.Opens} {s : ∀ m, (S.F m).obj U} :
-    s ∈ S.Khat U ↔ ∀ (m : ℕ) (W : P.affineOpens) (hW : W.1 ≤ U),
-      (S.φ m).app W ((S.F (m + 1)).res hW (s (m + 1))) = (S.F m).res hW (s m) ∧
-      (S.u m).app W ((S.F m).res hW (s m)) = 0 :=
-  Iff.rfl
-
 theorem Khat_smul_mem (U : P.Opens) (a : Γ(P, U)) {s : ∀ m, (S.F m).obj U} (hs : s ∈ S.Khat U) :
     a • s ∈ S.Khat U := by
   intro m W hW
@@ -172,8 +166,6 @@ noncomputable def St (n : ℕ) : OModulePresheaf q where
   res_comp {U U' U''} hle hle' := LinearMap.ext fun x => Subtype.ext
     (LinearMap.congr_fun ((S.F n).res_comp hle hle') x.1)
 
-theorem St_obj (n : ℕ) (U : P.Opens) : (S.St n).obj U = ↥(S.SMod n U) := rfl
-
 theorem St_res_val (n : ℕ) {U U' : P.Opens} (hle : U ≤ U') (x : (S.St n).obj U') :
     ((S.St n).res hle x).1 = (S.F n).res hle x.1 := rfl
 
@@ -225,14 +217,6 @@ theorem SMod_le_ker (n : ℕ) (U : P.affineOpens) : S.SMod n U.1 ≤ LinearMap.k
   intro x hx
   obtain ⟨s, hs, rfl⟩ := S.mem_SMod.mp hx
   exact S.ker_of_mem hs n
-
-theorem map_φ_SMod (n : ℕ) (U : P.affineOpens) : (S.SMod (n + 1) U.1).map ((S.φ n).app U) = S.SMod n U.1 := by
-  apply le_antisymm
-  · rintro _ ⟨x, hx, rfl⟩
-    exact S.φ_mem_SMod n U ⟨x, hx⟩
-  · intro y hy
-    obtain ⟨x, hx⟩ := S.lam_surjective n U ⟨y, hy⟩
-    exact ⟨x.1, x.2, congrArg Subtype.val hx⟩
 
 theorem isCoherent_St [IsLocallyNoetherian P] (hFc : ∀ n, (S.F n).IsCoherent) (n : ℕ) :
     (S.St n).IsCoherent := by

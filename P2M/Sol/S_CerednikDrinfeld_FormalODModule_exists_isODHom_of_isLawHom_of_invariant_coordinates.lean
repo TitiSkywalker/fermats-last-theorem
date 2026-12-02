@@ -595,11 +595,6 @@ theorem eq_actY (a : Zp2 p) (T : Series B) (hT : ∀ j, MvPowerSeries.subst u (T
   funext fun j => eq_desc0 X I u hu0 hdesc _ _ (T j) (hT j)
 
 include hu0 in
-theorem eq_varpiY (T : Series B) (hT : ∀ j, MvPowerSeries.subst u (T j) = MvPowerSeries.subst X.varpi (u j)) :
-    T = varpiY X I hvarpi u huinv hdesc :=
-  funext fun j => eq_desc0 X I u hu0 hdesc _ _ (T j) (hT j)
-
-include hu0 in
 theorem actY0 (a : Zp2 p) (j : Fin 2) : constantCoeff (actY X I hact u huinv hdesc a j) = 0 := by
   rw [← constantCoeff_subst_u u hu0, subst_u_actY X I hact u hu0 huinv hdesc]
   exact MvPowerSeries.constantCoeff_subst_eq_zero (X.isLawHom_act a).hasSubst (X.isLawHom_act a).1 (hu0 j)

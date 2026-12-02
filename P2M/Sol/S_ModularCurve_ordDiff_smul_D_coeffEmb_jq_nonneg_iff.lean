@@ -105,27 +105,6 @@ theorem commonCD_isAlgebraic_adjoin_jqbar (K : Type*) [Field K] [Algebra ℚ K]
   haveI := commonCD_finiteDimensional_adjoin_jqbar K N
   infer_instance
 
-set_option synthInstance.maxHeartbeats 320000 in
-theorem commonCD_charZero_adjoin_jqbar (K : Type*) [Field K] [Algebra ℚ K]
-    (N : ℕ) [NeZero N] :
-    CharZero
-      (IntermediateField.adjoin K
-        ({⟨coeffEmb K jq, coeffEmb_mem_laurentBaseChange K (jq_mem_full N)⟩} :
-          Set (laurentBaseChange K (modularFunctionFieldFull N)))) := by
-  haveI := commonCD_charZero K
-  exact charZero_of_injective_algebraMap (algebraMap K _).injective
-
-theorem commonCD_isSeparable_adjoin_jqbar (K : Type*) [Field K] [Algebra ℚ K]
-    (N : ℕ) [NeZero N] :
-    Algebra.IsSeparable
-      (IntermediateField.adjoin K
-        ({⟨coeffEmb K jq, coeffEmb_mem_laurentBaseChange K (jq_mem_full N)⟩} :
-          Set (laurentBaseChange K (modularFunctionFieldFull N))))
-      (laurentBaseChange K (modularFunctionFieldFull N)) := by
-  haveI := commonCD_finiteDimensional_adjoin_jqbar K N
-  haveI := commonCD_charZero_adjoin_jqbar K N
-  infer_instance
-
 variable (K : Type*) [Field K] [Algebra ℚ K]
 
 private theorem _root_.ModularCurve.ordDiff_smul_D_coeffEmb_jq_nonneg_iff (N : ℕ) [NeZero N] (w : Place K (laurentBaseChange K (modularFunctionFieldFull N)))

@@ -85,94 +85,6 @@ theorem exists_integral_pair {k : ℤ} (a : ModularForm (ΓH M H) k) {pa : Power
       PowerSeries.smul_eq_C_mul, eq_intCast, Int.cast_pow, Int.cast_natCast]
   · rw [hF₁, hF, ModularForm.SL_smul_slash, ← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one]
 
-theorem intSeriesC_ne_zero_of_pair (K : Type*) [Field K] (hM : (M : K) ≠ 0) {k : ℤ}
-    (b : ModularForm (ΓH M H) k) {pb : PowerSeries ℤ} (hb : IsIntegralQExp b pb) (hb0 : intSeriesC K pb ≠ 0)
-    (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) {c : ℕ} (G : ModularForm (ΓH M H) k) {pG : PowerSeries ℤ}
-    (hG : IsIntegralQExp G pG) (hGs : (⇑G : ℍ → ℂ) = ((M : ℂ) ^ c) • ((⇑b : ℍ → ℂ) ∣[k] γ⁻¹)) :
-    intSeriesC K pG ≠ 0 := by
-  intro h0
-
-  have hcoef : ∀ n : ℕ, ((PowerSeries.coeff n pG : ℤ) : K) = 0 := by
-    intro n
-    have := congrArg (fun z : LaurentSeries K => z.coeff n) h0
-    simp only [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, eq_intCast,
-      HahnSeries.coeff_zero] at this
-    exact this
-  obtain ⟨ℓ, hℓ⟩ := CharP.exists K
-
-  have hdvd : ∀ n : ℕ, (ℓ : ℤ) ∣ PowerSeries.coeff n pG := fun n =>
-    (CharP.intCast_eq_zero_iff K ℓ _).mp (hcoef n)
-  let q : PowerSeries ℤ := PowerSeries.mk fun n => PowerSeries.coeff n pG / ℓ
-  have hq : pG = PowerSeries.C (ℓ : ℤ) * q := by
-    ext n
-    rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_mk]
-    exact (Int.mul_ediv_cancel' (hdvd n)).symm
-  rcases CharP.char_is_prime_or_zero K ℓ with hprime | hzero
-  ·
-    have hℓ0 : (ℓ : ℂ) ≠ 0 := by exact_mod_cast hprime.ne_zero
-    let G' : ModularForm (ΓH M H) k := ((ℓ : ℂ)⁻¹) • G
-    have hG' : IsIntegralQExp (⇑G') q := by
-      rw [IsIntegralQExp, show (⇑G' : ℍ → ℂ) = ((ℓ : ℂ)⁻¹) • (⇑G : ℍ → ℂ) from ModularForm.IsGLPos.coe_smul _ _,
-        ModularForm.qExpansion_smul one_pos one_mem_strictPeriods, ← hG, hq, map_mul, PowerSeries.map_C,
-        eq_intCast, Int.cast_natCast, PowerSeries.smul_eq_C_mul, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hℓ0,
-        map_one, one_mul]
-    obtain ⟨c', F, F₁, pF, hF, -, hFs, -⟩ := exists_integral_pair G' hG' γ⁻¹ (inv_mem hγ)
-    rw [inv_inv] at hFs
-
-    have hfun : (ℓ : ℂ) • (⇑F : ℍ → ℂ) = ((M : ℂ) ^ (c + c')) • (⇑b : ℍ → ℂ) := by
-      rw [hFs, show (⇑G' : ℍ → ℂ) = ((ℓ : ℂ)⁻¹) • (⇑G : ℍ → ℂ) from ModularForm.IsGLPos.coe_smul _ _, hGs,
-        ModularForm.SL_smul_slash, ModularForm.SL_smul_slash, ← SlashAction.slash_mul, inv_mul_cancel,
-        SlashAction.slash_one, smul_smul, smul_smul, smul_smul, _root_.pow_add]
-      congr 1
-      field_simp
-
-    have h1 : IsIntegralQExp ((ℓ : ℂ) • (⇑F : ℍ → ℂ)) (PowerSeries.C (ℓ : ℤ) * pF) := by
-      rw [IsIntegralQExp, map_mul, PowerSeries.map_C, eq_intCast, Int.cast_natCast, hF,
-        ModularForm.qExpansion_smul one_pos one_mem_strictPeriods, PowerSeries.smul_eq_C_mul]
-    have h2 : IsIntegralQExp (((M : ℂ) ^ (c + c')) • (⇑b : ℍ → ℂ)) (PowerSeries.C ((M : ℤ) ^ (c + c')) * pb) := by
-      rw [IsIntegralQExp, map_mul, PowerSeries.map_C, eq_intCast, Int.cast_pow, Int.cast_natCast, hb,
-        ModularForm.qExpansion_smul one_pos one_mem_strictPeriods, PowerSeries.smul_eq_C_mul]
-    rw [hfun] at h1
-    have heq : PowerSeries.C (ℓ : ℤ) * pF = PowerSeries.C ((M : ℤ) ^ (c + c')) * pb := h1.unique h2
-
-    have : intSeriesC K (PowerSeries.C ((M : ℤ) ^ (c + c')) * pb) = 0 := by
-      rw [← heq, intSeriesC_mul]
-      have : intSeriesC K (PowerSeries.C (ℓ : ℤ)) = 0 := by
-        rw [intSeriesC, PowerSeries.map_C, eq_intCast, Int.cast_natCast, CharP.cast_eq_zero, map_zero, map_zero]
-      rw [this, zero_mul]
-    rw [intSeriesC_mul] at this
-    rcases mul_eq_zero.mp this with h | h
-    · apply hM
-      rw [intSeriesC, PowerSeries.map_C, eq_intCast, Int.cast_pow, Int.cast_natCast, HahnSeries.ofPowerSeries_C] at h
-      by_contra hM'
-      exact HahnSeries.C_ne_zero (pow_ne_zero _ hM') h
-    · exact hb0 h
-  ·
-    subst hzero
-    have hpG : pG = 0 := by
-      ext n
-      rw [map_zero]
-      exact zero_dvd_iff.mp (hdvd n)
-    have hG0 : (⇑G : ℍ → ℂ) = 0 := by
-      have : UpperHalfPlane.qExpansion 1 ⇑G = 0 := by rw [← hG, hpG, map_zero]
-      have hG00 : G = 0 := (ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods G).mp this
-      rw [hG00]; rfl
-    have hb00 : (⇑b : ℍ → ℂ) = 0 := by
-      have hMc : ((M : ℂ) ^ c) ≠ 0 := pow_ne_zero _ (by exact_mod_cast (NeZero.ne M))
-      have h1 : ((⇑b : ℍ → ℂ) ∣[k] γ⁻¹) = 0 := by
-        have := hGs.symm.trans hG0
-        exact (smul_eq_zero.mp this).resolve_left hMc
-      have h2 : (⇑b : ℍ → ℂ) = (((⇑b : ℍ → ℂ) ∣[k] γ⁻¹) ∣[k] γ) := by
-        rw [← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one]
-      rw [h2, h1, SlashAction.zero_slash]
-    apply hb0
-    have : pb = 0 := by
-      have hq0 : UpperHalfPlane.qExpansion 1 (⇑b : ℍ → ℂ) = 0 := by
-        rw [hb00]; exact UpperHalfPlane.qExpansion_zero 1
-      apply (PowerSeries.map_injective (Int.castRingHom ℂ) Int.cast_injective)
-      rw [hb, hq0, map_zero]
-    rw [this, intSeriesC_zero]
-
 theorem exists_integral_pair₂ {k : ℤ} (a b : ModularForm (ΓH M H) k) {pa pb : PowerSeries ℤ}
     (ha : IsIntegralQExp a pa) (hb : IsIntegralQExp b pb) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) :
     ∃ (c : ℕ) (F G F₁ G₁ : ModularForm (ΓH M H) k) (pF pG : PowerSeries ℤ),
@@ -200,13 +112,6 @@ theorem exists_integral_pair₂ {k : ℤ} (a b : ModularForm (ΓH M H) k) {pa pb
   · rw [sF, hGs, smul_smul, ← _root_.pow_add]
   · rw [sF, sF, hF₁s, ModularForm.SL_smul_slash]
   · rw [sF, sF, hG₁s, ModularForm.SL_smul_slash]
-
-theorem intSeriesC_sub (K : Type*) [Field K] (q q' : PowerSeries ℤ) :
-    intSeriesC K (q - q') = intSeriesC K q - intSeriesC K q' := by
-  simp [intSeriesC]
-
-theorem intSeriesC_C (K : Type*) [Field K] (z : ℤ) : intSeriesC K (PowerSeries.C z) = HahnSeries.C (z : K) := by
-  rw [intSeriesC, PowerSeries.map_C, eq_intCast, HahnSeries.ofPowerSeries_C]
 
 end SigRes
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_iotaFin_comp_dia0_hom_eq_spec_map_comp_iotaFin.SigRes"
@@ -402,16 +307,6 @@ theorem isIntegralQExp_E4 : IsIntegralQExp (E₄ : ℍ → ℂ) eisenstein4 := b
     push_cast
     ring
 
-theorem isIntegralQExp_E6 : IsIntegralQExp (E₆ : ℍ → ℂ) eisenstein6 := by
-  rw [isIntegralQExp_iff]
-  intro n
-  rw [E_qExpansion_coeff (by norm_num) (by decide) n, eisenstein6, PowerSeries.coeff_mk]
-  split_ifs with h
-  · simp
-  · rw [show _root_.bernoulli 6 = 1 / 42 by decide +kernel, ArithmeticFunction.sigma_apply]
-    push_cast
-    ring
-
 variable (Γ : Subgroup SL(2, ℤ))
 
 def e4cube : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 :=
@@ -419,9 +314,6 @@ def e4cube : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 :=
 
 def delta : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 :=
   restrictForm (Subgroup.map_le_range _ Γ) (CuspForm.discriminant : ModularForm 𝒮ℒ 12)
-
-def e4sqe6neg : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 14 :=
-  restrictForm (Subgroup.map_le_range _ Γ) ((-((E₄.pow 2).mul E₆)).mcast (by norm_num))
 
 theorem isIntegralQExp_e4cube : IsIntegralQExp (e4cube Γ : ℍ → ℂ) (eisenstein4 ^ 3) := by
   rw [IsIntegralQExp, e4cube, coe_restrictForm, map_pow, isIntegralQExp_E4,
@@ -434,14 +326,6 @@ theorem isIntegralQExp_delta :
   rw [IsIntegralQExp, coe_delta]
   exact ModularCurve.qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit.symm
 
-theorem isIntegralQExp_e4sqe6neg :
-    IsIntegralQExp (e4sqe6neg Γ : ℍ → ℂ) (-(eisenstein4 ^ 2 * eisenstein6)) := by
-  rw [IsIntegralQExp, e4sqe6neg, coe_restrictForm, ModularForm.qExpansion_mcast, map_neg, map_mul, map_pow,
-    isIntegralQExp_E4, isIntegralQExp_E6,
-    ModularForm.coe_neg, ModularForm.qExpansion_neg one_pos one_mem_strictPeriods_SL, ModularForm.coe_mul,
-    ModularForm.qExpansion_mul_coe one_pos one_mem_strictPeriods_SL,
-    ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL]
-
 theorem slash_eq_of_levelOne {k : ℤ} (F : ModularForm 𝒮ℒ k) (hle : (Γ : Subgroup (GL (Fin 2) ℝ)) ≤ 𝒮ℒ)
     (γ : SL(2, ℤ)) :
     ((⇑(restrictForm hle F) : ℍ → ℂ) ∣[k] γ) = ⇑(restrictForm hle F) := by
@@ -452,9 +336,6 @@ theorem e4cube_slash (γ : SL(2, ℤ)) : ((⇑(e4cube Γ) : ℍ → ℂ) ∣[(12
   slash_eq_of_levelOne Γ _ _ γ
 
 theorem delta_slash (γ : SL(2, ℤ)) : ((⇑(delta Γ) : ℍ → ℂ) ∣[(12 : ℤ)] γ) = ⇑(delta Γ) :=
-  slash_eq_of_levelOne Γ _ _ γ
-
-theorem e4sqe6neg_slash (γ : SL(2, ℤ)) : ((⇑(e4sqe6neg Γ) : ℍ → ℂ) ∣[(14 : ℤ)] γ) = ⇑(e4sqe6neg Γ) :=
   slash_eq_of_levelOne Γ _ _ γ
 
 end LevelOne
@@ -474,12 +355,6 @@ theorem intSeriesC_delta_ne_zero : intSeriesC K (PowerSeries.X * dedekindEtaUnit
   rw [show ((1 : ℕ) : ℤ) = 1 from rfl] at h2
   rw [h2] at h1
   exact one_ne_zero h1
-
-theorem intSeriesC_neg (q : PowerSeries ℤ) : intSeriesC K (-q) = -intSeriesC K q := by
-  simp [intSeriesC]
-
-theorem intSeriesC_pow (q : PowerSeries ℤ) (n : ℕ) : intSeriesC K (q ^ n) = intSeriesC K q ^ n := by
-  simp [intSeriesC]
 
 theorem jqModC_mul_delta :
     jqModC K * intSeriesC K (PowerSeries.X * dedekindEtaUnit) = intSeriesC K (eisenstein4 ^ 3) := by

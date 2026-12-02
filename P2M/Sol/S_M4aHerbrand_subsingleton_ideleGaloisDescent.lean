@@ -381,10 +381,6 @@ theorem descent_continuous_act_symm (D : IdeleGaloisDescent R E F) (g : F ≃ₐ
   rw [map_inv] at h
   exact h
 
-theorem descent_act_inv_apply_act (D : IdeleGaloisDescent R E F) (g : F ≃ₐ[E] F)
-    (a : AdeleRing R F) : D.act g⁻¹ (D.act g a) = a := by
-  rw [map_inv, RingAut.inv_apply, RingEquiv.symm_apply_apply]
-
 theorem descent_act_apply_act_inv (D : IdeleGaloisDescent R E F) (g : F ≃ₐ[E] F)
     (a : AdeleRing R F) : D.act g (D.act g⁻¹ a) = a := by
   rw [map_inv, RingAut.inv_apply, RingEquiv.apply_symm_apply]

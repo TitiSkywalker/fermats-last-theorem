@@ -51,9 +51,6 @@ noncomputable def iota (ξ : ℍ[ℚ,a,b]) (hξ : ξ * ξ = algebraMap ℚ ℍ[�
 noncomputable def modK (ι : K₃ →ₐ[ℚ] ℍ[ℚ,a,b]) : Module K₃ ℍ[ℚ,a,b] :=
   Module.compHom ℍ[ℚ,a,b] (ι.toRingHom.toOpposite fun x y => (Commute.all x y).map ι.toRingHom)
 
-theorem modK_smul_def (ι : K₃ →ₐ[ℚ] ℍ[ℚ,a,b]) (k : K₃) (x : ℍ[ℚ,a,b]) :
-    (letI := modK ι; k • x) = x * ι k := rfl
-
 theorem ist (ι : K₃ →ₐ[ℚ] ℍ[ℚ,a,b]) : @IsScalarTower ℚ K₃ ℍ[ℚ,a,b] _ (modK ι).toSMul _ := by
   letI := modK ι
   constructor

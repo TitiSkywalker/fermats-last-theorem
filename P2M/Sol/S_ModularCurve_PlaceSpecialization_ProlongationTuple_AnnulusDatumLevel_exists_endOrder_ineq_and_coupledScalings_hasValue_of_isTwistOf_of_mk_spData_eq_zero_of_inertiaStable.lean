@@ -613,10 +613,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 theorem ne_zero_of_ord_ne_zero {v : Place K F} {g : F} (h : v.ord g ≠ 0) : g ≠ 0 := by
   rintro rfl; exact h (Place.ord_zero v)
 
-theorem prod_zpow_ne_zero (W : Finset (Place K F)) (f : Place K F → F) (n : Place K F → ℤ)
-    (hf : ∀ w ∈ W, f w ≠ 0) : ∏ w ∈ W, f w ^ n w ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun w hw => zpow_ne_zero _ (hf w hw)
-
 theorem unifFst_facts (W : Finset (Place K F)) (Rc : Place K F → (Place K F →₀ ℤ))
     (π : Place K F → F)
     (hunif : ∀ w' ∈ W, ∀ v : Place K F, (Finsupp.single w' (1 : ℤ) + Rc w') v = v.ord (π w'))

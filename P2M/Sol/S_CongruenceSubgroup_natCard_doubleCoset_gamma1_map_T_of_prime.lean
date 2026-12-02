@@ -79,10 +79,6 @@ theorem mul_apply_11_of_right (M b : SL(2, R)) (hb1 : b 1 1 = 1) : (M * b) 1 1 =
   show ((M : Matrix (Fin 2) (Fin 2) R) * b) 1 1 = _
   simp [Matrix.mul_apply, Fin.sum_univ_two, hb1]
 
-theorem mul_apply_01_of_right (M b : SL(2, R)) (hb1 : b 1 1 = 1) : (M * b) 0 1 = M 0 0 * b 0 1 + M 0 1 := by
-  show ((M : Matrix (Fin 2) (Fin 2) R) * b) 0 1 = _
-  simp [Matrix.mul_apply, Fin.sum_univ_two, hb1]
-
 theorem det_eq (M : SL(2, R)) : M 0 0 * M 1 1 - M 0 1 * M 1 0 = 1 := by
   have := M.prop
   rw [Matrix.det_fin_two] at this

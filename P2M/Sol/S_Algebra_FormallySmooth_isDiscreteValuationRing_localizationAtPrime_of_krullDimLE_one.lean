@@ -42,22 +42,6 @@ end L1BE1
 
 namespace L1BE1
 
-theorem isDiscreteValuationRing_of_ringEquiv {A B : Type*} [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    [CommRing B] [IsDomain B] (e : A ≃+* B) : IsDiscreteValuationRing B := by
-  haveI : IsPrincipalIdealRing B := IsPrincipalIdealRing.of_surjective e.toRingHom e.surjective
-  haveI : IsLocalRing B := IsLocalRing.of_surjective' e.toRingHom e.surjective
-  refine { not_a_field' := ?_ }
-  intro hbot
-  apply IsDiscreteValuationRing.not_a_field A
-  rw [eq_bot_iff] at hbot ⊢
-  intro x hx
-  have hx' : e x ∈ maximalIdeal B := by
-    rw [mem_maximalIdeal, mem_nonunits_iff] at hx ⊢
-    exact fun hu => hx (by simpa using hu.map e.symm)
-  have := hbot hx'
-  rw [Ideal.mem_bot] at this ⊢
-  exact e.injective (by rw [this, map_zero])
-
 theorem exists_ltSeries_of_forall_X_sub_C_mem {k : Type} [Field k] (n : ℕ) (a : Fin n → k)
     (𝔮 : Ideal (MvPolynomial (Fin n) k)) [h𝔮p : 𝔮.IsPrime]
     (h𝔮 : ∀ i, MvPolynomial.X i - MvPolynomial.C (a i) ∈ 𝔮) :

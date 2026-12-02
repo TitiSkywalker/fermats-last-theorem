@@ -66,121 +66,15 @@ theorem affine_combine {ι κ : Type*} (s : Finset ι) (t : Finset κ) (R AL BL 
   rw [e1]
   ring
 
-theorem affine_unique {A B A' B' : ℂ} {R₀ : ℝ}
-    (h : ∀ R : ℝ, R₀ ≤ R → (R : ℂ) * A + B = (R : ℂ) * A' + B') : A = A' ∧ B = B' := by
-  have h0 := h R₀ le_rfl
-  have h1 := h (R₀ + 1) (by linarith)
-  have hA : A = A' := by
-    have : ((R₀ + 1 : ℝ) : ℂ) * A + B - ((R₀ : ℂ) * A + B) = ((R₀ + 1 : ℝ) : ℂ) * A' + B' - ((R₀ : ℂ) * A' + B') := by
-      rw [h1, h0]
-    push_cast at this
-    linear_combination this
-  refine ⟨hA, ?_⟩
-  rw [hA] at h0
-  linear_combination h0
-
 section Delta
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
   {σ : L ≃ₐ[K] L} (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
 
-include hgen in
-
-theorem exists_Delta : ∃ Δ : Set (GL (Fin 2) L),
-    (∀ t ∈ Δ, (t : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧ (t : Matrix (Fin 2) (Fin 2) L) 0 1 = 0 ∧
-      Algebra.norm K ((t : Matrix (Fin 2) (Fin 2) L) 0 0 / (t : Matrix (Fin 2) (Fin 2) L) 1 1) ≠ 1) ∧
-    (∀ t ∈ Δ, ∀ t' ∈ Δ, t ≠ t' →
-      Disjoint {δ : GL (Fin 2) L | ∃ g : GL (Fin 2) L,
-          t⁻¹ * (g⁻¹ * δ * Matrix.GeneralLinearGroup.map (σ : L →+* L) g) ∈ Subgroup.center (GL (Fin 2) L)}
-        {δ : GL (Fin 2) L | ∃ g : GL (Fin 2) L,
-          t'⁻¹ * (g⁻¹ * δ * Matrix.GeneralLinearGroup.map (σ : L →+* L) g) ∈ Subgroup.center (GL (Fin 2) L)}) ∧
-    ({δ : GL (Fin 2) L | ∃ γ : GL (Fin 2) K, γ ∈ AutomorphicForm.hyperbolicCell K ∧
-        LT.TwistedNorm.normClassMap hgen (LT.TwistedNorm.SigmaConjClasses.mk σ δ) = ConjClasses.mk γ} ⊆
-      ⋃ t ∈ Δ, {δ : GL (Fin 2) L | ∃ g : GL (Fin 2) L,
-          t⁻¹ * (g⁻¹ * δ * Matrix.GeneralLinearGroup.map (σ : L →+* L) g) ∈ Subgroup.center (GL (Fin 2) L)}) := by
-  classical
-  obtain ⟨-, h2, h3⟩ :=
-    LT.TwistedNorm.setOf_exists_mem_center_subset_and_exists_and_eq_iff_of_diagonal (K := K) (L := L) hgen
-
-  let cls : GL (Fin 2) L → Set (GL (Fin 2) L) := fun t => {δ : GL (Fin 2) L | ∃ g : GL (Fin 2) L,
-    t⁻¹ * (g⁻¹ * δ * Matrix.GeneralLinearGroup.map (σ : L →+* L) g) ∈ Subgroup.center (GL (Fin 2) L)}
-  let good : GL (Fin 2) L → Prop := fun t =>
-    ((t : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧ (t : Matrix (Fin 2) (Fin 2) L) 0 1 = 0) ∧
-      Algebra.norm K ((t : Matrix (Fin 2) (Fin 2) L) 0 0 / (t : Matrix (Fin 2) (Fin 2) L) 1 1) ≠ 1
-
-  let S : Set (Set (GL (Fin 2) L)) := {s | ∃ t, good t ∧ cls t = s}
-  have hS : ∀ s : S, ∃ t, good t ∧ cls t = s := fun s => s.2
-  choose pick hpick using hS
-  refine ⟨Set.range pick, ?_, ?_, ?_⟩
-  · rintro _ ⟨s, rfl⟩
-    exact ⟨(hpick s).1.1.1, (hpick s).1.1.2, (hpick s).1.2⟩
-  · rintro _ ⟨s, rfl⟩ _ ⟨s', rfl⟩ hne
-    have hss : (s : Set (GL (Fin 2) L)) ≠ s' := fun h => hne (by rw [Subtype.ext h])
-    rw [Set.disjoint_iff_inter_eq_empty, ← Set.not_nonempty_iff_eq_empty]
-    intro hne'
-    have h := ((h3 (pick s') (pick s) (hpick s').1.1 (hpick s).1.1).1).mp hne'
-    exact hss (by rw [← (hpick s).2, ← (hpick s').2]; exact h)
-  · intro δ hδ
-    obtain ⟨t, htd, htN, ht⟩ := h2 δ hδ
-    have hs : cls t ∈ S := ⟨t, ⟨htd, htN⟩, rfl⟩
-    refine Set.mem_iUnion₂.mpr ⟨pick ⟨_, hs⟩, ⟨⟨_, hs⟩, rfl⟩, ?_⟩
-    have hct : cls (pick ⟨cls t, hs⟩) = cls t := (hpick ⟨_, hs⟩).2
-    show δ ∈ cls (pick ⟨cls t, hs⟩)
-    rw [hct]
-    exact ht
-
 end Delta
 
 section Lambda0
 
-theorem exists_Lambda0 (K L : Type*) [Field K] [Field L] [Algebra K L] :
-    ∃ Λ₀ : Subgroup (GL (Fin 2) L), ∀ γ : GL (Fin 2) L, γ ∈ Λ₀ ↔
-      (γ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧ (γ : Matrix (Fin 2) (Fin 2) L) 0 1 = 0 ∧
-      (γ : Matrix (Fin 2) (Fin 2) L) 0 0 / (γ : Matrix (Fin 2) (Fin 2) L) 1 1 ∈ Set.range (algebraMap K L) := by
-  classical
-
-  have hnz : ∀ γ : GL (Fin 2) L, (γ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 →
-      (γ : Matrix (Fin 2) (Fin 2) L) 0 0 ≠ 0 ∧ (γ : Matrix (Fin 2) (Fin 2) L) 1 1 ≠ 0 := by
-    intro γ h10
-    have hdet : (γ : Matrix (Fin 2) (Fin 2) L).det ≠ 0 := γ.isUnit.map Matrix.detMonoidHom |>.ne_zero
-    rw [Matrix.det_fin_two, h10, mul_zero, sub_zero] at hdet
-    exact ⟨left_ne_zero_of_mul hdet, right_ne_zero_of_mul hdet⟩
-  let S : Set (GL (Fin 2) L) := setOf fun γ : GL (Fin 2) L =>
-    (γ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧ (γ : Matrix (Fin 2) (Fin 2) L) 0 1 = 0 ∧
-      (γ : Matrix (Fin 2) (Fin 2) L) 0 0 / (γ : Matrix (Fin 2) (Fin 2) L) 1 1 ∈ Set.range (algebraMap K L)
-  refine ⟨{ carrier := S, mul_mem' := ?_, one_mem' := ?_, inv_mem' := ?_ }, fun γ => Iff.rfl⟩
-  · rintro a b ⟨ha10, ha01, ka, hka⟩ ⟨hb10, hb01, kb, hkb⟩
-    obtain ⟨ha00, ha11⟩ := hnz a ha10
-    obtain ⟨hb00, hb11⟩ := hnz b hb10
-    refine ⟨?_, ?_, ka * kb, ?_⟩
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, ha10, hb10]
-    · simp [Matrix.mul_apply, Fin.sum_univ_two, ha01, hb01]
-    · have h00 : ((a * b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 =
-          (a : Matrix (Fin 2) (Fin 2) L) 0 0 * (b : Matrix (Fin 2) (Fin 2) L) 0 0 := by
-        simp [Matrix.mul_apply, Fin.sum_univ_two, ha01, hb10]
-      have h11 : ((a * b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 =
-          (a : Matrix (Fin 2) (Fin 2) L) 1 1 * (b : Matrix (Fin 2) (Fin 2) L) 1 1 := by
-        simp [Matrix.mul_apply, Fin.sum_univ_two, ha10, hb01]
-      rw [h00, h11, map_mul, hka, hkb]
-      field_simp
-  · refine ⟨by simp, by simp, 1, by simp⟩
-  · rintro a ⟨ha10, ha01, ka, hka⟩
-    obtain ⟨ha00, ha11⟩ := hnz a ha10
-    have hdet : (a : Matrix (Fin 2) (Fin 2) L).det = (a : Matrix (Fin 2) (Fin 2) L) 0 0 * (a : Matrix (Fin 2) (Fin 2) L) 1 1 := by
-      rw [Matrix.det_fin_two, ha10, mul_zero, sub_zero]
-    have hinv : ((a⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = (a : Matrix (Fin 2) (Fin 2) L)⁻¹ := by
-      rw [Matrix.coe_units_inv]
-    have hka0 : algebraMap K L ka ≠ 0 := by rw [hka]; exact div_ne_zero ha00 ha11
-    have hka0' : ka ≠ 0 := fun h => hka0 (by rw [h, map_zero])
-    refine ⟨?_, ?_, ka⁻¹, ?_⟩
-    · rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]; simp [ha10]
-    · rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]; simp [ha01]
-    · rw [hinv, Matrix.inv_def, Matrix.adjugate_fin_two]
-      simp only [Matrix.smul_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one, Matrix.empty_val', smul_eq_mul, Ring.inverse_eq_inv']
-      rw [map_inv₀, hka]
-      have hd : (a : Matrix (Fin 2) (Fin 2) L).det ≠ 0 := by rw [hdet]; exact mul_ne_zero ha00 ha11
-      field_simp
 end Lambda0
 
 end H5ASM

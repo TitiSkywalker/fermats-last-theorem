@@ -59,23 +59,6 @@ theorem natL_of_eq {B B' : Type} [CommRing B] [CommRing B'] (j : Zp2 p →+* B) 
   subst hj
   exact CerednikDrinfeld.GradedCartierModuleData.IsCanonicalLMap.comp_eq_nMap_comp_of_isNilpotent p j φ hB hB' D hD D' hD' f hf L hL L' hL'
 
-theorem redInv_of_eq {B B' : Type} [CommRing B] [CommRing B'] (j : Zp2 p →+* B) (φ : B →+* B')
-    (hφ : Function.Surjective φ) (hI : IsNilpotent (RingHom.ker φ))
-    (hIp : ∃ b : ℕ, ∀ x ∈ RingHom.ker φ, (p : B) ^ b * x = 0)
-    (D : GradedCartierModuleData p B j) (hD : D.IsSpecialCartierModule)
-    (j' : Zp2 p →+* B') (hj : φ.comp j = j')
-    (D' : GradedCartierModuleData p B' j') (hD' : D'.IsSpecialCartierModule)
-    (f : D.M →+ D'.M) (hf : IsBaseChangeAlong' φ D D' f)
-    (L : D.M →+ D.NMod) (hL : D.IsCanonicalLMap L)
-    (L' : D'.M →+ D'.NMod) (hL' : D'.IsCanonicalLMap L')
-    (hLL' : ∀ x : D.M, L' (f x) = D.nMap D' f hf.2.2.1 hf.2.2.2.1 (L x)) :
-    Set.BijOn (D.nMap D' f hf.2.2.1 hf.2.2.2.1)
-      (D.eta L hL.isCartierLMap.map_verschiebung : Set D.NMod)
-      (D'.eta L' hL'.isCartierLMap.map_verschiebung : Set D'.NMod) := by
-  subst hj
-  exact CerednikDrinfeld.GradedCartierModuleData.bijective_eta_map_of_surjective_of_isNilpotent p j φ hφ hI hIp
-    D hD D' hD' f hf L hL L' hL' hLL'
-
 omit [Fact p.Prime] in
 theorem isHausdorff_of_isNilpotent {S : Type} [CommRing S] (hS : IsNilpotent ((p : ℕ) : S)) :
     IsHausdorff (Ideal.span {((p : ℕ) : S)}) S := by
@@ -133,34 +116,6 @@ theorem nMap_nMap_eq {B1 B2 B3 : Type} [CommRing B1] [CommRing B2] [CommRing B3]
     D2.nMap D3 g hgV hgPi (D1.nMap D2 f hfV hfPi z) = D1.nMap D3 k hkV hkPi z := by
   obtain ⟨⟨a, b⟩, rfl⟩ := D1.nMk_surjective z
   rw [nMap_nMk, nMap_nMk, nMap_nMk, hc, hc]
-
-theorem exists_mem_etaPiece_nsmul_eq {B : Type} [CommRing B] {j : Zp2 p →+* B} (D : GradedCartierModuleData p B j)
-    (L : D.M →+ D.NMod) (hL : D.IsCanonicalLMap L) (i : Fin 2) (z w : D.NMod)
-    (hz : z ∈ D.nPiece i) (hw : w ∈ D.eta L hL.isCartierLMap.map_verschiebung) (n : ℕ) (h : n • w = z) :
-    ∃ w' ∈ D.etaPiece L hL.isCartierLMap.map_verschiebung i, n • w' = z := by
-  obtain ⟨w₀, hw₀m, w₁, hw₁m, hww⟩ :=
-    CerednikDrinfeld.GradedCartierModuleData.IsCanonicalLMap.exists_mem_etaPiece_add_eq p j D L hL w hw
-  have hcmpl := CerednikDrinfeld.GradedCartierModuleData.isCompl_nPiece_zero_one p j D
-  have hp0 : n • w₀ ∈ D.nPiece 0 := AddSubgroup.nsmul_mem _ (AddSubgroup.mem_inf.mp hw₀m).2 n
-  have hp1 : n • w₁ ∈ D.nPiece 1 := AddSubgroup.nsmul_mem _ (AddSubgroup.mem_inf.mp hw₁m).2 n
-  have hsum : n • w₀ + n • w₁ = z := by rw [← nsmul_add, ← hww, h]
-  fin_cases i
-  · refine ⟨w₀, hw₀m, ?_⟩
-    have h1' : n • w₁ ∈ D.nPiece 0 := by
-      have : n • w₁ = z - n • w₀ := by rw [← hsum]; abel
-      rw [this]; exact sub_mem hz hp0
-    have h10 : n • w₁ = 0 := by
-      have hmem : n • w₁ ∈ D.nPiece 0 ⊓ D.nPiece 1 := ⟨h1', hp1⟩
-      rwa [hcmpl.inf_eq_bot, AddSubgroup.mem_bot] at hmem
-    rw [← hsum, h10, add_zero]
-  · refine ⟨w₁, hw₁m, ?_⟩
-    have h0' : n • w₀ ∈ D.nPiece 1 := by
-      have : n • w₀ = z - n • w₁ := by rw [← hsum]; abel
-      rw [this]; exact sub_mem hz hp1
-    have h00 : n • w₀ = 0 := by
-      have hmem : n • w₀ ∈ D.nPiece 0 ⊓ D.nPiece 1 := ⟨hp0, h0'⟩
-      rwa [hcmpl.inf_eq_bot, AddSubgroup.mem_bot] at hmem
-    rw [← hsum, h00, zero_add]
 
 end LocalMilnorKit
 

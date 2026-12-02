@@ -30,17 +30,6 @@ theorem hasSubst_slotFamily (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j 
   · show PowerSeries.constantCoeff (PowerSeries.C ((c⁻¹ : Kˣ) : K) * PowerSeries.X ^ (p - j)) = 0
     rw [map_mul, map_pow, PowerSeries.constantCoeff_X, zero_pow (Nat.sub_ne_zero_of_lt hjp), mul_zero]
 
-def slotHom (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
-    MvPowerSeries (Fin 2) ℤ →+* LaurentSeries K :=
-  (HahnSeries.ofPowerSeries ℤ K).comp
-    (MvPowerSeries.substAlgHom (hasSubst_slotFamily K p c j hj hjp)).toRingHom
-
-theorem slotHom_apply (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
-    (f : MvPowerSeries (Fin 2) ℤ) :
-    slotHom K p c j hj hjp f = HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j f) := by
-  simp only [slotHom, slotSubst, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    MvPowerSeries.substAlgHom_apply]
-
 end SlotSubstAPI
 
 section SpecS0
@@ -193,39 +182,6 @@ theorem coeff_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < 
       rw [h01, hline e.2] at h
       exact hN ⟨e.2, h.symm⟩
     · rw [if_neg h01, Int.cast_zero, zero_mul]
-
-theorem ofPowerSeries_slotSubst_diag (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
-    (hjp : j < p) (f : MvPowerSeries (Fin 2) ℤ) (g : PowerSeries ℤ)
-    (hf : ∀ e : Fin 2 →₀ ℕ, f e = if e 0 = e 1 then PowerSeries.coeff (e 0) g else 0) :
-    HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j f) = qExpand K p (laurentOfInt K g) := by
-  ext n
-  by_cases hpn : (p : ℤ) ∣ n
-  · obtain ⟨k, rfl⟩ := hpn
-    rw [qExpand_coeff_mul, laurentOfInt_apply]
-    rcases lt_or_ge k 0 with hk | hk
-    · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _
-        (mul_neg_of_pos_of_neg (by exact_mod_cast NeZero.pos p) hk)]
-    · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hk
-      rw [show (p : ℤ) * (m : ℤ) = ((p * m : ℕ) : ℤ) by push_cast; rfl,
-        HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff,
-        PowerSeries.coeff_map, coeff_slotSubst_diag K p c j hj hjp f g hf,
-        if_pos (dvd_mul_right p m), Nat.mul_div_cancel_left m (NeZero.pos p), eq_intCast]
-  · rw [qExpand_coeff_of_not_dvd p _ hpn]
-    rcases lt_or_ge n 0 with hn | hn
-    · exact ofPowerSeries_coeff_of_neg _ hn
-    · obtain ⟨N, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-      rw [HahnSeries.ofPowerSeries_apply_coeff, coeff_slotSubst_diag K p c j hj hjp f g hf,
-        if_neg (fun h => hpn (Int.natCast_dvd_natCast.mpr h))]
-
-theorem ofPowerSeries_slotSubst_tateUnivA4 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
-    (hjp : j < p) :
-    HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j tateUnivA4) = (tateBase K p).a₄ :=
-  (ofPowerSeries_slotSubst_diag K p c j hj hjp tateUnivA4 tateA4 fun _ => rfl).trans rfl
-
-theorem ofPowerSeries_slotSubst_tateUnivA6 (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j)
-    (hjp : j < p) :
-    HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j tateUnivA6) = (tateBase K p).a₆ :=
-  (ofPowerSeries_slotSubst_diag K p c j hj hjp tateUnivA6 tateA6 fun _ => rfl).trans rfl
 
 end SpecS3
 

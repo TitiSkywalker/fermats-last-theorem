@@ -107,20 +107,6 @@ section PushComap
 
 variable {R : Type u} [CommRing R] {V W : Scheme.{u}} {π : V ⟶ Spec (.of R)}
 
-noncomputable def resEquivOfEq {π' : W ⟶ Spec (.of R)} (H : OModulePresheaf π') {U U' : W.Opens} (h : U = U') :
-    H.obj U' ≃ₗ[R] H.obj U :=
-  { H.res h.le with
-    invFun := H.res h.ge
-    left_inv := fun x => by
-      show H.res h.ge (H.res h.le x) = x
-      rw [H.res_res]; exact H.res_refl_apply U' x
-    right_inv := fun x => by
-      show H.res h.le (H.res h.ge x) = x
-      rw [H.res_res]; exact H.res_refl_apply U x }
-
-theorem resEquivOfEq_apply {π' : W ⟶ Spec (.of R)} (H : OModulePresheaf π') {U U' : W.Opens} (h : U = U')
-    (x : H.obj U') : resEquivOfEq H h x = H.res h.le x := rfl
-
 variable (γ : W ⟶ V) [IsAffineHom γ] (H : OModulePresheaf (γ ≫ π)) (K : V.OrderedAffineCover)
 
 noncomputable def pushforwardCochainEquiv (i : ℕ) :
@@ -181,9 +167,6 @@ noncomputable def appAffHom : AffHom (unit πX) (pushforwardUnit πX f) where
       = (Y.presheaf.map (homOfLE ((TopologicalSpace.Opens.map f.base).monotone h)).op).hom ((f.app U'.1).hom x)
     rw [← CommRingCat.comp_apply, f.naturality]
     rfl
-
-theorem appAffHom_apply (U : X.affineOpens) (x : Γ(X, U.1)) :
-    (appAffHom πX f).app U x = (f.app U.1).hom x := rfl
 
 theorem appAffHom_bijective [IsIso f] (U : X.affineOpens) : Function.Bijective ((appAffHom πX f).app U) :=
   ConcreteCategory.bijective_of_isIso (f.app U.1)

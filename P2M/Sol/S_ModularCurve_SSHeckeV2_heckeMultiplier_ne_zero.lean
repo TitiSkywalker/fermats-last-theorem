@@ -88,20 +88,6 @@ theorem spec (hN : (N : K) ≠ 0) (hℓK : (ℓ : K) ≠ 0) :
 
 include hp in
 
-theorem map_D_ne_zero (hN : (N : K) ≠ 0) (hℓK : (ℓ : K) ≠ 0) :
-    letI := AlgebraicCurve.algebraAlong (heckeAlphaC K N ℓ);
-    haveI := AlgebraicCurve.isScalarTower_along (heckeAlphaC K N ℓ);
-    KaehlerDifferential.map K K ↥(modularFunctionFieldC K N) ↥(charLDegeneracyRoof K N ℓ) (KaehlerDifferential.D K ↥(modularFunctionFieldC K N) (jGeomGen K N)) ≠ 0 := by
-  haveI : NeZero ℓ := ⟨hℓ.out.ne_zero⟩
-  obtain ⟨hxt, hsep⟩ := alpha_side p K N ℓ hN hℓK
-  haveI := hsep
-  letI := AlgebraicCurve.algebraAlong (heckeAlphaC K N ℓ)
-  haveI := AlgebraicCurve.isScalarTower_along (heckeAlphaC K N ℓ)
-  rw [KaehlerDifferential.map_D]
-  exact KaehlerDifferential.D_ne_zero_of_transcendental K _ hxt
-
-include hp in
-
 theorem D_heckeBetaC_ne_zero (hN : (N : K) ≠ 0) (hℓK : (ℓ : K) ≠ 0) :
     KaehlerDifferential.D K ↥(charLDegeneracyRoof K N ℓ) (heckeBetaC K N ℓ (jGeomGen K N)) ≠ 0 := by
   haveI : NeZero ℓ := ⟨hℓ.out.ne_zero⟩

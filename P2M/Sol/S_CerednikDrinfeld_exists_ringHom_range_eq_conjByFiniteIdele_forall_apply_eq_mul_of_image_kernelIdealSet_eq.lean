@@ -322,18 +322,10 @@ theorem invQ_mul (ha : a < 0) (hb : b < 0) {z : ℍ[ℚ, a, b]} (hz : z ≠ 0) :
   rw [invQ, smul_mul_assoc, star_mul_eq_coe_nrd, smul_coe, inv_mul_cancel₀ (nrd_ne_zero ha hb hz)]
   rfl
 
-def unitOf (ha : a < 0) (hb : b < 0) (z : ℍ[ℚ, a, b]) (hz : z ≠ 0) : (ℍ[ℚ, a, b])ˣ :=
-  ⟨z, invQ z, mul_invQ ha hb hz, invQ_mul ha hb hz⟩
-
 theorem mul_right_cancel_of_ne_zero (ha : a < 0) (hb : b < 0) {z u w : ℍ[ℚ, a, b]} (hz : z ≠ 0)
     (h : u * z = w * z) : u = w := by
   have := congrArg (· * invQ z) h
   simpa only [mul_assoc, mul_invQ ha hb hz, mul_one] using this
-
-theorem mul_left_cancel_of_ne_zero (ha : a < 0) (hb : b < 0) {z u w : ℍ[ℚ, a, b]} (hz : z ≠ 0)
-    (h : z * u = z * w) : u = w := by
-  have := congrArg (invQ z * ·) h
-  simpa only [← mul_assoc, invQ_mul ha hb hz, one_mul] using this
 
 theorem nsmul_right_cancel {n : ℕ} (hn : n ≠ 0) {z w : ℍ[ℚ, a, b]} (h : n • z = n • w) : z = w := by
   have h' : (n : ℚ) • z = (n : ℚ) • w := by

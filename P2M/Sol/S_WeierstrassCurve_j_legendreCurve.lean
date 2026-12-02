@@ -37,34 +37,7 @@ variable {R : Type*} [CommRing R] (t : R)
 @[scoped simp] lemma legendreCurve_Δ : (legendreCurve t).Δ = 16 * t ^ 2 * (t - 1) ^ 2 := by
   simp [Δ]; ring
 
-theorem twoTorsionPolynomial_legendreCurve_toPoly :
-    (legendreCurve t).twoTorsionPolynomial.toPoly = C 4 * X * ((X - C 1) * (X - C t)) := by
-  simp only [twoTorsionPolynomial, Cubic.toPoly, legendreCurve_b₂, legendreCurve_b₄, legendreCurve_b₆,
-    map_neg, map_mul, map_add, map_one, map_zero, map_ofNat]
-  ring
-
 end invariants
-
-theorem isElliptic_legendreCurve_iff {K : Type*} [Field K] (t : K) (h2 : (2 : K) ≠ 0) :
-    (legendreCurve t).IsElliptic ↔ t ≠ 0 ∧ t ≠ 1 := by
-  have h16 : (16 : K) ≠ 0 := by
-    have : (16 : K) = 2 ^ 4 := by norm_num
-    rw [this]; exact pow_ne_zero _ h2
-  constructor
-  · intro h
-    have hΔ := (legendreCurve t).isUnit_Δ.ne_zero
-    rw [legendreCurve_Δ] at hΔ
-    refine ⟨?_, ?_⟩
-    · rintro rfl; simp at hΔ
-    · rintro rfl; simp at hΔ
-  · rintro ⟨h0, h1⟩
-    refine ⟨?_⟩
-    rw [legendreCurve_Δ, isUnit_iff_ne_zero]
-    exact mul_ne_zero (mul_ne_zero h16 (pow_ne_zero _ h0)) (pow_ne_zero _ (sub_ne_zero.mpr h1))
-
-theorem isElliptic_legendreCurve {K : Type*} [Field K] (t : K) (h2 : (2 : K) ≠ 0) (h0 : t ≠ 0)
-    (h1 : t ≠ 1) : (legendreCurve t).IsElliptic :=
-  (isElliptic_legendreCurve_iff t h2).mpr ⟨h0, h1⟩
 
 theorem j_legendreCurve' {K : Type*} [Field K] (t : K) [(legendreCurve t).IsElliptic] :
     (legendreCurve t).j = ModularCurve.legendreJ t := by

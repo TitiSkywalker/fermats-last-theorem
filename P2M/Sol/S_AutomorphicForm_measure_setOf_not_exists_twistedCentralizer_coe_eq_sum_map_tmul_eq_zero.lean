@@ -113,13 +113,6 @@ end main
 
 end PolyAux
 
-theorem exists_mvPolynomial_forall_isUnit_sum_map_tmul_iff_eval_ne_zero
-    (K F L : Type) [Field K] [Field F] [Field L] [Algebra K F] [Algebra K L] [FiniteDimensional K L]
-    (ι : Type) [Fintype ι] (n : Type) [Fintype n] [DecidableEq n] (b : ι → Matrix n n L) :
-    ∃ p : MvPolynomial ι F, ∀ x : ι → F,
-      (IsUnit (∑ k, (b k).map fun l : L => l ⊗ₜ[K] x k) ↔ MvPolynomial.eval x p ≠ 0) :=
-  ⟨PolyAux.normPoly K F L ι n b, PolyAux.isUnit_iff_eval_normPoly_ne_zero K F L ι n b⟩
-
 namespace E8A
 namespace LN
 

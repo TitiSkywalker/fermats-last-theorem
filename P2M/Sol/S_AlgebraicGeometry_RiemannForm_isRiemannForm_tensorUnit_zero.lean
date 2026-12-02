@@ -35,27 +35,6 @@ theorem isConstScalar_id {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (
   intro U s
   simp [map_one, one_smul]
 
-theorem eq_of_isConstScalar {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    {M : A.Modules} {σ τ : M ⟶ M} {c : k} (hσ : IsConstScalar f σ c) (hτ : IsConstScalar f τ c) : σ = τ := by
-  apply Scheme.Modules.hom_ext
-  intro U
-  ext s
-  rw [hσ U s, hτ U s]
-
-theorem eq_id_of_isConstScalar_one {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    {M : A.Modules} {σ : M ⟶ M} (hσ : IsConstScalar f σ 1) : σ = 𝟙 M :=
-  eq_of_isConstScalar f hσ (isConstScalar_id f M)
-
-theorem isConstScalar_conj {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    {M N : A.Modules} (e : N ≅ M) {σ : M ⟶ M} {c : k} (hσ : IsConstScalar f σ c) :
-    IsConstScalar f (e.hom ≫ σ ≫ e.inv) c := by
-  intro U s
-  simp only [Scheme.Modules.Hom.comp_app, CategoryTheory.comp_apply]
-  rw [hσ U, Scheme.Modules.Hom.app_smul]
-  congr 1
-  rw [← CategoryTheory.comp_apply, ← Scheme.Modules.Hom.comp_app, e.hom_inv_id, Scheme.Modules.Hom.id_app]
-  rfl
-
 end Law4Unit
 
 open Law4Unit in

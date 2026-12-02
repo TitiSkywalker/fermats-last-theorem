@@ -80,13 +80,6 @@ abbrev mapT (i : ι) : G i ⊗[R₀] B →ₐ[R₀] R ⊗[R₀] B :=
 abbrev stepT {i j : ι} (hij : i ≤ j) : G i ⊗[R₀] B →ₐ[R₀] G j ⊗[R₀] B :=
   Algebra.TensorProduct.map (f i j hij) (AlgHom.id R₀ B)
 
-theorem mapT_eq_rTensor (i : ι) (x : G i ⊗[R₀] B) :
-    mapT (R := R) B i x = (toR (R₀ := R₀) (R := R) i).toLinearMap.rTensor B x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul g b => rw [Algebra.TensorProduct.map_tmul, LinearMap.rTensor_tmul]; rfl
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
 theorem stepT_eq_rTensor {i j : ι} (hij : i ≤ j) (x : G i ⊗[R₀] B) :
     stepT f B hij x = (F f i j hij).rTensor B x := by
   induction x using TensorProduct.induction_on with

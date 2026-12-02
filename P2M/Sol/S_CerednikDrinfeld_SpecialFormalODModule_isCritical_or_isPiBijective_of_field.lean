@@ -118,11 +118,6 @@ theorem liePiece_one (j : Zp2 p →+* k) (X : FormalODModule p k) : liePiece j X
   simp [liePiece]
 
 omit [CharP k p] in
-theorem liePiece_add_two (j : Zp2 p →+* k) (X : FormalODModule p k) (n : ℕ) :
-    liePiece j X (n + 2) = liePiece j X n := by
-  simp [liePiece]
-
-omit [CharP k p] in
 theorem liePiece_mod_two (j : Zp2 p →+* k) (X : FormalODModule p k) (n : ℕ) :
     liePiece j X (n % 2) = liePiece j X n := by
   simp [liePiece]

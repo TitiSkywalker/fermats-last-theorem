@@ -47,16 +47,6 @@ theorem toJqNField_map :
     Polynomial.eval₂_X, Polynomial.eval₂_X]
   rfl
 
-def rootField : IntermediateField K (LaurentSeries K) :=
-  IntermediateField.adjoin K (insert (jqNModC K M) ((data.toJqNField K).rootSet (LaurentSeries K)))
-
-theorem jqNField_le_rootField : jqNField K M ≤ data.rootField K :=
-  IntermediateField.adjoin.mono K _ _ (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))
-
-theorem rootSet_subset_rootField :
-    (data.toJqNField K).rootSet (LaurentSeries K) ⊆ (data.rootField K : Set (LaurentSeries K)) :=
-  (Set.subset_insert _ _).trans (IntermediateField.subset_adjoin K _)
-
 end ModularPolynomialData
 
 end ModularCurve

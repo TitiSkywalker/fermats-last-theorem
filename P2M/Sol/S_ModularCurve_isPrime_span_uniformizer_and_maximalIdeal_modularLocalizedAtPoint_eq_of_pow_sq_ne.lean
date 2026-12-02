@@ -47,12 +47,6 @@ def evHom : MvPolynomial (Fin 2) ↥(coeffSubring A K) →+* ↥(R₀ q A red a 
 
 theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A red a K p = ev q A red a K p := rfl
 
-def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
-  (evHom q A red a K).comp MvPolynomial.C
-
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
-
 end Defs
 
 section Steps
@@ -66,13 +60,6 @@ omit [CharP k q] [DecidableEq k] [FiniteDimensional ℚ K] in
 theorem modularEval_map_incl (r : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
     modularEval (1 * q) A.toSubring (MvPolynomial.map (incl A K) r) = modularEval (1 * q) (coeffSubring A K) r := by
   unfold modularEval
-  rw [MvPolynomial.eval₂Hom_map_hom]
-  rfl
-
-omit [Fact q.Prime] [CharP k q] [DecidableEq k] [FiniteDimensional ℚ K] in
-theorem pointEval_map_incl (b b' : k) (r : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
-    pointEval A.toSubring red b b' (MvPolynomial.map (incl A K) r) = pointEval (coeffSubring A K) (redRestrict red K) b b' r := by
-  unfold pointEval
   rw [MvPolynomial.eval₂Hom_map_hom]
   rfl
 

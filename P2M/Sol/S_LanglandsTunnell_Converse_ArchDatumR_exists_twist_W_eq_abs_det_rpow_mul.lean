@@ -44,13 +44,6 @@ theorem det_ne_zero_of_isK {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : ArchR.IsK k) :
   rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h'
   exact left_ne_zero_of_mul_eq_one h'
 
-theorem abs_det_of_isK {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : ArchR.IsK k) : |k.det| = 1 := by
-  have h := (Matrix.mem_orthogonalGroup_iff (Fin 2) ℝ).1 hk
-  have h' := congrArg Matrix.det h
-  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h'
-  have : |k.det| ^ 2 = 1 := by rw [sq_abs, sq, h']
-  nlinarith [abs_nonneg k.det]
-
 theorem abs_entry_le_one_of_isK {k : Matrix (Fin 2) (Fin 2) ℝ} (hk : ArchR.IsK k) (i j : Fin 2) : |k i j| ≤ 1 := by
   have h := (Matrix.mem_orthogonalGroup_iff (Fin 2) ℝ).1 hk
   have hrow : k i 0 * k i 0 + k i 1 * k i 1 = 1 := by
@@ -151,8 +144,6 @@ theorem Dlin_apply_one (y : ℝ) (M : Fin 2 → Fin 2 → ℝ) (j : Fin 2) : Dli
 
 noncomputable def Dclm (y : ℝ) : (Fin 2 → Fin 2 → ℝ) →L[ℝ] (Fin 2 → Fin 2 → ℝ) :=
   LinearMap.toContinuousLinearMap (Dlin y)
-
-theorem Dclm_apply (y : ℝ) (M : Fin 2 → Fin 2 → ℝ) : Dclm y M = Matrix.of.symm (ArchR.diagOne y * Matrix.of M) := rfl
 
 theorem Dclm_cancel (y : ℝ) (hy : y ≠ 0) (M : Fin 2 → Fin 2 → ℝ) : Dclm y⁻¹ (Dclm y M) = M := by
   ext i j
@@ -492,12 +483,6 @@ theorem centralSign_twist (P : RealArchParam) (u : ℂ) (a : ZMod 2) :
     simp only [RealArchParam.twist, RealArchParam.centralSign]
     linear_combination h2 a
   | discrete u₀ k hk => simp [RealArchParam.twist, RealArchParam.centralSign]
-
-theorem archFactor_twist_zero (P : RealArchParam) (u s : ℂ) :
-    (P.twist u 0).archFactor s = P.archFactor (s + u) := by
-  simp only [RealArchParam.archFactor, RealArchParam.gammaR_twist_zero, RealArchParam.gammaC_twist,
-    Multiset.map_map, Function.comp_def]
-  congr 3 <;> (funext μ; congr 1; ring)
 
 theorem laplaceEigenvalue_twist_zero (P : RealArchParam) (u : ℂ) :
     (P.twist u 0).laplaceEigenvalue = P.laplaceEigenvalue := by

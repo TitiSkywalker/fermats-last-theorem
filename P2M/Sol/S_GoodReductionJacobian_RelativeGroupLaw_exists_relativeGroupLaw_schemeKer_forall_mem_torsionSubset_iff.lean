@@ -100,9 +100,6 @@ p2m_export "GoodReductionJacobian.RelativeGroupLaw.KerGrp" "lift"
   rw [ι_coe]
   exact pullback.lift_fst _ _ _
 
-theorem lift_ι (y : SchemeHomOver t (k L n)) : lift L n t (ι L n t y) (ι_mem L n t y) = y :=
-  ι_injective L n t (ι_lift L n t _ _)
-
 variable (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ (Spec (CommRingCat.of R))) (x y : SchemeHomOver t f), L.mul t x y = L.mul t y x)
 
 theorem nsmul_eq_pow (x : SchemeHomOver t f) :

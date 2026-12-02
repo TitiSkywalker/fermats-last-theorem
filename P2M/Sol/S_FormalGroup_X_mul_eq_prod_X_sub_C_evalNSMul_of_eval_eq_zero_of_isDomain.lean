@@ -27,9 +27,6 @@ theorem adicEval_rename {σ τ : Type*} [Finite σ] [Finite τ] {w : τ → T} (
 theorem eval_eq_adicEval (F : FormalGroup T) (a b : T) :
     (letI : WithIdeal T := ⟨I⟩; F.eval a b) = adicEval (R := T) I ![a, b] F.toPowerSeries := rfl
 
-theorem evalSeries_eq_adicEval (f : PowerSeries T) (x : T) :
-    (letI : WithIdeal T := ⟨I⟩; FormalGroup.evalSeries f x) = adicEval (R := T) I (fun _ : Unit => x) f := rfl
-
 theorem val_nsmul_zero_eq_evalNSMul (F : FormalGroup T) (n : ℕ) (P : Points (ofFormalGroup F) T I) :
     (n • P).val 0 = (letI : WithIdeal T := ⟨I⟩; F.evalNSMul n (P.val 0)) := by
   letI : WithIdeal T := ⟨I⟩

@@ -142,14 +142,6 @@ abbrev FF := ((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁)
 section modulesLevel
 variable {X Y P : Scheme.{u}}
 
-def canonIso (q : X ⟶ Y) (M : Y.Modules) (r : P ⟶ Y) (g₁ g₂ : P ⟶ X) (hg₁ : g₁ ≫ q = r) (hg₂ : g₂ ≫ q = r) :
-    (Scheme.Modules.pullback g₁).obj ((Scheme.Modules.pullback q).obj M) ≅
-      (Scheme.Modules.pullback g₂).obj ((Scheme.Modules.pullback q).obj M) :=
-  (Scheme.Modules.pullbackComp g₁ q).app M ≪≫
-    eqToIso (show (Scheme.Modules.pullback (g₁ ≫ q)).obj M = (Scheme.Modules.pullback (g₂ ≫ q)).obj M by
-      rw [hg₁, hg₂]) ≪≫
-    ((Scheme.Modules.pullbackComp g₂ q).app M).symm
-
 theorem pullbackCongr_hom_app {g g' : X ⟶ Y} (e : g = g') (M : Y.Modules) :
     (Scheme.Modules.pullbackCongr e).hom.app M =
       eqToHom (show (Scheme.Modules.pullback g).obj M = (Scheme.Modules.pullback g').obj M by rw [e]) := by
@@ -187,64 +179,10 @@ theorem mapComp'_inv_app (fg : X ⟶ Z) (hfg : f ≫ g = fg)
     Cat.Hom₂.comp_app, Cat.eqToHom_app, mapComp_inv_app]
   try rfl
 
-theorem mapComp'_inv_comp_hom {P : Scheme.{u}} (q : X ⟶ Y) (M : Y.Modules) (r : P ⟶ Y) (g₁ g₂ : P ⟶ X)
-    (hg₁ : g₁ ≫ q = r) (hg₂ : g₂ ≫ q = r)
-    (H1 : q.op.toLoc ≫ g₁.op.toLoc = r.op.toLoc) (H2 : q.op.toLoc ≫ g₂.op.toLoc = r.op.toLoc) :
-    (FF.mapComp' q.op.toLoc g₁.op.toLoc r.op.toLoc H1).inv.toNatTrans.app M ≫
-      (FF.mapComp' q.op.toLoc g₂.op.toLoc r.op.toLoc H2).hom.toNatTrans.app M = (canonIso q M r g₁ g₂ hg₁ hg₂).hom := by
-  have e1 := mapComp'_inv_app g₁ q r hg₁ H1 M
-  have e2 := mapComp'_hom_app g₂ q r hg₂ H2 M
-  rw [e1, e2]
-  have test : ((Scheme.Modules.pullbackComp g₁ q).hom.app M ≫
-      eqToHom (show (Scheme.Modules.pullback (g₁ ≫ q)).obj M = (Scheme.Modules.pullback r).obj M by rw [hg₁])) ≫
-      (eqToHom (show (Scheme.Modules.pullback r).obj M = (Scheme.Modules.pullback (g₂ ≫ q)).obj M by rw [hg₂]) ≫
-        (Scheme.Modules.pullbackComp g₂ q).inv.app M) = (canonIso q M r g₁ g₂ hg₁ hg₂).hom := by
-    simp only [canonIso, Iso.trans_hom, Iso.app_hom, eqToIso.hom, Iso.symm_hom, Iso.app_inv, Category.assoc,
-      eqToHom_trans_assoc]
-    try dsimp only [Functor.comp_obj]
-  exact test
-
 end unfold
 
 section bridge
 variable {X Y P Z : Scheme.{u}}
-
-theorem mapComp'_hom_comp_map_comp_inv (p₁ p₂ : P ⟶ X) (L : X.Modules)
-    (φ : (Scheme.Modules.pullback p₁).obj L ⟶ (Scheme.Modules.pullback p₂).obj L)
-    (g : Z ⟶ P) (gf₁ gf₂ : Z ⟶ X) (hg₁ : g ≫ p₁ = gf₁) (hg₂ : g ≫ p₂ = gf₂)
-    (H1 : p₁.op.toLoc ≫ g.op.toLoc = gf₁.op.toLoc) (H2 : p₂.op.toLoc ≫ g.op.toLoc = gf₂.op.toLoc) :
-    (FF.mapComp' p₁.op.toLoc g.op.toLoc gf₁.op.toLoc H1).hom.toNatTrans.app L ≫
-      (Scheme.Modules.pullback g).map φ ≫ (FF.mapComp' p₂.op.toLoc g.op.toLoc gf₂.op.toLoc H2).inv.toNatTrans.app L =
-    (Scheme.Modules.pullbackCongr hg₁).inv.app L ≫ (Scheme.Modules.pullbackComp g p₁).inv.app L ≫
-      (Scheme.Modules.pullback g).map φ ≫ (Scheme.Modules.pullbackComp g p₂).hom.app L ≫
-        (Scheme.Modules.pullbackCongr hg₂).hom.app L := by
-  rw [mapComp'_hom_app g p₁ gf₁ hg₁ H1 L, mapComp'_inv_app g p₂ gf₂ hg₂ H2 L]
-  have test : (eqToHom (show (Scheme.Modules.pullback gf₁).obj L = (Scheme.Modules.pullback (g ≫ p₁)).obj L by
-        rw [hg₁]) ≫ (Scheme.Modules.pullbackComp g p₁).inv.app L) ≫ (Scheme.Modules.pullback g).map φ ≫
-        ((Scheme.Modules.pullbackComp g p₂).hom.app L ≫
-          eqToHom (show (Scheme.Modules.pullback (g ≫ p₂)).obj L = (Scheme.Modules.pullback gf₂).obj L by
-            rw [hg₂])) =
-      (Scheme.Modules.pullbackCongr hg₁).inv.app L ≫ (Scheme.Modules.pullbackComp g p₁).inv.app L ≫
-        (Scheme.Modules.pullback g).map φ ≫ (Scheme.Modules.pullbackComp g p₂).hom.app L ≫
-          (Scheme.Modules.pullbackCongr hg₂).hom.app L := by
-    rw [pullbackCongr_hom_app hg₂ L]
-    have : (Scheme.Modules.pullbackCongr hg₁).inv.app L =
-        eqToHom (show (Scheme.Modules.pullback gf₁).obj L = (Scheme.Modules.pullback (g ≫ p₁)).obj L by
-          rw [hg₁]) := by
-      subst hg₁; simp [Scheme.Modules.pullbackCongr]
-    rw [this]
-    simp only [Category.assoc]
-  exact test
-
-theorem pullHom_eq (p₁ p₂ : P ⟶ X) (L : X.Modules)
-    (φ : (Scheme.Modules.pullback p₁).obj L ⟶ (Scheme.Modules.pullback p₂).obj L)
-    (g : Z ⟶ P) (gf₁ gf₂ : Z ⟶ X) (hg₁ : g ≫ p₁ = gf₁) (hg₂ : g ≫ p₂ = gf₂) :
-    pullHom (F := FF) (M₁ := L) (M₂ := L) (f₁ := p₁) (f₂ := p₂) φ g gf₁ gf₂ hg₁ hg₂ =
-    (Scheme.Modules.pullbackCongr hg₁).inv.app L ≫ (Scheme.Modules.pullbackComp g p₁).inv.app L ≫
-      (Scheme.Modules.pullback g).map φ ≫ (Scheme.Modules.pullbackComp g p₂).hom.app L ≫
-        (Scheme.Modules.pullbackCongr hg₂).hom.app L := by
-  rw [pullHom]
-  exact mapComp'_hom_comp_map_comp_inv p₁ p₂ L φ g gf₁ gf₂ hg₁ hg₂ _ _
 
 end bridge
 

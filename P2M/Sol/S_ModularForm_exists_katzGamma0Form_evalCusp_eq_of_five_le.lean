@@ -147,9 +147,6 @@ theorem SI.mul {k k' : ℤ} {s s' : UnivBasisRing p} (h : SI p k s) (h' : SI p k
 theorem SI.neg {k : ℤ} {s : UnivBasisRing p} (h : SI p k s) : SI p k (-s) := by
   intro g hW hD; rw [map_neg, h g hW hD, map_neg, mul_neg]
 
-theorem SI.natCast_mul {k : ℤ} {s : UnivBasisRing p} (h : SI p k s) (m : ℕ) : SI p k ((m : UnivBasisRing p) * s) := by
-  intro g hW hD; rw [map_mul, map_natCast, h g hW hD, map_mul, map_natCast]; ring
-
 theorem BI.add {s s' : UnivBasisRing p} (h : BI p s) (h' : BI p s') : BI p (s + s') := by
   intro a ha ha' g hW hD; rw [map_add, h a ha ha' g hW hD, h' a ha ha' g hW hD, map_add]
 
@@ -158,9 +155,6 @@ theorem BI.mul {s s' : UnivBasisRing p} (h : BI p s) (h' : BI p s') : BI p (s * 
 
 theorem BI.neg {s : UnivBasisRing p} (h : BI p s) : BI p (-s) := by
   intro a ha ha' g hW hD; rw [map_neg, h a ha ha' g hW hD, map_neg]
-
-theorem BI.natCast_mul {s : UnivBasisRing p} (h : BI p s) (m : ℕ) : BI p ((m : UnivBasisRing p) * s) := by
-  intro a ha ha' g hW hD; rw [map_mul, map_natCast, h a ha ha' g hW hD, map_mul, map_natCast]
 
 noncomputable abbrev Bq (R : Type*) [CommRing R] (b : ℕ → ℤ) : LaurentSeries R :=
   HahnSeries.ofPowerSeries ℤ R ((PowerSeries.mk b).map (Int.castRingHom R))
@@ -411,9 +405,6 @@ theorem flat_int_borelRing (a : ℕ) : Module.Flat ℤ (BorelRing p a) := by
   have h := ModularCurve.LevelP.flat_univBasisRing_vcRing_borelRing p
   haveI := h.1; haveI := h.2.2 a
   exact Module.Flat.trans ℤ (UnivBasisRing p) (BorelRing p a)
-
-theorem flat_int_univBasisRing : Module.Flat ℤ (UnivBasisRing p) :=
-  (ModularCurve.LevelP.flat_univBasisRing_vcRing_borelRing p).1
 
 theorem cyclRing_natCast_mul_cancel [Fact p.Prime] {n : ℕ} (hn : n ≠ 0)
     {x y : cyclRing (Localization.Away ((p : ℕ) : ℤ)) p}
@@ -730,9 +721,6 @@ theorem Wq_map_cusp (hp2 : p ≠ 2) (R : Type*) [CommRing R] (hp : IsUnit (p : R
   rw [Wq_map hp2, univCurveT_map_classify, hx]
   exact ModularCurve.LevelP.quotientByLine_tateBase_nonToricPoint_fst R p hp2 hp
 
-theorem coe_u_inv_zpow_natCast (u : (VCRing p)ˣ) (n : ℕ) : ((u⁻¹ ^ (n : ℤ) : (VCRing p)ˣ) : VCRing p) = (↑u⁻¹) ^ n := by
-  rw [zpow_natCast, Units.val_pow_eq_pow_val]
-
 theorem BI_ofBase (x : UnivBase p) : BI p (UnivBasisRing.ofBase p x) := by
   intro a ha ha' g hW hD
   have h1 : g.comp (UnivBasisRing.ofBase p) = (BorelRing.ofUniv p a).comp (UnivBasisRing.ofBase p) := by
@@ -881,10 +869,6 @@ theorem SI_c₆ : SI p 6 ((univCurveT p).c₆) := by
   rw [← WeierstrassCurve.map_c₆, hW, WeierstrassCurve.variableChange_c₆, vcCurve, WeierstrassCurve.map_c₆,
     zpow_ofNat, Units.val_pow_eq_pow_val]
 
-theorem BI_c₆ : BI p ((univCurveT p).c₆) := by
-  intro a ha ha' g hW hD
-  rw [← WeierstrassCurve.map_c₆, hW, borelCurve, WeierstrassCurve.map_c₆]
-
 variable (p) in
 
 noncomputable def cand (N : MvPolynomial (Fin 2) ℤ) : UnivBasisRing p :=
@@ -932,9 +916,6 @@ theorem cl_c₄ : cl (univCurveT p).c₄ = qExpand R p (E4L R) := by
 theorem cl_c₆ : cl (univCurveT p).c₆ = -qExpand R p (E6L R) := by
   rw [← WeierstrassCurve.map_c₆, univCurveT_map_classify, tateBase, WeierstrassCurve.map_c₆, tateLaurent_c₆,
     map_neg]
-
-theorem cl_Δ : cl (univCurveT p).Δ = qExpand R p (ΔL R) := by
-  rw [← WeierstrassCurve.map_Δ, univCurveT_map_classify, tateBase, WeierstrassCurve.map_Δ, delta_tateLaurent]
 
 theorem cl_jT : cl (jT p) = jqNModC R p := by
   rw [jT, map_mul, map_pow, map_ringInverse _ (isUnit_Δ_univCurveT p),
@@ -1663,9 +1644,6 @@ theorem SI.intCast_mul {k : ℤ} {s : UnivBasisRing p} (h : SI p k s) (m : ℤ) 
     SI p k ((m : UnivBasisRing p) * s) := by
   intro g hW hD; rw [map_mul, map_intCast, h g hW hD, map_mul, map_intCast]; ring
 
-theorem BI.intCast_mul {s : UnivBasisRing p} (h : BI p s) (m : ℤ) : BI p ((m : UnivBasisRing p) * s) := by
-  intro a ha ha' g hW hD; rw [map_mul, map_intCast, h a ha ha' g hW hD, map_mul, map_intCast]
-
 theorem SI_ofBase_aeval_weighted (P : MvPolynomial (Fin 2) ℤ) (m : ℕ)
     (hP : P.IsWeightedHomogeneous (![4, 6] : Fin 2 → ℕ) m) :
     SI p (m : ℤ) (UnivBasisRing.ofBase p
@@ -1848,13 +1826,6 @@ theorem mul_cancel_eval₂_jqN_of_injective (R : Type*) [CommRing R] (K : Type*)
   rw [Polynomial.map_eq_zero_iff (RingHom.injective_int (Int.castRingHom K))] at h4
   exact hD h4
 
-theorem mul_cancel_aeval_jqN_of_injective (R : Type*) [CommRing R] (K : Type*) [Field K] [CharZero K]
-    (ι : R →+* K) (hι : Function.Injective ι) (D : Polynomial ℤ) (hD : D ≠ 0)
-    {x y : LaurentSeries R}
-    (h : Polynomial.aeval (jqNModC R p) D * x = Polynomial.aeval (jqNModC R p) D * y) : x = y := by
-  rw [aevalPoly_eq_eval₂_int] at h
-  exact mul_cancel_eval₂_jqN_of_injective R K ι hι D hD h
-
 theorem p_ne_zero_rat : ((p : ℕ) : ℚ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
 
 noncomputable def zpToRat : ℤp →+* ℚ :=
@@ -1870,9 +1841,6 @@ theorem zpToRat_injective : Function.Injective (zpToRat (p := p)) := by
   simp [h]
 
 noncomputable def zpToC : ℤp →+* ℂ := (Rat.castHom ℂ).comp zpToRat
-
-theorem zpToC_injective : Function.Injective (zpToC (p := p)) :=
-  (Rat.castHom ℂ).injective.comp zpToRat_injective
 
 @[reducible] noncomputable def algebraZpC : Algebra ℤp ℂ := (zpToC (p := p)).toAlgebra
 

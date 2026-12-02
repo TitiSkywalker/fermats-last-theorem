@@ -361,28 +361,6 @@ end Main
 
 section JForm
 
-theorem exists_units_image_kernelIdealSet_eq_image_mul_of_j_eq
-    {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]
-    (q' : ℕ) [Fact q'.Prime] [CharP κ q']
-    (X₀ : WeierstrassCurve κ) [X₀.IsElliptic] (hss : ∀ P : X₀.toAffine.Point, q' • P = 0 → P = 0)
-    (a b : ℚ) (ha : a < 0) (hb : b < 0)
-    (θ : ↥(WeierstrassCurve.rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]) (hθ : Function.Injective θ)
-    (W W' : WeierstrassCurve κ) [W.IsElliptic] [W'.IsElliptic]
-    (χ : (X₀.baseChange κ).toAffine.Point →+ (W.baseChange κ).toAffine.Point)
-    (hχ : χ ∈ WeierstrassCurve.rationalHomSet κ X₀ W) (hχ0 : χ ≠ 0)
-    (χ' : (X₀.baseChange κ).toAffine.Point →+ (W'.baseChange κ).toAffine.Point)
-    (hχ' : χ' ∈ WeierstrassCurve.rationalHomSet κ X₀ W') (hχ'0 : χ' ≠ 0) (hj : W.j = W'.j) :
-    ∃ c : (ℍ[ℚ, a, b])ˣ,
-      θ '' (WeierstrassCurve.kernelIdealSet κ X₀ W' χ') =
-        (· * (c : ℍ[ℚ, a, b])) '' (θ '' (WeierstrassCurve.kernelIdealSet κ X₀ W χ)) :=
-  exists_units_image_kernelIdealSet_eq_image_mul_of_exists_variableChange q' X₀ hss a b ha hb θ hθ W W' χ hχ hχ0 χ' hχ'
-    hχ'0 (WeierstrassCurve.exists_variableChange_of_j_eq W W' hj)
-
-theorem j_eq_of_exists_variableChange {κ : Type} [Field κ] (W W' : WeierstrassCurve κ) [W.IsElliptic] [W'.IsElliptic]
-    (hW : ∃ γ : WeierstrassCurve.VariableChange κ, γ • W = W') : W.j = W'.j := by
-  obtain ⟨γ, rfl⟩ := hW
-  exact (W.variableChange_j γ).symm
-
 end JForm
 
 end CerednikDrinfeld.K2aOfVariableChange

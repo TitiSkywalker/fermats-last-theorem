@@ -154,9 +154,6 @@ variable [Fact (CuspForm.HasIntegralStructure M' 2)]
 noncomputable def eL' : CuspForm.heckeAlgebra M' 2 S ≃+* CuspForm.heckeLatticeAlgebra M' S :=
   RingEquiv.ofBijective (CuspForm.latticeRestrictHom M' S) (CuspForm.latticeRestrictHom_bijective M' S Fact.out)
 
-theorem eL'_apply (t : CuspForm.heckeAlgebra M' 2 S) :
-    (eL' t : CuspForm.heckeLatticeAlgebra M' S) = CuspForm.latticeRestrictHom M' S t := rfl
-
 noncomputable def φL (hMM' : M ∣ M') (hS : ∀ q : ℕ, q.Prime → q ∣ M' → q ∈ S) :
     CuspForm.heckeLatticeAlgebra M' S →+* CuspForm.heckeLatticeAlgebra M S :=
   ((CuspForm.latticeRestrictHom M S).toRingHom.comp (φ hMM' hS)).comp
@@ -180,11 +177,6 @@ variable (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 
 noncomputable def Φ (hMM' : M ∣ M') (hS : ∀ q : ℕ, q.Prime → q ∣ M' → q ∈ S) :
     CuspForm.heckeBaseAlgebra M' S 𝒪 →ₐ[𝒪] CuspForm.heckeBaseAlgebra M S 𝒪 :=
   Algebra.TensorProduct.map (AlgHom.id 𝒪 𝒪) (φL hMM' hS).toIntAlgHom
-
-theorem Φ_tmul (hMM' : M ∣ M') (hS : ∀ q : ℕ, q.Prime → q ∣ M' → q ∈ S)
-    (a : 𝒪) (u : CuspForm.heckeLatticeAlgebra M' S) :
-    Φ 𝒪 hMM' hS (a ⊗ₜ[ℤ] u : 𝒪 ⊗[ℤ] ↥(CuspForm.heckeLatticeAlgebra M' S)) =
-      (a ⊗ₜ[ℤ] φL hMM' hS u : 𝒪 ⊗[ℤ] ↥(CuspForm.heckeLatticeAlgebra M S)) := rfl
 
 theorem Φ_latticeBaseChange (hMM' : M ∣ M') (hS : ∀ q : ℕ, q.Prime → q ∣ M' → q ∈ S)
     (x : 𝒪 ⊗[ℤ] ↥(CuspForm.heckeAlgebra M' 2 S)) :

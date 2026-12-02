@@ -22,16 +22,6 @@ theorem resultant_sub_mem_span (G₁ G₂ F : ℤ_[p][X]) (m k L : ℕ)
   rw [coeff_map, coeff_map, ← RingHom.sub_mem_ker_iff, PadicInt.ker_toZModPow]
   exact h i
 
-theorem resultant_sub_mem_span_right (G F₁ F₂ : ℤ_[p][X]) (m k L : ℕ)
-    (h : ∀ i, F₁.coeff i - F₂.coeff i ∈ Ideal.span {(p : ℤ_[p]) ^ L}) :
-    resultant G F₁ m k - resultant G F₂ m k ∈ Ideal.span {(p : ℤ_[p]) ^ L} := by
-  rw [← PadicInt.ker_toZModPow, RingHom.sub_mem_ker_iff, ← resultant_map_map,
-    ← resultant_map_map]
-  congr 1
-  ext i
-  rw [coeff_map, coeff_map, ← RingHom.sub_mem_ker_iff, PadicInt.ker_toZModPow]
-  exact h i
-
 theorem norm_eq_of_sub_mem_span {x y : ℤ_[p]} {L : ℕ}
     (h : x - y ∈ Ideal.span {(p : ℤ_[p]) ^ L}) (hy : (p : ℝ) ^ (-(L : ℤ)) < ‖y‖) :
     ‖x‖ = ‖y‖ := by
@@ -309,26 +299,6 @@ theorem eq_of_forall_norm_resultant_eq (P Q : ℤ_[p][X]) (hP : P.Monic) (hQ : Q
         ‖resultant (G.map (Int.castRingHom ℤ_[p])) Q‖) : P = Q :=
   eq_of_forall_multiplicity_eq P.natDegree P Q rfl hP hQ
     (fun π hπ hπp hm => multiplicity_eq P Q hP hQ h π hπ hπp hm)
-
-theorem eq_of_forall_norm_resultant_eq' (P Q : ℤ_[p][X]) (hP : P.Monic) (hQ : Q.Monic)
-    (h : ∀ G : ℤ[X], G.Monic →
-      ‖resultant P (G.map (Int.castRingHom ℤ_[p]))‖ =
-        ‖resultant Q (G.map (Int.castRingHom ℤ_[p]))‖) : P = Q := by
-  refine eq_of_forall_norm_resultant_eq P Q hP hQ fun G hG => ?_
-  have e := h G hG
-  have h1 : ‖resultant (G.map (Int.castRingHom ℤ_[p])) P‖ =
-      ‖resultant P (G.map (Int.castRingHom ℤ_[p]))‖ := by
-    rw [resultant_comm, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
-  have h2 : ‖resultant (G.map (Int.castRingHom ℤ_[p])) Q‖ =
-      ‖resultant Q (G.map (Int.castRingHom ℤ_[p]))‖ := by
-    rw [resultant_comm, norm_mul, norm_pow, norm_neg, norm_one, one_pow, one_mul]
-  rw [h1, h2, e]
-
-theorem eq_of_forall_norm_resultant_eq_all (P Q : ℤ_[p][X]) (hP : P.Monic) (hQ : Q.Monic)
-    (h : ∀ G : ℤ[X],
-      ‖resultant (G.map (Int.castRingHom ℤ_[p])) P‖ =
-        ‖resultant (G.map (Int.castRingHom ℤ_[p])) Q‖) : P = Q :=
-  eq_of_forall_norm_resultant_eq P Q hP hQ fun G _ => h G
 
 end P2mResNorm
 

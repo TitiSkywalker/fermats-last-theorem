@@ -136,8 +136,6 @@ noncomputable def ι01 : ((𝒱.pullback c A).cover (pullback.snd c (specMap R A
 
 theorem map0_eq (x) : (dualNumberThickening A 𝒱 c).map0 x = ι0 c A 𝒱 x := rfl
 theorem map1_eq (x) : (dualNumberThickening A 𝒱 c).map1 x = ι1 c A 𝒱 x := rfl
-theorem map01_eq (x) : (dualNumberThickening A 𝒱 c).map01 x = ι01 c A 𝒱 x := rfl
-
 theorem oneAddEpsMul_eq (f) : oneAddEpsMul A 𝒱 c f =
     ι01 c A 𝒱 1 + algebraMap (DualNumber A) _ DualNumber.eps * ι01 c A 𝒱 f := by
   rw [map_one]; rfl
@@ -176,19 +174,6 @@ def IsSystem (M : RigKerDualNumber.Carrier c ε A)
       (show Γ(Limits.pullback c (specMap R (DualNumber A)),
           (𝒱.pullback c (DualNumber A)).U0 ⊓ (𝒱.pullback c (DualNumber A)).U1) from oneAddEpsMul A 𝒱 c f) •
         M.1.L.presheaf.map (homOfLE inf_le_left).op e₀
-
-theorem res_U0_eq (v : Γ(Limits.pullback c (specMap R (DualNumber A)), (𝒱.pullback c (DualNumber A)).U0)) :
-    (Limits.pullback c (specMap R (DualNumber A))).presheaf.map
-      (homOfLE (inf_le_left : (𝒱.pullback c (DualNumber A)).U0 ⊓ (𝒱.pullback c (DualNumber A)).U1 ≤ _)).op v =
-    (show Γ(Limits.pullback c (specMap R (DualNumber A)),
-        (𝒱.pullback c (DualNumber A)).U0 ⊓ (𝒱.pullback c (DualNumber A)).U1) from
-      ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).ρ0 v) := rfl
-theorem res_U1_eq (v : Γ(Limits.pullback c (specMap R (DualNumber A)), (𝒱.pullback c (DualNumber A)).U1)) :
-    (Limits.pullback c (specMap R (DualNumber A))).presheaf.map
-      (homOfLE (inf_le_right : (𝒱.pullback c (DualNumber A)).U0 ⊓ (𝒱.pullback c (DualNumber A)).U1 ≤ _)).op v =
-    (show Γ(Limits.pullback c (specMap R (DualNumber A)),
-        (𝒱.pullback c (DualNumber A)).U0 ⊓ (𝒱.pullback c (DualNumber A)).U1) from
-      ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).ρ1 v) := rfl
 
 theorem ρ0_split (a b : ((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).A0) :
     ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).ρ0

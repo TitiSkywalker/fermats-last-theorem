@@ -27,21 +27,6 @@ p2m_export "ModularCurve.DRModelPackage" "crossing_card comp_jointly_surjective 
 namespace SpecialFibreMax
 p2m_open "ModularCurve.DRModelPackage ModularCurve"
 
-theorem surjective_fst_of_mem_range {C Z : Scheme} [IrreducibleSpace C] (i₁ i₂ : C ⟶ Z) [IsClosedImmersion i₂]
-    (h : i₁.base (genericPoint C) ∈ Set.range ⇑i₂.base) :
-    Function.Surjective ⇑(pullback.fst i₁ i₂).base := by
-  have hsub : Set.range ⇑i₁.base ⊆ Set.range ⇑i₂.base := by
-    have h1 : Set.range ⇑i₁.base = ⇑i₁.base '' closure {genericPoint C} := by
-      rw [genericPoint_closure, Set.image_univ]
-    rw [h1]
-    refine (image_closure_subset_closure_image i₁.base.hom.continuous).trans ?_
-    rw [Set.image_singleton]
-    exact closure_minimal (Set.singleton_subset_iff.mpr h) i₂.isClosedEmbedding.isClosed_range
-  intro c
-  obtain ⟨c', hc'⟩ := hsub ⟨c, rfl⟩
-  obtain ⟨z, hz, -⟩ := Scheme.Pullback.exists_preimage_pullback (f := i₁) (g := i₂) c c' hc'.symm
-  exact ⟨z, hz⟩
-
 theorem surjective_snd_of_mem_range {C Z : Scheme} [IrreducibleSpace C] (i₁ i₂ : C ⟶ Z) [IsClosedImmersion i₁]
     (h : i₂.base (genericPoint C) ∈ Set.range ⇑i₁.base) :
     Function.Surjective ⇑(pullback.snd i₁ i₂).base := by
@@ -75,28 +60,10 @@ theorem not_surjective_of_crossing (f : ↥(pullback (𝔛.compInf κ) (𝔛.com
   haveI : Nonempty ↥(ssJSet p κ) := (ssJSet_nonempty (q := p) (k := κ)).to_subtype
   exact Nat.card_ne_zero.mpr ⟨inferInstance, inferInstance⟩ h0
 
-theorem compInf_genericPoint_notMem_range_compZero :
-    (𝔛.compInf κ).base (genericPoint ↥(𝔛.ratModel κ).C) ∉ Set.range ⇑(𝔛.compZero κ).base := fun h =>
-  haveI := 𝔛.compZero_isClosedImmersion κ
-  not_surjective_of_crossing p 𝔛 κ _ (surjective_fst_of_mem_range _ _ h)
-
 theorem compZero_genericPoint_notMem_range_compInf :
     (𝔛.compZero κ).base (genericPoint ↥(𝔛.ratModel κ).C) ∉ Set.range ⇑(𝔛.compInf κ).base := fun h =>
   haveI := 𝔛.compInf_isClosedImmersion κ
   not_surjective_of_crossing p 𝔛 κ _ (surjective_snd_of_mem_range _ _ h)
-
-theorem eq_of_specializes_compInf_genericPoint (z : ↥(pullback (DRModel.toBase p)
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))))
-    (hz : z ⤳ (𝔛.compInf κ).base (genericPoint ↥(𝔛.ratModel κ).C)) :
-    z = (𝔛.compInf κ).base (genericPoint ↥(𝔛.ratModel κ).C) := by
-  haveI := 𝔛.compInf_isClosedImmersion κ
-  haveI := 𝔛.compZero_isClosedImmersion κ
-  rcases 𝔛.comp_jointly_surjective κ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · have hc : c ⤳ genericPoint ↥(𝔛.ratModel κ).C :=
-      (𝔛.compInf κ).isClosedEmbedding.isInducing.specializes_iff.mp hz
-    rw [(hc.antisymm (genericPoint_specializes c)).eq]
-  · exact absurd (hz.mem_closed (𝔛.compZero κ).isClosedEmbedding.isClosed_range ⟨c, rfl⟩)
-      (compInf_genericPoint_notMem_range_compZero p 𝔛 κ)
 
 theorem eq_of_specializes_compZero_genericPoint (z : ↥(pullback (DRModel.toBase p)
       (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))))
@@ -234,16 +201,6 @@ theorem eq_of_specializes_aux (i : (𝔛.ratModel κ).C ⟶ pullback (DRModel.to
   rw [← hgz, hi z hz]
 
 include hϖ in
-
-theorem eq_of_specializes_compInf
-    (y : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (hy : y ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens))
-    (h : y ⤳ (𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C)) :
-    y = (𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) :=
-  eq_of_specializes_aux p 𝔛 O hϖ κ toκ _ (eq_of_specializes_compInf_genericPoint p 𝔛 κ) y hy h
-
-include hϖ in
 theorem eq_of_specializes_compZero
     (y : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
     (hy : y ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
@@ -276,82 +233,12 @@ theorem exists_baseChangeMap_eq
   rw [baseChangeMap_eq_comp p O hϖ κ toκ]
   rfl
 
-include hϖ in
-
-theorem specializes_or_specializes
-    (y : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (hy : y ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens)) :
-    (𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ⤳ y ∨
-    (𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ⤳ y := by
-  obtain ⟨z, rfl⟩ := exists_baseChangeMap_eq p O hϖ κ toκ y hy
-  rcases 𝔛.comp_jointly_surjective κ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · left
-    exact ((genericPoint_specializes c).map (𝔛.compInf κ).base.hom.continuous).map
-      (DRModel.baseChangeMap toκ).base.hom.continuous
-  · right
-    exact ((genericPoint_specializes c).map (𝔛.compZero κ).base.hom.continuous).map
-      (DRModel.baseChangeMap toκ).base.hom.continuous
-
 end Coverage
 
 section StrictMeet
 variable (p : ℕ) [Fact p.Prime] (𝔛 : DRModelPackage p) (O : Type) [CommRing O] [IsLocalRing O]
   (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
   (κ : Type) [Field κ] [CharP κ p] [IsAlgClosed κ] (toκ : O →+* κ)
-
-omit [IsLocalRing O] in
-
-theorem specializes_of_mem_closure_range (i : (𝔛.ratModel κ).C ⟶ pullback (DRModel.toBase p)
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ))))
-    (x : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (hx : x ∈ closure (Set.range ⇑(i ≫ DRModel.baseChangeMap toκ).base)) :
-    (i ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ⤳ x := by
-  rw [specializes_iff_mem_closure]
-  refine closure_minimal ?_ isClosed_closure hx
-  rintro _ ⟨c, rfl⟩
-  exact specializes_iff_mem_closure.mp
-    ((genericPoint_specializes c).map (i ≫ DRModel.baseChangeMap toκ).base.hom.continuous)
-
-include hϖ in
-
-theorem mem_range_compInf_of_specializes
-    (hne : (𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ≠
-      (𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C))
-    (z : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))))
-    (hz : (DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)).base ((𝔛.compInf κ).base (genericPoint ↥(𝔛.ratModel κ).C)) ⤳
-      (DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)).base z) :
-    z ∈ Set.range ⇑(𝔛.compInf κ).base := by
-  haveI : Flat (DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)) := flat_baseChangeMap_ι p O hϖ κ toκ
-  haveI := 𝔛.compInf_isClosedImmersion κ
-  haveI := 𝔛.compZero_isClosedImmersion κ
-  obtain ⟨z₁, hz₁, hgz₁⟩ := Flat.generalizingMap (DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)) hz
-  rcases 𝔛.comp_jointly_surjective κ z₁ with ⟨c, hc⟩ | ⟨c, hc⟩
-  · exact hz₁.mem_closed (𝔛.compInf κ).isClosedEmbedding.isClosed_range ⟨c, hc⟩
-  ·
-    exfalso
-    apply hne
-    symm
-    have hV : (𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ∉
-        (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-          (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens) :=
-      ModularCurve.DRModel.baseChangeMap_apply_notMem_preimage_basicOpen p O κ toκ _
-    refine eq_of_specializes_compInf p 𝔛 O hϖ κ toκ _ hV ?_
-
-    have h1 : (𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ⤳
-        (DRModel.baseChangeMap toκ).base z₁ := by
-      rw [← hc]
-      exact (genericPoint_specializes c).map (𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base.hom.continuous
-    have h2 : (DRModel.baseChangeMap toκ).base z₁ =
-        (𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) := by
-      rw [baseChangeMap_eq_comp p O hϖ κ toκ]
-      change (DRModel.baseChangeMap (IsLocalRing.residue O)).base
-          ((DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)).base z₁) =
-        (DRModel.baseChangeMap (IsLocalRing.residue O)).base
-          ((DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)).base ((𝔛.compInf κ).base _))
-      rw [hgz₁]
-    rw [← h2]
-    exact h1
 
 include hϖ in
 theorem mem_range_compZero_of_specializes
@@ -427,27 +314,6 @@ theorem specializes_baseChangeMap_ι_of_specializes
   change (DRModel.baseChangeMap (p := p) (IsLocalRing.residue O)).base ((DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)).base w) ⤳
     (DRModel.baseChangeMap (p := p) (IsLocalRing.residue O)).base ((DRModel.baseChangeMap (p := p) (ι p O hϖ κ toκ)).base z) at h
   exact ((DRModel.baseChangeMap (p := p) (IsLocalRing.residue O)).isClosedEmbedding.isInducing.specializes_iff).mp h
-
-include hϖ in
-
-theorem range_compInf_eq_closure :
-    Set.range ⇑(𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base =
-      closure {(𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C)} := by
-  apply le_antisymm (range_subset_closure_singleton p 𝔛 O κ toκ _)
-  intro y hy
-  have hspec : (𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel κ).C) ⤳ y :=
-    specializes_iff_mem_closure.mpr hy
-
-  have hyV : y ∉ (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens) := fun hyD =>
-    ModularCurve.DRModel.baseChangeMap_apply_notMem_preimage_basicOpen p O κ toκ _ (hspec.mem_open (TopologicalSpace.Opens.isOpen _) hyD)
-  obtain ⟨z, rfl⟩ := exists_baseChangeMap_eq p O hϖ κ toκ y hyV
-  have hne := ModularCurve.DRModelPackage.baseChangeMap_compInf_genericPoint_ne_baseChangeMap_compZero_genericPoint
-    p 𝔛 O hϖ κ toκ
-  have hz := mem_range_compInf_of_specializes p 𝔛 O hϖ κ toκ hne z
-    (specializes_baseChangeMap_ι_of_specializes p O hϖ κ toκ _ _ hspec)
-  obtain ⟨c, rfl⟩ := hz
-  exact ⟨c, rfl⟩
 
 include hϖ in
 

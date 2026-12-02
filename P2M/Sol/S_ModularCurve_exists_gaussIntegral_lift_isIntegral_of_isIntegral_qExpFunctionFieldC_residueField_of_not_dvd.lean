@@ -50,24 +50,6 @@ section CoeffMap
 
 variable {K K' : Type*} [Field K] [Field K'] (φ : K →+* K')
 
-theorem coeffMap_algebraMap' (c : K) :
-    coeffMap φ (algebraMap K (LaurentSeries K) c) = algebraMap K' (LaurentSeries K') (φ c) := by
-  rw [algebraMap_laurentSeries_eq_single, coeffMap_single, algebraMap_laurentSeries_eq_single]
-
-theorem eval₂_coeffMap (t y : LaurentSeries K) (P : Polynomial (Polynomial K))
-    (hP : Polynomial.eval₂ (Polynomial.eval₂RingHom (algebraMap K (LaurentSeries K)) t) y P = 0) :
-    Polynomial.eval₂ (Polynomial.eval₂RingHom (algebraMap K' (LaurentSeries K')) (coeffMap φ t))
-      (coeffMap φ y) (P.map (Polynomial.mapRingHom φ)) = 0 := by
-  have hcomp : (coeffMap φ).comp (Polynomial.eval₂RingHom (algebraMap K (LaurentSeries K)) t) =
-      (Polynomial.eval₂RingHom (algebraMap K' (LaurentSeries K')) (coeffMap φ t)).comp
-        (Polynomial.mapRingHom φ) := by
-    refine Polynomial.ringHom_ext (fun c => ?_) ?_
-    · simp [coeffMap_algebraMap']
-    · simp
-  have := congrArg (coeffMap φ) hP
-  rw [map_zero, Polynomial.hom_eval₂, hcomp] at this
-  rwa [Polynomial.eval₂_map]
-
 end CoeffMap
 
 section Adjoin
@@ -234,13 +216,6 @@ theorem exists_monic_over_A_of_isIntegral_adjoin (R : RegularProlongation A F Fb
   exact ⟨p, hpm, hp⟩
 
 end Chart
-
-theorem finrank_adjoin_transport {K : Type*} [Field K]
-    {E₁ E₂ : IntermediateField K (LaurentSeries K)} (h : E₁ = E₂) (z : LaurentSeries K)
-    (hz₁ : z ∈ E₁) (hz₂ : z ∈ E₂) :
-    Module.finrank (IntermediateField.adjoin K ({⟨z, hz₁⟩} : Set E₁)) E₁ =
-      Module.finrank (IntermediateField.adjoin K ({⟨z, hz₂⟩} : Set E₂)) E₂ := by
-  subst h; rfl
 
 theorem eval₂_push {K : Type*} [Field K] (A : ValuationSubring K)
     (E : IntermediateField K (LaurentSeries K)) (t g : E) (p : Polynomial (Polynomial A))

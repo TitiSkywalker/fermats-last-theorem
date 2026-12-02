@@ -66,10 +66,6 @@ theorem Gamma_le_Gamma1 : CongruenceSubgroup.Gamma M ≤ Gamma1 M := by
 theorem conj_T_zpow_mem (β : SL(2, ℤ)) : β * ModularGroup.T ^ (M : ℤ) * β⁻¹ ∈ CohCarrier.GammaH M H :=
   Gamma1_le_GammaH M H (Gamma_le_Gamma1 M ((Gamma_normal M).conj_mem _ (T_zpow_mem_Gamma M) β))
 
-theorem coeGL_mul (β γ : SL(2, ℤ)) :
-    ((β * γ : SL(2, ℤ)) : GL (Fin 2) ℝ) = (β : GL (Fin 2) ℝ) * (γ : GL (Fin 2) ℝ) :=
-  map_mul (Matrix.SpecialLinearGroup.mapGL ℝ) β γ
-
 end Groups
 
 section Analytic
@@ -107,12 +103,6 @@ theorem periodic_slash (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) :
     (natCast_mem_strictPeriods_conj (M := M) (H := H) β)
   rwa [SlashInvariantForm.coe_translate] at this
 
-theorem hasSum_slash (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) (τ : ℍ) :
-    HasSum (fun n : ℕ => (qExpansion (M : ℝ) ((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ))).coeff n •
-      Periodic.qParam (M : ℝ) τ ^ n) (((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ)) τ) :=
-  hasSum_qExpansion natCast_pos (periodic_slash f β) (mdifferentiable_slash f β)
-    (isBoundedAtImInfty_slash f β) τ
-
 theorem analyticAt_cuspFunction_slash (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) :
     AnalyticAt ℂ (cuspFunction (M : ℝ) ((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ))) 0 :=
   analyticAt_cuspFunction_zero natCast_pos (periodic_slash f β) (mdifferentiable_slash f β)
@@ -141,81 +131,6 @@ theorem coeff_qg_eq_of_hasSum (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) 
       (((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ)) τ)) (n : ℕ) :
     (qg β f).coeff n = c n :=
   (qExpansion_coeff_unique' natCast_pos (analyticAt_cuspFunction_slash f β) hc n).symm
-
-theorem qParam_vadd (t : ℝ) (τ : ℍ) :
-    Periodic.qParam (M : ℝ) (((t +ᵥ τ : ℍ) : ℂ)) =
-      Complex.exp (2 * π * Complex.I * t / M) * Periodic.qParam (M : ℝ) τ := by
-  simp only [Periodic.qParam, UpperHalfPlane.coe_vadd]
-  rw [← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
-theorem coeff_qg_of_coe_eq_smul {k' : ℤ} (f' : ModularForm Γᴳ(M, H) k') (f : ModularForm Γᴳ(M, H) k)
-    (c : ℂ) (δ : SL(2, ℤ)) (hk : k' = k)
-    (hf' : (⇑f' : ℍ → ℂ) = c • ((⇑f : ℍ → ℂ) ∣[k] (δ : GL (Fin 2) ℝ))) (β : SL(2, ℤ)) (n : ℕ) :
-    (qg β f').coeff n = c * (qg (δ * β) f).coeff n := by
-  subst hk
-  apply coeff_qg_eq_of_hasSum
-  intro τ
-  have happ : ((⇑f' : ℍ → ℂ) ∣[k'] (β : GL (Fin 2) ℝ)) τ =
-      c * ((⇑f : ℍ → ℂ) ∣[k'] ((δ * β : SL(2, ℤ)) : GL (Fin 2) ℝ)) τ := by
-    rw [hf']
-    have h1 : ((c • ((⇑f : ℍ → ℂ) ∣[k'] (δ : GL (Fin 2) ℝ))) ∣[k'] (β : GL (Fin 2) ℝ)) =
-        c • (((⇑f : ℍ → ℂ) ∣[k'] (δ : GL (Fin 2) ℝ)) ∣[k'] (β : GL (Fin 2) ℝ)) :=
-      ModularForm.SL_smul_slash k' β _ c
-    rw [h1, coeGL_mul, SlashAction.slash_mul, Pi.smul_apply, smul_eq_mul]
-  rw [happ]
-  have := (hasSum_slash f (δ * β) τ).mul_left c
-  convert this using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
-  funext m
-  simp only [qg, smul_eq_mul]; ring
-
-theorem coeff_qg_mul_T_zpow (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) (j : ℤ) (n : ℕ) :
-    (qg (β * ModularGroup.T ^ j) f).coeff n =
-      Complex.exp (2 * π * Complex.I * j / M) ^ n * (qg β f).coeff n := by
-  apply coeff_qg_eq_of_hasSum
-  intro τ
-  have happ : ((⇑f : ℍ → ℂ) ∣[k] ((β * ModularGroup.T ^ j : SL(2, ℤ)) : GL (Fin 2) ℝ)) τ =
-      ((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ)) ((j : ℝ) +ᵥ τ) := by
-    rw [coeGL_mul, SlashAction.slash_mul]
-    set φ : ℍ → ℂ := (⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ) with hφ
-    have h1 : (φ ∣[k] ((ModularGroup.T ^ j : SL(2, ℤ)) : GL (Fin 2) ℝ)) τ =
-        (φ ∣[k] (ModularGroup.T ^ j : SL(2, ℤ))) τ := rfl
-    rw [h1, ModularForm.SL_slash_apply, UpperHalfPlane.modular_T_zpow_smul]
-    have hden : UpperHalfPlane.denom (ModularGroup.T ^ j : SL(2, ℤ)) τ = 1 := by
-      rw [ModularGroup.denom_apply]
-      simp only [ModularGroup.coe_T_zpow]
-      simp
-    rw [hden, one_zpow, mul_one]
-  rw [happ]
-  have := hasSum_slash f β ((j : ℝ) +ᵥ τ)
-  convert this using 1
-  funext m
-  rw [qParam_vadd, mul_pow, smul_eq_mul, smul_eq_mul]
-  simp only [qg]
-  push_cast
-  ring
-
-theorem coeff_qg_mul_neg_one (f : ModularForm Γᴳ(M, H) k) (β : SL(2, ℤ)) (n : ℕ) :
-    (qg (β * (-1)) f).coeff n = (-1 : ℂ) ^ (-k) * (qg β f).coeff n := by
-  apply coeff_qg_eq_of_hasSum
-  intro τ
-  have happ : ((⇑f : ℍ → ℂ) ∣[k] ((β * (-1) : SL(2, ℤ)) : GL (Fin 2) ℝ)) τ =
-      (-1 : ℂ) ^ (-k) * ((⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ)) τ := by
-    rw [coeGL_mul, SlashAction.slash_mul]
-    set φ : ℍ → ℂ := (⇑f : ℍ → ℂ) ∣[k] (β : GL (Fin 2) ℝ) with hφ
-    have h1 : (φ ∣[k] (((-1 : SL(2, ℤ))) : GL (Fin 2) ℝ)) τ = (φ ∣[k] (-1 : SL(2, ℤ))) τ := rfl
-    rw [h1, ModularForm.SL_slash_apply, ModularGroup.SL_neg_smul, one_smul]
-    have hden : UpperHalfPlane.denom (-1 : SL(2, ℤ)) τ = -1 := by
-      rw [ModularGroup.denom_apply]
-      simp
-    rw [hden, mul_comm]
-  rw [happ]
-  have := (hasSum_slash f β τ).mul_left ((-1 : ℂ) ^ (-k))
-  convert this using 1 <;> first | (with_reducible_and_instances rfl) | rfl | skip
-  funext m
-  simp only [qg, smul_eq_mul]; ring
 
 theorem qParam_one_eq_pow (τ : ℍ) : Periodic.qParam 1 τ = Periodic.qParam (M : ℝ) τ ^ M := by
   simp only [Periodic.qParam]
@@ -689,10 +604,6 @@ def liftI (P : PowerSeries ℂ) (h : ∀ n, IsIntegral ℤ (P.coeff n)) : PowerS
 theorem map_val_liftI (P : PowerSeries ℂ) (h : ∀ n, IsIntegral ℤ (P.coeff n)) :
     (liftI P h).map (algebraMap ℤ̄ ℂ) = P := by
   ext n; rw [PowerSeries.coeff_map, liftI, PowerSeries.coeff_mk]; rfl
-
-theorem coeff_liftI (P : PowerSeries ℂ) (h : ∀ n, IsIntegral ℤ (P.coeff n)) (n : ℕ) :
-    ((PowerSeries.coeff n (liftI P h) : ℤ̄) : ℂ) = P.coeff n := by
-  rw [liftI, PowerSeries.coeff_mk]
 
 end Lifts
 

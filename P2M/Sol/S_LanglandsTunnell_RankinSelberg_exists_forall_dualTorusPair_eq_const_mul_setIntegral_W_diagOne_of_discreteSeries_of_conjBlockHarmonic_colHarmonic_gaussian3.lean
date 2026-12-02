@@ -154,11 +154,6 @@ theorem Sg_measurable (a₀ : ZMod 2) : Measurable (Sg a₀) := by
     rw [h]
     exact Measurable.ite measurableSet_Ioi measurable_const (Measurable.ite measurableSet_Iio measurable_const measurable_const)
 
-theorem Sg_norm_le (a₀ : ZMod 2) (y : ℝ) : ‖Sg a₀ y‖ ≤ 1 := by
-  unfold Sg; split_ifs
-  · simp
-  · rw [sign_apply]; split_ifs <;> simp
-
 theorem Sg_neg_one (a₀ : ZMod 2) : Sg a₀ (-1) = (-1 : ℂ) ^ a₀.val := by
   unfold Sg
   have key : ∀ b : ZMod 2, b = 0 ∨ b = 1 := by decide
@@ -168,11 +163,6 @@ theorem Sg_neg_one (a₀ : ZMod 2) : Sg a₀ (-1) = (-1 : ℂ) ^ a₀.val := by
     rw [if_neg (by decide), show ((1 : ZMod 2)).val = 1 from rfl, pow_one, sign_neg (by norm_num : (-1:ℝ) < 0)]
     push_cast
     simp
-
-theorem Sg_one (a₀ : ZMod 2) : Sg a₀ 1 = 1 := by
-  unfold Sg; split_ifs
-  · rfl
-  · rw [sign_pos (by norm_num : (0:ℝ) < 1)]; push_cast; simp
 
 theorem measurable_bracketAvg (m : ℕ) :
     Measurable (fun c : ℝ => ∫ z : ℝ, (((c : ℝ) : ℂ) + Complex.I * (z : ℂ)) ^ m * (Real.exp (-(Real.pi * z ^ 2)) : ℂ)) := by

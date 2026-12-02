@@ -29,19 +29,10 @@ def vBranchEmb : Unit ↪ Fin 2 :=
 
 @[scoped simp] theorem vBranchEmb_apply (x : Unit) : vBranchEmb x = 0 := rfl
 
-theorem zero_notMem_range_uBranchEmb : (0 : Fin 2) ∉ Set.range uBranchEmb := by
-  rintro ⟨x, hx⟩
-  rw [uBranchEmb_apply] at hx
-  exact absurd hx (by decide)
-
 theorem one_notMem_range_vBranchEmb : (1 : Fin 2) ∉ Set.range vBranchEmb := by
   rintro ⟨x, hx⟩
   rw [vBranchEmb_apply] at hx
   exact absurd hx (by decide)
-
-theorem uBranchEmb_cover : ∀ j : Fin 2, j ≠ 0 → j = uBranchEmb () := by decide
-
-theorem vBranchEmb_cover : ∀ j : Fin 2, j ≠ 1 → j = vBranchEmb () := by decide
 
 def killVarHom (e : Unit ↪ Fin 2) : MvPowerSeries (Fin 2) W →+* MvPowerSeries Unit W :=
   (MvPowerSeries.killCompl e).toRingHom
@@ -60,30 +51,6 @@ theorem killVarHom_X_kill (e : Unit ↪ Fin 2) {t : Fin 2} (ht : t ∉ Set.range
 theorem killVarHom_C (e : Unit ↪ Fin 2) (w : W) :
     killVarHom e (MvPowerSeries.C w) = PowerSeries.C w :=
   MvPowerSeries.killCompl_C w
-
-theorem killVarHom_surjective (e : Unit ↪ Fin 2) :
-    Function.Surjective (killVarHom (W := W) e) := fun q =>
-  ⟨MvPowerSeries.rename (⇑e) q, MvPowerSeries.killCompl_rename_app q⟩
-
-theorem ker_killVarHom (e : Unit ↪ Fin 2) (t : Fin 2) (ht : t ∉ Set.range e)
-    (hcover : ∀ j : Fin 2, j ≠ t → j = e ()) :
-    RingHom.ker (killVarHom (W := W) e) =
-      Ideal.span {(MvPowerSeries.X t : MvPowerSeries (Fin 2) W)} := by
-  refine le_antisymm (fun φ hφ => ?_) ?_
-  · rw [RingHom.mem_ker] at hφ
-    have hφ' : MvPowerSeries.killCompl e φ = 0 := hφ
-    rw [Ideal.mem_span_singleton, MvPowerSeries.X_dvd_iff]
-    intro m hm
-    have hne : e () ≠ t := fun h => ht (h ▸ Set.mem_range_self ())
-    have hm_eq : m = Finsupp.embDomain e (Finsupp.single () (m (e ()))) := by
-      rw [Finsupp.embDomain_single]
-      ext j
-      rcases eq_or_ne j t with hj | hj
-      · rw [hj, hm, Finsupp.single_eq_of_ne' hne]
-      · rw [hcover j hj, Finsupp.single_eq_same]
-    rw [hm_eq, ← MvPowerSeries.coeff_killCompl, hφ', map_zero]
-  · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker]
-    exact killVarHom_X_kill e ht
 
 end KillVariable
 
@@ -155,11 +122,6 @@ theorem killVarHom_vBranchEmb_subst_sAmbient (f : PowerSeries W) :
     MvPowerSeries.map_id]
   rfl
 
-theorem subst_sAmbient_injective :
-    Function.Injective fun f : PowerSeries W => PowerSeries.subst (sAmbient W) f :=
-  Function.LeftInverse.injective (g := killVarHom vBranchEmb)
-    (killVarHom_vBranchEmb_subst_sAmbient W)
-
 end AmbientRetraction
 
 section ModPiIteration
@@ -183,43 +145,6 @@ theorem exists_C_mul_of_chartHom_eq_zero {π : W} {f : PowerSeries W}
   refine ⟨-(killVarHom vBranchEmb g), ?_⟩
   rw [← h1]
   ring
-
-theorem exists_pow_C_mul_of_chartHom_eq_zero {π : W}
-    (hcancel : const π π ∈ nonZeroDivisors (UVCrossingModel W π))
-    {f : PowerSeries W} (hf : chartHom π f = 0) (n : ℕ) :
-    ∃ g : PowerSeries W, f = PowerSeries.C π ^ n * g ∧ chartHom π g = 0 := by
-  induction n with
-  | zero => exact ⟨f, by rw [pow_zero, one_mul], hf⟩
-  | succ n ih =>
-    obtain ⟨g, hg, hg0⟩ := ih
-    obtain ⟨g₁, hg₁⟩ := exists_C_mul_of_chartHom_eq_zero hg0
-    refine ⟨g₁, by rw [hg, hg₁, pow_succ]; ring, ?_⟩
-    have h2 : chartHom π g₁ * const π π = 0 := by
-      rw [mul_comm, ← chartHom_C, ← map_mul, ← hg₁, hg0]
-    exact (mem_nonZeroDivisors_iff.mp hcancel).2 _ h2
-
-theorem pow_dvd_coeff_of_chartHom_eq_zero {π : W}
-    (hcancel : const π π ∈ nonZeroDivisors (UVCrossingModel W π))
-    {f : PowerSeries W} (hf : chartHom π f = 0) (n m : ℕ) :
-    π ^ n ∣ PowerSeries.coeff m f := by
-  obtain ⟨g, hg, -⟩ := exists_pow_C_mul_of_chartHom_eq_zero hcancel hf n
-  rw [hg, ← map_pow, PowerSeries.coeff_C_mul]
-  exact dvd_mul_right _ _
-
-theorem chartHom_injective_of_forall_pow_dvd {π : W}
-    (hcancel : const π π ∈ nonZeroDivisors (UVCrossingModel W π))
-    (hsep : ∀ x : W, (∀ n : ℕ, π ^ n ∣ x) → x = 0) :
-    Function.Injective (chartHom π) := by
-  refine (injective_iff_map_eq_zero _).mpr fun f hf => ?_
-  refine PowerSeries.ext fun m => ?_
-  rw [map_zero]
-  exact hsep _ fun n => pow_dvd_coeff_of_chartHom_eq_zero hcancel hf n m
-
-theorem chartHom_zero_injective :
-    Function.Injective (chartHom (0 : W)) := by
-  refine (injective_iff_map_eq_zero _).mpr fun f hf => ?_
-  obtain ⟨g, hg⟩ := exists_C_mul_of_chartHom_eq_zero hf
-  rw [hg, map_zero, zero_mul]
 
 end ModPiIteration
 

@@ -39,14 +39,6 @@ def conjEquiv {P : Type} [Group P] (H : Subgroup P) (p : P)
   right_inv x := Subtype.ext (by simp [mul_assoc])
   map_mul' x y := Subtype.ext (by simp [mul_assoc])
 
-theorem conjEquiv_coe {P : Type} [Group P] (H : Subgroup P) (p : P)
-    (h₁ : ∀ x : P, x ∈ H → p * x * p⁻¹ ∈ H) (h₂ : ∀ x : P, x ∈ H → p⁻¹ * x * p ∈ H) (x : ↥H) :
-    ((conjEquiv H p h₁ h₂ x : ↥H) : P) = p * x * p⁻¹ := rfl
-
-theorem conjEquiv_symm_coe {P : Type} [Group P] (H : Subgroup P) (p : P)
-    (h₁ : ∀ x : P, x ∈ H → p * x * p⁻¹ ∈ H) (h₂ : ∀ x : P, x ∈ H → p⁻¹ * x * p ∈ H) (x : ↥H) :
-    (((conjEquiv H p h₁ h₂).symm x : ↥H) : P) = p⁻¹ * x * p := rfl
-
 theorem pmoebius_injOn {K₀ : Type} [Field K₀] {K : Type} [Field K] [Algebra K₀ K] [DecidableEq K]
     (g : PGL(2, K₀)) {x y : K} (hx : x ∈ upperHalfPlane K₀ K) (hy : y ∈ upperHalfPlane K₀ K)
     (h : pmoebius K₀ g x = pmoebius K₀ g y) : x = y := by

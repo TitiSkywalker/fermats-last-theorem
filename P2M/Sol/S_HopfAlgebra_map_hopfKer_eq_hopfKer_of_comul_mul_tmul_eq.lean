@@ -80,16 +80,6 @@ theorem existsUnique_comp_eq_of_apply_eq_one
     rw [hs]
     rfl
 
-theorem forall_comp_apply_eq_one_and_existsUnique_comp_eq
-    (K : Type) [Field K] (A : Type) [CommRing A] [HopfAlgebra K A] (e : A)
-    (Af : Type) [CommRing Af] [Algebra K Af] (πf : A →ₐ[K] Af) (hπf : Function.Surjective πf)
-    (hkerf : RingHom.ker πf = Ideal.span {1 - e}) :
-    (∀ ψ : Af →ₐ[K] AlgebraicClosure K, (ψ.comp πf) e = 1) ∧
-    (∀ μ : A →ₐ[K] AlgebraicClosure K, μ e = 1 →
-      ∃! ψ : Af →ₐ[K] AlgebraicClosure K, ψ.comp πf = μ) :=
-  ⟨fun ψ => comp_apply_eq_one_of_ker_eq K A e Af πf hkerf (AlgebraicClosure K) ψ,
-   fun μ hμ => existsUnique_comp_eq_of_apply_eq_one K A e Af πf hπf hkerf (AlgebraicClosure K) μ hμ⟩
-
 theorem convMul_apply_eq_of_apply_eq_one
     (K : Type) [Field K] (A : Type) [CommRing A] [HopfAlgebra K A] (e : A)
     (hΔe : Coalgebra.comul (R := K) e * (e ⊗ₜ[K] (1 : A)) = e ⊗ₜ[K] e)
@@ -103,38 +93,6 @@ theorem convMul_apply_eq_of_apply_eq_one
 
   rw [← key]
   exact AlgHom.convMul_apply ν w e
-
-theorem convOne_apply_eq_one
-    (K : Type) [Field K] (A : Type) [CommRing A] [HopfAlgebra K A] (e : A)
-    (hεe : Coalgebra.counit (R := K) e = 1)
-    (L : Type) [CommRing L] [Algebra K L] :
-    WithConv.ofConv (1 : WithConv (A →ₐ[K] L)) e = 1 := by
-  rw [AlgHom.convOne_apply, hεe, map_one]
-
-def Esub (K : Type) [Field K] (A : Type) [CommRing A] [HopfAlgebra K A] (e : A)
-    (hΔe : Coalgebra.comul (R := K) e * (e ⊗ₜ[K] (1 : A)) = e ⊗ₜ[K] e)
-    (hεe : Coalgebra.counit (R := K) e = 1)
-    (L : Type) [CommRing L] [Algebra K L] : Submonoid (WithConv (A →ₐ[K] L)) where
-  carrier := {ν | WithConv.ofConv ν e = 1}
-  one_mem' := convOne_apply_eq_one K A e hεe L
-  mul_mem' {ν w} hν hw := by
-    show WithConv.ofConv (ν * w) e = 1
-    rw [convMul_apply_eq_of_apply_eq_one K A e hΔe L ν w hν]
-    exact hw
-
-theorem mem_Esub_iff (K : Type) [Field K] (A : Type) [CommRing A] [HopfAlgebra K A] (e : A)
-    (hΔe : Coalgebra.comul (R := K) e * (e ⊗ₜ[K] (1 : A)) = e ⊗ₜ[K] e)
-    (hεe : Coalgebra.counit (R := K) e = 1)
-    (L : Type) [CommRing L] [Algebra K L] (ν : WithConv (A →ₐ[K] L)) :
-    ν ∈ Esub K A e hΔe hεe L ↔ WithConv.ofConv ν e = 1 := Iff.rfl
-
-theorem mul_mem_Esub_iff (K : Type) [Field K] (A : Type) [CommRing A] [HopfAlgebra K A] (e : A)
-    (hΔe : Coalgebra.comul (R := K) e * (e ⊗ₜ[K] (1 : A)) = e ⊗ₜ[K] e)
-    (hεe : Coalgebra.counit (R := K) e = 1)
-    (L : Type) [CommRing L] [Algebra K L] {ν w : WithConv (A →ₐ[K] L)}
-    (hν : ν ∈ Esub K A e hΔe hεe L) :
-    ν * w ∈ Esub K A e hΔe hεe L ↔ w ∈ Esub K A e hΔe hεe L := by
-  rw [mem_Esub_iff, mem_Esub_iff, convMul_apply_eq_of_apply_eq_one K A e hΔe L ν w hν]
 
 end HopfAlgebra.FC
 
@@ -200,11 +158,6 @@ theorem finrank_subalgebra_eq_natCard_algHom
   have hcount := Algebra.Etale.natCard_algHom_eq_finrank_of_isAlgClosed (AlgebraicClosure K)
     (AlgebraicClosure K ⊗[K] ↥S)
   rw [natCard_algHom_eq_natCard_baseChange K (AlgebraicClosure K) ↥S, hcount, Module.finrank_baseChange]
-
-theorem finrank_eq_natCard_algHom
-    (K : Type) [Field K] (Af : Type) [CommRing Af] [Algebra K Af] [Module.Finite K Af]
-    (hpts : Nat.card (Af →ₐ[K] AlgebraicClosure K) = Module.finrank K Af) :
-    Module.finrank K Af = Nat.card (Af →ₐ[K] AlgebraicClosure K) := hpts.symm
 
 end HopfAlgebra.FC
 
@@ -283,71 +236,7 @@ variable (K : Type) [Field K]
 
 namespace E0aux
 
-theorem exists_comp_eq_of_apply_eq_one (Ā : Type) [CommRing Ā] [Algebra K Ā] (x : Ā)
-    (Āf : Type) [CommRing Āf] [Algebra K Āf] (πf' : Ā →ₐ[K] Āf) (hπf' : Function.Surjective πf')
-    (hkerf' : RingHom.ker πf' = Ideal.span {1 - x}) (L : Type) [CommRing L] [Algebra K L]
-    (χ : Ā →ₐ[K] L) (hχ : χ x = 1) : ∃ ψ : Āf →ₐ[K] L, ψ.comp πf' = χ := by
-  have hk : ∀ a, πf' a = 0 → χ a = 0 := by
-    intro a ha
-    have ha' : a ∈ Ideal.span {1 - x} := by rw [← hkerf']; exact ha
-    obtain ⟨b, rfl⟩ := Ideal.mem_span_singleton'.mp ha'
-    rw [map_mul, map_sub, map_one, hχ, sub_self, mul_zero]
-  refine ⟨(Ideal.Quotient.liftₐ (RingHom.ker πf') χ (fun a ha => hk a ha)).comp
-    (Ideal.quotientKerAlgEquivOfSurjective hπf').symm.toAlgHom, ?_⟩
-  apply AlgHom.ext
-  intro a
-  have hq : (Ideal.quotientKerAlgEquivOfSurjective hπf').symm (πf' a) = Ideal.Quotient.mk (RingHom.ker πf') a := by
-    rw [AlgEquiv.symm_apply_eq, Ideal.quotientKerAlgEquivOfSurjective_mk]
-  change (Ideal.Quotient.liftₐ (RingHom.ker πf') χ (fun a ha => hk a ha))
-      ((Ideal.quotientKerAlgEquivOfSurjective hπf').symm (πf' a)) = χ a
-  rw [hq]
-  rfl
-
-theorem apply_eq_one_of_ker_eq (Ā : Type) [CommRing Ā] [Algebra K Ā] (x : Ā)
-    (Āf : Type) [CommRing Āf] [Algebra K Āf] (πf' : Ā →ₐ[K] Āf)
-    (hkerf' : RingHom.ker πf' = Ideal.span {1 - x}) : πf' x = 1 := by
-  have h : (1 - x) ∈ RingHom.ker πf' := by rw [hkerf']; exact Ideal.mem_span_singleton_self _
-  rw [RingHom.mem_ker, map_sub, map_one, sub_eq_zero] at h
-  exact h.symm
-
-noncomputable def subtypeEquivAlgHom (Ā : Type) [CommRing Ā] [Algebra K Ā] (x : Ā)
-    (Āf : Type) [CommRing Āf] [Algebra K Āf] (πf' : Ā →ₐ[K] Āf) (hπf' : Function.Surjective πf')
-    (hkerf' : RingHom.ker πf' = Ideal.span {1 - x}) (L : Type) [CommRing L] [Algebra K L] :
-    {χ : Ā →ₐ[K] L // χ x = 1} ≃ (Āf →ₐ[K] L) where
-  toFun χ := (exists_comp_eq_of_apply_eq_one K Ā x Āf πf' hπf' hkerf' L χ.1 χ.2).choose
-  invFun ψ := ⟨ψ.comp πf', by rw [AlgHom.comp_apply, apply_eq_one_of_ker_eq K Ā x Āf πf' hkerf', map_one]⟩
-  left_inv χ := Subtype.ext (exists_comp_eq_of_apply_eq_one K Ā x Āf πf' hπf' hkerf' L χ.1 χ.2).choose_spec
-  right_inv ψ := by
-    have h := (exists_comp_eq_of_apply_eq_one K Ā x Āf πf' hπf' hkerf' L (ψ.comp πf')
-      (by rw [AlgHom.comp_apply, apply_eq_one_of_ker_eq K Ā x Āf πf' hkerf', map_one])).choose_spec
-    apply AlgHom.ext
-    intro b
-    obtain ⟨a, rfl⟩ := hπf' b
-    exact DFunLike.congr_fun h a
-
 end E0aux
-
-theorem natCard_subtype_algHom_apply_eq_one_ne_zero
-    (K : Type) [Field K] [CharZero K]
-    (Ā : Type) [CommRing Ā] [HopfAlgebra K Ā] [Module.Finite K Ā] (x : Ā) (hx : Coalgebra.counit (R := K) x = 1)
-    (Āf : Type) [CommRing Āf] [HopfAlgebra K Āf] (πf' : Ā →ₐc[K] Āf) (hπf' : Function.Surjective πf')
-    (hkerf' : RingHom.ker (πf' : Ā →ₐ[K] Āf) = Ideal.span {1 - x}) :
-    Nat.card {χ : Ā →ₐ[K] AlgebraicClosure K // χ x = 1} ≠ 0 := by
-  haveI : Module.Finite K Āf :=
-    Module.Finite.of_surjective ((πf' : Ā →ₐ[K] Āf).toLinearMap) hπf'
-
-  haveI : Nontrivial Āf := by
-    refine ⟨⟨1, 0, fun h10 => ?_⟩⟩
-    have hmem : (1 : Ā) ∈ RingHom.ker (πf' : Ā →ₐ[K] Āf) := by
-      rw [RingHom.mem_ker, map_one]; exact h10
-    rw [hkerf'] at hmem
-    obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.mp hmem
-    have := congrArg (Coalgebra.counit (R := K) (A := Ā)) hb
-    rw [Bialgebra.counit_mul, map_sub, Bialgebra.counit_one, hx, sub_self, mul_zero] at this
-    exact zero_ne_one this
-  rw [Nat.card_congr (E0aux.subtypeEquivAlgHom K Ā x Āf (πf' : Ā →ₐ[K] Āf) hπf' hkerf' (AlgebraicClosure K)),
-    HopfAlgebra.natCard_algHom_eq_finrank_of_charZero K Āf (AlgebraicClosure K)]
-  exact Module.finrank_pos.ne'
 
 end E0
 
@@ -504,36 +393,6 @@ theorem natCard_hopfKer_mul_natCard_eq
     simp only [WithConv.toConv_ofConv] at h'
     have hcancel := mul_right_injective_point (K := K) (WithConv.toConv ψ) h'
     exact comp_injective_of_surjective (πff : Af →ₐ[K] Āf) hπff (WithConv.toConv_injective hcancel)
-
-theorem natCard_subtype_ne_zero
-    (K : Type) [Field K] [CharZero K]
-    (A : Type) [CommRing A] [HopfAlgebra K A] [Module.Finite K A]
-    (Ā : Type) [CommRing Ā] [HopfAlgebra K Ā] (π : A →ₐc[K] Ā) (hπ : Function.Surjective π) (e : A)
-    (Āf : Type) [CommRing Āf] [HopfAlgebra K Āf] (πf' : Ā →ₐc[K] Āf) (hπf' : Function.Surjective πf')
-    (hD1' : ∀ χ : Ā →ₐ[K] AlgebraicClosure K, χ (π e) = 1 →
-      ∃! ψ : Āf →ₐ[K] AlgebraicClosure K, ψ.comp (πf' : Ā →ₐ[K] Āf) = χ)
-    (hD1e' : ∀ ψ : Āf →ₐ[K] AlgebraicClosure K, (ψ.comp (πf' : Ā →ₐ[K] Āf)) (π e) = 1) :
-    Nat.card {χ : Ā →ₐ[K] AlgebraicClosure K // χ (π e) = 1} ≠ 0 := by
-  classical
-  haveI : Module.Finite K Ā := Module.Finite.of_surjective (π : A →ₐ[K] Ā).toLinearMap hπ
-  haveI : Module.Finite K Āf := Module.Finite.of_surjective (πf' : Ā →ₐ[K] Āf).toLinearMap hπf'
-  haveI := finite_algHom K Ā
-
-  have hbij : Nat.card {χ : Ā →ₐ[K] AlgebraicClosure K // χ (π e) = 1} =
-      Nat.card (Āf →ₐ[K] AlgebraicClosure K) := by
-    refine Nat.card_eq_of_bijective
-      (fun χ => (hD1' χ.1 χ.2).choose) ⟨?_, ?_⟩
-    · intro χ χ' h
-      apply Subtype.ext
-      have h1 := (hD1' χ.1 χ.2).choose_spec.1
-      have h2 := (hD1' χ'.1 χ'.2).choose_spec.1
-      rw [← h1, ← h2]
-      exact congrArg (fun ψ : Āf →ₐ[K] AlgebraicClosure K => ψ.comp (πf' : Ā →ₐ[K] Āf)) h
-    · intro ψ
-      refine ⟨⟨ψ.comp (πf' : Ā →ₐ[K] Āf), hD1e' ψ⟩, ?_⟩
-      exact ((hD1' _ (hD1e' ψ)).choose_spec.2 ψ rfl).symm
-  rw [hbij]
-  exact natCard_algHom_ne_zero K Āf
 
 theorem natCard_le_natCard_map_hopfKer_mul
     (K : Type) [Field K] [CharZero K]

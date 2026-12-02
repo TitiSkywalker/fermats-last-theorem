@@ -239,22 +239,6 @@ theorem muAction_y (ζ : rootsOfUnity (q + 1) (GaloisField q 2)) :
     muAction q k ζ (y q k) = algebraMap k _ (scalarOf q k ζ) * y q k := by
   simp [y, muAction_mk, scalePoly_X]
 
-theorem substPoly_comp_scalePoly (g : Matrix (Fin 2) (Fin 2) (ZMod q)) (c : k) :
-    (substPoly q k g).comp (scalePoly k c) = (scalePoly k c).comp (substPoly q k g) := by
-  apply MvPolynomial.algHom_ext
-  intro j
-  simp only [AlgHom.comp_apply, scalePoly_X, substPoly_X, map_mul, MvPolynomial.algHom_C,
-    MvPolynomial.algebraMap_eq, Fin.sum_univ_two, map_add]
-  ring
-
-theorem slAction_comm_muAction (g : Matrix.SpecialLinearGroup (Fin 2) (ZMod q))
-    (ζ : rootsOfUnity (q + 1) (GaloisField q 2)) :
-    slAction q k g * muAction q k ζ = muAction q k ζ * slAction q k g := by
-  ext z
-  obtain ⟨p, rfl⟩ := mk_surjective q k z
-  simp only [AlgEquiv.mul_apply, slAction_mk, muAction_mk]
-  exact congrArg (mk q k) (AlgHom.congr_fun (substPoly_comp_scalePoly q k (g : Matrix (Fin 2) (Fin 2) (ZMod q)) (scalarOf q k ζ)) p)
-
 theorem scalePoly_substPoly_drinfeldPoly (g : Matrix (Fin 2) (Fin 2) (ZMod q)) (c : k) :
     scalePoly k c (substPoly q k g (drinfeldPoly q k)) =
       C (ofZMod q k g.det * c ^ (q + 1)) * drinfeldPoly q k := by

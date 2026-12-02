@@ -169,21 +169,6 @@ lemma norm_inv_lt_one_of_one_lt_norm (hu : 1 < ‖u‖) : ‖u⁻¹‖ < 1 := by
 lemma norm_inv_le_one_of_one_lt_norm (hu : 1 < ‖u‖) : ‖u⁻¹‖ ≤ 1 :=
   le_of_lt (norm_inv_lt_one_of_one_lt_norm hu)
 
-lemma summable_qshiftBeta_term (hu : 1 < ‖u‖) (M : ℕ) :
-    Summable fun k : ℕ => if 1 ≤ k then ((lineCoeff (M + k) k : ℤ) : K) * u⁻¹ ^ k else 0 := by
-  refine Summable.of_norm ?_
-  have hgeom : Summable fun k : ℕ => ‖u⁻¹‖ ^ k :=
-    summable_geometric_of_lt_one (norm_nonneg _) (norm_inv_lt_one_of_one_lt_norm hu)
-  refine Summable.of_nonneg_of_le (fun k => norm_nonneg _) (fun k => ?_) hgeom
-  by_cases hk : 1 ≤ k
-  · rw [if_pos hk, norm_mul, norm_pow]
-    have h1 : ‖((lineCoeff (M + k) k : ℤ) : K)‖ ≤ 1 := norm_intCast_le_one K _
-    have h2 : (0 : ℝ) ≤ ‖u⁻¹‖ ^ k := pow_nonneg (norm_nonneg _) k
-    nlinarith
-  · rw [if_neg hk]
-    simp only [norm_zero]
-    exact pow_nonneg (norm_nonneg _) k
-
 lemma norm_qshiftBeta_le_one (hu : 1 < ‖u‖) (M : ℕ) : ‖qshiftBeta u M‖ ≤ 1 := by
   refine norm_tsum_le_of_forall_le_of_nonneg zero_le_one fun k => ?_
   by_cases hk : 1 ≤ k

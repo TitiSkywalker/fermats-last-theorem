@@ -59,17 +59,6 @@ theorem transcendental_jF : Transcendental ℚ (jF p) := by
   rw [Polynomial.aeval_def]
   exact h
 
-theorem aeval_int_injective : Function.Injective (Polynomial.aeval (R := ℤ) (jF p)) := by
-  intro P Q hPQ
-  have hq : Function.Injective (Polynomial.aeval (R := ℚ) (jF p)) :=
-    (transcendental_iff_injective).mp (transcendental_jF p)
-  have : Polynomial.aeval (R := ℚ) (jF p) (P.map (Int.castRingHom ℚ)) =
-      Polynomial.aeval (R := ℚ) (jF p) (Q.map (Int.castRingHom ℚ)) := by
-    simp only [Polynomial.aeval_map_algebraMap, Polynomial.aeval_def, Polynomial.eval₂_map,
-      ← Polynomial.eval₂_eq_eval_map]
-    first | exact hPQ | (convert hPQ using 2 <;> exact (RingHom.ext_int _ _))
-  exact Polynomial.map_injective (Int.castRingHom ℚ) Int.cast_injective (hq this)
-
 theorem aeval_mem_chartAlgFin {v : F p}
     (hv : v ∈ AlgebraicCurve.TwoChartIntegralModel.chartAlgFin ℤ (F p) (jF p)) (g : Polynomial ℤ) :
     Polynomial.aeval v g ∈ AlgebraicCurve.TwoChartIntegralModel.chartAlgFin ℤ (F p) (jF p) := by

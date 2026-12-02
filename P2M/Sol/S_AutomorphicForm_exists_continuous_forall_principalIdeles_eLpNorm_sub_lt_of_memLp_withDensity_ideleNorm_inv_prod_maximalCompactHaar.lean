@@ -153,10 +153,6 @@ theorem mk_mul_of_mem_left {γ : I F} (hγ : γ ∈ Pr F) (t : I F) : π F (γ *
 
 abbrev wt : I F → ℝ≥0∞ := fun t => ENNReal.ofReal ((ideleNorm F t)⁻¹)
 
-theorem measurable_wt : Measurable (wt F) :=
-  ENNReal.measurable_ofReal.comp
-    ((NumberField.TateGlobal.continuous_ideleNorm F).measurable.inv)
-
 theorem isFiniteMeasureOnCompacts_map (D : Set (I F)) (hDm : MeasurableSet D)
     (hDF : IsFundamentalDomain (Pr F) D (NumberField.Idele.idelicHaar F)) :
     IsFiniteMeasureOnCompacts

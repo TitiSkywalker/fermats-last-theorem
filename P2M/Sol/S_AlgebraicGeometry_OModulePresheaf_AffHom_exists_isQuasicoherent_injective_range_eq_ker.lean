@@ -26,10 +26,6 @@ noncomputable def L (U : P.Opens) : Submodule A (G.obj U) where
     rw [Set.mem_setOf_eq] at hx
     rw [map_smul, map_smul, hx W hW, smul_zero]
 
-theorem mem_L {U : P.Opens} {x : G.obj U} :
-    x ∈ L θ U ↔ ∀ (W : P.affineOpens) (hW : W.1 ≤ U), θ.app W (G.res hW x) = 0 :=
-  Iff.rfl
-
 theorem L_smul_mem (U : P.Opens) (a : Γ(P, U)) {x : G.obj U} (hx : x ∈ L θ U) : a • x ∈ L θ U := by
   intro W hW
   rw [G.res_smul, θ.app_smul, hx W hW, smul_zero]
@@ -68,19 +64,10 @@ noncomputable def K : OModulePresheaf q where
   res_refl U := LinearMap.ext fun x => Subtype.ext (LinearMap.congr_fun (G.res_refl U) x.1)
   res_comp {U U' U''} hle hle' := LinearMap.ext fun x => Subtype.ext (LinearMap.congr_fun (G.res_comp hle hle') x.1)
 
-theorem K_obj (U : P.Opens) : (K θ).obj U = ↥(L θ U) := rfl
-
-theorem K_res_val {U U' : P.Opens} (hle : U ≤ U') (x : (K θ).obj U') :
-    ((K θ).res hle x).1 = G.res hle x.1 := rfl
-
-theorem K_smul_val (U : P.Opens) (a : Γ(P, U)) (x : (K θ).obj U) : (a • x).1 = a • x.1 := rfl
-
 noncomputable def ι : AffHom (K θ) G where
   app U := (L θ U.1).subtype
   app_smul _ _ _ := rfl
   naturality _ := rfl
-
-theorem ι_app (U : P.affineOpens) (x : (K θ).obj U.1) : (ι θ).app U x = x.1 := rfl
 
 theorem ι_injective (U : P.affineOpens) : Function.Injective ((ι θ).app U) :=
   Subtype.val_injective

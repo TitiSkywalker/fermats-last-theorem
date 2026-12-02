@@ -129,91 +129,6 @@ theorem inertia_fixes_root_of_unity (A : ValuationSubring L) {q : ℕ} (hq : A.L
   have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) x y hx hy hxy
   exact congrArg Subtype.val key
 
-theorem apply_eq_pow_of_isFrobeniusAt (A : ValuationSubring L) (σ : L ≃ₐ[K] L) (q : ℕ)
-    (hσ : A.IsFrobeniusAt σ q) (hq : A.LiesOverPrime q) {m : ℕ} (hm : m ≠ 0) (hmq : Nat.Coprime m q)
-    (μ : L) (hμ : μ ^ m = 1) : σ μ = μ ^ q := by
-  obtain ⟨hσD, hfrob⟩ := hσ
-  have hμA : μ ∈ A := mem_of_pow_eq_one A hm hμ
-  have hσμ : (σ μ) ^ m = 1 := by rw [← map_pow, hμ, map_one]
-  have hσμA : σ μ ∈ A := mem_of_pow_eq_one A hm hσμ
-  have hx : (⟨σ μ, hσμA⟩ : A) ^ m = 1 := Subtype.ext (by
-    rw [SubmonoidClass.coe_pow, OneMemClass.coe_one]; exact hσμ)
-  have hy : ((⟨μ, hμA⟩ : A) ^ q) ^ m = 1 := Subtype.ext (by
-    rw [SubmonoidClass.coe_pow, SubmonoidClass.coe_pow, OneMemClass.coe_one, ← pow_mul, mul_comm, pow_mul]
-    change (μ ^ m) ^ q = 1
-    rw [hμ, one_pow])
-  have hsmul : ((⟨σ, hσD⟩ : A.decompositionSubgroup K) • (⟨μ, hμA⟩ : A)) = ⟨σ μ, hσμA⟩ :=
-    Subtype.ext rfl
-  have hxy : (⟨σ μ, hσμA⟩ : A) - (⟨μ, hμA⟩ : A) ^ q ∈ IsLocalRing.maximalIdeal A := by
-    have h1 := hfrob (IsLocalRing.residue A ⟨μ, hμA⟩)
-    rw [← IsLocalRing.ResidueField.residue_smul, hsmul, ← map_pow] at h1
-    rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero]
-    exact h1
-  have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) _ _ hx hy hxy
-  have := congrArg Subtype.val key
-  simpa using this
-
-theorem kummer_cocycle_eq (τ : L ≃ₐ[K] L) {m : ℕ}
-    (hτμ : ∀ ζ : L, ζ ^ m = 1 → τ ζ = ζ) (c : L)
-    (α β : L) (hα : α ^ m = c) (hβ : β ^ m = c) (hα0 : α ≠ 0) (hβ0 : β ≠ 0) :
-    τ α / α = τ β / β := by
-  have hc0 : c ≠ 0 := by rw [← hα]; exact pow_ne_zero m hα0
-  have hζ : (β / α) ^ m = 1 := by rw [div_pow, hα, hβ, div_self hc0]
-  have key : τ β = (β / α) * τ α := by
-    conv_lhs => rw [← div_mul_cancel₀ β hα0, map_mul, hτμ _ hζ]
-  rw [key]; field_simp
-
-theorem apply_pow_eq_cocycle_pow_mul (τ : L ≃ₐ[K] L) {m : ℕ}
-    (hτμ : ∀ ζ : L, ζ ^ m = 1 → τ ζ = ζ) (α : L) (hα0 : α ≠ 0)
-    (hcocycle : (τ α / α) ^ m = 1) :
-    ∀ n : ℕ, (τ ^ n) α = (τ α / α) ^ n * α := by
-  intro n
-  induction n with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ', AlgEquiv.mul_apply, ih, map_mul, map_pow, hτμ _ hcocycle, pow_succ, mul_assoc]
-    congr 1
-    rw [div_mul_cancel₀ _ hα0]
-
-theorem frob_conj_eq_pow_on_radical (A : ValuationSubring L) {q : ℕ} (hq : A.LiesOverPrime q)
-    {m : ℕ} (hm : m ≠ 0) (hmq : Nat.Coprime m q)
-    (τ : L ≃ₐ[K] L) (hτ : τ ∈ A.inertiaSubgroupIn K)
-    (σ : L ≃ₐ[K] L) (hσ : A.IsFrobeniusAt σ q)
-    (α : L) (hα : α ^ m = (q : L)) (hα0 : α ≠ 0) :
-    (σ * τ * σ⁻¹) α = (τ ^ q) α := by
-
-  have hτμ : ∀ ζ : L, ζ ^ m = 1 → τ ζ = ζ :=
-    fun ζ hζ => inertia_fixes_root_of_unity A hq hm hmq ζ hζ τ hτ
-
-  have hσμ : ∀ ζ : L, ζ ^ m = 1 → σ ζ = ζ ^ q :=
-    fun ζ hζ => apply_eq_pow_of_isFrobeniusAt A σ q hσ hq hm hmq ζ hζ
-
-  have hq0 : (q : L) ≠ 0 := hα ▸ pow_ne_zero m hα0
-
-  have hτqL : τ ((q : L)) = q := map_natCast τ q
-
-  set χ := τ α / α with hχdef
-  have hχm : χ ^ m = 1 := by
-    rw [hχdef, div_pow, ← map_pow, hα, hτqL, div_self hq0]
-
-  have hRHS : (τ ^ q) α = χ ^ q * α := apply_pow_eq_cocycle_pow_mul τ hτμ α hα0 hχm q
-
-  have hLHS : (σ * τ * σ⁻¹) α = χ ^ q * α := by
-    have hβm : (σ⁻¹ α) ^ m = (q : L) := by
-      rw [← map_pow, hα]; exact map_natCast σ⁻¹ q
-    have hβ0 : σ⁻¹ α ≠ 0 := by
-      simp only [ne_eq, AddEquivClass.map_eq_zero_iff]; exact hα0
-    have hcoc : τ α / α = τ (σ⁻¹ α) / (σ⁻¹ α) :=
-      kummer_cocycle_eq τ hτμ (q : L) α (σ⁻¹ α) hα hβm hα0 hβ0
-    have key : τ (σ⁻¹ α) = χ * (σ⁻¹ α) := by
-      rw [hχdef, hcoc, div_mul_cancel₀ _ hβ0]
-    calc (σ * τ * σ⁻¹) α = σ (τ (σ⁻¹ α)) := by simp only [AlgEquiv.mul_apply]
-    _ = σ (χ * σ⁻¹ α) := by rw [key]
-    _ = σ χ * σ (σ⁻¹ α) := by rw [map_mul]
-    _ = χ ^ q * α := by
-        rw [hσμ _ hχm, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
-  rw [hLHS, hRHS]
-
 end WCOTTameR
 
 end
@@ -291,31 +206,6 @@ theorem isClosed_decompositionSubgroup [Algebra.IsIntegral K L] (A : ValuationSu
         simpa [AlgEquiv.smul_def] using h₂ y hy
   rw [hset]
   exact hS.inter (hS.preimage continuous_inv)
-
-theorem fixingSubgroup_fixedField_map_inertia_le [IsGalois K L] [Algebra.IsIntegral K L]
-    (A : ValuationSubring L) :
-    (IntermediateField.fixedField
-        ((A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype)).fixingSubgroup ≤
-      A.decompositionSubgroup K := by
-  have hle : (A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype ≤
-      A.decompositionSubgroup K := by
-    rintro σ ⟨τ, _, rfl⟩
-    exact τ.2
-  have hff : IntermediateField.fixedField (A.decompositionSubgroup K) ≤
-      IntermediateField.fixedField
-        ((A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype) :=
-    IntermediateField.fixedField_le hle
-  have hfix := IntermediateField.fixingSubgroup_antitone hff
-  refine hfix.trans (le_of_eq ?_)
-  exact InfiniteGalois.fixingSubgroup_fixedField
-    ⟨A.decompositionSubgroup K, isClosed_decompositionSubgroup A⟩
-
-theorem smul_eq_self_of_mem_fixingSubgroup [IsGalois K L] [Algebra.IsIntegral K L]
-    (A : ValuationSubring L) (σ : L ≃ₐ[K] L)
-    (hσ : σ ∈ (IntermediateField.fixedField
-        ((A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype)).fixingSubgroup) :
-    σ • A = A :=
-  fixingSubgroup_fixedField_map_inertia_le A hσ
 
 end WCOTTameU
 
@@ -399,12 +289,6 @@ theorem isClosed_inertia_map [Algebra.IsIntegral K L] (A : ValuationSubring L) :
   rw [hset]
   exact (WCOTTameU.isClosed_decompositionSubgroup A).inter
     (isClosed_iInter fun a => isClosed_setOf_apply (fun y => A.valuation (y - a) < 1) a)
-
-theorem topologicalClosure_inertia_map [Algebra.IsIntegral K L] (A : ValuationSubring L) :
-    ((A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype).topologicalClosure =
-      (A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype :=
-  le_antisymm (Subgroup.topologicalClosure_minimal _ le_rfl (isClosed_inertia_map A))
-    (Subgroup.le_topologicalClosure _)
 
 end WCOTTameUI
 

@@ -25,13 +25,6 @@ theorem nnnorm_padic_ratCast_eq_one {x : ℚ} (hx : x ≠ 0) (h : padicValRat q 
     ‖(x : ℚ_[q])‖₊ = 1 := by
   rw [nnnorm_padic_ratCast_eq_zpow q hx, h, neg_zero, zpow_zero]
 
-theorem nnnorm_padic_ratCast_lt_one {x : ℚ} (hx : x ≠ 0) (h : 0 < padicValRat q x) :
-    ‖(x : ℚ_[q])‖₊ < 1 := by
-  rw [nnnorm_padic_ratCast_eq_zpow q hx]
-  have hlt := zpow_lt_zpow_right₀ (one_lt_q_nnreal q)
-    (show -padicValRat q x < 0 by omega)
-  simpa using hlt
-
 theorem one_lt_nnnorm_padic_ratCast {x : ℚ} (hx : x ≠ 0) (h : padicValRat q x < 0) :
     1 < ‖(x : ℚ_[q])‖₊ := by
   rw [nnnorm_padic_ratCast_eq_zpow q hx]

@@ -42,9 +42,6 @@ def const (i : ι) : Tup ι p := fun _ => i
 
 @[scoped simp] theorem const_apply (i : ι) (j : ZMod p) : (const i : Tup ι p) j = i := rfl
 
-theorem smul_const (r : Multiplicative (ZMod p)) (i : ι) :
-    (r • (const i : Tup ι p)) = const i := rfl
-
 theorem eq_const_of_mem_fixedPoints {I : Tup ι p}
     (hI : I ∈ MulAction.fixedPoints (Multiplicative (ZMod p)) (Tup ι p)) :
     I = const (I 0) := by
@@ -246,10 +243,6 @@ theorem P_comp_perm {n : ℕ} (I : Fin n → ι) (σ : Equiv.Perm (Fin n)) : P e
   unfold P
   exact Equiv.prod_comp σ (fun j => e (I j))
 
-theorem E_const (n : ℕ) (i : ι) : E e (fun _ : Fin n => i) = dualElt e i ^ n := by
-  unfold E
-  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
-
 theorem P_const (n : ℕ) (i : ι) : P e (fun _ : Fin n => i) = e i ^ n := by
   unfold P
   rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin]
@@ -380,8 +373,6 @@ noncomputable def finZ : Fin p ≃ ZMod p := (ZMod.finEquiv p).toEquiv
 
 noncomputable def ρ : Tup ι p ≃ (Fin p → ι) := Equiv.arrowCongr (finZ p).symm (Equiv.refl ι)
 
-theorem ρ_apply (T : Tup ι p) (j : Fin p) : ρ p T j = T (finZ p j) := rfl
-
 noncomputable def rot (r : Multiplicative (ZMod p)) : Equiv.Perm (Fin p) :=
   ((finZ p).trans (Equiv.addRight (Multiplicative.toAdd r))).trans (finZ p).symm
 
@@ -389,8 +380,6 @@ theorem ρ_smul (r : Multiplicative (ZMod p)) (T : Tup ι p) : ρ p (r • T) = 
   funext j
   change T (finZ p j + Multiplicative.toAdd r) = T (finZ p ((finZ p).symm (finZ p j + Multiplicative.toAdd r)))
   rw [Equiv.apply_symm_apply]
-
-theorem ρ_const (i : ι) : ρ p (Tup.const i : Tup ι p) = fun _ => i := rfl
 
 theorem sum_eq_sum_const_fin {M : Type*} [AddCommMonoid M] (hM : ∀ m : M, p • m = 0)
     (g : (Fin p → ι) → M) (hg : ∀ (σ : Equiv.Perm (Fin p)) (I : Fin p → ι), g (I ∘ σ) = g I) :
@@ -400,17 +389,6 @@ theorem sum_eq_sum_const_fin {M : Type*} [AddCommMonoid M] (hM : ∀ m : M, p �
     change g (ρ p (r • T)) = g (ρ p T)
     rw [ρ_smul, hg])]
   rfl
-
-theorem nsmulAlgHom_prime_eq (hR : (p : R) = 0) (a : A) :
-    PDivisibleGroup.Hopf.nsmulAlgHom R A p a = ∑ i, (dualElt e i ^ p) a • e i ^ p := by
-  have hA : (p : A) = 0 := cast_eq_zero_of_algebraMap p hR A
-  rw [nsmulAlgHom_eq_sum e p a]
-  rw [sum_eq_sum_const_fin p (M := A) (fun m => by rw [nsmul_eq_mul, hA, zero_mul])
-    (fun I => E e I a • P e I) (fun σ I => by
-      change E e (I ∘ σ) a • P e (I ∘ σ) = E e I a • P e I
-      rw [E_comp_perm, P_comp_perm])]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [E_const, P_const]
 
 theorem pow_apply_pow_eq (e : Module.Basis ι R A) (hR : (p : R) = 0) (φ : CartierDual R A) (a : A) :
     (φ ^ p) (a ^ p) = φ (PDivisibleGroup.Hopf.nsmulAlgHom R A p a) ^ p := by

@@ -54,12 +54,6 @@ noncomputable def conj : (K ≃ₐ[E] K) ≃* (K ≃ₐ[E] K) where
   right_inv g := AlgEquiv.ext fun y => by simp [conjAlgEquiv_apply, conjAlgEquivInv_apply]
   map_mul' a b := AlgEquiv.ext fun y => by simp [conjAlgEquiv_apply, AlgEquiv.mul_apply]
 
-theorem conj_apply (g : K ≃ₐ[E] K) (y : K) : conj σK τ hστ g y = σK (g (σK.symm y)) := rfl
-theorem conj_symm_apply (g : K ≃ₐ[E] K) (y : K) : (conj σK τ hστ).symm g y = σK.symm (g (σK y)) := rfl
-
-theorem restrictScalars_conj (g : K ≃ₐ[E] K) :
-    (conj σK τ hστ g).restrictScalars ℚ = σK * g.restrictScalars ℚ * σK.symm := AlgEquiv.ext fun y => rfl
-
 theorem restrictScalars_conj_symm (g : K ≃ₐ[E] K) :
     ((conj σK τ hστ).symm g).restrictScalars ℚ = σK.symm * g.restrictScalars ℚ * σK := AlgEquiv.ext fun y => rfl
 

@@ -101,22 +101,6 @@ section GroupIdentities
 
 variable {G : Type*} [Group G]
 
-theorem conj_mul_of_central (z k u : G) (hz : ∀ g : G, g * z = z * g) : (z * k)⁻¹ * u * (z * k) = k⁻¹ * u * k := by
-  rw [mul_inv_rev, show k⁻¹ * z⁻¹ * u * (z * k) = k⁻¹ * (z⁻¹ * (u * z)) * k by simp only [mul_assoc], hz u,
-    inv_mul_cancel_left]
-
-theorem twisted_conj_mul (s : G →* G) (δ t d u : G) (ht : t⁻¹ * δ * s t = δ) :
-    (t * d)⁻¹ * (u * δ) * s (t * d) = d⁻¹ * ((t⁻¹ * u * t) * δ) * s d := by
-  rw [mul_inv_rev, map_mul]
-  calc d⁻¹ * t⁻¹ * (u * δ) * (s t * s d) = d⁻¹ * (t⁻¹ * u * t * (t⁻¹ * δ * s t)) * s d := by group
-    _ = d⁻¹ * ((t⁻¹ * u * t) * δ) * s d := by rw [ht]
-
-theorem twisted_conj_one (s : G →* G) (δ t d : G) (ht : t⁻¹ * δ * s t = δ) :
-    (t * d)⁻¹ * δ * s (t * d) = d⁻¹ * δ * s d := by
-  rw [mul_inv_rev, map_mul]
-  calc d⁻¹ * t⁻¹ * δ * (s t * s d) = d⁻¹ * (t⁻¹ * δ * s t) * s d := by group
-    _ = d⁻¹ * δ * s d := by rw [ht]
-
 end GroupIdentities
 
 section SubgroupCover

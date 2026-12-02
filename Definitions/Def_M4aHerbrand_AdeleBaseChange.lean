@@ -103,16 +103,6 @@ section SelfInhabitant
 variable (R E : Type*) [CommRing R] [IsDedekindDomain R] [Field E] [Algebra R E]
   [IsFractionRing R E]
 
-def selfBaseChange : AdeleBaseChange R E R E where
-  β := RingHom.id _
-  β_compat e := rfl
-  tensorEquiv := letI := (RingHom.id (AdeleRing R E)).toAlgebra
-    Algebra.TensorProduct.rid E (AdeleRing R E) (AdeleRing R E)
-  tensorEquiv_one_tmul f := by
-    letI := (RingHom.id (AdeleRing R E)).toAlgebra
-    show (f • (1 : AdeleRing R E)) = algebraMap E (AdeleRing R E) f
-    exact (Algebra.algebraMap_eq_smul_one f).symm
-
 end SelfInhabitant
 
 end

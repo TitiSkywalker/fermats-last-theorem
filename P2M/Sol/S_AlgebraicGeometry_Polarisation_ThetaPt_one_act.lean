@@ -18,26 +18,6 @@ p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "comp_app id_app app" end Hom
-p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.Hom" in
-theorem Hom.comp_app_apply {X : Scheme.{0}} {M N K : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ K) (U : X.Opens)
-    (x : Γ(M, U)) : (φ ≫ ψ).app U x = ψ.app U (φ.app U x) := rfl
-
-theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{0}} (a₁ : X ⟶ Y) (a₂ : Y ⟶ Z)
-    (M : Z.Modules) (U : Z.Opens) (s : Γ(M, U)) :
-    ((pullbackComp a₁ a₂).inv.app M).app (a₁ ⁻¹ᵁ (a₂ ⁻¹ᵁ U))
-        (pullbackLocalSection (a₁ ≫ a₂) s : Γ((Scheme.Modules.pullback (a₁ ≫ a₂)).obj M, a₁ ⁻¹ᵁ (a₂ ⁻¹ᵁ U))) =
-      pullbackLocalSection a₁ (pullbackLocalSection a₂ s) := by
-  have hiso : ((pullbackComp a₁ a₂).hom.app M).app (a₁ ⁻¹ᵁ (a₂ ⁻¹ᵁ U)) ≫
-      ((pullbackComp a₁ a₂).inv.app M).app (a₁ ⁻¹ᵁ (a₂ ⁻¹ᵁ U)) = 𝟙 _ := by
-    rw [← Scheme.Modules.Hom.comp_app, Iso.hom_inv_id_app, Scheme.Modules.Hom.id_app]
-  have h2 : ((pullbackComp a₁ a₂).inv.app M).app (a₁ ⁻¹ᵁ (a₂ ⁻¹ᵁ U))
-      (((pullbackComp a₁ a₂).hom.app M).app (a₁ ⁻¹ᵁ (a₂ ⁻¹ᵁ U))
-        (pullbackLocalSection a₁ (pullbackLocalSection a₂ s))) =
-      pullbackLocalSection a₁ (pullbackLocalSection a₂ s) :=
-    ConcreteCategory.congr_hom hiso (pullbackLocalSection a₁ (pullbackLocalSection a₂ s))
-  rw [pullbackComp_hom_app_pullbackLocalSection] at h2
-  exact h2
-
 theorem pullbackId_hom_app_app_pullbackLocalSection {X : Scheme.{0}} (M : X.Modules) (U : X.Opens) (s : Γ(M, U)) :
     ((pullbackId X).hom.app M).app ((𝟙 X) ⁻¹ᵁ U) (pullbackLocalSection (𝟙 X) s) = s := by
   have h := unit_conjugateEquiv (CategoryTheory.Adjunction.id (C := X.Modules)) (pullbackPushforwardAdjunction (𝟙 X))
@@ -60,23 +40,6 @@ theorem pullbackCongr_hom_app_top_pullbackLocalSection {X Y : Scheme.{0}} {a b :
   subst h
   simp [pullbackCongr]
 
-theorem pullbackComp_inv_app_top_pullbackLocalSection {X Y Z : Scheme.{0}} (a₁ : X ⟶ Y) (a₂ : Y ⟶ Z)
-    (M : Z.Modules) (s : Γ(M, ⊤)) :
-    ((pullbackComp a₁ a₂).inv.app M).app ⊤
-        (pullbackLocalSection (a₁ ≫ a₂) s : Γ((Scheme.Modules.pullback (a₁ ≫ a₂)).obj M, ⊤)) =
-      (pullbackLocalSection a₁ (pullbackLocalSection a₂ s : Γ((Scheme.Modules.pullback a₂).obj M, ⊤)) :
-        Γ((Scheme.Modules.pullback a₁).obj ((Scheme.Modules.pullback a₂).obj M), ⊤)) :=
-  pullbackComp_inv_app_app_pullbackLocalSection a₁ a₂ M ⊤ s
-
-theorem pullback_map_app_top_pullbackLocalSection₂ {X Y Z : Scheme.{0}} (a₁ : X ⟶ Y) (a₂ : Y ⟶ Z)
-    {M : Z.Modules} {M' : Y.Modules} (φ : (Scheme.Modules.pullback a₂).obj M ⟶ M') (s : Γ(M, ⊤)) :
-    ((Scheme.Modules.pullback a₁).map φ).app ⊤
-        (pullbackLocalSection a₁ (pullbackLocalSection a₂ s : Γ((Scheme.Modules.pullback a₂).obj M, ⊤)) :
-          Γ((Scheme.Modules.pullback a₁).obj ((Scheme.Modules.pullback a₂).obj M), ⊤)) =
-      (pullbackLocalSection a₁ (φ.app ⊤ (pullbackLocalSection a₂ s : Γ((Scheme.Modules.pullback a₂).obj M, ⊤))) :
-        Γ((Scheme.Modules.pullback a₁).obj M', ⊤)) :=
-  (pullbackLocalSection_app a₁ φ (pullbackLocalSection a₂ s : Γ((Scheme.Modules.pullback a₂).obj M, ⊤))).symm
-
 theorem pullbackId_hom_app_top_pullbackLocalSection {X : Scheme.{0}} (M : X.Modules) (s : Γ(M, ⊤)) :
     ((pullbackId X).hom.app M).app ⊤ (pullbackLocalSection (𝟙 X) s : Γ((Scheme.Modules.pullback (𝟙 X)).obj M, ⊤)) = s :=
   pullbackId_hom_app_app_pullbackLocalSection M ⊤ s
@@ -93,18 +56,6 @@ def actOf (a : X ⟶ X) (φ : (Scheme.Modules.pullback a).obj M ≅ M) (s : Γ(M
 theorem actOf_eq (a : X ⟶ X) (φ : (Scheme.Modules.pullback a).obj M ≅ M) (s : Γ(M, ⊤)) :
     actOf M a φ s = φ.hom.app ⊤ (pullbackLocalSection a s : Γ((Scheme.Modules.pullback a).obj M, ⊤)) := rfl
 
-theorem actOf_transIso (e₁ e₂ e₁₂ : X ≅ X) (h : e₁₂.hom = e₁.hom ≫ e₂.hom)
-    (φ₁ : (Scheme.Modules.pullback e₁.hom).obj M ≅ M) (φ₂ : (Scheme.Modules.pullback e₂.hom).obj M ≅ M) (s : Γ(M, ⊤)) :
-    actOf M e₁₂.hom (transIso M e₁ e₂ e₁₂ h φ₁ φ₂) s = actOf M e₁.hom φ₁ (actOf M e₂.hom φ₂ s) := by
-  rw [actOf_eq, actOf_eq, actOf_eq]
-  simp only [transIso, Iso.trans_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, Functor.mapIso_hom]
-  change φ₁.hom.app ⊤ (((Scheme.Modules.pullback e₁.hom).map φ₂.hom).app ⊤
-    ((((pullbackComp e₁.hom e₂.hom).inv.app M).app ⊤
-      ((((pullbackCongr h).hom.app M).app ⊤
-        (pullbackLocalSection e₁₂.hom s : Γ((Scheme.Modules.pullback e₁₂.hom).obj M, ⊤))))))) = _
-  rw [pullbackCongr_hom_app_top_pullbackLocalSection h, pullbackComp_inv_app_top_pullbackLocalSection,
-    pullback_map_app_top_pullbackLocalSection₂]
-
 theorem actOf_reflIso_trans (e : X ≅ X) (h : e.hom = 𝟙 X) (α : M ≅ M) (s : Γ(M, ⊤)) :
     actOf M e.hom (reflIso M e h ≪≫ α) s = α.hom.app ⊤ s := by
   rw [actOf_eq]
@@ -118,12 +69,6 @@ theorem actOf_reflIso (e : X ≅ X) (h : e.hom = 𝟙 X) (s : Γ(M, ⊤)) :
   have := actOf_reflIso_trans M e h (Iso.refl M) s
   rw [Iso.trans_refl] at this
   exact this
-
-theorem actOf_reflIso_trans_homothetyIso (e : X ≅ X) (h : e.hom = 𝟙 X) (u : Γ(X, ⊤)ˣ) (s : Γ(M, ⊤)) :
-    actOf M e.hom (reflIso M e h ≪≫ homothetyIso M u) s = (u : Γ(X, ⊤)) • s := by
-  rw [actOf_reflIso_trans]
-  change (homothety M (u : Γ(X, ⊤))).app ⊤ s = _
-  rw [homothety_app, topRes_top]
 
 end fibration
 

@@ -20,12 +20,6 @@ noncomputable def ij (a b : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 a + Fins
 theorem eq_ij (d : Fin 2 →₀ ℕ) : d = ij (d 0) (d 1) := by
   ext i; fin_cases i <;> simp
 
-theorem ij_injective {a b a' b' : ℕ} (h : ij a b = ij a' b') : a = a' ∧ b = b' := by
-  have h0 := congrArg (fun d => d 0) h
-  have h1 := congrArg (fun d => d 1) h
-  simp only [ij_zero, ij_one] at h0 h1
-  exact ⟨h0, h1⟩
-
 theorem smul_ij (e a b : ℕ) : e • ij a b = ij (e * a) (e * b) := by
   ext i; fin_cases i <;> simp [ij]
 
@@ -36,9 +30,6 @@ theorem ij_le_ij_iff {a b a' b' : ℕ} : ij a b ≤ ij a' b' ↔ a ≤ a' ∧ b 
 
 theorem ij_sub_ij (a b a' b' : ℕ) : ij a b - ij a' b' = ij (a - a') (b - b') := by
   ext i; fin_cases i <;> simp [ij]
-
-theorem ij_add_ij (a b a' b' : ℕ) : ij a b + ij a' b' = ij (a + a') (b + b') := by
-  ext i; fin_cases i <;> simp [ij, add_comm, add_left_comm]
 
 noncomputable def crossing (c : W) : MvPowerSeries (Fin 2) W := X 0 * X 1 - C c
 

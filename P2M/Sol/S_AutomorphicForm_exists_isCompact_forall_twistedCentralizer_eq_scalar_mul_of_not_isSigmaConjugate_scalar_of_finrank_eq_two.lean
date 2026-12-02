@@ -22,11 +22,6 @@ theorem sigmaTensor_tmul (l : L) (a : A) :
     AutomorphicForm.sigmaTensor K L A σ (l ⊗ₜ[K] a) = σ l ⊗ₜ[K] a := by
   simp [AutomorphicForm.sigmaTensor]
 
-theorem sigmaTensor_algebraMap (a : A) :
-    AutomorphicForm.sigmaTensor K L A σ (algebraMap A (L ⊗[K] A) a) = algebraMap A (L ⊗[K] A) a := by
-  change AutomorphicForm.sigmaTensor K L A σ ((1 : L) ⊗ₜ[K] a) = (1 : L) ⊗ₜ[K] a
-  rw [sigmaTensor_tmul, map_one]
-
 theorem sigmaTensor_sigmaTensor (hσ : ∀ l : L, σ (σ l) = l) (b : L ⊗[K] A) :
     AutomorphicForm.sigmaTensor K L A σ (AutomorphicForm.sigmaTensor K L A σ b) = b := by
   induction b using TensorProduct.induction_on with
@@ -230,15 +225,6 @@ theorem continuous_nrm : Continuous (nrm K L (v.adicCompletion K) σ) := by
   haveI := AutomorphicForm.isTopologicalRing_tensor K L (v.adicCompletion K)
   exact (continuous_pr K L v).comp (continuous_id.mul (continuous_sigmaTensor K L v σ))
 
-theorem isOpen_isUnit (h2 : Module.finrank K L = 2) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) :
-    IsOpen {e : L ⊗[K] v.adicCompletion K | IsUnit e} := by
-  have : {e : L ⊗[K] v.adicCompletion K | IsUnit e} =
-      nrm K L (v.adicCompletion K) σ ⁻¹' {0}ᶜ := by
-    ext e
-    simp [isUnit_iff_nrm_ne_zero K L (v.adicCompletion K) σ h2 hgen]
-  rw [this]
-  exact isOpen_compl_singleton.preimage (continuous_nrm K L v σ)
-
 theorem continuousOn_inverse (h2 : Module.finrank K L = 2)
     (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) :
     ContinuousOn Ring.inverse {e : L ⊗[K] v.adicCompletion K | IsUnit e} := by
@@ -252,17 +238,6 @@ theorem continuousOn_inverse (h2 : Module.finrank K L = 2)
   refine (continuous_algebraMap (v.adicCompletion K) (L ⊗[K] v.adicCompletion K)).comp_continuousOn ?_
   exact (continuous_nrm K L v σ).continuousOn.inv₀ fun e he =>
     (isUnit_iff_nrm_ne_zero K L (v.adicCompletion K) σ h2 hgen e).mp he
-
-theorem isOpen_isUnit_matrix (h2 : Module.finrank K L = 2)
-    (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) :
-    IsOpen {Y : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K) | IsUnit Y} := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L (v.adicCompletion K)
-  have : {Y : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K) | IsUnit Y} =
-      Matrix.det ⁻¹' {e : L ⊗[K] v.adicCompletion K | IsUnit e} := by
-    ext Y
-    simp [Matrix.isUnit_iff_isUnit_det]
-  rw [this]
-  exact (isOpen_isUnit K L v σ h2 hgen).preimage (continuous_id.matrix_det)
 
 theorem isEmbedding_units_val (h2 : Module.finrank K L = 2)
     (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) :

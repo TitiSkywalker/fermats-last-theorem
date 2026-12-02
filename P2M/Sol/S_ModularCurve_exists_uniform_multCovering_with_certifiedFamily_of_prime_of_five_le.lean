@@ -130,73 +130,10 @@ noncomputable def fibreCoord (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : Valua
     Place (IsLocalRing.ResidueField ↥A) (Fbar A i) → modularFunctionFieldBar (1 * p) :=
   ![fibreCoordInf p A hA Γ, fun x => (frickeInvolutionBar (1 * p)).symm (fibreCoordInf p A hA Γ x)] i
 
-theorem mem_infChart_integers_iff' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (f : modularFunctionFieldBar (1 * p)) :
-    f ∈ (infChart Γ).integers ↔
-      ∃ x y : LaurentSeries ↥A, coeffMap (IsLocalRing.residue ↥A) y ≠ 0 ∧
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x := by
-  first
-  | exact ModularCurve.MultCovering.mem_infChart_integers_iff Γ f
-
-theorem mem_infChart_integers_iff_coe_mem_modularLocalized' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (f : modularFunctionFieldBar (1 * p)) :
-    f ∈ (infChart Γ).integers ↔
-      (f : LaurentSeries (AlgebraicClosure ℚ)) ∈
-        CharPReduction.modularLocalized (1 * p) A.toSubring (IsLocalRing.residue ↥A) := by
-  first
-  | exact ModularCurve.MultCovering.mem_infChart_integers_iff_coe_mem_modularLocalized Γ f
-
-theorem mem_infChart_integers_of_forall_coeff_mem' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (f : modularFunctionFieldBar (1 * p))
-    (hf : ∀ n : ℤ, (f : LaurentSeries (AlgebraicClosure ℚ)).coeff n ∈ A) :
-    f ∈ (infChart Γ).integers := by
-  first
-  | exact ModularCurve.MultCovering.mem_infChart_integers_of_forall_coeff_mem Γ f hf
-
-theorem infChart_residue_coeffMap' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (y : LaurentSeries ↥A)
-    (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar (1 * p)) :
-    ∃ hint : (⟨coeffMap A.subtype y, hy⟩ : modularFunctionFieldBar (1 * p)) ∈ (infChart Γ).integers,
-      (((infChart Γ).residue ⟨_, hint⟩ : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) :
-          LaurentSeries (IsLocalRing.ResidueField ↥A)) = coeffMap (IsLocalRing.residue ↥A) y := by
-  first
-  | exact ModularCurve.MultCovering.infChart_residue_coeffMap Γ y hy
-
-theorem infChart_residue_eq_modularRedLocHom' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (f : modularFunctionFieldBar (1 * p))
-    (hf : (f : LaurentSeries (AlgebraicClosure ℚ)) ∈
-      CharPReduction.modularLocalized (1 * p) A.toSubring (IsLocalRing.residue ↥A)) :
-    ∃ h : f ∈ (infChart Γ).integers,
-      (((infChart Γ).residue ⟨f, h⟩ : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) :
-          LaurentSeries (IsLocalRing.ResidueField ↥A)) =
-        CharPReduction.modularRedLocHom (1 * p) A.toSubring (IsLocalRing.residue ↥A) ⟨_, hf⟩ := by
-  first
-  | exact ModularCurve.MultCovering.infChart_residue_eq_modularRedLocHom Γ f hf
-
-theorem infChart_residue_ne_zero_iff_exists_quotient' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (f : modularFunctionFieldBar (1 * p)) :
-    (∃ h : f ∈ (infChart Γ).integers, (infChart Γ).residue ⟨f, h⟩ ≠ 0) ↔
-      ∃ x y : LaurentSeries ↥A, coeffMap (IsLocalRing.residue ↥A) x ≠ 0 ∧ coeffMap (IsLocalRing.residue ↥A) y ≠ 0 ∧
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x := by
-  first
-  | exact ModularCurve.MultCovering.infChart_residue_ne_zero_iff_exists_quotient Γ f
-
-theorem jF_mem_infChart_integers' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) : jF p ∈ (infChart Γ).integers := by
-  first
-  | exact ModularCurve.MultCovering.jF_mem_infChart_integers Γ hA
-
 theorem jpF_mem_infChart_integers' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) : jpF p ∈ (infChart Γ).integers := by
   first
   | exact ModularCurve.MultCovering.jpF_mem_infChart_integers Γ hA
-
-theorem infChart_residue_jF' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) :
-    (infChart Γ).residue ⟨jF p, jF_mem_infChart_integers' p hp5 A hA Γ Δ⟩
-      = jBar (IsLocalRing.ResidueField ↥A) := by
-  first
-  | exact ModularCurve.MultCovering.infChart_residue_jF Γ hA _
 
 theorem infChart_residue_jpF' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) :
@@ -204,18 +141,6 @@ theorem infChart_residue_jpF' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : Valu
       = jBar (IsLocalRing.ResidueField ↥A) ^ p := by
   first
   | exact ModularCurve.MultCovering.infChart_residue_jpF Γ hA _
-
-theorem infChart_residue_tieG (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) :
-    ∃ h : tieG p ∈ (infChart Γ).integers, (infChart Γ).residue ⟨tieG p, h⟩ = 0 := by
-  have hj := jF_mem_infChart_integers' p hp5 A hA Γ Δ
-  have hjp := jpF_mem_infChart_integers' p hp5 A hA Γ Δ
-  have hmem : tieG p ∈ (infChart Γ).integers :=
-    (infChart Γ).integers.sub_mem hjp ((infChart Γ).integers.pow_mem hj p)
-  refine ⟨hmem, ?_⟩
-  have e1 : (⟨tieG p, hmem⟩ : ↥(infChart Γ).integers) =
-      ⟨jpF p, hjp⟩ - ⟨jF p, hj⟩ ^ p := Subtype.ext rfl
-  rw [e1, map_sub, map_pow, infChart_residue_jpF' p hp5 A hA Γ Δ, infChart_residue_jF' p hp5 A hA Γ Δ, sub_self]
 
 theorem mem_infChart_nodes_iff (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
@@ -257,28 +182,6 @@ theorem cuspInftyBar_mem_infChart_dom' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) 
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) : cuspInftyBar (1 * p) ∈ (infChart Γ).dom := by
   first
   | exact ModularCurve.MultCovering.cuspInftyBar_mem_infChart_dom Γ
-
-theorem infChart_chartData' {ι : Type} [Fintype ι] (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p)
-    (t : ι → modularFunctionFieldBar (1 * p)) (ht : ∀ l, t l ≠ 0) :
-    ∃ B : ℕ, ∀ (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-      [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ),
-      ∀ l : ι, ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ (p : AlgebraicClosure ℚ) ^ B * c ∈ A ∧
-        (p : AlgebraicClosure ℚ) ^ B * c⁻¹ ∈ A ∧
-        ∃ h : c • t l ∈ (infChart Γ).integers, (infChart Γ).residue ⟨c • t l, h⟩ ≠ 0 := by
-  first
-  | (obtain ⟨B, hB⟩ := ModularCurve.MultCovering.infChart_chartData p t ht
-     exact ⟨B, fun A hA _ _ Γ _ => hB A hA Γ⟩)
-
-theorem mem_zeroChart_integers_iff (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (f : modularFunctionFieldBar (1 * p)) :
-    f ∈ (zeroChart Γ).integers ↔ frickeInvolutionBar (1 * p) f ∈ (infChart Γ).integers := Iff.rfl
-
-theorem zeroChart_residue_eq (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (f : modularFunctionFieldBar (1 * p)) (h : f ∈ (zeroChart Γ).integers) :
-    (zeroChart Γ).residue ⟨f, h⟩
-      = (infChart Γ).residue ⟨frickeInvolutionBar (1 * p) f, (mem_zeroChart_integers_iff p hp5 A hA Γ Δ f).mp h⟩ := by
-  first
-  | rfl
 
 theorem mem_zeroChart_nodes_iff' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
@@ -629,91 +532,13 @@ theorem tie_tgtLift (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubri
   rw [ssValue_edgeOf, hres, ← zpow_natCast, Place.ord_zpow, ord_charLGeomPlaceOfPoint_jBar_sub, if_pos rfl, mul_one]
   exact_mod_cast (Fact.out : p.Prime).pos
 
-theorem tie (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (hp : p.Prime) (hpp : p ∣ 1 * p) :
-    (letI : NeZero p := ⟨hp.ne_zero⟩;
-     ∀ a : IsLocalRing.ResidueField ↥A, a ∈ ssJSet p (IsLocalRing.ResidueField ↥A) →
-      a ≠ 0 → a ≠ 1728 → ∃ e,
-      (Δ.annIn e).param
-        = (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full (1 * p) hpp)⟩ :
-                modularFunctionFieldBar (1 * p))
-          - (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-                coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                  (modularFunctionField_le_full (1 * p) (jq_mem (1 * p)))⟩ : modularFunctionFieldBar (1 * p)) ^ p ∧
-      (∃ xl : A, IsLocalRing.residue ↥A xl = a ∧
-        ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-                coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                  (modularFunctionField_le_full (1 * p) (jq_mem (1 * p)))⟩ : modularFunctionFieldBar (1 * p))
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)) (xl : AlgebraicClosure ℚ)
-            ∈ (chart Γ (src p e)).integers,
-          0 < (nodeSrc Γ e).ord ((chart Γ (src p e)).residue ⟨_, h⟩)) ∧
-      (∃ yl : A, IsLocalRing.residue ↥A yl = a ^ p ∧
-        ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full (1 * p) hpp)⟩ :
-                modularFunctionFieldBar (1 * p))
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p)) (yl : AlgebraicClosure ℚ)
-            ∈ (chart Γ (tgt p e)).integers,
-          0 < (nodeTgt Γ e).ord ((chart Γ (tgt p e)).residue ⟨_, h⟩))) := by
-  first
-  | (intro a ha ha0 ha1728
-     exact ⟨edgeOf Γ a ha,
-       Δ.param_eq_tieG (edgeOf Γ a ha)
-         (by rw [ssValue_edgeOf]; exact ha0) (by rw [ssValue_edgeOf]; exact ha1728),
-       tie_srcLift' p hp5 A hA Γ Δ a ha ha0 ha1728, tie_tgtLift p hp5 A hA Γ Δ a ha ha0 ha1728⟩)
-
 end PerA
 
 section WsTwentyInterface
 
-theorem goodFamily_ne_zero (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) : ∀ i, goodFamily Φ i ≠ 0 :=
-  fun i => Φ.t_basis.1.ne_zero i
-
-theorem linkMatrixInv_mul' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
-    linkMatrixInv Φ s hs * linkMatrix Φ s hs = 1 := by
-  first
-  | exact ModularCurve.MultCovering.linkMatrixInv_mul Φ s hs
-
-theorem linkMatrix_mul_inv' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
-    linkMatrix Φ s hs * linkMatrixInv Φ s hs = 1 := by
-  first
-  | exact ModularCurve.MultCovering.linkMatrix_mul_inv Φ s hs
-
-theorem eq_sum_linkMatrix_smul_goodFamily' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
-    ∀ i, s i = ∑ j, linkMatrix Φ s hs i j • goodFamily Φ j := by
-  intro i
-  simp_rw [Algebra.smul_def]
-  exact ModularCurve.MultCovering.eq_sum_linkMatrix_mul_goodFamily Φ s hs i
-
-theorem linkBudget_spec' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p) :
-    ∀ i j, (p : AlgebraicClosure ℚ) ^ linkBudget Φ s hs * linkMatrix Φ s hs i j ∈ A ∧
-      (p : AlgebraicClosure ℚ) ^ linkBudget Φ s hs * linkMatrixInv Φ s hs i j ∈ A :=
-  ModularCurve.MultCovering.linkBudget_spec Φ s hs A hA
-
 theorem goodFamily_zero_eq_one' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
     (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
     ∀ i : Fin r, (i : ℕ) = 0 → goodFamily Φ i = 1 := Φ.t_zero
-
-theorem goodFamily_isEmbBasis (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
-    IsEmbBasis (1 * p) (goodFamily Φ) := Φ.t_basis
-
-theorem goodFamily_mem_riemannRochSpace (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
-    ∀ i, goodFamily Φ i ∈ riemannRochSpace (embDivisor (1 * p)) := by
-  first
-  | (intro i; rw [← Φ.t_basis.2]; exact Submodule.subset_span ⟨i, rfl⟩)
-
-theorem one_le_hasseExp' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p]
-    (Γ : ChartCtx p A) {r : ℕ} (Φ : FamCtx p r) :
-    ∀ l : Fin r, 1 ≤ (l : ℕ) → 1 ≤ hasseExp Φ.toFamData l := ModularCurve.MultCovering.one_le_hasseExp p A hA Γ Φ
 
 theorem hasseExp_zero' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
     (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
@@ -725,9 +550,6 @@ theorem jBar_sub_algebraMap_ne_zero (k : Type) [Field k] [DecidableEq k] (c : k)
   have := ord_charLGeomPlaceOfPoint_jBar_sub k c c
   rw [h, Place.ord_zero, if_pos rfl] at this
   exact zero_ne_one this
-
-theorem jBar_ne_zero (k : Type) [Field k] [DecidableEq k] : jBar k ≠ 0 := by
-  simpa using jBar_sub_algebraMap_ne_zero k 0
 
 private theorem _root_.AlgebraicCurve.Place.ord_finset_prod {K F : Type*} [Field K] [Field F] [Algebra K F]
     (v : Place K F) {ι : Type*} (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
@@ -775,13 +597,6 @@ theorem ord_charLGeomPlaceOfPoint_aeval_jBar (k : Type) [Field k] [DecidableEq k
       (fun x => (ratFuncEquivCharLOneC k).commutes x) (RationalFunctionField.placeOfPoint k a) from rfl,
     Place.ord_congrRingEquiv, RationalFunctionField.ord_placeOfPoint_algebraMap a hQ]
 
-theorem ord_charLGeomPlaceOfPoint_aeval_jBar_eq_zero (k : Type) [Field k] [DecidableEq k] (a : k)
-    (Q : Polynomial k) (hQa : Q.eval a ≠ 0) :
-    (charLGeomPlaceOfPoint k a).ord (Polynomial.aeval (jBar k) Q) = 0 := by
-  have hQ : Q ≠ 0 := fun h => hQa (by rw [h, Polynomial.eval_zero])
-  rw [ord_charLGeomPlaceOfPoint_aeval_jBar k a Q hQ]
-  exact_mod_cast Polynomial.rootMultiplicity_eq_zero hQa
-
 theorem aeval_jBar_injective (k : Type) [Field k] :
     Function.Injective (Polynomial.aeval (R := k) (jBar k)) := by
   have htr : Transcendental k (jBar k) :=
@@ -824,44 +639,6 @@ theorem zeroChart_goodFamilyZero_residue_ne_zero' (p : ℕ) [Fact p.Prime] (hp5 
     (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
     ∃ hint : ∀ i, goodFamilyZero Φ.toFamData i ∈ (zeroChart Γ).integers,
       ∀ i, (zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData i, hint i⟩ ≠ 0 := ModularCurve.MultCovering.zeroChart_residue_goodFamilyZero_ne_zero p A hA Γ Φ
-
-theorem infChart_chartData_goodFamily' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
-    ∃ (hint : ∀ i, goodFamily Φ i ∈ (infChart Γ).integers)
-      (cQ iQ : Place (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)
-        → Fin r),
-      (∀ P ∈ (infChart Γ).dom, P.IsRational ∧ ((infChart Γ).placeMap P).IsRational) ∧
-      (∀ P ∈ (infChart Γ).dom,
-        (infChart Γ).residue ⟨goodFamily Φ (cQ ((infChart Γ).placeMap P)), hint _⟩ ≠ 0) ∧
-      (∀ P ∈ (infChart Γ).dom, ∀ j,
-        goodFamily Φ j * (goodFamily Φ (cQ ((infChart Γ).placeMap P)))⁻¹
-          ∈ (infChart Γ).integers) ∧
-      (∀ P ∈ (infChart Γ).dom, ∀ j,
-        goodFamily Φ j * (goodFamily Φ (cQ ((infChart Γ).placeMap P)))⁻¹
-          ∈ P.toValuationSubring) ∧
-      (∀ P ∈ (infChart Γ).dom,
-        ∀ hmem : goodFamily Φ (iQ ((infChart Γ).placeMap P))
-            * (goodFamily Φ (cQ ((infChart Γ).placeMap P)))⁻¹ ∈ (infChart Γ).integers,
-        ((infChart Γ).placeMap P).ord ((infChart Γ).residue ⟨_, hmem⟩
-          - algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)
-              (((infChart Γ).placeMap P).evalAt ((infChart Γ).residue ⟨_, hmem⟩))) = 1) ∧
-      (∀ P ∈ (infChart Γ).dom, ∀ Q ∈ (infChart Γ).dom,
-        (infChart Γ).placeMap P ≠ (infChart Γ).placeMap Q →
-        ∀ (hmP : ∀ j, goodFamily Φ j
-              * (goodFamily Φ (cQ ((infChart Γ).placeMap P)))⁻¹ ∈ (infChart Γ).integers)
-          (hmQ : ∀ j, goodFamily Φ j
-              * (goodFamily Φ (cQ ((infChart Γ).placeMap Q)))⁻¹ ∈ (infChart Γ).integers),
-        ∃ i j, ((infChart Γ).placeMap P).evalAt ((infChart Γ).residue ⟨_, hmP i⟩)
-            * ((infChart Γ).placeMap Q).evalAt ((infChart Γ).residue ⟨_, hmQ j⟩)
-          ≠ ((infChart Γ).placeMap P).evalAt ((infChart Γ).residue ⟨_, hmP j⟩)
-            * ((infChart Γ).placeMap Q).evalAt ((infChart Γ).residue ⟨_, hmQ i⟩)) ∧
-      (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ P ∈ (infChart Γ).dom, ∃ l : Fin r, 1 ≤ (l : ℕ) ∧
-          μ (P.evalAt (goodFamily Φ l
-            * (goodFamily Φ (cQ ((infChart Γ).placeMap P)))⁻¹)) = 1) := by
-  first
-  | exact ModularCurve.MultCovering.infChart_chartData_goodFamily p hp5 A hA Γ Φ
 
 theorem zeroChart_chartData_goodFamilyZero (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
@@ -909,44 +686,6 @@ theorem zeroChart_chartData_goodFamilyZero (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤
       exact ModularCurve.MultCovering.zeroChart_chartData_goodFamilyZero_of_linearIndependent p h13 A hA Γ Φ hint hLI
     · exact ModularCurve.MultCovering.zeroChart_chartData_goodFamilyZero_of_lt_thirteen p hp5 (lt_of_not_ge h13) A hA Γ Δ Φ hAd μ hμ hμA
 
-theorem zeroChart_chartData_goodFamilyZero_of_hw1 (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s)
-    (hw1 : ∀ e, ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728) :
-    ∃ (hint : ∀ i, goodFamilyZero Φ.toFamData i ∈ (zeroChart Γ).integers)
-      (cQ iQ : Place (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)
-        → Fin r),
-      (∀ P ∈ (zeroChart Γ).dom, P.IsRational ∧ ((zeroChart Γ).placeMap P).IsRational) ∧
-      (∀ P ∈ (zeroChart Γ).dom,
-        (zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData (cQ ((zeroChart Γ).placeMap P)), hint _⟩
-          ≠ 0) ∧
-      (∀ P ∈ (zeroChart Γ).dom, ∀ j,
-        goodFamilyZero Φ.toFamData j * (goodFamilyZero Φ.toFamData (cQ ((zeroChart Γ).placeMap P)))⁻¹
-          ∈ (zeroChart Γ).integers) ∧
-      (∀ P ∈ (zeroChart Γ).dom, ∀ j,
-        goodFamilyZero Φ.toFamData j * (goodFamilyZero Φ.toFamData (cQ ((zeroChart Γ).placeMap P)))⁻¹
-          ∈ P.toValuationSubring) ∧
-      (∀ P ∈ (zeroChart Γ).dom,
-        ∀ hmem : goodFamilyZero Φ.toFamData (iQ ((zeroChart Γ).placeMap P))
-            * (goodFamilyZero Φ.toFamData (cQ ((zeroChart Γ).placeMap P)))⁻¹
-              ∈ (zeroChart Γ).integers,
-        ((zeroChart Γ).placeMap P).ord ((zeroChart Γ).residue ⟨_, hmem⟩
-          - algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)
-              (((zeroChart Γ).placeMap P).evalAt ((zeroChart Γ).residue ⟨_, hmem⟩))) = 1) ∧
-      (∀ P ∈ (zeroChart Γ).dom, ∀ Q ∈ (zeroChart Γ).dom,
-        (zeroChart Γ).placeMap P ≠ (zeroChart Γ).placeMap Q →
-        ∀ (hmP : ∀ j, goodFamilyZero Φ.toFamData j
-              * (goodFamilyZero Φ.toFamData (cQ ((zeroChart Γ).placeMap P)))⁻¹
-                ∈ (zeroChart Γ).integers)
-          (hmQ : ∀ j, goodFamilyZero Φ.toFamData j
-              * (goodFamilyZero Φ.toFamData (cQ ((zeroChart Γ).placeMap Q)))⁻¹
-                ∈ (zeroChart Γ).integers),
-        ∃ i j, ((zeroChart Γ).placeMap P).evalAt ((zeroChart Γ).residue ⟨_, hmP i⟩)
-            * ((zeroChart Γ).placeMap Q).evalAt ((zeroChart Γ).residue ⟨_, hmQ j⟩)
-          ≠ ((zeroChart Γ).placeMap P).evalAt ((zeroChart Γ).residue ⟨_, hmP j⟩)
-            * ((zeroChart Γ).placeMap Q).evalAt ((zeroChart Γ).residue ⟨_, hmQ i⟩)) :=
-  ModularCurve.MultCovering.zeroChart_chartData_goodFamilyZero_of_forall_ssValue_ne p A hA Γ Φ hw1
-
 theorem chartComparison (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
     (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s)
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
@@ -976,38 +715,6 @@ theorem chartComparison (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ :
       zeroChart_chartData_goodFamilyZero p hp5 A hA Γ Δ Φ s hs hAd μ hμ hμA
     exact ModularCurve.MultCovering.chartComparison_zeroChart_of_chartData_of_fibreCoord p hp5 A hA Γ Δ Φ s hs
       hint0 cQ iQ hrat hcQ hratio hreg himm hsep (fibreCoord p hp5 A hA Γ Δ 1) (fibreCoords p hp5 A hA Γ Δ 1) μ hμ hμA
-
-theorem zeroChart_hasse_small (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s) :
-    ∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-      ∀ Q ∈ (zeroChart Γ).dom, ∀ l : Fin r, 1 ≤ (l : ℕ) →
-        goodFamily Φ l ∈ Q.toValuationSubring ∧ μ (Q.evalAt (goodFamily Φ l)) < 1 := by
-
-  intro μ hμA Q hQ l hl
-  have hp : p.Prime := Fact.out
-  obtain ⟨-, hmem⟩ := ModularCurve.MultCovering.abv_evalAt_goodFamily_le_pow_hasseExp_of_mem_zeroChart_dom
-    p A hA Γ Φ μ hμA Q hQ
-  obtain ⟨hQmem, hle⟩ := hmem l
-  refine ⟨hQmem, hle.trans_lt ?_⟩
-  have hp0 : (p : AlgebraicClosure ℚ) ≠ 0 := Nat.cast_ne_zero.mpr hp.ne_zero
-  have hpos : 0 < μ (p : AlgebraicClosure ℚ) := μ.pos hp0
-
-  have hpinv : (p : AlgebraicClosure ℚ)⁻¹ ∉ A := by
-    intro h
-    have h1 : A.valuation ((p : AlgebraicClosure ℚ)⁻¹) ≤ 1 := (A.valuation_le_one_iff _).mpr h
-    have h2 : A.valuation (p : AlgebraicClosure ℚ) < 1 := (A.mem_nonunits_iff).mp hA
-    have hv0 : 0 < A.valuation (p : AlgebraicClosure ℚ) :=
-      zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hp0)
-    rw [map_inv₀, inv_le_one₀ hv0] at h1
-    exact not_lt.mpr h1 h2
-  have hμp : 1 < μ ((p : AlgebraicClosure ℚ)⁻¹) := not_le.mp (fun h => hpinv ((hμA _).mpr h))
-  rw [map_inv₀, one_lt_inv₀ hpos] at hμp
-  have hn := ModularCurve.MultCovering.one_le_hasseExp p A hA Γ Φ l hl
-  calc μ (p : AlgebraicClosure ℚ) ^ hasseExp Φ.toFamData l
-      ≤ μ (p : AlgebraicClosure ℚ) ^ 1 := pow_le_pow_of_le_one hpos.le hμp.le hn
-    _ = μ (p : AlgebraicClosure ℚ) := pow_one _
-    _ < 1 := hμp
 
 theorem infChart_nodeData' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
@@ -1060,42 +767,6 @@ theorem infChart_nodeData' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : Valuati
       | smul c f _ hf => rw [Polynomial.eval_smul, hf, smul_zero]
     exact one_ne_zero ((Polynomial.eval_one (x := ssValue Γ e)).symm.trans (hev 1 h1))
 
-theorem zeroChart_nodeData (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s)
-    (hw1 : ∀ e, ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728) :
-    (∃ hint : ∀ l, goodFamilyZero Φ.toFamData l ∈ (zeroChart Γ).integers,
-      ∀ (e : Fin (mAnnuli p)) (l : Fin r),
-        -1 ≤ (nodeSrc Γ e).ord ((zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData l, hint l⟩)) ∧
-    ∀ e : Fin (mAnnuli p), ∃ (le : Fin r) (_ : 1 ≤ (le : ℕ)) (hint : goodFamily Φ le ∈ (infChart Γ).integers),
-      (nodeTgt Γ e).ord ((infChart Γ).residue ⟨goodFamily Φ le, hint⟩) = 1 ∧
-      ∀ (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ), (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ i : Fin r, ∃ h0 : goodFamilyZero Φ.toFamData i * (goodFamilyZero Φ.toFamData le)⁻¹ ∈ (zeroChart Γ).integers,
-          (zeroChart Γ).residue ⟨_, h0⟩ ∈ (nodeSrc Γ e).toValuationSubring ∧
-          ∀ R ∈ (Δ.annIn e).dom, ∃ hmem : R.evalAt (goodFamilyZero Φ.toFamData i * (goodFamilyZero Φ.toFamData le)⁻¹) ∈ A,
-            IsLocalRing.residue ↥A ⟨_, hmem⟩ = (nodeSrc Γ e).evalAt ((zeroChart Γ).residue ⟨_, h0⟩) := by
-  refine ⟨ModularCurve.MultCovering.neg_one_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero p A hA Γ Δ Φ hw1, fun e => ?_⟩
-  obtain ⟨hint, hnd⟩ := infChart_nodeData' p hp5 A hA Γ Δ Φ s hs
-  obtain ⟨le, hle, hord⟩ := (hnd e).2
-  exact ⟨le, hle, hint le, hord, fun μ hμA =>
-    ModularCurve.MultCovering.residue_evalAt_goodFamilyZero_div_eq_evalAt_nodeSrc_of_forall_widthOne
-      p A hA Γ Δ Φ hw1 e le hle (hint le) hord μ hμA⟩
-
-theorem annIn_modulus_eq_p_mul_unit' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (e : Fin (mAnnuli p))
-    (he0 : ssValue Γ e ≠ 0) (he1728 : ssValue Γ e ≠ 1728) :
-    ∃ u : ↥A, IsUnit u ∧ ((Δ.annIn e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) * u := by
-  first
-  | exact ModularCurve.MultCovering.AnnCtx.exists_isUnit_modulus_eq_mul_of_ssValue_ne p A Γ Δ e he0 he1728
-
-theorem annIn_wide' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) (e : Fin (mAnnuli p)) :
-    ∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-      ∃ Q₁ ∈ (Δ.annIn e).dom, ∃ Q₂ ∈ (Δ.annIn e).dom,
-        μ (Q₁.evalAt (Δ.annIn e).param) ≠ μ (Q₂.evalAt (Δ.annIn e).param) := by
-  first
-  | exact fun μ hμ => ModularCurve.MultCovering.AnnCtx.exists_mem_dom_abv_evalAt_param_ne Δ e μ hμ
-
 end WsTwentyInterface
 
 theorem exists_rootCtx (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
@@ -1112,150 +783,6 @@ theorem exists_rootCtx (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSu
   obtain ⟨Γ, hsep, hcov⟩ := exists_chartCtx_separated_covering p hp5 A hA
   haveI : IsAlgClosed (IsLocalRing.ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField A
   exact ⟨Γ, hsep, hcov, nonempty_annCtx p hp5 A Γ⟩
-
-theorem mainAll (p : ℕ) [Fact p.Prime] (hp : p.Prime) (hp5 : 5 ≤ p) :
-    StatementAll p hp (1 * p) (dvd_mul_left p 1) := by
-  intro r s hs
-  obtain ⟨Φ, horthInf, horthZero, hAdapt⟩ :=
-    ModularCurve.MultCovering.exists_famCtx_orth_linearIndependent_zeroChart_residue p hp5 s hs
-  first
-  | (refine ⟨nCharts, mAnnuli p, windowExp p s, modulusExp, compConst Φ s hs, mAnnuli_pos p hp hp5,
-      fun A hA inst => ?_⟩
-
-     obtain rfl : inst = ModularCurve.instDecidableEqResidueFieldSemistable A := Subsingleton.elim _ _
-     letI : DecidableEq (IsLocalRing.ResidueField ↥A) := ModularCurve.instDecidableEqResidueFieldSemistable A
-     haveI : CharP (IsLocalRing.ResidueField ↥A) p := charP_residueField p hp5 A hA
-     obtain ⟨Γ, hsep, hcov, ⟨Δ⟩⟩ := exists_rootCtx p hp5 A hA
-     exact ⟨Fbar A, fun i => inferInstance, fun i => inferInstance, chart Γ, Δ.annIn,
-      Δ.annOut, src p, tgt p, nodeSrc Γ, nodeTgt Γ,
-      fibreCoord p hp5 A hA Γ Δ, Δ.twoEnded, Δ.attached, node_is_end p hp5 A hA Γ Δ,
-      end_unique p hp5 A hA Γ Δ, partition p hp5 A hA Γ Δ hsep hcov, gaussWindow p hp5 Φ s hs A hA Γ Δ,
-      residueFields p hp5 A hA Γ Δ, connected p hp hp5, modulus_dvd' p hp5 A hA Γ Δ,
-      p_dvd_modulus' p hp5 A hA Γ Δ, fibreCoords p hp5 A hA Γ Δ, chartComparison p hp5 Φ s hs A hA Γ Δ (hAdapt A hA Γ),
-      crossComparison p hp5 Φ s hs A hA Γ Δ
-        (fun P => (partition p hp5 A hA Γ Δ hsep hcov P).imp (fun h => ⟨h.choose, h.choose_spec.1⟩) (fun h => ⟨h.choose, h.choose_spec.1⟩)),
-      tie p hp5 A hA Γ Δ hp (dvd_mul_left p 1)⟩)
-
-def StatementWith (p : ℕ) (hp : p.Prime) (lvl : ℕ) [NeZero lvl] (hpl : p ∣ lvl) {r : ℕ}
-    (s : Fin r → modularFunctionFieldBar lvl) : Prop :=
-    ∃ (n m B k : ℕ) (Cc : ℝ) (t : Fin r → modularFunctionFieldBar lvl)
-      (M Minv : Matrix (Fin r) (Fin r) (AlgebraicClosure ℚ)) (nexp : Fin r → ℕ) (Bl : ℕ), 0 < m ∧
-    (∀ l : Fin r, (l : ℕ) = 0 → t l = 1) ∧
-    (∀ i, s i = ∑ j, algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) (M i j) * t j) ∧
-    Minv * M = 1 ∧ M * Minv = 1 ∧
-    (∀ l : Fin r, (l : ℕ) = 0 → nexp l = 0) ∧ (∀ l : Fin r, 1 ≤ (l : ℕ) → 1 ≤ nexp l) ∧ (∀ l, nexp l ≤ k) ∧
-    ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime p →
-    ∀ [DecidableEq (IsLocalRing.ResidueField ↥A)],
-    ∃ (Fbar : Fin n → Type) (_ : ∀ i, Field (Fbar i))
-      (_ : ∀ i, Algebra (IsLocalRing.ResidueField ↥A) (Fbar i))
-      (C : ∀ i, ComponentChart A (modularFunctionFieldBar lvl) (Fbar i))
-      (An An' : Fin m → Annulus A (modularFunctionFieldBar lvl)) (src tgt : Fin m → Fin n)
-      (xs : ∀ e, Place (IsLocalRing.ResidueField ↥A) (Fbar (src e)))
-      (xt : ∀ e, Place (IsLocalRing.ResidueField ↥A) (Fbar (tgt e)))
-      (T : ∀ i, Place (IsLocalRing.ResidueField ↥A) (Fbar i) → modularFunctionFieldBar lvl),
-      (∀ e, (An' e).dom = (An e).dom ∧ (An' e).modulus = (An e).modulus ∧
-        ((An e).modulus : AlgebraicClosure ℚ) ≠ 0 ∧
-        (An' e).param * (An e).param
-          = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) ((An e).modulus : AlgebraicClosure ℚ)) ∧
-      (∀ e, (An e).IsAttached (C (src e)) (xs e) ∧ (An' e).IsAttached (C (tgt e)) (xt e)) ∧
-      (∀ i, ∀ x ∈ (C i).nodes, ∃ e,
-        (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)) = ⟨i, x⟩ ∨
-        (⟨tgt e, xt e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)) = ⟨i, x⟩) ∧
-      (∀ i, ∀ x ∈ (C i).nodes, ∀ E E' : Fin m ⊕ Fin m,
-        Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)))
-            (fun e => ⟨tgt e, xt e⟩) E = ⟨i, x⟩ →
-        Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)))
-            (fun e => ⟨tgt e, xt e⟩) E' = ⟨i, x⟩ → E = E') ∧
-      (∀ P : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl),
-        (∃ i, P ∈ (C i).dom ∧ (∀ j, P ∈ (C j).dom → j = i) ∧ ∀ e, P ∉ (An e).dom) ∨
-        (∃ e, P ∈ (An e).dom ∧ (∀ e', P ∈ (An e').dom → e' = e) ∧ ∀ i, P ∉ (C i).dom)) ∧
-      (∃ i, cuspInftyBar lvl ∈ (C i).dom ∧
-        ∀ l : Fin r, ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ (p : AlgebraicClosure ℚ) ^ B * c ∈ A ∧
-          (p : AlgebraicClosure ℚ) ^ B * c⁻¹ ∈ A ∧
-          ∃ h : c • s l ∈ (C i).integers, (C i).residue ⟨c • s l, h⟩ ≠ 0) ∧
-      (∀ i, HasPrincipalDivisors (IsLocalRing.ResidueField ↥A) (Fbar i) ∧
-        ∀ x : Place (IsLocalRing.ResidueField ↥A) (Fbar i), x.IsRational) ∧
-      (∀ i j : Fin n, Relation.ReflTransGen
-        (fun a b : Fin n => ∃ e, (src e = a ∧ tgt e = b) ∨ (src e = b ∧ tgt e = a)) i j) ∧
-      (∀ e, ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-        (p : AlgebraicClosure ℚ) ^ k = ((An e).modulus : AlgebraicClosure ℚ) * a) ∧
-      (∀ e, ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-        ((An e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) * a) ∧
-      (∀ i, ∀ P ∈ (C i).dom,
-        ∃ h : T i ((C i).placeMap P)
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) (P.evalAt (T i ((C i).placeMap P)))
-              ∈ (C i).integers,
-          (C i).residue ⟨_, h⟩ ≠ 0 ∧ ((C i).placeMap P).ord ((C i).residue ⟨_, h⟩) = 1 ∧
-          0 < P.ord (T i ((C i).placeMap P)
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) (P.evalAt (T i ((C i).placeMap P)))) ∧
-          ∀ Q ∈ (C i).dom, (C i).placeMap Q = (C i).placeMap P → Q ≠ P →
-            Q.ord (T i ((C i).placeMap P)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) (P.evalAt (T i ((C i).placeMap P)))) = 0) ∧
-      (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ →
-        (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ i, ∀ P ∈ (C i).dom, ∀ Q ∈ (C i).dom, P ≠ Q →
-          (∃ i' j', evalVec s P i' * evalVec s Q j' ≠ evalVec s P j' * evalVec s Q i') →
-          ((C i).placeMap P = (C i).placeMap Q →
-            |prox μ (evalVec s P) (evalVec s Q)
-                + Real.log (μ (P.evalAt (T i ((C i).placeMap P)) - Q.evalAt (T i ((C i).placeMap P))))|
-              ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ)))) ∧
-          ((C i).placeMap P ≠ (C i).placeMap Q →
-            |prox μ (evalVec s P) (evalVec s Q)| ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ))))) ∧
-      (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ →
-        (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ P Q : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl),
-          (∀ i, P ∈ (C i).dom → Q ∉ (C i).dom) → (∀ e, P ∈ (An e).dom → Q ∉ (An e).dom) →
-          (∃ i' j', evalVec s P i' * evalVec s Q j' ≠ evalVec s P j' * evalVec s Q i') →
-          |prox μ (evalVec s P) (evalVec s Q)| ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ)))) ∧
-      (∀ i j, (p : AlgebraicClosure ℚ) ^ Bl * M i j ∈ A ∧ (p : AlgebraicClosure ℚ) ^ Bl * Minv i j ∈ A) ∧
-      (∀ e, ∀ l : Fin r, ∃ h : t l ∈ (C (tgt e)).integers,
-        (C (tgt e)).residue ⟨t l, h⟩ ≠ 0 ∧ (1 ≤ (l : ℕ) → 1 ≤ (xt e).ord ((C (tgt e)).residue ⟨t l, h⟩))) ∧
-      (∀ e, ∃ l : Fin r, 1 ≤ (l : ℕ) ∧ ∃ h : t l ∈ (C (tgt e)).integers, (xt e).ord ((C (tgt e)).residue ⟨t l, h⟩) = 1) ∧
-      (∀ e, ∀ l : Fin r, ∃ h : (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) ((p : AlgebraicClosure ℚ) ^ nexp l))⁻¹ * t l
-          ∈ (C (src e)).integers, (C (src e)).residue ⟨_, h⟩ ≠ 0) ∧
-      (∀ e, ∀ R ∈ (An e).dom, ∀ l : Fin r, 1 ≤ (l : ℕ) →
-        t l ∈ R.toValuationSubring ∧ ∃ h : R.evalAt (t l) ∈ A, (⟨R.evalAt (t l), h⟩ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A) ∧
-      (letI : NeZero p := ⟨hp.ne_zero⟩;
-       ∀ a : IsLocalRing.ResidueField ↥A, a ∈ ssJSet p (IsLocalRing.ResidueField ↥A) →
-        a ≠ 0 → a ≠ 1728 → ∃ e,
-        (An e).param
-          = (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full lvl hpl)⟩ :
-                modularFunctionFieldBar lvl)
-            - (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-                coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                  (modularFunctionField_le_full lvl (jq_mem lvl))⟩ : modularFunctionFieldBar lvl) ^ p ∧
-        (∃ xl : A, IsLocalRing.residue ↥A xl = a ∧
-          ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full lvl (jq_mem lvl))⟩ : modularFunctionFieldBar lvl)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) (xl : AlgebraicClosure ℚ)
-              ∈ (C (src e)).integers,
-            0 < (xs e).ord ((C (src e)).residue ⟨_, h⟩)) ∧
-        (∃ yl : A, IsLocalRing.residue ↥A yl = a ^ p ∧
-          ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full lvl hpl)⟩ :
-                modularFunctionFieldBar lvl)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar lvl) (yl : AlgebraicClosure ℚ)
-              ∈ (C (tgt e)).integers,
-            0 < (xt e).ord ((C (tgt e)).residue ⟨_, h⟩)) ∧
-        (∃ u : AlgebraicClosure ℚ, u ∈ A ∧ u⁻¹ ∈ A ∧
-          ((An e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) * u))
-
-def StatementAllWith (p : ℕ) (hp : p.Prime) (lvl : ℕ) [NeZero lvl] (hpl : p ∣ lvl) : Prop :=
-  ∀ {r : ℕ} (s : Fin r → modularFunctionFieldBar lvl), IsEmbBasis lvl s → StatementWith p hp lvl hpl s
-
-theorem StatementAllWith_congr (p : ℕ) (hp : p.Prime) {l₁ l₂ : ℕ} [NeZero l₁] [NeZero l₂] (h : l₁ = l₂)
-    (h₁ : p ∣ l₁) (h₂ : p ∣ l₂) : StatementAllWith p hp l₁ h₁ → StatementAllWith p hp l₂ h₂ := by
-  subst h
-  exact id
-
-theorem ex_linkBudget (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ} (Φ : FamCtx p r)
-    (s : Fin r → modularFunctionFieldBar (1 * p)) (hs : IsEmbBasis (1 * p) s)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p) :
-    ∀ i j, (p : AlgebraicClosure ℚ) ^ linkBudget Φ s hs * linkMatrix Φ s hs i j ∈ A ∧
-      (p : AlgebraicClosure ℚ) ^ linkBudget Φ s hs * linkMatrixInv Φ s hs i j ∈ A :=
-  linkBudget_spec Φ s hs A hA
 
 theorem ex_infEnds (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubring (AlgebraicClosure ℚ))
     (hA : A.LiesOverPrime p) [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
@@ -1339,46 +866,6 @@ theorem ex_tieWith (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (A : ValuationSubrin
        rw [inv_eq_of_mul_eq_one_right]
        exact_mod_cast hv
      rw [this]; exact v.2)
-
-theorem mainAllWith (p : ℕ) [Fact p.Prime] (hp : p.Prime) (hp5 : 5 ≤ p) :
-    StatementAllWith p hp (1 * p) (dvd_mul_left p 1) := by
-  intro r s hs
-  obtain ⟨Φ, horthInf, horthZero, hAdapt⟩ :=
-    ModularCurve.MultCovering.exists_famCtx_orth_linearIndependent_zeroChart_residue p hp5 s hs
-
-  obtain ⟨A₀, hA₀⟩ := ValuationSubring.exists_liesOverPrime_algebraicClosure_rat ⟨p, hp⟩
-  letI : DecidableEq (IsLocalRing.ResidueField ↥A₀) := ModularCurve.instDecidableEqResidueFieldSemistable A₀
-  haveI : CharP (IsLocalRing.ResidueField ↥A₀) p := charP_residueField p hp5 A₀ hA₀
-  obtain ⟨Γ₀, -, -, ⟨Δ₀⟩⟩ := exists_rootCtx p hp5 A₀ hA₀
-  refine ⟨nCharts, mAnnuli p, windowExp p s, modulusExp, compConst Φ s hs,
-    goodFamily Φ, linkMatrix Φ s hs, linkMatrixInv Φ s hs, fun l => hasseExp Φ.toFamData l, linkBudget Φ s hs,
-    mAnnuli_pos p hp hp5,
-    goodFamily_zero_eq_one' p hp5 Φ s hs,
-    ModularCurve.MultCovering.eq_sum_linkMatrix_mul_goodFamily Φ s hs,
-    ModularCurve.MultCovering.linkMatrixInv_mul Φ s hs,
-    ModularCurve.MultCovering.linkMatrix_mul_inv Φ s hs,
-    hasseExp_zero' p hp5 Φ s hs,
-    ModularCurve.MultCovering.one_le_hasseExp p A₀ hA₀ Γ₀ Φ,
-    ModularCurve.MultCovering.hasseExp_le_modulusExp p A₀ hA₀ Γ₀ Δ₀ Φ,
-    fun A hA inst => ?_⟩
-  obtain rfl : inst = ModularCurve.instDecidableEqResidueFieldSemistable A := Subsingleton.elim _ _
-  letI : DecidableEq (IsLocalRing.ResidueField ↥A) := ModularCurve.instDecidableEqResidueFieldSemistable A
-  haveI : CharP (IsLocalRing.ResidueField ↥A) p := charP_residueField p hp5 A hA
-  obtain ⟨Γ, hsep, hcov, ⟨Δ⟩⟩ := exists_rootCtx p hp5 A hA
-  exact ⟨Fbar A, fun i => inferInstance, fun i => inferInstance, chart Γ, Δ.annIn,
-    Δ.annOut, src p, tgt p, nodeSrc Γ, nodeTgt Γ,
-    fibreCoord p hp5 A hA Γ Δ, Δ.twoEnded, Δ.attached, node_is_end p hp5 A hA Γ Δ,
-    end_unique p hp5 A hA Γ Δ, partition p hp5 A hA Γ Δ hsep hcov, gaussWindow p hp5 Φ s hs A hA Γ Δ,
-    residueFields p hp5 A hA Γ Δ, connected p hp hp5, modulus_dvd' p hp5 A hA Γ Δ,
-    p_dvd_modulus' p hp5 A hA Γ Δ, fibreCoords p hp5 A hA Γ Δ, chartComparison p hp5 Φ s hs A hA Γ Δ (hAdapt A hA Γ),
-    crossComparison p hp5 Φ s hs A hA Γ Δ
-      (fun P => (partition p hp5 A hA Γ Δ hsep hcov P).imp (fun h => ⟨h.choose, h.choose_spec.1⟩) (fun h => ⟨h.choose, h.choose_spec.1⟩)),
-    ex_linkBudget p hp5 Φ s hs A hA,
-    ex_infEnds p hp5 A hA Γ Δ Φ s hs,
-    ex_infEnds_one p hp5 A hA Γ Δ Φ s hs,
-    ex_zeroEnds p hp5 A hA Γ Δ Φ s hs,
-    ex_tubeSmall p hp5 A hA Γ Δ Φ s hs,
-    ex_tieWith p hp5 A hA Γ Δ hp (dvd_mul_left p 1)⟩
 
 def StatementWithCert (p : ℕ) (hp : p.Prime) (lvl : ℕ) [NeZero lvl] (hpl : p ∣ lvl) {r : ℕ}
     (s : Fin r → modularFunctionFieldBar lvl) : Prop :=
@@ -1550,15 +1037,6 @@ theorem tube_ratCast_mem_maximalIdeal (p : ℕ) [Fact p.Prime] (A : ValuationSub
     exact Ideal.mul_mem_right _ _ (ValuationSubring.natCast_mem_maximalIdeal_of_liesOverPrime hA)
   · have h0 : (⟨_, h⟩ : ↥A) = 0 := Subtype.ext (by simp)
     rw [h0]; exact Ideal.zero_mem _
-
-theorem ratCast_mem_maximalIdeal_of_padicValRat_pos (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime p) (q : ℚ) (hq : 0 < padicValRat p q ∨ q = 0) :
-    ∃ h : algebraMap ℚ (AlgebraicClosure ℚ) q ∈ A, (⟨_, h⟩ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
-  have h : algebraMap ℚ (AlgebraicClosure ℚ) q ∈ A := by
-    rcases hq with hq | rfl
-    · exact ratCast_mem_of_padicValRat_nonneg p A hA q hq.le
-    · rw [map_zero]; exact zero_mem A
-  exact ⟨h, tube_ratCast_mem_maximalIdeal p A hA q hq h⟩
 
 theorem tube_evalAt_eq_of_residue_eq {K F : Type*} [Field K] [Field F] [Algebra K F] (v : AlgebraicCurve.Place K F)
     {f : F} (hf : f ∈ v.toValuationSubring) {a : K}
@@ -2125,218 +1603,6 @@ theorem mainAllWithCert (p : ℕ) [Fact p.Prime] (hp : p.Prime) (hp5 : 5 ≤ p) 
 end ModularCurve.MultCovering
 
 namespace ModularCurve p2m_export "ModularCurve" "embDivisor IsEmbBasis frickeInvolutionFull cuspInftyBar qExpand jq jq_mem modularFunctionFieldFull jqd_mem_full modularFunctionField_le_full modularFunctionFieldBar coeffMap coeffEmb coeffEmb_mem_laurentBaseChange ssJSet PlaceSpecialization.LevelOneProlongationPair instDecidableEqResidueFieldSemistable jqModC modularFunctionFieldC PlaceSpecialization frobOnPlacesGeomLevel frobNodePair ratFuncEquivCharLOneC charLGeomPlaceOfPoint charLGeomPlaceOfPoint_injective transcendental_jqModC CharPReduction.modularLocalized CharPReduction.modularRedLocHom frickeInvolutionBar PlaceSpecialization.LevelOneProlongationPair.mem_chartFst_nodes_iff ssPlaces IsAffineGeomPlace MultCovering.AnnCtx jWidth jWidth_of_eq_zero jWidth_of_eq_1728 jWidth_of_ne jWidth_pos jWidth_eq_one_or hasPrincipalDivisors_modularFunctionFieldC_of_perfectField ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap MultCovering.mem_infChart_dom_xor_mem_zeroChart_dom MultCovering.exists_famCtx_orth_linearIndependent_zeroChart_residue MultCovering.zeroChart_chartData_goodFamilyZero_of_linearIndependent MultCovering.zeroChart_chartData_goodFamilyZero_of_lt_thirteen MultCovering.crossComparison_of_forall_mem_chart_dom_or_mem_annIn_dom MultCovering.jF_mem_infChart_integers MultCovering.jpF_mem_infChart_integers MultCovering.infChart_residue_jF MultCovering.infChart_residue_jpF MultCovering.mem_infChart_integers_iff_coe_mem_modularLocalized MultCovering.infChart_residue_eq_modularRedLocHom MultCovering.infChart_residue_coeffMap MultCovering.mem_infChart_integers_of_forall_coeff_mem MultCovering.infChart_mem_integers_residue_ne_zero_of_qCoeff MultCovering.mem_infChart_integers_iff MultCovering.infChart_residue_ne_zero_iff_exists_quotient MultCovering.not_isSSCentred_of_mem_infChart_dom MultCovering.mem_zeroChart_nodes_iff MultCovering.not_isSSCentred_of_mem_zeroChart_dom MultCovering.cuspInftyBar_mem_infChart_dom MultCovering.AnnCtx.exists_mem_pow_modulusExp_eq_modulus_mul MultCovering.AnnCtx.exists_mem_dom_abv_evalAt_param_ne MultCovering.linkMatrixInv_mul MultCovering.linkMatrix_mul_inv MultCovering.AnnCtx.exists_mem_modulus_eq_mul MultCovering.AnnCtx.exists_isUnit_modulus_eq_mul_of_ssValue_ne MultCovering.infChart_chartData MultCovering.hasseExp_zero MultCovering.one_le_hasseExp MultCovering.zeroChart_residue_goodFamilyZero_ne_zero exists_uniform_window_smul_mem_integers_of_qCoeff_criterion PlaceSpecialization.LevelOneProlongationPair.chartFst_exists_fibreCoord MultCovering.hasseExp_le_modulusExp MultCovering.infChart_chartData_goodFamily MultCovering.exists_lift_jF_sub_mem_chart_src_integers_and_ord_nodeSrc_pos MultCovering.eq_sum_linkMatrix_mul_goodFamily MultCovering.linkBudget_spec MultCovering.neg_one_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero MultCovering.residue_evalAt_goodFamilyZero_div_eq_evalAt_nodeSrc_of_forall_widthOne MultCovering.zeroChart_chartData_goodFamilyZero_of_forall_ssValue_ne MultCovering.evalAt_goodFamily_mem_maximalIdeal_of_mem_annIn_dom MultCovering.chartComparison_infChart_of_fibreCoord MultCovering.chartComparison_zeroChart_of_chartData_of_fibreCoord isCurveOver_modularFunctionFieldBar MultCovering.abv_evalAt_goodFamily_le_pow_hasseExp_of_mem_zeroChart_dom MultCovering.exists_unimodular_famData_wideCertificates MultCovering.exists_unimodular_famData_ord_nodeSrc_zeroChart_residue_eq_neg_hasseExp_div_jWidth_of_eq_eleven MultCovering.hasseExp_and_ord_node_residue_of_eq_eleven MultCovering.forall_ord_goodFamily_eq_zero_and_ord_residue_goodFamilyZero_eq_neg_one_of_hasseExp_eq_jWidth MultCovering.hasseExp_eq_jWidth_of_genus_zero MultCovering.exists_famCtx_toFamData_eq_of_bifiltered MultCovering.eq_mAnnuli_add_one_of_isEmbBasis" end ModularCurve
-p2m_open_scoped "ModularCurve" in
-open _root_.ModularCurve.MultCovering _root_.P2MW.S_ModularCurve_exists_uniform_multCovering_with_certifiedFamily_of_prime_of_five_le.ModularCurve.MultCovering in
-theorem ModularCurve.exists_uniform_multCovering_structure_tied_of_prime_of_five_le (N : ℕ) [NeZero N] (hN : N.Prime) (hN5 : 5 ≤ N) {r : ℕ}
-    (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s) (p : ℕ) (hp : p.Prime)
-    (hpN : p ∣ N) (hp2 : ¬ p ^ 2 ∣ N) :
-    ∃ (n m B k : ℕ) (Cc : ℝ), 0 < m ∧ ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime p →
-    ∀ [DecidableEq (IsLocalRing.ResidueField ↥A)],
-    ∃ (Fbar : Fin n → Type) (_ : ∀ i, Field (Fbar i))
-      (_ : ∀ i, Algebra (IsLocalRing.ResidueField ↥A) (Fbar i))
-      (C : ∀ i, ComponentChart A (modularFunctionFieldBar N) (Fbar i))
-      (An An' : Fin m → Annulus A (modularFunctionFieldBar N)) (src tgt : Fin m → Fin n)
-      (xs : ∀ e, Place (IsLocalRing.ResidueField ↥A) (Fbar (src e)))
-      (xt : ∀ e, Place (IsLocalRing.ResidueField ↥A) (Fbar (tgt e)))
-      (T : ∀ i, Place (IsLocalRing.ResidueField ↥A) (Fbar i) → modularFunctionFieldBar N),
-      (∀ e, (An' e).dom = (An e).dom ∧ (An' e).modulus = (An e).modulus ∧
-        ((An e).modulus : AlgebraicClosure ℚ) ≠ 0 ∧
-        (An' e).param * (An e).param
-          = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) ((An e).modulus : AlgebraicClosure ℚ)) ∧
-      (∀ e, (An e).IsAttached (C (src e)) (xs e) ∧ (An' e).IsAttached (C (tgt e)) (xt e)) ∧
-      (∀ i, ∀ x ∈ (C i).nodes, ∃ e,
-        (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)) = ⟨i, x⟩ ∨
-        (⟨tgt e, xt e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)) = ⟨i, x⟩) ∧
-      (∀ i, ∀ x ∈ (C i).nodes, ∀ E E' : Fin m ⊕ Fin m,
-        Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)))
-            (fun e => ⟨tgt e, xt e⟩) E = ⟨i, x⟩ →
-        Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)))
-            (fun e => ⟨tgt e, xt e⟩) E' = ⟨i, x⟩ → E = E') ∧
-      (∀ P : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-        (∃ i, P ∈ (C i).dom ∧ (∀ j, P ∈ (C j).dom → j = i) ∧ ∀ e, P ∉ (An e).dom) ∨
-        (∃ e, P ∈ (An e).dom ∧ (∀ e', P ∈ (An e').dom → e' = e) ∧ ∀ i, P ∉ (C i).dom)) ∧
-      (∃ i, cuspInftyBar N ∈ (C i).dom ∧
-        ∀ l : Fin r, ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ (p : AlgebraicClosure ℚ) ^ B * c ∈ A ∧
-          (p : AlgebraicClosure ℚ) ^ B * c⁻¹ ∈ A ∧
-          ∃ h : c • s l ∈ (C i).integers, (C i).residue ⟨c • s l, h⟩ ≠ 0) ∧
-      (∀ i, HasPrincipalDivisors (IsLocalRing.ResidueField ↥A) (Fbar i) ∧
-        ∀ x : Place (IsLocalRing.ResidueField ↥A) (Fbar i), x.IsRational) ∧
-      (∀ i j : Fin n, Relation.ReflTransGen
-        (fun a b : Fin n => ∃ e, (src e = a ∧ tgt e = b) ∨ (src e = b ∧ tgt e = a)) i j) ∧
-      (∀ e, ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-        (p : AlgebraicClosure ℚ) ^ k = ((An e).modulus : AlgebraicClosure ℚ) * a) ∧
-      (∀ e, ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-        ((An e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) * a) ∧
-      (∀ i, ∀ P ∈ (C i).dom,
-        ∃ h : T i ((C i).placeMap P)
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (P.evalAt (T i ((C i).placeMap P)))
-              ∈ (C i).integers,
-          (C i).residue ⟨_, h⟩ ≠ 0 ∧ ((C i).placeMap P).ord ((C i).residue ⟨_, h⟩) = 1 ∧
-          0 < P.ord (T i ((C i).placeMap P)
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (P.evalAt (T i ((C i).placeMap P)))) ∧
-          ∀ Q ∈ (C i).dom, (C i).placeMap Q = (C i).placeMap P → Q ≠ P →
-            Q.ord (T i ((C i).placeMap P)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (P.evalAt (T i ((C i).placeMap P)))) = 0) ∧
-      (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ →
-        (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ i, ∀ P ∈ (C i).dom, ∀ Q ∈ (C i).dom, P ≠ Q →
-          (∃ i' j', evalVec s P i' * evalVec s Q j' ≠ evalVec s P j' * evalVec s Q i') →
-          ((C i).placeMap P = (C i).placeMap Q →
-            |prox μ (evalVec s P) (evalVec s Q)
-                + Real.log (μ (P.evalAt (T i ((C i).placeMap P)) - Q.evalAt (T i ((C i).placeMap P))))|
-              ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ)))) ∧
-          ((C i).placeMap P ≠ (C i).placeMap Q →
-            |prox μ (evalVec s P) (evalVec s Q)| ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ))))) ∧
-      (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ →
-        (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ P Q : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-          (∀ i, P ∈ (C i).dom → Q ∉ (C i).dom) → (∀ e, P ∈ (An e).dom → Q ∉ (An e).dom) →
-          (∃ i' j', evalVec s P i' * evalVec s Q j' ≠ evalVec s P j' * evalVec s Q i') →
-          |prox μ (evalVec s P) (evalVec s Q)| ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ)))) ∧
-      (letI : NeZero p := ⟨hp.ne_zero⟩;
-       ∀ a : IsLocalRing.ResidueField ↥A, a ∈ ssJSet p (IsLocalRing.ResidueField ↥A) →
-        a ≠ 0 → a ≠ 1728 → ∃ e,
-        (An e).param
-          = (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full N hpN)⟩ :
-                modularFunctionFieldBar N)
-            - (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-                coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                  (modularFunctionField_le_full N (jq_mem N))⟩ : modularFunctionFieldBar N) ^ p ∧
-        (∃ xl : A, IsLocalRing.residue ↥A xl = a ∧
-          ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full N (jq_mem N))⟩ : modularFunctionFieldBar N)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (xl : AlgebraicClosure ℚ)
-              ∈ (C (src e)).integers,
-            0 < (xs e).ord ((C (src e)).residue ⟨_, h⟩)) ∧
-        (∃ yl : A, IsLocalRing.residue ↥A yl = a ^ p ∧
-          ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full N hpN)⟩ :
-                modularFunctionFieldBar N)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (yl : AlgebraicClosure ℚ)
-              ∈ (C (tgt e)).integers,
-            0 < (xt e).ord ((C (tgt e)).residue ⟨_, h⟩))) := by
-  have hNp : N = p := ((Nat.prime_dvd_prime_iff_eq hp hN).mp hpN).symm
-  subst hNp
-  haveI : Fact N.Prime := ⟨hp⟩
-  first
-  | exact StatementAll_congr N hp (one_mul N) (dvd_mul_left N 1) hpN (mainAll N hp hN5) s hs
-
-p2m_open_scoped "ModularCurve" in
-open _root_.ModularCurve.MultCovering _root_.P2MW.S_ModularCurve_exists_uniform_multCovering_with_certifiedFamily_of_prime_of_five_le.ModularCurve.MultCovering in
-
-theorem ModularCurve.exists_uniform_multCovering_with_goodFamily_of_prime_of_five_le (N : ℕ) [NeZero N] (hN : N.Prime) (hN5 : 5 ≤ N) {r : ℕ}
-    (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s) (p : ℕ) (hp : p.Prime)
-    (hpN : p ∣ N) (hp2 : ¬ p ^ 2 ∣ N) :
-    ∃ (n m B k : ℕ) (Cc : ℝ) (t : Fin r → modularFunctionFieldBar N)
-      (M Minv : Matrix (Fin r) (Fin r) (AlgebraicClosure ℚ)) (nexp : Fin r → ℕ) (Bl : ℕ), 0 < m ∧
-    (∀ l : Fin r, (l : ℕ) = 0 → t l = 1) ∧
-    (∀ i, s i = ∑ j, algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (M i j) * t j) ∧
-    Minv * M = 1 ∧ M * Minv = 1 ∧
-    (∀ l : Fin r, (l : ℕ) = 0 → nexp l = 0) ∧ (∀ l : Fin r, 1 ≤ (l : ℕ) → 1 ≤ nexp l) ∧ (∀ l, nexp l ≤ k) ∧
-    ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime p →
-    ∀ [DecidableEq (IsLocalRing.ResidueField ↥A)],
-    ∃ (Fbar : Fin n → Type) (_ : ∀ i, Field (Fbar i))
-      (_ : ∀ i, Algebra (IsLocalRing.ResidueField ↥A) (Fbar i))
-      (C : ∀ i, ComponentChart A (modularFunctionFieldBar N) (Fbar i))
-      (An An' : Fin m → Annulus A (modularFunctionFieldBar N)) (src tgt : Fin m → Fin n)
-      (xs : ∀ e, Place (IsLocalRing.ResidueField ↥A) (Fbar (src e)))
-      (xt : ∀ e, Place (IsLocalRing.ResidueField ↥A) (Fbar (tgt e)))
-      (T : ∀ i, Place (IsLocalRing.ResidueField ↥A) (Fbar i) → modularFunctionFieldBar N),
-      (∀ e, (An' e).dom = (An e).dom ∧ (An' e).modulus = (An e).modulus ∧
-        ((An e).modulus : AlgebraicClosure ℚ) ≠ 0 ∧
-        (An' e).param * (An e).param
-          = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) ((An e).modulus : AlgebraicClosure ℚ)) ∧
-      (∀ e, (An e).IsAttached (C (src e)) (xs e) ∧ (An' e).IsAttached (C (tgt e)) (xt e)) ∧
-      (∀ i, ∀ x ∈ (C i).nodes, ∃ e,
-        (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)) = ⟨i, x⟩ ∨
-        (⟨tgt e, xt e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)) = ⟨i, x⟩) ∧
-      (∀ i, ∀ x ∈ (C i).nodes, ∀ E E' : Fin m ⊕ Fin m,
-        Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)))
-            (fun e => ⟨tgt e, xt e⟩) E = ⟨i, x⟩ →
-        Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, Place (IsLocalRing.ResidueField ↥A) (Fbar j)))
-            (fun e => ⟨tgt e, xt e⟩) E' = ⟨i, x⟩ → E = E') ∧
-      (∀ P : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-        (∃ i, P ∈ (C i).dom ∧ (∀ j, P ∈ (C j).dom → j = i) ∧ ∀ e, P ∉ (An e).dom) ∨
-        (∃ e, P ∈ (An e).dom ∧ (∀ e', P ∈ (An e').dom → e' = e) ∧ ∀ i, P ∉ (C i).dom)) ∧
-      (∃ i, cuspInftyBar N ∈ (C i).dom ∧
-        ∀ l : Fin r, ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ (p : AlgebraicClosure ℚ) ^ B * c ∈ A ∧
-          (p : AlgebraicClosure ℚ) ^ B * c⁻¹ ∈ A ∧
-          ∃ h : c • s l ∈ (C i).integers, (C i).residue ⟨c • s l, h⟩ ≠ 0) ∧
-      (∀ i, HasPrincipalDivisors (IsLocalRing.ResidueField ↥A) (Fbar i) ∧
-        ∀ x : Place (IsLocalRing.ResidueField ↥A) (Fbar i), x.IsRational) ∧
-      (∀ i j : Fin n, Relation.ReflTransGen
-        (fun a b : Fin n => ∃ e, (src e = a ∧ tgt e = b) ∨ (src e = b ∧ tgt e = a)) i j) ∧
-      (∀ e, ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-        (p : AlgebraicClosure ℚ) ^ k = ((An e).modulus : AlgebraicClosure ℚ) * a) ∧
-      (∀ e, ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-        ((An e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) * a) ∧
-      (∀ i, ∀ P ∈ (C i).dom,
-        ∃ h : T i ((C i).placeMap P)
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (P.evalAt (T i ((C i).placeMap P)))
-              ∈ (C i).integers,
-          (C i).residue ⟨_, h⟩ ≠ 0 ∧ ((C i).placeMap P).ord ((C i).residue ⟨_, h⟩) = 1 ∧
-          0 < P.ord (T i ((C i).placeMap P)
-            - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (P.evalAt (T i ((C i).placeMap P)))) ∧
-          ∀ Q ∈ (C i).dom, (C i).placeMap Q = (C i).placeMap P → Q ≠ P →
-            Q.ord (T i ((C i).placeMap P)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (P.evalAt (T i ((C i).placeMap P)))) = 0) ∧
-      (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ →
-        (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ i, ∀ P ∈ (C i).dom, ∀ Q ∈ (C i).dom, P ≠ Q →
-          (∃ i' j', evalVec s P i' * evalVec s Q j' ≠ evalVec s P j' * evalVec s Q i') →
-          ((C i).placeMap P = (C i).placeMap Q →
-            |prox μ (evalVec s P) (evalVec s Q)
-                + Real.log (μ (P.evalAt (T i ((C i).placeMap P)) - Q.evalAt (T i ((C i).placeMap P))))|
-              ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ)))) ∧
-          ((C i).placeMap P ≠ (C i).placeMap Q →
-            |prox μ (evalVec s P) (evalVec s Q)| ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ))))) ∧
-      (∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ →
-        (∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) →
-        ∀ P Q : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-          (∀ i, P ∈ (C i).dom → Q ∉ (C i).dom) → (∀ e, P ∈ (An e).dom → Q ∉ (An e).dom) →
-          (∃ i' j', evalVec s P i' * evalVec s Q j' ≠ evalVec s P j' * evalVec s Q i') →
-          |prox μ (evalVec s P) (evalVec s Q)| ≤ Cc * (-Real.log (μ (p : AlgebraicClosure ℚ)))) ∧
-      (∀ i j, (p : AlgebraicClosure ℚ) ^ Bl * M i j ∈ A ∧ (p : AlgebraicClosure ℚ) ^ Bl * Minv i j ∈ A) ∧
-      (∀ e, ∀ l : Fin r, ∃ h : t l ∈ (C (tgt e)).integers,
-        (C (tgt e)).residue ⟨t l, h⟩ ≠ 0 ∧ (1 ≤ (l : ℕ) → 1 ≤ (xt e).ord ((C (tgt e)).residue ⟨t l, h⟩))) ∧
-      (∀ e, ∃ l : Fin r, 1 ≤ (l : ℕ) ∧ ∃ h : t l ∈ (C (tgt e)).integers, (xt e).ord ((C (tgt e)).residue ⟨t l, h⟩) = 1) ∧
-      (∀ e, ∀ l : Fin r, ∃ h : (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) ((p : AlgebraicClosure ℚ) ^ nexp l))⁻¹ * t l
-          ∈ (C (src e)).integers, (C (src e)).residue ⟨_, h⟩ ≠ 0) ∧
-      (∀ e, ∀ R ∈ (An e).dom, ∀ l : Fin r, 1 ≤ (l : ℕ) →
-        t l ∈ R.toValuationSubring ∧ ∃ h : R.evalAt (t l) ∈ A, (⟨R.evalAt (t l), h⟩ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A) ∧
-      (letI : NeZero p := ⟨hp.ne_zero⟩;
-       ∀ a : IsLocalRing.ResidueField ↥A, a ∈ ssJSet p (IsLocalRing.ResidueField ↥A) →
-        a ≠ 0 → a ≠ 1728 → ∃ e,
-        (An e).param
-          = (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full N hpN)⟩ :
-                modularFunctionFieldBar N)
-            - (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-                coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                  (modularFunctionField_le_full N (jq_mem N))⟩ : modularFunctionFieldBar N) ^ p ∧
-        (∃ xl : A, IsLocalRing.residue ↥A xl = a ∧
-          ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full N (jq_mem N))⟩ : modularFunctionFieldBar N)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (xl : AlgebraicClosure ℚ)
-              ∈ (C (src e)).integers,
-            0 < (xs e).ord ((C (src e)).residue ⟨_, h⟩)) ∧
-        (∃ yl : A, IsLocalRing.residue ↥A yl = a ^ p ∧
-          ∃ h : (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full N hpN)⟩ :
-                modularFunctionFieldBar N)
-              - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) (yl : AlgebraicClosure ℚ)
-              ∈ (C (tgt e)).integers,
-            0 < (xt e).ord ((C (tgt e)).residue ⟨_, h⟩)) ∧
-        (∃ u : AlgebraicClosure ℚ, u ∈ A ∧ u⁻¹ ∈ A ∧
-          ((An e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) * u)) := by
-  have hNp : N = p := ((Nat.prime_dvd_prime_iff_eq hp hN).mp hpN).symm
-  subst hNp
-  haveI : Fact N.Prime := ⟨hp⟩
-  exact StatementAllWith_congr N hp (one_mul N) (dvd_mul_left N 1) hpN (mainAllWith N hp hN5) s hs
-
 p2m_open "ModularCurve~jBar" in open _root_.P2MW.S_ModularCurve_exists_uniform_multCovering_with_certifiedFamily_of_prime_of_five_le.ModularCurve _root_.ModularCurve.MultCovering _root_.P2MW.S_ModularCurve_exists_uniform_multCovering_with_certifiedFamily_of_prime_of_five_le.ModularCurve.MultCovering in
 set_option maxHeartbeats 3200000 in
 

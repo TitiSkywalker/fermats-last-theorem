@@ -166,10 +166,6 @@ theorem mem_GH₀_iff (A : SL(2, ℤ)) :
 scoped instance GH₀_finiteIndex (m M' : ℕ) [NeZero m] [NeZero M'] : (GH₀ m M').FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH _ _)
 
-theorem one_mem_strictPeriods₀ : (1 : ℝ) ∈ (Γ₀ m M').strictPeriods := by
-  rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (translation_mem_GammaH _ _)]
-  exact AddSubgroup.mem_zmultiples _
-
 omit [NeZero m] in
 theorem m_dvd_level : (m : ℤ) ∣ ((m ^ 2 * M' : ℕ) : ℤ) := ⟨m * M', by push_cast; ring⟩
 
@@ -238,20 +234,6 @@ theorem mem_Γ₀_iff_exists (A : GL (Fin 2) ℝ) : A ∈ Γ₀ m M' ↔ ∃ δ 
   · rintro ⟨δ, hδ, rfl⟩
     rw [conjElemN_eq_downSL' δ (m_dvd_01_of_mem_Gamma (mem_Δ_iff.mp hδ).1)]
     exact ⟨_, downSL_mem₀ hmM' hδ, rfl⟩
-
-theorem conj_mem_Γ₀ {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M') {A : GL (Fin 2) ℝ} (hA : A ∈ Γ₀ m M') :
-    conjElemN m γ * A * (conjElemN m γ)⁻¹ ∈ Γ₀ m M' := by
-  obtain ⟨δ, hδ, rfl⟩ := (mem_Γ₀_iff_exists hmM' A).mp hA
-  rw [← conjElemN_inv, ← conjElemN_mul, ← conjElemN_mul, mem_Γ₀_iff_exists hmM']
-  refine ⟨γ * δ * γ⁻¹, mem_Δ_iff.mpr ⟨?_, ?_⟩, rfl⟩
-  · exact (Gamma_normal m).conj_mem δ (mem_Δ_iff.mp hδ).1 γ
-  · exact Subgroup.mul_mem _ (Subgroup.mul_mem _ hγ (mem_Δ_iff.mp hδ).2) (Subgroup.inv_mem _ hγ)
-
-theorem le_conj₀ {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M') :
-    Γ₀ m M' ≤ ConjAct.toConjAct (conjElemN m γ)⁻¹ • Γ₀ m M' := by
-  intro A hA
-  rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, inv_inv, ConjAct.toConjAct_smul]
-  exact conj_mem_Γ₀ hmM' hγ hA
 
 end Group
 
@@ -440,25 +422,6 @@ theorem Γ₀_le_Hgp : Γ₀ m M' ≤ Hgp n m M' := fun A hA => by
   obtain ⟨δ, hδ, e⟩ := (mem_Γ₀_iff_exists hmM' A).mp hA
   exact ⟨δ, Δ_le_of_dvd hnm hδ, e⟩
 
-theorem isFiniteRelIndex_Γ₀_Hgp [NeZero M'] : (Γ₀ m M').IsFiniteRelIndex (Hgp n m M') := by
-  have hle : (Gamma (m ^ 2 * M')).map (shp m) ≤ Γ₀ m M' := by
-    rintro _ ⟨δ, hδ, rfl⟩
-    have hδ' : δ ∈ Δ m M' := by
-      refine mem_Δ_iff.mpr ⟨Gamma_le_of_dvd ⟨m * M', by ring⟩ hδ, ?_⟩
-      rw [Gamma0_mem]
-      have h3 := (Gamma_mem.mp hδ).2.2.1
-      rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h3 ⊢
-      exact dvd_trans ⟨m ^ 2, by push_cast; ring⟩ h3
-    rw [shp_apply, conjElemN_eq_downSL' δ (m_dvd_01_of_mem_Gamma (mem_Δ_iff.mp hδ').1)]
-    exact ⟨_, downSL_mem₀ hmM' hδ', rfl⟩
-  haveI : NeZero (m ^ 2 * M') := ⟨mul_ne_zero (pow_ne_zero 2 (NeZero.ne m)) (NeZero.ne M')⟩
-  haveI : ((Gamma (m ^ 2 * M')).map (shp m)).IsFiniteRelIndex (Hgp n m M') := by
-    rw [Subgroup.isFiniteRelIndex_iff_relIndex_ne_zero, Hgp,
-      Subgroup.relIndex_map_map_of_injective _ _ (shp_injective m)]
-    haveI : (Gamma (m ^ 2 * M')).IsFiniteRelIndex (Δ n M') := Subgroup.isFiniteRelIndex_of_finiteIndex
-    exact Subgroup.relIndex_ne_zero
-  exact Subgroup.isFiniteRelIndex_of_le_left (Hgp n m M') hle
-
 omit hmM' in
 
 theorem Γ_le_Hgp {ℓg : ℕ} {H₁ : Subgroup (ZMod (m ^ 2 * M'))ˣ} (hH : Hyp m M' ℓg H₁) :
@@ -522,10 +485,6 @@ theorem sl_add_coe {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f g : M
 theorem sl_neg_coe {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ m M' H₁) k) :
     ⇑(sl hmM' γ hγ (-f)) = -⇑(sl hmM' γ hγ f) := by
   simp only [coe_sl, ModularForm.coe_neg, SlashAction.neg_slash]
-
-theorem sl_zero_coe {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
-    ⇑(sl hmM' γ hγ (0 : ModularForm (Γ m M' H₁) k)) = 0 := by
-  simp only [coe_sl, ModularForm.coe_zero, SlashAction.zero_slash]
 
 theorem sl_one_coe (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
     ⇑(sl hmM' γ hγ (1 : ModularForm (Γ m M' H₁) 0)) = 1 := by
@@ -752,8 +711,6 @@ def Good (x : LaurentSeries L) : Prop :=
         ιB ι₀ ((τ ⟨x, hx⟩ : KL L m M' H₁) : LaurentSeries L) * qC (sl hmM' ρ hρ G) = qC (sl hmM' ρ hρ F))
 
 variable {hmM' ξ ι₀}
-
-theorem Good.mem {x : LaurentSeries L} (h : Good hmM' ξ ι₀ x) : x ∈ KL L m M' H₁ := h.1
 
 theorem one_form_ne_zero : (1 : ModularForm (Γ m M' H₁) 0) ≠ 0 := by
   intro h

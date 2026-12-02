@@ -34,16 +34,6 @@ noncomputable section
 variable {κ : Type} [Field κ] [IsAlgClosed κ] [DecidableEq κ]
 variable {a b : ℚ}
 
-abbrev LHSPred (Λ : Submodule ℤ ℍ[ℚ, a, b])
-    (x y : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (ℓ : ℕ)
-    (J : Submodule ℤ ℍ[ℚ, a, b]) : Prop :=
-  (∃ h ∈ primeHeckeSet Λ ℓ, J = Submodule.ofFiniteIdele Λ (x * h)) ∧
-    ∃ e : (ℍ[ℚ, a, b])ˣ, J = e • Submodule.ofFiniteIdele Λ y
-
-abbrev RHSPred (W W' : WeierstrassCurve κ) (ℓ : ℕ) (C : AddSubgroup W.toAffine.Point) : Prop :=
-  Nat.card C = ℓ ∧ ∃ ψ ∈ WeierstrassCurve.rationalHomSet κ W W', ∃ ψ' ∈ WeierstrassCurve.rationalHomSet κ W' W,
-    ψ.ker = C ∧ ψ'.comp ψ = ℓ • AddMonoidHom.id _ ∧ ψ.comp ψ' = ℓ • AddMonoidHom.id _
-
 section Dictionary
 
 variable (X₀ W : WeierstrassCurve κ)
@@ -56,20 +46,6 @@ def homsInto (J : Submodule ℤ ℍ[ℚ, a, b]) : Set (W.toAffine.Point →+ X�
       ((e : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) :
           AddMonoid.End (X₀.baseChange κ).toAffine.Point) = ρ.comp χ ∧
         θ e ∈ star '' ((d • J : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b])}
-
-def killed (J : Submodule ℤ ℍ[ℚ, a, b]) : AddSubgroup W.toAffine.Point :=
-  ⨅ ρ ∈ homsInto X₀ W θ χ d J, AddMonoidHom.ker ρ
-
-def annHoms (C : AddSubgroup W.toAffine.Point) : Set (W.toAffine.Point →+ X₀.toAffine.Point) :=
-  {ρ | ρ ∈ WeierstrassCurve.rationalHomSet κ W X₀ ∧ C ≤ AddMonoidHom.ker ρ}
-
-def annEnds (C : AddSubgroup W.toAffine.Point) : Set ↥(WeierstrassCurve.rationalEndSubring κ X₀) :=
-  {e | ∃ ρ ∈ annHoms X₀ W C,
-    ((e : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) :
-        AddMonoid.End (X₀.baseChange κ).toAffine.Point) = ρ.comp χ}
-
-def annLattice (C : AddSubgroup W.toAffine.Point) : Submodule ℤ ℍ[ℚ, a, b] :=
-  d⁻¹ • Submodule.span ℤ (star '' (θ '' annEnds X₀ W χ C))
 
 end Dictionary
 
@@ -87,19 +63,7 @@ def psi : ↥(WeierstrassCurve.rationalEndSubring κ X₀) →+ ℍ[ℚ, a, b] w
 theorem psi_apply (e : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) :
     psi X₀ θ d e = ((d⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) * star (θ e) := rfl
 
-def endsOf (S : Set (W.toAffine.Point →+ X₀.toAffine.Point)) :
-    Set ↥(WeierstrassCurve.rationalEndSubring κ X₀) :=
-  {e | ∃ ρ ∈ S, ((e : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) :
-      AddMonoid.End (X₀.baseChange κ).toAffine.Point) = ρ.comp χ}
-
-def latticeOf (S : Set (W.toAffine.Point →+ X₀.toAffine.Point)) : Submodule ℤ ℍ[ℚ, a, b] :=
-  Submodule.span ℤ (psi X₀ θ d '' endsOf X₀ W χ S)
-
 variable {X₀ W θ χ d}
-
-theorem psi_injective (hθ : Function.Injective θ) : Function.Injective (psi X₀ θ d) := by
-  intro e₁ e₂ h
-  exact hθ (star_injective ((Units.mul_right_inj _).mp h))
 
 theorem mem_star_image_smul_iff (J : Submodule ℤ ℍ[ℚ, a, b]) (w : ℍ[ℚ, a, b]) :
     w ∈ star '' ((d • J : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]) ↔
@@ -120,14 +84,6 @@ theorem mem_homsInto_iff (J : Submodule ℤ ℍ[ℚ, a, b]) (ρ : W.toAffine.Poi
         ((e : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) :
             AddMonoid.End (X₀.baseChange κ).toAffine.Point) = ρ.comp χ ∧ psi X₀ θ d e ∈ J := by
   simp only [homsInto, Set.mem_setOf_eq, mem_star_image_smul_iff, psi_apply]
-
-theorem annEnds_eq : annEnds X₀ W χ = endsOf X₀ W χ ∘ annHoms X₀ W := rfl
-
-theorem annLattice_eq_latticeOf (C : AddSubgroup W.toAffine.Point) :
-    annLattice X₀ W θ χ d C = latticeOf X₀ W θ χ d (annHoms X₀ W C) := by
-  rw [annLattice, latticeOf, Units.smul_def, Submodule.pointwise_smul_def, Submodule.map_span, Set.image_image,
-    Set.image_image]
-  rfl
 
 section WithHyp
 
@@ -206,70 +162,6 @@ theorem neg_mem_rationalHomSet_of_ker (hθ : Function.Injective θ)
     exact this
   have h4 : ρ' = -ρ := (AddMonoidHom.cancel_right hχs).mp h3
   exact h4 ▸ hρ'
-
-theorem latticeOf_homsInto (hχ : χ ∈ WeierstrassCurve.rationalHomSet κ X₀ W)
-    (hχK : θ '' (WeierstrassCurve.kernelIdealSet κ X₀ W χ) =
-      star '' ((d • Submodule.ofFiniteIdele Λ x : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ[ℚ, a, b]))
-    {J : Submodule ℤ ℍ[ℚ, a, b]} (hJ : J ≤ Submodule.ofFiniteIdele Λ x) :
-    latticeOf X₀ W θ χ d (homsInto X₀ W θ χ d J) = J := by
-  refine le_antisymm ?_ ?_
-  · rw [latticeOf, Submodule.span_le]
-    rintro _ ⟨e, ⟨ρ, hρN, he⟩, rfl⟩
-    rw [mem_homsInto_iff] at hρN
-    obtain ⟨hρ, e', he', hmem⟩ := hρN
-    rwa [eq_compEnd hχ hρ he, ← eq_compEnd hχ hρ he']
-  · intro z hz
-    obtain ⟨ρ, hρ, hρz⟩ := exists_psi_compEnd_eq hχ hχK (hJ hz)
-    refine Submodule.subset_span ⟨compEnd hχ hρ, ⟨ρ, ?_, rfl⟩, hρz⟩
-    rw [mem_homsInto_iff]
-    exact ⟨hρ, compEnd hχ hρ, rfl, hρz ▸ hz⟩
-
-theorem homsInto_latticeOf (hθ : Function.Injective θ)
-    (hχ : χ ∈ WeierstrassCurve.rationalHomSet κ X₀ W) (hχs : Function.Surjective χ)
-    (S : AddSubgroup (W.toAffine.Point →+ X₀.toAffine.Point))
-    (hS : (S : Set (W.toAffine.Point →+ X₀.toAffine.Point)) ⊆ WeierstrassCurve.rationalHomSet κ W X₀) :
-    homsInto X₀ W θ χ d (latticeOf X₀ W θ χ d S) = S := by
-
-  have key : ∀ z, z ∈ latticeOf X₀ W θ χ d (S : Set _) ↔
-      ∃ ρ, ∃ hρS : ρ ∈ S, psi X₀ θ d (compEnd hχ (hS hρS)) = z := by
-    intro z
-    constructor
-    · intro hz
-      induction hz using Submodule.span_induction with
-      | mem w hw =>
-        obtain ⟨e, ⟨ρ, hρS, he⟩, rfl⟩ := hw
-        exact ⟨ρ, hρS, by rw [← eq_compEnd hχ (hS hρS) he]⟩
-      | zero =>
-        refine ⟨0, S.zero_mem, ?_⟩
-        rw [← map_zero (psi X₀ θ d)]
-        exact congrArg _ (Subtype.ext (by first | rfl | simp))
-      | add u v _ _ hu hv =>
-        obtain ⟨ρ, hρ, rfl⟩ := hu
-        obtain ⟨σ, hσ, rfl⟩ := hv
-        refine ⟨ρ + σ, S.add_mem hρ hσ, ?_⟩
-        rw [← map_add]
-        exact congrArg _ (Subtype.ext (by first | rfl | simp [AddMonoidHom.add_comp]))
-      | smul n u _ hu =>
-        obtain ⟨ρ, hρ, rfl⟩ := hu
-        refine ⟨n • ρ, S.zsmul_mem hρ n, ?_⟩
-        rw [← map_zsmul]
-        exact congrArg _ (Subtype.ext (by first | rfl | simp | (simp; rfl)))
-    · rintro ⟨ρ, hρS, rfl⟩
-      exact Submodule.subset_span ⟨_, ⟨ρ, hρS, rfl⟩, rfl⟩
-  ext ρ
-  rw [mem_homsInto_iff]
-  constructor
-  · rintro ⟨hρ, e, he, hmem⟩
-    obtain ⟨σ, hσS, hσ⟩ := (key _).mp hmem
-    rw [eq_compEnd hχ hρ he] at hσ
-    have hσρ : compEnd hχ (hS hσS) = compEnd hχ hρ := psi_injective hθ hσ
-    have : σ = ρ := by
-      rw [← AddMonoidHom.cancel_right hχs]
-      exact congrArg (fun f : ↥(WeierstrassCurve.rationalEndSubring κ X₀) =>
-        ((f : ↥(WeierstrassCurve.rationalEndSubring κ X₀)) : AddMonoid.End (X₀.baseChange κ).toAffine.Point)) hσρ
-    exact this ▸ hσS
-  · intro hρS
-    exact ⟨hS hρS, compEnd hχ (hS hρS), rfl, (key _).mpr ⟨ρ, hρS, rfl⟩⟩
 
 end WithHyp
 

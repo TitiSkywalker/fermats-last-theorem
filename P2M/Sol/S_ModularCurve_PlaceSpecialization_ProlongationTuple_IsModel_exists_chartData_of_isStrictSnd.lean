@@ -87,11 +87,6 @@ theorem pderiv_emp (a b : σ) (hba : b ≠ a) (Φ : Polynomial (Polynomial ℤ))
     simp only [smul_eq_mul, nsmul_eq_mul]
     ring
 
-theorem aeval_emp {A' : Type*} [CommRing A'] [Algebra R A'] (g : σ → A') (a b : σ) (Φ : Polynomial (Polynomial ℤ)) :
-    aeval g (emp (X a) (X b) Φ : MvPolynomial σ R) = emp (g a) (g b) Φ := by
-  have h := emp_hom (aeval g : MvPolynomial σ R →ₐ[R] A').toRingHom (X a) (X b) Φ
-  simpa using h
-
 theorem eval_emp (g : σ → R) (a b : σ) (Φ : Polynomial (Polynomial ℤ)) :
     MvPolynomial.eval g (emp (X a) (X b) Φ) = emp (g a) (g b) Φ := by
   have h := emp_hom (MvPolynomial.eval g) (X a) (X b) Φ
@@ -156,20 +151,6 @@ theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ Q.ord f) : f ∈ Q.t
   rw [hu, show Q.ord f = (((Q.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm, zpow_natCast]
   exact mul_mem (u : Q.toValuationSubring).2 (pow_mem (π : Q.toValuationSubring).2 _)
 
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ Q.toValuationSubring) : 0 ≤ Q.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp [Place.ord_zero]
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible Q.toValuationSubring
-  obtain ⟨n, u, hu⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-    (x := (⟨f, hf⟩ : Q.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : Q.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg Subtype.val hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, Q.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
 theorem ord_algebraMap (a : K) : Q.ord (algebraMap K F a) = 0 := by
   rcases eq_or_ne a 0 with rfl | ha
   · rw [map_zero, Place.ord_zero]
@@ -178,11 +159,6 @@ theorem ord_algebraMap (a : K) : Q.ord (algebraMap K F a) = 0 := by
       Subtype.ext (by simp [ha]), Subtype.ext (by simp [ha])⟩ with hu
   have := Q.ord_coe_unit u
   simpa [hu] using this
-
-theorem eq_zero_of_ord_algebraMap_pos {a : K} (h : 0 < Q.ord (algebraMap K F a)) : a = 0 := by
-  by_contra ha
-  rw [ord_algebraMap] at h
-  exact lt_irrefl _ h
 
 theorem mk_mem_maximalIdeal_of_ord_pos {f : F} (hf : f ∈ Q.toValuationSubring) (h : 0 < Q.ord f) :
     (⟨f, hf⟩ : Q.toValuationSubring) ∈ IsLocalRing.maximalIdeal Q.toValuationSubring := by
@@ -277,10 +253,6 @@ theorem mul_pow_mul_mem {f x y : F} {a b : ℤ} {m : ℕ} (hx : x ≠ 0) (hy : y
   refine mem_of_ord_nonneg Q (mul_ne_zero (mul_ne_zero hf0 (pow_ne_zero _ hx)) hy) ?_
   rw [Place.ord_mul Q (mul_ne_zero hf0 (pow_ne_zero _ hx)) hy, Place.ord_mul Q hf0 (pow_ne_zero _ hx), ord_pow, hxo, hyo]
   linarith
-
-theorem mem_and_inv_mem_of_ord_eq_zero {x : F} (hx : x ≠ 0) (h : Q.ord x = 0) :
-    x ∈ Q.toValuationSubring ∧ x⁻¹ ∈ Q.toValuationSubring :=
-  ⟨mem_of_ord_nonneg Q hx h.ge, mem_of_ord_nonneg Q (inv_ne_zero hx) (by rw [Place.ord_inv, h, neg_zero])⟩
 
 end PlaceAlg
 

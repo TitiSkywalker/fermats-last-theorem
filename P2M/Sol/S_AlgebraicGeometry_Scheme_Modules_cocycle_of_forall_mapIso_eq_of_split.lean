@@ -38,17 +38,6 @@ theorem pullbackComp_assoc_app {W Y Z : Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z) 
   rw [Category.assoc, Category.assoc, ← CategoryTheory.Functor.map_comp_assoc, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
     Iso.inv_hom_id_app, reassoc_of% H, eqToHom_trans, eqToHom_refl]
 
-theorem map_pullbackId_inv_comp_pullbackComp {Y : Scheme.{u}} (f : Y ⟶ X) (N : X.Modules) :
-    (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackId X).inv.app N) ≫
-        (Scheme.Modules.pullbackComp f (𝟙 X)).hom.app N = eqToHom (by simp) := by
-  have H := NatTrans.congr_app (Scheme.Modules.pseudofunctor_left_unitality f) N
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app, eqToHom_app] at H
-
-  rw [← cancel_epi ((Scheme.Modules.pullbackComp f (𝟙 X)).inv.app N ≫
-    (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackId X).hom.app N))]
-  rw [Category.assoc, Category.assoc, ← CategoryTheory.Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
-    Iso.inv_hom_id_app, reassoc_of% H, eqToHom_trans, eqToHom_refl]
-
 variable (M : X.Modules)
 
 noncomputable def loc {V : Scheme.{u}} (f₁ f₂ : V ⟶ X) (T : X ⟶ X) (ψ : M ≅ (Scheme.Modules.pullback T).obj M)
@@ -61,28 +50,6 @@ theorem loc_def {V : Scheme.{u}} (f₁ f₂ : V ⟶ X) (T : X ⟶ X) (ψ : M ≅
     (e : f₁ ≫ T = f₂) :
     loc M f₁ f₂ T ψ e = (Scheme.Modules.pullback f₁).map ψ.hom ≫ (Scheme.Modules.pullbackComp f₁ T).hom.app M ≫
       (Scheme.Modules.pullbackCongr e).hom.app M := rfl
-
-theorem loc_baseChange {V V' : Scheme.{u}} (w : V' ⟶ V) (f₁ f₂ : V ⟶ X) (T : X ⟶ X)
-    (ψ : M ≅ (Scheme.Modules.pullback T).obj M) (e : f₁ ≫ T = f₂) (e' : (w ≫ f₁) ≫ T = w ≫ f₂) :
-    (Scheme.Modules.pullback w).map (loc M f₁ f₂ T ψ e) =
-      (Scheme.Modules.pullbackComp w f₁).hom.app M ≫ loc M (w ≫ f₁) (w ≫ f₂) T ψ e' ≫
-        (Scheme.Modules.pullbackComp w f₂).inv.app M := by
-  subst e
-  rw [← cancel_mono ((Scheme.Modules.pullbackComp w (f₁ ≫ T)).hom.app M)]
-  simp only [loc, pullbackCongr_hom_app, eqToHom_refl, Category.comp_id, Category.assoc, Iso.inv_hom_id_app,
-    CategoryTheory.Functor.map_comp]
-  rw [pullbackComp_assoc_app, ← NatTrans.naturality_assoc]
-  rfl
-
-theorem loc_unit (T₀ : X ⟶ X) (e₀ : T₀ = 𝟙 X) (ψ₀ : M ≅ (Scheme.Modules.pullback T₀).obj M)
-    (hψ₀ : ψ₀ = ((Scheme.Modules.pullbackId X).app M).symm ≪≫ ((Scheme.Modules.pullbackCongr e₀).app M).symm)
-    {V : Scheme.{u}} (f : V ⟶ X) (e : f ≫ T₀ = f) : loc M f f T₀ ψ₀ e = 𝟙 _ := by
-  subst e₀ hψ₀
-  simp only [loc, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, pullbackCongr_hom_app, pullbackCongr_inv_app, eqToHom_refl,
-    Category.comp_id]
-  rw [map_pullbackId_inv_comp_pullbackComp]
-  simp only [eqToHom_refl]
-  rfl
 
 theorem loc_comp (Tg Th Tgh : X ⟶ X) (emul : Tgh = Tg ≫ Th)
     (ψg : M ≅ (Scheme.Modules.pullback Tg).obj M) (ψh : M ≅ (Scheme.Modules.pullback Th).obj M)
@@ -122,71 +89,12 @@ theorem mapComp'_inv_app {V V' : Scheme.{u}} (f₁ : V ⟶ X) (w : V' ⟶ V) (N 
     LocallyDiscrete.mkPseudofunctor]
   rfl
 
-theorem map_eq_loc (M : X.Modules) {V V' : Scheme.{u}} (w : V' ⟶ V) (f₁ f₂ : V ⟶ X) (T : X ⟶ X)
-    (ψ : M ≅ (Scheme.Modules.pullback T).obj M) (e : f₁ ≫ T = f₂) (e' : (w ≫ f₁) ≫ T = w ≫ f₂)
-    (h₁ : f₁.op.toLoc ≫ w.op.toLoc = (w ≫ f₁).op.toLoc) (h₂ : f₂.op.toLoc ≫ w.op.toLoc = (w ≫ f₂).op.toLoc) :
-    (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).map w.op.toLoc).toFunctor.map (loc M f₁ f₂ T ψ e) =
-      (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₁.op.toLoc w.op.toLoc (w ≫ f₁).op.toLoc h₁).inv.toNatTrans.app M ≫
-        loc M (w ≫ f₁) (w ≫ f₂) T ψ e' ≫
-      (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₂.op.toLoc w.op.toLoc (w ≫ f₂).op.toLoc h₂).hom.toNatTrans.app M := by
-  rw [mapComp'_hom_app, mapComp'_inv_app]
-  exact loc_baseChange M w f₁ f₂ T ψ e e'
-
-theorem pullHom_loc (M : X.Modules) {V V' : Scheme.{u}} (w : V' ⟶ V) (f₁ f₂ : V ⟶ X) (T : X ⟶ X)
-    (ψ : M ≅ (Scheme.Modules.pullback T).obj M) (e : f₁ ≫ T = f₂)
-    (wf₁ wf₂ : V' ⟶ X) (hw₁ : w ≫ f₁ = wf₁) (hw₂ : w ≫ f₂ = wf₂) (e'' : wf₁ ≫ T = wf₂) :
-    Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-        (F := (Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁) (M₁ := M) (M₂ := M)
-        (f₁ := f₁) (f₂ := f₂) (loc M f₁ f₂ T ψ e) w wf₁ wf₂ hw₁ hw₂ =
-      loc M wf₁ wf₂ T ψ e'' := by
-  subst hw₁ hw₂
-  delta Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-  rw [mapComp'_hom_app, mapComp'_inv_app]
-  change (Scheme.Modules.pullbackComp w f₁).inv.app M ≫ (Scheme.Modules.pullback w).map (loc M f₁ f₂ T ψ e) ≫
-    (Scheme.Modules.pullbackComp w f₂).hom.app M = _
-  rw [loc_baseChange M w f₁ f₂ T ψ e e'']
-  change (Scheme.Modules.pullbackComp w f₁).inv.app M ≫ ((Scheme.Modules.pullbackComp w f₁).hom.app M ≫
-      loc M (w ≫ f₁) (w ≫ f₂) T ψ e'' ≫ (Scheme.Modules.pullbackComp w f₂).inv.app M) ≫
-    (Scheme.Modules.pullbackComp w f₂).hom.app M = loc M (w ≫ f₁) (w ≫ f₂) T ψ e''
-  simp only [Category.assoc, Iso.inv_hom_id_app, Iso.inv_hom_id_app_assoc, Category.comp_id]
-
 end Loc
 
 namespace Loc
 set_option backward.isDefEq.respectTransparency false
 
 universe u
-
-open _root_.CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat in
-
-theorem restrict_piece {X X'' Ug W W' : Scheme.{u}} (M : X.Modules) (a₁ a₂ : X'' ⟶ X) (T : X ⟶ X)
-    (ψ : M ≅ (Scheme.Modules.pullback T).obj M)
-    (Φ : (Scheme.Modules.pullback a₁).obj M ⟶ (Scheme.Modules.pullback a₂).obj M)
-    (ιg : Ug ⟶ X'') (eg : (ιg ≫ a₁) ≫ T = ιg ≫ a₂)
-    (piece : pullHom (F := (Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁) (M₁ := M) (M₂ := M)
-      (f₁ := a₁) (f₂ := a₂) Φ ιg (ιg ≫ a₁) (ιg ≫ a₂) rfl rfl = Loc.loc M (ιg ≫ a₁) (ιg ≫ a₂) T ψ eg)
-    (w : W ⟶ X'') (hw : (w ≫ a₁) ≫ T = w ≫ a₂) (ι : W' ⟶ W) (w' : W' ⟶ Ug) (hfac : ι ≫ w = w' ≫ ιg)
-    (e : (ι ≫ w ≫ a₁) ≫ T = ι ≫ w ≫ a₂) :
-    pullHom (F := (Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁)
-        (pullHom (F := (Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁) (M₁ := M) (M₂ := M)
-          (f₁ := a₁) (f₂ := a₂) Φ w (w ≫ a₁) (w ≫ a₂) rfl rfl)
-        ι (ι ≫ w ≫ a₁) (ι ≫ w ≫ a₂) rfl rfl =
-      Loc.loc M (ι ≫ w ≫ a₁) (ι ≫ w ≫ a₂) T ψ e := by
-  rw [pullHom_pullHom (F := (Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁) (M₁ := M) (M₂ := M)
-    (f₁ := a₁) (f₂ := a₂) Φ w (w ≫ a₁) (w ≫ a₂) ι (ι ≫ w ≫ a₁) (ι ≫ w ≫ a₂) rfl rfl
-    (Category.assoc _ _ _).symm (Category.assoc _ _ _).symm]
-
-  have key : ∀ (v : W' ⟶ X'') (hv : v = w' ≫ ιg) (p₁ : v ≫ a₁ = ι ≫ w ≫ a₁) (p₂ : v ≫ a₂ = ι ≫ w ≫ a₂),
-      pullHom (F := (Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁) (M₁ := M) (M₂ := M)
-        (f₁ := a₁) (f₂ := a₂) Φ v (ι ≫ w ≫ a₁) (ι ≫ w ≫ a₂) p₁ p₂ =
-      Loc.loc M (ι ≫ w ≫ a₁) (ι ≫ w ≫ a₂) T ψ e := by
-    intro v hv p₁ p₂
-    subst hv
-    rw [← pullHom_pullHom (F := (Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁) (M₁ := M) (M₂ := M)
-      (f₁ := a₁) (f₂ := a₂) Φ ιg (ιg ≫ a₁) (ιg ≫ a₂) w' (ι ≫ w ≫ a₁) (ι ≫ w ≫ a₂) rfl rfl
-      (by rw [← Category.assoc, p₁]) (by rw [← Category.assoc, p₂]), piece]
-    exact pullHom_loc M w' (ιg ≫ a₁) (ιg ≫ a₂) T ψ eg _ _ _ _ e
-  exact key (ι ≫ w) hfac (Category.assoc _ _ _) (Category.assoc _ _ _)
 
 end Loc
 
@@ -226,13 +134,6 @@ theorem pullHom_eq {X₁ X₂ V V' : Scheme.{u}} {M₁ : X₁.Modules} {M₂ : X
 
 variable {X : Scheme.{u}} (M : X.Modules)
 
-theorem congr_loc_congr {V : Scheme.{u}} {f₁ f₁' f₂ f₂' : V ⟶ X} (p₁ : f₁' = f₁) (p₂ : f₂ = f₂') (T : X ⟶ X)
-    (ψ : M ≅ (Scheme.Modules.pullback T).obj M) (e : f₁ ≫ T = f₂) (e' : f₁' ≫ T = f₂') :
-    (Scheme.Modules.pullbackCongr p₁).hom.app M ≫ loc M f₁ f₂ T ψ e ≫ (Scheme.Modules.pullbackCongr p₂).hom.app M =
-      loc M f₁' f₂' T ψ e' := by
-  subst p₁ p₂
-  simp only [pullbackCongr_hom_app, eqToHom_refl, Category.comp_id, Category.id_comp]
-
 theorem pullHom_eq_loc_of_map_eq {X'' W : Scheme.{u}} (a₁ a₂ : X'' ⟶ X)
     (Ψ : (Scheme.Modules.pullback a₁).obj M ⟶ (Scheme.Modules.pullback a₂).obj M)
     (T : X ⟶ X) (ψ : M ≅ (Scheme.Modules.pullback T).obj M) (w : W ⟶ X'') (hw : (w ≫ a₁) ≫ T = w ≫ a₂)
@@ -257,15 +158,6 @@ open Opposite
 universe v'' u'' v₃ u₃
 variable {C : Type u₃} [Category.{v₃} C] {F : Pseudofunctor (LocallyDiscrete Cᵒᵖ) Cat.{v'', u''}}
 
-theorem pullHom_id' ⦃X₁ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃Y' : C⦄
-    (g : Y' ⟶ Y) (gf₁ : Y' ⟶ X₁) (h₁ h₂ : g ≫ f₁ = gf₁) :
-    Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := F)
-      (𝟙 ((F.map f₁.op.toLoc).toFunctor.obj M₁)) g gf₁ gf₁ h₁ h₂ = 𝟙 _ := by
-  delta Pseudofunctor.LocallyDiscreteOpToCat.pullHom
-  rw [CategoryTheory.Functor.map_id]
-  erw [Category.id_comp]
-  rw [← Cat.Hom₂.comp_app, Iso.hom_inv_id, Cat.Hom₂.id_app]
-
 theorem pullHom_comp' ⦃X₁ X₂ X₃ : C⦄ ⦃M₁ : F.obj (.mk (op X₁))⦄ ⦃M₂ : F.obj (.mk (op X₂))⦄ ⦃M₃ : F.obj (.mk (op X₃))⦄
     ⦃Y : C⦄ ⦃f₁ : Y ⟶ X₁⦄ ⦃f₂ : Y ⟶ X₂⦄ ⦃f₃ : Y ⟶ X₃⦄
     (φ : (F.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (F.map f₂.op.toLoc).toFunctor.obj M₂)
@@ -284,30 +176,6 @@ end pullHom
 section opens
 universe u
 variable {Y : Scheme.{u}}
-
-theorem iSup_inf_eq_top {ι κ : Type*} (U : ι → Y.Opens) (V : κ → Y.Opens)
-    (hU : ⨆ i, U i = ⊤) (hV : ⨆ j, V j = ⊤) : ⨆ p : ι × κ, U p.1 ⊓ V p.2 = ⊤ := by
-  rw [← iSup_inf_iSup, hU, hV, top_inf_eq]
-
-theorem inf_inf_inf_eq_bot_of_ne {ι κ : Type*} (U : ι → Y.Opens) (V : κ → Y.Opens)
-    (hU' : ∀ i i', i ≠ i' → U i ⊓ U i' = ⊥) (hV' : ∀ j j', j ≠ j' → V j ⊓ V j' = ⊥)
-    (p p' : ι × κ) (hp : p ≠ p') : (U p.1 ⊓ V p.2) ⊓ (U p'.1 ⊓ V p'.2) = ⊥ := by
-  by_cases h1 : p.1 = p'.1
-  · have h2 : p.2 ≠ p'.2 := fun h2 => hp (Prod.ext h1 h2)
-    apply le_bot_iff.mp
-    calc (U p.1 ⊓ V p.2) ⊓ (U p'.1 ⊓ V p'.2) ≤ V p.2 ⊓ V p'.2 := inf_le_inf inf_le_right inf_le_right
-      _ = ⊥ := hV' _ _ h2
-  · apply le_bot_iff.mp
-    calc (U p.1 ⊓ V p.2) ⊓ (U p'.1 ⊓ V p'.2) ≤ U p.1 ⊓ U p'.1 := inf_le_inf inf_le_left inf_le_left
-      _ = ⊥ := hU' _ _ h1
-
-theorem iSup_preimage_eq_top {Y' : Scheme.{u}} (g : Y' ⟶ Y) {ι : Type*} (U : ι → Y.Opens) (hU : ⨆ i, U i = ⊤) :
-    ⨆ i, g ⁻¹ᵁ (U i) = ⊤ := by
-  rw [← Scheme.Hom.preimage_iSup, hU, Scheme.Hom.preimage_top]
-
-theorem preimage_inf_preimage_eq_bot {Y' : Scheme.{u}} (g : Y' ⟶ Y) (U V : Y.Opens) (h : U ⊓ V = ⊥) :
-    g ⁻¹ᵁ U ⊓ g ⁻¹ᵁ V = ⊥ := by
-  rw [← Scheme.Hom.preimage_inf, h, Scheme.Hom.preimage_bot]
 
 end opens
 

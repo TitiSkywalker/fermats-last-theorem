@@ -39,27 +39,6 @@ theorem eq_sum_Minv (i : Fin r) : t i = ∑ j, Minv hs hst i j • s j := by
   rw [Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (fun j => zero_smul K (s j))] at h
   exact h.symm
 
-theorem Minv_mul_M : (Matrix.of (Minv hs hst)) * (Matrix.of (M ht hst)) = 1 := by
-  ext i k
-  rw [Matrix.mul_apply, Matrix.one_apply]
-  simp only [Matrix.of_apply]
-
-  set l : Fin r →₀ K := Finsupp.equivFunOnFinite.symm (fun k => ∑ j, Minv hs hst i j * M ht hst j k) with hl
-  have hcomb : Finsupp.linearCombination K t l = t i := by
-    rw [Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (fun j => zero_smul K (t j))]
-    simp only [hl, Finsupp.coe_equivFunOnFinite_symm]
-    calc ∑ k, (∑ j, Minv hs hst i j * M ht hst j k) • t k
-        = ∑ j, Minv hs hst i j • ∑ k, M ht hst j k • t k := by
-          simp_rw [Finset.sum_smul, mul_smul, Finset.smul_sum]
-          rw [Finset.sum_comm]
-      _ = ∑ j, Minv hs hst i j • s j := by simp_rw [← eq_sum_M ht hst]
-      _ = t i := (eq_sum_Minv hs hst i).symm
-  have h1 : ht.repr ⟨t i, Submodule.subset_span ⟨i, rfl⟩⟩ = l := ht.repr_eq hcomb
-  have h2 : ht.repr ⟨t i, Submodule.subset_span ⟨i, rfl⟩⟩ = Finsupp.single i 1 := ht.repr_eq_single i _ rfl
-  have h3 : l k = (Finsupp.single i 1 : Fin r →₀ K) k := by rw [← h1, h2]
-  rw [hl, Finsupp.coe_equivFunOnFinite_symm, Finsupp.single_apply] at h3
-  exact h3
-
 theorem M_mul_Minv : (Matrix.of (M ht hst)) * (Matrix.of (Minv hs hst)) = 1 := by
   ext i k
   rw [Matrix.mul_apply, Matrix.one_apply]

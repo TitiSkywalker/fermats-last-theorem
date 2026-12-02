@@ -67,32 +67,6 @@ scoped instance isHaarMeasure_mulHaar : (mulHaar p).IsHaarMeasure := by
   haveI := isAddHaarMeasure_selfDualHaarAt p
   exact LanglandsTunnell.TateLocal.isHaarMeasure_comap_val_mulMeasure ℚ p (selfDualHaarAt ℚ p)
 
-theorem map_mul_left_haar (ν : Measure F) [ν.IsAddHaarMeasure] (c : F) (hc : c ≠ 0) :
-    ν.map (fun x => c * x) = (modulus c)⁻¹ • ν := by
-  set u : (HeightOneSpectrum.adicCompletion ℚ p)ˣ := Units.mk0 c hc with hu
-  have hfun : (fun x : F => c * x) = fun x => u • x := by
-    funext x; rw [hu, Units.smul_mk0]; rfl
-  haveI : ν.Regular := inferInstance
-  ext s hs
-  rw [Measure.map_apply (measurable_const_mul c) hs, hfun, Set.preimage_smul, Measure.coe_nnreal_smul_apply,
-    ← MeasureTheory.distribHaarChar_mul ν u⁻¹ s, map_inv, modulus_of_ne_zero hc, ← hu,
-    ENNReal.coe_inv (ne_of_gt (distribHaarChar_pos))]
-
-theorem measure_preimage_mul_left_haar (ν : Measure F) [ν.IsAddHaarMeasure] (c : F) (hc : c ≠ 0)
-    (s : Set F) (hs : MeasurableSet s) :
-    ν ((fun x => c * x) ⁻¹' s) = ((modulus c)⁻¹ : ℝ≥0∞) * ν s := by
-  rw [← Measure.map_apply (measurable_const_mul c) hs, map_mul_left_haar p ν c hc,
-    Measure.coe_nnreal_smul_apply, ENNReal.coe_inv (modulus_ne_zero hc)]
-
-theorem integral_comp_mul_left_haar (ν : Measure F) [ν.IsAddHaarMeasure]
-    (f : F → ℂ) (c : F) (hc : c ≠ 0) :
-    ∫ x, f (c * x) ∂ν = ((((modulus c : ℝ≥0) : ℝ) : ℂ))⁻¹ * ∫ x, f x ∂ν := by
-  have he : ((MeasurableEquiv.mulLeft₀ c hc : F ≃ᵐ F) : F → F) = fun x => c * x := rfl
-  calc ∫ x, f (c * x) ∂ν = ∫ x, f ((MeasurableEquiv.mulLeft₀ c hc) x) ∂ν := rfl
-    _ = ∫ y, f y ∂(ν.map (MeasurableEquiv.mulLeft₀ c hc)) := (integral_map_equiv _ f).symm
-    _ = ((modulus c)⁻¹ : ℝ≥0) • ∫ x, f x ∂ν := by rw [he, map_mul_left_haar p ν c hc, integral_smul_nnreal_measure]
-    _ = _ := by rw [NNReal.smul_def, NNReal.coe_inv, Complex.real_smul, Complex.ofReal_inv]
-
 end LocalField
 
 section Valuation
@@ -117,68 +91,6 @@ theorem v_uniformizer_zpow {ϖ : v.adicCompletion K} (hϖ : Valued.v ϖ = WithZe
   rw [map_zpow₀, hϖ, ← WithZero.exp_zsmul]
   congr 1
   simp
-
-theorem v_uniformizer_pow {ϖ : v.adicCompletion K} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ))
-    (n : ℕ) : Valued.v (ϖ ^ n) = WithZero.exp (-(n : ℤ)) := by
-  rw [← zpow_natCast, v_uniformizer_zpow hϖ]
-
-theorem v_add_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x ≤ γ) (hy : Valued.v y ≤ γ) :
-    Valued.v (x + y) ≤ γ :=
-  (Valuation.map_add _ x y).trans (max_le hx hy)
-
-theorem v_sub_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x ≤ γ) (hy : Valued.v y ≤ γ) :
-    Valued.v (x - y) ≤ γ := by
-  rw [sub_eq_add_neg]; exact v_add_le hx (by rwa [Valuation.map_neg])
-
-theorem v_mul_le {x y : v.adicCompletion K} {a b : ℤ} (hx : Valued.v x ≤ WithZero.exp a)
-    (hy : Valued.v y ≤ WithZero.exp b) : Valued.v (x * y) ≤ WithZero.exp (a + b) := by
-  rw [Valuation.map_mul, WithZero.exp_add]
-  exact mul_le_mul' hx hy
-
-theorem exp_neg_succ_lt_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) < (1 : ℤᵐ⁰) := by
-  rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-
-theorem exp_neg_succ_le_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) ≤ (1 : ℤᵐ⁰) :=
-  (exp_neg_succ_lt_one n).le
-
-theorem exp_antitone_succ (n : ℕ) :
-    WithZero.exp (-(((n + 1 : ℕ) : ℤ) + 1)) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
-  rw [WithZero.exp_le_exp]; push_cast; omega
-
-theorem v_lt_one_iff (x : v.adicCompletion K) :
-    Valued.v x < 1 ↔ Valued.v x ≤ WithZero.exp (-1 : ℤ) := by
-  by_cases hx : Valued.v x = 0
-  · simp [hx]
-  · rw [← WithZero.exp_log hx, ← WithZero.exp_zero, WithZero.exp_lt_exp, WithZero.exp_le_exp]
-    omega
-
-theorem eq_zero_of_forall_v_le (x : v.adicCompletion K)
-    (h : ∀ n : ℕ, Valued.v x ≤ WithZero.exp (-((n : ℤ) + 1))) : x = 0 := by
-  by_contra hx
-  have hx' : Valued.v x ≠ 0 := by rwa [ne_eq, Valuation.zero_iff]
-  set L := WithZero.log (Valued.v x) with hL
-  have hxL : Valued.v x = WithZero.exp L := (WithZero.exp_log hx').symm
-  have := h ((-L).toNat)
-  rw [hxL, WithZero.exp_le_exp] at this
-  omega
-
-theorem v_eq_one_of_sub_one {x : v.adicCompletion K} {n : ℕ}
-    (hx : Valued.v (x - 1) ≤ WithZero.exp (-((n : ℤ) + 1))) : Valued.v x = 1 := by
-  have : x = 1 + (x - 1) := by ring
-  rw [this]
-  exact Valuation.map_one_add_of_lt _ (hx.trans_lt (exp_neg_succ_lt_one n))
-
-theorem ne_zero_of_v_eq_one {x : v.adicCompletion K} (hx : Valued.v x = 1) : x ≠ 0 := by
-  intro h; rw [h, Valuation.map_zero] at hx; exact zero_ne_one hx
-
-theorem v_inv_sub_one {x : v.adicCompletion K} {n : ℕ}
-    (hx : Valued.v (x - 1) ≤ WithZero.exp (-((n : ℤ) + 1))) :
-    Valued.v (x⁻¹ - 1) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
-  have h1 := v_eq_one_of_sub_one hx
-  have hx0 := ne_zero_of_v_eq_one h1
-  have : x⁻¹ - 1 = x⁻¹ * (-(x - 1)) := by field_simp; ring
-  rw [this, Valuation.map_mul, Valuation.map_neg, map_inv₀, h1, inv_one, one_mul]
-  exact hx
 
 theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ WithZero.exp m} := by
   obtain ⟨ϖ, hϖ⟩ := exists_uniformizer K v
@@ -220,10 +132,6 @@ theorem norm_eq_qR_zpow (y : F) (j : ℤ) (hy : Valued.v y = WithZero.exp (-j)) 
   rw [NumberField.FinitePlace.norm_def, hy, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, NNReal.coe_zpow]
   unfold qR
   congr 1
-
-theorem norm_eq_one_of_v (u : F) (hu : Valued.v u = 1) : ‖u‖ = 1 := by
-  have := norm_eq_qR_zpow p u 0 (by rw [hu, neg_zero, WithZero.exp_zero])
-  rw [this, neg_zero, zpow_zero]
 
 def shell (n : ℤ) : Set Fˣ := {y : Fˣ | Valued.v (y : F) = WithZero.exp (-(n))}
 
@@ -322,29 +230,7 @@ local notation "F" => (HeightOneSpectrum.adicCompletion ℚ p)
 local notation "G" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 local notation "Mat" => (Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 
-theorem row_one_weyl_unip (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (y : F) (g : G) (j : Fin 2) :
-    ((w₀ * unipotentGL2 y * g : G) : Mat) 1 j = (g : Mat) 0 j + y * (g : Mat) 1 j := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hw₀, unipotentGL2_coe]
-
-theorem det_weyl (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) :
-    Matrix.GeneralLinearGroup.det w₀ = -1 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, hw₀, Matrix.det_fin_two_of]
-  simp
-
-theorem det_unipotentGL2' (y : F) : Matrix.GeneralLinearGroup.det (unipotentGL2 y : G) = 1 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
-  simp
-
-theorem det_weyl_unip (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (y : F) (g : G) :
-    Matrix.GeneralLinearGroup.det (w₀ * unipotentGL2 y * g) = -1 * Matrix.GeneralLinearGroup.det g := by
-  rw [map_mul, map_mul, det_weyl p w₀ hw₀, det_unipotentGL2' p y, mul_one]
-
 def invBound (g : G) : ℝ := ∑ i : Fin 2, ∑ j : Fin 2, ‖((g⁻¹ : G) : Mat) i j‖
-
-theorem invBound_nonneg (g : G) : 0 ≤ invBound p g :=
-  Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
 
 theorem norm_entry_le_invBound (g : G) (i j : Fin 2) : ‖((g⁻¹ : G) : Mat) i j‖ ≤ invBound p g := by
   have h1 : ‖((g⁻¹ : G) : Mat) i j‖ ≤ ∑ j' : Fin 2, ‖((g⁻¹ : G) : Mat) i j'‖ :=

@@ -118,8 +118,6 @@ noncomputable abbrev stRep : Representation κ ↥(CohCarrier.GammaH N (⊥ : Su
 
 noncomputable def trivRep : Representation κ ↥(CohCarrier.GammaH N (⊥ : Subgroup (ZMod N)ˣ)) κ := 1
 
-theorem trivRep_apply (γ : ↥(CohCarrier.GammaH N (⊥ : Subgroup (ZMod N)ˣ))) : trivRep N κ γ = LinearMap.id := rfl
-
 omit [NeZero N] in
 theorem coeffSum_ind (g : CuspidalType.GL2 q) (v : CuspidalType.ProjLine q →₀ κ) :
     CuspidalType.coeffSum q κ (CuspidalType.ind q κ g v) = CuspidalType.coeffSum q κ v := by
@@ -195,8 +193,6 @@ theorem steinbergRep_constSt (g : CuspidalType.GL2 q) : CuspidalType.steinbergRe
 
 noncomputable def constMap : κ →ₗ[κ] ↥(CuspidalType.steinberg q κ).toSubmodule :=
   LinearMap.toSpanSingleton κ _ (constSt q κ hq1)
-
-theorem constMap_apply (a : κ) : constMap q κ hq1 a = a • constSt q κ hq1 := rfl
 
 theorem constMap_equivariant (γ : ↥(CohCarrier.GammaH N (⊥ : Subgroup (ZMod N)ˣ))) :
     constMap q κ hq1 ∘ₗ trivRep N κ γ = stRep N q κ γ ∘ₗ constMap q κ hq1 := by
@@ -310,8 +306,6 @@ def conjTop (σ : ↥(Gamma0 N)) : ↥(⊤ : Subgroup (Gam N)) →* ↥(⊤ : Su
 variable (ρ₀ : Representation k ↥(Gamma0 N) V)
 
 noncomputable abbrev A : Rep k (Gam N) := Rep.of (ρ₀.comp (incl N))
-
-theorem A_ρ_apply (γ : Gam N) : (A N ρ₀).ρ γ = ρ₀ (incl N γ) := rfl
 
 theorem isTwist_conjTop (σ : ↥(Gamma0 N)) :
     HeckeCohomology.IsTwist ⊤ ⊤ (conjTop N σ) (A N ρ₀) (ρ₀ σ) := by
@@ -484,11 +478,6 @@ theorem cast_pred_ne_zero (hq : 1 ≤ q) (hq1 : (q : κ) + 1 = 0) (h2 : (2 : κ)
     _ = 1 + (-1) := by rw [h]
     _ = 0 := add_neg_cancel 1
 
-theorem not_ringChar_dvd_pred (hq1 : (q : κ) + 1 = 0) (h2 : (2 : κ) ≠ 0) : ¬ (ringChar κ ∣ q - 1) := by
-  intro h
-  have hq : 1 ≤ q := (Fact.out : q.Prime).one_lt.le
-  exact cast_pred_ne_zero q κ hq hq1 h2 ((ringChar.spec κ (q - 1)).mpr h)
-
 end Guard
 p2m_reactivate "P2MW.S_CohCarrier_exists_diamondRaw_eq_heckeT_eq_smul_gammaH_bot_mul_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient_of_four_le.RepSES"
 
@@ -541,10 +530,6 @@ theorem φfam_inl (ρW : Representation κ (CuspidalType.GL2 q) W) (i : GoodIdx 
   change (if h : (((i.1 : ℕ) : ZMod q) ≠ 0) then ρW (CuspidalType.diagElem q (Units.mk0 ((i.1 : ℕ) : ZMod q) h)) else LinearMap.id) = _
   rw [dif_pos (good_ne_zero N q S₀ i)]
 
-omit [NeZero N] in
-theorem φfam_inr (ρW : Representation κ (CuspidalType.GL2 q) W) (σ : ↥(Gamma0 N)) :
-    φfam N q κ S₀ ρW (Sum.inr σ) = ρW (red0 N q σ) := rfl
-
 noncomputable abbrev φSt : Idx N q S₀ → (↥(CuspidalType.steinberg q κ).toSubmodule →ₗ[κ] ↥(CuspidalType.steinberg q κ).toSubmodule) :=
   φfam (W := ↥(CuspidalType.steinberg q κ).toSubmodule) N q κ S₀ (CuspidalType.steinbergRep q κ)
 
@@ -552,9 +537,6 @@ omit [NeZero N] in
 theorem φSt_inl (i : GoodIdx N q S₀) :
     φSt N q κ S₀ (Sum.inl i) = CuspidalType.steinbergRep q κ (CuspidalType.diagElem q (Units.mk0 ((i.1 : ℕ) : ZMod q) (good_ne_zero N q S₀ i))) :=
   φfam_inl (W := ↥(CuspidalType.steinberg q κ).toSubmodule) N q κ S₀ (CuspidalType.steinbergRep q κ) i
-
-omit [NeZero N] in
-theorem φSt_inr (σ : ↥(Gamma0 N)) : φSt N q κ S₀ (Sum.inr σ) = CuspidalType.steinbergRep q κ (red0 N q σ) := rfl
 
 noncomputable abbrev XSt : Rep κ (Gam N) := Rep.of (X := ↥(CuspidalType.steinberg q κ).toSubmodule) (stRep N q κ)
 noncomputable abbrev XInd : Rep κ (Gam N) := Rep.of (indRep N q κ)
@@ -637,38 +619,6 @@ def D3 (lam : ℕ → κ) : Prop :=
       ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N * q → ℓ ∉ S₀ →
         haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
         CohCarrier.heckeT (N * q) ⊥ ℓ κ v = lam ℓ • v
-
-def D3' (lam : ℕ → κ) : Prop :=
-  ∀ z : groupCohomology.H1 (XInd N q κ), z ≠ 0 →
-    (∀ i : Idx N q S₀, HeckeCohomology.heckeH1 (S₁ N q S₀ i) (S₂ N q S₀ i) (cfam N q S₀ i) (XInd N q κ)
-        (φfam N q κ S₀ (CuspidalType.ind q κ) i) (isTwist_ind N q κ S₀ i) z = lamfam N q κ S₀ lam i • z) →
-    haveI : NeZero (N * q) := ⟨Nat.mul_ne_zero (NeZero.ne N) (Fact.out : q.Prime).ne_zero⟩
-    (∃ v : CohCarrier.H1 (N * q) ⊥ κ, v ≠ 0 ∧
-      (∀ σ : CongruenceSubgroup.Gamma0 (N * q), CohCarrier.diamondRaw (N * q) ⊥ κ σ v = v) ∧
-      ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N * q → ℓ ∉ S₀ →
-        haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-        CohCarrier.heckeT (N * q) ⊥ ℓ κ v = lam ℓ • v) ∨
-      ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ N → ℓ ∉ insert q S₀ → lam ℓ = (ℓ : κ) + 1
-
-theorem d3'_of_d3 (lam : ℕ → κ) (h : D3 N q κ S₀ lam) : D3' N q κ S₀ lam :=
-  fun z hz hzT => Or.inl (h z hz hzT)
-
-theorem d3_of_two_step (lam : ℕ → κ) {X' : Type} (P' : X' → Prop) (guard : Prop) (hguard : guard)
-    (hD3a : ∀ z : groupCohomology.H1 (XInd N q κ), z ≠ 0 →
-      (∀ i : Idx N q S₀, HeckeCohomology.heckeH1 (S₁ N q S₀ i) (S₂ N q S₀ i) (cfam N q S₀ i) (XInd N q κ)
-          (φfam N q κ S₀ (CuspidalType.ind q κ) i) (isTwist_ind N q κ S₀ i) z = lamfam N q κ S₀ lam i • z) →
-      ∃ v' : X', P' v')
-    (hD3b : ∀ v' : X', P' v' → guard →
-      haveI : NeZero (N * q) := ⟨Nat.mul_ne_zero (NeZero.ne N) (Fact.out : q.Prime).ne_zero⟩
-      ∃ v : CohCarrier.H1 (N * q) ⊥ κ, v ≠ 0 ∧
-        (∀ σ : CongruenceSubgroup.Gamma0 (N * q), CohCarrier.diamondRaw (N * q) ⊥ κ σ v = v) ∧
-        ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N * q → ℓ ∉ S₀ →
-          haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-          CohCarrier.heckeT (N * q) ⊥ ℓ κ v = lam ℓ • v) :
-    D3 N q κ S₀ lam := by
-  intro z hz hzT
-  obtain ⟨v', hv'⟩ := hD3a z hz hzT
-  exact hD3b v' hv' hguard
 
 omit [NeZero N] [Fact q.Prime] in
 theorem conjLowerMat_one (A : SL(2, ℤ)) (h : ((1 : ℕ) : ℤ) ∣ A 1 0) : CohCarrier.conjLowerMat 1 A h = A := by
@@ -863,51 +813,6 @@ theorem dock_core
   · exact Or.inl (hD3 z hz0 hzT)
   · exact Or.inr fun ℓ hℓ hℓN hℓS => heis (Sum.inl ⟨ℓ, hℓ, hℓN, hℓS⟩)
 
-theorem dock_core'
-    (N q : ℕ) [NeZero N] [Fact q.Prime] (hqN : ¬ q ∣ N) (S₀ : Set ℕ)
-    (hN4 : 4 ≤ N)
-    (κ : Type) [Field κ] (hq1 : (q : κ) + 1 = 0) (h2 : (2 : κ) ≠ 0)
-    {V : Type} [AddCommGroup V] [Module κ V] [FiniteDimensional κ V]
-    (ρ : Representation κ (CuspidalType.GL2 q) V)
-    (π : ↥(CuspidalType.steinberg q κ).toSubmodule →ₗ[κ] V)
-    (hπ : ∀ g : CuspidalType.GL2 q, ∀ v : ↥(CuspidalType.steinberg q κ).toSubmodule,
-      π ⟨CuspidalType.ind q κ g v, (CuspidalType.steinberg q κ).apply_mem_toSubmodule g v.2⟩ = ρ g (π v))
-    (hπsurj : Function.Surjective π)
-    (hπker : ∀ v : ↥(CuspidalType.steinberg q κ).toSubmodule, π v = 0 ↔ ∃ c : κ, (v : CuspidalType.ProjLine q →₀ κ) = c • CuspidalType.constFun q κ)
-    (lam : ℕ → κ)
-    (hocc : HeckeEis.IsEigensystemH1 N (ρ.comp ((Matrix.SpecialLinearGroup.toGL.comp
-            (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod q)))).comp (Gamma0 N).subtype))
-      (fun ℓ : ℕ =>
-        if h : ((ℓ : ZMod q) ≠ 0) then ρ (CuspidalType.diagElem q (Units.mk0 (ℓ : ZMod q) h)) else LinearMap.id)
-      (insert q S₀) lam)
-    (hcomm : HCOMM N q κ S₀) (hD3 : D3' N q κ S₀ lam) :
-    haveI : NeZero (N * q) := ⟨Nat.mul_ne_zero (NeZero.ne N) (Fact.out : q.Prime).ne_zero⟩
-    (∃ v : CohCarrier.H1 (N * q) ⊥ κ, v ≠ 0 ∧
-      (∀ σ : CongruenceSubgroup.Gamma0 (N * q), CohCarrier.diamondRaw (N * q) ⊥ κ σ v = v) ∧
-      ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N * q → ℓ ∉ S₀ →
-        haveI : NeZero ℓ := ⟨hℓ.ne_zero⟩
-        CohCarrier.heckeT (N * q) ⊥ ℓ κ v = lam ℓ • v) ∨
-      ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ N → ℓ ∉ insert q S₀ → lam ℓ = (ℓ : κ) + 1 := by
-
-  have hV := CuspidalType.eq_zero_of_forall_specialLinearGroup_apply_eq_of_steinberg_quotient q κ hq1 ρ π hπ hπsurj hπker
-
-  obtain ⟨hφ, y, hy0, hdia, hT⟩ :=
-    HeckeEis.exists_ne_zero_map_conjHom_eq_and_heckeH1_gammaH_bot_eq_smul_of_isEigensystemH1 N q hqN S₀ κ ρ hV lam hocc
-  have hyT : ∀ i : Idx N q S₀, HeckeCohomology.heckeH1 (S₁ N q S₀ i) (S₂ N q S₀ i) (cfam N q S₀ i) (Rep.of (vRep N q κ ρ))
-      (φfam N q κ S₀ ρ i) (isTwist_V N q κ S₀ ρ i) y = lamfam N q κ S₀ lam i • y := by
-    intro i
-    rcases i with i | σ
-    · exact hT i
-    · change HeckeCohomology.heckeH1 ⊤ ⊤ (conjTop N σ) (Rep.of (pull N q κ ρ)) (φfam N q κ S₀ ρ (Sum.inr σ)) _ y = (1 : κ) • y
-      rw [one_smul]
-      refine heckeH1_conjTop_eq_self_of_forall_map_conjHom N (ρ.comp (red0 N q)) y (fun τ c hc => hdia τ c fun v => ?_) σ
-      rw [hc v, MonoidHom.comp_apply, map_inv]
-
-  obtain ⟨x, hx0, hxT⟩ := step_D2 N q κ S₀ ρ π hπ hq1 hπker hN4 hπsurj lam hcomm y hy0 hyT
-  rcases step_PUSH N q κ S₀ lam x hx0 hxT with ⟨z, hz0, hzT⟩ | heis
-  · exact hD3 z hz0 hzT
-  · exact Or.inr fun ℓ hℓ hℓN hℓS => heis (Sum.inl ⟨ℓ, hℓ, hℓN, hℓS⟩)
-
 end Core
 p2m_reactivate "P2MW.S_CohCarrier_exists_diamondRaw_eq_heckeT_eq_smul_gammaH_bot_mul_or_eisenstein_of_isEigensystemH1_of_steinberg_quotient_of_four_le.RepSES"
 
@@ -932,8 +837,6 @@ omit [NeZero N] [Fact q.Prime] in
 noncomputable abbrev XA : Rep κ (Gam N) :=
   Rep.of ((CuspidalType.ind q κ).comp (Matrix.SpecialLinearGroup.toGL.comp
     ((Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod q))).comp (CohCarrier.GammaH N ⊥).subtype)))
-
-theorem XInd_eq_XA : XInd N q κ = XA N q κ := rfl
 
 noncomputable abbrev ρ0 : Representation κ ↥(Gamma0 N) (CuspidalType.ProjLine q →₀ κ) :=
   (CuspidalType.ind q κ).comp (red0 N q)

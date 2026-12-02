@@ -98,10 +98,6 @@ theorem val_one_nsmul {P : A} (hP : M • P = 0) : (1 : ZMod M).val • P = P :=
 theorem nsmul_of_addOrderOf_eq {P : A} (hP : addOrderOf P = M) : M • P = 0 := by
   rw [← hP]; exact addOrderOf_nsmul_eq_zero P
 
-theorem addOrderOf_map_eq {φ : A →+ B} (hφ : Function.Injective φ) {P : A}
-    (hP : addOrderOf P = M) : addOrderOf (φ P) = M := by
-  rw [addOrderOf_injective φ hφ, hP]
-
 variable (H : Subgroup (ZMod M)ˣ)
 
 abbrev orb (P : A) : Set A :=

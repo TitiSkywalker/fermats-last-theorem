@@ -23,16 +23,6 @@ variable {K : Type} [Field K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ�
 
 local notation "𝓋" => (Valued.v (R := K))
 
-theorem v_sub_comm (a b : K) : 𝓋 (a - b) = 𝓋 (b - a) := Valuation.map_sub_swap _ a b
-
-theorem v_sub_le_max (a b c : K) : 𝓋 (a - c) ≤ max (𝓋 (a - b)) (𝓋 (b - c)) := by
-  have : a - c = (a - b) + (b - c) := by ring
-  rw [this]; exact Valuation.map_add _ _ _
-
-theorem v_sub_eq_of_lt {a b c : K} (h : 𝓋 (a - b) < 𝓋 (b - c)) : 𝓋 (a - c) = 𝓋 (b - c) := by
-  have : a - c = (a - b) + (b - c) := by ring
-  rw [this]; exact Valuation.map_add_eq_of_lt_right _ h
-
 section Generic
 variable [IsAlgClosed K]
 

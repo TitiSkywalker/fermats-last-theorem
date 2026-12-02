@@ -113,15 +113,6 @@ theorem order_qSeriesBar_tInfty :
     order_pow_of_ne_zero_bar hj, order_qSeriesBar_jFun, order_qSeriesBar_jqFun]
   push_cast; ring
 
-theorem order_qSeriesBar_tZero :
-    (qSeriesBar (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (tZero (q := q))).order
-      = ((1 * q : ℕ) : ℤ) ^ 2 - 1 := by
-  have hj := qSeriesBar_ne_zero (L := AlgebraicClosure ℚ) (jFun_ne_zero (q := q))
-  have hjq := qSeriesBar_ne_zero (L := AlgebraicClosure ℚ) (jqFun_ne_zero (q := q))
-  rw [tZero, qSeriesBar_div, qSeriesBar_pow, order_div_of_ne_zero_bar hj (pow_ne_zero _ hjq),
-    order_pow_of_ne_zero_bar hjq, order_qSeriesBar_jFun, order_qSeriesBar_jqFun]
-  push_cast; ring
-
 theorem order_qSeriesBar_tInfty_sub_one (h : tInfty (q := q) - 1 ≠ 0) :
     0 < (qSeriesBar (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (tInfty (q := q) - 1)).order := by
   set n : ℕ := 1 * q with hn
@@ -198,24 +189,6 @@ theorem isInftySide_cuspInftyBar'_hasValue :
 theorem isInftySide_cuspInftyBar' (P : PlaceSpecialization A q 1 data hKr k red hα hβ) :
     P.IsInftySide (cuspInftyBar (1 * q)) :=
   ⟨isCuspidal_cuspInftyBar P, 1, map_one red, isInftySide_cuspInftyBar'_hasValue⟩
-
-theorem eq_zero_of_hasValue_tZero_cuspInftyBar {τ : A}
-    (hval : (cuspInftyBar (1 * q)).HasValue (tZero (q := q)) (τ : AlgebraicClosure ℚ)) : τ = 0 := by
-  have hpos : 0 < (qSeriesBar (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (tZero (q := q))).order := by
-    rw [order_qSeriesBar_tZero]
-    have hq : (2 : ℤ) ≤ ((1 * q : ℕ) : ℤ) := by
-      have := (Fact.out : q.Prime).two_le; exact_mod_cast (by omega : 2 ≤ 1 * q)
-    nlinarith
-  have hres0 := residue_cuspInftyBar_eq_zero_of_order_ne_zero hval.mem hpos.ne'
-  have hval' := hval.residue_eq
-  rw [hres0, eq_comm, map_eq_zero] at hval'
-  exact_mod_cast hval'
-
-theorem not_isZeroSide_cuspInftyBar' (P : PlaceSpecialization A q 1 data hKr k red hα hβ) :
-    ¬ P.IsZeroSide (cuspInftyBar (1 * q)) := by
-  rintro ⟨-, τ, hτ, hval⟩
-  rw [eq_zero_of_hasValue_tZero_cuspInftyBar hval, map_zero] at hτ
-  exact zero_ne_one hτ
 
 end ModularCurve.PlaceSpecialization
 

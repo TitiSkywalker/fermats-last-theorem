@@ -42,14 +42,6 @@ theorem addOrderOf_vcInvFun (C : VariableChange K) (W : WeierstrassCurve.Affine 
   rw [← vcInvHom_apply]
   exact addOrderOf_injective (vcInvHom C W) (vcInvFun_injective C W) P
 
-theorem vcInvFun_nsmul (C : VariableChange K) (W : WeierstrassCurve.Affine K) (n : ℕ) (P : W.Point) :
-    Point.vcInvFun C W (n • P) = n • Point.vcInvFun C W P := by
-  rw [← vcInvHom_apply, map_nsmul]; rfl
-
-theorem vcInvFun_zsmul (C : VariableChange K) (W : WeierstrassCurve.Affine K) (n : ℤ) (P : W.Point) :
-    Point.vcInvFun C W (n • P) = n • Point.vcInvFun C W P := by
-  rw [← vcInvHom_apply, map_zsmul]; rfl
-
 theorem zmultiples_eq_of_le_of_addOrderOf_eq {A : Type*} [AddGroup A] {a b : A} {N : ℕ} (hN : N ≠ 0)
     (ha : addOrderOf a = N) (hb : addOrderOf b = N)
     (hle : AddSubgroup.zmultiples a ≤ AddSubgroup.zmultiples b) :

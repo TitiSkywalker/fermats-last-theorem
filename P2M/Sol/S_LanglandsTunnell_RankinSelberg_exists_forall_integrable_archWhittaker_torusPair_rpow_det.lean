@@ -237,12 +237,6 @@ theorem w₀R_mem : w₀R ∈ rowIsometrySubgroup ℝ := by
   · rw [hw₀R, Matrix.det_fin_two_of]; norm_num
   · rw [hw₀R]; simp; ring
 
-theorem coe_w₀R_inv : (((w₀R⁻¹ : GL (Fin 2) ℝ)) : Matrix (Fin 2) (Fin 2) ℝ) = !![0, 1; 1, 0] := by
-  rw [Matrix.coe_units_inv, hw₀R]
-  refine Matrix.inv_eq_left_inv ?_
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
 theorem w₀R_mul_transposeInv_unipotent (x : ℝ) :
     w₀R * transposeInv (unipotentGL2 x) = unipotentGL2 (-x) * w₀R := by
   refine Units.ext ?_
@@ -349,10 +343,6 @@ theorem prod_infinitePlace {f : InfinitePlace ℚ → ℝ} : ∏ w : InfinitePla
 
 theorem sum_infinitePlace {f : InfinitePlace ℚ → ℝ} : ∑ w : InfinitePlace ℚ, f w = f default := by
   rw [Finset.sum_eq_single_of_mem default (Finset.mem_univ _) fun w _ hw => absurd (Subsingleton.elim w default) hw]
-
-theorem coe_archComponent3 (G : AdelicGL 3 (𝓞 ℚ) ℚ) (i j : Fin 3) :
-    ((archComponent3 (𝓞 ℚ) ℚ G : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) i j =
-      (((G : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) i j).1 := rfl
 
 theorem coe_archComponent3' (G : AdelicGL 3 (𝓞 ℚ) ℚ) (i j : Fin 3) :
     ((archComponent3 (𝓞 ℚ) ℚ G : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) i j =

@@ -969,17 +969,6 @@ variable {β γ M : Type*}
 theorem hasFiniteSupport_curry [Zero M] {f : β × γ → M} (h : Function.HasFiniteSupport f) (b : β) :
     Function.HasFiniteSupport fun c => f (b, c) :=
   Set.Finite.preimage (f := fun c : γ => (b, c)) (fun _ _ _ _ e => congrArg Prod.snd e) h
-theorem hasFiniteSupport_fst [AddCommMonoid M] [TopologicalSpace M] {f : β × γ → M}
-    (h : Function.HasFiniteSupport f) : Function.HasFiniteSupport fun b => ∑' c, f (b, c) := by
-  refine (Set.Finite.image Prod.fst h).subset fun b hb => ?_
-  by_contra hb'
-  refine Function.mem_support.mp hb ?_
-  have hz : (fun c => f (b, c)) = fun _ => 0 := by
-    funext c
-    by_contra hc
-    exact hb' ⟨(b, c), Function.mem_support.mpr hc, rfl⟩
-  rw [hz, tsum_zero]
-
 end FiniteSupport
 
 section Pointwise

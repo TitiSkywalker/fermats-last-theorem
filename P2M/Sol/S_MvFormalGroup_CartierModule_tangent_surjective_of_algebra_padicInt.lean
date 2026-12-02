@@ -140,18 +140,6 @@ theorem logOf_prod_of_constantCoeff_one {ι : Type*} (s : Finset ι) (f : ι →
               hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
-theorem logOf_subst {f g : A⟦X⟧} (hf : constantCoeff f = 1)
-    (hg : constantCoeff g = 0) :
-    logOf (f.subst g) = (logOf f).subst g := by
-  have hgs : HasSubst g := HasSubst.of_constantCoeff_zero' hg
-  have hfg : constantCoeff (f.subst g) = 1 := by
-    rw [constantCoeff_subst_self hg, hf]
-  refine derivative.ext ?_ ?_
-  · refine cancel_unit_left (isUnit_of_constantCoeff_one hfg) ?_
-    rw [mul_derivative_logOf hfg, derivative_subst (R := A) hgs, derivative_subst (R := A) hgs,
-      ← mul_assoc, ← subst_mul hgs, mul_derivative_logOf hf]
-  · rw [constantCoeff_logOf hfg, constantCoeff_subst_self hg, constantCoeff_logOf hf]
-
 theorem logOf_exp_subst {g : A⟦X⟧} (hg : constantCoeff g = 0) :
     logOf ((exp A).subst g) = g := by
   have hgs : HasSubst g := HasSubst.of_constantCoeff_zero' hg

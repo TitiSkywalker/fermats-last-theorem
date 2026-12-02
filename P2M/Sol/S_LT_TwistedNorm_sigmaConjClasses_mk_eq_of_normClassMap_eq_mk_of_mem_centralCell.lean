@@ -160,14 +160,6 @@ theorem Θ_smul (x : L) (M : Matrix (Fin 2) (Fin 2) L) :
     Θ σ δ₁ δ₂ (x • M) = σ x • Θ σ δ₁ δ₂ M := by
   rw [Θ_apply, Θ_apply, σM_smul, Matrix.mul_smul, Matrix.smul_mul]
 
-theorem Θ_iterate_add (r : ℕ) (M N : Matrix (Fin 2) (Fin 2) L) :
-    (Θ σ δ₁ δ₂)^[r] (M + N) = (Θ σ δ₁ δ₂)^[r] M + (Θ σ δ₁ δ₂)^[r] N := by
-  induction r generalizing M N with
-  | zero => rfl
-  | succ r ih =>
-      rw [Function.iterate_succ_apply, Function.iterate_succ_apply, Function.iterate_succ_apply,
-        map_add, ih]
-
 theorem Θ_iterate_smul (r : ℕ) (x : L) (M : Matrix (Fin 2) (Fin 2) L) :
     (Θ σ δ₁ δ₂)^[r] (x • M) = (⇑σ)^[r] x • (Θ σ δ₁ δ₂)^[r] M := by
   induction r generalizing x M with

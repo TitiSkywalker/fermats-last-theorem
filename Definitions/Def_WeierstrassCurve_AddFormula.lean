@@ -37,17 +37,6 @@ lemma addX_mul_sq_of_X_ne {x₁ x₂ : F} (y₁ y₂ : F) (hx : x₁ ≠ x₂) :
   field_simp
   ring
 
-theorem addX_add_addX_negY_mul_sq {x₁ x₂ y₁ y₂ : F} (h₁ : W.Equation x₁ y₁)
-    (h₂ : W.Equation x₂ y₂) (hx : x₁ ≠ x₂) :
-    (W.addX x₁ x₂ (W.slope x₁ x₂ y₁ y₂) +
-        W.addX x₁ x₂ (W.slope x₁ x₂ y₁ (W.negY x₂ y₂))) * (x₁ - x₂) ^ 2 =
-      2 * (x₁ * x₂) * (x₁ + x₂) + W.b₂ * (x₁ * x₂) + W.b₄ * (x₁ + x₂) + W.b₆ := by
-    have e₁ := addX_mul_sq_of_X_ne (W := W) y₁ y₂ hx
-    have e₂ := addX_mul_sq_of_X_ne (W := W) y₁ (W.negY x₂ y₂) hx
-    rw [equation_iff] at h₁ h₂
-    rw [add_mul, e₁, e₂, negY, b₂, b₄, b₆]
-    linear_combination 2 * h₁ + 2 * h₂
-
 theorem addX_mul_addX_negY_mul_sq {x₁ x₂ y₁ y₂ : F} (h₁ : W.Equation x₁ y₁)
     (h₂ : W.Equation x₂ y₂) (hx : x₁ ≠ x₂) :
     W.addX x₁ x₂ (W.slope x₁ x₂ y₁ y₂) *
@@ -103,11 +92,6 @@ theorem addX_self_mul_Ψ₂Sq {x₁ y₁ : F} (h₁ : W.Equation x₁ y₁) (hy 
   rw [equation_iff] at h₁
   rw [negY, b₄, b₆, b₈]
   linear_combination (-W.a₁ ^ 2 - 4 * W.a₂ - 8 * x₁) * h₁
-
-theorem addX_self_mul_ΨSq_two {x₁ y₁ : F} (h₁ : W.Equation x₁ y₁) (hy : y₁ ≠ W.negY x₁ y₁) :
-    W.addX x₁ x₁ (W.slope x₁ x₁ y₁ y₁) * (W.ΨSq 2).eval x₁ = (W.Φ 2).eval x₁ := by
-  rw [ΨSq_two]
-  exact addX_self_mul_Ψ₂Sq h₁ hy
 
 end slope
 

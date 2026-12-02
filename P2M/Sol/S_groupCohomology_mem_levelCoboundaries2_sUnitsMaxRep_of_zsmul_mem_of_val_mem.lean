@@ -32,11 +32,7 @@ variable (D : Subgroup Γ)
 
 abbrev Un : Rep ℤ ↥D := Rep.res D.subtype (Rep.ofAlgebraAutOnUnits ℚ ℚb)
 
-lemma Un_ρ (g : ↥D) (x : Additive ℚbˣ) : (Un D).ρ g x = Additive.ofMul ((g : Γ) • Additive.toMul x) := rfl
-
 def act (g : ↥D) (x : Additive ℚbˣ) : Additive ℚbˣ := Additive.ofMul ((g : Γ) • Additive.toMul x)
-
-lemma act_eq (g : ↥D) (x : Additive ℚbˣ) : (Un D).ρ g x = act D g x := rfl
 
 lemma act_mul (g h : ↥D) (x : Additive ℚbˣ) : act D (g * h) x = act D g (act D h x) := by
   simp only [act, toMul_ofMul, Subgroup.coe_mul, mul_smul]
@@ -66,21 +62,6 @@ lemma toMul_act (g : ↥D) (x : Additive ℚbˣ) : ((Additive.toMul (act D g x) 
 section Divisible
 
 variable {S}
-
-lemma not_liesOverPrime_of_liesOverPrime (A : ValuationSubring ℚb) {q q' : ℕ} (hq : q.Prime) (hq' : q'.Prime) (hne : q ≠ q')
-    (h : A.LiesOverPrime q) : ¬ A.LiesOverPrime q' := by
-  intro h'
-  rw [LiesOverPrime, ValuationSubring.mem_nonunits_iff] at h h'
-  have hcop : Nat.Coprime q q' := (Nat.coprime_primes hq hq').2 hne
-  obtain ⟨a, b, hab⟩ := Nat.isCoprime_iff_coprime.2 hcop
-  have hint : ∀ z : ℤ, A.valuation (z : ℚb) ≤ 1 := fun z => (A.valuation_le_one_iff _).2 (by simp)
-  have h1 : A.valuation ((a : ℚb) * q + (b : ℚb) * q') < 1 := by
-    refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
-    · rw [Valuation.map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right (hint a) zero_le' h
-    · rw [Valuation.map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right (hint b) zero_le' h'
-  have h2 : ((a : ℚb) * q + (b : ℚb) * q') = 1 := by exact_mod_cast hab
-  rw [h2, Valuation.map_one] at h1
-  exact lt_irrefl _ h1
 
 lemma valuation_ratCast_eq_one (A : ValuationSubring ℚb) (hA : ∀ q : ℕ, q.Prime → ¬ A.LiesOverPrime q) (r : ℚ) (hr : r ≠ 0) :
     A.valuation (r : ℚb) = 1 := by
@@ -407,8 +388,6 @@ variable (F : IntermediateField ℚ ℚb) (hD : D ≤ F.fixingSubgroup)
 abbrev ResE : Rep ℤ ↥D := Rep.res (Subgroup.inclusion hD) (sUnitsMaxRep S F)
 
 def valA : sUnitsMaxRep S F →ₗ[ℤ] Additive ℚbˣ := (sUnitsMaxSubmodule S F).subtype
-
-lemma valA_apply (e : sUnitsMaxRep S F) : valA S F e = (e.1 : Additive ℚbˣ) := rfl
 
 lemma valA_injective : Function.Injective (valA S F) := Subtype.val_injective
 

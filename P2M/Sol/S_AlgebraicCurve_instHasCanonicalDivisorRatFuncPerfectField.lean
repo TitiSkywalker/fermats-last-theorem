@@ -639,12 +639,6 @@ section Uniqueness
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem canonicalDivisorOf_eq_of_forall [HasCanonicalDivisor (K := K) (F := F)]
-    {ω : Ω[F⁄K]} (hω : ω ≠ 0) {D : Divisor K F}
-    (hD : ∀ v : Place K F, D v = v.ordDifferential ω) :
-    canonicalDivisorOf hω = D :=
-  Finsupp.ext fun v => by rw [canonicalDivisorOf_apply hω v, ← hD v]
-
 end Uniqueness
 
 section Profile
@@ -1297,14 +1291,6 @@ p2m_open "AlgebraicCurve"
 scoped instance instNonemptyPlaceRatFuncLaneB (K : Type*) [Field K] : Nonempty (Place K (RatFunc K)) :=
   ⟨by classical exact RationalFunctionField.placeInfty K⟩
 
-theorem genus_eq_degree_div {K F : Type*} [Field K] [Field F] [Algebra K F]
-    [HasCanonicalDivisor (K := K) (F := F)] [Nontrivial Ω[F⁄K]] :
-    ∃ (ω₀ : Ω[F⁄K]) (hω₀ : ω₀ ≠ 0),
-      genus K F = (Divisor.degree (canonicalDivisorOf hω₀) + 2).toNat / 2 := by
-  have hne : ∃ ω : Ω[F⁄K], ω ≠ 0 := exists_ne 0
-  refine ⟨hne.choose, hne.choose_spec, ?_⟩
-  rw [genus, dif_pos hne]
-
 open scoped Polynomial
 p2m_open "AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_instHasCanonicalDivisorRatFuncPerfectField.AlgebraicCurve.RationalFunctionField"
 
@@ -1407,25 +1393,6 @@ scoped instance instHasCanonicalDivisorRatFuncPerfectField_s17 :
     rw [← hc]
     exact hD v
 
-theorem degree_canonicalDivisorOf_ratFunc_of_perfectField_s17 {ω : Ω[(RatFunc K)⁄K]}
-    (hω : ω ≠ 0) : Divisor.degree (canonicalDivisorOf hω) = -2 := by
-  classical
-  obtain ⟨c, hc⟩ := exists_smul_dX_eq K ω
-  have hc0 : c ≠ 0 := by
-    rintro rfl
-    rw [zero_smul] at hc
-    exact hω hc.symm
-  obtain ⟨D, hD, hDdeg⟩ := exists_divisor_smul_dX_of_perfectField K hc0
-  have heq : canonicalDivisorOf hω = D := by
-    refine canonicalDivisorOf_eq_of_forall hω fun v => ?_
-    rw [← hc]
-    exact hD v
-  rw [heq, hDdeg]
-
-theorem genus_ratFunc_eq_zero_of_perfectField_s17 : genus K (RatFunc K) = 0 := by
-  obtain ⟨ω₀, hω₀, hgen⟩ := genus_eq_degree_div (K := K) (F := RatFunc K)
-  rw [hgen, degree_canonicalDivisorOf_ratFunc_of_perfectField_s17 K hω₀]
-  norm_num
 end PerfectInstance
 p2m_reactivate "P2MW.S_AlgebraicCurve_instHasCanonicalDivisorRatFuncPerfectField.AlgebraicCurve.RationalFunctionField"
 section PerfectExactDivisor
@@ -1452,10 +1419,3 @@ p2m_reactivate "P2MW.S_AlgebraicCurve_instHasCanonicalDivisorRatFuncPerfectField
 theorem solution (K : Type*) [Field K] [PerfectField K] [AlgebraicCurve.IsCurveOver K (RatFunc K)] : AlgebraicCurve.HasCanonicalDivisor (K := K) (F := RatFunc K) :=
   AlgebraicCurve.instHasCanonicalDivisorRatFuncPerfectField_s17 K
 
-theorem solution_degree (K : Type*) [Field K] [PerfectField K] [AlgebraicCurve.IsCurveOver K (RatFunc K)] [AlgebraicCurve.HasCanonicalDivisor (K := K) (F := RatFunc K)]
-    {ω : Ω[RatFunc K⁄K]} (hω : ω ≠ 0) : AlgebraicCurve.Divisor.degree (AlgebraicCurve.canonicalDivisorOf hω) = -2 :=
-  AlgebraicCurve.degree_canonicalDivisorOf_ratFunc_of_perfectField_s17 K hω
-
-theorem solution_genus (K : Type*) [Field K] [PerfectField K] [AlgebraicCurve.IsCurveOver K (RatFunc K)] [AlgebraicCurve.HasCanonicalDivisor (K := K) (F := RatFunc K)] :
-    AlgebraicCurve.genus K (RatFunc K) = 0 :=
-  AlgebraicCurve.genus_ratFunc_eq_zero_of_perfectField_s17 K

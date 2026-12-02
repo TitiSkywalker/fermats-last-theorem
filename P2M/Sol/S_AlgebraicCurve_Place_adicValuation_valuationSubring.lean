@@ -33,7 +33,3 @@ end AlgebraicCurve
 
 end
 
-open _root_.AlgebraicCurve _root_.P2MW.S_AlgebraicCurve_Place_adicValuation_valuationSubring.AlgebraicCurve in
-theorem solution {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) :
-    v.adicValuation.valuationSubring = v.toValuationSubring :=
-  AlgebraicCurve.Place.rowMain v

@@ -56,22 +56,6 @@ theorem norm_smul_sub (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] 
   rw [this, norm_smul_eq hG]
   push_cast; ring_nf
 
-theorem norm_pow_smul_sub_lt_one (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x)
-    (P : L → Prop)
-    (g : G) (hg : ∀ x : L, P x → ‖((g • x : L) : PadicAlgCl q) - (x : PadicAlgCl q)‖ < 1)
-    (k : ℕ) (x : L) (hx : P x) : ‖((g ^ k • x : L) : PadicAlgCl q) - (x : PadicAlgCl q)‖ < 1 := by
-  induction k with
-  | zero => rw [pow_zero, one_smul, sub_self, norm_zero]; exact one_pos
-  | succ k ih =>
-    have hsplit : ((g ^ (k + 1) • x : L) : PadicAlgCl q) - (x : PadicAlgCl q) =
-        (((g • (g ^ k • x) : L) : PadicAlgCl q) - ((g • x : L) : PadicAlgCl q)) +
-          (((g • x : L) : PadicAlgCl q) - (x : PadicAlgCl q)) := by
-      rw [pow_succ', mul_smul]; ring
-    rw [hsplit]
-    refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ (hg x hx))
-    rw [norm_smul_sub hG]
-    exact ih
-
 theorem smulCommClass (hG : ∀ (g : G) (x : ℚ_[q]), g • algebraMap ℚ_[q] L x = algebraMap ℚ_[q] L x) : SMulCommClass G ℚ_[q] L :=
   ⟨fun g c x => by rw [Algebra.smul_def, Algebra.smul_def, smul_mul', hG g c]⟩
 
@@ -191,24 +175,6 @@ theorem norm_natCast_q_lt_one : ‖((q : ℕ) : PadicAlgCl q)‖ < 1 := by
   rw [norm_natCast_q]
   exact inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : q.Prime).one_lt)
 
-theorem coe_natCast (n : ℕ) : ((((n : ℕ) : Rw q Kw) : Kw) : PadicAlgCl q) = (n : PadicAlgCl q) := by
-  push_cast; rfl
-
-theorem charP_residueField : CharP (ResidueField (Rw q Kw)) q := by
-  have h0 : ((q : ℕ) : ResidueField (Rw q Kw)) = 0 := by
-    rw [← map_natCast (residue (Rw q Kw)), ← map_zero (residue (Rw q Kw))]
-    apply residue_eq_of_norm_sub_lt_one
-    rw [coe_natCast, ZeroMemClass.coe_zero, ZeroMemClass.coe_zero, sub_zero]
-    exact norm_natCast_q_lt_one
-  exact ringChar.of_eq (CharP.ringChar_of_prime_eq_zero (Fact.out : q.Prime) h0)
-
-theorem frobenius_residueField_surjective [Finite (ResidueField (Rw q Kw))] :
-    Function.Surjective (fun z : ResidueField (Rw q Kw) => z ^ q) := by
-  haveI := charP_residueField (q := q) (Kw := Kw)
-  haveI : ExpChar (ResidueField (Rw q Kw)) q := ExpChar.prime (Fact.out : q.Prime)
-  have hinj : Function.Injective (frobenius (ResidueField (Rw q Kw)) q) := frobenius_inj _ q
-  exact Finite.surjective_of_injective hinj
-
 end Integers
 end ExtCitation.LocalLevel.Ws25UU
 
@@ -224,61 +190,6 @@ section Ultra
 
 variable {q : ℕ} [Fact q.Prime]
 
-theorem norm_sub_le_max (a b : PadicAlgCl q) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
-  rw [sub_eq_add_neg, ← norm_neg b]
-  exact IsUltrametricDist.norm_add_le_max a (-b)
-
-theorem norm_sum_lt {ι : Type} (s : Finset ι) (f : ι → PadicAlgCl q) {C : ℝ} (hC : 0 < C)
-    (h : ∀ i ∈ s, ‖f i‖ < C) : ‖∑ i ∈ s, f i‖ < C := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, norm_zero]; exact hC
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
-    · exact h a (Finset.mem_insert_self a s)
-    · exact ih (fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem norm_sum_le_one {ι : Type} (s : Finset ι) (f : ι → PadicAlgCl q)
-    (h : ∀ i ∈ s, ‖f i‖ ≤ 1) : ‖∑ i ∈ s, f i‖ ≤ 1 :=
-  IsUltrametricDist.norm_sum_le_of_forall_le_of_nonneg zero_le_one h
-
-theorem norm_prod_sub_prod_lt_one (n : ℕ) (a b : ℕ → PadicAlgCl q)
-    (ha : ∀ i < n, ‖a i‖ ≤ 1) (hb : ∀ i < n, ‖b i‖ ≤ 1) (hab : ∀ i < n, ‖a i - b i‖ < 1) :
-    ‖(∏ i ∈ Finset.range n, a i) - ∏ i ∈ Finset.range n, b i‖ < 1 := by
-  induction n with
-  | zero => rw [Finset.prod_range_zero, Finset.prod_range_zero, sub_self, norm_zero]; exact one_pos
-  | succ n ih =>
-    have ha' : ∀ i < n, ‖a i‖ ≤ 1 := fun i hi => ha i (by omega)
-    have hb' : ∀ i < n, ‖b i‖ ≤ 1 := fun i hi => hb i (by omega)
-    have hab' : ∀ i < n, ‖a i - b i‖ < 1 := fun i hi => hab i (by omega)
-    have hsplit : (∏ i ∈ Finset.range (n + 1), a i) - ∏ i ∈ Finset.range (n + 1), b i =
-        (∏ i ∈ Finset.range n, a i) * (a n - b n) + ((∏ i ∈ Finset.range n, a i) - ∏ i ∈ Finset.range n, b i) * b n := by
-      rw [Finset.prod_range_succ, Finset.prod_range_succ]; ring
-    rw [hsplit]
-    refine lt_of_le_of_lt (IsUltrametricDist.norm_add_le_max _ _) (max_lt ?_ ?_)
-    · rw [norm_mul]
-      have h1 : ‖∏ i ∈ Finset.range n, a i‖ ≤ 1 := by
-        rw [norm_prod]
-        exact Finset.prod_le_one (fun i _ => norm_nonneg _) (fun i hi => ha' i (Finset.mem_range.mp hi))
-      calc ‖∏ i ∈ Finset.range n, a i‖ * ‖a n - b n‖ ≤ 1 * ‖a n - b n‖ :=
-            mul_le_mul_of_nonneg_right h1 (norm_nonneg _)
-        _ < 1 := by rw [one_mul]; exact hab n (by omega)
-    · rw [norm_mul]
-      calc ‖(∏ i ∈ Finset.range n, a i) - ∏ i ∈ Finset.range n, b i‖ * ‖b n‖
-          ≤ ‖(∏ i ∈ Finset.range n, a i) - ∏ i ∈ Finset.range n, b i‖ * 1 :=
-            mul_le_mul_of_nonneg_left (hb n (by omega)) (norm_nonneg _)
-        _ < 1 := by rw [mul_one]; exact ih ha' hb' hab'
-
-theorem norm_pow_sub_pow_lt_one {q : ℕ} [Fact q.Prime] (a b : PadicAlgCl q) (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1)
-    (hab : ‖a - b‖ < 1) (n : ℕ) : ‖a ^ n - b ^ n‖ < 1 := by
-  have h := norm_prod_sub_prod_lt_one n (fun _ => a) (fun _ => b) (fun _ _ => ha) (fun _ _ => hb) (fun _ _ => hab)
-  simpa only [Finset.prod_const, Finset.card_range] using h
-
-theorem norm_natCast_eq_one {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓq : ℓ ≠ q) : ‖((ℓ : ℕ) : PadicAlgCl q)‖ = 1 := by
-  rw [← map_natCast (algebraMap ℚ_[q] (PadicAlgCl q)), PadicAlgCl.norm_extends, Padic.norm_natCast_eq_one_iff]
-  exact (Nat.coprime_primes (Fact.out : q.Prime) hℓ).mpr (Ne.symm hℓq)
-
 end Ultra
 
 section Fixed
@@ -286,52 +197,6 @@ section Fixed
 variable {q : ℕ} [Fact q.Prime]
 variable {L : IntermediateField ℚ_[q] (PadicAlgCl q)}
 variable {G : Type} [Group G] [MulSemiringAction G L]
-
-theorem smul_fixed_of_normal (N : Subgroup G) [N.Normal] {y : L} (hy : ∀ n ∈ N, n • y = y) (k : G) :
-    ∀ n ∈ N, n • (k • y) = k • y := by
-  intro n hn
-  have hconj : k⁻¹ * n * k ∈ N := by
-    have := Subgroup.Normal.conj_mem inferInstance n hn k⁻¹
-    rwa [inv_inv] at this
-  calc n • k • y = k • ((k⁻¹ * n * k) • y) := by rw [← mul_smul, ← mul_smul]; congr 1; group
-    _ = k • y := by rw [hy _ hconj]
-
-theorem smul_sum_range_eq (h : G) (ℓ : ℕ) {y : L} (hy : h ^ ℓ • y = y) :
-    h • (∑ i ∈ Finset.range ℓ, h ^ i • y) = ∑ i ∈ Finset.range ℓ, h ^ i • y := by
-  rw [Finset.smul_sum]
-  simp_rw [← mul_smul, ← pow_succ']
-  have := Finset.sum_range_succ' (fun i => h ^ i • y) ℓ
-  rw [Finset.sum_range_succ, pow_zero, one_smul, hy] at this
-  exact (add_right_cancel this).symm
-
-theorem smul_prod_range_eq (h : G) (ℓ : ℕ) {y : L} (hy : h ^ ℓ • y = y) :
-    h • (∏ i ∈ Finset.range ℓ, h ^ i • y) = ∏ i ∈ Finset.range ℓ, h ^ i • y := by
-  rw [Finset.smul_prod']
-  simp_rw [← mul_smul, ← pow_succ']
-  have := Finset.prod_range_succ' (fun i => h ^ i • y) ℓ
-  rw [Finset.prod_range_succ, pow_zero, one_smul, hy] at this
-  by_cases hy0 : y = 0
-  · subst hy0
-    simp only [smul_zero]
-  · exact (mul_right_cancel₀ hy0 this).symm
-
-theorem mem_of_forall_fixed_smul_eq [Finite G] [FaithfulSMul G L] (N : Subgroup G) (h : G)
-    (hh : ∀ x : L, (∀ n ∈ N, n • x = x) → h • x = x) : h ∈ N := by
-  haveI : FaithfulSMul N L :=
-    ⟨fun {n₁ n₂} hn => Subtype.ext (FaithfulSMul.eq_of_smul_eq_smul (M := G) (α := L) (fun x => hn x))⟩
-  have hfix : ∀ x : L, x ∈ FixedPoints.subfield N L → h • x = x :=
-    fun x hx => hh x (fun n hn => hx ⟨n, hn⟩)
-  obtain ⟨σ, hσ⟩ : ∃ σ : L ≃ₐ[FixedPoints.subfield N L] L, ∀ x : L, σ x = h • x :=
-    ⟨{ MulSemiringAction.toRingEquiv G L h with commutes' := fun r => hfix r r.2 }, fun _ => rfl⟩
-  obtain ⟨n, hn⟩ := (FixedPoints.toAlgAut_bijective N L).2 σ
-  have hnh : (n : G) = h := by
-    apply FaithfulSMul.eq_of_smul_eq_smul (α := L)
-    intro x
-    have := AlgEquiv.congr_fun hn x
-    rw [MulSemiringAction.toAlgAut_apply, MulSemiringAction.toAlgEquiv_apply, hσ] at this
-    exact this
-  rw [← hnh]
-  exact n.2
 
 end Fixed
 end ExtCitation.LocalLevel.Ws25UU

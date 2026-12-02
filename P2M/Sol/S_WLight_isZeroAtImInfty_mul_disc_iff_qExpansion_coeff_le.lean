@@ -23,111 +23,6 @@ namespace WLight
 
 section Division
 
-theorem powerSeries_coeff_mem_of_mul_eq {K : Type*} [Field K] (k : Subfield K)
-    {g h f : PowerSeries K} (heq : g * h = f) (hg0 : PowerSeries.constantCoeff g ≠ 0)
-    (hg : ∀ n, PowerSeries.coeff n g ∈ k) (hf : ∀ n, PowerSeries.coeff n f ∈ k) :
-    ∀ n, PowerSeries.coeff n h ∈ k := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-  have hcm := PowerSeries.coeff_mul n g h
-  rw [heq] at hcm
-  have h0n : (0, n) ∈ Finset.HasAntidiagonal.antidiagonal n := Finset.HasAntidiagonal.mem_antidiagonal.mpr (zero_add n)
-  rw [← Finset.add_sum_erase _ _ h0n] at hcm
-  have hg0' : PowerSeries.coeff 0 g ≠ 0 := by
-    rwa [PowerSeries.coeff_zero_eq_constantCoeff_apply]
-  have hrest : (∑ p ∈ (Finset.HasAntidiagonal.antidiagonal n).erase (0, n),
-      PowerSeries.coeff p.1 g * PowerSeries.coeff p.2 h) ∈ k := by
-    refine sum_mem fun p hp ↦ mul_mem (hg p.1) (ih p.2 ?_)
-    obtain ⟨hpne, hpmem⟩ := Finset.mem_erase.mp hp
-    have hpsum : p.1 + p.2 = n := Finset.HasAntidiagonal.mem_antidiagonal.mp hpmem
-    rcases p with ⟨p1, p2⟩
-    simp only [Prod.mk.injEq, not_and, ne_eq] at hpne
-    dsimp only at hpsum
-    omega
-  have hn : PowerSeries.coeff n h = (PowerSeries.coeff 0 g)⁻¹ *
-      (PowerSeries.coeff n f - ∑ p ∈ (Finset.HasAntidiagonal.antidiagonal n).erase (0, n),
-        PowerSeries.coeff p.1 g * PowerSeries.coeff p.2 h) := by
-    rw [eq_inv_mul_iff_mul_eq₀ hg0', eq_sub_iff_add_eq]
-    exact hcm.symm
-  rw [hn]
-  exact mul_mem (inv_mem (hg 0)) (sub_mem (hf n) hrest)
-
-theorem powerSeries_coeff_mem_of_mul_eq' {K : Type*} [Field K] (k : Subfield K)
-    {g h f : PowerSeries K} (heq : g * h = f) (hg0 : g ≠ 0)
-    (hg : ∀ n, PowerSeries.coeff n g ∈ k) (hf : ∀ n, PowerSeries.coeff n f ∈ k) :
-    ∀ n, PowerSeries.coeff n h ∈ k := by
-  set r := (PowerSeries.order g).toNat with hr_def
-  obtain ⟨g', hg'⟩ : (PowerSeries.X : PowerSeries K) ^ r ∣ g := PowerSeries.X_pow_dvd_iff.mpr
-    (fun m hm ↦ PowerSeries.coeff_of_lt_order_toNat (φ := g) m hm)
-  have hg'_coeff : ∀ n, PowerSeries.coeff n g' ∈ k := fun n ↦ by
-    have h1 := hg (n + r)
-    rwa [hg', PowerSeries.coeff_X_pow_mul g' r n] at h1
-  have hg'_cc : PowerSeries.constantCoeff g' ≠ 0 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply]
-    intro habs
-    refine (PowerSeries.coeff_order hg0) ?_
-    show PowerSeries.coeff r g = 0
-    rw [hg', PowerSeries.coeff_X_pow_mul', if_pos le_rfl, Nat.sub_self, habs]
-  obtain ⟨f', hf'⟩ : PowerSeries.X ^ r ∣ f := ⟨g' * h, by rw [← heq, hg', mul_assoc]⟩
-  have hf'_coeff : ∀ n, PowerSeries.coeff n f' ∈ k := fun n ↦ by
-    have h1 := hf (n + r); rwa [hf', PowerSeries.coeff_X_pow_mul f' r n] at h1
-  have heq' : g' * h = f' := by
-    have hX : (PowerSeries.X : PowerSeries K) ^ r ≠ 0 := pow_ne_zero _ PowerSeries.X_ne_zero
-    have h2 := hf' ▸ hg' ▸ heq
-    rw [mul_assoc] at h2
-    exact mul_left_cancel₀ hX h2
-  exact powerSeries_coeff_mem_of_mul_eq k heq' hg'_cc hg'_coeff hf'_coeff
-
-theorem norm_le_of_monicRel {K : Type*} [NormedField K] {z : K} {a : ℕ → K} {d : ℕ}
-    (h : z ^ d + ∑ n ∈ Finset.range d, a n * z ^ n = 0) :
-    ‖z‖ ≤ 1 + ∑ n ∈ Finset.range d, ‖a n‖ := by
-  have hsum : ‖z‖ ^ d ≤ ∑ n ∈ Finset.range d, ‖a n‖ * ‖z‖ ^ n := by
-    calc ‖z‖ ^ d = ‖z ^ d‖ := (norm_pow _ _).symm
-      _ = ‖-∑ n ∈ Finset.range d, a n * z ^ n‖ :=
-          congrArg _ (eq_neg_of_add_eq_zero_left h)
-      _ = ‖∑ n ∈ Finset.range d, a n * z ^ n‖ := norm_neg _
-      _ ≤ ∑ n ∈ Finset.range d, ‖a n * z ^ n‖ := norm_sum_le _ _
-      _ = ∑ n ∈ Finset.range d, ‖a n‖ * ‖z‖ ^ n :=
-          Finset.sum_congr rfl fun n _ ↦ by rw [norm_mul, norm_pow]
-  rcases le_or_gt ‖z‖ 1 with h1 | h1
-  · exact h1.trans (le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ ↦ norm_nonneg _))
-  · have hzpos : 0 < ‖z‖ := lt_of_lt_of_le one_pos h1.le
-    have hd : 0 < d := by
-      by_contra hd0
-      simp only [Nat.eq_zero_of_not_pos hd0, pow_zero, Finset.range_zero,
-        Finset.sum_empty] at hsum
-      exact absurd hsum (not_le.mpr one_pos)
-    have hpow : ∀ n ∈ Finset.range d, ‖z‖ ^ n ≤ ‖z‖ ^ (d - 1) := fun n hn ↦
-      pow_le_pow_right₀ h1.le (Nat.le_sub_one_of_lt (Finset.mem_range.mp hn))
-    have : ‖z‖ ^ d ≤ (∑ n ∈ Finset.range d, ‖a n‖) * ‖z‖ ^ (d - 1) := by
-      calc ‖z‖ ^ d ≤ ∑ n ∈ Finset.range d, ‖a n‖ * ‖z‖ ^ n := hsum
-        _ ≤ ∑ n ∈ Finset.range d, ‖a n‖ * ‖z‖ ^ (d - 1) :=
-            Finset.sum_le_sum fun n hn ↦ mul_le_mul_of_nonneg_left (hpow n hn) (norm_nonneg _)
-        _ = (∑ n ∈ Finset.range d, ‖a n‖) * ‖z‖ ^ (d - 1) := (Finset.sum_mul ..).symm
-    have hzd : ‖z‖ ^ d = ‖z‖ * ‖z‖ ^ (d - 1) := by
-      rw [← pow_succ', Nat.sub_add_cancel hd]
-    rw [hzd] at this
-    have := le_of_mul_le_mul_right (a := ‖z‖ ^ (d - 1)) this (pow_pos hzpos _)
-    linarith
-
-open Asymptotics in
-
-theorem isBoundedAtImInfty_of_monicRel {H : ℍ → ℂ} {c : ℕ → ℍ → ℂ} {d : ℕ}
-    (hc : ∀ n < d, IsBoundedAtImInfty (c n))
-    (hrel : ∀ τ : ℍ, H τ ^ d + ∑ n ∈ Finset.range d, c n τ * H τ ^ n = 0) :
-    IsBoundedAtImInfty H := by
-  classical
-  choose! C hC using fun n (hn : n < d) ↦ isBigO_iff.mp (hc n hn)
-  simp only [Pi.one_apply, norm_one, mul_one] at hC
-  have hCev : ∀ᶠ τ in atImInfty, ∀ n ∈ Finset.range d, ‖c n τ‖ ≤ C n :=
-    eventually_all_finset (Finset.range d) |>.mpr fun n hn ↦ hC n (Finset.mem_range.mp hn)
-  refine IsBigO.of_bound (1 + ∑ n ∈ Finset.range d, C n) (hCev.mono fun τ hτ ↦ ?_)
-  rw [Pi.one_apply, norm_one, mul_one]
-  calc ‖H τ‖ ≤ 1 + ∑ n ∈ Finset.range d, ‖c n τ‖ :=
-        norm_le_of_monicRel (a := fun n ↦ c n τ) (hrel τ)
-    _ ≤ 1 + ∑ n ∈ Finset.range d, C n := by gcongr with n hn; exact hτ n hn
-
 end Division
 
 section CuspCriterion
@@ -144,17 +39,6 @@ lemma isBoundedAtImInfty_discPow (n : ℕ) :
   | succ k ih =>
     rw [pow_succ]
     exact ih.mul isBoundedAtImInfty_discriminant
-
-lemma IsBoundedAtImInfty.mul_discPow_mono {f : ℍ → ℂ} {m m' : ℕ} (hm : m ≤ m')
-    (h : IsBoundedAtImInfty (f * ⇑CuspForm.discriminant ^ m)) :
-    IsBoundedAtImInfty (f * ⇑CuspForm.discriminant ^ m') := by
-  have hshape : (f * ⇑CuspForm.discriminant ^ m' : ℍ → ℂ) =
-      (f * ⇑CuspForm.discriminant ^ m) * ⇑CuspForm.discriminant ^ (m' - m) := by
-    funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply]
-    rw [mul_assoc, ← pow_add, Nat.add_sub_cancel' hm]
-  rw [hshape]
-  exact h.mul (isBoundedAtImInfty_discPow (m' - m))
 
 def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
   ModularForm.mcast (by ring) ((CuspForm.toModularFormₗ CuspForm.discriminant).pow m)

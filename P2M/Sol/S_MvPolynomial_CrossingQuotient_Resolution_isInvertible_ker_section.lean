@@ -37,11 +37,6 @@ theorem ofIdealTop_top : ofIdealTop (⊤ : Ideal Γ(X, ⊤)) = ⊤ := by
   ext U : 2
   simp only [ofIdealTop_ideal, Ideal.map_top, ideal_top, Pi.top_apply]
 
-theorem ofIdealTop_pow (I : Ideal Γ(X, ⊤)) (n : ℕ) : ofIdealTop I ^ n = ofIdealTop (I ^ n) := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, Ideal.one_eq_top, ofIdealTop_top]; rfl
-  | succ n ih => rw [pow_succ, pow_succ, ih, ofIdealTop_mul_ofIdealTop]
-
 def specIdeal {R : Type u} [CommRing R] (J : Ideal R) : (Spec (CommRingCat.of R)).IdealSheafData :=
   ofIdealTop (J.comap (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom)
 
@@ -65,11 +60,6 @@ theorem specIdeal_mul {R : Type u} [CommRing R] (I J : Ideal R) : specIdeal I * 
 
 theorem specIdeal_top {R : Type u} [CommRing R] : specIdeal (⊤ : Ideal R) = ⊤ := by
   rw [specIdeal, Ideal.comap_top, ofIdealTop_top]
-
-theorem specIdeal_pow {R : Type u} [CommRing R] (I : Ideal R) (n : ℕ) : specIdeal I ^ n = specIdeal (I ^ n) := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, Ideal.one_eq_top, specIdeal_top]; rfl
-  | succ n ih => rw [pow_succ, pow_succ, ih, specIdeal_mul]
 
 theorem ker_SpecMap {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) :
     (Spec.map (CommRingCat.ofHom φ)).ker = specIdeal (RingHom.ker φ) := by
@@ -163,9 +153,6 @@ theorem ringHom_ext_chart {A : Type*} [CommRing A] {f g : CrossingQuotient W t �
     fin_cases j
     · exact hx
     · exact hy
-
-theorem mem_asIdeal_SpecMap_apply {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (p : PrimeSpectrum S) (r : R) :
-    r ∈ ((Spec.map (CommRingCat.ofHom f)) p).asIdeal ↔ f r ∈ p.asIdeal := Iff.rfl
 
 namespace Resolution
 p2m_export "MvPolynomial.CrossingQuotient.Resolution" "ι torusToChart_ι glue_condition openCover ι_apply_eq_iff toCrossing ι_toCrossing toSpec ι_toSpec isProper_toCrossing"
@@ -628,11 +615,6 @@ def comapHom {X Y : Scheme.{u}} (f : X ⟶ Y) : Y.IdealSheafData →* X.IdealShe
 
 @[scoped simp] theorem comapHom_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (I : Y.IdealSheafData) : comapHom f I = I.comap f := rfl
 
-theorem comap_prod_pow {X Y : Scheme.{u}} (f : X ⟶ Y) {ι' : Type*} (s : Finset ι') (I : ι' → Y.IdealSheafData) (n : ι' → ℕ) :
-    (∏ k ∈ s, I k ^ n k).comap f = ∏ k ∈ s, (I k).comap f ^ n k := by
-  rw [← comapHom_apply, map_prod]
-  simp only [map_pow, comapHom_apply]
-
 def specIdealHom (R : Type u) [CommRing R] : Ideal R →* (Spec (CommRingCat.of R)).IdealSheafData where
   toFun := specIdeal
   map_one' := by rw [Ideal.one_eq_top, one_eq_top, specIdeal_top]
@@ -659,128 +641,9 @@ p2m_open "MvPolynomial.CrossingQuotient.Resolution MvPolynomial.CrossingQuotient
 
 variable {W : Type u} [CommRing W] {t : W} {e : ℕ}
 
-def tableIdeal (t : W) (i k : ℕ) : Ideal (CrossingQuotient W t) :=
-  if k = i then Ideal.span {V t} else if k = i + 1 then Ideal.span {U t} else ⊤
-
-theorem prod_tableIdeal_pow (t : W) (i : Fin e) (n : ℕ → ℕ) :
-    ∏ k : Fin (e + 1), tableIdeal t i k ^ n k = Ideal.span {V t} ^ n i * Ideal.span {U t} ^ n ((i : ℕ) + 1) := by
-  rw [Finset.prod_eq_mul (⟨i, by omega⟩ : Fin (e + 1)) ⟨(i : ℕ) + 1, by omega⟩ (by simp [Fin.ext_iff])]
-  · simp only [tableIdeal, Nat.succ_ne_self, if_false, if_true]
-  · intro c _ hc
-    have h1 : (c : ℕ) ≠ i := fun h => hc.1 (Fin.ext h)
-    have h2 : (c : ℕ) ≠ (i : ℕ) + 1 := fun h => hc.2 (Fin.ext h)
-    rw [tableIdeal, if_neg h1, if_neg h2, Ideal.top_pow, Ideal.one_eq_top]
-  · intro h; exact absurd (Finset.mem_univ _) h
-  · intro h; exact absurd (Finset.mem_univ _) h
-
-theorem comap_ι_ofIdealTop_span_appTop (t : W) (e : ℕ) (i : Fin e) (r : CrossingQuotient W (t ^ e)) :
-    (Scheme.IdealSheafData.ofIdealTop (Ideal.span {(toCrossing t e).appTop.hom
-        ((Scheme.ΓSpecIso (CommRingCat.of (CrossingQuotient W (t ^ e)))).inv.hom r)})).comap (ι t e i) =
-      Scheme.IdealSheafData.specIdeal (Ideal.span {resolutionChart t e i r}) := by
-  rw [Scheme.IdealSheafData.comap_ofIdealTop, Ideal.map_span, Set.image_singleton, ← CommRingCat.comp_apply,
-    ← Scheme.Hom.comp_appTop, ι_toCrossing, ← CommRingCat.comp_apply, ← Scheme.ΓSpecIso_inv_naturality,
-    CommRingCat.comp_apply, ← Scheme.IdealSheafData.ofIdealTop_map_ΓSpecIso_inv, Ideal.map_span, Set.image_singleton]
-  rfl
-
 section identity
 
 variable (t e)
-
-theorem resolutionChart_sub (i : Fin e) (d : ℕ) (α : W) :
-    resolutionChart t e i (algebraMap W _ (t ^ d) - algebraMap W _ α * U (t ^ e)) =
-      algebraMap W _ t ^ d - algebraMap W _ α * (algebraMap W _ t ^ (i : ℕ) * U t) := by
-  rw [map_sub, map_mul, AlgHom.commutes, AlgHom.commutes, resolutionChart_U, map_pow, map_pow]
-
-theorem ker_chartSection_mul_prod_pow_eq [IsSeparated (toCrossing t e)]
-    (F : Fin (e + 1) → (Resolution t e).IdealSheafData)
-    (hF : ∀ (i : Fin e) (k : Fin (e + 1)), (F k).comap (ι t e i) =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (CrossingQuotient W t))).inv.hom
-        (if (k : ℕ) = (i : ℕ) then Ideal.span {V t} else if (k : ℕ) = (i : ℕ) + 1 then Ideal.span {U t} else ⊤)))
-    (d : ℕ) (hd : 0 < d) (hde : d < e) (α : Wˣ) :
-    (chartSection ⟨d - 1, by omega⟩ (t * ((α⁻¹ : Wˣ) : W)) α (by rw [mul_assoc, Units.inv_mul, mul_one])).ker *
-        ∏ k : Fin (e + 1), F k ^ min (k : ℕ) d =
-      Scheme.IdealSheafData.ofIdealTop (Ideal.span {(toCrossing t e).appTop.hom
-        ((Scheme.ΓSpecIso (CommRingCat.of (CrossingQuotient W (t ^ e)))).inv.hom
-          (algebraMap W _ (t ^ d) - algebraMap W _ (α : W) * U (t ^ e)))}) := by
-  have hsec : t * ((α⁻¹ : Wˣ) : W) * (α : W) = t := by rw [mul_assoc, Units.inv_mul, mul_one]
-  set j : Fin e := ⟨d - 1, by omega⟩ with hj
-  have hjv : (j : ℕ) = d - 1 := rfl
-  apply Scheme.IdealSheafData.eq_of_forall_comap_openCover_eq (openCover t e)
-  intro i
-  change Fin e at i
-  change (_ : (Resolution t e).IdealSheafData).comap (ι t e i) = (_ : (Resolution t e).IdealSheafData).comap (ι t e i)
-  rw [Scheme.IdealSheafData.comap_mul, Scheme.IdealSheafData.comap_prod_pow, comap_ι_ofIdealTop_span_appTop,
-    resolutionChart_sub]
-  have hF' : ∀ k : Fin (e + 1), (F k).comap (ι t e i) = Scheme.IdealSheafData.specIdeal (tableIdeal t i k) := by
-    intro k; rw [hF, Scheme.IdealSheafData.ofIdealTop_map_ΓSpecIso_inv]; rfl
-  simp only [hF']
-  rw [show ∏ k : Fin (e + 1), Scheme.IdealSheafData.specIdeal (tableIdeal t i k) ^ min (k : ℕ) d =
-      Scheme.IdealSheafData.specIdeal (∏ k : Fin (e + 1), tableIdeal t i k ^ min (k : ℕ) d) by
-    rw [← Scheme.IdealSheafData.specIdealHom_apply, map_prod]; simp only [map_pow, Scheme.IdealSheafData.specIdealHom_apply]]
-  rw [prod_tableIdeal_pow t i (fun k => min k d)]
-
-  rcases Nat.lt_or_ge (i : ℕ) (d - 1) with hlt | hge
-  ·
-    obtain ⟨m, hm⟩ : ∃ m, (i : ℕ) + m = d - 1 := ⟨d - 1 - i, by omega⟩
-    have hm0 : 0 < m := by omega
-    rw [comap_ι_ker_chartSection_of_far (by intro h; rw [Fin.ext_iff] at h; omega) (by rw [hjv]; omega) _ _ hsec
-        (Ideal.mem_span_singleton'.mpr ⟨((α⁻¹ : Wˣ) : W), by rw [mul_comm]⟩),
-      ker_farMap_of_add_eq (hm.trans hjv.symm) hm0 α hsec, Scheme.IdealSheafData.specIdeal_mul]
-    congr 1
-    rw [Nat.min_eq_left (by omega), Nat.min_eq_left (by omega), Ideal.span_singleton_pow, Ideal.span_singleton_pow,
-      Ideal.span_singleton_mul_span_singleton, Ideal.span_singleton_mul_span_singleton]
-    refine congrArg (fun x => Ideal.span {x}) ?_
-    obtain rfl : d = (i : ℕ) + m + 1 := by omega
-    rw [← U_mul_V]
-    ring
-  · rcases Nat.lt_or_ge (i : ℕ) (d + 1) with hlt2 | hge2
-    · rcases Nat.lt_or_ge (i : ℕ) d with hlt3 | hge3
-      ·
-        have hij : i = j := Fin.ext (by rw [hjv]; omega)
-        subst hij
-        rw [comap_ι_ker_chartSection_self, ker_lift_of_isUnit_right, Scheme.IdealSheafData.specIdeal_mul]
-        congr 1
-        rw [Nat.min_eq_left (by omega), hjv, Nat.min_eq_left (by omega), Ideal.span_singleton_pow, Ideal.span_singleton_pow,
-          Ideal.span_singleton_mul_span_singleton, Ideal.span_singleton_mul_span_singleton]
-        refine congrArg (fun x => Ideal.span {x}) ?_
-        obtain ⟨d', rfl⟩ : ∃ d', d = d' + 1 := ⟨d - 1, by omega⟩
-        simp only [Nat.add_sub_cancel]
-        rw [← U_mul_V]
-        ring
-      ·
-        have hi : (i : ℕ) = d := by omega
-        have hsucc : (j : ℕ) + 1 < e := by rw [hjv]; omega
-        have hij : i = ⟨(j : ℕ) + 1, hsucc⟩ := Fin.ext (by rw [hi]; simp only [hjv]; omega)
-        rw [chartSection_eq_succ j hsucc, ← hij, comap_ι_ker_chartSection_self, ker_lift_of_isUnit_left,
-          Scheme.IdealSheafData.specIdeal_mul]
-        congr 1
-        rw [hi, Nat.min_self, Nat.min_eq_right (by omega), Ideal.span_singleton_pow, Ideal.span_singleton_pow,
-          Ideal.span_singleton_mul_span_singleton, Ideal.span_singleton_mul_span_singleton]
-
-        rw [show U t - algebraMap W (CrossingQuotient W t) ((α⁻¹ : Wˣ) : W) =
-            algebraMap W _ (-((α⁻¹ : Wˣ) : W)) * (1 - algebraMap W _ (α : W) * U t) by
-          rw [map_neg]
-          have : algebraMap W (CrossingQuotient W t) ((α⁻¹ : Wˣ) : W) * algebraMap W _ (α : W) = 1 := by
-            rw [← map_mul, Units.inv_mul, map_one]
-          linear_combination (-(U t)) * this]
-        have hu : IsUnit (algebraMap W (CrossingQuotient W t) (-((α⁻¹ : Wˣ) : W))) := by
-          rw [map_neg]; exact ((α⁻¹).isUnit.map (algebraMap W (CrossingQuotient W t))).neg
-        rw [mul_assoc, Ideal.span_singleton_mul_left_unit hu]
-        refine congrArg (fun x => Ideal.span {x}) ?_
-        rw [← U_mul_V]
-        ring
-    ·
-      obtain ⟨n, hn⟩ : ∃ n, (j : ℕ) + 1 + n = i := ⟨(i : ℕ) - d, by rw [hjv]; omega⟩
-      have hn0 : 0 < n := by rw [hjv] at hn; omega
-      rw [comap_ι_ker_chartSection_of_far (by intro h; rw [Fin.ext_iff] at h; omega) (by rw [hjv]; omega) _ _ hsec
-          (Ideal.mem_span_singleton'.mpr ⟨((α⁻¹ : Wˣ) : W), by rw [mul_comm]⟩),
-        ker_farMap_of_eq_add hn hn0 α hsec, Scheme.IdealSheafData.specIdeal_mul]
-      congr 1
-      rw [Nat.min_eq_right (by omega), Nat.min_eq_right (by omega), Ideal.span_singleton_pow, Ideal.span_singleton_pow,
-        Ideal.span_singleton_mul_span_singleton, Ideal.span_singleton_mul_span_singleton]
-      refine congrArg (fun x => Ideal.span {x}) ?_
-      rw [show (i : ℕ) = d + n by rw [hjv] at hn; omega, ← U_mul_V]
-      ring
 
 end identity
 p2m_reactivate "P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section.MvPolynomial.CrossingQuotient.Resolution P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section.MvPolynomial P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section.MvPolynomial.CrossingQuotient P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section.AlgebraicGeometry P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section.AlgebraicGeometry.Scheme P2MW.S_MvPolynomial_CrossingQuotient_Resolution_isInvertible_ker_section.AlgebraicGeometry.Scheme.IdealSheafData"

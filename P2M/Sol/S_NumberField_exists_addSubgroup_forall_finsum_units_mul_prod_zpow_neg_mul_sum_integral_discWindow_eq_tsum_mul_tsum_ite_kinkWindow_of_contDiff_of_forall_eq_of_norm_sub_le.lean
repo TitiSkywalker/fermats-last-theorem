@@ -71,10 +71,6 @@ theorem emb_eq (K : Type) [Field K] [NumberField K] (u : K) :
   rw [NumberField.InfiniteAdeleRing.mixedEmbedding_eq_algebraMap_comp, AdelicLevel.adeleArch_apply]
   rfl
 
-theorem snd_unitsMap_apply (K : Type) [Field K] [NumberField K] (u : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
-    (((Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u : (AdeleRing (𝓞 K) K)ˣ) :
-      AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v = ((u : K) : v.adicCompletion K) := rfl
-
 theorem finsum_mem_ite {α M : Type*} [AddCommMonoid M] (s : Set α) (p : α → Prop) [DecidablePred p] (f : α → M) :
     ∑ᶠ a ∈ s, (if p a then f a else 0) = ∑ᶠ a ∈ s ∩ {a | p a}, f a := by
   rw [finsum_mem_def, finsum_mem_def]
@@ -119,29 +115,6 @@ theorem norm_sub_one_mul_inv_kink {F : Type*} [NormedField F] (x : F) (hx0 : x �
   have hsq : Real.sqrt ‖x‖ * Real.sqrt ‖x‖ = ‖x‖ := Real.mul_self_sqrt hxn.le
   field_simp
   nlinarith [hsq, hs, hn, hxn]
-
-theorem arch_kink_ratio (K : Type) [Field K] [NumberField K] (u : Kˣ) (hu : (u : K) ≠ 1) :
-    (((∏ w : InfinitePlace K, ‖AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K)) w - 1‖ ^ w.mult : ℝ)) : ℂ) *
-      ((((∏ w : InfinitePlace K, (‖NumberField.AdelicLevel.archEval K w ((1 : InfiniteAdeleRing K) -
-          AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) ((u⁻¹ : Kˣ) : K)))‖ /
-          Real.sqrt ‖NumberField.AdelicLevel.archEval K w (AdelicLevel.adeleArch (𝓞 K) K
-            (algebraMap K (AdeleRing (𝓞 K) K) ((u⁻¹ : Kˣ) : K)))‖) ^ w.mult : ℝ)) : ℂ))⁻¹ =
-    (((∏ w : InfinitePlace K, (Real.sqrt ‖AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K)) w‖) ^ w.mult : ℝ)) : ℂ) := by
-  have hcomp : ∀ (x : K) (w : InfinitePlace K),
-      AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) x) w = algebraMap K w.Completion x := fun x w => rfl
-  have hev : ∀ (w : InfinitePlace K) (y : InfiniteAdeleRing K), NumberField.AdelicLevel.archEval K w y = y w := fun w y => rfl
-  have hsub : ∀ (y y' : InfiniteAdeleRing K) (w : InfinitePlace K), (y - y') w = y w - y' w := fun _ _ _ => rfl
-  have hone : ∀ w : InfinitePlace K, (1 : InfiniteAdeleRing K) w = 1 := fun _ => rfl
-  simp only [hev, hsub, hone, hcomp, Units.val_inv_eq_inv_val, map_inv₀]
-  rw [← Complex.ofReal_inv, ← Complex.ofReal_mul]
-  congr 1
-  rw [← Finset.prod_inv_distrib, ← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun w _ => ?_
-  have hx0 : algebraMap K w.Completion (u : K) ≠ 0 := by
-    rw [map_ne_zero_iff _ (algebraMap K w.Completion).injective]; exact u.ne_zero
-  have hx1 : algebraMap K w.Completion (u : K) ≠ 1 := by
-    rw [Ne, ← (algebraMap K w.Completion).map_one, (algebraMap K w.Completion).injective.eq_iff]; exact hu
-  rw [← inv_pow, ← mul_pow, NumCore.norm_sub_one_mul_inv_kink _ hx0 hx1]
 
 theorem local_kink_ratio (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
     (a t : (v.adicCompletion K)ˣ) (ht1 : (t : v.adicCompletion K) ≠ 1) :
@@ -254,8 +227,6 @@ def twistHomeo : G × G ≃ₜ G × G where
   continuous_toFun := (continuous_snd.mul continuous_fst).prodMk continuous_fst.inv
   continuous_invFun := continuous_snd.inv.prodMk (continuous_fst.mul continuous_snd)
 
-theorem twistHomeo_apply (p : G × G) : (twistHomeo (G := G)) p = (p.2 * p.1, p.1⁻¹) := rfl
-
 theorem isLocallyConstant_hasCompactSupport_comp_twist (Ψ₀ : G × G → ℂ)
     (hlc : IsLocallyConstant Ψ₀) (hcs : HasCompactSupport Ψ₀) :
     IsLocallyConstant (fun p : G × G => Ψ₀ (p.2 * p.1, p.1⁻¹)) ∧
@@ -342,90 +313,6 @@ namespace PccSmooth
 
 variable (K : Type) [Field K] [NumberField K]
 
-theorem isOpen_isUnit : IsOpen {y : mixedSpace K | IsUnit y} := Units.isOpen
-
-theorem fst_ne_zero_of_isUnit {y : mixedSpace K} (hy : IsUnit y) (i : {w : InfinitePlace K // IsReal w}) : y.1 i ≠ 0 :=
-  ((hy.map (RingHom.fst _ _)).map (Pi.evalRingHom _ i)).ne_zero
-
-theorem snd_ne_zero_of_isUnit {y : mixedSpace K} (hy : IsUnit y) (i : {w : InfinitePlace K // IsComplex w}) : y.2 i ≠ 0 :=
-  ((hy.map (RingHom.snd _ _)).map (Pi.evalRingHom _ i)).ne_zero
-
-theorem normAtPlace_pos_of_isUnit (w : InfinitePlace K) {y : mixedSpace K} (hy : IsUnit y) : 0 < normAtPlace w y := by
-  by_cases hw : IsReal w
-  · rw [normAtPlace_apply_of_isReal hw]; exact norm_pos_iff.2 (fst_ne_zero_of_isUnit K hy ⟨w, hw⟩)
-  · rw [normAtPlace_apply_of_isComplex (not_isReal_iff_isComplex.mp hw)]
-    exact norm_pos_iff.2 (snd_ne_zero_of_isUnit K hy ⟨w, _⟩)
-
-theorem contDiffAt_normAtPlace {n : WithTop ℕ∞} (w : InfinitePlace K) {y : mixedSpace K} (hy : IsUnit y) :
-    ContDiffAt ℝ n (fun y : mixedSpace K => normAtPlace w y) y := by
-  by_cases hw : IsReal w
-  · have h : (fun y : mixedSpace K => normAtPlace w y) = fun y => ‖y.1 ⟨w, hw⟩‖ :=
-      funext fun y => normAtPlace_apply_of_isReal hw y
-    rw [h]
-    have h1 : ContDiffAt ℝ n (fun y : mixedSpace K => y.1 ⟨w, hw⟩) y :=
-      ((contDiffAt_apply ℝ ℝ (⟨w, hw⟩ : {w : InfinitePlace K // IsReal w}) y.1).comp y contDiffAt_fst)
-    exact (contDiffAt_norm ℝ (fst_ne_zero_of_isUnit K hy ⟨w, hw⟩)).comp y h1
-  · have hw' : IsComplex w := not_isReal_iff_isComplex.mp hw
-    have h : (fun y : mixedSpace K => normAtPlace w y) = fun y => ‖y.2 ⟨w, hw'⟩‖ :=
-      funext fun y => normAtPlace_apply_of_isComplex hw' y
-    rw [h]
-    have h1 : ContDiffAt ℝ n (fun y : mixedSpace K => y.2 ⟨w, hw'⟩) y :=
-      ((contDiffAt_apply ℝ ℂ (⟨w, hw'⟩ : {w : InfinitePlace K // IsComplex w}) y.2).comp y contDiffAt_snd)
-    exact (contDiffAt_norm ℝ (snd_ne_zero_of_isUnit K hy ⟨w, hw'⟩)).comp y h1
-
-theorem contDiffOn_normAtPlace_rpow {n : WithTop ℕ∞} (w : InfinitePlace K) (r : ℝ) :
-    ContDiffOn ℝ n (fun y : mixedSpace K => (normAtPlace w y) ^ r) {y : mixedSpace K | IsUnit y} := by
-  intro y hy
-  have hy' : IsUnit y := hy
-  exact ((Real.contDiffAt_rpow_const_of_ne (p := r) (normAtPlace_pos_of_isUnit K w hy').ne').comp y
-    (contDiffAt_normAtPlace K w hy')).contDiffWithinAt
-
-theorem contDiffOn_log_normAtPlace {n : WithTop ℕ∞} (w : InfinitePlace K) :
-    ContDiffOn ℝ n (fun y : mixedSpace K => Real.log (normAtPlace w y)) {y : mixedSpace K | IsUnit y} := by
-  intro y hy
-  have hy' : IsUnit y := hy
-  exact ((Real.contDiffAt_log.2 (normAtPlace_pos_of_isUnit K w hy').ne').comp y
-    (contDiffAt_normAtPlace K w hy')).contDiffWithinAt
-
-theorem contDiff_norm_one_sub_sq {n : WithTop ℕ∞} (w : {w : InfinitePlace K // IsComplex w}) :
-    ContDiff ℝ n (fun y : mixedSpace K => ‖(1 : ℂ) - y.2 w‖ ^ 2) := by
-  have h1 : ContDiff ℝ n (fun y : mixedSpace K => (1 : ℂ) - y.2 w) :=
-    contDiff_const.sub ((contDiff_apply ℝ ℂ w).comp contDiff_snd)
-  exact (contDiff_norm_sq ℝ).comp h1
-
-theorem contDiff_one_sub_sq_real {n : WithTop ℕ∞} (w : {w : InfinitePlace K // IsReal w}) :
-    ContDiff ℝ n (fun y : mixedSpace K => ((1 : ℝ) - y.1 w) ^ 2) :=
-  (contDiff_const.sub ((contDiff_apply ℝ ℝ w).comp contDiff_fst)).pow 2
-
-theorem contDiff_mul_of_contDiffOn_isUnit
-    (W : mixedSpace K → ℂ) (hW : ContDiff ℝ (⊤ : ℕ∞) W)
-    (C₀ : Set (mixedSpace K)) (hC₀ : IsCompact C₀) (hC₀u : ∀ y ∈ C₀, IsUnit y) (hW0 : ∀ y, W y ≠ 0 → y ∈ C₀)
-    (g : mixedSpace K → ℂ) (hg : ContDiffOn ℝ (⊤ : ℕ∞) g {y : mixedSpace K | IsUnit y}) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : mixedSpace K => g y * W y) ∧
-      (∀ y : mixedSpace K, g y * W y ≠ 0 → y ∈ C₀) ∧ HasCompactSupport (fun y : mixedSpace K => g y * W y) := by
-  have hsupp : ∀ y : mixedSpace K, g y * W y ≠ 0 → y ∈ C₀ := fun y hy => hW0 y (right_ne_zero_of_mul hy)
-  refine ⟨?_, hsupp, HasCompactSupport.intro hC₀ fun y hy => by_contra fun h => hy (hsupp y h)⟩
-  rw [contDiff_iff_contDiffAt]
-  intro y
-  by_cases hy : IsUnit y
-  · exact (hg.contDiffAt ((isOpen_isUnit K).mem_nhds hy)).mul hW.contDiffAt
-  · have hyC : y ∉ C₀ := fun h => hy (hC₀u y h)
-    have hev : (fun y : mixedSpace K => g y * W y) =ᶠ[nhds y] fun _ => 0 := by
-      filter_upwards [hC₀.isClosed.isOpen_compl.mem_nhds hyC] with y' hy'
-      by_contra h
-      exact hy' (hsupp y' h)
-    exact contDiffAt_const.congr_of_eventuallyEq hev
-
-theorem contDiff_ofReal_mul_of_contDiffOn_isUnit
-    (W : mixedSpace K → ℂ) (hW : ContDiff ℝ (⊤ : ℕ∞) W)
-    (C₀ : Set (mixedSpace K)) (hC₀ : IsCompact C₀) (hC₀u : ∀ y ∈ C₀, IsUnit y) (hW0 : ∀ y, W y ≠ 0 → y ∈ C₀)
-    (g : mixedSpace K → ℝ) (hg : ContDiffOn ℝ (⊤ : ℕ∞) g {y : mixedSpace K | IsUnit y}) :
-    ContDiff ℝ (⊤ : ℕ∞) (fun y : mixedSpace K => ((g y : ℝ) : ℂ) * W y) ∧
-      (∀ y : mixedSpace K, ((g y : ℝ) : ℂ) * W y ≠ 0 → y ∈ C₀) ∧
-      HasCompactSupport (fun y : mixedSpace K => ((g y : ℝ) : ℂ) * W y) :=
-  contDiff_mul_of_contDiffOn_isUnit K W hW C₀ hC₀ hC₀u hW0 (fun y => ((g y : ℝ) : ℂ))
-    (Complex.ofRealCLM.contDiff.comp_contDiffOn hg)
-
 end PccSmooth
 
 end PccSmoothHelpers
@@ -452,11 +339,6 @@ theorem kinkScalar_eq (w : InfinitePlace K) (u : Kˣ) :
       algebraMap K w.Completion (1 - ((u⁻¹ : Kˣ) : K)) := by
     rw [map_sub (algebraMap K w.Completion), map_one (algebraMap K w.Completion), map_sub, map_one]; rfl
   rw [h, norm_algebraMap_completion]
-
-theorem norm_adeleArch_algebraMap_eq_normAtPlace (w : InfinitePlace K) (u : Kˣ) :
-    ‖AdelicLevel.adeleArch (𝓞 K) K (algebraMap K (AdeleRing (𝓞 K) K) (u : K)) w‖ = normAtPlace w (mixedEmbedding K (u : K)) := by
-  rw [normAtPlace_apply]
-  exact norm_algebraMap_completion K w (u : K)
 
 theorem isUnit_mixedEmbedding (u : Kˣ) : IsUnit (mixedEmbedding K (u : K)) := u.isUnit.map _
 

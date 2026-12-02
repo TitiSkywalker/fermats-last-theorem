@@ -186,8 +186,6 @@ variable {a b : ℚ}
 local notation "ℍ𝔸" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "ev" v => Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v
 
-theorem ev_smul (v : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ𝔸) : (ev v) (c • x) = c • (ev v) x := map_smul _ _ _
-
 theorem smul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ)) {c : ℚ}
     (hc : algebraMap ℚ (v.adicCompletion ℚ) c ∈ v.adicCompletionIntegers ℚ)
     {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) : c • x ∈ Submodule.localBox Λ v := by
@@ -848,15 +846,6 @@ theorem psiP_surj (Y : Matrix (Fin 2) (Fin 2) Kv) : ∃ x : Dv, psiP v φ P x = 
   refine ⟨φ.symm (P * Y * P⁻¹), ?_⟩
   unfold psiP; rw [RingEquiv.apply_symm_apply]; simp only [mul_assoc]
   rw [Matrix.nonsing_inv_mul _ hP, mul_one, ← mul_assoc, Matrix.nonsing_inv_mul _ hP, one_mul]
-
-theorem psiP_injective : Function.Injective (psiP v φ P) := by
-  intro x y h
-  unfold psiP at h
-  have : φ x = φ y := by
-    have h' := congrArg (fun Z => P * Z * P⁻¹) h
-    simp only [mul_assoc] at h'
-    rwa [Matrix.mul_nonsing_inv _ hP, mul_one, mul_one, ← mul_assoc, ← mul_assoc, Matrix.mul_nonsing_inv _ hP, one_mul, one_mul] at h'
-  exact φ.injective this
 
 theorem psiP_units_inv (g : (Dv)ˣ) : psiP v φ P ((g⁻¹ : (Dv)ˣ) : Dv) = (psiP v φ P (g : Dv))⁻¹ := by
   symm; apply Matrix.inv_eq_left_inv

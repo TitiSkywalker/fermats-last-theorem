@@ -272,9 +272,6 @@ theorem frob_pow_teich (hjac : Ideal.span {algebraMap 𝒪 Onr π} ≤ Ideal.jac
     have htn : (t ^ r ^ n) ^ Q = t ^ r ^ n := by rw [← pow_mul, mul_comm, pow_mul, ht]
     rw [pow_succ', AlgEquiv.mul_apply, ih, frob_teich hjac hFr Q hQ _ htn, ← pow_mul, ← pow_succ]
 
-theorem pow_teich (Q : ℕ) (t : Onr) (ht : t ^ Q = t) (n : ℕ) : (t ^ n) ^ Q = t ^ n := by
-  rw [← pow_mul, mul_comm, pow_mul, ht]
-
 theorem exists_frob_pow_fixed_sub_mem
     (hcomplete : IsAdicComplete (Ideal.span {algebraMap 𝒪 Onr π}) Onr)
     (hmax : (Ideal.span {algebraMap 𝒪 Onr π}).IsMaximal)
@@ -458,22 +455,6 @@ theorem nilpPoints_ext_of_quotients {𝒪 : Type} [CommRing 𝒪] {X : Scheme.{0
 end PiSep
 
 section Frame
-
-theorem isUnit_natCast_of_not_dvd {r : ℕ} [hr : Fact r.Prime]
-    (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] (hdvr : IsDiscreteValuationRing 𝒪)
-    (π : 𝒪) (hπ : Irreducible π) (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π})
-    (m : ℕ) (hm : ¬ r ∣ m) : IsUnit ((m : ℕ) : 𝒪) := by
-  by_contra hmu
-  have hmax : IsLocalRing.maximalIdeal 𝒪 = Ideal.span {π} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ
-  have hm_mem : ((m : ℕ) : 𝒪) ∈ Ideal.span {π} := hmax ▸ (mem_nonunits_iff.mpr hmu)
-  have hr_mem : ((r : ℕ) : 𝒪) ∈ Ideal.span {π} := hunr ▸ Ideal.mem_span_singleton_self _
-  have hcop : IsCoprime ((r : ℤ) : 𝒪) ((m : ℤ) : 𝒪) :=
-    (Nat.isCoprime_iff_coprime.mpr ((Nat.Prime.coprime_iff_not_dvd hr.out).mpr hm)).map (Int.castRingHom 𝒪)
-  simp only [Int.cast_natCast] at hcop
-  obtain ⟨u, w, huw⟩ := hcop
-  have h1 : (1 : 𝒪) ∈ Ideal.span {π} := huw ▸ Ideal.add_mem _ (Ideal.mul_mem_left _ _ hr_mem) (Ideal.mul_mem_left _ _ hm_mem)
-  exact hπ.not_isUnit (Ideal.span_singleton_eq_top.mp ((Ideal.eq_top_iff_one _).mpr h1))
 
 end Frame
 

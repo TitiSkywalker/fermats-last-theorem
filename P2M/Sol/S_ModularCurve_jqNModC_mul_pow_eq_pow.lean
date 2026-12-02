@@ -35,60 +35,6 @@ end ring
 section field
 variable (K : Type*) [Field K] (N : ℕ) [NeZero N] {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
 
-theorem jqNModC_mul_mem : jqNModC K (N * ℓ) ∈ modularFunctionFieldC K N := by
-  rw [jqNModC_mul_eq_pow K N]
-  exact pow_mem (jqNModC_mem K N) ℓ
-
-theorem modularFunctionFieldC_mul_le : modularFunctionFieldC K (N * ℓ) ≤ modularFunctionFieldC K N := by
-  rw [modularFunctionFieldC, adjoin_le_iff]
-  rintro x (rfl | rfl)
-  · exact jqModC_mem K N
-  · exact jqNModC_mul_mem K N
-
-theorem modularFunctionFieldC_mul_pow_le (k : ℕ) : modularFunctionFieldC K (N * ℓ ^ k) ≤ modularFunctionFieldC K N := by
-  rw [modularFunctionFieldC, adjoin_le_iff]
-  rintro x (rfl | rfl)
-  · exact jqModC_mem K N
-  · change jqNModC K (N * ℓ ^ k) ∈ modularFunctionFieldC K N
-    rw [jqNModC_mul_pow_eq_pow K N k]
-    exact pow_mem (jqNModC_mem K N) _
-
-theorem jqNModC_self_mem_adjoin_unconditional :
-    jqNModC K ℓ ∈ IntermediateField.adjoin K {jqModC K} := by
-  rw [frobenius_identity_geom_unconditional K]
-  exact pow_mem (IntermediateField.subset_adjoin _ _ (Set.mem_singleton _)) ℓ
-
-theorem modularFunctionFieldC_self_collapse_unconditional :
-    modularFunctionFieldC K ℓ = modularFunctionFieldC K 1 := by
-  rw [modularFunctionFieldC_one]
-  refine le_antisymm ?_ ?_
-  · rw [modularFunctionFieldC, IntermediateField.adjoin_le_iff]
-    rintro x (rfl | rfl)
-    · exact IntermediateField.subset_adjoin _ _ (Set.mem_singleton _)
-    · exact jqNModC_self_mem_adjoin_unconditional K
-  · rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
-    exact jqModC_mem K ℓ
-
-theorem modularFunctionFieldC_pow_self_collapse (k : ℕ) :
-    modularFunctionFieldC K (ℓ ^ k) = modularFunctionFieldC K 1 := by
-  refine le_antisymm ?_ ?_
-  · have h := modularFunctionFieldC_mul_pow_le K 1 (ℓ := ℓ) k
-    have e : modularFunctionFieldC K (1 * ℓ ^ k) = modularFunctionFieldC K (ℓ ^ k) := by congr 1; ring
-    rw [← e]; exact h
-  · rw [modularFunctionFieldC_one, IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
-    exact jqModC_mem K _
-
-theorem modularFunctionFieldC_mul_eq_iff :
-    modularFunctionFieldC K (N * ℓ) = modularFunctionFieldC K N ↔ jqNModC K N ∈ modularFunctionFieldC K (N * ℓ) := by
-  constructor
-  · intro h; rw [h]; exact jqNModC_mem K N
-  · intro h
-    refine le_antisymm (modularFunctionFieldC_mul_le K N) ?_
-    rw [modularFunctionFieldC, adjoin_le_iff]
-    rintro x (rfl | rfl)
-    · exact jqModC_mem K _
-    · exact h
-
 end field
 end Collapse
 

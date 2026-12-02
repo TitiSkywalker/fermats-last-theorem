@@ -92,8 +92,6 @@ theorem vP_mul (z z' : M ⊗[k] TrivSqZeroExt k V) :
       simp only [TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def, Algebra.algebraMap_self, RingHom.id_apply]
       congr 1 <;> (congr 1; ring)
 
-theorem aug_mul (z z' : M ⊗[k] TrivSqZeroExt k V) : aug k M V (z * z') = aug k M V z * aug k M V z' := map_mul _ _ _
-
 theorem inV_mul_inV (y y' : M ⊗[k] V) : inV k M V y * inV k M V y' = 0 := by
   show Algebra.TensorProduct.mul (inV k M V y) (inV k M V y') = 0
   induction y using TensorProduct.induction_on with

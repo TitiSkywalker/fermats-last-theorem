@@ -67,19 +67,6 @@ theorem conjCochain₂_sub_eq_d₁₂ (σ : G) {f : G × G → A} (hf : f ∈ co
   rw [r1, r2, r3]
   abel
 
-theorem conjCochain₂_sub_apply (σ : G) {f : G × G → A} (hf : f ∈ cocycles₂ A) (a b : G) :
-    A.ρ σ (f (σ⁻¹ * a * σ, σ⁻¹ * b * σ)) - f (a, b) =
-      A.ρ a (conjHomotopy A σ f b) - conjHomotopy A σ f (a * b) + conjHomotopy A σ f a := by
-  have := congrFun (conjCochain₂_sub_eq_d₁₂ A σ hf) (a, b)
-  simpa [d₁₂_hom_apply] using this
-
-theorem conjCochain₂_mem_cocycles₂ (σ : G) {f : G × G → A} (hf : f ∈ cocycles₂ A) :
-    conjCochain₂ A σ f ∈ cocycles₂ A := by
-  have h : conjCochain₂ A σ f = f + (d₁₂ A).hom (conjHomotopy A σ f) := by
-    rw [← conjCochain₂_sub_eq_d₁₂ A σ hf]; abel
-  rw [h]
-  exact add_mem hf (coboundaries₂_le_cocycles₂ A (LinearMap.mem_range_self _ _))
-
 end Generic
 
 section Level
@@ -127,23 +114,6 @@ theorem conjHomotopy_mul_eq_of_mem_sup (σ : G) (f : G × G → A) (F : Intermed
   have := (mem_fixingSubgroup_map_iff F (r σ) (r s)).1 hs.2
   simpa [map_mul, map_inv] using this
 
-theorem conjHomotopy_mul_eq_of_normal (σ : G) (f : G × G → A) (F : IntermediateField ℚ (AlgebraicClosure ℚ))
-    [hN : Normal ℚ ↥F]
-    (hconst : ∀ g g' s s' : G, r s ∈ F.fixingSubgroup → r s' ∈ F.fixingSubgroup → f (g * s, g' * s') = f (g, g'))
-    (g s : G) (hs : r s ∈ F.fixingSubgroup) :
-    conjHomotopy A σ f (g * s) = conjHomotopy A σ f g := by
-  refine conjHomotopy_mul_eq A r σ f F hconst g s hs ?_
-  rw [map_mul, map_mul, map_inv]
-  rw [IntermediateField.mem_fixingSubgroup_iff] at hs ⊢
-  intro y hy
-  have hmem : (r σ) y ∈ F := by
-    have e : (r σ) y = ((AlgHom.restrictNormal (r σ : AlgebraicClosure ℚ →ₐ[ℚ] AlgebraicClosure ℚ) F ⟨y, hy⟩ : F) :
-        AlgebraicClosure ℚ) :=
-      (AlgHom.restrictNormal_commutes (r σ : AlgebraicClosure ℚ →ₐ[ℚ] AlgebraicClosure ℚ) F ⟨y, hy⟩).symm
-    rw [e]
-    exact SetLike.coe_mem _
-  rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, AlgEquiv.aut_inv, hs _ hmem, AlgEquiv.symm_apply_apply]
-
 theorem isLevelConstant₁_conjHomotopy (σ : G) {f : G × G → A} (hf : IsLevelConstant₂ r f) :
     IsLevelConstant₁ r (conjHomotopy A σ f) := by
   obtain ⟨F, hF, h⟩ := hf
@@ -151,19 +121,6 @@ theorem isLevelConstant₁_conjHomotopy (σ : G) {f : G × G → A} (hf : IsLeve
   refine ⟨F ⊔ F.map ((r σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
       AlgebraicClosure ℚ →ₐ[ℚ] AlgebraicClosure ℚ), inferInstance, fun g s hs => ?_⟩
   exact conjHomotopy_mul_eq_of_mem_sup A r σ f F h g s hs
-
-theorem isLevelConstant₂_conjCochain₂ (σ : G) {f : G × G → A} (hf : IsLevelConstant₂ r f) :
-    IsLevelConstant₂ r (conjCochain₂ A σ f) := by
-  obtain ⟨F, hF, h⟩ := hf
-  haveI := hF
-  refine ⟨F.map ((r σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-      AlgebraicClosure ℚ →ₐ[ℚ] AlgebraicClosure ℚ), inferInstance, fun g g' s s' hs hs' => ?_⟩
-  have ks := (mem_fixingSubgroup_map_iff F (r σ) (r s)).1 hs
-  have ks' := (mem_fixingSubgroup_map_iff F (r σ) (r s')).1 hs'
-  simp only [conjCochain₂_apply]
-  have e : σ⁻¹ * (g * s) * σ = σ⁻¹ * g * σ * (σ⁻¹ * s * σ) := by group
-  have e' : σ⁻¹ * (g' * s') * σ = σ⁻¹ * g' * σ * (σ⁻¹ * s' * σ) := by group
-  rw [e, e', h _ _ _ _ (by simpa [map_mul, map_inv] using ks) (by simpa [map_mul, map_inv] using ks')]
 
 theorem conjCochain₂_sub_mem_levelCoboundaries₂ (σ : G) {f : G × G → A} (hf : f ∈ levelCocycles₂ r A) :
     conjCochain₂ A σ f - f ∈ levelCoboundaries₂ r A :=
@@ -300,23 +257,6 @@ theorem coe_toMul_pushLevelCocycle (ζ : AlgebraicClosure ℚ) (hζ : ζ ^ p = 1
         (ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q)))) (g, h) : ZMod p).val) :=
   coe_toMul_kummerHom_eq ζ u hu hup _
 
-theorem continuousH2π_push_eq (ζ : AlgebraicClosure ℚ) (hζ : ζ ^ p = 1) (u : (PadicAlgCl q)ˣ)
-    (hu : (u : PadicAlgCl q) = padicEmbedding q ζ) (hup : u ^ p = 1)
-    (et et' : levelCocycles₂ (primeLocalToGlobal q) (ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))))
-    (h : continuousH2π (primeLocalToGlobal q) (ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))) et =
-      continuousH2π (primeLocalToGlobal q) (ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))) et') :
-    continuousH2π (primeLocalToGlobal q) (show Rep ℤ (primeLocalGaloisGroup q) from Rep.ofAlgebraAutOnUnits ℚ_[q] (PadicAlgCl q))
-        (pushLevelCocycle ζ hζ u hu hup et) =
-      continuousH2π (primeLocalToGlobal q) (show Rep ℤ (primeLocalGaloisGroup q) from Rep.ofAlgebraAutOnUnits ℚ_[q] (PadicAlgCl q))
-        (pushLevelCocycle ζ hζ u hu hup et') := by
-  rw [← sub_eq_zero, ← map_sub, continuousH2π_eq_zero_iff] at h ⊢
-  have := comp_mem_levelCoboundaries₂ ζ hζ u hu hup _ h
-  convert this using 1
-  funext g
-  exact (map_sub (kummerHom u hup)
-    ((et : primeLocalGaloisGroup q × primeLocalGaloisGroup q → ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))) g)
-    ((et' : primeLocalGaloisGroup q × primeLocalGaloisGroup q → ofChar (k := ZMod p) ((cycloChar p).comp (primeLocalToGlobal q))) g)).symm
-
 end NumberField.PlaceDecomp.KummerPush
 p2m_reactivate "P2MW.S_NumberField_PlaceDecomp_exists_int_map_res_kummer_eq_zsmul_and_localInv_locRes2S_eq.F3Seam"
 p2m_reactivate "P2MW.S_NumberField_PlaceDecomp_exists_int_map_res_kummer_eq_zsmul_and_localInv_locRes2S_eq.F3Seam"
@@ -414,15 +354,6 @@ noncomputable def coordCocycle
   (mapCocycles₂ (MonoidHom.id _) ρ) ((mapCocycles₂ (NumberField.PlaceDecomp.decomp ℚ ↥F w).subtype
     (𝟙 (Rep.res (NumberField.PlaceDecomp.decomp ℚ ↥F w).subtype (Rep.ofMulDistribMulAction (↥F ≃ₐ[ℚ] ↥F) (↥F)ˣ)))) ⟨b, hbc⟩)
 
-theorem coordCocycle_apply
-    (b : (↥F ≃ₐ[ℚ] ↥F) × (↥F ≃ₐ[ℚ] ↥F) → Rep.ofMulDistribMulAction (↥F ≃ₐ[ℚ] ↥F) (↥F)ˣ)
-    (hbc : b ∈ cocycles₂ (Rep.ofMulDistribMulAction (↥F ≃ₐ[ℚ] ↥F) (↥F)ˣ))
-    (ρ : Rep.res (NumberField.PlaceDecomp.decomp ℚ ↥F w).subtype (Rep.ofMulDistribMulAction (↥F ≃ₐ[ℚ] ↥F) (↥F)ˣ) ⟶
-        Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) (w.adicCompletion ↥F)ˣ)
-    (d₁ d₂ : ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w)) :
-    (coordCocycle b hbc ρ : _ → Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) (w.adicCompletion ↥F)ˣ) (d₁, d₂) =
-      ρ.hom (b ((d₁ : ↥F ≃ₐ[ℚ] ↥F), (d₂ : ↥F ≃ₐ[ℚ] ↥F))) := rfl
-
 theorem H2π_coordCocycle
     (b : (↥F ≃ₐ[ℚ] ↥F) × (↥F ≃ₐ[ℚ] ↥F) → Rep.ofMulDistribMulAction (↥F ≃ₐ[ℚ] ↥F) (↥F)ˣ)
     (hbc : b ∈ cocycles₂ (Rep.ofMulDistribMulAction (↥F ≃ₐ[ℚ] ↥F) (↥F)ˣ))
@@ -497,28 +428,10 @@ noncomputable def inflateCochain
       (show Rep ℤ (primeLocalGaloisGroup q) from Rep.ofAlgebraAutOnUnits ℚ_[q] (PadicAlgCl q)) :=
   fun gh => Additive.ofMul (Units.map (Φ : w.adicCompletion ↥F →* PadicAlgCl q) (Additive.toMul (x (π gh.1, π gh.2))))
 
-omit [IsGalois ℚ ↥F] in
-
-theorem toMul_inflateCochain
-    (x : ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) × ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) →
-      Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) (w.adicCompletion ↥F)ˣ)
-    (g h : primeLocalGaloisGroup q) :
-    Additive.toMul ((inflateCochain q F w Φ π x : primeLocalGaloisGroup q × primeLocalGaloisGroup q →
-      (show Rep ℤ (primeLocalGaloisGroup q) from Rep.ofAlgebraAutOnUnits ℚ_[q] (PadicAlgCl q))) (g, h)) =
-      Units.map (Φ : w.adicCompletion ↥F →* PadicAlgCl q)
-        (Additive.toMul ((x : ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) × ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) →
-          Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) (w.adicCompletion ↥F)ˣ) (π g, π h))) :=
-  rfl
-
 noncomputable def unitsMapLinear :
     Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) (w.adicCompletion ↥F)ˣ →ₗ[ℤ]
       (show Rep ℤ (primeLocalGaloisGroup q) from Rep.ofAlgebraAutOnUnits ℚ_[q] (PadicAlgCl q)) :=
   (MonoidHom.toAdditive (Units.map (Φ : w.adicCompletion ↥F →* PadicAlgCl q))).toIntLinearMap
-
-omit [IsGalois ℚ ↥F] in
-theorem unitsMapLinear_apply (a : Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp ℚ ↥F w) (w.adicCompletion ↥F)ˣ) :
-    unitsMapLinear q F w Φ a = Additive.ofMul (Units.map (Φ : w.adicCompletion ↥F →* PadicAlgCl q) (Additive.toMul a)) :=
-  rfl
 
 omit [IsGalois ℚ ↥F] in
 

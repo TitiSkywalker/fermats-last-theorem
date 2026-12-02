@@ -137,10 +137,6 @@ def Z (p : ℕ) : Submodule P (Finset I → M) := C M p ⊓ LinearMap.ker (d x M
 
 def B (p : ℕ) : Submodule P (Finset I → M) := (C M (p + 1)).map (d x M)
 
-theorem B_le_Z (p : ℕ) : B x M p ≤ Z x M p := by
-  rintro _ ⟨m, hm, rfl⟩
-  exact ⟨d_mem_C x M hm, by simp [LinearMap.mem_ker, d_d]⟩
-
 abbrev H (p : ℕ) : Type (max v 0) := Z x M p ⧸ (B x M p).comap (Z x M p).subtype
 
 end Differential
@@ -544,10 +540,6 @@ def reindexH (e : I ≃o J) (x : J → P) (p : ℕ) : H (x ∘ e) M p ≃ₗ[P] 
     (LinearMap.ext fun m => (reindexLin P M e.toEquiv).apply_symm_apply m)
     (LinearMap.ext fun m => (reindexLin P M e.toEquiv).symm_apply_apply m) p)
 
-theorem reindexH_symm_mk (e : I ≃o J) (x : J → P) (p : ℕ) (z : Z x M p) :
-    (reindexH M e x p).symm (Submodule.Quotient.mk z) =
-      Submodule.Quotient.mk ((reindex M e x).toHMap.mapZ p z) := rfl
-
 private theorem neg_one_pow_mul_self (n : ℕ) : ((-1 : P) ^ n) * (-1) ^ n = 1 := by
   rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
 
@@ -609,53 +601,6 @@ private theorem d_reindexLin_toDual (x : I → P) (n : Finset Iᵒᵈ → M) (S 
     show reindexLin P M OrderDual.ofDual (reindexLin P M OrderDual.toDual n) = n from
       (reindexLin P M OrderDual.ofDual).apply_symm_apply n] at h
   rw [reindexLin_apply, h, smul_smul, neg_one_pow_mul_self, one_smul]
-
-def reverse (x : I → P) : HMap x M (x ∘ OrderDual.ofDual) M where
-  toLinearMap := reindexLin P M (OrderDual.ofDual : Iᵒᵈ ≃ I)
-  map_Z p m hm := by
-    refine ⟨(reindexLin_mem_C_iff M OrderDual.ofDual).mpr hm.1, ?_⟩
-    change d (x ∘ OrderDual.ofDual) M (reindexLin P M OrderDual.ofDual m) = 0
-    funext T
-    rw [Pi.zero_apply, d_reindexLin_dual, reindexLin_apply, LinearMap.mem_ker.mp hm.2,
-      Pi.zero_apply, smul_zero]
-  map_B p m hm := by
-    obtain ⟨m', hm', rfl⟩ := hm
-    refine ⟨((-1 : P) ^ p) • reindexLin P M OrderDual.ofDual m',
-      Submodule.smul_mem _ _ ((reindexLin_mem_C_iff M OrderDual.ofDual).mpr hm'), ?_⟩
-    change d (x ∘ OrderDual.ofDual) M (((-1 : P) ^ p) • reindexLin P M OrderDual.ofDual m') =
-      reindexLin P M OrderDual.ofDual (d x M m')
-    funext T
-    rw [LinearMap.map_smul, Pi.smul_apply, d_reindexLin_dual, smul_smul, reindexLin_apply]
-    by_cases hT : T.card = p
-    · rw [hT, neg_one_pow_mul_self, one_smul]
-    · rw [d_mem_C x M hm' (T.map OrderDual.ofDual.toEmbedding) (by rwa [Finset.card_map]),
-        smul_zero]
-
-def reverseInv (x : I → P) : HMap (x ∘ OrderDual.ofDual) M x M where
-  toLinearMap := reindexLin P M (OrderDual.toDual : I ≃ Iᵒᵈ)
-  map_Z p m hm := by
-    refine ⟨(reindexLin_mem_C_iff M OrderDual.toDual).mpr hm.1, ?_⟩
-    change d x M (reindexLin P M OrderDual.toDual m) = 0
-    funext S
-    rw [Pi.zero_apply, d_reindexLin_toDual, reindexLin_apply, LinearMap.mem_ker.mp hm.2,
-      Pi.zero_apply, smul_zero]
-  map_B p m hm := by
-    obtain ⟨m', hm', rfl⟩ := hm
-    refine ⟨((-1 : P) ^ p) • reindexLin P M OrderDual.toDual m',
-      Submodule.smul_mem _ _ ((reindexLin_mem_C_iff M OrderDual.toDual).mpr hm'), ?_⟩
-    change d x M (((-1 : P) ^ p) • reindexLin P M OrderDual.toDual m') =
-      reindexLin P M OrderDual.toDual (d (x ∘ OrderDual.ofDual) M m')
-    funext S
-    rw [LinearMap.map_smul, Pi.smul_apply, d_reindexLin_toDual, smul_smul, reindexLin_apply]
-    by_cases hS : S.card = p
-    · rw [hS, neg_one_pow_mul_self, one_smul]
-    · rw [d_mem_C (x ∘ OrderDual.ofDual) M hm' (S.map OrderDual.toDual.toEmbedding)
-        (by rwa [Finset.card_map]), smul_zero]
-
-def reverseH (x : I → P) (p : ℕ) : H (x ∘ OrderDual.ofDual) M p ≃ₗ[P] H x M p :=
-  (reverseInv M x).mapHEquiv (reverse M x)
-    (LinearMap.ext fun m => (reindexLin P M (OrderDual.ofDual : Iᵒᵈ ≃ I)).apply_symm_apply m)
-    (LinearMap.ext fun m => (reindexLin P M (OrderDual.ofDual : Iᵒᵈ ≃ I)).symm_apply_apply m) p
 
 end Reindex
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -757,19 +702,6 @@ private theorem comap_B_top_eq_bot :
   rw [B, C_eq_bot_of_card_lt M (p := Fintype.card I + 1) (Nat.lt_succ_self _), Submodule.map_bot,
     Submodule.comap_bot, Submodule.ker_subtype]
 
-def HTopEquiv : H x M (Fintype.card I) ≃ₗ[P] annihilatedBy x M := by
-  exact LinearEquiv.ofLinear
-    (((B x M (Fintype.card I)).comap (Z x M (Fintype.card I)).subtype).liftQ (evalTop x M)
-      ((comap_B_top_eq_bot x M).le.trans bot_le))
-    (((B x M (Fintype.card I)).comap (Z x M (Fintype.card I)).subtype).mkQ ∘ₗ topCycle x M)
-    (LinearMap.ext (evalTop_topCycle x M))
-    (Submodule.linearMap_qext _ (LinearMap.ext fun z =>
-      congr_arg Submodule.Quotient.mk (topCycle_evalTop x M z)))
-
-theorem HTopEquiv_mk (z : Z x M (Fintype.card I)) :
-    (HTopEquiv x M (Submodule.Quotient.mk z) : M) = (z : Finset I → M) Finset.univ := by
-  rfl
-
 omit [Fintype I] in
 private theorem sgn_emptyset (i : I) : sgn P i ∅ = 1 := by
   simp [sgn]
@@ -844,25 +776,6 @@ private theorem map_zeroCycleEquiv_comap_B :
 
 def HZeroEquiv : H x M 0 ≃ₗ[P] M ⧸ (Ideal.span (Set.range x) • ⊤ : Submodule P M) := by
   exact Submodule.Quotient.equiv _ _ (zeroCycleEquiv x M) (map_zeroCycleEquiv_comap_B x M)
-
-theorem HZeroEquiv_mk (z : Z x M 0) :
-    HZeroEquiv x M (Submodule.Quotient.mk z) = Submodule.Quotient.mk ((z : Finset I → M) ∅) := by
-  rfl
-
-theorem HZeroEquiv_mapH {M' : Type v'} [AddCommGroup M'] [Module P M'] (φ : M →ₗ[P] M') (h : H x M 0) :
-    HZeroEquiv x M' ((ChainMap.ofLinearMap x φ).mapH 0 h) =
-      Submodule.mapQ _ _ φ (fun m hm => by
-        refine Submodule.smul_induction_on hm (fun r hr n _ => ?_) fun a b ha hb => add_mem ha hb
-        rw [Submodule.mem_comap, map_smul]
-        exact Submodule.smul_mem_smul hr Submodule.mem_top) (HZeroEquiv x M h) := by
-  obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-  rfl
-
-theorem HTopEquiv_mapH {M' : Type v'} [AddCommGroup M'] [Module P M'] (φ : M →ₗ[P] M')
-    (h : H x M (Fintype.card I)) :
-    (HTopEquiv x M' ((ChainMap.ofLinearMap x φ).mapH _ h) : M') = φ (HTopEquiv x M h) := by
-  obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-  rfl
 
 end Ends
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -947,11 +860,6 @@ theorem smul_H_eq_zero_of_mem_span {p : ℕ} (a : P) (ha : a ∈ Ideal.span (Set
   | zero => exact zero_smul P h
   | add r s _ _ hr hs => rw [add_smul, hr, hs, add_zero]
   | smul r s _ hs => rw [smul_eq_mul, mul_smul, hs, smul_zero]
-
-variable (x M) in
-theorem span_range_le_annihilator (p : ℕ) :
-    Ideal.span (Set.range x) ≤ Module.annihilator P (H x M p) := fun a ha =>
-  Module.mem_annihilator.mpr fun h => smul_H_eq_zero_of_mem_span a ha h
 
 end Htpy
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -1257,11 +1165,6 @@ theorem coneTw_of_mem_C {p : ℕ} {m : Finset I → M} (hm : m ∈ C (P := P) (I
   · rw [hT]
   · rw [hm T hT, smul_zero, smul_zero]
 
-omit [LinearOrder I] [Fintype I] in
-theorem coneTw_mem_C {p : ℕ} {m : Finset I → M} (hm : m ∈ C (P := P) (I := I) M p) :
-    coneTw t M m ∈ C (P := P) (I := I) M p := by
-  rw [coneTw_of_mem_C t M hm]; exact Submodule.smul_mem _ _ hm
-
 theorem coneProj_d (m : Finset (I ⊕ₗ U) → M) :
     coneProj P U M (d (snoc U x t) M m) = d x M (coneProj P U M m) := by
   funext T
@@ -1389,62 +1292,6 @@ theorem cone_exact₁ (p : ℕ) :
       coneTw_of_mem_C t M z₀.2.1, map_smul, smul_smul, ← mul_assoc, neg_one_pow_mul_self', one_mul,
       map_smul]
 
-theorem cone_exact₂ (p : ℕ) :
-    Function.Exact ((coneIncl x t M (U := U)).mapH (p + 1)) (coneProjH x t M (U := U) p) := by
-  intro h'
-  constructor
-  · intro h0
-    obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ h'
-    rw [coneProjH_mk, H_mk_eq_zero_iff] at h0
-    obtain ⟨n, hn, hdn⟩ := h0
-
-    have hm'proj : coneProj P U M ((m : Finset (I ⊕ₗ U) → M) - d (snoc U x t) M (coneCoprojLin P U M n)) = 0 := by
-      rw [map_sub, coneProj_d, coneProj_coneCoprojLin, hdn]; exact sub_self _
-    have hm'd : d (snoc U x t) M ((m : Finset (I ⊕ₗ U) → M) - d (snoc U x t) M (coneCoprojLin P U M n)) = 0 := by
-      rw [map_sub, d_d, sub_zero]; exact LinearMap.mem_ker.mp m.2.2
-    have hm'C : (m : Finset (I ⊕ₗ U) → M) - d (snoc U x t) M (coneCoprojLin P U M n) ∈
-        C (P := P) (I := I ⊕ₗ U) M (p + 1) :=
-      sub_mem m.2.1 (d_mem_C _ _ (coneCoprojLin_mem_C M hn))
-    have haZ : coneRes P U M ((m : Finset (I ⊕ₗ U) → M) - d (snoc U x t) M (coneCoprojLin P U M n)) ∈
-        Z x M (p + 1) := by
-      refine ⟨coneRes_mem_C M hm'C, ?_⟩
-      change d x M _ = 0
-      have h1 := coneRes_d' x t M ((m : Finset (I ⊕ₗ U) → M) - d (snoc U x t) M (coneCoprojLin P U M n))
-      rw [hm'd, map_zero, hm'proj, map_zero, add_zero] at h1
-      exact h1.symm
-    refine ⟨Submodule.Quotient.mk ⟨_, haZ⟩, ?_⟩
-    rw [HMap.mapH_mk, H_mk_eq_mk_iff, coneIncl_coe_mapZ]
-
-    have hsplit := coneInclLin_coneRes_add (P := P) M
-      ((m : Finset (I ⊕ₗ U) → M) - d (snoc U x t) M (coneCoprojLin P U M n))
-    rw [hm'proj, map_zero, add_zero] at hsplit
-    rw [hsplit, sub_sub_cancel_left]
-    exact Submodule.neg_mem _ ⟨coneCoprojLin P U M n, coneCoprojLin_mem_C M hn, rfl⟩
-  · rintro ⟨h, rfl⟩
-    obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-    rw [HMap.mapH_mk, coneProjH_mk, H_mk_eq_zero_iff]
-    change coneProj P U M (coneInclLin P U M (z : Finset I → M)) ∈ _
-    rw [coneProj_coneInclLin]
-    exact Submodule.zero_mem _
-
-theorem cone_surjective₀ : Function.Surjective ((coneIncl x t M (U := U)).mapH 0) := by
-  intro h'
-  obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ h'
-  have hproj : coneProj P U M (m : Finset (I ⊕ₗ U) → M) = 0 := coneProj_eq_zero_of_mem_C_zero M m.2.1
-  have haZ : coneRes P U M (m : Finset (I ⊕ₗ U) → M) ∈ Z x M 0 := by
-    refine ⟨coneRes_mem_C M m.2.1, ?_⟩
-    change d x M _ = 0
-    have h1 := coneRes_d' x t M (m : Finset (I ⊕ₗ U) → M)
-    rw [LinearMap.mem_ker.mp m.2.2, map_zero, hproj, map_zero, add_zero] at h1
-    exact h1.symm
-  refine ⟨Submodule.Quotient.mk ⟨_, haZ⟩, ?_⟩
-  rw [HMap.mapH_mk]
-  congr 1
-  apply Subtype.ext
-  rw [coneIncl_coe_mapZ]
-  have hsplit := coneInclLin_coneRes_add (P := P) M (m : Finset (I ⊕ₗ U) → M)
-  rwa [hproj, map_zero, add_zero] at hsplit
-
 theorem cone_exact₃ (p : ℕ) :
     Function.Exact (coneProjH x t M (U := U) p) (fun h : H x M p => t • h) := by
   intro h
@@ -1555,25 +1402,6 @@ noncomputable def coneMap (f : ChainMap x M y N) : ChainMap (snoc U x t) M (snoc
     (coneMap x t M f (U := U)).toLinearMap m =
       coneInclLin P U N (f.toLinearMap (coneRes P U M m)) + coneCoprojLin P U N (f.toLinearMap (coneProj P U M m)) :=
   rfl
-
-theorem coneMap_mapH_inclMapH (f : ChainMap x M y N) (p : ℕ) (h : H x M p) :
-    (coneMap x t M f).mapH p ((coneIncl x t M (U := U)).mapH p h) =
-      (coneIncl y t N (U := U)).mapH p (f.mapH p h) := by
-  obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-  rw [HMap.mapH_mk, HMap.mapH_mk, HMap.mapH_mk, HMap.mapH_mk]
-  congr 1
-  apply Subtype.ext
-  change (coneMap x t M f (U := U)).toLinearMap (coneInclLin P U M z) = coneInclLin P U N (f.toLinearMap z)
-  rw [coneMap_toLinearMap_apply, coneRes_coneInclLin, coneProj_coneInclLin, map_zero, map_zero, add_zero]
-
-theorem coneProjH_coneMap_mapH (f : ChainMap x M y N) (p : ℕ) (h : H (snoc U x t) M (p + 1)) :
-    coneProjH y t N p ((coneMap x t M f).mapH (p + 1) h) = f.mapH p (coneProjH x t M p h) := by
-  obtain ⟨m, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-  rw [HMap.mapH_mk, coneProjH_mk, coneProjH_mk, HMap.mapH_mk]
-  congr 1
-  apply Subtype.ext
-  change coneProj P U N ((coneMap x t M f (U := U)).toLinearMap m) = f.toLinearMap (coneProj P U M m)
-  exact coneProj_coneMapLin x M f (m : Finset (I ⊕ₗ U) → M)
 
 end Cone
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -1747,43 +1575,12 @@ def castHMap {x x' : I → P} (h : x = x') : HMap x M x' M where
 @[scoped simp] theorem castHMap_toLinearMap {x x' : I → P} (h : x = x') :
     (castHMap M h).toLinearMap = LinearMap.id := rfl
 
-theorem castHMap_bijective {x x' : I → P} (h : x = x') (p : ℕ) :
-    Function.Bijective ((castHMap M h).mapH p) := by
-  subst h
-  rw [HMap.mapH_congr (f := castHMap M rfl) (g := HMap.id x M) rfl, HMap.mapH_id]
-  exact Function.bijective_id
-
 end CastFamily
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
 
 section RemoveTop
 
 variable {I : Type} [LinearOrder I] (i₀ : I)
-
-def belowTopFun : {i // i < i₀} ⊕ₗ Unit → I := fun k => Sum.elim Subtype.val (fun _ => i₀) (ofLex k)
-
-theorem belowTopFun_strictMono : StrictMono (belowTopFun i₀) := by
-  intro a b hab
-  obtain ⟨a, rfl⟩ := toLex.surjective a
-  obtain ⟨b, rfl⟩ := toLex.surjective b
-  rcases a with a | a <;> rcases b with b | b
-  · have h : a < b := Sum.Lex.inl_lt_inl_iff.mp hab
-    exact h
-  · change (a : I) < i₀
-    exact a.2
-  · exact absurd hab Sum.Lex.not_inr_lt_inl
-  · have h := Sum.Lex.inr_lt_inr_iff.mp hab
-    rw [Subsingleton.elim a b] at h
-    exact absurd h (lt_irrefl b)
-
-theorem belowTopFun_surjective (hi₀ : ∀ i, i ≤ i₀) : Function.Surjective (belowTopFun i₀) := by
-  intro i
-  by_cases h : i < i₀
-  · exact ⟨toLex (Sum.inl ⟨i, h⟩), rfl⟩
-  · exact ⟨toLex (Sum.inr ()), le_antisymm (not_lt.mp h) (hi₀ i)⟩
-
-noncomputable def removeTopIso (hi₀ : ∀ i, i ≤ i₀) : {i // i < i₀} ⊕ₗ Unit ≃o I :=
-  StrictMono.orderIsoOfSurjective (belowTopFun i₀) (belowTopFun_strictMono i₀) (belowTopFun_surjective i₀ hi₀)
 
 end RemoveTop
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -1795,119 +1592,6 @@ variable {J : Type} [LinearOrder J] [Fintype J] {I : Type} [LinearOrder I] [Fint
 variable {I' : Type} [LinearOrder I'] [Fintype I'] {U : Type} [LinearOrder U] [Fintype U] [Unique U]
 variable (y : J → P) (x : I → P) (M : Type v) [AddCommGroup M] [Module P M] (e : I' ⊕ₗ U ≃o I)
 
-variable (J) in
-
-def liftIso (e : I' ⊕ₗ U ≃o I) : (J ⊕ₗ I') ⊕ₗ U ≃o J ⊕ₗ I :=
-  (OrderIso.sumLexAssoc J I' U).trans (OrderIso.sumLexCongr (OrderIso.refl J) e)
-
-omit [Fintype J] [Fintype I] [Fintype I'] [Fintype U] [Unique U] in
-theorem liftIso_inl_inl (j : J) : liftIso J e (inlₗ U (inlₗ' I' j)) = inlₗ' I j := rfl
-
-omit [Fintype J] [Fintype I] [Fintype I'] [Fintype U] [Unique U] in
-theorem liftIso_inl_inr (i : I') : liftIso J e (inlₗ U (inrₗ J i)) = inrₗ J (e (inlₗ U i)) := rfl
-
-omit [Fintype J] [Fintype I] [Fintype I'] [Fintype U] in
-theorem liftIso_top : liftIso J e (top (J ⊕ₗ I') U) = inrₗ J (e (top I' U)) := rfl
-
-def shorten : I' → P := fun i => x (e (inlₗ U i))
-
-omit [CommRing P] [Fintype I] [Fintype I'] [Fintype U] in
-theorem comp_eq_snoc : x ∘ e = snoc U (shorten x e) (x (e (top I' U))) := by
-  funext k
-  rcases lex_cases k with ⟨i, rfl⟩ | rfl <;> rfl
-
-omit [LinearOrder J] [Fintype J] [LinearOrder I'] [Fintype I'] in
-theorem lex_cases₂ (k : J ⊕ₗ I') : (∃ j, k = inlₗ' I' j) ∨ ∃ i, k = inrₗ J i := by
-  obtain ⟨k, rfl⟩ := toLex.surjective k
-  rcases k with j | i
-  · exact Or.inl ⟨j, rfl⟩
-  · exact Or.inr ⟨i, rfl⟩
-
-omit [CommRing P] [Fintype J] [Fintype I] [Fintype I'] [Fintype U] in
-theorem concat_comp_liftIso :
-    concat y x ∘ liftIso J e = snoc U (concat y (shorten x e)) (x (e (top I' U))) := by
-  funext k
-  rcases lex_cases k with ⟨k, rfl⟩ | rfl
-  · rcases lex_cases₂ k with ⟨j, rfl⟩ | ⟨i, rfl⟩ <;> rfl
-  · rfl
-
-omit [Fintype J] [Fintype I] [Fintype I'] [Fintype U] [Unique U] in
-theorem map_map_liftIso (T : Finset I') :
-    ((T.map (inlₗ U)).map e.toEquiv.toEmbedding).map (inrₗ J) =
-      ((T.map (inrₗ J)).map (inlₗ U)).map (liftIso J e).toEquiv.toEmbedding := by
-  simp only [Finset.map_map]
-  rfl
-
-theorem reindexLin_peel (m : Finset (J ⊕ₗ I) → M) :
-    reindexLin P (ModSpan y M) e.toEquiv ((peel y x M).toLinearMap m) =
-      (coneMap (concat y (shorten x e)) (x (e (top I' U))) M (peel y (shorten x e) M) (U := U)).toLinearMap
-        (reindexLin P M (liftIso J e).toEquiv m) := by
-  funext S
-  rw [reindexLin_apply, peel_apply, coneMap_toLinearMap_apply, Pi.add_apply]
-  by_cases hS : top I' U ∈ S
-  · rw [coneInclLin_apply_of_mem _ _ hS, coneCoprojLin_apply_of_mem _ _ hS, zero_add, peel_apply,
-      coneProj_apply, reindexLin_apply]
-    conv_lhs => rw [eq_insert_map_down hS, Finset.map_insert, Finset.map_insert, map_map_liftIso]
-    rw [Finset.map_insert]
-    rfl
-  · rw [coneInclLin_apply_of_notMem _ _ hS, coneCoprojLin_apply_of_notMem _ _ hS, add_zero, peel_apply,
-      coneRes_apply, reindexLin_apply]
-    conv_lhs => rw [eq_map_down hS, map_map_liftIso]
-
-theorem coneMap_mapH_bijective {c : I' → P} (t : P) {N : Type v} [AddCommGroup N] [Module P N]
-    {c₂ : I → P} (f : ChainMap c M c₂ N) (hf : ∀ q, Function.Bijective (f.mapH q)) (q : ℕ) :
-    Function.Bijective ((coneMap c t M f (U := U)).mapH q) := by
-  have hsq : ∀ r, (t • LinearMap.id : H c₂ N r →ₗ[P] H c₂ N r).comp (f.mapH r) =
-      (f.mapH r).comp (t • LinearMap.id) := fun r => by
-    ext h
-    simp only [LinearMap.comp_apply, LinearMap.smul_apply, LinearMap.id_apply, map_smul]
-  have hincl : ∀ r, ((coneIncl c₂ t N (U := U)).mapH r).comp (f.mapH r) =
-      ((coneMap c t M f (U := U)).mapH r).comp ((coneIncl c t M (U := U)).mapH r) := fun r =>
-    LinearMap.ext fun h => (coneMap_mapH_inclMapH c t M f r h).symm
-  cases q with
-  | zero =>
-    exact LinearMap.bijective_of_surjective_of_bijective_of_right_exact
-      (t • LinearMap.id) ((coneIncl c t M (U := U)).mapH 0) (t • LinearMap.id) ((coneIncl c₂ t N (U := U)).mapH 0)
-      (f.mapH 0) (f.mapH 0) ((coneMap c t M f (U := U)).mapH 0) (hsq 0) (hincl 0)
-      (cone_exact₁ c t M (U := U) 0) (cone_exact₁ c₂ t N (U := U) 0) (hf 0).2 (hf 0)
-      (cone_surjective₀ c t M) (cone_surjective₀ c₂ t N)
-  | succ p =>
-    exact LinearMap.bijective_of_surjective_of_bijective_of_bijective_of_injective
-      (t • LinearMap.id) ((coneIncl c t M (U := U)).mapH (p + 1)) (coneProjH c t M (U := U) p) (t • LinearMap.id)
-      (t • LinearMap.id) ((coneIncl c₂ t N (U := U)).mapH (p + 1)) (coneProjH c₂ t N (U := U) p)
-      (t • LinearMap.id)
-      (f.mapH (p + 1)) (f.mapH (p + 1)) ((coneMap c t M f (U := U)).mapH (p + 1)) (f.mapH p) (f.mapH p)
-      (hsq (p + 1)) (hincl (p + 1)) (LinearMap.ext fun h => coneProjH_coneMap_mapH c t M f p h) (hsq p)
-      (cone_exact₁ c t M (U := U) (p + 1)) (cone_exact₂ c t M (U := U) p) (cone_exact₃ c t M (U := U) p)
-      (cone_exact₁ c₂ t N (U := U) (p + 1)) (cone_exact₂ c₂ t N (U := U) p) (cone_exact₃ c₂ t N (U := U) p)
-      (hf (p + 1)).2 (hf (p + 1)) (hf p) (hf p).1
-
-theorem reindex_mapH_bijective {K L : Type} [LinearOrder K] [Fintype K] [LinearOrder L] [Fintype L]
-    (N : Type v) [AddCommGroup N] [Module P N] (e : K ≃o L) (c : L → P) (p : ℕ) :
-    Function.Bijective ((reindex N e c).toHMap.mapH p) :=
-  (reindexH N e c p).symm.bijective
-
-theorem peel_mapH_bijective_step (hIH : ∀ q, Function.Bijective ((peel y (shorten x e) M).mapH q)) (p : ℕ) :
-    Function.Bijective ((peel y x M).mapH p) := by
-  have key : ((reindex (ModSpan y M) e x).toHMap.comp (peel y x M).toHMap).toLinearMap =
-      ((castHMap (ModSpan y M) (comp_eq_snoc x e).symm).comp
-        ((coneMap (concat y (shorten x e)) (x (e (top I' U))) M (peel y (shorten x e) M) (U := U)).toHMap.comp
-          ((castHMap M (concat_comp_liftIso y x e)).comp
-            (reindex M (liftIso J e) (concat y x)).toHMap))).toLinearMap := by
-    simp only [HMap.comp_toLinearMap, ChainMap.toHMap_toLinearMap, castHMap_toLinearMap, LinearMap.id_comp]
-    exact LinearMap.ext fun m => reindexLin_peel y x M e m
-  have hH := HMap.mapH_congr key p
-  simp only [HMap.mapH_comp] at hH
-  have hfun := congrArg DFunLike.coe hH
-  simp only [LinearMap.coe_comp] at hfun
-  have hrhs : Function.Bijective (((castHMap (ModSpan y M) (comp_eq_snoc x e).symm).mapH p) ∘
-      ((coneMap (concat y (shorten x e)) (x (e (top I' U))) M (peel y (shorten x e) M) (U := U)).toHMap.mapH p) ∘
-      ((castHMap M (concat_comp_liftIso y x e)).mapH p) ∘ ((reindex M (liftIso J e) (concat y x)).toHMap.mapH p)) :=
-    (castHMap_bijective _ _ p).comp ((coneMap_mapH_bijective M _ (peel y (shorten x e) M) hIH p).comp
-      ((castHMap_bijective _ _ p).comp (reindex_mapH_bijective M (liftIso J e) (concat y x) p)))
-  rw [← hfun] at hrhs
-  exact (Function.Bijective.of_comp_iff' (reindex_mapH_bijective (ModSpan y M) e x p) _).mp hrhs
-
 end PeelStep
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
 
@@ -1917,74 +1601,6 @@ variable {P : Type u} [CommRing P]
 variable {J : Type} [LinearOrder J] [Fintype J] {I : Type} [LinearOrder I] [Fintype I]
 variable (y : J → P) (x : I → P) (M : Type v) [AddCommGroup M] [Module P M]
 
-omit [CommRing P] [Fintype J] [Fintype I] in
-theorem concat_eq_comp_sumLexEmpty [IsEmpty I] :
-    concat y x = y ∘ (OrderIso.sumLexEmpty : J ⊕ₗ I ≃o J) := by
-  funext k
-  obtain ⟨k, rfl⟩ := toLex.surjective k
-  rcases k with j | i
-  · rfl
-  · exact isEmptyElim i
-
-theorem peel_mapH_bijective_of_isEmpty [IsEmpty I] (hy : ∀ p, 0 < p → Subsingleton (H y M p)) (p : ℕ) :
-    Function.Bijective ((peel y x M).mapH p) := by
-  cases p with
-  | succ p =>
-    haveI : Subsingleton (H (concat y x) M (p + 1)) := by
-      rw [concat_eq_comp_sumLexEmpty y x]
-      haveI := hy (p + 1) p.succ_pos
-      exact (reindexH M (OrderIso.sumLexEmpty : J ⊕ₗ I ≃o J) y (p + 1)).toEquiv.subsingleton
-    haveI : Subsingleton (H x (ModSpan y M) (p + 1)) :=
-      subsingleton_H_of_card_lt x (ModSpan y M) (by rw [Fintype.card_eq_zero]; exact p.succ_pos)
-    exact ⟨fun a b _ => Subsingleton.elim a b, fun b => ⟨0, Subsingleton.elim _ _⟩⟩
-  | zero =>
-    have hx : (Ideal.span (Set.range x) • ⊤ : Submodule P (ModSpan y M)) = ⊥ := by
-      rw [Set.range_eq_empty x, Ideal.span_empty, Submodule.bot_smul]
-    have hle : (Ideal.span (Set.range y) • ⊤ : Submodule P M) ≤ Ideal.span (Set.range (concat y x)) • ⊤ :=
-      Submodule.smul_mono_left (Ideal.span_mono fun a ⟨j, hj⟩ => ⟨inlₗ' I j, hj⟩)
-    constructor
-    · rw [injective_iff_map_eq_zero]
-      intro h hh
-      obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-      have h1 := congrArg (HZeroEquiv x (ModSpan y M)) hh
-      rw [map_zero, HMap.mapH_mk, HZeroEquiv_mk, HMap.coe_mapZ, ChainMap.toHMap_toLinearMap, peel_apply,
-        Finset.map_empty, Submodule.Quotient.mk_eq_zero, hx, Submodule.mem_bot, Submodule.Quotient.mk_eq_zero] at h1
-      rw [← (HZeroEquiv (concat y x) M).map_eq_zero_iff, HZeroEquiv_mk, Submodule.Quotient.mk_eq_zero]
-      exact hle h1
-    · intro h'
-      obtain ⟨z', rfl⟩ := Submodule.Quotient.mk_surjective _ h'
-      obtain ⟨v, hv⟩ := Submodule.Quotient.mk_surjective _ ((z' : Finset I → ModSpan y M) ∅)
-      have hC : (Pi.single (∅ : Finset (J ⊕ₗ I)) v : Finset (J ⊕ₗ I) → M) ∈ C (P := P) (I := J ⊕ₗ I) M 0 :=
-        fun T hT => Pi.single_eq_of_ne (M := fun _ => M) (fun h : T = ∅ => hT (by rw [h, Finset.card_empty])) v
-      let z₀ : Z (concat y x) M 0 := ⟨Pi.single ∅ v, hC, LinearMap.mem_ker.mpr (d_eq_zero_of_mem_C_zero _ M hC)⟩
-      refine ⟨Submodule.Quotient.mk z₀, (HZeroEquiv x (ModSpan y M)).injective ?_⟩
-      rw [HMap.mapH_mk, HZeroEquiv_mk, HZeroEquiv_mk, HMap.coe_mapZ, ChainMap.toHMap_toLinearMap, peel_apply,
-        Finset.map_empty, ← hv]
-      exact congrArg _ (congrArg _ (Pi.single_eq_same (M := fun _ : Finset (J ⊕ₗ I) => M) ∅ v))
-
-theorem peel_mapH_bijective_aux (hy : ∀ p, 0 < p → Subsingleton (H y M p)) (n : ℕ) :
-    ∀ {I : Type} [LinearOrder I] [Fintype I] (x : I → P), Fintype.card I = n →
-      ∀ p, Function.Bijective ((peel y x M).mapH p) := by
-  induction n with
-  | zero =>
-    intro I _ _ x hI p
-    haveI : IsEmpty I := Fintype.card_eq_zero_iff.mp hI
-    exact peel_mapH_bijective_of_isEmpty y x M hy p
-  | succ k ih =>
-    intro I _ _ x hI p
-    haveI : Nonempty I := Fintype.card_pos_iff.mp (by omega)
-    obtain ⟨i₀, -, hi₀⟩ := Finset.exists_max_image (Finset.univ : Finset I) id Finset.univ_nonempty
-    let e := removeTopIso i₀ fun i => hi₀ i (Finset.mem_univ i)
-    have hcard : Fintype.card {i // i < i₀} = k := by
-      have hc := Fintype.card_congr e.toEquiv
-      rw [Fintype.card_lex, Fintype.card_sum, Fintype.card_unit] at hc
-      omega
-    exact peel_mapH_bijective_step y x M e (fun q => ih (shorten x e) hcard q) p
-
-theorem peel_bijective (hy : ∀ p, 0 < p → Subsingleton (H y M p)) (p : ℕ) :
-    Function.Bijective ((peel y x M).mapH p) :=
-  peel_mapH_bijective_aux y M hy (Fintype.card I) x rfl p
-
 end PeelMain
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
 
@@ -1993,60 +1609,6 @@ section PeelTopProof
 variable {P : Type u} [CommRing P]
 variable {I : Type} [LinearOrder I] [Fintype I] {J : Type} [LinearOrder J] [Fintype J]
 variable (x : I → P) (y : J → P) (M : Type v) [AddCommGroup M] [Module P M]
-
-omit [CommRing P] [Fintype I] [Fintype J] in
-
-theorem concat_dual :
-    (concat x y ∘ (OrderDual.ofDual : (I ⊕ₗ J)ᵒᵈ ≃ I ⊕ₗ J)) ∘ (OrderIso.sumLexDualAntidistrib I J).symm =
-      concat (y ∘ OrderDual.ofDual) (x ∘ OrderDual.ofDual) := by
-  funext k
-  rcases lex_cases₂ k with ⟨j, rfl⟩ | ⟨i, rfl⟩ <;> rfl
-
-omit [Fintype I] [Fintype J] in
-theorem map_dual_chain (T : Finset I) :
-    (((T.map (OrderDual.toDual : I ≃ Iᵒᵈ).toEmbedding).map (inrₗ Jᵒᵈ)).map
-        (OrderIso.sumLexDualAntidistrib I J).symm.toEquiv.toEmbedding).map
-      (OrderDual.ofDual : (I ⊕ₗ J)ᵒᵈ ≃ I ⊕ₗ J).toEmbedding = T.map (inlₗ' J) := by
-  simp only [Finset.map_map]
-  rfl
-
-theorem peelTop_eq_reverse (m : Finset (I ⊕ₗ J) → M) :
-    (peelTop x y M).toLinearMap m =
-      (reverseInv (ModSpan y M) x).toLinearMap
-        ((peel (y ∘ OrderDual.ofDual) (x ∘ OrderDual.ofDual) M).toLinearMap
-          (reindexLin P M (OrderIso.sumLexDualAntidistrib I J).symm.toEquiv
-            (reindexLin P M (OrderDual.ofDual : (I ⊕ₗ J)ᵒᵈ ≃ I ⊕ₗ J) m))) := by
-  funext T
-  change Submodule.Quotient.mk (m (T.map (inlₗ' J))) =
-    Submodule.Quotient.mk (m ((((T.map (OrderDual.toDual : I ≃ Iᵒᵈ).toEmbedding).map (inrₗ Jᵒᵈ)).map
-      (OrderIso.sumLexDualAntidistrib I J).symm.toEquiv.toEmbedding).map
-        (OrderDual.ofDual : (I ⊕ₗ J)ᵒᵈ ≃ I ⊕ₗ J).toEmbedding))
-  rw [map_dual_chain]
-
-theorem peelTop_bijective (hy : ∀ p, 0 < p → Subsingleton (H y M p)) (p : ℕ) :
-    Function.Bijective ((peelTop x y M).mapH p) := by
-  have hy' : ∀ q, 0 < q → Subsingleton (H (y ∘ OrderDual.ofDual) M q) := fun q hq =>
-    haveI := hy q hq
-    (reverseH M y q).toEquiv.subsingleton
-
-  let big : HMap (concat x y) M x (ModSpan (y ∘ OrderDual.ofDual) M) :=
-    (reverseInv (ModSpan (y ∘ OrderDual.ofDual) M) x).comp
-      ((peel (y ∘ OrderDual.ofDual) (x ∘ OrderDual.ofDual) M).toHMap.comp
-        ((castHMap M (concat_dual x y)).comp
-          ((reindex M (OrderIso.sumLexDualAntidistrib I J).symm (concat x y ∘ OrderDual.ofDual)).toHMap.comp
-            (reverse M (concat x y)))))
-  have hbig : Function.Bijective (big.mapH p) := by
-    simp only [big, HMap.mapH_comp, LinearMap.coe_comp]
-    exact (reverseH (ModSpan (y ∘ OrderDual.ofDual) M) x p).bijective.comp
-      ((peel_bijective (y ∘ OrderDual.ofDual) (x ∘ OrderDual.ofDual) M hy' p).comp
-        ((castHMap_bijective M _ p).comp
-          ((reindex_mapH_bijective M _ _ p).comp (reverseH M (concat x y) p).symm.bijective)))
-  have key : (peelTop x y M).toHMap.toLinearMap = big.toLinearMap := by
-    simp only [big, HMap.comp_toLinearMap, ChainMap.toHMap_toLinearMap, castHMap_toLinearMap, LinearMap.id_comp]
-    exact LinearMap.ext fun m => peelTop_eq_reverse x y M m
-  show Function.Bijective ((peelTop x y M).toHMap.mapH p)
-  rw [HMap.mapH_congr key p]
-  exact hbig
 
 end PeelTopProof
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -2113,27 +1675,12 @@ theorem contractLeft_mem_exteriorPower (d : Module.Dual R M) {n : ℕ} {x : Exte
   | add y z _ _ hy hz => rw [map_add]; exact Submodule.add_mem _ hy hz
   | smul r y _ hy => rw [map_smul]; exact Submodule.smul_mem _ r hy
 
-theorem contractLeft_eq_zero_of_mem_exteriorPower_zero (d : Module.Dual R M) {x : ExteriorAlgebra R M}
-    (hx : x ∈ ⋀[R]^0 M) : contractLeft (Q := (0 : QuadraticForm R M)) d x = 0 := by
-  rw [← ιMulti_span_fixedDegree] at hx
-  induction hx using Submodule.span_induction with
-  | mem y hy => obtain ⟨v, rfl⟩ := hy; rw [ιMulti_zero_apply, contractLeft_one]
-  | zero => rw [map_zero]
-  | add y z _ _ hy hz => rw [map_add, hy, hz, add_zero]
-  | smul r y _ hy => rw [map_smul, hy, smul_zero]
-
 noncomputable def koszulD (d : Module.Dual R M) (n : ℕ) : ⋀[R]^(n + 1) M →ₗ[R] ⋀[R]^n M :=
   ((contractLeft (Q := (0 : QuadraticForm R M)) d).domRestrict (⋀[R]^(n + 1) M)).codRestrict _
     fun x => contractLeft_mem_exteriorPower d x.2
 
 theorem koszulD_apply_coe (d : Module.Dual R M) (n : ℕ) (x : ⋀[R]^(n + 1) M) :
     (koszulD d n x : ExteriorAlgebra R M) = contractLeft (Q := (0 : QuadraticForm R M)) d x := rfl
-
-theorem koszulD_comp_koszulD (d : Module.Dual R M) (n : ℕ) : koszulD d n ∘ₗ koszulD d (n + 1) = 0 := by
-  refine LinearMap.ext fun x => Subtype.ext ?_
-  rw [LinearMap.comp_apply, koszulD_apply_coe, koszulD_apply_coe, LinearMap.zero_apply,
-    ZeroMemClass.coe_zero]
-  exact contractLeft_contractLeft d _
 
 theorem koszulD_ιMulti (d : Module.Dual R M) {n : ℕ} (v : Fin (n + 1) → M) :
     koszulD d n (exteriorPower.ιMulti R (n + 1) v) =
@@ -2241,12 +1788,6 @@ def C.equivFun (p : ℕ) : C (P := P) (I := I) M p ≃ₗ[P] (Set.powersetCard I
 
 variable {M}
 
-theorem C.equivFun_apply {p : ℕ} (m : C (P := P) (I := I) M p) (s : Set.powersetCard I p) :
-    C.equivFun M p m s = (m : Finset I → M) s := rfl
-
-theorem C.equivFun_symm_apply {p : ℕ} (c : Set.powersetCard I p → M) (T : Finset I) (hT : T.card = p) :
-    ((C.equivFun (P := P) M p).symm c : Finset I → M) T = c ⟨T, mem_iff.mpr hT⟩ := dif_pos hT
-
 end Chains
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
 
@@ -2264,15 +1805,6 @@ variable {P I}
 theorem toExterior_apply {p : ℕ} (m : C (P := P) (I := I) P p) :
     toExterior P I p m = ∑ s : Set.powersetCard I p, (m : Finset I → P) s • (Pi.basisFun P I).exteriorPower p s := by
   rw [toExterior, LinearEquiv.trans_apply, Module.Basis.equivFun_symm_apply]; rfl
-
-theorem toExterior_symm_apply {p : ℕ} (ω : ⋀[P]^p (I → P)) (T : Finset I) (hT : T.card = p) :
-    ((toExterior P I p).symm ω : Finset I → P) T = ((Pi.basisFun P I).exteriorPower p).repr ω ⟨T, mem_iff.mpr hT⟩ := by
-  rw [toExterior, LinearEquiv.trans_symm, LinearEquiv.trans_apply, LinearEquiv.symm_symm,
-    C.equivFun_symm_apply _ T hT, Module.Basis.equivFun_apply]
-
-theorem toExterior_symm_apply_of_card_ne {p : ℕ} (ω : ⋀[P]^p (I → P)) (T : Finset I) (hT : T.card ≠ p) :
-    ((toExterior P I p).symm ω : Finset I → P) T = 0 :=
-  ((toExterior P I p).symm ω).2 T hT
 
 theorem toExterior_single (S : Finset I) {p : ℕ} (hS : S.card = p) :
     toExterior P I p ⟨Pi.single S 1, single_mem_C P S hS 1⟩ = (Pi.basisFun P I).exteriorPower p ⟨S, mem_iff.mpr hS⟩ := by
@@ -2368,11 +1900,6 @@ theorem toExterior_d (x : I → P) {p : ℕ} (m : Finset I → P) (hm : m ∈ C 
   conv_lhs => rw [eq_sum_single hm, map_sum]
   simp only [map_smul, d_single]
 
-theorem coe_toExterior_d (x : I → P) {p : ℕ} (m : Finset I → P) (hm : m ∈ C (P := P) (I := I) P (p + 1)) :
-    ((toExterior P I p ⟨d x P m, d_mem_C x P hm⟩ : ⋀[P]^p (I → P)) : ExteriorAlgebra P (I → P)) =
-      contractLeft (Q := (0 : QuadraticForm P (I → P))) (dualVec x) (toExterior P I (p + 1) ⟨m, hm⟩) := by
-  rw [toExterior_d]; rfl
-
 theorem d_toExterior_symm (x : I → P) {p : ℕ} (ω : ⋀[P]^(p + 1) (I → P)) :
     d x P ((toExterior P I (p + 1)).symm ω) = (toExterior P I p).symm (koszulD (dualVec x) p ω) := by
   have h := toExterior_d x ((toExterior P I (p + 1)).symm ω) ((toExterior P I (p + 1)).symm ω).2
@@ -2395,32 +1922,6 @@ theorem concat_inr {J I : Type} [LinearOrder J] [Fintype J] [LinearOrder I] [Fin
     (i : I) : concat f x (toLex (Sum.inr i)) = x i := rfl
 
 variable {n : ℕ}
-
-def inlOrderEmb (n : ℕ) : Fin n ↪o Fin n ⊕ₗ Fin n :=
-  OrderEmbedding.ofStrictMono (fun j => toLex (Sum.inl j)) fun _ _ h => Sum.Lex.inl_lt_inl_iff.mpr h
-
-def inrOrderEmb (n : ℕ) : Fin n ↪o Fin n ⊕ₗ Fin n :=
-  OrderEmbedding.ofStrictMono (fun i => toLex (Sum.inr i)) fun _ _ h => Sum.Lex.inr_lt_inr_iff.mpr h
-
-theorem inlOrderEmb_apply (j : Fin n) : inlOrderEmb n j = toLex (Sum.inl j) := rfl
-theorem inrOrderEmb_apply (i : Fin n) : inrOrderEmb n i = toLex (Sum.inr i) := rfl
-
-def inlBlock (n : ℕ) : Finset (Fin n ⊕ₗ Fin n) := Finset.univ.map (inlₗ' (Fin n))
-
-def inrBlock (n : ℕ) : Finset (Fin n ⊕ₗ Fin n) := Finset.univ.map (inrₗ (Fin n))
-
-theorem card_inlBlock (n : ℕ) : (inlBlock n).card = n := by simp [inlBlock]
-theorem card_inrBlock (n : ℕ) : (inrBlock n).card = n := by simp [inrBlock]
-
-theorem ofFinEmbEquiv_symm_inlBlock :
-    ofFinEmbEquiv.symm ⟨inlBlock n, mem_iff.mpr (card_inlBlock n)⟩ = inlOrderEmb n := by
-  rw [ofFinEmbEquiv_symm_apply]
-  exact (Finset.orderEmbOfFin_unique' (card_inlBlock n) fun j => Finset.mem_map_of_mem _ (Finset.mem_univ j)).symm
-
-theorem ofFinEmbEquiv_symm_inrBlock :
-    ofFinEmbEquiv.symm ⟨inrBlock n, mem_iff.mpr (card_inrBlock n)⟩ = inrOrderEmb n := by
-  rw [ofFinEmbEquiv_symm_apply]
-  exact (Finset.orderEmbOfFin_unique' (card_inrBlock n) fun j => Finset.mem_map_of_mem _ (Finset.mem_univ j)).symm
 
 def cycleVec (g : Matrix (Fin n) (Fin n) P) (j : Fin n) : Fin n ⊕ₗ Fin n → P :=
   Pi.single (toLex (Sum.inl j)) 1 - ∑ i, g j i • Pi.single (toLex (Sum.inr i)) 1
@@ -2459,32 +1960,6 @@ theorem d_tateChain (f x : Fin n → P) (g : Matrix (Fin n) (Fin n) P) (hf : ∀
       Subtype.ext (contractLeft_tateCycle f x g hf)
     rw [this, map_zero]
     rfl
-
-theorem tateChain_apply (g : Matrix (Fin n) (Fin n) P) (T : Finset (Fin n ⊕ₗ Fin n)) (hT : T.card = n) :
-    tateChain g T = (Matrix.of fun i j => cycleVec g i (ofFinEmbEquiv.symm ⟨T, mem_iff.mpr hT⟩ j)).det := by
-  rw [tateChain, toExterior_symm_apply _ T hT, exteriorPower.basis_repr_apply, tateCycle,
-    exteriorPower.ιMultiDual_apply_ιMulti]
-  simp only [Module.Basis.coord_apply, Pi.basisFun_repr]
-
-theorem cycleVec_inl (g : Matrix (Fin n) (Fin n) P) (i j : Fin n) :
-    cycleVec g i (toLex (Sum.inl j)) = (1 : Matrix (Fin n) (Fin n) P) i j := by
-  simp [cycleVec, Pi.single_apply, Matrix.one_apply, eq_comm]
-
-theorem cycleVec_inr (g : Matrix (Fin n) (Fin n) P) (i j : Fin n) :
-    cycleVec g i (toLex (Sum.inr j)) = -g i j := by
-  simp [cycleVec, Pi.single_apply]
-
-theorem tateChain_inlBlock (g : Matrix (Fin n) (Fin n) P) : tateChain g (inlBlock n) = 1 := by
-  rw [tateChain_apply g _ (card_inlBlock n), ofFinEmbEquiv_symm_inlBlock]
-  have : (Matrix.of fun i j => cycleVec g i (inlOrderEmb n j)) = 1 := by
-    ext i j; exact cycleVec_inl g i j
-  rw [this, Matrix.det_one]
-
-theorem tateChain_inrBlock (g : Matrix (Fin n) (Fin n) P) : tateChain g (inrBlock n) = (-1) ^ n * g.det := by
-  rw [tateChain_apply g _ (card_inrBlock n), ofFinEmbEquiv_symm_inrBlock]
-  have : (Matrix.of fun i j => cycleVec g i (inrOrderEmb n j)) = -g := by
-    ext i j; exact cycleVec_inr g i j
-  rw [this, Matrix.det_neg, Fintype.card_fin]
 
 end Cycle
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -2617,131 +2092,12 @@ theorem subsingleton_H_of_isWeaklyRegular (M : Type v) [AddCommGroup M] [Module 
     M (List.ofFn y) hy (fun a ha => by obtain ⟨k, rfl⟩ := List.mem_ofFn.mp ha; exact hyx k) p
     (by rwa [List.length_ofFn])
 
-theorem subsingleton_H_of_isWeaklyRegular_of_card_eq (M : Type v) [AddCommGroup M] [Module P M] {r : ℕ}
-    (y : Fin r → P) (hy : RingTheory.Sequence.IsWeaklyRegular M (List.ofFn y))
-    (hyx : ∀ k, y k ∈ Ideal.span (Set.range x)) (hr : r = Fintype.card I) (p : ℕ) (hp : 0 < p) :
-    Subsingleton (H x M p) :=
-  subsingleton_H_of_isWeaklyRegular x M y hy hyx p (by omega)
-
 end Func
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
 
 section Wiebe
 
 variable {P : Type u} [CommRing P] {n : ℕ} (x f : Fin n → P) (g : Matrix (Fin n) (Fin n) P)
-
-theorem mem_span_of_eq (hf : ∀ i, f i = ∑ j, g i j * x j) (i : Fin n) : f i ∈ Ideal.span (Set.range x) := by
-  rw [hf i]
-  exact Ideal.sum_mem _ fun j _ => Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j, rfl⟩)
-
-theorem span_le_span_of_eq (hf : ∀ i, f i = ∑ j, g i j * x j) :
-    Ideal.span (Set.range f) ≤ Ideal.span (Set.range x) :=
-  Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact mem_span_of_eq x f g hf i)
-
-theorem mul_det_mem_span (hf : ∀ i, f i = ∑ j, g i j * x j) (j : Fin n) :
-    x j * g.det ∈ Ideal.span (Set.range f) := by
-  have hgx : g.mulVec x = f := funext fun i => (hf i).symm
-  have key : x j * g.det = g.adjugate.mulVec f j := by
-    rw [← hgx, Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec,
-      Pi.smul_apply, smul_eq_mul, mul_comm]
-  rw [key]
-  change ∑ i, g.adjugate j i * f i ∈ _
-  exact Ideal.sum_mem _ fun i _ => Ideal.mul_mem_left _ _ (Ideal.subset_span (Set.mem_range_self i))
-
-theorem mul_det_mem_span_of_mem (hf : ∀ i, f i = ∑ j, g i j * x j) {a : P}
-    (ha : a ∈ Ideal.span (Set.range x)) : a * g.det ∈ Ideal.span (Set.range f) := by
-  induction ha using Submodule.span_induction with
-  | mem b hb => obtain ⟨j, rfl⟩ := hb; exact mul_det_mem_span x f g hf j
-  | zero => rw [zero_mul]; exact Ideal.zero_mem _
-  | add b c _ _ hb hc => rw [add_mul]; exact Ideal.add_mem _ hb hc
-  | smul r b _ hb => rw [smul_eq_mul, mul_assoc]; exact Ideal.mul_mem_left _ r hb
-
-theorem mk_det_mem_torsionBySet (hf : ∀ i, f i = ∑ j, g i j * x j) :
-    Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ∈
-      Submodule.torsionBySet P (P ⧸ Ideal.span (Set.range f)) (Set.range x) := by
-  rw [Submodule.mem_torsionBySet_iff]
-  rintro ⟨_, j, rfl⟩
-  rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, ← map_mul, Ideal.Quotient.eq_zero_iff_mem]
-  exact mul_det_mem_span x f g hf j
-
-noncomputable def wiebeMap (hf : ∀ i, f i = ∑ j, g i j * x j) :
-    (P ⧸ Ideal.span (Set.range x)) →ₗ[P]
-      Submodule.torsionBySet P (P ⧸ Ideal.span (Set.range f)) (Set.range x) :=
-  Submodule.liftQ (Ideal.span (Set.range x))
-    (LinearMap.toSpanSingleton P _ ⟨_, mk_det_mem_torsionBySet x f g hf⟩) (by
-      intro a ha
-      rw [LinearMap.mem_ker, LinearMap.toSpanSingleton_apply]
-      apply Subtype.ext
-      have h : Ideal.Quotient.mk (Ideal.span (Set.range f)) g.det ∈ Submodule.torsionBySet P
-          (P ⧸ Ideal.span (Set.range f)) ↑(Ideal.span (Set.range x)) := by
-        rw [← Submodule.torsionBySet_eq_torsionBySet_span]
-        exact mk_det_mem_torsionBySet x f g hf
-      exact (Submodule.mem_torsionBySet_iff _ _).mp h ⟨a, ha⟩)
-
-theorem coe_wiebeMap_mk (hf : ∀ i, f i = ∑ j, g i j * x j) (a : P) :
-    (wiebeMap x f g hf (Ideal.Quotient.mk _ a) : P ⧸ Ideal.span (Set.range f)) =
-      Ideal.Quotient.mk _ (a * g.det) := by
-  change ((LinearMap.toSpanSingleton P _ ⟨_, mk_det_mem_torsionBySet x f g hf⟩ a :
-    Submodule.torsionBySet P (P ⧸ Ideal.span (Set.range f)) (Set.range x)) : P ⧸ Ideal.span (Set.range f)) = _
-  rw [LinearMap.toSpanSingleton_apply, Submodule.coe_smul, Algebra.smul_def, Ideal.Quotient.algebraMap_eq,
-    map_mul]
-
-theorem wiebeMap_mk_eq_zero_iff (hf : ∀ i, f i = ∑ j, g i j * x j) (a : P) :
-    wiebeMap x f g hf (Ideal.Quotient.mk _ a) = 0 ↔ a * g.det ∈ Ideal.span (Set.range f) := by
-  rw [← Ideal.Quotient.eq_zero_iff_mem, ← coe_wiebeMap_mk x f g hf a]
-  exact ⟨fun h => by rw [h]; rfl, fun h => Subtype.ext h⟩
-
-theorem colon_span_eq_of_surjective (hf : ∀ i, f i = ∑ j, g i j * x j)
-    (hs : Function.Surjective (wiebeMap x f g hf)) :
-    (Ideal.span (Set.range f)).colon (Ideal.span (Set.range x)) =
-      Ideal.span (Set.range f) ⊔ Ideal.span {g.det} := by
-  apply le_antisymm
-  · intro a ha
-    rw [Submodule.mem_colon] at ha
-    have hmem : Ideal.Quotient.mk (Ideal.span (Set.range f)) a ∈
-        Submodule.torsionBySet P (P ⧸ Ideal.span (Set.range f)) (Set.range x) := by
-      rw [Submodule.mem_torsionBySet_iff]
-      rintro ⟨_, j, rfl⟩
-      rw [Algebra.smul_def, Ideal.Quotient.algebraMap_eq, ← map_mul, Ideal.Quotient.eq_zero_iff_mem, mul_comm]
-      exact ha (x j) (Ideal.subset_span ⟨j, rfl⟩)
-    obtain ⟨q, hq⟩ := hs ⟨_, hmem⟩
-    obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective q
-    have hq' := congrArg Subtype.val hq
-    rw [coe_wiebeMap_mk, Ideal.Quotient.eq] at hq'
-    rw [show a = b * g.det - (b * g.det - a) by ring]
-    exact Submodule.sub_mem _ (Ideal.mem_sup_right (Ideal.mem_span_singleton'.mpr ⟨b, rfl⟩))
-      (Ideal.mem_sup_left hq')
-  · rw [sup_le_iff]
-    constructor
-    · intro a ha
-      rw [Submodule.mem_colon]
-      intro s _
-      rw [smul_eq_mul, mul_comm]
-      exact Ideal.mul_mem_left _ s ha
-    · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Submodule.mem_colon]
-      intro s hs
-      rw [smul_eq_mul, mul_comm]
-      exact mul_det_mem_span_of_mem x f g hf hs
-
-theorem colon_det_eq_of_injective (hf : ∀ i, f i = ∑ j, g i j * x j)
-    (hi : Function.Injective (wiebeMap x f g hf)) :
-    (Ideal.span (Set.range f)).colon (Ideal.span {g.det}) = Ideal.span (Set.range x) := by
-  apply le_antisymm
-  · intro a ha
-    rw [Ideal.mem_colon_span_singleton] at ha
-    rw [← Ideal.Quotient.eq_zero_iff_mem]
-    exact hi ((wiebeMap_mk_eq_zero_iff x f g hf a).mpr ha ▸ (map_zero _).symm)
-  · intro a ha
-    rw [Ideal.mem_colon_span_singleton]
-    exact mul_det_mem_span_of_mem x f g hf ha
-
-theorem det_not_mem_span_of_injective (hf : ∀ i, f i = ∑ j, g i j * x j)
-    (hi : Function.Injective (wiebeMap x f g hf)) (hx : Ideal.span (Set.range x) ≠ ⊤) :
-    g.det ∉ Ideal.span (Set.range f) := by
-  intro h
-  apply hx
-  rw [Ideal.eq_top_iff_one]
-  exact (colon_det_eq_of_injective x f g hf hi).le (Ideal.mem_colon_span_singleton.mpr (by rwa [one_mul]))
 
 end Wiebe
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"
@@ -2759,109 +2115,12 @@ section WiebeAssembly
 
 variable {P : Type u} [CommRing P] {n : ℕ} (x f : Fin n → P) (g : Matrix (Fin n) (Fin n) P)
 
-theorem mem_smul_top_iff {I : Ideal P} {a : P} : a ∈ I • (⊤ : Submodule P P) ↔ a ∈ I := by
-  rw [show I • (⊤ : Submodule P P) = I * ⊤ from rfl, Ideal.mul_top]
-
 noncomputable def tateZ (hf : ∀ i, f i = ∑ j, g i j * x j) : Z (concat f x) P (Fintype.card (Fin n)) :=
   ⟨tateChain g, ⟨by rw [Fintype.card_fin]; exact tateChain_mem_C g,
     LinearMap.mem_ker.mpr (d_tateChain f x g hf)⟩⟩
 
 @[scoped simp] theorem coe_tateZ (hf : ∀ i, f i = ∑ j, g i j * x j) :
     ((tateZ x f g hf : Z (concat f x) P _) : Finset (Fin n ⊕ₗ Fin n) → P) = tateChain g := rfl
-
-noncomputable def tateClass (hf : ∀ i, f i = ∑ j, g i j * x j) : H (concat f x) P (Fintype.card (Fin n)) :=
-  Submodule.Quotient.mk (tateZ x f g hf)
-
-theorem coe_HTopEquiv_peel_smul_tateClass (hf : ∀ i, f i = ∑ j, g i j * x j) (a : P) :
-    ((HTopEquiv x (ModSpan f P) ((peel f x P).mapH _ (a • tateClass x f g hf)) :
-        annihilatedBy x (ModSpan f P)) : ModSpan f P) =
-      Submodule.Quotient.mk (a * ((-1) ^ n * g.det)) := by
-  rw [map_smul, map_smul, Submodule.coe_smul, tateClass, ChainMap.mapH, HMap.mapH_mk, HTopEquiv_mk,
-    HMap.coe_mapZ, ChainMap.toHMap_toLinearMap, coe_tateZ]
-  change a • (Submodule.Quotient.mk (tateChain g (inrBlock n)) : ModSpan f P) = _
-  rw [tateChain_inrBlock, ← Submodule.Quotient.mk_smul]
-  rfl
-
-theorem coe_HTopEquiv_peelTop_smul_tateClass (hf : ∀ i, f i = ∑ j, g i j * x j) (a : P) :
-    ((HTopEquiv f (ModSpan x P) ((peelTop f x P).mapH _ (a • tateClass x f g hf)) :
-        annihilatedBy f (ModSpan x P)) : ModSpan x P) =
-      Submodule.Quotient.mk a := by
-  rw [map_smul, map_smul, Submodule.coe_smul, tateClass, ChainMap.mapH, HMap.mapH_mk, HTopEquiv_mk,
-    HMap.coe_mapZ, ChainMap.toHMap_toLinearMap, coe_tateZ]
-  change a • (Submodule.Quotient.mk (tateChain g (inlBlock n)) : ModSpan x P) = _
-  rw [tateChain_inlBlock, ← Submodule.Quotient.mk_smul]
-  exact congrArg _ (mul_one a)
-
-theorem exists_eq_smul_tateClass (hf : ∀ i, f i = ∑ j, g i j * x j)
-    (hxK : ∀ p, 0 < p → Subsingleton (H x P p)) (h : H (concat f x) P (Fintype.card (Fin n))) :
-    ∃ b : P, h = b • tateClass x f g hf := by
-  obtain ⟨b, hb⟩ := Submodule.Quotient.mk_surjective _
-    ((HTopEquiv f (ModSpan x P) ((peelTop f x P).mapH (Fintype.card (Fin n)) h) :
-      annihilatedBy f (ModSpan x P)) : ModSpan x P)
-  refine ⟨b, (peelTop_bijective f x P hxK (Fintype.card (Fin n))).1
-    ((HTopEquiv f (ModSpan x P)).injective (Subtype.ext ?_))⟩
-  rw [coe_HTopEquiv_peelTop_smul_tateClass]
-  exact hb.symm
-
-theorem wiebeMap_bijective (hf : ∀ i, f i = ∑ j, g i j * x j)
-    (hxK : ∀ p, 0 < p → Subsingleton (H x P p)) (hfK : ∀ p, 0 < p → Subsingleton (H f P p)) :
-    Function.Bijective (wiebeMap x f g hf) := by
-  have hu : (-1 : P) ^ n * (-1) ^ n = 1 := by rw [← pow_add, ← two_mul, pow_mul]; simp
-
-  let E₁ : H (concat f x) P (Fintype.card (Fin n)) ≃ₗ[P] annihilatedBy x (ModSpan f P) :=
-    (LinearEquiv.ofBijective _ (peel_bijective f x P hfK _)).trans (HTopEquiv x (ModSpan f P))
-  have hE₁ : ∀ a : P, ((E₁ (a • tateClass x f g hf) : annihilatedBy x (ModSpan f P)) : ModSpan f P) =
-      Submodule.Quotient.mk (a * ((-1) ^ n * g.det)) := fun a =>
-    coe_HTopEquiv_peel_smul_tateClass x f g hf a
-  constructor
-  · rw [injective_iff_map_eq_zero]
-    intro q hq
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective q
-    rw [wiebeMap_mk_eq_zero_iff] at hq
-    have h1 : E₁ (((-1) ^ n * a) • tateClass x f g hf) = 0 := by
-      apply Subtype.ext
-      rw [hE₁, Submodule.coe_zero, Submodule.Quotient.mk_eq_zero, mem_smul_top_iff,
-        show (-1 : P) ^ n * a * ((-1) ^ n * g.det) = ((-1 : P) ^ n * (-1) ^ n) * (a * g.det) by ring, hu,
-        one_mul]
-      exact hq
-    have h2 : ((-1) ^ n * a) • tateClass x f g hf = 0 := E₁.injective (by rw [h1, map_zero])
-    have h3 := coe_HTopEquiv_peelTop_smul_tateClass x f g hf ((-1) ^ n * a)
-    rw [h2, map_zero, map_zero, Submodule.coe_zero, eq_comm, Submodule.Quotient.mk_eq_zero,
-      mem_smul_top_iff] at h3
-    rw [Ideal.Quotient.eq_zero_iff_mem]
-    have h4 := Ideal.mul_mem_left _ ((-1 : P) ^ n) h3
-    rwa [← mul_assoc, hu, one_mul] at h4
-  · intro t
-    obtain ⟨s, hs⟩ := Ideal.Quotient.mk_surjective (t : P ⧸ Ideal.span (Set.range f))
-    have hs' : (Submodule.Quotient.mk s : ModSpan f P) ∈ annihilatedBy x (ModSpan f P) := by
-      intro i
-      rw [← Submodule.Quotient.mk_smul, Submodule.Quotient.mk_eq_zero, mem_smul_top_iff, smul_eq_mul]
-      have := (Submodule.mem_torsionBySet_iff _ _).mp t.2 ⟨x i, Set.mem_range_self i⟩
-      rw [← hs, Algebra.smul_def, Ideal.Quotient.algebraMap_eq, ← map_mul, Ideal.Quotient.eq_zero_iff_mem] at this
-      exact this
-    obtain ⟨b, hb⟩ := exists_eq_smul_tateClass x f g hf hxK (E₁.symm ⟨_, hs'⟩)
-    have hb' := congrArg (fun h => ((E₁ h : annihilatedBy x (ModSpan f P)) : ModSpan f P)) hb
-    simp only [LinearEquiv.apply_symm_apply] at hb'
-    rw [hE₁, Submodule.Quotient.eq, mem_smul_top_iff] at hb'
-    refine ⟨Ideal.Quotient.mk _ (b * (-1) ^ n), Subtype.ext ?_⟩
-    rw [coe_wiebeMap_mk, ← hs, Ideal.Quotient.eq, show b * (-1) ^ n * g.det - s = -(s - b * ((-1) ^ n * g.det)) by ring]
-    exact neg_mem hb'
-
-theorem colon_span_eq_sup_span_det_of_isWeaklyRegular
-    (x f : Fin n → P) (g : Matrix (Fin n) (Fin n) P) (hf : ∀ i, f i = ∑ j, g i j * x j)
-    (hy : ∃ y : Fin n → P, RingTheory.Sequence.IsWeaklyRegular P (List.ofFn y) ∧
-      ∀ i, y i ∈ Ideal.span (Set.range f)) :
-    (Ideal.span (Set.range f)).colon (Ideal.span (Set.range x)) =
-        Ideal.span (Set.range f) ⊔ Ideal.span {g.det} ∧
-      (Ideal.span (Set.range f)).colon (Ideal.span {g.det}) = Ideal.span (Set.range x) := by
-  obtain ⟨y, hy, hyf⟩ := hy
-  have hfK : ∀ p, 0 < p → Subsingleton (H f P p) :=
-    subsingleton_H_of_isWeaklyRegular_of_card_eq f P y hy hyf (Fintype.card_fin n).symm
-  have hxK : ∀ p, 0 < p → Subsingleton (H x P p) :=
-    subsingleton_H_of_isWeaklyRegular_of_card_eq x P y hy
-      (fun k => span_le_span_of_eq x f g hf (hyf k)) (Fintype.card_fin n).symm
-  have hb := wiebeMap_bijective x f g hf hxK hfK
-  exact ⟨colon_span_eq_of_surjective x f g hf hb.2, colon_det_eq_of_injective x f g hf hb.1⟩
 
 end WiebeAssembly
 p2m_reactivate "P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.HMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul.ChainMap P2MW.S_RingTheory_Sequence_isWeaklyRegular_ofFn_of_isWeaklyRegular_ofFn_of_forall_mem_span.Koszul"

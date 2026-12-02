@@ -29,27 +29,10 @@ variable (K : Type) [Field K] [NumberField K]
 def dm (g : AdelicGL2 (𝓞 K) K) : ℝ :=
   NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g)
 
-theorem dm_def (g : AdelicGL2 (𝓞 K) K) :
-    dm K g = NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) := rfl
-
 theorem dm_pos (g : AdelicGL2 (𝓞 K) K) : 0 < dm K g := NumberField.TateGlobal.ideleNorm_pos _
 
 theorem dm_mul (g h : AdelicGL2 (𝓞 K) K) : dm K (g * h) = dm K g * dm K h := by
   rw [dm, map_mul, NumberField.TateGlobal.ideleNorm_mul]; rfl
-
-theorem dm_one : dm K 1 = 1 := by
-  have h := dm_mul K 1 1
-  rw [mul_one] at h
-  have hp := dm_pos K 1
-  have : dm K 1 * (dm K 1 - 1) = 0 := by rw [mul_sub, mul_one, ← h, sub_self]
-  rcases mul_eq_zero.mp this with h0 | h0
-  · exact absurd h0 hp.ne'
-  · linarith
-
-theorem dm_inv (g : AdelicGL2 (𝓞 K) K) : dm K g⁻¹ = (dm K g)⁻¹ := by
-  have h := dm_mul K g g⁻¹
-  rw [mul_inv_cancel, dm_one] at h
-  exact eq_inv_of_mul_eq_one_right h.symm
 
 theorem continuous_dm : Continuous (dm K) := NumberField.TateGlobal.continuous_ideleNorm_det K
 
@@ -64,24 +47,14 @@ theorem dm_eq_one_of_glArch_eq_one {X : AdelicGL2 (𝓞 K) K} (h1 : glArch (𝓞
 
 def cw (w : ℝ) (g : AdelicGL2 (𝓞 K) K) : ℂ := (((dm K g) ^ (w / 2) : ℝ) : ℂ)
 
-theorem cw_def (w : ℝ) (g : AdelicGL2 (𝓞 K) K) :
-    cw K w g = (((NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g)) ^ (w / 2) : ℝ) : ℂ) :=
-  rfl
-
 theorem cw_mul (w : ℝ) (g h : AdelicGL2 (𝓞 K) K) : cw K w (g * h) = cw K w g * cw K w h := by
   rw [cw, dm_mul, Real.mul_rpow (dm_pos K g).le (dm_pos K h).le, Complex.ofReal_mul]; rfl
 
 theorem cw_eq_one_of_dm {w : ℝ} {g : AdelicGL2 (𝓞 K) K} (h : dm K g = 1) : cw K w g = 1 := by
   rw [cw, h, Real.one_rpow, Complex.ofReal_one]
 
-theorem cw_one (w : ℝ) : cw K w 1 = 1 := cw_eq_one_of_dm K (dm_one K)
-
 theorem continuous_cw (w : ℝ) : Continuous (cw K w) :=
   Complex.continuous_ofReal.comp ((continuous_dm K).rpow_const fun g => Or.inl (dm_pos K g).ne')
-
-theorem cw_ne_zero (w : ℝ) (g : AdelicGL2 (𝓞 K) K) : cw K w g ≠ 0 := by
-  rw [cw, Complex.ofReal_ne_zero]
-  exact (Real.rpow_pos_of_pos (dm_pos K g) _).ne'
 
 end Modulus
 
@@ -245,8 +218,6 @@ local notation "GA" => GL (Fin 2) (InfiniteAdeleRing K)
 local notation "MS" => (Fin 2 → Fin 2 → mixedEmbedding.mixedSpace K)
 
 def nA (y : GL (Fin 2) (InfiniteAdeleRing K)) : ℝ := dm K (adelicArchGLIncl K y)
-
-theorem nA_pos (y : GA) : 0 < nA K y := dm_pos K _
 
 theorem nA_eq_prod (y : GA) :
     nA K y = ∏ w : InfinitePlace K,

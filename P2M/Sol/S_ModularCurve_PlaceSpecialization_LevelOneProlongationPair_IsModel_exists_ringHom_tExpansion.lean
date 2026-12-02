@@ -109,14 +109,6 @@ private theorem _root_.AlgebraicCurve.Place.hasValue_iff_eq_or_ord_sub_pos_e15 {
 
 p2m_export "AlgebraicCurve.Place" "hasValue_iff_eq_or_ord_sub_pos_e15"
 
-theorem div_mem_of_ord_le_e15 {r t : F} (ht : t ≠ 0) (h : v.ord t ≤ v.ord r) :
-    r / t ∈ v.toValuationSubring := by
-  rcases eq_or_ne r 0 with rfl | hr
-  · simp
-  · apply v.mem_of_ord_nonneg_e15 (div_ne_zero hr ht)
-    rw [div_eq_mul_inv, v.ord_mul hr (inv_ne_zero ht), v.ord_inv]
-    omega
-
 private theorem _root_.AlgebraicCurve.Place.tExpansion_coeff_unique_e15 {t : F} (ht : 0 < v.ord t) (r : F) (c c' : ℕ → K)
     (hc : ∀ m : ℕ, (r - ∑ i ∈ Finset.range m, algebraMap K F (c i) * t ^ i) / t ^ m ∈
       v.toValuationSubring)
@@ -203,42 +195,6 @@ p2m_export "AlgebraicCurve.Place" "residue_algebraMap HasValue hasValue_algebraM
 p2m_open "AlgebraicCurve.Place"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-theorem exists_tExpansion_e15 {ι : Type*} (e : ι → K) (O : Subring F) {t : F} (ht0 : t ≠ 0)
-    (hval : ∀ s : F, s ∈ O → ∃ a : ι, v.HasValue s (e a))
-    (hdiv : ∀ s : F, s ∈ O → 0 < v.ord s → s / t ∈ O)
-    (hC : ∀ a : ι, algebraMap K F (e a) ∈ O)
-    (r : F) (hr : r ∈ O) :
-    ∃ c : ℕ → ι, ∀ m : ℕ,
-      (r - ∑ i ∈ Finset.range m, algebraMap K F (e (c i)) * t ^ i) / t ^ m ∈ O := by
-  classical
-  have step : ∀ s : ↥O, ∃ a : ι, ((s : F) - algebraMap K F (e a)) / t ∈ O := by
-    intro s
-    obtain ⟨a, ha⟩ := hval s s.2
-    refine ⟨a, ?_⟩
-    rcases (v.hasValue_iff_eq_or_ord_sub_pos_e15 ha.mem (e a)).mp ha with hEq | hpos
-    · rw [hEq, sub_self, zero_div]; exact O.zero_mem
-    · exact hdiv _ (O.sub_mem s.2 (hC a)) hpos
-  choose coef hcoef using step
-  let next : ↥O → ↥O := fun s => ⟨((s : F) - algebraMap K F (e (coef s))) / t, hcoef s⟩
-  let seq : ℕ → ↥O := fun n => Nat.rec (motive := fun _ => ↥O) ⟨r, hr⟩ (fun _ s => next s) n
-  refine ⟨fun n => coef (seq n), ?_⟩
-  have hseq : ∀ m : ℕ, ((seq m : ↥O) : F) =
-      (r - ∑ i ∈ Finset.range m, algebraMap K F (e (coef (seq i))) * t ^ i) / t ^ m := by
-    intro m
-    induction m with
-    | zero =>
-      show r = _
-      simp
-    | succ m ih =>
-      have h1 : ((seq (m + 1) : ↥O) : F) =
-          (((seq m : ↥O) : F) - algebraMap K F (e (coef (seq m)))) / t := rfl
-      rw [h1, ih, Finset.sum_range_succ, div_sub' (hc := pow_ne_zero m ht0), div_div, ← pow_succ]
-      congr 1
-      ring
-  intro m
-  rw [← hseq m]
-  exact (seq m).2
 
 end Place
 end AlgebraicCurve
@@ -474,15 +430,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "residue_algebraMap HasValue hasValue_algebraMap exists_isUnit_of_ord_eq_zero ext ord ord_mul ord_inv ord_coe_unit ord_unit_smul_zpow exists_unit_mul_zpow rec algebraMap_mem' toValuationSubring mk"
 p2m_open "AlgebraicCurve.Place"
 
-theorem hasValue_iff_mem_and_eq_or_ord_sub_pos_e15
-    {K L : Type*} [Field K] [Field L] [Algebra K L] (v : Place K L) (g : L) (c : K) :
-    v.HasValue g c ↔
-      g ∈ v.toValuationSubring ∧ (g = algebraMap K L c ∨ 0 < v.ord (g - algebraMap K L c)) := by
-  constructor
-  · intro h
-    exact ⟨h.mem, (v.hasValue_iff_eq_or_ord_sub_pos_e15 h.mem c).mp h⟩
-  · rintro ⟨hg, h⟩
-    exact (v.hasValue_iff_eq_or_ord_sub_pos_e15 hg c).mpr h
 end Place
 end AlgebraicCurve
 
@@ -498,21 +445,6 @@ p2m_open "ModularCurve.PlaceSpecialization.LevelOneProlongationPair"
 
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {k : Type*} [Field k] [CharP k q]
-
-theorem coe_algebraMap_intermediateField_laurent_e15 {L : Type*} [Field L]
-    (E : IntermediateField L (LaurentSeries L)) (x : L) :
-    ((algebraMap L ↥E x : ↥E) : LaurentSeries L) = HahnSeries.single 0 x := by
-  rw [← algebraMap_laurentSeries_eq_single, IsScalarTower.algebraMap_apply L ↥E (LaurentSeries L) x]
-  rfl
-
-theorem liesOverPrime_of_red_e15 (red' : A →+* k) : A.LiesOverPrime q := by
-  unfold ValuationSubring.LiesOverPrime
-  have hq : ((q : A) : AlgebraicClosure ℚ) = (q : AlgebraicClosure ℚ) := by norm_cast
-  rw [← hq, ValuationSubring.coe_mem_nonunits_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  have h1 : IsUnit (red' (q : A)) := hu.map red'
-  rw [map_natCast, CharP.cast_eq_zero k q] at h1
-  exact not_isUnit_zero h1
 
 end LevelOneProlongationPair
 end PlaceSpecialization

@@ -65,11 +65,6 @@ lemma cochainsPullPush₂_mem_cocycles₂ {x : H × H → A} (hx : x ∈ cocycle
   simp only [cochainsPullPush₂_apply, map_mul, ← map_add, hx, ← hφ]
 
 include hf in
-lemma cochainsPullPush₁_mem_levelCochains₁ {x : H → A} (hx : x ∈ levelCochains₁ rH A) :
-    cochainsPullPush₁ f φ x ∈ levelCochains₁ rG B :=
-  ((IsLevelConstant₁.precomp f hf hx).comp φ :)
-
-include hf in
 lemma cochainsPullPush₂_mem_levelCochains₂ {x : H × H → A} (hx : x ∈ levelCochains₂ rH A) :
     cochainsPullPush₂ f φ x ∈ levelCochains₂ rG B :=
   ((IsLevelConstant₂.precomp f hf hx).comp φ :)

@@ -282,15 +282,6 @@ theorem mem_conjByFiniteIdele_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔸
     show (g : 𝔸ℍ) * (((g⁻¹ : (𝔸ℍ)ˣ) : 𝔸ℍ) * (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) * (g : 𝔸ℍ)) * ((g⁻¹ : (𝔸ℍ)ˣ) : 𝔸ℍ) = _
     rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
 
-theorem evU_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : (𝔸ℍ)ˣ) :
-    Units.map (ev w).toRingHom.toMonoidHom (x * y) =
-      Units.map (ev w).toRingHom.toMonoidHom x * Units.map (ev w).toRingHom.toMonoidHom y :=
-  MonoidHom.map_mul _ x y
-
-theorem evU_inv (w : HeightOneSpectrum (𝓞 ℚ)) (x : (𝔸ℍ)ˣ) :
-    Units.map (ev w).toRingHom.toMonoidHom x⁻¹ = (Units.map (ev w).toRingHom.toMonoidHom x)⁻¹ :=
-  MonoidHom.map_inv _ x
-
 theorem ev_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : 𝔸ℍ) : (ev w) (x * y) = (ev w) x * (ev w) y := map_mul _ x y
 
 theorem ev_ratSmul (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : 𝔸ℍ) : (ev w) (c • x) = c • (ev w) x :=
@@ -401,9 +392,6 @@ theorem ny : locNrd v ((ev v) (ϖ : 𝔸ℍ)) = algebraMap ℚ (v.adicCompletion
 include hB hϖiv in
 theorem nyi : locNrd v ((ev v) ((ϖ⁻¹ : (𝔸ℍ)ˣ) : 𝔸ℍ)) = algebraMap ℚ (v.adicCompletion ℚ) ((p : ℚ)⁻¹) := by
   rw [hϖiv, locNrd_tmul_one, nrd_val_inv, hB]
-
-theorem hyyi : (ev v) (ϖ : 𝔸ℍ) * (ev v) ((ϖ⁻¹ : (𝔸ℍ)ˣ) : 𝔸ℍ) = 1 := by
-  rw [← ev_mul, Units.mul_inv, map_one]
 
 theorem hyiy : (ev v) ((ϖ⁻¹ : (𝔸ℍ)ˣ) : 𝔸ℍ) * (ev v) (ϖ : 𝔸ℍ) = 1 := by
   rw [← ev_mul, Units.inv_mul, map_one]

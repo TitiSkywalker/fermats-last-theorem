@@ -178,13 +178,6 @@ omit [Algebra L S] in
 theorem trS_mem (hθn : θ ^ orderOf σ = 1) (s : S) : trS K L σ S θ s ∈ Rfix S θ :=
   (mem_Rfix S θ).mpr (θ_trS K L σ S θ hθn s)
 
-omit [Algebra L S] in
-theorem trS_mul_coe (s : S) (r : Rfix S θ) : trS K L σ S θ (s * r) = trS K L σ S θ s * r := by
-  unfold trS
-  rw [Finset.sum_mul]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [map_mul, θpow_coe]
-
 include hσ hθ in
 
 theorem exists_dual_family_S :
@@ -367,8 +360,6 @@ theorem tr_sum {ι : Type} (s : Finset ι) (f : ι → Fin m → S) :
       have : (fun j => (θ ^ k) ((0 : Fin m → S) j)) = 0 := by funext j; simp
       rw [this, Matrix.mulVec_zero]
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, tr_add, ih]
-
-theorem subring_smul_apply (r : Rfix S θ) (v : Fin m → S) (j : Fin m) : (r • v) j = (r : S) * v j := rfl
 
 theorem subring_smul_eq (r : Rfix S θ) (v : Fin m → S) : (r • v) = ((r : S) • v) := rfl
 

@@ -106,13 +106,6 @@ section homs
 
 variable {A : Type u} [CommRing A] {A' : Type u} [CommRing A']
 
-theorem cc_map {φ : Series A} (hφ : ∀ i, constantCoeff (φ i) = 0) (f : A →+* A') (i : Fin 2) :
-    constantCoeff ((φ.map f) i) = 0 := by
-  show constantCoeff (MvPowerSeries.map f (φ i)) = 0
-  rw [MvPowerSeries.constantCoeff_map, hφ i, map_zero]
-
-theorem cc_id (i : Fin 2) : constantCoeff (Series.id A i) = 0 := constantCoeff_X _
-
 variable {X Y Z : FormalODModule q A}
 
 theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
@@ -126,10 +119,6 @@ theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
 
 @[scoped simp] theorem id_toSeries : (FormalODModule.Hom.id X).toSeries = Series.id A := rfl
 
-theorem id_isIso (X : FormalODModule q A) : (FormalODModule.Hom.id X).IsIso :=
-  ⟨FormalODModule.Hom.id X, FormalODModule.Hom.ext (Series.comp_id _),
-    FormalODModule.Hom.ext (Series.comp_id _)⟩
-
 def castHom {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A} (w : X.Hom Y) :
     X'.Hom Y :=
   ⟨w.toSeries, by rw [← h]; exact w.isODHom⟩
@@ -137,34 +126,12 @@ def castHom {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A} (w
 @[scoped simp] theorem castHom_toSeries {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A}
     (w : X.Hom Y) : (castHom h w).toSeries = w.toSeries := rfl
 
-theorem castHom_isIso {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHom h w).IsIso := by
-  subst h
-  have : castHom rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
-
 def castHomT {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A} (w : X.Hom Y) :
     X.Hom Y' :=
   ⟨w.toSeries, by rw [← h]; exact w.isODHom⟩
 
 @[scoped simp] theorem castHomT_toSeries {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
     (w : X.Hom Y) : (castHomT h w).toSeries = w.toSeries := rfl
-
-theorem castHomT_isIso {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHomT h w).IsIso := by
-  subst h
-  have : castHomT rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
-
-theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
-    (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
-    (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
-  calc g₁ = g₁.comp (Series.id A) := (Series.comp_id _).symm
-    _ = g₁.comp (s.comp g₂) := by rw [h₂]
-    _ = (g₁.comp s).comp g₂ := (Series.comp_assoc _ _ _ hs hg₂).symm
-    _ = g₂ := by rw [h₁, Series.id_comp _ hg₂]
 
 theorem isIso_comp {g : Y.Hom Z} {f : X.Hom Y} (hg : g.IsIso) (hf : f.IsIso) : (g.comp f).IsIso := by
   obtain ⟨g', hg'₁, hg'₂⟩ := hg

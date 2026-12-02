@@ -34,11 +34,6 @@ theorem mul_val_congr {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec
     (L.mul s P Q).1 = (L.mul s' ⟨P.1, h ▸ P.2⟩ ⟨Q.1, h ▸ Q.2⟩).1 := by
   subst h; rfl
 
-theorem one_val_congr {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') :
-    (L.one s).1 = (L.one s').1 := by
-  subst h; rfl
-
 theorem eq_one_of_mul_self {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R f) {T : Scheme.{u}} (s : T ⟶ Spec (CommRingCat.of R)) (u : SchemeHomOver s f)
     (h : L.mul s u u = u) : u = L.one s := by
@@ -95,25 +90,6 @@ theorem eqOn_ball_of_map_add {E X : Type*} [NormedAddCommGroup E] [NormedSpace �
   have hw' : w = (n : ℝ) • u := by rw [hu, smul_smul, mul_inv_cancel₀ hn0, one_smul]
   rw [hw']
   exact key n le_rfl
-
-theorem clm_eq_of_eqOn_ball {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddCommGroup F]
-    [NormedSpace ℂ F] (A B : E →L[ℂ] F) {s : ℝ} (hs : 0 < s)
-    (h : ∀ v ∈ Metric.ball (0 : E) s, A v = B v) : A = B := by
-  ext v
-  by_cases hv : v = 0
-  · subst hv; simp
-  ·
-    set c : ℂ := (((s / 2) / ‖v‖ : ℝ) : ℂ) with hc
-    have hvn : 0 < ‖v‖ := norm_pos_iff.mpr hv
-    have hc0 : c ≠ 0 := by
-      rw [hc, Complex.ofReal_ne_zero]; exact (div_pos (half_pos hs) hvn).ne'
-    have hmem : c • v ∈ Metric.ball (0 : E) s := by
-      rw [Metric.mem_ball, dist_zero_right, norm_smul, hc, Complex.norm_real, Real.norm_of_nonneg
-        (div_nonneg (half_pos hs).le hvn.le), div_mul_cancel₀ _ hvn.ne']
-      linarith
-    have := h _ hmem
-    rw [map_smul, map_smul] at this
-    exact smul_right_injective F hc0 this
 
 theorem eval_comp {X Y : Scheme.{0}} (P : Spec (CommRingCat.of ℂ) ⟶ X) (φ : X ⟶ Y) (V : Y.Opens) (q : Γ(Y, V))
     (h : ⊤ ≤ P ⁻¹ᵁ (φ ⁻¹ᵁ V)) (h' : ⊤ ≤ (P ≫ φ) ⁻¹ᵁ V) :

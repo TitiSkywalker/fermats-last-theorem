@@ -20,13 +20,6 @@ def IsLevelConstantSr₂ {X : Type*} (f : G × G → X) : Prop :=
   ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), F.IsUnramifiedOutside S ∧
     ∀ g g' s s' : G, r s ∈ F.fixingSubgroup → r s' ∈ F.fixingSubgroup → f (g * s, g' * s') = f (g, g')
 
-lemma isLevelConstantSr₁_id_iff {X : Type*} (f : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → X) :
-    IsLevelConstantSr₁ (MonoidHom.id _) S f ↔ IsLevelConstantS₁ S f := Iff.rfl
-
-lemma isLevelConstantSr₂_id_iff {X : Type*}
-    (f : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) × (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → X) :
-    IsLevelConstantSr₂ (MonoidHom.id _) S f ↔ IsLevelConstantS₂ S f := Iff.rfl
-
 variable {r S}
 
 lemma IsLevelConstantSr₁.isLevelConstant₁ {X : Type*} {f : G → X} (hf : IsLevelConstantSr₁ r S f) : IsLevelConstant₁ r f := by
@@ -75,26 +68,6 @@ lemma IsLevelConstantSr₂.comp {X Y : Type*} {f : G × G → X} (hf : IsLevelCo
   obtain ⟨F, hF, h⟩ := hf
   exact ⟨F, hF, fun g g' s s' hs hs' => by simp only [Function.comp_apply, h g g' s s' hs hs']⟩
 
-lemma IsLevelConstantSr₁.mono {S' : Finset Nat.Primes} (h : S ⊆ S') {X : Type*} {f : G → X} (hf : IsLevelConstantSr₁ r S f) :
-    IsLevelConstantSr₁ r S' f := by
-  obtain ⟨F, hF, hc⟩ := hf
-  exact ⟨F, hF.mono h, hc⟩
-
-lemma IsLevelConstantSr₂.mono {S' : Finset Nat.Primes} (h : S ⊆ S') {X : Type*} {f : G × G → X}
-    (hf : IsLevelConstantSr₂ r S f) : IsLevelConstantSr₂ r S' f := by
-  obtain ⟨F, hF, hc⟩ := hf
-  exact ⟨F, hF.mono h, hc⟩
-
-lemma IsLevelConstantSr₁.of_comp {G' : Type*} [Group G'] (ι : G' →* G) {X : Type*} {f : G → X} (hf : IsLevelConstantSr₁ r S f) :
-    IsLevelConstantSr₁ (r.comp ι) S (f ∘ ι) := by
-  obtain ⟨F, hF, h⟩ := hf
-  exact ⟨F, hF, fun g s hs => by simp only [Function.comp_apply, map_mul, h (ι g) (ι s) hs]⟩
-
-lemma IsLevelConstantSr₂.of_comp {G' : Type*} [Group G'] (ι : G' →* G) {X : Type*} {f : G × G → X}
-    (hf : IsLevelConstantSr₂ r S f) : IsLevelConstantSr₂ (r.comp ι) S (f ∘ Prod.map ι ι) := by
-  obtain ⟨F, hF, h⟩ := hf
-  exact ⟨F, hF, fun g g' s s' hs hs' => by simp only [Function.comp_apply, Prod.map_apply, map_mul, h _ _ _ _ hs hs']⟩
-
 section carriers
 
 variable (r S) {k : Type u} [CommRing k] (M : Rep k G)
@@ -113,14 +86,6 @@ def levelCochainsSr₂ : Submodule k (G × G → M) where
 
 lemma mem_levelCochainsSr₁_iff (f : G → M) : f ∈ levelCochainsSr₁ r S M ↔ IsLevelConstantSr₁ r S f := Iff.rfl
 
-lemma mem_levelCochainsSr₂_iff (f : G × G → M) : f ∈ levelCochainsSr₂ r S M ↔ IsLevelConstantSr₂ r S f := Iff.rfl
-
-lemma levelCochainsSr₁_le_levelCochains₁ : levelCochainsSr₁ r S M ≤ levelCochains₁ r M :=
-  fun _ hf => hf.isLevelConstant₁
-
-lemma levelCochainsSr₂_le_levelCochains₂ : levelCochainsSr₂ r S M ≤ levelCochains₂ r M :=
-  fun _ hf => hf.isLevelConstant₂
-
 def levelCocyclesSr₁ : Submodule k (cocycles₁ M) :=
   (levelCochainsSr₁ r S M).comap (cocycles₁ M).subtype
 
@@ -135,18 +100,6 @@ lemma mem_continuousH1Sr_iff (x : H1 M) :
 
 lemma H1π_mem_continuousH1Sr {c : cocycles₁ M} (hc : IsLevelConstantSr₁ r S c) : (H1π M).hom c ∈ continuousH1Sr r S M :=
   (mem_continuousH1Sr_iff r S M _).2 ⟨c, hc, rfl⟩
-
-lemma continuousH1Sr_le_continuousH1 : continuousH1Sr r S M ≤ continuousH1 r M := by
-  rintro x hx
-  obtain ⟨c, hc, rfl⟩ := (mem_continuousH1Sr_iff r S M x).1 hx
-  exact H1π_mem_continuousH1 r M hc.isLevelConstant₁
-
-variable {S} in
-
-lemma continuousH1Sr_mono {S' : Finset Nat.Primes} (h : S ⊆ S') : continuousH1Sr r S M ≤ continuousH1Sr r S' M := by
-  rintro x hx
-  obtain ⟨c, hc, rfl⟩ := (mem_continuousH1Sr_iff r S M x).1 hx
-  exact (mem_continuousH1Sr_iff r S' M _).2 ⟨c, hc.mono h, rfl⟩
 
 def levelCocyclesSr₂ : Submodule k (G × G → M) :=
   cocycles₂ M ⊓ levelCochainsSr₂ r S M
@@ -171,13 +124,6 @@ lemma levelCoboundariesSr₂_le_levelCoboundaries₂ : levelCoboundariesSr₂ r 
   obtain ⟨x, hx, rfl⟩ := (mem_levelCoboundariesSr₂_iff r S M f).1 hf
   exact (mem_levelCoboundaries₂_iff r M _).2 ⟨x, hx.isLevelConstant₁, rfl⟩
 
-lemma levelCoboundariesSr₂_le_coboundaries₂ : levelCoboundariesSr₂ r S M ≤ coboundaries₂ M :=
-  (levelCoboundariesSr₂_le_levelCoboundaries₂ r S M).trans (levelCoboundaries₂_le_coboundaries₂ r M)
-
-variable {S} in
-lemma levelCocyclesSr₂_mono {S' : Finset Nat.Primes} (h : S ⊆ S') : levelCocyclesSr₂ r S M ≤ levelCocyclesSr₂ r S' M :=
-  fun _ hf => ⟨hf.1, hf.2.mono h⟩
-
 abbrev continuousH2Sr : Type u :=
   ↥(levelCocyclesSr₂ r S M) ⧸ (levelCoboundariesSr₂ r S M).comap (levelCocyclesSr₂ r S M).subtype
 
@@ -201,14 +147,6 @@ def continuousH2SrToContinuousH2 : continuousH2Sr r S M →ₗ[k] continuousH2 r
 
 lemma continuousH2SrToContinuousH2_mk (c : ↥(levelCocyclesSr₂ r S M)) :
     continuousH2SrToContinuousH2 r S M (continuousH2Srπ r S M c) = continuousH2π r M (levelCocyclesSr₂ToLevelCocycles₂ r S M c) := rfl
-
-variable {S} in
-
-def continuousH2SrOfLE {S' : Finset Nat.Primes} (h : S ⊆ S') : continuousH2Sr r S M →ₗ[k] continuousH2Sr r S' M :=
-  Submodule.mapQ _ _ (Submodule.inclusion (levelCocyclesSr₂_mono r M h)) (fun c hc => by
-    simp only [Submodule.mem_comap, Submodule.subtype_apply] at hc ⊢
-    obtain ⟨x, hx, hxc⟩ := (mem_levelCoboundariesSr₂_iff r S M _).1 hc
-    exact (mem_levelCoboundariesSr₂_iff r S' M _).2 ⟨x, hx.mono h, hxc⟩)
 
 end carriers
 

@@ -100,8 +100,6 @@ variable {q : ℕ} [Fact q.Prime] {B : Type} [CommRing B] (X : FormalODModule q 
 
 def lp : Zp2 q →+* Matrix (Fin 2) (Fin 2) B := (MvFormalGroup.linearPartHom X.F).comp X.actRingHom
 
-theorem lp_apply (a : Zp2 q) : lp X a = MvFormalGroup.linearPart (X.act a) := rfl
-
 theorem lieAct_eq (a : Zp2 q) : X.lieAct a = Matrix.mulVecLin (lp X a) := rfl
 
 abbrev sc : B →+* Matrix (Fin 2) (Fin 2) B := algebraMap B (Matrix (Fin 2) (Fin 2) B)

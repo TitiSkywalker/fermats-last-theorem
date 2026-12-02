@@ -103,10 +103,6 @@ theorem star_mu : Star.star (μ : ℍ[ℚ, a, b]) = -(μ : ℍ[ℚ, a, b]) :=
   star_eq_neg_of_re_eq_zero (mu_re μ hμ)
 
 include hμ in
-theorem trd_mu : trd (μ : ℍ[ℚ, a, b]) = 0 := by
-  simp [trd, mu_re μ hμ]
-
-include hμ in
 theorem mu_cancel {x y : ℍ[ℚ, a, b]} (h : (μ : ℍ[ℚ, a, b]) * x = (μ : ℍ[ℚ, a, b]) * y) : x = y :=
   mul_left_cancel_mu (s := -(((q * q' : ℕ) : ℚ)))
     (by have := qq_pos (q := q) (q' := q'); intro h0; linarith) (hmu' μ hμ) h
@@ -143,9 +139,6 @@ def tau (z : ℍ[ℚ, a, b]) : ℚ := trd ((μ : ℍ[ℚ, a, b]) * z)
 theorem tau_add (x y : ℍ[ℚ, a, b]) : tau μ (x + y) = tau μ x + tau μ y := by
   simp only [tau, mul_add, trd_add']
 
-theorem tau_zsmul (n : ℤ) (x : ℍ[ℚ, a, b]) : tau μ (n • x) = n * tau μ x := by
-  simp only [tau, ← Int.cast_smul_eq_zsmul ℚ, mul_smul_comm, trd_smul']
-
 include hμ hstar in
 
 theorem tau_eq_zero_iff (z : ↥Λ) : tau μ (z : ℍ[ℚ, a, b]) = 0 ↔ star z = z := by
@@ -159,13 +152,6 @@ theorem tau_star (w : ↥Λ) : tau μ (star w : ℍ[ℚ, a, b]) = -tau μ (w : �
   simp only [tau]
   rw [hstar, trd_mul_comm, ← trd_star' ((μ : ℍ[ℚ, a, b]) * Star.star (w : ℍ[ℚ, a, b])), StarMul.star_mul, star_star,
     star_mu μ hμ, mul_neg, trd_neg', trd_mul_comm]
-
-include hμ hstar in
-theorem tau_star_mul_self (z : ↥Λ) : tau μ ((star z : ℍ[ℚ, a, b]) * (z : ℍ[ℚ, a, b])) = 0 := by
-  simp only [tau]
-
-  rw [← mul_assoc, hstar, trd_mul_comm, ← mul_assoc, mul_star_eq_coe_nrd, QuaternionAlgebra.coe_mul_eq_smul,
-    trd_smul', trd_mu μ hμ, mul_zero]
 
 include hΛ in
 theorem tau_int (z : ↥Λ) : ∃ t : ℤ, (t : ℚ) = tau μ (z : ℍ[ℚ, a, b]) :=

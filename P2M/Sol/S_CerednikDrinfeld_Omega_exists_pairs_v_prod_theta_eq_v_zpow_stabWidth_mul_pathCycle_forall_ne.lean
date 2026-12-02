@@ -141,16 +141,6 @@ variable (R K₀) in
 def repFinset (ϖ : R) [Fintype (R ⧸ Ideal.span {ϖ})] : Finset K₀ :=
   Finset.univ.image fun x : R ⧸ Ideal.span {ϖ} => algebraMap R K₀ (Quotient.out x)
 
-theorem rep_injective (ϖ : R) :
-    Function.Injective fun x : R ⧸ Ideal.span {ϖ} => algebraMap R K₀ (Quotient.out x) := by
-  intro x y h
-  have h' : (Quotient.out x : R) = Quotient.out y := IsFractionRing.injective R K₀ h
-  rw [← Ideal.Quotient.mk_out x, ← Ideal.Quotient.mk_out y, h']
-
-theorem sum_repFinset (ϖ : R) [Fintype (R ⧸ Ideal.span {ϖ})] (m : K₀ → ℤ) :
-    ∑ t ∈ repFinset R K₀ ϖ, m t = ∑ x : R ⧸ Ideal.span {ϖ}, m (algebraMap R K₀ (Quotient.out x)) := by
-  rw [repFinset, Finset.sum_image fun x _ y _ h => rep_injective ϖ h]
-
 theorem repFinset_le_one (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
     (ϖ : R) [Fintype (R ⧸ Ideal.span {ϖ})] :
     ∀ t ∈ repFinset R K₀ ϖ, Valued.v (algebraMap K₀ K t) ≤ 1 := by
@@ -210,9 +200,6 @@ def sMat (t : K₀) : GL (Fin 2) K₀ :=
 def tMat (t : K₀) : GL (Fin 2) K₀ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![1, t; 0, 1] (by rw [Matrix.det_fin_two_of]; simp)
 
-def jMat : GL (Fin 2) K₀ :=
-  Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : K₀), 1; 1, 0] (by rw [Matrix.det_fin_two_of]; simp)
-
 theorem coe_nMat (π : K₀) (hπ : π ≠ 0) : ((nMat π hπ : GL (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) = !![1, 0; 0, π] := rfl
 theorem coe_sMat (t : K₀) : ((sMat t : GL (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) = !![t, 1; 1, 0] := rfl
 
@@ -234,10 +221,6 @@ theorem sub_mem_upperHalfPlane {z : K} (hz : z ∈ upperHalfPlane K₀ K) (t : K
   rw [mem_upperHalfPlane_iff] at hz ⊢
   intro a ha
   exact hz (a + t) (by rw [map_add, ha, sub_add_cancel])
-
-theorem add_mem_upperHalfPlane {z : K} (hz : z ∈ upperHalfPlane K₀ K) (t : K₀) :
-    z + algebraMap K₀ K t ∈ upperHalfPlane K₀ K := by
-  simpa using sub_mem_upperHalfPlane K₀ hz (-t)
 
 theorem pmoebius_nMat (π : K₀) (hπ : π ≠ 0) {z : K} (hz : z ∈ upperHalfPlane K₀ K) :
     pmoebius K₀ (Matrix.ProjGenLinGroup.mk (nMat π hπ)) z = z * (algebraMap K₀ K π)⁻¹ := by
@@ -279,19 +262,6 @@ theorem pmoebius_tMat (t : K₀) {z : K} (hz : z ∈ upperHalfPlane K₀ K) :
   rw [pmoebius_mk K₀ _ z (moebius_denom_ne_zero_of_mem K₀ hz _), moebius, h10, h11, h00, h01, map_zero, map_one,
     one_mul, zero_mul, zero_add, div_one]
 
-theorem pmoebius_jMat {z : K} (hz : z ∈ upperHalfPlane K₀ K) :
-    pmoebius K₀ (Matrix.ProjGenLinGroup.mk (jMat (K₀ := K₀))) z = z⁻¹ := by
-  have h00 : (jMat : GL (Fin 2) K₀) 0 0 = 0 := by
-    show (!![(0 : K₀), 1; 1, 0] : Matrix (Fin 2) (Fin 2) K₀) 0 0 = 0; simp
-  have h01 : (jMat : GL (Fin 2) K₀) 0 1 = 1 := by
-    show (!![(0 : K₀), 1; 1, 0] : Matrix (Fin 2) (Fin 2) K₀) 0 1 = 1; simp
-  have h10 : (jMat : GL (Fin 2) K₀) 1 0 = 1 := by
-    show (!![(0 : K₀), 1; 1, 0] : Matrix (Fin 2) (Fin 2) K₀) 1 0 = 1; simp
-  have h11 : (jMat : GL (Fin 2) K₀) 1 1 = 0 := by
-    show (!![(0 : K₀), 1; 1, 0] : Matrix (Fin 2) (Fin 2) K₀) 1 1 = 0; simp
-  rw [pmoebius_mk K₀ _ z (moebius_denom_ne_zero_of_mem K₀ hz _), moebius, h10, h11, h00, h01, map_zero, map_one,
-    one_mul, add_zero, zero_mul, zero_add, one_div]
-
 theorem coe_mk_smul (g : GL (Fin 2) K₀) (z : ↥(upperHalfPlane K₀ K)) :
     ((Matrix.ProjGenLinGroup.mk g • z : ↥(upperHalfPlane K₀ K)) : K) = pmoebius K₀ (Matrix.ProjGenLinGroup.mk g) (z : K) :=
   rfl
@@ -312,15 +282,6 @@ theorem isUnit_smul (ϖ₁ : PseudoUniformizer K₀ K) (P : PGL(2, K₀)) {F : �
 theorem inv_smul_apply (ϖ₁ : PseudoUniformizer K₀ K) (P : PGL(2, K₀)) (F : ↥(holRing ϖ₁)) (z : ↥Ω) :
     ((P⁻¹ • F : ↥(holRing ϖ₁)) : ↥Ω → K) z = (F : ↥Ω → K) (P • z) := by
   rw [coe_smul_holRing_apply, inv_inv]
-
-theorem v_sub_eq_one_of_mem_affinoid_zero (ϖ₁ : PseudoUniformizer K₀ K) {u : K} (hu : u ∈ affinoid ϖ₁ 0)
-    (t : K₀) (ht : Valued.v (algebraMap K₀ K t) ≤ 1) : Valued.v (u - algebraMap K₀ K t) = 1 := by
-  rw [mem_affinoid_iff'] at hu
-  refine le_antisymm ?_ (by simpa using hu.2 t)
-  refine (Valuation.map_sub _ _ _).trans (max_le (by simpa using hu.1) ht)
-
-theorem v_le_one_of_mem_affinoid_zero (ϖ₁ : PseudoUniformizer K₀ K) {u : K} (hu : u ∈ affinoid ϖ₁ 0) : Valued.v u ≤ 1 := by
-  rw [mem_affinoid_iff'] at hu; simpa using hu.1
 
 end Analytic
 
@@ -879,8 +840,6 @@ p2m_reactivate "P2MW.S_CerednikDrinfeld_Omega_exists_pairs_v_prod_theta_eq_v_zpo
 namespace EPVcol
 
 variable {G : Type} [Group G] {W : Type} [MulAction G W] {𝒯 : SimpleGraph W} [GraphAction G 𝒯]
-
-theorem zmod2_cases (a : ZMod 2) : a = 0 ∨ a = 1 := by revert a; decide
 
 theorem quotEdge_eq_iff (d d' : 𝒯.Dart) :
     (Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯) = Quotient.mk _ d' ↔ ∃ g : G, g • d' = d := by

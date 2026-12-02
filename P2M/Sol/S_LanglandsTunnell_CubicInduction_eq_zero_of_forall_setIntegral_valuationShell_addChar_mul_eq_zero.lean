@@ -726,15 +726,6 @@ theorem exp_add_one_le_of_exp_lt {e : WithZero (Multiplicative ℤ)} {n : ℤ}
     rw [WithZero.exp_le_exp]
     omega
 
-theorem le_exp_of_lt_exp_add_one {e : WithZero (Multiplicative ℤ)} {n : ℤ}
-    (h : e < WithZero.exp (n + 1)) : e ≤ WithZero.exp n := by
-  rcases eq_or_ne e 0 with rfl | he
-  · exact zero_le'
-  · obtain ⟨m, rfl⟩ : ∃ m : ℤ, e = WithZero.exp m := ⟨_, (WithZero.exp_log he).symm⟩
-    rw [WithZero.exp_lt_exp] at h
-    rw [WithZero.exp_le_exp]
-    omega
-
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
 theorem exists_level (ψv : AddChar (v.adicCompletion ℚ) ℂ) (hψv : ψv ≠ 1)

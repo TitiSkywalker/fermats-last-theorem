@@ -175,15 +175,6 @@ theorem ip_sum_smul_left {ι : Type} (s : Finset ι) (c : ι → ℂ) (f : ι �
 
 end Pairing
 
-theorem convOp_globalPoints_mul {ξL : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ}
-    (φ u : AdelicGL2 (𝓞 L) L → ℂ) (hu : IsLsXiFunction (𝓞 L) L ⊤ ξL u)
-    (γ : GL (Fin 2) L) (x : AdelicGL2 (𝓞 L) L) :
-    convOp L φ u (globalPoints (𝓞 L) L γ * x) = convOp L φ u x := by
-  rw [convOp_apply, rightConv_apply, rightConv_apply]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-  simp only
-  rw [mul_assoc, hu.left_invariant]
-
 end R5CuspPrincipal
 p2m_reactivate "P2MW.S_AutomorphicForm_finsum_setIntegral_convOp_mul_conj_eq_cutTrace_of_orthonormal_principalLevel_of_isFundamentalDomain_slab.R5CuspPrincipal"
 

@@ -17,9 +17,6 @@ variable (R : Type) [CommRing R] (ι : Type) [AddCommGroup ι] [Fintype ι] [Dec
 
 abbrev e (i : ι) : ι → R := Pi.single i 1
 
-lemma e_apply (i j : ι) : e R ι i j = if j = i then 1 else 0 := by
-  simp [Pi.single_apply]
-
 lemma e_mul_e (i j : ι) : e R ι i * e R ι j = if i = j then e R ι i else 0 := by
   ext k
   by_cases h : i = j
@@ -33,10 +30,6 @@ lemma e_mul_e (i j : ι) : e R ι i * e R ι j = if i = j then e R ι i else 0 :
 lemma sum_e : ∑ i, e R ι i = 1 := by
   have := Finset.univ_sum_single (fun _ : ι => (1 : R))
   exact this
-
-lemma sum_smul_e (f : ι → R) : ∑ i, f i • e R ι i = f := by
-  have := Finset.univ_sum_single f
-  simpa [e, ← Pi.single_smul', smul_eq_mul, mul_one] using this
 
 noncomputable def comulLin : (ι → R) →ₗ[R] (ι → R) ⊗[R] (ι → R) :=
   (Pi.basisFun R ι).constr R fun g => ∑ a, e R ι a ⊗ₜ[R] e R ι (g - a)

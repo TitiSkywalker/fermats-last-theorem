@@ -331,11 +331,6 @@ theorem ιB_injective : Function.Injective (ιB ι₀) := fun x y h =>
     simpa using this))
 
 omit [Fact q.Prime] in
-theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb Qb x) = ιC x := by
-  rw [coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (Subsingleton.elim _ _) x
-
-omit [Fact q.Prime] in
 theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
     ιC (intSeriesC ℚ p) = qC F := by
   rw [qC, ← h]

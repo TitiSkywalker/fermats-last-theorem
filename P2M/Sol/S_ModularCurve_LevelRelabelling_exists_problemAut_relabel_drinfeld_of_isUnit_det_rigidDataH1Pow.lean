@@ -138,13 +138,6 @@ theorem map_castHom_of_dvd {n m : ℕ} (h : m ∣ n) (g : Matrix (Fin 2) (Fin 2)
   funext z
   simp
 
-theorem isUnit_det_map_of_dvd {n m : ℕ} (h : m ∣ n) (g : Matrix (Fin 2) (Fin 2) ℤ)
-    (hg : IsUnit (g.map (Int.castRingHom (ZMod n))).det) : IsUnit (g.map (Int.castRingHom (ZMod m))).det := by
-  have key := RingHom.map_det (ZMod.castHom h (ZMod m)) (g.map (Int.castRingHom (ZMod n)))
-  rw [RingHom.mapMatrix_apply] at key
-  rw [← map_castHom_of_dvd h g, ← key]
-  exact hg.map _
-
 theorem isUnit_cast_det_of_isUnit_det_map {m : ℕ} (g : Matrix (Fin 2) (Fin 2) ℤ)
     (hg : IsUnit (g.map (Int.castRingHom (ZMod m))).det) : IsUnit ((g.det : ℤ) : ZMod m) := by
   have key := RingHom.map_det (Int.castRingHom (ZMod m)) g
@@ -271,59 +264,6 @@ def rawRelabel (A : Type) [CommRing A] (q : ℕ) [Fact q.Prime] (ℓg M' : ℕ) 
       refine And.intro hc (Exists.intro hΔ₀ ?_)
       exact IsDrinfeldBasis.zlinComb_zlinComb_of_isUnit_det _
         (GroupLaws.mul_comm_of_isOriginIdentity 𝒢 h𝒢 h𝒢O hVC hCO T _ hΔ₀) q _ _ hB g (hgq A q ℓg M' hℓ hM hL 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 hVC hCO g hg))
-
-theorem curve_rawRelabel (A : Type) [CommRing A] (q : ℕ) [Fact q.Prime] (ℓg M' : ℕ) [NeZero M']
-    (hℓ : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (D : ModularCurve.LevelPData T), ModularCurve.IsGamma1Point W ℓg D →
-        ModularCurve.IsGamma1Point (C • W) ℓg (D.variableChange C))
-    (hM : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (p k : ℕ) (h : Polynomial T), ModularCurve.IsGamma0PowAt W p k h →
-        ModularCurve.IsGamma0PowAt (C • W) p k (ModularCurve.kernelVariableChangeDeg C (ModularCurve.gamma0PowDeg p k) h))
-    (hL : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (d n : ℕ) (h : Polynomial T) (x : T), h ∣ ModularCurve.inLineMulPoly W ℓg n x →
-        ModularCurve.kernelVariableChangeDeg C d h ∣
-          ModularCurve.inLineMulPoly (C • W) ℓg n (((C.u⁻¹ : Tˣ) : T) ^ 2 * (x - C.r)))
-    (𝒢 : GroupLaws A) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
-    (𝒯 : LevelTransport A 𝒢 q) (h𝒯 : 𝒯.IsSectionTransport)
-    (hVC : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve.Projective T) (C : WeierstrassCurve.VariableChange T),
-      ∃ (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (C • W))
-        (_ : HomogeneousIdeal.irrelevant (projModelGradingCR (C • W)) ≤ (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ),
-        IsVariableChangeHom W C φ)
-    (hCO : ∀ (T T' : Type) [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
-      (W : WeierstrassCurve.Projective T),
-      ∃ (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (W.map f.toRingHom))
-        (_ : HomogeneousIdeal.irrelevant (projModelGradingCR (W.map f.toRingHom)) ≤
-          (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ),
-        IsCoefficientHom W f.toRingHom φ)
-    (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : IsUnit (g.map (Int.castRingHom (ZMod q))).det) {T : Type} [CommRing T] [Algebra A T] (x : (rigidDataH1Pow A ℓg M' q hℓ hM hL 𝒢 𝒯).Raw T) :
-    (rawRelabel A q ℓg M' hℓ hM hL 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 hVC hCO g hg x).curve = x.curve := rfl
-
-theorem level_rawRelabel (A : Type) [CommRing A] (q : ℕ) [Fact q.Prime] (ℓg M' : ℕ) [NeZero M']
-    (hℓ : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (D : ModularCurve.LevelPData T), ModularCurve.IsGamma1Point W ℓg D →
-        ModularCurve.IsGamma1Point (C • W) ℓg (D.variableChange C))
-    (hM : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (p k : ℕ) (h : Polynomial T), ModularCurve.IsGamma0PowAt W p k h →
-        ModularCurve.IsGamma0PowAt (C • W) p k (ModularCurve.kernelVariableChangeDeg C (ModularCurve.gamma0PowDeg p k) h))
-    (hL : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (d n : ℕ) (h : Polynomial T) (x : T), h ∣ ModularCurve.inLineMulPoly W ℓg n x →
-        ModularCurve.kernelVariableChangeDeg C d h ∣
-          ModularCurve.inLineMulPoly (C • W) ℓg n (((C.u⁻¹ : Tˣ) : T) ^ 2 * (x - C.r)))
-    (𝒢 : GroupLaws A) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
-    (𝒯 : LevelTransport A 𝒢 q) (h𝒯 : 𝒯.IsSectionTransport)
-    (hVC : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve.Projective T) (C : WeierstrassCurve.VariableChange T),
-      ∃ (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (C • W))
-        (_ : HomogeneousIdeal.irrelevant (projModelGradingCR (C • W)) ≤ (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ),
-        IsVariableChangeHom W C φ)
-    (hCO : ∀ (T T' : Type) [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
-      (W : WeierstrassCurve.Projective T),
-      ∃ (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (W.map f.toRingHom))
-        (_ : HomogeneousIdeal.irrelevant (projModelGradingCR (W.map f.toRingHom)) ≤
-          (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ),
-        IsCoefficientHom W f.toRingHom φ)
-    (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : IsUnit (g.map (Int.castRingHom (ZMod q))).det) {T : Type} [CommRing T] [Algebra A T] (x : (rigidDataH1Pow A ℓg M' q hℓ hM hL 𝒢 𝒯).Raw T) :
-    (rawRelabel A q ℓg M' hℓ hM hL 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 hVC hCO g hg x).level = (x.level.1, (x.level.2.1,
-      RawDrinfeldPair.relabel 𝒢 g x.level.2.2 (isUnit_Δ_pair A q ℓg M' hℓ hM hL 𝒢 h𝒢 h𝒢O 𝒯 h𝒯 hVC hCO g hg x))) := rfl
 
 theorem rawRelabel_act (A : Type) [CommRing A] (q : ℕ) [Fact q.Prime] (ℓg M' : ℕ) [NeZero M']
     (hℓ : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)

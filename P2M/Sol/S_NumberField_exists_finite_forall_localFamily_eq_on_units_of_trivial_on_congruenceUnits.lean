@@ -27,10 +27,6 @@ def O (v : HeightOneSpectrum (𝓞 K)) : Subgroup (v.adicCompletion K)ˣ where
     intro a ha
     exact ⟨ha.2, by rw [inv_inv]; exact ha.1⟩
 
-theorem mem_O {v : HeightOneSpectrum (𝓞 K)} {u : (v.adicCompletion K)ˣ} :
-    u ∈ O K v ↔ (u : v.adicCompletion K) ∈ v.adicCompletionIntegers K ∧
-      ((u⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ v.adicCompletionIntegers K := Iff.rfl
-
 theorem valued_le_one_of_mem_O {v : HeightOneSpectrum (𝓞 K)} {u : (v.adicCompletion K)ˣ} (hu : u ∈ O K v) :
     Valued.v (u : v.adicCompletion K) ≤ 1 :=
   (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp hu.1
@@ -61,8 +57,6 @@ def U (v : HeightOneSpectrum (𝓞 K)) : Subgroup (v.adicCompletion K)ˣ where
 
 theorem mem_U {v : HeightOneSpectrum (𝓞 K)} {u : (v.adicCompletion K)ˣ} :
     u ∈ U K N v ↔ u ∈ O K v ∧ Valued.v ((u : v.adicCompletion K) - 1) ≤ idealBound (𝓞 K) N v := Iff.rfl
-
-theorem U_le_O (v : HeightOneSpectrum (𝓞 K)) : U K N v ≤ O K v := fun _ h => h.1
 
 def U' (v : HeightOneSpectrum (𝓞 K)) : Subgroup (O K v) := (U K N v).subgroupOf (O K v)
 

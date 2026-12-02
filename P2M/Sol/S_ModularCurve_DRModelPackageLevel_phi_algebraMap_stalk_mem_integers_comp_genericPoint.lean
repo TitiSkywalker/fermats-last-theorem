@@ -88,9 +88,6 @@ theorem mem_valSub_iff (x : K) : x ∈ valSub D K ↔ x ∈ Set.range (algebraMa
   show x ∈ (algebraMap D K).range ↔ _
   rw [RingHom.mem_range, Set.mem_range]
 
-theorem coe_valSub : ((valSub D K : ValuationSubring K) : Set K) = Set.range (algebraMap D K) :=
-  Set.ext (mem_valSub_iff D K)
-
 theorem algebraMap_mem_valSub (d : D) : algebraMap D K d ∈ valSub D K := (mem_valSub_iff D K _).mpr ⟨d, rfl⟩
 
 variable {D} in
@@ -369,14 +366,6 @@ theorem thetaO_mem_range (ξ : ↥(pullback (DRLevel.toBase N₀ q) (Spec.map (C
   show ((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.germ ⊤ ξ trivial ≫ (pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalkSpecializes _).hom _ =
     ((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.germ ⊤ x trivial ≫ (pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalkSpecializes _).hom _
   rw [TopCat.Presheaf.germ_stalkSpecializes, TopCat.Presheaf.germ_stalkSpecializes]
-
-theorem range_algebraMap_stalk_subset_of_specializes {ξ y : ↥(pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO)))} (h : ξ ⤳ y) :
-    Set.range (algebraMap ((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalk y) ↥((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).functionField)) ⊆
-      Set.range (algebraMap ((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalk ξ) ↥((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).functionField)) := by
-  rintro _ ⟨s, rfl⟩
-  refine ⟨((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalkSpecializes h).hom s, ?_⟩
-  show ((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalkSpecializes h ≫ (pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalkSpecializes _).hom s = ((pullback (DRLevel.toBase N₀ q) (Spec.map (CommRingCat.ofHom ρO))).presheaf.stalkSpecializes _).hom s
-  rw [TopCat.Presheaf.stalkSpecializes_comp]
 
 end Feed
 

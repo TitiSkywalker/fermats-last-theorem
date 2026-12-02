@@ -31,15 +31,6 @@ lemma map_congr {M : X.Modules} {U V : X.Opens} (i j : V ⟶ U) (s : Γ(M, U)) :
     M.presheaf.map i.op s = M.presheaf.map j.op s := by
   rw [Subsingleton.elim i j]
 
-lemma rmap_map {U V V' : X.Opens} (i : V ⟶ U) (j : V' ⟶ V) (g : Γ(X, U)) :
-    X.presheaf.map j.op (X.presheaf.map i.op g) = X.presheaf.map (j ≫ i).op g := by
-  rw [← CategoryTheory.comp_apply, ← X.presheaf.map_comp]
-  rfl
-
-lemma rmap_congr {U V : X.Opens} (i j : V ⟶ U) (g : Γ(X, U)) :
-    X.presheaf.map i.op g = X.presheaf.map j.op g := by
-  rw [Subsingleton.elim i j]
-
 noncomputable def shf (M : X.Modules) : TopCat.Sheaf Ab X.carrier := ⟨M.presheaf, M.isSheaf⟩
 
 lemma map_smul_frame {M : X.Modules} {O W W' : X.Opens} (hWO : W ≤ O) (hW'W : W' ≤ W) (e : Γ(M, O))

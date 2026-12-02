@@ -17,8 +17,6 @@ namespace Ws23K7kit
 
 open LanglandsTunnell.Converse.ArchR Set
 
-theorem Gc_def : (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) = fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := rfl
-
 theorem deriv_Gc (η : ℝ) :
     deriv (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) η = -(2 * Real.pi * η) * (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := by
   have h1 : HasDerivAt (fun y : ℝ => -(Real.pi * y ^ 2)) (-(Real.pi * (2 * η))) η := by
@@ -136,54 +134,6 @@ theorem x_moment0 (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) :
   have key : ∫ x, f x = ((|y₁| : ℝ) : ℂ) * (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) := by
     rw [hsub]; push_cast; field_simp
   rw [show (∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x)) = ∫ x, f x from rfl, key, hξ, mul_pow, sq_abs]
-
-theorem x_moment_major (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) (y₂ : ℝ) :
-    ∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) *
-        ((((1 / y₁ + 1 / y₂ : ℝ) : ℂ)) + Complex.I * (((x / y₁ : ℝ) : ℂ))) * psi (c * x) =
-      ((|y₁| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) * (((1 / y₁ + 1 / y₂ - c * y₁ : ℝ)) : ℂ) := by
-
-  have hsplit : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) *
-        ((((1 / y₁ + 1 / y₂ : ℝ) : ℂ)) + Complex.I * (((x / y₁ : ℝ) : ℂ))) * psi (c * x) =
-      (((1 / y₁ : ℝ)) : ℂ) * ((Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x)) +
-      (((1 / y₂ : ℝ)) : ℂ) * ((Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x)) := by
-    intro x; push_cast; ring
-  have hb : 0 < Real.pi / y₁ ^ 2 := by positivity
-  have hpsi_norm : ∀ x : ℝ, ‖psi (c * x)‖ = 1 := by
-    intro x
-    rw [psi, Complex.norm_exp]
-    have : (2 * (Real.pi : ℂ) * Complex.I * (((c * x : ℝ)) : ℂ)).re = 0 := by
-      simp [Complex.mul_re, Complex.mul_im]
-    rw [this, Real.exp_zero]
-  have hpsi_cont : Continuous fun x : ℝ => psi (c * x) := by
-    have : (fun x : ℝ => psi (c * x)) = fun x : ℝ => Complex.exp (2 * Real.pi * Complex.I * (((c * x : ℝ)) : ℂ)) := by
-      funext x; rw [psi]
-    rw [this]; fun_prop
-  have hG : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℝ) = Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := by
-    intro x; congr 1; ring
-  have hint0 : Integrable (fun x : ℝ => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x)) := by
-    refine Integrable.mono' (integrable_exp_neg_mul_sq hb) ?_ (ae_of_all _ fun x => ?_)
-    · exact ((Complex.continuous_ofReal.comp (by fun_prop)).mul hpsi_cont).aestronglyMeasurable
-    · rw [norm_mul, hpsi_norm, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _), hG]
-  have hint1 : Integrable (fun x : ℝ => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x)) := by
-    refine Integrable.mono' ((integrable_exp_neg_mul_sq hb).add (integrable_mul_exp_neg_mul_sq hb).norm) ?_ (ae_of_all _ fun x => ?_)
-    · exact (((Complex.continuous_ofReal.comp (by fun_prop)).mul (by fun_prop)).mul hpsi_cont).aestronglyMeasurable
-    · simp only [Pi.add_apply]
-      rw [norm_mul, norm_mul, hpsi_norm, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _), hG,
-        Real.norm_eq_abs, abs_mul, abs_of_nonneg (Real.exp_nonneg _)]
-      have h1x : ‖(1 : ℂ) + Complex.I * (x : ℂ)‖ ≤ 1 + |x| := by
-        calc ‖(1 : ℂ) + Complex.I * (x : ℂ)‖ ≤ ‖(1 : ℂ)‖ + ‖Complex.I * (x : ℂ)‖ := norm_add_le _ _
-          _ = 1 + |x| := by rw [norm_one, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
-      have hE : 0 ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := Real.exp_nonneg _
-      calc Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * ‖(1 : ℂ) + Complex.I * (x : ℂ)‖
-          ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * (1 + |x|) := mul_le_mul_of_nonneg_left h1x hE
-        _ = Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) + |x| * Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := by ring
-  simp_rw [hsplit]
-  rw [integral_add (hint1.const_mul _) (hint0.const_mul _), integral_const_mul, integral_const_mul,
-    x_moment c hy₁, x_moment0 c hy₁]
-  have h1 : ((y₁ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₁
-  push_cast
-  field_simp
-  ring
 
 end Ws25K7majx
 

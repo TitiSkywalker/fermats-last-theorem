@@ -50,9 +50,6 @@ theorem qCoeff_sum {ι : Type*} (s : Finset ι) (f : ι → CuspForm Γ₁(L) k)
     qCoeff (⇑(∑ i ∈ s, f i)) n = ∑ i ∈ s, qCoeff (⇑(f i)) n := by
   rw [← qCoeffLin_apply, map_sum]; rfl
 
-theorem qCoeff_zero' (n : ℕ) : qCoeff (⇑(0 : CuspForm Γ₁(L) k)) n = 0 := by
-  rw [← qCoeffLin_apply, map_zero]
-
 theorem hasNebentypus_zero (ε : DirichletCharacter ℂ L) :
     CuspForm.HasNebentypus ε (0 : CuspForm Γ₁(L) k) := by
   intro γ _ τ

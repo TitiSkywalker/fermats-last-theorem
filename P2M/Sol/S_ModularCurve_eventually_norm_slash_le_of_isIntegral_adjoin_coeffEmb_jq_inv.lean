@@ -81,21 +81,6 @@ theorem ψ_injective : Function.Injective ψ := by
 theorem ψ_eq_zero_iff (f : 𝒩) : ψ f = 0 ↔ f = 0 :=
   ⟨fun h => ψ_injective (by rw [h, map_zero]), fun h => by rw [h, map_zero]⟩
 
-def toC : 𝒩 →ₐ[ℂ] (ℂ → ℂ) where
-  toFun f := (f : ℍ → ℂ) ∘ ofComplex
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-  commutes' _ := rfl
-
-theorem toC_apply (f : 𝒩) : toC f = (f : ℍ → ℂ) ∘ ofComplex := rfl
-
-theorem analyticAt_toC (f : 𝒩) (τ : ℍ) : AnalyticAt ℂ (toC f) (τ : ℂ) := by
-  have hd : DifferentiableOn ℂ ((f : ℍ → ℂ) ∘ ofComplex) {z : ℂ | 0 < z.im} :=
-    UpperHalfPlane.mdifferentiable_iff.mp f.2.2.1
-  exact hd.analyticAt ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds τ.im_pos)
-
 theorem nice_of_modularForm {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : Nice (f : ℍ → ℂ) := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Subgroup.isCusp_of_mem_strictPeriods one_pos h1⟩
@@ -122,12 +107,7 @@ def 𝔟 : 𝒩 := ofMF ModularForm.E₆ one_mem_strictPeriods_SL
 def 𝔡 : 𝒩 := ofMF CuspForm.discriminant one_mem_strictPeriods_SL
 
 theorem ψ𝔞 : ψ 𝔞 = HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (ModularForm.E₄ : ℍ → ℂ)) := rfl
-theorem ψ𝔟 : ψ 𝔟 = HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (ModularForm.E₆ : ℍ → ℂ)) := rfl
 theorem ψ𝔡 : ψ 𝔡 = HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 ModularForm.discriminant) := rfl
-theorem toC𝔡_apply (τ : ℍ) : toC 𝔡 (τ : ℂ) = ModularForm.discriminant τ := by
-  change ModularForm.discriminant (ofComplex (τ : ℂ)) = _
-  rw [ofComplex_apply]
-
 theorem coeff_one_mul (φ χ : PowerSeries ℂ) :
     PowerSeries.coeff 1 (φ * χ) = PowerSeries.coeff 0 φ * PowerSeries.coeff 1 χ +
       PowerSeries.coeff 1 φ * PowerSeries.coeff 0 χ := by
@@ -151,11 +131,6 @@ theorem qB1 : PowerSeries.coeff 1 (qExpansion 1 (ModularForm.E₆ : ℍ → ℂ)
   have h := ModularForm.levelOne_weight_six_qCoeff_one ModularForm.E₆
   simp only [ModularFormClass.qCoeff] at h
   rw [h, qB0, mul_one]
-theorem qD1 : PowerSeries.coeff 1 (qExpansion 1 ModularForm.discriminant) = 1 := by
-  rw [ModularCurve.qExpansion_discriminant_eq_map_X_mul_dedekindEtaUnit, PowerSeries.coeff_map,
-    PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_zero_eq_constantCoeff_apply,
-    ModularCurve.constantCoeff_dedekindEtaUnit, map_one]
-
 theorem A_cube_sub_B_sq : ψ 𝔞 ^ 3 - ψ 𝔟 ^ 2 = 1728 * ψ 𝔡 := by
   let T : ModularForm 𝒮ℒ 12 := ModularForm.E₄.mul (ModularForm.E₄.mul ModularForm.E₄)
   let U : ModularForm 𝒮ℒ 12 := ModularForm.E₆.mul ModularForm.E₆
@@ -210,81 +185,6 @@ theorem J_sub_mul_D : (coeffEmb ℂ jq - algebraMap ℂ (LaurentSeries ℂ) 1728
   rw [map_ofNat, sub_mul, J_mul_D]
   have := A_cube_sub_B_sq
   linear_combination this
-
-theorem le_analyticOrderAt_sum {ι : Type*} (s : Finset ι) (F : ι → ℂ → ℂ) (z : ℂ) (b : ℕ∞)
-    (h : ∀ i ∈ s, b ≤ analyticOrderAt (F i) z) : b ≤ analyticOrderAt (∑ i ∈ s, F i) z := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    rw [Finset.sum_empty, analyticOrderAt_eq_top.mpr (by simp)]
-    exact le_top
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    refine le_trans ?_ le_analyticOrderAt_add
-    exact le_min (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem order_le_of_identity {p q d : ℂ → ℂ} {n m : ℕ} {C : ℕ → ℂ → ℂ} {z : ℂ}
-    (hp : AnalyticAt ℂ p z) (hq : AnalyticAt ℂ q z) (hd : AnalyticAt ℂ d z)
-    (hC : ∀ i ∈ Finset.range n, AnalyticAt ℂ (C i) z) (hd0 : d z ≠ 0)
-    (hid : p ^ (6 * n) * d ^ m + ∑ i ∈ Finset.range n, C i * (p ^ (6 * i) * (q ^ 6 * d) ^ (n - i)) = 0) :
-    analyticOrderAt q z ≤ analyticOrderAt p z := by
-  by_contra hlt'
-  have hlt := not_le.mp hlt'
-  obtain ⟨k, hk⟩ : ∃ k : ℕ, (k : ℕ∞) = analyticOrderAt p z :=
-    ENat.ne_top_iff_exists.mp (ne_top_of_lt hlt)
-  have hd_ord : analyticOrderAt d z = 0 := hd.analyticOrderAt_eq_zero.mpr hd0
-
-  have hL : analyticOrderAt (p ^ (6 * n) * d ^ m) z = ((6 * n * k : ℕ) : ℕ∞) := by
-    rw [analyticOrderAt_mul (hp.pow _) (hd.pow _), analyticOrderAt_pow hp, analyticOrderAt_pow hd,
-      ← hk, hd_ord]
-    simp only [nsmul_eq_mul, smul_zero, add_zero]
-    push_cast
-    ring
-
-  have hq_ord : ((k + 1 : ℕ) : ℕ∞) ≤ analyticOrderAt q z := by
-    rw [← hk] at hlt
-    have := Order.add_one_le_of_lt hlt
-    exact_mod_cast this
-
-  have hR : ∀ i ∈ Finset.range n, ((6 * n * k + 6 : ℕ) : ℕ∞) ≤
-      analyticOrderAt (C i * (p ^ (6 * i) * (q ^ 6 * d) ^ (n - i))) z := by
-    intro i hi
-    have hin : i < n := Finset.mem_range.mp hi
-    have hqd : AnalyticAt ℂ (q ^ 6 * d) z := (hq.pow _).mul hd
-    rw [analyticOrderAt_mul (hC i hi) ((hp.pow _).mul (hqd.pow _)),
-      analyticOrderAt_mul (hp.pow _) (hqd.pow _), analyticOrderAt_pow hp, analyticOrderAt_pow hqd,
-      analyticOrderAt_mul (hq.pow _) hd, analyticOrderAt_pow hq, hd_ord, ← hk, add_zero]
-    have h1 : ((6 * (n - i) * (k + 1) : ℕ) : ℕ∞) ≤ (n - i) • (6 • analyticOrderAt q z) := by
-      have : (n - i) • (6 • (((k + 1 : ℕ)) : ℕ∞)) ≤ (n - i) • (6 • analyticOrderAt q z) :=
-        nsmul_le_nsmul_right (nsmul_le_nsmul_right hq_ord 6) (n - i)
-      refine le_trans (le_of_eq ?_) this
-      simp only [nsmul_eq_mul]
-      push_cast
-      ring
-    have h2 : ((6 * n * k + 6 : ℕ) : ℕ∞) ≤ ((6 * i) • (k : ℕ∞)) + ((6 * (n - i) * (k + 1) : ℕ) : ℕ∞) := by
-      have e : ((6 * i) • (k : ℕ∞)) + ((6 * (n - i) * (k + 1) : ℕ) : ℕ∞) =
-          ((6 * i * k + 6 * (n - i) * (k + 1) : ℕ) : ℕ∞) := by
-        simp only [nsmul_eq_mul]
-        push_cast
-        ring
-      rw [e]
-      exact_mod_cast (show 6 * n * k + 6 ≤ 6 * i * k + 6 * (n - i) * (k + 1) by
-        obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_lt hin
-        rw [show i + j + 1 - i = j + 1 by omega]
-        nlinarith)
-    calc ((6 * n * k + 6 : ℕ) : ℕ∞)
-        ≤ (6 * i) • (k : ℕ∞) + ((6 * (n - i) * (k + 1) : ℕ) : ℕ∞) := h2
-      _ ≤ (6 * i) • (k : ℕ∞) + (n - i) • (6 • analyticOrderAt q z) := add_le_add le_rfl h1
-      _ ≤ analyticOrderAt (C i) z + ((6 * i) • (k : ℕ∞) + (n - i) • (6 • analyticOrderAt q z)) :=
-          self_le_add_left _ _
-  have hsum := le_analyticOrderAt_sum (Finset.range n) _ z _ hR
-  have heq : p ^ (6 * n) * d ^ m = -(∑ i ∈ Finset.range n, C i * (p ^ (6 * i) * (q ^ 6 * d) ^ (n - i))) :=
-    eq_neg_of_add_eq_zero_left hid
-  have : ((6 * n * k + 6 : ℕ) : ℕ∞) ≤ ((6 * n * k : ℕ) : ℕ∞) := by
-    rw [← hL, heq, analyticOrderAt_neg]
-    exact hsum
-  have := ENat.coe_le_coe.mp this
-  omega
 
 end ANb
 p2m_reactivate "P2MW.S_ModularCurve_eventually_norm_slash_le_of_isIntegral_adjoin_coeffEmb_jq_inv.ANb"

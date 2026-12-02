@@ -66,8 +66,6 @@ theorem contDiff_det_of : ContDiff ℝ (⊤ : ℕ∞) (fun e : Fin 2 → Fin 2 �
 
 def sg (g : Matrix (Fin 2) (Fin 2) ℝ) : ℂ := ((SignType.sign g.det : ℝ) : ℂ)
 
-theorem sg_apply (g : Matrix (Fin 2) (Fin 2) ℝ) : sg g = ((SignType.sign g.det : ℝ) : ℂ) := rfl
-
 theorem sg_mul_of_det_eq_one {h : Matrix (Fin 2) (Fin 2) ℝ} (hh : h.det = 1) (g : Matrix (Fin 2) (Fin 2) ℝ) :
     sg (h * g) = sg g := by
   simp only [sg, Matrix.det_mul, hh, one_mul]

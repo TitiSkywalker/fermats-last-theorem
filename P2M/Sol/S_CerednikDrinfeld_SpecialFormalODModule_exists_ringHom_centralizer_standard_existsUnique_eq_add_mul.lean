@@ -277,11 +277,7 @@ def A : 𝕆 →+* S j where
     refine congrArg (Mx j) (mx_ext j ?_ ?_ ?_ ?_) <;>
       simp only [diag, Fin.isValue, ↓reduceIte, one_ne_zero, zero_ne_one, add_zero]
 
-theorem A_val (a : 𝕆) : (A j a : EF j) = A₀ j a := rfl
-
 def Ψ : S j := ⟨Ψ₀ j, Ψ₀_mem j⟩
-
-theorem Ψ_val : (Ψ j : EF j) = Ψ₀ j := rfl
 
 theorem Ψ_mul_Ψ : Ψ j * Ψ j = A j ((p : 𝕆) ^ 2) := by
   apply Subtype.ext

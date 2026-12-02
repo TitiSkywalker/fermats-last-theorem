@@ -242,41 +242,15 @@ theorem isSeparable_jqNModC (hNK : (N : K) ≠ 0) :
     rw [Polynomial.aeval_def, ← Polynomial.eval_map, hmap, eval_slice]; exact ev_jq data K
   exact hsep.of_dvd (minpoly.dvd E _ h0)
 
-theorem isIntegral_jqNModC {N : ℕ} [NeZero N] (data : ModularPolynomialData N) :
-    IsIntegral (IntermediateField.adjoin K {jqModC K}) (jqNModC K N) := by
-  set E := IntermediateField.adjoin K {jqModC K}
-  let jE : E := ⟨jqModC K, IntermediateField.mem_adjoin_simple_self K (jqModC K)⟩
-  refine ⟨slice data.Φ jE, slice_monic data.monic _, ?_⟩
-  rw [← Polynomial.aeval_def, Polynomial.aeval_def, ← Polynomial.eval_map, slice_map, eval_slice]
-  exact ev_jq data K
-
 end noroot
 
 section cor
 variable (K : Type*) [Field K]
 
-theorem modularFunctionFieldC_mul_char_eq {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ] {N : ℕ} [hN : Fact N.Prime] (hNℓ : N ≠ ℓ)
-    (data : ModularPolynomialData N) (hsymm : EvalSymm data.Φ) :
-    modularFunctionFieldC K (N * ℓ) = modularFunctionFieldC K N := by
-  have hNK : (N : K) ≠ 0 := fun h => hNℓ
-    (((Nat.prime_dvd_prime_iff_eq (Fact.out : ℓ.Prime) hN.out).mp ((CharP.cast_eq_zero_iff K ℓ N).mp h)).symm)
-  exact modularFunctionFieldC_mul_eq_of_isSeparable K N (isSeparable_jqNModC K data hsymm hNK)
-
 theorem isSeparable_jqNModC_of_family (hΦ : ModularPolynomialFamily) {N : ℕ} [hN : Fact N.Prime] (hNK : (N : K) ≠ 0) :
     IsSeparable (IntermediateField.adjoin K {jqModC K}) (jqNModC K N) := by
   obtain ⟨data, hsymm⟩ := hΦ N hN.out
   exact isSeparable_jqNModC K data hsymm hNK
-
-theorem isIntegral_jqNModC_of_family (hΦ : ModularPolynomialFamily) {N : ℕ} [hN : Fact N.Prime] :
-    IsIntegral (IntermediateField.adjoin K {jqModC K}) (jqNModC K N) := by
-  obtain ⟨data, -⟩ := hΦ N hN.out
-  exact isIntegral_jqNModC K data
-
-theorem modularFunctionFieldC_mul_char_eq_of_family (hΦ : ModularPolynomialFamily) {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
-    {N : ℕ} [hN : Fact N.Prime] (hNℓ : N ≠ ℓ) :
-    modularFunctionFieldC K (N * ℓ) = modularFunctionFieldC K N := by
-  obtain ⟨data, hsymm⟩ := hΦ N hN.out
-  exact modularFunctionFieldC_mul_char_eq K hNℓ data hsymm
 
 end cor
 

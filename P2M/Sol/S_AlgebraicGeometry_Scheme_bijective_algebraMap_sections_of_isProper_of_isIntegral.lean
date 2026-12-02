@@ -42,9 +42,6 @@ def toCochain :
   letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom π M ⊤
   LinearMap.pi fun s => (OModulePresheaf.ofModules π M).res (le_top : K.inter s ≤ ⊤)
 
-theorem toCochain_apply (x : Γ(M, ⊤)) (s : K.Idx 0) :
-    toCochain π M K x s = M.presheaf.map (homOfLE (le_top : K.inter s ≤ ⊤)).op x := rfl
-
 theorem toCochain_apply' (x : Γ(M, ⊤)) (s : K.Idx 0) :
     toCochain π M K x s = (OModulePresheaf.ofModules π M).res (le_top : K.inter s ≤ ⊤)
       (show (OModulePresheaf.ofModules π M).obj ⊤ from x) := rfl

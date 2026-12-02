@@ -218,8 +218,6 @@ theorem cc_sq_mul (z : L) : cc F w z * cc F w z * (1 + z * cj F w z) = 1 := by
     rw [← mul_inv, Real.mul_self_sqrt hpos.le, inv_mul_cancel₀ hpos.ne']
   exact_mod_cast hr
 
-theorem cj_mul_comm (z : L) : cj F w z * z = z * cj F w z := mul_comm _ _
-
 theorem ka_mul_kaInv (z : L) : ka F w z * kaInv F w z = 1 := by
   have h := cc_sq_mul F w z
   unfold ka kaInv
@@ -369,7 +367,6 @@ theorem kMatInv_mul_kMat (x : AdeleRing (𝓞 F) F) : kMatInv F x * kMat F x = 1
 def kappa (x : AdeleRing (𝓞 F) F) : AdelicGL2 (𝓞 F) F :=
   ⟨kMat F x, kMatInv F x, kMat_mul_kMatInv F x, kMatInv_mul_kMat F x⟩
 
-theorem coe_kappa (x : AdeleRing (𝓞 F) F) : ((kappa F x : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) = kMat F x := rfl
 theorem coe_kappa_inv (x : AdeleRing (𝓞 F) F) :
     (((kappa F x)⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) = kMatInv F x := rfl
 

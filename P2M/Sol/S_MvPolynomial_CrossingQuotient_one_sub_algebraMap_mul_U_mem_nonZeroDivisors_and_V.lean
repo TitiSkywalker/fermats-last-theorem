@@ -58,8 +58,6 @@ noncomputable def φ₂ : CrossingQuotient W t →ₐ[W] W[T;T⁻¹] :=
     rw [map_mul, aeval_gen₂_rel, mul_zero])
 
 theorem φ₁_mk (p : MvPolynomial (Fin 2) W) : φ₁ t (mk t p) = aeval (gen₁ t) p := rfl
-theorem φ₂_mk (p : MvPolynomial (Fin 2) W) : φ₂ t (mk t p) = aeval (gen₂ t) p := rfl
-
 theorem φ₁_monomial (n : ℤ) :
     φ₁ t (monomial t n) = LaurentPolynomial.C (t ^ (-n).toNat) * LaurentPolynomial.T n := by
   rcases le_or_gt 0 n with h | h
@@ -153,39 +151,11 @@ theorem one_sub_C_mul_T_one_mem (a : W) :
     rw [map_sub, map_one, map_mul, LaurentPolynomial.invert_T, neg_neg, LaurentPolynomial.invert_C]
   rwa [h2] at h
 
-theorem C_mul_T_mem (ht : t ∈ nonZeroDivisors W) (n : ℤ) :
-    (LaurentPolynomial.C t * LaurentPolynomial.T n : W[T;T⁻¹]) ∈ nonZeroDivisors W[T;T⁻¹] := by
-  refine mul_mem ?_ (LaurentPolynomial.isUnit_T n).mem_nonZeroDivisors
-  rw [mem_nonZeroDivisors_iff_right]
-  intro f hf
-
-  apply AddMonoidAlgebra.coeff_injective
-  apply Finsupp.ext
-  intro m
-  have := AddMonoidAlgebra.coeff_mul_single_zero f t m
-  rw [LaurentPolynomial.single_eq_C] at this
-  change (f * LaurentPolynomial.C t : W[T;T⁻¹]).coeff m = f.coeff m * t at this
-  rw [hf, AddMonoidAlgebra.coeff_zero, Finsupp.zero_apply] at this
-  exact ((mul_right_mem_nonZeroDivisors_eq_zero_iff ht).mp this.symm)
-
 theorem φ₁_U : φ₁ t (U t) = LaurentPolynomial.T 1 := by
   rw [show U t = mk t (X 0) from rfl, φ₁_mk, aeval_X, gen₁_zero]
 
 theorem φ₁_V : φ₁ t (V t) = LaurentPolynomial.C t * LaurentPolynomial.T (-1) := by
   rw [show V t = mk t (X 1) from rfl, φ₁_mk, aeval_X, gen₁_one]
-
-theorem N1 (ht : t ∈ nonZeroDivisors W) :
-    U t ∈ nonZeroDivisors (CrossingQuotient W t) ∧ V t ∈ nonZeroDivisors (CrossingQuotient W t) := by
-  refine ⟨mem_nonZeroDivisors_of_injective (φ₁ t : CrossingQuotient W t →+* W[T;T⁻¹])
-      (φ₁_injective_of_mem t ht) ?_,
-    mem_nonZeroDivisors_of_injective (φ₁ t : CrossingQuotient W t →+* W[T;T⁻¹])
-      (φ₁_injective_of_mem t ht) ?_⟩
-  · change φ₁ t (U t) ∈ _
-    rw [φ₁_U]
-    exact (LaurentPolynomial.isUnit_T 1).mem_nonZeroDivisors
-  · change φ₁ t (V t) ∈ _
-    rw [φ₁_V]
-    exact C_mul_T_mem t ht (-1)
 
 theorem N2 (ht : t ∈ nonZeroDivisors W) (w : W) :
     1 - algebraMap W (CrossingQuotient W t) w * U t ∈ nonZeroDivisors (CrossingQuotient W t) ∧

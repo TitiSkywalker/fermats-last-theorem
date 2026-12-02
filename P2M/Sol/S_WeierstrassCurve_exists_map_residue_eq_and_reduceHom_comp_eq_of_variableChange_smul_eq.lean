@@ -193,27 +193,11 @@ noncomputable def vcInvHom : W.Point →+ (C • W).toAffine.Point where
 @[scoped simp] theorem vcHom_apply (P : (C • W).toAffine.Point) : vcHom C W P = vcFun C W P := rfl
 @[scoped simp] theorem vcInvHom_apply (P : W.Point) : vcInvHom C W P = vcInvFun C W P := rfl
 
-theorem vcHom_comp_vcInvHom : (vcHom C W).comp (vcInvHom C W) = AddMonoidHom.id _ := by
-  ext P
-  exact vcFun_rightInverse (C := C) (W := W) P
-
-theorem vcInvHom_comp_vcHom : (vcInvHom C W).comp (vcHom C W) = AddMonoidHom.id _ := by
-  ext P
-  exact vcFun_leftInverse (C := C) (W := W) P
-
 omit [DecidableEq K] in
 theorem vcInvFun_some' {x y : K} (h : W.Nonsingular x y) :
     vcInvFun C W (.some x y h) = .some (vcXInv C x) (vcYInv C x y)
       ((nonsingular_variableChange_iff (vcXInv C x) (vcYInv C x y)).mpr
         (by rwa [vcX_vcXInv, vcY_vcYInv])) := rfl
-
-omit [DecidableEq K] in
-theorem vcFun_some' {x y : K} (h : (C • W).toAffine.Nonsingular x y) :
-    vcFun C W (.some x y h) = .some (vcX C x) (vcY C x y)
-      ((nonsingular_variableChange_iff x y).mp h) := rfl
-
-theorem equivOfVariableChangeEq_rfl :
-    equivOfVariableChangeEq (rfl : C • W = C • W) = variableChangeEquiv C W := rfl
 
 theorem equivOfVariableChangeEq_rfl_symm_apply (P : W.Point) :
     (equivOfVariableChangeEq (rfl : C • W = C • W)).symm P = vcInvFun C W P := rfl
@@ -338,8 +322,6 @@ theorem theta_comp_theta' {X₂ : WeierstrassCurve K} (h : C • X = X₂) :
   ext P
   simp [theta, theta']
   exact vcFun_leftInverse (C := C) (W := X) P
-
-theorem theta_zero {X₂ : WeierstrassCurve K} (h : C • X = X₂) : theta C h 0 = 0 := map_zero _
 
 theorem theta_some {X₂ : WeierstrassCurve K} (h : C • X = X₂) {x y : K}
     (hxy : X.toAffine.Nonsingular x y) :

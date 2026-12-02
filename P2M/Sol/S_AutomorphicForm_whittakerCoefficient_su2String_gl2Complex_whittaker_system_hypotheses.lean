@@ -31,107 +31,10 @@ open NumberField.TateGlobal NumberField.AdeleRing NumberField.InfinitePlace.Comp
 
 variable {K : Type} [Field K] [NumberField K]
 
-abbrev eC {w : InfinitePlace K} (hw : w.IsComplex) : w.Completion ≃+* ℂ := ringEquivComplexOfIsComplex hw
-
-def iotaW {w : InfinitePlace K} (hw : w.IsComplex) : ℂˣ →* (AdeleRing (𝓞 K) K)ˣ :=
-  (archUnitHom w).comp (Units.map (eC hw).symm.toRingHom.toMonoidHom)
-
-def bprime (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K)ˣ :=
-  b * (archUnitHom w (infiniteUnitsComponent (𝓞 K) K w b))⁻¹
-
-def g0 (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) : AdelicGL2 (𝓞 K) K := diagOne (bprime w b)
-
 abbrev W (D : Set (AdelicGL2 (𝓞 K) K)) (φ : AdelicGL2 (𝓞 K) K → ℂ) (g : AdelicGL2 (𝓞 K) K) : ℂ :=
   whittakerCoefficient K (productionPinsOf K D
     (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
     (NumberField.StandardAddChar.stdAddChar K) φ 1 g
-
-def Fstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (h : GL (Fin 2) ℂ) : ℂ :=
-  W D (x p) (g0 w b * archComplexGLAt hw h)
-
-def DFstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (d : ArchDirComplex) (h : GL (Fin 2) ℂ) : ℂ :=
-  W D (archDerivAtComplex hw d (x p)) (g0 w b * archComplexGLAt hw h)
-
-def DDstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (d' d : ArchDirComplex) (h : GL (Fin 2) ℂ) : ℂ :=
-  W D (archDerivAtComplex hw d' (archDerivAtComplex hw d (x p))) (g0 w b * archComplexGLAt hw h)
-
-def fstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (m : ℕ) (y : ℝ) : ℂ :=
-  if hm : m < n + 1 then Fstr D hw b x ⟨m, hm⟩ (splitTorusGL2Complex ((Real.log y / 2 : ℝ) : ℂ)) else 0
-
-theorem bprime_fst_self (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) :
-    ((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w = 1 := by
-  classical
-  have hne : ((b : AdeleRing (𝓞 K) K)).1 w ≠ 0 := by
-    intro h
-    have h1 : (((b * b⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 w = 1 := by rw [mul_inv_cancel]; rfl
-    have : (((b * b⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 w =
-        ((b : AdeleRing (𝓞 K) K)).1 w * (((b⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 w := rfl
-    rw [this, h, zero_mul] at h1; exact zero_ne_one h1
-  rw [bprime]
-  show ((b : AdeleRing (𝓞 K) K)).1 w * ((((archUnitHom w (infiniteUnitsComponent (𝓞 K) K w b))⁻¹ : (AdeleRing (𝓞 K) K)ˣ) :
-    AdeleRing (𝓞 K) K)).1 w = 1
-  rw [← map_inv, archUnitHom_apply]
-  show ((b : AdeleRing (𝓞 K) K)).1 w * Function.update (1 : InfiniteAdeleRing K) w _ w = 1
-  rw [Function.update_self]
-  show ((b : AdeleRing (𝓞 K) K)).1 w * (((infiniteUnitsComponent (𝓞 K) K w b)⁻¹ : (w.Completion)ˣ) : w.Completion) = 1
-  rw [← map_inv]
-  show ((b : AdeleRing (𝓞 K) K)).1 w * (((b⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 w = 1
-  have : (((b * b⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).1 w = 1 := by rw [mul_inv_cancel]; rfl
-  exact this
-
-theorem bprime_fst_of_ne {w w' : InfinitePlace K} (hne : w' ≠ w) (b : (AdeleRing (𝓞 K) K)ˣ) :
-    ((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w' = ((b : AdeleRing (𝓞 K) K)).1 w' := by
-  classical
-  rw [bprime]
-  show ((b : AdeleRing (𝓞 K) K)).1 w' * ((((archUnitHom w (infiniteUnitsComponent (𝓞 K) K w b))⁻¹ : (AdeleRing (𝓞 K) K)ˣ) :
-    AdeleRing (𝓞 K) K)).1 w' = _
-  rw [← map_inv, archUnitHom_apply]
-  show ((b : AdeleRing (𝓞 K) K)).1 w' * Function.update (1 : InfiniteAdeleRing K) w _ w' = _
-  rw [Function.update_of_ne hne]
-  show ((b : AdeleRing (𝓞 K) K)).1 w' * 1 = _
-  rw [mul_one]
-
-theorem bprime_snd (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) :
-    ((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = ((b : AdeleRing (𝓞 K) K)).2 := by
-  rw [bprime]
-  show ((b : AdeleRing (𝓞 K) K)).2 * ((((archUnitHom w (infiniteUnitsComponent (𝓞 K) K w b))⁻¹ : (AdeleRing (𝓞 K) K)ˣ) :
-    AdeleRing (𝓞 K) K)).2 = _
-  rw [← map_inv, archUnitHom_apply]
-  show ((b : AdeleRing (𝓞 K) K)).2 * 1 = _
-  rw [mul_one]
-
-theorem hasDerivAt_W_string (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex)
-    (b : (AdeleRing (𝓞 K) K)ˣ) {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ))
-    (hxc : ∀ p, Continuous (x p))
-    (hreg : ∀ p (l : List ArchDirComplex),
-      IsArchSmoothAtComplex hw (l.foldr (archDerivAtComplex hw) (x p)) ∧ Continuous (l.foldr (archDerivAtComplex hw) (x p))) :
-    (∀ (p : Fin (n + 1)) (d : ArchDirComplex) (h : GL (Fin 2) ℂ),
-      HasDerivAt (fun t : ℝ => whittakerCoefficient K (productionPinsOf K D
-        (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
-        (NumberField.StandardAddChar.stdAddChar K) (x p) 1 (g0 w b * archComplexGLAt hw (h * archFlowMatrixComplex d t)))
-        (whittakerCoefficient K (productionPinsOf K D
-        (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
-        (NumberField.StandardAddChar.stdAddChar K) (archDerivAtComplex hw d (x p)) 1 (g0 w b * archComplexGLAt hw h)) 0) ∧
-    (∀ (p : Fin (n + 1)) (d d' : ArchDirComplex) (h : GL (Fin 2) ℂ),
-      HasDerivAt (fun t : ℝ => whittakerCoefficient K (productionPinsOf K D
-        (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
-        (NumberField.StandardAddChar.stdAddChar K) (archDerivAtComplex hw d' (x p)) 1 (g0 w b * archComplexGLAt hw (h * archFlowMatrixComplex d t)))
-        (whittakerCoefficient K (productionPinsOf K D
-        (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K))
-        (NumberField.StandardAddChar.stdAddChar K) (archDerivAtComplex hw d (archDerivAtComplex hw d' (x p))) 1 (g0 w b * archComplexGLAt hw h)) 0) := by
-  have hs : ∀ p, IsArchSmoothAtComplex hw (x p) := fun p => by simpa only [List.foldr] using (hreg p []).1
-  have h1 : ∀ p (d : ArchDirComplex), Continuous (archDerivAtComplex hw d (x p)) := fun p d => by
-    simpa only [List.foldr] using (hreg p [d]).2
-  have h2 : ∀ p (d d' : ArchDirComplex), Continuous (archDerivAtComplex hw d (archDerivAtComplex hw d' (x p))) := fun p d d' => by
-    simpa only [List.foldr] using (hreg p [d, d']).2
-  exact ⟨fun p => (AutomorphicForm.hasDerivAt_whittakerCoefficient_archFlowComplex_of_continuous_archDerivAtComplex K D w hw (x p)
-      (hxc p) (hs p) (h1 p) (h2 p) (g0 w b)).1,
-    fun p => (AutomorphicForm.hasDerivAt_whittakerCoefficient_archFlowComplex_of_continuous_archDerivAtComplex K D w hw (x p)
-      (hxc p) (hs p) (h1 p) (h2 p) (g0 w b)).2⟩
 
 section Casimir
 
@@ -319,18 +222,6 @@ theorem archComplexGLAt_mul_comm_of_archComponent_eq_one {w : InfinitePlace K} (
     · rw [archComponent_archGLIncl_of_ne K hv, one_mul, mul_one]
   · rw [map_mul, map_mul, hfin, mul_one, one_mul]
 
-theorem archComponent_glArch_g0 (w : InfinitePlace K) (b : (AdeleRing (𝓞 K) K)ˣ) :
-    archComponent K w (glArch (𝓞 K) K (g0 w b)) = 1 := by
-  ext i j
-  rw [archComponent_apply, glArch_apply]
-  show ((Matrix.diagonal ![((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K), 1] i j).1 w) =
-    (1 : Matrix (Fin 2) (Fin 2) (w.Completion)) i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, bprime_fst_self] <;> rfl
-
-theorem archComplexGLAt_mul_g0 {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ) (m : GL (Fin 2) ℂ) :
-    archComplexGLAt hw m * g0 w b = g0 w b * archComplexGLAt hw m :=
-  archComplexGLAt_mul_comm_of_archComponent_eq_one K hw m (archComponent_glArch_g0 K w b)
-
 section Wlemmas
 variable (pins : CarrierPins K) (ψ : AddChar (AdeleRing (𝓞 K) K) ℂ)
 
@@ -438,22 +329,6 @@ theorem hK_of_string (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw 
         fun y => ∑ p' : Fin (n + 1), E₂ s p' p * x p' y from funext fun y => hK₂ p s y]
     exact AutomorphicForm.whittakerCoefficient_sum_smul_of_continuous K D (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K)
       (fun v => heckeGen (𝓞 K) K v) _ hψ (n + 1) x hxc (fun p' => E₂ s p' p) 1 _
-
-theorem final_bound (V C B w₀ δ r : ℝ) (hr : 0 < r) (hδ : 0 ≤ δ)
-    (hsmall : r ≤ 1 → V ≤ C * r ^ w₀ * r ^ δ) (hlarge : V ≤ B * r ^ w₀) :
-    V ≤ max C B * r ^ ((2 : ℝ) * w₀ / 2) * (min 1 r) ^ δ := by
-  rw [show (2 : ℝ) * w₀ / 2 = w₀ by ring]
-  have hrw : 0 ≤ r ^ w₀ := Real.rpow_nonneg hr.le _
-  by_cases h1 : r ≤ 1
-  · rw [min_eq_right h1]
-    have hrδ : 0 ≤ r ^ δ := Real.rpow_nonneg hr.le _
-    calc V ≤ C * r ^ w₀ * r ^ δ := hsmall h1
-      _ ≤ max C B * r ^ w₀ * r ^ δ := by
-          have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left C B) hrw) hrδ
-          exact this
-  · rw [min_eq_left (le_of_lt (not_le.mp h1)), Real.one_rpow, mul_one]
-    calc V ≤ B * r ^ w₀ := hlarge
-      _ ≤ max C B * r ^ w₀ := mul_le_mul_of_nonneg_right (le_max_right C B) hrw
 
 end E37K
 

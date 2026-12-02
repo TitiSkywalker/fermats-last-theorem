@@ -66,18 +66,6 @@ theorem not_isUnit_algebraMap_pi (hF : IsAdicFrame π ϖ R) : ¬ IsUnit (algebra
   rw [← v_lt_one_iff_not_isUnit hF, ← IsScalarTower.algebraMap_apply]
   exact hF.v_algebraMap_lt_one
 
-theorem exists_v_pi_pow_lt (hF : IsAdicFrame π ϖ R)
-    (hrk : ∀ x y : C, Valued.v x < 1 → y ≠ 0 → ∃ n : ℕ, Valued.v x ^ n ≤ Valued.v y)
-    (y : C) (hy : y ≠ 0) : ∃ n : ℕ, Valued.v (algebraMap 𝒪 C π) ^ n < Valued.v y := by
-  have hπ0 : algebraMap 𝒪 C π ≠ 0 := fun h => by
-    have := hF.v_algebraMap_pos; rw [h, map_zero] at this; exact lt_irrefl _ this
-  obtain ⟨n, hn⟩ := hrk (algebraMap 𝒪 C π) (y * algebraMap 𝒪 C π) hF.v_algebraMap_lt_one (mul_ne_zero hy hπ0)
-  refine ⟨n, lt_of_le_of_lt hn ?_⟩
-  rw [map_mul]
-  have hy' : 0 < Valued.v y := (Valuation.pos_iff _).2 hy
-  calc Valued.v y * Valued.v (algebraMap 𝒪 C π) < Valued.v y * 1 := mul_lt_mul_of_pos_left hF.v_algebraMap_lt_one hy'
-    _ = Valued.v y := mul_one _
-
 end Frame
 end EDB
 
@@ -89,11 +77,6 @@ variable {B : Type} [CommRing B] [Algebra 𝒪 B]
 abbrev tr (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d : DeligneDatum (K := K₀) π B) : DeligneDatum (K := K₀) π B :=
   (Omega.action K₀ π).act B g d
 
-theorem tr_one (d : DeligneDatum (K := K₀) π B) : tr π 1 d = d := (Omega.action K₀ π).act_one B d
-
-theorem tr_mul (g h : Matrix.GeneralLinearGroup (Fin 2) K₀) (d : DeligneDatum (K := K₀) π B) :
-    tr π (g * h) d = tr π g (tr π h d) := (Omega.action K₀ π).act_mul B g h d
-
 theorem isPullback_inv_iff (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d d' : DeligneDatum (K := K₀) π B) :
     DeligneDatum.IsPullback (K := K₀) (π := π) B g⁻¹ d d' ↔ d' = tr π g d := by
   constructor
@@ -103,10 +86,6 @@ theorem isPullback_inv_iff (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d d' : 
     exact h M
   · rintro rfl
     exact DeligneDatum.isPullback_pullback π B g⁻¹ d
-
-theorem isPullback_inv_tr (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d : DeligneDatum (K := K₀) π B) :
-    DeligneDatum.IsPullback (K := K₀) (π := π) B g⁻¹ d (tr π g d) :=
-  (isPullback_inv_iff π g d _).2 rfl
 
 end Translate
 
@@ -186,22 +165,6 @@ theorem coord_tmul (i : Fin 2) (b : B) (w : ↥(stdFullLattice (𝒪 := 𝒪) K)
 theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
     coord B i (b ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K j) = if i = j then b else 0 := by
   rw [coord_tmul, coordEquiv_stdBasisVec]
-  rcases eq_or_ne i j with rfl | h
-  · simp
-  · simp [h]
-
-omit B in
-theorem coordEquiv_smul_stdBasisVec (r : 𝒪) (j i : Fin 2) :
-    coordEquiv (r • stdBasisVec (𝒪 := 𝒪) K j) i = r * (Pi.single j 1 : Fin 2 → 𝒪) i := by
-  apply coordEquiv_eq_of
-  show r • ((Pi.single j (1 : K) : Fin 2 → K) i) = algebraMap 𝒪 K (r * (Pi.single j (1 : 𝒪) : Fin 2 → 𝒪) i)
-  rcases eq_or_ne i j with rfl | h
-  · rw [Pi.single_eq_same, Pi.single_eq_same, mul_one, Algebra.smul_def, mul_one]
-  · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne h, smul_zero, mul_zero, map_zero]
-
-theorem coord_tmul_smul_stdBasisVec (i j : Fin 2) (b : B) (r : 𝒪) :
-    coord B i (b ⊗ₜ[𝒪] (r • stdBasisVec (𝒪 := 𝒪) K j)) = if i = j then b * algebraMap 𝒪 B r else 0 := by
-  rw [coord_tmul, coordEquiv_smul_stdBasisVec]
   rcases eq_or_ne i j with rfl | h
   · simp
   · simp [h]
@@ -293,14 +256,6 @@ end Lines
 section AdicAct
 variable {𝒪 : Type} [CommRing 𝒪] {K₀ : Type} [Field K₀] [Algebra 𝒪 K₀] (π : 𝒪)
 variable {R : Type} [CommRing R] [Algebra 𝒪 R]
-
-theorem eq_act_inv_pt (x : AdicPoint K₀ π R) (h : Matrix.GeneralLinearGroup (Fin 2) K₀) (n : ℕ)
-    (d : DeligneDatum (K := K₀) π (modPow π R n))
-    (hP : DeligneDatum.IsPullback (K := K₀) (π := π) (modPow π R n) h⁻¹ d (x.pt n)) :
-    d = (x.act h⁻¹).pt n := by
-  have e := (isPullback_inv_iff π h d (x.pt n)).1 hP
-  show d = tr π h⁻¹ (x.pt n)
-  rw [e, ← tr_mul, inv_mul_cancel, tr_one]
 
 end AdicAct
 end EDB
@@ -702,43 +657,6 @@ end Factor
 end EDB
 
 namespace EDB
-
-theorem eq_univ_of_isOpen_of_mem {R : Type} [CommRing R] [IsLocalRing R] (U : Set (PrimeSpectrum R))
-    (hU : IsOpen U) (hm : (⟨IsLocalRing.maximalIdeal R, inferInstance⟩ : PrimeSpectrum R) ∈ U) : U = Set.univ := by
-  apply Set.eq_univ_of_forall
-  intro q
-  have hle : q ≤ ⟨IsLocalRing.maximalIdeal R, inferInstance⟩ := IsLocalRing.le_maximalIdeal q.2.ne_top
-  have hcl := (PrimeSpectrum.le_iff_mem_closure q _).1 hle
-  rw [mem_closure_iff] at hcl
-  obtain ⟨q', hq'U, hq'⟩ := hcl U hU hm
-  rw [Set.mem_singleton_iff] at hq'
-  exact hq' ▸ hq'U
-
-theorem top_le_preimage_of_isLocalRing {R : Type} [CommRing R] [IsLocalRing R] (I : Ideal R) (hI : I ≠ ⊤)
-    {X : Scheme.{0}} (P : Spec (CommRingCat.of R) ⟶ X) (U : X.Opens)
-    (h : (⊤ : (Spec (CommRingCat.of (R ⧸ I))).Opens) ≤ (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ P) ⁻¹ᵁ U) :
-    (⊤ : (Spec (CommRingCat.of R)).Opens) ≤ P ⁻¹ᵁ U := by
-  have hIm : I ≤ IsLocalRing.maximalIdeal R := IsLocalRing.le_maximalIdeal hI
-  have hker : RingHom.ker (Ideal.Quotient.mk I) ≤ IsLocalRing.maximalIdeal R := by rw [Ideal.mk_ker]; exact hIm
-  haveI hp : ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk I)).IsPrime :=
-    Ideal.map_isPrime_of_surjective Ideal.Quotient.mk_surjective hker
-  let q₀ : PrimeSpectrum (R ⧸ I) := ⟨(IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk I), hp⟩
-  have hq₀ : PrimeSpectrum.comap (Ideal.Quotient.mk I) q₀ = ⟨IsLocalRing.maximalIdeal R, inferInstance⟩ := by
-    ext1
-    show Ideal.comap (Ideal.Quotient.mk I) ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk I)) = IsLocalRing.maximalIdeal R
-    rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective]
-    change IsLocalRing.maximalIdeal R ⊔ RingHom.ker (Ideal.Quotient.mk I) = _
-    exact sup_eq_left.2 hker
-  have hm : (⟨IsLocalRing.maximalIdeal R, inferInstance⟩ : PrimeSpectrum R) ∈ SetLike.coe (P ⁻¹ᵁ U) := by
-    have := h (show q₀ ∈ (⊤ : (Spec (CommRingCat.of (R ⧸ I))).Opens) from trivial)
-
-    change (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) ≫ P).base q₀ ∈ (U : Set _) at this
-    rw [Scheme.Hom.comp_base, TopCat.comp_app, Spec.map_base] at this
-    change P.base (PrimeSpectrum.comap (Ideal.Quotient.mk I) q₀) ∈ (U : Set _) at this
-    rwa [hq₀] at this
-  intro q _
-  have huniv := eq_univ_of_isOpen_of_mem (SetLike.coe (P ⁻¹ᵁ U)) (P ⁻¹ᵁ U).isOpen hm
-  exact Set.eq_univ_iff_forall.1 huniv q
 
 end EDB
 

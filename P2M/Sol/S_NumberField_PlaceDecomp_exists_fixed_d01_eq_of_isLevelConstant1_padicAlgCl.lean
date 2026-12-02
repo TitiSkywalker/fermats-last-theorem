@@ -147,14 +147,6 @@ lemma restrictNormalHom_eq_one_iff {K L : Type*} [Field K] [Field L] [Algebra K 
     rw [AlgEquiv.restrictNormal_commutes]
     exact h x
 
-lemma conj_mem_fixingSubgroup_iff {K L : Type*} [Field K] [Field L] [Algebra K L]
-    (E : IntermediateField K L) [Normal K E] (σ g : L ≃ₐ[K] L) :
-    σ⁻¹ * g * σ ∈ E.fixingSubgroup ↔ g ∈ E.fixingSubgroup := by
-  have key : ∀ h : L ≃ₐ[K] L, h ∈ E.fixingSubgroup ↔ AlgEquiv.restrictNormalHom E h = 1 := fun h => by
-    rw [restrictNormalHom_eq_one_iff, IntermediateField.mem_fixingSubgroup_iff]
-    exact ⟨fun H x => H x x.2, fun H x hx => H ⟨x, hx⟩⟩
-  rw [key, key, map_conj_eq_one_iff]
-
 end Galois
 
 section Generic

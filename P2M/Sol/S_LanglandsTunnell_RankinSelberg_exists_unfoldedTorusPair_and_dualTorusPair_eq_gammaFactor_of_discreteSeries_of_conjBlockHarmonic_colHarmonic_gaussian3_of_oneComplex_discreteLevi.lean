@@ -33,45 +33,9 @@ section
 open Complex
 namespace K8P
 
-lemma two_pi_ne_zero : (2 * (Real.pi : ℂ)) ≠ 0 :=
-  mul_ne_zero two_ne_zero (ofReal_ne_zero.mpr Real.pi_ne_zero)
-
 lemma cpow_mul_Gamma_eq_half_Gammaℂ (A : ℂ) :
     (2 * (Real.pi : ℂ)) ^ (-A) * Complex.Gamma A = (1 / 2 : ℂ) * Gammaℂ A := by
   rw [Gammaℂ_def]; ring
-
-lemma beta_mul_Gammaℂ (p q : ℂ) (hp : 0 < p.re) (hq : 0 < q.re) :
-    Complex.betaIntegral p q * Gammaℂ (p + q) = (1 / 2 : ℂ) * Gammaℂ p * Gammaℂ q := by
-  have h := Complex.Gamma_mul_Gamma_eq_betaIntegral hp hq
-  rw [Gammaℂ_def, Gammaℂ_def, Gammaℂ_def, show (-(p + q)) = -p + -q by ring,
-    Complex.cpow_add _ _ two_pi_ne_zero]
-  calc Complex.betaIntegral p q * (2 * ((2 * (Real.pi : ℂ)) ^ (-p) * (2 * (Real.pi : ℂ)) ^ (-q)) * Complex.Gamma (p + q))
-      = 2 * (2 * (Real.pi : ℂ)) ^ (-p) * (2 * (Real.pi : ℂ)) ^ (-q) * (Complex.Gamma (p + q) * Complex.betaIntegral p q) := by ring
-    _ = 2 * (2 * (Real.pi : ℂ)) ^ (-p) * (2 * (Real.pi : ℂ)) ^ (-q) * (Complex.Gamma p * Complex.Gamma q) := by rw [h]
-    _ = _ := by ring
-
-lemma beta_add_beta (p q : ℂ) (hp : 0 < p.re) (hq : 0 < q.re) :
-    Complex.betaIntegral p (q + 1) + Complex.betaIntegral (p + 1) q = Complex.betaIntegral p q := by
-  have hp1 : 0 < (p + 1).re := by simp; linarith
-  have hq1 : 0 < (q + 1).re := by simp; linarith
-  have hpq : 0 < (p + q).re := by simp; linarith
-  have h1 := Complex.Gamma_mul_Gamma_eq_betaIntegral hp hq1
-  have h2 := Complex.Gamma_mul_Gamma_eq_betaIntegral hp1 hq
-  have h0 := Complex.Gamma_mul_Gamma_eq_betaIntegral hp hq
-  rw [show p + (q + 1) = p + q + 1 by ring] at h1
-  rw [show p + 1 + q = p + q + 1 by ring] at h2
-  rw [Complex.Gamma_add_one _ (by intro h; rw [h] at hq; simp at hq), Complex.Gamma_add_one _ (by intro h; rw [h] at hpq; simp at hpq)] at h1
-  rw [Complex.Gamma_add_one _ (by intro h; rw [h] at hp; simp at hp), Complex.Gamma_add_one _ (by intro h; rw [h] at hpq; simp at hpq)] at h2
-  have hne : (p + q) * Complex.Gamma (p + q) ≠ 0 :=
-    mul_ne_zero (by intro h; rw [h] at hpq; simp at hpq) (Complex.Gamma_ne_zero_of_re_pos hpq)
-  apply mul_left_cancel₀ hne
-
-  calc (p + q) * Complex.Gamma (p + q) * (Complex.betaIntegral p (q + 1) + Complex.betaIntegral (p + 1) q)
-      = (p + q) * Complex.Gamma (p + q) * Complex.betaIntegral p (q + 1)
-        + (p + q) * Complex.Gamma (p + q) * Complex.betaIntegral (p + 1) q := by ring
-    _ = Complex.Gamma p * (q * Complex.Gamma q) + p * Complex.Gamma p * Complex.Gamma q := by rw [← h1, ← h2]
-    _ = (p + q) * (Complex.Gamma p * Complex.Gamma q) := by ring
-    _ = (p + q) * Complex.Gamma (p + q) * Complex.betaIntegral p q := by rw [h0]; ring
 
 lemma Gammaℝ_two_mul (t : ℂ) : Gammaℝ (2 * t) = (1 / 2 : ℂ) * (2 : ℂ) ^ t * Gammaℂ t := by
   unfold Gammaℝ

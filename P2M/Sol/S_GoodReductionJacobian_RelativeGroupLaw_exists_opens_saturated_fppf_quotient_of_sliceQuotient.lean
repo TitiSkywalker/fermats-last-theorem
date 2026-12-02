@@ -290,9 +290,6 @@ abbrev NV : (pullback (i ≫ f) (j ≫ f)).Opens := pullback.snd (i ≫ f) (j �
 def Uimg [UniversallyOpen (amap L i j)] : G.Opens :=
   (amap L i j).isOpenMap.functor.obj (NV (f := f) i j V)
 
-theorem coe_Uimg [UniversallyOpen (amap L i j)] :
-    (Uimg L i j V : Set ↥G) = (amap L i j).base '' ((pullback.snd (i ≫ f) (j ≫ f)).base ⁻¹' (V : Set ↥S)) := rfl
-
 theorem le_preimage_Uimg [UniversallyOpen (amap L i j)] : NV (f := f) i j V ≤ amap L i j ⁻¹ᵁ Uimg L i j V :=
   fun x hx => Set.mem_image_of_mem _ hx
 

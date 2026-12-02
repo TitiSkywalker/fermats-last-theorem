@@ -29,75 +29,6 @@ section Good
 
 variable {B : Type} [CommRing B] (x : PrimeSpectrum B) (P : Submodule B (Fin 2 → B))
 
-def good (G : Submodule (Localization.AtPrime x.asIdeal) (LocalizedModule x.asIdeal.primeCompl ↥P)) :
-    Submodule (Localization.AtPrime x.asIdeal) (Fin 2 → Localization.AtPrime x.asIdeal) where
-  carrier := {w | ∃ (s : ↥P) (b : x.asIdeal.primeCompl), LocalizedModule.mk s b ∈ G ∧
-    ∀ i, algebraMap B (Localization.AtPrime x.asIdeal) ((s : Fin 2 → B) i) =
-      algebraMap B (Localization.AtPrime x.asIdeal) (b : B) * w i}
-  zero_mem' := ⟨0, 1, by rw [LocalizedModule.zero_mk]; exact G.zero_mem, fun i => by simp⟩
-  add_mem' := by
-    rintro w₁ w₂ ⟨s₁, b₁, h₁, e₁⟩ ⟨s₂, b₂, h₂, e₂⟩
-    refine ⟨b₂ • s₁ + b₁ • s₂, b₁ * b₂, ?_, fun i => ?_⟩
-    · rw [← LocalizedModule.mk_add_mk]; exact G.add_mem h₁ h₂
-    · have hs : ((b₂ • s₁ + b₁ • s₂ : ↥P) : Fin 2 → B) i = (b₂ : B) * (s₁ : Fin 2 → B) i + (b₁ : B) * (s₂ : Fin 2 → B) i := rfl
-      rw [hs, map_add, map_mul, map_mul, e₁, e₂, Submonoid.coe_mul, map_mul, Pi.add_apply]
-      ring
-  smul_mem' := by
-    rintro c w ⟨s, b, h, e⟩
-    induction c using Localization.induction_on with
-    | H y =>
-      obtain ⟨a, d⟩ := y
-      refine ⟨a • s, d * b, ?_, fun i => ?_⟩
-      · rw [← LocalizedModule.mk_smul_mk]; exact G.smul_mem _ h
-      · have hs : ((a • s : ↥P) : Fin 2 → B) i = a * (s : Fin 2 → B) i := rfl
-        have hd : algebraMap B (Localization.AtPrime x.asIdeal) (d : B) * Localization.mk a d =
-            algebraMap B (Localization.AtPrime x.asIdeal) a := by
-          rw [Localization.mk_eq_mk']; exact IsLocalization.mk'_spec' _ a d
-        rw [hs, map_mul, e, Submonoid.coe_mul, map_mul, Pi.smul_apply, smul_eq_mul, ← hd]
-        ring
-
-theorem good_of_mem (G : Submodule (Localization.AtPrime x.asIdeal) (LocalizedModule x.asIdeal.primeCompl ↥P))
-    (w : Fin 2 → Localization.AtPrime x.asIdeal) (s : ↥P) (b : x.asIdeal.primeCompl)
-    (h : LocalizedModule.mk s b ∈ G)
-    (e : ∀ i, algebraMap B (Localization.AtPrime x.asIdeal) ((s : Fin 2 → B) i) =
-      algebraMap B (Localization.AtPrime x.asIdeal) (b : B) * w i) :
-    w ∈ good x P G := ⟨s, b, h, e⟩
-
-theorem mk_mem_of_good (G : Submodule (Localization.AtPrime x.asIdeal) (LocalizedModule x.asIdeal.primeCompl ↥P))
-    (s : ↥P) (w : Fin 2 → Localization.AtPrime x.asIdeal) (hw : w ∈ good x P G)
-    (e : ∀ i, algebraMap B (Localization.AtPrime x.asIdeal) ((s : Fin 2 → B) i) = w i) :
-    LocalizedModule.mk s (1 : x.asIdeal.primeCompl) ∈ G := by
-  obtain ⟨s', b', h', e'⟩ := hw
-  have key : ∀ i, ∃ c : x.asIdeal.primeCompl, (c : B) * (s' : Fin 2 → B) i = (c : B) * ((b' : B) * (s : Fin 2 → B) i) := by
-    intro i
-    apply (IsLocalization.eq_iff_exists x.asIdeal.primeCompl (Localization.AtPrime x.asIdeal)).mp
-    rw [e', map_mul, e]
-  obtain ⟨c₀, hc₀⟩ := key 0
-  obtain ⟨c₁, hc₁⟩ := key 1
-  have : LocalizedModule.mk s (1 : x.asIdeal.primeCompl) = LocalizedModule.mk s' b' := by
-    rw [LocalizedModule.mk_eq]
-    refine ⟨c₀ * c₁, ?_⟩
-    apply Subtype.ext
-    funext i
-    change ((c₀ : B) * c₁) * ((b' : B) * (s : Fin 2 → B) i) = ((c₀ : B) * c₁) * ((1 : B) * (s' : Fin 2 → B) i)
-    fin_cases i
-    · simp only [Fin.zero_eta, one_mul]; linear_combination (-(c₁ : B)) * hc₀
-    · simp only [Fin.mk_one, one_mul]; linear_combination (-(c₀ : B)) * hc₁
-  rw [this]; exact h'
-
-theorem surjective_of_forall_mk_one_mem {V : Type} [AddCommGroup V] [Module (Localization.AtPrime x.asIdeal) V]
-    (u : V →ₗ[Localization.AtPrime x.asIdeal] LocalizedModule x.asIdeal.primeCompl ↥P)
-    (h : ∀ s : ↥P, LocalizedModule.mk s (1 : x.asIdeal.primeCompl) ∈ LinearMap.range u) :
-    Function.Surjective u := by
-  intro g
-  induction g using LocalizedModule.induction_on with
-  | h s b =>
-    have : LocalizedModule.mk s b =
-        Localization.mk (1 : B) b • LocalizedModule.mk s (1 : x.asIdeal.primeCompl) := by
-      rw [LocalizedModule.mk_smul_mk, one_smul, mul_one]
-    rw [this]
-    exact LinearMap.mem_range.mp ((LinearMap.range u).smul_mem _ (h s))
-
 end Good
 
 theorem map_mem_span_image {A R : Type} [CommRing A] [CommRing R] (φ : A →+* R)
@@ -127,87 +58,9 @@ end StalkOnto
 
 namespace StalkOnto
 
-theorem eq_top_of_mem_of_not_mem_smul_top {R : Type} [CommRing R] [IsLocalRing R] {M : Type} [AddCommGroup M] [Module R M]
-    [Module.Invertible R M] (G : Submodule R M) (m : M) (hm : m ∈ G)
-    (hnot : m ∉ (IsLocalRing.maximalIdeal R) • (⊤ : Submodule R M)) : G = ⊤ := by
-  haveI : Module.Free R M := inferInstance
-  obtain ⟨e⟩ := (Module.Invertible.free_iff_linearEquiv (R := R) (M := M)).mp this
-  set g : M := e.symm 1
-  have hrep : ∀ n : M, n = e n • g := by
-    intro n; apply e.injective; simp [g]
-  have hunit : IsUnit (e m) := by
-    by_contra hu
-    apply hnot
-    have hmem : e m ∈ IsLocalRing.maximalIdeal R := (IsLocalRing.mem_maximalIdeal _).mpr hu
-    rw [hrep m]
-    exact Submodule.smul_mem_smul hmem Submodule.mem_top
-  obtain ⟨c, hc⟩ := hunit
-  have hg : g ∈ G := by
-    have : g = ((c⁻¹ : Rˣ) : R) • m := by
-      rw [hrep m, ← hc, smul_smul, Units.inv_mul, one_smul]
-    rw [this]; exact G.smul_mem _ hm
-  refine Submodule.eq_top_iff'.mpr fun n => ?_
-  rw [hrep n]; exact G.smul_mem _ hg
-
 section GeomPoint
 
 variable {B : Type} [CommRing B] (x : PrimeSpectrum B) (P : Submodule B (Fin 2 → B))
-
-theorem apply_eq_zero_of_mk_mem_maximalIdeal_smul_top {K : Type} [CommRing K] [IsDomain K] (φ : B →+* K)
-    (hφ0 : ∀ a ∈ x.asIdeal, φ a = 0) (hφ1 : ∀ c ∉ x.asIdeal, φ c ≠ 0)
-    (s : ↥P) (b : x.asIdeal.primeCompl)
-    (h : LocalizedModule.mk s b ∈
-      (IsLocalRing.maximalIdeal (Localization.AtPrime x.asIdeal)) • (⊤ : Submodule (Localization.AtPrime x.asIdeal) (LocalizedModule x.asIdeal.primeCompl ↥P))) :
-    ∀ i, φ ((s : Fin 2 → B) i) = 0 := by
-  let Z : Submodule (Localization.AtPrime x.asIdeal) (LocalizedModule x.asIdeal.primeCompl ↥P) :=
-    { carrier := {m | ∃ (s' : ↥P) (b' : x.asIdeal.primeCompl), m = LocalizedModule.mk s' b' ∧ ∀ i, φ ((s' : Fin 2 → B) i) = 0}
-      zero_mem' := ⟨0, 1, (LocalizedModule.zero_mk 1).symm, fun i => by simp⟩
-      add_mem' := by
-        rintro _ _ ⟨s₁, b₁, rfl, e₁⟩ ⟨s₂, b₂, rfl, e₂⟩
-        refine ⟨b₂ • s₁ + b₁ • s₂, b₁ * b₂, LocalizedModule.mk_add_mk, fun i => ?_⟩
-        have hs : ((b₂ • s₁ + b₁ • s₂ : ↥P) : Fin 2 → B) i = (b₂ : B) * (s₁ : Fin 2 → B) i + (b₁ : B) * (s₂ : Fin 2 → B) i := rfl
-        rw [hs, map_add, map_mul, map_mul, e₁, e₂, mul_zero, mul_zero, add_zero]
-      smul_mem' := by
-        rintro c _ ⟨s', b', rfl, e'⟩
-        induction c using Localization.induction_on with
-        | H y =>
-          obtain ⟨a, d⟩ := y
-          refine ⟨a • s', d * b', (LocalizedModule.mk_smul_mk a s' d b'), fun i => ?_⟩
-          have hs : ((a • s' : ↥P) : Fin 2 → B) i = a * (s' : Fin 2 → B) i := rfl
-          rw [hs, map_mul, e', mul_zero] }
-  have hle : (IsLocalRing.maximalIdeal (Localization.AtPrime x.asIdeal)) •
-      (⊤ : Submodule (Localization.AtPrime x.asIdeal) (LocalizedModule x.asIdeal.primeCompl ↥P)) ≤ Z := by
-    refine Submodule.smul_le.mpr fun r hr n _ => ?_
-    induction n using LocalizedModule.induction_on with
-    | h s₀ b₀ =>
-      induction r using Localization.induction_on with
-      | H y =>
-        obtain ⟨a, d⟩ := y
-        have ha : a ∈ x.asIdeal := by
-          have h1 : Localization.mk a d * algebraMap B (Localization.AtPrime x.asIdeal) (d : B) =
-              algebraMap B (Localization.AtPrime x.asIdeal) a := by
-            rw [Localization.mk_eq_mk']; exact IsLocalization.mk'_spec _ a d
-          have h2 : algebraMap B (Localization.AtPrime x.asIdeal) a ∈
-              IsLocalRing.maximalIdeal (Localization.AtPrime x.asIdeal) := by
-            rw [← h1]; exact Ideal.mul_mem_right _ _ hr
-          exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (Localization.AtPrime x.asIdeal) x.asIdeal a).mp h2
-        refine ⟨a • s₀, d * b₀, LocalizedModule.mk_smul_mk a s₀ d b₀, fun i => ?_⟩
-        have hs : ((a • s₀ : ↥P) : Fin 2 → B) i = a * (s₀ : Fin 2 → B) i := rfl
-        rw [hs, map_mul, hφ0 a ha, zero_mul]
-  obtain ⟨s', b', heq, e'⟩ := hle h
-  rw [LocalizedModule.mk_eq] at heq
-  obtain ⟨c, hc⟩ := heq
-  intro i
-  have hci : (c : B) * ((b' : B) * (s : Fin 2 → B) i) = (c : B) * ((b : B) * (s' : Fin 2 → B) i) := by
-    have := congrArg (fun (v : ↥P) => (v : Fin 2 → B) i) hc
-    exact this
-  have := congrArg φ hci
-  rw [map_mul, map_mul, map_mul, map_mul, e' i, mul_zero, mul_zero] at this
-  rcases mul_eq_zero.mp this with h1 | h1
-  · exact absurd h1 (hφ1 c c.2)
-  rcases mul_eq_zero.mp h1 with h2 | h2
-  · exact absurd h2 (hφ1 (b' : B) b'.2)
-  · exact h2
 
 theorem exists_algClosed_point :
     ∃ (K : Type) (_ : Field K) (_ : IsAlgClosed K) (φ : B →+* K), RingHom.ker φ = x.asIdeal := by
@@ -305,65 +158,6 @@ section Tangent
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem tangent_eq_of_mkQ_eq {S : Type} [CommRing S] (X : FormalODModule p S) (jS : Zp2 p →+* S)
-    (hc : IsCompl (X.gradedPiece jS 0) (X.gradedPiece jS 1)) (m m' : CartierModule p X.F)
-    (h : (X.toGradedCartierModuleData jS hc).vRange.mkQ m = (X.toGradedCartierModuleData jS hc).vRange.mkQ m') :
-    tangent m = tangent m' := by
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] at h
-  obtain ⟨y, hy⟩ := ((X.toGradedCartierModuleData jS hc).mem_vRange_iff _).mp h
-  have hy' : verschiebungInt y = m - m' := hy
-  have : tangent (m - m') = 0 := by
-    rw [← hy']
-    exact tangent_verschiebungInt y
-  rwa [map_sub, sub_eq_zero] at this
-
-theorem tangent_mem_span_of_mkQ_mem_span {S : Type} [CommRing S] (X : FormalODModule p S) (jS : Zp2 p →+* S)
-    (hc : IsCompl (X.gradedPiece jS 0) (X.gradedPiece jS 1))
-    (T : Set (X.toGradedCartierModuleData jS hc).LieQuot) (m : CartierModule p X.F)
-    (hm : (X.toGradedCartierModuleData jS hc).vRange.mkQ m ∈ Submodule.span (WittVector p S) T) :
-    tangent m ∈ Submodule.span S
-      {τ : Fin 2 → S | ∃ m' : CartierModule p X.F, (X.toGradedCartierModuleData jS hc).vRange.mkQ m' ∈ T ∧ tangent m' = τ} := by
-  let D := X.toGradedCartierModuleData jS hc
-  let U : Submodule S (Fin 2 → S) := Submodule.span S
-    {τ : Fin 2 → S | ∃ m' : CartierModule p X.F, D.vRange.mkQ m' ∈ T ∧ tangent m' = τ}
-  let Q : Submodule (WittVector p S) D.LieQuot :=
-    { carrier := {q | ∀ m₂ : CartierModule p X.F, D.vRange.mkQ m₂ = q → tangent m₂ ∈ U}
-      zero_mem' := by
-        simp only [Set.mem_setOf_eq]
-        intro m₂ hm0
-        have h0 : tangent m₂ = tangent (0 : CartierModule p X.F) :=
-          tangent_eq_of_mkQ_eq X jS hc m₂ 0 (by rw [hm0]; exact (map_zero _).symm)
-        rw [h0, map_zero]; exact U.zero_mem
-      add_mem' := by
-        intro a b ha hb
-        simp only [Set.mem_setOf_eq] at ha hb ⊢
-        intro m₂ hm
-        obtain ⟨m₁, rfl⟩ := D.vRange.mkQ_surjective a
-        obtain ⟨m₃, rfl⟩ := D.vRange.mkQ_surjective b
-        have h13 : D.vRange.mkQ m₂ = D.vRange.mkQ (m₁ + m₃) := by rw [hm, map_add]
-        have hsplit : tangent m₂ = tangent m₁ + tangent m₃ := by
-          have e1 := tangent_eq_of_mkQ_eq X jS hc m₂ (m₁ + m₃) h13
-          have e2 : tangent (m₁ + m₃) = tangent m₁ + tangent m₃ := map_add tangent m₁ m₃
-          exact e1.trans e2
-        rw [hsplit]; exact U.add_mem (ha m₁ rfl) (hb m₃ rfl)
-      smul_mem' := by
-        intro w a ha
-        simp only [Set.mem_setOf_eq] at ha ⊢
-        intro m₂ hm
-        obtain ⟨m₁, rfl⟩ := D.vRange.mkQ_surjective a
-        have h2 : D.vRange.mkQ m₂ = D.vRange.mkQ (w • m₁) := by rw [hm, map_smul]
-        have hws : tangent m₂ = w.coeff 0 • tangent m₁ := by
-          have e1 := tangent_eq_of_mkQ_eq X jS hc m₂ (w • m₁) h2
-          have e2 : tangent (w • m₁) = w.coeff 0 • tangent m₁ := tangent_smul_witt w m₁
-          exact e1.trans e2
-        rw [hws]; exact U.smul_mem _ (ha m₁ rfl) }
-  have hT : T ⊆ Q := by
-    intro q hq
-    show ∀ m₂ : CartierModule p X.F, D.vRange.mkQ m₂ = q → tangent m₂ ∈ U
-    intro m₂ hm
-    exact Submodule.subset_span ⟨m₂, hm ▸ hq, rfl⟩
-  exact (Submodule.span_le.mpr hT) hm m rfl
-
 theorem exists_mem_gradedPiece_tangent_eq {S : Type} [CommRing S] [Algebra ℤ_[p] S] (X : FormalODModule p S)
     (jS : Zp2 p →+* S) (hS : IsNilpotent (p : S))
     (hc : IsCompl (X.gradedPiece jS 0) (X.gradedPiece jS 1))
@@ -413,13 +207,6 @@ theorem isNilpotent_awayHom {B : Type} [CommRing B] {p : ℕ} (hB : IsNilpotent 
 end StalkOnto
 
 namespace StalkOnto
-
-theorem nontrivial_of_invertible_of_nontrivial {R M : Type} [CommRing R] [Nontrivial R] [AddCommGroup M] [Module R M]
-    [Module.Invertible R M] : Nontrivial M := by
-  by_contra h
-  haveI : Subsingleton M := not_nontrivial_iff_subsingleton.mp h
-  have : (0 : R) = 1 := (FaithfulSMul.eq_of_smul_eq_smul (M := R) (α := M) fun m => Subsingleton.elim _ _)
-  exact zero_ne_one this
 
 theorem isField_baway_one (K : Type) [Field K] : IsField (CerednikDrinfeld.SpecialFormal.Rigidified.Baway (1 : K)) := by
   have hu : ∀ s ∈ Submonoid.powers (1 : K), IsUnit s := by

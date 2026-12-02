@@ -285,12 +285,6 @@ theorem separableAlong_of_isSeparable_adjoin
     exact minpoly.aeval R' b
   exact hq.of_dvd (minpoly.dvd F b hqb)
 
-theorem isIntegral_of_finiteAlong (hfin : FiniteAlong K ι) : ι.toRingHom.IsIntegral := by
-  letI := algebraAlong ι
-  haveI : Module.Finite F M := hfin
-  intro m
-  exact Algebra.IsIntegral.isIntegral (R := F) m
-
 theorem normalAlong_of_normal_adjoin
     [Normal (IntermediateField.adjoin K ({ι y} : Set M)) M] :
     @Normal F M _ _ (algebraAlong ι) := by
@@ -348,14 +342,6 @@ theorem mem_smul_place_iff (σ : M ≃ₐ[E] M) (W : Place K M) (y : M) :
   rw [smul_place_def, SemilinearAut.smul_toValuationSubring,
     ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ← map_inv, SemilinearAut.ofAlgAut_smul]
   rfl
-
-theorem ord_smul_apply (σ : M ≃ₐ[E] M) (W : Place K M) (y : M) : (σ • W).ord (σ y) = W.ord y :=
-  SemilinearAut.ord_smul (SemilinearAut.ofAlgAut (σ.restrictScalars K)) W y
-
-theorem ord_apply_of_smul_eq {σ : M ≃ₐ[E] M} {W : Place K M} (h : σ • W = W) (y : M) :
-    W.ord (σ y) = W.ord y := by
-  conv_lhs => rw [← h]
-  exact ord_smul_apply σ W y
 
 variable [FiniteDimensional E M] [IsGalois E M]
 
@@ -641,9 +627,6 @@ abbrev Emb : Type _ := {ψ : F →ₐ[K] M // ψ x = t}
   mul_smul σ τ ψ := Subtype.ext (AlgHom.ext fun _ => rfl)
 
 attribute [local instance] embAction
-
-theorem smul_emb_val (σ : M ≃ₐ[K⟮t⟯] M) (ψ : Emb x t (K := K)) :
-    (σ • ψ).1 = ((σ : M →ₐ[K⟮t⟯] M).restrictScalars K).comp ψ.1 := rfl
 
 theorem setOf_sameClass_eq_orbit (ψ : Emb x t (K := K)) :
     {ψ' : Emb x t (K := K) | W₀.restrictAlong ψ'.1 (hint ψ'.1 ψ'.2) = W₀.restrictAlong ψ.1 (hint ψ.1 ψ.2)} =

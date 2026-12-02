@@ -57,14 +57,6 @@ theorem exists_eq_one_add_prime_mul_of_toZMod_eq_one {z : ℤ_[p]} (hz : toZMod 
   obtain ⟨b, hb⟩ := hker
   exact ⟨b, by rw [← hb]; ring⟩
 
-theorem exists_eq_one_add_prime_sq_mul_of_toZModPow_two_eq_one {u : ℤ_[p]}
-    (hu : toZModPow 2 u = 1) : ∃ b : ℤ_[p], u = 1 + (p : ℤ_[p]) ^ 2 * b := by
-  have hker : u - 1 ∈ RingHom.ker (toZModPow (p := p) 2) := by
-    rw [RingHom.mem_ker, map_sub, hu, map_one, sub_self]
-  rw [ker_toZModPow, Ideal.mem_span_singleton] at hker
-  obtain ⟨b, hb⟩ := hker
-  exact ⟨b, by rw [← hb]; ring⟩
-
 theorem toZMod_one_add_prime : toZMod (1 + p : ℤ_[p]) = 1 := by
   rw [map_add, map_one, toZMod_natCast_self, add_zero]
 

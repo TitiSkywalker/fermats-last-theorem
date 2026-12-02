@@ -122,20 +122,6 @@ section Law
 
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)}
 
-theorem inv_natural (L : RelativeGroupLaw k f) {T T' : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (t' : T' ⟶ Spec (CommRingCat.of k)) (ψ : T' ⟶ T)
-    (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
-      L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  set y := GoodReductionJacobian.schemeHomOverComp ψ hψ x with hy
-  set z := GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) with hz
-  have h : L.mul t' z y = L.one t' := by
-    rw [hz, hy, ← L.mul_natural, L.inv_mul_cancel, L.one_natural]
-  calc z = L.mul t' z (L.one t') := (L.mul_one t' z).symm
-    _ = L.mul t' z (L.mul t' y (L.inv t' y)) := by rw [L.mul_inv_cancel]
-    _ = L.mul t' (L.mul t' z y) (L.inv t' y) := by rw [L.mul_assoc]
-    _ = L.inv t' y := by rw [h, L.one_mul]
-
 theorem eq_one_of_mul_eq (L : RelativeGroupLaw k f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of k)) (x g : SchemeHomOver t f) (h : L.mul t x g = g) :
     x = L.one t := by

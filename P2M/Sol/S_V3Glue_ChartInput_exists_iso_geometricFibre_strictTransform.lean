@@ -161,31 +161,7 @@ section factor
 
 variable {S : Scheme.{u}} {O : Type u} [CommRing O] (f : S ⟶ Spec (CommRingCat.of O)) (I : Ideal O)
 
-noncomputable def toΓ : O →+* Γ(S, ⊤) :=
-  (f.appTop).hom.comp (Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom
-
-theorem toΓ_apply (r : O) : toΓ f r = f.appTop ((Scheme.ΓSpecIso (CommRingCat.of O)).inv r) := rfl
-
-theorem toΓ_eq_zero_of_preimage_basicOpen_eq_bot [IsReduced S] (r : O)
-    (hr : f ⁻¹ᵁ (PrimeSpectrum.basicOpen r : (Spec (CommRingCat.of O)).Opens) = ⊥) : toΓ f r = 0 := by
-  rw [← basicOpen_eq_bot_iff, toΓ_apply, ← Scheme.preimage_basicOpen_top, basicOpen_eq_of_affine]
-  exact hr
-
 variable (hI : ∀ r ∈ I, f ⁻¹ᵁ (PrimeSpectrum.basicOpen r : (Spec (CommRingCat.of O)).Opens) = ⊥)
-
-include hI in
-
-theorem exists_lift_specQuotient [IsReduced S] :
-    ∃ f' : S ⟶ Spec (CommRingCat.of (O ⧸ I)),
-      f' ≫ Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I)) = f := by
-  have hker : ∀ r ∈ I, toΓ f r = 0 := fun r hr => toΓ_eq_zero_of_preimage_basicOpen_eq_bot f r (hI r hr)
-  let φ : O ⧸ I →+* Γ(S, ⊤) := Ideal.Quotient.lift I (toΓ f) hker
-  refine ⟨S.toSpecΓ ≫ Spec.map (CommRingCat.ofHom φ), ?_⟩
-  rw [Category.assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp, Ideal.Quotient.lift_comp_mk]
-
-  rw [toΓ, CommRingCat.ofHom_comp, CommRingCat.ofHom_hom, CommRingCat.ofHom_hom, Spec.map_comp, ← Category.assoc,
-    ← Scheme.toSpecΓ_naturality f, Category.assoc, ← SpecMap_ΓSpecIso_hom, ← Spec.map_comp, Iso.inv_hom_id,
-    Spec.map_id, Category.comp_id]
 
 end factor
 
@@ -201,14 +177,6 @@ p2m_open "AlgebraicGeometry"
 section basechange
 
 variable {X S S' S'' : Scheme.{u}} (f : X ⟶ S) (g' : S' ⟶ S) (g'' : S'' ⟶ S) (i : S'' ⟶ S') (hi : i ≫ g' = g'')
-
-theorem isPullback_map_snd_snd :
-    IsPullback (pullback.map f g'' f g' (𝟙 X) i (𝟙 S) (by simp) (by rw [Category.comp_id, hi]))
-      (pullback.snd f g'') (pullback.snd f g') i := by
-  refine IsPullback.of_right (h₁₂ := pullback.fst f g') (v₁₃ := f) (h₂₂ := g') ?_ ?_ (IsPullback.of_hasPullback f g')
-  · rw [pullback.lift_fst, Category.comp_id, hi]
-    exact IsPullback.of_hasPullback f g''
-  · rw [pullback.lift_snd]
 
 end basechange
 p2m_reactivate "P2MW.S_V3Glue_ChartInput_exists_iso_geometricFibre_strictTransform.AlgebraicGeometry"
@@ -694,25 +662,6 @@ theorem isGenericPoint_image_genericPoint {R X : Scheme.{u}} [IsIntegral R] (h :
   have := (genericPoint_spec R).image h.continuous
   rwa [Set.image_univ] at this
 
-theorem range_specMap_of_ker_eq_maximalIdeal {O κ : Type u} [CommRing O] [IsLocalRing O] [Field κ]
-    (φ : O →+* κ) (hker : RingHom.ker φ = IsLocalRing.maximalIdeal O) :
-    Set.range (Spec.map (CommRingCat.ofHom φ)).base = {IsLocalRing.closedPoint O} := by
-  have key : ∀ y : PrimeSpectrum κ, (Spec.map (CommRingCat.ofHom φ)).base y = IsLocalRing.closedPoint O := by
-    intro y
-    apply PrimeSpectrum.ext
-    have hy : y.asIdeal = ⊥ := Ideal.eq_bot_of_prime _
-    change Ideal.comap φ y.asIdeal = IsLocalRing.maximalIdeal O
-    rw [hy, ← RingHom.ker_eq_comap_bot, hker]
-  refine Set.eq_singleton_iff_unique_mem.mpr ⟨⟨⟨⊥, Ideal.isPrime_bot⟩, key _⟩, ?_⟩
-  rintro _ ⟨y, rfl⟩
-  exact key y
-
-theorem IsPullback.range_fst' {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P ⟶ Y} {f : X ⟶ Z} {g : Y ⟶ Z}
-    (h : IsPullback fst snd f g) : Set.range fst.base = f.base ⁻¹' Set.range g.base := by
-  have hsurj : Function.Surjective h.isoPullback.hom.base := h.isoPullback.hom.homeomorph.surjective
-  rw [← h.isoPullback_hom_fst, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Set.range_eq_univ.mpr hsurj, Set.image_univ, Scheme.Pullback.range_fst]
-
 theorem iff_mem_closure_of_orientation {R Xκ X : Scheme.{u}} (c : R ⟶ Xκ) (bcm : Xκ ⟶ X) {U : X.Opens}
     (P : U → Prop)
     (hfwd : ∀ y : U, P y → (y : X) ∈ Set.range (c ≫ bcm).base)
@@ -736,25 +685,6 @@ theorem iff_mem_closure_of_orientation {R Xκ X : Scheme.{u}} (c : R ⟶ Xκ) (b
 theorem closure_subset_preimage_singleton {X B : Scheme.{u}} (π : X ⟶ B) {s : Set X} {b : B}
     (hb : IsClosed ({b} : Set B)) (hs : s ⊆ π.base ⁻¹' {b}) : closure s ⊆ π.base ⁻¹' {b} :=
   closure_minimal hs (hb.preimage π.continuous)
-
-theorem preimage_basicOpen_eq_bot_of_forall_eq_closedPoint {S : Scheme.{u}} {O : Type u} [CommRing O] [IsLocalRing O]
-    (f : S ⟶ Spec (CommRingCat.of O)) (hf : ∀ s : S, f.base s = IsLocalRing.closedPoint O) (r : O)
-    (hr : r ∈ IsLocalRing.maximalIdeal O) :
-    f ⁻¹ᵁ (PrimeSpectrum.basicOpen r : (Spec (CommRingCat.of O)).Opens) = ⊥ := by
-  ext s
-  simp only [Opens.coe_bot, Set.mem_empty_iff_false, iff_false]
-  intro hs
-  have hs' : f.base s ∈ PrimeSpectrum.basicOpen r := hs
-  rw [hf s] at hs'
-  exact (PrimeSpectrum.mem_basicOpen _ _).mp hs' hr
-
-theorem forall_comp_eq_of_range_eq_closure {S Y B : Scheme.{u}} (ιS : S ⟶ Y) (g : Y ⟶ B) {y : Y} {b : B}
-    (hS : Set.range ιS.base = closure {y}) (hy : g.base y = b) (hb : IsClosed ({b} : Set B)) (s : S) :
-    (ιS ≫ g).base s = b := by
-  have h1 : closure {y} ⊆ g.base ⁻¹' {b} :=
-    closure_subset_preimage_singleton g hb (by rintro _ rfl; exact hy)
-  have h2 : ιS.base s ∈ closure {y} := by rw [← hS]; exact ⟨s, rfl⟩
-  exact h1 h2
 
 end AlgebraicGeometry
 p2m_reactivate "P2MW.S_V3Glue_ChartInput_exists_iso_geometricFibre_strictTransform.AlgebraicGeometry P2MW.S_V3Glue_ChartInput_exists_iso_geometricFibre_strictTransform.V3Glue P2MW.S_V3Glue_ChartInput_exists_iso_geometricFibre_strictTransform.V3Glue.ChartInput P2MW.S_V3Glue_ChartInput_exists_iso_geometricFibre_strictTransform.AlgebraicGeometry.Scheme P2MW.S_V3Glue_ChartInput_exists_iso_geometricFibre_strictTransform.AlgebraicGeometry.Scheme.IdealSheafData"

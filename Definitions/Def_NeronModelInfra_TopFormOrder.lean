@@ -85,26 +85,6 @@ theorem addOrd_uniformizer (ϖ : O) (hϖ : IsLocalRing.maximalIdeal O = Ideal.sp
     rw [WithZero.coe_unzero, hv]
   rw [this]; simp
 
-omit K' d in
-
-theorem addOrd_uniformizer_sq (ϖ : O) (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {ϖ}) :
-    addOrd O L (algebraMap O L ϖ ^ 2) = 2 := by
-  have hϖ0 : ϖ ≠ 0 := by
-    intro h; apply IsDiscreteValuationRing.not_a_field O; simpa [h] using hϖ
-  have hne : algebraMap O L ϖ ≠ 0 := by
-    simpa using (IsFractionRing.injective O L).ne hϖ0
-  have hne2 : algebraMap O L ϖ ^ 2 ≠ 0 := pow_ne_zero 2 hne
-  unfold addOrd
-  rw [dif_neg hne2]
-  have hv : (maximalSpectrum O).valuation L (algebraMap O L ϖ ^ 2) = Multiplicative.ofAdd (-2 : ℤ) := by
-    rw [map_pow, IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap,
-      (maximalSpectrum O).intValuation_singleton hϖ0 hϖ]; rfl
-  have : WithZero.unzero (((maximalSpectrum O).valuation L).ne_zero_iff.mpr hne2) =
-      Multiplicative.ofAdd (-2 : ℤ) := by
-    apply WithZero.coe_injective
-    rw [WithZero.coe_unzero, hv]
-  rw [this]; simp
-
 end Order
 
 end NeronModelInfra.TopFormOrder

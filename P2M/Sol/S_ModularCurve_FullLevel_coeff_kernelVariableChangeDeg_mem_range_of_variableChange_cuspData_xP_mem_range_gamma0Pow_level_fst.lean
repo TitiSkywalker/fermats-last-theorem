@@ -72,47 +72,6 @@ theorem coeffMap_toricPoint_fst (p : ℕ) (c : F) :
     simp only [map_sub, map_sum, map_mul, map_add, map_pow, map_natCast, apply_ite f, map_zero,
       map_ofNat, map_inv₀]
 
-theorem toricPoint_fst_coeff_zero (p : ℕ) (c : F) :
-    ((toricPoint F p c).1).coeff 0 = c / (1 - c) ^ 2 := by
-  rw [toricPoint_fst]
-  have : ((HahnSeries.ofPowerSeries ℤ F) (PowerSeries.mk fun m =>
-      if m = 0 then c / (1 - c) ^ 2
-      else (∑ d ∈ m.divisors, if p ∣ d then ((m / d : ℕ) : F) * (c ^ (m / d) + c⁻¹ ^ (m / d)) else 0)
-        - 2 * (if p ∣ m then ∑ e ∈ (m / p).divisors, (e : F) else 0))).coeff ((0 : ℕ) : ℤ) =
-      c / (1 - c) ^ 2 := by
-    rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_mk, if_pos rfl]
-  simpa using this
-
-theorem toricPoint_fst_ne_of_isPrimitiveRoot (p N : ℕ) (hN : 3 < N) (ξ : F) (hξ : IsPrimitiveRoot ξ N) :
-    (toricPoint F p ξ).1 ≠ (toricPoint F p (ξ ^ 2)).1 := by
-  intro h
-  have h0 := congrArg (fun x : LaurentSeries F => x.coeff 0) h
-  simp only [toricPoint_fst_coeff_zero] at h0
-  have hN1 : 1 < N := by omega
-  have hξ1 : ξ ≠ 1 := hξ.ne_one hN1
-  have hξ2 : ξ ^ 2 ≠ 1 := by
-    intro h2
-    have := (hξ.pow_eq_one_iff_dvd 2).mp h2
-    have := Nat.le_of_dvd (by norm_num) this
-    omega
-  have hξ3 : ξ ^ 3 ≠ 1 := by
-    intro h3
-    have := (hξ.pow_eq_one_iff_dvd 3).mp h3
-    have := Nat.le_of_dvd (by norm_num) this
-    omega
-  have hd1 : (1 - ξ) ≠ 0 := sub_ne_zero.mpr (Ne.symm hξ1)
-  have hd2 : (1 - ξ ^ 2) ≠ 0 := sub_ne_zero.mpr (Ne.symm hξ2)
-  rw [div_eq_div_iff (pow_ne_zero 2 hd1) (pow_ne_zero 2 hd2)] at h0
-
-  have hξ0 : ξ ≠ 0 := hξ.ne_zero (by omega)
-  have key : ξ * (1 - ξ) ^ 2 * (ξ ^ 2 + ξ + 1) = 0 := by linear_combination h0
-  rcases mul_eq_zero.mp key with h1 | h1
-  · rcases mul_eq_zero.mp h1 with h2 | h2
-    · exact hξ0 h2
-    · exact hd1 (pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h2)
-  · apply hξ3
-    linear_combination (ξ - 1) * h1
-
 end Toric
 
 section GammaH

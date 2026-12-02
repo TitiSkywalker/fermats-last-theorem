@@ -311,13 +311,3 @@ private theorem exists_basis_span_eq_of_filtration_aux
 
 end TateModule
 
-theorem solution
-    {M : Type} [AddCommGroup M] {p : ℕ} [Fact p.Prime]
-    (hcard : ∀ n, Nat.card (torsionBy ℤ M ((p^n : ℕ) : ℤ)) = (p^n)^2)
-    (F : ℕ → AddSubgroup M) (P : M → Prop)
-    (hFiff : ∀ m, 1 ≤ m → ∀ x, x ∈ F m ↔ ((p^m : ℕ) : ℤ) • x = 0 ∧ P x)
-    (hFcard : ∀ m, 1 ≤ m → Nat.card (F m) = p^m)
-    (L : Submodule ℤ_[p] (TateModule p M))
-    (hL : ∀ x, x ∈ L ↔ ∀ m, 1 ≤ m → (x : ℕ → M) m ∈ F m) :
-    ∃ b : Module.Basis (Fin 2) ℤ_[p] (TateModule p M), L = ℤ_[p] ∙ b 0 :=
-  TateModule.exists_basis_span_eq_of_filtration_aux hcard F P hFiff hFcard L hL

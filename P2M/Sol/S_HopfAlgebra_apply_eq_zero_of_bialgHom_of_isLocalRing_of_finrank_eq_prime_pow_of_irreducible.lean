@@ -23,10 +23,7 @@ p2m_reactivate "P2MW.S_HopfAlgebra_apply_eq_zero_of_bialgHom_of_isLocalRing_of_f
 variable {R U}
 
 lemma nuq_mul_apply (f g : nuq_C R U) (v : U) : (f * g) v = f v * g v := rfl
-lemma nuq_one_apply (v : U) : (1 : nuq_C R U) v = 1 := rfl
 lemma nuq_zero_apply (v : U) : (0 : nuq_C R U) v = 0 := rfl
-lemma nuq_algebraMap_apply (r : R) (v : U) : (algebraMap R (nuq_C R U) r) v = r := rfl
-
 @[scoped ext] lemma nuq_ext {f g : nuq_C R U} (h : ∀ v, f v = g v) : f = g := funext h
 
 variable [DecidableEq U]

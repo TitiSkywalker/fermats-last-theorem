@@ -165,12 +165,6 @@ theorem hypSec_facts (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFuncti
     rw [← evalAt_zero' w]
     exact w.evalAt_congr hGmem (zero_mem _) (Or.inr (by simpa using hpos))
 
-theorem hypSec_eq_zero_iff (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
-    (hs : IsEmbBasis N s) (a : Fin r → AlgebraicClosure ℚ) (ha : linSec s a ≠ 0) (Za : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-    (hZa : ∀ w, Za w = w.ord (linSec s a) + embDivisor N w) (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) :
-    Za w = 0 ↔ ∑ i, evalVec s w i * a i ≠ 0 :=
-  (hypSec_facts N s hs a ha Za hZa w).2
-
 theorem hypSec_nonneg (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
     (hs : IsEmbBasis N s) (a : Fin r → AlgebraicClosure ℚ) (ha : linSec s a ≠ 0) (Za : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
     (hZa : ∀ w, Za w = w.ord (linSec s a) + embDivisor N w) (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) : 0 ≤ Za w :=
@@ -209,66 +203,6 @@ theorem secVal_ne_zero_iff (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modular
     exact w.evalAt_congr hmem (zero_mem _) (Or.inr (by simpa using hpos))
   · intro h0
     exact w.evalAt_ne_zero hv hne h0
-
-theorem secProd_ne_zero {N : ℕ} [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
-    (k : ℕ) (u : modularFunctionFieldBar N) (Z : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (h : ∀ w, 0 < Z w → secVal s w k u ≠ 0) :
-    secProd s k u Z ≠ 0 := by
-  classical
-  rw [secProd, Finsupp.prod, Finset.prod_ne_zero_iff]
-  intro w _
-  rcases le_or_gt (Z w) 0 with hle | hlt
-  · rw [Int.toNat_of_nonpos hle, pow_zero]; exact one_ne_zero
-  · exact pow_ne_zero _ (h w hlt)
-
-theorem secProd_eq_secVal_mul {N : ℕ} [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
-    (k : ℕ) (u : modularFunctionFieldBar N) (Z : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hZ : ∀ w, 0 ≤ Z w) (hv : 1 ≤ Z v) :
-    secProd s k u Z = secVal s v k u * secProd s k u (Z - Finsupp.single v (1 : ℤ)) := by
-  classical
-  unfold secProd
-  have hv' : v ∈ Z.support := by
-    rw [Finsupp.mem_support_iff]; omega
-  rw [← Finsupp.mul_prod_erase Z v _ hv']
-  by_cases hZv1 : Z v = 1
-  ·
-    have he : Z - Finsupp.single v 1 = Finsupp.erase v Z := by
-      ext w
-      by_cases hw : w = v
-      · subst hw; simp [hZv1]
-      · simp [Finsupp.erase_ne hw, Finsupp.single_apply, Ne.symm hw]
-    rw [he, hZv1]
-    simp
-  · have hv'' : v ∈ (Z - Finsupp.single v (1 : ℤ)).support := by
-      rw [Finsupp.mem_support_iff]; simp; omega
-    rw [← Finsupp.mul_prod_erase (Z - Finsupp.single v (1 : ℤ)) v _ hv'']
-    have he : Finsupp.erase v (Z - Finsupp.single v (1 : ℤ)) = Finsupp.erase v Z := by
-      ext w
-      by_cases hw : w = v
-      · subst hw; simp
-      · simp [Finsupp.erase_ne hw, Finsupp.single_apply, Ne.symm hw]
-    rw [he, ← mul_assoc]
-    congr 1
-    have : (Z v).toNat = ((Z - Finsupp.single v (1 : ℤ)) v).toNat + 1 := by
-      simp; omega
-    rw [this, pow_succ]
-    ring
-
-theorem eval_chowForm_ne_zero_iff {N : ℕ} [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
-    (Z : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (a : Fin r → AlgebraicClosure ℚ) :
-    MvPolynomial.eval a (chowForm s Z) ≠ 0 ↔ ∀ w, Z w ≤ 0 ∨ ∑ i, evalVec s w i * a i ≠ 0 := by
-  classical
-  rw [eval_chowForm, Finsupp.prod, Finset.prod_ne_zero_iff]
-  constructor
-  · intro h w
-    by_cases hw : w ∈ Z.support
-    · have := h w hw
-      rcases Nat.eq_zero_or_pos (Z w).toNat with h0 | hpos
-      · left; exact Int.toNat_eq_zero.1 h0
-      · right; exact fun h' => this (by rw [h', zero_pow hpos.ne'])
-    · left; rw [Finsupp.notMem_support_iff.1 hw]
-  · intro h w hw
-    rcases h w with hle | hne
-    · rw [Int.toNat_of_nonpos hle, pow_zero]; exact one_ne_zero
-    · exact pow_ne_zero _ hne
 
 variable {N : ℕ} [NeZero N] {r : ℕ}
 
@@ -313,15 +247,6 @@ theorem sum_cast_sub_single_eq (s : Fin r → modularFunctionFieldBar N) (hs : I
 theorem sum_mul_le_of_le (Z : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hZ : ∀ w, 0 ≤ Z w)
     (f : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) → ℝ) (S : ℝ) (hf : ∀ y, Z y ≠ 0 → f y ≤ S) :
     (Z.sum fun y n => (n : ℝ) * f y) ≤ S * Z.sum fun _ n => (n : ℝ) := by
-  classical
-  simp only [Finsupp.sum, Finset.mul_sum]
-  refine Finset.sum_le_sum fun y hy => ?_
-  rw [mul_comm S]
-  exact mul_le_mul_of_nonneg_left (hf y (Finsupp.mem_support_iff.mp hy)) (by exact_mod_cast hZ y)
-
-theorem le_sum_mul_of_le (Z : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hZ : ∀ w, 0 ≤ Z w)
-    (f : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) → ℝ) (S : ℝ) (hf : ∀ y, Z y ≠ 0 → S ≤ f y) :
-    S * (Z.sum fun _ n => (n : ℝ)) ≤ Z.sum fun y n => (n : ℝ) * f y := by
   classical
   simp only [Finsupp.sum, Finset.mul_sum]
   refine Finset.sum_le_sum fun y hy => ?_

@@ -45,19 +45,6 @@ theorem eq_zero_of_coeffHecke_eigen_of_apply_one_eq_zero' (k : ℤ) (N : ℕ) (a
         · rw [if_neg hpm, add_zero] at h
           exact h
 
-theorem coeffHecke_eigenvalue_eq_apply_of_apply_one_eq_one' (k : ℤ) (N : ℕ) (a c : ℕ → ℂ)
-    (hT : ∀ p : ℕ, p.Prime → ¬ p ∣ N → ∀ n : ℕ, ModularForm.coeffHeckeT k p a n = c p * a n)
-    (hU : ∀ p : ℕ, p.Prime → p ∣ N → ∀ n : ℕ, ModularForm.coeffHeckeU p a n = c p * a n)
-    (h1 : a 1 = 1) : ∀ p : ℕ, p.Prime → c p = a p := by
-  intro p hp
-  by_cases hpN : p ∣ N
-  · have h := hU p hp hpN 1
-    rw [ModularForm.coeffHeckeU_apply, one_mul, h1, mul_one] at h
-    exact h.symm
-  · have h := hT p hp hpN 1
-    rw [ModularForm.coeffHeckeT_apply, if_neg hp.not_dvd_one, add_zero, one_mul, h1, mul_one] at h
-    exact h.symm
-
 end ModularForm
 
 theorem solution (k : ℤ) (N : ℕ) (a c : ℕ → ℂ)

@@ -192,11 +192,6 @@ private theorem _root_.AlgebraicCurve.WeilDatum.rational_of_mem_support_right_i 
   d.rational v (Or.inr (Finsupp.mem_support_iff.mp hv))
 
 p2m_export "AlgebraicCurve.WeilDatum" "rational_of_mem_support_right_i"
-theorem evalAt_f₁_ne_zero_i (d : WeilDatum K F n) {v : Place K F}
-    (hv : v ∈ d.D₂.support) : v.evalAt d.f₁ ≠ 0 :=
-  v.evalAt_ne_zero (d.rational_of_mem_support_right_i hv) d.f₁_ne_zero
-    (d.ord_f₁_eq_zero_of_mem_support_i hv)
-
 private theorem _root_.AlgebraicCurve.WeilDatum.evalAt_f₂_ne_zero_i (d : WeilDatum K F n) {v : Place K F}
     (hv : v ∈ d.D₁.support) : v.evalAt d.f₂ ≠ 0 :=
   v.evalAt_ne_zero (d.rational_of_mem_support_left_i hv) d.f₂_ne_zero

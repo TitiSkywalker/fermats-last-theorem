@@ -39,13 +39,6 @@ theorem apply_eq_apply_of_hasDerivAt_zero {D : ℂ → ℂ}
   ext1
   simp
 
-theorem sub_eq_const_of_forall_hasDerivAt {F G : ℂ → ℂ} {f : ℍ → ℂ}
-    (hF : ∀ τ : ℍ, HasDerivAt F (f τ) ↑τ) (hG : ∀ τ : ℍ, HasDerivAt G (f τ) ↑τ) :
-    ∃ c : ℂ, ∀ τ : ℍ, F ↑τ - G ↑τ = c := by
-  refine ⟨F ↑UpperHalfPlane.I - G ↑UpperHalfPlane.I, fun τ => ?_⟩
-  exact apply_eq_apply_of_hasDerivAt_zero
-    (D := fun z => F z - G z) (fun σ => by have h__af := (hF σ).sub (hG σ); simp at h__af; exact h__af) τ UpperHalfPlane.I
-
 end Constancy
 
 section ChainRule

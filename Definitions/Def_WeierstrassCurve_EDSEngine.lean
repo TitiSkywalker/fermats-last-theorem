@@ -102,9 +102,6 @@ lemma net_add_sub_iff (m n : ℤ) :
   rw [net]; conv_rhs => rw [← sub_eq_zero]
   ring_nf
 
-lemma addMulSub_two_zero : addMulSub W 2 0 = W 1 ^ 2 := (sq _).symm
-lemma addMulSub_three_one : addMulSub W 3 1 = W 2 * W 1 := rfl
-
 lemma addMulSub_even (m n : ℤ) : addMulSub W (2 * m) (2 * n) = W (m + n) * W (m - n) := by
   simp_rw [addMulSub, ← left_distrib, ← mul_sub_left_distrib, Int.mul_tdiv_cancel_left _ two_ne_zero]
 
@@ -149,12 +146,6 @@ namespace HaveSameParity₄
 open Int Equiv
 
 variable {W a b c d} (same : HaveSameParity₄ a b c d)
-
-include same in
-lemma rel₄_eq_net : rel₄ W a b c d = net W ((a - d) / 2) ((b - d) / 2) ((c - d) / 2) d := by
-  have h := @Int.two_mul_ediv_two_of_even
-  rw [net_eq_rel₄, h, h, h]; · simp_rw [sub_add_cancel]
-  all_goals simp only [← negOnePow_eq_iff, same.1, same.2.1, same.2.2]
 
 include same in
 lemma even_sum : Even (a + b + c + d) := by
@@ -253,15 +244,6 @@ theorem rel₆_eq₁₀ (c d m n r s : ℤ) :
       + rel₆ W n c m r s d - rel₆ W r c m n s d + rel₆ W s c m n r d
       + rel₆ W n r m s c d - rel₆ W n s m r c d + rel₆ W r s m n c d
       - 2 * rel₆ W m d n r s c := by
-  simp_rw [rel₆, rel₄]; ring
-
-theorem addMulSub_sq_mul_rel₄_eq₉ (c d m n r s : ℤ) :
-    (addMulSub W c d) ^ 2 * rel₄ W m n r s =
-      addMulSub W m c * (rel₆ W n d r s c d - rel₆ W r d n s c d + rel₆ W s d n r c d)
-
-      - addMulSub W m d * (rel₆ W n c r s c d - rel₆ W r c n s c d + rel₆ W s c n r c d)
-      + addMulSub W c d * (rel₆ W n r m s c d - rel₆ W n s m r c d + rel₆ W r s m n c d) := by
-
   simp_rw [rel₆, rel₄]; ring
 
 def OddRec (m : ℤ) : Prop :=
@@ -505,11 +487,6 @@ include ell in
 lemma evenRec (m : ℤ) : EvenRec W m := (rel₃_iff_evenRec W m).mp (ell _ _ _)
 
 include ell in
-lemma zero' [IsReduced R] : W 0 = 0 := by
-  have := ell 0 0 0
-  simp_rw [add_zero, sub_self, mul_assoc, ← pow_succ'] at this
-  exact IsReduced.eq_zero _ ⟨_, this⟩
-include ell in
 
 lemma zero (m : ℤ) (mem : W (2 * m) ∈ R⁰) : W 0 = 0 := by
   have := ell m m (2 * m)
@@ -544,10 +521,6 @@ protected lemma net (p q r s : ℤ) : net W p q r s = 0 := by
   rw [net_eq_rel₄]
   refine ell.rel₄ one two ?_
   simp_rw [HaveSameParity₄, Int.negOnePow_add, Int.negOnePow_two_mul, one_mul, true_and]
-include ell in
-include one two in
-lemma invar (s m n : ℤ) : invarNum W s m * invarDenom W s n = invarNum W s n * invarDenom W s m :=
-  invar_of_net _ (ell.net one two) _ _ _
 end IsEllSequence'
 
 variable (b c d : R)
@@ -581,10 +554,6 @@ def compl₂EDS : R :=
   letI p := preNormEDS (b ^ 4) c d
   (p (m - 1) ^ 2 * p (m + 2) - p (m - 2) * p (m + 1) ^ 2) * if Even m then 1 else b
 
-lemma compl₂EDSAux_neg : compl₂EDSAux b c d (-m) = -compl₂EDS b c d m - compl₂EDSAux b c d m := by
-  simp_rw [compl₂EDSAux, compl₂EDS, neg_sub_left, neg_add_eq_sub, ← neg_sub m,
-    preNormEDS_neg, even_neg]; ring_nf
-
 @[simp] lemma compl₂EDS_zero : compl₂EDS b c d 0 = 2 := by simp [compl₂EDS, one_add_one_eq_two]
 @[simp] lemma compl₂EDS_one : compl₂EDS b c d 1 = b := by simp [compl₂EDS]
 @[simp] lemma compl₂EDS_two : compl₂EDS b c d 2 = d := by simp [compl₂EDS]
@@ -596,9 +565,6 @@ lemma normEDS_mul_compl₂EDS :
     normEDS b c d m * compl₂EDS b c d m = normEDS b c d (2 * m) := by
   rw [show compl₂EDS b c d m = complEDS₂ b c d m from rfl]
   exact normEDS_mul_complEDS₂ b c d m
-
-lemma normEDS_dvd_two_mul : normEDS b c d m ∣ normEDS b c d (2 * m) :=
-  ⟨_, (normEDS_mul_compl₂EDS b c d m).symm⟩
 
 lemma compl₂EDS_mul_b : letI W := normEDS b c d
     compl₂EDS b c d m * b = W (m - 1) ^ 2 * W (m + 2) - W (m - 2) * W (m + 1) ^ 2 := by
@@ -700,11 +666,6 @@ noncomputable def universalNormEDS : ℤ → MvPolynomial Param ℤ := normEDS (
 lemma normEDS_eq_aeval : normEDS b c d = (aeval (Param.rec b c d) <| universalNormEDS ·) := by
   simp_rw [universalNormEDS, map_normEDS_fl, aeval_X]
 
-lemma compl₂EDS_eq_aeval :
-    compl₂EDS b c d =
-      (aeval (Param.rec b c d) <| compl₂EDS (X (R := ℤ) B) (X C) (X D) ·) := by
-  simp_rw [map_compl₂EDS, aeval_X]
-
 lemma complEDS_eq_aeval :
     EllSequence.complEDS b c d =
       (aeval (Param.rec b c d) <| EllSequence.complEDS (X (R := ℤ) B) (X C) (X D) · ·) := by
@@ -753,13 +714,6 @@ lemma normEDS_two_three_two : normEDS 2 3 2 = id := by
   exacts [mem_nonZeroDivisors_of_ne_zero one_ne_zero,
     mem_nonZeroDivisors_of_ne_zero two_ne_zero, rfl, rfl, rfl, rfl]
 
-lemma compl₂EDS_two_three_two (n : ℤ) : compl₂EDS (2 : ℤ) 3 2 n = 2 := by
-  obtain rfl | hn := eq_or_ne n 0
-  · exact compl₂EDS_zero ..
-  · have := normEDS_mul_compl₂EDS (2 : ℤ) 3 2 n
-    rwa [normEDS_two_three_two, id_eq, id_eq, mul_comm,
-      mul_cancel_right_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hn)] at this
-
 lemma universalNormEDS_ne_zero {n : ℤ} (hn : n ≠ 0) : universalNormEDS n ≠ 0 := by
   intro h
   refine hn ?_
@@ -774,20 +728,6 @@ section Divisibility
 
 variable (one : W 1 ∈ R⁰) (two : W 2 ∈ R⁰)
   (dvd₁₂ : W 1 ∣ W 2) (dvd₁₃ : W 1 ∣ W 3) (dvd₂₄ : W 2 ∣ W 4)
-
-include ellW one two dvd₁₂ dvd₁₃ dvd₂₄ in
-theorem IsEllSequence'.eq_normEDS_of_dvd : ∃ b c d, W = (W 1 * normEDS b c d ·) := by
-  obtain ⟨b, h₁₂⟩ := dvd₁₂
-  obtain ⟨c, h₁₃⟩ := dvd₁₃
-  obtain ⟨d, h₂₄⟩ := dvd₂₄
-  exact ⟨b, c, d, ellW.ext (IsEllSequence'.normEDS.smul _) one two (by simp) (by simp [h₁₂])
-    (by simp [h₁₃]) (by rw [h₂₄, h₁₂, normEDS_four]; ring)⟩
-
-include one two in
-
-theorem IsEllDivSequence'.eq_normEDS (h : IsEllDivSequence' W) :
-    ∃ b c d, W = (W 1 * normEDS b c d ·) :=
-  h.1.eq_normEDS_of_dvd one two (h.2 _ _ ⟨2, rfl⟩) (h.2 _ _ ⟨3, rfl⟩) (h.2 _ _ ⟨2, rfl⟩)
 
 section Complement
 
@@ -924,24 +864,6 @@ end EllSequence
 
 end Complement
 
-protected theorem IsDivSequence'.normEDS : IsDivSequence' (normEDS b c d) := by
-  rintro m _ ⟨n, rfl⟩
-  rw [Nat.cast_mul, mul_comm (m : ℤ), ← normEDS_mul_complEDS]
-  exact dvd_mul_right _ _
-
-protected theorem IsEllDivSequence'.normEDS : IsEllDivSequence' (normEDS b c d) :=
-  ⟨IsEllSequence'.normEDS, IsDivSequence'.normEDS⟩
-
-include ellW one two dvd₁₂ dvd₁₃ dvd₂₄ in
-
-lemma IsEllSequence'.isDivSequence_of_dvd : IsDivSequence' W := by
-  obtain ⟨b, c, d, h⟩ := ellW.eq_normEDS_of_dvd one two dvd₁₂ dvd₁₃ dvd₂₄
-  rw [h]; exact IsDivSequence'.normEDS.smul _
-
-include ellW one two dvd₁₂ dvd₁₃ dvd₂₄ in
-lemma IsEllSequence'.isEllDivSequence_of_dvd : IsEllDivSequence' W :=
-  ⟨ellW, ellW.isDivSequence_of_dvd one two dvd₁₂ dvd₁₃ dvd₂₄⟩
-
 end Divisibility
 
 section
@@ -954,10 +876,6 @@ lemma net_normEDS (p q r s : ℤ) : net (normEDS b c d) p q r s = 0 := by
     first
       | exact one_ne_zero
       | exact MvPolynomial.X_ne_zero _
-
-lemma rel₄_normEDS (p q r s : ℤ) (same : HaveSameParity₄ p q r s) :
-    rel₄ (normEDS b c d) p q r s = 0 := by
-  rw [same.rel₄_eq_net, net_normEDS]
 
 lemma invar_normEDS (s m n : ℤ) :
     invarNum (normEDS b c d) s m * invarDenom (normEDS b c d) s n =
@@ -1109,8 +1027,6 @@ abbrev curveRing : WeierstrassCurve Univ.Ring :=
 abbrev curveField : WeierstrassCurve Univ.Field :=
   WeierstrassCurve.baseChange curve Univ.Field
 
-lemma curveField_eq : curveField = pointedCurve := rfl
-
 end Univ
 
 def cusp : Affine ℤ := { a₁ := 0, a₂ := 0, a₃ := 0, a₄ := 0, a₆ := 0 }
@@ -1249,15 +1165,6 @@ section Map
 
 variable (f : R →+* S)
 
-lemma map_ψc (n : ℤ) : (W.map f).ψc n = (W.ψc n).map (mapRingHom f) := by
-  simp only [ψc, ← coe_mapRingHom, map_compl₂EDS, map_ψ₂, map_Ψ₃, map_preΨ₄]
-  simp only [coe_mapRingHom, map_C]
-
-lemma map_invar : (W.map f).invar = W.invar.map f := by
-  simp only [invar, map_b₂, map_b₄]
-  simp only [Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_ofNat,
-    map_C, map_X]
-
 open Affine EllSequence in
 lemma map_ωe (n : ℤ) : (W.map f).ωe n = (W.ωe n).map (mapRingHom f) := by
   simp_rw [WeierstrassCurve.ωe, ← coe_mapRingHom, map_add, map_sub, map_mul, map_redInvarDenom,
@@ -1297,15 +1204,6 @@ lemma evalEval_preΨ₄ : (C W.preΨ₄).evalEval x y = polyEval W x y (C curve.
 
 variable {m n : ℤ}
 
-lemma evalEval_ψ : (W.ψ n).evalEval x y = polyEval W x y (curve.ψ n) := by
-  simp_rw [polyEval_apply, ← map_ψ, map_specialize]
-
-lemma evalEval_φ : (W.φ n).evalEval x y = polyEval W x y (curve.φ n) := by
-  simp_rw [polyEval_apply, ← map_φ, map_specialize]
-
-lemma evalEval_ωe : (W.ωe n).evalEval x y =  polyEval W x y (curve.ωe n) := by
-  simp_rw [polyEval_apply, ← map_ωe, map_specialize]
-
 open WeierstrassCurve (ψ φ ωe)
 
 lemma cusp_ψ₂ : cusp.ψ₂ = 2 * Y := by
@@ -1321,15 +1219,6 @@ lemma polyEval_cusp_ψ : polyEval cusp 1 1 (curve.ψ n) = n := by
 lemma polyEval_cusp_φ : polyEval cusp 1 1 (curve.φ n) = 1 := by
   simp_rw [φ, map_sub, map_mul, map_pow, polyEval_cusp_ψ, polyEval]
   simp only [coe_eval₂RingHom, eval₂_C, eval₂_X]; ring
-
-lemma polyEval_cusp_ψc : polyEval cusp 1 1 (curve.ψc n) = 2 := by
-  rw [ψc, map_compl₂EDS, ← evalEval_ψ₂, ← evalEval_Ψ₃, ← evalEval_preΨ₄]
-  simp [cusp_ψ₂, cusp_Ψ₃, cusp_preΨ₄, evalEval, compl₂EDS_two_three_two]
-
-lemma polyEval_cusp_ωe : polyEval cusp 1 1 (curve.ωe n) = 1 := by
-  have := congr(polyEval cusp 1 1 $(curve.two_mul_ωe n))
-  simp_rw [map_sub, map_mul, map_ofNat, polyEval_cusp_ψc] at this
-  simpa [cusp, polyEval, specialize, curve] using this
 
 abbrev ψᵤ (n : ℤ) : Univ.Field := polyToField (curve.ψ n)
 
@@ -1405,11 +1294,6 @@ lemma smulX_ne_smulX (ne : m ≠ n) (ne_neg : m ≠ -n) : smulX m ≠ smulX n :=
   rw [Ne, ← add_eq_zero_iff_eq_neg, add_comm] at ne_neg
   refine div_ne_zero (mul_ne_zero ?_ ?_) (pow_ne_zero _ <| mul_ne_zero ?_ ?_) <;>
     apply ψᵤ_ne_zero <;> assumption
-
-lemma smulX_eq_smulX_iff : smulX m = smulX n ↔ m = n ∨ m = -n := by
-  refine ⟨fun h ↦ ?_, ?_⟩
-  · contrapose! h; exact smulX_ne_smulX h.1 h.2
-  · rintro (rfl|rfl); exacts [rfl, smulX_neg]
 
 private lemma smulY_sub_negY_aux {F} [Field F] {a₁ a₃ x y z : F} (h0 : z ≠ 0) :
     y / z ^ 3 - (-(y / z ^ 3) - a₁ * (x / z ^ 2) - a₃) =
@@ -1565,9 +1449,6 @@ theorem zsmul_point_eq_smulX_smulY : n ≠ 0 →
     simp_rw [smulX_neg, smulY_neg h0, neg_smul, eq, neg_some]
     exact ⟨(Affine.nonsingular_neg ..).mpr ns, trivial⟩
 
-lemma nonsingular_smulX_smulY (hn : n ≠ 0) : Affine.Nonsingular curveField (smulX n) (smulY n) := by
-  exact (zsmul_point_eq_smulX_smulY hn).1
-
 lemma zsmul_point_ne_zero (h0 : n ≠ 0) : n • Affine.point ≠ 0 := by
   obtain ⟨ns, eq⟩ := zsmul_point_eq_smulX_smulY h0
   rw [eq]; exact Affine.Point.some_ne_zero ns
@@ -1588,16 +1469,11 @@ lemma zsmul_point_ne (h : m ≠ n) : m • Jacobian.point ≠ n • Jacobian.poi
   rw [← sub_ne_zero, sub_eq_add_neg, ← sub_zsmul]
   exact zsmul_point_ne_zero (sub_ne_zero.mpr h)
 
-lemma point_point : Jacobian.point.point = ⟦![polyToField (C X), polyToField Y, 1]⟧ := rfl
-
 abbrev smulPoly (n : ℤ) : Fin 3 → Poly := ![curve.φ n, curve.ωe n, curve.ψ n]
 
 abbrev smulRing (n : ℤ) : Fin 3 → Univ.Ring := AdjoinRoot.mk _ ∘ smulPoly n
 
 abbrev smulField (n : ℤ) : Fin 3 → Univ.Field := polyToField ∘ smulPoly n
-
-lemma algebraMap_comp_smulRing (n : ℤ) : algebraMap _ _ ∘ smulRing n = smulField n := by
-  ext i; fin_cases i <;> rfl
 
 theorem zsmul_point_eq_smulField : (n • Jacobian.point).point = ⟦smulField n⟧ := by
   rw [← fin3_def (smulField n), smulField, smulPoly]
@@ -1705,10 +1581,6 @@ lemma addXYZ_smulRing :
   (IsFractionRing.injective Univ.Ring Univ.Field).comp_left <| by
     simp_rw [← map_addXYZ, Jacobian.comp_smul]; exact addXYZ_smulField
 
-lemma addXYZ_smulField₁ :
-    addXYZ curveField (smulField n) (smulField (n + 1)) = smulField (2 * n + 1) := by
-  rw [addXYZ_smulField, add_sub_cancel_left, ψ_one, map_one, one_smul, two_mul, add_comm, add_assoc]
-
 lemma addXYZ_smulRing₁ :
     addXYZ curveRing (smulRing n) (smulRing (n + 1)) = smulRing (2 * n + 1) := by
   rw [addXYZ_smulRing, add_sub_cancel_left, ψ_one, map_one, one_smul, two_mul, add_comm, add_assoc]
@@ -1732,23 +1604,9 @@ lemma ringEval_comp_smulRing (n : ℤ) : ringEval eqn ∘ smulRing n = smulEval 
     ← RingHom.coe_comp, ← eval₂RingHom_eval₂RingHom]
   rw [smulRing, ← Function.comp_assoc, ← RingHom.coe_comp, ringEval_comp_mk, polyEval]
 
-lemma ringEval_ψ (n : ℤ) :
-    ringEval eqn (AdjoinRoot.mk _ <| curve.ψ n) = evalEval x y (W.ψ n) :=
-  congr_fun (ringEval_comp_smulRing eqn n) 2
-
 include eqn in
 lemma dblXYZ_smulEval (n : ℤ) : dblXYZ W (smulEval W x y n) = smulEval W x y (2 * n) := by
   simp_rw [← ringEval_comp_smulRing eqn, ← dblXYZ_smulRing, ← map_dblXYZ, curveRing_map_ringEval]
-
-include eqn in
-lemma addXYZ_smulEval (m n : ℤ) :
-    addXYZ W (smulEval W x y m) (smulEval W x y n) =
-      evalEval x y (W.ψ (n - m)) • smulEval W x y (n + m) := by
-
-  simp_rw [← ringEval_comp_smulRing eqn, ← ringEval_ψ eqn]
-  rw [← Jacobian.comp_smul, ← addXYZ_smulRing, ← map_addXYZ]
-
-  simp_rw [curveRing_map_ringEval]
 
 include eqn in
 lemma addXYZ_smulEval₁ (n : ℤ) :

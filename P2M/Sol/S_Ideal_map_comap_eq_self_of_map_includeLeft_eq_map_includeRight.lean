@@ -69,14 +69,6 @@ p2m_open "Ideal"
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
 
-theorem descentCondition_map (I₀ : Ideal A) : DescentCondition (A := A) (I₀.map (algebraMap A B)) := by
-  unfold DescentCondition
-  rw [Ideal.map_map, Ideal.map_map]
-  congr 1
-  ext a
-  simp [Algebra.TensorProduct.includeLeftRingHom, Algebra.TensorProduct.algebraMap_apply,
-    Algebra.TensorProduct.tmul_one_eq_one_tmul]
-
 theorem comap_includeLeft_map_includeRight [Module.Flat A B] (I : Ideal B) :
     (I.map ((Algebra.TensorProduct.includeRight : B →ₐ[A] B ⊗[A] B) : B →+* B ⊗[A] B)).comap
         (Algebra.TensorProduct.includeLeftRingHom : B →+* B ⊗[A] B) =

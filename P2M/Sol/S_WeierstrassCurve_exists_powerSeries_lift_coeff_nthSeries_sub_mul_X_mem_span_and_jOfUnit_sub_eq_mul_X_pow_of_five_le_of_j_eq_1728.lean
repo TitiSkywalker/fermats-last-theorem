@@ -33,10 +33,6 @@ theorem shortCubic_map {S : Type*} [CommRing S] (f : R →+* S) (a b : R) :
   simp only [shortCubic, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_pow, Polynomial.map_X,
     Polynomial.map_C]
 
-theorem g_map {S : Type*} [CommRing S] (f : R →+* S) (q j : ℕ) (a b : R) :
-    f (g q j a b) = g q j (f a) (f b) := by
-  simp only [g, ← Polynomial.coeff_map, Polynomial.map_pow, shortCubic_map]
-
 theorem twoTorsionPolynomial_short (a b : R) :
     (⟨0, 0, 0, a, b⟩ : WeierstrassCurve R).twoTorsionPolynomial.toPoly = C 4 * shortCubic a b := by
   simp only [WeierstrassCurve.twoTorsionPolynomial, Cubic.toPoly, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
@@ -102,13 +98,6 @@ theorem shortCubic_zero_pow (a : R) (j : ℕ) :
     rw [← pow_add]; congr 1; omega
   rw [this]
   ring
-
-theorem g_zero_eq_zero_of_forall (q j : ℕ) (a : R) (h : ∀ i, i ≤ j → j + 2 * i ≠ q - 1) :
-    g q j a 0 = 0 := by
-  rw [g, shortCubic_zero_pow, Polynomial.finsetSum_coeff]
-  refine Finset.sum_eq_zero fun i hi => ?_
-  rw [Polynomial.coeff_C_mul_X_pow, if_neg]
-  exact fun heq => h i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) heq.symm
 
 theorem g_zero_eq_of_eq (q j : ℕ) (a : R) (i₀ : ℕ) (hi₀ : i₀ ≤ j) (h : j + 2 * i₀ = q - 1) :
     g q j a 0 = (j.choose i₀ : ℕ) * a ^ (j - i₀) := by

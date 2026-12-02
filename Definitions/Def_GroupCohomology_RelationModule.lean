@@ -29,20 +29,6 @@ theorem relationModule.ι_hom_apply (B : Rep.{u} k G) (x : relationModule B) :
 theorem freeCover_hom_apply_ι (B : Rep.{u} k G) (x : relationModule B) :
     (freeCover B).hom ((relationModule.ι B).hom x) = 0 := x.2
 
-abbrev relationSeq (B : Rep.{u} k G) : ShortComplex (Rep.{u} k G) where
-  X₁ := relationModule B
-  X₂ := Rep.free k G B
-  X₃ := B
-  f := relationModule.ι B
-  g := freeCover B
-  zero := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun x => x.2))
-
-theorem relationSeq_X₁ (B : Rep.{u} k G) : (relationSeq B).X₁ = relationModule B := rfl
-theorem relationSeq_X₂ (B : Rep.{u} k G) : (relationSeq B).X₂ = Rep.free k G B := rfl
-theorem relationSeq_X₃ (B : Rep.{u} k G) : (relationSeq B).X₃ = B := rfl
-theorem relationSeq_f (B : Rep.{u} k G) : (relationSeq B).f = relationModule.ι B := rfl
-theorem relationSeq_g (B : Rep.{u} k G) : (relationSeq B).g = freeCover B := rfl
-
 section Int
 
 variable {G : Type} [Group G]
@@ -66,9 +52,6 @@ def relationRepInt (B : Rep ℤ G) : Representation ℤ G (relationCarrier B) wh
     change ((relationModule B).ρ (g * h)) x = ((relationModule B).ρ g) (((relationModule B).ρ h) x)
     rw [map_mul]
     rfl
-
-theorem relationRepInt_apply (B : Rep ℤ G) (g : G) (x : relationCarrier B) :
-    relationRepInt B g x = ((relationModule B).ρ g : relationModule B → relationModule B) x := rfl
 
 abbrev relationModuleInt (B : Rep ℤ G) : Rep ℤ G := Rep.of (relationRepInt B)
 

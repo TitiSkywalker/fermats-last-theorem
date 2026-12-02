@@ -86,10 +86,6 @@ lemma mem_admSub_iff (S₀ : Finset Nat.Primes) (x : H1 M) :
         A.LiesOverPrime (q : ℕ) → ∃ m : M, ∀ g ∈ A.inertiaSubgroupIn ℚ, c g = M.ρ g m - m) ∧
       H1π M c = x := Iff.rfl
 
-theorem H1π_surj {G : Type} [Group G] (B : Rep K G) (x : H1 B) :
-    ∃ c : cocycles₁ B, H1π B c = x :=
-  H1_induction_on x (fun c => ⟨c, rfl⟩)
-
 private abbrev _root_.P2mK4NS.res {H : Type} [Group H] (l : H →* Γ) : H1 M →ₗ[K] H1 (Rep.res l M) :=
   (groupCohomology.map l (𝟙 (Rep.res l M)) 1).hom
 
@@ -118,15 +114,6 @@ section Scalars
 variable {k : Type} [Field k] {p : ℕ} [Fact p.Prime] [Algebra (ZMod p) k]
 
 variable {W : Type} [AddCommGroup W] [Module k W] [Module (ZMod p) W]
-
-lemma isScalarTower_zmod : IsScalarTower (ZMod p) k W := by
-  constructor
-  intro a b v
-  have h1 : ∀ (X : Type) [AddCommGroup X] [Module (ZMod p) X] (x : X), a • x = (a.val : ℕ) • x := by
-    intro X _ _ x
-    conv_lhs => rw [← ZMod.natCast_zmod_val a]
-    exact Nat.cast_smul_eq_nsmul (ZMod p) a.val x
-  rw [h1 k b, h1 W (b • v), smul_assoc]
 
 end Scalars
 
@@ -477,9 +464,6 @@ def resRep : Representation (ZMod p) Γ (LinearMap.ker (LinearMap.trace k ρbar.
   toFun g := (ρbar.adZeroRep g).restrictScalars (ZMod p)
   map_one' := by ext v; simp
   map_mul' g h := by ext v; simp
-
-lemma resRep_apply (g : Γ) (v : LinearMap.ker (LinearMap.trace k ρbar.V)) :
-    resRep (p := p) ρbar g v = ρbar.adZeroRep g v := rfl
 
 end ResRep
 

@@ -98,10 +98,6 @@ theorem exists_splitting_of_not_forall_isUnit (ha : a ≠ 0) (hb : b ≠ 0) (v :
     (d₁ := algebraMap ℚ K a) (d₂ := (0 : K)) (d₃ := algebraMap ℚ K b) rfl (map_zero _) rfl ψ
   exact ⟨φ, hφ⟩
 
-theorem localBox_mono {X Y : Submodule ℤ ℍ[ℚ, a, b]} (h : X ≤ Y) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    Submodule.localBox X v ≤ Submodule.localBox Y v :=
-  AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, e⟩ => ⟨z, h hz, c, hc, e⟩
-
 theorem pairSym_localBox (ha : a ≠ 0) (hb : b ≠ 0)
     {Λ₁ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h₁ : QuaternionAlgebra.IsMaximalOrder Λ₁) (h' : QuaternionAlgebra.IsMaximalOrder Λ')
     (v : HeightOneSpectrum (𝓞 ℚ)) :
@@ -113,18 +109,6 @@ theorem pairSym_localBox (ha : a ≠ 0) (hb : b ≠ 0)
     obtain ⟨φ, hφ⟩ := exists_splitting_of_not_forall_isUnit ha hb v hdiv
     obtain ⟨e, ⟨h, hO, hO'⟩, ⟨k, hP, hP'⟩⟩ := QuaternionAlgebra.IsMaximalOrder.exists_pair_localBox_iff_conj_diagonal_pow_mem_adicCompletionIntegers h₁ h' v ℓ hℓ hℓv φ hφ
     rw [Matrix.relIndex_inf_conj_diagonal_pow_eq v ℓ hℓ hℓv φ hφ h e _ _ hO hO', inf_comm, Matrix.relIndex_inf_conj_diagonal_pow_eq v ℓ hℓ hℓv φ hφ k e _ _ hP hP']
-
-theorem relIndex_localBox_eq (ha : a ≠ 0) (hb : b ≠ 0)
-    {Λ Λ₁ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h₁ : QuaternionAlgebra.IsMaximalOrder Λ₁) (h' : QuaternionAlgebra.IsMaximalOrder Λ')
-    (hle₁ : Λ ≤ Λ₁) (hle' : Λ ≤ Λ') (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (Submodule.localBox Λ v).relIndex (Submodule.localBox Λ' v) = (Submodule.localBox Λ v).relIndex (Submodule.localBox Λ₁ v) := by
-  have hM : Submodule.localBox Λ v ≤ Submodule.localBox Λ₁ v ⊓ Submodule.localBox Λ' v :=
-    le_inf (localBox_mono hle₁ v) (localBox_mono hle' v)
-  rw [← AddSubgroup.relIndex_mul_relIndex (Submodule.localBox Λ v) (Submodule.localBox Λ₁ v ⊓ Submodule.localBox Λ' v)
-        (Submodule.localBox Λ' v) hM inf_le_right,
-      ← AddSubgroup.relIndex_mul_relIndex (Submodule.localBox Λ v) (Submodule.localBox Λ₁ v ⊓ Submodule.localBox Λ' v)
-        (Submodule.localBox Λ₁ v) hM inf_le_left,
-      pairSym_localBox ha hb h₁ h' v]
 
 end IndexSym50
 

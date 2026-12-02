@@ -125,123 +125,17 @@ theorem ne_zero_of_gaussUnit {f : LaurentSeries L}
   have : (⟨0, h⟩ : modularLocalized N A red) = 0 := rfl
   rw [this, map_zero]
 
-theorem exists_coeff_red_ne_zero (t : modularRing N A)
-    (ht : redRes A red (modularRing N A) (modularRing_le_integralCoeffs N A) t ≠ 0) :
-    ∃ n : ℤ, red ⟨(t : LaurentSeries L).coeff n, modularRing_le_integralCoeffs N A t.2 n⟩ ≠ 0 := by
-  by_contra hall
-  push_neg at hall
-  apply ht
-  ext n
-  rw [redRes_apply, coeffRed_coeff]
-  simpa using hall n
-
 end GaussUnits
 
 section Constants
 
-theorem coeff_algebraMap_mul {L : Type*} [Field L] (c : L) (x : LaurentSeries L) (n : ℤ) :
-    (algebraMap L (LaurentSeries L) c * x).coeff n = c * x.coeff n := by
-  have h : algebraMap L (LaurentSeries L) c = HahnSeries.C c := by
-    ext m
-    rw [HahnSeries.algebraMap_apply', show algebraMap L (PowerSeries L) c = PowerSeries.C c from by simp,
-      HahnSeries.ofPowerSeries_C]
-  rw [h, HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul]
-
 variable {N : ℕ} [NeZero N] {L : Type*} [Field L] {A : ValuationSubring L} {k : Type*} [Field k]
-
-theorem gaussUnit_congr {red : A →+* k} {f g : LaurentSeries L} (e : f = g)
-    (hf : ∃ h : f ∈ modularLocalized N A.toSubring red, modularRedLocHom N A.toSubring red ⟨f, h⟩ ≠ 0) :
-    ∃ h : g ∈ modularLocalized N A.toSubring red, modularRedLocHom N A.toSubring red ⟨g, h⟩ ≠ 0 := by
-  subst e; exact hf
-
-theorem inv_mem_of_red_ne_zero (red : A →+* k)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
-    {u : L} (hu : u ∈ A) (hru : red ⟨u, hu⟩ ≠ 0) : u ≠ 0 ∧ u⁻¹ ∈ A := by
-  have hunit : IsUnit (⟨u, hu⟩ : A) := by
-    by_contra hnu
-    exact hru ((hker _).mpr ((IsLocalRing.mem_maximalIdeal _).mpr hnu))
-  obtain ⟨w, hw⟩ := hunit
-  have hu0 : u ≠ 0 := by
-    rintro rfl
-    apply hru
-    have : (⟨(0 : L), hu⟩ : A) = 0 := rfl
-    rw [this, map_zero]
-  refine ⟨hu0, ?_⟩
-  have hmul : ((w : A) : L) * ((w⁻¹ : Aˣ) : A) = 1 := congrArg Subtype.val (Units.mul_inv w)
-  rw [hw] at hmul
-  have : u⁻¹ = ((w⁻¹ : Aˣ) : A) := (eq_inv_of_mul_eq_one_right hmul).symm
-  rw [this]
-  exact ((w⁻¹ : Aˣ) : A).2
-
-theorem const_mem_of_gaussUnit_algebraMap (red : A →+* k)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A) {c : L}
-    (h : ∃ h : algebraMap L (LaurentSeries L) c ∈ modularLocalized N A.toSubring red,
-      modularRedLocHom N A.toSubring red ⟨_, h⟩ ≠ 0) :
-    c ∈ A ∧ c⁻¹ ∈ A := by
-  obtain ⟨hm, hu⟩ := h
-  have hm' := hm
-  rw [modularLocalized, mem_localizedAtKer] at hm'
-  obtain ⟨r, s, hs, hcs⟩ := hm'
-  have hrne := redRes_num_ne_zero hm hu hs hcs
-  have hsne := redRes_ne_zero_of_notMem (A := A.toSubring) (red := red) (R := modularRing N A.toSubring)
-    (hR := modularRing_le_integralCoeffs N A.toSubring) hs
-  have hcoeff : ∀ n : ℤ, c * (s : LaurentSeries L).coeff n = (r : LaurentSeries L).coeff n := by
-    intro n
-    have e := congrArg (fun x : LaurentSeries L => x.coeff n) hcs
-    beta_reduce at e
-    rw [← e, coeff_algebraMap_mul]
-  obtain ⟨n, hn⟩ := exists_coeff_red_ne_zero s hsne
-  obtain ⟨hsn0, hsninv⟩ := inv_mem_of_red_ne_zero red hker (modularRing_le_integralCoeffs N A.toSubring s.2 n) hn
-  have hcA : c ∈ A := by
-    have ec : c = (r : LaurentSeries L).coeff n * ((s : LaurentSeries L).coeff n)⁻¹ := by
-      rw [← hcoeff n, mul_assoc, mul_inv_cancel₀ hsn0, mul_one]
-    rw [ec]
-    exact mul_mem (modularRing_le_integralCoeffs N A.toSubring r.2 n) hsninv
-  obtain ⟨n', hn'⟩ := exists_coeff_red_ne_zero r hrne
-  obtain ⟨hrn0, hrninv⟩ := inv_mem_of_red_ne_zero red hker (modularRing_le_integralCoeffs N A.toSubring r.2 n') hn'
-  have hcinv : c⁻¹ = (s : LaurentSeries L).coeff n' * ((r : LaurentSeries L).coeff n')⁻¹ := by
-    apply inv_eq_of_mul_eq_one_right
-    rw [← mul_assoc, hcoeff n', mul_inv_cancel₀ hrn0]
-  refine ⟨hcA, ?_⟩
-  rw [hcinv]
-  exact mul_mem (modularRing_le_integralCoeffs N A.toSubring s.2 n') hrninv
 
 end Constants
 
 section ConstUnit
 
 variable {N : ℕ} [NeZero N] {A : ValuationSubring (AlgebraicClosure ℚ)} {k : Type*} [Field k]
-
-theorem isUnit_const_of_gaussUnit_smul (red : A →+* k)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
-    (g : ↥(modularFunctionFieldBar N)) (c : AlgebraicClosure ℚ) (hc : c ≠ 0)
-    (hg : ((g : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ)) ∈ modularLocalized N A.toSubring red)
-    (hgu : modularRedLocHom N A.toSubring red ⟨_, hg⟩ ≠ 0)
-    (hcg : ((c • g : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ)) ∈ modularLocalized N A.toSubring red)
-    (hcgu : modularRedLocHom N A.toSubring red ⟨_, hcg⟩ ≠ 0) :
-    ∃ h : c ∈ A, IsUnit (⟨c, h⟩ : A) := by
-  have hg0 : ((g : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ)) ≠ 0 :=
-    ne_zero_of_gaussUnit ⟨hg, hgu⟩
-  have ecoe : ((c • g : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ))
-      = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) c
-        * ((g : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ)) := by
-    rw [IntermediateField.coe_smul, Algebra.smul_def]
-  have e : ((c • g : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ))
-        * (((g : modularFunctionFieldBar N) : LaurentSeries (AlgebraicClosure ℚ)))⁻¹
-      = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) c := by
-    rw [ecoe, mul_assoc, mul_inv_cancel₀ hg0, mul_one]
-  have hconst := gaussUnit_congr e (gaussUnit_mul ⟨hcg, hcgu⟩ (gaussUnit_inv ⟨hg, hgu⟩))
-  obtain ⟨hcA, hcinvA⟩ := const_mem_of_gaussUnit_algebraMap red hker hconst
-  exact ⟨hcA, ⟨⟨⟨c, hcA⟩, ⟨c⁻¹, hcinvA⟩, Subtype.ext (mul_inv_cancel₀ hc), Subtype.ext (inv_mul_cancel₀ hc)⟩, rfl⟩⟩
-
-theorem inv_mem_of_isUnit {L : Type*} [Field L] {A : ValuationSubring L} {c : L} (hcA : c ∈ A)
-    (hu : IsUnit (⟨c, hcA⟩ : A)) : c⁻¹ ∈ A := by
-  obtain ⟨w, hw⟩ := hu
-  have hmul : ((w : A) : L) * ((w⁻¹ : Aˣ) : A) = 1 := congrArg Subtype.val (Units.mul_inv w)
-  rw [hw] at hmul
-  have : c⁻¹ = ((w⁻¹ : Aˣ) : A) := inv_eq_of_mul_eq_one_right hmul
-  rw [this]
-  exact ((w⁻¹ : Aˣ) : A).2
 
 end ConstUnit
 

@@ -711,30 +711,13 @@ theorem coeffMap_smul (s : IsometricAut K₀ K) (g : PGL(2, K₀)) (f : ↥(holR
   rw [inv_toRingEquiv] at h
   exact h.symm
 
-def toAmbient (s : IsometricAut K₀ K) : Mumford.AmbientSemilinearAut K PGL(2, K₀) ↥(holRing ϖ) where
-  base := s.toRingEquiv
-  map := s.coeffMap ϖ
-  map_algebraMap := s.coeffMap_algebraMap ϖ
-  map_smul := fun g f => s.coeffMap_smul ϖ g f
-
 end IsometricAut
 
 end Actions
 
-theorem iUnion_affinoid (h : IsExhausted ϖ) : (⋃ n, affinoid ϖ n) = upperHalfPlane K₀ K :=
-  Set.Subset.antisymm (Set.iUnion_subset fun n => affinoid_subset_upperHalfPlane ϖ n)
-    fun z hz => Set.mem_iUnion.2 (h z hz)
-
 section Hom
 
 variable [DecidableEq K]
-
-def IsometricAut.toAmbientHom : IsometricAut K₀ K →* Mumford.AmbientSemilinearAut K PGL(2, K₀) ↥(holRing ϖ) where
-  toFun s := s.toAmbient ϖ
-  map_one' := Mumford.AmbientSemilinearAut.ext rfl
-    (RingEquiv.ext fun f => Subtype.ext (funext fun _ => congrArg (f : ↥(upperHalfPlane K₀ K) → K) (Subtype.ext rfl)))
-  map_mul' _ _ := Mumford.AmbientSemilinearAut.ext rfl
-    (RingEquiv.ext fun _ => Subtype.ext (funext fun _ => rfl))
 
 end Hom
 

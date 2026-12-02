@@ -52,10 +52,3 @@ private theorem ModularCurve.restrictScalars_diffQExpBar_eq_qExpansionDiffAlong 
       qExpansionDiffAlong (modularFunctionFieldBar N).val :=
   LinearMap.ext fun ω => (qExpansionDiffAlong_val_eq_diffQExpBar N ω).symm
 
-open _root_.ModularCurve _root_.P2MW.S_ModularCurve_qExpansionDiffAlong_val_eq_diffQExpBar.ModularCurve in
-
-theorem solution (N : ℕ) [NeZero N]
-    (ω : Ω[modularFunctionFieldBar N⁄AlgebraicClosure ℚ]) :
-    qExpansionDiffAlong (modularFunctionFieldBar N).val ω = diffQExpBar N ω :=
-  ModularCurve.qExpansionDiffAlong_val_eq_diffQExpBar N ω
-

@@ -62,8 +62,6 @@ def subMod (W : Y.Opens) : Submodule Γ(Y, W) (Γ(P₁, W) × Γ(P₂, W)) where
   add_mem' := fun {p q} hp hq => hS.add_mem W p q hp hq
   smul_mem' := fun r {p} hp => hS.smul_mem W r p hp
 
-lemma mem_subMod {W : Y.Opens} (p : Γ(P₁, W) × Γ(P₂, W)) : p ∈ subMod hS W ↔ p ∈ S W := Iff.rfl
-
 def subRes {W W' : Y.Opens} (h : W' ≤ W) : subMod hS W →+ subMod hS W' where
   toFun p := ⟨resPair h p.1, hS.res h p.1 p.2⟩
   map_zero' := by
@@ -330,10 +328,6 @@ omit [IsAlgClosed κ] in
 @[scoped simp] lemma ofFun_toFun' (W : (XT).Opens) (r : Γ(unitMod XT, W)) : ofFun W (toFun' W r) = r := rfl
 omit [IsAlgClosed κ] in
 lemma ofFun_mul (W : (XT).Opens) (r r' : Γ(XT, W)) : ofFun W (r * r') = r • ofFun W r' := rfl
-omit [IsAlgClosed κ] in
-lemma ofFun_map {W W' : (XT).Opens} (hW : W' ≤ W) (r : Γ(XT, W)) :
-    (unitMod XT).presheaf.map (homOfLE hW).op (ofFun W r) = ofFun W' ((XT).presheaf.map (homOfLE hW).op r) := rfl
-
 def ures (i : Fin s) (V : T.Opens) : Γ(T, V) := T.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (u i : Γ(T, ⊤))
 
 lemma nodeCondition_iff (W : (XT).Opens) (i : Fin s) (f : Γ(C₁T, (i₁T) ⁻¹ᵁ W)) (g : Γ(C₂T, (i₂T) ⁻¹ᵁ W)) :
@@ -421,10 +415,6 @@ lemma appLE_fst_app_eq_appLE_snd_app
 
 def nodeFamily (W : (XT).Opens) : Set (Γ(P¹, W) × Γ(P², W)) :=
   {fg | ∀ i : Fin s, NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i (fn₁ W fg.1) (fn₂ W fg.2)}
-
-lemma nodeFamily_eq (W : (XT).Opens) :
-    nodeFamily (hi₁ := hi₁) (hi₂ := hi₂) (a := a) (b := b) u W =
-      {fg | ∀ i : Fin s, NodeCondition x M₁ M₂ i₁ i₂ hi₁ hi₂ a b h u W i fg.1 fg.2} := rfl
 
 theorem nodeFamily_res {W W' : (XT).Opens} (hW : W' ≤ W) (p : Γ(P¹, W) × Γ(P², W))
     (hp : p ∈ nodeFamily (hi₁ := hi₁) (hi₂ := hi₂) (a := a) (b := b) u W) :

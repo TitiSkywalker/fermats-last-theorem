@@ -59,8 +59,6 @@ def valuationSubring (p : ℕ) [Fact p.Prime] : ValuationSubring ℚ :=
             exact h (Nat.coprime_comm.mp (hp.coprime_iff_not_dvd.mpr hnd))
           exact Nat.Coprime.coprime_dvd_right hpd q.reduced }
 
-theorem mem_valuationSubring_iff (p : ℕ) [Fact p.Prime] (q : ℚ) : q ∈ valuationSubring p ↔ q ∈ GaloisRep.ratLocalizedAt p := Iff.rfl
-
 scoped instance isIntegrallyClosed_R (p : ℕ) [Fact p.Prime] : IsIntegrallyClosed (R p) :=
   inferInstanceAs (IsIntegrallyClosed ↥(valuationSubring p))
 
@@ -480,29 +478,6 @@ theorem coe_chartAlg_eq_of_isIntegral [Algebra.IsIntegral R R'] (S : Set F) :
 theorem mem_chartAlg_iff_of_isIntegral [Algebra.IsIntegral R R'] (S : Set F) (x : F) :
     x ∈ chartAlg R' F S ↔ x ∈ chartAlg R F S :=
   Set.ext_iff.mp (coe_chartAlg_eq_of_isIntegral R R' F S) x
-
-theorem restrictScalars_chartAlg_eq_of_isIntegral [Algebra.IsIntegral R R'] (S : Set F) :
-    (chartAlg R' F S).restrictScalars R = chartAlg R F S :=
-  SetLike.ext fun x => mem_chartAlg_iff_of_isIntegral R R' F S x
-
-theorem modInput_of_isIntegral [Algebra.IsIntegral R R'] (j j' : F)
-    (h : j' ∈ chartAlgFin R' F j ∧ j ∈ chartAlgFin R' F j' ∧
-      (∀ y ∈ chartAlgInf R' F j', ∃ s ∈ chartAlgInf R' F j, (∃ a ∈ chartAlgInf R' F j, s = 1 + j⁻¹ * a) ∧ s * y ∈ chartAlgInf R' F j) ∧
-      (∀ y ∈ chartAlgInf R' F j, ∃ s ∈ chartAlgInf R' F j', (∃ a ∈ chartAlgInf R' F j', s = 1 + j'⁻¹ * a) ∧ s * y ∈ chartAlgInf R' F j')) :
-    j' ∈ chartAlgFin R F j ∧ j ∈ chartAlgFin R F j' ∧
-      (∀ y ∈ chartAlgInf R F j', ∃ s ∈ chartAlgInf R F j, (∃ a ∈ chartAlgInf R F j, s = 1 + j⁻¹ * a) ∧ s * y ∈ chartAlgInf R F j) ∧
-      (∀ y ∈ chartAlgInf R F j, ∃ s ∈ chartAlgInf R F j', (∃ a ∈ chartAlgInf R F j', s = 1 + j'⁻¹ * a) ∧ s * y ∈ chartAlgInf R F j') := by
-  obtain ⟨hfin, hfin', hvis, hvis'⟩ := h
-  simp only [chartAlgFin, chartAlgInf, mem_chartAlg_iff_of_isIntegral R R' F] at hfin hfin' hvis hvis'
-  exact ⟨hfin, hfin', hvis, hvis'⟩
-
-theorem finiteType_chartAlg_of_isIntegral [Algebra.IsIntegral R R'] (S : Set F)
-    [h : Algebra.FiniteType R ↥(chartAlg R F S)] : Algebra.FiniteType R' ↥(chartAlg R' F S) := by
-  have e : ↥(chartAlg R F S) ≃ₐ[R] ↥((chartAlg R' F S).restrictScalars R) :=
-    Subalgebra.equivOfEq _ _ (restrictScalars_chartAlg_eq_of_isIntegral R R' F S).symm
-  have hR : Algebra.FiniteType R ↥((chartAlg R' F S).restrictScalars R) := h.equiv e
-  have hR' : Algebra.FiniteType R ↥(chartAlg R' F S) := hR
-  exact Algebra.FiniteType.of_restrictScalars_finiteType R R' _
 
 end TwoBase
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_iso_pullback_toBase_specMap_atkinLehner_complement_placePin.H1"
@@ -1466,19 +1441,6 @@ p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_iso_pullback_toBase_spec
 
 namespace W5H3
 
-theorem ringHom_R_ext (p : ℕ) {K : Type*} [DivisionRing K] [CharZero K] (f g : R p →+* K) : f = g := by
-  refine RingHom.ext fun r => ?_
-  have hden : (((r : ℚ).den : ℕ) : K) ≠ 0 := Nat.cast_ne_zero.mpr (r : ℚ).den_nz
-  have hmul : r * (((r : ℚ).den : ℕ) : R p) = (((r : ℚ).num : ℤ) : R p) := by
-    apply Subtype.ext
-    push_cast
-    exact Rat.mul_den_eq_num (r : ℚ)
-  have key : ∀ h : R p →+* K, h r * (((r : ℚ).den : ℕ) : K) = (((r : ℚ).num : ℤ) : K) := by
-    intro h
-    have := congrArg h hmul
-    rwa [map_mul, map_natCast, map_intCast] at this
-  exact mul_right_cancel₀ hden ((key f).trans (key g).symm)
-
 end W5H3
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_iso_pullback_toBase_specMap_atkinLehner_complement_placePin.H1 P2MW.S_ModularCurve_XHDRModelAtP_exists_iso_pullback_toBase_specMap_atkinLehner_complement_placePin.Ws6 P2MW.S_ModularCurve_XHDRModelAtP_exists_iso_pullback_toBase_specMap_atkinLehner_complement_placePin.Ws6.W5"
 
@@ -1762,12 +1724,6 @@ theorem isIso_specMap_chartBaseChangeEquiv_symm [Algebra.IsIntegral R R'] (S : S
     by rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, symm_toRingHom_comp_toRingHom, CommRingCat.ofHom_id, Spec.map_id],
     by rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, toRingHom_comp_symm_toRingHom, CommRingCat.ofHom_id, Spec.map_id]⟩⟩
 
-theorem isIso_specMap_chartBaseChangeEquiv [Algebra.IsIntegral R R'] (S : Set F) :
-    IsIso (Spec.map (CommRingCat.ofHom (chartBaseChangeEquiv R R' F S).toRingHom)) :=
-  ⟨⟨Spec.map (CommRingCat.ofHom (chartBaseChangeEquiv R R' F S).symm.toRingHom),
-    by rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, toRingHom_comp_symm_toRingHom, CommRingCat.ofHom_id, Spec.map_id],
-    by rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, symm_toRingHom_comp_toRingHom, CommRingCat.ofHom_id, Spec.map_id]⟩⟩
-
 @[scoped simp] theorem twoBaseIso_hom_preimage_chartFinOpen [Algebra.IsIntegral R R'] :
     (twoBaseIso R R' F j).hom ⁻¹ᵁ chartFinOpen R F j = chartFinOpen R' F j := by
   haveI := isIso_specMap_chartBaseChangeEquiv_symm R R' F {j}
@@ -1785,23 +1741,6 @@ theorem isIso_specMap_chartBaseChangeEquiv [Algebra.IsIntegral R R'] (S : Set F)
       (Spec.map (CommRingCat.ofHom (chartBaseChangeEquiv R R' F {j⁻¹}).symm.toRingHom) ≫ ιInf R' F j).opensRange :=
     TopologicalSpace.Opens.ext (by rw [Scheme.Hom.coe_opensRange, Scheme.Hom.coe_opensRange, ιInf_twoBaseIso_inv])
   rw [h2, Scheme.Hom.opensRange_comp_of_isIso]
-
-theorem exists_iso_twoBase [Algebra.IsIntegral R R'] :
-    ∃ (ι2 : AlgebraicCurve.TwoChartIntegralModel R' F j ≅ AlgebraicCurve.TwoChartIntegralModel R F j)
-      (idFin : ↥(chartAlgFin R F j) →+* ↥(chartAlgFin R' F j)) (idInf : ↥(chartAlgInf R F j) →+* ↥(chartAlgInf R' F j)),
-      (∀ a, ((idFin a : ↥(chartAlgFin R' F j)) : F) = a) ∧ (∀ a, ((idInf a : ↥(chartAlgInf R' F j)) : F) = a) ∧
-      ιFin R' F j ≫ ι2.hom = Spec.map (CommRingCat.ofHom idFin) ≫ ιFin R F j ∧
-      ιInf R' F j ≫ ι2.hom = Spec.map (CommRingCat.ofHom idInf) ≫ ιInf R F j ∧
-      ι2.hom ≫ toBase R F j = toBase R' F j ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')) ∧
-      (∀ (t' : AlgebraicCurve.TwoChartIntegralModel R F j ⟶ Spec (CommRingCat.of R'))
-          (τ : R' →+* ↥(chartAlgFin R F j)),
-        t' ≫ Spec.map (CommRingCat.ofHom (algebraMap R R')) = toBase R F j →
-        (∀ r : R', ((τ r : ↥(chartAlgFin R F j)) : F) = algebraMap R' F r) →
-        ιFin R F j ≫ t' = Spec.map (CommRingCat.ofHom τ) → ι2.hom ≫ t' = toBase R' F j) :=
-  ⟨twoBaseIso R R' F j, (chartBaseChangeEquiv R R' F {j}).toRingHom, (chartBaseChangeEquiv R R' F {j⁻¹}).toRingHom,
-    coe_toRingHom_chartBaseChangeEquiv R R' F {j}, coe_toRingHom_chartBaseChangeEquiv R R' F {j⁻¹},
-    ιFin_twoBaseIso_hom R R' F j, ιInf_twoBaseIso_hom R R' F j, twoBaseIso_hom_toBase R R' F j,
-    fun t' τ ht' hτ hτt => twoBaseIso_hom_comp_eq_toBase R R' F j t' ht' τ hτ hτt⟩
 
 theorem exists_iso_twoBase_of_eq [Algebra.IsIntegral R R'] (j' : F) [Fact (j' ≠ 0)] (hjj' : j = j') :
     ∃ (ι2 : AlgebraicCurve.TwoChartIntegralModel R' F j' ≅ AlgebraicCurve.TwoChartIntegralModel R F j)

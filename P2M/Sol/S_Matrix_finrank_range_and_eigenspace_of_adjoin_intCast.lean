@@ -31,9 +31,6 @@ variable {R}
 
 theorem castM_apply (m : Matrix (Fin n) (Fin n) ℤ) : castM (n := n) R m = m.map (Int.cast : ℤ → R) := rfl
 
-theorem castM_apply_apply (m : Matrix (Fin n) (Fin n) ℤ) (i j : Fin n) :
-    castM (n := n) R m i j = ((m i j : ℤ) : R) := rfl
-
 theorem map_castM {R' : Type*} [CommRing R'] [Algebra R R'] (m : Matrix (Fin n) (Fin n) ℤ) :
     (castM (n := n) R m).map (algebraMap R R') = castM R' m := by
   ext i j
@@ -474,12 +471,6 @@ theorem mem_Esp (R : Type*) [CommRing R] (C : Fin k → Matrix (Fin n) (Fin n) R
   simp only [Esp, LinearMap.mem_ker, funext_iff, Fmap_apply, Pi.zero_apply, sub_eq_zero]
   try exact ⟨fun h i => funext (h i), fun h i j => congrFun (h i) j⟩
 
-theorem Esp_eq_iInf (R : Type*) [CommRing R] (C : Fin k → Matrix (Fin n) (Fin n) R) (μ : Fin k → R) :
-    Esp (n := n) R C μ = ⨅ i, Module.End.eigenspace (Matrix.toLin' (C i)) (μ i) := by
-  ext w
-  rw [mem_Esp, Submodule.mem_iInf]
-  simp only [Module.End.mem_eigenspace_iff, Matrix.toLin'_apply]
-
 theorem finrank_Esp_baseChange (R R' : Type*) [CommRing R] [CommRing R'] [Algebra R R']
     [Module.Flat R R'] [NoZeroDivisors R'] [FaithfulSMul R R']
     (C : Fin k → Matrix (Fin n) (Fin n) R) (μ : Fin k → R) :
@@ -684,8 +675,6 @@ scoped instance : Algebra.IsAlgebraic ℚ ↥(L0 M 𝒪 lam) := Algebra.IsAlgebr
 
 def μL : Fin (kk M) → ↥(L0 M 𝒪 lam) := fun i =>
   ⟨μK M 𝒪 lam i, IntermediateField.subset_adjoin ℚ _ ⟨i, rfl⟩⟩
-
-theorem algebraMap_μL (i : Fin (kk M)) : algebraMap ↥(L0 M 𝒪 lam) (KK 𝒪) (μL M 𝒪 lam i) = μK M 𝒪 lam i := rfl
 
 theorem isPointVals_μL : IsPointVals M (μL M 𝒪 lam) :=
   IsPointVals.of_injective M (algebraMap ↥(L0 M 𝒪 lam) (KK 𝒪)) (FaithfulSMul.algebraMap_injective _ _)

@@ -220,9 +220,6 @@ variable {L : Type*} [Field L] (A : ValuationSubring L) {F : Type*} [Field F] [A
 def gaussRing (f : F) (O : ValuationSubring F) : ValuationSubring ↥(IntermediateField.adjoin L ({f} : Set F)) :=
   O.comap (algebraMap ↥(IntermediateField.adjoin L ({f} : Set F)) F)
 
-theorem mem_gaussRing_iff (f : F) (O : ValuationSubring F) (x : ↥(IntermediateField.adjoin L ({f} : Set F))) :
-    x ∈ gaussRing (L := L) f O ↔ (x : F) ∈ O := Iff.rfl
-
 end D342
 p2m_reactivate "P2MW.S_AlgebraicCurve_RegularProlongation_exists_eq_integers_of_forall_mem_adjoin_iff_of_sum_finrank_eq.D342"
 

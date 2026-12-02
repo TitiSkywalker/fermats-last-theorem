@@ -13,34 +13,6 @@ set_option linter.unusedSectionVars false
 
 namespace CycDepthProof
 
-theorem eq_of_pow_eq_one_of_sub_mem {S : Type*} [CommRing S] [IsDomain S] {Q : Ideal S} [hQ : Q.IsPrime] {k : ℕ}
-    (hk : ((k : ℕ) : S) ∉ Q) {u w : S} (hu : u ^ k = 1) (hw : w ^ k = 1) (h : u - w ∈ Q) : u = w := by
-  have hk0 : k ≠ 0 := by
-    rintro rfl
-    exact hk (by simp)
-  obtain ⟨k', rfl⟩ : ∃ k', k = k' + 1 := Nat.exists_eq_succ_of_ne_zero hk0
-  set t := u * w ^ k' with ht
-  have htw : t * w = u := by rw [ht, mul_assoc, ← pow_succ, hw, mul_one]
-  have htm : t ^ (k' + 1) = 1 := by
-    rw [ht, mul_pow, hu, ← pow_mul, mul_comm k', pow_mul, hw, one_pow, mul_one]
-  have hwQ : w ∉ Q := fun hwQ => hQ.ne_top ((Ideal.eq_top_iff_one _).2 (hw ▸ Q.pow_mem_of_mem hwQ _ k'.succ_pos))
-  have ht1 : t - 1 ∈ Q := by
-    have : (t - 1) * w ∈ Q := by rw [sub_mul, one_mul, htw]; exact h
-    exact (hQ.mem_or_mem this).resolve_right hwQ
-  have hgeom : (∑ i ∈ Finset.range (k' + 1), t ^ i) * (t - 1) = 0 := by rw [geom_sum_mul, htm, sub_self]
-  rcases mul_eq_zero.1 hgeom with h0 | h0
-  · exfalso
-    apply hk
-    have h1 : ∀ i, t ^ i - 1 ∈ Q := fun i => by
-      have := sub_dvd_pow_sub_pow t 1 i
-      rw [one_pow] at this
-      exact Q.mem_of_dvd this ht1
-    have h2 : ∑ i ∈ Finset.range (k' + 1), (t ^ i - 1) ∈ Q := Q.sum_mem fun i _ => h1 i
-    rw [Finset.sum_sub_distrib, h0, Finset.sum_const, Finset.card_range, zero_sub, nsmul_eq_mul, mul_one] at h2
-    simpa using Q.neg_mem_iff.1 h2
-  · rw [sub_eq_zero] at h0
-    rw [← htw, h0, one_mul]
-
 section Cyc
 
 variable (E : Type) [Field E] [NumberField E] (m : ℕ) [NeZero m]
@@ -59,39 +31,7 @@ theorem coe_zi : ((zi E m : 𝓞 F') : F') = IsCyclotomicExtension.zeta m E F' :
 
 variable {E m}
 
-theorem pow_eq_pow_of_sub_mem {Q : Ideal (𝓞 F')} [Q.IsPrime] (hmQ : ((m : ℕ) : 𝓞 F') ∉ Q)
-    {i j : ℕ} (h : zi E m ^ i - zi E m ^ j ∈ Q) : zi E m ^ i = zi E m ^ j :=
-  eq_of_pow_eq_one_of_sub_mem hmQ (by rw [← pow_mul, mul_comm, pow_mul, (zi_spec E m).pow_eq_one, one_pow])
-    (by rw [← pow_mul, mul_comm, pow_mul, (zi_spec E m).pow_eq_one, one_pow]) h
-
 theorem coe_smul (σ : Gal(F'/E)) (x : 𝓞 F') : ((σ • x : 𝓞 F') : F') = σ (x : F') := rfl
-
-theorem exists_smul_zi_eq_pow (σ : Gal(F'/E)) : ∃ k : ℕ, σ • zi E m = zi E m ^ k := by
-  have h : (σ • zi E m) ^ m = 1 := by rw [← smul_pow', (zi_spec E m).pow_eq_one, smul_one]
-  obtain ⟨k, -, hk⟩ := (zi_spec E m).eq_pow_of_pow_eq_one h
-  exact ⟨k, hk.symm⟩
-
-theorem eq_one_of_smul_zi (σ : Gal(F'/E)) (h : σ • zi E m = zi E m) : σ = 1 := by
-  have h' : σ (IsCyclotomicExtension.zeta m E F') = IsCyclotomicExtension.zeta m E F' := by
-    rw [← coe_zi, ← coe_smul, h]
-  set hz := IsCyclotomicExtension.zeta_spec m E F' with hhz
-  apply hz.autToPow_injective E
-  have h1 := hz.autToPow_spec E σ
-  have h2 := hz.autToPow_spec E (1 : Gal(F'/E))
-  have key : IsCyclotomicExtension.zeta m E F' ^ ((hz.autToPow E σ : (ZMod m)ˣ) : ZMod m).val
-      = IsCyclotomicExtension.zeta m E F' ^ ((hz.autToPow E (1 : Gal(F'/E)) : (ZMod m)ˣ) : ZMod m).val := by
-    rw [h1, h2, h', AlgEquiv.one_apply]
-  exact Units.ext (ZMod.val_injective _ (hz.pow_inj (ZMod.val_lt _) (ZMod.val_lt _) key))
-
-theorem inertia_eq_bot (Q : Ideal (𝓞 F')) [Q.IsPrime] (hmQ : ((m : ℕ) : 𝓞 F') ∉ Q) : Q.inertia Gal(F'/E) = ⊥ := by
-  rw [Subgroup.eq_bot_iff_forall]
-  intro σ hσ
-  obtain ⟨k, hk⟩ := exists_smul_zi_eq_pow σ
-  have h1 : σ • zi E m - zi E m ∈ Q := hσ (zi E m)
-  rw [hk] at h1
-  have h2 : zi E m ^ k = zi E m ^ 1 := pow_eq_pow_of_sub_mem hmQ (by rwa [pow_one])
-  rw [pow_one] at h2
-  exact eq_one_of_smul_zi σ (hk.trans h2)
 
 theorem natCast_not_mem_of_under (v : HeightOneSpectrum (𝓞 E)) (w : HeightOneSpectrum (𝓞 F')) (hw : w.under (𝓞 E) = v)
     (hmv : ((m : ℕ) : 𝓞 E) ∉ v.asIdeal) : ((m : ℕ) : 𝓞 F') ∉ w.asIdeal := by
@@ -100,22 +40,6 @@ theorem natCast_not_mem_of_under (v : HeightOneSpectrum (𝓞 E)) (w : HeightOne
   apply hmv
   rw [HeightOneSpectrum.under_asIdeal, Ideal.under, Ideal.mem_comap, map_natCast]
   exact h
-
-attribute [local instance] Ideal.Quotient.field in
-
-theorem ramificationIdx_eq_one (v : HeightOneSpectrum (𝓞 E)) (w : HeightOneSpectrum (𝓞 F')) (hw : w.under (𝓞 E) = v)
-    (hmv : ((m : ℕ) : 𝓞 E) ∉ v.asIdeal) :
-    (w.under (𝓞 E)).asIdeal.ramificationIdx' w.asIdeal = 1 := by
-  have hmQ := natCast_not_mem_of_under v w hw hmv
-  haveI : w.asIdeal.LiesOver (w.under (𝓞 E)).asIdeal := ⟨rfl⟩
-  haveI : w.asIdeal.IsMaximal := w.isMaximal
-  haveI : (w.under (𝓞 E)).asIdeal.IsMaximal := (w.under (𝓞 E)).isMaximal
-  haveI : Algebra.IsSeparable (𝓞 E ⧸ (w.under (𝓞 E)).asIdeal) (𝓞 F' ⧸ w.asIdeal) :=
-    Algebra.IsAlgebraic.isSeparable_of_perfectField
-  rw [Ideal.ramificationIdx'_eq_ramificationIdx (w.under (𝓞 E)).asIdeal w.asIdeal (w.under (𝓞 E)).ne_bot,
-    ← Ideal.ramificationIdxIn_eq_ramificationIdx (w.under (𝓞 E)).asIdeal w.asIdeal Gal(F'/E),
-    ← Ideal.card_inertia_eq_ramificationIdxIn (G := Gal(F'/E)) (w.under (𝓞 E)).asIdeal w.asIdeal,
-    inertia_eq_bot w.asIdeal hmQ, Subgroup.card_bot]
 
 open scoped NumberField.PlaceTransport Pointwise in
 
@@ -161,23 +85,6 @@ theorem two_le_card_quot {E : Type} [Field E] [NumberField E] (v : HeightOneSpec
     2 ≤ Nat.card (𝓞 E ⧸ v.asIdeal) := by
   haveI : Nontrivial (𝓞 E ⧸ v.asIdeal) := Ideal.Quotient.nontrivial_iff.2 v.isPrime.ne_top
   exact Finite.one_lt_card
-
-theorem card_quot_mem {E : Type} [Field E] [NumberField E] (v : HeightOneSpectrum (𝓞 E)) :
-    ((Nat.card (𝓞 E ⧸ v.asIdeal) : ℕ) : 𝓞 E) ∈ v.asIdeal := by
-  letI := Fintype.ofFinite (𝓞 E ⧸ v.asIdeal)
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_natCast, Nat.card_eq_fintype_card]
-  exact Nat.cast_card_eq_zero _
-
-theorem natCast_not_mem_of_coprime {E : Type} [Field E] [NumberField E] (v : HeightOneSpectrum (𝓞 E)) (m : ℕ)
-    (hm : Nat.Coprime m (Nat.card (𝓞 E ⧸ v.asIdeal))) : ((m : ℕ) : 𝓞 E) ∉ v.asIdeal := by
-  intro h
-  have hc : IsCoprime ((m : ℕ) : 𝓞 E) ((Nat.card (𝓞 E ⧸ v.asIdeal) : ℕ) : 𝓞 E) := by
-    have := (Nat.isCoprime_iff_coprime.2 hm).map (Int.castRingHom (𝓞 E))
-    simpa using this
-  obtain ⟨a, b, hab⟩ := hc
-  apply v.isPrime.ne_top
-  rw [Ideal.eq_top_iff_one, ← hab]
-  exact v.asIdeal.add_mem (v.asIdeal.mul_mem_left a h) (v.asIdeal.mul_mem_left b (card_quot_mem v))
 
 theorem exists_eq_pow_mul_le {p : ℕ} (hp : p.Prime) {k d : ℕ} (hd : d ∣ p ^ k * (p - 1)) :
     ∃ a b : ℕ, d = p ^ a * b ∧ 0 < b ∧ b ≤ p - 1 := by

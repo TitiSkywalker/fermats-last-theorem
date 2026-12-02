@@ -59,13 +59,6 @@ theorem fibreMap_overOfIso_hom_inv (e : X p (ΓM M H) hj ≅ X p (ΓM M H) hj) (
   convert fibreMap_id (p := p) (M := M) (H := H) (hj := hj) toκ using 2
   simp [overOfIso]
 
-theorem fibreMap_overOfIso_inv_hom (e : X p (ΓM M H) hj ≅ X p (ΓM M H) hj) (he : e.hom ≫ toBase p (ΓM M H) hj = toBase p (ΓM M H) hj)
-    {κ : Type} [CommRing κ] (toκ : R p →+* κ) :
-    XHDRLevel.fibreMap (overOfIso e.symm (by rw [Iso.symm_hom, Iso.inv_comp_eq, he])) toκ ≫ XHDRLevel.fibreMap (overOfIso e he) toκ = 𝟙 _ := by
-  rw [fibreMap_comp]
-  convert fibreMap_id (p := p) (M := M) (H := H) (hj := hj) toκ using 2
-  simp [overOfIso]
-
 theorem translate (𝔛 : XHDRModelAtP p M H hpM hj)
     (A : ValuationSubring (AlgebraicClosure ℚ))
     (ρ : R p →+* ↥A)

@@ -135,9 +135,6 @@ def diagForm (d : ℕ) [NeZero d] {k : ℤ} (F : ModularForm 𝒮ℒ k) : Modula
   holo' := diag_holo d F
   bdd_at_cusps' hc := diag_bdd_at_cusps d F hc
 
-theorem coe_diagForm (d : ℕ) [NeZero d] {k : ℤ} (F : ModularForm 𝒮ℒ k) :
-    ⇑(diagForm d F) = (⇑F) ∣[k] ModularForm.heckeDiagMatrix d := rfl
-
 theorem diagForm_apply (d : ℕ) [NeZero d] {k : ℤ} (F : ModularForm 𝒮ℒ k) (τ : ℍ) :
     diagForm d F τ = (d : ℂ) ^ (k - 1) * F (ModularForm.heckeDiagMatrix d • τ) :=
   ModularForm.slash_heckeDiagMatrix_apply k (NeZero.ne d) ⇑F τ

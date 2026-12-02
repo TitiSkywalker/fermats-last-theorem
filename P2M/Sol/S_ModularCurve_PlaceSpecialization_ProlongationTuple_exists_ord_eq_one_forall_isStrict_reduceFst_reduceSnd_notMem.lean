@@ -117,22 +117,6 @@ end GeometryN
 
 section SeamN
 
-theorem residue_inv_eq_zero_of_not_mem {A : ValuationSubring (AlgebraicClosure ℚ)} {c : AlgebraicClosure ℚ} (hc : c ∉ A) (hc' : c⁻¹ ∈ A) :
-    IsLocalRing.residue A ⟨c⁻¹, hc'⟩ = 0 := by
-  rw [IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  obtain ⟨w, hw⟩ := hu.exists_right_inv
-  apply hc
-  have hc0 : c ≠ 0 := fun h0 => hc (h0 ▸ A.zero_mem)
-  have h1 : c⁻¹ * (w : AlgebraicClosure ℚ) = 1 := by
-    have := congrArg Subtype.val hw
-    simpa using this
-  have : (w : AlgebraicClosure ℚ) = c := by
-    calc (w : AlgebraicClosure ℚ) = c * (c⁻¹ * w) := by rw [← mul_assoc, mul_inv_cancel₀ hc0, one_mul]
-      _ = c := by rw [h1, mul_one]
-  rw [← this]
-  exact w.2
-
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {N : ℕ} [NeZero N]
   [CharP (ResidueField A) q]
   {data : ModularPolynomialData q} {hKr : KroneckerCongruence q data}
@@ -153,79 +137,6 @@ theorem coe_ι (g : ↥(modularFunctionFieldFullC (ResidueField A) N)) :
     ((R.ι g : ↥(modularFunctionFieldC (ResidueField A) N)) : LaurentSeries (ResidueField A)) =
       (g : LaurentSeries (ResidueField A)) := by
   rw [R.ι_coe, redBar_eq_id, coeffMap_id']
-
-include R in
-
-theorem fullC_eq_C : modularFunctionFieldFullC (ResidueField A) N = modularFunctionFieldC (ResidueField A) N := by
-  refine le_antisymm ?_ (modularFunctionFieldC_le_full (ResidueField A) N)
-  intro x hx
-  have h := coe_ι R ⟨x, hx⟩
-  have hmem : ((R.ι ⟨x, hx⟩ : ↥(modularFunctionFieldC (ResidueField A) N)) : LaurentSeries (ResidueField A))
-      ∈ modularFunctionFieldC (ResidueField A) N := (R.ι ⟨x, hx⟩).2
-  rw [h] at hmem
-  exact hmem
-
-theorem ι_algebraMap (c : ResidueField A) :
-    R.ι (algebraMap (ResidueField A) ↥(modularFunctionFieldFullC (ResidueField A) N) c)
-      = algebraMap (ResidueField A) ↥(modularFunctionFieldC (ResidueField A) N) c := by
-  apply Subtype.ext
-  rw [coe_ι]
-  exact ((IsScalarTower.algebraMap_apply (ResidueField A) ↥(modularFunctionFieldFullC (ResidueField A) N)
-        (LaurentSeries (ResidueField A)) c).symm.trans
-      (IsScalarTower.algebraMap_apply (ResidueField A) ↥(modularFunctionFieldC (ResidueField A) N)
-        (LaurentSeries (ResidueField A)) c))
-
-theorem algebraMap_mem_integers₁ (a : A) :
-    algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) ∈ R.R₁.integers :=
-  (R.R₁.algebraMap_mem_iff a).mpr a.2
-
-theorem algebraMap_mem_integers₂ (a : A) :
-    algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) ∈ R.R₂.integers :=
-  (R.R₂.algebraMap_mem_iff a).mpr a.2
-
-theorem residue₁_algebraMap (a : A)
-    (h : algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) ∈ R.R₁.integers) :
-    R.residue₁ ⟨_, h⟩ =
-      algebraMap (ResidueField A) ↥(modularFunctionFieldC (ResidueField A) N) (IsLocalRing.residue A a) := by
-  rw [ProlongationTuple.residue₁_apply, ← ι_algebraMap R]
-  congr 1
-  exact R.R₁.residue_algebraMap a
-
-theorem residue₂_algebraMap (a : A)
-    (h : algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) ∈ R.R₂.integers) :
-    R.residue₂ ⟨_, h⟩ =
-      algebraMap (ResidueField A) ↥(modularFunctionFieldC (ResidueField A) N) (IsLocalRing.residue A a) := by
-  rw [ProlongationTuple.residue₂_apply, ← ι_algebraMap R]
-  congr 1
-  exact R.R₂.residue_algebraMap a
-
-theorem residue₁_sub_algebraMap (f : ↥(modularFunctionFieldBar (N * q))) (h : f ∈ R.R₁.integers) (a : A)
-    (h' : f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) ∈ R.R₁.integers) :
-    R.residue₁ ⟨_, h'⟩ = R.residue₁ ⟨f, h⟩ -
-      algebraMap (ResidueField A) ↥(modularFunctionFieldC (ResidueField A) N) (IsLocalRing.residue A a) := by
-  rw [← residue₁_algebraMap R a (algebraMap_mem_integers₁ R a), ← map_sub]
-  rfl
-
-theorem residue₂_sub_algebraMap (f : ↥(modularFunctionFieldBar (N * q))) (h : f ∈ R.R₂.integers) (a : A)
-    (h' : f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) ∈ R.R₂.integers) :
-    R.residue₂ ⟨_, h'⟩ = R.residue₂ ⟨f, h⟩ -
-      algebraMap (ResidueField A) ↥(modularFunctionFieldC (ResidueField A) N) (IsLocalRing.residue A a) := by
-  rw [← residue₂_algebraMap R a (algebraMap_mem_integers₂ R a), ← map_sub]
-  rfl
-
-theorem residue₁_one_sub_smul (f : ↥(modularFunctionFieldBar (N * q))) (h : f ∈ R.R₁.integers) (a : A)
-    (ha : IsLocalRing.residue A a = 0)
-    (h' : 1 - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) * f ∈ R.R₁.integers) :
-    R.residue₁ ⟨_, h'⟩ = 1 := by
-  have hx : (⟨_, h'⟩ : R.R₁.integers) = 1 - ⟨_, algebraMap_mem_integers₁ R a⟩ * ⟨f, h⟩ := rfl
-  rw [hx, map_sub, map_one, map_mul, residue₁_algebraMap R a, ha, map_zero, zero_mul, sub_zero]
-
-theorem residue₂_one_sub_smul (f : ↥(modularFunctionFieldBar (N * q))) (h : f ∈ R.R₂.integers) (a : A)
-    (ha : IsLocalRing.residue A a = 0)
-    (h' : 1 - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) * f ∈ R.R₂.integers) :
-    R.residue₂ ⟨_, h'⟩ = 1 := by
-  have hx : (⟨_, h'⟩ : R.R₂.integers) = 1 - ⟨_, algebraMap_mem_integers₂ R a⟩ * ⟨f, h⟩ := rfl
-  rw [hx, map_sub, map_one, map_mul, residue₂_algebraMap R a, ha, map_zero, zero_mul, sub_zero]
 
 theorem residue_ne_zero_iff₁ (x : R.R₁.integers) : R.residue₁ x ≠ 0 ↔ R.R₁.residue x ≠ 0 := by
   rw [ProlongationTuple.residue₁_apply]
@@ -494,40 +405,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
     {data : ModularPolynomialData q} {hKr : KroneckerCongruence q data}
     {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q}
     {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
-
-theorem isStrict_of_mem_support
-    (P : PlaceSpecialization A q N data hKr k red hα hβ)
-    (W : Finset (Place k ↥(modularFunctionFieldC k N))) (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q N k)
-    (Z : Finset (Place k ↥(modularFunctionFieldC k N)))
-    (hZfix : ∀ v, frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr v) = v →
-      v ∉ ssPlaces q N k → v ∈ Z)
-    (htri : ∀ V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)),
-      P.IsStrictFst V ∨ P.IsStrictSnd V ∨
-        (frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr (P.reduceFst V)) = P.reduceFst V ∧
-          P.reduceSnd V = frobOnPlacesGeomLevel k N data hKr (P.reduceFst V)))
-    (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))
-    (V₀ : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))
-    (hDpole : ∀ V, D V < 0 → P.IsStrictFst V ∨ P.IsStrictSnd V)
-    (htube : ∀ V, P.reduceFst V ∈ ssPlaces q N k → 0 < D V → False)
-    (hcount : ∀ V, V ≠ V₀ → 1 ≤ D V → P.reduceFst V ∈ Z → P.reduceSnd V ∈ Z → False) :
-    ∀ V ∈ D.support, V ≠ V₀ → P.IsStrictFst V ∨ P.IsStrictSnd V := by
-  intro V hV hne
-  have hD0 : D V ≠ 0 := Finsupp.mem_support_iff.mp hV
-  rcases lt_or_gt_of_ne hD0 with hneg | hpos
-  · exact hDpole V hneg
-  · rcases htri V with h | h | ⟨hfix, hsnd⟩
-    · exact Or.inl h
-    · exact Or.inr h
-    · exfalso
-      by_cases hss : P.reduceFst V ∈ ssPlaces q N k
-      · exact htube V hss hpos
-      · have h1 : P.reduceFst V ∈ Z := hZfix _ hfix hss
-        have hfix' : frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr (P.reduceSnd V))
-            = P.reduceSnd V := by rw [hsnd, hfix]
-        have hss' : P.reduceSnd V ∉ ssPlaces q N k := by
-          rw [hsnd, mem_ssPlaces_frob_iff W hW]; exact hss
-        have h2 : P.reduceSnd V ∈ Z := hZfix _ hfix' hss'
-        exact hcount V hne (by omega) h1 h2
 
 end Ws23.MOVN
 
@@ -837,32 +714,6 @@ theorem isStrict_of_tables
 end Ws23.MOVN
 
 end Glue
-
-theorem Ws23.MOVN.finsuppDegree_sum_single {α ι : Type*} [DecidableEq α] [Fintype ι] (Q : ι → α) :
-    Finsupp.degree (∑ i, Finsupp.single (Q i) (1 : ℤ)) = Fintype.card ι := by
-  classical
-  rw [map_sum]
-  simp [Finsupp.degree_single]
-
-theorem Ws23.MOVN.finsuppDegree_eq_sum {α : Type*} (D : α →₀ ℤ) :
-    Finsupp.degree D = ∑ i ∈ D.support, D i := rfl
-
-theorem Ws23.MOVN.finsuppDegree_mapDomain {α β : Type*} (r : α → β) (D : α →₀ ℤ) :
-    Finsupp.degree (Finsupp.mapDomain r D) = Finsupp.degree D := by
-  classical
-  rw [Ws23.MOVN.finsuppDegree_eq_sum, Ws23.MOVN.finsuppDegree_eq_sum]
-  show (Finsupp.mapDomain r D).sum (fun _ n => n) = D.sum (fun _ n => n)
-  exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-
-theorem Ws23.MOVN.divisorDegree_eq_finsuppDegree {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (h1 : ∀ w : Place K F, w.deg = 1) (D : Divisor K F) :
-    Divisor.degree D = Finsupp.degree D := by
-  rw [Ws23.MOVN.finsuppDegree_eq_sum]
-  simp only [Divisor.degree, Finsupp.liftAddHom_apply]
-  rw [Finsupp.sum]
-  refine Finset.sum_congr rfl fun w _ => ?_
-  show D w * (w.deg : ℤ) = D w
-  rw [h1, Nat.cast_one, mul_one]
 
 p2m_open "AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization~IsInftySide~IsCuspidal~IsZeroSide~IsCuspidal'"
 

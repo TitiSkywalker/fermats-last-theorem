@@ -74,9 +74,6 @@ def galTwist (σ : L ≃ₐ[K] L) (f : WithConv (H →ₐ[R] L)) : WithConv (H �
 
 variable {R K L H}
 
-theorem galTwist_apply (σ : L ≃ₐ[K] L) (f : WithConv (H →ₐ[R] L)) (x : H) :
-    galTwist R K L H σ f x = σ (f x) := rfl
-
 theorem galTwist_one (f : WithConv (H →ₐ[R] L)) : galTwist R K L H 1 f = f :=
   WithConv.ext (AlgHom.ext fun _ => rfl)
 
@@ -98,9 +95,6 @@ scoped instance ptsAction : DistribMulAction (L ≃ₐ[K] L) (Additive (WithConv
   mul_smul σ τ x := congrArg Additive.ofMul (galTwist_mul σ τ (Additive.toMul x))
   smul_zero σ := congrArg Additive.ofMul (galTwist_convOne (R := R) (H := H) σ)
   smul_add σ x y := congrArg Additive.ofMul (galTwist_convMul σ (Additive.toMul x) (Additive.toMul y))
-
-theorem ptsAction_smul_def (σ : L ≃ₐ[K] L) (x : Additive (WithConv (H →ₐ[R] L))) :
-    σ • x = Additive.ofMul (galTwist R K L H σ (Additive.toMul x)) := rfl
 
 end PointsAction
 

@@ -390,16 +390,6 @@ end K6aS3
 
 namespace K6aS3
 
-theorem exists_mem_closedPoints {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of ℂ)) [LocallyOfFiniteType f] [Nonempty X] :
-    ∃ x : X, x ∈ closedPoints X := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace f
-  have h := JacobsonSpace.closure_inter_closedPoints_eq_closure (isOpen_univ.isLocallyClosed (X := X))
-  rw [Set.univ_inter, closure_univ] at h
-  by_contra hne
-  push Not at hne
-  have h0 : closedPoints (X : Type) = ∅ := Set.eq_empty_iff_forall_notMem.mpr hne
-  rw [h0, closure_empty] at h
-  exact Set.empty_ne_univ h
 end K6aS3
 
 open K6aS3

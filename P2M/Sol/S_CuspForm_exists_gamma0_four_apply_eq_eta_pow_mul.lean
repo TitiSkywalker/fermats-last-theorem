@@ -108,11 +108,6 @@ lemma eta_neg_inv_pow (w : ℂ) (hw : 0 < w.im) (e : ℕ) :
 
 def CS (a' b' c' : ℕ) : ℂ := (I⁻¹) ^ (a' + b' + c') * (2⁻¹ : ℂ) ^ b' * (4⁻¹ : ℂ) ^ c'
 
-lemma CS_ne_zero (a' b' c' : ℕ) : CS a' b' c' ≠ 0 := by
-  unfold CS
-  exact mul_ne_zero (mul_ne_zero (pow_ne_zero _ (inv_ne_zero I_ne_zero)) (pow_ne_zero _ (by norm_num)))
-    (pow_ne_zero _ (by norm_num))
-
 lemma Fc_neg_inv (a' b' c' : ℕ) (z : ℂ) (hz : 0 < z.im) :
     Fc (2 * a') (2 * b') (2 * c') (-z⁻¹) =
       CS a' b' c' * z ^ (a' + b' + c') * Gc (2 * a') (2 * b') (2 * c') z := by

@@ -86,10 +86,6 @@ p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 section generic
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem c3e_algebraMap_residueField (c : K) :
-    algebraMap K v.ResidueField c = residue v.toValuationSubring (algebraMap K v.toValuationSubring c) := by
-  rw [IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField c, ResidueField.algebraMap_eq]
-
 private theorem _root_.AlgebraicCurve.Place.c3e_residue_mk (hv : v.IsRational) (a : v.toValuationSubring) :
     residue v.toValuationSubring a = algebraMap K v.ResidueField (v.evalAt (a : F)) := by
   rw [v.algebraMap_evalAt hv a.2]
@@ -449,15 +445,6 @@ theorem nudge [CharZero K] (hrat : ∀ w : Place K F, w.IsRational)
     show P.adicValuation (fvec (fun l => ((c l : ℤ) : K))) ≤ WithZero.exp (-(1 : ℤ))
     rw [hG]
     exact P.nudge_adicValuation_sub_evalAt_le (hrat P) hzP
-
-theorem nudge_evalAt_add_intCast_smul (P : Place K F) (hP : P.IsRational) {f w : F}
-    (hf : f ∈ P.toValuationSubring) (hw : w ∈ P.toValuationSubring) (n : ℤ) :
-    P.evalAt (f + ((n : ℤ) : K) • w) = P.evalAt f + (n : K) * P.evalAt w := by
-  have hsm : ((n : ℤ) : K) • w ∈ P.toValuationSubring := by
-    rw [Algebra.smul_def]
-    exact mul_mem (P.algebraMap_mem' _) hw
-  rw [P.nudge_evalAt_add hP hf hsm, Algebra.smul_def, P.evalAt_mul hP (P.algebraMap_mem' _) hw,
-    P.evalAt_algebraMap]
 
 theorem c3e_lambda [CharZero K] (hrat : ∀ w : Place K F, w.IsRational)
     (Q : Place K F) (Φ : Finset (Place K F)) {r : ℕ} (Yf : Fin r → F) (w : F)

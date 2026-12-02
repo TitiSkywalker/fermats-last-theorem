@@ -41,13 +41,6 @@ abbrev wpins (F : Type) [Field F] [NumberField F] (c u d₁ d₂ : ℝ) (T : Fin
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem productionPinsGeneral_U_eq (c₀ u₀ e₁ e₂ : ℝ) (T₀ : Finset (AdelicGL2 (𝓞 F) F)) (N : Ideal (𝓞 F)) :
-    (wpins F c₀ u₀ e₁ e₂ T₀).U N = levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F := rfl
-
-theorem productionPinsGeneral_gen_eq (c₀ u₀ e₁ e₂ : ℝ) (T₀ : Finset (AdelicGL2 (𝓞 F) F))
-    (v : HeightOneSpectrum (𝓞 F)) :
-    (wpins F c₀ u₀ e₁ e₂ T₀).gen v = heckeGen (𝓞 F) F v := rfl
-
 def E (v : HeightOneSpectrum (𝓞 F)) : GL (Fin 2) (v.adicCompletion F) →* AdelicGL2 (𝓞 F) F :=
   (AdelicDock.finEmbed (𝓞 F) F).comp (AdelicDock.localEmbed (𝓞 F) F v)
 

@@ -21,8 +21,6 @@ variable {R' K' R K : Type} [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing
   (ι : IntegralHom R' K' R K) (ι' : IntegralHom R K R' K')
   (h₁ : ∀ x : K, ι.toField (ι'.toField x) = x) (h₂ : ∀ x : K', ι'.toField (ι.toField x) = x)
 
-theorem vecMap_apply' (v : Fin 2 → K') (i : Fin 2) : vecMap ι v i = ι.toField (v i) := rfl
-
 include h₂ in
 theorem vecMap_vecMap (v : Fin 2 → K') : vecMap ι' (vecMap ι v) = v := by
   funext i

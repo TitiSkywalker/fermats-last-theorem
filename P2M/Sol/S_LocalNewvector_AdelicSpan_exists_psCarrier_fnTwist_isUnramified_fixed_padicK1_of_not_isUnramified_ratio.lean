@@ -29,10 +29,6 @@ abbrev unitsCoe : ℤ_[q]ˣ →* ℚ_[q]ˣ := Units.map PadicInt.Coe.ringHom.toM
 
 @[scoped simp] theorem val_unitsCoe (u : ℤ_[q]ˣ) : ((unitsCoe q u : ℚ_[q]ˣ) : ℚ_[q]) = ((u : ℤ_[q]) : ℚ_[q]) := rfl
 
-theorem norm_unitsCoe (u : ℤ_[q]ˣ) : ‖((unitsCoe q u : ℚ_[q]ˣ) : ℚ_[q])‖ = 1 := by
-  rw [val_unitsCoe]
-  exact PadicInt.isUnit_iff.mp u.isUnit
-
 theorem unitsCoe_mkUnits {z : ℚ_[q]ˣ} (hz : ‖(z : ℚ_[q])‖ = 1) :
     unitsCoe q (PadicInt.mkUnits hz) = z :=
   Units.ext (by rw [val_unitsCoe, PadicInt.mkUnits_eq])
@@ -238,12 +234,6 @@ theorem mulFn_cTw_smul_mk (g₀ : AutomorphicForm.AdelicGL2 (𝓞 ℚ) ℚ) :
   field_simp
 
 theorem mulFn_cUn_mulFn_cTw (F : AdelicFnCarrier ℚ) : mulFn (cUn η) (mulFn (cTw η) F) = F := by
-  refine AdelicFnCarrier.ext fun g => ?_
-  simp only [toFn_mulFn]
-  have h := chiDet_ne_zero η g
-  field_simp
-
-theorem mulFn_cTw_mulFn_cUn (F : AdelicFnCarrier ℚ) : mulFn (cTw η) (mulFn (cUn η) F) = F := by
   refine AdelicFnCarrier.ext fun g => ?_
   simp only [toFn_mulFn]
   have h := chiDet_ne_zero η g

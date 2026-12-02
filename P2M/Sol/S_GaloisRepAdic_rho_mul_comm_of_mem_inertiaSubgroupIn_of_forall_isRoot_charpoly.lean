@@ -166,13 +166,6 @@ theorem tameAt_ne_zero [Algebra.IsAlgebraic K L] (A : ValuationSubring L) (z : L
   simp only [not_lt]
   exact (valuation_apply_div_self A (smul_eq_and_sub_mem_of_mem_inertiaSubgroupIn A σ.2).1 hz).ge
 
-theorem tameAt_one [Algebra.IsAlgebraic K L] (A : ValuationSubring L) (z : L) (hz : z ≠ 0) :
-    tameAt K A z hz 1 = 1 := by
-  rw [tameAt, ← (IsLocalRing.residue A).map_one]
-  congr 1
-  ext
-  simp [div_self hz]
-
 theorem tameAt_mul [Algebra.IsAlgebraic K L] (A : ValuationSubring L) (z : L) (hz : z ≠ 0)
     (σ τ : A.inertiaSubgroupIn K) : tameAt K A z hz (σ * τ) = tameAt K A z hz σ * tameAt K A z hz τ := by
   rw [tameAt, tameAt, tameAt, ← map_mul, residue_eq_iff]

@@ -232,24 +232,6 @@ theorem sp_eq_of (O : JHNeronObjectAtP p M H hpM A hA Λ) (x : ↥(dom O)) (s : 
   rw [sp_apply, ← extPt_eq_of O x s hs]
   rfl
 
-omit [Fact p.Prime] [NeZero M] [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] in
-theorem conj_mem_inertiaSubgroupIn {σ τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
-    (hσ : σ ∈ A.decompositionSubgroup ℚ) (hτ : τ ∈ A.inertiaSubgroupIn ℚ) :
-    σ⁻¹ * τ * σ ∈ A.inertiaSubgroupIn ℚ := by
-  obtain ⟨τ', hτ', rfl⟩ := Subgroup.mem_map.mp hτ
-  have hN : (A.inertiaSubgroup ℚ).Normal := by
-    unfold ValuationSubring.inertiaSubgroup; infer_instance
-  have hc := hN.conj_mem τ' hτ' ⟨σ, hσ⟩⁻¹
-  rw [inv_inv] at hc
-  exact Subgroup.mem_map.mpr ⟨_, hc, rfl⟩
-
-omit [Fact p.Prime] [NeZero M] [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] in
-theorem smul_fixed_of_mem_decompositionSubgroup {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
-    (hσ : σ ∈ A.decompositionSubgroup ℚ) {x : JH M H} (hx : ∀ τ ∈ A.inertiaSubgroupIn ℚ, τ • x = x) :
-    ∀ τ ∈ A.inertiaSubgroupIn ℚ, τ • (σ • x) = σ • x := by
-  intro τ hτ
-  rw [← mul_smul, show τ * σ = σ * (σ⁻¹ * τ * σ) by group, mul_smul, hx _ (conj_mem_inertiaSubgroupIn hσ hτ)]
-
 def decAut (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : σ ∈ A.decompositionSubgroup ℚ) : ↥A →+* ↥A :=
   MulSemiringAction.toRingHom (A.decompositionSubgroup ℚ) ↥A ⟨σ, hσ⟩
 

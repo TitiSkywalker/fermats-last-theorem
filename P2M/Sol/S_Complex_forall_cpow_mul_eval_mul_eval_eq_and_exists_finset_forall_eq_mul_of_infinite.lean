@@ -105,16 +105,6 @@ theorem exists_finset_dual_eq {q : ℕ} (hq : 1 < q) (Zd γ : ℂ → ℂ) (P Q�
     rw [h2]; ring
   exact mul_right_cancel₀ hY h3
 
-theorem infinite_real_of_lt_re (σ : ℝ) : {t : ℝ | ((t : ℂ)) ∈ {s : ℂ | σ < s.re}}.Infinite := by
-  have : {t : ℝ | ((t : ℂ)) ∈ {s : ℂ | σ < s.re}} = Set.Ioi σ := by
-    ext t; simp
-  rw [this]; exact Set.Ioi_infinite σ
-
-theorem infinite_real_of_re_lt (σ : ℝ) : {t : ℝ | ((t : ℂ)) ∈ {s : ℂ | s.re < σ}}.Infinite := by
-  have : {t : ℝ | ((t : ℂ)) ∈ {s : ℂ | s.re < σ}} = Set.Iio σ := by
-    ext t; simp
-  rw [this]; exact Set.Iio_infinite σ
-
 end LTLaurentCancel
 
 open LTLaurentCancel

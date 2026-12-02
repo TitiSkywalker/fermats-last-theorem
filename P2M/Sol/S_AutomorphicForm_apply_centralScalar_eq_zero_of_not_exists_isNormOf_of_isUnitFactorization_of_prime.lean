@@ -243,10 +243,6 @@ def centralizerScalarEquiv (c : (v.adicCompletion K)ˣ) :
     continuous_invFun := by
       apply Continuous.subtype_mk continuous_id }
 
-theorem centralizerScalarEquiv_symm_apply_coe (c : (v.adicCompletion K)ˣ) (g : GL (Fin 2) (v.adicCompletion K)) :
-    (((centralizerScalarEquiv K v c).symm g : localCentralizer K v (Matrix.GeneralLinearGroup.scalar (Fin 2) c)) :
-      GL (Fin 2) (v.adicCompletion K)) = g := rfl
-
 theorem exists_isOrbitalIntegral_scalar_ne_zero (c : (v.adicCompletion K)ˣ)
     (fv : GL (Fin 2) (v.adicCompletion K) → ℂ) (hfv : fv (Matrix.GeneralLinearGroup.scalar (Fin 2) c) ≠ 0) :
     ∃ (τ : Measure (localCentralizer K v (Matrix.GeneralLinearGroup.scalar (Fin 2) c)))

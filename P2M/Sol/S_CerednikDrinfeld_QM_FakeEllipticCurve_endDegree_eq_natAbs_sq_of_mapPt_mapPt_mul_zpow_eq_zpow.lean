@@ -49,9 +49,6 @@ section Points
 
 variable (L : RelativeGroupLaw K f)
 
-theorem comp_assoc {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f) (β δ : SchemeHomOver f f) :
-    (z ⊚ β) ⊚ δ = z ⊚ (β ⊚ δ) := Subtype.ext (Category.assoc _ _ _)
-
 theorem comp_idPoint {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)} (z : SchemeHomOver t f) :
     z ⊚ (RelativeGroupLaw.idPoint : SchemeHomOver f f) = z := Subtype.ext (Category.comp_id _)
 

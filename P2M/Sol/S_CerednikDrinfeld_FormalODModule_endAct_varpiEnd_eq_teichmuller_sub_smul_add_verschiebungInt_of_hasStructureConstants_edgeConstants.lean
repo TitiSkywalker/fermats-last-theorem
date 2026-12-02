@@ -139,23 +139,6 @@ theorem gen_mem_T (x : R) (g : CartierModule p Φ) (k : ℕ) (r : R) :
     (⇑VV)^[k] (homothety (x * r) g) ∈ T (p := p) x g :=
   AddSubgroup.subset_closure ⟨(k, r), rfl⟩
 
-theorem V_mem_T (x : R) (g : CartierModule p Φ) {J : CartierModule p Φ} (hJ : J ∈ T (p := p) x g) :
-    verschiebungInt J ∈ T (p := p) x g := by
-  induction hJ using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨⟨k, r⟩, rfl⟩ := hy
-    have := gen_mem_T (p := p) x g (k + 1) r
-    rwa [Function.iterate_succ_apply'] at this
-  | zero => rw [map_zero]; exact zero_mem _
-  | add a b _ _ ha hb => rw [map_add]; exact add_mem ha hb
-  | neg a _ ha => rw [map_neg]; exact neg_mem ha
-
-theorem iterV_mem_T (x : R) (g : CartierModule p Φ) (k : ℕ) {J : CartierModule p Φ} (hJ : J ∈ T (p := p) x g) :
-    (⇑VV)^[k] J ∈ T (p := p) x g := by
-  induction k with
-  | zero => exact hJ
-  | succ k ih => rw [Function.iterate_succ_apply']; exact V_mem_T x g ih
-
 theorem homothety_iterF_eq_zero_of_mem_T [CharP R p] (x : R) (g : CartierModule p Φ) (c : R) (hc : c * x = 0) (n : ℕ)
     {J : CartierModule p Φ} (hJ : J ∈ T (p := p) x g) : homothety c ((⇑FF)^[n] J) = 0 := by
   have key : T (p := p) x g ≤ ((homothety c : CartierModule p Φ →+ _).comp (iterF (p := p) (Φ := Φ) n)).ker := by

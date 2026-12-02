@@ -136,13 +136,6 @@ theorem tGL_neg_mul (ℓ : ℕ) (n : ℤ) : tGL ℓ (-n) * tGL ℓ n = 1 := by
 theorem tGL_inv (ℓ : ℕ) (n : ℤ) : (tGL ℓ n)⁻¹ = tGL ℓ (-n) :=
   inv_eq_of_mul_eq_one_left (tGL_neg_mul ℓ n)
 
-theorem tGL_self (hℓ : ℓ ≠ 0) : tGL ℓ (ℓ : ℤ) = (Matrix.SpecialLinearGroup.mapGL ℝ ModularGroup.T : GL (Fin 2) ℝ) := by
-  apply Units.ext
-  rw [val_tGL, val_mapGL_eq]
-  have hℓ' : (ℓ : ℝ) ≠ 0 := by exact_mod_cast hℓ
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [ModularGroup.T, hℓ']
-
 theorem tGL_smul (ℓ : ℕ) (n : ℤ) (τ : ℍ) : tGL ℓ n • τ = ((n : ℝ) / ℓ) +ᵥ τ := by
   apply UpperHalfPlane.ext
   rw [UpperHalfPlane.coe_smul_of_det_pos (det_tGL_pos ℓ n), coe_vadd]

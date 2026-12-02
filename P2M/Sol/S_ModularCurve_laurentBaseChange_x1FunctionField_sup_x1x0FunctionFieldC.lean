@@ -51,8 +51,6 @@ theorem T_mem_Gam' : ModularGroup.T ∈ Gam' M q := by
   rw [Gamma0_mem]
   simp [ModularGroup.T]
 
-theorem Gam_eq : Gam M = Gamma1 M := GammaH_bot M
-
 theorem Gam_inf_Gamma0_eq {N t : ℕ} (htq : Nat.Coprime t q) (hM : M = N * t) :
     Gam M ⊓ Gamma0 (N * q) = Gam' M q := by
   ext A

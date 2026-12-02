@@ -73,9 +73,6 @@ lemma ρ_comp {U V W : P.Opens} (h : W ≤ V) (h' : V ≤ U) : (ρ F h).comp (ρ
     rw [← CommRingCat.comp_apply, ← P.presheaf.map_comp]; rfl
   · exact F.res_res h h' x.snd
 
-lemma ρ_ρ {U V W : P.Opens} (h : W ≤ V) (h' : V ≤ U) (x : T F U) : ρ F h (ρ F h' x) = ρ F (h.trans h') x :=
-  RingHom.congr_fun (ρ_comp F h h') x
-
 def Tfun : P.AffineZariskiSiteᵒᵖ ⥤ CommRingCat.{u} where
   obj U := CommRingCat.of (T F U.unop.1)
   map {U V} i := CommRingCat.ofHom (ρ F (toOpens_mono i.unop.le))
@@ -175,9 +172,6 @@ lemma D_cover_f (U : P.AffineZariskiSite) : (D hq).cover.f U = ιU hq U := by
 
 scoped instance ιU_isOpenImmersion (U : P.AffineZariskiSite) : IsOpenImmersion (ιU hq U) := by
   rw [← D_cover_f]; exact (D hq).cover.map_prop U
-
-lemma D_functor_map {U V : P.AffineZariskiSite} (i : U ⟶ V) :
-    (D hq).functor.map i = Spec.map (CommRingCat.ofHom (ρ F (toOpens_mono i.le))) := rfl
 
 include hq in
 
@@ -531,9 +525,6 @@ def Q (i : ℕ) : (OModulePresheaf.unit (p hq ≫ q)).cochain (KY hq K) i →ₗ
       a • (show (OModulePresheaf.unit (p hq ≫ q)).obj ((KY hq K).inter s) from v s))).snd =
       a • (eY hq K s (v s)).snd
     rw [eY_smul, snd_σT_mul]
-
-lemma Q_apply (i : ℕ) (v : (OModulePresheaf.unit (p hq ≫ q)).cochain (KY hq K) i) (s : K.Idx i) :
-    Q hq K i v s = (Φ hq K i v s).snd := rfl
 
 lemma Q_L (i : ℕ) (z : F.cochain K i) : Q hq K i (L hq K i z) = z := by
   funext s

@@ -36,9 +36,6 @@ theorem globalPoints_unipotentGL2 (β : F) :
 def yv (e : mixedEmbedding.mixedSpace F) (t : ℝ) : AdeleRing (𝓞 F) F :=
   ((InfiniteAdeleRing.ringEquiv_mixedSpace F).symm (t • e), 0)
 
-theorem yv_eq (e : mixedEmbedding.mixedSpace F) (t : ℝ) :
-    yv F e t = @id (AdeleRing (𝓞 F) F) ((InfiniteAdeleRing.ringEquiv_mixedSpace F).symm (t • e), 0) := rfl
-
 theorem yv_zero (e : mixedEmbedding.mixedSpace F) : yv F e 0 = 0 := by
   rw [yv, zero_smul, map_zero]; rfl
 

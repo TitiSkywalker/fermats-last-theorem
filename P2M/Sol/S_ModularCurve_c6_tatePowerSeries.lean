@@ -13,38 +13,6 @@ namespace ModularCurve
 p2m_export "ModularCurve" "tateB twelve_mul_tateB tateA4 tateA6 eisenstein6 coeff_tateA4 coeff_tateA6 coeff_zero_tateA4 coeff_zero_tateA6 constantCoeff_tateA4 constantCoeff_tateA6 coeff_one_tateA4 coeff_one_tateA6 tatePowerSeries tatePowerSeries_a₁ tatePowerSeries_a₂ tatePowerSeries_a₃ tatePowerSeries_a₄ tatePowerSeries_a₆ laurentOfInt laurentOfInt_apply tateLaurent eisenstein4 ofPowerSeries_coeff_of_neg coeffMap coeffMap_coeff coeffEmb"
 p2m_open "ModularCurve"
 
-theorem tateB_one : tateB 1 = 1 := by norm_num [tateB]
-
-theorem tateB_two : tateB 2 = 22 := by norm_num [tateB]
-
-theorem coeff_two_tateA4 : PowerSeries.coeff 2 tateA4 = -45 := by
-  rw [coeff_tateA4, Nat.Prime.divisors Nat.prime_two,
-    Finset.sum_pair (by norm_num : (1 : ℕ) ≠ 2)]
-  norm_num
-
-theorem coeff_two_tateA6 : PowerSeries.coeff 2 tateA6 = -23 := by
-  rw [coeff_tateA6, Nat.Prime.divisors Nat.prime_two,
-    Finset.sum_pair (by norm_num : (1 : ℕ) ≠ 2), tateB_one, tateB_two]
-  norm_num
-
-theorem coeff_one_eisenstein6 : PowerSeries.coeff 1 eisenstein6 = -504 := by
-  rw [eisenstein6, PowerSeries.coeff_mk]
-  norm_num [Nat.divisors_one]
-
-theorem coeff_two_eisenstein6 : PowerSeries.coeff 2 eisenstein6 = -16632 := by
-  rw [eisenstein6, PowerSeries.coeff_mk, if_neg (by norm_num), Nat.Prime.divisors Nat.prime_two,
-    Finset.sum_pair (by norm_num : (1 : ℕ) ≠ 2)]
-  norm_num
-
-theorem tateLaurent_a₁ (K : Type*) [CommRing K] : (tateLaurent K).a₁ = 1 := by
-  rw [tateLaurent, WeierstrassCurve.map_a₁, tatePowerSeries_a₁, map_one]
-
-theorem tateLaurent_a₂ (K : Type*) [CommRing K] : (tateLaurent K).a₂ = 0 := by
-  rw [tateLaurent, WeierstrassCurve.map_a₂, tatePowerSeries_a₂, map_zero]
-
-theorem tateLaurent_a₃ (K : Type*) [CommRing K] : (tateLaurent K).a₃ = 0 := by
-  rw [tateLaurent, WeierstrassCurve.map_a₃, tatePowerSeries_a₃, map_zero]
-
 theorem Δ_tatePowerSeries_eq :
     tatePowerSeries.Δ =
       -tateA6 + tateA4 ^ 2 - PowerSeries.C 64 * tateA4 ^ 3 - PowerSeries.C 432 * tateA6 ^ 2
@@ -91,47 +59,6 @@ theorem coeff_one_Δ_tatePowerSeries : PowerSeries.coeff 1 tatePowerSeries.Δ = 
   rw [Δ_tatePowerSeries_eq]
   simp only [map_add, map_sub, map_neg, PowerSeries.coeff_C_mul, hsq4, hsq6, hcb4, hprod,
     coeff_one_tateA6]
-  norm_num
-
-theorem coeff_two_Δ_tatePowerSeries : PowerSeries.coeff 2 tatePowerSeries.Δ = -24 := by
-  have hmul1 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 1 (f * g) =
-      PowerSeries.coeff 0 f * PowerSeries.coeff 1 g +
-        PowerSeries.coeff 1 f * PowerSeries.coeff 0 g := by
-    intro f g
-    rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_zero]
-    norm_num
-  have hmul2 : ∀ f g : PowerSeries ℤ, PowerSeries.coeff 2 (f * g) =
-      PowerSeries.coeff 0 f * PowerSeries.coeff 2 g +
-        PowerSeries.coeff 1 f * PowerSeries.coeff 1 g +
-        PowerSeries.coeff 2 f * PowerSeries.coeff 0 g := by
-    intro f g
-    rw [PowerSeries.coeff_mul, Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk,
-      Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ,
-      Finset.sum_range_zero]
-    norm_num
-  have h420 : PowerSeries.coeff 0 (tateA4 ^ 2) = 0 := by
-    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, map_pow, constantCoeff_tateA4]
-    norm_num
-  have h421 : PowerSeries.coeff 1 (tateA4 ^ 2) = 0 := by
-    rw [pow_two, hmul1, coeff_zero_tateA4]
-    norm_num
-  have h422 : PowerSeries.coeff 2 (tateA4 ^ 2) = 25 := by
-    rw [pow_two, hmul2, coeff_zero_tateA4, coeff_one_tateA4]
-    norm_num
-  have hsq6 : PowerSeries.coeff 2 (tateA6 ^ 2) = 1 := by
-    rw [pow_two, hmul2, coeff_zero_tateA6, coeff_one_tateA6]
-    norm_num
-  have hcb4 : PowerSeries.coeff 2 (tateA4 ^ 3) = 0 := by
-    rw [show tateA4 ^ 3 = tateA4 ^ 2 * tateA4 from pow_succ tateA4 2, hmul2, h420, h421, h422,
-      coeff_zero_tateA4]
-    norm_num
-  have hprod : PowerSeries.coeff 2 (tateA4 * tateA6) = 5 := by
-    rw [hmul2, coeff_zero_tateA4, coeff_zero_tateA6, coeff_one_tateA4, coeff_one_tateA6]
-    norm_num
-  rw [Δ_tatePowerSeries_eq]
-  simp only [map_add, map_sub, map_neg, PowerSeries.coeff_C_mul, h422, hsq6, hcb4, hprod,
-    coeff_two_tateA6]
   norm_num
 
 theorem c₄_tatePowerSeries_eq_one_sub :
@@ -185,26 +112,6 @@ theorem c₆_tatePowerSeries : tatePowerSeries.c₆ = -eisenstein6 := by
       ring
     linarith [hSb, hE6]
 
-theorem coeff_one_c₄_tatePowerSeries : PowerSeries.coeff 1 tatePowerSeries.c₄ = 240 := by
-  rw [c₄_tatePowerSeries_eq_one_sub, map_sub, PowerSeries.coeff_one, PowerSeries.coeff_C_mul,
-    coeff_one_tateA4]
-  norm_num
-
-theorem coeff_two_c₄_tatePowerSeries : PowerSeries.coeff 2 tatePowerSeries.c₄ = 2160 := by
-  rw [c₄_tatePowerSeries_eq_one_sub, map_sub, PowerSeries.coeff_one, PowerSeries.coeff_C_mul,
-    coeff_two_tateA4]
-  norm_num
-
-theorem coeff_one_c₆_tatePowerSeries : PowerSeries.coeff 1 tatePowerSeries.c₆ = 504 := by
-  rw [c₆_tatePowerSeries_eq, map_sub, map_add, map_neg, PowerSeries.coeff_one,
-    PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul, coeff_one_tateA4, coeff_one_tateA6]
-  norm_num
-
-theorem coeff_two_c₆_tatePowerSeries : PowerSeries.coeff 2 tatePowerSeries.c₆ = 16632 := by
-  rw [c₆_tatePowerSeries_eq, map_sub, map_add, map_neg, PowerSeries.coeff_one,
-    PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul, coeff_two_tateA4, coeff_two_tateA6]
-  norm_num
-
 theorem isUnit_Δ_tateLaurent (K : Type*) [CommRing K] : IsUnit (tateLaurent K).Δ :=
   (tateLaurent K).isUnit_Δ
 
@@ -224,14 +131,6 @@ private theorem map_coeffMap_tateLaurent (K : Type*) [CommRing K] (K' : Type*) [
         ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
   simp only [tateLaurent]
   rw [WeierstrassCurve.map_map, hcomp]
-
-theorem tateLaurent_eq_map_coeffEmb (L : Type*) [Field L] [Algebra ℚ L] :
-    tateLaurent L = (tateLaurent ℚ).map (coeffEmb L) :=
-  (map_coeffMap_tateLaurent ℚ L (algebraMap ℚ L)).symm
-
-theorem map_coeffMap_algEquiv_tateLaurent (L : Type*) [Field L] [Algebra ℚ L]
-    (σ : L ≃ₐ[ℚ] L) : (tateLaurent L).map (coeffMap (σ : L →+* L)) = tateLaurent L :=
-  map_coeffMap_tateLaurent L L (σ : L →+* L)
 
 end ModularCurve
 

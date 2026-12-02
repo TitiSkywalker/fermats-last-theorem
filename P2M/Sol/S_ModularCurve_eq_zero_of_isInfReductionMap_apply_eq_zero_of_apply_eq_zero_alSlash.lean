@@ -54,32 +54,9 @@ def toZ (a : (⊥ : Subring ℂ)) : ℤ := (Subring.mem_bot.mp a.2).choose
 
 theorem cast_toZ (a : (⊥ : Subring ℂ)) : ((toZ a : ℤ) : ℂ) = (a : ℂ) := (Subring.mem_bot.mp a.2).choose_spec
 
-theorem toZ_add (a b : (⊥ : Subring ℂ)) : toZ (a + b) = toZ a + toZ b := by
-  apply Int.cast_injective (α := ℂ)
-  rw [Int.cast_add, cast_toZ, cast_toZ, cast_toZ, Subring.coe_add]
-
-theorem toZ_mul (a b : (⊥ : Subring ℂ)) : toZ (a * b) = toZ a * toZ b := by
-  apply Int.cast_injective (α := ℂ)
-  rw [Int.cast_mul, cast_toZ, cast_toZ, cast_toZ, Subring.coe_mul]
-
-theorem toZ_one : toZ 1 = 1 := by
-  apply Int.cast_injective (α := ℂ)
-  rw [cast_toZ, Int.cast_one, Subring.coe_one]
-
-theorem toZ_zero : toZ 0 = 0 := by
-  apply Int.cast_injective (α := ℂ)
-  rw [cast_toZ, Int.cast_zero, Subring.coe_zero]
-
 theorem toZ_natCast (n : ℕ) : toZ (n : (⊥ : Subring ℂ)) = n := by
   apply Int.cast_injective (α := ℂ)
   rw [cast_toZ, Int.cast_natCast]; rfl
-
-def toZHom : (⊥ : Subring ℂ) →+* ℤ where
-  toFun := toZ
-  map_one' := toZ_one
-  map_mul' := toZ_mul
-  map_zero' := toZ_zero
-  map_add' := toZ_add
 
 theorem smul_eq_toZ_zsmul {V : Type*} [AddCommGroup V] [Module ℂ V] (a : (⊥ : Subring ℂ)) (v : V) :
     a • v = toZ a • v := by

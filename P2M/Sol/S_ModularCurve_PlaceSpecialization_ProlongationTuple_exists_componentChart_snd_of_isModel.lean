@@ -128,12 +128,6 @@ theorem rc_surjective : Function.Surjective (rc R) := by
   letI := algebraResidueField R
   exact restrictConstants_surjective R.redBar (fun _ => rfl) (redBar_bijective' R).2
 
-theorem rc_toValuationSubring (v : Place k (modularFunctionFieldC k N)) :
-    letI := algebraResidueField R; (rc R v).toValuationSubring = v.toValuationSubring := rfl
-
-theorem ord_rc (v : Place k (modularFunctionFieldC k N)) (g : (modularFunctionFieldC k N)) :
-    letI := algebraResidueField R; (rc R v).ord g = v.ord g := rfl
-
 theorem iota_algebraMap (x : ResidueField A) :
     letI := algebraResidueField R
     R.ι (algebraMap (ResidueField A) ↥(modularFunctionFieldFullC (ResidueField A) N) x)

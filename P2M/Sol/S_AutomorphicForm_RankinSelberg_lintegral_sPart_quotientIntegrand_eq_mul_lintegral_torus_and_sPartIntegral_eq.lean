@@ -117,14 +117,6 @@ theorem ideleNorm_det_of_mem_adelicMaximalCompact {k : AdelicGL2 (𝓞 K) K} (hk
   refine Finset.prod_eq_one fun w _ => ?_
   rw [show AdelicVolume.archDetNorm w k = 1 from (isRowIsometry_archComponent hk w).1, one_pow]
 
-theorem ideleNorm_det_centralScalar_diagOne_mul (z t : (AdeleRing (𝓞 K) K)ˣ) {k : AdelicGL2 (𝓞 K) K}
-    (hk : k ∈ adelicMaximalCompact K) :
-    NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det (centralScalar (𝓞 K) K z * diagOne t * k)) =
-      NumberField.TateGlobal.ideleNorm K z ^ 2 * NumberField.TateGlobal.ideleNorm K t := by
-  rw [map_mul, map_mul, NumberField.TateGlobal.ideleNorm_mul, NumberField.TateGlobal.ideleNorm_mul,
-    ideleNorm_det_of_mem_adelicMaximalCompact K hk, mul_one, det_centralScalar, det_diagOne,
-    NumberField.TateGlobal.ideleNorm_mul, sq]
-
 theorem ideleNorm_det_centralScalar_mul (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K) K) :
     NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det (centralScalar (𝓞 K) K z * g)) =
       NumberField.TateGlobal.ideleNorm K z ^ 2 * NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) := by
@@ -147,9 +139,6 @@ theorem eta_mul_eq (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ t, 0 < 
   have hne : ((((α z : ℝˣ) : ℝ) : ℂ)) ^ (s + 1 / 2) ≠ 0 :=
     Complex.cpow_ne_zero_iff.mpr (Or.inl (Complex.ofReal_ne_zero.mpr (hα z).ne'))
   field_simp
-
-theorem norm_unitary {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} (hχ : IsUnitaryChar (𝓞 K) K χ) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    ‖((χ z : ℂˣ) : ℂ)‖ = 1 := hχ z
 
 theorem rpow_bookkeeping {a d : ℝ} (ha : 0 < a) (hd : 0 < d) (w : ℝ) :
     a ^ (2 * w) * (a ^ 2 * d) ^ (-w) = d ^ (-w) := by
@@ -273,9 +262,6 @@ def invSubgroup {β : Type*} (f : AdelicGL2 (𝓞 K) K → β) : Subgroup (Adeli
   one_mem' := fun g => by rw [one_mul]
   mul_mem' := fun {a b} ha hb g => by rw [mul_assoc, ha, hb]
   inv_mem' := fun {a} ha g => by rw [← ha (a⁻¹ * g), mul_inv_cancel_left]
-
-theorem mem_invSubgroup_iff {β : Type*} (f : AdelicGL2 (𝓞 K) K → β) (h : AdelicGL2 (𝓞 K) K) :
-    h ∈ invSubgroup f ↔ ∀ g, f (h * g) = f g := Iff.rfl
 
 theorem quotientIntegrand_unipotentGL2_mul (hψ : IsGlobalAddChar K ψ)
     (hxG : ∀ (γ : Matrix.GeneralLinearGroup (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), x (globalPoints (𝓞 K) K γ * g) = x g)
@@ -479,28 +465,6 @@ theorem quotientIntegrand_iwasawa_eq (hZ : IsTotalCentral μ ν ωx ωy w)
     ring_nf
   rw [← hr]
   ring
-
-theorem enorm_quotientIntegrand_iwasawa_eq (hZ : IsTotalCentral μ ν ωx ωy w)
-    (hxZ : ∀ (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K) K), x (centralScalar (𝓞 K) K z * g) = ((ωx z : ℂˣ) : ℂ) * x g)
-    (hyZ : ∀ (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K) K), y (centralScalar (𝓞 K) K z * g) = ((ωy z : ℂˣ) : ℂ) * y g)
-    {α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ} {hα : ∀ t, 0 < ((α t : ℝˣ) : ℝ)} {s : ℂ}
-    (hφ : IsInducedSection (𝓞 K) K (etaFst μ α hα s) (etaSnd ν α hα s) φ)
-    (z t : (AdeleRing (𝓞 K) K)ˣ) (k : adelicMaximalCompact K) :
-    ‖RankinSelberg.quotientIntegrand K (productionPinsOf K D₀ U gen (adelicBox K)) ψ x y φ w e₁ e₂
-        (centralScalar (𝓞 K) K z * diagOne t * (k : AdelicGL2 (𝓞 K) K))‖ₑ *
-        ENNReal.ofReal ((NumberField.TateGlobal.ideleNorm K t)⁻¹) =
-      (slabSet K e₁ e₂).indicator (fun _ => (1 : ℝ≥0∞)) (z, t) * ‖torusFn D₀ U gen ψ w x y φ t k‖ₑ := by
-  have ht := NumberField.TateGlobal.ideleNorm_pos t
-  have h := congrArg (fun u : ℂ => (‖u‖ₑ : ℝ≥0∞))
-    (quotientIntegrand_iwasawa_eq e₁ e₂ D₀ U gen ψ μ ν ωx ωy w x y φ hZ hxZ hyZ hφ z t k)
-  simp only [enorm_mul] at h
-  rw [show (‖((NumberField.TateGlobal.ideleNorm K t)⁻¹ : ℂ)‖ₑ : ℝ≥0∞) = ENNReal.ofReal ((NumberField.TateGlobal.ideleNorm K t)⁻¹) by
-    rw [← ofReal_norm, ← Complex.ofReal_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (inv_nonneg.mpr ht.le)]] at h
-  rw [h]
-  congr 1
-  by_cases hm : (z, t) ∈ slabSet K e₁ e₂
-  · simp [Set.indicator_of_mem hm]
-  · simp [Set.indicator_of_notMem hm]
 
 def IsScalingPart (π : ℂ → ℝ≥0∞) : Prop :=
   ∀ r : ℝ, 0 ≤ r → ∀ u : ℂ, π ((r : ℂ) * u) = ENNReal.ofReal r * π u

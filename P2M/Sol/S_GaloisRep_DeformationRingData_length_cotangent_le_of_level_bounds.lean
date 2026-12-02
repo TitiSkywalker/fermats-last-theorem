@@ -28,29 +28,9 @@ namespace COT1
 variable {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
   [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
 
-noncomputable def twAd {A : Type} [CommRing A] [IsLocalRing A] (ρ : GaloisRepAdic A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    Module.End A ρ.V →ₗ[A] Module.End A ρ.V :=
-  (ρ.det σ : A) • {
-    toFun := fun f => ρ.ρ σ * f * ρ.ρ σ⁻¹
-    map_add' := fun f g => by simp only [mul_add, add_mul]
-    map_smul' := fun c f => by
-      simp only [Algebra.mul_smul_comm, Algebra.smul_mul_assoc, RingHom.id_apply] }
-
 noncomputable abbrev adZero {A : Type} [CommRing A] [IsLocalRing A] (ρ : GaloisRepAdic A) :
     Submodule A (Module.End A ρ.V) :=
   LinearMap.ker (LinearMap.trace A ρ.V)
-
-noncomputable def adZeroInertiaInv {A : Type} [CommRing A] [IsLocalRing A] (ρ : GaloisRepAdic A)
-    (P : ValuationSubring (AlgebraicClosure ℚ)) : Submodule A (Module.End A ρ.V) :=
-  adZero ρ ⊓ ⨅ τ ∈ P.inertiaSubgroupIn ℚ, LinearMap.ker (twAd ρ τ - LinearMap.id)
-
-noncomputable def localCotangentTermDenom {A : Type} [CommRing A] [IsLocalRing A]
-    (ρ : GaloisRepAdic A) (P : ValuationSubring (AlgebraicClosure ℚ))
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    Submodule A (adZeroInertiaInv ρ P) :=
-  Submodule.comap (adZeroInertiaInv ρ P).subtype
-    ((adZeroInertiaInv ρ P).map (twAd ρ σ - LinearMap.id))
 
 noncomputable def cotangentRelaxKer {ρbar : ResidualGaloisRep (IsLocalRing.ResidueField 𝒪)}
     {𝒟₀ 𝒟' : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A], GaloisRepAdic A → Prop}
@@ -62,29 +42,6 @@ noncomputable def cotangentRelaxKer {ρbar : ResidualGaloisRep (IsLocalRing.Resi
     (fun r hr => by
       simp only [Ideal.mem_comap, RingHom.mem_ker, AlgHom.coe_comp, Function.comp_apply] at hr ⊢
       exact hr))
-
-def WallCotRung {ρbar : ResidualGaloisRep (IsLocalRing.ResidueField 𝒪)}
-    {𝒟₀ 𝒟' : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A], GaloisRepAdic A → Prop}
-    (q : ℕ) (D₀ : DeformationRingData 𝒪 ρbar 𝒟₀) (D' : DeformationRingData 𝒪 ρbar 𝒟')
-    (θ : D'.R →ₐ[𝒪] D₀.R) (hθ : IsLocalHom (θ : D'.R →+* D₀.R))
-    (_hθρ : (D'.ρ.baseChangeAlong (θ : D'.R →+* D₀.R) hθ).IsEquiv D₀.ρ)
-    (x₀ : D₀.R →ₐ[𝒪] 𝒪) (hx₀ : IsLocalHom (x₀ : D₀.R →+* 𝒪)) : Prop :=
-  ∀ (P : ValuationSubring (AlgebraicClosure ℚ)) (_hP : P.LiesOverPrime q)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (_hσ : P.IsFrobeniusAt σ q),
-    Module.length 𝒪 (RingHom.ker (x₀.comp θ : D'.R →ₐ[𝒪] 𝒪)).Cotangent ≤
-      Module.length 𝒪 (RingHom.ker x₀).Cotangent +
-        Module.length 𝒪 (adZeroInertiaInv (D₀.ρ.baseChangeAlong (x₀ : D₀.R →+* 𝒪) hx₀) P ⧸
-          localCotangentTermDenom (D₀.ρ.baseChangeAlong (x₀ : D₀.R →+* 𝒪) hx₀) P σ)
-
-def WallCotTame {ρbar : ResidualGaloisRep (IsLocalRing.ResidueField 𝒪)}
-    {𝒟₀ 𝒟' : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A], GaloisRepAdic A → Prop}
-    (q : ℕ) (D₀ : DeformationRingData 𝒪 ρbar 𝒟₀) (D' : DeformationRingData 𝒪 ρbar 𝒟')
-    (θ : D'.R →ₐ[𝒪] D₀.R) (x₀ : D₀.R →ₐ[𝒪] 𝒪) (hx₀ : IsLocalHom (x₀ : D₀.R →+* 𝒪)) : Prop :=
-  ∀ (P : ValuationSubring (AlgebraicClosure ℚ)) (_hP : P.LiesOverPrime q)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (_hσ : P.IsFrobeniusAt σ q),
-    Module.length 𝒪 (cotangentRelaxKer D₀ D' θ x₀) ≤
-      Module.length 𝒪 (adZeroInertiaInv (D₀.ρ.baseChangeAlong (x₀ : D₀.R →+* 𝒪) hx₀) P ⧸
-        localCotangentTermDenom (D₀.ρ.baseChangeAlong (x₀ : D₀.R →+* 𝒪) hx₀) P σ)
 
 section AbstractRelax
 
@@ -122,19 +79,6 @@ theorem length_cotangent_eq_add_of_surjective (hθ : Function.Surjective θ) :
     (LinearMap.exact_subtype_ker_map _)
 
 end AbstractRelax
-
-theorem wallCotRung_of_wallCotTame {ρbar : ResidualGaloisRep (IsLocalRing.ResidueField 𝒪)}
-    {𝒟₀ 𝒟' : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A], GaloisRepAdic A → Prop}
-    (q : ℕ) (D₀ : DeformationRingData 𝒪 ρbar 𝒟₀) (D' : DeformationRingData 𝒪 ρbar 𝒟')
-    (θ : D'.R →ₐ[𝒪] D₀.R) (hθ : IsLocalHom (θ : D'.R →+* D₀.R))
-    (hθρ : (D'.ρ.baseChangeAlong (θ : D'.R →+* D₀.R) hθ).IsEquiv D₀.ρ)
-    (x₀ : D₀.R →ₐ[𝒪] 𝒪) (hx₀ : IsLocalHom (x₀ : D₀.R →+* 𝒪))
-    (hθsurj : Function.Surjective θ)
-    (htame : WallCotTame q D₀ D' θ x₀ hx₀) :
-    WallCotRung q D₀ D' θ hθ hθρ x₀ hx₀ := by
-  intro P hP σ hσ
-  rw [length_cotangent_eq_add_of_surjective θ x₀ hθsurj, add_comm]
-  exact add_le_add le_rfl (htame P hP σ hσ)
 
 end COT1
 

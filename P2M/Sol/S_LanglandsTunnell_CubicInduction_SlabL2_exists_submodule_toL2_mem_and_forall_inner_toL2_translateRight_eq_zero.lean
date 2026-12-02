@@ -65,15 +65,9 @@ def realHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun w : InfinitePlace ℚ =>
     (InfinitePlace.Completion.ringEquivRealOfIsReal (isReal_of_rat w)).symm.toRingHom
 
-theorem realHom_apply (r : ℝ) (w : InfinitePlace ℚ) :
-    realHom r w = (InfinitePlace.Completion.ringEquivRealOfIsReal (isReal_of_rat w)).symm r := rfl
-
 theorem continuous_realHom : Continuous realHom := by
   refine continuous_pi fun w => ?_
   exact (InfinitePlace.Completion.isometryEquivRealOfIsReal (isReal_of_rat w)).symm.continuous
-
-theorem realCoordinate_realHom (r : ℝ) : realCoordinate (realHom r) = r :=
-  (InfinitePlace.Completion.isometryEquivRealOfIsReal Rat.isReal_infinitePlace).apply_symm_apply r
 
 theorem realHom_realCoordinate (x : InfiniteAdeleRing ℚ) : realHom (realCoordinate x) = x := by
   funext w
@@ -457,8 +451,6 @@ abbrev pins₀ : CarrierPins ℚ :=
 
 def ν₀ : Measure 𝔸ℚ :=
   ProbabilityTheory.cond (NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) (AdelicBox.adelicBox ℚ)
-
-theorem pins₀_ν : pins₀.ν = ν₀ := rfl
 
 scoped instance : IsProbabilityMeasure ν₀ :=
   AdelicBox.isProbabilityMeasure_cond_adelicBox ℚ

@@ -48,8 +48,6 @@ theorem eq_one_of_mul_self {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) 
   rw [L.mul_assoc, L.mul_inv_cancel, L.mul_one] at h1
   exact h1
 
-theorem one_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
-    (L.one t).1 = (L.one t').1 := by subst h; rfl
 end S0
 
 section S1

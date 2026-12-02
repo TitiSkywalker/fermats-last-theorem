@@ -22,14 +22,8 @@ set_option backward.isDefEq.respectTransparency false in
 lemma ihom_ρ_apply {Y : Rep.{u} k G} (g : G) (f : (ihom R).obj Y) (r : R) :
     lin R (((ihom R).obj Y).ρ g f) r = Y.ρ g (lin R f (R.ρ g⁻¹ r)) := rfl
 
-set_option backward.isDefEq.respectTransparency false in
-lemma ihom_map_hom_apply {Y Z : Rep.{u} k G} (φ : Y ⟶ Z) (f : (ihom R).obj Y) (r : R) :
-    lin R (((ihom R).map φ).hom f) r = φ.hom (lin R f r) := rfl
-
 abbrev piLin (f : ∀ i, (ihom R).obj (X i)) : (ihom R).obj J :=
   show R →ₗ[k] ((i : ι) → X i) from LinearMap.pi fun i => lin R (f i)
-
-lemma piLin_apply (f : ∀ i, (ihom R).obj (X i)) (r : R) (i : ι) : lin R (piLin X R f) r i = lin R (f i) r := rfl
 
 lemma proj_piLin (f : ∀ i, (ihom R).obj (X i)) (i : ι) :
     ((ihom R).map (GroupCohomology.RepPi.proj X i)).hom (piLin X R f) = f i := by

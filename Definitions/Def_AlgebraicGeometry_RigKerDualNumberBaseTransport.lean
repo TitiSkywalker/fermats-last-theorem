@@ -110,14 +110,6 @@ section DualNumberTower
 variable (R' : Type u) [CommRing R'] [Algebra R R'] (B : Type u) [CommRing B] [Algebra R' B] [Algebra R B]
   [IsScalarTower R R' B]
 
-omit [Algebra R R'] [IsScalarTower R R' B] in
-
-theorem fstHom_toRingHom_eq :
-    (TrivSqZeroExt.fstHom R B B).toRingHom = (TrivSqZeroExt.fstHom R' B B).toRingHom := rfl
-
-theorem specMap_dualNumber_comp : specMap R' (DualNumber B) ≫ specMap R R' = specMap R (DualNumber B) :=
-  specMap_comp_specMap R R' (DualNumber B)
-
 end DualNumberTower
 
 end AlgebraicGeometry.RelPicard.BaseTransport
@@ -219,24 +211,5 @@ def baseTransport :
     (M' : RigKerDualNumber.Carrier (baseChange R c R') (sectionBaseChange R' ε) B) :
     (baseTransport R' c ε B).symm (Quotient.mk _ M') = Quotient.mk _ (baseTransportCarrierInv R' c ε B M') :=
   rfl
-
-theorem baseTransport_mul (x y : RigKerDualNumber c ε B) :
-    baseTransport R' c ε B (RigKerDualNumber.mul c ε B x y) =
-      RigKerDualNumber.mul (baseChange R c R') (sectionBaseChange R' ε) B
-        (baseTransport R' c ε B x) (baseTransport R' c ε B y) := by
-  induction x using Quotient.ind with
-  | _ M =>
-    induction y using Quotient.ind with
-    | _ N =>
-      refine Quotient.sound (?_ : Nonempty (_ ≅ _))
-      exact ⟨(Scheme.Modules.pullback _).mapIso (Scheme.Modules.pullbackTensorObjIso _ M.1.L N.1.L) ≪≫
-        Scheme.Modules.pullbackTensorObjIso _ _ _⟩
-
-theorem baseTransport_one :
-    baseTransport R' c ε B (RigKerDualNumber.one c ε B) =
-      RigKerDualNumber.one (baseChange R c R') (sectionBaseChange R' ε) B := by
-  refine Quotient.sound (?_ : Nonempty (_ ≅ _))
-  exact ⟨BaseChange.ofR_mapIso c ε R' (RigidifiedLineBundle.unit_pullbackAlong_iso _) ≪≫
-    BaseChange.ofR_unit_iso c ε R' _⟩
 
 end AlgebraicGeometry.RelPicard.RigKerDualNumber

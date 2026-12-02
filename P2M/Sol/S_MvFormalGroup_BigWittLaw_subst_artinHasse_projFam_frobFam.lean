@@ -491,8 +491,6 @@ abbrev B2 : Type := MvPolynomial (Fin 2 × ℕ) ℤ
 
 abbrev emb (i : Fin 2) : MvPolynomial ℕ ℤ →+* B2 := (rename (Prod.mk i)).toRingHom
 
-abbrev coadd : MvPolynomial ℕ ℤ →+* B2 := (aeval fun m => addPoly m).toRingHom
-
 theorem constantCoeff_map_of {S : Type*} [CommRing S] (φ : MvPolynomial ℕ ℤ →+* S) {f : PowerSeries (MvPolynomial ℕ ℤ)}
     (hf : PowerSeries.constantCoeff f = 1) : PowerSeries.constantCoeff (PowerSeries.map φ f) = 1 := by
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
@@ -506,64 +504,7 @@ theorem ext_succ {S : Type*} [CommRing S] {F G : PowerSeries S} (hF : PowerSerie
   · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply, hF, hG]
   · exact h m
 
-theorem pair_eq (F G : PowerSeries B2) (im : Fin 2 × ℕ) :
-    (![fun m => PowerSeries.coeff (m + 1) F, fun m => PowerSeries.coeff (m + 1) G] : Fin 2 → ℕ → B2) im.1 im.2 =
-      Fin.cases (PowerSeries.coeff (im.2 + 1) F) (fun _ => PowerSeries.coeff (im.2 + 1) G) im.1 := by
-  rcases im with ⟨i, m⟩
-  fin_cases i <;> rfl
-
-theorem map_coadd_genSeries :
-    PowerSeries.map coadd genSeries = PowerSeries.map (emb 0) genSeries * PowerSeries.map (emb 1) genSeries := by
-  have h0 := constantCoeff_map_of (emb 0) constantCoeff_genSeries
-  have h1 := constantCoeff_map_of (emb 1) constantCoeff_genSeries
-  refine ext_succ (constantCoeff_map_of coadd constantCoeff_genSeries) (by rw [map_mul, h0, h1, mul_one]) fun m => ?_
-  rw [coeff_succ_mul_eq_aeval h0 h1, PowerSeries.coeff_map, coeff_genSeries_succ]
-  change aeval (fun m => addPoly m) (X m : MvPolynomial ℕ ℤ) = _
-  rw [aeval_X]
-  rw [aeval_addPoly]
-  simp [addPoly, PowerSeries.coeff_map, coeff_genSeries_succ, rename_X]
-
 variable {n : ℕ} (hn : 0 < n)
-
-include hn in
-
-theorem map_coadd_frobSeries :
-    PowerSeries.map coadd (frobSeries n) =
-      PowerSeries.map (emb 0) (frobSeries n) * PowerSeries.map (emb 1) (frobSeries n) := by
-  have hc := constantCoeff_map_of coadd (constantCoeff_frobSeries n)
-  have h0 := constantCoeff_map_of (emb 0) (constantCoeff_frobSeries n)
-  have h1 := constantCoeff_map_of (emb 1) (constantCoeff_frobSeries n)
-  have g0 := constantCoeff_map_of (emb 0) constantCoeff_genSeries
-  have g1 := constantCoeff_map_of (emb 1) constantCoeff_genSeries
-  apply eq_of_gh_eq hc (by rw [map_mul, h0, h1, mul_one])
-  rw [gh_mul h0 h1, ← map_gh _ (constantCoeff_frobSeries n), ← map_gh _ (constantCoeff_frobSeries n),
-    ← map_gh _ (constantCoeff_frobSeries n)]
-  ext m
-  rw [map_add, PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_map, coeff_gh_frobSeries hn,
-    ← PowerSeries.coeff_map, ← PowerSeries.coeff_map, ← PowerSeries.coeff_map,
-    map_gh _ constantCoeff_genSeries, map_gh _ constantCoeff_genSeries, map_gh _ constantCoeff_genSeries,
-    map_coadd_genSeries, gh_mul g0 g1, map_add]
-
-include hn in
-
-theorem aeval_addPoly_frobPoly (m : ℕ) :
-    aeval (fun j => addPoly j) (frobPoly n m) =
-      aeval (fun im : Fin 2 × ℕ => (![fun j => rename (Prod.mk (0 : Fin 2)) (frobPoly n j),
-        fun j => rename (Prod.mk (1 : Fin 2)) (frobPoly n j)] : Fin 2 → ℕ → B2) im.1 im.2) (addPoly m) := by
-  have h0 := constantCoeff_map_of (emb 0) (constantCoeff_frobSeries n)
-  have h1 := constantCoeff_map_of (emb 1) (constantCoeff_frobSeries n)
-  have := congrArg (PowerSeries.coeff (m + 1)) (map_coadd_frobSeries hn)
-  rw [PowerSeries.coeff_map, coeff_frobSeries_succ, coeff_succ_mul_eq_aeval h0 h1] at this
-  have hF : (fun im : Fin 2 × ℕ => (![fun j => rename (Prod.mk (0 : Fin 2)) (frobPoly n j),
-        fun j => rename (Prod.mk (1 : Fin 2)) (frobPoly n j)] : Fin 2 → ℕ → B2) im.1 im.2) =
-      fun im : Fin 2 × ℕ => (![fun m => PowerSeries.coeff (m + 1) (PowerSeries.map (emb 0) (frobSeries n)),
-        fun m => PowerSeries.coeff (m + 1) (PowerSeries.map (emb 1) (frobSeries n))] : Fin 2 → ℕ → B2)
-        im.1 im.2 := by
-    funext im
-    rcases im with ⟨i, j⟩
-    fin_cases i <;> simp [PowerSeries.coeff_map, coeff_frobSeries_succ]
-  rw [hF]
-  exact this
 
 end TwoVar
 
@@ -572,38 +513,6 @@ section Transport
 open MvFormalGroup MvFormalGroup.BigWittLaw MvPolynomial
 
 variable (R : Type u) [CommRing R]
-
-theorem subst_blk_toFam (i : Fin 2) (P : MvPolynomial ℕ ℤ) :
-    MvPowerSeries.subst (WittLaw.blk (R := R) i) (toFam R P) =
-      ((MvPolynomial.map (Int.castRingHom R) (rename (Prod.mk i) P) : MvPolynomial (Fin 2 × ℕ) R) :
-        MvPowerSeries (Fin 2 × ℕ) R) := by
-  rw [toFam, MvPowerSeries.subst_coe]
-  let ψ₁ : MvPolynomial ℕ ℤ →+* MvPowerSeries (Fin 2 × ℕ) R :=
-    (MvPolynomial.aeval (WittLaw.blk (R := R) i)).toRingHom.comp (MvPolynomial.map (Int.castRingHom R))
-  let ψ₂ : MvPolynomial ℕ ℤ →+* MvPowerSeries (Fin 2 × ℕ) R :=
-    (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin 2 × ℕ) (R := R)).comp
-      ((MvPolynomial.map (Int.castRingHom R)).comp (rename (Prod.mk i)).toRingHom)
-  have hψ : ψ₁ = ψ₂ := by
-    refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
-    · exact RingHom.congr_fun (RingHom.ext_int (ψ₁.comp C) (ψ₂.comp C)) r
-    · simp [ψ₁, ψ₂, WittLaw.blk]
-  exact RingHom.congr_fun hψ P
-
-theorem subst_addFam_toFam (P : MvPolynomial ℕ ℤ) :
-    MvPowerSeries.subst (addFam R) (toFam R P) =
-      ((MvPolynomial.map (Int.castRingHom R) (MvPolynomial.aeval (fun j => addPoly j) P) :
-        MvPolynomial (Fin 2 × ℕ) R) : MvPowerSeries (Fin 2 × ℕ) R) := by
-  rw [toFam, MvPowerSeries.subst_coe]
-  let ψ₁ : MvPolynomial ℕ ℤ →+* MvPowerSeries (Fin 2 × ℕ) R :=
-    (MvPolynomial.aeval (addFam R)).toRingHom.comp (MvPolynomial.map (Int.castRingHom R))
-  let ψ₂ : MvPolynomial ℕ ℤ →+* MvPowerSeries (Fin 2 × ℕ) R :=
-    (MvPolynomial.coeToMvPowerSeries.ringHom (σ := Fin 2 × ℕ) (R := R)).comp
-      ((MvPolynomial.map (Int.castRingHom R)).comp (MvPolynomial.aeval fun j => addPoly j).toRingHom)
-  have hψ : ψ₁ = ψ₂ := by
-    refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
-    · exact RingHom.congr_fun (RingHom.ext_int (ψ₁.comp C) (ψ₂.comp C)) r
-    · simp [ψ₁, ψ₂, addFam]
-  exact RingHom.congr_fun hψ P
 
 end Transport
 

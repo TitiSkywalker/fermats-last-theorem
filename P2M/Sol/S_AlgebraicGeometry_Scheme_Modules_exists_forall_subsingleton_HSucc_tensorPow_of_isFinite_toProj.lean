@@ -47,9 +47,6 @@ def eK (U : X.Opens) : (OModulePresheaf.ofModules f (L.tensorPow m)).obj U →�
     ((AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_linearMap_sections_tensorPow_twistObj 𝔓 m).choose U).map_smul
       ((Scheme.TwoAffineOpenCover.algebraOfHom f U).algebraMap r) x
 
-theorem eK_apply (U : X.Opens) (x : (OModulePresheaf.ofModules f (L.tensorPow m)).obj U) :
-    eK 𝔓 m U x = (AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_linearMap_sections_tensorPow_twistObj 𝔓 m).choose U x := rfl
-
 theorem eK_res {U U' : X.Opens} (h : U ≤ U') (x : (OModulePresheaf.ofModules f (L.tensorPow m)).obj U') :
     eK 𝔓 m U ((OModulePresheaf.ofModules f (L.tensorPow m)).res h x) = (ProjSpace.twist f 𝔓.toProj m).res h (eK 𝔓 m U' x) :=
   (AlgebraicGeometry.Scheme.Modules.ProjPresentation.exists_linearMap_sections_tensorPow_twistObj 𝔓 m).choose_spec.2.1 U U' h x

@@ -55,21 +55,6 @@ theorem closure_eq_closure_range (φ₀ φ₁ : F₀ →ₐ[K] F) :
       exact mul_mem (Subfield.subset_closure (Or.inl ⟨a, rfl⟩)) (Subfield.subset_closure (Or.inr ⟨b, rfl⟩))
     | add x y hx hy => rw [map_add]; exact add_mem hx hy
 
-theorem subringClosure_eq_range (φ₀ φ₁ : F₀ →ₐ[K] F) :
-    Subring.closure (Set.range φ₀ ∪ Set.range φ₁) = (Phi φ₀ φ₁).toRingHom.range := by
-  apply Subring.closure_eq_of_le
-  · rintro x (⟨a, rfl⟩ | ⟨b, rfl⟩)
-    · exact ⟨a ⊗ₜ[K] 1, Phi_left φ₀ φ₁ a⟩
-    · exact ⟨1 ⊗ₜ[K] b, Phi_right φ₀ φ₁ b⟩
-  · rintro x ⟨t, rfl⟩
-    induction t using TensorProduct.induction_on with
-    | zero => show Phi φ₀ φ₁ 0 ∈ _; rw [map_zero]; exact zero_mem _
-    | tmul a b =>
-      show Phi φ₀ φ₁ (a ⊗ₜ[K] b) ∈ _
-      rw [Phi_tmul]
-      exact mul_mem (Subring.subset_closure (Or.inl ⟨a, rfl⟩)) (Subring.subset_closure (Or.inr ⟨b, rfl⟩))
-    | add x y hx hy => show Phi φ₀ φ₁ (x + y) ∈ _; rw [map_add]; exact add_mem hx hy
-
 end Tensor
 
 section RangeIso
@@ -188,11 +173,6 @@ section Supplied
 
 variable {F : Type} [Field F] [Algebra K F]
 
-theorem isRational_of_isAlgClosed' [IsAlgClosed K] [IsCurveOver K F] (v : Place K F) : v.IsRational := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
-  exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
-
 noncomputable def residueFieldEquiv (v : Place K F) (hv : v.IsRational) : K ≃+* v.ResidueField :=
   RingEquiv.ofBijective (algebraMap K v.ResidueField) ⟨v.algebraMap_residueField_injective, hv⟩
 
@@ -232,27 +212,6 @@ theorem evalAt_mul (v : Place K F) (hv : v.IsRational) {f g : F}
   rw [evalAt_eq_evalHom v hv (mul_mem hf hg), evalAt_eq_evalHom v hv hf, evalAt_eq_evalHom v hv hg, ← map_mul]
   rfl
 
-theorem evalAt_neg (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) :
-    v.evalAt (-f) = -v.evalAt f := by
-  rw [evalAt_eq_evalHom v hv (neg_mem hf), evalAt_eq_evalHom v hv hf, ← map_neg]
-  rfl
-
-theorem evalAt_sub (v : Place K F) (hv : v.IsRational) {f g : F}
-    (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f - g) = v.evalAt f - v.evalAt g := by
-  rw [evalAt_eq_evalHom v hv (sub_mem hf hg), evalAt_eq_evalHom v hv hf, evalAt_eq_evalHom v hv hg, ← map_sub]
-  rfl
-
-theorem evalAt_pow (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (n : ℕ) :
-    v.evalAt (f ^ n) = v.evalAt f ^ n := by
-  rw [evalAt_eq_evalHom v hv (pow_mem hf n), evalAt_eq_evalHom v hv hf, ← map_pow]
-  rfl
-
-theorem evalAt_algebraMap (v : Place K F) (a : K) : v.evalAt (algebraMap K F a) = a := by
-  rw [v.evalAt_of_mem (v.algebraMap_mem' a)]
-  have : IsLocalRing.residue ↥v.toValuationSubring ⟨algebraMap K F a, v.algebraMap_mem' a⟩ = algebraMap K v.ResidueField a := rfl
-  rw [this, v.residueInv_algebraMap]
-
 theorem evalAt_sum (v : Place K F) (hv : v.IsRational) {ι : Type} (s : Finset ι) (f : ι → F)
     (hf : ∀ i ∈ s, f i ∈ v.toValuationSubring) :
     v.evalAt (∑ i ∈ s, f i) = ∑ i ∈ s, v.evalAt (f i) := by
@@ -264,44 +223,6 @@ theorem evalAt_sum (v : Place K F) (hv : v.IsRational) {ι : Type} (s : Finset �
       evalAt_add v hv (hf a (Finset.mem_insert_self a s))
         (Subring.sum_mem _ fun i hi => hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
-theorem evalAt_prod (v : Place K F) (hv : v.IsRational) {ι : Type} (s : Finset ι) (f : ι → F)
-    (hf : ∀ i ∈ s, f i ∈ v.toValuationSubring) :
-    v.evalAt (∏ i ∈ s, f i) = ∏ i ∈ s, v.evalAt (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha,
-      evalAt_mul v hv (hf a (Finset.mem_insert_self a s))
-        (Subring.prod_mem _ fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
-theorem evalAt_ne_zero_of_inv_mem (v : Place K F) (hv : v.IsRational) {f : F} (hf0 : f ≠ 0)
-    (hf : f ∈ v.toValuationSubring) (hf' : f⁻¹ ∈ v.toValuationSubring) : v.evalAt f ≠ 0 := by
-  intro h0
-  have h1 : v.evalAt (f * f⁻¹) = 1 := by rw [mul_inv_cancel₀ hf0]; exact v.evalAt_one
-  rw [evalAt_mul v hv hf hf', h0, zero_mul] at h1
-  exact zero_ne_one h1
-
-theorem inv_mem_of_evalAt_ne_zero (v : Place K F) (hv : v.IsRational) {f : F}
-    (hf : f ∈ v.toValuationSubring) (h : v.evalAt f ≠ 0) : f⁻¹ ∈ v.toValuationSubring := by
-  have hres : IsLocalRing.residue ↥v.toValuationSubring ⟨f, hf⟩ ≠ 0 := by
-    intro h0
-    apply h
-    apply v.algebraMap_residueField_injective
-    rw [v.algebraMap_evalAt hv hf, h0, map_zero]
-  have hnot : (⟨f, hf⟩ : ↥v.toValuationSubring) ∉ IsLocalRing.maximalIdeal ↥v.toValuationSubring :=
-    fun hm => hres ((IsLocalRing.residue_eq_zero_iff _).2 hm)
-  have hunit : IsUnit (⟨f, hf⟩ : ↥v.toValuationSubring) := by
-    by_contra hnu
-    exact hnot ((IsLocalRing.mem_maximalIdeal _).2 hnu)
-  have hcoe : ((hunit.unit : (↥v.toValuationSubring)ˣ) : ↥v.toValuationSubring) = ⟨f, hf⟩ := hunit.unit_spec
-  have key : (v.toValuationSubring.subtype ((hunit.unit⁻¹ : (↥v.toValuationSubring)ˣ) : ↥v.toValuationSubring)) = f⁻¹ := by
-    rw [map_units_inv, hcoe]
-    rfl
-  rw [← key]
-  exact SetLike.coe_mem _
 
 end Supplied
 

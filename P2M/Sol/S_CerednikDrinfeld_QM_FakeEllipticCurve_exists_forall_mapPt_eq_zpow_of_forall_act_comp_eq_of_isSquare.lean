@@ -151,19 +151,8 @@ theorem mapPt_one_pt (L : RelativeGroupLaw K f) {T : Scheme.{u}} {s : T ⟶ Spec
     mapPt (L.one f).1 (L.one f).2 P = L.one s :=
   L.one_natural f s P.1 P.2
 
-theorem mapPt_idPoint (β : SchemeHomOver f f) :
-    mapPt β.1 β.2 (RelativeGroupLaw.idPoint : SchemeHomOver f f) = β := by
-  apply Subtype.ext
-  simp [mapPt]
-
 theorem mapPt_id {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of K)} (Q : SchemeHomOver s f) :
     mapPt (RelativeGroupLaw.idPoint : SchemeHomOver f f).1 (RelativeGroupLaw.idPoint : SchemeHomOver f f).2 Q = Q := by
-  apply Subtype.ext
-  simp [mapPt]
-
-theorem mapPt_mapPt (φ : A ⟶ A) (hφ : φ ≫ f = f) (ψ : A ⟶ A) (hψ : ψ ≫ f = f)
-    {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of K)} (P : SchemeHomOver s f) :
-    mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) (by rw [Category.assoc, hψ, hφ]) P := by
   apply Subtype.ext
   simp [mapPt]
 
@@ -229,12 +218,6 @@ theorem lin_act (E : FakeEllipticCurve Λ N k) (φ : E.A ⟶ E.A) (hφ : φ ≫ 
   have h : ev (lin E φ hφ α β) = ρ (lin E φ hφ α β) := by
     simp only [lin, map_mul, map_zpow, h1, h2]
   exact congrArg Subtype.val h
-
-theorem eq_one_of_forall_mapPt (E : FakeEllipticCurve Λ N k) (β : SchemeHomOver E.f E.f)
-    (h : ∀ {T : Scheme.{u}} (s : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver s E.f),
-      mapPt β.1 β.2 P = E.L.one s) : β = E.L.one E.f := by
-  rw [← mapPt_idPoint β]
-  exact h E.f _
 
 end Frame
 

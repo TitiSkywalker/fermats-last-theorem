@@ -40,10 +40,6 @@ section Instances
 
 variable (L : Type) [Field L] [NumberField L]
 
-theorem countable_units : Countable Lˣ := by
-  haveI : Countable L := (Module.Free.chooseBasis ℚ L).equivFun.toEquiv.countable_iff.2 inferInstance
-  exact Function.Injective.countable (f := (Units.val : Lˣ → L)) Units.val_injective
-
 end Instances
 
 section Algebra
@@ -302,11 +298,6 @@ theorem continuous_kernelAlong {P : Type*} [TopologicalSpace P] [LocallyCompactS
   exact hcont.continuousAt.congr_of_eventuallyEq
     ((Filter.eventuallyEq_of_mem hNp heq).symm)
 
-theorem kernel_eq_zero_of_forall {x y : AdelicGL2 (𝓞 L) L} {φ : AdelicGL2 (𝓞 L) L → ℂ}
-    (h : ∀ γ : GL (Fin 2) L, φ (x⁻¹ * globalPoints (𝓞 L) L γ * y) = 0) :
-    ∑ᶠ γ : GL (Fin 2) L, φ (x⁻¹ * globalPoints (𝓞 L) L γ * y) = 0 :=
-  finsum_eq_zero_of_forall_eq_zero h
-
 end Kernel
 
 section Galois
@@ -491,9 +482,6 @@ section KernelAlgebra
 
 variable (L : Type) [Field L] [NumberField L]
 
-theorem adelicKernel_def (φ : AdelicGL2 (𝓞 L) L → ℂ) (a b : AdelicGL2 (𝓞 L) L) :
-    adelicKernel L φ a b = ∑ᶠ γ : GL (Fin 2) L, φ (a⁻¹ * globalPoints (𝓞 L) L γ * b) := rfl
-
 theorem centralScalar_mul_globalPoints_mul (w : (AdeleRing (𝓞 L) L)ˣ) (γ : GL (Fin 2) L) (h : AdelicGL2 (𝓞 L) L) :
     centralScalar (𝓞 L) L w * (globalPoints (𝓞 L) L γ * h) = globalPoints (𝓞 L) L γ * (centralScalar (𝓞 L) L w * h) := by
   rw [← mul_assoc, centralScalar_comm L w (globalPoints (𝓞 L) L γ), mul_assoc]
@@ -509,21 +497,11 @@ theorem adelicKernel_globalPoints_centralScalar_mul (φ : AdelicGL2 (𝓞 L) L �
   congr 1
   simp only [map_mul, mul_inv_rev, ← map_inv, mul_assoc, centralScalar_mul_globalPoints_mul]
 
-theorem adelicKernel_globalPoints_mul_left (φ : AdelicGL2 (𝓞 L) L → ℂ) (γ₁ : GL (Fin 2) L)
-    (a b : AdelicGL2 (𝓞 L) L) :
-    adelicKernel L φ (globalPoints (𝓞 L) L γ₁ * a) b = adelicKernel L φ a b := by
-  have h := adelicKernel_globalPoints_centralScalar_mul L φ γ₁ 1 1 1 a b
-  simpa using h
-
 theorem adelicKernel_globalPoints_mul_right (φ : AdelicGL2 (𝓞 L) L → ℂ) (γ₂ : GL (Fin 2) L)
     (a b : AdelicGL2 (𝓞 L) L) :
     adelicKernel L φ a (globalPoints (𝓞 L) L γ₂ * b) = adelicKernel L φ a b := by
   have h := adelicKernel_globalPoints_centralScalar_mul L φ 1 γ₂ 1 1 a b
   simpa using h
-
-theorem continuous_adelicKernel₂ {φ : AdelicGL2 (𝓞 L) L → ℂ} (hφ : Continuous φ) (hφc : HasCompactSupport φ) :
-    Continuous fun p : AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L => adelicKernel L φ p.1 p.2 :=
-  continuous_kernelAlong L continuous_fst continuous_snd hφ hφc
 
 end KernelAlgebra
 

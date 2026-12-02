@@ -38,8 +38,6 @@ section Compare
 variable {k : Type u} [Field k] (y : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
   {T' : Scheme.{u}} (hT : T' ⟶ Spec (CommRingCat.of k))
 
-noncomputable abbrev Fib (c : C ⟶ Spec (CommRingCat.of R)) := pullback (pullback.snd c y) (𝟙 (Spec (CommRingCat.of k)))
-
 noncomputable def toFibProd (c : C ⟶ Spec (CommRingCat.of R)) :
     pullback c (hT ≫ y) ⟶ pullback (fibreAt c y (𝟙 (Spec (CommRingCat.of k)))) hT :=
   pullback.lift
@@ -82,31 +80,6 @@ noncomputable def ofFibProd (c : C ⟶ Spec (CommRingCat.of R)) :
 @[scoped simp] theorem ofFibProd_snd (c : C ⟶ Spec (CommRingCat.of R)) :
     ofFibProd y hT c ≫ pullback.snd c (hT ≫ y) = pullback.snd _ _ := by
   unfold ofFibProd; rw [pullback.lift_snd]
-
-theorem toFibProd_ofFibProd (c : C ⟶ Spec (CommRingCat.of R)) :
-    toFibProd y hT c ≫ ofFibProd y hT c = 𝟙 _ := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, ofFibProd_fst, toFibProd_fst_fst_fst, Category.id_comp]
-  · rw [Category.assoc, ofFibProd_snd, toFibProd_snd, Category.id_comp]
-
-theorem ofFibProd_toFibProd (c : C ⟶ Spec (CommRingCat.of R)) :
-    ofFibProd y hT c ≫ toFibProd y hT c = 𝟙 _ := by
-  apply pullback.hom_ext
-  · apply pullback.hom_ext
-    · apply pullback.hom_ext
-      · rw [Category.assoc, Category.assoc, Category.assoc, toFibProd_fst_fst_fst, ofFibProd_fst]; simp
-      · rw [Category.assoc, Category.assoc, Category.assoc, toFibProd_fst_fst_snd, ← Category.assoc, ofFibProd_snd,
-          Category.id_comp, Category.assoc]
-
-        rw [pullback.condition (f := pullback.snd c y) (g := 𝟙 (Spec (CommRingCat.of k))), Category.comp_id]
-        exact pullback.condition.symm
-    · rw [Category.assoc, Category.assoc, toFibProd_fst_snd, ← Category.assoc, ofFibProd_snd, Category.id_comp]
-      exact pullback.condition.symm
-  · rw [Category.assoc, toFibProd_snd, ofFibProd_snd, Category.id_comp]
-
-noncomputable def fibProdIso (c : C ⟶ Spec (CommRingCat.of R)) :
-    pullback c (hT ≫ y) ≅ pullback (fibreAt c y (𝟙 (Spec (CommRingCat.of k)))) hT :=
-  ⟨toFibProd y hT c, ofFibProd y hT c, toFibProd_ofFibProd y hT c, ofFibProd_toFibProd y hT c⟩
 
 end Compare
 

@@ -52,9 +52,6 @@ theorem slabMeasure_apply (hφ : Measurable φ) (Ω : Set G) {B : Set ℝ} (hB :
     slabMeasure μ φ Ω B = μ (φ ⁻¹' B ∩ Ω) := by
   rw [slabMeasure, Measure.map_apply hφ hB, Measure.restrict_apply (hφ hB)]
 
-theorem slabMeasure_mono (Ω : Set G) {B B' : Set ℝ} (h : B ⊆ B') :
-    slabMeasure μ φ Ω B ≤ slabMeasure μ φ Ω B' := measure_mono h
-
 variable {Γ s}
 
 theorem preimage_smul_preimage_eq (hφmul : ∀ x y, φ (x * y) = φ x + φ y)

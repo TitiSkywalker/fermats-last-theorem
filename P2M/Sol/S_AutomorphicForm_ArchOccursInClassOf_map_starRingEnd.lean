@@ -31,13 +31,6 @@ theorem toRawCentral_map_starRingEnd (Θ : HeckeEigensystem F ℂ) :
     funext v
     rw [map_mul, map_inv₀, HeckeEigensystem.cNorm, Complex.conj_natCast]
 
-theorem map_starRingEnd_map_starRingEnd (Θ : HeckeEigensystem F ℂ) :
-    (Θ.map (starRingEnd ℂ)).map (starRingEnd ℂ) = Θ := by
-  cases Θ with
-  | mk level hlevel a b =>
-    simp only [HeckeEigensystem.map, HeckeEigensystem.mk.injEq, true_and]
-    constructor <;> funext v <;> exact Complex.conj_conj _
-
 def castRealization {pins : CarrierPins F} {Φ Φ' : HeckeEigensystem F ℂ} (h : Φ = Φ')
     (R : SmoothCuspRealizationAt F pins Φ) : SmoothCuspRealizationAt F pins Φ' := by
   subst h; exact R

@@ -41,34 +41,12 @@ variable {A : Type*} [AddCommGroup A] {M : ℕ} [NeZero M]
 theorem nsmul_eq_mod_nsmul {P : A} (hP : M • P = 0) (n : ℕ) : n • P = (n % M) • P := by
   conv_lhs => rw [← Nat.mod_add_div n M, add_nsmul, mul_nsmul, hP, nsmul_zero, add_zero]
 
-theorem val_natCast_nsmul {P : A} (hP : M • P = 0) (n : ℕ) : ((n : ZMod M).val) • P = n • P := by
-  rw [ZMod.val_natCast, ← nsmul_eq_mod_nsmul hP]
-
 theorem val_mul_nsmul {P : A} (hP : M • P = 0) (u v : ZMod M) :
     (u * v).val • P = u.val • (v.val • P) := by
   rw [ZMod.val_mul, ← nsmul_eq_mod_nsmul hP, mul_nsmul']
 
-theorem val_add_nsmul {P : A} (hP : M • P = 0) (u v : ZMod M) :
-    (u + v).val • P = u.val • P + v.val • P := by
-  rw [ZMod.val_add, ← nsmul_eq_mod_nsmul hP, add_nsmul]
-
-theorem val_neg_nsmul {P : A} (hP : M • P = 0) (u : ZMod M) : (-u).val • P = -(u.val • P) := by
-  have h : (-u + u).val • P = 0 := by rw [neg_add_cancel, ZMod.val_zero, zero_nsmul]
-  rw [val_add_nsmul hP] at h
-  exact eq_neg_of_add_eq_zero_left h
-
-theorem val_one_nsmul {P : A} (hP : M • P = 0) : (1 : ZMod M).val • P = P := by
-  have := val_natCast_nsmul hP 1
-  rwa [Nat.cast_one, one_nsmul] at this
-
-theorem val_neg_one_nsmul {P : A} (hP : M • P = 0) : (-1 : ZMod M).val • P = -P := by
-  rw [val_neg_nsmul hP, val_one_nsmul hP]
-
 theorem nsmul_of_addOrderOf_eq {P : A} (hP : addOrderOf P = M) : M • P = 0 := by
   rw [← hP]; exact addOrderOf_nsmul_eq_zero P
-
-theorem nsmul_val_nsmul_eq_zero {P : A} (hP : M • P = 0) (u : ZMod M) : M • (u.val • P) = 0 := by
-  rw [nsmul_left_comm, hP, nsmul_zero]
 
 variable (H : Subgroup (ZMod M)ˣ)
 
@@ -77,12 +55,6 @@ abbrev orb (P : A) : Set A :=
 
 abbrev XH (A : Type*) [AddCommGroup A] (M : ℕ) (H : Subgroup (ZMod M)ˣ) : Type _ :=
   {s : Set A // ∃ P : A, addOrderOf P = M ∧ s = orb H P}
-
-theorem neg_one_mem_Hpm : (-1 : (ZMod M)ˣ) ∈ H ⊔ Subgroup.zpowers (-1) :=
-  Subgroup.mem_sup_right (Subgroup.mem_zpowers _)
-
-theorem mem_orb_self {P : A} (hP : M • P = 0) : P ∈ orb H P :=
-  ⟨1, Subgroup.one_mem _, by rw [Units.val_one, val_one_nsmul hP]⟩
 
 theorem orb_eq_of_mem {P : A} (hP : M • P = 0) {T : A} (hT : T ∈ orb H P) : orb H T = orb H P := by
   obtain ⟨u, hu, rfl⟩ := hT
@@ -94,12 +66,6 @@ theorem orb_eq_of_mem {P : A} (hP : M • P = 0) {T : A} (hT : T ∈ orb H P) : 
   · rintro ⟨w, hw, rfl⟩
     refine ⟨w * u⁻¹, Subgroup.mul_mem _ hw (Subgroup.inv_mem _ hu), ?_⟩
     rw [← val_mul_nsmul hP, ← Units.val_mul, mul_assoc, inv_mul_cancel, mul_one]
-
-theorem neg_mem_orb {P : A} (hP : M • P = 0) {T : A} (hT : T ∈ orb H P) : -T ∈ orb H P := by
-  obtain ⟨u, hu, rfl⟩ := hT
-  refine ⟨-1 * u, Subgroup.mul_mem _ (neg_one_mem_Hpm H) hu, ?_⟩
-  rw [Units.val_mul, val_mul_nsmul hP, Units.val_neg, Units.val_one,
-    val_neg_one_nsmul (nsmul_val_nsmul_eq_zero hP _)]
 
 variable {H}
 
@@ -240,8 +206,6 @@ variable (K : Type*) [Field K] (M : ℕ) (H : Subgroup (ZMod M)ˣ)
 
 def Fb : IntermediateField K (LaurentSeries K) :=
   qExpFunctionFieldC K (CohCarrier.GammaH M H)
-
-theorem Fb_eq : Fb K M H = qExpFunctionFieldC K (CohCarrier.GammaH M H) := rfl
 
 scoped instance instFieldFb : Field (Fb K M H) := inferInstance
 scoped instance instAlgebraFb : Algebra K (Fb K M H) := inferInstance

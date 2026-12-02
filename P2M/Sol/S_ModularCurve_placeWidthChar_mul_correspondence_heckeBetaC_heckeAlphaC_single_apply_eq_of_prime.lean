@@ -26,15 +26,6 @@ namespace PlaceRationality
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem isRational_restrict_of_isRational [Algebra F F'] [IsScalarTower K F F']
-    [Algebra.IsIntegral F F'] (w : Place K F') (hw : w.IsRational) :
-    (w.restrict F).IsRational := by
-  intro y
-  obtain ⟨k, hk⟩ := hw (algebraMap (w.restrict F).ResidueField w.ResidueField y)
-  refine ⟨k, (algebraMap (w.restrict F).ResidueField w.ResidueField).injective ?_⟩
-  rw [← IsScalarTower.algebraMap_apply K (w.restrict F).ResidueField w.ResidueField k]
-  exact hk
-
 theorem isRational_of_isRational_restrict [IsAlgClosed K] [Algebra F F'] [IsScalarTower K F F']
     [FiniteDimensional F F'] (w : Place K F') (hv : (w.restrict F).IsRational) :
     w.IsRational := by
@@ -48,13 +39,6 @@ theorem isRational_of_isRational_restrict [IsAlgClosed K] [Algebra F F'] [IsScal
     Module.Finite.trans (w.restrict F).ResidueField w.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := w.ResidueField)).2
 
-theorem isRational_restrictAlong_of_isRational (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
-    (w : Place K F') (hw : w.IsRational) : (w.restrictAlong φ hφ).IsRational := by
-  letI := algebraAlong φ
-  haveI := isScalarTower_along φ
-  haveI := isIntegral_along φ hφ
-  exact isRational_restrict_of_isRational w hw
-
 theorem isRational_of_isRational_restrictAlong [IsAlgClosed K] (φ : F →ₐ[K] F')
     (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ) (w : Place K F')
     (hv : (w.restrictAlong φ hφ).IsRational) : w.IsRational := by
@@ -63,14 +47,6 @@ theorem isRational_of_isRational_restrictAlong [IsAlgClosed K] (φ : F →ₐ[K]
   haveI : Module.Finite F F' := hfin
   exact isRational_of_isRational_restrict w hv
 
-theorem isRational_of_mem_fiberAlong [IsAlgClosed K] [HasPrincipalDivisors K F'] (φ : F →ₐ[K] F')
-    (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ) (v : Place K F) (hv : v.IsRational)
-    (w : Place K F') (hw : w ∈ Place.fiberAlong φ hφ v) : w.IsRational := by
-  refine isRational_of_isRational_restrictAlong φ hφ hfin w ?_
-  have h : w.restrictAlong φ hφ = v := Place.mem_fiberAlong.mp hw
-  rw [h]
-  exact hv
-
 theorem inertiaDegAlong_eq_one_of_isRational (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
     (w : Place K F') (hw : w.IsRational) (hv : (w.restrictAlong φ hφ).IsRational) :
     w.inertiaDegAlong φ hφ = 1 := by
@@ -78,14 +54,6 @@ theorem inertiaDegAlong_eq_one_of_isRational (φ : F →ₐ[K] F') (hφ : φ.toR
   haveI := isScalarTower_along φ
   haveI := isIntegral_along φ hφ
   exact Place.inertiaDeg_eq_one_of_isRational w hw hv
-
-theorem inertiaDegAlong_eq_one_of_mem_fiberAlong [IsAlgClosed K] [HasPrincipalDivisors K F']
-    (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hfin : FiniteAlong K φ) (v : Place K F)
-    (hv : v.IsRational) (w : Place K F') (hw : w ∈ Place.fiberAlong φ hφ v) :
-    w.inertiaDegAlong φ hφ = 1 := by
-  have h : w.restrictAlong φ hφ = v := Place.mem_fiberAlong.mp hw
-  exact inertiaDegAlong_eq_one_of_isRational φ hφ w
-    (isRational_of_mem_fiberAlong φ hφ hfin v hv w hw) (h ▸ hv)
 
 end PlaceRationality
 

@@ -171,10 +171,6 @@ theorem algEquiv_isIntegral (e : V₀.FunctionField ≃ₐ[F] V₀.FunctionField
     e.toAlgHom.toRingHom.IsIntegral :=
   RingHom.isIntegral_of_surjective _ e.surjective
 
-theorem restrictAlong_congr_proof {K A B : Type*} [Field K] [Field A] [Field B] [Algebra K A] [Algebra K B]
-    (φ : A →ₐ[K] B) (h h' : φ.toRingHom.IsIntegral) (w : Place K B) :
-    w.restrictAlong φ h = w.restrictAlong φ h' := rfl
-
 theorem τ_add (S T : V₀.Point) : τ (S + T) = (τ S) * (τ T) := by
   apply AlgEquiv.ext
   intro f
@@ -222,9 +218,6 @@ def kerActHom : Multiplicative (φ.pointHom hNφ).ker →* (V₀.FunctionField �
     show τ (((Multiplicative.toAdd (S * T)) : (φ.pointHom hNφ).ker) : V₀.Point) = _
     rw [toAdd_mul, AddSubgroup.coe_add, τ_add]
 
-theorem kerActHom_apply (T : (φ.pointHom hNφ).ker) :
-    kerActHom φ hNφ (Multiplicative.ofAdd T) = τ (T : V₀.Point) := rfl
-
 theorem kerActHom_injective : Function.Injective (kerActHom φ hNφ) := by
   rw [injective_iff_map_eq_one]
   intro T hT
@@ -235,9 +228,6 @@ theorem kerActHom_injective : Function.Injective (kerActHom φ hNφ) := by
 scoped instance instMulSemiringActionKer :
     MulSemiringAction (Multiplicative (φ.pointHom hNφ).ker) V₀.FunctionField :=
   MulSemiringAction.compHom _ (kerActHom φ hNφ)
-
-theorem ker_smul_def (T : Multiplicative (φ.pointHom hNφ).ker) (f : V₀.FunctionField) :
-    T • f = kerActHom φ hNφ T f := rfl
 
 scoped instance instFaithfulKer : FaithfulSMul (Multiplicative (φ.pointHom hNφ).ker) V₀.FunctionField where
   eq_of_smul_eq_smul h := kerActHom_injective φ hNφ (AlgEquiv.ext h)

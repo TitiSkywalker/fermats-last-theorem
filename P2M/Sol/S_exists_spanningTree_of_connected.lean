@@ -23,11 +23,6 @@ theorem bdry_sub (hd tl : E → V) (c d : E → ℤ) (w : V) :
     bdry hd tl (c - d) w = bdry hd tl c w - bdry hd tl d w := by
   simp only [bdry, Pi.sub_apply, sum_sub_distrib]; ring
 
-omit [Fintype V] [DecidableEq E] in
-theorem bdry_neg (hd tl : E → V) (c : E → ℤ) (w : V) :
-    bdry hd tl (-c) w = -bdry hd tl c w := by
-  simp only [bdry, Pi.neg_apply, sum_neg_distrib]; ring
-
 omit [Fintype V] in
 theorem bdry_single (hd tl : E → V) (e : E) (w : V) :
     bdry hd tl (Pi.single e 1) w = (if w = hd e then 1 else 0) - (if w = tl e then 1 else 0) := by

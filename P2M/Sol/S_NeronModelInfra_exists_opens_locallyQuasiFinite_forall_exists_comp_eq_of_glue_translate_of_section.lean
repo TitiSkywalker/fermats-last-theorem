@@ -265,12 +265,6 @@ def kA : Y ⟶ pullback y y :=
 @[reassoc (attr := simp)] theorem kA_fst : kA y a ha ≫ pullback.fst y y = 𝟙 Y := pullback.lift_fst _ _ _
 @[reassoc (attr := simp)] theorem kA_snd : kA y a ha ≫ pullback.snd y y = y ≫ a := pullback.lift_snd _ _ _
 
-theorem isPullback_jA : IsPullback (jA y a ha) y (pullback.fst y y) a := by
-  refine IsPullback.of_right (h₁₂ := pullback.snd y y) (v₁₃ := y) (h₂₂ := y) ?_ (jA_fst y a ha)
-    (IsPullback.of_hasPullback y y).flip
-  rw [jA_snd, ha]
-  exact IsPullback.of_horiz_isIso ⟨by rw [Category.id_comp, Category.comp_id]⟩
-
 theorem isPullback_kA : IsPullback (kA y a ha) y (pullback.snd y y) a := by
   refine IsPullback.of_right (h₁₂ := pullback.fst y y) (v₁₃ := y) (h₂₂ := y) ?_ (kA_snd y a ha)
     (IsPullback.of_hasPullback y y)
@@ -385,9 +379,6 @@ theorem range_ch [IsOpenImmersion i₁.1] [IsOpenImmersion i₂.1] :
       (pullback.fst y' y') ⁻¹' Set.range i₁.1 ∩ (pullback.snd y' y') ⁻¹' Set.range i₂.1 :=
 by
   unfold ch; exact Scheme.Pullback.range_map y y y' y' i₁.1 i₂.1 (𝟙 _) _ _
-
-theorem ch_fst_y' : ch y y' i₁ i₂ ≫ pullback.fst y' y' ≫ y' = pullback.fst y y ≫ y := by
-  rw [ch_fst_assoc, i₁.2]
 
 end Charts
 

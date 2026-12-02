@@ -31,33 +31,6 @@ theorem evalAt_eq_zero_iff_one_le_ord (x : Place K F) (hx : x.IsRational) {f : F
     rw [(IsLocalRing.residue_eq_zero_iff _).mpr hmem, map_eq_zero] at h
     exact h
 
-theorem evalAt_zpow_mul_eq_zero_iff_one_le_stackOrd [DecidableEq K] (N : ℕ) [NeZero N]
-    (x : Place K ↥(modularFunctionFieldC K N)) (hx : x.IsRational) (m a : ℤ)
-    (hu : 1 ≤ placeWidth N x)
-    (ha : (placeWidth N x : ℤ) * a = m * ((jWidth (x.evalAt (jGeomGen K N)) : ℤ) - 1))
-    (π : ↥(modularFunctionFieldC K N)) (hπ : x.ord π = 1)
-    (G : ↥(modularFunctionFieldC K N)) (hG0 : G ≠ 0) (hG : -a ≤ x.ord G) :
-    x.evalAt (π ^ a * G) = 0 ↔ 1 ≤ stackOrd N m G x := by
-  have hπ0 : π ≠ 0 := by
-    intro h0; rw [h0, Place.ord_zero] at hπ; exact zero_ne_one hπ
-  have hf0 : π ^ a * G ≠ 0 := mul_ne_zero (zpow_ne_zero a hπ0) hG0
-  have hord : x.ord (π ^ a * G) = a + x.ord G := by
-    rw [x.ord_mul (zpow_ne_zero a hπ0) hG0, Place.ord_zpow, hπ, mul_one]
-  have hmem : π ^ a * G ∈ x.toValuationSubring :=
-    (Place.mem_iff_ord_nonneg x hf0).mpr (by rw [hord]; omega)
-  rw [evalAt_eq_zero_iff_one_le_ord x hx hf0 hmem, hord]
-  unfold stackOrd
-  rw [← ha, ← mul_add]
-
-  have hu1 : (1 : ℤ) ≤ (placeWidth N x : ℤ) := by exact_mod_cast hu
-  set u : ℤ := (placeWidth N x : ℤ) with hudef
-  constructor
-  · intro h; nlinarith
-  · intro h
-    by_contra hlt
-    have : x.ord G + a ≤ 0 := by omega
-    nlinarith
-
 end FltWs24.KerX
 
 open FltWs24.KerX in

@@ -58,23 +58,6 @@ theorem IsHom.map_one {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {g
   rw [← LY.mul_assoc, LY.inv_mul_cancel, LY.one_mul] at this
   exact this.symm
 
-theorem IsHom.map_nsmulPt {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : SchemeHomOver gX gY} (hα : IsHom LX LY α)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t gX) :
-    mapPt α.1 α.2 (nsmulPt LX t n P) = nsmulPt LY t n (mapPt α.1 α.2 P) := by
-  induction n with
-  | zero => exact hα.map_one t
-  | succ n ih => simp only [nsmulPt]; rw [hα, ih]
-
-theorem IsHom.map_inv {X Y : Scheme.{u}} {gX : X ⟶ Spec (CommRingCat.of R)} {gY : Y ⟶ Spec (CommRingCat.of R)}
-    {LX : RelativeGroupLaw R gX} {LY : RelativeGroupLaw R gY} {α : SchemeHomOver gX gY} (hα : IsHom LX LY α)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t gX) :
-    mapPt α.1 α.2 (LX.inv t P) = LY.inv t (mapPt α.1 α.2 P) := by
-  letI := LY.pointGroup t
-  have h := hα t (LX.inv t P) P
-  rw [LX.inv_mul_cancel, hα.map_one] at h
-  exact (inv_eq_of_mul_eq_one_left h.symm).symm
-
 end C1asm
 
 theorem C1asm.quotCore

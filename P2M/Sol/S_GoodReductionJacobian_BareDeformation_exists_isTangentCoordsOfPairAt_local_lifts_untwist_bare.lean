@@ -124,11 +124,6 @@ def sigmaLin {B : Type} [CommRing B] [IsLocalRing B] {C R : Type} [CommRing C] [
     rw [Algebra.smul_def, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, map_mul, hσ₂,
       ← Algebra.smul_def]
 
-theorem sigmaLin_apply {B : Type} [CommRing B] [IsLocalRing B] {C R : Type} [CommRing C] [Algebra B C] [CommRing R]
-    [Algebra (ResidueField B) R]
-    (σ : (ResidueField B) ⊗[B] C ≃+* R) (hσ₂ : ∀ a : ResidueField B, σ (a ⊗ₜ[B] (1 : C)) = algebraMap (ResidueField B) R a)
-    (x : (ResidueField B) ⊗[B] C) : sigmaLin σ hσ₂ x = σ x := rfl
-
 end K1bJAux
 
 end

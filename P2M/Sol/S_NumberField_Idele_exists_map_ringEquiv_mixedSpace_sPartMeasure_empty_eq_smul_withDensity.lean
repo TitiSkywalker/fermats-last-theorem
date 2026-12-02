@@ -30,17 +30,9 @@ abbrev M : Type := mixedEmbedding.mixedSpace K
 
 abbrev e : R K ≃+* M K := InfiniteAdeleRing.ringEquiv_mixedSpace K
 
-theorem e_apply_fst (x : R K) (w : {w : InfinitePlace K // w.IsReal}) :
-    (e K x).1 w = Completion.extensionEmbeddingOfIsReal w.2 (x w.1) := rfl
-
-theorem e_apply_snd (x : R K) (w : {w : InfinitePlace K // w.IsComplex}) :
-    (e K x).2 w = Completion.extensionEmbedding w.1 (x w.1) := rfl
-
 abbrev Rpi : Type := (v : InfinitePlace K) → v.Completion
 
 def ePi : Rpi K ≃+* M K := e K
-
-theorem ePi_apply (x : Rpi K) : ePi K x = e K x := rfl
 
 theorem norm_ePi (x : Rpi K) : ‖ePi K x‖ = ‖x‖ := by
   have h1 : ∀ w : {w : InfinitePlace K // w.IsReal}, ‖(ePi K x).1 w‖ = ‖x w.1‖ := fun w =>
@@ -65,11 +57,7 @@ theorem norm_ePi (x : Rpi K) : ‖ePi K x‖ = ‖x‖ := by
 theorem isometry_ePi : Isometry (ePi K) :=
   AddMonoidHomClass.isometry_of_norm (ePi K) (norm_ePi K)
 
-def eIso : Rpi K ≃ᵢ M K := ⟨(ePi K).toEquiv, isometry_ePi K⟩
-
 theorem continuous_e : Continuous (e K) := (isometry_ePi K).continuous
-
-theorem continuous_e_symm : Continuous (e K).symm := (eIso K).symm.continuous
 
 def inlHom : R K →* AdeleRing (𝓞 K) K where
   toFun y := (y, 1)
@@ -78,40 +66,7 @@ def inlHom : R K →* AdeleRing (𝓞 K) K where
 
 def archIdele : (R K)ˣ →* (AdeleRing (𝓞 K) K)ˣ := Units.map (inlHom K)
 
-theorem archIdele_val (x : (R K)ˣ) : ((archIdele K x : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) = ((x : R K), 1) := rfl
-
-def fstUnit : (AdeleRing (𝓞 K) K)ˣ →* (R K)ˣ := Units.map (MonoidHom.fst (R K) (FiniteAdeleRing (𝓞 K) K))
-
-theorem fstUnit_val (a : (AdeleRing (𝓞 K) K)ˣ) : ((fstUnit K a : (R K)ˣ) : R K) = (a : AdeleRing (𝓞 K) K).1 := rfl
-
-theorem archIdele_fstUnit {a : (AdeleRing (𝓞 K) K)ˣ} (ha : ((a : AdeleRing (𝓞 K) K)).2 = 1) :
-    archIdele K (fstUnit K a) = a :=
-  Units.ext (Prod.ext rfl ha.symm)
-
-def sec (z : M K) : (AdeleRing (𝓞 K) K)ˣ :=
-  if hz : IsUnit ((e K).symm z) then archIdele K hz.unit else 1
-
-theorem sec_of_isUnit {z : M K} (hz : IsUnit ((e K).symm z)) : sec K z = archIdele K hz.unit := dif_pos hz
-
-theorem sec_e_fst {a : (AdeleRing (𝓞 K) K)ˣ} (ha : ((a : AdeleRing (𝓞 K) K)).2 = 1) :
-    sec K (e K (a : AdeleRing (𝓞 K) K).1) = a := by
-  have hu : IsUnit ((e K).symm (e K (a : AdeleRing (𝓞 K) K).1)) := by
-    rw [RingEquiv.symm_apply_apply]; exact ⟨fstUnit K a, rfl⟩
-  rw [sec_of_isUnit K hu]
-  apply Units.ext
-  rw [archIdele_val]
-  refine Prod.ext ?_ ?_
-  · exact (IsUnit.unit_spec hu).trans (RingEquiv.symm_apply_apply _ _)
-  · exact ha.symm
-
 def U : Set (M K) := {z | IsUnit z}
-
-theorem isUnit_e_symm_iff (z : M K) : IsUnit ((e K).symm z) ↔ IsUnit z := by
-  constructor
-  · intro h
-    have h' := h.map (e K)
-    rwa [RingEquiv.apply_symm_apply] at h'
-  · intro h; exact h.map (e K).symm
 
 theorem mem_U_iff (z : M K) : z ∈ U K ↔ (∀ w, z.1 w ≠ 0) ∧ ∀ w, z.2 w ≠ 0 := by
   show IsUnit z ↔ _
@@ -167,45 +122,6 @@ theorem ae_mem_U : ∀ᵐ z ∂(volume : Measure (M K)), z ∈ U K := by
   rw [ae_iff]
   exact volume_compl_U K
 
-theorem val_inv_apply (u : (R K)ˣ) (w : InfinitePlace K) :
-    ((u⁻¹ : (R K)ˣ) : R K) w = (((u : (R K)ˣ) : R K) w)⁻¹ := by
-  have h : ((u⁻¹ : (R K)ˣ) : R K) w * ((u : (R K)ˣ) : R K) w = 1 := by
-    have := congrArg (fun f : R K => f w) u.inv_val
-    exact this
-  exact eq_inv_of_mul_eq_one_left h
-
-theorem e_symm_apply_ne_zero {z : M K} (hz : z ∈ U K) (w : InfinitePlace K) : (e K).symm z w ≠ 0 := by
-  have hu : IsUnit ((e K).symm z) := (isUnit_e_symm_iff K z).mpr hz
-  exact (Pi.isUnit_iff.mp hu w).ne_zero
-
-theorem sec_val_of_mem {z : M K} (hz : z ∈ U K) :
-    ((sec K z : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) = ((e K).symm z, 1) := by
-  have hu : IsUnit ((e K).symm z) := (isUnit_e_symm_iff K z).mpr hz
-  rw [sec_of_isUnit K hu, archIdele_val, IsUnit.unit_spec]
-
-theorem sec_inv_val_of_mem {z : M K} (hz : z ∈ U K) :
-    (((sec K z)⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) = ((fun w => ((e K).symm z w)⁻¹ : R K), 1) := by
-  have hu : IsUnit ((e K).symm z) := (isUnit_e_symm_iff K z).mpr hz
-  rw [sec_of_isUnit K hu, ← map_inv, archIdele_val]
-  refine Prod.ext (funext fun w => ?_) rfl
-  show ((hu.unit⁻¹ : (R K)ˣ) : R K) w = ((e K).symm z w)⁻¹
-  rw [val_inv_apply, IsUnit.unit_spec]
-
-theorem continuousOn_sec : ContinuousOn (sec K) (U K) := by
-  rw [continuousOn_iff_continuous_restrict]
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · have hc : Continuous fun x : U K => (((e K).symm x.1, 1) : AdeleRing (𝓞 K) K) :=
-      ((continuous_e_symm K).comp continuous_subtype_val).prodMk continuous_const
-    exact hc.congr fun x => (sec_val_of_mem K x.2).symm
-  · have hc : Continuous fun x : U K => (((fun w => ((e K).symm x.1 w)⁻¹ : R K), 1) : AdeleRing (𝓞 K) K) := by
-      refine Continuous.prodMk ?_ continuous_const
-      refine continuous_pi fun w => ?_
-      have hc : ContinuousOn (fun z : M K => ((e K).symm z w)⁻¹) (U K) :=
-        (((continuous_apply w).comp (continuous_e_symm K)).continuousOn).inv₀
-          fun z hz => e_symm_apply_ne_zero K hz w
-      exact continuousOn_iff_continuous_restrict.mp hc
-    exact hc.congr fun x => (sec_inv_val_of_mem K x.2).symm
-
 def dens (z : M K) : ℝ := (∏ w, |z.1 w|) * ∏ w, ‖z.2 w‖ ^ 2
 
 theorem continuous_dens : Continuous (dens K) := by
@@ -217,41 +133,6 @@ theorem dens_pos {z : M K} (hz : z ∈ U K) : 0 < dens K z := by
   unfold dens
   exact mul_pos (Finset.prod_pos fun w _ => abs_pos.mpr (hz.1 w))
     (Finset.prod_pos fun w _ => pow_pos (norm_pos_iff.mpr (hz.2 w)) 2)
-
-def densInv (z : M K) : ℝ≥0 := Real.toNNReal (dens K z)⁻¹
-
-theorem measurable_densInv : Measurable (densInv K) :=
-  ((continuous_dens K).measurable.inv).real_toNNReal
-
-theorem densInv_eq {z : M K} (hz : z ∈ U K) :
-    ((densInv K z : ℝ≥0) : ℝ≥0∞) = (ENNReal.ofReal (dens K z))⁻¹ := by
-  rw [← ENNReal.ofReal_inv_of_pos (dens_pos K hz)]
-  rfl
-
-theorem withDensity_eq :
-    (volume : Measure (M K)).withDensity (fun z => (ENNReal.ofReal (dens K z))⁻¹) =
-      (volume : Measure (M K)).withDensity (fun z => ((densInv K z : ℝ≥0) : ℝ≥0∞)) :=
-  withDensity_congr_ae ((ae_mem_U K).mono fun _ hz => (densInv_eq K hz).symm)
-
-theorem withDensity_eq' :
-    ((volume : Measure (M K)).withDensity fun z => (ENNReal.ofReal ((∏ w, |z.1 w|) * ∏ w, ‖z.2 w‖ ^ 2))⁻¹) =
-      (volume : Measure (M K)).withDensity (fun z => ((densInv K z : ℝ≥0) : ℝ≥0∞)) :=
-  withDensity_eq K
-
-theorem continuousOn_densInv : ContinuousOn (fun z => ((densInv K z : ℝ≥0) : ℝ)) (U K) := by
-  have : ContinuousOn (fun z => (dens K z)⁻¹) (U K) :=
-    (continuous_dens K).continuousOn.inv₀ fun z hz => (dens_pos K hz).ne'
-  exact NNReal.continuous_coe.comp_continuousOn (continuous_real_toNNReal.comp_continuousOn this)
-
-theorem ae_snd_eq_one :
-    ∀ᵐ a : (AdeleRing (𝓞 K) K)ˣ ∂(Idele.sPartMeasure K ∅), ((a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = 1 := by
-  have hcont : Continuous fun a : (AdeleRing (𝓞 K) K)ˣ => ((a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 :=
-    continuous_snd.comp Units.continuous_val
-  have hs : MeasurableSet {a : (AdeleRing (𝓞 K) K)ˣ | ((a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = 1} :=
-    (isClosed_eq hcont continuous_const).measurableSet
-  rw [Idele.sPartMeasure, ae_map_iff (Idele.measurable_partAt K ∅).aemeasurable hs]
-  refine Filter.Eventually.of_forall fun a => ?_
-  exact RestrictedProduct.ext _ _ fun v => Idele.partAt_snd_of_not_mem K ∅ a (Finset.notMem_empty v)
 
 scoped instance : MeasurableSpace (M K)ˣ := borel _
 scoped instance : BorelSpace (M K)ˣ := ⟨rfl⟩
@@ -332,9 +213,6 @@ theorem πU_gsec (g : (M K)ˣ) : πU K (gsec K g) = g := by
 def muU : Measure (AdeleRing (𝓞 K) K)ˣ := (Idele.idelicHaar K).restrict (unitSet K)
 
 theorem sPartMeasure_empty : Idele.sPartMeasure K ∅ = Measure.map (Idele.partAt K ∅) (muU K) := rfl
-
-theorem πU_partAt (a : (AdeleRing (𝓞 K) K)ˣ) : πU K (Idele.partAt K ∅ a) = πU K a :=
-  Units.ext rfl
 
 def mu1 : Measure (M K)ˣ := Measure.map (πU K) (Idele.sPartMeasure K ∅)
 

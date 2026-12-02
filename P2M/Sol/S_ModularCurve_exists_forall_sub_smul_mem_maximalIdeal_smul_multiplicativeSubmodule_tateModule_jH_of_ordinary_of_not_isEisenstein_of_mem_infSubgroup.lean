@@ -66,36 +66,6 @@ section Guard
 
 variable {p M : ℕ} {H : Subgroup (ZMod M)ˣ} (hpM : p ∣ M)
 
-theorem mem_of_unitsMap_mem_infSubgroup
-    (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H)
-    {u : (ZMod M)ˣ} (hu : ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u ∈ ModularCurve.infSubgroup p M H hpM) :
-    u ∈ H := by
-  obtain ⟨x, hxH, hx⟩ := (ModularCurve.mem_infSubgroup_iff p M H hpM _).1 hu
-  have hker : u * x⁻¹ ∈ H := hHp _ (by rw [map_mul, map_inv, hx, mul_inv_cancel])
-  have : u = u * x⁻¹ * x := by rw [inv_mul_cancel_right]
-  rw [this]
-  exact H.mul_mem hker hxH
-
-theorem mem_or_neg_mem_of_unitsMap_mem_infSubgroup
-    (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H)
-    {d : (ZMod M)ˣ}
-    (hdH : ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d ∈ ModularCurve.infSubgroup p M H hpM ∨
-      -ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d ∈ ModularCurve.infSubgroup p M H hpM) :
-    d ∈ H ∨ -d ∈ H := by
-  rcases hdH with h | h
-  · exact Or.inl (mem_of_unitsMap_mem_infSubgroup hpM hHp h)
-  · refine Or.inr (mem_of_unitsMap_mem_infSubgroup hpM hHp ?_)
-    rwa [ZMod.unitsMap_def, Units.map_neg, ← ZMod.unitsMap_def]
-
-theorem unitsMap_mem_infSubgroup_or_of_mem_or_neg_mem {d : (ZMod M)ˣ} (hdH : d ∈ H ∨ -d ∈ H) :
-    ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d ∈ ModularCurve.infSubgroup p M H hpM ∨
-      -ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d ∈ ModularCurve.infSubgroup p M H hpM := by
-  rcases hdH with h | h
-  · exact Or.inl (ModularCurve.unitsMap_mem_infSubgroup p M H hpM h)
-  · refine Or.inr ?_
-    rw [ZMod.unitsMap_def, ← Units.map_neg, ← ZMod.unitsMap_def]
-    exact ModularCurve.unitsMap_mem_infSubgroup p M H hpM h
-
 end Guard
 
 section LinAlg

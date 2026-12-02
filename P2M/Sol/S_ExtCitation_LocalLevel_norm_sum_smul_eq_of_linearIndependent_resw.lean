@@ -28,8 +28,6 @@ theorem coe_coe_intRw (z : ℤ_[q]) :
   show algebraMap Kw (PadicAlgCl q) (algebraMap ℚ_[q] Kw (z : ℚ_[q])) = _
   rw [← IsScalarTower.algebraMap_apply]
 
-theorem coe_intRw (z : ℤ_[q]) : ((intRw q Kw z : Rw q Kw) : Kw) = algebraMap ℚ_[q] Kw (z : ℚ_[q]) := rfl
-
 theorem algebraMap_intRw (z : ℤ_[q]) : algebraMap (Rw q Kw) (OO q) (intRw q Kw z) = algebraMap ℤ_[q] (OO q) z := by
   apply Subtype.ext
   rw [algebraMap_Rw_coe, coe_coe_intRw, algebraMap_OO_coe]

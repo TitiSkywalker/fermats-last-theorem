@@ -18,9 +18,6 @@ p2m_export "AlgebraicGeometry.RelPicard" "sectionFibrePoint"
 namespace T2Transport
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
-theorem coe_preimage_opens {X Y : Scheme.{u}} (f : X ⟶ Y) (W : Y.Opens) :
-    ((f ⁻¹ᵁ W : X.Opens) : Set ↥X) = f.base ⁻¹' (W : Set ↥Y) := rfl
-
 scoped instance subsingleton_spec_field (K : Type u) [Field K] : Subsingleton ↥(Spec (CommRingCat.of K)) :=
   inferInstanceAs (Subsingleton (PrimeSpectrum K))
 

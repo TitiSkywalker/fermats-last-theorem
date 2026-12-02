@@ -91,12 +91,6 @@ theorem toric_eq
   linear_combination h - (x - x₀) * hFx - (y - y₀) * hFy - (x - x₀) * (y - y₀) * hsum
     + (x - x₀) ^ 2 * hprod
 
-theorem neg_s (hsum : α + β = -(W.a₁ : L)) (hFy : 2 * y₀ + (W.a₁ : L) * x₀ + W.a₃ = 0)
-    (x y : L) :
-    ((E).toAffine.negY x y - y₀) - α * (x - x₀) = -((y - y₀) - β * (x - x₀)) := by
-  rw [E_negY]
-  linear_combination (-(x - x₀)) * hsum - hFy
-
 theorem sub_mul_X (x y : L) :
     (β - α) * (x - x₀) = ((y - y₀) - α * (x - x₀)) - ((y - y₀) - β * (x - x₀)) := by ring
 

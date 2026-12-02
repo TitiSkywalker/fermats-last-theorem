@@ -165,49 +165,6 @@ theorem orthogonal_iSup_eigenspace_ne_zero_eq_ker_pf {T : E →L[𝕜] E}
         exact hT'.orthogonalFamily_eigenspaces hμ ⟨x, hx⟩ ⟨v, hv0⟩
     · rw [inner_add_left, hx, hy, add_zero]
 
-theorem highPart_sup_orthogonal_eq_top_pf {T : E →L[𝕜] E}
-    (hT : IsCompactOperator T) (hT' : (T : E →ₗ[𝕜] E).IsSymmetric) {r : ℝ} (hr : 0 < r) :
-    highPart T r ⊔ (highPart T r)ᗮ = ⊤ := by
-  haveI := finiteDimensional_highPart_pf hT hT' hr
-  exact Submodule.sup_orthogonal_of_hasOrthogonalProjection
-
-theorem map_highPart_le_of_commute_pf {T S : E →L[𝕜] E}
-    (hT' : (T : E →ₗ[𝕜] E).IsSymmetric) (hST : S.comp T = T.comp S) (r : ℝ) :
-    Submodule.map (S : E →ₗ[𝕜] E) (highPart T r) ≤ highPart T r := by
-  unfold highPart
-  rw [Submodule.map_iSup]
-  refine iSup_mono fun μ => ?_
-  rw [Submodule.map_iSup]
-  refine iSup_mono fun hμ => ?_
-  rintro _ ⟨x, hx, rfl⟩
-  rw [SetLike.mem_coe, mem_eigenspace_iff] at hx
-  rw [mem_eigenspace_iff]
-  have h := congrArg (fun A : E →L[𝕜] E => A x) hST
-  simp only [coe_comp', Function.comp_apply] at h
-  show (T : E →ₗ[𝕜] E) (S x) = μ • S x
-  have : T (S x) = S (T x) := h.symm
-  rw [ContinuousLinearMap.coe_coe, this, show (T x) = μ • x from hx, map_smul]
-
-theorem adjoint_comp_eq_of_isSymmetric {T S : E →L[𝕜] E}
-    (hT' : (T : E →ₗ[𝕜] E).IsSymmetric) (hST : S.comp T = T.comp S) :
-    (adjoint S).comp T = T.comp (adjoint S) := by
-  have hT : adjoint T = T := hT'.isSelfAdjoint.adjoint_eq
-  have := congrArg adjoint hST
-  rw [adjoint_comp, adjoint_comp, hT] at this
-  exact this.symm
-
-theorem map_highPart_orthogonal_le_of_commute_pf {T S : E →L[𝕜] E}
-    (hT' : (T : E →ₗ[𝕜] E).IsSymmetric) (hST : S.comp T = T.comp S) (r : ℝ) :
-    Submodule.map (S : E →ₗ[𝕜] E) (highPart T r)ᗮ ≤ (highPart T r)ᗮ := by
-  rintro _ ⟨y, hy, rfl⟩
-  rw [SetLike.mem_coe, Submodule.mem_orthogonal] at hy
-  rw [Submodule.mem_orthogonal]
-  intro x hx
-  have hx' : adjoint S x ∈ highPart T r :=
-    map_highPart_le_of_commute_pf hT' (adjoint_comp_eq_of_isSymmetric hT' hST) r ⟨x, hx, rfl⟩
-  rw [ContinuousLinearMap.coe_coe, ← adjoint_inner_left]
-  exact hy _ hx'
-
 theorem iInf_highPart_orthogonal_eq_ker_pf {T : E →L[𝕜] E}
     (hT : IsCompactOperator T) (hT' : (T : E →ₗ[𝕜] E).IsSymmetric) :
     (⨅ (r : ℝ) (_ : 0 < r), (highPart T r)ᗮ) = LinearMap.ker (T : E →ₗ[𝕜] E) := by

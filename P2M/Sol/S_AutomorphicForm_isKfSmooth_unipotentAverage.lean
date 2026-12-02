@@ -47,12 +47,6 @@ theorem cpt_unipotentGL2_arch (w : HeightOneSpectrum (𝓞 F)) (a : InfiniteAdel
   rw [cpt_apply, unipotentGL2_coe, Units.val_one]
   fin_cases i <;> fin_cases j <;> rfl
 
-theorem glArch_unipotentGL2_fin (c : FiniteAdeleRing (𝓞 F) F) :
-    glArch (𝓞 F) F (unipotentGL2 (R := AdeleRing (𝓞 F) F) (0, c)) = 1 := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [glArch_apply, unipotentGL2_coe, Units.val_one]
-  fin_cases i <;> fin_cases j <;> rfl
-
 theorem mul_unipotentGL2_arch_comm {k : AdelicGL2 (𝓞 F) F} (hk : k ∈ finiteAdelicGL2Subgroup F)
     (a : InfiniteAdeleRing F) :
     k * unipotentGL2 (R := AdeleRing (𝓞 F) F) (a, 0) = unipotentGL2 (R := AdeleRing (𝓞 F) F) (a, 0) * k := by

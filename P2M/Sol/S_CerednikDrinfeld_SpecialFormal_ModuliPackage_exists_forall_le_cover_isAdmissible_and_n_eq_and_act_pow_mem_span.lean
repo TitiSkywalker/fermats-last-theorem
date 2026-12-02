@@ -52,31 +52,12 @@ section rig
 variable {O : Type} [CommRing O] {Φ : FormalODModule p (O ⧸ pIdeal p O)}
 variable {B B' : Type} [CommRing B] [CommRing B']
 
-omit [Fact p.Prime] in
-theorem reduceMap_comp_mk (f : B →+* B') :
-    (reduceMap (p := p) f).comp (Ideal.Quotient.mk (pIdeal p B)) = (Ideal.Quotient.mk (pIdeal p B')).comp f :=
-  RingHom.ext fun _ => rfl
-
-theorem Xbar_map (f : B →+* B') (t : Rigidified p Φ B) :
-    (t.map f).Xbar = t.Xbar.map (reduceMap f) := by
-  show (t.X.map f).map (Ideal.Quotient.mk (pIdeal p B')) = (t.X.map (Ideal.Quotient.mk (pIdeal p B))).map (reduceMap f)
-  rw [FormalODModule.map_map, FormalODModule.map_map, reduceMap_comp_mk]
-
-theorem hasHeight_Xbar [IsNoetherianRing B] (t : Rigidified p Φ B) {h : ℕ} (hX : t.X.HasHeight h) :
-    t.Xbar.HasHeight h := by
-  show FormalODModule.HasKernelOfDegree ((t.X.map (Ideal.Quotient.mk (pIdeal p B))).act (p : Zp2 p)) (p ^ h)
-  rw [FormalODModule.map_act]
-  exact CerednikDrinfeld.FormalODModule.hasKernelOfDegree_map _ _ (t.X.isLawHom_act _).1 hX
-
 noncomputable def pad (t : Rigidified p Φ B) (d : ℕ) : Rigidified p Φ B :=
   ⟨t.X, t.n + d, (t.Xbar.act ((p : Zp2 p) ^ d)).comp t.ρ⟩
 
 @[scoped simp] theorem pad_X (t : Rigidified p Φ B) (d : ℕ) : (pad t d).X = t.X := rfl
 @[scoped simp] theorem pad_n (t : Rigidified p Φ B) (d : ℕ) : (pad t d).n = t.n + d := rfl
 @[scoped simp] theorem pad_ρ (t : Rigidified p Φ B) (d : ℕ) : (pad t d).ρ = (t.Xbar.act ((p : Zp2 p) ^ d)).comp t.ρ := rfl
-theorem pad_Xbar (t : Rigidified p Φ B) (d : ℕ) : (pad t d).Xbar = t.Xbar := rfl
-theorem pad_Φbar (ψ : O →+* B) (t : Rigidified p Φ B) (d : ℕ) : (pad t d).Φbar ψ = t.Φbar ψ := rfl
-
 theorem isIsomorphic_pad (ι : Zp2 p →+* O) (ψ : O →+* B) (t : Rigidified p Φ B) (ht : t.IsAdmissible ι ψ) (d : ℕ) :
     t.IsIsomorphic (pad t d) := by
   have hρ : ∀ i, constantCoeff (t.ρ i) = 0 := ht.constantCoeff_ρ
@@ -87,36 +68,6 @@ theorem isIsomorphic_pad (ι : Zp2 p →+* O) (ψ : O →+* B) (t : Rigidified p
     (t.Xbar.act ((p : Zp2 p) ^ (0 + t.n))).comp ((t.Xbar.act ((p : Zp2 p) ^ d)).comp t.ρ)
   rw [Series.map_id, Series.id_comp _ hρ, zero_add, zero_add, ← Series.comp_assoc _ _ _ (hA d) hρ,
     ← FormalODModule.act_pow_add]
-
-theorem beta_pad {Bq : Type} [CommRing Bq] (Xb Φb : FormalODModule p Bq) (ρ β : Series Bq)
-    (hρ : FormalODModule.IsODHom Φb Xb ρ) (hβ : FormalODModule.IsODHom Xb Φb β)
-    (N : ℕ) (hβρ : β.comp ρ = Φb.act ((p : Zp2 p) ^ N)) (c d : ℕ) :
-    FormalODModule.IsODHom Xb Φb ((Φb.act ((p : Zp2 p) ^ c)).comp β) ∧
-    ((Φb.act ((p : Zp2 p) ^ c)).comp β).comp ((Xb.act ((p : Zp2 p) ^ d)).comp ρ) = Φb.act ((p : Zp2 p) ^ (c + d + N)) := by
-  have hρ0 := hρ.constantCoeff
-  have hβ0 := hβ.constantCoeff
-  have hAX : ∀ (k : ℕ) i, constantCoeff (Xb.act ((p : Zp2 p) ^ k) i) = 0 := fun k => (Xb.isLawHom_act _).1
-  have hAΦ : ∀ (k : ℕ) i, constantCoeff (Φb.act ((p : Zp2 p) ^ k) i) = 0 := fun k => (Φb.isLawHom_act _).1
-  refine ⟨(FormalODModule.IsODHom.act_natCast_pow Φb c).comp hβ, ?_⟩
-
-  have h1 : β.comp (Xb.act ((p : Zp2 p) ^ d)) = (Φb.act ((p : Zp2 p) ^ d)).comp β := hβ.2.1 _
-  calc ((Φb.act ((p : Zp2 p) ^ c)).comp β).comp ((Xb.act ((p : Zp2 p) ^ d)).comp ρ)
-      = (Φb.act ((p : Zp2 p) ^ c)).comp ((β.comp (Xb.act ((p : Zp2 p) ^ d))).comp ρ) := by
-        rw [Series.comp_assoc _ _ _ hβ0 (Series.constantCoeff_comp (hAX d) hρ0),
-          ← Series.comp_assoc _ _ _ (hAX d) hρ0]
-    _ = (Φb.act ((p : Zp2 p) ^ c)).comp (((Φb.act ((p : Zp2 p) ^ d)).comp β).comp ρ) := by rw [h1]
-    _ = ((Φb.act ((p : Zp2 p) ^ c)).comp (Φb.act ((p : Zp2 p) ^ d))).comp (β.comp ρ) := by
-        rw [Series.comp_assoc _ _ _ hβ0 hρ0, ← Series.comp_assoc _ _ _ (hAΦ d) (Series.constantCoeff_comp hβ0 hρ0)]
-    _ = Φb.act ((p : Zp2 p) ^ (c + d + N)) := by
-        rw [hβρ, ← FormalODModule.act_pow_add, ← FormalODModule.act_pow_add]
-
-theorem beta_map {Bq Bq' : Type} [CommRing Bq] [CommRing Bq'] (g : Bq →+* Bq') (Xb Φb : FormalODModule p Bq)
-    (ρ β : Series Bq) (hρ : FormalODModule.IsODHom Φb Xb ρ) (hβ : FormalODModule.IsODHom Xb Φb β)
-    (e : ℕ) (hβρ : β.comp ρ = Φb.act ((p : Zp2 p) ^ e)) :
-    FormalODModule.IsODHom (Xb.map g) (Φb.map g) (β.map g) ∧
-    (β.map g).comp (ρ.map g) = (Φb.map g).act ((p : Zp2 p) ^ e) := by
-  refine ⟨hβ.map g, ?_⟩
-  rw [← Series.map_comp g _ _ hρ.constantCoeff, hβρ, FormalODModule.map_act]
 
 end rig
 

@@ -29,19 +29,6 @@ theorem stabilizerHom_eq_frobenius
     congrFun (FiniteField.coe_frobeniusAlgEquivOfAlgebraic _ _) _
   rw [hL, hR, Nat.card_eq_fintype_card]
 
-theorem stabilizerHom_apply_pow
-    (σ : MulAction.stabilizer G P) (hσ : IsArithFrobAt A (σ : G) P) (y : B ⧸ P) :
-    Ideal.Quotient.stabilizerHom P (P.under A) G σ y = y ^ Fintype.card (A ⧸ P.under A) := by
-  rw [stabilizerHom_eq_frobenius σ hσ]
-  exact congrFun (FiniteField.coe_frobeniusAlgEquivOfAlgebraic _ _) y
-
-theorem exists_stabilizerHom_eq_frobenius [Finite G] [Algebra.IsInvariant A B G] :
-    ∃ σ : MulAction.stabilizer G P,
-      Ideal.Quotient.stabilizerHom P (P.under A) G σ =
-        FiniteField.frobeniusAlgEquivOfAlgebraic (A ⧸ P.under A) (B ⧸ P) := by
-  obtain ⟨σ, hσ⟩ := IsArithFrobAt.exists_of_isInvariant A G P
-  exact ⟨⟨σ, hσ.mem_stabilizer⟩, stabilizerHom_eq_frobenius _ hσ⟩
-
 theorem orderOf_stabilizerHom_eq_finrank
     (σ : MulAction.stabilizer G P) (hσ : IsArithFrobAt A (σ : G) P) :
     orderOf (Ideal.Quotient.stabilizerHom P (P.under A) G σ) =

@@ -146,12 +146,6 @@ theorem archUnitIdele_pow_eq_prod (a : (v : InfinitePlace F) → (v.Completion)�
   refine Finset.prod_congr rfl fun v _ => ?_
   rw [archCentralUnit_eq_archUnitIdele, ← map_pow, Pi.mulSingle_pow]
 
-theorem centralScalar_mul_comm (z : (AdeleRing (𝓞 F) F)ˣ) (h : AdelicGL2 (𝓞 F) F) :
-    centralScalar (𝓞 F) F z * h = h * centralScalar (𝓞 F) F z := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul]
-  exact (Matrix.scalar_commute (z : AdeleRing (𝓞 F) F) (fun _ => Commute.all _ _) _).eq
-
 theorem archDetNorm_centralScalar_mul' (v : InfinitePlace F) (w : (AdeleRing (𝓞 F) F)ˣ)
     (g : AdelicGL2 (𝓞 F) F) :
     archDetNorm v (centralScalar (𝓞 F) F w * g)
@@ -206,11 +200,6 @@ theorem centralScalar_mul_mem_centreCutSiegelSet {c u d₁ d₂ e₁ e₂ : ℝ}
     exact h3 v
   · rw [hs, archDetNorm_centralScalar_mul']
     exact hdet v
-
-theorem archDetNorm_mul (v : InfinitePlace F) (g x : AdelicGL2 (𝓞 F) F) :
-    archDetNorm v (g * x) = archDetNorm v g * archDetNorm v x := by
-  unfold archDetNorm
-  rw [map_mul, map_mul, Units.val_mul, Matrix.det_mul, norm_mul]
 
 omit [NumberField F] in
 

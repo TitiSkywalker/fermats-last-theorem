@@ -21,12 +21,6 @@ def qnorm (w : Fin 4 → ℤ) : ℤ :=
 
 def qconj (w : Fin 4 → ℤ) : Fin 4 → ℤ := ![w 0, -w 1, -w 2, -w 3]
 
-theorem qmap_add (w w' : Fin 4 → ℤ) : qmap i j (w + w') = qmap i j w + qmap i j w' := by
-  ext P
-  simp only [qmap, Pi.add_apply, AddMonoidHom.add_apply, AddMonoidHom.zsmul_apply,
-    AddMonoidHom.id_apply, AddMonoidHom.comp_apply]
-  module
-
 theorem qmap_sub (w w' : Fin 4 → ℤ) : qmap i j (w - w') = qmap i j w - qmap i j w' := by
   ext P
   simp only [qmap, Pi.sub_apply, AddMonoidHom.add_apply, AddMonoidHom.sub_apply,

@@ -28,19 +28,6 @@ theorem mem_localRing_iff (x : X) (g : F) :
   simp only [SemistableModel.localRing, RingHom.mem_range, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe,
     RingHom.coe_coe, Function.comp_apply]
 
-theorem algebraMap_stalkSpecializes {x y : X} (h : x ⤳ y) (s : X.presheaf.stalk y) :
-    algebraMap (X.presheaf.stalk x) X.functionField ((X.presheaf.stalkSpecializes h).hom s) =
-      algebraMap (X.presheaf.stalk y) X.functionField s := by
-  rw [algebraMap_stalk_functionField_eq, algebraMap_stalk_functionField_eq,
-    ← CommRingCat.comp_apply, TopCat.Presheaf.stalkSpecializes_comp]
-
-theorem localRing_le_of_specializes {x y : X} (h : x ⤳ y) :
-    SemistableModel.localRing X φ y ≤ SemistableModel.localRing X φ x := by
-  intro g hg
-  obtain ⟨s, rfl⟩ := (mem_localRing_iff φ y g).mp hg
-  exact (mem_localRing_iff φ x _).mpr ⟨(X.presheaf.stalkSpecializes h).hom s, by
-    rw [algebraMap_stalkSpecializes]⟩
-
 theorem injective_symm_comp_algebraMap (x : X) :
     Function.Injective (fun s : X.presheaf.stalk x =>
       φ.symm (algebraMap (X.presheaf.stalk x) X.functionField s)) :=

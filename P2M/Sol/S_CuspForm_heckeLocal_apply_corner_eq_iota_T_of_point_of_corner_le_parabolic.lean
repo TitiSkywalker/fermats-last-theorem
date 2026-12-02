@@ -32,16 +32,6 @@ open Polynomial IsLocalRing CohCarrier IharaLemma IharaTower
 
 namespace C2Sol
 
-theorem injective_of_isIntegral_int {R 𝒪 : Type} [CommRing R] [IsDomain R] [Algebra.IsIntegral ℤ R]
-    [CommRing 𝒪] [IsDomain 𝒪] [CharZero 𝒪] (f : R →+* 𝒪) : Function.Injective f := by
-  rw [RingHom.injective_iff_ker_eq_bot]
-  apply Ideal.eq_bot_of_comap_eq_bot (R := ℤ)
-  rw [eq_bot_iff]
-  intro z hz
-  simp only [Ideal.mem_comap, RingHom.mem_ker, eq_intCast, map_intCast, Int.cast_eq_zero] at hz
-  rw [Ideal.mem_bot]
-  exact hz
-
 theorem algebraIsIntegral_int_of_surjective {A R : Type} [CommRing A] [CommRing R]
     [Algebra.IsIntegral ℤ A] (φ : A →+* R) (hφ : Function.Surjective φ) :
     Algebra.IsIntegral ℤ R := by
@@ -51,12 +41,6 @@ theorem algebraIsIntegral_int_of_surjective {A R : Type} [CommRing A] [CommRing 
   refine ⟨f, hfm, ?_⟩
   have := congrArg φ hf
   rwa [Polynomial.hom_eval₂, map_zero, RingHom.ext_int (φ.comp _) (algebraMap ℤ R)] at this
-
-theorem heckeT_smul (M : ℕ) (H : Subgroup (ZMod M)ˣ) {A : Type} [CommRing A] (ℓ : ℕ) [NeZero ℓ]
-    (c : A) (φ : H1 M H A) : heckeT M H ℓ A (c • φ) = c • heckeT M H ℓ A φ := by
-  have h1 : ∀ ψ : H1 M H A, c • ψ = (AddMonoidHom.mulLeft c).comp ψ := fun ψ => by
-    ext x; rfl
-  rw [h1, h1, CohCarrier.heckeT_comp_coeff]
 
 theorem iDeg'_one_injective (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) {A : Type} [CommRing A] [IsDomain A]
     [CharZero A] (h1 : LevelLE M M ⊤ H 1) (φ : H1 M ⊤ A) (h0 : iDeg' M M ⊤ H 1 A h1 φ = 0) : φ = 0 := by

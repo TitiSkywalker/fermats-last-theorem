@@ -108,8 +108,6 @@ instance Scheme.Modules.monoidalClosed : MonoidalClosed X.Modules :=
 
 variable {X}
 
-abbrev Scheme.Modules.tensor (L M : X.Modules) : X.Modules := L ⊗ M
-
 abbrev Scheme.Modules.dual (L : X.Modules) : X.Modules := (ihom L).obj (𝟙_ X.Modules)
 
 @[simp] theorem Scheme.Modules.tensorUnit_eq :

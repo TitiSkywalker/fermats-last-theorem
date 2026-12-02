@@ -20,9 +20,6 @@ attribute [local instance] ptGroup
 section
 variable (E : FakeEllipticCurve Λ N S) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
 
-theorem mul_def (x y : SchemeHomOver t E.f) : x * y = E.L.mul t x y := rfl
-theorem one_def : (1 : SchemeHomOver t E.f) = E.L.one t := rfl
-
 theorem nsmulPt_eq_pow (n : ℕ) (R : SchemeHomOver t E.f) : nsmulPt E.L t n R = R ^ n := by
   induction n with
   | zero => rw [pow_zero]; rfl
@@ -32,8 +29,6 @@ theorem nsmulPt_eq_pow (n : ℕ) (R : SchemeHomOver t E.f) : nsmulPt E.L t n R =
 
 noncomputable def actPt (x : ↥Λ) : SchemeHomOver t E.f →* SchemeHomOver t E.f :=
   MonoidHom.mk' (fun P => pushPt (E.act x) (E.act_over x) P) (E.act_hom x t)
-
-theorem actPt_apply (x : ↥Λ) (P : SchemeHomOver t E.f) : actPt E t x P = pushPt (E.act x) (E.act_over x) P := rfl
 
 theorem pushPt_congr {x y : ↥Λ} (h : x = y) (R : SchemeHomOver t E.f) :
     pushPt (E.act x) (E.act_over x) R = pushPt (E.act y) (E.act_over y) R := by
@@ -52,14 +47,6 @@ noncomputable def orbitHom (R : SchemeHomOver t E.f) : Multiplicative ↥Λ →*
 
 theorem orbitHom_ofAdd (R : SchemeHomOver t E.f) (x : ↥Λ) :
     orbitHom E t R (Multiplicative.ofAdd x) = pushPt (E.act x) (E.act_over x) R := rfl
-
-theorem pushPt_nsmul (R : SchemeHomOver t E.f) (n : ℕ) (x : ↥Λ) :
-    pushPt (E.act (n • x)) (E.act_over (n • x)) R = (pushPt (E.act x) (E.act_over x) R) ^ n := by
-  rw [← orbitHom_ofAdd, ← orbitHom_ofAdd, ofAdd_nsmul, map_pow]
-
-theorem pushPt_zsmul (R : SchemeHomOver t E.f) (z : ℤ) (x : ↥Λ) :
-    pushPt (E.act (z • x)) (E.act_over (z • x)) R = (pushPt (E.act x) (E.act_over x) R) ^ z := by
-  rw [← orbitHom_ofAdd, ← orbitHom_ofAdd, ofAdd_zsmul, map_zpow]
 
 theorem comb_eq (v : Fin 4 → SchemeHomOver t E.f) (c : Fin 4 → ℕ) :
     E.L.mul t (E.L.mul t (E.L.mul t (nsmulPt E.L t (c 0) (v 0)) (nsmulPt E.L t (c 1) (v 1)))
@@ -108,11 +95,6 @@ noncomputable def sectionAtHom :
 theorem sectionAt_pow (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f) (n : ℕ) :
     FakeEllipticCurve.sectionAt (P ^ n) k sk = (FakeEllipticCurve.sectionAt P k sk) ^ n :=
   map_pow (sectionAtHom E k sk) P n
-
-theorem sectionAt_nsmulPt (n : ℕ) (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f) :
-    FakeEllipticCurve.sectionAt (nsmulPt E.L (𝟙 (Spec (CommRingCat.of S))) n P) k sk =
-      nsmulPt E.L (geomPoint k sk) n (FakeEllipticCurve.sectionAt P k sk) := by
-  rw [nsmulPt_eq_pow, nsmulPt_eq_pow, sectionAt_pow]
 
 end
 

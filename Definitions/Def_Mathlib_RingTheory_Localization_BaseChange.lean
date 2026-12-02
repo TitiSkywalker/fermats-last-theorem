@@ -37,17 +37,6 @@ variable {A : Type*} [CommSemiring A] (S : Submonoid A)
   (M : Type*) [AddCommMonoid M] [Module K M]
   (P : Type*) [AddCommMonoid P] [Module K P]
 
-include S in
-theorem tensorProduct_ext {g h : L ⊗[K] M →ₗ[K] P}
-    (H : ∀ (x : B) (y : M), g ((algebraMap _ L x) ⊗ₜ[K] y) = h ((algebraMap _ L x) ⊗ₜ[K] y))
-    : g = h := by
-  apply TensorProduct.ext'
-  intro l m
-  obtain ⟨⟨x, s⟩, hl : (s : A) • l = algebraMap B L x⟩ :=
-    IsLocalizedModule.surj (M:=B) (M':=L) S (Algebra.linearMap B L) l
-  rw [← IsUnit.smul_left_cancel <| map_units K s]
-  simpa [← map_smul, TensorProduct.smul_tmul', IsScalarTower.algebraMap_smul K, hl] using H x m
-
 @[simps!]
 noncomputable def leftModuleTensorEquiv {R : Type*} (M' : Type*)
     [Semiring M'] [CommSemiring R] (S : Submonoid R) (A : Type*) [CommSemiring A] [Algebra R A]
@@ -62,16 +51,6 @@ noncomputable def leftModuleTensorEquiv {R : Type*} (M' : Type*)
     | zero => simp
     | tmul m₁ m₂ => simp [TensorProduct.smul_tmul']
     | add => simp_all
-
-lemma leftModuleTensorEquiv_restrictScalars_eq {R M' : Type*} [CommSemiring M']
-    [CommSemiring R] (S : Submonoid R) (A : Type*) [CommSemiring A] [Algebra R A] [Algebra A M']
-    [Algebra M' R] [IsLocalization S A] (M₁ : Type*) (M₂ : Type*) [AddCommMonoid M₁]
-    [AddCommMonoid M₂] [Module M' M₁] [Module R M₁] [Module R M₂] [Module A M₁]
-    [Module A M₂] [IsScalarTower A M' M₁] [IsScalarTower M' R M₁] [IsScalarTower R A M₁]
-    [IsScalarTower R A M₂] :
-    (IsLocalization.leftModuleTensorEquiv M' S A M₁ M₂).restrictScalars A =
-      IsLocalization.moduleTensorEquiv S A M₁ M₂ := by
-  rfl
 
 end
 

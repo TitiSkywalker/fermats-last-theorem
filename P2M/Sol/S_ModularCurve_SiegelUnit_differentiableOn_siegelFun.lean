@@ -34,37 +34,6 @@ theorem siegelFun_eq (N : ℕ) (r s : ℤ) (τ : ℂ) :
 theorem siegelFun_level_zero (r s : ℤ) (τ : ℂ) : ModularCurve.siegelFun 0 r s τ = 0 := by
   simp [ModularCurve.siegelFun]
 
-theorem qq_add_one (τ : ℂ) : qq (τ + 1) = qq τ := by
-  unfold qq
-  rw [show 2 * π * I * (τ + 1) = 2 * π * I * τ + 2 * π * I by ring, Complex.exp_add,
-    Complex.exp_two_pi_mul_I, mul_one]
-
-theorem qa_add_one (N : ℕ) (r s : ℤ) (τ : ℂ) : qa N r s (τ + 1) = qa N r (r + s) τ := by
-  unfold qa
-  push_cast
-  ring_nf
-
-theorem pref_add_one (N : ℕ) (hN : N ≠ 0) (r s : ℤ) (τ : ℂ) :
-    pref N r s (τ + 1) = cexp (π * I / 6) * pref N r (r + s) τ := by
-  unfold pref
-  have hN' : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN
-  rw [neg_mul, neg_mul, mul_neg, neg_inj, ← Complex.exp_add, ← mul_assoc, ← Complex.exp_add,
-    ← Complex.exp_add]
-  congr 1
-  push_cast
-  field_simp
-  ring
-
-theorem sprod_add_one (N : ℕ) (r s : ℤ) (τ : ℂ) : sprod N r s (τ + 1) = sprod N r (r + s) τ := by
-  unfold sprod
-  rw [qq_add_one, qa_add_one]
-
-theorem siegelFun_add_one (N : ℕ) (r s : ℤ) (τ : ℂ) :
-    ModularCurve.siegelFun N r s (τ + 1) = cexp (π * I / 6) * ModularCurve.siegelFun N r (r + s) τ := by
-  rcases eq_or_ne N 0 with rfl | hN
-  · simp [siegelFun_level_zero]
-  rw [siegelFun_eq, siegelFun_eq, pref_add_one N hN, sprod_add_one, mul_assoc]
-
 theorem norm_qq_lt_one {τ : ℂ} (hτ : 0 < τ.im) : ‖qq τ‖ < 1 := by
   unfold qq
   rw [Complex.norm_exp]
@@ -73,8 +42,6 @@ theorem norm_qq_lt_one {τ : ℂ} (hτ : 0 < τ.im) : ‖qq τ‖ < 1 := by
   rw [this, Real.exp_lt_one_iff]
   have := Real.pi_pos
   nlinarith
-
-theorem qa_ne_zero (N : ℕ) (r s : ℤ) (τ : ℂ) : qa N r s τ ≠ 0 := Complex.exp_ne_zero _
 
 def P (τ : ℂ) : ℂ := ∏' n : ℕ, (1 - qq τ ^ (n + 1))
 
@@ -146,21 +113,11 @@ theorem theta_eq (N : ℕ) (hN : N ≠ 0) (r s : ℤ) {τ : ℂ} (hτ : 0 < τ.i
   rw [hP.tprod_mul hbc, hb.tprod_mul hc, h3, pow_zero, one_mul, mul_assoc, ← hb1.tprod_mul hc]
   simp only [P, sprod]
 
-theorem qParam_24 (τ : ℂ) : Function.Periodic.qParam 24 τ = cexp (π * I * τ / 12) := by
-  unfold Function.Periodic.qParam
-  congr 1
-  push_cast
-  ring
-
 theorem one_sub_eta_q (n : ℕ) (τ : ℂ) : 1 - ModularForm.eta_q n τ = 1 - qq τ ^ (n + 1) := by
   simp only [ModularForm.eta_q, Function.Periodic.qParam, qq]
   congr 3
   push_cast
   ring
-
-theorem eta_eq (τ : ℂ) : ModularForm.eta τ = cexp (π * I * τ / 12) * P τ := by
-  unfold ModularForm.eta P
-  rw [qParam_24, tprod_congr (fun n => one_sub_eta_q n τ)]
 
 theorem P_ne_zero {τ : ℂ} (hτ : 0 < τ.im) : P τ ≠ 0 := by
   have h := ModularForm.eta_tprod_ne_zero (z := τ) hτ

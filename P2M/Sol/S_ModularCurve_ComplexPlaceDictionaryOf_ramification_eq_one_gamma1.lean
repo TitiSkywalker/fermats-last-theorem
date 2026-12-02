@@ -35,26 +35,6 @@ lemma E₄_smul (γ : SL(2, ℤ)) (τ : ℍ) : E₄ (γ • τ) = denom γ τ ^ 
   have h := slash_action_eqn'' (Γ := 𝒮ℒ) (k := (4 : ℤ)) E₄ (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
   simpa [ModularGroup.sl_moeb] using h
 
-lemma Δ_smul (γ : SL(2, ℤ)) (τ : ℍ) :
-    ModularForm.discriminant (γ • τ) = denom γ τ ^ (12 : ℤ) * ModularForm.discriminant τ := by
-  have h := slash_action_eqn'' (Γ := 𝒮ℒ) (k := (12 : ℤ)) CuspForm.discriminant
-    (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
-  simpa [ModularGroup.sl_moeb, CuspForm.coe_discriminant] using h
-
-lemma jf_smul (γ : SL(2, ℤ)) (τ : ℍ) : jf (γ • τ) = jf τ := by
-  simp only [jf]
-  rw [E₄_smul, Δ_smul]
-  have hd : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := denom_ne_zero _ _
-  have hΔ := discriminant_ne_zero τ
-  field_simp
-
-lemma mdifferentiable_jf : MDiff jf :=
-  (E₄.holo'.pow 3).div CuspForm.discriminant.holo' discriminant_ne_zero
-
-lemma mdiff_E₄ : MDiff (E₄ : ℍ → ℂ) := E₄.holo'
-lemma mdiff_E₆ : MDiff (E₆ : ℍ → ℂ) := E₆.holo'
-lemma mdiff_Δ : MDiff (ModularForm.discriminant : ℍ → ℂ) := CuspForm.discriminant.holo'
-
 lemma E₆_smul (γ : SL(2, ℤ)) (τ : ℍ) : E₆ (γ • τ) = denom γ τ ^ (6 : ℤ) * E₆ τ := by
   have h := slash_action_eqn'' (Γ := 𝒮ℒ) (k := (6 : ℤ)) E₆ (γ := (γ : GL (Fin 2) ℝ)) ⟨γ, rfl⟩ τ
   simpa [ModularGroup.sl_moeb] using h
@@ -106,23 +86,6 @@ lemma E₄_ρ : E₄ ρ = 0 := by
   rcases mul_eq_zero.mp this with h1 | h1
   · exact absurd (sub_eq_zero.mp h1) ρ_ne_one
   · exact h1
-
-lemma E₄_I_ne_zero : E₄ UpperHalfPlane.I ≠ 0 := by
-  intro h
-  have hΔ := discriminant_ne_zero UpperHalfPlane.I
-  rw [discriminant_eq_E₄_cube_sub_E₆_sq, h, E₆_I] at hΔ
-  norm_num at hΔ
-
-lemma E₆_ρ_ne_zero : E₆ ρ ≠ 0 := by
-  intro h
-  have hΔ := discriminant_ne_zero ρ
-  rw [discriminant_eq_E₄_cube_sub_E₆_sq, h, E₄_ρ] at hΔ
-  norm_num at hΔ
-
-lemma jf_ρ : jf ρ = 0 := by simp [jf, E₄_ρ]
-
-lemma jf_I_ne_zero : jf UpperHalfPlane.I ≠ 0 :=
-  div_ne_zero (pow_ne_zero _ E₄_I_ne_zero) (discriminant_ne_zero _)
 
 lemma E₄_smul_eq_zero_iff (γ : SL(2, ℤ)) (τ : ℍ) : E₄ (γ • τ) = 0 ↔ E₄ τ = 0 := by
   rw [E₄_smul, mul_eq_zero, or_iff_right]
@@ -187,12 +150,6 @@ lemma natCard_stabilizer_eq_two {τ : ℍ} (h : ∀ g : SL(2, ℤ), g • τ = �
   rw [Nat.card_congr (Equiv.subtypeEquivRight
     (q := fun g => g ∈ ({1, -1} : Finset SL(2, ℤ))) hiff), Nat.card_eq_finsetCard]
   decide
-
-lemma E₆_ne_zero_of_E₄_eq_zero {τ : ℍ} (h4 : E₄ τ = 0) : E₆ τ ≠ 0 := by
-  intro h6
-  have hΔ := discriminant_ne_zero τ
-  rw [discriminant_eq_E₄_cube_sub_E₆_sq, h4, h6] at hΔ
-  norm_num at hΔ
 
 lemma jf_eq_of_E₆_eq_zero {τ : ℍ} (h6 : E₆ τ = 0) : jf τ = 1728 := by
   have hΔ := discriminant_ne_zero τ

@@ -166,9 +166,6 @@ lemma Λ_one (k : ℤ) : Λ p k 1 = 1 := by
 lemma norm_Λ (k : ℤ) (σ : Γ) : ‖Λ p k σ‖ = 1 := by
   rw [Λ_eq, norm_algebraMap', norm_zpow, norm_coe_χ, one_zpow]
 
-lemma Λ_ne_zero (k : ℤ) (σ : Γ) : Λ p k σ ≠ 0 := by
-  rw [← norm_ne_zero_iff, norm_Λ]; exact one_ne_zero
-
 lemma smul_Λ (g : Γ) (k : ℤ) (σ : Γ) : g • Λ p k σ = Λ p k σ := by
   rw [Λ_eq, PadicComplex.smul_algebraMap]
 
@@ -270,8 +267,6 @@ section gen
 variable (p)
 
 abbrev Fm (m : ℕ) : IntermediateField ℚ_[p] (PadicAlgCl p) := F p (m + 2)
-
-lemma Fm_def (m : ℕ) : Fm p m = F p (m + 2) := rfl
 
 lemma Fm_mono : Monotone (Fm p) := fun a b hab => F_mono p (by omega)
 
@@ -531,8 +526,6 @@ scoped instance XF.normedField : NormedField (XF p) :=
   NormedField.induced (XF p) ℂ_[p] (XF p).subtype Subtype.val_injective
 
 p2m_reactivate "P2MW.S_PadicComplex_exists_eq_cyclotomicCharacter_zpow_mul_smul_sub_of_continuous_cocycle.TT2.XF"
-lemma XF.norm_def (x : XF p) : ‖x‖ = ‖(x : ℂ_[p])‖ := rfl
-
 scoped instance XF.nontriviallyNormedField : NontriviallyNormedField (XF p) where
   toNormedField := XF.normedField p
   non_trivial := by
@@ -571,9 +564,6 @@ scoped instance TK_finiteDimensional : FiniteDimensional (XF p) (TK p K) :=
 lemma isClosed_TK : IsClosed (TK p K : Set ℂ_[p]) := (TK p K).closed_of_finiteDimensional
 
 def Kinf : IntermediateField ℚ_[p] (PadicAlgCl p) := K ⊔ Finf p
-
-omit [FiniteDimensional ℚ_[p] K] in
-lemma Kinf_def : Kinf p K = K ⊔ ⨆ n : ℕ, PadicAlgCl.cyclotomicTower p n := rfl
 
 def φK : K →ₗ[ℚ_[p]] ℂ_[p] :=
   (IsScalarTower.toAlgHom ℚ_[p] Ω ℂ_[p]).toLinearMap.comp K.val.toLinearMap

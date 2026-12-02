@@ -182,10 +182,6 @@ def HopfAlgebra.counitQuotHOMOG : B ⧸ HopfAlgebra.unitComponentIdealHOMOG k B 
     HopfAlgebra.pointKerIdealHOMOG_le_ker (Bialgebra.counitAlgHom k B) hx
 
 p2m_open_scoped "HopfAlgebra" in
-theorem HopfAlgebra.counitQuotHOMOG_mk (x : B) :
-    HopfAlgebra.counitQuotHOMOG k B (Ideal.Quotient.mk _ x) = Coalgebra.counit (R := k) x := rfl
-
-p2m_open_scoped "HopfAlgebra" in
 
 theorem HopfAlgebra.lift_counit_counit_comul_HOMOG (x : B) :
     Algebra.TensorProduct.lift (Bialgebra.counitAlgHom k B) (Bialgebra.counitAlgHom k B) (fun _ _ => Commute.all _ _)

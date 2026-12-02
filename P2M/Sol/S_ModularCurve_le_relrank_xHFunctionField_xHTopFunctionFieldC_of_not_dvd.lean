@@ -50,12 +50,6 @@ def AF : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) 1
 def BF : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) 12 :=
   restrictForm (Subgroup.map_le_range _ ⊤) ((E₆.pow 2).mcast (by norm_num))
 
-theorem coe_AF : (AF : ℍ → ℂ) = (E₄ : ℍ → ℂ) ^ 3 := by
-  rw [AF, coe_restrictForm, coe_mcast, coe_pow]
-
-theorem coe_BF : (BF : ℍ → ℂ) = (E₆ : ℍ → ℂ) ^ 2 := by
-  rw [BF, coe_restrictForm, coe_mcast, coe_pow]
-
 theorem isIntegralQExp_AF : IsIntegralQExp (AF : ℍ → ℂ) (P4 ^ 3) := by
   rw [IsIntegralQExp, AF, coe_restrictForm, map_pow, isIntegralQExp_E4]
   rw [ModularForm.qExpansion_mcast, ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL]
@@ -69,9 +63,6 @@ variable (Γ : Subgroup SL(2, ℤ))
 def AΓ : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 := restrictForm (Subgroup.map_mono le_top) AF
 
 def BΓ : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) 12 := restrictForm (Subgroup.map_mono le_top) BF
-
-theorem coe_AΓ : (AΓ Γ : ℍ → ℂ) = AF := rfl
-theorem coe_BΓ : (BΓ Γ : ℍ → ℂ) = BF := rfl
 
 theorem isIntegralQExp_AΓ : IsIntegralQExp (AΓ Γ : ℍ → ℂ) (P4 ^ 3) := isIntegralQExp_AF
 theorem isIntegralQExp_BΓ : IsIntegralQExp (BΓ Γ : ℍ → ℂ) (P6 ^ 2) := isIntegralQExp_BF
@@ -139,14 +130,7 @@ theorem intSeriesC_ne_zero_of_constantCoeff {K : Type*} [Field K] [CharZero K] {
 theorem intSeriesC_PA_ne_zero (K : Type*) [Field K] [CharZero K] : intSeriesC K (P4 ^ 3) ≠ 0 :=
   intSeriesC_ne_zero_of_constantCoeff (by rw [map_pow, constantCoeff_P4, one_pow])
 
-theorem intSeriesC_PB_ne_zero (K : Type*) [Field K] [CharZero K] : intSeriesC K (P6 ^ 2) ≠ 0 :=
-  intSeriesC_ne_zero_of_constantCoeff (by rw [map_pow, constantCoeff_P6, one_pow])
-
 def xq : LaurentSeries ℚ := intSeriesC ℚ (P6 ^ 2) / intSeriesC ℚ (P4 ^ 3)
-
-theorem xq_mem : xq ∈ qExpFunctionFieldC ℚ Γ :=
-  div_mem_qExpFunctionFieldC (BΓ Γ) (AΓ Γ) (isIntegralQExp_BΓ Γ) (isIntegralQExp_AΓ Γ)
-    (intSeriesC_PA_ne_zero ℚ)
 
 theorem xq_eq : xq = HahnSeries.ofPowerSeries ℤ ℚ XQ := by
   rw [xq, div_eq_iff (intSeriesC_PA_ne_zero ℚ), intSeriesC, intSeriesC, ← map_mul]
@@ -996,10 +980,6 @@ theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
   simp [intSeriesC]
 
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
-  simp [intSeriesC]
-
 variable (M H)
 
 abbrev S : Set (LaurentSeries ℚ) := intFormRatiosC ℚ (CohCarrier.GammaH M H)
@@ -1031,13 +1011,6 @@ theorem add_mem_S {a b : LaurentSeries ℚ} (ha : a ∈ S M H) (hb : b ∈ S M H
       ModularForm.qExpansion_mul_coe one_pos (hΓ1 M H)]
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul, div_add_div _ _ hg₁0 hg₂0]
-
-theorem neg_mem_S {a : LaurentSeries ℚ} (ha : a ∈ S M H) : -a ∈ S M H := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos (hΓ1 M H) f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 theorem inv_mem_S {a : LaurentSeries ℚ} (ha : a ∈ S M H) : a⁻¹ ∈ S M H := by
   obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha

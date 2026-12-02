@@ -79,15 +79,6 @@ theorem valued_le_exp_neg_one_of_lt_one {y : Fu} (hy : Valued.v y < 1) : Valued.
       rw [WithZero.log_lt_iff_lt_exp h0, WithZero.exp_zero]; exact hy
     omega
 
-theorem valued_le_exp_sub_one_of_lt {y : Fu} {ℓ : ℤ} (hy : Valued.v y < WithZero.exp ℓ) :
-    Valued.v y ≤ WithZero.exp (ℓ - 1) := by
-  by_cases h0 : Valued.v y = 0
-  · rw [h0]; exact zero_le'
-  · rw [← WithZero.log_le_iff_le_exp h0]
-    have h : WithZero.log (Valued.v y) < ℓ := by
-      rw [WithZero.log_lt_iff_lt_exp h0]; exact hy
-    omega
-
 theorem toNNReal_exp {e : ℝ≥0} (he : e ≠ 0) (k : ℤ) :
     WithZeroMulInt.toNNReal he (WithZero.exp k) = e ^ k := by
   rw [WithZeroMulInt.toNNReal_neg_apply he (WithZero.exp_ne_zero)]
@@ -204,11 +195,6 @@ theorem setOf_forall_mem_eq_shell_zero :
 open scoped TensorProduct.RightActions in
 theorem isCompact_shell_zero : IsCompact (shell K L v w 0) := by
   rw [shell_zero_eq]; exact AutomorphicForm.isCompact_semiLocalIntegers K L v
-
-theorem zero_mem_shell (n : ℤ) : (0 : L ⊗[K] v.adicCompletion K) ∈ shell K L v w n := by
-  rw [mem_shell_iff]
-  simp only [map_zero, Pi.zero_apply, zero_mem, implies_true, true_and]
-  exact zero_le'
 
 theorem add_mem_shell {n : ℤ} {x y : L ⊗[K] v.adicCompletion K} (hx : x ∈ shell K L v w n)
     (hy : y ∈ shell K L v w n) : x + y ∈ shell K L v w n := by
@@ -713,9 +699,6 @@ def lev (n ℓ : ℤ) : Set (L ⊗[K] Kv) :=
 open scoped TensorProduct.RightActions in
 theorem mem_lev_iff (n ℓ : ℤ) (x : L ⊗[K] Kv) :
     x ∈ lev K L v w n ℓ ↔ x ∈ shell K L v w n ∧ Valued.v (Algebra.trace Kv (L ⊗[K] Kv) x) ≤ WithZero.exp ℓ := Iff.rfl
-
-open scoped TensorProduct.RightActions in
-theorem lev_subset (n ℓ : ℤ) : lev K L v w n ℓ ⊆ shell K L v w n := fun _ hx => hx.1
 
 open scoped TensorProduct.RightActions in
 theorem lev_eq_inter_preimage (n ℓ : ℤ) :

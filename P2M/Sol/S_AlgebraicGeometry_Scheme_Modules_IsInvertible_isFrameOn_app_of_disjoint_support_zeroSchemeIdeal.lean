@@ -34,14 +34,6 @@ noncomputable section
 
 variable {X : Scheme.{u}}
 
-lemma map_congr (M : X.Modules) {W₁ W₂ : X.Opens} (k₁ k₂ : op W₂ ⟶ op W₁) (m : Γ(M, W₂)) :
-    M.presheaf.map k₁ m = M.presheaf.map k₂ m := by
-  rw [show k₁ = k₂ from Quiver.Hom.unop_inj (Subsingleton.elim _ _)]
-
-lemma ringMap_congr {W₁ W₂ : X.Opens} (k₁ k₂ : op W₂ ⟶ op W₁) (a : Γ(X, W₂)) :
-    X.presheaf.map k₁ a = X.presheaf.map k₂ a := by
-  rw [show k₁ = k₂ from Quiver.Hom.unop_inj (Subsingleton.elim _ _)]
-
 lemma ringMap_map {W₁ W₂ W₃ : X.Opens} (k₁ : op W₁ ⟶ op W₂) (k₂ : op W₂ ⟶ op W₃) (k : op W₁ ⟶ op W₃)
     (a : Γ(X, W₁)) : X.presheaf.map k₂ (X.presheaf.map k₁ a) = X.presheaf.map k a := by
   rw [show k = k₁ ≫ k₂ from Quiver.Hom.unop_inj (Subsingleton.elim _ _), X.presheaf.map_comp]

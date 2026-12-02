@@ -174,44 +174,6 @@ theorem crossMap_mk (hstab : IsCrossStable S g₀ g₁) (hβ : baseAut g₀ = ba
     crossMap S g₀ g₁ hstab hβ (mk S x) = mk S (crossAdmissibleMap S g₀ g₁ hstab x) :=
   rfl
 
-theorem toPic0Pair_crossMap (hstab : IsCrossStable S g₀ g₁) (hβ : baseAut g₀ = baseAut g₁) (ξ : GluedPic0 K F S) :
-    toPic0Pair S (crossMap S g₀ g₁ hstab hβ ξ)
-      = (g₁ • (toPic0Pair S ξ).2, g₀ • (toPic0Pair S ξ).1) := by
-  obtain ⟨x, rfl⟩ := mk_surjective S ξ
-  rw [crossMap_mk, toPic0Pair_mk, toPic0Pair_mk]
-  refine Prod.ext ?_ ?_
-  · rw [pic0_smul_mk]
-    exact congrArg Pic0.mk (Subtype.ext (by rw [coe_degZeroSMulHom]; rfl))
-  · rw [pic0_smul_mk]
-    exact congrArg Pic0.mk (Subtype.ext (by rw [coe_degZeroSMulHom]; rfl))
-
-theorem toPic0Pair_crossMap_eq_blockOp (hstab : IsCrossStable S g₀ g₁) (hβ : baseAut g₀ = baseAut g₁) (ξ : GluedPic0 K F S) :
-    toPic0Pair S (crossMap S g₀ g₁ hstab hβ ξ) =
-      Pic0Pair.blockOp 0 (DistribSMul.toAddMonoidHom (Pic0 K F) g₁)
-        (DistribSMul.toAddMonoidHom (Pic0 K F) g₀) 0 (toPic0Pair S ξ) := by
-  rw [toPic0Pair_crossMap]
-  obtain ⟨c₀, c₁⟩ := toPic0Pair S ξ
-  simp [Pic0Pair.blockOp_apply]
-
-theorem crossMap_nodeUnit (hstab : IsCrossStable S g₀ g₁) (hβ : baseAut g₀ = baseAut g₁) (w : ↥S → Additive Kˣ) :
-    crossMap S g₀ g₁ hstab hβ (nodeUnit S w)
-      = nodeUnit S (fun t => -baseAutUnitsHom g₀ (w ((crossPerm hstab).symm t))) := by
-  rw [nodeUnit_apply, nodeUnit_apply, crossMap_mk]
-  refine congrArg (mk S) (Subtype.ext ?_)
-  rw [coe_crossAdmissibleMap]
-  refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · show g₁ • (0 : Divisor K F) = 0
-    exact smul_zero g₁
-  · show g₀ • (0 : Divisor K F) = 0
-    exact smul_zero g₀
-  · rfl
-
-theorem crossMap_nodeUnit_eq (hstab : IsCrossStable S g₀ g₁) (hβ : baseAut g₀ = baseAut g₁) (w : ↥S → Additive Kˣ) :
-    crossMap S g₀ g₁ hstab hβ (nodeUnit S w)
-      = nodeUnit S (NodeData.map (-(baseAutUnitsHom g₀ : Additive Kˣ →+ Additive Kˣ))
-          (NodeData.perm (crossPerm hstab).symm w)) :=
-  crossMap_nodeUnit S g₀ g₁ hstab hβ w
-
 end GluedPic0
 
 end AlgebraicCurve

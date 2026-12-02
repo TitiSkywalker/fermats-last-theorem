@@ -79,11 +79,6 @@ variable {F : Type*} [Field F] [Algebra K F] [Algebra C F] [IsScalarTower C K F]
 abbrev overAlgebra (B : ValuationSubring F) (h : ∀ c : C, algebraMap C F c ∈ B) : Algebra C B :=
   ((algebraMap C F).codRestrict B h).toAlgebra
 
-theorem coe_algebraMap_overAlgebra (B : ValuationSubring F) (h : ∀ c : C, algebraMap C F c ∈ B)
-    (c : C) :
-    letI := overAlgebra B h
-    ((algebraMap C B c : B) : F) = algebraMap C F c := rfl
-
 theorem isScalarTower_overAlgebra (B : ValuationSubring F) (h : ∀ c : C, algebraMap C F c ∈ B) :
     letI := overAlgebra B h
     IsScalarTower C B F := by
@@ -104,20 +99,6 @@ theorem algebraMap_overAlgebra_injective (B : ValuationSubring F)
   intro a b hab
   have := congrArg (fun z : B => (z : F)) hab
   exact algebraMap_injective K this
-
-theorem comap_maximalIdeal_overAlgebra (B : ValuationSubring F) (h : Over C B) :
-    letI := overAlgebra B h.mem
-    (maximalIdeal B).comap (algebraMap C B) = maximalIdeal C := by
-  letI := overAlgebra B h.mem
-  ext c
-  rw [Ideal.mem_comap, ← h.nonunit_iff, ← ValuationSubring.coe_mem_nonunits_iff]
-  rfl
-
-theorem liesOver_overAlgebra (B : ValuationSubring F) (h : Over C B) :
-    letI := overAlgebra B h.mem
-    (maximalIdeal B).LiesOver (maximalIdeal C) := by
-  letI := overAlgebra B h.mem
-  exact ⟨(comap_maximalIdeal_overAlgebra B h).symm⟩
 
 theorem mem_of_mem_integralClosure (B : ValuationSubring F) (h : ∀ c : C, algebraMap C F c ∈ B)
     {y : F} (hy : y ∈ integralClosure C F) : y ∈ B := by
@@ -230,11 +211,6 @@ noncomputable def W (v : HeightOneSpectrum (integralClosure C F)) : ValuationSub
   letI := isDedekindDomain_integralClosure K (F := F) (C := C)
   HeightOneSpectrum.valuationSubringAtPrime F v
 
-theorem W_def (v : HeightOneSpectrum (integralClosure C F)) :
-    letI := isFractionRing_integralClosure K (F := F) (C := C)
-    letI := isDedekindDomain_integralClosure K (F := F) (C := C)
-    W K v = HeightOneSpectrum.valuationSubringAtPrime F v := rfl
-
 end finite
 
 end dict
@@ -256,9 +232,6 @@ variable [IsFractionRing (integralClosure C F) F] [IsDedekindDomain (integralClo
 
 noncomputable abbrev Wv (v : HeightOneSpectrum (integralClosure C F)) : ValuationSubring F :=
   HeightOneSpectrum.valuationSubringAtPrime F v
-
-theorem coe_algebraMap_Wv (v : HeightOneSpectrum (integralClosure C F)) (s : integralClosure C F) :
-    ((algebraMap (integralClosure C F) (Wv v) s : Wv v) : F) = (s : F) := rfl
 
 include K in
 
@@ -288,13 +261,6 @@ theorem Wv_vOf_le (B : ValuationSubring F) (h : Over C B) : Wv (vOf K B h) ≤ B
 
 theorem Wv_vOf_eq (B : ValuationSubring F) (h : Over C B) : Wv (vOf K B h) = B :=
   ValuationSubring.eq_of_le_of_ne_top _ (Wv_vOf_le K B h) (ne_top_of_over K B h)
-
-theorem vOf_Wv (v : HeightOneSpectrum (integralClosure C F)) : vOf K (Wv v) (over_Wv K v) = v := by
-  apply HeightOneSpectrum.ext
-  ext s
-  change s ∈ center (Wv v) (over_Wv K v).mem ↔ s ∈ v.asIdeal
-  rw [mem_center_iff, ← coe_algebraMap_Wv v s, ValuationSubring.coe_mem_nonunits_iff,
-    IsLocalization.AtPrime.to_map_mem_maximal_iff (Wv v) v.asIdeal]
 
 include K in
 

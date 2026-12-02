@@ -73,21 +73,9 @@ lemma coe_lam_eq_of_eq {y : G} {μ : G} (hμ : μ ∈ Λ) {q : G ⧸ Λ} (h : y 
 lemma coe_lam_of_mem {s : G} (hs : s ∈ Λ) : (τ.lam s : G) = s :=
   τ.coe_lam_eq_of_eq hs (q := 1) (by rw [τ.σ_one, inv_one, mul_one])
 
-lemma coe_lam_σ_inv (q : G ⧸ Λ) : (τ.lam (τ.σ q)⁻¹ : G) = 1 :=
-  τ.coe_lam_eq_of_eq Λ.one_mem (by rw [one_mul])
-
-lemma qinv_σ_inv (q : G ⧸ Λ) : qinv (Λ := Λ) (τ.σ q)⁻¹ = q :=
-  τ.qinv_eq_of_eq Λ.one_mem (by rw [one_mul])
-
 lemma coe_lam_mul (x g : G) :
     (τ.lam (x * g) : G) = τ.lam x * τ.lam ((τ.σ (qinv (Λ := Λ) x))⁻¹ * g) := by
   apply τ.coe_lam_eq_of_eq (Λ.mul_mem (τ.lam x).2 (τ.lam _).2) (q := qinv (Λ := Λ) ((τ.σ (qinv (Λ := Λ) x))⁻¹ * g))
-  conv_lhs => rw [← τ.lam_mul_σ_inv x, mul_assoc, ← τ.lam_mul_σ_inv ((τ.σ (qinv (Λ := Λ) x))⁻¹ * g)]
-  rw [mul_assoc]
-
-lemma qinv_mul (x g : G) :
-    qinv (Λ := Λ) (x * g) = qinv (Λ := Λ) ((τ.σ (qinv (Λ := Λ) x))⁻¹ * g) := by
-  apply τ.qinv_eq_of_eq (Λ.mul_mem (τ.lam x).2 (τ.lam _).2)
   conv_lhs => rw [← τ.lam_mul_σ_inv x, mul_assoc, ← τ.lam_mul_σ_inv ((τ.σ (qinv (Λ := Λ) x))⁻¹ * g)]
   rw [mul_assoc]
 
@@ -99,10 +87,6 @@ lemma coe_lam_mul_of_mem (x u : G) (hu : u ∈ Λ) :
     (τ.lam (x * u) : G) = τ.lam x * ((τ.σ (qinv (Λ := Λ) x))⁻¹ * u * τ.σ (qinv (Λ := Λ) x)) := by
   rw [coe_lam, coe_lam, qinv_mul_of_mem x u hu]
   group
-
-lemma coe_lam_mul_left_of_mem (μ y : G) (hμ : μ ∈ Λ) : (τ.lam (μ * y) : G) = μ * τ.lam y := by
-  apply τ.coe_lam_eq_of_eq (Λ.mul_mem hμ (τ.lam y).2) (q := qinv (Λ := Λ) y)
-  rw [mul_assoc, τ.lam_mul_σ_inv]
 
 end Transversal
 p2m_reactivate "P2MW.S_groupCohomology_exists_continuousH2Sr_cyclotomicQuotientRep_equiv_apply_eq.SH2.Transversal"
@@ -142,19 +126,10 @@ def toH (g : ↥K.fixingSubgroup) (hg : g ∈ Λ K L) : ↥L.fixingSubgroup := �
 @[scoped simp] lemma coe_toH (g : ↥K.fixingSubgroup) (hg : g ∈ Λ K L) : ((toH K L g hg : ↥L.fixingSubgroup) : Γ) = (g : Γ) := rfl
 @[scoped simp] lemma toH_incl (s : ↥L.fixingSubgroup) : toH K L (incl K L hKL s) (incl_mem K L hKL s) = s := Subtype.ext rfl
 
-lemma toH_mul (g g' : ↥K.fixingSubgroup) (hg : g ∈ Λ K L) (hg' : g' ∈ Λ K L) :
-    toH K L (g * g') (Subgroup.mul_mem _ hg hg') = toH K L g hg * toH K L g' hg' := Subtype.ext rfl
-
-lemma toH_inv (g : ↥K.fixingSubgroup) (hg : g ∈ Λ K L) :
-    toH K L g⁻¹ (Subgroup.inv_mem _ hg) = (toH K L g hg)⁻¹ := Subtype.ext rfl
-
 variable (p)
 
 abbrev χK : ↥K.fixingSubgroup →* (ZMod p)ˣ := (cycloChar p).comp K.fixingSubgroup.subtype
 abbrev χL : ↥L.fixingSubgroup →* (ZMod p)ˣ := (cycloChar p).comp L.fixingSubgroup.subtype
-
-lemma χL_eq (s : ↥L.fixingSubgroup) : χL p L s = χK p K (incl K L hKL s) := rfl
-lemma χK_toH (g : ↥K.fixingSubgroup) (hg : g ∈ Λ K L) : χL p L (toH K L g hg) = χK p K g := rfl
 
 abbrev A : Rep.{0} (ZMod p) ↥K.fixingSubgroup :=
   (Rep.ofMulActionFinsupp (ZMod p) ↥K.fixingSubgroup (↥K.fixingSubgroup ⧸ Λ K L)).twist (χK p K)
@@ -173,7 +148,6 @@ lemma A_ρ_apply_apply' (g : ↥K.fixingSubgroup) (f : ↥K.fixingSubgroup ⧸ �
       (χK p K g : ZMod p) * f ((g : ↥K.fixingSubgroup ⧸ Λ K L)⁻¹ * q) :=
   A_ρ_apply_apply p K L g f q
 
-lemma B_ρ_apply (s : ↥L.fixingSubgroup) (t : ZMod p) : (B p L).ρ s t = (χL p L s : ZMod p) * t := rfl
 lemma B_ρ_apply' (s : ↥L.fixingSubgroup) (t : ZMod p) :
     ((Rep.trivial (ZMod p) ↥L.fixingSubgroup (ZMod p)).ρ.twist (χL p L)) s t = (χL p L s : ZMod p) * t := rfl
 
@@ -201,8 +175,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes) (K L : IntermediateFie
 variable [(Λ K L).Normal] [(Λ K L).FiniteIndex] (τ : Transversal (Λ K L))
 
 def lamH (x : ↥K.fixingSubgroup) : ↥L.fixingSubgroup := toH K L (τ.lam x) (τ.lam x).2
-
-lemma coe_lamH (x : ↥K.fixingSubgroup) : ((lamH K L τ x : ↥L.fixingSubgroup) : Γ) = ((τ.lam x : ↥K.fixingSubgroup) : Γ) := rfl
 
 lemma incl_lamH (x : ↥K.fixingSubgroup) : incl K L hKL (lamH K L τ x) = τ.lam x := Subtype.ext rfl
 
@@ -233,17 +205,6 @@ lemma ψfun_apply (w : ↥L.fixingSubgroup × ↥L.fixingSubgroup → ZMod p) (g
     ψfun p K L τ w (g₁, g₂) q = (χK p K (τ.σ q) : ZMod p) *
       w (lamH K L τ ((τ.σ q)⁻¹ * g₁), (lamH K L τ ((τ.σ q)⁻¹ * g₁))⁻¹ * lamH K L τ ((τ.σ q)⁻¹ * g₁ * g₂)) := by
   simp [ψfun]
-
-lemma ψfun_add (w w' : ↥L.fixingSubgroup × ↥L.fixingSubgroup → ZMod p) : ψfun p K L τ (w + w') = ψfun p K L τ w + ψfun p K L τ w' := by
-  funext gg; apply Finsupp.ext; intro q
-  obtain ⟨g₁, g₂⟩ := gg
-  simp only [Pi.add_apply, Finsupp.add_apply, ψfun_apply, mul_add]
-
-lemma ψfun_smul (a : ZMod p) (w : ↥L.fixingSubgroup × ↥L.fixingSubgroup → ZMod p) : ψfun p K L τ (a • w) = a • ψfun p K L τ w := by
-  funext gg; apply Finsupp.ext; intro q
-  obtain ⟨g₁, g₂⟩ := gg
-  simp only [Pi.smul_apply, Finsupp.smul_apply, ψfun_apply, smul_eq_mul]
-  ring
 
 lemma qinv_σ_inv_mul (q : ↥K.fixingSubgroup ⧸ Λ K L) (g : ↥K.fixingSubgroup) :
     Transversal.qinv ((τ.σ q)⁻¹ * g) = (g : ↥K.fixingSubgroup ⧸ Λ K L)⁻¹ * q := by
@@ -452,14 +413,6 @@ abbrev shF : (↥K.fixingSubgroup × ↥K.fixingSubgroup → A p K L) →ₗ[ZMo
 
 lemma shF_apply (z : ↥K.fixingSubgroup × ↥K.fixingSubgroup → A p K L) (s t : ↥L.fixingSubgroup) :
     shF p K L hKL z (s, t) = z (incl K L hKL s, incl K L hKL t) 1 := rfl
-
-lemma ψfun_incl_incl_one (w : ↥L.fixingSubgroup × ↥L.fixingSubgroup → ZMod p) (s t : ↥L.fixingSubgroup) :
-    ψfun p K L τ w (incl K L hKL s, incl K L hKL t) 1 = w (s, t) := by
-  rw [ψfun_apply, τ.σ_one, inv_one, one_mul, map_one, Units.val_one, one_mul, ← map_mul,
-    lamH_of_mem K L hKL, lamH_of_mem K L hKL, inv_mul_cancel_left]
-
-lemma shF_ψfun (w : ↥L.fixingSubgroup × ↥L.fixingSubgroup → ZMod p) : shF p K L hKL (ψfun p K L τ w) = w := by
-  funext st; obtain ⟨s, t⟩ := st; exact ψfun_incl_incl_one p K L hKL τ w s t
 
 def ψ₁ (y : ↥L.fixingSubgroup → ZMod p) : ↥K.fixingSubgroup → A p K L := fun g =>
   Finsupp.equivFunOnFinite.symm fun q => (χK p K (τ.σ q) : ZMod p) * y (lamH K L τ ((τ.σ q)⁻¹ * g))

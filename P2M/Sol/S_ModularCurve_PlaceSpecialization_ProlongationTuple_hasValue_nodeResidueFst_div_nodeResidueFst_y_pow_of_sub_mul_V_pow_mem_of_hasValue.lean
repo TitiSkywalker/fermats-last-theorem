@@ -265,27 +265,6 @@ theorem span_le_map_span (n : ℕ) :
     Ideal.span {const a π, U a, V a ^ (n + 1)} ≤ (Ideal.span {pϖ, px, py ^ (n + 1)}).map φ :=
   (map_span_eq a φ π pϖ px py αU βV hαU hβV hϖ hx hy n).ge
 
-include hαU hβV hϖ hx hy in
-
-theorem map_span_pair_eq : (Ideal.span {pϖ, px}).map φ = Ideal.span {const a π, U a} := by
-  rw [Ideal.map_span, Set.image_pair, hϖ, hx]
-  apply le_antisymm
-  · apply Ideal.span_le.mpr
-    intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-    rcases hz with rfl | rfl
-    · exact Ideal.subset_span (by simp)
-    · exact Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp))
-  · apply Ideal.span_le.mpr
-    intro z hz
-    simp only [Set.mem_insert_iff, Set.mem_singleton_iff] at hz
-    rcases hz with rfl | rfl
-    · exact Ideal.subset_span (by simp)
-    · have hmem : U a * αU ∈ Ideal.span {const a π, U a * αU} := Ideal.subset_span (by simp)
-      have h2 := Ideal.mul_mem_right ((hαU.unit⁻¹ : (UVCrossingModel W a)ˣ) : UVCrossingModel W a) _ hmem
-      rw [mul_assoc, IsUnit.mul_val_inv, mul_one] at h2
-      exact h2
-
 end Transport
 
 end ModularCurve.UVCrossingModel.Model
@@ -406,12 +385,6 @@ private theorem _root_.AlgebraicCurve.Place.HasValue.hasValue_zero_of_ord_eq_one
 end HasValue
 p2m_export "AlgebraicCurve.Place" "HasValue.hasValue_zero_of_ord_eq_one"
 
-theorem hasValue_const (v : Place K F) (c : K) : v.HasValue (algebraMap K F c) c :=
-  v.hasValue_algebraMap c
-
-theorem evalAt_const (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c :=
-  v.evalAt_algebraMap c
-
 end E11
 end AlgebraicCurve.Place
 
@@ -419,27 +392,9 @@ namespace ModularCurve
 p2m_export "ModularCurve" "PlaceSpecialization.ProlongationTuple modularFunctionFieldBar ModularPolynomialData modularFunctionFieldC PlaceSpecialization HeckeAlphaBarIntegral HeckeBetaBarIntegral KroneckerCongruence ssPlaces modularFunctionFieldFullC NodeLocalized.coeffSubring NodeLocalized.redRestrict uvCrossingIdeal UVCrossingModel UVCrossingModel.mk UVCrossingModel.U UVCrossingModel.V UVCrossingModel.const"
 p2m_open "ModularCurve"
 
-theorem evalAt_algebraMap_modularFunctionFieldBar (M : ℕ)
-    (V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar M)) (c : AlgebraicClosure ℚ) :
-    V.evalAt (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar M) c) = c :=
-  V.evalAt_algebraMap c
-
-theorem hasValue_algebraMap_modularFunctionFieldBar (M : ℕ)
-    (V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar M)) (c : AlgebraicClosure ℚ) :
-    V.HasValue (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar M) c) c :=
-  V.hasValue_algebraMap c
-
 namespace NodeLocalized
 p2m_export "ModularCurve.NodeLocalized" "coeffSubring redRestrict"
 p2m_open "ModularCurve.NodeLocalized"
-
-theorem redRestrict_apply {k : Type*} [Field k] {A : ValuationSubring (AlgebraicClosure ℚ)} (red : A →+* k)
-    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (o : coeffSubring A K) :
-    redRestrict red K o = red ⟨(o : AlgebraicClosure ℚ), o.2.1⟩ := rfl
-
-theorem redRestrict_apply' {k : Type*} [Field k] {A : ValuationSubring (AlgebraicClosure ℚ)} (red : A →+* k)
-    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (o : coeffSubring A K) (ho : (o : AlgebraicClosure ℚ) ∈ A) :
-    redRestrict red K o = red ⟨(o : AlgebraicClosure ℚ), ho⟩ := rfl
 
 end NodeLocalized
 end ModularCurve
@@ -465,53 +420,6 @@ noncomputable def res₁ (R : ProlongationTuple P) (K : IntermediateField ℚ (A
 theorem res₁_apply (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (b : ↥(R.nodeIntegersOver K w)) :
     res₁ R K w b = R.nodeResidue₁ w ⟨b, b.2.1⟩ := rfl
-
-def toR₁ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) : ↥(R.nodeIntegersOver K w) →+* ↥R.R₁.integers where
-  toFun v := ⟨v, v.2.1.1⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
-theorem res₁_eq (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    res₁ R K w v = R.ι (R.R₁.residue (toR₁ R K w v)) := rfl
-
-theorem coe_toR₁ (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (v : ↥(R.nodeIntegersOver K w)) :
-    ((toR₁ R K w v : ↥R.R₁.integers) : ↥(modularFunctionFieldBar (N * q))) = v := rfl
-
-theorem not_isUnit_toR₁_nodeConst (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))
-    (hϖ : NodeLocalized.redRestrict red K ϖ = 0) :
-    ¬ IsUnit (toR₁ R K w (R.nodeConst K w ϖ)) := by
-  set a : A := ⟨(ϖ : AlgebraicClosure ℚ), ϖ.2.1⟩ with ha
-  have hred : red a = 0 := hϖ
-  have hanu : ¬ IsUnit a := fun hu => by
-    have := hu.map red
-    rw [hred] at this
-    exact not_isUnit_zero this
-  have hfval : ((toR₁ R K w (R.nodeConst K w ϖ) : ↥R.R₁.integers) : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ (a : AlgebraicClosure ℚ) := rfl
-  intro hu
-  obtain ⟨g, hg⟩ := hu.exists_right_inv
-  have hg' : ((toR₁ R K w (R.nodeConst K w ϖ) : ↥R.R₁.integers) : ↥(modularFunctionFieldBar (N * q))) *
-      (g : ↥(modularFunctionFieldBar (N * q))) = 1 := by
-    rw [← MulMemClass.coe_mul, hg]; rfl
-  have ha0 : (a : AlgebraicClosure ℚ) ≠ 0 := by
-    intro h0
-    rw [hfval, h0, map_zero, zero_mul] at hg'
-    exact zero_ne_one hg'
-  have hginv : (g : ↥(modularFunctionFieldBar (N * q))) =
-      algebraMap (AlgebraicClosure ℚ) _ ((a : AlgebraicClosure ℚ)⁻¹) := by
-    rw [map_inv₀, ← hfval]
-    exact (eq_inv_of_mul_eq_one_right hg')
-  have hmemA : (a : AlgebraicClosure ℚ)⁻¹ ∈ A := by
-    have := g.2
-    rw [hginv] at this
-    exact (R.R₁.algebraMap_mem_iff _).mp this
-  exact hanu (isUnit_iff_exists_inv.mpr ⟨⟨(a : AlgebraicClosure ℚ)⁻¹, hmemA⟩, Subtype.ext (mul_inv_cancel₀ ha0)⟩)
 
 theorem res₁_nodeConst_eq_zero (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
     (w : Place k (modularFunctionFieldC k N)) (ϖ : ↥(NodeLocalized.coeffSubring A K))

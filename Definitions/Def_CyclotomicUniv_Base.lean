@@ -112,10 +112,6 @@ theorem natCast_mul_invNat (ℓ : ℕ) (h : ℓ ∣ N) : (ℓ : base N) * invNat
   rw [invNat]
   exact (isUnit_natCast_of_dvd N h).mul_val_inv
 
-omit [NeZero N] in
-theorem invNat_mul_natCast (ℓ : ℕ) (h : ℓ ∣ N) : invNat N ℓ h * (ℓ : base N) = 1 := by
-  rw [mul_comm, natCast_mul_invNat]
-
 end Basic
 
 section Lift
@@ -150,9 +146,6 @@ def lift : base N →+* F := IsLocalization.Away.lift (den N) (isUnit_lift₀_de
 
 @[simp] theorem lift_ζ : lift hz (ζ N) = z := by
   rw [← algebraMap_ζ₀, lift_algebraMap, lift₀_ζ₀]
-
-theorem lift_ζUnit : lift hz (ζUnit N) = z := by
-  rw [val_ζUnit, lift_ζ]
 
 theorem lift_invNat (ℓ : ℕ) (h : ℓ ∣ N) : lift hz (invNat N ℓ h) = (ℓ : F)⁻¹ := by
   have h1 : (ℓ : F) * lift hz (invNat N ℓ h) = 1 := by

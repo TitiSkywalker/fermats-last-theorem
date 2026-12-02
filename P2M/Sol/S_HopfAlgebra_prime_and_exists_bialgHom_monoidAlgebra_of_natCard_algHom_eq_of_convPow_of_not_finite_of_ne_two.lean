@@ -218,16 +218,6 @@ scoped instance isDiscreteValuationRing_ratLocalizedAt : IsDiscreteValuationRing
   IsLocalization.AtPrime.isDiscreteValuationRing_of_dedekind_domain ℤ (P := Ideal.span {(ℓ : ℤ)})
     (by simpa using (Int.natCast_ne_zero.2 hℓ.out.ne_zero)) (ratLocalizedAt ℓ)
 
-theorem maximalIdeal_ratLocalizedAt :
-    IsLocalRing.maximalIdeal (ratLocalizedAt ℓ) = Ideal.span {(ℓ : ratLocalizedAt ℓ)} := by
-  rw [← IsLocalization.AtPrime.map_eq_maximalIdeal (Ideal.span {(ℓ : ℤ)}) (ratLocalizedAt ℓ),
-    Ideal.map_span, Set.image_singleton, map_natCast]
-
-theorem irreducible_natCast_ratLocalizedAt' : Irreducible (ℓ : ratLocalizedAt ℓ) := by
-  have h := (IsDiscreteValuationRing.irreducible_iff_uniformizer (ℓ : ratLocalizedAt ℓ)).2
-    (maximalIdeal_ratLocalizedAt ℓ)
-  exact h
-
 end GaloisRep
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep"
 
@@ -239,70 +229,10 @@ variable {p : ℕ}
 
 theorem mem_ratLocalizedAt_iff' {x : ℚ} : x ∈ ratLocalizedAt p ↔ x.den.Coprime p := Iff.rfl
 
-theorem natCast_mem_ratLocalizedAt (n : ℕ) : (n : ℚ) ∈ ratLocalizedAt p := by
-  simp
-
 theorem intCast_mem_ratLocalizedAt (n : ℤ) : (n : ℚ) ∈ ratLocalizedAt p := by
   simp
 
 variable [hp : Fact p.Prime]
-
-theorem notMem_ratLocalizedAt_iff {x : ℚ} : x ∉ ratLocalizedAt p ↔ p ∣ x.den := by
-  rw [mem_ratLocalizedAt_iff', Nat.coprime_comm, Nat.Prime.coprime_iff_not_dvd hp.out, not_not]
-
-theorem mem_ratLocalizedAt_iff_padicValRat_nonneg {x : ℚ} :
-    x ∈ ratLocalizedAt p ↔ 0 ≤ padicValRat p x := by
-  rw [← not_iff_not, notMem_ratLocalizedAt_iff, not_le, padicValRat]
-  have hden : x.den ≠ 0 := x.den_nz
-  constructor
-  · intro h
-    have hnum : ¬ (p : ℤ) ∣ x.num := by
-      intro h'
-      have h1 : p ∣ x.num.natAbs := Int.natCast_dvd.1 h'
-      have := Nat.Coprime.eq_one_of_dvd (Nat.Coprime.coprime_dvd_left h1 x.reduced) h
-      exact hp.out.one_lt.ne' this
-    rw [padicValInt.eq_zero_of_not_dvd hnum]
-    have : padicValNat p x.den ≠ 0 := fun h0 => by
-      rcases padicValNat.eq_zero_iff.1 h0 with h0 | h0 | h0
-      exacts [hp.out.one_lt.ne' h0, hden h0, h0 h]
-    simp only [CharP.cast_eq_zero, zero_sub, Left.neg_neg_iff]
-    exact_mod_cast Nat.pos_of_ne_zero this
-  · intro h
-    by_contra hnd
-    have : padicValNat p x.den = 0 := padicValNat.eq_zero_of_not_dvd hnd
-    rw [this] at h
-    simp only [CharP.cast_eq_zero, sub_zero] at h
-    omega
-
-theorem exists_mul_eq_inv_pow_of_notMem {x : ℚ} (hx : x ∉ ratLocalizedAt p) :
-    ∃ (k : ℕ) (w : ℚ), 0 < k ∧ w ∈ ratLocalizedAt p ∧ w * x = ((p : ℚ)⁻¹) ^ k := by
-  have hx0 : x ≠ 0 := by rintro rfl; exact hx (zero_mem _)
-  have hp1 : 1 < p := hp.out.one_lt
-  have hv : padicValRat p x < 0 := by
-    rwa [mem_ratLocalizedAt_iff_padicValRat_nonneg, not_le] at hx
-  refine ⟨(-padicValRat p x).toNat, x⁻¹ * ((p : ℚ)⁻¹) ^ (-padicValRat p x).toNat, by omega, ?_, ?_⟩
-  · have hpQ : (p : ℚ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-    have hne : x⁻¹ * ((p : ℚ)⁻¹) ^ (-padicValRat p x).toNat ≠ 0 := by
-      simp [hx0, hpQ]
-    rw [mem_ratLocalizedAt_iff_padicValRat_nonneg, padicValRat.mul (inv_ne_zero hx0) (by simp [hpQ]),
-      padicValRat.inv, padicValRat.pow _, padicValRat.inv, padicValRat.self hp1]
-    have : ((-padicValRat p x).toNat : ℤ) = -padicValRat p x := Int.toNat_of_nonneg (by omega)
-    omega
-  · rw [mul_assoc, mul_comm (((p : ℚ)⁻¹) ^ _) x, ← mul_assoc, inv_mul_cancel₀ hx0, one_mul]
-
-theorem exists_mem_mul_inv_pow_eq (y : ℚ) :
-    ∃ (n : ℕ) (r : ℚ), r ∈ ratLocalizedAt p ∧ y = r * ((p : ℚ)⁻¹) ^ n := by
-  by_cases hy : y = 0
-  · exact ⟨0, 0, zero_mem _, by simp [hy]⟩
-  have hp1 : 1 < p := hp.out.one_lt
-  have hpQ : (p : ℚ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-  refine ⟨padicValNat p y.den, y * (p : ℚ) ^ padicValNat p y.den, ?_, ?_⟩
-  · have hne : y * (p : ℚ) ^ padicValNat p y.den ≠ 0 := by simp [hy, hpQ]
-    rw [mem_ratLocalizedAt_iff_padicValRat_nonneg, padicValRat.mul hy (by simp [hpQ]),
-      padicValRat.pow _, padicValRat.self hp1, padicValRat]
-    push_cast
-    omega
-  · rw [inv_pow, mul_assoc, mul_inv_cancel₀ (pow_ne_zero _ hpQ), mul_one]
 
 end GaloisRep
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep"
@@ -418,11 +348,6 @@ def powHomOfPowEqOne (u : M) {n : ℕ} [NeZero n] (hu : u ^ n = 1) : Multiplicat
 @[scoped simp] theorem powHomOfPowEqOne_apply (u : M) {n : ℕ} [NeZero n] (hu : u ^ n = 1) (g : Multiplicative (ZMod n)) :
     powHomOfPowEqOne u hu g = u ^ (Multiplicative.toAdd g).val := rfl
 
-theorem powHomOfPowEqOne_ofAdd_one (u : M) {n : ℕ} [Fact (1 < n)] (hu : u ^ n = 1) :
-    haveI : NeZero n := ⟨(zero_lt_one.trans (Fact.out : 1 < n)).ne'⟩
-    powHomOfPowEqOne u hu (Multiplicative.ofAdd 1) = u := by
-  simp [ZMod.val_one]
-
 end PowHom
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep"
 
@@ -501,16 +426,6 @@ theorem hullLift_single (u : A) {n : ℕ} [NeZero n] (hu : IsGroupLikeElem R u) 
     hullLift u hu hun (single g r) = r • u ^ (Multiplicative.toAdd g).val :=
   liftBialgHom_single _ _ _ _
 
-theorem hullLift_single_ofAdd_one (u : A) {n : ℕ} [Fact (1 < n)] (hu : IsGroupLikeElem R u) (hun : u ^ n = 1) :
-    haveI : NeZero n := ⟨(zero_lt_one.trans (Fact.out : 1 < n)).ne'⟩
-    hullLift u hu hun (single (Multiplicative.ofAdd 1) 1) = u := by
-  rw [hullLift_single, one_smul, toAdd_ofAdd, ZMod.val_one, pow_one]
-
-theorem hullLift_injective_iff (u : A) {n : ℕ} [NeZero n] (hu : IsGroupLikeElem R u) (hun : u ^ n = 1) :
-    Function.Injective (hullLift u hu hun) ↔
-      LinearIndependent R (fun g : Multiplicative (ZMod n) => u ^ (Multiplicative.toAdd g).val) :=
-  liftBialgHom_injective_iff _ _
-
 end Hull
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep"
 
@@ -522,28 +437,6 @@ variable {R : Type*} [CommRing R] (F : Type*) [CommRing F] [Algebra R F] (S : Su
   {M N : Type*} [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
 
 namespace LinearMap p2m_export "LinearMap" "single_apply mem_range range coe_range rank add_apply id module baseChange_tmul range_comp rTensor_tmul map_span smul_apply mulLeft coe_restrictScalars mk coe_coe toSpanSingleton id_apply mul ext range_eq_top map_smul_of_tower comp isIntegral single rTensor baseChange convMul_apply restrictScalars range_eq_map ker convOne_apply mem_ker comp_apply restrict mulRight" end LinearMap
-p2m_open_scoped "LinearMap" in
-
-theorem LinearMap.injective_of_injective_baseChange_of_isLocalization
-    (hS : ∀ (s : S) (x : M), s • x = 0 → x = 0)
-    (f : M →ₗ[R] N) (h : Function.Injective (f.baseChange F)) : Function.Injective f := by
-  rw [injective_iff_map_eq_zero]
-  intro x hx
-  have h1 : (1 : F) ⊗ₜ[R] x = 0 := by
-    apply h
-    rw [LinearMap.baseChange_tmul, hx, tmul_zero, map_zero]
-  have h2 : (TensorProduct.mk R F M 1) x = (TensorProduct.mk R F M 1) 0 := by simpa using h1
-  obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_iff_exists S _).1 h2
-  exact hS s x (by simpa using hs)
-
-p2m_open_scoped "LinearMap" in
-
-theorem LinearMap.injective_of_injective_baseChange_fractionRing [IsDomain R] (K : Type*) [Field K]
-    [Algebra R K] [IsFractionRing R K] [NoZeroSMulDivisors R M]
-    (f : M →ₗ[R] N) (h : Function.Injective (f.baseChange K)) : Function.Injective f :=
-  LinearMap.injective_of_injective_baseChange_of_isLocalization K (nonZeroDivisors R)
-    (fun s _ hsx => (smul_eq_zero.1 hsx).resolve_left (nonZeroDivisors.coe_ne_zero s)) f h
-
 end Descent
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra"
 
@@ -672,10 +565,6 @@ theorem IsGroupLikeElem.of_one_tmul [Module.Flat R B] (hS : S ≤ nonZeroDivisor
         (TensorProduct.mk R F (B ⊗[R] B) 1) (b ⊗ₜ[R] b) := h4
     obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_iff_exists S _).1 h5
     exact (Module.Flat.isSMulRegular_of_nonZeroDivisors (hS s.2)) hs
-
-theorem isGroupLikeElem_one_tmul_iff [Module.Flat R B] (hS : S ≤ nonZeroDivisors R) (b : B) :
-    IsGroupLikeElem F ((1 : F) ⊗ₜ[R] b) ↔ IsGroupLikeElem R b :=
-  ⟨IsGroupLikeElem.of_one_tmul F S hS, IsGroupLikeElem.one_tmul F⟩
 
 end GroupLikeBaseChange
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct"
@@ -968,9 +857,6 @@ theorem isGroupLikeElem_single_one [Monoid G] (g : G) : IsGroupLikeElem R (singl
   · rw [MonoidAlgebra.counit_single, CommSemiring.counit_apply]
   · rw [MonoidAlgebra.comul_single, CommSemiring.comul_apply, TensorProduct.map_tmul, MonoidAlgebra.lsingle_apply]
 
-theorem isGroupLikeElem_of [Monoid G] (g : G) : IsGroupLikeElem R (MonoidAlgebra.of R G g) :=
-  isGroupLikeElem_single_one R g
-
 theorem convPow_id_ofConv_single [CommMonoid G] (n : ℕ) (g : G) (r : R) :
     ((WithConv.toConv (AlgHom.id R (MonoidAlgebra R G))) ^ n).ofConv (single g r) = single (g ^ n) r := by
   have h1 : single g r = r • (single g (1 : R) : MonoidAlgebra R G) := by
@@ -986,14 +872,6 @@ theorem convPow_id_ofConv_eq_mapDomainAlgHom [CommMonoid G] (n : ℕ) :
   rw [convPow_id_ofConv_single, MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single,
     powMonoidHom_apply]
 
-theorem convPow_id_ofConv_eq_mapDomainBialgHom [CommMonoid G] (n : ℕ) :
-    ((WithConv.toConv (AlgHom.id R (MonoidAlgebra R G))) ^ n).ofConv =
-      (MonoidAlgebra.mapDomainBialgHom R (powMonoidHom n : G →* G) : MonoidAlgebra R G →ₐ[R] MonoidAlgebra R G) := by
-  refine MonoidAlgebra.algHom_ext (fun g => ?_) (Subsingleton.elim _ _)
-  rw [convPow_id_ofConv_single]
-  change single (g ^ n) 1 = MonoidAlgebra.mapDomainBialgHom R (powMonoidHom n : G →* G) (single g 1)
-  rw [MonoidAlgebra.mapDomainBialgHom_single, powMonoidHom_apply]
-
 end MonoidAlgebra
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
 
@@ -1004,77 +882,12 @@ variable {R : Type*} [CommSemiring R] {A B : Type*} [AddCommMonoid A] [Module R 
   [AddCommMonoid B] [Module R B] [Coalgebra R B]
 
 namespace Coalgebra p2m_export "Coalgebra" "TensorProduct.lid TensorProduct.lid_tmul mk TensorProduct.map TensorProduct.map_tmul IsCocomm comm_comul" namespace IsCocomm p2m_export "Coalgebra.IsCocomm" "mk" end Coalgebra.IsCocomm
-p2m_open_scoped "Coalgebra Coalgebra.IsCocomm" in
-
-theorem Coalgebra.IsCocomm.of_map_injective (f : A →ₗc[R] B) [Coalgebra.IsCocomm R B]
-    (hf : Function.Injective (_root_.TensorProduct.map f.toLinearMap f.toLinearMap)) :
-    Coalgebra.IsCocomm R A := by
-  refine ⟨?_⟩
-  apply LinearMap.ext
-  intro a
-  apply hf
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe, _root_.TensorProduct.map_comm]
-  have h1 : _root_.TensorProduct.map f.toLinearMap f.toLinearMap (CoalgebraStruct.comul a)
-      = CoalgebraStruct.comul (f a) := by
-    have := LinearMap.congr_fun (CoalgHomClass.map_comp_comul f) a
-    simpa using this
-  rw [h1, Coalgebra.comm_comul]
-
-p2m_open_scoped "Coalgebra Coalgebra.IsCocomm" in
-
-theorem Coalgebra.IsCocomm.of_coalgEquiv (e : A ≃ₗc[R] B) [Coalgebra.IsCocomm R B] : Coalgebra.IsCocomm R A := by
-  refine Coalgebra.IsCocomm.of_map_injective (e : A →ₗc[R] B) ?_
-  have : _root_.TensorProduct.map (e : A →ₗc[R] B).toLinearMap (e : A →ₗc[R] B).toLinearMap
-      = (_root_.TensorProduct.congr (e : A ≃ₗ[R] B) (e : A ≃ₗ[R] B)).toLinearMap := by
-    apply _root_.TensorProduct.ext'
-    intro x y
-    rfl
-  rw [this]
-  exact (_root_.TensorProduct.congr _ _).injective
-
 end IsCocommTransfer
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
 
 section IsCocommDescent
 variable {R : Type*} [CommRing R] (S : Submonoid R) (F : Type*) [CommRing F] [Algebra R F] [IsLocalization S F]
   {B : Type*} [CommRing B] [Bialgebra R B]
-
-p2m_open_scoped "Coalgebra Coalgebra.IsCocomm" in
-
-theorem Coalgebra.IsCocomm.of_baseChange_isLocalization [Module.Flat R B] (hS : S ≤ nonZeroDivisors R)
-    [Coalgebra.IsCocomm F (F ⊗[R] B)] : Coalgebra.IsCocomm R B := by
-  refine ⟨?_⟩
-  apply LinearMap.ext
-  intro b
-  rw [LinearMap.comp_apply, LinearEquiv.coe_coe]
-
-  have h := Coalgebra.comm_comul F ((1 : F) ⊗ₜ[R] b)
-  rw [TensorProduct.comul_tmul, CommSemiring.comul_apply] at h
-
-  have key : ∀ z : B ⊗[R] B,
-      (TensorProduct.comm F (F ⊗[R] B) (F ⊗[R] B))
-        ((AlgebraTensorModule.tensorTensorTensorComm R F R F F F B B) (((1 : F) ⊗ₜ[F] (1 : F)) ⊗ₜ[R] z))
-      = (AlgebraTensorModule.tensorTensorTensorComm R F R F F F B B)
-        (((1 : F) ⊗ₜ[F] (1 : F)) ⊗ₜ[R] (TensorProduct.comm R B B z)) := by
-    intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp only [tmul_zero, LinearEquiv.map_zero]
-    | tmul x y =>
-        simp only [AlgebraTensorModule.tensorTensorTensorComm_tmul, TensorProduct.comm_tmul]
-    | add x y hx hy => simp only [tmul_add, LinearEquiv.map_add, hx, hy]
-  rw [key] at h
-  have h3 : ((1 : F) ⊗ₜ[F] (1 : F)) ⊗ₜ[R] (TensorProduct.comm R B B (CoalgebraStruct.comul (R := R) b)) =
-      ((1 : F) ⊗ₜ[F] (1 : F)) ⊗ₜ[R] CoalgebraStruct.comul (R := R) b :=
-    (AlgebraTensorModule.tensorTensorTensorComm R F R F F F B B).injective h
-  let θ : (F ⊗[F] F) ⊗[R] (B ⊗[R] B) →ₗ[R] F ⊗[R] (B ⊗[R] B) :=
-    LinearMap.rTensor (B ⊗[R] B) ((TensorProduct.lid F F).toLinearMap.restrictScalars R)
-  have h4 := congrArg θ h3
-  simp only [θ, LinearMap.rTensor_tmul, LinearMap.coe_restrictScalars] at h4
-  have h5 : (TensorProduct.mk R F (B ⊗[R] B) 1) (TensorProduct.comm R B B (CoalgebraStruct.comul (R := R) b)) =
-      (TensorProduct.mk R F (B ⊗[R] B) 1) (CoalgebraStruct.comul (R := R) b) := by
-    simpa using h4
-  obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_iff_exists S _).1 h5
-  exact (Module.Flat.isSMulRegular_of_nonZeroDivisors (hS s.2)) hs
 
 end IsCocommDescent
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
@@ -1083,47 +896,10 @@ section FreeRank
 variable (R : Type*) [CommRing R] [IsDomain R] [IsPrincipalIdealRing R]
 
 namespace Module p2m_export "Module" "Flat Injective equiv Finite.equiv finrank Free finite_iff_isArtinianRing mk ext' Finite.of_injective free_of_finite_type_torsion_free' Finite.iff_fg restrictScalars finrank_baseChange Flat.isSMulRegular_of_nonZeroDivisors jacobson IsPrincipal Finite.of_exists_smul_isIntegral_maximal Finite.of_finite_baseChange_localization_maximal Finite.of_finite_algHom_of_isAlgClosed Finite.rat_baseChange_of_finite_algHom" end Module
-p2m_open_scoped "Module" in
-
-theorem Module.free_of_finite_of_flat (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M]
-    [Module.Flat R M] : Module.Free R M :=
-  Module.free_of_finite_type_torsion_free'
-
-p2m_open_scoped "Module" in
-
-theorem Module.finrank_eq_finrank_baseChange_of_flat (F : Type*) [Field F] [Algebra R F]
-    (M : Type*) [AddCommGroup M] [Module R M] [Module.Finite R M] [Module.Flat R M] :
-    Module.finrank R M = Module.finrank F (F ⊗[R] M) := by
-  haveI := Module.free_of_finite_of_flat R M
-  rw [Module.finrank_baseChange]
-
 end FreeRank
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
 
 section CyclotomicExponent
-
-theorem exists_pow_eq_apply_of_pow_eq_one (L : Type*) [CommRing L] [IsDomain L] (q : ℕ) [NeZero q]
-    (σ : L ≃+* L) : ∃ n : ℕ, ∀ ζ : L, ζ ^ q = 1 → σ ζ = ζ ^ n := by
-  haveI : IsCyclic (rootsOfUnity q L) := rootsOfUnity.isCyclic L q
-  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := rootsOfUnity q L)
-  have hgq : (((g : Lˣ) : L)) ^ q = 1 := by
-    have := g.2
-    rw [mem_rootsOfUnity] at this
-    have := congrArg (fun u : Lˣ => (u : L)) this
-    simpa using this
-  have hσg : (σ ((g : Lˣ) : L)) ^ q = 1 := by rw [← map_pow, hgq, map_one]
-
-  have hpow : ∀ ζ : L, ∀ hζ : ζ ^ q = 1, ∃ k : ℕ, ζ = ((g : Lˣ) : L) ^ k := by
-    intro ζ hζ
-    obtain ⟨k, hk⟩ := (mem_powers_iff_mem_zpowers.2 (hg (rootsOfUnity.mkOfPowEq ζ hζ)))
-    refine ⟨k, ?_⟩
-    have := congrArg (fun x : rootsOfUnity q L => ((x : Lˣ) : L)) hk
-    simp only [SubmonoidClass.coe_pow, Units.val_pow_eq_pow_val, rootsOfUnity.val_mkOfPowEq_coe] at this
-    exact this.symm
-  obtain ⟨n, hn⟩ := hpow _ hσg
-  refine ⟨n, fun ζ hζ => ?_⟩
-  obtain ⟨k, rfl⟩ := hpow ζ hζ
-  rw [map_pow, hn, ← pow_mul, ← pow_mul, mul_comm]
 
 end CyclotomicExponent
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
@@ -1620,45 +1396,12 @@ p2m_open_scoped "MonoidAlgebra" in
 noncomputable def MonoidAlgebra.normElem : MonoidAlgebra R G := ∑ g : G, MonoidAlgebra.of R G g
 
 p2m_open_scoped "MonoidAlgebra" in
-theorem MonoidAlgebra.of_mul_normElem (g : G) :
-    MonoidAlgebra.of R G g * MonoidAlgebra.normElem R G = MonoidAlgebra.normElem R G := by
-  classical
-  unfold MonoidAlgebra.normElem
-  rw [Finset.mul_sum]
-  simp_rw [← map_mul]
-  exact Fintype.sum_equiv (Equiv.mulLeft g) _ _ (fun h => rfl)
-
-p2m_open_scoped "MonoidAlgebra" in
-theorem MonoidAlgebra.single_mul_normElem (g : G) (r : R) :
-    MonoidAlgebra.single g r * MonoidAlgebra.normElem R G = r • MonoidAlgebra.normElem R G := by
-  classical
-  have : MonoidAlgebra.single g r = r • MonoidAlgebra.of R G g := by
-    rw [MonoidAlgebra.of_apply, MonoidAlgebra.smul_single', mul_one]
-  rw [this, smul_mul_assoc, MonoidAlgebra.of_mul_normElem]
-
-p2m_open_scoped "MonoidAlgebra" in
-
-theorem MonoidAlgebra.mul_normElem_eq_counit_smul (x : MonoidAlgebra R G) :
-    x * MonoidAlgebra.normElem R G = (Coalgebra.counit (R := R) x) • MonoidAlgebra.normElem R G := by
-  classical
-  induction x using MonoidAlgebra.induction_on with
-  | of g => rw [MonoidAlgebra.of_mul_normElem, MonoidAlgebra.of_apply, MonoidAlgebra.counit_single,
-      CommSemiring.counit_apply, one_smul]
-  | add x y hx hy => rw [add_mul, hx, hy, map_add, add_smul]
-  | smul r x hx => rw [smul_mul_assoc, hx, map_smul, smul_eq_mul, mul_smul]
-
-p2m_open_scoped "MonoidAlgebra" in
 theorem MonoidAlgebra.counit_normElem :
     Coalgebra.counit (R := R) (MonoidAlgebra.normElem R G) = Fintype.card G := by
   classical
   unfold MonoidAlgebra.normElem
   rw [map_sum]
   simp [MonoidAlgebra.of_apply, MonoidAlgebra.counit_single]
-
-p2m_open_scoped "MonoidAlgebra" in
-theorem MonoidAlgebra.normElem_mul_normElem :
-    MonoidAlgebra.normElem R G * MonoidAlgebra.normElem R G = (Fintype.card G : R) • MonoidAlgebra.normElem R G := by
-  rw [MonoidAlgebra.mul_normElem_eq_counit_smul, MonoidAlgebra.counit_normElem]
 
 p2m_open_scoped "MonoidAlgebra" in
 theorem MonoidAlgebra.normElem_mul_of (g : G) :
@@ -1686,11 +1429,6 @@ theorem MonoidAlgebra.normElem_mul_sub_algebraMap_counit (x : MonoidAlgebra R G)
     MonoidAlgebra.normElem R G * (x - algebraMap R (MonoidAlgebra R G) (Coalgebra.counit (R := R) x)) = 0 := by
   rw [mul_sub, MonoidAlgebra.normElem_mul_eq_counit_smul, ← Algebra.commutes, ← Algebra.smul_def, sub_self]
 
-p2m_open_scoped "MonoidAlgebra" in
-theorem MonoidAlgebra.sub_algebraMap_counit_mul_normElem (x : MonoidAlgebra R G) :
-    (x - algebraMap R (MonoidAlgebra R G) (Coalgebra.counit (R := R) x)) * MonoidAlgebra.normElem R G = 0 := by
-  rw [sub_mul, MonoidAlgebra.mul_normElem_eq_counit_smul, ← Algebra.smul_def, sub_self]
-
 end NORM
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
 
@@ -1699,74 +1437,10 @@ p2m_open "MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgeb
 
 variable (q : ℕ)
 
-noncomputable abbrev adamsOp (a : ℕ) :
-    MonoidAlgebra ℚ (Multiplicative (ZMod q)) →ₐ[ℚ] MonoidAlgebra ℚ (Multiplicative (ZMod q)) :=
-  MonoidAlgebra.mapDomainAlgHom ℚ ℚ (powMonoidHom a)
-
-theorem adamsOp_single (a : ℕ) (g : Multiplicative (ZMod q)) (r : ℚ) :
-    adamsOp q a (single g r) = single (g ^ a) r := by
-  rw [MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain_single, powMonoidHom_apply]
-
 theorem pow_eq_ofAdd_mul_toAdd (g : Multiplicative (ZMod q)) (n : ℕ) :
     g ^ n = Multiplicative.ofAdd ((n : ZMod q) * Multiplicative.toAdd g) := by
   conv_lhs => rw [← ofAdd_toAdd g]
   rw [← ofAdd_nsmul, nsmul_eq_mul]
-
-theorem pow_val_bijective [NeZero q] (c : (ZMod q)ˣ) :
-    Function.Bijective (fun g : Multiplicative (ZMod q) => g ^ (c : ZMod q).val) := by
-  have h : (fun g : Multiplicative (ZMod q) => g ^ (c : ZMod q).val) =
-      fun g => Multiplicative.ofAdd ((c : ZMod q) * Multiplicative.toAdd g) := by
-    funext g; rw [pow_eq_ofAdd_mul_toAdd, ZMod.natCast_zmod_val]
-  rw [h]
-  exact (Multiplicative.ofAdd.bijective.comp (Units.mulLeft c).bijective).comp Multiplicative.toAdd.bijective
-
-theorem exists_unit_pow_val_eq [Fact q.Prime] {g h : Multiplicative (ZMod q)} (hg : g ≠ 1) (hh : h ≠ 1) :
-    ∃ c : (ZMod q)ˣ, g ^ (c : ZMod q).val = h := by
-  have hg' : Multiplicative.toAdd g ≠ 0 := fun e => hg (by simpa using congrArg Multiplicative.ofAdd e)
-  have hh' : Multiplicative.toAdd h ≠ 0 := fun e => hh (by simpa using congrArg Multiplicative.ofAdd e)
-  refine ⟨Units.mk0 (Multiplicative.toAdd h * (Multiplicative.toAdd g)⁻¹) (mul_ne_zero hh' (inv_ne_zero hg')), ?_⟩
-  rw [pow_eq_ofAdd_mul_toAdd, ZMod.natCast_zmod_val, Units.val_mk0, inv_mul_cancel_right₀ hg', ofAdd_toAdd]
-
-theorem apply_pow_eq_of_adamsOp_eq [NeZero q] (c : (ZMod q)ˣ) (v : MonoidAlgebra ℚ (Multiplicative (ZMod q)))
-    (hv : adamsOp q (c : ZMod q).val v = v) (g : Multiplicative (ZMod q)) :
-    v.coeff (g ^ (c : ZMod q).val) = v.coeff g := by
-  conv_lhs => rw [← hv]
-  rw [MonoidAlgebra.mapDomainAlgHom_apply, MonoidAlgebra.mapDomain, MonoidAlgebra.coeff_ofCoeff]
-  exact Finsupp.mapDomain_apply (f := fun g : Multiplicative (ZMod q) => g ^ (c : ZMod q).val)
-    (pow_val_bijective q c).1 v.coeff g
-
-theorem normElem_apply [NeZero q] (g : Multiplicative (ZMod q)) :
-    (MonoidAlgebra.normElem ℚ (Multiplicative (ZMod q))).coeff g = 1 := by
-  classical
-  unfold MonoidAlgebra.normElem
-  rw [MonoidAlgebra.coeff_sum, Finset.sum_apply']
-  simp_rw [MonoidAlgebra.of_apply]
-  simp [MonoidAlgebra.coeff_single, Finsupp.single_apply]
-
-theorem exists_eq_algebraMap_add_smul_normElem_of_forall_adamsOp_eq [hq : Fact q.Prime]
-    (v : MonoidAlgebra ℚ (Multiplicative (ZMod q)))
-    (hv : ∀ c : (ZMod q)ˣ, adamsOp q (c : ZMod q).val v = v) :
-    ∃ α β : ℚ, v = algebraMap ℚ _ α + β • MonoidAlgebra.normElem ℚ (Multiplicative (ZMod q)) := by
-  classical
-  haveI : Fact (1 < q) := ⟨hq.out.one_lt⟩
-  have hq1 : (Multiplicative.ofAdd (1 : ZMod q)) ≠ (1 : Multiplicative (ZMod q)) := by
-    intro e
-    have := congrArg Multiplicative.toAdd e
-    simp only [toAdd_ofAdd, toAdd_one] at this
-    exact one_ne_zero this
-  refine ⟨v.coeff 1 - v.coeff (Multiplicative.ofAdd 1), v.coeff (Multiplicative.ofAdd 1), ?_⟩
-  refine MonoidAlgebra.ext (Finsupp.ext fun g => ?_)
-  simp only [Algebra.algebraMap_eq_smul_one, MonoidAlgebra.one_def, MonoidAlgebra.smul_single', smul_eq_mul, mul_one]
-  rw [MonoidAlgebra.coeff_add, MonoidAlgebra.coeff_smul, MonoidAlgebra.coeff_single, Finsupp.add_apply,
-    Finsupp.smul_apply, Finsupp.single_apply]
-  rw [normElem_apply, smul_eq_mul, mul_one]
-  by_cases hg : g = 1
-  · subst hg
-    rw [if_pos rfl, sub_add_cancel]
-  · obtain ⟨c, hc⟩ := exists_unit_pow_val_eq q hq1 hg
-    have := apply_pow_eq_of_adamsOp_eq q c v (hv c) (Multiplicative.ofAdd 1)
-    rw [hc] at this
-    rw [this, if_neg (Ne.symm hg), zero_add]
 
 end ETP_ADAMS
 p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.GaloisRep P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.MonoidAlgebra P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.Algebra.TensorProduct P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_natCard_algHom_eq_of_convPow_of_not_finite_of_ne_two.AlgHom"
@@ -1774,23 +1448,6 @@ p2m_reactivate "P2MW.S_HopfAlgebra_prime_and_exists_bialgHom_monoidAlgebra_of_na
 section LATTICE_KIT
 
 namespace Submodule p2m_export "Submodule" "span_eq inclusion map_top closure_le mk smul_mem torsion IsPrincipal Quotient.mk span restrictScalars coe_restrictScalars mem_sInf span_le toAddSubgroup mem_top mem_span_singleton IsPrincipal.span_singleton_generator mem_map mul span_image baseChange zero map_span map mapAlgHom smul_of_tower_mem subset_span module smul_def FG ext add comap toSubMulAction_inj span_induction smul mem_of_forall_prime_exists_smul_mem mem_span_ratLocalizedAt_iff" end Submodule
-p2m_open_scoped "Submodule" in
-
-theorem Submodule.mem_of_mem_of_mem_span_ratLocalizedAt_of_forall_ne_span_eq
-    {V : Type*} [AddCommGroup V] [Module ℚ V] (M N : Submodule ℤ V) (p : ℕ) (hp : p.Prime)
-    (hloc : ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ p →
-      Submodule.span (GaloisRep.ratLocalizedAt ℓ) (M : Set V) =
-        Submodule.span (GaloisRep.ratLocalizedAt ℓ) (N : Set V))
-    (x : V) (hxN : x ∈ N) (hxp : x ∈ Submodule.span (GaloisRep.ratLocalizedAt p) (M : Set V)) :
-    x ∈ M := by
-  refine Submodule.mem_of_forall_prime_exists_smul_mem M x fun ℓ hℓ => ?_
-  by_cases hℓp : ℓ = p
-  · subst hℓp
-    exact (Submodule.mem_span_ratLocalizedAt_iff M ℓ hℓ x).1 hxp
-  · refine (Submodule.mem_span_ratLocalizedAt_iff M ℓ hℓ x).1 ?_
-    rw [hloc ℓ hℓ hℓp]
-    exact Submodule.subset_span hxN
-
 namespace Submodule
 p2m_open_scoped "Submodule" in
 

@@ -84,14 +84,6 @@ theorem isLocalization_stalkP (v : Spec (CommRingCat.of (↥(GaloisRep.ratLocali
 
 attribute [local instance] isLocalization_stalkB isLocalization_stalkP
 
-theorem algebraMap_stalkB (u : Spec (CommRingCat.of ↥(chartAlgInf M p))) (b : ↥(chartAlgInf M p)) :
-    algebraMap ↥(chartAlgInf M p) ((Spec (CommRingCat.of ↥(chartAlgInf M p))).presheaf.stalk u) b =
-      StructureSheaf.toStalk ↥(chartAlgInf M p) u b := rfl
-
-theorem algebraMap_stalkP (v : Spec (CommRingCat.of (↥(GaloisRep.ratLocalizedAt p))[X])) (r : (↥(GaloisRep.ratLocalizedAt p))[X]) :
-    algebraMap (↥(GaloisRep.ratLocalizedAt p))[X] ((Spec (CommRingCat.of (↥(GaloisRep.ratLocalizedAt p))[X])).presheaf.stalk v) r =
-      StructureSheaf.toStalk (↥(GaloisRep.ratLocalizedAt p))[X] v r := rfl
-
 theorem single_mul_jq : HahnSeries.single (1 : ℤ) (1 : ℚ) * jq = ((jNumQ : PowerSeries ℚ) : LaurentSeries ℚ) := by
   rw [jq, ← mul_assoc, HahnSeries.single_mul_single, one_mul,
     show (1 : ℤ) + -1 = 0 by norm_num, HahnSeries.single_zero_one, one_mul]
@@ -142,9 +134,6 @@ theorem jInv_ne_zero : jInvChartInf M p ≠ 0 := by
       ((0 : ↥(chartAlgInf M p)) : ↥(modularFunctionFieldFull M)) := by rw [h]
   rw [coe_jInvChartInf, ZeroMemClass.coe_zero] at h1
   exact inv_ne_zero (jFull_ne_zero M) h1
-
-theorem asIdeal_ne_bot (u : Spec (CommRingCat.of ↥(chartAlgInf M p))) (hu : IsCuspPrime M p u) :
-    u.asIdeal ≠ ⊥ := fun h => jInv_ne_zero (by simpa [h] using jInv_mem u hu)
 
 variable (M p)
 

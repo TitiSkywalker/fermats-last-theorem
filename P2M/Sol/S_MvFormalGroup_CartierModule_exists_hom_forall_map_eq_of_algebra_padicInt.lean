@@ -41,18 +41,6 @@ theorem iterV_zero (n : ℕ) : VV^[n] (0 : CartierModule p Φ) = 0 := by
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', ih, map_zero]
 
-theorem iterV_sub (n : ℕ) (x y : CartierModule p Φ) : VV^[n] (x - y) = VV^[n] x - VV^[n] y := by
-  have := iterV_add (p := p) (Φ := Φ) n (x - y) y
-  rw [sub_add_cancel] at this
-  rw [this, add_sub_cancel_right]
-
-theorem iterV_sum {ι : Type*} (s : Finset ι) (n : ℕ) (g : ι → CartierModule p Φ) :
-    VV^[n] (∑ i ∈ s, g i) = ∑ i ∈ s, VV^[n] (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, iterV_add, ih]
-
 variable (f : Fin d → CartierModule p Φ)
   (hf : ∀ i j, tangent (f i) j = if i = j then 1 else 0)
 

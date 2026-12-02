@@ -40,10 +40,6 @@ lemma res_smul (M : Y.Modules) {W' W : Y.Opens} (h : W' ≤ W) (r : Γ(Y, W)) (s
     res M h (r • s) = Y.presheaf.map (homOfLE h).op r • res M h s :=
   AlgebraicGeometry.Scheme.Modules.map_smul M (homOfLE h) r s
 
-lemma res_self (M : Y.Modules) {W : Y.Opens} (x : Γ(M, W)) : res M (le_refl W) x = x := by
-  change M.presheaf.map (homOfLE (le_refl W)).op x = x
-  rw [Subsingleton.elim (homOfLE (le_refl W)) (𝟙 W), op_id, M.presheaf.map_id]; rfl
-
 lemma resFun_pow {W' W : Y.Opens} (h : W' ≤ W) (r : Γ(Y, W)) (n : ℕ) :
     Y.presheaf.map (homOfLE h).op (r ^ n) = (Y.presheaf.map (homOfLE h).op r) ^ n :=
   map_pow (Y.presheaf.map (homOfLE h).op).hom r n

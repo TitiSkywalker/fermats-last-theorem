@@ -304,10 +304,6 @@ noncomputable def secP : SchemeHomOver (𝟙 (Spec (CommRingCat.of S'))) E'.f :=
 theorem secP_g : (secP hg σ hσ).1 ≫ g =
     σ ≫ pullback.fst (E.L.schemeNsmul m) (E.L.one (𝟙 (Spec (CommRingCat.of S)))).1 := hg.lift_fst _ _ _
 
-theorem secP_g_assoc {Z : Scheme.{0}} (h : E.A ⟶ Z) : (secP hg σ hσ).1 ≫ g ≫ h =
-    σ ≫ pullback.fst (E.L.schemeNsmul m) (E.L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ h := by
-  rw [← Category.assoc, secP_g, Category.assoc]
-
 include hmul in
 theorem secP_torsion : nsmulPt E'.L (𝟙 _) m (secP hg σ hσ) = E'.L.one (𝟙 _) := by
   apply ginj hg

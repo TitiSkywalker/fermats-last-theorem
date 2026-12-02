@@ -99,10 +99,6 @@ theorem natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
     show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
   exact HeightOneSpectrum.valuation_le_one w _
 
-theorem inv_natCast_mem_integers_of_valuation (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℕ)
-    (hc : w.valuation ℚ (c : ℚ) = 1) : ((c : ℕ) : w.adicCompletion ℚ)⁻¹ ∈ w.adicCompletionIntegers ℚ := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, ← algebraMap_natCast, valued_algebraMap, hc, inv_one]
-
 end Places
 
 section Box

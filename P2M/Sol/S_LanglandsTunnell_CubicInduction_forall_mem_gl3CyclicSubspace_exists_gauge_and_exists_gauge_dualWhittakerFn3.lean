@@ -106,9 +106,6 @@ end Positivity
 def IsGaugeWith (W : GL (Fin 3) L → ℂ) (B : ℝ) (t : ℕ) (C : ℝ) : Prop :=
   ∀ h : GL (Fin 3) L, (¬ InBox B h → W h = 0) ∧ (InBox B h → ‖W h‖ ≤ C / (rho₁ h * rho₂ h) ^ t)
 
-theorem isGauged_iff_exists (W : GL (Fin 3) L → ℂ) : IsGauged W ↔ ∃ B t C, IsGaugeWith W B t C :=
-  Iff.rfl
-
 theorem inBox_mono {B B' : ℝ} (hBB' : B ≤ B') {h : GL (Fin 3) L} (hh : InBox B h) : InBox B' h :=
   ⟨hh.1.trans hBB', hh.2.trans hBB'⟩
 
@@ -371,17 +368,9 @@ theorem one_le_distortion (g : GL (Fin 3) L) : 1 ≤ distortion g := le_max_left
 
 theorem distortion_pos (g : GL (Fin 3) L) : 0 < distortion g := lt_of_lt_of_le zero_lt_one (one_le_distortion g)
 
-theorem rho₁_mul_le_distortion (h g : GL (Fin 3) L) : rho₁ (h * g) ≤ distortion g * rho₁ h :=
-  (rho₁_mul_le h g).trans (mul_le_mul_of_nonneg_right
-    (le_trans (le_trans (le_max_left _ _) (le_max_left _ _)) (le_max_right _ _)) (rho₁_pos h).le)
-
 theorem rho₁_le_distortion_mul (h g : GL (Fin 3) L) : rho₁ h ≤ distortion g * rho₁ (h * g) :=
   (rho₁_le_mul h g).trans (mul_le_mul_of_nonneg_right
     (le_trans (le_trans (le_max_right _ _) (le_max_left _ _)) (le_max_right _ _)) (rho₁_pos _).le)
-
-theorem rho₂_mul_le_distortion (h g : GL (Fin 3) L) : rho₂ (h * g) ≤ distortion g * rho₂ h :=
-  (rho₂_mul_le h g).trans (mul_le_mul_of_nonneg_right
-    (le_trans (le_trans (le_max_left _ _) (le_max_right _ _)) (le_max_right _ _)) (rho₂_pos h).le)
 
 theorem rho₂_le_distortion_mul (h g : GL (Fin 3) L) : rho₂ h ≤ distortion g * rho₂ (h * g) :=
   (rho₂_le_mul h g).trans (mul_le_mul_of_nonneg_right
@@ -431,11 +420,6 @@ section Duality
 variable (h : GL (Fin 3) L)
 
 def dualPt : GL (Fin 3) L := longWeyl3 * transposeInv3 h
-
-theorem coe_inv_eq_smul_adjugate :
-    ((h⁻¹ : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) =
-      ((h : Matrix (Fin 3) (Fin 3) L).det)⁻¹ • (h : Matrix (Fin 3) (Fin 3) L).adjugate := by
-  rw [Matrix.coe_units_inv, Matrix.inv_def, Ring.inverse_eq_inv']
 
 theorem dualPt_lastRow (j : Fin 3) :
     ((dualPt h : GL (Fin 3) L) : Matrix (Fin 3) (Fin 3) L) 2 j =

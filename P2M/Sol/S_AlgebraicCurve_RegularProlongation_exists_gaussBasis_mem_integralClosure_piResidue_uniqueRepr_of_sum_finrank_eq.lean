@@ -36,57 +36,11 @@ scoped instance : IsScalarTower W (ResidueField W) (M ⧸ I) :=
 noncomputable scoped instance : Module.Finite (ResidueField W) (M ⧸ I) :=
   Module.Finite.of_restrictScalars_finite W _ _
 
-theorem exists_fin_span_eq_top_of_finite :
-    ∃ (m : ℕ) (v : Fin m → M),
-      m = Module.finrank (ResidueField W) (M ⧸ I) ∧
-      Submodule.span W (Set.range v) = ⊤ := by
-  set V := M ⧸ I
-  set m := Module.finrank (ResidueField W) V
-
-  have b : Module.Basis (Fin m) (ResidueField W) V := Module.finBasis (ResidueField W) V
-
-  choose v hv using fun i => Submodule.mkQ_surjective I (b i)
-  refine ⟨m, v, rfl, ?_⟩
-
-  rw [← IsLocalRing.map_mkQ_eq_top (N := span W (Set.range v)),
-      Submodule.map_span, ← Set.range_comp]
-
-  have hb : Submodule.mkQ I ∘ v = (b : Fin m → V) := funext hv
-  rw [hb, show (⊤ : Submodule W V) = Submodule.restrictScalars W
-        (⊤ : Submodule (ResidueField W) V) from rfl,
-      ← b.span_eq,
-      Submodule.restrictScalars_span W (ResidueField W)
-        Ideal.Quotient.mk_surjective (Set.range b)]
-
 end G1
 
 section G2
 
 variable {κ E : Type*} [Field κ] [Field E] (ψ : κ →+* E)
-
-theorem finrank_le_of_forall_mem_range (d : ℕ) (b : Fin d → E)
-    (S : Subfield E) (hSψ : (S : Set E) ⊆ Set.range ψ)
-    (hspan : ∀ x : E, ∃ c : Fin d → E, (∀ t, c t ∈ S) ∧ x = ∑ t, c t * b t) :
-    letI := ψ.toAlgebra
-    Module.Finite κ E ∧ Module.finrank κ E ≤ d := by
-  classical
-  letI := ψ.toAlgebra
-
-  have hspanκ : Submodule.span κ (Set.range b) = ⊤ := by
-    rw [Submodule.eq_top_iff']
-    intro x
-    obtain ⟨c, hcS, hx⟩ := hspan x
-    choose c' hc' using fun t => hSψ (hcS t)
-    have hx' : x = ∑ t, c' t • b t := by
-      rw [hx]; refine Finset.sum_congr rfl fun t _ => ?_
-      rw [← hc' t, Algebra.smul_def]; rfl
-    rw [hx']
-    exact Submodule.sum_mem _ fun t _ =>
-      Submodule.smul_mem _ _ (Submodule.subset_span ⟨t, rfl⟩)
-  refine ⟨⟨⟨Finset.image b Finset.univ, ?_⟩⟩, ?_⟩
-  · rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; exact hspanκ
-  · calc Module.finrank κ E ≤ Fintype.card (Fin d) := finrank_le_of_span_eq_top hspanκ
-      _ = d := Fintype.card_fin d
 
 end G2
 
@@ -112,10 +66,6 @@ lemma mem_gaussRing_iff (x : KK L f) : x ∈ gaussRing L f O ↔ (x : F) ∈ O :
 
 scoped instance algebraGaussRing : Algebra (gaussRing L f O) F :=
   ((algebraMap (KK L f) F).comp (algebraMap (gaussRing L f O) (KK L f))).toAlgebra
-
-lemma algebraMap_gaussRing_apply (w : gaussRing L f O) :
-    algebraMap (gaussRing L f O) F w = ((w : KK L f) : F) :=
-  rfl
 
 scoped instance isScalarTower_gaussRing : IsScalarTower (gaussRing L f O) (KK L f) F :=
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
@@ -168,107 +118,7 @@ def BB (hf : ∀ i, f ∈ (R i).integers)
     rw [gaussRing_smul_def]
     exact mul_mem (coe_W_mem A Fb R f hf htr i₀ w i) (hx i)
 
-omit [Fintype ι] in
-lemma mem_BB {b : F} : b ∈ BB A Fb R f hf htr i₀ ↔ ∀ i, b ∈ (R i).integers := Iff.rfl
-
 variable [Nonempty ι]
-
-lemma exists_const_smul_mem_BB (x : F) (hx : x ≠ 0) :
-    ∃ c : L, c ≠ 0 ∧ ∃ h : ∀ i, c • x ∈ (R i).integers, ∃ i₁, (R i₁).residue ⟨c • x, h i₁⟩ ≠ 0 := by
-  classical
-  choose c hc hres using fun i => (R i).exists_smul_mem x hx
-  obtain ⟨i₁, -, hmin⟩ := Finset.exists_min_image Finset.univ (fun i => A.valuation (c i))
-    Finset.univ_nonempty
-  have hc0 : ∀ i, c i ≠ 0 := fun i => (R i).smul_const_ne_zero (hc i) (hres i)
-  have hmem : ∀ i, c i₁ • x ∈ (R i).integers := by
-    intro i
-    have hq : c i₁ / c i ∈ A := by
-      rw [← A.valuation_le_one_iff, map_div₀]
-      exact div_le_one_of_le₀ (hmin i (Finset.mem_univ i)) zero_le'
-    have heq : c i₁ • x = algebraMap L F (c i₁ / c i) * (c i • x) := by
-      rw [Algebra.smul_def, Algebra.smul_def, map_div₀]
-      have : algebraMap L F (c i) ≠ 0 := (map_ne_zero _).mpr (hc0 i)
-      field_simp
-    rw [heq]
-    exact mul_mem (((R i).algebraMap_mem_iff _).mpr hq) (hc i)
-  exact ⟨c i₁, hc0 i₁, hmem, i₁, by convert hres i₁⟩
-
-lemma exists_const_mul_mem_BB (x : F) :
-    ∃ c : L, c ≠ 0 ∧ algebraMap L F c * x ∈ BB A Fb R f hf htr i₀ := by
-  by_cases hx : x = 0
-  · exact ⟨1, one_ne_zero, by simp [hx, zero_mem]⟩
-  obtain ⟨c, hc0, h, -⟩ := exists_const_smul_mem_BB A Fb R x hx
-  exact ⟨c, hc0, fun i => by simpa [Algebra.smul_def] using h i⟩
-
-lemma exists_eq_const_mul_of_residue_eq_zero {b : F} (hb : ∀ i, b ∈ (R i).integers) (hb0 : b ≠ 0)
-    (hres : ∀ i, (R i).residue ⟨b, hb i⟩ = 0) :
-    ∃ a : L, a ∈ A ∧ a⁻¹ ∉ A ∧ ∃ b' : F, (∀ i, b' ∈ (R i).integers) ∧ b = algebraMap L F a * b' := by
-  obtain ⟨c, hc0, h, i₁, hres₁⟩ := exists_const_smul_mem_BB A Fb R b hb0
-  have hcA : c ∉ A := by
-    intro hcA
-    apply hres₁
-    have hbm : (⟨b, hb i₁⟩ : (R i₁).integers) ∈ maximalIdeal (R i₁).integers := by
-      rw [← (R i₁).ker_residue]; exact hres i₁
-    have hcm : (⟨c • b, h i₁⟩ : (R i₁).integers) ∈ maximalIdeal (R i₁).integers := by
-      have := Ideal.mul_mem_left (maximalIdeal (R i₁).integers)
-        ⟨algebraMap L F c, ((R i₁).algebraMap_mem_iff c).mpr hcA⟩ hbm
-      convert this using 1
-      exact Subtype.ext (Algebra.smul_def c b)
-    rw [← (R i₁).ker_residue] at hcm
-    exact hcm
-  refine ⟨c⁻¹, (A.mem_or_inv_mem c).resolve_left hcA, by simpa using hcA, c • b, h, ?_⟩
-  rw [Algebra.smul_def, ← mul_assoc, ← map_mul, inv_mul_cancel₀ hc0, map_one, one_mul]
-
-omit [Fintype ι] [Nonempty ι] in
-
-lemma constK_mem_maximalIdeal {a : L} (haA : a ∈ A) (hainv : a⁻¹ ∉ A) :
-    ∃ hw : constK L f a ∈ gaussRing L f (R i₀).integers,
-      (⟨constK L f a, hw⟩ : gaussRing L f (R i₀).integers) ∈
-        maximalIdeal (gaussRing L f (R i₀).integers) := by
-  have hw : constK L f a ∈ gaussRing L f (R i₀).integers := by
-    rw [mem_gaussRing_iff, coe_constK]; exact ((R i₀).algebraMap_mem_iff a).mpr haA
-  refine ⟨hw, ?_⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  apply hainv
-  obtain ⟨v, hv⟩ := isUnit_iff_exists_inv.mp hu
-
-  have hvF : ((v : KK L f) : F) ∈ (R i₀).integers := coe_gaussRing_mem L f _ v
-  have hprod : algebraMap L F a * ((v : KK L f) : F) = 1 := by
-    have := congrArg (fun w : gaussRing L f (R i₀).integers => ((w : KK L f) : F)) hv
-    simpa using this
-  have hvinv : ((v : KK L f) : F) = algebraMap L F a⁻¹ := by
-    rw [map_inv₀]; exact eq_inv_of_mul_eq_one_right hprod
-  rw [hvinv] at hvF
-  exact ((R i₀).algebraMap_mem_iff _).mp hvF
-
-omit [Fintype ι] [Nonempty ι] in
-include hf htr in
-lemma moduleFinite_BB
-    (hfin : ∃ s : Finset F, (∀ x ∈ s, ∀ i, x ∈ (R i).integers) ∧
-      ∀ b : F, (∀ i, b ∈ (R i).integers) →
-        ∃ c : F → IntermediateField.adjoin L ({f} : Set F),
-          (∀ x, (c x : F) ∈ (R i₀).integers) ∧ b = ∑ x ∈ s, (c x : F) * x) :
-    Module.Finite (gaussRing L f (R i₀).integers) (BB A Fb R f hf htr i₀) := by
-  classical
-  obtain ⟨s, hsB, hrepr⟩ := hfin
-  let u : s → BB A Fb R f hf htr i₀ := fun x => ⟨(x : F), hsB x x.2⟩
-  refine ⟨(Set.finite_range u).toFinset, ?_⟩
-  rw [Set.Finite.coe_toFinset, eq_top_iff]
-  rintro ⟨b, hb⟩ -
-  obtain ⟨c, hc, hbeq⟩ := hrepr b hb
-  have hmem : ∀ x : s, (⟨c x, (mem_gaussRing_iff L f _ _).mpr (hc x)⟩ : gaussRing L f (R i₀).integers) • u x ∈
-      Submodule.span (gaussRing L f (R i₀).integers) (Set.range u) :=
-    fun x => Submodule.smul_mem _ _ (Submodule.subset_span ⟨x, rfl⟩)
-  have hsum := Submodule.sum_mem _ (t := Finset.univ) (fun x _ => hmem x)
-  have hb' : (⟨b, hb⟩ : BB A Fb R f hf htr i₀) =
-      ∑ x : s, (⟨c x, (mem_gaussRing_iff L f _ _).mpr (hc x)⟩ : gaussRing L f (R i₀).integers) • u x := by
-    apply Subtype.ext
-    simp only [Submodule.coe_sum, Submodule.coe_smul, gaussRing_smul_def, u]
-    rw [Finset.sum_coe_sort s (fun x => ((c x : KK L f) : F) * x)]
-    exact hbeq
-  rw [hb']
-  exact hsum
 
 include hf htr in
 
@@ -348,10 +198,6 @@ def jointResPi :
   LinearMap.pi (fun i => jointRes A Fb R f hf htr i₀ i)
 
 omit [Fintype ι] [Nonempty ι] in
-lemma jointResPi_apply (b : BB A Fb R f hf htr i₀) (i : ι) :
-    jointResPi A Fb R f hf htr i₀ b i = (R i).residue ⟨(b : F), b.2 i⟩ := rfl
-
-omit [Fintype ι] [Nonempty ι] in
 lemma smul_top_le_ker_jointResPi :
     letI : ∀ i, Module (gaussRing L f (R i₀).integers) (Fb i) :=
       fun i => Module.compHom (Fb i) (resW A Fb R f hf htr i₀ i)
@@ -366,143 +212,7 @@ lemma smul_top_le_ker_jointResPi :
   change resW A Fb R f hf htr i₀ i w * jointResPi A Fb R f hf htr i₀ b i = 0
   rw [resW_eq_zero_of_mem_maximalIdeal A Fb R f hf htr i₀ i hw, zero_mul]
 
-def jointResQW :
-    letI : ∀ i, Module (gaussRing L f (R i₀).integers) (Fb i) :=
-      fun i => Module.compHom (Fb i) (resW A Fb R f hf htr i₀ i)
-    (BB A Fb R f hf htr i₀ ⧸ (maximalIdeal (gaussRing L f (R i₀).integers) • ⊤ :
-        Submodule (gaussRing L f (R i₀).integers) (BB A Fb R f hf htr i₀))) →ₗ[gaussRing L f (R i₀).integers]
-      (∀ i, Fb i) :=
-  letI : ∀ i, Module (gaussRing L f (R i₀).integers) (Fb i) :=
-    fun i => Module.compHom (Fb i) (resW A Fb R f hf htr i₀ i)
-  Submodule.liftQ _ (jointResPi A Fb R f hf htr i₀) (smul_top_le_ker_jointResPi A Fb R f hf htr i₀)
-
-def jointResQ [Module.Finite (gaussRing L f (R i₀).integers) (BB A Fb R f hf htr i₀)] :
-    letI : ∀ i, Module (ResidueField (gaussRing L f (R i₀).integers)) (Fb i) :=
-      fun i => Module.compHom (Fb i) (psi A Fb R f hf htr i₀ i)
-    (BB A Fb R f hf htr i₀ ⧸ (maximalIdeal (gaussRing L f (R i₀).integers) • ⊤ :
-        Submodule (gaussRing L f (R i₀).integers) (BB A Fb R f hf htr i₀))) →ₗ[
-      ResidueField (gaussRing L f (R i₀).integers)] (∀ i, Fb i) :=
-  letI : ∀ i, Module (ResidueField (gaussRing L f (R i₀).integers)) (Fb i) :=
-    fun i => Module.compHom (Fb i) (psi A Fb R f hf htr i₀ i)
-  { toFun := jointResQW A Fb R f hf htr i₀
-    map_add' := fun x y => map_add _ x y
-    map_smul' := fun c x => by
-      obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective c
-      obtain ⟨b, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-      letI : ∀ i, Module (gaussRing L f (R i₀).integers) (Fb i) :=
-        fun i => Module.compHom (Fb i) (resW A Fb R f hf htr i₀ i)
-      funext i
-      exact congrFun ((jointResPi A Fb R f hf htr i₀).map_smul w b) i }
-
-omit [Fintype ι] [Nonempty ι] in
-lemma jointResQ_mk [Module.Finite (gaussRing L f (R i₀).integers) (BB A Fb R f hf htr i₀)]
-    (b : BB A Fb R f hf htr i₀) (i : ι) :
-    jointResQ A Fb R f hf htr i₀ (Submodule.Quotient.mk b) i = (R i).residue ⟨(b : F), b.2 i⟩ := rfl
-
-lemma jointResQ_injective [Module.Finite (gaussRing L f (R i₀).integers) (BB A Fb R f hf htr i₀)] :
-    Function.Injective (jointResQ A Fb R f hf htr i₀) := by
-  letI : ∀ i, Module (ResidueField (gaussRing L f (R i₀).integers)) (Fb i) :=
-    fun i => Module.compHom (Fb i) (psi A Fb R f hf htr i₀ i)
-  rw [injective_iff_map_eq_zero]
-  intro x hx
-  obtain ⟨⟨b, hb⟩, rfl⟩ := Submodule.Quotient.mk_surjective _ x
-  by_cases hb0 : b = 0
-  · subst hb0
-    rw [show (⟨0, hb⟩ : BB A Fb R f hf htr i₀) = 0 from rfl, Submodule.Quotient.mk_zero]
-  have hres : ∀ i, (R i).residue ⟨b, hb i⟩ = 0 := fun i => by
-    have := congrFun hx i
-    rwa [jointResQ_mk] at this
-  obtain ⟨a, haA, hainv, b', hb', hbeq⟩ :=
-    exists_eq_const_mul_of_residue_eq_zero A Fb R hb hb0 hres
-  obtain ⟨hw, hwm⟩ := constK_mem_maximalIdeal A Fb R f i₀ haA hainv
-  rw [Submodule.Quotient.mk_eq_zero]
-  have : (⟨b, hb⟩ : BB A Fb R f hf htr i₀) =
-      (⟨constK L f a, hw⟩ : gaussRing L f (R i₀).integers) • (⟨b', hb'⟩ : BB A Fb R f hf htr i₀) :=
-    Subtype.ext (by rw [Submodule.coe_smul, gaussRing_smul_def, coe_constK]; exact hbeq)
-  rw [this]
-  exact Submodule.smul_mem_smul hwm Submodule.mem_top
-
-omit [Fintype ι] [Nonempty ι] in
-include hf htr in
-lemma exists_psi_eq_of_mem_adjoin (i : ι) {x : Fb i}
-    (hx : x ∈ IntermediateField.adjoin (ResidueField A) ({(R i).residue ⟨f, hf i⟩} : Set (Fb i))) :
-    ∃ c, psi A Fb R f hf htr i₀ i c = x := by
-
-  have hconst : ∀ c : ResidueField A,
-      algebraMap (ResidueField A) (Fb i) c ∈ (psi A Fb R f hf htr i₀ i).fieldRange := by
-    intro c
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective c
-    have hw : constK L f (a : L) ∈ gaussRing L f (R i₀).integers := by
-      rw [mem_gaussRing_iff, coe_constK]; exact ((R i₀).algebraMap_mem_iff _).mpr a.2
-    refine RingHom.mem_fieldRange.mpr ⟨residue _ ⟨constK L f (a : L), hw⟩, ?_⟩
-    rw [psi_residue, resW_apply]
-    exact (R i).residue_algebraMap a
-  let T : IntermediateField (ResidueField A) (Fb i) :=
-    (psi A Fb R f hf htr i₀ i).fieldRange.toIntermediateField hconst
-  have hfbar : (R i).residue ⟨f, hf i⟩ ∈ T := by
-    have hw : (⟨f, IntermediateField.mem_adjoin_simple_self L f⟩ : KK L f) ∈ gaussRing L f (R i₀).integers := by
-      rw [mem_gaussRing_iff]; exact hf i₀
-    change (R i).residue ⟨f, hf i⟩ ∈ (psi A Fb R f hf htr i₀ i).fieldRange
-    exact RingHom.mem_fieldRange.mpr ⟨residue _ ⟨_, hw⟩, rfl⟩
-  have hle : IntermediateField.adjoin (ResidueField A) ({(R i).residue ⟨f, hf i⟩} : Set (Fb i)) ≤ T :=
-    IntermediateField.adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr hfbar)
-  exact RingHom.mem_fieldRange.mp (hle hx)
-
-omit [Fintype ι] [Nonempty ι] in
-
-lemma finite_and_finrank_le_of_psi (i : ι)
-    [FiniteDimensional (IntermediateField.adjoin (ResidueField A) ({(R i).residue ⟨f, hf i⟩} : Set (Fb i)))
-      (Fb i)] :
-    letI : Module (ResidueField (gaussRing L f (R i₀).integers)) (Fb i) :=
-      Module.compHom (Fb i) (psi A Fb R f hf htr i₀ i)
-    Module.Finite (ResidueField (gaussRing L f (R i₀).integers)) (Fb i) ∧
-      Module.finrank (ResidueField (gaussRing L f (R i₀).integers)) (Fb i) ≤
-        Module.finrank (IntermediateField.adjoin (ResidueField A) ({(R i).residue ⟨f, hf i⟩} : Set (Fb i)))
-          (Fb i) := by
-  classical
-  letI : Module (ResidueField (gaussRing L f (R i₀).integers)) (Fb i) :=
-    Module.compHom (Fb i) (psi A Fb R f hf htr i₀ i)
-  let bi := Module.finBasis
-    (IntermediateField.adjoin (ResidueField A) ({(R i).residue ⟨f, hf i⟩} : Set (Fb i))) (Fb i)
-  have hspan : Submodule.span (ResidueField (gaussRing L f (R i₀).integers)) (Set.range bi) = ⊤ := by
-    rw [eq_top_iff]
-    rintro x -
-    rw [← bi.sum_repr x]
-    refine Submodule.sum_mem _ fun t _ => ?_
-    obtain ⟨c, hc⟩ := exists_psi_eq_of_mem_adjoin A Fb R f hf htr i₀ i (bi.repr x t).2
-    have hct : (bi.repr x t) • (bi t) = c • (bi t) := by
-      rw [IntermediateField.smul_def, smul_eq_mul, ← hc]
-      rfl
-    rw [hct]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨t, rfl⟩)
-  refine ⟨⟨⟨Finset.univ.image bi, ?_⟩⟩, ?_⟩
-  · rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]; exact hspan
-  · exact (finrank_le_of_span_eq_top hspan).trans (Fintype.card_fin _).le
-
 variable (hR : Function.Injective fun i => (R i).integers)
-
-include hf htr hR in
-
-lemma ker_jointResPi_le_smul_top :
-    letI : ∀ i, Module (gaussRing L f (R i₀).integers) (Fb i) :=
-      fun i => Module.compHom (Fb i) (resW A Fb R f hf htr i₀ i)
-    LinearMap.ker (jointResPi A Fb R f hf htr i₀) ≤
-      (maximalIdeal (gaussRing L f (R i₀).integers) • ⊤ :
-        Submodule (gaussRing L f (R i₀).integers) (BB A Fb R f hf htr i₀)) := by
-  letI : ∀ i, Module (gaussRing L f (R i₀).integers) (Fb i) :=
-    fun i => Module.compHom (Fb i) (resW A Fb R f hf htr i₀ i)
-  rintro ⟨b, hb⟩ hker
-  by_cases hb0 : b = 0
-  · subst hb0; exact (zero_mem _)
-  have hres : ∀ i, (R i).residue ⟨b, hb i⟩ = 0 := fun i => congrFun hker i
-  obtain ⟨a, haA, hainv, b', hb', hbeq⟩ :=
-    exists_eq_const_mul_of_residue_eq_zero A Fb R hb hb0 hres
-  obtain ⟨hw, hwm⟩ := constK_mem_maximalIdeal A Fb R f i₀ haA hainv
-  have : (⟨b, hb⟩ : BB A Fb R f hf htr i₀) =
-      (⟨constK L f a, hw⟩ : gaussRing L f (R i₀).integers) • (⟨b', hb'⟩ : BB A Fb R f hf htr i₀) :=
-    Subtype.ext (by rw [Submodule.coe_smul, gaussRing_smul_def, coe_constK]; exact hbeq)
-  rw [this]
-  exact Submodule.smul_mem_smul hwm Submodule.mem_top
 
 include hf htr in
 

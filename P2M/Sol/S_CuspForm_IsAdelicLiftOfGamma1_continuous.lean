@@ -38,10 +38,6 @@ theorem ratArch_mul (g g' : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) :
     LanglandsTunnell.ratArchGL2 (g * g') = LanglandsTunnell.ratArchGL2 g * LanglandsTunnell.ratArchGL2 g' := by
   rw [← ratArchHom_apply, ← ratArchHom_apply, ← ratArchHom_apply, map_mul]
 
-theorem ratArch_inv (g : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) :
-    LanglandsTunnell.ratArchGL2 g⁻¹ = (LanglandsTunnell.ratArchGL2 g)⁻¹ := by
-  rw [← ratArchHom_apply, ← ratArchHom_apply, map_inv]
-
 theorem ratArch_eq_one_of_glArch_eq_one {u : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)} (hu : glArch (𝓞 ℚ) ℚ u = 1) :
     LanglandsTunnell.ratArchGL2 u = 1 := by
   unfold LanglandsTunnell.ratArchGL2
@@ -50,91 +46,6 @@ theorem ratArch_eq_one_of_glArch_eq_one {u : GL (Fin 2) (AdeleRing (𝓞 ℚ) �
 theorem ratArch_finEmbed (u : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
     LanglandsTunnell.ratArchGL2 (AdelicDock.finEmbed (𝓞 ℚ) ℚ u) = 1 :=
   ratArch_eq_one_of_glArch_eq_one (AdelicDock.glArch_finEmbed (𝓞 ℚ) ℚ u)
-
-theorem ratArch_globalPoints (γ : GL (Fin 2) ℚ) :
-    LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ γ) = GeneralLinearGroup.map (Rat.castHom ℝ) γ := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  change ((InfinitePlace.Completion.ringEquivRealOfIsReal (isReal_rat_infinitePlace default)).toRingHom.comp
-      ((archEval ℚ default).comp ((adeleArch (𝓞 ℚ) ℚ).comp (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)))))
-      ((γ : Matrix (Fin 2) (Fin 2) ℚ) i j) = (Rat.castHom ℝ) ((γ : Matrix (Fin 2) (Fin 2) ℚ) i j)
-  rw [eq_ratCast, eq_ratCast]
-
-theorem ratArch_globalPoints_mapGL (ε : SL(2, ℤ)) :
-    LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ (Matrix.SpecialLinearGroup.mapGL ℚ ε)) =
-      (ε : GL (Fin 2) ℝ) := by
-  rw [ratArch_globalPoints]
-  exact Matrix.SpecialLinearGroup.map_mapGL (S := ℚ) (T := ℝ) ε
-
-theorem det_ratArch_globalPoints (γ : GL (Fin 2) ℚ) :
-    ((LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ γ)).det.val : ℝ) =
-      (((GeneralLinearGroup.det γ : ℚˣ) : ℚ) : ℝ) := by
-  rw [ratArch_globalPoints, GeneralLinearGroup.map_det, Units.coe_map, MonoidHom.coe_coe, eq_ratCast]
-
-theorem exists_algebraMap_eq_of_mem_integralFiniteAdeles {R : Type*} [CommRing R] [IsDedekindDomain R]
-    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] {q : K}
-    (hq : algebraMap K (FiniteAdeleRing R K) q ∈ integralFiniteAdeles R K) :
-    ∃ r : R, algebraMap R K r = q := by
-  have h : ∀ v : HeightOneSpectrum R, v.valuation K q ≤ 1 := fun v => by
-    have h1 := hq v
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers,
-      show (algebraMap K (FiniteAdeleRing R K) q) v = ((q : K) : v.adicCompletion K) from rfl,
-      HeightOneSpectrum.valuedAdicCompletion_eq_valuation'] at h1
-    exact h1
-  exact HeightOneSpectrum.mem_integers_of_valuation_le_one K q h
-
-theorem exists_intCast_eq_of_mem_integralFiniteAdeles {q : ℚ}
-    (hq : algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) q ∈ integralFiniteAdeles (𝓞 ℚ) ℚ) :
-    ∃ n : ℤ, (n : ℚ) = q := by
-  obtain ⟨r, hr⟩ := exists_algebraMap_eq_of_mem_integralFiniteAdeles hq
-  exact ⟨Rat.ringOfIntegersEquiv r, by rw [← hr, Rat.ringOfIntegersEquiv_apply_coe]⟩
-
-theorem glFin_globalPoints_apply (γ : GL (Fin 2) ℚ) (i j : Fin 2) :
-    (glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j
-      = algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) ((γ : Matrix (Fin 2) (Fin 2) ℚ) i j) := rfl
-
-theorem exists_mapGL_eq_of_mem_finiteIntegralGL2 {γ : GL (Fin 2) ℚ}
-    (hint : glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ) ∈ finiteIntegralGL2 (𝓞 ℚ) ℚ)
-    (hpos : 0 < ((Matrix.GeneralLinearGroup.det γ : ℚˣ) : ℚ)) :
-    ∃ δ : SL(2, ℤ), Matrix.SpecialLinearGroup.mapGL ℚ δ = γ := by
-  rw [mem_finiteIntegralGL2_iff] at hint
-  obtain ⟨hγ, hγinv⟩ := hint
-  have hγ' : ∀ i j, ∃ n : ℤ, (n : ℚ) = (γ : Matrix (Fin 2) (Fin 2) ℚ) i j := fun i j =>
-    exists_intCast_eq_of_mem_integralFiniteAdeles (by rw [← glFin_globalPoints_apply]; exact hγ i j)
-  have hγinv' : ∀ i j, ∃ n : ℤ, (n : ℚ) = ((γ⁻¹ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) i j :=
-    fun i j => exists_intCast_eq_of_mem_integralFiniteAdeles (by
-      rw [← glFin_globalPoints_apply, map_inv, map_inv]; exact hγinv i j)
-  choose a ha using hγ'
-  choose b hb using hγinv'
-  set A : Matrix (Fin 2) (Fin 2) ℤ := Matrix.of fun i j => a i j with hA
-  set B : Matrix (Fin 2) (Fin 2) ℤ := Matrix.of fun i j => b i j with hB
-  have hAmap : A.map (Int.castRingHom ℚ) = (γ : Matrix (Fin 2) (Fin 2) ℚ) := by
-    ext i j; simp [hA, ha]
-  have hBmap : B.map (Int.castRingHom ℚ) = ((γ⁻¹ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) := by
-    ext i j; simp [hB, hb]
-  have hAB : A * B = 1 := by
-    have hinj : Function.Injective fun M : Matrix (Fin 2) (Fin 2) ℤ => M.map (Int.castRingHom ℚ) :=
-      Matrix.map_injective (f := ⇑(Int.castRingHom ℚ)) Int.cast_injective
-    apply hinj
-    dsimp only
-    rw [Matrix.map_mul, hAmap, hBmap, Matrix.map_one _ (map_zero _) (map_one _),
-      ← Units.val_mul, mul_inv_cancel, Units.val_one]
-  have hdetAB : A.det * B.det = 1 := by rw [← Matrix.det_mul, hAB, Matrix.det_one]
-  have hdetQ : ((A.det : ℤ) : ℚ) = ((Matrix.GeneralLinearGroup.det γ : ℚˣ) : ℚ) := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply, ← hAmap]
-    exact (RingHom.map_det (Int.castRingHom ℚ) A)
-  have hdetA : A.det = 1 := by
-    rcases Int.eq_one_or_neg_one_of_mul_eq_one hdetAB with h1 | h1
-    · exact h1
-    · exfalso
-      rw [← hdetQ, h1] at hpos
-      norm_num at hpos
-  refine ⟨⟨A, hdetA⟩, ?_⟩
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix]
-  change (algebraMap ℤ ℚ) (A i j) = _
-  rw [← hAmap, Matrix.map_apply]
-  rfl
 
 theorem exists_eq_globalPoints_mul_mul_finEmbed_of_mem_finiteLevelOne {M : ℕ} (hM : M ≠ 0)
     (x : AdelicGL2 (𝓞 ℚ) ℚ) :
@@ -160,14 +71,6 @@ theorem exists_eq_globalPoints_mul_mul_finEmbed_of_mem_finiteLevelOne {M : ℕ} 
     group
 
 variable {M : ℕ}
-
-theorem apply_decomp {g : CuspForm (CongruenceSubgroup.Gamma0 M) 2} {φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ}
-    (hφg : g.IsAdelicLiftOf φ) {γ : GL (Fin 2) ℚ} {h : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)}
-    {k : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)} (hh : glFin (𝓞 ℚ) ℚ h = 1)
-    (hpos : LanglandsTunnell.ratArchGL2 h ∈ GLPos (Fin 2) ℝ)
-    (hk : k ∈ finiteLevelOne (𝓞 ℚ) ℚ (AdelicDock.ratLevel M)) :
-    φ (globalPoints (𝓞 ℚ) ℚ γ * h * AdelicDock.finEmbed (𝓞 ℚ) ℚ k) = ((⇑g) ∣[(2 : ℤ)] LanglandsTunnell.ratArchGL2 h) UpperHalfPlane.I := by
-  rw [mul_assoc, hφg.left_inv, hφg.level_inv k hk, hφg.apply_eq h hh hpos]
 
 abbrev archPart (k : 𝔾) : 𝔾 := adelicArchGLIncl ℚ (glArch (𝓞 ℚ) ℚ k)
 
@@ -280,35 +183,6 @@ theorem continuousOn_archV (f : CuspForm (CongruenceSubgroup.Gamma1 M) 2) :
   refine ((hf.comp_continuousOn hsmul).mul ?_).mul ?_
   · exact (hdet.zpow₀ _ fun h => Or.inl (hdet0 h)).continuousOn
   · exact (continuous_denom_I.zpow₀ _ fun h => Or.inl (denom_ne_zero h _)).continuousOn
-
-theorem norm_archV_le [NeZero M] (f : CuspForm (CongruenceSubgroup.Gamma1 M) 2) :
-    ∃ C : ℝ, ∀ h : GL (Fin 2) ℝ, 0 < h.det.val → ‖archV f h‖ ≤ C := by
-  obtain ⟨C, hC⟩ := CuspFormClass.exists_bound (k := 2)
-    (Γ := ((CongruenceSubgroup.Gamma1 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))) f
-  refine ⟨C, fun h hh => ?_⟩
-  have hz := hC (h • UpperHalfPlane.I)
-  have him : (h • UpperHalfPlane.I).im = h.det.val / Complex.normSq (denom h UpperHalfPlane.I) := by
-    rw [im_smul_eq_div_normSq, abs_of_pos hh, UpperHalfPlane.I_im, mul_one]
-  have hd : denom h UpperHalfPlane.I ≠ 0 := denom_ne_zero h UpperHalfPlane.I
-  have hnsq : 0 < Complex.normSq (denom h UpperHalfPlane.I) := Complex.normSq_pos.mpr hd
-  have hnorm : ‖archV f h‖ = ‖f (h • UpperHalfPlane.I)‖ * (h • UpperHalfPlane.I).im := by
-    rw [archV, ModularForm.slash_apply, σ, if_pos hh]
-    simp only [ContinuousAlgEquiv.refl_apply, norm_mul, norm_zpow, Complex.norm_real, Real.norm_eq_abs,
-      abs_of_pos hh]
-    rw [him, Complex.normSq_eq_norm_sq]
-    have hd0 : ‖denom h UpperHalfPlane.I‖ ≠ 0 := norm_ne_zero_iff.mpr hd
-    have hdet' : (h.det.val : ℝ) ≠ 0 := hh.ne'
-    rw [show (2 : ℤ) - 1 = 1 by norm_num]
-    simp only [_root_.zpow_neg, zpow_one]
-    field_simp
-  rw [hnorm]
-  have himpos : 0 < (h • UpperHalfPlane.I).im := (h • UpperHalfPlane.I).im_pos
-  calc ‖f (h • UpperHalfPlane.I)‖ * (h • UpperHalfPlane.I).im
-      ≤ C / (h • UpperHalfPlane.I).im ^ ((2 : ℤ) / 2 : ℝ) * (h • UpperHalfPlane.I).im := by
-        gcongr
-    _ = C := by
-        rw [show ((2 : ℤ) / 2 : ℝ) = ((1 : ℕ) : ℝ) by norm_num, Real.rpow_natCast, pow_one]
-        field_simp
 
 end Ws41.Lift134
 

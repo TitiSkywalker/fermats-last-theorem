@@ -278,36 +278,6 @@ theorem gamma_inv_eq_conj (u : Kˣ) (z : (AdeleRing (𝓞 K) K)ˣ) :
     simp [AutomorphicForm.centralScalar, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal_apply,
       adelicWeyl_val_apply, Units.coe_map, MonoidHom.coe_coe, mul_assoc, hu1]
 
-theorem glArch_gamma_apply (u : Kˣ) (z : (AdeleRing (𝓞 K) K)ˣ) (i j : Fin 2) :
-    ((AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.centralScalar (𝓞 K) K z * diagUnits2
-        (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1) : GL (Fin 2) (InfiniteAdeleRing K)) :
-        Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j =
-      ((!![(z : AdeleRing (𝓞 K) K) * algebraMap K (AdeleRing (𝓞 K) K) (u : K), 0; 0, (z : AdeleRing (𝓞 K) K)] :
-        Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).1 := by
-  rw [AdelicLevel.glArch_apply, val_centralScalar_mul_diagUnits2]
-  simp [Units.coe_map, MonoidHom.coe_coe]
-
-theorem isRegularSemisimple_glArch_gamma (u : Kˣ) (hu : (u : K) ≠ 1) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    AutomorphicForm.IsRegularSemisimple (AdelicLevel.glArch (𝓞 K) K
-      (AutomorphicForm.centralScalar (𝓞 K) K z * diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1)) := by
-  unfold AutomorphicForm.IsRegularSemisimple
-  rw [Matrix.trace_fin_two, Matrix.det_fin_two]
-  simp only [glArch_gamma_apply, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.empty_val', Matrix.cons_val_fin_one]
-  have h0 : ((0 : AdeleRing (𝓞 K) K).1) = 0 := rfl
-  rw [h0, mul_zero, sub_zero]
-  have key : IsUnit (((z : AdeleRing (𝓞 K) K) * algebraMap K (AdeleRing (𝓞 K) K) (u : K)).1 - ((z : AdeleRing (𝓞 K) K)).1) := by
-    have h1 : ((z : AdeleRing (𝓞 K) K) * algebraMap K (AdeleRing (𝓞 K) K) (u : K)).1 - ((z : AdeleRing (𝓞 K) K)).1 =
-        AdelicLevel.adeleArch (𝓞 K) K ((z : AdeleRing (𝓞 K) K) * (algebraMap K (AdeleRing (𝓞 K) K) ((u : K) - 1))) := by
-      rw [map_sub, map_one, mul_sub, mul_one]; rfl
-    rw [h1]
-    exact (z.isUnit.mul (((isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr hu)).map _))).map _
-  have : (((z : AdeleRing (𝓞 K) K) * algebraMap K (AdeleRing (𝓞 K) K) (u : K)).1 + ((z : AdeleRing (𝓞 K) K)).1) ^ 2 -
-      4 * (((z : AdeleRing (𝓞 K) K) * algebraMap K (AdeleRing (𝓞 K) K) (u : K)).1 * ((z : AdeleRing (𝓞 K) K)).1) =
-      (((z : AdeleRing (𝓞 K) K) * algebraMap K (AdeleRing (𝓞 K) K) (u : K)).1 - ((z : AdeleRing (𝓞 K) K)).1) ^ 2 := by ring
-  rw [this]
-  exact key.pow 2
-
 theorem finComponent_gamma_apply (u : Kˣ) (z : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) (i j : Fin 2) :
     ((AdelicLevel.finComponent (𝓞 K) K v (AdelicLevel.glFin (𝓞 K) K
       (AutomorphicForm.centralScalar (𝓞 K) K z * diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1)) :
@@ -556,26 +526,6 @@ end Weyl
 p2m_reactivate "P2MW.S_AutomorphicForm_twisted_window_values_inv_mul_unitsMap_eq_of_ne_one_of_prime.TwA"
 
 section T3
-
-theorem isNormOf_conj (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] [Algebra K A]
-    (σ : L ≃ₐ[K] L) (g γ : GL (Fin 2) A) (δ : GL (Fin 2) (L ⊗[K] A))
-    (h : AutomorphicForm.IsNormOf K L A σ γ δ) : AutomorphicForm.IsNormOf K L A σ (g * γ * g⁻¹) δ := by
-  obtain ⟨y, hy⟩ := h
-  refine ⟨y * (AutomorphicForm.toTensorGL K L A g)⁻¹, ?_⟩
-  unfold AutomorphicForm.IsNormConjugator at hy ⊢
-  rw [map_mul, map_mul, map_inv, hy, mul_inv_rev, inv_inv]
-  group
-
-theorem exists_isNormOf_conj_iff (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] [Algebra K A]
-    (σ : L ≃ₐ[K] L) (g γ : GL (Fin 2) A) :
-    (∃ δ, AutomorphicForm.IsNormOf K L A σ (g * γ * g⁻¹) δ) ↔ (∃ δ, AutomorphicForm.IsNormOf K L A σ γ δ) := by
-  constructor
-  · rintro ⟨δ, h⟩
-    refine ⟨δ, ?_⟩
-    have := isNormOf_conj K L A σ g⁻¹ _ δ h
-    simpa [mul_assoc] using this
-  · rintro ⟨δ, h⟩
-    exact ⟨δ, isNormOf_conj K L A σ g γ δ h⟩
 
 end T3
 p2m_reactivate "P2MW.S_AutomorphicForm_twisted_window_values_inv_mul_unitsMap_eq_of_ne_one_of_prime.TwA"

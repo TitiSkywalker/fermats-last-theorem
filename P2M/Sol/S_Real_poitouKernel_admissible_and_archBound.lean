@@ -184,11 +184,6 @@ open FLT.Gapsw80T21D2SubDecompWire
 open FLT.Gapsw80T22AdmissibilityStripGapProbe
 p2m_open "Complex P2MW.S_Real_poitouKernel_admissible_and_archBound.Complex"
 
-def gapsw80_t23_OdlyzkoAdmissibleKernelStrip (F : ℝ → ℝ) : Prop :=
-  Differentiable ℝ F ∧ (∀ x : ℝ, F (-x) = F x) ∧ F 0 = 1 ∧ (∀ x : ℝ, 0 ≤ F x) ∧
-    (∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧ ∀ x : ℝ, |F x| ≤ c * Real.exp (-(1 / 2 + ε) * |x|)) ∧
-    ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 → 0 ≤ gapsw80_t21_zeroKernelTransform F ρ
-
 end FLT.Gapsw80T23OdlyzkoKernelStripRemint
 
 end
@@ -215,14 +210,6 @@ open FLT.Gapsw80T67D2bpPrimeSumFalseprobeRemint
 open FLT.Gapsw80T68D2bppExplicitFormulaSubDecomp
 p2m_open "NumberField P2MW.S_Real_poitouKernel_admissible_and_archBound.NumberField NumberField.InfinitePlace P2MW.S_Real_poitouKernel_admissible_and_archBound.NumberField.InfinitePlace Module P2MW.S_Real_poitouKernel_admissible_and_archBound.Module Complex P2MW.S_Real_poitouKernel_admissible_and_archBound.Complex MeasureTheory P2MW.S_Real_poitouKernel_admissible_and_archBound.MeasureTheory"
 
-def gapsw80_t69_KernelC2Decay (F : ℝ → ℝ) : Prop :=
-  ContDiff ℝ 2 F ∧
-    (∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧ ∀ k : Fin 3, ∀ x : ℝ,
-      |iteratedDeriv k F x| ≤ c * Real.exp (-(1 / 2 + ε) * |x|))
-
-def gapsw80_t69_OdlyzkoAdmissibleKernelStripC2 (F : ℝ → ℝ) : Prop :=
-  gapsw80_t23_OdlyzkoAdmissibleKernelStrip F ∧ gapsw80_t69_KernelC2Decay F
-
 end FLT.Gapsw80T69AdmC2RemintZktSummable
 
 end
@@ -248,11 +235,6 @@ open FLT.Gapsw80T70D2bpppZeroSideEvalSubDecomp
 open FLT.Gapsw80T71D2bpppbAnalyticContinuationProof
 open FLT.Gapsw80T73B4ppppFalseprobeMarcRemint
 p2m_open "NumberField P2MW.S_Real_poitouKernel_admissible_and_archBound.NumberField Module P2MW.S_Real_poitouKernel_admissible_and_archBound.Module"
-
-def gapsw80_t74_BourbakiFloorAtTwentyFourMarc : Prop :=
-  ∃ F : ℝ → ℝ, gapsw80_t69_OdlyzkoAdmissibleKernelStripC2 F ∧
-    (24 : ℝ) * Real.log (9805 / 1000)
-      ≤ gapsw80_t18_archTermDerived F 24 + 24 * Real.log 2
 
 end FLT.Gapsw80T74B4vFloor24SubDecomp
 
@@ -715,21 +697,6 @@ theorem gapsw80_t75_bourbakiArchDerivedLowerBound_iff :
 def gapsw80_t75_BourbakiStripPositivity : Prop :=
   ∀ ρ : ℂ, 0 < ρ.re → ρ.re < 1 →
     0 ≤ gapsw80_t21_zeroKernelTransform gapsw80_t75_bourbakiKernel ρ
-
-set_option maxHeartbeats 6400000 in
-
-theorem gapsw80_t75_B4vi_of_B4via_B4vib
-    (ha : gapsw80_t75_BourbakiArchDerivedLowerBound)
-    (hb : gapsw80_t75_BourbakiStripPositivity) :
-    gapsw80_t74_BourbakiFloorAtTwentyFourMarc :=
-  ⟨gapsw80_t75_bourbakiKernel,
-    ⟨⟨gapsw80_t75_bourbakiKernel_differentiable,
-      gapsw80_t75_bourbakiKernel_even,
-      gapsw80_t75_bourbakiKernel_zero,
-      gapsw80_t75_bourbakiKernel_nonneg,
-      gapsw80_t75_bourbakiKernel_decay, hb⟩,
-     gapsw80_t75_bourbakiKernel_contDiff,
-     gapsw80_t75_bourbakiKernel_iterDeriv_decay⟩, ha⟩
 
 end FLT.Gapsw80T75BourbakiKernelDef
 

@@ -41,9 +41,6 @@ def uniZ (t : ℤ) : GL (Fin 2) A where
 theorem uniZ_coe_apply (t : ℤ) (i j : Fin 2) :
     ((uniZ A t : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j = ((U t i j : ℤ) : A) := rfl
 
-theorem uniZ_inv_coe_apply (t : ℤ) (i j : Fin 2) :
-    (((uniZ A t)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j = ((U (-t) i j : ℤ) : A) := rfl
-
 theorem coe_uniZ (t : ℤ) :
     ((uniZ A t : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) = (Int.castRingHom A).mapMatrix (U t) := rfl
 

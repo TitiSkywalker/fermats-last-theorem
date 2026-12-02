@@ -228,18 +228,6 @@ theorem kw_ev_factor (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_l
       x.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (projModelAffineOpenCoverCR R W.toProjective).openCover.f i :=
   (WeierstrassProjModel.exists_pointEval W F hΔF).1 x
 
-theorem kw_ev_rechart (hΔF : algebraMap R F W.Δ ≠ 0) (x : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective)) (i : Fin 3)
-    (ψ : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
-        (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
-          (MvPolynomial.X i : MvPolynomial (Fin 3) R)) →ₐ[R] F)
-    (hfac : x.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (projModelAffineOpenCoverCR R W.toProjective).openCover.f i)
-    (k : Fin 3) (hk : kw_lrApt_chartEval W F i ψ k ≠ 0) :
-    ∃ ψ' : HomogeneousLocalization.Away (projModelGradingCR W.toProjective)
-        (Ideal.Quotient.mk (projModelHomogeneousIdealCR W.toProjective).toIdeal
-          (MvPolynomial.X k : MvPolynomial (Fin 3) R)) →ₐ[R] F,
-      x.1 = Spec.map (CommRingCat.ofHom ψ'.toRingHom) ≫ (projModelAffineOpenCoverCR R W.toProjective).openCover.f k :=
-  (WeierstrassProjModel.exists_pointEval W F hΔF).2.1 x i ψ hfac k hk
-
 theorem kw_ev_map_mul (hΔF : algebraMap R F W.Δ ≠ 0)
     (hcov : KwLRSixUCoverage W) (hcompat : KwLRPerChartCompat W) (houter : KwLROuterCompat W)
     (x y : SchemeHomOver (kw_lrAptb_tF (R := R) F) (projModelStrCR W.toProjective))

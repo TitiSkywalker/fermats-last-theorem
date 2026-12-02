@@ -319,16 +319,7 @@ lemma const (a : ℂ) : Hol fun _ => a := differentiableOn_const a
 
 lemma add (hF : Hol F) (hG : Hol G) : Hol (F + G) := DifferentiableOn.add hF hG
 
-lemma neg (hF : Hol F) : Hol (-F) := DifferentiableOn.neg hF
-
 lemma mul (hF : Hol F) (hG : Hol G) : Hol (F * G) := DifferentiableOn.mul hF hG
-
-lemma pow (hF : Hol F) (n : ℕ) : Hol (F ^ n) := DifferentiableOn.pow hF n
-
-lemma smul (a : ℂ) (hF : Hol F) : Hol (fun τ => a * F τ) := DifferentiableOn.const_mul hF a
-
-lemma congr {F' : ℍ → ℂ} (hF : Hol F) (h : ∀ τ, F τ = F' τ) : Hol F' :=
-  DifferentiableOn.congr hF fun z _ => by simp [Function.comp, h]
 
 lemma of_mdifferentiable (hF : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) F) : Hol F :=
   UpperHalfPlane.mdifferentiable_iff.1 hF
@@ -392,9 +383,6 @@ variable {A B : LaurentSeries ℂ} {F G : ℍ → ℂ}
 
 lemma add (hA : RealL A F) (hB : RealL B G) : RealL (A + B) (F + G) := fun τ => by
   simpa [add_mul] using (hA τ).add (hB τ)
-
-lemma neg (hA : RealL A F) : RealL (-A) (-F) := fun τ => by
-  simpa [neg_mul] using (hA τ).neg
 
 lemma mul (hA : RealL A F) (hB : RealL B G) : RealL (A * B) (F * G) := fun τ =>
   ModularCurve.hasSum_qParam_mul_laurent 1 one_pos A B F G hA hB τ

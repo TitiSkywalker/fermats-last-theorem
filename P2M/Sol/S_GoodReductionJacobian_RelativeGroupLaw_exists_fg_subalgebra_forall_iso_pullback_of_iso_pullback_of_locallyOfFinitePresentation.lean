@@ -112,11 +112,6 @@ variable (f b)
 
 @[reassoc] theorem p₁_fb : p₁ f b ≫ fb f b = pullback.snd _ _ := p₁_snd f b
 @[reassoc] theorem p₂_fb : p₂ f b ≫ fb f b = pullback.snd _ _ := p₂_snd f b
-theorem p₁_fb_eq_p₂_fb : p₁ f b ≫ fb f b = p₂ f b ≫ fb f b := by rw [p₁_fb, p₂_fb]
-
-theorem pair_p₁_p₂ : pair (p₁ f b) (p₂ f b) (p₁_fb_eq_p₂_fb f b) = 𝟙 _ :=
-  hom_ext₂ (by rw [pair_p₁, Category.id_comp]) (by rw [pair_p₂, Category.id_comp])
-
 variable {f b}
 
 @[reassoc] theorem comp_pair {T T' : Scheme.{u}} (k : T' ⟶ T) (x y : T ⟶ Yb f b) (h : x ≫ fb f b = y ≫ fb f b) :
@@ -201,11 +196,6 @@ theorem hom_ext₃ {T : Scheme.{u}} {k k' : T ⟶ Q₃ f b} (h₁ : k ≫ q₁�
 
 variable (f b)
 
-theorem triple_universal :
-    triple (q₁₂ f b ≫ p₁ f b) (q₁₂ f b ≫ p₂ f b) (q₃ f b) (by rw [q₁₂_p₁_fb, q₁₂_p₂_fb]) (by rw [q₁₂_p₁_fb, q₃_fb]) = 𝟙 _ :=
-  hom_ext₃ (by rw [triple_q₁₂, Category.id_comp]; exact hom_ext₂ (by rw [pair_p₁]) (by rw [pair_p₂]))
-    (by rw [triple_q₃, Category.id_comp])
-
 variable {f b}
 
 @[reassoc] theorem comp_triple {T T' : Scheme.{u}} (k : T' ⟶ T) (x y z : T ⟶ Yb f b) (hxy : x ≫ fb f b = y ≫ fb f b)
@@ -255,15 +245,6 @@ theorem pair_tW {T : Scheme.{u}} (x y : T ⟶ Yb f b₂) (h : x ≫ fb f b₂ = 
     pair (x ≫ tW f b₁ b₂ u hu) (y ≫ tW f b₁ b₂ u hu) (by rw [Category.assoc, Category.assoc, tW_fb, reassoc_of% h]) =
       pair x y h ≫ tW (w₂ f) b₁ b₂ u hu :=
   hom_ext₂ (by rw [pair_p₁, Category.assoc, tW_p₁, pair_p₁_assoc]) (by rw [pair_p₂, Category.assoc, tW_p₂, pair_p₂_assoc])
-
-theorem triple_tW {T : Scheme.{u}} (x y z : T ⟶ Yb f b₂) (hxy : x ≫ fb f b₂ = y ≫ fb f b₂)
-    (hxz : x ≫ fb f b₂ = z ≫ fb f b₂) :
-    triple (x ≫ tW f b₁ b₂ u hu) (y ≫ tW f b₁ b₂ u hu) (z ≫ tW f b₁ b₂ u hu)
-        (by rw [Category.assoc, Category.assoc, tW_fb, reassoc_of% hxy])
-        (by rw [Category.assoc, Category.assoc, tW_fb, reassoc_of% hxz]) =
-      triple x y z hxy hxz ≫ tW (w₃ f) b₁ b₂ u hu :=
-  hom_ext₃ (by rw [triple_q₁₂, pair_tW, Category.assoc, tW_q₁₂, triple_q₁₂_assoc])
-    (by rw [triple_q₃, Category.assoc, tW_q₃, triple_q₃_assoc])
 
 end Trans
 
@@ -333,25 +314,6 @@ theorem mul_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x y : Sch
   rw [hx, hy] at h
   rw [← h]
   rfl
-
-theorem one_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) : (L.one t).1 = t ≫ (ofLaw L).e := by
-  have h := L.one_natural (𝟙 _) t t (Category.comp_id t)
-  rw [← h]
-  rfl
-
-theorem inv_val {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x : SchemeHomOver t (fb f b)) :
-    (L.inv t x).1 = x.1 ≫ (ofLaw L).ι := by
-  letI := L.pointGroup t
-  have hx : schemeHomOverComp x.1 x.2 (Pid f b) = x := Subtype.ext (Category.comp_id _)
-  have hmul : L.mul t (schemeHomOverComp x.1 x.2 (L.inv (fb f b) (Pid f b))) x = L.one t := by
-    have h0 : L.mul t (schemeHomOverComp x.1 x.2 (L.inv (fb f b) (Pid f b))) (schemeHomOverComp x.1 x.2 (Pid f b)) =
-        L.one t := by
-      rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
-    rwa [hx] at h0
-  have hinv : x⁻¹ = schemeHomOverComp x.1 x.2 (L.inv (fb f b) (Pid f b)) := inv_eq_of_mul_eq_one_left hmul
-  exact congrArg Subtype.val hinv
-
-theorem pair_P₁_P₂ : pair (P₁ f b).1 (P₂ f b).1 (mul_fb_eq (P₁ f b) (P₂ f b)) = 𝟙 _ := pair_p₁_p₂ f b
 
 end OfLaw
 
@@ -425,10 +387,6 @@ theorem uT_bT {T₁ T₂ : Subalgebra A₀ A} (h : T₁ ≤ T₂) : uT h ≫ bT 
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
 
-theorem uA_uT {T₁ T₂ : Subalgebra A₀ A} (h : T₁ ≤ T₂) : uA T₂ ≫ uT h = uA T₁ := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  congr 2
-
 theorem tW_snd_val {W : Scheme.{u}} (w : W ⟶ Spec (CommRingCat.of A₀)) (T : Subalgebra A₀ A) :
     tW w (bT T) (bA A₀ A) (uA T) (uA_bT T) ≫ pullback.snd w (bT T) =
       pullback.snd w (bA A₀ A) ≫ Spec.map (CommRingCat.ofHom T.val.toRingHom) :=
@@ -447,10 +405,6 @@ theorem flat_fg (hT : T.FG) (hT' : T'.FG) : (flat T T').FG := by
   haveI : Algebra.FiniteType A₀ ↥T' := Algebra.FiniteType.trans (S := ↥T) inferInstance inferInstance
   exact this
 
-theorem subset_flat {s : Set A} (h : s ⊆ T') : s ⊆ flat T T' := h
-
-theorem flat_mono {T'' : Subalgebra ↥T A} (h : T' ≤ T'') : flat T T' ≤ flat T T'' := fun _ hx => h hx
-
 def flatHom : ↥T' →+* ↥(flat T T') where
   toFun x := ⟨x.1, x.2⟩
   map_one' := rfl
@@ -466,14 +420,6 @@ theorem uF_comp {T₂ : Subalgebra A₀ A} (h : flat T T' ≤ T₂) (h' : T ≤ 
     uF T T' h ≫ Spec.map (CommRingCat.ofHom (algebraMap ↥T ↥T')) = uT h' := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
   congr 2
-
-omit [Algebra A₀ A] in
-theorem exists_finset_of_fg {R : Type u} [CommRing R] [Algebra R A] {U : Subalgebra R A} (hU : U.FG) :
-    ∃ t : Finset A, (↑t : Set A) ⊆ U ∧ ∀ U' : Subalgebra R A, (↑t : Set A) ⊆ U' → U ≤ U' := by
-  obtain ⟨t, ht⟩ := hU
-  refine ⟨t, ?_, fun U' h => ?_⟩
-  · rw [← ht]; exact Algebra.subset_adjoin
-  · rw [← ht]; exact Algebra.adjoin_le h
 
 variable {T} {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A₀)) [LocallyOfFinitePresentation f]
   {W : Scheme.{u}} (w : W ⟶ Spec (CommRingCat.of A₀)) [QuasiCompact w]

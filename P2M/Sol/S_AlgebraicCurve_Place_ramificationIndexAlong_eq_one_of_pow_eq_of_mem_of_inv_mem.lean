@@ -33,10 +33,6 @@ theorem ne_top_of_mem_nonunits (A : ValuationSubring K) {x : K} (hx : x ∈ A.no
   · exact hx0 hx
   · apply hx; rw [h]; trivial
 
-theorem mem_nonunits_of_mem_of_not_isUnit (A : ValuationSubring K) {x : K} (hx : x ∈ A) (h : ¬ IsUnit (⟨x, hx⟩ : A)) :
-    x ∈ A.nonunits :=
-  ValuationSubring.coe_mem_nonunits_iff.mpr h
-
 theorem nonunits_mul_mem (A : ValuationSubring K) {x y : K} (hx : x ∈ A.nonunits) (hy : y ∈ A) : x * y ∈ A.nonunits := by
   have hxA : x ∈ A := A.nonunits_le hx
   have h1 : (⟨x, hxA⟩ : A) ∈ IsLocalRing.maximalIdeal A := ValuationSubring.coe_mem_nonunits_iff.mp hx

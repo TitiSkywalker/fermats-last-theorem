@@ -47,9 +47,6 @@ def pairT (m : ℕ) : (Tot A m × Tot B m) →ₗ[R] Tot (prodDC A B) m :=
 
 theorem fstT_apply (m : ℕ) (c : Tot (prodDC A B) m) (i : Diag m) : fstT A B m c i = (c i).1 := rfl
 theorem sndT_apply (m : ℕ) (c : Tot (prodDC A B) m) (i : Diag m) : sndT A B m c i = (c i).2 := rfl
-theorem pairT_apply (m : ℕ) (a : Tot A m) (b : Tot B m) (i : Diag m) :
-    pairT A B m (a, b) i = (a i, b i) := rfl
-
 theorem pairT_fstT_sndT (m : ℕ) (c : Tot (prodDC A B) m) : pairT A B m (fstT A B m c, sndT A B m c) = c := rfl
 theorem fstT_pairT (m : ℕ) (a : Tot A m) (b : Tot B m) : fstT A B m (pairT A B m (a, b)) = a := rfl
 theorem sndT_pairT (m : ℕ) (a : Tot A m) (b : Tot B m) : sndT A B m (pairT A B m (a, b)) = b := rfl

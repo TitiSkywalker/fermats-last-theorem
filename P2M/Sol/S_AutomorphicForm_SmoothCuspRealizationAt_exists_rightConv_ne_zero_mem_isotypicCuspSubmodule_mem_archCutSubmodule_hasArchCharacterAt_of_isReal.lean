@@ -486,11 +486,6 @@ theorem IsSep.mul {u v : E → ℝ} (hu : IsSep L u) (hv : IsSep L v) : IsSep L 
   simp only [Equiv.symm_apply_apply]
   refine Finset.sum_congr rfl fun k _ => by ring
 
-omit [FiniteDimensional ℝ E] in
-theorem IsSep.smul {u : E → ℝ} (c : ℝ) (hu : IsSep L u) : IsSep L (c • u) := by
-  have : c • u = (fun _ => c) * u := by funext x; simp
-  rw [this]; exact (IsSep.const c).mul hu
-
 theorem IsSep.linear (hL : ∀ v : E, Continuous fun θ => L θ v) (ℓ : E →ₗ[ℝ] ℝ) : IsSep L ℓ := by
   let b := Module.finBasis ℝ E
   refine ⟨Module.finrank ℝ E, fun j θ => ℓ (L θ (b j)), fun j M => b.coord j M,
@@ -501,19 +496,6 @@ theorem IsSep.linear (hL : ∀ v : E, Continuous fun θ => L θ v) (ℓ : E →�
   refine Finset.sum_congr rfl fun j _ => ?_
   simp only [map_smul, smul_eq_mul, Module.Basis.coord_apply]
   ring
-
-def polyAlg' (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E] : Subalgebra ℝ (E → ℝ) :=
-  Algebra.adjoin ℝ (Set.range fun ℓ : E →ₗ[ℝ] ℝ => (ℓ : E → ℝ))
-
-theorem isSep_of_mem_polyAlg' (hL : ∀ v : E, Continuous fun θ => L θ v) {u : E → ℝ} (hu : u ∈ polyAlg' E) :
-    IsSep L u := by
-  refine Algebra.adjoin_induction (hx := hu) ?_ ?_ ?_ ?_
-  · rintro _ ⟨ℓ, rfl⟩; exact IsSep.linear hL ℓ
-  · intro c
-    have : (algebraMap ℝ (E → ℝ) c) = fun _ => c := by funext x; simp
-    rw [this]; exact IsSep.const c
-  · intro u v _ _ hu hv; exact hu.add hv
-  · intro u v _ _ hu hv; exact hu.mul hv
 
 theorem IsSep.contDiff_average {u : E → ℝ} (hu : IsSep L u) (c : ℝ → ℂ) (hc : Continuous c) (a b : ℝ) :
     ∃ G : E → ℂ, ContDiff ℝ (⊤ : ℕ∞) G ∧ ∀ M, (∫ θ in a..b, c θ * (u (L θ M) : ℂ)) = G M := by
@@ -689,16 +671,6 @@ theorem rowIsometrySubgroup₀Map_rotAt {w : InfinitePlace F} (hw : w.IsReal)
   exact RingEquiv.apply_symm_apply _ _
 
 omit [NumberField F] in
-
-theorem map_rotGL_eq_rotAt {w : InfinitePlace F} (hw : w.IsReal)
-    (he : ∀ x : ℝ, ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖) (θ : ℝ) :
-    Matrix.GeneralLinearGroup.map (ringEquivRealOfIsReal hw).symm.toRingHom (rotGL θ) =
-      ((rotAt F hw he θ : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) := by
-  apply Units.ext
-  ext i j
-  rfl
-
-omit [NumberField F] in
 theorem rotAt_coe_apply {w : InfinitePlace F} (hw : w.IsReal)
     (he : ∀ x : ℝ, ‖(ringEquivRealOfIsReal hw).symm x‖ = ‖x‖) (θ : ℝ) (i j : Fin 2) :
     (((rotAt F hw he θ : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) :
@@ -825,90 +797,11 @@ theorem continuous_archRot (w : InfinitePlace F) (hw : w.IsReal) :
   rw [this]
   exact (continuous_archRot_val w hw).comp continuous_neg
 
-theorem det_archRot (w : InfinitePlace F) (hw : w.IsReal) (θ : ℝ) :
-    Matrix.GeneralLinearGroup.det (archRot w hw θ) = 1 := by
-  apply Units.ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, Units.val_one, Matrix.det_fin_two]
-  simp only [archRot, adelicArchGLInclAt_coe_apply]
-  refine Prod.ext ?_ ?_
-  · show (fun v : InfinitePlace F => _) = (1 : InfiniteAdeleRing F)
-    funext v
-    show (Function.update (1 : ∀ v : InfinitePlace F, Matrix (Fin 2) (Fin 2) v.Completion) w _ v) 0 0 *
-        (Function.update (1 : ∀ v : InfinitePlace F, Matrix (Fin 2) (Fin 2) v.Completion) w _ v) 1 1 -
-      (Function.update (1 : ∀ v : InfinitePlace F, Matrix (Fin 2) (Fin 2) v.Completion) w _ v) 0 1 *
-        (Function.update (1 : ∀ v : InfinitePlace F, Matrix (Fin 2) (Fin 2) v.Completion) w _ v) 1 0 = 1
-    by_cases hv : v = w
-    · subst hv
-      simp only [Function.update_self, rotAt_coe_apply, ← map_mul, ← map_sub]
-      rw [← (ringEquivRealOfIsReal hw).symm.map_one]
-      congr 1
-      have := det_rotMat θ
-      rw [Matrix.det_fin_two] at this
-      exact this
-    · simp [Function.update_of_ne hv]
-  · show (1 : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) 0 0 *
-        (1 : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) 1 1 -
-      (1 : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) 0 1 *
-        (1 : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) 1 0 =
-      (1 : IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)
-    simp
-
 end Adelic
 
 section Commute
 
 variable {F : Type} [Field F] [NumberField F]
-
-theorem glArch_adelicArchGLInclAt (w : InfinitePlace F) (k : GL (Fin 2) w.Completion) :
-    glFin (𝓞 F) F (adelicArchGLInclAt F w k) = 1 := by
-  apply Units.ext; ext i j; rfl
-
-theorem AdeleRing.fst_add (a b : AdeleRing (𝓞 F) F) : (a + b).1 = a.1 + b.1 := rfl
-theorem AdeleRing.fst_mul (a b : AdeleRing (𝓞 F) F) : (a * b).1 = a.1 * b.1 := rfl
-theorem AdeleRing.snd_add (a b : AdeleRing (𝓞 F) F) : (a + b).2 = a.2 + b.2 := rfl
-theorem AdeleRing.snd_mul (a b : AdeleRing (𝓞 F) F) : (a * b).2 = a.2 * b.2 := rfl
-
-theorem commute_of_glArch_eq_one_of_glFin_eq_one {a b : AdelicGL2 (𝓞 F) F}
-    (ha : glArch (𝓞 F) F a = 1) (hb : glFin (𝓞 F) F b = 1) : a * b = b * a := by
-  have ha' : ∀ i j : Fin 2, ((a : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).1 =
-      (1 : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j := fun i j => by
-    have := congrArg (fun m : GL (Fin 2) (InfiniteAdeleRing F) =>
-      (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j) ha
-    exact this
-  have hb' : ∀ i j : Fin 2, ((b : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).2 =
-      (1 : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) i j := fun i j => by
-    have := congrArg (fun m : GL (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F) =>
-      (m : Matrix (Fin 2) (Fin 2) (IsDedekindDomain.FiniteAdeleRing (𝓞 F) F)) i j) hb
-    exact this
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul]
-  ext i j
-  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two]
-  obtain rfl | rfl : i = 0 ∨ i = 1 := by fin_cases i <;> simp
-  all_goals obtain rfl | rfl : j = 0 ∨ j = 1 := by fin_cases j <;> simp
-  all_goals
-    refine Prod.ext ?_ ?_
-    · rw [AdeleRing.fst_add, AdeleRing.fst_add, AdeleRing.fst_mul, AdeleRing.fst_mul,
-        AdeleRing.fst_mul, AdeleRing.fst_mul]
-      simp only [ha']
-      simp
-    · rw [AdeleRing.snd_add, AdeleRing.snd_add, AdeleRing.snd_mul, AdeleRing.snd_mul,
-        AdeleRing.snd_mul, AdeleRing.snd_mul]
-      simp only [hb']
-      simp
-
-theorem glArch_eq_one_of_mem_finiteAdelicGL2Subgroup {u : AdelicGL2 (𝓞 F) F}
-    (hu : u ∈ finiteAdelicGL2Subgroup F) : glArch (𝓞 F) F u = 1 := hu
-
-theorem heckeGen_mem_finiteAdelicGL2Subgroup (v : IsDedekindDomain.HeightOneSpectrum (𝓞 F)) :
-    heckeGen (𝓞 F) F v ∈ finiteAdelicGL2Subgroup F := by
-  show glArch (𝓞 F) F (heckeGen (𝓞 F) F v) = 1
-  apply Units.ext
-  rw [Units.val_one]
-  ext i j
-  rw [glArch_apply]
-  unfold heckeGen
-  exact heckeGenAt_fst (uniformizerUnit F v) i j
 
 end Commute
 
@@ -973,58 +866,6 @@ theorem hasArchCharacterAt₀_Pn (n : ℤ) (ψ : AdelicGL2 (𝓞 F) F → ℂ) :
         have := hP.intervalIntegral_add_eq α 0
         rw [zero_add] at this
         exact this
-
-theorem continuous_Pn (n : ℤ) {ψ : AdelicGL2 (𝓞 F) F → ℂ} (hψ : Continuous ψ) :
-    Continuous (Pn w hw n ψ) := by
-  unfold Pn
-  apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-  exact ((continuous_expChar n).comp continuous_snd).mul
-    (hψ.comp (continuous_fst.mul ((continuous_archRot w hw).comp continuous_snd)))
-
-theorem Pn_mul_left_of_forall (n : ℤ) {ψ : AdelicGL2 (𝓞 F) F → ℂ} {a : AdelicGL2 (𝓞 F) F}
-    (h : ∀ x, ψ (a * x) = ψ x) (g : AdelicGL2 (𝓞 F) F) :
-    Pn w hw n ψ (a * g) = Pn w hw n ψ g := by
-  simp only [Pn_apply, mul_assoc, h]
-
-theorem Pn_mul_left_of_forall_mul (n : ℤ) {ψ : AdelicGL2 (𝓞 F) F → ℂ} {a : AdelicGL2 (𝓞 F) F}
-    {c : ℂ} (h : ∀ x, ψ (a * x) = c * ψ x) (g : AdelicGL2 (𝓞 F) F) :
-    Pn w hw n ψ (a * g) = c * Pn w hw n ψ g := by
-  simp only [Pn_apply, mul_assoc, h]
-  rw [← intervalIntegral.integral_const_mul]
-  apply intervalIntegral.integral_congr
-  intro θ _
-  simp only
-  ring
-
-theorem Pn_mul_right_of_glArch_eq_one (n : ℤ) {ψ : AdelicGL2 (𝓞 F) F → ℂ} {u : AdelicGL2 (𝓞 F) F}
-    (hu : glArch (𝓞 F) F u = 1) (h : ∀ x, ψ (x * u) = ψ x) (g : AdelicGL2 (𝓞 F) F) :
-    Pn w hw n ψ (g * u) = Pn w hw n ψ g := by
-  simp only [Pn_apply]
-  apply intervalIntegral.integral_congr
-  intro θ _
-  simp only
-  rw [mul_assoc g u (archRot w hw θ), commute_of_glArch_eq_one_of_glFin_eq_one hu (glFin_archRot w hw θ),
-    ← mul_assoc g, h]
-
-theorem sum_Pn_mul_right (n : ℤ) {ψ : AdelicGL2 (𝓞 F) F → ℂ} (hψ : Continuous ψ)
-    {m : ℕ} (reps : Fin m → AdelicGL2 (𝓞 F) F) (hreps : ∀ i, glArch (𝓞 F) F (reps i) = 1)
-    (g : AdelicGL2 (𝓞 F) F) :
-    ∑ i, Pn w hw n ψ (g * reps i) =
-      ∫ θ in (0 : ℝ)..2 * Real.pi,
-        Complex.exp (-(Complex.I * n * θ)) * ∑ i, ψ (g * archRot w hw θ * reps i) := by
-  simp only [Pn_apply]
-  rw [← intervalIntegral.integral_finsetSum]
-  · apply intervalIntegral.integral_congr
-    intro θ _
-    simp only [Finset.mul_sum]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [mul_assoc g (reps i) (archRot w hw θ),
-      commute_of_glArch_eq_one_of_glFin_eq_one (hreps i) (glFin_archRot w hw θ), ← mul_assoc g]
-  · intro i _
-    apply Continuous.intervalIntegrable
-    have h1 : Continuous fun θ : ℝ => g * reps i * archRot w hw θ :=
-      continuous_const.mul (continuous_archRot w hw)
-    exact (continuous_expChar n).mul (hψ.comp h1)
 
 end FourierAverage
 
@@ -1246,16 +1087,6 @@ theorem continuous_rotAvgL (n : ℤ) {f : AdelicGL2 (𝓞 F) F → ℂ} (hf : Co
   exact ((continuous_expChar n).comp continuous_snd).mul
     (hf.comp ((((continuous_archRot w hw).comp continuous_snd).inv).mul continuous_fst))
 
-theorem rotAvgL_mul_left_of_glArch_eq_one (n : ℤ) {f : AdelicGL2 (𝓞 F) F → ℂ} {k : AdelicGL2 (𝓞 F) F}
-    (hk : glArch (𝓞 F) F k = 1) (h : ∀ x, f (k * x) = f x) (x : AdelicGL2 (𝓞 F) F) :
-    rotAvgL w hw n f (k * x) = rotAvgL w hw n f x := by
-  simp only [rotAvgL_apply]
-  apply intervalIntegral.integral_congr
-  intro θ _
-  simp only
-  rw [archRot_inv, ← mul_assoc, ← commute_of_glArch_eq_one_of_glFin_eq_one hk (glFin_archRot w hw (-θ)),
-    mul_assoc k, h]
-
 theorem rotAvgL_support (n : ℤ) {f : AdelicGL2 (𝓞 F) F → ℂ} {S : Set (AdelicGL2 (𝓞 F) F)}
     (hf : ∀ x, f x ≠ 0 → ∃ a k : AdelicGL2 (𝓞 F) F, glFin (𝓞 F) F a = 1 ∧ k ∈ S ∧ x = a * k)
     (x : AdelicGL2 (𝓞 F) F) (hx : rotAvgL w hw n f x ≠ 0) :
@@ -1300,19 +1131,6 @@ theorem rotAvgArch_eq_integral_archGLIncl (n : ℤ) (fa : GL (Fin 2) (InfiniteAd
 theorem continuous_glArch_archRot : Continuous fun θ : ℝ => glArch (𝓞 F) F (archRot w hw θ) :=
   (continuous_glArch (𝓞 F) F).comp (continuous_archRot w hw)
 
-theorem glArch_archRot_periodic : Function.Periodic (fun θ : ℝ => glArch (𝓞 F) F (archRot w hw θ)) (2 * Real.pi) :=
-  fun θ => by simp only [archRot_periodic w hw θ]
-
-theorem glArch_archRot_mul_archGLIncl_of_ne {v : InfinitePlace F} (hvw : v ≠ w) (k : GL (Fin 2) v.Completion) (θ : ℝ) :
-    glArch (𝓞 F) F (archRot w hw θ) * archGLIncl F v k = archGLIncl F v k * glArch (𝓞 F) F (archRot w hw θ) := by
-  rw [← glArch_adelicArchGLInclAt_eq, ← map_mul, ← map_mul, archRot_mul_adelicArchGLInclAt_of_ne hvw]
-
-theorem glArch_archRot_mul_archGLIncl_self (k : rowIsometrySubgroup₀ w.Completion) (θ : ℝ) :
-    glArch (𝓞 F) F (archRot w hw θ) * archGLIncl F w (k : GL (Fin 2) w.Completion) =
-      archGLIncl F w (k : GL (Fin 2) w.Completion) * glArch (𝓞 F) F (archRot w hw θ) := by
-  rw [← glArch_adelicArchGLInclAt_eq, ← map_mul, ← map_mul]
-  exact congrArg _ (archRot_mul_rowIsometryInclAt₀_self k θ)
-
 theorem glArch_archRot_mul_archGLIncl (v : InfinitePlace F) (k : rowIsometrySubgroup₀ v.Completion) (θ : ℝ) :
     glArch (𝓞 F) F (archRot w hw θ) * archGLIncl F v (k : GL (Fin 2) v.Completion) =
       archGLIncl F v (k : GL (Fin 2) v.Completion) * glArch (𝓞 F) F (archRot w hw θ) := by
@@ -1338,13 +1156,6 @@ theorem rotAvgArch_smul (n : ℤ) (c : ℂ) (fa : GL (Fin 2) (InfiniteAdeleRing 
   simp only
   ring
 
-theorem continuous_rotAvgArch (n : ℤ) {fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ} (hfa : Continuous fa) :
-    Continuous (rotAvgArch w hw n fa) := by
-  unfold rotAvgArch
-  apply intervalIntegral.continuous_parametric_intervalIntegral_of_continuous'
-  exact ((continuous_expChar n).comp continuous_snd).mul
-    (hfa.comp (((continuous_glArch_archRot.comp continuous_snd).inv).mul continuous_fst))
-
 theorem rotAvgArch_mul_right (n : ℤ) (fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ) (k : GL (Fin 2) (InfiniteAdeleRing F)) :
     rotAvgArch w hw n (fun x => fa (x * k)) = fun x => rotAvgArch w hw n fa (x * k) := by
   funext x
@@ -1360,38 +1171,6 @@ theorem rotAvgArch_inv_mul_of_commute (n : ℤ) (fa : GL (Fin 2) (InfiniteAdeleR
   intro θ _
   simp only
   rw [← mul_assoc, ← mul_assoc, ← _root_.mul_inv_rev, ← _root_.mul_inv_rev, hh θ]
-
-def rotHullArch (fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ) : Set (GL (Fin 2) (InfiniteAdeleRing F)) :=
-  (fun p : ℝ × GL (Fin 2) (InfiniteAdeleRing F) => glArch (𝓞 F) F (archRot w hw p.1) * p.2) ''
-    (Set.Icc 0 (2 * Real.pi) ×ˢ tsupport fa)
-
-theorem isCompact_rotHullArch {fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ} (hfs : HasCompactSupport fa) :
-    IsCompact (rotHullArch (w := w) (hw := hw) fa) :=
-  (isCompact_Icc.prod hfs).image ((continuous_glArch_archRot.comp continuous_fst).mul continuous_snd)
-
-theorem mem_rotHullArch_of_ne_zero (fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ) (θ : ℝ)
-    (x : GL (Fin 2) (InfiniteAdeleRing F)) (hx : fa ((glArch (𝓞 F) F (archRot w hw θ))⁻¹ * x) ≠ 0) :
-    x ∈ rotHullArch (w := w) (hw := hw) fa := by
-  obtain ⟨θ', hθ', hθθ'⟩ := (glArch_archRot_periodic (w := w) (hw := hw)).exists_mem_Ico₀ Real.two_pi_pos θ
-  refine ⟨(θ', (glArch (𝓞 F) F (archRot w hw θ))⁻¹ * x), ⟨Set.Ico_subset_Icc_self hθ', subset_tsupport _ hx⟩, ?_⟩
-  show glArch (𝓞 F) F (archRot w hw θ') * ((glArch (𝓞 F) F (archRot w hw θ))⁻¹ * x) = x
-  have h : glArch (𝓞 F) F (archRot w hw θ) = glArch (𝓞 F) F (archRot w hw θ') := hθθ'
-  rw [← h, mul_inv_cancel_left]
-
-theorem rotAvgArch_eq_zero_of_not_mem_rotHullArch (n : ℤ) (fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ)
-    (x : GL (Fin 2) (InfiniteAdeleRing F)) (hx : x ∉ rotHullArch (w := w) (hw := hw) fa) :
-    rotAvgArch w hw n fa x = 0 := by
-  rw [rotAvgArch_apply]
-  have h : ∀ θ : ℝ, fa ((glArch (𝓞 F) F (archRot w hw θ))⁻¹ * x) = 0 := fun θ => by
-    by_contra h
-    exact hx (mem_rotHullArch_of_ne_zero fa θ x h)
-  simp only [h, mul_zero]
-  exact intervalIntegral.integral_zero
-
-theorem hasCompactSupport_rotAvgArch (n : ℤ) {fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ}
-    (hfs : HasCompactSupport fa) : HasCompactSupport (rotAvgArch w hw n fa) :=
-  HasCompactSupport.intro (isCompact_rotHullArch hfs) fun x hx =>
-    rotAvgArch_eq_zero_of_not_mem_rotHullArch n fa x hx
 
 theorem Pn_rightConv (n : ℤ) {φ f : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) (hf : Continuous f)
     (hfs : HasCompactSupport f) :

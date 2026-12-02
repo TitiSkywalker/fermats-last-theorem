@@ -179,9 +179,6 @@ theorem act_one (P : (ProjectiveLine (ZMod p))) : act N p 1 P = P := by
 theorem act_inv_act (g : Gamma0 N) (P : (ProjectiveLine (ZMod p))) : act N p g⁻¹ (act N p g P) = P := by
   rw [← act_mul, mul_inv_cancel, act_one]
 
-theorem act_act_inv (g : Gamma0 N) (P : (ProjectiveLine (ZMod p))) : act N p g (act N p g⁻¹ P) = P := by
-  rw [← act_mul, inv_mul_cancel, act_one]
-
 theorem rho_apply (g : Gamma0 N) (f : (ProjectiveLine (ZMod p)) → K) (P : (ProjectiveLine (ZMod p))) : (rho N p K g) f P = f (act N p g P) := rfl
 
 include hpN in
@@ -237,23 +234,6 @@ theorem kappa_mul (P : (ProjectiveLine (ZMod p))) (g h : Gamma0 N) :
   apply Ihara.iota0_injective
   rw [map_mul, iota0_kappa, iota0_kappa, iota0_kappa, act_mul]
   group
-
-include hpN hσ in
-theorem mem_coeffCoboundaries_of_forall_eq_zero {z : Gamma0 N → (ProjectiveLine (ZMod p)) → K} (hz : z ∈ coeffCocycles (rho N p K))
-    (hz0 : ∀ γ : Gamma0 (N * p), z (Ihara.ι₀ N p γ) (infty p) = 0) : z ∈ coeffCoboundaries (rho N p K) := by
-  refine ⟨fun P => z (σ P) (infty p), ?_⟩
-  funext g P
-  simp only [coeffCoboundaryMap_apply, Pi.sub_apply, LinearMap.sub_apply, rho_apply]
-
-  have h1 : z (σ P * g) (infty p) = z (σ P) (infty p) + z g P := by
-    rw [hz (σ P) g, Pi.add_apply, rho_apply, hσ]
-  have h2 : z (σ P * g) (infty p) = z (σ (act N p g P)) (infty p) := by
-    have e : σ P * g = Ihara.ι₀ N p (kappa N p hpN σ hσ P g) * σ (act N p g P) := by
-      rw [iota0_kappa, inv_mul_cancel_right]
-    rw [e, hz, Pi.add_apply, rho_apply, hz0, zero_add, act_iota0_infty N p hpN]
-
-  show z (σ (act N p g P)) (infty p) - z (σ P) (infty p) = z g P
-  rw [← h2, h1, add_sub_cancel_left]
 
 noncomputable def zOf (φ : Additive (Gamma0 (N * p)) →+ K) : Gamma0 N → (ProjectiveLine (ZMod p)) → K :=
   fun g P => φ (Additive.ofMul (kappa N p hpN σ hσ P g))

@@ -214,10 +214,6 @@ def ptA (A : ValuationSubring Qb) (hA : A.LiesOverPrime q) (f : Pt q H) :
     map_add' := fun x y => Subtype.ext (by simp)
     commutes' := fun r => Subtype.ext ((WithConv.ofConv f).commutes r) }
 
-theorem coe_ptA (A : ValuationSubring Qb) (hA : A.LiesOverPrime q) (f : Pt q H) (h : H) :
-    letI := algebraZq A hA
-    ((ptA A hA f h : A) : Qb) = f h := rfl
-
 omit [Module.Finite (Zq q) H] in
 
 theorem valuation_sub_one_lt_of_pow_eq_one (A : ValuationSubring Qb) (hA : A.LiesOverPrime q)
@@ -851,13 +847,6 @@ variable (q : ℕ) [Fact q.Prime]
 variable (H : Type) [CommRing H] [HopfAlgebra (Zq q) H] [Module.Finite (Zq q) H]
   [Module.Free (Zq q) H] [Coalgebra.IsCocomm (Zq q) H]
 variable {J : Type} [AddCommGroup J] [DistribMulAction Gal J]
-
-theorem nsmul_eq_nsmul_of_modEq {m a b : ℕ} (h : a ≡ b [MOD m]) (y : J) (hy : m • y = 0) :
-    a • y = b • y := by
-  obtain ⟨t, ht⟩ := Nat.modEq_iff_dvd.mp h
-  have hb : (b : ℤ) = a + m * t := by linarith
-  rw [← natCast_zsmul y a, ← natCast_zsmul y b, hb, add_zsmul, mul_zsmul', natCast_zsmul y m, hy,
-    zsmul_zero, add_zero]
 
 theorem inertia_smul_eq_nsmul_of_count
     (M : AddSubgroup J) (e : Pt q H ≃ ↥M)

@@ -137,16 +137,6 @@ theorem leadingResidue_of_ne_zero (ϖ : W) (a : W) (ha : a ≠ 0) :
     leadingResidue ϖ a = residue W (unitPart ϖ a) := by
   rw [leadingResidue, if_neg ha]
 
-theorem leadingResidue_mul (ϖ : W) (hϖ : Irreducible ϖ) (a b : W) (ha : a ≠ 0) (hb : b ≠ 0) :
-    leadingResidue ϖ (a * b) = leadingResidue ϖ a * leadingResidue ϖ b := by
-  have hab : a * b ≠ 0 := mul_ne_zero ha hb
-  rw [leadingResidue_of_ne_zero ϖ _ hab, leadingResidue_of_ne_zero ϖ _ ha, leadingResidue_of_ne_zero ϖ _ hb, ← map_mul]
-  congr 1
-  apply unitPart_eq_of_eq_pow_mul ϖ hϖ (a * b) (multiplicity ϖ a + multiplicity ϖ b) _
-    ((isUnit_unitPart ϖ hϖ a ha).mul (isUnit_unitPart ϖ hϖ b hb))
-  conv_lhs => rw [eq_pow_mul_unitPart ϖ a, eq_pow_mul_unitPart ϖ b]
-  ring
-
 theorem leadingResidue_ne_zero (ϖ : W) (hϖ : Irreducible ϖ) (a : W) (ha : a ≠ 0) :
     leadingResidue ϖ a ≠ 0 := by
   rw [leadingResidue_of_ne_zero ϖ _ ha, Ne, IsLocalRing.residue_eq_zero_iff]
@@ -313,16 +303,6 @@ theorem endU_mem (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
   obtain ⟨t, ht⟩ := dominantIndices_nonempty (ϖ ^ e) e e ab hb hx'
   exact Int.csInf_mem hne0 ⟨t, fun s hs => le_of_mem_dominantIndices (ϖ ^ e) e he ab hb hx' hs ht⟩
 
-theorem endV_mem (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x) :
-    endV e ab ∈ dominantIndices (IsDiscreteValuationRing.addVal W) e e ab := by
-  have hx' : mk (ϖ ^ e) (inU ab.1 + inV ab.2) ≠ 0 := by rw [habx]; exact hx
-  have hneE := dominantIndices_nonempty (ϖ ^ e) e e ab hb hx'
-  obtain ⟨s, hs⟩ := dominantIndices_nonempty (ϖ ^ e) e 0 ab hb hx'
-  exact Int.csSup_mem hneE ⟨s, fun t ht => le_of_mem_dominantIndices (ϖ ^ e) e he ab hb hx' hs ht⟩
-
 theorem nfCoeff_ne_zero_of_mem_dominantIndices (π : W) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
     (hb : PowerSeries.constantCoeff ab.2 = 0) (hx : mk π (inU ab.1 + inV ab.2) ≠ 0) (n : ℤ)
     (hn : n ∈ dominantIndices (IsDiscreteValuationRing.addVal W) E t ab) : nfCoeff ab n ≠ 0 := by
@@ -349,18 +329,6 @@ theorem lrU_mul (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
     lrU ϖ e ab'' = lrU ϖ e ab * lrU ϖ e ab' :=
   (leadingResidue_nfCoeff_sInf_dominantIndices_zero_mul_and_sSup_mul ϖ hϖ e he x hx ab hb habx y hy ab' hb' haby ab'' hb'' habxy).1
 
-theorem lrV_mul (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x)
-    (y : UVCrossingModel W (ϖ ^ e)) (hy : y ≠ 0)
-    (ab' : PowerSeries W × PowerSeries W) (hb' : PowerSeries.constantCoeff ab'.2 = 0)
-    (haby : mk (ϖ ^ e) (inU ab'.1 + inV ab'.2) = y)
-    (ab'' : PowerSeries W × PowerSeries W) (hb'' : PowerSeries.constantCoeff ab''.2 = 0)
-    (habxy : mk (ϖ ^ e) (inU ab''.1 + inV ab''.2) = x * y) :
-    lrV ϖ e ab'' = lrV ϖ e ab * lrV ϖ e ab' :=
-  (leadingResidue_nfCoeff_sInf_dominantIndices_zero_mul_and_sSup_mul ϖ hϖ e he x hx ab hb habx y hy ab' hb' haby ab'' hb'' habxy).2
-
 theorem lrU_ne_zero (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
     (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
     (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
@@ -368,14 +336,6 @@ theorem lrU_ne_zero (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
   have hx' : mk (ϖ ^ e) (inU ab.1 + inV ab.2) ≠ 0 := by rw [habx]; exact hx
   exact leadingResidue_ne_zero ϖ hϖ _
     (nfCoeff_ne_zero_of_mem_dominantIndices (ϖ ^ e) e 0 ab hb hx' _ (endU_mem ϖ hϖ e he x hx ab hb habx))
-
-theorem lrV_ne_zero (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) (hx : x ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x) : lrV ϖ e ab ≠ 0 := by
-  have hx' : mk (ϖ ^ e) (inU ab.1 + inV ab.2) ≠ 0 := by rw [habx]; exact hx
-  exact leadingResidue_ne_zero ϖ hϖ _
-    (nfCoeff_ne_zero_of_mem_dominantIndices (ϖ ^ e) e e ab hb hx' _ (endV_mem ϖ hϖ e he x hx ab hb habx))
 
 theorem inU_C_add_inV_zero (w₀ : W) :
     inU (PowerSeries.C w₀) + inV (0 : PowerSeries W) = MvPowerSeries.C w₀ := by
@@ -455,20 +415,10 @@ theorem endU_const (e : ℕ) (he : 1 ≤ e) (w₀ : W) (hw₀ : w₀ ≠ 0) :
   show sInf _ = 0
   rw [dominantIndices_const e 0 w₀ hw₀, csInf_singleton]
 
-theorem endV_const (e : ℕ) (he : 1 ≤ e) (w₀ : W) (hw₀ : w₀ ≠ 0) :
-    endV e ((PowerSeries.C w₀, 0) : PowerSeries W × PowerSeries W) = 0 := by
-  show sSup _ = 0
-  rw [dominantIndices_const e e w₀ hw₀, csSup_singleton]
-
 theorem lrU_const (ϖ : W) (e : ℕ) (he : 1 ≤ e) (w₀ : W) (hw₀ : w₀ ≠ 0) :
     lrU ϖ e ((PowerSeries.C w₀, 0) : PowerSeries W × PowerSeries W) = leadingResidue ϖ w₀ := by
   show leadingResidue ϖ (nfCoeff _ (endU e _)) = _
   rw [endU_const e he w₀ hw₀, nfCoeff_const, if_pos rfl]
-
-theorem lrV_const (ϖ : W) (e : ℕ) (he : 1 ≤ e) (w₀ : W) (hw₀ : w₀ ≠ 0) :
-    lrV ϖ e ((PowerSeries.C w₀, 0) : PowerSeries W × PowerSeries W) = leadingResidue ϖ w₀ := by
-  show leadingResidue ϖ (nfCoeff _ (endV e _)) = _
-  rw [endV_const e he w₀ hw₀, nfCoeff_const, if_pos rfl]
 
 theorem inU_zero_add_inV_zero : inU (0 : PowerSeries W) + inV (0 : PowerSeries W) = 0 := by
   ext d
@@ -523,37 +473,6 @@ theorem isUnit_constantCoeff_of_isUnit_mk (π : W) (E : ℕ) (hE : 1 ≤ E) (hπ
     rwa [sub_neg_eq_add] at this
   rw [← h1] at hu
   exact isUnit_of_mul_isUnit_left hu
-
-theorem apply_constantCoeff_eq_of_sub_mem_span {k : Type*} [Field k] (ρ : W →+* k) (π : W) (E : ℕ) (hE : 1 ≤ E)
-    (hρπ : ρ π = 0) (G G' : MvPowerSeries (Fin 2) W) (Z : UVCrossingModel W (π ^ E))
-    (hZ : Z = U (π ^ E) ∨ Z = V (π ^ E))
-    (h : mk (π ^ E) G - mk (π ^ E) G' ∈ Ideal.span {const (π ^ E) π, Z}) :
-    ρ (MvPowerSeries.constantCoeff G) = ρ (MvPowerSeries.constantCoeff G') := by
-  obtain ⟨a, b, hab⟩ := Ideal.mem_span_pair.mp h
-  obtain ⟨A, rfl⟩ := mk_surjective (π ^ E) a
-  obtain ⟨B, rfl⟩ := mk_surjective (π ^ E) b
-  obtain ⟨i, hZi⟩ : ∃ i : Fin 2, Z = mk (π ^ E) (MvPowerSeries.X i) := by
-    rcases hZ with rfl | rfl
-    · exact ⟨0, rfl⟩
-    · exact ⟨1, rfl⟩
-  rw [hZi] at hab
-  have hmem : G - G' - (A * MvPowerSeries.C π + B * MvPowerSeries.X i) ∈ uvCrossingIdeal W (π ^ E) := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem]
-    show mk (π ^ E) (G - G' - (A * MvPowerSeries.C π + B * MvPowerSeries.X i)) = 0
-    rw [map_sub, map_sub, map_add, map_mul, map_mul, ← hab]
-    show _ - (mk (π ^ E) A * mk (π ^ E) (MvPowerSeries.C π) + _) = 0
-    exact sub_self _
-  rw [Ideal.mem_span_singleton'] at hmem
-  obtain ⟨H, hH⟩ := hmem
-  have h0 := congrArg MvPowerSeries.constantCoeff hH
-  simp only [map_sub, map_add, map_mul, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_C, mul_zero,
-    zero_sub, add_zero] at h0
-
-  have h1 : MvPowerSeries.constantCoeff G - MvPowerSeries.constantCoeff G' =
-      MvPowerSeries.constantCoeff A * π - MvPowerSeries.constantCoeff H * π ^ E := by
-    linear_combination -h0
-  rw [← sub_eq_zero, ← map_sub, h1, map_sub, map_mul, map_mul, map_pow, hρπ, mul_zero, zero_pow (by omega), mul_zero,
-    sub_self]
 
 theorem one_mul_addVal :
     (fun w : W => (1 : ℕ∞) * IsDiscreteValuationRing.addVal W w) = (IsDiscreteValuationRing.addVal W : W → ℕ∞) := by

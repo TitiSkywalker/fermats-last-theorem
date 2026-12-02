@@ -49,12 +49,6 @@ theorem nsmul_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of B)} 
     (L.nsmul t n ⟨y, hy⟩).1 = (L.nsmul t' n ⟨y, hy.trans e⟩).1 := by
   subst e; rfl
 
-theorem nsmul_val_congr' {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of B)} (n : ℕ)
-    (y y' : SchemeHomOver t f) (e : y.1 = y'.1) :
-    (L.nsmul t n y).1 = (L.nsmul t n y').1 := by
-  have : y = y' := Subtype.ext e
-  subst this; rfl
-
 theorem comp_nsmul_val {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B)) (w : T' ⟶ T) (n : ℕ)
     (y : SchemeHomOver t f) :
     w ≫ (L.nsmul t n y).1 = (L.nsmul (w ≫ t) n ⟨w ≫ y.1, by rw [Category.assoc, y.2]⟩).1 := by
@@ -585,16 +579,6 @@ theorem nsmulPt_eq_nsmul (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ 
   | zero => rw [RelativeGroupLaw.nsmul_zero]; rfl
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ← ih]; rfl
 
-theorem nsmulPt_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
-    (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) (P : SchemeHomOver t f) :
-    schemeHomOverComp ψ hψ (nsmulPt L t n P) = nsmulPt L t' n (schemeHomOverComp ψ hψ P) := by
-  induction n with
-  | zero => exact L.one_natural t t' ψ hψ
-  | succ n ih =>
-      change schemeHomOverComp ψ hψ (L.mul t (nsmulPt L t n P) P) =
-        L.mul t' (nsmulPt L t' n (schemeHomOverComp ψ hψ P)) (schemeHomOverComp ψ hψ P)
-      rw [L.mul_natural, ih]
-
 theorem mapPt_schemeHomOverComp {A' : Scheme.{0}} {f' : A' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f)
     {T T' : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)}
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (P : SchemeHomOver t f) :
@@ -631,14 +615,6 @@ theorem mapPt_mul_of_affine {A' : Scheme.{0}} {f' : A' ⟶ Spec (CommRingCat.of 
     schemeHomOverComp (T.affineOpenCover.f i) rfl (L'.mul t (mapPt u hu P) (mapPt u hu Q))
   rw [← mapPt_schemeHomOverComp, L.mul_natural, L'.mul_natural, key, mapPt_schemeHomOverComp,
     mapPt_schemeHomOverComp]
-
-theorem hom_eq_of_affine {Y : Scheme.{0}} (u v : A ⟶ Y)
-    (h : ∀ (C : Type) [CommRing C] [Algebra R C] (P : SchemeHomOver (Scheme.specOver (𝒪 := R) C) f),
-      P.1 ≫ u = P.1 ≫ v) : u = v := by
-  refine A.affineOpenCover.openCover.hom_ext _ _ fun i => ?_
-  change A.affineOpenCover.f i ≫ u = A.affineOpenCover.f i ≫ v
-  obtain ⟨inst, ht⟩ := exists_algebra_eq_specOver (A.affineOpenCover.X i) (A.affineOpenCover.f i ≫ f)
-  exact @h _ _ inst ⟨A.affineOpenCover.f i, ht⟩
 
 theorem RelativeGroupLaw.eq_one_of_mul_self (L : RelativeGroupLaw R f) {T : Scheme.{0}}
     (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) (h : L.mul t x x = x) : x = L.one t := by

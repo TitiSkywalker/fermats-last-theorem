@@ -24,13 +24,6 @@ theorem ι_val (m : GL (Fin 2) ℝ) : ((ι m : GL (Fin 2) ℂ) : M2) = (m : Matr
 
 theorem cjGL_val (y : GL (Fin 2) ℂ) : ((cjGL y : GL (Fin 2) ℂ) : M2) = (y : M2).map (starRingEnd ℂ) := rfl
 
-theorem cjGL_ι (m : GL (Fin 2) ℝ) : cjGL (ι m) = ι m := by
-  refine Units.ext ?_
-  rw [cjGL_val, ι_val, Matrix.map_map]
-  congr 1
-  funext r
-  simp
-
 theorem cjGL_cjGL (y : GL (Fin 2) ℂ) : cjGL (cjGL y) = y := by
   refine Units.ext ?_
   rw [cjGL_val, cjGL_val, Matrix.map_map]
@@ -48,8 +41,6 @@ theorem continuous_GL_map {R S : Type*} [CommRing R] [CommRing S] [TopologicalSp
       show ((x⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map f = _
       rfl
 
-theorem continuous_ι : Continuous ι := continuous_GL_map _ Complex.continuous_ofReal
-
 theorem continuous_cjGL : Continuous cjGL := continuous_GL_map _ Complex.continuous_conj
 
 theorem ι_scalar_comm (d : ℝˣ) (y : GL (Fin 2) ℂ) :
@@ -60,31 +51,6 @@ theorem ι_scalar_comm (d : ℝˣ) (y : GL (Fin 2) ℂ) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp
   rw [e, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
-
-theorem trace_ι (t : GL (Fin 2) ℝ) :
-    Matrix.trace ((ι t : GL (Fin 2) ℂ) : M2) = ((Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) : ℝ) : ℂ) := by
-  rw [ι_val, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp
-
-theorem exists_ι_eq_of_map_star_eq (m : GL (Fin 2) ℂ) (hm : (m : M2).map (starRingEnd ℂ) = m) :
-    ∃ m₀ : GL (Fin 2) ℝ, ι m₀ = m := by
-  set mr : Matrix (Fin 2) (Fin 2) ℝ := fun i j => ((m : M2) i j).re with hmr
-  have hre : mr.map Complex.ofRealHom = (m : M2) := by
-    ext i j
-    have h := congrFun (congrFun hm i) j
-    simp only [Matrix.map_apply, starRingEnd_apply] at h
-    simp only [Matrix.map_apply, hmr, Complex.ofRealHom_eq_coe]
-    exact (Complex.conj_eq_iff_re.1 h)
-  have hdet : Matrix.det mr ≠ 0 := by
-    intro h0
-    have h1 : Matrix.det (m : M2) = 0 := by
-      have hmd := RingHom.map_det Complex.ofRealHom mr
-      rw [RingHom.mapMatrix_apply, hre] at hmd
-      rw [← hmd, h0, map_zero]
-    exact ((Matrix.isUnit_iff_isUnit_det _).1 m.isUnit).ne_zero h1
-  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero mr hdet, Units.ext ?_⟩
-  rw [ι_val]
-  exact hre
 
 end ProperUnifCore
 
@@ -435,9 +401,6 @@ theorem ρ_toTensorGL (m : GL (Fin 2) ℝ) : ρ (AutomorphicForm.toTensorGL ℝ 
   ext i j
   rw [ρ_val, ι_val, Matrix.map_apply, Matrix.map_apply, toTensorGL_apply, ρr_tmul, mul_one]
   rfl
-
-theorem toTensorGL_eq_ρi_ι (m : GL (Fin 2) ℝ) : AutomorphicForm.toTensorGL ℝ ℂ ℝ m = ρi (ι m) := by
-  rw [← ρ_toTensorGL, ρi_ρ]
 
 theorem ρr_sigma (e : TT) :
     ρr (AutomorphicForm.sigmaTensor ℝ ℂ ℝ Complex.conjAe e) = (starRingEnd ℂ) (ρr e) := by

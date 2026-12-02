@@ -159,11 +159,6 @@ theorem index_GammaHUpper_prime [NeZero ℓ] (hℓ : ℓ.Prime) (hℓM : ¬ ℓ 
   rw [Subgroup.index, ← Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel (CohCarrier.GammaHUpper M H ℓ))]
   exact natCard_rightQuot_GammaHUpper M H ℓ hℓ hℓM
 
-theorem card_rightQuot_GammaHUpper [NeZero ℓ] (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
-    Fintype.card (Quotient (QuotientGroup.rightRel (CohCarrier.GammaHUpper M H ℓ))) = ℓ + 1 := by
-  rw [← Nat.card_eq_fintype_card]
-  exact natCard_rightQuot_GammaHUpper M H ℓ hℓ hℓM
-
 end IharaSolIdx
 p2m_reactivate "P2MW.S_CohCarrier_index_GammaHUpper_of_prime.IharaSolIdx"
 

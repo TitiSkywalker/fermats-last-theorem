@@ -96,8 +96,6 @@ namespace PoissonSummableSol
 
 variable {a b : ℕ}
 
-def ιZ (κ : Fin a → ℤ) : Fin a → ℝ := fun i => (κ i : ℝ)
-
 scoped instance instHaarProd : (volume : Measure ((Fin a → ℝ) × (Fin b → ℝ))).IsAddHaarMeasure :=
   MeasureTheory.Measure.prod.instIsAddHaarMeasure _ _
 

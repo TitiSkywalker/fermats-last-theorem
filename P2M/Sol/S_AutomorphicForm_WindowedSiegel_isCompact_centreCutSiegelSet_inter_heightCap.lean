@@ -121,45 +121,6 @@ theorem inv_entry_norm_le_of_box {g : GL (Fin 2) K} {c u d₁ d₂ C : ℝ} (hc 
     _ = Real.sqrt (d₂ / c * (1 + u ^ 2 + C ^ 2)) / d₁ := by
         ring
 
-theorem isCompact_glBox [ProperSpace K] {c u d₁ d₂ C : ℝ} (hc : 0 < c)
-    (hd₁ : 0 < d₁) :
-    IsCompact {g : GL (Fin 2) K |
-      (c ≤ localHeight g ∧ localHeight g ≤ C) ∧ xWindowSq g ≤ u ^ 2 ∧
-      ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖ ∈ Icc d₁ d₂} := by
-  set B := Real.sqrt (d₂ / c * (1 + u ^ 2 + C ^ 2)) with hB_def
-  set S : Set (Matrix (Fin 2) (Fin 2) K) :=
-    Set.pi Set.univ fun _ : Fin 2 => Set.pi Set.univ fun _ : Fin 2 =>
-      closedBall (0 : K) B with hS_def
-  set S' : Set (Matrix (Fin 2) (Fin 2) K) :=
-    Set.pi Set.univ fun _ : Fin 2 => Set.pi Set.univ fun _ : Fin 2 =>
-      closedBall (0 : K) (B / d₁) with hS'_def
-  have hS : IsCompact S :=
-    isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall _ _
-  have hS' : IsCompact S' :=
-    isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall _ _
-  have hK : IsCompact ((Units.embedProduct (Matrix (Fin 2) (Fin 2) K)) ⁻¹'
-      (S ×ˢ (MulOpposite.op '' S'))) :=
-    Units.isClosedEmbedding_embedProduct.isCompact_preimage
-      (hS.prod (hS'.image MulOpposite.continuous_op))
-  have hclosed : IsClosed {g : GL (Fin 2) K |
-      (c ≤ localHeight g ∧ localHeight g ≤ C) ∧ xWindowSq g ≤ u ^ 2 ∧
-      ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖ ∈ Icc d₁ d₂} := by
-    refine IsClosed.inter (IsClosed.inter ?_ ?_) (IsClosed.inter ?_ ?_)
-    · exact isClosed_le continuous_const continuous_localHeight
-    · exact isClosed_le continuous_localHeight continuous_const
-    · exact isClosed_le continuous_xWindowSq continuous_const
-    · exact (isClosed_Icc).preimage continuous_det_gl.norm
-  refine hK.of_isClosed_subset hclosed ?_
-  rintro g ⟨⟨hlh, hcap⟩, hxw, hdet⟩
-  have hent := entry_norm_le_of_box hc hlh hcap hxw hdet
-  have hinv := inv_entry_norm_le_of_box hc hd₁ hlh hcap hxw hdet
-  refine ⟨fun i _ => fun j _ => ?_, ?_⟩
-  · rw [mem_closedBall_zero_iff]
-    exact hent i j
-  · refine ⟨((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K), fun i _ => fun j _ => ?_, rfl⟩
-    rw [mem_closedBall_zero_iff]
-    exact hinv i j
-
 end GenericBox
 
 section Adelic

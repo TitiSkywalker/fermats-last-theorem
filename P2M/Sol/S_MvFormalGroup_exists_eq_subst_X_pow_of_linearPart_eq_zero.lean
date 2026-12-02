@@ -20,61 +20,6 @@ section MonIdeal
 
 variable {R : Type*} [CommRing R] {σ : Type*}
 
-theorem coeff_eq_zero_of_mem_span_X_pow [Fintype σ] (p : ℕ) {f : MvPowerSeries σ R}
-    (hf : f ∈ Ideal.span (Set.range fun s : σ => (X s : MvPowerSeries σ R) ^ p))
-    (d : σ →₀ ℕ) (hd : ∀ s, d s < p) : coeff d f = 0 := by
-  classical
-  obtain ⟨c, rfl⟩ := Ideal.mem_span_range_iff_exists_fun.mp hf
-  rw [map_sum]
-  refine Finset.sum_eq_zero fun s _ => ?_
-  have hdvd : (X s : MvPowerSeries σ R) ^ p ∣ c s * X s ^ p := dvd_mul_left _ _
-  exact (X_pow_dvd_iff.mp hdvd) d (hd s)
-
-theorem exists_eq_sum_X_pow_mul [DecidableEq σ] (p : ℕ) (T : Finset σ) :
-    ∀ f : MvPowerSeries σ R, (∀ d : σ →₀ ℕ, (∀ s ∈ T, d s < p) → coeff d f = 0) →
-      ∃ q : σ → MvPowerSeries σ R, f = ∑ s ∈ T, X s ^ p * q s := by
-  induction T using Finset.induction_on with
-  | empty =>
-    intro f hf
-    refine ⟨fun _ => 0, ?_⟩
-    rw [Finset.sum_empty]
-    ext d
-    rw [map_zero]
-    exact hf d (fun s hs => absurd hs (Finset.notMem_empty s))
-  | @insert s T hs ih =>
-    intro f hf
-    let f₀ : MvPowerSeries σ R := fun d => if d s < p then coeff d f else 0
-    have hf₀ : ∀ d, coeff d f₀ = if d s < p then coeff d f else 0 := fun d => rfl
-    have hdvd : (X s : MvPowerSeries σ R) ^ p ∣ f - f₀ := by
-      rw [X_pow_dvd_iff]
-      intro d hd
-      rw [map_sub, hf₀, if_pos hd, sub_self]
-    obtain ⟨q', hq'⟩ := hdvd
-    obtain ⟨q, hq⟩ := ih f₀ (by
-      intro d hd
-      rw [hf₀]
-      split_ifs with hds
-      · exact hf d (fun t ht => by
-          rcases Finset.mem_insert.mp ht with rfl | ht
-          · exact hds
-          · exact hd t ht)
-      · rfl)
-    refine ⟨Function.update q s q', ?_⟩
-    rw [Finset.sum_insert hs, Function.update_self]
-    have hrest : ∑ t ∈ T, X t ^ p * Function.update q s q' t = ∑ t ∈ T, X t ^ p * q t := by
-      refine Finset.sum_congr rfl fun t ht => ?_
-      rw [Function.update_of_ne (ne_of_mem_of_not_mem ht hs)]
-    rw [hrest, ← hq, ← hq']
-    ring
-
-theorem mem_span_X_pow_of_coeff_eq_zero [Fintype σ] [DecidableEq σ] (p : ℕ) {f : MvPowerSeries σ R}
-    (hf : ∀ d : σ →₀ ℕ, (∀ s, d s < p) → coeff d f = 0) :
-    f ∈ Ideal.span (Set.range fun s : σ => (X s : MvPowerSeries σ R) ^ p) := by
-  obtain ⟨q, hq⟩ := exists_eq_sum_X_pow_mul p Finset.univ f
-    (fun d hd => hf d fun s => hd s (Finset.mem_univ s))
-  rw [hq]
-  exact Ideal.sum_mem _ fun s _ => Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨s, rfl⟩)
-
 end MonIdeal
 
 section CongrW
@@ -416,49 +361,6 @@ end Jac
 section Main
 
 variable {k : Type u} [Field k] (p : ℕ) [Fact p.Prime] [CharP k p] {n : ℕ}
-
-theorem prim_frob_ker (F : MvFormalGroup n k)
-    (g : MvPowerSeries (Fin n) k) (hg0 : MvPowerSeries.constantCoeff g = 0)
-    (hglin : ∀ m, MvPowerSeries.coeff (Finsupp.single m 1) g = 0)
-    (hprim : F.addCoboundary g ∈ Ideal.span (Set.range fun s : Fin n ⊕ Fin n =>
-      (MvPowerSeries.X s : MvPowerSeries (Fin n ⊕ Fin n) k) ^ p)) :
-    g ∈ Ideal.span (Set.range fun i : Fin n => (MvPowerSeries.X i : MvPowerSeries (Fin n) k) ^ p) := by
-  classical
-  have hp2 : 2 ≤ p := (Fact.out : p.Prime).two_le
-
-  have hcob : ∀ m κ, coeff (m.sumElim (Finsupp.single κ 1)) (F.addCoboundary g) =
-      coeff m (∑ i, jac F i κ * MvPowerSeries.pderivLin i g) := by
-    intro m κ
-    unfold MvFormalGroup.addCoboundary
-    rw [map_sub, map_sub, coeff_sumElim_single_subst_law, coeff_sumElim_subst_XL,
-      if_neg (Finsupp.single_ne_zero.mpr one_ne_zero), sub_zero, coeff_sumElim_subst_XR]
-    split_ifs with hm
-    · rw [hglin, sub_zero]
-    · rw [sub_zero]
-  have hV : ∀ κ, (∑ i, jac F i κ * MvPowerSeries.pderivLin i g) ∈
-      Ideal.span (Set.range fun i : Fin n => (MvPowerSeries.X i : MvPowerSeries (Fin n) k) ^ p) := by
-    intro κ
-    apply mem_span_X_pow_of_coeff_eq_zero
-    intro m hm
-    rw [← hcob]
-    apply coeff_eq_zero_of_mem_span_X_pow p hprim
-    rintro (a | b)
-    · rw [Finsupp.sumElim_inl]; exact hm a
-    · rw [Finsupp.sumElim_inr, Finsupp.single_apply]
-      split_ifs <;> omega
-  have hD := mem_of_jac_mul_mem F _ _ hV
-  apply mem_span_X_pow_of_coeff_eq_zero
-  intro d hd
-  by_cases hd0 : d = 0
-  · rw [hd0, coeff_zero_eq_constantCoeff_apply, hg0]
-  · obtain ⟨i, hi⟩ : ∃ i, d i ≠ 0 := by
-      by_contra hc
-      push_neg at hc
-      exact hd0 (Finsupp.ext hc)
-    have hndvd : ¬ p ∣ d i := fun hdvd =>
-      absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero hi) hdvd) (not_le.mpr (hd i))
-    refine coeff_eq_zero_of_pderiv p g d i hndvd ?_
-    exact coeff_eq_zero_of_mem_span_X_pow p (hD i) _ (fun s => lt_of_le_of_lt tsub_le_self (hd s))
 
 theorem factor_frob (F : MvFormalGroup n k)
     (φ : Fin n → MvPowerSeries (Fin n) k) (hφ0 : ∀ i, MvPowerSeries.constantCoeff (φ i) = 0)

@@ -54,67 +54,6 @@ section Aux
 
 variable (p : HeightOneSpectrum (𝓞 ℚ))
 
-theorem isLocallyConstant_chi_det (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (Ω : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)))
-    (hΩo : IsOpen (Ω : Set (GL (Fin 2) (p.adicCompletion ℚ))))
-    (hχΩ : ∀ ω ∈ Ω, χ (Matrix.GeneralLinearGroup.det ω) = 1) :
-    IsLocallyConstant (fun h : GL (Fin 2) (p.adicCompletion ℚ) => ((χ (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ)) := by
-  intro sset
-  rw [isOpen_iff_mem_nhds]
-  intro h hh
-  have hU : IsOpen {k : GL (Fin 2) (p.adicCompletion ℚ) | k * h⁻¹ ∈ (Ω : Set (GL (Fin 2) (p.adicCompletion ℚ)))} :=
-    hΩo.preimage (continuous_id.mul continuous_const)
-  have hmem : h ∈ {k : GL (Fin 2) (p.adicCompletion ℚ) | k * h⁻¹ ∈ (Ω : Set (GL (Fin 2) (p.adicCompletion ℚ)))} := by
-    simp only [Set.mem_setOf_eq, mul_inv_cancel, SetLike.mem_coe]
-    exact Ω.one_mem
-  refine Filter.mem_of_superset (hU.mem_nhds hmem) ?_
-  intro k hk
-  simp only [Set.mem_setOf_eq, SetLike.mem_coe] at hk
-  simp only [Set.mem_preimage] at hh ⊢
-  have hdet : χ (Matrix.GeneralLinearGroup.det k) = χ (Matrix.GeneralLinearGroup.det h) := by
-    have h1 := hχΩ _ hk
-    rw [map_mul, map_inv, map_mul, map_inv, mul_inv_eq_one] at h1
-    exact h1
-  rw [hdet]
-  exact hh
-
-theorem modulus_det_eq_one_of_mem (Ω : Subgroup (GL (Fin 2) (p.adicCompletion ℚ)))
-    (hΩc : IsCompact (Ω : Set (GL (Fin 2) (p.adicCompletion ℚ)))) :
-    ∀ ω ∈ Ω, (modulus ((Matrix.GeneralLinearGroup.det ω : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) = 1 := by
-
-  have hf : ∀ g : GL (Fin 2) (p.adicCompletion ℚ), (modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) =
-      ‖((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))‖ := fun g => by
-    rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm]
-    rfl
-  have hcont : Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) => ‖((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))‖ := by
-    refine continuous_norm.comp ?_
-    have : (fun g : GL (Fin 2) (p.adicCompletion ℚ) => ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))) =
-        fun g : GL (Fin 2) (p.adicCompletion ℚ) => (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)).det := by
-      funext g; rfl
-    rw [this]
-    exact Units.continuous_val.matrix_det
-  obtain ⟨C, hC⟩ := hΩc.exists_bound_of_continuousOn hcont.continuousOn
-
-  have hle : ∀ ω ∈ Ω, ∀ n : ℕ, ‖((Matrix.GeneralLinearGroup.det ω : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))‖ ^ n ≤ C := by
-    intro ω hω n
-    have h1 := hC (ω ^ n) (Ω.pow_mem hω n)
-    rw [Real.norm_of_nonneg (norm_nonneg _), map_pow, Units.val_pow_eq_pow_val, norm_pow] at h1
-    exact h1
-  intro ω hω
-  rw [hf]
-  have hpos : 0 < ‖((Matrix.GeneralLinearGroup.det ω : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))‖ := norm_pos_iff.mpr (Matrix.GeneralLinearGroup.det ω).ne_zero
-  by_contra hne
-  rcases lt_or_gt_of_ne hne with hlt | hgt
-  ·
-    have hinv : ‖((Matrix.GeneralLinearGroup.det ω⁻¹ : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))‖ =
-        ‖((Matrix.GeneralLinearGroup.det ω : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))‖⁻¹ := by
-      rw [map_inv, Units.val_inv_eq_inv_val, norm_inv]
-    have hgt' : 1 < ‖((Matrix.GeneralLinearGroup.det ω⁻¹ : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ))‖ := by
-      rw [hinv]; exact one_lt_inv₀ hpos |>.mpr hlt
-    obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt C hgt'
-    exact absurd (hle ω⁻¹ (Ω.inv_mem hω) n) (not_le.mpr hn)
-  · obtain ⟨n, hn⟩ := pow_unbounded_of_one_lt C hgt
-    exact absurd (hle ω hω n) (not_le.mpr hn)
-
 theorem cpow_bookkeeping (a b : ℝ) (ha : 0 < a) (hb : 0 < b) (s : ℂ) :
     (a : ℂ) * ((a : ℂ) * (b : ℂ))⁻¹ ^ (1 / 2 : ℂ) * (a : ℂ) ^ (s - 1 / 2) =
       ((b : ℂ)⁻¹) ^ (s + 1 / 2) * ((a : ℂ) * (b : ℂ)) ^ s := by
@@ -301,28 +240,6 @@ theorem kB_unipotent_mul
     rw [← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one]
   linear_combination (φ₁ ((h : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) * ((χ (Matrix.GeneralLinearGroup.det h) : ℂˣ) : ℂ) * ((modulus ((Matrix.GeneralLinearGroup.det h : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (s + 1 / 2) *
     (W₁ g * w (g * h) * φ₂ (((g : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0, ((g : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1) * ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ s)) * e3
-
-theorem integral_kB_mul_right [SecondCountableTopology (GL (Fin 2) (p.adicCompletion ℚ))] [LocallyCompactSpace (GL (Fin 2) (p.adicCompletion ℚ))]
-    (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure] [μ₂.IsMulRightInvariant]
-    (μN₂ : Measure ↥(unipotentGL2Hom (R := (p.adicCompletion ℚ))).range) [μN₂.IsHaarMeasure] [μN₂.IsMulRightInvariant]
-    (hNcl : IsClosed ((unipotentGL2Hom (R := (p.adicCompletion ℚ))).range : Set (GL (Fin 2) (p.adicCompletion ℚ))))
-    (hsec : ∀ x : GL (Fin 2) (p.adicCompletion ℚ), Measurable fun g : GL (Fin 2) (p.adicCompletion ℚ) => kB p χ φ₁ φ₂ W₁ w s g x)
-    (hNinv : ∀ n ∈ (unipotentGL2Hom (R := (p.adicCompletion ℚ))).range, ∀ g h : GL (Fin 2) (p.adicCompletion ℚ), kB p χ φ₁ φ₂ W₁ w s (n * g) h = kB p χ φ₁ φ₂ W₁ w s g h)
-    (k x : GL (Fin 2) (p.adicCompletion ℚ)) :
-    ∫ g : GL (Fin 2) (p.adicCompletion ℚ), kB p χ φ₁ φ₂ W₁ w s (g * k) x ∂(μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := (p.adicCompletion ℚ))).range μN₂)) = ∫ g : GL (Fin 2) (p.adicCompletion ℚ), kB p χ φ₁ φ₂ W₁ w s g x ∂(μ₂.withDensity (HaarQuotient.density (unipotentGL2Hom (R := (p.adicCompletion ℚ))).range μN₂)) := by
-  haveI : LocallyCompactSpace ↥(unipotentGL2Hom (R := (p.adicCompletion ℚ))).range := hNcl.locallyCompactSpace
-  haveI : SecondCountableTopology ↥(unipotentGL2Hom (R := (p.adicCompletion ℚ))).range := TopologicalSpace.Subtype.secondCountableTopology _
-  haveI : SigmaCompactSpace ↥(unipotentGL2Hom (R := (p.adicCompletion ℚ))).range := sigmaCompactSpace_of_locallyCompact_secondCountable
-  have hWF : ∀ n ∈ (unipotentGL2Hom (R := (p.adicCompletion ℚ))).range, ∀ g g' : GL (Fin 2) (p.adicCompletion ℚ), (fun _ : GL (Fin 2) (p.adicCompletion ℚ) => (1 : ℂ)) (n * g) * (fun g : GL (Fin 2) (p.adicCompletion ℚ) => kB p χ φ₁ φ₂ W₁ w s g x) (n * g') =
-      (fun _ : GL (Fin 2) (p.adicCompletion ℚ) => (1 : ℂ)) g * (fun g : GL (Fin 2) (p.adicCompletion ℚ) => kB p χ φ₁ φ₂ W₁ w s g x) g' := by
-    intro n hn g g'
-    show (1 : ℂ) * kB p χ φ₁ φ₂ W₁ w s (n * g') x = 1 * kB p χ φ₁ φ₂ W₁ w s g' x
-    rw [hNinv n hn]
-  have h44 := (RSCarrier.rsLocalIntegral_comp_mul_right_eq_mul_rsLocalIntegral_of_map_mul_right_eq μ₂
-    (unipotentGL2Hom (R := (p.adicCompletion ℚ))).range hNcl μN₂ k (map_mul_right_eq_self μ₂ k) (fun _ => (1 : ℝ)) measurable_const
-    (fun _ => one_pos) (fun _ _ => (one_mul (1 : ℝ)).symm) (fun _ _ _ => rfl) (1 / 2) (fun _ => (1 : ℂ))
-    (fun g => kB p χ φ₁ φ₂ W₁ w s g x) measurable_const (hsec x) hWF).2
-  simpa only [RSCarrier.rsLocalIntegral, one_mul, Complex.ofReal_one, Complex.one_cpow, mul_one] using h44
 
 theorem lintegral_kB_mul_right [SecondCountableTopology (GL (Fin 2) (p.adicCompletion ℚ))] [LocallyCompactSpace (GL (Fin 2) (p.adicCompletion ℚ))]
     (μ₂ : Measure (GL (Fin 2) (p.adicCompletion ℚ))) [μ₂.IsHaarMeasure] [μ₂.IsMulRightInvariant]

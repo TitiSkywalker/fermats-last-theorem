@@ -112,47 +112,6 @@ noncomputable def RelEffDivisor.pullbackAlong {C : Scheme.{u}}
     rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_comap_snd Dcan.I φ hφ) s]
     exact Dcan.finrank_eq (φ s)
 
-theorem pullsBack_pullbackAlong {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)}
-    {r : ℕ} {Csym : Scheme.{u}} {csym : Csym ⟶ Spec (CommRingCat.of k)}
-    (Dcan : RelEffDivisor C c r Csym csym)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (φ : T ⟶ Csym)
-    (hφ : φ ≫ csym = t) :
-    PullsBack Dcan φ hφ (Dcan.pullbackAlong φ hφ) := rfl
-
-lemma PullsBack.eq_pullbackAlong {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)}
-    {r : ℕ} {Csym : Scheme.{u}} {csym : Csym ⟶ Spec (CommRingCat.of k)}
-    {Dcan : RelEffDivisor C c r Csym csym}
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {φ : T ⟶ Csym}
-    {hφ : φ ≫ csym = t} {D' : RelEffDivisor C c r T t} (h : PullsBack Dcan φ hφ D') :
-    D' = Dcan.pullbackAlong φ hφ :=
-  RelEffDivisor.ext h.symm
-
-lemma PullsBack.isPullback {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of k)} {r : ℕ}
-    {Csym : Scheme.{u}} {csym : Csym ⟶ Spec (CommRingCat.of k)}
-    {Dcan : RelEffDivisor C c r Csym csym}
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {φ : T ⟶ Csym}
-    {hφ : φ ≫ csym = t} {D' : RelEffDivisor C c r T t} (h : PullsBack Dcan φ hφ D') :
-    ∃ ψ : D'.I.subscheme ⟶ Dcan.I.subscheme,
-      IsPullback ψ (D'.I.subschemeι ≫ pullback.snd c t)
-        (Dcan.I.subschemeι ≫ pullback.snd c csym) φ := by
-  obtain rfl := h.eq_pullbackAlong
-  exact ⟨_, isPullback_comap_snd Dcan.I φ hφ⟩
-
-lemma RelEffDivisor.pullbackAlong_comp {C : Scheme.{u}}
-    {c : C ⟶ Spec (CommRingCat.of k)} {r : ℕ}
-    {Csym : Scheme.{u}} {csym : Csym ⟶ Spec (CommRingCat.of k)}
-    (Dcan : RelEffDivisor C c r Csym csym)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (φ : T ⟶ Csym) (hφ : φ ≫ csym = t)
-    {T' : Scheme.{u}} {t' : T' ⟶ Spec (CommRingCat.of k)} (φ' : T' ⟶ T)
-    (hφ' : φ' ≫ t = t') :
-    (Dcan.pullbackAlong φ hφ).pullbackAlong φ' hφ' =
-      Dcan.pullbackAlong (φ' ≫ φ) (by rw [Category.assoc, hφ, hφ']) := by
-  refine RelEffDivisor.ext ?_
-  change (Dcan.I.comap _).comap _ = Dcan.I.comap _
-  rw [← Scheme.IdealSheafData.comap_comp]
-  congr 1
-  ext <;> simp
-
 structure UnivDivisorPack (C : Scheme.{u}) (c : C ⟶ Spec (CommRingCat.of k)) (r : ℕ)
     (Csym : Scheme.{u}) (csym : Csym ⟶ Spec (CommRingCat.of k)) where
   Dcan : RelEffDivisor C c r Csym csym

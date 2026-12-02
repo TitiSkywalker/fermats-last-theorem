@@ -20,39 +20,13 @@ def CoeffIn (I : Ideal B) (f : MvPowerSeries σ B) : Prop := ∀ d : σ →₀ �
 
 theorem CoeffIn.top (f : MvPowerSeries σ B) : CoeffIn ⊤ f := fun _ => Submodule.mem_top
 
-theorem CoeffIn.mono {I J : Ideal B} (h : I ≤ J) {f : MvPowerSeries σ B} (hf : CoeffIn I f) : CoeffIn J f :=
-  fun d => h (hf d)
-
-theorem CoeffIn.zero (I : Ideal B) : CoeffIn I (0 : MvPowerSeries σ B) := fun d => by
-  rw [map_zero]; exact I.zero_mem
-
-theorem CoeffIn.add {I : Ideal B} {f g : MvPowerSeries σ B} (hf : CoeffIn I f) (hg : CoeffIn I g) :
-    CoeffIn I (f + g) := fun d => by
-  rw [map_add]; exact I.add_mem (hf d) (hg d)
-
 theorem CoeffIn.sum {I : Ideal B} {κ : Type*} (s : Finset κ) {f : κ → MvPowerSeries σ B}
     (hf : ∀ l ∈ s, CoeffIn I (f l)) : CoeffIn I (∑ l ∈ s, f l) := fun d => by
   rw [map_sum]; exact I.sum_mem fun l hl => hf l hl d
 
-theorem CoeffIn.smul {I : Ideal B} (r : B) {f : MvPowerSeries σ B} (hf : CoeffIn I f) : CoeffIn I (r • f) :=
-  fun d => by rw [map_smul, smul_eq_mul]; exact I.mul_mem_left r (hf d)
-
 theorem CoeffIn.smul_mem {I J : Ideal B} {r : B} (hr : r ∈ J) {f : MvPowerSeries σ B} (hf : CoeffIn I f) :
     CoeffIn (J * I) (r • f) :=
   fun d => by rw [map_smul, smul_eq_mul]; exact Ideal.mul_mem_mul hr (hf d)
-
-theorem CoeffIn.mul_right {I : Ideal B} {f : MvPowerSeries σ B} (hf : CoeffIn I f) (g : MvPowerSeries σ B) :
-    CoeffIn I (f * g) := fun d => by
-  classical
-  rw [coeff_mul]
-  exact I.sum_mem fun p _ => I.mul_mem_right _ (hf p.1)
-
-theorem CoeffIn.subst {τ : Type*} {a : σ → MvPowerSeries τ B} (ha : HasSubst a) {I : Ideal B}
-    {f : MvPowerSeries σ B} (hf : CoeffIn I f) : CoeffIn I (subst a f) := fun e => by
-  rw [coeff_subst ha f e]
-  refine finsum_induction (fun x => x ∈ I) I.zero_mem (fun x y hx hy => I.add_mem hx hy) fun d => ?_
-  rw [smul_eq_mul]
-  exact I.mul_mem_right _ (hf d)
 
 theorem coeffIn_maximalIdeal_iff [IsLocalRing B] (f : MvPowerSeries σ B) :
     CoeffIn (maximalIdeal B) f ↔ map (residue B) f = 0 := by

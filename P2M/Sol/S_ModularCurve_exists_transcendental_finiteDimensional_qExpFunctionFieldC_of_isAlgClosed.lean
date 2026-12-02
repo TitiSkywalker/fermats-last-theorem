@@ -92,11 +92,6 @@ theorem map_mem_adjoin {S : Set (LaurentSeries κ)} {y : LaurentSeries κ} (hy :
       exact subset_adjoin k _ ⟨z, hz, rfl⟩
   exact hle hy'
 
-theorem map_mem_qExpFunctionFieldC {y : LaurentSeries κ} (hy : y ∈ qExpFunctionFieldC κ Γ) :
-    Φ φ y ∈ qExpFunctionFieldC k Γ := by
-  have h := map_mem_adjoin φ hy
-  rwa [image_intFormRatiosC] at h
-
 variable (Γ)
 
 local notation "Fκ" => qExpFunctionFieldC κ Γ

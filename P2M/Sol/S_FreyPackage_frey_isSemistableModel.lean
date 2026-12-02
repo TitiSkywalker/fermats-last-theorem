@@ -114,12 +114,6 @@ theorem freyCurveInt_Δ_mul (P : FreyPackage) :
     norm_num
   exact_mod_cast h
 
-theorem freyCurveInt_Δ_ne_zero (P : FreyPackage) : (freyCurveInt P).Δ ≠ 0 := by
-  intro h
-  have := freyCurveInt_Δ_mul P
-  rw [h, zero_mul] at this
-  exact pow_ne_zero _ P.habc0 this.symm
-
 theorem dvd_abc_of_dvd_freyCurveInt_Δ (P : FreyPackage) {q : ℕ} (hq : q.Prime)
     (hdvd : (q : ℤ) ∣ (freyCurveInt P).Δ) : (q : ℤ) ∣ P.a * P.b * P.c := by
   have hqZ : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq

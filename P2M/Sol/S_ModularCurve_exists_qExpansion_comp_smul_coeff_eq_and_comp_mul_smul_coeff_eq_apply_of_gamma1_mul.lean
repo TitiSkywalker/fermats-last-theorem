@@ -26,13 +26,6 @@ theorem periodic_disc_one : Periodic ((Δ : ℍ → ℂ) ∘ ofComplex) 1 := by
   have := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant one_mem_strictPeriods_SL
   rwa [CuspForm.coe_discriminant] at this
 
-theorem isBoundedAtImInfty_disc : IsBoundedAtImInfty (Δ : ℍ → ℂ) := by
-  have := ModularFormClass.bdd_at_infty CuspForm.discriminant
-  rwa [CuspForm.coe_discriminant] at this
-
-theorem disc_pow_ne_zero (m : ℕ) (τ : ℍ) : (Δ ^ m : ℍ → ℂ) τ ≠ 0 := by
-  rw [Pi.pow_apply]; exact pow_ne_zero _ (discriminant_ne_zero τ)
-
 theorem periodic_ofComplex_natCast {g : ℍ → ℂ} (h : Periodic (g ∘ ofComplex) 1) (n : ℕ) :
     Periodic (g ∘ ofComplex) n := by
   simpa using h.nat_mul n
@@ -148,64 +141,17 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
   rw [← qExpansion_coeff_unique' (natCast_pos (N * h)) (analyticAt_cuspFunction_zero (natCast_pos (N * h))
     (by simpa using hperN) hg hbd) hsum n]
 
-theorem qExpansion_widthDiv_rat (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g)
-    (hper : Periodic (g ∘ ofComplex) h) (hbd : IsBoundedAtImInfty g)
-    (hrat : ∀ n, ∃ r : ℚ, (qExpansion ((N * h : ℕ) : ℝ) g).coeff n = (r : ℂ)) (n : ℕ) :
-    ∃ r : ℚ, (qExpansion h g).coeff n = (r : ℂ) := by
-  obtain ⟨r, hr⟩ := hrat (N * n)
-  rw [qExpansion_coeff_width_mul N h hg hper hbd, if_pos (dvd_mul_right N n),
-    Nat.mul_div_cancel_left _ (NeZero.pos N)] at hr
-  exact ⟨r, hr⟩
-
 end Width
 
 section Group
 
 variable (N : ℕ)
 
-def redN (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod N) :=
-  (γ : Matrix (Fin 2) (Fin 2) ℤ).map ((↑) : ℤ → ZMod N)
-
-def vm (γ : SL(2, ℤ)) (v : Fin 2 → ZMod N) : Fin 2 → ZMod N := Matrix.vecMul v (redN N γ)
-
 def ds (s : ℕ) (v : Fin 2 → ZMod N) : Fin 2 → ZMod N := ![v 0, (s : ZMod N) * v 1]
-
-theorem redN_eq (γ : SL(2, ℤ)) : redN N γ = (Int.castRingHom (ZMod N)).mapMatrix (γ : Matrix (Fin 2) (Fin 2) ℤ) :=
-  rfl
-
-theorem redN_mul (γ γ' : SL(2, ℤ)) : redN N (γ * γ') = redN N γ * redN N γ' := by
-  rw [redN_eq, redN_eq, redN_eq, Matrix.SpecialLinearGroup.coe_mul, map_mul]
-
-theorem redN_one : redN N 1 = 1 := by
-  rw [redN, Matrix.SpecialLinearGroup.coe_one]; simp
-
-theorem vm_mul (γ γ' : SL(2, ℤ)) (v : Fin 2 → ZMod N) : vm N (γ * γ') v = vm N γ' (vm N γ v) := by
-  simp only [vm, redN_mul, Matrix.vecMul_vecMul]
-
-theorem vm_one (v : Fin 2 → ZMod N) : vm N 1 v = v := by simp [vm, redN_one]
-
-theorem vm_ne_zero (γ : SL(2, ℤ)) {v : Fin 2 → ZMod N} (hv : v ≠ 0) : vm N γ v ≠ 0 := by
-  intro h
-  apply hv
-  have : vm N γ⁻¹ (vm N γ v) = v := by rw [← vm_mul, mul_inv_cancel, vm_one]
-  rw [← this, h, vm, Matrix.zero_vecMul]
-
-theorem ds_ne_zero {s : ℕ} (hs : s.Coprime N) {v : Fin 2 → ZMod N} (hv : v ≠ 0) : ds N s v ≠ 0 := by
-  intro h
-  apply hv
-  have h0 : v 0 = 0 := by simpa [ds] using congrFun h 0
-  have h1 : (s : ZMod N) * v 1 = 0 := by simpa [ds] using congrFun h 1
-  have hu : IsUnit (s : ZMod N) := (ZMod.unitOfCoprime s hs).isUnit
-  have h1' : v 1 = 0 := by simpa using hu.mul_left_cancel (h1.trans (mul_zero _).symm)
-  funext i; fin_cases i <;> simp [h0, h1']
 
 theorem T_pow_mem_Gamma1 (t : ℤ) : ModularGroup.T ^ t ∈ Gamma1 N := by
   rw [Gamma1_mem, ModularGroup.coe_T_zpow]
   simp
-
-theorem conj_mem_Gamma (α : SL(2, ℤ)) {g : SL(2, ℤ)} (hg : g ∈ CongruenceSubgroup.Gamma N) :
-    α * g * α⁻¹ ∈ CongruenceSubgroup.Gamma N :=
-  Subgroup.Normal.conj_mem (Gamma_normal N) g hg α
 
 theorem Gamma_le_Gamma1 : CongruenceSubgroup.Gamma N ≤ Gamma1 N := by
   intro g hg
@@ -405,9 +351,6 @@ def cw (G : ℍ → ℂ) (α : SL(2, ℤ)) : ℍ → ℂ := fun τ => G (α • 
 
 theorem cw_apply (G : ℍ → ℂ) (α : SL(2, ℤ)) (τ : ℍ) : cw G α τ = G (α • τ) := rfl
 
-theorem cw_mul (G : ℍ → ℂ) (α β : SL(2, ℤ)) : cw G (α * β) = cw (cw G α) β := by
-  funext τ; simp [cw, mul_smul]
-
 theorem cw_one (G : ℍ → ℂ) : cw G 1 = G := by funext τ; simp [cw]
 
 theorem cw_eq_slash (G : ℍ → ℂ) (α : SL(2, ℤ)) : cw G α = G ∣[(0 : ℤ)] α := by
@@ -427,8 +370,6 @@ def cwAlgHom (α : SL(2, ℤ)) : (ℍ → ℂ) →ₐ[ℂ] (ℍ → ℂ) where
   commutes' _ := rfl
 
 @[scoped simp] theorem cwAlgHom_apply (α : SL(2, ℤ)) (G : ℍ → ℂ) : cwAlgHom α G = cw G α := rfl
-
-theorem cw_mul_fun (G G' : ℍ → ℂ) (α : SL(2, ℤ)) : cw (G * G') α = cw G α * cw G' α := rfl
 
 theorem periodic_of_T_invariant {G : ℍ → ℂ} (h : ∀ τ : ℍ, G (ModularGroup.T • τ) = G τ) :
     Periodic (G ∘ ofComplex) 1 := by

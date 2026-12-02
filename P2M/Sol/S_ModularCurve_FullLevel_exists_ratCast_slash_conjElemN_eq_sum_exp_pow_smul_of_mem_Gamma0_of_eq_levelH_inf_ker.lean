@@ -47,16 +47,6 @@ theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr q * conjElemN q γ = (γ : GL (Fi
 theorem conjElem_eq (γ : SL(2, ℤ)) : conjElemN q γ = (Dr q)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr q := by
   rw [mul_assoc, ← Dr_mul_conjElem, inv_mul_cancel_left]
 
-theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
-  ext
-  simp
-
-theorem det_conjElem (γ : SL(2, ℤ)) : (conjElemN q γ).det = 1 := by
-  rw [conjElem_eq, map_mul, map_mul, map_inv, det_coeSL, mul_one, inv_mul_cancel]
-
-theorem det_conjElem_val (γ : SL(2, ℤ)) : ((conjElemN q γ).det : ℝ) = 1 := by
-  rw [det_conjElem]; rfl
-
 variable {q}
 
 def upMat (δ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ := !![δ 0 0, (q : ℤ) * δ 0 1; δ 1 0 / q, δ 1 1]
@@ -183,8 +173,6 @@ include hqM'
 theorem isCoprime_q_M' : IsCoprime (q : ℤ) (M' : ℤ) := by
   rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_natCast_natCast]
   exact hqM'.cop
-
-theorem coprime_q_M' : Nat.Coprime q M' := hqM'.cop
 
 omit [NeZero q] in
 theorem M'_ne_zero [NeZero M'] : M' ≠ 0 := NeZero.ne M'
@@ -539,8 +527,6 @@ include hqM'
 theorem levelN_pos : (0 : ℝ) < ((q * M' : ℕ) : ℝ) :=
   Nat.cast_pos.mpr (Nat.pos_of_ne_zero (mul_ne_zero (NeZero.ne q) (M'_ne_zero hqM')))
 
-theorem neZero_levelN : NeZero (q * M') := ⟨mul_ne_zero (NeZero.ne q) (M'_ne_zero hqM')⟩
-
 theorem FF_slash_Dr {k : ℤ} (f : ModularForm (Γ q M' H₁) k) : (⇑(FF hqM' f) : ℍ → ℂ) ∣[k] Dr q = ⇑f := by
   rw [coe_FF, ← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one]
 
@@ -753,10 +739,6 @@ theorem liftSL_entry (X : SL(2, ZMod (q * M'))) (i j : Fin 2) :
   simpa using this
 
 def red (γ : SL(2, ℤ)) (i j : Fin 2) : ZMod (q * M') := ((γ i j : ℤ) : ZMod (q * M'))
-
-omit [NeZero M'] in
-theorem red_apply (γ : SL(2, ℤ)) (i j : Fin 2) : red (q := q) (M' := M') γ i j = ((γ i j : ℤ) : ZMod (q * M')) :=
-  rfl
 
 omit [NeZero M'] in
 theorem red_det (γ : SL(2, ℤ)) : red (q := q) (M' := M') γ 0 0 * red γ 1 1 - red γ 0 1 * red γ 1 0 = 1 := by

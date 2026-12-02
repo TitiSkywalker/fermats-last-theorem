@@ -264,9 +264,6 @@ def Ψ : ↥(N₀ M' A R₀ s k₀ K j) →+* ↥(AlgebraicCurve.TwoChartIntegra
   map_zero' := Subtype.ext (Subtype.ext (by push_cast; rw [map_zero]))
   map_add' g₁ g₂ := Subtype.ext (Subtype.ext (by push_cast; rw [map_add]))
 
-theorem Ψ_apply (g : ↥(N₀ M' A R₀ s k₀ K j)) :
-    Ψ M' A R₀ s k₀ K j g = ⟨⟨coeffEmb ↥k₀ (g : LaurentSeries ℚ), g.2.2.2.2.2.1⟩, g.2.2.2.2.2.2⟩ := rfl
-
 theorem residue_ιR_mem (g : ↥(N₀ M' A R₀ s k₀ K j)) :
     R₀.residue (ιR M' A R₀ s k₀ K j g) ∈ s.toValuationSubring := g.2.2.2.2.1
 

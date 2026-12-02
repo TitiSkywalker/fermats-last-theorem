@@ -296,9 +296,6 @@ lemma K_nonneg (b α e l : ℝ) (p : ℝ × ℝ × ℝ) (hp : 0 < p.2.2) : 0 ≤
   have : 0 ≤ p.2.2 ^ l := Real.rpow_nonneg hp.le _
   positivity
 
-lemma measurable_K (b α e l : ℝ) : Measurable (K b α e l) := by
-  unfold K; fun_prop
-
 lemma integrable_u (b α e : ℝ) (hb : 0 < b) (hα : -1 < α) (he : e - α - 1 ≤ -2) :
     Integrable (fun q : ℝ × ℝ => (|q.1| ^ α * Real.exp (-(b * q.2 ^ 2 * q.1 ^ 2))) *
       (|q.2| ^ e * Real.exp (-(Real.pi * (q.2 ^ 2)⁻¹)))) ((volume : Measure ℝ).prod volume) := by

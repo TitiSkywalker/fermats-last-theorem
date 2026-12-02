@@ -102,34 +102,6 @@ theorem rightConv_smul (φ : AdelicGL2 (𝓞 F) F → ℂ) (c : ℂ) (h : Adelic
   funext y
   ring
 
-theorem rightConv_sum_smul (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφc : Continuous φ)
-    {ι : Type} (s : Finset ι) (c : ι → ℂ) (b : ι → AdelicGL2 (𝓞 F) F → ℂ) (hb : ∀ i, Cc (b i)) :
-    rightConv F φ (∑ i ∈ s, c i • b i) = ∑ i ∈ s, c i • rightConv F φ (b i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    simp only [Finset.sum_empty]
-    exact rightConv_zero_right F φ
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha, rightConv_add φ hφc (Cc_smul _ (hb a)) ?_,
-      rightConv_smul, ih]
-    exact Finset.sum_induction _ (fun h => Cc h) (fun _ _ ha hb => Cc_add ha hb) Cc_zero (fun i _ => Cc_smul _ (hb i))
-
-theorem exists_finset_span (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφc : Continuous φ)
-    (W : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) [FiniteDimensional ℂ W] (hW : ∀ h ∈ W, Cc h) :
-    ∃ s : Finset (AdelicGL2 (𝓞 F) F → ℂ), ∀ h ∈ W,
-      rightConv F φ h ∈ Submodule.span ℂ (s : Set (AdelicGL2 (𝓞 F) F → ℂ)) := by
-  classical
-  let b := Module.finBasis ℂ W
-  refine ⟨Finset.univ.image fun i => rightConv F φ ((b i : W) : AdelicGL2 (𝓞 F) F → ℂ), fun h hh => ?_⟩
-  have hrep : h = ∑ i, (b.repr ⟨h, hh⟩ i) • ((b i : W) : AdelicGL2 (𝓞 F) F → ℂ) := by
-    have := b.sum_repr ⟨h, hh⟩
-    have := congrArg (fun v : W => (v : AdelicGL2 (𝓞 F) F → ℂ)) this
-    simpa only [Submodule.coe_sum, Submodule.coe_smul] using this.symm
-  rw [hrep, rightConv_sum_smul φ hφc _ _ _ (fun i => hW _ (b i).2)]
-  refine Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ?_)
-  exact Finset.mem_coe.mpr (Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩)
-
 end Generic
 
 section Places

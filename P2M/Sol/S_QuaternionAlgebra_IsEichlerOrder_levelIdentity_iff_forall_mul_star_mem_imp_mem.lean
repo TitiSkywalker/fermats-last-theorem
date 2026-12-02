@@ -18,26 +18,6 @@ open IsDedekindDomain NumberField QuaternionAlgebra CerednikDrinfeld
 
 namespace T2bG15
 
-theorem a_ne_zero {a b : ℚ} {q q' : ℕ} [Fact q.Prime] (hB : IsIndefiniteRamifiedExactlyAt a b q q') : a ≠ 0 := by
-  intro ha
-  have hu := QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt.isUnit_of_ne_zero hB (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) (by
-    intro h; have := congrArg QuaternionAlgebra.imI h; simp at this)
-  have hn : nrd (⟨0, 1, 0, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [nrd, ha]
-  obtain ⟨u, hu'⟩ := hu
-  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp [nrd]
-  rw [QuaternionAlgebra.nrd_mul, hu', hn, zero_mul] at h1
-  exact zero_ne_one h1
-
-theorem b_ne_zero {a b : ℚ} {q q' : ℕ} [Fact q.Prime] (hB : IsIndefiniteRamifiedExactlyAt a b q q') : b ≠ 0 := by
-  intro hb
-  have hu := QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt.isUnit_of_ne_zero hB (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) (by
-    intro h; have := congrArg QuaternionAlgebra.imJ h; simp at this)
-  have hn : nrd (⟨0, 0, 1, 0⟩ : ℍ[ℚ, a, b]) = 0 := by simp [nrd, hb]
-  obtain ⟨u, hu'⟩ := hu
-  have h1 : nrd ((u : ℍ[ℚ, a, b]) * ((u⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 := by rw [Units.mul_inv]; simp [nrd]
-  rw [QuaternionAlgebra.nrd_mul, hu', hn, zero_mul] at h1
-  exact zero_ne_one h1
-
 theorem star_mem {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {x : ℍ[ℚ, a, b]} (hx : x ∈ Λ) :
     star x ∈ Λ := by
   obtain ⟨⟨t, n, ht, -⟩, -⟩ := QuaternionAlgebra.IsOrder.exists_int_trd_eq_and_nrd_eq hΛ hx
@@ -53,10 +33,6 @@ theorem natCast_smul_eq_mul_star_mul {a b : ℚ} (t y : ℍ[ℚ, a, b]) (ℓ : �
     (ℓ : ℤ) • y = (y * star t) * t := by
   rw [mul_assoc, star_mul_eq_coe_nrd, ht, ← QuaternionAlgebra.coe_commutes, zsmul_eq_mul]
   norm_cast
-
-theorem qmPeriodMap_mul {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (τ : UpperHalfPlane) (m x : ℍ[ℚ, a, b]) :
-    qmPeriodMap ι τ (m * x) = ((ι m).map (algebraMap ℝ ℂ)).mulVec (qmPeriodMap ι τ x) := by
-  simp only [qmPeriodMap_apply, map_mul, Matrix.map_mul, Matrix.mulVec_mulVec]
 
 theorem span_image_mul_toAddSubgroup {a b : ℚ} (Λ : Submodule ℤ ℍ[ℚ, a, b]) (t : ℍ[ℚ, a, b]) :
     (Submodule.span ℤ ((fun y : ℍ[ℚ, a, b] => y * t) '' (Λ : Set ℍ[ℚ, a, b]))).toAddSubgroup =

@@ -222,12 +222,6 @@ theorem integrable_bound {Θ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hΘc : Contin
       rw [ofReal_norm, enorm_eq_nnnorm],
     ← ENNReal.ofReal_mul (norm_nonneg _), ← ENNReal.ofReal_mul hC0]
 
-theorem rpow_le_two_moments {x σ σ₀ : ℝ} (hx : 0 < x) (hσ : |σ - σ₀| ≤ 1) {N : ℕ} (hN : |σ₀| + 2 ≤ N) :
-    x ^ σ ≤ x ^ (N : ℤ) + x ^ (-(N : ℤ)) :=
-  rpow_le_zpow_add_zpow hx (by
-    have := abs_sub_abs_le_abs_sub σ σ₀
-    linarith)
-
 theorem differentiable_and_bounded
     (D : Set (AdelicGL2 (𝓞 ℚ) ℚ))
     (hD : IsFundamentalDomain (globalPoints (𝓞 ℚ) ℚ).range D

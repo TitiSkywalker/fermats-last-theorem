@@ -76,33 +76,6 @@ theorem flat_sections {R : Type} [CommRing R] {X : Scheme.{0}} (f : X ⟶ Spec (
     exact RingHom.Flat.comp (RingHom.Flat.of_bijective (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.bijective) h
   exact h'
 
-theorem isPullback_comp_of_factor {B B₁ : Type} [CommRing B] [IsLocalRing B] [CommRing B₁] [Algebra B B₁]
-    (hπ : Function.Surjective (algebraMap B B₁)) (hI : RingHom.ker (algebraMap B B₁) ≤ maximalIdeal B)
-    {A₁ X₀ X Xκ : Scheme.{0}} (f₁ : A₁ ⟶ Spec (.of B₁))
-    (f₀ : X₀ ⟶ Spec (.of B)) (g₀ : A₁ ⟶ X₀) (hg₀ : IsPullback g₀ f₁ f₀ (Spec.map (CommRingCat.ofHom (algebraMap B B₁))))
-    (f : X ⟶ Spec (.of B)) (g : A₁ ⟶ X) (hg : IsPullback g f₁ f (Spec.map (CommRingCat.ofHom (algebraMap B B₁))))
-    (bκ : Xκ ⟶ X₀) (pκ : Xκ ⟶ Spec (.of (ResidueField B)))
-    (hκ : IsPullback bκ pκ f₀ (Spec.map (CommRingCat.ofHom (algebraMap B (ResidueField B)))))
-    (jκ : Xκ ⟶ A₁) (hjκ : jκ ≫ g₀ = bκ) :
-    IsPullback (jκ ≫ g) pκ f (Spec.map (CommRingCat.ofHom (residue B))) := by
-  have hk : RingHom.ker (algebraMap B B₁) ≤ RingHom.ker (residue B) := by rwa [ker_residue]
-  let ρ : B₁ →+* ResidueField B := RingHom.liftOfSurjective (algebraMap B B₁) hπ ⟨residue B, hk⟩
-  have hρ : ρ.comp (algebraMap B B₁) = residue B := RingHom.liftOfRightInverse_comp _ _ _ _
-  have e1 : Spec.map (CommRingCat.ofHom ρ) ≫ Spec.map (CommRingCat.ofHom (algebraMap B B₁)) =
-      Spec.map (CommRingCat.ofHom (residue B)) := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hρ]
-  have e2 : Spec.map (CommRingCat.ofHom (algebraMap B (ResidueField B))) = Spec.map (CommRingCat.ofHom (residue B)) := rfl
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap B B₁))) :=
-    IsClosedImmersion.spec_of_surjective _ hπ
-  have hcomm : jκ ≫ f₁ = pκ ≫ Spec.map (CommRingCat.ofHom ρ) := by
-    rw [← cancel_mono (Spec.map (CommRingCat.ofHom (algebraMap B B₁))), Category.assoc, Category.assoc, e1,
-      ← hg₀.w, ← Category.assoc, hjκ, hκ.w, e2]
-  have big : IsPullback (jκ ≫ g₀) pκ f₀ (Spec.map (CommRingCat.ofHom ρ) ≫ Spec.map (CommRingCat.ofHom (algebraMap B B₁))) := by
-    rw [hjκ, e1, ← e2]; exact hκ
-  have sqL : IsPullback jκ pκ f₁ (Spec.map (CommRingCat.ofHom ρ)) := IsPullback.of_right big hcomm hg₀
-  have := IsPullback.paste_horiz sqL hg
-  rwa [e1] at this
-
 theorem specMap_mk_comp_eq_of_isTangentCoordsOfPairAt {T' : Type} [CommRing T'] [IsLocalRing T'] (I : Ideal T')
     (V : Type) [AddCommGroup V] [Module (ResidueField T') V] [Module (ResidueField T')ᵐᵒᵖ V]
     [IsCentralScalar (ResidueField T') V] [Module T' V] [IsScalarTower T' (ResidueField T') V]
@@ -370,34 +343,6 @@ namespace PV5M
 
 open Opposite TopologicalSpace AlgebraicGeometry.SmallExtension
 
-theorem map_parallel {X : Scheme.{0}} {U V : X.Opens} (f g : U ⟶ V) : X.presheaf.map f.op = X.presheaf.map g.op := by
-  rw [Subsingleton.elim f g]
-
-theorem ι_appLE_top {X : Scheme.{0}} (U : X.Opens) (e : (⊤ : (↑U : Scheme.{0}).Opens) ≤ U.ι ⁻¹ᵁ U) :
-    U.ι.appLE U ⊤ e = U.topIso.inv := by
-  rw [Scheme.Opens.ι_appLE, Scheme.Opens.topIso_inv]
-  exact map_parallel _ _
-
-theorem appLE_top_top {X Y : Scheme.{0}} (f : X ⟶ Y) (e : (⊤ : X.Opens) ≤ f ⁻¹ᵁ ⊤) :
-    f.appLE ⊤ ⊤ e = f.appTop := by
-  change f.app ⊤ ≫ X.presheaf.map (homOfLE e).op = f.app ⊤
-  rw [map_parallel (homOfLE e) (𝟙 _)]
-  erw [op_id, X.presheaf.map_id, Category.comp_id]
-
-theorem appLE_top_comp_topIso_inv {X Y : Scheme.{0}} (f : X ⟶ Y) (U : X.Opens) :
-    f.appLE ⊤ U le_top ≫ U.topIso.inv = (U.ι ≫ f).appTop := by
-  rw [Scheme.Hom.comp_appTop, Scheme.Opens.ι_appTop, Scheme.Opens.topIso_inv]
-  change (f.app ⊤ ≫ X.presheaf.map (homOfLE _).op) ≫ X.presheaf.map _ = f.app ⊤ ≫ _
-  rw [Category.assoc, ← X.presheaf.map_comp]
-  congr 1
-
-set_option maxHeartbeats 8000000 in
-theorem appLE_image_top {X Y : Scheme.{0}} (f : X ⟶ Y) (U : Y.Opens) (V : X.Opens) (e : V ≤ f ⁻¹ᵁ U)
-    (e' : V.ι ''ᵁ ⊤ ≤ f ⁻¹ᵁ (U.ι ''ᵁ ⊤)) :
-    f.appLE (U.ι ''ᵁ ⊤) (V.ι ''ᵁ ⊤) e' = U.topIso.hom ≫ f.appLE U V e ≫ V.topIso.inv := by
-  rw [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv]
-  erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
-
 theorem comp_base_apply {X Y Z : Scheme.{0}} (f : X ⟶ Y) (g : Y ⟶ Z) (x : X) : (f ≫ g).base x = g.base (f.base x) := rfl
 
 theorem ι_base_apply {X : Scheme.{0}} (U : X.Opens) (x : U) : U.ι.base x = x.1 := rfl
@@ -412,25 +357,6 @@ theorem surjective_specMap_residue (T' : Type) [CommRing T'] [IsLocalRing T'] [I
   obtain ⟨m, hm⟩ := Ideal.exists_maximal (ResidueField T')
   exact ⟨fun p => ⟨(⟨m, hm.isPrime⟩ : PrimeSpectrum (ResidueField T')), @Subsingleton.elim _ hsub _ _⟩⟩
 
-theorem comp_ι_eq_specMap {X : Scheme.{0}} {U : X.Opens} (hU : IsAffineOpen U) (R : Type) [CommRing R]
-    (p : Spec (CommRingCat.of R) ⟶ (U : Scheme.{0})) :
-    p ≫ U.ι = Spec.map (U.topIso.inv ≫ p.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom) ≫ hU.fromSpec := by
-  have hι : ⊤ ≤ (p ≫ U.ι) ⁻¹ᵁ U := by
-    rw [Scheme.Hom.comp_preimage, Scheme.Opens.ι_preimage_self]
-    exact le_top
-  have h1 := IsAffineOpen.SpecMap_appLE_fromSpec (p ≫ U.ι) hU (isAffineOpen_top _) hι
-  rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv] at h1
-  have h2 : p ≫ U.ι = Spec.map ((p ≫ U.ι).appLE U ⊤ hι ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom) ≫ hU.fromSpec := by
-    rw [Spec.map_comp, Category.assoc, h1, ← Category.assoc, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id, Category.id_comp]
-  rw [h2, ← Scheme.Hom.appLE_comp_appLE p U.ι U ⊤ ⊤ (fun x _ => x.2) le_top, ι_appLE_top, appLE_top_top, Category.assoc]
-
-theorem comp_idx_eq {X Y Z : Scheme.{0}} {ι : Type} (U : ι → X.Opens) (m : ∀ k, (↑(U k) : Scheme.{0}) ⟶ Y)
-    {k k' : ι} (h : k = k') (p : Z ⟶ ↑(U k)) (p' : Z ⟶ ↑(U k')) (hpp : p ≫ (U k).ι = p' ≫ (U k').ι) :
-    p ≫ m k = p' ≫ m k' := by
-  subst h
-  rw [cancel_mono] at hpp
-  rw [hpp]
-
 end PV5M
 
 namespace PVBK1bJ
@@ -444,11 +370,6 @@ noncomputable def sigmaLin {B : Type} [CommRing B] [IsLocalRing B] {C R : Type} 
   map_smul' := fun a x => by
     rw [Algebra.smul_def, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, map_mul, hσ₂,
       ← Algebra.smul_def]
-
-theorem sigmaLin_apply {B : Type} [CommRing B] [IsLocalRing B] {C R : Type} [CommRing C] [Algebra B C] [CommRing R]
-    [Algebra (ResidueField B) R]
-    (σ : (ResidueField B) ⊗[B] C ≃+* R) (hσ₂ : ∀ a : ResidueField B, σ (a ⊗ₜ[B] (1 : C)) = algebraMap (ResidueField B) R a)
-    (x : (ResidueField B) ⊗[B] C) : sigmaLin σ hσ₂ x = σ x := rfl
 
 end PVBK1bJ
 

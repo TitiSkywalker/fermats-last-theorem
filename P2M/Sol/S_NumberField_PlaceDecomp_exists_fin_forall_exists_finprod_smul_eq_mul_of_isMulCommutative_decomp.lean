@@ -47,28 +47,6 @@ theorem reps_congr (w : HeightOneSpectrum (𝓞 M)) (P Q : HeightOneSpectrum (�
   subst hPQ
   exact id
 
-theorem reps_mono (w : HeightOneSpectrum (𝓞 M)) (P : HeightOneSpectrum (𝓞 K))
-    (hP : HeightOneSpectrum.under (𝓞 K) w = P) (n n' : ℕ) (hn : n ≤ n') (hpos : 0 < n) :
-    (∃ c : Fin n → (HeightOneSpectrum.adicCompletion K P)ˣ,
-      ∀ a : (HeightOneSpectrum.adicCompletion K P)ˣ, ∃ (i : Fin n) (b : (HeightOneSpectrum.adicCompletion M w)ˣ),
-        (((∏ᶠ σ : ↥(NumberField.PlaceDecomp.decomp K M w), σ • b : (HeightOneSpectrum.adicCompletion M w)ˣ) :
-            (HeightOneSpectrum.adicCompletion M w)ˣ) : HeightOneSpectrum.adicCompletion M w) =
-          HeightOneSpectrum.Extension.adicCompletionSemialgHom K M (⟨w, hP⟩ : (P).Extension (𝓞 M))
-            ((a * (c i)⁻¹ : (HeightOneSpectrum.adicCompletion K P)ˣ) : HeightOneSpectrum.adicCompletion K P)) →
-    (∃ c : Fin n' → (HeightOneSpectrum.adicCompletion K P)ˣ,
-      ∀ a : (HeightOneSpectrum.adicCompletion K P)ˣ, ∃ (i : Fin n') (b : (HeightOneSpectrum.adicCompletion M w)ˣ),
-        (((∏ᶠ σ : ↥(NumberField.PlaceDecomp.decomp K M w), σ • b : (HeightOneSpectrum.adicCompletion M w)ˣ) :
-            (HeightOneSpectrum.adicCompletion M w)ˣ) : HeightOneSpectrum.adicCompletion M w) =
-          HeightOneSpectrum.Extension.adicCompletionSemialgHom K M (⟨w, hP⟩ : (P).Extension (𝓞 M))
-            ((a * (c i)⁻¹ : (HeightOneSpectrum.adicCompletion K P)ˣ) : HeightOneSpectrum.adicCompletion K P)) := by
-  rintro ⟨c, hc⟩
-  refine ⟨fun k => if hk : (k : ℕ) < n then c ⟨k, hk⟩ else c ⟨0, hpos⟩, fun a => ?_⟩
-  obtain ⟨i, b, hb⟩ := hc a
-  refine ⟨Fin.castLE hn i, b, ?_⟩
-  have hi : ((Fin.castLE hn i : Fin n') : ℕ) < n := i.2
-  simp only [Fin.val_castLE, Fin.is_lt, ↓reduceDIte, Fin.eta]
-  exact hb
-
 end places
 
 section tower

@@ -43,8 +43,6 @@ theorem smul_eq_smul_of_forall_apply_eq (σ : F ≃ₐ[E] F) (σ' : F ≃ₐ[K] 
 noncomputable def toAlgEquivOver (σ : F ≃ₐ[E] F) (hσ : ∀ x : K, σ x = x) : F ≃ₐ[K] F :=
   AlgEquiv.ofRingEquiv (f := σ.toRingEquiv) (fun x => hσ x)
 
-theorem toAlgEquivOver_apply (σ : F ≃ₐ[E] F) (hσ : ∀ x : K, σ x = x) (y : F) : toAlgEquivOver K σ hσ y = σ y := rfl
-
 theorem under_smul_of_forall_apply_eq (σ : F ≃ₐ[E] F) (hσ : ∀ x : K, σ x = x) (w : HeightOneSpectrum (𝓞 F)) :
     (σ • w).under (𝓞 K) = w.under (𝓞 K) := by
   rw [smul_eq_smul_of_forall_apply_eq K σ (toAlgEquivOver K σ hσ) (fun x => rfl) w]

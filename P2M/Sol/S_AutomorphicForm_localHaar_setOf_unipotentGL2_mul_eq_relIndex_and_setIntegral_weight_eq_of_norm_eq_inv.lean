@@ -29,8 +29,6 @@ theorem one_lt_qv : 1 < qv K v := by
 
 theorem qv_pos : 0 < qv K v := lt_trans zero_lt_one (one_lt_qv K v)
 
-theorem qv_ne_zero : qv K v ≠ 0 := (qv_pos K v).ne'
-
 theorem mem_integers_iff_norm (y : v.adicCompletion K) :
     y ∈ v.adicCompletionIntegers K ↔ ‖y‖ ≤ 1 := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
@@ -141,18 +139,6 @@ theorem inv_mem_localIntegralSet {g : GL (Fin 2) Kv} (hg : g ∈ localIntegralSe
   rw [mem_localIntegralSet] at hg ⊢
   rw [inv_inv]
   exact ⟨hg.2, hg.1⟩
-
-theorem mul_mem_localIntegralSet_iff_left {g h : GL (Fin 2) Kv} (hh : h ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hg => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v hgh (inv_mem_localIntegralSet K v hh)
-  rwa [mul_inv_cancel_right] at this
-
-theorem mul_mem_localIntegralSet_iff_right {g h : GL (Fin 2) Kv} (hg : g ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v (inv_mem_localIntegralSet K v hg) hgh
-  rwa [inv_mul_cancel_left] at this
 
 theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
     (hg : (g : Matrix (Fin 2) (Fin 2) Kv) = !![A, B; 0, D]) :
@@ -467,16 +453,6 @@ theorem pow_succ_mul_mem {s : ℕ} {y : Kv} (hy : π ^ s * y ∈ v.adicCompletio
     π ^ (s + 1) * y ∈ v.adicCompletionIntegers K := by
   rw [pow_mul_mem_iff K v π hπ] at hy ⊢
   exact hy.trans (pow_le_pow_right₀ (one_lt_qv K v).le (Nat.le_succ s))
-
-theorem Lam_mono (s : ℕ) : Lam K v Λ π s ≤ Lam K v Λ π (s + 1) := by
-  intro y hy
-  rw [mem_Lam] at hy ⊢
-  exact ⟨hy.1, pow_succ_mul_mem K v π hπ hy.2⟩
-
-theorem Lam_mono' {s t : ℕ} (hst : s ≤ t) : Lam K v Λ π s ≤ Lam K v Λ π t := by
-  induction hst with
-  | refl => exact le_rfl
-  | step _ ih => exact ih.trans (Lam_mono K v Λ π hπ _)
 
 theorem V_mono (s : ℕ) : V K v Λ π s ⊆ V K v Λ π (s + 1) := by
   rintro x ⟨y, k, hy, hk, rfl⟩

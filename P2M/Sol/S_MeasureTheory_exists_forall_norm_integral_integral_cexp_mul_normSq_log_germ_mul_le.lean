@@ -26,9 +26,6 @@ lemma sq_snd_le (p : ℝ × ℝ) : p.2 ^ 2 ≤ ‖p‖ ^ 2 := by
   calc p.2 ^ 2 = |p.2| ^ 2 := (sq_abs _).symm
     _ ≤ ‖p‖ ^ 2 := pow_le_pow_left₀ (abs_nonneg _) (abs_snd_le p) 2
 
-lemma norm_le_of_abs_le {p : ℝ × ℝ} {a : ℝ} (h1 : |p.1| ≤ a) (h2 : |p.2| ≤ a) : ‖p‖ ≤ a := by
-  rw [Prod.norm_def, Real.norm_eq_abs, Real.norm_eq_abs]; exact max_le h1 h2
-
 noncomputable def φ (t : ℝ) : ℝ := Real.smoothTransition (2 - t)
 
 lemma φ_contDiff : ContDiff ℝ (⊤ : ℕ∞) φ := by
@@ -131,9 +128,6 @@ lemma W_eq_zero_of_le {p : ℝ × ℝ} (hp : 1 / 4 ≤ ‖p‖) : W p = 0 := by
   rcases hp with h | h
   · rw [ψ_eq_zero h, zero_mul]
   · rw [ψ_eq_zero h, mul_zero, mul_zero]
-
-lemma W_eq_zero_of_snd {p : ℝ × ℝ} (hp : 1 / 4 ≤ |p.2|) : W p = 0 := by
-  unfold W; rw [ψ_eq_zero hp, mul_zero, mul_zero]
 
 lemma W_eq_Ψ {p : ℝ × ℝ} (hp : |p.2| ≤ 1 / 2) : W p = Ψ p := by
   unfold W Ψ
@@ -274,24 +268,6 @@ lemma L_bound (n : ℕ) (hn : n ≤ 4) (p : ℝ × ℝ) (hp : p ≠ 0) :
 lemma eq_of_exp_zC_eq_one {p : ℝ × ℝ} (h : Complex.exp (zC p) = 1) :
     p.1 = 0 ∧ ∃ k : ℤ, p.2 = k := (exp_zC_eq_one_iff p).1 h
 
-lemma mem_regSet_of_ne_zero_of_strip {p : ℝ × ℝ} (hp : p ≠ 0) (hs : |p.2| < 1 / 2) :
-    p ∈ regSet := by
-  intro h
-  obtain ⟨h1, k, hk⟩ := eq_of_exp_zC_eq_one h
-  have hk0 : (k : ℝ) = 0 := by
-    rw [hk] at hs
-    have : |(k : ℝ)| < 1 := by linarith
-    rw [← Int.cast_abs] at this
-    have hk1 : |k| < 1 := by exact_mod_cast this
-    have : k = 0 := by
-      rcases abs_lt.1 hk1 with ⟨h1, h2⟩
-      omega
-    simp [this]
-  apply hp
-  ext
-  · exact h1
-  · rw [hk, hk0]; rfl
-
 lemma natCast_le_top (i : ℕ) : (i : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) := by
   exact_mod_cast le_top
 
@@ -382,8 +358,6 @@ lemma gR_contDiff : ContDiff ℝ (⊤ : ℕ∞) gR := by
   · exact (contDiffAt_const (c := (0 : ℝ))).congr_of_eventuallyEq (gR_eventuallyEq_zero hz)
   · have hγ : ContDiffAt ℝ (⊤ : ℕ∞) γ p := γ_contDiffOn.contDiffAt (isOpen_regSet.mem_nhds hz)
     exact hγ.mul (contDiff_const.sub Ψ_contDiff).contDiffAt
-
-lemma gR_continuous : Continuous gR := gR_contDiff.continuous
 
 noncomputable def G (p : ℝ × ℝ) : ℝ := γ p * ψ₂ p
 

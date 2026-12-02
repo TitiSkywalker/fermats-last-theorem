@@ -623,32 +623,6 @@ variable {M : ℕ} [NeZero M]
 
 omit [NeZero M] in
 
-theorem diamond_eigen {χ : DirichletCharacter ℂ M} {h : CuspForm (Gamma1 M) 2}
-    (hh : CuspForm.IsEigenformWith χ h) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
-    CuspForm.diamondLinOne M 2 ℓ h = χ (ℓ : ZMod M) • h :=
-  hh.hasNebentypus.diamondLinOne_apply_eq_smul ((Nat.Prime.coprime_iff_not_dvd hℓ).2 hℓM)
-
-omit [NeZero M] in
-
-theorem hecke_eigen {χ : DirichletCharacter ℂ M} {h : CuspForm (Gamma1 M) 2}
-    (hh : CuspForm.IsEigenformWith χ h) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
-    CuspForm.heckeTLinOne 2 hℓ hℓM h = qCoeff (⇑h) ℓ • h := by
-  refine cusp_ext_of_qCoeff fun n => ?_
-  rw [CuspForm.qCoeff_heckeTLinOne 2 hℓ hℓM h n, diamond_eigen hh hℓ hℓM, qCoeff_smul, qCoeff_smul,
-    ← hh.hecke_of_not_dvd hℓ hℓM n]
-  split_ifs <;> ring
-
-omit [NeZero M] in
-
-theorem heckeU_eigen {χ : DirichletCharacter ℂ M} {h : CuspForm (Gamma1 M) 2}
-    (hh : CuspForm.IsEigenformWith χ h) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ℓ ∣ M)
-    (U : Module.End ℂ (CuspForm (Gamma1 M) 2)) (hU : ∀ f n, qCoeff (⇑(U f)) n = qCoeff (⇑f) (ℓ * n)) :
-    U h = qCoeff (⇑h) ℓ • h := by
-  refine cusp_ext_of_qCoeff fun n => ?_
-  rw [hU, qCoeff_smul, hh.hecke_of_dvd hℓ hℓM n]
-
-omit [NeZero M] in
-
 theorem dirichlet_pow_totient (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
     χ (ℓ : ZMod M) ^ Nat.totient M = 1 := by
   rw [← ZMod.coe_unitOfCoprime ℓ hℓ, ← map_pow, ← Units.val_pow_eq_pow_val, ZMod.pow_totient,
@@ -662,31 +636,10 @@ theorem dirichlet_ne_zero (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Na
   rw [h0, zero_pow totient_ne_zero] at h
   exact zero_ne_one h
 
-theorem conj_dirichlet (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
-    conj (χ (ℓ : ZMod M)) = (χ (ℓ : ZMod M))⁻¹ :=
-  (Complex.inv_eq_conj (Complex.norm_eq_one_of_pow_eq_one (dirichlet_pow_totient χ hℓ)
-    totient_ne_zero)).symm
-
 omit [NeZero M] in
 theorem inv_apply_dirichlet (χ : DirichletCharacter ℂ M) (ℓ : ℕ) :
     χ⁻¹ (ℓ : ZMod M) = (χ (ℓ : ZMod M))⁻¹ :=
   MulChar.inv_apply_eq_inv' χ _
-
-theorem dirichlet_ext {χ₁ χ₂ : DirichletCharacter ℂ M} (S : Finset ℕ)
-    (h : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → ℓ ∉ S → χ₁ (ℓ : ZMod M) = χ₂ (ℓ : ZMod M)) : χ₁ = χ₂ := by
-  refine MulChar.ext fun u => ?_
-  obtain ⟨ℓ, hℓgt, hℓp, hℓu⟩ := Nat.forall_exists_prime_gt_and_eq_mod (Units.isUnit u) (S.sup id)
-  have hℓS : ℓ ∉ S := fun hmem => by
-    have : ℓ ≤ S.sup id := Finset.le_sup (f := id) hmem
-    omega
-  have hcop : Nat.Coprime ℓ M := by
-    have hu : IsUnit ((ℓ : ℕ) : ZMod M) := by rw [hℓu]; exact Units.isUnit u
-    exact (ZMod.isUnit_iff_coprime ℓ M).1 hu
-  have hℓM : ¬ ℓ ∣ M := fun hdvd => by
-    have := Nat.Coprime.eq_one_of_dvd hcop hdvd
-    exact hℓp.one_lt.ne' this
-  rw [← hℓu]
-  exact h ℓ hℓp hℓM hℓS
 
 end Cusp
 

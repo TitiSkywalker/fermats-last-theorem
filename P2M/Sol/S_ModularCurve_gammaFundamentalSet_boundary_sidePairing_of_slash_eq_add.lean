@@ -78,8 +78,6 @@ theorem T_smul_coe (w : ℍ) : ((ModularGroup.T • w : ℍ) : ℂ) = (w : ℂ) 
 theorem S_smul_coe (w : ℍ) : ((ModularGroup.S • w : ℍ) : ℂ) = -((w : ℂ))⁻¹ := by
   rw [UpperHalfPlane.modular_S_smul]; simp [inv_neg]
 
-theorem ray_pt_im (x y : ℝ) : ((x : ℂ) + y * Complex.I).im = y := by simp
-
 theorem T_smul_leftRay {y : ℝ} (hy : 0 < y) :
     ModularGroup.T • ofComplex (-(1 / 2) + y * Complex.I) = ofComplex (1 / 2 + y * Complex.I) := by
   have h1 : (0 : ℝ) < (-(1 / 2 : ℂ) + y * Complex.I).im := by simpa using hy

@@ -66,15 +66,6 @@ theorem intSeriesC_eq_zero_iff {K : Type*} [Field K] [CharZero K] (p : PowerSeri
   · rintro rfl
     exact intSeriesC_zero K
 
-theorem intSeriesC_add {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
-    intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
-  simp [intSeriesC]
-
-theorem intSeriesC_C (K : Type*) [Field K] (z : ℤ) :
-    intSeriesC K (PowerSeries.C z) = HahnSeries.C (z : K) := by
-  rw [intSeriesC, PowerSeries.map_C, ofPowerSeries_C]
-  simp
-
 theorem intSeriesC_eq_of_isIntegralQExp {f : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp f p) :
     intSeriesC ℂ p = ofPowerSeries ℤ ℂ (qExpansion 1 f) := by
   rw [intSeriesC]
@@ -238,9 +229,6 @@ theorem isDiamondAutHBar_apply {d : (ZMod M)ˣ} {σ : xHFunctionFieldBar M H ≃
       ((σ (gen f g hf hg hg0) : xHFunctionFieldBar M H) : LaurentSeries ℚbar) = coeffEmb ℚbar y ∧
       coeffMap (algebraMap ℚ ℂ) y * slashQ k g γ = slashQ k f γ :=
   h k f g pf pg hf hg hg0 γ hγ hγd
-
-theorem coeffEmb_injective : Function.Injective (coeffEmb ℚbar) :=
-  coeffMap_injective (algebraMap ℚ ℚbar).injective
 
 theorem algEquiv_ext_of_ratios {σ σ' : xHFunctionFieldBar M H ≃ₐ[ℚbar] xHFunctionFieldBar M H}
     (h : ∀ (x : LaurentSeries ℚ) (hx : x ∈ intFormRatiosC ℚ (CohCarrier.GammaH M H)),

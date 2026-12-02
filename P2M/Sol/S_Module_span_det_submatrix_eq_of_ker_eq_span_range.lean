@@ -234,14 +234,6 @@ def extL : (ι → R) →ₗ[R] (ι ⊕ ι' → R) where
 theorem col_adjoin_inl (j : κ) : (fun r => adjoin X A r (Sum.inl j)) = extL (fun i => X i j) := by
   ext r; rcases r with i | i' <;> rfl
 
-theorem col_adjoin_inr (j : ι') :
-    (fun r => adjoin X A r (Sum.inr j)) = Sum.elim (fun i => A i j) (-(Pi.single j (1 : R) : ι' → R)) := by
-  ext r
-  rcases r with i | i'
-  · rfl
-  · show (-1 : Matrix ι' ι' R) i' j = (-(Pi.single j (1 : R) : ι' → R)) i'
-    rw [Matrix.neg_apply, Matrix.one_apply, Pi.neg_apply, Pi.single_apply]
-
 include hX hA in
 theorem ker_sumPres_eq_span : LinearMap.ker (sumPres π π') =
     Submodule.span R (Set.range fun s : κ ⊕ ι' => fun r => adjoin X A r s) := by

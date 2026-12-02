@@ -149,13 +149,6 @@ theorem evalAt_eq_of_ord_sub_algebraMap_pos (w : Place K F) (hw : w.IsRational) 
   rw [evalAt_sub_algebraMap w hw ht c] at h0
   exact sub_eq_zero.mp h0
 
-theorem mem_of_ord_sub_algebraMap_pos (w : Place K F) (t : F) (c : K)
-    (h : 0 < w.ord (t - algebraMap K F c)) : t ∈ w.toValuationSubring := by
-  have hne : t - algebraMap K F c ≠ 0 := by
-    intro h0; rw [h0, Place.ord_zero] at h; exact lt_irrefl _ h
-  have hmem : t - algebraMap K F c ∈ w.toValuationSubring := mem_of_ord_nonneg w hne h.le
-  simpa using add_mem hmem (w.algebraMap_mem' c)
-
 theorem ord_sub_evalAt_pos (w : Place K F) (hw : w.IsRational) {f : F}
     (hf : f ∈ w.toValuationSubring) (hne : f - algebraMap K F (w.evalAt f) ≠ 0) :
     0 < w.ord (f - algebraMap K F (w.evalAt f)) := by

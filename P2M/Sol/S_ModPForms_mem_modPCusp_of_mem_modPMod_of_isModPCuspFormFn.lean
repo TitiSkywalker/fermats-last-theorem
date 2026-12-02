@@ -148,19 +148,6 @@ theorem isModPCuspFormFn_coeffMap (m : ℕ) (G : LaurentSeries K) (hG : IsModPCu
     rw [map_mul, map_mul, map_pow, map_pow, map_pow, map_sub, hc, map_inv₀, coeffMap_jqModC] at h
     exact h
 
-theorem isModPFormFn_coeffMap (m : ℕ) (G : LaurentSeries K) (hG : IsModPFormFn K m G) :
-    IsModPFormFn L m (coeffMap ι G) := by
-  obtain ⟨h1, h2⟩ := hG
-  have hc : coeffMap ι (algebraMap K (LaurentSeries K) 1728) = algebraMap L (LaurentSeries L) 1728 := by
-    rw [coeffMap_algebraMap', map_ofNat]
-  refine ⟨?_, ?_⟩
-  · have h := isIntegral_coeffMap_gen ι (jqModC K) _ h1
-    rw [map_mul, map_mul, map_pow, map_pow, map_pow, map_sub, hc, coeffMap_jqModC] at h
-    exact h
-  · have h := isIntegral_coeffMap_gen ι (jqModC K)⁻¹ _ h2
-    rw [map_mul, map_mul, map_pow, map_pow, map_pow, map_sub, hc, map_inv₀, coeffMap_jqModC] at h
-    exact h
-
 theorem coeffMap_mem_modularFunctionFieldC (N : ℕ) [NeZero N] {G : LaurentSeries K}
     (hG : G ∈ modularFunctionFieldC K N) : coeffMap ι G ∈ modularFunctionFieldC L N := by
   let T : Subfield (LaurentSeries K) := (modularFunctionFieldC L N).toSubfield.comap (coeffMap ι)
@@ -184,18 +171,6 @@ theorem map_mem_modPMod {K L : Type} [Field K] [Field L] (ι : K →+* L) (N : �
     {φ : PowerSeries K} (h : φ ∈ ModPForms.modPMod N k K) :
     PowerSeries.map ι φ ∈ ModPForms.modPMod N k L := by
   unfold ModPForms.modPMod at h ⊢
-  induction h using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨f, a, ha, rfl⟩ := hx
-    exact Submodule.subset_span ⟨f, a, ha, map_mk_intCast ι a⟩
-  | zero => rw [map_zero]; exact Submodule.zero_mem _
-  | add x y _ _ hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
-  | smul c x _ hx => rw [map_smul']; exact Submodule.smul_mem _ _ hx
-
-theorem map_mem_modPCusp {K L : Type} [Field K] [Field L] (ι : K →+* L) (N : ℕ) (k : ℤ)
-    {φ : PowerSeries K} (h : φ ∈ ModPForms.modPCusp N k K) :
-    PowerSeries.map ι φ ∈ ModPForms.modPCusp N k L := by
-  unfold ModPForms.modPCusp at h ⊢
   induction h using Submodule.span_induction with
   | mem x hx =>
     obtain ⟨f, a, ha, rfl⟩ := hx
@@ -259,28 +234,6 @@ theorem mem_modPCusp_of_map_mem (N : ℕ) (k : ℤ) (φ : PowerSeries K)
   | zero => intro c; rw [smul_zero, map_zero]; exact Submodule.zero_mem _
   | add x y _ _ hx hy => intro c; rw [smul_add, map_add]; exact Submodule.add_mem _ (hx c) (hy c)
   | smul d x _ hx => intro c; rw [smul_smul]; exact hx (c * d)
-
-theorem mem_modPMod_of_map_mem (N : ℕ) (k : ℤ) (φ : PowerSeries K)
-    (h : PowerSeries.map ι φ ∈ ModPForms.modPMod N k L) : φ ∈ ModPForms.modPMod N k K := by
-  obtain ⟨r, hr1, hr2⟩ := exists_retraction ι
-  suffices H : ∀ ψ ∈ ModPForms.modPMod N k L, ∀ c : L, cmap r (c • ψ) ∈ ModPForms.modPMod N k K by
-    have := H _ h 1
-    rwa [one_smul, cmap_map ι r hr1] at this
-  intro ψ hψ
-  unfold ModPForms.modPMod at hψ
-  induction hψ using Submodule.span_induction with
-  | mem x hx =>
-    intro c
-    obtain ⟨f, a, ha, rfl⟩ := hx
-    rw [← map_mk_intCast ι a, cmap_smul_map ι r hr2]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨f, a, ha, rfl⟩)
-  | zero => intro c; rw [smul_zero, map_zero]; exact Submodule.zero_mem _
-  | add x y _ _ hx hy => intro c; rw [smul_add, map_add]; exact Submodule.add_mem _ (hx c) (hy c)
-  | smul d x _ hx => intro c; rw [smul_smul]; exact hx (c * d)
-
-theorem map_mem_modPCusp_iff (N : ℕ) (k : ℤ) (φ : PowerSeries K) :
-    PowerSeries.map ι φ ∈ ModPForms.modPCusp N k L ↔ φ ∈ ModPForms.modPCusp N k K :=
-  ⟨mem_modPCusp_of_map_mem ι N k φ, map_mem_modPCusp ι N k⟩
 
 end Down
 

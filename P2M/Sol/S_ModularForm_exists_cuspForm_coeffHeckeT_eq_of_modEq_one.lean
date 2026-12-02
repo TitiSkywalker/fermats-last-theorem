@@ -71,21 +71,11 @@ theorem val_coeGL (γ : SL(2, ℤ)) :
     ((γ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = (γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom ℝ) :=
   rfl
 
-theorem map_coe_zmod_mul_inv (γ : SL(2, ℤ)) :
-    ((γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N))) *
-      ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N)) = 1 := by
-  rw [← Matrix.map_mul, ← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel,
-    Matrix.SpecialLinearGroup.coe_one, Matrix.map_one _ (map_zero _) (map_one _)]
-
 theorem map_coe_zmod_inv_mul (γ : SL(2, ℤ)) :
     (((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N))) *
       (γ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N)) = 1 := by
   rw [← Matrix.map_mul, ← Matrix.SpecialLinearGroup.coe_mul, inv_mul_cancel,
     Matrix.SpecialLinearGroup.coe_one, Matrix.map_one _ (map_zero _) (map_one _)]
-
-theorem coe_mul_coe_inv (γ : SL(2, ℤ)) :
-    (γ : Matrix (Fin 2) (Fin 2) ℤ) * ((γ⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = 1 := by
-  rw [← Matrix.SpecialLinearGroup.coe_mul, mul_inv_cancel, Matrix.SpecialLinearGroup.coe_one]
 
 theorem mem_Gamma_of_map_eq_one {δ : SL(2, ℤ)}
     (h : (δ : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N)) = 1) : δ ∈ Gamma N := by

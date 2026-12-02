@@ -418,11 +418,6 @@ theorem projMap_preimage_basicOpen_X (j : Fin (n + 1)) :
   rw [AlgebraicGeometry.Proj.map_preimage_basicOpen]
   exact congrArg (AlgebraicGeometry.Proj.basicOpen _) (MvPolynomial.map_X _ j)
 
-theorem map_preimage_basicOpen_X' (j : Fin (n + 1)) :
-    map R A n ⁻¹ᵁ AlgebraicGeometry.Proj.basicOpen _ (X j : MvPolynomial (Fin (n + 1)) R)
-      = AlgebraicGeometry.Proj.basicOpen _ (X j : MvPolynomial (Fin (n + 1)) A) :=
-  projMap_preimage_basicOpen_X R A n j
-
 theorem isPullback_map' :
     IsPullback (map R A n) (π A n) (π R n)
       (Spec.map (CommRingCat.ofHom (algebraMap R A))) := by

@@ -464,55 +464,10 @@ theorem stepA_dvr (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fa
     rw [map_natCast, CharP.cast_eq_zero]
   · exact h
 
-theorem stepA_uniformizer (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fact q.Prime] [CharP k q]
-    [FiniteDimensional ℚ K] :
-    ∃ ϖ : ↥(coeffSubring A K), Irreducible ϖ ∧ (∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d) ∧
-      ∃ (e : ℕ) (ε : ↥(coeffSubring A K)), 1 ≤ e ∧ IsUnit ε ∧ ((q : ℕ) : ↥(coeffSubring A K)) = ϖ ^ e * ε := by
-  classical
-  haveI := stepA_dvr red K q
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible ↥(coeffSubring A K)
-  have hker : ∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d := by
-    intro c
-    have h1 : redRestrict red K c = 0 ↔ ¬ IsUnit c := by
-      rw [isUnit_coeffSubring_iff red K q c, not_not]
-    rw [h1, ← mem_nonunits_iff, ← IsLocalRing.mem_maximalIdeal, hϖ.maximalIdeal_eq, Ideal.mem_span_singleton]
-    exact Iff.rfl
-  refine ⟨ϖ, hϖ, hker, ?_⟩
-  have hq0 : ((q : ℕ) : ↥(coeffSubring A K)) ≠ 0 := by
-    intro h
-    have := congrArg (fun z : ↥(coeffSubring A K) => (z : Qb)) h
-    push_cast at this
-    exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-  obtain ⟨n, u, hn⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hq0 hϖ
-  refine ⟨n, u, ?_, u.isUnit, by rw [hn, mul_comm]⟩
-  by_contra hlt
-  have hn0 : n = 0 := by omega
-  rw [hn0, pow_zero, mul_one] at hn
-  have hu : IsUnit ((q : ℕ) : ↥(coeffSubring A K)) := hn ▸ u.isUnit
-  exact ((isUnit_coeffSubring_iff red K q _).mp hu) (by rw [map_natCast, CharP.cast_eq_zero])
-
 end RedLemmas
 
 section Adic
 variable {R : Type*} [CommRing R] (I : Ideal R)
-
-theorem not_isUnit_of_of_mem (hI : I ≠ ⊤) {s : R} (hs : s ∈ I) : ¬ IsUnit (AdicCompletion.of I R s) := by
-  intro hu
-  have h1 := hu.map (AdicCompletion.evalₐ I 1)
-  rw [AdicCompletion.evalₐ_of, Ideal.Quotient.eq_zero_iff_mem.mpr (by rwa [pow_one]), isUnit_zero_iff,
-    Ideal.Quotient.zero_eq_one_iff, pow_one] at h1
-  exact hI h1
-
-theorem evalₐ_iterate_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → AdicCompletion I R)
-    (hĝ : ∀ (n : ℕ) (x : AdicCompletion I R) (z : R), Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x →
-      AdicCompletion.evalₐ I n (ĝ x) = Ideal.Quotient.mk (I ^ n) (g z))
-    (m n : ℕ) (x : AdicCompletion I R) (z : R) (hz : Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x) :
-    AdicCompletion.evalₐ I n (ĝ^[m] x) = Ideal.Quotient.mk (I ^ n) (g^[m] z) := by
-  induction m with
-  | zero => simpa using hz.symm
-  | succ m ih =>
-    rw [Function.iterate_succ_apply', Function.iterate_succ_apply']
-    exact hĝ n _ _ ih.symm
 
 theorem of_eq_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → AdicCompletion I R)
     (hĝ : ∀ (n : ℕ) (x : AdicCompletion I R) (z : R), Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x →
@@ -521,57 +476,10 @@ theorem of_eq_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → AdicComple
   AdicCompletion.ext_evalₐ fun n => by
     rw [hĝ n _ s (AdicCompletion.evalₐ_of I n s).symm, AdicCompletion.evalₐ_of]
 
-theorem iterate_eq_self_of_levelwise (g : R → R) (ĝ : AdicCompletion I R → AdicCompletion I R)
-    (hĝ : ∀ (n : ℕ) (x : AdicCompletion I R) (z : R), Ideal.Quotient.mk (I ^ n) z = AdicCompletion.evalₐ I n x →
-      AdicCompletion.evalₐ I n (ĝ x) = Ideal.Quotient.mk (I ^ n) (g z))
-    (e : ℕ) (hge : ∀ z, g^[e] z = z) (x : AdicCompletion I R) : ĝ^[e] x = x :=
-  AdicCompletion.ext_evalₐ fun n => by
-    obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective (AdicCompletion.evalₐ I n x)
-    rw [evalₐ_iterate_of_levelwise I g ĝ hĝ e n x z hz, hge, hz]
-
 end Adic
 
 section W
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] (ϖ : O)
-
-theorem isPrecomplete_map_mk {A : Type*} [CommRing A] (I J : Ideal A) [hI : IsPrecomplete I A] :
-    IsPrecomplete (I.map (Ideal.Quotient.mk J)) (A ⧸ J) := by
-  constructor
-  intro f hf
-
-  have hstep : ∀ n, f (n + 1) - f n ∈ (I ^ n).map (Ideal.Quotient.mk J) := by
-    intro n
-    have h := (hf (Nat.le_succ n)).symm
-    rw [SModEq.sub_mem, ← Ideal.map_pow, smul_eq_mul, Ideal.mul_top] at h
-    exact h
-
-  have hsurj : Function.Surjective (Ideal.Quotient.mk J) := Ideal.Quotient.mk_surjective
-  choose d hd hdq using fun n => (Ideal.mem_map_iff_of_surjective _ hsurj).mp (hstep n)
-  obtain ⟨g0, hg0⟩ := hsurj (f 0)
-  let g : ℕ → A := fun n => Nat.rec g0 (fun k acc => acc + d k) n
-  have hg_succ : ∀ n, g (n + 1) = g n + d n := fun n => rfl
-  have hgf : ∀ n, Ideal.Quotient.mk J (g n) = f n := by
-    intro n
-    induction n with
-    | zero => exact hg0
-    | succ n ih => rw [hg_succ, map_add, ih, hdq]; ring
-
-  have hgc : ∀ {m n : ℕ}, m ≤ n → g m ≡ g n [SMOD (I ^ m • ⊤ : Submodule A A)] := by
-    intro m n hmn
-    induction n, hmn using Nat.le_induction with
-    | base => rfl
-    | succ n hmn ih =>
-      refine ih.trans ?_
-      rw [SModEq.sub_mem, hg_succ, smul_eq_mul, Ideal.mul_top]
-      have : g n - (g n + d n) = -d n := by ring
-      rw [this]
-      exact Submodule.neg_mem _ (Ideal.pow_le_pow_right hmn (hd n))
-  obtain ⟨L, hL⟩ := IsPrecomplete.prec hI hgc
-  refine ⟨Ideal.Quotient.mk J L, fun n => ?_⟩
-  have h := hL n
-  rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] at h
-  rw [SModEq.sub_mem, ← hgf, ← map_sub, ← Ideal.map_pow, smul_eq_mul, Ideal.mul_top]
-  exact Ideal.mem_map_of_mem _ h
 
 abbrev IW : Ideal (PowerSeries O) := Ideal.span {(PowerSeries.X : PowerSeries O) - PowerSeries.C ϖ}
 

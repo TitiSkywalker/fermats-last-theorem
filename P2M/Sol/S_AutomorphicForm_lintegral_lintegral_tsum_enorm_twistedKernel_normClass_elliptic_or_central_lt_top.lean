@@ -144,25 +144,8 @@ theorem ideleNorm_unitsMap_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
 
 variable (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
 
-abbrev princ : Lˣ →* (AdeleRing (𝓞 L) L)ˣ :=
-  Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L)
-
 abbrev actU : (AdeleRing (𝓞 L) L)ˣ →* (AdeleRing (𝓞 L) L)ˣ :=
   Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* _)
-
-theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
-    AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.centralScalar (𝓞 L) L z) =
-      AutomorphicForm.centralScalar (𝓞 L) L (actU K L D σ z) := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [AutomorphicForm.sigmaAdelicAct, AutomorphicForm.centralScalar,
-    Matrix.GeneralLinearGroup.map_apply]
-  change ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom)
-      (Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) i j) =
-    Matrix.scalar (Fin 2) (((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom) (z : AdeleRing (𝓞 L) L)) i j
-  rw [Matrix.scalar_apply, Matrix.scalar_apply]
-  by_cases hij : i = j
-  · subst hij; simp
-  · simp [hij]
 
 theorem det_sigmaAdelicAct (y : AutomorphicForm.AdelicGL2 (𝓞 L) L) :
     Matrix.GeneralLinearGroup.det (AutomorphicForm.sigmaAdelicAct K L D σ y) =

@@ -48,12 +48,6 @@ lemma compactSpace_mvPowerSeries [TopologicalSpace 𝓞] [CompactSpace 𝓞] :
     CompactSpace (MvPowerSeries σ 𝓞) :=
   inferInstanceAs (CompactSpace ((σ →₀ ℕ) → 𝓞))
 
-lemma X_mem_maximalIdeal [IsLocalRing 𝓞] (j : σ) :
-    MvPowerSeries.X j ∈ maximalIdeal (MvPowerSeries σ 𝓞) := by
-  rw [mem_maximalIdeal, mem_nonunits_iff, MvPowerSeries.isUnit_iff_constantCoeff,
-    MvPowerSeries.constantCoeff_X]
-  exact fun h => h.ne_zero rfl
-
 lemma isProartinian_mvPowerSeries [IsLocalRing 𝓞] [IsNoetherianRing 𝓞] [TopologicalSpace 𝓞]
     [IsTopologicalRing 𝓞] [IsAdicTopology 𝓞] [CompactSpace 𝓞] :
     IsProartinian (MvPowerSeries σ 𝓞) := by
@@ -114,10 +108,6 @@ variable {𝓞}
 
 noncomputable def mvPowerSeriesObjX {n : ℕ} (j : Fin n) : (mvPowerSeriesObj 𝓞 n).carrier :=
   MvPowerSeries.X j
-
-lemma mvPowerSeriesObjX_mem_maximalIdeal {n : ℕ} (j : Fin n) :
-    mvPowerSeriesObjX (𝓞 := 𝓞) j ∈ maximalIdeal (mvPowerSeriesObj 𝓞 n).carrier :=
-  X_mem_maximalIdeal 𝓞 (Fin n) j
 
 end Category
 

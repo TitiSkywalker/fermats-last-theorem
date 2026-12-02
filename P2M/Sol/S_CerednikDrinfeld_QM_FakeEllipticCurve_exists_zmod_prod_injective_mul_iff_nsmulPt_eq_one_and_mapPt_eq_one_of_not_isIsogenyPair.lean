@@ -95,12 +95,6 @@ theorem mapPt_nsmulPt {E' : FakeEllipticCurve Λ N k} (φ : E.A ⟶ E'.A) (hφ :
   | zero => exact mapPt_one E φ hφ hφ_hom t
   | succ n ih => simp only [nsmulPt]; rw [hφ_hom, ih]
 
-theorem mapPt_comp {A₁ A₂ A₃ : Scheme.{0}} {f₁ : A₁ ⟶ Spec (CommRingCat.of k)} {f₂ : A₂ ⟶ Spec (CommRingCat.of k)}
-    {f₃ : A₃ ⟶ Spec (CommRingCat.of k)} (φ : A₁ ⟶ A₂) (hφ : φ ≫ f₂ = f₁) (ψ : A₂ ⟶ A₃) (hψ : ψ ≫ f₃ = f₂)
-    (h : (φ ≫ ψ) ≫ f₃ = f₁) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of k)} (P : SchemeHomOver t f₁) :
-    mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc])
-
 abbrev Pt := SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) E.f
 
 @[reducible] noncomputable def ptCommGroup : CommGroup (Pt E) :=
@@ -117,8 +111,6 @@ noncomputable def ρ (x : ↥Λ) : Pt E →* Pt E where
   toFun P := pushPt (E.act x) (E.act_over x) P
   map_one' := mapPt_one E (E.act x) (E.act_over x) (E.act_hom x) _
   map_mul' P Q := E.act_hom x _ P Q
-
-theorem ρ_apply (x : ↥Λ) (P : Pt E) : ρ E x P = pushPt (E.act x) (E.act_over x) P := rfl
 
 theorem ρ_one (h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ) : ρ E ⟨1, h1⟩ = MonoidHom.id (Pt E) := by
   ext P

@@ -300,13 +300,6 @@ theorem componentProj_eq_of_mem {j : A} {t : H} (ht : t ∈ gradedPiece A π j) 
   show (gradingComponents A π t) (Multiplicative.ofAdd j) = t
   rw [ht', Finsupp.single_eq_same]
 
-theorem componentProj_eq_zero_of_mem {j j' : A} (hne : j' ≠ j) {t : H}
-    (ht : t ∈ gradedPiece A π j) : componentProj A π j' t = 0 := by
-  have ht' : gradingComponents A π t = Finsupp.single (Multiplicative.ofAdd j) t := ht
-  show (gradingComponents A π t) (Multiplicative.ofAdd j') = 0
-  rw [ht']
-  exact Finsupp.single_eq_of_ne (fun h => hne (Multiplicative.ofAdd.injective h.symm).symm)
-
 theorem coalgHom_apply_mem_single_line {j : A} {t : H}
     (ht : t ∈ gradedPiece A π j) :
     π t = MonoidAlgebra.single (Multiplicative.ofAdd j)
@@ -371,191 +364,6 @@ theorem coalgHom_apply_mem_single_line {j : A} {t : H}
     rw [MonoidAlgebra.smul_single, smul_eq_mul, mul_one]
   exact hrid.symm.trans hsmul
 
-def translationByPoint (ψ : H →ₐ[R] R) : H →ₗ[R] H :=
-  (TensorProduct.rid R H).toLinearMap
-    ∘ₗ LinearMap.lTensor H ψ.toLinearMap
-    ∘ₗ (Coalgebra.comul (R := R) (A := H))
-
-theorem translationByPoint_apply (ψ : H →ₐ[R] R) (t : H) :
-    translationByPoint (R := R) ψ t
-      = (TensorProduct.rid R H)
-          ((LinearMap.lTensor H ψ.toLinearMap)
-            ((Coalgebra.comul (R := R)) t)) := rfl
-
-theorem translationByPoint_counit (t : H) :
-    translationByPoint (R := R) (Bialgebra.counitAlgHom R H) t = t := by
-  have hlaw := DFunLike.congr_fun
-    (Coalgebra.lTensor_counit_comp_comul (R := R) (A := H)) t
-  simp only [LinearMap.coe_comp, Function.comp_apply] at hlaw
-  have h1 : translationByPoint (R := R) (Bialgebra.counitAlgHom R H) t
-      = (TensorProduct.rid R H)
-          ((LinearMap.lTensor H (Coalgebra.counit (R := R)))
-            ((Coalgebra.comul (R := R)) t)) := rfl
-  rw [h1, hlaw]
-  have h2 : (TensorProduct.mk R H R).flip 1 t = t ⊗ₜ[R] (1 : R) := rfl
-  rw [h2, TensorProduct.rid_tmul, one_smul]
-
-omit [DecidableEq A] in
-
-theorem gradingCoaction_translationByPoint (ψ : H →ₐ[R] R) :
-    gradingCoaction A π ∘ₗ translationByPoint (R := R) ψ
-      = LinearMap.lTensor (MonoidAlgebra R (Multiplicative A))
-          (translationByPoint (R := R) ψ) ∘ₗ gradingCoaction A π := by
-
-  have hA : (Coalgebra.comul (R := R) (A := H)) ∘ₗ translationByPoint (R := R) ψ
-      = LinearMap.lTensor H (translationByPoint (R := R) ψ)
-          ∘ₗ (Coalgebra.comul (R := R)) := by
-
-    have hA1 : (Coalgebra.comul (R := R) (A := H)) ∘ₗ (TensorProduct.rid R H).toLinearMap
-        = (TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-            ∘ₗ LinearMap.rTensor R (Coalgebra.comul (R := R)) := by
-      ext h
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
-        TensorProduct.AlgebraTensorModule.curry_apply, TensorProduct.curry_apply,
-        LinearMap.coe_restrictScalars]
-      rw [TensorProduct.rid_tmul, one_smul, LinearMap.rTensor_tmul,
-        TensorProduct.rid_tmul, one_smul]
-
-    have hA2 : LinearMap.rTensor R (Coalgebra.comul (R := R) (A := H))
-          ∘ₗ LinearMap.lTensor H ψ.toLinearMap
-        = LinearMap.lTensor (H ⊗[R] H) ψ.toLinearMap
-            ∘ₗ LinearMap.rTensor H (Coalgebra.comul (R := R)) :=
-      (LinearMap.rTensor_comp_lTensor _ _ _).trans
-        (LinearMap.lTensor_comp_rTensor _ _ _).symm
-
-    have hA3 : LinearMap.rTensor H (Coalgebra.comul (R := R) (A := H))
-          ∘ₗ (Coalgebra.comul (R := R))
-        = (TensorProduct.assoc R H H H).symm.toLinearMap
-            ∘ₗ LinearMap.lTensor H (Coalgebra.comul (R := R))
-            ∘ₗ (Coalgebra.comul (R := R)) := by
-      have h := Coalgebra.coassoc (R := R) (A := H)
-
-      have h' := congrArg (fun F =>
-        (TensorProduct.assoc R H H H).symm.toLinearMap ∘ₗ F) h
-      beta_reduce at h'
-      rw [← h']
-      ext t
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
-      rw [LinearEquiv.symm_apply_apply]
-
-    have hA4pre : (TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-          ∘ₗ LinearMap.lTensor (H ⊗[R] H) ψ.toLinearMap
-        = (LinearMap.lTensor H ((TensorProduct.rid R H).toLinearMap
-            ∘ₗ LinearMap.lTensor H ψ.toLinearMap))
-            ∘ₗ (TensorProduct.assoc R H H H).toLinearMap := by
-      apply TensorProduct.ext_threefold
-      intro x y z
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe]
-      rw [LinearMap.lTensor_tmul, TensorProduct.rid_tmul]
-      rw [TensorProduct.assoc_tmul]
-      rw [LinearMap.lTensor_tmul]
-      rw [LinearMap.comp_apply]
-      rw [LinearMap.lTensor_tmul]
-      rw [LinearEquiv.coe_coe]
-      rw [TensorProduct.rid_tmul]
-      rw [TensorProduct.tmul_smul]
-
-    have hidA : (TensorProduct.assoc R H H H).toLinearMap
-          ∘ₗ (TensorProduct.assoc R H H H).symm.toLinearMap = LinearMap.id := by
-      apply LinearMap.ext
-      intro t
-      simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe,
-        LinearMap.id_apply]
-      exact (TensorProduct.assoc R H H H).apply_symm_apply t
-
-    have hA4 : (TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-          ∘ₗ LinearMap.lTensor (H ⊗[R] H) ψ.toLinearMap
-          ∘ₗ (TensorProduct.assoc R H H H).symm.toLinearMap
-        = LinearMap.lTensor H ((TensorProduct.rid R H).toLinearMap
-            ∘ₗ LinearMap.lTensor H ψ.toLinearMap) := by
-      rw [← LinearMap.comp_assoc, hA4pre, LinearMap.comp_assoc, hidA, LinearMap.comp_id]
-
-    show (Coalgebra.comul (R := R))
-        ∘ₗ ((TensorProduct.rid R H).toLinearMap
-          ∘ₗ LinearMap.lTensor H ψ.toLinearMap
-          ∘ₗ (Coalgebra.comul (R := R)))
-      = LinearMap.lTensor H (translationByPoint (R := R) ψ)
-          ∘ₗ (Coalgebra.comul (R := R))
-    calc (Coalgebra.comul (R := R))
-          ∘ₗ ((TensorProduct.rid R H).toLinearMap
-            ∘ₗ LinearMap.lTensor H ψ.toLinearMap
-            ∘ₗ (Coalgebra.comul (R := R)))
-        = ((Coalgebra.comul (R := R))
-            ∘ₗ (TensorProduct.rid R H).toLinearMap)
-            ∘ₗ LinearMap.lTensor H ψ.toLinearMap
-            ∘ₗ (Coalgebra.comul (R := R)) := by
-          rw [LinearMap.comp_assoc]
-      _ = ((TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-            ∘ₗ LinearMap.rTensor R (Coalgebra.comul (R := R)))
-            ∘ₗ LinearMap.lTensor H ψ.toLinearMap
-            ∘ₗ (Coalgebra.comul (R := R)) := by rw [hA1]
-      _ = (TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-            ∘ₗ (LinearMap.rTensor R (Coalgebra.comul (R := R))
-              ∘ₗ LinearMap.lTensor H ψ.toLinearMap)
-            ∘ₗ (Coalgebra.comul (R := R)) := by
-          rw [LinearMap.comp_assoc, LinearMap.comp_assoc]
-      _ = (TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-            ∘ₗ (LinearMap.lTensor (H ⊗[R] H) ψ.toLinearMap
-              ∘ₗ LinearMap.rTensor H (Coalgebra.comul (R := R)))
-            ∘ₗ (Coalgebra.comul (R := R)) := by rw [hA2]
-      _ = (TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-            ∘ₗ LinearMap.lTensor (H ⊗[R] H) ψ.toLinearMap
-            ∘ₗ (LinearMap.rTensor H (Coalgebra.comul (R := R))
-              ∘ₗ (Coalgebra.comul (R := R))) := by
-          rw [LinearMap.comp_assoc]
-      _ = (TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-            ∘ₗ LinearMap.lTensor (H ⊗[R] H) ψ.toLinearMap
-            ∘ₗ (TensorProduct.assoc R H H H).symm.toLinearMap
-            ∘ₗ LinearMap.lTensor H (Coalgebra.comul (R := R))
-            ∘ₗ (Coalgebra.comul (R := R)) := by rw [hA3]
-      _ = ((TensorProduct.rid R (H ⊗[R] H)).toLinearMap
-            ∘ₗ LinearMap.lTensor (H ⊗[R] H) ψ.toLinearMap
-            ∘ₗ (TensorProduct.assoc R H H H).symm.toLinearMap)
-            ∘ₗ LinearMap.lTensor H (Coalgebra.comul (R := R))
-            ∘ₗ (Coalgebra.comul (R := R)) := by
-          rw [LinearMap.comp_assoc, LinearMap.comp_assoc]
-      _ = LinearMap.lTensor H ((TensorProduct.rid R H).toLinearMap
-            ∘ₗ LinearMap.lTensor H ψ.toLinearMap)
-            ∘ₗ LinearMap.lTensor H (Coalgebra.comul (R := R))
-            ∘ₗ (Coalgebra.comul (R := R)) := by rw [hA4]
-      _ = LinearMap.lTensor H (translationByPoint (R := R) ψ)
-            ∘ₗ (Coalgebra.comul (R := R)) := by
-          rw [← LinearMap.comp_assoc, ← LinearMap.lTensor_comp]
-          rfl
-
-  have hB : LinearMap.rTensor H π.toLinearMap
-        ∘ₗ LinearMap.lTensor H (translationByPoint (R := R) ψ)
-      = LinearMap.lTensor (MonoidAlgebra R (Multiplicative A))
-          (translationByPoint (R := R) ψ)
-        ∘ₗ LinearMap.rTensor H π.toLinearMap :=
-    (LinearMap.rTensor_comp_lTensor _ _ _).trans
-      (LinearMap.lTensor_comp_rTensor _ _ _).symm
-
-  show (LinearMap.rTensor H π.toLinearMap ∘ₗ (Coalgebra.comul (R := R)))
-      ∘ₗ translationByPoint (R := R) ψ
-    = LinearMap.lTensor (MonoidAlgebra R (Multiplicative A))
-        (translationByPoint (R := R) ψ)
-      ∘ₗ LinearMap.rTensor H π.toLinearMap ∘ₗ (Coalgebra.comul (R := R))
-  calc (LinearMap.rTensor H π.toLinearMap ∘ₗ (Coalgebra.comul (R := R)))
-        ∘ₗ translationByPoint (R := R) ψ
-      = LinearMap.rTensor H π.toLinearMap
-          ∘ₗ ((Coalgebra.comul (R := R)) ∘ₗ translationByPoint (R := R) ψ) := by
-        rw [LinearMap.comp_assoc]
-    _ = LinearMap.rTensor H π.toLinearMap
-          ∘ₗ LinearMap.lTensor H (translationByPoint (R := R) ψ)
-          ∘ₗ (Coalgebra.comul (R := R)) := by rw [hA]
-    _ = (LinearMap.rTensor H π.toLinearMap
-          ∘ₗ LinearMap.lTensor H (translationByPoint (R := R) ψ))
-          ∘ₗ (Coalgebra.comul (R := R)) := by rw [LinearMap.comp_assoc]
-    _ = (LinearMap.lTensor (MonoidAlgebra R (Multiplicative A))
-          (translationByPoint (R := R) ψ)
-          ∘ₗ LinearMap.rTensor H π.toLinearMap)
-          ∘ₗ (Coalgebra.comul (R := R)) := by rw [hB]
-    _ = LinearMap.lTensor (MonoidAlgebra R (Multiplicative A))
-          (translationByPoint (R := R) ψ)
-          ∘ₗ LinearMap.rTensor H π.toLinearMap ∘ₗ (Coalgebra.comul (R := R)) := by
-        rw [LinearMap.comp_assoc]
-
 theorem mem_gradedPiece_of_gradingCoaction {j : A} {t : H}
     (h : gradingCoaction A π t
       = (MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R)
@@ -564,71 +372,6 @@ theorem mem_gradedPiece_of_gradingCoaction {j : A} {t : H}
   show gradingComponents A π t
     = Finsupp.single (Multiplicative.ofAdd j) t
   rw [gradingComponents_eq_maScalarLeft, h, maScalarLeft_single_tmul, one_smul]
-
-theorem translationByPoint_mem_gradedPiece (ψ : H →ₐ[R] R) {j : A} {t : H}
-    (ht : t ∈ gradedPiece A π j) :
-    translationByPoint (R := R) ψ t ∈ gradedPiece A π j := by
-  have hmem : gradingCoaction A π t
-      = (MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R)
-          : MonoidAlgebra R (Multiplicative A)) ⊗ₜ[R] t :=
-    gradingCoaction_eq_of_mem A π ht
-  have hcomm := DFunLike.congr_fun (gradingCoaction_translationByPoint A π ψ) t
-  simp only [LinearMap.coe_comp, Function.comp_apply] at hcomm
-  rw [hmem] at hcomm
-  have hpush : (LinearMap.lTensor (MonoidAlgebra R (Multiplicative A))
-        (translationByPoint (R := R) ψ))
-      ((MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R)
-          : MonoidAlgebra R (Multiplicative A)) ⊗ₜ[R] t)
-      = (MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R)
-          : MonoidAlgebra R (Multiplicative A))
-          ⊗ₜ[R] translationByPoint (R := R) ψ t :=
-    LinearMap.lTensor_tmul _ _ _ _
-  rw [hpush] at hcomm
-  exact mem_gradedPiece_of_gradingCoaction A π hcomm
-
-def translationOfIndexPoint (ψ : MonoidAlgebra R (Multiplicative A) →ₐ[R] R) :
-    H →ₗ[R] H :=
-  (TensorProduct.lid R H).toLinearMap
-    ∘ₗ LinearMap.rTensor H ψ.toLinearMap
-    ∘ₗ gradingCoaction A π
-
-theorem translationOfIndexPoint_eq_smul_of_mem
-    (ψ : MonoidAlgebra R (Multiplicative A) →ₐ[R] R) {j : A} {t : H}
-    (ht : t ∈ gradedPiece A π j) :
-    translationOfIndexPoint A π ψ t
-      = ψ (MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R)) • t := by
-  show (TensorProduct.lid R H).toLinearMap
-      (LinearMap.rTensor H ψ.toLinearMap (gradingCoaction A π t))
-    = ψ (MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R)) • t
-  rw [gradingCoaction_eq_of_mem A π ht]
-  exact (congrArg (⇑(TensorProduct.lid R H))
-    (LinearMap.rTensor_tmul _ _ _ _)).trans (TensorProduct.lid_tmul t _)
-
-theorem eq_zero_of_mem_gradedPiece_of_mem_gradedPiece
-    (ψ : MonoidAlgebra R (Multiplicative A) →ₐ[R] R) {i j : A} {t : H}
-    (hi : t ∈ gradedPiece A π i) (hj : t ∈ gradedPiece A π j)
-    (hsep : IsUnit (ψ (MonoidAlgebra.single (Multiplicative.ofAdd i) (1 : R))
-      - ψ (MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R)))) :
-    t = 0 := by
-  have h1 := translationOfIndexPoint_eq_smul_of_mem A π ψ hi
-  have h2 := translationOfIndexPoint_eq_smul_of_mem A π ψ hj
-  have hdiff : (ψ (MonoidAlgebra.single (Multiplicative.ofAdd i) (1 : R))
-      - ψ (MonoidAlgebra.single (Multiplicative.ofAdd j) (1 : R))) • t = 0 := by
-    rw [sub_smul, h1.symm.trans h2, sub_self]
-  obtain ⟨u, hu⟩ := hsep
-  have hz : ((u⁻¹ : Rˣ) : R) • ((u : R) • t) = 0 := by rw [hu, hdiff, smul_zero]
-  rwa [smul_smul, Units.inv_mul, one_smul] at hz
-
-theorem eq_zero_of_sum_eq_zero_of_mem_gradedPiece (s : Finset A) (f : A → H)
-    (hf : ∀ j ∈ s, f j ∈ gradedPiece A π j) (hsum : ∑ j ∈ s, f j = 0)
-    {j : A} (hj : j ∈ s) : f j = 0 := by
-  have hproj := congrArg (componentProj A π j) hsum
-  rw [map_sum, map_zero] at hproj
-  rw [Finset.sum_eq_single j
-    (fun i hi hne => componentProj_eq_zero_of_mem A π (Ne.symm hne) (hf i hi))
-    (fun h => absurd hj h)] at hproj
-  rw [componentProj_eq_of_mem A π (hf j hj)] at hproj
-  exact hproj
 
 omit [DecidableEq A] in
 
@@ -640,20 +383,6 @@ theorem gradingCoaction_mul (x y : H) :
   simp only [LinearMap.coe_comp, Function.comp_apply]
   rw [Bialgebra.comul_mul, hkey]
   exact map_mul (Algebra.TensorProduct.map π.toAlgHom (AlgHom.id R H)) _ _
-
-omit [DecidableEq A] in
-theorem gradingCoaction_one :
-    gradingCoaction A π (1 : H)
-      = (1 : MonoidAlgebra R (Multiplicative A)) ⊗ₜ[R] (1 : H) := by
-  unfold gradingCoaction
-  simp only [LinearMap.coe_comp, Function.comp_apply]
-  rw [Bialgebra.comul_one, Algebra.TensorProduct.one_def, LinearMap.rTensor_tmul]
-  rw [show π.toLinearMap (1 : H) = 1 from map_one π]
-
-theorem one_mem_gradedPiece_zero : (1 : H) ∈ gradedPiece A π 0 := by
-  show gradingComponents A π 1 = Finsupp.single (Multiplicative.ofAdd (0 : A)) 1
-  rw [gradingComponents_eq_maScalarLeft, gradingCoaction_one, MonoidAlgebra.one_def,
-    maScalarLeft_single_tmul, one_smul, ofAdd_zero]
 
 theorem gradingCoaction_mul_of_mem {i j : A} {x y : H}
     (hx : x ∈ gradedPiece A π i) (hy : y ∈ gradedPiece A π j) :
@@ -848,11 +577,6 @@ theorem eq_zero_of_mul_self_mul_self_of_pow_le {S B : Type} [CommRing S] [IsLoca
   have hdN : d ∈ (Ideal.span {d}).restrictScalars S := Ideal.mem_span_singleton_self d
   rw [hbot] at hdN
   exact (Submodule.mem_bot S).mp hdN
-
-theorem card_nsmul_eq_zero_of_fintype {B : Type} [AddCommGroup B] [Fintype B] (a : B) :
-    Fintype.card B • a = 0 := by
-  rw [← Nat.card_eq_fintype_card]
-  exact card_nsmul_eq_zero'
 
 theorem exists_add_one_pow_prime_pow_eq {T : Type} [CommRing T] {q : ℕ} (hq : q.Prime) (x : T) (k : ℕ) :
     ∃ r : T, (x + 1) ^ (q ^ k) = x ^ (q ^ k) + 1 + (q : T) * r := by

@@ -272,15 +272,6 @@ theorem coe_trd {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M)
     (F : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
     ⇑(trd hLp hp F) = ∑ j ∈ Finset.range p, ⇑F ∣[(2 : ℤ)] β L j := rfl
 
-theorem trd_add {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M) (hp : p ∣ L)
-    (F G : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
-    trd hLp hp (F + G) = trd hLp hp F + trd hLp hp G := by
-  refine DFunLike.coe_injective ?_
-  show ⇑(trd hLp hp (F + G)) = ⇑(trd hLp hp F + trd hLp hp G)
-  rw [CuspForm.coe_add, coe_trd, coe_trd, coe_trd, CuspForm.coe_add, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [SlashAction.add_slash]
-
 theorem trd_smul {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M) (hp : p ∣ L)
     (c : ℂ) (F : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
     trd hLp hp (c • F) = c • trd hLp hp F := by
@@ -290,12 +281,6 @@ theorem trd_smul {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M
   refine Finset.sum_congr rfl fun j _ => ?_
   unfold β
   exact ModularForm.SL_smul_slash (2 : ℤ) (lowSL ((L : ℤ) * j)) ⇑F c
-
-def trdLin {M L p : ℕ} [NeZero M] [NeZero L] [NeZero p] (hLp : L * p = M) (hp : p ∣ L) :
-    CuspForm (CongruenceSubgroup.Gamma0 M) 2 →ₗ[ℂ] CuspForm (CongruenceSubgroup.Gamma0 L) 2 where
-  toFun := trd hLp hp
-  map_add' := trd_add hLp hp
-  map_smul' := trd_smul hLp hp
 
 theorem lowSL_mem_Gamma0 (L : ℕ) (j : ℕ) : lowSL ((L : ℤ) * j) ∈ CongruenceSubgroup.Gamma0 L := by
   rw [CongruenceSubgroup.Gamma0_mem, lowSL_coe]
@@ -396,16 +381,6 @@ end unfold
 section petlin
 
 variable {N : ℕ} {k : ℤ} [NeZero N]
-
-theorem pet_add_right (f g₁ g₂ : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
-    CuspForm.petersson f (g₁ + g₂) = CuspForm.petersson f g₁ + CuspForm.petersson f g₂ := by
-  rw [← CuspForm.petersson_conj_symm f (g₁ + g₂), CuspForm.petersson_add_left, map_add,
-    CuspForm.petersson_conj_symm, CuspForm.petersson_conj_symm]
-
-theorem pet_smul_right (c : ℂ) (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
-    CuspForm.petersson f (c • g) = c * CuspForm.petersson f g := by
-  rw [← CuspForm.petersson_conj_symm f (c • g), CuspForm.petersson_smul_left, map_mul,
-    starRingEnd_self_apply, CuspForm.petersson_conj_symm]
 
 theorem pet_sub_left (f₁ f₂ g : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
     CuspForm.petersson (f₁ - f₂) g = CuspForm.petersson f₁ g - CuspForm.petersson f₂ g := by

@@ -91,18 +91,6 @@ section CharZero
 
 variable (K : Type*) [Field K]
 
-theorem coe_eq_zero_of_mem_maximalIdeal_top {a : (⊤ : ValuationSubring K)}
-    (ha : a ∈ IsLocalRing.maximalIdeal (⊤ : ValuationSubring K)) : (a : K) = 0 := by
-  by_contra h
-  apply (IsLocalRing.mem_maximalIdeal _).mp ha
-  refine ⟨⟨a, ⟨(a : K)⁻¹, trivial⟩, ?_, ?_⟩, rfl⟩
-  · exact Subtype.ext (mul_inv_cancel₀ h)
-  · exact Subtype.ext (inv_mul_cancel₀ h)
-
-def residueTopHom : IsLocalRing.ResidueField (⊤ : ValuationSubring K) →+* K :=
-  Ideal.Quotient.lift (IsLocalRing.maximalIdeal (⊤ : ValuationSubring K)) (⊤ : ValuationSubring K).subtype
-    fun _ ha => coe_eq_zero_of_mem_maximalIdeal_top K ha
-
 end CharZero
 
 theorem jqModC_eq_div (K : Type*) [Field K] :

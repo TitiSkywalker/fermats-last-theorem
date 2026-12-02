@@ -602,11 +602,6 @@ theorem coe_diamondLinOne_apply {d : ℕ} {γ : SL(2, ℤ)} (hγ : IsDiamondLift
   rw [diamondLinOne, dif_pos h, coe_slashLinOfMemGamma0_apply]
   exact slash_eq_slash_of_isDiamondLift M k h.choose_spec hγ f
 
-theorem coe_diamondLinOne_apply' {d : ℕ} {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M)
-    (hγd : ((γ 1 1 : ℤ) : ZMod M) = (d : ZMod M)) (f : CuspForm (Γ₁ℝ M) k) :
-    ⇑(diamondLinOne M k d f) = ⇑f ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ γ) :=
-  coe_diamondLinOne_apply ⟨hγ, hγd⟩ f
-
 theorem diamondLinOne_apply_apply {d : ℕ} {γ : SL(2, ℤ)} (hγ : IsDiamondLift M d γ)
     (f : CuspForm (Γ₁ℝ M) k) (τ : ℍ) :
     diamondLinOne M k d f τ = (⇑f ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ γ)) τ := by
@@ -667,11 +662,6 @@ theorem coe_heckeTLinOne_apply_of_isDiamondLift (hℓ : ℓ.Prime) (hℓM : ¬ �
     ⇑(heckeTLinOne k hℓ hℓM f)
       = heckeU k ℓ ⇑f + (⇑f ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ σ)) ∣[k] heckeDiagMatrix ℓ := by
   rw [coe_heckeTLinOne_apply, coe_diamondLinOne_apply hσ]
-
-theorem heckeTLinOne_apply_apply (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) (f : CuspForm (Γ₁ℝ M) k) (τ : ℍ) :
-    heckeTLinOne k hℓ hℓM f τ
-      = heckeU k ℓ ⇑f τ + ((⇑(diamondLinOne M k ℓ f)) ∣[k] heckeDiagMatrix ℓ) τ :=
-  rfl
 
 end Hecke
 

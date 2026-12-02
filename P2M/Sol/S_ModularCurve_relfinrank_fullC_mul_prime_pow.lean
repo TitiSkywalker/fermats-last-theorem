@@ -64,12 +64,6 @@ theorem TS_coeff_of_lt (e : ℕ) [NeZero e] (u : Kˣ) {k : ℤ} (hk : k < -(e : 
     rw [TS_coeff_mul, coeff_jqModC_of_lt hn, mul_zero]
   · exact TS_coeff_of_not_dvd e u hd
 
-theorem TS_ne_zero (e : ℕ) [NeZero e] (u : Kˣ) : TS K e u ≠ 0 := by
-  intro h
-  have := TS_coeff_neg (K := K) e u
-  rw [h, HahnSeries.coeff_zero] at this
-  exact (u⁻¹).ne_zero this.symm
-
 theorem TS_injective {e e' : ℕ} [NeZero e] [NeZero e'] {u u' : Kˣ} (h : TS K e u = TS K e' u') :
     e = e' ∧ u = u' := by
   have key : ∀ {a a' : ℕ} [NeZero a] [NeZero a'] {v v' : Kˣ}, TS K a v = TS K a' v' → a ≤ a' := by
@@ -99,21 +93,11 @@ theorem qExpand_TS (m e : ℕ) [NeZero m] [NeZero e] (u : Kˣ) : qExpand K m (TS
 theorem TS_congr {e e' : ℕ} [NeZero e] [NeZero e'] (h : e = e') (u : Kˣ) : TS K e u = TS K e' u := by
   subst h; rfl
 
-theorem qExpand_qTwist_TS (e : ℕ) [NeZero e] (u : Kˣ) (m : ℕ) [NeZero m] (w : Kˣ) :
-    qExpand K e (qTwist u (TS K m w)) = TS K (e * m) (u ^ (m : ℤ) * w) := by
-  rw [qTwist_TS, qExpand_TS]
-
-theorem jqModC_eq_TS : jqModC K = TS K 1 1 := by
-  rw [TS, qTwist_one_apply, qExpand_one_apply]
-
 theorem jqNModC_eq_TS (d : ℕ) [NeZero d] : jqNModC K d = TS K d 1 := by
   rw [jqNModC, TS, qTwist_one_apply]
 
 theorem qExpand_jqNModC (A d : ℕ) [NeZero A] [NeZero d] : qExpand K A (jqNModC K d) = TS K (A * d) 1 := by
   rw [jqNModC_eq_TS, qExpand_TS]
-
-theorem qExpand_jqModC_eq_TS (A : ℕ) [NeZero A] : qExpand K A (jqModC K) = TS K A 1 := by
-  rw [TS, qTwist_one_apply]
 
 theorem qTwist_qExpand_of_pow_eq_one (A : ℕ) [NeZero A] (v : Kˣ) (hv : v ^ A = 1) (x : LaurentSeries K) :
     qTwist v (qExpand K A x) = qExpand K A x := by
@@ -132,22 +116,9 @@ section transport
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-theorem coeffMap_qTwist (σ : R →+* S) (u : Rˣ) (f : LaurentSeries R) :
-    coeffMap σ (qTwist u f) = qTwist (Units.map σ.toMonoidHom u) (coeffMap σ f) := by
-  ext k
-  simp only [coeffMap_coeff, qTwist_coeff, map_mul]
-  congr 1
-  rw [← map_zpow, Units.coe_map]
-  rfl
-
 end transport
 
 variable {K : Type*} [Field K]
-
-theorem coeffMap_TS {L : Type*} [Field L] (σ : L →+* K) (e : ℕ) [NeZero e] (u : Lˣ) :
-    coeffMap σ (TS L e u) = TS K e (Units.map σ.toMonoidHom u) := by
-  rw [TS, TS, coeffMap_qExpand, coeffMap_qTwist]
-  exact congrArg (fun z => qExpand K e (qTwist (Units.map σ.toMonoidHom u) z)) (map_jqModC σ)
 
 def qTwistEquiv (u : Kˣ) : LaurentSeries K ≃+* LaurentSeries K where
   toFun := qTwist u
@@ -162,10 +133,6 @@ def qTwistEquiv (u : Kˣ) : LaurentSeries K ≃+* LaurentSeries K where
   map_add' := map_add _
 
 @[scoped simp] theorem qTwistEquiv_apply (u : Kˣ) (f : LaurentSeries K) : qTwistEquiv u f = qTwist u f := rfl
-
-theorem coe_qTwistEquiv (u : Kˣ) :
-    ((qTwistEquiv u : LaurentSeries K ≃+* LaurentSeries K) : LaurentSeries K →+* LaurentSeries K) = qTwist u :=
-  RingHom.ext fun _ => rfl
 
 theorem qTwist_TS_one_cycle (ζ : Kˣ) {p : ℕ} (hζp : ζ ^ p = 1) (b : ℕ) :
     qTwist ζ (TS K 1 (ζ ^ b)) = TS K 1 (ζ ^ ((b + 1) % p)) := by
@@ -220,11 +187,6 @@ theorem phiAtSeed_natDegree {R : Type*} [CommRing R] [Nontrivial R] {n : ℕ} [N
     (data : ModularPolynomialData n) (x : R) : (phiAtSeed data x).natDegree = dedekindPsi n := by
   rw [phiAtSeed, data.monic.natDegree_map, data.natDegree_eq]
 
-theorem phiAtSeed_eval_map {R S : Type*} [CommRing R] [CommRing S] {n : ℕ} [NeZero n]
-    (data : ModularPolynomialData n) (x y : R) (f : R →+* S) (h : (phiAtSeed data x).eval y = 0) :
-    (phiAtSeed data (f x)).eval (f y) = 0 := by
-  rw [← phiAtSeed_map, Polynomial.eval_map, Polynomial.eval₂_hom, h, map_zero]
-
 theorem phiAtSeed_jqNModC_eval {R : Type*} [CommRing R] (n : ℕ) [NeZero n] (data : ModularPolynomialData n)
     (d : ℕ) [NeZero d] : (phiAtSeed data (jqNModC R d)).eval (jqNModC R (d * n)) = 0 := by
   have h := data.eval_jqNModC_mul_eq_zero R d
@@ -237,18 +199,6 @@ theorem phiAtSeed_jqNModC_eval_symm {R : Type*} [CommRing R] (n : ℕ) [NeZero n
   have h := data.eval_jqNModC_of_mul_eq_zero hsymm R d
   rw [phiAtSeed, Polynomial.eval_map]
   convert h using 2 <;> first | rfl | with_reducible_and_instances rfl | exact Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp)
-
-theorem phiAtSeed_TS_eval {K : Type*} [Field K] (A : ℕ) [NeZero A] (n : ℕ) [NeZero n]
-    (data : ModularPolynomialData n) (d : ℕ) [NeZero d] :
-    (phiAtSeed data (TS K (A * d) 1)).eval (TS K (A * (d * n)) 1) = 0 := by
-  have h := phiAtSeed_eval_map data _ _ (qExpand K A) (phiAtSeed_jqNModC_eval (R := K) n data d)
-  rwa [qExpand_jqNModC, qExpand_jqNModC] at h
-
-theorem phiAtSeed_TS_eval_symm {K : Type*} [Field K] (A : ℕ) [NeZero A] (n : ℕ) [NeZero n]
-    (data : ModularPolynomialData n) (hsymm : EvalSymm data.Φ) (d : ℕ) [NeZero d] :
-    (phiAtSeed data (TS K (A * (d * n)) 1)).eval (TS K (A * d) 1) = 0 := by
-  have h := phiAtSeed_eval_map data _ _ (qExpand K A) (phiAtSeed_jqNModC_eval_symm (R := K) n data hsymm d)
-  rwa [qExpand_jqNModC, qExpand_jqNModC] at h
 
 end ModularCurve.W1
 p2m_reactivate "P2MW.S_ModularCurve_relfinrank_fullC_mul_prime_pow.ModularCurve P2MW.S_ModularCurve_relfinrank_fullC_mul_prime_pow.ModularCurve.W1"
@@ -333,12 +283,6 @@ theorem isRoot_prime_at_slot_iff (p : ℕ) [hp : Fact (Nat.Prime p)] (ζ : Kˣ) 
   · rintro (h | ⟨b, hb, rfl⟩)
     · exact Or.inl h
     · exact Or.inr ⟨b, Multiset.mem_range.mpr hb, rfl⟩
-
-theorem roots_phiAtSeed_TS (p : ℕ) [hp : Fact (Nat.Prime p)] (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) p)
-    (data : ModularPolynomialData p) (e : ℕ) [NeZero e] (u : Kˣ) :
-    (phiAtSeed data (TS K (p * e) (u ^ p))).roots
-      = TS K (p * (p * e)) (u ^ (p * p)) ::ₘ (Multiset.range p).map (fun b => TS K e (u * ζ ^ b)) :=
-  roots_prime_at_slot p ζ hζ data e u
 
 end ModularCurve.W1
 p2m_reactivate "P2MW.S_ModularCurve_relfinrank_fullC_mul_prime_pow.ModularCurve P2MW.S_ModularCurve_relfinrank_fullC_mul_prime_pow.ModularCurve.W1"

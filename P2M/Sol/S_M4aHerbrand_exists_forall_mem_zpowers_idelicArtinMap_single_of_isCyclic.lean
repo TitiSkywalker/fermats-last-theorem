@@ -126,24 +126,6 @@ theorem singleIdele_mem_idelesTrivialOn (a : (v.adicCompletion E)ˣ) :
     singleIdele E v a ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E))) :=
   (mem_idelesTrivialOn_iff _ _).2 ⟨infPart_singleIdele a, fun _ hw => finPart_singleIdele_of_ne a (Set.mem_compl_singleton_iff.1 hw)⟩
 
-theorem idele_ext {x y : (AdeleRing (𝓞 E) E)ˣ} (hinf : infPart x = infPart y)
-    (hfin : ∀ w : HeightOneSpectrum (𝓞 E), finPart w x = finPart w y) : x = y := by
-  apply Units.ext
-  apply Prod.ext
-  · exact congrArg Units.val hinf
-  · apply RestrictedProduct.ext
-    intro w
-    exact congrArg Units.val (hfin w)
-
-theorem eq_singleIdele_of_pins {x : (AdeleRing (𝓞 E) E)ˣ} {a : (v.adicCompletion E)ˣ}
-    (hx : x ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E)))) (hxv : finPart v x = a) :
-    x = singleIdele E v a := by
-  rw [mem_idelesTrivialOn_iff] at hx
-  refine idele_ext (hx.1.trans (infPart_singleIdele a).symm) fun w => ?_
-  by_cases hw : w = v
-  · subst hw; rw [hxv, finPart_singleIdele_self]
-  · rw [hx.2 w (Set.mem_compl_singleton_iff.2 hw), finPart_singleIdele_of_ne a hw]
-
 end single
 
 section decomp
@@ -204,36 +186,6 @@ theorem idelicArtinMap_mem_decomp
   have h3 : φ ∈ NumberField.PlaceDecomp.decomp E F w := stabilizer_le_decomp' E F w hφ.mem_stabilizer
   have h4 : φ ^ placeOrd E (projFin E x) v ∈ NumberField.PlaceDecomp.decomp E F w := Subgroup.zpow_mem _ h3 _
   simpa using Subgroup.mul_mem _ h2 h4
-
-noncomputable def localArtinHom
-    (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    [IsMulCommutative (F ≃ₐ[E] F)]
-    (𝔣 : Ideal (𝓞 E)) (hadm : NumberField.NormIndex.IsAdmissibleModulusOfDegree E F (Module.finrank E F) 𝔣)
-    (r : (AdeleRing (𝓞 E) E)ˣ →* (F ≃ₐ[E] F))
-    (hr₁ : principalIdeles (𝓞 E) E ≤ r.ker)
-    (hr₂ : r.ker = principalIdeles (𝓞 E) E ⊔ (genuineBaseChange E F).idelicNorm.range)
-    (hr₃ : Function.Surjective r)
-    (hr₄ : ∀ u : (AdeleRing (𝓞 E) E)ˣ, IsAdjuster E 𝔣 u 1 →
-      r u = ∏ᶠ v : HeightOneSpectrum (𝓞 E), artinFrob E F v ^ placeOrd E (projFin E u) v)
-    (v : HeightOneSpectrum (𝓞 E)) (w : HeightOneSpectrum (𝓞 F)) (hw : w.under (𝓞 E) = v) :
-    (v.adicCompletion E)ˣ →* ↥(NumberField.PlaceDecomp.decomp E F w) :=
-  (r.comp (singleIdele E v)).codRestrict _ fun a =>
-    idelicArtinMap_mem_decomp E F 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v a (singleIdele E v a)
-      (singleIdele_mem_idelesTrivialOn a) (finPart_singleIdele_self a) w hw
-
-theorem coe_localArtinHom_apply
-    (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    [IsMulCommutative (F ≃ₐ[E] F)]
-    (𝔣 : Ideal (𝓞 E)) (hadm : NumberField.NormIndex.IsAdmissibleModulusOfDegree E F (Module.finrank E F) 𝔣)
-    (r : (AdeleRing (𝓞 E) E)ˣ →* (F ≃ₐ[E] F))
-    (hr₁ : principalIdeles (𝓞 E) E ≤ r.ker)
-    (hr₂ : r.ker = principalIdeles (𝓞 E) E ⊔ (genuineBaseChange E F).idelicNorm.range)
-    (hr₃ : Function.Surjective r)
-    (hr₄ : ∀ u : (AdeleRing (𝓞 E) E)ˣ, IsAdjuster E 𝔣 u 1 →
-      r u = ∏ᶠ v : HeightOneSpectrum (𝓞 E), artinFrob E F v ^ placeOrd E (projFin E u) v)
-    (v : HeightOneSpectrum (𝓞 E)) (w : HeightOneSpectrum (𝓞 F)) (hw : w.under (𝓞 E) = v) (a : (v.adicCompletion E)ˣ) :
-    ((localArtinHom E F 𝔣 hadm r hr₁ hr₂ hr₃ hr₄ v w hw a : ↥(NumberField.PlaceDecomp.decomp E F w)) : F ≃ₐ[E] F)
-      = r (singleIdele E v a) := rfl
 
 end M4aHerbrand.ArtInv
 namespace M4aHerbrand
@@ -501,10 +453,6 @@ theorem exists_iota : ∃ ι : groupCohomology (Rep.ofMulDistribMulAction ↥(Nu
 
 noncomputable def iota : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2 →+ AddCircle (1 : ℚ) :=
   Classical.choose (exists_iota E F w)
-
-theorem iota_spec (c : groupCohomology (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E F w) (w.adicCompletion F)ˣ) 2) (m : ℤ) (h : c = m • gen E F w) :
-    iota E F w c = ((((m : ℚ) / (Nat.card ↥(NumberField.PlaceDecomp.decomp E F w) : ℚ) : ℚ)) : AddCircle (1 : ℚ)) :=
-  Classical.choose_spec (exists_iota E F w) c m h
 
 end Chosen
 

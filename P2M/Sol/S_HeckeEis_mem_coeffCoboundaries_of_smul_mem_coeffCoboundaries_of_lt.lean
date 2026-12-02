@@ -118,9 +118,6 @@ theorem rho'_apply (g : Gamma0 N) (v : Coef φ n) :
 noncomputable abbrev rhoR : Representation R (Gamma0 N) ↥(BinaryForm R n) :=
   (binaryFormRepSL R n).comp (Gamma0 N).subtype
 
-noncomputable abbrev rhoR' : Representation R' (Gamma0 N) ↥(BinaryForm R' n) :=
-  (binaryFormRepSL R' n).comp (Gamma0 N).subtype
-
 noncomputable def redLin : ↥(BinaryForm R n) →ₗ[R] Coef φ n where
   toFun P := toCoef φ n (mapBF φ n P)
   map_add' P Q := by rw [map_add, map_add]
@@ -154,11 +151,6 @@ theorem epi_red (hφ : Function.Surjective φ) : Epi (red φ n N) := by
 noncomputable def X : ShortComplex (Rep R (Gamma0 N)) :=
   ShortComplex.mk (kernel.ι (red φ n N)) (red φ n N) (kernel.condition _)
 
-theorem X_shortExact (hφ : Function.Surjective φ) : (X φ n N).ShortExact where
-  exact := ShortComplex.exact_of_f_is_kernel _ (kernelIsKernel (red φ n N))
-  mono_f := by dsimp [X]; infer_instance
-  epi_g := epi_red φ n N hφ
-
 end Coef
 p2m_reactivate "P2MW.S_HeckeEis_mem_coeffCoboundaries_of_smul_mem_coeffCoboundaries_of_lt.ATHC13Tor"
 
@@ -181,8 +173,6 @@ noncomputable def smulHom (π : R) : A2 (R := R) n N ⟶ A2 (R := R) n N :=
     { toLinearMap := π • LinearMap.id
       isIntertwining' := fun g => by
         rw [LinearMap.smul_comp, LinearMap.comp_smul, LinearMap.id_comp, LinearMap.comp_id] }
-
-theorem smulHom_hom_apply (π : R) (P : ↥(BinaryForm R n)) : (smulHom n N π).hom P = π • P := rfl
 
 noncomputable def Y (π : R) (hker : ∀ r : R, φ r = 0 ↔ π ∣ r) : ShortComplex (Rep R (Gamma0 N)) :=
   ShortComplex.mk (smulHom n N π) (red φ n N) (by

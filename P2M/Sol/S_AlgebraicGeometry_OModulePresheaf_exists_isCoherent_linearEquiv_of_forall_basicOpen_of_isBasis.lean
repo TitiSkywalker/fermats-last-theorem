@@ -46,12 +46,8 @@ namespace GData
 theorem res_res {W W' W'' : ↥B} (h : W''.1.1 ≤ W'.1.1) (h' : W'.1.1 ≤ W.1.1) (x : D.M W) :
     D.res h (D.res h' x) = D.res (h.trans h') x := (D.res_comp h h' x).symm
 
-theorem res_congr {W W' : ↥B} (h h' : W'.1.1 ≤ W.1.1) (x : D.M W) : D.res h x = D.res h' x := rfl
-
 def bo (W : ↥B) (g : Γ(V, W.1.1)) : ↥B :=
   ⟨⟨V.basicOpen g, W.1.2.basicOpen g⟩, D.hdown W.1 _ (V.basicOpen_le g) W.2⟩
-
-theorem bo_coe (W : ↥B) (g : Γ(V, W.1.1)) : (D.bo W g).1.1 = V.basicOpen g := rfl
 
 theorem bo_le (W : ↥B) (g : Γ(V, W.1.1)) : (D.bo W g).1.1 ≤ W.1.1 := V.basicOpen_le g
 
@@ -66,9 +62,6 @@ def fam (U : V.Opens) : Submodule R (∀ W : Mem (B := B) U, D.M W.1) where
   smul_mem' r {t} ht W W' h := by
     show D.res h (r • t W) = r • t W'
     rw [map_smul, ht W W' h]
-
-theorem mem_fam_iff (U : V.Opens) (t : ∀ W : Mem (B := B) U, D.M W.1) :
-    t ∈ D.fam U ↔ ∀ (W W' : Mem (B := B) U) (h : W'.1.1.1 ≤ W.1.1.1), D.res h (t W) = t W' := Iff.rfl
 
 abbrev toMem (U : V.Opens) (W : Mem (B := B) U) : Γ(V, U) ⟶ Γ(V, W.1.1.1) := V.presheaf.map (homOfLE W.2).op
 
@@ -159,10 +152,6 @@ theorem lf_ev (W : ↥B) (t : D.G.obj W.1.1) : D.lf W (D.ev W t) = t :=
 def e (W : ↥B) : D.G.obj W.1.1 ≃ₗ[R] D.M W :=
   LinearEquiv.ofLinear (D.ev W) (D.lf W) (LinearMap.ext (D.ev_lf W)) (LinearMap.ext (D.lf_ev W))
 
-theorem e_apply (W : ↥B) (t : D.G.obj W.1.1) : D.e W t = t.1 ⟨W, le_rfl⟩ := rfl
-
-theorem e_symm_apply_coe (W : ↥B) (x : D.M W) (W' : Mem (B := B) W.1.1) : ((D.e W).symm x).1 W' = D.res W'.2 x := rfl
-
 theorem e_smul (W : ↥B) (a : Γ(V, W.1.1)) (t : D.G.obj W.1.1) : D.e W (a • t) = a • D.e W t := by
   show (V.presheaf.map (homOfLE (le_refl W.1.1)).op).hom a • t.1 ⟨W, le_rfl⟩ = a • t.1 ⟨W, le_rfl⟩
   rw [Subsingleton.elim (homOfLE (le_refl W.1.1)).op (𝟙 (op W.1.1)), V.presheaf.map_id]; rfl
@@ -191,9 +180,6 @@ scoped instance instACG_MO (O : V.Opens) (W : Mem (B := B) O) : AddCommGroup (D.
   inferInstanceAs (AddCommGroup (D.M W.1))
 scoped instance instMod_MO (O : V.Opens) (W : Mem (B := B) O) : Module Γ(V, O) (D.MO O W) :=
   Module.compHom (D.M W.1) (toMem O W).hom
-
-theorem MO_smul_def (O : V.Opens) (W : Mem (B := B) O) (a : Γ(V, O)) (x : D.MO O W) :
-    a • x = (show D.MO O W from (toMem O W).hom a • (show D.M W.1 from x)) := rfl
 
 def resO (O : V.Opens) {W W' : Mem (B := B) O} (h : W'.1.1.1 ≤ W.1.1.1) : D.MO O W →ₗ[Γ(V, O)] D.MO O W' where
   toFun x := (show D.MO O W' from D.res h (show D.M W.1 from x))
@@ -319,15 +305,6 @@ theorem G_eq_zero_of_forall_cm (U : V.affineOpens) (T : Finset Γ(V, U.1)) (hT :
   show D.res (D.boO_le U.1 W r) (t.1 W) = 0
   rw [t.2 W (D.boO U.1 W r) (D.boO_le U.1 W r), ← t.2 (cm U r (hB r hr)) (D.boO U.1 W r) (D.boO_le_cm U W r (hB r hr)),
     h r hr, map_zero]
-
-theorem G_eq_of_forall_cm (U : V.affineOpens) (T : Finset Γ(V, U.1)) (hT : Ideal.span (T : Set Γ(V, U.1)) = ⊤)
-    (hB : ∀ g ∈ T, (⟨V.basicOpen g, U.2.basicOpen g⟩ : V.affineOpens) ∈ B)
-    (t t' : D.G.obj U.1) (h : ∀ (g : Γ(V, U.1)) (hg : g ∈ T), t.1 (cm U g (hB g hg)) = t'.1 (cm U g (hB g hg))) :
-    t = t' := by
-  rw [← sub_eq_zero]
-  exact D.G_eq_zero_of_forall_cm U T hT hB _ fun g hg => by
-    show t.1 (cm U g (hB g hg)) - t'.1 (cm U g (hB g hg)) = 0
-    rw [h g hg, sub_self]
 
 theorem MO_exists_of_compatible (U : V.affineOpens) (T : Finset Γ(V, U.1)) (hT : Ideal.span (T : Set Γ(V, U.1)) = ⊤)
     (W : Mem (B := B) U.1)
@@ -705,9 +682,6 @@ scoped instance instACG_FO (O W : V.Opens) (h : W ≤ O) : AddCommGroup (FO F O 
 scoped instance instMod_FO (O W : V.Opens) (h : W ≤ O) : Module Γ(V, O) (FO F O W h) :=
   Module.compHom (F.obj W) (V.presheaf.map (homOfLE h).op).hom
 
-theorem FO_smul_def (O W : V.Opens) (h : W ≤ O) (a : Γ(V, O)) (x : FO F O W h) :
-    a • x = (show FO F O W h from (V.presheaf.map (homOfLE h).op).hom a • (show F.obj W from x)) := rfl
-
 def FresO (O : V.Opens) {W W' : V.Opens} (hW : W ≤ O) (hW' : W' ≤ O) (h : W' ≤ W) :
     FO F O W hW →ₗ[Γ(V, O)] FO F O W' hW' where
   toFun x := (show FO F O W' hW' from F.res h (show F.obj W from x))
@@ -718,16 +692,10 @@ def FresO (O : V.Opens) {W W' : V.Opens} (hW : W ≤ O) (hW' : W' ≤ O) (h : W'
     rw [F.res_smul, ← CommRingCat.comp_apply, ← V.presheaf.map_comp]
     rfl
 
-theorem FresO_apply (O : V.Opens) {W W' : V.Opens} (hW : W ≤ O) (hW' : W' ≤ O) (h : W' ≤ W) (x : FO F O W hW) :
-    FresO F O hW hW' h x = (show FO F O W' hW' from F.res h (show F.obj W from x)) := rfl
-
 def Fres₀ (O : V.Opens) {W : V.Opens} (hW : W ≤ O) : F.obj O →ₗ[Γ(V, O)] FO F O W hW where
   toFun x := (show FO F O W hW from F.res hW x)
   map_add' x y := map_add (F.res hW) _ _
   map_smul' a x := F.res_smul hW a x
-
-theorem Fres₀_apply (O : V.Opens) {W : V.Opens} (hW : W ≤ O) (x : F.obj O) :
-    Fres₀ F O hW x = (show FO F O W hW from F.res hW x) := rfl
 
 variable {F}
 

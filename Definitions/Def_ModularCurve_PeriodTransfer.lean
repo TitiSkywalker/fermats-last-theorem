@@ -31,18 +31,6 @@ theorem mul {γ₁' γ₂' γ₁ γ₂ : SL(2, ℤ)} (h₁ : conjRel g γ₁' γ
   unfold conjRel at *
   rw [map_mul, map_mul, ← mul_assoc, h₁, mul_assoc, h₂, mul_assoc]
 
-theorem inv {γ' γ : SL(2, ℤ)} (h : conjRel g γ' γ) : conjRel g γ'⁻¹ γ⁻¹ := by
-  unfold conjRel at *
-  rw [map_inv, map_inv]
-  calc g * (Matrix.SpecialLinearGroup.mapGL ℝ γ')⁻¹
-      = (Matrix.SpecialLinearGroup.mapGL ℝ γ)⁻¹
-          * ((Matrix.SpecialLinearGroup.mapGL ℝ γ * g)
-            * (Matrix.SpecialLinearGroup.mapGL ℝ γ')⁻¹) := by group
-    _ = (Matrix.SpecialLinearGroup.mapGL ℝ γ)⁻¹
-          * ((g * Matrix.SpecialLinearGroup.mapGL ℝ γ')
-            * (Matrix.SpecialLinearGroup.mapGL ℝ γ')⁻¹) := by rw [h]
-    _ = (Matrix.SpecialLinearGroup.mapGL ℝ γ)⁻¹ * g := by group
-
 theorem unique {γ' γ₁ γ₂ : SL(2, ℤ)} (h₁ : conjRel g γ' γ₁) (h₂ : conjRel g γ' γ₂) :
     γ₁ = γ₂ := by
   have hGL : Matrix.SpecialLinearGroup.mapGL ℝ γ₁ = Matrix.SpecialLinearGroup.mapGL ℝ γ₂ :=
@@ -61,27 +49,8 @@ theorem smul_comm {γ' γ : SL(2, ℤ)} (h : conjRel g γ' γ) (z : ℍ) :
 
 end conjRel
 
-def conjSubgroup (g : GL (Fin 2) ℝ) (Γ : Subgroup SL(2, ℤ)) : Subgroup SL(2, ℤ) where
-  carrier := {γ' | ∃ γ ∈ Γ, conjRel g γ' γ}
-  one_mem' := ⟨1, Γ.one_mem, conjRel.one⟩
-  mul_mem' := by
-    rintro γ₁' γ₂' ⟨γ₁, hγ₁, h₁⟩ ⟨γ₂, hγ₂, h₂⟩
-    exact ⟨γ₁ * γ₂, Γ.mul_mem hγ₁ hγ₂, h₁.mul h₂⟩
-  inv_mem' := by
-    rintro γ' ⟨γ, hγ, h⟩
-    exact ⟨γ⁻¹, Γ.inv_mem hγ, h.inv⟩
-
 def conjPrimitive (g : GL (Fin 2) ℝ) (F : ℍ → ℂ) : ℍ → ℂ :=
   fun z => F (g • z)
-
-theorem IsEquivariantPrimitive.conj (g : GL (Fin 2) ℝ)
-    (hF : IsEquivariantPrimitive Γ F) :
-    IsEquivariantPrimitive (conjSubgroup g Γ) (conjPrimitive g F) := by
-  rintro ⟨γ', γ, hγ, hrel⟩
-  refine ⟨hF.period ⟨γ, hγ⟩, fun z => ?_⟩
-  show F (g • (γ' • z)) - F (g • z) = _
-  rw [hrel.smul_comm z]
-  exact hF.sub_eq_period ⟨γ, hγ⟩ (g • z)
 
 def traceRep (q : ↥Γ ⧸ Δ.subgroupOf Γ) : ↥Γ :=
   (Quotient.out q)⁻¹

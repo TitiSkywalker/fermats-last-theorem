@@ -36,42 +36,6 @@ theorem isGalois (h2 : Module.finrank F E = 2) : IsGalois F E := by
   haveI : Algebra.IsQuadraticExtension F E := ⟨h2⟩
   infer_instance
 
-theorem card_gal (h2 : Module.finrank F E = 2) :
-    haveI := finiteDimensional h2
-    Fintype.card (E ≃ₐ[F] E) = 2 := by
-  haveI := finiteDimensional h2
-  haveI := isGalois h2
-  rw [← Nat.card_eq_fintype_card, IsGalois.card_aut_eq_finrank, h2]
-
-theorem exists_ne_one (h2 : Module.finrank F E = 2) : ∃ τ : E ≃ₐ[F] E, τ ≠ 1 := by
-  haveI := finiteDimensional h2
-  have h : 1 < Fintype.card (E ≃ₐ[F] E) := by rw [card_gal h2]; norm_num
-  haveI := Fintype.one_lt_card_iff_nontrivial.mp h
-  exact exists_ne 1
-
-theorem eq_one_or_eq (h2 : Module.finrank F E = 2) {τ : E ≃ₐ[F] E} (hτ : τ ≠ 1)
-    (σ : E ≃ₐ[F] E) : σ = 1 ∨ σ = τ := by
-  classical
-  haveI := finiteDimensional h2
-  have hcard : (Finset.univ : Finset (E ≃ₐ[F] E)).card = 2 := by
-    rw [Finset.card_univ, card_gal h2]
-  obtain ⟨x, y, -, hxy⟩ := Finset.card_eq_two.mp hcard
-  have hmem : ∀ g : E ≃ₐ[F] E, g = x ∨ g = y := fun g => by
-    have := Finset.mem_univ g
-    rw [hxy, Finset.mem_insert, Finset.mem_singleton] at this
-    exact this
-  rcases hmem 1 with h1 | h1 <;> rcases hmem τ with hτ' | hτ' <;> rcases hmem σ with hσ | hσ
-  all_goals first
-    | exact absurd (hτ'.trans h1.symm) hτ
-    | exact Or.inl (hσ.trans h1.symm)
-    | exact Or.inr (hσ.trans hτ'.symm)
-
-theorem mul_self_eq_one (h2 : Module.finrank F E = 2) {τ : E ≃ₐ[F] E} (hτ : τ ≠ 1) :
-    τ * τ = 1 := by
-  rcases eq_one_or_eq h2 hτ (τ * τ) with h | h
-  · exact h
-  · exact absurd (mul_left_cancel (h.trans (mul_one τ).symm)) hτ
-
 end Quad
 
 section Fibre
@@ -238,17 +202,6 @@ theorem continuous_normChar {χ : (AdeleRing (𝓞 E) E)ˣ →* ℂˣ} (hcχ : C
 theorem isUnitaryChar_normChar {χ : (AdeleRing (𝓞 E) E)ˣ →* ℂˣ} (huχ : IsUnitaryChar (𝓞 E) E χ) :
     IsUnitaryChar (𝓞 M) M (normChar E M χ) := fun _ => huχ _
 
-theorem idelicNorm_algebraMap (u : Mˣ) :
-    (genuineBaseChange E M).idelicNorm (Units.map (algebraMap M (AdeleRing (𝓞 M) M) : M →* _) u) =
-      Units.map (algebraMap E (AdeleRing (𝓞 E) E) : E →* _) (Units.map (Algebra.norm E : M →* E) u) :=
-  Units.ext (adelicNorm_genuineBaseChange_algebraMap E M (u : M))
-
-theorem isIdeleClassChar_normChar {χ : (AdeleRing (𝓞 E) E)ˣ →* ℂˣ} (hχ : IsIdeleClassChar (𝓞 E) E χ) :
-    IsIdeleClassChar (𝓞 M) M (normChar E M χ) := fun u => by
-  rw [normChar_apply]
-  erw [idelicNorm_algebraMap]
-  exact hχ _
-
 theorem idelicNorm_localUnit (v : HeightOneSpectrum (𝓞 E)) (w : v.Extension (𝓞 M))
     (t : (w.1.adicCompletion M)ˣ) :
     (genuineBaseChange E M).idelicNorm (Units.map (finIncl (𝓞 M) M) (localUnit (𝓞 M) M w.1 t)) =
@@ -294,19 +247,6 @@ theorem idelicNorm_localUnit (v : HeightOneSpectrum (𝓞 E)) (w : v.Extension (
         apply hvP
         rw [← w'.2, h, w.2]
       rw [hy2, Function.update_of_ne hw1, Pi.one_apply, map_one]
-
-theorem valuation_norm_eq_one (v : HeightOneSpectrum (𝓞 E)) (w : v.Extension (𝓞 M))
-    (t : (w.1.adicCompletion M)ˣ) (ht : Valued.v (t : w.1.adicCompletion M) = 1) :
-    Valued.v (Algebra.norm (v.adicCompletion E) (t : w.1.adicCompletion M)) = 1 := by
-  rw [M4aHerbrand.valuation_norm_adicCompletion_eq_pow_inertiaDeg E M v w, ht, one_pow]
-
-theorem isUnramifiedCharAt_normChar {χ : (AdeleRing (𝓞 E) E)ˣ →* ℂˣ} (v : HeightOneSpectrum (𝓞 E))
-    (w : v.Extension (𝓞 M)) (hχ : IsUnramifiedCharAt χ v) :
-    IsUnramifiedCharAt (normChar E M χ) w.1 := by
-  intro t h1 h2
-  have ht := valuation_eq_one_of_mem t h1 h2
-  rw [localChar_apply, normChar_apply, idelicNorm_localUnit v w t]
-  exact apply_localUnit_eq_one hχ _ (valuation_norm_eq_one v w t ht)
 
 theorem normChar_uniformizerIdele {χ : (AdeleRing (𝓞 E) E)ˣ →* ℂˣ} (𝔓 : HeightOneSpectrum (𝓞 M))
     (hχ : IsUnramifiedCharAt χ (𝔓.under (𝓞 E))) :

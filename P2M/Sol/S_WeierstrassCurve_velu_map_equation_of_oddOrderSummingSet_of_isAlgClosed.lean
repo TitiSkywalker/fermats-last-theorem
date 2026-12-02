@@ -1787,13 +1787,6 @@ theorem deg_eq_one_of_surjective (v : Place K F)
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
 variable [Algebra K R] [IsScalarTower K R F]
 
-theorem ofHeightOneSpectrum_injective :
-    Function.Injective (ofHeightOneSpectrum (K := K) (R := R) (F := F)) := by
-  intro w₁ w₂ h
-  refine HeightOneSpectrum.eq_of_valuation_isEquiv_valuation (K := F) ?_
-  rw [Valuation.isEquiv_iff_valuationSubring]
-  exact congrArg toValuationSubring h
-
 theorem deg_ofHeightOneSpectrum_eq_one (w : HeightOneSpectrum R)
     (hw : ∀ r : R, ∃ c : K, r - algebraMap K R c ∈ w.asIdeal) :
     (ofHeightOneSpectrum (K := K) (F := F) w).deg = 1 := by

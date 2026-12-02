@@ -235,9 +235,6 @@ def dglob (hπ : Irreducible π) (hB : IsNilpotent (algebraMap 𝒪 B π)) (Q : 
     · exact one_tmul_not_mem_sup x (Q.L₁ x) _ _ (le_of_eq (locSub_gline hπ hB Q (Q.L₁ x) x)) v (h1 v hv)
     · exact one_tmul_not_mem_sup x (Q.L₀ x) _ _ (le_of_eq (locSub_gline hπ hB Q (Q.L₀ x) x)) v' (h2 v' hv')
 
-theorem dglob_line (hπ : Irreducible π) (hB : IsNilpotent (algebraMap 𝒪 B π)) (Q : DrinfeldDatum (K := K) π B)
-    (L : FullLattice 𝒪 K) : (dglob hπ hB Q).line L = gline hπ hB Q L := rfl
-
 theorem isQuadrupleOf_dglob (hπ : Irreducible π) (hB : IsNilpotent (algebraMap 𝒪 B π)) (Q : DrinfeldDatum (K := K) π B) :
     Q.IsQuadrupleOf (dglob hπ hB Q) := by
   intro x

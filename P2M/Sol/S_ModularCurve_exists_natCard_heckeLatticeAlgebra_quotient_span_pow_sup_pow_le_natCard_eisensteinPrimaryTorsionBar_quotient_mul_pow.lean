@@ -63,10 +63,6 @@ theorem finite_quotient_of_natCast_mem {S : Type*} [CommRing S] [inst : Module �
     zsmul_eq_mul, Int.cast_natCast, Ideal.Quotient.eq_zero_iff_mem]
   exact I.mul_mem_right s hI
 
-theorem natCast_mem_map {R S : Type*} [Semiring R] [Semiring S] (f : R →+* S)
-    (I : Ideal R) (n : ℕ) (h : (n : R) ∈ I) : (n : S) ∈ I.map f :=
-  map_natCast f n ▸ Ideal.mem_map_of_mem f h
-
 theorem exists_step_eq_of_mono_bounded (f : ℕ → ℕ) (hmono : Monotone f) (B : ℕ)
     (hbound : ∀ M, f M ≤ B) (start : ℕ) :
     ∃ M, start ≤ M ∧ f (M + 1) = f M := by

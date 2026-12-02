@@ -108,44 +108,6 @@ theorem valuation_aeval_map_eq_one_of_transcendental
   rw [← hev]
   exact (O.valuation_eq_one_iff _).mp (hunit _ hne)
 
-theorem valuation_algHom_eq_of_primitive_isUnit
-    {K₁ : Type*} [Field K₁] [Algebra L K₁] (t : K₁) (φ ψ : K₁ →ₐ[L] F)
-    (hφ : ∀ P : Polynomial A, (∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) →
-      O.valuation (aeval (φ t) (P.map (algebraMap A L))) = 1)
-    (hψ : ∀ P : Polynomial A, (∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) →
-      O.valuation (aeval (ψ t) (P.map (algebraMap A L))) = 1)
-    {x : K₁} (hx : x ∈ IntermediateField.adjoin L {t}) :
-    O.valuation (φ x) = O.valuation (ψ x) := by
-  rw [IntermediateField.mem_adjoin_simple_iff] at hx
-  obtain ⟨r, s, rfl⟩ := hx
-  by_cases hr : r = 0
-  · simp [hr]
-  by_cases hs : s = 0
-  · simp [hs]
-  obtain ⟨c₁, P, -, hP, rfl⟩ := exists_C_mul_primitive A hr
-  obtain ⟨c₂, Q, -, hQ, rfl⟩ := exists_C_mul_primitive A hs
-  have key : ∀ χ : K₁ →ₐ[L] F,
-      (∀ P : Polynomial A, (∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) →
-        O.valuation (aeval (χ t) (P.map (algebraMap A L))) = 1) →
-      O.valuation (χ (aeval t (C c₁ * P.map (algebraMap A L)) /
-          aeval t (C c₂ * Q.map (algebraMap A L))))
-        = O.valuation (algebraMap L F c₁) / O.valuation (algebraMap L F c₂) := by
-    intro χ hχ
-    rw [map_div₀, ← aeval_algHom_apply, ← aeval_algHom_apply, map_mul, map_mul, aeval_C, aeval_C,
-      map_div₀, map_mul, map_mul, hχ P hP, hχ Q hQ, mul_one, mul_one]
-  rw [key φ hφ, key ψ hψ]
-
-theorem algHom_mem_iff_of_primitive_isUnit
-    {K₁ : Type*} [Field K₁] [Algebra L K₁] (t : K₁) (φ ψ : K₁ →ₐ[L] F)
-    (hφ : ∀ P : Polynomial A, (∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) →
-      O.valuation (aeval (φ t) (P.map (algebraMap A L))) = 1)
-    (hψ : ∀ P : Polynomial A, (∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) →
-      O.valuation (aeval (ψ t) (P.map (algebraMap A L))) = 1)
-    {x : K₁} (hx : x ∈ IntermediateField.adjoin L {t}) :
-    φ x ∈ O ↔ ψ x ∈ O := by
-  rw [← O.valuation_le_one_iff, ← O.valuation_le_one_iff,
-    valuation_algHom_eq_of_primitive_isUnit A O t φ ψ hφ hψ hx]
-
 end GaussTransport
 
 section GaussResidue
@@ -720,8 +682,6 @@ theorem mapDomain_restrict_eq (D : Divisor L F) (f : F) (hf : f ≠ 0) (hD : ∀
 
 noncomputable def lineEmb : RatFunc L →ₐ[L] F := (IsScalarTower.toAlgHom L K₁ F).comp e₁.toAlgHom
 
-theorem lineEmb_apply (y : RatFunc L) : lineEmb e₁ y = algebraMap K₁ F (e₁ y) := rfl
-
 theorem lineEmb_isIntegral : (lineEmb (F := F) e₁).toRingHom.IsIntegral := by
   haveI : Algebra.IsIntegral K₁ F := Algebra.IsIntegral.of_finite K₁ F
   intro y
@@ -966,13 +926,6 @@ omit [Algebra k F] in
 theorem leadingCoeff_defPoly : (defPoly k r).leadingCoeff = algebraMap k (RatFunc k) r.leadingCoeff := by
   rw [defPoly, leadingCoeff, natDegree_sub_C, natDegree_map, coeff_sub, coeff_map, coeff_C,
     if_neg hr.ne', sub_zero, coeff_natDegree]
-
-include hr in
-omit [Algebra k F] in
-theorem defPoly_ne_zero : defPoly k r ≠ 0 := fun h => by
-  have := natDegree_defPoly (k := k) r
-  rw [h, natDegree_zero] at this
-  omega
 
 include hT in
 theorem aeval_defPoly : aeval (e RatFunc.X) (defPoly k r) = 0 := by

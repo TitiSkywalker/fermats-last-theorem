@@ -33,14 +33,6 @@ theorem mem_of_ord_nonneg {f : L} (hf : 0 ≤ w.ord f) : f ∈ w.toValuationSubr
   rw [hu, hn, zpow_natCast]
   exact mul_mem (u : w.toValuationSubring).2 (pow_mem π.2 n)
 
-theorem ord_algebraMap (a : k) : w.ord (algebraMap k L a) = 0 := by
-  rcases eq_or_ne a 0 with rfl | ha
-  · simp
-  have h1 := ord_nonneg_of_mem w (w.algebraMap_mem' a)
-  have h2 := ord_nonneg_of_mem w (w.algebraMap_mem' a⁻¹)
-  rw [map_inv₀, w.ord_inv] at h2
-  omega
-
 theorem exists_ord_eq (n : ℤ) : ∃ t : L, t ≠ 0 ∧ w.ord t = n := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   have hπ0 : (π : L) ≠ 0 := by

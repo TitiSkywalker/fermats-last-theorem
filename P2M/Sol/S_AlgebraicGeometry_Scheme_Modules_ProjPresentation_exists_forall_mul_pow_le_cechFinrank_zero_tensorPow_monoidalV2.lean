@@ -342,8 +342,6 @@ theorem exists_mem_pullbackChart (x : X) : ∃ i, x ∈ ProjSpace.pullbackChart 
 def chartMap (i : Fin (N + 1)) : AwayX k N i →+* Γ(X, ProjSpace.pullbackChart φ i) :=
   (φ.app (DD k N i)).hom.comp (Proj.awayToSection _ (MvPolynomial.X i)).hom
 
-theorem chartMap_ratio (i j : Fin (N + 1)) : chartMap φ i (ProjSpace.ratio k N i j) = ProjSpace.frameUnit φ i j := rfl
-
 theorem chartMap_finite [IsFinite φ] (i : Fin (N + 1)) : (chartMap φ i).Finite := by
   have h1 : (φ.app (DD k N i)).hom.Finite :=
     IsFinite.finite_app φ _ (Proj.isAffineOpen_basicOpen _ _ (ProjSpace.X_mem_one k N i) one_pos)
@@ -426,10 +424,6 @@ def chartAlgHom (f : X ⟶ Spec (.of k)) (hφ : φ ≫ ProjSpace.π k N = f) (i 
   letI := Scheme.TwoAffineOpenCover.algebraOfHom f (ProjSpace.pullbackChart φ i)
   { chartMap φ i with
     commutes' := fun c => (algebraMap_chart_eq φ f hφ i c).symm }
-
-theorem chartAlgHom_apply (f : X ⟶ Spec (.of k)) (hφ : φ ≫ ProjSpace.π k N = f) (i : Fin (N + 1)) (a : AwayX k N i) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom f (ProjSpace.pullbackChart φ i)
-    chartAlgHom φ f hφ i a = chartMap φ i a := rfl
 
 theorem exists_le_ringKrullDim_chart [IsAffineHom φ] (d : ℕ) (hd : (d : WithBot ℕ∞) ≤ topologicalKrullDim X) :
     ∃ i, (d : WithBot ℕ∞) ≤ ringKrullDim Γ(X, ProjSpace.pullbackChart φ i) := by

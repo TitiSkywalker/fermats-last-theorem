@@ -195,17 +195,6 @@ namespace Rigidified
 p2m_export "CerednikDrinfeld.SpecialFormal.Rigidified" "Xbar Φbar IsAdmissible map mk n ρ X nsmul_rigidNum_mem_eta jbar XS XbarS PhibarS XS_F_map_mk redC bcPhi rhoC redC_verschiebungInt redC_endAct_varpiEnd bcPhi_verschiebungInt bcPhi_endAct_varpiEnd rhoC_verschiebungInt rhoC_endAct_varpiEnd jS jSbar jPhiS IsGradedS IsGradedSbar IsGradedPhiS etaRed rigidNum LatticeRel IsEtaSection Baway awayHom"
 p2m_open "CerednikDrinfeld.SpecialFormal.Rigidified CerednikDrinfeld.SpecialFormal CerednikDrinfeld"
 
-theorem QXA_LatticeRel_smul {p : ℕ} [Fact p.Prime] {S' : Type} [CommRing S'] {jS' : Zp2 p →+* S'}
-    {E : GradedCartierModuleData p S' jS'} {n : ℕ} {r : (Fin 2 → ℤ_[p]) →+ E.NMod} {zbar : E.NMod}
-    {v : Fin 2 → ℚ_[p]} (h : LatticeRel E n r zbar v) :
-    LatticeRel E n r ((p : ℕ) • zbar) ((p : ℚ_[p]) • v) := by
-  obtain ⟨m, k, w, hv, hr⟩ := h
-  refine ⟨m, k, (p : ℕ) • w, ?_, ?_⟩
-  · rw [smul_comm, hv]
-    funext i
-    simp only [Pi.smul_apply, nsmul_eq_mul, PadicInt.coe_mul, PadicInt.coe_natCast, smul_eq_mul]
-  · rw [map_nsmul, smul_smul, mul_comm, ← smul_smul, hr, smul_smul, smul_smul, mul_comm]
-
 end CerednikDrinfeld.SpecialFormal.Rigidified
 
 open W1Aux

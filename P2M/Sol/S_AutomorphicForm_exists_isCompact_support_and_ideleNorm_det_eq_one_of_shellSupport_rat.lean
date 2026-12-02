@@ -77,109 +77,12 @@ theorem glArch_placeEmbed (v : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (v.
     | exact this
     | (simpa [RingHom.mapMatrix_apply, Matrix.map_apply, Function.comp_def] using this)
 
-theorem placeEmbed_mem (v : HeightOneSpectrum (𝓞 ℚ)) (x : GL (Fin 2) (v.adicCompletion ℚ)) :
-    placeEmbed ℚ v x ∈ finiteAdelicGL2Subgroup ℚ :=
-  (mem_finiteAdelicGL2Subgroup_iff ℚ _).mpr (glArch_placeEmbed v x)
-
 section Continuity
 
 variable (R K : Type*) [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
   (v : HeightOneSpectrum R)
 
-theorem continuous_splice (a : FiniteAdeleRing R K)
-    (ha : ∀ w : HeightOneSpectrum R, a w ∈ w.adicCompletionIntegers K) :
-    Continuous (splice R K v a) := by
-  have hS : (Filter.cofinite : Filter (HeightOneSpectrum R)) ≤ Filter.principal {w | w ≠ v} := by
-    rw [Filter.le_principal_iff]
-    exact (Set.finite_singleton v).compl_mem_cofinite
-  let g : v.adicCompletion K →
-      RestrictedProduct (fun w : HeightOneSpectrum R => w.adicCompletion K)
-        (fun w => (w.adicCompletionIntegers K : Set (w.adicCompletion K))) (Filter.principal {w | w ≠ v}) :=
-    fun t => ⟨fun w => splice R K v a t w, by
-      rw [Filter.eventually_principal]
-      intro w hw
-      show splice R K v a t w ∈ (w.adicCompletionIntegers K : Set (w.adicCompletion K))
-      rw [splice_apply_of_ne R K v a t hw]
-      exact ha w⟩
-  have hg : Continuous g := by
-    rw [RestrictedProduct.continuous_rng_of_principal_iff_forall]
-    intro w
-    by_cases hw : w = v
-    · subst hw
-      have : ((fun x => x w) ∘ g) = id := by
-        funext t
-        exact splice_apply_self R K w a t
-      rw [this]
-      exact continuous_id
-    · have : ((fun x => x w) ∘ g) = fun _ => a w := by
-        funext t
-        exact splice_apply_of_ne R K v a t hw
-      rw [this]
-      exact continuous_const
-  exact (RestrictedProduct.continuous_inclusion hS).comp hg
-
-theorem one_entry_mem (i j : Fin 2) (w : HeightOneSpectrum R) :
-    (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)) i j w ∈ w.adicCompletionIntegers K := by
-  rw [Matrix.one_apply]
-  split_ifs
-  · exact one_mem _
-  · exact zero_mem _
-
-theorem continuous_localMat : Continuous (localMat R K v) := by
-  refine continuous_pi fun i => continuous_pi fun j => ?_
-  exact (continuous_splice R K v _ (one_entry_mem R K i j)).comp
-    ((continuous_apply j).comp (continuous_apply i))
-
-theorem continuous_localEmbed : Continuous (localEmbed R K v) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · exact (continuous_localMat R K v).comp Units.continuous_val
-  · exact (continuous_localMat R K v).comp Units.continuous_coe_inv
-
-theorem continuous_finMat : Continuous (finMat R K) := by
-  refine continuous_pi fun i => continuous_pi fun j => ?_
-  exact continuous_const.prodMk ((continuous_apply j).comp (continuous_apply i))
-
-theorem continuous_finEmbed : Continuous (finEmbed R K) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · exact (continuous_finMat R K).comp Units.continuous_val
-  · exact (continuous_finMat R K).comp Units.continuous_coe_inv
-
 end Continuity
-
-def piList (l : List (HeightOneSpectrum (𝓞 ℚ))) (h : AdelicGL2 (𝓞 ℚ) ℚ) : AdelicGL2 (𝓞 ℚ) ℚ :=
-  (l.map fun v => placeEmbed ℚ v (localAt ℚ v h)).prod
-
-theorem localAt_piList (l : List (HeightOneSpectrum (𝓞 ℚ))) (hl : l.Nodup) (h : AdelicGL2 (𝓞 ℚ) ℚ)
-    (w : HeightOneSpectrum (𝓞 ℚ)) :
-    localAt ℚ w (piList l h) = if w ∈ l then localAt ℚ w h else 1 := by
-  induction l with
-  | nil => simp [piList]
-  | cons a l ih =>
-    have hl' : l.Nodup := (List.nodup_cons.mp hl).2
-    have ha : a ∉ l := (List.nodup_cons.mp hl).1
-    rw [piList, List.map_cons, List.prod_cons, map_mul, show (l.map fun v => placeEmbed ℚ v (localAt ℚ v h)).prod =
-      piList l h from rfl, ih hl']
-    by_cases hw : w = a
-    · subst hw
-      rw [localAt_placeEmbed_self, if_neg ha, mul_one]
-      simp
-    · rw [localAt_placeEmbed_of_ne hw, one_mul]
-      by_cases hwl : w ∈ l
-      · rw [if_pos hwl, if_pos (List.mem_cons_of_mem a hwl)]
-      · rw [if_neg hwl, if_neg (by simp [hw, hwl])]
-
-theorem glArch_piList (l : List (HeightOneSpectrum (𝓞 ℚ))) (h : AdelicGL2 (𝓞 ℚ) ℚ) :
-    glArch (𝓞 ℚ) ℚ (piList l h) = 1 := by
-  rw [piList, map_list_prod, List.map_map]
-  apply List.prod_eq_one
-  intro x hx
-  obtain ⟨v, -, rfl⟩ := List.mem_map.mp hx
-  exact glArch_placeEmbed v _
-
-theorem continuous_piList (l : List (HeightOneSpectrum (𝓞 ℚ))) : Continuous (piList l) := by
-  unfold piList
-  refine continuous_list_prod _ (fun v _ => ?_)
-  exact ((continuous_finEmbed (𝓞 ℚ) ℚ).comp (continuous_localEmbed (𝓞 ℚ) ℚ v)).comp (continuous_localAt ℚ v)
 
 end LanglandsTunnell.RankinSelberg.BigCellCompact
 
@@ -209,23 +112,6 @@ theorem mem_localLevelOne_top_of_integral (v : HeightOneSpectrum (𝓞 ℚ)) (k 
 theorem localAt_apply (v : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ) (i j : Fin 2) :
     (localAt ℚ v g : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j =
       (((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2) v := rfl
-
-theorem eventually_localAt_mem_localLevelOne (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    ∀ᶠ v in Filter.cofinite, localAt ℚ v g ∈ localLevelOne (𝓞 ℚ) ℚ v ⊤ := by
-  have h1 : ∀ᶠ v in Filter.cofinite, ∀ i j : Fin 2,
-      (((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2) v ∈ v.adicCompletionIntegers ℚ := by
-    simp only [Filter.eventually_all]
-    intro i j
-    exact (((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2).2
-  have h2 : ∀ᶠ v in Filter.cofinite, ∀ i j : Fin 2,
-      ((((g⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2) v ∈ v.adicCompletionIntegers ℚ := by
-    simp only [Filter.eventually_all]
-    intro i j
-    exact ((((g⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2).2
-  filter_upwards [h1, h2] with v hv1 hv2
-  refine mem_localLevelOne_top_of_integral v _ (fun i j => ?_) (fun i j => ?_)
-  · rw [localAt_apply]; exact hv1 i j
-  · rw [← map_inv, localAt_apply]; exact hv2 i j
 
 theorem mem_levelOne_of_forall_localAt {N : Ideal (𝓞 ℚ)} (z : AdelicGL2 (𝓞 ℚ) ℚ)
     (h : ∀ w : HeightOneSpectrum (𝓞 ℚ), localAt ℚ w z ∈ localLevelOne (𝓞 ℚ) ℚ w N) :

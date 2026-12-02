@@ -84,8 +84,6 @@ variable {F : Type*} [Field F]
 abbrev xf (W : WeierstrassCurve F) : W.toAffine.FunctionField :=
   algebraMap W.toAffine.CoordinateRing W.toAffine.FunctionField (CoordinateRing.mk W.toAffine (C X))
 
-theorem xf_eq_polyToFunctionField (W : WeierstrassCurve F) : xf W = polyToFunctionField W.toAffine X := rfl
-
 theorem valuationInfty_algebraMap_const (W : WeierstrassCurve F) (c : F) :
     valuationInfty W.toAffine (algebraMap F W.toAffine.FunctionField c) ≤ 1 := by
   rcases eq_or_ne c 0 with rfl | hc

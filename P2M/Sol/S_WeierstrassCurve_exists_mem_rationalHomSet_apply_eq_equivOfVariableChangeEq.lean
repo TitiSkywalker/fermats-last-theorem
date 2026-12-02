@@ -28,10 +28,6 @@ noncomputable def vcAddEquiv (γ : VariableChange k) (W : WeierstrassCurve k) :
 theorem vcAddEquiv_apply (γ : VariableChange k) (W : WeierstrassCurve k) (P : W.toAffine.Point) :
     vcAddEquiv γ W P = Point.vcInvFun γ W.toAffine P := rfl
 
-theorem vcAddEquiv_symm_apply (γ : VariableChange k) (W : WeierstrassCurve k)
-    (P : (γ • W).toAffine.Point) :
-    (vcAddEquiv γ W).symm P = Point.vcFun γ W.toAffine P := rfl
-
 noncomputable def vcHom (γ : VariableChange k) (W : WeierstrassCurve k) :
     (γ • W).toAffine.Point →+ W.toAffine.Point :=
   (vcAddEquiv γ W).symm.toAddMonoidHom
@@ -63,11 +59,6 @@ theorem vcHom_comp_vcInvHom (γ : VariableChange k) (W : WeierstrassCurve k) :
 theorem vcHom_apply_eq_equivOfVariableChangeEq (γ : VariableChange k) (W : WeierstrassCurve k)
     (P : (γ • W).toAffine.Point) :
     vcHom γ W P = Point.equivOfVariableChangeEq (C := γ) (W := W.toAffine) rfl P := rfl
-
-theorem some_eq_some {W' : WeierstrassCurve.Affine k} {x₁ y₁ x₂ y₂ : k}
-    (hx : x₁ = x₂) (hy : y₁ = y₂) {h₁ : W'.Nonsingular x₁ y₁} {h₂ : W'.Nonsingular x₂ y₂} :
-    Point.some x₁ y₁ h₁ = Point.some x₂ y₂ h₂ := by
-  subst hx hy; rfl
 
 theorem evalEvalBC_one (x y : k) : evalEvalBC k (1 : k[X][Y]) x y = 1 := by
   simp [evalEvalBC]

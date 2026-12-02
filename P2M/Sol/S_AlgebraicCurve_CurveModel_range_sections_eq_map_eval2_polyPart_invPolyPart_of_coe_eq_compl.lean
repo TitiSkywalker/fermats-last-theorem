@@ -158,12 +158,6 @@ theorem toLaurent_apply_natCast (p : K[X]) (k : ℕ) :
   rw [LaurentPolynomial.coeff_toLaurent]
   exact (Finsupp.mapDomain_apply Nat.castEmbedding.injective _ k).trans rfl
 
-theorem toLaurent_apply_of_neg (p : K[X]) (m : ℤ) (hm : m < 0) :
-    (Polynomial.toLaurent p : LaurentPolynomial K).coeff m = 0 := by
-  rw [LaurentPolynomial.coeff_toLaurent]
-  exact Finsupp.mapDomain_notin_range _ _
-    (by rintro ⟨k, rfl⟩; exact absurd hm (not_lt.mpr (Int.natCast_nonneg k)))
-
 theorem mem_invPolyPart_iff_natDegree_le {f : LaurentPolynomial K} {n : ℕ} {p : K[X]}
     (hp : Polynomial.toLaurent p = f * LaurentPolynomial.T (n : ℤ)) :
     f ∈ TwoChartCech.invPolyPart K ↔ p.natDegree ≤ n := by

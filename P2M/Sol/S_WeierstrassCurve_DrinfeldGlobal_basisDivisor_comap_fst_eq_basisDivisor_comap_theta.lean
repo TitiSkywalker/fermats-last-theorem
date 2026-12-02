@@ -28,11 +28,6 @@ theorem mul_val_congr {R : Type u} [CommRing R] {f : X ⟶ Spec (CommRingCat.of 
     (G.mul t₂ ⟨x.1, h ▸ x.2⟩ ⟨y.1, h ▸ y.2⟩).1 = (G.mul t₁ x y).1 := by
   subst h; rfl
 
-theorem one_val_congr {R : Type u} [CommRing R] {f : X ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f)
-    {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) :
-    (G.one t₂).1 = (G.one t₁).1 := by
-  subst h; rfl
-
 end P2Aux
 
 theorem solution

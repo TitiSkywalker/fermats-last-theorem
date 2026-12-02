@@ -52,21 +52,8 @@ def complexTestFun (k : ℤ) : ℂ → ℂ :=
     complexTestFun 0 z = Complex.exp (-(2 * π * ‖z‖ ^ 2)) := by
   simp [complexTestFun]
 
-theorem complexTestFun_zero_at_zero : complexTestFun 0 0 = 1 := by simp
-
-theorem complexTestFun_zero_ne_zero : complexTestFun 0 ≠ 0 := by
-  intro h; have := congrFun h 0; simp at this
-
 def complexZeta (μ : Measure ℂ) (f : ℂ → ℂ) (χ : ℂˣ →* ℂˣ) (s : ℂ) : ℂ :=
   ∫ z, f z * charExt χ z * ((‖z‖ : ℂ) ^ ((2 : ℂ) * s - 2)) ∂μ
-
-def complexGammaAt (μ : Measure ℂ) (ψ : AddChar ℂ ℂ) (f₀ : ℂ → ℂ) (χ : ℂˣ →* ℂˣ) (s : ℂ) : ℂ :=
-  complexZeta μ (tateFourier ψ μ f₀) χ⁻¹ (1 - s) / complexZeta μ f₀ χ s
-
-theorem psiComplex_mul_eq (z w : ℂ) :
-    psiComplex (z * w)
-      = Complex.exp (-(2 * π * Complex.I * (z * w + starRingEnd ℂ z * starRingEnd ℂ w))) := by
-  rw [psiComplex_apply, map_mul]
 
 def psiReal : AddChar ℝ ℂ where
   toFun x := Complex.exp (-(2 * π * Complex.I * x))
@@ -106,15 +93,7 @@ def realTestFun (a : ZMod 2) : ℝ → ℂ :=
 @[simp] theorem realTestFun_zero_apply (x : ℝ) :
     realTestFun 0 x = Complex.exp (-(π * x ^ 2)) := by simp [realTestFun]
 
-theorem realTestFun_zero_at_zero : realTestFun 0 0 = 1 := by simp
-
-theorem realTestFun_zero_ne_zero : realTestFun 0 ≠ 0 := by
-  intro h; have := congrFun h 0; simp at this
-
 def realZeta (μ : Measure ℝ) (f : ℝ → ℂ) (χ : ℝˣ →* ℂˣ) (s : ℂ) : ℂ :=
   ∫ x, f x * charExt χ x * ((‖x‖ : ℂ) ^ (s - 1)) ∂μ
-
-def realGammaAt (μ : Measure ℝ) (ψ : AddChar ℝ ℂ) (f₀ : ℝ → ℂ) (χ : ℝˣ →* ℂˣ) (s : ℂ) : ℂ :=
-  realZeta μ (tateFourier ψ μ f₀) χ⁻¹ (1 - s) / realZeta μ f₀ χ s
 
 end LanglandsTunnell.ArchPlace

@@ -403,29 +403,6 @@ p2m_export "AlgebraicCurve.Place" "ext ResidueField deg adicValuation adicValuat
 p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~algebraMap_ne_zero~ord_eq_neg_log_of_valuationSubring_eq"
 section SinglePlace
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
-theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
 end SinglePlace
 section Restrict
 variable {K F F' : Type*} [Field K] [Field F] [Field F']
@@ -1383,48 +1360,10 @@ p2m_open_scoped "Polynomial P2MW.S_AlgebraicCurve_residueTheorem_ratFunc_of_perf
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Place Place.ext Divisor HasPrincipalDivisors Pic0 Place.ofHeightOneSpectrum Place.ofHeightOneSpectrum_toValuationSubring Place.toValuationSubring Place.ord_ofHeightOneSpectrum_ne_zero_iff IsCurveOver Place.ordDifferential diagonalHom diagonalHom_apply adeleSpace diagonal_mem_adeleSpace mulAdele mulAdele_apply adeleSpaceMul_coe weilSmul weilSmul_apply HasCanonicalDivisor genus HasLocalResidue HasCanonicalLocalResidueKStar kaehlerResidueTerm kaehlerResidueTerm_eq_zero_of_ord_nonneg weilOfKaehler weilOfKaehler_apply ResidueTheorem RationalFunctionField.trace_localResidue_finitePlace_add_trace_localResidue_placeInfty_eq_zero RationalFunctionField.trace_localResidue_finitePlace_div_pow_eq_zero RationalFunctionField.trace_localResidue_placeInfty_X_pow_eq_zero"
 p2m_open "AlgebraicCurve~Place.ord_nonneg_of_mem~Place.mem_of_ord_nonneg~Place.algebraMap_ne_zero~RationalFunctionField.placeInfty_ne_ofHeightOneSpectrum~RationalFunctionField.eq_ofHeightOneSpectrum_or_eq_placeInfty~RationalFunctionField.ord_placeInfty_X~Place.ord_eq_neg_log_of_valuationSubring_eq~RationalFunctionField.ord_ofHeightOneSpectrum_eq_neg_log~RationalFunctionField.ord_ofHeightOneSpectrum_of_span~RationalFunctionField.ord_placeInfty"
-theorem le_exp_neg_one_of_lt_one {x : ℤᵐ⁰} (hx : x < 1) : x ≤ exp (-1 : ℤ) := by
-  rcases eq_or_ne x 0 with rfl | hx0
-  · exact zero_le'
-  · rw [← exp_log hx0] at hx ⊢
-    rw [show (1 : ℤᵐ⁰) = exp 0 from rfl, exp_lt_exp] at hx
-    rw [exp_le_exp]
-    omega
-
 namespace Place
 p2m_export "AlgebraicCurve.Place" "ext ResidueField deg adicValuation adicValuation_ne_zero adicValuation_coe_eq_one_iff adicValuation_coe_irreducible ord ord_zero ord_mul ord_inv ord_coe_irreducible ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ofHeightOneSpectrum ofHeightOneSpectrum_toValuationSubring toValuationSubring adicValuation_valuationSubring isEquiv_adicValuation_of_valuationSubring_eq ord_eq_zero_iff_adicValuation_eq_one ord_ofHeightOneSpectrum_ne_zero_iff dCoord DCoordGenerates dCoord_ne_zero differentialCoeff differentialCoeff_smul_dCoord differentialCoeff_unique differentialCoeff_smul ordDifferential uniformizer ord_uniformizer uniformizer_ne_zero differentialCoeff_ne_zero ord_neg valuationSubringAlgebra"
 p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg~algebraMap_ne_zero~ord_eq_neg_log_of_valuationSubring_eq"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-theorem ord_eq_neg_log_of_valuationSubring_eq (w : Valuation F ℤᵐ⁰)
-    (hw : w.valuationSubring = v.toValuationSubring) {π : F} (hπ : w π = exp (-1 : ℤ))
-    {f : F} (hf : f ≠ 0) : v.ord f = -log (w f) := by
-  have hequiv : w.IsEquiv v.adicValuation :=
-    v.isEquiv_adicValuation_of_valuationSubring_eq hw
-  have hexp_lt : (exp (-1 : ℤ) : ℤᵐ⁰) < 1 := by
-    rw [show (1 : ℤᵐ⁰) = exp 0 from rfl]
-    exact exp_lt_exp.mpr (by omega)
-
-  obtain ⟨π₀, hπ₀⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  have hadic_π₀ : v.adicValuation (π₀ : F) = exp (-1 : ℤ) := v.adicValuation_coe_irreducible hπ₀
-
-  have hwπ₀ : w (π₀ : F) = exp (-1 : ℤ) := by
-    refine le_antisymm (le_exp_neg_one_of_lt_one (hequiv.lt_one_iff_lt_one.mpr ?_)) ?_
-    · rw [hadic_π₀]
-      exact hexp_lt
-    · rw [← hπ]
-      refine (hequiv π π₀).mpr ?_
-      rw [hadic_π₀]
-      refine le_exp_neg_one_of_lt_one (hequiv.lt_one_iff_lt_one.mp ?_)
-      rw [hπ]
-      exact hexp_lt
-
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ₀
-  have hwu : w ((u : v.toValuationSubring) : F) = 1 :=
-    hequiv.eq_one_iff_eq_one.mpr ((v.adicValuation_coe_eq_one_iff _).mpr u.isUnit)
-  set n := v.ord f with hn
-  rw [hu, map_mul, map_zpow₀, hwu, hwπ₀, one_mul, log_zpow, log_exp, smul_eq_mul]
-  ring
-
 end Place
 namespace RationalFunctionField
 p2m_export "AlgebraicCurve.RationalFunctionField" "heightOneSpectrumOfIrreducible exists_irreducible_span finitePlace algebraMap_mem_ofHeightOneSpectrum placeInfty placeInfty_toValuationSubring trace_localResidue_finitePlace_add_trace_localResidue_placeInfty_eq_zero trace_localResidue_finitePlace_div_pow_eq_zero trace_localResidue_placeInfty_X_pow_eq_zero"

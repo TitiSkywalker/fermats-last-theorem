@@ -72,17 +72,6 @@ theorem listProd_telescope : ∀ {n : ℕ} (x : Fin (n + 1) → G) (E : Fin n �
       simp only [Fin.castSucc_zero]
       group
 
-theorem continuous_listProd [TopologicalSpace G] [IsTopologicalGroup G] :
-    ∀ {n : ℕ}, Continuous (listProd : (Fin n → G) → G)
-  | 0 => by
-      have h : (listProd : (Fin 0 → G) → G) = fun _ => 1 := funext listProd_zero
-      rw [h]; exact continuous_const
-  | n + 1 => by
-      have h : (listProd : (Fin (n + 1) → G) → G) =
-          fun g => listProd (fun k : Fin n => g (Fin.castSucc k)) * g (Fin.last n) := funext listProd_succ
-      rw [h]
-      exact (continuous_listProd.comp (continuous_pi fun k => continuous_apply _)).mul (continuous_apply _)
-
 def partialProd (δ : Fin (m + 1) → G) (j : ℕ) : G := ((List.ofFn δ).take j).prod
 
 theorem partialProd_zero (δ : Fin (m + 1) → G) : partialProd δ 0 = 1 := by
@@ -181,11 +170,6 @@ theorem lift_apply_zero_eq {δ t : Fin (m + 1) → G} (ht : t ∈ sigmaCentraliz
   rw [lift_apply]
   exact (apply_eq_of_mem ht j j.2).symm
 
-theorem lift_mul (δ : Fin (m + 1) → G) (a b : G) : lift δ (a * b) = lift δ a * lift δ b := by
-  funext j
-  simp only [lift_apply, Pi.mul_apply]
-  group
-
 def baseEquiv (δ : Fin (m + 1) → G) :
     sigmaCentralizer (rho θ m) δ ≃* sigmaCentralizer θ (listProd δ) where
   toFun t := ⟨(t : Fin (m + 1) → G) 0, apply_zero_mem t.2⟩
@@ -196,10 +180,6 @@ def baseEquiv (δ : Fin (m + 1) → G) :
 
 @[scoped simp] theorem coe_baseEquiv (δ : Fin (m + 1) → G) (t : sigmaCentralizer (rho θ m) δ) :
     ((baseEquiv δ t : sigmaCentralizer θ (listProd δ)) : G) = (t : Fin (m + 1) → G) 0 := rfl
-
-theorem coe_baseEquiv_symm (δ : Fin (m + 1) → G) (t₀ : sigmaCentralizer θ (listProd δ)) :
-    (((baseEquiv (θ := θ) δ).symm t₀ : sigmaCentralizer (rho θ m) δ) : Fin (m + 1) → G) =
-      lift δ (t₀ : G) := rfl
 
 def baseEquivₜ [TopologicalSpace G] [IsTopologicalGroup G] (δ : Fin (m + 1) → G) :
     sigmaCentralizer (rho θ m) δ ≃ₜ* sigmaCentralizer θ (listProd δ) where
@@ -212,9 +192,6 @@ def baseEquivₜ [TopologicalSpace G] [IsTopologicalGroup G] (δ : Fin (m + 1) �
     refine continuous_pi fun j => ?_
     simp only [lift_apply]
     exact (continuous_const.mul continuous_subtype_val).mul continuous_const
-
-theorem baseEquivₜ_apply [TopologicalSpace G] [IsTopologicalGroup G] (δ : Fin (m + 1) → G)
-    (t : sigmaCentralizer (rho θ m) δ) : baseEquivₜ (θ := θ) δ t = baseEquiv δ t := rfl
 
 end Algebra
 

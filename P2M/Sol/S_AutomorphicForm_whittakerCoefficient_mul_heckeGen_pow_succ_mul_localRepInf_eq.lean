@@ -29,32 +29,7 @@ section Local
 
 variable {F v}
 
-theorem diagPi_mul_unipotentInt (piv : Ov) (hpiv0 : algebraMap Ov Kv piv ≠ 0) (b : Ov) :
-    diagPi piv hpiv0 * unipotentInt Kv b = unipotentInt (R := Ov) Kv (piv * b) * diagPi piv hpiv0 := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, coe_diagPi, coe_unipotentInt, coe_unipotentInt]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, map_mul]
-
-theorem diagPi_pow_mul_unipotentInt (piv : Ov) (hpiv0 : algebraMap Ov Kv piv ≠ 0) (e : ℕ) (b : Ov) :
-    diagPi piv hpiv0 ^ e * unipotentInt Kv b = unipotentInt (R := Ov) Kv (piv ^ e * b) * diagPi piv hpiv0 ^ e := by
-  induction e generalizing b with
-  | zero => simp
-  | succ e ih =>
-    rw [pow_succ, mul_assoc, diagPi_mul_unipotentInt piv hpiv0 b, ← mul_assoc, ih (piv * b), mul_assoc,
-      pow_succ, ← mul_assoc (piv ^ e) piv b]
-
 end Local
-
-theorem eq_of_glArch_eq_of_glFin_eq' {x y : AdelicGL2 (𝓞 F) F}
-    (h₁ : glArch (𝓞 F) F x = glArch (𝓞 F) F y) (h₂ : glFin (𝓞 F) F x = glFin (𝓞 F) F y) : x = y := by
-  apply Units.ext
-  apply Matrix.ext
-  intro i j
-  have h₁' := congrArg (fun m : GL (Fin 2) (InfiniteAdeleRing F) => (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j) h₁
-  have h₂' := congrArg (fun m : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) =>
-    (m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j) h₂
-  exact Prod.ext h₁' h₂'
 
 theorem coe_finComponent (w : HeightOneSpectrum (𝓞 F)) (x : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) :
     ((finComponent (𝓞 F) F w x : GL (Fin 2) (w.adicCompletion F)) : Matrix (Fin 2) (Fin 2) (w.adicCompletion F))
@@ -67,70 +42,6 @@ theorem eq_of_forall_finComponent_eq {x y : GL (Fin 2) (FiniteAdeleRing (𝓞 F)
   apply Units.ext
   refine matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 F) F fun w => ?_
   rw [← coe_finComponent, ← coe_finComponent, h w]
-
-theorem mul_finEmbed_localEmbed_comm (g : AdelicGL2 (𝓞 F) F)
-    (hg : finComponent (𝓞 F) F v (glFin (𝓞 F) F g) = 1) (m : GL (Fin 2) Kv) :
-    g * finEmbed (𝓞 F) F (localEmbed (𝓞 F) F v m) = finEmbed (𝓞 F) F (localEmbed (𝓞 F) F v m) * g := by
-  refine eq_of_glArch_eq_of_glFin_eq' F ?_ ?_
-  · rw [map_mul, map_mul, glArch_finEmbed, mul_one, one_mul]
-  · rw [map_mul, map_mul, glFin_finEmbed]
-    refine eq_of_forall_finComponent_eq F fun w => ?_
-    rw [map_mul, map_mul]
-    by_cases hw : w = v
-    · subst hw
-      rw [hg, one_mul, mul_one]
-    · rw [finComponent_localEmbed_of_ne (𝓞 F) F v m hw, one_mul, mul_one]
-
-theorem mapMatrix_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : A) :
-    f.mapMatrix ((unipotentGL2 x : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)
-      = ((unipotentGL2 (f x) : GL (Fin 2) B) : Matrix (Fin 2) (Fin 2) B) := by
-  rw [unipotentGL2_coe, unipotentGL2_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [RingHom.mapMatrix_apply]
-
-theorem coe_glFin (x : AdelicGL2 (𝓞 F) F) :
-    ((glFin (𝓞 F) F x : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F))
-      = (adeleFin (𝓞 F) F).mapMatrix (x : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-  ext i j
-  rw [glFin_apply, RingHom.mapMatrix_apply, Matrix.map_apply, adeleFin_apply]
-
-theorem coe_glArch (x : AdelicGL2 (𝓞 F) F) :
-    ((glArch (𝓞 F) F x : GL (Fin 2) (InfiniteAdeleRing F)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F))
-      = (adeleArch (𝓞 F) F).mapMatrix (x : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-  ext i j
-  rw [glArch_apply, RingHom.mapMatrix_apply, Matrix.map_apply, adeleArch_apply]
-
-theorem unipotentInt_eq_unipotentGL2 (b : Ov) :
-    unipotentInt (R := Ov) Kv b = unipotentGL2 (algebraMap Ov Kv b) := by
-  apply Units.ext
-  rw [coe_unipotentInt, unipotentGL2_coe]
-
-theorem finEmbed_localEmbed_unipotentInt (b : Ov) :
-    finEmbed (𝓞 F) F (localEmbed (𝓞 F) F v (unipotentInt (R := Ov) Kv b)) =
-      unipotentGL2 (NumberField.StandardAddChar.adeleSingleAt F v (algebraMap Ov Kv b)) := by
-  set y : Kv := algebraMap Ov Kv b with hy
-  have h1 : adeleArch (𝓞 F) F (NumberField.StandardAddChar.adeleSingleAt F v y) = 0 := rfl
-  have h2 : adeleFin (𝓞 F) F (NumberField.StandardAddChar.adeleSingleAt F v y)
-      = NumberField.StandardAddChar.finAdeleSingleAt F v y := rfl
-  refine eq_of_glArch_eq_of_glFin_eq' F ?_ ?_
-  · rw [glArch_finEmbed]
-    apply Units.ext
-    rw [coe_glArch, mapMatrix_unipotentGL2, h1, unipotentGL2_zero]
-  · rw [glFin_finEmbed]
-    refine eq_of_forall_finComponent_eq F fun w => ?_
-    apply Units.ext
-    rw [coe_finComponent F w (glFin (𝓞 F) F _), coe_glFin, mapMatrix_unipotentGL2, mapMatrix_unipotentGL2, h2,
-      finAdeleEval_apply]
-    by_cases hw : w = v
-    · subst hw
-      rw [finComponent_localEmbed_self, NumberField.StandardAddChar.finAdeleSingleAt_apply_self,
-        unipotentInt_eq_unipotentGL2]
-    · rw [finComponent_localEmbed_of_ne (𝓞 F) F v _ hw,
-        NumberField.StandardAddChar.finAdeleSingleAt_apply_of_ne F v y hw, unipotentGL2_zero]
-
-theorem valued_coe_le_one (b : Ov) : Valued.v (algebraMap Ov Kv b) ≤ WithZero.exp (0 : ℤ) := by
-  rw [WithZero.exp_zero]
-  exact (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 F) F v).1 b.2
 
 theorem mul_centralScalar_comm (z : (AdeleRing (𝓞 F) F)ˣ) (y : AdelicGL2 (𝓞 F) F) :
     y * centralScalar (𝓞 F) F z = centralScalar (𝓞 F) F z * y := by

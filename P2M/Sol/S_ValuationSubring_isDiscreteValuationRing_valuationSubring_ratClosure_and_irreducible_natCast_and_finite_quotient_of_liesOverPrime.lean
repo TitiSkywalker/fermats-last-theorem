@@ -121,40 +121,6 @@ section N
 
 variable (A : ValuationSubring (AlgebraicClosure ℚ)) {r : ℕ}
 
-theorem vA_ratCast_mul (x y : ℚ) :
-    A.valuation ((x * y : ℚ) : AlgebraicClosure ℚ) = A.valuation (x : AlgebraicClosure ℚ) * A.valuation (y : AlgebraicClosure ℚ) := by
-  rw [Rat.cast_mul, map_mul]
-
-theorem net (hr : r.Prime) (hA : A.LiesOverPrime r) (m n : ℕ) (q : ℚ)
-    (hq : A.valuation (q : AlgebraicClosure ℚ) ≤ ((A.valuation (r : AlgebraicClosure ℚ))⁻¹) ^ m) :
-    ∃ a : ℕ, a < r ^ (n + m) ∧
-      A.valuation (((q - (a : ℚ) / (r : ℚ) ^ m : ℚ)) : AlgebraicClosure ℚ) ≤ A.valuation (r : AlgebraicClosure ℚ) ^ n := by
-  have hr0 : (r : ℚ) ≠ 0 := by exact_mod_cast hr.ne_zero
-  have hvr0 : A.valuation (r : AlgebraicClosure ℚ) ≠ 0 := (map_ne_zero _).mpr (by exact_mod_cast hr.ne_zero)
-
-  set q' : ℚ := q * (r : ℚ) ^ m with hq'def
-  have hq' : A.valuation (q' : AlgebraicClosure ℚ) ≤ 1 := by
-    rw [hq'def, Rat.cast_mul, Rat.cast_pow, Rat.cast_natCast, map_mul, map_pow]
-    calc A.valuation (q : AlgebraicClosure ℚ) * A.valuation (r : AlgebraicClosure ℚ) ^ m
-        ≤ ((A.valuation (r : AlgebraicClosure ℚ))⁻¹) ^ m * A.valuation (r : AlgebraicClosure ℚ) ^ m :=
-          mul_le_mul_left hq _
-      _ = 1 := by rw [inv_pow, inv_mul_cancel₀ (pow_ne_zero _ hvr0)]
-  have hcop : (q'.den).Coprime r := den_coprime_of_vA_le_one A hr hA hq'
-  obtain ⟨a, ha, w, hw⟩ := exists_nat_sub_mul_den_eq hr.pos q' hcop (n + m)
-  refine ⟨a, ha, ?_⟩
-
-  have hden : (q'.den : ℚ) ≠ 0 := by exact_mod_cast q'.den_nz
-  have key : (q - (a : ℚ) / (r : ℚ) ^ m : ℚ) = (r : ℚ) ^ n * w / q'.den := by
-    have h1 : (q - (a : ℚ) / (r : ℚ) ^ m : ℚ) = (q' - a) / (r : ℚ) ^ m := by
-      rw [hq'def]; field_simp
-    have h2 : (q' - a : ℚ) = (r : ℚ) ^ (n + m) * w / q'.den := by
-      rw [eq_div_iff hden]; exact hw
-    rw [h1, h2, pow_add]
-    field_simp
-  rw [key, Rat.cast_div, Rat.cast_mul, Rat.cast_pow, Rat.cast_natCast, Rat.cast_intCast, Rat.cast_natCast,
-    map_div₀, map_mul, map_pow, vA_natCast_eq_one_of_coprime A hA hcop, div_one]
-  exact mul_le_of_le_one_right zero_le' (vA_intCast_le_one A w)
-
 end N
 
 section L

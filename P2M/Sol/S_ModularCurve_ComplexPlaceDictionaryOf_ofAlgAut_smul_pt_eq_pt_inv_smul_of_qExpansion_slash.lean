@@ -63,12 +63,6 @@ theorem isBoundedUnder_nhdsNE_coe_iff {u : ℍ → ℝ} {τ : ℍ} :
   rw [← map_coe_nhdsNE, Filter.isBoundedUnder_map_iff]
   simp only [Function.comp_def, ofComplex_apply]
 
-theorem analyticAt_comp_ofComplex {k : ℤ} (f : ModularForm Γ k)
-    (τ : ℍ) : AnalyticAt ℂ (fun z : ℂ => (f : ℍ → ℂ) (ofComplex z)) (τ : ℂ) := by
-  have hf : DifferentiableOn ℂ ((f : ℍ → ℂ) ∘ ofComplex) {z : ℂ | 0 < z.im} :=
-    UpperHalfPlane.mdifferentiable_iff.mp (ModularFormClass.holo f)
-  exact hf.analyticAt (isOpen_upperHalfPlaneSet.mem_nhds τ.im_pos)
-
 theorem coe_eq_zero_iff {k : ℤ} (f : ModularForm Γ k) :
     (f : ℍ → ℂ) = 0 ↔ f = 0 := by
   constructor
@@ -87,12 +81,6 @@ theorem eventually_ne_zero_ofComplex {k : ℤ} (f : ModularForm Γ k)
     (hf : f ≠ 0) (τ : ℍ) : ∀ᶠ z in 𝓝[≠] (τ : ℂ), (f : ℍ → ℂ) (ofComplex z) ≠ 0 :=
   eventually_nhdsNE_coe_iff.mpr (eventually_ne_zero f hf τ)
 
-theorem meromorphicOrderAt_comp_ofComplex_ne_top {k : ℤ}
-    (f : ModularForm Γ k) (hf : f ≠ 0) (τ : ℍ) :
-    meromorphicOrderAt (fun z : ℂ => (f : ℍ → ℂ) (ofComplex z)) (τ : ℂ) ≠ ⊤ :=
-  (meromorphicOrderAt_ne_top_iff_eventually_ne_zero
-    (analyticAt_comp_ofComplex f τ).meromorphicAt).mpr (eventually_ne_zero_ofComplex f hf τ)
-
 theorem qL_ne_zero {k : ℤ} (f : ModularForm Γ k) (hf : f ≠ 0) :
     qL f ≠ 0 := by
   intro h
@@ -106,35 +94,6 @@ theorem realize_eventuallyEq {x : LaurentSeries ℂ} (P : Pres Γ x) (τ : ℍ) 
       fun z : ℂ => (P.g : ℍ → ℂ) (ofComplex z) / (P.h : ℍ → ℂ) (ofComplex z) := by
   filter_upwards [eventually_ne_zero_ofComplex P.h P.h_ne τ] with z hz
   exact ModularCurve.realizeOf_eq_div Γ hT.out P.g P.h x P.eq (ofComplex z) hz
-
-theorem meromorphicAt_div (x : LaurentSeries ℂ) (P : Pres Γ x) (τ : ℍ) :
-    MeromorphicAt (fun z : ℂ => (P.g : ℍ → ℂ) (ofComplex z) / (P.h : ℍ → ℂ) (ofComplex z))
-      (τ : ℂ) :=
-  (analyticAt_comp_ofComplex P.g τ).meromorphicAt.div (analyticAt_comp_ofComplex P.h τ).meromorphicAt
-
-theorem meromorphicAt_realize {x : LaurentSeries ℂ} (P : Pres Γ x) (τ : ℍ) :
-    MeromorphicAt (fun z : ℂ => realizeOf Γ x (ofComplex z)) (τ : ℂ) :=
-  (meromorphicAt_div x P τ).congr (realize_eventuallyEq P τ).symm
-
-theorem meromorphicOrderAt_realize_eq {x : LaurentSeries ℂ} (P : Pres Γ x) (τ : ℍ) :
-    ∃ m : ℤ, 0 ≤ m ∧
-      meromorphicOrderAt (fun z : ℂ => (P.h : ℍ → ℂ) (ofComplex z)) (τ : ℂ) = m ∧
-      meromorphicOrderAt (fun z : ℂ => realizeOf Γ x (ofComplex z)) (τ : ℂ) =
-        meromorphicOrderAt (fun z : ℂ => (P.g : ℍ → ℂ) (ofComplex z)) (τ : ℂ) + ((-m : ℤ) : WithTop ℤ) := by
-  have hh := meromorphicOrderAt_comp_ofComplex_ne_top P.h P.h_ne τ
-  obtain ⟨m, hm⟩ := WithTop.ne_top_iff_exists.mp hh
-  have hm0 : 0 ≤ m := by
-    have := (analyticAt_comp_ofComplex P.h τ).meromorphicOrderAt_nonneg
-    rw [← hm] at this
-    exact_mod_cast this
-  refine ⟨m, hm0, hm.symm, ?_⟩
-  rw [meromorphicOrderAt_congr (realize_eventuallyEq P τ)]
-  have hdiv : (fun z : ℂ => (P.g : ℍ → ℂ) (ofComplex z) / (P.h : ℍ → ℂ) (ofComplex z)) =
-      (fun z : ℂ => (P.g : ℍ → ℂ) (ofComplex z)) * (fun z : ℂ => (P.h : ℍ → ℂ) (ofComplex z))⁻¹ := by
-    ext z; simp [div_eq_mul_inv]
-  rw [hdiv, meromorphicOrderAt_mul (analyticAt_comp_ofComplex P.g τ).meromorphicAt
-    (analyticAt_comp_ofComplex P.h τ).meromorphicAt.inv, meromorphicOrderAt_inv, ← hm]
-  rfl
 
 theorem qL_mul {a b : ℤ} (f : ModularForm Γ a)
     (g : ModularForm Γ b) : qL (f.mul g) = qL f * qL g := by
@@ -187,10 +146,6 @@ abbrev Pres.add {x y : LaurentSeries ℂ} (P : Pres Γ x) (Q : Pres Γ y) : Pres
   eq := by
     rw [qL_add, qL_mul, qL_mul, qL_mul, ← P.eq, ← Q.eq]; ring
 
-theorem algebraMap_laurentSeries_eq_C (c : ℂ) :
-    algebraMap ℂ (LaurentSeries ℂ) c = HahnSeries.C c := by
-  rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C]
-
 abbrev Pres.const (Γ : Subgroup SL(2, ℤ)) [Fact (ModularGroup.T ∈ Γ)] (c : ℂ) : Pres Γ (algebraMap ℂ (LaurentSeries ℂ) c) where
   k := 0
   g := c • (1 : ModularForm Γ 0)
@@ -224,26 +179,6 @@ theorem realize_const_eventuallyEq (c : ℂ) (τ : ℍ) :
   filter_upwards [realize_eventuallyEq (Pres.const Γ c) τ] with z h1
   rw [h1, ModularForm.IsGLPos.coe_smul, ModularForm.one_coe_eq_one]
   simp
-
-theorem realize_smul_eventuallyEq {x : LaurentSeries ℂ} (P : Pres Γ x)
-    (γ : Γ) (τ : ℍ) :
-    (fun z : ℂ => realizeOf Γ x ((((γ : SL(2, ℤ)) : GL (Fin 2) ℝ)) • ofComplex z)) =ᶠ[𝓝[≠] (τ : ℂ)]
-      fun z : ℂ => realizeOf Γ x (ofComplex z) := by
-  filter_upwards [eventually_ne_zero_ofComplex P.h P.h_ne τ] with z hz
-  have hsm : (((γ : SL(2, ℤ)) : GL (Fin 2) ℝ)) • ofComplex z = (γ : SL(2, ℤ)) • ofComplex z := by
-    simp
-  have hh : (P.h : ℍ → ℂ) ((γ : SL(2, ℤ)) • ofComplex z) =
-      denom (γ : SL(2, ℤ)) (ofComplex z) ^ P.k * (P.h : ℍ → ℂ) (ofComplex z) :=
-    SlashInvariantForm.slash_action_eqn_SL'' P.h γ.2 _
-  have hg : (P.g : ℍ → ℂ) ((γ : SL(2, ℤ)) • ofComplex z) =
-      denom (γ : SL(2, ℤ)) (ofComplex z) ^ P.k * (P.g : ℍ → ℂ) (ofComplex z) :=
-    SlashInvariantForm.slash_action_eqn_SL'' P.g γ.2 _
-  have hd : (denom (γ : SL(2, ℤ)) (ofComplex z) : ℂ) ^ P.k ≠ 0 :=
-    zpow_ne_zero _ (denom_ne_zero _ _)
-  have hne : (P.h : ℍ → ℂ) ((γ : SL(2, ℤ)) • ofComplex z) ≠ 0 := by
-    rw [hh]; exact mul_ne_zero hd hz
-  rw [hsm, ModularCurve.realizeOf_eq_div Γ hT.out P.g P.h x P.eq _ hne,
-    ModularCurve.realizeOf_eq_div Γ hT.out P.g P.h x P.eq _ hz, hg, hh, mul_div_mul_left _ _ hd]
 
 section Presented
 
@@ -364,12 +299,6 @@ theorem slashForm_ne_zero (α : GL (Fin 2) ℝ) (f : ModularForm Γ k) (hf : f �
     have h2 := congrArg (fun F : ℍ → ℂ => F ∣[k] α⁻¹) hfun
     simpa only [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one,
       SlashAction.zero_slash] using h2
-  exact DFunLike.coe_injective (this.trans ModularForm.coe_zero.symm)
-
-theorem toSlash_ne_zero (α : GL (Fin 2) ℝ) (f : ModularForm Γ k) (hf : f ≠ 0) : toSlash α f ≠ 0 := by
-  intro h0
-  apply hf
-  have : (⇑f : ℍ → ℂ) = 0 := by rw [← coe_toSlash α f, h0]; rfl
   exact DFunLike.coe_injective (this.trans ModularForm.coe_zero.symm)
 
 end SlashForm

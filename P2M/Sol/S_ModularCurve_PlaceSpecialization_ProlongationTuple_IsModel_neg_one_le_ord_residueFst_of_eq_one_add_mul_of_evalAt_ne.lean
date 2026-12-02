@@ -119,56 +119,6 @@ private theorem _root_.AlgebraicCurve.Place.hasValue_iff_eq_or_ord_sub_pos_e15 {
 
 p2m_export "AlgebraicCurve.Place" "hasValue_iff_eq_or_ord_sub_pos_e15"
 
-theorem div_mem_of_ord_le_e15 {r t : F} (ht : t ≠ 0) (h : v.ord t ≤ v.ord r) :
-    r / t ∈ v.toValuationSubring := by
-  rcases eq_or_ne r 0 with rfl | hr
-  · simp
-  · apply v.mem_of_ord_nonneg_e15 (div_ne_zero hr ht)
-    rw [div_eq_mul_inv, v.ord_mul hr (inv_ne_zero ht), v.ord_inv]
-    omega
-
-theorem tExpansion_coeff_unique_e15 {t : F} (ht : 0 < v.ord t) (r : F) (c c' : ℕ → K)
-    (hc : ∀ m : ℕ, (r - ∑ i ∈ Finset.range m, algebraMap K F (c i) * t ^ i) / t ^ m ∈
-      v.toValuationSubring)
-    (hc' : ∀ m : ℕ, (r - ∑ i ∈ Finset.range m, algebraMap K F (c' i) * t ^ i) / t ^ m ∈
-      v.toValuationSubring) :
-    c = c' := by
-  classical
-  have ht0 : t ≠ 0 := v.ne_zero_of_ord_pos_e15 ht
-  by_contra hne
-  have hex : ∃ m, c m ≠ c' m := by
-    by_contra hall
-    exact hne (funext fun m => not_not.mp (not_exists.mp hall m))
-  obtain ⟨m, hm, hmin⟩ : ∃ m, c m ≠ c' m ∧ ∀ i < m, c i = c' i :=
-    ⟨Nat.find hex, Nat.find_spec hex, fun i hi => not_not.mp (Nat.find_min hex hi)⟩
-  set e : K := c m - c' m with he
-  have he0 : e ≠ 0 := sub_ne_zero.mpr hm
-
-  have hdiff : (r - ∑ i ∈ Finset.range (m + 1), algebraMap K F (c' i) * t ^ i) / t ^ (m + 1) -
-      (r - ∑ i ∈ Finset.range (m + 1), algebraMap K F (c i) * t ^ i) / t ^ (m + 1) =
-      algebraMap K F e / t := by
-    rw [← sub_div]
-    have hnum : (r - ∑ i ∈ Finset.range (m + 1), algebraMap K F (c' i) * t ^ i) -
-        (r - ∑ i ∈ Finset.range (m + 1), algebraMap K F (c i) * t ^ i) =
-        algebraMap K F e * t ^ m := by
-      have hs : ∑ i ∈ Finset.range (m + 1), algebraMap K F (c i) * t ^ i -
-          ∑ i ∈ Finset.range (m + 1), algebraMap K F (c' i) * t ^ i =
-          algebraMap K F e * t ^ m := by
-        rw [← Finset.sum_sub_distrib, Finset.sum_range_succ, Finset.sum_eq_zero, zero_add,
-          ← sub_mul, ← map_sub]
-        intro i hi
-        rw [Finset.mem_range] at hi
-        rw [hmin i hi, sub_self]
-      rw [← hs]; ring
-    rw [hnum, pow_succ, mul_comm (t ^ m) t, mul_div_mul_right _ _ (pow_ne_zero m ht0)]
-  have hmem : algebraMap K F e / t ∈ v.toValuationSubring := by
-    rw [← hdiff]; exact sub_mem (hc' (m + 1)) (hc (m + 1))
-  have hord : v.ord (algebraMap K F e / t) < 0 := by
-    have hae : algebraMap K F e ≠ 0 := (_root_.map_ne_zero _).mpr he0
-    rw [div_eq_mul_inv, v.ord_mul hae (inv_ne_zero ht0), v.ord_inv, v.ord_algebraMap_e15]
-    omega
-  exact absurd (v.ord_nonneg_of_mem_e15 hmem) (not_le.mpr hord)
-
 end Place
 end AlgebraicCurve
 

@@ -69,16 +69,6 @@ theorem eval₂_residue_ne_zero {A : Type*} [CommRing A] [IsLocalRing A] (V : Va
   rw [hgm, eval₂_mul, eval₂_C, hpm']
   exact mul_ne_zero hp ((map_ne_zero θ).mpr hlc)
 
-theorem eval₂_not_mem_of_map_residue_ne_zero {A : Type*} [CommRing A] [IsLocalRing A]
-    (V : ValuationSubring F) (ψ : A →+* V) (ϖ : A) (hϖ : maximalIdeal A = Ideal.span {ϖ})
-    (hϖV : ψ ϖ ∈ maximalIdeal V) (x : V)
-    (hmon : ∀ p : A[X], p.Monic → eval₂ ψ x p ∉ maximalIdeal V)
-    (Q : A[X]) (hQ : Q.map (residue A) ≠ 0) : eval₂ ψ x Q ∉ maximalIdeal V := by
-  obtain ⟨θ, hθ⟩ := exists_residueHom V ψ ϖ hϖ hϖV
-  intro hmem
-  apply eval₂_residue_ne_zero V ψ θ hθ x hmon (Q.map (residue A)) hQ
-  rw [eval₂_map, hθ, ← hom_eval₂, (residue_eq_zero_iff _).mpr hmem]
-
 theorem transcendental_of_isIntegral_adjoin {k Ω : Type*} [Field k] [CommRing Ω] [Algebra k Ω]
     (x y : Ω) (hy : Transcendental k y) (hint : IsIntegral (Algebra.adjoin k ({x} : Set Ω)) y) :
     Transcendental k x := by

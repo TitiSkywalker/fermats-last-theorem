@@ -236,9 +236,6 @@ end ResidueDegree
 def placeOfPoint (a : K) : Place K (RatFunc K) :=
   finitePlace K (irreducible_X_sub_C a)
 
-theorem placeOfPoint_def (a : K) :
-    placeOfPoint K a = finitePlace K (irreducible_X_sub_C a) := rfl
-
 theorem placeOfPoint_eq_ofHeightOneSpectrum (a : K) :
     placeOfPoint K a
       = Place.ofHeightOneSpectrum (heightOneSpectrumOfIrreducible K (irreducible_X_sub_C a)) :=

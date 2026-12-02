@@ -516,11 +516,6 @@ theorem coeff_mem_range_of_forall_smul_eq (x : ↥(modularFunctionFieldBar N))
   rw [coe_arithmeticGalois_smul, coeffMap_coeff] at h
   exact h
 
-theorem coeffEmb_algebraMap (L : Type*) [Field L] [Algebra ℚ L] (r : ℚ) :
-    coeffEmb L (algebraMap ℚ (LaurentSeries ℚ) r) = algebraMap L (LaurentSeries L) (algebraMap ℚ L r) := by
-  rw [algebraMap_laurentSeries_eq_single, algebraMap_laurentSeries_eq_single]
-  exact coeffMap_single _ _ _
-
 theorem coeffEmb_smul (L : Type*) [Field L] [Algebra ℚ L] (r : ℚ) (x : LaurentSeries ℚ) :
     coeffEmb L (r • x) = (algebraMap ℚ L r) • coeffEmb L x := by
   ext k

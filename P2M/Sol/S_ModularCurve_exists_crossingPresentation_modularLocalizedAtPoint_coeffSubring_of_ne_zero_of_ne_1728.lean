@@ -58,13 +58,8 @@ def evHom : MvPolynomial (Fin 2) ↥(coeffSubring A K) →+* ↥(R₀ q A red a 
   (modularEval (1 * q) (coeffSubring A K)).codRestrict (R₀ q A red a K)
     (modularEval_mem_modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q))
 
-theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A red a K p = ev q A red a K p := rfl
-
 def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
   (evHom q A red a K).comp MvPolynomial.C
-
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
 
 end Defs
 
@@ -135,110 +130,11 @@ theorem stepA_dvr (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fa
     rw [map_natCast, CharP.cast_eq_zero]
   · exact h
 
-theorem stepA_uniformizer (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fact q.Prime] [CharP k q]
-    [FiniteDimensional ℚ K] :
-    ∃ ϖ : ↥(coeffSubring A K), Irreducible ϖ ∧ (∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d) ∧
-      ∃ (e : ℕ) (ε : ↥(coeffSubring A K)), 1 ≤ e ∧ IsUnit ε ∧ ((q : ℕ) : ↥(coeffSubring A K)) = ϖ ^ e * ε := by
-  classical
-  haveI := stepA_dvr red K q
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible ↥(coeffSubring A K)
-  have hker : ∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d := by
-    intro c
-    have h1 : redRestrict red K c = 0 ↔ ¬ IsUnit c := by
-      rw [isUnit_coeffSubring_iff red K q c, not_not]
-    rw [h1, ← mem_nonunits_iff, ← IsLocalRing.mem_maximalIdeal, hϖ.maximalIdeal_eq, Ideal.mem_span_singleton]
-    exact Iff.rfl
-  refine ⟨ϖ, hϖ, hker, ?_⟩
-  have hq0 : ((q : ℕ) : ↥(coeffSubring A K)) ≠ 0 := by
-    intro h
-    have := congrArg (fun z : ↥(coeffSubring A K) => (z : Qb)) h
-    push_cast at this
-    exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-  obtain ⟨n, u, hn⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hq0 hϖ
-  refine ⟨n, u, ?_, u.isUnit, by rw [hn, mul_comm]⟩
-  by_contra hlt
-  have hn0 : n = 0 := by omega
-  rw [hn0, pow_zero, mul_one] at hn
-  have hu : IsUnit ((q : ℕ) : ↥(coeffSubring A K)) := hn ▸ u.isUnit
-  exact ((isUnit_coeffSubring_iff red K q _).mp hu) (by rw [map_natCast, CharP.cast_eq_zero])
-
 end RedLemmas
 
 section Frac
 variable (q : ℕ) [Fact q.Prime] (A : ValuationSubring Qb) {k : Type*} [Field k] (red : A →+* k) (a : k)
   (K : IntermediateField ℚ Qb)
-
-def fracField (S : Subring LQ) : Subfield LQ where
-  carrier := {x | ∃ y z : LQ, y ∈ S ∧ z ∈ S ∧ z ≠ 0 ∧ x * z = y}
-  zero_mem' := ⟨0, 1, zero_mem S, one_mem S, one_ne_zero, by ring⟩
-  one_mem' := ⟨1, 1, one_mem S, one_mem S, one_ne_zero, by ring⟩
-  add_mem' := by
-    rintro x x' ⟨y, z, hy, hz, hz0, hxz⟩ ⟨y', z', hy', hz', hz0', hxz'⟩
-    refine ⟨y * z' + y' * z, z * z', add_mem (mul_mem hy hz') (mul_mem hy' hz), mul_mem hz hz',
-      mul_ne_zero hz0 hz0', ?_⟩
-    calc (x + x') * (z * z') = x * z * z' + x' * z' * z := by ring
-      _ = y * z' + y' * z := by rw [hxz, hxz']
-  neg_mem' := by
-    rintro x ⟨y, z, hy, hz, hz0, hxz⟩
-    exact ⟨-y, z, neg_mem hy, hz, hz0, by rw [neg_mul, hxz]⟩
-  mul_mem' := by
-    rintro x x' ⟨y, z, hy, hz, hz0, hxz⟩ ⟨y', z', hy', hz', hz0', hxz'⟩
-    refine ⟨y * y', z * z', mul_mem hy hy', mul_mem hz hz', mul_ne_zero hz0 hz0', ?_⟩
-    calc x * x' * (z * z') = (x * z) * (x' * z') := by ring
-      _ = y * y' := by rw [hxz, hxz']
-  inv_mem' := by
-    rintro x ⟨y, z, hy, hz, hz0, hxz⟩
-    by_cases hx : x = 0
-    · exact ⟨0, 1, zero_mem S, one_mem S, one_ne_zero, by rw [hx, inv_zero, zero_mul]⟩
-    · refine ⟨z, y, hz, hy, ?_, ?_⟩
-      · rw [← hxz]; exact mul_ne_zero hx hz0
-      · rw [← hxz, ← mul_assoc, inv_mul_cancel₀ hx, one_mul]
-
-omit [Fact q.Prime] in
-theorem mem_fracField_iff (S : Subring LQ) (x : LQ) :
-    x ∈ fracField S ↔ ∃ y z : LQ, y ∈ S ∧ z ∈ S ∧ z ≠ 0 ∧ x * z = y := Iff.rfl
-
-theorem stepH_fieldOver_le : fieldOver (1 * q) K ≤ fracField (R₀ q A red a K) := by
-  unfold fieldOver
-  rw [Subfield.closure_le]
-  rintro x (⟨c, rfl⟩ | rfl | rfl)
-  ·
-    rcases A.mem_or_inv_mem (c : Qb) with hc | hc
-    · refine ⟨_, 1, (ev q A red a K (MvPolynomial.C ⟨(c : Qb), hc, c.2⟩)).2, one_mem _, one_ne_zero, ?_⟩
-      rw [mul_one]; simp [modularEval]; rfl
-    · by_cases hc0 : (c : Qb) = 0
-      · refine ⟨0, 1, zero_mem _, one_mem _, one_ne_zero, ?_⟩
-        show algebraMap Qb LQ (c : Qb) * 1 = 0
-        rw [mul_one, hc0, map_zero]
-      · refine ⟨1, _, one_mem _, (ev q A red a K (MvPolynomial.C ⟨(c : Qb)⁻¹, hc, K.inv_mem c.2⟩)).2, ?_, ?_⟩
-        · simp [modularEval, CharPReduction.constSeries, hc0]
-        · show algebraMap Qb LQ (c : Qb) * modularEval (1 * q) (coeffSubring A K) (MvPolynomial.C _) = 1
-          rw [modularEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
-          show algebraMap Qb LQ (c : Qb) * algebraMap Qb LQ (c : Qb)⁻¹ = 1
-          rw [← map_mul, mul_inv_cancel₀ hc0, map_one]
-  · exact ⟨_, 1, (ev q A red a K (MvPolynomial.X 0)).2, one_mem _, one_ne_zero, by rw [mul_one]; simp [modularEval]⟩
-  · exact ⟨_, 1, (ev q A red a K (MvPolynomial.X 1)).2, one_mem _, one_ne_zero, by rw [mul_one]; simp [modularEval]⟩
-
-theorem stepI_mem_of_isIntegral (hic : IsIntegrallyClosed ↥(R₀ q A red a K)) {x : LQ} (hxF : x ∈ fieldOver (1 * q) K)
-    (hint : IsIntegral ↥(R₀ q A red a K) x) : x ∈ R₀ q A red a K := by
-  classical
-  obtain ⟨y, z, hy, hz, hz0, hxz⟩ := stepH_fieldOver_le q A red a K hxF
-  set R := R₀ q A red a K with hR
-  have hinj : Function.Injective (algebraMap ↥R LQ) := Subtype.val_injective
-  let φ : FractionRing ↥R →ₐ[↥R] LQ :=
-    { IsFractionRing.lift hinj with commutes' := fun r => IsFractionRing.lift_algebraMap hinj r }
-  have hφ : Function.Injective φ := φ.toRingHom.injective
-  let w : FractionRing ↥R := algebraMap ↥R _ ⟨y, hy⟩ / algebraMap ↥R _ ⟨z, hz⟩
-  have hw : φ w = x := by
-    have h1 : φ (algebraMap ↥R _ ⟨y, hy⟩) = y := IsFractionRing.lift_algebraMap hinj _
-    have h2 : φ (algebraMap ↥R _ ⟨z, hz⟩) = z := IsFractionRing.lift_algebraMap hinj _
-    rw [map_div₀, h1, h2, div_eq_iff hz0, hxz]
-  have hwint : IsIntegral ↥R w := by
-    rw [← isIntegral_algHom_iff φ hφ, hw]; exact hint
-  obtain ⟨r, hr⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ↥R) (K := FractionRing ↥R)).mp hwint
-  have : (r : LQ) = x := by
-    rw [← hw, ← hr]; exact (IsFractionRing.lift_algebraMap hinj r).symm
-  rw [← this]; exact r.2
 
 end Frac
 
@@ -548,61 +444,6 @@ theorem stepDE_branch_product (ha : a ∈ ssJSet q k) (ha2 : a ^ (q ^ 2) = a) (h
     have hq0 : algebraMap Qb LQ (q : Qb) ≠ 0 :=
       (map_ne_zero _).mpr (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero)
     rw [hα, map_sub, map_sub, map_pow, map_pow, e0, e1, eq', mul_inv_cancel_left₀ hq0]
-
-theorem stepF_residue_surjective (x : ↥(coeffSubring A K)) (hx : redRestrict red K x = a)
-    [IsLocalRing ↥(R₀ q A red a K)] :
-    Function.Surjective ((IsLocalRing.residue ↥(R₀ q A red a K)).comp (constHom q A red a K)) := by
-  classical
-  intro zbar
-  obtain ⟨z, rfl⟩ := IsLocalRing.residue_surjective zbar
-  obtain ⟨r, s, hs, hzs⟩ := (mem_modularLocalizedAtPoint _ _ _ _ _).mp z.2
-
-  have hrange : ∀ p : MvPolynomial (Fin 2) ↥(coeffSubring A K), pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) p ∈ (redRestrict red K).range := by
-    intro p
-    induction p using MvPolynomial.induction_on with
-    | C c => exact ⟨c, (MvPolynomial.eval₂Hom_C _ _ c).symm⟩
-    | add p r hp hr => rw [map_add]; exact add_mem hp hr
-    | mul_X p i hp =>
-      rw [map_mul]; refine mul_mem hp ?_
-      rw [pointEval, MvPolynomial.eval₂Hom_X']
-      fin_cases i
-      · exact ⟨x, hx⟩
-      · exact ⟨x ^ q, by rw [map_pow, hx]; rfl⟩
-  obtain ⟨cr, hcr⟩ := hrange r
-  obtain ⟨cs, hcs⟩ := hrange s
-  have hcsU : IsUnit cs := (isUnit_coeffSubring_iff red K q cs).mpr (by rw [hcs]; exact hs)
-  obtain ⟨u, rfl⟩ := hcsU
-  have hured : redRestrict red K ↑u⁻¹ = (pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s)⁻¹ := by
-    rw [← hcs]
-    refine eq_inv_of_mul_eq_one_left ?_
-    rw [← map_mul, Units.inv_mul, map_one]
-  obtain ⟨c, hc⟩ : ∃ c : ↥(coeffSubring A K), c = cr * ↑u⁻¹ := ⟨_, rfl⟩
-  refine ⟨c, ?_⟩
-  rw [RingHom.comp_apply, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal,
-    mem_nonunits_iff]
-  intro hunit
-  obtain ⟨y', hy'⟩ := hunit.exists_right_inv
-  obtain ⟨r', s', hs', hys'⟩ := (mem_modularLocalizedAtPoint _ _ _ _ _).mp y'.2
-
-  have h1 : (modularEval (1 * q) (coeffSubring A K) (MvPolynomial.C c) - (z : LQ)) * (y' : LQ) = 1 :=
-    congrArg (fun w : ↥(R₀ q A red a K) => (w : LQ)) hy'
-
-  have hrel : modularEval (1 * q) (coeffSubring A K) ((MvPolynomial.C c * s - r) * r' - s * s') = 0 := by
-    simp only [map_sub, map_mul]
-    rw [← hzs, ← hys']
-    calc (modularEval (1 * q) (coeffSubring A K) (MvPolynomial.C c) * modularEval (1 * q) (coeffSubring A K) s - (z : LQ) * modularEval (1 * q) (coeffSubring A K) s) * ((y' : LQ) * modularEval (1 * q) (coeffSubring A K) s')
-          - modularEval (1 * q) (coeffSubring A K) s * modularEval (1 * q) (coeffSubring A K) s'
-        = ((modularEval (1 * q) (coeffSubring A K) (MvPolynomial.C c) - (z : LQ)) * (y' : LQ)) * (modularEval (1 * q) (coeffSubring A K) s * modularEval (1 * q) (coeffSubring A K) s')
-          - modularEval (1 * q) (coeffSubring A K) s * modularEval (1 * q) (coeffSubring A K) s' := by ring
-      _ = 0 := by rw [h1, one_mul, sub_self]
-  have hker := ModularCurve.NodeLocalized.pointEval_eq_zero_of_modularEval_eq_zero red a K _ hrel
-  have hpeC : pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.C c) = pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) r * (pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s)⁻¹ := by
-    rw [show pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.C c) = redRestrict red K c from MvPolynomial.eval₂Hom_C _ _ _,
-      hc, map_mul, hcr, hured]
-  have h' : (pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.C c) * pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s - pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) r) * pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) r' - pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s * pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s' = 0 := by
-    simpa only [map_sub, map_mul] using hker
-  rw [hpeC, inv_mul_cancel_right₀ hs, sub_self, zero_mul, zero_sub, neg_eq_zero] at h'
-  exact mul_ne_zero hs hs' h'
 
 end Steps
 

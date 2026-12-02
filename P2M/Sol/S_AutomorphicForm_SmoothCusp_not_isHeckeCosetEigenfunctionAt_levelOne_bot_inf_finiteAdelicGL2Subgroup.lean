@@ -34,9 +34,6 @@ def lowerRowOne (R : Type*) [CommRing R] : Subgroup (GL (Fin 2) R) where
       Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide), Matrix.one_apply_eq] at h10 h11
     exact ⟨h10, h11⟩
 
-theorem mem_lowerRowOne_iff {R : Type*} [CommRing R] (g : GL (Fin 2) R) :
-    g ∈ lowerRowOne R ↔ (g : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 ∧ (g : Matrix (Fin 2) (Fin 2) R) 1 1 = 1 := Iff.rfl
-
 variable (F : Type) [Field F] [NumberField F]
 
 noncomputable def mirabolicFin : Subgroup (AdelicGL2 (𝓞 F) F) :=

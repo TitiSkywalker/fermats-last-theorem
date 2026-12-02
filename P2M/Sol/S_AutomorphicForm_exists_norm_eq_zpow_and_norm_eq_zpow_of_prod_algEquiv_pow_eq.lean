@@ -23,19 +23,6 @@ variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
 abbrev qv : ℝ := (Ideal.absNorm v.asIdeal : ℝ)
 
-theorem one_lt_qv : 1 < qv K v := by
-  have := NumberField.HeightOneSpectrum.one_lt_absNorm v
-  unfold qv
-  exact_mod_cast this
-
-theorem qv_pos : 0 < qv K v := lt_trans zero_lt_one (one_lt_qv K v)
-
-theorem qv_ne_zero : qv K v ≠ 0 := (qv_pos K v).ne'
-
-theorem mem_integers_iff_norm (y : v.adicCompletion K) :
-    y ∈ v.adicCompletionIntegers K ↔ ‖y‖ ≤ 1 := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
-
 theorem exists_norm_eq_zpow_and_v_eq {x : v.adicCompletion K} (hx : x ≠ 0) :
     ∃ k : ℤ, ‖x‖ = qv K v ^ k ∧ (Valued.v x : WithZero (Multiplicative ℤ)) = WithZero.exp k := by
   have hv0 : (Valued.v x : WithZero (Multiplicative ℤ)) ≠ 0 := (Valuation.ne_zero_iff _).2 hx
@@ -45,23 +32,6 @@ theorem exists_norm_eq_zpow_and_v_eq {x : v.adicCompletion K} (hx : x ≠ 0) :
     rfl
   · conv_lhs => rw [← WithZero.coe_unzero hv0]
     rfl
-
-theorem norm_eq_zero_or_zpow (x : v.adicCompletion K) : ‖x‖ = 0 ∨ ∃ n : ℤ, ‖x‖ = qv K v ^ n := by
-  by_cases hx : x = 0
-  · exact Or.inl (by rw [hx, norm_zero])
-  · obtain ⟨k, hk, -⟩ := exists_norm_eq_zpow_and_v_eq K v hx
-    exact Or.inr ⟨k, hk⟩
-
-theorem v_eq_exp_of_norm_eq_zpow {x : v.adicCompletion K} {k : ℤ} (h : ‖x‖ = qv K v ^ k) :
-    (Valued.v x : WithZero (Multiplicative ℤ)) = WithZero.exp k := by
-  have hx : x ≠ 0 := by
-    intro hx
-    rw [hx, norm_zero] at h
-    exact (zpow_pos (qv_pos K v) k).ne h
-  obtain ⟨k', hk', hv⟩ := exists_norm_eq_zpow_and_v_eq K v hx
-  rw [hk'] at h
-  have hk : k' = k := zpow_right_injective₀ (qv_pos K v) (one_lt_qv K v).ne' h
-  rw [hv, hk]
 
 theorem norm_eq_zpow_of_v_eq_exp {x : v.adicCompletion K} {k : ℤ}
     (h : (Valued.v x : WithZero (Multiplicative ℤ)) = WithZero.exp k) : ‖x‖ = qv K v ^ k := by
@@ -73,28 +43,6 @@ theorem norm_eq_zpow_of_v_eq_exp {x : v.adicCompletion K} {k : ℤ}
   rw [hv] at h
   have : k' = k := WithZero.exp_injective h
   rw [hk', this]
-
-theorem norm_eq_one_iff_v (x : v.adicCompletion K) :
-    ‖x‖ = 1 ↔ (Valued.v x : WithZero (Multiplicative ℤ)) = 1 := by
-  constructor
-  · intro h
-    have := v_eq_exp_of_norm_eq_zpow K v (k := 0) (by rw [h, zpow_zero])
-    rwa [WithZero.exp_zero] at this
-  · intro h
-    have := norm_eq_zpow_of_v_eq_exp K v (k := 0) (by rw [h, WithZero.exp_zero])
-    rwa [zpow_zero] at this
-
-theorem zpow_add_one_le_norm_of_lt {x : v.adicCompletion K} {n : ℤ} (h : qv K v ^ n < ‖x‖) :
-    qv K v ^ (n + 1) ≤ ‖x‖ := by
-  rcases norm_eq_zero_or_zpow K v x with h0 | ⟨k, hk⟩
-  · rw [h0] at h; exact absurd h (not_lt.2 (zpow_nonneg (qv_pos K v).le _))
-  · rw [hk] at h ⊢
-    have hlt : n < k := (zpow_lt_zpow_iff_right₀ (one_lt_qv K v)).1 h
-    exact zpow_le_zpow_right₀ (one_lt_qv K v).le (by omega)
-
-theorem exists_norm_eq_inv : ∃ ϖ : v.adicCompletion K, ‖ϖ‖ = (qv K v)⁻¹ := by
-  obtain ⟨x, hx⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective K v (WithZero.exp (-1))
-  exact ⟨x, by rw [norm_eq_zpow_of_v_eq_exp K v hx, zpow_neg, zpow_one]⟩
 
 end Norms
 
@@ -119,15 +67,6 @@ theorem v_algebraMap (x : Kv) :
     (Valued.v (algebraMap Kv Lw x) : WithZero (Multiplicative ℤ)) = Valued.v x := by
   change Valued.v (w.adicCompletionSemialgHom K L x) = _
   rw [HeightOneSpectrum.Extension.valued_adicCompletionSemialgHom K L w x, hw, pow_one]
-
-theorem norm_algebraMap_eq_one_iff (x : Kv) : ‖algebraMap Kv Lw x‖ = 1 ↔ ‖x‖ = 1 := by
-  rw [norm_eq_one_iff_v, norm_eq_one_iff_v, v_algebraMap K L v w hw]
-
-theorem norm_algebraMap_uniformizer {ϖ : Kv} (hϖ : ‖ϖ‖ = (qv K v)⁻¹) :
-    ‖algebraMap Kv Lw ϖ‖ = (qv L w.1)⁻¹ := by
-  have h1 := v_eq_exp_of_norm_eq_zpow K v (k := -1) (by rw [hϖ, zpow_neg, zpow_one])
-  rw [← v_algebraMap K L v w hw] at h1
-  rw [norm_eq_zpow_of_v_eq_exp L w.1 h1, zpow_neg, zpow_one]
 
 theorem exists_eq_algebraMap_mul_unit {y : Lw} (hy : y ≠ 0) :
     ∃ x : Kv, x ≠ 0 ∧ (Valued.v (y * (algebraMap Kv Lw x)⁻¹) : WithZero (Multiplicative ℤ)) = 1 := by
@@ -218,17 +157,6 @@ theorem norm_theta_pow (i : ℕ) (y : Lw) : ‖(θ ^ i) y‖ = ‖y‖ := by
   | zero => simp
   | succ i ih => rw [pow_succ', AlgEquiv.mul_apply, norm_theta K L v w hw, ih]
 
-theorem norm_eq_one_iff_of_normString {ℓ : ℕ} (hℓ : 0 < ℓ) (α : Lw) (a : Kv)
-    (h : ∏ i ∈ Finset.range ℓ, (θ ^ i) α = algebraMap Kv Lw a) : ‖α‖ = 1 ↔ ‖a‖ = 1 := by
-  have key : ‖algebraMap Kv Lw a‖ = ‖α‖ ^ ℓ := by
-    rw [← h, norm_prod, Finset.prod_congr rfl fun i _ => norm_theta_pow K L v w hw θ i α, Finset.prod_const,
-      Finset.card_range]
-  rw [← norm_algebraMap_eq_one_iff K L v w hw, key]
-  constructor
-  · intro h1; rw [h1, one_pow]
-  · intro h1
-    exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) hℓ.ne').1 h1
-
 end Unramified
 
 section Extraction
@@ -274,46 +202,6 @@ theorem norm_eq_zpow_of_prod_pow_apply_eq
   rw [hα', hα]
   show qv L w.1 ^ (-ra) = qv K v ^ (-((Module.finrank Kv Lw : ℤ) * ra))
   rw [qv_w_eq_pow K L v w hw, ← zpow_natCast, ← zpow_mul, mul_neg]
-
-omit L w in
-
-theorem norm_div_eq_one_and_exists_of_norm_eq (a b : Kvˣ) (hab : a ≠ b) (h : ‖(a : Kv)‖ = ‖(b : Kv)‖) :
-    ‖((b * a⁻¹ : Kvˣ) : Kv)‖ = 1 ∧
-      ∃ d : ℕ, ‖1 - ((b * a⁻¹ : Kvˣ) : Kv)‖ = (Ideal.absNorm v.asIdeal : ℝ) ^ (-(d : ℤ)) := by
-  have ha0 : ‖(a : Kv)‖ ≠ 0 := norm_ne_zero_iff.2 a.ne_zero
-  have hn : ‖((b * a⁻¹ : Kvˣ) : Kv)‖ = 1 := by
-    rw [Units.val_mul, Units.val_inv_eq_inv_val, norm_mul, norm_inv, ← h, mul_inv_cancel₀ ha0]
-  refine ⟨hn, ?_⟩
-  have hne : (1 : Kv) - ((b * a⁻¹ : Kvˣ) : Kv) ≠ 0 := by
-    intro h0
-    apply hab
-    have h1 : ((b * a⁻¹ : Kvˣ) : Kv) = 1 := (sub_eq_zero.1 h0).symm
-    have h2 : b * a⁻¹ = 1 := Units.ext h1
-    rw [mul_inv_eq_one] at h2
-    exact h2.symm
-  obtain ⟨k, hk, -⟩ := exists_norm_eq_zpow_and_v_eq K v hne
-  have hle : ‖(1 : Kv) - ((b * a⁻¹ : Kvˣ) : Kv)‖ ≤ 1 := by
-    rw [sub_eq_add_neg]
-    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le (by rw [norm_one]) ?_)
-    rw [norm_neg]; exact hn.le
-  have hk0 : k ≤ 0 := by
-    by_contra hk0
-    have h1 : (1 : ℝ) < qv K v ^ k := one_lt_zpow₀ (one_lt_qv K v) (by omega)
-    rw [hk] at hle
-    exact absurd (lt_of_lt_of_le h1 hle) (lt_irrefl _)
-  refine ⟨(-k).toNat, ?_⟩
-  rw [hk, Int.toNat_of_nonneg (by omega), neg_neg]
-
-theorem prod_pow_apply_div_eq (θ : Lw ≃ₐ[Kv] Lw) (α β : Lwˣ) (a b : Kvˣ) (ℓ : ℕ)
-    (hNα : ∏ i ∈ Finset.range ℓ, (θ ^ i) (α : Lw) = algebraMap Kv Lw a)
-    (hNβ : ∏ i ∈ Finset.range ℓ, (θ ^ i) (β : Lw) = algebraMap Kv Lw b) :
-    ∏ i ∈ Finset.range ℓ, (θ ^ i) ((β * α⁻¹ : Lwˣ) : Lw) = algebraMap Kv Lw ((b * a⁻¹ : Kvˣ) : Kv) := by
-  have key : ∀ i ∈ Finset.range ℓ,
-      (θ ^ i) ((β * α⁻¹ : Lwˣ) : Lw) = (θ ^ i) (β : Lw) * ((θ ^ i) (α : Lw))⁻¹ := by
-    intro i _
-    rw [Units.val_mul, Units.val_inv_eq_inv_val, map_mul, map_inv₀]
-  rw [Finset.prod_congr rfl key, Finset.prod_mul_distrib, Finset.prod_inv_distrib, hNα, hNβ, Units.val_mul,
-    Units.val_inv_eq_inv_val, map_mul, map_inv₀]
 
 end Extraction
 

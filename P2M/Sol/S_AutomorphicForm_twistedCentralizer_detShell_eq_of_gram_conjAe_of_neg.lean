@@ -20,74 +20,6 @@ abbrev M2 : Type := Matrix (Fin 2) (Fin 2) ℂ
 
 def ι : GL (Fin 2) ℝ →* GL (Fin 2) ℂ := Matrix.GeneralLinearGroup.map Complex.ofRealHom
 
-def cjGL : GL (Fin 2) ℂ →* GL (Fin 2) ℂ := Matrix.GeneralLinearGroup.map (starRingEnd ℂ : ℂ →+* ℂ)
-
-theorem ι_val (m : GL (Fin 2) ℝ) : ((ι m : GL (Fin 2) ℂ) : M2) = (m : Matrix (Fin 2) (Fin 2) ℝ).map Complex.ofRealHom := rfl
-
-theorem cjGL_val (y : GL (Fin 2) ℂ) : ((cjGL y : GL (Fin 2) ℂ) : M2) = (y : M2).map (starRingEnd ℂ) := rfl
-
-theorem cjGL_ι (m : GL (Fin 2) ℝ) : cjGL (ι m) = ι m := by
-  refine Units.ext ?_
-  rw [cjGL_val, ι_val, Matrix.map_map]
-  congr 1
-  funext r
-  simp
-
-theorem cjGL_cjGL (y : GL (Fin 2) ℂ) : cjGL (cjGL y) = y := by
-  refine Units.ext ?_
-  rw [cjGL_val, cjGL_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (y : M2)]
-  congr 1
-  funext z
-  simp
-
-theorem continuous_GL_map {R S : Type*} [CommRing R] [CommRing S] [TopologicalSpace R] [TopologicalSpace S]
-    [IsTopologicalRing R] [IsTopologicalRing S] (f : R →+* S) (hf : Continuous f) :
-    Continuous (Matrix.GeneralLinearGroup.map (n := Fin 2) f) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact (Units.continuous_val.matrix_map hf).congr fun _ => rfl
-  · exact (Units.continuous_coe_inv.matrix_map hf).congr fun x => by
-      show ((x⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map f = _
-      rfl
-
-theorem continuous_ι : Continuous ι := continuous_GL_map _ Complex.continuous_ofReal
-
-theorem continuous_cjGL : Continuous cjGL := continuous_GL_map _ Complex.continuous_conj
-
-theorem ι_scalar_comm (d : ℝˣ) (y : GL (Fin 2) ℂ) :
-    ι (Matrix.GeneralLinearGroup.scalar (Fin 2) d) * y = y * ι (Matrix.GeneralLinearGroup.scalar (Fin 2) d) := by
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, ι_val, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  have e : (Matrix.diagonal fun _ : Fin 2 => (d : ℝ)).map Complex.ofRealHom = ((d : ℝ) : ℂ) • (1 : M2) := by
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp
-  rw [e, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
-
-theorem trace_ι (t : GL (Fin 2) ℝ) :
-    Matrix.trace ((ι t : GL (Fin 2) ℂ) : M2) = ((Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) : ℝ) : ℂ) := by
-  rw [ι_val, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp
-
-theorem exists_ι_eq_of_map_star_eq (m : GL (Fin 2) ℂ) (hm : (m : M2).map (starRingEnd ℂ) = m) :
-    ∃ m₀ : GL (Fin 2) ℝ, ι m₀ = m := by
-  set mr : Matrix (Fin 2) (Fin 2) ℝ := fun i j => ((m : M2) i j).re with hmr
-  have hre : mr.map Complex.ofRealHom = (m : M2) := by
-    ext i j
-    have h := congrFun (congrFun hm i) j
-    simp only [Matrix.map_apply, starRingEnd_apply] at h
-    simp only [Matrix.map_apply, hmr, Complex.ofRealHom_eq_coe]
-    exact (Complex.conj_eq_iff_re.1 h)
-  have hdet : Matrix.det mr ≠ 0 := by
-    intro h0
-    have h1 : Matrix.det (m : M2) = 0 := by
-      have hmd := RingHom.map_det Complex.ofRealHom mr
-      rw [RingHom.mapMatrix_apply, hre] at hmd
-      rw [← hmd, h0, map_zero]
-    exact ((Matrix.isUnit_iff_isUnit_det _).1 m.isUnit).ne_zero h1
-  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero mr hdet, Units.ext ?_⟩
-  rw [ι_val]
-  exact hre
-
 end ProperUnifCore
 
 namespace ProperUnifBridge
@@ -102,9 +34,6 @@ def ρr : TT ≃+* ℂ :=
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
   simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
-
-theorem ρr_symm_apply (z : ℂ) : ρr.symm z = z ⊗ₜ 1 := by
-  simp [ρr]
 
 def ρrLin : TT →ₗ[ℝ] ℂ where
   toFun := ρr
@@ -123,85 +52,11 @@ def ρrLin : TT →ₗ[ℝ] ℂ where
         rw [TensorProduct.RightActions.smul_def, map_add, smul_add, map_add, map_add,
           ← TensorProduct.RightActions.smul_def, ← TensorProduct.RightActions.smul_def, hx, hy, map_add, smul_add]
 
-def ρrSymmLin : ℂ →ₗ[ℝ] TT where
-  toFun := ρr.symm
-  map_add' := map_add ρr.symm
-  map_smul' := by
-    intro r z
-    rw [ρr_symm_apply, ρr_symm_apply, RingHom.id_apply, TensorProduct.RightActions.smul_def]
-    simp only [TensorProduct.comm_tmul, TensorProduct.smul_tmul', smul_eq_mul, mul_one,
-      TensorProduct.comm_symm_tmul]
-    rw [TensorProduct.smul_tmul, smul_eq_mul, mul_one]
-
 theorem continuous_ρr : Continuous ρr := by
   haveI := AutomorphicForm.t2Space_tensor ℝ ℂ ℝ
   exact LinearMap.continuous_of_finiteDimensional ρrLin
 
-theorem continuous_ρr_symm : Continuous ρr.symm :=
-  LinearMap.continuous_of_finiteDimensional ρrSymmLin
-
 def ρ : GL (Fin 2) TT →* GL (Fin 2) ℂ := Matrix.GeneralLinearGroup.map ρr.toRingHom
-
-def ρi : GL (Fin 2) ℂ →* GL (Fin 2) TT := Matrix.GeneralLinearGroup.map ρr.symm.toRingHom
-
-theorem ρ_val (x : GL (Fin 2) TT) : ((ρ x : GL (Fin 2) ℂ) : M2) = (x : Matrix (Fin 2) (Fin 2) TT).map ρr := rfl
-
-theorem ρi_val (y : GL (Fin 2) ℂ) :
-    ((ρi y : GL (Fin 2) TT) : Matrix (Fin 2) (Fin 2) TT) = (y : M2).map ρr.symm := rfl
-
-theorem ρi_ρ (x : GL (Fin 2) TT) : ρi (ρ x) = x := by
-  refine Units.ext ?_
-  rw [ρi_val, ρ_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (x : Matrix (Fin 2) (Fin 2) TT)]
-  congr 1
-  funext e
-  simp
-
-theorem ρ_ρi (y : GL (Fin 2) ℂ) : ρ (ρi y) = y := by
-  refine Units.ext ?_
-  rw [ρ_val, ρi_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (y : M2)]
-  congr 1
-  funext e
-  simp
-
-theorem continuous_ρi : Continuous ρi := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor ℝ ℂ ℝ
-  refine Continuous.units_map _ ?_
-  exact continuous_id.matrix_map continuous_ρr_symm
-
-theorem toTensorGL_apply (m : GL (Fin 2) ℝ) (i j : Fin 2) :
-    ((AutomorphicForm.toTensorGL ℝ ℂ ℝ m : GL (Fin 2) TT) : Matrix (Fin 2) (Fin 2) TT) i j =
-      (1 : ℂ) ⊗ₜ (((m : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j) := rfl
-
-theorem ρ_toTensorGL (m : GL (Fin 2) ℝ) : ρ (AutomorphicForm.toTensorGL ℝ ℂ ℝ m) = ι m := by
-  refine Units.ext ?_
-  ext i j
-  rw [ρ_val, ι_val, Matrix.map_apply, Matrix.map_apply, toTensorGL_apply, ρr_tmul, mul_one]
-  rfl
-
-theorem toTensorGL_eq_ρi_ι (m : GL (Fin 2) ℝ) : AutomorphicForm.toTensorGL ℝ ℂ ℝ m = ρi (ι m) := by
-  rw [← ρ_toTensorGL, ρi_ρ]
-
-theorem ρr_sigma (e : TT) :
-    ρr (AutomorphicForm.sigmaTensor ℝ ℂ ℝ Complex.conjAe e) = (starRingEnd ℂ) (ρr e) := by
-  induction e using TensorProduct.induction_on with
-  | zero => simp
-  | tmul z s =>
-      rw [AutomorphicForm.sigmaTensor]
-      simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, Algebra.TensorProduct.map_tmul, AlgHom.coe_id, id_eq,
-        ρr_tmul]
-      simp [Complex.conj_ofReal]
-  | add x y hx hy => simp only [map_add, hx, hy]
-
-theorem ρ_sigmaGL (x : GL (Fin 2) TT) : ρ (AutomorphicForm.sigmaGL ℝ ℂ ℝ Complex.conjAe x) = cjGL (ρ x) := by
-  refine Units.ext ?_
-  rw [ρ_val, cjGL_val, ρ_val]
-  show (((x : GL (Fin 2) TT) : Matrix (Fin 2) (Fin 2) TT).map (AutomorphicForm.sigmaTensor ℝ ℂ ℝ Complex.conjAe)).map ρr = _
-  rw [Matrix.map_map, Matrix.map_map]
-  congr 1
-  funext e
-  exact ρr_sigma e
 
 end ProperUnifBridge
 

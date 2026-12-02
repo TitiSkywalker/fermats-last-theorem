@@ -210,8 +210,6 @@ def majorS (hc : 0 < c) : 𝓢(V, ℝ) where
   smooth' := contDiff_major g c hc
   decay' k l := ⟨_, fun x => decay_major g c hc k l x⟩
 
-theorem majorS_apply (hc : 0 < c) (y : V) : majorS g c hc y = major g c y := rfl
-
 theorem norm_le_major (hc : 0 < c) {y z : V} (h : c * ‖y‖ ≤ ‖z‖) : ‖g z‖ ≤ major g c y := by
   obtain ⟨n, hn1, hn2⟩ := exists_nat_pow_near (x := ‖y‖ + 1) (y := (2 : ℝ))
     (by linarith [norm_nonneg y]) one_lt_two

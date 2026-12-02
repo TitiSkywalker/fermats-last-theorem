@@ -35,78 +35,13 @@ theorem shortExact_of_hom {S : ShortComplex (Rep.{u} k G)} (hf : Function.Inject
   mono_f := (Rep.mono_iff_injective _).2 hf
   epi_g := (Rep.epi_iff_surjective _).2 hg
 
-theorem range_eq_ker_of_shortExact {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) :
-    LinearMap.range S.f.hom.toLinearMap = LinearMap.ker S.g.hom.toLinearMap :=
-  (hS.exact.map (forget₂ (Rep k G) (ModuleCat k))).moduleCat_range_eq_ker
-
 def ofD (M W : Rep.{u} k G) (f : (ihom M).obj W) : (M : Type u) →ₗ[k] W := f
 
 def toD (M W : Rep.{u} k G) (f : (M : Type u) →ₗ[k] W) : (ihom M).obj W := f
 @[scoped simp] theorem ofD_toD (M W : Rep.{u} k G) (f : (M : Type u) →ₗ[k] W) : ofD M W (toD M W f) = f := rfl
 @[scoped simp] theorem toD_ofD (M W : Rep.{u} k G) (f : (ihom M).obj W) : toD M W (ofD M W f) = f := rfl
 
-theorem ihom_map_hom_apply (M : Rep.{u} k G) {X Y : Rep.{u} k G} (φ : X ⟶ Y) (f : (ihom M).obj X) :
-    ((ihom M).map φ).hom f = toD M Y (φ.hom.toLinearMap ∘ₗ ofD M X f) := rfl
-
-noncomputable def ihomSC (M : Rep.{u} k G) (X : ShortComplex (Rep.{u} k G)) : ShortComplex (Rep.{u} k G) where
-  X₁ := (ihom M).obj X.X₁
-  X₂ := (ihom M).obj X.X₂
-  X₃ := (ihom M).obj X.X₃
-  f := (ihom M).map X.f
-  g := (ihom M).map X.g
-  zero := Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun f => LinearMap.ext fun m => by
-    exact congrArg (fun φ : X.X₁ ⟶ X.X₃ => φ.hom (ofD M _ f m)) X.zero))
-
-noncomputable def evSC (M : Rep.{u} k G) (X : ShortComplex (Rep.{u} k G)) :
-    (ihomSC M X).map (MonoidalCategory.tensorLeft M) ⟶ X where
-  τ₁ := (ihom.ev M).app X.X₁
-  τ₂ := (ihom.ev M).app X.X₂
-  τ₃ := (ihom.ev M).app X.X₃
-  comm₁₂ := ((ihom.ev M).naturality X.f).symm
-  comm₂₃ := ((ihom.ev M).naturality X.g).symm
-
 variable [Fintype G]
-
-theorem ev_cup_tateDelta {cup : Rep.TateCupFamily k G} (hcup : Rep.IsTateCupProduct cup)
-    (M : Rep.{u} k G) {X : ShortComplex (Rep.{u} k G)} (hX : X.ShortExact)
-    (hE : (ihomSC M X).ShortExact) (hME : ((ihomSC M X).map (MonoidalCategory.tensorLeft M)).ShortExact)
-    (p q r : ℤ) (h : p + q = r) (x : M.tateCohomology p) (a : ((ihom M).obj X.X₃).tateCohomology q) :
-    ((p.negOnePow : ℤ) : k) • (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom
-        (cup M ((ihom M).obj X.X₁) p (q + 1) (r + 1) (by omega) x ((Rep.tateδ hE q).hom a))
-      = (Rep.tateδ hX r).hom
-          ((Rep.tateMap ((ihom.ev M).app X.X₃) r).hom (cup M ((ihom M).obj X.X₃) p q r h x a)) := by
-  have hcd := hcup.cup_delta M hE hME p q r h x a
-  have hnat := Rep.tateDelta_naturality hME hX (evSC M X) r
-  have hnat' : ∀ w, (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom ((Rep.tateδ hME r).hom w)
-      = (Rep.tateδ hX r).hom ((Rep.tateMap ((ihom.ev M).app X.X₃) r).hom w) := fun w => by
-    have := congrArg (fun φ => φ.hom w) hnat
-    simp only [ModuleCat.hom_comp, LinearMap.comp_apply] at this
-    exact this
-  have h2 := congrArg (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom hcd
-  have h3 : (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom
-      ((((p.negOnePow : ℤ) : k)) • cup M ((ihom M).obj X.X₁) p (q + 1) (r + 1) (by omega) x ((Rep.tateδ hE q).hom a))
-      = ((p.negOnePow : ℤ) : k) • (Rep.tateMap ((ihom.ev M).app X.X₁) (r + 1)).hom
-          (cup M ((ihom M).obj X.X₁) p (q + 1) (r + 1) (by omega) x ((Rep.tateδ hE q).hom a)) := map_smul _ _ _
-  exact (h3.symm.trans h2.symm).trans (hnat' _)
-
-theorem bijective_card_nsmul_ihom (M W : Rep.{u} k G)
-    (hW : Function.Bijective (fun w : W => Fintype.card G • w)) :
-    Function.Bijective (fun a : ((ihom M).obj W) => Fintype.card G • a) := by
-  let L : (W : Type u) →ₗ[k] W := Fintype.card G • LinearMap.id
-  let E : (W : Type u) ≃ₗ[k] W := LinearEquiv.ofBijective L hW
-  constructor
-  · intro a b hab
-    apply_fun ofD M W at hab
-    change ofD M W a = ofD M W b
-    refine LinearMap.ext fun m => hW.1 ?_
-    have := LinearMap.congr_fun hab m
-    exact this
-  · intro b
-    refine ⟨toD M W (E.symm.toLinearMap ∘ₗ ofD M W b), ?_⟩
-    change ofD M W (Fintype.card G • toD M W (E.symm.toLinearMap ∘ₗ ofD M W b)) = ofD M W b
-    refine LinearMap.ext fun m => ?_
-    change E (E.symm (ofD M W b m)) = ofD M W b m
-    exact E.apply_symm_apply _
 
 end generic
 
@@ -139,8 +74,6 @@ noncomputable def Zsc : ShortComplex (Rep ℤ G) where
     exact (AddCircle.coe_eq_zero_iff (1 : ℚ)).2 ⟨n, by simp⟩))
 
 theorem Zsc_f_apply (n : ℤ) : (Zsc G).f.hom n = (n : ℚ) := rfl
-theorem Zsc_g_apply (x : ℚ) : (Zsc G).g.hom x = (x : QZ) := rfl
-
 theorem Zsc_shortExact : (Zsc G).ShortExact := by
   refine shortExact_of_hom ?_ ?_ ?_
   · intro a b hab
@@ -151,59 +84,6 @@ theorem Zsc_shortExact : (Zsc G).ShortExact := by
   · intro y hy
     obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℚ)).1 hy
     exact ⟨n, by rw [Zsc_f_apply, ← hn, zsmul_eq_mul, mul_one]⟩
-
-theorem ihomSC_Z_shortExact (V : Type) [AddCommGroup V] [Module.Free ℤ V] (ρ : Representation ℤ G V) :
-    (ihomSC (Rep.of ρ) (Zsc G)).ShortExact := by
-  refine shortExact_of_hom ?_ ?_ ?_
-  · intro a b hab
-    apply_fun ofD (Rep.of ρ) _ at hab ⊢
-    · refine LinearMap.ext fun v => ?_
-      have := LinearMap.congr_fun hab v
-      exact Int.cast_injective (α := ℚ) this
-    · exact fun a b h => h
-  · intro c
-    obtain ⟨h, hh⟩ := Module.projective_lifting_property (Zsc G).g.hom.toLinearMap (ofD (Rep.of ρ) _ c)
-      (fun y => by obtain ⟨x, rfl⟩ := QuotientAddGroup.mk_surjective y; exact ⟨x, rfl⟩)
-    exact ⟨toD (Rep.of ρ) _ h, congrArg (toD (Rep.of ρ) _) hh⟩
-  · intro b hb
-    have hb' : ∀ v : V, ∃ n : ℤ, (Zsc G).f.hom n = ofD (Rep.of ρ) _ b v := fun v => by
-      have hv : (Zsc G).g.hom (ofD (Rep.of ρ) _ b v) = 0 := by
-        have := congrArg (fun φ => ofD (Rep.of ρ) _ φ v) hb
-        exact this
-      obtain ⟨n, hn⟩ := (AddCircle.coe_eq_zero_iff (1 : ℚ)).1 hv
-      exact ⟨n, by rw [Zsc_f_apply, ← hn, zsmul_eq_mul, mul_one]⟩
-    have hinj : Function.Injective (Zsc G).f.hom.toLinearMap := fun a b hab => Int.cast_injective (α := ℚ) hab
-    have hmem : ∀ v : V, ofD (Rep.of ρ) _ b v ∈ LinearMap.range (Zsc G).f.hom.toLinearMap := fun v => by
-      obtain ⟨n, hn⟩ := hb' v
-      exact ⟨n, hn⟩
-    refine ⟨toD (Rep.of ρ) _ ((LinearEquiv.ofInjective _ hinj).symm.toLinearMap ∘ₗ
-      LinearMap.codRestrict _ (ofD (Rep.of ρ) _ b) hmem), ?_⟩
-    apply_fun ofD (Rep.of ρ) _
-    · refine LinearMap.ext fun v => ?_
-      change (Zsc G).f.hom.toLinearMap ((LinearEquiv.ofInjective _ hinj).symm
-        (LinearMap.codRestrict _ (ofD (Rep.of ρ) _ b) hmem v)) = ofD (Rep.of ρ) _ b v
-      rw [← LinearEquiv.ofInjective_apply (h := hinj), LinearEquiv.apply_symm_apply]
-      rfl
-    · exact fun a b h => h
-
-theorem ihomSC_Z_tensorLeft_shortExact (V : Type) [AddCommGroup V] [Module.Free ℤ V] (ρ : Representation ℤ G V) :
-    ((ihomSC (Rep.of ρ) (Zsc G)).map (MonoidalCategory.tensorLeft (Rep.of ρ))).ShortExact := by
-  have hE := ihomSC_Z_shortExact V ρ
-  set E := ihomSC (Rep.of ρ) (Zsc G)
-  have hinj : Function.Injective E.f.hom.toLinearMap := (Rep.mono_iff_injective E.f).1 hE.mono_f
-  have hsurj : Function.Surjective E.g.hom.toLinearMap := (Rep.epi_iff_surjective E.g).1 hE.epi_g
-  have hexact : Function.Exact E.f.hom.toLinearMap E.g.hom.toLinearMap :=
-    LinearMap.exact_iff.2 (range_eq_ker_of_shortExact hE).symm
-  have hT : Function.Exact (E.f.hom.toLinearMap.lTensor V) (E.g.hom.toLinearMap.lTensor V) :=
-    lTensor_exact V hexact hsurj
-  refine shortExact_of_hom ?_ ?_ ?_
-  · change Function.Injective (E.f.hom.toLinearMap.lTensor V)
-    exact Module.Flat.lTensor_preserves_injective_linearMap _ hinj
-  · change Function.Surjective (E.g.hom.toLinearMap.lTensor V)
-    exact LinearMap.lTensor_surjective _ hsurj
-  · intro y hy
-    obtain ⟨x, hx⟩ := (hT y).1 hy
-    exact ⟨x, hx⟩
 
 variable [Fintype G]
 
@@ -223,18 +103,8 @@ theorem isZero_tateCohomology_rat (n : ℤ) :
     CategoryTheory.Limits.IsZero ((Rep.trivial ℤ G ℚ).tateCohomology n) :=
   Rep.isZero_tateCohomology_of_bijective_card_nsmul _ bijective_card_nsmul_rat n
 
-theorem isZero_tateCohomology_ihom_rat (M : Rep ℤ G) (n : ℤ) :
-    CategoryTheory.Limits.IsZero (((ihom M).obj (Rep.trivial ℤ G ℚ)).tateCohomology n) :=
-  Rep.isZero_tateCohomology_of_bijective_card_nsmul _
-    (bijective_card_nsmul_ihom M (Rep.trivial ℤ G ℚ) bijective_card_nsmul_rat) n
-
 theorem bijective_tateDelta_Z (n : ℤ) : Function.Bijective (Rep.tateδ (Zsc_shortExact (G := G)) n).hom :=
   Rep.bijective_tateDelta_of_isZero _ n (isZero_tateCohomology_rat n) (isZero_tateCohomology_rat (n + 1))
-
-theorem bijective_tateDelta_E (V : Type) [AddCommGroup V] [Module.Free ℤ V] (ρ : Representation ℤ G V) (n : ℤ) :
-    Function.Bijective (Rep.tateδ (ihomSC_Z_shortExact (G := G) V ρ) n).hom :=
-  Rep.bijective_tateDelta_of_isZero _ n (isZero_tateCohomology_ihom_rat (Rep.of ρ) n)
-    (isZero_tateCohomology_ihom_rat (Rep.of ρ) (n + 1))
 
 end integral
 

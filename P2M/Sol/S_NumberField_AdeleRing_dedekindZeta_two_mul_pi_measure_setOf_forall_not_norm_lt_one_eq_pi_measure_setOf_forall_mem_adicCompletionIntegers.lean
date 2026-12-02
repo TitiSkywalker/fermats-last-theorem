@@ -229,9 +229,6 @@ theorem iInter_Aset (C : Set (mixedEmbedding.mixedSpace K × mixedEmbedding.mixe
   · intro h S
     exact ⟨h.1, fun v _ => h.2 v⟩
 
-theorem Pset_subset_Bset (C : Set (mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K)) :
-    Pset K C ⊆ Bset K C := Set.inter_subset_left
-
 theorem Bset_mono {C C' : Set (mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K)} (h : C ⊆ C') :
     Bset K C ⊆ Bset K C' := fun c hc => ⟨h hc.1, hc.2⟩
 
@@ -374,11 +371,6 @@ theorem measurableSet_Aset {C : Set (mixedEmbedding.mixedSpace K × mixedEmbeddi
     ext c; simp
   rw [this]
   exact MeasurableSet.biInter S.countable_toSet fun v _ => (measurableSet_Mv v).compl
-
-theorem measurableSet_Pset {C : Set (mixedEmbedding.mixedSpace K × mixedEmbedding.mixedSpace K)}
-    (hC : MeasurableSet C) : MeasurableSet (Pset K C) := by
-  rw [← iInter_Aset]
-  exact MeasurableSet.iInter fun S => measurableSet_Aset hC S
 
 def fac (v : HeightOneSpectrum (𝓞 K)) : ℝ≥0 := 1 - ((Ideal.absNorm v.asIdeal : ℝ≥0))⁻¹ ^ 2
 

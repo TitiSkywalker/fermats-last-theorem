@@ -123,18 +123,6 @@ noncomputable def sectionsEquivLSpaceOn (M : X.Modules) (U : X.Opens) [Nonempty 
       obtain ⟨m, rfl⟩ := this
       exact ⟨m, rfl⟩⟩
 
-theorem coe_sectionsEquivLSpaceOn_apply (M : X.Modules) (U : X.Opens) [Nonempty U]
-    (D : letI := (baseToFunctionField x).toAlgebra; Divisor K X.functionField)
-    (φ : Γ(M, U) →+ (X.functionField : Type u))
-    (hsmul : ∀ (a : Γ(X, U)) (m : Γ(M, U)), φ (a • m) = algebraMap Γ(X, U) X.functionField a * φ m)
-    (hinj : Function.Injective φ)
-    (hrange : letI := (baseToFunctionField x).toAlgebra
-      Set.range φ = (lSpaceOn (placesOf x U) D : Set X.functionField)) (m : Γ(M, U)) :
-    letI := Scheme.TwoAffineOpenCover.moduleSectionsOfHom x M U
-    letI := (baseToFunctionField x).toAlgebra
-    ((sectionsEquivLSpaceOn x M U D φ hsmul hinj hrange m : ↥(lSpaceOn (placesOf x U) D)) : X.functionField)
-      = φ m := rfl
-
 theorem nonempty_linearEquiv_cechH0_and_cechH1_sectionsOf_of_range_eq
     (𝒱 : X.TwoAffineOpenCover) [IsSeparated x] [SmoothOfRelativeDimension 1 x]
     (h0 : Nonempty 𝒱.U0) (h1 : Nonempty 𝒱.U1) (M : X.Modules)

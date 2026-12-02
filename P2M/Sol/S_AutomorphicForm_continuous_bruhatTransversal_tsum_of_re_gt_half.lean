@@ -1156,10 +1156,6 @@ theorem isCompact_unitBox [TopologicalSpace A] [IsTopologicalRing A] [T1Space A]
   exact Units.isClosedEmbedding_embedProduct.isCompact_preimage
     ((isCompact_matBox hC).prod ((isCompact_matBox hC).image MulOpposite.continuous_op))
 
-theorem exists_bound_on_unitBox [TopologicalSpace A] [IsTopologicalRing A] [T1Space A] {C : Set A} (hC : IsCompact C)
-    {φ : GL (Fin 2) A → ℂ} (hφ : Continuous φ) (g : GL (Fin 2) A) : ∃ B : ℝ, ∀ k ∈ unitBox C, ‖φ (k * g)‖ ≤ B :=
-  (isCompact_unitBox hC).exists_bound_of_continuousOn (hφ.comp (continuous_id.mul continuous_const)).continuousOn
-
 end EntryBox
 p2m_reactivate "P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField.AdelicCountability P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.M4aS4 P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm.WeylIntegrable"
 
@@ -1311,12 +1307,6 @@ theorem mFactor_mem_unitBox (a : 𝔸∞) (b : 𝔸f) : mFactor F a b ∈ unitBo
     · exact i3
     · exact i4
 
-theorem exists_bound_mFactor {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) (g : AdelicGL2 (𝓞 F) F) :
-    ∃ B : ℝ, ∀ (a : 𝔸∞) (b : 𝔸f), ‖φ (mFactor F a b * g)‖ ≤ B := by
-  letI : TopologicalSpace 𝔸 := inferInstance
-  obtain ⟨B, hB⟩ := exists_bound_on_unitBox (isCompact_entrySet F) hφ g
-  exact ⟨B, fun a b => hB _ (mFactor_mem_unitBox F a b)⟩
-
 end AdelicBoxSec
 p2m_reactivate "P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField.AdelicCountability P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.M4aS4 P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm.WeylIntegrable"
 
@@ -1388,16 +1378,6 @@ theorem norm_apply_weyl_unipotent_eq (α : (𝔸)ˣ →* ℝˣ) (hα : ∀ x, 0 
   congr 2
   ring
 
-theorem norm_apply_weyl_unipotent_le (α : (𝔸)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (μ ν : (𝔸)ˣ →* ℂˣ) (s : ℂ)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) (hμ : IsUnitaryChar (𝓞 F) F μ) (hν : IsUnitaryChar (𝓞 F) F ν)
-    (hφ : IsInducedSection (𝓞 F) F (etaFst μ α hα s) (etaSnd ν α hα s) φ) (hφc : Continuous φ) (g : AdelicGL2 (𝓞 F) F) :
-    ∃ B : ℝ, 0 ≤ B ∧ ∀ u : 𝔸, ‖φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 u * g)‖ ≤
-      B * ((α (yUnit (selRel F u.1 u.2)) : ℝˣ) : ℝ) ^ (-(2 * s.re + 1)) := by
-  obtain ⟨B, hB⟩ := exists_bound_mFactor F hφc g
-  refine ⟨max B 0, le_max_right _ _, fun u => ?_⟩
-  rw [norm_apply_weyl_unipotent_eq F α hα μ ν s φ hμ hν hφ u g, mul_comm]
-  exact mul_le_mul_of_nonneg_right ((hB u.1 u.2).trans (le_max_left _ _)) (Real.rpow_nonneg (hα _).le _)
-
 end Pointwise
 p2m_reactivate "P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField.AdelicCountability P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.M4aS4 P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm.WeylIntegrable"
 
@@ -1436,9 +1416,6 @@ theorem valued_ne_zero_of_unit (y : (𝔸f)ˣ) (v : HOS) : Valued.v ((y : 𝔸f)
   have h1 : Valued.v (((y : 𝔸f) * ((y⁻¹ : (𝔸f)ˣ) : 𝔸f)) v) = 1 := by rw [Units.mul_inv]; exact map_one _
   rw [fa_mul_apply, map_mul, h, zero_mul] at h1
   exact zero_ne_one h1
-
-theorem apply_ne_zero_of_unit (y : (𝔸f)ˣ) (v : HOS) : (y : 𝔸f) v ≠ 0 := fun h =>
-  valued_ne_zero_of_unit F y v (by rw [h, map_zero])
 
 theorem mem_dilate_iff (y : (𝔸f)ˣ) (t : 𝔸f) : t ∈ dilate F y ↔ ∀ v, Valued.v (t v) ≤ Valued.v ((y : 𝔸f) v) := by
   rw [← SetLike.mem_coe, coe_dilate, Set.mem_smul_set]
@@ -1501,8 +1478,6 @@ def unifIdele (k : HOS →₀ ℕ) : (𝔸f)ˣ where
       by_contra h; exact hv (by rw [unifFun_of_notMem F k h, inv_one]; exact one_mem _)))
   val_inv := Subtype.ext (funext fun v => mul_inv_cancel₀ (zpow_ne_zero _ (unif_coe_ne_zero F v)))
   inv_val := Subtype.ext (funext fun v => inv_mul_cancel₀ (zpow_ne_zero _ (unif_coe_ne_zero F v)))
-
-theorem unifIdele_apply (k : HOS →₀ ℕ) (v : HOS) : ((unifIdele F k : (𝔸f)ˣ) : 𝔸f) v = unifFun F k v := rfl
 
 theorem valued_unifIdele (k : HOS →₀ ℕ) (v : HOS) : Valued.v (((unifIdele F k : (𝔸f)ˣ) : 𝔸f) v) = exp (k v : ℤ) :=
   valued_unifFun F k v
@@ -1697,11 +1672,6 @@ theorem normProd_single_add {a : HOS} {b : ℕ} {f : HOS →₀ ℕ} (ha : a ∉
   rw [hsupp, Finset.prod_insert ha, Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.notMem_support_iff.mp ha, add_zero]
   congr 1
   exact Finset.prod_congr rfl fun v hv => by rw [hva v hv]
-
-theorem one_le_normProd (k : HOS →₀ ℕ) : 1 ≤ normProd F k := by
-  rw [normProd, Finsupp.prod]
-  exact Finset.one_le_prod' fun v _ => Nat.one_le_pow _ _ (Nat.pos_of_ne_zero (by
-    rw [Ne, Ideal.absNorm_eq_zero_iff]; exact v.ne_bot))
 
 theorem normProd_le_relIndex (k : HOS →₀ ℕ) : normProd F k ≤ (intLattice F).relIndex (latt F k) := by
   induction k using Finsupp.induction with
@@ -1916,10 +1886,6 @@ theorem placeWeight_nonneg (w : InfinitePlace F) (r : ℝ) (y : w.Completion) : 
   Real.rpow_nonneg (zero_le_one.trans (le_max_left _ _)) _
 
 omit [NumberField F] in
-theorem placeWeight_le_one (w : InfinitePlace F) {r : ℝ} (hr : 0 ≤ r) (y : w.Completion) : placeWeight w r y ≤ 1 :=
-  Real.rpow_le_one_of_one_le_of_nonpos (le_max_left _ _) (neg_nonpos.mpr hr)
-
-omit [NumberField F] in
 theorem continuous_placeWeight (w : InfinitePlace F) (r : ℝ) : Continuous (placeWeight w r) :=
   (continuous_const.max continuous_norm).rpow_const fun _ => Or.inl (zero_lt_one.trans_le (le_max_left _ _)).ne'
 
@@ -2018,13 +1984,6 @@ theorem integrable_archWeight {b : ℝ} (hb : 1 < b) : Integrable (archWeight F 
   exact Integrable.fintype_prod_dep fun w => integrable_placeWeight w hb
 
 def archSlab : Set 𝔸 := slab F Set.univ (integralFiniteAdeles (𝓞 F) F)
-
-theorem mem_archSlab {u : 𝔸} : u ∈ archSlab F ↔ u.2 ∈ integralFiniteAdeles (𝓞 F) F := by
-  simp [archSlab, mem_slab]
-
-theorem isClosed_archSlab : IsClosed (archSlab F) := isClosed_slab F isClosed_univ (isClosed_integralFiniteAdeles F)
-
-theorem measurableSet_archSlab : MeasurableSet (archSlab F) := (isClosed_archSlab F).measurableSet
 
 theorem continuous_adeleFst : Continuous (fun u : 𝔸 => u.1 : 𝔸 → 𝔸∞) := continuous_fst
 
@@ -2296,39 +2255,6 @@ theorem ofReal_rpow_le_domG (a : ℝ) (u : 𝔸) :
   rw [← hterm]
   exact ENNReal.le_tsum k
 
-theorem continuous_unipotentGL2' : Continuous (fun u : 𝔸 => (unipotentGL2 u : AdelicGL2 (𝓞 F) F)) := by
-  have hval : Continuous (fun u : 𝔸 => ((unipotentGL2 u : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) 𝔸)) := by
-    refine continuous_matrix fun i j => ?_
-    simp only [unipotentGL2_coe]
-    fin_cases i <;> fin_cases j <;> simp <;> fun_prop
-  have hinv : ∀ u : 𝔸, ((unipotentGL2 u)⁻¹ : AdelicGL2 (𝓞 F) F) = unipotentGL2 (-u) := fun u =>
-    inv_eq_of_mul_eq_one_right (by rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero])
-  refine Units.continuous_iff.2 ⟨hval, ?_⟩
-  simp_rw [hinv]
-  exact hval.comp continuous_neg
-
-theorem integrable_weylIntegrand (α : (𝔸)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (hαΔ : ∀ x, ((α x : ℝˣ) : ℝ) = (distribHaarChar 𝔸 x : ℝ))
-    (μc νc : (𝔸)ˣ →* ℂˣ) (hμ : IsUnitaryChar (𝓞 F) F μc) (hν : IsUnitaryChar (𝓞 F) F νc) (s : ℂ) (hs : 1 / 2 < s.re)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : IsInducedSection (𝓞 F) F (etaFst μc α hα s) (etaSnd νc α hα s) φ) (hφc : Continuous φ)
-    (g : AdelicGL2 (𝓞 F) F) :
-    Integrable (fun u : 𝔸 => φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 u * g)) (adelicAddHaar (𝓞 F) F) := by
-  set a : ℝ := 2 * s.re + 1 with ha_def
-  have ha2 : 2 < a := by rw [ha_def]; linarith
-
-  have hcont : Continuous fun u : 𝔸 => φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 u * g) :=
-    hφc.comp ((continuous_const.mul (continuous_unipotentGL2' F)).mul continuous_const)
-  refine ⟨hcont.aestronglyMeasurable, ?_⟩
-
-  obtain ⟨B, hB0, hB⟩ := norm_apply_weyl_unipotent_le F α hα μc νc s φ hμ hν hφ hφc g
-  have hpt : ∀ u : 𝔸, ‖φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 u * g)‖ₑ ≤ ENNReal.ofReal B * domG F a u := fun u => by
-    rw [← ofReal_norm]
-    refine (ENNReal.ofReal_le_ofReal (hB u)).trans ?_
-    rw [ENNReal.ofReal_mul hB0, hαΔ]
-    exact mul_le_mul' le_rfl (ofReal_rpow_le_domG F a u)
-  refine lt_of_le_of_lt (lintegral_mono hpt) ?_
-  rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
-  exact ENNReal.mul_lt_top ENNReal.ofReal_lt_top (lintegral_domG_lt_top F ha2)
-
 end Asm
 p2m_reactivate "P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField.AdelicCountability P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.M4aS4 P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm.WeylIntegrable"
 
@@ -2337,24 +2263,6 @@ section Served
 open scoped NNReal
 
 attribute [local instance] NumberField.AdelicHaar.adeleBorel NumberField.AdelicHaar.borelSpace_adeleBorel
-
-theorem weylIntertwiningIntegrand_integrable_of_re_gt_half_impl
-    (F : Type) [Field F] [NumberField F] :
-    let α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ :=
-      ((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (distribHaarChar (AdeleRing (𝓞 F) F))).toHomUnits
-    ∀ (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-      (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
-      (_hμ : IsUnitaryChar (𝓞 F) F μ) (_hν : IsUnitaryChar (𝓞 F) F ν)
-      (s : ℂ) (_hs : 1 / 2 < s.re) (φ : AdelicGL2 (𝓞 F) F → ℂ)
-      (_hφ : IsInducedSection (𝓞 F) F (etaFst μ α hα s) (etaSnd ν α hα s) φ)
-      (_hφc : Continuous φ)
-      (g : AdelicGL2 (𝓞 F) F),
-    letI := adeleBorel (𝓞 F) F
-    Integrable (fun x : AdeleRing (𝓞 F) F =>
-      φ ((adelicWeyl (𝓞 F) F)⁻¹ * unipotentGL2 x * g)) (adelicAddHaar (𝓞 F) F) := by
-  intro α hα μ ν hμ hν s hs φ hφ hφc g
-  exact integrable_weylIntegrand F α hα (fun x => rfl) μ ν hμ hν s hs φ hφ hφc g
 
 end Served
 p2m_reactivate "P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField.AdelicCountability P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.M4aS4 P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm.WeylIntegrable"
@@ -2661,15 +2569,6 @@ theorem bruhatTransversal_norm_le_summable_uniform (α : (𝔸)ˣ →* ℝˣ) (h
   show _ ≤ B * _
   rw [← hαΔ]
   exact hB g hg (algebraMap F 𝔸 ξ)
-
-theorem bruhatTransversal_summand_norm_summable (α : (𝔸)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαΔ : ∀ x, ((α x : ℝˣ) : ℝ) = (distribHaarChar 𝔸 x : ℝ))
-    (μ ν : (𝔸)ˣ →* ℂˣ) (hμ : IsUnitaryChar (𝓞 F) F μ) (hν : IsUnitaryChar (𝓞 F) F ν) (s : ℂ) (hs : 1 / 2 < s.re)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) (hφ : IsInducedSection (𝓞 F) F (etaFst μ α hα s) (etaSnd ν α hα s) φ) (hφc : Continuous φ)
-    (g : AdelicGL2 (𝓞 F) F) :
-    Summable (fun ξ : F => ‖φ (adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F 𝔸 ξ) * g)‖) := by
-  obtain ⟨M, hM, hle⟩ := bruhatTransversal_norm_le_summable_uniform F α hα hαΔ μ ν hμ hν s hs φ hφ hφc isCompact_singleton
-  exact Summable.of_nonneg_of_le (fun ξ => norm_nonneg _) (fun ξ => hle g (Set.mem_singleton g) ξ) hM
 
 end Uniform
 p2m_reactivate "P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.NumberField.AdelicCountability P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.M4aS4 P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm P2MW.S_AutomorphicForm_continuous_bruhatTransversal_tsum_of_re_gt_half.AutomorphicForm.WeylIntegrable"

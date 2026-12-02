@@ -100,16 +100,8 @@ theorem finUnit_sndUnit {u : (AdeleRing (𝓞 K) K)ˣ} (hu : (u : AdeleRing (�
   show (1 : InfiniteAdeleRing K) = (u : AdeleRing (𝓞 K) K).1
   exact hu.symm
 
-theorem sndUnit_val (u : (AdeleRing (𝓞 K) K)ˣ) :
-    ((sndUnit K u : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) = (u : AdeleRing (𝓞 K) K).2 :=
-  rfl
-
 def unitAt (v : HeightOneSpectrum (𝓞 K)) : (FiniteAdeleRing (𝓞 K) K)ˣ →* (v.adicCompletion K)ˣ :=
   Units.map (finAdeleEval (𝓞 K) K v).toMonoidHom
-
-theorem coe_unitAt (v : HeightOneSpectrum (𝓞 K)) (y : (FiniteAdeleRing (𝓞 K) K)ˣ) :
-    ((unitAt K v y : (v.adicCompletion K)ˣ) : v.adicCompletion K) = (y : FiniteAdeleRing (𝓞 K) K) v :=
-  rfl
 
 theorem localChar_eq (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : HeightOneSpectrum (𝓞 K))
     (t : (v.adicCompletion K)ˣ) : localChar χ v t = χ (finUnit K (localUnit (𝓞 K) K v t)) := rfl

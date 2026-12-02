@@ -50,8 +50,6 @@ def sndK (z : Tw C) : K := z.2
 
 @[scoped simp] theorem fstA_mk (x : A) (k : K) : fstA (mk (C := C) x k) = x := rfl
 @[scoped simp] theorem sndK_mk (x : A) (k : K) : sndK (mk (C := C) x k) = k := rfl
-theorem mk_fstA_sndK (z : Tw C) : mk z.fstA z.sndK = z := rfl
-
 @[scoped ext] theorem ext {z w : Tw C} (h1 : z.fstA = w.fstA) (h2 : z.sndK = w.sndK) : z = w := Prod.ext h1 h2
 
 scoped instance : CommGroup (Tw C) where
@@ -97,7 +95,6 @@ scoped instance : CommGroup (Tw C) where
     · show z.sndK + w.sndK = w.sndK + z.sndK
       exact add_comm _ _
 
-theorem mul_def (z w : Tw C) : z * w = mk (z.fstA * w.fstA * C.c z.sndK w.sndK) (z.sndK + w.sndK) := rfl
 theorem one_def : (1 : Tw C) = mk (C.c 0 0)⁻¹ 0 := rfl
 @[scoped simp] theorem fstA_mul (z w : Tw C) : (z * w).fstA = z.fstA * w.fstA * C.c z.sndK w.sndK := rfl
 @[scoped simp] theorem sndK_mul (z w : Tw C) : (z * w).sndK = z.sndK + w.sndK := rfl

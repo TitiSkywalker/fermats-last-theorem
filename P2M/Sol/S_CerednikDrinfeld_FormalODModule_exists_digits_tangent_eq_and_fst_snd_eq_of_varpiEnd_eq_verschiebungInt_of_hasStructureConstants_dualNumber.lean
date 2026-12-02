@@ -43,41 +43,6 @@ theorem pow_char_sq_eq (δ : DualNumber κ) :
     δ ^ (p ^ 2) = algebraMap κ (DualNumber κ) (TrivSqZeroExt.fst δ ^ (p ^ 2)) := by
   rw [sq, pow_mul, pow_char_eq, TrivSqZeroExt.fst_pow, ← pow_mul]
 
-theorem fst_snd_eq_of_digit_relations
-    (a ν : ℕ → Fin 2 → κ) (hν0 : ∀ i, ν 0 i = 0) (i₀ i₁ : Fin 2) (δ₀ δ₁ : DualNumber κ)
-    (h1 : δ₀ ^ p * (algebraMap κ (DualNumber κ) (a 1 i₀) + ν 1 i₀ • DualNumber.eps) +
-        δ₁ * (algebraMap κ (DualNumber κ) (a 0 i₁) + ν 0 i₁ • DualNumber.eps) = δ₀)
-    (h2 : δ₀ ^ (p ^ 2) * (algebraMap κ (DualNumber κ) (a 2 i₀) + ν 2 i₀ • DualNumber.eps) +
-        δ₁ ^ p * (algebraMap κ (DualNumber κ) (a 1 i₁) + ν 1 i₁ • DualNumber.eps) = δ₁) :
-    a 0 i₁ ^ p * TrivSqZeroExt.fst δ₀ =
-        (a 0 i₁ ^ p * a 1 i₀ + a 0 i₁ * a 1 i₁) * TrivSqZeroExt.fst δ₀ ^ p +
-        (a 0 i₁ ^ (p + 1) * a 2 i₀ - a 0 i₁ * a 1 i₀ ^ p * a 1 i₁) * TrivSqZeroExt.fst δ₀ ^ (p ^ 2) ∧
-      a 0 i₁ ^ p * TrivSqZeroExt.snd δ₀ =
-        (a 0 i₁ ^ (p + 1) * ν 2 i₀ - a 0 i₁ * a 1 i₀ ^ p * ν 1 i₁) * TrivSqZeroExt.fst δ₀ ^ (p ^ 2) +
-        (a 0 i₁ ^ p * ν 1 i₀ + a 0 i₁ * ν 1 i₁) * TrivSqZeroExt.fst δ₀ ^ p := by
-  rw [pow_char_eq δ₀] at h1
-  rw [pow_char_sq_eq δ₀, pow_char_eq δ₁] at h2
-  have e1 := congrArg TrivSqZeroExt.fst h1
-  have e2 := congrArg TrivSqZeroExt.fst h2
-  have e3 := congrArg TrivSqZeroExt.snd h1
-  have e4 := congrArg TrivSqZeroExt.snd h2
-  simp only [TrivSqZeroExt.fst_add, TrivSqZeroExt.fst_mul, TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_mul,
-    TrivSqZeroExt.fst_smul, TrivSqZeroExt.snd_smul, DualNumber.fst_eps, DualNumber.snd_eps,
-    TrivSqZeroExt.algebraMap_eq_inl, TrivSqZeroExt.fst_inl, TrivSqZeroExt.snd_inl, smul_eq_mul,
-    MulOpposite.smul_eq_mul_unop, MulOpposite.unop_op, hν0, mul_zero, add_zero, zero_add,
-    mul_one, smul_zero] at e1 e2 e3 e4
-
-  have hf : a 0 i₁ ^ p * TrivSqZeroExt.fst δ₁ ^ p =
-      TrivSqZeroExt.fst δ₀ ^ p - a 1 i₀ ^ p * TrivSqZeroExt.fst δ₀ ^ (p ^ 2) := by
-    have : a 0 i₁ * TrivSqZeroExt.fst δ₁ = TrivSqZeroExt.fst δ₀ - a 1 i₀ * TrivSqZeroExt.fst δ₀ ^ p := by
-      linear_combination e1
-    have h := congrArg (· ^ p) this
-    simp only [mul_pow, sub_pow_char, ← pow_mul, ← sq] at h
-    linear_combination h
-  constructor
-  · linear_combination (-(a 0 i₁ ^ p)) * e1 + (-(a 0 i₁ ^ (p + 1))) * e2 + (a 0 i₁ * a 1 i₁) * hf
-  · linear_combination (-(a 0 i₁ ^ p)) * e3 + (-(a 0 i₁ ^ (p + 1))) * e4 + (a 0 i₁ * ν 1 i₁) * hf
-
 theorem fpr_algebra (p : ℕ) [Fact p.Prime] {κ : Type} [Field κ] [CharP κ p]
     (A10 A01 A20 A11 N10 N01 N20 N11 : κ) (hN01 : N01 = 0) (δ₀ δ₁ : DualNumber κ)
     (h3 : δ₀ ^ p * (algebraMap κ (DualNumber κ) A10 + N10 • DualNumber.eps) +
@@ -137,31 +102,11 @@ private theorem frobenius_teichmuller_aux₂ {R : Type} (x : MvPolynomial R ℤ)
   rw [WittVector.IsPoly.map (WittVector.frobenius_isPoly p), map_teichmuller, map_teichmuller, map_pow,
     frobenius_teichmuller_aux₁]
 
-theorem frobenius_teichmuller {S : Type} [CommRing S] (a : S) :
-    frobenius (teichmuller p a) = teichmuller p (a ^ p) := by
-  obtain ⟨x, rfl⟩ := MvPolynomial.counit_surjective S a
-  rw [← map_teichmuller, ← WittVector.IsPoly.map (WittVector.frobenius_isPoly p), frobenius_teichmuller_aux₂,
-    map_teichmuller, map_pow]
-
-theorem exists_natCast_eq_teichmuller_add_verschiebung {S : Type} [CommRing S] :
-    ∃ ε : WittVector p S, ((p : ℕ) : WittVector p S) = teichmuller p (p : S) + verschiebung ε := by
-  have h0 : (((p : ℕ) : WittVector p S) - teichmuller p (p : S)).coeff 0 = 0 := by
-    have := add_coeff_zero (teichmuller p (p : S)) (((p : ℕ) : WittVector p S) - teichmuller p (p : S))
-    rw [add_sub_cancel, teichmuller_coeff_zero, ← constantCoeff_apply, map_natCast] at this
-    exact left_eq_add.mp this
-  refine ⟨(((p : ℕ) : WittVector p S) - teichmuller p (p : S)).shift 1, ?_⟩
-  have := eq_iterate_verschiebung (x := ((p : ℕ) : WittVector p S) - teichmuller p (p : S)) (n := 1)
-    (by intro i hi; interval_cases i; exact h0)
-  rw [Function.iterate_one] at this
-  rw [← this, add_sub_cancel]
-
 end Witt
 
 section Datum
 
 variable {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] {jS : Zp2 p →+* S}
-
-theorem fin2_add_one_add_one : ∀ i : Fin 2, i + 1 + 1 = i := by decide
 
 theorem fin2_add_one_ne : ∀ i : Fin 2, i + 1 ≠ i := by decide
 
@@ -170,48 +115,6 @@ theorem sum_univ_fin2 {M : Type} [AddCommMonoid M] (l : Fin 2) (f : Fin 2 → M)
   fin_cases l
   · simp [Fin.sum_univ_two]
   · simp [Fin.sum_univ_two, add_comm]
-
-theorem isCompl_piece_succ (D : GradedCartierModuleData p S jS) (i : Fin 2) :
-    IsCompl (D.piece i) (D.piece (i + 1)) := by
-  fin_cases i
-  · exact D.isCompl_piece
-  · exact D.isCompl_piece.symm
-
-theorem exists_piece_decomp (D : GradedCartierModuleData p S jS) (i : Fin 2) (m : D.M) :
-    ∃ m₀ m₁ : D.M, m₀ ∈ D.piece i ∧ m₁ ∈ D.piece (i + 1) ∧ m = m₀ + m₁ := by
-  have hm : m ∈ D.piece i ⊔ D.piece (i + 1) := by
-    rw [(isCompl_piece_succ D i).sup_eq_top]; exact Submodule.mem_top
-  obtain ⟨m₀, h₀, m₁, h₁, h⟩ := Submodule.mem_sup.mp hm
-  exact ⟨m₀, m₁, h₀, h₁, h.symm⟩
-
-theorem eq_zero_of_mem_piece_of_mem_piece_succ (D : GradedCartierModuleData p S jS) (i : Fin 2) (m : D.M)
-    (h₀ : m ∈ D.piece i) (h₁ : m ∈ D.piece (i + 1)) : m = 0 :=
-  (Submodule.disjoint_def.mp (isCompl_piece_succ D i).disjoint) m h₀ h₁
-
-theorem exists_eq_teichmuller_smul_add_verschiebung (D : GradedCartierModuleData p S jS) {γ : Fin 2 → D.M}
-    (hγ : D.IsHomogeneousVBasis γ) (l : Fin 2) (m : D.M) (hm : m ∈ D.piece l) :
-    ∃ (c : S) (y : D.M), y ∈ D.piece (l + 1) ∧ m = teichmuller p c • γ l + D.verschiebung y := by
-  obtain ⟨⟨c, y⟩, hcy, -⟩ := hγ.2 m
-  obtain ⟨y₀, y₁, hy₀, hy₁, rfl⟩ := exists_piece_decomp D l y
-  simp only at hcy
-  rw [sum_univ_fin2 l, map_add] at hcy
-
-  have hA : teichmuller p (c (l + 1)) • γ (l + 1) + D.verschiebung y₀ ∈ D.piece (l + 1) :=
-    Submodule.add_mem _ (Submodule.smul_mem _ _ (hγ.1 (l + 1))) (D.verschiebung_mem l y₀ hy₀)
-  have hB : teichmuller p (c l) • γ l + D.verschiebung y₁ ∈ D.piece l := by
-    refine Submodule.add_mem _ (Submodule.smul_mem _ _ (hγ.1 l)) ?_
-    have := D.verschiebung_mem (l + 1) y₁ hy₁
-    rwa [fin2_add_one_add_one] at this
-  have hA' : teichmuller p (c (l + 1)) • γ (l + 1) + D.verschiebung y₀ ∈ D.piece l := by
-    have : teichmuller p (c (l + 1)) • γ (l + 1) + D.verschiebung y₀ =
-        m - (teichmuller p (c l) • γ l + D.verschiebung y₁) := by rw [hcy]; abel
-    rw [this]
-    exact Submodule.sub_mem _ hm hB
-  have hA0 := eq_zero_of_mem_piece_of_mem_piece_succ D l _ hA' hA
-  refine ⟨c l, y₁, hy₁, ?_⟩
-  calc m = (teichmuller p (c l) • γ l + D.verschiebung y₁) +
-        (teichmuller p (c (l + 1)) • γ (l + 1) + D.verschiebung y₀) := by rw [hcy]; abel
-    _ = teichmuller p (c l) • γ l + D.verschiebung y₁ := by rw [hA0, add_zero]
 
 theorem teichmuller_smul_add_verschiebung_inj (D : GradedCartierModuleData p S jS) {γ : Fin 2 → D.M}
     (hγ : D.IsHomogeneousVBasis γ) (l : Fin 2) {c c' : S} {y y' : D.M}
@@ -237,60 +140,6 @@ section More
 variable {p : ℕ} [Fact p.Prime] {S : Type} [CommRing S] {jS : Zp2 p →+* S}
 
 open WittVector
-
-theorem mem_piece_succ_of_verschiebung_mem (D : GradedCartierModuleData p S jS) {γ : Fin 2 → D.M}
-    (hγ : D.IsHomogeneousVBasis γ) (l : Fin 2) (y : D.M) (hy : D.verschiebung y ∈ D.piece l) :
-    y ∈ D.piece (l + 1) := by
-  obtain ⟨y₀, y₁, hy₀, hy₁, rfl⟩ := exists_piece_decomp D (l + 1) y
-
-  rw [fin2_add_one_add_one] at hy₁
-  have hV1 : D.verschiebung y₁ ∈ D.piece (l + 1) := D.verschiebung_mem l y₁ hy₁
-  have hV0 : D.verschiebung y₀ ∈ D.piece l := by
-    have := D.verschiebung_mem (l + 1) y₀ hy₀
-    rwa [fin2_add_one_add_one] at this
-  have hV1' : D.verschiebung y₁ ∈ D.piece l := by
-    have : D.verschiebung y₁ = D.verschiebung (y₀ + y₁) - D.verschiebung y₀ := by rw [map_add]; abel
-    rw [this]
-    exact Submodule.sub_mem _ hy hV0
-  have h0 : D.verschiebung y₁ = 0 := eq_zero_of_mem_piece_of_mem_piece_succ D l _ hV1' hV1
-  have hy1 : y₁ = 0 := hγ.verschiebung_injective (by rw [h0, map_zero])
-  rw [hy1, add_zero]
-  exact hy₀
-
-theorem exists_eq_teichmuller_add_verschiebung' (w : WittVector p S) :
-    ∃ w₁ : WittVector p S, w = teichmuller p (w.coeff 0) + verschiebung w₁ := by
-  have h0 : (w - teichmuller p (w.coeff 0)).coeff 0 = 0 := by
-    have h := add_coeff_zero (teichmuller p (w.coeff 0)) (w - teichmuller p (w.coeff 0))
-    rw [add_sub_cancel, teichmuller_coeff_zero] at h
-    exact left_eq_add.mp h
-  refine ⟨(w - teichmuller p (w.coeff 0)).shift 1, ?_⟩
-  have := eq_iterate_verschiebung (x := w - teichmuller p (w.coeff 0)) (n := 1)
-    (by intro i hi; interval_cases i; exact h0)
-  rw [Function.iterate_one] at this
-  rw [← this, add_sub_cancel]
-
-theorem eq_verschiebung_shift_of_coeff_zero (w : WittVector p S) (h : w.coeff 0 = 0) :
-    w = verschiebung (w.shift 1) ∧ (w.shift 1).coeff 0 = w.coeff 1 := by
-  refine ⟨?_, by rw [shift_coeff, add_zero]⟩
-  have := eq_iterate_verschiebung (x := w) (n := 1) (by intro i hi; interval_cases i; exact h)
-  rwa [Function.iterate_one] at this
-
-theorem smul_teichmuller_smul_add_verschiebung (D : GradedCartierModuleData p S jS) (w w₁ : WittVector p S)
-    (hw : w = teichmuller p (w.coeff 0) + verschiebung w₁) (k : S) (g y : D.M) :
-    w • (teichmuller p k • g + D.verschiebung y) =
-      teichmuller p (w.coeff 0 * k) • g +
-        D.verschiebung (WittVector.frobenius (teichmuller p (w.coeff 0)) • y +
-          w₁ • D.frobenius (teichmuller p k • g + D.verschiebung y)) := by
-  conv_lhs => rw [hw]
-  rw [add_smul, ← D.verschiebung_smul_frobenius, smul_add, smul_smul, ← map_mul, D.smul_verschiebung, map_add, map_add]
-  abel
-
-theorem coeff_one_teichmuller_add_mem_span (α β : S) :
-    (teichmuller p α + teichmuller p β - teichmuller p (α + β)).coeff 1 ∈ Ideal.span {α} := by
-  rw [← Ideal.Quotient.eq_zero_iff_mem, ← WittVector.map_coeff (Ideal.Quotient.mk (Ideal.span {α}))]
-  have hα : Ideal.Quotient.mk (Ideal.span {α}) α = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self α)
-  rw [map_sub, map_add, map_teichmuller, map_teichmuller, map_teichmuller, map_add, hα, teichmuller_zero, zero_add, zero_add,
-    sub_self, WittVector.zero_coeff]
 
 end More
 

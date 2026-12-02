@@ -105,22 +105,6 @@ theorem isPullback_resLE (V : Y.Opens) (V' : Y'.Opens) (hV' : V' ≤ g ⁻¹ᵁ 
 
 end Restrict
 
-theorem isDomain_and_isIntegrallyClosed_stalk {X : Scheme.{u}} [IsIntegral X]
-    (hnorm : ∀ U : X.Opens, IsAffineOpen U → IsIntegrallyClosed Γ(X, U)) (x : X) :
-    IsDomain (X.presheaf.stalk x) ∧ IsIntegrallyClosed (X.presheaf.stalk x) := by
-  obtain ⟨U, hU, hxU, -⟩ := (TopologicalSpace.Opens.isBasis_iff_nbhd.mp (Scheme.isBasis_affineOpens X)) (show x ∈ (⊤ : X.Opens) from trivial)
-  haveI : Nonempty U := ⟨⟨x, hxU⟩⟩
-  haveI : IsIntegrallyClosed Γ(X, U) := hnorm U hU
-  obtain ⟨y, rfl⟩ : ∃ y : U, (y : X) = x := ⟨⟨x, hxU⟩, rfl⟩
-  haveI := hU.isLocalization_stalk y
-  have hle : (hU.primeIdealOf y).asIdeal.primeCompl ≤ nonZeroDivisors Γ(X, U) :=
-    Ideal.primeCompl_le_nonZeroDivisors _
-  have h1 : IsDomain (X.presheaf.stalk (y : X)) :=
-    IsLocalization.isDomain_of_le_nonZeroDivisors (M := (hU.primeIdealOf y).asIdeal.primeCompl) _ hle
-  have h2 : IsIntegrallyClosed (X.presheaf.stalk (y : X)) :=
-    isIntegrallyClosed_of_isLocalization (X.presheaf.stalk (y : X)) _ hle
-  exact ⟨h1, h2⟩
-
 end AlgebraicGeometry.ZeroSectionTriv
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullback_zeroSection_norm_pullback_poincare_iso_unit_of_mem_of_ringKrullDim_le_one.AlgebraicGeometry P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullback_zeroSection_norm_pullback_poincare_iso_unit_of_mem_of_ringKrullDim_le_one.AlgebraicGeometry.ZeroSectionTriv"
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RepresentsRelSubPic_nonempty_pullback_zeroSection_norm_pullback_poincare_iso_unit_of_mem_of_ringKrullDim_le_one.AlgebraicGeometry"

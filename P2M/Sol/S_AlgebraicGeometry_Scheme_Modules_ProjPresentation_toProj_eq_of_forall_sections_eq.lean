@@ -46,23 +46,12 @@ namespace IsFrameOn
 
 variable {s t : Γ(M, ⊤)} {V W : X.Opens}
 
-theorem mono (h : IsFrameOn M s V) (hWV : W ≤ V) : IsFrameOn M s W :=
-  fun V' hV' => h V' (hV'.trans hWV)
-
 theorem bijective (h : IsFrameOn M s V) :
     Function.Bijective fun g : Γ(X, V) => g • resTop M s V := h V le_rfl
 
 theorem injective (h : IsFrameOn M s V) {g g' : Γ(X, V)}
     (hg : g • resTop M s V = g' • resTop M s V) : g = g' :=
   h.bijective.1 hg
-
-theorem isUnit_of_eq_smul (hs : IsFrameOn M s V) (ht : IsFrameOn M t V) (g : Γ(X, V))
-    (hg : resTop M t V = g • resTop M s V) : IsUnit g := by
-  obtain ⟨g', hg'⟩ := ht.bijective.2 (resTop M s V)
-  simp only at hg'
-  rw [hg, ← mul_smul] at hg'
-  have h1 : g' * g = 1 := hs.injective (hg'.trans (one_smul _ _).symm)
-  exact isUnit_iff_exists_inv'.mpr ⟨g', h1⟩
 
 end IsFrameOn
 
@@ -78,18 +67,6 @@ local notation "ℙ" => Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)
 def algR (V : X.Opens) : R →+* Γ(X, V) :=
   ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op).hom
 
-theorem map_algR {V W : X.Opens} (ι : W ⟶ V) (r : R) :
-    X.presheaf.map ι.op (algR f V r) = algR f W r := by
-  change ((((Scheme.ΓSpecIso (.of R)).inv ≫ f.appTop ≫ X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op) ≫
-    X.presheaf.map ι.op).hom r) = _
-  simp only [algR, Category.assoc, ← Functor.map_comp, ← op_comp]
-  rfl
-
-theorem algR_top (r : R) : algR f ⊤ r = f.appTop ((Scheme.ΓSpecIso (.of R)).inv r) := by
-  simp only [algR, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  have : (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)) = 𝟙 _ := rfl
-  rw [this, op_id, X.presheaf.map_id]; rfl
-
 section ChartDefs
 variable (t : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R)) (i : Fin (N + 1))
   (V : X.Opens) (hle : V ≤ t ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i))
@@ -98,17 +75,10 @@ def chartRing (t : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R
     (V : X.Opens) (hle : V ≤ t ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i)) : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R) →+* Γ(X, V) :=
   (Proj.awayToSection 𝒜 (MvPolynomial.X i) ≫ t.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X i)) V hle).hom
 
-theorem chartRing_apply (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R)) :
-    chartRing t i V hle z = t.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X i)) V hle (Proj.awayToSection 𝒜 (MvPolynomial.X i) z) := rfl
-
 theorem map_app_awayToSection (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R)) :
     X.presheaf.map (homOfLE hle).op (t.app (Proj.basicOpen 𝒜 (MvPolynomial.X i)) (Proj.awayToSection 𝒜 (MvPolynomial.X i) z))
       = chartRing t i V hle z := by
   rw [← ConcreteCategory.comp_apply, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map]; rfl
-
-theorem map_chartRing {W : X.Opens} (h : W ≤ V) (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R)) :
-    X.presheaf.map (homOfLE h).op (chartRing t i V hle z) = chartRing t i W (h.trans hle) z := by
-  rw [chartRing_apply, ← ConcreteCategory.comp_apply, Scheme.Hom.appLE_map t hle (homOfLE h).op]; rfl
 
 include hle in
 

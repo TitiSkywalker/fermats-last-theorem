@@ -18,21 +18,6 @@ namespace LaurentAux
 
 variable {k : Type*} [Field k]
 
-theorem exists_toLaurent_of_support_nonneg (f : k[T;T⁻¹]) (hf : ∀ n ∈ f.coeff.support, 0 ≤ n) :
-    ∃ P : k[X], toLaurent P = f := by
-  induction f using AddMonoidAlgebra.induction with
-  | zero => exact ⟨0, map_zero _⟩
-  | single_add n r g hn hr ih =>
-    have hsupp : (AddMonoidAlgebra.single n r + g).coeff.support = insert n g.coeff.support := by
-      rw [AddMonoidAlgebra.coeff_add, AddMonoidAlgebra.coeff_single, Finsupp.support_add_eq,
-        Finsupp.support_single_ne_zero _ hr, Finset.singleton_union]
-      rw [Finsupp.support_single_ne_zero _ hr, Finset.disjoint_singleton_left]; exact hn
-    have hn0 : 0 ≤ n := hf n (by rw [hsupp]; exact Finset.mem_insert_self _ _)
-    obtain ⟨P, hP⟩ := ih (fun m hm => hf m (by rw [hsupp]; exact Finset.mem_insert_of_mem hm))
-    refine ⟨Polynomial.C r * X ^ n.toNat + P, ?_⟩
-    rw [map_add, hP, Polynomial.toLaurent_C_mul_X_pow, Int.toNat_of_nonneg hn0]
-    exact congrArg (· + g) (single_eq_C_mul_T r n).symm
-
 theorem exists_eq_C_mul_T_of_isUnit {f : k[T;T⁻¹]} (hf : IsUnit f) :
     ∃ (c : k) (d : ℤ), c ≠ 0 ∧ f = LaurentPolynomial.C c * T d := by
   obtain ⟨g, hg⟩ := hf.exists_right_inv
@@ -118,9 +103,6 @@ noncomputable def e01 : ↥(gluedLinesM01 k a b lam) ≃ₗ[↥(gluedLinesOverla
   right_inv g := by
     apply Subtype.ext
     simp only [smul_smul, Units.mul_inv, one_smul, Prod.mk.eta]
-
-theorem e01_apply_coe (f : ↥(gluedLinesM01 k a b lam)) :
-    ((e01 a b c hc f : ↥(gluedLinesOverlap k a b)) : k[T;T⁻¹] × k[T;T⁻¹]) = (f.1.1, (c : k) • f.1.2) := rfl
 
 noncomputable def e0 : ↥(gluedLinesM0 k a b lam) ≃ₗ[↥(gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k))]
     ↥(gluedLinesOverlap k a b ⊓ (polyPart k).prod (polyPart k)) where

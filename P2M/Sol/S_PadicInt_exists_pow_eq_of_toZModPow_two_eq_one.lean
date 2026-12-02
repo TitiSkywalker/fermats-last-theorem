@@ -18,11 +18,6 @@ theorem exists_one_add_pow_eq_cubic {R : Type*} [CommRing R] (x : R) (n : ℕ) :
     push_cast
     ring
 
-theorem exists_one_add_pow_eq_quadratic {R : Type*} [CommRing R] (x : R) (n : ℕ) :
-    ∃ c : R, (1 + x) ^ n = 1 + n * x + x ^ 2 * c := by
-  obtain ⟨d, hd⟩ := exists_one_add_pow_eq_cubic x n
-  exact ⟨(n.choose 2 : R) + x * d, by rw [hd]; ring⟩
-
 end Ws26U4
 
 namespace Ws26U4
@@ -49,14 +44,6 @@ theorem norm_eq_one_of_toZMod_ne_zero {z : ℤ_[p]} (hz : toZMod z ≠ 0) : ‖z
 theorem norm_eq_one_of_toZMod_eq_one {z : ℤ_[p]} (hz : toZMod z = 1) : ‖z‖ = 1 :=
   norm_eq_one_of_toZMod_ne_zero (by rw [hz]; exact one_ne_zero)
 
-theorem exists_eq_one_add_prime_mul_of_toZMod_eq_one {z : ℤ_[p]} (hz : toZMod z = 1) :
-    ∃ b : ℤ_[p], z = 1 + p * b := by
-  have hker : z - 1 ∈ RingHom.ker (toZMod (p := p)) := by
-    rw [RingHom.mem_ker, map_sub, hz, map_one, sub_self]
-  rw [ker_toZMod, maximalIdeal_eq_span_p, Ideal.mem_span_singleton] at hker
-  obtain ⟨b, hb⟩ := hker
-  exact ⟨b, by rw [← hb]; ring⟩
-
 theorem exists_eq_one_add_prime_sq_mul_of_toZModPow_two_eq_one {u : ℤ_[p]}
     (hu : toZModPow 2 u = 1) : ∃ b : ℤ_[p], u = 1 + (p : ℤ_[p]) ^ 2 * b := by
   have hker : u - 1 ∈ RingHom.ker (toZModPow (p := p) 2) := by
@@ -64,15 +51,6 @@ theorem exists_eq_one_add_prime_sq_mul_of_toZModPow_two_eq_one {u : ℤ_[p]}
   rw [ker_toZModPow, Ideal.mem_span_singleton] at hker
   obtain ⟨b, hb⟩ := hker
   exact ⟨b, by rw [← hb]; ring⟩
-
-theorem toZMod_one_add_prime : toZMod (1 + p : ℤ_[p]) = 1 := by
-  rw [map_add, map_one, toZMod_natCast_self, add_zero]
-
-theorem toZModPow_two_one_add_prime_pow (j : ℕ) :
-    toZModPow 2 ((1 + p : ℤ_[p]) ^ j) = 1 + (j : ZMod (p ^ 2)) * p := by
-  obtain ⟨c, hc⟩ := exists_one_add_pow_eq_quadratic (p : ℤ_[p]) j
-  rw [hc, map_add, map_add, map_mul, map_one, map_mul, map_natCast, map_natCast,
-    toZModPow_natCast_self_pow, zero_mul, add_zero]
 
 end IntBasic
 

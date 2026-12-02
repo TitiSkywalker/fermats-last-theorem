@@ -33,29 +33,6 @@ def emb (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
     GL (Fin 2) (v.adicCompletion K) →* AdelicGL2 (𝓞 K) K :=
   (finEmbed (𝓞 K) K).comp (localEmbed (𝓞 K) K v)
 
-theorem emb_apply (v : HeightOneSpectrum (𝓞 K)) (y : GL (Fin 2) (v.adicCompletion K)) :
-    emb K v y = finEmbed (𝓞 K) K (localEmbed (𝓞 K) K v y) := rfl
-
-theorem eq_of_glArch_eq_of_glFin_eq {x y : AdelicGL2 (𝓞 K) K}
-    (h₁ : glArch (𝓞 K) K x = glArch (𝓞 K) K y) (h₂ : glFin (𝓞 K) K x = glFin (𝓞 K) K y) : x = y := by
-  apply Units.ext
-  apply Matrix.ext
-  intro i j
-  have h₁' := congrArg
-    (fun m : GL (Fin 2) (InfiniteAdeleRing K) => (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) i j) h₁
-  have h₂' := congrArg
-    (fun m : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K) =>
-      (m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) h₂
-  exact Prod.ext h₁' h₂'
-
-theorem eq_of_forall_finComponent_eq (a b : GL (Fin 2) (FiniteAdeleRing (𝓞 K) K))
-    (h : ∀ w : HeightOneSpectrum (𝓞 K), finComponent (𝓞 K) K w a = finComponent (𝓞 K) K w b) :
-    a = b := by
-  apply Units.ext
-  ext i j w : 2
-  exact congrArg
-    (fun m : GL (Fin 2) (w.adicCompletion K) => (m : Matrix (Fin 2) (Fin 2) (w.adicCompletion K)) i j) (h w)
-
 theorem localAt_def (v : HeightOneSpectrum (𝓞 K)) (h : AdelicGL2 (𝓞 K) K) :
     localAt K v h = finComponent (𝓞 K) K v (glFin (𝓞 K) K h) := rfl
 
@@ -64,59 +41,6 @@ theorem glArch_emb (v : HeightOneSpectrum (𝓞 K)) (y : GL (Fin 2) (v.adicCompl
 
 theorem glFin_emb (v : HeightOneSpectrum (𝓞 K)) (y : GL (Fin 2) (v.adicCompletion K)) :
     glFin (𝓞 K) K (emb K v y) = localEmbed (𝓞 K) K v y := glFin_finEmbed _ _ _
-
-theorem localAt_emb_self (v : HeightOneSpectrum (𝓞 K)) (y : GL (Fin 2) (v.adicCompletion K)) :
-    localAt K v (emb K v y) = y := by
-  rw [localAt_def, glFin_emb, finComponent_localEmbed_self]
-
-theorem localAt_emb_of_ne {v w : HeightOneSpectrum (𝓞 K)} (hw : w ≠ v)
-    (y : GL (Fin 2) (v.adicCompletion K)) : localAt K w (emb K v y) = 1 := by
-  rw [localAt_def, glFin_emb, finComponent_localEmbed_of_ne (𝓞 K) K v y hw]
-
-theorem emb_mul_comm {v : HeightOneSpectrum (𝓞 K)} {h : AdelicGL2 (𝓞 K) K}
-    (hv : localAt K v h = 1) (y : GL (Fin 2) (v.adicCompletion K)) :
-    emb K v y * h = h * emb K v y := by
-  rw [localAt_def] at hv
-  apply eq_of_glArch_eq_of_glFin_eq
-  · simp only [map_mul, glArch_emb, one_mul, mul_one]
-  · simp only [map_mul, glFin_emb]
-    apply eq_of_forall_finComponent_eq
-    intro w
-    by_cases hw : w = v
-    · subst hw
-      simp only [map_mul, finComponent_localEmbed_self, hv, one_mul, mul_one]
-    · simp only [map_mul, finComponent_localEmbed_of_ne (𝓞 K) K v y hw, one_mul, mul_one]
-
-def away (v : HeightOneSpectrum (𝓞 K)) (g : AdelicGL2 (𝓞 K) K) : AdelicGL2 (𝓞 K) K :=
-  (emb K v (localAt K v g))⁻¹ * g
-
-theorem emb_localAt_mul_away (v : HeightOneSpectrum (𝓞 K)) (g : AdelicGL2 (𝓞 K) K) :
-    emb K v (localAt K v g) * away v g = g :=
-  mul_inv_cancel_left _ _
-
-theorem localAt_away (v : HeightOneSpectrum (𝓞 K)) (g : AdelicGL2 (𝓞 K) K) :
-    localAt K v (away v g) = 1 := by
-  rw [away, map_mul, map_inv, localAt_emb_self, inv_mul_cancel]
-
-theorem away_mul_emb_localAt (v : HeightOneSpectrum (𝓞 K)) (g : AdelicGL2 (𝓞 K) K) :
-    away v g * emb K v (localAt K v g) = g := by
-  rw [← emb_mul_comm (localAt_away v g), emb_localAt_mul_away]
-
-theorem localAt_emb_mul_of_ne {v w : HeightOneSpectrum (𝓞 K)} (hw : w ≠ v)
-    (y : GL (Fin 2) (v.adicCompletion K)) (h : AdelicGL2 (𝓞 K) K) :
-    localAt K w (emb K v y * h) = localAt K w h := by
-  rw [map_mul, localAt_emb_of_ne hw, one_mul]
-
-theorem mem_localIntegralSet_of_mem_integralSubgroup {v : HeightOneSpectrum (𝓞 K)}
-    {u : GL (Fin 2) (v.adicCompletion K)}
-    (hu : u ∈ integralSubgroup (v.adicCompletionIntegers K) (v.adicCompletion K)) :
-    u ∈ localIntegralSet K v := by
-  obtain ⟨y, rfl⟩ := hu
-  refine (mem_localIntegralSet K v).2 ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Matrix.GeneralLinearGroup.map_apply]
-    exact SetLike.coe_mem _
-  · rw [← map_inv, Matrix.GeneralLinearGroup.map_apply]
-    exact SetLike.coe_mem _
 
 theorem emb_apply_fst (v : HeightOneSpectrum (𝓞 K)) (y : GL (Fin 2) (v.adicCompletion K)) (i j : Fin 2) :
     (((emb K v y : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).1 =
@@ -156,9 +80,6 @@ theorem idl_snd_of_ne (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)
 theorem localChar_eq_idl (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : HeightOneSpectrum (𝓞 K))
     (t : (v.adicCompletion K)ˣ) : TateGlobal.localChar χ v t = χ (idl K v t) := rfl
 
-theorem idl_one (v : HeightOneSpectrum (𝓞 K)) : idl K v 1 = 1 := by
-  rw [idl, map_one, map_one]
-
 section CosetSystem
 
 variable {G : Type*} [Group G] {U : Subgroup G} {g₀ : G}
@@ -186,25 +107,6 @@ theorem cosetSum_eq_of_isHeckeCosetSystem {ι₀ ι₁ : Type*} [Fintype ι₀] 
   have hu : (reps₀ i)⁻¹ * reps₁ (e i) ∈ U := QuotientGroup.eq.1 (he i)
   have eq : reps₁ (e i) = reps₀ i * ((reps₀ i)⁻¹ * reps₁ (e i)) := by group
   rw [eq, hFU _ _ hu]
-
-theorem isHeckeCosetSystem_mul_left {ι : Type*} {reps : ι → G}
-    (hsys : HeckeIntegralSeam.IsHeckeCosetSystem U g₀ reps) {k : G} (hk : k ∈ U) :
-    HeckeIntegralSeam.IsHeckeCosetSystem U g₀ (fun i => k * reps i) := by
-  constructor
-  · intro i
-    exact HeckePair.mul_mem_doubleCoset (hsys.mem_doubleCoset i) hk
-  · intro x hx
-    obtain ⟨i, hi⟩ := hsys.covers (k⁻¹ * x) (HeckePair.mul_mem_doubleCoset hx (U.inv_mem hk))
-    have h : x⁻¹ * (k * reps i) ∈ U := by
-      rw [show x⁻¹ * (k * reps i) = (k⁻¹ * x)⁻¹ * reps i by group]
-      exact QuotientGroup.eq.mp hi
-    exact ⟨i, QuotientGroup.eq.mpr h⟩
-  · intro i j hij
-    have h : (QuotientGroup.mk (k * reps i) : G ⧸ U) = QuotientGroup.mk (k * reps j) := hij
-    have h' : (reps i)⁻¹ * reps j ∈ U := by
-      rw [show (reps i)⁻¹ * reps j = (k * reps i)⁻¹ * (k * reps j) by group]
-      exact QuotientGroup.eq.mp h
-    exact hsys.mk_injective (QuotientGroup.eq.mpr h')
 
 end CosetSystem
 

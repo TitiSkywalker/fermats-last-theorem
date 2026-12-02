@@ -12,11 +12,3 @@ set_option maxHeartbeats 800000
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization ModularCurve.MultCovering
 
-theorem ModularCurve.MultCovering.infChart_residue_eq_modularRedLocHom {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A)
-    (f : ↥(modularFunctionFieldBar (1 * p)))
-    (hf : (f : LaurentSeries (AlgebraicClosure ℚ)) ∈ CharPReduction.modularLocalized (1 * p) A.toSubring (IsLocalRing.residue ↥A)) :
-    ∃ h : f ∈ (infChart Γ).integers,
-      (((infChart Γ).residue ⟨f, h⟩ : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) :
-          LaurentSeries (IsLocalRing.ResidueField ↥A)) =
-        CharPReduction.modularRedLocHom (1 * p) A.toSubring (IsLocalRing.residue ↥A) ⟨_, hf⟩ := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_infChart_residue_eq_modularRedLocHom.solution

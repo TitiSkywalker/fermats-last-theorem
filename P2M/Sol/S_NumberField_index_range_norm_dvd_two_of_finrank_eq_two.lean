@@ -27,11 +27,6 @@ theorem smul_tmul_right (s : F) (l : L) (t : F) : s • (l ⊗ₜ[K] t) = l ⊗�
   rw [TensorProduct.RightActions.smul_def, TensorProduct.comm_tmul, TensorProduct.smul_tmul',
     smul_eq_mul, TensorProduct.comm_symm_tmul]
 
-theorem algebraMap_right_apply (s : F) : algebraMap F (L ⊗[K] F) s = 1 ⊗ₜ[K] s := rfl
-
-theorem tmul_one_eq_smul_one (l : L) (s : F) : l ⊗ₜ[K] s = s • (l ⊗ₜ[K] (1 : F)) := by
-  rw [smul_tmul_right, mul_one]
-
 theorem smul_tmul_one (k : K) (l : L) :
     (k • l) ⊗ₜ[K] (1 : F) = (algebraMap K F k) • (l ⊗ₜ[K] (1 : F)) := by
   rw [smul_tmul_right, mul_one, Algebra.algebraMap_eq_smul_one, ← TensorProduct.smul_tmul]

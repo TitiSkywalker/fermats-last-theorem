@@ -69,13 +69,6 @@ theorem ringKrullDim_tensorProduct_le_one
     _ = 1 := by
       rw [Polynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field]; rfl
 
-theorem ringKrullDim_stalk_le_of_isOpenImmersion {X : Scheme.{u}} (S : CommRingCat.{u})
-    (g : Spec S ⟶ X) [IsOpenImmersion g] (y : Spec S) :
-    ringKrullDim (X.presheaf.stalk (g.base y)) ≤ ringKrullDim S := by
-  rw [← AlgebraicGeometry.IsOpenImmersion.ringKrullDim_stalk_eq g y]
-  refine (AlgebraicGeometry.IsAffineOpen.ringKrullDim_stalk_le (isAffineOpen_top (Spec S)) y trivial).trans ?_
-  exact (ringKrullDim_eq_of_ringEquiv (Scheme.ΓSpecIso S).commRingCatIsoToRingEquiv).le
-
 theorem ringKrullDim_stalk_pullback_comp_le {X : Scheme.{u}} (R B k : Type u) [CommRing R] [CommRing B] [CommRing k]
     [Algebra R B] [Algebra R k] (ι : Spec (CommRingCat.of B) ⟶ X) (f : X ⟶ Spec (CommRingCat.of R))
     (hι : ι ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R B)))

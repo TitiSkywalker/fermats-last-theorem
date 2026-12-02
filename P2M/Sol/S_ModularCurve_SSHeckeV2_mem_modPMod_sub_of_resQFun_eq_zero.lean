@@ -81,36 +81,6 @@ theorem placeRamificationJ_pos {x : Place K ↥(modularFunctionFieldC K N)} (haf
   have h2 := natCast_placeRamificationJ haff
   omega
 
-theorem placeWidth_pos {q : ℕ} [Fact q.Prime] [CharP K q] (hq5 : 5 ≤ q) (hqN : ¬ q ∣ N)
-    {x : Place K ↥(modularFunctionFieldC K N)} (haff : IsAffineGeomPlace K N x) : 0 < placeWidth N x := by
-  have he := placeRamificationJ_pos haff
-  have hdvd := placeRamificationJ_dvd_jWidth_of_ord_pos (q := q) (N := N) (K := K) hq5 hqN he
-  unfold placeWidth
-  exact Nat.div_pos (Nat.le_of_dvd (jWidth_pos _) hdvd) he
-
-theorem evalAt_add_of_mem (x : Place K ↥(modularFunctionFieldC K N)) {f g : ↥(modularFunctionFieldC K N)}
-    (hf : f ∈ x.toValuationSubring) (hg : g ∈ x.toValuationSubring) :
-    x.evalAt (f + g) = x.evalAt f + x.evalAt g := by
-  have hrat := isRational K N x
-  apply x.algebraMap_residueField_injective
-  rw [map_add, x.algebraMap_evalAt hrat (add_mem hf hg), x.algebraMap_evalAt hrat hf, x.algebraMap_evalAt hrat hg,
-    ← map_add]
-  rfl
-
-theorem evalAt_smul_of_mem (x : Place K ↥(modularFunctionFieldC K N)) (c : K) {f : ↥(modularFunctionFieldC K N)}
-    (hf : f ∈ x.toValuationSubring) :
-    x.evalAt (c • f) = c * x.evalAt f := by
-  have hrat := isRational K N x
-  have hcf : c • f ∈ x.toValuationSubring := by
-    rw [Algebra.smul_def]; exact mul_mem (x.algebraMap_mem' c) hf
-  apply x.algebraMap_residueField_injective
-  rw [map_mul, x.algebraMap_evalAt hrat hcf, x.algebraMap_evalAt hrat hf]
-  have : (⟨c • f, hcf⟩ : x.toValuationSubring) = algebraMap K x.toValuationSubring c * ⟨f, hf⟩ := by
-    apply Subtype.ext
-    simp [Algebra.smul_def]
-  rw [this, map_mul]
-  congr 1
-
 end Places
 
 section Bridge
@@ -158,73 +128,12 @@ theorem eps_spec (m : ℕ) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod 
   refine ⟨hε, ?_⟩
   rw [P_unique K N hε hGP]; exact hGf
 
-include p hN in
-omit [IsAlgClosed K] [DecidableEq K] in
-theorem eps_add (m : ℕ) (φ ψ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K)
-    (hψ : ψ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
-    Classical.epsilon (P K N (2 * (m : ℤ)) (φ + ψ))
-      = Classical.epsilon (P K N (2 * (m : ℤ)) φ) + Classical.epsilon (P K N (2 * (m : ℤ)) ψ) := by
-  have h1 := (eps_spec p K N hN m φ hφ).1
-  have h2 := (eps_spec p K N hN m ψ hψ).1
-  have h12 := (eps_spec p K N hN m (φ + ψ) (add_mem hφ hψ)).1
-  refine P_unique K N h12 ?_
-  unfold P at h1 h2 ⊢
-  rw [IntermediateField.coe_add, h1, h2, map_add, add_mul]
-
-include p hN in
-omit [IsAlgClosed K] [DecidableEq K] in
-theorem eps_smul (m : ℕ) (c : K) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
-    Classical.epsilon (P K N (2 * (m : ℤ)) (c • φ)) = c • Classical.epsilon (P K N (2 * (m : ℤ)) φ) := by
-  have h1 := (eps_spec p K N hN m φ hφ).1
-  have h12 := (eps_spec p K N hN m (c • φ) (Submodule.smul_mem _ c hφ)).1
-  refine P_unique K N h12 ?_
-  unfold P at h1 ⊢
-  rw [IntermediateField.coe_smul, h1, show c • φ = PowerSeries.C c * φ by rw [PowerSeries.smul_eq_C_mul], map_mul,
-    HahnSeries.ofPowerSeries_C, Algebra.smul_def, HahnSeries.algebraMap_apply',
-    show algebraMap K (PowerSeries K) c = PowerSeries.C c by simp, HahnSeries.ofPowerSeries_C, mul_assoc]
-
 end Bridge
 
 section Floor
 
 variable (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K]
   (N : ℕ) [NeZero N] (hN : (N : K) ≠ 0)
-
-include hN in
-theorem mul_unif_zpow_mem (m : ℕ) (x : SSIndex p N K hp5 (2 * (m : ℤ))) (G : ↥(modularFunctionFieldC K N))
-    (hG : IsModPFormFn K m (G : LaurentSeries K)) :
-    unif N K x.1 ^ (poleOrder p N K hp5 (2 * (m : ℤ)) x) * G ∈ x.1.toValuationSubring := by
-  rcases eq_or_ne G 0 with rfl | hG0
-  · rw [mul_zero]; exact zero_mem _
-  obtain ⟨hss, -, -, hdvd, -⟩ := x.2
-  have haff : IsAffineGeomPlace K N x.1 := hss.2.1
-  have hpN := not_dvd p K N hN
-  have hst := (stackOrd_nonneg_and_le_ord_of_isModPFormFn p hp5 N hpN K m G hG0 hG).1 x.1 haff
-  have hu : 0 < placeWidth N x.1 := placeWidth_pos (q := p) hp5 hpN haff
-  unfold stackOrd at hst
-  obtain ⟨t, ht⟩ := hdvd
-
-  set W : ℤ := (jWidth (x.1.evalAt (jGeomGen K N)) : ℤ) with hW
-  set u : ℤ := (placeWidth N x.1 : ℤ) with hu'
-  have hu0 : (0 : ℤ) < u := by rw [hu']; exact_mod_cast hu
-  have hm2 : (2 * (m : ℤ)) / 2 = (m : ℤ) := by omega
-  have ht' : (m : ℤ) = u * t := by linarith
-  have ha0 : (2 * (m : ℤ)) / 2 * (W - 1) / u = t * (W - 1) := by
-    rw [show (2 * (m : ℤ)) / 2 * (W - 1) = u * (t * (W - 1)) by rw [hm2, ht']; ring]
-    exact Int.mul_ediv_cancel_left _ hu0.ne'
-  have ha : poleOrder p N K hp5 (2 * (m : ℤ)) x = t * (W - 1) := by
-    unfold poleOrder; exact ha0
-
-  have h3 : (m : ℤ) * (W - 1) = u * (t * (W - 1)) := by rw [ht']; ring
-  have hord : -(t * (W - 1)) ≤ x.1.ord G := by
-    have : u * (-(t * (W - 1))) ≤ u * x.1.ord G := by linarith
-    exact le_of_mul_le_mul_left this hu0
-
-  have hπ0 : unif N K x.1 ≠ 0 := fun h => by
-    have := ord_unif K N x.1; rw [h, Place.ord_zero] at this; exact zero_ne_one this
-  apply (x.1.mem_iff_ord_nonneg (mul_ne_zero (zpow_ne_zero _ hπ0) hG0)).2
-  rw [x.1.ord_mul (zpow_ne_zero _ hπ0) hG0, x.1.ord_zpow, ord_unif, mul_one, ha]
-  omega
 
 end Floor
 

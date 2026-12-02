@@ -16,12 +16,6 @@ namespace ActLinear
 variable {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) (L : RelativeGroupLaw S f) (𝓛 : A.Modules)
   {R : Type} [CommRing R] (t : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S))
 
-theorem act_add (θ : ThetaPt f L 𝓛 t) (s s' : Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)) :
-    θ.act (s + s') = θ.act s + θ.act s' := by
-  show θ.iso.hom.app _ (Scheme.Modules.pullbackLocalSection _ (s + s')) =
-    θ.iso.hom.app _ (Scheme.Modules.pullbackLocalSection _ s) + θ.iso.hom.app _ (Scheme.Modules.pullbackLocalSection _ s')
-  rw [Scheme.Modules.pullbackLocalSection_add, map_add]
-
 theorem translate_app_baseScalar (x : SchemeHomOver t f) (r : R) :
     (translate f L t x).app ⊤ (baseScalar f t r) = baseScalar f t r := by
   unfold baseScalar

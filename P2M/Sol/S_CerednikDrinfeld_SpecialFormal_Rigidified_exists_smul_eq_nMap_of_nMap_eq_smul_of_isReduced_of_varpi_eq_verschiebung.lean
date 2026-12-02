@@ -136,39 +136,6 @@ theorem mem_piece_of_verschiebung_mem (hV : Function.Injective D.verschiebung) (
   rw [this, add_zero]
   exact hg₁
 
-theorem exists_eq_teichmuller_smul_add_verschiebung' {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ)
-    (i : Fin 2) (x : D.M) (hx : x ∈ D.piece i) :
-    ∃ (c : B) (m : D.M), m ∈ D.piece (i + 1) ∧ x = WittVector.teichmuller p c • γ i + D.verschiebung m := by
-  obtain ⟨c, m, hxm⟩ := exists_eq_teichmuller_smul_add_verschiebung D hγ i x hx
-  refine ⟨c, m, ?_, hxm⟩
-  apply mem_piece_of_verschiebung_mem D hγ.verschiebung_injective
-  rw [fin_two_add_one_add_one]
-  have := Submodule.sub_mem _ hx (Submodule.smul_mem _ (WittVector.teichmuller p c) (hγ.1 i))
-  rwa [hxm, add_sub_cancel_left] at this
-
-theorem mem_nPiece_iff (l : Fin 2) (z : D.NMod) :
-    z ∈ D.nPiece l ↔ ∃ m m' : D.M, m ∈ D.piece l ∧ m' ∈ D.piece l ∧ D.nMk (m, m') = z := by
-  constructor
-  · rintro ⟨⟨m, m'⟩, hmm, rfl⟩
-    exact ⟨m, m', hmm.1, hmm.2, rfl⟩
-  · rintro ⟨m, m', hm, hm', rfl⟩
-    exact ⟨(m, m'), ⟨hm, hm'⟩, rfl⟩
-
-theorem nMk_mem_nPiece (l : Fin 2) {m m' : D.M} (hm : m ∈ D.piece l) (hm' : m' ∈ D.piece l) :
-    D.nMk (m, m') ∈ D.nPiece l :=
-  (mem_nPiece_iff D l _).2 ⟨m, m', hm, hm', rfl⟩
-
-theorem smul_mem_nPiece (l : Fin 2) (w : WittVector p B) {z : D.NMod} (hz : z ∈ D.nPiece l) :
-    w • z ∈ D.nPiece l := by
-  obtain ⟨m, m', hm, hm', rfl⟩ := (mem_nPiece_iff D l z).1 hz
-  rw [smul_nMk]
-  exact nMk_mem_nPiece D l (Submodule.smul_mem _ _ hm) (Submodule.smul_mem _ _ hm')
-
-theorem lambda_mem_piece (l : Fin 2) {z : D.NMod} (hz : z ∈ D.nPiece l) : D.lambda z ∈ D.piece (l + 1) := by
-  obtain ⟨m, m', hm, hm', rfl⟩ := (mem_nPiece_iff D l z).1 hz
-  rw [lambda_nMk]
-  exact Submodule.add_mem _ (D.varpi_mem l m hm) (D.verschiebung_mem l m' hm')
-
 theorem teichmuller_smul_eq_sum (γ : Fin 2 → D.M) (i : Fin 2) (c : B) :
     WittVector.teichmuller p c • γ i =
       ∑ r : Fin 2, WittVector.teichmuller p ((if r = i then c else 0 : B)) • γ r := by

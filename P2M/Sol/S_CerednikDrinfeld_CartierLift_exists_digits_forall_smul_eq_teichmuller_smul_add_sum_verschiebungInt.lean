@@ -100,14 +100,6 @@ theorem eq_teichmuller_add_verschiebung_shift (w : WittVector p R) :
   rw [hi, ht] at h
   exact h.symm
 
-open MvFormalGroup MvFormalGroup.CartierModule in
-
-theorem smul_eq_homothety_add {d : ℕ} {Φ : MvFormalGroup d R} [Φ.IsComm]
-    (w : WittVector p R) (f : CartierModule p Φ) :
-    w • f = homothety (w.coeff 0) f + verschiebungInt (w.shift 1 • frobenius f) := by
-  conv_lhs => rw [eq_teichmuller_add_verschiebung_shift w]
-  rw [add_smul, teichmuller_smul, verschiebung_smul_eq]
-
 end W2
 
 section Iter
@@ -128,14 +120,6 @@ theorem iterV_zero (m : ℕ) : (⇑(verschiebungInt (p := p) (Φ := Φ)))^[m] (0
   induction m with
   | zero => rfl
   | succ m ih => rw [Function.iterate_succ_apply', ih, map_zero]
-
-theorem iterV_sum {ι : Type*} (s : Finset ι) (g : ι → CartierModule p Φ) (m : ℕ) :
-    (⇑(verschiebungInt (p := p) (Φ := Φ)))^[m] (∑ i ∈ s, g i) =
-      ∑ i ∈ s, (⇑(verschiebungInt (p := p) (Φ := Φ)))^[m] (g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, iterV_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, iterV_add, ih]
 
 theorem smul_iterV (w : WittVector p R) (y : CartierModule p Φ) (m : ℕ) :
     w • (⇑(verschiebungInt (p := p) (Φ := Φ)))^[m] y =

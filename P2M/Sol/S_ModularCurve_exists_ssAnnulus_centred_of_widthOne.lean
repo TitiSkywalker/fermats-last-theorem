@@ -201,12 +201,6 @@ private def _root_.AlgebraicCurve.Annulus.opposite (An : Annulus A F) (hπ : ((A
 
 p2m_export "AlgebraicCurve.Annulus" "opposite"
 
-theorem opposite_dom (An : Annulus A F) (hπ : ((An.modulus : L)) ≠ 0) :
-    (An.opposite hπ).dom = An.dom := rfl
-
-theorem opposite_modulus (An : Annulus A F) (hπ : ((An.modulus : L)) ≠ 0) :
-    (An.opposite hπ).modulus = An.modulus := rfl
-
 theorem opposite_param (An : Annulus A F) (hπ : ((An.modulus : L)) ≠ 0) :
     (An.opposite hπ).param = algebraMap L F ((An.modulus : L)) * An.param⁻¹ := rfl
 
@@ -389,12 +383,6 @@ variable (h_unit : ∀ f : ↥(modularFunctionFieldBar (1 * q)), f ≠ 0 →
         ∀ W, IsCentredAt red a W →
           ∃ h : W.evalAt f * c⁻¹ * (W.evalAt (ssNodeCoord q)) ^ (-m) ∈ A,
             IsUnit (⟨_, h⟩ : A))
-
-theorem ssAnnulus_dom :
-    (ssAnnulus red hker hq a ha ha2 h0 h1728 h_unit).dom = {W | IsCentredAt red a W} := rfl
-
-theorem ssAnnulus_param :
-    (ssAnnulus red hker hq a ha ha2 h0 h1728 h_unit).param = ssNodeCoord q := rfl
 
 theorem ssAnnulus_modulus :
     (ssAnnulus red hker hq a ha ha2 h0 h1728 h_unit).modulus = ((q : ℕ) : A) := rfl

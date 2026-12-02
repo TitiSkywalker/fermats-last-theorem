@@ -29,12 +29,6 @@ section Test
 universe w
 variable (R : Type u) (A : Type v) [CommRing R] [CommRing A]
 
-theorem test_bialgebra_mixins {C : Type w} [Semiring C] [Bialgebra R C] [Coalgebra.IsCocomm R C]
-    [Module.Finite R C] [Module.Free R C] [Module.Flat R C] : True := trivial
-
-theorem test_commring_hopf_mixins {C : Type w} [CommRing C] [HopfAlgebra R C] [Coalgebra.IsCocomm R C]
-    [Module.Finite R C] [Module.Free R C] [Module.Flat R C] : True := trivial
-
 end Test
 
 end CartierDual

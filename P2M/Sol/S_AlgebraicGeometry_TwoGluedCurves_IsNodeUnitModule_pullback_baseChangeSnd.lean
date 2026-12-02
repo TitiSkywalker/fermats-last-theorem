@@ -96,9 +96,6 @@ def liftHom : M ⟶ M' :=
   ⟨PresheafOfModules.homMk (liftPresheafHom j₁ j₂ j₁' j₂' hinj' hle)
     (fun W r m => lift_smul j₁ j₂ j₁' j₂' hinj' hle W.unop r m)⟩
 
-lemma liftHom_app (W : Y.Opens) (m : Γ(M, W)) :
-    (liftHom j₁ j₂ j₁' j₂' hinj' hle).app W m = lift j₁ j₂ j₁' j₂' hle W m := rfl
-
 lemma pair_liftHom_app (W : Y.Opens) (m : Γ(M, W)) :
     pair j₁' j₂' W ((liftHom j₁ j₂ j₁' j₂' hinj' hle).app W m) = pair j₁ j₂ W m :=
   pair_lift j₁ j₂ j₁' j₂' hle W m
@@ -268,17 +265,6 @@ theorem isIso_of_locally_isFrameOn_app (hA : IsInvertible A)
 
 end IsoCriterion
 
-lemma pushforward_smul {Z : Scheme.{u}} (f : Z ⟶ Y) (N : Z.Modules) (W : Y.Opens) (r : Γ(Y, W))
-    (n : Γ((Scheme.Modules.pushforward f).obj N, W)) :
-    r • n = (show Γ(N, f ⁻¹ᵁ W) from f.app W r • (show Γ(N, f ⁻¹ᵁ W) from n)) := rfl
-
-lemma unit_smul (W : Y.Opens) (r : Γ(Y, W)) (n : Γ(SheafOfModules.unit Y.ringCatSheaf, W)) :
-    r • n = (show Γ(Y, W) from r * (show Γ(Y, W) from n)) := rfl
-
-lemma pushforward_unit_smul {Z : Scheme.{u}} (f : Z ⟶ Y) (W : Y.Opens) (r : Γ(Y, W))
-    (F : Γ((Scheme.Modules.pushforward f).obj (SheafOfModules.unit Z.ringCatSheaf), W)) :
-    r • F = (show Γ(Z, f ⁻¹ᵁ W) from f.app W r * (show Γ(Z, f ⁻¹ᵁ W) from F)) := rfl
-
 section PushUnitBC
 
 variable {Z Z' X' : Scheme.{u}} (φ : Z' ⟶ Z) (ι : Z ⟶ Y) (ι' : Z' ⟶ X') (Ψ : X' ⟶ Y)
@@ -294,17 +280,6 @@ def pushUnitBC : (Scheme.Modules.pushforward ι).obj (SheafOfModules.unit Z.ring
     (Scheme.Modules.pushforwardComp φ ι).hom.app _ ≫
     (Scheme.Modules.pushforwardCongr comm.symm).hom.app _ ≫
     (Scheme.Modules.pushforwardComp ι' Ψ).inv.app _
-
-include comm in
-lemma preimage_preimage_eq (W : Y.Opens) : ι' ⁻¹ᵁ (Ψ ⁻¹ᵁ W) = φ ⁻¹ᵁ (ι ⁻¹ᵁ W) := by
-  change (ι' ≫ Ψ) ⁻¹ᵁ W = (φ ≫ ι) ⁻¹ᵁ W
-  rw [comm]
-
-lemma pushUnitBC_app (W : Y.Opens) (F : Γ((Scheme.Modules.pushforward ι).obj (SheafOfModules.unit Z.ringCatSheaf), W)) :
-    (show Γ(Z', ι' ⁻¹ᵁ (Ψ ⁻¹ᵁ W)) from (pushUnitBC φ ι ι' Ψ comm).app W F) =
-      φ.appLE (ι ⁻¹ᵁ W) (ι' ⁻¹ᵁ (Ψ ⁻¹ᵁ W)) (preimage_preimage_eq φ ι ι' Ψ comm W).le
-        (show Γ(Z, ι ⁻¹ᵁ W) from F) := by
-  rfl
 
 end PushUnitBC
 end TwoGluedLinesBCGenAux
@@ -443,14 +418,6 @@ def nodeSet (T₀ : Scheme.{u}) (h₀ : T₀ ⟶ Spec (.of κ)) (u₀ : ι → �
     Set (Γ(PFst x i₁ T₀ h₀, W) × Γ(PSnd x i₂ T₀ h₀, W)) :=
   {fg | ∀ i : ι, NodeCondition x i₁ i₂ p₁ p₂ h₀ u₀ W i fg.1 fg.2}
 
-lemma isNodeUnitModule_iff (T₀ : Scheme.{u}) (h₀ : T₀ ⟶ Spec (.of κ)) (u₀ : ι → Γ(T₀, ⊤)ˣ)
-    (N : (pullback x h₀).Modules) :
-    IsNodeUnitModule x i₁ i₂ p₁ p₂ h₀ u₀ N ↔
-      ∃ (j₁ : N ⟶ PFst x i₁ T₀ h₀) (j₂ : N ⟶ PSnd x i₂ T₀ h₀),
-        ∀ W, Function.Injective (pair j₁ j₂ W) ∧
-          Set.range (pair j₁ j₂ W) = nodeSet x i₁ i₂ p₁ p₂ T₀ h₀ u₀ W :=
-  Iff.rfl
-
 section Alpha
 
 variable {u : ι → Γ(T, ⊤)ˣ}
@@ -466,18 +433,6 @@ def τFst : PFst x i₁ T h ⟶ (Scheme.Modules.pushforward Ψ).obj (PFst x i₁
 
 def τSnd : PSnd x i₂ T h ⟶ (Scheme.Modules.pushforward Ψ).obj (PSnd x i₂ T' h') :=
   pushUnitBC (φ₂) (ι₂) (ι₂') (Ψ) (comm₂ x i₂ ψ)
-
-omit [IsAlgClosed κ] in
-lemma τFst_app (W : (XT).Opens) (F : Γ(PFst x i₁ T h, W)) :
-    (show Γ(pullback c₁ h', ι₁' ⁻¹ᵁ (Ψ ⁻¹ᵁ W)) from (τFst x i₁ ψ).app W F) =
-      bcFst x i₁ ψ W F :=
-  pushUnitBC_app _ _ _ _ _ W F
-
-omit [IsAlgClosed κ] in
-lemma τSnd_app (W : (XT).Opens) (G : Γ(PSnd x i₂ T h, W)) :
-    (show Γ(pullback c₂ h', ι₂' ⁻¹ᵁ (Ψ ⁻¹ᵁ W)) from (τSnd x i₂ ψ).app W G) =
-      bcSnd x i₂ ψ W G :=
-  pushUnitBC_app _ _ _ _ _ W G
 
 abbrev lFst : (Scheme.Modules.pushforward Ψ).obj M' ⟶ (Scheme.Modules.pushforward Ψ).obj (PFst x i₁ T' h') :=
   (Scheme.Modules.pushforward Ψ).map j₁'

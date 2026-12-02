@@ -32,10 +32,6 @@ section Cyc
 
 variable {F : Type*} [CommRing F]
 
-theorem mem_gl3CyclicSubspace_iff (W X : GL (Fin 3) F → ℂ) :
-    X ∈ gl3CyclicSubspace W ↔ X ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 3) F => fun g => W (g * h)) :=
-  Iff.rfl
-
 theorem translate_mem {W X : GL (Fin 3) F → ℂ} (hX : X ∈ gl3CyclicSubspace W) (h : GL (Fin 3) F) :
     (fun g => X (g * h)) ∈ gl3CyclicSubspace W :=
   LanglandsTunnell.CubicInduction.gl3AmbientRightTranslate_mem_gl3CyclicSubspace W h hX
@@ -43,10 +39,6 @@ theorem translate_mem {W X : GL (Fin 3) F → ℂ} (hX : X ∈ gl3CyclicSubspace
 theorem self_translate_mem (W : GL (Fin 3) F → ℂ) (h : GL (Fin 3) F) :
     (fun g => W (g * h)) ∈ gl3CyclicSubspace W :=
   Submodule.subset_span ⟨h, rfl⟩
-
-theorem self_mem (W : GL (Fin 3) F → ℂ) : W ∈ gl3CyclicSubspace W := by
-  have := self_translate_mem W 1
-  simpa using this
 
 theorem cyc_le_of_mem {W X : GL (Fin 3) F → ℂ} (hX : X ∈ gl3CyclicSubspace W) :
     gl3CyclicSubspace X ≤ gl3CyclicSubspace W :=

@@ -56,34 +56,10 @@ variable {k : Type u} [CommRing k]
 abbrev XL (m : Fin 2) : MvPowerSeries (Fin 2 ⊕ Fin 2) k := MvPowerSeries.X (Sum.inl m)
 abbrev XR (m : Fin 2) : MvPowerSeries (Fin 2 ⊕ Fin 2) k := MvPowerSeries.X (Sum.inr m)
 
-theorem hasSubst_XL : HasSubst (XL (k := k)) := hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _
-theorem hasSubst_XR : HasSubst (XR (k := k)) := hasSubst_of_constantCoeff_zero fun m => constantCoeff_X _
-
-def pullF (φ : Fin 2 → MvPowerSeries (Fin 2) k) : Fin 2 ⊕ Fin 2 → MvPowerSeries (Fin 2 ⊕ Fin 2) k :=
-  Sum.elim (fun m => subst (XL (k := k)) (φ m)) fun m => subst (XR (k := k)) (φ m)
-
-theorem pullF_cc {φ : Fin 2 → MvPowerSeries (Fin 2) k} (hφ : ∀ i, constantCoeff (φ i) = 0) (s : Fin 2 ⊕ Fin 2) :
-    constantCoeff (pullF φ s) = 0 := by
-  rcases s with i | i
-  · exact constantCoeff_subst_eq_zero hasSubst_XL (fun m => constantCoeff_X _) (hφ i)
-  · exact constantCoeff_subst_eq_zero hasSubst_XR (fun m => constantCoeff_X _) (hφ i)
-
-theorem hasSubst_pullF {φ : Fin 2 → MvPowerSeries (Fin 2) k} (hφ : ∀ i, constantCoeff (φ i) = 0) :
-    HasSubst (pullF φ) := hasSubst_of_constantCoeff_zero (pullF_cc hφ)
-
 theorem subst_mem_span_range {ι τ : Type*} {φ : Fin 2 → MvPowerSeries τ k} (hφ : HasSubst φ)
     {v : ι → MvPowerSeries (Fin 2) k} {f : MvPowerSeries (Fin 2) k} (hf : f ∈ Ideal.span (Set.range v)) :
     subst φ f ∈ Ideal.span (Set.range fun j => subst φ (v j)) := by
   have h := Ideal.mem_map_of_mem (MvPowerSeries.substAlgHom hφ).toRingHom hf
-  rw [Ideal.map_span, ← Set.range_comp] at h
-  simp [MvPowerSeries.substAlgHom_apply] at h
-  exact h
-
-theorem subst_mem_span_range₂ {ι : Type*} {T : Fin 2 ⊕ Fin 2 → MvPowerSeries (Fin 2 ⊕ Fin 2) k} (hT : HasSubst T)
-    {v : ι → MvPowerSeries (Fin 2 ⊕ Fin 2) k} {f : MvPowerSeries (Fin 2 ⊕ Fin 2) k}
-    (hf : f ∈ Ideal.span (Set.range v)) :
-    subst T f ∈ Ideal.span (Set.range fun j => subst T (v j)) := by
-  have h := Ideal.mem_map_of_mem (MvPowerSeries.substAlgHom hT).toRingHom hf
   rw [Ideal.map_span, ← Set.range_comp] at h
   simp [MvPowerSeries.substAlgHom_apply] at h
   exact h

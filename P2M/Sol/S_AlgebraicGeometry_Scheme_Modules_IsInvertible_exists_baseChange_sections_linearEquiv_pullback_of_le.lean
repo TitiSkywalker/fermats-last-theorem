@@ -38,9 +38,6 @@ theorem sec_secInv (V : X.Opens) (y : Γ((Scheme.Modules.pullback i).obj N, V)) 
   rw [← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id_app, Scheme.Modules.Hom.id_app]
   rfl
 
-theorem sec_add (V : X.Opens) (x x' : Γ(N, i ''ᵁ V)) : sec i N V (x + x') = sec i N V x + sec i N V x' :=
-  map_add (((Scheme.Modules.restrictFunctorIsoPullback i).hom.app N).app V).hom x x'
-
 theorem secInv_add (V : X.Opens) (y y' : Γ((Scheme.Modules.pullback i).obj N, V)) :
     secInv i N V (y + y') = secInv i N V y + secInv i N V y' :=
   map_add (((Scheme.Modules.restrictFunctorIsoPullback i).inv.app N).app V).hom y y'
@@ -48,14 +45,6 @@ theorem secInv_add (V : X.Opens) (y y' : Γ((Scheme.Modules.pullback i).obj N, V
 theorem secInv_smul (V : X.Opens) (r : Γ(X, V)) (y : Γ((Scheme.Modules.pullback i).obj N, V)) :
     secInv i N V (r • y) = (i.appIso V).inv r • secInv i N V y :=
   Scheme.Modules.Hom.app_smul ((Scheme.Modules.restrictFunctorIsoPullback i).inv.app N) r y
-
-theorem map_secInv {V V' : X.Opens} (j : V ⟶ V') (y : Γ((Scheme.Modules.pullback i).obj N, V')) :
-    N.presheaf.map (i.opensFunctor.map j).op (secInv i N V' y) =
-      secInv i N V (((Scheme.Modules.pullback i).obj N).presheaf.map j.op y) := by
-  have h := ((Scheme.Modules.restrictFunctorIsoPullback i).inv.app N).mapPresheaf.naturality j.op
-  have h2 := ConcreteCategory.congr_hom h y
-  simp only [CategoryTheory.comp_apply, Scheme.Modules.mapPresheaf_app] at h2
-  exact h2.symm
 
 theorem sec_restrict_eq_pullbackLocalSection (U : Y.Opens) (s : Γ(N, U)) :
     sec i N (i ⁻¹ᵁ U) (N.presheaf.map (homOfLE (i.image_preimage_le U)).op s) =

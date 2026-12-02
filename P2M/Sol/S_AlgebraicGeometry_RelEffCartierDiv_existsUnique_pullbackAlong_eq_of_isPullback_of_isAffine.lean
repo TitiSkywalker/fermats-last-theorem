@@ -109,41 +109,6 @@ theorem ideal_comap_top [IsAffine X] [IsAffine Y] (I : X.IdealSheafData) (f : Y 
   rw [← ker_subschemeι_app I ⟨⊤, isAffineOpen_top X⟩, comap, Scheme.Hom.ker_apply]
   exact this
 
-set_option backward.isDefEq.respectTransparency false in
-
-theorem ideal_comap_of_le (I : X.IdealSheafData) (f : Y ⟶ X) (U : X.affineOpens)
-    (V : Y.affineOpens) (hVU : (V : Y.Opens) ≤ f ⁻¹ᵁ (U : X.Opens)) :
-    (I.comap f).ideal V = (I.ideal U).map (f.appLE U V hVU).hom := by
-
-  suffices key : ∀ (U' : X.affineOpens) (V' : Y.affineOpens),
-      U' = ⟨(U : X.Opens).ι ''ᵁ ⊤, by simpa only [Scheme.Opens.ι_image_top] using U.2⟩ →
-      V' = ⟨(V : Y.Opens).ι ''ᵁ ⊤, by simpa only [Scheme.Opens.ι_image_top] using V.2⟩ →
-      ∀ (e : (V' : Y.Opens) ≤ f ⁻¹ᵁ (U' : X.Opens)),
-        (I.comap f).ideal V' = (I.ideal U').map (f.appLE U' V' e).hom from
-    key U V (Subtype.ext (U : X.Opens).ι_image_top.symm)
-      (Subtype.ext (V : Y.Opens).ι_image_top.symm) hVU
-  rintro _ _ rfl rfl e
-  have : IsAffine (U : X.Opens) := U.2
-  have : IsAffine (V : Y.Opens) := V.2
-
-  have h := ideal_comap_top (I.comap (U : X.Opens).ι) (f.resLE U V hVU)
-  rw [← comap_comp, Scheme.Hom.resLE_comp_ι, comap_comp,
-    ideal_comap_of_isOpenImmersion (I.comap f) (V : Y.Opens).ι,
-    ideal_comap_of_isOpenImmersion I (U : X.Opens).ι] at h
-  simp only [Scheme.Opens.ι_appIso, Iso.refl_inv, Scheme.Hom.appTop,
-    Scheme.Hom.resLE_app_top] at h
-  convert h using 2
-  all_goals first | rfl | (erw [Ideal.comap_id]) | skip
-  congr 1
-  simp only [Scheme.Opens.topIso_hom, Scheme.Opens.topIso_inv, eqToHom_op, Scheme.Hom.appLE_map,
-    Scheme.Hom.map_appLE]
-
-theorem ideal_comap_of_isAffineHom (I : X.IdealSheafData) (f : Y ⟶ X) [IsAffineHom f]
-    (U : X.affineOpens) :
-    (I.comap f).ideal ⟨f ⁻¹ᵁ U, U.2.preimage f⟩ = (I.ideal U).map (f.app U).hom := by
-  rw [Scheme.Hom.app_eq_appLE]
-  exact ideal_comap_of_le I f U ⟨f ⁻¹ᵁ U, U.2.preimage f⟩ le_rfl
-
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 namespace RingHom p2m_export "RingHom" "restrict snd finrank inverse ker_comp_of_injective Flat Flat.respectsIso surjective Finite ext CodescendsAlong faithfullyFlat_algebraMap_iff FaithfullyFlat mk CodescendsAlong.mk flat_algebraMap_iff ker id comp comap_ker FinitePresentation toAlgebra" namespace Flat p2m_export "RingHom.Flat" "comp id respectsIso" end RingHom.Flat

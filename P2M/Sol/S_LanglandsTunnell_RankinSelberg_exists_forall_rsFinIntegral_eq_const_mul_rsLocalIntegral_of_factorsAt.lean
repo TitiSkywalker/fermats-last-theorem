@@ -166,8 +166,6 @@ def splitAt : GL (Fin 2) (p.adicCompletion ℚ) × ↥(awayFrom p) ≃* ↥(fini
 @[scoped simp] theorem splitAt_apply (q : GL (Fin 2) (p.adicCompletion ℚ) × ↥(awayFrom p)) :
     splitAt p q = embAt p q.1 * (q.2 : finiteAdelicGL2Subgroup ℚ) := rfl
 
-theorem splitAt_symm_apply_fst (g : finiteAdelicGL2Subgroup ℚ) : ((splitAt p).symm g).1 = projAt p g := rfl
-
 theorem coe_splitAt_symm_apply_snd (g : finiteAdelicGL2Subgroup ℚ) :
     (((splitAt p).symm g).2 : finiteAdelicGL2Subgroup ℚ) = (embAt p (projAt p g))⁻¹ * g := rfl
 

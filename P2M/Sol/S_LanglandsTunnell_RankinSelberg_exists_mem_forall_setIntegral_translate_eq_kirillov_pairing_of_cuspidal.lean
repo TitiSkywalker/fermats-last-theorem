@@ -34,48 +34,6 @@ variable {G : Type*} [Group G]
 abbrev cyc (W₀ : G → ℂ) : Submodule ℂ (G → ℂ) :=
   Submodule.span ℂ (Set.range fun h : G => fun g : G => W₀ (g * h))
 
-theorem translate_mem_cyc (W₀ : G → ℂ) {W : G → ℂ} (hW : W ∈ cyc W₀) (h : G) :
-    (fun g => W (g * h)) ∈ cyc W₀ := by
-  induction hW using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨h', rfl⟩ := hx
-    refine Submodule.subset_span ⟨h * h', ?_⟩
-    funext g
-    simp only [mul_assoc]
-  | zero => exact Submodule.zero_mem _
-  | add x y _ _ ihx ihy =>
-    have : (fun g => (x + y) (g * h)) = (fun g => x (g * h)) + fun g => y (g * h) := rfl
-    rw [this]
-    exact Submodule.add_mem _ ihx ihy
-  | smul a x _ ihx =>
-    have : (fun g => (a • x) (g * h)) = a • fun g => x (g * h) := rfl
-    rw [this]
-    exact Submodule.smul_mem _ a ihx
-
-theorem self_translate_mem_cyc (W₀ : G → ℂ) (h : G) : (fun g => W₀ (g * h)) ∈ cyc W₀ :=
-  Submodule.subset_span ⟨h, rfl⟩
-
-theorem law_of_mem_cyc {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → ℂ)
-    (hlaw : ∀ (x : X) (g : G), W₀ (n x * g) = ψ x * W₀ g) :
-    ∀ W ∈ cyc W₀, ∀ (x : X) (g : G), W (n x * g) = ψ x * W g := by
-  intro W hW
-  induction hW using Submodule.span_induction with
-  | mem W' hW' =>
-    obtain ⟨h, rfl⟩ := hW'
-    intro x g
-    show W₀ (n x * g * h) = ψ x * W₀ (g * h)
-    rw [mul_assoc, hlaw]
-  | zero => intro x g; simp
-  | add W₁ W₂ _ _ ih₁ ih₂ =>
-    intro x g
-    simp only [Pi.add_apply]
-    rw [ih₁, ih₂, mul_add]
-  | smul a W' _ ih =>
-    intro x g
-    simp only [Pi.smul_apply, smul_eq_mul]
-    rw [ih]
-    ring
-
 variable [TopologicalSpace G] [IsTopologicalGroup G]
 
 theorem smooth_of_mem_cyc (W₀ : G → ℂ) (K₀ : Subgroup G) (hK₀ : IsOpen (K₀ : Set G))
@@ -185,9 +143,6 @@ def fixedSub {Gr : Type*} [Group Gr] (V : Submodule ℂ (Gr → ℂ)) (K : Subgr
     intro c v hv
     refine ⟨V.smul_mem c hv.1, fun k hk g => ?_⟩
     simp only [Pi.smul_apply, hv.2 k hk g]
-
-theorem mem_fixedSub {Gr : Type*} [Group Gr] (V : Submodule ℂ (Gr → ℂ)) (K : Subgroup Gr) (v : Gr → ℂ) :
-    v ∈ fixedSub V K ↔ v ∈ V ∧ ∀ k ∈ K, ∀ g : Gr, v (g * k) = v g := Iff.rfl
 
 end Local
 

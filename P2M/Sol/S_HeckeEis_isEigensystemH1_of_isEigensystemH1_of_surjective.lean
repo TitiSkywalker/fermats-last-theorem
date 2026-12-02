@@ -432,12 +432,6 @@ theorem H1map_Tgood (ℓ : ℕ) (h : Good N S₀ ℓ) (x : coeffH1 ρV) :
   haveI := h.neZero
   exact H1map_heckeH1 N ρV ρW f hf (aV ℓ) (aW ℓ) (hfa ℓ h) ℓ (hcV ℓ h) (hcW ℓ h) x
 
-include hfa in
-theorem isEigvec_H1map {lam : ℕ → K} {x : coeffH1 ρV} (hx : IsEigvec S₀ hcV lam x) :
-    IsEigvec S₀ hcW lam (H1map N ρV ρW f hf x) := by
-  intro ℓ h
-  rw [← H1map_Tgood S₀ hcV hcW f hf hfa ℓ h, hx ℓ h, map_smul]
-
 end Transport
 
 end Systems
@@ -465,8 +459,6 @@ private noncomputable def _root_.PullH1.f : A N ρ ⟶ B N ρ'' :=
       isIntertwining' := fun g => hπ g }
 
 p2m_export "PullH1" "f"
-theorem f_hom_apply (v : V) : (f N ρ ρ'' π hπ).hom v = π v := rfl
-
 private theorem _root_.PullH1.epi_f (hsurj : Function.Surjective π) : Epi (f N ρ ρ'' π hπ) := by
   rw [Rep.epi_iff_surjective]
   exact hsurj

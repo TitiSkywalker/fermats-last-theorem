@@ -630,9 +630,6 @@ theorem jHom_injective : Function.Injective (jHom p J) := by
   apply toV_injective p J
   rw [← jHom_toV, ← jHom_toV, hfg]
 
-theorem rationalHeckeRep_eq (t : HeckeAlg) :
-    rationalHeckeRep p J t = jHom p J (tateHeckeRep p J t) := rfl
-
 def intAlg : Subalgebra ℤ_[p] EndT := Algebra.adjoin ℤ_[p] (Set.range (tateHeckeRep p J))
 
 local notation "𝒜" => intAlg p J

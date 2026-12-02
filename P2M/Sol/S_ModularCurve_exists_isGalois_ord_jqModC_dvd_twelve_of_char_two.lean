@@ -461,9 +461,6 @@ variable {K E M}
 def decomp (W₀ : Place K M) : Subgroup (M ≃ₐ[E] M) :=
   (MulAction.stabilizer (SemilinearAut K M) W₀).comap (toSemilinear K E M)
 
-lemma mem_decomp_iff (W₀ : Place K M) (σ : M ≃ₐ[E] M) :
-    σ ∈ decomp (E := E) W₀ ↔ SemilinearAut.ofAlgAut (σ.restrictScalars K) • W₀ = W₀ := Iff.rfl
-
 theorem isIntegral_of_apply_eq {F : Type*} [Field F] [Algebra K F]
     (x : F) (t : M) [FiniteDimensional K⟮t⟯ M] (ψ : F →ₐ[K] M) (hψ : ψ x = t) :
     ψ.toRingHom.IsIntegral := by
@@ -581,9 +578,6 @@ def toAdjoinFix : K⟮t⟯ →+* K⟮tFix t H⟯ where
 scoped instance algebraAdjoinFix : Algebra K⟮t⟯ K⟮tFix t H⟯ := (toAdjoinFix t H).toAlgebra
 
 scoped instance smulAdjoinFix : SMul K⟮t⟯ K⟮tFix t H⟯ := Algebra.toSMul
-
-lemma algebraMap_adjoinFix_apply (x : K⟮t⟯) :
-    ((algebraMap K⟮t⟯ K⟮tFix t H⟯ x : IntermediateField.fixedField H) : M) = x := rfl
 
 scoped instance isScalarTower_adjoinFix :
     IsScalarTower K⟮t⟯ K⟮tFix t H⟯ (IntermediateField.fixedField H) :=

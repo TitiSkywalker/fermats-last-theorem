@@ -50,14 +50,6 @@ theorem exists_lowerRamificationGroup_eq_bot [Finite G] [FaithfulSMul G R]
   Subgroup.exists_eq_bot_of_antitone_of_iInf_eq_bot lowerRamificationGroup_antitone
     (iInf_lowerRamificationGroup_eq_bot hsep)
 
-theorem lowerRamificationGroup_finiteIndex [Finite G] (i : ℕ) :
-    (lowerRamificationGroup R G i).FiniteIndex :=
-  Subgroup.finiteIndex_of_finite
-
-theorem isOpen_lowerRamificationGroup [TopologicalSpace G] [DiscreteTopology G] (i : ℕ) :
-    IsOpen ((lowerRamificationGroup R G i : Subgroup G) : Set G) :=
-  isOpen_discrete _
-
 end IsLocalRing
 
 namespace IsDiscreteValuationRing
@@ -109,13 +101,6 @@ theorem mem_lowerRamificationGroup_iff_le_ramificationDepth {i : ℕ} {σ : G} :
   rw [← Nat.cast_add_one, le_ramificationDepth_iff]
   exact IsLocalRing.mem_lowerRamificationGroup
 
-theorem setOf_add_one_le_ramificationDepth_eq (i : ℕ) :
-    {σ : G | (i : ℕ∞) + 1 ≤ ramificationDepth R G σ} =
-      (IsLocalRing.lowerRamificationGroup R G i : Set G) := by
-  ext σ
-  simp only [Set.mem_setOf_eq, SetLike.mem_coe,
-    mem_lowerRamificationGroup_iff_le_ramificationDepth]
-
 theorem ramificationDepth_one : ramificationDepth R G (1 : G) = ⊤ := by
   rw [ramificationDepth_def]
   simp only [one_smul, sub_self, addVal_zero, iInf_top]
@@ -139,25 +124,13 @@ theorem exists_lowerRamificationGroup_eq_bot [Finite G] [FaithfulSMul G R] :
     ∃ N : ℕ, ∀ i, N ≤ i → IsLocalRing.lowerRamificationGroup R G i = ⊥ :=
   IsLocalRing.exists_lowerRamificationGroup_eq_bot iInf_maximalIdeal_pow_eq_bot
 
-theorem isOpen_setOf_le_ramificationDepth [TopologicalSpace G] [DiscreteTopology G] (n : ℕ) :
-    IsOpen {σ : G | (n : ℕ∞) ≤ ramificationDepth R G σ} :=
-  isOpen_discrete _
-
 end IsDiscreteValuationRing
 
 namespace ValuationSubring
 
 variable (K : Type*) {L : Type*} [Field K] [Field L] [Algebra K L]
 
-noncomputable def ramificationDepth (A : ValuationSubring L) [IsDiscreteValuationRing A]
-    (σ : A.decompositionSubgroup K) : ℕ∞ :=
-  IsDiscreteValuationRing.ramificationDepth A (A.decompositionSubgroup K) σ
-
 variable {K} {A : ValuationSubring L} [IsDiscreteValuationRing A] {i : ℕ}
-
-theorem mem_lowerRamificationGroup_iff_le_ramificationDepth {σ : A.decompositionSubgroup K} :
-    σ ∈ A.lowerRamificationGroup K i ↔ (i : ℕ∞) + 1 ≤ A.ramificationDepth K σ :=
-  IsDiscreteValuationRing.mem_lowerRamificationGroup_iff_le_ramificationDepth
 
 theorem exists_lowerRamificationGroup_eq_bot [Finite (A.decompositionSubgroup K)]
     [FaithfulSMul (A.decompositionSubgroup K) A] :

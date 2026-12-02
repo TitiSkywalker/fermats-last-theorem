@@ -21,11 +21,6 @@ section RepChange
 
 variable {Γ : Type*} [Group Γ] (S : Subgroup Γ) {V : Type*} [AddCommGroup V]
 
-theorem cls_mul (g γ : Γ) : cls S (g * γ) = Quotient.map' (· * γ)
-    (fun a b h => by
-      rw [QuotientGroup.rightRel_apply] at h ⊢
-      simpa [mul_assoc] using h) (cls S g) := rfl
-
 theorem rep_mul_mul_inv_mem (t : Quotient (QuotientGroup.rightRel S) → Γ) (ht : ∀ c, cls S (t c) = c)
     (c : Quotient (QuotientGroup.rightRel S)) (γ : Γ) :
     t c * γ * (t (cls S (t c * γ)))⁻¹ ∈ S := by
@@ -196,34 +191,6 @@ theorem mk_eq_mk_uElt_iff (j : ℤ) (g : ↥(GammaH N H)) :
   simp only [coe_uElt, uMat_apply_00, uMat_apply_01]
   push_cast
   rw [one_mul, neg_add_eq_zero, eq_comm]
-
-noncomputable def cosetEquiv (hcop : Nat.Coprime N q) :
-    Option (ZMod q) ≃ Quotient (QuotientGroup.rightRel (GammaHUpper N H q)) := by
-  have hq1 : q ≠ 1 := (Fact.out : q.Prime).ne_one
-  refine Equiv.ofBijective (fun o => Option.casesOn o (Quotient.mk'' (wElt N H q hcop))
-    (fun j => Quotient.mk'' (uElt N H (j.val : ℤ)))) ⟨?_, ?_⟩
-  · rintro (_ | j) (_ | j') h
-    · rfl
-    · exfalso
-      have h' := ((mk_eq_mk_wElt_iff N H q hcop hq1 _).mp h.symm)
-      simp [coe_uElt] at h'
-    · exfalso
-      have h' := ((mk_eq_mk_wElt_iff N H q hcop hq1 _).mp h)
-      simp [coe_uElt] at h'
-    · have h' := (mk_eq_mk_uElt_iff N H q (j'.val : ℤ) _).mp h
-      simp only [coe_uElt, uMat_apply_00, uMat_apply_01, Int.cast_one, mul_one, ZMod.intCast_cast,
-        ZMod.natCast_val, ZMod.cast_id', id_eq] at h'
-      rw [h']
-  · intro c
-    induction c using Quotient.inductionOn' with
-    | h g =>
-      by_cases h0 : (((g : SL(2, ℤ)) 0 0 : ℤ) : ZMod q) = 0
-      · exact ⟨none, ((mk_eq_mk_wElt_iff N H q hcop hq1 g).mpr h0).symm⟩
-      · refine ⟨some ((((g : SL(2, ℤ)) 0 1 : ℤ) : ZMod q) * (((g : SL(2, ℤ)) 0 0 : ℤ) : ZMod q)⁻¹), ?_⟩
-        show (Quotient.mk'' (uElt N H _) : Quotient (QuotientGroup.rightRel (GammaHUpper N H q))) = Quotient.mk'' g
-        rw [eq_comm, mk_eq_mk_uElt_iff]
-        simp only [ZMod.natCast_val, ZMod.intCast_cast, ZMod.cast_id', id_eq]
-        exact (inv_mul_cancel_right₀ (show (((g : SL(2, ℤ)) 0 0 : ℤ) : ZMod q) ≠ 0 from h0) _).symm
 
 end Cosets
 

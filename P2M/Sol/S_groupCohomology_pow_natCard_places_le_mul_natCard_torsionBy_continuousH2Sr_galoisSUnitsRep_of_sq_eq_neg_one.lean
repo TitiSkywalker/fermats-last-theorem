@@ -190,11 +190,6 @@ variable (F : IntermediateField ℚ ℚb) (S : Finset Nat.Primes)
 
 lemma fixingSubgroup_normal [hG : IsGalois ℚ F] : F.fixingSubgroup.Normal := (InfiniteGalois.normal_iff_isGalois F).2 hG
 
-lemma fixingSubgroup_finiteIndex [FiniteDimensional ℚ F] : F.fixingSubgroup.FiniteIndex := by
-  refine ⟨?_⟩
-  rw [← IntermediateField.finrank_eq_fixingSubgroup_index]
-  exact Module.finrank_pos.ne'
-
 lemma isNormalLevel_bot [IsGalois ℚ F] : IsNormalLevel ⊥ F := fun g _ s hs => (fixingSubgroup_normal F).conj_mem s hs g
 
 lemma normal_levelField_bot [hG : IsGalois ℚ F] : Normal ↥(⊥ : IntermediateField ℚ ℚb) ↥(levelField ⊥ F bot_le) :=

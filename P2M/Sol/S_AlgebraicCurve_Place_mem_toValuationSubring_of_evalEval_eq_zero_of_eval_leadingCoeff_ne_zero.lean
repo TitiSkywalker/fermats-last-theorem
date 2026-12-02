@@ -67,12 +67,6 @@ private theorem _root_.AlgebraicCurve.Place.g2p_eval_mem (p : K[X]) {z : F} (hz 
 
 p2m_export "AlgebraicCurve.Place" "g2p_eval_mem"
 
-theorem g2p_algebraMap_residueField (c : K) :
-    algebraMap K v.ResidueField c
-      = residue v.toValuationSubring (algebraMap K v.toValuationSubring c) := by
-  rw [IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField c,
-    ResidueField.algebraMap_eq]
-
 private theorem _root_.AlgebraicCurve.Place.g2p_residue_mk (hv : v.IsRational) (a : v.toValuationSubring) :
     residue v.toValuationSubring a = algebraMap K v.ResidueField (v.evalAt (a : F)) := by
   rw [v.algebraMap_evalAt hv a.2]
@@ -101,18 +95,6 @@ private theorem _root_.AlgebraicCurve.Place.g2p_evalAt_eval (hv : v.IsRational) 
   rwa [Polynomial.map_C, evalEval_C, evalEval_C] at h
 
 p2m_export "AlgebraicCurve.Place" "g2p_evalAt_eval"
-
-theorem g2p_sub_mem_maximalIdeal (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) :
-    (⟨f, hf⟩ - algebraMap K v.toValuationSubring (v.evalAt f) : v.toValuationSubring)
-      ∈ maximalIdeal v.toValuationSubring := by
-  rw [← residue_eq_zero_iff, map_sub, ← g2p_algebraMap_residueField, v.g2p_residue_mk hv, sub_self]
-
-theorem g2p_isUnit_add_of_mem_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R] {a b : R}
-    (ha : IsUnit a) (hb : b ∈ maximalIdeal R) : IsUnit (a + b) := by
-  by_contra h
-  have hab : a + b ∈ maximalIdeal R := (IsLocalRing.mem_maximalIdeal _).mpr h
-  have ha' : a ∈ maximalIdeal R := by simpa using sub_mem hab hb
-  exact (IsLocalRing.mem_maximalIdeal _).mp ha' ha
 
 end AlgebraicCurve.Place
 

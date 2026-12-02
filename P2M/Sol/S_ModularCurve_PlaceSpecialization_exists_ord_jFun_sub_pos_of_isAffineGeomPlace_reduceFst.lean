@@ -32,12 +32,6 @@ noncomputable def jBarN (N : ℕ) [NeZero N] : modularFunctionFieldBar N :=
 theorem heckeAlphaBar_jBarN : heckeAlphaBar 𝕂 N q (jBarN N) = jFun N q :=
   Subtype.ext (coe_heckeAlphaBar N q _)
 
-theorem heckeBetaBar_jBarN : heckeBetaBar 𝕂 N q (jBarN N) = jQFun N q := by
-  apply Subtype.ext
-  rw [coe_heckeBetaBar]
-  show qExpand 𝕂 q (coeffEmb 𝕂 jq) = coeffEmb 𝕂 (qExpand ℚ q jq)
-  rw [coeffEmb, ModularCurve.coeffMap_qExpand]
-
 theorem exists_ord_jBarN_sub_pos_of_jGeomGen_mem (P : PlaceSpecialization A q N data hKr k red hα hβ)
     (w : Place 𝕂 (modularFunctionFieldBar N))
     (hj : jGeomGen k N ∈ (P.sp w).toValuationSubring) :

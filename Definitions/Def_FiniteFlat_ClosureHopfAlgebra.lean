@@ -362,28 +362,6 @@ theorem closureValBialgHom_apply [IsDomain R] [IsPrincipalIdealRing R] [IsNoethe
     letI : Bialgebra R (flatClosure B) := closureBialgebra R F hB
     closureValBialgHom hB h = (h : G) := rfl
 
-theorem closureValBialgHom_toAlgHom [IsDomain R] [IsPrincipalIdealRing R] [IsNoetherianRing R]
-    [IsFractionRing R F] [Module.Finite R G] [Module.IsTorsionFree R G]
-    {B : Subalgebra F (F ⊗[R] G)} (hB : IsComulStable R F B) :
-    letI : Bialgebra R (flatClosure B) := closureBialgebra R F hB
-    ((closureValBialgHom hB : flatClosure B →ₐc[R] G) : flatClosure B →ₐ[R] G)
-      = (flatClosure B).val :=
-  AlgHom.ext fun _ => rfl
-
-open WithConv in
-
-theorem convMul_comp_closureVal [IsDomain R] [IsPrincipalIdealRing R] [IsNoetherianRing R]
-    [IsFractionRing R F] [Module.Finite R G] [Module.IsTorsionFree R G]
-    {B : Subalgebra F (F ⊗[R] G)} (hB : IsComulStable R F B)
-    {L : Type*} [CommRing L] [Algebra R L] (f g : WithConv (G →ₐ[R] L)) :
-    letI : Bialgebra R (flatClosure B) := closureBialgebra R F hB
-    toConv ((f * g).ofConv.comp (flatClosure B).val)
-      = toConv (f.ofConv.comp (flatClosure B).val) * toConv (g.ofConv.comp (flatClosure B).val) := by
-  letI : Bialgebra R (flatClosure B) := closureBialgebra R F hB
-  have h := AlgHom.convMul_comp_bialgHom_distrib f g (closureValBialgHom hB)
-  rw [closureValBialgHom_toAlgHom hB] at h
-  exact congrArg toConv h
-
 end BialgHomInclusion
 
 end FlatClosureInstances

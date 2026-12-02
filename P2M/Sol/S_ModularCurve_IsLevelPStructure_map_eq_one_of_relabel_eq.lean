@@ -26,9 +26,6 @@ theorem toPoint_of_nonsingular (W : WeierstrassCurve F) {x y : F} (h : W.toAffin
   unfold toPoint
   rw [dif_pos h]
 
-theorem ofPoint_some (W : WeierstrassCurve F) {x y : F} (h : W.toAffine.Nonsingular x y) :
-    ofPoint W (Point.some x y h) = (x, y) := rfl
-
 theorem toPoint_ofPoint (W : WeierstrassCurve F) {P : W.toAffine.Point} (hP : P ≠ 0) :
     toPoint W (ofPoint W P).1 (ofPoint W P).2 = P := by
   rcases P with _ | ⟨x, y, h⟩
@@ -166,68 +163,12 @@ theorem col_ne_zero (g : Matrix (Fin 2) (Fin 2) ℤ) (hg : IsUnit (g.map (Int.ca
         g 1 j • Point.some D.xQ D.yQ (nonsingular_Q ℓ W hΔ D hD) ≠ 0 :=
   smul_add_smul_ne_zero ℓ hℓ3 W hΔ D hD _ _ (not_dvd_col ℓ g hg j)
 
-include hℓ3 hΔ in
-
-theorem smul_eq_smul_of_dvd_sub {x y : F} (h : W.toAffine.Nonsingular x y) (hx : (W.preΨ ℓ).eval x = 0)
-    {a a' : ℤ} (haa' : (ℓ : ℤ) ∣ a - a') : a • Point.some x y h = a' • Point.some x y h := by
-  obtain ⟨k, hk⟩ := haa'
-  have : a = a' + (ℓ : ℤ) * k := by omega
-  rw [this, add_smul, mul_comm, mul_smul, ell_smul_eq_zero ℓ hℓ3 W hΔ h hx, smul_zero, add_zero]
-
 end Dict
 
 section Laws
 
 variable (ℓ : ℕ) [Fact ℓ.Prime] (hℓ3 : 3 ≤ ℓ)
   (W : WeierstrassCurve F) (hΔ : IsUnit W.Δ) (D : LevelPData F) (hD : IsLevelPStructure W ℓ D)
-
-include hℓ3 hΔ hD in
-theorem relabel_relabel (g h : Matrix (Fin 2) (Fin 2) ℤ) (hg : IsUnit (g.map (Int.castRingHom (ZMod ℓ))).det) :
-    LevelPData.relabel W h (LevelPData.relabel W g D) = LevelPData.relabel W (g * h) D := by
-  have hP := nonsingular_P ℓ W hΔ D hD
-  have hQ := nonsingular_Q ℓ W hΔ D hD
-  set P := Point.some D.xP D.yP hP with hPdef
-  set Q := Point.some D.xQ D.yQ hQ with hQdef
-  have h1 : g 0 0 • P + g 1 0 • Q ≠ 0 := col_ne_zero ℓ hℓ3 W hΔ D hD g hg 0
-  have h2 : g 0 1 • P + g 1 1 • Q ≠ 0 := col_ne_zero ℓ hℓ3 W hΔ D hD g hg 1
-  rw [relabel_eq W g D, toPoint_of_nonsingular W hP, toPoint_of_nonsingular W hQ, relabel_eq]
-  dsimp only
-  rw [← hPdef, ← hQdef, toPoint_ofPoint W h1, toPoint_ofPoint W h2, relabel_eq W (g * h) D,
-    toPoint_of_nonsingular W hP, toPoint_of_nonsingular W hQ, ← hPdef, ← hQdef]
-  have e1 : h 0 0 • (g 0 0 • P + g 1 0 • Q) + h 1 0 • (g 0 1 • P + g 1 1 • Q) =
-      (g * h) 0 0 • P + (g * h) 1 0 • Q := by
-    simp only [Matrix.mul_apply, Fin.sum_univ_two]
-    module
-  have e2 : h 0 1 • (g 0 0 • P + g 1 0 • Q) + h 1 1 • (g 0 1 • P + g 1 1 • Q) =
-      (g * h) 0 1 • P + (g * h) 1 1 • Q := by
-    simp only [Matrix.mul_apply, Fin.sum_univ_two]
-    module
-  rw [e1, e2]
-
-include hΔ hD in
-theorem relabel_one : LevelPData.relabel W 1 D = D := by
-  have hP := nonsingular_P ℓ W hΔ D hD
-  have hQ := nonsingular_Q ℓ W hΔ D hD
-  rw [relabel_eq W 1 D, toPoint_of_nonsingular W hP, toPoint_of_nonsingular W hQ]
-  simp only [Matrix.one_apply_eq, Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide),
-    Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), one_smul, zero_smul, add_zero, zero_add]
-  rfl
-
-include hℓ3 hΔ hD in
-theorem relabel_congr (g g' : Matrix (Fin 2) (Fin 2) ℤ)
-    (hgg' : g.map (Int.castRingHom (ZMod ℓ)) = g'.map (Int.castRingHom (ZMod ℓ))) :
-    LevelPData.relabel W g D = LevelPData.relabel W g' D := by
-  have hP := nonsingular_P ℓ W hΔ D hD
-  have hQ := nonsingular_Q ℓ W hΔ D hD
-  have hent : ∀ i j, (ℓ : ℤ) ∣ g i j - g' i j := fun i j => by
-    have := congrFun (congrFun hgg' i) j
-    simp only [Matrix.map_apply, eq_intCast] at this
-    exact (ZMod.intCast_eq_intCast_iff_dvd_sub (g' i j) (g i j) ℓ).1 this.symm
-  rw [relabel_eq W g D, relabel_eq W g' D, toPoint_of_nonsingular W hP, toPoint_of_nonsingular W hQ,
-    smul_eq_smul_of_dvd_sub ℓ hℓ3 W hΔ hP hD.preΨ_P (hent 0 0),
-    smul_eq_smul_of_dvd_sub ℓ hℓ3 W hΔ hP hD.preΨ_P (hent 0 1),
-    smul_eq_smul_of_dvd_sub ℓ hℓ3 W hΔ hQ hD.preΨ_Q (hent 1 0),
-    smul_eq_smul_of_dvd_sub ℓ hℓ3 W hΔ hQ hD.preΨ_Q (hent 1 1)]
 
 end Laws
 

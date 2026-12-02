@@ -41,12 +41,6 @@ theorem e_neg_left (h : H) (χ : H') : e (-h) χ = (e h χ)⁻¹ := by
   exact eq_inv_of_mul_eq_one_left hh.symm
 
 include he₂ in
-theorem e_neg_right (h : H) (χ : H') : e h (-χ) = (e h χ)⁻¹ := by
-  have hh := he₂ h (-χ) χ
-  rw [neg_add_cancel, e_zero_right e he₂] at hh
-  exact eq_inv_of_mul_eq_one_left hh.symm
-
-include he₂ in
 
 theorem sum_e_eq_zero (h : H) (hu : ∃ χ : H', IsUnit ((e h χ : R) - 1)) :
     ∑ χ : H', (e h χ : R) = 0 := by

@@ -22,21 +22,12 @@ def aff (c : K₀ˣ) (a : K₀) : GL (Fin 2) K₀ :=
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩
 
-theorem aff_apply_00 (c : K₀ˣ) (a : K₀) : (aff K₀ c a : GL (Fin 2) K₀) 0 0 = c := rfl
-theorem aff_apply_01 (c : K₀ˣ) (a : K₀) : (aff K₀ c a : GL (Fin 2) K₀) 0 1 = a := rfl
-theorem aff_apply_10 (c : K₀ˣ) (a : K₀) : (aff K₀ c a : GL (Fin 2) K₀) 1 0 = 0 := rfl
-theorem aff_apply_11 (c : K₀ˣ) (a : K₀) : (aff K₀ c a : GL (Fin 2) K₀) 1 1 = 1 := rfl
 theorem aff_inv_apply_00 (c : K₀ˣ) (a : K₀) : ((aff K₀ c a)⁻¹ : GL (Fin 2) K₀) 0 0 = ((c⁻¹ : K₀ˣ) : K₀) := rfl
 theorem aff_inv_apply_01 (c : K₀ˣ) (a : K₀) : ((aff K₀ c a)⁻¹ : GL (Fin 2) K₀) 0 1 = -(((c⁻¹ : K₀ˣ) : K₀) * a) := rfl
 theorem aff_inv_apply_10 (c : K₀ˣ) (a : K₀) : ((aff K₀ c a)⁻¹ : GL (Fin 2) K₀) 1 0 = 0 := rfl
 theorem aff_inv_apply_11 (c : K₀ˣ) (a : K₀) : ((aff K₀ c a)⁻¹ : GL (Fin 2) K₀) 1 1 = 1 := rfl
 
 variable [DecidableEq C]
-
-theorem pmoebius_aff (c : K₀ˣ) (a : K₀) (z : C) :
-    pmoebius K₀ (Matrix.ProjGenLinGroup.mk (aff K₀ c a)) z = algebraMap K₀ C c * z + algebraMap K₀ C a := by
-  rw [pmoebius_mk K₀ (aff K₀ c a) z (by rw [aff_apply_10, aff_apply_11, map_zero, zero_mul, zero_add, map_one]; exact one_ne_zero),
-    moebius, aff_apply_00, aff_apply_01, aff_apply_10, aff_apply_11, map_zero, map_one, zero_mul, zero_add, div_one]
 
 theorem pmoebius_aff_inv (c : K₀ˣ) (a : K₀) (z : C) :
     pmoebius K₀ (Matrix.ProjGenLinGroup.mk (aff K₀ c a))⁻¹ z = (z - algebraMap K₀ C a) / algebraMap K₀ C c := by

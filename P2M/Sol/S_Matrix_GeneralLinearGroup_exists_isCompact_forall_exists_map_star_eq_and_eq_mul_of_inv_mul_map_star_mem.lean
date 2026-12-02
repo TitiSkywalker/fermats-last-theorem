@@ -14,8 +14,6 @@ abbrev M2 : Type := Matrix (Fin 2) (Fin 2) ℂ
 
 def cj (m : M2) : M2 := m.map (starRingEnd ℂ)
 
-theorem cj_apply (m : M2) (i j : Fin 2) : cj m i j = (starRingEnd ℂ) (m i j) := rfl
-
 theorem cj_mul (m n : M2) : cj (m * n) = cj m * cj n := Matrix.map_mul
 
 theorem cj_add (m n : M2) : cj (m + n) = cj m + cj n := by
@@ -29,9 +27,6 @@ theorem cj_one : cj 1 = 1 := by
 
 theorem cj_cj (m : M2) : cj (cj m) = m := by
   ext i j; simp [cj]
-
-theorem continuous_cj : Continuous cj :=
-  continuous_id.matrix_map Complex.continuous_conj
 
 def bmat (lam : ℂ) (q : M2) : M2 := lam • (1 : M2) + (starRingEnd ℂ lam) • q
 

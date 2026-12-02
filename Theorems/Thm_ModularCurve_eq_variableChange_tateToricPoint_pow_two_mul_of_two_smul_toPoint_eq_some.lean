@@ -13,21 +13,3 @@ set_option autoImplicit false
 
 open scoped Classical
 
-theorem ModularCurve.eq_variableChange_tateToricPoint_pow_two_mul_of_two_smul_toPoint_eq_some
-    (L : Type) [Field L] [CharZero L] (q ℓ : ℕ) [NeZero q] [NeZero ℓ] (h2q : 2 ≤ q) (h3ℓ : 3 ≤ ℓ)
-    (U : Lˣ) (hU : IsPrimitiveRoot (U : L) (ℓ * q))
-    (Cy : WeierstrassCurve.VariableChange (LaurentSeries L))
-    (W₂ : WeierstrassCurve (LaurentSeries L)) [W₂.IsElliptic] (hW₂ : W₂ = Cy • ModularCurve.tateBase L q)
-    (E₂ : ModularCurve.LevelPData (LaurentSeries L))
-    (hE₂ : E₂ = (⟨(ModularCurve.tateToricPoint L q (U ^ q)).1, (ModularCurve.tateToricPoint L q (U ^ q)).2,
-        (ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2⟩ :
-          ModularCurve.LevelPData (LaurentSeries L)).variableChange Cy)
-    (hP : W₂.toAffine.Nonsingular E₂.xP E₂.yP) (hQ : W₂.toAffine.Nonsingular E₂.xQ E₂.yQ)
-    (X₂ Y₂ : LaurentSeries L) (hXY : W₂.toAffine.Nonsingular X₂ Y₂)
-    (h : (2 : ℤ) • ModularCurve.LevelRelabelling.toPoint W₂ E₂.xP E₂.yP = WeierstrassCurve.Affine.Point.some X₂ Y₂ hXY) :
-    X₂ = ((⟨(ModularCurve.tateToricPoint L q (U ^ (2 * q))).1, (ModularCurve.tateToricPoint L q (U ^ (2 * q))).2,
-        (ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2⟩ :
-          ModularCurve.LevelPData (LaurentSeries L)).variableChange Cy).xP ∧
-    Y₂ = ((⟨(ModularCurve.tateToricPoint L q (U ^ (2 * q))).1, (ModularCurve.tateToricPoint L q (U ^ (2 * q))).2,
-        (ModularCurve.tateToricPoint L q (U ^ ℓ)).1, (ModularCurve.tateToricPoint L q (U ^ ℓ)).2⟩ :
-          ModularCurve.LevelPData (LaurentSeries L)).variableChange Cy).yP := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_eq_variableChange_tateToricPoint_pow_two_mul_of_two_smul_toPoint_eq_some.solution

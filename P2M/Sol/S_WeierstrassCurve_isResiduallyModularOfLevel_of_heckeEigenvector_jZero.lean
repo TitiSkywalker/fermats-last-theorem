@@ -84,13 +84,6 @@ theorem κ_X_of_not_mem {ℓ : Nat.Primes} (hℓ : ℓ ∉ S) : κ S (MvPolynomi
 theorem κ_X_of_mem {ℓ : Nat.Primes} (hℓ : ℓ ∈ S) : κ S (MvPolynomial.X ℓ) = 0 := by
   simp [κ, hℓ]
 
-theorem ψ_comp_κ : (ψ hS).comp (κ S) = ψ hS := by
-  apply MvPolynomial.algHom_ext
-  intro ℓ
-  by_cases hℓ : ℓ ∈ S
-  · rw [AlgHom.comp_apply, κ_X_of_mem hℓ, map_zero, ψ, MvPolynomial.aeval_X, gen_of_mem hS hℓ]
-  · rw [AlgHom.comp_apply, κ_X_of_not_mem hℓ]
-
 theorem mvPolynomial_int_ringHom_ext {σ A : Type*} [Semiring A]
     {f g : MvPolynomial σ ℤ →+* A} (hX : ∀ i, f (MvPolynomial.X i) = g (MvPolynomial.X i)) :
     f = g :=

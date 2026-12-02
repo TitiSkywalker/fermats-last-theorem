@@ -59,20 +59,6 @@ theorem qCoeff_sub {M : ℕ} {k : ℤ} (f g : CuspForm (Gamma0 M) k) (n : ℕ) :
   rw [sub_eq_add_neg, qCoeff_add, ← neg_one_smul ℂ g, qCoeff_smul]
   ring
 
-theorem qCoeff_zero {M : ℕ} {k : ℤ} (n : ℕ) :
-    ModularFormClass.qCoeff (⇑(0 : CuspForm (Gamma0 M) k)) n = 0 := by
-  have h := qCoeff_smul (M := M) (k := k) 0 0 n
-  rw [zero_smul] at h
-  simpa using h
-
-theorem qCoeff_finsetSum {M : ℕ} {k : ℤ} {ι : Type*} (s : Finset ι)
-    (F : ι → CuspForm (Gamma0 M) k) (n : ℕ) :
-    ModularFormClass.qCoeff (⇑(∑ i ∈ s, F i)) n
-      = ∑ i ∈ s, ModularFormClass.qCoeff (⇑(F i)) n := by
-  induction s using Finset.cons_induction with
-  | empty => simpa using qCoeff_zero (M := M) (k := k) n
-  | cons i s hi ih => rw [Finset.sum_cons, Finset.sum_cons, qCoeff_add, ih]
-
 theorem qCoeff_mul_sq_of_prime_not_dvd {R : ℕ} {g : CuspForm (Gamma0 R) 2} (hg : g.IsNormalizedEigenform)
     {p : ℕ} (hp : p.Prime) (hpR : ¬ p ∣ R) (m : ℕ) (hm : m ≠ 0) :
     ModularFormClass.qCoeff (⇑g) (m * p ^ 2) =

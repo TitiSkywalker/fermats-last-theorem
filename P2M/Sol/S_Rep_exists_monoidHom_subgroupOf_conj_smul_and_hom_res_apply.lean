@@ -37,8 +37,6 @@ noncomputable def T : Rep.res (conj H D g) (Rep.res H.subtype A) ⟶ Rep.res ((M
     congr 1
     group⟩
 
-lemma T_apply (a : A) : (T A H D g).hom a = A.ρ g a := rfl
-
 end Rep.ConjData
 
 theorem solution

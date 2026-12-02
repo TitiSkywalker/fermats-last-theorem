@@ -133,23 +133,6 @@ theorem finrank_curveChange [IsFinite f] [Flat f] {p : ℕ} (hrk : ∀ y, f.finr
   simp only [curveChange]
   exact h.trans (hrk _)
 
-theorem hinj_curveChange_specMap_self
-    (hinj : ∀ x₁ x₂ : C', IsClosed ({x₁} : Set C') → IsClosed ({x₂} : Set C') → f.base x₁ = f.base x₂ → x₁ = x₂)
-    (x₁ x₂ : ↥(pullback c' (specMap κ κ))) (h₁ : IsClosed ({x₁} : Set _)) (h₂ : IsClosed ({x₂} : Set _))
-    (h : (curveChange f hf (specMap κ κ)).base x₁ = (curveChange f hf (specMap κ κ)).base x₂) : x₁ = x₂ := by
-  let φ' := Scheme.homeoOfIso (asIso (pullback.fst c' (specMap κ κ)))
-  have hcomm : ∀ x, f.base ((pullback.fst c' (specMap κ κ)).base x) =
-      (pullback.fst c (specMap κ κ)).base ((curveChange f hf (specMap κ κ)).base x) := fun x => by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply]
-    congr 2
-    simp only [curveChange, pullback.lift_fst]
-  apply φ'.injective
-  refine hinj _ _ ?_ ?_ ?_
-  · simpa only [Set.image_singleton] using φ'.isClosedMap _ h₁
-  · simpa only [Set.image_singleton] using φ'.isClosedMap _ h₂
-  · change f.base ((pullback.fst c' (specMap κ κ)).base x₁) = f.base ((pullback.fst c' (specMap κ κ)).base x₂)
-    rw [hcomm, hcomm, h]
-
 theorem basisOn_congr {X : Scheme.{u}} (M : X.Modules) {p : ℕ} {U U' : X.Opens} (h : U' = U)
     (H : ∃ e : Fin p → Γ(M, U), ∀ (W : X.Opens) (hW : W ≤ U),
       ∃ b : Module.Basis (Fin p) Γ(X, W) Γ(M, W), ∀ i, b i = M.presheaf.map (homOfLE hW).op (e i)) :
@@ -287,21 +270,6 @@ theorem isPullback_thickening [IsAffineHom f] (𝒱 : C.TwoAffineOpenCover) :
   ·
     dsimp only [dualNumberThickening, HomOver.stage, homOver]
     exact curveChange_baseChangeSnd f hf _
-
-theorem free_finite_trace_of_basis {X Y : Scheme.{u}} (g : X ⟶ Y) (U : Y.Opens) (V : X.Opens) (hV : V = g ⁻¹ᵁ U)
-    {d : ℕ} (b : Module.Basis (Fin d) Γ(Y, U) Γ((Scheme.Modules.pushforward g).obj (𝟙_ X.Modules), U))
-    (htz : letI := (g.app U).hom.toAlgebra
-      ∀ [Module.Free Γ(Y, U) Γ(X, g ⁻¹ᵁ U)] [Module.Finite Γ(Y, U) Γ(X, g ⁻¹ᵁ U)],
-        Algebra.trace Γ(Y, U) Γ(X, g ⁻¹ᵁ U) = 0) :
-    letI := (g.appLE U V hV.le).hom.toAlgebra
-    ∃ (_ : Module.Free Γ(Y, U) Γ(X, V)) (_ : Module.Finite Γ(Y, U) Γ(X, V)), Algebra.trace Γ(Y, U) Γ(X, V) = 0 := by
-  generalize hφ : g.appLE U V hV.le = φ
-  subst hV
-  obtain rfl : φ = g.app U := by rw [← hφ]; exact (Scheme.Hom.app_eq_appLE g).symm
-  letI : Algebra Γ(Y, U) Γ(X, g ⁻¹ᵁ U) := (g.app U).hom.toAlgebra
-  haveI hF : Module.Free Γ(Y, U) Γ(X, g ⁻¹ᵁ U) := Module.Free.of_basis b
-  haveI hFin : Module.Finite Γ(Y, U) Γ(X, g ⁻¹ᵁ U) := Module.Finite.of_basis b
-  exact ⟨hF, hFin, htz⟩
 
 end U3
 end NormDefTriv
@@ -521,14 +489,6 @@ noncomputable def Gm (V : Y.Opens) [Nonempty V] {V₁ : Y₁.Opens} (h : f ⁻¹
 theorem Gm_add (V : Y.Opens) [Nonempty V] {V₁ : Y₁.Opens} (h : f ⁻¹ᵁ V ≤ V₁) (z z' : Γ(Y₁, V₁)) :
     Gm f V h (z + z') = Gm f V h z + Gm f V h z' := by
   simp only [Gm, map_add]
-
-theorem Gm_sub (V : Y.Opens) [Nonempty V] {V₁ : Y₁.Opens} (h : f ⁻¹ᵁ V ≤ V₁) (z z' : Γ(Y₁, V₁)) :
-    Gm f V h (z - z') = Gm f V h z - Gm f V h z' := by
-  simp only [Gm, map_sub]
-
-theorem Gm_neg (V : Y.Opens) [Nonempty V] {V₁ : Y₁.Opens} (h : f ⁻¹ᵁ V ≤ V₁) (z : Γ(Y₁, V₁)) :
-    Gm f V h (-z) = -Gm f V h z := by
-  simp only [Gm, map_neg]
 
 theorem Gm_res {V V' : Y.Opens} [Nonempty V] [Nonempty V'] (i : V' ≤ V) {V₁ V₁' : Y₁.Opens}
     (h : f ⁻¹ᵁ V ≤ V₁) (h' : f ⁻¹ᵁ V' ≤ V₁') (e : V₁' ≤ V₁) (z : Γ(Y₁, V₁)) :

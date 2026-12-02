@@ -146,13 +146,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] [Algebra R F] [IsFractionRing R F]
 variable [Algebra K R] [IsScalarTower K R F]
 
-theorem ofHeightOneSpectrum_injective :
-    Function.Injective (ofHeightOneSpectrum (K := K) (R := R) (F := F)) := by
-  intro w₁ w₂ h
-  refine HeightOneSpectrum.eq_of_valuation_isEquiv_valuation (K := F) ?_
-  rw [Valuation.isEquiv_iff_valuationSubring]
-  exact congrArg toValuationSubring h
-
 end AlgebraicCurve.Place
 
 namespace WeierstrassCurve

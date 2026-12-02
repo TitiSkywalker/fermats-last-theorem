@@ -90,21 +90,6 @@ theorem schlessinger_unique (hιI : LinearMap.range ι = Submodule.restrictScala
   ringHom_pairRing_ext I V ι C hιI (S := thickening T' V C) ϑ ϑ' (fun a ha => (h.1 a ha).trans (h'.1 a ha).symm)
     (fun v c hh => (h.2 v c hh).trans (h'.2 v c hh).symm)
 
-theorem toReduction_eq_of_mem_pairRing (hI : I ≤ maximalIdeal T') {a b : C} (hab : (a, b) ∈ pairRing I C) :
-    toReduction T' C a = toReduction T' C b := by
-  have hle : I.map (algebraMap T' C) ≤ RingHom.ker (toReduction T' C) := by
-    rw [Ideal.map_le_iff_le_comap]
-    intro t ht
-    rw [Ideal.mem_comap, RingHom.mem_ker]
-    change (1 : ResidueField T') ⊗ₜ[T'] (algebraMap T' C t) = 0
-    rw [Algebra.algebraMap_eq_smul_one, TensorProduct.tmul_smul, TensorProduct.smul_tmul', Algebra.smul_def,
-      mul_one, IsLocalRing.ResidueField.algebraMap_eq, (IsLocalRing.residue_eq_zero_iff t).mpr (hI ht),
-      TensorProduct.zero_tmul]
-  rw [mem_pairRing] at hab
-  have h2 : a - b ∈ I.map (algebraMap T' C) := Ideal.Quotient.eq.mp hab
-  have := hle h2
-  rwa [RingHom.mem_ker, map_sub, sub_eq_zero] at this
-
 section Tensor
 
 variable (W : Type u) [AddCommGroup W] [Module (ResidueField T') W] [Module (ResidueField T')ᵐᵒᵖ W]
@@ -250,23 +235,6 @@ theorem Psi_eq_zero (e : thickening T' (V × V) C) (he : Psi T' V C e = 0) : e =
 
 theorem Psi_injective : Function.Injective (Psi T' V C) := fun a b h =>
   sub_eq_zero.1 (Psi_eq_zero V C (a - b) (by rw [map_sub, h, sub_self]))
-
-theorem jmap_add_eq (e : thickening T' (V × V) C) :
-    jmap T' C V (V × V) (LinearMap.fst (ResidueField T') V V + LinearMap.snd (ResidueField T') V V) e =
-      jmap T' C V (V × V) (LinearMap.fst (ResidueField T') V V) e + jmap T' C V (V × V) (LinearMap.snd (ResidueField T') V V) e -
-        Algebra.TensorProduct.includeLeftRingHom (proj T' C (V × V) e) := by
-  induction e using TensorProduct.induction_on with
-  | zero => simp
-  | tmul c t =>
-    rw [jmap_tmul, jmap_tmul, jmap_tmul, proj_tmul, Algebra.TensorProduct.includeLeftRingHom_apply, smul_tmul_one_eq,
-      ← TensorProduct.tmul_add, ← TensorProduct.tmul_sub]
-    congr 1
-    apply TrivSqZeroExt.ext
-    · simp [TrivSqZeroExt.fst_map]
-    · simp [TrivSqZeroExt.snd_map]
-  | add x y hx hy =>
-    simp only [map_add, hx, hy]
-    abel
 
 end Double
 

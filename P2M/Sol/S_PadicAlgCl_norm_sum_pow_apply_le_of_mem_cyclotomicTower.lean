@@ -24,8 +24,6 @@ lemma one_lt_p : (1 : ℝ) < p := by exact_mod_cast (Fact.out : p.Prime).one_lt
 lemma norm_natCast_p : ‖(p : Ω)‖ = (p : ℝ)⁻¹ := by
   rw [← map_natCast (algebraMap ℚ_[p] Ω) p, norm_algebraMap', Padic.norm_p]
 
-lemma natCast_p_ne_zero : (p : Ω) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
-
 lemma rpow_p_injective : Function.Injective fun x : ℝ => (p : ℝ) ^ x :=
   (Real.strictMono_rpow_of_base_gt_one (one_lt_p p)).injective
 
@@ -378,9 +376,6 @@ theorem VG_all : ∀ n, VG p n := by
   | succ n ih => exact VG_succ p rfl ih
 
 def T (σ : Γ) (y : Ω) : Ω := ∑ j ∈ Finset.range p, (σ ^ j) y
-
-lemma T_add (σ : Γ) (y y' : Ω) : T p σ (y + y') = T p σ y + T p σ y' := by
-  simp only [T, map_add, Finset.sum_add_distrib]
 
 lemma T_sum (σ : Γ) {ι : Type*} (s : Finset ι) (f : ι → Ω) :
     T p σ (∑ i ∈ s, f i) = ∑ i ∈ s, T p σ (f i) := by

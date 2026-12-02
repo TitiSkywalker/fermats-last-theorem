@@ -35,11 +35,6 @@ theorem HolM.mul {A : ℂ → Matrix p q ℂ} {B : ℂ → Matrix q s ℂ} {U : 
   rw [this]
   exact DifferentiableOn.fun_sum (fun k _ => (hA i k).mul (hB k j))
 
-theorem HolM.smul {A : ℂ → Matrix p q ℂ} {c : ℂ → ℂ} {U : Set ℂ} (hc : DifferentiableOn ℂ c U) (hA : HolM A U) :
-    HolM (fun z => c z • A z) U := fun i j => by
-  show DifferentiableOn ℂ (fun z => c z * A z i j) U
-  exact hc.mul (hA i j)
-
 theorem HolM.sum {ι : Type*} {t : Finset ι} {A : ι → ℂ → Matrix p q ℂ} {U : Set ℂ} (hA : ∀ x ∈ t, HolM (A x) U) :
     HolM (fun z => ∑ x ∈ t, A x z) U := by
   intro i j

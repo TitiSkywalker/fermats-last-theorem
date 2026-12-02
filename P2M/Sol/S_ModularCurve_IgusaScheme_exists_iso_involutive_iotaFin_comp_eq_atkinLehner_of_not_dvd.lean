@@ -75,8 +75,6 @@ local notation "FF" => ↥(modularFunctionFieldFull (N * p))
 
 abbrev σ : FF ≃ₐ[ℤp] FF := (atkinLehnerInvolutionFull N p).restrictScalars ℤp
 
-theorem σ_apply (x : FF) : σ N p x = atkinLehnerInvolutionFull N p x := rfl
-
 theorem main (hpN : ¬ p ∣ N) :
     ∃ (w : ModularCurve.IgusaScheme (N * p) p ≅ ModularCurve.IgusaScheme (N * p) p)
       (theta : ↥(IgusaScheme.chartAlgFin (N * p) p) ≃ₐ[ℤp] ↥(IgusaScheme.chartAlgFin (N * p) p)),

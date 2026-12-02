@@ -21,11 +21,6 @@ theorem pullbackCongr_hom_app {Y : Scheme.{u}} {b c : Y ⟶ X} (h : b = c) (N : 
   subst h
   simp [Scheme.Modules.pullbackCongr]
 
-theorem pullbackCongr_inv_app {Y : Scheme.{u}} {b c : Y ⟶ X} (h : b = c) (N : X.Modules) :
-    (Scheme.Modules.pullbackCongr h).inv.app N = eqToHom (by rw [h]) := by
-  subst h
-  simp [Scheme.Modules.pullbackCongr]
-
 theorem pullbackComp_assoc_app {W Y Z : Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ X) (N : X.Modules) :
     (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackComp g h).hom.app N) ≫
         (Scheme.Modules.pullbackComp f (g ≫ h)).hom.app N =
@@ -38,17 +33,6 @@ theorem pullbackComp_assoc_app {W Y Z : Scheme.{u}} (f : W ⟶ Y) (g : Y ⟶ Z) 
   rw [← cancel_epi ((Scheme.Modules.pullbackComp f (g ≫ h)).inv.app N ≫
     (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackComp g h).inv.app N))]
   rw [Category.assoc, Category.assoc, ← CategoryTheory.Functor.map_comp_assoc, Iso.inv_hom_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
-    Iso.inv_hom_id_app, reassoc_of% H, eqToHom_trans, eqToHom_refl]
-
-theorem map_pullbackId_inv_comp_pullbackComp {Y : Scheme.{u}} (f : Y ⟶ X) (N : X.Modules) :
-    (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackId X).inv.app N) ≫
-        (Scheme.Modules.pullbackComp f (𝟙 X)).hom.app N = eqToHom (by simp) := by
-  have H := NatTrans.congr_app (Scheme.Modules.pseudofunctor_left_unitality f) N
-  simp only [NatTrans.comp_app, Functor.whiskerRight_app, Functor.leftUnitor_hom_app, eqToHom_app] at H
-
-  rw [← cancel_epi ((Scheme.Modules.pullbackComp f (𝟙 X)).inv.app N ≫
-    (Scheme.Modules.pullback f).map ((Scheme.Modules.pullbackId X).hom.app N))]
-  rw [Category.assoc, Category.assoc, ← CategoryTheory.Functor.map_comp_assoc, Iso.hom_inv_id_app, CategoryTheory.Functor.map_id, Category.id_comp,
     Iso.inv_hom_id_app, reassoc_of% H, eqToHom_trans, eqToHom_refl]
 
 variable (M : X.Modules)
@@ -76,31 +60,6 @@ theorem loc_baseChange {V V' : Scheme.{u}} (w : V' ⟶ V) (f₁ f₂ : V ⟶ X) 
   rw [pullbackComp_assoc_app, ← NatTrans.naturality_assoc]
   rfl
 
-theorem loc_unit (T₀ : X ⟶ X) (e₀ : T₀ = 𝟙 X) (ψ₀ : M ≅ (Scheme.Modules.pullback T₀).obj M)
-    (hψ₀ : ψ₀ = ((Scheme.Modules.pullbackId X).app M).symm ≪≫ ((Scheme.Modules.pullbackCongr e₀).app M).symm)
-    {V : Scheme.{u}} (f : V ⟶ X) (e : f ≫ T₀ = f) : loc M f f T₀ ψ₀ e = 𝟙 _ := by
-  subst e₀ hψ₀
-  simp only [loc, Iso.trans_hom, Iso.symm_hom, Iso.app_inv, pullbackCongr_hom_app, pullbackCongr_inv_app, eqToHom_refl,
-    Category.comp_id]
-  rw [map_pullbackId_inv_comp_pullbackComp]
-  simp only [eqToHom_refl]
-  rfl
-
-theorem loc_comp (Tg Th Tgh : X ⟶ X) (emul : Tgh = Tg ≫ Th)
-    (ψg : M ≅ (Scheme.Modules.pullback Tg).obj M) (ψh : M ≅ (Scheme.Modules.pullback Th).obj M)
-    (ψgh : M ≅ (Scheme.Modules.pullback Tgh).obj M)
-    (hmul : ψgh = ψg ≪≫ (Scheme.Modules.pullback Tg).mapIso ψh ≪≫ (Scheme.Modules.pullbackComp Tg Th).app M ≪≫
-      ((Scheme.Modules.pullbackCongr emul).app M).symm)
-    {V : Scheme.{u}} (f₁ f₂ f₃ : V ⟶ X) (e₁₂ : f₁ ≫ Tg = f₂) (e₂₃ : f₂ ≫ Th = f₃) (e₁₃ : f₁ ≫ Tgh = f₃) :
-    loc M f₁ f₂ Tg ψg e₁₂ ≫ loc M f₂ f₃ Th ψh e₂₃ = loc M f₁ f₃ Tgh ψgh e₁₃ := by
-  subst emul hmul e₁₂ e₂₃
-  simp only [loc, Iso.trans_hom, Functor.mapIso_hom, Iso.app_hom, Iso.symm_hom, Iso.app_inv, pullbackCongr_hom_app,
-    pullbackCongr_inv_app, eqToHom_refl, Category.comp_id, CategoryTheory.Functor.map_comp, Category.assoc]
-  rw [pullbackComp_assoc_app]
-  simp only [eqToHom_refl, Category.comp_id]
-  rw [← NatTrans.naturality_assoc]
-  rfl
-
 end Loc
 
 namespace Loc
@@ -122,16 +81,6 @@ theorem mapComp'_inv_app {V V' : Scheme.{u}} (f₁ : V ⟶ X) (w : V' ⟶ V) (N 
   simp [Pseudofunctor.mapComp', Scheme.Modules.pseudofunctor, Pseudofunctor.comp, Bicategory.Adj.forget₁,
     LocallyDiscrete.mkPseudofunctor]
   rfl
-
-theorem map_eq_loc (M : X.Modules) {V V' : Scheme.{u}} (w : V' ⟶ V) (f₁ f₂ : V ⟶ X) (T : X ⟶ X)
-    (ψ : M ≅ (Scheme.Modules.pullback T).obj M) (e : f₁ ≫ T = f₂) (e' : (w ≫ f₁) ≫ T = w ≫ f₂)
-    (h₁ : f₁.op.toLoc ≫ w.op.toLoc = (w ≫ f₁).op.toLoc) (h₂ : f₂.op.toLoc ≫ w.op.toLoc = (w ≫ f₂).op.toLoc) :
-    (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).map w.op.toLoc).toFunctor.map (loc M f₁ f₂ T ψ e) =
-      (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₁.op.toLoc w.op.toLoc (w ≫ f₁).op.toLoc h₁).inv.toNatTrans.app M ≫
-        loc M (w ≫ f₁) (w ≫ f₂) T ψ e' ≫
-      (((Scheme.Modules.pseudofunctor.{u}).comp Bicategory.Adj.forget₁).mapComp' f₂.op.toLoc w.op.toLoc (w ≫ f₂).op.toLoc h₂).hom.toNatTrans.app M := by
-  rw [mapComp'_hom_app, mapComp'_inv_app]
-  exact loc_baseChange M w f₁ f₂ T ψ e e'
 
 theorem pullHom_loc (M : X.Modules) {V V' : Scheme.{u}} (w : V' ⟶ V) (f₁ f₂ : V ⟶ X) (T : X ⟶ X)
     (ψ : M ≅ (Scheme.Modules.pullback T).obj M) (e : f₁ ≫ T = f₂)

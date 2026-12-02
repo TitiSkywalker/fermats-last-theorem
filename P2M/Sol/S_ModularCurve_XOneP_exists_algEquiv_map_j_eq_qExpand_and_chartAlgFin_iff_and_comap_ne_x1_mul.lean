@@ -154,16 +154,6 @@ theorem Pres.map_ne_zero_of_inv {f : LaurentSeries L} {x y x' y' : PowerSeries A
   rw [hx0, zero_mul] at hu
   exact mul_ne_zero h.1 h'.1 hu.symm
 
-theorem Pres.red_eq {f : LaurentSeries L} {x y x' y' : PowerSeries A}
-    (h : Pres L f x y) (h' : Pres L f x' y') :
-    toκ x / toκ y = toκ x' / toκ y' := by
-  have hy : toκ y ≠ 0 := fun e => h.1 ((toκ_eq_zero_iff y).mp e)
-  have hy' : toκ y' ≠ 0 := fun e => h'.1 ((toκ_eq_zero_iff y').mp e)
-  have e := congrArg (ofPowerSeries ℤ (IsLocalRing.ResidueField A)) (h.unique h')
-  rw [map_mul, map_mul] at e
-  rw [div_eq_div_iff hy hy']
-  exact e
-
 end Pres
 
 open HahnSeries Polynomial

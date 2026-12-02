@@ -986,11 +986,6 @@ omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem ev_ofNat (n : ℕ) [n.AtLeastTwo] (t : K) : ev (ofNat(n) : PowerSeries K) t = ofNat(n) := by
   rw [← Nat.cast_ofNat, ev_natCast, Nat.cast_ofNat]
 
-omit [IsUltrametricDist K] [CompleteSpace K] in
-theorem hasSum_iff_ev_eq {φ : PowerSeries K} {t a : K} (hs : Summable fun n => PowerSeries.coeff n φ * t ^ n) :
-    HasSum (fun n => PowerSeries.coeff n φ * t ^ n) a ↔ ev φ t = a :=
-  ⟨fun h => h.tsum_eq, fun h => h ▸ hs.hasSum⟩
-
 theorem eq_zero_of_forall_ev_eq_zero {φ : PowerSeries K} (hφ : IsBdd φ)
     (h : ∀ t : K, t ≠ 0 → ‖t‖ < 1 → ev φ t = 0) : φ = 0 := by
   obtain ⟨q₀, hq₀0, hq₀1⟩ := NormedField.exists_norm_lt_one K
@@ -1637,13 +1632,6 @@ theorem tateBase_a₁ : (tateBase K p).a₁ = 1 := by
   rw [show (tateLaurent K).a₁ = 1 from by
     simp [tateLaurent, WeierstrassCurve.map_a₁, tatePowerSeries]]
   exact map_one _
-
-theorem tateBase_a₂ : (tateBase K p).a₂ = 0 := by
-  show ((tateLaurent K).map (qExpand K p)).a₂ = 0
-  rw [WeierstrassCurve.map_a₂]
-  rw [show (tateLaurent K).a₂ = 0 from by
-    simp [tateLaurent, WeierstrassCurve.map_a₂, tatePowerSeries]]
-  exact map_zero _
 
 theorem tateBase_a₃ : (tateBase K p).a₃ = 0 := by
   show ((tateLaurent K).map (qExpand K p)).a₃ = 0

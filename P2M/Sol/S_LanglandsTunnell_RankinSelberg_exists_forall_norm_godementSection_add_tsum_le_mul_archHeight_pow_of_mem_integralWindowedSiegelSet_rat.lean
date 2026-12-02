@@ -56,9 +56,6 @@ theorem ideleNorm_inv (t : (AdeleRing (𝓞 F) F)ˣ) : ideleNorm F t⁻¹ = (ide
 
 theorem ideleNorm_ne_zero (t : (AdeleRing (𝓞 F) F)ˣ) : ideleNorm F t ≠ 0 := (ideleNorm_pos t).ne'
 
-theorem ofReal_ideleNorm_ne_zero (t : (AdeleRing (𝓞 F) F)ˣ) : ((ideleNorm F t : ℝ) : ℂ) ≠ 0 :=
-  ofReal_ne_zero.mpr (ideleNorm_ne_zero t)
-
 theorem centralScalar_coe (z : (AdeleRing (𝓞 F) F)ˣ) :
     ((centralScalar (𝓞 F) F z : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) =
       (z : AdeleRing (𝓞 F) F) • (1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
@@ -72,11 +69,6 @@ theorem centralScalar_apply (z : (AdeleRing (𝓞 F) F)ˣ) (i j : Fin 2) :
       if i = j then (z : AdeleRing (𝓞 F) F) else 0 := by
   rw [centralScalar_coe, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul, mul_ite, mul_one, mul_zero]
 
-theorem centralScalar_mul_coe (z : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) :
-    ((centralScalar (𝓞 F) F z * g : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) =
-      (z : AdeleRing (𝓞 F) F) • (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-  rw [Matrix.GeneralLinearGroup.coe_mul, centralScalar_coe, Matrix.smul_mul, Matrix.one_mul]
-
 theorem centralScalar_comm (z : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) :
     centralScalar (𝓞 F) F z * g = g * centralScalar (𝓞 F) F z := by
   apply Units.ext
@@ -89,29 +81,6 @@ theorem det_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (�
   rw [map_mul, Units.val_mul, Units.val_mul, Units.val_mul, Matrix.GeneralLinearGroup.val_det_apply,
     Matrix.GeneralLinearGroup.val_det_apply, centralScalar_coe, Matrix.det_smul, Matrix.det_one, mul_one,
     Fintype.card_fin, pow_two]
-
-theorem continuous_centralScalar : Continuous (centralScalar (𝓞 F) F : (AdeleRing (𝓞 F) F)ˣ → AdelicGL2 (𝓞 F) F) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · have h1 : Continuous fun z : (AdeleRing (𝓞 F) F)ˣ =>
-        (z : AdeleRing (𝓞 F) F) • (1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) :=
-      Units.continuous_val.smul continuous_const
-    exact h1.congr fun z => (centralScalar_coe z).symm
-  · have h1 : Continuous fun z : (AdeleRing (𝓞 F) F)ˣ =>
-        ((z⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) • (1 : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) :=
-      (Units.continuous_val.comp continuous_inv).smul continuous_const
-    refine h1.congr fun z => ?_
-    show _ = ((↑(centralScalar (𝓞 F) F z)⁻¹ : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)))
-    rw [← map_inv]
-    exact (centralScalar_coe z⁻¹).symm
-
-theorem continuous_det : Continuous (Matrix.GeneralLinearGroup.det : AdelicGL2 (𝓞 F) F → (AdeleRing (𝓞 F) F)ˣ) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · exact (continuous_id.matrix_det).comp Units.continuous_val
-  · have : (fun g : AdelicGL2 (𝓞 F) F => ((↑(Matrix.GeneralLinearGroup.det g)⁻¹ : AdeleRing (𝓞 F) F))) =
-        fun g : AdelicGL2 (𝓞 F) F => ((g⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)).det := by
-      funext g; rw [← map_inv]; rfl
-    rw [this]
-    exact (continuous_id.matrix_det).comp (Units.continuous_val.comp continuous_inv)
 
 theorem centralScalar_mul_mem_siegel {c u : ℝ} {z : (AdeleRing (𝓞 F) F)ˣ} (hz : ((z : AdeleRing (𝓞 F) F)).2 = 1)
     {h : AdelicGL2 (𝓞 F) F} (hh : h ∈ integralWindowedSiegelSet F c u) :
@@ -136,9 +105,6 @@ variable (F) in
 
 def normSec : ℝ≥0ˣ →* (AdeleRing (𝓞 F) F)ˣ :=
   (NumberField.TateGlobal.exists_continuous_monoidHom_ideleNorm_apply_eq F).choose
-
-theorem continuous_normSec : Continuous (normSec F) :=
-  (NumberField.TateGlobal.exists_continuous_monoidHom_ideleNorm_apply_eq F).choose_spec.1
 
 theorem ideleNorm_normSec (r : ℝ≥0ˣ) : ideleNorm F (normSec F r) = ((r : ℝ≥0) : ℝ) :=
   (NumberField.TateGlobal.exists_continuous_monoidHom_ideleNorm_apply_eq F).choose_spec.2.1 r
@@ -171,9 +137,6 @@ theorem ideleNorm_zed_mul_self (g : AdelicGL2 (𝓞 F) F) :
 theorem zed_inv_snd (g : AdelicGL2 (𝓞 F) F) : (((zed g)⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 = 1 := by
   rw [zed, ← map_inv]; exact normSec_snd _
 
-theorem eq_zed_mul_gone (g : AdelicGL2 (𝓞 F) F) : g = centralScalar (𝓞 F) F (zed g) * gone g := by
-  rw [gone, ← mul_assoc, ← map_mul, mul_inv_cancel, map_one, one_mul]
-
 theorem det_gone (g : AdelicGL2 (𝓞 F) F) :
     Matrix.GeneralLinearGroup.det (gone g) = (zed g)⁻¹ * (zed g)⁻¹ * Matrix.GeneralLinearGroup.det g := by
   rw [gone, det_centralScalar_mul]
@@ -181,28 +144,6 @@ theorem det_gone (g : AdelicGL2 (𝓞 F) F) :
 theorem ideleNorm_det_gone (g : AdelicGL2 (𝓞 F) F) : ideleNorm F (Matrix.GeneralLinearGroup.det (gone g)) = 1 := by
   rw [det_gone, ideleNorm_mul, ideleNorm_mul, ideleNorm_inv, ← mul_inv, ideleNorm_zed_mul_self,
     inv_mul_cancel₀ (ideleNorm_ne_zero _)]
-
-theorem continuous_rootDet : Continuous (rootDet : AdelicGL2 (𝓞 F) F → ℝ≥0ˣ) := by
-  have hc : Continuous fun g : AdelicGL2 (𝓞 F) F => Real.sqrt (ideleNorm F (Matrix.GeneralLinearGroup.det g)) :=
-    Real.continuous_sqrt.comp (NumberField.TateGlobal.continuous_ideleNorm_det F)
-  have hne : ∀ g : AdelicGL2 (𝓞 F) F, Real.sqrt (ideleNorm F (Matrix.GeneralLinearGroup.det g)) ≠ 0 := fun g =>
-    Real.sqrt_ne_zero'.mpr (ideleNorm_pos _)
-  have hc' : Continuous fun g : AdelicGL2 (𝓞 F) F =>
-      (⟨Real.sqrt (ideleNorm F (Matrix.GeneralLinearGroup.det g)), Real.sqrt_nonneg _⟩ : ℝ≥0) := hc.subtype_mk _
-  have hci : Continuous fun g : AdelicGL2 (𝓞 F) F =>
-      (⟨(Real.sqrt (ideleNorm F (Matrix.GeneralLinearGroup.det g)))⁻¹, inv_nonneg.mpr (Real.sqrt_nonneg _)⟩ : ℝ≥0) :=
-    (hc.inv₀ hne).subtype_mk _
-  refine Units.continuous_iff.mpr ⟨hc', hci.congr fun g => ?_⟩
-  show _ = ((↑(rootDet g)⁻¹ : ℝ≥0))
-  rw [rootDet, Units.val_inv_eq_inv_val, Units.val_mk0]
-  apply NNReal.eq
-  rfl
-
-theorem continuous_zed : Continuous (zed : AdelicGL2 (𝓞 F) F → (AdeleRing (𝓞 F) F)ˣ) :=
-  continuous_normSec.comp continuous_rootDet
-
-theorem continuous_gone : Continuous (gone : AdelicGL2 (𝓞 F) F → AdelicGL2 (𝓞 F) F) :=
-  ((continuous_centralScalar.comp continuous_zed.inv).mul continuous_id)
 
 theorem gone_mul (h t₀ : AdelicGL2 (𝓞 F) F) :
     gone (h * t₀) = (centralScalar (𝓞 F) F (zed (h * t₀))⁻¹ * h) * t₀ := by

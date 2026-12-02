@@ -87,10 +87,6 @@ section Algebra
 
 variable (L : Type) [Field L] [NumberField L]
 
-theorem coe_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
-    ((centralScalar (𝓞 L) L z : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) =
-      Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
-
 theorem continuous_centralScalar :
     Continuous (centralScalar (𝓞 L) L : (AdeleRing (𝓞 L) L)ˣ → AdelicGL2 (𝓞 L) L) := by
   have hsc : Continuous (Matrix.scalar (Fin 2) : AdeleRing (𝓞 L) L → Matrix (Fin 2) (Fin 2) _) := by
@@ -99,12 +95,6 @@ theorem continuous_centralScalar :
     · subst hij; simpa [Matrix.scalar_apply] using continuous_id'
     · simpa [Matrix.scalar_apply, hij] using continuous_const
   exact Continuous.units_map _ hsc
-
-theorem centralScalar_comm (z : (AdeleRing (𝓞 L) L)ˣ) (g : AdelicGL2 (𝓞 L) L) :
-    centralScalar (𝓞 L) L z * g = g * centralScalar (𝓞 L) L z := by
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, coe_centralScalar]
-  exact (Matrix.scalar_commute (n := Fin 2) (z : AdeleRing (𝓞 L) L) (fun r' => Commute.all _ r') _).eq
 
 theorem det_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     Matrix.GeneralLinearGroup.det (centralScalar (𝓞 L) L z) = z ^ 2 := by
@@ -156,90 +146,6 @@ end Algebra
 section Modulus
 
 variable (K L : Type) [Field K] [Field L] [NumberField L] [Algebra K L]
-
-def actEquiv (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) :
-    AdeleRing (𝓞 L) L ≃ₜ+ AdeleRing (𝓞 L) L :=
-  { ((D.act σ : RingAut (AdeleRing (𝓞 L) L)) : AdeleRing (𝓞 L) L ≃+* AdeleRing (𝓞 L) L).toAddEquiv with
-    continuous_toFun := D.continuous_act σ
-    continuous_invFun := by
-      have h : Continuous (D.act σ⁻¹ : RingAut (AdeleRing (𝓞 L) L)) := D.continuous_act σ⁻¹
-      have heq : (((D.act σ : RingAut (AdeleRing (𝓞 L) L)) : AdeleRing (𝓞 L) L ≃+* AdeleRing (𝓞 L) L).toAddEquiv.symm :
-          AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = (D.act σ⁻¹ : RingAut (AdeleRing (𝓞 L) L)) := by
-        funext a
-        rw [map_inv]
-        rfl
-      show Continuous ((((D.act σ : RingAut (AdeleRing (𝓞 L) L)) : AdeleRing (𝓞 L) L ≃+* AdeleRing (𝓞 L) L).toAddEquiv.symm))
-      rw [heq]; exact h }
-
-theorem actEquiv_apply (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (a : AdeleRing (𝓞 L) L) :
-    actEquiv K L D σ a = (D.act σ : RingAut (AdeleRing (𝓞 L) L)) a := rfl
-
-theorem ideleNorm_unitsMap_act (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (z : (AdeleRing (𝓞 L) L)ˣ) :
-    ideleNorm L (Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* _) z) =
-      ideleNorm L z := by
-  classical
-  letI : MeasurableSpace (AdeleRing (𝓞 L) L) := borel _
-  haveI : BorelSpace (AdeleRing (𝓞 L) L) := ⟨rfl⟩
-  set θ := actEquiv K L D σ with hθ
-  set μ : Measure (AdeleRing (𝓞 L) L) := Measure.addHaar with hμ
-  haveI : μ.IsAddHaarMeasure := by rw [hμ]; infer_instance
-  set ν : Measure (AdeleRing (𝓞 L) L) := Measure.map θ.symm μ with hν
-  haveI hνH : ν.IsAddHaarMeasure := θ.symm.isAddHaarMeasure_map μ
-  haveI : μ.Regular := by rw [hμ]; infer_instance
-  haveI : ν.Regular := Measure.Regular.map θ.symm.toHomeomorph
-  obtain ⟨s, hs_compact, hs_mem⟩ := exists_compact_mem_nhds (0 : AdeleRing (𝓞 L) L)
-  have hs0 : μ s ≠ 0 := (Measure.measure_pos_of_mem_nhds μ hs_mem).ne'
-  have hstop : μ s ≠ ⊤ := hs_compact.measure_lt_top.ne
-  set w : (AdeleRing (𝓞 L) L)ˣ := Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom :
-    AdeleRing (𝓞 L) L →* _) z with hw
-  have hθsymm : ∀ b, (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (θ.symm b) = b := fun b => θ.apply_symm_apply b
-  have hset : (w • s : Set (AdeleRing (𝓞 L) L)) = θ '' (z • (θ.symm '' s)) := by
-    ext a
-    simp only [Set.mem_smul_set, Set.mem_image]
-    constructor
-    · rintro ⟨b, hb, rfl⟩
-      refine ⟨(z : AdeleRing (𝓞 L) L) * θ.symm b, ⟨θ.symm b, ⟨b, hb, rfl⟩, rfl⟩, ?_⟩
-      rw [actEquiv_apply, map_mul, hθsymm, Units.smul_def, smul_eq_mul]
-      rfl
-    · rintro ⟨_, ⟨_, ⟨b, hb, rfl⟩, rfl⟩, rfl⟩
-      refine ⟨b, hb, ?_⟩
-      rw [Units.smul_def, Units.smul_def, smul_eq_mul, smul_eq_mul, actEquiv_apply, map_mul, hθsymm]
-      rfl
-  have himg : ∀ B : Set (AdeleRing (𝓞 L) L), μ (θ '' B) = ν B := by
-    intro B
-    have hmap : ν B = μ (θ.symm ⁻¹' B) := (θ.symm.toHomeomorph.measurableEmbedding).map_apply μ B
-    rw [hmap]
-    congr 1
-    ext a
-    simp only [Set.mem_preimage, Set.mem_image]
-    constructor
-    · rintro ⟨b, hb, rfl⟩
-      rwa [θ.symm_apply_apply]
-    · intro ha
-      exact ⟨θ.symm a, ha, θ.apply_symm_apply a⟩
-  have himg' : θ '' (θ.symm '' s) = s := by
-    rw [← Set.image_comp]
-    convert Set.image_id s
-    first | (funext a; exact θ.apply_symm_apply a) | exact θ.apply_symm_apply _
-  have h1 := distribHaarChar_mul μ w s
-  have h2 := distribHaarChar_mul ν z (θ.symm '' s)
-  rw [hset, himg, ← h2, ← himg, himg'] at h1
-  have hcancel : distribHaarChar (AdeleRing (𝓞 L) L) w = distribHaarChar (AdeleRing (𝓞 L) L) z := by
-    have := congrArg (fun t => t / μ s) h1
-    try simp only at this
-    rwa [ENNReal.mul_div_cancel_right hs0 hstop, ENNReal.mul_div_cancel_right hs0 hstop, ENNReal.coe_inj] at this
-  unfold NumberField.TateGlobal.ideleNorm
-  rw [hw] at hcancel
-  exact_mod_cast congrArg (fun t : ℝ≥0 => (t : ℝ)) hcancel
-
-theorem ideleNorm_det_sigmaAdelicAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (g : AdelicGL2 (𝓞 L) L) :
-    ideleNorm L (Matrix.GeneralLinearGroup.det (sigmaAdelicAct K L D σ g)) =
-      ideleNorm L (Matrix.GeneralLinearGroup.det g) := by
-  unfold sigmaAdelicAct
-  rw [Matrix.GeneralLinearGroup.map_det]
-  exact ideleNorm_unitsMap_act K L D σ _
 
 end Modulus
 

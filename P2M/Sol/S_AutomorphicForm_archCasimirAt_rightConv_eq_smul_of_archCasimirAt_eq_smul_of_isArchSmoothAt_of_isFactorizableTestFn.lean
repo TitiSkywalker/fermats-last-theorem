@@ -370,13 +370,6 @@ theorem archDerivAt_Dconj (M : GL (Fin 2) ℝ) (d i : ArchDir) {θ : AdelicGL2 (
     archDerivAt_smul]
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
 
-omit hw in
-theorem rightTranslate_combo (k : AdelicGL2 (𝓞 F) F) (a b : ℂ) (θ₁ θ₂ θ₃ : AdelicGL2 (𝓞 F) F → ℂ) :
-    -(a • rightTranslate F k θ₁ - b • rightTranslate F k θ₂ + rightTranslate F k θ₃) =
-      rightTranslate F k (-(a • θ₁ - b • θ₂ + θ₃)) := by
-  funext g
-  simp only [rightTranslate, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
-
 end CasCore17
 
 namespace CasCore17
@@ -512,25 +505,6 @@ open NumberField.InfinitePlace NumberField.InfinitePlace.Completion Matrix
 
 variable {F : Type} [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.IsReal)
 
-omit hw in
-theorem continuous_rightTranslate {θ : AdelicGL2 (𝓞 F) F → ℂ} (hθ : Continuous θ) (k : AdelicGL2 (𝓞 F) F) :
-    Continuous (rightTranslate F k θ) :=
-  hθ.comp (continuous_id.mul continuous_const)
-
-theorem continuous_Dconj (M : GL (Fin 2) ℝ) (d : ArchDir) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (h : ∀ e : ArchDir, Continuous (archDerivAt hw e θ)) : Continuous (Dconj hw M d θ) := by
-  unfold Dconj
-  exact (((h .H).const_smul (cf M d .H)).add ((h .E).const_smul (cf M d .E))).add ((h .Fm).const_smul (cf M d .Fm))
-
-theorem continuous_archDerivAt_Dconj (M : GL (Fin 2) ℝ) (d i : ArchDir) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hθ : IsArchSmoothAt hw θ) (h2 : ∀ e e' : ArchDir, Continuous (archDerivAt hw e (archDerivAt hw e' θ))) :
-    Continuous (archDerivAt hw i (Dconj hw M d θ)) := by
-  have : archDerivAt hw i (Dconj hw M d θ) = fun g => cf M d .H * archDerivAt hw i (archDerivAt hw .H θ) g +
-      cf M d .E * archDerivAt hw i (archDerivAt hw .E θ) g + cf M d .Fm * archDerivAt hw i (archDerivAt hw .Fm θ) g :=
-    funext fun g => archDerivAt_Dconj hw M d i hθ g
-  rw [this]
-  exact ((continuous_const.mul (h2 i .H)).add (continuous_const.mul (h2 i .E))).add (continuous_const.mul (h2 i .Fm))
-
 theorem casimir_identity (M : GL (Fin 2) ℝ) {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAt hw φ) (g : AdelicGL2 (𝓞 F) F) :
     -((1 / 4 : ℂ) * Dconj hw M .H (Dconj hw M .H φ) g - (1 / 2 : ℂ) * Dconj hw M .H φ g + Dconj hw M .E (Dconj hw M .Fm φ) g) =
       archCasimirAt hw φ g := by
@@ -568,20 +542,6 @@ theorem archCasimirAt_rightTranslate (M : GL (Fin 2) ℝ) {φ : AdelicGL2 (𝓞 
   simp only [Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, smul_eq_mul, rightTranslate]
   exact casimir_identity hw M hφ (g * archRealGLAt hw M)
 
-theorem package (M : GL (Fin 2) ℝ) (x : AdelicGL2 (𝓞 F) F → ℂ) (hxs : IsArchSmoothAt hw x)
-    (hD1 : ∀ d : ArchDir, Continuous (archDerivAt hw d x))
-    (hD2 : ∀ d d' : ArchDir, Continuous (archDerivAt hw d (archDerivAt hw d' x))) :
-    IsArchSmoothAt hw (rightTranslate F (archRealGLAt hw M) x) ∧
-    (∀ d : ArchDir, Continuous (archDerivAt hw d (rightTranslate F (archRealGLAt hw M) x))) ∧
-    (∀ d d' : ArchDir, Continuous (archDerivAt hw d (archDerivAt hw d' (rightTranslate F (archRealGLAt hw M) x)))) ∧
-    archCasimirAt hw (rightTranslate F (archRealGLAt hw M) x) = rightTranslate F (archRealGLAt hw M) (archCasimirAt hw x) := by
-  refine ⟨isArchSmoothAt_rightTranslate hw M hxs, fun d => ?_, fun d d' => ?_, archCasimirAt_rightTranslate hw M hxs⟩
-  · rw [archDerivAt_rightTranslate_eq_Dconj hw M hxs]
-    exact continuous_rightTranslate (continuous_Dconj hw M d hD1) _
-  · rw [archDerivAt_rightTranslate_eq_Dconj hw M hxs, archDerivAt_rightTranslate_eq_Dconj hw M (isArchSmoothAt_Dconj hw M d' hxs)]
-    refine continuous_rightTranslate (continuous_Dconj hw M d fun e => ?_) _
-    exact continuous_archDerivAt_Dconj hw M d' e hxs hD2
-
 end CasCore17
 
 namespace CommConv17
@@ -608,10 +568,6 @@ theorem conv_smooth_and_deriv {x : AdelicGL2 (𝓞 F) F → ℂ} (hx : Continuou
     {β : AdelicGL2 (𝓞 F) F → ℂ} (hβ : IsFactorizableTestFn F β) :
     IsArchSmoothAt hw (rightConv F x β) ∧ archDerivAt hw d (rightConv F x β) = rightConv F x (Lf hw d β) :=
   (AutomorphicForm.archDerivAt_rightConv_eq_rightConv_deriv_of_isFactorizableTestFn F hw d).1 x β hx hβ
-
-theorem continuous_conv {x : AdelicGL2 (𝓞 F) F → ℂ} (hx : Continuous x) {β : AdelicGL2 (𝓞 F) F → ℂ}
-    (hβ : IsFactorizableTestFn F β) : Continuous (rightConv F x β) :=
-  (AutomorphicForm.continuous_rightConv_and_contDiff_of_isFactorizableTestFn F x hx β hβ).1
 
 section Lin
 
@@ -853,8 +809,6 @@ theorem tc_contDiffOn_tcInv : ContDiffOn ℝ (⊤ : ℕ∞) tcInv U :=
   contDiffOn_pi.2 fun i => contDiffOn_pi.2 fun j =>
     (tc_contDiff_adj i j).contDiffOn.div tc_contDiff_det.contDiffOn fun _ he => he
 
-theorem tc_tcInv_mem {e : Ent} (he : e ∈ U) : tcInv e ∈ U := tc_det_tcInv he
-
 theorem isOpen_U : IsOpen (U : Set Ent) := isOpen_setOf_det_ne_zero
 
 theorem l5_lift_inv {e : Ent} (he : (Matrix.of e).det ≠ 0) :
@@ -930,15 +884,6 @@ theorem continuous_mul_bump₁ {h : Ent → ℂ} (hh : ContinuousOn h U) {ρ : E
     (hρU : tsupport ρ ⊆ U) : Continuous fun x : Ent => h x * ρ x :=
   (continuous_mul_bump (X := Unit) (h := fun p => h p.2) (hh.comp continuousOn_snd fun p hp => hp.2) hρc hρU).comp
     (Continuous.prodMk_right ())
-
-theorem continuous_moll_integrand' {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) {ρ : Ent → ℂ} (hρc : Continuous ρ)
-    (hρU : tsupport ρ ⊆ U) : Continuous fun p : AdelicGL2 (𝓞 F) F × Ent => φ (p.1 * archRealLiftAt hw p.2) * ρ p.2 :=
-  continuous_mul_bump (h := fun p : AdelicGL2 (𝓞 F) F × Ent => φ (p.1 * archRealLiftAt hw p.2))
-    (hφ.comp_continuousOn (continuousOn_fst.mul ((continuousOn_lift hw).comp continuousOn_snd fun p hp => hp.2))) hρc hρU
-
-theorem continuous_moll_integrand {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) {ρ : Ent → ℂ} (hρ : IsBump ρ) :
-    Continuous fun p : AdelicGL2 (𝓞 F) F × Ent => φ (p.1 * archRealLiftAt hw p.2) * ρ p.2 :=
-  continuous_moll_integrand' hw hφ hρ.smooth.continuous hρ.tsupp
 
 theorem continuous_moll_integrand₁ {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) {ρ : Ent → ℂ} (hρc : Continuous ρ)
     (hρU : tsupport ρ ⊆ U) (g : AdelicGL2 (𝓞 F) F) : Continuous fun x : Ent => φ (g * archRealLiftAt hw x) * ρ x :=
@@ -1149,11 +1094,6 @@ def lmulLin (A : Matrix (Fin 2) (Fin 2) ℝ) : Ent →ₗ[ℝ] Ent where
     rw [Matrix.mul_smul]
     rfl
 
-theorem lmulLin_apply (A : Matrix (Fin 2) (Fin 2) ℝ) (x : Ent) : lmulLin A x = Matrix.of.symm (A * Matrix.of x) := rfl
-
-theorem lmulLin_apply_apply (A : Matrix (Fin 2) (Fin 2) ℝ) (x : Ent) (i j : Fin 2) :
-    lmulLin A x i j = ∑ k, A i k * x k j := rfl
-
 def uncurryEnt : Ent ≃ₗ[ℝ] (Fin 2 × Fin 2 → ℝ) where
   toFun x p := x p.1 p.2
   invFun y i j := y (i, j)
@@ -1206,9 +1146,6 @@ theorem det_archFlowMatrix (d : ArchDir) (t : ℝ) : ((archFlowMatrix d t : GL (
   · show ((lowerUnipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
     rw [lowerUnipotentGL2_coe, Matrix.det_fin_two_of]
     ring
-
-theorem lmul_eq (d : ArchDir) (t : ℝ) (x : Ent) :
-    lmul d t x = lmulLin ((archFlowMatrix d t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) x := rfl
 
 theorem lmul_zero (d : ArchDir) (x : Ent) : lmul d 0 x = x := by
   rw [lmul, archFlowMatrix_zero, Units.val_one, Matrix.one_mul, Equiv.symm_apply_apply]
@@ -1446,13 +1383,6 @@ theorem tc_integrable_fderiv [IsFiniteMeasure ν] {G : X → Ent → Y} (hF : Tc
   rw [tc_norm_fderiv_eq]
   exact hx e₀ (mem_ball_self hρ)
 
-theorem tc_integrable_zero [IsFiniteMeasure ν] {G : X → Ent → Y} (hF : TcFamily ν G) {e₀ : Ent}
-    (he₀ : e₀ ∈ U) : Integrable (fun x => G x e₀) ν := by
-  obtain ⟨ρ, hρ, -, C, hC⟩ := hF.bound e₀ he₀ 0
-  refine Integrable.of_bound (tc_aesm_of_zero (hF.meas 0 e₀ he₀)) C (hC.mono fun x hx => ?_)
-  have h0 := hx e₀ (mem_ball_self hρ)
-  rwa [norm_iteratedFDeriv_zero] at h0
-
 theorem tc_hasFDerivAt_integral [IsFiniteMeasure ν] {G : X → Ent → Y} (hF : TcFamily ν G) {e₀ : Ent}
     (he₀ : e₀ ∈ U) :
     HasFDerivAt (fun e => ∫ x, G x e ∂ν) (∫ x, fderiv ℝ (G x) e₀ ∂ν) e₀ := by
@@ -1543,10 +1473,6 @@ theorem preimage_rmulCLM_U {x : Ent} (hx : x ∈ U) : (rmulCLM x) ⁻¹' U = U :
   show (Matrix.of (rmulCLM x e)).det ≠ 0 ↔ (Matrix.of e).det ≠ 0
   rw [det_rmulCLM]
   exact ⟨fun h h0 => h (by rw [h0, zero_mul]), fun h => mul_ne_zero h hx⟩
-
-theorem coe_mkOfDetNeZero {x : Ent} (hx : (Matrix.of x).det ≠ 0) :
-    ((Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of x) hx : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = Matrix.of x :=
-  rfl
 
 theorem Rl_eq_rightTranslate {x : Ent} (hx : x ∈ U) (φ : AdelicGL2 (𝓞 F) F → ℂ) :
     Rl hw x φ = rightTranslate F (archRealGLAt hw (Matrix.GeneralLinearGroup.mkOfDetNeZero (Matrix.of x) hx)) φ := by

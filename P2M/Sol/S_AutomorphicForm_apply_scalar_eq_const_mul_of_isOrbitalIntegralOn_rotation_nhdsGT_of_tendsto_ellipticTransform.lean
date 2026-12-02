@@ -178,10 +178,6 @@ theorem rotGL_val (θ : ℝ) :
     ((rotGL θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] :=
   rfl
 
-theorem rotGL_inv_val (θ : ℝ) :
-    (((rotGL θ)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ] :=
-  rfl
-
 theorem continuous_rotGL : Continuous rotGL := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · have : (Units.val ∘ rotGL) = fun θ => !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := rfl
@@ -193,12 +189,6 @@ theorem continuous_rotGL : Continuous rotGL := by
     rw [this]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
-
-theorem rotGL_zero : rotGL 0 = 1 := by
-  refine Units.ext ?_
-  rw [rotGL_val, Real.cos_zero, Real.sin_zero]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
 
 def triU (q : ℝ × ℝ × ℝ) : GL (Fin 2) ℝ :=
   ⟨!![max q.1 1, max q.1 1 * q.2.2; 0, max q.2.1 1],
@@ -282,37 +272,6 @@ theorem val_scalar_two (cu : ℝˣ) :
   rw [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
-
-theorem ellipticElt_eq (r θ : ℝ) (hr : 0 < r) (cu : ℝˣ) (hcu : (cu : ℝ) = r) :
-    ellipticElt r θ hr = Matrix.GeneralLinearGroup.scalar (Fin 2) cu * rotGL θ := by
-  refine Units.ext ?_
-  rw [Units.val_mul, ellipticElt_val, val_scalar_two, rotGL_val, hcu]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem continuous_ellipticElt (r : ℝ) (hr : 0 < r) : Continuous fun θ => ellipticElt r θ hr := by
-  have : (fun θ => ellipticElt r θ hr) =
-      fun θ => Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 r hr.ne') * rotGL θ :=
-    funext fun θ => ellipticElt_eq r θ hr _ rfl
-  rw [this]
-  exact continuous_const.mul continuous_rotGL
-
-theorem ellipticElt_zero (r : ℝ) (hr : 0 < r) (cu : ℝˣ) (hcu : (cu : ℝ) = r) :
-    ellipticElt r 0 hr = Matrix.GeneralLinearGroup.scalar (Fin 2) cu := by
-  rw [ellipticElt_eq r 0 hr cu hcu, rotGL_zero, mul_one]
-
-theorem det_ellipticElt (r θ : ℝ) (hr : 0 < r) (cu : ℝˣ) (hcu : (cu : ℝ) = r) :
-    Matrix.GeneralLinearGroup.det (ellipticElt r θ hr) = cu ^ 2 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, ellipticElt_val, Matrix.det_fin_two_of, Units.val_pow_eq_pow_val, hcu]
-  linear_combination r ^ 2 * Real.cos_sq_add_sin_sq θ
-
-theorem isRegularSemisimple_ellipticElt {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0) :
-    IsRegularSemisimple (ellipticElt r θ hr) := by
-  rw [isRegularSemisimple_iff_ne_zero, ellipticElt_val, Matrix.trace_fin_two_of, Matrix.det_fin_two_of]
-  intro h
-  have h2 : (r * Real.sin θ) ^ 2 = 0 := by linear_combination (-1 / 4 : ℝ) * h
-  exact mul_ne_zero hr.ne' hs (pow_eq_zero_iff two_ne_zero |>.1 h2)
 
 end Group
 
@@ -634,25 +593,6 @@ theorem toReal_centralizerBox_pos {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ �
 end Torus
 
 section Neg
-
-theorem continuous_neg_GL : Continuous fun u : GL (Fin 2) ℝ => -u := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact (Units.continuous_val (M := Matrix (Fin 2) (Fin 2) ℝ)).neg.congr fun u => rfl
-  · exact (Units.continuous_coe_inv (M := Matrix (Fin 2) (Fin 2) ℝ)).neg.congr fun u => rfl
-
-def negGL : GL (Fin 2) ℝ ≃ₜ GL (Fin 2) ℝ where
-  toEquiv := Equiv.neg (GL (Fin 2) ℝ)
-  continuous_toFun := continuous_neg_GL
-  continuous_invFun := continuous_neg_GL
-
-theorem negGL_apply (g : GL (Fin 2) ℝ) : negGL g = -g := rfl
-
-theorem neg_scalar_neg (cu : ℝˣ) :
-    -(Matrix.GeneralLinearGroup.scalar (Fin 2) (-cu)) = Matrix.GeneralLinearGroup.scalar (Fin 2) cu := by
-  refine Units.ext ?_
-  rw [Units.val_neg, val_scalar_two, val_scalar_two, Units.val_neg]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
 
 end Neg
 

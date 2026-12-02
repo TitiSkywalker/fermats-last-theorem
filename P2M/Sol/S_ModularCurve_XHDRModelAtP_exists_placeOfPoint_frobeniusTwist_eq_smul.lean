@@ -19,14 +19,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry P2MW.S_ModularC
 open scoped MatrixGroups TensorProduct
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Spec.map_comp Spec Spec.map Scheme Scheme.ΓSpecIso powCharRingHom powCharRingHom_apply Scheme.frobenius_comp Scheme.natCast_eq_zero_ΓSpec Scheme.frobenius_Spec" end AlgebraicGeometry
-p2m_open_scoped "AlgebraicGeometry" in
-
-theorem AlgebraicGeometry.frobplace_natCast_eq_zero_of_hom_Spec {κ : Type} [CommRing κ] (p : ℕ) (hκ : (p : κ) = 0)
-    {Y : Scheme.{0}} (f : Y ⟶ Spec (CommRingCat.of κ)) : (p : Γ(Y, ⊤)) = 0 := by
-  have h : f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of κ)).inv.hom (p : κ)) = (p : Γ(Y, ⊤)) := by
-    rw [map_natCast, map_natCast]
-  rw [← h, hκ, map_zero, map_zero]
-
 namespace ModularCurve p2m_export "ModularCurve" "XHDRLevel.ΓN XHDRModelAtP infSubgroup translation_mem_GammaH qExpFunctionFieldC qExpFrobeniusPlaceModL jqModC XHDRLevel.placeOfPoint_inv_efib_comp_eq_qExpFrobeniusPlaceModL_of_chart_pow qExpFrobeniusPlaceModL_eq_qExpArithFrobC_smul qExpArithFrobC coeff_qExpArithFrobC_smul qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental exists_transcendental_finiteDimensional_qExpFunctionFieldC_residueField" namespace XHDRLevel p2m_export "ModularCurve.XHDRLevel" "R X toBase chartAlgFin ιFin fibre ΓN placeOfPoint_inv_efib_comp_eq_qExpFrobeniusPlaceModL_of_chart_pow" end ModularCurve.XHDRLevel
 p2m_open_scoped "ModularCurve ModularCurve.XHDRLevel" in
 

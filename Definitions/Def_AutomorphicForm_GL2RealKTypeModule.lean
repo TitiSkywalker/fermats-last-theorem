@@ -23,35 +23,6 @@ def IsIrreducibleGL2RealKTypeModule (wt : ℤ → Submodule ℂ M) (E L ε : M �
   (∃ v : M, v ≠ 0) ∧
     ∀ W : Submodule ℂ M, IsGL2RealKTypeSubmodule wt E L ε W → W = ⊥ ∨ W = ⊤
 
-theorem isGL2RealKTypeSubmodule_iff (wt : ℤ → Submodule ℂ M) (E L ε : M →ₗ[ℂ] M)
-    (W : Submodule ℂ M) :
-    IsGL2RealKTypeSubmodule wt E L ε W ↔
-      W ≤ (⨆ n : ℤ, W ⊓ wt n) ∧ W.map E ≤ W ∧ W.map L ≤ W ∧ W.map ε ≤ W :=
-  Iff.rfl
-
-theorem isIrreducibleGL2RealKTypeModule_iff (wt : ℤ → Submodule ℂ M) (E L ε : M →ₗ[ℂ] M) :
-    IsIrreducibleGL2RealKTypeModule wt E L ε ↔
-      (∃ v : M, v ≠ 0) ∧
-        ∀ W : Submodule ℂ M, IsGL2RealKTypeSubmodule wt E L ε W → W = ⊥ ∨ W = ⊤ :=
-  Iff.rfl
-
-theorem isGL2RealKTypeSubmodule_bot (wt : ℤ → Submodule ℂ M) (E L ε : M →ₗ[ℂ] M) :
-    IsGL2RealKTypeSubmodule wt E L ε ⊥ := by
-  refine ⟨bot_le, ?_, ?_, ?_⟩ <;> simp
-
-theorem isGL2RealKTypeSubmodule_top {wt : ℤ → Submodule ℂ M} {E L ε : M →ₗ[ℂ] M}
-    (h : IsGL2RealKTypeModule wt E L ε) : IsGL2RealKTypeSubmodule wt E L ε ⊤ := by
-  refine ⟨?_, le_top, le_top, le_top⟩
-  have htop : (⨆ n : ℤ, wt n) = ⊤ := h.isInternal.submodule_iSup_eq_top
-  simp only [top_inf_eq]
-  rw [htop]
-
-theorem not_isIrreducibleGL2RealKTypeModule_of_subsingleton [Subsingleton M]
-    (wt : ℤ → Submodule ℂ M) (E L ε : M →ₗ[ℂ] M) :
-    ¬ IsIrreducibleGL2RealKTypeModule wt E L ε := fun h => by
-  obtain ⟨⟨v, hv⟩, -⟩ := h
-  exact hv (Subsingleton.elim v 0)
-
 theorem IsGL2RealKTypeModule.refl_comp_lower {wt : ℤ → Submodule ℂ M} {E L ε : M →ₗ[ℂ] M}
     (h : IsGL2RealKTypeModule wt E L ε) : ε ∘ₗ L = E ∘ₗ ε := by
   have hεε : ∀ v : M, ε (ε v) = v := fun v => by

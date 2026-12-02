@@ -197,10 +197,6 @@ noncomputable def uA : Aˣ :=
   ⟨⟨(C.u : L), (u_mem hΔ₁ hΔ₂ C hC).1⟩, ⟨(C.u : L)⁻¹, (u_mem hΔ₁ hΔ₂ C hC).2⟩,
     Subtype.ext (mul_inv_cancel₀ C.u.ne_zero), Subtype.ext (inv_mul_cancel₀ C.u.ne_zero)⟩
 
-theorem coe_coe_uA : A.subtype ((uA hΔ₁ hΔ₂ C hC : Aˣ) : A) = (C.u : L) := rfl
-
-theorem coe_coe_uA' : (((uA hΔ₁ hΔ₂ C hC : Aˣ) : A) : L) = (C.u : L) := rfl
-
 theorem r_mem : C.r ∈ A := by
   by_contra hr
   have hu := (u_mem hΔ₁ hΔ₂ C hC).1
@@ -236,8 +232,6 @@ theorem r_mem : C.r ∈ A := by
   exact false_of_three_four_mem m3 m4
 
 noncomputable def rA : A := ⟨C.r, r_mem hΔ₁ hΔ₂ C hC⟩
-
-theorem coe_rA : ((rA hΔ₁ hΔ₂ C hC : A) : L) = C.r := rfl
 
 theorem s_mem : C.s ∈ A := by
   have hu := (u_mem hΔ₁ hΔ₂ C hC).1

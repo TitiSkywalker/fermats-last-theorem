@@ -134,36 +134,6 @@ theorem archDeriv_translate (φ : G3 → ℂ) (hφ : WhittakerBlock.IsArchSmooth
   rw [lift_one33, mul_one, dir_one33] at h
   exact h.symm
 
-theorem isArchSmooth3_translate (φ : G3 → ℂ) (hφ : WhittakerBlock.IsArchSmooth3 φ) (k : G3) :
-    WhittakerBlock.IsArchSmooth3 (fun x => φ (x * k)) := by
-  intro g
-  have hRdet : (RM k).det ≠ 0 :=
-    (LanglandsTunnell.CubicInduction.archRealLift3_mul_eq_mul_archRealLift3_conj k one33 det_one33).1
-
-  let C : E33 → E33 := fun e a b => ((RM k)⁻¹ * Matrix.of e * RM k) a b
-  have hC : ContDiff ℝ (⊤ : ℕ∞) C := by
-    refine contDiff_pi.2 fun a => contDiff_pi.2 fun b => ?_
-    show ContDiff ℝ (⊤ : ℕ∞) fun e : E33 => ((RM k)⁻¹ * Matrix.of e * RM k) a b
-    simp only [Matrix.mul_apply, Matrix.of_apply]
-    refine ContDiff.sum fun d _ => ContDiff.mul (ContDiff.sum fun c _ => ?_) contDiff_const
-    exact contDiff_const.mul (contDiff_pi.1 (contDiff_pi.1 contDiff_id c) d)
-  have hCmaps : Set.MapsTo C {e : E33 | (Matrix.of e).det ≠ 0} {e : E33 | (Matrix.of e).det ≠ 0} := by
-    intro e he
-    have hRR : (RM k)⁻¹ * RM k = 1 := Matrix.nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hRdet)
-    have hCe : Matrix.of (C e) = (RM k)⁻¹ * Matrix.of e * RM k := by ext a b; rfl
-    show (Matrix.of (C e)).det ≠ 0
-    rw [hCe, Matrix.det_mul, Matrix.det_mul, mul_assoc, mul_comm (Matrix.of e).det, ← mul_assoc, ← Matrix.det_mul,
-      hRR, Matrix.det_one, one_mul]
-    exact he
-  have hcomp : ContDiffOn ℝ (⊤ : ℕ∞) (fun e => φ (g * k * WhittakerBlock.archRealLift3 (C e)))
-      {e : E33 | (Matrix.of e).det ≠ 0} :=
-    (hφ (g * k)).comp hC.contDiffOn (fun e he => hCmaps he)
-  refine hcomp.congr (fun e he => ?_)
-  have hc := (LanglandsTunnell.CubicInduction.archRealLift3_mul_eq_mul_archRealLift3_conj k e he).2
-  show φ (g * WhittakerBlock.archRealLift3 e * k) = φ (g * k * WhittakerBlock.archRealLift3 (C e))
-  rw [mul_assoc, hc, ← mul_assoc]
-  rfl
-
 end WsF.CA
 
 open WsF.CA in

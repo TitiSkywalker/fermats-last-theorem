@@ -160,9 +160,6 @@ theorem isDedekindDomain_Zaway (N m : ℕ) [NeZero N] (hm : 3 ≤ m) : IsDedekin
   haveI : IsDomain (Zaway N m) := isDomain_Zaway N m hm
   exact IsLocalization.isDedekindDomain ℤ (powers_le_nonZeroDivisors_of_noZeroDivisors (ne_zero_NM N m hm)) (Zaway N m)
 
-theorem charZero_Zaway (N m : ℕ) [NeZero N] (hm : 3 ≤ m) : CharZero (Zaway N m) :=
-  charZero_of_injective_algebraMap (algebraMap_int_injective N m hm)
-
 noncomputable def toRing (N m : ℕ) (𝒪 : Type) [CommRing 𝒪]
     (hN : IsUnit ((N : ℕ) : 𝒪)) (hm' : IsUnit ((m : ℕ) : 𝒪)) (h2 : IsUnit ((2 : ℕ) : 𝒪))
     (h3 : IsUnit ((3 : ℕ) : 𝒪)) : Zaway N m →+* 𝒪 :=

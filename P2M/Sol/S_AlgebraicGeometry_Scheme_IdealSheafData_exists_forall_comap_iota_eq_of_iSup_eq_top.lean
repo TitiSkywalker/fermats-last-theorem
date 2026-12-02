@@ -49,24 +49,6 @@ section Locality
 
 variable {X : Scheme.{u}}
 
-theorem mem_ideal_of_forall_basicOpen (K : X.IdealSheafData) (V : X.affineOpens)
-    {σ : Type*} (f : σ → Γ(X, V.1)) (hf : Ideal.span (Set.range f) = ⊤) (x : Γ(X, V.1))
-    (hx : ∀ i, X.presheaf.map (homOfLE (X.basicOpen_le (f i))).op x ∈ K.ideal (X.affineBasicOpen (f i))) :
-    x ∈ K.ideal V := by
-  have inst := V.2.isLocalization_basicOpen
-  refine Submodule.mem_of_isLocalized_span (Set.range f) hf (fun r => Γ(X, X.basicOpen r.1))
-    (fun r => Algebra.linearMap Γ(X, V.1) Γ(X, X.basicOpen r.1)) ?_
-  rintro ⟨_, i, rfl⟩
-  simp +instances only [← Submodule.restrictScalars_localized' Γ(X, X.basicOpen (f i)),
-    Ideal.localized'_eq_map, RingHom.algebraMap_toAlgebra, Submodule.restrictScalars_mem]
-  erw [K.map_ideal (U := X.affineBasicOpen (f i)) (V := V) (X.basicOpen_le (f i))]
-  exact hx i
-
-theorem forall_basicOpen_of_mem_ideal (K : X.IdealSheafData) (V : X.affineOpens)
-    (f : Γ(X, V.1)) {x : Γ(X, V.1)} (hx : x ∈ K.ideal V) :
-    X.presheaf.map (homOfLE (X.basicOpen_le f)).op x ∈ K.ideal (X.affineBasicOpen f) :=
-  ideal_res K (X.basicOpen_le f) _ hx
-
 end Locality
 
 section T
@@ -94,12 +76,6 @@ theorem app_pmap {W W' : Y.Opens} (i : op W ⟶ op W') (x : Γ(Y, W)) :
   change V.ι.app W' (Y.presheaf.map i x) = (V : Scheme.{u}).presheaf.map _ (V.ι.app W x) at h
   rw [h]
   exact pmap_congr _ _ _
-
-theorem mem_T_cast {W₁ W₂ : Y.affineOpens} (e : W₁ = W₂) (h₁ : W₁.1 ≤ V) (h₂ : W₂.1 ≤ V)
-    (i : op W₂.1 ⟶ op W₁.1) (x : Γ(Y, W₂.1)) :
-    Y.presheaf.map i x ∈ T K W₁ h₁ ↔ x ∈ T K W₂ h₂ := by
-  subst e
-  rw [pmap_self]
 
 theorem T_res {W₁ W₂ : Y.affineOpens} (hle : W₁ ≤ W₂) (h₁ : W₁.1 ≤ V) (h₂ : W₂.1 ≤ V)
     (i : op W₂.1 ⟶ op W₁.1) {x : Γ(Y, W₂.1)} (hx : x ∈ T K W₂ h₂) :

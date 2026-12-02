@@ -203,11 +203,6 @@ theorem ΦM_apply (y : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) (hy : ∀ i l, y i
         E ε hε hε_hom (y 1 0) (hy 1 0) x.1 + E ε hε hε_hom (y 1 1) (hy 1 1) x.2) := by
   simp only [ΦM, AddMonoidHom.prod_apply, AddMonoidHom.coprod_apply]
 
-theorem ΦM_congr {y y' : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]} (hyy' : y = y') (hy : ∀ i l, y i l ∈ O) (hy' : ∀ i l, y' i l ∈ O)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    ΦM ε hε hε_hom y hy t = ΦM ε hε hε_hom y' hy' t := by
-  subst hyy'; rfl
-
 def actPtM (y : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) (hy : ∀ i l, y i l ∈ O) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
     (P : SchemeHomOver t (prodStr f f)) : SchemeHomOver t (prodStr f f) :=
   pair (ΦM ε hε hε_hom y hy t (unpair (L := L) P))

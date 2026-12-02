@@ -5586,9 +5586,6 @@ noncomputable def realNum (k : ℤ) (ε j : ℕ) (c s : ℂ) : ℂ :=
   (-Complex.I) ^ k * halfDesc j (2 * (s + c) + 1 - (ε : ℂ)) *
     (Gammaℝ (2 * (s + c) + 1 + ((ε + 2 * j : ℕ) : ℂ)))⁻¹
 
-noncomputable def realDen (ε : ℕ) (c s : ℂ) : ℂ :=
-  (Gammaℝ (2 * (s + c) + 1 + (ε : ℂ)))⁻¹
-
 theorem real_identity (k : ℤ) (ε j : ℕ) (hε : ε ≤ 1) (hk : k.natAbs = ε + 2 * j)
     (w : ℂ) (hw : 0 < w.re) :
     Gammaℝ (w + (ε : ℂ)) * ((-Complex.I) ^ k * halfDesc j (w + 1 - (ε : ℂ)) * Gammaℝ (w + 1 + (ε : ℂ)) *
@@ -5628,22 +5625,8 @@ theorem real_identity_shift (k : ℤ) (ε j : ℕ) (hε : ε ≤ 1) (hk : k.natA
   unfold realNorm
   exact real_identity k ε j hε hk (2 * (s + c)) hs
 
-theorem realNorm_mul_realDen (k : ℤ) (ε j : ℕ) (c s : ℂ) (hs : 0 < (2 * (s + c) + 1 + (ε : ℂ)).re) :
-    realNorm k ε j c s * realDen ε c s = realNum k ε j c s := by
-  unfold realNorm realDen realNum
-  have hne : Gammaℝ (2 * (s + c) + 1 + (ε : ℂ)) ≠ 0 := Gammaℝ_ne_zero_of_re_pos hs
-  field_simp
-
-theorem realDen_ne_zero (ε : ℕ) (c s : ℂ) (hs : 0 < (2 * (s + c) + 1 + (ε : ℂ)).re) :
-    realDen ε c s ≠ 0 :=
-  inv_ne_zero (Gammaℝ_ne_zero_of_re_pos hs)
-
 private theorem differentiable_affine (c a : ℂ) : Differentiable ℂ (fun s : ℂ => 2 * (s + c) + a) :=
   (((differentiable_id.add_const c).const_mul 2).add_const a)
-
-theorem differentiable_realDen (ε : ℕ) (c : ℂ) : Differentiable ℂ (realDen ε c) := by
-  unfold realDen
-  exact differentiable_Gammaℝ_inv.comp ((differentiable_affine c 1).add_const _)
 
 theorem differentiable_realNum (k : ℤ) (ε j : ℕ) (c : ℂ) : Differentiable ℂ (realNum k ε j c) := by
   unfold realNum
@@ -5680,19 +5663,6 @@ noncomputable def cplxNorm (a b m M : ℕ) (u s : ℂ) : ℂ :=
           (Complex.Gamma (2 * s + u + (m : ℂ) / 2 + 1))⁻¹)
   else 0
 
-noncomputable def cplxNum (a b m M : ℕ) (u s : ℂ) : ℂ :=
-  if a = b then
-    ((a.factorial : ℕ) : ℂ) / 2 *
-      (if m = 2 * a ∧ M = 0 then (Complex.Gamma (2 * s + u + 1 + (a : ℂ)))⁻¹
-      else (2 * s + u + (M : ℂ) / 2) * (Complex.Gamma (2 * s + u + (m : ℂ) / 2 + 1))⁻¹)
-  else 0
-
-noncomputable def cplxDen (a b m M : ℕ) (u s : ℂ) : ℂ :=
-  if a = b then
-    (if m = 2 * a ∧ M = 0 then (Complex.Gamma (2 * s + u + 1))⁻¹
-      else (Complex.Gamma (2 * s + u + (m : ℂ) / 2 - (a : ℂ)))⁻¹)
-  else 1
-
 theorem cplx_identity (a b m M : ℕ) (u s : ℂ) (hs : 0 < (2 * s + u).re) :
     Gammaℂ (2 * s + u + (M : ℂ) / 2) * cplxNorm a b m M u s =
       Gammaℂ (2 * s + u + (M : ℂ) / 2 + 1) *
@@ -5723,53 +5693,6 @@ theorem cplx_identity (a b m M : ℕ) (u s : ℂ) (hs : 0 < (2 * s + u).re) :
     field_simp
   · field_simp
   · simp
-
-theorem cplxNorm_mul_cplxDen (a b m M : ℕ) (u s : ℂ)
-    (h1 : Complex.Gamma (2 * s + u + 1) ≠ 0)
-    (h2 : a = b → ¬ (m = 2 * a ∧ M = 0) → Complex.Gamma (2 * s + u + (m : ℂ) / 2 - (a : ℂ)) ≠ 0) :
-    cplxNorm a b m M u s * cplxDen a b m M u s = cplxNum a b m M u s := by
-  unfold cplxNorm cplxDen cplxNum
-  split_ifs with hab hbr
-  · calc _ = ((a.factorial : ℕ) : ℂ) / 2 * (Complex.Gamma (2 * s + u + 1 + (a : ℂ)))⁻¹ *
-          (Complex.Gamma (2 * s + u + 1) * (Complex.Gamma (2 * s + u + 1))⁻¹) := by ring
-      _ = _ := by rw [mul_inv_cancel₀ h1, mul_one]
-  · calc _ = ((a.factorial : ℕ) : ℂ) / 2 * ((2 * s + u + (M : ℂ) / 2) *
-            (Complex.Gamma (2 * s + u + (m : ℂ) / 2 + 1))⁻¹) *
-          (Complex.Gamma (2 * s + u + (m : ℂ) / 2 - (a : ℂ)) *
-            (Complex.Gamma (2 * s + u + (m : ℂ) / 2 - (a : ℂ)))⁻¹) := by ring
-      _ = _ := by rw [mul_inv_cancel₀ (h2 hab hbr), mul_one]
-  · simp
-
-theorem differentiable_cplxDen (a b m M : ℕ) (u : ℂ) : Differentiable ℂ (cplxDen a b m M u) := by
-  unfold cplxDen
-  split_ifs
-  · exact Complex.differentiable_one_div_Gamma.comp (((differentiable_id.const_mul 2).add_const u).add_const 1)
-  · exact Complex.differentiable_one_div_Gamma.comp
-      ((((differentiable_id.const_mul 2).add_const u).add_const _).sub_const _)
-  · exact differentiable_const 1
-
-theorem differentiable_cplxNum (a b m M : ℕ) (u : ℂ) : Differentiable ℂ (cplxNum a b m M u) := by
-  unfold cplxNum
-  split_ifs
-  · refine Differentiable.const_mul ?_ _
-    exact Complex.differentiable_one_div_Gamma.comp
-      ((((differentiable_id.const_mul 2).add_const u).add_const 1).add_const _)
-  · refine Differentiable.const_mul ?_ _
-    refine Differentiable.mul (((differentiable_id.const_mul 2).add_const u).add_const _) ?_
-    exact Complex.differentiable_one_div_Gamma.comp
-      ((((differentiable_id.const_mul 2).add_const u).add_const _).add_const 1)
-  · exact differentiable_const 0
-
-theorem cplx_Gamma_ne_zero (a b m M : ℕ) (u s : ℂ) (hu : u.re = 0) (hs : (-(1 / 4) : ℝ) < s.re)
-    (hlegit : a = b → 2 * a ≤ m ∧ (m = 2 * a → M = 0)) :
-    Complex.Gamma (2 * s + u + 1) ≠ 0 ∧
-      (a = b → ¬ (m = 2 * a ∧ M = 0) → Complex.Gamma (2 * s + u + (m : ℂ) / 2 - (a : ℂ)) ≠ 0) := by
-  refine ⟨Complex.Gamma_ne_zero (ne_neg_nat_of_re_pos _ (by simp [hu]; linarith)), fun hab hbr => ?_⟩
-  obtain ⟨hle, himp⟩ := hlegit hab
-  have hne : m ≠ 2 * a := fun h => hbr ⟨h, himp h⟩
-  have hlt : 2 * a + 1 ≤ m := by omega
-  have hlt' : (2 * a + 1 : ℝ) ≤ m := by exact_mod_cast hlt
-  exact Complex.Gamma_ne_zero (ne_neg_nat_of_re_pos _ (by simp [hu]; linarith))
 
 theorem differentiableOn_cplxNorm (a b m M : ℕ) (u : ℂ) (hu : u.re = 0)
     (hlegit : a = b → 2 * a ≤ m ∧ (m = 2 * a → M = 0)) :
@@ -5805,15 +5728,6 @@ theorem differentiableOn_cplxNorm (a b m M : ℕ) (u : ℂ) (hu : u.re = 0)
           ((((differentiable_id.const_mul 2).add_const u).add_const _).add_const 1)).differentiableAt
   · simp only [hab, if_false]
     exact differentiableAt_const 0
-
-theorem cplxDen_ne_zero (a b m M : ℕ) (u s : ℂ) (hu : u.re = 0) (hs : (-(1 / 4) : ℝ) < s.re)
-    (hlegit : a = b → 2 * a ≤ m ∧ (m = 2 * a → M = 0)) : cplxDen a b m M u s ≠ 0 := by
-  have h := cplx_Gamma_ne_zero a b m M u s hu hs hlegit
-  unfold cplxDen
-  split_ifs with hab hbr
-  · exact inv_ne_zero h.1
-  · exact inv_ne_zero (h.2 hab hbr)
-  · exact one_ne_zero
 
 end ArchNormalisedFactor
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_forall_lintegral_norm_sq_deriv_normalizedIntertwining_axis_le_of_completedL_mul_weylIntertwiningIntegral_eq_of_flat.FiniteMaximalCompact P2MW.S_AutomorphicForm_exists_forall_lintegral_norm_sq_deriv_normalizedIntertwining_axis_le_of_completedL_mul_weylIntertwiningIntegral_eq_of_flat.PointEvaluations P2MW.S_AutomorphicForm_exists_forall_lintegral_norm_sq_deriv_normalizedIntertwining_axis_le_of_completedL_mul_weylIntertwiningIntegral_eq_of_flat.SliceDecomposition"
@@ -7168,500 +7082,6 @@ open scoped ComplexConjugate NNReal Classical
 set_option maxHeartbeats 3200000 in
 open AutomorphicForm in
 
-theorem exists_normalisedIntertwining
-    (K : Type) [Field K] [NumberField K] [DecidableEq (HeightOneSpectrum (𝓞 K))] :
-    let αm : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ :=
-      ((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits
-    letI := adeleBorel (𝓞 K) K
-    ∀ (hαm : ∀ x, 0 < ((αm x : ℝˣ) : ℝ))
-      (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-      (_hμ : IsUnitaryChar (𝓞 K) K μ) (_hν : IsUnitaryChar (𝓞 K) K ν)
-      (_hμic : IsIdeleClassChar (𝓞 K) K μ) (_hνic : IsIdeleClassChar (𝓞 K) K ν)
-      (_hμc : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((μ z : ℂˣ) : ℂ))
-      (_hνc : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((ν z : ℂˣ) : ℂ))
-      (τμ τν : InfinitePlace K → ℝ)
-      (_hτμ : ∀ (v : InfinitePlace K) (x : (v.Completion)ˣ),
-        0 < (InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)).re →
-        (InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)).im = 0 →
-        ((NumberField.TateGlobal.archLocalChar μ v x : ℂˣ) : ℂ) =
-          (((NumberField.TateGlobal.ideleNorm K (NumberField.TateGlobal.archUnitHom v x)) : ℝ) : ℂ) ^
-            (((τμ v : ℝ) : ℂ) * Complex.I))
-      (_hτν : ∀ (v : InfinitePlace K) (x : (v.Completion)ˣ),
-        0 < (InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)).re →
-        (InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)).im = 0 →
-        ((NumberField.TateGlobal.archLocalChar ν v x : ℂˣ) : ℂ) =
-          (((NumberField.TateGlobal.ideleNorm K (NumberField.TateGlobal.archUnitHom v x)) : ℝ) : ℂ) ^
-            (((τν v : ℝ) : ℂ) * Complex.I))
-      (mμ mν : InfinitePlace K → ℤ)
-      (_hmμ : ∀ (v : InfinitePlace K) (x : (v.Completion)ˣ),
-        ‖InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)‖ = 1 →
-        ((NumberField.TateGlobal.archLocalChar μ v x : ℂˣ) : ℂ) =
-          (InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)) ^ (mμ v))
-      (_hmν : ∀ (v : InfinitePlace K) (x : (v.Completion)ˣ),
-        ‖InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)‖ = 1 →
-        ((NumberField.TateGlobal.archLocalChar ν v x : ℂˣ) : ℂ) =
-          (InfinitePlace.Completion.extensionEmbedding v (x : v.Completion)) ^ (mν v))
-      (ψf : ℂ → AdelicGL2 (𝓞 K) K → ℂ)
-      (_hψf : ∀ s, IsInducedSection (𝓞 K) K (etaFst μ αm hαm s) (etaSnd ν αm hαm s) (ψf s))
-      (_hψfK : ∀ s, IsArchKFinite K (ψf s))
-      (_hψff : ∀ s, IsKfSmooth K (ψf s))
-      (_hψfjc : Continuous (fun p : ℂ × AdelicGL2 (𝓞 K) K => ψf p.1 p.2))
-      (_hψfhol : ∀ g, Differentiable ℂ (fun s => ψf s g))
-      (_hψfKu : ∀ v : InfinitePlace K, ∃ W : Submodule ℂ (↥(archRowIsometrySubgroup K v) → ℂ),
-        FiniteDimensional ℂ W ∧ ∀ (s : ℂ) (g : AdelicGL2 (𝓞 K) K),
-          (fun k : ↥(archRowIsometrySubgroup K v) => ψf s (g * (k : AdelicGL2 (𝓞 K) K))) ∈ W),
-    let χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ := μ * ν⁻¹
-    let P : ℂ → ℂ := fun w' => ∏' v : HeightOneSpectrum (𝓞 K),
-        (1 - (if NumberField.TateGlobal.IsUnramifiedCharAt χ v then ((χ (uniformizerIdele K v) : ℂˣ) : ℂ) else 0) *
-          (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-w')))⁻¹
-    let γ : ℂ → ℂ := fun w' => ∏ v : InfinitePlace K,
-        (if v.IsReal then Complex.Gammaℝ (w' + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs % 2 : ℕ) : ℂ))
-          else Complex.Gammaℂ (w' + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs : ℕ) : ℂ) / 2))
-    let c : ℂ := ((((adelicAddHaar (𝓞 K) K) (adelicBox K)).toReal : ℂ))⁻¹
-    ∃ (δ : ℝ) (R : ℂ → adelicMaximalCompact K → ℂ), 0 < δ ∧
-      (∀ k : adelicMaximalCompact K, AnalyticOnNhd ℂ (fun s => R s k) {s : ℂ | -δ < s.re}) ∧
-      ContinuousOn (fun p : ℂ × adelicMaximalCompact K => R p.1 p.2) ({s : ℂ | -δ < s.re} ×ˢ Set.univ) ∧
-      (∀ s : ℂ, 1 / 2 < s.re → ∀ k : adelicMaximalCompact K,
-        γ (2 * s) * P (2 * s) * R s k = γ (2 * s + 1) * P (2 * s + 1) * (c * weylIntertwiningIntegral (𝓞 K) K (adelicAddHaar (𝓞 K) K) (ψf s) (k : AdelicGL2 (𝓞 K) K))) ∧
-      (∃ B : ℂ → ℂ, Differentiable ℂ B ∧ (∀ s : ℂ, -δ < s.re → B s ≠ 0) ∧
-        ∀ k : adelicMaximalCompact K, ∃ E : ℂ → ℂ, Differentiable ℂ E ∧ ∀ s : ℂ, -δ < s.re → E s = B s * R s k) := by
-  intro αm hαm μ ν _hμ _hν _hμic _hνic _hμc _hνc τμ τν _hτμ _hτν mμ mν _hmμ _hmν ψf _hψf _hψfK _hψff _hψfjc
-    _hψfhol _hψfKu
-  classical
-  letI : MeasurableSpace (AdeleRing (𝓞 K) K) := NumberField.AdelicHaar.adeleBorel (𝓞 K) K
-
-  obtain ⟨K', hK'o, hK', S₁, hS₁⟩ :=
-    SimultaneousLevel.exists_isOpen_subgroup_forall_apply_mul_eq_and_finset_forall_placeEmbed K ψf _hψff _hψfhol
-
-  have hχc : Continuous (μ * ν⁻¹) :=
-    UnramifiedLocalData.continuous_mul_inv_of_continuous_coe μ ν _hμc _hνc
-  have hχu : IsUnitaryChar (𝓞 K) K (μ * ν⁻¹) := UnramifiedLocalData.isUnitaryChar_mul_inv _hμ _hν
-  obtain ⟨S₀, hS₀⟩ :=
-    NumberField.TateGlobal.exists_finset_forall_isUnramifiedCharAt_of_continuous K (μ * ν⁻¹) hχc
-
-  set ur : {w : InfinitePlace K // w.IsReal} → ℂ := fun w => ((τμ w.1 - τν w.1 : ℝ) : ℂ) * Complex.I
-    with hur_def
-  set uc : {w : InfinitePlace K // w.IsComplex} → ℂ := fun w => ((τμ w.1 - τν w.1 : ℝ) : ℂ) * Complex.I
-    with huc_def
-  have hur : ∀ w, (ur w).re = 0 := fun w => by simp [hur_def]
-  have huc : ∀ w, (uc w).re = 0 := fun w => by simp [huc_def]
-
-  obtain ⟨S', d, e, c, C, n, cc, kw, ab, δr, δc, mc, A, B, m, hSS', hC, hE0, hE1, hE2, hE3, hE4, hE5, hcell,
-      hcjc, _hcflat, hδr, hδc, hparR, hparC⟩ :=
-    IntertwiningTensor.exists_pureTensor_decomposition K hαm μ ν _hμ _hν ψf _hψf _hψfjc _hψfhol _hψfKu
-      K' hK'o hK' (S₀ ∪ S₁) (fun v hv => hS₀ v (fun h => hv (Finset.mem_union_left _ h)))
-      (fun v hv => hS₁ v (fun h => hv (Finset.mem_union_right _ h))) ur uc hur huc
-      (fun w x hx => ArchRayData.ray_real μ ν τμ τν _hτμ _hτν w x hx)
-      (fun w x r hr hx => ArchRayData.ray_complex μ ν τμ τν _hτμ _hτν w x r hr hx)
-
-  letI : ∀ v : HeightOneSpectrum (𝓞 K), MeasurableSpace (v.adicCompletion K) :=
-    fun v => LanglandsTunnell.TateLocal.localBorel K v
-  haveI : ∀ v : HeightOneSpectrum (𝓞 K), BorelSpace (v.adicCompletion K) :=
-    fun v => LanglandsTunnell.TateLocal.borelSpace_localBorel K v
-  let μf : ∀ v : HeightOneSpectrum (𝓞 K), Measure (v.adicCompletion K) :=
-    fun v => Measure.addHaarMeasure (LanglandsTunnell.TateLocal.integersPositiveCompacts K v)
-
-  have hloc := fun v : HeightOneSpectrum (𝓞 K) => LocalEulerData.localFactorData μ ν _hμ _hν _hμc _hνc v
-
-  have hfin := fun (i : Fin d) (j : Fin (n i)) (v : HeightOneSpectrum (𝓞 K)) (hv : v ∈ S') =>
-    NonarchNormalisedFactor.exists_factor_with_clearing K v (μf v)
-      (AdelicLevel.uniformizerUnit K v) (hloc v).1 (NumberField.TateGlobal.localChar (μ * ν⁻¹) v)
-      (hloc v).2.1 (hloc v).2.2.1 _ (hloc v).2.2.2.1 (hloc v).2.2.2.2 (m i v) (hE4 i j v hv).1 (A i j v)
-      (LevelIntegrability.integrableOn_integers_of_depth_constant v (μf v) (A i j v) (m i v) (hE4 i j v hv).2.1)
-      (B i j v) (hE4 i j v hv).2.2 1
-  choose Nv Dv Ev hNv hNvEq _hNvBd hDv hEv hNDE using hfin
-
-  set εw : {w : InfinitePlace K // w.IsReal} → ℕ := fun w => (mμ w.1 - mν w.1).natAbs % 2 with hε_def
-  set Mw : {w : InfinitePlace K // w.IsComplex} → ℕ := fun w => (mμ w.1 - mν w.1).natAbs with hM_def
-  have hεle : ∀ w, εw w ≤ 1 := fun w => by
-    simp only [hε_def]
-    omega
-  have hkpar : ∀ i j w, (kw i j w).natAbs = εw w + 2 * ((kw i j w).natAbs / 2) := by
-    intro i j w
-    have h1 := hparR i j w
-    rw [ArchRayData.mul_inv_archUnitHom_neg_one μ ν mμ mν _hmμ _hmν w.1] at h1
-    have h2 := ArchRayData.natAbs_mod_two_eq_of_neg_one_zpow_eq _ _ h1
-    simp only [hε_def]
-    omega
-  have hlegit : ∀ i j w, (ab i j w).1 = (ab i j w).2 →
-      2 * (ab i j w).1 ≤ mc i j w ∧ (mc i j w = 2 * (ab i j w).1 → Mw w = 0) := by
-    intro i j w hab
-    refine ⟨by have h := (hδc i j w).2; omega, fun hm => ?_⟩
-    simp only [hM_def, Int.natAbs_eq_zero]
-    apply ArchRayData.sub_eq_zero_of_forall_circle μ ν mμ mν _hmμ _hmν w
-    intro u hu
-    by_contra hne
-    exact hparC i j w u hu hne ⟨hab, hm⟩
-
-  let Kc : ℂ :=
-    (((NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K (NumberField.AdelicBox.adelicBox K)).toReal : ℂ) *
-      (((2 : ℝ) ^ NumberField.InfinitePlace.nrComplexPlaces K / Real.sqrt |(NumberField.discr K : ℝ)| : ℝ) : ℂ))
-  let c₀ : ℂ := ((((NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K) (NumberField.AdelicBox.adelicBox K)).toReal : ℂ))⁻¹
-  let G : (i : Fin d) → Fin (n i) → ℂ → ℂ := fun i j s =>
-    (∏ w, ArchNormalisedFactor.realNorm (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) *
-      (∏ w, ArchNormalisedFactor.cplxNorm (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-        ∏ v : ↥S', Nv i j v.1 v.2 s
-  let Gc : (i : Fin d) → Fin (n i) → ℂ → ℂ := fun i j s =>
-    (∏ w, realCont (kw i j w) (δr i j w) s) *
-      (∏ w, cplxCont ((ab i j w).1 + (ab i j w).2) (ab i j w).1 (ab i j w).2 (halfShift (ab i j w) (δc i j w)) s) *
-        ∏ v : ↥S', Nv i j v.1 v.2 s
-  let D : (i : Fin d) → Fin (n i) → ℂ → ℂ := fun i j s =>
-    (∏ w, ArchNormalisedFactor.realDen (εw w) (ur w / 2) s) *
-      (∏ w, ArchNormalisedFactor.cplxDen (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-        ∏ v : ↥S', Dv i j v.1 v.2 s
-  let Nm : (i : Fin d) → Fin (n i) → ℂ → ℂ := fun i j s =>
-    (∏ w, ArchNormalisedFactor.realNum (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) *
-      (∏ w, ArchNormalisedFactor.cplxNum (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-        ∏ v : ↥S', Ev i j v.1 v.2 s
-  have hU : {s : ℂ | (-(1 / 4) : ℝ) < s.re} ⊆ {s : ℂ | (-(1 / 2) : ℝ) < s.re} := fun s hs => by
-    simp only [Set.mem_setOf_eq] at hs ⊢
-    linarith
-  have hurc : ∀ w, (ur w / 2).re = 0 := fun w => by rw [Complex.div_ofNat_re, hur]; simp
-  have hG : ∀ i j, DifferentiableOn ℂ (G i j) {s : ℂ | (-(1 / 4) : ℝ) < s.re} := by
-    intro i j
-    refine DifferentiableOn.mul (DifferentiableOn.mul ?_ ?_) ?_
-    · exact TailAssembly.differentiableOn_finset_prod _
-        (fun w s => ArchNormalisedFactor.realNorm (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) _
-        fun w _ => ArchNormalisedFactor.differentiableOn_realNorm _ _ _ _ (hurc w)
-    · exact TailAssembly.differentiableOn_finset_prod _
-        (fun w s => ArchNormalisedFactor.cplxNorm (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) _
-        fun w _ => ArchNormalisedFactor.differentiableOn_cplxNorm _ _ _ _ _ (huc w) (hlegit i j w)
-    · exact TailAssembly.differentiableOn_finset_prod (Finset.univ : Finset ↥S') (fun v s => Nv i j v.1 v.2 s) _
-        fun (v : ↥S') _ => (hNv i j v.1 v.2).mono hU
-  have hopen : IsOpen {s : ℂ | (-(1 / 4) : ℝ) < s.re} := isOpen_lt continuous_const Complex.continuous_re
-  refine ⟨1 / 4, fun s k => c₀ * (Kc * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * G i j s),
-    by norm_num, ?_, ?_, ?_, ?_⟩
-  ·
-    intro k
-    have hset : {s : ℂ | -(1 / 4 : ℝ) < s.re} = {s : ℂ | (-(1 / 4) : ℝ) < s.re} := rfl
-    refine DifferentiableOn.analyticOnNhd ?_ hopen
-    refine DifferentiableOn.const_mul ?_ c₀
-    exact TailAssembly.differentiableOn_const_mul_sum_mul_sum Kc (fun i s => c i s (k : AdelicGL2 (𝓞 K) K)) cc G _
-      (fun i => ((hE1 i (k : AdelicGL2 (𝓞 K) K) k.2).1).differentiableOn) hG
-  ·
-    have hGc : ∀ i, ContinuousOn (fun s => ∑ j, cc i j * G i j s) {s : ℂ | (-(1 / 4) : ℝ) < s.re} := fun i =>
-      continuousOn_finsetSum _ fun j _ => (continuousOn_const.mul (hG i j).continuousOn)
-    show ContinuousOn (fun p : ℂ × ↥(adelicMaximalCompact K) =>
-      c₀ * (Kc * ∑ i, c i p.1 ((p.2 : ↥(adelicMaximalCompact K)) : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * G i j p.1)) _
-    refine continuousOn_const.mul (continuousOn_const.mul ?_)
-    refine continuousOn_finsetSum _ fun i _ => ?_
-    refine ContinuousOn.mul ?_ ?_
-    · exact ((hcjc i).comp (continuous_fst.prodMk (continuous_subtype_val.comp continuous_snd))).continuousOn
-    · exact (hGc i).comp continuous_fst.continuousOn (fun p hp => hp.1)
-  ·
-    intro s hs k
-    have hs0 : 0 < s.re := by linarith
-    have hS'u : ∀ v ∉ S', NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v :=
-      fun v hv => hS₀ v (fun h => hv (hSS' (Finset.mem_union_left _ h)))
-
-    have hW := WeylIdentity.eulerProduct_mul_weylIntertwiningIntegral_eq K hαm μ ν _hμ _hν S' hS'u μf
-      (NumberField.TateGlobal.localChar (μ * ν⁻¹)) (AdelicLevel.uniformizerUnit K) (fun v _ => (hloc v).1)
-      (fun v hv u hu => UnramifiedLocalData.localChar_eq_one_of_valued_eq_one (hS'u v hv) u hu)
-      (fun v _ => congrArg Units.val (UnramifiedLocalData.localChar_uniformizerUnit (μ * ν⁻¹) v))
-      ψf d e c n cc (fun i j s => IntertwiningTensor.archTensor K (kw i j) (ab i j) (δr i j) (δc i j) s)
-      (fun i j s v =>
-        IntertwiningTensor.levelIntegrand K v (NumberField.TateGlobal.localChar (μ * ν⁻¹) v) (A i j v) (B i j v) s)
-      hE0 hE2 hE5 hcell s hs (k : AdelicGL2 (𝓞 K) K) k.2
-
-    have hW' :
-        (∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ (∅ : Finset (HeightOneSpectrum (𝓞 K)))},
-            (1 - (@ite ℂ (NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v.1)
-                    (Classical.propDecidable _)
-                    (((μ * ν⁻¹) (AutomorphicForm.uniformizerIdele K v.1) : ℂˣ) : ℂ) 0) *
-                  (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(2 * s + 1))))⁻¹) *
-          weylIntertwiningIntegral (𝓞 K) K (NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K) (ψf s)
-            (k : AdelicGL2 (𝓞 K) K) =
-        (∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ (∅ : Finset (HeightOneSpectrum (𝓞 K)))},
-            (1 - (@ite ℂ (NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v.1)
-                    (Classical.propDecidable _)
-                    (((μ * ν⁻¹) (AutomorphicForm.uniformizerIdele K v.1) : ℂˣ) : ℂ) 0) *
-                  (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(2 * s))))⁻¹) *
-          (Kc * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * Gc i j s) := by
-      refine hW.trans ?_
-      congr 1
-      congr 1
-      refine Finset.sum_congr rfl fun i _ => ?_
-      congr 1
-      refine Finset.sum_congr rfl fun j _ => ?_
-      congr 1
-      show _ = (∏ w, realCont (kw i j w) (δr i j w) s) *
-        (∏ w, cplxCont ((ab i j w).1 + (ab i j w).2) (ab i j w).1 (ab i j w).2 (halfShift (ab i j w) (δc i j w)) s) *
-          ∏ v : ↥S', Nv i j v.1 v.2 s
-      rw [integral_archTensor_eq K (kw i j) (ab i j) (δr i j) (δc i j) s
-        (fun w => by rw [Complex.add_re]; linarith [(hE3 i j).1 w])
-        (fun w => re_add_halfShift_pos (ab i j w) (δc i j w) s hs ((hE3 i j).2 w))]
-      congr 1
-      rw [← Finset.prod_attach S']
-      refine Finset.prod_congr rfl fun v _ => ?_
-      exact (hNvEq i j v.1 v.2 s hs0).symm
-
-    have hPsub : ∀ w' : ℂ,
-        (∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ (∅ : Finset (HeightOneSpectrum (𝓞 K)))},
-            (1 - (@ite ℂ (NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v.1)
-                    (Classical.propDecidable _)
-                    (((μ * ν⁻¹) (AutomorphicForm.uniformizerIdele K v.1) : ℂˣ) : ℂ) 0) *
-                  (((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-w')))⁻¹) =
-          ∏' v : HeightOneSpectrum (𝓞 K),
-            (1 - (@ite ℂ (NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v)
-                    (Classical.propDecidable _)
-                    (((μ * ν⁻¹) (AutomorphicForm.uniformizerIdele K v) : ℂˣ) : ℂ) 0) *
-                  (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-w')))⁻¹ := by
-      intro w'
-      have h := tprod_subtype ({v : HeightOneSpectrum (𝓞 K) | v ∉ (∅ : Finset (HeightOneSpectrum (𝓞 K)))} :
-          Set (HeightOneSpectrum (𝓞 K)))
-        (fun v => (1 - (@ite ℂ (NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v)
-                    (Classical.propDecidable _)
-                    (((μ * ν⁻¹) (AutomorphicForm.uniformizerIdele K v) : ℂˣ) : ℂ) 0) *
-                  (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-w')))⁻¹)
-      refine h.trans (tprod_congr fun v => ?_)
-      exact Set.mulIndicator_of_mem (by simp) _
-    rw [hPsub (2 * s + 1), hPsub (2 * s)] at hW'
-
-    have hγ : ∀ w' : ℂ,
-        (∏ v : InfinitePlace K,
-          (if v.IsReal then
-              Complex.Gammaℝ (w' + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs % 2 : ℕ) : ℂ))
-            else Complex.Gammaℂ (w' + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs : ℕ) : ℂ) / 2))) =
-          (∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (w' + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (w' + uc w + (Mw w : ℂ) / 2) := by
-      intro w'
-      exact NormalisedTailF2Aux.prod_infinitePlace_ite _ _
-
-    have hterm : ∀ i j,
-        ((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + uc w + (Mw w : ℂ) / 2)) * G i j s =
-        ((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + 1 + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + 1 + uc w + (Mw w : ℂ) / 2)) *
-          Gc i j s := by
-      intro i j
-      have hreal : ∀ w : {w : InfinitePlace K // w.IsReal},
-          Complex.Gammaℝ (2 * s + ur w + (εw w : ℂ)) *
-              ArchNormalisedFactor.realNorm (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s =
-            Complex.Gammaℝ (2 * s + 1 + ur w + (εw w : ℂ)) * realCont (kw i j w) (δr i j w) s := by
-        intro w
-        rw [hδr i j w]
-        have e1 : 2 * s + ur w + (εw w : ℂ) = 2 * (s + ur w / 2) + (εw w : ℂ) := by ring
-        have e2 : 2 * s + 1 + ur w + (εw w : ℂ) = 2 * (s + ur w / 2) + 1 + (εw w : ℂ) := by ring
-        rw [e1, e2]
-        unfold realCont
-        exact ArchNormalisedFactor.real_identity_shift _ _ _ (hεle w) (hkpar i j w) _ _
-          (by rw [Complex.mul_re]; simp [hurc w]; linarith)
-      have hcplx : ∀ w : {w : InfinitePlace K // w.IsComplex},
-          Complex.Gammaℂ (2 * s + uc w + (Mw w : ℂ) / 2) *
-              ArchNormalisedFactor.cplxNorm (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s =
-            Complex.Gammaℂ (2 * s + 1 + uc w + (Mw w : ℂ) / 2) *
-              cplxCont ((ab i j w).1 + (ab i j w).2) (ab i j w).1 (ab i j w).2 (halfShift (ab i j w) (δc i j w)) s := by
-        intro w
-        have hid := ArchNormalisedFactor.cplx_identity (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s
-          (by simp [huc w]; linarith)
-        rw [hid]
-        have e3 : 2 * s + 1 + uc w + (Mw w : ℂ) / 2 = 2 * s + uc w + (Mw w : ℂ) / 2 + 1 := by ring
-        rw [e3]
-        congr 1
-        unfold cplxCont halfShift
-        rw [(hδc i j w).1]
-        split_ifs with hab
-        · congr 2
-          · push_cast; ring
-          · push_cast; ring
-        · rfl
-      show ((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + uc w + (Mw w : ℂ) / 2)) *
-          ((∏ w, ArchNormalisedFactor.realNorm (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) *
-            (∏ w, ArchNormalisedFactor.cplxNorm (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-              ∏ v : ↥S', Nv i j v.1 v.2 s) =
-        ((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + 1 + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + 1 + uc w + (Mw w : ℂ) / 2)) *
-          ((∏ w, realCont (kw i j w) (δr i j w) s) *
-            (∏ w, cplxCont ((ab i j w).1 + (ab i j w).2) (ab i j w).1 (ab i j w).2
-              (halfShift (ab i j w) (δc i j w)) s) *
-              ∏ v : ↥S', Nv i j v.1 v.2 s)
-      calc _ = (∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + ur w + (εw w : ℂ)) *
-              ArchNormalisedFactor.realNorm (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) *
-            (∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + uc w + (Mw w : ℂ) / 2) *
-              ArchNormalisedFactor.cplxNorm (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-              ∏ v : ↥S', Nv i j v.1 v.2 s := by
-            rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib]; ring
-        _ = (∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + 1 + ur w + (εw w : ℂ)) *
-              realCont (kw i j w) (δr i j w) s) *
-            (∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + 1 + uc w + (Mw w : ℂ) / 2) *
-              cplxCont ((ab i j w).1 + (ab i j w).2) (ab i j w).1 (ab i j w).2 (halfShift (ab i j w) (δc i j w)) s) *
-              ∏ v : ↥S', Nv i j v.1 v.2 s := by
-            rw [Finset.prod_congr rfl fun w _ => hreal w, Finset.prod_congr rfl fun w _ => hcplx w]
-        _ = _ := by
-            rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib]; ring
-
-    show (∏ v : InfinitePlace K,
-          (if v.IsReal then
-              Complex.Gammaℝ (2 * s + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs % 2 : ℕ) : ℂ))
-            else Complex.Gammaℂ (2 * s + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs : ℕ) : ℂ) / 2))) *
-        (∏' v : HeightOneSpectrum (𝓞 K),
-            (1 - (if NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v then
-                    (((μ * ν⁻¹) (uniformizerIdele K v) : ℂˣ) : ℂ) else 0) *
-                  (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(2 * s))))⁻¹) *
-        (c₀ * (Kc * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * G i j s)) =
-      (∏ v : InfinitePlace K,
-          (if v.IsReal then
-              Complex.Gammaℝ (2 * s + 1 + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs % 2 : ℕ) : ℂ))
-            else Complex.Gammaℂ (2 * s + 1 + ((τμ v - τν v : ℝ) : ℂ) * Complex.I + (((mμ v - mν v).natAbs : ℕ) : ℂ) / 2))) *
-        (∏' v : HeightOneSpectrum (𝓞 K),
-            (1 - (if NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v then
-                    (((μ * ν⁻¹) (uniformizerIdele K v) : ℂˣ) : ℂ) else 0) *
-                  (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(2 * s + 1))))⁻¹) *
-        (c₀ * weylIntertwiningIntegral (𝓞 K) K (NumberField.AdelicHaar.adelicAddHaar (𝓞 K) K) (ψf s)
-          (k : AdelicGL2 (𝓞 K) K))
-    rw [hγ (2 * s), hγ (2 * s + 1)]
-    have hsum : ((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + uc w + (Mw w : ℂ) / 2)) *
-          ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * G i j s =
-        ((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + 1 + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + 1 + uc w + (Mw w : ℂ) / 2)) *
-          ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * Gc i j s := by
-      rw [NormalisedTailF2Aux.mul_sum_mul_sum, NormalisedTailF2Aux.mul_sum_mul_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      congr 1
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [hterm i j]
-    calc _ = (∏' v : HeightOneSpectrum (𝓞 K),
-            (1 - (if NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v then
-                    (((μ * ν⁻¹) (uniformizerIdele K v) : ℂˣ) : ℂ) else 0) *
-                  (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(2 * s))))⁻¹) * c₀ * Kc *
-          (((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + uc w + (Mw w : ℂ) / 2)) *
-          ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * G i j s) := by ring
-      _ = (∏' v : HeightOneSpectrum (𝓞 K),
-            (1 - (if NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v then
-                    (((μ * ν⁻¹) (uniformizerIdele K v) : ℂˣ) : ℂ) else 0) *
-                  (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(2 * s))))⁻¹) * c₀ * Kc *
-          (((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + 1 + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + 1 + uc w + (Mw w : ℂ) / 2)) *
-          ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * Gc i j s) := by rw [hsum]
-      _ = ((∏ w : {w : InfinitePlace K // w.IsReal}, Complex.Gammaℝ (2 * s + 1 + ur w + (εw w : ℂ))) *
-            ∏ w : {w : InfinitePlace K // w.IsComplex}, Complex.Gammaℂ (2 * s + 1 + uc w + (Mw w : ℂ) / 2)) * c₀ *
-          ((∏' v : HeightOneSpectrum (𝓞 K),
-            (1 - (if NumberField.TateGlobal.IsUnramifiedCharAt (μ * ν⁻¹) v then
-                    (((μ * ν⁻¹) (uniformizerIdele K v) : ℂˣ) : ℂ) else 0) *
-                  (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(2 * s))))⁻¹) *
-            (Kc * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * Gc i j s)) := by ring
-      _ = _ := by rw [← hW']; ring
-  ·
-    have hDdiff : ∀ i j, Differentiable ℂ (D i j) := by
-      intro i j
-      show Differentiable ℂ (fun s => (∏ w, ArchNormalisedFactor.realDen (εw w) (ur w / 2) s) *
-        (∏ w, ArchNormalisedFactor.cplxDen (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-          ∏ v : ↥S', Dv i j v.1 v.2 s)
-      exact ((Differentiable.fun_finsetProd fun w _ => ArchNormalisedFactor.differentiable_realDen (εw w) (ur w / 2)).mul
-        (Differentiable.fun_finsetProd fun w _ =>
-          ArchNormalisedFactor.differentiable_cplxDen (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w))).mul
-        (Differentiable.fun_finsetProd fun v _ => hDv i j v.1 v.2)
-    have hNmdiff : ∀ i j, Differentiable ℂ (Nm i j) := by
-      intro i j
-      show Differentiable ℂ (fun s =>
-        (∏ w, ArchNormalisedFactor.realNum (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) *
-          (∏ w, ArchNormalisedFactor.cplxNum (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-            ∏ v : ↥S', Ev i j v.1 v.2 s)
-      exact ((Differentiable.fun_finsetProd fun w _ =>
-          ArchNormalisedFactor.differentiable_realNum (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2)).mul
-        (Differentiable.fun_finsetProd fun w _ =>
-          ArchNormalisedFactor.differentiable_cplxNum (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w))).mul
-        (Differentiable.fun_finsetProd fun v _ => hEv i j v.1 v.2)
-    have hDne : ∀ s : ℂ, (-(1 / 4) : ℝ) < s.re → ∀ i j, D i j s ≠ 0 := by
-      intro s hs' i j
-      show (∏ w, ArchNormalisedFactor.realDen (εw w) (ur w / 2) s) *
-        (∏ w, ArchNormalisedFactor.cplxDen (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-          ∏ v : ↥S', Dv i j v.1 v.2 s ≠ 0
-      refine mul_ne_zero (mul_ne_zero ?_ ?_) ?_
-      · exact Finset.prod_ne_zero_iff.mpr fun w _ =>
-          ArchNormalisedFactor.realDen_ne_zero _ _ _ (by
-            have h0 : (0 : ℝ) ≤ (εw w : ℝ) := Nat.cast_nonneg _
-            rw [Complex.add_re, Complex.add_re, Complex.mul_re]
-            simp [hurc w]
-            linarith)
-      · exact Finset.prod_ne_zero_iff.mpr fun w _ =>
-          ArchNormalisedFactor.cplxDen_ne_zero _ _ _ _ _ _ (huc w) hs' (hlegit i j w)
-      · exact Finset.prod_ne_zero_iff.mpr fun v _ => (hNDE i j v.1 v.2 s (hU hs')).1
-    have hDG : ∀ s : ℂ, (-(1 / 4) : ℝ) < s.re → ∀ i j, D i j s * G i j s = Nm i j s := by
-      intro s hs' i j
-      show ((∏ w, ArchNormalisedFactor.realDen (εw w) (ur w / 2) s) *
-          (∏ w, ArchNormalisedFactor.cplxDen (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-            ∏ v : ↥S', Dv i j v.1 v.2 s) *
-        ((∏ w, ArchNormalisedFactor.realNorm (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) *
-          (∏ w, ArchNormalisedFactor.cplxNorm (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-            ∏ v : ↥S', Nv i j v.1 v.2 s) =
-        (∏ w, ArchNormalisedFactor.realNum (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s) *
-          (∏ w, ArchNormalisedFactor.cplxNum (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-            ∏ v : ↥S', Ev i j v.1 v.2 s
-      calc _ = (∏ w, ArchNormalisedFactor.realNorm (kw i j w) (εw w) ((kw i j w).natAbs / 2) (ur w / 2) s *
-              ArchNormalisedFactor.realDen (εw w) (ur w / 2) s) *
-            (∏ w, ArchNormalisedFactor.cplxNorm (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s *
-              ArchNormalisedFactor.cplxDen (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w) (uc w) s) *
-              ∏ v : ↥S', (Nv i j v.1 v.2 s * Dv i j v.1 v.2 s) := by
-            rw [Finset.prod_mul_distrib, Finset.prod_mul_distrib, Finset.prod_mul_distrib]; ring
-        _ = _ := by
-            congr 1
-            · congr 1
-              · exact Finset.prod_congr rfl fun w _ => ArchNormalisedFactor.realNorm_mul_realDen _ _ _ _ _ (by
-                  have h0 : (0 : ℝ) ≤ (εw w : ℝ) := Nat.cast_nonneg _
-                  rw [Complex.add_re, Complex.add_re, Complex.mul_re]
-                  simp [hurc w]
-                  linarith)
-              · refine Finset.prod_congr rfl fun w _ => ?_
-                have h := ArchNormalisedFactor.cplx_Gamma_ne_zero (ab i j w).1 (ab i j w).2 (mc i j w) (Mw w)
-                  (uc w) s (huc w) hs' (hlegit i j w)
-                exact ArchNormalisedFactor.cplxNorm_mul_cplxDen _ _ _ _ _ _ h.1 h.2
-            · exact Finset.prod_congr rfl fun v _ => (hNDE i j v.1 v.2 s (hU hs')).2
-    refine ⟨fun s => ∏ i, ∏ j, D i j s, ?_, ?_, ?_⟩
-    ·
-      exact Differentiable.fun_finsetProd fun i _ => Differentiable.fun_finsetProd fun j _ => hDdiff i j
-    ·
-      intro s hs
-      exact Finset.prod_ne_zero_iff.mpr fun i _ => Finset.prod_ne_zero_iff.mpr fun j _ => hDne s hs i j
-    ·
-      intro k
-      refine ⟨fun s => c₀ * (Kc * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j *
-          (Nm i j s * ((∏ j' ∈ Finset.univ.erase j, D i j' s) * ∏ i' ∈ Finset.univ.erase i, ∏ j', D i' j' s))),
-        ?_, ?_⟩
-      ·
-        refine Differentiable.const_mul ?_ c₀
-        refine Differentiable.const_mul ?_ Kc
-        refine Differentiable.fun_sum fun i _ => ?_
-        refine ((hE1 i (k : AdelicGL2 (𝓞 K) K) k.2).1).mul ?_
-        refine Differentiable.fun_sum fun j _ => ?_
-        refine Differentiable.const_mul ?_ (cc i j)
-        refine (hNmdiff i j).mul (Differentiable.mul ?_ ?_)
-        · exact Differentiable.fun_finsetProd fun j' _ => hDdiff i j'
-        · exact Differentiable.fun_finsetProd fun i' _ => Differentiable.fun_finsetProd fun j' _ => hDdiff i' j'
-      ·
-        intro s hs
-        have hs' : (-(1 / 4) : ℝ) < s.re := hs
-        have hkey : ∀ i j, (∏ i', ∏ j', D i' j' s) * G i j s =
-            Nm i j s * ((∏ j' ∈ Finset.univ.erase j, D i j' s) * ∏ i' ∈ Finset.univ.erase i, ∏ j', D i' j' s) := by
-          intro i j
-          rw [← Finset.mul_prod_erase Finset.univ (fun i' => ∏ j', D i' j' s) (Finset.mem_univ i),
-            ← Finset.mul_prod_erase Finset.univ (fun j' => D i j' s) (Finset.mem_univ j), ← hDG s hs' i j]
-          ring
-        have h1 : ∀ i, ∑ j, cc i j *
-              (Nm i j s * ((∏ j' ∈ Finset.univ.erase j, D i j' s) * ∏ i' ∈ Finset.univ.erase i, ∏ j', D i' j' s)) =
-            (∏ i', ∏ j', D i' j' s) * ∑ j, cc i j * G i j s := by
-          intro i
-          rw [Finset.mul_sum]
-          refine Finset.sum_congr rfl fun j _ => ?_
-          rw [← hkey i j]; ring
-        show c₀ * (Kc * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j *
-            (Nm i j s * ((∏ j' ∈ Finset.univ.erase j, D i j' s) * ∏ i' ∈ Finset.univ.erase i, ∏ j', D i' j' s))) =
-          (∏ i', ∏ j', D i' j' s) *
-            (c₀ * (Kc * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * G i j s))
-        simp_rw [h1]
-        have h2 : ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ((∏ i', ∏ j', D i' j' s) * ∑ j, cc i j * G i j s) =
-            (∏ i', ∏ j', D i' j' s) * ∑ i, c i s (k : AdelicGL2 (𝓞 K) K) * ∑ j, cc i j * G i j s := by
-          rw [Finset.mul_sum]
-          exact Finset.sum_congr rfl fun i _ => by ring
-        rw [h2]; ring
-
-set_option maxHeartbeats 3200000 in
-open AutomorphicForm in
-
 theorem chart_pin
     (K : Type) [Field K] [NumberField K] [DecidableEq (HeightOneSpectrum (𝓞 K))] :
     let αm : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ :=
@@ -8552,10 +7972,6 @@ open scoped NNReal Classical
 namespace Ws31
 namespace F2DERGlue
 
-theorem localChar_mul_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (v : HeightOneSpectrum (𝓞 K)) (u : (v.adicCompletion K)ˣ) :
-    localChar (μ * ν⁻¹) v u = localChar μ v u * (localChar ν v u)⁻¹ := rfl
-
 theorem archLocalChar_mul_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
     (v : InfinitePlace K) (x : (v.Completion)ˣ) :
     archLocalChar (μ * ν⁻¹) v x = archLocalChar μ v x * (archLocalChar ν v x)⁻¹ := rfl
@@ -8612,25 +8028,6 @@ theorem hm_quot {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K
     intro h0; rw [h0, norm_zero] at h; exact zero_ne_one h
   exact pin_m_quot _ hz _ _
 
-theorem hram_quot {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (S : Finset (HeightOneSpectrum (𝓞 K))) (ρ ρ' : ∀ v : HeightOneSpectrum (𝓞 K), (v.adicCompletion K)ˣ →* ℂˣ)
-    (h : ∀ v ∈ S, ∀ u : (v.adicCompletion K)ˣ, (u : v.adicCompletion K) ∈ v.adicCompletionIntegers K →
-      ((u⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ v.adicCompletionIntegers K → localChar μ v u = ρ v u)
-    (h' : ∀ v ∈ S, ∀ u : (v.adicCompletion K)ˣ, (u : v.adicCompletion K) ∈ v.adicCompletionIntegers K →
-      ((u⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ v.adicCompletionIntegers K → localChar ν v u = ρ' v u) :
-    ∀ v ∈ S, ∀ u : (v.adicCompletion K)ˣ, (u : v.adicCompletion K) ∈ v.adicCompletionIntegers K →
-      ((u⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) ∈ v.adicCompletionIntegers K →
-        localChar (μ * ν⁻¹) v u = (fun v => ρ v * (ρ' v)⁻¹) v u := by
-  intro v hv u hu hu'
-  rw [localChar_mul_inv, h v hv u hu hu', h' v hv u hu hu']
-  rfl
-
-theorem isUnramifiedCharAt_mul_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (v : HeightOneSpectrum (𝓞 K)) (hμ : IsUnramifiedCharAt μ v) (hν : IsUnramifiedCharAt ν v) :
-    IsUnramifiedCharAt (μ * ν⁻¹) v := by
-  intro t ht ht'
-  rw [localChar_mul_inv, hμ t ht ht', hν t ht ht', inv_one, mul_one]
-
 private theorem _root_.Ws31.F2DERGlue.isUnitaryChar_mul_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
     (hμ : AutomorphicForm.IsUnitaryChar (𝓞 K) K μ) (hν : AutomorphicForm.IsUnitaryChar (𝓞 K) K ν) :
     AutomorphicForm.IsUnitaryChar (𝓞 K) K (μ * ν⁻¹) := by
@@ -8654,10 +8051,6 @@ theorem continuous_mul_inv {K : Type} [Field K] [NumberField K] (μ ν : (AdeleR
     funext z; simp [Units.val_inv_eq_inv_val]
   rw [this]
   exact hμ.mul (hν.inv₀ fun z => Units.ne_zero _)
-
-theorem mul_inv_inv_eq {K : Type} [Field K] [NumberField K] (μ ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) :
-    (μ * ν⁻¹)⁻¹ = ν * μ⁻¹ := by
-  ext z; simp [mul_comm]
 
 theorem weylIntertwiningIntegral_sum_mul (F : Type) [Field F] [NumberField F] :
     let α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ :=
@@ -8744,12 +8137,6 @@ theorem integral_norm_sq_le_of_norm_le {K : Type} [Field K] [NumberField K]
   refine h1.trans ?_
   rw [integral_const, smul_eq_mul, mul_comm]
   rfl
-
-theorem maximalCompactHaar_univ_lt_top {K : Type} [Field K] [NumberField K] :
-    (maximalCompactHaar K) Set.univ < ⊤ := measure_lt_top _ _
-
-theorem maximalCompactHaar_univ_eq_one {K : Type} [Field K] [NumberField K] :
-    (maximalCompactHaar K) Set.univ = 1 := measure_univ
 
 theorem admissible_comp_mul_right (F : Type) [Field F] [NumberField F] :
     let α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ :=

@@ -290,22 +290,6 @@ def IsCartierQuadruple (ι : Zp2 p →+* O)
           ∀ i, locHom x ((τ₁ s : t.X.Lie) i) =
             locHom x (b : B) * awayToLoc x f hf (tangent m i))
 
-def drinfeldQuadruple (ι : Zp2 p →+* O)
-    (hcΦ : IsCompl (Φ.gradedPiece (jbar ι) 0) (Φ.gradedPiece (jbar ι) 1))
-    (rΦ : (Fin 2 → ℤ_[p]) →+ (Φ.toGradedCartierModuleData (jbar ι) hcΦ).NMod)
-    [Algebra ℤ_[p] B] (ψ : O →+* B) (t : Rigidified p Φ B)
-    (h : ∃ Q : DrinfeldDatum (K := ℚ_[p]) (p : ℤ_[p]) B, t.IsCartierQuadruple ι hcΦ rΦ ψ Q) :
-    DrinfeldDatum (K := ℚ_[p]) (p : ℤ_[p]) B :=
-  h.choose
-
-theorem drinfeldQuadruple_spec (ι : Zp2 p →+* O)
-    (hcΦ : IsCompl (Φ.gradedPiece (jbar ι) 0) (Φ.gradedPiece (jbar ι) 1))
-    (rΦ : (Fin 2 → ℤ_[p]) →+ (Φ.toGradedCartierModuleData (jbar ι) hcΦ).NMod)
-    [Algebra ℤ_[p] B] (ψ : O →+* B) (t : Rigidified p Φ B)
-    (h : ∃ Q : DrinfeldDatum (K := ℚ_[p]) (p : ℤ_[p]) B, t.IsCartierQuadruple ι hcΦ rΦ ψ Q) :
-    t.IsCartierQuadruple ι hcΦ rΦ ψ (t.drinfeldQuadruple ι hcΦ rΦ ψ h) :=
-  h.choose_spec
-
 end Rigidified
 
 end SpecialFormal

@@ -55,58 +55,6 @@ theorem centralizer_pow_eq_of_coprime (σ : G) {k : ℕ} (hk : k.Coprime (orderO
   · intro h
     exact (Commute.pow_right (show Commute g σ from h) k)
 
-theorem ncard_conj_gen_eq_of_rational [Finite G] (σ τ : G)
-    (hrat : ∀ k : ℕ, k.Coprime (orderOf σ) → IsConj σ (σ ^ k)) :
-    {g : G | ∃ k : ℕ, k.Coprime (orderOf σ) ∧ g * σ ^ k * g⁻¹ = τ}.ncard
-      = if IsConj σ τ then (orderOf σ).totient * Nat.card (Subgroup.centralizer ({σ} : Set G))
-        else 0 := by
-  haveI := Fintype.ofFinite G
-  set n := orderOf σ with hn
-  have hn0 : 0 < n := orderOf_pos σ
-  set K : Finset ℕ := (Finset.range n).filter (fun k => n.Coprime k) with hK
-  have hKcard : K.card = n.totient := (Nat.totient_eq_card_coprime n).symm
-  set S : Set G := {g : G | ∃ k : ℕ, k.Coprime (orderOf σ) ∧ g * σ ^ k * g⁻¹ = τ} with hS
-  set T : ℕ → Finset G := fun k => Finset.univ.filter (fun g : G => g * σ ^ k * g⁻¹ = τ) with hT
-  have hST : S.toFinset = K.biUnion T := by
-    ext g
-    simp only [Set.mem_toFinset, hS, Set.mem_setOf_eq, Finset.mem_biUnion, hK, hT,
-      Finset.mem_filter, Finset.mem_range, Finset.mem_univ, true_and]
-    constructor
-    · rintro ⟨k, hk, hgk⟩
-      refine ⟨k % n, ⟨Nat.mod_lt _ hn0, ?_⟩, ?_⟩
-      · exact Nat.coprime_comm.mp (coprime_mod_iff.mpr hk)
-      · rwa [pow_mod_orderOf]
-    · rintro ⟨k, ⟨-, hk⟩, hgk⟩
-      exact ⟨k, Nat.coprime_comm.mp hk, hgk⟩
-  have hdisj : (K : Set ℕ).PairwiseDisjoint T := by
-    intro k hk k' hk' hne
-    simp only [Finset.coe_filter, hK, Set.mem_setOf_eq, Finset.mem_range] at hk hk'
-    rw [Function.onFun, Finset.disjoint_left]
-    intro g hg hg'
-    simp only [hT, Finset.mem_filter, Finset.mem_univ, true_and] at hg hg'
-    apply hne
-    have hpow : σ ^ k = σ ^ k' := by
-      have := hg.trans hg'.symm
-      simpa using this
-    exact pow_injOn_Iio_orderOf (Set.mem_Iio.mpr hk.1) (Set.mem_Iio.mpr hk'.1) hpow
-  rw [Set.ncard_eq_toFinset_card' S, hST, Finset.card_biUnion hdisj]
-  by_cases hc : IsConj σ τ
-  · rw [if_pos hc]
-    have hterm : ∀ k ∈ K, (T k).card = Nat.card (Subgroup.centralizer ({σ} : Set G)) := by
-      intro k hk
-      simp only [hK, Finset.mem_filter, Finset.mem_range] at hk
-      have hk' : k.Coprime (orderOf σ) := Nat.coprime_comm.mp hk.2
-      have hconj : IsConj (σ ^ k) τ := (hrat k hk').symm.trans hc
-      rw [hT, card_filter_conj_eq _ _ hconj, centralizer_pow_eq_of_coprime σ hk',
-        Nat.card_eq_fintype_card]
-    rw [Finset.sum_congr rfl hterm, Finset.sum_const, smul_eq_mul, hKcard]
-  · rw [if_neg hc]
-    refine Finset.sum_eq_zero fun k hk => ?_
-    simp only [hK, Finset.mem_filter, Finset.mem_range] at hk
-    have hk' : k.Coprime (orderOf σ) := Nat.coprime_comm.mp hk.2
-    have hnc : ¬ IsConj (σ ^ k) τ := fun h => hc ((hrat k hk').trans h)
-    exact card_filter_conj_eq_zero _ _ hnc
-
 theorem ncard_conj_gen_eq_of_orderOf_eq_eight [Finite G] (σ τ : G)
     (h8 : orderOf σ = 8) (h3 : IsConj σ (σ ^ 3)) :
     {g : G | ∃ k : ℕ, k.Coprime (orderOf σ) ∧ g * σ ^ k * g⁻¹ = τ}.ncard

@@ -99,15 +99,6 @@ theorem eventuallyEq_nhdsNE_of_analyticOnNhd_of_meromorphicOn
     obtain ⟨v, hv⟩ := hVne; exact ⟨v, hVU hv, hVW hv⟩) hcl
   exact fun s hs => hsub hs
 
-theorem eq_of_eventuallyEq_nhdsNE_of_continuousAt {F G H : ℂ → ℂ} {s₀ : ℂ}
-    (hF : ContinuousAt F s₀) (hH : ContinuousAt H s₀)
-    (h1 : F =ᶠ[𝓝[≠] s₀] G) (h2 : G =ᶠ[𝓝[≠] s₀] H) : F s₀ = H s₀ := by
-  have h12 : F =ᶠ[𝓝[≠] s₀] H := h1.trans h2
-  have hF' : Tendsto F (𝓝[≠] s₀) (𝓝 (F s₀)) := hF.tendsto.mono_left nhdsWithin_le_nhds
-  have hH' : Tendsto H (𝓝[≠] s₀) (𝓝 (H s₀)) := hH.tendsto.mono_left nhdsWithin_le_nhds
-  have hF'' : Tendsto H (𝓝[≠] s₀) (𝓝 (F s₀)) := hF'.congr' h12
-  exact tendsto_nhds_unique hF'' hH'
-
 end Ws31.RNCont
 
 namespace Ws31

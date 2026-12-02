@@ -132,11 +132,6 @@ variable (Δ : Subgroup G)
 noncomputable def θ (n : ↥(Subgroup.normalizer (Δ : Set G))) : ↥(SemilinearAut K ↥(invariantFieldOf K G M Δ)) :=
   SemilinearAut.ofAlgAut (normalizerAct K G M Δ n)
 
-theorem θ_smul_coe (n : ↥(Subgroup.normalizer (Δ : Set G))) (y : ↥(invariantFieldOf K G M Δ)) :
-    ((θ K G M Δ n • y : ↥(invariantFieldOf K G M Δ)) : FractionRing M) = (n : G) • (y : FractionRing M) := rfl
-
-theorem baseAut_θ (n : ↥(Subgroup.normalizer (Δ : Set G))) : SemilinearAut.baseAut (θ K G M Δ n) = 1 := rfl
-
 theorem θ_mul (n n' : ↥(Subgroup.normalizer (Δ : Set G))) : θ K G M Δ n * θ K G M Δ n' = θ K G M Δ (n * n') := by
   unfold θ; rw [← map_mul, ← map_mul]
 
@@ -152,15 +147,6 @@ theorem θ_eq_of_forall (n n' : ↥(Subgroup.normalizer (Δ : Set G)))
 
 noncomputable def C : D →* ↥(SemilinearAut K ↥(invariantFieldOf K G M Δ)) :=
   (AmbientSemilinearAut.coeffActOfHom Δ).comp amb
-
-theorem C_apply (τ : D) : C K G M D amb Δ τ = AmbientSemilinearAut.coeffActOf Δ (amb τ) := rfl
-
-theorem C_smul_coe (τ : D) (y : ↥(invariantFieldOf K G M Δ)) :
-    ((C K G M D amb Δ τ • y : ↥(invariantFieldOf K G M Δ)) : FractionRing M) =
-      AmbientSemilinearAut.fracMap (amb τ) (y : FractionRing M) := rfl
-
-theorem baseAut_C (τ : D) :
-    SemilinearAut.baseAut (C K G M D amb Δ τ) = SemilinearAut.baseAut (AmbientSemilinearAut.coeffActOf Δ (amb τ)) := rfl
 
 theorem θ_comm_C (n : ↥(Subgroup.normalizer (Δ : Set G))) (τ : D) :
     θ K G M Δ n * C K G M D amb Δ τ = C K G M D amb Δ τ * θ K G M Δ n := by

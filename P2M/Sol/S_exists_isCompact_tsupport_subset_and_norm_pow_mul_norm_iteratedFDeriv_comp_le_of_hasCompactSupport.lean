@@ -118,14 +118,6 @@ theorem exists_isCompact_tsupport_subset_and_norm_pow_mul_norm_iteratedFDeriv_co
     rw [h0, norm_zero, mul_zero]
     exact hC0
 
-theorem gate_empty {f : E' → V} (hf : ContDiff ℝ (⊤ : ℕ∞) f) (hsupp : HasCompactSupport f)
-    (c : P → E') (ℓ : P → E →L[ℝ] E') :
-    (∃ S : Set E, IsCompact S ∧ ∀ p ∈ (∅ : Set P), tsupport (fun x => f (c p + ℓ p x)) ⊆ S) ∧
-    ∀ k n : ℕ, ∃ C : ℝ, ∀ p ∈ (∅ : Set P), ∀ x : E,
-      ‖x‖ ^ k * ‖iteratedFDeriv ℝ n (fun x => f (c p + ℓ p x)) x‖ ≤ C :=
-  exists_isCompact_tsupport_subset_and_norm_pow_mul_norm_iteratedFDeriv_comp_le_of_hasCompactSupport_impl hf hsupp isCompact_empty
-    (continuousOn_empty _) (continuousOn_empty _) (fun _ h => h.elim)
-
 end M4aP3B.Rows.UniformSeminorm
 
 theorem solution

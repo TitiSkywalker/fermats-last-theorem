@@ -96,9 +96,6 @@ variable {F : Type*} [Field F]
 noncomputable def ev (R : Type*) [CommRing R] [Algebra F R] (p : F[X][Y]) (x y : R) : R :=
   (p.map (mapRingHom (algebraMap F R))).evalEval x y
 
-theorem ev_eq_evalEvalBC (L : Type*) [Field L] [Algebra F L] (p : F[X][Y]) (x y : L) :
-    ev L p x y = WeierstrassCurve.evalEvalBC L p x y := rfl
-
 theorem map_ev {R R' : Type*} [CommRing R] [CommRing R'] [Algebra F R] [Algebra F R']
     {𝓕 : Type*} [FunLike 𝓕 R R'] [AlgHomClass 𝓕 F R R'] (f : 𝓕) (p : F[X][Y]) (x y : R) :
     f (ev R p x y) = ev R' p (f x) (f y) := by
@@ -190,8 +187,6 @@ noncomputable def rho : (W₁⁄L).Point → (W₂⁄L).Point
     if h : (W₂⁄L).toAffine.Nonsingular (ev L nX x y / ev L dX x y) (ev L nY x y / ev L dY x y) then
       .some _ _ h
     else 0
-
-theorem rho_zero : rho L W₁ W₂ nX dX nY dY 0 = 0 := rfl
 
 theorem rho_some_of {x y : L} (h : (W₁⁄L).toAffine.Nonsingular x y)
     (h' : (W₂⁄L).toAffine.Nonsingular (ev L nX x y / ev L dX x y) (ev L nY x y / ev L dY x y)) :
@@ -887,8 +882,6 @@ variable {F : Type*} [Field F] {k₀ : Type*} {k : Type*} [Field k₀] [Field k]
   [DecidableEq k] (W₁ W₂ : WeierstrassCurve F) [W₁.IsElliptic] [W₂.IsElliptic]
 
 local notation "ι" => IsScalarTower.toAlgHom F k₀ k
-
-theorem algebraMap_eq_ι (x : k₀) : algebraMap k₀ k x = (ι) x := rfl
 
 theorem main_of_rep {α₀ : (W₁⁄k₀).Point →+ (W₂⁄k₀).Point}
     (hα₀ : IsRationallyRepresented k₀ W₁ W₂ α₀) :

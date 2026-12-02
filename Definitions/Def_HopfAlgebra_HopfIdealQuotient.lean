@@ -11,8 +11,6 @@ section AntipodeAlgHom
 
 variable (R : Type*) [CommSemiring R] (H : Type*) [CommSemiring H] [HopfAlgebra R H]
 
-theorem antipodeAlgHom_toLinearMap : (antipodeAlgHom R H).toLinearMap = antipode R := rfl
-
 variable {R H}
 variable {A : Type*} [CommSemiring A] [Algebra R A]
 
@@ -129,11 +127,6 @@ def antipode : H ⧸ I →ₐ[R] H ⧸ I :=
       Ideal.Quotient.eq_zero_iff_mem]
     exact hI.antipode_mem x hx)
 
-theorem antipode_comp_mkₐ :
-    (antipode R I).comp (Ideal.Quotient.mkₐ R I) =
-      (Ideal.Quotient.mkₐ R I).comp (antipodeAlgHom R H) :=
-  Ideal.Quotient.liftₐ_comp _ _ _
-
 @[simp] theorem antipode_mk (x : H) :
     antipode R I (Ideal.Quotient.mk I x) = Ideal.Quotient.mk I (HopfAlgebra.antipode R x) := rfl
 
@@ -248,9 +241,6 @@ theorem coalgebra_comul_mk (x : H) :
       Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)
         (Coalgebra.comul (R := R) x) := rfl
 
-theorem coalgebra_counit_mk (x : H) :
-    Coalgebra.counit (R := R) (Ideal.Quotient.mk I x) = Coalgebra.counit (R := R) x := rfl
-
 private theorem lift_antipode_id_comp_map :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
         (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)) =
@@ -311,10 +301,6 @@ instance instHopfAlgebra : HopfAlgebra R (H ⧸ I) :=
   HopfAlgebra.ofAlgHom (antipode R I) (mul_antipode_rTensor_comul R I)
     (mul_antipode_lTensor_comul R I)
 
-theorem hopf_antipode_mk (x : H) :
-    HopfAlgebra.antipode R (Ideal.Quotient.mk I x) =
-      Ideal.Quotient.mk I (HopfAlgebra.antipode R x) := rfl
-
 instance instIsCocomm [Coalgebra.IsCocomm R H] : Coalgebra.IsCocomm R (H ⧸ I) where
   comm_comp_comul := by
     refine LinearMap.ext fun y => ?_
@@ -367,25 +353,6 @@ def quotientFactorBialgHom {I J : Ideal H} [I.IsHopfIdeal' R] [J.IsHopfIdeal' R]
     [J.IsHopfIdeal' R] (hIJ : I ≤ J) (x : H) :
     quotientFactorBialgHom R hIJ (Ideal.Quotient.mk I x) = Ideal.Quotient.mk J x := rfl
 
-theorem quotientFactorBialgHom_toAlgHom {I J : Ideal H} [I.IsHopfIdeal' R] [J.IsHopfIdeal' R]
-    (hIJ : I ≤ J) :
-    (quotientFactorBialgHom R hIJ : H ⧸ I →ₐ[R] H ⧸ J) = Ideal.Quotient.factorₐ R hIJ := rfl
-
-theorem quotientFactorBialgHom_comp {I J : Ideal H} [I.IsHopfIdeal' R] [J.IsHopfIdeal' R]
-    (hIJ : I ≤ J) :
-    (quotientFactorBialgHom R hIJ).comp (quotientBialgHom R I) = quotientBialgHom R J := by
-  ext x; rfl
-
-theorem quotientFactorBialgHom_comp_toAlgHom {I J : Ideal H} [I.IsHopfIdeal' R]
-    [J.IsHopfIdeal' R] (hIJ : I ≤ J) :
-    (quotientFactorBialgHom R hIJ : H ⧸ I →ₐ[R] H ⧸ J).comp
-        (quotientBialgHom R I : H →ₐ[R] H ⧸ I) = (quotientBialgHom R J : H →ₐ[R] H ⧸ J) := by
-  ext x; rfl
-
-theorem quotientFactorBialgHom_surjective {I J : Ideal H} [I.IsHopfIdeal' R] [J.IsHopfIdeal' R]
-    (hIJ : I ≤ J) : Function.Surjective (quotientFactorBialgHom R hIJ) :=
-  Ideal.Quotient.factor_surjective hIJ
-
 variable {A : Type*} [CommRing A] [Algebra R A]
 
 def quotientLiftPoint (I : Ideal H) (f : H →ₐ[R] A) (hf : ∀ x ∈ I, f x = 0) : H ⧸ I →ₐ[R] A :=
@@ -397,26 +364,6 @@ def quotientLiftPoint (I : Ideal H) (f : H →ₐ[R] A) (hf : ∀ x ∈ I, f x =
 theorem quotientLiftPoint_comp_mkₐ (I : Ideal H) (f : H →ₐ[R] A) (hf : ∀ x ∈ I, f x = 0) :
     (quotientLiftPoint R I f hf).comp (Ideal.Quotient.mkₐ R I) = f :=
   Ideal.Quotient.liftₐ_comp _ _ _
-
-theorem comp_mkₐ_apply_eq_zero (I : Ideal H) (g : H ⧸ I →ₐ[R] A) (x : H) (hx : x ∈ I) :
-    g.comp (Ideal.Quotient.mkₐ R I) x = 0 := by
-  rw [AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, Ideal.Quotient.eq_zero_iff_mem.2 hx, map_zero]
-
-theorem comp_mkₐ_injective (I : Ideal H) :
-    Function.Injective fun g : H ⧸ I →ₐ[R] A => g.comp (Ideal.Quotient.mkₐ R I) :=
-  fun _ _ h => Ideal.Quotient.algHom_ext R h
-
-theorem quotientLiftPoint_comp (I : Ideal H) (g : H ⧸ I →ₐ[R] A) :
-    quotientLiftPoint R I (g.comp (Ideal.Quotient.mkₐ R I))
-      (fun x hx => comp_mkₐ_apply_eq_zero R I g x hx) = g :=
-  comp_mkₐ_injective R I (quotientLiftPoint_comp_mkₐ R I _ _)
-
-def quotientPointsEquiv (I : Ideal H) :
-    (H ⧸ I →ₐ[R] A) ≃ {f : H →ₐ[R] A // ∀ x ∈ I, f x = 0} where
-  toFun g := ⟨g.comp (Ideal.Quotient.mkₐ R I), fun x hx => comp_mkₐ_apply_eq_zero R I g x hx⟩
-  invFun f := quotientLiftPoint R I f.1 f.2
-  left_inv g := quotientLiftPoint_comp R I g
-  right_inv f := Subtype.ext (quotientLiftPoint_comp_mkₐ R I f.1 f.2)
 
 instance finiteType_quotient (I : Ideal H) [Algebra.FiniteType R H] :
     Algebra.FiniteType R (H ⧸ I) :=

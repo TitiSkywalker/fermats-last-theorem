@@ -115,9 +115,6 @@ scoped instance instMulActionAutPoint (W : WeierstrassCurve K) : MulAction (Aut 
     · rw [autPt_some, autPt_some, autPt_some]
       exact some_eq_some (vcXInv_mul _ _ x) (vcYInv_mul _ _ x y)
 
-theorem aut_smul_def {W : WeierstrassCurve K} (γ : Aut W) (P : W.toAffine.Point) :
-    γ • P = autPt γ.1 (smul_eq_of_mem_Aut γ) P := rfl
-
 scoped instance instDistribMulActionAutPoint (W : WeierstrassCurve K) :
     DistribMulAction (Aut W) W.toAffine.Point where
   smul_zero γ := map_zero (autPt γ.1 (smul_eq_of_mem_Aut γ))
@@ -145,9 +142,6 @@ scoped instance instMulActionAutCycSub (W : WeierstrassCurve K) (N : ℕ) : MulA
     (natCard_smul_addSubgroup γ H.1).trans H.2.2⟩⟩
   one_smul H := Subtype.ext (one_smul (Aut W) H.1)
   mul_smul γ δ H := Subtype.ext (mul_smul γ δ H.1)
-
-theorem coe_smul_cycSub {W : WeierstrassCurve K} {N : ℕ} (γ : Aut W) (H : CycSub W N) :
-    ((γ • H : CycSub W N) : AddSubgroup W.toAffine.Point) = γ • (H : AddSubgroup W.toAffine.Point) := rfl
 
 theorem rel_iff_mem_orbit {W : WeierstrassCurve K} {N : ℕ} [NeZero N] (H H' : CycSub W N) :
     (∃ γ : VariableChange K, γ • W = W ∧

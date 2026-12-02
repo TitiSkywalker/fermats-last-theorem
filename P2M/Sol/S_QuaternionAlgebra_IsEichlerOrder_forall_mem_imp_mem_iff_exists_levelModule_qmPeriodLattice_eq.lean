@@ -90,9 +90,6 @@ def stab (Λ J' : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a, b] w
     rintro c x ⟨h, h'⟩
     exact ⟨Submodule.smul_mem _ c h, fun y hy => by rw [mul_smul_comm]; exact Submodule.smul_mem _ c (h' y hy)⟩
 
-theorem mem_stab {Λ J' : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ[ℚ, a, b]} :
-    x ∈ stab Λ J' ↔ x ∈ Λ ∧ ∀ y ∈ J', y * x ∈ J' := Iff.rfl
-
 theorem not_dvd_of_squarefree {N p m : ℕ} (hN : Squarefree N) (hp : p.Prime) (h : N = p * m) : ¬ p ∣ m := by
   rintro ⟨k, rfl⟩
   have : p * p ∣ N := ⟨k, by rw [h]; ring⟩

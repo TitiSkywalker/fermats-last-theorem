@@ -49,22 +49,9 @@ theorem localHeight_mul_localHeight_weyl_mul (x w' : GL (Fin 2) F)
   rw [hdet', norm_neg, hrow']
   field_simp
 
-theorem localHeight_mul_localHeight_weyl_mul_of_val (g w' : GL (Fin 2) F) (p q y : F) (hp : p ≠ 0) (hq : q ≠ 0)
-    (hg : (g : Matrix (Fin 2) (Fin 2) F) = !![p, p * y; 0, q])
-    (hw : (w' : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) :
-    localHeight g * localHeight (w' * g) = (1 + ‖y‖ ^ 2)⁻¹ := by
-  rw [localHeight_mul_localHeight_weyl_mul g w' hw, hg]
-  unfold topNormSq rowNormSq
-  have hp' : ‖p‖ ≠ 0 := norm_ne_zero_iff.mpr hp
-  have hq' : ‖q‖ ≠ 0 := norm_ne_zero_iff.mpr hq
-  simp [Matrix.det_fin_two_of, norm_mul]
-  field_simp
-
 end PerPlace
 
 variable (K : Type) [Field K] [NumberField K]
-
-abbrev wK : GL (Fin 2) (InfiniteAdeleRing K) := AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K)
 
 theorem val_wK : ((AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K) : GL (Fin 2) (InfiniteAdeleRing K)) :
     Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) = !![0, 1; 1, 0] := by
@@ -80,11 +67,6 @@ theorem val_archComponent_wK (v : InfinitePlace K) :
   ext i j
   rw [archComponent_apply, val_wK]
   fin_cases i <;> fin_cases j <;> simp <;> rfl
-
-def archWeight (x : GL (Fin 2) (InfiniteAdeleRing K)) : ℝ :=
-  -Real.log (AutomorphicForm.WindowedSiegel.archHeight K x)
-    - Real.log (AutomorphicForm.WindowedSiegel.archHeight K
-        (AdelicLevel.glArch (𝓞 K) K (AutomorphicForm.adelicWeyl (𝓞 K) K) * x))
 
 theorem weight_top_eq_archWeight :
     (fun x : GL (Fin 2) (InfiniteAdeleRing K) =>

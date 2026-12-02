@@ -32,13 +32,6 @@ section Gauss
 
 variable {L F : Type} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
 
-theorem aeval_mem_of_forall_coeff_mem (S : Subring F) (hSA : ∀ a : L, a ∈ A → algebraMap L F a ∈ S)
-    (x : F) (hx : x ∈ S) (p : L[X]) (hp : ∀ n, p.coeff n ∈ A) : Polynomial.aeval x p ∈ S := by
-  rw [Polynomial.aeval_eq_sum_range]
-  refine Subring.sum_mem _ (fun n _ => ?_)
-  rw [Algebra.smul_def]
-  exact Subring.mul_mem _ (hSA _ (hp n)) (Subring.pow_mem _ hx n)
-
 theorem mem_iff_mem_of_mem_adjoin (S₁ S₂ : Subring F)
     (h₁A : ∀ a : L, algebraMap L F a ∈ S₁ ↔ a ∈ A) (h₂A : ∀ a : L, algebraMap L F a ∈ S₂ ↔ a ∈ A)
     (x : F)

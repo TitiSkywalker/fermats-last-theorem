@@ -129,91 +129,6 @@ theorem inertia_fixes_root_of_unity (A : ValuationSubring L) {q : ℕ} (hq : A.L
   have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) x y hx hy hxy
   exact congrArg Subtype.val key
 
-theorem apply_eq_pow_of_isFrobeniusAt (A : ValuationSubring L) (σ : L ≃ₐ[K] L) (q : ℕ)
-    (hσ : A.IsFrobeniusAt σ q) (hq : A.LiesOverPrime q) {m : ℕ} (hm : m ≠ 0) (hmq : Nat.Coprime m q)
-    (μ : L) (hμ : μ ^ m = 1) : σ μ = μ ^ q := by
-  obtain ⟨hσD, hfrob⟩ := hσ
-  have hμA : μ ∈ A := mem_of_pow_eq_one A hm hμ
-  have hσμ : (σ μ) ^ m = 1 := by rw [← map_pow, hμ, map_one]
-  have hσμA : σ μ ∈ A := mem_of_pow_eq_one A hm hσμ
-  have hx : (⟨σ μ, hσμA⟩ : A) ^ m = 1 := Subtype.ext (by
-    rw [SubmonoidClass.coe_pow, OneMemClass.coe_one]; exact hσμ)
-  have hy : ((⟨μ, hμA⟩ : A) ^ q) ^ m = 1 := Subtype.ext (by
-    rw [SubmonoidClass.coe_pow, SubmonoidClass.coe_pow, OneMemClass.coe_one, ← pow_mul, mul_comm, pow_mul]
-    change (μ ^ m) ^ q = 1
-    rw [hμ, one_pow])
-  have hsmul : ((⟨σ, hσD⟩ : A.decompositionSubgroup K) • (⟨μ, hμA⟩ : A)) = ⟨σ μ, hσμA⟩ :=
-    Subtype.ext rfl
-  have hxy : (⟨σ μ, hσμA⟩ : A) - (⟨μ, hμA⟩ : A) ^ q ∈ IsLocalRing.maximalIdeal A := by
-    have h1 := hfrob (IsLocalRing.residue A ⟨μ, hμA⟩)
-    rw [← IsLocalRing.ResidueField.residue_smul, hsmul, ← map_pow] at h1
-    rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero]
-    exact h1
-  have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) _ _ hx hy hxy
-  have := congrArg Subtype.val key
-  simpa using this
-
-theorem kummer_cocycle_eq (τ : L ≃ₐ[K] L) {m : ℕ}
-    (hτμ : ∀ ζ : L, ζ ^ m = 1 → τ ζ = ζ) (c : L)
-    (α β : L) (hα : α ^ m = c) (hβ : β ^ m = c) (hα0 : α ≠ 0) (hβ0 : β ≠ 0) :
-    τ α / α = τ β / β := by
-  have hc0 : c ≠ 0 := by rw [← hα]; exact pow_ne_zero m hα0
-  have hζ : (β / α) ^ m = 1 := by rw [div_pow, hα, hβ, div_self hc0]
-  have key : τ β = (β / α) * τ α := by
-    conv_lhs => rw [← div_mul_cancel₀ β hα0, map_mul, hτμ _ hζ]
-  rw [key]; field_simp
-
-theorem apply_pow_eq_cocycle_pow_mul (τ : L ≃ₐ[K] L) {m : ℕ}
-    (hτμ : ∀ ζ : L, ζ ^ m = 1 → τ ζ = ζ) (α : L) (hα0 : α ≠ 0)
-    (hcocycle : (τ α / α) ^ m = 1) :
-    ∀ n : ℕ, (τ ^ n) α = (τ α / α) ^ n * α := by
-  intro n
-  induction n with
-  | zero => simp
-  | succ k ih =>
-    rw [pow_succ', AlgEquiv.mul_apply, ih, map_mul, map_pow, hτμ _ hcocycle, pow_succ, mul_assoc]
-    congr 1
-    rw [div_mul_cancel₀ _ hα0]
-
-theorem frob_conj_eq_pow_on_radical (A : ValuationSubring L) {q : ℕ} (hq : A.LiesOverPrime q)
-    {m : ℕ} (hm : m ≠ 0) (hmq : Nat.Coprime m q)
-    (τ : L ≃ₐ[K] L) (hτ : τ ∈ A.inertiaSubgroupIn K)
-    (σ : L ≃ₐ[K] L) (hσ : A.IsFrobeniusAt σ q)
-    (α : L) (hα : α ^ m = (q : L)) (hα0 : α ≠ 0) :
-    (σ * τ * σ⁻¹) α = (τ ^ q) α := by
-
-  have hτμ : ∀ ζ : L, ζ ^ m = 1 → τ ζ = ζ :=
-    fun ζ hζ => inertia_fixes_root_of_unity A hq hm hmq ζ hζ τ hτ
-
-  have hσμ : ∀ ζ : L, ζ ^ m = 1 → σ ζ = ζ ^ q :=
-    fun ζ hζ => apply_eq_pow_of_isFrobeniusAt A σ q hσ hq hm hmq ζ hζ
-
-  have hq0 : (q : L) ≠ 0 := hα ▸ pow_ne_zero m hα0
-
-  have hτqL : τ ((q : L)) = q := map_natCast τ q
-
-  set χ := τ α / α with hχdef
-  have hχm : χ ^ m = 1 := by
-    rw [hχdef, div_pow, ← map_pow, hα, hτqL, div_self hq0]
-
-  have hRHS : (τ ^ q) α = χ ^ q * α := apply_pow_eq_cocycle_pow_mul τ hτμ α hα0 hχm q
-
-  have hLHS : (σ * τ * σ⁻¹) α = χ ^ q * α := by
-    have hβm : (σ⁻¹ α) ^ m = (q : L) := by
-      rw [← map_pow, hα]; exact map_natCast σ⁻¹ q
-    have hβ0 : σ⁻¹ α ≠ 0 := by
-      simp only [ne_eq, AddEquivClass.map_eq_zero_iff]; exact hα0
-    have hcoc : τ α / α = τ (σ⁻¹ α) / (σ⁻¹ α) :=
-      kummer_cocycle_eq τ hτμ (q : L) α (σ⁻¹ α) hα hβm hα0 hβ0
-    have key : τ (σ⁻¹ α) = χ * (σ⁻¹ α) := by
-      rw [hχdef, hcoc, div_mul_cancel₀ _ hβ0]
-    calc (σ * τ * σ⁻¹) α = σ (τ (σ⁻¹ α)) := by simp only [AlgEquiv.mul_apply]
-    _ = σ (χ * σ⁻¹ α) := by rw [key]
-    _ = σ χ * σ (σ⁻¹ α) := by rw [map_mul]
-    _ = χ ^ q * α := by
-        rw [hσμ _ hχm, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
-  rw [hLHS, hRHS]
-
 end WCOTTameR
 
 end
@@ -470,13 +385,6 @@ theorem fixingSubgroup_fixedField_map_inertia_le [IsGalois K L] [Algebra.IsInteg
   exact InfiniteGalois.fixingSubgroup_fixedField
     ⟨A.decompositionSubgroup K, isClosed_decompositionSubgroup A⟩
 
-theorem smul_eq_self_of_mem_fixingSubgroup [IsGalois K L] [Algebra.IsIntegral K L]
-    (A : ValuationSubring L) (σ : L ≃ₐ[K] L)
-    (hσ : σ ∈ (IntermediateField.fixedField
-        ((A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype)).fixingSubgroup) :
-    σ • A = A :=
-  fixingSubgroup_fixedField_map_inertia_le A hσ
-
 end WCOTTameU
 
 end
@@ -515,26 +423,6 @@ theorem fixingSubgroup_fixedField_eq_topologicalClosure [IsGalois K L]
   rw [← fixedField_topologicalClosure_eq H]
   exact InfiniteGalois.fixingSubgroup_fixedField
     ⟨H.topologicalClosure, Subgroup.isClosed_topologicalClosure H⟩
-
-theorem exists_mem_apply_eq_of_mem_fixingSubgroup [IsGalois K L] [Algebra.IsIntegral K L]
-    (H : Subgroup (L ≃ₐ[K] L)) (σ : L ≃ₐ[K] L)
-    (hσ : σ ∈ (IntermediateField.fixedField H).fixingSubgroup) (x : L) :
-    ∃ τ ∈ H, τ x = σ x := by
-  have hσc : σ ∈ closure (↑H : Set (L ≃ₐ[K] L)) := by
-    rw [← Subgroup.topologicalClosure_coe]
-    exact (fixingSubgroup_fixedField_eq_topologicalClosure H) ▸ hσ
-  have hU : IsOpen (σ • (MulAction.stabilizer (L ≃ₐ[K] L) x : Set (L ≃ₐ[K] L))) :=
-    (stabilizer_isOpen_of_isIntegral (K := K) x).smul σ
-  have hσU : σ ∈ σ • (MulAction.stabilizer (L ≃ₐ[K] L) x : Set (L ≃ₐ[K] L)) := by
-    rw [Set.mem_smul_set_iff_inv_smul_mem]
-    simp
-  obtain ⟨τ, hτU, hτH⟩ := mem_closure_iff.mp hσc _ hU hσU
-  refine ⟨τ, hτH, ?_⟩
-  rw [Set.mem_smul_set_iff_inv_smul_mem] at hτU
-  have : (σ⁻¹ * τ) • x = x := hτU
-  rw [mul_smul] at this
-  have := congrArg (σ • ·) this
-  simpa [smul_smul, AlgEquiv.smul_def] using this
 
 end WCOTTameU
 
@@ -1022,21 +910,6 @@ theorem mem_Kinf_of_pow_eq (A : ValuationSubring L) {p q : ℕ} {α : L} {n : �
     α ∈ Kinf k A p q :=
   IntermediateField.subset_adjoin k _ (Or.inr ⟨n, h⟩)
 
-theorem frobConj_mem_Iner (A : ValuationSubring L) {q : ℕ} (σ τ : L ≃ₐ[k] L)
-    (hσ : σ ∈ A.decompositionSubgroup k) (hτ : τ ∈ Iner k A) :
-    σ * τ * σ⁻¹ * (τ ^ q)⁻¹ ∈ Iner k A := by
-  refine Subgroup.mul_mem _ ?_ (Subgroup.inv_mem _ (Subgroup.pow_mem _ hτ q))
-  obtain ⟨τ', hτ', hττ⟩ := hτ
-  have hN : (A.inertiaSubgroup k).Normal := by
-    delta ValuationSubring.inertiaSubgroup
-    exact MonoidHom.normal_ker _
-  let s : A.decompositionSubgroup k := ⟨σ, hσ⟩
-  have hmem : s * τ' * s⁻¹ ∈ A.inertiaSubgroup k := hN.conj_mem τ' hτ' s
-  have heq : (A.decompositionSubgroup k).subtype (s * τ' * s⁻¹) = σ * τ * σ⁻¹ := by
-    rw [map_mul, map_mul, map_inv, hττ]; rfl
-  rw [Subgroup.mem_map]
-  exact ⟨s * τ' * s⁻¹, hmem, heq⟩
-
 theorem apply_eq_of_mem_adjoin (S : Set L) (g : L ≃ₐ[k] L) (hS : ∀ s ∈ S, g s = s) (x : L)
     (hx : x ∈ IntermediateField.adjoin k S) : g x = x := by
   have hle : IntermediateField.adjoin k S ≤ fixedField (Subgroup.zpowers g) := by
@@ -1050,28 +923,6 @@ theorem apply_eq_of_mem_adjoin (S : Set L) (g : L ≃ₐ[k] L) (hS : ∀ s ∈ S
     exact hst hh
   have := (IntermediateField.mem_fixedField_iff _ _).mp (hle hx) g (Subgroup.mem_zpowers g)
   exact this
-
-theorem frobConj_mem_fixingSubgroup_Kinf [CharZero L] (A : ValuationSubring L) {p q : ℕ} (hp : p.Prime)
-    (hq : A.LiesOverPrime q) (hpq : p ≠ q) (hq' : q.Prime) (σ : L ≃ₐ[k] L) (hσ : A.IsFrobeniusAt σ q)
-    (τ : L ≃ₐ[k] L) (hτ : τ ∈ Iner k A) :
-    σ * τ * σ⁻¹ * (τ ^ q)⁻¹ ∈ (Kinf k A p q).fixingSubgroup := by
-  set g := σ * τ * σ⁻¹ * (τ ^ q)⁻¹ with hg
-  have hgI : g ∈ Iner k A := frobConj_mem_Iner A σ τ hσ.mem_decompositionSubgroup hτ
-  rw [IntermediateField.mem_fixingSubgroup_iff]
-  intro x hx
-  refine apply_eq_of_mem_adjoin _ g ?_ x hx
-  rintro s (hs | ⟨n, hs⟩)
-  · exact (IntermediateField.mem_fixedField_iff _ _).mp hs g hgI
-  ·
-    have hq0 : (q : L) ≠ 0 := Nat.cast_ne_zero.mpr hq'.ne_zero
-    set β := (τ ^ q)⁻¹ s with hβ
-    have hβn : β ^ (p ^ n) = (q : L) := by rw [hβ, ← map_pow, hs, map_natCast]
-    have hβ0 : β ≠ 0 := by
-      intro h0; rw [h0, zero_pow (pow_ne_zero _ hp.ne_zero)] at hβn; exact hq0 hβn.symm
-    have hcop : Nat.Coprime (p ^ n) q := Nat.Coprime.pow_left n ((Nat.coprime_primes hp hq').mpr hpq)
-    have hK := WCOTTameR.frob_conj_eq_pow_on_radical A hq (pow_ne_zero n hp.ne_zero) hcop τ hτ σ hσ β hβn hβ0
-
-    rw [hg, AlgEquiv.mul_apply, ← hβ, hK, hβ, ← AlgEquiv.mul_apply, mul_inv_cancel, AlgEquiv.one_apply]
 
 theorem hdiv_Kinf [IsAlgClosed L] [CharZero L] [IsGalois k L] (halg : ∀ x : L, IsAlgebraic ℚ x)
     (A : ValuationSubring L) {p q : ℕ} (hp : p.Prime) (hq' : q.Prime) (hpq : p ≠ q) (hq : A.LiesOverPrime q)

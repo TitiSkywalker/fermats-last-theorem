@@ -95,12 +95,6 @@ theorem maximalIdeal_eq (hπu : ¬ IsUnit π) [IsLocalRing (UVCrossingModel W π
       · show ρ (V π) = 0
         rw [V, hρmk, MvPowerSeries.constantCoeff_X, map_zero]
 
-theorem maximalIdeal_eq_span (hπu : ¬ IsUnit π) [IsLocalRing (UVCrossingModel W π)] (π₀ : W)
-    (hW : maximalIdeal W = Ideal.span {π₀}) :
-    maximalIdeal (UVCrossingModel W π) = Ideal.span {const π π₀, U π, V π} := by
-  rw [maximalIdeal_eq π hπu, hW, Ideal.map_span, Set.image_singleton, UVCrossingModel.constHom_apply,
-    ← Ideal.span_union, Set.singleton_union]
-
 end Ws30MaxGen
 end ModularCurve
 

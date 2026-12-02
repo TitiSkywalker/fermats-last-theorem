@@ -284,8 +284,6 @@ def unit : Spec (CommRingCat.of R) ⟶ X := (L.one (𝟙 _)).1
 
 theorem unit_comp : unit L ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
 
-abbrev Zrow (j : Fin 2) : Scheme.{u} := pullback (rowMap L E j) (unit L)
-
 abbrev Z : Scheme.{u} :=
   pullback (pullback.fst (rowMap L E 0) (unit L)) (pullback.fst (rowMap L E 1) (unit L))
 
@@ -504,9 +502,6 @@ p2m_reactivate "P2MW.S_ModularCurve_JHNeronObjectAtP_exists_nsmul_eq_zero_of_for
 section Special
 
 variable {Λ : LevelData p M H hpM A}
-
-theorem toFibrePt_coe {ι : Spec (CommRingCat.of (ResidueField ↥A)) ⟶ base p} (x : SchemeHomOver ι Λ.f) :
-    (toFibrePt x).1 = pullback.lift x.1 (𝟙 _) (by rw [Category.id_comp]; exact x.2) := rfl
 
 theorem ofFibrePt_coe {ι : Spec (CommRingCat.of (ResidueField ↥A)) ⟶ base p}
     (y : SchemeHomOver (𝟙 _) (RelativeGroupLaw.baseChangeStr ι Λ.f)) :

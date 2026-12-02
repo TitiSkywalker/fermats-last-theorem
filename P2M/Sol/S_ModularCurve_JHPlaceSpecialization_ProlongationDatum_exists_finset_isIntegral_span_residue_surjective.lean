@@ -72,9 +72,6 @@ variable {Fb : Type*} [Field Fb] [Algebra (ResidueField A) Fb]
 
 variable (R : RegularProlongation A F Fb)
 
-theorem algebraMap_mem (a : A) : algebraMap L F a ∈ R.integers :=
-  (R.algebraMap_mem_iff a).mpr a.2
-
 private theorem _root_.AlgebraicCurve.RegularProlongation.smul_mem_integers {c : L} (hc : c ∈ A) {f : F} (hf : f ∈ R.integers) :
     c • f ∈ R.integers := by
   rw [Algebra.smul_def]

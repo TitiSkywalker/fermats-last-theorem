@@ -48,11 +48,6 @@ theorem norm_Φ (p q A : ℂ) {lam : ℝ} (hlam : 0 < lam) {t r : ℝ} (ht : 0 <
     Complex.norm_real, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (Real.exp_nonneg _), abs_of_nonneg (Real.exp_nonneg _), abs_of_pos hr]
 
-theorem ae_pos_prod : ∀ᵐ w : ℝ × ℝ ∂((μ0).prod (μ0)), 0 < w.1 ∧ 0 < w.2 := by
-  rw [Measure.prod_restrict]
-  filter_upwards [ae_restrict_mem (measurableSet_Ioi.prod measurableSet_Ioi)] with q hq
-  exact ⟨hq.1, hq.2⟩
-
 theorem integral_rpow_mul_exp_neg_mul_sq {B q : ℝ} (hB : 0 < B) (hq : -1 < q) :
     ∫ x in Ioi (0:ℝ), x ^ q * rexp (-B * x ^ 2) = B ^ (-(q + 1) / 2) * (1 / 2) * Real.Gamma ((q + 1) / 2) := by
   have h := integral_rpow_mul_exp_neg_mul_rpow (p := 2) (q := q) (b := B) two_pos hq hB

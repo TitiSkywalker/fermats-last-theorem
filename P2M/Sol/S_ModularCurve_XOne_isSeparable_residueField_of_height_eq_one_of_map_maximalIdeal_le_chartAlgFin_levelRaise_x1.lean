@@ -518,16 +518,6 @@ theorem isSeparable_adjoin_of_isSeparable_adjoin [Algebra.IsSeparable κ k] (t :
 
 variable {F : Type} [Field F] [Algebra F T]
 
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 3200000 in
-
-theorem isSeparable_of_le_of_le (EM EN : IntermediateField F T) (h : EM ≤ EN) [Algebra.IsSeparable F T] :
-    @Algebra.IsSeparable ↥EM ↥EN _ _ (IntermediateField.inclusion h).toRingHom.toAlgebra := by
-  letI := (IntermediateField.inclusion h).toRingHom.toAlgebra
-  haveI : IsScalarTower F ↥EM ↥EN := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.IsSeparable F ↥EN := Algebra.isSeparable_tower_bot_of_isSeparable F ↥EN T
-  exact Algebra.isSeparable_tower_top_of_isSeparable F ↥EM ↥EN
-
 end Pure
 
 section Coeff
@@ -563,13 +553,6 @@ theorem φ_intSeriesC (r : PowerSeries ℤ) : φ κ k (intSeriesC κ r) = intSer
     rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
       PowerSeries.coeff_map]
     simp
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 3200000 in
-theorem φ_C (c : κ) : φ κ k (HahnSeries.C c) = HahnSeries.C (algebraMap κ k c) := by
-  ext n
-  rw [φ_coeff, HahnSeries.C_apply, HahnSeries.C_apply, HahnSeries.coeff_single, HahnSeries.coeff_single]
-  split_ifs <;> simp
 
 set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 3200000 in
@@ -609,10 +592,6 @@ noncomputable def ψ (N : ℕ) : ↥(x1FunctionFieldC κ N) →+* ↥(x1Function
   map_mul' x y := Subtype.ext (map_mul _ _ _)
   map_zero' := Subtype.ext (map_zero _)
   map_add' x y := Subtype.ext (map_add _ _ _)
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 3200000 in
-theorem coe_ψ (N : ℕ) (x : ↥(x1FunctionFieldC κ N)) : ((ψ κ k N x : ↥(x1FunctionFieldC k N)) : LaurentSeries k) = φ κ k x := rfl
 
 set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 3200000 in

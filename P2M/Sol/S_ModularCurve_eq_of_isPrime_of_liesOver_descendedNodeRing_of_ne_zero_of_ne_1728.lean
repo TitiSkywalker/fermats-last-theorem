@@ -63,9 +63,6 @@ theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A
 def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
   (evHom q A red a K).comp MvPolynomial.C
 
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
-
 end Defs
 
 section RedLemmas
@@ -193,10 +190,6 @@ def fracField (S : Subring LQ) : Subfield LQ where
     · refine ⟨z, y, hz, hy, ?_, ?_⟩
       · rw [← hxz]; exact mul_ne_zero hx hz0
       · rw [← hxz, ← mul_assoc, inv_mul_cancel₀ hx, one_mul]
-
-omit [Fact q.Prime] in
-theorem mem_fracField_iff (S : Subring LQ) (x : LQ) :
-    x ∈ fracField S ↔ ∃ y z : LQ, y ∈ S ∧ z ∈ S ∧ z ≠ 0 ∧ x * z = y := Iff.rfl
 
 theorem stepH_fieldOver_le : fieldOver (1 * q) K ≤ fracField (R₀ q A red a K) := by
   unfold fieldOver

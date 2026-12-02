@@ -66,8 +66,6 @@ variable (K : Type) [Field K] [NumberField K]
 
 def star (f : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (𝓞 K) K → ℂ := fun y => conj (f y⁻¹)
 
-theorem star_apply (f : AdelicGL2 (𝓞 K) K → ℂ) (y : AdelicGL2 (𝓞 K) K) : star K f y = conj (f y⁻¹) := rfl
-
 theorem star_star (f : AdelicGL2 (𝓞 K) K → ℂ) : star K (star K f) = f := by
   funext y; simp [star]
 

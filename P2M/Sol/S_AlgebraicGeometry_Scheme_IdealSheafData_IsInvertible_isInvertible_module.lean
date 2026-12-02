@@ -75,10 +75,6 @@ def sectionsPresheaf : (X.Opens)ᵒᵖ ⥤ Ab.{u} where
 scoped instance (U : (X.Opens)ᵒᵖ) : Module ((X.ringCatSheaf.obj).obj U) ((sectionsPresheaf I).obj U) :=
   inferInstanceAs (Module Γ(X, U.unop) (I.sectionsIdeal U.unop))
 
-lemma sectionsPresheaf_map_apply_coe {U V : (X.Opens)ᵒᵖ} (i : U ⟶ V)
-    (s : (sectionsPresheaf I).obj U) :
-    ((sectionsPresheaf I).map i s).1 = X.presheaf.map i s.1 := rfl
-
 def toPresheafOfModules : X.PresheafOfModules :=
   PresheafOfModules.ofPresheaf (sectionsPresheaf I) (by
     intro U V i r s
@@ -148,9 +144,6 @@ private def _root_.AlgebraicGeometry.Scheme.IdealSheafData.toModule : X.Modules 
 
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "toModule"
 
-lemma toModule_sections (U : X.Opens) :
-    ((toModule I).val.obj (op U) : Type u) = I.sectionsIdeal U := rfl
-
 private def _root_.AlgebraicGeometry.Scheme.IdealSheafData.toModuleι : toModule I ⟶ SheafOfModules.unit X.ringCatSheaf :=
   ⟨{ app := fun U => ModuleCat.ofHom
       { toFun := fun s => s.1
@@ -160,9 +153,6 @@ private def _root_.AlgebraicGeometry.Scheme.IdealSheafData.toModuleι : toModule
 
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "toModuleι"
 example : (SheafOfModules.unit X.ringCatSheaf : X.Modules) = 𝟙_ X.Modules := rfl
-
-lemma toModuleι_app_apply (U : (X.Opens)ᵒᵖ) (s : (toModule I).val.obj U) :
-    (toModuleι I).val.app U s = s.1 := rfl
 
 scoped instance (U : (X.Opens)ᵒᵖ) : Mono ((toModuleι I).val.app U) :=
   (ModuleCat.mono_iff_injective _).2 (fun s t h => by apply Subtype.ext; exact h)
@@ -313,11 +303,6 @@ def mulGen : SheafOfModules.unit ((B : X.Opens) : Scheme.{u}).ringCatSheaf ⟶
          X.presheaf.map ((B : X.Opens).ι.opensFunctor.map i.unop).op
            (secX (B : X.Opens) W.unop a * gOn B g _ _)
        rw [map_mul, gOn_res] }⟩
-
-lemma mulGen_app_apply_coe (W : (((B : X.Opens) : Scheme.{u}).Opens)ᵒᵖ)
-    (a : Γ((B : X.Opens), W.unop)) :
-    ((mulGen I B g hIg).val.app W a).1 =
-      secX (B : X.Opens) W.unop a * gOn B g _ (image_le _ W.unop) := rfl
 
 include hg in
 

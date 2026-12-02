@@ -163,11 +163,6 @@ theorem nsmulAlgHom_mem_torsionIdeal {a : A} (ha : a ∈ augIdeal R A) (n : ℕ)
     nsmulAlgHom R A n a ∈ torsionIdeal R A n :=
   Ideal.mem_map_of_mem _ ha
 
-theorem torsionIdeal_le_augIdeal (n : ℕ) : torsionIdeal R A n ≤ augIdeal R A := by
-  rw [torsionIdeal, Ideal.map_le_iff_le_comap]
-  intro a ha
-  exact nsmulAlgHom_mem_augIdeal R A ha n
-
 @[simp] theorem torsionIdeal_one : torsionIdeal R A 1 = augIdeal R A := by
   rw [torsionIdeal, nsmulAlgHom_one]
   exact Ideal.map_id _
@@ -239,9 +234,6 @@ theorem transitionAlgHom_surjective (v : ℕ) : Function.Surjective (G.transitio
     counit (R := R) (G.transition v a) = counit (R := R) a :=
   CoalgHomClass.counit_comp_apply _ a
 
-theorem finrank_level_zero : Module.finrank R (G.level 0) = 1 := by
-  rw [G.finrank_level 0, zero_mul, pow_zero]
-
 theorem mem_ker_transition_iff (v : ℕ) (a : G.level (v + 1)) :
     G.transition v a = 0 ↔ a ∈ Hopf.torsionIdeal R (G.level (v + 1)) (p ^ v) := by
   rw [← G.ker_transition v, RingHom.mem_ker]
@@ -273,11 +265,6 @@ theorem nsmulAlgHom_pow_level (v : ℕ) :
 theorem nsmulAlgHom_pow_level_apply (v : ℕ) (b : G.level v) :
     Hopf.nsmulAlgHom R (G.level v) (p ^ v) b = algebraMap R (G.level v) (counit (R := R) b) := by
   rw [G.nsmulAlgHom_pow_level v]
-  rfl
-
-theorem toConv_linearMapId_pow_level (v : ℕ) :
-    (toConv (LinearMap.id : G.level v →ₗ[R] G.level v)) ^ (p ^ v) = 1 := by
-  rw [← Hopf.toConv_toLinearMap_nsmulAlgHom, G.nsmulAlgHom_pow_level v]
   rfl
 
 theorem point_pow_eq_one (v : ℕ) {L : Type w} [CommRing L] [Algebra R L]

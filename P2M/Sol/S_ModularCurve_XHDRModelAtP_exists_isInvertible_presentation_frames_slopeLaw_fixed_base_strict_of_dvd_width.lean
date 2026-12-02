@@ -238,8 +238,6 @@ theorem isClosed_Szero : IsClosed F.Szero := by
   haveI := F.𝔛.comp_isClosedImmersion F.A F.hA F.ρ F.hρ 1
   exact (F.𝔛.comp F.A F.hA F.ρ F.hρ 1 ≫ F.bc).isClosedEmbedding.isClosed_range
 
-theorem isClosed_range_bc : IsClosed (Set.range F.bc.base) := F.bc.isClosedEmbedding.isClosed_range
-
 theorem finite_ssPlaces : (ssPlacesQExp (ResidueField ↥F.A) (ΓN F.p F.M F.H F.hpM) F.p).Finite := by
   have hinj : Function.Injective (fun y : ↥(ssPlacesQExp (ResidueField ↥F.A) (ΓN F.p F.M F.H F.hpM) F.p) =>
       (⟨(qExpFrobeniusPlaceModL (ResidueField ↥F.A) (ΓN F.p F.M F.H F.hpM) F.p y.1, y.1), (F.hSS _).mpr (frob_mk_mem_ssNodePairsQExp y.2)⟩ : ↥F.SS)) := by
@@ -386,8 +384,6 @@ theorem gof_inf (z : ↥F.XA) (hz : z ∉ F.CR) (h0 : z ∈ F.Sinf) :
 open Classical in
 theorem gof_other (z : ↥F.XA) (hz : z ∉ F.CR) (h0 : z ∉ F.Sinf) : F.gof z = 1 := by
   unfold gof; rw [dif_neg hz, if_neg h0]
-
-theorem CRpt_choose (z : ↥F.XA) (hz : z ∈ F.CR) : F.CRpt hz.choose = z := hz.choose_spec
 
 abbrev reading (U : F.XA.Opens) [Nonempty (Scheme.Opens.toScheme (F.gA ⁻¹ᵁ U))] (a : Γ(F.XA, U)) : ↥(xHFunctionFieldBar F.M F.H) :=
   F.𝔛.Meta.ffEquiv.symm (F.𝔛.Meta.C.germToFunctionField (F.gA ⁻¹ᵁ U) ((F.gA.app U).hom a))

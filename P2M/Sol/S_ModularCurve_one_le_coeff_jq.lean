@@ -372,9 +372,6 @@ theorem one_le_coeff_jq' (n : ℕ) : (1 : ℚ) ≤ jq.coeff (n : ℤ) := by
   rw [h, coeff_jq_eq_coeff_jNum]
   exact_mod_cast one_le_coeff_jNum (n + 1)
 
-theorem coeff_jq_ne_zero (n : ℕ) : jq.coeff (n : ℤ) ≠ 0 :=
-  ne_of_gt (lt_of_lt_of_le zero_lt_one (one_le_coeff_jq' n))
-
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularCurve_one_le_coeff_jq.ModularCurve"
 

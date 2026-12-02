@@ -55,32 +55,6 @@ namespace Modules
 p2m_export "AlgebraicGeometry.Scheme.Modules" "hom_ext Hom.app_smul pushforwardComp pullback presheaf Hom.comp_app Hom pushforward_map_app Hom.id_app Hom.app pullbackCongr pullbackPushforwardAdjunction pullbackId conjugateEquiv_pullbackComp_inv pullbackComp IsInvertible pullbackUnitIso ProjPresentation pullbackLocalSection pullbackLocalSection_app IsFrameOn toUnitSection ofUnitSection ofUnitSection_toUnitSection ofUnitSection_injective ofUnitSection_map ofUnitSection_smul zeroSchemeIdeal pullbackSection pullbackSection_def IsInvertible.exists_forall_app_unit_eq_of_isDirectLimit exists_projPresentation_of_iSup_eq_top ProjPresentation.exists_baseChange_of_isPullback ProjPresentation.exists_of_iso ProjPresentation.toProj_eq_of_forall_sections_eq IsInvertible.isFrameOn_app_of_disjoint_support_zeroSchemeIdeal IsInvertible.comap_zeroSchemeIdeal IsInvertible.ideal_zeroSchemeIdeal_eq_span_of_app_eq_smul pullbackUnitIso_hom_app_pullbackLocalSection_toUnitSection zeroSchemeIdeal_comp_eq_of_isIso"
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
-theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (M : Z.Modules) (U : Z.Opens) (m : Γ(M, U)) :
-    ((Scheme.Modules.pullbackComp f g).inv.app M).app ((f ≫ g) ⁻¹ᵁ U) (pullbackLocalSection (f ≫ g) m) =
-      pullbackLocalSection f (pullbackLocalSection g m) := by
-  have h1 := CategoryTheory.unit_conjugateEquiv
-    ((pullbackPushforwardAdjunction g).comp (pullbackPushforwardAdjunction f))
-    (pullbackPushforwardAdjunction (f ≫ g)) (Scheme.Modules.pullbackComp f g).inv M
-  rw [Scheme.Modules.conjugateEquiv_pullbackComp_inv, Adjunction.comp_unit_app] at h1
-  have h2 := congrArg (fun k => Scheme.Modules.Hom.app k U m) h1
-  dsimp only at h2
-  erw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app] at h2
-  erw [CategoryTheory.comp_apply, CategoryTheory.comp_apply, CategoryTheory.comp_apply] at h2
-
-  exact h2.symm
-
-theorem pullbackComp_hom_app_app_pullbackLocalSection {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (M : Z.Modules) (U : Z.Opens) (m : Γ(M, U)) :
-    ((Scheme.Modules.pullbackComp f g).hom.app M).app (f ⁻¹ᵁ (g ⁻¹ᵁ U))
-        (pullbackLocalSection f (pullbackLocalSection g m)) =
-      pullbackLocalSection (f ≫ g) m := by
-  rw [← pullbackComp_inv_app_app_pullbackLocalSection]
-  change (((Scheme.Modules.pullbackComp f g).inv.app M) ≫ ((Scheme.Modules.pullbackComp f g).hom.app M)).app
-    ((f ≫ g) ⁻¹ᵁ U) (pullbackLocalSection (f ≫ g) m) = _
-  rw [Iso.inv_hom_id_app, Scheme.Modules.Hom.id_app]
-  rfl
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace NoethBC20
@@ -88,31 +62,6 @@ namespace NoethBC20
 variable {R : Type u} [CommRing R] {R' : Type u} [CommRing R']
 variable (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-
-theorem mul_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) (P₁ Q₁ : SchemeHomOver t₁ f) (P₂ Q₂ : SchemeHomOver t₂ f)
-    (hP : P₁.1 = P₂.1) (hQ : Q₁.1 = Q₂.1) :
-    (G.mul t₁ P₁ Q₁).1 = (G.mul t₂ P₂ Q₂).1 := by
-  subst h
-  obtain rfl : P₁ = P₂ := Subtype.ext hP
-  obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
-  rfl
-
-theorem one_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) : (G.one t₁).1 = (G.one t₂).1 := by
-  subst h; rfl
-
-theorem inv_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) (P₁ : SchemeHomOver t₁ f) (P₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) :
-    (G.inv t₁ P₁).1 = (G.inv t₂ P₂).1 := by
-  subst h
-  obtain rfl : P₁ = P₂ := Subtype.ext hP
-  rfl
-
-theorem toBase_injective {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
-    Function.Injective
-      (baseChangePointToBase ι : SchemeHomOver t' (baseChangeStr ι f) → SchemeHomOver (t' ≫ ι) f) :=
-  (baseChangePointEquiv ι t').injective
 
 section Endo
 
@@ -131,52 +80,6 @@ theorem bcEndo_snd : bcEndo ι φ hφ ≫ pullback.snd f ι = pullback.snd f ι 
 
 theorem bcEndo_over : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f :=
   pullback.lift_snd _ _ _
-
-theorem bcEndo_congr {φ ψ : A ⟶ A} (h : φ = ψ) (hφ : φ ≫ f = f) (hψ : ψ ≫ f = f) :
-    bcEndo ι φ hφ = bcEndo ι ψ hψ := by
-  subst h; rfl
-
-theorem bcEndo_eq_id {φ : A ⟶ A} (h : φ = 𝟙 A) (hφ : φ ≫ f = f) : bcEndo ι φ hφ = 𝟙 _ := by
-  subst h
-  apply pullback.hom_ext
-  · rw [bcEndo_fst, Category.id_comp, Category.comp_id]
-  · rw [bcEndo_snd, Category.id_comp]
-
-theorem bcEndo_eq_comp {χ ψ φ : A ⟶ A} (h : χ = ψ ≫ φ) (hχ : χ ≫ f = f) (hψ : ψ ≫ f = f) (hφ : φ ≫ f = f) :
-    bcEndo ι χ hχ = bcEndo ι ψ hψ ≫ bcEndo ι φ hφ := by
-  subst h
-  apply pullback.hom_ext
-  · simp only [bcEndo_fst, Category.assoc, bcEndo_fst_assoc]
-  · simp only [bcEndo_snd, Category.assoc]
-
-theorem toBase_pushPt {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
-    (h' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    baseChangePointToBase ι (pushPt (bcEndo ι φ hφ) h' P) = pushPt φ hφ (baseChangePointToBase ι P) := by
-  apply Subtype.ext
-  simp only [baseChangePointToBase_coe, mapPt_coe, Category.assoc, bcEndo_fst]
-
-theorem pushPt_bcEndo_mul (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      pushPt φ hφ (G.mul t P Q) = G.mul t (pushPt φ hφ P) (pushPt φ hφ Q))
-    (h' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t' (baseChangeStr ι f)) :
-    pushPt (bcEndo ι φ hφ) h' ((G.baseChange ι).mul t' P Q) =
-      (G.baseChange ι).mul t' (pushPt (bcEndo ι φ hφ) h' P) (pushPt (bcEndo ι φ hφ) h' Q) := by
-  apply toBase_injective ι t'
-  rw [toBase_pushPt, baseChangePointToBase_mul, baseChangePointToBase_mul, H, toBase_pushPt, toBase_pushPt]
-
-theorem pushPt_bcEndo_add (G : RelativeGroupLaw R f) {χ ψ : A ⟶ A} (hχ : χ ≫ f = f) (hψ : ψ ≫ f = f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      pushPt χ hχ P = G.mul t (pushPt φ hφ P) (pushPt ψ hψ P))
-    (hχ' : bcEndo ι χ hχ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    (hφ' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    (hψ' : bcEndo ι ψ hψ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    pushPt (bcEndo ι χ hχ) hχ' P =
-      (G.baseChange ι).mul t' (pushPt (bcEndo ι φ hφ) hφ' P) (pushPt (bcEndo ι ψ hψ) hψ' P) := by
-  apply toBase_injective ι t'
-  rw [toBase_pushPt, baseChangePointToBase_mul, H, toBase_pushPt, toBase_pushPt]
 
 end Endo
 
@@ -199,105 +102,7 @@ theorem bcLev_fst : bcLev ι f lev ≫ pullback.fst f ι = pullback.fst (lev ≫
 theorem bcLev_snd : bcLev ι f lev ≫ pullback.snd f ι = pullback.snd (lev ≫ f) ι :=
   pullback.lift_snd _ _ _
 
-theorem bcLev_comp_baseChangeStr : bcLev ι f lev ≫ baseChangeStr ι f = pullback.snd (lev ≫ f) ι :=
-  pullback.lift_snd _ _ _
-
-theorem isPullback_fst_bcLev :
-    IsPullback (pullback.fst (lev ≫ f) ι) (bcLev ι f lev) lev (pullback.fst f ι) := by
-  refine IsPullback.of_bot ?_ (bcLev_fst ι f lev).symm (IsPullback.of_hasPullback f ι)
-  rw [bcLev_snd]
-  exact IsPullback.of_hasPullback (lev ≫ f) ι
-
-theorem isClosedImmersion_bcLev [IsClosedImmersion lev] : IsClosedImmersion (bcLev ι f lev) :=
-  MorphismProperty.of_isPullback (isPullback_fst_bcLev ι f lev) ‹_›
-
-theorem isFinite_bcLev_comp [IsFinite (lev ≫ f)] : IsFinite (bcLev ι f lev ≫ baseChangeStr ι f) := by
-  rw [bcLev_comp_baseChangeStr]; infer_instance
-
-theorem flat_bcLev_comp [Flat (lev ≫ f)] : Flat (bcLev ι f lev ≫ baseChangeStr ι f) := by
-  rw [bcLev_comp_baseChangeStr]; infer_instance
-
-theorem locallyOfFinitePresentation_bcLev_comp [LocallyOfFinitePresentation (lev ≫ f)] :
-    LocallyOfFinitePresentation (bcLev ι f lev ≫ baseChangeStr ι f) := by
-  rw [bcLev_comp_baseChangeStr]; infer_instance
-
-theorem factorsThrough_bcLev_iff {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
-    (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P ↔ FactorsThrough lev (baseChangePointToBase ι P) := by
-  constructor
-  · rintro ⟨P₀, hP₀⟩
-    refine ⟨P₀ ≫ pullback.fst (lev ≫ f) ι, ?_⟩
-    rw [baseChangePointToBase_coe, ← hP₀, Category.assoc, Category.assoc, bcLev_fst]
-  · rintro ⟨Q₀, hQ₀⟩
-    rw [baseChangePointToBase_coe] at hQ₀
-    refine ⟨pullback.lift Q₀ (P.1 ≫ pullback.snd f ι) ?_, ?_⟩
-    · rw [← Category.assoc, hQ₀, Category.assoc, Category.assoc, pullback.condition]
-    · apply pullback.hom_ext
-      · rw [Category.assoc, bcLev_fst, ← Category.assoc, pullback.lift_fst, hQ₀]
-      · rw [Category.assoc, bcLev_snd, pullback.lift_snd]
-
-theorem toBase_nsmulPt (G : RelativeGroupLaw R f) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R'))
-    (n : ℕ) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    baseChangePointToBase ι (nsmulPt (G.baseChange ι) t' n P) =
-      nsmulPt G (t' ≫ ι) n (baseChangePointToBase ι P) := by
-  induction n with
-  | zero => exact baseChangePointToBase_one ι G t'
-  | succ n ih => simp only [nsmulPt, baseChangePointToBase_mul, ih]
-
-theorem lev_sub_bc (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      FactorsThrough lev P → FactorsThrough lev Q → FactorsThrough lev (G.mul t P Q) ∧ FactorsThrough lev (G.inv t P))
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → FactorsThrough (bcLev ι f lev) Q →
-      FactorsThrough (bcLev ι f lev) ((G.baseChange ι).mul t' P Q) ∧
-        FactorsThrough (bcLev ι f lev) ((G.baseChange ι).inv t' P) := by
-  intro hP hQ
-  rw [factorsThrough_bcLev_iff] at hP hQ
-  rw [factorsThrough_bcLev_iff, factorsThrough_bcLev_iff, baseChangePointToBase_mul, baseChangePointToBase_inv]
-  exact H _ _ _ hP hQ
-
-theorem lev_one_bc (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)), FactorsThrough lev (G.one t))
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
-    FactorsThrough (bcLev ι f lev) ((G.baseChange ι).one t') := by
-  rw [factorsThrough_bcLev_iff, baseChangePointToBase_one]
-  exact H _
-
-theorem lev_torsion_bc (G : RelativeGroupLaw R f) (N : ℕ)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      FactorsThrough lev P → nsmulPt G t N P = G.one t)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → nsmulPt (G.baseChange ι) t' N P = (G.baseChange ι).one t' := by
-  intro hP
-  rw [factorsThrough_bcLev_iff] at hP
-  apply toBase_injective ι t'
-  rw [toBase_nsmulPt, baseChangePointToBase_one]
-  exact H _ _ hP
-
-theorem lev_stable_bc (φ : A ⟶ A) (hφ : φ ≫ f = f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f),
-      FactorsThrough lev P → FactorsThrough lev (pushPt φ hφ P))
-    (h' : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f)
-    {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (P : SchemeHomOver t' (baseChangeStr ι f)) :
-    FactorsThrough (bcLev ι f lev) P → FactorsThrough (bcLev ι f lev) (pushPt (bcEndo ι φ hφ) h' P) := by
-  intro hP
-  rw [factorsThrough_bcLev_iff] at hP
-  rw [factorsThrough_bcLev_iff, toBase_pushPt]
-  exact H _ _ hP
-
 end Lev
-
-theorem geometricallyConnected_baseChangeStr [GeometricallyConnected f] :
-    GeometricallyConnected (baseChangeStr ι f) :=
-  inferInstance
-
-theorem abelianSchemePropertyBundle_bc (hb : AbelianSchemePropertyBundle R f) [GeometricallyConnected f]
-    (G' : RelativeGroupLaw R' (baseChangeStr ι f)) :
-    AbelianSchemePropertyBundle R' (baseChangeStr ι f) where
-  smooth := have := hb.smooth; inferInstance
-  proper := have := hb.proper; inferInstance
-  connectedFibres s := (baseChangeStr ι f).isConnected_preimage_singleton s
-  hasGroupLaw := ⟨G'⟩
 
 section Comparison
 
@@ -322,38 +127,6 @@ theorem isPullback_bcComparison :
   rw [bcComparison_fst, hj]
   exact hg
 
-theorem comp_bcComparison_eq_bcComparison_comp_bcEndo (φ : A ⟶ A) (hφ : φ ≫ f = f)
-    (actX : X ⟶ X) (hactX : actX ≫ p = p) (H : actX ≫ g = g ≫ φ) :
-    actX ≫ bcComparison ι p j j' hj g hg = bcComparison ι p j j' hj g hg ≫ bcEndo ι φ hφ := by
-  apply pullback.hom_ext
-  · simp only [Category.assoc, bcComparison_fst, bcEndo_fst, bcComparison_fst_assoc, H]
-  · simp only [Category.assoc, bcComparison_snd, bcEndo_snd]
-    rw [← Category.assoc, hactX]
-
-theorem mul_coe_comp_bcComparison (GX : RelativeGroupLaw S p) (G : RelativeGroupLaw R f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t p),
-      (GX.mul t P Q).1 ≫ g =
-        (G.mul (t ≫ j) ⟨P.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, P.2]⟩
-          ⟨Q.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, Q.2]⟩).1)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t p) :
-    (GX.mul t P Q).1 ≫ bcComparison ι p j j' hj g hg =
-      ((G.baseChange ι).mul (t ≫ j')
-        ⟨P.1 ≫ bcComparison ι p j j' hj g hg, by
-          rw [Category.assoc, (isPullback_bcComparison ι p j j' hj g hg).w, ← Category.assoc, P.2]⟩
-        ⟨Q.1 ≫ bcComparison ι p j j' hj g hg, by
-          rw [Category.assoc, (isPullback_bcComparison ι p j j' hj g hg).w, ← Category.assoc, Q.2]⟩).1 := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, bcComparison_fst, H, baseChange_mul, baseChangePointOfBase_coe, pullback.lift_fst]
-    apply mul_coe_congr G
-    · rw [Category.assoc, hj]
-    · simp only [baseChangePointToBase_coe, Category.assoc, bcComparison_fst]
-    · simp only [baseChangePointToBase_coe, Category.assoc, bcComparison_fst]
-  · have e1 : ∀ x : SchemeHomOver (t ≫ j') (baseChangeStr ι f), x.1 ≫ pullback.snd f ι = t ≫ j' :=
-      fun x => x.2
-    rw [e1]
-    simp only [Category.assoc, bcComparison_snd]
-    rw [← Category.assoc, (GX.mul t P Q).2]
-
 section Sub
 
 variable {C : Scheme.{u}} (lev : C ⟶ A) {XC : Scheme.{u}} (pC : XC ⟶ X) (gC : XC ⟶ C)
@@ -371,20 +144,6 @@ theorem bcComparisonSub_fst : bcComparisonSub ι p j j' hj g hg lev pC gC hgC �
 theorem bcComparisonSub_snd :
     bcComparisonSub ι p j j' hj g hg lev pC gC hgC ≫ pullback.snd (lev ≫ f) ι = pC ≫ p ≫ j' :=
   pullback.lift_snd _ _ _
-
-theorem bcComparisonSub_bcLev :
-    bcComparisonSub ι p j j' hj g hg lev pC gC hgC ≫ bcLev ι f lev = pC ≫ bcComparison ι p j j' hj g hg := by
-  apply pullback.hom_ext
-  · simp only [Category.assoc, bcLev_fst, bcComparisonSub_fst_assoc, bcComparison_fst]
-    exact hgC.w
-  · simp only [Category.assoc, bcLev_snd, bcComparisonSub_snd, bcComparison_snd]
-
-theorem isPullback_bcComparisonSub :
-    IsPullback (bcComparisonSub ι p j j' hj g hg lev pC gC hgC) pC (bcLev ι f lev)
-      (bcComparison ι p j j' hj g hg) := by
-  refine IsPullback.of_right ?_ (bcComparisonSub_bcLev ι p j j' hj g hg lev pC gC hgC) (isPullback_fst_bcLev ι f lev)
-  rw [bcComparisonSub_fst, bcComparison_fst]
-  exact hgC
 
 end Sub
 
@@ -439,40 +198,13 @@ variable {R : Type u} [CommRing R] {R' : Type u} [CommRing R']
 variable (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-theorem isIso_bcEndo (φ : A ⟶ A) (hφ : φ ≫ f = f) [IsIso φ] : IsIso (bcEndo ι φ hφ) := by
-  have hφ' : inv φ ≫ f = f := by rw [← cancel_epi φ, ← Category.assoc, IsIso.hom_inv_id, Category.id_comp, hφ]
-  refine ⟨⟨bcEndo ι (inv φ) hφ', ?_, ?_⟩⟩
-  · rw [← bcEndo_eq_comp ι (IsIso.hom_inv_id φ).symm (Category.id_comp f) hφ hφ']
-    exact bcEndo_eq_id ι rfl _
-  · rw [← bcEndo_eq_comp ι (IsIso.inv_hom_id φ).symm (Category.id_comp f) hφ' hφ]
-    exact bcEndo_eq_id ι rfl _
-
 def bcOver (σ : SchemeHomOver f f) : SchemeHomOver (baseChangeStr ι f) (baseChangeStr ι f) :=
   ⟨bcEndo ι σ.1 σ.2, bcEndo_over ι σ.1 σ.2⟩
 
 @[scoped simp] theorem bcOver_coe (σ : SchemeHomOver f f) : (bcOver ι σ).1 = bcEndo ι σ.1 σ.2 := rfl
 
-theorem schemeHomOverComp_bcOver_mul (G : RelativeGroupLaw R f) (σ : SchemeHomOver f f)
-    (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      NeronModelInfra.schemeHomOverComp (G.mul t x y) σ =
-        G.mul t (NeronModelInfra.schemeHomOverComp x σ) (NeronModelInfra.schemeHomOverComp y σ))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (x y : SchemeHomOver t (baseChangeStr ι f)) :
-    NeronModelInfra.schemeHomOverComp ((G.baseChange ι).mul t x y) (bcOver ι σ) =
-      (G.baseChange ι).mul t (NeronModelInfra.schemeHomOverComp x (bcOver ι σ))
-        (NeronModelInfra.schemeHomOverComp y (bcOver ι σ)) :=
-  pushPt_bcEndo_mul ι σ.1 σ.2 G H (bcEndo_over ι σ.1 σ.2) t x y
-
 end
 p2m_reactivate "P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_projPresentation_pullback_isClosedImmersion_of_pullback_pol_iso.FGStages20"
-
-theorem nonempty_pullback_iso {X P P' : Scheme.{u}} (e : X ≅ P) (cX : P ⟶ P') (gA : X ⟶ P')
-    (hgA : gA = e.hom ≫ cX) (M' : P'.Modules) (N : X.Modules)
-    (h : Nonempty ((Scheme.Modules.pullback cX).obj M' ≅ (Scheme.Modules.pullback e.inv).obj N)) :
-    Nonempty ((Scheme.Modules.pullback gA).obj M' ≅ N) := by
-  obtain ⟨e₁⟩ := h
-  exact ⟨(Scheme.Modules.pullbackCongr hgA).app M' ≪≫ ((Scheme.Modules.pullbackComp e.hom cX).app M').symm ≪≫
-    (Scheme.Modules.pullback e.hom).mapIso e₁ ≪≫ (Scheme.Modules.pullbackComp e.hom e.inv).app N ≪≫
-    (Scheme.Modules.pullbackCongr e.hom_inv_id).app N ≪≫ (Scheme.Modules.pullbackId X).app N⟩
 
 end SPKit20
 p2m_reactivate "P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_projPresentation_pullback_isClosedImmersion_of_pullback_pol_iso.FGStages20 P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_fg_subalgebra_abelianScheme_projPresentation_pullback_isClosedImmersion_of_pullback_pol_iso.SPKit20"
@@ -629,10 +361,6 @@ theorem unitHom_ext {s₁ s₂ : 𝟙_ X.Modules ⟶ M}
     s₂.app U (Scheme.Modules.toUnitSection U (Scheme.Modules.ofUnitSection U m))
   rw [unitHom_app s₁, unitHom_app s₂, h]
 
-theorem homOfSection_app_one_eq (s : 𝟙_ X.Modules ⟶ M) :
-    homOfSection (s.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1)) = s :=
-  unitHom_ext (homOfSection_app_one _)
-
 theorem homOfSection_comp {N : X.Modules} (τ : Γ(M, ⊤)) (φ : M ⟶ N) :
     homOfSection τ ≫ φ = homOfSection (φ.app ⊤ τ) := by
   apply unitHom_ext
@@ -640,9 +368,6 @@ theorem homOfSection_comp {N : X.Modules} (τ : Γ(M, ⊤)) (φ : M ⟶ N) :
 
 def nv (τ : Γ(M, ⊤)) : X.Opens :=
   (Scheme.Modules.zeroSchemeIdeal (homOfSection τ)).support.compl
-
-theorem mem_nv_iff (τ : Γ(M, ⊤)) (x : X) :
-    x ∈ nv τ ↔ x ∉ (Scheme.Modules.zeroSchemeIdeal (homOfSection τ)).support := Iff.rfl
 
 theorem disjoint_nv (τ : Γ(M, ⊤)) :
     Disjoint (nv τ : Set X) (Scheme.Modules.zeroSchemeIdeal (homOfSection τ)).support :=
@@ -704,12 +429,6 @@ variable {X' : Scheme.{u}}
 
 def pbg (F : X' ⟶ X) (τ : Γ(M, ⊤)) : Γ((Scheme.Modules.pullback F).obj M, ⊤) :=
   Scheme.Modules.pullbackLocalSection F τ
-
-theorem pbg_def (F : X' ⟶ X) (τ : Γ(M, ⊤)) :
-    pbg F τ = ((Scheme.Modules.pullbackPushforwardAdjunction F).unit.app M).app ⊤ τ := rfl
-
-theorem pbg_eq_pullbackLocalSection (F : X' ⟶ X) (τ : Γ(M, ⊤)) :
-    pbg F τ = Scheme.Modules.pullbackLocalSection F τ := rfl
 
 theorem pullbackUnitIso_inv_app_one (F : X' ⟶ X) :
     (Scheme.Modules.pullbackUnitIso F).inv.app (F ⁻¹ᵁ ⊤) (Scheme.Modules.toUnitSection (F ⁻¹ᵁ ⊤) 1) =
@@ -786,10 +505,6 @@ theorem iSup_nv_app_pbg_eq_top (hM : Scheme.Modules.IsInvertible M) (r : X' ⟶ 
     (⨆ k, nv (θ.hom.app ⊤ (pbg r (t k)))) = ⊤ := by
   simp only [nv_app_pbg hM]
   exact hcov
-
-theorem isInvertible_of_pullback_iso (hM : Scheme.Modules.IsInvertible M) (r : X' ⟶ X) {M'' : X'.Modules}
-    (θ : (Scheme.Modules.pullback r).obj M ≅ M'') : Scheme.Modules.IsInvertible M'' :=
-  IsInvertible.of_iso (hM.pullback r) θ
 
 theorem isClosedImmersion_of_comm_of_isPullback_toProj
     {T : Type} [CommRing T] {k : Type} [CommRing k] [Algebra T k] {N : ℕ}

@@ -764,22 +764,6 @@ private theorem _root_.ValuationSubring.card_map_restrictNormalHom_inertiaSubgro
     A.card_inertia_primeBelow_eq_ramificationIdx L hp hA]
 
 p2m_export "ValuationSubring" "card_map_restrictNormalHom_inertiaSubgroupIn"
-omit [IsGalois ℚ L] in
-
-theorem ramificationIdx_primeBelow_ne_zero (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) ≠ 0 :=
-  haveI := A.primeBelow_liesOver L hp hA
-  Ideal.IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver _
-    (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)
-
-theorem dvd_card_map_restrictNormalHom_inertiaSubgroupIn (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (z : L) {m a : ℕ} (hm : 0 < m) (hcop : Nat.Coprime a m)
-    (hval : A.valuation (algebraMap L (AlgebraicClosure ℚ) z) ^ m =
-      A.valuation (p : AlgebraicClosure ℚ) ^ a) :
-    m ∣ Nat.card ((A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L)) := by
-  rw [A.card_map_restrictNormalHom_inertiaSubgroupIn L hp hA]
-  exact A.dvd_ramificationIdx_of_valuation_pow_eq L hp hA z hm hcop hval
-
 private theorem _root_.ValuationSubring.map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff (hp : p.Prime) (hA : A.LiesOverPrime p) :
     (A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L) = ⊥ ↔
       Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) = 1 := by
@@ -800,46 +784,12 @@ private theorem _root_.ValuationSubring.ramificationIdx_primeBelow_eq_one_iff_is
 
 p2m_export "ValuationSubring" "ramificationIdx_primeBelow_eq_one_iff_isUnramifiedAt"
 
-theorem map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff_isUnramifiedAt (hp : p.Prime)
-    (hA : A.LiesOverPrime p) :
-    (A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L) = ⊥ ↔
-      Algebra.IsUnramifiedAt ℤ (A.primeBelow L) := by
-  rw [A.map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff L hp hA,
-    A.ramificationIdx_primeBelow_eq_one_iff_isUnramifiedAt L hp hA]
-
 end Dictionary
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia"
 
 section Extension
 
 variable (L : IntermediateField ℚ (AlgebraicClosure ℚ)) {p : ℕ}
-
-theorem exists_liesOverPrime_primeBelow_eq (𝔔 : Ideal (𝓞 L)) [h𝔔 : 𝔔.IsMaximal]
-    (hp𝔔 : (p : 𝓞 L) ∈ 𝔔) :
-    ∃ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime p ∧ A.primeBelow L = 𝔔 := by
-
-  let g : 𝓞 L →+* AlgebraicClosure ℚ :=
-    (algebraMap L (AlgebraicClosure ℚ)).comp (algebraMap (𝓞 L) L)
-  let e : 𝓞 L →+* g.range := g.rangeRestrict
-  have he : Function.Surjective e := g.rangeRestrict_surjective
-  have hg_inj : Function.Injective g := fun x y h =>
-    NumberField.RingOfIntegers.coe_injective ((algebraMap L (AlgebraicClosure ℚ)).injective h)
-  have he_inj : Function.Injective e := fun x y hxy => hg_inj (congrArg Subtype.val hxy :)
-  let I : Ideal g.range := 𝔔.map e
-  have hIcomap : I.comap e = 𝔔 := by
-    rw [Ideal.comap_map_of_surjective e he, Ideal.comap_bot_of_injective e he_inj, sup_bot_eq]
-  have hI : I ≠ ⊤ := fun htop => h𝔔.ne_top (by rw [← hIcomap, htop, Ideal.comap_top])
-  obtain ⟨A, hSA, hIA⟩ := Ideal.image_subset_nonunits_valuationSubring (A := g.range) I hI
-  have hle : 𝔔 ≤ A.primeBelow L := by
-    intro x hx
-    rw [mem_primeBelow_iff_mem_nonunits]
-    exact hIA ⟨e x, Ideal.mem_map_of_mem e hx, rfl⟩
-  have heq : A.primeBelow L = 𝔔 := (h𝔔.eq_of_le (A.primeBelow_isPrime L).ne_top hle).symm
-  refine ⟨A, ?_, heq⟩
-  have := hle hp𝔔
-  rw [mem_primeBelow_iff_mem_nonunits] at this
-  change algebraMap L (AlgebraicClosure ℚ) (algebraMap (𝓞 L) L (p : 𝓞 L)) ∈ A.nonunits at this
-  rwa [map_natCast, map_natCast] at this
 
 end Extension
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia"
@@ -866,47 +816,6 @@ private theorem _root_.ValuationSubring.map_restrictNormalHom_inertiaSubgroupIn_
     Nat.totient_prime hp]
 
 p2m_export "ValuationSubring" "map_restrictNormalHom_inertiaSubgroupIn_eq_top_of_isCyclotomicExtension"
-
-theorem exists_mem_inertiaSubgroupIn_cyclotomic_character (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (a : (ZMod p)ˣ) :
-    ∃ σ ∈ A.inertiaSubgroupIn ℚ, ∀ μ : AlgebraicClosure ℚ, μ ^ p = 1 →
-      σ μ = μ ^ (a : ZMod p).val := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.ne_zero⟩
-
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) p
-  let L : IntermediateField ℚ (AlgebraicClosure ℚ) := IntermediateField.adjoin ℚ {ζ}
-  haveI : FiniteDimensional ℚ L :=
-    IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral ζ)
-  haveI : IsCyclotomicExtension {p} ℚ L := hζ.intermediateField_adjoin_isCyclotomicExtension ℚ
-  haveI : IsGalois ℚ L := IsCyclotomicExtension.isGalois {p} ℚ L
-  let ζL : L := ⟨ζ, IntermediateField.mem_adjoin_simple_self ℚ ζ⟩
-  have hζL : IsPrimitiveRoot ζL p :=
-    IsPrimitiveRoot.of_map_of_injective (f := algebraMap L (AlgebraicClosure ℚ)) hζ
-      (algebraMap L (AlgebraicClosure ℚ)).injective
-
-  let χ := hζL.autToPow ℚ
-  have hχ : Function.Bijective χ := by
-    refine (Nat.bijective_iff_injective_and_card χ).mpr ⟨hζL.autToPow_injective ℚ, ?_⟩
-    rw [IsGalois.card_aut_eq_finrank,
-      IsCyclotomicExtension.finrank (K := ℚ) (n := p) L
-        (Polynomial.cyclotomic.irreducible_rat hp.pos),
-      Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
-  obtain ⟨τ, hτ⟩ := hχ.2 a
-  have hτζ : τ ζL = ζL ^ (a : ZMod p).val := by
-    rw [← hτ]
-    exact (hζL.autToPow_spec ℚ τ).symm
-
-  have hτmem : τ ∈ (A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L) := by
-    rw [A.map_restrictNormalHom_inertiaSubgroupIn_eq_top_of_isCyclotomicExtension L hp hA]
-    exact Subgroup.mem_top τ
-  obtain ⟨σ, hσ, hσL⟩ := Subgroup.mem_map.mp hτmem
-  refine ⟨σ, hσ, fun μ hμ => ?_⟩
-  have hσζ : σ ζ = ζ ^ (a : ZMod p).val := by
-    change σ (algebraMap L (AlgebraicClosure ℚ) ζL) = (algebraMap L (AlgebraicClosure ℚ) ζL) ^ _
-    rw [← algebraMap_restrictNormalHom_apply, hσL, hτζ, map_pow]
-  obtain ⟨i, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hμ
-  rw [map_pow, hσζ, ← pow_mul, ← pow_mul, mul_comm]
 
 end Cyclotomic
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia"
@@ -947,28 +856,6 @@ private theorem _root_.ValuationSubring.liesOverPrime_pointwise_smul_iff (g : Al
 
 p2m_export "ValuationSubring" "liesOverPrime_pointwise_smul_iff"
 
-theorem center_pointwise_smul (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    (g • A).center = g • A.center := by
-  ext b
-  rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, mem_center_iff, mem_center_iff,
-    ← mem_nonunits_iff, ← mem_nonunits_iff, mem_nonunits_pointwise_smul_iff]
-  rfl
-
-theorem le_of_center_le (hp : p.Prime) (hA : A.LiesOverPrime p) (h : A'.center ≤ A.center) :
-    A ≤ A' := by
-  intro a ha
-  obtain ⟨x, s, hs, hax⟩ := A.exists_integralClosure_mul_eq_of_mem hp hA a ha
-  have hvs : A'.valuation (s : AlgebraicClosure ℚ) = 1 :=
-    A'.valuation_eq_one_of_notMem_center fun h' => hs (h h')
-  have hs0 : (s : AlgebraicClosure ℚ) ≠ 0 := fun h0 => by
-    rw [h0, map_zero] at hvs; exact zero_ne_one hvs
-  rw [← A'.valuation_le_one_iff, (eq_div_iff hs0).mpr hax, map_div₀, hvs, div_one]
-  exact (A'.valuation_le_one_iff _).mpr (A'.coe_integralClosure_mem x)
-
-theorem eq_of_center_eq (hp : p.Prime) (hA : A.LiesOverPrime p) (hA' : A'.LiesOverPrime p)
-    (h : A.center = A'.center) : A = A' :=
-  le_antisymm (le_of_center_le A A' hp hA h.ge) (le_of_center_le A' A hp hA' h.le)
-
 private theorem _root_.ValuationSubring.under_int_center (hp : p.Prime) (hA : A.LiesOverPrime p) :
     A.center.under ℤ = Ideal.span {(p : ℤ)} := by
   refine ((span_natCast_isMaximal hp).eq_of_le (Ideal.IsPrime.under ℤ _).ne_top ?_).symm
@@ -976,53 +863,6 @@ private theorem _root_.ValuationSubring.under_int_center (hp : p.Prime) (hA : A.
   exact A.natCast_mem_center hA
 
 p2m_export "ValuationSubring" "under_int_center"
-
-theorem exists_algEquiv_smul_eq_of_liesOverPrime' (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (hA' : A'.LiesOverPrime p) :
-    ∃ g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, g • A = A' := by
-  classical
-  letI : TopologicalSpace (integralClosure ℤ (AlgebraicClosure ℚ)) := ⊥
-  haveI : DiscreteTopology (integralClosure ℤ (AlgebraicClosure ℚ)) := ⟨rfl⟩
-  haveI : ContinuousSMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-      (integralClosure ℤ (AlgebraicClosure ℚ)) := by
-    refine continuousSMul_iff_stabilizer_isOpen.mpr fun b => ?_
-    haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {(b : AlgebraicClosure ℚ)}) :=
-      IntermediateField.adjoin.finiteDimensional
-        (Algebra.IsIntegral.isIntegral (b : AlgebraicClosure ℚ))
-    refine Subgroup.isOpen_mono ?_
-      (IntermediateField.fixingSubgroup_isOpen
-        (IntermediateField.adjoin ℚ {(b : AlgebraicClosure ℚ)}))
-    intro g hg
-    rw [MulAction.mem_stabilizer_iff]
-    apply Subtype.ext
-    change g (b : AlgebraicClosure ℚ) = b
-    rw [IntermediateField.mem_fixingSubgroup_iff] at hg
-    exact hg _ (IntermediateField.mem_adjoin_simple_self ℚ (b : AlgebraicClosure ℚ))
-  haveI : Algebra.IsInvariant ℤ (integralClosure ℤ (AlgebraicClosure ℚ))
-      (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) := ⟨fun b hb => by
-    have hb' : (b : AlgebraicClosure ℚ) ∈ Set.range (algebraMap ℚ (AlgebraicClosure ℚ)) := by
-      rw [InfiniteGalois.mem_range_algebraMap_iff_fixed]
-      intro g
-      exact congrArg (fun z : integralClosure ℤ (AlgebraicClosure ℚ) => (z : AlgebraicClosure ℚ))
-        (hb g)
-    obtain ⟨y, hy⟩ := hb'
-    have hyint : IsIntegral ℤ y := by
-      obtain ⟨q, hq, hq0⟩ := (b.2 : IsIntegral ℤ (b : AlgebraicClosure ℚ))
-      refine ⟨q, hq, (algebraMap ℚ (AlgebraicClosure ℚ)).injective ?_⟩
-      rw [Polynomial.hom_eval₂, map_zero, hy]
-      convert hq0 using 2 <;> first | rfl | exact Subsingleton.elim _ _
-    obtain ⟨z, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.mp hyint
-    refine ⟨z, Subtype.ext ?_⟩
-    rw [← hy]
-    change algebraMap ℤ (AlgebraicClosure ℚ) z =
-      algebraMap ℚ (AlgebraicClosure ℚ) (algebraMap ℤ ℚ z)
-    exact (IsScalarTower.algebraMap_apply ℤ ℚ (AlgebraicClosure ℚ) z)⟩
-  have hunder : A.center.under ℤ = A'.center.under ℤ := by
-    rw [A.under_int_center hp hA, A'.under_int_center hp hA']
-  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite (A := ℤ)
-    (G := AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) A.center A'.center hunder
-  refine ⟨g, eq_of_center_eq _ _ hp ((A.liesOverPrime_pointwise_smul_iff g).mpr hA) hA' ?_⟩
-  rw [center_pointwise_smul, ← hg]
 
 end Transitivity
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia"
@@ -1054,79 +894,6 @@ theorem smul_mem_of_mem_inertia (𝔓 : Ideal B) {σ : G} (hσ : σ ∈ 𝔓.ine
   have : σ • z = (σ • z - z) + z := by ring
   rw [this]; exact 𝔓.add_mem h hz
 
-theorem smul_mem_sq_of_mem_inertia (𝔓 : Ideal B) {σ : G} (hσ : σ ∈ 𝔓.inertia G) {z : B} (hz : z ∈ 𝔓 ^ 2) :
-    σ • z ∈ 𝔓 ^ 2 := by
-
-  let f : B →+* B := MulSemiringAction.toRingHom G B σ
-  have hmap : 𝔓.map f ≤ 𝔓 := by
-    rw [Ideal.map_le_iff_le_comap]
-    intro z hz'
-    exact smul_mem_of_mem_inertia 𝔓 hσ hz'
-  have h2 : (𝔓 ^ 2).map f ≤ 𝔓 ^ 2 := by
-    rw [Ideal.map_pow]; exact Ideal.pow_right_mono hmap 2
-  exact h2 (Ideal.mem_map_of_mem f hz)
-
-theorem pow_sub_pow_mem_sq (𝔓 : Ideal B) {a b : B} (hab : a - b ∈ 𝔓) {N : ℕ} (hN : (N : B) ∈ 𝔓) (hN0 : N ≠ 0) :
-    a ^ N - b ^ N ∈ 𝔓 ^ 2 := by
-  set m := a - b with hm
-  have ha : a = b + m := by rw [hm]; ring
-  rw [ha, add_pow, Finset.sum_range_succ, Nat.sub_self, pow_zero, mul_one, Nat.choose_self, Nat.cast_one, mul_one,
-    add_sub_cancel_right]
-  refine Ideal.sum_mem _ fun k hk => ?_
-  rw [Finset.mem_range] at hk
-  rcases Nat.lt_or_ge (N - k) 2 with hlt | hge
-  ·
-    have hk1 : N - k = 1 := by omega
-    have hkN : k = N - 1 := by omega
-    have hch : (N.choose k : B) = N := by
-      rw [hkN, Nat.choose_symm (by omega : 1 ≤ N), Nat.choose_one_right]
-    rw [hk1, pow_one, hch, pow_two]
-    exact Ideal.mul_mem_mul (Ideal.mul_mem_left _ _ hab) hN
-  ·
-    have : m ^ (N - k) ∈ 𝔓 ^ 2 := by
-      obtain ⟨j, hj⟩ := Nat.exists_eq_add_of_le hge
-      rw [hj, pow_add]
-      exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_pow hab 2)
-    exact Ideal.mul_mem_right _ _ (Ideal.mul_mem_left _ _ this)
-
-theorem smul_sub_mem_sq_of_mem_inertia (𝔓 : Ideal B) [𝔓.IsMaximal] [Finite (B ⧸ 𝔓)]
-    {ϖ : B} (hϖP : ϖ ∈ 𝔓) (hϖ : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2)
-    {σ : G} (hσ : σ ∈ 𝔓.inertia G) (hσϖ : σ • ϖ - ϖ ∈ 𝔓 ^ 2) (x : B) :
-    σ • x - x ∈ 𝔓 ^ 2 := by
-  classical
-  letI : Field (B ⧸ 𝔓) := Ideal.Quotient.field 𝔓
-  letI : Fintype (B ⧸ 𝔓) := Fintype.ofFinite _
-  set N := Fintype.card (B ⧸ 𝔓) with hNdef
-
-  have hN : (N : B) ∈ 𝔓 := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, map_natCast, hNdef]
-    exact Nat.cast_card_eq_zero (B ⧸ 𝔓)
-  have hN0 : N ≠ 0 := Fintype.card_ne_zero
-
-  have hF : x ^ N - x ∈ 𝔓 := by
-    rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_pow, hNdef, FiniteField.pow_card, sub_self]
-
-  obtain ⟨y, hy⟩ := hϖ (x - x ^ N) (by rw [← neg_sub]; exact 𝔓.neg_mem hF)
-  set e := x - x ^ N - ϖ * y with he
-  have hx : x = x ^ N + ϖ * y + e := by rw [he]; ring
-
-  have h1 : σ • (x ^ N) - x ^ N ∈ 𝔓 ^ 2 := by
-    rw [smul_pow']
-    exact pow_sub_pow_mem_sq 𝔓 (hσ x) hN hN0
-  have h2 : σ • (ϖ * y) - ϖ * y ∈ 𝔓 ^ 2 := by
-    have : σ • (ϖ * y) - ϖ * y = (σ • ϖ - ϖ) * (σ • y) + ϖ * (σ • y - y) := by
-      rw [smul_mul']; ring
-    rw [this]
-    refine 𝔓 ^ 2 |>.add_mem (Ideal.mul_mem_right _ _ hσϖ) ?_
-    rw [pow_two]
-    exact Ideal.mul_mem_mul hϖP (hσ y)
-  have h3 : σ • e - e ∈ 𝔓 ^ 2 := (𝔓 ^ 2).sub_mem (smul_mem_sq_of_mem_inertia 𝔓 hσ hy) hy
-  have : σ • x - x = (σ • (x ^ N) - x ^ N) + (σ • (ϖ * y) - ϖ * y) + (σ • e - e) := by
-    conv_lhs => rw [hx]
-    rw [smul_add, smul_add]; ring
-  rw [this]
-  exact (𝔓 ^ 2).add_mem ((𝔓 ^ 2).add_mem h1 h2) h3
-
 end Core
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.ValuationSubring"
 
@@ -1135,112 +902,8 @@ variable {B : Type u} [CommRing B] {G : Type v} [Group G] [MulSemiringAction G B
 variable (𝔓 : Ideal B) [𝔓.IsMaximal]
 variable {ϖ : B}
 
-theorem exists_tameCoeff (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G) : ∃ t : B, σ • ϖ - ϖ * t ∈ 𝔓 ^ 2 :=
-  hgen (σ • ϖ) (smul_mem_of_mem_inertia 𝔓 hσ hϖP)
-
-noncomputable def tameCoeff (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G) : B := (exists_tameCoeff 𝔓 hϖP hgen hσ).choose
-
-theorem tameCoeff_spec (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G) : σ • ϖ - ϖ * tameCoeff 𝔓 hϖP hgen hσ ∈ 𝔓 ^ 2 :=
-  (exists_tameCoeff 𝔓 hϖP hgen hσ).choose_spec
-
-theorem tameCoeff_unique (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓) {z t t' : B} (ht : z - ϖ * t ∈ 𝔓 ^ 2) (ht' : z - ϖ * t' ∈ 𝔓 ^ 2) : t - t' ∈ 𝔓 := by
-  apply hreg
-  have : (t - t') * ϖ = (z - ϖ * t') - (z - ϖ * t) := by ring
-  rw [this]
-  exact (𝔓 ^ 2).sub_mem ht' ht
-
-theorem tameCoeff_not_mem (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2)
-    (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓) {σ : G} (hσ : σ ∈ 𝔓.inertia G) : tameCoeff 𝔓 hϖP hgen hσ ∉ 𝔓 := by
-  intro ht
-
-  have h1 : σ • ϖ ∈ 𝔓 ^ 2 := by
-    have h := tameCoeff_spec 𝔓 hϖP hgen hσ
-    have h2 : ϖ * tameCoeff 𝔓 hϖP hgen hσ ∈ 𝔓 ^ 2 := by
-      rw [pow_two]; exact Ideal.mul_mem_mul hϖP ht
-    have : σ • ϖ = (σ • ϖ - ϖ * tameCoeff 𝔓 hϖP hgen hσ) + ϖ * tameCoeff 𝔓 hϖP hgen hσ := by ring
-    rw [this]; exact (𝔓 ^ 2).add_mem h h2
-  have h2 : ϖ ∈ 𝔓 ^ 2 := by
-    have := smul_mem_sq_of_mem_inertia 𝔓 (Subgroup.inv_mem _ hσ) h1
-    rwa [inv_smul_smul] at this
-  have h3 : (1 : B) ∈ 𝔓 := hreg 1 (by rwa [one_mul])
-  exact Ideal.IsPrime.one_notMem (by infer_instance) h3 |> absurd <| by trivial
-
-noncomputable def tameCharFun (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2)
-    (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓) (σ : 𝔓.inertia G) : (B ⧸ 𝔓)ˣ :=
-  letI : Field (B ⧸ 𝔓) := Ideal.Quotient.field 𝔓
-  Units.mk0 (Ideal.Quotient.mk 𝔓 (tameCoeff 𝔓 hϖP hgen σ.2))
-    (by rw [Ne, Ideal.Quotient.eq_zero_iff_mem]; exact tameCoeff_not_mem 𝔓 hϖP hgen hreg σ.2)
-
-theorem val_tameCharFun (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2)
-    (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓) (σ : 𝔓.inertia G) :
-    ((tameCharFun 𝔓 hϖP hgen hreg σ : (B ⧸ 𝔓)ˣ) : B ⧸ 𝔓) = Ideal.Quotient.mk 𝔓 (tameCoeff 𝔓 hϖP hgen σ.2) := rfl
-
-noncomputable def tameChar (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2)
-    (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓) : (𝔓.inertia G) →* (B ⧸ 𝔓)ˣ where
-  toFun := tameCharFun 𝔓 hϖP hgen hreg
-  map_one' := by
-    apply Units.ext
-    rw [val_tameCharFun, Units.val_one, ← map_one (Ideal.Quotient.mk 𝔓), Ideal.Quotient.eq]
-    refine tameCoeff_unique 𝔓 hreg (tameCoeff_spec 𝔓 hϖP hgen _) ?_
-    simp
-  map_mul' := by
-    intro σ τ
-    apply Units.ext
-    rw [Units.val_mul, val_tameCharFun, val_tameCharFun, val_tameCharFun, ← map_mul, Ideal.Quotient.eq]
-    refine tameCoeff_unique 𝔓 hreg (tameCoeff_spec 𝔓 hϖP hgen _) ?_
-
-    set tσ := tameCoeff 𝔓 hϖP hgen σ.2
-    set tτ := tameCoeff 𝔓 hϖP hgen τ.2
-    have hτ := tameCoeff_spec 𝔓 hϖP hgen τ.2
-    have hσ := tameCoeff_spec 𝔓 hϖP hgen σ.2
-    have e1 : ((σ * τ : 𝔓.inertia G) : G) • ϖ = (σ : G) • ((τ : G) • ϖ) := mul_smul _ _ _
-
-    have e2 : (σ : G) • ((τ : G) • ϖ) = (σ : G) • ((τ : G) • ϖ - ϖ * tτ) + ((σ : G) • ϖ) * ((σ : G) • tτ) := by
-      rw [← smul_mul', ← smul_add]; congr 1; ring
-    have hA : (σ : G) • ((τ : G) • ϖ - ϖ * tτ) ∈ 𝔓 ^ 2 := smul_mem_sq_of_mem_inertia 𝔓 σ.2 hτ
-
-    have e3 : ((σ : G) • ϖ) * ((σ : G) • tτ) - ϖ * (tσ * tτ)
-        = ((σ : G) • ϖ - ϖ * tσ) * ((σ : G) • tτ) + ϖ * (tσ * ((σ : G) • tτ - tτ)) := by ring
-    have hB : ((σ : G) • ϖ) * ((σ : G) • tτ) - ϖ * (tσ * tτ) ∈ 𝔓 ^ 2 := by
-      rw [e3]
-      refine (𝔓 ^ 2).add_mem (Ideal.mul_mem_right _ _ hσ) ?_
-      rw [pow_two]
-      exact Ideal.mul_mem_mul hϖP (Ideal.mul_mem_left _ _ (σ.2 tτ))
-    rw [e1, e2]
-    have : (σ : G) • ((τ : G) • ϖ - ϖ * tτ) + ((σ : G) • ϖ) * ((σ : G) • tτ) - ϖ * (tσ * tτ)
-        = (σ : G) • ((τ : G) • ϖ - ϖ * tτ) + (((σ : G) • ϖ) * ((σ : G) • tτ) - ϖ * (tσ * tτ)) := by ring
-    rw [this]
-    exact (𝔓 ^ 2).add_mem hA hB
-
 variable (hϖP : ϖ ∈ 𝔓) (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2)
   (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓)
-
-theorem tameChar_apply (σ : 𝔓.inertia G) :
-    ((tameChar (G := G) 𝔓 hϖP hgen hreg σ : (B ⧸ 𝔓)ˣ) : B ⧸ 𝔓) = Ideal.Quotient.mk 𝔓 (tameCoeff 𝔓 hϖP hgen σ.2) := rfl
-
-theorem tameChar_eq_one_iff (σ : 𝔓.inertia G) :
-    tameChar 𝔓 hϖP hgen hreg σ = 1 ↔ (σ : G) • ϖ - ϖ ∈ 𝔓 ^ 2 := by
-  rw [← Units.val_eq_one, tameChar_apply, ← map_one (Ideal.Quotient.mk 𝔓), Ideal.Quotient.eq]
-  constructor
-  · intro h
-    have hs := tameCoeff_spec 𝔓 hϖP hgen σ.2
-    have : (σ : G) • ϖ - ϖ = ((σ : G) • ϖ - ϖ * tameCoeff 𝔓 hϖP hgen σ.2) + ϖ * (tameCoeff 𝔓 hϖP hgen σ.2 - 1) := by
-      ring
-    rw [this]
-    refine (𝔓 ^ 2).add_mem hs ?_
-    rw [pow_two]; exact Ideal.mul_mem_mul hϖP h
-  · intro h
-    exact tameCoeff_unique 𝔓 hreg (tameCoeff_spec 𝔓 hϖP hgen σ.2) (by rwa [mul_one])
-
-theorem tameChar_eq_one_iff_forall [Finite (B ⧸ 𝔓)] (σ : 𝔓.inertia G) :
-    tameChar 𝔓 hϖP hgen hreg σ = 1 ↔ ∀ x : B, (σ : G) • x - x ∈ 𝔓 ^ 2 := by
-  rw [tameChar_eq_one_iff]
-  exact ⟨fun h x => smul_sub_mem_sq_of_mem_inertia 𝔓 hϖP hgen σ.2 h x, fun h => h ϖ⟩
-
-theorem isCyclic_range_tameChar [Finite (B ⧸ 𝔓)] : IsCyclic (tameChar (G := G) 𝔓 hϖP hgen hreg).range := by
-  letI : Field (B ⧸ 𝔓) := Ideal.Quotient.field 𝔓
-  exact isCyclic_of_subgroup_isDomain ((Units.coeHom (B ⧸ 𝔓)).comp (tameChar (G := G) 𝔓 hϖP hgen hreg).range.subtype)
-    (Units.val_injective.comp Subtype.val_injective)
 
 end TameChar
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.ValuationSubring"
@@ -1281,39 +944,6 @@ theorem smul_sub_mem_pow_succ_of_forall {σ : G} (hσ : σ ∈ 𝔓.inertia G) (
   have := smul_sub_pow_mul_mem_pow_succ 𝔓 hσ (t := 1) (fun x _ => by rw [one_mul]; exact h1 x) k x hx
   rwa [one_pow, one_mul] at this
 
-theorem smul_sub_tameCoeff_mul_mem_sq [𝔓.IsMaximal] {ϖ : B} (hϖP : ϖ ∈ 𝔓)
-    (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) {σ : G} (hσ : σ ∈ 𝔓.inertia G)
-    {x : B} (hx : x ∈ 𝔓) : σ • x - tameCoeff 𝔓 hϖP hgen hσ * x ∈ 𝔓 ^ 2 := by
-  set t := tameCoeff 𝔓 hϖP hgen hσ with ht
-  have hs : σ • ϖ - ϖ * t ∈ 𝔓 ^ 2 := tameCoeff_spec 𝔓 hϖP hgen hσ
-  obtain ⟨y, hy⟩ := hgen x hx
-
-  set p₂ := x - ϖ * y with hp
-  have hx' : x = ϖ * y + p₂ := by rw [hp]; ring
-  have e : σ • x - t * x = (σ • ϖ - ϖ * t) * (σ • y) + t * ϖ * (σ • y - y) + (σ • p₂ - t * p₂) := by
-    conv_lhs => rw [hx']
-    rw [smul_add, smul_mul']; ring
-  rw [e]
-  refine (𝔓 ^ 2).add_mem ((𝔓 ^ 2).add_mem (Ideal.mul_mem_right _ _ hs) ?_) ?_
-  · rw [pow_two]; exact Ideal.mul_mem_mul (Ideal.mul_mem_left _ _ hϖP) (hσ y)
-  · exact (𝔓 ^ 2).sub_mem (smul_mem_sq_of_mem_inertia 𝔓 hσ hy) (Ideal.mul_mem_left _ _ hy)
-
-theorem tameChar_pow_eq_one_of_smul_eq [𝔓.IsMaximal] {ϖ : B} (hϖP : ϖ ∈ 𝔓)
-    (hgen : ∀ x ∈ 𝔓, ∃ y : B, x - ϖ * y ∈ 𝔓 ^ 2) (hreg : ∀ c : B, c * ϖ ∈ 𝔓 ^ 2 → c ∈ 𝔓)
-    (σ : 𝔓.inertia G) {k : ℕ} {α : B} (hαk : α ∈ 𝔓 ^ k) (hαreg : ∀ c : B, c * α ∈ 𝔓 ^ (k + 1) → c ∈ 𝔓)
-    (hfix : (σ : G) • α = α) : tameChar 𝔓 hϖP hgen hreg σ ^ k = 1 := by
-  letI : Field (B ⧸ 𝔓) := Ideal.Quotient.field 𝔓
-  set t := tameCoeff 𝔓 hϖP hgen σ.2 with ht
-  have h := smul_sub_pow_mul_mem_pow_succ 𝔓 σ.2 (t := t)
-    (fun x hx => smul_sub_tameCoeff_mul_mem_sq 𝔓 hϖP hgen σ.2 hx) k α hαk
-  rw [hfix] at h
-  have e1 : (1 - t ^ k) * α = α - t ^ k * α := by ring
-  have h2 : (1 - t ^ k) ∈ 𝔓 := hαreg _ (by rw [e1]; exact h)
-  apply Units.ext
-  rw [Units.val_pow_eq_pow_val, tameChar_apply, Units.val_one, ← map_pow, ← map_one (Ideal.Quotient.mk 𝔓),
-    eq_comm, Ideal.Quotient.eq]
-  exact h2
-
 end Higher
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.ValuationSubring"
 
@@ -1323,71 +953,6 @@ p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_m
 
 namespace GaloisRep
 namespace TameNumerics
-
-theorem apply_eq_one {H : Type*} [Group H] [Finite H] {M : Type*} [CommGroup M] (θ : H →* M)
-    (hcyc : IsCyclic θ.range) {q n : ℕ} (hq : q.Prime) (hn : n.Coprime q)
-    (hker : ∀ h : H, θ h = 1 → ∃ a : ℕ, orderOf h = q ^ a)
-    {A : Type*} [CommGroup A] (ξ : H →* A) (hξn : ∀ h, ξ h ^ n = 1)
-    (σ : H) {k : ℕ} (hk : θ σ ^ k = 1) (he : Nat.card H = n * k) :
-    ξ σ = 1 := by
-  classical
-  haveI : Fact q.Prime := ⟨hq⟩
-
-  have hξker : ∀ h : H, θ h = 1 → ξ h = 1 := by
-    intro h hh
-    obtain ⟨a, ha⟩ := hker h hh
-    have h1 : ξ h ^ q ^ a = 1 := by rw [← map_pow, ← ha, pow_orderOf_eq_one, map_one]
-    have h2 : ξ h ^ n = 1 := hξn h
-    have hcop : Nat.gcd (q ^ a) n = 1 := (Nat.Coprime.pow_left a hn.symm)
-    have := (pow_gcd_eq_one (a := ξ h)).mpr ⟨h1, h2⟩
-    rwa [hcop, pow_one] at this
-
-  have hP : IsPGroup q θ.ker := by
-    intro x
-    obtain ⟨a, ha⟩ := hker x.1 x.2
-    refine ⟨a, Subtype.ext ?_⟩
-    rw [Subgroup.coe_pow, ← ha, pow_orderOf_eq_one, Subgroup.coe_one]
-  obtain ⟨s, hs⟩ := IsPGroup.iff_card.mp hP
-
-  have hcard : Nat.card H = Nat.card θ.ker * Nat.card θ.range := by
-    rw [← Nat.card_congr (QuotientGroup.quotientKerEquivRange θ).toEquiv, mul_comm]
-    exact Subgroup.card_eq_card_quotient_mul_card_subgroup θ.ker
-  have hk0 : k ≠ 0 := by
-    rintro rfl
-    rw [mul_zero] at he
-    exact (Nat.card_pos (α := H)).ne' he
-
-  obtain ⟨g, hg⟩ := hcyc.exists_generator
-  have hgc : orderOf g = Nat.card θ.range := orderOf_eq_card_of_forall_mem_zpowers hg
-
-  obtain ⟨t, ht⟩ := Subgroup.mem_zpowers_iff.mp (hg ⟨θ σ, ⟨σ, rfl⟩⟩)
-
-  have hct : (Nat.card θ.range : ℤ) ∣ t * k := by
-    rw [← hgc, orderOf_dvd_iff_zpow_eq_one, zpow_mul, ht, zpow_natCast]
-    exact Subtype.ext (by rw [Subgroup.coe_pow, Subgroup.coe_one]; exact hk)
-
-  have hnt : (n : ℤ) ∣ t := by
-    have h0 : ((Nat.card H : ℕ) : ℤ) ∣ (q ^ s : ℕ) * (t * k) := by
-      rw [hcard, hs, Nat.cast_mul]; exact mul_dvd_mul_left _ hct
-    rw [he, Nat.cast_mul] at h0
-    have e1 : ((n : ℤ) * k : ℤ) = k * n := mul_comm _ _
-    have e2 : ((q ^ s : ℕ) : ℤ) * (t * k) = k * ((q ^ s : ℕ) * t) := by ring
-    rw [e1, e2] at h0
-    have hk0' : (k : ℤ) ≠ 0 := by exact_mod_cast hk0
-    have h2 : (n : ℤ) ∣ (q ^ s : ℕ) * t := Int.dvd_of_mul_dvd_mul_left hk0' h0
-    have hcop : IsCoprime (n : ℤ) ((q ^ s : ℕ) : ℤ) := by
-      rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_natCast_natCast]
-      exact Nat.Coprime.pow_right s hn
-    exact hcop.dvd_of_dvd_mul_right (by rwa [mul_comm] at h2)
-  obtain ⟨t', rfl⟩ := hnt
-
-  obtain ⟨τ, hτ⟩ := (g ^ t').2
-  have hθ : θ (σ * (τ ^ n)⁻¹) = 1 := by
-    rw [map_mul, map_inv, map_pow, hτ, ← Subgroup.coe_pow, ← zpow_natCast, ← zpow_mul, mul_comm (t' : ℤ), ht,
-      mul_inv_cancel]
-  have h1 := hξker _ hθ
-  rw [map_mul, map_inv, map_pow, hξn, inv_one, mul_one] at h1
-  exact h1
 
 end GaloisRep.TameNumerics
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.ValuationSubring"
@@ -1647,127 +1212,6 @@ theorem orderOf_eq_pow_of_forall_smul_sub_mem_sq {τ : L ≃ₐ[ℚ] L} (hτ : �
   Wild.IsWild.orderOf_eq_pow _ (isWild_of_forall_smul_sub_mem_sq L A hq hA hτ h1) hq
     (comap_valuation_natCast_lt_one L A hq hA) (orderOf_pos τ)
 
-theorem xi_eq_of_restrict_eq (ξ : Γℚ → Agrp)
-    (hmul : ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ τ ∈ A.inertiaSubgroupIn ℚ, ξ (σ * τ) = ξ σ * ξ τ)
-    (hcont : ∀ σ ∈ A.inertiaSubgroupIn ℚ, (∀ x : L, σ (x : AlgebraicClosure ℚ) = x) → ξ σ = 1)
-    {σ σ' : Γℚ} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) (hσ' : σ' ∈ A.inertiaSubgroupIn ℚ)
-    (h : AlgEquiv.restrictNormalHom L σ = AlgEquiv.restrictNormalHom L σ') : ξ σ = ξ σ' := by
-  have hmem : σ⁻¹ * σ' ∈ A.inertiaSubgroupIn ℚ := Subgroup.mul_mem _ (Subgroup.inv_mem _ hσ) hσ'
-  have hfix : ∀ x : L, (σ⁻¹ * σ') (x : AlgebraicClosure ℚ) = x := by
-    intro x
-    have h1 : AlgEquiv.restrictNormalHom L (σ⁻¹ * σ') = 1 := by rw [map_mul, map_inv, h, inv_mul_cancel]
-    have h2 := ValuationSubring.algebraMap_restrictNormalHom_apply L (σ⁻¹ * σ') x
-    rw [h1, AlgEquiv.one_apply] at h2
-    exact h2.symm
-  have h1 : ξ (σ⁻¹ * σ') = 1 := hcont _ hmem hfix
-  have h2 : ξ σ' = ξ (σ * (σ⁻¹ * σ')) := by rw [mul_inv_cancel_left]
-  rw [h2, hmul σ hσ _ hmem, h1, mul_one]
-
-include hq hA in
-
-theorem xi_eq_one_level {n : ℕ} (hn : n.Coprime q) (hn0 : 0 < n) (α : 𝓞 L)
-    (hα : ((α : L) : AlgebraicClosure ℚ) ^ n = (q : AlgebraicClosure ℚ))
-    (ξ : Γℚ → Agrp)
-    (hmul : ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ τ ∈ A.inertiaSubgroupIn ℚ, ξ (σ * τ) = ξ σ * ξ τ)
-    (hexp : ∀ σ ∈ A.inertiaSubgroupIn ℚ, ξ σ ^ n = 1)
-    (hcont : ∀ σ ∈ A.inertiaSubgroupIn ℚ, (∀ x : L, σ (x : AlgebraicClosure ℚ) = x) → ξ σ = 1)
-    {σ : Γℚ} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) (hfix : σ ((α : L) : AlgebraicClosure ℚ) = (α : L)) :
-    ξ σ = 1 := by
-  classical
-  haveI hmax : (𝔓).IsMaximal := A.isMaximal_primeBelow L hq hA
-  haveI : Finite (𝓞 L ⧸ 𝔓) := Ideal.finiteQuotientOfFreeOfNeBot _ (A.primeBelow_ne_bot L hq hA)
-  set G := (L ≃ₐ[ℚ] L)
-  set res := AlgEquiv.restrictNormalHom (F := ℚ) (K₁ := AlgebraicClosure ℚ) L with hres
-  set H : Subgroup (L ≃ₐ[ℚ] L) := (𝔓).inertia (L ≃ₐ[ℚ] L) with hH
-  have hD1 : (A.inertiaSubgroupIn ℚ).map res = H := A.map_restrictNormalHom_inertiaSubgroupIn_eq_inertia L hq hA
-
-  obtain ⟨ϖ, hϖP, hgen, hreg⟩ := exists_uniformizer L A hq hA
-  let θ : H →* (𝓞 L ⧸ 𝔓)ˣ := TameKernel.tameChar (𝔓) hϖP hgen hreg
-  have hcyc : IsCyclic θ.range := TameKernel.isCyclic_range_tameChar (𝔓) hϖP hgen hreg
-  have hker : ∀ h : H, θ h = 1 → ∃ a : ℕ, orderOf h = q ^ a := by
-    intro h hh
-    rw [TameKernel.tameChar_eq_one_iff_forall] at hh
-    obtain ⟨a, ha⟩ := orderOf_eq_pow_of_forall_smul_sub_mem_sq L A hq hA h.2 hh
-    exact ⟨a, by rw [← Subgroup.orderOf_coe, ha]⟩
-
-  have hlift : ∀ h : H, ∃ τ : Γℚ, τ ∈ A.inertiaSubgroupIn ℚ ∧ res τ = h := by
-    intro h
-    have : (h : L ≃ₐ[ℚ] L) ∈ (A.inertiaSubgroupIn ℚ).map res := by rw [hD1]; exact h.2
-    obtain ⟨τ, hτ, hτh⟩ := Subgroup.mem_map.mp this
-    exact ⟨τ, hτ, hτh⟩
-  choose lift hliftI hliftres using hlift
-
-  let ξbar : H →* Agrp :=
-    { toFun := fun h => ξ (lift h)
-      map_one' := by
-        refine hcont _ (hliftI 1) fun x => ?_
-        have h2 := ValuationSubring.algebraMap_restrictNormalHom_apply L (lift 1) x
-        rw [hliftres 1, OneMemClass.coe_one, AlgEquiv.one_apply] at h2
-        exact h2.symm
-      map_mul' := fun h h' => by
-        have e : res (lift (h * h')) = res (lift h * lift h') := by
-          rw [map_mul, hliftres, hliftres, hliftres, Subgroup.coe_mul]
-        rw [xi_eq_of_restrict_eq L A ξ hmul hcont (hliftI _) (Subgroup.mul_mem _ (hliftI h) (hliftI h')) e]
-        exact hmul _ (hliftI h) _ (hliftI h') }
-  have hξbar : ∀ h : H, ξbar h = ξ (lift h) := fun h => rfl
-  have hξn : ∀ h : H, ξbar h ^ n = 1 := fun h => hexp _ (hliftI h)
-
-  have hσH : res σ ∈ H := by rw [← hD1]; exact Subgroup.mem_map_of_mem _ hσ
-  set σbar : H := ⟨res σ, hσH⟩ with hσbar
-
-  set w := A.heightOneSpectrumBelow L hq hA with hw
-  have hα0 : α ≠ 0 := by
-    rintro rfl
-    simp only [map_zero, ZeroMemClass.coe_zero] at hα
-    rw [zero_pow hn0.ne'] at hα
-    exact (Nat.cast_ne_zero.mpr hq.ne_zero) hα.symm
-  obtain ⟨k, hk⟩ : ∃ k : ℕ, w.intValuation α = WithZero.exp (-(k : ℤ)) := by
-    have hne : w.intValuation α ≠ 0 := w.intValuation_ne_zero α hα0
-    obtain ⟨z, hz⟩ : ∃ z : ℤ, w.intValuation α = WithZero.exp z :=
-      ⟨WithZero.log (w.intValuation α), (WithZero.exp_log hne).symm⟩
-    have hz0 : z ≤ 0 := by
-      have := w.intValuation_le_one α
-      rw [hz, ← WithZero.exp_zero, WithZero.exp_le_exp] at this
-      exact this
-    exact ⟨z.natAbs, by rw [hz]; congr 1; omega⟩
-  have he : Nat.card H = n * k := by
-
-    have h1 : Nat.card H = Ideal.ramificationIdx' (Ideal.span {(q : ℤ)}) (𝔓) := by
-      rw [← A.card_map_restrictNormalHom_inertiaSubgroupIn L hq hA, hD1]
-
-    have h2 : HeightOneSpectrum.valuation L w ((α : L)) ^ n
-        = WithZero.exp (-(Ideal.ramificationIdx' (Ideal.span {(q : ℤ)}) (𝔓) : ℤ)) := by
-      rw [← map_pow, ← A.adicValuation_natCast_eq_exp_neg_ramificationIdx L hq hA]
-      congr 1
-      apply (algebraMap L (AlgebraicClosure ℚ)).injective
-      rw [map_pow, map_natCast]
-      exact hα
-    have h3 : HeightOneSpectrum.valuation L w ((α : L)) = WithZero.exp (-(k : ℤ)) := by
-      rw [show ((α : L)) = algebraMap (𝓞 L) L α from rfl, HeightOneSpectrum.valuation_of_algebraMap, hk]
-    rw [h3, ← WithZero.exp_nsmul, WithZero.exp_inj] at h2
-    rw [h1]
-    have : (n : ℤ) * k = (Ideal.ramificationIdx' (Ideal.span {(q : ℤ)}) (𝔓) : ℤ) := by
-      rw [smul_neg, nsmul_eq_mul, neg_inj] at h2; exact h2
-    exact_mod_cast this.symm
-
-  have hαk : α ∈ (𝔓) ^ k := by
-    rw [← asIdeal_heightOneSpectrumBelow L A hq hA, ← w.intValuation_le_pow_iff_mem, hk]
-  have hfix' : (σbar : L ≃ₐ[ℚ] L) • α = α := by
-    apply IsFractionRing.injective (𝓞 L) L
-    change ((res σ • α : 𝓞 L) : L) = (α : L)
-    rw [ValuationSubring.coe_smul_ringOfIntegers]
-    apply (algebraMap L (AlgebraicClosure ℚ)).injective
-    rw [ValuationSubring.algebraMap_restrictNormalHom_apply]
-    exact hfix
-  have hθk : θ σbar ^ k = 1 :=
-    TameKernel.tameChar_pow_eq_one_of_smul_eq (𝔓) hϖP hgen hreg σbar hαk
-      (mem_of_mul_mem_pow_succ L A hq hA hk) hfix'
-
-  have hmain := TameNumerics.apply_eq_one θ hcyc hq hn hker ξbar hξn σbar hθk he
-  rw [hξbar] at hmain
-  rw [← hmain]
-  exact xi_eq_of_restrict_eq L A ξ hmul hcont hσ (hliftI σbar) (by rw [hliftres])
-
 end Level
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.ValuationSubring"
 
@@ -1779,57 +1223,6 @@ namespace GaloisRep
 namespace KUM
 
 local notation "Γℚ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-
-theorem inertia_hom_eq_one_of_apply_kummerRoot_eq {q : ℕ} (hq : q.Prime)
-    (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime q)
-    {n : ℕ} (hn0 : 0 < n) (hn : n.Coprime q) (α : AlgebraicClosure ℚ) (hα : α ^ n = (q : AlgebraicClosure ℚ))
-    {Agrp : Type} [CommGroup Agrp] (ξ : Γℚ → Agrp)
-    (hmul : ∀ σ ∈ P.inertiaSubgroupIn ℚ, ∀ τ ∈ P.inertiaSubgroupIn ℚ, ξ (σ * τ) = ξ σ * ξ τ)
-    (hexp : ∀ σ ∈ P.inertiaSubgroupIn ℚ, ξ σ ^ n = 1)
-    (hcont : ∃ L : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ L ∧
-      ∀ σ ∈ P.inertiaSubgroupIn ℚ, (∀ x ∈ L, σ x = x) → ξ σ = 1)
-    {σ : Γℚ} (hσ : σ ∈ P.inertiaSubgroupIn ℚ) (hfix : σ α = α) :
-    ξ σ = 1 := by
-  classical
-  obtain ⟨L₀, hL₀fin, hL₀⟩ := hcont
-  haveI := hL₀fin
-
-  have hαint : IsIntegral ℤ α := by
-    refine IsIntegral.of_pow hn0 ?_
-    rw [hα, ← map_natCast (algebraMap ℤ (AlgebraicClosure ℚ)) q]
-    exact isIntegral_algebraMap
-  have hαQ : IsIntegral ℚ α := by
-    obtain ⟨p, hp, hp0⟩ := hαint
-    refine ⟨p.map (Int.castRingHom ℚ), hp.map _, ?_⟩
-    rw [Polynomial.eval₂_map]
-    convert hp0 using 1
-    exact congrArg (fun f => Polynomial.eval₂ f α p) (Subsingleton.elim _ _)
-
-  haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ ({α} : Set (AlgebraicClosure ℚ))) :=
-    IntermediateField.adjoin.finiteDimensional hαQ
-  let M : IntermediateField ℚ (AlgebraicClosure ℚ) := L₀ ⊔ IntermediateField.adjoin ℚ {α}
-  haveI : FiniteDimensional ℚ M := inferInstance
-  let L : IntermediateField ℚ (AlgebraicClosure ℚ) := IntermediateField.normalClosure ℚ M (AlgebraicClosure ℚ)
-  haveI : FiniteDimensional ℚ L := normalClosure.is_finiteDimensional ℚ M (AlgebraicClosure ℚ)
-  haveI : Normal ℚ L := normalClosure.normal ℚ M (AlgebraicClosure ℚ)
-  haveI : Algebra.IsSeparable ℚ L := Algebra.IsAlgebraic.isSeparable_of_perfectField
-  haveI : IsGalois ℚ L := ⟨⟩
-  have hML : M ≤ L := IntermediateField.le_normalClosure M
-  have hL₀L : L₀ ≤ L := le_sup_left.trans hML
-  have hαL : α ∈ L := hML (le_sup_right (b := IntermediateField.adjoin ℚ {α})
-    (IntermediateField.mem_adjoin_simple_self ℚ α))
-
-  let αL : L := ⟨α, hαL⟩
-  have hαLint : IsIntegral ℤ αL := by
-    obtain ⟨p, hp, hp0⟩ := hαint
-    refine ⟨p, hp, (algebraMap L (AlgebraicClosure ℚ)).injective ?_⟩
-    rw [Polynomial.hom_eval₂, map_zero]
-    exact hp0
-  let α' : 𝓞 L := ⟨αL, (mem_integralClosure_iff ℤ L).mpr hαLint⟩
-  have hα' : ((α' : L) : AlgebraicClosure ℚ) ^ n = (q : AlgebraicClosure ℚ) := hα
-  have hcont' : ∀ τ ∈ P.inertiaSubgroupIn ℚ, (∀ x : L, τ (x : AlgebraicClosure ℚ) = x) → ξ τ = 1 :=
-    fun τ hτ h => hL₀ τ hτ fun x hx => h ⟨x, hL₀L hx⟩
-  exact xi_eq_one_level L P hq hP hn hn0 α' hα' ξ hmul hexp hcont' hσ hfix
 
 end GaloisRep.KUM
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.B6Inertia P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom.ValuationSubring"

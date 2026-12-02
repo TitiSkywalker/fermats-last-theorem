@@ -181,10 +181,6 @@ theorem rotGL_val (θ : ℝ) :
     ((rotGL θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] :=
   rfl
 
-theorem rotGL_inv_val (θ : ℝ) :
-    (((rotGL θ)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ] :=
-  rfl
-
 theorem continuous_rotGL : Continuous rotGL := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩
   · have : (Units.val ∘ rotGL) = fun θ => !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] := rfl

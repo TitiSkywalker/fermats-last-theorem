@@ -904,58 +904,9 @@ open scoped ModularForm MatrixGroups
 
 variable {N : ℕ} [NeZero N]
 
-theorem exists_prime_mem (v : HeightOneSpectrum (𝓞 ℚ)) : ∃ p : ℕ, p.Prime ∧ (p : 𝓞 ℚ) ∈ v.asIdeal := by
-  have key : ∀ n : ℕ, (n : 𝓞 ℚ) ∈ v.asIdeal → n ≠ 1 → n ≠ 0 → ∃ p : ℕ, p.Prime ∧ (p : 𝓞 ℚ) ∈ v.asIdeal := by
-    intro n
-    induction n using Nat.strong_induction_on with
-    | _ n ih =>
-      intro hn h1 h0
-      obtain ⟨p, hp, hpn⟩ := Nat.exists_prime_and_dvd h1
-      obtain ⟨k, rfl⟩ := hpn
-      have hk0 : k ≠ 0 := by rintro rfl; exact h0 (by simp)
-      rw [Nat.cast_mul] at hn
-      rcases v.isPrime.mem_or_mem hn with h | h
-      · exact ⟨p, hp, h⟩
-      · by_cases hk1 : k = 1
-        · subst hk1
-          exact absurd (v.asIdeal.eq_top_of_isUnit_mem (by simpa using h) isUnit_one) v.isPrime.ne_top
-        · exact ih k (lt_mul_of_one_lt_left (Nat.pos_of_ne_zero hk0) hp.one_lt) h hk1 hk0
-  refine key (Ideal.absNorm v.asIdeal) (Ideal.absNorm_mem v.asIdeal) ?_ ?_
-  · rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
-  · rw [Ne, Ideal.absNorm_eq_zero_iff]; exact v.ne_bot
-
-theorem absNorm_asIdeal_eq {p : ℕ} (hp : p.Prime) (v : HeightOneSpectrum (𝓞 ℚ)) (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) :
-    Ideal.absNorm v.asIdeal = p := by
-  have hdvd : Ideal.absNorm v.asIdeal ∣ p := by
-    have h1 : Ideal.span {(p : 𝓞 ℚ)} ≤ v.asIdeal := (Ideal.span_singleton_le_iff_mem _).mpr hv
-    have h2 := Ideal.absNorm_dvd_absNorm_of_le h1
-    have h3 : Ideal.absNorm (Ideal.span {(p : 𝓞 ℚ)}) = p := by
-      rw [Ideal.absNorm_span_singleton]
-      have : (p : 𝓞 ℚ) = algebraMap ℤ (𝓞 ℚ) (p : ℤ) := by simp
-      rw [this, Algebra.norm_algebraMap, NumberField.RingOfIntegers.rank, Module.finrank_self, pow_one, Int.natAbs_natCast]
-    rwa [h3] at h2
-  have hne1 : Ideal.absNorm v.asIdeal ≠ 1 := by
-    rw [Ne, Ideal.absNorm_eq_one_iff]
-    exact v.isPrime.ne_top
-  rcases (Nat.dvd_prime hp).mp hdvd with h | h
-  · exact absurd h hne1
-  · exact h
-
 theorem slash_eq (f : CuspForm (Gamma1 N) 1) (ε : SL(2, ℤ)) (hε : ε ∈ Gamma1 N) :
     (⇑f) ∣[(1 : ℤ)] (ε : GL (Fin 2) ℝ) = ⇑f :=
   SlashInvariantForm.slash_action_eqn f (ε : GL (Fin 2) ℝ) ⟨ε, hε, rfl⟩
-
-theorem slash_eq_smul_of_hasNebentypus (ψ : DirichletCharacter ℂ N) (f : CuspForm (Gamma1 N) 1)
-    (hψ : CuspForm.HasNebentypus ψ f) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
-    (⇑f) ∣[(1 : ℤ)] (γ : GL (Fin 2) ℝ) = ψ ((γ 1 1 : ℤ) : ZMod N) • (⇑f) := by
-  ext τ
-  rw [← ModularForm.SL_slash, ModularForm.SL_slash_apply, hψ γ hγ τ, Pi.smul_apply, smul_eq_mul]
-  have hd : UpperHalfPlane.denom (γ : GL (Fin 2) ℝ) τ = ((γ 1 0 : ℤ) : ℂ) * (τ : ℂ) + ((γ 1 1 : ℤ) : ℂ) := by
-    simp [UpperHalfPlane.denom]
-  have hd0 : UpperHalfPlane.denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := UpperHalfPlane.denom_ne_zero _ τ
-  rw [hd] at hd0 ⊢
-  rw [zpow_neg, zpow_one]
-  field_simp
 
 end Ws1.L1
 

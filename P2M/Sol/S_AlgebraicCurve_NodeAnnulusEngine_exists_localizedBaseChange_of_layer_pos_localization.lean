@@ -105,15 +105,11 @@ def toLoc : ↥D →+* ↥(locSubring D 𝔮) where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem toLoc_apply (d : ↥D) : ((toLoc D 𝔮 d : ↥(locSubring D 𝔮)) : F) = d := rfl
-
 theorem toLoc_injective : Function.Injective (toLoc D 𝔮) := by
   intro a b h
   exact Subtype.ext (congrArg (fun t : ↥(locSubring D 𝔮) => (t : F)) h)
 
 noncomputable scoped instance algebraLoc : Algebra ↥D ↥(locSubring D 𝔮) := (toLoc D 𝔮).toAlgebra
-
-theorem algebraMap_loc_apply (d : ↥D) : ((algebraMap ↥D ↥(locSubring D 𝔮) d : ↥(locSubring D 𝔮)) : F) = d := rfl
 
 scoped instance isLocalization_loc : IsLocalization.AtPrime ↥(locSubring D 𝔮) 𝔮 where
   map_units y := by

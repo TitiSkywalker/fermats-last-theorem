@@ -101,11 +101,6 @@ theorem coe_modulus_eq_norm (x : F) : ((LanglandsTunnell.TateLocal.modulus x : �
 
 variable {v}
 
-theorem uniformizer_ne_zero {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) : ϖ ≠ 0 := by
-  intro h
-  rw [h, map_zero] at hϖ
-  exact WithZero.exp_ne_zero hϖ.symm
-
 theorem v_uniformizer_zpow {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) (k : ℤ) :
     Valued.v (ϖ ^ k) = WithZero.exp (-k) := by
   rw [map_zpow₀, hϖ, ← WithZero.exp_zsmul, smul_neg, zsmul_one, Int.cast_id]

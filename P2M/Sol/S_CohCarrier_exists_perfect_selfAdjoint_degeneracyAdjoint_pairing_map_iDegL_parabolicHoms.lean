@@ -49,25 +49,6 @@ theorem coe_iotaDeg_one_iotaDeg [NeZero d] (h : LevelLE M M' H H' d) (ht : Level
   have e : ((iotaDeg M' M' ⊤ H' 1 h₁' γ' : ↥(GammaH M' ⊤)) : SL(2, ℤ)) = γ' := coe_iotaDeg_one h₁' γ'
   fin_cases i <;> fin_cases j <;> simp [conjLowerMat, e]
 
-theorem pushChar_apply [NeZero d] (h : LevelLE M M' H H' d) {A : Type} [AddCommGroup A] (φ : H1 M' H' A)
-    (x : ↥((iotaDeg M M' H H' d h).range)) (γ' : ↥(GammaH M' H'))
-    (hx : (x : ↥(GammaH M H)) = iotaDeg M M' H H' d h γ') :
-    pushChar M M' H H' d A h φ (Additive.ofMul x) = φ (Additive.ofMul γ') := by
-  have hinj := iotaDeg_injective M M' H H' d h
-  have hsymm : (MonoidHom.ofInjective hinj).symm x = γ' := by
-    apply (MonoidHom.ofInjective hinj).injective
-    rw [MulEquiv.apply_symm_apply]
-    exact Subtype.ext hx
-  show φ (Additive.ofMul ((MonoidHom.ofInjective hinj).symm.toMonoidHom x)) = _
-  rw [MulEquiv.coe_toMonoidHom, hsymm]
-
-theorem gamma0Units_iotaDeg [NeZero d] (ht : LevelLE M M' ⊤ ⊤ d) (g₀ : ↥(GammaH M' ⊤))
-    (hg : ((iotaDeg M M' ⊤ ⊤ d ht g₀ : ↥(GammaH M ⊤)) : SL(2, ℤ)) ∈ Gamma0 M)
-    (hg₀ : (g₀ : SL(2, ℤ)) ∈ Gamma0 M') :
-    gamma0Units M ⟨_, hg⟩ = ZMod.unitsMap ht.dvd (gamma0Units M' ⟨_, hg₀⟩) := by
-  ext
-  simp [gamma0Units, Gamma0Map, coe_iotaDeg, conjLowerMat, ZMod.unitsMap]
-
 end CohL2.JTransport
 
 namespace CohL2

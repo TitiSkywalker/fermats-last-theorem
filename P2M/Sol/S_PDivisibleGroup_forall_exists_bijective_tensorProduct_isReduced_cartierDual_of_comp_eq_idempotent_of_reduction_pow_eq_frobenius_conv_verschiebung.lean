@@ -37,17 +37,6 @@ theorem bc_comp {O : Type} [CommRing O] (k : Type) [CommRing k] [Algebra O k]
     ← Algebra.TensorProduct.map_comp]
   rfl
 
-theorem bc_id {O : Type} [CommRing O] (k : Type) [CommRing k] [Algebra O k]
-    {A : Type} [CommRing A] [HopfAlgebra O A] :
-    Bialgebra.TensorProduct.map (BialgHom.id k k) (BialgHom.id O A) = BialgHom.id k (k ⊗[O] A) := by
-  apply BialgHom.coe_algHom_injective
-  rw [Bialgebra.TensorProduct.map_toAlgHom]
-  apply AlgHom.ext; intro z
-  induction z with
-  | zero => simp
-  | tmul a b => rfl
-  | add x y hx hy => rw [map_add, hx, hy]; rfl
-
 end OrdSp
 
 open OrdSp in

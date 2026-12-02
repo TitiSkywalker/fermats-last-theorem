@@ -45,18 +45,6 @@ noncomputable def topEquiv : ⋀[A]^n (Fin n → A) ≃ₗ[A] A :=
   rw [topEquiv, LinearEquiv.trans_apply, h, Finsupp.LinearEquiv.finsuppUnique_apply,
     Finsupp.single_eq_same]
 
-lemma topEquiv_symm_apply (a : A) : (topEquiv A n).symm a = a • topForm A n := by
-  apply (topEquiv A n).injective
-  rw [LinearEquiv.apply_symm_apply, map_smul (topEquiv A n) a (topForm A n), topEquiv_topForm,
-    smul_eq_mul, mul_one]
-
-lemma eq_topEquiv_smul_topForm (x : ⋀[A]^n (Fin n → A)) : x = topEquiv A n x • topForm A n := by
-  conv_lhs => rw [← (topEquiv A n).symm_apply_apply x]
-  rw [topEquiv_symm_apply]
-
-lemma exists_eq_smul_topForm (x : ⋀[A]^n (Fin n → A)) : ∃ a : A, x = a • topForm A n :=
-  ⟨_, eq_topEquiv_smul_topForm A n x⟩
-
 end exteriorPower
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.exteriorPower"
 
@@ -81,74 +69,6 @@ noncomputable def piPow : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat Rin
     (fun X Y f r v => by
       funext i
       exact map_mul (R.map f).hom (show R.obj X from r) (v i))
-
-lemma piPow_map_apply {X Y : Cᵒᵖ} (f : X ⟶ Y) (v : Fin n → R.obj X) (i : Fin n) :
-    ((piPow R n).map f (show (piPow R n).obj X from v) : Fin n → R.obj Y) i = R.map f (v i) := rfl
-
-lemma piPow_map_basisFun {X Y : Cᵒᵖ} (f : X ⟶ Y) (j : Fin n) :
-    ((piPow R n).map f (show (piPow R n).obj X from Pi.basisFun (R.obj X) (Fin n) j) :
-      Fin n → R.obj Y) = Pi.basisFun (R.obj Y) (Fin n) j := by
-  funext i
-  rw [piPow_map_apply, Pi.basisFun_apply, Pi.basisFun_apply, Pi.single_apply, Pi.single_apply]
-  split_ifs <;> simp
-
-lemma mapₗ_topForm {X Y : Cᵒᵖ} (f : X ⟶ Y) :
-    ExteriorPower.mapₗ n (piPow R n) f (exteriorPower.topForm (R.obj X) n) =
-      exteriorPower.topForm (R.obj Y) n := by
-  change ExteriorPower.mapₗ n (piPow R n) f (exteriorPower.ιMulti _ n _) = exteriorPower.ιMulti _ n _
-  rw [ExteriorPower.mapₗ_ιMulti]
-  congr 1
-  funext i
-  exact piPow_map_basisFun R n f _
-
-lemma topEquiv_mapₗ {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : ⋀[R.obj X]^n (Fin n → R.obj X)) :
-    exteriorPower.topEquiv (R.obj Y) n (ExteriorPower.mapₗ n (piPow R n) f x) =
-      R.map f (exteriorPower.topEquiv (R.obj X) n x) := by
-  obtain ⟨a, rfl⟩ := exteriorPower.exists_eq_smul_topForm (R.obj X) n x
-  rw [ExteriorPower.mapₗ_smul, mapₗ_topForm,
-    map_smul (exteriorPower.topEquiv (R.obj Y) n) (R.map f a) (exteriorPower.topForm (R.obj Y) n),
-    map_smul (exteriorPower.topEquiv (R.obj X) n) a (exteriorPower.topForm (R.obj X) n),
-    exteriorPower.topEquiv_topForm, exteriorPower.topEquiv_topForm, smul_eq_mul, smul_eq_mul, mul_one,
-    mul_one]
-
-lemma unit_map_apply {X Y : Cᵒᵖ} (f : X ⟶ Y) (a : R.obj X) :
-    ((unit (R ⋙ forget₂ CommRingCat RingCat)).map f
-      (show (unit (R ⋙ forget₂ CommRingCat RingCat)).obj X from a) : R.obj Y) = R.map f a := rfl
-
-noncomputable def piPowTopHomAb :
-    ExteriorPower.presheafAb n (piPow R n) ⟶ (unit (R ⋙ forget₂ CommRingCat RingCat)).presheaf where
-  app X := AddCommGrpCat.ofHom (X := ⋀[R.obj X]^n (Fin n → R.obj X)) (Y := R.obj X)
-    (exteriorPower.topEquiv (R.obj X) n).toLinearMap.toAddMonoidHom
-  naturality {X Y} f := by
-    ext x
-    exact topEquiv_mapₗ R n f x
-
-noncomputable def piPowTopInvAb :
-    (unit (R ⋙ forget₂ CommRingCat RingCat)).presheaf ⟶ ExteriorPower.presheafAb n (piPow R n) where
-  app X := AddCommGrpCat.ofHom (X := R.obj X) (Y := ⋀[R.obj X]^n (Fin n → R.obj X))
-    (LinearMap.toSpanSingleton (R.obj X) _ (exteriorPower.topForm (R.obj X) n)).toAddMonoidHom
-  naturality {X Y} f := by
-    refine AddCommGrpCat.hom_ext (AddMonoidHom.ext fun (a : R.obj X) => ?_)
-    change (R.map f a) • exteriorPower.topForm (R.obj Y) n =
-      ExteriorPower.mapₗ n (piPow R n) f (a • exteriorPower.topForm (R.obj X) n)
-    rw [ExteriorPower.mapₗ_smul, mapₗ_topForm]
-
-noncomputable def exteriorPowerPiPowIso :
-    exteriorPower n (piPow R n) ≅ unit (R ⋙ forget₂ CommRingCat RingCat) where
-  hom := homMk (piPowTopHomAb R n) (fun X r m =>
-    map_smul (exteriorPower.topEquiv (R.obj X) n) (show R.obj X from r)
-      (show ⋀[R.obj X]^n (Fin n → R.obj X) from m))
-  inv := homMk (M₁ := unit _) (piPowTopInvAb R n) (fun X r a =>
-    mul_smul (show R.obj X from r) (show R.obj X from a) (exteriorPower.topForm (R.obj X) n))
-  hom_inv_id := by
-    ext X : 1
-    refine ModuleCat.hom_ext (LinearMap.ext fun x => ?_)
-    exact (exteriorPower.eq_topEquiv_smul_topForm (R.obj X) n x).symm
-  inv_hom_id := by
-    ext X : 1
-    refine ModuleCat.hom_ext (LinearMap.ext fun (a : R.obj X) => ?_)
-    change exteriorPower.topEquiv (R.obj X) n (a • exteriorPower.topForm (R.obj X) n) = a
-    rw [← exteriorPower.topEquiv_symm_apply, LinearEquiv.apply_symm_apply]
 
 end PresheafOfModules
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.exteriorPower P2MW.S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.PresheafOfModules"
@@ -235,9 +155,6 @@ noncomputable def piPowπ (i : Fin n) : piPow X n ⟶ SheafOfModules.unit X.ring
       naturality := fun V W g => by ext v; rfl }
     (fun V r v => rfl)⟩
 
-lemma piPowπ_apply (i : Fin n) (V : X.Opensᵒᵖ) (v : Fin n → (X.presheaf.obj V : Type u)) :
-    ((piPowπ X n i).val.app V (show (piPow X n).val.obj V from v) : X.presheaf.obj V) = v i := rfl
-
 noncomputable def piPowι (i : Fin n) : SheafOfModules.unit X.ringCatSheaf ⟶ piPow X n :=
   ⟨PresheafOfModules.homMk (M₁ := PresheafOfModules.unit _)
     { app := fun V => AddCommGrpCat.ofHom (X := (X.presheaf.obj V : Type u))
@@ -256,10 +173,6 @@ noncomputable def piPowι (i : Fin n) : SheafOfModules.unit X.ringCatSheaf ⟶ p
         r * (Pi.single i a : Fin n → X.presheaf.obj V) k
       simp only [Pi.single_apply]
       split_ifs <;> simp)⟩
-
-lemma piPowι_apply (i : Fin n) (V : X.Opensᵒᵖ) (a : (X.presheaf.obj V : Type u)) :
-    ((piPowι X n i).val.app V (show (SheafOfModules.unit X.ringCatSheaf).val.obj V from a) :
-      Fin n → X.presheaf.obj V) = Pi.single i a := rfl
 
 noncomputable def piPowBicone :
     Bicone (fun _ : ULift.{u} (Fin n) => SheafOfModules.unit X.ringCatSheaf) where
@@ -297,25 +210,6 @@ noncomputable def freeIsoPiPow : SheafOfModules.free.{u} (ULift.{u} (Fin n)) ≅
   IsColimit.coconePointUniqueUpToIso
     (SheafOfModules.isColimitFreeCofan.{u} (R := X.ringCatSheaf) (ULift.{u} (Fin n)))
     (isBilimitPiPowBicone X n).isColimit
-
-noncomputable def sheafificationUnitIso :
-    (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).obj (PresheafOfModules.unit _) ≅
-      SheafOfModules.unit X.ringCatSheaf :=
-  asIso ((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).counit.app
-    (SheafOfModules.unit X.ringCatSheaf))
-
-noncomputable def exteriorPowerFreeIso :
-    (exteriorPower X n).obj (SheafOfModules.free.{u} (ULift.{u} (Fin n))) ≅
-      SheafOfModules.unit X.ringCatSheaf :=
-  (exteriorPower X n).mapIso (freeIsoPiPow X n) ≪≫
-    (PresheafOfModules.sheafification (𝟙 X.ringCatSheaf.obj)).mapIso
-      (PresheafOfModules.exteriorPowerPiPowIso X.sheaf.obj n) ≪≫
-    sheafificationUnitIso X
-
-theorem nonempty_exteriorPowerFreeIso :
-    Nonempty ((exteriorPower X n).obj (SheafOfModules.free.{u} (ULift.{u} (Fin n))) ≅
-      SheafOfModules.unit X.ringCatSheaf) :=
-  ⟨exteriorPowerFreeIso X n⟩
 
 end AlgebraicGeometry.Scheme.Modules
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.exteriorPower P2MW.S_AlgebraicGeometry_Scheme_Modules_isZero_exteriorPower_of_isLocallyFreeOfRank.PresheafOfModules"

@@ -96,21 +96,6 @@ theorem isGlobalAddChar_psiK : IsGlobalAddChar F T.psiK where
 
 end AdelicTraceData
 
-def ratTraceData : AdelicTraceData ℚ where
-  traceFin := AddMonoidHom.id _
-  traceInf := AddMonoidHom.id _
-  traceFin_algebraMap x := by
-    rw [AddMonoidHom.id_apply]; congr 1; exact (trace_rat_apply x).symm
-  traceInf_algebraMap x := by
-    rw [AddMonoidHom.id_apply]; congr 1; exact (trace_rat_apply x).symm
-  continuous_traceFin := continuous_id
-  continuous_traceInf := continuous_id
-  traceInf_surjective := Function.surjective_id
-
-theorem ratTraceData_psiK : ratTraceData.psiK = psiQ := by
-  ext u
-  rfl
-
 end NumberField.StandardAddChar
 
 end

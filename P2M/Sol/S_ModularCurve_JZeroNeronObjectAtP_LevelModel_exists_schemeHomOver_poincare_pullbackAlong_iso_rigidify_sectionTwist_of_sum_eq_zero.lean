@@ -160,12 +160,6 @@ end top
 section rigid
 variable {A : Type u} [CommRing A] [IsLocalRing A] {P : Scheme.{u}}
 
-theorem nonempty_rigidify_iso_self (σ : Spec (CommRingCat.of A) ⟶ P) (q : P ⟶ Spec (CommRingCat.of A))
-    {L : P.Modules} (hL : Scheme.Modules.IsInvertible L) :
-    Nonempty (Scheme.Modules.rigidify σ q L ≅ L) := by
-  obtain ⟨eD⟩ := ((hL.pullback σ).dual).1.nonempty_iso_tensorUnit_of_isLocalRing
-  exact ⟨whiskerLeftIso L ((Scheme.Modules.pullback q).mapIso eD ≪≫ Scheme.Modules.pullbackTensorUnitObjIso q) ≪≫ ρ_ L⟩
-
 end rigid
 
 section geom
@@ -175,58 +169,6 @@ theorem comap_ker_eq_ker_of_isPullback {Z : Scheme.{u}} {iX : Z ⟶ X₀} {g : Z
     {iY : T ⟶ X} [IsClosedImmersion iY] (H : IsPullback iX g f iY) : iY.ker.comap f = iX.ker := by
   rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion, ← H.isoPullback_hom_fst,
     Scheme.Hom.ker_comp_of_isIso]
-
-theorem comap_ker_hom_of_iso (e : X₀ ≅ X) (y : T ⟶ X) [IsClosedImmersion y] :
-    y.ker.comap e.hom = (y ≫ e.inv).ker :=
-  comap_ker_eq_ker_of_isPullback (iX := y ≫ e.inv) (g := 𝟙 T) (IsPullback.of_vert_isIso ⟨by simp⟩)
-
-theorem isIso_snd_of_subset_range (χ : X₀ ⟶ X) [IsClosedImmersion χ] [IsReduced X] (U : X.Opens)
-    (hU : (U : Set X) ⊆ Set.range χ.base) : IsIso (pullback.snd χ U.ι) := by
-  haveI : IsReduced (U : Scheme.{u}) := isReduced_of_isOpenImmersion U.ι
-  haveI : Surjective (pullback.snd χ U.ι) := ⟨by
-    intro u
-    have h1 : U.ι.base u ∈ Set.range χ.base :=
-      hU (by rw [← Scheme.Opens.range_ι U]; exact ⟨u, rfl⟩)
-    have h2 : u ∈ Set.range (pullback.snd χ U.ι).base := by
-      rw [Scheme.Pullback.range_snd]; exact h1
-    exact h2⟩
-  exact isIso_of_isClosedImmersion_of_surjective _
-
-theorem isPullback_of_subset_range (χ : X₀ ⟶ X) [IsClosedImmersion χ] [IsReduced X] (U : X.Opens)
-    (hU : (U : Set X) ⊆ Set.range χ.base) (y : T ⟶ X) (hy : Set.range y.base ⊆ (U : Set X))
-    (z : T ⟶ X₀) (hz : z ≫ χ = y) : IsPullback z (𝟙 T) χ y := by
-  have hy' : Set.range y.base ⊆ Set.range U.ι.base := by rwa [Scheme.Opens.range_ι]
-  obtain ⟨y', rfl⟩ : ∃ y' : T ⟶ U, y' ≫ U.ι = y :=
-    ⟨IsOpenImmersion.lift U.ι y hy', IsOpenImmersion.lift_fac _ _ _⟩
-  haveI := isIso_snd_of_subset_range χ U hU
-  haveI : IsIso ((pullbackLeftPullbackSndIso χ U.ι y').hom ≫ pullback.snd χ (y' ≫ U.ι)) := by
-    rw [pullbackLeftPullbackSndIso_hom_snd]
-    infer_instance
-  haveI : IsIso (pullback.snd χ (y' ≫ U.ι)) :=
-    IsIso.of_isIso_comp_left (pullbackLeftPullbackSndIso χ U.ι y').hom (pullback.snd χ (y' ≫ U.ι))
-  let l : T ⟶ pullback χ (y' ≫ U.ι) := pullback.lift z (𝟙 T) (by rw [hz, Category.id_comp])
-  have hl : l ≫ pullback.snd _ _ = 𝟙 T := pullback.lift_snd _ _ _
-  haveI : IsIso (l ≫ pullback.snd _ _) := by rw [hl]; infer_instance
-  haveI : IsIso l := IsIso.of_isIso_comp_right l (pullback.snd _ _)
-  exact IsPullback.of_iso_pullback ⟨by rw [hz, Category.id_comp]⟩ (asIso l)
-    (pullback.lift_fst _ _ _) (pullback.lift_snd _ _ _)
-
-theorem ker_eq_top_of_isEmpty (f : X₀ ⟶ X) [QuasiCompact f] [IsEmpty X₀] : f.ker = ⊤ := by
-  rw [← Scheme.IdealSheafData.support_eq_bot_iff]
-  apply le_bot_iff.mp
-  intro x hx
-  have hx' : x ∈ closure (Set.range f.base) := by
-    rw [← Scheme.Hom.support_ker]; exact hx
-  rw [Set.range_eq_empty, closure_empty] at hx'
-  exact hx'
-
-theorem comap_ker_eq_top_of_disjoint (χ : X₀ ⟶ X) (y : T ⟶ X) [IsClosedImmersion y]
-    (h : ∀ (t : T) (x₀ : X₀), χ.base x₀ ≠ y.base t) : y.ker.comap χ = ⊤ := by
-  rw [← Scheme.IdealSheafData.ker_fst_of_isClosedImmersion]
-  haveI : IsEmpty ↥(pullback χ y) := ⟨fun q => h ((pullback.snd χ y).base q) ((pullback.fst χ y).base q) (by
-    have := congrArg (fun g => g.base q) (pullback.condition (f := χ) (g := y))
-    simpa using this)⟩
-  exact ker_eq_top_of_isEmpty _
 
 end geom
 

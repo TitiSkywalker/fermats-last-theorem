@@ -32,71 +32,7 @@ universe u v
 p2m_open "CategoryTheory P2MW.S_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_exists_open_pullback_iso_unit_of_forall_exceptional_degree_eq_zero.CategoryTheory CategoryTheory.Limits AlgebraicGeometry P2MW.S_ModularCurve_DRResolvedModelPackage_DRResolvedModelCharts_exists_open_pullback_iso_unit_of_forall_exceptional_degree_eq_zero.AlgebraicGeometry TopologicalSpace"
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.ker_comp_of_isIso IsLocallyNoetherian IsOpenImmersion.lift Scheme.IdealSheafData.coe_support_ofIdealTop Scheme.IdealSheafData.support_comap isIso_iff_isOpenImmersion_and_surjective IsProper morphismRestrict_ι Scheme.IdealSheafData.comap_comp Scheme.Modules.pullback Scheme.Opens.range_ι Scheme.Hom Scheme.Pullback.range_map Scheme.IdealSheafData.top_mul morphismRestrictRestrict Scheme.homOfLE_apply' Scheme.Hom.image_preimage_eq_opensRange_inf Scheme.Hom.support_ker IsZariskiLocalAtTarget LocallyOfFiniteType Spec IsIntegral Spec.map Scheme IsOpenImmersion Scheme.Hom.comp_base Flat Scheme.zeroLocus_span isIntegral_of_isOpenImmersion IsClosedImmersion IsSeparated Scheme.mem_zeroLocus_iff Scheme.Hom.opensRange_of_isIso morphismRestrict_base Scheme.Modules.pullbackCongr IsOpenImmersion.isoOfRangeEq IsZariskiLocalAtTarget.of_iSup_eq_top Scheme.IdealSheafData.support_eq_bot_iff Scheme.Modules FormallyUnramified Scheme.Opens Scheme.homOfLE_ι Scheme.Hom.id_base Flat.generalizingMap morphismRestrictEq Scheme.Hom.comp_preimage Scheme.IdealSheafData.ofIdealTop IsOpenImmersion.lift_fac IsOpenImmersion.isPullback Scheme.Opens.opensRange_ι Scheme.Hom.comp_apply basicOpen_eq_of_affine range_eq_univ Scheme.IdealSheafData Scheme.Modules.pullbackComp IsOpenImmersion.isoOfRangeEq_hom_fac Scheme.ΓSpecIso Scheme.Hom.coe_opensRange Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.IdealSheafData.IsInvertible Scheme.IdealSheafData.module Scheme.IdealSheafData.invModule Scheme.Modules.IsInvertible.exists_isInvertible_and_pullback_iso_of_isIso_app Scheme.bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk Scheme.Hom.isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map Scheme.Modules.IsInvertible.isIso_ev_app_tensorUnit Scheme.Modules.nonempty_pullback_foldr_twist_iso Scheme.IdealSheafData.IsInvertible.comap_of_isOpenImmersion Scheme.Hom.isInvertible_ker_of_comp_eq_id_of_mem_opens" namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.ker_comp_of_isIso IdealSheafData.coe_support_ofIdealTop IdealSheafData.support_comap ringCatSheaf IdealSheafData.comap_comp Modules.pullback Opens.range_ι Hom mk Γ empty Pullback.range_map IdealSheafData.top_mul homOfLE_apply' Hom.image_preimage_eq_opensRange_inf Hom.support_ker Hom.comp_base zeroLocus_span mem_zeroLocus_iff Hom.opensRange_of_isIso basicOpen Modules.pullbackCongr mk.injEq IdealSheafData.support_eq_bot_iff Modules IdealSheafData.comap Opens homOfLE_ι Hom.id_base Hom.comp_preimage le_iff_specializes IdealSheafData.ofIdealTop Opens.opensRange_ι restrict Hom.comp_apply IdealSheafData Modules.pullbackComp ΓSpecIso Hom.coe_opensRange Modules.IsInvertible Modules.pullbackUnitIso IdealSheafData.IsInvertible IdealSheafData.module IdealSheafData.invModule Modules.IsInvertible.exists_isInvertible_and_pullback_iso_of_isIso_app bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk Hom.isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map Modules.IsInvertible.isIso_ev_app_tensorUnit Modules.nonempty_pullback_foldr_twist_iso IdealSheafData.IsInvertible.comap_of_isOpenImmersion Hom.isInvertible_ker_of_comp_eq_id_of_mem_opens" namespace Modules p2m_export "AlgebraicGeometry.Scheme.Modules" "pullback presheaf Hom pullbackCongr restrict pullbackComp IsInvertible pullbackUnitIso IsInvertible.exists_isInvertible_and_pullback_iso_of_isIso_app IsInvertible.isIso_ev_app_tensorUnit nonempty_pullback_foldr_twist_iso" namespace IsInvertible p2m_export "AlgebraicGeometry.Scheme.Modules.IsInvertible" "pullback mk exists_isInvertible_and_pullback_iso_of_isIso_app isIso_ev_app_tensorUnit" end AlgebraicGeometry.Scheme.Modules.IsInvertible
-p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme.Modules.IsInvertible" in
-
-theorem AlgebraicGeometry.Scheme.Modules.IsInvertible.exists_isInvertible_and_pullback_iso_of_forall_exists_trivial_nhd
-    {X Y : Scheme.{u}} (f : Y ⟶ X) [IsIntegral Y] [IsLocallyNoetherian X]
-    (U : X.Opens) (hU : IsIso (f ∣_ U))
-    {N : Type v} (x : N → X) (hcover : ∀ y : X, y ∉ U → ∃ n, y = x n)
-    (W : N → X.Opens) (hxW : ∀ n, x n ∈ W n) (hWx : ∀ n m, m ≠ n → x m ∉ W n)
-    (hnorm : ∀ n (y : X), y ∈ W n → IsDomain (X.presheaf.stalk y) ∧ IsIntegrallyClosed (X.presheaf.stalk y))
-    (hdim : ∀ n, ¬ ringKrullDim (X.presheaf.stalk (x n)) ≤ 1)
-    (L : Y.Modules) (hL : Scheme.Modules.IsInvertible L)
-    (hloc : ∀ n, ∃ V : X.Opens, x n ∈ V ∧ V ≤ W n ∧
-      Nonempty ((Scheme.Modules.pullback (f ⁻¹ᵁ V).ι).obj L ≅ SheafOfModules.unit (f ⁻¹ᵁ V).toScheme.ringCatSheaf)) :
-    ∃ M : X.Modules, Scheme.Modules.IsInvertible M ∧ Nonempty ((Scheme.Modules.pullback f).obj M ≅ L) := by
-  choose V hxV hVW hτ using hloc
-
-  have hH : ∀ n (y : X), y ∈ V n → ringKrullDim (X.presheaf.stalk y) ≤ 1 → y ∈ U := by
-    intro n y hy hd
-    by_contra hyU
-    obtain ⟨m, rfl⟩ := hcover y hyU
-    by_cases hmn : m = n
-    · subst hmn; exact hdim m hd
-    · exact hWx n m hmn (hVW n hy)
-  have hO : ∀ n (V' : X.Opens), V' ≤ V n → IsIso (f.app V') := fun n V' hV' =>
-    Scheme.Hom.isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map f U hU V'
-      (Scheme.bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk V' U
-        (fun y hy => hnorm n y (hVW n (hV' hy))) (fun y hy hd => hH n y (hV' hy) hd))
-  have hcov : U ⊔ ⨆ n, V n = ⊤ := by
-    rw [eq_top_iff]
-    rintro y -
-    rw [Opens.mem_sup, Opens.mem_iSup]
-    by_cases hy : y ∈ U
-    · exact Or.inl hy
-    · obtain ⟨n, rfl⟩ := hcover y hy
-      exact Or.inr ⟨n, hxV n⟩
-  exact Scheme.Modules.IsInvertible.exists_isInvertible_and_pullback_iso_of_isIso_app f U hU V hcov hO L hL hτ
-
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Scheme.Hom.ker_comp_of_isIso IsLocallyNoetherian IsOpenImmersion.lift Scheme.IdealSheafData.coe_support_ofIdealTop Scheme.IdealSheafData.support_comap isIso_iff_isOpenImmersion_and_surjective IsProper morphismRestrict_ι Scheme.IdealSheafData.comap_comp Scheme.Modules.pullback Scheme.Opens.range_ι Scheme.Hom Scheme.Pullback.range_map Scheme.IdealSheafData.top_mul morphismRestrictRestrict Scheme.homOfLE_apply' Scheme.Hom.image_preimage_eq_opensRange_inf Scheme.Hom.support_ker IsZariskiLocalAtTarget LocallyOfFiniteType Spec IsIntegral Spec.map Scheme IsOpenImmersion Scheme.Hom.comp_base Flat Scheme.zeroLocus_span isIntegral_of_isOpenImmersion IsClosedImmersion IsSeparated Scheme.mem_zeroLocus_iff Scheme.Hom.opensRange_of_isIso morphismRestrict_base Scheme.Modules.pullbackCongr IsOpenImmersion.isoOfRangeEq IsZariskiLocalAtTarget.of_iSup_eq_top Scheme.IdealSheafData.support_eq_bot_iff Scheme.Modules FormallyUnramified Scheme.Opens Scheme.homOfLE_ι Scheme.Hom.id_base Flat.generalizingMap morphismRestrictEq Scheme.Hom.comp_preimage Scheme.IdealSheafData.ofIdealTop IsOpenImmersion.lift_fac IsOpenImmersion.isPullback Scheme.Opens.opensRange_ι Scheme.Hom.comp_apply basicOpen_eq_of_affine range_eq_univ Scheme.IdealSheafData Scheme.Modules.pullbackComp IsOpenImmersion.isoOfRangeEq_hom_fac Scheme.ΓSpecIso Scheme.Hom.coe_opensRange Scheme.Modules.IsInvertible Scheme.Modules.pullbackUnitIso Scheme.IdealSheafData.IsInvertible Scheme.IdealSheafData.module Scheme.IdealSheafData.invModule Scheme.Modules.IsInvertible.exists_isInvertible_and_pullback_iso_of_isIso_app Scheme.bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk Scheme.Hom.isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map Scheme.Modules.IsInvertible.isIso_ev_app_tensorUnit Scheme.Modules.nonempty_pullback_foldr_twist_iso Scheme.IdealSheafData.IsInvertible.comap_of_isOpenImmersion Scheme.Hom.isInvertible_ker_of_comp_eq_id_of_mem_opens" end AlgebraicGeometry
-p2m_open_scoped "AlgebraicGeometry" in
-
-theorem AlgebraicGeometry.isIso_morphismRestrict_sup {X Y : Scheme.{u}} (f : Y ⟶ X) (A B : X.Opens)
-    (hA : IsIso (f ∣_ A)) (hB : IsIso (f ∣_ B)) : IsIso (f ∣_ (A ⊔ B)) := by
-  let W : X.Opens := A ⊔ B
-  let V : Bool → W.toScheme.Opens := fun b => cond b (W.ι ⁻¹ᵁ A) (W.ι ⁻¹ᵁ B)
-  have hcov : iSup V = ⊤ := by
-    rw [eq_top_iff]
-    rintro ⟨y, hy⟩ -
-    rw [Opens.mem_iSup]
-    rcases Opens.mem_sup.mp hy with h | h
-    · exact ⟨true, h⟩
-    · exact ⟨false, h⟩
-  have himg : ∀ b, W.ι ''ᵁ V b = cond b A B := by
-    intro b
-    cases b <;>
-    · simp only [V, cond]
-      rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right]
-      first | exact le_sup_left | exact le_sup_right
-  have key : ∀ b, (MorphismProperty.isomorphisms Scheme) ((f ∣_ W) ∣_ V b) := by
-    intro b
-    refine ((MorphismProperty.isomorphisms Scheme).arrow_mk_iso_iff
-      (morphismRestrictRestrict f W (V b) ≪≫ morphismRestrictEq f (himg b))).mpr ?_
-    cases b
-    · exact hB
-    · exact hA
-  exact IsZariskiLocalAtTarget.of_iSup_eq_top (P := MorphismProperty.isomorphisms Scheme) V hcov key
-
 noncomputable section
 
 namespace ModularCurve
@@ -130,10 +66,6 @@ p2m_open "MvPolynomial P2MW.S_ModularCurve_DRResolvedModelPackage_DRResolvedMode
 variable {𝔛 : DRModelPackage p} {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {κ : Type} [Field κ] [CharP κ p] [IsAlgClosed κ] {toκ : O →+* κ}
   (𝔛reg : DRResolvedModelPackage p 𝔛 O κ toκ)
-
-omit [IsDomain O] [IsDiscreteValuationRing O] in
-theorem isIso_toDR_restrict_isoLocus : IsIso (𝔛reg.toDR ∣_ 𝔛.isoLocus O) :=
-  AlgebraicGeometry.isIso_morphismRestrict_sup _ _ _ 𝔛reg.toDR_iso_smoothLocus 𝔛reg.toDR_iso_generic
 
 private abbrev _root_.ModularCurve.DRResolvedModelPackage.ChartWitness (ϖ : O) (Fc : ∀ e : ℕ, Fin (e + 1) → (Resolution ϖ e).IdealSheafData) :=
   𝔛reg.DRResolvedModelCharts ϖ Fc
@@ -301,13 +233,6 @@ namespace IdealSheafData
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "coe_support_ofIdealTop support_comap one_eq_top comap_comp mk map top_mul ker_fst_of_isClosedImmersion ideal support_eq_bot_iff comap ofIdealTop support mk.injEq IsInvertible isInvertible_top IsInvertible.mul module invModule IsInvertible.nonempty_mul_module_iso_tensor IsInvertible.nonempty_mul_invModule_iso_tensor IsInvertible.pow IsInvertible.isInvertible_module IsInvertible.comap_of_isOpenImmersion"
 p2m_open "AlgebraicGeometry.Scheme.IdealSheafData AlgebraicGeometry.Scheme AlgebraicGeometry"
 
-theorem comap_eq_top_of_forall_notMem_support {X Y : Scheme.{u}} (I : Y.IdealSheafData) (ψ : X ⟶ Y)
-    (h : ∀ x : X, ψ.base x ∉ (I.support : Set Y)) : I.comap ψ = ⊤ := by
-  rw [← support_eq_bot_iff, support_comap]
-  ext x
-  simp only [Closeds.coe_preimage, Set.mem_preimage, Closeds.coe_bot, Set.mem_empty_iff_false, iff_false]
-  exact h x
-
 theorem ker_comap_eq_ker_of_comp_eq {S X Y : Scheme.{u}} (ψ : X ⟶ Y) [IsOpenImmersion ψ] (σ : S ⟶ Y)
     [IsClosedImmersion σ] (σ' : S ⟶ X) (h : σ' ≫ ψ = σ) : σ.ker.comap ψ = σ'.ker := by
 
@@ -393,14 +318,6 @@ theorem foldr_twist_congr {ι : Type*} (K K' : ι → Z.IdealSheafData) (h : ∀
   subst this
   rfl
 
-theorem foldr_twist_congr_left {ι : Type*} (K K' : ι → Z.IdealSheafData) (h : ∀ j, K j = K' j) (pos neg : ι → ℕ)
-    (M : Z.Modules) (l : List ι) :
-    l.foldr (fun j N => ((K j ^ pos j).invModule ⊗ (K j ^ neg j).module) ⊗ N) M =
-      l.foldr (fun j N => ((K' j ^ pos j).invModule ⊗ (K' j ^ neg j).module) ⊗ N) M := by
-  have : K = K' := funext h
-  subst this
-  rfl
-
 end AlgebraicGeometry.Scheme.IdealSheafData
 
 set_option autoImplicit false
@@ -424,14 +341,6 @@ private theorem _root_.AlgebraicGeometry.Scheme.Hom.range_subset_of_closedPoint_
 
 end Scheme.Hom
 p2m_export "AlgebraicGeometry" "Scheme.Hom.range_subset_of_closedPoint_mem"
-p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Hom" in
-
-theorem Scheme.Hom.exists_lift_of_closedPoint_mem {R : Type u} [CommRing R] [IsLocalRing R] {Y : Scheme.{u}}
-    (s : Spec (CommRingCat.of R) ⟶ Y) (W : Y.Opens) (h : s.base (IsLocalRing.closedPoint R) ∈ W) :
-    ∃ s' : Spec (CommRingCat.of R) ⟶ W.toScheme, s' ≫ W.ι = s :=
-  ⟨IsOpenImmersion.lift W.ι s (by rw [Scheme.Opens.range_ι]; exact s.range_subset_of_closedPoint_mem W h),
-    IsOpenImmersion.lift_fac _ _ _⟩
-
 namespace Scheme p2m_export "AlgebraicGeometry.Scheme" "Hom.ker_comp_of_isIso IdealSheafData.coe_support_ofIdealTop IdealSheafData.support_comap ringCatSheaf IdealSheafData.comap_comp Modules.pullback Opens.range_ι Hom mk Γ empty Pullback.range_map IdealSheafData.top_mul homOfLE_apply' Hom.image_preimage_eq_opensRange_inf Hom.support_ker Hom.comp_base zeroLocus_span mem_zeroLocus_iff Hom.opensRange_of_isIso basicOpen Modules.pullbackCongr mk.injEq IdealSheafData.support_eq_bot_iff Modules IdealSheafData.comap Opens homOfLE_ι Hom.id_base Hom.comp_preimage le_iff_specializes IdealSheafData.ofIdealTop Opens.opensRange_ι restrict Hom.comp_apply IdealSheafData Modules.pullbackComp ΓSpecIso Hom.coe_opensRange Modules.IsInvertible Modules.pullbackUnitIso IdealSheafData.IsInvertible IdealSheafData.module IdealSheafData.invModule Modules.IsInvertible.exists_isInvertible_and_pullback_iso_of_isIso_app bijective_presheaf_map_inf_of_isIntegrallyClosed_stalk Hom.isIso_app_of_isIso_morphismRestrict_of_bijective_presheaf_map Modules.IsInvertible.isIso_ev_app_tensorUnit Modules.nonempty_pullback_foldr_twist_iso IdealSheafData.IsInvertible.comap_of_isOpenImmersion Hom.isInvertible_ker_of_comp_eq_id_of_mem_opens" namespace IdealSheafData p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "coe_support_ofIdealTop support_comap one_eq_top comap_comp mk map top_mul ker_fst_of_isClosedImmersion ideal support_eq_bot_iff comap ofIdealTop support mk.injEq IsInvertible isInvertible_top IsInvertible.mul module invModule IsInvertible.nonempty_mul_module_iso_tensor IsInvertible.nonempty_mul_invModule_iso_tensor IsInvertible.pow IsInvertible.isInvertible_module IsInvertible.comap_of_isOpenImmersion" end Scheme.IdealSheafData
 p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
 
@@ -1168,13 +1077,6 @@ theorem DRModelPackage.isSeparated_snd_toBase (𝔛 : DRModelPackage p) (O : Typ
   haveI := 𝔛.isProper
   infer_instance
 
-p2m_open_scoped "ModularCurve.DRModelPackage" in
-
-theorem DRModelPackage.isProper_snd_toBase (𝔛 : DRModelPackage p) (O : Type) [CommRing O] :
-    IsProper (pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) := by
-  haveI := 𝔛.isProper
-  infer_instance
-
 namespace DRResolvedModelPackage
 p2m_export "ModularCurve.DRResolvedModelPackage" "chainPos toBase toDR_iso_smoothLocus node toDR_over isIntegral node_fintype comp_isInvertible width mk.injEq mk Y nodeEquiv toDR_iso_generic regular node_deq edgePt smoothOffEdges exc_image flat isProper one_le_width edgePt_over comp toDR crossingPt DRResolvedModelCharts"
 p2m_open "ModularCurve.DRResolvedModelPackage"
@@ -1409,9 +1311,6 @@ theorem isNear_nearFarEquiv_inl (i : Fin (nearCard width v n)) :
 theorem not_isNear_nearFarEquiv_inr (i : Fin (farCard width v n)) :
     ¬ IsNear width v n (nearFarEquiv width v n (Sum.inr i)) :=
   ((Fintype.equivFin {j // ¬ IsNear width v n j}).symm i).2
-
-theorem nearCard_add_farCard : nearCard width v n + farCard width v n = m := by
-  simpa using Fintype.card_congr (nearFarEquiv width v n)
 
 def nearChainPos (i : Fin (nearCard width v n)) : ℕ :=
   (nearIdx width v n ⟨_, isNear_nearFarEquiv_inl width v n i⟩ : ℕ) + 1

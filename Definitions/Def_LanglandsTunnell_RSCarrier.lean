@@ -33,9 +33,6 @@ def transposeInv (g : GL (Fin 2) ℝ) : GL (Fin 2) ℝ :=
     by rw [← Matrix.transpose_mul]; simp,
     by rw [← Matrix.transpose_mul]; simp⟩
 
-def archDual (W : GL (Fin 2) ℝ → ℂ) : GL (Fin 2) ℝ → ℂ :=
-  fun g => W ((AutomorphicForm.gl2Weyl : GL (Fin 2) ℝ) * transposeInv g)
-
 end Arch
 
 section Finite

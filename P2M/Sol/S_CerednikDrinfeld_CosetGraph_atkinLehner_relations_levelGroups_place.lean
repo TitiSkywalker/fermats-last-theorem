@@ -317,12 +317,6 @@ theorem toLoc_conj_mem_localBoxUnits {R X : Submodule ℤ ℍ[ℚ, a, b]} (hR : 
   · rw [map_mul, map_mul, map_inv, mul_inv_rev, mul_inv_rev, inv_inv, Units.val_mul, Units.val_mul, ← mul_assoc]
     exact key _ hw.2
 
-theorem mem_inf_map_conj {Γ : Subgroup (ℍ[ℚ, a, b])ˣ} {s x : (ℍ[ℚ, a, b])ˣ} (hx : x ∈ Γ) (hsx : s⁻¹ * x * s ∈ Γ) :
-    x ∈ Γ ⊓ Γ.map (MulAut.conj s).toMonoidHom := by
-  refine ⟨hx, Subgroup.mem_map.mpr ⟨s⁻¹ * x * s, hsx, ?_⟩⟩
-  rw [MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
-  group
-
 end ALRel21
 
 namespace ALRel21
@@ -580,10 +574,6 @@ theorem even_padicValRat_nrd_comm (x y : (ℍ[ℚ, a, b])ˣ) :
     Even (padicValRat p (nrd ((x * y * x⁻¹ * y⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]))) := by
   rw [padicValRat_nrd_mul, padicValRat_nrd_mul, padicValRat_nrd_mul, padicValRat_nrd_inv, padicValRat_nrd_inv]
   exact ⟨0, by ring⟩
-
-theorem even_padicValRat_nrd_one :
-    Even (padicValRat p (nrd ((1 : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]))) := by
-  rw [Units.val_one, nrd_one, padicValRat.one]; exact ⟨0, rfl⟩
 
 end Parity
 

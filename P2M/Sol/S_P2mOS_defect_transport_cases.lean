@@ -74,10 +74,6 @@ theorem defect_eq_zero_of_not_injective (f : Fin 3 → I) (hf : ¬ Function.Inje
     · rw [T_of_eq U U' h, T_of_eq U U' h.symm, one_mul]
     · rw [T_of_gt U U' h, T_of_lt U U' h, U'_mul_U U U' hUU' h]
 
-theorem fin3_mk0 (h : 0 < 3) : (⟨0, h⟩ : Fin 3) = 0 := rfl
-theorem fin3_mk1 (h : 1 < 3) : (⟨1, h⟩ : Fin 3) = 1 := rfl
-theorem fin3_mk2 (h : 2 < 3) : (⟨2, h⟩ : Fin 3) = 2 := rfl
-
 theorem defect_eq_sign_smul (f : Fin 3 → I) (σ : Equiv.Perm (Fin 3)) (hσ : StrictMono (f ∘ σ))
     (hD : (U (f (σ 0)) (f (σ 1)) * U (f (σ 1)) (f (σ 2)) * U' (f (σ 0)) (f (σ 2)) - 1) *
       (U (f (σ 0)) (f (σ 1)) * U (f (σ 1)) (f (σ 2)) * U' (f (σ 0)) (f (σ 2)) - 1) = 0) :

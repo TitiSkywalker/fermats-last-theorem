@@ -19,48 +19,6 @@ namespace TateCurve
 p2m_export "TateCurve" "eq_or_mul_eq_one_of_pointX_eq nsmul_prime_eq_zero SymAddHyps nonsingular_point SymAddHyps.sum symSumNum symSumNum_comm symSumNum_eq_b symProdNum_eq_b OffLattice OffLattice.zpow_mul OffLattice.q_mul OffLattice.inv AddParams addDefectSum offLattice_of_norm_eq_one xfun yfun pointX pointY b a₆ curve curve_a₁ curve_a₃ pointX_inv pointX_zpow_mul equation_pointX_pointY pointY_inv pointY_zpow_mul addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff psiCoeffFull addDefectDiffCoeff LatticeRep OnHalfLattice MuTranslation ks17_A_exports"
 p2m_open "TateCurve"
 
-theorem psiCoeffFull_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u : K},
-      psiCoeffFull u 0 = 2 * yfun u + xfun u :=
-  TateCurve.ks17_A_exports.{u_1}.1
-
-theorem psiCoeffFull_succ_eq_divisorSum : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u : K} (N : ℕ),
-      psiCoeffFull u (N + 1) = ∑ d ∈ (N + 1).divisors, (d : K) ^ 2 * (u ^ d - u⁻¹ ^ d) :=
-  TateCurve.ks17_A_exports.{u_1}.2.1
-
-theorem coeff_eq_of_hasSum_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {A Bc : ℕ → K} {ε : ℝ} (hε : 0 < ε)
-    (h : ∀ q' : K, q' ≠ 0 → ‖q'‖ < ε → ∃ S : K,
-      HasSum (fun N => A N * q' ^ N) S ∧ HasSum (fun N => Bc N * q' ^ N) S),
-      ∀ N, A N = Bc N :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.1
-
-theorem addDefectDiff_q_mul_left : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hq0 : q ≠ 0),
-      addDefectDiff q (q * u) v = addDefectDiff q u v :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.1
-
-theorem expansionRegion_of_spectator : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q' w v : K} (hq'0 : q' ≠ 0)
-    (hlo : ‖q'‖ < ‖w‖) (hhi : ‖q'‖ * ‖w‖ < 1) (hwne : ‖w‖ ≠ 1)
-    (hv : ‖v‖ = 1) (hv1 : v ≠ 1),
-      ExpansionRegion q' w v :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.1
-
-theorem rowExpansion_of_coeff_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (hrow : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      addDefectSumCoeff u' v' M
-        = ∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)),
-      ∀ q' u' v' : K, ExpansionRegion q' u' v' → HasSum (fun M : ℕ => (∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)) * q' ^ M) (addDefectSum q' u' v') :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.1
-
-theorem diffExpansion_of_coeff_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {f : K → K → ℕ → K}
-    (hcoeff : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      f u' v' M = addDefectDiffCoeff u' v' M),
-      ∀ q' u' v' : K, ExpansionRegion q' u' v' → HasSum (fun M : ℕ => f u' v' M * q' ^ M) (addDefectDiff q' u' v') :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.1
-
-theorem addDefectDiffCoeff_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1),
-      addDefectDiffCoeff u v 0 = 0 :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.1
-
 theorem sub_negY_curve : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (q x y : K),
       y - (curve q).toAffine.negY x y = 2 * y + x :=
   TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.1
@@ -84,23 +42,6 @@ theorem diff_identity_of_region_of_not_halfLattice : ∀ {K : Type u_1} [Nontriv
 theorem not_onHalfLattice_of_norm_eq_one : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q w : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hw : ‖w‖ = 1),
       ¬ OnHalfLattice q w :=
   TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectSum_qExpansion : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hreg : ExpansionRegion q u v),
-      HasSum (fun N : ℕ => addDefectSumCoeff u v N * q ^ N) (addDefectSum q u v) :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectSumCoeff_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1),
-      addDefectSumCoeff u v 0 = 0 :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectDiff_eq_zero_iff' : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K},
-      addDefectDiff q u v = 0 ↔ (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectDiff_eq_zero_iff_curve : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K},
-      addDefectDiff q u v = 0 ↔ (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((pointY q u - (curve q).toAffine.negY (pointX q u) (pointY q u)) * (pointY q v - (curve q).toAffine.negY (pointX q v) (pointY q v))) :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
 namespace AddParams p2m_export "TateCurve.AddParams" "swap v_ne_zero u_ne_zero offLattice_v q_ne_zero offLattice_div offLattice_u offLattice_mul" end AddParams
 namespace AddParams
@@ -164,95 +105,6 @@ lemma point_inv_eq_neg (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hu0 : u ≠ 0) (hu
   rw [curve_a₁, curve_a₃]
   ring
 
-theorem point_mul_eq_add_or_sub_of_symAddHyps (hyps : SymAddHyps q)
-    (hp : AddParams q v w) (hxne : pointX q v ≠ pointX q w)
-    (h₁ : (curve q).toAffine.Nonsingular (pointX q (v * w)) (pointY q (v * w)))
-    (h₂ : (curve q).toAffine.Nonsingular (pointX q v) (pointY q v))
-    (h₃ : (curve q).toAffine.Nonsingular (pointX q w) (pointY q w)) :
-    (Point.some (pointX q (v * w)) (pointY q (v * w)) h₁ : (curve q).toAffine.Point)
-        = Point.some (pointX q v) (pointY q v) h₂ + Point.some (pointX q w) (pointY q w) h₃ ∨
-      (Point.some (pointX q (v * w)) (pointY q (v * w)) h₁ : (curve q).toAffine.Point)
-        = -(Point.some (pointX q v) (pointY q v) h₂ + Point.some (pointX q w) (pointY q w) h₃) ∨
-      (Point.some (pointX q (v * w)) (pointY q (v * w)) h₁ : (curve q).toAffine.Point)
-        = Point.some (pointX q v) (pointY q v) h₂ - Point.some (pointX q w) (pointY q w) h₃ ∨
-      (Point.some (pointX q (v * w)) (pointY q (v * w)) h₁ : (curve q).toAffine.Point)
-        = -(Point.some (pointX q v) (pointY q v) h₂ - Point.some (pointX q w) (pointY q w) h₃) := by
-  have hd2 : (pointX q v - pointX q w) ^ 2 ≠ 0 := pow_ne_zero 2 (sub_ne_zero.mpr hxne)
-
-  have hS1 := hyps.sum v w hp
-  have hS2 := hyps.prod v w hp
-  rw [symSumNum_eq_b] at hS1
-  rw [symProdNum_eq_b] at hS2
-
-  have hsum := WeierstrassCurve.Affine.addX_add_addX_negY_mul_sq' (W := curve q)
-    h₂.left h₃.left hxne
-  have hprod := WeierstrassCurve.Affine.addX_mul_addX_negY_mul_sq (W := (curve q).toAffine)
-    h₂.left h₃.left hxne
-
-  have hsumEq : pointX q (v * w) + pointX q (v * w⁻¹) =
-      (curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v) (pointY q w)) +
-        (curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v)
-            ((curve q).toAffine.negY (pointX q w) (pointY q w))) :=
-    mul_right_cancel₀ hd2 (hS1.trans hsum.symm)
-  have hprodEq : pointX q (v * w) * pointX q (v * w⁻¹) =
-      (curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v) (pointY q w)) *
-        (curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v)
-            ((curve q).toAffine.negY (pointX q w) (pointY q w))) :=
-    mul_right_cancel₀ hd2 (hS2.trans hprod.symm)
-
-  have hroot : (pointX q (v * w) -
-        (curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v) (pointY q w))) *
-      (pointX q (v * w) -
-        (curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v)
-            ((curve q).toAffine.negY (pointX q w) (pointY q w)))) = 0 := by
-    linear_combination pointX q (v * w) * hsumEq - hprodEq
-  have hcond : ¬(pointX q v = pointX q w ∧
-      pointY q v = (curve q).toAffine.negY (pointX q w) (pointY q w)) :=
-    fun hxy => hxne hxy.left
-  have hcond' : ¬(pointX q v = pointX q w ∧
-      pointY q v = (curve q).toAffine.negY (pointX q w)
-        ((curve q).toAffine.negY (pointX q w) (pointY q w))) :=
-    fun hxy => hxne hxy.left
-  rcases mul_eq_zero.mp hroot with hcase | hcase
-  ·
-    have hxeq := sub_eq_zero.mp hcase
-    have hns : (curve q).toAffine.Nonsingular
-        ((curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v) (pointY q w)))
-        ((curve q).toAffine.addY (pointX q v) (pointX q w) (pointY q v)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v) (pointY q w))) :=
-      WeierstrassCurve.Affine.nonsingular_add h₂ h₃ hcond
-    rcases WeierstrassCurve.Affine.Y_eq_of_X_eq h₁.left hns.left hxeq with hyeq | hyeq
-    · left
-      rw [Point.add_of_X_ne hxne]
-      exact point_some_congr_MT hxeq hyeq h₁ _
-    · right; left
-      rw [Point.add_of_X_ne hxne, Point.neg_some]
-      exact point_some_congr_MT hxeq hyeq h₁ _
-  ·
-    have hxeq := sub_eq_zero.mp hcase
-    have hns : (curve q).toAffine.Nonsingular
-        ((curve q).toAffine.addX (pointX q v) (pointX q w)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v)
-            ((curve q).toAffine.negY (pointX q w) (pointY q w))))
-        ((curve q).toAffine.addY (pointX q v) (pointX q w) (pointY q v)
-          ((curve q).toAffine.slope (pointX q v) (pointX q w) (pointY q v)
-            ((curve q).toAffine.negY (pointX q w) (pointY q w)))) :=
-      WeierstrassCurve.Affine.nonsingular_add h₂ ((nonsingular_neg _ _).mpr h₃) hcond'
-    rcases WeierstrassCurve.Affine.Y_eq_of_X_eq h₁.left hns.left hxeq with hyeq | hyeq
-    · right; right; left
-      rw [sub_eq_add_neg, Point.neg_some, Point.add_of_X_ne hxne]
-      exact point_some_congr_MT hxeq hyeq h₁ _
-    · right; right; right
-      rw [sub_eq_add_neg, Point.neg_some, Point.add_of_X_ne hxne, Point.neg_some]
-      exact point_some_congr_MT hxeq hyeq h₁ _
-
 end TateCurve
 
 set_option linter.unusedSectionVars false
@@ -272,14 +124,6 @@ private lemma point_some_congr_MB {W : WeierstrassCurve K} {x x' y y' : K}
     (h : W.toAffine.Nonsingular x y) (h' : W.toAffine.Nonsingular x' y') :
     (Point.some x y h : W.toAffine.Point) = Point.some x' y' h' := by
   subst hx; subst hy; rfl
-
-lemma diffHyp_iff_addDefectDiff_eq_zero :
-    DiffHyp q ↔ ∀ u v : K, AddParams q u v → addDefectDiff q u v = 0 := by
-  constructor
-  · intro h u v hp
-    exact addDefectDiff_eq_zero_iff'.mpr (h u v hp)
-  · intro h u v hp
-    exact addDefectDiff_eq_zero_iff'.mp (h u v hp)
 
 private lemma muT_norm_eq_one_of_isPrimitiveRoot_MB (hζ : IsPrimitiveRoot ζ p) (hp0 : p ≠ 0) :
     ‖ζ‖ = 1 := by
@@ -718,74 +562,6 @@ private lemma muTranslation_aux_MB (hyps : SymAddHyps q) (hdiff : DiffHyp q)
       point_some_congr_MB hXu hYu h₃ h₂
     rw [hL, hU]
     exact hdouble
-
-theorem muTranslation_of_symAddHyps_of_diffHyp (hyps : SymAddHyps q) (hdiff : DiffHyp q)
-    (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hp5 : 5 ≤ p) (hpp : p.Prime)
-    (hζ : IsPrimitiveRoot ζ p) :
-    MuTranslation q ζ p := by
-  intro a ha1 hap u hu0 hu hau h₁ h₂ h₃
-
-  have hq1 : ‖q‖ < 1 := by exact_mod_cast hq
-  have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq0
-  have hupos : (0 : ℝ) < ‖u‖ := norm_pos_iff.mpr hu0
-  obtain ⟨m, hm⟩ := exists_mem_Ioc_zpow (x := ‖u‖) (y := ‖q‖⁻¹) hupos
-    ((one_lt_inv₀ hqpos).mpr hq1)
-  have hinv_zpow : ∀ k : ℤ, (‖q‖⁻¹) ^ k = ‖q‖ ^ (-k) := by
-    intro k
-    rw [inv_zpow, ← zpow_neg]
-
-  set u' := q ^ (m + 1) * u with hu'_def
-  have hu'0 : u' ≠ 0 := mul_ne_zero (zpow_ne_zero _ hq0) hu0
-  have hu' : OffLattice q u' := OffLattice.zpow_mul hq0 (m + 1) hu
-  have hau' : OffLattice q (ζ ^ a * u') := by
-    have helem : ζ ^ a * u' = q ^ (m + 1) * (ζ ^ a * u) := by rw [hu'_def]; ring
-    rw [helem]
-    exact OffLattice.zpow_mul hq0 (m + 1) hau
-
-  have hnorm_u' : ‖u'‖ = ‖q‖ ^ (m + 1) * ‖u‖ := by
-    rw [hu'_def, norm_mul, norm_zpow]
-  have hu'le : ‖u'‖ ≤ 1 := by
-    rw [hnorm_u']
-    have h1 : ‖u‖ ≤ ‖q‖ ^ (-(m + 1)) := by
-      have h2 := hm.2
-      rwa [hinv_zpow (m + 1)] at h2
-    calc ‖q‖ ^ (m + 1) * ‖u‖ ≤ ‖q‖ ^ (m + 1) * ‖q‖ ^ (-(m + 1)) :=
-          mul_le_mul_of_nonneg_left h1 (le_of_lt (zpow_pos hqpos _))
-      _ = 1 := by
-          rw [← zpow_add₀ (ne_of_gt hqpos), show m + 1 + -(m + 1) = 0 by omega, zpow_zero]
-  have hu'gt : ‖q‖ < ‖u'‖ := by
-    rw [hnorm_u']
-    have h1 : ‖q‖ ^ (-m) < ‖u‖ := by
-      have h2 := hm.1
-      rwa [hinv_zpow m] at h2
-    calc ‖q‖ = ‖q‖ ^ (m + 1) * ‖q‖ ^ (-m) := by
-          rw [← zpow_add₀ (ne_of_gt hqpos), show m + 1 + -m = 1 by omega, zpow_one]
-      _ < ‖q‖ ^ (m + 1) * ‖u‖ := mul_lt_mul_of_pos_left h1 (zpow_pos hqpos _)
-
-  have hXu' : pointX q u' = pointX q u := by rw [hu'_def, pointX_zpow_mul hq0]
-  have hYu' : pointY q u' = pointY q u := by rw [hu'_def, pointY_zpow_mul hq0]
-  have hzuelem : ζ ^ a * u' = q ^ (m + 1) * (ζ ^ a * u) := by rw [hu'_def]; ring
-  have hXzu' : pointX q (ζ ^ a * u') = pointX q (ζ ^ a * u) := by
-    rw [hzuelem, pointX_zpow_mul hq0]
-  have hYzu' : pointY q (ζ ^ a * u') = pointY q (ζ ^ a * u) := by
-    rw [hzuelem, pointY_zpow_mul hq0]
-
-  have h₁' : (curve q).toAffine.Nonsingular (pointX q (ζ ^ a * u')) (pointY q (ζ ^ a * u')) := by
-    rw [hXzu', hYzu']; exact h₁
-  have h₃' : (curve q).toAffine.Nonsingular (pointX q u') (pointY q u') := by
-    rw [hXu', hYu']; exact h₃
-
-  have haux := muTranslation_aux_MB hyps hdiff hq0 hq hp5 hpp hζ ha1 hap hu'0 hu' hau'
-    hu'le hu'gt h₁' h₂ h₃'
-  have e₁ : (Point.some (pointX q (ζ ^ a * u)) (pointY q (ζ ^ a * u)) h₁ :
-      (curve q).toAffine.Point)
-      = Point.some (pointX q (ζ ^ a * u')) (pointY q (ζ ^ a * u')) h₁' :=
-    point_some_congr_MB hXzu'.symm hYzu'.symm h₁ h₁'
-  have e₃ : (Point.some (pointX q u) (pointY q u) h₃ : (curve q).toAffine.Point)
-      = Point.some (pointX q u') (pointY q u') h₃' :=
-    point_some_congr_MB hXu'.symm hYu'.symm h₃ h₃'
-  rw [e₁, e₃]
-  exact haux
 
 end TateCurve
 
@@ -1355,17 +1131,6 @@ theorem diff_identity_of_region_all (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ
     (fun _ _ hab hnl => symAdd_sum_of_region_of_not_halfLattice hq0 hq hregS1 hab hnl)
     (fun _ _ hab hnl => diff_identity_of_region_of_not_halfLattice hq0 hq hregD1 hab hnl) hp
 
-theorem diffHyp_of_region (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ ^ 2 = q)
-    (hgen : GenericHalfLatticeAddition q τ)
-    (hregS1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') + pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        symSumNum q (pointX q u') (pointX q v'))
-    (hregD1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') - pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v'))) :
-    DiffHyp q :=
-  fun _ _ hp => diff_identity_of_region_all hq0 hq hτ hgen hregS1 hregD1 hp
-
 lemma exists_sqrt_of_isAlgClosed [IsAlgClosed K] (q : K) : ∃ τ : K, τ ^ 2 = q :=
   IsAlgClosed.exists_pow_nat_eq q (n := 2) (by norm_num)
 
@@ -1919,43 +1684,6 @@ theorem diffHyp_of_region_closed (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ ^ 
         -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v'))) :
     DiffHyp q :=
   fun _ _ hp => diff_identity_of_region_closed hq0 hq hτ hregS1 hregD1 hp
-
-theorem symAdd_sum_of_region_isAlgClosed [IsAlgClosed K] (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    (hregS1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') + pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        symSumNum q (pointX q u') (pointX q v'))
-    (hregD1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') - pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v')))
-    (hp : AddParams q u v) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) := by
-  obtain ⟨τ, hτ⟩ := exists_sqrt_of_isAlgClosed (K := K) q
-  exact symAdd_sum_of_region_closed hq0 hq hτ hregS1 hregD1 hp
-
-theorem diff_identity_of_region_isAlgClosed [IsAlgClosed K] (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    (hregS1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') + pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        symSumNum q (pointX q u') (pointX q v'))
-    (hregD1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') - pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v')))
-    (hp : AddParams q u v) :
-    (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) := by
-  obtain ⟨τ, hτ⟩ := exists_sqrt_of_isAlgClosed (K := K) q
-  exact diff_identity_of_region_closed hq0 hq hτ hregS1 hregD1 hp
-
-theorem diffHyp_of_region_isAlgClosed [IsAlgClosed K] (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    (hregS1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') + pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        symSumNum q (pointX q u') (pointX q v'))
-    (hregD1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') - pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v'))) :
-    DiffHyp q := by
-  obtain ⟨τ, hτ⟩ := exists_sqrt_of_isAlgClosed (K := K) q
-  exact diffHyp_of_region_closed hq0 hq hτ hregS1 hregD1
 
 end TateCurve
 

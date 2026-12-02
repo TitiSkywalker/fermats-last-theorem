@@ -42,11 +42,6 @@ def sheafifyTensorIso : (Modules.sheafify X).obj ((ι X).obj L ⊗ (ι X).obj M)
 
 variable {L M}
 
-lemma tensorSections_eq {U : X.Opens} (s : Γ(L, U)) (t : Γ(M, U)) :
-    Modules.tensorSections s t = (sheafifyTensorIso L M).hom.val.app (op U)
-      (((adj X).unit.app ((ι X).obj L ⊗ (ι X).obj M)).app (op U)
-        ((s : L.val.obj (op U)) ⊗ₜ[Γ(X, U)] (t : M.val.obj (op U)))) := rfl
-
 lemma sheafify_map_val_app_unit {P P' : X.PresheafOfModules} (g : P ⟶ P') (V : (X.Opens)ᵒᵖ) (z : P.obj V) :
     (((Modules.sheafify X).map g).val.app V) (((adj X).unit.app P).app V z) =
       ((adj X).unit.app P').app V (g.app V z) := by

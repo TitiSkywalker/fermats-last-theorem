@@ -22,12 +22,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {X T : Scheme.{u}} (π : X ⟶ T) (S : ShortComplex X.Modules)
 
-theorem g_app_eq (U : T.Opens) (m : Γ(S.X₂, π ⁻¹ᵁ U)) :
-    (S.map (Scheme.Modules.pushforward π)).g.app U m = S.g.app (π ⁻¹ᵁ U) m := rfl
-
-theorem f_app_eq (U : T.Opens) (m : Γ(S.X₁, π ⁻¹ᵁ U)) :
-    (S.map (Scheme.Modules.pushforward π)).f.app U m = S.f.app (π ⁻¹ᵁ U) m := rfl
-
 theorem shortExact (hS : S.ShortExact)
     (hsurj : ∀ (U : T.Opens), ∀ y ∈ U, ∃ V : T.Opens, y ∈ V ∧ V ≤ U ∧
       Function.Surjective (S.g.app (π ⁻¹ᵁ V))) :

@@ -14,26 +14,6 @@ variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [Complete
 
 section EngineWiring
 
-theorem eq_zero_of_master_rows {B : ℝ} {c : ℕ → ℕ → K} {q u g : K}
-    (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
-    (hmaster : ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha c w M + specTail c w M + specGamma c M)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M) g) :
-    g = 0 := by
-  have hzero := spec_eq_zero_of_master hB hc hmaster
-  have hfun : (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M) = fun _ => 0 := by
-    funext M
-    have hsum0 : ∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2) = 0 := by
-      refine Finset.sum_eq_zero fun k hk => ?_
-      have hk' := Finset.mem_Icc.mp hk
-      rw [hzero M k hk'.1 hk'.2, zero_mul]
-    rw [hsum0, zero_mul]
-  rw [hfun] at hrepr
-  exact hrepr.unique hasSum_zero
-
 end EngineWiring
 
 section UnitSpectatorFamily
@@ -74,16 +54,6 @@ lemma unitSpectator_ne_one (hq0 : q ≠ 0) (n : ℕ) : unitSpectator q n ≠ 1 :
     have h2 := congrArg (fun z => z - 1) h
     simpa using h2
   exact pow_ne_zero (n + 1) hq0 h1
-
-lemma offLattice_unitSpectator (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (n : ℕ) :
-    OffLattice q (unitSpectator q n) :=
-  offLattice_of_norm_eq_one hq0 hq (norm_unitSpectator hq0 hq n) (unitSpectator_ne_one hq0 n)
-
-lemma addParams_unitSpectator (hq0 : q ≠ 0) {u : K} (hu : 1 < ‖u‖) (hqu : ‖q‖ * ‖u‖ < 1)
-    (n : ℕ) : AddParams q u (unitSpectator q n) := by
-  have hq1 : ‖q‖ < 1 := norm_q_lt_one_of_qshift hu hqu
-  exact addParams_of_norm_one_spectator hq0 hu hqu (norm_unitSpectator hq0 hq1 n)
-    (unitSpectator_ne_one hq0 n)
 
 private lemma pow_succ_ne_of_lt (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {a b : ℕ} (hab : a < b) :
     q ^ (a + 1) ≠ q ^ (b + 1) := by
@@ -171,64 +141,11 @@ noncomputable def spectatorRows (s : ℕ → ℕ → Finset ℤ) (a : ℕ → �
     ℕ → ℕ → K :=
   fun M k => ∑ j ∈ s M k, a M k j * v ^ j
 
-lemma norm_spectatorRows_le {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K} {B : ℝ}
-    (hB : 0 ≤ B) (ha : ∀ M k j, ‖a M k j‖ ≤ B) {v : K} (hv : ‖v‖ = 1) (M k : ℕ) :
-    ‖spectatorRows s a v M k‖ ≤ B :=
-  norm_finsetSum_mul_zpow_le_of_norm_eq_one hv hB (fun j _ => ha M k j)
-
-theorem rows_eval_eq_zero_of_master_at_spectators
-    (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {B : ℝ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (ha : ∀ M k j, ‖a M k j‖ ≤ B)
-    (hmaster : ∀ n : ℕ, ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M,
-          spectatorRows s a (unitSpectator q n) M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha (spectatorRows s a (unitSpectator q n)) w M
-          + specTail (spectatorRows s a (unitSpectator q n)) w M
-          + specGamma (spectatorRows s a (unitSpectator q n)) M) :
-    ∀ M k : ℕ, 1 ≤ k → k ≤ M → ∀ v : K, v ≠ 0 → ∑ j ∈ s M k, a M k j * v ^ j = 0 := by
-  intro M k hk1 hkM
-
-  have hvan : ∀ n : ℕ, ∑ j ∈ s M k, a M k j * (unitSpectator q n) ^ j = 0 := by
-    intro n
-    have hbound : ∀ N k', ‖spectatorRows s a (unitSpectator q n) N k'‖ ≤ B :=
-      fun N k' => norm_spectatorRows_le hB ha (norm_unitSpectator hq0 hq n) N k'
-    exact spec_eq_zero_of_master hB hbound (hmaster n) M k hk1 hkM
-
-  refine laurent_eval_eq_zero_of_infinite_roots
-    (Set.infinite_range_of_injective (unitSpectator_injective hq0 hq)) ?_ ?_
-  · rintro v ⟨n, rfl⟩
-    exact unitSpectator_ne_zero hq0 hq n
-  · rintro v ⟨n, rfl⟩
-    exact hvan n
-
 end SpectatorUpgrade
 
 section ConditionalConclusions
 
 variable {q u v : K}
-
-theorem symAdd_sum_of_rows {B : ℝ} {c : ℕ → ℕ → K}
-    (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
-    (hmaster : ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha c w M + specTail c w M + specGamma c M)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M) (addDefectSum q u v)) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) :=
-  addDefectSum_eq_zero_iff.mp (eq_zero_of_master_rows hB hc hmaster hrepr)
-
-theorem symAdd_prod_of_rows {B : ℝ} {c : ℕ → ℕ → K}
-    (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
-    (hmaster : ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha c w M + specTail c w M + specGamma c M)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M) (addDefectProd q u v)) :
-    pointX q (u * v) * pointX q (u * v⁻¹) * (pointX q u - pointX q v) ^ 2 =
-      symProdNum q (pointX q u) (pointX q v) :=
-  addDefectProd_eq_zero_iff.mp (eq_zero_of_master_rows hB hc hmaster hrepr)
 
 private lemma laurentRows_repr_eq_zero {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
     (hzero : ∀ M k : ℕ, 1 ≤ k → k ≤ M → ∀ v : K, v ≠ 0 →
@@ -244,42 +161,6 @@ private lemma laurentRows_repr_eq_zero {s : ℕ → ℕ → Finset ℤ} {a : ℕ
     have hk' := Finset.mem_Icc.mp hk
     rw [hzero M k hk'.1 hk'.2 v hv0, zero_mul]
   rw [hsum0, zero_mul]
-
-theorem symAdd_sum_of_laurentRows (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {B : ℝ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K} (ha : ∀ M k j, ‖a M k j‖ ≤ B)
-    (hmaster : ∀ n : ℕ, ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M,
-          spectatorRows s a (unitSpectator q n) M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha (spectatorRows s a (unitSpectator q n)) w M
-          + specTail (spectatorRows s a (unitSpectator q n)) w M
-          + specGamma (spectatorRows s a (unitSpectator q n)) M)
-    (hv0 : v ≠ 0)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v ^ j) * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M)
-      (addDefectSum q u v)) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) := by
-  have hzero := rows_eval_eq_zero_of_master_at_spectators hq0 hq hB ha hmaster
-  rw [laurentRows_repr_eq_zero hzero hv0] at hrepr
-  exact addDefectSum_eq_zero_iff.mp (hrepr.unique hasSum_zero)
-
-theorem symAdd_prod_of_laurentRows (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {B : ℝ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K} (ha : ∀ M k j, ‖a M k j‖ ≤ B)
-    (hmaster : ∀ n : ℕ, ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M,
-          spectatorRows s a (unitSpectator q n) M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha (spectatorRows s a (unitSpectator q n)) w M
-          + specTail (spectatorRows s a (unitSpectator q n)) w M
-          + specGamma (spectatorRows s a (unitSpectator q n)) M)
-    (hv0 : v ≠ 0)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v ^ j) * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M)
-      (addDefectProd q u v)) :
-    pointX q (u * v) * pointX q (u * v⁻¹) * (pointX q u - pointX q v) ^ 2 =
-      symProdNum q (pointX q u) (pointX q v) := by
-  have hzero := rows_eval_eq_zero_of_master_at_spectators hq0 hq hB ha hmaster
-  rw [laurentRows_repr_eq_zero hzero hv0] at hrepr
-  exact addDefectProd_eq_zero_iff.mp (hrepr.unique hasSum_zero)
 
 end ConditionalConclusions
 

@@ -426,25 +426,6 @@ private theorem _root_.VCToricA.mem_of_pow_mem {L : Type} [Field L] (A : Valuati
 
 p2m_export "VCToricA" "mem_of_pow_mem"
 
-theorem exists_unit_sq_eq {L : Type} [Field L] [IsAlgClosed L] (A : ValuationSubring L) (u : Aˣ) :
-    ∃ v : Aˣ, ((v : A) : L) ^ 2 = ((u : A) : L) := by
-  obtain ⟨c, hc⟩ := IsAlgClosed.exists_pow_nat_eq ((u : A) : L) two_pos
-  obtain ⟨c', hc'⟩ := IsAlgClosed.exists_pow_nat_eq (((u⁻¹ : Aˣ) : A) : L) two_pos
-  have hcA : c ∈ A := mem_of_pow_mem A two_pos (by rw [hc]; exact (u : A).2)
-  have hc'A : c' ∈ A := mem_of_pow_mem A two_pos (by rw [hc']; exact ((u⁻¹ : Aˣ) : A).2)
-  have hcc' : (c * c') ^ 2 = 1 := by
-    rw [mul_pow, hc, hc', ← Subring.coe_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one]; rfl
-
-  refine ⟨⟨⟨c, hcA⟩, ⟨c' * (c * c'), mul_mem hc'A (mul_mem hcA hc'A)⟩, Subtype.ext ?_, Subtype.ext ?_⟩, hc⟩
-  · push_cast; linear_combination hcc'
-  · push_cast; linear_combination hcc'
-
-theorem xi_succ_pow {L : Type} [Field L] {ℓ : ℕ} (ξ : ℕ → L)
-    (hξ : ∀ k, ξ (k + 1) ^ ℓ = ξ k) (j : ℕ) : ξ (j + 1) ^ ℓ ^ j = ξ 1 := by
-  induction j with
-  | zero => simp
-  | succ j ih => rw [pow_succ', pow_mul, hξ (j + 1), ih]
-
 theorem degree_eq_zero_of_mem_principal {K F : Type} [Field K] [Field F] [Algebra K F]
     [HasPrincipalDivisors K F] {D : Divisor K F} (hD : D ∈ Divisor.principal (K := K) (F := F)) :
     Divisor.degree D = 0 := by
@@ -460,30 +441,6 @@ theorem degree_eq_zero_of_mapDomain_mem_principal {K F : Type} [Field K] [Field 
   have h0 := degree_eq_zero_of_mem_principal h
   rw [degree_eq_sum_of_forall_isRational hrat, Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)] at h0
   rw [degree_eq_sum]; exact h0
-
-theorem not_mem_chart_of_mem_annulus {ιP ιC ιA : Type} {domC : ιC → Set ιP} {domA : ιA → Set ιP}
-    (hcover : ∀ P : ιP, (∃ i, P ∈ domC i ∧ (∀ j, P ∈ domC j → j = i) ∧ ∀ e, P ∉ domA e) ∨
-      (∃ e, P ∈ domA e ∧ (∀ e', P ∈ domA e' → e' = e) ∧ ∀ i, P ∉ domC i))
-    {P : ιP} {e : ιA} (hP : P ∈ domA e) : ∀ i, P ∉ domC i := by
-  rcases hcover P with ⟨i, -, -, h⟩ | ⟨e', -, -, h⟩
-  · exact absurd hP (h e)
-  · exact h
-
-theorem annulus_eq_of_mem {ιP ιC ιA : Type} {domC : ιC → Set ιP} {domA : ιA → Set ιP}
-    (hcover : ∀ P : ιP, (∃ i, P ∈ domC i ∧ (∀ j, P ∈ domC j → j = i) ∧ ∀ e, P ∉ domA e) ∨
-      (∃ e, P ∈ domA e ∧ (∀ e', P ∈ domA e' → e' = e) ∧ ∀ i, P ∉ domC i))
-    {P : ιP} {e e' : ιA} (hP : P ∈ domA e) (hP' : P ∈ domA e') : e' = e := by
-  rcases hcover P with ⟨i, -, -, h⟩ | ⟨e₀, -, h, -⟩
-  · exact absurd hP (h e)
-  · rw [h e hP, h e' hP']
-
-theorem chart_eq_of_mem {ιP ιC ιA : Type} {domC : ιC → Set ιP} {domA : ιA → Set ιP}
-    (hcover : ∀ P : ιP, (∃ i, P ∈ domC i ∧ (∀ j, P ∈ domC j → j = i) ∧ ∀ e, P ∉ domA e) ∨
-      (∃ e, P ∈ domA e ∧ (∀ e', P ∈ domA e' → e' = e) ∧ ∀ i, P ∉ domC i))
-    {P : ιP} {i j : ιC} (hP : P ∈ domC i) (hP' : P ∈ domC j) : j = i := by
-  rcases hcover P with ⟨i₀, -, h, -⟩ | ⟨e, -, -, h⟩
-  · rw [h i hP, h j hP']
-  · exact absurd hP (h i)
 
 end VCToricA
 

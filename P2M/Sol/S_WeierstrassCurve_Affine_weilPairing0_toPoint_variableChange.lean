@@ -251,8 +251,6 @@ theorem ψ_some {x y : K} (h : (W⁄K).Nonsingular x y) :
       ψ W cv (Point.some x y h) = (Point.some (vcXInv cv x) (vcYInv cv x y) h' : ((cv • W)⁄K).Point) :=
   ⟨(nonsingular_variableChange_iff (vcXInv cv x) (vcYInv cv x y)).mpr (by rwa [vcX_vcXInv, vcY_vcYInv]), rfl⟩
 
-theorem ψ_add (P Q : (W⁄K).Point) : ψ W cv (P + Q) = ψ W cv P + ψ W cv Q := (ψE W cv).map_add P Q
-
 theorem ψ_zsmul (n : ℤ) (P : (W⁄K).Point) : ψ W cv (n • P) = n • ψ W cv P := map_zsmul (ψE W cv) n P
 
 theorem ψ_injective : Function.Injective (ψ W cv) := (ψE W cv).injective
@@ -262,9 +260,6 @@ theorem ψ_bijective : Function.Bijective (ψ W cv) := (ψE W cv).bijective
 theorem ψ_ne_zero {P : (W⁄K).Point} (hP : P ≠ 0) : ψ W cv P ≠ 0 := by
   intro h
   exact hP ((ψE W cv).injective (by rw [ψE_apply, h, ψE_apply, ψ_zero]))
-
-theorem ψ_eq_zero_iff {P : (W⁄K).Point} : ψ W cv P = 0 ↔ P = 0 :=
-  ⟨fun h => by_contra fun hP => ψ_ne_zero W cv hP h, fun h => by rw [h, ψ_zero]⟩
 
 omit [DecidableEq K] in
 theorem mk_C_C (V : WeierstrassCurve K) (c : K) :

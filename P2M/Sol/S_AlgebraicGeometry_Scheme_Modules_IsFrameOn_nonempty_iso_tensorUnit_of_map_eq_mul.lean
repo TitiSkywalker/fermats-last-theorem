@@ -30,19 +30,8 @@ theorem res_res (M : X.Modules) {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V
   change (M.presheaf.map (homOfLE h₂₁).op ≫ M.presheaf.map (homOfLE h₃₂).op) y = _
   rw [← Functor.map_comp]; rfl
 
-theorem rO_rO {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (g : Γ(X, V₁)) :
-    rO h₃₂ (rO h₂₁ g) = rO (h₃₂.trans h₂₁) g := by
-  change (X.presheaf.map (homOfLE h₂₁).op ≫ X.presheaf.map (homOfLE h₃₂).op) g = _
-  rw [← Functor.map_comp]; rfl
-
 theorem res_smul (M : X.Modules) {V W : X.Opens} (h : W ≤ V) (g : Γ(X, V)) (y : Γ(M, V)) :
     res M h (g • y) = rO h g • res M h y := M.map_smul (homOfLE h) g y
-
-theorem map_le_refl (M : X.Modules) {V : X.Opens} (y : Γ(M, V)) :
-    M.presheaf.map (homOfLE (le_refl V)).op y = y := by
-  rw [Subsingleton.elim (homOfLE (le_refl V)) (𝟙 V), op_id, M.presheaf.map_id]; rfl
-
-theorem res_irrel (M : X.Modules) {V W : X.Opens} (h h' : W ≤ V) (y : Γ(M, V)) : res M h y = res M h' y := rfl
 
 set_option maxHeartbeats 1600000 in
 set_option maxHeartbeats 1600000 in
@@ -93,46 +82,6 @@ theorem iSup_U2 (U V : X.Opens) : iSup (U2 U V) = U ⊔ V := by
   apply le_antisymm
   · exact iSup_le fun b => by cases b <;> simp [U2]
   · exact sup_le (le_iSup (U2 U V) false) (le_iSup (U2 U V) true)
-
-theorem res_tensorSections_eq_mul_smul {L L' : X.Modules} {U V : X.Opens}
-    (sU : Γ(L, U)) (sV : Γ(L, V)) (sU' : Γ(L', U)) (sV' : Γ(L', V)) (t t' : Γ(X, U ⊓ V))
-    (ht : res L inf_le_left sU = t • res L inf_le_right sV)
-    (ht' : res L' inf_le_left sU' = t' • res L' inf_le_right sV') :
-    res (L ⊗ L') (inf_le_left : U ⊓ V ≤ U) (tensorSections sU sU') =
-      (t * t') • res (L ⊗ L') (inf_le_right : U ⊓ V ≤ V) (tensorSections sV sV') := by
-  change (L ⊗ L').presheaf.map (homOfLE inf_le_left).op (tensorSections sU sU') =
-    (t * t') • (L ⊗ L').presheaf.map (homOfLE inf_le_right).op (tensorSections sV sV')
-  rw [map_homOfLE_tensorSections, map_homOfLE_tensorSections]
-  change tensorSections (res L inf_le_left sU) (res L' inf_le_left sU') =
-    (t * t') • tensorSections (res L inf_le_right sV) (res L' inf_le_right sV')
-  rw [ht, ht', tensorSections_smul_left, tensorSections_smul_right, smul_smul]
-
-theorem exists_units_of_nonempty_iso_unit {L : X.Modules} {U V : X.Opens}
-    {sU : Γ(L, U)} {sV : Γ(L, V)} (hsU : IsFrameOn sU U) (hsV : IsFrameOn sV V) (t : Γ(X, U ⊓ V))
-    (ht : res L inf_le_left sU = t • res L inf_le_right sV) (e : L ≅ 𝟙_ X.Modules) :
-    ∃ (a : Γ(X, U)) (b : Γ(X, V)), IsUnit a ∧ IsUnit b ∧
-      rO (inf_le_left : U ⊓ V ≤ U) a = t * rO (inf_le_right : U ⊓ V ≤ V) b := by
-  have hs : IsFrameOn (e.inv.app ⊤ (unitSection ⊤)) ⊤ :=
-    (isFrameOn_unitSection (X := X) (U := ⊤) ⊤).map_iso e.symm
-  set s : Γ(L, ⊤) := e.inv.app ⊤ (unitSection ⊤)
-  have hsU0 : IsFrameOn (res L (le_top : U ≤ ⊤) s) U := (hs.map (homOfLE le_top)).mono le_top
-  have hsV0 : IsFrameOn (res L (le_top : V ≤ ⊤) s) V := (hs.map (homOfLE le_top)).mono le_top
-  obtain ⟨a, ha, hsa⟩ := IsFrameOn.exists_isUnit_smul_eq hsU0 hsU (le_refl U) (le_refl U)
-  obtain ⟨b, hb, hsb⟩ := IsFrameOn.exists_isUnit_smul_eq hsV0 hsV (le_refl V) (le_refl V)
-  refine ⟨a, b, ha, hb, ?_⟩
-
-  have hsa' : rO (inf_le_left : U ⊓ V ≤ U) a • res L (le_top : U ⊓ V ≤ ⊤) s = res L inf_le_left sU := by
-    have := congrArg (res L (inf_le_left : U ⊓ V ≤ U)) hsa
-    rw [res_smul, res_res, res_res, res_res] at this
-    exact this
-  have hsb' : rO (inf_le_right : U ⊓ V ≤ V) b • res L (le_top : U ⊓ V ≤ ⊤) s = res L inf_le_right sV := by
-    have := congrArg (res L (inf_le_right : U ⊓ V ≤ V)) hsb
-    rw [res_smul, res_res, res_res, res_res] at this
-    exact this
-
-  apply (hs (le_top : U ⊓ V ≤ ⊤) le_top).1
-  change rO inf_le_left a • res L le_top s = (t * rO inf_le_right b) • res L le_top s
-  rw [hsa', mul_smul, hsb', ht]
 
 theorem nonempty_iso_unit_of_units {L : X.Modules} {U V : X.Opens} (hUV : U ⊔ V = ⊤)
     {sU : Γ(L, U)} {sV : Γ(L, V)} (hsU : IsFrameOn sU U) (hsV : IsFrameOn sV V) (t : Γ(X, U ⊓ V))
@@ -191,77 +140,6 @@ theorem nonempty_iso_unit_of_units {L : X.Modules} {U V : X.Opens} (hUV : U ⊔ 
     have := IsFrameOn.of_iSup (U2 U V) (fun i => by cases i; exacts [hxU, hxV])
     rwa [iSup_U2, hUV] at this
   exact nonempty_iso_unit_of_isFrameOn_top _ hxtop
-
-theorem nonempty_iso_of_same_transition {L L' : X.Modules} {U V : X.Opens} (hUV : U ⊔ V = ⊤)
-    {sU : Γ(L, U)} {sV : Γ(L, V)} (hsU : IsFrameOn sU U) (hsV : IsFrameOn sV V)
-    {sU' : Γ(L', U)} {sV' : Γ(L', V)} (hsU' : IsFrameOn sU' U) (hsV' : IsFrameOn sV' V)
-    (t : Γ(X, U ⊓ V))
-    (ht : res L inf_le_left sU = t • res L inf_le_right sV)
-    (ht' : res L' inf_le_left sU' = t • res L' inf_le_right sV') :
-    Nonempty (L ≅ L') := by
-  classical
-
-  have hsVW : IsFrameOn (res L (inf_le_right : U ⊓ V ≤ V) sV) (U ⊓ V) := (hsV.map (homOfLE inf_le_right)).mono inf_le_right
-  have hsUW : IsFrameOn (res L (inf_le_left : U ⊓ V ≤ U) sU) (U ⊓ V) := (hsU.map (homOfLE inf_le_left)).mono inf_le_left
-
-  have htu : IsUnit t := by
-    obtain ⟨w, hw, hws⟩ := IsFrameOn.exists_isUnit_smul_eq hsVW hsUW (le_refl _) (le_refl _)
-    have : w = t := by
-      apply (hsVW (le_refl _) (le_refl _)).1
-      change w • L.presheaf.map (homOfLE (le_refl _)).op (res L inf_le_right sV) =
-        t • L.presheaf.map (homOfLE (le_refl _)).op (res L inf_le_right sV)
-      rw [hws, map_le_refl, map_le_refl]
-      exact ht
-    rw [← this]; exact hw
-
-  obtain ⟨θU, hθU, -⟩ := IsFrameOn.existsUnique_ihomEval_eq hsU sU'
-  obtain ⟨θV, hθV, -⟩ := IsFrameOn.existsUnique_ihomEval_eq hsV sV'
-  let H : X.Modules := (ihom L).obj L'
-
-  have hU' : ihomEval L L' (U ⊓ V) (res L inf_le_right sV) (res H (inf_le_left : U ⊓ V ≤ U) θU) =
-      res L' inf_le_right sV' := by
-    have h1 : ihomEval L L' (U ⊓ V) (res L inf_le_left sU) (res H (inf_le_left : U ⊓ V ≤ U) θU) =
-        res L' inf_le_left sU' := by
-      rw [← hθU]; exact (map_ihomEval (M := L) (N := L') (homOfLE inf_le_left) sU θU).symm
-    rw [ht, ht', ihomEval_smul_left] at h1
-    exact (htu.smul_left_cancel).mp h1
-  have hV' : ihomEval L L' (U ⊓ V) (res L inf_le_right sV) (res H (inf_le_right : U ⊓ V ≤ V) θV) =
-      res L' inf_le_right sV' := by
-    rw [← hθV]; exact (map_ihomEval (M := L) (N := L') (homOfLE inf_le_right) sV θV).symm
-  have hagree : res H (inf_le_left : U ⊓ V ≤ U) θU = res H (inf_le_right : U ⊓ V ≤ V) θV :=
-    (IsFrameOn.existsUnique_ihomEval_eq hsVW (res L' inf_le_right sV')).unique hU' hV'
-
-  let FH : TopCat.Sheaf Ab X.carrier := ⟨H.presheaf, H.isSheaf⟩
-  let sf : ∀ i : Bool, FH.1.obj (op (U2 U V i)) := fun i => match i with
-    | false => θU
-    | true => θV
-  have hcomp : TopCat.Presheaf.IsCompatible FH.1 (U2 U V) sf := by
-    intro i j
-    cases i <;> cases j
-    · rfl
-    · exact hagree
-    · change res H (inf_le_left : V ⊓ U ≤ V) θV = res H (inf_le_right : V ⊓ U ≤ U) θU
-      have hVU : V ⊓ U ≤ U ⊓ V := le_of_eq (inf_comm V U)
-      rw [show res H (inf_le_left : V ⊓ U ≤ V) θV = res H hVU (res H inf_le_right θV) from (res_res H _ _ _).symm,
-        show res H (inf_le_right : V ⊓ U ≤ U) θU = res H hVU (res H inf_le_left θU) from (res_res H _ _ _).symm,
-        hagree]
-    · rfl
-  have hcov : (⊤ : X.Opens) ≤ iSup (U2 U V) := by rw [iSup_U2, hUV]
-  obtain ⟨Θ, hΘ, -⟩ := FH.existsUnique_gluing' (U2 U V) ⊤ (fun i => homOfLE le_top) hcov sf hcomp
-  let μ : L ⟶ L' := ihomGlobalSectionsEquiv L L' Θ
-  have hμU : μ.app U sU = sU' := by
-    rw [ihomGlobalSectionsEquiv_app_apply]
-    have : H.presheaf.map (homOfLE le_top).op Θ = θU := hΘ false
-    rw [this]; exact hθU
-  have hμV : μ.app V sV = sV' := by
-    rw [ihomGlobalSectionsEquiv_app_apply]
-    have : H.presheaf.map (homOfLE le_top).op Θ = θV := hΘ true
-    rw [this]; exact hθV
-  haveI : IsIso μ := isIso_of_isFrameOn_of_iSup_eq_top μ (U2 U V) (by rw [iSup_U2, hUV])
-    (fun i => match i with | false => sU | true => sV) (fun i => match i with | false => sU' | true => sV')
-    (fun i => by cases i; exacts [hsU, hsV]) (fun i => by cases i; exacts [hsU', hsV'])
-    (fun i => by cases i; exacts [hμU, hμV])
-  exact ⟨asIso μ⟩
 
 end TwoChartCocycle
 

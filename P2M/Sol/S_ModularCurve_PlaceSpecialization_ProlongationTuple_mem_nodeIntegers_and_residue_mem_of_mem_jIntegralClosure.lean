@@ -30,10 +30,6 @@ def inclHom (S : Subring (LaurentSeries L)) (F : IntermediateField L (LaurentSer
   map_zero' := Subtype.ext (Subtype.ext rfl)
   map_add' _ _ := Subtype.ext (Subtype.ext rfl)
 
-theorem coe_coe_inclHom (S : Subring (LaurentSeries L)) (F : IntermediateField L (LaurentSeries L))
-    (O : ValuationSubring F) (hSO : ∀ s : LaurentSeries L, s ∈ S → ∃ hF : s ∈ F, (⟨s, hF⟩ : F) ∈ O) (s : S) :
-    (((inclHom S F O hSO s : O) : F) : LaurentSeries L) = (s : LaurentSeries L) := rfl
-
 theorem exists_monic_eval_eq_zero (S : Subring (LaurentSeries L)) (F : IntermediateField L (LaurentSeries L))
     (O : ValuationSubring F) (hSO : ∀ s : LaurentSeries L, s ∈ S → ∃ hF : s ∈ F, (⟨s, hF⟩ : F) ∈ O)
     (t : F) (ht : IsIntegral S (t : LaurentSeries L)) :

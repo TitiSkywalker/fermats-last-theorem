@@ -30,9 +30,6 @@ def lowSub (i : σ) (N : ℕ) : Submodule R (MvPowerSeries σ R) where
     intro a φ hφ m hm
     rw [map_smul, hφ m hm, smul_zero]
 
-theorem mem_lowSub {i : σ} {N : ℕ} {φ : MvPowerSeries σ R} :
-    φ ∈ lowSub i N ↔ ∀ m : σ →₀ ℕ, N ≤ m i → coeff m φ = 0 := Iff.rfl
-
 theorem C_mul_mem {i : σ} {N : ℕ} {φ : MvPowerSeries σ R} (a : R) (h : φ ∈ lowSub i N) :
     C a * φ ∈ lowSub i N := by
   rw [← smul_eq_C_mul]
@@ -118,10 +115,6 @@ def highL (i : σ) (N : ℕ) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R w
   map_smul' a φ := by
     refine MvPowerSeries.ext fun m => ?_
     rw [RingHom.id_apply, map_smul, coeff_high, coeff_high, map_smul]
-
-theorem lowL_apply (i : σ) (N : ℕ) (φ : MvPowerSeries σ R) : lowL i N φ = low i N φ := rfl
-
-theorem highL_apply (i : σ) (N : ℕ) (φ : MvPowerSeries σ R) : highL i N φ = high i N φ := rfl
 
 def stepL (i : σ) (N : ℕ) (c : R) : MvPowerSeries σ R →ₗ[R] MvPowerSeries σ R :=
   -(LinearMap.mulLeft R (C c * X i) ∘ₗ highL i N)

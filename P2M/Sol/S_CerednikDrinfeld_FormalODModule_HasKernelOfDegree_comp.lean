@@ -18,8 +18,6 @@ namespace KerDegComp
 
 variable {B : Type} [CommRing B]
 
-theorem comp_apply (ψ φ : Series B) (i : Fin 2) : (ψ.comp φ) i = MvPowerSeries.subst φ (ψ i) := rfl
-
 theorem subst_mem_span_comp {ψ φ : Series B} (hφ0 : ∀ i, MvPowerSeries.constantCoeff (φ i) = 0)
     {c : MvPowerSeries (Fin 2) B} (hc : c ∈ Ideal.span (Set.range ψ)) :
     MvPowerSeries.subst φ c ∈ Ideal.span (Set.range (ψ.comp φ)) := by

@@ -27,11 +27,6 @@ theorem ΓSpecIso_inv_hom_apply (R : Type) [CommRing R] (r : R) :
   change ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).hom).hom r = r
   rw [Iso.inv_hom_id]; rfl
 
-theorem ΓSpecIso_hom_inv_apply (R : Type) [CommRing R] (r : Γ(Spec (CommRingCat.of R), ⊤)) :
-    (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom r) = r := by
-  change ((Scheme.ΓSpecIso (CommRingCat.of R)).hom ≫ (Scheme.ΓSpecIso (CommRingCat.of R)).inv).hom r = r
-  rw [Iso.hom_inv_id]; rfl
-
 theorem ΓSpecIso_nat_apply {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (r : Γ(Spec (CommRingCat.of R), ⊤)) :
     (Scheme.ΓSpecIso (CommRingCat.of S)).hom.hom ((Spec.map (CommRingCat.ofHom f)).appTop.hom r) =
       f ((Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom r) := by

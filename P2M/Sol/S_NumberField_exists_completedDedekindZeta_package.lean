@@ -360,13 +360,6 @@ noncomputable def gapsw80_t1_completedDedekindZeta
     * Gammaℂ s ^ nrComplexPlaces K
     * dedekindZeta K s
 
-def gapsw80_t1_DedekindCompletedFE : Prop :=
-  ∀ (K : Type) [Field K] [NumberField K],
-    ∃ Λ : ℂ → ℂ,
-      DifferentiableOn ℂ Λ {(0 : ℂ), 1}ᶜ ∧
-      (∀ s : ℂ, 1 < s.re → Λ s = gapsw80_t1_completedDedekindZeta K s) ∧
-      (∀ s : ℂ, Λ (1 - s) = Λ s)
-
 end FLT.Gapsw80T1OdlyzkoFoundationAtomDecomposition
 
 end
@@ -5881,53 +5874,6 @@ theorem gapsw80_t10_completedDedekindZeta_eq_T1 {s : ℂ} (hs : 1 < s.re) :
     gapsw80_t1_completedDedekindZeta, gapsw80_t10_discrCoercion,
     gapsw80_t9_gammaFactor]
   ring
-
-noncomputable def gapsw80_t10_Lambda (s : ℂ) : ℂ :=
-  if s = 0 ∨ s = 1 then gapsw80_t9_completedDedekindZeta K 2
-  else gapsw80_t9_completedDedekindZeta K s
-
-theorem gapsw80_t10_Lambda_eqOn :
-    Set.EqOn (gapsw80_t10_Lambda K) (gapsw80_t9_completedDedekindZeta K)
-      {(0 : ℂ), 1}ᶜ := by
-  intro s hs
-  simp only [Set.mem_compl_iff, Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hs
-  exact if_neg (not_or.mpr hs)
-
-theorem gapsw80_t10_Lambda_differentiableOn :
-    DifferentiableOn ℂ (gapsw80_t10_Lambda K) {(0 : ℂ), 1}ᶜ :=
-  (gapsw80_t9_differentiableOn_completedDedekindZeta K).congr
-    (gapsw80_t10_Lambda_eqOn K)
-
-theorem gapsw80_t10_Lambda_eq_T1 {s : ℂ} (hs : 1 < s.re) :
-    gapsw80_t10_Lambda K s = gapsw80_t1_completedDedekindZeta K s := by
-  have hs0 : s ≠ 0 := fun h => by rw [h] at hs; norm_num at hs
-  have hs1 : s ≠ 1 := fun h => by rw [h] at hs; norm_num at hs
-  rw [gapsw80_t10_Lambda, if_neg (not_or.mpr ⟨hs0, hs1⟩)]
-  exact gapsw80_t10_completedDedekindZeta_eq_T1 K hs
-
-theorem gapsw80_t10_Lambda_FE (s : ℂ) :
-    gapsw80_t10_Lambda K (1 - s) = gapsw80_t10_Lambda K s := by
-  unfold gapsw80_t10_Lambda
-  by_cases h : s = 0 ∨ s = 1
-  · have h' : (1 - s) = 0 ∨ (1 - s) = 1 := by
-      rcases h with h0 | h1
-      · exact Or.inr (by rw [h0]; ring)
-      · exact Or.inl (by rw [h1]; ring)
-    rw [if_pos h', if_pos h]
-  · rw [not_or] at h
-    have h' : ¬((1 - s) = 0 ∨ (1 - s) = 1) := by
-      rw [not_or]
-      exact ⟨fun hc => h.2 (sub_eq_zero.mp hc).symm, fun hc => h.1 (sub_eq_self.mp hc)⟩
-    rw [if_neg h', if_neg (not_or.mpr h)]
-    exact gapsw80_t9_completedDedekindZeta_FE K h.1 h.2
-
-theorem gapsw80_t10_A1_closed :
-    FLT.Gapsw80T1OdlyzkoFoundationAtomDecomposition.gapsw80_t1_DedekindCompletedFE := by
-  intro K
-  exact ⟨gapsw80_t10_Lambda K,
-    gapsw80_t10_Lambda_differentiableOn K,
-    fun s hs => gapsw80_t10_Lambda_eq_T1 K hs,
-    gapsw80_t10_Lambda_FE K⟩
 
 end FLT.Gapsw80T10DedekindZetaBridgeA1Discharge
 p2m_reactivate "P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT.Gapsw80T3IdealLatticeThetaTransformation P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT.Gapsw80T4MultiVarIdealThetaTransformation P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT.Gapsw80T5HeckeThetaKernel P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT.Gapsw80T6TraceDualBridge P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT.Gapsw80T8MellinGammaPartialZeta P2MW.S_NumberField_exists_completedDedekindZeta_package.FLT.Gapsw80T10DedekindZetaBridgeA1Discharge"

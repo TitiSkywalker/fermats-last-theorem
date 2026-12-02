@@ -23,11 +23,6 @@ section RepChange
 
 variable {Γ : Type*} [Group Γ] (S : Subgroup Γ) {V : Type*} [AddCommGroup V]
 
-theorem cls_mul (g γ : Γ) : cls S (g * γ) = Quotient.map' (· * γ)
-    (fun a b h => by
-      rw [QuotientGroup.rightRel_apply] at h ⊢
-      simpa [mul_assoc] using h) (cls S g) := rfl
-
 theorem rep_mul_mul_inv_mem (t : Quotient (QuotientGroup.rightRel S) → Γ) (ht : ∀ c, cls S (t c) = c)
     (c : Quotient (QuotientGroup.rightRel S)) (γ : Γ) :
     t c * γ * (t (cls S (t c * γ)))⁻¹ ∈ S := by

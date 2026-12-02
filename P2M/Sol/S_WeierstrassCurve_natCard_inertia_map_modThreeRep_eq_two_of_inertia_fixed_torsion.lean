@@ -231,25 +231,6 @@ theorem rho_eq_one_of_r_eq_one (hΔ : W.Δ ≠ 0) {σ : Γℚ} (h : r W σ = 1) 
   rw [rho_coe, h]
   exact LinearMap.toMatrix_id (basisV W hΔ)
 
-theorem continuous_rho (hΔ : W.Δ ≠ 0) : Continuous (rho W hΔ) := by
-  haveI := isElliptic_map W hΔ
-  obtain ⟨L, hL, h1⟩ :=
-    WeierstrassCurve.galoisRepModuleEnd_factorsThroughFiniteLevel (W.map (Int.castRingHom ℚ)) 3
-  haveI := hL
-
-  have hle : L.fixingSubgroup ≤ (rho W hΔ).ker := fun τ hτ =>
-    (MonoidHom.mem_ker).mpr
-      (rho_eq_one_of_r_eq_one W hΔ (h1 τ ((IntermediateField.mem_fixingSubgroup_iff L τ).mp hτ)))
-  have hker : IsOpen ((rho W hΔ).ker : Set Γℚ) :=
-    Subgroup.isOpen_mono hle L.fixingSubgroup_isOpen
-
-  refine continuous_of_continuousAt_one (rho W hΔ) ?_
-  have hev : (rho W hΔ : Γℚ → Matrix.GeneralLinearGroup (Fin 2) (ZMod 3)) =ᶠ[nhds 1] fun _ => 1 :=
-    Filter.eventuallyEq_of_mem (hker.mem_nhds (rho W hΔ).ker.one_mem)
-      (fun τ hτ => (MonoidHom.mem_ker).mp hτ)
-  rw [ContinuousAt, Filter.tendsto_congr' hev, map_one]
-  exact tendsto_const_nhds
-
 theorem det_r_eq (hΔ : W.Δ ≠ 0) (σ : Γℚ) :
     (LinearMap.det (r W σ) : ZMod 3) = ((modThreeCyclotomicChar σ : (ZMod 3)ˣ) : ZMod 3) := by
   haveI := isElliptic_map W hΔ

@@ -50,11 +50,7 @@ noncomputable def toRange : B →ₐ[R] bcRange B R₁ :=
   ((bcMap B R₁).rangeRestrict.restrictScalars R).comp
     (Algebra.TensorProduct.includeRight : B →ₐ[R] R₁ ⊗[R] B)
 
-theorem coe_toRange (b : B) : ((toRange B R₁ b : bcRange B R₁) : R₁ ⊗[R] H) = (1 : R₁) ⊗ₜ[R] (b : H) := rfl
-
 noncomputable scoped instance algebraRange : Algebra B (bcRange B R₁) := (toRange B R₁).toRingHom.toAlgebra
-
-theorem algebraMap_range_apply (b : B) : algebraMap B (bcRange B R₁) b = toRange B R₁ b := rfl
 
 theorem coe_algebraMap_range (b : B) :
     ((algebraMap B (bcRange B R₁) b : bcRange B R₁) : R₁ ⊗[R] H) = (1 : R₁) ⊗ₜ[R] (b : H) := rfl

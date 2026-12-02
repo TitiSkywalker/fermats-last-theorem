@@ -36,22 +36,6 @@ theorem specMap_algEquiv_comp {F : Type} [Field F] [Algebra k F] (τ : F ≃ₐ[
   congr 2
   exact (τ : F →ₐ[k] F).comp_algebraMap
 
-theorem specMap_algEquiv_symm_comp {F : Type} [Field F] [Algebra k F] (τ : F ≃ₐ[k] F) :
-    Spec.map (CommRingCat.ofHom ((τ : F →ₐ[k] F) : F →+* F)) ≫
-      Spec.map (CommRingCat.ofHom ((τ.symm : F →ₐ[k] F) : F →+* F)) = 𝟙 _ := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← Spec.map_id, ← CommRingCat.ofHom_id]
-  congr 2
-  ext x
-  exact τ.apply_symm_apply x
-
-theorem specMap_algEquiv_symm_comp' {F : Type} [Field F] [Algebra k F] (τ : F ≃ₐ[k] F) :
-    Spec.map (CommRingCat.ofHom ((τ.symm : F →ₐ[k] F) : F →+* F)) ≫
-      Spec.map (CommRingCat.ofHom ((τ : F →ₐ[k] F) : F →+* F)) = 𝟙 _ := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← Spec.map_id, ← CommRingCat.ofHom_id]
-  congr 2
-  ext x
-  exact τ.symm_apply_apply x
-
 end LiftTwistAux
 
 namespace LiftTwistAux

@@ -86,14 +86,6 @@ def prod {C : Type*} [Semiring C] [Algebra S C] [TopologicalSpace C] (f : A →S
   __ := f.toSemialgHom.prod g.toSemialgHom
   continuous_toFun := f.continuous_toFun.prodMk g.continuous_toFun
 
-variable {φ A B} in
-
-def prodMap {C D : Type*} [Semiring C] [Semiring D] [Algebra S C] [Algebra S D]
-    [TopologicalSpace C] [TopologicalSpace D] [Algebra R B] (f : A →SA[φ] C) (g : B →SA[φ] D) :
-    A × B →SA[φ] C × D where
-  __ := SemialgHom.prodMap f g
-  continuous_toFun := Continuous.prodMap f.continuous_toFun g.continuous_toFun
-
 end ContinuousSemialgHom
 
 section
@@ -316,33 +308,8 @@ class Pi.FiberwiseSMul {α β : Type*} (f : α → β) (R : β → Type*) (M : �
   map_smul (f R M) (r : (b : β) → R b) (x : (a : α) → M a) (b : β) (σ : {a // f a = b}) :
     (r • x) σ = r b • x σ
 
-def LinearEquiv.piScalarPiCongrFiberwise {α : Type*} {β : Type*} {R : β → Type*} {γ₁ : α → Type*}
-    {γ₂ : β → Type*} {f : α → β} [(b : β) → Semiring (R b)] [(a : α) → AddCommMonoid (γ₁ a)]
-    [(b : β) → AddCommMonoid (γ₂ b)] [(b : β) → (a : { a : α // f a = b }) → Module (R b) (γ₁ a)]
-    [(b : β) → Module (R b) (γ₂ b)] [Module (∀ b, R b) (∀ a, γ₁ a)] [Pi.FiberwiseSMul f R γ₁]
-    (e : (b : β) → ((σ : { a : α // f a = b }) → γ₁ σ.1) ≃ₗ[R b] γ₂ b) :
-    ((a : α) → γ₁ a) ≃ₗ[∀ b, R b] ((b : β) → γ₂ b) where
-  __ := Equiv.piCongrFiberwise fun b => (e b).toEquiv
-  map_add' _ _ := by funext; simp [← Pi.add_def]
-  map_smul' r x := by funext; simp [← (e _).map_smul, Pi.FiberwiseSMul.map_smul, Pi.smul_def]
-
-def LinearEquiv.piScalarPiComm {α β : Type*} (R : α → Type*) (φ : α → β → Type*)
-    [∀ a, Semiring (R a)] [∀ a b, AddCommMonoid (φ a b)] [∀ a b, Module (R a) (φ a b)] :
-    ((a : α) → (b : β) → φ a b) ≃ₗ[∀ a, R a] ((b : β) → (a : α) → φ a b) where
-  __ := Equiv.piComm φ
-  map_add' _ _ := rfl
-  map_smul' _ _ := rfl
-
 class Prod.IsProdSMul (R S M N : Type*) [SMul R M] [SMul S N] [SMul (R × S) (M × N)] : Prop where
   map_smul (x : R × S) (y : M × N)  : x • y = (x.1 • y.1, x.2 • y.2)
-
-theorem Prod.IsProdSMul.smul_fst {R S M N : Type*} [SMul R M] [SMul S N] [SMul (R × S) (M × N)]
-    [Prod.IsProdSMul R S M N] (x : R × S) (y : M × N) : (x • y).1 = x.1 • y.1 := by
-  rw [Prod.IsProdSMul.map_smul x y]
-
-theorem Prod.IsProdSMul.smul_snd {R S M N : Type*} [SMul R M] [SMul S N] [SMul (R × S) (M × N)]
-    [Prod.IsProdSMul R S M N] (x : R × S) (y : M × N) : (x • y).2 = x.2 • y.2 := by
-  rw [Prod.IsProdSMul.map_smul x y]
 
 open scoped RestrictedProduct in
 
@@ -360,9 +327,6 @@ namespace IsDedekindDomain.FiniteAdeleRing
 
 variable (R K : Type*) [CommRing R] [Field K] [IsDedekindDomain R] [Algebra R K]
   [IsFractionRing R K]
-
-noncomputable abbrev integralAdeles : Subring (FiniteAdeleRing R K) :=
-  RestrictedProduct.structureSubring _ _ _
 
 variable {R K}
 
@@ -716,14 +680,5 @@ instance [FiniteDimensional K L] : IsModuleTopology 𝔸ᶠ[A, K] 𝔸ᶠ[B, L] 
   IsModuleTopology.iso (FiniteAdeleRing.restrictedProduct_pi_equiv A K L B)
 
 end moduleTopology
-
-noncomputable def baseChangeAdeleContinuousAlgEquiv [FiniteDimensional K L] :
-    L ⊗[K] 𝔸ᶠ[A, K] ≃A[𝔸ᶠ[A, K]] 𝔸ᶠ[B, L] :=
-  IsModuleTopology.continuousAlgEquivOfAlgEquiv <| baseChangeAdeleAlgEquiv A K L B
-
-noncomputable def baseChangeContinuousAlgEquiv [FiniteDimensional K L] :
-    L ⊗[K] 𝔸ᶠ[A, K] ≃A[L] 𝔸ᶠ[B, L] where
-  __ := FiniteAdeleRing.baseChangeAlgEquiv A K L B
-  __ := FiniteAdeleRing.baseChangeAdeleContinuousAlgEquiv A K L B
 
 end IsDedekindDomain.FiniteAdeleRing

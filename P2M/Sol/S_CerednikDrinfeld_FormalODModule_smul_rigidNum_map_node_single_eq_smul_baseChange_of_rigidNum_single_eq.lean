@@ -33,10 +33,6 @@ open CerednikDrinfeld CerednikDrinfeld.GradedCartierModuleData MvFormalGroup MvF
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem nsmul_nMk {B : Type} [CommRing B] {j : Zp2 p →+* B} (D : GradedCartierModuleData p B j)
-    (k : ℕ) (m m' : D.M) : k • D.nMk (m, m') = D.nMk (k • m, k • m') := by
-  rw [← map_nsmul]; rfl
-
 theorem nVarpi_nMk {B : Type} [CommRing B] {j : Zp2 p →+* B} (D : GradedCartierModuleData p B j)
     (m m' : D.M) : D.nVarpi (D.nMk (m, m')) = D.nMk (D.varpi m, D.varpi m') := rfl
 
@@ -47,47 +43,6 @@ theorem nMap_nVarpi {B B' : Type} [CommRing B] [CommRing B'] {j : Zp2 p →+* B}
     D.nMap D' f hV hPi (D.nVarpi z) = D'.nVarpi (D.nMap D' f hV hPi z) := by
   obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
   rw [nVarpi_nMk, nMap_nMk, nMap_nMk, nVarpi_nMk, hPi, hPi]
-
-theorem nMap_nVarpi_pow {B B' : Type} [CommRing B] [CommRing B'] {j : Zp2 p →+* B} {j' : Zp2 p →+* B'}
-    (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x)) (n : ℕ) (z : D.NMod) :
-    D.nMap D' f hV hPi (((D.nVarpi : D.NMod →ₗ[WittVector p B] D.NMod) ^ n) z) =
-      ((D'.nVarpi : D'.NMod →ₗ[WittVector p B'] D'.NMod) ^ n) (D.nMap D' f hV hPi z) := by
-  induction n generalizing z with
-  | zero => rfl
-  | succ n ih =>
-    rw [pow_succ, pow_succ, Module.End.mul_apply, Module.End.mul_apply, ih, nMap_nVarpi]
-
-theorem nsmul_eq_zero_of_nMk_eq_zero {B : Type} [CommRing B] {j : Zp2 p →+* B}
-    (D : GradedCartierModuleData p B j) (x : D.M) (hx : D.nMk (x, 0) = 0) : (p : ℕ) • x = 0 := by
-  rw [nMk_apply, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero] at hx
-  obtain ⟨y, hy⟩ := hx
-  rw [nRelMap_apply, Prod.mk.injEq] at hy
-  obtain ⟨hy1, hy2⟩ := hy
-  have hPi : D.varpi (D.ofSigma y) = 0 := by
-    have h2 : -D.varpi (D.ofSigma y) = 0 := D.toSigma.injective hy2
-    exact neg_eq_zero.mp h2
-  have hpy : (p : ℕ) • D.ofSigma y = 0 := by
-    rw [← D.varpi_varpi, hPi, map_zero]
-  rw [← hy1, ← map_nsmul, hpy, map_zero]
-
-theorem p_nsmul_nMk {B : Type} [CommRing B] {j : Zp2 p →+* B}
-    (D : GradedCartierModuleData p B j) (x x' : D.M) :
-    (p : ℕ) • D.nMk (x, x') = D.nMk ((p : ℕ) • x + D.verschiebung (D.varpi x'), 0) := by
-  have h1 : D.nMk (D.verschiebung (D.varpi x'), 0) = D.nMk (0, D.varpi (D.varpi x')) := by
-    rw [← sub_zero (D.nMk (D.verschiebung (D.varpi x'), 0)),
-      ← D.nMk_verschiebung_neg_varpi (D.varpi x'), ← map_sub, Prod.mk_sub_mk, sub_self,
-      sub_neg_eq_add, zero_add]
-  have h2 : ((p : ℕ) • x, D.varpi (D.varpi x')) = ((p : ℕ) • x, (0 : D.M)) + (0, D.varpi (D.varpi x')) := by
-    rw [Prod.mk_add_mk, add_zero, zero_add]
-  rw [nsmul_nMk, ← D.varpi_varpi x', h2, map_add, ← h1, ← map_add, Prod.mk_add_mk, add_zero]
-
-theorem smul3 {M : Type} [AddCommMonoid M] (q a b : ℕ) (x : M) :
-    q • (q ^ a • (q ^ b • x)) = q ^ (a + b + 1) • x := by
-  rw [← mul_smul, ← mul_smul]
-  congr 1
-  ring
 
 theorem nMap_comp_apply {B1 B2 B3 : Type} [CommRing B1] [CommRing B2] [CommRing B3]
     {j1 : Zp2 p →+* B1} {j2 : Zp2 p →+* B2} {j3 : Zp2 p →+* B3}
@@ -120,44 +75,6 @@ theorem comp_compat {M1 M2 M3 : Type} [AddCommGroup M1] [AddCommGroup M2] [AddCo
 
 section bc
 variable {R S T : Type} [CommRing R] [CommRing S] [CommRing T] {d : ℕ}
-
-theorem bc_congr {Φ : MvFormalGroup d R} {Ψ : MvFormalGroup d S} [Φ.IsComm] [Ψ.IsComm]
-    {f f' : R →+* S} (hff' : f = f') (h : Φ.map f = Ψ) (h' : Φ.map f' = Ψ) (m : CartierModule p Φ) :
-    baseChangeEq (p := p) f h m = baseChangeEq f' h' m := by
-  subst hff'; rfl
-
-theorem bc_bc {Φ : MvFormalGroup d R} {Ψ : MvFormalGroup d S} {Χ : MvFormalGroup d T}
-    [Φ.IsComm] [Ψ.IsComm] [Χ.IsComm]
-    (f : R →+* S) (g : S →+* T) (e : R →+* T) (hgf : g.comp f = e)
-    (h : Φ.map f = Ψ) (h' : Ψ.map g = Χ) (h'' : Φ.map e = Χ) (m : CartierModule p Φ) :
-    baseChangeEq g h' (baseChangeEq f h m) = baseChangeEq e h'' m := by
-  subst hgf; exact baseChangeEq_baseChangeEq f g h h' h'' m
-
-theorem bc_bc_id {Φ : MvFormalGroup d R} {Ψ : MvFormalGroup d S} [Φ.IsComm] [Ψ.IsComm]
-    (f : R →+* S) (g : S →+* R) (hgf : g.comp f = RingHom.id R)
-    (h : Φ.map f = Ψ) (h' : Ψ.map g = Φ) (m : CartierModule p Φ) :
-    baseChangeEq g h' (baseChangeEq f h m) = m := by
-  rw [bc_bc f g (RingHom.id R) hgf h h' (map_ringHom_id' Φ) m]
-  exact baseChangeEq_id _ m
-
-theorem witt_map_map (f : R →+* S) (g : S →+* T) (w : WittVector p R) :
-    WittVector.map g (WittVector.map f w) = WittVector.map (g.comp f) w := by
-  ext n; simp only [WittVector.map_coeff, RingHom.comp_apply]
-
-theorem witt_map_id' {f : R →+* R} (hf : f = RingHom.id R) (w : WittVector p R) :
-    WittVector.map f w = w := by
-  subst hf; ext n; simp only [WittVector.map_coeff, RingHom.id_apply]
-
-theorem mvps_map_map_id {σ : Type} {f : R →+* S} {g : S →+* R} (hgf : g.comp f = RingHom.id R)
-    (φ : MvPowerSeries σ R) : MvPowerSeries.map g (MvPowerSeries.map f φ) = φ := by
-  rw [MvPowerSeries.map_map, hgf, MvPowerSeries.map_id]; rfl
-
-theorem bc_bc' {Φ : MvFormalGroup d R} {Ψ : MvFormalGroup d S} {Χ : MvFormalGroup d T}
-    [Φ.IsComm] [Ψ.IsComm] [Χ.IsComm]
-    (f : R →+* S) (g : S →+* T) (h : Φ.map f = Ψ) (h' : Ψ.map g = Χ) (m : CartierModule p Φ) :
-    baseChangeEq g h' (baseChangeEq f h m) =
-      baseChangeEq (g.comp f) (by rw [← map_map_ringHom, h, h']) m :=
-  baseChangeEq_baseChangeEq f g h h' _ m
 
 end bc
 

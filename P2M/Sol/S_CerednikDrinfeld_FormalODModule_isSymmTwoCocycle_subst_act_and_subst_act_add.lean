@@ -21,14 +21,6 @@ namespace C1Kit
 
 variable {τ : Type*} (F : MvFormalGroup g R) {Γ : MvPowerSeries (Fin g ⊕ Fin g) R}
 
-theorem constantCoeff_XL (l : Fin g) :
-    constantCoeff ((fun l => (X (Sum.inl l) : MvPowerSeries (Fin g ⊕ Fin g) R)) l) = 0 :=
-  constantCoeff_X _
-
-theorem constantCoeff_XR (l : Fin g) :
-    constantCoeff ((fun l => (X (Sum.inr l) : MvPowerSeries (Fin g ⊕ Fin g) R)) l) = 0 :=
-  constantCoeff_X _
-
 theorem symm_elim (hΓ : F.IsSymmTwoCocycle Γ) {a b : Fin g → MvPowerSeries τ R}
     (ha : ∀ i, (a i).constantCoeff = 0) (hb : ∀ i, (b i).constantCoeff = 0) :
     subst (Sum.elim b a) Γ = subst (Sum.elim a b) Γ := by
@@ -453,26 +445,6 @@ namespace C1Kit
 p2m_open "MvFormalGroup"
 
 variable {g : ℕ} {R : Type*} [CommRing R] {φ : Fin g → MvPowerSeries (Fin g) R}
-
-theorem hasSubst_pull (hφ : ∀ i, (φ i).constantCoeff = 0) : HasSubst (Sum.elim (inL φ) (inR φ)) :=
-  hasSubst_elim (constantCoeff_inL hφ) (constantCoeff_inR hφ)
-
-theorem pull_smul_add (hφ : ∀ i, (φ i).constantCoeff = 0) (c : R) (Γ Γ' : MvPowerSeries (Fin g ⊕ Fin g) R) :
-    subst (Sum.elim (inL φ) (inR φ)) (c • Γ + Γ')
-      = c • subst (Sum.elim (inL φ) (inR φ)) Γ + subst (Sum.elim (inL φ) (inR φ)) Γ' := by
-  rw [← coe_substAlgHom (hasSubst_pull hφ), map_add, map_smul]
-
-theorem pull_add (hφ : ∀ i, (φ i).constantCoeff = 0) (Γ Γ' : MvPowerSeries (Fin g ⊕ Fin g) R) :
-    subst (Sum.elim (inL φ) (inR φ)) (Γ + Γ') = subst (Sum.elim (inL φ) (inR φ)) Γ + subst (Sum.elim (inL φ) (inR φ)) Γ' :=
-  subst_add (hasSubst_pull hφ) Γ Γ'
-
-theorem pull_smul (hφ : ∀ i, (φ i).constantCoeff = 0) (c : R) (Γ : MvPowerSeries (Fin g ⊕ Fin g) R) :
-    subst (Sum.elim (inL φ) (inR φ)) (c • Γ) = c • subst (Sum.elim (inL φ) (inR φ)) Γ := by
-  rw [← coe_substAlgHom (hasSubst_pull hφ), map_smul]
-
-theorem pull_zero (hφ : ∀ i, (φ i).constantCoeff = 0) :
-    subst (Sum.elim (inL φ) (inR φ)) (0 : MvPowerSeries (Fin g ⊕ Fin g) R) = 0 := by
-  rw [← coe_substAlgHom (hasSubst_pull hφ), map_zero]
 
 end MvFormalGroup.C1Kit
 

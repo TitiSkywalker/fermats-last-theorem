@@ -117,10 +117,6 @@ theorem ciSup_le_fin (f : ι → ℝ) {c : ℝ} (h : ∀ i, f i ≤ c) : (⨆ j,
 theorem ciSup_nonneg_of (f : ι → ℝ) (h : ∀ i, 0 ≤ f i) : 0 ≤ ⨆ j, f j :=
   (h (Classical.arbitrary ι)).trans (le_ciSup_fin f _)
 
-theorem ciSup_le_mul_ciSup (f g : ι → ℝ) (a : ℝ) (h : ∀ i, f i ≤ a * ⨆ j, g j) :
-    (⨆ j, f j) ≤ a * ⨆ j, g j :=
-  ciSup_le h
-
 end SupLemmas
 
 section Minors

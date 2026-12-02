@@ -175,8 +175,6 @@ scoped instance finite_stabilizer (Γ : Subgroup SL(2, ℤ)) (s : ℍ) : Finite 
 
 def iPt (y : ℝ) (hy : 0 < y) : ℍ := ⟨(y : ℂ) * Complex.I, by simpa using hy⟩
 
-theorem coe_iPt (y : ℝ) (hy : 0 < y) : ((iPt y hy : ℍ) : ℂ) = (y : ℂ) * Complex.I := rfl
-
 theorem im_iPt (y : ℝ) (hy : 0 < y) : (iPt y hy).im = y := by
   show ((y : ℂ) * Complex.I).im = y; simp
 
@@ -284,11 +282,6 @@ theorem sm_rep (δ : Γ) (z : ℂ) : sm ((rep hΓ δ : Rset Γ) : Γ) z = sm (δ
   rcases rep_val_or hΓ δ with h | h
   · rw [h]
   · rw [h, coe_negG, sm_neg]
-
-theorem dsm_rep (δ : Γ) (z : ℂ) : dsm ((rep hΓ δ : Rset Γ) : Γ) z = dsm (δ : SL(2, ℤ)) z := by
-  rcases rep_val_or hΓ δ with h | h
-  · rw [h]
-  · rw [h, coe_negG, dsm_neg]
 
 theorem bijective_repMul (γ : Γ) : Function.Bijective fun δ : Rset Γ => rep hΓ ((δ : Γ) * γ) := by
   constructor

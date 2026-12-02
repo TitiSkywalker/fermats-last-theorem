@@ -50,13 +50,6 @@ theorem ind {C : ExtPushout p δ → Prop} (x : ExtPushout p δ) (h : ∀ (n : N
   rw [ExtPushout.mk_eq_inl_add_inr]
   exact h n v
 
-theorem fun_ext {Q' : Type u} [AddCommGroup Q'] {φ ψ : ExtPushout p δ →+ Q'}
-    (h₁ : ∀ n : N, φ (ExtPushout.inl p δ n) = ψ (ExtPushout.inl p δ n))
-    (h₂ : ∀ v : Fin r → B, φ (ExtPushout.inr p δ v) = ψ (ExtPushout.inr p δ v)) (x : ExtPushout p δ) : φ x = ψ x := by
-  refine ind p δ (C := fun y => φ y = ψ y) x fun n v => ?_
-  show φ (_ + _) = ψ (_ + _)
-  rw [map_add, map_add, h₁, h₂]
-
 end EP
 
 namespace BC
@@ -100,8 +93,6 @@ theorem bc_φ (v : Fin r → R) : bc S μ p (φ R S r v) = μ (p v) := by
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, map_smul, φ_apply, algebraMap_smul]
 
-theorem bc_algebraMap (v : Fin r → R) : bc S μ p (fun i => algebraMap R S (v i)) = μ (p v) := bc_φ μ p v
-
 variable (p' : (Fin r → S) →ₗ[S] M') (hp' : ∀ v : Fin r → R, p' (φ R S r v) = μ (p v))
 
 include hp' in
@@ -119,11 +110,6 @@ noncomputable def g : ↥(LinearMap.ker p) →ₗ[R] ↥(LinearMap.ker p') :=
     (fun s => by
       show p' (φ R S r s) = 0
       rw [hp', (LinearMap.mem_ker).mp s.2, map_zero])
-
-theorem g_coe (s : ↥(LinearMap.ker p)) : ((g μ p p' hp' s : ↥(LinearMap.ker p')) : Fin r → S) = φ R S r s := rfl
-
-theorem g_coe_apply (s : ↥(LinearMap.ker p)) (i : Fin r) :
-    ((g μ p p' hp' s : ↥(LinearMap.ker p')) : Fin r → S) i = algebraMap R S ((s : Fin r → R) i) := rfl
 
 theorem isBaseChange_g [Module.Flat R S] (hμ : IsBaseChange S μ) : IsBaseChange S (g μ p p' hp') := by
   refine IsBaseChange.of_left_exact S (g μ p p' hp') (φ R S r) μ (f := (LinearMap.ker p).subtype) (g := p)
@@ -147,10 +133,6 @@ theorem span_range_g [Module.Flat R S] (hμ : IsBaseChange S μ) :
   have h := congrArg (Submodule.map (LinearMap.ker p').subtype) (span_range_g_eq_top μ p p' hp' hμ)
   rw [Submodule.map_span, Submodule.map_top, Submodule.range_subtype, ← Set.range_comp] at h
   exact h
-
-theorem ext_on_g [Module.Flat R S] (hμ : IsBaseChange S μ) {T : Type u} [CommRing T] {τ : S →+* T} {Q : Type u} [AddCommGroup Q] [Module T Q]
-    (f₁ f₂ : ↥(LinearMap.ker p') →ₛₗ[τ] Q) (h : ∀ s : ↥(LinearMap.ker p), f₁ (g μ p p' hp' s) = f₂ (g μ p p' hp' s)) : f₁ = f₂ :=
-  LinearMap.ext_on_range (span_range_g_eq_top μ p p' hp' hμ) h
 
 omit μ p p' hp' in
 
@@ -186,8 +168,6 @@ def coordMap (r : ℕ) : (Fin r → B') →ₛₗ[σ] (Fin r → B'') where
   toFun v m := σ (v m)
   map_add' v w := by ext m; exact map_add σ (v m) (w m)
   map_smul' a v := by ext m; exact map_mul σ a (v m)
-
-theorem coordMap_apply (r : ℕ) (v : Fin r → B') (m : Fin r) : coordMap σ r v m = σ (v m) := rfl
 
 variable {N' : Type u} [AddCommGroup N'] [Module B' N'] {N'' : Type u} [AddCommGroup N''] [Module B'' N'']
   (νσ : N' →ₛₗ[σ] N'')
@@ -315,8 +295,6 @@ def resₛ (F : OModulePresheaf q) {U V : P.Opens} (h : V ≤ U) : F.obj U →�
   map_add' x y := map_add _ x y
   map_smul' a x := F.res_smul h a x
 
-theorem resₛ_apply (F : OModulePresheaf q) {U V : P.Opens} (h : V ≤ U) (x : F.obj U) : resₛ q F h x = F.res h x := rfl
-
 theorem qc_of_eq (F : OModulePresheaf q) (hF : F.IsQuasicoherent) (U : P.affineOpens) (f : Γ(P, U.1)) (V : P.Opens)
     (hV : V = P.basicOpen f) :
     (∀ x : F.obj V, ∃ (n : ℕ) (y : F.obj U.1),
@@ -383,11 +361,6 @@ def projA {A B : Type u} [CommRing A] [CommRing B] (inst : Algebra A B) {M N : T
       show LinearMap.ExtPushout.proj p δ (algebraMap A B a • x) = a • LinearMap.ExtPushout.proj p δ x
       rw [map_smul, algebraMap_smul] }
 
-theorem linA_apply {A B' B'' : Type u} [CommRing A] [CommRing B'] [CommRing B''] (α' : A →+* B') (α'' : A →+* B'') (σ : B' →+* B'')
-    (hσ : ∀ a, σ (α' a) = α'' a) {M' M'' : Type u} [AddCommGroup M'] [Module B' M'] [AddCommGroup M''] [Module B'' M'']
-    (f : M' →ₛₗ[σ] M'') (x : M') :
-    letI := Module.compHom M' α'; letI := Module.compHom M'' α''; linA α' α'' σ hσ f x = f x := rfl
-
 end EP
 
 namespace EP
@@ -444,11 +417,6 @@ theorem resMap_trans {B₁ B₂ B₃ : Type u} [CommRing B₁] [CommRing B₂] [
   rw [map_add, map_add, resMap_inl, resMap_inr, resMap_inl, resMap_inr, map_add, resMap_inl, resMap_inr, hν]
   congr 2
   funext m; exact (hσ (v m)).symm
-
-theorem isScalarTower_compHom {A B : Type u} [CommRing A] [CommRing B] (inst : Algebra A B) (M : Type u) [AddCommGroup M] [Module B M] :
-    letI := inst; letI := Module.compHom M inst.algebraMap; IsScalarTower A B M := by
-  letI := inst; letI := Module.compHom M inst.algebraMap
-  exact ⟨fun a b x => by rw [Algebra.smul_def, mul_smul]; rfl⟩
 
 theorem range_inlA_eq_ker_projA {A B : Type u} [CommRing A] [CommRing B] (inst : Algebra A B) {M N : Type u}
     [AddCommGroup M] [Module B M] [AddCommGroup N] [Module B N] [Module A N] [Module A M]

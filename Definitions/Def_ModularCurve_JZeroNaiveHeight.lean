@@ -75,10 +75,6 @@ theorem jFactor_of_neg {v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBa
 theorem symPoly_zero : symPoly N 0 = 1 :=
   Finsupp.prod_zero_index
 
-theorem symPoly_single (v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (n : ℤ) :
-    symPoly N (Finsupp.single v n) = jFactor N v ^ n.toNat :=
-  Finsupp.prod_single_index (by simp)
-
 theorem divNaiveHeight_nonneg (g' : ℕ) (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) :
     0 ≤ divNaiveHeight N K g' D := by
   unfold divNaiveHeight
@@ -106,10 +102,6 @@ theorem JZero.naiveHeight_le (g' : ℕ) (c : ↥(JZero N ^+ ↥K.fixingSubgroup)
     (hc : Pic0.mk E = (c : JZero N)) :
     JZero.naiveHeight N K g' c ≤ divNaiveHeight N K g' D :=
   csInf_le ⟨0, fun _ hr => JZero.repHeights_nonneg hr⟩ ⟨D, E, hD, hE, hK, hc, rfl⟩
-
-theorem JZero.naiveHeight_eq_zero (g' : ℕ) (c : ↥(JZero N ^+ ↥K.fixingSubgroup))
-    (h : JZero.repHeights N K g' c = ∅) : JZero.naiveHeight N K g' c = 0 := by
-  rw [JZero.naiveHeight, h, Real.sInf_empty]
 
 end ModularCurve
 

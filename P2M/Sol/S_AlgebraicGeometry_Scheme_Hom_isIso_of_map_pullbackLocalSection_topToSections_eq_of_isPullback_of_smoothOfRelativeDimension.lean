@@ -26,18 +26,6 @@ universe u
 
 namespace OmegaPullBCGC7
 
-theorem isScalarTower_sectionsAlgebra_map {A : Type u} [CommRing A] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of A)) {U W : X.Opens} (hW : W ≤ U) :
-    letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
-    letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
-    IsScalarTower A Γ(X, U) Γ(X, W) := by
-  letI := f.sectionsAlgebra U; letI := f.sectionsAlgebra W
-  letI : Algebra Γ(X, U) Γ(X, W) := (X.presheaf.map (homOfLE hW).op).hom.toAlgebra
-  refine IsScalarTower.of_algebraMap_eq fun a => ?_
-  change ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ W le_top).hom a =
-    (X.presheaf.map (homOfLE hW).op).hom (((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ f.appLE ⊤ U le_top).hom a)
-  rw [← CommRingCat.comp_apply, Category.assoc, Scheme.Hom.appLE_map]
-
 theorem tensorKaehlerEquiv_one_tmul (R S A B : Type u) [CommRing R] [CommRing S] [CommRing A] [CommRing B]
     [Algebra R S] [Algebra R A] [Algebra A B] [Algebra S B] [Algebra R B] [IsScalarTower R A B] [IsScalarTower R S B]
     [Algebra.IsPushout R S A B] (x : Ω[A⁄R]) :

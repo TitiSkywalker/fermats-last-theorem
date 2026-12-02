@@ -52,12 +52,6 @@ def admSub (S₀ : Finset Nat.Primes) : Submodule k (H1 M) where
       have : (a • c) g = a • c g := rfl
       rw [this, hm g hg, map_smul, smul_sub]
 
-lemma mem_admSub_iff (S₀ : Finset Nat.Primes) (x : H1 M) :
-    x ∈ admSub M S₀ ↔ ∃ c : cocycles₁ M, IsLocallyConstant ⇑c ∧
-      (∀ q : Nat.Primes, q ∉ S₀ → ∀ A : ValuationSubring (AlgebraicClosure ℚ),
-        A.LiesOverPrime (q : ℕ) → ∃ m : M, ∀ g ∈ A.inertiaSubgroupIn ℚ, c g = M.ρ g m - m) ∧
-      H1π M c = x := Iff.rfl
-
 variable {M}
 
 lemma isLocallyConstant_sub {m : M}

@@ -26,69 +26,11 @@ variable (F) in
 
 abbrev KK : Type := ∀ w : InfinitePlace F, rowIsometrySubgroup₀ w.Completion
 
-omit [NumberField F] in
-theorem continuous_iota (ι : KK F →* GL (Fin 2) (InfiniteAdeleRing F))
-    (hι : ∀ (κ : KK F) (w : InfinitePlace F),
-      archComponent F w (ι κ) = ((κ w : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion)) :
-    Continuous ι := by
-  have hentry : ∀ (κ : KK F) (i j : Fin 2) (w : InfinitePlace F),
-      ((ι κ : GL (Fin 2) (InfiniteAdeleRing F)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j w
-        = (((κ w : rowIsometrySubgroup₀ w.Completion) : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion) i j := by
-    intro κ i j w
-    rw [← AdelicLevel.archComponent_apply (K := F) w (ι κ) i j, hι]
-  have hval : Continuous fun κ : KK F =>
-      ((ι κ : GL (Fin 2) (InfiniteAdeleRing F)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) := by
-    refine continuous_matrix fun i j => continuous_pi fun w => ?_
-    simp only [hentry]
-    exact (Units.continuous_val.comp (continuous_subtype_val.comp (continuous_apply w))).matrix_elem i j
-  refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-  simp only [← map_inv]
-  exact hval.comp continuous_inv
-
-theorem continuous_adelicArchGLIncl' : Continuous (adelicArchGLIncl F) := by
-  have hval : Continuous fun g : GL (Fin 2) (InfiniteAdeleRing F) =>
-      ((adelicArchGLIncl F g : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-    refine continuous_matrix fun i j => ?_
-    show Continuous fun g : GL (Fin 2) (InfiniteAdeleRing F) =>
-      (((g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j,
-        (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j) :
-          InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F)
-    exact (Units.continuous_val.matrix_elem i j).prodMk continuous_const
-  refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-  simp only [← map_inv]
-  exact hval.comp continuous_inv
-
-theorem eq_of_glArch_eq_of_glFin_eq {g g' : AdelicGL2 (𝓞 F) F}
-    (ha : glArch (𝓞 F) F g = glArch (𝓞 F) F g') (hf : glFin (𝓞 F) F g = glFin (𝓞 F) F g') : g = g' := by
-  refine Units.ext (Matrix.ext fun i j => Prod.ext ?_ ?_)
-  · have := congrArg (fun m : GL (Fin 2) (InfiniteAdeleRing F) => (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j) ha
-    simpa only [glArch_apply] using this
-  · have := congrArg (fun m : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) => (m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j) hf
-    simpa only [glFin_apply] using this
-
-theorem commute_of_mem_finiteAdelicGL2Subgroup {u : AdelicGL2 (𝓞 F) F} (hu : u ∈ finiteAdelicGL2Subgroup F)
-    (a : GL (Fin 2) (InfiniteAdeleRing F)) : u * adelicArchGLIncl F a = adelicArchGLIncl F a * u := by
-  have hu1 : glArch (𝓞 F) F u = 1 := (mem_finiteAdelicGL2Subgroup_iff F u).mp hu
-  refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
-  · rw [map_mul, map_mul, hu1, one_mul, mul_one]
-  · rw [map_mul, map_mul, glFin_adelicArchGLIncl, one_mul, mul_one]
-
 theorem eLpNorm_two_pow_two {X : Type*} [MeasurableSpace X] (ν : Measure X) (φ : X → ℂ) :
     eLpNorm φ 2 ν ^ 2 = ∫⁻ a, ‖φ a‖ₑ ^ 2 ∂ν := by
   rw [eLpNorm_eq_lintegral_rpow_enorm two_ne_zero ENNReal.ofNat_ne_top, ENNReal.toReal_ofNat,
     ← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]
   norm_num
-
-theorem secondCountableTopology_KK : SecondCountableTopology (KK F) := by
-  haveI : ∀ w : InfinitePlace F, SecondCountableTopology (rowIsometrySubgroup₀ w.Completion) := fun w => by
-    haveI : ProperSpace w.Completion := NumberField.AdelicBox.properSpace_completion (K := F) w
-    haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) w.Completion) :=
-      inferInstanceAs (SecondCountableTopology (Fin 2 → Fin 2 → w.Completion))
-    haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) w.Completion)ᵐᵒᵖ :=
-      MulOpposite.opHomeomorph.symm.secondCountableTopology
-    haveI : SecondCountableTopology (GL (Fin 2) w.Completion) := Units.isEmbedding_embedProduct.secondCountableTopology
-    exact Topology.IsEmbedding.subtypeVal.secondCountableTopology
-  infer_instance
 
 theorem lintegral_sq_le {X : Type*} [MeasurableSpace X] (ν : Measure X) {g : X → ℝ≥0∞} (hg : AEMeasurable g ν) :
     (∫⁻ x, g x ∂ν) ^ 2 ≤ ν Set.univ * ∫⁻ x, g x ^ 2 ∂ν := by

@@ -76,8 +76,6 @@ noncomputable def πV : MvPolynomial.CrossingQuotient W t →ₐ[W] Polynomial k
   simp [πV, Ideal.Quotient.mkₐ_eq_mk, EV_mk_U]
 
 theorem πU_algebraMap (w : W) : πU t k₀ hq hker (algebraMap W _ w) = algebraMap W _ w := AlgHom.commutes _ w
-theorem πV_algebraMap (w : W) : πV t k₀ hq hker (algebraMap W _ w) = algebraMap W _ w := AlgHom.commutes _ w
-
 noncomputable def ψ : OverlapRing t →+* Localization.Away (Polynomial.X : Polynomial k₀) :=
   Localization.awayLift ((algebraMap (Polynomial k₀) (Localization.Away (Polynomial.X : Polynomial k₀))).comp
     (πU t k₀ hq hker).toRingHom) (V t) (by

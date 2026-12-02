@@ -23,38 +23,7 @@ section Integrable
 variable [TopologicalSpace G] [IsTopologicalGroup G] [OpensMeasurableSpace G] {μ : Measure G}
   [IsFiniteMeasureOnCompacts μ]
 
-theorem integrable_mul_comp {f g : G → ℂ} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f)
-    (hg : IsLocallyConstant g) (x : G) : Integrable (fun y => f y * g (y⁻¹ * x)) μ := by
-  apply Continuous.integrable_of_hasCompactSupport
-  · exact hf.continuous.mul (hg.continuous.comp (continuous_inv.mul continuous_const))
-  · exact hfc.mul_right
-
-theorem mulConv_add_left {f₁ f₂ g : G → ℂ} (hf₁ : IsLocallyConstant f₁) (hf₁c : HasCompactSupport f₁)
-    (hf₂ : IsLocallyConstant f₂) (hf₂c : HasCompactSupport f₂) (hg : IsLocallyConstant g) :
-    mulConv μ (f₁ + f₂) g = mulConv μ f₁ g + mulConv μ f₂ g := by
-  funext x
-  simp only [mulConv, Pi.add_apply, add_mul]
-  exact integral_add (integrable_mul_comp hf₁ hf₁c hg x) (integrable_mul_comp hf₂ hf₂c hg x)
-
-theorem mulConv_add_right {f g₁ g₂ : G → ℂ} (hf : IsLocallyConstant f) (hfc : HasCompactSupport f)
-    (hg₁ : IsLocallyConstant g₁) (hg₂ : IsLocallyConstant g₂) :
-    mulConv μ f (g₁ + g₂) = mulConv μ f g₁ + mulConv μ f g₂ := by
-  funext x
-  simp only [mulConv, Pi.add_apply, mul_add]
-  exact integral_add (integrable_mul_comp hf hfc hg₁ x) (integrable_mul_comp hf hfc hg₂ x)
-
 end Integrable
-
-theorem mulConv_smul_left (μ : Measure G) (c : ℂ) (f g : G → ℂ) : mulConv μ (c • f) g = c • mulConv μ f g := by
-  funext x
-  simp only [mulConv, Pi.smul_apply, smul_eq_mul, mul_assoc]
-  exact integral_const_mul c _
-
-theorem mulConv_smul_right (μ : Measure G) (c : ℂ) (f g : G → ℂ) :
-    mulConv μ f (c • g) = c • mulConv μ f g := by
-  funext x
-  simp only [mulConv, Pi.smul_apply, smul_eq_mul, mul_left_comm _ c]
-  exact integral_const_mul c _
 
 section Support
 

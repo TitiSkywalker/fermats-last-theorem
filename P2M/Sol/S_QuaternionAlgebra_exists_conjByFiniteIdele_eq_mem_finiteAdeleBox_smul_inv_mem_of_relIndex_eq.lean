@@ -55,23 +55,6 @@ theorem exists_splitting (p : ℕ) (hB : QuaternionAlgebra.IsDefiniteRamifiedExa
     (eq_ratCast _ a) (by simp) (eq_ratCast _ b) ψ
   exact ⟨φ, hφ⟩
 
-theorem exists_nsmul_mem {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (hΛ' : QuaternionAlgebra.IsOrder Λ') : ∃ N : ℕ, N ≠ 0 ∧ ∀ z ∈ Λ, ((N : ℕ) : ℤ) • z ∈ Λ' := by
-  classical
-  obtain ⟨s, hs⟩ := hΛ.fg
-  have hex : ∀ z ∈ s, ∃ n : ℕ, n ≠ 0 ∧ ((n : ℕ) : ℤ) • z ∈ Λ' := fun z _ =>
-    QuaternionAlgebra.exists_natCast_smul_mem_of_mem_span (by rw [hΛ'.spanTop]; trivial)
-  choose! n hn0 hn using hex
-  refine ⟨∏ z ∈ s, n z, Finset.prod_ne_zero_iff.mpr (fun z hz => hn0 z hz), fun z hz => ?_⟩
-  rw [← hs] at hz
-  induction hz using Submodule.span_induction with
-  | mem z hz' =>
-    rw [← Finset.prod_erase_mul s n hz', Nat.cast_mul, mul_smul]
-    exact Submodule.smul_mem _ _ (hn z hz')
-  | zero => rw [smul_zero]; exact zero_mem _
-  | add x y _ _ hx hy => rw [smul_add]; exact add_mem hx hy
-  | smul m x _ hx => rw [smul_comm]; exact Submodule.smul_mem _ _ hx
-
 theorem localBox_le_of_nsmul_mem {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (hN0 : N ≠ 0)
     (hN : ∀ z ∈ Λ, ((N : ℕ) : ℤ) • z ∈ Λ') (v : HeightOneSpectrum (𝓞 ℚ))
     (hNv : ((N : v.adicCompletion ℚ))⁻¹ ∈ v.adicCompletionIntegers ℚ) :

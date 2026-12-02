@@ -85,12 +85,6 @@ namespace FrobOrderAbs
 
 variable {𝒪 : Type} [CommRing 𝒪] {Onr : Type} [CommRing Onr] [IsDomain Onr] [Algebra 𝒪 Onr]
 
-theorem map_mem_span (Fr : Onr ≃ₐ[𝒪] Onr) (π : 𝒪) {t : Onr} (ht : t ∈ Ideal.span {algebraMap 𝒪 Onr π}) :
-    Fr t ∈ Ideal.span {algebraMap 𝒪 Onr π} := by
-  obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ht
-  rw [map_mul, AlgEquiv.commutes]
-  exact Ideal.mem_span_singleton'.mpr ⟨Fr c, rfl⟩
-
 theorem zpow_natCast_apply_sub_pow_mem (Fr : Onr ≃ₐ[𝒪] Onr) (π : 𝒪) (r : ℕ)
     (hFr : ∀ x : Onr, Fr x - x ^ r ∈ Ideal.span {algebraMap 𝒪 Onr π}) (n : ℕ) (x : Onr) :
     (Fr ^ (n : ℤ)) x - x ^ r ^ n ∈ Ideal.span {algebraMap 𝒪 Onr π} := by

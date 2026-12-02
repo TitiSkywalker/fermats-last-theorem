@@ -537,14 +537,6 @@ theorem projective_baseChange_kaehlerDifferential_of_smooth_genericFibre [IsAffi
 
 end GenericFibreSmooth
 
-theorem irreducible_algebraMap_of_isIndexOneExtension
-    {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    {R' : Type u} [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R'] [Algebra R R']
-    [IsLocalHom (algebraMap R R')] (h : IsIndexOneExtension R R') (π : R) (hπ : Irreducible π) :
-    Irreducible (algebraMap R R' π) := by
-  rw [IsDiscreteValuationRing.irreducible_iff_uniformizer] at hπ ⊢
-  rw [← h.map_maximalIdeal, hπ, Ideal.map_span, Set.image_singleton]
-
 theorem finiteType_appTop_comp {R : Type u} [CommRing R] {X : Scheme.{u}} [IsAffine X]
     (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] :
     (f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom).FiniteType := by

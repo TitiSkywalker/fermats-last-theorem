@@ -29,17 +29,6 @@ noncomputable section
 
 namespace R4PFprime
 
-theorem contDiff_of_contDiffOn_of_eqOn_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    {f : E → ℂ} {s k : Set E} (hs : IsOpen s) (hf : ContDiffOn ℝ (⊤ : ℕ∞) f s) (hk : IsClosed k) (hks : k ⊆ s)
-    (hf0 : ∀ x, x ∉ k → f x = 0) : ContDiff ℝ (⊤ : ℕ∞) f := by
-  rw [contDiff_iff_contDiffAt]
-  intro x
-  by_cases hx : x ∈ s
-  · exact hf.contDiffAt (hs.mem_nhds hx)
-  · have hxk : x ∉ k := fun h => hx (hks h)
-    refine (contDiffAt_const (c := (0 : ℂ))).congr_of_eventuallyEq ?_
-    exact Filter.eventually_of_mem (hk.isOpen_compl.mem_nhds hxk) (fun y hy => hf0 y hy)
-
 section Bridge
 
 variable (K : Type) [Field K] [NumberField K]
@@ -49,10 +38,6 @@ attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebr
 def entriesEquiv :
     (Fin 2 → Fin 2 → mixedEmbedding.mixedSpace K) ≃L[ℝ] Matrix (Fin 2) (Fin 2) (mixedEmbedding.mixedSpace K) :=
   (Matrix.ofLinearEquiv ℝ).toContinuousLinearEquiv
-
-theorem contDiff_comp_of_iff {n : WithTop ℕ∞} {F : Matrix (Fin 2) (Fin 2) (mixedEmbedding.mixedSpace K) → ℂ} :
-    ContDiff ℝ n (fun E : Fin 2 → Fin 2 → mixedEmbedding.mixedSpace K => F (Matrix.of E)) ↔ ContDiff ℝ n F :=
-  (entriesEquiv K).contDiff_comp_iff
 
 end Bridge
 
@@ -223,13 +208,6 @@ theorem of_archEntries_mul (g h : GL (Fin 2) (InfiniteAdeleRing K)) :
 theorem archEntries_mul (g h : GL (Fin 2) (InfiniteAdeleRing K)) :
     archEntries K (g * h) = Matrix.of.symm (Matrix.of (archEntries K g) * Matrix.of (archEntries K h)) := by
   rw [← of_archEntries_mul, Equiv.symm_apply_apply]
-
-theorem of_archEntries_inv (g : GL (Fin 2) (InfiniteAdeleRing K)) :
-    Matrix.of (archEntries K g⁻¹) = (Matrix.of (archEntries K g))⁻¹ := by
-  rw [of_archEntries_eq, of_archEntries_eq]
-  symm
-  apply Matrix.inv_eq_right_inv
-  rw [← map_mul, Units.mul_inv, map_one]
 
 theorem isUnit_det_of_archEntries (g : GL (Fin 2) (InfiniteAdeleRing K)) :
     IsUnit (Matrix.det (Matrix.of (archEntries K g))) := by

@@ -50,8 +50,6 @@ noncomputable def ccAlgHom : MvPowerSeries (Fin 2) R →ₐ[R] R :=
       rw [← c_eq_algebraMap]
       exact constantCoeff_C r }
 
-theorem ccAlgHom_apply (f : MvPowerSeries (Fin 2) R) : ccAlgHom f = constantCoeff f := rfl
-
 theorem ccAlgHom_surjective : Function.Surjective (ccAlgHom (R := R)) :=
   fun r => ⟨C r, constantCoeff_C r⟩
 
@@ -78,12 +76,6 @@ theorem hasKernelOfDegree_seriesId {B : Type} [CommRing B] :
   · intro κ _ f
     rw [Series.map_id, ← Module.finrank_self κ]
     exact LinearEquiv.finrank_eq (kerAlgEquiv (R := κ)).toLinearEquiv
-
-theorem frobSeries_zero {p : ℕ} [Fact p.Prime] (B : Type) [CommRing B] :
-    Rigidified.frobSeries (p := p) B 0 = Series.id B := by
-  funext i
-  show (MvPowerSeries.X i : MvPowerSeries (Fin 2) B) ^ (p ^ 0) = MvPowerSeries.X i
-  rw [pow_zero, pow_one]
 
 end ActRefl
 

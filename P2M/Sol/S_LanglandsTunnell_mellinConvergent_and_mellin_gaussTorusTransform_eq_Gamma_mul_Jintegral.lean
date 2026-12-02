@@ -26,11 +26,6 @@ noncomputable def ψ (w r : ℝ) : ℝ := (1 + ((w * r) ^ 2)⁻¹)⁻¹
 theorem ψ_pos {w r : ℝ} (hw : 0 < w) (hr : 0 < r) : 0 < ψ w r := by
   unfold ψ; positivity
 
-theorem ψ_lt_one {w r : ℝ} (hw : 0 < w) (hr : 0 < r) : ψ w r < 1 := by
-  unfold ψ
-  have : 0 < ((w * r) ^ 2)⁻¹ := by positivity
-  rw [inv_lt_one_iff₀]; right; linarith
-
 theorem Φ_pos (a p q κ : ℝ) {w r : ℝ} (hw : 0 < w) (hr : 0 < r) : 0 < Φ a p q κ w r := by
   unfold Φ; positivity
 
@@ -96,23 +91,6 @@ theorem measurable_ψ : Measurable (Function.uncurry ψ) := by
 theorem measurable_ψpowΦ (a p q κ Z : ℝ) :
     Measurable (fun z : ℝ × ℝ => ψ z.1 z.2 ^ Z * Φ a p q κ z.1 z.2) :=
   (measurable_ψ.pow_const Z).mul (measurable_Φ a p q κ)
-
-theorem ψ_rpow_le {w r : ℝ} (hw : 0 < w) (hr : 0 < r) {Z θ : ℝ} (hθ : 0 ≤ θ) (hθZ : θ ≤ Z) :
-    ψ w r ^ Z ≤ (w * r) ^ (2 * θ) := by
-  have hψ := ψ_pos hw hr
-  have hψ1 := (ψ_lt_one hw hr).le
-  have hwr : 0 < w * r := mul_pos hw hr
-
-  have h1 : ψ w r ^ Z ≤ ψ w r ^ θ := Real.rpow_le_rpow_of_exponent_ge hψ hψ1 hθZ
-  have h2 : ψ w r ≤ (w * r) ^ 2 := by
-    unfold ψ
-    rw [inv_le_iff_one_le_mul₀ (by positivity)]
-    have : 0 < (w * r) ^ 2 := by positivity
-    field_simp
-    nlinarith
-  calc ψ w r ^ Z ≤ ψ w r ^ θ := h1
-    _ ≤ ((w * r) ^ 2) ^ θ := Real.rpow_le_rpow hψ.le h2 hθ
-    _ = (w * r) ^ (2 * θ) := by rw [← Real.rpow_natCast, ← Real.rpow_mul hwr.le]; norm_num
 
 theorem integrableOn_w (a : ℝ) (ha : a ≠ 0) (s : ℝ) :
     IntegrableOn (fun w : ℝ => w ^ s * rexp (-(π * ((w ^ 2)⁻¹ + a ^ 2 * w ^ 2)))) (Ioi 0) := by
@@ -197,21 +175,6 @@ theorem integrable_ψΦ (a p q κ Z : ℝ) (ha : a ≠ 0) (hZ : 0 ≤ Z) (hpqZ :
           show rexp (-(π * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) =
             rexp (-(π * ((w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) * rexp (-π * r ^ 2) by rw [← Real.exp_add]; congr 1; ring]
         ring
-
-theorem J_pos (a p q κ Z : ℝ) (ha : a ≠ 0) (hZ : 0 ≤ Z) (hpqZ : -1 < p - q - 1 + 2 * Z) : 0 < J a p q κ Z := by
-  unfold J
-  refine integral_pos_iff_support_of_nonneg_ae ?_ (integrable_ψΦ a p q κ Z ha hZ hpqZ) |>.2 ?_
-  · filter_upwards [ae_pos_prod] with v hv
-    exact mul_nonneg (Real.rpow_nonneg (ψ_pos hv.1 hv.2).le Z) (Φ_pos a p q κ hv.1 hv.2).le
-  ·
-    have hsub : Ioi (0:ℝ) ×ˢ Ioi (0:ℝ) ⊆ Function.support (fun v : ℝ × ℝ => ψ v.1 v.2 ^ Z * Φ a p q κ v.1 v.2) := by
-      intro v hv
-      rw [Function.mem_support]
-      exact (mul_pos (Real.rpow_pos_of_pos (ψ_pos hv.1 hv.2) Z) (Φ_pos a p q κ hv.1 hv.2)).ne'
-    refine lt_of_lt_of_le ?_ (measure_mono hsub)
-    rw [Measure.prod_restrict, Measure.restrict_apply' (measurableSet_Ioi.prod measurableSet_Ioi), Set.inter_self,
-      Measure.prod_prod]
-    simp [Real.volume_Ioi]
 
 noncomputable def Kc (a q Z : ℝ) : ℝ := 2 * |a| ^ (1 + q) * Real.Gamma Z * (π * a ^ 2) ^ (-Z)
 
@@ -308,24 +271,6 @@ theorem integrable_F (a p q κ x : ℝ) (ha : a ≠ 0) (hxq : -1 < x + q) (hxp :
   rw [hasFiniteIntegral_iff_ofReal hnn, lintegral_F a p q κ x ha hxq hxp]
   exact ENNReal.ofReal_lt_top
 
-theorem closed_form (a p q κ x : ℝ) (ha : a ≠ 0) (hxq : -1 < x + q) (hxp : -1 < x + p) :
-    ∫ σ in Ioi (0:ℝ), ∫ w in Ioi (0:ℝ), ∫ r in Ioi (0:ℝ), F a p q κ x σ w r =
-      Kc a q ((x + q + 1) / 2) * J a p q κ ((x + q + 1) / 2) := by
-  set Z : ℝ := (x + q + 1) / 2 with hZ
-  have hF := integrable_F a p q κ x ha hxq hxp
-
-  have h1 : ∀ᵐ σ : ℝ ∂(μ0), ∫ w in Ioi (0:ℝ), ∫ r in Ioi (0:ℝ), F a p q κ x σ w r =
-      ∫ v, F a p q κ x σ v.1 v.2 ∂((μ0).prod (μ0)) := by
-    filter_upwards [hF.prod_right_ae] with σ hσ
-    exact (integral_prod (fun v : ℝ × ℝ => F a p q κ x σ v.1 v.2) hσ).symm
-  rw [integral_congr_ae h1, ← integral_prod _ hF, integral_prod_symm _ hF]
-
-  have h2 : ∀ᵐ v : ℝ × ℝ ∂((μ0).prod (μ0)), ∫ σ, F a p q κ x σ v.1 v.2 ∂(μ0) = Kc a q Z * (ψ v.1 v.2 ^ Z * Φ a p q κ v.1 v.2) := by
-    filter_upwards [ae_pos_prod] with v hv
-    exact (sigma_section a p q κ x ha hxq hv.1 hv.2).2
-  rw [integral_congr_ae h2, integral_const_mul]
-  rfl
-
 end MGReal
 
 namespace JForm
@@ -359,8 +304,6 @@ noncomputable def Jc (a : ℝ) (p q κ z : ℂ) (v : ℝ × ℝ) : ℂ :=
     (Real.exp (-(Real.pi * (v.2 ^ 2 + (v.1 ^ 2)⁻¹ + a ^ 2 * v.1 ^ 2))) : ℂ)
 
 theorem Jc_eq (a : ℝ) (p q κ z : ℂ) (v : ℝ × ℝ) : Jc a p q κ z v = Jc' a p q κ z v.1 v.2 := rfl
-
-theorem Jc'_eq (a : ℝ) (p q κ z : ℂ) (w r : ℝ) : Jc' a p q κ z w r = Jc a p q κ z (w, r) := rfl
 
 noncomputable def Φc (a : ℝ) (p q κ : ℂ) (w r : ℝ) : ℂ :=
   ((w : ℝ) : ℂ) ^ (κ - 1 - q) * ((r : ℝ) : ℂ) ^ (p - q - 1) * (Real.exp (-(Real.pi * (r ^ 2 + (w ^ 2)⁻¹ + a ^ 2 * w ^ 2))) : ℂ)
@@ -414,10 +357,6 @@ theorem norm_Jc (a : ℝ) (p q κ z : ℂ) {w r : ℝ} (hw : 0 < w) (hr : 0 < r)
     Complex.norm_cpow_eq_rpow_re_of_pos hr, norm_ofReal_of_nonneg (Real.exp_pos _).le, Complex.neg_re, Complex.sub_re,
     Complex.sub_re, Complex.sub_re, Complex.sub_re, Complex.one_re, Real.rpow_neg hb.le, ← Real.inv_rpow hb.le]
   ring
-
-theorem measurable_Rc (a : ℝ) (p q : ℂ) :
-    Measurable (fun t : ℝ × ℝ × ℝ => Rc a p q t.1 t.2.1 t.2.2) := by
-  unfold Rc; fun_prop
 
 theorem measurable_Fc (a : ℝ) (C p q κ z : ℂ) :
     Measurable (fun t : ℝ × ℝ × ℝ => Fc a C p q κ z t.1 t.2.1 t.2.2) := by

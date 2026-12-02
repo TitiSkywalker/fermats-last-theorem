@@ -47,15 +47,6 @@ def qCoeffLin (M n : ℕ) [NeZero M] : CuspForm (CongruenceSubgroup.Gamma0 M) 2 
 theorem qCoeffLin_apply (M n : ℕ) [NeZero M] (G : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :
     qCoeffLin M n G = ModularFormClass.qCoeff G n := rfl
 
-theorem qCoeff_zero' (M n : ℕ) [NeZero M] :
-    ModularFormClass.qCoeff (0 : CuspForm (CongruenceSubgroup.Gamma0 M) 2) n = 0 := by
-  rw [← qCoeffLin_apply, map_zero]
-
-theorem qCoeff_sub_smul {M : ℕ} [NeZero M] (A B : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (c : ℂ)
-    (n : ℕ) : ModularFormClass.qCoeff (⇑(A - c • B)) n
-      = ModularFormClass.qCoeff (⇑A) n - c * ModularFormClass.qCoeff (⇑B) n := by
-  rw [← qCoeffLin_apply, map_sub, _root_.map_smul, qCoeffLin_apply, qCoeffLin_apply, smul_eq_mul]
-
 theorem rescaleLin_apply' {d R M : ℕ} [NeZero M] [NeZero R] (hdRM : d * R ∣ M) (hd : d ≠ 0)
     (f : CuspForm (CongruenceSubgroup.Gamma0 R) 2) (τ : ℍ) :
     FreyPackage.ModMCarrier.rescaleLin hdRM 2 f τ = (d : ℂ) * f (heckeDiagMatrix d • τ) := by
@@ -106,10 +97,6 @@ def E (L : ℕ) (lam : ℕ → ℂ) {N : ℕ} (hNL : N ∣ L) : Submodule ℂ (S
   smul_mem' := by
     intro c v hv ℓ hℓ hℓL
     rw [map_smul, hv ℓ hℓ hℓL, smul_comm]
-
-theorem mem_E {L : ℕ} {lam : ℕ → ℂ} {N : ℕ} (hNL : N ∣ L) (v : S N) :
-    v ∈ E L lam hNL ↔ ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓL : ¬ ℓ ∣ L),
-      CuspForm.heckeTLin 2 hℓ (not_dvd_of_dvd hNL hℓL) v = lam ℓ • v := Iff.rfl
 
 structure Kill (L : ℕ) (lam : ℕ → ℂ) where
   ℓ : ℕ

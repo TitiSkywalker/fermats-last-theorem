@@ -93,20 +93,6 @@ theorem locIsoOnBase_of_tensor_dual_dual_unit {R : Type u} [CommRing R] {Z : Sch
     α_ _ _ _ ≪≫ whiskerLeftIso M (swapMiddle _ _ _ _ ≪≫ (dX ⊗ᵢ dY) ≪≫ λ_ _) ≪≫ ρ_ M
   exact (LocIsoOnBase.equivalence _).trans (locIsoOnBase_of_iso g I.symm) h1
 
-theorem locIsoOnBase_tensor_dual_dual_unit_of {R : Type u} [CommRing R] {Z : Scheme.{u}}
-    (g : Z ⟶ Spec (CommRingCat.of R)) {M X Y : Z.Modules}
-    (hX : Scheme.Modules.IsInvertible X) (hY : Scheme.Modules.IsInvertible Y)
-    (h : LocIsoOnBase g M (X ⊗ Y)) :
-    LocIsoOnBase g (M ⊗ (Scheme.Modules.dual X ⊗ Scheme.Modules.dual Y)) (𝟙_ _) := by
-  obtain ⟨dX⟩ := nonempty_tensor_dual_iso_unit hX
-  obtain ⟨dY⟩ := nonempty_tensor_dual_iso_unit hY
-  have h1 : LocIsoOnBase g (M ⊗ (Scheme.Modules.dual X ⊗ Scheme.Modules.dual Y))
-      ((X ⊗ Y) ⊗ (Scheme.Modules.dual X ⊗ Scheme.Modules.dual Y)) :=
-    LocIsoOnBase.tensor h ((LocIsoOnBase.equivalence _).refl _)
-  let I : (X ⊗ Y) ⊗ (Scheme.Modules.dual X ⊗ Scheme.Modules.dual Y) ≅ 𝟙_ _ :=
-    swapMiddle _ _ _ _ ≪≫ (dX ⊗ᵢ dY) ≪≫ λ_ _
-  exact (LocIsoOnBase.equivalence _).trans h1 (locIsoOnBase_of_iso g I)
-
 section Geometry
 
 variable (hA : AbelianSchemePropertyBundle S f)

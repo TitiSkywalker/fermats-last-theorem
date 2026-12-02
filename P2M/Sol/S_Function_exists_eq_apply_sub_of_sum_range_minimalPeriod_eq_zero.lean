@@ -71,10 +71,6 @@ theorem idx_lt (x : X) : idx f hf x < minimalPeriod f (base f hf x) := by
   have := Nat.find_min (rel_base f hf x) (m := idx f hf x - minimalPeriod f (base f hf x)) (by unfold idx at *; omega)
   exact this key
 
-theorem minimalPeriod_base (x : X) : minimalPeriod f (base f hf x) = minimalPeriod f x := by
-  conv_rhs => rw [← iterate_idx f hf x]
-  rw [minimalPeriod_apply_iterate (minimalPeriod_pos_iff_mem_periodicPts.mp (hf _))]
-
 open Classical in
 
 theorem idx_apply (x : X) :

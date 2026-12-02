@@ -49,24 +49,6 @@ theorem ord_algebraMap {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 := 
       Subtype.ext (by simp [hc]), Subtype.ext (by simp [hc])⟩
   exact v.ord_coe_unit u
 
-theorem ord_neg (f : F) : v.ord (-f) = v.ord f := by
-  simp only [Place.ord, Valuation.map_neg]
-
-theorem min_ord_le_ord_add {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (hfg : f + g ≠ 0) :
-    min (v.ord f) (v.ord g) ≤ v.ord (f + g) := by
-  simp only [Place.ord]
-  have h := v.adicValuation.map_add f g
-  have hf' := v.adicValuation_ne_zero hf
-  have hg' := v.adicValuation_ne_zero hg
-  have hfg' := v.adicValuation_ne_zero hfg
-  rcases le_max_iff.mp h with h1 | h1
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation f) :=
-      (WithZero.log_le_log hfg' hf').mpr h1
-    omega
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation g) :=
-      (WithZero.log_le_log hfg' hg').mpr h1
-    omega
-
 theorem ord_add_eq_of_lt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f < v.ord g) :
     v.ord (f + g) = v.ord f := by
   simp only [Place.ord] at h ⊢
@@ -139,55 +121,11 @@ open HahnSeries
 
 variable {R : Type*} [CommRing R]
 
-noncomputable def thetaR (f : LaurentSeries R) : LaurentSeries R :=
-  single (1 : ℤ) (1 : R) * LaurentSeries.derivative R f
-
-theorem coeff_single_one_mul_derivative_add_one (f : LaurentSeries R) (m : ℤ) :
-    (single (1 : ℤ) (1 : R) * LaurentSeries.derivative R f).coeff (m + 1) =
-      ((m + 1 : ℤ) : R) * f.coeff (m + 1) := by
-  rw [HahnSeries.coeff_single_mul_add, one_mul, LaurentSeries.derivative_apply,
-    LaurentSeries.hasseDeriv_coeff, Ring.choose_one_right, zsmul_eq_mul]
-  simp only [Nat.cast_one]
-
-theorem coeff_single_one_mul_derivative (f : LaurentSeries R) (n : ℤ) :
-    (single (1 : ℤ) (1 : R) * LaurentSeries.derivative R f).coeff n = (n : R) * f.coeff n := by
-  have h := coeff_single_one_mul_derivative_add_one f (n - 1)
-  simp only [sub_add_cancel] at h
-  exact h
-
-theorem coeff_thetaR (f : LaurentSeries R) (n : ℤ) : (thetaR f).coeff n = (n : R) * f.coeff n :=
-  coeff_single_one_mul_derivative f n
-
-theorem laurentMap_thetaR {k : Type*} [Field k] (φ : R →+* k) (f : LaurentSeries R) :
-    laurentMap φ (thetaR f) = thetaL k (laurentMap φ f) := by
-  ext n
-  rw [thetaL_apply, coeff_single_one_mul_derivative, laurentMap_coeff, coeff_thetaR, map_mul,
-    map_intCast, laurentMap_coeff]
-
 end ThetaR
-
-theorem laurentMap_jqInt_eq_jqModC (k : Type*) [CommRing k] :
-    laurentMap (Int.castRingHom k) jqInt = jqModC k := by
-  rw [jqInt, map_mul, laurentMap_single, laurentMap_ofPowerSeries, map_one]
-  rfl
 
 section QSeries
 
 variable (κ : Type*) [Field κ]
-
-theorem theta_pow_six :
-    thetaL κ (jqModC κ) ^ 6 = jqModC κ ^ 4 * (jqModC κ - 1728) ^ 3 *
-      intSeriesC κ (PowerSeries.X * dedekindEtaUnit) := by
-  have hZ : thetaR jqInt ^ 6 = jqInt ^ 4 * (jqInt - 1728) ^ 3 *
-      (HahnSeries.single (1 : ℤ) (1 : ℤ) * HahnSeries.ofPowerSeries ℤ ℤ dedekindEtaUnit) := by
-    apply laurentMap_injective (f := Int.castRingHom ℚ) Int.cast_injective
-    rw [map_pow, laurentMap_thetaR, map_mul, map_mul, map_mul, map_pow, map_pow, map_sub,
-      laurentMap_single, laurentMap_ofPowerSeries, laurentMap_jqInt, map_ofNat, map_one]
-    exact thetaL_jq_pow_six
-  have h := congrArg (laurentMap (Int.castRingHom κ)) hZ
-  rw [map_pow, laurentMap_thetaR, map_mul, map_mul, map_mul, map_pow, map_pow, map_sub,
-    laurentMap_single, laurentMap_ofPowerSeries, laurentMap_jqInt_eq_jqModC, map_ofNat, map_one] at h
-  rw [h, intSeriesC, map_mul, PowerSeries.map_X, map_mul, HahnSeries.ofPowerSeries_X]
 
 theorem intSeriesC_pow (q : PowerSeries ℤ) (n : ℕ) : intSeriesC κ (q ^ n) = intSeriesC κ q ^ n := by
   induction n with
@@ -197,19 +135,6 @@ theorem intSeriesC_pow (q : PowerSeries ℤ) (n : ℕ) : intSeriesC κ (q ^ n) =
 theorem intSeriesC_X : intSeriesC κ PowerSeries.X = HahnSeries.single 1 1 := by
   rw [intSeriesC, PowerSeries.map_X, HahnSeries.ofPowerSeries_X]
 
-theorem jqModC_mul_delta :
-    jqModC κ * intSeriesC κ (PowerSeries.X * dedekindEtaUnit) = intSeriesC κ eisenstein4 ^ 3 := by
-  have hj : jqModC κ = HahnSeries.single (-1 : ℤ) (1 : κ) * intSeriesC κ jNum := rfl
-  calc jqModC κ * intSeriesC κ (PowerSeries.X * dedekindEtaUnit)
-      = (HahnSeries.single (-1 : ℤ) (1 : κ) * HahnSeries.single (1 : ℤ) (1 : κ)) *
-          (intSeriesC κ jNum * intSeriesC κ dedekindEtaUnit) := by
-        rw [hj, intSeriesC_mul, intSeriesC_X]; ring
-    _ = intSeriesC κ (jNum * dedekindEtaUnit) := by
-        rw [HahnSeries.single_mul_single, neg_add_cancel, mul_one, ← intSeriesC_mul]
-        rw [show (HahnSeries.single (0 : ℤ) (1 : κ)) = 1 from rfl, one_mul]
-    _ = intSeriesC κ eisenstein4 ^ 3 := by
-        rw [jNum, mul_assoc, mul_comm dedekindEtaUnitInv, dedekindEtaUnit_mul_inv, mul_one, intSeriesC_pow]
-
 theorem intSeriesC_ne_zero_of_constantCoeff {q : PowerSeries ℤ} (hq : PowerSeries.constantCoeff q = 1) :
     intSeriesC κ q ≠ 0 := by
   intro h0
@@ -217,14 +142,6 @@ theorem intSeriesC_ne_zero_of_constantCoeff {q : PowerSeries ℤ} (hq : PowerSer
   have h2 := congrArg (PowerSeries.coeff 0) h1
   rw [PowerSeries.coeff_map, PowerSeries.coeff_zero_eq_constantCoeff_apply, hq, map_one, map_zero] at h2
   exact one_ne_zero h2
-
-theorem eisenstein4_ne_zero : intSeriesC κ eisenstein4 ≠ 0 :=
-  intSeriesC_ne_zero_of_constantCoeff κ constantCoeff_eisenstein4
-
-theorem eisenstein4_eq_mk_sigma :
-    eisenstein4 = PowerSeries.mk fun n => if n = 0 then (1 : ℤ) else 240 * (ArithmeticFunction.sigma 3 n : ℤ) := by
-  ext n
-  simp only [eisenstein4, PowerSeries.coeff_mk, ArithmeticFunction.sigma_apply, Nat.cast_sum, Nat.cast_pow]
 
 theorem aeval_jqModC_ne_zero {Q : κ[X]} (hQ : Q ≠ 0) : aeval (jqModC κ) Q ≠ 0 :=
   fun h => ModularCurve.transcendental_jqModC κ ⟨Q, hQ, h⟩
@@ -239,87 +156,6 @@ theorem cast_1728_ne_zero (q : ℕ) (hp : q.Prime) (hq : 5 ≤ q) [CharP κ q] :
   · have := Nat.le_of_dvd (by norm_num) (Nat.Prime.dvd_of_dvd_pow hp h3); omega
 
 end QSeries
-
-theorem elim {L : Type*} [Field L] {T j k D E S σ : L} {N m e₄ e₆ : ℕ}
-    (hN : N = 6 * m + 2 * e₄ + 3 * e₆) (hσ : σ ^ 12 = 1)
-    (hS : T ^ N * S = σ * (j ^ (4 * m + e₄ + 2 * e₆) * k ^ (3 * m + e₄ + e₆)))
-    (h6 : T ^ 6 = j ^ 4 * k ^ 3 * D) (hE : j * D = E ^ 3) (hj : j ≠ 0) (hk : k ≠ 0) :
-    E ^ (6 * N) * S ^ 12 * k ^ (6 * e₆) = j ^ (12 * m + 6 * e₆) := by
-  have eq1 : E ^ (6 * N) = j ^ (2 * N) * D ^ (2 * N) := by
-    rw [show E ^ (6 * N) = (E ^ 3) ^ (2 * N) by ring, ← hE, mul_pow]
-  have eq2 : D ^ (2 * N) * (j ^ (8 * N) * k ^ (6 * N)) = T ^ (12 * N) := by
-    rw [show T ^ (12 * N) = (T ^ 6) ^ (2 * N) by ring, h6]; ring
-  have eq3 : T ^ (12 * N) * S ^ 12 = j ^ (12 * (4 * m + e₄ + 2 * e₆)) * k ^ (12 * (3 * m + e₄ + e₆)) := by
-    calc T ^ (12 * N) * S ^ 12 = (T ^ N * S) ^ 12 := by ring
-      _ = (σ * (j ^ (4 * m + e₄ + 2 * e₆) * k ^ (3 * m + e₄ + e₆))) ^ 12 := by rw [hS]
-      _ = _ := by rw [mul_pow, hσ, one_mul]; ring
-  have key : E ^ (6 * N) * S ^ 12 * k ^ (6 * e₆) * (j ^ (8 * N) * k ^ (6 * N)) =
-      j ^ (12 * m + 6 * e₆) * (j ^ (8 * N) * k ^ (6 * N)) := by
-    calc E ^ (6 * N) * S ^ 12 * k ^ (6 * e₆) * (j ^ (8 * N) * k ^ (6 * N))
-        = j ^ (2 * N) * k ^ (6 * e₆) * (D ^ (2 * N) * (j ^ (8 * N) * k ^ (6 * N))) * S ^ 12 := by
-          rw [eq1]; ring
-      _ = j ^ (2 * N) * k ^ (6 * e₆) * (T ^ (12 * N) * S ^ 12) := by rw [eq2]; ring
-      _ = j ^ (2 * N) * k ^ (6 * e₆) * (j ^ (12 * (4 * m + e₄ + 2 * e₆)) * k ^ (12 * (3 * m + e₄ + e₆))) := by
-          rw [eq3]
-      _ = j ^ (12 * m + 6 * e₆) * (j ^ (8 * N) * k ^ (6 * N)) := by subst hN; ring
-  exact mul_right_cancel₀ (mul_ne_zero (pow_ne_zero _ hj) (pow_ne_zero _ hk)) key
-
-theorem final {K F : Type*} [Field K] [IsAlgClosed K] [DecidableEq K] [Field F] [Algebra K F]
-    (x : Place K F) {J u b : F} {S : K[X]} {m e₄ e₆ N : ℕ} (he₄ : e₄ ≤ 1) (he₆ : e₆ ≤ 1)
-    (hNm : N = 6 * m + 2 * e₄ + 3 * e₆) (hSmonic : S.Monic) (hS0 : S.eval 0 ≠ 0)
-    (hS1728 : S.eval 1728 ≠ 0) (h1728 : (1728 : K) ≠ 0)
-    (hJc : ∀ r : K, J - algebraMap K F r ≠ 0) (hSJ : aeval J S ≠ 0) (hb0 : b ≠ 0) (hu0 : u ≠ 0)
-    (hK : b ^ 12 * J ^ (12 * m + 6 * e₆) =
-      u ^ (6 * N) * (J - algebraMap K F 1728) ^ (6 * e₆) * (aeval J S) ^ 12)
-    (hxu : 3 * x.ord u = x.ord J) {j₀ : K} (hj₀ : 1 ≤ x.ord (J - algebraMap K F j₀)) :
-    (jWidth j₀ : ℤ) * x.ord b = x.ord (aeval J (X ^ e₄ * (X - C (1728 : K)) ^ e₆ * S)) := by
-  have hJ0 : J ≠ 0 := by
-    have h := hJc 0
-    rwa [map_zero, sub_zero] at h
-  have hJ' : J - algebraMap K F 1728 ≠ 0 := hJc 1728
-
-  have hord := congrArg x.ord hK
-  rw [x.ord_mul (pow_ne_zero _ hb0) (pow_ne_zero _ hJ0), ord_pow', ord_pow',
-    x.ord_mul (mul_ne_zero (pow_ne_zero _ hu0) (pow_ne_zero _ hJ')) (pow_ne_zero _ hSJ),
-    x.ord_mul (pow_ne_zero _ hu0) (pow_ne_zero _ hJ'), ord_pow', ord_pow', ord_pow'] at hord
-  have hmain : 12 * x.ord b = 4 * (e₄ : ℤ) * x.ord J +
-      6 * (e₆ : ℤ) * x.ord (J - algebraMap K F 1728) + 12 * x.ord (aeval J S) := by
-    subst hNm
-    push_cast at hord
-    linear_combination hord + (12 * (m : ℤ) + 4 * e₄ + 6 * e₆) * hxu
-
-  have hP : aeval J (X ^ e₄ * (X - C (1728 : K)) ^ e₆ * S) =
-      J ^ e₄ * (J - algebraMap K F 1728) ^ e₆ * aeval J S := by
-    rw [map_mul, map_mul, map_pow, map_pow, map_sub, aeval_X, aeval_C]
-  have hordP : x.ord (aeval J (X ^ e₄ * (X - C (1728 : K)) ^ e₆ * S)) =
-      (e₄ : ℤ) * x.ord J + (e₆ : ℤ) * x.ord (J - algebraMap K F 1728) + x.ord (aeval J S) := by
-    rw [hP, x.ord_mul (mul_ne_zero (pow_ne_zero _ hJ0) (pow_ne_zero _ hJ')) hSJ,
-      x.ord_mul (pow_ne_zero _ hJ0) (pow_ne_zero _ hJ'), ord_pow', ord_pow']
-  rw [hordP]
-
-  rcases eq_or_ne j₀ 0 with rfl | hj₀0
-  · have hk0 : x.ord (J - algebraMap K F 1728) = 0 := ord_sub_algebraMap_eq_zero x hJc hj₀ h1728
-    have hS' : x.ord (aeval J S) = 0 := ord_aeval_eq_zero x hJc hj₀ hSmonic hS0
-    rw [jWidth_of_eq_zero rfl, hk0, hS']
-    rw [hk0, hS'] at hmain
-    interval_cases e₄ <;> push_cast at hmain ⊢ <;> omega
-  · rcases eq_or_ne j₀ 1728 with rfl | hj₀1728
-    · have hJord : x.ord J = 0 := by
-        have h := ord_sub_algebraMap_eq_zero x hJc hj₀ (r := 0) h1728.symm
-        rwa [map_zero, sub_zero] at h
-      have hS' : x.ord (aeval J S) = 0 := ord_aeval_eq_zero x hJc hj₀ hSmonic hS1728
-      rw [jWidth_of_eq_1728 rfl h1728, hJord, hS']
-      rw [hJord, hS'] at hmain
-      interval_cases e₆ <;> push_cast at hmain ⊢ <;> omega
-    · have hJord : x.ord J = 0 := by
-        have h := ord_sub_algebraMap_eq_zero x hJc hj₀ (r := 0) (Ne.symm hj₀0)
-        rwa [map_zero, sub_zero] at h
-      have hk0 : x.ord (J - algebraMap K F 1728) = 0 :=
-        ord_sub_algebraMap_eq_zero x hJc hj₀ (Ne.symm hj₀1728)
-      rw [jWidth_of_ne hj₀0 hj₀1728, hJord, hk0]
-      rw [hJord, hk0] at hmain
-      push_cast at hmain ⊢
-      omega
 
 end HasseOrdBody
 

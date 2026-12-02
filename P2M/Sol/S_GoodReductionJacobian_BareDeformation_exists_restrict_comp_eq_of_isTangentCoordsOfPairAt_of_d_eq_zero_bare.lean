@@ -132,12 +132,6 @@ theorem ρ_ι (r : 𝒰.Idx 2) (ℓ : Fin 3) :
       D₀.A.homOfLE (𝒰.inter_le_inter_face r ℓ) ≫ (τ (𝒰.face r ℓ)).hom ≫ (𝒰.inter (𝒰.face r ℓ)).ι := by
   rw [← Scheme.homOfLE_ι D₀.A (𝒰.inter_le_inter_face r ℓ), ← Category.assoc, ρ_fac, Category.assoc]
 
-theorem ρ_base (r : 𝒰.Idx 2) (ℓ : Fin 3) (x : (↑(𝒰.inter r) : Scheme.{0})) : (ρ hπ hker D₀ 𝒰 τ hτg r ℓ).base x = x := by
-  apply (𝒰.inter r).ι.isOpenEmbedding.injective
-  rw [← Scheme.Hom.comp_apply, ρ_ι, Scheme.Hom.comp_apply, Scheme.Hom.comp_apply,
-    base_apply_eq _ _ _ (surjective_g_restrict hπ hker D₀ _) (hτg _)]
-  simp
-
 include hτB in
 theorem ρ_over (r : 𝒰.Idx 2) (ℓ : Fin 3) :
     ρ hπ hker D₀ 𝒰 τ hτg r ℓ ≫ (𝒰.inter r).ι ≫ D₀.f = (𝒰.inter r).ι ≫ D₀.f := by
@@ -158,11 +152,6 @@ namespace P2mWs2RG2
 section ChartsB
 
 variable {T' : Type} [CommRing T'] {Y : Scheme.{0}} (q : Y ⟶ Spec (CommRingCat.of T'))
-
-theorem appLE_top_res {U U' : Y.Opens} (h : U ≤ U') :
-    ((Scheme.ΓSpecIso (CommRingCat.of T')).inv ≫ q.appLE ⊤ U' le_top) ≫ Y.presheaf.map (homOfLE h).op =
-      (Scheme.ΓSpecIso (CommRingCat.of T')).inv ≫ q.appLE ⊤ U le_top := by
-  rw [Category.assoc, Scheme.Hom.appLE_map]
 
 theorem fromSpec_comp_eq' {U : Y.Opens} (hU : IsAffineOpen U) :
     hU.fromSpec ≫ q = Spec.map ((Scheme.ΓSpecIso (CommRingCat.of T')).inv ≫ q.appLE ⊤ U le_top) := by

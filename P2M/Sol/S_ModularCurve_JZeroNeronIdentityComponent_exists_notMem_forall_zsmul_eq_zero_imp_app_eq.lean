@@ -29,23 +29,6 @@ theorem Module.eq_zero_of_smul_eq_self_of_mem_of_pow_smul_eq_zero
   rw [← hpow k]
   exact hk _ (Ideal.pow_mem_pow ht k)
 
-p2m_open_scoped "Module" in
-
-theorem Module.smul_eq_zero_of_smul_smul_eq_of_forall_smul_eq_self_imp
-    {T : Type*} [CommRing T] {M : Type*} [AddCommGroup M] [Module T M]
-    (t : T) (x : M) (hidem : t • (t • x) = t • x) (hfix : ∀ y : M, t • y = y → y = 0) : t • x = 0 :=
-  hfix _ hidem
-
-p2m_open_scoped "Module" in
-
-theorem Module.forall_eq_zero_of_mem_of_smul_eq_self_iff
-    {T : Type*} [CommRing T] {M : Type*} [AddCommGroup M] [Module T M]
-    (𝔓 : Ideal T) (t : T) (ht : t ∈ 𝔓) (V : Set M)
-    (hV : ∀ x ∈ V, t • x = x ∧ ∃ k : ℕ, ∀ a ∈ 𝔓 ^ k, a • x = 0) : ∀ x ∈ V, x = 0 := by
-  intro x hx
-  obtain ⟨hfix, k, hk⟩ := hV x hx
-  exact Module.eq_zero_of_smul_eq_self_of_mem_of_pow_smul_eq_zero 𝔓 t ht x hfix k hk
-
 namespace ModularCurve p2m_export "ModularCurve" "JZeroNeronIdentityComponent eisensteinPrimaryTorsionBar jZeroTorsion heckeModuleBar heckeModuleBar_C_smul JZero HeckeAlg eisensteinEval eisensteinMaximalIdeal JZeroNeronIdentityComponent.isReduced_schemeKer_pow" namespace JZeroNeronIdentityComponent p2m_export "ModularCurve.JZeroNeronIdentityComponent" "G L comm separated pts pts_add g isReduced_schemeKer_pow" end ModularCurve.JZeroNeronIdentityComponent
 p2m_open_scoped "ModularCurve ModularCurve.JZeroNeronIdentityComponent" in
 

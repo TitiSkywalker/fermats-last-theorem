@@ -193,15 +193,6 @@ def frame (p : ℕ × Fin n) : R.integers := x ^ p.1 * y p.2
     ((frame R x y p : R.integers) : F) = (x : F) ^ p.1 * (y p.2 : F) := by
   simp [frame]
 
-include hx in
-
-theorem linearIndependent_residue_pow :
-    LinearIndependent (ResidueField A) (fun j : ℕ => R.residue (x ^ j)) := by
-  have : (fun j : ℕ => R.residue (x ^ j)) = fun j => (R.residue x) ^ j := by
-    funext j; rw [map_pow]
-  rw [this]
-  exact (linearIndependent_pow_iff_transcendental _).mpr hx
-
 include hx hy in
 
 theorem linearIndependent_residue_frame :

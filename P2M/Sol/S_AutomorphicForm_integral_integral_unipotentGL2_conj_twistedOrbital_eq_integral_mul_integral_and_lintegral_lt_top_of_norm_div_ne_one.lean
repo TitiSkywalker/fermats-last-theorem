@@ -176,9 +176,6 @@ abbrev ιA : L →+* AdeleRing (𝓞 L) L := algebraMap L (AdeleRing (𝓞 L) L)
 
 abbrev θ : AdeleRing (𝓞 L) L ≃+* AdeleRing (𝓞 L) L := (D.act σ : RingAut (AdeleRing (𝓞 L) L))
 
-abbrev actU : (AdeleRing (𝓞 L) L)ˣ →* (AdeleRing (𝓞 L) L)ˣ :=
-  Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* _)
-
 theorem centralScalar_comm (z : (AdeleRing (𝓞 L) L)ˣ) (g : AdelicGL2 (𝓞 L) L) :
     centralScalar (𝓞 L) L z * g = g * centralScalar (𝓞 L) L z := by
   refine Units.ext ?_
@@ -197,16 +194,6 @@ theorem sigmaAdelicAct_unipotent (t : AdeleRing (𝓞 L) L) :
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [sigmaAdelicAct_apply, unipotentGL2_coe, unipotentGL2_coe]
   fin_cases i <;> fin_cases j <;> simp
-
-theorem sigmaAdelicAct_diag2 (P Q : (AdeleRing (𝓞 L) L)ˣ) :
-    sigmaAdelicAct K L D σ (diag2 P Q) = diag2 (actU K L D σ P) (actU K L D σ Q) := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [sigmaAdelicAct_apply, diag2_val, diag2_val]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
-    sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z) = centralScalar (𝓞 L) L (actU K L D σ z) := by
-  rw [centralScalar_eq_diag2, centralScalar_eq_diag2, sigmaAdelicAct_diag2]
 
 theorem globalPoints_apply (g : GL (Fin 2) L) (i j : Fin 2) :
     ((globalPoints (𝓞 L) L g : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j =
@@ -238,8 +225,6 @@ def θh : AdeleRing (𝓞 L) L ≃ₜ AdeleRing (𝓞 L) L :=
       exact h }
 
 theorem θh_apply (v : AdeleRing (𝓞 L) L) : θh K L D σ v = θ K L D σ v := rfl
-
-theorem coe_θh : (θh K L D σ : AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = (D.act σ : RingAut (AdeleRing (𝓞 L) L)) := rfl
 
 end Adelic
 
@@ -389,12 +374,6 @@ theorem exists_isCompact_support_G (hφs : HasCompactSupport φ) :
     rw [map_inv]
     exact (D.act σ : RingAut (AdeleRing (𝓞 L) L)).apply_symm_apply _
   exact ⟨⟨_, ⟨_, hmem, rfl⟩, hθ⟩, ⟨_, hmem, rfl⟩⟩
-
-theorem hasCompactSupport_Gu (hφs : HasCompactSupport φ) : HasCompactSupport (Gu K L D σ ξ t' φ y) := by
-  obtain ⟨Cu, hCu, Cw, hCw, hsub⟩ := exists_isCompact_support_G K L D σ ξ t' φ y hφs
-  refine HasCompactSupport.of_support_subset_isCompact (hCw.prod hCu) ?_
-  rintro ⟨w, u⟩ h
-  exact Set.mk_mem_prod (hsub w u h).2 (hsub w u h).1
 
 end Kernel
 

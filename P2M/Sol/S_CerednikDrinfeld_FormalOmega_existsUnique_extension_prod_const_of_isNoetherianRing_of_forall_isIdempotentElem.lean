@@ -19,10 +19,6 @@ p2m_open "CerednikDrinfeld.FormalOmega.AlgFunctor"
 
 variable {𝒪 : Type} [CommRing 𝒪]
 
-theorem prod_const_map (F : AlgFunctor 𝒪) (G : Type) {B : Type} [CommRing B] [Algebra 𝒪 B] {B' : Type} [CommRing B'] [Algebra 𝒪 B']
-    (φ : B →ₐ[𝒪] B') (x : (AlgFunctor.prod F (AlgFunctor.const G)).obj B) :
-    (AlgFunctor.prod F (AlgFunctor.const G)).map φ x = ((F.map φ x.1, x.2) : F.obj B' × G) := rfl
-
 end ExtendProdConst
 
 open ExtendProdConst in

@@ -106,9 +106,6 @@ local notation "B̄" => (B₀ ⧸ Ideal.span {((p : ℕ) : B₀)})
 noncomputable def ιB : B₀ →+* T :=
   (Algebra.TensorProduct.includeRight : B₀ →ₐ[Zp] T).toRingHom
 
-omit hp [CharP κ p] in
-theorem ιB_apply (b : B₀) : ιB p κ b = (1 : κ) ⊗ₜ[Zp] b := rfl
-
 omit hp in
 theorem ιB_natCast : ιB p κ ((p : ℕ) : B₀) = 0 := by
   rw [map_natCast, Algebra.TensorProduct.natCast_def, CharP.cast_eq_zero, TensorProduct.zero_tmul]

@@ -55,8 +55,6 @@ noncomputable def τ : ↥K.fixingSubgroup →* (↥L ≃ₐ[ℚ] ↥L) where
   map_mul' γ γ' := AlgEquiv.ext fun y => Subtype.ext (by
     rw [coe_τL, AlgEquiv.mul_apply, coe_τL, coe_τL]; rfl)
 
-lemma τ_apply (γ : ↥K.fixingSubgroup) : τ K L hKL γ = τL K L hKL γ := rfl
-
 lemma τ_spec (γ : ↥K.fixingSubgroup) (y : ↥L) : (γ : Γ) (y : Qbar) = ((τ K L hKL γ y : ↥L) : Qbar) := (coe_τL K L hKL γ y).symm
 
 noncomputable def eO : 𝓞 ↥L ≃+* 𝓞 ↥(levelField K L hKL) := NumberField.RingOfIntegers.mapRingEquiv (levelFieldEquiv K L hKL)
@@ -171,10 +169,6 @@ noncomputable def Φ₃ : ↥(Submodule.torsionBy ℤ (sClassGroupRep ↥L ↥L 
     ↥(Submodule.torsionBy ℤ (sClassGroupRep ↥K ↥(levelField K L hKL) S) (p : ℤ)) :=
   LinearEquiv.ofSubmodules (Φ₂ K L hKL S) _ _ (map_torsionBy K L hKL S p)
 
-lemma coe_Φ₃ (x : ↥(Submodule.torsionBy ℤ (sClassGroupRep ↥L ↥L S) (p : ℤ))) :
-    ((Φ₃ K L hKL S p x : ↥(Submodule.torsionBy ℤ (sClassGroupRep ↥K ↥(levelField K L hKL) S) (p : ℤ))) :
-      sClassGroupRep ↥K ↥(levelField K L hKL) S) = Φ₂ K L hKL S x := rfl
-
 end PairTransportCl
 
 namespace PairTransportCl
@@ -191,10 +185,6 @@ noncomputable def eT : ↥(Submodule.torsionBy ℤ (sClassGroupRep ↥L ↥L S) 
     ((Φ₃ K L hKL S p).symm.toLinearMap.toAddMonoidHom.toZModLinearMap p)
     (LinearMap.ext fun x => (Φ₃ K L hKL S p).apply_symm_apply x)
     (LinearMap.ext fun x => (Φ₃ K L hKL S p).symm_apply_apply x)
-
-lemma coe_eT (x : ↥(Submodule.torsionBy ℤ (sClassGroupRep ↥L ↥L S) (p : ℤ))) :
-    ((eT K L hKL S p x : ↥(Submodule.torsionBy ℤ (sClassGroupRep ↥K ↥(levelField K L hKL) S) (p : ℤ))) :
-      sClassGroupRep ↥K ↥(levelField K L hKL) S) = Φ₂ K L hKL S x := rfl
 
 lemma ringOfIntegersAut_comm (γ : ↥K.fixingSubgroup) :
     (ringOfIntegersAut ℚ ↥L (τ K L hKL γ)).trans (eO K L hKL) =

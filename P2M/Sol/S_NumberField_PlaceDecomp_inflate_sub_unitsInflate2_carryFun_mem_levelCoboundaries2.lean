@@ -468,14 +468,6 @@ lemma isLevelConstant₁_unitsInflate₁ (hL : eb_HasLevel q L) (b : (L ≃ₐ[�
   refine ⟨F, hF, fun g s hs => ?_⟩
   simp only [unitsInflate₁_apply, map_mul, hFfix s hs, mul_one]
 
-variable {L} in
-
-lemma isLevelConstant₂_unitsInflate₂ (hL : eb_HasLevel q L) (f : (L ≃ₐ[ℚ_[q]] L) × (L ≃ₐ[ℚ_[q]] L) → Additive (L)ˣ) :
-    IsLevelConstant₂ (localGaloisToGlobal q) (unitsInflate₂ L f) := by
-  obtain ⟨F, hF, hFfix⟩ := hL
-  refine ⟨F, hF, fun g g' s s' hs hs' => ?_⟩
-  simp only [unitsInflate₂_apply, map_mul, hFfix s hs, hFfix s' hs', mul_one]
-
 lemma unitsInflate₂_d₁₂ (b : (L ≃ₐ[ℚ_[q]] L) → Additive (L)ˣ) :
     unitsInflate₂ L ((d₁₂ (Rep.ofAlgebraAutOnUnits ℚ_[q] L)).hom b)
       = (d₁₂ (Rep.ofAlgebraAutOnUnits ℚ_[q] Ω)).hom (unitsInflate₁ L b) := by

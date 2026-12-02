@@ -55,73 +55,6 @@ p2m_open "AlgebraicGeometry.Scheme.IdealSheafData"
 
 variable {Y : Scheme.{u}}
 
-def shuffle (A B C D : Y.Modules) : (A ⊗ B) ⊗ (C ⊗ D) ≅ (A ⊗ C) ⊗ (B ⊗ D) :=
-  α_ A B (C ⊗ D) ≪≫ whiskerLeftIso A ((α_ B C D).symm ≪≫ whiskerRightIso (β_ B C) D ≪≫ α_ C B D) ≪≫
-    (α_ A C (B ⊗ D)).symm
-
-def shuffle' (A B C D : Y.Modules) : (A ⊗ B) ⊗ (C ⊗ D) ≅ (A ⊗ D) ⊗ (B ⊗ C) :=
-  whiskerLeftIso (A ⊗ B) (β_ C D) ≪≫ shuffle A B D C
-
-abbrev pf (J K : Y.IdealSheafData) : Y.Modules := J.invModule ⊗ K.module
-
-theorem nonempty_module_top_iso : Nonempty ((⊤ : Y.IdealSheafData).module ≅ 𝟙_ Y.Modules) := by
-  obtain ⟨⟨e⟩, -⟩ := (isInvertible_top (X := Y)).nonempty_module_tensor_invModule_iso
-  obtain ⟨μ⟩ := (isInvertible_top (X := Y)).nonempty_mul_module_iso_tensor (isInvertible_top (X := Y))
-  have hμ : (⊤ : Y.IdealSheafData).module ⊗ (⊤ : Y.IdealSheafData).module ≅ (⊤ : Y.IdealSheafData).module :=
-    μ.symm ≪≫ eqToIso (congrArg Scheme.IdealSheafData.module (top_mul (⊤ : Y.IdealSheafData)))
-  exact ⟨(ρ_ _).symm ≪≫ whiskerLeftIso _ e.symm ≪≫ (α_ _ _ _).symm ≪≫ whiskerRightIso hμ _ ≪≫ e⟩
-
-theorem nonempty_invModule_top_iso : Nonempty ((⊤ : Y.IdealSheafData).invModule ≅ 𝟙_ Y.Modules) := by
-  obtain ⟨-, ⟨e⟩⟩ := (isInvertible_top (X := Y)).nonempty_module_tensor_invModule_iso
-  obtain ⟨m⟩ := nonempty_module_top_iso (Y := Y)
-  exact ⟨(ρ_ _).symm ≪≫ whiskerLeftIso _ m.symm ≪≫ e⟩
-
-theorem nonempty_pf_top_top_iso : Nonempty (pf (⊤ : Y.IdealSheafData) ⊤ ≅ 𝟙_ Y.Modules) :=
-  ((isInvertible_top (X := Y)).nonempty_module_tensor_invModule_iso).2
-
-theorem IsInvertible.listProd {ι : Type v} (f : ι → Y.IdealSheafData) :
-    ∀ (l : List ι), (∀ i ∈ l, (f i).IsInvertible) → (l.map f).prod.IsInvertible
-  | [], _ => by simpa using (isInvertible_top (X := Y))
-  | (i :: l), h => by
-      rw [List.map_cons, List.prod_cons]
-      exact (h i (by simp)).mul (IsInvertible.listProd f l (fun j hj => h j (by simp [hj])))
-
-theorem IsInvertible.finsetProd {ι : Type v} (f : ι → Y.IdealSheafData) (s : Finset ι)
-    (h : ∀ i ∈ s, (f i).IsInvertible) : (∏ i ∈ s, f i).IsInvertible := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (isInvertible_top (X := Y))
-  | insert a s ha ih =>
-      rw [Finset.prod_insert ha]
-      exact (h a (by simp)).mul (ih (fun i hi => h i (by simp [hi])))
-
-theorem nonempty_pf_mul_iso {J J' K K' : Y.IdealSheafData} (hJ : J.IsInvertible) (hJ' : J'.IsInvertible)
-    (hK : K.IsInvertible) (hK' : K'.IsInvertible) :
-    Nonempty (pf (J * J') (K * K') ≅ pf J K ⊗ pf J' K') := by
-  obtain ⟨a⟩ := hJ.nonempty_mul_invModule_iso_tensor hJ'
-  obtain ⟨b⟩ := hK.nonempty_mul_module_iso_tensor hK'
-  exact ⟨(a ⊗ᵢ b) ≪≫ shuffle _ _ _ _⟩
-
-def contract {A B C D : Y.Modules} (e : B ⊗ D ≅ 𝟙_ Y.Modules) : (A ⊗ B) ⊗ (C ⊗ D) ≅ A ⊗ C :=
-  shuffle A B C D ≪≫ whiskerLeftIso _ e ≪≫ ρ_ _
-
-theorem nonempty_pf_congr {J J' K K' : Y.IdealSheafData} (hJ : J.IsInvertible) (hJ' : J'.IsInvertible)
-    (hK : K.IsInvertible) (hK' : K'.IsInvertible) (h : J * K' = J' * K) :
-    Nonempty (pf J K ≅ pf J' K') := by
-  obtain ⟨a⟩ := hJ.nonempty_mul_invModule_iso_tensor hK'
-  obtain ⟨a'⟩ := hJ'.nonempty_mul_invModule_iso_tensor hK
-  obtain ⟨-, ⟨eK⟩⟩ := hK.nonempty_module_tensor_invModule_iso
-  obtain ⟨-, ⟨eK'⟩⟩ := hK'.nonempty_module_tensor_invModule_iso
-
-  have c : J.invModule ⊗ K'.invModule ≅ J'.invModule ⊗ K.invModule :=
-    a.symm ≪≫ eqToIso (congrArg Scheme.IdealSheafData.invModule h) ≪≫ a'
-
-  have l : (J.invModule ⊗ K'.invModule) ⊗ (K.module ⊗ K'.module) ≅ pf J K :=
-    contract eK'
-  have r : (J'.invModule ⊗ K.invModule) ⊗ (K.module ⊗ K'.module) ≅ pf J' K' :=
-    whiskerLeftIso _ (β_ _ _) ≪≫ contract eK
-  exact ⟨l.symm ≪≫ whiskerRightIso c _ ≪≫ r⟩
-
 variable {V : Type v}
 
 def twistL (P : V → Y.IdealSheafData) (D : V → ℤ) (l : List V) : Y.Modules :=
@@ -132,42 +65,8 @@ def twistL (P : V → Y.IdealSheafData) (D : V → ℤ) (l : List V) : Y.Modules
 @[scoped simp] theorem twistL_cons (P : V → Y.IdealSheafData) (D : V → ℤ) (v : V) (l : List V) :
     twistL P D (v :: l) = (P v ^ (D v).toNat).invModule ⊗ ((P v ^ (-(D v)).toNat).module ⊗ twistL P D l) := rfl
 
-theorem nonempty_twistL_iso_of_forall_eq (P P' : V → Y.IdealSheafData) (D : V → ℤ) :
-    ∀ (l : List V), (∀ v ∈ l, P v = P' v) → Nonempty (twistL P D l ≅ twistL P' D l)
-  | [], _ => ⟨(Iso.refl (𝟙_ Y.Modules) : twistL P D [] ≅ twistL P' D [])⟩
-  | (v :: l), h => by
-      obtain ⟨e⟩ := nonempty_twistL_iso_of_forall_eq P P' D l (fun w hw => h w (by simp [hw]))
-      have hv : P v = P' v := h v (by simp)
-      refine ⟨?_⟩
-      change (P v ^ (D v).toNat).invModule ⊗ ((P v ^ (-(D v)).toNat).module ⊗ twistL P D l) ≅
-        (P' v ^ (D v).toNat).invModule ⊗ ((P' v ^ (-(D v)).toNat).module ⊗ twistL P' D l)
-      exact eqToIso (congrArg (fun I : Y.IdealSheafData => (I ^ (D v).toNat).invModule) hv) ⊗ᵢ
-        (eqToIso (congrArg (fun I : Y.IdealSheafData => (I ^ (-(D v)).toNat).module) hv) ⊗ᵢ e)
-
 abbrev Jp (P : V → Y.IdealSheafData) (D : V → ℤ) (l : List V) : Y.IdealSheafData :=
   (l.map fun v => P v ^ (D v).toNat).prod
-abbrev Jn (P : V → Y.IdealSheafData) (D : V → ℤ) (l : List V) : Y.IdealSheafData :=
-  (l.map fun v => P v ^ (-(D v)).toNat).prod
-
-theorem isInvertible_Jp (P : V → Y.IdealSheafData) (D : V → ℤ) (l : List V) (h : ∀ v ∈ l, (P v).IsInvertible) :
-    (Jp P D l).IsInvertible :=
-  IsInvertible.listProd _ l (fun v hv => (h v hv).pow _)
-theorem isInvertible_Jn (P : V → Y.IdealSheafData) (D : V → ℤ) (l : List V) (h : ∀ v ∈ l, (P v).IsInvertible) :
-    (Jn P D l).IsInvertible :=
-  IsInvertible.listProd _ l (fun v hv => (h v hv).pow _)
-
-theorem nonempty_twistL_iso_pf (P : V → Y.IdealSheafData) (D : V → ℤ) :
-    ∀ (l : List V), (∀ v ∈ l, (P v).IsInvertible) → Nonempty (twistL P D l ≅ pf (Jp P D l) (Jn P D l))
-  | [], _ => ⟨(nonempty_pf_top_top_iso (Y := Y)).some.symm⟩
-  | (v :: l), h => by
-      have hv : (P v).IsInvertible := h v (by simp)
-      have hl : ∀ w ∈ l, (P w).IsInvertible := fun w hw => h w (by simp [hw])
-      obtain ⟨e⟩ := nonempty_twistL_iso_pf P D l hl
-      obtain ⟨m⟩ := nonempty_pf_mul_iso (hv.pow (D v).toNat) (isInvertible_Jp P D l hl)
-        (hv.pow (-(D v)).toNat) (isInvertible_Jn P D l hl)
-      refine ⟨whiskerLeftIso _ (whiskerLeftIso _ e) ≪≫ (α_ _ _ _).symm ≪≫ m.symm ≪≫ eqToIso ?_⟩
-      simp [Jp, Jn]
-
 theorem isInvertible_twistL (P : V → Y.IdealSheafData) (D : V → ℤ) :
     ∀ (l : List V), (∀ v ∈ l, (P v).IsInvertible) → Scheme.Modules.IsInvertible (twistL P D l)
   | [], _ => Scheme.Modules.isInvertible_unit Y
@@ -177,96 +76,7 @@ theorem isInvertible_twistL (P : V → Y.IdealSheafData) (D : V → ℤ) :
       exact (hv.pow _).isInvertible_invModule.tensor
         ((hv.pow _).isInvertible_module.tensor (isInvertible_twistL P D l (fun w hw => h w (by simp [hw]))))
 
-theorem nonempty_twistL_iso_unit_of_forall_eq_top (P : V → Y.IdealSheafData) (D : V → ℤ) :
-    ∀ (l : List V), (∀ v ∈ l, P v = ⊤) → Nonempty (twistL P D l ≅ 𝟙_ Y.Modules)
-  | [], _ => ⟨Iso.refl _⟩
-  | (v :: l), h => by
-      obtain ⟨e⟩ := nonempty_twistL_iso_unit_of_forall_eq_top P D l (fun w hw => h w (by simp [hw]))
-      obtain ⟨a⟩ := nonempty_invModule_top_iso (Y := Y)
-      obtain ⟨b⟩ := nonempty_module_top_iso (Y := Y)
-      have hv : P v = ⊤ := h v (by simp)
-      have ha : (P v ^ (D v).toNat).invModule ≅ 𝟙_ Y.Modules :=
-        eqToIso (by rw [hv, ← one_eq_top, one_pow]) ≪≫ a
-      have hb : (P v ^ (-(D v)).toNat).module ≅ 𝟙_ Y.Modules :=
-        eqToIso (by rw [hv, ← one_eq_top, one_pow]) ≪≫ b
-      exact ⟨(ha ⊗ᵢ (hb ⊗ᵢ e)) ≪≫ whiskerLeftIso _ (λ_ _) ≪≫ λ_ _⟩
-
-theorem comap_pow {Y' : Scheme.{u}} (I : Y.IdealSheafData) (f : Y' ⟶ Y) :
-    ∀ n : ℕ, (I ^ n).comap f = I.comap f ^ n
-  | 0 => by rw [pow_zero, pow_zero, one_eq_top, one_eq_top, comap_top]
-  | (n + 1) => by rw [pow_succ, pow_succ, comap_mul, comap_pow I f n]
-
-theorem nonempty_pullback_twistL_iso {Y' : Scheme.{u}} (f : Y' ⟶ Y) (P : V → Y.IdealSheafData)
-    (Q : V → Y'.IdealSheafData) (D : V → ℤ) :
-    ∀ (l : List V), (∀ v ∈ l, (P v).IsInvertible ∧ (P v).comap f = Q v ∧ (Q v).IsInvertible) →
-      Nonempty ((Scheme.Modules.pullback f).obj (twistL P D l) ≅ twistL Q D l)
-  | [], _ => ⟨Scheme.Modules.pullbackTensorUnitObjIso f⟩
-  | (v :: l), h => by
-      obtain ⟨hP, hPQ, hQ⟩ := h v (by simp)
-      obtain ⟨e⟩ := nonempty_pullback_twistL_iso f P Q D l (fun w hw => h w (by simp [hw]))
-      have hc : ∀ n : ℕ, ((P v ^ n).comap f) = Q v ^ n := fun n => by rw [comap_pow, hPQ]
-      have hc' : ∀ n : ℕ, ((P v ^ n).comap f).IsInvertible := fun n => by rw [hc]; exact hQ.pow n
-
-      have em : (Scheme.Modules.pullback f).obj ((P v ^ (-(D v)).toNat).module) ≅ (Q v ^ (-(D v)).toNat).module := by
-        haveI := (hP.pow (-(D v)).toNat).isIso_pullbackModuleComparison f (hc' _)
-        exact asIso ((P v ^ (-(D v)).toNat).pullbackModuleComparison f) ≪≫
-          eqToIso (congrArg Scheme.IdealSheafData.module (hc _))
-
-      obtain ⟨ei0⟩ := (hP.pow (D v).toNat).nonempty_pullback_invModule_iso f (hc' _)
-      have ei : (Scheme.Modules.pullback f).obj ((P v ^ (D v).toNat).invModule) ≅ (Q v ^ (D v).toNat).invModule :=
-        ei0 ≪≫ eqToIso (congrArg Scheme.IdealSheafData.invModule (hc _))
-      refine ⟨?_⟩
-      change (Scheme.Modules.pullback f).obj ((P v ^ (D v).toNat).invModule ⊗ ((P v ^ (-(D v)).toNat).module ⊗ twistL P D l)) ≅
-        (Q v ^ (D v).toNat).invModule ⊗ ((Q v ^ (-(D v)).toNat).module ⊗ twistL Q D l)
-      exact Scheme.Modules.pullbackTensorObjIso f _ _ ≪≫
-        (ei ⊗ᵢ (Scheme.Modules.pullbackTensorObjIso f _ _ ≪≫ (em ⊗ᵢ e)))
-
-open Classical in
-theorem Jp_toList_eq (P : V → Y.IdealSheafData) (D : V →₀ ℤ) (s : Finset V) (hs : D.support ⊆ s) :
-    Jp P D D.support.toList = ∏ v ∈ s, P v ^ (D v).toNat := by
-  rw [Jp, Finset.prod_map_toList]
-  refine Finset.prod_subset hs (fun v _ hv => ?_)
-  rw [Finsupp.notMem_support_iff.mp hv]; simp
-
-open Classical in
-theorem Jn_toList_eq (P : V → Y.IdealSheafData) (D : V →₀ ℤ) (s : Finset V) (hs : D.support ⊆ s) :
-    Jn P D D.support.toList = ∏ v ∈ s, P v ^ (-(D v)).toNat := by
-  rw [Jn, Finset.prod_map_toList]
-  refine Finset.prod_subset hs (fun v _ hv => ?_)
-  rw [Finsupp.notMem_support_iff.mp hv]; simp
-
 abbrev twist (P : V → Y.IdealSheafData) (D : V →₀ ℤ) : Y.Modules := twistL P D D.support.toList
-
-open Classical in
-theorem nonempty_twist_add_iso (P : V → Y.IdealSheafData) (D D' : V →₀ ℤ)
-    (h : ∀ v ∈ D.support ∪ D'.support, (P v).IsInvertible) :
-    Nonempty (twist P (D + D') ≅ twist P D ⊗ twist P D') := by
-  set s := D.support ∪ D'.support with hs_def
-  have hD : D.support ⊆ s := Finset.subset_union_left
-  have hD' : D'.support ⊆ s := Finset.subset_union_right
-  have hDD' : (D + D').support ⊆ s := Finsupp.support_add
-  have hinv : ∀ (E : V →₀ ℤ), E.support ⊆ s → ∀ v ∈ E.support.toList, (P v).IsInvertible :=
-    fun E hE v hv => h v (hE (Finset.mem_toList.mp hv))
-  have hPs : ∀ (g : V → ℕ), (∏ v ∈ s, P v ^ g v).IsInvertible :=
-    fun g => IsInvertible.finsetProd _ s (fun v hv => (h v hv).pow _)
-  obtain ⟨e⟩ := nonempty_twistL_iso_pf P (⇑(D + D')) (D + D').support.toList (hinv _ hDD')
-  obtain ⟨e₁⟩ := nonempty_twistL_iso_pf P D D.support.toList (hinv _ hD)
-  obtain ⟨e₂⟩ := nonempty_twistL_iso_pf P D' D'.support.toList (hinv _ hD')
-  rw [Jp_toList_eq P _ s hDD', Jn_toList_eq P _ s hDD'] at e
-  rw [Jp_toList_eq P _ s hD, Jn_toList_eq P _ s hD] at e₁
-  rw [Jp_toList_eq P _ s hD', Jn_toList_eq P _ s hD'] at e₂
-
-  have key : (∏ v ∈ s, P v ^ ((D + D') v).toNat) * ((∏ v ∈ s, P v ^ (-(D v)).toNat) * ∏ v ∈ s, P v ^ (-(D' v)).toNat) =
-      ((∏ v ∈ s, P v ^ (D v).toNat) * ∏ v ∈ s, P v ^ (D' v).toNat) * ∏ v ∈ s, P v ^ (-((D + D') v)).toNat := by
-    simp only [← Finset.prod_mul_distrib, ← pow_add]
-    refine Finset.prod_congr rfl (fun v _ => ?_)
-    congr 1
-    simp only [Finsupp.coe_add, Pi.add_apply]
-    omega
-  obtain ⟨c⟩ := nonempty_pf_congr (hPs _) ((hPs _).mul (hPs _)) (hPs _) ((hPs _).mul (hPs _)) key
-  obtain ⟨m⟩ := nonempty_pf_mul_iso (hPs fun v => (D v).toNat) (hPs fun v => (D' v).toNat)
-    (hPs fun v => (-(D v)).toNat) (hPs fun v => (-(D' v)).toNat)
-  exact ⟨e ≪≫ c ≪≫ m ≪≫ (e₁.symm ⊗ᵢ e₂.symm)⟩
 
 theorem twist_zero (P : V → Y.IdealSheafData) : twist P (0 : V →₀ ℤ) = 𝟙_ Y.Modules := by
   simp [twist, twistL]
@@ -274,40 +84,6 @@ theorem twist_zero (P : V → Y.IdealSheafData) : twist P (0 : V →₀ ℤ) = �
 theorem isInvertible_twist (P : V → Y.IdealSheafData) (D : V →₀ ℤ) (h : ∀ v ∈ D.support, (P v).IsInvertible) :
     Scheme.Modules.IsInvertible (twist P D) :=
   isInvertible_twistL P D _ (fun v hv => h v (Finset.mem_toList.mp hv))
-
-open Classical in
-theorem nonempty_twist_single_sub_single_iso (P : V → Y.IdealSheafData) (u w : V)
-    (hu : (P u).IsInvertible) (hw : (P w).IsInvertible) :
-    Nonempty (twist P (Finsupp.single u 1 - Finsupp.single w 1) ≅ (P u).invModule ⊗ (P w).module) := by
-  set D : V →₀ ℤ := Finsupp.single u 1 - Finsupp.single w 1 with hD
-  have hsupp : D.support ⊆ {u, w} := by
-    intro v hv
-    have h := Finsupp.support_sub hv
-    simp only [Finset.mem_union] at h
-    rcases h with h | h
-    · have := Finsupp.support_single_subset h; simp_all
-    · have := Finsupp.support_single_subset h; simp_all
-  have hinv : ∀ v ∈ D.support.toList, (P v).IsInvertible := by
-    intro v hv
-    have := hsupp (Finset.mem_toList.mp hv)
-    simp only [Finset.mem_insert, Finset.mem_singleton] at this
-    rcases this with rfl | rfl <;> assumption
-  have hPs : ∀ (g : V → ℕ), (∏ v ∈ ({u, w} : Finset V), P v ^ g v).IsInvertible := by
-    intro g
-    refine IsInvertible.finsetProd _ _ (fun v hv => ?_)
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hv
-    rcases hv with rfl | rfl <;> exact IsInvertible.pow ‹_› _
-  obtain ⟨e⟩ := nonempty_twistL_iso_pf P (⇑D) D.support.toList hinv
-  rw [Jp_toList_eq P D {u, w} hsupp, Jn_toList_eq P D {u, w} hsupp] at e
-
-  have key : (∏ v ∈ ({u, w} : Finset V), P v ^ (D v).toNat) * P w = P u * ∏ v ∈ ({u, w} : Finset V), P v ^ (-(D v)).toNat := by
-    by_cases huw : u = w
-    · subst huw
-      simp [hD]
-    · rw [Finset.prod_pair huw, Finset.prod_pair huw]
-      simp [hD, Finsupp.single_apply, huw, Ne.symm huw]
-  obtain ⟨c⟩ := nonempty_pf_congr (hPs _) hu (hPs _) hw key
-  exact ⟨e ≪≫ c⟩
 
 end EPkgTwist
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_isNodeUnitModule_foldr_ofPoint_tensor_foldr_ofPoint_of_forall_eq_ord_of_twoGluedSmoothCurves.EPkgTwist"
@@ -321,11 +97,6 @@ def coOpen {X C : Scheme.{u}} (i : C ⟶ X) [IsClosedImmersion i] : X.Opens :=
 
 @[scoped simp] theorem coe_coOpen {X C : Scheme.{u}} (i : C ⟶ X) [IsClosedImmersion i] :
     (coOpen i : Set X) = (Set.range i.base)ᶜ := rfl
-
-theorem ofPoint_I_congr {𝒞 S T : Scheme.{u}} (f : 𝒞 ⟶ S) [IsSeparated f] {g : T ⟶ S}
-    {a a' : T ⟶ 𝒞} (ha : a ≫ f = g) (ha' : a' ≫ f = g) (h : a = a') :
-    (RelEffCartierDiv.ofPoint f a ha).I = (RelEffCartierDiv.ofPoint f a' ha').I := by
-  subst h; rfl
 
 section KPoints
 

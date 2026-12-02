@@ -46,13 +46,6 @@ theorem torsion_of_comp_schemeNsmul_eq {R : Type u} [CommRing R] {A : Scheme.{u}
   apply Subtype.ext
   rw [RelativeGroupLaw.coe_nsmul_eq_comp_schemeNsmul, h, P.2, ← one_coe]
 
-theorem isClosedImmersion_oneSection {R : Type u} [CommRing R] {A : Scheme.{u}}
-    {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f) [IsSeparated f] :
-    IsClosedImmersion (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  have h1 : IsClosedImmersion ((L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f) := by
-    rw [(L.one (𝟙 (Spec (CommRingCat.of R)))).2]; infer_instance
-  exact IsClosedImmersion.of_comp (L.one (𝟙 (Spec (CommRingCat.of R)))).1 f
-
 theorem kerFst_comp_f {R : Type u} [CommRing R] {A : Scheme.{u}}
     {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f) (n : ℕ) :
     pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f = L.schemeKerStr n := by

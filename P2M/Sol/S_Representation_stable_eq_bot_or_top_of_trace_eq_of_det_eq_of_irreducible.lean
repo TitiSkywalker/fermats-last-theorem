@@ -481,23 +481,6 @@ private noncomputable def _root_.Representation.detChar (ρ : Representation k G
 
 p2m_alias "P2MW.S_Representation_stable_eq_bot_or_top_of_trace_eq_of_det_eq_of_irreducible.Representation.detChar" "Representation.detChar"
 
-theorem not_forall_trace_eq_one_add_det (ρ : Representation k G V)
-    (hfr : Module.finrank k V = 2)
-    (hirr : ∀ W : Submodule k V, (∀ g, ∀ v ∈ W, ρ g v ∈ W) → W = ⊥ ∨ W = ⊤) :
-    ¬ ∀ g, LinearMap.trace k V (ρ g) = 1 + LinearMap.det (ρ g) := by
-  intro htr
-  exact case_irreducible_char_sum ρ hfr hirr (χ₁ := 1) (χ₂ := ρ.detChar)
-    (fun g => by simpa using htr g) (fun g => by simp)
-
-theorem exists_trace_ne_one_add_det (ρ : Representation k G V)
-    (hfr : Module.finrank k V = 2)
-    (hirr : ∀ W : Submodule k V, (∀ g, ∀ v ∈ W, ρ g v ∈ W) → W = ⊥ ∨ W = ⊤) :
-    ∃ g, LinearMap.trace k V (ρ g) ≠ 1 + LinearMap.det (ρ g) := by
-  by_contra h
-  exact not_forall_trace_eq_one_add_det ρ hfr hirr fun g => by
-    by_contra hne
-    exact h ⟨g, hne⟩
-
 end BrauerNesbitt
 
 theorem solution {k G V V₂ : Type*} [Field k] [Group G]

@@ -106,8 +106,6 @@ lemma ιMultiAlong_apply (v : Fin n → Γ(F ψ E, ψ ⁻¹ᵁ U)) :
   simp only [ιMultiAlong]
   rfl
 
-lemma etaₗ_apply (e : Γ(E, U)) : etaₗ ψ E U e = eta ψ E U e := rfl
-
 noncomputable def wedgeEtaₗ :
     letI := along ψ U (⋀[Γ(X, ψ ⁻¹ᵁ U)]^n Γ(F ψ E, ψ ⁻¹ᵁ U))
     (⋀[Γ(Y, U)]^n Γ(E, U)) →ₗ[Γ(Y, U)] (⋀[Γ(X, ψ ⁻¹ᵁ U)]^n Γ(F ψ E, ψ ⁻¹ᵁ U)) :=
@@ -311,9 +309,6 @@ lemma res_eq_map {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (f : W' ⟶ W
 lemma res_smul {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) (r : Γ(Z, W)) (s : Γ(M, W)) :
     res M h (r • s) = Z.presheaf.map (homOfLE h).op r • res M h s :=
   Modules.map_smul M (homOfLE h) r s
-
-lemma res_add {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) (s t : Γ(M, W)) :
-    res M h (s + t) = res M h s + res M h t := map_add _ s t
 
 lemma res_sum {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) {ι : Type*} (T : Finset ι)
     (s : ι → Γ(M, W)) : res M h (∑ t ∈ T, s t) = ∑ t ∈ T, res M h (s t) := map_sum _ s T

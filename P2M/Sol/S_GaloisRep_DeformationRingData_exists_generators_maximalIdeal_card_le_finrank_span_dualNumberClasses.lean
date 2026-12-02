@@ -118,12 +118,6 @@ theorem unframe_frame (bbar : Module.Basis n k V) (X : Matrix n n k[ε]) :
     LinearMap.toMatrix_toLin]
   exact (Matrix.dualNumberEquiv).symm_apply_apply X
 
-theorem frame_injective (bbar : Module.Basis n k V) : Function.Injective (frame bbar) :=
-  fun X Y h => by rw [← unframe_frame bbar X, h, unframe_frame]
-
-theorem unframe_injective (bbar : Module.Basis n k V) : Function.Injective (unframe bbar) :=
-  fun x y h => by rw [← frame_unframe bbar x, h, frame_unframe]
-
 noncomputable abbrev inlMat : Matrix n n k →+* Matrix n n k[ε] := (algebraMap k k[ε]).mapMatrix
 
 theorem inlMat_apply (P : Matrix n n k) (i j : n) : inlMat P i j = inl (P i j) := by
@@ -374,8 +368,6 @@ theorem θ_ψ (y : 𝕜) : θ D (ψ D y) = y :=
 
 noncomputable def θres : D.R →+* 𝕜 := (θ D).toRingHom.comp (residue D.R)
 
-theorem θres_apply (r : D.R) : θres D r = θ D (residue D.R r) := rfl
-
 theorem exists_bbar : ∃ bbar : Module.Basis (Fin 2) 𝕜 ρbar.V,
     ∀ σ : Γ, (matRep D σ).map (θres D) = LinearMap.toMatrix bbar bbar (ρbar.ρ σ) := by
   obtain ⟨T⟩ := D.residual_isEquiv
@@ -579,13 +571,6 @@ noncomputable def cocycleOf (hp𝒪 : (p : 𝒪) ∈ maximalIdeal 𝒪)
       (dualLiftToCochain_mem_cocycles₁ (k := 𝕜) (isDualLift_dualForm D hφ hφ𝒪)) g h
     rw [adjointRep_ρ_apply] at hc
     exact hc⟩
-
-theorem cocycleOf_apply (hp𝒪 : (p : 𝒪) ∈ maximalIdeal 𝒪)
-    (hdet : (GaloisRepAdic.ofResidualGaloisRep ρbar).DetIsCyclotomic p) (hdetR : D.ρ.DetIsCyclotomic p)
-    {φ : D.R →+* 𝕜[ε]} (hφ : IsLocalHom φ) (hφ𝒪 : CompatO φ) (σ : Γ) :
-    ((cocycleOf p D hp𝒪 hdet hdetR hφ hφ𝒪 : Γ → ↥(LinearMap.ker (LinearMap.trace 𝕜 ρbar.V))) σ :
-        Module.End 𝕜 ρbar.V) = dualLiftToCochain ρbar.ρ.toHomUnits (dualForm D φ) σ :=
-  rfl
 
 end Classes
 

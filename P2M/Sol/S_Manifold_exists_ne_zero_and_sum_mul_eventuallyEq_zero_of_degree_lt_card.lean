@@ -178,13 +178,6 @@ theorem Bdd.sub {ψ₁ ψ₂ : M → ℂ} (h₁ : Bdd D ψ₁) (h₂ : Bdd D ψ�
   rw [sub_eq_add_neg, ← neg_one_smul ℂ ψ₂]
   exact h₁.add (h₂.smul (-1))
 
-theorem Bdd.sum {ι : Type*} (s : Finset ι) {ψ : ι → M → ℂ} (c : ι → ℂ) (h : ∀ i, Bdd D (ψ i)) :
-    Bdd D (∑ i ∈ s, c i • ψ i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact Bdd.zero
-  | insert i s hi ih => rw [Finset.sum_insert hi]; exact ((h i).smul (c i)).add ih
-
 theorem Bdd.of_lead_eq_zero {ψ : M → ℂ} (h : Bdd D ψ) {x₀ : M} (hx₀ : 1 ≤ D x₀)
     (h0 : lead (D x₀) (rd ψ x₀) (ctr x₀) = 0) : Bdd (D - Finsupp.single x₀ 1) ψ := by
   classical

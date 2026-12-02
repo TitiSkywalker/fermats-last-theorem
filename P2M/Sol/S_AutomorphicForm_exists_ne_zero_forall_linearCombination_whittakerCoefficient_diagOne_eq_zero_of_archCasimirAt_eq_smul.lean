@@ -46,9 +46,6 @@ noncomputable def archIdele (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) : (A
     · change (1 : FiniteAdeleRing (𝓞 K) K) * 1 = 1
       exact one_mul 1
 
-theorem archIdele_fst (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) (w : InfinitePlace K) :
-    ((archIdele K t : (AdeleRing (𝓞 K) K))).1 w = t w := rfl
-
 theorem archIdele_snd (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) :
     ((archIdele K t : (AdeleRing (𝓞 K) K))).2 = 1 := rfl
 
@@ -62,18 +59,12 @@ noncomputable def archComp (a : (AdeleRing (𝓞 K) K)ˣ) (w : InfinitePlace K) 
     have h := congrArg (fun x : AdeleRing (𝓞 K) K => x.1 w) a.inv_mul
     exact h
 
-theorem archComp_val (a : (AdeleRing (𝓞 K) K)ˣ) (w : InfinitePlace K) :
-    ((archComp K a w : (w.Completion)ˣ) : w.Completion) = ((a : AdeleRing (𝓞 K) K)).1 w := rfl
-
 theorem archIdele_archComp (a : (AdeleRing (𝓞 K) K)ˣ) (ha : ((a : AdeleRing (𝓞 K) K)).2 = 1) :
     archIdele K (archComp K a) = a := by
   apply Units.ext
   refine Prod.ext ?_ ?_
   · funext w; rfl
   · exact ha.symm
-
-theorem archComp_archIdele (t : ∀ w : InfinitePlace K, (w.Completion)ˣ) : archComp K (archIdele K t) = t := by
-  funext w; apply Units.ext; rfl
 
 end AutomorphicForm.UFn25Idele
 
@@ -89,24 +80,11 @@ open MeasureTheory
 
 variable (K : Type) [Field K] [NumberField K]
 
-theorem unipotentGL2_algebraMap (β : K) :
-    unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) = globalPoints (𝓞 K) K (unipotentGL2 β) := by
-  ext i j
-  change (unipotentGL2 (algebraMap K (AdeleRing (𝓞 K) K) β) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j =
-    algebraMap K (AdeleRing (𝓞 K) K) ((unipotentGL2 β : Matrix (Fin 2) (Fin 2) K) i j)
-  rw [unipotentGL2_coe, unipotentGL2_coe]
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem det_diagOne {R : Type*} [CommRing R] (a : Rˣ) : Matrix.GeneralLinearGroup.det (diagOne a) = a := by
   apply Units.ext
   change ((diagOne a : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det = (a : R)
   rw [Matrix.det_fin_two]
   simp [diagOne_coe_apply]
-
-theorem det_unipotentGL2 (x : ℝ) : Matrix.GeneralLinearGroup.det (unipotentGL2 x) = 1 := by
-  apply Units.ext
-  change ((unipotentGL2 x : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1
-  rw [unipotentGL2_coe, Matrix.det_fin_two_of]; ring
 
 theorem centralScalar_comm (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K) K) :
     g * centralScalar (𝓞 K) K z = centralScalar (𝓞 K) K z * g := by
@@ -128,16 +106,6 @@ theorem whittakerCoefficient_mul_centralScalar
   funext x
   rw [← mul_assoc, centralScalar_comm, hφ]
   ring
-
-theorem whittakerCoefficient_mul_of_rightInvariant
-    (pins : CarrierPins K) (ψ : AddChar (AdeleRing (𝓞 K) K) ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ)
-    (h : AdelicGL2 (𝓞 K) K) (hφ : ∀ g, φ (g * h) = φ g) (α : K) (g : AdelicGL2 (𝓞 K) K) :
-    whittakerCoefficient K pins ψ φ α (g * h) = whittakerCoefficient K pins ψ φ α g := by
-  letI := pins.nS
-  unfold whittakerCoefficient
-  congr 1
-  funext x
-  rw [← mul_assoc, hφ]
 
 end AutomorphicForm.UFn25Aux
 

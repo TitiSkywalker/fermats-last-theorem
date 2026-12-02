@@ -168,64 +168,9 @@ theorem piIdeal_le_comap (A B : Type) [CommRing A] [CommRing B] [Algebra C A] [A
     ← IsScalarTower.algebraMap_apply]
   exact Ideal.subset_span rfl
 
-theorem piIdeal_map (A B : Type) [CommRing A] [CommRing B] [Algebra C A] [Algebra A B]
-    [Algebra C B] [IsScalarTower C A B] :
-    (piIdeal ϖ A).map (algebraMap A B) = piIdeal ϖ B := by
-  rw [piIdeal, piIdeal, Ideal.map_span, Set.image_singleton, ← IsScalarTower.algebraMap_apply]
-
 @[reducible] noncomputable def algebraModPi (A B : Type) [CommRing A] [CommRing B] [Algebra C A] [Algebra A B]
     [Algebra C B] [IsScalarTower C A B] : Algebra (A ⧸ piIdeal ϖ A) (B ⧸ piIdeal ϖ B) :=
   (Ideal.quotientMap (piIdeal ϖ B) (algebraMap A B) (piIdeal_le_comap ϖ A B)).toAlgebra
-
-theorem algebraMap_modPi_mk (A B : Type) [CommRing A] [CommRing B] [Algebra C A] [Algebra A B]
-    [Algebra C B] [IsScalarTower C A B] (a : A) :
-    letI := algebraModPi ϖ A B
-    algebraMap (A ⧸ piIdeal ϖ A) (B ⧸ piIdeal ϖ B) (Ideal.Quotient.mk _ a) =
-      Ideal.Quotient.mk _ (algebraMap A B a) := rfl
-
-theorem isScalarTower_modPi (A B : Type) [CommRing A] [CommRing B] [Algebra C A] [Algebra A B]
-    [Algebra C B] [IsScalarTower C A B] :
-    letI := algebraModPi ϖ A B
-    IsScalarTower C (A ⧸ piIdeal ϖ A) (B ⧸ piIdeal ϖ B) := by
-  letI := algebraModPi ϖ A B
-  refine IsScalarTower.of_algebraMap_eq fun c => ?_
-  show Ideal.Quotient.mk (piIdeal ϖ B) (algebraMap C B c) =
-    Ideal.quotientMap (piIdeal ϖ B) (algebraMap A B) (piIdeal_le_comap ϖ A B)
-      (Ideal.Quotient.mk (piIdeal ϖ A) (algebraMap C A c))
-  rw [Ideal.quotientMap_mk, ← IsScalarTower.algebraMap_apply]
-
-theorem isLocalizationAway_modPi (A B : Type) [CommRing A] [CommRing B] [Algebra C A] [Algebra A B]
-    [Algebra C B] [IsScalarTower C A B] (a : A) [IsLocalization.Away a B] :
-    letI := algebraModPi ϖ A B
-    IsLocalization.Away (Ideal.Quotient.mk (piIdeal ϖ A) a) (B ⧸ piIdeal ϖ B) := by
-  letI := algebraModPi ϖ A B
-  show IsLocalization (Submonoid.powers (Ideal.Quotient.mk (piIdeal ϖ A) a)) (B ⧸ piIdeal ϖ B)
-  rw [← Submonoid.map_powers]
-  refine IsLocalization.of_surjective (Submonoid.powers a) B (Ideal.Quotient.mk (piIdeal ϖ A))
-    Ideal.Quotient.mk_surjective (Ideal.Quotient.mk (piIdeal ϖ B)) Ideal.Quotient.mk_surjective ?_ ?_
-  · exact (Ideal.quotientMap_comp_mk (piIdeal_le_comap ϖ A B)).symm
-  · rw [Ideal.mk_ker, Ideal.mk_ker, piIdeal_map]
-
-theorem span_range_mk_eq_top (A : Type) [CommRing A] [Algebra C A] {n : ℕ} (f : Fin n → A)
-    (hf : Ideal.span (Set.range f) = ⊤) :
-    Ideal.span (Set.range fun i => Ideal.Quotient.mk (piIdeal ϖ A) (f i)) = ⊤ := by
-  have : (Set.range fun i => Ideal.Quotient.mk (piIdeal ϖ A) (f i)) = Ideal.Quotient.mk (piIdeal ϖ A) '' Set.range f := by
-    rw [← Set.range_comp]; rfl
-  rw [this, ← Ideal.map_span, hf, Ideal.map_top]
-
-noncomputable def reduceModPi (A : Type) [CommRing A] [Algebra C A] {S D : Type} [CommRing S] [CommRing D]
-    [Algebra A S] [Algebra A D] [Algebra C S] [Algebra C D]
-    [IsScalarTower C A S] [IsScalarTower C A D] (ρ : S →ₐ[A] D) :
-    (S ⧸ piIdeal ϖ S) →ₐ[C] (D ⧸ piIdeal ϖ D) :=
-  Ideal.quotientMapₐ (piIdeal ϖ D) (ρ.restrictScalars C) (by
-    rw [piIdeal, Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, Ideal.mem_comap, AlgHom.coe_restrictScalars',
-      IsScalarTower.algebraMap_apply C A S, AlgHom.commutes, ← IsScalarTower.algebraMap_apply]
-    exact Ideal.subset_span rfl)
-
-theorem reduceModPi_mk (A : Type) [CommRing A] [Algebra C A] {S D : Type} [CommRing S] [CommRing D]
-    [Algebra A S] [Algebra A D] [Algebra C S] [Algebra C D]
-    [IsScalarTower C A S] [IsScalarTower C A D] (ρ : S →ₐ[A] D) (s : S) :
-    reduceModPi ϖ A ρ (Ideal.Quotient.mk _ s) = Ideal.Quotient.mk _ (ρ s) := rfl
 
 end modpi
 
@@ -237,35 +182,6 @@ variable (A : Type) [CommRing A] [Algebra C A] (n : ℕ) (f : Fin n → A)
 
 include f hf
 
-theorem points_glue_gen [∀ i, Algebra C (B i)] [∀ i, IsScalarTower C A (B i)]
-    (L₂ : Fin n → Fin n → Type) [∀ i j, CommRing (L₂ i j)] [∀ i j, Algebra A (L₂ i j)]
-    [∀ i j, IsLocalization.Away (f i * f j) (L₂ i j)]
-    (l : ∀ i j, B i →+* L₂ i j) (r : ∀ i j, B j →+* L₂ i j)
-    (hl : ∀ i j, (l i j).comp (algebraMap A (B i)) = algebraMap A (L₂ i j))
-    (hr : ∀ i j, (r i j).comp (algebraMap A (B j)) = algebraMap A (L₂ i j))
-    (p : ∀ i, Spec (CommRingCat.of (B i)) ⟶ X)
-    (hp : ∀ i, p i ≫ g = Spec.map (CommRingCat.ofHom (algebraMap C (B i))))
-    (hov : ∀ i j, Spec.map (CommRingCat.ofHom (l i j)) ≫ p i = Spec.map (CommRingCat.ofHom (r i j)) ≫ p j) :
-    ∃ x : Spec (CommRingCat.of A) ⟶ X, x ≫ g = Spec.map (CommRingCat.ofHom (algebraMap C A)) ∧
-      ∀ i, Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ x = p i := by
-  have key := (AlgebraicGeometry.Scheme.section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
-    (pullback.snd g (Spec.map (CommRingCat.ofHom (algebraMap C A)))) n f hf B L₂ l r hl hr).2
-  have hcond : ∀ i, p i ≫ g =
-      Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ Spec.map (CommRingCat.ofHom (algebraMap C A)) :=
-    fun i => by rw [hp i, specMap_algebraMap_comp]
-  obtain ⟨sec, hsec, hseci⟩ := key
-    (fun i => pullback.lift (p i) (Spec.map (CommRingCat.ofHom (algebraMap A (B i)))) (hcond i))
-    (fun i => pullback.lift_snd _ _ _)
-    (fun i j => by
-      apply pullback.hom_ext
-      · rw [Category.assoc, Category.assoc, pullback.lift_fst, pullback.lift_fst]
-        exact hov i j
-      · rw [Category.assoc, Category.assoc, pullback.lift_snd, pullback.lift_snd,
-          ← Spec.map_comp, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp, hl, hr])
-  refine ⟨sec ≫ pullback.fst g (Spec.map (CommRingCat.ofHom (algebraMap C A))), ?_, fun i => ?_⟩
-  · rw [Category.assoc, pullback.condition, ← Category.assoc, hsec, Category.id_comp]
-  · rw [← Category.assoc, hseci i, pullback.lift_fst]
-
 end gen
 
 section modpi_glue
@@ -276,56 +192,6 @@ variable (ϖ : C) (A : Type) [CommRing A] [Algebra C A] (n : ℕ) (f : Fin n →
   [∀ i, Algebra C (B i)] [∀ i, IsScalarTower C A (B i)]
 
 include f hf
-
-theorem points_ext_modPi
-    (x x' : Spec (CommRingCat.of (A ⧸ piIdeal ϖ A)) ⟶ X)
-    (hx : x ≫ g = Spec.map (CommRingCat.ofHom (algebraMap C (A ⧸ piIdeal ϖ A))))
-    (hx' : x' ≫ g = Spec.map (CommRingCat.ofHom (algebraMap C (A ⧸ piIdeal ϖ A))))
-    (h : ∀ i, Spec.map (CommRingCat.ofHom (Ideal.quotientMap (piIdeal ϖ (B i)) (algebraMap A (B i))
-        (piIdeal_le_comap ϖ A (B i)))) ≫ x =
-      Spec.map (CommRingCat.ofHom (Ideal.quotientMap (piIdeal ϖ (B i)) (algebraMap A (B i))
-        (piIdeal_le_comap ϖ A (B i)))) ≫ x') : x = x' := by
-  letI : ∀ i, Algebra (A ⧸ piIdeal ϖ A) (B i ⧸ piIdeal ϖ (B i)) := fun i => algebraModPi ϖ A (B i)
-  haveI : ∀ i, IsLocalization.Away (Ideal.Quotient.mk (piIdeal ϖ A) (f i)) (B i ⧸ piIdeal ϖ (B i)) :=
-    fun i => isLocalizationAway_modPi ϖ A (B i) (f i)
-  exact points_ext g (A ⧸ piIdeal ϖ A) n (fun i => Ideal.Quotient.mk (piIdeal ϖ A) (f i))
-    (span_range_mk_eq_top ϖ A f hf) (fun i => B i ⧸ piIdeal ϖ (B i)) x x' hx hx' h
-
-theorem points_glue_modPi_of_forall
-    (p : ∀ i, Spec (CommRingCat.of (B i ⧸ piIdeal ϖ (B i))) ⟶ X)
-    (hp : ∀ i, p i ≫ g = Spec.map (CommRingCat.ofHom (algebraMap C (B i ⧸ piIdeal ϖ (B i)))))
-    (hov : ∀ (i j : Fin n) (D : Type) [CommRing D] [Algebra A D] [Algebra C D] [IsScalarTower C A D]
-      [IsLocalization.Away (f i * f j) D] (ρ₁ : B i →ₐ[A] D) (ρ₂ : B j →ₐ[A] D),
-      Spec.map (CommRingCat.ofHom (reduceModPi ϖ A ρ₁).toRingHom) ≫ p i =
-        Spec.map (CommRingCat.ofHom (reduceModPi ϖ A ρ₂).toRingHom) ≫ p j) :
-    ∃ x : Spec (CommRingCat.of (A ⧸ piIdeal ϖ A)) ⟶ X,
-      x ≫ g = Spec.map (CommRingCat.ofHom (algebraMap C (A ⧸ piIdeal ϖ A))) ∧
-      ∀ i, Spec.map (CommRingCat.ofHom (Ideal.quotientMap (piIdeal ϖ (B i)) (algebraMap A (B i))
-        (piIdeal_le_comap ϖ A (B i)))) ≫ x = p i := by
-  letI : ∀ i, Algebra (A ⧸ piIdeal ϖ A) (B i ⧸ piIdeal ϖ (B i)) := fun i => algebraModPi ϖ A (B i)
-  haveI : ∀ i, IsLocalization.Away (Ideal.Quotient.mk (piIdeal ϖ A) (f i)) (B i ⧸ piIdeal ϖ (B i)) :=
-    fun i => isLocalizationAway_modPi ϖ A (B i) (f i)
-  haveI : ∀ i, IsScalarTower C (A ⧸ piIdeal ϖ A) (B i ⧸ piIdeal ϖ (B i)) := fun i => isScalarTower_modPi ϖ A (B i)
-
-  let L : Fin n → Fin n → Type := fun i j => Localization.Away (f i * f j)
-  letI : ∀ i j, Algebra (A ⧸ piIdeal ϖ A) (L i j ⧸ piIdeal ϖ (L i j)) := fun i j => algebraModPi ϖ A (L i j)
-  haveI : ∀ i j, IsLocalization.Away (Ideal.Quotient.mk (piIdeal ϖ A) (f i) * Ideal.Quotient.mk (piIdeal ϖ A) (f j))
-      (L i j ⧸ piIdeal ϖ (L i j)) := fun i j => by
-    rw [← map_mul]; exact isLocalizationAway_modPi ϖ A (L i j) (f i * f j)
-  refine points_glue_gen g (A ⧸ piIdeal ϖ A) n (fun i => Ideal.Quotient.mk (piIdeal ϖ A) (f i))
-    (span_range_mk_eq_top ϖ A f hf) (fun i => B i ⧸ piIdeal ϖ (B i))
-    (fun i j => L i j ⧸ piIdeal ϖ (L i j))
-    (fun i j => (reduceModPi ϖ A (toAwayRight (f i) (f j) (B i) (L i j))).toRingHom)
-    (fun i j => (reduceModPi ϖ A (toAwayLeft (f i) (f j) (B j) (L i j))).toRingHom)
-    (fun i j => ?_) (fun i j => ?_) p hp (fun i j => hov i j (L i j) _ _)
-  · refine RingHom.ext fun a => ?_
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-    show reduceModPi ϖ A _ (Ideal.Quotient.mk _ (algebraMap A (B i) a)) = Ideal.Quotient.mk _ (algebraMap A (L i j) a)
-    rw [reduceModPi_mk, AlgHom.commutes]
-  · refine RingHom.ext fun a => ?_
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-    show reduceModPi ϖ A _ (Ideal.Quotient.mk _ (algebraMap A (B j) a)) = Ideal.Quotient.mk _ (algebraMap A (L i j) a)
-    rw [reduceModPi_mk, AlgHom.commutes]
 
 end modpi_glue
 

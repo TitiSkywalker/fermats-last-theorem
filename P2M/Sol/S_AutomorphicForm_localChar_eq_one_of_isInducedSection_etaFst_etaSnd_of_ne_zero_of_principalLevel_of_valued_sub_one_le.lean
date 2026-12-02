@@ -311,22 +311,6 @@ theorem entries_integral_of_mem_integralSubgroup {u : GL (Fin 2) Kv} (hu : u ∈
   · rw [← map_inv, Matrix.GeneralLinearGroup.map_apply]
     exact SetLike.coe_mem _
 
-theorem isLocalLevelOne_of_integral {N : Ideal (𝓞 K)} (hNv : idealBound (𝓞 K) N v = 1)
-    {m : Matrix (Fin 2) (Fin 2) Kv} (hm : ∀ i j, m i j ∈ v.adicCompletionIntegers K) :
-    IsLocalLevelOne (𝓞 K) K v N m := by
-  refine ⟨hm, ?_, ?_⟩
-  · rw [hNv]
-    exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (hm 1 0)
-  · rw [hNv]
-    exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (sub_mem (hm 1 1) (one_mem _))
-
-theorem localEmbed_mem_finiteLevelOne {N : Ideal (𝓞 K)} (hNv : idealBound (𝓞 K) N v = 1)
-    {u : GL (Fin 2) Kv} (hu : u ∈ integralSubgroup (𝓞v) Kv) :
-    localEmbed (𝓞 K) K v u ∈ finiteLevelOne (𝓞 K) K N := by
-  rw [localEmbed_mem_finiteLevelOne_iff, mem_localLevelOne_iff]
-  obtain ⟨h1, h2⟩ := entries_integral_of_mem_integralSubgroup v hu
-  exact ⟨isLocalLevelOne_of_integral v hNv h1, isLocalLevelOne_of_integral v hNv h2⟩
-
 theorem finComponent_glFin_weyl :
     finComponent (𝓞 K) K v (glFin (𝓞 K) K (weyl (𝓞 K) K)) = weylInt (𝓞v) Kv := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
@@ -345,28 +329,6 @@ theorem glFin_weyl_conj_emb (u : GL (Fin 2) Kv) :
       finComponent_glFin_weyl]
   · rw [map_mul, map_mul, map_inv, finComponent_localEmbed_of_ne (𝓞 K) K v u hw,
       finComponent_localEmbed_of_ne (𝓞 K) K v _ hw, mul_one, inv_mul_cancel]
-
-theorem emb_mem_principalLevel_inf {N : Ideal (𝓞 K)} (hN : N ≠ ⊥) (hv : ¬ v.asIdeal ∣ N)
-    {u : GL (Fin 2) Kv} (hu : u ∈ integralSubgroup (𝓞v) Kv) :
-    emb K v u ∈ principalLevel (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K := by
-  have hNv : idealBound (𝓞 K) N v = 1 := idealBound_eq_one_of_not_dvd hN hv
-
-  have h1 : emb K v u ∈ levelOne (𝓞 K) K N := by
-    rw [mem_levelOne_iff, glFin_emb]
-    exact localEmbed_mem_finiteLevelOne v hNv hu
-
-  have h2 : emb K v u ∈ (levelOne (𝓞 K) K N).map (MulAut.conj (weyl (𝓞 K) K)).toMonoidHom := by
-    refine Subgroup.mem_map.mpr ⟨(weyl (𝓞 K) K)⁻¹ * emb K v u * weyl (𝓞 K) K, ?_, ?_⟩
-    · rw [mem_levelOne_iff, glFin_weyl_conj_emb]
-      exact localEmbed_mem_finiteLevelOne v hNv
-        (mul_mem (mul_mem (inv_mem weylInt_mem) hu) weylInt_mem)
-    · rw [MulEquiv.coe_toMonoidHom, MulAut.conj_apply]
-      group
-
-  have h3 : emb K v u ∈ finiteAdelicGL2Subgroup K := by
-    rw [mem_finiteAdelicGL2Subgroup_iff]
-    exact glArch_emb v u
-  exact Subgroup.mem_inf.mpr ⟨(mem_principalLevel_iff (𝓞 K) K N).mpr ⟨h1, h2⟩, h3⟩
 
 theorem valued_entry_mul_le_of_le_of_le_one {β : WithZero (Multiplicative ℤ)} {M B : Matrix (Fin 2) (Fin 2) Kv}
     (hM : ∀ i j, Valued.v (M i j) ≤ β) (hB : ∀ i j, Valued.v (B i j) ≤ 1) :

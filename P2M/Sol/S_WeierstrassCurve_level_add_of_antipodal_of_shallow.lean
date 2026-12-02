@@ -108,29 +108,6 @@ section integrality
 
 variable {L : Type*} [Field L] (A : ValuationSubring L)
 
-lemma mem_of_monic_quadratic {a b z : L} (ha : a ∈ A) (hb : b ∈ A)
-    (hz : z * z + a * z + b = 0) : z ∈ A := by
-  by_contra hzA
-  have hz1 : 1 < A.valuation z :=
-    lt_of_not_ge fun h => hzA ((A.valuation_le_one_iff z).mp h)
-  have hz0 : 0 < A.valuation z := lt_trans zero_lt_one hz1
-  have hzz : A.valuation z < A.valuation (z * z) := by
-    rw [Valuation.map_mul]
-    calc A.valuation z = A.valuation z * 1 := (mul_one _).symm
-      _ < A.valuation z * A.valuation z := mul_lt_mul_of_pos_left hz1 hz0
-  have h1 : A.valuation (a * z) < A.valuation (z * z) := by
-    refine lt_of_le_of_lt ?_ hzz
-    rw [Valuation.map_mul]
-    calc A.valuation a * A.valuation z ≤ 1 * A.valuation z :=
-          mul_le_mul' ((A.valuation_le_one_iff a).mpr ha) le_rfl
-      _ = A.valuation z := one_mul _
-  have h2 : A.valuation b < A.valuation (z * z) :=
-    lt_of_le_of_lt ((A.valuation_le_one_iff b).mpr hb) (hz1.trans hzz)
-  have h3 : A.valuation (z * z + (a * z + b)) = A.valuation (z * z) :=
-    Valuation.map_add_eq_of_lt_left _ (Valuation.map_add_lt _ h1 h2)
-  rw [← add_assoc, hz, Valuation.map_zero] at h3
-  exact (ne_of_lt (lt_trans hz0 hzz)) h3
-
 end integrality
 
 section chord

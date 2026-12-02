@@ -74,36 +74,6 @@ lemma beta_add_beta (p q : ℂ) (hp : 0 < p.re) (hq : 0 < q.re) :
     _ = (p + q) * (Complex.Gamma p * Complex.Gamma q) := by ring
     _ = (p + q) * Complex.Gamma (p + q) * Complex.betaIntegral p q := by rw [h0]; ring
 
-lemma Gammaℝ_two_mul (t : ℂ) : Gammaℝ (2 * t) = (1 / 2 : ℂ) * (2 : ℂ) ^ t * Gammaℂ t := by
-  unfold Gammaℝ
-  rw [Gammaℂ_def, show (-(2 * t) / 2) = -t by ring, show (2 * t / 2) = t by ring,
-    show (2 * (Real.pi : ℂ)) = ((2 : ℝ) : ℂ) * ((Real.pi : ℝ) : ℂ) by push_cast; ring,
-    Complex.mul_cpow_ofReal_nonneg (by norm_num) Real.pi_pos.le (-t)]
-  push_cast
-  have h2 : ((2 : ℂ)) ^ t * (2 : ℂ) ^ (-t) = 1 := by
-    rw [← Complex.cpow_add _ _ two_ne_zero, add_neg_cancel, Complex.cpow_zero]
-  calc ((Real.pi : ℂ)) ^ (-t) * Complex.Gamma t
-      = ((2 : ℂ) ^ t * (2 : ℂ) ^ (-t)) * ((Real.pi : ℂ)) ^ (-t) * Complex.Gamma t := by rw [h2, one_mul]
-    _ = _ := by ring
-
-lemma disc_press (Y : ℂ) (j : ℕ) :
-    (2 : ℂ) * Complex.Gamma Y * (4 * (Real.pi : ℂ)) ^ (-Y) * Gammaℝ (2 * (Y - (j : ℂ)))
-      = ((2 : ℂ) ^ (j + 1))⁻¹ * Gammaℂ Y * Gammaℂ (Y - (j : ℂ)) := by
-  rw [Gammaℝ_two_mul, Gammaℂ_def Y,
-    show (4 * (Real.pi : ℂ)) = ((2 : ℝ) : ℂ) * (((2 * Real.pi : ℝ)) : ℂ) by push_cast; ring,
-    Complex.mul_cpow_ofReal_nonneg (by norm_num) (by positivity) (-Y)]
-  push_cast
-
-  have hj : (2 : ℂ) ^ (-Y) * (2 : ℂ) ^ (Y - (j : ℂ)) = ((2 : ℂ) ^ j)⁻¹ := by
-    rw [← Complex.cpow_add _ _ two_ne_zero, show (-Y + (Y - (j : ℂ))) = -(j : ℂ) by ring, Complex.cpow_neg,
-      Complex.cpow_natCast]
-  rw [pow_succ]
-  calc 2 * Complex.Gamma Y * ((2 : ℂ) ^ (-Y) * (2 * (Real.pi : ℂ)) ^ (-Y)) *
-        (1 / 2 * (2 : ℂ) ^ (Y - (j : ℂ)) * Gammaℂ (Y - (j : ℂ)))
-      = ((2 : ℂ) ^ (-Y) * (2 : ℂ) ^ (Y - (j : ℂ))) * ((2 * (Real.pi : ℂ)) ^ (-Y) * Complex.Gamma Y) * Gammaℂ (Y - (j : ℂ)) := by ring
-    _ = ((2 : ℂ) ^ j)⁻¹ * ((2 * (Real.pi : ℂ)) ^ (-Y) * Complex.Gamma Y) * Gammaℂ (Y - (j : ℂ)) := by rw [hj]
-    _ = _ := by rw [mul_inv]; ring
-
 end K8P
 end
 
@@ -157,18 +127,6 @@ private lemma _root_.DualPressAux.beta_add_beta (p q : ℂ) (hp : 0 < p.re) (hq 
 
 p2m_export "DualPressAux" "beta_add_beta"
 
-lemma Gammaℝ_two_mul (t : ℂ) : Gammaℝ (2 * t) = (1 / 2 : ℂ) * (2 : ℂ) ^ t * Gammaℂ t := by
-  unfold Gammaℝ
-  rw [Gammaℂ_def, show (-(2 * t) / 2) = -t by ring, show (2 * t / 2) = t by ring,
-    show (2 * (Real.pi : ℂ)) = ((2 : ℝ) : ℂ) * ((Real.pi : ℝ) : ℂ) by push_cast; ring,
-    Complex.mul_cpow_ofReal_nonneg (by norm_num) Real.pi_pos.le (-t)]
-  push_cast
-  have h2 : ((2 : ℂ)) ^ t * (2 : ℂ) ^ (-t) = 1 := by
-    rw [← Complex.cpow_add _ _ two_ne_zero, add_neg_cancel, Complex.cpow_zero]
-  calc ((Real.pi : ℂ)) ^ (-t) * Complex.Gamma t
-      = ((2 : ℂ) ^ t * (2 : ℂ) ^ (-t)) * ((Real.pi : ℂ)) ^ (-t) * Complex.Gamma t := by rw [h2, one_mul]
-    _ = _ := by ring
-
 end DualPressAux
 
 namespace DualPress
@@ -184,45 +142,6 @@ theorem root3R (nP : ℕ) :
     Complex.I ^ (nP + 1) * (Complex.I ^ (nP + 1) * Complex.I ^ (nP + 1)) * (-1 : ℂ) ^ (nP + 1) * (-1 : ℂ) ^ 0
       = Complex.I ^ (nP + 1) := by
   rw [I_pow_mul_I_pow, pow_zero, mul_one, mul_assoc, neg_one_pow_mul_self, mul_one]
-
-theorem par0_3R (s cP c₂ u₀ uP μ₁ μ₂ ρ : ℂ) (m n nP av : ℕ)
-    (hcP : cP = 2 * uP) (hc₂ : c₂ = μ₁ + μ₂) (hm : m = nP + 1) (hn : n = m)
-    (h1 : 0 < (s - uP - c₂ + (m : ℂ) / 2 + μ₁).re) (h2 : 0 < (s - uP - c₂ + (m : ℂ) / 2 + μ₂).re) :
-    (Real.pi : ℂ) * Complex.I ^ m * (-1 : ℂ) ^ (m + n + av) * (2 : ℂ) ^ m *
-        Complex.Gammaℝ (2 * s - cP - c₂ + (n : ℂ) + 1) *
-        (2 * (Real.pi : ℂ)) ^ (-(s - u₀ - uP + (m : ℂ) / 2)) * Complex.Gamma (s - u₀ - uP + (m : ℂ) / 2) *
-        (ρ * (2 : ℂ) * Complex.betaIntegral ((s - uP - c₂ + (m : ℂ) / 2) + μ₁) ((s - uP - c₂ + (m : ℂ) / 2) + μ₂) *
-          Complex.Gammaℝ (2 * (s - uP - c₂ + (m : ℂ) / 2) + μ₁ + μ₂))
-      = (Complex.I ^ (nP + 1) * (Complex.I ^ (nP + 1) * Complex.I ^ (nP + 1)) * (-1 : ℂ) ^ (nP + 1) * (-1 : ℂ) ^ 0) *
-        ((Real.pi : ℂ) * (-1 : ℂ) ^ av * ρ * (2 : ℂ) ^ m / 2) *
-        (Complex.Gammaℂ (s + 1 / 2 + ((-uP + -u₀) + (nP : ℂ) / 2)) *
-          (Complex.Gammaℂ (s + 1 / 2 + ((-uP + -μ₁) + (nP : ℂ) / 2)) *
-            Complex.Gammaℂ (s + 1 / 2 + ((-uP + -μ₂) + (nP : ℂ) / 2)))) := by
-  subst hn hm hcP hc₂
-
-  set p : ℂ := s - uP - (μ₁ + μ₂) + ((nP + 1 : ℕ) : ℂ) / 2 + μ₁ with hp
-  set q : ℂ := s - uP - (μ₁ + μ₂) + ((nP + 1 : ℕ) : ℂ) / 2 + μ₂ with hq
-  set A : ℂ := s - u₀ - uP + ((nP + 1 : ℕ) : ℂ) / 2 with hA
-  have hX : 2 * (s - uP - (μ₁ + μ₂) + ((nP + 1 : ℕ) : ℂ) / 2) + μ₁ + μ₂ = p + q := by rw [hp, hq]; ring
-  have hX1 : 2 * s - 2 * uP - (μ₁ + μ₂) + ((nP + 1 : ℕ) : ℂ) + 1 = p + q + 1 := by rw [hp, hq]; push_cast; ring
-  rw [hX1, hX, root3R]
-  have hB : Complex.betaIntegral p q * Complex.Gammaℝ (p + q) * Complex.Gammaℝ (p + q + 1) = (1 / 2 : ℂ) * Gammaℂ p * Gammaℂ q := by
-    rw [mul_assoc, Gammaℝ_mul_Gammaℝ_add_one, beta_mul_Gammaℂ p q h1 h2]
-  have hA' := cpow_mul_Gamma_eq_half_Gammaℂ A
-  have ep : s + 1 / 2 + ((-uP + -μ₂) + (nP : ℂ) / 2) = p := by rw [hp]; push_cast; ring
-  have eq' : s + 1 / 2 + ((-uP + -μ₁) + (nP : ℂ) / 2) = q := by rw [hq]; push_cast; ring
-  have eA : s + 1 / 2 + ((-uP + -u₀) + (nP : ℂ) / 2) = A := by rw [hA]; push_cast; ring
-  have hsign : (-1 : ℂ) ^ (nP + 1 + (nP + 1) + av) = (-1 : ℂ) ^ av := by
-    rw [pow_add, show nP + 1 + (nP + 1) = 2 * (nP + 1) by ring, pow_mul]; norm_num
-  rw [hsign, ep, eq', eA]
-  calc (Real.pi : ℂ) * Complex.I ^ (nP + 1) * (-1 : ℂ) ^ av * (2 : ℂ) ^ (nP + 1) * Gammaℝ (p + q + 1) *
-        (2 * (Real.pi : ℂ)) ^ (-A) * Complex.Gamma A * (ρ * 2 * Complex.betaIntegral p q * Gammaℝ (p + q))
-      = (Real.pi : ℂ) * Complex.I ^ (nP + 1) * (-1 : ℂ) ^ av * (2 : ℂ) ^ (nP + 1) * ρ * 2 *
-        ((2 * (Real.pi : ℂ)) ^ (-A) * Complex.Gamma A) *
-        (Complex.betaIntegral p q * Complex.Gammaℝ (p + q) * Complex.Gammaℝ (p + q + 1)) := by ring
-    _ = (Real.pi : ℂ) * Complex.I ^ (nP + 1) * (-1 : ℂ) ^ av * (2 : ℂ) ^ (nP + 1) * ρ * 2 *
-        ((1 / 2 : ℂ) * Gammaℂ A) * ((1 / 2 : ℂ) * Gammaℂ p * Gammaℂ q) := by rw [hB, hA']
-    _ = _ := by ring
 
 theorem root11_zero (nP : ℕ) (kC : ℤ) (hkC : kC = 0) :
     Complex.I ^ (nP + 1) * (Complex.I ^ ((nP : ℤ) + kC).natAbs * Complex.I ^ (-(nP : ℤ) + kC).natAbs) *
@@ -311,72 +230,10 @@ theorem two_11 (s cP c₂ u₀ uP μ ρ : ℂ) (c₁' c₂' : ZMod 2) (m n nP av
   rw [add_zero, add_zero, Int.natAbs_neg, Int.natAbs_natCast]
   rw [two_3R s cP c₂ u₀ uP μ μ ρ c₁' c₂' m n nP av hcP hc₂ hm hn hc h1 h1, root3R]
 
-theorem disc_core (Y Y' : ℂ) (j : ℕ) (hY : Y = Y' + (j : ℂ)) :
-    (2 : ℂ) * Complex.Gamma Y * (4 * (Real.pi : ℂ)) ^ (-Y) * Complex.Gammaℝ (2 * Y')
-      = ((2 : ℂ) ^ (j + 1))⁻¹ * Complex.Gammaℂ Y * Complex.Gammaℂ Y' := by
-  rw [Gammaℝ_two_mul, Gammaℂ_def Y,
-    show (4 * (Real.pi : ℂ)) ^ (-Y) = (2 : ℂ) ^ (-Y) * (2 * (Real.pi : ℂ)) ^ (-Y) by
-      rw [show (4 * (Real.pi : ℂ)) = ((2 : ℝ) : ℂ) * (((2 * Real.pi : ℝ)) : ℂ) by push_cast; ring,
-        Complex.mul_cpow_ofReal_nonneg (by norm_num) (by positivity) (-Y)]
-      push_cast; ring_nf]
-  have hj : (2 : ℂ) ^ (-Y) * (2 : ℂ) ^ Y' = ((2 : ℂ) ^ j)⁻¹ := by
-    rw [← Complex.cpow_add _ _ two_ne_zero, show (-Y + Y') = -(j : ℂ) by rw [hY]; ring, Complex.cpow_neg,
-      Complex.cpow_natCast]
-  rw [pow_succ, mul_inv]
-  calc 2 * Complex.Gamma Y * ((2 : ℂ) ^ (-Y) * (2 * (Real.pi : ℂ)) ^ (-Y)) *
-        (1 / 2 * (2 : ℂ) ^ Y' * Gammaℂ Y')
-      = ((2 : ℂ) ^ (-Y) * (2 : ℂ) ^ Y') * ((2 * (Real.pi : ℂ)) ^ (-Y) * Complex.Gamma Y) * Gammaℂ Y' := by ring
-    _ = ((2 : ℂ) ^ j)⁻¹ * ((2 * (Real.pi : ℂ)) ^ (-Y) * Complex.Gamma Y) * Gammaℂ Y' := by rw [hj]
-    _ = _ := by ring
-
 end DualPress
 
 namespace PrimalPress
 open DualPressAux DualPress
-
-theorem two_3R (s cP c₂ u₀ uP μ₁ μ₂ ρ : ℂ) (ε' : ℝ) (c₁' c₂' : ZMod 2) (m n nP av : ℕ)
-    (hcP : cP = 2 * uP) (hc₂ : c₂ = μ₁ + μ₂) (hm : m = nP + 1) (hn : n = nP) (hε : ε' = 1) (hc : c₁' ≠ c₂')
-    (h1 : 0 < (s + uP + (m : ℂ) / 2 + μ₁).re) (h2 : 0 < (s + uP + (m : ℂ) / 2 + μ₂).re) :
-    (Real.pi : ℂ) * Complex.Gammaℝ (cP + c₂ + 2 * s + (n : ℂ) + 1) *
-        ((-(ε' : ℂ)) ^ n) * (-1 : ℂ) ^ (av + m) * (2 : ℂ) ^ m *
-        (2 * (Real.pi : ℂ)) ^ (-(s + uP + u₀ + (m : ℂ) / 2)) * Complex.Gamma (s + uP + u₀ + (m : ℂ) / 2) *
-        (ρ * Complex.Gammaℝ (2 * (s + uP + (m : ℂ) / 2) + μ₁ + μ₂ + 1) *
-          (Complex.betaIntegral (s + uP + (m : ℂ) / 2 + μ₁ + LanglandsTunnell.signShift c₁')
-              (s + uP + (m : ℂ) / 2 + μ₂ + LanglandsTunnell.signShift c₂') +
-            Complex.betaIntegral (s + uP + (m : ℂ) / 2 + μ₁ + LanglandsTunnell.signShift (c₁' + 1))
-              (s + uP + (m : ℂ) / 2 + μ₂ + LanglandsTunnell.signShift (c₂' + 1))))
-      = (-(Real.pi : ℂ) * (-1 : ℂ) ^ av * ρ * (2 : ℂ) ^ m / 4) *
-        (Complex.Gammaℂ (s + 1 / 2 + ((uP + u₀) + (nP : ℂ) / 2)) *
-          (Complex.Gammaℂ (s + 1 / 2 + ((uP + μ₁) + (nP : ℂ) / 2)) *
-            Complex.Gammaℂ (s + 1 / 2 + ((uP + μ₂) + (nP : ℂ) / 2)))) := by
-  subst hm hcP hc₂ hε
-  rw [hn]
-  set p : ℂ := s + uP + ((nP + 1 : ℕ) : ℂ) / 2 + μ₁ with hp
-  set q : ℂ := s + uP + ((nP + 1 : ℕ) : ℂ) / 2 + μ₂ with hq
-  set A : ℂ := s + uP + u₀ + ((nP + 1 : ℕ) : ℂ) / 2 with hA
-  have hX : 2 * (s + uP + ((nP + 1 : ℕ) : ℂ) / 2) + μ₁ + μ₂ + 1 = p + q + 1 := by rw [hp, hq]; ring
-  have hX1 : 2 * uP + (μ₁ + μ₂) + 2 * s + ((nP : ℕ) : ℂ) + 1 = p + q := by rw [hp, hq]; push_cast; ring
-  rw [hX1, hX, beta_sheets p q h1 h2 c₁' c₂' hc]
-  have hB : Complex.betaIntegral p q * Complex.Gammaℝ (p + q) * Complex.Gammaℝ (p + q + 1) = (1 / 2 : ℂ) * Gammaℂ p * Gammaℂ q := by
-    rw [mul_assoc, Gammaℝ_mul_Gammaℝ_add_one, beta_mul_Gammaℂ p q h1 h2]
-  have hA' := cpow_mul_Gamma_eq_half_Gammaℂ A
-  have ep : s + 1 / 2 + ((uP + μ₁) + (nP : ℂ) / 2) = p := by rw [hp]; push_cast; ring
-  have eq' : s + 1 / 2 + ((uP + μ₂) + (nP : ℂ) / 2) = q := by rw [hq]; push_cast; ring
-  have eA : s + 1 / 2 + ((uP + u₀) + (nP : ℂ) / 2) = A := by rw [hA]; push_cast; ring
-  have hsign : (-((1 : ℝ) : ℂ)) ^ nP * (-1 : ℂ) ^ (av + (nP + 1)) = -(-1 : ℂ) ^ av := by
-    push_cast
-    rw [pow_add, pow_succ, show (-1 : ℂ) ^ nP * ((-1 : ℂ) ^ av * ((-1 : ℂ) ^ nP * -1)) = -((-1 : ℂ) ^ nP * (-1 : ℂ) ^ nP) * (-1 : ℂ) ^ av by ring,
-      neg_one_pow_mul_self]
-    ring
-  rw [ep, eq', eA]
-  calc (Real.pi : ℂ) * Gammaℝ (p + q) * (-((1 : ℝ) : ℂ)) ^ nP * (-1 : ℂ) ^ (av + (nP + 1)) * (2 : ℂ) ^ (nP + 1) *
-        (2 * (Real.pi : ℂ)) ^ (-A) * Complex.Gamma A * (ρ * Gammaℝ (p + q + 1) * Complex.betaIntegral p q)
-      = (Real.pi : ℂ) * ((-((1 : ℝ) : ℂ)) ^ nP * (-1 : ℂ) ^ (av + (nP + 1))) * (2 : ℂ) ^ (nP + 1) * ρ *
-        ((2 * (Real.pi : ℂ)) ^ (-A) * Complex.Gamma A) *
-        (Complex.betaIntegral p q * Complex.Gammaℝ (p + q) * Complex.Gammaℝ (p + q + 1)) := by ring
-    _ = (Real.pi : ℂ) * (-(-1 : ℂ) ^ av) * (2 : ℂ) ^ (nP + 1) * ρ *
-        ((1 / 2 : ℂ) * Gammaℂ A) * ((1 / 2 : ℂ) * Gammaℂ p * Gammaℂ q) := by rw [hsign, hB, hA']
-    _ = _ := by ring
 
 end PrimalPress
 

@@ -193,22 +193,6 @@ p2m_export "ModularCurve.DRModelPackage" "smoothLocus smoothLocus_relDim compInf
 namespace TwoComp
 p2m_open "ModularCurve.DRModelPackage ModularCurve"
 
-theorem eq_zero_of_app_eq_zero_of_union_range {Y C₁ C₂ : Scheme.{0}} [IsReduced Y] (i₁ : C₁ ⟶ Y) (i₂ : C₂ ⟶ Y)
-    (hcov : ∀ y : Y, y ∈ Set.range i₁.base ∨ y ∈ Set.range i₂.base)
-    (U : Y.Opens) (s : Γ(Y, U)) (h1 : i₁.app U s = 0) (h2 : i₂.app U s = 0) : s = 0 := by
-  have hbot : Y.basicOpen s = ⊥ := by
-    apply eq_bot_iff.mpr
-    intro y hy
-    have hyU : y ∈ U := Y.basicOpen_le s hy
-    rcases hcov y with ⟨w, rfl⟩ | ⟨w, rfl⟩
-    · have : w ∈ i₁ ⁻¹ᵁ Y.basicOpen s := hy
-      rw [Scheme.preimage_basicOpen, h1, Scheme.basicOpen_zero] at this
-      exact this
-    · have : w ∈ i₂ ⁻¹ᵁ Y.basicOpen s := hy
-      rw [Scheme.preimage_basicOpen, h2, Scheme.basicOpen_zero] at this
-      exact this
-  exact (AlgebraicGeometry.basicOpen_eq_bot_iff s).mp hbot
-
 variable (p : ℕ) [Fact p.Prime] (𝔛 : DRModelPackage p) (κ : Type) [Field κ] [CharP κ p] [IsAlgClosed κ]
 
 noncomputable abbrev F : Scheme.{0} := pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))

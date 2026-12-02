@@ -137,14 +137,6 @@ theorem qDecimate_eq_coeffMap_frobenius {z w : LaurentSeries k}
   ext m
   rw [coeff_qDecimate, coeffMap_coeff, frobenius_def, mul_comm, h]
 
-theorem coeffMap_frobenius_injective :
-    Function.Injective (coeffMap (frobenius k p) : LaurentSeries k → LaurentSeries k) := by
-  intro x y h
-  ext n
-  have := congrArg (fun s : LaurentSeries k => s.coeff n) h
-  simp only [coeffMap_coeff] at this
-  exact frobenius_inj k p this
-
 end Laurent
 
 section Sep
@@ -402,10 +394,6 @@ def liftAlongLinear (T : LaurentSeries K →ₗ[K] LaurentSeries K)
       show T (c • Θ ω) = c • T (Θ ω)
       exact T.map_smul c (Θ ω)) }
 
-theorem liftAlongLinear_apply (T : LaurentSeries K →ₗ[K] LaurentSeries K)
-    (h : ∀ ω : Ω[F⁄K], ∃ ω' : Ω[F⁄K], Θ ω' = T (Θ ω)) (ω : Ω[F⁄K]) :
-    liftAlongLinear Θ hinj T h ω = liftAlong Θ hinj T.toAddMonoidHom h ω := rfl
-
 end Lift
 
 section Frob
@@ -474,29 +462,6 @@ end Frob
 section Regular
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem mem_regularDifferentials_of_semilinear [PerfectField K] [Algebra.EssFiniteType K F]
-    [AlgebraicCurve.IsCurveOver K F] (g : SemilinearAut K F) (Φ : Ω[F⁄K] →+ Ω[F⁄K])
-    (hΦ : ∀ f h : F, Φ (f • KaehlerDifferential.D K F h) = (g • f) • KaehlerDifferential.D K F (g • h))
-    {ω : Ω[F⁄K]} (hω : ω ∈ regularDifferentials K F) : Φ ω ∈ regularDifferentials K F := by
-  intro w
-  set v : Place K F := g⁻¹ • w with hv
-  have hwv : w = g • v := by rw [hv, smul_inv_smul]
-  obtain ⟨f, hf, hωf⟩ := hω v
-  obtain ⟨π, hπ, hdc⟩ := v.exists_ord_eq_one_and_dCoord_eq
-  obtain ⟨πw, hπw, hdcw⟩ := w.exists_ord_eq_one_and_dCoord_eq
-  have hgπ : w.ord (g • π) = 1 := by rw [hwv, SemilinearAut.ord_smul, hπ]
-  obtain ⟨u, hu0, hu⟩ :=
-    AlgebraicCurve.exists_ord_eq_zero_D_eq_smul_D_of_isCurveOver w πw (g • π) hπw hgπ
-  have hgf : g • f ∈ w.toValuationSubring := by
-    rw [hwv, SemilinearAut.smul_toValuationSubring]
-    exact ValuationSubring.smul_mem_pointwise_smul g f _ hf
-  have humem : u ∈ w.toValuationSubring := by
-    by_cases hu' : u = 0
-    · rw [hu']; exact w.toValuationSubring.zero_mem
-    · exact (AlgebraicCurve.Place.mem_iff_ord_nonneg w hu').mpr hu0.ge
-  refine ⟨g • f * u, mul_mem hgf humem, ?_⟩
-  rw [hωf, hdc, hΦ, hu, hdcw, smul_smul]
 
 variable {p : ℕ} [hp : Fact p.Prime] [CharP K p] [CharP F p] [PerfectField K]
   [Algebra.EssFiniteType K F] [AlgebraicCurve.IsCurveOver K F]
@@ -776,9 +741,6 @@ open scoped MatrixGroups
 
 variable (K : Type*) [Field K] [IsAlgClosed K] (p : ℕ) [hp : Fact p.Prime] [CharP K p]
   (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
-
-theorem val_apply (x : qExpFunctionFieldC K Γ) :
-    (qExpFunctionFieldC K Γ).val x = (x : LaurentSeries K) := rfl
 
 theorem le_span_logarithmic_polar (hT : ModularGroup.T ∈ Γ)
     (W : Submodule K Ω[qExpFunctionFieldC K Γ⁄K])

@@ -67,16 +67,6 @@ theorem archRealLift3_one_array : WhittakerBlock.archRealLift3 (1 : Matrix (Fin 
     rw [show Matrix.of (1 : Matrix (Fin 3) (Fin 3) ℝ) = (1 : Matrix (Fin 3) (Fin 3) ℝ) from rfl, map_one]
   rw [h1, AutomorphicForm.archMatrixInclN_one]
 
-theorem isOpen_detSet : IsOpen {e : Fin 3 → Fin 3 → ℝ | (Matrix.of e).det ≠ 0} := by
-  have h : Continuous fun e : Fin 3 → Fin 3 → ℝ => (Matrix.of e).det :=
-    (continuous_id (X := Matrix (Fin 3) (Fin 3) ℝ)).matrix_det
-  exact isOpen_compl_singleton.preimage h
-
-theorem exists_closedBall_subset_detSet {e : Fin 3 → Fin 3 → ℝ} (he : (Matrix.of e).det ≠ 0) :
-    ∃ r : ℝ, 0 < r ∧ Metric.closedBall e r ⊆ {e : Fin 3 → Fin 3 → ℝ | (Matrix.of e).det ≠ 0} := by
-  obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.1 isOpen_detSet e he
-  exact ⟨r / 2, half_pos hr, (Metric.closedBall_subset_ball (half_lt_self hr)).trans hsub⟩
-
 theorem contDiff_det_of : ContDiff ℝ (⊤ : ℕ∞) fun e : Fin 3 → Fin 3 → ℝ => (Matrix.of e).det := by
   simp only [Matrix.det_fin_three, Matrix.of_apply]
   fun_prop

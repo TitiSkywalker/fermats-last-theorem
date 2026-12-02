@@ -29,9 +29,6 @@ namespace TW2B
 def IsLocAt (𝔪 : Ideal ↥(integralClosure ℤ ℂ)) (z : ℂ) : Prop :=
   ∃ x y : ↥(integralClosure ℤ ℂ), y ∉ 𝔪 ∧ (x : ℂ) = y * z
 
-theorem isLocAt_of_mem {𝔪 : Ideal ↥(integralClosure ℤ ℂ)} (h𝔪 : 𝔪 ≠ ⊤) {z : ℂ} (hz : z ∈ integralClosure ℤ ℂ) : IsLocAt 𝔪 z :=
-  ⟨⟨z, hz⟩, 1, (Ideal.ne_top_iff_one 𝔪).mp h𝔪, by simp⟩
-
 def loc (𝔪 : Ideal ↥(integralClosure ℤ ℂ)) (h𝔪 : 𝔪.IsPrime) : Subring ℂ where
   carrier := {z | IsLocAt 𝔪 z}
   mul_mem' := by
@@ -47,8 +44,6 @@ def loc (𝔪 : Ideal ↥(integralClosure ℤ ℂ)) (h𝔪 : 𝔪.IsPrime) : Sub
   neg_mem' := by
     rintro z ⟨x, y, hy, h⟩
     exact ⟨-x, y, hy, by push_cast; rw [h]; ring⟩
-
-theorem mem_loc_iff {𝔪 : Ideal ↥(integralClosure ℤ ℂ)} (h𝔪 : 𝔪.IsPrime) {z : ℂ} : z ∈ loc 𝔪 h𝔪 ↔ IsLocAt 𝔪 z := Iff.rfl
 
 def alConjMat {M q : ℕ} (W : ModularForm.AtkinLehnerDatum M q) (A B c D : ℤ) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![(q : ℤ) * W.a * A + W.b * q * W.R * c - q * W.a * W.R * B - W.b * W.R * D,

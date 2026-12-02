@@ -185,11 +185,6 @@ theorem qC_ne_zero_iff (hΓ : (1 : ℝ) ∈ (GL⟮Γ⟯).strictPeriods) {k : ℤ
   rw [Ne, qC_eq_zero_iff hΓ, ← (ModularForm.coe_zero : ⇑(0 : ModularForm GL⟮Γ⟯ k) = 0)]
   exact ⟨fun h h' => h (DFunLike.ext' h'), fun h h' => h (by rw [h'])⟩
 
-theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by rw [qC, qExpansion_zero, map_zero]
-
-theorem qC_ne_zero_fun {F : ℍ → ℂ} (h : qC F ≠ 0) : F ≠ 0 := by
-  rintro rfl; exact h qC_zero
-
 theorem slash_ne_zero {k : ℤ} {F : ℍ → ℂ} (hF : F ≠ 0) (A : SL(2, ℤ)) : F ∣[k] A ≠ 0 := by
   intro h
   apply hF
@@ -315,17 +310,8 @@ section SlashEval
 
 variable {N p : ℕ} {k : ℤ}
 
-theorem mapGL_eq_coe (γ : SL(2, ℤ)) : Matrix.SpecialLinearGroup.mapGL ℝ γ = (γ : GL (Fin 2) ℝ) := rfl
-
 theorem slash_mapGL (F : ℍ → ℂ) (γ : SL(2, ℤ)) :
     F ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ γ = F ∣[k] γ := rfl
-
-theorem det_scal_pos (p : ℕ) : 0 < ((scal p).det : ℝ) := by
-  rw [scal, map_mul, Units.val_mul]
-  exact mul_pos (ModularForm.det_heckeDiagMatrix_pos p) (ModularForm.det_heckeMatrix_pos p 0)
-
-theorem σ_scal (p : ℕ) : UpperHalfPlane.σ (scal p) = .refl ℝ ℂ := by
-  rw [UpperHalfPlane.σ, if_pos (det_scal_pos p)]
 
 theorem heckeDiag_smul_heckeMatrix_smul [NeZero p] (τ : ℍ) :
     ModularForm.heckeDiagMatrix p • (ModularForm.heckeMatrix p 0 • τ) = τ := by

@@ -55,8 +55,6 @@ theorem mul_map_Φ (k : ℕ) (hPk : P θ c k = 1) (hθ : ∀ x : E, θ^[k] x = x
   rw [h3, hPk, hθ, P_zero, Function.iterate_zero, id, one_mul] at h2
   exact (add_right_cancel h2).symm
 
-theorem P_eq_of_prod (k : ℕ) (hc : ((List.range k).map fun i => θ^[i] c).prod = 1) : P θ c k = 1 := hc
-
 end Resolvent
 
 section Factors
@@ -111,10 +109,6 @@ theorem θ_bijective : Function.Bijective θ := by
     exact hki.1.of_comp
   · rw [Function.iterate_succ'] at hki
     exact hki.2.of_comp
-
-theorem θ_pow_surjective (i : ℕ) : Function.Surjective (θ ^ i) := by
-  rw [RingHom.coe_pow]
-  exact (θ_bijective θ hk hθ).2.iterate i
 
 def τ (I : ι E) : ι E :=
   ⟨I.asIdeal.comap θ, Ideal.comap_isMaximal_of_surjective θ (θ_bijective θ hk hθ).2⟩
@@ -407,9 +401,6 @@ def orbitSetoid : Setoid (ι E) where
       exact (τ_isPeriodicPt θ hk hθ I).mul_const (q + 1)
     · rintro I J M ⟨i, rfl⟩ ⟨j, rfl⟩
       exact ⟨j + i, Function.iterate_add_apply _ _ _ _⟩
-
-theorem orbit_symm {I J : ι E} (h : (orbitSetoid θ hk hθ).r I J) : (orbitSetoid θ hk hθ).r J I :=
-  (orbitSetoid θ hk hθ).iseqv.symm h
 
 include hfree in
 

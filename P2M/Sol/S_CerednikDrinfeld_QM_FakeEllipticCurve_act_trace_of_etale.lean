@@ -32,20 +32,6 @@ theorem one_of_mul {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)} {f' :
     _ = L'.mul t' (L'.inv t' (F (L.one t))) (F (L.one t)) := by rw [← h]
     _ = L'.one t' := L'.inv_mul_cancel t' _
 
-theorem comp_one {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
-    {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T)
-    (hψ : ψ ≫ t = t') : ψ ≫ (L.one t).1 = (L.one t').1 :=
-  congrArg Subtype.val (one_of_mul L L t t' (schemeHomOverComp ψ hψ) (L.mul_natural t t' ψ hψ))
-
-theorem mul_val_congr {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)}
-    (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (h : t₁ = t₂)
-    (P Q : SchemeHomOver t₁ f) (P' Q' : SchemeHomOver t₂ f) (hP : P.1 = P'.1) (hQ : Q.1 = Q'.1) :
-    (L.mul t₁ P Q).1 = (L.mul t₂ P' Q').1 := by
-  subst h
-  obtain rfl : P = P' := Subtype.ext hP
-  obtain rfl : Q = Q' := Subtype.ext hQ
-  rfl
-
 end Generic
 
 section Tangent

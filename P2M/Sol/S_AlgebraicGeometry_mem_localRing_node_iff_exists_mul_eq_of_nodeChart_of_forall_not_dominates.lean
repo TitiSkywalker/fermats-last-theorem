@@ -982,14 +982,8 @@ noncomputable def locHom (z : X) : X.presheaf.stalk z →+* F :=
 theorem locHom_apply (z : X) (s : X.presheaf.stalk z) :
     locHom φ z s = φ.symm (algebraMap (X.presheaf.stalk z) X.functionField s) := rfl
 
-theorem φ_locHom (z : X) (s : X.presheaf.stalk z) :
-    φ (locHom φ z s) = algebraMap (X.presheaf.stalk z) X.functionField s := by
-  rw [locHom_apply, RingEquiv.apply_symm_apply]
-
 theorem locHom_injective (z : X) : Function.Injective (locHom φ z) :=
   φ.symm.injective.comp (IsFractionRing.injective (X.presheaf.stalk z) X.functionField)
-
-theorem range_locHom (z : X) : (locHom φ z).range = SemistableModel.localRing X φ z := rfl
 
 theorem mem_localRing_iff (z : X) (f : F) :
     f ∈ SemistableModel.localRing X φ z ↔ ∃ s, locHom φ z s = f := Iff.rfl
@@ -1016,25 +1010,10 @@ theorem isUnit_iff_exists_mul_eq_one (z : X) (s : X.presheaf.stalk z) :
     have h1 : s * t = 1 := locHom_injective φ z (by rw [h, map_one])
     exact IsUnit.of_mul_eq_one t h1
 
-theorem locHom_stalkSpecializes {z₁ z₂ : X} (h : z₁ ⤳ z₂) (s : X.presheaf.stalk z₂) :
-    locHom φ z₁ ((X.presheaf.stalkSpecializes h).hom s) = locHom φ z₂ s := by
-  simp only [locHom_apply, RingHom.algebraMap_toAlgebra]
-  congr 1
-  change (X.presheaf.stalkSpecializes h ≫ X.presheaf.stalkSpecializes _).hom s = _
-  rw [TopCat.Presheaf.stalkSpecializes_comp]
-
-theorem localRing_le_of_specializes {z₁ z₂ : X} (h : z₁ ⤳ z₂) :
-    SemistableModel.localRing X φ z₂ ≤ SemistableModel.localRing X φ z₁ := by
-  rintro f ⟨s, rfl⟩
-  exact ⟨(X.presheaf.stalkSpecializes h).hom s, locHom_stalkSpecializes φ h s⟩
-
 noncomputable def VK (V : ValuationSubring F) : ValuationSubring X.functionField :=
   V.comap (φ.symm : X.functionField ≃+* F).toRingHom
 
 theorem mem_VK_iff (V : ValuationSubring F) (k : X.functionField) : k ∈ VK φ V ↔ φ.symm k ∈ V := Iff.rfl
-
-theorem algebraMap_mem_VK_iff (V : ValuationSubring F) (z : X) (s : X.presheaf.stalk z) :
-    algebraMap (X.presheaf.stalk z) X.functionField s ∈ VK φ V ↔ locHom φ z s ∈ V := Iff.rfl
 
 theorem mem_VK_nonunits_iff (V : ValuationSubring F) (k : X.functionField) :
     k ∈ (VK φ V).nonunits ↔ φ.symm k ∈ V.nonunits := by

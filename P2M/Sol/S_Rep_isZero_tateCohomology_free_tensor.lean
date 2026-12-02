@@ -45,16 +45,6 @@ lemma E_single [DecidableEq G] (g : G) (a : A) :
   rw [E, LinearEquiv.trans_apply, finsuppScalarLeft_symm_apply_single, LinearEquiv.trans_apply]
   rfl
 
-lemma ind_E [DecidableEq G] (h : G) (f : G →₀ A) :
-    Representation.ind (⊥ : Subgroup G).subtype ρ h (E ρ f) = E ρ (Finsupp.lmapDomain A k (fun x => x * h⁻¹) f) := by
-  have : (Representation.ind (⊥ : Subgroup G).subtype ρ h) ∘ₗ (E ρ).toLinearMap
-      = (E ρ).toLinearMap ∘ₗ Finsupp.lmapDomain A k (fun x => x * h⁻¹) := by
-    apply Finsupp.lhom_ext
-    intro g a
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, Finsupp.lmapDomain_apply, Finsupp.mapDomain_single]
-    rw [E_single, E_single, ind_mk]
-  exact LinearMap.congr_fun this f
-
 end model
 
 section untwist

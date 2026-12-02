@@ -45,13 +45,6 @@ theorem map_mem_span {B C : Type*} [CommRing B] [Algebra 𝓞 B] [CommRing C] [A
   rw [map_mul, map_natCast]
   exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
 
-theorem map_mem_radical {B C : Type*} [CommRing B] [Algebra 𝓞 B] [CommRing C] [Algebra 𝓞 C]
-    (f : B →ₐ[𝓞] C) {b : B} (hb : b ∈ (Ideal.span {(p : B)}).radical) :
-    f b ∈ (Ideal.span {(p : C)}).radical := by
-  obtain ⟨n, hn⟩ := hb
-  obtain ⟨m, hm⟩ := map_span_le_radical p f _ hn
-  exact ⟨n * m, by rw [pow_mul, ← map_pow]; exact hm⟩
-
 theorem fg_span (B : Type*) [CommRing B] : (Ideal.span {(p : B)}).FG := ⟨{(p : B)}, by simp⟩
 
 theorem complete [IsAdicComplete (Ideal.span {(p : 𝓞)}) 𝓞] (T : Type*) [CommRing T] [Algebra 𝓞 T]
@@ -383,9 +376,6 @@ def Ψ₀ : MvPowerSeries (Fin d) 𝓞 →ₐ[𝓞] L :=
 
 theorem Ψ₀_apply (F : MvPowerSeries (Fin d) 𝓞) : Ψ₀ π F = π ((1 : E) ⊗ₜ[𝓞] F) := rfl
 
-theorem π_tmul (e : E) (F : MvPowerSeries (Fin d) 𝓞) : π (e ⊗ₜ[𝓞] F) = ι₀ π e * Ψ₀ π F := by
-  rw [ι₀_apply, Ψ₀_apply, ← map_mul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one]
-
 include hπ in
 
 theorem X_mem_radical (i : Fin d) : Ψ₀ π (X i) ∈ (Ideal.span {(p : L)}).radical := by
@@ -483,11 +473,6 @@ theorem ptOf_congr {T : Type*} [CommRing T] [Algebra 𝓞 T] [IsAdicComplete (Id
 
 theorem ptOf_id : ptOf p Φ π hπ (AlgHom.id 𝓞 L) = ξ p Φ π hπ := by
   ext j; rfl
-
-theorem apply_val_add {T T' : Type*} [CommRing T] [Algebra 𝓞 T] [IsAdicComplete (Ideal.span {(p : T)}) T]
-    [CommRing T'] [Algebra 𝓞 T'] [IsAdicComplete (Ideal.span {(p : T')}) T'] (ψ : T →ₐ[𝓞] T')
-    (u w : P p Φ T) (i : Fin d) : ψ ((u + w).val i) = (mp p Φ ψ u + mp p Φ ψ w).val i := by
-  rw [← map_add]; rfl
 
 theorem val_add' {T : Type*} [CommRing T] [Algebra 𝓞 T] [IsAdicComplete (Ideal.span {(p : T)}) T]
     (x y : P p Φ T) : (x + y).val = fun i => MvFormalGroup.adicEval (Ideal.span {(p : T)}) (Sum.elim x.val y.val)
@@ -743,10 +728,6 @@ theorem Δ_comp_ι₀ (hv : ∀ a, π a = 0 → Δ₀ p Φ c₂ hc₂p π hπ a 
       (Algebra.TensorProduct.map (ι₀ π) (ι₀ π)).comp (Bialgebra.comulAlgHom 𝓞 E) := by
   ext e
   rw [AlgHom.comp_apply, Δ_ι₀, AlgHom.comp_apply, Bialgebra.comulAlgHom_apply]
-
-theorem ptOf_Δ (hv : ∀ a, π a = 0 → Δ₀ p Φ c₂ hc₂p π hπ a = 0) :
-    ptOf p Φ π hπ (Δ p Φ c₂ hc₂p π hπ hv) = Ypt p Φ c₂ hc₂p π hπ := by
-  ext i; exact Δ_x p Φ c₂ hc₂p π hπ hv i
 
 def ccAlg : MvPowerSeries (Fin d) 𝓞 →ₐ[𝓞] 𝓞 :=
   { MvPowerSeries.constantCoeff with commutes' := fun c => MvPowerSeries.constantCoeff_C c }
@@ -1460,23 +1441,6 @@ theorem counit_x (i : Fin d) :
   change ε π hπ hvε (Ψ₀ π (X i)) = 0
   exact ε_x π hπ hvε i
 
-theorem comul_ι₀ (e : E) :
-    (hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL).comul (ι₀ π e) =
-      Algebra.TensorProduct.map (ι₀ π) (ι₀ π) (Coalgebra.comul (R := 𝓞) e) := by
-  change Δ p Φ c₂ hc₂p π hπ hvΔ (ι₀ π e) = _
-  exact Δ_ι₀ p Φ c₂ hc₂p π hπ hvΔ e
-
-theorem counit_ι₀ (e : E) :
-    (hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL).counit (ι₀ π e) =
-      Coalgebra.counit (R := 𝓞) e := by
-  change ε π hπ hvε (ι₀ π e) = _
-  exact ε_ι₀ π hπ hvε e
-
-theorem counit_π (a : A (𝓞 := 𝓞) d E) :
-    (hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL).counit (π a) = ε₀ (E := E) a := by
-  change ε π hπ hvε (π a) = _
-  exact ε_π π hπ hvε a
-
 def ιB : letI := hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL; E →ₐc[𝓞] L :=
   letI := hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL
   BialgHom.ofAlgHom (ι₀ π)
@@ -1486,14 +1450,6 @@ def ιB : letI := hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hun
     (AlgHom.ext fun e => by
       change Algebra.TensorProduct.map (ι₀ π) (ι₀ π) (Coalgebra.comul (R := 𝓞) e) = Δ p Φ c₂ hc₂p π hπ hvΔ (ι₀ π e)
       exact (Δ_ι₀ p Φ c₂ hc₂p π hπ hvΔ e).symm)
-
-theorem ιB_apply (e : E) :
-    letI := hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL
-    ιB p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL e = ι₀ π e := rfl
-
-theorem toAlgHom_ιB :
-    letI := hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL
-    (ιB p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL : E →ₐ[𝓞] L) = ι₀ π := rfl
 
 theorem nsmulAlgHom_ι₀ (n : ℕ) (e : E) :
     letI := hopfAlgebra p Φ c₂ hc₂p π hπ hvΔ hvε hvS hcoassoc hunitL hunitR hsymmL
@@ -1520,10 +1476,6 @@ variable (hvS : ∀ a, π a = 0 → S₀ p Φ c₂ hc₂p π hπ a = 0)
 def Dpt (n : ℕ) : P p Φ E :=
   mp p Φ ((Algebra.TensorProduct.lmul' 𝓞 (S := E)).comp
     (Algebra.TensorProduct.map (PDivisibleGroup.Hopf.nsmulAlgHom 𝓞 E n) (AlgHom.id 𝓞 E))) (Qpt p Φ c₂ hc₂p)
-
-theorem Dpt_val (n : ℕ) (j : Fin d) : (Dpt p Φ c₂ hc₂p n).val j =
-    Algebra.TensorProduct.lmul' 𝓞 (S := E)
-      (Algebra.TensorProduct.map (PDivisibleGroup.Hopf.nsmulAlgHom 𝓞 E n) (AlgHom.id 𝓞 E) (c₂ j)) := rfl
 
 include hπ in
 

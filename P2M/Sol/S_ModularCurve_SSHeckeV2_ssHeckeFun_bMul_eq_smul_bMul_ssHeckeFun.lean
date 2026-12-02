@@ -120,10 +120,6 @@ theorem evalAt_zpow_mul_trace_eq_zero (hN : (N : K) ≠ 0) (hℓN : ¬ ℓ ∣ N
   have hrat : Y.IsRational := (Place.isRational_iff_deg_eq_one Y).2 (IsCurveOver.deg_eq_one_of_isAlgClosed Y)
   rw [(Y.evalAt_eq_zero_iff_one_le_ord hrat h0 (hint Y hY)).2 h1, smul_zero]
 
-theorem isRational (z : Place K ↥(modularFunctionFieldC K N)) : z.IsRational := by
-  haveI := isCurveOver_modularFunctionFieldC_of_perfectField K N
-  exact (Place.isRational_iff_deg_eq_one z).2 (IsCurveOver.deg_eq_one_of_isAlgClosed z)
-
 include hp in
 
 theorem placeWidth_dvd (hp5 : 5 ≤ p) (hN : (N : K) ≠ 0) (z : Place K ↥(modularFunctionFieldC K N)) (hz : z ∈ ssPlaces p N K) :

@@ -46,10 +46,6 @@ theorem comap_toAlgHom (C : Type) [CommRing C] [Algebra 𝒪 C] [Algebra B C] [I
     Ideal.comap (IsScalarTower.toAlgHom 𝒪 B C) I = Ideal.comap (algebraMap B C) I :=
   Ideal.ext fun _ => Iff.rfl
 
-theorem pointUnder_toAlgHom (C : Type) [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C]
-    (y : PrimeSpectrum C) :
-    DrinfeldDatum.pointUnder (IsScalarTower.toAlgHom 𝒪 B C) y = PrimeSpectrum.comap (algebraMap B C) y := rfl
-
 end B24X4e
 
 namespace B24X4e
@@ -69,11 +65,6 @@ def τB {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
   letI : Module B T' := Module.compHom T' (algebraMap B C)
   { toFun := τ, map_add' := fun a b => map_add τ a b, map_smul' := fun b t => by
       rw [LinearMap.map_smulₛₗ]; rfl }
-
-theorem τB_apply {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
-    {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (T : Type) [AddCommGroup T] [Module B T] [Module.Invertible B T]
-    (T' : Type) [AddCommGroup T'] [Module C T'] [Module.Invertible C T']
-    (τ : T →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B C : B →ₐ[𝒪] C) : B →+* C)] T') (t : T) : τB T T' τ t = τ t := rfl
 
 theorem isBaseChange_τB {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
     {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (T : Type) [AddCommGroup T] [Module B T] [Module.Invertible B T]
@@ -187,9 +178,6 @@ noncomputable def ιB (A : Type) [CommRing A] [Algebra 𝒪 A] [Algebra B A] [Is
     map_smul' := fun b p => by
       rw [rTensor_smul_left (IsScalarTower.toAlgHom 𝒪 B A) N b p, IsScalarTower.toAlgHom_apply, algebraMap_smul]
       rfl }
-
-theorem ιB_apply (N : FullLattice 𝒪 K) (p : latticeBaseChange 𝒪 K B N) :
-    ιB A N p = LinearMap.rTensor (↥N.1) (IsScalarTower.toAlgHom 𝒪 B A).toLinearMap p := rfl
 
 theorem ιB_one_tmul (N : FullLattice 𝒪 K) (v : ↥N.1) : ιB A N ((1 : B) ⊗ₜ[𝒪] v) = (1 : A) ⊗ₜ[𝒪] v :=
   rTensor_one_tmul _ N v

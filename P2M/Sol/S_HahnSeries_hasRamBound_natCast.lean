@@ -132,8 +132,3 @@ private theorem HasRamBound.div (he : 0 < e) {x y : HahnSeries ℚ K}
 
 end HahnSeries
 
-open _root_.HahnSeries _root_.P2MW.S_HahnSeries_hasRamBound_natCast.HahnSeries in
-
-theorem solution {K : Type*} [Field K] {e : ℕ} (n : ℕ) : HasRamBound e ((n : HahnSeries ℚ K)) :=
-  HahnSeries.hasRamBound_natCast n
-

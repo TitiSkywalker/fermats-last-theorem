@@ -106,11 +106,6 @@ theorem postComp_fstPt_overR_liftPt {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingC
 
 variable (c ε)
 
-theorem nonempty_ofR_congr {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
-    {M M' : RigidifiedLineBundle c ε (t' ≫ specMap R R')} (i : Nonempty (M.L ≅ M'.L)) :
-    Nonempty ((BaseChange.ofR c ε R' M).L ≅ (BaseChange.ofR c ε R' M').L) :=
-  ⟨(Scheme.Modules.pullback (BaseChange.κ c R' t').hom).mapIso i.some⟩
-
 def ofR_pullbackAlong_iso {T T'' : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
     {t'' : T'' ⟶ Spec (CommRingCat.of R')} (ψ : SchemeHomOver t'' t')
     (M : RigidifiedLineBundle c ε (t' ≫ specMap R R')) :
@@ -142,16 +137,6 @@ theorem nonempty_poincare_pullbackAlong_liftPt_iso {T : Scheme.{u}} {t' : T ⟶ 
     (Scheme.Modules.pullback (BaseChange.κ c R' t').hom).mapIso
       (h.poincare.pullbackAlongPullbackAlongIso' (fstPt R') (BaseChange.overR R' (liftPt R' z)) ≪≫
         (Scheme.Modules.pullbackCongr (congrArg (baseChangeSnd c) (postComp_fstPt_overR_liftPt R' z))).app _)⟩
-
-include hPR in
-
-theorem classify_ofR_eq_liftPt {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of R')}
-    (Z : RigidifiedLineBundle c ε (t' ≫ specMap R R')) (hZ : (algEquivZeroCut c ε).P _ Z)
-    (hZ' : (algEquivZeroCut (baseChange R c R') (sectionBaseChange R' ε)).P t' (BaseChange.ofR c ε R' Z)) :
-    hR.classify t' (BaseChange.ofR c ε R' Z) hZ' = liftPt R' (h.classify _ Z hZ) :=
-  (hR.classify_unique t' _ hZ' (liftPt R' (h.classify _ Z hZ))
-    ⟨(nonempty_poincare_pullbackAlong_liftPt_iso R' h hR hPR _).some ≪≫
-      (nonempty_ofR_congr c ε R' (h.classify_spec _ Z hZ)).some⟩).symm
 
 include hPR in
 
@@ -219,10 +204,6 @@ def ptsEquiv (s : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R)) (hs : s =
     (x : SchemeHomOver s D.toBase) :
     (ptsEquiv R' K s hs x).1 ≫ pullback.fst D.toBase (specMap R R') = x.1 :=
   liftPt_fst R' _
-
-theorem ptsEquiv_apply (s : Spec (CommRingCat.of K) ⟶ Spec (CommRingCat.of R)) (hs : s = specMap R' K ≫ specMap R R')
-    (x : SchemeHomOver s D.toBase) :
-    ptsEquiv R' K s hs x = liftPt R' ⟨x.1, x.2.trans hs⟩ := rfl
 
 variable (c)
 variable {MC : Scheme.{u}} (η : MC ⟶ pullback c (specMap R K))

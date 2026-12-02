@@ -170,8 +170,6 @@ abbrev eta (x : Γ(L, ⊤)) :
     Γ((Scheme.Modules.pullback (Limits.pullback.fst f (specMap R K))).obj L, ⊤) :=
   ((Scheme.Modules.pullbackPushforwardAdjunction (Limits.pullback.fst f (specMap R K))).unit.app L).app ⊤ x
 
-theorem eta_add (x y : Γ(L, ⊤)) : eta f L K (x + y) = eta f L K x + eta f L K y := map_add _ x y
-
 theorem eta_sum {ι : Type*} (s : Finset ι) (x : ι → Γ(L, ⊤)) :
     eta f L K (∑ i ∈ s, x i) = ∑ i ∈ s, eta f L K (x i) := map_sum _ x s
 

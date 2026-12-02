@@ -260,23 +260,6 @@ theorem smooth_of_mem_gl3CyclicSubspace [TopologicalSpace A] [IsTopologicalRing 
 
 variable {F₀ : Type*} [Field F₀]
 
-theorem law_of_mem_span_range (ψ : AddChar F₀ ℂ) (w₀ : GL (Fin 2) F₀ → ℂ)
-    (hlaw : ∀ (x : F₀) (g : GL (Fin 2) F₀), w₀ (unipotent x * g) = ψ x * w₀ g)
-    {W : GL (Fin 2) F₀ → ℂ}
-    (hW : W ∈ Submodule.span ℂ (Set.range fun h : GL (Fin 2) F₀ => fun g : GL (Fin 2) F₀ => w₀ (g * h))) :
-    ∀ (x : F₀) (g : GL (Fin 2) F₀), W (unipotent x * g) = ψ x * W g := by
-  refine Submodule.span_induction (p := fun W _ => ∀ (x : F₀) (g : GL (Fin 2) F₀),
-      W (unipotent x * g) = ψ x * W g) ?_ ?_ ?_ ?_ hW
-  · rintro _ ⟨h, rfl⟩ x g
-    simp only [mul_assoc, hlaw]
-  · intro x g
-    simp
-  · intro W₁ W₂ _ _ h₁ h₂ x g
-    simp only [Pi.add_apply, h₁ x g, h₂ x g, mul_add]
-  · intro c W _ hW' x g
-    simp only [Pi.smul_apply, hW' x g, smul_eq_mul]
-    ring
-
 end Cyclic
 
 section Integrands
@@ -331,9 +314,6 @@ theorem continuous_modC : Continuous (modC (v := v)) := by
     rw [modC, coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
   rw [this]
   exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
-
-theorem eq_gl2Weyl_of_coe {w₀p : G} (hw₀p : (w₀p : Mat) = !![0, 1; 1, 0]) : w₀p = gl2Weyl :=
-  Units.ext (hw₀p.trans (gl2Weyl_val).symm)
 
 theorem phiP_unipotent_mul {W : LocalGL3 v → ℂ} (hW : IsGL3PsiWhittakerFn (NumberField.StandardAddChar.psiLocal ℚ v)⁻¹ W)
     {w : G → ℂ} (hw : ∀ (x : F) (g : G), w (UnramifiedWhittaker.unipotent x * g) = NumberField.StandardAddChar.psiLocal ℚ v x * w g)

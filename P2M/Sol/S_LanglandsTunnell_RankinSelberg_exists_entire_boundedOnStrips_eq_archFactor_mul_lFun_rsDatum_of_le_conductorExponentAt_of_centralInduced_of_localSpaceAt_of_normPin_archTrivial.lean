@@ -814,24 +814,6 @@ theorem finprod_whittakerLoc_iota_finFactor_mul (F : Ws23B.CubicSide K ψ μ Sχ
   refine finprod_congr fun v => ?_
   rw [map_mul, map_mul, componentAt3_iota_finFactor]
 
-theorem finprod_whittakerLoc_iota_mul_placeEmbed_mul (F : Ws23B.CubicSide K ψ μ Sχ)
-    (SQ : Finset (HeightOneSpectrum (𝓞 ℚ))) (k : AdelicGL 3 (𝓞 ℚ) ℚ)
-    (hkfin : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ SQ → componentAt3 (𝓞 ℚ) ℚ v k = 1)
-    {p : HeightOneSpectrum (𝓞 ℚ)} (hp : ¬ IsBadPlace K μ p) (hpQ : p ∉ SQ)
-    (x : GL (Fin 2) (p.adicCompletion ℚ)) (hx : x ∈ localLevelOne (𝓞 ℚ) ℚ p ⊤) (g : G2) :
-    (∏ᶠ v, F.whittakerLoc v (componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ (g * placeEmbed ℚ p x) * k))) =
-      ∏ᶠ v, F.whittakerLoc v (componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g * k)) := by
-  have hx' := (mem_localLevelOne_iff (𝓞 ℚ) ℚ p x).1 hx
-  have hfin : glFin (𝓞 ℚ) ℚ (placeEmbed ℚ p x) = localEmbed (𝓞 ℚ) ℚ p x := glFin_finEmbed ..
-  refine finprod_congr fun v => ?_
-  rw [map_mul, map_mul, map_mul, map_mul, componentAt3_iota v (placeEmbed ℚ p x), hfin]
-  by_cases hv : v = p
-  · subst hv
-    rw [finComponent_localEmbed_self, hkfin v hpQ, mul_one, mul_one]
-    exact (F.spherical v hp).1 _ _
-      (iotaGL_mem_localMaximalCompact3 v (fun i j => hx'.1.integral i j) (fun i j => hx'.2.integral i j))
-  · rw [finComponent_localEmbed_of_ne (𝓞 ℚ) ℚ p x hv, map_one, mul_one]
-
 theorem dualWhittaker_iota_mul_transposeInv3_eq (F : Ws23B.CubicSide K ψ μ Sχ)
     (hD1 : F.dualWhittaker = dualWhittakerFn3 F.whittaker)
     (S : Finset (HeightOneSpectrum (𝓞 ℚ))) (hS : ∀ v, IsBadPlace K μ v → v ∈ S)
@@ -1302,10 +1284,6 @@ theorem fstM_eq_one_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : f
   rw [mem_finiteAdelicGL2Subgroup_iff] at hg
   exact congrArg (fun u : GL (Fin 2) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ))) hg
 
-theorem mem_of_fstM_eq_one {g : G2} (hg : fstM g = 1) : g ∈ finiteAdelicGL2Subgroup ℚ := by
-  rw [mem_finiteAdelicGL2Subgroup_iff]
-  exact Units.ext hg
-
 theorem sndM_iotaR (M : GL (Fin 2) ℝ) : sndM (ιR M) = 1 := Matrix.ext fun i j => iotaR_snd M i j
 
 theorem iotaR_mul_comm {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) (M : GL (Fin 2) ℝ) : ιR M * g = g * ιR M := by
@@ -1326,29 +1304,12 @@ theorem ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ra
   unfold LanglandsTunnell.ratArchGL2
   rw [(mem_finiteAdelicGL2Subgroup_iff ℚ g).1 hg, map_one, map_one]
 
-theorem ratArchGL2_iotaR (M : GL (Fin 2) ℝ) : ratArchGL2 (ιR M) = M := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [ratArchGL2_apply, iotaR_fst]
-  exact (eR).apply_symm_apply _
-
 theorem coe_finFactor (g : G2) : (RSCarrier.finFactor g : G2) = (ιR (ratArchGL2 g))⁻¹ * g := rfl
 
 local notation "T" => transposeInvN (Fin 2)
 
 theorem T_apply (g : G2) (i j : Fin 2) :
     ((T g : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j = ((g⁻¹ : G2) : Matrix (Fin 2) (Fin 2) 𝔸) j i := rfl
-
-theorem fstM_T (g : G2) : fstM (T g) = ((fstM g)⁻¹)ᵀ := by
-  have hinv : fstM g⁻¹ = (fstM g)⁻¹ := by
-    have h1 : fstM g⁻¹ * fstM g = 1 := by rw [← fstM_mul, inv_mul_cancel]; exact (RingHom.mapMatrix _).map_one
-    exact (Matrix.inv_eq_left_inv h1).symm
-  ext i j
-  rw [Matrix.transpose_apply, ← hinv]
-  rfl
-
-theorem T_mem_fin {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : T g ∈ finiteAdelicGL2Subgroup ℚ := by
-  apply mem_of_fstM_eq_one
-  rw [fstM_T, fstM_eq_one_of_mem hg, inv_one, Matrix.transpose_one]
 
 theorem ratArchGL2_T (g : G2) : ratArchGL2 (T g) = RSCarrier.transposeInv (ratArchGL2 g) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
@@ -1580,34 +1541,6 @@ theorem Ws23FactPhiDual.whittakerCoefficient_dualTranslate_eq
   ring
 
 namespace LanglandsTunnell p2m_export "LanglandsTunnell" "CubicInduction.gl3AmbientRightTranslate_apply CubicInduction.gl3CyclicSubspace CubicInduction.psiLoc CubicInduction.CubicInductionForm Converse.pinnedExp Converse.IsAdmissibleTwist Converse.IsArchCompAt TateLocal.addCharLevel TateLocal.stdRootNumberAt TateLocal.higherUnitsAt TateLocal.higherUnitsAt_antitone TateLocal.HasConductorExponentAt TateLocal.hasConductorExponentAt_unique TateLocal.conductorExponentAt TateLocal.conductorExponentAt_eq_of_hasConductorExponentAt TateLocal.modulus signEpsilon RealArchParam signShift RealArchParam.discrete RealArchParam.principal LDatum LDatum.archFactor LDatum.archFactorDual LDatum.BoundedOnStrips CubicInduction.congruenceK1_antitone CubicInduction.lastRowSup CubicInduction.minorSup CubicInduction.detSize CubicInduction.IsGaugeMajorised3 RankinSelberg.differentiable_rsGlobalIntegral_and_boundedOnStrips_of_hasIotaMoments RankinSelberg.rsGlobalIntegral_eq_rsGlobalIntegral_one_sub_transposeInvN_dualForm RankinSelberg.wellFormed_and_converges_rsDatum_and_finiteConductor_pos_of_le_conductorExponentAt_of_not_exists_eq_pow_inertiaDeg HeckeTate.heckeDatum ratArchGL2 exists_whittakerCoefficient_eq_archWhittaker_mul_finWhittaker_of_isIsotypicCuspFormAt finWhittaker_unipotent_levelOne_hecke_centre_of_isIsotypicCuspFormAt Converse.exists_isHaarMeasure_map_adelicGLHaar_eq_prod_archMeasure Converse.exists_isHaarMeasure_map_unipotentHaar_eq_prod_map_val CubicInduction.finite_setOf_isBadPlace_of_continuous satake_norm_lt_sqrt_absNorm_of_norm_b_eq_one RankinSelberg.differentiableOn_lFun_rsDatum_of_summable_of_exists_norm_lt_sqrt RankinSelberg.dualTranslate_finWhittaker_local_relations TateLocal.addCharLevel_psiLocal_eq_of_ramificationIdx_eq_one CubicInduction.CubicInductionForm.dualWhittaker_eq_dualWhittakerFn3 CubicInduction.CubicInductionForm.dualWhittaker_eq_dualWhittakerFn3_whittakerArch_mul_prod TateLocal.addCharLevel_psiLocal_rat TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel TateLocal.psiLocal_ne_one RankinSelberg.exists_ne_zero_forall_rsGlobalIntegral_eq_mul_integral_unipotentQuotient_whittakerCoefficient_mul_of_hasSum_mirabolicTranslate_and_dual RankinSelberg.integrable_unipotentQuotient_whittakerCoefficient_mul_of_hasSum_mirabolicTranslate_and_dual CubicInduction.isGaugeMajorised3_hasIotaMoments_hasWhittakerHalfPlane_comp_mul_right Converse.exists_const_sum_rsArchIntegral_eq_mul_of_torus_identities Converse.isHaarMeasure_and_isMulRightInvariant_archMeasure RankinSelberg.exists_archWhittaker_torusPair_eq_gammaFactor_of_archWhittakerDatum RankinSelberg.exists_forall_integrable_archWhittaker_torusPair_rpow_det RankinSelberg.exists_forall_rsGlobalIntegral_eq_mul_rsArchIntegral_mul_rsFinIntegral_mul_lFun CubicInduction.CubicInductionForm.whittakerLoc_ne_zero Converse.isAdmissibleTwist_comp_idelicNorm_genuineBaseChange Converse.isArchCompAt_comp_idelicNorm_genuineBaseChange RankinSelberg.eq_comp_idelicNorm_of_forall_under_notMem_uniformizerIdele_eq_pow_inertiaDeg CubicInduction.CubicInductionForm.twist_det_package CubicInduction.hasSphericalTorusValuesAt_twist_det_of_isUnramifiedCharAt CubicInduction.inducedLevelAt_twist_eq_of_isUnramifiedCharAt CubicInduction.mem_gl3CyclicSubspace_twist_det TateLocal.addCharLevel_psiLocal_eq_count_differentIdeal Converse.conductorExponentAt_localChar_eq_zero_of_isUnramifiedCharAt CubicInduction.twoRowTable_contragredient_eq_inv_pow_mul RankinSelberg.inducedE_inv_eq_of_finrank_eq_three CubicInduction.dualWhittakerFn3_localLevelOne_and_torusValues_const_sq_of_localRankinSelbergFE CubicInduction.exists_forall_mem_gl3CyclicSubspace_localZetaDual31_eq_mul_of_cubicInductionForm_twisted_badPlaces_noFE32_adm CubicInduction.forall_mem_gl3CyclicSubspace_torusFinite_of_cubicInductionForm_twisted_noFE32_level RankinSelberg.exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global CubicInduction.exists_mem_gl3CyclicSubspace_twist_whittakerLoc_congruenceK1_invariant_iotaGL_bump_of_conductor_le_ed3 CubicInduction.exists_forall_mem_gl3CyclicSubspace_localZeta31_fe_one_of_cubicInductionForm_twist_deepAt CubicInduction.isOpen_localMaximalCompact3 CubicInduction.CubicInductionForm.whittakerLoc_scalar_mul_eq_localChar_centralChar_mul RankinSelberg.differentiableOn_and_rsArchIntegral_ne_zero_of_torusPair_eq_gammaFactor CubicInduction.forall_mem_gl3CyclicSubspace_of_isInducedSphericalAt_of_isUnitaryChar CubicInduction.twist_det_localPackage CubicInduction.exists_finset_mem_span_of_mem_gl3CyclicSubspace_of_isInducedSphericalAt_of_isUnitaryChar CubicInduction.hasCubicInductionForm_arch_torusValues_localPackage_bad CubicInduction.forall_mem_gl3CyclicSubspace_rsLocalIntegral_fe32_of_forall_localZeta31_fe_of_gauge CubicInduction.exists_gauge_whittakerLoc_of_isGaugeMajorised3_of_form_ne_zero CubicInduction.exists_isAdmissibleTwist_eulerCoeff_eq_inducedE3_of_finrank_eq_three_conductorBound" namespace RankinSelberg p2m_export "LanglandsTunnell.RankinSelberg" "primeFibre mem_primeFibre inducedEulerPoly inducedE1 inducedE2 inducedE3 rsEulerPoly rsDatum iotaGL_transposeInvN rsGlobalIntegral rsGlobalIntegral_def differentiable_rsGlobalIntegral_and_boundedOnStrips_of_hasIotaMoments rsGlobalIntegral_eq_rsGlobalIntegral_one_sub_transposeInvN_dualForm wellFormed_and_converges_rsDatum_and_finiteConductor_pos_of_le_conductorExponentAt_of_not_exists_eq_pow_inertiaDeg differentiableOn_lFun_rsDatum_of_summable_of_exists_norm_lt_sqrt dualTranslate_finWhittaker_local_relations exists_ne_zero_forall_rsGlobalIntegral_eq_mul_integral_unipotentQuotient_whittakerCoefficient_mul_of_hasSum_mirabolicTranslate_and_dual integrable_unipotentQuotient_whittakerCoefficient_mul_of_hasSum_mirabolicTranslate_and_dual exists_archWhittaker_torusPair_eq_gammaFactor_of_archWhittakerDatum exists_forall_integrable_archWhittaker_torusPair_rpow_det exists_forall_rsGlobalIntegral_eq_mul_rsArchIntegral_mul_rsFinIntegral_mul_lFun eq_comp_idelicNorm_of_forall_under_notMem_uniformizerIdele_eq_pow_inertiaDeg inducedE_inv_eq_of_finrank_eq_three exists_gl3Translates_sum_rsFinIntegral_cells_eq_const_and_dual_eq_rootNumberMonomial_of_finWhittaker_one_ne_zero_of_localSpaceAt_of_member_of_fe32_normPin_twisted_offSQ_archPsi_bump_levelShift_global differentiableOn_and_rsArchIntegral_ne_zero_of_torusPair_eq_gammaFactor" end LanglandsTunnell.RankinSelberg
-p2m_open_scoped "LanglandsTunnell LanglandsTunnell.RankinSelberg" in
-open LanglandsTunnell.CubicInduction _root_.LanglandsTunnell.RankinSelberg in
-
-theorem LanglandsTunnell.RankinSelberg.exists_whittakerCoefficient_dualTranslate_eq_mul_of_eq_mul
-    (D : Set (AdelicGL2 (𝓞 ℚ) ℚ))
-    (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (hψQ : ψ⁻¹ = NumberField.StandardAddChar.psiQ)
-    (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
-    (hφ : ∀ (γ : GL (Fin 2) ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ), φ (globalPoints (𝓞 ℚ) ℚ γ * g) = φ g)
-    (WA : GL (Fin 2) ℝ → ℂ) (Wf : finiteAdelicGL2Subgroup ℚ → ℂ)
-    (hfact : ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-      whittakerCoefficient ℚ
-          (productionPinsOf ℚ D (fun N => levelOne (𝓞 ℚ) ℚ N ⊓ finiteAdelicGL2Subgroup ℚ)
-            (fun v => heckeGen (𝓞 ℚ) ℚ v) (adelicBox ℚ))
-          NumberField.StandardAddChar.psiQ φ 1 g = WA (ratArchGL2 g) * Wf (RSCarrier.finFactor g))
-    (k : finiteAdelicGL2Subgroup ℚ) :
-    ∃ (WAd : GL (Fin 2) ℝ → ℂ) (Wfd : finiteAdelicGL2Subgroup ℚ → ℂ), ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-      whittakerCoefficient ℚ
-          (productionPinsOf ℚ D (fun N => levelOne (𝓞 ℚ) ℚ N ⊓ finiteAdelicGL2Subgroup ℚ)
-            (fun v => heckeGen (𝓞 ℚ) ℚ v) (adelicBox ℚ))
-          ψ (fun g => φ (transposeInvN (Fin 2) g * (k : AdelicGL2 (𝓞 ℚ) ℚ)) * ((detNorm g : ℝ) : ℂ)) 1 g =
-        WAd (ratArchGL2 g) * Wfd (RSCarrier.finFactor g) :=
-  ⟨fun h => (((|(Matrix.GeneralLinearGroup.det h : ℝ)| : ℝ) : ℂ)) *
-      WA (Ws23FactPhiDual.w₀R * RSCarrier.transposeInv h),
-    fun gf => ((TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det (gf : AdelicGL2 (𝓞 ℚ) ℚ)) : ℝ) : ℂ) *
-      Wf (RSCarrier.finFactor (globalPoints (𝓞 ℚ) ℚ Ws23FactPhiDual.w₀ *
-        transposeInvN (Fin 2) (gf : AdelicGL2 (𝓞 ℚ) ℚ) * (k : AdelicGL2 (𝓞 ℚ) ℚ))),
-    Ws23FactPhiDual.whittakerCoefficient_dualTranslate_eq D ψ hψQ φ hφ WA Wf hfact k⟩
-
 section Ws23MiniPlaceKit
 
 p2m_open "LanglandsTunnell.CubicInduction LanglandsTunnell.RankinSelberg P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.LanglandsTunnell.RankinSelberg"
@@ -1623,18 +1556,11 @@ section Place
 variable (p : HeightOneSpectrum (𝓞 ℚ))
 
 abbrev Kp : Type := p.adicCompletion ℚ
-abbrev Op : Type := p.adicCompletionIntegers ℚ
-
 theorem placeEmbed_eq (x : GL (Fin 2) (Kp p)) :
     placeEmbed ℚ p x = AdelicDock.finEmbed (𝓞 ℚ) ℚ (AdelicDock.localEmbed (𝓞 ℚ) ℚ p x) := rfl
 
 theorem placeEmbed_mem_fin (x : GL (Fin 2) (Kp p)) : placeEmbed ℚ p x ∈ finiteAdelicGL2Subgroup ℚ := by
   rw [mem_finiteAdelicGL2Subgroup_iff, placeEmbed_eq, AdelicDock.glArch_finEmbed]
-
-theorem localAt_placeEmbed (x : GL (Fin 2) (Kp p)) : localAt ℚ p (placeEmbed ℚ p x) = x := by
-  show AdelicLevel.finComponent (𝓞 ℚ) ℚ p (AdelicLevel.glFin (𝓞 ℚ) ℚ
-    (AdelicDock.finEmbed (𝓞 ℚ) ℚ (AdelicDock.localEmbed (𝓞 ℚ) ℚ p x))) = x
-  rw [AdelicDock.glFin_finEmbed, AdelicDock.finComponent_localEmbed_self]
 
 abbrev archM (g : G2) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ) :=
   (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
@@ -2275,30 +2201,6 @@ theorem finFactor_mul_coe (g : AdelicGL2 (𝓞 ℚ) ℚ) (k : finiteAdelicGL2Sub
     (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g * ↑k
   rw [ratArchGL2_mul, ratArchGL2_coe, mul_one, mul_assoc]
 
-theorem placeEmbed_mul_eq_mul_placeEmbed (p : HeightOneSpectrum (𝓞 ℚ)) (y : GL (Fin 2) (p.adicCompletion ℚ))
-    (k : finiteAdelicGL2Subgroup ℚ) (hk : localAt ℚ p (k : AdelicGL2 (𝓞 ℚ) ℚ) = 1) :
-    placeEmbed ℚ p y * (k : AdelicGL2 (𝓞 ℚ) ℚ) = (k : AdelicGL2 (𝓞 ℚ) ℚ) * placeEmbed ℚ p y := by
-  have hArch : glArch (𝓞 ℚ) ℚ (placeEmbed ℚ p y) = 1 := glArch_finEmbed ..
-  have hFin : glFin (𝓞 ℚ) ℚ (placeEmbed ℚ p y) = localEmbed (𝓞 ℚ) ℚ p y := glFin_finEmbed ..
-  have hkp : (finAdeleEval (𝓞 ℚ) ℚ p).mapMatrix
-      (((glFin (𝓞 ℚ) ℚ (k : AdelicGL2 (𝓞 ℚ) ℚ)) : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
-        Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) = 1 := by
-    have h : ((localAt ℚ p (k : AdelicGL2 (𝓞 ℚ) ℚ) : GL (Fin 2) (p.adicCompletion ℚ)) :
-        Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = 1 := by
-      rw [hk, Units.val_one]
-    exact h
-  refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
-  · rw [map_mul, map_mul, hArch, one_mul, mul_one]
-  · rw [map_mul, map_mul, hFin]
-    apply Units.ext
-    rw [Units.val_mul, Units.val_mul, coe_localEmbed]
-    refine matrix_eq_of_forall_mapMatrix_finAdeleEval_eq (𝓞 ℚ) ℚ fun w => ?_
-    rw [map_mul, map_mul]
-    by_cases hw : w = p
-    · subst hw
-      rw [mapMatrix_localMat_self, hkp, mul_one, one_mul]
-    · rw [mapMatrix_localMat_of_ne (𝓞 ℚ) ℚ p _ hw, mul_one, one_mul]
-
 end Ws23TH
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23B.CubicSide P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23B P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23FactPhiDual"
 
@@ -2383,13 +2285,6 @@ theorem spine (D : Set (AdelicGL2 (𝓞 ℚ) ℚ))
     congr 2
     ring
 
-theorem finFactor_coe (g : finiteAdelicGL2Subgroup ℚ) : RSCarrier.finFactor (g : AdelicGL2 (𝓞 ℚ) ℚ) = g := by
-  apply Subtype.ext
-  have h1 : ratArchGL2 (g : AdelicGL2 (𝓞 ℚ) ℚ) = 1 := by
-    unfold LanglandsTunnell.ratArchGL2
-    rw [(mem_finiteAdelicGL2Subgroup_iff ℚ _).1 g.2, map_one, map_one]
-  simp only [RSCarrier.finFactor, h1, map_one, inv_one, one_mul]
-
 private theorem _root_.LanglandsTunnell.RankinSelberg.EntirePairAssembly.detNorm_cpow_eq_archAbs_cpow_mul_finNorm_cpow (g : AdelicGL2 (𝓞 ℚ) ℚ) (z : ℂ) :
     ((detNorm g : ℝ) : ℂ) ^ z =
       (((|(Matrix.GeneralLinearGroup.det (ratArchGL2 g) : ℝ)| : ℝ) : ℂ) ^ z) *
@@ -2458,13 +2353,6 @@ include hmul hone in
 theorem nu_inv' (t : G) : ν t⁻¹ = (ν t)⁻¹ :=
   eq_inv_of_mul_eq_one_left (by rw [← hmul, inv_mul_cancel, hone])
 
-include hmul hone hpos in
-theorem nu_zpow' (t : G) (m : ℤ) : ν (t ^ m) = ν t ^ m := by
-  induction m using Int.induction_on with
-  | zero => rw [zpow_zero, zpow_zero, hone]
-  | succ n ih => rw [_root_.zpow_add_one, hmul, ih, zpow_add_one₀ (hpos t).ne']
-  | pred n ih => rw [_root_.zpow_sub_one, hmul, ih, nu_inv' ν hmul hone, zpow_sub_one₀ (hpos t).ne']
-
 include hmul hone in
 theorem nu_of_unit_quotient' (u t : G) (q : ℝ) (hu : ν u = q⁻¹) (h1 : ν (u⁻¹ * t) = 1) : ν t = q⁻¹ := by
   have h := h1
@@ -2491,11 +2379,6 @@ theorem placeNorm'_mul (t t' : (v.adicCompletion ℚ)ˣ) : placeNorm' v (t * t')
 theorem placeNorm'_one : placeNorm' v 1 = 1 := by
   unfold placeNorm'
   rw [map_one, map_one, ideleNorm_one'']
-
-theorem placeNorm'_pos (t : (v.adicCompletion ℚ)ˣ) : 0 < placeNorm' v t := TateGlobal.ideleNorm_pos _
-
-theorem placeNorm'_zpow (t : (v.adicCompletion ℚ)ˣ) (m : ℤ) : placeNorm' v (t ^ m) = placeNorm' v t ^ m :=
-  nu_zpow' (placeNorm' v) (placeNorm'_mul v) (placeNorm'_one v) (placeNorm'_pos v) t m
 
 theorem placeNorm'_eq_one (t : (v.adicCompletion ℚ)ˣ) (ht : Valued.v (t : v.adicCompletion ℚ) = 1) :
     placeNorm' v t = 1 := by
@@ -2536,14 +2419,6 @@ theorem ideleNorm_finIncl_localUnit_of_valued (t : (v.adicCompletion ℚ)ˣ)
   exact nu_of_unit_quotient' (placeNorm' v) (placeNorm'_mul v) (placeNorm'_one v) _ t _ (placeNorm'_uniformizerUnit v)
     (placeNorm'_eq_one v _ hu)
 
-theorem ideleNorm_finIncl_localUnit_zpow_of_valued (t : (v.adicCompletion ℚ)ˣ)
-    (ht : Valued.v (t : v.adicCompletion ℚ) = WithZero.exp (-1 : ℤ)) (m : ℤ) :
-    TateGlobal.ideleNorm ℚ (Units.map (AdelicLevel.finIncl (𝓞 ℚ) ℚ) (AdelicLevel.localUnit (𝓞 ℚ) ℚ v (t ^ m))) =
-      (Ideal.absNorm v.asIdeal : ℝ) ^ (-m) := by
-  have h := placeNorm'_zpow v t m
-  unfold placeNorm' at h
-  rw [h, ideleNorm_finIncl_localUnit_of_valued v t ht, inv_zpow', zpow_neg]
-
 theorem ideleNorm_finIncl_localUnit_mk0 (ϖ : v.adicCompletionIntegers ℚ)
     (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0)
     (hϖ : Valued.v (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ)) :
@@ -2557,126 +2432,10 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStr
 section orth_tables
 open IsDedekindDomain NumberField Filter Topology
 
-theorem multipliable_inv_of_summable_norm_sub_one {ι : Type*} {f : ι → ℂ}
-    (hf : Summable fun i => ‖f i - 1‖) : Multipliable fun i => (f i)⁻¹ := by
-  by_cases h0 : ∃ i, f i = 0
-  · obtain ⟨i, hi⟩ := h0
-    exact multipliable_of_exists_eq_zero ⟨i, by rw [hi, inv_zero]⟩
-  have h0' : ∀ i, f i ≠ 0 := fun i hi => h0 ⟨i, hi⟩
-  have hev : ∀ᶠ i in cofinite, ‖f i - 1‖ ≤ 1 / 2 :=
-    hf.tendsto_cofinite_zero.eventually (ge_mem_nhds (by norm_num))
-  have hg : Summable fun i => ‖(f i)⁻¹ - 1‖ := by
-    refine (hf.mul_left 2).of_norm_bounded_eventually ?_
-    filter_upwards [hev] with i hi
-    rw [Real.norm_eq_abs, abs_of_nonneg (norm_nonneg _)]
-    have hfi : (1 : ℝ) / 2 ≤ ‖f i‖ := by
-      have h := norm_sub_norm_le (1 : ℂ) (f i)
-      rw [norm_one, norm_sub_rev] at h
-      linarith
-    have hne := h0' i
-    calc ‖(f i)⁻¹ - 1‖ = ‖(1 - f i) * (f i)⁻¹‖ := by rw [sub_mul, one_mul, mul_inv_cancel₀ hne]
-      _ = ‖f i - 1‖ / ‖f i‖ := by rw [norm_mul, norm_inv, norm_sub_rev, div_eq_mul_inv]
-      _ ≤ ‖f i - 1‖ / (1 / 2) := div_le_div_of_nonneg_left (norm_nonneg _) (by norm_num) hfi
-      _ = 2 * ‖f i - 1‖ := by ring
-  have h := multipliable_one_add_of_summable hg
-  simpa only [add_sub_cancel] using h
-
-theorem tprod_subtype_mul_prod_sdiff_eq_tprod_subtype {β : Type*} [DecidableEq β] (S S' : Finset β) (hSS' : S ⊆ S')
-    (g : β → ℂ) (hmul : Multipliable fun w : {p : β // p ∉ S'} => g w.1) :
-    (∏' w : {p : β // p ∉ S'}, g w.1) * ∏ p ∈ S' \ S, g p = ∏' v : {p : β // p ∉ S}, g v.1 := by
-
-  set t : Finset {p : β // p ∉ S} := (S' \ S).subtype (· ∉ S) with ht
-  have hprod : ∏ x ∈ t, g x.1 = ∏ p ∈ S' \ S, g p := by
-    rw [ht, Finset.prod_subtype_eq_prod_filter]
-    refine Finset.prod_congr ?_ fun _ _ => rfl
-    exact Finset.filter_true_of_mem fun p hp => (Finset.mem_sdiff.mp hp).2
-  have hmem : ∀ x : {p : β // p ∉ S}, x ∈ t ↔ x.1 ∈ S' := by
-    intro x
-    rw [ht, Finset.mem_subtype, Finset.mem_sdiff]
-    exact ⟨fun h => h.1, fun h => ⟨h, x.2⟩⟩
-
-  let e : {p : β // p ∉ S'} ≃ {x : {p : β // p ∉ S} // x ∈ ((t : Set {p : β // p ∉ S})ᶜ)} :=
-    { toFun := fun w => ⟨⟨w.1, fun h => w.2 (hSS' h)⟩, fun h => w.2 ((hmem _).mp h)⟩
-      invFun := fun x => ⟨x.1.1, fun h => x.2 ((hmem _).mpr h)⟩
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-  have hb : HasProd ((fun x : {p : β // p ∉ S} => g x.1) ∘ (↑) :
-      ((t : Set {p : β // p ∉ S})ᶜ : Set {p : β // p ∉ S}) → ℂ) (∏' w : {p : β // p ∉ S'}, g w.1) := by
-    rw [← Equiv.hasProd_iff e]
-    exact hmul.hasProd
-  have h := (Finset.hasProd t (fun x : {p : β // p ∉ S} => g x.1)).mul_compl hb
-  rw [h.tprod_eq, hprod, mul_comm]
-
-theorem multipliable_inv_eval_euler_of_converges {ι : Type*} (D : LDatum ι) (hD : D.Converges) (s : ℂ)
-    (hs : D.abscissa < s.re) :
-    Multipliable fun i => ((D.euler i).eval ((D.norm i : ℂ) ^ (-s)))⁻¹ := by
-  obtain ⟨hsum, -, -, -⟩ := hD s hs
-  exact multipliable_inv_of_summable_norm_sub_one hsum
-
-theorem multipliable_inv_eval_dual_of_converges {ι : Type*} (D : LDatum ι) (hD : D.Converges) (s : ℂ)
-    (hs : D.abscissa < s.re) :
-    Multipliable fun i => ((D.dual i).eval ((D.norm i : ℂ) ^ (-s)))⁻¹ := by
-  obtain ⟨-, hsum, -, -⟩ := hD s hs
-  exact multipliable_inv_of_summable_norm_sub_one hsum
-
 section RankinSelbergTables
 
 variable (F : Type*) [Field F] [NumberField F] {K : Type*} [Field K] [Algebra (𝓞 F) (𝓞 K)]
   [Algebra.IsIntegral (𝓞 F) (𝓞 K)]
-
-open scoped Classical in
-
-theorem lFun_rsDatum_mul_prod_sdiff_eq_lFun_rsDatum_of_converges
-    (S S' : Finset (HeightOneSpectrum (𝓞 F))) (hSS' : S ⊆ S')
-    (a b : HeightOneSpectrum (𝓞 F) → ℂ) (c : HeightOneSpectrum (𝓞 K) → ℂ)
-    (gammaR gammaC gammaRDual gammaCDual : Multiset ℂ)
-    (hconv : (rsDatum F S a b c gammaR gammaC gammaRDual gammaCDual).Converges)
-    (s : ℂ) (hs : 1 < s.re) :
-    (rsDatum F S' a b c gammaR gammaC gammaRDual gammaCDual).LFun s *
-        ∏ p ∈ S' \ S, ((rsEulerPoly (a p) (b p) (inducedE1 F c p) (inducedE2 F c p) (inducedE3 F c p)).eval
-          (((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹ =
-      (rsDatum F S a b c gammaR gammaC gammaRDual gammaCDual).LFun s := by
-  obtain ⟨hsum, -, -, -⟩ := hconv s hs
-  let j : {p : HeightOneSpectrum (𝓞 F) // p ∉ S'} → {p : HeightOneSpectrum (𝓞 F) // p ∉ S} :=
-    fun w => ⟨w.1, fun h => w.2 (hSS' h)⟩
-  have hj : Function.Injective j := fun x y h => Subtype.ext (congrArg (fun z => z.1) h)
-  have hmul := multipliable_inv_of_summable_norm_sub_one (hsum.comp_injective hj)
-  exact tprod_subtype_mul_prod_sdiff_eq_tprod_subtype S S' hSS'
-    (fun p => ((rsEulerPoly (a p) (b p) (inducedE1 F c p) (inducedE2 F c p) (inducedE3 F c p)).eval
-      (((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹) hmul
-
-open scoped Classical in
-
-theorem lFun_rsDatum_contragredient_mul_prod_sdiff_eq_of_converges
-    (S S' : Finset (HeightOneSpectrum (𝓞 F))) (hSS' : S ⊆ S')
-    (a b : HeightOneSpectrum (𝓞 F) → ℂ) (c : HeightOneSpectrum (𝓞 K) → ℂ)
-    (gammaR gammaC gammaRDual gammaCDual : Multiset ℂ)
-    (hconv : (rsDatum F S a b c gammaR gammaC gammaRDual gammaCDual).Converges)
-    (s : ℂ) (hs : 1 < s.re) :
-    (rsDatum F S' (fun p => a p / b p) (fun p => (b p)⁻¹) (fun 𝔓 => (c 𝔓)⁻¹)
-        gammaRDual gammaCDual gammaR gammaC).LFun s *
-        ∏ p ∈ S' \ S, ((rsEulerPoly (a p / b p) (b p)⁻¹ (inducedE1 F (fun 𝔓 => (c 𝔓)⁻¹) p)
-          (inducedE2 F (fun 𝔓 => (c 𝔓)⁻¹) p) (inducedE3 F (fun 𝔓 => (c 𝔓)⁻¹) p)).eval
-            (((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹ =
-      (rsDatum F S (fun p => a p / b p) (fun p => (b p)⁻¹) (fun 𝔓 => (c 𝔓)⁻¹)
-        gammaRDual gammaCDual gammaR gammaC).LFun s := by
-  obtain ⟨-, hsum, -, -⟩ := hconv s hs
-  let j : {p : HeightOneSpectrum (𝓞 F) // p ∉ S'} → {p : HeightOneSpectrum (𝓞 F) // p ∉ S} :=
-    fun w => ⟨w.1, fun h => w.2 (hSS' h)⟩
-  have hj : Function.Injective j := fun x y h => Subtype.ext (congrArg (fun z => z.1) h)
-  have hmul := multipliable_inv_of_summable_norm_sub_one (hsum.comp_injective hj)
-  exact tprod_subtype_mul_prod_sdiff_eq_tprod_subtype S S' hSS'
-    (fun p => ((rsEulerPoly (a p / b p) (b p)⁻¹ (inducedE1 F (fun 𝔓 => (c 𝔓)⁻¹) p)
-      (inducedE2 F (fun 𝔓 => (c 𝔓)⁻¹) p) (inducedE3 F (fun 𝔓 => (c 𝔓)⁻¹) p)).eval
-        (((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (-s)))⁻¹) hmul
-
-theorem lFunDual_rsDatum_eq_lFun_rsDatum_contragredient (S : Finset (HeightOneSpectrum (𝓞 F)))
-    (a b : HeightOneSpectrum (𝓞 F) → ℂ) (c : HeightOneSpectrum (𝓞 K) → ℂ)
-    (gammaR gammaC gammaRDual gammaCDual : Multiset ℂ) (s : ℂ) :
-    (rsDatum F S a b c gammaR gammaC gammaRDual gammaCDual).LFunDual s =
-      (rsDatum F S (fun p => a p / b p) (fun p => (b p)⁻¹) (fun 𝔓 => (c 𝔓)⁻¹)
-        gammaRDual gammaCDual gammaR gammaC).LFun s :=
-  rfl
 
 theorem converges_rsDatum_contragredient_of_converges (S : Finset (HeightOneSpectrum (𝓞 F)))
     (a b : HeightOneSpectrum (𝓞 F) → ℂ) (c : HeightOneSpectrum (𝓞 K) → ℂ)
@@ -2925,56 +2684,6 @@ theorem differentiableAt_multiset_map_prod' {α : Type*} (M : Multiset α) (f : 
     simp only [Multiset.map_cons, Multiset.prod_cons]
     exact (h a (Multiset.mem_cons_self a M)).mul (ih fun b hb => h b (Multiset.mem_cons_of_mem hb))
 
-theorem differentiableAt_archFactorDual {ι : Type*} (D : LanglandsTunnell.LDatum ι) (hwf : D.WellFormed)
-    {s : ℂ} (hs : D.abscissa < s.re) : DifferentiableAt ℂ D.archFactorDual s := by
-  obtain ⟨-, -, -, -, hR, hC⟩ := hwf
-  have h : D.archFactorDual = fun z : ℂ =>
-      (D.gammaRDual.map fun μ => Gammaℝ (z + μ)).prod * (D.gammaCDual.map fun μ => Gammaℂ (z + μ)).prod :=
-    funext fun z => rfl
-  rw [h]
-  refine DifferentiableAt.mul ?_ ?_
-  · refine differentiableAt_multiset_map_prod' D.gammaRDual (fun μ z => Gammaℝ (z + μ)) s fun μ hμ => ?_
-    refine (differentiableAt_Gammaℝ_of_re_pos' ?_).comp s (by fun_prop)
-    have := hR μ hμ
-    simp only [add_re]
-    linarith
-  · refine differentiableAt_multiset_map_prod' D.gammaCDual (fun μ z => Gammaℂ (z + μ)) s fun μ hμ => ?_
-    refine (differentiableAt_Gammaℂ_of_re_pos' ?_).comp s (by fun_prop)
-    have := hC μ hμ
-    simp only [add_re]
-    linarith
-
-theorem eq_mul_archFactorDual_mul_LFunDual_of_eventually {ι : Type*} (D : LanglandsTunnell.LDatum ι)
-    (hwf : D.WellFormed) (hL : DifferentiableOn ℂ D.LFunDual {s : ℂ | D.abscissa < s.re})
-    (E : ℂ → ℂ) (hE : Differentiable ℂ E)
-    (Λ : ℂ → ℂ) (hΛ : Differentiable ℂ Λ)
-    (h : ∃ σc : ℝ, ∀ s : ℂ, σc < s.re → Λ s = E s * D.archFactorDual s * D.LFunDual s) :
-    ∀ s : ℂ, D.abscissa < s.re → Λ s = E s * D.archFactorDual s * D.LFunDual s := by
-  obtain ⟨σc, hσc⟩ := h
-  set U : Set ℂ := {s : ℂ | D.abscissa < s.re} with hU
-  have hUo : IsOpen U := isOpen_lt continuous_const Complex.continuous_re
-  have hUc : IsPreconnected U := (convex_halfSpace_re_gt D.abscissa).isPreconnected
-  have hG : DifferentiableOn ℂ (fun s => E s * D.archFactorDual s * D.LFunDual s) U := by
-    intro s hs
-    exact (((hE s).mul (differentiableAt_archFactorDual D hwf hs)).differentiableWithinAt).mul (hL s hs)
-  set z₀ : ℂ := ((max σc D.abscissa + 1 : ℝ) : ℂ) with hz₀
-  have hz₀U : z₀ ∈ U := by
-    show D.abscissa < z₀.re
-    rw [hz₀, ofReal_re]
-    linarith [le_max_right σc D.abscissa]
-  have hev : Λ =ᶠ[nhds z₀] fun s => E s * D.archFactorDual s * D.LFunDual s := by
-    have hO : IsOpen {s : ℂ | σc < s.re} := isOpen_lt continuous_const Complex.continuous_re
-    have hmem : z₀ ∈ {s : ℂ | σc < s.re} := by
-      show σc < z₀.re
-      rw [hz₀, ofReal_re]
-      linarith [le_max_left σc D.abscissa]
-    filter_upwards [hO.mem_nhds hmem] with s hs
-    exact hσc s hs
-  have key := AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq (hΛ.differentiableOn.analyticOnNhd hUo)
-    (hG.analyticOnNhd hUo) hUc hz₀U hev
-  intro s hs
-  exact key hs
-
 theorem det_transposeInvN (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     Matrix.GeneralLinearGroup.det (transposeInvN (Fin 2) g) = (Matrix.GeneralLinearGroup.det g)⁻¹ := by
   apply Units.ext
@@ -3050,22 +2759,6 @@ theorem supply_dualVector {P : Type*} (φv φd : P → AdelicGL2 (𝓞 ℚ) ℚ 
       rw [hφd, norm_mul, Complex.norm_real, Real.norm_of_nonneg hd.le, detNorm_transposeInvN, mul_assoc, e1, e2]
     rw [hkey]
     exact hC _
-
-theorem supply_rescale {P : Type*} (φv φd : P → AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
-    (hφd : ∀ par g, φd par g = φv par (transposeInvN (Fin 2) g) * ((detNorm g : ℝ) : ℂ))
-    (Dm : Set (AdelicGL2 (𝓞 ℚ) ℚ)) :
-    ∀ par (Θ' : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (s : ℂ),
-      rsGlobalIntegral Dm (s + 1 / 2) (fun g => φv par (transposeInvN (Fin 2) g)) Θ' =
-        rsGlobalIntegral Dm (s - 1 / 2) (φd par) Θ' := by
-  intro par Θ' s
-  rw [rsGlobalIntegral_def, rsGlobalIntegral_def]
-  congr 1
-  funext g
-  have hd0 : ((detNorm g : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.2 (detNorm_pos' g).ne'
-  have e : ((detNorm g : ℝ) : ℂ) ^ (s + 1 / 2 - 1 / 2) = ((detNorm g : ℝ) : ℂ) * ((detNorm g : ℝ) : ℂ) ^ (s - 1 / 2 - 1 / 2) := by
-    rw [show s + 1 / 2 - 1 / 2 = (s - 1 / 2 - 1 / 2) + 1 by ring, Complex.cpow_add _ _ hd0, Complex.cpow_one, mul_comm]
-  rw [hφd, e]
-  ring
 
 end prover2_dual
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23B.CubicSide P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23B P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23FactPhiDual"
@@ -3416,75 +3109,6 @@ p2m_open_scoped "LanglandsTunnell LanglandsTunnell.RankinSelberg" in
 open _root_.LanglandsTunnell.RankinSelberg _root_.P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.LanglandsTunnell.RankinSelberg LanglandsTunnell.CubicInduction MeasureTheory in
 open scoped Classical in
 
-theorem LanglandsTunnell.RankinSelberg.finWhittaker_mul_right_unipotent_levelOne_hecke_centre_of_localAt_eq_one
-    (Φ : HeckeEigensystem ℚ ℂ) (SQ S' : Finset (HeightOneSpectrum (𝓞 ℚ))) (hSS' : SQ ⊆ S')
-    [hIfin : ∀ p : HeightOneSpectrum (𝓞 ℚ), Fintype (𝓞 ℚ ⧸ p.asIdeal)]
-    (ϖ : ∀ p : HeightOneSpectrum (𝓞 ℚ), p.adicCompletionIntegers ℚ)
-    (hπ : ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S' →
-      algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p) ≠ 0)
-    (Wf₀ : finiteAdelicGL2Subgroup ℚ → ℂ) (h : finiteAdelicGL2Subgroup ℚ)
-    (hh : ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ SQ → localAt ℚ p (h : AdelicGL2 (𝓞 ℚ) ℚ) = 1)
-    (h1 : ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S' → ∀ (x : p.adicCompletion ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ),
-          Wf₀ (RSCarrier.finFactor (UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.unipotent x) * g)) =
-            psiLoc NumberField.StandardAddChar.psiQ p x * Wf₀ (RSCarrier.finFactor g))
-    (h2 : ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S' →
-          ∀ (x : GL (Fin 2) (p.adicCompletion ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ),
-            x ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ →
-              Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p x)) = Wf₀ (RSCarrier.finFactor g))
-    (h3 : ∀ p : HeightOneSpectrum (𝓞 ℚ), ∀ hp : p ∉ S', ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-          (∑ r, Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.repSome
-              (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) (hπ p hp)
-              (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ)
-                (algebraMap (𝓞 ℚ) (p.adicCompletionIntegers ℚ) (Quotient.out (r : 𝓞 ℚ ⧸ p.asIdeal)))))))) +
-            Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.repInf
-              (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) (hπ p hp)))) =
-            Φ.a p * Wf₀ (RSCarrier.finFactor g))
-    (h4 : ∀ p : HeightOneSpectrum (𝓞 ℚ), ∀ hp : p ∉ S', ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-          Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.scalarPi
-            (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) (hπ p hp)))) =
-            (Φ.b p / (Ideal.absNorm p.asIdeal : ℂ)) * Wf₀ (RSCarrier.finFactor g)) :
-        (∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S' → ∀ (x : p.adicCompletion ℚ) (g : AdelicGL2 (𝓞 ℚ) ℚ),
-          Wf₀ (RSCarrier.finFactor (UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.unipotent x) * g) * h) =
-            psiLoc NumberField.StandardAddChar.psiQ p x * Wf₀ (RSCarrier.finFactor g * h)) ∧
-        (∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S' →
-          ∀ (x : GL (Fin 2) (p.adicCompletion ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ),
-            x ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ →
-              Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p x) * h) =
-                Wf₀ (RSCarrier.finFactor g * h)) ∧
-        (∀ p : HeightOneSpectrum (𝓞 ℚ), ∀ hp : p ∉ S', ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-          (∑ r, Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.repSome
-              (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) (hπ p hp)
-              (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ)
-                (algebraMap (𝓞 ℚ) (p.adicCompletionIntegers ℚ) (Quotient.out (r : 𝓞 ℚ ⧸ p.asIdeal)))))) * h)) +
-            Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.repInf
-              (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) (hπ p hp))) * h) =
-            Φ.a p * Wf₀ (RSCarrier.finFactor g * h)) ∧
-        (∀ p : HeightOneSpectrum (𝓞 ℚ), ∀ hp : p ∉ S', ∀ g : AdelicGL2 (𝓞 ℚ) ℚ,
-          Wf₀ (RSCarrier.finFactor (g * UnramifiedWhittaker.placeEmbed ℚ p (UnramifiedWhittaker.scalarPi
-            (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) (hπ p hp))) * h) =
-            (Φ.b p / (Ideal.absNorm p.asIdeal : ℂ)) * Wf₀ (RSCarrier.finFactor g * h)) := by
-  have hcomm : ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S' → ∀ (y : GL (Fin 2) (p.adicCompletion ℚ))
-      (g : AdelicGL2 (𝓞 ℚ) ℚ),
-      g * UnramifiedWhittaker.placeEmbed ℚ p y * (h : AdelicGL2 (𝓞 ℚ) ℚ) =
-        g * (h : AdelicGL2 (𝓞 ℚ) ℚ) * UnramifiedWhittaker.placeEmbed ℚ p y := fun p hp y g => by
-    rw [mul_assoc, Ws23TH.placeEmbed_mul_eq_mul_placeEmbed p y h (hh p fun hq => hp (hSS' hq)), ← mul_assoc]
-  have hff : ∀ X : AdelicGL2 (𝓞 ℚ) ℚ,
-      RSCarrier.finFactor X * h = RSCarrier.finFactor (X * (h : AdelicGL2 (𝓞 ℚ) ℚ)) := fun X =>
-    (Ws23TH.finFactor_mul_coe X h).symm
-  refine ⟨fun p hp x g => ?_, fun p hp x g hx => ?_, fun p hp g => ?_, fun p hp g => ?_⟩
-  · rw [hff, hff, mul_assoc]
-    exact h1 p hp x (g * (h : AdelicGL2 (𝓞 ℚ) ℚ))
-  · rw [hff, hff, hcomm p hp]
-    exact h2 p hp x (g * (h : AdelicGL2 (𝓞 ℚ) ℚ)) hx
-  · simp_rw [hff, hcomm p hp]
-    exact h3 p hp (g * (h : AdelicGL2 (𝓞 ℚ) ℚ))
-  · rw [hff, hff, hcomm p hp]
-    exact h4 p hp (g * (h : AdelicGL2 (𝓞 ℚ) ℚ))
-
-p2m_open_scoped "LanglandsTunnell LanglandsTunnell.RankinSelberg" in
-open _root_.LanglandsTunnell.RankinSelberg _root_.P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.LanglandsTunnell.RankinSelberg LanglandsTunnell.CubicInduction MeasureTheory in
-open scoped Classical in
-
 theorem LanglandsTunnell.RankinSelberg.finWhittaker_mul_right_unipotent_levelOne_hecke_centre_of_commute
     (SQ S' : Finset (HeightOneSpectrum (𝓞 ℚ))) (hSS' : SQ ⊆ S')
     (ψ₀ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (aev bev : HeightOneSpectrum (𝓞 ℚ) → ℂ)
@@ -3638,88 +3262,6 @@ abbrev w0 : InfinitePlace ℚ := default
 theorem hw0 : (w0).IsReal := IsTotallyReal.isReal _
 abbrev eR : (w0).Completion ≃+* ℝ := ringEquivRealOfIsReal hw0
 abbrev ιR : GL (Fin 2) ℝ →* G2 := archRealGLAt hw0
-
-theorem infinitePlace_eq (v : InfinitePlace ℚ) : v = w0 := Subsingleton.elim _ _
-
-theorem iotaR_fst (M : GL (Fin 2) ℝ) (i j : Fin 2) (v : InfinitePlace ℚ) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 v =
-      (ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm ((M : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
-  obtain rfl := infinitePlace_eq v
-  show archMatrixUpdate ℚ w0 ((glEquivOfRingEquiv (eR).symm M : GL (Fin 2) (w0).Completion) : Matrix _ _ _) i j w0 = _
-  rw [archMatrixUpdate_apply_self, glEquivOfRingEquiv_apply_entry]
-
-theorem iotaR_snd (M : GL (Fin 2) ℝ) (i j : Fin 2) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).2 = (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j := rfl
-
-abbrev fstM (g : G2) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ) :=
-  (RingHom.fst (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ)).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
-abbrev sndM (g : G2) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) :=
-  (RingHom.snd (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ)).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
-
-theorem fstM_mul (g h : G2) : fstM (g * h) = fstM g * fstM h := (RingHom.mapMatrix _).map_mul _ _
-theorem sndM_mul (g h : G2) : sndM (g * h) = sndM g * sndM h := (RingHom.mapMatrix _).map_mul _ _
-
-theorem eq_of_fstM_sndM {g h : G2} (h1 : fstM g = fstM h) (h2 : sndM g = sndM h) : g = h := by
-  refine Units.ext (Matrix.ext fun i j => Prod.ext ?_ ?_)
-  · exact congrFun (congrFun h1 i) j
-  · exact congrFun (congrFun h2 i) j
-
-theorem fstM_eq_one_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : fstM g = 1 := by
-  rw [mem_finiteAdelicGL2Subgroup_iff] at hg
-  exact congrArg (fun u : GL (Fin 2) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ))) hg
-
-theorem mem_of_fstM_eq_one {g : G2} (hg : fstM g = 1) : g ∈ finiteAdelicGL2Subgroup ℚ := by
-  rw [mem_finiteAdelicGL2Subgroup_iff]
-  exact Units.ext hg
-
-theorem sndM_iotaR (M : GL (Fin 2) ℝ) : sndM (ιR M) = 1 := Matrix.ext fun i j => iotaR_snd M i j
-
-theorem iotaR_mul_comm {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) (M : GL (Fin 2) ℝ) : ιR M * g = g * ιR M := by
-  refine eq_of_fstM_sndM ?_ ?_
-  · rw [fstM_mul, fstM_mul, fstM_eq_one_of_mem hg, mul_one, one_mul]
-  · rw [sndM_mul, sndM_mul, sndM_iotaR, mul_one, one_mul]
-
-theorem ratArchGL2_apply (g : G2) (i j : Fin 2) :
-    ((ratArchGL2 g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = eR (((g : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 w0) := rfl
-
-theorem ratArchGL2_mul (g h : G2) : ratArchGL2 (g * h) = ratArchGL2 g * ratArchGL2 h := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_mul, map_mul, map_mul]
-
-theorem ratArchGL2_inv (g : G2) : ratArchGL2 g⁻¹ = (ratArchGL2 g)⁻¹ := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_inv, map_inv, map_inv]
-
-theorem ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ratArchGL2 g = 1 := by
-  unfold LanglandsTunnell.ratArchGL2
-  rw [(mem_finiteAdelicGL2Subgroup_iff ℚ g).1 hg, map_one, map_one]
-
-theorem ratArchGL2_iotaR (M : GL (Fin 2) ℝ) : ratArchGL2 (ιR M) = M := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [ratArchGL2_apply, iotaR_fst]
-  exact (eR).apply_symm_apply _
-
-theorem coe_finFactor (g : G2) : (RSCarrier.finFactor g : G2) = (ιR (ratArchGL2 g))⁻¹ * g := rfl
-
-theorem finFactor_iotaR_mul {k : G2} (hk : k ∈ finiteAdelicGL2Subgroup ℚ) (M : GL (Fin 2) ℝ) :
-    (RSCarrier.finFactor (ιR M * k) : G2) = k := by
-  rw [coe_finFactor, ratArchGL2_mul, ratArchGL2_iotaR, ratArchGL2_of_mem hk, mul_one, ← mul_assoc,
-    inv_mul_cancel, one_mul]
-
-theorem archFactor_unique (W : G2 → ℂ) (WA WA' : GL (Fin 2) ℝ → ℂ)
-    (Wf Wf' : finiteAdelicGL2Subgroup ℚ → ℂ)
-    (h1 : ∀ g, W g = WA (ratArchGL2 g) * Wf (RSCarrier.finFactor g))
-    (h2 : ∀ g, W g = WA' (ratArchGL2 g) * Wf' (RSCarrier.finFactor g))
-    (hff : ∀ k, Wf k = Wf' k) (hne : W ≠ 0) : WA = WA' := by
-  obtain ⟨g₀, hg₀⟩ := Function.ne_iff.mp hne
-  have hk0 : Wf' (RSCarrier.finFactor g₀) ≠ 0 := by
-    intro h0; apply hg₀; rw [h2, h0, mul_zero]; rfl
-  funext M
-  set k := RSCarrier.finFactor g₀ with hk
-  have hfin : RSCarrier.finFactor (ιR M * (k : G2)) = k := Subtype.ext (finFactor_iotaR_mul k.2 M)
-  have e1 := h1 (ιR M * (k : G2))
-  have e2 := h2 (ιR M * (k : G2))
-  rw [ratArchGL2_mul, ratArchGL2_iotaR, ratArchGL2_of_mem k.2, mul_one, hfin] at e1 e2
-  rw [hff] at e1
-  exact mul_right_cancel₀ hk0 (e1.symm.trans e2)
 
 theorem archLocalChar_default_eq_of_isArchCompAt (ξ : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (u : ℂ) (e : ℤ)
     (h : IsArchCompAt ℚ ξ default u e) (z : ℝˣ) :
@@ -4079,9 +3621,6 @@ variable {G : Type} [CommGroup G] {M : Type} [MulOneClass M]
 
 theorem eq_mul_inv_mul (μ η : M →* G) : μ = μ * η⁻¹ * η := by
   rw [inv_mul_cancel_right]
-
-theorem mul_inv_mul_eq (μ η : M →* G) : μ * η⁻¹ * η = μ :=
-  inv_mul_cancel_right μ η
 
 end K2
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23B.CubicSide P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23B P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.Ws23FactPhiDual P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.LanglandsTunnell P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.LanglandsTunnell.RankinSelberg P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_boundedOnStrips_eq_archFactor_mul_lFun_rsDatum_of_le_conductorExponentAt_of_centralInduced_of_localSpaceAt_of_normPin_archTrivial.LanglandsTunnell.RankinSelberg.EntirePairAssembly"
@@ -5012,20 +4551,6 @@ p2m_open "LanglandsTunnell.CubicInduction AutomorphicForm~whittakerCoefficient_u
 section prover2_psi
 open IsDedekindDomain NumberField
 
-theorem supply_uniformizer_tB (SQ : Finset (HeightOneSpectrum (𝓞 ℚ))) :
-    ∃ ϖ : ∀ p : HeightOneSpectrum (𝓞 ℚ), p.adicCompletionIntegers ℚ,
-      (∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ SQ →
-        algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p) ≠ 0) ∧
-      (∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ SQ →
-        Valued.v (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) = WithZero.exp (-1 : ℤ)) := by
-  refine ⟨fun p => ⟨(AdelicLevel.uniformizerUnit ℚ p : (p.adicCompletion ℚ)ˣ), ?_⟩, ?_, ?_⟩
-  · rw [HeightOneSpectrum.mem_adicCompletionIntegers, AdelicLevel.valued_uniformizerUnit]
-    exact le_of_lt (WithZero.exp_lt_exp.2 (by norm_num))
-  · intro p _
-    exact (AdelicLevel.uniformizerUnit ℚ p).ne_zero
-  · intro p _
-    exact AdelicLevel.valued_uniformizerUnit ℚ p
-
 theorem psiLoc_psiQ_eq_psiV_tB (v : HeightOneSpectrum (𝓞 ℚ)) :
     LanglandsTunnell.CubicInduction.psiLoc NumberField.StandardAddChar.psiQ v = NumberField.StandardAddChar.psiV v := by
   classical
@@ -5206,20 +4731,9 @@ theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
   rw [h]
   exact map_iotaGL _ g
 
-theorem archComponent3_iota (g : G2) :
-    archComponent3 (𝓞 ℚ) ℚ (iota (𝓞 ℚ) ℚ g) = iotaGL (glArch (𝓞 ℚ) ℚ g) :=
-  map_iotaGL _ g
-
 theorem coe_finFactor (g : G2) :
     (RSCarrier.finFactor g : G2) =
       (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
-
-theorem glArch_archRealGLAt_ratArchGL2 (g : G2) :
-    glArch (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g)) =
-      glArch (𝓞 ℚ) ℚ g := by
-  have h := (RSCarrier.finFactor g).2
-  rw [mem_finiteAdelicGL2Subgroup_iff, coe_finFactor, map_mul, map_inv, inv_mul_eq_one] at h
-  exact h
 
 theorem glFin_archRealGLAt (m : GL (Fin 2) ℝ) :
     glFin (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) m) = 1 :=
@@ -6313,12 +5827,6 @@ theorem det_transposeInv3 (g : GL (Fin 3) A) :
   change (((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ * (g : Matrix (Fin 3) (Fin 3) A)).det = 1
   rw [Matrix.det_mul, Matrix.det_transpose, ← Matrix.det_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one,
     Matrix.det_one]
-
-theorem transposeInv3_mul (g h : GL (Fin 3) A) : transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
-  refine Units.ext ?_
-  change (((g * h)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ =
-    ((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ * ((h⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ
-  rw [_root_.mul_inv_rev, Units.val_mul, Matrix.transpose_mul]
 
 theorem map_transposeInv3 (φ : A →+* B) (g : GL (Fin 3) A) :
     Matrix.GeneralLinearGroup.map φ (transposeInv3 g) = transposeInv3 (Matrix.GeneralLinearGroup.map φ g) := by

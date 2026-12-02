@@ -70,27 +70,11 @@ theorem cg_trans {X Y : Scheme.{u}} {a b c : X ⟶ Y} (h : a = b) (h' : b = c) (
       (Scheme.Modules.pullbackCongr (h.trans h')).hom.app N := by
   subst h' h; simp [Scheme.Modules.pullbackCongr]
 
-theorem cg_inv {X Y : Scheme.{u}} {a b : X ⟶ Y} (h : a = b) (N : Y.Modules) :
-    (Scheme.Modules.pullbackCongr h).inv.app N = (Scheme.Modules.pullbackCongr h.symm).hom.app N := by
-  subst h; simp [Scheme.Modules.pullbackCongr]
-
 theorem map_cg_pc {W X Y : Scheme.{u}} (a : W ⟶ X) {b b' : X ⟶ Y} (h : b = b') (N : Y.Modules) :
     (Scheme.Modules.pullback a).map ((Scheme.Modules.pullbackCongr h).hom.app N) ≫
         (Scheme.Modules.pullbackComp a b').hom.app N =
     (Scheme.Modules.pullbackComp a b).hom.app N ≫
       (Scheme.Modules.pullbackCongr (show a ≫ b = a ≫ b' by rw [h])).hom.app N := by
-  subst h; simp [Scheme.Modules.pullbackCongr]
-
-theorem cg_pc {W X Y : Scheme.{u}} {a a' : W ⟶ X} (h : a = a') (b : X ⟶ Y) (N : Y.Modules) :
-    (Scheme.Modules.pullbackCongr h).hom.app ((Scheme.Modules.pullback b).obj N) ≫
-        (Scheme.Modules.pullbackComp a' b).hom.app N =
-    (Scheme.Modules.pullbackComp a b).hom.app N ≫
-      (Scheme.Modules.pullbackCongr (show a ≫ b = a' ≫ b by rw [h])).hom.app N := by
-  subst h; simp [Scheme.Modules.pullbackCongr]
-
-theorem cg_unitIso {X Y : Scheme.{u}} {a a' : X ⟶ Y} (h : a = a') :
-    (Scheme.Modules.pullbackCongr h).hom.app _ ≫ (Scheme.Modules.pullbackUnitIso a').hom =
-      (Scheme.Modules.pullbackUnitIso a).hom := by
   subst h; simp [Scheme.Modules.pullbackCongr]
 
 theorem pc_assoc_hom'' {W X Y Z : Scheme.{u}} (a : W ⟶ X) (b : X ⟶ Y) (c : Y ⟶ Z) (N : Z.Modules) :
@@ -181,14 +165,6 @@ theorem rigAlong_hom {X B Z : Scheme.{u}} (N : X.Modules) (ε : B ⟶ X)
       (Scheme.Modules.pullbackComp w ε).inv.app N ≫ (Scheme.Modules.pullback w).map ρ.hom ≫
         (Scheme.Modules.pullbackUnitIso w).hom := by
   simp [rigAlong]
-
-theorem rigAlong_congr {X B Z : Scheme.{u}} (N : X.Modules) (ε : B ⟶ X)
-    (ρ : (Scheme.Modules.pullback ε).obj N ≅ SheafOfModules.unit B.ringCatSheaf)
-    {z z' : Z ⟶ X} (hz : z = z') {w w' : Z ⟶ B} (hw : w = w') (h : z = w ≫ ε) (h' : z' = w' ≫ ε) :
-    rigAlong N ε ρ z w h = (Scheme.Modules.pullbackCongr hz).app N ≪≫ rigAlong N ε ρ z' w' h' := by
-  subst hz hw
-  ext
-  simp [Scheme.Modules.pullbackCongr]
 
 theorem transport_rigAlong {X B E P C : Scheme.{u}} (N : X.Modules) (ε : B ⟶ X)
     (ρ : (Scheme.Modules.pullback ε).obj N ≅ SheafOfModules.unit B.ringCatSheaf)

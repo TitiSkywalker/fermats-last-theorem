@@ -78,15 +78,6 @@ theorem placeWidth_pos {q : ℕ} [Fact q.Prime] [CharP K q] (hq5 : 5 ≤ q) (hqN
   unfold placeWidth
   exact Nat.div_pos (Nat.le_of_dvd (jWidth_pos _) hdvd) he
 
-theorem evalAt_add_of_mem (x : Place K ↥(modularFunctionFieldC K N)) {f g : ↥(modularFunctionFieldC K N)}
-    (hf : f ∈ x.toValuationSubring) (hg : g ∈ x.toValuationSubring) :
-    x.evalAt (f + g) = x.evalAt f + x.evalAt g := by
-  have hrat := isRational K N x
-  apply x.algebraMap_residueField_injective
-  rw [map_add, x.algebraMap_evalAt hrat (add_mem hf hg), x.algebraMap_evalAt hrat hf, x.algebraMap_evalAt hrat hg,
-    ← map_add]
-  rfl
-
 theorem evalAt_smul_of_mem (x : Place K ↥(modularFunctionFieldC K N)) (c : K) {f : ↥(modularFunctionFieldC K N)}
     (hf : f ∈ x.toValuationSubring) :
     x.evalAt (c • f) = c * x.evalAt f := by
@@ -150,19 +141,6 @@ theorem eps_spec (m : ℕ) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod 
 
 include p hN in
 omit [IsAlgClosed K] [DecidableEq K] in
-theorem eps_add (m : ℕ) (φ ψ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K)
-    (hψ : ψ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
-    Classical.epsilon (P K N (2 * (m : ℤ)) (φ + ψ))
-      = Classical.epsilon (P K N (2 * (m : ℤ)) φ) + Classical.epsilon (P K N (2 * (m : ℤ)) ψ) := by
-  have h1 := (eps_spec p K N hN m φ hφ).1
-  have h2 := (eps_spec p K N hN m ψ hψ).1
-  have h12 := (eps_spec p K N hN m (φ + ψ) (add_mem hφ hψ)).1
-  refine P_unique K N h12 ?_
-  unfold P at h1 h2 ⊢
-  rw [IntermediateField.coe_add, h1, h2, map_add, add_mul]
-
-include p hN in
-omit [IsAlgClosed K] [DecidableEq K] in
 theorem eps_smul (m : ℕ) (c : K) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N (2 * (m : ℤ)) K) :
     Classical.epsilon (P K N (2 * (m : ℤ)) (c • φ)) = c • Classical.epsilon (P K N (2 * (m : ℤ)) φ) := by
   have h1 := (eps_spec p K N hN m φ hφ).1
@@ -223,23 +201,6 @@ end ResQ
 section Rows
 
 open ResQ
-
-theorem resQFun_add' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K] (N : ℕ) [NeZero N]
-    (hN : (N : K) ≠ 0) (k : ℤ) (φ ψ : PowerSeries K)
-    (hφ : φ ∈ ModPForms.modPMod N k K) (hψ : ψ ∈ ModPForms.modPMod N k K) :
-    ModularCurve.resQFun p N K hp5 k (φ + ψ) = ModularCurve.resQFun p N K hp5 k φ + ModularCurve.resQFun p N K hp5 k ψ := by
-  funext x
-  obtain ⟨hss, hk2, hk2', hdvd, -⟩ := x.2
-
-  obtain ⟨m', hm'⟩ := hk2'
-  lift m' to ℕ using (by omega) with m hm
-  subst hm'
-  rw [Pi.add_apply, resQFun_apply, resQFun_apply, resQFun_apply, eps_add p K N hN m φ ψ hφ hψ]
-  unfold lead
-  rw [mul_add]
-  exact evalAt_add_of_mem x.1
-    (mul_unif_zpow_mem p hp5 K N hN m x _ (eps_spec p K N hN m φ hφ).2)
-    (mul_unif_zpow_mem p hp5 K N hN m x _ (eps_spec p K N hN m ψ hψ).2)
 
 theorem resQFun_smul' (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (K : Type) [Field K] [CharP K p] [IsAlgClosed K] [DecidableEq K] (N : ℕ) [NeZero N]
     (hN : (N : K) ≠ 0) (k : ℤ) (c : K) (φ : PowerSeries K) (hφ : φ ∈ ModPForms.modPMod N k K) :

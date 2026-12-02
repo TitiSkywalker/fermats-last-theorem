@@ -77,15 +77,6 @@ theorem gal_rep_apply (σ : Gal) (w : TateModule p (JOne M)) (n : ℕ) :
       = σ • (w : ℕ → JOne M) n :=
   TateModule.rep_apply _ _ _
 
-theorem diamond_rep_apply (hcomm : HeckeDiamondCommuteBar M) (d : ℕ) (w : TateModule p (JOne M))
-    (n : ℕ) :
-    (letI := heckeModuleOneBar M
-     ((TateModule.rep p (JOne M) HeckeAlgOne (diamondGen d) w : TateModule p (JOne M)) :
-        ℕ → JOne M) n) = diamondOneBar M d ((w : ℕ → JOne M) n) := by
-  letI := heckeModuleOneBar M
-  rw [TateModule.rep_apply]
-  exact heckeModuleOneBar_diamondGen_smul hcomm d _
-
 variable (M p) in
 
 def Tfix : Submodule ℤ_[p] (TateModule p (JOne M)) where
@@ -97,11 +88,6 @@ def Tfix : Submodule ℤ_[p] (TateModule p (JOne M)) where
     rw [TateModule.coe_zero, Pi.zero_apply, map_zero]
   smul_mem' := fun a x hx n d hd => by
     rw [TateModule.smul_apply, map_zsmul, hx n d hd]
-
-theorem mem_Tfix {x : TateModule p (JOne M)} :
-    x ∈ Tfix M p ↔ ∀ (n : ℕ), ∀ d ∈ normFreeRepsAt M p,
-      diamondOneBar M d ((x : ℕ → JOne M) n) = (x : ℕ → JOne M) n :=
-  Iff.rfl
 
 theorem rep_comp_tateHeckeRepOne [NeZero M] (hcomm : HeckeDiamondCommuteBar M) (σ : Gal) (t : HeckeAlgOne) :
     letI := heckeModuleOneBar M

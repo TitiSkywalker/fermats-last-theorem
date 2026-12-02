@@ -17,14 +17,6 @@ open groupCohomology
 variable {k G : Type u} [CommRing k] [Group G]
   {r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)} {A B C : Rep k G} (φ : A ⟶ B) (ψ : B ⟶ C)
 
-theorem isLevelConstant₁_d₀₁ {m : B}
-    (hm : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
-      ∀ s, r s ∈ F.fixingSubgroup → B.ρ s m = m) :
-    IsLevelConstant₁ r ((d₀₁ B).hom m) := by
-  obtain ⟨F, hF, h⟩ := hm
-  refine ⟨F, hF, fun g s hs => ?_⟩
-  rw [d₀₁_hom_apply, d₀₁_hom_apply, map_mul, Module.End.mul_apply, h s hs]
-
 end P2mS26U6
 
 open P2mS26U6 groupCohomology in

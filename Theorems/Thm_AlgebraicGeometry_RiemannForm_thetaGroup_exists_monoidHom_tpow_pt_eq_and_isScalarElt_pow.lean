@@ -13,10 +13,3 @@ set_option autoImplicit false
 open CategoryTheory CategoryTheory.Limits MonoidalCategory AlgebraicGeometry NeronModelInfra GoodReductionJacobian
   AlgebraicGeometry.RiemannForm
 
-theorem AlgebraicGeometry.RiemannForm.thetaGroup.exists_monoidHom_tpow_pt_eq_and_isScalarElt_pow
-    (k : Type) [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k))
-    (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (M : A.Modules) (n : ℕ) (hn : 1 ≤ n) :
-    ∃ ρ : thetaGroup f L hc M →* thetaGroup f L hc (Scheme.Modules.tpow M n),
-      (∀ g : thetaGroup f L hc M, thetaGroup.pt f L hc (Scheme.Modules.tpow M n) (ρ g) = thetaGroup.pt f L hc M g) ∧
-      (∀ (g : thetaGroup f L hc M) (c : k), thetaGroup.IsScalarElt f L hc M g c →
-        thetaGroup.IsScalarElt f L hc (Scheme.Modules.tpow M n) (ρ g) (c ^ n)) := by p2m_exact_reverting @_root_.P2MW.S_AlgebraicGeometry_RiemannForm_thetaGroup_exists_monoidHom_tpow_pt_eq_and_isScalarElt_pow.solution

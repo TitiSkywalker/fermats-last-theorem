@@ -228,12 +228,6 @@ noncomputable def descUnit (x : NumberField.SUnits.sUnitsRep E K S)
   Units.mk0 ⟨((NumberField.SUnits.val E K S x : Kˣ) : K), coe_val_mem_fixedField E K S H x hx⟩ fun h0 =>
     (NumberField.SUnits.val E K S x).ne_zero (congrArg Subtype.val h0)
 
-omit [NumberField E] in
-theorem coe_descUnit (x : NumberField.SUnits.sUnitsRep E K S)
-    (hx : x ∈ (Representation.invariants ((NumberField.SUnits.sUnitsRep E K S).ρ.comp H.subtype))) :
-    (((descUnit E K S H x hx : (IntermediateField.fixedField H)ˣ) : IntermediateField.fixedField H) : K) =
-      ((NumberField.SUnits.val E K S x : Kˣ) : K) := rfl
-
 theorem descUnit_mem (x : NumberField.SUnits.sUnitsRep E K S)
     (hx : x ∈ (Representation.invariants ((NumberField.SUnits.sUnitsRep E K S).ρ.comp H.subtype))) :
     descUnit E K S H x hx ∈ (placesF E K S H).unit (IntermediateField.fixedField H) := by

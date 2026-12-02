@@ -36,15 +36,9 @@ variable {e : ∀ v : ℕ,
 def levelFun (_H : Glue L G T e) (v : ℕ) (x : Additive (G.Point T v)) : L.AlgPoints hc T :=
   AlgPoints.ofPoint (e v (Additive.toMul x)).val
 
-theorem toPoint_levelFun (H : Glue L G T e) (v : ℕ) (x : Additive (G.Point T v)) :
-    AlgPoints.toPoint (levelFun L hc G T H v x) = (e v (Additive.toMul x)).val := rfl
-
 def levelHom (H : Glue L G T e) (v : ℕ) : Additive (G.Point T v) →+ L.AlgPoints hc T :=
   AddMonoidHom.mk' (levelFun L hc G T H v) fun x y =>
     AlgPoints.toPoint_injective (H.mul v (Additive.toMul x) (Additive.toMul y))
-
-theorem levelHom_apply (H : Glue L G T e) (v : ℕ) (x : Additive (G.Point T v)) :
-    levelHom L hc G T H v x = levelFun L hc G T H v x := rfl
 
 theorem levelHom_injective (H : Glue L G T e) (v : ℕ) :
     Function.Injective (levelHom L hc G T H v) := by
@@ -571,8 +565,6 @@ variable (e : ∀ (v : ℕ) (T : Type) [CommRing T] [Algebra R T],
 def u (v : ℕ) : G.Point (G.level v) v := PDivisibleGroup.Point.ofAlgHom (AlgHom.id R (G.level v))
 
 def ι (v : ℕ) : Spec (CommRingCat.of (G.level v)) ⟶ J := (e v (G.level v) (u G v)).val.1
-
-theorem ι_def (v : ℕ) : ι L G e v = (e v (G.level v) (PDivisibleGroup.Point.ofAlgHom (AlgHom.id R (G.level v)))).val.1 := rfl
 
 theorem val_eq_specMap_comp_ι
     (he_nat : ∀ (v : ℕ) (T T' : Type) [CommRing T] [Algebra R T] [CommRing T'] [Algebra R T']

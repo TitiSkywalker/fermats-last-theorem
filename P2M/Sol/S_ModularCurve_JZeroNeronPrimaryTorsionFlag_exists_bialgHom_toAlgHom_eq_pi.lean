@@ -338,67 +338,11 @@ theorem conv_one_π (T : Type) [CommRing T] [instT : Algebra ℤ T]
     rw [hone]
   exact congrArg WithConv.toConv hchain
 
-theorem comp_π_injective {T : Type} [CommRing T] [Algebra ℤ T] (j : Fin (flag.n + 1))
-    {f g : flag.G j →ₐ[ℤ] T} (h : f.comp (flag.π j) = g.comp (flag.π j)) : f = g := by
-  apply AlgHom.ext
-  intro x
-  obtain ⟨y, rfl⟩ := flag.π_surj j x
-  exact AlgHom.congr_fun h y
-
 end ZSide
 
 section QuotSide
 
 variable (i : Fin flag.n)
-
-theorem conv_hyp_quot (T : Type) [CommRing T] [Algebra ℤ T]
-    (hF : Module.Flat ℤ T) (hFP : Algebra.FinitePresentation ℤ T)
-    (g₁ g₂ : WithConv (flag.G i.castSucc →ₐ[ℤ] T)) :
-    WithConv.toConv ((WithConv.ofConv (g₁ * g₂)).comp (flag.quot i))
-      = WithConv.toConv ((WithConv.ofConv g₁).comp (flag.quot i))
-        * WithConv.toConv ((WithConv.ofConv g₂).comp (flag.quot i)) := by
-  have hquotπ : ∀ (w : flag.G i.castSucc →ₐ[ℤ] T),
-      (w.comp (flag.quot i)).comp (flag.π i.succ) = w.comp (flag.π i.castSucc) := by
-    intro w
-    rw [AlgHom.comp_assoc, flag.quot_π]
-
-  have h₁ : (WithConv.ofConv (WithConv.toConv ((WithConv.ofConv g₁).comp
-        (flag.quot i)))).comp (flag.π i.succ)
-      = (WithConv.ofConv g₁).comp (flag.π i.castSucc) := hquotπ _
-  have h₂ : (WithConv.ofConv (WithConv.toConv ((WithConv.ofConv g₂).comp
-        (flag.quot i)))).comp (flag.π i.succ)
-      = (WithConv.ofConv g₂).comp (flag.π i.castSucc) := hquotπ _
-
-  have hchain : (WithConv.ofConv ((WithConv.toConv ((WithConv.ofConv g₁).comp
-        (flag.quot i))) * (WithConv.toConv ((WithConv.ofConv g₂).comp
-        (flag.quot i))))).comp (flag.π i.succ)
-      = ((WithConv.ofConv (g₁ * g₂)).comp (flag.quot i)).comp (flag.π i.succ) := by
-    refine (congrArg WithConv.ofConv (conv_hyp_π p q A hA C m flag i.succ T hF hFP
-        (WithConv.toConv ((WithConv.ofConv g₁).comp (flag.quot i)))
-        (WithConv.toConv ((WithConv.ofConv g₂).comp (flag.quot i))))).trans ?_
-    refine (congrArg WithConv.ofConv (congrArg₂ (· * ·)
-        (congrArg WithConv.toConv h₁) (congrArg WithConv.toConv h₂))).trans ?_
-    refine ((congrArg WithConv.ofConv (conv_hyp_π p q A hA C m flag i.castSucc T hF hFP
-        g₁ g₂)).symm).trans ?_
-    exact (hquotπ _).symm
-  exact congrArg WithConv.toConv ((comp_π_injective p q A hA C m flag i.succ
-    hchain).symm)
-
-theorem conv_one_quot (T : Type) [CommRing T] [Algebra ℤ T]
-    (hF : Module.Flat ℤ T) (hFP : Algebra.FinitePresentation ℤ T) :
-    WithConv.toConv ((WithConv.ofConv
-        (1 : WithConv (flag.G i.castSucc →ₐ[ℤ] T))).comp (flag.quot i))
-      = (1 : WithConv (flag.G i.succ →ₐ[ℤ] T)) := by
-  have hchain : ((WithConv.ofConv (1 : WithConv (flag.G i.castSucc →ₐ[ℤ] T))).comp
-      (flag.quot i)).comp (flag.π i.succ)
-      = (WithConv.ofConv (1 : WithConv (flag.G i.succ →ₐ[ℤ] T))).comp
-          (flag.π i.succ) := by
-    refine ((AlgHom.comp_assoc _ _ _).trans ?_)
-    refine (congrArg (fun w => (WithConv.ofConv
-        (1 : WithConv (flag.G i.castSucc →ₐ[ℤ] T))).comp w) (flag.quot_π i)).trans ?_
-    refine (congrArg WithConv.ofConv (conv_one_π p q A hA C m flag i.castSucc T hF hFP)).trans ?_
-    exact (congrArg WithConv.ofConv (conv_one_π p q A hA C m flag i.succ T hF hFP)).symm
-  exact congrArg WithConv.toConv (comp_π_injective p q A hA C m flag i.succ hchain)
 
 end QuotSide
 
@@ -416,29 +360,6 @@ theorem fp_of_fp' {M : Type} [CommRing M] {a₁ a₂ : Algebra ℤ M}
     @Algebra.FinitePresentation ℤ M _ _ a₂ := by
   obtain rfl : a₁ = a₂ := Subsingleton.elim _ _
   exact h
-
-noncomputable def quotBialg : flag.G j.succ →ₐc[ℤ] flag.G j.castSucc :=
-  { toLinearMap := (flag.quot j).toLinearMap
-    counit_comp := Engine.counit_lin_square_of_conv (R := ℤ) (flag.quot j)
-      (conv_one_quot p q A hA C m flag j ℤ (flat_of_flat' inferInstance)
-        (fp_of_fp' inferInstance))
-    map_comp_comul := Engine.comul_lin_square_of_conv (R := ℤ) (flag.quot j)
-      (fun g₁ g₂ => by
-        haveI : @Module.Flat ℤ (flag.G j.castSucc) _ _ Algebra.toModule :=
-          flat_of_flat' (flag.instFlat_G j.castSucc)
-        apply conv_hyp_quot p q A hA C m flag j
-        · exact flat_of_flat'
-            (Engine.flat_tensor_self (R := ℤ) (A := flag.G j.castSucc))
-        · exact fp_of_fp' inferInstance)
-    map_one' := map_one (flag.quot j)
-    map_mul' := map_mul (flag.quot j) }
-
-theorem quotBialg_toAlgHom :
-    (quotBialg p q A hA C m flag j : flag.G j.succ →ₐ[ℤ] flag.G j.castSucc)
-      = flag.quot j := by
-  apply AlgHom.ext
-  intro x
-  rfl
 
 end Packaging
 

@@ -36,10 +36,6 @@ namespace Transport
 
 variable {S T : Type*} [CommRing S] [CommRing T]
 
-theorem map_span_singleton (e : S ≃+* T) (s : S) :
-    Ideal.map (e : S →+* T) (Ideal.span {s}) = Ideal.span {e s} := by
-  rw [Ideal.map_span, Set.image_singleton]; rfl
-
 theorem map_span_pair (e : S ≃+* T) (s₁ s₂ : S) :
     Ideal.map (e : S →+* T) (Ideal.span {s₁, s₂}) = Ideal.span {e s₁, e s₂} := by
   rw [Ideal.map_span, Set.image_pair]; rfl

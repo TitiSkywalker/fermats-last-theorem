@@ -199,25 +199,8 @@ theorem chiNegThree_mod (n : ℕ) : chiNegThree (n % 3) = chiNegThree n := by
   unfold chiNegThree
   rw [Nat.mod_mod]
 
-theorem chiNegThree_eq_of_mod_eq {m n : ℕ} (h : m % 3 = n % 3) : chiNegThree m = chiNegThree n := by
-  rw [← chiNegThree_mod m, h, chiNegThree_mod]
-
 theorem chiNegThree_zmod_val (n : ℕ) : chiNegThree ((n : ZMod 3).val) = chiNegThree n := by
   rw [ZMod.val_natCast, chiNegThree_mod]
-
-theorem chiNegThree_one : chiNegThree 1 = 1 := by decide
-
-theorem chiNegThree_sq_of_not_dvd {n : ℕ} (h : ¬ 3 ∣ n) : chiNegThree n * chiNegThree n = 1 := by
-  unfold chiNegThree
-  have : n % 3 = 1 ∨ n % 3 = 2 := by omega
-  rcases this with h1 | h2
-  · simp [h1]
-  · simp [h2]
-
-theorem chiNegThree_of_dvd {n : ℕ} (h : 3 ∣ n) : chiNegThree n = 0 := by
-  unfold chiNegThree
-  have : n % 3 = 0 := Nat.mod_eq_zero_of_dvd h
-  simp [this]
 
 theorem chiNegThree_mem (n : ℕ) : chiNegThree n = 0 ∨ chiNegThree n = 1 ∨ chiNegThree n = -1 := by
   unfold chiNegThree; split_ifs <;> simp
@@ -226,8 +209,6 @@ theorem red_apply (x : ℤ√(-2)) : red x = ((x.re - x.im : ℤ) : ZMod 3) := b
   rw [red, Zsqrtd.lift_apply_apply]
   push_cast
   ring
-
-theorem red_intCast (n : ℤ) : red (n : ℤ√(-2)) = (n : ZMod 3) := map_intCast red n
 
 theorem embedding_apply (ι : ℤ√(-2) →+* ℂ) (x : ℤ√(-2)) :
     ι x = (x.re : ℂ) + (x.im : ℂ) * ι sqrtd := by
@@ -286,10 +267,6 @@ theorem theta_embedding (ι : ℤ√(-2) →+* ℂ) (x : ℤ√(-2)) :
     rw [mul_comm ((x.im : ℝ)) _, ← mul_assoc, inv_mul_cancel₀ hi, one_mul]
     push_cast; ring
   rw [key, Complex.ofReal_intCast]
-
-theorem theta_intCast (ι : ℤ√(-2) →+* ℂ) (n : ℤ) : theta ι (n : ℂ) = n := by
-  rw [theta_apply]
-  simp
 
 theorem theta_intCast_mul (ι : ℤ√(-2) →+* ℂ) (n : ℤ) (z : ℂ) :
     theta ι ((n : ℂ) * z) = (n : ℂ) * theta ι z := by

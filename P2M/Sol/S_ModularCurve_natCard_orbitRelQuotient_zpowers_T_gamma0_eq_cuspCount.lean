@@ -56,9 +56,6 @@ noncomputable def toCuspSpace :
     obtain ⟨⟨_, n, rfl⟩, rfl⟩ := hxy
     exact fromCoset_T_zpow_smul N n y
 
-theorem toCuspSpace_mk (x : SL(2, ℤ) ⧸ Gamma0 N) :
-    toCuspSpace N (Quotient.mk _ x) = fromCoset N x := rfl
-
 theorem toCuspSpace_surjective : Function.Surjective (toCuspSpace N) := by
   intro c
   obtain ⟨x, rfl⟩ := fromCoset_surjective N c

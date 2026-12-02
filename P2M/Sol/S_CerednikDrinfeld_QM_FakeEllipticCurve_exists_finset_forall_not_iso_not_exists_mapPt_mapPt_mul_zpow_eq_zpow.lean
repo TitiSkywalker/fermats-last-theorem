@@ -100,10 +100,6 @@ theorem ne_zero_and_ne_zero (hB : IsIndefiniteRamifiedExactlyAt a b q q') : a �
   · intro h; simpa using congrArg QuaternionAlgebra.imJ h
   · ext <;> simp [h0]
 
-theorem isEichlerOrder_one (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ) : IsEichlerOrder Λ 1 := by
-  refine ⟨Λ, Λ, hΛ, hΛ, (inf_idem Λ).symm, ?_⟩
-  simp [AddSubgroup.relIndex]
-
 theorem exists_mem_nrd_eq_of_mem_fuchsianGroup_mul_prod (ha : a ≠ 0) (hb : b ≠ 0)
     (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsOrder Λ)
     (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (hι : Function.Injective ι)

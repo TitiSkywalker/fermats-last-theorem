@@ -286,9 +286,6 @@ theorem summable_Pc (ψ : DirichletCharacter ℂ m) {s : ℝ} (hs : 1 < s) :
     Summable fun v : HeightOneSpectrum (𝓞 K) => ψ (Ideal.absNorm v.asIdeal : ZMod m) * (pw K s v : ℂ) :=
   Summable.of_norm_bounded (summable_pw hs) (norm_Pc_term_le ψ s)
 
-theorem norm_Pc_le (ψ : DirichletCharacter ℂ m) {s : ℝ} (hs : 1 < s) : ‖Pc K m ψ s‖ ≤ ∑' v, pw K s v :=
-  tsum_of_norm_bounded (summable_pw hs).hasSum (norm_Pc_term_le ψ s)
-
 theorem cpow_eq_pw (s : ℝ) (v : HeightOneSpectrum (𝓞 K)) :
     (Ideal.absNorm v.asIdeal : ℂ) ^ (-(s : ℂ)) = (pw K s v : ℂ) := by
   rw [pw, Complex.ofReal_cpow (Nat.cast_nonneg _), Complex.ofReal_natCast, Complex.ofReal_neg]

@@ -29,17 +29,7 @@ section homs
 
 variable {A : Type u} [CommRing A] {A' : Type u} [CommRing A']
 
-theorem cc_map {φ : Series A} (hφ : ∀ i, constantCoeff (φ i) = 0) (f : A →+* A') (i : Fin 2) :
-    constantCoeff ((φ.map f) i) = 0 := by
-  show constantCoeff (MvPowerSeries.map f (φ i)) = 0
-  rw [MvPowerSeries.constantCoeff_map, hφ i, map_zero]
-
-theorem cc_id (i : Fin 2) : constantCoeff (Series.id A i) = 0 := constantCoeff_X _
-
 variable {X Y Z : FormalODModule q A}
-
-theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
-  f.isODHom.constantCoeff i
 
 @[scoped simp] theorem comp_toSeries (g : Y.Hom Z) (f : X.Hom Y) :
     (g.comp f).toSeries = g.toSeries.comp f.toSeries := rfl
@@ -49,23 +39,12 @@ theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
 
 @[scoped simp] theorem id_toSeries : (FormalODModule.Hom.id X).toSeries = Series.id A := rfl
 
-theorem id_isIso (X : FormalODModule q A) : (FormalODModule.Hom.id X).IsIso :=
-  ⟨FormalODModule.Hom.id X, FormalODModule.Hom.ext (Series.comp_id _),
-    FormalODModule.Hom.ext (Series.comp_id _)⟩
-
 def castHom {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A} (w : X.Hom Y) :
     X'.Hom Y :=
   ⟨w.toSeries, by rw [← h]; exact w.isODHom⟩
 
 @[scoped simp] theorem castHom_toSeries {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A}
     (w : X.Hom Y) : (castHom h w).toSeries = w.toSeries := rfl
-
-theorem castHom_isIso {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHom h w).IsIso := by
-  subst h
-  have : castHom rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
 
 def castHomT {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A} (w : X.Hom Y) :
     X.Hom Y' :=
@@ -74,85 +53,11 @@ def castHomT {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A} (
 @[scoped simp] theorem castHomT_toSeries {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
     (w : X.Hom Y) : (castHomT h w).toSeries = w.toSeries := rfl
 
-theorem castHomT_isIso {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHomT h w).IsIso := by
-  subst h
-  have : castHomT rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
-
-theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
-    (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
-    (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
-  calc g₁ = g₁.comp (Series.id A) := (Series.comp_id _).symm
-    _ = g₁.comp (s.comp g₂) := by rw [h₂]
-    _ = (g₁.comp s).comp g₂ := (Series.comp_assoc _ _ _ hs hg₂).symm
-    _ = g₂ := by rw [h₁, Series.id_comp _ hg₂]
-
-theorem isIso_comp {g : Y.Hom Z} {f : X.Hom Y} (hg : g.IsIso) (hf : f.IsIso) : (g.comp f).IsIso := by
-  obtain ⟨g', hg'₁, hg'₂⟩ := hg
-  obtain ⟨f', hf'₁, hf'₂⟩ := hf
-  have e1 := congrArg FormalODModule.Hom.toSeries hg'₁
-  have e2 := congrArg FormalODModule.Hom.toSeries hg'₂
-  have e3 := congrArg FormalODModule.Hom.toSeries hf'₁
-  have e4 := congrArg FormalODModule.Hom.toSeries hf'₂
-  simp only [comp_toSeries, id_toSeries] at e1 e2 e3 e4
-  refine ⟨f'.comp g', FormalODModule.Hom.ext ?_, FormalODModule.Hom.ext ?_⟩
-  · show (f'.toSeries.comp g'.toSeries).comp (g.toSeries.comp f.toSeries) = Series.id A
-    rw [Series.comp_assoc _ _ _ (hom_cc g') (Series.constantCoeff_comp (hom_cc g) (hom_cc f)),
-      ← Series.comp_assoc g'.toSeries _ _ (hom_cc g) (hom_cc f), e1, Series.id_comp _ (hom_cc f), e3]
-  · show (g.toSeries.comp f.toSeries).comp (f'.toSeries.comp g'.toSeries) = Series.id A
-    rw [Series.comp_assoc _ _ _ (hom_cc f) (Series.constantCoeff_comp (hom_cc f') (hom_cc g')),
-      ← Series.comp_assoc f.toSeries _ _ (hom_cc f') (hom_cc g'), e4, Series.id_comp _ (hom_cc g'), e2]
-
-theorem isIso_map (r : A →+* A') {f : X.Hom Y} (hf : f.IsIso) : (f.map r).IsIso := by
-  obtain ⟨f', hf'₁, hf'₂⟩ := hf
-  have e3 := congrArg FormalODModule.Hom.toSeries hf'₁
-  have e4 := congrArg FormalODModule.Hom.toSeries hf'₂
-  simp only [comp_toSeries, id_toSeries] at e3 e4
-  refine ⟨f'.map r, FormalODModule.Hom.ext ?_, FormalODModule.Hom.ext ?_⟩
-  · show (f'.toSeries.map r).comp (f.toSeries.map r) = Series.id A'
-    rw [← Series.map_comp r _ _ (hom_cc f), e3, Series.map_id]
-  · show (f.toSeries.map r).comp (f'.toSeries.map r) = Series.id A'
-    rw [← Series.map_comp r _ _ (hom_cc f'), e4, Series.map_id]
-
-theorem exists_inv {f : X.Hom Y} (hf : f.IsIso) :
-    ∃ g : Y.Hom X, g.toSeries.comp f.toSeries = Series.id A ∧ f.toSeries.comp g.toSeries = Series.id A := by
-  obtain ⟨g, hg₁, hg₂⟩ := hf
-  have e1 := congrArg FormalODModule.Hom.toSeries hg₁
-  have e2 := congrArg FormalODModule.Hom.toSeries hg₂
-  simp only [comp_toSeries, id_toSeries] at e1 e2
-  exact ⟨g, e1, e2⟩
-
 end homs
 
 section dual
 
 variable (k : Type u) [Field k]
-
-abbrev resD : DualNumber k →+* k := (TrivSqZeroExt.fstHom k k k).toRingHom
-
-theorem resD_surjective : Function.Surjective (resD k) := fun a =>
-  ⟨TrivSqZeroExt.inl a, rfl⟩
-
-theorem isLocalHom_resD : IsLocalHom (resD k) := by
-  refine ⟨fun x hx => ?_⟩
-  exact TrivSqZeroExt.isUnit_iff_isUnit_fst.mpr hx
-
-theorem ker_resD_sq : RingHom.ker (resD k) ^ (1 + 1) = ⊥ := by
-  rw [pow_succ, pow_one, eq_bot_iff, Ideal.mul_le]
-  intro r hr s hs
-  rw [RingHom.mem_ker] at hr hs
-  change TrivSqZeroExt.fst r = 0 at hr
-  change TrivSqZeroExt.fst s = 0 at hs
-  rw [Ideal.mem_bot]
-  refine TrivSqZeroExt.ext ?_ ?_
-  · change TrivSqZeroExt.fst (r * s) = 0
-    rw [TrivSqZeroExt.fst_mul, hr, zero_mul]
-  · change TrivSqZeroExt.snd (r * s) = 0
-    rw [DualNumber.snd_mul, hr, hs, zero_mul, mul_zero, add_zero]
-
-theorem resD_comp_inl : (resD k).comp (TrivSqZeroExt.inlHom k k) = RingHom.id k := RingHom.ext fun _ => rfl
 
 variable {k}
 
@@ -226,19 +131,6 @@ theorem addCoboundary_zero : F₀.addCoboundary 0 = 0 := by
   have h := addCoboundary_smul F₀ (0 : k) 0
   rwa [zero_smul, zero_smul] at h
 
-theorem addCoboundary_neg (g : MvPowerSeries (Fin n) k) :
-    F₀.addCoboundary (- g) = - F₀.addCoboundary g := by
-  have h := addCoboundary_smul F₀ (-1 : k) g
-  rwa [neg_one_smul, neg_one_smul] at h
-
-def Zc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
-  carrier := {Γ | F₀.IsSymmTwoCocycle Γ}
-  add_mem' h₁ h₂ := isSymmTwoCocycle_add h₁ h₂
-  zero_mem' := MvFormalGroup.IsSymmTwoCocycle.zero F₀
-  smul_mem' a _ h := isSymmTwoCocycle_smul a h
-
-theorem mem_Zc {Γ : MvPowerSeries (Fin n ⊕ Fin n) k} : Γ ∈ Zc F₀ ↔ F₀.IsSymmTwoCocycle Γ := Iff.rfl
-
 def Bc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
   carrier := {Γ | ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ = F₀.addCoboundary g}
   add_mem' := by
@@ -248,32 +140,6 @@ def Bc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
   smul_mem' := by
     rintro a _ ⟨g, hg, rfl⟩
     exact ⟨a • g, by rw [MvPowerSeries.constantCoeff_smul, hg, smul_zero], (addCoboundary_smul F₀ a g).symm⟩
-
-theorem mem_Bc {Γ : MvPowerSeries (Fin n ⊕ Fin n) k} :
-    Γ ∈ Bc F₀ ↔ ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ = F₀.addCoboundary g := Iff.rfl
-
-abbrev BinZ : Submodule k (Zc F₀) := (Bc F₀).comap (Zc F₀).subtype
-
-abbrev Qc : Type u := Zc F₀ ⧸ BinZ F₀
-
-theorem mkQ_eq_of_eq_add {Γ Γ' : MvPowerSeries (Fin n ⊕ Fin n) k} (hΓ : Γ ∈ Zc F₀) (hΓ' : Γ' ∈ Zc F₀)
-    {g : MvPowerSeries (Fin n) k} (hg : g.constantCoeff = 0) (h : Γ' = Γ + F₀.addCoboundary g) :
-    (BinZ F₀).mkQ ⟨Γ, hΓ⟩ = (BinZ F₀).mkQ ⟨Γ', hΓ'⟩ := by
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq]
-  refine ⟨- g, by rw [map_neg, hg, neg_zero], ?_⟩
-  show Γ - Γ' = F₀.addCoboundary (-g)
-  rw [addCoboundary_neg, h]
-  ring
-
-theorem exists_eq_add_of_mkQ_eq {Γ Γ' : MvPowerSeries (Fin n ⊕ Fin n) k} (hΓ : Γ ∈ Zc F₀) (hΓ' : Γ' ∈ Zc F₀)
-    (h : (BinZ F₀).mkQ ⟨Γ, hΓ⟩ = (BinZ F₀).mkQ ⟨Γ', hΓ'⟩) :
-    ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ' = Γ + F₀.addCoboundary g := by
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] at h
-  obtain ⟨g, hg, hd⟩ := h
-  refine ⟨- g, by rw [map_neg, hg, neg_zero], ?_⟩
-  change Γ - Γ' = F₀.addCoboundary g at hd
-  rw [addCoboundary_neg, ← hd]
-  ring
 
 variable {F₀}
 

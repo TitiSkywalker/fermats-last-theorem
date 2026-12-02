@@ -102,15 +102,6 @@ theorem xy_vcHom (γ : VariableChange K) (W : WeierstrassCurve K) (hW : γ • W
     xy (vcHom γ W hW P) = (xy P).map (fun q => (vcXInv γ q.1, vcYInv γ q.1 q.2)) := by
   rw [vcHom_apply, xy_castPt, xy_vcInvFun]
 
-theorem heq_of_xy_eq {W : WeierstrassCurve K} (γ : VariableChange K) (hW : γ • W = W)
-    (T : W.toAffine.Point) (Q : W.toAffine.Point)
-    (h : (xy T).map (fun q => (vcXInv γ q.1, vcYInv γ q.1 q.2)) = xy Q) :
-    HEq (Point.vcInvFun γ W.toAffine T) Q := by
-  have h1 : castPt hW (Point.vcInvFun γ W.toAffine T) = Q := by
-    apply xy_injective
-    rw [xy_castPt, xy_vcInvFun, h]
-  exact (heq_castPt hW _).trans (h1 ▸ HEq.rfl)
-
 section CharThree
 
 variable [CharP K 3]
@@ -561,9 +552,6 @@ theorem orderOf_i : orderOf i = 4 := by
 
 theorem units_eq_one {v : Kˣ} (h : (v : K) = 1) : v = 1 := Units.ext h
 
-theorem units_eq_neg_one {v : Kˣ} (h : (v : K) = -1) : v = -1 :=
-  Units.ext (by rw [Units.val_neg, Units.val_one]; exact h)
-
 noncomputable def stabParam (p : Fin 4 × Fin 3) : MulAction.stabilizer (VariableChange K) (E0 K) :=
   ⟨⟨i ^ (p.1 : ℕ), ((p.2 : ℕ) : K), 0, 0⟩, MulAction.mem_stabilizer_iff.mpr
     (mk_stab (i ^ (p.1 : ℕ))
@@ -573,14 +561,6 @@ noncomputable def stabParam (p : Fin 4 × Fin 3) : MulAction.stabilizer (Variabl
 theorem stabParam_val (k : Fin 4) (j : Fin 3) :
     ((stabParam i hi (k, j) : MulAction.stabilizer (VariableChange K) (E0 K)) : VariableChange K)
       = ⟨i ^ (k : ℕ), ((j : ℕ) : K), 0, 0⟩ := rfl
-
-theorem stabParam_u (k : Fin 4) (j : Fin 3) :
-    ((((stabParam i hi (k, j) : MulAction.stabilizer (VariableChange K) (E0 K)) : VariableChange K).u : Kˣ) : K)
-      = (i : K) ^ (k : ℕ) := rfl
-
-theorem stabParam_r (k : Fin 4) (j : Fin 3) :
-    ((stabParam i hi (k, j) : MulAction.stabilizer (VariableChange K) (E0 K)) : VariableChange K).r
-      = ((j : ℕ) : K) := rfl
 
 include hi in
 theorem stabParam_injective : Function.Injective (stabParam i hi) := by
@@ -686,69 +666,6 @@ private theorem _root_.P2MKcFixChar3.finsum_stab (f : MulAction.stabilizer (Vari
 
 p2m_export "P2MKcFixChar3" "finsum_stab"
 
-theorem eq_one_or_eq_neg_of_stab (γ : VariableChange K) (hγ : γ • E0 K = E0 K)
-    (hu : ((γ.u : Kˣ) : K) ^ 2 = 1) (hr : γ.r = 0) :
-    γ = 1 ∨ γ = ⟨-1, 0, 0, 0⟩ := by
-  obtain ⟨hs, ht, -, -⟩ := (stab_iff γ).mp hγ
-  rcases sq_eq_one_iff.mp hu with h | h
-  · exact Or.inl (VariableChange.ext (units_eq_one h) hr hs ht)
-  · exact Or.inr (VariableChange.ext (units_eq_neg_one h) hr hs ht)
-
-theorem sq_eq_one_of_cube_eq_self {ρ : K} (hρ3 : ρ ^ 3 = ρ) (hρ0 : ρ ≠ 0) : ρ ^ 2 = 1 := by
-  have : ρ * (ρ ^ 2 - 1) = 0 := by linear_combination hρ3
-  rcases mul_eq_zero.mp this with h | h
-  · exact absurd h hρ0
-  · exact sub_eq_zero.mp h
-
-theorem mem_four_of_stab (γ : VariableChange K) (hγ : γ • E0 K = E0 K)
-    (hu : ((γ.u : Kˣ) : K) ^ 2 = 1) (hr : γ.r ≠ 0) :
-    γ = ⟨1, 1, 0, 0⟩ ∨ γ = ⟨1, -1, 0, 0⟩ ∨ γ = ⟨-1, 1, 0, 0⟩ ∨ γ = ⟨-1, -1, 0, 0⟩ := by
-  obtain ⟨hs, ht, -, hr3⟩ := (stab_iff γ).mp hγ
-  have hr2 : γ.r ^ 2 = 1 := sq_eq_one_of_cube_eq_self hr3 hr
-  rcases sq_eq_one_iff.mp hu with h | h <;> rcases sq_eq_one_iff.mp hr2 with h' | h'
-  · exact Or.inl (VariableChange.ext (units_eq_one h) h' hs ht)
-  · exact Or.inr (Or.inl (VariableChange.ext (units_eq_one h) h' hs ht))
-  · exact Or.inr (Or.inr (Or.inl (VariableChange.ext (units_eq_neg_one h) h' hs ht)))
-  · exact Or.inr (Or.inr (Or.inr (VariableChange.ext (units_eq_neg_one h) h' hs ht)))
-
-theorem beta_inv : (⟨1, 1, 0, 0⟩ : VariableChange K)⁻¹ = ⟨1, -1, 0, 0⟩ := by
-  rw [VariableChange.inv_def]
-  ext <;> simp
-
-theorem neg_mul_beta (ρ : K) :
-    (⟨-1, 0, 0, 0⟩ : VariableChange K) * ⟨1, ρ, 0, 0⟩ = ⟨-1, ρ, 0, 0⟩ := by
-  rw [VariableChange.mul_def]
-  ext <;> simp
-
-theorem neg_smul_E0 : (⟨-1, 0, 0, 0⟩ : VariableChange K) • E0 K = E0 K :=
-  mk_stab (-1) (by rw [Units.val_neg, Units.val_one]; norm_num) 0 zero_cube
-
-theorem beta_smul_E0 (ρ : K) (hρ : ρ ^ 2 = 1) : (⟨1, ρ, 0, 0⟩ : VariableChange K) • E0 K = E0 K :=
-  mk_stab 1 one_pow_four' ρ (by linear_combination ρ * hρ)
-
-theorem conj_smul_E0 (γ : VariableChange K) (hγ : γ • E0 K = E0 K) :
-    (⟨1, -γ.r, 0, 0⟩ : VariableChange K) • E0 K = E0 K := by
-  obtain ⟨-, -, -, hr3⟩ := (stab_iff γ).mp hγ
-  exact mk_stab 1 one_pow_four' (-γ.r) (by linear_combination -hr3)
-
-theorem conj_eq_of_sq_eq_neg_one (γ : VariableChange K) (hγ : γ • E0 K = E0 K)
-    (hu : ((γ.u : Kˣ) : K) ^ 2 = -1) :
-    (⟨1, -γ.r, 0, 0⟩ : VariableChange K) * γ * (⟨1, -γ.r, 0, 0⟩ : VariableChange K)⁻¹
-      = ⟨γ.u, 0, 0, 0⟩ := by
-  obtain ⟨hs, ht, -, -⟩ := (stab_iff γ).mp hγ
-  have h3 : (3 : K) = 0 := three_eq_zero
-  rw [VariableChange.mul_def, VariableChange.mul_def, VariableChange.inv_def]
-  ext
-  · simp
-  · simp only [inv_one, Units.val_one, one_pow, mul_one, neg_neg, neg_mul]
-    linear_combination (-γ.r) * hu + γ.r * h3
-  · simp [hs]
-  · simp [hs, ht]
-
-theorem sq_neg_one_smul_E0 (v : Kˣ) (hv : (v : K) ^ 2 = -1) :
-    (⟨v, 0, 0, 0⟩ : VariableChange K) • E0 K = E0 K :=
-  mk_stab v (i_pow_four v hv) 0 zero_cube
-
 end CharThree
 
 end P2MKcFixChar3
@@ -805,14 +722,6 @@ theorem WeierstrassCurve.natCard_stabilizer_of_char_three
     Nat.card (MulAction.stabilizer (VariableChange L) (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve L)) = 12 := by
   obtain ⟨i, hi⟩ := P2MKcFixChar3.exists_units_sq_eq_neg_one L
   exact P2MKcFixChar3.card_stab i hi
-
-p2m_open_scoped "WeierstrassCurve" in
-
-theorem WeierstrassCurve.smul_eq_self_iff_of_char_three
-    {L : Type*} [Field L] [DecidableEq L] [CharP L 3] (γ : VariableChange L) :
-    γ • (⟨0, 0, 0, -1, 0⟩ : WeierstrassCurve L) = ⟨0, 0, 0, -1, 0⟩ ↔
-      γ.s = 0 ∧ γ.t = 0 ∧ (γ.u : L) ^ 4 = 1 ∧ γ.r ^ 3 = γ.r :=
-  P2MKcFixChar3.stab_iff γ
 
 p2m_open_scoped "WeierstrassCurve" in
 
@@ -1513,23 +1422,6 @@ theorem vcInvFun_negVC (W : WeierstrassCurve L) (P : W.toAffine.Point) :
         simp only [Affine.vcYInv, negVC, hval, Affine.negY]
         ring
 
-theorem fixed_iff_map_eq (γ : VariableChange L) (W : WeierstrassCurve L) (hγ : γ • W = W)
-    (H : AddSubgroup W.toAffine.Point) (N : ℕ) (hN : 0 < N) (hH : Nat.card H = N) :
-    (∀ T ∈ H, ∃ T' ∈ H, HEq (Affine.Point.vcInvFun γ W.toAffine T) T')
-      ↔ H.map (stabHom γ W hγ) = H := by
-  constructor
-  · intro h
-    refine map_eq_of_le_of_card _ (stabHom_injective γ W hγ) H H N hN hH hH ?_
-    intro T hT
-    obtain ⟨T', hT', hheq⟩ := h T hT
-    have hTT : stabHom γ W hγ T = T' := eq_of_heq ((stabHom_heq γ W hγ T).symm.trans hheq)
-    rw [hTT]
-    exact hT'
-  · intro _ T hT
-    exact ⟨stabHom γ W hγ T, by
-      rw [← ‹H.map (stabHom γ W hγ) = H›]
-      exact AddSubgroup.mem_map_of_mem _ hT, stabHom_heq γ W hγ T⟩
-
 variable {L : Type*} [Field L] [DecidableEq L]
 
 theorem heq_nsmul_congr {A B : WeierstrassCurve L} (h : A = B) (k : ℕ)
@@ -1787,8 +1679,6 @@ abbrev Stab : Subgroup (VariableChange L) := MulAction.stabilizer (VariableChang
 
 abbrev SubN := {H : AddSubgroup W.toAffine.Point // IsAddCyclic H ∧ Nat.card H = N}
 
-theorem stab_smul_self (g : Stab W) : g.1 • W = W := g.2
-
 theorem isAddCyclic_map_of_injective {G₀ : Type*} [AddCommGroup G₀] (H : AddSubgroup G₀)
     (φ : G₀ →+ G₀) (hφ : Function.Injective φ) (hH : IsAddCyclic H) :
     IsAddCyclic (H.map φ) := by
@@ -2037,12 +1927,6 @@ theorem negE3_mul (r : L) :
     one_mul, mul_one, mul_zero, zero_mul, add_zero, zero_add, neg_zero])
   all_goals (try rfl)
   all_goals ring
-
-theorem lc_diag (a b : L) (h : b = 1) : a = a * b := by
-  linear_combination (- a) * h
-
-theorem lc_diag2 (a b : L) (h : b = 1) : a = a * b := by
-  linear_combination -a * h
 
 theorem natCard_fixedBy_of_mul_eq (W : WeierstrassCurve L) (N : ℕ)
     (δ γ ρ : VariableChange L) (hδ : δ • W = W) (hγ : γ • W = W) (hρ : ρ • W = W)

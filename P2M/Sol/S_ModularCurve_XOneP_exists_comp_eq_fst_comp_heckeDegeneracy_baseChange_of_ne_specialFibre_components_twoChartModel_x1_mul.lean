@@ -88,68 +88,6 @@ theorem comap_mem_minimalPrimes_span_of_mem_minimalPrimes_span
     subst this
     exact le_of_eq h1.symm
 
-theorem mem_comap_nonunits_iff {K F : Type*} [Field K] [Field F] (ι : K →+* F) (V : ValuationSubring F) (f : K) :
-    f ∈ (V.comap ι).nonunits ↔ ι f ∈ V.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_comap, map_inv₀,
-    map_eq_zero]
-
-theorem forall_presented_iff_forall_mem {K F α β : Type*} [Field K] [Field F] (ι : K →+* F) (V : ValuationSubring F)
-    (W : ValuationSubring K) (Pres : K → α → β → Prop) (xbarZero : α → Prop)
-    (h4 : ∀ f : K, f ∈ W ↔ ∃ x y, Pres f x y)
-    (h6 : ∀ (f : K) (x : α) (y : β), Pres f x y → (f ∈ W.nonunits ↔ xbarZero x)) :
-    (∀ (f : K) (x : α) (y : β), Pres f x y → (ι f ∈ V.nonunits ↔ xbarZero x)) ↔
-      (∀ f ∈ W, ι f ∈ V.nonunits ↔ f ∈ W.nonunits) := by
-  constructor
-  · intro h f hf
-    obtain ⟨x, y, hP⟩ := (h4 f).mp hf
-    rw [h f x y hP, h6 f x y hP]
-  · intro h f x y hP
-    rw [h f ((h4 f).mpr ⟨x, y, hP⟩), h6 f x y hP]
-
-theorem comap_eq_iff_of_eq_or_eq {K F : Type*} [Field K] [Field F] (ι : K →+* F) (V : ValuationSubring F)
-    (W W' : ValuationSubring K) (hU : V.comap ι = W ∨ V.comap ι = W')
-    (b : K) (hbW : b ∈ W) (hb : b ∈ W.nonunits) (hb' : b ∉ W'.nonunits) :
-    (∀ f ∈ W, ι f ∈ V.nonunits ↔ f ∈ W.nonunits) ↔ V.comap ι = W := by
-  constructor
-  · intro h
-    rcases hU with hU | hU
-    · exact hU
-    · exfalso
-      have h1 : ι b ∈ V.nonunits := (h b hbW).mpr hb
-      rw [← mem_comap_nonunits_iff, hU] at h1
-      exact hb' h1
-  · intro hU f hf
-    rw [← mem_comap_nonunits_iff, hU]
-
-theorem forall_mem_nonunits_iff_of_centre_eq {K F : Type*} [Field K] [Field F] (ι : K →+* F) (V : ValuationSubring F)
-    {S : Type*} (val : S → K) (W₀ : ValuationSubring K)
-
-    (hdiv : ∀ f ∈ W₀, ∃ a b : S, val b ∉ W₀.nonunits ∧ f * val b = val a)
-    (hSW : ∀ b : S, val b ∈ W₀) (hSV : ∀ b : S, ι (val b) ∈ V)
-    (hcentre : ∀ b : S, ι (val b) ∈ V.nonunits ↔ val b ∈ W₀.nonunits) :
-    ∀ f ∈ W₀, ι f ∈ V.nonunits ↔ f ∈ W₀.nonunits := by
-  intro f hf
-  obtain ⟨a, b, hb, hab⟩ := hdiv f hf
-
-  have hbW : val b ∈ W₀ := hSW b
-  have hιb : ι (val b) ∉ V.nonunits := fun h => hb ((hcentre b).mp h)
-  have hb0 : val b ≠ 0 := by
-    intro h0; apply hb; rw [h0]; exact (ValuationSubring.mem_nonunits_iff_or _).mpr (Or.inl rfl)
-
-  have hfab : f = val a * (val b)⁻¹ := by rw [← hab, mul_inv_cancel_right₀ hb0]
-  rw [hfab, map_mul, map_inv₀]
-
-  rw [ValuationSubring.mem_nonunits_iff, ValuationSubring.mem_nonunits_iff, map_mul, map_inv₀, map_mul, map_inv₀]
-  have hvb : V.valuation (ι (val b)) = 1 := by
-    apply le_antisymm ((V.valuation_le_one_iff _).mpr (hSV b))
-    exact not_lt.mp (fun h => hιb ((ValuationSubring.mem_nonunits_iff _).mpr h))
-  have hwb : W₀.valuation (val b) = 1 := by
-    apply le_antisymm ((W₀.valuation_le_one_iff _).mpr hbW)
-    exact not_lt.mp (fun h => hb ((ValuationSubring.mem_nonunits_iff _).mpr h))
-  simp only [hvb, hwb, inv_one, mul_one]
-  rw [← ValuationSubring.mem_nonunits_iff, ← ValuationSubring.mem_nonunits_iff]
-  exact hcentre a
-
 theorem comap_mem_minimalPrimes_span_of_algHom_of_isIntegral
     {A R B : Type*} [CommRing A] [CommRing R] [CommRing B] [IsDomain R] [IsDomain B] [Algebra A R] [Algebra A B]
     [IsIntegrallyClosed R] (φ : R →ₐ[A] B) (hφ : Function.Injective φ) (hint : φ.toRingHom.IsIntegral)

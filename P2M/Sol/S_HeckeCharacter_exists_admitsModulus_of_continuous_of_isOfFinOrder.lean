@@ -35,8 +35,6 @@ theorem finUnit_sndUnit {u : (𝔸K)ˣ} (hu : (u : 𝔸K).1 = 1) : finUnit K (sn
   show (1 : InfiniteAdeleRing K) = (u : 𝔸K).1
   exact hu.symm
 
-theorem sndUnit_val (u : (𝔸K)ˣ) : ((sndUnit K u : (𝔸Kf)ˣ) : 𝔸Kf) = (u : 𝔸K).2 := rfl
-
 variable {K}
 
 theorem isOpen_ker {G : Type*} [Group G] [TopologicalSpace G] (χ : G →* ℂˣ)

@@ -196,8 +196,6 @@ def galES (σ : Γ) : sUnitsMaxRep S L →+ sUnitsMaxRep S L where
       Additive.ofMul (σ • sUnitsMaxRep.val S L x) + Additive.ofMul (σ • sUnitsMaxRep.val S L y)
     rw [show sUnitsMaxRep.val S L (x + y) = sUnitsMaxRep.val S L x * sUnitsMaxRep.val S L y from rfl, smul_mul', ofMul_mul])
 
-theorem val_galES (σ : Γ) (x : sUnitsMaxRep S L) : sUnitsMaxRep.val S L (galES S L σ x) = σ • sUnitsMaxRep.val S L x := rfl
-
 theorem galES_ρ {σ : Γ} (s : ↥L.fixingSubgroup) (x : sUnitsMaxRep S L) (t : ↥L.fixingSubgroup) (ht : (t : Γ) = σ * s * σ⁻¹) :
     galES S L σ ((sUnitsMaxRep S L).ρ s x) = (sUnitsMaxRep S L).ρ t (galES S L σ x) := by
   apply Subtype.ext
@@ -466,8 +464,6 @@ def XRep : Rep ℤ ↥K.fixingSubgroup :=
         rw [h2, conjX_mk (hc := isLevelConstantSr₁_conjCocycle₁ S _ hc)]
         exact congrArg _ (conjCocycle₁_mul_eq S (L := L) _ _ _ c) }
 
-theorem XRep_ρ_apply (γ : ↥K.fixingSubgroup) (x : XRep S K L hnorm) : (XRep S K L hnorm).ρ γ x = conjX S K L hnorm γ x := rfl
-
 theorem XRep_ρ_eq_one_of_mem (γ : ↥K.fixingSubgroup) (hγ : (γ : Γ) ∈ L.fixingSubgroup) : (XRep S K L hnorm).ρ γ = 1 := by
   apply LinearMap.ext; intro x
   induction x using X_induction S L with
@@ -514,11 +510,6 @@ theorem τ_mul (γ δ : ↥K.fixingSubgroup) : τ K L hKL (γ * δ) = τ K L hKL
   AlgEquiv.ext fun y => Subtype.ext (by rw [AlgEquiv.mul_apply, coe_τ, coe_τ, coe_τ]; rfl)
 
 theorem τ_one : τ K L hKL 1 = 1 := AlgEquiv.ext fun y => Subtype.ext (by rw [coe_τ]; rfl)
-
-def τHom : ↥K.fixingSubgroup →* (↥L ≃ₐ[ℚ] ↥L) where
-  toFun := τ K L hKL
-  map_one' := τ_one K L hKL
-  map_mul' := τ_mul K L hKL
 
 theorem τ_eq_one_of_mem (γ : ↥K.fixingSubgroup) (hγ : (γ : Γ) ∈ L.fixingSubgroup) : τ K L hKL γ = 1 :=
   AlgEquiv.ext fun y => Subtype.ext (by rw [coe_τ]; exact (IntermediateField.mem_fixingSubgroup_iff _ _).1 hγ _ y.2)
@@ -645,9 +636,6 @@ def H2ρ : Representation (ZMod p) ↥K.fixingSubgroup (V₂ S L p) where
       (congrArg (fun y => Θ S K L hKL hL p ((cyclotomicQuotientH2Rep S K L p).ρ γ y)) ((Θ S K L hKL hL p).symm_apply_apply _).symm)
 
 def H2Rep : Rep (ZMod p) ↥K.fixingSubgroup := Rep.of (H2ρ S K L hKL hL p)
-
-theorem H2Rep_ρ_apply (γ : ↥K.fixingSubgroup) (v : H2Rep S K L hKL hL p) :
-    (H2Rep S K L hKL hL p).ρ γ v = Θ S K L hKL hL p ((cyclotomicQuotientH2Rep S K L p).ρ γ ((Θ S K L hKL hL p).symm v)) := rfl
 
 theorem H2Rep_ρ_mk (γ : ↥K.fixingSubgroup) (w w' : ↥(levelCocyclesSr₂ L.fixingSubgroup.subtype S (μ L p))) (hb : Block₂ S L p (γ : Γ) w w') :
     (H2Rep S K L hKL hL p).ρ γ (continuousH2Srπ L.fixingSubgroup.subtype S _ w) = continuousH2Srπ L.fixingSubgroup.subtype S _ w' :=
@@ -866,9 +854,6 @@ theorem inv_equivariant (γ : ↥K.fixingSubgroup) (a : H2Rep S K L hKL hL p) :
       (fun y => valuation_placePull S K L hKL γ v' y)
   exact hnat
 
-def invHom : H2Rep S K L hKL hL p ⟶ PlRep S K L hKL p :=
-  Rep.ofHom ⟨invL S L hL p hpS h4, fun γ => LinearMap.ext fun a => inv_equivariant S K L hKL hL hnorm p hpS h4 γ a⟩
-
 end NumberField.LevelArith.EQBK
 p2m_reactivate "P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith.EQBK"
 p2m_reactivate "P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith.EQBK"
@@ -985,8 +970,6 @@ def sumHom : PlRep S K L hKL p ⟶ Rep.trivial (ZMod p) ↥K.fixingSubgroup (ZMo
       change ∑ᶠ w, f (placePull S K L hKL γ w) = (Rep.trivial (ZMod p) ↥K.fixingSubgroup (ZMod p)).ρ γ (∑ᶠ w, f w)
       rw [Rep.trivial_ρ_apply]
       exact finsum_comp_equiv (placePullEquiv S K L hKL γ)⟩
-
-theorem sumHom_apply (f : PlRep S K L hKL p) : (sumHom S K L hKL p).hom f = ∑ᶠ w, f w := rfl
 
 theorem jHom_sumHom : jHom S K L hKL hL hnorm p hpS h4 ≫ sumHom S K L hKL p = 0 := by
   apply Rep.hom_ext
@@ -1314,8 +1297,6 @@ noncomputable def piρ : Representation k G (∀ i, F i) where
 
 noncomputable def piObj : Rep.{0} k G := Rep.of (piρ F)
 
-lemma piObj_ρ_apply (g : G) (f : ∀ i, F i) (i : ι) : (piObj F).ρ g f i = (F i).ρ g (f i) := rfl
-
 private noncomputable def _root_.RepPi.proj (i : ι) : piObj F ⟶ F i :=
   Rep.ofHom ⟨LinearMap.proj i, fun _ => rfl⟩
 
@@ -1323,8 +1304,6 @@ p2m_export "RepPi" "proj"
 lemma proj_hom_apply (i : ι) (f : ∀ i, F i) : (proj F i).hom f = f i := rfl
 
 noncomputable def cmp : piObj F ⟶ ∏ᶜ F := Pi.lift (proj F)
-
-lemma cmp_π (i : ι) : cmp F ≫ Pi.π F i = proj F i := Pi.lift_π _ _
 
 lemma lift_forget_proj_comp_piIsoPi_hom :
     Pi.lift (fun j => (forget₂ (Rep.{0} k G) (ModuleCat.{0} k)).map (proj F j)) ≫ (ModuleCat.piIsoPi (fun j => (forget₂ (Rep.{0} k G) (ModuleCat.{0} k)).obj (F j))).hom = 𝟙 _ := by
@@ -1365,9 +1344,6 @@ noncomputable def placeEquiv : HeightOneSpectrum (𝓞 ↥L) ≃ HeightOneSpectr
 
 lemma mem_placeEquiv_symm_asIdeal_iff (w' : HeightOneSpectrum (𝓞 ↥(levelField K L hKL))) (r : 𝓞 ↥L) :
     r ∈ ((placeEquiv K L hKL).symm w').asIdeal ↔ eO K L hKL r ∈ w'.asIdeal := Iff.rfl
-
-lemma placeEquiv_symm_asIdeal (w' : HeightOneSpectrum (𝓞 ↥(levelField K L hKL))) :
-    ((placeEquiv K L hKL).symm w').asIdeal = w'.asIdeal.comap (eO K L hKL : 𝓞 ↥L →+* 𝓞 ↥(levelField K L hKL)) := rfl
 
 lemma ringOfIntegersAut_comm (γ : ↥K.fixingSubgroup) :
     (ringOfIntegersAut ℚ ↥L (NumberField.LevelArith.EQBK.τ K L hKL γ)).trans (eO K L hKL) =
@@ -1438,10 +1414,6 @@ noncomputable def σ (e : ∀ q : ↥S, placesAbove L S (Sum.inr q) ≃
       {w : HeightOneSpectrum (𝓞 ↥(levelField K L hKL)) // ((((q : Nat.Primes) : ℕ) : 𝓞 ↥(levelField K L hKL)) ∈ w.asIdeal)}) :
     (Σ q : ↥S, placesAbove L S (Sum.inr q)) ≃ ↥(placesOverPrimes ↥L (S : Set Nat.Primes)) :=
   Equiv.ofBijective _ (sigmaPl_bijective S K L hKL e)
-
-lemma σ_apply (e : ∀ q : ↥S, placesAbove L S (Sum.inr q) ≃
-      {w : HeightOneSpectrum (𝓞 ↥(levelField K L hKL)) // ((((q : Nat.Primes) : ℕ) : 𝓞 ↥(levelField K L hKL)) ∈ w.asIdeal)})
-    (q : ↥S) (x : placesAbove L S (Sum.inr q)) : σ S K L hKL e ⟨q, x⟩ = pl S K L hKL q (e q) x := rfl
 
 end PlIsoWork
 p2m_reactivate "P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith.EQBK P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.RepPi"
@@ -1609,12 +1581,6 @@ noncomputable def descent : Rep.{0} k H := Rep.of (descentρ φ hφ N hker)
 
 lemma descent_ρ_apply (g : G) : (descent φ hφ N hker).ρ (φ g) = N.ρ g :=
   rho_eq_of_apply_eq φ N hker (Function.surjInv_eq hφ (φ g))
-
-noncomputable def isoResDescent : N ≅ Rep.res φ (descent φ hφ N hker) :=
-  Rep.mkIso (Representation.Equiv.mk (LinearEquiv.refl k N) fun g => by
-    apply LinearMap.ext; intro v
-    show N.ρ g v = (descent φ hφ N hker).ρ (φ g) v
-    exact congrFun (congrArg DFunLike.coe (descent_ρ_apply φ hφ N hker g).symm) v)
 
 end Descent
 p2m_reactivate "P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.NumberField.LevelArith.EQBK P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.RepPi P2MW.S_groupCohomology_finiteDimensional_and_nonempty_cyclotomicQuotientH2Rep_biprod_trivial_iso.PlIsoWork"

@@ -116,80 +116,11 @@ theorem ιInf_mem_range_ιFin_iff (xi : TwoChartIntegralModel.XInf R F j) :
   · rintro ⟨w, rfl⟩
     exact ⟨(TwoChartIntegralModel.fFin R F j).base w, (ιFin_eq_ιInf_iff _ _).mpr ⟨w, rfl, rfl⟩⟩
 
-theorem exists_eq_comp_of_closedPoint_mem {X U : Scheme.{0}} {R : Type} [CommRing R] [IsLocalRing R]
-    (ι : U ⟶ X) [IsOpenImmersion ι] (f : Spec (CommRingCat.of R) ⟶ X)
-    (h : f.base (IsLocalRing.closedPoint R) ∈ Set.range ι.base) :
-    ∃ g : Spec (CommRingCat.of R) ⟶ U, g ≫ ι = f := by
-  have hrange : Set.range f.base ⊆ Set.range ι.base := by
-    rintro _ ⟨q, rfl⟩
-    have hs : f.base q ⤳ f.base (IsLocalRing.closedPoint R) :=
-      (IsLocalRing.specializes_closedPoint q).map f.base.hom.continuous
-    exact hs.mem_open ι.isOpenEmbedding.isOpen_range h
-  exact ⟨IsOpenImmersion.lift ι f hrange, IsOpenImmersion.lift_fac ι f hrange⟩
-
-theorem exists_eq_SpecMap_comp_of_closedPoint_mem {X : Scheme.{0}} {R B : Type} [CommRing R] [IsLocalRing R]
-    [CommRing B] (ι : Spec (CommRingCat.of B) ⟶ X) [IsOpenImmersion ι] (f : Spec (CommRingCat.of R) ⟶ X)
-    (h : f.base (IsLocalRing.closedPoint R) ∈ Set.range ι.base) :
-    ∃ χ : B →+* R, Spec.map (CommRingCat.ofHom χ) ≫ ι = f := by
-  obtain ⟨g, hg⟩ := exists_eq_comp_of_closedPoint_mem ι f h
-  exact ⟨(Spec.preimage g).hom, by rw [CommRingCat.ofHom_hom, Spec.map_preimage, hg]⟩
-
 theorem ringHom_eq_of_SpecMap_comp_eq {A B : Type} [CommRing A] [CommRing B] {X : Scheme.{0}}
     (ι : Spec (CommRingCat.of A) ⟶ X) [Mono ι] (ψ ψ' : A →+* B)
     (h : Spec.map (CommRingCat.ofHom ψ') ≫ ι = Spec.map (CommRingCat.ofHom ψ) ≫ ι) : ψ' = ψ := by
   have h1 : Spec.map (CommRingCat.ofHom ψ') = Spec.map (CommRingCat.ofHom ψ) := (cancel_mono ι).mp h
   exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-
-theorem comp_algebraMap_eq_of_ιFin {R' : Type} [CommRing R'] (ρ : R →+* R')
-    (χ : ↥(TwoChartIntegralModel.chartAlgFin R F j) →+* R')
-    (h : (Spec.map (CommRingCat.ofHom χ) ≫ TwoChartIntegralModel.ιFin R F j) ≫ TwoChartIntegralModel.toBase R F j =
-      Spec.map (CommRingCat.ofHom ρ)) :
-    χ.comp (algebraMap R ↥(TwoChartIntegralModel.chartAlgFin R F j)) = ρ := by
-  rw [Category.assoc, TwoChartIntegralModel.ιFin_toBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp] at h
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective h)
-
-theorem comp_algebraMap_eq_of_ιInf {R' : Type} [CommRing R'] (ρ : R →+* R')
-    (χ : ↥(TwoChartIntegralModel.chartAlgInf R F j) →+* R')
-    (h : (Spec.map (CommRingCat.ofHom χ) ≫ TwoChartIntegralModel.ιInf R F j) ≫ TwoChartIntegralModel.toBase R F j =
-      Spec.map (CommRingCat.ofHom ρ)) :
-    χ.comp (algebraMap R ↥(TwoChartIntegralModel.chartAlgInf R F j)) = ρ := by
-  rw [Category.assoc, TwoChartIntegralModel.ιInf_toBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp] at h
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective h)
-
-theorem exists_mid_of_SpecMap_ιFin_eq_SpecMap_ιInf {F' : Type} [Field F']
-    (α : ↥(TwoChartIntegralModel.chartAlgFin R F j) →+* F') (β : ↥(TwoChartIntegralModel.chartAlgInf R F j) →+* F')
-    (h : Spec.map (CommRingCat.ofHom α) ≫ TwoChartIntegralModel.ιFin R F j =
-      Spec.map (CommRingCat.ofHom β) ≫ TwoChartIntegralModel.ιInf R F j) :
-    ∃ w : ↥(TwoChartIntegralModel.chartAlgMid R F j) →+* F',
-      w.comp (TwoChartIntegralModel.inclFin R F j).toRingHom = α ∧
-      w.comp (TwoChartIntegralModel.inclInf R F j).toRingHom = β := by
-
-  have hpt : (TwoChartIntegralModel.ιFin R F j).base ((Spec.map (CommRingCat.ofHom α)).base (IsLocalRing.closedPoint F')) =
-      (TwoChartIntegralModel.ιInf R F j).base ((Spec.map (CommRingCat.ofHom β)).base (IsLocalRing.closedPoint F')) := by
-    have := congrArg (fun f : Spec (CommRingCat.of F') ⟶ AlgebraicCurve.TwoChartIntegralModel R F j =>
-      f.base (IsLocalRing.closedPoint F')) h
-    exact this
-  obtain ⟨w0, hw0, -⟩ := (ιFin_eq_ιInf_iff _ _).mp hpt
-  haveI : IsOpenImmersion (TwoChartIntegralModel.fFin R F j ≫ TwoChartIntegralModel.ιFin R F j) := inferInstance
-  have hmem : (Spec.map (CommRingCat.ofHom α) ≫ TwoChartIntegralModel.ιFin R F j).base (IsLocalRing.closedPoint F') ∈
-      Set.range (TwoChartIntegralModel.fFin R F j ≫ TwoChartIntegralModel.ιFin R F j).base :=
-    ⟨w0, by
-      show (TwoChartIntegralModel.ιFin R F j).base ((TwoChartIntegralModel.fFin R F j).base w0) =
-        (TwoChartIntegralModel.ιFin R F j).base ((Spec.map (CommRingCat.ofHom α)).base (IsLocalRing.closedPoint F'))
-      rw [hw0]⟩
-  obtain ⟨w, hw⟩ := exists_eq_SpecMap_comp_of_closedPoint_mem
-    (TwoChartIntegralModel.fFin R F j ≫ TwoChartIntegralModel.ιFin R F j)
-    (Spec.map (CommRingCat.ofHom α) ≫ TwoChartIntegralModel.ιFin R F j) hmem
-  refine ⟨w, ?_, ?_⟩
-  · apply ringHom_eq_of_SpecMap_comp_eq (TwoChartIntegralModel.ιFin R F j)
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
-    show Spec.map (CommRingCat.ofHom w) ≫ TwoChartIntegralModel.fFin R F j ≫ TwoChartIntegralModel.ιFin R F j = _
-    exact hw
-  · apply ringHom_eq_of_SpecMap_comp_eq (TwoChartIntegralModel.ιInf R F j)
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
-    show Spec.map (CommRingCat.ofHom w) ≫ TwoChartIntegralModel.fInf R F j ≫ TwoChartIntegralModel.ιInf R F j = _
-    rw [← TwoChartIntegralModel.glue_condition]
-    exact hw.trans h
 
 end IgusaSide
 

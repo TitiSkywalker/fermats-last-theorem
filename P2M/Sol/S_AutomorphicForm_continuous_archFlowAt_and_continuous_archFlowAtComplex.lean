@@ -20,10 +20,6 @@ namespace C0Proof
 
 variable (K : Type) [Field K] [NumberField K]
 
-theorem continuous_matrix_real {X : Type*} [TopologicalSpace X] (M : X → Matrix (Fin 2) (Fin 2) ℝ)
-    (h : ∀ i j, Continuous fun x => M x i j) : Continuous M :=
-  continuous_pi fun i => continuous_pi fun j => h i j
-
 theorem continuous_archFlowMatrix_entry (d : ArchDir) (i j : Fin 2) :
     Continuous fun t : ℝ => (archFlowMatrix d t : Matrix (Fin 2) (Fin 2) ℝ) i j := by
   cases d <;> fin_cases i <;> fin_cases j <;>

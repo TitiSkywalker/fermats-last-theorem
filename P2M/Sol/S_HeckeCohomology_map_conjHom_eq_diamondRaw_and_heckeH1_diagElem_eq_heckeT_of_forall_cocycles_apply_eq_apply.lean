@@ -105,14 +105,6 @@ theorem eq_infty_of_unipotent_smul_eq (x : CuspidalType.ProjLine q) (T : Cuspida
     apply mk_eq_mk_of_cross
     simp [hv1]
 
-theorem smul_eq_of_val_eq_smul (g g' : CuspidalType.GL2 q) (c : ZMod q)
-    (h : (g : Matrix (Fin 2) (Fin 2) (ZMod q)) = c • (g' : Matrix (Fin 2) (Fin 2) (ZMod q)))
-    (x : CuspidalType.ProjLine q) : g • x = g' • x := by
-  induction x using Projectivization.ind with
-  | h v hv =>
-    rw [gl_smul_mk, gl_smul_mk, Projectivization.mk_eq_mk_iff']
-    exact ⟨c, by rw [h, Matrix.smul_mulVec]⟩
-
 end ProjLine
 
 section Eval

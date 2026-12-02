@@ -123,39 +123,6 @@ section DegenerateMember
 
 variable (L : Type*) [Field L] (F : Type*) [Field F] [Algebra L F]
 
-theorem maximalIdeal_top_eq_bot' : maximalIdeal ↥(⊤ : ValuationSubring L) = ⊥ := by
-  refine le_antisymm ?_ bot_le
-  intro x hx
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hx
-  rw [Ideal.mem_bot]
-  by_contra hne
-  apply hx
-  have hxv : (x : L) ≠ 0 := fun h => hne (Subtype.ext h)
-  exact ⟨⟨x, ⟨(x : L)⁻¹, ValuationSubring.mem_top _⟩,
-    Subtype.ext (mul_inv_cancel₀ hxv), Subtype.ext (inv_mul_cancel₀ hxv)⟩, rfl⟩
-
-def ofTop : Annulus (⊤ : ValuationSubring L) F where
-  dom := ∅
-  param := 1
-  modulus := 0
-  modulus_mem := Ideal.zero_mem _
-  mem_dom := fun _ h => (Set.notMem_empty _ h).elim
-  existsUnique_evalAt_eq := fun c hc hc0 _ => by
-    rw [maximalIdeal_top_eq_bot', Ideal.mem_bot] at hc
-    exact absurd (congrArg Subtype.val hc) hc0
-  ord_param_sub := fun _ h => (Set.notMem_empty _ h).elim
-  unit_principle := fun _ _ _ => ⟨0, 1, one_ne_zero, fun _ h => (Set.notMem_empty _ h).elim⟩
-
-theorem dom_ofTop : (ofTop L F).dom = ∅ := rfl
-
-theorem dom_eq_empty_of_top (An : Annulus (⊤ : ValuationSubring L) F) : An.dom = ∅ := by
-  ext P
-  simp only [Set.mem_empty_iff_false, iff_false]
-  intro hP
-  obtain ⟨-, -, ⟨h, hm⟩, hne, -⟩ := An.mem_dom P hP
-  rw [maximalIdeal_top_eq_bot', Ideal.mem_bot] at hm
-  exact hne (congrArg Subtype.val hm)
-
 end DegenerateMember
 
 end Annulus
@@ -167,17 +134,6 @@ section DegenerateMember
 variable (L : Type*) [Field L] (F : Type*) [Field F] [Algebra L F]
 
 attribute [local instance] ConstantReduction.ofTopAlgebra
-
-def ofTop : ComponentChart (⊤ : ValuationSubring L) F F :=
-  ofConstantReduction (ConstantReduction.ofTop L F) (ConstantReduction.isPointwise_ofTop L F)
-
-theorem ofTop_dom : (ofTop L F).dom = Set.univ := rfl
-
-theorem ofTop_nodes : (ofTop L F).nodes = ∅ := rfl
-
-theorem not_isAttached_ofTop (An : Annulus (⊤ : ValuationSubring L) F)
-    (x : Place (ResidueField ↥(⊤ : ValuationSubring L)) F) : ¬ An.IsAttached (ofTop L F) x :=
-  fun h => Finset.notMem_empty _ h.1
 
 end DegenerateMember
 

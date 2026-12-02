@@ -60,9 +60,6 @@ noncomputable def mvPowerSeriesMapEquiv {B B' : Type u} [CommRing B] [CommRing B
     (by rw [← MvPowerSeries.map_comp]; convert MvPowerSeries.map_id; ext x; simp)
     (by rw [← MvPowerSeries.map_comp]; convert MvPowerSeries.map_id; ext x; simp)
 
-theorem mvPowerSeriesMapEquiv_apply {B B' : Type u} [CommRing B] [CommRing B'] (f : B ≃+* B')
-    (x : MvPowerSeries (Fin 2) B) : mvPowerSeriesMapEquiv f x = MvPowerSeries.map (f : B →+* B') x := rfl
-
 theorem span_range_map {B B' : Type u} [CommRing B] [CommRing B'] (f : B ≃+* B') (φ : Series B) :
     Ideal.span (Set.range (φ.map (f : B →+* B'))) =
       (Ideal.span (Set.range φ)).map (mvPowerSeriesMapEquiv f : MvPowerSeries (Fin 2) B →+* _) := by
@@ -175,10 +172,6 @@ noncomputable def endEquiv {B B' : Type u} [CommRing B] [CommRing B'] (f : B ≃
     [F.IsComm] [(F.map (f : B →+* B')).IsComm] : MvFormalGroup.End F ≃+* MvFormalGroup.End (F.map (f : B →+* B')) :=
   RingEquiv.ofBijective (endMap (f : B →+* B') F) (endMap_bijective f F)
 
-theorem endEquiv_toPowerSeries {B B' : Type u} [CommRing B] [CommRing B'] (f : B ≃+* B') (F : MvFormalGroup 2 B)
-    [F.IsComm] [(F.map (f : B →+* B')).IsComm] (e : MvFormalGroup.End F) :
-    MvFormalGroup.Hom.toPowerSeries (endEquiv f F e) = Series.map (f : B →+* B') (MvFormalGroup.Hom.toPowerSeries e) := rfl
-
 theorem linearPart_map {B B' : Type u} [CommRing B] [CommRing B'] (f : B →+* B') (φ : Series B) :
     MvFormalGroup.linearPart (φ.map f) = (MvFormalGroup.linearPart φ).map f := by
   ext i j
@@ -275,10 +268,6 @@ noncomputable def qbar : Onr ⧸ pIdeal r Onr ≃+* Onr' ⧸ pIdeal r Onr' :=
   RingEquiv.ofRingHom (residueMap (p := r) (eO : Onr →+* Onr')) (residueMap (p := r) (eO.symm : Onr' →+* Onr))
     (by simpa using residueMap_comp_residueMap (r := r) eO.symm) (residueMap_comp_residueMap eO)
 
-theorem coe_qbar : ((qbar (r := r) eO : Onr ⧸ pIdeal r Onr ≃+* Onr' ⧸ pIdeal r Onr') : Onr ⧸ pIdeal r Onr →+* Onr' ⧸ pIdeal r Onr') =
-    residueMap (p := r) (eO : Onr →+* Onr') :=
-  RingHom.ext fun _ => rfl
-
 theorem residueMap_comp_eO {L : Type} [CommRing L] (χ : Onr' →+* L) :
     residueMap (p := r) (χ.comp (eO : Onr →+* Onr')) =
       (residueMap (p := r) χ).comp ((qbar (r := r) eO : Onr ⧸ pIdeal r Onr ≃+* _) : Onr ⧸ pIdeal r Onr →+* Onr' ⧸ pIdeal r Onr') :=
@@ -321,10 +310,6 @@ variable {Φ} in
 @[scoped simp] theorem toSrc_ofSrc {B : Type} [CommRing B] (t : Rigidified r Φ B) : toSrc eO (ofSrc eO t) = t := rfl
 variable {Φ} in
 @[scoped simp] theorem ofSrc_toSrc {B : Type} [CommRing B] (t : Rigidified r (Phi' eO Φ) B) : ofSrc eO (toSrc eO t) = t := rfl
-
-variable {Φ} in
-theorem toSrc_map {B B' : Type} [CommRing B] [CommRing B'] (f : B →+* B') (t : Rigidified r (Phi' eO Φ) B) :
-    toSrc eO (t.map f) = (toSrc eO t).map f := rfl
 
 variable {Φ} in
 theorem Φbar_eq {B : Type} [CommRing B] (ψ : Onr' →+* B) (t : Rigidified r (Phi' eO Φ) B) :
@@ -386,22 +371,6 @@ theorem eta'_law2 {B B' : Type} [CommRing B] [CommRing B'] (ψ : Onr' →+* B) (
     (t : Rigidified r (Phi' eO Φ) B) (ht : t.IsAdmissible (iota' eO ι) ψ) :
     eta' eO η B' ψ' hB' (t.map f) = (M' eO M).map hB hB' f hf (eta' eO η B ψ hB t) :=
   h2 (by rw [← RingHom.comp_assoc, hf]) _ ((isAdmissible_iff eO ι ψ t).1 ht)
-
-theorem eta'_law3 {B : Type} [CommRing B] (ψ : Onr' →+* B) (hB : IsNilpotent (r : B)) (m : (M' eO M).obj B ψ hB)
-    (h3 : ∃ (n : ℕ) (f : Fin n → B), Ideal.span (Set.range f) = ⊤ ∧
-      ∀ (i : Fin n) (L : Type) [CommRing L] [Algebra B L] [IsLocalization.Away (f i) L] (hL : IsNilpotent (r : L)),
-        ∃ t : Rigidified r Φ L, t.IsAdmissible ι ((algebraMap B L).comp (ψ.comp (eO : Onr →+* Onr'))) ∧
-          η L ((algebraMap B L).comp (ψ.comp (eO : Onr →+* Onr'))) hL t =
-            M.map (ψ' := (algebraMap B L).comp (ψ.comp (eO : Onr →+* Onr'))) hB hL (algebraMap B L) rfl m) :
-    ∃ (n : ℕ) (f : Fin n → B), Ideal.span (Set.range f) = ⊤ ∧
-      ∀ (i : Fin n) (L : Type) [CommRing L] [Algebra B L] [IsLocalization.Away (f i) L] (hL : IsNilpotent (r : L)),
-        ∃ t : Rigidified r (Phi' eO Φ) L, t.IsAdmissible (iota' eO ι) ((algebraMap B L).comp ψ) ∧
-          eta' eO η L ((algebraMap B L).comp ψ) hL t =
-            (M' eO M).map (ψ' := (algebraMap B L).comp ψ) hB hL (algebraMap B L) rfl m := by
-  obtain ⟨n, f, hf, H⟩ := h3
-  refine ⟨n, f, hf, fun i L _ _ _ hL => ?_⟩
-  obtain ⟨t, ht, hη⟩ := H i L hL
-  exact ⟨ofSrc eO t, (isAdmissible_iff eO ι _ _).2 ht, hη⟩
 
 theorem eta'_law3N {B : Type} [CommRing B] (ψ : Onr' →+* B) (hB : IsNilpotent (r : B)) (m : (M' eO M).obj B ψ hB)
     (h3 : ∃ (n : ℕ) (f : Fin n → B), Ideal.span (Set.range f) = ⊤ ∧
@@ -706,12 +675,6 @@ def resAlgHom {B' : Type} [CommRing B'] [Algebra 𝒪' B'] (φ : B →ₐ[𝒪']
     letI : Algebra 𝒪 B := indAlg eb B; letI : Algebra 𝒪 B' := indAlg eb B'; B →ₐ[𝒪] B' :=
   letI : Algebra 𝒪 B := indAlg eb B; letI : Algebra 𝒪 B' := indAlg eb B'
   { toRingHom := (φ : B →+* B'), commutes' := fun a => φ.commutes (eb a) }
-
-omit [Algebra 𝒪 B] in
-theorem toSrcG_map {B' : Type} [CommRing B'] [Algebra 𝒪' B'] (φ : B →ₐ[𝒪'] B') (x : ModuliPackage.GPoint 𝒪' (M' eO M) B) :
-    letI : Algebra 𝒪 B := indAlg eb B; letI : Algebra 𝒪 B' := indAlg eb B'
-    toSrcG (M := M) eO eb heO (fun _ => rfl) (x.map φ) = (toSrcG eO eb heO (fun _ => rfl) x).map (resAlgHom eb φ) :=
-  rfl
 
 omit [Algebra 𝒪 B] in
 

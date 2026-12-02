@@ -80,18 +80,6 @@ theorem coeffMap_mem {x : LaurentSeries K₀} (hx : x ∈ qExpFunctionFieldC K�
     exact Subfield.closure_le.mpr (Set.union_subset hconst hgen)
   exact hle hx
 
-theorem intFormRatiosC_eq_image :
-    intFormRatiosC K Γ = coeffMap φ '' intFormRatiosC K₀ Γ := by
-  ext y
-  constructor
-  · rintro ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩
-    refine ⟨intSeriesC K₀ pf / intSeriesC K₀ pg,
-      ⟨k, f, g, pf, pg, hf, hg, (intSeriesC_ne_zero_iff φ pg).mp hg0, rfl⟩, ?_⟩
-    rw [map_div₀, coeffMap_intSeriesC, coeffMap_intSeriesC]
-  · rintro ⟨x, ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩, rfl⟩
-    refine ⟨k, f, g, pf, pg, hf, hg, (intSeriesC_ne_zero_iff φ pg).mpr hg0, ?_⟩
-    rw [map_div₀, coeffMap_intSeriesC, coeffMap_intSeriesC]
-
 def iota : qExpFunctionFieldC K₀ Γ →+* qExpFunctionFieldC K Γ where
   toFun y := ⟨coeffMap φ y, coeffMap_mem φ Γ y.2⟩
   map_one' := Subtype.ext (map_one _)
@@ -482,9 +470,6 @@ theorem coe_mem_full_of_mem_Fix (hℓM : ¬ ℓ ∣ M) (u : FbK M H K) (hu : u �
 
 def valFix (hℓM : ¬ ℓ ∣ M) : Fix (H := H) (K := K) hℓM →+* LaurentSeries K :=
   ((qExpFunctionFieldC K (GammaH M H)).toSubfield.subtype).comp (Fix (H := H) hℓM).subtype
-
-theorem valFix_apply (hℓM : ¬ ℓ ∣ M) (u : Fix (H := H) (K := K) hℓM) :
-    valFix hℓM u = ((u : FbK M H K) : LaurentSeries K) := rfl
 
 def psi (hℓM : ¬ ℓ ∣ M) : Fix (H := H) (K := K) hℓM →+* FullK M K :=
   (valFix hℓM).codRestrict (modularFunctionFieldFullC K M) fun u =>

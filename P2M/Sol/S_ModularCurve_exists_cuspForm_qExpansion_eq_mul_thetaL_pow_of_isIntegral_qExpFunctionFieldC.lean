@@ -36,11 +36,6 @@ theorem thetaL_jqModC :
   rw [jqModC_complex_eq_coeffEmb_jq, coeffEmb, ModularCurve.thetaL_coeffMap_eq_coeffMap_single_mul_derivative]
   rfl
 
-theorem thetaL_coeffEmb_jq :
-    thetaL ℂ (coeffEmb ℂ jq) = coeffMap (algebraMap ℚ ℂ) (thetaL ℚ jq) := by
-  rw [coeffEmb, ModularCurve.thetaL_coeffMap_eq_coeffMap_single_mul_derivative]
-  rfl
-
 noncomputable def powMF {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetPlusMinusOne] {w : ℤ} (P : ModularForm Γ w) :
     (m : ℕ) → ModularForm Γ ((m : ℤ) * w)
   | 0 => ModularForm.mcast (by simp) (1 : ModularForm Γ 0)

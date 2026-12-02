@@ -67,13 +67,6 @@ def kwFF8_asFiberOf {S X : Scheme.{0}} (f : X ⟶ S) (h : X ⟶ X) (hcomm : h �
     f.fiberι (f.base (h.base x)) (kwFF8_asFiberOf f h hcomm x) = x :=
   f.fiberι_fiberHomeo_symm _ _
 
-theorem kwFF8_fibreEndo_asFiberOf {S X : Scheme.{0}} (f : X ⟶ S) (h : X ⟶ X)
-    (hcomm : h ≫ f = f) (x : X) :
-    (schemeFibreEndo f h hcomm (f.base (h.base x))).base (kwFF8_asFiberOf f h hcomm x)
-      = f.asFiber (h.base x) := by
-  apply (f.fiberι (f.base (h.base x))).isEmbedding.injective
-  rw [kwFF8_fiberι_fibreEndo, kwFF8_fiberι_asFiberOf, Scheme.Hom.fiberι_asFiber]
-
 abbrev KwFF8KmfEquivNaturality : Prop :=
   ∀ (R : Type) [CommRing R] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of R))
     (h : A ⟶ A) (hcomm : h ≫ f = f) [Smooth f] [IsSeparated f] (x : A),

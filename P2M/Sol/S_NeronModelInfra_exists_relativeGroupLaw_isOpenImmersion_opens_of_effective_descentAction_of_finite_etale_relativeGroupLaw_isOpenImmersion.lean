@@ -501,10 +501,6 @@ theorem pointBC'_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y :
     pointBC' e he ((descendedLaw e he hact hA₂).mul t x y) = LB'.mul _ (pointBC' e he x) (pointBC' e he y) :=
   congrArg Subtype.val ((Φ e he hact t).apply_symm_apply _)
 
-theorem pointBC'_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    pointBC' e he ((descendedLaw e he hact hA₂).one t) = LB'.one _ :=
-  congrArg Subtype.val ((Φ e he hact t).apply_symm_apply _)
-
 end Descended
 
 section Embedding

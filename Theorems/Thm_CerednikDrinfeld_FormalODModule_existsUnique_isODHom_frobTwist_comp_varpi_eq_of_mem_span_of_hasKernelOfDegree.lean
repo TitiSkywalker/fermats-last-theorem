@@ -9,11 +9,3 @@ set_option autoImplicit false
 
 open CerednikDrinfeld CerednikDrinfeld.SpecialFormal
 
-theorem CerednikDrinfeld.FormalODModule.existsUnique_isODHom_frobTwist_comp_varpi_eq_of_mem_span_of_hasKernelOfDegree
-    {p : ℕ} [Fact p.Prime] {B : Type} [CommRing B] [IsNoetherianRing B]
-    (X Y : FormalODModule p B) (ψ : Series B) (hψ : FormalODModule.IsODHom X Y ψ)
-    {d : ℕ} (hker : FormalODModule.HasKernelOfDegree X.varpi d)
-    (hle : ∀ i, ψ i ∈ Ideal.span (Set.range X.varpi)) :
-    ∃ χ : Series B,
-      FormalODModule.IsODHom (FormalODModule.frobTwist X) Y χ ∧ χ.comp X.varpi = ψ ∧
-      ∀ χ' : Series B, (∀ i, MvPowerSeries.constantCoeff (χ' i) = 0) → χ'.comp X.varpi = ψ → χ' = χ := by p2m_exact_reverting @_root_.P2MW.S_CerednikDrinfeld_FormalODModule_existsUnique_isODHom_frobTwist_comp_varpi_eq_of_mem_span_of_hasKernelOfDegree.solution

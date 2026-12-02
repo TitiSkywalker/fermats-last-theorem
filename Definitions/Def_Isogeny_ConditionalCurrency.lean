@@ -118,25 +118,6 @@ theorem pointMapOfPushforward_eq_of_seam (g : W.Point → V.Point) (hg0 : g 0 = 
     pushforwardAlongHom_pointClass ι hι hfin hN (hg P) ((hg 0).trans (by rw [hg0])),
     genusOnePic0Equiv_apply, pic0ToPoint_pointClass]
 
-include hfin hN in
-
-theorem map_add_of_seam (g : W.Point → V.Point) (hg0 : g 0 = 0)
-    (hg : ∀ P, (placeOfPoint P).restrictAlong ι hι = placeOfPoint (g P)) (P Q : W.Point) :
-    g (P + Q) = g P + g Q := by
-  rw [← pointMapOfPushforward_eq_of_seam ι hι hfin hN g hg0 hg (P + Q),
-    ← pointMapOfPushforward_eq_of_seam ι hι hfin hN g hg0 hg P,
-    ← pointMapOfPushforward_eq_of_seam ι hι hfin hN g hg0 hg Q, map_add]
-
-theorem eq_zero_iff_of_seam (g : W.Point → V.Point) (hg0 : g 0 = 0)
-    (hg : ∀ P, (placeOfPoint P).restrictAlong ι hι = placeOfPoint (g P)) (P : W.Point) :
-    g P = 0 ↔ Pic0.pushforwardAlongHom ι hι hfin hN (pointClass P) = 0 := by
-  rw [← pointMapOfPushforward_eq_of_seam ι hι hfin hN g hg0 hg P, pointMapOfPushforward_apply]
-  constructor
-  · intro h
-    exact (genusOnePic0Equiv V).injective (by rw [h, map_zero])
-  · intro h
-    rw [h, map_zero]
-
 end WeierstrassCurve.Affine
 
 namespace WeierstrassCurve.Affine
@@ -205,13 +186,6 @@ theorem pointHom_apply (D : IsogenyHomDatum V₀ V₁) (hN : NormFormulaAlong F 
     D.pointHom hN P = genusOnePic0Equiv V₁
       (Pic0.pushforwardAlongHom D.ι D.hι D.hfin hN (pointClass P)) :=
   pointMapOfPushforward_apply D.ι D.hι D.hfin hN P
-
-theorem pointHom_eq_of_seam (D : IsogenyHomDatum V₀ V₁) (hN : NormFormulaAlong F D.ι D.hfin)
-    (g : V₀.Point → V₁.Point) (hg0 : g 0 = 0)
-    (hg : ∀ P, (placeOfPoint P).restrictAlong D.ι D.hι = placeOfPoint (g P))
-    (P : V₀.Point) :
-    D.pointHom hN P = g P :=
-  pointMapOfPushforward_eq_of_seam D.ι D.hι D.hfin hN g hg0 hg P
 
 def ofEndDatum {W' : Affine F} (D : IsogenyEndDatum W') : IsogenyHomDatum W' W' where
   ι := D.ι

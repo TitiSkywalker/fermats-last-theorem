@@ -19,22 +19,6 @@ namespace KummerAux
 
 open ModularCurve
 
-theorem intSeriesC_eq_of_map_zmod_eq (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] {s s' : PowerSeries ℤ}
-    (h : s.map (Int.castRingHom (ZMod p)) = s'.map (Int.castRingHom (ZMod p))) : intSeriesC k s = intSeriesC k s' := by
-  have hc : Int.castRingHom k = (ZMod.castHom (dvd_refl p) k).comp (Int.castRingHom (ZMod p)) := RingHom.ext_int _ _
-  unfold intSeriesC
-  rw [hc, PowerSeries.map_comp, RingHom.comp_apply, RingHom.comp_apply, h]
-
-theorem intSeriesC_pow (k : Type) [Field k] (s : PowerSeries ℤ) (n : ℕ) : intSeriesC k (s ^ n) = intSeriesC k s ^ n := by
-  induction n with
-  | zero => simp
-  | succ n ih => rw [pow_succ, intSeriesC_mul, ih, pow_succ]
-
-theorem isIntegralQExp_pow {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetPlusMinusOne] (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) {κ : ℤ}
-    (f : ModularForm Γ κ) {s : PowerSeries ℤ} (hf : IsIntegralQExp f s) (n : ℕ) : IsIntegralQExp (f.pow n) (s ^ n) := by
-  unfold IsIntegralQExp at hf ⊢
-  rw [map_pow, hf, ModularForm.qExpansion_pow one_pos hΓ]
-
 end KummerAux
 
 namespace KummerAux

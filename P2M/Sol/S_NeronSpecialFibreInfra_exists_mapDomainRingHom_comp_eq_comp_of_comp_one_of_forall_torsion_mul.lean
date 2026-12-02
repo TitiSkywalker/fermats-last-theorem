@@ -21,9 +21,6 @@ variable {κ : Type*} [Field κ]
     CoeFun (AddMonoidAlgebra R M) (fun _ => M → R) := ⟨fun a => ⇑a.coeff⟩
 attribute [local instance] instCoeFunAddMonoidAlgebra
 
-def HasEnoughChars (κ : Type*) [Field κ] (G : Type*) [AddCommGroup G] : Prop :=
-  ∀ u : G, u ≠ 0 → ∃ F : Multiplicative G →* κ, F (Multiplicative.ofAdd u) ≠ 1
-
 section separation
 
 variable {G : Type*} [AddCommGroup G]
@@ -33,77 +30,15 @@ def evHom (κ : Type*) [Field κ] (u : G) : (Multiplicative G →* κ) →* κ w
   map_one' := rfl
   map_mul' _ _ := rfl
 
-theorem evHom_injective (h : HasEnoughChars κ G) : Function.Injective (evHom κ : G → _) := by
-  intro u u' huu'
-  by_contra hne
-  obtain ⟨F, hF⟩ := h (u - u') (sub_ne_zero.mpr hne)
-  apply hF
-  have := congrArg (fun φ : (Multiplicative G →* κ) →* κ ↦ φ F) huu'
-  simp only [evHom, MonoidHom.coe_mk, OneHom.coe_mk] at this
-  rw [ofAdd_sub, div_eq_mul_inv, map_mul, map_inv, this, mul_inv_cancel₀]
-
-  exact (F.toHomUnits (Multiplicative.ofAdd u')).ne_zero
-
-theorem eq_zero_of_forall_lift_eq_zero (h : HasEnoughChars κ G) (d : AddMonoidAlgebra κ G)
-    (hd : ∀ F : Multiplicative G →* κ, AddMonoidAlgebra.lift κ κ G F d = 0) : d = 0 := by
-  classical
-  have hli : LinearIndependent κ (fun u : G ↦ ((evHom κ u : (Multiplicative G →* κ) →* κ) :
-      (Multiplicative G →* κ) → κ)) :=
-    (linearIndependent_monoidHom (Multiplicative G →* κ) κ).comp (evHom κ) (evHom_injective h)
-  suffices h0 : d.coeff = 0 from
-    AddMonoidAlgebra.coeff_injective (h0.trans AddMonoidAlgebra.coeff_zero.symm)
-  refine linearIndependent_iff.mp hli d.coeff ?_
-  funext F
-  rw [Finsupp.linearCombination_apply, Finsupp.sum, Finset.sum_apply, Pi.zero_apply]
-  have := hd F
-  rw [AddMonoidAlgebra.lift_apply, Finsupp.sum] at this
-  simpa [evHom, smul_eq_mul, mul_comm] using this
-
 end separation
 
 section enough
-
-theorem hasEnoughChars_prod {G H : Type*} [AddCommGroup G] [AddCommGroup H]
-    (hG : HasEnoughChars κ G) (hH : HasEnoughChars κ H) : HasEnoughChars κ (G × H) := by
-  rintro ⟨u, w⟩ huw
-  by_cases hu : u = 0
-  · subst hu
-    have hw : w ≠ 0 := fun h ↦ huw (by rw [h]; rfl)
-    obtain ⟨F, hF⟩ := hH w hw
-    exact ⟨F.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.snd G H)), hF⟩
-  · obtain ⟨F, hF⟩ := hG u hu
-    exact ⟨F.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.fst G H)), hF⟩
 
 noncomputable def coordChar {t : ℕ} (ζ : κ) (hζ : ζ ≠ 0) (i : Fin t) : Multiplicative (Fin t → ℤ) →* κ where
   toFun v := ζ ^ (Multiplicative.toAdd v i)
   map_one' := by simp
   map_mul' a b := by
     rw [toAdd_mul, Pi.add_apply, zpow_add₀ hζ]
-
-theorem hasEnoughChars_pi_int [Infinite κ] (t : ℕ) : HasEnoughChars κ (Fin t → ℤ) := by
-  classical
-  intro u hu
-  obtain ⟨i, hi⟩ : ∃ i, u i ≠ 0 := by
-    by_contra h
-    push Not at h
-    exact hu (funext h)
-
-  set n : ℕ := (u i).natAbs with hn
-  have hn0 : 0 < n := Int.natAbs_pos.mpr hi
-  obtain ⟨ζ, hζ⟩ := Infinite.exists_notMem_finset
-    ((Polynomial.X ^ n - Polynomial.C (1 : κ)).roots.toFinset ∪ {0})
-  simp only [Finset.mem_union, Multiset.mem_toFinset, Finset.mem_singleton, not_or] at hζ
-  obtain ⟨hζroot, hζ0⟩ := hζ
-  have hζn : ζ ^ n ≠ 1 := by
-    intro h1
-    apply hζroot
-    rw [Polynomial.mem_roots (Polynomial.X_pow_sub_C_ne_zero hn0 1)]
-    simp [h1]
-  refine ⟨coordChar ζ hζ0 i, ?_⟩
-  simp only [coordChar, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd]
-  rcases Int.natAbs_eq (u i) with h | h
-  · rw [h, ← hn, zpow_natCast]; exact hζn
-  · rw [h, ← hn, zpow_neg, zpow_natCast, Ne, inv_eq_one]; exact hζn
 
 end enough
 
@@ -144,78 +79,6 @@ theorem lift_finsuppTensorFinsupp' (Ψ : Multiplicative (G × G) →* κ) (a b :
   rw [MonoidHom.coe_comp, MonoidHom.coe_comp, Function.comp_apply, Function.comp_apply,
     AddMonoidHom.toMultiplicative_apply_apply, AddMonoidHom.toMultiplicative_apply_apply, toAdd_ofAdd, toAdd_ofAdd,
     AddMonoidHom.inl_apply, AddMonoidHom.inr_apply, ← map_mul, ← ofAdd_add, Prod.mk_add_mk, add_zero, zero_add]
-
-theorem exists_addMonoidHom_single_eq {G' : Type*} [AddCommGroup G'] (hsep : HasEnoughChars κ (G' × G'))
-    (E : AddMonoidAlgebra κ G →ₐ[κ] AddMonoidAlgebra κ G')
-    (hE : ∀ (F F' : Multiplicative G' →* κ) (g : G),
-      AddMonoidAlgebra.lift κ κ G' (F * F') (E (single g 1)) =
-        AddMonoidAlgebra.lift κ κ G' F (E (single g 1)) * AddMonoidAlgebra.lift κ κ G' F' (E (single g 1))) :
-    ∃ M : G →+ G', ∀ g : G, E (single g 1) = single (M g) 1 := by
-  classical
-  have key : ∀ g : G, ∃ v : G', E (single g 1) = single v 1 := by
-    intro g
-    set a : AddMonoidAlgebra κ G' := E (single g 1) with ha
-    let P : AddMonoidAlgebra κ (G' × G') := AddMonoidAlgebra.mapDomain (fun v ↦ (v, v)) a
-    let Q : AddMonoidAlgebra κ (G' × G') :=
-      AddMonoidAlgebra.ofCoeff (finsuppTensorFinsupp' κ G' G' (a.coeff ⊗ₜ[κ] a.coeff))
-    have hPQ : P = Q := by
-      refine sub_eq_zero.mp (eq_zero_of_forall_lift_eq_zero hsep _ fun Ψ ↦ ?_)
-      let F : Multiplicative G' →* κ := Ψ.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.inl G' G'))
-      let F' : Multiplicative G' →* κ := Ψ.comp (AddMonoidHom.toMultiplicative (AddMonoidHom.inr G' G'))
-      have h1 : AddMonoidAlgebra.lift κ κ (G' × G') Ψ P = AddMonoidAlgebra.lift κ κ G' (F * F') a := by
-        simp only [P, AddMonoidAlgebra.lift_apply, AddMonoidAlgebra.mapDomain, AddMonoidAlgebra.coeff_ofCoeff]
-        rw [Finsupp.sum_mapDomain_index (by simp) (by simp [add_mul])]
-        refine Finsupp.sum_congr fun v _ ↦ ?_
-        congr 1
-        simp only [F, F', MonoidHom.mul_apply, MonoidHom.coe_comp, Function.comp_apply,
-          AddMonoidHom.toMultiplicative_apply_apply, toAdd_ofAdd, AddMonoidHom.inl_apply,
-          AddMonoidHom.inr_apply, ← map_mul, ← ofAdd_add, Prod.mk_add_mk, add_zero, zero_add]
-      rw [map_sub, h1, hE]
-      exact sub_eq_zero.mpr (lift_finsuppTensorFinsupp' Ψ a a).symm
-
-    have hcoeff : ∀ v w : G', (if v = w then a v else 0) = a v * a w := by
-      intro v w
-      have := congrArg (fun x : AddMonoidAlgebra κ (G' × G') ↦ x (v, w)) hPQ
-      simp only [P, Q, AddMonoidAlgebra.mapDomain, AddMonoidAlgebra.coeff_ofCoeff,
-        finsuppTensorFinsupp'_apply_apply] at this
-      rw [← this]
-      split_ifs with hvw
-      · subst hvw
-        exact (Finsupp.mapDomain_apply (fun x y h ↦ (Prod.mk.inj h).1) a.coeff v).symm
-      · rw [Finsupp.mapDomain_notin_range]
-        rintro ⟨x, hx⟩
-        exact hvw ((Prod.mk.inj hx).1.symm.trans (Prod.mk.inj hx).2)
-
-    have ha0 : a ≠ 0 := by
-      have hu : IsUnit (single g (1 : κ) : AddMonoidAlgebra κ G) :=
-        IsUnit.of_mul_eq_one (single (-g) 1) (by
-          rw [AddMonoidAlgebra.single_mul_single, add_neg_cancel, mul_one]; rfl)
-      exact (hu.map E).ne_zero
-    obtain ⟨v₀, hv₀⟩ : ∃ v, a v ≠ 0 := by
-      by_contra h
-      push Not at h
-      exact ha0 (AddMonoidAlgebra.coeff_injective (Finsupp.ext h))
-    have hv₀1 : a v₀ = 1 := by
-      have h := hcoeff v₀ v₀
-      rw [if_pos rfl] at h
-      exact (mul_left_cancel₀ hv₀ (h.symm.trans (mul_one _).symm))
-    have hoth : ∀ w, w ≠ v₀ → a w = 0 := fun w hw ↦ by
-      have h := hcoeff v₀ w
-      rw [if_neg (Ne.symm hw)] at h
-      exact (mul_eq_zero.mp h.symm).resolve_left hv₀
-    refine ⟨v₀, AddMonoidAlgebra.coeff_injective (Finsupp.ext fun w ↦ ?_)⟩
-    by_cases hw : w = v₀
-    · subst hw; rw [AddMonoidAlgebra.coeff_single, Finsupp.single_eq_same]; exact hv₀1
-    · rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg (Ne.symm hw)]; exact hoth w hw
-  choose M hM using key
-  have hM_add : ∀ g h : G, M (g + h) = M g + M h := by
-    intro g h
-    have e1 : (single (g + h) (1 : κ) : AddMonoidAlgebra κ G) = single g 1 * single h 1 := by
-      rw [AddMonoidAlgebra.single_mul_single, mul_one]
-    have := hM (g + h)
-    rw [e1, map_mul, hM g, hM h, AddMonoidAlgebra.single_mul_single, mul_one] at this
-    exact (AddMonoidAlgebra.single_left_injective (one_ne_zero (α := κ)) this).symm
-  exact ⟨AddMonoidHom.mk' M hM_add, hM⟩
 
 section tors
 
@@ -425,43 +288,11 @@ theorem comp_one_eq_one {Y : Scheme.{0}} {g : Y ⟶ Spec (CommRingCat.of R)}
 
 variable {R' : Type} [CommRing R'] (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
 
-theorem fibreRestrictAlong_mul {Y : Scheme.{0}} {g : Y ⟶ Spec (CommRingCat.of R)}
-    (LY : RelativeGroupLaw R g) (LX : RelativeGroupLaw R f) (φ : SchemeHomOver g f)
-    (hφ : ∀ {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver s g),
-      NeronModelInfra.schemeHomOverComp (LY.mul s x y) φ =
-        LX.mul s (NeronModelInfra.schemeHomOverComp x φ) (NeronModelInfra.schemeHomOverComp y φ))
-    {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
-    (x y : SchemeHomOver s (RelativeGroupLaw.baseChangeStr ι g)) :
-    NeronModelInfra.schemeHomOverComp ((LY.baseChange ι).mul s x y) (fibreRestrictAlong ι f g φ) =
-      (LX.baseChange ι).mul s (NeronModelInfra.schemeHomOverComp x (fibreRestrictAlong ι f g φ))
-        (NeronModelInfra.schemeHomOverComp y (fibreRestrictAlong ι f g φ)) := by
-  apply (RelativeGroupLaw.baseChangePointEquiv ι s).injective
-  change RelativeGroupLaw.baseChangePointToBase ι _ = RelativeGroupLaw.baseChangePointToBase ι _
-  rw [RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong, RelativeGroupLaw.baseChangePointToBase_mul,
-    hφ, RelativeGroupLaw.baseChangePointToBase_mul, RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong,
-    RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong]
-
 end plumbing
 
 section torus
 
 variable (S : Type) [Field S] (t : ℕ)
-
-theorem exists_torusPt_eq (u : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) (torusStr S t)) :
-    ∃ χ : torusCoord S t →ₐ[S] S, torusPt S t χ = u := by
-  let r : CommRingCat.of (torusCoord S t) ⟶ CommRingCat.of S := Spec.preimage u.1
-  have hr : Spec.map r = u.1 := Spec.map_preimage _
-  have hcomp : r.hom.comp (algebraMap S (torusCoord S t)) = RingHom.id S := by
-    have h2 : Spec.map (CommRingCat.ofHom (algebraMap S (torusCoord S t)) ≫ r) = Spec.map (𝟙 _) := by
-      rw [Spec.map_comp, hr, Spec.map_id]; exact u.2
-    have := Spec.map_injective h2
-    exact congrArg CommRingCat.Hom.hom this
-  refine ⟨{ r.hom with commutes' := fun c ↦ ?_ }, ?_⟩
-  · exact congrFun (congrArg DFunLike.coe hcomp) c
-  · apply Subtype.ext
-    change Spec.map _ = u.1
-    rw [← hr]
-    rfl
 
 theorem torusPt_injective : Function.Injective (torusPt S t) := by
   intro χ χ' h

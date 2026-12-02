@@ -30,11 +30,6 @@ theorem map_comp_apply {B B' B'' : Type u} [CommRing B] [Algebra R B] [CommRing 
     F.map (hm (ψ'.comp ψ)) x = F.map (hm ψ') (F.map (hm ψ) x) := by
   rw [hm_comp, F.map_comp]; rfl
 
-theorem map_id_apply {B : Type u} [CommRing B] [Algebra R B] (x : F.obj (ob B)) :
-    F.map (hm (AlgHom.id R B)) x = x := by
-  have : hm (R := R) (AlgHom.id R B) = 𝟙 _ := by ext; rfl
-  rw [this, F.map_id]; rfl
-
 variable (e : ∀ (B : Type u) [CommRing B] [Algebra R B] (j : S₁ →ₐ[R] B),
       F.obj (Under.mk (CommRingCat.ofHom (algebraMap R B))) ≃
         {g : C₁ →ₐ[R] B // g.comp (IsScalarTower.toAlgHom R S₁ C₁) = j})
@@ -142,9 +137,6 @@ noncomputable def x₁ : F.obj (ob (R := R) (C₁ ⊗[R] S₁)) :=
 noncomputable def h₀ : C₁ →ₐ[R] C₁ ⊗[R] S₁ :=
   ((e (C₁ ⊗[R] S₁) (includeRight : S₁ →ₐ[R] C₁ ⊗[R] S₁)) (x₁ F S₁ C₁ e)).1
 
-theorem h₀_comp_ι : (h₀ F S₁ C₁ e).comp ι = includeRight :=
-  ((e (C₁ ⊗[R] S₁) (includeRight : S₁ →ₐ[R] C₁ ⊗[R] S₁)) (x₁ F S₁ C₁ e)).2
-
 include he in
 theorem e_x₁_left : ((e (C₁ ⊗[R] S₁) ((includeLeft : C₁ →ₐ[R] C₁ ⊗[R] S₁).comp ι)) (x₁ F S₁ C₁ e)).1 =
     includeLeft := by
@@ -210,8 +202,6 @@ theorem φ₀_comp_ψ₀ : (φ₀ F S₁ C₁ e).comp (ψ₀ F S₁ C₁ e) = Al
 
 noncomputable def φ (he : Natural F S₁ C₁ e) : C₁ ⊗[R] S₁ ≃ₐ[R] S₁ ⊗[R] C₁ :=
   AlgEquiv.ofAlgHom (φ₀ F S₁ C₁ e) (ψ₀ F S₁ C₁ e) (φ₀_comp_ψ₀ F S₁ C₁ e he) (ψ₀_comp_φ₀ F S₁ C₁ e he)
-
-theorem φ_toAlgHom (he : Natural F S₁ C₁ e) : (φ F S₁ C₁ e he).toAlgHom = φ₀ F S₁ C₁ e := rfl
 
 theorem lift_includeLeft_includeRight_comp {Y : Type u} [CommRing Y] [Algebra R Y] (f : C₁ →ₐ[R] Y) :
     Algebra.TensorProduct.lift (includeLeft : S₁ →ₐ[R] S₁ ⊗[R] Y) ((includeRight : Y →ₐ[R] S₁ ⊗[R] Y).comp f)

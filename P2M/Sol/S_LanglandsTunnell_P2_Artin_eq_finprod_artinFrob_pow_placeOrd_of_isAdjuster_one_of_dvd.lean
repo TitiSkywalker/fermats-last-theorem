@@ -22,20 +22,6 @@ variable (K : Type*) [Field K] [NumberField K]
 noncomputable abbrev pr (α : Kˣ) : (AdeleRing (𝓞 K) K)ˣ :=
   Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) α
 
-theorem pr_mul (α β : Kˣ) : pr K (α * β) = pr K α * pr K β := map_mul _ _ _
-
-theorem pr_inv (α : Kˣ) : pr K α⁻¹ = (pr K α)⁻¹ := map_inv _ _
-
-theorem pr_one : pr K 1 = 1 := map_one _
-
-theorem snd_pr (α : Kˣ) :
-    (((pr K α : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K)
-      = algebraMap K (FiniteAdeleRing (𝓞 K) K) (α : K) := rfl
-
-theorem projFin_apply (u : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
-    ((projFin K u : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v
-      = ((u : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v := rfl
-
 def adjOne (𝔣 : Ideal (𝓞 K)) : Subgroup (AdeleRing (𝓞 K) K)ˣ where
   carrier := {u | (∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ 𝔣 →
       Valued.v (((projFin K u : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v) = 1 ∧
@@ -60,13 +46,6 @@ def adjOne (𝔣 : Ideal (𝓞 K)) : Subgroup (AdeleRing (𝓞 K) K)ˣ where
 
 variable {K}
 
-theorem mem_adjOne_iff {𝔣 : Ideal (𝓞 K)} {u : (AdeleRing (𝓞 K) K)ˣ} :
-    u ∈ adjOne K 𝔣 ↔ (∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ 𝔣 →
-      Valued.v (((projFin K u : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v) = 1 ∧
-      Valued.v (((projFin K u : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) v - 1)
-        ≤ WithZero.exp (-((Associates.mk v.asIdeal).count (Associates.mk 𝔣).factors : ℤ))) ∧
-    ∀ τ : K →+* ℝ, archSign K τ u := Iff.rfl
-
 theorem isAdjuster_iff_mem_adjOne {𝔣 : Ideal (𝓞 K)} {u : (AdeleRing (𝓞 K) K)ˣ} {α : Kˣ} :
     IsAdjuster K 𝔣 u α ↔ u * (pr K α)⁻¹ ∈ adjOne K 𝔣 :=
   ⟨fun h => ⟨h.cong, h.sign⟩, fun h => ⟨h.1, h.2⟩⟩
@@ -74,22 +53,6 @@ theorem isAdjuster_iff_mem_adjOne {𝔣 : Ideal (𝓞 K)} {u : (AdeleRing (𝓞 
 theorem isAdjuster_one_iff_mem_adjOne {𝔣 : Ideal (𝓞 K)} {u : (AdeleRing (𝓞 K) K)ˣ} :
     IsAdjuster K 𝔣 u 1 ↔ u ∈ adjOne K 𝔣 := by
   rw [isAdjuster_iff_mem_adjOne, show pr K 1 = 1 from map_one _, inv_one, mul_one]
-
-theorem exp_neg_count_lt_one {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥) {v : HeightOneSpectrum (𝓞 K)}
-    (hv : v.asIdeal ∣ 𝔣) :
-    WithZero.exp (-((Associates.mk v.asIdeal).count (Associates.mk 𝔣).factors : ℤ)) < 1 := by
-  have hne : (Associates.mk v.asIdeal).count (Associates.mk 𝔣).factors ≠ 0 :=
-    (Associates.count_ne_zero_iff_dvd h𝔣 v.irreducible).mpr hv
-  rw [← WithZero.exp_zero, WithZero.exp_lt_exp]
-  omega
-
-theorem valued_eq_one_of_sub_one_le {𝔣 : Ideal (𝓞 K)} (h𝔣 : 𝔣 ≠ ⊥) {v : HeightOneSpectrum (𝓞 K)}
-    (hv : v.asIdeal ∣ 𝔣) {x : v.adicCompletion K}
-    (hx : Valued.v (x - 1) ≤ WithZero.exp (-((Associates.mk v.asIdeal).count (Associates.mk 𝔣).factors : ℤ))) :
-    Valued.v x = 1 := by
-  have hlt : Valued.v (x - 1) < 1 := lt_of_le_of_lt hx (exp_neg_count_lt_one h𝔣 hv)
-  have h := Valuation.map_one_add_of_lt (Valued.v) hlt
-  rwa [add_sub_cancel] at h
 
 end B1Aux
 

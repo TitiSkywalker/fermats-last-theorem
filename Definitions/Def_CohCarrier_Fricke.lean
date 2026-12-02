@@ -30,11 +30,6 @@ def frickeMat (A : SL(2, ℤ)) (h : (N : ℤ) ∣ A 1 0) : SL(2, ℤ) :=
 @[simp] theorem frickeMat_apply_11 (A : SL(2, ℤ)) (h : (N : ℤ) ∣ A 1 0) :
     (frickeMat N A h) 1 1 = A 0 0 := by simp [frickeMat]
 
-theorem N_dvd_frickeMat_10 (A : SL(2, ℤ)) (h : (N : ℤ) ∣ A 1 0) :
-    (N : ℤ) ∣ (frickeMat N A h) 1 0 := by
-  rw [frickeMat_apply_10]
-  exact (dvd_mul_right _ _).neg_right
-
 theorem frickeMat_mul (A B : SL(2, ℤ)) (hA : (N : ℤ) ∣ A 1 0) (hB : (N : ℤ) ∣ B 1 0)
     (hAB : (N : ℤ) ∣ (A * B) 1 0) :
     frickeMat N (A * B) hAB = frickeMat N A hA * frickeMat N B hB := by
@@ -151,9 +146,6 @@ def frickeH1 : H1 N H A →+ H1 N H A where
 @[simp] theorem frickeH1_apply (φ : H1 N H A) (γ : ↥(GammaH N H)) :
     frickeH1 N H A φ (Additive.ofMul γ) = φ (Additive.ofMul (frickeHom N H γ)) := rfl
 
-theorem frickeH1_eq_comp (φ : H1 N H A) :
-    frickeH1 N H A φ = φ.comp (MonoidHom.toAdditive (frickeHom N H)) := rfl
-
 theorem frickeH1_frickeH1 [NeZero N] (φ : H1 N H A) :
     frickeH1 N H A (frickeH1 N H A φ) = φ := by
   refine AddMonoidHom.ext fun x => ?_
@@ -168,9 +160,6 @@ def frickeH1L (R : Type*) [Semiring R] [Module R A] : H1 N H A →ₗ[R] H1 N H 
 
 @[simp] theorem frickeH1L_apply (R : Type*) [Semiring R] [Module R A] (φ : H1 N H A) :
     frickeH1L N H A R φ = frickeH1 N H A φ := rfl
-
-theorem comp_frickeH1 {B : Type*} [AddCommGroup B] (f : A →+ B) (φ : H1 N H A) :
-    f.comp (frickeH1 N H A φ) = frickeH1 N H B (f.comp φ) := rfl
 
 end FrickeH1
 

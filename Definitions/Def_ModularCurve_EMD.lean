@@ -13,10 +13,6 @@ section PairStab
 
 variable {N : ℕ} {L : Type*} [Field L] [DecidableEq L]
 
-noncomputable def pairStabCard (P : Gamma0Pair N L) : ℕ :=
-  Nat.card {γ : VariableChange L // γ • P.toCurve = P.toCurve ∧
-    ∃ k : ℕ, k.Coprime N ∧ HEq P.gen (k • Point.vcInvFun γ P.toCurve.toAffine P.gen)}
-
 end PairStab
 
 def Emb (N : ℕ) [NeZero N] (j₀ : AlgebraicClosure ℚ) : Type :=

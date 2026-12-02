@@ -45,10 +45,6 @@ theorem tateComm_mem_range (pA φ ψ : V →ₗ[K] V) (x : V) :
     tateComm pA φ ψ x ∈ LinearMap.range pA :=
   sub_mem (LinearMap.mem_range_self pA _) (LinearMap.mem_range_self pA _)
 
-theorem tateComm_antisymm (pA φ ψ : V →ₗ[K] V) :
-    tateComm pA φ ψ = - tateComm pA ψ φ := by
-  unfold tateComm; rw [neg_sub]
-
 def tateCommRestrict (pA φ ψ : V →ₗ[K] V) :
     LinearMap.range pA →ₗ[K] LinearMap.range pA :=
   (tateComm pA φ ψ).restrict (fun x _ => tateComm_mem_range pA φ ψ x)
@@ -207,24 +203,6 @@ variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 variable (E : Type*) [Field E] [Algebra K E] [Algebra E F] [IsScalarTower K E F]
 variable [HasCanonicalLocalResidueKStar K E] [HasCanonicalLocalResidueKStar K F]
 variable [Algebra.IsIntegral E F]
-
-def KwHgfV352R3MPGKPowBasisLocal : Prop :=
-  ∀ [HasPrincipalDivisors K E] [HasPrincipalDivisors K F] [∀ w : Place K F, w.FiniteResidue]
-    [FiniteDimensional E F]
-    {ωE : Ω[E⁄K]} (_ : ωE ≠ 0) (_ : kaehlerPullback K F E ωE ≠ 0)
-    (v : Place K E) (w : Place K F) (hw : w ∈ v.fiber F)
-    (_ : ∀ w'' ∈ v.fiber F,
-      w''.differentialCoeff (kaehlerPullback K F E ωE) ∈ w''.toValuationSubring)
-    (θ : F) (_ : ∀ w' ∈ v.fiber F, θ ∈ w'.toValuationSubring)
-    (π : F) (_ : π ≠ 0) (_ : w.ord π = 1)
-    (_ : ∀ w' ∈ v.fiber F, w' ≠ w → w'.ord π = 0)
-    (j : ℕ) (_ : j < Module.finrank K w.ResidueField) (k : ℕ),
-    kaehlerResidueTerm (kaehlerPullback K F E ωE)
-        (diagonalHom K F (θ ^ j * (π ^ (k + 1))⁻¹)) w
-      = Algebra.trace K v.ResidueField
-          (kwHgfV352_localResidueCompletion v
-            (kwHgfV352_completionTraceAt v w hw (θ ^ j * (π ^ (k + 1))⁻¹)
-              * algebraMap E v.adicCompletion (v.differentialCoeff ωE)))
 
 end MPGKPowBasisLocalMint
 

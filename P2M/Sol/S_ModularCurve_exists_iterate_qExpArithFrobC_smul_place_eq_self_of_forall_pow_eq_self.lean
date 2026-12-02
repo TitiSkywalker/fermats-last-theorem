@@ -29,31 +29,6 @@ namespace PlacePeriodic
 
 variable {K : Type} [Field K]
 
-noncomputable def formEmb {k : Type*} [Field k] (ι₀ : k →+* K) (Γ : Subgroup SL(2, ℤ)) :
-    ↥(qExpFunctionFieldC k Γ) →+* ↥(qExpFunctionFieldC K Γ) :=
-  letI := ι₀.toAlgebra
-  have hmem : ∀ x : ↥(qExpFunctionFieldC k Γ), coeffMap (algebraMap k K) (x : LaurentSeries k) ∈ qExpFunctionFieldC K Γ := by
-    intro x
-    rw [ModularCurve.qExpFunctionFieldC_eq_adjoin_image_coeffMap_qExpFunctionFieldC k K Γ]
-    exact IntermediateField.subset_adjoin K _ ⟨x, x.2, rfl⟩
-  { toFun := fun x => ⟨coeffMap (algebraMap k K) (x : LaurentSeries k), hmem x⟩
-    map_one' := Subtype.ext (by simp)
-    map_mul' := fun x y => Subtype.ext (by simp)
-    map_zero' := Subtype.ext (by simp)
-    map_add' := fun x y => Subtype.ext (by simp) }
-
-theorem coe_formEmb {k : Type*} [Field k] (ι₀ : k →+* K) (Γ : Subgroup SL(2, ℤ)) (x : ↥(qExpFunctionFieldC k Γ)) :
-    (formEmb ι₀ Γ x : LaurentSeries K) = coeffMap ι₀ (x : LaurentSeries k) := rfl
-
-theorem smul_formEmb_of_forall_apply_eq {k : Type*} [Field k] (ι₀ : k →+* K) (Γ : Subgroup SL(2, ℤ))
-    (g : SemilinearAut K ↥(qExpFunctionFieldC K Γ)) (τ : K →+* K)
-    (hg : ∀ y : ↥(qExpFunctionFieldC K Γ), ((g • y : ↥(qExpFunctionFieldC K Γ)) : LaurentSeries K) = coeffMap τ (y : LaurentSeries K))
-    (hτ : ∀ a : k, τ (ι₀ a) = ι₀ a) (x : ↥(qExpFunctionFieldC k Γ)) :
-    g • formEmb ι₀ Γ x = formEmb ι₀ Γ x := by
-  apply Subtype.ext
-  rw [hg, coe_formEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (RingHom.ext hτ) _
-
 theorem smul_eq_of_forall_apply_eq {k : Type*} [Field k] (ι₀ : k →+* K) (Γ : Subgroup SL(2, ℤ))
     (ι : ↥(qExpFunctionFieldC k Γ) →+* ↥(qExpFunctionFieldC K Γ))
     (hι : ∀ x : ↥(qExpFunctionFieldC k Γ), (ι x : LaurentSeries K) = coeffMap ι₀ (x : LaurentSeries k))

@@ -342,11 +342,6 @@ theorem restrictNormalHom_restrictScalars [Normal E F] (m : F' ≃ₐ[F] F') :
 
 omit [NumberField F] [NumberField F'] in
 
-theorem restrictScalars_smul_place (m : F' ≃ₐ[F] F') (W : HeightOneSpectrum (𝓞 F')) :
-    (AlgEquiv.restrictScalars E m) • W = m • W := rfl
-
-omit [NumberField F] [NumberField F'] in
-
 theorem smul_algebraMap_ringOfIntegers [Normal E F] (σ : F' ≃ₐ[E] F') (x : 𝓞 F) :
     σ • (algebraMap (𝓞 F) (𝓞 F') x) = algebraMap (𝓞 F) (𝓞 F') ((AlgEquiv.restrictNormalHom F σ) • x) := by
   apply Subtype.ext

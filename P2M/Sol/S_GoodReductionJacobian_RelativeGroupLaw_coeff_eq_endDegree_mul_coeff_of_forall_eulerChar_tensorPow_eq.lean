@@ -75,10 +75,6 @@ theorem eulerChar_ofModules_congr {V : Scheme.{u}} {π π' : V ⟶ Spec (.of R)}
     (K : V.OrderedAffineCover) : (ofModules π X).eulerChar K = (ofModules π' X).eulerChar K := by
   subst h; rfl
 
-theorem isQuasicoherent_ofModules_congr {V : Scheme.{u}} {π π' : V ⟶ Spec (.of R)} (h : π = π') (X : V.Modules)
-    (hq : (ofModules π' X).IsQuasicoherent) : (ofModules π X).IsQuasicoherent := by
-  subst h; exact hq
-
 end Chi
 
 section PushUnit

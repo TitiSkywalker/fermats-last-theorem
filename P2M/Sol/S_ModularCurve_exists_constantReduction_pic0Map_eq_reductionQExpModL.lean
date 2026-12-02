@@ -90,9 +90,6 @@ def IsInt (f : LaurentSeries L) : Prop :=
 
 variable {A}
 
-theorem ϖ_ne_zero_ne_zero {y : LaurentSeries A} (hy : ϖ A y ≠ 0) : y ≠ 0 := by
-  rintro rfl; exact hy (map_zero _)
-
 theorem IsInt.zero : IsInt A (0 : LaurentSeries L) := ⟨0, 1, by simp, by simp⟩
 
 theorem IsInt.one : IsInt A (1 : LaurentSeries L) := ⟨1, 1, by simp, by simp⟩
@@ -188,8 +185,6 @@ def LamSub (κ : ℤ) : AddSubgroup (PowerSeries ℤ) where
   zero_mem' := zero_mem_Lam Γ κ
   add_mem' := fun hp hp' => add_mem_Lam hT hp hp'
   neg_mem' := fun hp => neg_mem_Lam hT hp
-
-theorem coe_LamSub (κ : ℤ) : (LamSub hT κ : Set (PowerSeries ℤ)) = Lam Γ κ := rfl
 
 omit hT in
 
@@ -594,10 +589,6 @@ theorem resHom_eq_zero_iff (f : gaussRing A hT) :
     have hf0' : (f : FF) ≠ 0 := fun h' => hf0 (by rw [h']; rfl)
     exact ⟨⟨f, ⟨(f : FF)⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hf0'),
       Subtype.ext (inv_mul_cancel₀ hf0')⟩, rfl⟩
-
-theorem ker_resHom : RingHom.ker (resHom A hT) = IsLocalRing.maximalIdeal (gaussRing A hT) := by
-  ext f
-  rw [RingHom.mem_ker, resHom_eq_zero_iff]
 
 theorem coe_algebraMap (c : L) :
     ((algebraMap L FF c : FF) : LaurentSeries L) = algebraMap L (LaurentSeries L) c := rfl

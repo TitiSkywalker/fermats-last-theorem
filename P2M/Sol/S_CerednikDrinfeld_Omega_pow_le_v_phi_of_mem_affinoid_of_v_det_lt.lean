@@ -82,9 +82,6 @@ theorem fin_two_cases (i : Fin 2) : i = 0 ∨ i = 1 := by fin_cases i <;> simp
 def Phi (z b : K) (g : Matrix (Fin 2) (Fin 2) K₀) : K :=
   z * (ι (g 1 0) * b + ι (g 1 1)) - (ι (g 0 0) * b + ι (g 0 1))
 
-theorem Phi_add (z b : K) (g h : Matrix (Fin 2) (Fin 2) K₀) : Phi z b (g + h) = Phi z b g + Phi z b h := by
-  simp only [Phi, Matrix.add_apply, map_add]; ring
-
 theorem Phi_sub (z b : K) (g h : Matrix (Fin 2) (Fin 2) K₀) : Phi z b (g - h) = Phi z b g - Phi z b h := by
   simp only [Phi, Matrix.sub_apply, map_sub]; ring
 

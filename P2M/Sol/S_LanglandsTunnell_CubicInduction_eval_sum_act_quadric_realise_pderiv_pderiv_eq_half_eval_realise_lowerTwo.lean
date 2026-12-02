@@ -55,9 +55,6 @@ theorem lt12 : (1 : Fin 3) < 2 := by decide
 theorem nlt10 : ¬ (1 : Fin 3) < 0 := by decide
 theorem nlt20 : ¬ (2 : Fin 3) < 0 := by decide
 theorem nlt21 : ¬ (2 : Fin 3) < 1 := by decide
-theorem nlt00 : ¬ (0 : Fin 3) < 0 := by decide
-theorem nlt11 : ¬ (1 : Fin 3) < 1 := by decide
-theorem nlt22 : ¬ (2 : Fin 3) < 2 := by decide
 theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> decide
 
 theorem rho0 : (![1, 0, -1] : Fin 3 → ℂ) 0 = 1 := rfl

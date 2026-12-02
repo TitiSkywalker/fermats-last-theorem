@@ -34,15 +34,6 @@ theorem exists_hasNewvectorConductor_le_factorization_impl (φ : AutomorphicForm
   · by_contra hmb
     exact Nat.find_min hne hm hmb
 
-theorem hasNewvectorConductor_zero_of_not_dvd_impl (φ : AutomorphicForm.AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
-    (hφ : φ ≠ 0) {N : ℕ} (hN : N ≠ 0)
-    (hlev : ∀ g ∈ AdelicLevel.finiteLevelOne (𝓞 ℚ) ℚ (AdelicDock.ratLevel N), ∀ x, φ (x * AdelicDock.finEmbed (𝓞 ℚ) ℚ g) = φ x)
-    (p : ℕ) [Fact p.Prime] (hp : ¬ p ∣ N) :
-    LocalNewvector.HasNewvectorConductor p (LocalNewvector.AdelicSpan φ) 0 := by
-  obtain ⟨c, hc, h⟩ := exists_hasNewvectorConductor_le_factorization_impl φ hφ hN hlev p
-  rw [Nat.factorization_eq_zero_of_not_dvd hp, Nat.le_zero] at hc
-  exact hc ▸ h
-
 end P63DockRows
 
 theorem solution

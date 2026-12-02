@@ -98,11 +98,6 @@ section DVR
 
 variable {W : Type*} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
 
-theorem one_le_addVal_of_eq_mul {ϖ : W} (hϖ : Irreducible ϖ) {c z : W} (h : c = ϖ * z) :
-    1 ≤ IsDiscreteValuationRing.addVal W c := by
-  rw [h, IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_uniformizer hϖ]
-  exact le_self_add
-
 theorem addVal_eq_zero_of_isUnit {ϖ : W} (hϖ : Irreducible ϖ) {c : W} (hc : IsUnit c) :
     IsDiscreteValuationRing.addVal W c = 0 := by
   obtain ⟨u, rfl⟩ := hc
@@ -147,19 +142,6 @@ theorem gaussOrder_fst_end_eq_zero {ϖ : W} (hϖ : Irreducible ϖ) (e : ℕ) (he
   refine le_trans (repGaussOrder_le _ _ _ F (Finsupp.single 1 n)) ?_
   have hw : annulusWeight e e (Finsupp.single (1 : Fin 2) n) = 0 := by simp [annulusWeight]
   rw [hw, addVal_coeff_axis_eq_zero hϖ e he 1 0 (by decide) F G hγ n (by rw [hF]; exact hxγ)]
-  simp
-
-theorem gaussOrder_snd_end_eq_zero {ϖ : W} (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (x γ : UVCrossingModel W (ϖ ^ e)) (hγ : IsUnit γ) (m : ℕ)
-    (hxγ : x - γ * U (ϖ ^ e) ^ m ∈ Ideal.span {const (ϖ ^ e) ϖ, V (ϖ ^ e)}) :
-    gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e 0 x = 0 := by
-  obtain ⟨G, rfl⟩ := mk_surjective (ϖ ^ e) γ
-  refine le_antisymm ?_ zero_le
-  rw [gaussOrder_le_iff]
-  intro F hF
-  refine le_trans (repGaussOrder_le _ _ _ F (Finsupp.single 0 m)) ?_
-  have hw : annulusWeight e 0 (Finsupp.single (0 : Fin 2) m) = 0 := by simp [annulusWeight]
-  rw [hw, addVal_coeff_axis_eq_zero hϖ e he 0 1 (by decide) F G hγ m (by rw [hF]; exact hxγ)]
   simp
 
 theorem gaussOrder_const [IsAdicComplete (maximalIdeal W) W] (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
@@ -214,14 +196,6 @@ theorem model_fst [IsAdicComplete (maximalIdeal W) W] {ϖ : W} (hϖ : Irreducibl
       d + gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e e Z := by
   rw [gaussOrder_mul ϖ hϖ e e he le_rfl, gaussOrder_mul ϖ hϖ e e he le_rfl,
     gaussOrder_const_pow ϖ hϖ e he e le_rfl d, gaussOrder_fst_end_eq_zero hϖ e he Y γ hγ n hY, add_zero]
-
-theorem model_snd [IsAdicComplete (maximalIdeal W) W] {ϖ : W} (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
-    (Y Z : UVCrossingModel W (ϖ ^ e)) (d : ℕ) (γ : UVCrossingModel W (ϖ ^ e)) (hγ : IsUnit γ) (m : ℕ)
-    (hY : Y - γ * U (ϖ ^ e) ^ m ∈ Ideal.span {const (ϖ ^ e) ϖ, V (ϖ ^ e)}) :
-    gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e 0 (const (ϖ ^ e) ϖ ^ d * Y * Z) =
-      d + gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e 0 Z := by
-  rw [gaussOrder_mul ϖ hϖ e 0 he (Nat.zero_le _), gaussOrder_mul ϖ hϖ e 0 he (Nat.zero_le _),
-    gaussOrder_const_pow ϖ hϖ e he 0 (Nat.zero_le _) d, gaussOrder_snd_end_eq_zero hϖ e he Y γ hγ m hY, add_zero]
 
 end DVR
 

@@ -53,11 +53,6 @@ theorem mem_ordIdeal_zero (a : MvPowerSeries τ R) : a ∈ ordIdeal τ R 0 := by
   rw [mem_ordIdeal_iff, Nat.cast_zero]
   exact bot_le
 
-theorem mem_ordIdeal_one_iff {a : MvPowerSeries τ R} :
-    a ∈ ordIdeal τ R 1 ↔ a.constantCoeff = 0 := by
-  rw [mem_ordIdeal_iff, Nat.cast_one]
-  exact one_le_order_iff_constCoeff_eq_zero
-
 theorem mul_mem_ordIdeal_add {m n : ℕ} {a b : MvPowerSeries τ R} (ha : a ∈ ordIdeal τ R m)
     (hb : b ∈ ordIdeal τ R n) : a * b ∈ ordIdeal τ R (m + n) := by
   rw [mem_ordIdeal_iff, Nat.cast_add]
@@ -130,50 +125,6 @@ theorem inI_iff_wmap_eq_zero {n : ℕ} {x : WittLaw.seriesPoint p R τ} :
     InI n x ↔ wmap p τ R n (x : WittVector p (MvPowerSeries τ R)) = 0 :=
   wmap_eq_zero_iff.symm
 
-theorem InI.mono {m n : ℕ} (h : m ≤ n) {x : WittLaw.seriesPoint p R τ} (hx : InI n x) : InI m x :=
-  fun k => ordIdeal_antitone h (hx k)
-
-theorem inI_one (x : WittLaw.seriesPoint p R τ) : InI 1 x :=
-  fun k => mem_ordIdeal_one_iff.mpr (WittLaw.constantCoeff_coeff x k)
-
-theorem InI.zero (n : ℕ) : InI n (0 : WittLaw.seriesPoint p R τ) := fun k => by
-  rw [ZeroMemClass.coe_zero, WittVector.zero_coeff]
-  exact zero_mem _
-
-theorem pairSeries_mem {n : ℕ} {a b : ℕ → MvPowerSeries τ R} (ha : ∀ m, a m ∈ ordIdeal τ R n)
-    (hb : ∀ m, b m ∈ ordIdeal τ R n) : ∀ s, WittLaw.pairSeries a b s ∈ ordIdeal τ R n :=
-  fun ⟨i, m⟩ => Fin.cases (ha m) (fun _ => hb m) i
-
-theorem InI.add {n : ℕ} {x y : WittLaw.seriesPoint p R τ} (hx : InI n x) (hy : InI n y) :
-    InI n (x + y) := fun k => by
-  rw [WittLaw.coe_add_coeff]
-  exact subst_mem_ordIdeal (WittLaw.hasSubst_pairSeries (WittLaw.hasSubst_coeff x)
-    (WittLaw.hasSubst_coeff y)) (pairSeries_mem hx hy) (WittLaw.constantCoeff_addFam p R k)
-
-theorem InI.wittSMulPt {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) (w : WittVector p R) :
-    InI n (WittLaw.wittSMulPt w x) := fun k => by
-  rw [WittLaw.coeff_wittSMulPt]
-  exact subst_mem_ordIdeal (WittLaw.hasSubst_coeff x) hx (WittLaw.constantCoeff_mulFam w k)
-
-theorem InI.teichPt {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) (c : R) :
-    InI n (WittLaw.teichPt c x) :=
-  hx.wittSMulPt _
-
-theorem InI.sum {n : ℕ} {ι : Type*} (s : Finset ι) {x : ι → WittLaw.seriesPoint p R τ}
-    (hx : ∀ i ∈ s, InI n (x i)) : InI n (∑ i ∈ s, x i) :=
-  Finset.sum_induction _ (InI n) (fun _ _ ha hb => ha.add hb) (InI.zero n) hx
-
-theorem InI.frobIntPt {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) :
-    InI n (WittLaw.frobIntPt x) := fun k => by
-  rw [WittLaw.coeff_frobIntPt]
-  exact subst_mem_ordIdeal (WittLaw.hasSubst_coeff x) hx (WittLaw.constantCoeff_frobPolyFam (p := p) (R := R) k)
-
-theorem InI.frobIntPt_iterate {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) (m : ℕ) :
-    InI n ((⇑(WittLaw.frobIntPt (p := p) (R := R) (τ := τ)))^[m] x) := by
-  induction m with
-  | zero => exact hx
-  | succ m ih => rw [Function.iterate_succ_apply']; exact ih.frobIntPt
-
 end Witt
 
 section SeriesPoint
@@ -184,10 +135,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R] {d d' : ℕ} {Φ
   {Φ' : MvFormalGroup d' R} {τ : Type*}
 
 def PInI (n : ℕ) (a : SeriesPoint Φ τ) : Prop := ∀ j, a.val j ∈ ordIdeal τ R n
-
-omit hp in
-theorem PInI.mono {m n : ℕ} (h : m ≤ n) {a : SeriesPoint Φ τ} (ha : PInI n a) : PInI m a :=
-  fun j => ordIdeal_antitone h (ha j)
 
 omit hp in
 theorem PInI.zero (n : ℕ) : PInI n (0 : SeriesPoint Φ τ) := fun j => by
@@ -206,38 +153,9 @@ theorem PInI.add {n : ℕ} {a b : SeriesPoint Φ τ} (ha : PInI n a) (hb : PInI 
     (elim_mem ha hb) (Φ.constantCoeff_eq_zero j)
 
 omit hp in
-
-theorem val_neg_eq_subst_invSeries (a : SeriesPoint Φ τ) (i : Fin d) :
-    (-a).val i = subst a.val (invSeries Φ i) := by
-  have h := subst_negSeries Φ (a := fun j : Fin d => (X j : MvPowerSeries (Fin d) R))
-    (fun j => constantCoeff_X j) a.constantCoeff_eq_zero
-  have hX : (fun i => subst a.val (X i : MvPowerSeries (Fin d) R)) = a.val :=
-    funext fun i => subst_X a.hasSubst_val i
-  rw [hX] at h
-  rw [SeriesPoint.val_neg, ← h]
-  rfl
-
-omit hp in
-theorem PInI.neg {n : ℕ} {a : SeriesPoint Φ τ} (ha : PInI n a) : PInI n (-a) := fun j => by
-  rw [val_neg_eq_subst_invSeries]
-  exact subst_mem_ordIdeal a.hasSubst_val ha (constantCoeff_invSeries Φ j)
-
-omit hp in
-theorem PInI.sub [Φ.IsComm] {n : ℕ} {a b : SeriesPoint Φ τ} (ha : PInI n a) (hb : PInI n b) :
-    PInI n (a - b) := by
-  rw [sub_eq_add_neg]
-  exact ha.add hb.neg
-
-omit hp in
 theorem PInI.sum [Φ.IsComm] {n : ℕ} {ι : Type*} (s : Finset ι) {a : ι → SeriesPoint Φ τ}
     (ha : ∀ i ∈ s, PInI n (a i)) : PInI n (∑ i ∈ s, a i) :=
   Finset.sum_induction _ (PInI n) (fun _ _ hx hy => hx.add hy) (PInI.zero n) ha
-
-omit hp in
-
-theorem PInI.mapPt [Φ.IsComm] [Φ'.IsComm] (φ : Φ.Hom Φ') {n : ℕ} {a : SeriesPoint Φ τ}
-    (ha : PInI n a) : PInI n (SeriesPoint.mapPt φ a) :=
-  fun i => subst_mem_ordIdeal a.hasSubst_val ha (φ.constantCoeff_eq_zero i)
 
 theorem PInI.evalPt [Φ.IsComm] {n : ℕ} (g : CartierModule p Φ) {w : WittLaw.seriesPoint p R τ}
     (hw : InI n w) : PInI n (evalPt g w) :=
@@ -265,17 +183,6 @@ theorem iterate_map_sum {M : Type*} [AddCommMonoid M] (g : M →+ M) (m : ℕ) {
   | succ m ih =>
     rw [Function.iterate_succ_apply, map_sum, ih]
     rfl
-
-theorem iterate_map_add {M : Type*} [AddCommMonoid M] (g : M →+ M) (m : ℕ) (x y : M) :
-    (⇑g)^[m] (x + y) = (⇑g)^[m] x + (⇑g)^[m] y := by
-  induction m generalizing x y with
-  | zero => rfl
-  | succ m ih => rw [Function.iterate_succ_apply, map_add, ih]; rfl
-
-theorem semiconj_iterate {M M' : Type*} [AddCommMonoid M] [AddCommMonoid M'] (θ : M →+ M')
-    (g : M →+ M) (g' : M' →+ M') (h : ∀ x, θ (g x) = g' (θ x)) (m : ℕ) (x : M) :
-    θ ((⇑g)^[m] x) = (⇑g')^[m] (θ x) :=
-  Function.Semiconj.iterate_right (f := θ) (ga := g) (gb := g') h m x
 
 variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [CommRing R] {d : ℕ}
 

@@ -48,9 +48,6 @@ variable (F : Type) [Field F] [NumberField F]
 
 def sph (s : ℂ) (g : AdelicGL2 (𝓞 F) F) : ℂ := ((adelicHeight F g : ℝ) : ℂ) ^ (s + 1 / 2)
 
-theorem sph_apply (s : ℂ) (g : AdelicGL2 (𝓞 F) F) :
-    sph F s g = ((adelicHeight F g : ℝ) : ℂ) ^ (s + 1 / 2) := rfl
-
 theorem sph_mul_of_mem (s : ℂ) (g k : AdelicGL2 (𝓞 F) F) (hk : k ∈ adelicMaximalCompact F) :
     sph F s (g * k) = sph F s g := by
   simp only [sph, NumberField.AdelicHeight.adelicHeight_mul_of_mem_adelicMaximalCompact F g k hk]

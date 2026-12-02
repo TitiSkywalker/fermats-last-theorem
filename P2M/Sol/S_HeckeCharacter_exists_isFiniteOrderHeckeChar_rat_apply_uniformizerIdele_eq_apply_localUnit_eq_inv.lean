@@ -47,9 +47,6 @@ theorem apply_uniformizerIdele (χ : DirichletCharacter ℂ (q ^ b)) (ℓ : ℕ)
 def unitAtQ (u : ℤ_[q]ˣ) : ((padicPlace q).adicCompletion ℚ)ˣ :=
   Units.map (padicRingEquiv q).toMonoidHom (Units.map PadicInt.Coe.ringHom.toMonoidHom u)
 
-theorem coe_unitAtQ (u : ℤ_[q]ˣ) :
-    (unitAtQ q u : (padicPlace q).adicCompletion ℚ) = padicRingEquiv q ((u : ℤ_[q]) : ℚ_[q]) := rfl
-
 theorem norm_coe_units (u : ℤ_[q]ˣ) : ‖((u : ℤ_[q]) : ℚ_[q])‖ = 1 := by
   rw [← PadicInt.norm_def]
   exact PadicInt.isUnit_iff.mp u.isUnit
@@ -66,9 +63,6 @@ theorem valued_unitAtQ (u : ℤ_[q]ˣ) : Valued.v (unitAtQ q u : (padicPlace q).
 
 def unitIdeleQ (u : ℤ_[q]ˣ) : (𝔸ℚ)ˣ :=
   Units.map (finIncl (𝓞 ℚ) ℚ) (localUnit (𝓞 ℚ) ℚ (padicPlace q) (unitAtQ q u))
-
-theorem ρ_unitIdeleQ (u : ℤ_[q]ˣ) : ρ (unitIdeleQ q u) = 1 :=
-  ρ_finIncl_localUnit_of_valued_one _ _ (valued_unitAtQ q u)
 
 theorem unitIntAt_unitIdeleQ (u : ℤ_[q]ˣ) :
     unitIntAt (padicPlace q) (unitIdeleQ q u) = PadicInt.adicCompletionIntegersEquiv (𝓞 ℚ) ⟨q, hq.out⟩ (u : ℤ_[q]) := by

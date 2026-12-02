@@ -176,9 +176,6 @@ def finUpperFactor (x : GL (Fin 2) K) : ℝ :=
 theorem finLowerFactor_pos (x : GL (Fin 2) K) : 0 < finLowerFactor x :=
   div_pos (norm_pos_iff.mpr (Matrix.isUnits_det_units x).ne_zero) (pow_pos (entryMax_pos x) 2)
 
-theorem finUpperFactor_nonneg (x : GL (Fin 2) K) : 0 ≤ finUpperFactor x :=
-  mul_nonneg (pow_nonneg (entryMax_nonneg _) 2) (norm_nonneg _)
-
 variable [IsUltrametricDist K]
 
 theorem rowMaxNorm_mul_le (g x : Matrix (Fin 2) (Fin 2) K) :

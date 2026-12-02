@@ -48,14 +48,3 @@ theorem sigmaCentralizer_id (δ : G) :
   rw [mem_sigmaCentralizer_iff, Subgroup.mem_centralizer_singleton_iff, MonoidHom.id_apply,
     mul_inv_eq_iff_eq_mul]
 
-theorem sigmaCentralizer_one_eq_bot (δ : G) :
-    sigmaCentralizer (1 : G →* G) δ = ⊥ := by
-  ext t
-  rw [mem_sigmaCentralizer_iff, Subgroup.mem_bot]
-  constructor
-  · intro h
-    have h1 : t * δ = δ := by
-      simpa using h
-    exact mul_right_cancel (by rw [one_mul]; exact h1)
-  · rintro rfl
-    simp

@@ -193,10 +193,6 @@ theorem frobeniusDivPushforwardModL_single (w : Place K (modularFunctionFieldFul
         (n * w.inertiaDegAlong (frobeniusModL K N ℓ) (frobeniusModL_isIntegral K N ℓ)) :=
   Divisor.pushforwardAlong_single (frobeniusModL K N ℓ) (frobeniusModL_isIntegral K N ℓ) w n
 
-theorem degree_frobeniusDivPushforwardModL (D : Divisor K (modularFunctionFieldFullC K N)) :
-    Divisor.degree (frobeniusDivPushforwardModL K N ℓ D) = Divisor.degree D :=
-  Divisor.degree_pushforwardAlong (frobeniusModL K N ℓ) (frobeniusModL_isIntegral K N ℓ) D
-
 end PlacesDivisors
 
 section Jacobian
@@ -254,13 +250,6 @@ def frobeniusPic0PushforwardModL (hfin : FiniteAlong K (frobeniusModL K N ℓ))
     exact Divisor.isPrincipal_pushforwardAlong (frobeniusModL K N ℓ) (frobeniusModL_isIntegral K N ℓ)
       hfin hN hD)
 
-theorem frobeniusPic0PushforwardModL_mk (hfin : FiniteAlong K (frobeniusModL K N ℓ))
-    (hN : NormFormulaAlong K (frobeniusModL K N ℓ) hfin)
-    (D : Divisor.degZero (K := K) (F := modularFunctionFieldFullC K N)) :
-    frobeniusPic0PushforwardModL K N ℓ hfin hN (Pic0.mk D) =
-      Pic0.mk (frobeniusDegZeroPushforwardModL K N ℓ D) :=
-  rfl
-
 def frobeniusPic0PullbackModL [HasPrincipalDivisors K (modularFunctionFieldFullC K N)]
     (hFI : FundamentalIdentityAlong K (frobeniusModL K N ℓ) (frobeniusModL_isIntegral K N ℓ)) :
     JZeroC K N →+ JZeroC K N :=
@@ -268,13 +257,6 @@ def frobeniusPic0PullbackModL [HasPrincipalDivisors K (modularFunctionFieldFullC
     rintro ⟨D, hD0⟩ hD
     simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
     exact Divisor.isPrincipal_pullbackAlong (frobeniusModL K N ℓ) (frobeniusModL_isIntegral K N ℓ) hD)
-
-theorem frobeniusPic0PullbackModL_mk [HasPrincipalDivisors K (modularFunctionFieldFullC K N)]
-    (hFI : FundamentalIdentityAlong K (frobeniusModL K N ℓ) (frobeniusModL_isIntegral K N ℓ))
-    (D : Divisor.degZero (K := K) (F := modularFunctionFieldFullC K N)) :
-    frobeniusPic0PullbackModL K N ℓ hFI (Pic0.mk D) =
-      Pic0.mk (frobeniusDegZeroPullbackModL K N ℓ hFI D) :=
-  rfl
 
 open Classical in
 
@@ -309,10 +291,6 @@ theorem frobeniusPushforwardModL_mk [HasPrincipalDivisors K (modularFunctionFiel
     frobeniusPushforwardModL K N ℓ (Pic0.mk D) = Pic0.mk (frobeniusDegZeroPushforwardModL K N ℓ D) := by
   rw [frobeniusPushforwardModL_eq hfin hFI hN]
   rfl
-
-theorem frobeniusPushforwardModL_of_not (h : ¬ FrobeniusInputsModL K N ℓ) :
-    frobeniusPushforwardModL K N ℓ = 0 := by
-  rw [frobeniusPushforwardModL, dif_neg h]
 
 theorem frobeniusPullbackModL_eq [HasPrincipalDivisors K (modularFunctionFieldFullC K N)]
     (hfin : FiniteAlong K (frobeniusModL K N ℓ))

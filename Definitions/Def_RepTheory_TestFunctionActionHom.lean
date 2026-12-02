@@ -30,20 +30,6 @@ section Indicator
 
 variable {G : Type} [Group G]
 
-theorem indicator_mul_left (K : Subgroup G) (c : ℂ) {k : G} (hk : k ∈ K) (g : G) :
-    (K : Set G).indicator (fun _ => c) (k * g) = (K : Set G).indicator (fun _ => c) g := by
-  by_cases hg : g ∈ K
-  · rw [indicator_of_mem (K.mul_mem hk hg), indicator_of_mem hg]
-  · have : k * g ∉ K := fun h => hg (by simpa using K.mul_mem (K.inv_mem hk) h)
-    rw [indicator_of_notMem this, indicator_of_notMem hg]
-
-theorem indicator_mul_right (K : Subgroup G) (c : ℂ) {k : G} (hk : k ∈ K) (g : G) :
-    (K : Set G).indicator (fun _ => c) (g * k) = (K : Set G).indicator (fun _ => c) g := by
-  by_cases hg : g ∈ K
-  · rw [indicator_of_mem (K.mul_mem hg hk), indicator_of_mem hg]
-  · have : g * k ∉ K := fun h => hg (by simpa using K.mul_mem h (K.inv_mem hk))
-    rw [indicator_of_notMem this, indicator_of_notMem hg]
-
 end Indicator
 
 end LevelMeasure
@@ -54,10 +40,6 @@ variable {G : Type} [Group G] {V : Type} [AddCommGroup V] [Module ℂ V]
 
 abbrev ofHom (π : G →* Module.End ℂ V) : DistribMulAction G V :=
   DistribMulAction.compHom V π
-
-theorem ofHom_smul (π : G →* Module.End ℂ V) (g : G) (v : V) :
-    letI := ofHom π
-    g • v = π g v := rfl
 
 theorem smulCommClass_ofHom (π : G →* Module.End ℂ V) :
     letI := ofHom π

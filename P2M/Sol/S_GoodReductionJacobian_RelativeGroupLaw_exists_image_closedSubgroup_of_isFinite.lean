@@ -17,32 +17,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry QuaternionAlgebra Ce
 
 namespace C1aux
 
-theorem isReduced_carrier_of_formallyUnramified_Spec {F : Type u} [Field F] {S : CommRingCat.{u}}
-    (f : Spec S ⟶ Spec (CommRingCat.of F)) [hfu : FormallyUnramified f] [hft : LocallyOfFiniteType f] :
-    _root_.IsReduced S := by
-  rw [← Spec.map_preimage f] at hfu hft
-  have h1 := (HasRingHomProperty.Spec_iff (P := @FormallyUnramified)).1 hfu
-  have h2 := (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).1 hft
-  letI := (Spec.preimage f).hom.toAlgebra
-  haveI : Algebra.FormallyUnramified F S := h1
-  haveI : Algebra.FiniteType F S := h2
-  exact Algebra.FormallyUnramified.isReduced_of_field F S
-
-theorem isReduced_of_formallyUnramified_of_locallyOfFiniteType_of_field {F : Type u} [Field F] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of F)) [FormallyUnramified f] [LocallyOfFiniteType f] : IsReduced X := by
-  haveI : ∀ i, IsReduced (X.affineCover.X i) := fun i => by
-    haveI hfu : FormallyUnramified (X.affineCover.f i ≫ f) :=
-      MorphismProperty.comp_mem @FormallyUnramified _ _ inferInstance inferInstance
-    haveI hft : LocallyOfFiniteType (X.affineCover.f i ≫ f) := inferInstance
-    haveI := @isReduced_carrier_of_formallyUnramified_Spec F _ _ (X.affineCover.f i ≫ f) hfu hft
-    change IsReduced (Spec _)
-    infer_instance
-  exact IsReduced.of_openCover X X.affineCover
-
-theorem isReduced_of_etale_of_field {F : Type u} [Field F] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of F)) [Etale f] : IsReduced X :=
-  isReduced_of_formallyUnramified_of_locallyOfFiniteType_of_field f
-
 variable {R : Type u} [CommRing R]
 
 theorem eq_one_of_mul_self {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
@@ -64,13 +38,6 @@ theorem inv_unique {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : Rel
   have := congrArg (fun z => L.mul t z (L.inv t x)) h
   rw [L.mul_assoc, L.mul_inv_cancel, L.mul_one, L.one_mul] at this
   exact this
-
-theorem inv_natural {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  apply inv_unique
-  rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
 
 theorem nsmulPt_natural {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
@@ -184,55 +151,6 @@ theorem finrank_sections_eq {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k))
     rw [this, RingHom.finrank_algebraMap, Module.rankAtStalk_eq_finrank_of_free]
     rfl
   rw [← h2, h1]
-
-theorem finite_algHom (B : Type u) [CommRing B] [Algebra k B] [Module.Finite k B] : Finite (B →ₐ[k] k) := by
-  classical
-  haveI : IsArtinianRing B := isArtinian_of_tower k inferInstance
-  let F : (B →ₐ[k] k) → MaximalSpectrum B := fun φ =>
-    ⟨RingHom.ker φ.toRingHom, RingHom.ker_isMaximal_of_surjective φ.toRingHom (fun x => ⟨algebraMap k B x, by simp⟩)⟩
-  refine Finite.of_injective F ?_
-  intro φ ψ h
-  have hker : RingHom.ker φ.toRingHom = RingHom.ker ψ.toRingHom := congrArg MaximalSpectrum.asIdeal h
-  apply AlgHom.ext
-  intro x
-
-  have h1 : x - algebraMap k B (φ x) ∈ RingHom.ker φ.toRingHom := by simp [RingHom.mem_ker]
-  rw [hker] at h1
-  simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, AlgHom.commutes] at h1
-  exact (sub_eq_zero.1 h1).symm
-
-theorem natCard_algHom_ge {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) [IsAffine C]
-    (hfin : letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra; Module.Finite k Γ(C, ⊤))
-    (ι : Type) (e : ι ↪ {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _}) [Finite ι] :
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
-    Nat.card ι ≤ Nat.card (Γ(C, ⊤) →ₐ[k] k) := by
-  letI alg : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
-  haveI := hfin
-  haveI : Finite (Γ(C, ⊤) →ₐ[k] k) := finite_algHom Γ(C, ⊤)
-
-  let Φ : {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} → (Γ(C, ⊤) →ₐ[k] k) := fun x =>
-    { toRingHom := (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom
-      commutes' := by
-        intro c
-        change ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop ≫ x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom c = c
-        rw [← Scheme.Hom.comp_appTop_assoc, x.2]
-        simp }
-  have hΦ : Function.Injective Φ := by
-    intro x y hxy
-    have happ : x.1.appTop = y.1.appTop := by
-      have := congrArg (fun φ : Γ(C, ⊤) →ₐ[k] k => φ.toRingHom) hxy
-      have h2 : (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) = (y.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) := by
-        ext1; exact this
-      simpa [← Iso.eq_comp_inv] using h2
-    apply Subtype.ext
-    have hx := Scheme.isoSpec_hom_naturality x.1
-    have hy := Scheme.isoSpec_hom_naturality y.1
-    rw [happ] at hx
-    rw [← cancel_mono C.isoSpec.hom, ← hx, hy]
-  calc Nat.card ι ≤ Nat.card {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} := by
-          haveI : Finite {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} := Finite.of_injective Φ hΦ
-          exact Nat.card_le_card_of_injective e e.injective
-    _ ≤ Nat.card (Γ(C, ⊤) →ₐ[k] k) := Nat.card_le_card_of_injective Φ hΦ
 
 end LEVRED
 

@@ -317,12 +317,6 @@ variable {W : Type u} [CommRing W] (t : W) (e : ℕ)
 def comp (k : ℕ) : (Resolution t e).IdealSheafData :=
   Scheme.IdealSheafData.vanishingIdeal ⟨closure (compSet t e k), isClosed_closure⟩
 
-theorem coe_support_comp (k : ℕ) : ((comp t e k).support : Set ↥(Resolution t e)) = closure (compSet t e k) :=
-  Scheme.IdealSheafData.coe_support_vanishingIdeal _
-
-theorem isReduced_subscheme_comp (k : ℕ) : IsReduced (comp t e k).subscheme :=
-  Scheme.IdealSheafData.isReduced_subscheme_vanishingIdeal _
-
 theorem comap_ι_comp [IsReduced (W ⧸ Ideal.span {t})] (i : Fin e) (k : ℕ) :
     (comp t e k).comap (ι t e i) =
       Scheme.IdealSheafData.ofIdealTop (Ideal.map (Scheme.ΓSpecIso (CommRingCat.of (CrossingQuotient W t))).inv.hom

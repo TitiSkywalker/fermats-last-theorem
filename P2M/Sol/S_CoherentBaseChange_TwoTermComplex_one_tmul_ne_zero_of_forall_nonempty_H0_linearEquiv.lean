@@ -44,8 +44,6 @@ variable (R) (M : Type u) [AddCommGroup M] [Module R M]
 
 attribute [local instance] opModule
 
-theorem op_smul_eq (r : R) (m : M) : (MulOpposite.op r) • m = r • m := rfl
-
 scoped instance isCentralScalar : IsCentralScalar R M := ⟨fun _ _ => rfl⟩
 
 scoped instance isScalarTower_op : IsScalarTower R Rᵐᵒᵖ M :=

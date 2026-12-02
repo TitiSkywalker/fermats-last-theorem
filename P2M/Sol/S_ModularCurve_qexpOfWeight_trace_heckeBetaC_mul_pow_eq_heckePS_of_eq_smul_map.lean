@@ -491,41 +491,7 @@ section KaehlerGeneric
 variable {K F R L : Type*} [Field K] [Field F] [Field R] [Algebra K F] [Algebra K R]
   [Field L] [Algebra K L]
 
-theorem D_ne_zero_of_thetaL_ne_zero (σ : F →ₐ[K] LaurentSeries L) (x : F)
-    (hx : thetaL L (σ x) ≠ 0) : KaehlerDifferential.D K F x ≠ 0 := by
-  intro h0
-  have h1 := (isQExpansionDiffAlong_qExpansionDiffAlong σ).1 x
-  rw [h0, map_zero] at h1
-  exact hx h1.symm
-
 variable [Algebra F R] [IsScalarTower K F R]
-
-theorem exists_D_eq_smul_map [Algebra.IsSeparable F R] (x : F)
-    (hspan : ∀ ω : Ω[F⁄K], ∃ c : F, c • KaehlerDifferential.D K F x = ω) (b : R) :
-    ∃ h : R, KaehlerDifferential.D K R b =
-      h • KaehlerDifferential.map K K F R (KaehlerDifferential.D K F x) := by
-  haveI : Algebra.FormallyEtale F R := Algebra.FormallyEtale.of_isSeparable F R
-  have hsurj : Function.Surjective (KaehlerDifferential.mapBaseChange K F R) := fun z => by
-    obtain ⟨t, ht⟩ := (KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale K F R).surjective z
-    exact ⟨t, by rw [← ht, KaehlerDifferential.tensorKaehlerEquivOfFormallyEtale_apply]⟩
-  have hall : ∀ t : TensorProduct F R (Ω[F⁄K]), ∃ h : R,
-      KaehlerDifferential.mapBaseChange K F R t =
-        h • KaehlerDifferential.map K K F R (KaehlerDifferential.D K F x) := by
-    intro t
-    induction t using TensorProduct.induction_on with
-    | zero => exact ⟨0, by rw [map_zero, zero_smul]⟩
-    | tmul r ω =>
-      obtain ⟨c, rfl⟩ := hspan ω
-      refine ⟨r * algebraMap F R c, ?_⟩
-      rw [KaehlerDifferential.mapBaseChange_tmul, map_smul, ← IsScalarTower.algebraMap_smul R c,
-        smul_smul]
-    | add x y hx hy =>
-      obtain ⟨h₁, h₁e⟩ := hx
-      obtain ⟨h₂, h₂e⟩ := hy
-      exact ⟨h₁ + h₂, by rw [map_add, h₁e, h₂e, add_smul]⟩
-  obtain ⟨t, ht⟩ := hsurj (KaehlerDifferential.D K R b)
-  obtain ⟨h, hh⟩ := hall t
-  exact ⟨h, by rw [← ht, hh]⟩
 
 theorem thetaL_eq_of_D_eq_smul_map (σ : R →ₐ[K] LaurentSeries L) {x : F} {b h : R}
     (hD : KaehlerDifferential.D K R b =
@@ -535,44 +501,13 @@ theorem thetaL_eq_of_D_eq_smul_map (σ : R →ₐ[K] LaurentSeries L) {x : F} {b
   rw [hD, qExpansionDiffAlong_smul_map, (isQExpansionDiffAlong_qExpansionDiffAlong _).1 x] at h1
   exact h1.symm
 
-theorem qExpansionDiffAlong_smul_D (σ : F →ₐ[K] LaurentSeries L) (f x : F) :
-    qExpansionDiffAlong σ (f • KaehlerDifferential.D K F x) = σ f * thetaL L (σ x) := by
-  rw [(isQExpansionDiffAlong_qExpansionDiffAlong σ).2, (isQExpansionDiffAlong_qExpansionDiffAlong σ).1]
-
 end KaehlerGeneric
 
 section Main
 
 variable {K : Type*} [Field K]
 
-theorem qTwist_smul (u : Kˣ) (c : K) (x : LaurentSeries K) : qTwist u (c • x) = c • qTwist u x := by
-  ext k
-  rw [qTwist_coeff, HahnSeries.coeff_smul, HahnSeries.coeff_smul, qTwist_coeff, smul_eq_mul, smul_eq_mul]
-  ring
-
-theorem qExpand_smul (m : ℕ) [NeZero m] (c : K) (x : LaurentSeries K) :
-    qExpand K m (c • x) = c • qExpand K m x := by
-  rw [← HahnSeries.C_mul_eq_smul, ← HahnSeries.C_mul_eq_smul, map_mul, qExpand_C]
-
-theorem thetaL_jqModC_ne_zero (K : Type*) [Field K] : thetaL K (jqModC K) ≠ 0 := by
-  intro h
-  have h1 := congrArg (fun s : LaurentSeries K => s.coeff (-1)) h
-  beta_reduce at h1
-  rw [thetaL_coeff, coeff_jqModC_neg_one, HahnSeries.coeff_zero, mul_one] at h1
-  norm_num at h1
-
 variable (K) (N ℓ : ℕ) [NeZero N] [hℓ : Fact ℓ.Prime]
-
-omit hℓ in
-
-theorem exists_eq_smul_D_jF (hN : (N : K) ≠ 0) (ω : Ω[modularFunctionFieldC K N⁄K]) :
-    ∃ f : modularFunctionFieldC K N,
-      f • KaehlerDifferential.D K (modularFunctionFieldC K N) (jF K N) = ω := by
-  have hsep := isSeparable_jqNModC_of_natCast_ne_zero K N hN
-  obtain ⟨_, hfin⟩ := kaehlerRankOne_modularFunctionFieldC_of_isSeparable_jqNModC K N hsep
-  have hDne := D_ne_zero_of_thetaL_ne_zero (modularFunctionFieldC K N).val (jF K N)
-    (thetaL_jqModC_ne_zero K)
-  exact (finrank_eq_one_iff_of_nonzero' _ hDne).mp hfin ω
 
 theorem qExpand_trace_mul_pow_weight (hN : (N : K) ≠ 0) (hℓN : ¬ ℓ ∣ N) (ζ : Kˣ)
     (hζ : IsPrimitiveRoot (ζ : K) ℓ) (m : ℕ) (G : modularFunctionFieldC K N)

@@ -227,11 +227,6 @@ theorem branchX_aeval_x (p : Polynomial R) :
     branchX t (Polynomial.aeval 𝔵 p) = p.map (algebraMap R (Resid t)) := by
   rw [← Polynomial.aeval_algHom_apply, branchX_x, Polynomial.aeval_X_left_eq_map]
 
-theorem branchX_aeval_y (q : Polynomial R) :
-    branchX t (Polynomial.aeval 𝔶 q) = Polynomial.C (algebraMap R (Resid t) (q.coeff 0)) := by
-  rw [← Polynomial.aeval_algHom_apply, branchX_y, ← Polynomial.coeff_zero_eq_aeval_zero',
-    Polynomial.algebraMap_apply]
-
 theorem branchY_surjective : Function.Surjective (branchY t) := fun g => by
   obtain ⟨G, hG⟩ := Polynomial.map_surjective (algebraMap R (Resid t))
     Ideal.Quotient.mk_surjective g

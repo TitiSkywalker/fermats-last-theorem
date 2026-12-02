@@ -33,41 +33,6 @@ section Local
 
 variable {R : Type u} [CommRing R]
 
-theorem res_res' {V : Scheme.{u}} {O₁ O₂ O₃ : V.Opens} (h12 : O₁ ≤ O₂) (h23 : O₂ ≤ O₃) (x : Γ(V, O₃)) :
-    (V.presheaf.map (homOfLE h12).op).hom ((V.presheaf.map (homOfLE h23).op).hom x)
-      = (V.presheaf.map (homOfLE (h12.trans h23)).op).hom x := by
-  rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]; rfl
-
-theorem res_refl' {V : Scheme.{u}} {O : V.Opens} (h : O ≤ O) (x : Γ(V, O)) :
-    (V.presheaf.map (homOfLE h).op).hom x = x := by
-  have : (homOfLE h : O ⟶ O) = 𝟙 O := rfl
-  rw [this, op_id, V.presheaf.map_id]; rfl
-
-theorem algebraOfHom_compat {V : Scheme.{u}} (π : V ⟶ Spec (CommRingCat.of R)) (W : V.Opens) :
-    ∀ c, letI := Scheme.TwoAffineOpenCover.algebraOfHom π W
-      algebraMap R Γ(V, W) c = (V.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op).hom
-        (π.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom c)) :=
-  fun _ => rfl
-
-theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    {U : X.Opens} (hU : IsAffineOpen U) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-    Spec.map (CommRingCat.ofHom (algebraMap R Γ(X, U))) = hU.fromSpec ≫ f := by
-  letI := Scheme.TwoAffineOpenCover.algebraOfHom f U
-  have halg : CommRingCat.ofHom (algebraMap R Γ(X, U))
-      = (Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U (le_top : U ≤ f ⁻¹ᵁ ⊤) := rfl
-  rw [halg, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
-    IsAffineOpen.SpecMap_appLE_fromSpec f (isAffineOpen_top (Spec (CommRingCat.of R))) hU
-      (le_top : U ≤ f ⁻¹ᵁ ⊤)]
-
-theorem isNoeth_of_proper [IsNoetherianRing R] {V : Scheme.{u}}
-    (π : V ⟶ Spec (CommRingCat.of R)) [IsProper π] : IsNoetherian V := by
-  haveI : LocallyOfFiniteType π := inferInstance
-  haveI : IsLocallyNoetherian (Spec (CommRingCat.of R)) := inferInstance
-  haveI : IsLocallyNoetherian V := LocallyOfFiniteType.isLocallyNoetherian π
-  haveI : CompactSpace V := QuasiCompact.compactSpace_of_compactSpace π
-  exact {}
-
 end Local
 
 section RelHPresheafChow

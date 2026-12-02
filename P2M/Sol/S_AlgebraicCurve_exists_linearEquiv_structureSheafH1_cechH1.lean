@@ -30,22 +30,6 @@ variable {R : Type uR} [CommRing R]
 variable {K0 K1 : Type uK} [AddCommGroup K0] [Module R K0] [AddCommGroup K1] [Module R K1]
 variable {C0 C1 : Type uK} [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1]
 
-theorem kerMap_bijective_of_bijective (dK : K0 →ₗ[R] K1) (d : C0 →ₗ[R] C1) (ι0 : K0 →ₗ[R] C0)
-    (ι1 : K1 →ₗ[R] C1) (comm : d ∘ₗ ι0 = ι1 ∘ₗ dK) (h0 : Function.Bijective ι0)
-    (h1 : Function.Injective ι1) : Function.Bijective (kerMap dK d ι0 ι1 comm) := by
-  constructor
-  · intro x y hxy
-    apply Subtype.ext
-    apply h0.1
-    exact congrArg Subtype.val hxy
-  · rintro ⟨y, hy⟩
-    obtain ⟨x, rfl⟩ := h0.2 y
-    have hx : x ∈ LinearMap.ker dK := by
-      rw [LinearMap.mem_ker] at hy ⊢
-      apply h1
-      rw [map_zero, ← LinearMap.comp_apply, ← comm, LinearMap.comp_apply, hy]
-    exact ⟨⟨x, hx⟩, rfl⟩
-
 theorem cokerMap_bijective_of_bijective (dK : K0 →ₗ[R] K1) (d : C0 →ₗ[R] C1) (ι0 : K0 →ₗ[R] C0)
     (ι1 : K1 →ₗ[R] C1) (comm : d ∘ₗ ι0 = ι1 ∘ₗ dK) (h0 : Function.Surjective ι0)
     (h1 : Function.Bijective ι1) : Function.Bijective (cokerMap dK d ι0 ι1 comm) := by
@@ -153,15 +137,6 @@ noncomputable def germEquiv (U : C.Opens) [Nonempty U]
       have : f ∈ Set.range (germLinear c U) := by rw [range_germ_eq_lSpaceOn c U hsec]; exact hf
       obtain ⟨s, rfl⟩ := this
       exact ⟨s, rfl⟩⟩
-
-theorem coe_germEquiv_apply (U : C.Opens) [Nonempty U]
-    (hsec : letI := (baseToFunctionField c).toAlgebra
-      (C.germToFunctionField U).hom.range = ⨅ v ∈ placesOf c U, v.toValuationSubring.toSubring)
-    (s : Γ(C, U)) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    letI := (baseToFunctionField c).toAlgebra
-    ((germEquiv c U hsec s : ↥(lSpaceOn (placesOf c U) (0 : Divisor K C.functionField))) : C.functionField)
-      = (C.germToFunctionField U).hom s := rfl
 
 theorem germ_mem_lSpaceOn_inter [IsSeparated c] [SmoothOfRelativeDimension 1 c]
     (𝒱 : C.TwoAffineOpenCover) [Nonempty (𝒱.U0 ⊓ 𝒱.U1 : C.Opens)] (s : (𝒱.cover c).A01) :

@@ -100,61 +100,7 @@ theorem tateFourier_inv_apply (ψ : AddChar K ℂ) (μ : Measure K) (f : K → �
   funext x
   rw [AddChar.inv_apply, mul_neg]
 
-theorem tateFourier_const_mul (ψ : AddChar K ℂ) (μ : Measure K) (c : ℂ) (f : K → ℂ) (y : K) :
-    tateFourier ψ μ (fun x => c * f x) y = c * tateFourier ψ μ f y := by
-  unfold tateFourier
-  rw [← integral_const_mul]
-  congr 1
-  funext x
-  ring
-
 end Generic
-
-theorem exp_add_one_le_of_not_le {y : p.adicCompletion ℚ} {r : ℤ} (hy : ¬ Valued.v y ≤ WithZero.exp r) :
-    y ≠ 0 ∧ WithZero.exp (r + 1) ≤ Valued.v y := by
-  have hy0 : y ≠ 0 := by
-    intro h; apply hy; rw [h, map_zero]; exact zero_le'
-  refine ⟨hy0, ?_⟩
-  have hv0 : Valued.v y ≠ 0 := (Valuation.ne_zero_iff _).mpr hy0
-  rw [← WithZero.exp_log hv0] at hy ⊢
-  rw [WithZero.exp_le_exp]
-  rw [WithZero.exp_le_exp, not_le] at hy
-  omega
-
-theorem tateFourier_eq_zero_of_forall_translate (g : p.adicCompletion ℚ → ℂ) (r : ℤ)
-    (hg : ∀ a : p.adicCompletion ℚ, Valued.v a ≤ WithZero.exp r → ∀ x, g (x + a) = g x)
-    (y : p.adicCompletion ℚ) (hy : ¬ Valued.v y ≤ WithZero.exp (-r)) :
-    letI := localBorel ℚ p
-    tateFourier (psiLocal ℚ p) (selfDualHaarAt ℚ p) g y = 0 := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  obtain ⟨hy0, hyr⟩ := exp_add_one_le_of_not_le p hy
-  obtain ⟨x₁, hx₁, hψx₁⟩ := (level_zero p).2
-  have hvy : Valued.v y ≠ 0 := (Valuation.ne_zero_iff _).mpr hy0
-  have hva : Valued.v (x₁ * y⁻¹) ≤ WithZero.exp r := by
-    rw [map_mul, map_inv₀]
-    have h1 : (Valued.v y)⁻¹ ≤ (WithZero.exp (-r + 1))⁻¹ := inv_anti₀ WithZero.exp_pos hyr
-    calc Valued.v x₁ * (Valued.v y)⁻¹ ≤ WithZero.exp (0 + 1) * (WithZero.exp (-r + 1))⁻¹ :=
-          mul_le_mul' hx₁ h1
-      _ = WithZero.exp r := by
-          rw [← WithZero.exp_neg, ← WithZero.exp_add]
-          congr 1; ring
-  have hay : x₁ * y⁻¹ * y = x₁ := by rw [mul_assoc, inv_mul_cancel₀ hy0, mul_one]
-  have key : tateFourier (psiLocal ℚ p) (selfDualHaarAt ℚ p) g y =
-      psiLocal ℚ p x₁ * tateFourier (psiLocal ℚ p) (selfDualHaarAt ℚ p) g y := by
-    unfold tateFourier
-    rw [← integral_const_mul]
-    rw [← integral_add_right_eq_self (μ := selfDualHaarAt ℚ p) (fun x => g x * (psiLocal ℚ p) (x * y)) (x₁ * y⁻¹)]
-    congr 1
-    funext x
-    rw [hg (x₁ * y⁻¹) hva x, add_mul, hay, AddChar.map_add_eq_mul]
-    ring
-  have h1 : (1 - psiLocal ℚ p x₁) * tateFourier (psiLocal ℚ p) (selfDualHaarAt ℚ p) g y = 0 := by
-    rw [sub_mul, one_mul, ← key, sub_self]
-  rcases mul_eq_zero.mp h1 with h | h
-  · exact absurd (sub_eq_zero.mp h).symm hψx₁
-  · exact h
 
 section Shell
 
@@ -233,25 +179,6 @@ theorem shellFn_add {m : ℕ} (hm : 1 ≤ m) (hχ : ∀ u ∈ LanglandsTunnell.T
     rw [hfac, map_mul, hχ u hmem, one_mul]
   · rw [shellFn_of_ne χ c n hx, shellFn_of_ne χ c n (valued_add_ne_of_ne hx hm ha)]
 
-theorem shellFn_unit_mul (t : (p.adicCompletion ℚ)ˣ) (ht : Valued.v (t : p.adicCompletion ℚ) = 1)
-    (x : p.adicCompletion ℚ) :
-    shellFn χ c n (((t⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) * x) = ((χ t⁻¹ : ℂˣ) : ℂ) * shellFn χ c n x := by
-  have hti : Valued.v (((t⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)) = 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, ht, inv_one]
-  have hv : Valued.v (((t⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) * x) = Valued.v x := by
-    rw [map_mul, hti, one_mul]
-  by_cases hx : Valued.v x = WithZero.exp n
-  · rw [shellFn_of_eq χ c n (hv.trans hx), shellFn_of_eq χ c n hx]
-    have hx0 : x ≠ 0 := ne_zero_of_valued_eq_exp hx
-    rw [charExt_of_ne_zero χ (mul_ne_zero hx0 c.ne_zero),
-      charExt_of_ne_zero χ (mul_ne_zero (mul_ne_zero (t⁻¹).ne_zero hx0) c.ne_zero)]
-    have hfac : Units.mk0 (((t⁻¹ : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) * x * (c : p.adicCompletion ℚ))
-        (mul_ne_zero (mul_ne_zero (t⁻¹).ne_zero hx0) c.ne_zero) =
-        t⁻¹ * Units.mk0 (x * (c : p.adicCompletion ℚ)) (mul_ne_zero hx0 c.ne_zero) := by
-      ext; simp only [Units.val_mul, Units.val_mk0, mul_assoc]
-    rw [hfac, map_mul, Units.val_mul]
-  · rw [shellFn_of_ne χ c n hx, shellFn_of_ne χ c n (fun h => hx (hv.symm.trans h)), mul_zero]
-
 theorem valued_uniformizer_zpow (j : ℤ) :
     Valued.v (((NumberField.AdelicLevel.uniformizerUnit ℚ p ^ j : (p.adicCompletion ℚ)ˣ)) : p.adicCompletion ℚ) =
       WithZero.exp (-j) := by
@@ -324,60 +251,6 @@ end Shell
 section Fourier
 variable {p}
 
-theorem modulus_eq_one_of_valued_eq_one (t : (p.adicCompletion ℚ)ˣ) (ht : Valued.v (t : p.adicCompletion ℚ) = 1) :
-    modulus (t : p.adicCompletion ℚ) = 1 := by
-  have h := (LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p).2.2.2.1
-    0 t (by simpa using ht)
-  simp only [neg_zero, zpow_zero] at h
-  exact_mod_cast h
-
-theorem tateFourier_shellFn_unit_mul (ψ : AddChar (p.adicCompletion ℚ) ℂ) (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (c : (p.adicCompletion ℚ)ˣ) (n : ℤ) (t : (p.adicCompletion ℚ)ˣ) (ht : Valued.v (t : p.adicCompletion ℚ) = 1)
-    (y : p.adicCompletion ℚ) :
-    letI := localBorel ℚ p
-    tateFourier ψ (selfDualHaarAt ℚ p) (shellFn χ c n) ((t : p.adicCompletion ℚ) * y) =
-      ((χ t⁻¹ : ℂˣ) : ℂ) * tateFourier ψ (selfDualHaarAt ℚ p) (shellFn χ c n) y := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  haveI := regular_selfDualHaarAt p
-  have hcomp := LanglandsTunnell.TateLocal.tateFourier_comp_mul_left (p.adicCompletion ℚ) ψ (selfDualHaarAt ℚ p)
-    (shellFn χ c n) (((t⁻¹ : (p.adicCompletion ℚ)ˣ)) : p.adicCompletion ℚ) (t⁻¹).ne_zero y
-  have hfun : (fun x => shellFn χ c n ((((t⁻¹ : (p.adicCompletion ℚ)ˣ)) : p.adicCompletion ℚ) * x)) =
-      fun x => ((χ t⁻¹ : ℂˣ) : ℂ) * shellFn χ c n x := by
-    funext x; exact shellFn_unit_mul χ c n t ht x
-  rw [hfun, tateFourier_const_mul] at hcomp
-  have hmod : modulus (((t⁻¹ : (p.adicCompletion ℚ)ˣ)) : p.adicCompletion ℚ) = 1 :=
-    modulus_eq_one_of_valued_eq_one t⁻¹ (by rw [Units.val_inv_eq_inv_val, map_inv₀, ht, inv_one])
-  rw [hmod, Units.val_inv_eq_inv_val, inv_inv] at hcomp
-  rw [hcomp]
-  push_cast
-  ring
-
-theorem tateFourier_inv_shellFn_eq_zero (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (c : (p.adicCompletion ℚ)ˣ) (n : ℤ)
-    {m : ℕ} (hm : 1 ≤ m) (hχ : ∀ u ∈ LanglandsTunnell.TateLocal.higherUnitsAt ℚ p m, χ u = 1)
-    (y : p.adicCompletion ℚ) (hy : ¬ Valued.v y ≤ WithZero.exp ((m : ℤ) - n)) :
-    letI := localBorel ℚ p
-    tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) (shellFn χ c n) y = 0 := by
-  letI := localBorel ℚ p
-  rw [tateFourier_inv_apply]
-  refine tateFourier_eq_zero_of_forall_translate p (shellFn χ c n) (n - (m : ℤ)) (shellFn_add χ c n hm hχ) (-y) ?_
-  rw [Valuation.map_neg]
-  intro h; apply hy
-  refine h.trans (le_of_eq ?_)
-  congr 1; ring
-
-theorem tateFourier_shellFn_eq_zero (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (c : (p.adicCompletion ℚ)ˣ) (n : ℤ)
-    {m : ℕ} (hm : 1 ≤ m) (hχ : ∀ u ∈ LanglandsTunnell.TateLocal.higherUnitsAt ℚ p m, χ u = 1)
-    (y : p.adicCompletion ℚ) (hy : ¬ Valued.v y ≤ WithZero.exp ((m : ℤ) - n)) :
-    letI := localBorel ℚ p
-    tateFourier (NumberField.StandardAddChar.psiLocal ℚ p) (selfDualHaarAt ℚ p) (shellFn χ c n) y = 0 := by
-  letI := localBorel ℚ p
-  refine tateFourier_eq_zero_of_forall_translate p (shellFn χ c n) (n - (m : ℤ)) (shellFn_add χ c n hm hχ) y ?_
-  intro h; apply hy
-  refine h.trans (le_of_eq ?_)
-  congr 1; ring
-
 end Fourier
 
 end PSKernelsBody
@@ -393,9 +266,6 @@ namespace Ws31
 namespace E4S
 
 variable (p : HeightOneSpectrum (𝓞 ℚ))
-
-theorem valued_ne_zero (y : (p.adicCompletion ℚ)ˣ) : Valued.v (y : p.adicCompletion ℚ) ≠ 0 :=
-  (Valuation.ne_zero_iff _).mpr y.ne_zero
 
 theorem valued_varpi_zpow (m : ℤ) :
     Valued.v ((uniformizerUnit ℚ p ^ m : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) = WithZero.exp (-m) := by
@@ -462,14 +332,6 @@ theorem isCompact_shell_zero : IsCompact {y : (p.adicCompletion ℚ)ˣ | Valued.
   rw [himg, shellK_zero_eq_sphere]
   exact isCompact_sphere _ _
 
-theorem modulus_eq_of_mem_shell (n : ℤ) (y : (p.adicCompletion ℚ)ˣ) (hy : y ∈ {y : (p.adicCompletion ℚ)ˣ | Valued.v (y : p.adicCompletion ℚ) = WithZero.exp (-(n))}) :
-    (modulus (y : p.adicCompletion ℚ) : ℝ) = ((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ (-n) := by
-  rw [Set.mem_setOf_eq] at hy
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ p, coe_nnnorm, NumberField.FinitePlace.norm_def,
-    hy, show WithZero.exp (-n) = ((Multiplicative.ofAdd (-n) : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) from rfl,
-    WithZeroMulInt.toNNReal_neg_apply _ WithZero.coe_ne_zero, WithZero.unzero_coe, toAdd_ofAdd, NNReal.coe_zpow,
-    NNReal.coe_natCast]
-
 section Meas
 
 variable [MeasurableSpace (p.adicCompletion ℚ)]
@@ -508,25 +370,6 @@ theorem measure_shell_pos (n : ℤ) : 0 < (Measure.comap Units.val (mulMeasure �
 theorem measure_shell_lt_top (n : ℤ) : (Measure.comap Units.val (mulMeasure μ)) {y : (p.adicCompletion ℚ)ˣ | Valued.v (y : p.adicCompletion ℚ) = WithZero.exp (-(n))} < ⊤ := by
   rw [measure_shell_eq p μ n]
   exact (isCompact_shell_zero p).measure_lt_top
-
-omit [μ.IsAddHaarMeasure] in
-theorem hasSum_setIntegral_shell (f : (p.adicCompletion ℚ)ˣ → ℂ) (hf : Integrable f (Measure.comap Units.val (mulMeasure μ))) :
-    HasSum (fun n : ℤ => ∫ y in {y : (p.adicCompletion ℚ)ˣ | Valued.v (y : p.adicCompletion ℚ) = WithZero.exp (-(n))}, f y ∂(Measure.comap Units.val (mulMeasure μ)))
-      (∫ y, f y ∂(Measure.comap Units.val (mulMeasure μ))) := by
-  have hunion : (⋃ n : ℤ, {y : (p.adicCompletion ℚ)ˣ | Valued.v (y : p.adicCompletion ℚ) = WithZero.exp (-(n))}) = Set.univ := by
-    ext y
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq, Set.mem_univ, iff_true]
-    exact ⟨-WithZero.log (Valued.v (y : p.adicCompletion ℚ)), by rw [neg_neg, WithZero.exp_log (valued_ne_zero p y)]⟩
-  have hdisj : Pairwise (Function.onFun Disjoint fun n : ℤ => {y : (p.adicCompletion ℚ)ˣ | Valued.v (y : p.adicCompletion ℚ) = WithZero.exp (-(n))}) := by
-    intro m n hmn
-    dsimp only [Function.onFun]
-    rw [Set.disjoint_left]
-    intro y hym hyn
-    rw [Set.mem_setOf_eq] at hym hyn
-    exact hmn (neg_inj.mp (WithZero.exp_injective (hym.symm.trans hyn)))
-  have h := hasSum_integral_iUnion (μ := Measure.comap Units.val (mulMeasure μ)) (f := f)
-    (fun n => measurableSet_shell p n) hdisj (by rw [hunion]; exact hf.integrableOn)
-  rwa [hunion, Measure.restrict_univ] at h
 
 end Meas
 
@@ -829,9 +672,6 @@ def higherUnitsSubgroup (p : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) (hn : 1 ≤
       rw [Units.val_inv_eq_inv_val]; field_simp; ring
     rw [e, Valuation.map_mul, Valuation.map_neg, Units.val_inv_eq_inv_val, map_inv₀, hva, inv_one, one_mul]
     exact ha
-
-theorem mem_higherUnitsSubgroup_iff (n : ℕ) (hn : 1 ≤ n) (u : (p.adicCompletion ℚ)ˣ) :
-    u ∈ higherUnitsSubgroup p n hn ↔ Valued.v ((u : p.adicCompletion ℚ) - 1) ≤ WithZero.exp (-(n : ℤ)) := Iff.rfl
 
 theorem isOpen_higherUnitsSubgroup (n : ℕ) (hn : 1 ≤ n) :
     IsOpen (higherUnitsSubgroup p n hn : Set (p.adicCompletion ℚ)ˣ) := by

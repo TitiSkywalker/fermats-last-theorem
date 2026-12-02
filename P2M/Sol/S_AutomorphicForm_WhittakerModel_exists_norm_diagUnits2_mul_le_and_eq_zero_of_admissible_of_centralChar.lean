@@ -69,10 +69,6 @@ theorem v_uniformizer_zpow {ϖ : v.adicCompletion K} (hϖ : Valued.v ϖ = WithZe
   congr 1
   simp
 
-theorem v_uniformizer_pow {ϖ : v.adicCompletion K} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ))
-    (n : ℕ) : Valued.v (ϖ ^ n) = WithZero.exp (-(n : ℤ)) := by
-  rw [← zpow_natCast, v_uniformizer_zpow hϖ]
-
 theorem v_add_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x ≤ γ) (hy : Valued.v y ≤ γ) :
     Valued.v (x + y) ≤ γ :=
   (Valuation.map_add _ x y).trans (max_le hx hy)
@@ -80,11 +76,6 @@ theorem v_add_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x �
 theorem v_sub_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x ≤ γ) (hy : Valued.v y ≤ γ) :
     Valued.v (x - y) ≤ γ := by
   rw [sub_eq_add_neg]; exact v_add_le hx (by rwa [Valuation.map_neg])
-
-theorem v_mul_le {x y : v.adicCompletion K} {a b : ℤ} (hx : Valued.v x ≤ WithZero.exp a)
-    (hy : Valued.v y ≤ WithZero.exp b) : Valued.v (x * y) ≤ WithZero.exp (a + b) := by
-  rw [Valuation.map_mul, WithZero.exp_add]
-  exact mul_le_mul' hx hy
 
 theorem exp_neg_succ_lt_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) < (1 : ℤᵐ⁰) := by
   rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
@@ -95,13 +86,6 @@ theorem exp_neg_succ_le_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) ≤ (1 :
 theorem exp_antitone_succ (n : ℕ) :
     WithZero.exp (-(((n + 1 : ℕ) : ℤ) + 1)) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
   rw [WithZero.exp_le_exp]; push_cast; omega
-
-theorem v_lt_one_iff (x : v.adicCompletion K) :
-    Valued.v x < 1 ↔ Valued.v x ≤ WithZero.exp (-1 : ℤ) := by
-  by_cases hx : Valued.v x = 0
-  · simp [hx]
-  · rw [← WithZero.exp_log hx, ← WithZero.exp_zero, WithZero.exp_lt_exp, WithZero.exp_le_exp]
-    omega
 
 theorem eq_zero_of_forall_v_le (x : v.adicCompletion K)
     (h : ∀ n : ℕ, Valued.v x ≤ WithZero.exp (-((n : ℤ) + 1))) : x = 0 := by
@@ -153,20 +137,6 @@ theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ 
   rw [hset]
   exact (Valued.isOpen_valuationSubring _).preimage (continuous_const_mul _)
 
-theorem exists_eq_zpow_mul (ϖ : v.adicCompletion K) (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ))
-    (y : v.adicCompletion K) (hy : y ≠ 0) :
-    ∃ (j : ℤ) (t : v.adicCompletion K), Valued.v t = 1 ∧ y = ϖ ^ j * t ∧
-      Valued.v y = WithZero.exp (-j) := by
-  have hϖ0 : ϖ ≠ 0 := uniformizer_ne_zero hϖ
-  have hy' : Valued.v y ≠ 0 := by rwa [ne_eq, Valuation.zero_iff]
-  set L := WithZero.log (Valued.v y) with hL
-  have hyL : Valued.v y = WithZero.exp L := (WithZero.exp_log hy').symm
-  refine ⟨-L, ϖ ^ L * y, ?_, ?_, ?_⟩
-  · rw [Valuation.map_mul, v_uniformizer_zpow hϖ, hyL, ← WithZero.exp_add, neg_add_cancel,
-      WithZero.exp_zero]
-  · rw [zpow_neg, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ hϖ0), one_mul]
-  · rw [neg_neg, hyL]
-
 end Valuation
 
 section GLtwo
@@ -183,15 +153,6 @@ def gl2 (a b c d : F) (h : a * d - b * c ≠ 0) : G :=
 @[scoped simp] theorem gl2_coe (a b c d : F) (h : a * d - b * c ≠ 0) :
     ((gl2 a b c d h : G) : Mat) = !![a, b; c, d] := rfl
 
-theorem unipotent_coe (x : F) :
-    ((UnramifiedWhittaker.unipotent x : G) : Mat) = !![1, x; 0, 1] := rfl
-
-theorem diagOne_coe (a : Fˣ) :
-    ((AdelicLevel.diagOne a : G) : Mat) = !![(a : F), 0; 0, 1] := by
-  ext i j
-  rw [AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem gl_eq_of_entries {g h : G}
     (h00 : (g : Mat) 0 0 = (h : Mat) 0 0) (h01 : (g : Mat) 0 1 = (h : Mat) 0 1)
     (h10 : (g : Mat) 1 0 = (h : Mat) 1 0) (h11 : (g : Mat) 1 1 = (h : Mat) 1 1) : g = h := by
@@ -203,59 +164,9 @@ theorem gl_eq_of_entries {g h : G}
   · exact h10
   · exact h11
 
-theorem mul_coe_apply (g h : G) (i j : Fin 2) :
-    ((g * h : G) : Mat) i j = (g : Mat) i 0 * (h : Mat) 0 j + (g : Mat) i 1 * (h : Mat) 1 j := by
-  rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem unipotent_mul (x y : F) :
-    (UnramifiedWhittaker.unipotent x : G) * UnramifiedWhittaker.unipotent y =
-      UnramifiedWhittaker.unipotent (x + y) := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe] <;> ring
-
-theorem unipotent_zero : (UnramifiedWhittaker.unipotent (0 : F) : G) = 1 := by
-  apply gl_eq_of_entries <;> simp [unipotent_coe]
-
-theorem diagOne_mul_unipotent (a : Fˣ) (x : F) :
-    (AdelicLevel.diagOne a : G) * UnramifiedWhittaker.unipotent x =
-      UnramifiedWhittaker.unipotent ((a : F) * x) * AdelicLevel.diagOne a := by
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe, diagOne_coe]
-
-theorem diag_mul_unipotent (t₁ t₂ : F) (h : t₁ * t₂ - 0 * 0 ≠ 0) (x : F) :
-    gl2 t₁ 0 0 t₂ h * UnramifiedWhittaker.unipotent x =
-      UnramifiedWhittaker.unipotent (t₁ * x * t₂⁻¹) * gl2 t₁ 0 0 t₂ h := by
-  have ht₂ : t₂ ≠ 0 := by intro h'; apply h; simp [h']
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe] ; field_simp
-
-theorem iwahori_factor (k : G) (hα : (k : Mat) 0 0 ≠ 0) :
-    ∃ (hL : (1 : F) * 1 - 0 * ((k : Mat) 1 0 / (k : Mat) 0 0) ≠ 0)
-      (hD : (k : Mat) 0 0 * ((k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0 / (k : Mat) 0 0) - 0 * 0 ≠ 0),
-      k = gl2 1 0 ((k : Mat) 1 0 / (k : Mat) 0 0) 1 hL *
-        gl2 ((k : Mat) 0 0) 0 0 ((k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0 / (k : Mat) 0 0) hD *
-        UnramifiedWhittaker.unipotent ((k : Mat) 0 1 / (k : Mat) 0 0) := by
-  have hdet : (k : Mat).det ≠ 0 := (Matrix.GeneralLinearGroup.det_ne_zero k)
-  rw [Matrix.det_fin_two] at hdet
-  have hL : (1 : F) * 1 - 0 * ((k : Mat) 1 0 / (k : Mat) 0 0) ≠ 0 := by simp
-  have hD : (k : Mat) 0 0 * ((k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0 / (k : Mat) 0 0) - 0 * 0 ≠ 0 := by
-    have : (k : Mat) 0 0 * ((k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0 / (k : Mat) 0 0) - 0 * 0 =
-        (k : Mat) 0 0 * (k : Mat) 1 1 - (k : Mat) 0 1 * (k : Mat) 1 0 := by field_simp; ring
-    rw [this]; exact hdet
-  refine ⟨hL, hD, ?_⟩
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe] <;> field_simp <;> ring
-
-theorem lower_mul_unipotent (c w : F) (hcw : 1 + c * w ≠ 0)
-    (hL : (1 : F) * 1 - 0 * c ≠ 0)
-    (hk : (1 - w / (1 + c * w) * c) * (1 + c * w) - 0 * c ≠ 0) :
-    gl2 1 0 c 1 hL * UnramifiedWhittaker.unipotent w =
-      UnramifiedWhittaker.unipotent (w / (1 + c * w)) *
-        gl2 (1 - w / (1 + c * w) * c) 0 c (1 + c * w) hk := by
-  have hcw' : 1 + w * c ≠ 0 := by rwa [mul_comm w c]
-  apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe] <;> field_simp <;> ring
-
 def lvl (n : ℕ) : ℤᵐ⁰ := WithZero.exp (-((n : ℤ) + 1))
 
 theorem lvl_le_one (n : ℕ) : lvl n ≤ 1 := exp_neg_succ_le_one n
-
-theorem lvl_lt_one (n : ℕ) : lvl n < 1 := exp_neg_succ_lt_one n
 
 theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
@@ -266,10 +177,6 @@ theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : 
 theorem v_mul_le_lvl_right {n : ℕ} {x y : F} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ lvl n) :
     Valued.v (x * y) ≤ lvl n := by
   rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
-
-theorem v_le_one_of_sub_one_le {n : ℕ} {x : F} (hx : Valued.v (x - 1) ≤ lvl n) : Valued.v x ≤ 1 := by
-  have : x = (x - 1) + 1 := by ring
-  rw [this]; exact v_add_le (hx.trans (lvl_le_one n)) (by simp)
 
 structure IsCong (n : ℕ) (m : Mat) : Prop where
   h00 : Valued.v (m 0 0 - 1) ≤ lvl n
@@ -461,14 +368,6 @@ theorem translate_mem_span (f : G → ℂ) (h : G) {W : G → ℂ}
       have : (fun g : G => (a • W) (g * h)) = a • fun g : G => W (g * h) := rfl
       rw [this]; exact Submodule.smul_mem _ a h₁
 
-theorem span_le_span_of_mem (f W₀ : G → ℂ)
-    (h₀ : f ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h'))) :
-    Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h')) ≤
-      Submodule.span ℂ (Set.range fun h' : G => fun g : G => W₀ (g * h')) := by
-  refine Submodule.span_le.mpr ?_
-  rintro _ ⟨h, rfl⟩
-  exact translate_mem_span W₀ h h₀
-
 theorem law_of_mem_span (f : G → ℂ) (a : G) (χ : ℂ) (hf : ∀ g : G, f (a * g) = χ * f g) {W : G → ℂ}
     (hW : W ∈ Submodule.span ℂ (Set.range fun h' : G => fun g : G => f (g * h'))) :
     ∀ g : G, W (a * g) = χ * W g := by
@@ -612,10 +511,6 @@ theorem norm_eq_qR_zpow (y : F) (j : ℤ) (hy : Valued.v y = WithZero.exp (-j)) 
   rw [NumberField.FinitePlace.norm_def, hy, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, NNReal.coe_zpow]
   unfold qR
   congr 1
-
-theorem norm_eq_one_of_v (u : F) (hu : Valued.v u = 1) : ‖u‖ = 1 := by
-  have := norm_eq_qR_zpow p u 0 (by rw [hu, neg_zero, WithZero.exp_zero])
-  rw [this, neg_zero, zpow_zero]
 
 theorem isCompact_units_sphere : IsCompact {u : (F)ˣ | Valued.v (u : F) = 1} := by
   have hO : IsCompact ((p.adicCompletionIntegers ℚ : Set F)) := by

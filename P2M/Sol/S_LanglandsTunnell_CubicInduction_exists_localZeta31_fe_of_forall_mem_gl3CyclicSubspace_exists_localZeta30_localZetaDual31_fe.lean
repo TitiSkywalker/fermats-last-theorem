@@ -40,14 +40,6 @@ theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transpos
   show ((((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ)ᵀ = _
   exact Matrix.transpose_transpose _
 
-theorem transposeInv3_one : transposeInv3 (1 : GL (Fin 3) A) = 1 := by
-  refine Units.ext ?_
-  rw [transposeInv3_coe, inv_one, Units.val_one, Matrix.transpose_one]
-
-theorem transposeInv3_inv (g : GL (Fin 3) A) : transposeInv3 g⁻¹ = (transposeInv3 g)⁻¹ := by
-  refine eq_inv_of_mul_eq_one_left ?_
-  rw [← transposeInv3_mul, inv_mul_cancel, transposeInv3_one]
-
 theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
     transposeInv3 (iotaGL (diagUnitGL2 a) : GL (Fin 3) A) = iotaGL (diagUnitGL2 a⁻¹) := by
   refine Units.ext ?_
@@ -60,10 +52,6 @@ theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
   rw [this, coe_diagUnitGL2]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
-
-theorem dualWhittakerFn3_apply_translate {R : Type*} (W : GL (Fin 3) A → R) (h X : GL (Fin 3) A) :
-    dualWhittakerFn3 (fun x => W (x * h)) X = dualWhittakerFn3 W (X * transposeInv3 h) := by
-  rw [dualWhittakerFn3_apply, dualWhittakerFn3_apply, transposeInv3_mul, transposeInv3_transposeInv3, mul_assoc]
 
 theorem iotaGL_mul_lowerUnipotent21_mul_upperUnipotent3 (a : Aˣ) (x y : A) :
     (iotaGL (diagUnitGL2 a) : GL (Fin 3) A) * lowerUnipotent21 x * upperUnipotent3 0 0 y =
@@ -92,13 +80,6 @@ theorem longWeyl3_dual_lowerUnipotent21 (r : Aˣ) (x x' : A) :
   fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three]
   · rw [mul_right_comm, Units.inv_mul, one_mul]
   · rw [mul_mul_mul_comm, Units.inv_mul, one_mul, mul_comm x x', add_neg_cancel]
-
-theorem upperUnipotent3_left_mul_neg (x : A) :
-    (upperUnipotent3 x 0 0 : GL (Fin 3) A) * upperUnipotent3 (-x) 0 0 = 1 := by
-  refine Units.ext ?_
-  simp only [Units.val_mul, upperUnipotent3_coe, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
 
 theorem upperUnipotent3_zero : (upperUnipotent3 0 0 0 : GL (Fin 3) A) = 1 := by
   refine Units.ext ?_
@@ -243,16 +224,8 @@ theorem mem_ball {m : ℤ} {x : v.adicCompletion K} : x ∈ ball K v m ↔ Value
 theorem zero_mem_ball (m : ℤ) : (0 : v.adicCompletion K) ∈ ball K v m := by
   rw [mem_ball, map_zero]; exact zero_le'
 
-theorem ball_mono {m m' : ℤ} (h : m ≤ m') : ball K v m ⊆ ball K v m' :=
-  fun x hx => le_trans hx (WithZero.exp_le_exp.mpr h)
-
 theorem neg_mem_ball {m : ℤ} {x : v.adicCompletion K} (hx : x ∈ ball K v m) : -x ∈ ball K v m := by
   rw [mem_ball, Valuation.map_neg]; exact hx
-
-theorem add_mem_ball {m : ℤ} {x y : v.adicCompletion K} (hx : x ∈ ball K v m) (hy : y ∈ ball K v m) :
-    x + y ∈ ball K v m := by
-  show Valued.v (x + y) ≤ _
-  exact le_trans (Valuation.map_add _ x y) (max_le hx hy)
 
 variable (K v)
 
@@ -362,62 +335,6 @@ variable {F : Type*} [Field F] [TopologicalSpace F] [IsTopologicalRing F]
 
 def IsSmooth3 (W : GL (Fin 3) F → ℂ) : Prop :=
   ∃ U : Subgroup (GL (Fin 3) F), IsOpen (U : Set (GL (Fin 3) F)) ∧ ∀ k ∈ U, ∀ g : GL (Fin 3) F, W (g * k) = W g
-
-theorem isSmooth3_zero : IsSmooth3 (0 : GL (Fin 3) F → ℂ) :=
-  ⟨⊤, by simp, fun _ _ _ => rfl⟩
-
-theorem IsSmooth3.add {W₁ W₂ : GL (Fin 3) F → ℂ} (h₁ : IsSmooth3 W₁) (h₂ : IsSmooth3 W₂) :
-    IsSmooth3 (W₁ + W₂) := by
-  obtain ⟨U₁, hU₁, hW₁⟩ := h₁
-  obtain ⟨U₂, hU₂, hW₂⟩ := h₂
-  refine ⟨U₁ ⊓ U₂, ?_, fun k hk g => ?_⟩
-  · rw [Subgroup.coe_inf]; exact hU₁.inter hU₂
-  · simp only [Pi.add_apply, hW₁ k (Subgroup.mem_inf.mp hk).1 g, hW₂ k (Subgroup.mem_inf.mp hk).2 g]
-
-theorem IsSmooth3.smul (c : ℂ) {W : GL (Fin 3) F → ℂ} (h : IsSmooth3 W) : IsSmooth3 (c • W) := by
-  obtain ⟨U, hU, hW⟩ := h
-  exact ⟨U, hU, fun k hk g => by simp only [Pi.smul_apply, hW k hk g]⟩
-
-theorem IsSmooth3.translate {W : GL (Fin 3) F → ℂ} (h : IsSmooth3 W) (h₀ : GL (Fin 3) F) :
-    IsSmooth3 (fun x => W (x * h₀)) := by
-  obtain ⟨U, hU, hW⟩ := h
-  refine ⟨U.comap (MulAut.conj h₀⁻¹).toMonoidHom, ?_, fun k hk g => ?_⟩
-  · rw [Subgroup.coe_comap]
-    refine hU.preimage ?_
-    show Continuous fun k : GL (Fin 3) F => h₀⁻¹ * k * h₀⁻¹⁻¹
-    exact (continuous_const.mul continuous_id).mul continuous_const
-  · have hk' : h₀⁻¹ * k * h₀ ∈ U := by
-      have := Subgroup.mem_comap.mp hk
-      simpa using this
-    show W (g * k * h₀) = W (g * h₀)
-    rw [show g * k * h₀ = g * h₀ * (h₀⁻¹ * k * h₀) by group]
-    exact hW _ hk' _
-
-theorem isSmooth3_of_mem_gl3CyclicSubspace {W : GL (Fin 3) F → ℂ} (hW : IsSmooth3 W)
-    {W' : GL (Fin 3) F → ℂ} (hW' : W' ∈ gl3CyclicSubspace W) : IsSmooth3 W' := by
-  refine Submodule.span_induction (p := fun f _ => IsSmooth3 f) ?_ ?_ ?_ ?_ hW'
-  · rintro _ ⟨h₀, rfl⟩
-    exact hW.translate h₀
-  · exact isSmooth3_zero
-  · intro f₁ f₂ _ _ h₁ h₂; exact h₁.add h₂
-  · intro c f _ h; exact h.smul c
-
-omit [TopologicalSpace F] [IsTopologicalRing F] in
-theorem isGL3PsiWhittakerFn_of_mem_gl3CyclicSubspace {θ : AddChar F ℂ} {W : GL (Fin 3) F → ℂ}
-    (hW : IsGL3PsiWhittakerFn θ W) {W' : GL (Fin 3) F → ℂ} (hW' : W' ∈ gl3CyclicSubspace W) :
-    IsGL3PsiWhittakerFn θ W' := by
-  have hle : gl3CyclicSubspace W ≤ gl3PsiWhittakerFnSpace F ℂ θ := by
-    refine Submodule.span_le.mpr ?_
-    rintro _ ⟨h₀, rfl⟩
-    exact rightTranslate_mem_gl3PsiWhittakerFnSpace θ h₀ ((mem_gl3PsiWhittakerFnSpace_iff θ W).mpr hW)
-  exact (mem_gl3PsiWhittakerFnSpace_iff θ W').mp (hle hW')
-
-omit [TopologicalSpace F] [IsTopologicalRing F] in
-theorem gl3CyclicSubspace_le_of_mem {W W' : GL (Fin 3) F → ℂ} (hW' : W' ∈ gl3CyclicSubspace W) :
-    gl3CyclicSubspace W' ≤ gl3CyclicSubspace W := by
-  refine Submodule.span_le.mpr ?_
-  rintro _ ⟨h₀, rfl⟩
-  exact gl3AmbientRightTranslate_mem_gl3CyclicSubspace W h₀ hW'
 
 end Smooth
 
@@ -646,36 +563,6 @@ theorem localZeta31_eq_localZeta30_avg (hR : GoodRadius ψ n W h m)
     avg ℚ v ν W h m (iotaGL (diagUnitGL2 a) * h) * ((χ a : ℂˣ) : ℂ) *
       ((modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)
   rw [inner_primal hR ν a]
-
-theorem isLocalZeta31ConvergentAbove_of_transl (hR : GoodRadius ψ n W h m) (hWs : IsSmooth3 W)
-    (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure (v.adicCompletion ℚ)) [ν.IsAddHaarMeasure]
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (σ : ℝ)
-    (hconv : ∀ x : v.adicCompletion ℚ, IsLocalZeta30ConvergentAbove v μ (transl ℚ v W h x) χ h σ) :
-    IsLocalZeta31ConvergentAbove v μ ν W χ h σ := by
-  intro s hs
-  set T := (finite_image_transl hWs h m).toFinset with hT
-  set G : (LocalGL3 v → ℂ) → (v.adicCompletion ℚ)ˣ → ℂ := fun f a =>
-    f (iotaGL (diagUnitGL2 a) * h) * ((χ a : ℂˣ) : ℂ) *
-      ((modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1) with hG
-  have heq : (fun p : (v.adicCompletion ℚ)ˣ × v.adicCompletion ℚ =>
-      W (iotaGL (diagUnitGL2 p.1) * lowerUnipotent21 p.2 * h) * ((χ p.1 : ℂˣ) : ℂ) *
-        ((modulus (p.1 : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)) =
-      fun p => ∑ f ∈ T, G f p.1 * (piece W h m f).indicator (fun _ => (1 : ℂ)) p.2 := by
-    funext p
-    simp_rw [mul_comm (G _ p.1)]
-    by_cases hx : p.2 ∈ ball ℚ v m
-    · rw [sum_indicator_piece_mul_eq hWs h m (fun f => G f p.1) hx, hG]
-      simp only [transl_apply]
-      rw [show iotaGL (diagUnitGL2 p.1) * h * (h⁻¹ * lowerUnipotent21 p.2 * h) =
-        iotaGL (diagUnitGL2 p.1) * lowerUnipotent21 p.2 * h by group]
-    · rw [sum_indicator_piece_mul_eq_zero hWs h m (fun f => G f p.1) hx, hR.support p.1 p.2 hx, zero_mul,
-        zero_mul]
-  rw [heq]
-  refine integrable_finsetSum _ fun f hf => ?_
-  obtain ⟨x, _, rfl⟩ := (Set.Finite.mem_toFinset _).mp hf
-  refine Integrable.mul_prod (hconv x s hs) ?_
-  exact (integrableOn_const (measure_piece_lt_top ν W h m _).ne).integrable_indicator
-    (measurableSet_piece hWs h m _)
 
 theorem transposeInv3_point (t : (v.adicCompletion ℚ)ˣ) (x' : v.adicCompletion ℚ) (h : LocalGL3 v) :
     transposeInv3 (iotaGL (diagUnitGL2 t) * lowerUnipotent21 x' * (weylPrime3 * transposeInv3 h)) =

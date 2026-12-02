@@ -60,17 +60,6 @@ theorem tateMap_comp_apply (f : M →+ M') (g : M' →+ M'') (x : TateModule p M
     tateMap p (g.comp f) x = tateMap p g (tateMap p f x) :=
   Subtype.ext (funext fun _ => rfl)
 
-theorem tateMap_injective (f : M →+ M') (hf : Function.Injective f) :
-    Function.Injective (tateMap p f) := by
-  intro x y h
-  refine Subtype.ext (funext fun n => hf ?_)
-  exact congrArg (fun z : TateModule p M' => (z : ℕ → M') n) h
-
-theorem tateMap_naturality (u : M →+ M') (S : M →+ M) (T : M' →+ M')
-    (h : ∀ m, u (S m) = T (u m)) (x : TateModule p M) :
-    tateMap p u (tateMap p S x) = tateMap p T (tateMap p u x) :=
-  Subtype.ext (funext fun n => h _)
-
 theorem tateMap_eq_rep (S : AddMonoid.End M) :
     tateMap p (S : M →+ M) = TateModule.rep p M (AddMonoid.End M) S :=
   LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
@@ -112,11 +101,6 @@ def tateJacEquiv : TateModule lam (Jac q M') ≃ₗ[ℤ_[lam]] (Idx q → TateMo
 
 theorem tateJacEquiv_apply (x : TateModule lam (Jac q M')) (ζ : Idx q) :
     tateJacEquiv q M' lam x ζ = tateMap lam (evalHom q M' ζ) x := rfl
-
-theorem tateJacEquiv_tateEnd_mapIdx (T : Idx q → (jacComp q M' →+ jacComp q M')) (s : Idx q → Idx q)
-    (x : TateModule lam (Jac q M')) (ζ : Idx q) :
-    tateJacEquiv q M' lam (tateEnd q M' lam (Jac.mapIdx T s) x) ζ = tateMap lam (T ζ) (tateJacEquiv q M' lam x (s ζ)) :=
-  Subtype.ext (funext fun n => Jac.mapIdx_eval T s _ ζ)
 
 theorem tateJacEquiv_tateGL2_redQ (hGL : GL2Laws q M') (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M')
     (x : TateModule lam (Jac q M')) (ζ : Idx q) :
@@ -307,16 +291,11 @@ namespace IsComponent
 
 variable {y y₁ y₂ : AdelicSpan Φ} {u : ℤ_[q]ˣ} {F F₁ F₂ : CuspForm (Γfull q M') 2}
 
-theorem isComponentFn (h : IsComponent y u F) : IsComponentFn (q := q) y u ⇑F := h
-
 theorem unique (h₁ : IsComponent y u F₁) (h₂ : IsComponent y u F₂) : F₁ = F₂ :=
   DFunLike.coe_injective (IsComponentFn.unique h₁ h₂)
 
 theorem coe_eq {G : UpperHalfPlane → ℂ} (h₁ : IsComponent y u F) (h₂ : IsComponentFn (q := q) y u G) : ⇑F = G :=
   IsComponentFn.unique h₁ h₂
-
-theorem zero : IsComponent (0 : AdelicSpan Φ) u (0 : CuspForm (Γfull q M') 2) := fun h _ _ => by
-  rw [CuspForm.coe_zero, SlashAction.zero_slash]; rfl
 
 theorem add (h₁ : IsComponent y₁ u F₁) (h₂ : IsComponent y₂ u F₂) : IsComponent (y₁ + y₂) u (F₁ + F₂) :=
   fun h hh hp => by
@@ -409,16 +388,6 @@ theorem dQ_mem_gl2CongruenceSubgroup_one {w : ℤ_[q]ˣ} (hw : PadicInt.toZMod (
   ext i j
   simp only [CuspidalType.diagElem, Units.val_one]
   fin_cases i <;> fin_cases j <;> simp
-
-theorem dQ_mem_gl2CongruenceSubgroup_zero (u : ℤ_[q]ˣ) : dQ q u ∈ FLT.SmoothVectors.gl2CongruenceSubgroup q 0 := by
-  rw [LocalNewvector.mem_gl2CongruenceSubgroup_zero_iff]
-  constructor
-  · intro i j
-    rw [← map_diagZ, Matrix.GeneralLinearGroup.map_apply]
-    exact PadicInt.norm_le_one _
-  · intro i j
-    rw [← map_diagZ, ← map_inv, Matrix.GeneralLinearGroup.map_apply]
-    exact PadicInt.norm_le_one _
 
 theorem exists_unit_toZMod_eq (a : (ZMod q)ˣ) : ∃ u : ℤ_[q]ˣ, PadicInt.toZMod (u : ℤ_[q]) = a := by
   obtain ⟨x, hx⟩ := ZMod.ringHom_surjective (PadicInt.toZMod (p := q)) (a : ZMod q)
@@ -724,9 +693,6 @@ theorem conjElem_mul (a b : SL(2, ℤ)) : conjElem q (a * b) = conjElem q a * co
   rw [conjElem_eq, conjElem_eq, conjElem_eq, coe_SL_mul]
   group
 
-theorem conjElem_one : conjElem q 1 = 1 := by
-  rw [conjElem_eq, coe_SL_one, mul_one, inv_mul_cancel]
-
 theorem conjElem_inv (a : SL(2, ℤ)) : conjElem q a⁻¹ = (conjElem q a)⁻¹ := by
   rw [conjElem_eq, conjElem_eq, coe_SL_inv]
   group
@@ -971,10 +937,6 @@ theorem diamondLinH_diamondLinH (a b : (ZMod N)ˣ) (F : CuspForm (CohCarrier.Gam
       (by rw [map_mul, CuspForm.gamma0Units_gammaLift, CuspForm.gamma0Units_gammaLift])]
   rfl
 
-theorem diamondLinH_comm (a b : (ZMod N)ˣ) (F : CuspForm (CohCarrier.GammaH N H) k) :
-    CuspForm.diamondLinH k a (CuspForm.diamondLinH k b F) = CuspForm.diamondLinH k b (CuspForm.diamondLinH k a F) := by
-  rw [diamondLinH_diamondLinH, diamondLinH_diamondLinH, mul_comm]
-
 theorem diamondLinH_one (F : CuspForm (CohCarrier.GammaH N H) k) : CuspForm.diamondLinH k 1 F = F := by
   apply DFunLike.coe_injective
   rw [CuspForm.coe_diamondLinH_eq_slash k (CuspForm.stableD N H k) 1 1 (map_one _)]
@@ -1049,11 +1011,6 @@ theorem forall_entry_of_redQ_eq (q : ℕ) [Fact q.Prime] (γ : SL(2, ℤ)) (m : 
     ∀ i j : Fin 2, (((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod q) = (m : Matrix (Fin 2) (Fin 2) (ZMod q)) i j :=
   fun i j => by rw [← coe_redQ_apply, h]
 
-theorem redQ_eq_iff_forall_entry (q : ℕ) [Fact q.Prime] (γ : SL(2, ℤ)) (m : CuspidalType.GL2 q) :
-    ModularCurve.FullLevel.redQ q γ = m ↔
-      ∀ i j : Fin 2, (((γ : Matrix (Fin 2) (Fin 2) ℤ) i j : ℤ) : ZMod q) = (m : Matrix (Fin 2) (Fin 2) (ZMod q)) i j :=
-  ⟨forall_entry_of_redQ_eq q γ m, redQ_eq_of_forall_entry q γ m⟩
-
 theorem redQ_apply (q : ℕ) [Fact q.Prime] (γ : SL(2, ℤ)) :
     ModularCurve.FullLevel.redQ q γ =
       Matrix.SpecialLinearGroup.toGL (Matrix.SpecialLinearGroup.map (Int.castRingHom (ZMod q)) γ) := rfl
@@ -1083,25 +1040,6 @@ theorem exists_mem_Gamma_redQ_eq (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
     (CongruenceSubgroup.exists_mem_Gamma_map_eq_of_not_dvd M' q hqM').1 ⟨(m : Matrix (Fin 2) (Fin 2) (ZMod q)), hdet⟩
   refine ⟨γ, hγ, Matrix.GeneralLinearGroup.ext fun i j => ?_⟩
   rw [coe_redQ, hmap]
-
-theorem toZMod_natCast (q : ℕ) [Fact q.Prime] (ℓ : ℕ) : PadicInt.toZMod ((ℓ : ℤ_[q])) = (ℓ : ZMod q) :=
-  map_natCast _ _
-
-theorem exists_unit_coe_eq_natCast_of_not_dvd (q : ℕ) [Fact q.Prime] {ℓ : ℕ} (hℓ : ¬ q ∣ ℓ) :
-    ∃ u : ℤ_[q]ˣ, (u : ℤ_[q]) = ℓ := by
-  haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
-  have hu : IsUnit ((ℓ : ℤ_[q])) := by
-    by_contra hna
-    have hmem : (ℓ : ℤ_[q]) ∈ IsLocalRing.maximalIdeal ℤ_[q] :=
-      (IsLocalRing.mem_maximalIdeal _).2 (mem_nonunits_iff.2 hna)
-    rw [← PadicInt.ker_toZMod, RingHom.mem_ker, map_natCast, ZMod.natCast_eq_zero_iff] at hmem
-    exact hℓ hmem
-  exact ⟨hu.unit, hu.unit_spec⟩
-
-theorem unitsMap_unitOfCoprime {n m : ℕ} [NeZero m] (h : n ∣ m) (ℓ : ℕ) (h₁ : ℓ.Coprime m) (h₂ : ℓ.Coprime n) :
-    ZMod.unitsMap h (ZMod.unitOfCoprime ℓ h₁) = ZMod.unitOfCoprime ℓ h₂ := by
-  apply Units.ext
-  rw [ZMod.unitsMap_def, Units.coe_map, ZMod.coe_unitOfCoprime, ZMod.coe_unitOfCoprime, MonoidHom.coe_coe, map_natCast]
 
 end Ws41.E4Kit
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_exists_injective_dual_baseChange_tateModule_jac_of_isNewform_of_range_eq_span.Ws41.E4.Arch P2MW.S_ModularCurve_FullLevel_exists_injective_dual_baseChange_tateModule_jac_of_isNewform_of_range_eq_span.Ws41 P2MW.S_ModularCurve_FullLevel_exists_injective_dual_baseChange_tateModule_jac_of_isNewform_of_range_eq_span.Ws41.E4"
@@ -1152,13 +1090,6 @@ theorem diagElem_one : CuspidalType.diagElem q 1 = 1 := by
 theorem diagElem_inv (a : (ZMod q)ˣ) :
     (CuspidalType.diagElem q a)⁻¹ = CuspidalType.diagElem q a⁻¹ :=
   inv_eq_of_mul_eq_one_right (by rw [← diagElem_mul, mul_inv_cancel, diagElem_one])
-
-theorem diagElem_mul_diagOneElem_comm (a b : (ZMod q)ˣ) :
-    CuspidalType.diagElem q a * ModularCurve.FullLevel.diagOneElem q b =
-      ModularCurve.FullLevel.diagOneElem q b * CuspidalType.diagElem q a := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [Units.val_mul, Units.val_mul, coe_diagElem, ModularCurve.FullLevel.coe_diagOneElem]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem coe_diagElem_mul_diagOneElem (a b : (ZMod q)ˣ) :
     ((CuspidalType.diagElem q a * ModularCurve.FullLevel.diagOneElem q b : CuspidalType.GL2 q) :

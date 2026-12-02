@@ -43,26 +43,6 @@ theorem comp_rTensor_apply_tmul (σ : S →ₐ[R] T) {P N : Type*} [AddCommGroup
   rw [LinearMap.comp_apply, LinearMap.restrictScalars_apply, LinearMap.rTensor_tmul,
     AlgHom.toLinearMap_apply, hb, ξ.map_smul]
 
-theorem rTensor_liftBaseChange_tmul (σ : S →ₐ[R] T) {P Q : Type*} [AddCommGroup P] [Module R P]
-    [AddCommGroup Q] [Module R Q] (u : P →ₗ[R] S ⊗[R] Q) (b : S) (p : P) :
-    σ.toLinearMap.rTensor Q (u.liftBaseChange S (b ⊗ₜ p)) = σ b • σ.toLinearMap.rTensor Q (u p) := by
-  rw [LinearMap.liftBaseChange_tmul, rTensor_algHom_smul]
-
-theorem finitePresentation_tensorProduct (M N : Type*) [AddCommGroup M] [Module R M]
-    [AddCommGroup N] [Module R N] [Module.FinitePresentation R M] [Module.FinitePresentation R N] :
-    Module.FinitePresentation R (M ⊗[R] N) := by
-  classical
-  obtain ⟨n, K, e, hK⟩ := Module.FinitePresentation.exists_fin R N
-  haveI : Module.FinitePresentation R (M ⊗[R] (Fin n → R)) :=
-    Module.FinitePresentation.of_equiv (TensorProduct.piScalarRight R R M (Fin n)).symm
-  haveI : Module.Finite R K := Module.Finite.iff_fg.mpr hK
-  refine Module.finitePresentation_of_surjective
-    ((e.symm.toLinearMap ∘ₗ K.mkQ).lTensor M)
-    (LinearMap.lTensor_surjective M (e.symm.surjective.comp (Submodule.mkQ_surjective K))) ?_
-  rw [LinearMap.lTensor_comp, LinearMap.ker_comp, ← LinearEquiv.coe_lTensor, LinearEquiv.ker,
-    Submodule.comap_bot, lTensor_mkQ]
-  exact Module.Finite.iff_fg.mp inferInstance
-
 end Helpers
 
 section Cocone
@@ -274,24 +254,6 @@ theorem hom_inj [Module.Finite B₀ P] (i : ι) (φ φ' : B i ⊗[B₀] P →ₗ
 
 include hg hsurj hzero in
 
-theorem hom_surj [Module.FinitePresentation B₀ P] (φ : Bω ⊗[B₀] P →ₗ[Bω] Bω ⊗[B₀] Q) :
-    ∃ (i : ι) (φᵢ : B i ⊗[B₀] P →ₗ[B i] B i ⊗[B₀] Q),
-      φ.restrictScalars B₀ ∘ₗ (g i).toLinearMap.rTensor P =
-        (g i).toLinearMap.rTensor Q ∘ₗ φᵢ.restrictScalars B₀ := by
-  have := directedSystem_linear B τ
-  let w : P →ₗ[B₀] Bω ⊗[B₀] Q := φ.restrictScalars B₀ ∘ₗ TensorProduct.mk B₀ Bω P 1
-  obtain ⟨i, u, hu⟩ := exists_factor_of_finitePresentation (G := fun k => B k ⊗[B₀] Q)
-    (fun k l h => (τ k l h).toLinearMap.rTensor Q) (fun k => (g k).toLinearMap.rTensor Q)
-    (gQ_compat B τ Bω g hg Q) (gQ_surj B τ Bω g hg hsurj Q) (gQ_zero B τ Bω g hg hsurj hzero Q) w
-  refine ⟨i, u.liftBaseChange (B i), ?_⟩
-  apply TensorProduct.ext'
-  intro b p
-  rw [comp_rTensor_apply_tmul, rTensor_comp_apply_tmul, LinearMap.liftBaseChange_tmul, one_smul]
-  congr 1
-  exact (LinearMap.congr_fun hu p).symm
-
-include hg hsurj hzero in
-
 theorem iso_desc [Module.FinitePresentation B₀ P] [Module.FinitePresentation B₀ Q]
     (e : Bω ⊗[B₀] P ≃ₗ[Bω] Bω ⊗[B₀] Q) :
     ∃ (i : ι) (eᵢ : B i ⊗[B₀] P ≃ₗ[B i] B i ⊗[B₀] Q),
@@ -410,155 +372,6 @@ theorem iso_desc [Module.FinitePresentation B₀ P] [Module.FinitePresentation B
   change e (1 ⊗ₜ p) = (g k).toLinearMap.rTensor Q (ψ k hik (1 ⊗ₜ p))
   simp only [ψ, LinearMap.liftBaseChange_tmul, one_smul, LinearMap.comp_apply, gQ_compat B τ Bω g hg Q]
   exact (hu p).symm
-
-omit [DirectedSystem B (fun i j h => τ i j h)] in
-include hg hsurj in
-
-theorem obj (Y : Type w) [AddCommGroup Y] [Module Bω Y] [Module.FinitePresentation Bω Y] :
-    ∃ (i : ι) (Pᵢ : Type u) (_ : AddCommGroup Pᵢ) (_ : Module (B i) Pᵢ),
-      Module.FinitePresentation (B i) Pᵢ ∧
-      Nonempty (letI := (g i).toRingHom.toAlgebra; Bω ⊗[B i] Pᵢ ≃ₗ[Bω] Y) := by
-  classical
-  obtain ⟨n, K, e, hK⟩ := Module.FinitePresentation.exists_fin Bω Y
-  obtain ⟨m, v, hv⟩ := Submodule.fg_iff_exists_fin_generating_family.mp hK
-  choose i₀ x₀ hx₀ using fun a : Fin m × Fin n => hsurj (v a.1 a.2)
-  obtain ⟨i, hi⟩ := Finset.exists_le (Finset.univ.image i₀)
-  have hle : ∀ a, i₀ a ≤ i := fun a => hi _ (Finset.mem_image_of_mem _ (Finset.mem_univ a))
-  let y : Fin m → (Fin n → B i) := fun a k => τ (i₀ (a, k)) i (hle _) (x₀ (a, k))
-  have hy : ∀ a k, g i (y a k) = v a k := fun a k => by
-    simp only [y]
-    rw [← AlgHom.comp_apply, hg]
-    exact hx₀ (a, k)
-  let Kᵢ : Submodule (B i) (Fin n → B i) := Submodule.span (B i) (Set.range y)
-  letI : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
-  have halg : ∀ b : B i, algebraMap (B i) Bω b = g i b := fun b => rfl
-  refine ⟨i, (Fin n → B i) ⧸ Kᵢ, inferInstance, inferInstance, ?_, ⟨?_⟩⟩
-  · exact Module.finitePresentation_of_surjective Kᵢ.mkQ (Submodule.mkQ_surjective Kᵢ)
-      (by rw [Submodule.ker_mkQ]; exact Submodule.fg_span (Set.finite_range y))
-  · let π := TensorProduct.piScalarRight (B i) Bω Bω (Fin n)
-    refine TensorProduct.AlgebraTensorModule.tensorQuotientEquiv Bω (B i) Bω Kᵢ ≪≫ₗ
-      Submodule.Quotient.equiv _ K π ?_ ≪≫ₗ e.symm
-    apply le_antisymm
-    · rintro _ ⟨x, ⟨w, rfl⟩, rfl⟩
-      induction w using TensorProduct.induction_on with
-      | zero => simp
-      | add w₁ w₂ h₁ h₂ => simpa only [map_add] using add_mem h₁ h₂
-      | tmul b k =>
-        obtain ⟨k, hk⟩ := k
-        simp only [TensorProduct.AlgebraTensorModule.lTensor_tmul, LinearMap.restrictScalars_apply,
-          Submodule.subtype_apply, LinearEquiv.coe_coe, π, TensorProduct.piScalarRight_apply,
-          TensorProduct.piScalarRightHom_tmul]
-        induction hk using Submodule.span_induction generalizing b with
-        | mem z hz =>
-          obtain ⟨a, rfl⟩ := hz
-          have : (fun j => y a j • b) = b • v a := by
-            funext j
-            simp [Algebra.smul_def, halg, hy, mul_comm]
-          rw [this, ← hv]
-          exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨a, rfl⟩)
-        | zero =>
-          simp only [Pi.zero_apply, zero_smul]
-          exact zero_mem K
-        | add z₁ z₂ _ _ h₁ h₂ =>
-          have : (fun j => (z₁ + z₂) j • b) = (fun j => z₁ j • b) + (fun j => z₂ j • b) := by
-            funext j
-            simp [add_smul]
-          rw [this]
-          exact add_mem (h₁ b) (h₂ b)
-        | smul c z _ hz =>
-          have : (fun j => (c • z) j • b) = fun j => z j • (c • b) := by
-            funext j
-            simp [mul_comm c, mul_smul]
-          rw [this]
-          exact hz _
-    · rw [← hv, Submodule.span_le]
-      rintro _ ⟨a, rfl⟩
-      refine ⟨(1 : Bω) ⊗ₜ y a, ⟨(1 : Bω) ⊗ₜ ⟨y a, Submodule.subset_span ⟨a, rfl⟩⟩, rfl⟩, ?_⟩
-      simp only [LinearEquiv.coe_coe, π, TensorProduct.piScalarRight_apply,
-        TensorProduct.piScalarRightHom_tmul]
-      funext j
-      simp [Algebra.smul_def, halg, hy]
-
-omit [Nonempty ι] in
-include hg hsurj hzero in
-
-theorem iso_desc_stage {i : ι} (M N : Type*) [AddCommGroup M] [Module (B i) M]
-    [Module.FinitePresentation (B i) M] [AddCommGroup N] [Module (B i) N]
-    [Module.FinitePresentation (B i) N]
-    (e : letI := (g i).toRingHom.toAlgebra; Bω ⊗[B i] M ≃ₗ[Bω] Bω ⊗[B i] N) :
-    ∃ (j : ι) (hij : i ≤ j),
-      Nonempty (letI := (τ i j hij).toRingHom.toAlgebra; B j ⊗[B i] M ≃ₗ[B j] B j ⊗[B i] N) := by
-  letI algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
-  let ι' := {j : ι // i ≤ j}
-  letI : Nonempty ι' := ⟨⟨i, le_rfl⟩⟩
-  haveI : IsDirectedOrder ι' := ⟨fun a b => by
-    obtain ⟨k, h1, h2⟩ := exists_ge_ge a.1 b.1
-    exact ⟨⟨k, a.2.trans h1⟩, h1, h2⟩⟩
-  let B' : ι' → Type u := fun j => B j.1
-  letI algj : ∀ j : ι', Algebra (B i) (B' j) := fun j => (τ i j.1 j.2).toRingHom.toAlgebra
-  let τ' : ∀ j k : ι', j ≤ k → B' j →ₐ[B i] B' k := fun j k h =>
-    { (τ j.1 k.1 h).toRingHom with
-      commutes' := fun b => by
-        change τ j.1 k.1 h (τ i j.1 j.2 b) = τ i k.1 k.2 b
-        exact DirectedSystem.map_map (f := fun i j h => ⇑(τ i j h)) j.2 h b }
-  haveI : DirectedSystem B' (fun j k h => τ' j k h) :=
-    ⟨fun j x => DirectedSystem.map_self (f := fun i j h => ⇑(τ i j h)) x,
-     fun a b c h1 h2 x => DirectedSystem.map_map (f := fun i j h => ⇑(τ i j h)) h1 h2 x⟩
-  let g' : ∀ j : ι', B' j →ₐ[B i] Bω := fun j =>
-    { (g j.1).toRingHom with
-      commutes' := fun b => by
-        change g j.1 (τ i j.1 j.2 b) = g i b
-        rw [← AlgHom.comp_apply, hg] }
-  have hg' : ∀ j k (h : j ≤ k), (g' k).comp (τ' j k h) = g' j := fun j k h =>
-    AlgHom.ext fun x => by
-      change g k.1 (τ j.1 k.1 h x) = g j.1 x
-      rw [← AlgHom.comp_apply, hg]
-  have hsurj' : ∀ b : Bω, ∃ j x, g' j x = b := fun b => by
-    obtain ⟨i₁, x, rfl⟩ := hsurj b
-    obtain ⟨k, h1, h2⟩ := exists_ge_ge i i₁
-    refine ⟨⟨k, h1⟩, τ i₁ k h2 x, ?_⟩
-    change g k (τ i₁ k h2 x) = g i₁ x
-    rw [← AlgHom.comp_apply, hg]
-  have hzero' : ∀ j (x : B' j), g' j x = 0 → ∃ (k : ι') (h : j ≤ k), τ' j k h x = 0 :=
-    fun j x hx => by
-      obtain ⟨k, hjk, hk⟩ := hzero j.1 x hx
-      exact ⟨⟨k, j.2.trans hjk⟩, hjk, hk⟩
-  obtain ⟨j, eⱼ, -⟩ := iso_desc B' τ' Bω g' hg' hsurj' hzero' M N e
-  exact ⟨j.1, j.2, ⟨eⱼ⟩⟩
-
-include hg hsurj hzero in
-
-theorem inv_desc [Module.FinitePresentation B₀ P] [Module.Invertible Bω (Bω ⊗[B₀] P)] :
-    ∃ i : ι, Module.Invertible (B i) (B i ⊗[B₀] P) := by
-  haveI : Module.FinitePresentation Bω (Module.Dual Bω (Bω ⊗[B₀] P)) :=
-    Module.finitePresentation_of_projective _ _
-  obtain ⟨i, D, _, _, hD, ⟨eD⟩⟩ := obj B τ Bω g hg hsurj (Module.Dual Bω (Bω ⊗[B₀] P))
-  letI algω : Algebra (B i) Bω := (g i).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) Bω := IsScalarTower.of_algebraMap_eq fun x => by
-    change algebraMap B₀ Bω x = g i (algebraMap B₀ (B i) x)
-    simp
-  haveI := hD
-  haveI := finitePresentation_tensorProduct (R := B i) (B i ⊗[B₀] P) D
-  let e1 := TensorProduct.AlgebraTensorModule.distribBaseChange (B i) Bω (B i ⊗[B₀] P) D
-  let e2 : Bω ⊗[B i] (B i ⊗[B₀] P) ≃ₗ[Bω] Bω ⊗[B₀] P :=
-    TensorProduct.AlgebraTensorModule.cancelBaseChange B₀ (B i) Bω Bω P
-  let e3 : (Bω ⊗[B₀] P) ⊗[Bω] Module.Dual Bω (Bω ⊗[B₀] P) ≃ₗ[Bω] Bω :=
-    TensorProduct.comm _ _ _ ≪≫ₗ Module.Invertible.linearEquiv Bω _
-  let e4 : Bω ≃ₗ[Bω] Bω ⊗[B i] B i := (TensorProduct.AlgebraTensorModule.rid (B i) Bω Bω).symm
-  let e : Bω ⊗[B i] ((B i ⊗[B₀] P) ⊗[B i] D) ≃ₗ[Bω] Bω ⊗[B i] B i :=
-    e1 ≪≫ₗ TensorProduct.congr e2 eD ≪≫ₗ e3 ≪≫ₗ e4
-  obtain ⟨j, hij, ⟨eⱼ⟩⟩ := iso_desc_stage B τ Bω g hg hsurj hzero ((B i ⊗[B₀] P) ⊗[B i] D) (B i) e
-  letI algj : Algebra (B i) (B j) := (τ i j hij).toRingHom.toAlgebra
-  haveI : IsScalarTower B₀ (B i) (B j) := IsScalarTower.of_algebraMap_eq fun x => by
-    change algebraMap B₀ (B j) x = τ i j hij (algebraMap B₀ (B i) x)
-    simp
-  let f : (B j ⊗[B₀] P) ⊗[B j] (B j ⊗[B i] D) ≃ₗ[B j] B j :=
-    (TensorProduct.congr
-        (TensorProduct.AlgebraTensorModule.cancelBaseChange B₀ (B i) (B j) (B j) P)
-        (LinearEquiv.refl (B j) _)).symm ≪≫ₗ
-      (TensorProduct.AlgebraTensorModule.distribBaseChange (B i) (B j) (B i ⊗[B₀] P) D).symm ≪≫ₗ
-      eⱼ ≪≫ₗ TensorProduct.AlgebraTensorModule.rid (B i) (B j) (B j)
-  exact ⟨j, Module.Invertible.left f⟩
 
 end Descent
 

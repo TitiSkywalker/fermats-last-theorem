@@ -198,10 +198,6 @@ theorem finFactor_archRealGLAt (m : GL (Fin 2) ℝ) :
       archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) m = 1
   rw [ratArchGL2_archRealGLAt, inv_mul_cancel]
 
-theorem coe_finFactor (Y : AdelicGL2 (𝓞 ℚ) ℚ) :
-    ((RSCarrier.finFactor Y : finiteAdelicGL2Subgroup ℚ) : AdelicGL2 (𝓞 ℚ) ℚ) =
-      (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 Y))⁻¹ * Y := rfl
-
 theorem transposeInvN_mem (g : finiteAdelicGL2Subgroup ℚ) :
     transposeInvN (Fin 2) (g : AdelicGL2 (𝓞 ℚ) ℚ) ∈ finiteAdelicGL2Subgroup ℚ := by
   rw [mem_finiteAdelicGL2Subgroup_iff]
@@ -252,20 +248,6 @@ theorem continuous_det_adelic : Continuous fun g : AdelicGL2 (𝓞 ℚ) ℚ => M
 theorem continuous_ideleNorm_det_coe :
     Continuous fun g : finiteAdelicGL2Subgroup ℚ => ideleNorm ℚ (Matrix.GeneralLinearGroup.det (g : AdelicGL2 (𝓞 ℚ) ℚ)) :=
   ((NumberField.TateGlobal.continuous_ideleNorm ℚ).comp continuous_det_adelic).comp continuous_subtype_val
-
-theorem ideleNorm_det_globalPoints (γ : GL (Fin 2) ℚ) :
-    ideleNorm ℚ (Matrix.GeneralLinearGroup.det (globalPoints (𝓞 ℚ) ℚ γ)) = 1 := by
-  letI : MeasurableSpace (AdeleRing (𝓞 ℚ) ℚ) := NumberField.AdelicHaar.adeleBorel (𝓞 ℚ) ℚ
-  haveI : BorelSpace (AdeleRing (𝓞 ℚ) ℚ) := NumberField.AdelicHaar.borelSpace_adeleBorel (𝓞 ℚ) ℚ
-  have h := NumberField.AdeleRing.distribHaarChar_algebraMap ℚ (Matrix.GeneralLinearGroup.det γ)
-  unfold ideleNorm
-  rw [show globalPoints (𝓞 ℚ) ℚ γ = Matrix.GeneralLinearGroup.map (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)) γ from rfl,
-    Matrix.GeneralLinearGroup.map_det]
-  rw [show (Units.map ((algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) : ℚ →* AdeleRing (𝓞 ℚ) ℚ)))
-      (Matrix.GeneralLinearGroup.det γ) =
-      Units.map (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)).toMonoidHom (Matrix.GeneralLinearGroup.det γ) from rfl]
-  rw [h]
-  rfl
 
 theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) = iotaGL (localAt ℚ v g) := by
@@ -400,12 +382,6 @@ theorem norm_dualWhittakerFn3_iotaGL_unipotentGL2_mul {ψ : AddChar (AdeleRing (
 theorem translate_mem_gl3CyclicSubspace (W : LocalGL3 v → ℂ) (m : LocalGL3 v) :
     (fun h => W (h * m)) ∈ gl3CyclicSubspace W :=
   Submodule.subset_span ⟨m, rfl⟩
-
-theorem isGL3PsiWhittakerFn_translate {ψ : AddChar (v.adicCompletion ℚ) ℂ} {W : LocalGL3 v → ℂ}
-    (hW : IsGL3PsiWhittakerFn ψ W) (m : LocalGL3 v) : IsGL3PsiWhittakerFn ψ (fun h => W (h * m)) := by
-  intro x y z g
-  show W (upperUnipotent3 x y z * g * m) = ψ (x + y) * W (g * m)
-  rw [mul_assoc, hW]
 
 theorem dualWhittakerFn3_mul_eq (W : LocalGL3 v → ℂ) (m h : LocalGL3 v) :
     dualWhittakerFn3 W (h * m) = dualWhittakerFn3 (fun x => W (x * transposeInv3 m)) h := by

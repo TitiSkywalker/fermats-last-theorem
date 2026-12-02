@@ -154,12 +154,6 @@ theorem kirchhoffCount_pos [Nonempty ι] {e : ι → ℕ} (he : ∀ x, 0 < e x) 
   refine Finset.sum_pos' (fun x _ => Nat.zero_le _) ⟨x₀, Finset.mem_univ x₀, ?_⟩
   exact Finset.prod_pos fun y _ => he y
 
-theorem kirchhoffCount_const_one : kirchhoffCount (fun _ : ι => 1) = Fintype.card ι := by
-  rw [kirchhoffCount_def]
-  trans ∑ _x : ι, 1
-  · exact Finset.sum_congr rfl fun x _ => Finset.prod_const_one
-  · rw [Finset.sum_const, Finset.card_univ, smul_eq_mul, mul_one]
-
 end KirchhoffCount
 
 end ModularCurve

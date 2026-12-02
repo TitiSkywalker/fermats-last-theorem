@@ -34,8 +34,6 @@ theorem one_lt_qv : 1 < qv K v := by
 
 theorem qv_pos : 0 < qv K v := lt_trans zero_lt_one (one_lt_qv K v)
 
-theorem qv_ne_zero : qv K v ≠ 0 := (qv_pos K v).ne'
-
 theorem mem_integers_iff_norm (y : v.adicCompletion K) :
     y ∈ v.adicCompletionIntegers K ↔ ‖y‖ ≤ 1 := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
@@ -87,14 +85,6 @@ theorem norm_eq_one_iff_v (x : v.adicCompletion K) :
   · intro h
     have := norm_eq_zpow_of_v_eq_exp K v (k := 0) (by rw [h, WithZero.exp_zero])
     rwa [zpow_zero] at this
-
-theorem zpow_add_one_le_norm_of_lt {x : v.adicCompletion K} {n : ℤ} (h : qv K v ^ n < ‖x‖) :
-    qv K v ^ (n + 1) ≤ ‖x‖ := by
-  rcases norm_eq_zero_or_zpow K v x with h0 | ⟨k, hk⟩
-  · rw [h0] at h; exact absurd h (not_lt.2 (zpow_nonneg (qv_pos K v).le _))
-  · rw [hk] at h ⊢
-    have hlt : n < k := (zpow_lt_zpow_iff_right₀ (one_lt_qv K v)).1 h
-    exact zpow_le_zpow_right₀ (one_lt_qv K v).le (by omega)
 
 theorem exists_norm_eq_inv : ∃ ϖ : v.adicCompletion K, ‖ϖ‖ = (qv K v)⁻¹ := by
   obtain ⟨x, hx⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective K v (WithZero.exp (-1))
@@ -216,10 +206,6 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
     · simpa using hy
     · simp
     · simpa using hb.le
-
-theorem unipotentGL2_mem_iff (y : Kv) : unipotentGL2 y ∈ localIntegralSet K v ↔ ‖y‖ ≤ 1 := by
-  rw [upper_mem_iff K v (A := 1) (B := y) (D := 1) (unipotentGL2_coe y)]
-  simp
 
 theorem diagUnits2_mem_iff (t₁ t₂ : Kvˣ) :
     diagUnits2 t₁ t₂ ∈ localIntegralSet K v ↔ ‖(t₁ : Kv)‖ = 1 ∧ ‖(t₂ : Kv)‖ = 1 := by
@@ -368,109 +354,11 @@ open AutomorphicForm.LocalWeight
 
 variable {F : Type*} [NormedField F]
 
-theorem det_norm_pos (x : GL (Fin 2) F) : 0 < ‖(x : Matrix (Fin 2) (Fin 2) F).det‖ :=
-  norm_pos_iff.mpr (Matrix.isUnits_det_units x).ne_zero
-
-theorem row0_ne_zero (x : GL (Fin 2) F) :
-    ¬ ((x : Matrix (Fin 2) (Fin 2) F) 0 0 = 0 ∧ (x : Matrix (Fin 2) (Fin 2) F) 0 1 = 0) := by
-  rintro ⟨h0, h1⟩
-  have hdet : (x : Matrix (Fin 2) (Fin 2) F).det = 0 := by
-    rw [Matrix.det_fin_two, h0, h1]; ring
-  exact (Matrix.isUnits_det_units x).ne_zero hdet
-
-theorem topMax_pos (x : GL (Fin 2) F) :
-    0 < max ‖(x : Matrix (Fin 2) (Fin 2) F) 0 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) 0 1‖ := by
-  rcases lt_or_ge 0 (max ‖(x : Matrix (Fin 2) (Fin 2) F) 0 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) 0 1‖) with h | h
-  · exact h
-  · exfalso
-    have h0 : ‖(x : Matrix (Fin 2) (Fin 2) F) 0 0‖ ≤ 0 := (le_max_left _ _).trans h
-    have h1 : ‖(x : Matrix (Fin 2) (Fin 2) F) 0 1‖ ≤ 0 := (le_max_right _ _).trans h
-    exact row0_ne_zero x ⟨norm_le_zero_iff.mp h0, norm_le_zero_iff.mp h1⟩
-
-theorem arg_pos (x : GL (Fin 2) F) :
-    0 < max ‖(x : Matrix (Fin 2) (Fin 2) F) 0 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) 0 1‖ *
-        AdelicHeight.rowMaxNorm (x : Matrix (Fin 2) (Fin 2) F) / ‖(x : Matrix (Fin 2) (Fin 2) F).det‖ :=
-  div_pos (mul_pos (topMax_pos x) (AdelicHeight.rowMaxNorm_pos x)) (det_norm_pos x)
-
-theorem continuous_weight : Continuous (weight : GL (Fin 2) F → ℝ) := by
-  have hc : ∀ i j : Fin 2, Continuous fun x : GL (Fin 2) F => ‖(x : Matrix (Fin 2) (Fin 2) F) i j‖ :=
-    fun i j => (Units.continuous_val.matrix_elem i j).norm
-  have hdet : Continuous fun x : GL (Fin 2) F => ‖(x : Matrix (Fin 2) (Fin 2) F).det‖ :=
-    (Units.continuous_val.matrix_det).norm
-  unfold weight
-  refine continuous_const.mul (Continuous.log ?_ fun x => (arg_pos x).ne')
-  exact (((hc 0 0).max (hc 0 1)).mul ((hc 1 0).max (hc 1 1))).div hdet fun x => (det_norm_pos x).ne'
-
-theorem weight_eq (x : GL (Fin 2) F) :
-    weight x = 2 * Real.log
-      (max ‖(x : Matrix (Fin 2) (Fin 2) F) 0 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) 0 1‖ *
-        max ‖(x : Matrix (Fin 2) (Fin 2) F) 1 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) 1 1‖ /
-        ‖(x : Matrix (Fin 2) (Fin 2) F).det‖) := rfl
-
-theorem weight_diagUnits2_mul (t₁ t₂ : Fˣ) (x : GL (Fin 2) F) :
-    weight (diagUnits2 t₁ t₂ * x) = weight x := by
-  rw [weight_eq, weight_eq]
-  congr 2
-  have hM : ((diagUnits2 t₁ t₂ * x : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) =
-      !![(t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 0, (t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 1;
-        (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 0, (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 1] := by
-    rw [Units.val_mul, LanglandsTunnell.CubicInduction.coe_diagUnits2]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  rw [hM, Matrix.det_fin_two_of]
-  have h1 : 0 < ‖(t₁ : F)‖ := norm_pos_iff.2 t₁.ne_zero
-  have h2 : 0 < ‖(t₂ : F)‖ := norm_pos_iff.2 t₂.ne_zero
-  have hdet : (t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 0 * ((t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 1) -
-      (t₁ : F) * (x : Matrix (Fin 2) (Fin 2) F) 0 1 * ((t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F) 1 0) =
-      (t₁ : F) * (t₂ : F) * (x : Matrix (Fin 2) (Fin 2) F).det := by
-    rw [Matrix.det_fin_two]; ring
-  simp only [Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, norm_mul]
-  rw [hdet, norm_mul, norm_mul, ← mul_max_of_nonneg _ _ h1.le, ← mul_max_of_nonneg _ _ h2.le]
-  field_simp
-
 section Ultra
 
 variable [IsUltrametricDist F]
 
-theorem norm_mul_entry_le_rowMax (M N : Matrix (Fin 2) (Fin 2) F) (hN : ∀ i j, ‖N i j‖ ≤ 1) (i j : Fin 2) :
-    ‖(M * N) i j‖ ≤ max ‖M i 0‖ ‖M i 1‖ := by
-  rw [Matrix.mul_apply, Fin.sum_univ_two]
-  refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
-  · rw [norm_mul]
-    exact (mul_le_of_le_one_right (norm_nonneg _) (hN 0 j)).trans (le_max_left _ _)
-  · rw [norm_mul]
-    exact (mul_le_of_le_one_right (norm_nonneg _) (hN 1 j)).trans (le_max_right _ _)
-
-theorem rowMax_mul_le (M N : Matrix (Fin 2) (Fin 2) F) (hN : ∀ i j, ‖N i j‖ ≤ 1) (i : Fin 2) :
-    max ‖(M * N) i 0‖ ‖(M * N) i 1‖ ≤ max ‖M i 0‖ ‖M i 1‖ :=
-  max_le (norm_mul_entry_le_rowMax M N hN i 0) (norm_mul_entry_le_rowMax M N hN i 1)
-
-theorem rowMax_mul_eq (x k : GL (Fin 2) F) (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1)
-    (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1) (i : Fin 2) :
-    max ‖((x * k : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i 0‖ ‖((x * k : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i 1‖ =
-      max ‖(x : Matrix (Fin 2) (Fin 2) F) i 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) i 1‖ := by
-  refine le_antisymm ?_ ?_
-  · rw [Units.val_mul]; exact rowMax_mul_le _ _ hk i
-  · have hx : (x : Matrix (Fin 2) (Fin 2) F) = ((x * k : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) *
-        ((k⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
-      rw [← Units.val_mul, mul_assoc, mul_inv_cancel, mul_one]
-    conv_lhs => rw [hx]
-    exact rowMax_mul_le _ _ hk' i
-
-theorem weight_mul_of_norm_le_one (x k : GL (Fin 2) F) (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1)
-    (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1)
-    (hdet : ‖(k : Matrix (Fin 2) (Fin 2) F).det‖ = 1) :
-    weight (x * k) = weight x := by
-  rw [weight_eq, weight_eq]
-  have h0 := rowMax_mul_eq x k hk hk' 0
-  have h1 := rowMax_mul_eq x k hk hk' 1
-  rw [h0, h1, Units.val_mul, Matrix.det_mul, norm_mul, hdet, mul_one]
-
 end Ultra
-
-theorem weight_unipotentGL2 (y : F) : weight (unipotentGL2 y) = 2 * Real.log (max 1 ‖y‖) := by
-  rw [weight_eq, unipotentGL2_coe, Matrix.det_fin_two_of]
-  simp
 
 end WeightKit
 
@@ -498,20 +386,6 @@ theorem continuous_unipotentGL2' : Continuous (fun y : Kv => (unipotentGL2 y : G
     rw [this]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
-
-theorem weight_unipotentGL2_mul {y : Kv} {k : GL (Fin 2) Kv} (hk : k ∈ localIntegralSet K v) :
-    LocalWeight.weight (unipotentGL2 y * k) = 2 * Real.log (max 1 ‖y‖) := by
-  have hK := (mem_localIntegralSet_iff_norm K v k).1 hk
-  have hK' := (mem_localIntegralSet_iff_norm K v k⁻¹).1 (inv_mem_localIntegralSet K v hk)
-  rw [WeightKit.weight_mul_of_norm_le_one _ _ hK.1 hK'.1 hK.2, WeightKit.weight_unipotentGL2]
-
-theorem norm_sub_le_one_of_eq {y y' : Kv} {k k' : GL (Fin 2) Kv} (hk : k ∈ localIntegralSet K v)
-    (hk' : k' ∈ localIntegralSet K v) (h : unipotentGL2 y * k = unipotentGL2 y' * k') : ‖y' - y‖ ≤ 1 := by
-  have h2 : unipotentGL2 (y' - y) = k * k'⁻¹ := by
-    rw [sub_eq_neg_add, unipotentGL2_add, ← unipotentGL2_inv K v, eq_mul_inv_iff_mul_eq, mul_assoc, ← h,
-      ← mul_assoc, inv_mul_cancel, one_mul]
-  rw [← unipotentGL2_mem_iff K v, h2]
-  exact mul_mem_localIntegralSet K v hk (inv_mem_localIntegralSet K v hk')
 
 def NK : Set (GL (Fin 2) Kv) := {x | ∃ (y : Kv) (k : GL (Fin 2) Kv), k ∈ localIntegralSet K v ∧ x = unipotentGL2 y * k}
 
@@ -554,8 +428,6 @@ scoped instance isScalarTower_int : IsScalarTower (v.adicCompletionIntegers K) (
     (w.1.adicCompletion L) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 
-theorem liesOver : w.1.asIdeal.LiesOver v.asIdeal := ⟨(congrArg HeightOneSpectrum.asIdeal w.2).symm⟩
-
 variable (hw : Ideal.ramificationIdx' (HeightOneSpectrum.under (𝓞 K) w.1).asIdeal w.1.asIdeal = 1)
 include hw
 
@@ -584,20 +456,6 @@ theorem exists_eq_algebraMap_mul_unit {y : Lw} (hy : y ≠ 0) :
     exact hy0 hx.symm
   refine ⟨x, hx0, ?_⟩
   rw [map_mul, map_inv₀, v_algebraMap K L v w hw, hx, mul_inv_cancel₀ hy0]
-
-theorem qv_w_eq_pow : qv L w.1 = qv K v ^ Module.finrank Kv Lw := by
-  have hef := HeightOneSpectrum.adicCompletion.ramificationIdx_mul_inertiaDeg_eq_finrank K L w
-  have hw' : v.asIdeal.ramificationIdx' w.1.asIdeal = 1 := by
-    have h2 : HeightOneSpectrum.under (𝓞 K) w.1 = v := w.2
-    have h3 := hw
-    rw [h2] at h3
-    exact h3
-  rw [hw', one_mul] at hef
-  haveI := liesOver K L v w
-  unfold qv
-  rw [Ideal.absNorm_eq_pow_inertiaDeg_of_liesOver w.1.asIdeal v.asIdeal v.isPrime v.ne_bot, hef]
-  push_cast
-  rfl
 
 omit hw in
 
@@ -835,12 +693,6 @@ theorem torus_comm {a b : Kvˣ} (hab : a ≠ b) {α β : Lwˣ} (hT : TorusHyp K 
     ((t : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw) * ((s : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw)
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, s01, s10, t01, t10, mul_comm]
-
-theorem weight_torus_mul {a b : Kvˣ} (hab : a ≠ b) {α β : Lwˣ} (hT : TorusHyp K L v w θ a b α β)
-    (t : sigmaCentralizer θG (diagUnits2 α β)) (x : GL (Fin 2) Lw) :
-    LocalWeight.weight ((t : GL (Fin 2) Lw) * x) = LocalWeight.weight x := by
-  rw [torus_eq_diag K L v w θ hab hT t]
-  exact WeightKit.weight_diagUnits2_mul _ _ x
 
 theorem isClosed_torus (α β : Lwˣ) :
     IsClosed ((sigmaCentralizer θG (diagUnits2 α β) : Subgroup (GL (Fin 2) Lw)) : Set (GL (Fin 2) Lw)) := by
@@ -1114,18 +966,6 @@ local notation "Lw" => HeightOneSpectrum.adicCompletion L (Subtype.val w)
 
 attribute [local instance] AutomorphicForm.localGLBorel AutomorphicForm.borelSpace_localGLBorel
   AutomorphicForm.isHaarMeasure_localHaar AutomorphicForm.locallyCompactSpace_localGL secondCountableTopology_GL
-
-omit [NumberField K] in
-
-theorem shellSum_eq (q : ℝ) (hq : q ≠ 0) (M : ℕ) :
-    ∑ s ∈ Finset.range M, ((s + 1 : ℕ) : ℝ) * (q ^ min (s + 1) M - q ^ min s M) =
-      ∑ s ∈ Finset.range (M + 1), (s : ℝ) * (q ^ s - q ^ s / q) := by
-  rw [Finset.sum_range_succ']
-  simp only [Nat.cast_zero, zero_mul, add_zero]
-  refine Finset.sum_congr rfl fun s hs => ?_
-  rw [Finset.mem_range] at hs
-  rw [min_eq_left (by omega : s + 1 ≤ M), min_eq_left (by omega : s ≤ M), pow_succ, mul_div_assoc, div_self hq,
-    mul_one]
 
 theorem main
     (hw : Ideal.ramificationIdx' (HeightOneSpectrum.under (𝓞 K) w.1).asIdeal w.1.asIdeal = 1)

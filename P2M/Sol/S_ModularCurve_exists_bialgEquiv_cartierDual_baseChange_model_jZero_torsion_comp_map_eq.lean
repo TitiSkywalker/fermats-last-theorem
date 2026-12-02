@@ -179,9 +179,6 @@ noncomputable def ptsAct (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosur
     rw [AlgHom.comp_convMul_distrib]
     rfl
 
-theorem ptsAct_apply (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (f : WithConv (A →ₐ[GaloisRep.ratLocalizedAt p] AlgebraicClosure ℚ)) (a : A) :
-    ptsAct p A σ f a = σ (f a) := rfl
-
 theorem ptsAct_mul (σ τ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) : ptsAct p A (σ * τ) = (ptsAct p A σ).comp (ptsAct p A τ) := by
   apply MonoidHom.ext; intro f; apply congrArg WithConv.toConv; apply AlgHom.ext; intro a; rfl
 

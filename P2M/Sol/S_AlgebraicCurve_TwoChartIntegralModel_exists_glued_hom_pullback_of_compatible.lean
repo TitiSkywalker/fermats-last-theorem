@@ -81,24 +81,6 @@ theorem tc_ιInf_mem_range_ιFin_iff (xi : TwoChartIntegralModel.XInf R F j) :
   · rintro ⟨w, rfl⟩
     exact ⟨(fFin R F j).base w, (tc_ιFin_eq_ιInf_iff R F j _ _).mpr ⟨w, rfl, rfl⟩⟩
 
-theorem tc_range_fFin : Set.range (fFin R F j).base =
-    ((PrimeSpectrum.basicOpen (jChartFin R F j) :
-        TopologicalSpace.Opens (PrimeSpectrum ↥(chartAlgFin R F j))) : Set (PrimeSpectrum ↥(chartAlgFin R F j))) := by
-  letI := (TwoChartIntegralModel.inclFin R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclFin R F j
-  exact PrimeSpectrum.localization_away_comap_range ↥(chartAlgMid R F j) (jChartFin R F j)
-
-theorem tc_ιFin_mem_range_ιInf_iff (x₀ : XFin R F j) :
-    (ιFin R F j).base x₀ ∈ Set.range (TwoChartIntegralModel.ιInf R F j).base ↔
-      jChartFin R F j ∉ x₀.asIdeal := by
-  rw [← PrimeSpectrum.mem_basicOpen, ← SetLike.mem_coe, ← tc_range_fFin, Set.mem_range]
-  constructor
-  · rintro ⟨xi, h⟩
-    obtain ⟨w, hw, -⟩ := (tc_ιFin_eq_ιInf_iff R F j x₀ xi).mp h.symm
-    exact ⟨w, hw⟩
-  · rintro ⟨w, rfl⟩
-    exact ⟨(TwoChartIntegralModel.fInf R F j).base w, ((tc_ιFin_eq_ιInf_iff R F j _ _).mpr ⟨w, rfl, rfl⟩).symm⟩
-
 end Model
 
 section Schemes
@@ -221,27 +203,6 @@ theorem u_mem_range_ιFin_iff (y : glued κ t) :
     have hpin : D.ρInf (jInvChartInf R F j) = tInvChart κ t ^ D.m := D.ρInf_jInv
     rw [hpin]
     exact not_congr (Ideal.IsPrime.pow_mem_iff_mem inferInstance D.m D.m_pos)
-
-theorem uFin_asIdeal (x₀ : X₀ κ t) : ((uFin D).base x₀).asIdeal = x₀.asIdeal.comap D.ρFin := rfl
-
-theorem u_mem_range_ιInf_iff (y : glued κ t) :
-    (u D).base y ∈ Set.range (TwoChartIntegralModel.ιInf R F j).base ↔ y ∈ Set.range (CurveModel.ιInf κ t).base := by
-  rcases mem_range_ι₀_or_mem_range_ιInf κ t y with ⟨x₀, rfl⟩ | ⟨z, rfl⟩
-  · have hx : (u D).base ((ι₀ κ t).base x₀) = (ιFin R F j).base ((uFin D).base x₀) := by
-      change (ι₀ κ t ≫ u D).base x₀ = (uFin D ≫ ιFin R F j).base x₀
-      rw [ι₀_u]
-    rw [hx, tc_ιFin_mem_range_ιInf_iff, ι₀_mem_range_ιInf_iff, uFin_asIdeal, Ideal.mem_comap]
-    have hpin : D.ρFin (jChartFin R F j) = tChart κ t ^ D.m := D.ρFin_j
-    rw [hpin]
-    exact not_congr (Ideal.IsPrime.pow_mem_iff_mem inferInstance D.m D.m_pos)
-  · refine ⟨fun _ => ⟨z, rfl⟩, fun _ => ⟨(uInf D).base z, ?_⟩⟩
-    change (uInf D ≫ TwoChartIntegralModel.ιInf R F j).base z = (CurveModel.ιInf κ t ≫ u D).base z
-    rw [ιInf_u]
-
-theorem es_fst_mem_range_ιInf_iff (y : glued κ t) :
-    (es D ≫ pullback.fst (toBase R F j) (baseMap R κ)).base y ∈ Set.range (TwoChartIntegralModel.ιInf R F j).base ↔
-      y ∈ Set.range (CurveModel.ιInf κ t).base := by
-  rw [es_fst]; exact u_mem_range_ιInf_iff D y
 
 theorem es_fst_mem_range_ιFin_iff (y : glued κ t) :
     (es D ≫ pullback.fst (toBase R F j) (baseMap R κ)).base y ∈ Set.range (ιFin R F j).base ↔
@@ -396,12 +357,6 @@ theorem ρInf_eq :
     (θI eInf).comp Algebra.TensorProduct.includeLeftRingHom =
       eInf.toRingHom.comp (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := ↥(chartAlgInf R F j))).toRingHom :=
   RingHom.ext fun b => θI_includeLeft eInf b
-
-theorem ker_θF : RingHom.ker (θF eFin) =
-    RingHom.ker (eFin.toRingHom.comp (Algebra.TensorProduct.comm R ↥(chartAlgFin R F j) κ).toRingHom) := rfl
-
-theorem ker_θI : RingHom.ker (θI eInf) =
-    RingHom.ker (eInf.toRingHom.comp (Algebra.TensorProduct.comm R ↥(chartAlgInf R F j) κ).toRingHom) := rfl
 
 end Datum
 

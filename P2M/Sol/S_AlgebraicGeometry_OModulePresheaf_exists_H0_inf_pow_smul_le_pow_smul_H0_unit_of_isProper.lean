@@ -88,11 +88,6 @@ scoped instance : IsAffineHom (fst' I q) := MorphismProperty.pullback_fst _ _ in
 def alg (U : P.Opens) : A →+* Γ(P, U) :=
   ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ q.appLE ⊤ U le_top).hom
 
-lemma alg_res {U V : P.Opens} (h : V ≤ U) (a : A) :
-    P.presheaf.map (homOfLE h).op (alg q U a) = alg q V a := by
-  simp only [alg, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-
 def T (W : (P₁ I q).Opens) : Γ(P₁ I q, W) :=
   ((snd₁ I q).appLE ⊤ W le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of A[X])).inv.hom X)
 
@@ -221,16 +216,6 @@ lemma θ_bijective {U : P.Opens} (hU : IsAffineOpen U) {W : (P₁ I q).Opens}
     change (Φ ≫ CommRingCat.ofHom θ').hom z = z
     rw [h2]; rfl
 
-lemma closure_eq_top {U : P.Opens} (hU : IsAffineOpen U) {W' : (P' I q).Opens}
-    (hW' : W' = fst' I q ⁻¹ᵁ U ⊓ π' I q ⁻¹ᵁ ⊤) :
-    Subring.closure (Set.range ((fst' I q).appLE U W' (hW'.le.trans inf_le_left)).hom ∪
-      Set.range ((π' I q).appLE ⊤ W' le_top).hom) = ⊤ := by
-  have H := isPullback_P' I q
-  have h1 := isIso_pushoutSection_of_isAffineOpen H (US := ⊤) (UT := ⊤) (UX := U) le_top le_top
-    hW' (isAffineOpen_top _) (isAffineOpen_top _) hU
-  have hP := (isIso_pushoutSection_iff H (US := ⊤) (UT := ⊤) (UX := U) le_top le_top hW').mp h1
-  exact CommRingCat.closure_range_union_range_eq_top_of_isPushout hP
-
 def algR (W' : (P' I q).Opens) : Rr I →+* Γ(P' I q, W') :=
   ((Scheme.ΓSpecIso (CommRingCat.of (Rr I))).inv ≫ (π' I q).appLE ⊤ W' le_top).hom
 
@@ -254,11 +239,6 @@ lemma g_appLE_algR (W' : (P' I q).Opens) (r : Rr I) :
   simp only [algR, algR₁, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
   rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE]
 
-lemma algR_res {W W' : (P' I q).Opens} (h : W ≤ W') (r : Rr I) :
-    (P' I q).presheaf.map (homOfLE h).op (algR I q W' r) = algR I q W r := by
-  simp only [algR, CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-
 lemma g_appLE_res {W W' : (P' I q).Opens} (h : W ≤ W') (x : Γ(P' I q, W')) :
     (P₁ I q).presheaf.map (homOfLE ((g I q).preimage_mono h)).op
         (((g I q).appLE W' (g I q ⁻¹ᵁ W') le_rfl).hom x) =
@@ -281,9 +261,6 @@ def φg : OModulePresheaf.Hom (OModulePresheaf.unit (π' I q))
   naturality {W W'} h := by
     refine LinearMap.ext fun x => ?_
     exact (g_appLE_res I q h x).symm
-
-lemma φg_app (W' : (P' I q).Opens) (x : Γ(P' I q, W')) :
-    (φg I q).app W' x = ((g I q).appLE W' (g I q ⁻¹ᵁ W') le_rfl).hom x := rfl
 
 abbrev F' : OModulePresheaf (π' I q) := OModulePresheaf.im (φg I q)
 
@@ -404,21 +381,6 @@ lemma ΦC_θ {i : ℕ} (s : K.Idx i) (p : Γ(P, K.inter s)[X]) :
     ΦC I q K s (θ I q (K.inter s) (g I q ⁻¹ᵁ (K' I q K).inter s) (e_s I q K s) p) = p :=
   (RingEquiv.ofBijective _ (θ_bijective I q (haff q K s) (hW I q K s))).symm_apply_apply p
 
-lemma θ_ΦC {i : ℕ} (s : K.Idx i) (v : Γ(P₁ I q, g I q ⁻¹ᵁ (K' I q K).inter s)) :
-    θ I q (K.inter s) (g I q ⁻¹ᵁ (K' I q K).inter s) (e_s I q K s) (ΦC I q K s v) = v :=
-  (RingEquiv.ofBijective _ (θ_bijective I q (haff q K s) (hW I q K s))).apply_symm_apply v
-
-lemma ΦC_res {i : ℕ} (s : K.Idx (i + 1)) (j : Fin (i + 2))
-    (v : Γ(P₁ I q, g I q ⁻¹ᵁ (K' I q K).inter ((K' I q K).face s j))) :
-    ΦC I q K s ((P₁ I q).presheaf.map
-        (homOfLE ((g I q).preimage_mono ((K' I q K).inter_le_inter_face s j))).op v) =
-      Polynomial.map (P.presheaf.map (homOfLE (K.inter_le_inter_face s j)).op).hom
-        (ΦC I q K (K.face s j) v) := by
-  have h := θ_res I q (e_s I q K (K.face s j)) (e_s I q K s) (K.inter_le_inter_face s j)
-    ((g I q).preimage_mono ((K' I q K).inter_le_inter_face s j)) (ΦC I q K (K.face s j) v)
-  rw [θ_ΦC] at h
-  exact (congrArg (ΦC I q K s) h).trans (ΦC_θ I q K s _)
-
 lemma ΦC_algR₁ {i : ℕ} (s : K.Idx i) (r : Rr I) :
     ΦC I q K s (algR₁ I q _ r) = Polynomial.map (alg q (K.inter s)) (Rr.val I r) := by
   rw [algR₁_eq_θ I q (K.inter s) _ (e_s I q K s), ΦC_θ]
@@ -440,26 +402,10 @@ lemma coeffC_zero (i j : ℕ) : coeffC I q K i j 0 = 0 := by
   change (ΦC I q K s (F'val I q (0 : (F' I q).obj _))).coeff j = 0
   rw [F'_zero_val, map_zero, coeff_zero]
 
-lemma coeffC_sub (i j : ℕ) (z z' : (F' I q).cochain (K' I q K) i) :
-    coeffC I q K i j (z - z') = coeffC I q K i j z - coeffC I q K i j z' := by
-  rw [eq_sub_iff_add_eq, ← coeffC_add, sub_add_cancel]
-
 def F'valHom (W' : (P' I q).Opens) : (F' I q).obj W' →+ Γ(P₁ I q, g I q ⁻¹ᵁ W') :=
   { toFun := F'val I q, map_zero' := rfl, map_add' := fun _ _ => rfl }
 
 lemma F'valHom_apply (W' : (P' I q).Opens) (y : (F' I q).obj W') : F'valHom I q W' y = F'val I q y := rfl
-
-lemma coeffC_d (i j : ℕ) (z : (F' I q).cochain (K' I q K) i) :
-    coeffC I q K (i + 1) j ((F' I q).d (K' I q K) i z) =
-      (OModulePresheaf.unit q).d K i (coeffC I q K i j z) := by
-  funext s
-  rw [coeffC_apply, OModulePresheaf.d_apply, OModulePresheaf.d_apply]
-  change _ = ∑ j' : Fin (i + 2), ((-1 : ℤ) ^ (j' : ℕ)) •
-    (P.presheaf.map (homOfLE (K.inter_le_inter_face s j')).op).hom (coeffC I q K i j z (K.face s j'))
-  rw [← F'valHom_apply, map_sum, map_sum, ← lcoeff_apply, map_sum]
-  refine Finset.sum_congr rfl fun j' _ => ?_
-  rw [map_zsmul, map_zsmul, map_zsmul, lcoeff_apply, F'valHom_apply, F'_res_val, ΦC_res, coeff_map]
-  rfl
 
 lemma coeffC_smul (i j : ℕ) (r : Rr I) (z : (F' I q).cochain (K' I q K) i) :
     coeffC I q K i j (r • z) =
@@ -469,42 +415,6 @@ lemma coeffC_smul (i j : ℕ) (r : Rr I) (z : (F' I q).cochain (K' I q K) i) :
   refine Finset.sum_congr rfl fun x _ => ?_
   rw [coeff_map]
   rfl
-
-lemma coeffC_mem (i j : ℕ) (z : (F' I q).cochain (K' I q K) i) (s : K.Idx i) :
-    (show Γ(P, K.inter s) from coeffC I q K i j z s) ∈
-      Ideal.map ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ q.appLE ⊤ (K.inter s) le_top).hom
-        (I ^ j) := by
-  obtain ⟨x, hx⟩ := F'_exists I q (z s)
-  rw [coeffC_apply, ← hx]
-  set J : Ideal Γ(P, K.inter s) := I.map (alg q (K.inter s)) with hJ
-
-  let S : Subring Γ(P' I q, (K' I q K).inter s) :=
-    (reesAlgebra J).toSubring.comap
-      ((ΦC I q K s).toRingHom.comp ((g I q).appLE ((K' I q K).inter s) _ le_rfl).hom)
-  have hS : Subring.closure (Set.range ((fst' I q).appLE (K.inter s) ((K' I q K).inter s)
-      (e'_s I q K s)).hom ∪ Set.range ((π' I q).appLE ⊤ ((K' I q K).inter s) le_top).hom) ≤ S := by
-    rw [Subring.closure_le]
-    rintro _ (⟨c, rfl⟩ | ⟨r₀, rfl⟩)
-    · show ΦC I q K s (((g I q).appLE ((K' I q K).inter s) _ le_rfl).hom
-        (((fst' I q).appLE (K.inter s) ((K' I q K).inter s) (e'_s I q K s)).hom c)) ∈ reesAlgebra J
-      rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_comp_appLE, ← θ_C I q _ _ (e_s I q K s), ΦC_θ]
-      exact Subalgebra.algebraMap_mem (reesAlgebra J) c
-    · show ΦC I q K s (((g I q).appLE ((K' I q K).inter s) _ le_rfl).hom
-        (((π' I q).appLE ⊤ ((K' I q K).inter s) le_top).hom r₀)) ∈ reesAlgebra J
-      have hr₀ : r₀ = (Scheme.ΓSpecIso (CommRingCat.of (Rr I))).inv.hom
-          ((Scheme.ΓSpecIso (CommRingCat.of (Rr I))).hom.hom r₀) := by
-        rw [← CommRingCat.comp_apply, Iso.hom_inv_id]; rfl
-      rw [hr₀]
-      change ΦC I q K s (((g I q).appLE ((K' I q K).inter s) _ le_rfl).hom (algR I q _ _)) ∈ _
-      rw [g_appLE_algR, ΦC_algR₁]
-      intro n
-      rw [coeff_map, hJ, ← Ideal.map_pow]
-      exact Ideal.mem_map_of_mem _ (Rr.coeff_mem I _ n)
-  rw [closure_eq_top I q (haff q K s) (hW' I q K s)] at hS
-  have hxS : x ∈ S := hS (Subring.mem_top x)
-  have : ΦC I q K s (((g I q).appLE ((K' I q K).inter s) _ le_rfl).hom x) ∈ reesAlgebra J := hxS
-  have := (mem_reesAlgebra_iff _ _).mp this j
-  rwa [hJ, ← Ideal.map_pow] at this
 
 def Sθ {i : ℕ} (s : K.Idx i) : Subring Γ(P, K.inter s)[X] :=
   (((g I q).appLE ((K' I q K).inter s) _ le_rfl).hom.range).comap

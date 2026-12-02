@@ -212,33 +212,12 @@ section Transfer
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
 
-theorem measurable_weight [BorelSpace G] (H : Subgroup G) (μH : Measure H) :
-    Measurable (HaarQuotient.weight H μH) := by
-  unfold HaarQuotient.weight
-  split_ifs with h
-  · refine Measurable.ennreal_tsum fun n => ?_
-    refine Measurable.const_mul ?_ _
-    exact (measurable_const.indicator isOpen_interior.measurableSet)
-  · exact measurable_const
-
-theorem measurable_density [IsTopologicalGroup G] [BorelSpace G] [SecondCountableTopology G]
-    (H : Subgroup G) (μH : Measure H) [SFinite μH] : Measurable (HaarQuotient.density H μH) := by
-  unfold HaarQuotient.density
-  refine Measurable.div (measurable_weight H μH) ?_
-  have hm : Measurable fun p : G × H => HaarQuotient.weight H μH ((p.2 : G) * p.1) :=
-    (measurable_weight H μH).comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst).measurable
-  exact hm.lintegral_prod_right'
-
 theorem exists_out_mk_eq (H : Subgroup G) (y : G) :
     ∃ h : H, (Quotient.mk'' y : MulAction.orbitRel.Quotient H G).out = (h : G) * y := by
   have h1 : (Quotient.mk'' y : MulAction.orbitRel.Quotient H G).out ∈ MulAction.orbit H y :=
     MulAction.orbitRel_apply.mp (Quotient.eq''.mp (Quotient.out_eq' (Quotient.mk'' y)))
   obtain ⟨h, hh⟩ := MulAction.mem_orbit_iff.mp h1
   exact ⟨h, by rw [← hh]; rfl⟩
-
-theorem exists_out_eq (H : Subgroup G) (q : MulAction.orbitRel.Quotient H G) (y : G) (hy : Quotient.mk'' y = q) :
-    ∃ h : H, q.out = (h : G) * y := by
-  subst hy; exact exists_out_mk_eq H y
 
 theorem comp_out_comp_mk {X : Type*} (H : Subgroup G) (g : G → X) (hg : ∀ (h : H) (y : G), g ((h : G) * y) = g y) :
     (fun q : MulAction.orbitRel.Quotient H G => g q.out) ∘ (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G) = g := by
@@ -342,14 +321,6 @@ def psi (t : GL (Fin 2) L) (φ : AdelicGL2 (𝓞 L) L → ℂ) (y : AdelicGL2 (�
   φ (y⁻¹ * globalPoints (𝓞 L) L t * (centralScalar (𝓞 L) L z * sigmaAdelicAct K L D σ y))
 
 omit [NumberField K] in
-theorem continuous_psi (t : GL (Fin 2) L) (φ : AdelicGL2 (𝓞 L) L → ℂ) (hφ : Continuous φ) :
-    Continuous (fun p : AdelicGL2 (𝓞 L) L × (AdeleRing (𝓞 L) L)ˣ => psi K L D σ t φ p.1 p.2) := by
-  unfold psi
-  refine hφ.comp ?_
-  refine ((continuous_fst.inv).mul continuous_const).mul ?_
-  exact ((continuous_centralScalar L).comp continuous_snd).mul ((continuous_sigmaAdelicAct K L D σ).comp continuous_fst)
-
-omit [NumberField K] in
 theorem continuous_psi' (t : GL (Fin 2) L) (φ : AdelicGL2 (𝓞 L) L → ℂ) (hφ : Continuous φ)
     {X : Type*} [TopologicalSpace X] {a : X → AdelicGL2 (𝓞 L) L} {b : X → (AdeleRing (𝓞 L) L)ˣ}
     (ha : Continuous a) (hb : Continuous b) :
@@ -399,11 +370,6 @@ theorem xiC_mul (ξL : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ) (z 
     xiC L ξL (z * w) = xiC L ξL z * xiC L ξL w := by
   simp only [xiC_eq, map_mul, Units.val_mul]
 
-omit K in
-theorem xiC_ne_zero (ξL : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ) (z : (AdeleRing (𝓞 L) L)ˣ) :
-    xiC L ξL z ≠ 0 := by
-  rw [xiC_eq]; exact Units.ne_zero _
-
 theorem xiC_eq_one_of_idelicNorm_eq_one [IsGalois K L] (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (ξL : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ)
     (hξσ : ∀ z : (AdeleRing (𝓞 L) L)ˣ, ξL ⟨D.unitsAct σ z, Subgroup.mem_top _⟩ = ξL ⟨z, Subgroup.mem_top z⟩)
@@ -413,12 +379,6 @@ theorem xiC_eq_one_of_idelicNorm_eq_one [IsGalois K L] (hgen : ∀ τ : L ≃ₐ
   have := M4aHerbrand.IdeleGaloisDescent.apply_eq_one_of_idelicNorm_eq_one_of_forall_apply_unitsAct_eq K L D σ hgen
     (xiHom L ξL) (fun z => hξσ z) m hm
   rw [this, Units.val_one]
-
-omit [NumberField K] in
-theorem xiC_unitsAct (ξL : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ)
-    (hξσ : ∀ z : (AdeleRing (𝓞 L) L)ˣ, ξL ⟨D.unitsAct σ z, Subgroup.mem_top _⟩ = ξL ⟨z, Subgroup.mem_top z⟩)
-    (z : (AdeleRing (𝓞 L) L)ˣ) : xiC L ξL (D.unitsAct σ z) = xiC L ξL z := by
-  simp only [xiC, hξσ]
 
 theorem exists_psi_mul_eq [IsGalois K L]
     (H : Subgroup (AdelicGL2 (𝓞 L) L))
@@ -475,11 +435,6 @@ theorem sFinite_of_isHaarMeasure_subgroup {G : Type*} [Group G] [TopologicalSpac
   infer_instance
 
 variable [MeasurableSpace (AdeleRing (𝓞 L) L)ˣ] [BorelSpace (AdeleRing (𝓞 L) L)ˣ]
-
-omit [NumberField K] in
-theorem measurable_psi (t : GL (Fin 2) L) (φ : AdelicGL2 (𝓞 L) L → ℂ) (hφ : Continuous φ) :
-    Measurable (fun p : AdelicGL2 (𝓞 L) L × (AdeleRing (𝓞 L) L)ˣ => psi K L D σ t φ p.1 p.2) :=
-  (continuous_psi K L D σ t φ hφ).measurable
 
 def Pin (t : GL (Fin 2) L) (φ : AdelicGL2 (𝓞 L) L → ℂ) (N1 : Subgroup (AdeleRing (𝓞 L) L)ˣ) (μN : Measure N1)
     (w : (AdeleRing (𝓞 L) L)ˣ) (y : AdelicGL2 (𝓞 L) L) : ℂ :=
@@ -581,10 +536,6 @@ theorem unitsAct_unitsAct_inv (z : (AdeleRing (𝓞 L) L)ˣ) : D.unitsAct σ (D.
   rw [← MulAut.mul_apply, ← map_mul, mul_inv_cancel, map_one, MulAut.one_apply]
 
 omit [NumberField K] in
-theorem unitsAct_inv_unitsAct (z : (AdeleRing (𝓞 L) L)ˣ) : D.unitsAct σ⁻¹ (D.unitsAct σ z) = z := by
-  rw [← MulAut.mul_apply, ← map_mul, inv_mul_cancel, map_one, MulAut.one_apply]
-
-omit [NumberField K] in
 theorem continuous_unitsAct (τ : L ≃ₐ[K] L) : Continuous (D.unitsAct τ) := by
   have : (D.unitsAct τ : (AdeleRing (𝓞 L) L)ˣ → (AdeleRing (𝓞 L) L)ˣ) =
       Units.map ((D.act τ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* AdeleRing (𝓞 L) L) := by
@@ -600,9 +551,6 @@ def unitsActHomeo : (AdeleRing (𝓞 L) L)ˣ ≃ₜ (AdeleRing (𝓞 L) L)ˣ :=
         rw [map_inv]; rfl
       show Continuous ((D.unitsAct σ).symm : (AdeleRing (𝓞 L) L)ˣ → (AdeleRing (𝓞 L) L)ˣ)
       rw [this]; exact continuous_unitsAct K L D σ⁻¹ }
-
-omit [NumberField K] in
-theorem unitsActHomeo_apply (z : (AdeleRing (𝓞 L) L)ˣ) : unitsActHomeo K L D σ z = D.unitsAct σ z := rfl
 
 variable (νZL : Measure (AdeleRing (𝓞 L) L)ˣ) (ξL : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ)
   (t : GL (Fin 2) L) (φ : AdelicGL2 (𝓞 L) L → ℂ)

@@ -33,14 +33,6 @@ def restrictAlgHom {C C' : Type} [CommRing C] [CommRing C'] [Algebra B' C] [Alge
       show ψ (algebraMap B' C (φ r)) = algebraMap B' C' (φ r)
       exact ψ.commutes _ }
 
-theorem restrictAlgHom_toRingHom {C C' : Type} [CommRing C] [CommRing C'] [Algebra B' C] [Algebra B' C']
-    (ψ : C →ₐ[B'] C') :
-    (letI := compAlg φ C; letI := compAlg φ C'; (restrictAlgHom φ ψ).toRingHom) = ψ.toRingHom := rfl
-
-theorem coe_restrictAlgHom {C C' : Type} [CommRing C] [CommRing C'] [Algebra B' C] [Algebra B' C']
-    (ψ : C →ₐ[B'] C') :
-    (letI := compAlg φ C; letI := compAlg φ C'; ⇑(restrictAlgHom φ ψ)) = ⇑ψ := rfl
-
 theorem nilEval_map {σ : Type} [Fintype σ] [DecidableEq σ] {C : Type} [CommRing C] [Algebra B' C]
     (n : ℕ) (ψ : MvPowerSeries σ B) (a : σ → C) :
     MvFormalGroup.nilEval n (MvPowerSeries.map φ ψ) a =

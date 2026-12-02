@@ -93,19 +93,6 @@ theorem coeff_jqInt_neg_one : jqInt.coeff (-1 : ℤ) = 1 :=
 theorem coeff_jqInt_of_lt {k : ℤ} (hk : k < -1) : jqInt.coeff k = 0 :=
   Int.cast_injective (α := ℚ) (by rw [coeff_jqInt_cast, coeff_jq_of_lt hk, Int.cast_zero])
 
-theorem coeff_jqInt_pow_self (b : ℕ) : (jqInt ^ b).coeff (-(b : ℤ)) = 1 := by
-  refine Int.cast_injective (α := ℚ) ?_
-  have h : ((jqInt ^ b).coeff (-(b : ℤ)) : ℚ) = (jq ^ b).coeff (-(b : ℤ)) := by
-    rw [← laurentMap_jqInt, ← map_pow, laurentMap_coeff]; rfl
-  rw [h, coeff_jq_pow_self, Int.cast_one]
-
-theorem coeff_jqInt_pow_of_lt {b : ℕ} {m : ℤ} (hm : m < -(b : ℤ)) :
-    (jqInt ^ b).coeff m = 0 := by
-  refine Int.cast_injective (α := ℚ) ?_
-  have h : ((jqInt ^ b).coeff m : ℚ) = (jq ^ b).coeff m := by
-    rw [← laurentMap_jqInt, ← map_pow, laurentMap_coeff]; rfl
-  rw [h, coeff_jq_pow_of_lt hm, Int.cast_zero]
-
 end IntegralJ
 
 section ReduceModBivar
@@ -156,29 +143,6 @@ def jqNMod (N : ℕ) [NeZero N] : LaurentSeries (ZMod ℓ) := qExpand (ZMod ℓ)
 @[simp]
 theorem jqNMod_one : jqNMod ℓ 1 = jqMod ℓ := qExpand_one_apply _
 
-theorem laurentMap_jqIntN_mod (N : ℕ) [NeZero N] :
-    laurentMap (Int.castRingHom (ZMod ℓ)) (jqIntN N) = jqNMod ℓ N := by
-  rw [jqIntN, laurentMap_qExpand, jqNMod, jqMod]
-
-theorem coeff_jqMod (k : ℤ) : (jqMod ℓ).coeff k = (jqInt.coeff k : ZMod ℓ) := rfl
-
-theorem coeff_jqMod_neg_one : (jqMod ℓ).coeff (-1 : ℤ) = 1 := by
-  rw [coeff_jqMod, coeff_jqInt_neg_one, Int.cast_one]
-
-theorem coeff_jqMod_of_lt {k : ℤ} (hk : k < -1) : (jqMod ℓ).coeff k = 0 := by
-  rw [coeff_jqMod, coeff_jqInt_of_lt hk, Int.cast_zero]
-
-theorem coeff_jqMod_pow_self (b : ℕ) : ((jqMod ℓ) ^ b).coeff (-(b : ℤ)) = 1 := by
-  have h : ((jqMod ℓ) ^ b).coeff (-(b : ℤ)) = ((jqInt ^ b).coeff (-(b : ℤ)) : ZMod ℓ) := by
-    rw [jqMod, ← map_pow, laurentMap_coeff]; rfl
-  rw [h, coeff_jqInt_pow_self, Int.cast_one]
-
-theorem coeff_jqMod_pow_of_lt {b : ℕ} {m : ℤ} (hm : m < -(b : ℤ)) :
-    ((jqMod ℓ) ^ b).coeff m = 0 := by
-  have h : ((jqMod ℓ) ^ b).coeff m = ((jqInt ^ b).coeff m : ZMod ℓ) := by
-    rw [jqMod, ← map_pow, laurentMap_coeff]; rfl
-  rw [h, coeff_jqInt_pow_of_lt hm, Int.cast_zero]
-
 def evalAtJMod : Polynomial (ZMod ℓ) →+* LaurentSeries (ZMod ℓ) :=
   Polynomial.eval₂RingHom (algebraMap (ZMod ℓ) (LaurentSeries (ZMod ℓ))) (jqMod ℓ)
 
@@ -186,28 +150,11 @@ def evalAtJMod : Polynomial (ZMod ℓ) →+* LaurentSeries (ZMod ℓ) :=
 theorem evalAtJMod_X : evalAtJMod ℓ Polynomial.X = jqMod ℓ :=
   Polynomial.eval₂_X _ _
 
-theorem evalAtJMod_comp_map :
-    (evalAtJMod ℓ).comp (Polynomial.mapRingHom (Int.castRingHom (ZMod ℓ))) =
-      (laurentMap (Int.castRingHom (ZMod ℓ))).comp evalAtJInt := by
-  refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-  rw [RingHom.comp_apply, RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X,
-    evalAtJMod_X, evalAtJInt_X, jqMod]
-
 end ModEquation
 
 section ModFunctionField
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
-
-def modularFunctionFieldMod (N : ℕ) [NeZero N] :
-    IntermediateField (ZMod ℓ) (LaurentSeries (ZMod ℓ)) :=
-  IntermediateField.adjoin (ZMod ℓ) {jqMod ℓ, jqNMod ℓ N}
-
-theorem jqMod_mem (N : ℕ) [NeZero N] : jqMod ℓ ∈ modularFunctionFieldMod ℓ N :=
-  IntermediateField.subset_adjoin _ _ (Set.mem_insert _ _)
-
-theorem jqNMod_mem (N : ℕ) [NeZero N] : jqNMod ℓ N ∈ modularFunctionFieldMod ℓ N :=
-  IntermediateField.subset_adjoin _ _ (Set.mem_insert_of_mem _ rfl)
 
 end ModFunctionField
 

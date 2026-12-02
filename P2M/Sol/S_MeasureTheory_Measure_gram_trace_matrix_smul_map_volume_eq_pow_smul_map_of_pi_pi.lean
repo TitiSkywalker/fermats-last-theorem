@@ -235,9 +235,6 @@ def E (ι : Type) [Fintype ι] (m : ℕ) :
   fun c => (MeasurableEquiv.piCongrRight fun _ : ι => MeasurableEquiv.curry ι (Fin m) ℝ)
     (MeasurableEquiv.curry ι (ι × Fin m) ℝ ((MeasurableEquiv.piCongrLeft (fun _ => ℝ) (τ ι m)).symm c))
 
-theorem E_apply (m : ℕ) (c : Fin (Fintype.card ι * (Fintype.card ι * m)) → ℝ) (j l : ι) (a : Fin m) :
-    E ι m c j l a = c (τ ι m (j, l, a)) := rfl
-
 theorem measurePreserving_E (m : ℕ) :
     MeasurePreserving (E ι m) (volume : Measure (Fin (Fintype.card ι * (Fintype.card ι * m)) → ℝ))
       (Measure.pi fun _ : ι => Measure.pi fun _ : ι => (volume : Measure (Fin m → ℝ))) := by

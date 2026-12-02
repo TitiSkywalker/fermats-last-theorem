@@ -258,10 +258,6 @@ theorem exists_norm_eq_zpow_neg {x : v.adicCompletion K} (hx : x ≠ 0) :
   push_cast
   rfl
 
-theorem norm_le_one_iff (y : v.adicCompletion K) : ‖y‖ ≤ 1 ↔ Valued.v y ≤ 1 := by
-  rw [NumberField.FinitePlace.norm_def, ← NNReal.coe_one, NNReal.coe_le_coe]
-  exact WithZeroMulInt.toNNReal_le_one_iff (NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal v)
-
 theorem norm_sub_le_one {a b : v.adicCompletion K} (ha : ‖a‖ = 1) (hb : ‖b‖ = 1) : ‖a - b‖ ≤ 1 := by
   rw [sub_eq_add_neg]
   refine (IsUltrametricDist.norm_add_le_max a (-b)).trans ?_

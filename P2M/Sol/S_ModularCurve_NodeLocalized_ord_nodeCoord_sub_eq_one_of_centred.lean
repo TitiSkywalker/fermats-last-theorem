@@ -64,9 +64,6 @@ theorem HasValue.pow (v : Place K F) {g : F} {a : K} (h : v.HasValue g a) (n : �
 theorem hasValue_intCast (v : Place K F) (n : ℤ) : v.HasValue (n : F) (n : K) := by
   simpa only [map_intCast] using v.hasValue_algebraMap (n : K)
 
-theorem hasValue_natCast (v : Place K F) (n : ℕ) : v.HasValue (n : F) (n : K) := by
-  simpa only [map_natCast] using v.hasValue_algebraMap (n : K)
-
 theorem hasValue_aeval (v : Place K F) {g : F} {a : K} (h : v.HasValue g a) (p : Polynomial ℤ) :
     v.HasValue (aeval g p) (aeval a p) := by
   induction p using Polynomial.induction_on' with
@@ -83,21 +80,6 @@ theorem hasValue_eval₂ (v : Place K F) {g₁ g₂ : F} {a₁ a₂ : K} (h₁ :
   | monomial n p =>
     simp only [eval₂_monomial, AlgHom.toRingHom_eq_coe, RingHom.coe_coe]
     exact (hasValue_aeval v h₁ p).mul (HasValue.pow v h₂ n)
-
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
 
 theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
     f ∈ v.toValuationSubring := by
@@ -174,19 +156,8 @@ theorem evalEval_add_add (P : Polynomial (Polynomial T)) (a b s r : T) :
   rw [e1, hk₂, hz']
   ring
 
-theorem evalEval_add_add_first (P : Polynomial (Polynomial T)) (a b s r : T) :
-    ∃ l₁ l₂ : T, P.evalEval (a + s) (b + r) = P.evalEval a b + l₁ * s + l₂ * r := by
-  obtain ⟨k₁, k₂, k₃, h⟩ := evalEval_add_add P a b s r
-  exact ⟨(derivative (P.eval (C b))).eval a + k₁ * s + k₂ * r, (derivative P).evalEval a b + k₃ * r,
-    by rw [h]; ring⟩
-
 noncomputable def kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) : Polynomial (Polynomial T) :=
   (C X ^ q - X) * (C X - X ^ q) + C (C (q : T)) * R
-
-theorem evalEval_kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) (a b : T) :
-    (kroneckerForm q R).evalEval a b = (a ^ q - b) * (a - b ^ q) + q * R.evalEval a b := by
-  simp only [kroneckerForm, Polynomial.evalEval, eval_add, eval_mul, eval_sub, eval_pow, eval_C,
-    eval_X, eval_natCast]
 
 theorem taylorCoeff_kroneckerForm (q : ℕ) (R : Polynomial (Polynomial T)) (a b : T) :
     ∃ ρ : T,
@@ -261,14 +232,6 @@ theorem map_twoVarEval {S S' : Type*} [CommRing S] [CommRing S'] (f : S →+* S'
   refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
   simp only [RingHom.coe_comp, Function.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_X]
 
-theorem twoVarEval_add (S : Type*) [CommRing S] (u v : S) (P Q : Polynomial (Polynomial ℤ)) :
-    twoVarEval S u v (P + Q) = twoVarEval S u v P + twoVarEval S u v Q := by
-  simp only [twoVarEval, Polynomial.map_add, eval_add]
-
-theorem twoVarEval_mul (S : Type*) [CommRing S] (u v : S) (P Q : Polynomial (Polynomial ℤ)) :
-    twoVarEval S u v (P * Q) = twoVarEval S u v P * twoVarEval S u v Q := by
-  simp only [twoVarEval, Polynomial.map_mul, eval_mul]
-
 theorem map_eq_kroneckerForm {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
     (hR : Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R) (S : Type*) [CommRing S] :
     Φ.map (mapRingHom (Int.castRingHom S)) = kroneckerForm q (R.map (mapRingHom (Int.castRingHom S))) := by
@@ -276,11 +239,6 @@ theorem map_eq_kroneckerForm {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
   simp only [kroneckerForm, Polynomial.map_add, Polynomial.map_mul, Polynomial.map_sub,
     Polynomial.map_pow, Polynomial.map_natCast, map_C, map_X, coe_mapRingHom, eq_intCast, Int.cast_natCast,
     map_natCast]
-
-theorem twoVarEval_of_kronecker {q : ℕ} {Φ R : Polynomial (Polynomial ℤ)}
-    (hR : Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R) (S : Type*) [CommRing S] (u v : S) :
-    twoVarEval S u v Φ = (u ^ q - v) * (u - v ^ q) + q * twoVarEval S u v R := by
-  rw [twoVarEval_eq_evalEval, map_eq_kroneckerForm hR, evalEval_kroneckerForm, ← twoVarEval_eq_evalEval]
 
 theorem hasValue_twoVarEval {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
     {g₁ g₂ : F} {a₁ a₂ : K} (h₁ : v.HasValue g₁ a₁) (h₂ : v.HasValue g₂ a₂)
@@ -356,28 +314,6 @@ theorem twoVarEval_values_eq_zero (data : ModularPolynomialData q)
   rw [show ((twoVarEval A x y data.Φ : A) : AlgebraicClosure ℚ) = A.subtype (twoVarEval A x y data.Φ)
     from rfl, map_twoVarEval]
   simpa using h
-
-theorem kronecker_values {data : ModularPolynomialData q} {R : Polynomial (Polynomial ℤ)}
-    (hR : data.Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) (x y : A)
-    (hJ : W.HasValue (N1cE9.J q) (x : AlgebraicClosure ℚ))
-    (hJq : W.HasValue (N1cE9.Jq q) (y : AlgebraicClosure ℚ)) :
-    (x ^ q - y) * (x - y ^ q) + q * twoVarEval A x y R = 0 := by
-  rw [← twoVarEval_of_kronecker hR, twoVarEval_values_eq_zero data W x y hJ hJq]
-
-theorem isUnit_twoVarEval_R {k : Type*} [Field k] [CharP k q] [IsAlgClosed k] [DecidableEq k]
-    (red : A →+* k) (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
-    (hq : 5 ≤ q) {a : k} (ha : a ∈ ssJSet q k) (h0 : a ≠ 0) (h1728 : a ≠ 1728)
-    {data : ModularPolynomialData q} {R : Polynomial (Polynomial ℤ)}
-    (hR : data.Φ = (C X ^ q - X) * (C X - X ^ q) + C (C (q : ℤ)) * R)
-    (x y : A) (hx : red x = a) (hy : red y = a ^ q) :
-    IsUnit (twoVarEval A x y R) := by
-  have hK2 := eval_kroneckerRemainder_ne_zero_of_mem_ssJSet hq data R hR a ha h0 h1728
-  have hred : red (twoVarEval A x y R) ≠ 0 := by
-    rw [map_twoVarEval, hx, hy]
-    exact hK2
-  by_contra hu
-  exact hred ((hker _).mpr ((IsLocalRing.mem_maximalIdeal _).mpr hu))
 
 theorem values_of_centred {k : Type*} [Field k] (red : A →+* k) (a : k)
     (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))

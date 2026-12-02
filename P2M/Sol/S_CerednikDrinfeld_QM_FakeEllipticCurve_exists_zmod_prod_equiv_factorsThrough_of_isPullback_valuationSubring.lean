@@ -25,12 +25,6 @@ theorem mul_val_congr {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (
   obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
   rfl
 
-theorem one_val_congr {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : GoodReductionJacobian.RelativeGroupLaw R f)
-    {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) :
-    (L.one t₁).1 = (L.one t₂).1 := by
-  subst h; rfl
-
 theorem exists_ringHom_comp_subtype_eq {k : Type} [Field k] (O : ValuationSubring (AlgebraicClosure ℚ))
     (sk : ↥O →+* k) (hinj : Function.Injective sk) :
     ∃ j : AlgebraicClosure ℚ →+* k, j.comp O.subtype = sk := by

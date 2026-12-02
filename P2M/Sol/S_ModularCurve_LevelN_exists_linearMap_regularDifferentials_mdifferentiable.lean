@@ -296,8 +296,6 @@ theorem germ_eq_iff {f g : ℂ → ℂ} : germ N K f = germ N K g ↔ f =ᶠ[�
 
 theorem germ_mul (f g : ℂ → ℂ) : germ N K (fun z => f z * g z) = germ N K f * germ N K g := rfl
 
-theorem germ_mul' (f g : ℂ → ℂ) : germ N K (f * g) = germ N K f * germ N K g := rfl
-
 theorem germ_add (f g : ℂ → ℂ) : germ N K (fun z => f z + g z) = germ N K f + germ N K g := rfl
 
 theorem germ_add' (f g : ℂ → ℂ) : germ N K (f + g) = germ N K f + germ N K g := rfl
@@ -328,8 +326,6 @@ def φ : K →+* Gm N K where
   map_add' x y := by
     rw [← germ_add, germ_eq_iff]
     exact real_add N K x y
-
-theorem φ_apply (k : K) : φ N K k = germ N K (real N K k) := rfl
 
 scoped instance algebraK : Algebra K (Gm N K) := (φ N K).toAlgebra
 
@@ -653,9 +649,6 @@ def Ψ : AlgebraicCurve.regularDifferentials ℂ K →ₗ[ℂ] (ℍ → ℂ) whe
     simp only [Ψfun, Submodule.coe_smul, RingHom.id_apply, Pi.smul_apply, smul_eq_mul]
     rw [Φ₀_smul_C]
     exact (glue_smul N K c (locAnalytic_Φ₀ N K ω.2) (coe_mem_𝕌 τ)).symm
-
-theorem Ψ_apply (ω : AlgebraicCurve.regularDifferentials ℂ K) (τ : ℍ) :
-    Ψ N K ω τ = glue N K (Φ₀ N K (ω : Ω[K⁄ℂ])) τ := rfl
 
 theorem up_Ψ_eqOn (ω : AlgebraicCurve.regularDifferentials ℂ K) :
     Set.EqOn (up (Ψ N K ω)) (glue N K (Φ₀ N K (ω : Ω[K⁄ℂ]))) 𝕌 := by

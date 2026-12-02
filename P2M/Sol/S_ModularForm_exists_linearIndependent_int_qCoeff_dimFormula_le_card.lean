@@ -80,36 +80,6 @@ def ψ : 𝒩 →ₐ[ℂ] LaurentSeries ℂ :=
       change HahnSeries.ofPowerSeries ℤ ℂ (qexpHom (algebraMap ℂ 𝒩 c)) = _
       rw [qexpHom.commutes, HahnSeries.algebraMap_apply'] }
 
-theorem ψ_apply (f : 𝒩) : ψ f = HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (f : ℍ → ℂ)) := rfl
-
-theorem ψ_injective : Function.Injective ψ := by
-  intro f g hfg
-  rw [ψ_apply, ψ_apply] at hfg
-  have h := HahnSeries.ofPowerSeries_injective hfg
-  have h' : qExpansion 1 ((f : ℍ → ℂ) - (g : ℍ → ℂ)) = 0 := by
-    rw [UpperHalfPlane.qExpansion_sub (an f) (an g), h, sub_self]
-  have hn : Nice ((f : ℍ → ℂ) - (g : ℍ → ℂ)) := (f - g).2
-  have h0 := (UpperHalfPlane.qExpansion_eq_zero_iff one_pos hn.1 hn.2.1 hn.2.2).mp h'
-  exact Subtype.ext (sub_eq_zero.mp h0)
-
-theorem ψ_eq_zero_iff (f : 𝒩) : ψ f = 0 ↔ f = 0 :=
-  ⟨fun h => ψ_injective (by rw [h, map_zero]), fun h => by rw [h, map_zero]⟩
-
-def toC : 𝒩 →ₐ[ℂ] (ℂ → ℂ) where
-  toFun f := (f : ℍ → ℂ) ∘ ofComplex
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-  commutes' _ := rfl
-
-theorem toC_apply (f : 𝒩) : toC f = (f : ℍ → ℂ) ∘ ofComplex := rfl
-
-theorem analyticAt_toC (f : 𝒩) (τ : ℍ) : AnalyticAt ℂ (toC f) (τ : ℂ) := by
-  have hd : DifferentiableOn ℂ ((f : ℍ → ℂ) ∘ ofComplex) {z : ℂ | 0 < z.im} :=
-    UpperHalfPlane.mdifferentiable_iff.mp f.2.2.1
-  exact hd.analyticAt ((isOpen_lt continuous_const Complex.continuous_im).mem_nhds τ.im_pos)
-
 theorem nice_of_modularForm {F : Type*} {Γ : Subgroup (GL (Fin 2) ℝ)} {k : ℤ} [FunLike F ℍ ℂ]
     [ModularFormClass F Γ k] (f : F) (h1 : (1 : ℝ) ∈ Γ.strictPeriods) : Nice (f : ℍ → ℂ) := by
   haveI : Fact (IsCusp OnePoint.infty Γ) := ⟨Subgroup.isCusp_of_mem_strictPeriods one_pos h1⟩

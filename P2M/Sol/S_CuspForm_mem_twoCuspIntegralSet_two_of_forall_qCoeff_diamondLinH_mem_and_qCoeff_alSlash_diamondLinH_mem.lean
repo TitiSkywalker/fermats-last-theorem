@@ -70,10 +70,6 @@ theorem diamondLinH_diamondLinH (k : ℤ) (d e : (ZMod M)ˣ) (g : CuspForm (Gamm
   rw [this, CuspForm.coe_diamondLinH_eq_slash k hD (e * d) (CuspForm.gammaLift M e * CuspForm.gammaLift M d)
     (by rw [map_mul, CuspForm.gamma0Units_gammaLift, CuspForm.gamma0Units_gammaLift])]
 
-theorem coe_diamondLinH_diamondLinH (k : ℤ) (d e : (ZMod M)ˣ) (X : CuspForm (GammaH M H) k) :
-    ⇑(CuspForm.diamondLinH k e (CuspForm.diamondLinH k d X)) = ⇑(CuspForm.diamondLinH k (d * e) X) := by
-  rw [diamondLinH_diamondLinH]
-
 end Dia
 
 section Units

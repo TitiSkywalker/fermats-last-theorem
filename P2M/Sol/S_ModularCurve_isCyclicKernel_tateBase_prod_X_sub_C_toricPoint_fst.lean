@@ -54,9 +54,6 @@ variable {M : ℕ} [Fact M.Prime] (hM2 : M ≠ 2) (ζ : F) (hζ : IsPrimitiveRoo
 variable [DecidableEq (LaurentSeries F)]
 
 include hM2 in
-theorem two_le_M : 2 ≤ M := (Fact.out : M.Prime).two_le
-
-include hM2 in
 theorem M_odd_bound : 2 * ((M - 1) / 2) < M := by
   have hodd : Odd M := (Fact.out : M.Prime).odd_of_ne_two hM2
   obtain ⟨m, hm⟩ := hodd

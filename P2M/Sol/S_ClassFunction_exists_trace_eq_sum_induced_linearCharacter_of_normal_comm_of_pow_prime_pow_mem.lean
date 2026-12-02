@@ -135,13 +135,6 @@ def act (k : K) : W ≃ₗ[ℂ] W :=
 
 @[scoped simp] theorem act_apply (k : K) (v : W) : act σ k v = σ k v := rfl
 
-theorem act_symm_apply (k : K) (v : W) : (act σ k).symm v = σ k⁻¹ v := rfl
-
-theorem trace_conj (x g : K) :
-    LinearMap.trace ℂ W (σ (x⁻¹ * g * x)) = LinearMap.trace ℂ W (σ g) := by
-  rw [σ.map_mul, σ.map_mul, LinearMap.trace_mul_cycle, ← σ.map_mul, ← σ.map_mul, mul_inv_cancel,
-    one_mul]
-
 variable (A : Subgroup K)
 
 def wt (χ : A → ℂ) : Submodule ℂ W := ⨅ a : A, Module.End.maxGenEigenspace (σ a) (χ a)

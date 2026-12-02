@@ -35,12 +35,6 @@ theorem valuation_le {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) (j : ℕ) :
 theorem coeff_mem {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) (j : ℕ) : t.coeff j ∈ A :=
   (A.valuation_le_one_iff _).mp (ht.valuation_le j)
 
-theorem ne_zero {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) : t ≠ 0 := by
-  intro h
-  have := ht.1
-  rw [h, coeff_zero, map_zero] at this
-  exact zero_ne_one this
-
 theorem mul {d d' : ℕ} {t s : L[X]} (ht : IsGoodAt A d t) (hs : IsGoodAt A d' s) :
     IsGoodAt A (d + d') (t * s) := by
   classical
@@ -69,46 +63,10 @@ theorem mul {d d' : ℕ} {t s : L[X]} (ht : IsGoodAt A d t) (hs : IsGoodAt A d' 
     rintro rfl
     exact hn (Finset.HasAntidiagonal.mem_antidiagonal.mp hx).symm
 
-theorem X_pow (m : ℕ) : IsGoodAt A m ((X : L[X]) ^ m) := by
-  refine ⟨by rw [coeff_X_pow, if_pos rfl, map_one], fun j hj => ?_⟩
-  rw [coeff_X_pow, if_neg hj, map_zero]
-  exact zero_lt_one
-
-theorem one : IsGoodAt A 0 (1 : L[X]) := by
-  simpa using X_pow (A := A) 0
-
-theorem reflect {t : L[X]} (ht : IsGoodAt A 0 t) (N : ℕ) : IsGoodAt A N (reflect N t) := by
-  refine ⟨?_, fun j hj => ?_⟩
-  · rw [coeff_reflect, revAt_le le_rfl, Nat.sub_self, ht.1]
-  · rw [coeff_reflect]
-    apply ht.2
-    intro h0
-    apply hj
-    have := congrArg (revAt N) h0
-    rwa [revAt_invol, revAt_zero] at this
-
 end IsGoodAt
 
 variable {A}
 variable {F : Type*} [Field F] [Algebra L F]
-
-theorem aeval_ne_zero_of_isGoodAt {g : F} (hg : Transcendental L g) {d : ℕ} {t : L[X]}
-    (ht : IsGoodAt A d t) : aeval g t ≠ 0 := fun h =>
-  ht.ne_zero (transcendental_iff.mp hg _ h)
-
-theorem aeval_reflect_eq {g : F} (hg : g ≠ 0) (t : L[X]) {N : ℕ} (hN : t.natDegree ≤ N) :
-    aeval g (Polynomial.reflect N t) = aeval g⁻¹ t * g ^ N := by
-  haveI : Invertible g⁻¹ := invertibleOfNonzero (inv_ne_zero hg)
-  have h := eval₂_reflect_mul_pow (algebraMap L F) g⁻¹ N t hN
-  rw [invOf_eq_inv, inv_inv] at h
-  rw [aeval_def, aeval_def, ← h, mul_assoc, ← mul_pow, inv_mul_cancel₀ hg, one_pow, mul_one]
-
-theorem aeval_mem_valuationSubring {V : ValuationSubring F} {g : F} (hg : g ∈ V) {p : L[X]}
-    (hp : ∀ j, algebraMap L F (p.coeff j) ∈ V) : aeval g p ∈ V := by
-  rw [aeval_eq_sum_range]
-  refine sum_mem fun j _ => ?_
-  rw [Algebra.smul_def]
-  exact mul_mem (hp j) (pow_mem hg j)
 
 def InT (L : Type*) [Field L] {F : Type*} [Field F] [Algebra L F] (g u : F) : Prop :=
   ∀ V : ValuationSubring F, (∀ a : L, algebraMap L F a ∈ V) → g ∈ V → u ∈ V
@@ -117,33 +75,10 @@ namespace InT
 
 variable (L)
 
-theorem self (g : F) : InT L g g := fun _ _ hg => hg
-
-theorem const (g : F) (c : L) : InT L g (algebraMap L F c) := fun _ hV _ => hV c
-
-theorem zero (g : F) : InT L g 0 := fun V _ _ => zero_mem V
-
-theorem one (g : F) : InT L g 1 := fun V _ _ => one_mem V
-
 variable {L}
-
-theorem add {g u v : F} (hu : InT L g u) (hv : InT L g v) : InT L g (u + v) :=
-  fun V hV hg => add_mem (hu V hV hg) (hv V hV hg)
-
-theorem sub {g u v : F} (hu : InT L g u) (hv : InT L g v) : InT L g (u - v) :=
-  fun V hV hg => sub_mem (hu V hV hg) (hv V hV hg)
 
 theorem mul {g u v : F} (hu : InT L g u) (hv : InT L g v) : InT L g (u * v) :=
   fun V hV hg => mul_mem (hu V hV hg) (hv V hV hg)
-
-theorem pow {g u : F} (hu : InT L g u) (n : ℕ) : InT L g (u ^ n) :=
-  fun V hV hg => pow_mem (hu V hV hg) n
-
-theorem smul {g u : F} (hu : InT L g u) (c : L) : InT L g (c • u) := by
-  rw [Algebra.smul_def]; exact (const L g c).mul hu
-
-theorem aeval (g : F) (p : L[X]) : InT L g (Polynomial.aeval g p) :=
-  fun _ hV hg => aeval_mem_valuationSubring hg fun _ => hV _
 
 end InT
 
@@ -176,37 +111,6 @@ theorem residue_cst (a : A) :
     R.residue (cst R a) = algebraMap (ResidueField A) Fb (residue A a) :=
   R.residue_algebraMap a
 
-theorem valuation_algebraMap_lt {a : L} (ha : A.valuation a < 1) :
-    R.integers.valuation (algebraMap L F a) < 1 := by
-  have haA : a ∈ A := (A.valuation_le_one_iff a).mp ha.le
-  rw [← residue_eq_zero_iff R (algebraMap_mem R haA)]
-  have hmax : (⟨a, haA⟩ : A) ∈ maximalIdeal A := (A.valuation_lt_one_iff _).mpr ha
-  have := residue_cst R ⟨a, haA⟩
-  rw [(IsLocalRing.residue_eq_zero_iff _).mpr hmax, map_zero] at this
-  exact this
-
-theorem valuation_algebraMap_eq_one {a : L} (ha : A.valuation a = 1) :
-    R.integers.valuation (algebraMap L F a) = 1 := by
-  have haA : a ∈ A := (A.valuation_le_one_iff a).mp ha.le
-  have hu : IsUnit (⟨a, haA⟩ : A) := (A.valuation_eq_one_iff _).mpr ha
-  have := (R.integers.valuation_eq_one_iff (cst R ⟨a, haA⟩)).mp (hu.map (cst R))
-  simpa using this
-
-theorem valuation_aeval_eq_one {g : F} (hg : g ∈ R.integers) {t : L[X]} (ht : IsGoodAt A 0 t) :
-    R.integers.valuation (aeval g t) = 1 := by
-  rw [aeval_eq_sum_range, Finset.sum_range_succ', pow_zero]
-  have hmain : R.integers.valuation (t.coeff 0 • (1 : F)) = 1 := by
-    rw [Algebra.smul_def, mul_one]; exact valuation_algebraMap_eq_one R ht.1
-  have hrest : R.integers.valuation
-      (∑ k ∈ Finset.range t.natDegree, t.coeff (k + 1) • g ^ (k + 1)) < 1 := by
-    refine Valuation.map_sum_lt _ one_ne_zero fun k _ => ?_
-    rw [Algebra.smul_def, map_mul, map_pow]
-    calc R.integers.valuation (algebraMap L F (t.coeff (k + 1))) * R.integers.valuation g ^ (k + 1)
-        ≤ R.integers.valuation (algebraMap L F (t.coeff (k + 1))) * 1 :=
-          by gcongr; exact pow_le_one' ((mem_iff_le R g).mp hg) _
-      _ < 1 := by rw [mul_one]; exact valuation_algebraMap_lt R (ht.2 _ (Nat.succ_ne_zero k))
-  rw [Valuation.map_add_eq_of_lt_right _ (by rw [hmain]; exact hrest), hmain]
-
 theorem valuation_eq_one_of_transcendental {g : F} (hg : g ∈ R.integers)
     (htr : Transcendental (ResidueField A) (R.residue ⟨g, hg⟩)) : R.integers.valuation g = 1 := by
   have hne : R.residue ⟨g, hg⟩ ≠ 0 := fun h0 => htr (by rw [h0]; exact isAlgebraic_zero)
@@ -221,38 +125,6 @@ variable {F : Type*} [Field F] [Algebra L F]
 
 theorem mem_of_valuation_eq_one {u : L} (hu : A₁.valuation u = 1) : u ∈ A₁ :=
   (A₁.valuation_le_one_iff u).mp hu.le
-
-theorem ne_zero_of_valuation_eq_one {u : L} (hu : A₁.valuation u = 1) : u ≠ 0 := by
-  rintro rfl; rw [map_zero] at hu; exact zero_ne_one hu
-
-theorem valuation_inv_eq_one {u : L} (hu : A₁.valuation u = 1) : A₁.valuation u⁻¹ = 1 := by
-  rw [map_inv₀, hu, inv_one]
-
-include h₁ in
-
-theorem A_valuation_lt_one_of_lt {m : L} (hm : A₁.valuation m < 1) : A.valuation m < 1 :=
-  (A.mem_nonunits_iff).mp ((ValuationSubring.nonunits_le_nonunits.mpr h₁) ((A₁.mem_nonunits_iff).mpr hm))
-
-include h₁ in
-theorem mem_A_of_valuation_lt_one {m : L} (hm : A₁.valuation m < 1) : m ∈ A :=
-  (A.valuation_le_one_iff m).mp (A_valuation_lt_one_of_lt h₁ hm).le
-
-include h₁ in
-
-theorem mem_A_or_valuation_eq_one {a : L} (ha : a ∈ A₁) : a ∈ A ∨ A₁.valuation a = 1 := by
-  rcases ((A₁.valuation_le_one_iff a).mpr ha).lt_or_eq with h | h
-  · exact Or.inl (mem_A_of_valuation_lt_one h₁ h)
-  · exact Or.inr h
-
-include h₁ in
-theorem A₁_valuation_le_of_le {x y : L} (h : A.valuation x ≤ A.valuation y) :
-    A₁.valuation x ≤ A₁.valuation y := by
-  have := ValuationSubring.monotone_mapOfLE A A₁ h₁ h
-  rwa [ValuationSubring.mapOfLE_valuation_apply, ValuationSubring.mapOfLE_valuation_apply] at this
-
-theorem algebraMap_A₁_eq (a : A₁) : algebraMap A₁ F a = algebraMap L F a := rfl
-
-theorem algebraMap_A_eq (a : A) : algebraMap A F a = algebraMap L F a := rfl
 
 end Loc
 
@@ -372,21 +244,6 @@ variable {R₁ : ∀ i, RegularProlongation A₁ F (Fb₁ i)}
 variable (hle : ∀ i, (R i).integers ≤ (R₁ i).integers)
 
 include hle
-
-theorem isUnit₁_of_isUnit {i : ι} {x : F} (hx : x ∈ (R i).integers)
-    (hu : IsUnit (⟨x, hx⟩ : (R i).integers)) : IsUnit (⟨x, hle i hx⟩ : (R₁ i).integers) :=
-  hu.map (ValuationSubring.inclusion _ _ (hle i))
-
-theorem valuation_lt_one_of_valuation₁_lt_one {i : ι} {x : F} (hx : (R₁ i).integers.valuation x < 1) :
-    (R i).integers.valuation x < 1 :=
-  ((R i).integers.mem_nonunits_iff).mp
-    ((ValuationSubring.nonunits_le_nonunits.mpr (hle i)) (((R₁ i).integers.mem_nonunits_iff).mpr hx))
-
-omit hle in
-
-theorem valuation₁_algebraMap_eq_one (i : ι) {s : L} (hs : A₁.valuation s = 1) :
-    (R₁ i).integers.valuation (algebraMap L F s) = 1 :=
-  valuation_algebraMap_eq_one (R₁ i) hs
 
 end Level
 

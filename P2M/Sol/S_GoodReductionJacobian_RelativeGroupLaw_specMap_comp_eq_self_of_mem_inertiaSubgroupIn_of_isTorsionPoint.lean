@@ -58,11 +58,6 @@ noncomputable def toValuationSubring (A : ValuationSubring Ω)
     (hA : ∀ r : R, algebraMap R Ω r ∈ A) : R →+* A :=
   (algebraMap R Ω).codRestrict A.toSubring hA
 
-theorem algebraMap_comp_toValuationSubring (A : ValuationSubring Ω)
-    (hA : ∀ r : R, algebraMap R Ω r ∈ A) :
-    (algebraMap A Ω).comp (toValuationSubring A hA) = algebraMap R Ω := by
-  ext r; rfl
-
 theorem decompRingHom_comp_toValuationSubring (A : ValuationSubring Ω)
     (hA : ∀ r : R, algebraMap R Ω r ∈ A) (d : A.decompositionSubgroup K) :
     (decompRingHom A d).comp (toValuationSubring A hA) = toValuationSubring A hA := by
@@ -96,14 +91,6 @@ theorem coe_comp_schemeNsmul_of_isTorsionPoint {T : Scheme.{u}} {t : T ⟶ Spec 
     x.1 ≫ L.schemeNsmul n = t ≫ (L.one (𝟙 _)).1 := by
   rw [coe_comp_schemeNsmul, ← coe_one_eq]
   exact congrArg Subtype.val hx
-
-theorem eq_one_of_mul_self_eq {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    {a : SchemeHomOver t f} (h : L.mul t a a = a) : a = L.one t := by
-  calc a = L.mul t (L.one t) a := (L.one_mul t a).symm
-    _ = L.mul t (L.mul t (L.inv t a) a) a := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.inv t a) (L.mul t a a) := L.mul_assoc t _ _ _
-    _ = L.mul t (L.inv t a) a := by rw [h]
-    _ = L.one t := L.inv_mul_cancel t a
 
 end SchemeSide
 
@@ -186,19 +173,6 @@ theorem specMap_comp_eq_self [IsProper f] (L : RelativeGroupLaw R f)
     _ = ιA ≫ (τ ≫ y) := by rw [hστ, Category.assoc]
     _ = x.1 := by rw [← hyτ, hy₁]
 
-theorem specMap_comp_eq_self_of_eq [IsProper f] (L : RelativeGroupLaw R f)
-    (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      L.mul t x y = L.mul t y x)
-    (n : ℕ) (hn : IsUnit (n : R))
-    (A : ValuationSubring Ω) (hA : ∀ r : R, algebraMap R Ω r ∈ A)
-    (σ : Ω ≃ₐ[K] Ω) (hσ : σ ∈ A.inertiaSubgroupIn K)
-    {t : Spec (CommRingCat.of Ω) ⟶ Spec (CommRingCat.of R)}
-    (ht : t = Spec.map (CommRingCat.ofHom (algebraMap R Ω)))
-    (x : SchemeHomOver t f) (hx : L.IsTorsionPoint t n x) :
-    Spec.map (CommRingCat.ofHom (σ : Ω →+* Ω)) ≫ x.1 = x.1 := by
-  subst ht
-  exact specMap_comp_eq_self K L hcomm n hn A hA σ hσ x hx
-
 end Main
 
 section GenericFibre
@@ -206,22 +180,6 @@ section GenericFibre
 variable {R : Type u} [CommRing R] {R' : Type u} [CommRing R']
   (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
   {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)}
-
-theorem baseChangePointToBase_nsmul (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t' : T ⟶ Spec (CommRingCat.of R')) (n : ℕ) (x : SchemeHomOver t' (baseChangeStr ι f)) :
-    baseChangePointToBase ι ((G.baseChange ι).nsmul t' n x) =
-      G.nsmul (t' ≫ ι) n (baseChangePointToBase ι x) := by
-  induction n with
-  | zero => exact baseChangePointToBase_one ι G t'
-  | succ n ih =>
-      rw [RelativeGroupLaw.nsmul_succ, RelativeGroupLaw.nsmul_succ, baseChangePointToBase_mul, ih]
-
-theorem isTorsionPoint_baseChangePointToBase (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t' : T ⟶ Spec (CommRingCat.of R')) (n : ℕ) {x : SchemeHomOver t' (baseChangeStr ι f)}
-    (hx : (G.baseChange ι).IsTorsionPoint t' n x) :
-    G.IsTorsionPoint (t' ≫ ι) n (baseChangePointToBase ι x) := by
-  show G.nsmul (t' ≫ ι) n (baseChangePointToBase ι x) = G.one (t' ≫ ι)
-  rw [← baseChangePointToBase_nsmul, hx, baseChangePointToBase_one]
 
 end GenericFibre
 
@@ -232,36 +190,6 @@ variable {R : Type u} [CommRing R] [IsLocalRing R]
   {Ω : Type u} [Field Ω] [Algebra R Ω] [Algebra K Ω] [IsScalarTower R K Ω]
   {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)}
 
-omit [IsLocalRing R] in
-
-theorem specMap_algebraMap_comp_specGenericFibreInclusion :
-    Spec.map (CommRingCat.ofHom (algebraMap K Ω)) ≫ specGenericFibreInclusion R K =
-      Spec.map (CommRingCat.ofHom (algebraMap R Ω)) := by
-  rw [specGenericFibreInclusion, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-    ← IsScalarTower.algebraMap_eq R K Ω]
-
-theorem specMap_comp_eq_self_genericFibre [IsProper f] (L : RelativeGroupLaw R f)
-    (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      L.mul t x y = L.mul t y x)
-    (n : ℕ) (hn : IsUnit (n : R))
-    (A : ValuationSubring Ω) (hA : ∀ r : R, algebraMap R Ω r ∈ A)
-    (σ : Ω ≃ₐ[K] Ω) (hσ : σ ∈ A.inertiaSubgroupIn K)
-    (z : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) (genericFibreStr K f))
-    (hz : (L.genericFibre K).IsTorsionPoint (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) n z) :
-    Spec.map (CommRingCat.ofHom (σ : Ω →+* Ω)) ≫ z.1 = z.1 := by
-  have hx := isTorsionPoint_baseChangePointToBase (specGenericFibreInclusion R K) L
-    (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) n hz
-  have h := specMap_comp_eq_self_of_eq K L hcomm n hn A hA σ hσ
-    (specMap_algebraMap_comp_specGenericFibreInclusion (R := R) (Ω := Ω) K)
-    (baseChangePointToBase (specGenericFibreInclusion R K) z) hx
-  rw [baseChangePointToBase_coe] at h
-  apply pullback.hom_ext
-  · simpa only [Category.assoc] using h
-  · rw [Category.assoc, z.2, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-    ext k
-    exact σ.commutes k
-
 end GenericFibreMain
 
 section SubObject
@@ -270,48 +198,6 @@ variable {R : Type u} [CommRing R] [IsLocalRing R]
   (K : Type u) [Field K] [Algebra R K]
   {Ω : Type u} [Field Ω] [Algebra R Ω] [Algebra K Ω] [IsScalarTower R K Ω]
   {J : Scheme.{u}} {f : J ⟶ Spec (CommRingCat.of R)}
-
-theorem schemeHomOverComp_nsmul {S : Type u} [CommRing S]
-    {B X : Scheme.{u}} {g : B ⟶ Spec (CommRingCat.of S)} {h : X ⟶ Spec (CommRingCat.of S)}
-    (LB : RelativeGroupLaw S g) (LX : RelativeGroupLaw S h) (φ : SchemeHomOver g h)
-    (hφ : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x y : SchemeHomOver t g),
-      NeronModelInfra.schemeHomOverComp (LB.mul t x y) φ =
-        LX.mul t (NeronModelInfra.schemeHomOverComp x φ) (NeronModelInfra.schemeHomOverComp y φ))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t g) :
-    NeronModelInfra.schemeHomOverComp (LB.nsmul t n x) φ =
-      LX.nsmul t n (NeronModelInfra.schemeHomOverComp x φ) := by
-  induction n with
-  | zero =>
-      show NeronModelInfra.schemeHomOverComp (LB.one t) φ = LX.one t
-      apply eq_one_of_mul_self_eq LX t
-      rw [← hφ, LB.one_mul]
-  | succ n ih =>
-      rw [RelativeGroupLaw.nsmul_succ, RelativeGroupLaw.nsmul_succ, hφ, ih]
-
-theorem specMap_comp_eq_self_of_mono [IsProper f] (L : RelativeGroupLaw R f)
-    (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      L.mul t x y = L.mul t y x)
-    (n : ℕ) (hn : IsUnit (n : R))
-    (A : ValuationSubring Ω) (hA : ∀ r : R, algebraMap R Ω r ∈ A)
-    (σ : Ω ≃ₐ[K] Ω) (hσ : σ ∈ A.inertiaSubgroupIn K)
-    {BK : Scheme.{u}} {gK : BK ⟶ Spec (CommRingCat.of K)} (LBK : RelativeGroupLaw K gK)
-    (iK : SchemeHomOver gK (genericFibreStr K f)) [Mono iK.1]
-    (hiK : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) (x y : SchemeHomOver t gK),
-      NeronModelInfra.schemeHomOverComp (LBK.mul t x y) iK =
-        (L.genericFibre K).mul t (NeronModelInfra.schemeHomOverComp x iK)
-          (NeronModelInfra.schemeHomOverComp y iK))
-    (w : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) gK)
-    (hw : LBK.IsTorsionPoint (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) n w) :
-    Spec.map (CommRingCat.ofHom (σ : Ω →+* Ω)) ≫ w.1 = w.1 := by
-  have hz : (L.genericFibre K).IsTorsionPoint (Spec.map (CommRingCat.ofHom (algebraMap K Ω))) n
-      (NeronModelInfra.schemeHomOverComp w iK) := by
-    show (L.genericFibre K).nsmul _ n (NeronModelInfra.schemeHomOverComp w iK) = _
-    rw [← schemeHomOverComp_nsmul LBK (L.genericFibre K) iK hiK, hw]
-    exact (schemeHomOverComp_nsmul LBK (L.genericFibre K) iK hiK _ 0 w)
-  have h := specMap_comp_eq_self_genericFibre K L hcomm n hn A hA σ hσ
-    (NeronModelInfra.schemeHomOverComp w iK) hz
-  rw [NeronModelInfra.schemeHomOverComp_coe, ← Category.assoc] at h
-  exact (cancel_mono iK.1).mp h
 
 end SubObject
 

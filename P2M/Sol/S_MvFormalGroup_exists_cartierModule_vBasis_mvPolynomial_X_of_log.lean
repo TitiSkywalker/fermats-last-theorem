@@ -33,9 +33,6 @@ variable {p : ℕ} [hp : Fact p.Prime] {𝓞 : Type u} [CommRing 𝓞] {d : ℕ}
 def L (m : MvFormalGroup.CartierModule p Φ) : Fin d → MvPowerSeries ℕ 𝓞 :=
   fun j => subst m.toPowerSeries (f j)
 
-theorem L_apply (m : MvFormalGroup.CartierModule p Φ) (j : Fin d) :
-    L f m j = subst m.toPowerSeries (f j) := rfl
-
 variable (hlog : ∀ i, subst Φ.toPowerSeries (f i) =
       subst (fun j => (X (Sum.inl j) : MvPowerSeries (Fin d ⊕ Fin d) 𝓞)) (f i) +
         subst (fun j => X (Sum.inr j)) (f i))
@@ -239,13 +236,6 @@ theorem sigK_iterate_mem_A {x : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)}
   | zero => exact hx
   | succ m ih => rw [Function.iterate_succ_apply']; exact sigK_mem_A p d ih
 
-theorem sigK_natCast (n : ℕ) : sigK p d n = n := map_natCast _ n
-
-theorem sigK_iterate_natCast (m n : ℕ) : (⇑(sigK p d))^[m] (n : 𝕂) = n := by
-  induction m with
-  | zero => rfl
-  | succ m ih => rw [Function.iterate_succ_apply', ih, sigK_natCast]
-
 theorem sigK_X (v : ℕ × Fin d × Fin d) : sigK p d (MvPolynomial.X v) = MvPolynomial.X v ^ p := by
   simp [sigK]
 
@@ -254,14 +244,6 @@ theorem sigK_iterate_X (m : ℕ) (v : ℕ × Fin d × Fin d) :
   induction m with
   | zero => simp
   | succ m ih => rw [Function.iterate_succ_apply', ih, map_pow, sigK_X, ← pow_mul, ← pow_succ']
-
-theorem sigK_iterate_mul (m : ℕ) (x y : 𝕂) :
-    (⇑(sigK p d))^[m] (x * y) = (⇑(sigK p d))^[m] x * (⇑(sigK p d))^[m] y := by
-  rw [← RingHom.coe_pow, map_mul]
-
-theorem sigK_iterate_add (m n : ℕ) (x : 𝕂) :
-    (⇑(sigK p d))^[m] ((⇑(sigK p d))^[n] x) = (⇑(sigK p d))^[m + n] x :=
-  (Function.iterate_add_apply _ m n x).symm
 
 section LogCoeff
 

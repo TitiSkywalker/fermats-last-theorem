@@ -113,10 +113,6 @@ noncomputable def piEquiv :
     L ⊗[K] InfiniteAdeleRing K ≃ₐ[K] ((v : InfinitePlace K) → L ⊗[K] v.Completion) :=
   AlgEquiv.ofBijective (toPi K L) (toPi_bijective K L)
 
-omit [NumberField L] in
-theorem piEquiv_apply (t : L ⊗[K] InfiniteAdeleRing K) (v : InfinitePlace K) :
-    piEquiv K L t v = toPlace K L v t := rfl
-
 end arch
 
 end K55

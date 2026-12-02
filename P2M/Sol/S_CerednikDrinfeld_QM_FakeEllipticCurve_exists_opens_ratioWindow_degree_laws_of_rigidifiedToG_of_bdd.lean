@@ -60,250 +60,20 @@ theorem isClopen_preimage {f : X → Y} (hf : IsLocallyConstant f) (s : Set Y) :
   rw [← isOpen_compl_iff, ← Set.preimage_compl]
   exact hf sᶜ
 
-theorem isClopen_setOf_eq {f g : X → Y} (hf : IsLocallyConstant f) (hg : IsLocallyConstant g) :
-    IsClopen {x | f x = g x} := by
-  have hfib : ∀ y, IsOpen {x | f x = y} := fun y => (hf.isClopen_fiber y).isOpen
-  have hgib : ∀ y, IsOpen {x | g x = y} := fun y => (hg.isClopen_fiber y).isOpen
-  refine ⟨?_, ?_⟩
-  · rw [← isOpen_compl_iff]
-    have : {x | f x = g x}ᶜ = ⋃ y, ({x | f x = y} ∩ (g ⁻¹' ({y}ᶜ))) := by
-      ext x
-      simp only [mem_compl_iff, mem_setOf_eq, mem_iUnion, mem_inter_iff, mem_preimage, mem_singleton_iff]
-      exact ⟨fun h => ⟨f x, rfl, fun h' => h h'.symm⟩, fun ⟨y, hy, hy'⟩ h => hy' (h ▸ hy)⟩
-    rw [this]
-    exact isOpen_iUnion fun y => (hfib y).inter (hg _)
-  · have : {x | f x = g x} = ⋃ y, ({x | f x = y} ∩ {x | g x = y}) := by
-      ext x
-      simp only [mem_setOf_eq, mem_iUnion, mem_inter_iff]
-      exact ⟨fun h => ⟨g x, h, rfl⟩, fun ⟨y, hy, hy'⟩ => hy.trans hy'.symm⟩
-    rw [this]
-    exact isOpen_iUnion fun y => (hfib y).inter (hgib y)
-
-theorem isOpen_setOf_eq {f g : X → Y} (hf : IsLocallyConstant f) (hg : IsLocallyConstant g) :
-    IsOpen {x | f x = g x} := (isClopen_setOf_eq hf hg).isOpen
-
-theorem isClosed_setOf_eq {f g : X → Y} (hf : IsLocallyConstant f) (hg : IsLocallyConstant g) :
-    IsClosed {x | f x = g x} := (isClopen_setOf_eq hf hg).isClosed
-
-theorem isOpen_setOf_eq_inter {f g : X → Y} (hf : IsLocallyConstant f) (hg : IsLocallyConstant g)
-    {V : Set X} (hV : IsOpen V) : IsOpen ({x | f x = g x} ∩ V) :=
-  (isOpen_setOf_eq hf hg).inter hV
-
-theorem isOpen_setOf_eq_inter_preimage {Z : Type*} [TopologicalSpace Z] {f g : X → Y}
-    (hf : IsLocallyConstant f) (hg : IsLocallyConstant g) {θ : X → Z} (hθ : Continuous θ)
-    {V : Set Z} (hV : IsOpen V) : IsOpen ({x | f x = g x} ∩ θ ⁻¹' V) :=
-  (isOpen_setOf_eq hf hg).inter (hV.preimage hθ)
-
-theorem isClopen_setOf_mem {f : X → Y} (hf : IsLocallyConstant f) (S : Set Y) :
-    IsClopen {x | f x ∈ S} := isClopen_preimage hf S
-
-theorem isClopen_of_cover {ι : Type*} (U : ι → Set X) (hU : ∀ x, ∃ i, x ∈ U i)
-    (Z : Set X) (h₁ : ∀ i, IsOpen (Z ∩ U i)) (h₂ : ∀ i, IsOpen (Zᶜ ∩ U i)) : IsClopen Z := by
-  have cover : ∀ W : Set X, W = ⋃ i, (W ∩ U i) := fun W => by
-    ext x
-    simp only [mem_iUnion, mem_inter_iff]
-    exact ⟨fun hx => (hU x).imp fun i hi => ⟨hx, hi⟩, fun ⟨i, hx, _⟩ => hx⟩
-  refine ⟨?_, ?_⟩
-  · rw [← isOpen_compl_iff, cover Zᶜ]
-    exact isOpen_iUnion h₂
-  · rw [cover Z]
-    exact isOpen_iUnion h₁
-
-theorem isClopen_of_locallyConstant_cover {ι : Type*} (U : ι → Set X) (hUo : ∀ i, IsOpen (U i))
-    (hU : ∀ x, ∃ i, x ∈ U i) (Z : Set X)
-    (f g : ∀ i, U i → Y) (hf : ∀ i, IsLocallyConstant (f i)) (hg : ∀ i, IsLocallyConstant (g i))
-    (hZ : ∀ (i) (x : U i), (x : X) ∈ Z ↔ f i x = g i x) : IsClopen Z := by
-  refine isClopen_of_cover U hU Z (fun i => ?_) (fun i => ?_)
-  · have : Z ∩ U i = Subtype.val '' {x : U i | f i x = g i x} := by
-      ext x
-      simp only [mem_inter_iff, mem_image, mem_setOf_eq]
-      exact ⟨fun ⟨hz, hu⟩ => ⟨⟨x, hu⟩, (hZ i ⟨x, hu⟩).1 hz, rfl⟩,
-        fun ⟨y, hy, hyx⟩ => hyx ▸ ⟨(hZ i y).2 hy, y.2⟩⟩
-    rw [this]
-    exact (hUo i).isOpenMap_subtype_val _ (isOpen_setOf_eq (hf i) (hg i))
-  · have : Zᶜ ∩ U i = Subtype.val '' {x : U i | f i x = g i x}ᶜ := by
-      ext x
-      simp only [mem_inter_iff, mem_compl_iff, mem_image, mem_setOf_eq]
-      exact ⟨fun ⟨hz, hu⟩ => ⟨⟨x, hu⟩, fun h => hz ((hZ i ⟨x, hu⟩).2 h), rfl⟩,
-        fun ⟨y, hy, hyx⟩ => hyx ▸ ⟨fun h => hy ((hZ i y).1 h), y.2⟩⟩
-    rw [this]
-    exact (hUo i).isOpenMap_subtype_val _ (isClosed_setOf_eq (hf i) (hg i)).isOpen_compl
-
-theorem eq_of_preconnectedSpace [PreconnectedSpace X] {f g : X → Y} (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) {x₀ : X} (h : f x₀ = g x₀) (x : X) : f x = g x := by
-  rw [hf.apply_eq_of_preconnectedSpace x x₀, hg.apply_eq_of_preconnectedSpace x x₀, h]
-
 end Clopen
 
 namespace Clopen
 open CategoryTheory AlgebraicGeometry
-
-def balancedOpens (X : Scheme) {Y : Type*} (f g : X → Y) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (V : X.Opens) : X.Opens :=
-  ⟨{x | f x = g x} ∩ (V : Set X), isOpen_setOf_eq_inter hf hg V.isOpen⟩
-
-theorem mem_balancedOpens (X : Scheme) {Y : Type*} (f g : X → Y) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (V : X.Opens) (x : X) :
-    x ∈ balancedOpens X f g hf hg V ↔ f x = g x ∧ x ∈ V := Iff.rfl
-
-theorem isOpenImmersion_balancedOpens_ι (X : Scheme) {Y : Type*} (f g : X → Y) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (V : X.Opens) : IsOpenImmersion (balancedOpens X f g hf hg V).ι :=
-  inferInstance
-
-def coincidenceOpens (X : Scheme) {Y : Type*} (f g : X → Y) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) : X.Opens :=
-  ⟨{x | f x = g x}, isOpen_setOf_eq hf hg⟩
-
-theorem isClopen_coincidenceOpens (X : Scheme) {Y : Type*} (f g : X → Y) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) : IsClopen ((coincidenceOpens X f g hf hg : X.Opens) : Set X) :=
-  isClopen_setOf_eq hf hg
-
-theorem isClopen_of_openCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (Z : Set X)
-    (f g : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y)
-    (hf : ∀ j, IsLocallyConstant (f j)) (hg : ∀ j, IsLocallyConstant (g j))
-    (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ f j u = g j u) : IsClopen Z := by
-  refine isClopen_of_cover (fun j : 𝒰.I₀ => Set.range (𝒰.f j).base) (fun x => ⟨𝒰.idx x, 𝒰.covers x⟩) Z
-    (fun j => ?_) (fun j => ?_)
-  · have : Z ∩ Set.range (𝒰.f j).base = (𝒰.f j).base '' {u | f j u = g j u} := by
-      ext x
-      simp only [Set.mem_inter_iff, Set.mem_range, Set.mem_image, Set.mem_setOf_eq]
-      exact ⟨fun ⟨hz, u, hu⟩ => ⟨u, (hZ j u).1 (hu ▸ hz), hu⟩, fun ⟨u, hu, hux⟩ => ⟨hux ▸ (hZ j u).2 hu, u, hux⟩⟩
-    rw [this]
-    exact (𝒰.f j).isOpenEmbedding.isOpenMap _ (isOpen_setOf_eq (hf j) (hg j))
-  · have : Zᶜ ∩ Set.range (𝒰.f j).base = (𝒰.f j).base '' {u | f j u = g j u}ᶜ := by
-      ext x
-      simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_range, Set.mem_image, Set.mem_setOf_eq]
-      exact ⟨fun ⟨hz, u, hu⟩ => ⟨u, fun h => hz (hu ▸ (hZ j u).2 h), hu⟩,
-        fun ⟨u, hu, hux⟩ => ⟨fun h => hu ((hZ j u).1 (hux ▸ h)), u, hux⟩⟩
-    rw [this]
-    exact (𝒰.f j).isOpenEmbedding.isOpenMap _ (isClosed_setOf_eq (hf j) (hg j)).isOpen_compl
 
 def opensOfClopen (X : Scheme) (Z : Set X) (hZ : IsClopen Z) : X.Opens := ⟨Z, hZ.isOpen⟩
 
 @[scoped simp] theorem coe_opensOfClopen (X : Scheme) (Z : Set X) (hZ : IsClopen Z) :
     ((opensOfClopen X Z hZ : X.Opens) : Set X) = Z := rfl
 
-theorem mem_opensOfClopen (X : Scheme) (Z : Set X) (hZ : IsClopen Z) (x : X) :
-    x ∈ opensOfClopen X Z hZ ↔ x ∈ Z := Iff.rfl
-
-theorem isClosed_opensOfClopen (X : Scheme) (Z : Set X) (hZ : IsClopen Z) :
-    IsClosed ((opensOfClopen X Z hZ : X.Opens) : Set X) := hZ.isClosed
-
-def balancedOpensOfOpenCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (Z : Set X)
-    (f g : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y)
-    (hf : ∀ j, IsLocallyConstant (f j)) (hg : ∀ j, IsLocallyConstant (g j))
-    (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ f j u = g j u) : X.Opens :=
-  opensOfClopen X Z (isClopen_of_openCover X 𝒰 Z f g hf hg hZ)
-
-theorem coe_balancedOpensOfOpenCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (Z : Set X)
-    (f g : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y)
-    (hf : ∀ j, IsLocallyConstant (f j)) (hg : ∀ j, IsLocallyConstant (g j))
-    (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ f j u = g j u) :
-    ((balancedOpensOfOpenCover X 𝒰 Z f g hf hg hZ : X.Opens) : Set X) = Z := rfl
-
-theorem mem_balancedOpensOfOpenCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (Z : Set X)
-    (f g : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y)
-    (hf : ∀ j, IsLocallyConstant (f j)) (hg : ∀ j, IsLocallyConstant (g j))
-    (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ f j u = g j u) (j : 𝒰.I₀) (u : ↥(𝒰.X j)) :
-    (𝒰.f j).base u ∈ balancedOpensOfOpenCover X 𝒰 Z f g hf hg hZ ↔ f j u = g j u := hZ j u
-
-theorem isClosed_balancedOpensOfOpenCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (Z : Set X)
-    (f g : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y)
-    (hf : ∀ j, IsLocallyConstant (f j)) (hg : ∀ j, IsLocallyConstant (g j))
-    (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ f j u = g j u) :
-    IsClosed ((balancedOpensOfOpenCover X 𝒰 Z f g hf hg hZ : X.Opens) : Set X) :=
-  (isClopen_of_openCover X 𝒰 Z f g hf hg hZ).isClosed
-
-theorem isClosed_coincidenceOpens (X : Scheme) {Y : Type*} (f g : X → Y) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) : IsClosed ((coincidenceOpens X f g hf hg : X.Opens) : Set X) :=
-  isClosed_setOf_eq hf hg
-
-theorem mem_coincidenceOpens (X : Scheme) {Y : Type*} (f g : X → Y) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (x : X) : x ∈ coincidenceOpens X f g hf hg ↔ f x = g x := Iff.rfl
-
 end Clopen
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
 
 namespace Arith
-
-theorem pow_right_injective' {r : ℕ} (hr : 1 < r) {m n : ℕ} (h : r ^ m = r ^ n) : m = n :=
-  Nat.pow_right_injective (le_refl _ |>.trans hr) h
-
-theorem eq_pow_two_mul_of_balanced {r d e e' : ℕ} (hpair : e * e' = r ^ (4 * d)) (hbal : e = e') :
-    e = r ^ (2 * d) := by
-  subst hbal
-  have h : e * e = r ^ (2 * d) * r ^ (2 * d) := by rw [hpair, ← pow_add]; ring_nf
-  exact Nat.mul_self_inj.mp h
-
-theorem pad_injective {r e a a' : ℕ} (hr : 1 < r) (he : e ≠ 0)
-    (h : e * r ^ (4 * a) = e * r ^ (4 * a')) : a = a' := by
-  have h' : r ^ (4 * a) = r ^ (4 * a') := Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero he) h
-  have := pow_right_injective' hr h'
-  omega
-
-theorem pad_eq_of_balanced {r d : ℕ} (hr : 1 < r) {e e' e₁ e₁' a b a' b' : ℕ}
-    (hpair : e * e' = r ^ (4 * d)) (hbal : e = e') (hpair₁ : e₁ * e₁' = r ^ (4 * d)) (hbal₁ : e₁ = e₁')
-    (hφ : e * r ^ (4 * a) = e₁ * r ^ (4 * a')) (hφ' : e' * r ^ (4 * b) = e₁' * r ^ (4 * b')) :
-    a = a' ∧ b = b' := by
-  have he : e = r ^ (2 * d) := eq_pow_two_mul_of_balanced hpair hbal
-  have he₁ : e₁ = r ^ (2 * d) := eq_pow_two_mul_of_balanced hpair₁ hbal₁
-  have hne : r ^ (2 * d) ≠ 0 := pow_ne_zero _ (by omega)
-  subst hbal hbal₁
-  rw [he] at hφ hφ'; rw [he₁] at hφ hφ'
-  exact ⟨pad_injective hr hne hφ, pad_injective hr hne hφ'⟩
-
-theorem even_add_of_balanced {r d d₁ : ℕ} (hr : 1 < r) {e e' e₁ e₁' a a' : ℕ}
-    (hpair : e * e' = r ^ (4 * d)) (hbal : e = e') (hpair₁ : e₁ * e₁' = r ^ (4 * d₁)) (hbal₁ : e₁ = e₁')
-    (hφ : e * r ^ (4 * a) = e₁ * r ^ (4 * a')) :
-    Even (d + d₁) := by
-  have he : e = r ^ (2 * d) := eq_pow_two_mul_of_balanced hpair hbal
-  have he₁ : e₁ = r ^ (2 * d₁) := eq_pow_two_mul_of_balanced hpair₁ hbal₁
-  rw [he, he₁, ← pow_add, ← pow_add] at hφ
-  have := pow_right_injective' hr hφ
-  exact ⟨d₁ + a' - a, by omega⟩
-
-theorem exponent_eq_of_balanced_of_window {r d d₁ D : ℕ} (hr : 1 < r) {e e' e₁ e₁' a a' : ℕ}
-    (hpair : e * e' = r ^ (4 * d)) (hbal : e = e') (hpair₁ : e₁ * e₁' = r ^ (4 * d₁)) (hbal₁ : e₁ = e₁')
-    (hφ : e * r ^ (4 * a) = e₁ * r ^ (4 * a'))
-    (hd : d = D ∨ d = D + 1) (hd₁ : d₁ = D ∨ d₁ = D + 1) : d = d₁ := by
-  have hev := even_add_of_balanced hr hpair hbal hpair₁ hbal₁ hφ
-  obtain ⟨k, hk⟩ := hev
-  omega
-
-theorem eq_of_balanced_of_window {r d d₁ D : ℕ} (hr : 1 < r) {e e' e₁ e₁' a b a' b' : ℕ}
-    (hpair : e * e' = r ^ (4 * d)) (hbal : e = e') (hpair₁ : e₁ * e₁' = r ^ (4 * d₁)) (hbal₁ : e₁ = e₁')
-    (hφ : e * r ^ (4 * a) = e₁ * r ^ (4 * a')) (hφ' : e' * r ^ (4 * b) = e₁' * r ^ (4 * b'))
-    (hd : d = D ∨ d = D + 1) (hd₁ : d₁ = D ∨ d₁ = D + 1) : d = d₁ ∧ a = a' ∧ b = b' := by
-  have hdd := exponent_eq_of_balanced_of_window hr hpair hbal hpair₁ hbal₁ hφ hd hd₁
-  subst hdd
-  exact ⟨rfl, pad_eq_of_balanced hr hpair hbal hpair₁ hbal₁ hφ hφ'⟩
-
-theorem pad_eq_of_balanced_exp {d α β α₁ β₁ a b a' b' : ℕ}
-    (hpair : α + β = 4 * d) (hbal : α = β) (hpair₁ : α₁ + β₁ = 4 * d) (hbal₁ : α₁ = β₁)
-    (hφ : α + 4 * a = α₁ + 4 * a') (hφ' : β + 4 * b = β₁ + 4 * b') : a = a' ∧ b = b' := by
-  omega
-
-theorem eq_of_balanced_of_window_exp {d d₁ D α β α₁ β₁ a b a' b' : ℕ}
-    (hpair : α + β = 4 * d) (hbal : α = β) (hpair₁ : α₁ + β₁ = 4 * d₁) (hbal₁ : α₁ = β₁)
-    (hφ : α + 4 * a = α₁ + 4 * a') (hφ' : β + 4 * b = β₁ + 4 * b')
-    (hd : d = D ∨ d = D + 1) (hd₁ : d₁ = D ∨ d₁ = D + 1) : d = d₁ ∧ a = a' ∧ b = b' := by
-  omega
-
-theorem exists_balanced_pad_exp {d α β : ℕ} (hpair : α + β = 4 * d) (hα : Even α) :
-    ∃ a b : ℕ, α + 4 * a = β + 4 * b ∧ d + a + b ≤ 2 * d ∧ (a = 0 ∨ b = 0) := by
-  obtain ⟨i, hi⟩ := hα
-  rcases le_total α β with h | h
-  · refine ⟨(β - α) / 4, 0, ?_, ?_, Or.inr rfl⟩ <;> omega
-  · refine ⟨0, (α - β) / 4, ?_, ?_, Or.inl rfl⟩ <;> omega
-
-theorem exists_window_of_le {d₀ D : ℕ} (h : d₀ ≤ D) : ∃ k : ℕ, d₀ + 2 * k = D ∨ d₀ + 2 * k = D + 1 := by
-  refine ⟨(D + 1 - d₀) / 2, ?_⟩
-  omega
-
-theorem pair_pad_pad {r d₀ k e e' : ℕ} (hpair : e * e' = r ^ (4 * d₀)) :
-    (e * r ^ (4 * k)) * (e' * r ^ (4 * k)) = r ^ (4 * (d₀ + 2 * k)) := by
-  rw [mul_mul_mul_comm, hpair, ← pow_add, ← pow_add]
-  ring_nf
 
 end Arith
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
@@ -319,10 +89,6 @@ noncomputable def degOnBase (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ 
     ↥(Spec (CommRingCat.of S)) → ℕ :=
   fun s => φ.finrank ((A.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s)
 
-theorem degOnBase_apply (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S) (φ : E.A ⟶ A.A)
-    (s : ↥(Spec (CommRingCat.of S))) :
-    degOnBase S E A φ s = φ.finrank ((A.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s) := rfl
-
 theorem isLocallyConstant_degOnBase (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
     (φ : E.A ⟶ A.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ] :
     IsLocallyConstant (degOnBase S E A φ) :=
@@ -335,36 +101,6 @@ theorem isLocallyConstant_degOnBase' (S : Type) [CommRing S] (E A : FakeElliptic
   obtain ⟨h1, h2, h3, _⟩ := h
   exact isLocallyConstant_degOnBase S E A φ
 
-theorem isClopen_balanced (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) (φ' : A.A ⟶ E.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [IsFinite φ'] [Flat φ'] [LocallyOfFinitePresentation φ'] :
-    IsClopen {s : ↥(Spec (CommRingCat.of S)) | degOnBase S E A φ s = degOnBase S A E φ' s} :=
-  Clopen.isClopen_setOf_eq (isLocallyConstant_degOnBase S E A φ) (isLocallyConstant_degOnBase S A E φ')
-
-noncomputable def balancedLocus (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) (φ' : A.A ⟶ E.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [IsFinite φ'] [Flat φ'] [LocallyOfFinitePresentation φ'] : (Spec (CommRingCat.of S)).Opens :=
-  Clopen.opensOfClopen _ _ (isClopen_balanced S E A φ φ')
-
-theorem mem_balancedLocus (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) (φ' : A.A ⟶ E.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [IsFinite φ'] [Flat φ'] [LocallyOfFinitePresentation φ'] (s : ↥(Spec (CommRingCat.of S))) :
-    s ∈ balancedLocus S E A φ φ' ↔
-      φ.finrank ((A.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s) =
-        φ'.finrank ((E.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s) := Iff.rfl
-
-theorem isClosed_balancedLocus (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) (φ' : A.A ⟶ E.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [IsFinite φ'] [Flat φ'] [LocallyOfFinitePresentation φ'] :
-    IsClosed (balancedLocus S E A φ φ' : Set ↥(Spec (CommRingCat.of S))) :=
-  (isClopen_balanced S E A φ φ').isClosed
-
-theorem degOnBase_eq_of_preconnectedSpace (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [PreconnectedSpace ↥(Spec (CommRingCat.of S))] (s s₀ : ↥(Spec (CommRingCat.of S))) :
-    degOnBase S E A φ s = degOnBase S E A φ s₀ :=
-  (isLocallyConstant_degOnBase S E A φ).apply_eq_of_preconnectedSpace s s₀
-
 end FEC
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
 
@@ -374,14 +110,6 @@ open Set Topology
 
 variable {X : Type*} [TopologicalSpace X]
 
-theorem isClopen_setOf_pred₁ {Y₁ : Type*} {f : X → Y₁} (hf : IsLocallyConstant f) (P : Y₁ → Prop) :
-    IsClopen {x | P (f x)} :=
-  isClopen_preimage hf {p | P p}
-
-theorem isClopen_setOf_pred₂ {Y₁ Y₂ : Type*} {f : X → Y₁} {g : X → Y₂} (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (P : Y₁ → Y₂ → Prop) : IsClopen {x | P (f x) (g x)} :=
-  isClopen_preimage (hf.prodMk hg) {p | P p.1 p.2}
-
 theorem isClopen_setOf_pred₃ {Y₁ Y₂ Y₃ : Type*} {f : X → Y₁} {g : X → Y₂} {h : X → Y₃}
     (hf : IsLocallyConstant f) (hg : IsLocallyConstant g) (hh : IsLocallyConstant h)
     (P : Y₁ → Y₂ → Y₃ → Prop) : IsClopen {x | P (f x) (g x) (h x)} :=
@@ -390,11 +118,6 @@ theorem isClopen_setOf_pred₃ {Y₁ Y₂ Y₃ : Type*} {f : X → Y₁} {g : X 
 theorem isClopen_ratioWindow {f g c : X → ℕ} (hf : IsLocallyConstant f) (hg : IsLocallyConstant g)
     (hc : IsLocallyConstant c) (w : ℕ) : IsClopen {x | f x ≤ g x ∧ g x < c x ^ w * f x} :=
   isClopen_setOf_pred₃ hf hg hc (fun p q s => p ≤ q ∧ q < s ^ w * p)
-
-theorem isOpen_ratioWindow_inter {f g c : X → ℕ} (hf : IsLocallyConstant f) (hg : IsLocallyConstant g)
-    (hc : IsLocallyConstant c) (w : ℕ) {V : Set X} (hV : IsOpen V) :
-    IsOpen ({x | f x ≤ g x ∧ g x < c x ^ w * f x} ∩ V) :=
-  (isClopen_ratioWindow hf hg hc w).isOpen.inter hV
 
 end Clopen
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
@@ -409,42 +132,6 @@ def ratioWindowOpens (X : Scheme) (f g c : X → ℕ) (hf : IsLocallyConstant f)
 theorem mem_ratioWindowOpens (X : Scheme) (f g c : X → ℕ) (hf : IsLocallyConstant f)
     (hg : IsLocallyConstant g) (hc : IsLocallyConstant c) (w : ℕ) (x : X) :
     x ∈ ratioWindowOpens X f g c hf hg hc w ↔ f x ≤ g x ∧ g x < c x ^ w * f x := Iff.rfl
-
-theorem isClosed_ratioWindowOpens (X : Scheme) (f g c : X → ℕ) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (hc : IsLocallyConstant c) (w : ℕ) :
-    IsClosed ((ratioWindowOpens X f g c hf hg hc w : X.Opens) : Set X) :=
-  (isClopen_ratioWindow hf hg hc w).isClosed
-
-theorem isClopen_of_openCover' (X : Scheme) (𝒰 : X.OpenCover) (Z : Set X) (S : ∀ j : 𝒰.I₀, Set ↥(𝒰.X j))
-    (hS : ∀ j, IsClopen (S j)) (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ u ∈ S j) : IsClopen Z := by
-  refine isClopen_of_cover (fun j : 𝒰.I₀ => Set.range (𝒰.f j).base) (fun x => ⟨𝒰.idx x, 𝒰.covers x⟩) Z
-    (fun j => ?_) (fun j => ?_)
-  · have : Z ∩ Set.range (𝒰.f j).base = (𝒰.f j).base '' S j := by
-      ext x
-      simp only [Set.mem_inter_iff, Set.mem_range, Set.mem_image]
-      exact ⟨fun ⟨hz, u, hu⟩ => ⟨u, (hZ j u).1 (hu ▸ hz), hu⟩, fun ⟨u, hu, hux⟩ => ⟨hux ▸ (hZ j u).2 hu, u, hux⟩⟩
-    rw [this]
-    exact (𝒰.f j).isOpenEmbedding.isOpenMap _ (hS j).isOpen
-  · have : Zᶜ ∩ Set.range (𝒰.f j).base = (𝒰.f j).base '' (S j)ᶜ := by
-      ext x
-      simp only [Set.mem_inter_iff, Set.mem_compl_iff, Set.mem_range, Set.mem_image]
-      exact ⟨fun ⟨hz, u, hu⟩ => ⟨u, fun h => hz (hu ▸ (hZ j u).2 h), hu⟩,
-        fun ⟨u, hu, hux⟩ => ⟨fun h => hu ((hZ j u).1 (hux ▸ h)), u, hux⟩⟩
-    rw [this]
-    exact (𝒰.f j).isOpenEmbedding.isOpenMap _ (hS j).isClosed.isOpen_compl
-
-def opensOfOpenCover' (X : Scheme) (𝒰 : X.OpenCover) (Z : Set X) (S : ∀ j : 𝒰.I₀, Set ↥(𝒰.X j))
-    (hS : ∀ j, IsClopen (S j)) (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ u ∈ S j) : X.Opens :=
-  opensOfClopen X Z (isClopen_of_openCover' X 𝒰 Z S hS hZ)
-
-theorem mem_opensOfOpenCover' (X : Scheme) (𝒰 : X.OpenCover) (Z : Set X) (S : ∀ j : 𝒰.I₀, Set ↥(𝒰.X j))
-    (hS : ∀ j, IsClopen (S j)) (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ u ∈ S j)
-    (j : 𝒰.I₀) (u : ↥(𝒰.X j)) : (𝒰.f j).base u ∈ opensOfOpenCover' X 𝒰 Z S hS hZ ↔ u ∈ S j := hZ j u
-
-theorem isClosed_opensOfOpenCover' (X : Scheme) (𝒰 : X.OpenCover) (Z : Set X) (S : ∀ j : 𝒰.I₀, Set ↥(𝒰.X j))
-    (hS : ∀ j, IsClopen (S j)) (hZ : ∀ (j) (u : ↥(𝒰.X j)), (𝒰.f j).base u ∈ Z ↔ u ∈ S j) :
-    IsClosed ((opensOfOpenCover' X 𝒰 Z S hS hZ : X.Opens) : Set X) :=
-  (isClopen_of_openCover' X 𝒰 Z S hS hZ).isClosed
 
 end Clopen
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
@@ -466,194 +153,12 @@ private theorem _root_.Ws16WC.FEC.isClopen_ratioWindow (S : Type) [CommRing S] (
 
 p2m_export "Ws16WC.FEC" "isClopen_ratioWindow"
 
-noncomputable def ratioWindowLocus (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) (φ' : A.A ⟶ E.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [IsFinite φ'] [Flat φ'] [LocallyOfFinitePresentation φ']
-    (c : ↥(Spec (CommRingCat.of S)) → ℕ) (hc : IsLocallyConstant c) (w : ℕ) : (Spec (CommRingCat.of S)).Opens :=
-  Clopen.opensOfClopen _ _ (isClopen_ratioWindow S E A φ φ' c hc w)
-
-theorem mem_ratioWindowLocus (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) (φ' : A.A ⟶ E.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [IsFinite φ'] [Flat φ'] [LocallyOfFinitePresentation φ']
-    (c : ↥(Spec (CommRingCat.of S)) → ℕ) (hc : IsLocallyConstant c) (w : ℕ) (s : ↥(Spec (CommRingCat.of S))) :
-    s ∈ ratioWindowLocus S E A φ φ' c hc w ↔
-      φ.finrank ((A.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s) ≤
-          φ'.finrank ((E.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s) ∧
-        φ'.finrank ((E.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s) <
-          c s ^ w * φ.finrank ((A.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base s) := Iff.rfl
-
-theorem isClosed_ratioWindowLocus (S : Type) [CommRing S] (E A : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ A.A) (φ' : A.A ⟶ E.A) [IsFinite φ] [Flat φ] [LocallyOfFinitePresentation φ]
-    [IsFinite φ'] [Flat φ'] [LocallyOfFinitePresentation φ']
-    (c : ↥(Spec (CommRingCat.of S)) → ℕ) (hc : IsLocallyConstant c) (w : ℕ) :
-    IsClosed (ratioWindowLocus S E A φ φ' c hc w : Set ↥(Spec (CommRingCat.of S))) :=
-  (isClopen_ratioWindow S E A φ φ' c hc w).isClosed
-
 end FEC
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
 
 namespace RatioArith
 
 def InWindow (c w A B : ℕ) : Prop := A ≤ B ∧ B < c ^ w * A
-
-theorem inWindow_iff (c w A B : ℕ) : InWindow c w A B ↔ A ≤ B ∧ B < c ^ w * A := Iff.rfl
-
-theorem two_mul_lt_of_le_of_lt {c w x y k : ℕ} (hc : 1 < c) (_hx : 0 < x)
-    (h1 : x * c ^ k ≤ y) (h2 : y * c ^ k < c ^ w * x) : 2 * k < w := by
-  have h3 : x * c ^ (2 * k) < x * c ^ w := by
-    calc x * c ^ (2 * k) = x * c ^ k * c ^ k := by rw [two_mul, pow_add, mul_assoc]
-      _ ≤ y * c ^ k := Nat.mul_le_mul_right _ h1
-      _ < c ^ w * x := h2
-      _ = x * c ^ w := mul_comm _ _
-  have h4 : c ^ (2 * k) < c ^ w := Nat.lt_of_mul_lt_mul_left h3
-  exact (Nat.pow_lt_pow_iff_right hc).1 h4
-
-theorem inWindow_pad {c w A B a b : ℕ} (hc : 1 < c) (h : InWindow c w (A * c ^ a) (B * c ^ b)) (k : ℕ) :
-    InWindow c w (A * c ^ (a + k)) (B * c ^ (b + k)) := by
-  obtain ⟨h1, h2⟩ := h
-  refine ⟨?_, ?_⟩
-  · calc A * c ^ (a + k) = A * c ^ a * c ^ k := by rw [pow_add, mul_assoc]
-      _ ≤ B * c ^ b * c ^ k := Nat.mul_le_mul_right _ h1
-      _ = B * c ^ (b + k) := by rw [pow_add, mul_assoc]
-  · calc B * c ^ (b + k) = B * c ^ b * c ^ k := by rw [pow_add, mul_assoc]
-      _ < c ^ w * (A * c ^ a) * c ^ k := Nat.mul_lt_mul_of_lt_of_le h2 le_rfl (pow_pos (by omega) _)
-      _ = c ^ w * (A * c ^ (a + k)) := by rw [pow_add]; ring
-
-theorem inWindow_two_of_inWindow_one_shift {c A B a b : ℕ} (hc : 1 < c)
-    (h : InWindow c 1 (A * c ^ a) (B * c ^ b)) : InWindow c 2 (A * c ^ a) (B * c ^ (b + 1)) := by
-  obtain ⟨h1, h2⟩ := h
-  refine ⟨?_, ?_⟩
-  · calc A * c ^ a ≤ B * c ^ b := h1
-      _ ≤ B * c ^ b * c := Nat.le_mul_of_pos_right _ (by omega)
-      _ = B * c ^ (b + 1) := by rw [pow_succ, mul_assoc]
-  · calc B * c ^ (b + 1) = B * c ^ b * c := by rw [pow_succ, mul_assoc]
-      _ < c ^ 1 * (A * c ^ a) * c := Nat.mul_lt_mul_of_lt_of_le h2 le_rfl (by omega)
-      _ = c ^ 2 * (A * c ^ a) := by ring
-
-theorem inWindow_mono {c w w' A B : ℕ} (hc : 1 < c) (hw : w ≤ w') (h : InWindow c w A B) : InWindow c w' A B :=
-  ⟨h.1, h.2.trans_le (Nat.mul_le_mul_right _ (Nat.pow_le_pow_right (by omega) hw))⟩
-
-theorem pad_eq_of_inWindow_of_add_eq {c w A B a b a' b' : ℕ} (hc : 1 < c) (hA : 0 < A) (hw : w ≤ 2)
-    (hs : a + b = a' + b')
-    (h : InWindow c w (A * c ^ a) (B * c ^ b)) (h' : InWindow c w (A * c ^ a') (B * c ^ b')) :
-    a = a' ∧ b = b' := by
-  rcases le_total a a' with hle | hle
-  · obtain ⟨k, rfl⟩ : ∃ k, a' = a + k := ⟨a' - a, by omega⟩
-    have hb : b = b' + k := by omega
-    subst hb
-    have h1 : A * c ^ a * c ^ k ≤ B * c ^ b' := by
-      simpa [pow_add, mul_assoc] using h'.1
-    have h2 : B * c ^ b' * c ^ k < c ^ w * (A * c ^ a) := by
-      simpa [pow_add, mul_assoc] using h.2
-    have := two_mul_lt_of_le_of_lt hc (Nat.mul_pos hA (pow_pos (by omega) _)) h1 h2
-    constructor <;> omega
-  · obtain ⟨k, rfl⟩ : ∃ k, a = a' + k := ⟨a - a', by omega⟩
-    have hb : b' = b + k := by omega
-    subst hb
-    have h1 : A * c ^ a' * c ^ k ≤ B * c ^ b := by
-      simpa [pow_add, mul_assoc] using h.1
-    have h2 : B * c ^ b * c ^ k < c ^ w * (A * c ^ a') := by
-      simpa [pow_add, mul_assoc] using h'.2
-    have := two_mul_lt_of_le_of_lt hc (Nat.mul_pos hA (pow_pos (by omega) _)) h1 h2
-    constructor <;> omega
-
-theorem skew_eq_of_inWindow_one {c A B a b a' b' : ℕ} (hc : 1 < c) (_hA : 0 < A)
-    (h : InWindow c 1 (A * c ^ a) (B * c ^ b)) (h' : InWindow c 1 (A * c ^ a') (B * c ^ b')) :
-    a + b' = a' + b := by
-
-  have key : ∀ {a b a' b' : ℕ}, A * c ^ a' ≤ B * c ^ b' → B * c ^ b < c ^ 1 * (A * c ^ a) →
-      a' + b ≤ a + b' := by
-    intro a b a' b' h1 h2
-    have h3 : A * c ^ (a' + b) < A * c ^ (a + b' + 1) := by
-      calc A * c ^ (a' + b) = A * c ^ a' * c ^ b := by rw [pow_add, mul_assoc]
-        _ ≤ B * c ^ b' * c ^ b := Nat.mul_le_mul_right _ h1
-        _ = B * c ^ b * c ^ b' := by ring
-        _ < c ^ 1 * (A * c ^ a) * c ^ b' := Nat.mul_lt_mul_of_lt_of_le h2 le_rfl (pow_pos (by omega) _)
-        _ = A * c ^ (a + b' + 1) := by rw [pow_add, pow_add]; ring
-    have h4 : c ^ (a' + b) < c ^ (a + b' + 1) := Nat.lt_of_mul_lt_mul_left h3
-    have := (Nat.pow_lt_pow_iff_right hc).1 h4
-    omega
-  have h₁ := key h'.1 h.2
-  have h₂ := key h.1 h'.2
-  omega
-
-theorem pad_eq_of_inWindow_one_of_window {c A B a b a' b' d₀ D : ℕ} (hc : 1 < c) (hA : 0 < A)
-    (h : InWindow c 1 (A * c ^ a) (B * c ^ b)) (h' : InWindow c 1 (A * c ^ a') (B * c ^ b'))
-    (hd : d₀ + a + b = D ∨ d₀ + a + b = D + 1) (hd' : d₀ + a' + b' = D ∨ d₀ + a' + b' = D + 1) :
-    a = a' ∧ b = b' := by
-  have hk := skew_eq_of_inWindow_one hc hA h h'
-  constructor <;> omega
-
-theorem even_add_of_inWindow_one {c A B a b a' b' : ℕ} (hc : 1 < c) (hA : 0 < A)
-    (h : InWindow c 1 (A * c ^ a) (B * c ^ b)) (h' : InWindow c 1 (A * c ^ a') (B * c ^ b')) :
-    Even ((a + b) + (a' + b')) := by
-  have hk := skew_eq_of_inWindow_one hc hA h h'
-  exact ⟨a + b', by omega⟩
-
-theorem exists_inWindow_one {c A B n : ℕ} (hc : 1 < c) (hA : 0 < A) (hB : 0 < B)
-    (hAn : A ≤ c ^ n) (hBn : B ≤ c ^ n) :
-    ∃ a b : ℕ, InWindow c 1 (A * c ^ a) (B * c ^ b) ∧ a + b ≤ n ∧ (a = 0 ∨ b = 0) := by
-  classical
-  rcases le_or_gt A B with hAB | hAB
-  ·
-    have hlt : B < A * c ^ (n + 1) :=
-      lt_of_le_of_lt hBn (lt_of_lt_of_le (Nat.pow_lt_pow_right hc (Nat.lt_succ_self n)) (Nat.le_mul_of_pos_left _ hA))
-    have hex : ∃ a, B < A * c ^ (a + 1) := ⟨n, hlt⟩
-    refine ⟨Nat.find hex, 0, ⟨?_, ?_⟩, ?_, Or.inr rfl⟩
-    · rcases Nat.eq_zero_or_pos (Nat.find hex) with h0 | hpos
-      · rw [h0]; simpa using hAB
-      · obtain ⟨m, hm⟩ : ∃ m, Nat.find hex = m + 1 := ⟨Nat.find hex - 1, by omega⟩
-        have hmin : ¬ B < A * c ^ (m + 1) := Nat.find_min hex (by omega)
-        rw [hm]; simpa using not_lt.1 hmin
-    · have hspec : B < A * c ^ (Nat.find hex + 1) := Nat.find_spec hex
-      simpa [pow_succ, mul_comm, mul_assoc, mul_left_comm] using hspec
-    · have : Nat.find hex ≤ n := Nat.find_le hlt
-      omega
-  ·
-    have hex : ∃ b, A ≤ B * c ^ b := ⟨n, hAn.trans (Nat.le_mul_of_pos_left _ hB)⟩
-    have hpos : 0 < Nat.find hex := (Nat.find_pos hex).2 (by simpa using hAB)
-    obtain ⟨m, hm⟩ : ∃ m, Nat.find hex = m + 1 := ⟨Nat.find hex - 1, by omega⟩
-    refine ⟨0, Nat.find hex, ⟨?_, ?_⟩, ?_, Or.inl rfl⟩
-    · simpa using (Nat.find_spec hex)
-    · have hmin : ¬ A ≤ B * c ^ m := Nat.find_min hex (by omega)
-      rw [hm, pow_succ]
-      have : B * c ^ m < A := not_le.1 hmin
-      calc B * (c ^ m * c) = B * c ^ m * c := by rw [mul_assoc]
-        _ < A * c := Nat.mul_lt_mul_of_lt_of_le this le_rfl (by omega)
-        _ = c ^ 1 * (A * c ^ 0) := by ring
-    · have : Nat.find hex ≤ n := Nat.find_le (hAn.trans (Nat.le_mul_of_pos_left _ hB))
-      omega
-
-theorem le_pow_of_mul_eq_pow {c A B d₀ : ℕ} (hA : 0 < A) (hB : 0 < B) (h : A * B = c ^ d₀) :
-    A ≤ c ^ d₀ ∧ B ≤ c ^ d₀ :=
-  ⟨h ▸ Nat.le_mul_of_pos_right _ hB, h ▸ Nat.le_mul_of_pos_left _ hA⟩
-
-theorem exists_inWindow_one_exponent_mem {c A B n d₀ D : ℕ} (hc : 1 < c) (hA : 0 < A) (hB : 0 < B)
-    (hAn : A ≤ c ^ n) (hBn : B ≤ c ^ n) (hD : d₀ + n ≤ D) :
-    ∃ a b : ℕ, InWindow c 1 (A * c ^ a) (B * c ^ b) ∧ (d₀ + a + b = D ∨ d₀ + a + b = D + 1) := by
-  obtain ⟨a, b, hw, hab, -⟩ := exists_inWindow_one hc hA hB hAn hBn
-  refine ⟨a + (D + 1 - (d₀ + a + b)) / 2, b + (D + 1 - (d₀ + a + b)) / 2, inWindow_pad hc hw _, ?_⟩
-  omega
-
-theorem exists_inWindow_two_exponent_eq {c A B n d₀ D : ℕ} (hc : 1 < c) (hA : 0 < A) (hB : 0 < B)
-    (hAn : A ≤ c ^ n) (hBn : B ≤ c ^ n) (hD : d₀ + n ≤ D) :
-    ∃ a b : ℕ, InWindow c 2 (A * c ^ a) (B * c ^ b) ∧ d₀ + a + b = D := by
-  obtain ⟨a, b, hw, hab, -⟩ := exists_inWindow_one hc hA hB hAn hBn
-  rcases Nat.even_or_odd (D - (d₀ + a + b)) with ⟨k, hk⟩ | ⟨k, hk⟩
-  · exact ⟨a + k, b + k, inWindow_pad hc (inWindow_mono hc (by omega) hw) k, by omega⟩
-  · refine ⟨a + k, b + 1 + k, inWindow_pad hc (inWindow_two_of_inWindow_one_shift hc hw) k, by omega⟩
-
-theorem exists_inWindow_two_exponent_eq' {c A B d₀ D : ℕ} (hc : 1 < c) (hA : 0 < A) (hB : 0 < B)
-    (hAB : A * B = c ^ d₀) (hD : 2 * d₀ ≤ D) :
-    ∃ a b : ℕ, InWindow c 2 (A * c ^ a) (B * c ^ b) ∧ d₀ + a + b = D := by
-  obtain ⟨hAn, hBn⟩ := le_pow_of_mul_eq_pow hA hB hAB
-  exact exists_inWindow_two_exponent_eq hc hA hB hAn hBn (by omega)
-
-theorem exists_inWindow_one_exponent_mem' {c A B d₀ D : ℕ} (hc : 1 < c) (hA : 0 < A) (hB : 0 < B)
-    (hAB : A * B = c ^ d₀) (hD : 2 * d₀ ≤ D) :
-    ∃ a b : ℕ, InWindow c 1 (A * c ^ a) (B * c ^ b) ∧ (d₀ + a + b = D ∨ d₀ + a + b = D + 1) := by
-  obtain ⟨hAn, hBn⟩ := le_pow_of_mul_eq_pow hA hB hAB
-  exact exists_inWindow_one_exponent_mem hc hA hB hAn hBn (by omega)
 
 end RatioArith
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
@@ -676,103 +181,16 @@ theorem forall_mem_ratioWindowOpens_iff (X : Scheme) (f g c : X → ℕ) (hf : I
     hfx hgx hcx]
   exact ⟨fun h => h (Classical.arbitrary P), fun h _ => h⟩
 
-theorem forall_mem_ratioWindowOpens_of (X : Scheme) (f g c : X → ℕ) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (hc : IsLocallyConstant c) (w : ℕ) {P : Sort*} (x : P → X)
-    (dρ dρ' cρ : ℕ) (hfx : ∀ p, f (x p) = dρ) (hgx : ∀ p, g (x p) = dρ') (hcx : ∀ p, c (x p) = cρ)
-    (h : dρ ≤ dρ' ∧ dρ' < cρ ^ w * dρ) : ∀ p, x p ∈ ratioWindowOpens X f g c hf hg hc w :=
-  (forall_mem_ratioWindowOpens_iff_forall X f g c hf hg hc w x (fun _ => dρ) (fun _ => dρ') (fun _ => cρ)
-    hfx hgx hcx).2 fun _ => h
-
-theorem window_of_mem_ratioWindowOpens (X : Scheme) (f g c : X → ℕ) (hf : IsLocallyConstant f)
-    (hg : IsLocallyConstant g) (hc : IsLocallyConstant c) (w : ℕ) {P : Sort*} (x : P → X) (p : P)
-    (dρ dρ' cρ : ℕ) (hfx : f (x p) = dρ) (hgx : g (x p) = dρ') (hcx : c (x p) = cρ)
-    (h : x p ∈ ratioWindowOpens X f g c hf hg hc w) : dρ ≤ dρ' ∧ dρ' < cρ ^ w * dρ := by
-  rw [mem_ratioWindowOpens, hfx, hgx, hcx] at h
-  exact h
-
-theorem forall_mem_opensOfClopen_iff (X : Scheme) (Z : Set X) (hZ : IsClopen Z) {P : Sort*} (x : P → X)
-    (W : P → Prop) (hZx : ∀ p, x p ∈ Z ↔ W p) :
-    (∀ p, x p ∈ opensOfClopen X Z hZ) ↔ ∀ p, W p :=
-  forall_congr' fun p => hZx p
-
-theorem forall_mem_opensOfClopen_iff_const (X : Scheme) (Z : Set X) (hZ : IsClopen Z) {P : Sort*} [Nonempty P]
-    (x : P → X) (W : Prop) (hZx : ∀ p, x p ∈ Z ↔ W) :
-    (∀ p, x p ∈ opensOfClopen X Z hZ) ↔ W :=
-  (forall_mem_opensOfClopen_iff X Z hZ x (fun _ => W) hZx).trans
-    ⟨fun h => h (Classical.arbitrary P), fun h _ => h⟩
-
 end Clopen
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
 
 namespace RatioArith
-
-theorem shift_eq_of_inWindow_of_descend {c w dρ dρ' dσ dσ' i i' j j' : ℕ} (hc : 1 < c) (hρ : 0 < dρ) (hσ : 0 < dσ)
-    (hw : w ≤ 2) (hW : InWindow c w dρ dρ') (hW' : InWindow c w dσ dσ')
-    (h1 : dσ * c ^ i = dρ * c ^ j) (h2 : dσ' * c ^ i' = dρ' * c ^ j') (hs : i + i' = j + j') :
-    i = j ∧ i' = j' := by
-  have hcpos : 0 < c := by omega
-  rcases le_total i j with hle | hle
-  · obtain ⟨k, rfl⟩ : ∃ k, j = i + k := ⟨j - i, by omega⟩
-    have hi' : i' = j' + k := by omega
-    subst hi'
-
-    have e1 : dσ = dρ * c ^ k := by
-      have : dσ * c ^ i = dρ * c ^ k * c ^ i := by rw [h1, pow_add]; ring
-      exact Nat.eq_of_mul_eq_mul_right (pow_pos hcpos _) this
-    have e2 : dσ' * c ^ k = dρ' := by
-      have : dσ' * c ^ k * c ^ j' = dρ' * c ^ j' := by rw [← h2, pow_add]; ring
-      exact Nat.eq_of_mul_eq_mul_right (pow_pos hcpos _) this
-
-    have h3 : dρ * c ^ k ≤ dσ' := e1 ▸ hW'.1
-    have h4 : dσ' * c ^ k < c ^ w * dρ := e2 ▸ hW.2
-    have := two_mul_lt_of_le_of_lt hc hρ h3 h4
-    constructor <;> omega
-  · obtain ⟨k, rfl⟩ : ∃ k, i = j + k := ⟨i - j, by omega⟩
-    have hj' : j' = i' + k := by omega
-    subst hj'
-    have e1 : dσ * c ^ k = dρ := by
-      have : dσ * c ^ k * c ^ j = dρ * c ^ j := by rw [← h1, pow_add]; ring
-      exact Nat.eq_of_mul_eq_mul_right (pow_pos hcpos _) this
-    have e2 : dσ' = dρ' * c ^ k := by
-      have : dσ' * c ^ i' = dρ' * c ^ k * c ^ i' := by rw [h2, pow_add]; ring
-      exact Nat.eq_of_mul_eq_mul_right (pow_pos hcpos _) this
-    have h3 : dσ * c ^ k ≤ dρ' := e1 ▸ hW.1
-    have h4 : dρ' * c ^ k < c ^ w * dσ := e2 ▸ hW'.2
-    have := two_mul_lt_of_le_of_lt hc hσ h3 h4
-    constructor <;> omega
-
-theorem eq_zero_of_inWindow_shift {c w dρ dρ' k : ℕ} (hc : 1 < c) (hρ : 0 < dρ) (hw : w ≤ 2)
-    (hW : InWindow c w dρ dρ') (hW' : InWindow c w (dρ * c ^ (2 * k)) dρ') : k = 0 := by
-  have h3 : dρ * c ^ k * c ^ k ≤ dρ' := by simpa [two_mul, pow_add, mul_assoc] using hW'.1
-  have h4 : dρ' < c ^ w * dρ := hW.2
-  have h5 : dρ' * c ^ k < c ^ w * (dρ * c ^ k) := by
-    calc dρ' * c ^ k < c ^ w * dρ * c ^ k := Nat.mul_lt_mul_of_lt_of_le h4 le_rfl (pow_pos (by omega) _)
-      _ = c ^ w * (dρ * c ^ k) := by ring
-  have := two_mul_lt_of_le_of_lt hc (Nat.mul_pos hρ (pow_pos (by omega) _)) h3 h5
-  omega
 
 end RatioArith
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
 
 namespace Clopen
 open CategoryTheory AlgebraicGeometry Set Topology
-
-theorem isLocallyConstant_of_cover {X : Type*} [TopologicalSpace X] {Y : Type*} {ι : Type*} (U : ι → Set X)
-    (hUo : ∀ i, IsOpen (U i)) (hU : ∀ x, ∃ i, x ∈ U i) (val : X → Y)
-    (f : ∀ i, U i → Y) (hf : ∀ i, IsLocallyConstant (f i)) (h : ∀ (i) (u : U i), val u = f i u) :
-    IsLocallyConstant val := by
-  intro s
-  have : val ⁻¹' s = ⋃ i, Subtype.val '' ((f i) ⁻¹' s) := by
-    ext x
-    simp only [mem_preimage, mem_iUnion, mem_image]
-    constructor
-    · intro hx
-      obtain ⟨i, hi⟩ := hU x
-      exact ⟨i, ⟨x, hi⟩, by rw [← h i ⟨x, hi⟩]; exact hx, rfl⟩
-    · rintro ⟨i, u, hu, rfl⟩
-      rw [h i u]; exact hu
-  rw [this]
-  exact isOpen_iUnion fun i => (hUo i).isOpenMap_subtype_val _ (hf i s)
 
 theorem isLocallyConstant_of_openCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (val : X → Y)
     (f : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y) (hf : ∀ j, IsLocallyConstant (f j))
@@ -789,18 +207,6 @@ theorem isLocallyConstant_of_openCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Ty
       rw [h j u]; exact hu
   rw [this]
   exact isOpen_iUnion fun j => (𝒰.f j).isOpenEmbedding.isOpenMap _ (hf j s)
-
-theorem isLocallyConstant_comp_of_openCover (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (val : X → Y)
-    (f : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y) (hf : ∀ j, IsLocallyConstant (f j))
-    (h : ∀ (j) (u : ↥(𝒰.X j)), val ((𝒰.f j).base u) = f j u) {P : Type*} [TopologicalSpace P]
-    (x : P → X) (hx : Continuous x) : IsLocallyConstant (val ∘ x) :=
-  (isLocallyConstant_of_openCover X 𝒰 val f hf h).comp_continuous hx
-
-theorem apply_eq_of_openCover_of_preconnectedSpace (X : Scheme) (𝒰 : X.OpenCover) {Y : Type*} (val : X → Y)
-    (f : ∀ j : 𝒰.I₀, ↥(𝒰.X j) → Y) (hf : ∀ j, IsLocallyConstant (f j))
-    (h : ∀ (j) (u : ↥(𝒰.X j)), val ((𝒰.f j).base u) = f j u) {P : Type*} [TopologicalSpace P]
-    [PreconnectedSpace P] (x : P → X) (hx : Continuous x) (p q : P) : val (x p) = val (x q) :=
-  (isLocallyConstant_comp_of_openCover X 𝒰 val f hf h x hx).apply_eq_of_preconnectedSpace p q
 
 end Clopen
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen"
@@ -847,72 +253,20 @@ variable {X : Scheme}
 
 def B (δ : DegreeMaps X) : X.Opens := Clopen.ratioWindowOpens X δ.f δ.g δ.c δ.hf δ.hg δ.hc 2
 
-theorem isClosed_B (δ : DegreeMaps X) : IsClosed (B δ : Set X) :=
-  Clopen.isClosed_ratioWindowOpens X δ.f δ.g δ.c δ.hf δ.hg δ.hc 2
-
-theorem isClopen_B (δ : DegreeMaps X) : IsClopen (B δ : Set X) := ⟨isClosed_B δ, (B δ).isOpen⟩
-
-theorem mem_B_iff (δ : DegreeMaps X) (x : X) : x ∈ B δ ↔ RatioArith.InWindow (δ.c x) 2 (δ.f x) (δ.g x) := Iff.rfl
-
-theorem mem_B_iff' (δ : DegreeMaps X) (x : X) : x ∈ B δ ↔ δ.f x ≤ δ.g x ∧ δ.g x < δ.c x ^ 2 * δ.f x := Iff.rfl
-
 def W (δ : DegreeMaps X) (U : X.Opens) : X.Opens := U ⊓ B δ
-
-theorem mem_W_iff (δ : DegreeMaps X) (U : X.Opens) (x : X) : x ∈ W δ U ↔ x ∈ U ∧ x ∈ B δ := Iff.rfl
-
-theorem isOpenImmersion_W_ι (δ : DegreeMaps X) (U : X.Opens) : IsOpenImmersion (W δ U).ι := inferInstance
 
 section TPoint
 
 variable (δ : DegreeMaps X) {T : Type} [CommRing T] (xT : Spec (CommRingCat.of T) ⟶ X)
   (dρ dρ' cT : ↥(Spec (CommRingCat.of T)) → ℕ)
 
-theorem forall_mem_B_iff_forall (hfT : ∀ p, δ.f (xT.base p) = dρ p) (hgT : ∀ p, δ.g (xT.base p) = dρ' p) (hcT : ∀ p, δ.c (xT.base p) = cT p) :
-    (∀ p, xT.base p ∈ B δ) ↔ ∀ p, RatioArith.InWindow (cT p) 2 (dρ p) (dρ' p) :=
-  Clopen.forall_mem_ratioWindowOpens_iff_forall X δ.f δ.g δ.c δ.hf δ.hg δ.hc 2 xT.base dρ dρ' cT hfT hgT hcT
-
-theorem deg_apply_eq_of_preconnectedSpace (hfT : ∀ p, δ.f (xT.base p) = dρ p) (hgT : ∀ p, δ.g (xT.base p) = dρ' p) (hcT : ∀ p, δ.c (xT.base p) = cT p) [PreconnectedSpace ↥(Spec (CommRingCat.of T))]
-    (p q : ↥(Spec (CommRingCat.of T))) : dρ p = dρ q ∧ dρ' p = dρ' q ∧ cT p = cT q := by
-  refine ⟨?_, ?_, ?_⟩
-  · rw [← hfT p, ← hfT q]
-    exact (δ.hf.comp_continuous xT.continuous).apply_eq_of_preconnectedSpace p q
-  · rw [← hgT p, ← hgT q]
-    exact (δ.hg.comp_continuous xT.continuous).apply_eq_of_preconnectedSpace p q
-  · rw [← hcT p, ← hcT q]
-    exact (δ.hc.comp_continuous xT.continuous).apply_eq_of_preconnectedSpace p q
-
-theorem forall_mem_B_iff_inWindow (hfT : ∀ p, δ.f (xT.base p) = dρ p) (hgT : ∀ p, δ.g (xT.base p) = dρ' p) (hcT : ∀ p, δ.c (xT.base p) = cT p)
-    [PreconnectedSpace ↥(Spec (CommRingCat.of T))] (p₀ : ↥(Spec (CommRingCat.of T))) :
-    (∀ p, xT.base p ∈ B δ) ↔ RatioArith.InWindow (cT p₀) 2 (dρ p₀) (dρ' p₀) := by
-  rw [forall_mem_B_iff_forall δ xT dρ dρ' cT hfT hgT hcT]
-  refine ⟨fun h => h p₀, fun h p => ?_⟩
-  obtain ⟨e1, e2, e3⟩ := deg_apply_eq_of_preconnectedSpace δ xT dρ dρ' cT hfT hgT hcT p p₀
-  rw [e1, e2, e3]; exact h
-
 theorem forall_mem_B_iff_inWindow_const [Nonempty ↥(Spec (CommRingCat.of T))] (a a' k : ℕ)
     (hfT : ∀ p, δ.f (xT.base p) = a) (hgT : ∀ p, δ.g (xT.base p) = a') (hcT : ∀ p, δ.c (xT.base p) = k) :
     (∀ p, xT.base p ∈ B δ) ↔ RatioArith.InWindow k 2 a a' :=
   Clopen.forall_mem_ratioWindowOpens_iff X δ.f δ.g δ.c δ.hf δ.hg δ.hc 2 xT.base a a' k hfT hgT hcT
 
-theorem forall_mem_B_of_inWindow (a a' k : ℕ)
-    (hfT : ∀ p, δ.f (xT.base p) = a) (hgT : ∀ p, δ.g (xT.base p) = a') (hcT : ∀ p, δ.c (xT.base p) = k)
-    (h : RatioArith.InWindow k 2 a a') : ∀ p, xT.base p ∈ B δ :=
-  Clopen.forall_mem_ratioWindowOpens_of X δ.f δ.g δ.c δ.hf δ.hg δ.hc 2 xT.base a a' k hfT hgT hcT h
-
-theorem inWindow_of_mem_B (hfT : ∀ p, δ.f (xT.base p) = dρ p) (hgT : ∀ p, δ.g (xT.base p) = dρ' p) (hcT : ∀ p, δ.c (xT.base p) = cT p)
-    (p : ↥(Spec (CommRingCat.of T))) (h : xT.base p ∈ B δ) :
-    RatioArith.InWindow (cT p) 2 (dρ p) (dρ' p) :=
-  Clopen.window_of_mem_ratioWindowOpens X δ.f δ.g δ.c δ.hf δ.hg δ.hc 2 xT.base p _ _ _ (hfT p) (hgT p) (hcT p) h
-
 end TPoint
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb.DegreeMaps"
-
-theorem range_subset_W_iff (δ : DegreeMaps X) (U : X.Opens) {T : Type} [CommRing T]
-    (xT : Spec (CommRingCat.of T) ⟶ X) :
-    Set.range xT.base ⊆ (W δ U : Set X) ↔ ∀ p, xT.base p ∈ U ∧ xT.base p ∈ B δ := by
-  constructor
-  · intro h p; exact h ⟨p, rfl⟩
-  · rintro h _ ⟨p, rfl⟩; exact h p
 
 end DEGb
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb.DegreeMaps P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb"
@@ -938,12 +292,6 @@ theorem isPullback_of_isPullback_over {X X' Y Y' S S' : Scheme.{0}}
 
 section FEC
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-
-theorem isIsogenyPair_symm {S : Type} [CommRing S] (d : ℕ) (E E' : FakeEllipticCurve Λ N S)
-    (φ : E.A ⟶ E'.A) (ψ : E'.A ⟶ E.A) (h : FakeEllipticCurve.IsIsogenyPair d E E' φ ψ) :
-    FakeEllipticCurve.IsIsogenyPair d E' E ψ φ := by
-  obtain ⟨hφ, hψ, h1, h2, h3, h4, h5⟩ := h
-  exact ⟨hψ, hφ, h2, h1, h4, h3, fun hd => ⟨(h5 hd).2, (h5 hd).1⟩⟩
 
 theorem isPullback_of_isPullbackVia {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')
     (E : FakeEllipticCurve Λ N S) (E' : FakeEllipticCurve Λ N S') (gE : E'.A ⟶ E.A)
@@ -1048,29 +396,6 @@ theorem isFinite_flat_φ (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) 
     IsFinite ρ.φ ∧ Flat ρ.φ ∧ LocallyOfFinitePresentation ρ.φ ∧ Surjective ρ.φ :=
   FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r ρ.d _ ρ.Eb ρ.Ab ρ.φ ρ.φ' ρ.isIsogenyPair
 
-include hΛℤ in
-
-theorem isFinite_flat_φ' (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) :
-    IsFinite ρ.φ' ∧ Flat ρ.φ' ∧ LocallyOfFinitePresentation ρ.φ' ∧ Surjective ρ.φ' :=
-  FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r ρ.d _ ρ.Ab ρ.Eb ρ.φ' ρ.φ
-    (isIsogenyPair_symm _ _ _ _ _ ρ.isIsogenyPair)
-
-include hΛℤ in
-
-theorem Rigidification.exists_finrank_eq_of_isPullbackVia {B' : Type} [CommRing B'] [Algebra 𝒪 B'] (f : B →ₐ[𝒪] B')
-    {E' : FakeEllipticCurve Λ N B'} (g : E'.A ⟶ E.A) (hE' : FakeEllipticCurve.IsPullbackVia (f : B →+* B') E E' g)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) (ρ' : FakeEllipticCurve.Rigidification r π A₀ (f.comp ψ) E')
-    (h : FakeEllipticCurve.Rigidification.IsPullbackVia f g hE' ρ ρ') :
-    ∃ (ub : ρ'.Eb.A ⟶ ρ.Eb.A) (uA : ρ'.Ab.A ⟶ ρ.Ab.A),
-      ub ≫ ρ.gb = ρ'.gb ≫ g ∧ uA ≫ ρ.gA = ρ'.gA ∧ ρ'.d = ρ.d ∧ ub ≫ ρ.φ = ρ'.φ ≫ uA ∧
-      IsPullback ub ρ'.φ ρ.φ uA ∧
-      (∀ y' : ↥ρ'.Ab.A, ρ'.φ.finrank y' = ρ.φ.finrank (uA.base y')) := by
-  obtain ⟨ub, uA, hEb, hgb, hAb, hgA, hd, hcomm⟩ := h
-  have sq := isPullback_of_isPullbackVia _ ρ.Eb ρ'.Eb ub hEb ρ.Ab ρ'.Ab uA hAb ρ.φ ρ.φ_over ρ'.φ ρ'.φ_over hcomm
-  haveI : IsFinite ρ.φ := (isFinite_flat_φ hΛℤ ρ).1
-  haveI : Flat ρ.φ := (isFinite_flat_φ hΛℤ ρ).2.1
-  exact ⟨ub, uA, hgb, hgA, hd, hcomm, sq, fun y' => Scheme.Hom.finrank_of_isPullback ub ρ'.φ ρ.φ uA sq y'⟩
-
 end Rig
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb.DegreeMaps P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC"
 
@@ -1156,82 +481,7 @@ p2m_open "CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification CerednikDrinfeld.
 
 universe u
 
-theorem finrank_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Flat f] (U : Y.Opens) (y : ↥U) :
-    (f ∣_ U).finrank y = f.finrank y.1 := by
-  rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_morphismRestrict f U).flip y]
-  rfl
-
-theorem finrank_comp_of_finrank_eq_on {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsFinite f] [Flat f] [IsFinite g] [Flat g]
-    (W : Z.Opens) (m : ℕ) (hf : ∀ y : ↥Y, g.base y ∈ W → f.finrank y = m) (z : ↥Z) (hz : z ∈ W) :
-    (f ≫ g).finrank z = m * g.finrank z := by
-  have sq : CategoryTheory.IsPullback (f ⁻¹ᵁ (g ⁻¹ᵁ W)).ι (f ∣_ (g ⁻¹ᵁ W) ≫ g ∣_ W) (f ≫ g) W.ι :=
-    (isPullback_morphismRestrict f (g ⁻¹ᵁ W)).flip.paste_vert (isPullback_morphismRestrict g W).flip
-  have h3 : ∀ v : ↥(g ⁻¹ᵁ W), (f ∣_ (g ⁻¹ᵁ W)).finrank v = m := fun v =>
-    (finrank_morphismRestrict f _ v).trans (hf _ v.2)
-  have key := Scheme.Hom.finrank_comp_of_finrank_eq_const (f ∣_ (g ⁻¹ᵁ W)) (g ∣_ W) m h3 ⟨z, hz⟩
-  rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ sq, finrank_morphismRestrict] at key
-  exact key
-
-theorem isIso_of_isPullback_of_isIso {P X Y Z : Scheme.{u}} (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)
-    (h : CategoryTheory.IsPullback fst snd f g) [IsIso g] : IsIso fst := by
-  refine ⟨⟨h.lift (𝟙 X) (f ≫ inv g) (by simp), ?_, by simp⟩⟩
-  apply h.hom_ext
-  · simp
-  · simp only [Category.assoc, IsPullback.lift_snd, Category.id_comp]
-    rw [← cancel_mono g, Category.assoc, Category.assoc, IsIso.inv_hom_id, Category.comp_id, h.w]
-
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-
-theorem act_rpow_zero (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r : ℕ) :
-    A.act ⟨(((r ^ 0 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = 𝟙 A.A := by
-  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by exact_mod_cast hΛℤ 1
-  rw [← A.act_one h1]
-  congr 1 <;> first | rfl | exact Subtype.ext (by push_cast; norm_num)
-
-theorem act_rpow_succ (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r k : ℕ) :
-    A.act ⟨(((r ^ (k + 1) : ℕ) : ℤ) : ℚ), hΛℤ _⟩ =
-      A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ A.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-  have hmem : ((((r ^ 1 : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [← coe_mul]; exact_mod_cast hΛℤ ((r ^ 1 : ℕ) * (r ^ k : ℕ) : ℕ)
-  rw [← A.act_mul ⟨_, hΛℤ _⟩ ⟨_, hΛℤ _⟩ hmem]
-  congr 1
-  apply Subtype.ext
-  show ((((r ^ (k + 1) : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) = (((r ^ 1 : ℕ) : ℤ) : ℚ) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b])
-  rw [← coe_mul]
-  congr 1
-  push_cast
-  ring
-
-theorem act_comm_act_rpow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r k : ℕ) (x : ↥Λ) :
-    A.act x ≫ A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ A.act x := by
-  have hmem : ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) * (x : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [coe_mul_eq_smul, Int.cast_smul_eq_zsmul]
-    exact Λ.smul_mem _ x.2
-  have hmem' : (x : ℍ[ℚ, a, b]) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [← coe_commutes]; exact hmem
-  rw [← A.act_mul _ _ hmem, ← A.act_mul _ _ hmem']
-  congr 1
-  exact Subtype.ext (coe_commutes _ _)
-
-theorem isIsogenyPair_act_rpow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r k : ℕ) :
-    FakeEllipticCurve.IsIsogenyPair (r ^ (2 * k)) A A
-      (A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) (A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) := by
-  refine ⟨A.act_over _, A.act_over _, fun t P Q => A.act_hom _ t P Q, fun t P Q => A.act_hom _ t P Q,
-    fun x => act_comm_act_rpow hΛℤ A r k x, fun x => act_comm_act_rpow hΛℤ A r k x, fun hd => ?_⟩
-  have hmem : ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [← coe_mul]; exact_mod_cast hΛℤ ((r ^ k : ℕ) * (r ^ k : ℕ) : ℕ)
-  have heq : A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ =
-      A.act ⟨((r ^ (2 * k) : ℕ) : ℚ), hd⟩ := by
-    rw [← A.act_mul _ _ hmem]
-    congr 1
-    apply Subtype.ext
-    show (((r ^ k : ℕ) : ℤ) : ℚ) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) = (((r ^ (2 * k) : ℕ) : ℚ) : ℍ[ℚ, a, b])
-    rw [← coe_mul]
-    congr 1
-    push_cast
-    ring
-  exact ⟨heq, heq⟩
 
 end CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification.W7Aux
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb.DegreeMaps P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC"
@@ -1245,140 +495,6 @@ p2m_open "CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification P2MW.S_CerednikDr
 
 variable {r N : ℕ} [Fact r.Prime] {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr]
   {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]}
-
-theorem finrank_φ'_mul_finrank_φ_eq_pow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (L : Type) [CommRing L] [Algebra 𝒪 L] (ψL : Onr →ₐ[𝒪] L) (E : FakeEllipticCurve Λ N L)
-    (ϱ : FakeEllipticCurve.Rigidification r π A₀ ψL E) (y : ↥ϱ.Ab.A) :
-    ϱ.φ'.finrank ((ϱ.Eb.L.one (𝟙 (Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))))).1.base (ϱ.Ab.f.base y)) *
-        ϱ.φ.finrank y =
-      ((ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y) ^ ϱ.d := by
-  classical
-  obtain ⟨hφfin, hφfl, hφlfp, -⟩ := FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r ϱ.d _
-    ϱ.Eb ϱ.Ab ϱ.φ ϱ.φ' ϱ.isIsogenyPair
-
-  have hpair' : FakeEllipticCurve.IsIsogenyPair (r ^ ϱ.d) ϱ.Ab ϱ.Eb ϱ.φ' ϱ.φ := by
-    obtain ⟨h1, h2, h3, h4, h5, h6, h7⟩ := ϱ.isIsogenyPair
-    exact ⟨h2, h1, h4, h3, h6, h5, fun hd => ⟨(h7 hd).2, (h7 hd).1⟩⟩
-  obtain ⟨hφ'fin, hφ'fl, hφ'lfp, -⟩ := FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r ϱ.d _
-    ϱ.Ab ϱ.Eb ϱ.φ' ϱ.φ hpair'
-  have hr : ∀ k : ℕ, IsFinite (ϱ.Ab.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) ∧ Flat (ϱ.Ab.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) ∧
-      LocallyOfFinitePresentation (ϱ.Ab.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) := fun k =>
-    let h := FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r (2 * k) _ ϱ.Ab ϱ.Ab _ _
-      (W7Aux.isIsogenyPair_act_rpow hΛℤ ϱ.Ab r k)
-    ⟨h.1, h.2.1, h.2.2.1⟩
-  haveI := (hr 1).1; haveI := (hr 1).2.1; haveI := (hr 1).2.2
-
-  obtain ⟨hφ'over, -⟩ := hpair'
-
-  obtain ⟨hm1, hm2⟩ := FakeEllipticCurve.isLocallyConstant_finrank_one _ ϱ.Ab ϱ.Eb ϱ.φ' hφ'over
-  obtain ⟨hc1, hc2⟩ := FakeEllipticCurve.isLocallyConstant_finrank_one _ ϱ.Ab ϱ.Ab
-    (ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩) (ϱ.Ab.act_over _)
-  obtain ⟨nm, hnm⟩ : ∃ n : ↥(Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))) → ℕ,
-      n = fun t => ϱ.φ'.finrank ((ϱ.Eb.L.one (𝟙 (Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))))).1.base t) := ⟨_, rfl⟩
-  obtain ⟨nc, hnc⟩ : ∃ n : ↥(Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))) → ℕ,
-      n = fun t => (ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank
-        ((ϱ.Ab.L.one (𝟙 (Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))))).1.base t) := ⟨_, rfl⟩
-  rw [← hnm] at hm2; rw [← hnc] at hc2
-  have em : ∀ w, ϱ.φ'.finrank w = nm (ϱ.Eb.f.base w) := fun w => by rw [hnm]; exact hm1 w
-  have ec : ∀ z, (ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank z = nc (ϱ.Ab.f.base z) := fun z => by
-    rw [hnc]; exact hc1 z
-  have hact : ∀ (x : ↥Λ) (z : ↥ϱ.Ab.A), ϱ.Ab.f.base ((ϱ.Ab.act x).base z) = ϱ.Ab.f.base z := fun x z => by
-    have h2 := congrArg (fun h => h.base z) (ϱ.Ab.act_over x)
-    simpa using h2
-  have hφbase : ∀ w : ↥ϱ.Eb.A, ϱ.Ab.f.base (ϱ.φ.base w) = ϱ.Eb.f.base w := fun w => by
-    have h2 := congrArg (fun h => h.base w) ϱ.φ_over
-    simpa using h2
-  obtain ⟨s, hs⟩ : ∃ s, s = ϱ.Ab.f.base y := ⟨_, rfl⟩
-  let U : (Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))).Opens :=
-    ⟨nm ⁻¹' {nm s} ∩ nc ⁻¹' {nc s}, (hm2 _).inter (hc2 _)⟩
-  have hyU : ϱ.Ab.f.base y ∈ U := by rw [← hs]; exact ⟨rfl, rfl⟩
-
-  have hpow : ∀ (j : ℕ) (z : ↥ϱ.Ab.A), ϱ.Ab.f.base z ∈ U →
-      (ϱ.Ab.act ⟨(((r ^ j : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank z = nc s ^ j := by
-    intro j
-    induction j with
-    | zero =>
-      intro z _
-      rw [W7Aux.act_rpow_zero hΛℤ ϱ.Ab r, Scheme.Hom.finrank_eq_one_of_isIso, pow_zero]
-      rfl
-    | succ j ih =>
-      intro z hz
-      haveI := (hr j).1; haveI := (hr j).2.1
-      rw [W7Aux.act_rpow_succ hΛℤ ϱ.Ab r j,
-        W7Aux.finrank_comp_of_finrank_eq_on _ _ (ϱ.Ab.f ⁻¹ᵁ U) (nc s ^ j) ?_ z hz, ec z, pow_succ (nc s) j]
-      · have h3 : nc (ϱ.Ab.f.base z) = nc s := hz.2
-        rw [h3]
-      · intro w hw
-        apply ih
-        have hw' : ϱ.Ab.f.base ((ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).base w) ∈ U := hw
-        rwa [hact] at hw'
-
-  haveI := hφ'fin; haveI := hφ'fl; haveI := hφfin; haveI := hφfl
-  have hL : (ϱ.φ' ≫ ϱ.φ).finrank y = nm s * ϱ.φ.finrank y := by
-    rw [W7Aux.finrank_comp_of_finrank_eq_on ϱ.φ' ϱ.φ (ϱ.Ab.f ⁻¹ᵁ U) (nm s) ?_ y hyU]
-    intro w hw
-    have hw' : ϱ.Ab.f.base (ϱ.φ.base w) ∈ U := hw
-    rw [hφbase] at hw'
-    rw [em w]
-    exact hw'.1
-
-  have hd : (((r ^ ϱ.d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by exact_mod_cast hΛℤ (r ^ ϱ.d : ℕ)
-  obtain ⟨-, -, -, -, -, -, h7⟩ := ϱ.isIsogenyPair
-  have hcomp : ϱ.φ' ≫ ϱ.φ = ϱ.Ab.act ⟨(((r ^ ϱ.d : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-    rw [(h7 hd).2]
-    congr 1
-    all_goals exact Subtype.ext (by push_cast)
-  have key : (ϱ.φ' ≫ ϱ.φ).finrank y = nc s ^ ϱ.d := by rw [hcomp]; exact hpow ϱ.d y hyU
-  rw [hL] at key
-  have hsec : ∀ t, ϱ.Eb.f.base (((ϱ.Eb.L.one (𝟙 _))).1.base t) = t := fun t => by
-    have h2 := congrArg (fun h => h.base t) (ϱ.Eb.L.one (𝟙 (Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))))).2
-    simpa using h2
-  rw [em, hsec, ec y, ← hs]
-  exact key
-
-theorem finrank_φ'_mul_pow_eq_of_corr (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (L : Type) [CommRing L] [Algebra 𝒪 L] (ψL : Onr →ₐ[𝒪] L) (E E' : FakeEllipticCurve Λ N L)
-    (ϱ : FakeEllipticCurve.Rigidification r π A₀ ψL E) (ϱ' : FakeEllipticCurve.Rigidification r π A₀ ψL E')
-    (hd : ϱ'.d = ϱ.d)
-    (i₀ : E.A ≅ E'.A) (hi : i₀.hom ≫ E'.f = E.f)
-    (ib : ϱ.Eb.A ⟶ ϱ'.Eb.A) (hib : ib ≫ ϱ'.gb = ϱ.gb ≫ i₀.hom) (hibf : ib ≫ ϱ'.Eb.f = ϱ.Eb.f)
-    (uA : ϱ'.Ab.A ⟶ ϱ.Ab.A) (huA : FakeEllipticCurve.IsPullbackVia (RingHom.id _) ϱ.Ab ϱ'.Ab uA) (huAg : uA ≫ ϱ.gA = ϱ'.gA)
-    (i₁ j₁ : ℕ)
-    (hrel : ib ≫ ϱ'.φ ≫ uA ≫ ϱ.Ab.act ⟨(((r ^ i₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = ϱ.φ ≫ ϱ.Ab.act ⟨(((r ^ j₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩)
-    (y' : ↥ϱ'.Ab.A) :
-    ϱ'.φ'.finrank ((ϱ'.Eb.L.one (𝟙 (Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))))).1.base (ϱ'.Ab.f.base y')) *
-        ((ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (uA.base y')) ^ j₁ =
-      ϱ.φ'.finrank ((ϱ.Eb.L.one (𝟙 (Spec (CommRingCat.of (L ⧸ Ideal.span {algebraMap 𝒪 L π}))))).1.base (ϱ.Ab.f.base (uA.base y'))) *
-        ((ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (uA.base y')) ^ i₁ := by
-  classical
-  have hr1 := FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r (2 * 1) _ ϱ.Ab ϱ.Ab _ _
-      (W7Aux.isIsogenyPair_act_rpow hΛℤ ϱ.Ab r 1)
-  haveI := hr1.1; haveI := hr1.2.1; haveI := hr1.2.2.1
-  have P := finrank_φ'_mul_finrank_φ_eq_pow hΛℤ A₀ L ψL E ϱ (uA.base y')
-  have P' := finrank_φ'_mul_finrank_φ_eq_pow hΛℤ A₀ L ψL E' ϱ' y'
-  have hc' : (ϱ'.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y' = (ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (uA.base y') :=
-    DEG44.finrank_act_eq_of_isPullbackVia _ ϱ.Ab ϱ'.Ab uA huA ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ y'
-  have SL := CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification.finrank_mul_finrank_act_pow_eq_of_corr 𝒪 π Onr Λ hΛℤ A₀
-    L ψL E E' ϱ ϱ' i₀ hi ib hib hibf uA huA huAg i₁ j₁ hrel y'
-  have hc0 : 0 < (ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (uA.base y') :=
-    lt_trans Nat.zero_lt_one
-      (FakeEllipticCurve.one_lt_finrank_act_pow_of_isFinite_of_flat hΛℤ r _ ϱ.Ab 1 Nat.one_pos hr1.1 hr1.2.1 _)
-  rw [hc', hd] at P'
-
-  generalize hm : ϱ.φ'.finrank _ = m at P ⊢
-  generalize hm' : ϱ'.φ'.finrank _ = m' at P' ⊢
-  generalize hn : ϱ.φ.finrank (uA.base y') = n at P SL
-  generalize hn' : ϱ'.φ.finrank y' = n' at P' SL
-  generalize hc : (ϱ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (uA.base y') = c at P P' SL hc0 ⊢
-  have key : (m' * c ^ j₁) * c ^ ϱ.d = (m * c ^ i₁) * c ^ ϱ.d := by
-    calc (m' * c ^ j₁) * c ^ ϱ.d = (m' * c ^ j₁) * (m * n) := by rw [P]
-      _ = m * m' * (n * c ^ j₁) := by ring
-      _ = m * m' * (n' * c ^ i₁) := by rw [SL]
-      _ = (m * c ^ i₁) * (m' * n') := by ring
-      _ = (m * c ^ i₁) * c ^ ϱ.d := by rw [P']
-  exact Nat.eq_of_mul_eq_mul_right (pow_pos hc0 _) key
 
 end DEG2
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb.DegreeMaps P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC"
@@ -1394,20 +510,6 @@ noncomputable def cdeg (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ �
   by
     classical
     exact if h : Nonempty ↥A₀.A then (A₀.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (Classical.choice h) else 2
-
-noncomputable def degφ (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) : ℕ :=
-  by
-    classical
-    exact if h : Nonempty ↥ρ.Ab.A then ρ.φ.finrank (Classical.choice h) else 0
-
-noncomputable def degφ' (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) : ℕ :=
-  by
-    classical
-    exact if h : Nonempty ↥ρ.Eb.A then ρ.φ'.finrank (Classical.choice h) else 0
 
 theorem one_lt_cdeg (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
     (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π})) : 1 < cdeg (r := r) hΛℤ A₀ := by
@@ -1455,22 +557,6 @@ theorem finrank_φ_eq (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ
     DEG44.preconnectedSpace_primeSpectrum_of_isIdempotentElem (DEG44.isIdempotentElem_quotient_of_eq_zero _ h0 hTc)
   exact h2.apply_eq_of_preconnectedSpace _ _
 
-theorem finrank_φ'_eq (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [IsNoetherianRing T] [Algebra 𝒪 T] (hTc : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1)
-    (h0 : algebraMap 𝒪 T π = 0)
-    (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (y y' : ↥ρ.Eb.A) :
-    ρ.φ'.finrank y = ρ.φ'.finrank y' := by
-  obtain ⟨hfin, hfl, hlfp, -⟩ := DEG44.isFinite_flat_φ' hΛℤ ρ
-  haveI := hfin; haveI := hfl; haveI := hlfp
-  obtain ⟨_, hψ, -⟩ := ρ.isIsogenyPair
-  obtain ⟨h1, h2⟩ := FakeEllipticCurve.isLocallyConstant_finrank_one _ ρ.Ab ρ.Eb ρ.φ' hψ
-  rw [h1 y, h1 y']
-  haveI : PreconnectedSpace ↥(Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π}))) :=
-    DEG44.preconnectedSpace_primeSpectrum_of_isIdempotentElem (DEG44.isIdempotentElem_quotient_of_eq_zero _ h0 hTc)
-  exact h2.apply_eq_of_preconnectedSpace _ _
-
 theorem comp_eq_of_comp_act_pow_eq (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
     (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
     (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E E' : FakeEllipticCurve Λ N T)
@@ -1483,72 +569,6 @@ theorem comp_eq_of_comp_act_pow_eq (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, 
     ib ≫ ρ'.φ ≫ uA = ρ.φ :=
   CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification.comp_phi_comp_eq_phi_of_comp_act_pow_eq 𝒪 π Onr Λ hΛℤ A₀
     T ψT E E' ρ ρ' i₀ hi hI ib hib hibf uA huA huAg i₁ hrel
-
-theorem degpack_inst (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (hOnr_max : (Ideal.span {algebraMap 𝒪 Onr π}).IsMaximal)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π})) (n : ℕ) :
-    ∃ (c : ℕ) (degφ degφ' : (∀ (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T),
-          FakeEllipticCurve.Rigidification r π A₀ ψT E → ℕ)), 1 < c ∧
-        (∀ (T : Type) [CommRing T] [IsNoetherianRing T] [Algebra 𝒪 T]
-            (hTc : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1) (h0 : algebraMap 𝒪 T π = 0) (ψT : Onr →ₐ[𝒪] T)
-            (u u' : FakeEllipticCurve.WithFullLevel Λ N n T)
-            (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1) (ρ' : FakeEllipticCurve.Rigidification r π A₀ ψT u'.1)
-            (_ : ρ'.d = ρ.d)
-            (i : u.1.A ≅ u'.1.A) (hi : i.hom ≫ u'.1.f = u.1.f) (hI : FakeEllipticCurve.WithFullLevel.IsoVia u u' i hi)
-            (ib : ρ.Eb.A ⟶ ρ'.Eb.A) (_ : ib ≫ ρ'.gb = ρ.gb ≫ i.hom) (_ : ib ≫ ρ'.Eb.f = ρ.Eb.f)
-            (uA : ρ'.Ab.A ⟶ ρ.Ab.A) (_ : FakeEllipticCurve.IsPullbackVia (RingHom.id _) ρ.Ab ρ'.Ab uA) (_ : uA ≫ ρ.gA = ρ'.gA)
-            (i₁ j₁ : ℕ),
-            ib ≫ ρ'.φ ≫ uA ≫ ρ.Ab.act ⟨(((r ^ i₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = ρ.φ ≫ ρ.Ab.act ⟨(((r ^ j₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ →
-              degφ T ψT u'.1 ρ' * c ^ i₁ = degφ T ψT u.1 ρ * c ^ j₁ ∧
-              degφ' T ψT u'.1 ρ' * c ^ j₁ = degφ' T ψT u.1 ρ * c ^ i₁) ∧
-        (∀ (T : Type) [CommRing T] [IsNoetherianRing T] [Algebra 𝒪 T]
-            (hTc : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1) (h0 : algebraMap 𝒪 T π = 0) (ψT : Onr →ₐ[𝒪] T)
-            (u u' : FakeEllipticCurve.WithFullLevel Λ N n T)
-            (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1) (ρ' : FakeEllipticCurve.Rigidification r π A₀ ψT u'.1)
-            (i : u.1.A ≅ u'.1.A) (hi : i.hom ≫ u'.1.f = u.1.f) (hI : FakeEllipticCurve.WithFullLevel.IsoVia u u' i hi)
-            (ib : ρ.Eb.A ⟶ ρ'.Eb.A) (_ : ib ≫ ρ'.gb = ρ.gb ≫ i.hom) (_ : ib ≫ ρ'.Eb.f = ρ.Eb.f)
-            (uA : ρ'.Ab.A ⟶ ρ.Ab.A) (_ : FakeEllipticCurve.IsPullbackVia (RingHom.id _) ρ.Ab ρ'.Ab uA) (_ : uA ≫ ρ.gA = ρ'.gA)
-            (i₁ : ℕ),
-            ib ≫ ρ'.φ ≫ uA ≫ ρ.Ab.act ⟨(((r ^ i₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = ρ.φ ≫ ρ.Ab.act ⟨(((r ^ i₁ : ℕ) : ℤ) : ℚ), hΛℤ _⟩ →
-              ib ≫ ρ'.φ ≫ uA = ρ.φ) := by
-  classical
-  refine ⟨cdeg (r := r) hΛℤ A₀, degφ (r := r) A₀, degφ' (r := r) A₀, one_lt_cdeg hΛℤ A₀, ?_, ?_⟩
-  · intro T _ _ _ hTc h0 ψT u u' ρ ρ' hd i hi hI ib hib hibf uA huA huAg i₁ j₁ hrel
-
-    have sq := huA.1
-    have huAiso : IsIso uA := by
-      have : IsIso (Spec.map (CommRingCat.ofHom (RingHom.id (T ⧸ Ideal.span {algebraMap 𝒪 T π})))) := by
-        rw [CommRingCat.ofHom_id, Spec.map_id]; infer_instance
-      exact W7Aux.isIso_of_isPullback_of_isIso _ _ _ _ sq
-    by_cases hne' : Nonempty ↥ρ'.Ab.A
-    · obtain ⟨y'⟩ := hne'
-      have hne : Nonempty ↥ρ.Ab.A := ⟨uA.base y'⟩
-
-      let w : ↥ρ.Eb.A := (ρ.Eb.L.one (𝟙 _)).1.base (ρ.Ab.f.base (uA.base y'))
-      let w' : ↥ρ'.Eb.A := (ρ'.Eb.L.one (𝟙 _)).1.base (ρ'.Ab.f.base y')
-      have eφ : degφ (r := r) A₀ T ψT u.1 ρ = ρ.φ.finrank (uA.base y') := by
-        unfold degφ; rw [dif_pos hne]; exact finrank_φ_eq hΛℤ A₀ T hTc h0 ψT u.1 ρ _ _
-      have eφ2 : degφ (r := r) A₀ T ψT u'.1 ρ' = ρ'.φ.finrank y' := by
-        unfold degφ; rw [dif_pos ⟨y'⟩]; exact finrank_φ_eq hΛℤ A₀ T hTc h0 ψT u'.1 ρ' _ _
-      have eφ' : degφ' (r := r) A₀ T ψT u.1 ρ = ρ.φ'.finrank w := by
-        unfold degφ'; rw [dif_pos ⟨w⟩]; exact finrank_φ'_eq hΛℤ A₀ T hTc h0 ψT u.1 ρ _ _
-      have eφ'2 : degφ' (r := r) A₀ T ψT u'.1 ρ' = ρ'.φ'.finrank w' := by
-        unfold degφ'; rw [dif_pos ⟨w'⟩]; exact finrank_φ'_eq hΛℤ A₀ T hTc h0 ψT u'.1 ρ' _ _
-      have ec : cdeg (r := r) hΛℤ A₀ = (ρ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (uA.base y') :=
-        (finrank_act_Ab_eq_cdeg hΛℤ hOnr_max A₀ T ψT u.1 ρ (uA.base y')).symm
-      refine ⟨?_, ?_⟩
-      · rw [eφ, eφ2, ec]
-        exact CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification.finrank_mul_finrank_act_pow_eq_of_corr 𝒪 π Onr Λ hΛℤ A₀
-          T ψT u.1 u'.1 ρ ρ' i hi ib hib hibf uA huA huAg i₁ j₁ hrel y'
-      · rw [eφ', eφ'2, ec]
-        exact DEG2.finrank_φ'_mul_pow_eq_of_corr hΛℤ A₀ T ψT u.1 u'.1 ρ ρ' hd i hi ib hib hibf uA
-          huA huAg i₁ j₁ hrel y'
-    · have hne : ¬ Nonempty ↥ρ.Ab.A := fun ⟨y⟩ => hne' ⟨(inv uA).base y⟩
-      have hneE : ¬ Nonempty ↥ρ.Eb.A := fun ⟨w⟩ => hne ⟨ρ.φ.base w⟩
-      have hneE' : ¬ Nonempty ↥ρ'.Eb.A := fun ⟨w⟩ => hne' ⟨ρ'.φ.base w⟩
-      simp only [degφ, degφ', dif_neg hne, dif_neg hne', dif_neg hneE, dif_neg hneE', zero_mul, and_self]
-  · intro T _ _ _ hTc h0 ψT u u' ρ ρ' i hi hI ib hib hibf uA huA huAg i₁ hrel
-    exact comp_eq_of_comp_act_pow_eq hΛℤ A₀ T ψT u.1 u'.1 ρ ρ' i hi ⟨hI.1, hI.2.1, hI.2.2.1⟩ ib hib hibf uA huA huAg i₁ hrel
 
 end DEG
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb.DegreeMaps P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC"
@@ -1674,13 +694,6 @@ theorem rig_φ'_comp_φ (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) :
   have he : (⟨(((r ^ ρ.d : ℕ)) : ℚ), hmem⟩ : ↥Λ) = ⟨(((r ^ ρ.d : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := Subtype.ext (by norm_cast)
   rw [← he]; exact (h5 hmem).2
 
-theorem rig_φ_comp_φ' (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) :
-    ρ.φ ≫ ρ.φ' = ρ.Eb.act ⟨(((r ^ ρ.d : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-  obtain ⟨-, -, -, -, -, -, h5⟩ := ρ.isIsogenyPair
-  have hmem : (((r ^ ρ.d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by exact_mod_cast hΛℤ (r ^ ρ.d : ℕ)
-  have he : (⟨(((r ^ ρ.d : ℕ)) : ℚ), hmem⟩ : ↥Λ) = ⟨(((r ^ ρ.d : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := Subtype.ext (by norm_cast)
-  rw [← he]; exact (h5 hmem).1
-
 theorem degc_pos [Fact r.Prime] (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) (y : ↥ρ.Ab.A) (z : ↥ρ.Eb.A) :
     0 < ρ.φ.finrank y ∧ 0 < ρ.φ'.finrank z := by
   obtain ⟨⟨_, _, _, _⟩, ⟨_, _, _, _⟩⟩ := rig_insts hΛℤ ρ
@@ -1737,20 +750,6 @@ theorem degc_pad [Fact r.Prime]
   exact ⟨degc_finrank_φ_comp_act_pow hΛℤ ρ i c _ hc
       (fun y' => finrank_eq_finrank_of_preconnectedSpace hconn ρ.Eb ρ.Ab ρ.φ ρ.φ_over y' y) y,
     degc_finrank_act_pow_comp_φ' hΛℤ ρ i c hc z⟩
-
-theorem degc_pad' [Fact r.Prime]
-    (hconn : PreconnectedSpace ↥(Spec (CommRingCat.of (B ⧸ Ideal.span {algebraMap 𝒪 B π}))))
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) (i c : ℕ)
-    (hc : ∀ y : ↥ρ.Ab.A, (ρ.Ab.act ⟨(((r : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y = c)
-    (y y' : ↥ρ.Ab.A) (z z' : ↥ρ.Eb.A) :
-    (ρ.φ ≫ ρ.Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y = c ^ i * ρ.φ.finrank y' ∧
-      (ρ.Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ ρ.φ').finrank z = c ^ i * ρ.φ'.finrank z' := by
-  obtain ⟨⟨_, _, _, _⟩, ⟨_, _, _, _⟩⟩ := rig_insts hΛℤ ρ
-  obtain ⟨-, hψ, -⟩ := ρ.isIsogenyPair
-  refine ⟨degc_finrank_φ_comp_act_pow hΛℤ ρ i c _ hc
-      (fun y'' => finrank_eq_finrank_of_preconnectedSpace hconn ρ.Eb ρ.Ab ρ.φ ρ.φ_over y'' y') y, ?_⟩
-  rw [degc_finrank_act_pow_comp_φ' hΛℤ ρ i c hc z,
-    finrank_eq_finrank_of_preconnectedSpace hconn ρ.Ab ρ.Eb ρ.φ' hψ z z']
 
 omit hΛℤ in
 
@@ -1824,19 +823,6 @@ theorem degc_face [Fact r.Prime]
    fun ρ => degc_prod hΛℤ (preconnectedSpace_spec_quot hidem hπ) ρ c (hc ρ) _ _,
    fun ρ i => degc_pad hΛℤ (preconnectedSpace_spec_quot hidem hπ) ρ i c (hc ρ) _ _⟩
 
-theorem degc_face' [Fact r.Prime] [Nontrivial B]
-    (hidem : ∀ e : B, IsIdempotentElem e → e = 0 ∨ e = 1) (hπ : algebraMap 𝒪 B π = 0) (c : ℕ)
-    (hc : ∀ {E : FakeEllipticCurve Λ N B} (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) (y : ↥ρ.Ab.A),
-      (ρ.Ab.act ⟨(((r : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y = c) :
-    (∀ {E : FakeEllipticCurve Λ N B} (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E),
-        0 < degAt (basePt hπ) ρ.φ ∧ 0 < degAt (basePt hπ) ρ.φ') ∧
-    (∀ {E : FakeEllipticCurve Λ N B} (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E),
-        degAt (basePt hπ) ρ.φ * degAt (basePt hπ) ρ.φ' = c ^ ρ.d) ∧
-    (∀ {E : FakeEllipticCurve Λ N B} (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) (i : ℕ),
-        degAt (basePt hπ) (ρ.φ ≫ ρ.Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩) = c ^ i * degAt (basePt hπ) ρ.φ ∧
-        degAt (basePt hπ) (ρ.Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ ρ.φ') = c ^ i * degAt (basePt hπ) ρ.φ') :=
-  degc_face hΛℤ hidem hπ (basePt hπ) c hc
-
 end Ws2DegC
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.Clopen P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb.DegreeMaps P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC.DEGb P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_opens_ratioWindow_degree_laws_of_rigidifiedToG_of_bdd.Ws16WC"
 
@@ -1863,10 +849,6 @@ abbrev strMap (d : ℕ) : Xs d ⟶ Spec (CommRingCat.of C) :=
 def rdeg {T : Type} [CommRing T] [Algebra 𝒪 T] {ψT : Onr →ₐ[𝒪] T} {E : FakeEllipticCurve Λ N T}
     (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (q : ↥(Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π})))) : ℕ :=
   ρ.φ.finrank ((ρ.Ab.L.one (𝟙 (Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π}))))).1.base q)
-
-def rdeg' {T : Type} [CommRing T] [Algebra 𝒪 T] {ψT : Onr →ₐ[𝒪] T} {E : FakeEllipticCurve Λ N T}
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (q : ↥(Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π})))) : ℕ :=
-  ρ.φ'.finrank ((ρ.Eb.L.one (𝟙 (Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π}))))).1.base q)
 
 def DegAt (val : ∀ {T : Type} [CommRing T] [Algebra 𝒪 T] {ψT : Onr →ₐ[𝒪] T} {E : FakeEllipticCurve Λ N T},
       FakeEllipticCurve.Rigidification r π A₀ ψT E → ↥(Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π}))) → ℕ)
@@ -1907,39 +889,6 @@ theorem degF_ptX_apply (val : ∀ {T : Type} [CommRing T] [Algebra 𝒪 T] {ψT 
       ((ptX d T ((IsScalarTower.toAlgHom 𝒪 C T).comp χC) rfl u ρ hd h0).1.base
         ((Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 T π})))).base q)) = val ρ q :=
   degF_eq_of_degAt π A₀ χC fM Xs ξ ptX val huniq d _ _ ⟨T, _, _, _, _, u, ρ, hd, h0, q, rfl, rfl⟩
-
-theorem degAt_exists (val : ∀ {T : Type} [CommRing T] [Algebra 𝒪 T] {ψT : Onr →ₐ[𝒪] T} {E : FakeEllipticCurve Λ N T},
-      FakeEllipticCurve.Rigidification r π A₀ ψT E → ↥(Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π}))) → ℕ)
-    (hs0 : ∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T]
-            (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C T))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))),
-            algebraMap C T (algebraMap 𝒪 C π) = 0)
-    (hx3 : ∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-              (ψT : Onr →ₐ[𝒪] T) (hψT : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp χC)
-              (h0 : algebraMap C T (algebraMap 𝒪 C π) = 0) (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C T))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))),
-              ∃ (u : FakeEllipticCurve.WithFullLevel Λ N n T) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1) (hd : ρ.d = d),
-                ptX d T ψT hψT u ρ hd h0 = x)
-    (d : ℕ) (x : ↥(Xs d)) : ∃ m, DegAt π A₀ χC fM Xs ξ ptX val d x m := by
-  classical
-  let K : Type := ↥((Xs d).residueField x)
-  let t : Spec (CommRingCat.of K) ⟶ Xs d := (Xs d).fromSpecResidueField x
-  let φ : CommRingCat.of C ⟶ CommRingCat.of K := Spec.preimage (t ≫ strMap fM Xs ξ d)
-  letI iC : Algebra C K := φ.hom.toAlgebra
-  letI i𝒪 : Algebra 𝒪 K := (φ.hom.comp (algebraMap 𝒪 C)).toAlgebra
-  haveI : IsScalarTower 𝒪 C K := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  have hmap : Spec.map (CommRingCat.ofHom (algebraMap C K)) = t ≫ strMap fM Xs ξ d := by
-    show Spec.map (CommRingCat.ofHom φ.hom) = _
-    rw [CommRingCat.ofHom_hom, Spec.map_preimage]
-  let xK : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C K))) (strMap fM Xs ξ d) := ⟨t, hmap.symm⟩
-  have h0 : algebraMap C K (algebraMap 𝒪 C π) = 0 := hs0 d K xK
-  obtain ⟨u, ρ, hd, hx⟩ := hx3 d K ((IsScalarTower.toAlgHom 𝒪 C K).comp χC) rfl h0 xK
-  have hπK : algebraMap 𝒪 K π = 0 := h0
-  haveI : Nontrivial (K ⧸ Ideal.span {algebraMap 𝒪 K π}) :=
-    Ideal.Quotient.nontrivial_iff.mpr (by rw [Ne, hπK, Ideal.span_singleton_eq_top]; exact not_isUnit_zero)
-  obtain ⟨q⟩ : Nonempty ↥(Spec (CommRingCat.of (K ⧸ Ideal.span {algebraMap 𝒪 K π}))) := inferInstance
-  refine ⟨val ρ q, K, inferInstance, iC, i𝒪, inferInstance, u, ρ, hd, h0, q, ?_, rfl⟩
-  rw [hx]
-  show t.base _ = x
-  exact Scheme.fromSpecResidueField_apply x _
 
 theorem isIso_specMap_quotientMk {T : Type} [CommRing T] [Algebra 𝒪 T] (hπ : algebraMap 𝒪 T π = 0) :
     IsIso (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 T π})))) := by

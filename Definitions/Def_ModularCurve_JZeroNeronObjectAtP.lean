@@ -350,11 +350,6 @@ variable {N₀ p : ℕ} [NeZero N₀] [Fact p.Prime] [NeZero p] {hpN₀ : ¬ p �
   {A : ValuationSubring (AlgebraicClosure ℚ)} {hA : A.LiesOverPrime p}
   {Λ : LevelData N₀ p A}
 
-abbrev nodes (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) :
-    Finset (Place (ResidueField ↥A) (modularFunctionFieldC (ResidueField ↥A) N₀) ×
-      Place (ResidueField ↥A) (modularFunctionFieldC (ResidueField ↥A) N₀)) :=
-  nodePairsOfPlaces O.frob O.ssFinset
-
 def toricPoint (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (m : ℕ) (hm : 0 < m)
     (χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) : JZero (N₀ * p) :=
   O.pts.symm (genOfBaseChangePt Λ.hσA

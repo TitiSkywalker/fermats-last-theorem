@@ -148,11 +148,6 @@ variable (F : OModulePresheaf π)
 @[reducible] noncomputable def modBO (U : V.Opens) (f : Γ(V, U)) : Module Γ(V, U) (F.obj (V.basicOpen f)) :=
   Module.compHom (F.obj (V.basicOpen f)) (algebraMap Γ(V, U) Γ(V, V.basicOpen f))
 
-theorem modBO_smul_def (U : V.Opens) (f : Γ(V, U)) (a : Γ(V, U)) (x : F.obj (V.basicOpen f)) :
-    letI := modBO F U f
-    a • x = algebraMap Γ(V, U) Γ(V, V.basicOpen f) a • x :=
-  rfl
-
 theorem isScalarTower_modBO (U : V.Opens) (f : Γ(V, U)) :
     letI := modBO F U f
     IsScalarTower Γ(V, U) Γ(V, V.basicOpen f) (F.obj (V.basicOpen f)) :=
@@ -166,10 +161,6 @@ noncomputable def resBO (U : V.Opens) (f : Γ(V, U)) :
   { toFun := F.res (V.basicOpen_le f)
     map_add' := fun x y => map_add _ x y
     map_smul' := fun a x => F.res_smul (V.basicOpen_le f) a x }
-
-theorem resBO_apply (U : V.Opens) (f : Γ(V, U)) (x : F.obj U) :
-    letI := modBO F U f
-    resBO F U f x = F.res (V.basicOpen_le f) x := rfl
 
 theorem isLocalizedModule_resBO (hF : F.IsQuasicoherent) (U : V.affineOpens) (f : Γ(V, U.1)) :
     letI := modBO F U.1 f
@@ -220,11 +211,6 @@ noncomputable def resL (U : V.Opens) {g g₂ : Γ(V, U)} (hle : V.basicOpen g₂
       show F.res hle (algebraMap Γ(V, U) Γ(V, V.basicOpen g) a • x) =
         algebraMap Γ(V, U) Γ(V, V.basicOpen g₂) a • F.res hle x
       rw [F.res_smul, algebraMap_res_apply hle] }
-
-theorem resL_apply (U : V.Opens) {g g₂ : Γ(V, U)} (hle : V.basicOpen g₂ ≤ V.basicOpen g)
-    (x : F.obj (V.basicOpen g)) :
-    letI := modBO F U g; letI := modBO F U g₂
-    resL F U hle x = F.res hle x := rfl
 
 theorem map_units_of_le (U : V.affineOpens) {g g₂ : Γ(V, U.1)} (hle : V.basicOpen g₂ ≤ V.basicOpen g) :
     letI := modBO F U.1 g₂
@@ -488,16 +474,10 @@ noncomputable def glueLin (W : AffBelow U.1) : F.obj W.1.1 →ₗ[R] G.obj W.1.1
     rw [RingHom.id_apply, hx, hz]
     exact glueFun_eq hF hG U f₀ (isGlued_smul hF hG U f₀ _ (isGlued_glueFun hF hG U f₀ W x))
 
-theorem glueLin_apply (W : AffBelow U.1) (x : F.obj W.1.1) :
-    glueLin hF hG U f₀ W x = glueFun hF hG U f₀ W x := rfl
-
 noncomputable def glueFamily : (internalHom F G).obj U.1 :=
   ⟨fun W => glueLin hF hG U f₀ W,
     ⟨fun W a x => glueFun_eq hF hG U f₀ (isGlued_smul hF hG U f₀ a (isGlued_glueFun hF hG U f₀ W x)),
       fun _ W' h x => glueFun_eq hF hG U f₀ (isGlued_res hF hG U f₀ h (isGlued_glueFun hF hG U f₀ W' x))⟩⟩
-
-theorem glueFamily_apply (W : AffBelow U.1) (x : F.obj W.1.1) :
-    (glueFamily hF hG U f₀).1 W x = glueFun hF hG U f₀ W x := rfl
 
 include hF hG in
 
@@ -555,9 +535,6 @@ noncomputable def evalU (U : V.affineOpens) :
     show (V.presheaf.map (homOfLE (le_refl U.1)).op).hom a • φ.1 ⟨U, le_rfl⟩ x = a • φ.1 ⟨U, le_rfl⟩ x
     rw [sections_map_refl_apply]
 
-theorem evalU_apply (U : V.affineOpens) (φ : (internalHom F G).obj U.1) (x : F.obj U.1) :
-    evalU U φ x = φ.1 ⟨U, le_rfl⟩ x := rfl
-
 theorem evalU_injective (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens) :
     Function.Injective (evalU (F := F) (G := G) U) := by
   intro φ ψ h
@@ -602,10 +579,6 @@ noncomputable def evalD :
           φ.1 ⟨Daff U f, le_rfl⟩ x =
         algebraMap Γ(V, U.1) Γ(V, V.basicOpen f) a • φ.1 ⟨Daff U f, le_rfl⟩ x
       rw [sections_map_refl_apply] }
-
-theorem evalD_apply (φ : (internalHom F G).obj (V.basicOpen f)) (x : F.obj (V.basicOpen f)) :
-    letI := modBO F U.1 f; letI := modBO G U.1 f; letI := modBO (internalHom F G) U.1 f
-    evalD U f φ x = φ.1 ⟨Daff U f, le_rfl⟩ x := rfl
 
 include hFq hGq in
 theorem evalD_bijective :

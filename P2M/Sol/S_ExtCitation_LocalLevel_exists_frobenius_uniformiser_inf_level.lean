@@ -158,26 +158,6 @@ theorem exists_extend (g : G) :
     exact h
   · exact AlgEquiv.liftNormal_commutes gA (PadicAlgCl q) x
 
-theorem normal_of_stable (hst : ∀ σ : GG q, (∀ k ∈ K, σ k = k) → ∀ y ∈ L, σ y ∈ L) :
-    ((Gw q L).subgroupOf (Gw q K)).Normal := by
-  refine ⟨fun a ha σ => ?_⟩
-  rw [Subgroup.mem_subgroupOf] at ha ⊢
-  rw [IntermediateField.mem_fixingSubgroup_iff] at ha ⊢
-  intro y hy
-  have hσ' : ∀ k ∈ K, ((σ⁻¹ : Gw q K) : GG q) k = k := (IntermediateField.mem_fixingSubgroup_iff K _).1 (σ⁻¹).2
-  have hy' : ((σ⁻¹ : Gw q K) : GG q) y ∈ L := hst _ hσ' y hy
-  show (σ : GG q) ((a : GG q) (((σ⁻¹ : Gw q K) : GG q) y)) = y
-  rw [ha _ hy']
-  show ((σ * σ⁻¹ : Gw q K) : GG q) y = y
-  rw [mul_inv_cancel]
-  rfl
-
-omit [FaithfulSMul G L] in
-include hK in
-theorem normal_subgroupOf :
-    ((Gw q L).subgroupOf (Gw q K)).Normal :=
-  normal_of_stable q K L (fun σ hσ y hy => stable q K L G hK σ hσ ⟨y, hy⟩)
-
 noncomputable def rHom : Gw q K →* G where
   toFun σ := Classical.choose (exists_restrict q K L G hK σ ((IntermediateField.mem_fixingSubgroup_iff K _).1 σ.2))
   map_one' := by
@@ -198,20 +178,6 @@ noncomputable def rHom : Gw q K →* G where
 theorem rHom_spec (σ : Gw q K) (x : L) :
     ((rHom q K L G hK σ • x : L) : PadicAlgCl q) = (σ : GG q) (x : PadicAlgCl q) :=
   Classical.choose_spec (exists_restrict q K L G hK σ ((IntermediateField.mem_fixingSubgroup_iff K _).1 σ.2)) x
-
-theorem rHom_eq_one_iff (σ : Gw q K) : rHom q K L G hK σ = 1 ↔ (σ : GG q) ∈ Gw q L := by
-  rw [IntermediateField.mem_fixingSubgroup_iff]
-  constructor
-  · intro h y hy
-    have := rHom_spec q K L G hK σ ⟨y, hy⟩
-    rw [h, one_smul] at this
-    exact this.symm
-  · intro h
-    apply FaithfulSMul.eq_of_smul_eq_smul (α := L)
-    intro x
-    apply Subtype.ext
-    rw [rHom_spec, one_smul]
-    exact h _ x.2
 
 include hG hKL in
 theorem rHom_surjective : Function.Surjective (rHom q K L G hK) := by

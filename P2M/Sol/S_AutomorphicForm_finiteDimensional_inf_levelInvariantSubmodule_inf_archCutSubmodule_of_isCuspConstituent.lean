@@ -141,22 +141,6 @@ variable {F : Type} [Field F] [NumberField F]
 
 open AutomorphicForm.CuspidalConstituent.C8Lin NumberField.AdelicVolume
 
-theorem isSmoothCuspAutomorphicFnAt_mono {D D' : Set (AdelicGL2 (𝓞 F) F)} (hD : D' ⊆ D)
-    {ξ : (stdPins D).Z →* ℂˣ} {φ : AdelicGL2 (𝓞 F) F → ℂ}
-    (h : IsSmoothCuspAutomorphicFnAt F (stdPins D) ξ φ) :
-    IsSmoothCuspAutomorphicFnAt F (stdPins D') ξ φ := by
-  letI : MeasurableSpace (AdelicGL2 (𝓞 F) F) := glBorel (Fin 2) (𝓞 F) F
-  obtain ⟨⟨hA, hcusp⟩, hsm⟩ := h
-  have hA' := (lsXiMemberAt_iff (𝓞 F) F (adelicGLHaar (Fin 2) (𝓞 F) F) (stdPins D).Z ξ D φ).mp hA
-  exact ⟨⟨(lsXiMemberAt_iff (𝓞 F) F (adelicGLHaar (Fin 2) (𝓞 F) F) (stdPins D).Z ξ D' φ).mpr
-    ⟨hA'.1, hA'.2.mono_measure (Measure.restrict_mono hD le_rfl)⟩, hcusp⟩, hsm⟩
-
-theorem cuspKFiniteSubmodule_antitone {D D' : Set (AdelicGL2 (𝓞 F) F)} (hD : D' ⊆ D) (ξ : (stdPins D).Z →* ℂˣ) :
-    cuspKFiniteSubmodule F (stdPins D) ξ ≤ cuspKFiniteSubmodule F (stdPins D') ξ := by
-  refine Submodule.span_mono ?_
-  rintro φ ⟨hsat, hcont, tys, htys⟩
-  exact ⟨fun g => isSmoothCuspAutomorphicFnAt_mono hD (hsat g), hcont, tys, htys⟩
-
 theorem centreCutSiegelSet_mono_left {c u d₁ d₂ d₁' : ℝ} (hle : d₁ ≤ d₁') :
     centreCutSiegelSet F c u d₁' d₂ ⊆ centreCutSiegelSet F c u d₁ d₂ := fun g hg => by
   rw [mem_centreCutSiegelSet_iff] at hg ⊢

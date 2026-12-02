@@ -460,9 +460,6 @@ theorem rowIsometryInclAt₀_mem_Harch (w : InfinitePlace K) (k : rowIsometrySub
   · rw [archComponent_archGLIncl_of_ne K hvw]
     exact isRowIsometry_one
 
-theorem Harch_subset_adelicMaximalCompact : Harch K ⊆ (adelicMaximalCompact K : Set (G K)) := fun h hh =>
-  mem_adelicMaximalCompact_iff.mpr ⟨by rw [hh.1]; exact Subgroup.one_mem _, hh.2⟩
-
 theorem map_map_rightRegular (a b : G K) (p : Submodule ℂ (G K → ℂ)) :
     (p.map (rightRegular K a)).map (rightRegular K b) = p.map (rightRegular K (b * a)) := by
   rw [← Submodule.map_comp, map_mul, Module.End.mul_eq_comp]

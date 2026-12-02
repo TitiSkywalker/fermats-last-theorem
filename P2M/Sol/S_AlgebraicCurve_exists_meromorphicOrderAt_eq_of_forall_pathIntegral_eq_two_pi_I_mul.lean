@@ -163,12 +163,6 @@ theorem ordDifferential_nonneg_of_evalAt_eq_zero (v : Place K F) (hv : v.IsRatio
     omega
   exact evalAt_ne_zero_of_ord_eq_zero v hv (mul_ne_zero (dCoordFn_ne_zero v) hh0) hord hres
 
-theorem differentialCoeff_mem_of_ordDifferential_nonneg (v : Place K F) {θ : Ω[F⁄K]}
-    (h : 0 ≤ v.ordDifferential θ) : v.differentialCoeff θ ∈ v.toValuationSubring := by
-  by_cases h0 : v.differentialCoeff θ = 0
-  · rw [h0]; exact zero_mem _
-  · exact mem_of_ord_nonneg v h
-
 theorem dCoordFn_mul_differentialCoeff_mem (v : Place K F) {θ : Ω[F⁄K]}
     (hθ : -1 ≤ v.ordDifferential θ) :
     v.dCoordFn * v.differentialCoeff θ ∈ v.toValuationSubring := by
@@ -674,10 +668,6 @@ theorem symm_mem_disc (v : Place ℂ F) {r : ℝ} {z : ℂ} (hz : z ∈ Metric.b
   rw [(φ v).right_inv hzt]
   exact hz
 
-theorem disc_eq_image (v : Place ℂ F) {r : ℝ} (hB : Metric.ball (ctr v) r ⊆ (φ v).target) :
-    disc v r = (φ v).symm '' Metric.ball (ctr v) r :=
-  ((φ v).symm_image_eq_source_inter_preimage hB).symm
-
 theorem disc_diff_eq_image (v : Place ℂ F) {r : ℝ} (hB : Metric.ball (ctr v) r ⊆ (φ v).target) :
     disc v r \ {v} = (φ v).symm '' (Metric.ball (ctr v) r \ {ctr v}) := by
   ext x
@@ -774,11 +764,6 @@ omit [IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F)] [T2Space (Place ℂ F)] [Conne
 theorem ordDifferential_nonneg {v : Place ℂ F} (hv : v ∉ X.S) : 0 ≤ v.ordDifferential X.θ := by
   refine ordDifferential_nonneg_of_evalAt_eq_zero v (isRational v) (X.hθ v) ?_
   rw [X.hres v, X.not_mem_S_iff.1 hv, Int.cast_zero]
-
-omit [IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F)] [T2Space (Place ℂ F)] [ConnectedSpace (Place ℂ F)] in
-theorem coeff_mem {v : Place ℂ F} (hv : v ∉ X.S) :
-    v.differentialCoeff X.θ ∈ v.toValuationSubring :=
-  differentialCoeff_mem_of_ordDifferential_nonneg v (X.ordDifferential_nonneg hv)
 
 omit [ConnectedSpace (Place ℂ F)] in
 

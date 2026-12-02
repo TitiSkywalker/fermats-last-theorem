@@ -96,11 +96,6 @@ theorem ideleNorm_one' : ideleNorm K (1 : (AdeleRing (𝓞 K) K)ˣ) = 1 := by
   rw [mul_one] at h
   exact (mul_right_cancel₀ (ideleNorm_pos (F := K) 1).ne' (h.symm.trans (one_mul _).symm))
 
-theorem ideleNorm_inv' (c : (AdeleRing (𝓞 K) K)ˣ) : ideleNorm K c⁻¹ = (ideleNorm K c)⁻¹ := by
-  have h := ideleNorm_mul (F := K) c c⁻¹
-  rw [mul_inv_cancel, ideleNorm_one'] at h
-  exact eq_inv_of_mul_eq_one_right h.symm
-
 theorem wt_ae_bound (α β σ : ℝ) (hα : 0 < α) (Φ₀ : Set (AdelicGL2 (𝓞 K) K)) (hΦ₀ : Φ₀ ⊆ slab K α β) :
     ∀ᵐ x ∂((μ K).restrict Φ₀), ‖wt K σ x‖ ≤ max (α ^ (-σ)) (β ^ (-σ)) :=
   (ae_mem_slab α β Φ₀ hΦ₀).mono fun x hx => by
@@ -205,10 +200,6 @@ theorem memLp_twist (α β σ : ℝ) (hα : 0 < α) (Φ₀ : Set (AdelicGL2 (�
 
 def flat (σ : ℝ) (g : AdelicGL2 (𝓞 K) K → ℂ) (y : AdelicGL2 (𝓞 K) K) : ℂ :=
   conj (g y⁻¹) * ((ideleNorm K (Matrix.GeneralLinearGroup.det y) ^ (-σ) : ℝ) : ℂ)
-
-theorem flat_eq (σ : ℝ) (g : AdelicGL2 (𝓞 K) K → ℂ) :
-    flat σ g = fun y => conj (g y⁻¹) * ((ideleNorm K (Matrix.GeneralLinearGroup.det y) ^ (-σ) : ℝ) : ℂ) :=
-  rfl
 
 theorem flat_continuous (σ : ℝ) (g : AdelicGL2 (𝓞 K) K → ℂ) (hg : Continuous g) :
     Continuous (flat (K := K) σ g) :=

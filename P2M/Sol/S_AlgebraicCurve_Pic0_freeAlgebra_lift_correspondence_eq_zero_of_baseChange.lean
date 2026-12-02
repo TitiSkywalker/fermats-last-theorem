@@ -61,12 +61,6 @@ noncomputable def mkHom : Divisor.degZero (K := k) (F := L) →+ Pic0 k L :=
 
 end Degree
 
-theorem degree_mapDomain {K F E FE : Type*} [Field K] [Field F] [Algebra K F] [Field E]
-    [Field FE] [Algebra E FE] [IsAlgClosed K] [IsCurveOver K F] [IsAlgClosed E] [IsCurveOver E FE]
-    (r : Place E FE → Place K F) (D : Divisor E FE) :
-    Divisor.degree (Finsupp.mapDomain r D) = D.degree := by
-  rw [degree_eq_sum, degree_eq_sum, Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)]
-
 section Reduction
 
 variable {E : Type uE} {FE : Type uFE} [Field E] [Field FE] [Algebra E FE]

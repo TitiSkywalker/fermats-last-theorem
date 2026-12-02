@@ -95,10 +95,6 @@ open Matrix NumberField.AdelicLevel AdelicDock UnramifiedWhittaker
 
 local notation "G2" => AdelicGL2 (𝓞 ℚ) ℚ
 
-theorem coe_finFactor (g : G2) :
-    (RSCarrier.finFactor g : G2) =
-      (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
-
 end IotaComponents
 
 section WhittakerUnipotentLaw
@@ -779,33 +775,6 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_ne_zero_forall_inte
 namespace Ws23SwapStep
 
 open LanglandsTunnell.CubicInduction RSCarrier NumberField.AdelicLevel AdelicDock
-
-theorem mem_range_unipotentGL2Hom_iff {R : Type*} [CommRing R] (g : GL (Fin 2) R) :
-    g ∈ (unipotentGL2Hom (R := R)).range ↔
-      (g : Matrix (Fin 2) (Fin 2) R) 0 0 = 1 ∧ (g : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 ∧
-        (g : Matrix (Fin 2) (Fin 2) R) 1 1 = 1 := by
-  constructor
-  · rintro ⟨a, rfl⟩
-    simp [unipotentGL2Hom]
-  · rintro ⟨h00, h10, h11⟩
-    refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) R) 0 1), ?_⟩
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2Hom, h00, h10, h11]
-
-theorem isClosed_range_unipotentGL2Hom {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
-    [T1Space R] : IsClosed (((unipotentGL2Hom (R := R)).range : Subgroup (GL (Fin 2) R)) : Set (GL (Fin 2) R)) := by
-  have hc : ∀ i j : Fin 2, Continuous fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) i j :=
-    fun i j => Units.continuous_val.matrix_elem i j
-  have : (((unipotentGL2Hom (R := R)).range : Subgroup (GL (Fin 2) R)) : Set (GL (Fin 2) R)) =
-      ((fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 0 0) ⁻¹' {1} ∩
-        (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 1 0) ⁻¹' {0}) ∩
-        (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 1 1) ⁻¹' {1} := by
-    ext g
-    simp only [SetLike.mem_coe, mem_range_unipotentGL2Hom_iff, Set.mem_inter_iff, Set.mem_preimage,
-      Set.mem_singleton_iff, and_assoc]
-  rw [this]
-  exact ((isClosed_singleton.preimage (hc 0 0)).inter (isClosed_singleton.preimage (hc 1 0))).inter
-    (isClosed_singleton.preimage (hc 1 1))
 
 end Ws23SwapStep
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_ne_zero_forall_integrable_and_rsFinIntegral_indicator_eq_mul_finprod_rsLocalIntegral_of_pure_of_measurable.Ws23Fam5"

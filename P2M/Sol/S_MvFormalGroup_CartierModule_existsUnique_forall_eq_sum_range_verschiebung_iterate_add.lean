@@ -163,9 +163,6 @@ def psum (N : ℕ) (x : ℕ → CartierModule p Φ) : CartierModule p Φ :=
 theorem psum_zero (x : ℕ → CartierModule p Φ) : psum 0 x = 0 := by
   simp [psum]
 
-theorem psum_one (x : ℕ → CartierModule p Φ) : psum 1 x = x 0 := by
-  simp [psum]
-
 theorem psum_add (N K : ℕ) (x : ℕ → CartierModule p Φ) :
     psum (N + K) x = psum N x + (⇑(verschiebung (p := p) (Φ := Φ)))^[N] (psum K fun m => x (N + m)) := by
   rw [psum, Finset.sum_range_add, psum, psum, ← verIter_apply, map_sum]

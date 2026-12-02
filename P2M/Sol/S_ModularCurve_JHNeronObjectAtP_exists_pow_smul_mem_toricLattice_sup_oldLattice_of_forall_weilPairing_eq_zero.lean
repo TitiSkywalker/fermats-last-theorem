@@ -76,38 +76,11 @@ noncomputable def tmap (f : A →+ B) : TateModule p A →ₗ[ℤ_[p]] TateModul
 @[scoped simp] theorem tmap_apply (f : A →+ B) (x : TateModule p A) (n : ℕ) :
     ((tmap p f x : TateModule p B) : ℕ → B) n = f ((x : ℕ → A) n) := rfl
 
-theorem tmap_comp (g : B →+ C) (f : A →+ B) : tmap p (g.comp f) = tmap p g ∘ₗ tmap p f :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_comp_apply (g : B →+ C) (f : A →+ B) (x : TateModule p A) :
-    tmap p g (tmap p f x) = tmap p (g.comp f) x := rfl
-
-theorem tmap_id : tmap p (AddMonoidHom.id A) = LinearMap.id :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_zero : tmap p (0 : A →+ B) = 0 :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_add (f f' : A →+ B) : tmap p (f + f') = tmap p f + tmap p f' :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_sum {ι : Type} (S : Finset ι) (D : ι → (A →+ B)) :
-    tmap p (∑ i ∈ S, D i) = ∑ i ∈ S, tmap p (D i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, tmap_zero]
-  | insert i S hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, tmap_add, ih]
-
 theorem tmap_tmap_eq_natCast_smul_of_comp_eq_nsmul (f : A →+ B) (g : B →+ A) (c : ℕ)
     (hgf : ∀ a : A, g (f a) = c • a) (x : TateModule p A) :
     tmap p g (tmap p f x) = (c : ℤ_[p]) • x := by
   refine Subtype.ext (funext fun n => ?_)
   rw [tmap_apply, tmap_apply, hgf, TateModule.natCast_padicInt_smul_apply, natCast_zsmul]
-
-theorem eq_tmap_of_forall_apply (f : A →+ B) (e : TateModule p A →ₗ[ℤ_[p]] TateModule p B)
-    (he : ∀ (x : TateModule p A) (n : ℕ), ((e x : TateModule p B) : ℕ → B) n = f ((x : ℕ → A) n)) :
-    e = tmap p f :=
-  LinearMap.ext fun x => Subtype.ext (funext fun n => he x n)
 
 theorem eq_zero_of_natCast_p_smul_eq_zero (x : TateModule p A) (h : (p : ℤ_[p]) • x = 0) : x = 0 := by
   refine Subtype.ext (funext fun n => ?_)
@@ -150,29 +123,6 @@ theorem tmap_injective_of_comp_eq_nsmul (f : A →+ B) (g : B →+ A) {c : ℕ} 
 
 end DualAssemblyH
 p2m_reactivate "P2MW.S_ModularCurve_JHNeronObjectAtP_exists_pow_smul_mem_toricLattice_sup_oldLattice_of_forall_weilPairing_eq_zero.DualAssemblyH"
-
-theorem DualAssemblyH.exists_pow_eq_and_isPrimitiveRoot (p : ℕ) [hp : Fact p.Prime] (n : ℕ) (z : AlgebraicClosure ℚ)
-    (hz : IsPrimitiveRoot z (p ^ n)) : ∃ w : AlgebraicClosure ℚ, w ^ p = z ∧ IsPrimitiveRoot w (p ^ (n + 1)) := by
-  rcases n with _ | n
-  · have hz1 : z = 1 := by simpa using hz
-    obtain ⟨w, hw⟩ := HasEnoughRootsOfUnity.prim (M := AlgebraicClosure ℚ) (n := p ^ 1)
-    refine ⟨w, ?_, by simpa using hw⟩
-    rw [hz1, ← pow_one p, ← hw.pow_eq_one, pow_one]
-  · obtain ⟨w, hw⟩ := IsAlgClosed.exists_pow_nat_eq z hp.out.pos
-    refine ⟨w, hw, ?_⟩
-    rw [IsPrimitiveRoot.iff_orderOf]
-    refine orderOf_eq_prime_pow ?_ ?_
-    · rw [pow_succ', pow_mul, hw]
-      exact hz.pow_ne_one_of_pos_of_lt (pow_ne_zero _ hp.out.ne_zero) (Nat.pow_lt_pow_right hp.out.one_lt (Nat.lt_succ_self _))
-    · rw [pow_succ', pow_mul, hw, hz.pow_eq_one]
-
-theorem DualAssemblyH.exists_zeta_system (p : ℕ) [Fact p.Prime] :
-    ∃ ζ : ℕ → AlgebraicClosure ℚ, (∀ n : ℕ, IsPrimitiveRoot (ζ n) (p ^ n)) ∧ ∀ n : ℕ, ζ (n + 1) ^ p = ζ n := by
-  choose f hf using DualAssemblyH.exists_pow_eq_and_isPrimitiveRoot p
-  let ζ : (n : ℕ) → {z : AlgebraicClosure ℚ // IsPrimitiveRoot z (p ^ n)} := fun n =>
-    Nat.rec (motive := fun n => {z : AlgebraicClosure ℚ // IsPrimitiveRoot z (p ^ n)})
-      ⟨1, by rw [pow_zero]; exact IsPrimitiveRoot.one⟩ (fun n zn => ⟨f n zn.1 zn.2, (hf n zn.1 zn.2).2⟩) n
-  exact ⟨fun n => (ζ n).1, fun n => (ζ n).2, fun n => (hf n (ζ n).1 (ζ n).2).1⟩
 
 noncomputable def DualAssemblyH.cycloChar (p : ℕ) [Fact p.Prime] :
     (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* ℤ_[p]ˣ where

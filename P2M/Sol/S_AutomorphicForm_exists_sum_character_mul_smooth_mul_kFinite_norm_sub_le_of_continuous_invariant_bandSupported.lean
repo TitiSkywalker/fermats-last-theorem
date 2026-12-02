@@ -583,8 +583,6 @@ variable {F : Type} [Field F] [NumberField F]
 
 def eN (u : ℝ) : ℝ≥0 := ⟨Real.exp u, (Real.exp_pos u).le⟩
 
-theorem coe_eN (u : ℝ) : ((eN u : ℝ≥0) : ℝ) = Real.exp u := rfl
-
 theorem eN_ne_zero (u : ℝ) : eN u ≠ 0 := by
   rw [← NNReal.coe_ne_zero]; exact (Real.exp_pos u).ne'
 

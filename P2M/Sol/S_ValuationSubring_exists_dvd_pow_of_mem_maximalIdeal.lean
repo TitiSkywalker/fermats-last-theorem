@@ -175,41 +175,12 @@ theorem exists_pow_eq_mul_of_mem_maximalIdeal [CharZero K] [Algebra ℚ K] [Alge
   · show (c' : K) ^ (k' * b) = c * ((c' : K) ^ (k' * b) * (c : K)⁻¹)
     rw [mul_comm (c : K), mul_assoc, inv_mul_cancel₀ hcK, mul_one]
 
-theorem map_eq_zero_of_mem_maximalIdeal [CharZero K] [Algebra ℚ K] [Algebra.IsAlgebraic ℚ K]
-    (hqA : (q : K) ∈ A.nonunits) {k : Type*} [Field k] [CharP k q] (red : A →+* k)
-    (a : A) (ha : a ∈ IsLocalRing.maximalIdeal A) : red a = 0 := by
-  by_cases ha0 : a = 0
-  · rw [ha0, map_zero]
-  have hqmem : (q : K) ∈ A := natCast_mem A q
-  have hq0 : (⟨(q : K), hqmem⟩ : A) ≠ 0 := by
-    intro h
-    have := congrArg (fun z : A => (z : K)) h
-    simp only [ZeroMemClass.coe_zero, Nat.cast_eq_zero] at this
-    exact hq.out.ne_zero this
-  obtain ⟨M, b, hMb⟩ := exists_pow_eq_mul_of_mem_maximalIdeal A hqA ⟨(q : K), hqmem⟩ hq0 a ha ha0
-  have hA : a ^ M = ⟨(q : K), hqmem⟩ * b := Subtype.ext (by simpa using hMb)
-  have hred : red a ^ M = 0 := by
-    rw [← map_pow, hA, map_mul, show red ⟨(q : K), hqmem⟩ = (q : k) from ?_, CharP.cast_eq_zero,
-      zero_mul]
-    rw [← map_natCast red q]
-    congr 1
-  by_cases hM : M = 0
-  · rw [hM, pow_zero] at hred; exact absurd hred one_ne_zero
-  · exact pow_eq_zero_iff hM |>.mp hred
-
 theorem exists_pow_eq_mul_of_mem_maximalIdeal_algebraicClosure
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hqA : (q : AlgebraicClosure ℚ) ∈ A.nonunits)
     (c : A) (hc0 : c ≠ 0) (c' : A) (hc' : c' ∈ IsLocalRing.maximalIdeal A) (hc'0 : c' ≠ 0) :
     ∃ M : ℕ, ∃ a : A, (c' : AlgebraicClosure ℚ) ^ M = c * a :=
   haveI : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
   exists_pow_eq_mul_of_mem_maximalIdeal A hqA c hc0 c' hc' hc'0
-
-theorem map_eq_zero_of_mem_maximalIdeal_algebraicClosure
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hqA : (q : AlgebraicClosure ℚ) ∈ A.nonunits)
-    {k : Type*} [Field k] [CharP k q] (red : A →+* k)
-    (a : A) (ha : a ∈ IsLocalRing.maximalIdeal A) : red a = 0 :=
-  haveI : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
-  map_eq_zero_of_mem_maximalIdeal A hqA red a ha
 
 end Archimedean
 

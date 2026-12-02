@@ -54,18 +54,6 @@ theorem integrable_exp_lin_sub_mul_cosh {lam : ℝ} (hlam : 0 < lam) (c : ℝ) :
   simp only []
   rw [exp_split]
 
-theorem integral_le_exp_neg_mul {lam₀ lam : ℝ} (h₀ : 0 < lam₀) (hle : lam₀ ≤ lam) (c : ℝ) :
-    ∫ σ, Real.exp (c * σ - lam * Real.cosh (2 * σ))
-      ≤ Real.exp (-lam) * ∫ σ, Real.exp (c * σ - lam₀ * (Real.cosh (2 * σ) - 1)) := by
-  have hlam : 0 < lam := h₀.trans_le hle
-  rw [← integral_const_mul]
-  refine integral_mono (integrable_exp_lin_sub_mul_cosh hlam c) ((integrable_bump h₀ c).const_mul _) (fun σ => ?_)
-  simp only []
-  rw [exp_split]
-  refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.2 ?_) (Real.exp_nonneg _)
-  have : 0 ≤ Real.cosh (2 * σ) - 1 := by linarith [Real.one_le_cosh (2 * σ)]
-  nlinarith
-
 theorem window_ge {lam : ℝ} (hlam : 0 ≤ lam) (c : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
     2 * ρ * Real.exp (-(|c| * ρ)) * Real.exp (-(lam * Real.cosh (2 * ρ)))
       ≤ ∫ σ in {σ : ℝ | |σ| ≤ ρ}, Real.exp (c * σ - lam * Real.cosh (2 * σ)) := by
@@ -165,134 +153,6 @@ end OcSigma
 
 namespace OcLong
 
-noncomputable def phi (v : ℝ) : ℝ := -(Real.exp (-2 * v) + 2 * Real.exp v)
-
-theorem phi_zero : phi 0 = -3 := by simp [phi]; norm_num
-
-theorem phi_zero_sub (v : ℝ) :
-    phi 0 - phi v = (Real.exp v - 1) ^ 2 * (2 * Real.exp v + 1) / Real.exp v ^ 2 := by
-  rw [phi_zero, phi]
-  have hx : Real.exp v ≠ 0 := (Real.exp_pos v).ne'
-  rw [show Real.exp (-2 * v) = (Real.exp v ^ 2)⁻¹ by rw [← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; push_cast; ring]
-  field_simp
-  ring
-
-theorem phi_le_phi_zero (v : ℝ) : phi v ≤ phi 0 := by
-  have h := phi_zero_sub v
-  have : 0 ≤ (Real.exp v - 1) ^ 2 * (2 * Real.exp v + 1) / Real.exp v ^ 2 := by positivity
-  linarith
-
-theorem phi_le_of_nonneg_le {v w : ℝ} (hv : 0 ≤ v) (hvw : v ≤ w) : phi w ≤ phi v := by
-
-  simp only [phi]
-  set x := Real.exp v with hx
-  set y := Real.exp w with hy
-  have hx1 : 1 ≤ x := by rw [hx]; exact Real.one_le_exp hv
-  have hxy : x ≤ y := by rw [hx, hy]; exact Real.exp_le_exp.2 hvw
-  have hx0 : 0 < x := by linarith
-  have hy0 : 0 < y := by linarith
-  have ex : Real.exp (-2 * v) = (x ^ 2)⁻¹ := by rw [hx, ← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; push_cast; ring
-  have ey : Real.exp (-2 * w) = (y ^ 2)⁻¹ := by rw [hy, ← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; push_cast; ring
-  rw [ex, ey]
-
-  have : (x ^ 2)⁻¹ - (y ^ 2)⁻¹ ≤ 2 * y - 2 * x := by
-    rw [show (x ^ 2)⁻¹ - (y ^ 2)⁻¹ = (y - x) * ((y + x) / (x ^ 2 * y ^ 2)) by field_simp; ring]
-    have hfrac : (y + x) / (x ^ 2 * y ^ 2) ≤ 2 := by
-      rw [div_le_iff₀ (by positivity)]
-      nlinarith [mul_le_mul hx1 hx1 zero_le_one hx0.le, mul_le_mul hx1 (le_trans hx1 hxy) zero_le_one hx0.le,
-        mul_le_mul (le_trans hx1 hxy) (le_trans hx1 hxy) zero_le_one hy0.le]
-    nlinarith
-  linarith
-
-theorem phi_le_of_le_nonpos {v w : ℝ} (hw : w ≤ 0) (hvw : v ≤ w) : phi v ≤ phi w := by
-  simp only [phi]
-  set x := Real.exp v with hx
-  set y := Real.exp w with hy
-  have hy1 : y ≤ 1 := by rw [hy]; exact Real.exp_le_one_iff.2 hw
-  have hxy : x ≤ y := by rw [hx, hy]; exact Real.exp_le_exp.2 hvw
-  have hx0 : 0 < x := by rw [hx]; exact Real.exp_pos v
-  have hy0 : 0 < y := by rw [hy]; exact Real.exp_pos w
-  have ex : Real.exp (-2 * v) = (x ^ 2)⁻¹ := by rw [hx, ← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; push_cast; ring
-  have ey : Real.exp (-2 * w) = (y ^ 2)⁻¹ := by rw [hy, ← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; push_cast; ring
-  rw [ex, ey]
-
-  have key : 2 * (y - x) ≤ (x ^ 2)⁻¹ - (y ^ 2)⁻¹ := by
-    rw [show (x ^ 2)⁻¹ - (y ^ 2)⁻¹ = (y - x) * ((y + x) / (x ^ 2 * y ^ 2)) by field_simp; ring]
-    have hfrac : 2 ≤ (y + x) / (x ^ 2 * y ^ 2) := by
-      rw [le_div_iff₀ (by positivity)]
-
-      have hx1' : x ≤ 1 := hxy.trans hy1
-      have hy2 : y ^ 2 ≤ 1 := by nlinarith
-      have hx2 : x ^ 2 ≤ 1 := by nlinarith
-      have hxy2 : x * y ^ 2 ≤ 1 := by nlinarith
-      have hx2y : x ^ 2 * y ≤ 1 := by nlinarith
-      have h1 : x ^ 2 * y ^ 2 ≤ x := by nlinarith [mul_le_mul_of_nonneg_left hxy2 hx0.le]
-      have h2 : x ^ 2 * y ^ 2 ≤ y := by nlinarith [mul_le_mul_of_nonneg_left hx2y hy0.le]
-      nlinarith
-    nlinarith
-  linarith
-
-theorem phi_gap {δ : ℝ} (hδ : 0 < δ) {v : ℝ} (hv : δ < |v|) :
-    phi v ≤ phi 0 - min (phi 0 - phi δ) (phi 0 - phi (-δ)) := by
-  rcases le_or_gt 0 v with h | h
-  · rw [abs_of_nonneg h] at hv
-    have := phi_le_of_nonneg_le hδ.le hv.le
-    have := min_le_left (phi 0 - phi δ) (phi 0 - phi (-δ))
-    linarith
-  · rw [abs_of_neg h] at hv
-    have := phi_le_of_le_nonpos (by linarith : -δ ≤ 0) (by linarith : v ≤ -δ)
-    have := min_le_right (phi 0 - phi δ) (phi 0 - phi (-δ))
-    linarith
-
-theorem gap_pos {δ : ℝ} (hδ : 0 < δ) : 0 < min (phi 0 - phi δ) (phi 0 - phi (-δ)) := by
-  have h1 : 0 < phi 0 - phi δ := by
-    rw [phi_zero_sub]
-    have : Real.exp δ - 1 ≠ 0 := by have := Real.add_one_lt_exp hδ.ne'; linarith
-    positivity
-  have h2 : 0 < phi 0 - phi (-δ) := by
-    rw [phi_zero_sub]
-    have : Real.exp (-δ) - 1 ≠ 0 := by
-      have := Real.exp_lt_exp.2 (by linarith : -δ < 0); rw [Real.exp_zero] at this; linarith
-    positivity
-  exact lt_min h1 h2
-
-theorem phi_zero_sub_le {v : ℝ} (hv : |v| ≤ 1) :
-    phi 0 - phi v ≤ 3 * Real.exp 2 * (Real.exp |v| - 1) ^ 2 := by
-  rw [phi_zero_sub]
-  have hx0 : 0 < Real.exp v := Real.exp_pos v
-  have hxlo : Real.exp (-1) ≤ Real.exp v := Real.exp_le_exp.2 (by linarith [neg_abs_le v, hv])
-  have hxhi : Real.exp v ≤ Real.exp 1 := Real.exp_le_exp.2 (le_trans (le_abs_self v) hv)
-
-  have h1 : (Real.exp v - 1) ^ 2 ≤ (Real.exp |v| - 1) ^ 2 := by
-    rcases le_or_gt 0 v with h | h
-    · rw [abs_of_nonneg h]
-    · rw [abs_of_neg h]
-
-      have hv1 : Real.exp v ≤ 1 := Real.exp_le_one_iff.2 h.le
-      have : 1 - Real.exp v ≤ Real.exp (-v) - 1 := by
-        have hprod : Real.exp v * Real.exp (-v) = 1 := by rw [← Real.exp_add]; simp
-        nlinarith [Real.exp_pos (-v), Real.add_one_le_exp v, Real.add_one_le_exp (-v)]
-      nlinarith
-  have h2 : (2 * Real.exp v + 1) / Real.exp v ^ 2 ≤ 3 * Real.exp 2 := by
-    rw [div_le_iff₀ (by positivity)]
-    have he : Real.exp 1 * Real.exp (-1) = 1 := by rw [← Real.exp_add]; simp
-    have he2 : Real.exp 2 = Real.exp 1 * Real.exp 1 := by rw [← Real.exp_add]; norm_num
-    have he1 : 1 ≤ Real.exp 1 := by have := Real.add_one_le_exp (1:ℝ); linarith
-    have hex : 1 ≤ Real.exp 1 * Real.exp v := by
-      have := mul_le_mul_of_nonneg_left hxlo (Real.exp_pos 1).le; rwa [he] at this
-    set x := Real.exp v with hxd
-    set e := Real.exp 1 with hed
-    rw [he2]
-    have h3 : 1 ≤ (e * x) ^ 2 := by nlinarith
-    have h4 : 2 * x ≤ 2 * e * x ^ 2 := by nlinarith
-    have h5 : 2 * e * x ^ 2 ≤ 2 * (e * e) * x ^ 2 := by nlinarith [sq_nonneg x]
-    nlinarith
-  calc (Real.exp v - 1) ^ 2 * (2 * Real.exp v + 1) / Real.exp v ^ 2
-      = (Real.exp v - 1) ^ 2 * ((2 * Real.exp v + 1) / Real.exp v ^ 2) := by ring
-    _ ≤ (Real.exp |v| - 1) ^ 2 * (3 * Real.exp 2) :=
-        mul_le_mul h1 h2 (by positivity) (sq_nonneg _)
-    _ = 3 * Real.exp 2 * (Real.exp |v| - 1) ^ 2 := by ring
-
 end OcLong
 
 namespace OcShear
@@ -300,49 +160,6 @@ namespace OcShear
 noncomputable def sStar (b u : ℝ) : ℝ := (1 / 4) * Real.log ((1 + Real.exp (2 * u)) / b)
 
 noncomputable def lam (b u : ℝ) : ℝ := 2 * Real.pi * Real.sqrt (b * (1 + Real.exp (2 * u)))
-
-theorem lam_pos {b : ℝ} (hb : 0 < b) (u : ℝ) : 0 < lam b u := by
-  unfold lam; positivity
-
-theorem two_pi_sqrt_le_lam {b : ℝ} (hb : 0 < b) (u : ℝ) : 2 * Real.pi * Real.sqrt b ≤ lam b u := by
-  unfold lam
-  refine mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ?_) (by positivity)
-  nlinarith [Real.exp_pos (2 * u)]
-
-theorem exp_four_sStar {b : ℝ} (hb : 0 < b) (u : ℝ) : Real.exp (4 * sStar b u) = (1 + Real.exp (2 * u)) / b := by
-  unfold sStar
-  rw [show 4 * (1 / 4 * Real.log ((1 + Real.exp (2 * u)) / b)) = Real.log ((1 + Real.exp (2 * u)) / b) by ring,
-    Real.exp_log (by positivity)]
-
-theorem exp_two_sStar {b : ℝ} (hb : 0 < b) (u : ℝ) : Real.exp (2 * sStar b u) = Real.sqrt ((1 + Real.exp (2 * u)) / b) := by
-  have h := exp_four_sStar hb u
-  have h2 : Real.exp (2 * sStar b u) ^ 2 = (1 + Real.exp (2 * u)) / b := by
-    rw [← Real.exp_nat_mul]; push_cast; rw [show (2:ℝ) * (2 * sStar b u) = 4 * sStar b u by ring, h]
-  rw [← Real.sqrt_sq (Real.exp_pos _).le, h2]
-
-theorem quad_eq_lam_cosh {b : ℝ} (hb : 0 < b) (u s : ℝ) :
-    Real.pi * ((1 + Real.exp (2 * u)) * Real.exp (-(2 * s)) + b * Real.exp (2 * s))
-      = lam b u * Real.cosh (2 * (s - sStar b u)) := by
-  rw [Real.cosh_eq, lam]
-  set A : ℝ := 1 + Real.exp (2 * u) with hA
-  have hA0 : 0 < A := by rw [hA]; positivity
-  have hE := exp_two_sStar hb u
-  rw [← hA] at hE
-  have hE' : Real.exp (2 * sStar b u) = Real.sqrt A / Real.sqrt b := by rw [hE, Real.sqrt_div hA0.le]
-  have hsb : 0 < Real.sqrt b := Real.sqrt_pos.2 hb
-  have hsA : 0 < Real.sqrt A := Real.sqrt_pos.2 hA0
-
-  have e1 : Real.exp (2 * (s - sStar b u)) = Real.exp (2 * s) * Real.sqrt b / Real.sqrt A := by
-    rw [show 2 * (s - sStar b u) = 2 * s - 2 * sStar b u by ring, Real.exp_sub, hE']
-    field_simp
-  have e2 : Real.exp (-(2 * (s - sStar b u))) = Real.exp (-(2 * s)) * Real.sqrt A / Real.sqrt b := by
-    rw [show -(2 * (s - sStar b u)) = 2 * sStar b u - 2 * s by ring, Real.exp_sub, hE', Real.exp_neg]
-    field_simp
-  rw [e1, e2, Real.sqrt_mul' _ hA0.le]
-  have hbb : Real.sqrt b * Real.sqrt b = b := Real.mul_self_sqrt hb.le
-  have hAA : Real.sqrt A * Real.sqrt A = A := Real.mul_self_sqrt hA0.le
-  field_simp
-  nlinarith [hbb, hAA, Real.exp_pos (2 * s), Real.exp_pos (-(2*s))]
 
 open MeasureTheory Set
 
@@ -583,14 +400,6 @@ theorem lam_pos (a : ℝ) (ha : a ≠ 0) (u : ℝ) : 0 < lam a u := by
   unfold lam; have : 0 < a ^ 2 := by positivity
   positivity
 
-theorem two_pi_abs_le_lam (a : ℝ) (ha : a ≠ 0) (u : ℝ) : 2 * Real.pi * |a| ≤ lam a u := by
-  unfold lam
-  rw [Real.sqrt_mul' _ (by positivity), Real.sqrt_sq_eq_abs]
-  have h1 : 1 ≤ Real.sqrt (1 + Real.exp (2 * u)) := by
-    rw [Real.le_sqrt' one_pos]; nlinarith [Real.exp_pos (2 * u)]
-  have : 0 ≤ 2 * Real.pi * |a| := by positivity
-  nlinarith
-
 theorem two_pi_abs_exp_le_lam (a : ℝ) (ha : a ≠ 0) (u : ℝ) : 2 * Real.pi * |a| * Real.exp u ≤ lam a u := by
   unfold lam
   rw [Real.sqrt_mul' _ (by positivity), Real.sqrt_sq_eq_abs]
@@ -600,17 +409,6 @@ theorem two_pi_abs_exp_le_lam (a : ℝ) (ha : a ≠ 0) (u : ℝ) : 2 * Real.pi *
     exact Real.sqrt_le_sqrt (by linarith)
   have : 0 ≤ 2 * Real.pi * |a| := by positivity
   nlinarith
-
-theorem lam_le (a : ℝ) (ha : a ≠ 0) (u : ℝ) : lam a u ≤ 2 * Real.pi * |a| * Real.exp u + Real.pi * |a| * Real.exp (-u) := by
-  unfold lam
-  rw [Real.sqrt_mul' _ (by positivity), Real.sqrt_sq_eq_abs]
-  have h1 : Real.sqrt (1 + Real.exp (2 * u)) ≤ Real.exp u + Real.exp (-u) / 2 := by
-    rw [Real.sqrt_le_left (by positivity)]
-    have hprod : Real.exp u * Real.exp (-u) = 1 := by rw [← Real.exp_add]; simp
-    have h2u : Real.exp (2 * u) = Real.exp u * Real.exp u := by rw [← Real.exp_add]; ring_nf
-    nlinarith [Real.exp_pos (-u), Real.exp_pos u]
-  have : 0 ≤ 2 * Real.pi * |a| := by positivity
-  nlinarith [Real.exp_pos (-u)]
 
 noncomputable def Zfull (a α β u : ℝ) : ℝ := ∫ σ, Real.exp ((α - β) * σ - lam a u * Real.cosh (2 * σ))
 noncomputable def Zin (a α β δ₁ u : ℝ) : ℝ := ∫ σ in {σ : ℝ | |σ| ≤ δ₁}, Real.exp ((α - β) * σ - lam a u * Real.cosh (2 * σ))
@@ -702,16 +500,6 @@ theorem measurable_T (a α β y : ℝ) : Measurable (Function.uncurry (T a α β
   · exact measurable_snd.pow_const _
   · exact Real.measurable_exp.comp (by fun_prop)
 
-theorem measurable_Ψ (a α β y : ℝ) : Measurable (fun p : ℝ × ℝ => Ψ a α β y p.1 p.2) := by
-  unfold Ψ E S lam; fun_prop
-
-theorem continuous_lam (a : ℝ) : Continuous (lam a) := by unfold lam; fun_prop
-theorem continuous_S (a : ℝ) (ha : a ≠ 0) : Continuous (S a) := by
-  unfold S
-  refine continuous_const.mul ((Continuous.log (by fun_prop) (fun u => ?_)))
-  have : 0 < a ^ 2 := by positivity
-  positivity
-
 theorem lintegral_sigma_univ (a : ℝ) (ha : a ≠ 0) (α β y u : ℝ) :
     ∫⁻ σ, ENNReal.ofReal (Real.exp (Ψ a α β y u σ)) = ENNReal.ofReal (Real.exp (E a α β y u) * Zfull a α β u) := by
   have hI := OcSigma.integrable_exp_lin_sub_mul_cosh (lam_pos a ha u) (α - β)
@@ -750,28 +538,6 @@ theorem lintegral_full_eq (a : ℝ) (ha : a ≠ 0) (α β y : ℝ) :
   rw [← lintegral_sigma_univ a ha α β y u]
   refine lintegral_congr (fun σ => ?_)
   rw [sStar_eq_S, ← ENNReal.ofReal_mul (T_nonneg a α β y (Real.exp_pos _) (Real.exp_pos _)), T_shear a ha α β y u σ]
-
-theorem exp_ustar (a : ℝ) (ha : a ≠ 0) (y : ℝ) (hy : 0 < y) : Real.exp (ustar a y) = (y / (Real.pi * |a|)) ^ ((1:ℝ) / 3) := by
-  unfold ustar
-  have hpos : 0 < y / (Real.pi * |a|) := by have : 0 < |a| := abs_pos.mpr ha; positivity
-  rw [Real.rpow_def_of_pos hpos]; congr 1; ring
-
-theorem rpow_quarter_le_exp_ustar (a : ℝ) (ha : a ≠ 0) (y : ℝ) (hy : max 1 ((Real.pi * |a|) ^ (4:ℝ)) ≤ y) :
-    y ^ ((1:ℝ) / 4) ≤ Real.exp (ustar a y) := by
-  have hA : 0 < Real.pi * |a| := by have : 0 < |a| := abs_pos.mpr ha; positivity
-  have hy1 : 1 ≤ y := (le_max_left _ _).trans hy
-  have hy0 : 0 < y := by linarith
-  have hyA : (Real.pi * |a|) ^ (4:ℝ) ≤ y := (le_max_right _ _).trans hy
-  rw [exp_ustar a ha y hy0, Real.div_rpow hy0.le hA.le]
-  rw [le_div_iff₀ (Real.rpow_pos_of_pos hA _)]
-
-  have h1 : (Real.pi * |a|) ^ ((1:ℝ) / 3) ≤ y ^ ((1:ℝ) / 12) := by
-    calc (Real.pi * |a|) ^ ((1:ℝ) / 3) = ((Real.pi * |a|) ^ (4:ℝ)) ^ ((1:ℝ) / 12) := by
-          rw [← Real.rpow_mul hA.le]; norm_num
-      _ ≤ y ^ ((1:ℝ) / 12) := Real.rpow_le_rpow (by positivity) hyA (by norm_num)
-  calc y ^ ((1:ℝ) / 4) * (Real.pi * |a|) ^ ((1:ℝ) / 3) ≤ y ^ ((1:ℝ) / 4) * y ^ ((1:ℝ) / 12) :=
-        mul_le_mul_of_nonneg_left h1 (by positivity)
-    _ = y ^ ((1:ℝ) / 3) := by rw [← Real.rpow_add hy0]; norm_num
 
 theorem lintegral_Ioi_indicator {s : Set ℝ} (hs : MeasurableSet s) (hsub : s ⊆ Ioi (0:ℝ)) (f : ℝ → ENNReal) :
     ∫⁻ x in Ioi (0:ℝ), s.indicator f x = ∫⁻ x in s, f x := by

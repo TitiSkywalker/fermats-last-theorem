@@ -24,15 +24,6 @@ private lemma veluY_summand_negY (x y : F) (Q : F × F) :
     field_simp
     ring
 
-lemma veluY_negY (S : Finset (F × F)) (x y : F) :
-    W.veluY S x (W.toAffine.negY x y)
-      = (W.veluQuotient S).toAffine.negY (W.veluX S x) (W.veluY S x y) := by
-  simp only [veluY, veluX]
-  rw [Finset.sum_congr rfl fun Q _ => W.veluY_summand_negY x y Q,
-    Finset.sum_sub_distrib, ← Finset.mul_sum]
-  simp only [Affine.negY, veluQuotient_a₁, veluQuotient_a₃]
-  ring
-
 variable {W} in
 
 theorem velu_singleton_map_nonsingular {x₀ y₀ x y : F}
@@ -65,30 +56,6 @@ variable {x₀ y₀ : F} (hQ : W.toAffine.Equation x₀ y₀) (hΨ : (W.Ψ₃).e
   (hΔ : (W.veluQuotient {(x₀, y₀)}).Δ ≠ 0)
 
 @[simp] lemma veluPointMap3_zero : veluPointMap3 hQ hΨ hΔ .zero = .zero := rfl
-
-lemma veluPointMap3_some_of_eq {x y : F} (h : W.toAffine.Nonsingular x y) (hx : x = x₀) :
-    veluPointMap3 hQ hΨ hΔ (.some x y h) = .zero := by
-  simp only [veluPointMap3]
-  exact dif_pos hx
-
-lemma veluPointMap3_some_of_ne {x y : F} (h : W.toAffine.Nonsingular x y) (hx : x ≠ x₀) :
-    veluPointMap3 hQ hΨ hΔ (.some x y h)
-      = .some _ _ (velu_singleton_map_nonsingular h.1 hQ hΨ hx hΔ) := by
-  simp only [veluPointMap3]
-  exact dif_neg hx
-
-lemma veluPointMap3_neg (P : W.toAffine.Point) :
-    veluPointMap3 hQ hΨ hΔ (-P) = -(veluPointMap3 hQ hΨ hΔ P) := by
-  cases P with
-  | zero => rfl
-  | some x y h =>
-    rw [Affine.Point.neg_some]
-    by_cases hx : x = x₀
-    · rw [veluPointMap3_some_of_eq hQ hΨ hΔ _ hx, veluPointMap3_some_of_eq hQ hΨ hΔ h hx]
-      rfl
-    · rw [veluPointMap3_some_of_ne hQ hΨ hΔ _ hx, veluPointMap3_some_of_ne hQ hΨ hΔ h hx,
-        Affine.Point.neg_some]
-      exact some_congr (W.veluY_negY {(x₀, y₀)} x y)
 
 end Field
 

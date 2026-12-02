@@ -64,10 +64,6 @@ theorem aux_norm_sub_sq_le (a b : ℂ) : ‖a - b‖ ^ 2 ≤ 2 * (‖a‖ ^ 2 + 
   nlinarith [mul_nonneg (norm_nonneg (a - b)) (sub_nonneg.2 (norm_sub_le a b)),
     mul_self_nonneg (‖a‖ + ‖b‖ - ‖a - b‖), sq_nonneg (‖a‖ - ‖b‖), norm_nonneg a, norm_nonneg b]
 
-theorem aux_norm_add_sq_le (a b : ℂ) : ‖a + b‖ ^ 2 ≤ 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
-  nlinarith [mul_nonneg (norm_nonneg (a + b)) (sub_nonneg.2 (norm_add_le a b)),
-    mul_self_nonneg (‖a‖ + ‖b‖ - ‖a + b‖), sq_nonneg (‖a‖ - ‖b‖), norm_nonneg a, norm_nonneg b]
-
 theorem aux_cs {a b u : ℝ} (hb : 0 ≤ b) (hu : 0 ≤ u)
     (h : ∀ t : ℝ, 0 ≤ a - 2 * t * u + t ^ 2 * u * b) : u ≤ a * b := by
   rcases hb.lt_or_eq with hb' | hb'
@@ -195,27 +191,6 @@ theorem MemH.sub (hF : MemH F) (hG : MemH G) : MemH (fun e j t => F e j t - G e 
     _ = 2 * ((∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2) + ∫ t : ℝ, ∑ j : Fin (n e), ‖G e j t‖ ^ 2) := by
         rw [integral_const_mul, integral_add (hF.integrable_sum_norm_sq e) (hG.integrable_sum_norm_sq e)]
 
-theorem MemH.add (hF : MemH F) (hG : MemH G) : MemH (fun e j t => F e j t + G e j t) := by
-  have hmem : ∀ (e : ι) (j : Fin (n e)), MemLp (fun t => F e j t + G e j t) 2 :=
-    fun e j => (hF.memLp e j).add (hG.memLp e j)
-  refine ⟨hmem, ?_⟩
-  refine aux_summable_nonneg_le hF hG
-    (fun e => integral_nonneg fun t => Finset.sum_nonneg fun j _ => by positivity) fun e => ?_
-  have hint : Integrable (fun t : ℝ => ∑ j : Fin (n e), ‖F e j t + G e j t‖ ^ 2) :=
-    integrable_finsetSum Finset.univ fun j _ => aux_integrable_norm_sq (hmem e j)
-  calc (∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t + G e j t‖ ^ 2)
-      ≤ ∫ t : ℝ, 2 * (∑ j : Fin (n e), ‖F e j t‖ ^ 2 + ∑ j : Fin (n e), ‖G e j t‖ ^ 2) := by
-        refine integral_mono hint
-          (((hF.integrable_sum_norm_sq e).add (hG.integrable_sum_norm_sq e)).const_mul 2) fun t => ?_
-        rw [← Finset.sum_add_distrib, Finset.mul_sum]
-        exact Finset.sum_le_sum fun j _ => aux_norm_add_sq_le _ _
-    _ = 2 * ((∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2) + ∫ t : ℝ, ∑ j : Fin (n e), ‖G e j t‖ ^ 2) := by
-        rw [integral_const_mul, integral_add (hF.integrable_sum_norm_sq e) (hG.integrable_sum_norm_sq e)]
-
-theorem MemH.neg (hF : MemH F) : MemH (fun e j t => -F e j t) := by
-  refine ⟨fun e j => (hF.memLp e j).neg, ?_⟩
-  simpa only [norm_neg] using hF.summable
-
 theorem MemH.const_mul (hF : MemH F) (c : ℂ) : MemH (fun e j t => c * F e j t) := by
   refine ⟨fun e j => (hF.memLp e j).const_mul c, ?_⟩
   have : (fun e : ι => ∫ t : ℝ, ∑ j : Fin (n e), ‖c * F e j t‖ ^ 2)
@@ -319,17 +294,6 @@ theorem P_sub_right (hF : MemH F) (hG : MemH G) (hG' : MemH G') :
   funext t
   rw [← Finset.sum_sub_distrib]
   exact Finset.sum_congr rfl fun j _ => by rw [map_sub]; ring
-
-theorem P_add_left (hF : MemH F) (hF' : MemH F') (hG : MemH G) :
-    P (fun e j t => F e j t + F' e j t) G = P F G + P F' G := by
-  unfold P
-  rw [← Summable.tsum_add (hF.summable_inner hG) (hF'.summable_inner hG)]
-  refine tsum_congr fun e => ?_
-  rw [← integral_add (hF.integrable_inner hG e) (hF'.integrable_inner hG e)]
-  congr 1
-  funext t
-  rw [← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun j _ => by ring
 
 theorem P_add_right (hF : MemH F) (hG : MemH G) (hG' : MemH G') :
     P F (fun e j t => G e j t + G' e j t) = P F G + P F G' := by

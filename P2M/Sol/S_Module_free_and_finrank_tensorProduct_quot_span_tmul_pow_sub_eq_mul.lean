@@ -120,11 +120,6 @@ noncomputable def baseChangeEquiv :
       = Ideal.Quotient.mk _ (canc R S₁ S₂ A (x ⊗ₜ[S₁] p)) :=
   equiv₁_tmul_mk R S₁ S₂ A a s₁ x p
 
-theorem baseChangeEquiv_tmul_mk_tmul (x : S₂) (y : S₁) (z : A) :
-    baseChangeEquiv R S₁ S₂ A a s₁ (x ⊗ₜ[S₁] Ideal.Quotient.mk _ (y ⊗ₜ[R] z))
-      = Ideal.Quotient.mk _ ((y • x) ⊗ₜ[R] z) := by
-  rw [baseChangeEquiv_tmul_mk, canc_tmul]
-
 end BaseChange
 
 end LevelPow

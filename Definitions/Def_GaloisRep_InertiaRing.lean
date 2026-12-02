@@ -66,8 +66,6 @@ instance instAlgebraField : Algebra (inertiaRing A) (inertiaField A) :=
       map_zero' := rfl
       map_add' := fun _ _ => rfl } : inertiaRing A →+* inertiaField A)).toAlgebra
 
-theorem algebraMap_field_coe (x : inertiaRing A) : ((algebraMap (inertiaRing A) (inertiaField A) x : inertiaField A) : ℚ̄) = x := rfl
-
 instance instTowerField : IsScalarTower (inertiaRing A) (inertiaField A) ℚ̄ :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
 
@@ -200,24 +198,11 @@ theorem liftPt_one : liftPt (S := S) (1 : WithConv (H →ₐ[R] L)) = 1 := by
       Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply, mul_comm]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-theorem liftPt_pow (φ : WithConv (H →ₐ[R] L)) (n : ℕ) : liftPt (S := S) (φ ^ n) = liftPt (S := S) φ ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, liftPt_one]
-  | succ n ih => rw [pow_succ, pow_succ, liftPt_mul, ih]
-
 end LiftPtConv
 
 section EvGen
 
 variable (K : Type*) (L : Type*) (B : Type*) [CommRing K] [CommRing L] [CommRing B] [Algebra K L] [Algebra K B]
-
-noncomputable def evGen : L ⊗[K] B →ₐ[L] (WithConv (B →ₐ[K] L) → L) :=
-  Algebra.TensorProduct.lift (Algebra.ofId L _)
-    (Pi.algHom K _ fun ν : WithConv (B →ₐ[K] L) => (WithConv.ofConv ν : B →ₐ[K] L)) (fun _ _ => Commute.all _ _)
-
-theorem evGen_tmul (t : L) (b : B) (ν : WithConv (B →ₐ[K] L)) : evGen K L B (t ⊗ₜ[K] b) ν = t * (WithConv.ofConv ν) b := by
-  simp only [evGen, Algebra.TensorProduct.lift_tmul, Pi.mul_apply, Pi.algHom_apply]
-  rw [Algebra.ofId_apply, Pi.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
 
 variable {K L B}
 variable {S : Type*} [CommRing S] [Algebra K S] [Algebra S L] [IsScalarTower K S L]
@@ -243,41 +228,6 @@ noncomputable def liftPtEquiv : WithConv (B →ₐ[K] L) ≃ WithConv (S ⊗[K] 
 
 @[simp] theorem liftPtEquiv_apply (φ : WithConv (B →ₐ[K] L)) : liftPtEquiv (S := S) φ = liftPt (S := S) φ := rfl
 
-theorem finite_pts_baseChange [Finite (WithConv (B →ₐ[K] L))] : Finite (WithConv (S ⊗[K] B →ₐ[S] L)) :=
-  Finite.of_surjective _ liftPt_surjective
-
-theorem evGen_baseChange_apply (x : L ⊗[S] (S ⊗[K] B)) (φ : WithConv (B →ₐ[K] L)) :
-    evGen S L (S ⊗[K] B) x (liftPt (S := S) φ)
-      = evGen K L B (Algebra.TensorProduct.cancelBaseChange K S L L B x) φ := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero, Pi.zero_apply]
-  | tmul t y =>
-    induction y using TensorProduct.induction_on with
-    | zero => simp only [TensorProduct.tmul_zero, map_zero, Pi.zero_apply]
-    | tmul s b =>
-      rw [evGen_tmul, Algebra.TensorProduct.cancelBaseChange_tmul, evGen_tmul, Algebra.smul_def]
-      show t * liftPt (S := S) φ (s ⊗ₜ[K] b) = _
-      rw [liftPt_tmul]
-      ring
-    | add y₁ y₂ h₁ h₂ => simp only [TensorProduct.tmul_add, map_add, Pi.add_apply, h₁, h₂]
-  | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
-
-theorem evGen_baseChange_bijective (hev : Function.Bijective (evGen K L B)) :
-    Function.Bijective (evGen S L (S ⊗[K] B)) := by
-
-  let pre : (WithConv (B →ₐ[K] L) → L) ≃ (WithConv (S ⊗[K] B →ₐ[S] L) → L) :=
-    (liftPtEquiv (K := K) (L := L) (B := B) (S := S)).arrowCongr (Equiv.refl L)
-  have hfac : ⇑(evGen S L (S ⊗[K] B))
-      = pre ∘ evGen K L B ∘ Algebra.TensorProduct.cancelBaseChange K S L L B := by
-    funext x
-    funext ψ
-    obtain ⟨φ, rfl⟩ := liftPt_surjective (K := K) (L := L) (S := S) ψ
-    rw [evGen_baseChange_apply]
-    show _ = evGen K L B _ ((liftPtEquiv (S := S)).symm (liftPtEquiv (S := S) φ))
-    rw [Equiv.symm_apply_apply]
-  rw [hfac]
-  exact pre.bijective.comp (hev.comp (Algebra.TensorProduct.cancelBaseChange K S L L B).bijective)
-
 end EvGen
 
 section LiftPtMulEquiv
@@ -290,9 +240,6 @@ noncomputable def liftPtMulEquiv : WithConv (H →ₐ[R] L) ≃* WithConv (S ⊗
 
 @[simp] theorem liftPtMulEquiv_apply (φ : WithConv (H →ₐ[R] L)) :
     liftPtMulEquiv (S := S) φ = liftPt (S := S) φ := rfl
-
-theorem liftPtMulEquiv_symm_apply (ψ : WithConv (S ⊗[R] H →ₐ[S] L)) :
-    (liftPtMulEquiv (S := S)).symm ψ = (liftPtEquiv (S := S)).symm ψ := rfl
 
 end LiftPtMulEquiv
 
@@ -336,8 +283,6 @@ local notation "Gal" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
 
 variable (A : ValuationSubring ℚ̄)
 
-theorem algebraMap_O_apply (z : GaloisRep.inertiaRing A) : algebraMap (GaloisRep.inertiaRing A) ℚ̄ z = (z : ℚ̄) := rfl
-
 theorem algebraMap_O_injective : Function.Injective (algebraMap (GaloisRep.inertiaRing A) ℚ̄) := Subtype.val_injective
 
 theorem valuation_algebraMap_O_le_one (z : GaloisRep.inertiaRing A) : A.valuation (algebraMap (GaloisRep.inertiaRing A) ℚ̄ z) ≤ 1 :=
@@ -352,27 +297,10 @@ noncomputable def rhoI (σ : A.inertiaSubgroupIn ℚ) : ℚ̄ ≃ₐ[GaloisRep.i
 
 @[simp] theorem rhoI_apply (σ : A.inertiaSubgroupIn ℚ) (x : ℚ̄) : rhoI A σ x = (σ : Gal) x := rfl
 
-theorem hfix_I (c : ℚ̄) (hc : ∀ σ : A.inertiaSubgroupIn ℚ, rhoI A σ c = c) :
-    c ∈ Set.range (algebraMap (GaloisRep.inertiaField A) ℚ̄) :=
-  ⟨⟨c, GaloisRep.mem_inertiaField_iff.mpr fun σ hσ => hc ⟨σ, hσ⟩⟩, rfl⟩
-
 noncomputable def galO {σ : Gal} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) : ℚ̄ →ₐ[GaloisRep.inertiaRing A] ℚ̄ :=
   { (σ : ℚ̄ →+* ℚ̄) with commutes' := fun z => GaloisRep.InertiaRing.coe_fixed A z σ hσ }
 
 @[simp] theorem galO_apply {σ : Gal} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) (x : ℚ̄) : galO A hσ x = σ x := rfl
-
-theorem galF_hn {σ : Gal} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) {N n : ℕ}
-    (hn : ∀ ζ : ℚ̄, ζ ^ N = 1 → σ ζ = ζ ^ n) : ∀ ζ : ℚ̄, ζ ^ N = 1 → galF A hσ ζ = ζ ^ n := hn
-
-theorem galF_fix_iff {σ : Gal} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) {X : Type*} (f : X → ℚ̄) :
-    (∀ x, galF A hσ (f x) = f x) ↔ ∀ x, σ (f x) = f x := Iff.rfl
-
-theorem galF_comp_iff {σ : Gal} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) {X : Type*} (f g : X → ℚ̄) :
-    (∀ x, g x = galF A hσ (f x)) ↔ ∀ x, g x = σ (f x) := Iff.rfl
-
-theorem galF_restrictScalars {σ : Gal} (hσ : σ ∈ A.inertiaSubgroupIn ℚ) :
-    ((galF A hσ : ℚ̄ →ₐ[GaloisRep.inertiaField A] ℚ̄).restrictScalars (GaloisRep.inertiaRing A)) = galO A hσ :=
-  AlgHom.ext fun _ => rfl
 
 variable (q : ℕ) [Fact q.Prime]
 
@@ -408,20 +336,6 @@ theorem ratCast_mem_of_coprime (hA : ((q : ℕ) : ℚ̄) ∈ A.nonunits) {r : �
       map_mul' := fun a b => Subtype.ext (by simp only [GaloisRep.InertiaRing.coe_mkO, Subring.coe_mul]; push_cast; try rfl)
       map_zero' := Subtype.ext (by simp only [GaloisRep.InertiaRing.coe_mkO, Subring.coe_zero]; push_cast; try rfl)
       map_add' := fun a b => Subtype.ext (by simp only [GaloisRep.InertiaRing.coe_mkO, Subring.coe_add]; push_cast; try rfl) }
-
-theorem algebraMap_RO_coe (hA : ((q : ℕ) : ℚ̄) ∈ A.nonunits) (r : GaloisRep.ratLocalizedAt q) :
-    letI := algebraRO A q hA
-    ((algebraMap (GaloisRep.ratLocalizedAt q) (GaloisRep.inertiaRing A) r : GaloisRep.inertiaRing A) : ℚ̄) = ((r : ℚ) : ℚ̄) := rfl
-
-theorem towerROQbar (hA : ((q : ℕ) : ℚ̄) ∈ A.nonunits) :
-    letI := algebraRO A q hA
-    IsScalarTower (GaloisRep.ratLocalizedAt q) (GaloisRep.inertiaRing A) ℚ̄ := by
-  letI := algebraRO A q hA
-  refine IsScalarTower.of_algebraMap_eq fun r => ?_
-  rw [algebraMap_O_apply, algebraMap_RO_coe]
-  show algebraMap (GaloisRep.ratLocalizedAt q) ℚ̄ r = ((r : ℚ) : ℚ̄)
-  rw [IsScalarTower.algebraMap_apply (GaloisRep.ratLocalizedAt q) ℚ ℚ̄, eq_ratCast]
-  rfl
 
 end Dec
 

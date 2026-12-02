@@ -102,27 +102,6 @@ theorem mul_mem_primeHeckeSet_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, 
       rw [mul_smul_comm, Units.val_mul, ← mul_assoc, Units.inv_mul, one_mul]
     rw [this]; exact box_mul_mem hΛ huib hmem
 
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer' {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    h * u ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ h1 hub
-  · rw [mul_inv_rev, Units.val_mul, ← mul_smul_comm]
-    exact box_mul_mem hΛ huib h2
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (u : ℍ𝔸) * (((h * u)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
-    rw [this]; exact box_mul_mem hΛ hub hmem
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((ℓ : ℚ)⁻¹ • ((h * u : (ℍ𝔸)ˣ) : ℍ𝔸)) * ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [smul_mul_assoc, Units.val_mul, mul_assoc, Units.mul_inv, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem huib
-
 theorem box_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') :
     Submodule.finiteAdeleBox Λ ≤ Submodule.finiteAdeleBox Λ' := by
   unfold Submodule.finiteAdeleBox
@@ -147,12 +126,6 @@ theorem stabilizer_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlg
   intro u hu
   exact mem_stabilizer_of_coe_mem_of_coe_inv_mem hR (box_mono h (coe_mem_box_of_mem_stabilizer hS hu))
     (box_mono h (coe_inv_mem_box_of_mem_stabilizer hS hu))
-
-theorem mem_stabilizer_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (u : (ℍ𝔸)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ ↔
-      (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ ∧ ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
-  ⟨fun hu => ⟨coe_mem_box_of_mem_stabilizer hΛ hu, coe_inv_mem_box_of_mem_stabilizer hΛ hu⟩,
-   fun h => mem_stabilizer_of_coe_mem_of_coe_inv_mem hΛ h.1 h.2⟩
 
 end HeckeLocal
 
@@ -232,27 +205,6 @@ theorem sum_ite_heckeIncidence_card
   simp_rw [ite_mul, one_mul, zero_mul]
   rw [← Finset.sum_filter]
   rw [Finset.sum_subtype (Finset.univ.filter fun y => β y = v) (p := fun y => β y = v) (by simp)]
-
-theorem card_incB_of_forall (U : Subgroup (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
-    (S : Set (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
-    {V : Type} [DecidableEq V] (β : ClassSet U → V)
-    (x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (v₀ v : V)
-    (hβ : ∀ h ∈ S, β (ClassSet.mk U (x * h)) = v₀) :
-    (Nat.card (IncB U S β x v) : ℤ) = (if v₀ = v then (1 : ℤ) else 0) * (Set.ncard (cosetSet U S) : ℤ) := by
-  by_cases hv : v₀ = v
-  · subst hv
-    rw [if_pos rfl, one_mul, ← Nat.card_coe_set_eq]
-    congr 1
-    exact Nat.card_congr
-      { toFun := fun c => ⟨c.1, by obtain ⟨h, hh, hc, -⟩ := c.2; exact ⟨h, hh, hc⟩⟩
-        invFun := fun c => ⟨c.1, by obtain ⟨h, hh, hc⟩ := c.2; exact ⟨h, hh, hc, hβ h hh⟩⟩
-        left_inv := fun c => rfl
-        right_inv := fun c => rfl }
-  · rw [if_neg hv, zero_mul]
-    have : IsEmpty (IncB U S β x v) := ⟨fun c => by
-      obtain ⟨h, hh, hc, hv'⟩ := c.2
-      exact hv ((hβ h hh).symm.trans hv')⟩
-    simp
 
 end RelBKit
 

@@ -24,10 +24,6 @@ theorem castPt_eq_iff_heq {W₁ W₂ : WeierstrassCurve R} (e : W₁ = W₂) (P 
     (P₂ : W₂.toAffine.Point) : castPt e P = P₂ ↔ HEq P P₂ := by
   subst e; exact Iff.rfl.trans heq_iff_eq.symm
 
-theorem heq_castPt {W₁ W₂ : WeierstrassCurve R} (e : W₁ = W₂) (P : W₁.toAffine.Point) :
-    HEq (castPt e P) P := by
-  subst e; rfl
-
 theorem coordsOrZero_castPt {W₁ W₂ : WeierstrassCurve R} (e : W₁ = W₂) (P : W₁.toAffine.Point) :
     (castPt e P).coordsOrZero = P.coordsOrZero := by
   subst e; rfl

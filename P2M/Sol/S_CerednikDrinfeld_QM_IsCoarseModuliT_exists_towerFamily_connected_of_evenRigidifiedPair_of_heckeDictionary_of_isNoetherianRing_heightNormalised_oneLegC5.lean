@@ -70,13 +70,6 @@ theorem img_mul (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
     img hg (L'.mul t' P Q) = L.mul _ (img hg P) (img hg Q) :=
   Subtype.ext (hg_mul t' P Q)
 
-theorem img_pushPt (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (e : A ⟶ A) (he : e ≫ f = f) (e' : A' ⟶ A') (he' : e' ≫ f' = f') (hcomm : e' ≫ g = g ≫ e)
-    {T : Scheme.{0}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' f') :
-    img hg (pushPt e' he' P) = pushPt e he (img hg P) := by
-  apply Subtype.ext
-  simp only [img_coe, pushPt, mapPt_coe, Category.assoc, hcomm]
-
 theorem img_pow (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
     (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
     (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),

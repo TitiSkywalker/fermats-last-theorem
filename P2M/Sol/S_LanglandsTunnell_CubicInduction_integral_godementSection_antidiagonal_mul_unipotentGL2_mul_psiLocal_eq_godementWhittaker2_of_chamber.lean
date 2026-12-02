@@ -110,10 +110,6 @@ theorem norm_eq_qR_zpow (y : F) (j : ℤ) (hy : Valued.v y = WithZero.exp (-j)) 
   unfold qR
   congr 1
 
-theorem norm_eq_one_of_v (u : F) (hu : Valued.v u = 1) : ‖u‖ = 1 := by
-  have := norm_eq_qR_zpow p u 0 (by rw [hu, neg_zero, WithZero.exp_zero])
-  rw [this, neg_zero, zpow_zero]
-
 def shell (n : ℤ) : Set Fˣ := {y : Fˣ | Valued.v (y : F) = WithZero.exp (-(n))}
 
 theorem measurableSet_shell (n : ℤ) : MeasurableSet (shell p n) :=
@@ -231,9 +227,6 @@ theorem det_weyl_unip (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (y : F)
   rw [map_mul, map_mul, det_weyl p w₀ hw₀, det_unipotentGL2' p y, mul_one]
 
 def invBound (g : G) : ℝ := ∑ i : Fin 2, ∑ j : Fin 2, ‖((g⁻¹ : G) : Mat) i j‖
-
-theorem invBound_nonneg (g : G) : 0 ≤ invBound p g :=
-  Finset.sum_nonneg fun _ _ => Finset.sum_nonneg fun _ _ => norm_nonneg _
 
 theorem norm_entry_le_invBound (g : G) (i j : Fin 2) : ‖((g⁻¹ : G) : Mat) i j‖ ≤ invBound p g := by
   have h1 : ‖((g⁻¹ : G) : Mat) i j‖ ≤ ∑ j' : Fin 2, ‖((g⁻¹ : G) : Mat) i j'‖ :=

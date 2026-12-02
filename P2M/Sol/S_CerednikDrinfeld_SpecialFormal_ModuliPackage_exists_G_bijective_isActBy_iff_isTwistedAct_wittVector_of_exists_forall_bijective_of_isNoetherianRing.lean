@@ -52,15 +52,6 @@ theorem comp_frobTwist_one (Fr : WittVector r k ≃ₐ[ℤ_[r]] WittVector r k)
   simp only [RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, frobTwist, zpow_one, AlgHom.coe_comp,
     AlgEquiv.coe_algHom, hFr]
 
-theorem frobTwist_one_toRingHom (Fr : WittVector r k ≃ₐ[ℤ_[r]] WittVector r k)
-    (hFr : ∀ x : WittVector r k, Fr x = WittVector.frobenius x)
-    {B : Type} [CommRing B] [Algebra ℤ_[r] B] (ψ : WittVector r k →ₐ[ℤ_[r]] B) :
-    ((frobTwist (WittVector r k) Fr 1 ψ : WittVector r k →ₐ[ℤ_[r]] B) : WittVector r k →+* B) =
-      (ψ : WittVector r k →+* B).comp (WittVector.frobenius : WittVector r k →+* WittVector r k) := by
-  have h := comp_frobTwist_one Fr hFr ψ (RingHom.id B)
-  rw [RingHom.id_comp, RingHom.id_comp] at h
-  exact h.symm
-
 theorem sep_away (M : ModuliPackage.{0, 0} r (WittVector r k)) (hM : M.IsZariskiSheaf)
     {B : Type} [CommRing B] (ψ : WittVector r k →+* B) (hB : IsNilpotent ((r : ℕ) : B))
     {n : ℕ} (f : Fin n → B) (hf : Ideal.span (Set.range f) = ⊤)
@@ -411,19 +402,6 @@ theorem isPullback_iff_of_coe_eq_smul {c : K} (hc : c ≠ 0) (g₁ g₂ : Matrix
     rw [h, Units.val_mul, scalarGL_coe, Units.val_mk0, Matrix.smul_mul, Matrix.one_mul]
   rw [hg, isPullback_scalarGL_mul_iff]
 
-theorem isPullback_inv_iff_of_coe_eq_smul {c : K} (hc : c ≠ 0) (g₁ g₂ : Matrix.GeneralLinearGroup (Fin 2) K)
-    (h : (g₁ : Matrix (Fin 2) (Fin 2) K) = c • (g₂ : Matrix (Fin 2) (Fin 2) K))
-    (d d' : DeligneDatum (K := K) π B) :
-    DeligneDatum.IsPullback (K := K) (π := π) B g₁⁻¹ d d' ↔ DeligneDatum.IsPullback (K := K) (π := π) B g₂⁻¹ d d' := by
-  refine isPullback_iff_of_coe_eq_smul π B (inv_ne_zero hc) g₁⁻¹ g₂⁻¹ ?_ d d'
-  have hg : g₁ = scalarGL (Units.mk0 c hc) * g₂ := by
-    apply Units.ext
-    rw [h, Units.val_mul, scalarGL_coe, Units.val_mk0, Matrix.smul_mul, Matrix.one_mul]
-  have hinv : (scalarGL (Units.mk0 c hc))⁻¹ = scalarGL (Units.mk0 c hc)⁻¹ :=
-    inv_eq_of_mul_eq_one_right (by rw [← scalarGL_mul, mul_inv_cancel, scalarGL_one])
-  rw [hg, _root_.mul_inv_rev, hinv, ← scalarGL_mul_comm, Units.val_mul, scalarGL_coe, Matrix.smul_mul, Matrix.one_mul,
-    Units.val_inv_eq_inv_val, Units.val_mk0]
-
 end Scalars
 
 section GLclause
@@ -681,84 +659,6 @@ theorem GL_bwd
     _ = θ L ((algebraMap B L).comp (x'.ψ : WittVector r k →+* B)) hL
           (M.map (ψ' := (algebraMap B L).comp (x'.ψ : WittVector r k →+* B)) x'.nilp hL (algebraMap B L) rfl x'.pt) :=
           (theta_map M θ hnat _ x'.nilp _ hL x'.pt).symm
-
-theorem frobSeries_zero (L : Type) [CommRing L] : Rigidified.frobSeries (p := r) L 0 = Series.id L := by
-  funext i
-  simp only [Rigidified.frobSeries, pow_zero, pow_one, Series.id]
-
-theorem frPow_natCast_sub_zero (hFr : ∀ x : WittVector r k, Fr x = WittVector.frobenius x) (m' : ℕ) :
-    frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)) = (WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m' := by
-  have h : ((m' : ℤ) - 2 * (0 : ℕ)) = (m' : ℤ) := by simp
-  rw [frPow, h, zpow_natCast]
-  refine RingHom.ext fun x => ?_
-  show (Fr ^ m') x = (WittVector.frobenius ^ m') x
-  clear h
-  induction m' generalizing x with
-  | zero => simp
-  | succ n ih => rw [pow_succ, pow_succ, AlgEquiv.mul_apply, RingHom.coe_mul, Function.comp_apply, hFr, ih]
-
-theorem isTranslate_zero_iff {L : Type} [CommRing L] (ε : Series (WittVector r k ⧸ pIdeal r (WittVector r k))) (m' : ℕ)
-    (ψ : WittVector r k →+* L) (t t' : Rigidified r Φ L) :
-    Rigidified.IsTranslate ε 0 m' ψ t t' ↔
-      t'.X = t.X ∧
-        ∃ c : ℕ,
-          (t.Xbar.act ((r : Zp2 r) ^ (c + t.n))).comp
-              (t'.ρ.comp fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) (L ⧸ pIdeal r L)) ^ (r ^ m')) =
-            (t.Xbar.act ((r : Zp2 r) ^ (c + t'.n))).comp (t.ρ.comp (Series.map (residueMap ψ) ε)) := by
-  simp only [Rigidified.IsTranslate, Nat.add_zero, Nat.mul_zero, frobSeries_zero, Series.comp_id]
-  exact Iff.rfl
-
-theorem hLocFwd_zero (hFr : ∀ x : WittVector r k, Fr x = WittVector.frobenius x)
-    (hGLeq : ∀ (B : Type) [CommRing B] [IsNoetherianRing B] [Algebra ℤ_[r] B] (ψ : WittVector r k →+* B) (hB : IsNilpotent (r : B))
-        (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ),
-        FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m')) →
-        ∀ (g : Matrix.GeneralLinearGroup (Fin 2) ℚ_[r]), (g : Matrix (Fin 2) (Fin 2) ℚ_[r]) = E e →
-        ∀ (t t' : Rigidified r Φ B), t.IsAdmissible ι ψ →
-          t'.IsAdmissible ι (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) →
-          t'.X = t.X →
-          (∃ c : ℕ,
-              (t.Xbar.act ((r : Zp2 r) ^ (c + t.n))).comp
-                  (t'.ρ.comp fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) (B ⧸ pIdeal r B)) ^ (r ^ m')) =
-                (t.Xbar.act ((r : Zp2 r) ^ (c + t'.n))).comp
-                  (t.ρ.comp (Series.map (residueMap ψ) (e : MvFormalGroup.End Φ.F).toPowerSeries))) →
-          DeligneDatum.IsPullback (K := ℚ_[r]) (π := (r : ℤ_[r])) B g (θ B ψ hB (η B ψ hB t))
-            (θ B (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) hB
-              (η B (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) hB t')))
-    (L : Type) [CommRing L] [IsNoetherianRing L] [Algebra ℤ_[r] L] (ψ : WittVector r k →+* L) (hL : IsNilpotent (r : L))
-    (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ)
-    (hker : FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m')))
-    (g₀ : Matrix.GeneralLinearGroup (Fin 2) ℚ_[r]) (hg₀ : (g₀ : Matrix (Fin 2) (Fin 2) ℚ_[r]) = E e)
-    (t t' : Rigidified r Φ L) (ht : t.IsAdmissible ι ψ) (ht' : t'.IsAdmissible ι (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))))
-    (hrel : Rigidified.IsTranslate (e : MvFormalGroup.End Φ.F).toPowerSeries 0 m' ψ t t') :
-    DeligneDatum.IsPullback (K := ℚ_[r]) (π := (r : ℤ_[r])) L g₀ (θ L ψ hL (η L ψ hL t))
-      (θ L (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))) hL (η L (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))) hL t')) := by
-  have hleg : ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ))) =
-      ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m') := by rw [frPow_natCast_sub_zero Fr hFr]
-  obtain ⟨hX, hc⟩ := (isTranslate_zero_iff Φ _ m' ψ t t').1 hrel
-  rw [theta_eta_congr M θ η hleg hL t']
-  exact hGLeq L ψ hL e m' hker g₀ hg₀ t t' ht ((isAdmissible_congr ι hleg t').1 ht') hX hc
-
-theorem hEx_zero (hFr : ∀ x : WittVector r k, Fr x = WittVector.frobenius x)
-    (hGLdef : ∀ (B : Type) [CommRing B] [IsNoetherianRing B] (ψ : WittVector r k →+* B) (t : Rigidified r Φ B), t.IsAdmissible ι ψ →
-        ∀ (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ),
-          FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m')) →
-          ∃ t' : Rigidified r Φ B,
-            t'.IsAdmissible ι (ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m')) ∧
-            t'.X = t.X ∧
-            ∃ c : ℕ,
-              (t.Xbar.act ((r : Zp2 r) ^ (c + t.n))).comp
-                  (t'.ρ.comp fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) (B ⧸ pIdeal r B)) ^ (r ^ m')) =
-                (t.Xbar.act ((r : Zp2 r) ^ (c + t'.n))).comp
-                  (t.ρ.comp (Series.map (residueMap ψ) (e : MvFormalGroup.End Φ.F).toPowerSeries)))
-    (L : Type) [CommRing L] [IsNoetherianRing L] (ψ : WittVector r k →+* L) (t : Rigidified r Φ L) (ht : t.IsAdmissible ι ψ)
-    (e : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd})) (m' : ℕ)
-    (hker : FormalODModule.HasKernelOfDegree (e : MvFormalGroup.End Φ.F).toPowerSeries (r ^ (2 * m'))) :
-    ∃ t' : Rigidified r Φ L, t'.IsAdmissible ι (ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ)))) ∧
-      Rigidified.IsTranslate (e : MvFormalGroup.End Φ.F).toPowerSeries 0 m' ψ t t' := by
-  have hleg : ψ.comp (frPow Fr ((m' : ℤ) - 2 * (0 : ℕ))) =
-      ψ.comp ((WittVector.frobenius : WittVector r k →+* WittVector r k) ^ m') := by rw [frPow_natCast_sub_zero Fr hFr]
-  obtain ⟨t', ht', hX, hc⟩ := hGLdef L ψ t ht e m' hker
-  exact ⟨t', (isAdmissible_congr ι hleg t').2 ht', (isTranslate_zero_iff Φ _ m' ψ t t').2 ⟨hX, hc⟩⟩
 
 end GLclause
 

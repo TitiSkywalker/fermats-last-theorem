@@ -52,10 +52,6 @@ theorem emb_eq (K : Type) [Field K] [NumberField K] (u : K) :
   rw [NumberField.InfiniteAdeleRing.mixedEmbedding_eq_algebraMap_comp, AdelicLevel.adeleArch_apply]
   rfl
 
-theorem snd_unitsMap_apply (K : Type) [Field K] [NumberField K] (u : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
-    (((Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u : (AdeleRing (𝓞 K) K)ˣ) :
-      AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) v = ((u : K) : v.adicCompletion K) := rfl
-
 theorem finsum_mem_ite {α M : Type*} [AddCommMonoid M] (s : Set α) (p : α → Prop) [DecidablePred p] (f : α → M) :
     ∑ᶠ a ∈ s, (if p a then f a else 0) = ∑ᶠ a ∈ s ∩ {a | p a}, f a := by
   rw [finsum_mem_def, finsum_mem_def]

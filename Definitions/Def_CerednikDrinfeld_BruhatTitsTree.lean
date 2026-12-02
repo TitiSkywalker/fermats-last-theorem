@@ -52,12 +52,6 @@ theorem scalar_smul_vertex (c : Kˣ) (v : Vertex R K) : Matrix.GeneralLinearGrou
   rw [scalar_eq_scalarGL]
   exact isFixedVertex_scalarGL c v
 
-theorem scalar_mem_ker_vertPermHom (c : Kˣ) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) c ∈ (vertPermHom R K).ker := by
-  rw [MonoidHom.mem_ker]
-  ext x
-  simp [scalar_smul_vertex]
-
 instance instMulActionPGLVertex : MulAction (Matrix.ProjGenLinGroup (Fin 2) K) (Vertex R K) :=
   Matrix.ProjGenLinGroup.mulActionOfGL fun c v => scalar_smul_vertex c v
 

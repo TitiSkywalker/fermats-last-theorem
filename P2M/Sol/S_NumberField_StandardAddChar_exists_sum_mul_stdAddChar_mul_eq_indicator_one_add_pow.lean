@@ -26,8 +26,6 @@ variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 def ι (r : 𝓞 K) : v.adicCompletion K := algebraMap K (v.adicCompletion K) (algebraMap (𝓞 K) K r)
 
 theorem ι_add (r s : 𝓞 K) : ι K v (r + s) = ι K v r + ι K v s := by simp [ι]
-theorem ι_sub (r s : 𝓞 K) : ι K v (r - s) = ι K v r - ι K v s := by simp [ι]
-
 theorem valued_ι (r : 𝓞 K) : Valued.v (ι K v r) = v.intValuation r := by
   rw [ι, show algebraMap K (v.adicCompletion K) (algebraMap (𝓞 K) K r) =
       ((algebraMap (𝓞 K) K r : K) : v.adicCompletion K) from rfl,

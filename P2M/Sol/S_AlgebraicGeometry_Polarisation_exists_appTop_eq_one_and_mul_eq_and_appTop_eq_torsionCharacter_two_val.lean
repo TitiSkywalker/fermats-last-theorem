@@ -31,15 +31,6 @@ theorem inv_coe_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S
     (L.inv t₁ P₁).1 = (L.inv t₂ P₂).1 := by
   subst ht; rw [Subtype.ext hP]
 
-theorem one_coe_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (ht : t₁ = t₂) :
-    (L.one t₁).1 = (L.one t₂).1 := by
-  subst ht; rfl
-
-theorem nsmul_coe_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (ht : t₁ = t₂) (n : ℕ)
-    {P₁ : SchemeHomOver t₁ f} {P₂ : SchemeHomOver t₂ f} (hP : P₁.1 = P₂.1) :
-    (L.nsmul t₁ n P₁).1 = (L.nsmul t₂ n P₂).1 := by
-  subst ht; rw [Subtype.ext hP]
-
 theorem inv_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
@@ -63,11 +54,6 @@ theorem one_coe {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
   rw [GoodReductionJacobian.schemeHomOverComp_coe] at h
   exact h.symm
 
-theorem inv_mul_mul_cancel {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (a x : SchemeHomOver t f) :
-    L.mul t (L.inv t a) (L.mul t a x) = x := by
-  letI := L.pointGroup t
-  exact inv_mul_cancel_left a x
-
 theorem diff_sq_eq_one (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
     (a b : SchemeHomOver t f) (h : L.nsmul t 2 a = L.nsmul t 2 b) :
     L.nsmul t 2 (L.mul t (L.inv t a) b) = L.one t := by
@@ -83,12 +69,6 @@ theorem diff_mul_diff {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
     L.mul t (L.mul t (L.inv t a₁) a₂) (L.mul t (L.inv t a₂) b₂) = L.mul t (L.inv t a₁) b₂ := by
   letI := L.pointGroup t
   change (a₁⁻¹ * a₂) * (a₂⁻¹ * b₂) = a₁⁻¹ * b₂
-  group
-
-theorem inv_one_mul_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
-    L.mul t (L.inv t (L.one t)) (L.one t) = L.one t := by
-  letI := L.pointGroup t
-  change (1 : SchemeHomOver t f)⁻¹ * 1 = 1
   group
 
 end UnitOnSquare
@@ -188,12 +168,6 @@ def toK {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (y : SchemeHomOver 
 
 @[scoped simp] theorem toK_str {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (y : SchemeHomOver t (baseChangeStr ι f))
     (hy : (L.baseChange ι).IsTorsionPoint t 2 y) : toK L ι y hy ≫ kstr L ι = t := pullback.lift_snd _ _ _
-
-theorem isAffine_K2 (h : IsAffineHom (L.schemeNsmul 2)) : IsAffine (K2 L ι) := by
-  have h2 : IsAffineHom ((L.baseChange ι).schemeNsmul 2) :=
-    (isPullback_schemeNsmul_baseChange_and_of_isStableUnderBaseChange ι L 2).2 _ inferInstance h
-  haveI : IsAffineHom (kstr L ι) := MorphismProperty.pullback_snd _ _ h2
-  exact isAffine_of_isAffineHom (kstr L ι)
 
 variable (χ : L.TorsionCharacter 2 ι) [IsAffine (K2 L ι)]
 

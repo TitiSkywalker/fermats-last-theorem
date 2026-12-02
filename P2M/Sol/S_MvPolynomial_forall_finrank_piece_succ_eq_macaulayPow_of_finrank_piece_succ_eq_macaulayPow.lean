@@ -69,13 +69,6 @@ theorem rem_lt (d a : ℕ) : rem d a < (top d a).choose d := by
   rw [Nat.choose_succ_succ'] at h
   unfold rem; have := choose_top_le d a; omega
 
-theorem top_zero_left (a : ℕ) : top 0 a = a := by
-  apply le_antisymm
-  · have := choose_top_le 0 a; simpa using this
-  · exact le_top_of_choose_le 0 a a (by simp)
-
-theorem rem_zero_left (a : ℕ) : rem 0 a = 0 := by simp [rem, top_zero_left]
-
 theorem top_zero_right (d : ℕ) : top d 0 = d := by
   apply le_antisymm
   · by_contra h
@@ -143,11 +136,6 @@ theorem mem_MonW (w e : ℕ) (m : Fin (n + 1) →₀ ℕ) :
     m ∈ MonW n w e ↔ m.degree = e ∧ ∀ i : Fin (n + 1), w ≤ (i : ℕ) → m i = 0 := by
   simp [MonW]
 
-theorem MonW_mono {w w' : ℕ} (h : w ≤ w') (e : ℕ) : MonW n w e ⊆ MonW n w' e := by
-  intro m hm
-  rw [mem_MonW] at hm ⊢
-  exact ⟨hm.1, fun i hi => hm.2 i (h.trans hi)⟩
-
 theorem MonW_of_le {w : ℕ} (h : n + 1 ≤ w) (e : ℕ) : MonW n w e = Mon n e := by
   ext m
   simp only [mem_MonW, mem_Mon, and_iff_left_iff_imp]
@@ -181,20 +169,10 @@ theorem card_shift {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ
 @[scoped simp] theorem shift_empty (j : ℕ) : shift n j (∅ : Finset (Fin (n + 1) →₀ ℕ)) = ∅ := by
   unfold shift; split_ifs <;> simp
 
-theorem shift_mono (j : ℕ) {B B' : Finset (Fin (n + 1) →₀ ℕ)} (hB : B ⊆ B') :
-    shift n j B ⊆ shift n j B' := by
-  unfold shift; split_ifs
-  · exact Finset.map_subset_map.mpr hB
-  · exact Finset.Subset.refl _
-
 theorem sub_var_add_var {j : ℕ} (h : j < n + 1) (u : Fin (n + 1) →₀ ℕ) (hu : 1 ≤ u ⟨j, h⟩) :
     u - var n j h + var n j h = u := by
   unfold var
   exact Finsupp.sub_add_single_one_cancel (by omega)
-
-theorem add_var_sub_var {j : ℕ} (h : j < n + 1) (b : Fin (n + 1) →₀ ℕ) :
-    b + var n j h - var n j h = b := by
-  simp
 
 theorem mem_shift_iff {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ))
     (u : Fin (n + 1) →₀ ℕ) :

@@ -48,13 +48,6 @@ lemma torsionByEquiv_smul (e : (E₁⁄K).Point ≃+ (E₂⁄K).Point)
     torsionByEquiv e n (σ • x) = σ • torsionByEquiv e n x :=
   Subtype.ext (he σ x)
 
-theorem exists_linearEquiv_torsionBy_of_addEquiv_dev (e : (E₁⁄K).Point ≃+ (E₂⁄K).Point)
-    (he : ∀ (σ : K ≃ₐ[F] K) (P : (E₁⁄K).Point), e (σ • P) = σ • e P) (n : ℕ) :
-    ∃ φ : Submodule.torsionBy ℤ (E₁⁄K).Point n ≃ₗ[ZMod n] Submodule.torsionBy ℤ (E₂⁄K).Point n,
-      (∀ x : Submodule.torsionBy ℤ (E₁⁄K).Point n, (φ x : (E₂⁄K).Point) = e x) ∧
-      ∀ (σ : K ≃ₐ[F] K) (x : Submodule.torsionBy ℤ (E₁⁄K).Point n), φ (σ • x) = σ • φ x :=
-  ⟨torsionByEquiv e n, coe_torsionByEquiv e n, torsionByEquiv_smul e he n⟩
-
 end Affine.Point
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_Point_exists_linearEquiv_torsionBy_of_addEquiv.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_Affine_Point_exists_linearEquiv_torsionBy_of_addEquiv.WeierstrassCurve.Affine.Point"
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_Point_exists_linearEquiv_torsionBy_of_addEquiv.WeierstrassCurve.Affine"

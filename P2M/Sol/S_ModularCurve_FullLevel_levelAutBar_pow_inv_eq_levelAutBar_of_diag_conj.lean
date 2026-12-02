@@ -45,9 +45,6 @@ theorem conjElem_mul (γ δ : SL(2, ℤ)) : conjElem q (γ * δ) = conjElem q γ
 theorem conjElem_one : conjElem q 1 = 1 := by
   simp only [conjElem_eq, map_one]; group
 
-theorem conjElem_inv (γ : SL(2, ℤ)) : conjElem q γ⁻¹ = (conjElem q γ)⁻¹ := by
-  simp only [conjElem_eq, map_inv]; group
-
 theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
   ext
   simp
@@ -270,11 +267,6 @@ def sl {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ
     ModularForm (Γ q M') k :=
   restrictForm (le_conj hqM' hγ) (ModularForm.translate f (conjElem q γ))
 
-omit hqM' in
-theorem σ_conjElem_apply (γ : SL(2, ℤ)) (z : ℂ) : UpperHalfPlane.σ (conjElem q γ) z = z := by
-  rw [UpperHalfPlane.σ, if_pos (by rw [det_conjElem_val]; exact one_pos)]
-  rfl
-
 @[scoped simp]
 theorem coe_sl {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ q M') k) :
     ⇑(sl hqM' γ hγ f) = ⇑f ∣[k] conjElem q γ := rfl
@@ -283,19 +275,6 @@ theorem sl_mul_apply {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M'
     (f : ModularForm (Γ q M') k₁) (g : ModularForm (Γ q M') k₂) :
     ⇑(sl hqM' γ hγ (f.mul g)) = ⇑(sl hqM' γ hγ f) * ⇑(sl hqM' γ hγ g) := by
   simp only [coe_sl, ModularForm.coe_mul, ModularForm.mul_slash, det_conjElem_val, abs_one, one_smul]
-
-theorem sl_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f g : ModularForm (Γ q M') k) :
-    sl hqM' γ hγ (f + g) = sl hqM' γ hγ f + sl hqM' γ hγ g := by
-  ext τ
-  simp only [coe_sl, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply, ModularForm.add_apply]
-
-theorem sl_smul {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) (f : ModularForm (Γ q M') k) :
-    ⇑(sl hqM' γ hγ (c • f)) = c • ⇑(sl hqM' γ hγ f) := by
-  simp only [coe_sl, ModularForm.IsGLPos.coe_smul, ModularForm.smul_slash, σ_conjElem_apply]
-
-theorem sl_neg {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ q M') k) :
-    ⇑(sl hqM' γ hγ (-f)) = -⇑(sl hqM' γ hγ f) := by
-  simp only [coe_sl, ModularForm.coe_neg, SlashAction.neg_slash]
 
 theorem sl_sl {k : ℤ} (γ δ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (hδ : δ ∈ Gamma0 M')
     (f : ModularForm (Γ q M') k) :
@@ -323,16 +302,6 @@ theorem sl_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') {f : Mod
   ext τ
   simp [coe_sl]
 
-theorem sl_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') : sl hqM' γ hγ (0 : ModularForm (Γ q M') k) = 0 := by
-  ext τ; simp [coe_sl]
-
-theorem sl_const (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) :
-    sl hqM' γ hγ (ModularForm.const c : ModularForm (Γ q M') 0) = ModularForm.const c := by
-  ext τ
-  simp only [coe_sl, ModularForm.slash_def, ModularForm.coe_const, Function.const_apply, σ_conjElem_apply,
-    det_conjElem_val, ModularForm.const_apply]
-  simp
-
 end Slash
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_levelAutBar_pow_inv_eq_levelAutBar_of_diag_conj.W1GLB"
 
@@ -352,27 +321,11 @@ theorem qC_smul {k : ℤ} (c : ℂ) (f : ModularForm (Γ q M') k) : qC (c • �
   rw [qC, qC, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods c f,
     ← HahnSeries.ofPowerSeries_C, ← map_mul, PowerSeries.smul_eq_C_mul]
 
-theorem qC_neg {k : ℤ} (f : ModularForm (Γ q M') k) : qC (-⇑f) = -qC f := by
-  rw [qC, qC, ModularForm.qExpansion_neg one_pos one_mem_strictPeriods f, map_neg]
-
 theorem qC_eq_zero_iff {k : ℤ} (f : ModularForm (Γ q M') k) : qC f = 0 ↔ f = 0 := by
   rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods f]
   exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
 
 theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by rw [qC, qExpansion_zero, map_zero]
-
-theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by rw [qC, qExpansion_one, map_one]
-
-omit [Fact q.Prime] in
-theorem coe_const_eq_smul_one (c : ℂ) :
-    ((ModularForm.const c : ModularForm (Γ q M') 0) : ℍ → ℂ) =
-      c • ((1 : ModularForm (Γ q M') 0) : ℍ → ℂ) := by
-  funext z
-  rw [Pi.smul_apply, ModularForm.const_apply, ModularForm.one_coe_eq_one, Pi.one_apply, smul_eq_mul,
-    mul_one]
-
-theorem qC_const (c : ℂ) : qC ((ModularForm.const c : ModularForm (Γ q M') 0) : ℍ → ℂ) = HahnSeries.C c := by
-  rw [coe_const_eq_smul_one, qC_smul, ModularForm.one_coe_eq_one, qC_one, mul_one]
 
 theorem qC_sum_smul {k : ℤ} (s : Finset ℕ) (c : ℕ → ℂ) (h : ℕ → ModularForm (Γ q M') k) :
     qC (∑ j ∈ s, c j • (⇑(h j) : ℍ → ℂ)) = ∑ j ∈ s, HahnSeries.C (c j) * qC (h j) := by
@@ -388,35 +341,8 @@ theorem qC_sum_smul {k : ℤ} (s : Finset ℕ) (c : ℕ → ℂ) (h : ℕ → Mo
       rw [Finset.sum_insert ha, Finset.sum_insert ha, hcoe t, ← ModularForm.IsGLPos.coe_smul, qC_add,
         ModularForm.IsGLPos.coe_smul, qC_smul, ← hcoe t, ih]
 
-theorem mul_eq_mul_of_qC {k₁ k₂ k₃ k₄ : ℤ} (f₁ : ModularForm (Γ q M') k₁) (f₂ : ModularForm (Γ q M') k₂)
-    (f₃ : ModularForm (Γ q M') k₃) (f₄ : ModularForm (Γ q M') k₄) (hk : k₃ + k₄ = k₁ + k₂)
-    (h : qC f₁ * qC f₂ = qC f₃ * qC f₄) : (⇑f₁ * ⇑f₂ : ℍ → ℂ) = ⇑f₃ * ⇑f₄ := by
-  set D : ModularForm (Γ q M') (k₁ + k₂) := f₁.mul f₂ - ModularForm.mcast hk (f₃.mul f₄) with hD
-  have hcoe : (⇑D : ℍ → ℂ) = ⇑f₁ * ⇑f₂ - ⇑f₃ * ⇑f₄ := by
-    rw [hD, ModularForm.coe_sub, ModularForm.coe_mul, ModularForm.coe_mcast, ModularForm.coe_mul]
-  have hq : qC (⇑D) = 0 := by
-    have hsub := ModularForm.qExpansion_sub one_pos one_mem_strictPeriods (f₁.mul f₂)
-      (ModularForm.mcast hk (f₃.mul f₄))
-    rw [ModularForm.coe_mul, ModularForm.coe_mcast, ModularForm.coe_mul] at hsub
-    rw [hcoe, qC, hsub, map_sub]
-    change qC (⇑f₁ * ⇑f₂) - qC (⇑f₃ * ⇑f₄) = 0
-    rw [qC_mul, qC_mul, h, sub_self]
-  have hD0 : D = 0 := (qC_eq_zero_iff D).mp hq
-  have : (⇑D : ℍ → ℂ) = 0 := by rw [hD0, ModularForm.coe_zero]
-  rw [hcoe] at this
-  exact sub_eq_zero.mp this
-
 variable (hqM' : ¬ q ∣ M')
 include hqM'
-
-theorem slash_mul_eq {k₁ k₂ k₃ k₄ : ℤ} (f₁ : ModularForm (Γ q M') k₁) (f₂ : ModularForm (Γ q M') k₂)
-    (f₃ : ModularForm (Γ q M') k₃) (f₄ : ModularForm (Γ q M') k₄) (hk : k₃ + k₄ = k₁ + k₂)
-    (h : (⇑f₁ * ⇑f₂ : ℍ → ℂ) = ⇑f₃ * ⇑f₄) (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
-    (⇑(sl hqM' γ hγ f₁) * ⇑(sl hqM' γ hγ f₂) : ℍ → ℂ) = ⇑(sl hqM' γ hγ f₃) * ⇑(sl hqM' γ hγ f₄) := by
-  have h' := congrArg (fun F : ℍ → ℂ => F ∣[k₁ + k₂] conjElem q γ) h
-  rw [ModularForm.mul_slash] at h'
-  conv at h' => rhs; rw [← hk, ModularForm.mul_slash]
-  simpa only [coe_sl, det_conjElem_val, abs_one, one_smul] using h'
 
 theorem qC_sl_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') {g : ModularForm (Γ q M') k}
     (hg : g ≠ 0) : qC (sl hqM' γ hγ g) ≠ 0 := fun h =>
@@ -459,10 +385,6 @@ theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb Qb x) = ιC x
 omit [Fact q.Prime] in
 theorem ιB_C (c : Qb) : ιB ι₀ (HahnSeries.C c) = HahnSeries.C (ι₀ c) := by
   rw [HahnSeries.C_apply, HahnSeries.C_apply, coeffMap_single]
-
-omit [Fact q.Prime] in
-theorem C_eq_algebraMap (c : Qb) : (HahnSeries.C c : LaurentSeries Qb) = algebraMap Qb (LaurentSeries Qb) c := by
-  rw [algebraMap_laurentSeries_eq_single, HahnSeries.C_apply]
 
 omit [Fact q.Prime] in
 theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :

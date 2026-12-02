@@ -39,13 +39,6 @@ def GradedModule.piComm {α : Type*} {β : Type*} (M : α → β → Type*)
   right_inv _ := rfl
 
 p2m_open_scoped "ProjSpaceCech.GradedModule" in
-theorem GradedModule.piComm_apply {α : Type*} {β : Type*} (M : α → β → Type*)
-    [∀ a b, AddCommMonoid (M a b)] [∀ a b, Module R (M a b)]
-    (f : ∀ a, ∀ b, M a b) (b : β) (a : α) :
-    GradedModule.piComm (R := R) M f b a = f a b := by
-  rfl
-
-p2m_open_scoped "ProjSpaceCech.GradedModule" in
 
 def GradedModule.piSubmodEquiv {ι : Type*} {M : ι → Type*}
     [∀ k, AddCommMonoid (M k)] [∀ k, Module R (M k)] (p : ∀ k, Submodule R (M k)) :
@@ -56,13 +49,6 @@ def GradedModule.piSubmodEquiv {ι : Type*} {M : ι → Type*}
   map_smul' _ _ := rfl
   left_inv _ := rfl
   right_inv _ := rfl
-
-p2m_open_scoped "ProjSpaceCech.GradedModule" in
-theorem GradedModule.piSubmodEquiv_apply_coe {ι : Type*} {M : ι → Type*}
-    [∀ k, AddCommMonoid (M k)] [∀ k, Module R (M k)] (p : ∀ k, Submodule R (M k))
-    (f : ↥(Submodule.pi Set.univ p)) (k : ι) :
-    ((GradedModule.piSubmodEquiv (R := R) p f k : M k)) = (f : ∀ k, M k) k := by
-  rfl
 
 end PiHelpers
 

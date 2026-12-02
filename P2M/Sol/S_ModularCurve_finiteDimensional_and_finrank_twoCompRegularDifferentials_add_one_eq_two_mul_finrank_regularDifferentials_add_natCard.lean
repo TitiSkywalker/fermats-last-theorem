@@ -298,9 +298,6 @@ def fstTo (NP : Set (Place K F × Place K F)) (S : Set (Place K F)) (h : Prod.fs
     ↥(gluedPolarDifferentials K F NP) →ₗ[K] ↥(polarDifferentials K F S) :=
   (LinearEquiv.ofEq _ _ (congrArg (polarDifferentials K F) h)).toLinearMap ∘ₗ gluedPolarDifferentials.fst K F NP
 
-theorem coe_fstTo_apply (NP : Set (Place K F × Place K F)) (S : Set (Place K F)) (h : Prod.fst '' NP = S)
-    (ω : ↥(gluedPolarDifferentials K F NP)) : (fstTo NP S h ω : Ω[F⁄K]) = (ω : Ω[F⁄K] × Ω[F⁄K]).1 := rfl
-
 end RosCountPen12
 
 end

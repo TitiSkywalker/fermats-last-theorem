@@ -460,22 +460,6 @@ theorem isRational_of_place (V : Place (AlgebraicClosure ℚ) ↥(modularFunctio
   haveI := ModularCurve.isCurveOver_modularFunctionFieldBar (N * q)
   exact (AlgebraicCurve.Place.isRational_iff_deg_eq_one V).2 (AlgebraicCurve.IsCurveOver.deg_eq_one_of_isAlgClosed V)
 
-theorem valuation_sub_evalAt_lt_one (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))
-    {f : ↥(modularFunctionFieldBar (N * q))} (hf : f ∈ V.toValuationSubring) :
-    V.toValuationSubring.valuation
-      (f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (V.evalAt f)) < 1 := by
-  have hV := isRational_of_place V
-  have hmem : f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (V.evalAt f) ∈ V.toValuationSubring :=
-    sub_mem hf (V.algebraMap_mem' _)
-  rw [show (f - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) (V.evalAt f)) =
-      ((⟨_, hmem⟩ : V.toValuationSubring) : ↥(modularFunctionFieldBar (N * q))) from rfl,
-    ← ValuationSubring.valuation_lt_one_iff, ← IsLocalRing.residue_eq_zero_iff]
-  have h1 := V.algebraMap_evalAt hV hf
-  have h2 := V.residue_algebraMap (V.evalAt f)
-  have : (⟨_, hmem⟩ : V.toValuationSubring) = ⟨f, hf⟩ - ⟨algebraMap (AlgebraicClosure ℚ) _ (V.evalAt f), V.algebraMap_mem' _⟩ := rfl
-  rw [this, map_sub, sub_eq_zero, ← h1]
-  exact h2.symm
-
 theorem evalAt_eq_zero_iff (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))
     {f : ↥(modularFunctionFieldBar (N * q))} (hf : f ∈ V.toValuationSubring) :
     V.evalAt f = 0 ↔ V.toValuationSubring.valuation f < 1 := by

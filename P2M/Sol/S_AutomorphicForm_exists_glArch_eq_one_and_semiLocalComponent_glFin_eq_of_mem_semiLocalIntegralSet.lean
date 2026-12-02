@@ -39,36 +39,6 @@ section IntegralUnitsAlgebra
 
 variable {A : Type*} [CommRing A]
 
-theorem mul_mem_integralUnitsSet (B : Subring A) {g h : GL (Fin 2) A}
-    (hg : g ∈ AutomorphicForm.integralUnitsSet (B : Set A)) (hh : h ∈ AutomorphicForm.integralUnitsSet (B : Set A)) :
-    g * h ∈ AutomorphicForm.integralUnitsSet (B : Set A) := by
-  rw [AutomorphicForm.mem_integralUnitsSet] at hg hh ⊢
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Units.val_mul, Matrix.mul_apply]
-    exact B.sum_mem fun k _ => B.mul_mem (hg.1 i k) (hh.1 k j)
-  · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply]
-    exact B.sum_mem fun k _ => B.mul_mem (hh.2 i k) (hg.2 k j)
-
-theorem inv_mem_integralUnitsSet (U : Set A) {g : GL (Fin 2) A}
-    (hg : g ∈ AutomorphicForm.integralUnitsSet U) : g⁻¹ ∈ AutomorphicForm.integralUnitsSet U := by
-  rw [AutomorphicForm.mem_integralUnitsSet] at hg ⊢
-  rw [inv_inv]
-  exact ⟨hg.2, hg.1⟩
-
-theorem isClosed_integralUnitsSet [TopologicalSpace A] [IsTopologicalRing A] {U : Set A} (hU : IsClosed U) :
-    IsClosed (AutomorphicForm.integralUnitsSet (A := A) U) := by
-  rw [AutomorphicForm.integralUnitsSet_eq_preimage]
-  have hC : IsClosed (AutomorphicForm.integralMatrixSet (A := A) U) := by
-    rw [AutomorphicForm.integralMatrixSet_eq_pi]
-    exact isClosed_set_pi fun _ _ => isClosed_set_pi fun _ _ => hU
-  exact (hC.prod (MulOpposite.opHomeomorph.isClosedMap _ hC)).preimage Units.continuous_embedProduct
-
-theorem continuous_glMap {B : Type*} [CommRing B] [TopologicalSpace A] [TopologicalSpace B]
-    [IsTopologicalRing A] [IsTopologicalRing B] (f : A →+* B) (hf : Continuous f) :
-    Continuous (Matrix.GeneralLinearGroup.map (n := Fin 2) f) :=
-  Continuous.units_map _ ((continuous_id.matrix_map hf) :
-    Continuous fun m : Matrix (Fin 2) (Fin 2) A => m.map f)
-
 end IntegralUnitsAlgebra
 
 section SemiLocal
@@ -116,31 +86,6 @@ theorem semiLocalComponent_mem_iff (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L))
   · intro hw
     exact ⟨fun i j w => (hw w).1 i j, fun i j w => (hw w).2 i j⟩
 
-theorem continuous_semiLocalEval : Continuous (AutomorphicForm.semiLocalEval K L v) := by
-  have h1 : Continuous fun a : FiniteAdeleRing (𝓞 L) L =>
-      (fun w : v.Extension (𝓞 L) => AdelicLevel.finAdeleEval (𝓞 L) L w.1 a) :=
-    continuous_pi fun w => AdelicLevel.continuous_finAdeleEval (𝓞 L) L w.1
-  have h2 : Continuous (AutomorphicForm.semiLocalHomeomorph K L v).symm :=
-    (AutomorphicForm.semiLocalHomeomorph K L v).symm.continuous
-  have key : ∀ a : FiniteAdeleRing (𝓞 L) L, AutomorphicForm.semiLocalEval K L v a =
-      (AutomorphicForm.semiLocalHomeomorph K L v).symm
-        (fun w : v.Extension (𝓞 L) => AdelicLevel.finAdeleEval (𝓞 L) L w.1 a) := by
-    intro a
-    apply (AutomorphicForm.semiLocalHomeomorph K L v).injective
-    rw [Homeomorph.apply_symm_apply]
-    funext w
-    exact semiLocalHomeomorph_semiLocalEval K L v a w
-  have heq : (fun a : FiniteAdeleRing (𝓞 L) L => AutomorphicForm.semiLocalEval K L v a) =
-      fun a => (AutomorphicForm.semiLocalHomeomorph K L v).symm
-        (fun w : v.Extension (𝓞 L) => AdelicLevel.finAdeleEval (𝓞 L) L w.1 a) := funext key
-  show Continuous fun a : FiniteAdeleRing (𝓞 L) L => AutomorphicForm.semiLocalEval K L v a
-  rw [heq]
-  exact h2.comp h1
-
-theorem continuous_semiLocalComponent : Continuous (AutomorphicForm.semiLocalComponent K L v) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L (v.adicCompletion K)
-  exact continuous_glMap _ (continuous_semiLocalEval K L v)
-
 end SemiLocal
 
 section ListProd
@@ -181,9 +126,6 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 def coordHom (w : v.Extension (𝓞 L)) : L ⊗[K] v.adicCompletion K →+* w.1.adicCompletion L :=
   (Pi.evalRingHom (fun w : v.Extension (𝓞 L) => w.1.adicCompletion L) w).comp
     (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v).toRingEquiv.toRingHom
-
-theorem coordHom_apply (w : v.Extension (𝓞 L)) (x : L ⊗[K] v.adicCompletion K) :
-    coordHom K L v w x = AutomorphicForm.semiLocalHomeomorph K L v x w := rfl
 
 def coordGL (w : v.Extension (𝓞 L)) : GL (Fin 2) (L ⊗[K] v.adicCompletion K) →* GL (Fin 2) (w.1.adicCompletion L) :=
   Matrix.GeneralLinearGroup.map (coordHom K L v w)

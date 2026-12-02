@@ -78,9 +78,6 @@ theorem θ_mul_apply (τ τ' : L ≃ₐ[K] L) (x : GG L) :
 theorem θ_inv_apply (τ : L ≃ₐ[K] L) (x : GG L) : θ K L D τ (θ K L D τ⁻¹ x) = x := by
   rw [← θ_mul_apply, mul_inv_cancel, θ_one_apply]
 
-theorem θ_apply_inv (τ : L ≃ₐ[K] L) (x : GG L) : θ K L D τ⁻¹ (θ K L D τ x) = x := by
-  rw [← θ_mul_apply, inv_mul_cancel, θ_one_apply]
-
 theorem θ_mem_center (τ : L ≃ₐ[K] L) {z : GG L} (hz : z ∈ ZZ L) : θ K L D τ z ∈ ZZ L := by
   rw [Subgroup.mem_center_iff] at hz ⊢
   intro g
@@ -114,11 +111,6 @@ theorem pnorm_orderOf_cob (y : GG L) :
     pnorm K L D σ (orderOf σ) (y⁻¹ * θ K L D σ y) = 1 := by
   rw [pnorm_cob, pow_orderOf_eq_one, θ_one_apply, inv_mul_cancel]
 
-theorem pnorm_mem_center (k : ℕ) {z : GG L} (hz : z ∈ ZZ L) : pnorm K L D σ k z ∈ ZZ L := by
-  induction k with
-  | zero => rw [pnorm_zero]; exact one_mem _
-  | succ k ih => rw [pnorm_succ]; exact mul_mem ih (θ_mem_center K L D _ hz)
-
 theorem pnorm_central_mul (k : ℕ) {z : GG L} (hz : z ∈ ZZ L) (x : GG L) :
     pnorm K L D σ k (z * x) = pnorm K L D σ k z * pnorm K L D σ k x := by
   induction k with
@@ -142,10 +134,6 @@ theorem pnorm_central_inv (k : ℕ) {z : GG L} (hz : z ∈ ZZ L) :
   exact (eq_inv_of_mul_eq_one_right h.symm)
 
 def cnorm (x : GG L) : GG L := pnorm K L D σ (orderOf σ) x
-
-theorem cnorm_eq (x : GG L) :
-    cnorm K L D σ x = ((List.range (orderOf σ)).map fun j => AutomorphicForm.sigmaAdelicAct K L D (σ ^ j) x).prod :=
-  rfl
 
 theorem continuous_cnorm : Continuous (cnorm K L D σ) := by
   unfold cnorm pnorm

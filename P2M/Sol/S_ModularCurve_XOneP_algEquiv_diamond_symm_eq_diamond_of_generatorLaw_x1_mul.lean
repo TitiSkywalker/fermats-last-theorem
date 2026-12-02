@@ -36,24 +36,10 @@ theorem one_mem_strictPeriods (M : ℕ) : (1 : ℝ) ∈ (Γ₁(M)).strictPeriods
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
   exact AddSubgroup.mem_zmultiples 1
 
-theorem qC_mul {a b : ℤ} (f : ModularForm Γ₁(M) a) (g : ModularForm Γ₁(M) b) :
-    qC ((⇑f : ℍ → ℂ) * ⇑g) = qC ⇑f * qC ⇑g := by
-  rw [qC, ModularForm.qExpansion_mul_coe one_pos (one_mem_strictPeriods M) f g, map_mul]
-  rfl
-
-theorem qC_coe_mul {a b : ℤ} (f : ModularForm Γ₁(M) a) (g : ModularForm Γ₁(M) b) :
-    qC (⇑(f.mul g)) = qC ⇑f * qC ⇑g := by
-  rw [ModularForm.coe_mul, qC_mul]
-
 theorem qC_add {a : ℤ} (f g : ModularForm Γ₁(M) a) :
     qC (⇑(f + g)) = qC ⇑f + qC ⇑g := by
   rw [ModularForm.coe_add, qC, ModularForm.qExpansion_add one_pos (one_mem_strictPeriods M) f g,
     map_add]
-  rfl
-
-theorem qC_neg {a : ℤ} (f : ModularForm Γ₁(M) a) : qC (⇑(-f)) = -qC ⇑f := by
-  rw [ModularForm.coe_neg, qC, ModularForm.qExpansion_neg one_pos (one_mem_strictPeriods M) f,
-    map_neg]
   rfl
 
 theorem qC_smul {a : ℤ} (c : ℂ) (f : ModularForm Γ₁(M) a) : qC (⇑(c • f)) = c • qC ⇑f := by
@@ -64,30 +50,10 @@ theorem qC_smul {a : ℤ} (c : ℂ) (f : ModularForm Γ₁(M) a) : qC (⇑(c •
 theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by
   rw [qC, qExpansion_zero, map_zero]
 
-theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by
-  rw [qC, qExpansion_one, map_one]
-
 theorem qC_coe_zero {a : ℤ} : qC (⇑(0 : ModularForm Γ₁(M) a)) = 0 := by
   rw [ModularForm.coe_zero]; exact qC_zero
 
-theorem qC_coe_one : qC (⇑(1 : ModularForm Γ₁(M) 0)) = 1 := by
-  rw [ModularForm.one_coe_eq_one]; exact qC_one
-
 variable [NeZero M]
-
-theorem hasSum_qC {a : ℤ} (f : ModularForm Γ₁(M) a) (τ : ℍ) :
-    HasSum (fun m : ℕ => (qExpansion 1 (⇑f)).coeff m • Periodic.qParam 1 τ ^ m) (f τ) :=
-  hasSum_qExpansion one_pos (SlashInvariantFormClass.periodic_comp_ofComplex f (one_mem_strictPeriods M))
-    f.holo' (ModularFormClass.bdd_at_infty f) τ
-
-theorem coe_eq_of_qC_eq {a b : ℤ} (f : ModularForm Γ₁(M) a) (g : ModularForm Γ₁(M) b)
-    (h : qC ⇑f = qC ⇑g) : (⇑f : ℍ → ℂ) = ⇑g := by
-  have h' : qExpansion 1 (⇑f) = qExpansion 1 (⇑g) := HahnSeries.ofPowerSeries_injective h
-  funext τ
-  have hf := hasSum_qC f τ
-  have hg := hasSum_qC g τ
-  rw [h'] at hf
-  exact hf.unique hg
 
 omit [NeZero M] in
 theorem qC_eq_zero_iff {a : ℤ} (f : ModularForm Γ₁(M) a) : qC ⇑f = 0 ↔ f = 0 := by
@@ -156,9 +122,6 @@ theorem coe_diamondSlash_SL [NeZero M] (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M)
     (⇑(diamondSlash γ hγ f) : ℍ → ℂ) = (⇑f : ℍ → ℂ) ∣[k] γ := by
   rw [coe_diamondSlash, ModularForm.SL_slash]
 
-theorem slash_inv_slash (F : ℍ → ℂ) (γ : SL(2, ℤ)) : (F ∣[k] γ⁻¹) ∣[k] γ = F := by
-  rw [← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one]
-
 theorem slash_slash_inv (F : ℍ → ℂ) (γ : SL(2, ℤ)) : (F ∣[k] γ) ∣[k] γ⁻¹ = F := by
   rw [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one]
 
@@ -171,49 +134,6 @@ theorem diamondSlash_ne_zero [NeZero M] {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M
   have h2 : (⇑f : ℍ → ℂ) = 0 := by
     rw [← slash_slash_inv (k := k) (⇑f) γ, h1, SlashAction.zero_slash]
   exact DFunLike.ext' (h2.trans ModularForm.coe_zero.symm)
-
-theorem mul_inv_mem_Gamma1 {γ γ' : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M) (hγ' : γ' ∈ Gamma0 M)
-    (h : ((γ 0 0 : ℤ) : ZMod M) = ((γ' 0 0 : ℤ) : ZMod M)) : γ * γ'⁻¹ ∈ Gamma1 M := by
-  have hc : ((γ 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hγ
-  have hc' : ((γ' 1 0 : ℤ) : ZMod M) = 0 := Gamma0_mem.mp hγ'
-  have hdet : ((γ 0 0 : ℤ) : ZMod M) * ((γ 1 1 : ℤ) : ZMod M) = 1 := by
-    have h1 : (γ 0 0 : ℤ) * γ 1 1 - γ 0 1 * γ 1 0 = 1 := by
-      have := γ.det_coe; rwa [Matrix.det_fin_two] at this
-    have := congrArg (Int.cast : ℤ → ZMod M) h1
-    push_cast at this
-    rw [hc, mul_zero, sub_zero] at this
-    exact this
-  have hdet' : ((γ' 0 0 : ℤ) : ZMod M) * ((γ' 1 1 : ℤ) : ZMod M) = 1 := by
-    have h1 : (γ' 0 0 : ℤ) * γ' 1 1 - γ' 0 1 * γ' 1 0 = 1 := by
-      have := γ'.det_coe; rwa [Matrix.det_fin_two] at this
-    have := congrArg (Int.cast : ℤ → ZMod M) h1
-    push_cast at this
-    rw [hc', mul_zero, sub_zero] at this
-    exact this
-  have hinv : (γ'⁻¹ : SL(2, ℤ)) = ⟨!![γ' 1 1, -(γ' 0 1); -(γ' 1 0), γ' 0 0], by
-      rw [Matrix.det_fin_two_of]; have := γ'.det_coe; rw [Matrix.det_fin_two] at this
-      linear_combination this⟩ := Matrix.SpecialLinearGroup.SL2_inv_expl γ'
-  rw [Gamma1_mem, hinv]
-  simp only [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
-    Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, Matrix.empty_val', Int.cast_add, Int.cast_mul, Int.cast_neg, hc, hc',
-    Fin.isValue]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [h, neg_zero, mul_zero, add_zero, hdet']
-  · rw [zero_mul, zero_add, ← h, mul_comm, hdet]
-  · simp
-
-theorem slash_eq_of_apply_eq [NeZero M] (f : ModularForm Γ₁(M) k) {γ γ' : SL(2, ℤ)}
-    (hγ : γ ∈ Gamma0 M) (hγ' : γ' ∈ Gamma0 M)
-    (h : ((γ 0 0 : ℤ) : ZMod M) = ((γ' 0 0 : ℤ) : ZMod M)) :
-    (⇑f : ℍ → ℂ) ∣[k] γ = (⇑f : ℍ → ℂ) ∣[k] γ' := by
-  have hmem := mul_inv_mem_Gamma1 hγ hγ' h
-  have hinv : (⇑f : ℍ → ℂ) ∣[k] (γ * γ'⁻¹) = ⇑f := by
-    rw [ModularForm.SL_slash]
-    exact SlashInvariantFormClass.slash_action_eq f _ (Subgroup.mem_map_of_mem _ hmem)
-  calc (⇑f : ℍ → ℂ) ∣[k] γ = (⇑f : ℍ → ℂ) ∣[k] (γ * γ'⁻¹ * γ') := by rw [inv_mul_cancel_right]
-    _ = ((⇑f : ℍ → ℂ) ∣[k] (γ * γ'⁻¹)) ∣[k] γ' := SlashAction.slash_mul _ _ _ _
-    _ = (⇑f : ℍ → ℂ) ∣[k] γ' := by rw [hinv]
 
 end Slash
 
@@ -256,12 +176,6 @@ theorem qC_ne_zero_of_intSeriesC_ne_zero {k : ℤ} {g : ModularForm Γ₁(M) k} 
     (hg : IsIntegralQExp g pg) (hg0 : intSeriesC ℚ pg ≠ 0) : qC ⇑g ≠ 0 := by
   rw [← toC_intSeriesC hg]
   exact fun h => hg0 (toC_injective (by rw [h, map_zero]))
-
-omit [NeZero M] in
-theorem toC_algebraMap (c : ℚ) :
-    toC (algebraMap ℚ (LaurentSeries ℚ) c) = HahnSeries.C (algebraMap ℚ ℂ c) := by
-  rw [algebraMap_laurentSeries_eq_single, coeffMap_single]
-  rfl
 
 theorem exists_gamma0_apply_eq {d : ℕ} (hd : Nat.Coprime d M) :
     ∃ γ : SL(2, ℤ), γ ∈ Gamma0 M ∧ ((γ 0 0 : ℤ) : ZMod M) = (d : ZMod M) := by
@@ -380,10 +294,6 @@ theorem diamondSlash_sum_smul (δ : SL(2, ℤ)) (hδ : δ ∈ Gamma0 N) {n : ℕ
   show diamondSlashₗ δ hδ (∑ i, c i • F i) = ∑ i, c i • diamondSlashₗ δ hδ (F i)
   rw [map_sum]
   exact Finset.sum_congr rfl (fun i _ => map_smul _ _ _)
-
-theorem diamondSlash_smul (δ : SL(2, ℤ)) (hδ : δ ∈ Gamma0 N) (c : ℂ) (F : ModularForm Γ₁(N) k) :
-    diamondSlash δ hδ (c • F) = c • diamondSlash δ hδ F :=
-  map_smul (diamondSlashₗ δ hδ) c F
 
 theorem eq_smul_of_coe_eq {f g : ModularForm Γ₁(N) k} {c : ℂ} (h : (⇑f : ℍ → ℂ) = c • ⇑g) : f = c • g :=
   DFunLike.ext' (by rw [h, ModularForm.IsGLPos.coe_smul])

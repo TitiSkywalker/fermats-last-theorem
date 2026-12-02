@@ -116,15 +116,6 @@ theorem ord_neg (v : Place K F) (a : F) : v.ord (-a) = v.ord a := by
   rw [neg_eq_neg_one_mul, v.ord_mul (by norm_num) ha,
     show (-1 : F) = algebraMap K F (-1) by simp, ord_algebraMap', zero_add]
 
-theorem exists_eq_mul_of_ord_pos (v : Place K F) {π : F} (hπ : v.ord π = 1) {a : F}
-    (ha : 1 ≤ v.ord a) : ∃ b ∈ v.toValuationSubring, a = π * b := by
-  have hπ0 : π ≠ 0 := by rintro rfl; simp at hπ
-  refine ⟨π⁻¹ * a, mem_of_ord_nonneg v ?_, by rw [← mul_assoc, mul_inv_cancel₀ hπ0, one_mul]⟩
-  by_cases ha0 : a = 0
-  · rw [ha0, mul_zero, v.ord_zero]
-  rw [v.ord_mul (inv_ne_zero hπ0) ha0, v.ord_inv, hπ]
-  omega
-
 end PlaceFacts
 
 section LocalCalculus
@@ -838,10 +829,6 @@ def constToIntegers (R : RegularProlongation A F Fb) : A →+* R.integers where
   map_add' a b := Subtype.ext (by simp)
 
 omit [NeZero N] in
-theorem coe_constToIntegers (R : RegularProlongation A F Fb) (a : A) :
-    ((constToIntegers N A R a : R.integers) : F) = algebraMap ℚbar F a := rfl
-
-omit [NeZero N] in
 theorem residue_constToIntegers (R : RegularProlongation A F Fb) (a : A) :
     R.residue (constToIntegers N A R a) = algebraMap κ Fb (residue A a) :=
   R.residue_algebraMap a
@@ -1078,16 +1065,6 @@ theorem main (y : LaurentSeries A) (hy : coeffMap A.subtype y ∈ F)
       have h := Place.ordDiff_smul_D_nonneg_of_ord_pow_six_mul_pow_four_mul_sub_1728_pow_three_nonneg
         w jb xb jb h1728 hb₁
       rwa [ordDiff_smul_D_eq jb hπ hdc hx0 hδj] at h
-
-include hpN hA in
-
-theorem main_of_ne_zero (h1728 : (1728 : κ) ≠ 0) (y : LaurentSeries A)
-    (hy : coeffMap A.subtype y ∈ F)
-    (hreg : ((⟨coeffMap A.subtype y, hy⟩ : F) • D ℚbar F (J N)) ∈ regularDifferentialsBar N)
-    (hmem : coeffMap (residue A) y ∈ F₁) :
-    ((⟨coeffMap (residue A) y, hmem⟩ : F₁) • D κ F₁ (⟨jqModC κ, jqModC_mem κ N⟩ : F₁)) ∈
-      regularDifferentials κ F₁ :=
-  main N p hpN A hA y hy hreg hmem (fun h => absurd h h1728)
 
 end Main
 

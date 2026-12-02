@@ -205,11 +205,6 @@ theorem finiteType_tensorProduct (A B : Type) [CommRing A] [Algebra R A] [CommRi
     Algebra.FiniteType R (TensorProduct R A B) :=
   Algebra.FiniteType.trans (S := A) inferInstance inferInstance
 
-theorem flat_tensorProduct (A B : Type) [AddCommGroup A] [Module R A] [AddCommGroup B]
-    [Module R B] [Module.Flat R A] [Module.Flat R B] :
-    Module.Flat R (TensorProduct R A B) :=
-  inferInstance
-
 theorem fppfProperty_specMap_algebraMap_tensorProduct [IsNoetherianRing R] (A B : Type)
     [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [Module.Flat R A] [Module.Flat R B]
     [Algebra.FiniteType R A] [Algebra.FiniteType R B] :

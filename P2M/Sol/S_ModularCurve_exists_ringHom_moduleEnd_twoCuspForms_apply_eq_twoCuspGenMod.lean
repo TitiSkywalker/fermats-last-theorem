@@ -388,10 +388,6 @@ def dualRes (t : CuspForm.heckeRingH M H 2) : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M
   (((t : CuspForm (GammaH M H) 2 →ₗ[ℂ] CuspForm (GammaH M H) 2).dualMap).restrictScalars ℤ).restrict
     (dualMap_mem_of_mem_heckeRingH M H t.2)
 
-theorem coe_dualRes (t : CuspForm.heckeRingH M H 2) (l : ↥(Lat M H)) :
-    ((dualRes M H t l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) =
-      (t : CuspForm (GammaH M H) 2 →ₗ[ℂ] CuspForm (GammaH M H) 2).dualMap l := rfl
-
 theorem dualRes_apply_apply (t : CuspForm.heckeRingH M H 2) (l : ↥(Lat M H)) (f : CuspForm (GammaH M H) 2) :
     ((dualRes M H t l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) f =
       (l : Module.Dual ℂ (CuspForm (GammaH M H) 2)) ((t : CuspForm (GammaH M H) 2 →ₗ[ℂ] _) f) := rfl

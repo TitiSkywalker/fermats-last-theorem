@@ -47,41 +47,6 @@ theorem unitPullback_sub {R R' : Type u} [CommRing R] [CommRing R'] {X Y : Schem
       OModulePresheaf.unitPullback_apply_of_not_injective (πX := πX) h 𝒲 𝒦 lam hlam n _ s hinj,
       OModulePresheaf.unitPullback_apply_of_not_injective (πX := πX) h 𝒲 𝒦 lam hlam n _ s hinj, sub_zero]
 
-theorem unitPullback_zero {R R' : Type u} [CommRing R] [CommRing R'] {X Y : Scheme.{u}}
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (n : ℕ) :
-    OModulePresheaf.unitPullback (πX := πX) (πY := πY) h 𝒲 𝒦 lam hlam n 0 = 0 := by
-  have := unitPullback_sub πX πY h 𝒲 𝒦 lam hlam n 0 0
-  rw [sub_self, sub_self] at this
-  exact this
-
-theorem unitPullback_mem_of_mem {R R' : Type u} [CommRing R] [CommRing R'] {X Y : Scheme.{u}}
-    (πX : X ⟶ Spec (CommRingCat.of R')) (πY : Y ⟶ Spec (CommRingCat.of R))
-    (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover) (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι)
-    (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w)) (n : ℕ) (x : (OModulePresheaf.unit πY).cochain 𝒦 n)
-    (hx : x ∈ (show Submodule R ((OModulePresheaf.unit πY).cochain 𝒦 n) from
-          match n with
-          | 0 => ⊥
-          | m + 1 => LinearMap.range ((OModulePresheaf.unit πY).d 𝒦 m))) :
-    OModulePresheaf.unitPullback (πX := πX) h 𝒲 𝒦 lam hlam n x ∈
-      (show Submodule R' ((OModulePresheaf.unit πX).cochain 𝒲 n) from
-          match n with
-          | 0 => ⊥
-          | m + 1 => LinearMap.range ((OModulePresheaf.unit πX).d 𝒲 m)) := by
-  cases n with
-  | zero =>
-    change x ∈ (⊥ : Submodule R _) at hx
-    change _ ∈ (⊥ : Submodule R' _)
-    rw [Submodule.mem_bot] at hx ⊢
-    rw [hx, unitPullback_zero]
-  | succ m =>
-    change x ∈ LinearMap.range _ at hx
-    change _ ∈ LinearMap.range _
-    obtain ⟨y, rfl⟩ := hx
-    exact ⟨OModulePresheaf.unitPullback (πX := πX) h 𝒲 𝒦 lam hlam m y,
-      OModulePresheaf.d_unitPullback πX πY h 𝒲 𝒦 lam hlam m y⟩
-
 theorem mem_of_unitPullback_id_mem {R : Type u} [CommRing R] {X : Scheme.{u}} (π : X ⟶ Spec (CommRingCat.of R))
     [IsSeparated π] (𝔓 𝒲 : X.OrderedAffineCover) (lam : 𝒲.ι → 𝔓.ι) (hlam : ∀ w, 𝒲.U w ≤ (𝟙 X) ⁻¹ᵁ 𝔓.U (lam w))
     (n : ℕ) (x : (OModulePresheaf.unit π).cochain 𝔓 n) (hx : (OModulePresheaf.unit π).d 𝔓 n x = 0)

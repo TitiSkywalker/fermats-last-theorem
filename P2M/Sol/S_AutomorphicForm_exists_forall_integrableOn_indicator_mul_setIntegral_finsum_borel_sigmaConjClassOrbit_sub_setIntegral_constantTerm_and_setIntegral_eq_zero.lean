@@ -70,12 +70,6 @@ theorem mul_apply_11 {g : GL (Fin 2) L} (hg : up g) (h : GL (Fin 2) L) :
       (g : Matrix (Fin 2) (Fin 2) L) 1 1 * (h : Matrix (Fin 2) (Fin 2) L) 1 1 := by
   rw [mul_apply', show (g : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 from hg, zero_mul, zero_add]
 
-theorem mul_apply_01 (g h : GL (Fin 2) L) :
-    ((g * h : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 1 =
-      (g : Matrix (Fin 2) (Fin 2) L) 0 0 * (h : Matrix (Fin 2) (Fin 2) L) 0 1 +
-        (g : Matrix (Fin 2) (Fin 2) L) 0 1 * (h : Matrix (Fin 2) (Fin 2) L) 1 1 :=
-  mul_apply' g h 0 1
-
 theorem det_ne_zero (g : GL (Fin 2) L) : (g : Matrix (Fin 2) (Fin 2) L).det ≠ 0 := by
   rw [← Matrix.GeneralLinearGroup.val_det_apply]; exact Units.ne_zero _
 
@@ -178,12 +172,6 @@ theorem σG_un (σ : L ≃ₐ[K] L) (s : L) : σG σ (un s) = un (σ s) := by
   show ((σG σ (un s) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i j = ((un (σ s) : GL (Fin 2) L) : Matrix _ _ L) i j
   rw [σG_apply, un_apply, un_apply]
   fin_cases i <;> fin_cases j <;> simp
-
-theorem σG_sc (σ : L ≃ₐ[K] L) (u : Lˣ) : σG σ (sc u) = sc (Units.map (σ : L →* L) u) := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  show ((σG σ (sc u) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i j = ((sc _ : GL (Fin 2) L) : Matrix _ _ L) i j
-  rw [σG_apply, sc_apply, sc_apply]
-  split_ifs <;> simp
 
 theorem norm_div [FiniteDimensional K L] (x y : L) (hy : y ≠ 0) :
     Algebra.norm K (x / y) = Algebra.norm K x / Algebra.norm K y := by

@@ -55,22 +55,6 @@ theorem diagOne_mul_gM (c x y₁ y₂ θ : ℝ) (hy₂ : y₂ ≠ 0) :
   fin_cases i <;> fin_cases j <;>
     simp [diagOne, gM, unip, rotM, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp
 
-theorem W_diagOne_mul_gM {P : RealArchParam} (D : ArchDatumR P)
-    (hDW0 : ∀ (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),
-        D.W ((x * (r : GL (Fin 2) ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = D.W (x : Matrix (Fin 2) (Fin 2) ℝ))
-    {c : ℝ} (hc : c ≠ 0) (x : ℝ) {y₁ y₂ : ℝ} (hy₁ : y₁ ≠ 0) (hy₂ : 0 < y₂) (θ : ℝ) :
-    D.W (diagOne c * gM x y₁ y₂ θ) = psi (c * x) * (centralChar P y₂ * ((|y₂| : ℝ) : ℂ)) * D.W (diagOne (c * y₁ / y₂)) := by
-  have hτ : c * y₁ / y₂ ≠ 0 := div_ne_zero (mul_ne_zero hc hy₁) hy₂.ne'
-  set X : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.mkOfDetNeZero (diagOne (c * y₁ / y₂))
-    (by rw [diagOne, Matrix.det_fin_two_of]; simpa using hτ) with hX
-  have hXc : ((X : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = diagOne (c * y₁ / y₂) := rfl
-  have hK : D.W (diagOne (c * y₁ / y₂) * rotM θ) = D.W (diagOne (c * y₁ / y₂)) := by
-    have h := hDW0 ⟨rotGL θ, rotGL_mem θ⟩ X
-    rw [Units.val_mul, hXc] at h
-    exact h
-  rw [diagOne_mul_gM c x y₁ y₂ θ hy₂.ne', D.unip_law, D.central_law y₂ _ hy₂.ne', hK]
-  ring
-
 theorem archWeightCharℝ_coe (m : ℕ) {κ : GL (Fin 2) ℝ} (hκ : κ ∈ rowIsometrySubgroup₀ ℝ) :
     ((archWeightCharℝ (m : ℤ) ⟨κ, hκ⟩ : ℂˣ) : ℂ) =
       ((((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℝ) : ℂ) + Complex.I * (((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℝ) : ℂ)) ^ m := by
@@ -106,8 +90,6 @@ theorem W_diagOne_mul_gM_weight {P : RealArchParam} (D : ArchDatumR P) (m : ℕ)
     ring
   rw [diagOne_mul_gM c x y₁ y₂ θ hy₂.ne', D.unip_law, D.central_law y₂ _ hy₂.ne', hK]
   ring
-
-theorem Gc_def : (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) = fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := rfl
 
 theorem deriv_Gc (η : ℝ) :
     deriv (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) η = -(2 * Real.pi * η) * (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := by
@@ -154,50 +136,6 @@ theorem integrable_pow_mul_G_mul (k : ℕ) (ξ : ℝ) :
   have : (2 * (Real.pi : ℂ) * Complex.I * (ξ : ℂ) * (u : ℂ)).re = 0 := by
     simp [Complex.mul_re, Complex.mul_im]
   rw [this, Real.exp_zero]
-
-theorem x_moment (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) :
-    ∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x) =
-      ((|y₁| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) * (1 - ((c * y₁ ^ 2 : ℝ) : ℂ)) := by
-  have hy : 0 < |y₁| := abs_pos.2 hy₁
-  set ξ : ℝ := c * |y₁| with hξ
-  set f : ℝ → ℂ := fun x => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x) with hf
-
-  have hpt : ∀ u : ℝ, f (|y₁| * u) =
-      (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) +
-        (Complex.I * ((|y₁| : ℝ) : ℂ)) *
-          (((u : ℝ) : ℂ) * (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ))) := by
-    intro u
-    have hsq : (|y₁| * u) ^ 2 / y₁ ^ 2 = u ^ 2 := by rw [mul_pow, sq_abs]; field_simp
-    have hpsi : psi (c * (|y₁| * u)) = Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) := by
-      rw [psi, hξ]; congr 1; push_cast; ring
-    simp only [hf, hsq, hpsi]
-    push_cast
-    ring
-  have hint1 := integrable_pow_mul_G_mul 0 ξ
-  have hint2 := integrable_pow_mul_G_mul 1 ξ
-  simp only [pow_zero, one_mul] at hint1
-  simp only [pow_one] at hint2
-  have hscaled : ∫ u : ℝ, f (|y₁| * u) =
-      (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) * (1 - ((|y₁| : ℝ) : ℂ) * (ξ : ℂ)) := by
-    simp_rw [hpt]
-    rw [integral_add hint1 (hint2.const_mul _), integral_const_mul, moment_zero, moment_one]
-    linear_combination (((|y₁| : ℝ) : ℂ) * (ξ : ℂ) * (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ)) * Complex.I_sq
-  have hsub := Measure.integral_comp_mul_left f |y₁|
-  rw [abs_inv, abs_abs, hscaled, Complex.real_smul] at hsub
-
-  have hne : (((|y₁| : ℝ)) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy.ne'
-  have key : ∫ x, f x = ((|y₁| : ℝ) : ℂ) * ((Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) * (1 - ((|y₁| : ℝ) : ℂ) * (ξ : ℂ))) := by
-    rw [hsub]
-    push_cast
-    field_simp
-  rw [show (∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x)) = ∫ x, f x from rfl,
-    key, hξ]
-  have habs : (|y₁| : ℝ) * (c * |y₁|) = c * y₁ ^ 2 := by rw [← sq_abs y₁]; ring
-  have hξ2 : (c * |y₁|) ^ 2 = c ^ 2 * y₁ ^ 2 := by rw [mul_pow, sq_abs]
-  rw [hξ2]
-  simp only [Complex.ofReal_mul, Complex.ofReal_pow]
-  have habs' : ((|y₁| : ℝ) : ℂ) * ((c : ℂ) * ((|y₁| : ℝ) : ℂ)) = (c : ℂ) * (y₁ : ℂ) ^ 2 := by exact_mod_cast habs
-  linear_combination ((Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) * (-( ((|y₁| : ℝ) : ℂ)))) * habs'
 
 theorem x_moment_gen (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) (α β : ℂ) :
     ∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (α + β * (x : ℂ)) * psi (c * x) =
@@ -280,16 +218,6 @@ theorem sumsq_eM : ∑ i : Fin 2, ∑ j : Fin 2, eM x y₁ y₂ θ i j ^ 2 = (1 
 
 theorem gM_one_zero : gM x y₁ y₂ θ 1 0 = y₂ * Real.sin θ := by simp [gM]
 theorem gM_one_one : gM x y₁ y₂ θ 1 1 = y₂ * Real.cos θ := by simp [gM]
-
-theorem lin_eM :
-    -(((eM x y₁ y₂ θ 1 0 : ℝ) : ℂ) - Complex.I * ((eM x y₁ y₂ θ 1 1 : ℝ) : ℂ)) * ((y₂ * Real.sin θ : ℝ) : ℂ) +
-      (((eM x y₁ y₂ θ 0 0 : ℝ) : ℂ) - Complex.I * ((eM x y₁ y₂ θ 0 1 : ℝ) : ℂ)) * ((y₂ * Real.cos θ : ℝ) : ℂ) =
-      ((y₂ / y₁ : ℝ) : ℂ) * (1 + Complex.I * (x : ℂ)) := by
-  have hc : Complex.sin (θ : ℂ) ^ 2 + Complex.cos (θ : ℂ) ^ 2 = 1 := Complex.sin_sq_add_cos_sq _
-  simp only [eM, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.empty_val',
-    Matrix.cons_val_fin_one]
-  push_cast
-  linear_combination (((y₂ : ℝ) : ℂ) / ((y₁ : ℝ) : ℂ) * (1 + Complex.I * ((x : ℝ) : ℂ))) * hc
 
 end EKit
 

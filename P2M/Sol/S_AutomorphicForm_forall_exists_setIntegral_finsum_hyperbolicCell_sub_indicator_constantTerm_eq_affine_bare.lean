@@ -260,19 +260,6 @@ theorem eq_of_isSemiLocalFactorization (S : Finset (HeightOneSpectrum (𝓞 K)))
   funext g
   rw [hφ₁ g, hφ₂ g, hf]
 
-open scoped TensorProduct.RightActions in
-
-theorem continuous_and_hasCompactSupport_of_isSemiLocalFactorization
-    (S : Finset (HeightOneSpectrum (𝓞 K)))
-    {φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ}
-    {φa : GL (Fin 2) (InfiniteAdeleRing L) → ℂ}
-    {φf : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L) → ℂ}
-    {φS : ∀ v : HeightOneSpectrum (𝓞 K), GL (Fin 2) (L ⊗[K] v.adicCompletion K) → ℂ}
-    (h : AutomorphicForm.IsSemiLocalFactorization K L S φ φa φf φS) :
-    Continuous φ ∧ HasCompactSupport φ :=
-  AutomorphicForm.continuous_and_hasCompactSupport_of_isFactorizableTestFn L φ
-    ⟨φa, φf, h.1, h.2.1, h.2.2.2.2.2⟩
-
 end Fact
 
 end R4AGlue

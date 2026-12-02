@@ -20,8 +20,6 @@ abbrev OIdx (n : ℕ) : Type u := Fin (n + 1) → K.ι
 
 def ointer {n : ℕ} (t : K.OIdx n) : V.Opens := ⨅ j, K.U (t j)
 
-theorem inter_eq_ointer {n : ℕ} (s : K.Idx n) : K.inter s = K.ointer s.1 := rfl
-
 theorem ointer_le {n : ℕ} (t : K.OIdx n) (j : Fin (n + 1)) : K.ointer t ≤ K.U (t j) := iInf_le _ j
 
 def oface {n : ℕ} (t : K.OIdx (n + 1)) (j : Fin (n + 2)) : K.OIdx n := t ∘ Fin.succAbove j
@@ -36,18 +34,6 @@ theorem ointer_le_ointer_oface {n : ℕ} (t : K.OIdx (n + 1)) (j : Fin (n + 2)) 
 def ofrontFace (a b n : ℕ) (h : a + b = n) (t : K.OIdx n) : K.OIdx a := fun j => t ⟨j.1, by omega⟩
 
 def obackFace (a b n : ℕ) (h : a + b = n) (t : K.OIdx n) : K.OIdx b := fun j => t ⟨a + j.1, by omega⟩
-
-theorem ofrontFace_apply (a b n : ℕ) (h : a + b = n) (t : K.OIdx n) (j : Fin (a + 1)) :
-    K.ofrontFace a b n h t j = t ⟨j.1, by omega⟩ := rfl
-
-theorem obackFace_apply (a b n : ℕ) (h : a + b = n) (t : K.OIdx n) (j : Fin (b + 1)) :
-    K.obackFace a b n h t j = t ⟨a + j.1, by omega⟩ := rfl
-
-theorem frontFace_val (a b n : ℕ) (h : a + b = n) (s : K.Idx n) :
-    (K.frontFace a b n h s).1 = K.ofrontFace a b n h s.1 := rfl
-
-theorem backFace_val (a b n : ℕ) (h : a + b = n) (s : K.Idx n) :
-    (K.backFace a b n h s).1 = K.obackFace a b n h s.1 := rfl
 
 theorem ointer_le_ointer_ofrontFace (a b n : ℕ) (h : a + b = n) (t : K.OIdx n) :
     K.ointer t ≤ K.ointer (K.ofrontFace a b n h t) :=
@@ -66,12 +52,6 @@ theorem osort_val {n : ℕ} (t : K.OIdx n) (hinj : Function.Injective t) :
 theorem ointer_le_inter_osort {n : ℕ} (t : K.OIdx n) (hinj : Function.Injective t) :
     K.ointer t ≤ K.inter (K.osort t hinj) :=
   le_iInf fun j => iInf_le _ (Tuple.sort t j)
-
-theorem inter_osort_le_ointer {n : ℕ} (t : K.OIdx n) (hinj : Function.Injective t) :
-    K.inter (K.osort t hinj) ≤ K.ointer t :=
-  le_iInf fun j => (iInf_le _ ((Tuple.sort t).symm j)).trans (by
-    change K.U (t (Tuple.sort t ((Tuple.sort t).symm j))) ≤ K.U (t j)
-    rw [Equiv.apply_symm_apply])
 
 theorem ointer_le_preimage_ointer_comp {X Y : Scheme.{u}} (h : X ⟶ Y) (𝒲 : X.OrderedAffineCover)
     (𝒦 : Y.OrderedAffineCover) (lam : 𝒲.ι → 𝒦.ι) (hlam : ∀ w, 𝒲.U w ≤ h ⁻¹ᵁ 𝒦.U (lam w))

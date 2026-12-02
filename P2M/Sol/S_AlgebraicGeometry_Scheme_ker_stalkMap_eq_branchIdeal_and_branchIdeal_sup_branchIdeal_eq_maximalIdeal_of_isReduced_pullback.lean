@@ -742,31 +742,6 @@ theorem genericPoint_notMem_range_snd {k : Type u} [Field k] {C₁ C₂ Y : Sche
   haveI : Finite ↥C₂ := Finite.of_surjective _ hs
   exact (AlgebraicCurve.infinite_setOf_isClosed_singleton c₂) (Set.toFinite _)
 
-theorem range_mem_irreducibleComponents {C Y : Scheme.{u}} [IrreducibleSpace C] (i : C ⟶ Y) [IsClosedImmersion i]
-    (Z : Set Y) (hZ : IsClosed Z) (hcover : ∀ y : Y, y ∈ Set.range i.base ∨ y ∈ Z)
-    (hη : i.base (genericPoint C) ∉ Z) :
-    Set.range i.base ∈ irreducibleComponents Y := by
-  have hirr : IsIrreducible (Set.range i.base) := by
-    rw [← Set.image_univ]
-    exact (IrreducibleSpace.isIrreducible_univ C).image _ i.base.hom.continuous.continuousOn
-  refine ⟨hirr, fun S hS hle => ?_⟩
-  have hSsub : S ⊆ Set.range i.base ∪ Z := fun y _ => hcover y
-  rcases (isPreirreducible_iff_isClosed_union_isClosed.mp hS.isPreirreducible) _ _
-      i.isClosedEmbedding.isClosed_range hZ hSsub with h | h
-  · exact h
-  · exact absurd (h (hle ⟨genericPoint C, rfl⟩)) hη
-
-theorem genericPoint_eq_of_range {C Y : Scheme.{u}} [IrreducibleSpace C] (i : C ⟶ Y) [IsClosedImmersion i]
-    (hZ : IsIrreducible (Set.range i.base)) :
-    hZ.genericPoint = i.base (genericPoint C) := by
-  have h1 : IsGenericPoint hZ.genericPoint (Set.range i.base) := by
-    have := hZ.isGenericPoint_genericPoint_closure
-    rwa [i.isClosedEmbedding.isClosed_range.closure_eq] at this
-  have h2 : IsGenericPoint (i.base (genericPoint C)) (Set.range i.base) := by
-    show closure ({i.base (genericPoint C)} : Set ↥Y) = Set.range i.base
-    rw [← Set.image_singleton, i.isClosedEmbedding.closure_image_eq, genericPoint_closure, Set.image_univ]
-  exact h1.eq h2
-
 end X1TransvEngine
 
 end

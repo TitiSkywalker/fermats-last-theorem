@@ -115,9 +115,6 @@ theorem integral_kernel_eq_four (g : (Fin r → ℝ) → ℂ) (ξ : Fin r → �
   push_cast
   ring_nf
 
-theorem norm_four_le (g : (Fin r → ℝ) → ℂ) (ξ : Fin r → ℝ) : ‖four g ξ‖ ≤ ∫ x, ‖g x‖ :=
-  VectorFourier.norm_fourierIntegral_le_integral_norm _ _ _ _ _
-
 theorem key (hR : 0 ≤ R) (hg : ContDiff ℝ ((2 * r : ℕ) : ℕ∞) g)
     (hsupp : ∀ x : Fin r → ℝ, (∃ k, R < |x k|) → g x = 0)
     (hM : ∀ n : ℕ, n ≤ 2 * r → ∀ x : Fin r → ℝ, ‖iteratedFDeriv ℝ n g x‖ ≤ M)

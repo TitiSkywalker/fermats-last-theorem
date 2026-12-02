@@ -93,22 +93,6 @@ theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
   · simp
   · simp [h]
 
-omit B in
-theorem coordEquiv_smul_stdBasisVec (r : 𝒪) (j i : Fin 2) :
-    coordEquiv (r • stdBasisVec (𝒪 := 𝒪) K j) i = r * (Pi.single j 1 : Fin 2 → 𝒪) i := by
-  apply coordEquiv_eq_of
-  show r • ((Pi.single j (1 : K) : Fin 2 → K) i) = algebraMap 𝒪 K (r * (Pi.single j (1 : 𝒪) : Fin 2 → 𝒪) i)
-  rcases eq_or_ne i j with rfl | h
-  · rw [Pi.single_eq_same, Pi.single_eq_same, mul_one, Algebra.smul_def, mul_one]
-  · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne h, smul_zero, mul_zero, map_zero]
-
-theorem coord_tmul_smul_stdBasisVec (i j : Fin 2) (b : B) (r : 𝒪) :
-    coord B i (b ⊗ₜ[𝒪] (r • stdBasisVec (𝒪 := 𝒪) K j)) = if i = j then b * algebraMap 𝒪 B r else 0 := by
-  rw [coord_tmul, coordEquiv_smul_stdBasisVec]
-  rcases eq_or_ne i j with rfl | h
-  · simp
-  · simp [h]
-
 theorem eq_sum_coord (x : latticeBaseChange 𝒪 K B (stdFullLattice (𝒪 := 𝒪) K)) :
     x = coord B 0 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0) + coord B 1 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 1) := by
   have h := (tensorBasis B).sum_repr x
@@ -471,11 +455,6 @@ theorem isUnit_den (hdvr : IsDiscreteValuationRing 𝒪) (π : 𝒪) (hπ : Irre
     (hres : Nat.card (𝒪 ⧸ Ideal.span {π}) = r) (hA : IsNilpotent (algebraMap 𝒪 A π)) (z : A) (hz : IsUnit (z ^ r - z))
     (M : GL (Fin 2) 𝒪) : IsUnit (den M z) :=
   isUnit_linear hdvr π hπ hres hA z hz _ _ (row_not_mem_or M _ (span_singleton_ne_top_of_irreducible hπ) 1)
-
-theorem isUnit_num (hdvr : IsDiscreteValuationRing 𝒪) (π : 𝒪) (hπ : Irreducible π)
-    (hres : Nat.card (𝒪 ⧸ Ideal.span {π}) = r) (hA : IsNilpotent (algebraMap 𝒪 A π)) (z : A) (hz : IsUnit (z ^ r - z))
-    (M : GL (Fin 2) 𝒪) : IsUnit (num M z) :=
-  isUnit_linear hdvr π hπ hres hA z hz _ _ (row_not_mem_or M _ (span_singleton_ne_top_of_irreducible hπ) 0)
 
 omit [Fact r.Prime] [IsDomain 𝒪] in
 theorem isUnit_det (M : GL (Fin 2) 𝒪) :

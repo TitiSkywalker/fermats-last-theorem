@@ -68,17 +68,6 @@ theorem norm_le_zpow_sub_one_of_lt {x : v.adicCompletion K} {m : ℤ} (h : ‖x�
   have hlt : n < m := (zpow_lt_zpow_iff_right₀ (one_lt_qv K v)).1 h
   exact zpow_le_zpow_right₀ (one_lt_qv K v).le (by omega)
 
-theorem zpow_add_one_le_norm_of_lt {x : v.adicCompletion K} {m : ℤ} (h : qv K v ^ m < ‖x‖) :
-    qv K v ^ (m + 1) ≤ ‖x‖ := by
-  have hx : x ≠ 0 := by
-    rintro rfl
-    rw [norm_zero] at h
-    exact lt_irrefl _ ((zpow_pos (qv_pos K v) m).trans h)
-  obtain ⟨n, hn⟩ := exists_norm_eq_zpow K v hx
-  rw [hn] at h ⊢
-  have hlt : m < n := (zpow_lt_zpow_iff_right₀ (one_lt_qv K v)).1 h
-  exact zpow_le_zpow_right₀ (one_lt_qv K v).le (by omega)
-
 theorem exists_uniformiser : ∃ ϖ : v.adicCompletion K, ‖ϖ‖ = (qv K v)⁻¹ := by
   obtain ⟨π, hπ⟩ := HeightOneSpectrum.valuation_exists_uniformizer K v
   refine ⟨algebraMap K (v.adicCompletion K) π, ?_⟩
@@ -101,10 +90,6 @@ theorem exists_uniformiser : ∃ ϖ : v.adicCompletion K, ‖ϖ‖ = (qv K v)⁻
 theorem two_ne_zero' : (2 : v.adicCompletion K) ≠ 0 := by
   rw [show (2 : v.adicCompletion K) = algebraMap K (v.adicCompletion K) 2 by norm_num [map_ofNat]]
   exact (map_ne_zero_iff _ (algebraMap K (v.adicCompletion K)).injective).2 two_ne_zero
-
-theorem norm_two_le_one : ‖(2 : v.adicCompletion K)‖ ≤ 1 := by
-  have := IsUltrametricDist.norm_natCast_le_one (v.adicCompletion K) 2
-  rwa [Nat.cast_ofNat] at this
 
 end Local
 
@@ -195,8 +180,6 @@ scoped instance instSMulO : SMul (v.adicCompletionIntegers K) Φ.Dt :=
 @[scoped simp] theorem coe_smulO (a : v.adicCompletionIntegers K) (X : Φ.Dt) :
     ((a *' X : Φ.Dt) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) =
       (a : v.adicCompletion K) *' (X : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) := rfl
-
-theorem smulO_eq (a : v.adicCompletionIntegers K) (X : Φ.Dt) : a *' X = (a : v.adicCompletion K) *' X := rfl
 
 scoped instance instModuleO : Module (v.adicCompletionIntegers K) Φ.Dt :=
   Function.Injective.module (v.adicCompletionIntegers K) Φ.coeHom Subtype.val_injective (fun _ _ => rfl)
@@ -340,11 +323,6 @@ theorem tK_smul (a : v.adicCompletion K) (X : Φ.Dt) : Φ.tK (a *' X) = a * Φ.t
   rw [← trace_coe, coe_smulF, ← one_tmul_smul_eq, Matrix.trace_smul, trace_coe, smul_eq_mul,
     Algebra.TensorProduct.tmul_mul_tmul, one_mul]
 
-theorem tK_mul_comm (X Y : Φ.Dt) : Φ.tK (X * Y) = Φ.tK (Y * X) := by
-  apply one_tmul_injective (K := K) (L := L) (v := v)
-  show (1 : L) ⊗ₜ[K] Φ.tK (X * Y) = (1 : L) ⊗ₜ[K] Φ.tK (Y * X)
-  rw [← trace_coe, ← trace_coe, coe_mul, coe_mul, Matrix.trace_mul_comm]
-
 theorem tK_one : Φ.tK 1 = 2 := by
   apply one_tmul_injective (K := K) (L := L) (v := v)
   show (1 : L) ⊗ₜ[K] Φ.tK 1 = (1 : L) ⊗ₜ[K] 2
@@ -382,9 +360,6 @@ theorem dK_ne_zero {X : Φ.Dt} (hX : X ≠ 0) : Φ.dK X ≠ 0 := by
   have hu := Φ.hdiv _ X.2 hX'
   rw [Matrix.isUnit_iff_isUnit_det, det_coe, h0, TensorProduct.tmul_zero] at hu
   exact not_isUnit_zero hu
-
-theorem dK_eq_zero_iff {X : Φ.Dt} : Φ.dK X = 0 ↔ X = 0 :=
-  ⟨fun h => by_contra fun hX => Φ.dK_ne_zero hX h, fun h => by rw [h, dK_zero]⟩
 
 @[scoped simp] theorem coe_neg (X : Φ.Dt) :
     ((-X : Φ.Dt) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) =
@@ -671,8 +646,6 @@ def mulLeftEquiv {Z : Φ.Dt} (hZ : Z ≠ 0) : Φ.Dt ≃ₗ[v.adicCompletion K] �
     (by ext X; simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, LinearMap.id_apply, ← mul_assoc, Φ.mul_inv' hZ, one_mul])
     (by ext X; simp only [LinearMap.comp_apply, LinearMap.mulLeft_apply, LinearMap.id_apply, ← mul_assoc, Φ.inv'_mul hZ, one_mul])
 
-theorem mulLeftEquiv_apply {Z : Φ.Dt} (hZ : Z ≠ 0) (X : Φ.Dt) : Φ.mulLeftEquiv hZ X = Z * X := rfl
-
 def ℓ (Z : Φ.Dt) : Φ.Dt →ₗ[v.adicCompletionIntegers K] Φ.Dt :=
   (LinearMap.mulLeft (v.adicCompletion K) Z).restrictScalars (v.adicCompletionIntegers K)
 
@@ -840,8 +813,6 @@ scoped instance P_isTwoSided : Φ.P.IsTwoSided :=
     show ‖Φ.dK ((m : Φ.Dt) * (n : Φ.Dt))‖ < 1
     rw [dK_mul, norm_mul]
     exact mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hm n.2⟩
-
-theorem mem_P {m : Φ.Msr} : m ∈ Φ.P ↔ ‖Φ.dK (m : Φ.Dt)‖ < 1 := Iff.rfl
 
 abbrev kP : Type := Φ.Msr ⧸ Φ.P
 

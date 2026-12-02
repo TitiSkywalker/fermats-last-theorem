@@ -29,14 +29,6 @@ namespace TateCurve
 p2m_export "TateCurve" "eq_zero_of_master_rows unitSpectator norm_unitSpectator unitSpectator_ne_zero unitSpectator_ne_one unitSpectator_injective laurent_eval_eq_zero_of_infinite_roots spectatorRows rows_eval_eq_zero_of_master_at_spectators symSumNum symProdNum AddParams addDefectSum addDefectProd addDefectSum_eq_zero_iff addDefectProd_eq_zero_iff addDefectSum_q_mul_left norm_finsetSum_mul_zpow_le_of_norm_eq_one specTail specAlpha specGamma spec_eq_zero_of_master ne_zero_of_one_lt_norm norm_q_lt_one_of_qshift norm_inv_lt_one_of_one_lt_norm cauchyMulInt sum_Ico_divisorSum_mul_eq_sum_Sols Fz Gz Gz_neg Fz_mul_Gz xDivTerm_eq_mul_Fz tent tent_one cauchyMul xCoeffFull a₄Coeff a₆Coeff xfun yfun pointX pointY term b curve xCoeff addDefectDiff DiffHyp ExpansionRegion addDefectSumCoeff cauchyMulIntTriple psiCoeffFull addDefectDiffCoeff svComplex LatticeRep OnHalfLattice MuTranslation ks17_A_exports ks17_B_exports"
 p2m_open "TateCurve"
 
-theorem psiCoeffFull_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u : K},
-      psiCoeffFull u 0 = 2 * yfun u + xfun u :=
-  TateCurve.ks17_A_exports.{u_1}.1
-
-theorem psiCoeffFull_succ_eq_divisorSum : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u : K} (N : ℕ),
-      psiCoeffFull u (N + 1) = ∑ d ∈ (N + 1).divisors, (d : K) ^ 2 * (u ^ d - u⁻¹ ^ d) :=
-  TateCurve.ks17_A_exports.{u_1}.2.1
-
 theorem coeff_eq_of_hasSum_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {A Bc : ℕ → K} {ε : ℝ} (hε : 0 < ε)
     (h : ∀ q' : K, q' ≠ 0 → ‖q'‖ < ε → ∃ S : K,
       HasSum (fun N => A N * q' ^ N) S ∧ HasSum (fun N => Bc N * q' ^ N) S),
@@ -53,72 +45,11 @@ theorem expansionRegion_of_spectator : ∀ {K : Type u_1} [NontriviallyNormedFie
       ExpansionRegion q' w v :=
   TateCurve.ks17_A_exports.{u_1}.2.2.2.2.1
 
-theorem rowExpansion_of_coeff_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (hrow : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      addDefectSumCoeff u' v' M
-        = ∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)),
-      ∀ q' u' v' : K, ExpansionRegion q' u' v' → HasSum (fun M : ℕ => (∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)) * q' ^ M) (addDefectSum q' u' v') :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.1
-
-theorem diffExpansion_of_coeff_eq : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {f : K → K → ℕ → K}
-    (hcoeff : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      f u' v' M = addDefectDiffCoeff u' v' M),
-      ∀ q' u' v' : K, ExpansionRegion q' u' v' → HasSum (fun M : ℕ => f u' v' M * q' ^ M) (addDefectDiff q' u' v') :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.1
-
-theorem addDefectDiffCoeff_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1),
-      addDefectDiffCoeff u v 0 = 0 :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.1
-
-theorem sub_negY_curve : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (q x y : K),
-      y - (curve q).toAffine.negY x y = 2 * y + x :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.1
-
-theorem symAdd_sum_of_region_of_not_halfLattice : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    (hreg : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') + pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        symSumNum q (pointX q u') (pointX q v'))
-    (hp : AddParams q u v) (hloc : ¬ (OnHalfLattice q u ∧ OnHalfLattice q v)),
-      (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = symSumNum q (pointX q u) (pointX q v) :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.1
-
-theorem diff_identity_of_region_of_not_halfLattice : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    (hreg : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') - pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v')))
-    (hp : AddParams q u v) (hloc : ¬ (OnHalfLattice q u ∧ OnHalfLattice q v)),
-      (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.1
-
-theorem not_onHalfLattice_of_norm_eq_one : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q w : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hw : ‖w‖ = 1),
-      ¬ OnHalfLattice q w :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectSum_qExpansion : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} (hreg : ExpansionRegion q u v),
-      HasSum (fun N : ℕ => addDefectSumCoeff u v N * q ^ N) (addDefectSum q u v) :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectSumCoeff_zero : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1),
-      addDefectSumCoeff u v 0 = 0 :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
 theorem addDefectDiff_eq_zero_iff' : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K},
       addDefectDiff q u v = 0 ↔ (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :=
   TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
 
-theorem addDefectDiff_eq_zero_iff_curve : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K},
-      addDefectDiff q u v = 0 ↔ (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 = -((pointY q u - (curve q).toAffine.negY (pointX q u) (pointY q u)) * (pointY q v - (curve q).toAffine.negY (pointX q v) (pointY q v))) :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
 namespace AddParams p2m_export "TateCurve.AddParams" "swap v_ne_zero q_ne_zero mk" end AddParams
-p2m_open_scoped "TateCurve.AddParams" in
-theorem AddParams.latticeRep : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {q u v : K} {u' v' : K} (hp : AddParams q u v)
-    (hu' : LatticeRep q u u') (hv' : LatticeRep q v v'),
-      AddParams q u' v' :=
-  TateCurve.ks17_A_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
-
 end TateCurve
 
 namespace TateCurve
@@ -154,66 +85,6 @@ theorem svComplex_eq_simplePoleForm : ∀ {K : Type u_1} [NontriviallyNormedFiel
     {M : ℕ} (hM : 0 < M),
       svComplex u v M = 2 * ((xfun (u * v) - xfun (u * v⁻¹)) * ((xfun u - xfun v) * (xCoeff u M - xCoeff v M))) - 2 * (xfun u * xfun v) * (∑ d ∈ M.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) + (∑ d ∈ M.divisors, (d : K) * (Gz v (d : ℤ) * ((xfun u * Gz u 1) * ∑ j ∈ Finset.range (d / 2), tent u (d - 1 - 2 * j)) + Gz u (d : ℤ) * ((xfun v * Gz v 1) * ∑ j ∈ Finset.range (d / 2), tent v (d - 1 - 2 * j)))) + (∑ a ∈ Finset.Ico 1 M, (∑ d ∈ a.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) * (2 * ∑ f ∈ (M - a).divisors, (f : K) * (tent u f + tent v f))) - ∑ a ∈ Finset.Ico 1 M, (∑ d ∈ a.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) * (2 * (xfun u * xCoeff v (M - a) + xfun v * xCoeff u (M - a))) :=
   TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.1
-
-theorem Fz_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {v : K} (a : ℤ),
-      Fz v⁻¹ a = Fz v a :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.1
-
-theorem cauchyMul_comm : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (c d : ℕ → K) (N : ℕ),
-      cauchyMul c d N = cauchyMul d c N :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.1
-
-theorem phi_identity : ∀ {K : Type u_1} [NontriviallyNormedField K] [CharZero K] {v : K} (hv : v ≠ 0) (M : ℕ),
-      (∑ e ∈ M.divisors, (e : K) ^ 3 * Fz v (e : ℤ)) + 12 * (sigma 3 M : K) = 6 * cauchyMulInt (xCoeffFull v) (xCoeffFull v) M + xCoeff v M + 12 * ∑ d ∈ M.divisors, (d : K) * tent v d :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.1
-
-theorem xfun_add_mul_xfun_sub_mul_Fz_sub : ∀ {K : Type u_1} [NontriviallyNormedField K] {u v : K} (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1)
-    (hv1 : v ≠ 1) (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) (d : ℕ),
-      (xfun (u * v) + xfun (u * v⁻¹)) * ((xfun u - xfun v) * (Fz u (d : ℤ) - Fz v (d : ℤ))) = -(((u - v) * (u ^ d - v ^ d) * (∑ i ∈ Finset.range d, (u * v) ^ i) * ((u * v) ^ d)⁻¹ + (u - v⁻¹) * (u ^ d - (v ^ d)⁻¹) * (∑ i ∈ Finset.range d, (u * v⁻¹) ^ i) * ((u * v⁻¹) ^ d)⁻¹) * (xfun u * xfun v)) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.1
-
-theorem xCoeff_sub_xCoeff_divisorSum : ∀ {K : Type u_1} [NontriviallyNormedField K] (u v : K) (M : ℕ),
-      xCoeff u M - xCoeff v M = ∑ d ∈ M.divisors, (d : K) * (Fz u (d : ℤ) - Fz v (d : ℤ)) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem xCoeff_mul_add_xCoeff_mul_inv : ∀ {K : Type u_1} [NontriviallyNormedField K] {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) (n : ℕ),
-      xCoeff (u * v) n + xCoeff (u * v⁻¹) n = ∑ d ∈ n.divisors, (d : K) * (Fz u (d : ℤ) * Fz v (d : ℤ) + 2 * Fz u (d : ℤ) + 2 * Fz v (d : ℤ)) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem xCoeff_eq_sum_mul_Fz : ∀ {K : Type u_1} [NontriviallyNormedField K] (v : K) (N : ℕ),
-      xCoeff v N = ∑ d ∈ N.divisors, (d : K) * Fz v (d : ℤ) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem xfun_mul_mul_Fz_sub_mul_Fz_sub : ∀ {K : Type u_1} [NontriviallyNormedField K] {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) (huv1 : u * v ≠ 1)
-    (a b : ℕ),
-      xfun (u * v) * ((Fz u (a : ℤ) - Fz v (a : ℤ)) * (Fz u (b : ℤ) - Fz v (b : ℤ))) = (u ^ a - v ^ a) * (u ^ b - v ^ b) * (u * v * (∑ i ∈ Finset.range a, (u * v) ^ i) * (∑ i ∈ Finset.range b, (u * v) ^ i) * ((u * v) ^ a)⁻¹ * ((u * v) ^ b)⁻¹) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem xfun_mul_inv_mul_Fz_sub_mul_Fz_sub : ∀ {K : Type u_1} [NontriviallyNormedField K] {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) (huv1 : u * v⁻¹ ≠ 1)
-    (a b : ℕ),
-      xfun (u * v⁻¹) * ((Fz u (a : ℤ) - Fz v (a : ℤ)) * (Fz u (b : ℤ) - Fz v (b : ℤ))) = (u ^ a - (v ^ a)⁻¹) * (u ^ b - (v ^ b)⁻¹) * (u * v⁻¹ * (∑ i ∈ Finset.range a, (u * v⁻¹) ^ i) * (∑ i ∈ Finset.range b, (u * v⁻¹) ^ i) * ((u * v⁻¹) ^ a)⁻¹ * ((u * v⁻¹) ^ b)⁻¹) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectSumCoeff_eq_boundary_add_int : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (u v : K) {M : ℕ} (hM : 0 < M),
-      addDefectSumCoeff u v M = ((xfun (u * v) + xfun (u * v⁻¹)) * cauchyMulInt (fun i => xCoeffFull u i - xCoeffFull v i) (fun i => xCoeffFull u i - xCoeffFull v i) M + 2 * ((xfun (u * v) + xfun (u * v⁻¹)) * ((xfun u - xfun v) * (xCoeff u M - xCoeff v M))) + (xCoeff (u * v) M + xCoeff (u * v⁻¹) M) * (xfun u - xfun v) ^ 2 + ∑ a ∈ Finset.Ico 1 M, (xCoeff (u * v) a + xCoeff (u * v⁻¹) a) * (2 * ((xfun u - xfun v) * (xCoeff u (M - a) - xCoeff v (M - a))) + cauchyMulInt (fun i => xCoeffFull u i - xCoeffFull v i) (fun i => xCoeffFull u i - xCoeffFull v i) (M - a))) - (2 * (xfun u ^ 2 * xCoeff v M) + 4 * (xfun u * xfun v * xCoeff u M) + 4 * (xfun u * cauchyMulInt (xCoeffFull u) (xCoeffFull v) M) + 2 * (xfun v * cauchyMulInt (xCoeffFull u) (xCoeffFull u) M) + 2 * cauchyMulIntTriple (xCoeffFull u) (xCoeffFull u) (xCoeffFull v) M) - (4 * (xfun u * xfun v * xCoeff v M) + 2 * (xfun u * cauchyMulInt (xCoeffFull v) (xCoeffFull v) M) + 2 * (xfun v ^ 2 * xCoeff u M) + 4 * (xfun v * cauchyMulInt (xCoeffFull u) (xCoeffFull v) M) + 2 * cauchyMulIntTriple (xCoeffFull u) (xCoeffFull v) (xCoeffFull v) M) - (xfun u * xCoeff v M + xfun v * xCoeff u M + cauchyMulInt (xCoeffFull u) (xCoeffFull v) M) - (2 * (a₄Coeff M * xfun u) + 2 * cauchyMulInt a₄Coeff (xCoeffFull u) M) - (2 * (a₄Coeff M * xfun v) + 2 * cauchyMulInt a₄Coeff (xCoeffFull v) M) - 4 * a₆Coeff M :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem cauchyMulInt_psiCoeffFull_eq_rows : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] (u v : K) (M : ℕ),
-      cauchyMulInt (psiCoeffFull u) (psiCoeffFull v) M = ∑ i ∈ Finset.Ico 1 M, ∑ d ∈ i.divisors, ∑ e ∈ (M - i).divisors, (d : K) ^ 2 * (e : K) ^ 2 * (Gz u (d : ℤ) * Gz v (e : ℤ)) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem Fz_mul_Fz_mul_Gz : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u : K} (hu : u ≠ 0) (a b c : ℤ),
-      Fz u a * Fz u b * Gz u c = Gz u (a + b + c) - Gz u (a + b - c) + Gz u (a - b + c) - Gz u (a - b - c) - 2 * Gz u (a + c) + 2 * Gz u (a - c) - 2 * Gz u (b + c) + 2 * Gz u (b - c) + 4 * Gz u c :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem addDefectDiffCoeff_eq_absorbed : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu : u ≠ 0) (hv : v ≠ 0)
-    (huvm : u * v ≠ 1) (huvd : u * v⁻¹ ≠ 1) {M : ℕ} (hM : 0 < M),
-      addDefectDiffCoeff u v M = (∑ b ∈ Finset.Ico 1 M, ∑ d ∈ b.divisors, ∑ e ∈ (M - b).divisors, (d : K) * (e : K) * ∑ i ∈ Finset.range d, ∑ i' ∈ Finset.range e, (Gz u ((i : ℤ) + i' + 1) * Gz v ((i : ℤ) + i' + 1 - d - e) - Gz u ((i : ℤ) + i' + 1 - e) * Gz v ((i : ℤ) + i' + 1 - d))) + (∑ b ∈ Finset.Ico 1 M, (∑ d ∈ b.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) * cauchyMulInt (fun i => xCoeffFull u i - xCoeffFull v i) (fun i => xCoeffFull u i - xCoeffFull v i) (M - b)) + cauchyMulInt (psiCoeffFull u) (psiCoeffFull v) M + svComplex u v M :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.1
-
-theorem crossInterior_block_eq_rows : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] {u v : K} (hu : u ≠ 0) (hv : v ≠ 0) (M : ℕ),
-      ∑ b ∈ Finset.Ico 1 M, (∑ d ∈ b.divisors, (d : K) * (Gz u (d : ℤ) * Gz v (d : ℤ))) * cauchyMulInt (fun i => xCoeffFull u i - xCoeffFull v i) (fun i => xCoeffFull u i - xCoeffFull v i) (M - b) = ∑ b ∈ Finset.Ico 1 M, ∑ d ∈ b.divisors, ∑ c ∈ Finset.Ico 1 (M - b), ∑ e ∈ c.divisors, ∑ f ∈ (M - b - c).divisors, (d : K) * (e : K) * (f : K) * ((Gz u ((e : ℤ) + f + d) - Gz u ((e : ℤ) + f - d) + Gz u ((e : ℤ) - f + d) - Gz u ((e : ℤ) - f - d) - 2 * Gz u ((e : ℤ) + d) + 2 * Gz u ((e : ℤ) - d) - 2 * Gz u ((f : ℤ) + d) + 2 * Gz u ((f : ℤ) - d) + 4 * Gz u (d : ℤ)) * Gz v (d : ℤ) - (Gz u ((e : ℤ) + d) - Gz u ((e : ℤ) - d) - 2 * Gz u (d : ℤ)) * (Gz v ((f : ℤ) + d) - Gz v ((f : ℤ) - d) - 2 * Gz v (d : ℤ)) - (Gz u ((f : ℤ) + d) - Gz u ((f : ℤ) - d) - 2 * Gz u (d : ℤ)) * (Gz v ((e : ℤ) + d) - Gz v ((e : ℤ) - d) - 2 * Gz v (d : ℤ)) + Gz u (d : ℤ) * (Gz v ((e : ℤ) + f + d) - Gz v ((e : ℤ) + f - d) + Gz v ((e : ℤ) - f + d) - Gz v ((e : ℤ) - f - d) - 2 * Gz v ((e : ℤ) + d) + 2 * Gz v ((e : ℤ) - d) - 2 * Gz v ((f : ℤ) + d) + 2 * Gz v ((f : ℤ) - d) + 4 * Gz v (d : ℤ))) :=
-  TateCurve.ks17_B_exports.{u_1}.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2
 
 end TateCurve
 
@@ -935,26 +806,6 @@ end EnvBoundedDescent
 
 section EnvEngineWiring
 
-theorem eq_zero_of_master_rows_odd_envelope {B : ℝ} {d : ℕ} {c : ℕ → ℕ → K} {q u g : K}
-    (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hmaster : ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k - w⁻¹ ^ k)
-        = specAlpha c w M - specTail c w M)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k - u⁻¹ ^ k)) * q ^ M) g) :
-    g = 0 := by
-  have hzero := spec_eq_zero_of_master_odd_envelope hB hc hmaster
-  have hfun : (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k - u⁻¹ ^ k)) * q ^ M) = fun _ => 0 := by
-    funext M
-    have hsum0 : ∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k - u⁻¹ ^ k) = 0 := by
-      refine Finset.sum_eq_zero fun k hk => ?_
-      have hk' := Finset.mem_Icc.mp hk
-      rw [hzero M k hk'.1 hk'.2, zero_mul]
-    rw [hsum0, zero_mul]
-  rw [hfun] at hrepr
-  exact hrepr.unique hasSum_zero
-
 end EnvEngineWiring
 
 section EnvSpectatorUpgrade
@@ -990,16 +841,6 @@ end EnvSpectatorUpgrade
 section EnvD1Conclusions
 
 variable {q u v : K}
-
-theorem addDefectDiff_eq_zero_of_rows_odd_envelope {B : ℝ} {d : ℕ} {c : ℕ → ℕ → K}
-    (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hmaster : ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k - w⁻¹ ^ k)
-        = specAlpha c w M - specTail c w M)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k - u⁻¹ ^ k)) * q ^ M) (addDefectDiff q u v)) :
-    addDefectDiff q u v = 0 :=
-  eq_zero_of_master_rows_odd_envelope hB hc hmaster hrepr
 
 private lemma laurentRows_repr_eq_zero_odd_env_C1EnvelopeEngine {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
     (hzero : ∀ M k : ℕ, 1 ≤ k → k ≤ M → ∀ v : K, v ≠ 0 →
@@ -1073,21 +914,6 @@ theorem diff_identity_of_rowExpansion_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 �
     (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
       -((2 * pointY q u + pointX q u) * (2 * pointY q v + pointX q v)) :=
   addDefectDiff_eq_zero_iff'.mp
-    (addDefectDiff_eq_zero_of_rowExpansion_odd_envelope hB ha hexp hreg)
-
-theorem diff_identity_curve_of_rowExpansion_odd_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (ha : ∀ M k j, ‖a M k j‖ ≤ B * ((M : ℝ) + 1) ^ d)
-    (hexp : ∀ q' u' v' : K, ExpansionRegion q' u' v' →
-      HasSum (fun M : ℕ =>
-        (∑ k ∈ Finset.Icc 1 M,
-            (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k - u'⁻¹ ^ k)) * q' ^ M)
-        (addDefectDiff q' u' v'))
-    (hreg : ExpansionRegion q u v) :
-    (pointX q (u * v) - pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      -((pointY q u - (curve q).toAffine.negY (pointX q u) (pointY q u)) *
-        (pointY q v - (curve q).toAffine.negY (pointX q v) (pointY q v))) :=
-  addDefectDiff_eq_zero_iff_curve.mp
     (addDefectDiff_eq_zero_of_rowExpansion_odd_envelope hB ha hexp hreg)
 
 end EnvD1Conclusions
@@ -1883,26 +1709,6 @@ end EnvBoundedDescentEven
 
 section EnvEngineWiringEven
 
-theorem eq_zero_of_master_rows_envelope {B : ℝ} {d : ℕ} {c : ℕ → ℕ → K} {q u g : K}
-    (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hmaster : ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha c w M + specTail c w M + specGamma c M)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M) g) :
-    g = 0 := by
-  have hzero := spec_eq_zero_of_master_envelope hB hc hmaster
-  have hfun : (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M) = fun _ => 0 := by
-    funext M
-    have hsum0 : ∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2) = 0 := by
-      refine Finset.sum_eq_zero fun k hk => ?_
-      have hk' := Finset.mem_Icc.mp hk
-      rw [hzero M k hk'.1 hk'.2, zero_mul]
-    rw [hsum0, zero_mul]
-  rw [hfun] at hrepr
-  exact hrepr.unique hasSum_zero
-
 end EnvEngineWiringEven
 
 section EnvSpectatorUpgradeEven
@@ -1940,17 +1746,6 @@ section EnvConclusionsEven
 
 variable {q u v : K}
 
-theorem symAdd_sum_of_rows_envelope {B : ℝ} {d : ℕ} {c : ℕ → ℕ → K}
-    (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B * ((N : ℝ) + 1) ^ d)
-    (hmaster : ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha c w M + specTail c w M + specGamma c M)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M) (addDefectSum q u v)) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) :=
-  addDefectSum_eq_zero_iff.mp (eq_zero_of_master_rows_envelope hB hc hmaster hrepr)
-
 private lemma laurentRows_repr_eq_zero_env_C1EnvelopeEngineEven {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
     (hzero : ∀ M k : ℕ, 1 ≤ k → k ≤ M → ∀ v : K, v ≠ 0 →
       ∑ j ∈ s M k, a M k j * v ^ j = 0)
@@ -1965,86 +1760,6 @@ private lemma laurentRows_repr_eq_zero_env_C1EnvelopeEngineEven {s : ℕ → ℕ
     have hk' := Finset.mem_Icc.mp hk
     rw [hzero M k hk'.1 hk'.2 v hv0, zero_mul]
   rw [hsum0, zero_mul]
-
-theorem symAdd_sum_of_laurentRows_envelope (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (ha : ∀ M k j, ‖a M k j‖ ≤ B * ((M : ℝ) + 1) ^ d)
-    (hmaster : ∀ n : ℕ, ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M,
-          spectatorRows s a (unitSpectator q n) M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha (spectatorRows s a (unitSpectator q n)) w M
-          + specTail (spectatorRows s a (unitSpectator q n)) w M
-          + specGamma (spectatorRows s a (unitSpectator q n)) M)
-    (hv0 : v ≠ 0)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v ^ j) * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M)
-      (addDefectSum q u v)) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) := by
-  have hzero := rows_eval_eq_zero_of_master_at_spectators_envelope hq0 hq hB ha hmaster
-  rw [laurentRows_repr_eq_zero_env_C1EnvelopeEngineEven hzero hv0] at hrepr
-  exact addDefectSum_eq_zero_iff.mp (hrepr.unique hasSum_zero)
-
-theorem symAdd_prod_of_laurentRows_envelope (hq0 : q ≠ 0) (hq : ‖q‖ < 1)
-    {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (ha : ∀ M k j, ‖a M k j‖ ≤ B * ((M : ℝ) + 1) ^ d)
-    (hmaster : ∀ n : ℕ, ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M,
-          spectatorRows s a (unitSpectator q n) M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha (spectatorRows s a (unitSpectator q n)) w M
-          + specTail (spectatorRows s a (unitSpectator q n)) w M
-          + specGamma (spectatorRows s a (unitSpectator q n)) M)
-    (hv0 : v ≠ 0)
-    (hrepr : HasSum (fun M : ℕ =>
-      (∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v ^ j) * (u ^ k + u⁻¹ ^ k - 2)) * q ^ M)
-      (addDefectProd q u v)) :
-    pointX q (u * v) * pointX q (u * v⁻¹) * (pointX q u - pointX q v) ^ 2 =
-      symProdNum q (pointX q u) (pointX q v) := by
-  have hzero := rows_eval_eq_zero_of_master_at_spectators_envelope hq0 hq hB ha hmaster
-  rw [laurentRows_repr_eq_zero_env_C1EnvelopeEngineEven hzero hv0] at hrepr
-  exact addDefectProd_eq_zero_iff.mp (hrepr.unique hasSum_zero)
-
-set_option maxHeartbeats 4000000 in
-
-theorem symAdd_sum_of_rowExpansion_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (ha : ∀ M k j, ‖a M k j‖ ≤ B * ((M : ℝ) + 1) ^ d)
-    (hexp : ∀ q' u' v' : K, ExpansionRegion q' u' v' →
-      HasSum (fun M : ℕ =>
-        (∑ k ∈ Finset.Icc 1 M,
-            (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)) * q' ^ M)
-        (addDefectSum q' u' v'))
-    (hreg : ExpansionRegion q u v) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) := by
-  have hq0 : q ≠ 0 := hreg.params.q_ne_zero
-  have hq1 : ‖q‖ < 1 := hreg.norm_q_lt_one
-  have hv0 : v ≠ 0 := hreg.params.v_ne_zero
-  refine symAdd_sum_of_laurentRows_envelope hq0 hq1 hB ha ?_ hv0 (hexp q u v hreg)
-
-  intro n
-  have hsp_norm : ‖unitSpectator q n‖ = 1 := norm_unitSpectator hq0 hq1 n
-  have hsp_ne1 : unitSpectator q n ≠ 1 := unitSpectator_ne_one hq0 n
-  refine master_of_hasSum_qshift_envelope hB (spectatorRows s a (unitSpectator q n))
-    (fun N k => norm_spectatorRows_le_envEv_C1EnvelopeEngineEven hB ha hsp_norm N k)
-    (g := fun q' u' => addDefectSum q' u' (unitSpectator q n))
-    (fun q' w' hq'0 _hw' _hq'w' => addDefectSum_q_mul_left hq'0) ?_
-  intro q' w' hq'0 hlo hhi hwne
-  exact hexp q' w' (unitSpectator q n)
-    (expansionRegion_of_spectator hq'0 hlo hhi hwne hsp_norm hsp_ne1)
-
-theorem symAdd_sum_of_coeff_eq_envelope {B : ℝ} {d : ℕ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (ha : ∀ M k j, ‖a M k j‖ ≤ B * ((M : ℝ) + 1) ^ d)
-    (hrow : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      addDefectSumCoeff u' v' M
-        = ∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2))
-    (hreg : ExpansionRegion q u v) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) :=
-  symAdd_sum_of_rowExpansion_envelope hB ha (rowExpansion_of_coeff_eq hrow) hreg
 
 end EnvConclusionsEven
 

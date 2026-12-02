@@ -117,9 +117,6 @@ noncomputable def πL : X.toLocallyRingedSpace ⟶ QL ρ := (cofork ρ).π
 
 lemma cofork_π : (cofork ρ).π = πL ρ := rfl
 
-lemma πL_toShHom :
-    (πL ρ).toShHom = coequalizer.π (fL ρ).toShHom (gL ρ).toShHom := rfl
-
 private lemma _root_.P2mKcFinQuot.condition : fL ρ ≫ πL ρ = gL ρ ≫ πL ρ := (cofork ρ).condition
 
 p2m_export "P2mKcFinQuot" "condition"
@@ -727,11 +724,6 @@ lemma IsRingedQuot.apply_act (g : G) (x : X) : π.base ((ρ g).hom.base x) = π.
   simp only [LocallyRingedSpace.comp_base, TopCat.comp_app] at this
   exact this
 
-lemma IsRingedQuot.pre_act (g : G) (V : Opens Y) : (ρ g).hom ⁻¹ᵁ pre π V = pre π V := by
-  ext x
-  change π.base ((ρ g).hom.base x) ∈ V ↔ π.base x ∈ V
-  rw [H.apply_act]
-
 noncomputable def IsRingedQuot.act (V : Opens Y) (g : G) : Γ(X, pre π V) →+* Γ(X, pre π V) :=
   ((ρ g).hom.appLE (pre π V) (pre π V) (pre_le_of_comm H.comm V g)).hom
 
@@ -1122,8 +1114,6 @@ noncomputable def Q : Scheme.{u} where
     exact ⟨⟨imOpen ρ U hGU, hy⟩, _, ⟨@asIso _ _ _ _ (Zr (imOpen ρ U hGU)).toΓSpec hiso⟩⟩
 
 noncomputable def πQ : X ⟶ Q ρ hadm := ⟨πL ρ⟩
-
-lemma πQ_toLRSHom : (πQ ρ hadm).toLRSHom = πL ρ := rfl
 
 lemma act_comp_πQ (g : G) : (ρ g).hom ≫ πQ ρ hadm = πQ ρ hadm :=
   Scheme.Hom.ext' (act_comp_πL ρ g)

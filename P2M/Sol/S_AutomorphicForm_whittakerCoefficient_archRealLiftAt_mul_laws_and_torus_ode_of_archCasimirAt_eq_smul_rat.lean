@@ -285,8 +285,6 @@ open LanglandsTunnell.Converse
 theorem det_unip (t : ℝ) : (ArchR.unip t).det = 1 := by
   simp [ArchR.unip, Matrix.det_fin_two_of]
 
-theorem unipotentGL2_real_coe (t : ℝ) : ((unipotentGL2 t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = ArchR.unip t := rfl
-
 theorem mkOfDetNeZero_unip_mul (t : ℝ) (x : Matrix (Fin 2) (Fin 2) ℝ) (hx : x.det ≠ 0)
     (h : (ArchR.unip t * x).det ≠ 0) :
     Matrix.GeneralLinearGroup.mkOfDetNeZero (ArchR.unip t * x) h =

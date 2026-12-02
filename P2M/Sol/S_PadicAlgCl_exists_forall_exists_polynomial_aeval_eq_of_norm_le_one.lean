@@ -61,9 +61,6 @@ lemma ν_zero : ν p (0 : L) = 0 := by simp [ν_def]
 
 lemma ν_neg (y : L) : ν p (-y) = ν p y := by simp [ν_def]
 
-lemma ν_eq_zero_iff (y : L) : ν p y = 0 ↔ y = 0 := by
-  rw [ν_def, norm_eq_zero, map_eq_zero_iff (emb p L) (emb_injective p)]
-
 lemma ν_pos_iff (y : L) : 0 < ν p y ↔ y ≠ 0 := by
   rw [ν_def, norm_pos_iff, ne_eq, map_eq_zero_iff (emb p L) (emb_injective p)]
 
@@ -76,11 +73,6 @@ lemma ν_div (y z : L) : ν p (y / z) = ν p y / ν p z := by
 lemma ν_add_le (y z : L) : ν p (y + z) ≤ max (ν p y) (ν p z) := by
   simp only [ν_def, map_add]
   exact IsUltrametricDist.norm_add_le_max _ _
-
-lemma ν_sub_le (y z : L) : ν p (y - z) ≤ max (ν p y) (ν p z) := by
-  rw [sub_eq_add_neg]
-  refine (ν_add_le p y (-z)).trans ?_
-  rw [ν_neg]
 
 lemma ν_add_eq_max_of_ne {y z : L} (h : ν p y ≠ ν p z) :
     ν p (y + z) = max (ν p y) (ν p z) := by

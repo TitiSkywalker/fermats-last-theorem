@@ -96,11 +96,6 @@ theorem truncate_map_mem_fontaineKer {X : WittVector p ℛ}
     WittVector.truncate n (WittVector.map π X) ∈ fontaineKer p n π :=
   ⟨X, rfl, hX⟩
 
-variable (p π) in
-
-theorem fontaineKer_zero : fontaineKer p 0 π = ⊤ :=
-  eq_top_iff.2 fun a _ => ⟨0, TruncatedWittVector.ext fun i => i.elim0, by simp⟩
-
 theorem coeff_mem_ker_of_truncate_map_eq_zero {X : WittVector p ℛ}
     (h : WittVector.truncate n (WittVector.map π X) = 0) (i : ℕ) (hi : i < n) :
     X.coeff i ∈ RingHom.ker π := by
@@ -134,17 +129,6 @@ theorem exists_truncate_map_eq (hπs : Surjective π) (a : TruncatedWittVector p
   obtain ⟨Z, rfl⟩ := WittVector.truncate_surjective p n A a
   obtain ⟨X, rfl⟩ := WittVector.map_surjective π hπs Z
   exact ⟨X, rfl⟩
-
-theorem mem_fontaineKer_iff_forall (hπ : RingHom.ker π ≤ Ideal.span {(p : ℛ)}) (hπs : Surjective π)
-    (a : TruncatedWittVector p n A) :
-    a ∈ fontaineKer p n π ↔ ∀ X : WittVector p ℛ, WittVector.truncate n (WittVector.map π X) = a →
-      WittVector.ghostComponent (n - 1) X ∈ Ideal.span {(p : ℛ) ^ n} := by
-  constructor
-  · rintro ha X rfl
-    exact (truncate_map_mem_fontaineKer_iff hπ X).1 ha
-  · intro h
-    obtain ⟨X, rfl⟩ := exists_truncate_map_eq hπs a
-    exact truncate_map_mem_fontaineKer (h X rfl)
 
 theorem truncate_map_verschiebung (X : WittVector p ℛ) :
     WittVector.truncate (n + 1) (WittVector.map π (WittVector.verschiebung X)) =
@@ -195,12 +179,6 @@ theorem mem_fontaineKer_of_shiftLE_mem (hp' : (p : ℛ) ∈ nonZeroDivisors ℛ)
     rw [← shiftLE_shiftLE h (Nat.le_succ m), shiftLE_succ] at ha
     exact ih (mem_fontaineKer_of_shift_mem hp' hπ hπs ha)
 
-theorem shiftLE_mem_fontaineKer_iff (hp' : (p : ℛ) ∈ nonZeroDivisors ℛ)
-    (hπ : RingHom.ker π ≤ Ideal.span {(p : ℛ)}) (hπs : Surjective π) {m : ℕ} (h : n ≤ m)
-    (a : TruncatedWittVector p n A) :
-    shiftLE h a ∈ fontaineKer p m π ↔ a ∈ fontaineKer p n π :=
-  ⟨mem_fontaineKer_of_shiftLE_mem hp' hπ hπs h, shiftLE_mem_fontaineKer h⟩
-
 theorem map_mem_fontaineKer {ℛ' : Type w} [CommRing ℛ'] {A' : Type u'} [CommRing A']
     (f : ℛ →+* ℛ') (g : A →+* A') (π' : ℛ' →+* A') (hcomm : π'.comp f = g.comp π)
     {a : TruncatedWittVector p n A} (ha : a ∈ fontaineKer p n π) :
@@ -215,17 +193,6 @@ theorem map_mem_fontaineKer {ℛ' : Type w} [CommRing ℛ'] {A' : Type u'} [Comm
   · rw [WittGhost.ghostComponent_map, Ideal.mem_span_singleton, ← map_natCast f p, ← map_pow]
     exact map_dvd f (Ideal.mem_span_singleton.1 hX)
 
-theorem eq_zero_of_mem_fontaineKer_one (hA : (p : A) = 0) {a : TruncatedWittVector p 1 A}
-    (ha : a ∈ fontaineKer p 1 π) : a = 0 := by
-  obtain ⟨X, rfl, hX⟩ := ha
-  rw [Nat.sub_self, WittVector.ghostComponent_apply, wittPolynomial_zero, MvPolynomial.aeval_X,
-    pow_one] at hX
-  obtain ⟨b, hb⟩ := Ideal.mem_span_singleton'.1 hX
-  refine TruncatedWittVector.ext fun i => ?_
-  rw [WittVector.coeff_truncate, TruncatedWittVector.coeff_zero, WittVector.map_coeff,
-    show ((i : Fin 1) : ℕ) = 0 from Subsingleton.elim (α := Fin 1) i 0 ▸ rfl, ← hb, map_mul,
-    map_natCast, hA, mul_zero]
-
 end FontaineKer
 
 end TruncWitt
@@ -237,19 +204,7 @@ variable {ℛ : Type u} [CommRing ℛ] {A : Type v} [CommRing A] [Bialgebra R A]
 
 open TruncWitt DieudonneModule
 
-noncomputable def fontaineHodgeLevel : AddSubgroup (wittHom R p n A) :=
-  (fontaineKer p n π).addSubgroupOf (wittHom R p n A)
-
 variable {R p n π}
-
-theorem mem_fontaineHodgeLevel_iff (x : wittHom R p n A) :
-    x ∈ fontaineHodgeLevel R p n π ↔ (x : TruncatedWittVector p n A) ∈ fontaineKer p n π :=
-  Iff.rfl
-
-theorem wittHomShiftLE_mem_fontaineHodgeLevel {m : ℕ} (h : n ≤ m) {x : wittHom R p n A}
-    (hx : x ∈ fontaineHodgeLevel R p n π) :
-    wittHomShiftLE R p A h x ∈ fontaineHodgeLevel R p m π :=
-  shiftLE_mem_fontaineKer h hx
 
 variable (R p π) in
 

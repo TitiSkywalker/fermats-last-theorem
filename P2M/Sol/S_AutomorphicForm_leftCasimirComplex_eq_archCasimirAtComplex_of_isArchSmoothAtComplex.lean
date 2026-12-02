@@ -262,13 +262,6 @@ theorem D1_smul (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) (
   rw [map_smul, Complex.real_smul]
   rfl
 
-theorem archDerivAtComplex_comm {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (i j : ArchDirComplex)
-    (g : AdelicGL2 (𝓞 F) F) :
-    archDerivAtComplex hw i (archDerivAtComplex hw j φ) g - archDerivAtComplex hw j (archDerivAtComplex hw i φ) g =
-      D1 hw φ g (archDirMatrixComplex i * archDirMatrixComplex j - archDirMatrixComplex j * archDirMatrixComplex i) := by
-  rw [archDerivAtComplex_archDerivAtComplex_eq hw hφ, archDerivAtComplex_archDerivAtComplex_eq hw hφ, D2_symm hw hφ g (archDirMatrixComplex j), D1_sub]
-  ring
-
 end ArchCxGL
 
 namespace ArchCxGL
@@ -447,11 +440,6 @@ def AdM (M : GL (Fin 2) ℂ) (X : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (
   ((M⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) * X * (M : Matrix (Fin 2) (Fin 2) ℂ)
 
 omit hw in
-theorem AdM_smul (M : GL (Fin 2) ℂ) (c : ℂ) (X : Matrix (Fin 2) (Fin 2) ℂ) : AdM M (c • X) = c • AdM M X := by
-  unfold AdM
-  rw [Matrix.mul_smul, Matrix.smul_mul]
-
-omit hw in
 theorem trace_archDirMatrixComplex (d : ArchDirComplex) : Matrix.trace (archDirMatrixComplex d) = 0 := by
   cases d <;> simp [archDirMatrixComplex, Matrix.trace_fin_two]
 
@@ -470,19 +458,6 @@ theorem eq_smul_archDirMatrixComplex (Y : Matrix (Fin 2) (Fin 2) ℂ) (hY : Y 1 
   ext i j
   fin_cases i <;> fin_cases j <;> simp [archDirMatrixComplex, hY]
 
-omit hw in
-
-theorem eq_real_smul_archDirMatrixComplex (Y : Matrix (Fin 2) (Fin 2) ℂ) (hY : Y 1 1 = -Y 0 0) :
-    Y = (Y 0 0).re • archDirMatrixComplex .H + (Y 0 0).im • archDirMatrixComplex .iH +
-      (Y 0 1).re • archDirMatrixComplex .E + (Y 0 1).im • archDirMatrixComplex .iE +
-      (Y 1 0).re • archDirMatrixComplex .Fm + (Y 1 0).im • archDirMatrixComplex .iFm := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [archDirMatrixComplex, hY, Complex.real_smul]
-  first
-    | exact (Complex.re_add_im _).symm
-    | (rw [← neg_add, Complex.re_add_im])
-
 def cf (M : GL (Fin 2) ℂ) (d e : ArchDir) : ℂ :=
   match e with
   | .H => (AdM M (archDirMatrixComplex d.toComplex)) 0 0
@@ -498,42 +473,17 @@ def cr (M : GL (Fin 2) ℂ) (d : ArchDirComplex) (e : ArchDirComplex) : ℝ :=
   | .Fm => ((AdM M (archDirMatrixComplex d)) 1 0).re
   | .iFm => ((AdM M (archDirMatrixComplex d)) 1 0).im
 
-def Dconj (M : GL (Fin 2) ℂ) (d : ArchDirComplex) (θ : AdelicGL2 (𝓞 F) F → ℂ) : AdelicGL2 (𝓞 F) F → ℂ :=
-  (cr M d .H : ℂ) • archDerivAtComplex hw .H θ + (cr M d .iH : ℂ) • archDerivAtComplex hw .iH θ +
-    (cr M d .E : ℂ) • archDerivAtComplex hw .E θ + (cr M d .iE : ℂ) • archDerivAtComplex hw .iE θ +
-    (cr M d .Fm : ℂ) • archDerivAtComplex hw .Fm θ + (cr M d .iFm : ℂ) • archDerivAtComplex hw .iFm θ
-
 def DelConj (M : GL (Fin 2) ℂ) (d : ArchDir) (θ : AdelicGL2 (𝓞 F) F → ℂ) : AdelicGL2 (𝓞 F) F → ℂ :=
   cf M d .H • archDelAt hw .H θ + cf M d .E • archDelAt hw .E θ + cf M d .Fm • archDelAt hw .Fm θ
-
-theorem isArchSmoothAtComplex_Dconj (M : GL (Fin 2) ℂ) (d : ArchDirComplex) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hθ : IsArchSmoothAtComplex hw θ) : IsArchSmoothAtComplex hw (Dconj hw M d θ) :=
-  ((((((hθ.archDerivAtComplex .H).smul _).add ((hθ.archDerivAtComplex .iH).smul _)).add
-    ((hθ.archDerivAtComplex .E).smul _)).add ((hθ.archDerivAtComplex .iE).smul _)).add
-    ((hθ.archDerivAtComplex .Fm).smul _)).add ((hθ.archDerivAtComplex .iFm).smul _)
 
 theorem isArchSmoothAtComplex_DelConj (M : GL (Fin 2) ℂ) (d : ArchDir) {θ : AdelicGL2 (𝓞 F) F → ℂ}
     (hθ : IsArchSmoothAtComplex hw θ) : IsArchSmoothAtComplex hw (DelConj hw M d θ) :=
   (((hθ.archDelAt .H).smul _).add ((hθ.archDelAt .E).smul _)).add ((hθ.archDelAt .Fm).smul _)
 
-theorem Dconj_apply (M : GL (Fin 2) ℂ) (d : ArchDirComplex) (θ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) :
-    Dconj hw M d θ g = (cr M d .H : ℂ) * archDerivAtComplex hw .H θ g + (cr M d .iH : ℂ) * archDerivAtComplex hw .iH θ g +
-      (cr M d .E : ℂ) * archDerivAtComplex hw .E θ g + (cr M d .iE : ℂ) * archDerivAtComplex hw .iE θ g +
-      (cr M d .Fm : ℂ) * archDerivAtComplex hw .Fm θ g + (cr M d .iFm : ℂ) * archDerivAtComplex hw .iFm θ g := by
-  simp only [Dconj, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-
 theorem DelConj_apply (M : GL (Fin 2) ℂ) (d : ArchDir) (θ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) :
     DelConj hw M d θ g = cf M d .H * archDelAt hw .H θ g + cf M d .E * archDelAt hw .E θ g +
       cf M d .Fm * archDelAt hw .Fm θ g := by
   simp only [DelConj, Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-
-theorem D1_AdM {θ : AdelicGL2 (𝓞 F) F → ℂ} (hθ : IsArchSmoothAtComplex hw θ) (M : GL (Fin 2) ℂ) (d : ArchDirComplex)
-    (g : AdelicGL2 (𝓞 F) F) : D1 hw θ g (AdM M (archDirMatrixComplex d)) = Dconj hw M d θ g := by
-  conv_lhs => rw [eq_real_smul_archDirMatrixComplex (AdM M (archDirMatrixComplex d)) (AdM_traceless M d)]
-  rw [D1_add, D1_add, D1_add, D1_add, D1_add, D1_smul, D1_smul, D1_smul, D1_smul, D1_smul, D1_smul,
-    ← archDerivAtComplex_eq_D1 hw hθ, ← archDerivAtComplex_eq_D1 hw hθ, ← archDerivAtComplex_eq_D1 hw hθ,
-    ← archDerivAtComplex_eq_D1 hw hθ, ← archDerivAtComplex_eq_D1 hw hθ, ← archDerivAtComplex_eq_D1 hw hθ, Dconj_apply]
-  rfl
 
 theorem Del1_AdM {θ : AdelicGL2 (𝓞 F) F → ℂ} (hθ : IsArchSmoothAtComplex hw θ) (M : GL (Fin 2) ℂ) (d : ArchDir)
     (g : AdelicGL2 (𝓞 F) F) : Del1 hw θ g (AdM M (archDirMatrixComplex d.toComplex)) = DelConj hw M d θ g := by
@@ -543,14 +493,6 @@ theorem Del1_AdM {θ : AdelicGL2 (𝓞 F) F → ℂ} (hθ : IsArchSmoothAtComple
     show archDirMatrixComplex ArchDirComplex.E = archDirMatrixComplex (ArchDir.E).toComplex from rfl,
     show archDirMatrixComplex ArchDirComplex.Fm = archDirMatrixComplex (ArchDir.Fm).toComplex from rfl,
     ← archDelAt_eq_Del1 hw hθ, ← archDelAt_eq_Del1 hw hθ, ← archDelAt_eq_Del1 hw hθ, DelConj_apply]
-  rfl
-
-theorem archDerivAtComplex_rightTranslate_eq_Dconj (M : GL (Fin 2) ℂ) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hθ : IsArchSmoothAtComplex hw θ) (d : ArchDirComplex) :
-    archDerivAtComplex hw d (rightTranslate F (archComplexGLAt hw M) θ) =
-      rightTranslate F (archComplexGLAt hw M) (Dconj hw M d θ) := by
-  funext g
-  rw [archDerivAtComplex_rightTranslate hw M hθ, ← AdM, D1_AdM hw hθ]
   rfl
 
 theorem archDelAt_rightTranslate_eq_DelConj (M : GL (Fin 2) ℂ) {θ : AdelicGL2 (𝓞 F) F → ℂ}
@@ -564,31 +506,6 @@ theorem archDelAt_rightTranslate_eq_DelConj (M : GL (Fin 2) ℂ) {θ : AdelicGL2
   rw [Del1_AdM hw hθ]
   rfl
 
-theorem archDerivAtComplex_Dconj (M : GL (Fin 2) ℂ) (d i : ArchDirComplex) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hθ : IsArchSmoothAtComplex hw θ) (g : AdelicGL2 (𝓞 F) F) :
-    archDerivAtComplex hw i (Dconj hw M d θ) g =
-      (cr M d .H : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .H θ) g +
-      (cr M d .iH : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .iH θ) g +
-      (cr M d .E : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .E θ) g +
-      (cr M d .iE : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .iE θ) g +
-      (cr M d .Fm : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .Fm θ) g +
-      (cr M d .iFm : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .iFm θ) g := by
-  have sH := (hθ.archDerivAtComplex .H).smul (cr M d .H : ℂ)
-  have siH := (hθ.archDerivAtComplex .iH).smul (cr M d .iH : ℂ)
-  have sE := (hθ.archDerivAtComplex .E).smul (cr M d .E : ℂ)
-  have siE := (hθ.archDerivAtComplex .iE).smul (cr M d .iE : ℂ)
-  have sFm := (hθ.archDerivAtComplex .Fm).smul (cr M d .Fm : ℂ)
-  have siFm := (hθ.archDerivAtComplex .iFm).smul (cr M d .iFm : ℂ)
-  unfold Dconj
-  rw [archDerivAtComplex_add ((((sH.add siH).add sE).add siE).add sFm) siFm,
-    archDerivAtComplex_add (((sH.add siH).add sE).add siE) sFm,
-    archDerivAtComplex_add ((sH.add siH).add sE) siE,
-    archDerivAtComplex_add (sH.add siH) sE,
-    archDerivAtComplex_add sH siH,
-    archDerivAtComplex_smul, archDerivAtComplex_smul, archDerivAtComplex_smul, archDerivAtComplex_smul,
-    archDerivAtComplex_smul, archDerivAtComplex_smul]
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-
 theorem archDelAt_DelConj (M : GL (Fin 2) ℂ) (d i : ArchDir) {θ : AdelicGL2 (𝓞 F) F → ℂ}
     (hθ : IsArchSmoothAtComplex hw θ) (g : AdelicGL2 (𝓞 F) F) :
     archDelAt hw i (DelConj hw M d θ) g = cf M d .H * archDelAt hw i (archDelAt hw .H θ) g +
@@ -598,40 +515,6 @@ theorem archDelAt_DelConj (M : GL (Fin 2) ℂ) (d i : ArchDir) {θ : AdelicGL2 (
     archDelAt_add' hw ((hθ.archDelAt .H).smul _) ((hθ.archDelAt .E).smul _), archDelAt_smul', archDelAt_smul',
     archDelAt_smul']
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-
-omit hw in
-theorem continuous_rightTranslate {θ : AdelicGL2 (𝓞 F) F → ℂ} (hθ : Continuous θ) (k : AdelicGL2 (𝓞 F) F) :
-    Continuous (rightTranslate F k θ) :=
-  hθ.comp (continuous_id.mul continuous_const)
-
-theorem continuous_Dconj (M : GL (Fin 2) ℂ) (d : ArchDirComplex) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (h : ∀ e : ArchDirComplex, Continuous (archDerivAtComplex hw e θ)) : Continuous (Dconj hw M d θ) := by
-  have e : Dconj hw M d θ = fun g =>
-      (cr M d .H : ℂ) * archDerivAtComplex hw .H θ g + (cr M d .iH : ℂ) * archDerivAtComplex hw .iH θ g +
-      (cr M d .E : ℂ) * archDerivAtComplex hw .E θ g + (cr M d .iE : ℂ) * archDerivAtComplex hw .iE θ g +
-      (cr M d .Fm : ℂ) * archDerivAtComplex hw .Fm θ g + (cr M d .iFm : ℂ) * archDerivAtComplex hw .iFm θ g :=
-    funext fun g => Dconj_apply hw M d θ g
-  rw [e]
-  exact (((((continuous_const.mul (h .H)).add (continuous_const.mul (h .iH))).add
-    (continuous_const.mul (h .E))).add (continuous_const.mul (h .iE))).add
-    (continuous_const.mul (h .Fm))).add (continuous_const.mul (h .iFm))
-
-theorem continuous_archDerivAtComplex_Dconj (M : GL (Fin 2) ℂ) (d i : ArchDirComplex) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hθ : IsArchSmoothAtComplex hw θ)
-    (h2 : ∀ e e' : ArchDirComplex, Continuous (archDerivAtComplex hw e (archDerivAtComplex hw e' θ))) :
-    Continuous (archDerivAtComplex hw i (Dconj hw M d θ)) := by
-  have : archDerivAtComplex hw i (Dconj hw M d θ) = fun g =>
-      (cr M d .H : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .H θ) g +
-      (cr M d .iH : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .iH θ) g +
-      (cr M d .E : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .E θ) g +
-      (cr M d .iE : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .iE θ) g +
-      (cr M d .Fm : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .Fm θ) g +
-      (cr M d .iFm : ℂ) * archDerivAtComplex hw i (archDerivAtComplex hw .iFm θ) g :=
-    funext fun g => archDerivAtComplex_Dconj hw M d i hθ g
-  rw [this]
-  exact (((((continuous_const.mul (h2 i .H)).add (continuous_const.mul (h2 i .iH))).add
-    (continuous_const.mul (h2 i .E))).add (continuous_const.mul (h2 i .iE))).add
-    (continuous_const.mul (h2 i .Fm))).add (continuous_const.mul (h2 i .iFm))
 
 end ArchCxGL
 
@@ -818,26 +701,6 @@ private theorem _root_.ArchCxGL.archCasimirBarAtComplex_rightTranslate (M : GL (
     ← archCasimirBarAtComplex_eq_conjFn hw hφ]
 
 p2m_export "ArchCxGL" "archCasimirBarAtComplex_rightTranslate"
-
-theorem package (M : GL (Fin 2) ℂ) (x : AdelicGL2 (𝓞 F) F → ℂ) (hxs : IsArchSmoothAtComplex hw x)
-    (hD1 : ∀ d : ArchDirComplex, Continuous (archDerivAtComplex hw d x))
-    (hD2 : ∀ d d' : ArchDirComplex, Continuous (archDerivAtComplex hw d (archDerivAtComplex hw d' x))) :
-    IsArchSmoothAtComplex hw (rightTranslate F (archComplexGLAt hw M) x) ∧
-    (∀ d : ArchDirComplex, Continuous (archDerivAtComplex hw d (rightTranslate F (archComplexGLAt hw M) x))) ∧
-    (∀ d d' : ArchDirComplex, Continuous (archDerivAtComplex hw d (archDerivAtComplex hw d'
-      (rightTranslate F (archComplexGLAt hw M) x)))) ∧
-    archCasimirAtComplex hw (rightTranslate F (archComplexGLAt hw M) x) =
-      rightTranslate F (archComplexGLAt hw M) (archCasimirAtComplex hw x) ∧
-    archCasimirBarAtComplex hw (rightTranslate F (archComplexGLAt hw M) x) =
-      rightTranslate F (archComplexGLAt hw M) (archCasimirBarAtComplex hw x) := by
-  refine ⟨isArchSmoothAtComplex_rightTranslate hw M hxs, fun d => ?_, fun d d' => ?_,
-    archCasimirAtComplex_rightTranslate hw M hxs, archCasimirBarAtComplex_rightTranslate hw M hxs⟩
-  · rw [archDerivAtComplex_rightTranslate_eq_Dconj hw M hxs]
-    exact continuous_rightTranslate (continuous_Dconj hw M d hD1) _
-  · rw [archDerivAtComplex_rightTranslate_eq_Dconj hw M hxs,
-      archDerivAtComplex_rightTranslate_eq_Dconj hw M (isArchSmoothAtComplex_Dconj hw M d' hxs)]
-    refine continuous_rightTranslate (continuous_Dconj hw M d fun e => ?_) _
-    exact continuous_archDerivAtComplex_Dconj hw M d' e hxs hD2
 
 end ArchCxGL
 

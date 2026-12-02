@@ -66,11 +66,6 @@ theorem mk_transform_eq_of_nonempty_iso {T : Scheme.{u}} (s : T ⟶ Spec (CommRi
   rw [h3] at i1
   exact Quotient.sound ⟨i1.some.symm ≪≫ i2.some⟩
 
-theorem representableBy_homEquiv_schemeHomOverToOverHom_coe {T : Scheme.{u}} (s : T ⟶ Spec (CommRingCat.of R))
-    (x : SchemeHomOver s D.toBase) :
-    (h.representableBy.homEquiv (X := Over.mk s) (schemeHomOverToOverHom x)).1 =
-      Quotient.mk _ (h.poincare.pullbackAlong x) := rfl
-
 include hφ in
 
 theorem schemeHomOverComp_mul_of_transform

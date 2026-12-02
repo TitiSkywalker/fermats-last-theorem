@@ -32,21 +32,11 @@ def shUnit {Z : Scheme.{u}} (A : Z.PresheafOfModules) (W : Z.Opens) (a : A.obj (
     Γ((Modules.sheafify Z).obj A, W) :=
   ((adj Z).unit.app A).app (op W) a
 
-lemma sheafify_map_app_shUnit {Z : Scheme.{u}} {A A' : Z.PresheafOfModules} (g : A ⟶ A') (W : Z.Opens)
-    (z : A.obj (op W)) :
-    Scheme.Modules.Hom.app ((Modules.sheafify Z).map g) W (shUnit A W z) = shUnit A' W (g.app (op W) z) := by
-  have h := (adj Z).unit.naturality g
-  exact (congr($(h.symm).app (op W) z) :)
-
 variable {Y : Scheme.{u}}
 
 def cmpIso (L M : Y.Modules) : (Modules.sheafify Y).obj ((ι Y).obj L ⊗ (ι Y).obj M) ≅ L ⊗ M :=
   (Functor.Monoidal.μIso (Modules.sheafify Y) ((ι Y).obj L) ((ι Y).obj M)).symm ≪≫
     ((asIso (adj Y).counit).app L ⊗ᵢ (asIso (adj Y).counit).app M)
-
-lemma cmpIso_hom (L M : Y.Modules) :
-    (cmpIso L M).hom = δ (Modules.sheafify Y) ((ι Y).obj L) ((ι Y).obj M) ≫
-      ((adj Y).counit.app L ⊗ₘ (adj Y).counit.app M) := rfl
 
 lemma tensorSections_eq (L M : Y.Modules) (V : Y.Opens) (s : Γ(L, V)) (t : Γ(M, V)) :
     Modules.tensorSections s t = Scheme.Modules.Hom.app (cmpIso L M).hom V

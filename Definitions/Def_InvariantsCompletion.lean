@@ -460,17 +460,6 @@ noncomputable def invariantsCompletionRingEquiv :
       FixedPoints.subalgebra A (AdicCompletion 𝔓 B) (MulAction.stabilizer G 𝔓) :=
   (invariantsCompletionEquiv A B G 𝔭 𝔓).toRingEquiv
 
-include G in
-omit [Finite G] [IsNoetherianRing A] [Module.Finite A B] [FaithfulSMul A B]
-  [Algebra.IsInvariant A B G] [𝔓.IsPrime] in
-
-theorem mem_fixedPoints_iff (x : AdicCompletion 𝔓 B) :
-    (letI := stabilizerMulSemiringAction A B G 𝔓
-    haveI := stabilizer_smulCommClass A B G 𝔓
-    x ∈ FixedPoints.subalgebra A (AdicCompletion 𝔓 B) (MulAction.stabilizer G 𝔓)) ↔
-      ∀ h : MulAction.stabilizer G 𝔓, stabAut A B G 𝔓 h x = x :=
-  Iff.rfl
-
 end AdicCompletion
 
 end SameUniverseHead

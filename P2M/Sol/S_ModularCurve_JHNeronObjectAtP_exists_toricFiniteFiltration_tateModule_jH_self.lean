@@ -200,9 +200,6 @@ def levelwise (P : ℕ → AddSubgroup (JH M H)) : Submodule ℤ_[p] (TateModule
     rw [TateModule.smul_apply]
     exact zsmul_mem (hx n) _
 
-theorem mem_levelwise (P : ℕ → AddSubgroup (JH M H)) (x : TateModule p (JH M H)) :
-    x ∈ levelwise (p := p) (M := M) (H := H) P ↔ ∀ n, (x : ℕ → JH M H) n ∈ P (p ^ n) := Iff.rfl
-
 end QPARN
 
 end

@@ -23,7 +23,6 @@ variable {k : Type} [CommRing k] {H : Type} [Group H] {D : Type} [Group D] (π :
 
 def ev (ψ : (ihom (Rep.res π P)).obj A) : P →+ A := LinearMap.toAddMonoidHom (show P →ₗ[k] A from ψ)
 
-lemma ev_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ + ψ') x = ev π ψ x + ev π ψ' x := rfl
 lemma ev_sub (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ - ψ') x = ev π ψ x - ev π ψ' x := rfl
 
 noncomputable def cob (ψ : (ihom (Rep.res π P)).obj A) (h : H) : P →+ A := ev π ((d₀₁ ((ihom (Rep.res π P)).obj A)).hom ψ h)
@@ -138,9 +137,6 @@ noncomputable scoped instance divisibleBy_additive_units : DivisibleBy (Additive
 scoped instance moduleInjective_additive_units : Module.Injective ℤ (Additive (AlgebraicClosure ℚ)ˣ) :=
   (Module.Baer.of_divisible _).injective
 
-theorem hsmul_int_eq_zsmul {V : Type} [AddCommGroup V] (h : Module ℤ V) (n : ℤ) (x : V) :
-    @HSMul.hSMul ℤ V V (@instHSMul ℤ V h.toSMul) n x = n • x := int_smul_eq_zsmul h n x
-
 theorem map_int_smul' {V W : Type} [AddCommGroup V] [AddCommGroup W] {mV : Module ℤ V} {mW : Module ℤ W}
     (ψ : V →+ W) (c : ℤ) (x : V) :
     ψ (@HSMul.hSMul ℤ V V (@instHSMul ℤ V ((@Module.toDistribMulAction ℤ V _ _ mV).toDistribSMul.toSMul)) c x) =
@@ -159,10 +155,6 @@ theorem exists_extension {M N Q : Type} [AddCommGroup M] [AddCommGroup N] [AddCo
 def liftHom {k : Type} [CommRing k] {H D : Type} [Group H] [Group D] (π : H →* D) (P : Rep.{0} k D) (A : Rep.{0} k H)
     (ψa : P →+ A) (hs : ∀ (c : k) (x : P), ψa (c • x) = c • ψa x) : (ihom (Rep.res π P)).obj A :=
   { toFun := fun x => ψa x, map_add' := fun x y => ψa.map_add x y, map_smul' := fun c x => hs c x }
-
-theorem ev_liftHom {k : Type} [CommRing k] {H D : Type} [Group H] [Group D] (π : H →* D) (P : Rep.{0} k D) (A : Rep.{0} k H)
-    (ψa : P →+ A) (hs : ∀ (c : k) (x : P), ψa (c • x) = c • ψa x) (x : P) :
-    LB1EX.ev π (liftHom π P A ψa hs) x = ψa x := rfl
 
 end LB1
 p2m_reactivate "P2MW.S_NumberField_SUnits_locRes_isLocalBridge1_apply_eq_of_finite.LB1"

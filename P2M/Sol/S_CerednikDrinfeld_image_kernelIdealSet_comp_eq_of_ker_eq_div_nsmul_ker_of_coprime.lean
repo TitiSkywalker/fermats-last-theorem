@@ -53,42 +53,11 @@ section Generic
 
 variable (W : WeierstrassCurve F)
 
-def Good (B : Set k) (P : Pt k W) : Prop :=
-  ∃ (x y : k) (h : (W.baseChange k).toAffine.Nonsingular x y), P = .some x y h ∧ x ∉ B
-
 omit [DecidableEq k] in
 theorem exists_some_of_eq {Q : Pt k W} {x₁ y₁ : k} {h₁ : (W.baseChange k).toAffine.Nonsingular x₁ y₁}
     (hQ : Q = .some x₁ y₁ h₁) {x₂ y₂ : k} (hx : x₁ = x₂) (hy : y₁ = y₂) :
     ∃ h₂, Q = .some x₂ y₂ h₂ := by
   subst hx hy; exact ⟨h₁, hQ⟩
-
-omit [DecidableEq k] in
-theorem finite_setOf_equation (x : k) :
-    {y : k | (W.baseChange k).toAffine.Equation x y}.Finite := by
-  have hne : ((W.baseChange k).toAffine.polynomial.map (evalRingHom x)) ≠ 0 :=
-    (WeierstrassCurve.Affine.monic_polynomial.map _).ne_zero
-  refine (Polynomial.finite_setOf_isRoot hne).subset ?_
-  intro y hy
-  simp only [Set.mem_setOf_eq, IsRoot.def, map_evalRingHom_eval]
-  exact hy
-
-omit [DecidableEq k] in
-theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B P}.Finite := by
-  have hfin : (insert (0 : Pt k W) (⋃ x ∈ B, ⋃ y ∈ {y : k | (W.baseChange k).toAffine.Equation x y},
-      {P : Pt k W | ∃ h : (W.baseChange k).toAffine.Nonsingular x y, P = .some x y h})).Finite := by
-    refine Set.Finite.insert _ (Set.Finite.biUnion hB fun x _ => ?_)
-    refine Set.Finite.biUnion (finite_setOf_equation (k := k) W x) fun y _ => ?_
-    refine Set.Subsingleton.finite ?_
-    rintro P ⟨h1, rfl⟩ Q ⟨h2, rfl⟩
-    rfl
-  refine hfin.subset ?_
-  intro P hP
-  simp only [Set.mem_setOf_eq, Good, not_exists, not_and, not_not] at hP
-  rcases P with _ | ⟨x, y, h⟩
-  · exact Set.mem_insert _ _
-  · refine Set.mem_insert_of_mem _ ?_
-    simp only [Set.mem_iUnion, Set.mem_setOf_eq]
-    exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
 omit [DecidableEq k] in
 
@@ -236,19 +205,6 @@ theorem mul_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrde
     convert neg_mem hu using 1
     exact mul_neg x u
 
-theorem tmul_one_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) :
-    z ⊗ₜ[ℚ] (1 : 𝔸f) ∈ Submodule.finiteAdeleBox Λ :=
-  AddSubgroup.subset_closure ⟨z, hz, 1, fun v => one_mem _, rfl⟩
-
-theorem mul_mem_ofFiniteIdele {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    (g : (ℍ[ℚ, a, b] ⊗[ℚ] 𝔸f)ˣ) {z μ : ℍ[ℚ, a, b]}
-    (hz : z ∈ Submodule.ofFiniteIdele Λ g) (hμ : μ ∈ Λ) : z * μ ∈ Submodule.ofFiniteIdele Λ g := by
-  rw [Submodule.mem_ofFiniteIdele_iff, AddSubgroup.mem_map] at hz ⊢
-  obtain ⟨w, hw, hwz⟩ := hz
-  refine ⟨w * μ ⊗ₜ[ℚ] (1 : 𝔸f), mul_mem_finiteAdeleBox hΛ hw (tmul_one_mem_finiteAdeleBox hμ), ?_⟩
-  rw [AddMonoidHom.coe_mulLeft] at hwz ⊢
-  rw [← mul_assoc, hwz, Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-
 end Adelic
 
 section Frame
@@ -265,8 +221,6 @@ def homGrp (W X₀ : WeierstrassCurve κ) [W.IsElliptic] [X₀.IsElliptic] : Add
   neg_mem' ha := neg_mem_rationalHomSet ha
 
 variable {X₀ W : WeierstrassCurve κ} [X₀.IsElliptic] [W.IsElliptic]
-
-theorem mem_homGrp {ρ : Pt κ W →+ Pt κ X₀} : ρ ∈ homGrp W X₀ ↔ ρ ∈ rationalHomSet κ W X₀ := Iff.rfl
 
 structure IsKernelFrame (Λ : Submodule ℤ ℍ[ℚ, a, b])
     (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]) (χ : Pt κ X₀ →+ Pt κ W) (d : (ℍ[ℚ, a, b])ˣ)
@@ -311,15 +265,6 @@ theorem theta_compEnd_eq (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a,
 variable {Λ : Submodule ℤ ℍ[ℚ, a, b]} {θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]} {χ : Pt κ X₀ →+ Pt κ W}
   {d : (ℍ[ℚ, a, b])ˣ} {x : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ}
 
-theorem IsKernelFrame.compEnd_injective (hF : IsKernelFrame Λ θ χ d x) : Function.Injective (compEnd hF.mem) := by
-  intro ρ ρ' h
-  have h2 := congrArg (fun e : ↥(rationalEndSubring κ X₀) => (e : AddMonoid.End (Pt κ X₀))) h
-  simp only [coe_compEnd] at h2
-  apply Subtype.ext
-  ext Q
-  obtain ⟨P, rfl⟩ := WeierstrassCurve.surjective_of_mem_rationalHomSet κ hF.mem hF.ne_zero Q
-  exact DFunLike.congr_fun h2 P
-
 theorem IsKernelFrame.range_tr (hF : IsKernelFrame Λ θ χ d x) :
     Set.range (tr θ hF.mem d) = (Submodule.ofFiniteIdele Λ x : Set ℍ[ℚ, a, b]) := by
   ext z
@@ -360,9 +305,6 @@ def ann (X₀ : WeierstrassCurve κ) [X₀.IsElliptic] (U : AddSubgroup (Pt κ W
   neg_mem' {u} hu := ⟨neg_mem_rationalHomSet hu.1, fun P hP => by
     change (-u) P = 0
     rw [AddMonoidHom.neg_apply, show u P = 0 from hu.2 hP, neg_zero]⟩
-
-theorem mem_ann {U : AddSubgroup (Pt κ W)} {ρ : Pt κ W →+ Pt κ X₀} :
-    ρ ∈ ann X₀ U ↔ ρ ∈ rationalHomSet κ W X₀ ∧ U ≤ ρ.ker := Iff.rfl
 
 def ann' (X₀ : WeierstrassCurve κ) [X₀.IsElliptic] (U : AddSubgroup (Pt κ W)) : AddSubgroup (homGrp W X₀) :=
   (ann X₀ U).addSubgroupOf (homGrp W X₀)

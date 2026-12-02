@@ -60,30 +60,10 @@ theorem archComponent_glArch_adelicArchGLInclAt_self (a : GL (Fin 2) w.Completio
     archComponent K w (glArch (𝓞 K) K (adelicArchGLInclAt K w a)) = a := by
   rw [glArch_adelicArchGLInclAt, archComponent_archGLIncl_self]
 
-theorem archComponent_glArch_adelicArchGLInclAt_of_ne {v : InfinitePlace K} (hvw : v ≠ w) (a : GL (Fin 2) w.Completion) :
-    archComponent K v (glArch (𝓞 K) K (adelicArchGLInclAt K w a)) = 1 := by
-  rw [glArch_adelicArchGLInclAt, archComponent_archGLIncl_of_ne K hvw]
-
 theorem adelicArchGLInclAt_apply (a : GL (Fin 2) w.Completion) (i j : Fin 2) :
     ((adelicArchGLInclAt K w a : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j =
       ((fun v => (Function.update (1 : Π v : InfinitePlace K, Matrix (Fin 2) (Fin 2) v.Completion) w
         (a : Matrix (Fin 2) (Fin 2) w.Completion)) v i j), (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) := rfl
-
-theorem adelicArchGLInclAt_apply_fst_self (a : GL (Fin 2) w.Completion) (i j : Fin 2) :
-    (((adelicArchGLInclAt K w a : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).1 w =
-      (a : Matrix (Fin 2) (Fin 2) w.Completion) i j := by
-  rw [adelicArchGLInclAt_apply]
-  simp
-
-theorem adelicArchGLInclAt_apply_fst_of_ne (a : GL (Fin 2) w.Completion) (i j : Fin 2) {v : InfinitePlace K} (hvw : v ≠ w) :
-    (((adelicArchGLInclAt K w a : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).1 v =
-      (1 : Matrix (Fin 2) (Fin 2) v.Completion) i j := by
-  rw [adelicArchGLInclAt_apply]
-  simp [Function.update_of_ne hvw]
-
-theorem adelicArchGLInclAt_apply_snd (a : GL (Fin 2) w.Completion) (i j : Fin 2) :
-    (((adelicArchGLInclAt K w a : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).2 =
-      (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j := rfl
 
 theorem mul_comm_of_archComponent_eq_one (a : GL (Fin 2) w.Completion) {x : AdelicGL2 (𝓞 K) K}
     (hx : archComponent K w (glArch (𝓞 K) K x) = 1) :
@@ -171,13 +151,6 @@ theorem borelDiagSnd_archCircleAt (hw : w.IsComplex) (ζ : ℂˣ) :
   · rw [Function.update_of_ne hv, Function.update_of_ne hv]
     simp
 
-theorem glFin_archCircleAt (hw : w.IsComplex) (ζ : ℂˣ) : glFin (𝓞 K) K (archCircleAt hw ζ) = 1 :=
-  glFin_adelicArchGLIncl K _
-
-theorem archComponent_glArch_archCircleAt_of_ne (hw : w.IsComplex) (ζ : ℂˣ) {v : InfinitePlace K} (hvw : v ≠ w) :
-    archComponent K v (glArch (𝓞 K) K (archCircleAt hw ζ)) = 1 :=
-  archComponent_glArch_adelicArchGLInclAt_of_ne hvw _
-
 theorem adelicArchGLInclAt_mem_adelicBorel (a : GL (Fin 2) w.Completion)
     (ha : (a : Matrix (Fin 2) (Fin 2) w.Completion) 1 0 = 0) :
     adelicArchGLInclAt K w a ∈ adelicBorel (𝓞 K) K := by
@@ -209,39 +182,6 @@ theorem diagGL_inv_coe {A : Type*} [CommRing A] (δ : Aˣ) :
 
 theorem diag_mem_adelicBorel (δ : (w.Completion)ˣ) : adelicArchGLInclAt K w (diagGL δ) ∈ adelicBorel (𝓞 K) K :=
   adelicArchGLInclAt_mem_adelicBorel _ (by simp [diagGL_coe])
-
-theorem borelDiagFst_diag (δ : (w.Completion)ˣ) :
-    borelDiagFst ⟨adelicArchGLInclAt K w (diagGL δ), diag_mem_adelicBorel δ⟩ = archUnitHom w δ := by
-  apply Units.ext
-  show ((adelicArchGLInclAt K w (diagGL δ) : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 =
-    ((Function.update (1 : Π v : InfinitePlace K, v.Completion) w (δ : w.Completion), 1) : AdeleRing (𝓞 K) K)
-  rw [adelicArchGLInclAt_apply]
-  refine Prod.ext (funext fun v => ?_) (by simp)
-  show Function.update (1 : Π v : InfinitePlace K, Matrix (Fin 2) (Fin 2) v.Completion) w
-      (diagGL δ : Matrix (Fin 2) (Fin 2) w.Completion) v 0 0 =
-    Function.update (1 : Π v : InfinitePlace K, v.Completion) w (δ : w.Completion) v
-  by_cases hv : v = w
-  · subst hv
-    rw [Function.update_self, Function.update_self, diagGL_coe]
-    simp
-  · rw [Function.update_of_ne hv, Function.update_of_ne hv]
-    simp
-
-theorem borelDiagSnd_diag (δ : (w.Completion)ˣ) :
-    borelDiagSnd ⟨adelicArchGLInclAt K w (diagGL δ), diag_mem_adelicBorel δ⟩ = 1 := by
-  apply Units.ext
-  show ((adelicArchGLInclAt K w (diagGL δ) : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 1 1 =
-    (1 : AdeleRing (𝓞 K) K)
-  rw [adelicArchGLInclAt_apply]
-  refine Prod.ext (funext fun v => ?_) (by show (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) 1 1 = 1; simp)
-  show Function.update (1 : Π v : InfinitePlace K, Matrix (Fin 2) (Fin 2) v.Completion) w
-      (diagGL δ : Matrix (Fin 2) (Fin 2) w.Completion) v 1 1 = 1
-  by_cases hv : v = w
-  · subst hv
-    rw [Function.update_self, diagGL_coe]
-    simp
-  · rw [Function.update_of_ne hv]
-    simp
 
 theorem exists_diag_mul_detOne (k : GL (Fin 2) w.Completion) (hk : IsRowIsometry k) :
     ∃ (δ : (w.Completion)ˣ) (k₁ : rowIsometrySubgroup₀ w.Completion),
@@ -296,18 +236,6 @@ theorem ideleNorm_archUnitHom (u : (w.Completion)ˣ) :
 theorem ideleNorm_archUnitHom_of_norm_eq_one (u : (w.Completion)ˣ) (hu : ‖(u : w.Completion)‖ = 1) :
     NumberField.TateGlobal.ideleNorm K (archUnitHom w u) = 1 := by
   rw [ideleNorm_archUnitHom, hu, one_pow]
-
-theorem norm_ringEquivComplexOfIsComplex_symm (hw : w.IsComplex) (z : ℂ) :
-    ‖(ringEquivComplexOfIsComplex hw).symm z‖ = ‖z‖ := by
-  rw [← (isometry_extensionEmbedding w).norm_map_of_map_zero (map_zero _) ((ringEquivComplexOfIsComplex hw).symm z),
-    extensionEmbedding_symm]
-
-theorem ideleNorm_archUnitHom_circle (hw : w.IsComplex) (ζ : ℂˣ) (hζ : ‖(ζ : ℂ)‖ = 1) :
-    NumberField.TateGlobal.ideleNorm K
-      (archUnitHom w (Units.map ((ringEquivComplexOfIsComplex hw).symm : ℂ →* w.Completion) ζ)) = 1 := by
-  apply ideleNorm_archUnitHom_of_norm_eq_one
-  show ‖(ringEquivComplexOfIsComplex hw).symm (ζ : ℂ)‖ = 1
-  rw [norm_ringEquivComplexOfIsComplex_symm, hζ]
 
 end WBPlumb
 

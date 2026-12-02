@@ -27,16 +27,6 @@ theorem mul_val_congr {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h
   subst h
   rw [Subtype.ext hP, Subtype.ext hQ]
 
-theorem nsmulPt_natural {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) (x : SchemeHomOver t f) :
-    schemeHomOverComp ψ hψ (nsmulPt L t n x) = nsmulPt L t' n (schemeHomOverComp ψ hψ x) := by
-  induction n with
-  | zero => exact L.one_natural t t' ψ hψ
-  | succ n ih =>
-    show schemeHomOverComp ψ hψ (L.mul t (nsmulPt L t n x) x) =
-      L.mul t' (nsmulPt L t' n (schemeHomOverComp ψ hψ x)) (schemeHomOverComp ψ hψ x)
-    rw [L.mul_natural t t' ψ hψ, ih]
-
 end General
 
 section PB

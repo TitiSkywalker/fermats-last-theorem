@@ -12,7 +12,3 @@ set_option maxHeartbeats 800000
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization ModularCurve.MultCovering
 
-theorem ModularCurve.MultCovering.infChart_residue_jF {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (hA : A.LiesOverPrime p)
-    (h : jF p ∈ (infChart Γ).integers) :
-    (infChart Γ).residue ⟨jF p, h⟩ = jBar (IsLocalRing.ResidueField ↥A) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_infChart_residue_jF.solution

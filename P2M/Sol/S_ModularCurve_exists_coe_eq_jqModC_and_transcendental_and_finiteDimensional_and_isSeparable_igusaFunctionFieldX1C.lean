@@ -42,8 +42,6 @@ noncomputable def eF : ↥K₀ ≃ₐ[k] ↥(F (K₀ := K₀) (L₀ := L₀)) :=
     ⟨fun x y h => IntermediateField.inclusion_injective hle (congrArg Subtype.val h),
      fun y => ⟨⟨(y : ↥L₀), y.2⟩, Subtype.ext (Subtype.ext rfl)⟩⟩
 
-theorem coe_eF (x : ↥K₀) : (eF hle x : ↥L₀) = IntermediateField.inclusion hle x := rfl
-
 end Copy
 
 theorem eq_top_of_generators_mem {K₀ L₀ : IntermediateField k Ω} {a : Ω}

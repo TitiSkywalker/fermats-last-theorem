@@ -482,9 +482,6 @@ def compositeVS (A : ValuationSubring L) (P : Place L F) (hP : P.IsRational) : V
       rw [evalAt_eq_zero_of_not_isUnit P hfi hnu]
       exact zero_mem _
 
-theorem mem_compositeVS_iff (A : ValuationSubring L) (P : Place L F) (hP : P.IsRational) (f : F) :
-    f ∈ compositeVS A P hP ↔ f ∈ P.toValuationSubring ∧ P.evalAt f ∈ A := Iff.rfl
-
 theorem evalAt_algebraMap (P : Place L F) (c : L) : P.evalAt (algebraMap L F c) = c := by
   rw [P.evalAt_of_mem (P.algebraMap_mem' c)]
   have : (⟨algebraMap L F c, P.algebraMap_mem' c⟩ : P.toValuationSubring) = algebraMap L P.toValuationSubring c := rfl

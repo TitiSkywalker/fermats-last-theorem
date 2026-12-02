@@ -79,18 +79,6 @@ theorem dlog_mul [NeZero p] (hζ : IsPrimitiveRoot ζ p) {u v : K} (hu : u ^ p =
   rw [ZMod.val_add]
   exact hζ.pow_inj (ZMod.val_lt _) (Nat.mod_lt _ hp0) key
 
-theorem eq_one_of_dlog_eq_zero [NeZero p] (hζ : IsPrimitiveRoot ζ p) {u : K} (hu : u ^ p = 1)
-    (h : dlog hζ u = 0) : u = 1 := by
-  rw [← pow_dlog_val hζ hu, h, ZMod.val_zero, pow_zero]
-
-theorem dlog_one [NeZero p] (hζ : IsPrimitiveRoot ζ p) : dlog hζ (1 : K) = 0 := by
-  have h := dlog_mul hζ (one_pow p) (one_pow p)
-  rw [mul_one] at h
-
-  have := congrArg (· - dlog hζ 1) h
-  simp at this
-  exact this.symm
-
 end Dlog
 
 section Shared
@@ -294,61 +282,6 @@ theorem pairing_exchange_of_adjoint_generators
   have hne : C (t : V) ((ε s : ↥Tor) : V) ≠ 0 := fun h0 => by
     have := bpow t (ε s); rw [h0, zero_pow (NeZero.ne p)] at this; exact zero_ne_one this
   exact mul_right_cancel₀ hne h1'
-
-theorem setOf_annihilator_inertiaCyclotomic_eq_image
-    {V : Type} [AddCommGroup V] (p : ℕ) [Fact p.Prime]
-    {G : Type} [Monoid G] [DistribMulAction G V] (w : G)
-    {Γ : Type} [SMul Γ V] {SI : Type} [SetLike SI Γ] (I : SI) (cyc : Γ → ℕ → Prop)
-    (Tor : AddSubgroup V) (hTor : ∀ x : V, x ∈ Tor ↔ (p : ℤ) • x = 0)
-    (B : V → V → AlgebraicClosure ℚ)
-    (ε : ↥Tor →+ ↥Tor) (hεε : ∀ t, ε (ε t) = ε t)
-    {SX : Type} [SetLike SX V] (X Xc : SX)
-    (hX : ∀ x : V, x ∈ X ↔ ∃ t : ↥Tor, ((ε t : ↥Tor) : V) = x)
-    (hXc : ∀ x : V, x ∈ Xc ↔ ∃ t : ↥Tor, (t : V) - ε t = x)
-    (hw3 : ∀ x : V, w • (w • x) = x)
-    (hwtor : ∀ x : V, (p : ℤ) • x = 0 → (p : ℤ) • (w • x) = 0)
-    (hwI : ∀ σ ∈ I, ∀ x : V, w • (σ • x) = σ • (w • x))
-    (hB0R : ∀ x : V, (p : ℤ) • x = 0 → B x (w • 0) = 1)
-    (hndR : ∀ y : V, p • y = 0 → (∀ x : V, p • x = 0 → B x (w • y) = 1) → y = 0)
-    (hkey : ∀ t s : ↥Tor, B ((t : V) - ε t) (w • (s : V)) = B t (w • ((s : V) - ε s))) :
-    {y : V | (p • y = 0 ∧ ∀ x : V, x ∈ Xc → B x y = 1) ∧ (∀ σ ∈ I, ∀ c : ℕ, cyc σ c → σ • y = c • y)} =
-      (fun x : V => w • x) '' {x : V | x ∈ X ∧ (∀ σ ∈ I, ∀ c : ℕ, cyc σ c → σ • x = c • x)} := by
-  have htorT : ∀ t : ↥Tor, (p : ℤ) • (t : V) = 0 := fun t => (hTor t).mp t.2
-  have htorN : ∀ t : ↥Tor, p • (t : V) = 0 := fun t => by rw [← natCast_zsmul]; exact htorT t
-  ext y
-  simp only [Set.mem_setOf_eq, Set.mem_image]
-  constructor
-  · rintro ⟨⟨hy, hann⟩, hcyc⟩
-    refine ⟨w • y, ⟨?_, ?_⟩, hw3 y⟩
-    · have hyT : (p : ℤ) • y = 0 := by rw [natCast_zsmul]; exact hy
-      have hxT : (p : ℤ) • (w • y) = 0 := hwtor y hyT
-      rw [hX]
-      obtain ⟨t₀, ht₀⟩ : ∃ t₀ : ↥Tor, (t₀ : V) = w • y := ⟨⟨_, (hTor _).mpr hxT⟩, rfl⟩
-      refine ⟨t₀, ?_⟩
-      have hd : (t₀ : V) - ε t₀ = 0 := by
-        refine hndR _ (by rw [← AddSubgroupClass.coe_sub]; exact htorN _) ?_
-        intro x hx
-        obtain ⟨tx, htx⟩ : ∃ tx : ↥Tor, (tx : V) = x := ⟨⟨x, (hTor _).mpr (by rw [natCast_zsmul]; exact hx)⟩, rfl⟩
-        rw [← htx, ← hkey tx t₀, ht₀, hw3]
-        exact hann _ ((hXc _).mpr ⟨tx, rfl⟩)
-      rw [sub_eq_zero] at hd
-      rw [← hd, ht₀]
-    · intro σ hσ c hc
-      rw [← hwI σ hσ, hcyc σ hσ c hc]
-      exact map_nsmul (DistribSMul.toAddMonoidHom V w) c y
-  · rintro ⟨x, ⟨hx, hcyc⟩, rfl⟩
-    obtain ⟨t, rfl⟩ := (hX _).mp hx
-    refine ⟨⟨?_, ?_⟩, ?_⟩
-    · rw [← natCast_zsmul]; exact hwtor _ (htorT _)
-    · intro x' hx'
-      obtain ⟨t', rfl⟩ := (hXc _).mp hx'
-      rw [hkey t' (ε t)]
-      have : ((ε t : ↥Tor) : V) - ε (ε t) = 0 := by rw [hεε, sub_self]
-      rw [this]
-      exact hB0R _ (htorT _)
-    · intro σ hσ c hc
-      rw [← hwI σ hσ, hcyc σ hσ c hc]
-      exact map_nsmul (DistribSMul.toAddMonoidHom V w) c _
 
 end Shared
 

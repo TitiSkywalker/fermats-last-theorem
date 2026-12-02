@@ -182,55 +182,12 @@ omit [IsAlgClosed K] [Algebra (ZMod p) K] in
 theorem natCast_ne_zero_of_not_dvd {D : ℕ} (hD : ¬ p ∣ D) : (D : K) ≠ 0 := by
   intro h
   exact hD ((CharP.cast_eq_zero_iff K p D).mp h)
-include hpM2 hHp in
-theorem pin_of_twistedSeries
-    (s : CuspForm (CohCarrier.GammaH M H) 2)
-    (Ds : ℕ) (hDs : ¬ p ∣ Ds) (pg : PowerSeries ↥(integralClosure ℤ ℂ))
-    (v : Ω[ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH (M / p) (ModularCurve.infSubgroup p M H hpM))⁄K])
-    (hpg : pg.map (algebraMap ↥(integralClosure ℤ ℂ) ℂ) =
-        UpperHalfPlane.qExpansion 1 ((Ds : ℂ) • ModularForm.alSlash Wd 2 ⇑(CuspForm.diamondLinH 2 e s)))
-    (hv : ModularCurve.diffQExp (ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH (M / p) (ModularCurve.infSubgroup p M H hpM))) v =
-        HahnSeries.ofPowerSeries ℤ K (pg.map φ))
-    (D : ℕ) (pfW : PowerSeries ↥(integralClosure ℤ ℂ))
-    (hpfW : pfW.map (algebraMap ↥(integralClosure ℤ ℂ) ℂ) =
-        UpperHalfPlane.qExpansion 1 ((D : ℂ) • ModularForm.alSlash Wd 2 ⇑(CuspForm.diamondLinH 2 e s))) :
-    (D : K) • ((Ds : K)⁻¹ • ModularCurve.diffQExp (ModularCurve.qExpFunctionFieldC K (CohCarrier.GammaH (M / p) (ModularCurve.infSubgroup p M H hpM))) v) =
-      HahnSeries.ofPowerSeries ℤ K (pfW.map φ) := by
-  classical
-  obtain ⟨X, hX⟩ := CuspForm.exists_GammaH_coe_eq_alSlash_of_forall_unitsMap_atkinLehnerFactor_eq_one Wd H hHp 2
-    (CuspForm.diamondLinH 2 e s)
-  have hE : ∀ c : ℂ, UpperHalfPlane.qExpansion 1 (c • ModularForm.alSlash Wd 2 ⇑(CuspForm.diamondLinH 2 e s)) =
-      PowerSeries.C c * UpperHalfPlane.qExpansion 1 ⇑X := by
-    intro c
-    rw [← hX, ← PowerSeries.smul_eq_C_mul, ← qExpansion_coe_smul]
-    rfl
-  have hinj : Function.Injective (algebraMap ↥(integralClosure ℤ ℂ) ℂ) := Subtype.val_injective
-  have heq : PowerSeries.C (Ds : ↥(integralClosure ℤ ℂ)) * pfW = PowerSeries.C (D : ↥(integralClosure ℤ ℂ)) * pg := by
-    apply PowerSeries.map_injective _ hinj
-    rw [map_mul, map_mul, PowerSeries.map_C, PowerSeries.map_C, hpfW, hpg, hE, hE]
-    simp only [map_natCast]
-    ring
-  have heqK : (Ds : K) • HahnSeries.ofPowerSeries ℤ K (pfW.map φ) = (D : K) • HahnSeries.ofPowerSeries ℤ K (pg.map φ) := by
-    have h := congrArg (fun P => HahnSeries.ofPowerSeries ℤ K (P.map φ)) heq
-    simp only [map_mul, PowerSeries.map_C, map_natCast] at h
-    rw [← nsmul_eq_mul, ← nsmul_eq_mul] at h
-    rw [Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul]
-    exact h
-  rw [hv, smul_smul, mul_comm, ← smul_smul, ← heqK, smul_smul,
-    inv_mul_cancel₀ (natCast_ne_zero_of_not_dvd p K hDs), one_smul]
 end Frame
 noncomputable def botToInt (x : (⊥ : Subring ℂ)) : ℤ := (Subring.mem_bot.mp x.2).choose
 theorem cast_botToInt (x : (⊥ : Subring ℂ)) : ((botToInt x : ℤ) : ℂ) = (x : ℂ) := (Subring.mem_bot.mp x.2).choose_spec
 theorem botToInt_intCast (m : ℤ) : botToInt (m : (⊥ : Subring ℂ)) = m := by
   apply Int.cast_injective (α := ℂ)
   rw [cast_botToInt]; rfl
-theorem intCast_botToInt (x : (⊥ : Subring ℂ)) : ((botToInt x : ℤ) : (⊥ : Subring ℂ)) = x := by
-  apply Subtype.ext
-  show (((botToInt x : ℤ) : (⊥ : Subring ℂ)) : ℂ) = x
-  rw [← cast_botToInt x]; rfl
-theorem botToInt_add (x y : (⊥ : Subring ℂ)) : botToInt (x + y) = botToInt x + botToInt y := by
-  apply Int.cast_injective (α := ℂ)
-  rw [cast_botToInt, Int.cast_add, cast_botToInt, cast_botToInt]; rfl
 theorem botToInt_mul (x y : (⊥ : Subring ℂ)) : botToInt (x * y) = botToInt x * botToInt y := by
   apply Int.cast_injective (α := ℂ)
   rw [cast_botToInt, Int.cast_mul, cast_botToInt, cast_botToInt]; rfl

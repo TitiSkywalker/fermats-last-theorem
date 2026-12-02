@@ -52,16 +52,9 @@ lemma castPt_some {V₁ V₂ : Affine R} (h : V₁ = V₂) {x y : R} (hns : V₁
 lemma castPt_rfl {V : Affine R} (P : V.Point) : castPt rfl P = P := by
   cases P <;> rfl
 
-lemma heq_castPt {V₁ V₂ : Affine R} (h : V₁ = V₂) (P : V₁.Point) : HEq P (castPt h P) := by
-  subst h; rw [castPt_rfl]
-
 lemma eq_castPt_of_heq {V₁ V₂ : Affine R} (h : V₁ = V₂) {P : V₁.Point} {Q : V₂.Point}
     (hPQ : HEq P Q) : Q = castPt h P := by
   subst h; rw [castPt_rfl]; exact (eq_of_heq hPQ).symm
-
-lemma castPt_castPt {V₁ V₂ V₃ : Affine R} (h : V₁ = V₂) (h' : V₂ = V₃) (P : V₁.Point) :
-    castPt h' (castPt h P) = castPt (h.trans h') P := by
-  subst h h'; simp only [castPt_rfl]
 
 lemma castPt_eq_zero_iff {V₁ V₂ : Affine R} (h : V₁ = V₂) (P : V₁.Point) :
     castPt h P = 0 ↔ P = 0 := by
@@ -88,10 +81,6 @@ variable {F' : Type*} [Field F'] [DecidableEq F']
 
 lemma castPt_add {V₁ V₂ : Affine F'} (h : V₁ = V₂) (P Q : V₁.Point) :
     castPt h (P + Q) = castPt h P + castPt h Q := by
-  subst h; simp only [castPt_rfl]
-
-lemma castPt_neg {V₁ V₂ : Affine F'} (h : V₁ = V₂) (P : V₁.Point) :
-    castPt h (-P) = -castPt h P := by
   subst h; simp only [castPt_rfl]
 
 def castAddHom {V₁ V₂ : Affine F'} (h : V₁ = V₂) : V₁.Point →+ V₂.Point where
@@ -227,9 +216,6 @@ def toRatFuncAlgEquiv (σ : M ≃ₐ[K⟮tt K (M := M)⟯] M) : M ≃ₐ[RatFunc
 @[scoped simp] lemma toRatFuncAlgEquiv_apply (σ : M ≃ₐ[K⟮tt K (M := M)⟯] M) (x : M) :
     toRatFuncAlgEquiv K σ x = σ x := rfl
 
-lemma coe_toRatFuncAlgEquiv (σ : M ≃ₐ[K⟮tt K (M := M)⟯] M) :
-    ((toRatFuncAlgEquiv K σ : M ≃ₐ[RatFunc K] M) : M →+* M) = (σ : M →+* M) := rfl
-
 lemma toRatFuncAlgEquiv_eq_one_iff (σ : M ≃ₐ[K⟮tt K (M := M)⟯] M) :
     toRatFuncAlgEquiv K σ = 1 ↔ σ = 1 := by
   constructor <;> intro h <;> ext x
@@ -329,11 +315,6 @@ lemma resK_algebraMap (hdeg : W₀.deg ≠ 0) (c : K) :
   (RingEquiv.ofBijective (algebraMap K W₀.ResidueField)
     (bijective_algebraMap_residueField W₀ hdeg)).symm_apply_apply c
 
-lemma algebraMap_resK (hdeg : W₀.deg ≠ 0) (r : W₀.ResidueField) :
-    algebraMap K W₀.ResidueField (resK W₀ hdeg r) = r :=
-  (RingEquiv.ofBijective (algebraMap K W₀.ResidueField)
-    (bijective_algebraMap_residueField W₀ hdeg)).apply_symm_apply r
-
 def toK (hdeg : W₀.deg ≠ 0) : W₀.toValuationSubring →+* K :=
   (resK W₀ hdeg).toRingHom.comp (residue W₀.toValuationSubring)
 
@@ -368,47 +349,6 @@ lemma mem_maximalIdeal_of_ord_pos {f : M} (hf : 0 < W₀.ord f) :
   rw [this, ha]
   exact Ideal.mul_mem_left _ _ (Ideal.pow_mem_of_mem _ (hπ.maximalIdeal_eq ▸
     Ideal.mem_span_singleton_self π) _ (Nat.pos_of_ne_zero hn0))
-
-lemma isUnit_of_ord_eq_zero {a : W₀.toValuationSubring} (ha : (a : M) ≠ 0) (h : W₀.ord (a : M) = 0) :
-    IsUnit a := by
-  by_contra hna
-  have hmem : a ∈ IsLocalRing.maximalIdeal W₀.toValuationSubring :=
-    (IsLocalRing.mem_maximalIdeal a).mpr hna
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible W₀.toValuationSubring
-  rw [hπ.maximalIdeal_eq, Ideal.mem_span_singleton] at hmem
-  obtain ⟨b, hb⟩ := hmem
-  have hb0 : (b : M) ≠ 0 := by
-    intro h0; apply ha; rw [hb]; push_cast; rw [h0, mul_zero]
-  have hπ0 : (π : M) ≠ 0 := by
-    intro h0; exact hπ.ne_zero (Subtype.ext h0)
-  have h1 : W₀.ord (a : M) = 1 + W₀.ord (b : M) := by
-    rw [hb]; push_cast; rw [W₀.ord_mul hπ0 hb0, W₀.ord_coe_irreducible hπ]
-  have h2 : 0 ≤ W₀.ord (b : M) := by
-    obtain ⟨u, hu⟩ := W₀.exists_unit_mul_zpow hb0 hπ
-    by_contra hneg
-    push Not at hneg
-
-    have hinv : ((π : M)⁻¹) ∈ W₀.toValuationSubring := by
-      have hn : W₀.ord (b : M) = -(((-W₀.ord (b : M)).toNat : ℕ) : ℤ) := by omega
-      set n := (-W₀.ord (b : M)).toNat with hn'
-      have hn1 : 1 ≤ n := by omega
-      have hb' : (b : M) * (π : M) ^ n = (u : W₀.toValuationSubring) := by
-        rw [hu, hn, zpow_neg, zpow_natCast, mul_assoc, inv_mul_cancel₀ (pow_ne_zero _ hπ0), mul_one]
-      have hu' : ((u⁻¹ : W₀.toValuationSubringˣ) : W₀.toValuationSubring) * (b * π ^ n) = 1 := by
-        apply Subtype.ext; push_cast; rw [hb']; norm_cast; simp
-      have : (π : M)⁻¹ = ((u⁻¹ : W₀.toValuationSubringˣ) : W₀.toValuationSubring) * b * (π : M) ^ (n - 1) := by
-        have h3 := congrArg (fun z : W₀.toValuationSubring => (z : M) * (π : M)⁻¹) hu'
-        push_cast at h3
-        rw [one_mul] at h3
-        rw [← h3]
-        rw [show (π : M) ^ n = (π : M) ^ (n - 1) * π by rw [← pow_succ]; congr 1; omega]
-        field_simp
-      rw [this]
-      exact mul_mem (mul_mem (SetLike.coe_mem _) b.2) (pow_mem π.2 _)
-    apply hπ.not_isUnit
-    exact ⟨⟨π, ⟨(π : M)⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hπ0),
-      Subtype.ext (inv_mul_cancel₀ hπ0)⟩, rfl⟩
-  omega
 
 lemma ord_eq_zero_of_isUnit {a : W₀.toValuationSubring} (ha : IsUnit a) : W₀.ord (a : M) = 0 :=
   W₀.ord_coe_unit ha.unit
@@ -469,12 +409,6 @@ section PointLemmas
 
 variable {M : Type*} [Field M] [DecidableEq M]
 
-lemma vcInvFun_eq_zero_iff (C : VariableChange M) (V : Affine M) (P : V.Point) :
-    vcInvFun C V P = 0 ↔ P = 0 := by
-  cases P with
-  | zero => exact ⟨fun _ => rfl, fun _ => rfl⟩
-  | some x y h => exact ⟨fun h => absurd h (Point.some_ne_zero _), fun h => absurd h (Point.some_ne_zero _)⟩
-
 lemma vcInvFun_some (C : VariableChange M) (V : Affine M) {x y : M} (h : V.Nonsingular x y) :
     vcInvFun C V (.some x y h) = .some (vcXInv C x) (vcYInv C x y)
       ((nonsingular_variableChange_iff (vcXInv C x) (vcYInv C x y)).mpr
@@ -491,10 +425,6 @@ def vcInvAddHom (C : VariableChange M) (V : Affine M) : V.Point →+ (C • V).t
 lemma VariableChange.map_mul' {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
     (C C' : VariableChange R) : (C * C').map φ = C.map φ * C'.map φ :=
   (VariableChange.mapHom φ).map_mul C C'
-
-lemma VariableChange.map_inv' {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
-    (C : VariableChange R) : C⁻¹.map φ = (C.map φ)⁻¹ :=
-  (VariableChange.mapHom φ).map_inv C
 
 lemma map_ofJNe0Or1728 {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (j : R) :
     (ofJNe0Or1728 j).map φ = ofJNe0Or1728 (φ j) := by

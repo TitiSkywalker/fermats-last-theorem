@@ -29,14 +29,6 @@ lemma IsNewform.isNormalizedEigenform {f : CuspForm (CongruenceSubgroup.Gamma0 N
 lemma IsNewform.ne_zero {f : CuspForm (CongruenceSubgroup.Gamma0 N) 2} (hf : f.IsNewform) : f ≠ 0 :=
   hf.1.ne_zero
 
-def IsNewformAt (q : ℕ) (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2) : Prop :=
-  f.IsNormalizedEigenform ∧ q ∣ N ∧ ¬ GoodEigensystemOccursAt f (N / q)
-
-lemma IsNewform.isNewformAt {f : CuspForm (CongruenceSubgroup.Gamma0 N) 2} (hf : f.IsNewform)
-    {q : ℕ} (hq : q.Prime) (hqN : q ∣ N) (hN : N ≠ 0) : f.IsNewformAt q :=
-  ⟨hf.1, hqN, hf.2 (N / q) (Nat.div_dvd_of_dvd hqN)
-    (Nat.div_lt_self (Nat.pos_of_ne_zero hN) hq.one_lt).ne⟩
-
 variable (N) in
 
 def NewformBadPrimeCoeff : Prop :=
@@ -61,11 +53,6 @@ def ModularRepOfNewLevelLE (P : FreyPackage) (N M : ℕ) : Prop :=
     ∀ ℓ : ℕ, ℓ.Prime → W.IsGoodPrimeFor ℓ → ¬ ℓ ∣ N → ℓ ≠ P.p →
       ∃ a : integralClosure ℤ ℂ, (a : ℂ) = ModularFormClass.qCoeff f ℓ ∧
         a - ((W.apOfModel ℓ : ℤ) : integralClosure ℤ ℂ) ∈ 𝔪
-
-def CongruenceEnlargement (P : FreyPackage) : Prop :=
-  ∀ N M : ℕ, M ∣ N → 0 < M →
-    GaloisRepIsIrreducible (K := AlgebraicClosure ℚ) ℚ P.freyCurve P.p →
-    P.ModularRepOfNewLevelLE N M → P.ModularRepOfNewLevelLE M M
 
 end FreyPackage
 

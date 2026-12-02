@@ -31,22 +31,12 @@ theorem FixesMu.conj {m : ℕ} {τ : 𝓖} (h : FixesMu m τ) (σ : 𝓖) :
   rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, h _ hσξ, AlgEquiv.aut_inv,
     AlgEquiv.symm_apply_apply]
 
-theorem FixesMu.pow_apply {m : ℕ} {τ : 𝓖} (h : FixesMu m τ) :
-    ∀ (i : ℕ) (ξ : 𝓠), ξ ^ m = 1 → (τ ^ i) ξ = ξ := by
-  intro i
-  induction i with
-  | zero => intro ξ _; rw [pow_zero, AlgEquiv.one_apply]
-  | succ i ih => intro ξ hξ; rw [pow_succ, AlgEquiv.mul_apply, h ξ hξ, ih ξ hξ]
-
 def IsFix (I : Subgroup 𝓖) (m : ℕ) (y : 𝓠) : Prop :=
   ∀ τ ∈ I, FixesMu m τ → τ y = y
 
 section IsFix
 
 variable {I : Subgroup 𝓖} {m : ℕ}
-
-theorem IsFix.add {y z : 𝓠} (hy : IsFix I m y) (hz : IsFix I m z) : IsFix I m (y + z) :=
-  fun τ hτ h => by rw [map_add, hy τ hτ h, hz τ hτ h]
 
 theorem IsFix.mul {y z : 𝓠} (hy : IsFix I m y) (hz : IsFix I m z) : IsFix I m (y * z) :=
   fun τ hτ h => by rw [map_mul, hy τ hτ h, hz τ hτ h]
@@ -56,8 +46,6 @@ theorem IsFix.pow {y : 𝓠} (hy : IsFix I m y) (k : ℕ) : IsFix I m (y ^ k) :=
 
 theorem IsFix.inv {y : 𝓠} (hy : IsFix I m y) : IsFix I m y⁻¹ :=
   fun τ hτ h => by rw [map_inv₀, hy τ hτ h]
-
-theorem IsFix.one : IsFix I m (1 : 𝓠) := fun τ _ _ => map_one τ
 
 theorem IsFix.prod {ι : Type} (s : Finset ι) {f : ι → 𝓠} (hf : ∀ i ∈ s, IsFix I m (f i)) :
     IsFix I m (∏ i ∈ s, f i) := fun τ hτ h => by

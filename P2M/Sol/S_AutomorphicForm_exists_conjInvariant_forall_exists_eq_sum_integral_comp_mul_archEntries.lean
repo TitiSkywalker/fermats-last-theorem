@@ -91,9 +91,6 @@ variable (K : Type) [Field K] [NumberField K]
 
 def Lap (G : Ent K → ℂ) (y : Ent K) : ℂ := ∑ p : Idx K, iteratedFDeriv ℝ 2 G y (fun _ => Avf K p y)
 
-theorem Lap_def : Lap K = fun (G : Ent K → ℂ) (y : Ent K) =>
-    ∑ p : Idx K, iteratedFDeriv ℝ 2 G y (fun _ => Avf K p y) := rfl
-
 theorem Lap_eq_fderiv (G : Ent K → ℂ) :
     Lap K G = fun y => ∑ p : Idx K, fderiv ℝ (fderiv ℝ G) y (Avf K p y) (Avf K p y) := by
   funext y
@@ -105,9 +102,6 @@ theorem contDiff_Lap {G : Ent K → ℂ} (hG : ContDiff ℝ (⊤ : ℕ∞) G) : 
   have h2 : ContDiff ℝ (⊤ : ℕ∞) (fderiv ℝ (fderiv ℝ G)) := (contDiff_infty_iff_fderiv.mp h1).2
   refine ContDiff.sum fun p _ => ?_
   exact (h2.clm_apply (Avf K p).contDiff).clm_apply (Avf K p).contDiff
-
-theorem continuous_Lap {G : Ent K → ℂ} (hG : ContDiff ℝ (⊤ : ℕ∞) G) : Continuous (Lap K G) :=
-  (contDiff_Lap K hG).continuous
 
 theorem tsupport_Lap_subset (G : Ent K → ℂ) : tsupport (Lap K G) ⊆ tsupport G := by
   refine closure_minimal ?_ (isClosed_tsupport G)

@@ -45,73 +45,16 @@ scoped instance neZeroOfFactPrime (q : ℕ) [Fact q.Prime] : NeZero q := ⟨(Fac
 section Congr
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem pullbackAlong_congr [HasPrincipalDivisors K F'] {φ ψ : F →ₐ[K] F'} (h : φ = ψ)
-    (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (D : Divisor K F) :
-    Divisor.pullbackAlong φ hφ D = Divisor.pullbackAlong ψ hψ D := by
-  subst h; rfl
-
-theorem pushforwardAlong_congr {φ ψ : F →ₐ[K] F'} (h : φ = ψ)
-    (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (D : Divisor K F') :
-    Divisor.pushforwardAlong φ hφ D = Divisor.pushforwardAlong ψ hψ D := by
-  subst h; rfl
-
-theorem restrictAlong_congr {φ ψ : F →ₐ[K] F'} (h : φ = ψ)
-    (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (w : Place K F') :
-    w.restrictAlong φ hφ = w.restrictAlong ψ hψ := by
-  subst h; rfl
-
-theorem isIntegral_congr {φ ψ : F →ₐ[K] F'} (h : φ = ψ) (hφ : φ.toRingHom.IsIntegral) :
-    ψ.toRingHom.IsIntegral := by
-  subst h; exact hφ
 end Congr
 
 section LevelCongr
 variable (L : Type*) [Field L] [Algebra ℚ L] {N : ℕ} [NeZero N]
 
-theorem heckeAlphaBarIntegral_congr {ℓ ℓ' : ℕ} [NeZero ℓ] [NeZero ℓ'] (h : ℓ = ℓ')
-    (hα : HeckeAlphaBarIntegral L N ℓ) : HeckeAlphaBarIntegral L N ℓ' := by
-  subst h; exact hα
-
-theorem heckeBetaBarIntegral_congr {ℓ ℓ' : ℕ} [NeZero ℓ] [NeZero ℓ'] (h : ℓ = ℓ')
-    (hβ : HeckeBetaBarIntegral L N ℓ) : HeckeBetaBarIntegral L N ℓ' := by
-  subst h; exact hβ
-
-theorem hasPrincipalDivisors_congr {M M' : ℕ} [NeZero M] [NeZero M'] (h : M = M')
-    (inst : HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull M))) :
-    HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull M')) := by
-  subst h; exact inst
-
-theorem heckeDivBar_congr_ell {ℓ ℓ' : ℕ} [NeZero ℓ] [NeZero ℓ'] (h : ℓ = ℓ')
-    (hα : HeckeAlphaBarIntegral L N ℓ) (hβ : HeckeBetaBarIntegral L N ℓ)
-    (hα' : HeckeAlphaBarIntegral L N ℓ') (hβ' : HeckeBetaBarIntegral L N ℓ')
-    [inst : HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (N * ℓ)))]
-    [inst' : HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (N * ℓ')))]
-    (D : Divisor L (laurentBaseChange L (modularFunctionFieldFull N))) :
-    heckeDivBar hα hβ D = heckeDivBar hα' hβ' D := by
-  subst h; rfl
 end LevelCongr
 
 section L0
 variable {N : ℕ} [NeZero N] (q : ℕ) [Fact q.Prime]
 
-set_option maxHeartbeats 6400000 in
-
-theorem heckeGen_self_smul_mk
-    (D : Divisor.degZero (K := Qb) (F := ↥(modularFunctionFieldBar (N * q)))) :
-    ∃ (hα : HeckeAlphaBarIntegral Qb (N * q) q) (hβ : HeckeBetaBarIntegral Qb (N * q) q)
-      (_ : HasPrincipalDivisors Qb (modularFunctionFieldBar (N * q * q)))
-      (hDU : heckeDivBar hα hβ (D : Divisor Qb (modularFunctionFieldBar (N * q)))
-              ∈ Divisor.degZero (K := Qb) (F := ↥(modularFunctionFieldBar (N * q)))),
-      (letI := heckeModuleBar (N * q); heckeGen ⟨q, Fact.out⟩ • Pic0.mk D)
-        = Pic0.mk ⟨heckeDivBar hα hβ (D : Divisor Qb (modularFunctionFieldBar (N * q))), hDU⟩ := by
-  obtain ⟨hα, hβ, hP, hfin, hFI, hN⟩ := heckeInputsAlong_of_prime Qb (N * q) q
-  refine ⟨hα, hβ, hP, ?_, ?_⟩
-  · exact (Pic0.degZeroCorrespondence (heckeBetaBar Qb (N * q) q) (heckeAlphaBar Qb (N * q) q) hβ hα hFI D).2
-  · letI := heckeModuleBar (N * q)
-    rw [heckeModuleBar_heckeGen_smul (heckeOperatorsCommuteBar (N * q)), heckeOperatorBar_apply]
-    show heckeOperatorAlong Qb (N * q) q (Pic0.mk D) = _
-    rw [heckeOperatorAlong_eq hα hβ hFI hfin hN]
-    rfl
 end L0
 
 end UqNSol
@@ -707,84 +650,6 @@ open AlgebraicCurve ModularCurve IsLocalRing
 section Values
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem HasValue.pow {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) : ∀ n : ℕ, v.HasValue (g ^ n) (a ^ n)
-  | 0 => by rw [pow_zero, pow_zero]; exact v.hasValue_one
-  | n + 1 => by rw [pow_succ, pow_succ]; exact (HasValue.pow h n).mul h
-
-theorem hasValue_iff_sub_mem {v : Place K F} {g : F} {a : K} :
-    v.HasValue g a ↔ ∃ h : g ∈ v.toValuationSubring,
-      (⟨g, h⟩ : v.toValuationSubring) - algebraMap K v.toValuationSubring a ∈ maximalIdeal v.toValuationSubring := by
-  constructor
-  · rintro ⟨h, hr⟩
-    refine ⟨h, ?_⟩
-    rw [← Ideal.Quotient.eq]
-    show IsLocalRing.residue v.toValuationSubring ⟨g, h⟩ = IsLocalRing.residue v.toValuationSubring (algebraMap K v.toValuationSubring a)
-    rw [v.residue_algebraMap a]
-    exact hr
-  · rintro ⟨h, hr⟩
-    refine ⟨h, ?_⟩
-    rw [← v.residue_algebraMap a]
-    exact (Ideal.Quotient.eq).mpr hr
-
-def resHom (ψ : F →ₐ[K] F') (hψ : ψ.toRingHom.IsIntegral) (w : Place K F') :
-    (w.restrictAlong ψ hψ).toValuationSubring →+* w.toValuationSubring where
-  toFun x := ⟨ψ x, x.2⟩
-  map_one' := Subtype.ext (map_one ψ)
-  map_mul' x y := Subtype.ext (map_mul ψ _ _)
-  map_zero' := Subtype.ext (map_zero ψ)
-  map_add' x y := Subtype.ext (map_add ψ _ _)
-
-theorem resHom_mem_maximalIdeal_iff (ψ : F →ₐ[K] F') (hψ : ψ.toRingHom.IsIntegral) (w : Place K F')
-    (x : (w.restrictAlong ψ hψ).toValuationSubring) :
-    resHom ψ hψ w x ∈ maximalIdeal w.toValuationSubring ↔ x ∈ maximalIdeal (w.restrictAlong ψ hψ).toValuationSubring := by
-  rw [IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, mem_nonunits_iff, not_iff_not]
-  constructor
-  · intro hu
-    obtain ⟨u, hu⟩ := hu
-    have hx0 : (x : F) ≠ 0 := by
-      intro h0
-      apply u.ne_zero
-      rw [hu]
-      exact Subtype.ext (show ψ x = 0 by rw [h0, map_zero])
-    have hinvF' : ((ψ (x : F))⁻¹ : F') ∈ w.toValuationSubring := by
-      have h2 : ((u⁻¹ : w.toValuationSubringˣ) : w.toValuationSubring) * u = 1 := u.inv_mul
-      have h3 : (((u⁻¹ : w.toValuationSubringˣ) : w.toValuationSubring) : F') * ψ x = 1 := by
-        have := congrArg Subtype.val h2
-        rw [hu] at this
-        exact this
-      have h4 : (((u⁻¹ : w.toValuationSubringˣ) : w.toValuationSubring) : F') = (ψ x)⁻¹ :=
-        eq_inv_of_mul_eq_one_left h3
-      exact h4 ▸ ((u⁻¹ : w.toValuationSubringˣ) : w.toValuationSubring).2
-    have hinv : ((x : F)⁻¹) ∈ (w.restrictAlong ψ hψ).toValuationSubring := by
-      show ψ ((x : F)⁻¹) ∈ w.toValuationSubring
-      rw [map_inv₀]
-      exact hinvF'
-    exact isUnit_iff_exists_inv.mpr ⟨⟨(x : F)⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
-  · intro hu
-    exact hu.map (resHom ψ hψ w)
-
-theorem hasValue_restrictAlong_iff (ψ : F →ₐ[K] F') (hψ : ψ.toRingHom.IsIntegral) (w : Place K F')
-    (g : F) (a : K) : (w.restrictAlong ψ hψ).HasValue g a ↔ w.HasValue (ψ g) a := by
-  rw [hasValue_iff_sub_mem, hasValue_iff_sub_mem]
-  have key : ∀ h : g ∈ (w.restrictAlong ψ hψ).toValuationSubring,
-      resHom ψ hψ w ((⟨g, h⟩ : (w.restrictAlong ψ hψ).toValuationSubring) - algebraMap K _ a)
-        = (⟨ψ g, h⟩ : w.toValuationSubring) - algebraMap K w.toValuationSubring a := by
-    intro h
-    rw [map_sub]
-    congr 1
-    apply Subtype.ext
-    show ψ (algebraMap K F a) = algebraMap K F' a
-    exact ψ.commutes a
-  constructor
-  · rintro ⟨h, hr⟩
-    exact ⟨h, by rw [← key h]; exact (resHom_mem_maximalIdeal_iff ψ hψ w _).mpr hr⟩
-  · rintro ⟨h, hr⟩
-    exact ⟨h, (resHom_mem_maximalIdeal_iff ψ hψ w _).mp (by rw [key h]; exact hr)⟩
-
-theorem ord_pow' (v : Place K F) (f : F) (n : ℕ) : v.ord (f ^ n) = n * v.ord f := by
-  have := v.ord_zpow f (n : ℤ)
-  rwa [zpow_natCast] at this
-
 end Values
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_isGoodDiv_heckeDivBar_self_and_glueData_mem_admissible.UqNSol"
 
@@ -805,76 +670,6 @@ local notation "Fk" => modularFunctionFieldC k N
 local notation "φg" => frobOnPlacesGeomLevel k N data hKr
 local notation "Fr" => frobeniusGeomLevel k N data hKr
 
-include hperf in
-
-theorem isGluedPrincipal_frobenius
-    (S : Finset (Place k Fk × Place k Fk)) (π : ↥S ≃ ↥S)
-    (hπ1 : ∀ t : ↥S, ((π t : ↥S) : Place k Fk × Place k Fk).1 = φg ((t : Place k Fk × Place k Fk).1))
-    (hN : ∀ t : ↥S, φg ((t : Place k Fk × Place k Fk).1) = (t : Place k Fk × Place k Fk).2)
-    (hππ : ∀ t : ↥S, π (π t) = t)
-    (E₁ E₂ : Divisor k Fk) (w : ↥S → Additive kˣ)
-    (h : GluingData.IsGluedPrincipal S ((-E₁, -E₂, w) : GluingData k Fk S)) :
-    GluingData.IsGluedPrincipal S
-      ((-(frobeniusPullbackGeomLevel k N data hKr E₁ + ((q : ℤ) - 1) • E₂),
-        -(frobeniusPushforwardGeomLevel k N data hKr E₂),
-        fun t => w (π.symm t)) : GluingData k Fk S) := by
-  have hq : q = (q - 1) + 1 := (Nat.succ_pred_eq_of_pos (Fact.out : q.Prime).pos).symm
-  obtain ⟨g₁, g₂, a, b, hg₁, hg₂, hE₁, hE₂, hval, hw⟩ := h
-  have hw' : w = fun s => Additive.ofMul (a s / b s) := hw
-  have hE₁' : ∀ v : Place k Fk, (-E₁) v = v.ord g₁ := hE₁
-  have hE₂' : ∀ v : Place k Fk, (-E₂) v = v.ord g₂ := hE₂
-  have hF : IsFrobeniusEndo q Fr := isFrobeniusEndo_frobeniusGeomLevel k N data hKr hperf
-  have hsurj := frobOnPlacesGeomLevel_surjective k N data hKr hperf
-  have hFint := frobeniusGeomLevel_isIntegral k N data hKr hperf
-  have hres : ∀ v : Place k Fk, v.restrictAlong Fr hFint = φg v := restrictAlong_frobeniusGeomLevel_eq k N data hKr hperf
-
-  have hπsymm : ∀ t : ↥S, π.symm t = π t := fun t => by rw [Equiv.symm_apply_eq]; exact (hππ t).symm
-
-  have hfst : ∀ s : ↥S, ((s : Place k Fk × Place k Fk).1) = ((π.symm s : ↥S) : Place k Fk × Place k Fk).2 := by
-    intro s
-    rw [← hN (π.symm s), ← hπ1 (π.symm s), Equiv.apply_symm_apply]
-  refine ⟨Fr g₁ * g₂ ^ (q - 1), hF.frobNorm g₂,
-    fun s => a (π s) * b (π.symm s) ^ (q - 1), fun s => b (π.symm s) ^ q,
-    mul_ne_zero ((map_ne_zero Fr).mpr hg₁) (pow_ne_zero _ hg₂),
-    hF.frobNorm_ne_zero hg₂, ?_, ?_, ?_, ?_⟩
-  ·
-    intro v
-    show (-(frobeniusPullbackGeomLevel k N data hKr E₁ + ((q : ℤ) - 1) • E₂)) v = _
-    simp only [Finsupp.neg_apply, Finsupp.add_apply, Finsupp.smul_apply, smul_eq_mul]
-    rw [v.ord_mul ((map_ne_zero Fr).mpr hg₁) (pow_ne_zero _ hg₂),
-      ord_pow', ← frobeniusPullbackGeomLevel_pullbackFormula k N data hKr hperf hsurj hE₁' v, map_neg, Finsupp.neg_apply,
-      ← hE₂' v, Finsupp.neg_apply, Nat.cast_sub (Fact.out : q.Prime).pos, Nat.cast_one]
-    ring
-  ·
-    intro v
-    show (-(frobeniusPushforwardGeomLevel k N data hKr E₂)) v = _
-    simp only [Finsupp.neg_apply]
-    rw [← frobeniusPushforwardGeomLevel_normFormula' k N data hKr hperf (hF.map_frobNorm g₂) hE₂' v, map_neg, Finsupp.neg_apply]
-  ·
-    intro s
-    constructor
-    ·
-      show (s : Place k Fk × Place k Fk).1.HasValue (Fr g₁ * g₂ ^ (q - 1)) (a (π s) * b (π.symm s) ^ (q - 1))
-      refine Place.HasValue.mul ?_ ?_
-      ·
-        rw [← hasValue_restrictAlong_iff Fr hFint, hres, ← hπ1 s]
-        exact (hval (π s)).1
-      · rw [hfst s]
-        exact HasValue.pow (hval (π.symm s)).2 _
-    ·
-      show (s : Place k Fk × Place k Fk).2.HasValue (hF.frobNorm g₂) (b (π.symm s) ^ q)
-      rw [← hN s, ← hres, hasValue_restrictAlong_iff Fr hFint, hF.map_frobNorm]
-      rw [hfst s]
-      exact HasValue.pow (hval (π.symm s)).2 _
-  · funext s
-    show w (π.symm s) = Additive.ofMul (a (π s) * b (π.symm s) ^ (q - 1) / b (π.symm s) ^ q)
-    rw [hw', hπsymm s]
-    show Additive.ofMul (a (π s) / b (π s)) = Additive.ofMul (a (π s) * b (π s) ^ (q - 1) / b (π s) ^ q)
-    congr 1
-    have hb : b (π s) ^ q = b (π s) ^ (q - 1) * b (π s) := by
-      conv_lhs => rw [hq]
-      rw [pow_succ]
-    rw [hb, mul_comm (b (π s) ^ (q - 1)) (b (π s)), mul_div_mul_right_eq_div]
 end Witness
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_isGoodDiv_heckeDivBar_self_and_glueData_mem_admissible.UqNSol"
 
@@ -902,20 +697,6 @@ theorem node_facts (W : Finset (Place k Fk)) (frob : SemilinearAut k Fk)
   refine ⟨fun t => ?_, fun t => ?_⟩
   · rw [SemilinearAut.nodePerm_apply, hfrob]
   · rw [snd_eq_of_mem_nodePairsOfPlaces t.2, hfrob]
-
-theorem nodePerm_nodePerm (W : Finset (Place k Fk)) (frob : SemilinearAut k Fk)
-    (hstab : SemilinearAut.IsNodeStable (nodePairsOfPlaces frob W) frob)
-    (hW2 : ∀ w ∈ W, frob • (frob • w) = w) (t : ↥(nodePairsOfPlaces frob W)) :
-    SemilinearAut.nodePerm (nodePairsOfPlaces frob W) frob hstab
-      (SemilinearAut.nodePerm (nodePairsOfPlaces frob W) frob hstab t) = t := by
-  apply Subtype.ext
-  rw [SemilinearAut.nodePerm_apply, SemilinearAut.nodePerm_apply]
-  have h1 := fst_mem_of_mem_nodePairsOfPlaces t.2
-  have h2 := snd_eq_of_mem_nodePairsOfPlaces t.2
-  refine Prod.ext ?_ ?_
-  · exact hW2 _ h1
-  · show frob • (frob • (t : Place k Fk × Place k Fk).2) = (t : Place k Fk × Place k Fk).2
-    rw [h2, hW2 _ h1]
 
 include data hKr in
 
@@ -950,37 +731,6 @@ theorem admissible_transport (hperf : ∀ c : k, ∃ d : k, d ^ q = c) (hdeg1 : 
     have := (hav' _ (π.symm ⟨s, hs⟩).2).2
     rw [← hfst ⟨s, hs⟩] at this
     exact this
-
-include data hKr in
-
-theorem gluedPrincipal_transport (hperf : ∀ c : k, ∃ d : k, d ^ q = c)
-    (S : Finset (Place k Fk × Place k Fk)) (π : ↥S ≃ ↥S)
-    (hπ1 : ∀ t : ↥S, ((π t : ↥S) : Place k Fk × Place k Fk).1 = φg ((t : Place k Fk × Place k Fk).1))
-    (hN : ∀ t : ↥S, φg ((t : Place k Fk × Place k Fk).1) = (t : Place k Fk × Place k Fk).2)
-    (hππ : ∀ t : ↥S, π (π t) = t)
-    (E₁ E₂ : Divisor k Fk) (w : ↥S → Additive kˣ)
-    (h : GluingData.IsGluedPrincipal S
-      (-((E₁, E₂, (0 : ↥S → Additive kˣ)) : GluingData k Fk S) + ((0, 0, w) : GluingData k Fk S))) :
-    GluingData.IsGluedPrincipal S
-      (-((frobeniusPullbackGeomLevel k N data hKr E₁ + ((q : ℤ) - 1) • E₂, frobeniusPushforwardGeomLevel k N data hKr E₂,
-          (0 : ↥S → Additive kˣ)) : GluingData k Fk S) + ((0, 0, fun t => w (π.symm t)) : GluingData k Fk S)) := by
-  have e1 : (-((E₁, E₂, (0 : ↥S → Additive kˣ)) : GluingData k Fk S) + ((0, 0, w) : GluingData k Fk S))
-      = ((-E₁, -E₂, w) : GluingData k Fk S) := by
-    refine Prod.ext ?_ (Prod.ext ?_ ?_)
-    · show -E₁ + 0 = -E₁; rw [add_zero]
-    · show -E₂ + 0 = -E₂; rw [add_zero]
-    · show -(0 : ↥S → Additive kˣ) + w = w; rw [neg_zero, zero_add]
-  have e2 : (-((frobeniusPullbackGeomLevel k N data hKr E₁ + ((q : ℤ) - 1) • E₂, frobeniusPushforwardGeomLevel k N data hKr E₂,
-          (0 : ↥S → Additive kˣ)) : GluingData k Fk S) + ((0, 0, fun t => w (π.symm t)) : GluingData k Fk S))
-      = ((-(frobeniusPullbackGeomLevel k N data hKr E₁ + ((q : ℤ) - 1) • E₂), -(frobeniusPushforwardGeomLevel k N data hKr E₂),
-          fun t => w (π.symm t)) : GluingData k Fk S) := by
-    refine Prod.ext ?_ (Prod.ext ?_ ?_)
-    · show -(frobeniusPullbackGeomLevel k N data hKr E₁ + ((q : ℤ) - 1) • E₂) + 0 = _; rw [add_zero]
-    · show -(frobeniusPushforwardGeomLevel k N data hKr E₂) + 0 = _; rw [add_zero]
-    · show -(0 : ↥S → Additive kˣ) + (fun t => w (π.symm t)) = _; rw [neg_zero, zero_add]
-  rw [e2]
-  rw [e1] at h
-  exact isGluedPrincipal_frobenius data hKr hperf S π hπ1 hN hππ E₁ E₂ w h
 
 end Assembly
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_isGoodDiv_heckeDivBar_self_and_glueData_mem_admissible.UqNSol"

@@ -23,9 +23,6 @@ def IsIsogenyPair (d : ℕ) (E E' : FakeEllipticCurve Λ N S) (φ : E.A ⟶ E'.A
     (∀ hd : ((d : ℚ) : ℍ[ℚ, a, b]) ∈ Λ,
       φ ≫ ψ = E.act ⟨((d : ℚ) : ℍ[ℚ, a, b]), hd⟩ ∧ ψ ≫ φ = E'.act ⟨((d : ℚ) : ℍ[ℚ, a, b]), hd⟩)
 
-def IsIsogeny (d : ℕ) (E E' : FakeEllipticCurve Λ N S) : Prop :=
-  ∃ (φ : E.A ⟶ E'.A) (ψ : E'.A ⟶ E.A), IsIsogenyPair d E E' φ ψ
-
 def PreservesLevel (E E' : FakeEllipticCurve Λ N S) (φ : E.A ⟶ E'.A) (hφ : φ ≫ E'.f = E.f) : Prop :=
   ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f),
     FactorsThrough E.lev P → FactorsThrough E'.lev (mapPt φ hφ P)

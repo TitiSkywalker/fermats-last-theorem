@@ -31,9 +31,6 @@ scoped instance [h : DecidableEq Ω] : DecidableEq (Tw τ Ω) := h
 scoped instance [Field Ω] [Algebra κ Ω] : Algebra κ (Tw τ Ω) :=
   ((algebraMap κ Ω).comp τ.symm.toRingHom).toAlgebra
 
-theorem algebraMap_tw [Field Ω] [Algebra κ Ω] (c : κ) :
-    algebraMap κ (Tw τ Ω) c = (algebraMap κ Ω (τ.symm c) : Ω) := rfl
-
 variable {Ω} in
 
 def twPlace [Field Ω] [Algebra κ Ω] (V : Place κ Ω) : Place κ (Tw τ Ω) where

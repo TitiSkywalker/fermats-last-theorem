@@ -26,9 +26,6 @@ def lowVanish (W : Type*) [CommRing W] (k : ℕ) : Ideal (MvPowerSeries (Fin 2) 
       have := congrArg Finsupp.degree hpn; rw [map_add] at this; omega
     rw [ha p.2 this, mul_zero]
 
-theorem mem_lowVanish {W : Type*} [CommRing W] (k : ℕ) (φ : MvPowerSeries (Fin 2) W) :
-    φ ∈ lowVanish W k ↔ ∀ n : Fin 2 →₀ ℕ, n.degree < k → coeff n φ = 0 := Iff.rfl
-
 theorem lowVanish_mul_le {W : Type*} [CommRing W] (k l : ℕ) :
     lowVanish W k * lowVanish W l ≤ lowVanish W (k + l) := by
   classical

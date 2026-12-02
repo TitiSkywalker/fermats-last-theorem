@@ -11,9 +11,6 @@ namespace CuspForm
 def qIntegralSet (N : ℕ) : Set (CuspForm (Gamma0 N) 2) :=
   {f | ∀ n : ℕ, ModularFormClass.qCoeff f n ∈ (⊥ : Subring ℂ)}
 
-def qIntegralLattice (N : ℕ) : Submodule ℤ (CuspForm (Gamma0 N) 2) :=
-  Submodule.span ℤ (qIntegralSet N)
-
 def HasIntegralBasis (N : ℕ) : Prop :=
   Submodule.span ℂ (qIntegralSet N) = ⊤
 

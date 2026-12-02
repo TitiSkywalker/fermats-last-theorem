@@ -103,18 +103,6 @@ theorem IsCubicInductionDataOn.exists_cubicInductionForm_toData_eq {K : Type} [F
      dualWhittaker_law := hY.dualWhittaker_law, dual_expansion := hY.dual_expansion,
      dual_iotaMoments := hY.dual_iotaMoments, dual_whittakerHalfPlane := hY.dual_whittakerHalfPlane }, rfl⟩
 
-theorem exists_isCubicInductionDataOn_productionPinsOf_of_exists_form_ne_zero
-    (K : Type) [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
-    (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (D : Set (AdelicGL2 (𝓞 ℚ) ℚ)) (U : Ideal (𝓞 ℚ) → Subgroup (AdelicGL2 (𝓞 ℚ) ℚ))
-    (gen : HeightOneSpectrum (𝓞 ℚ) → AdelicGL2 (𝓞 ℚ) ℚ)
-    (h : ∃ Φ : CubicInductionForm K (productionPinsOf ℚ D U gen (AdelicBox.adelicBox ℚ)) ψ μ, Φ.form ≠ 0) :
-    ∃ X : CubicInductionData,
-      IsCubicInductionDataOn K (productionPinsOf ℚ D U gen (AdelicBox.adelicBox ℚ)) ψ μ {v | IsBadPlace K μ v} X ∧
-        X.form ≠ 0 := by
-  obtain ⟨Φ, hΦ⟩ := h
-  exact ⟨Φ.toData, Φ.isCubicInductionDataOn _ (fun _ hv => hv), hΦ⟩
-
 end LanglandsTunnell.CubicInduction
 
 end

@@ -29,16 +29,6 @@ section Relative
 variable (q : ℕ) [Fact q.Prime] (Kw Lw : IntermediateField ℚ_[q] (PadicAlgCl q))
   [FiniteDimensional ℚ_[q] Kw] [FiniteDimensional ℚ_[q] Lw] (hKL : Kw ≤ Lw)
 
-noncomputable def inclRw : Rw q Kw →+* Rw q Lw where
-  toFun x := ⟨IntermediateField.inclusion hKL x, x.2⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
-theorem coe_inclRw (x : Rw q Kw) :
-    (((inclRw q Kw Lw hKL x : Rw q Lw) : Lw) : PadicAlgCl q) = ((x : Kw) : PadicAlgCl q) := rfl
-
 omit [FiniteDimensional ℚ_[q] Kw] in
 
 theorem isUnit_of_norm_eq_one {x : Rw q Kw} (hx : ‖((x : Kw) : PadicAlgCl q)‖ = 1) : IsUnit x := by

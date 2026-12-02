@@ -38,7 +38,6 @@ theorem rO_rO {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V�
 theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
     rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
 
-theorem rM_add {V W : X.Opens} (h : V ≤ W) (y z : Γ(M, W)) : rM M h (y + z) = rM M h y + rM M h z := map_add _ _ _
 theorem rM_sub {V W : X.Opens} (h : V ≤ W) (y z : Γ(M, W)) : rM M h (y - z) = rM M h y - rM M h z := map_sub _ _ _
 theorem rM_zero {V W : X.Opens} (h : V ≤ W) : rM M h (0 : Γ(M, W)) = 0 := map_zero _
 
@@ -62,13 +61,6 @@ theorem exists_of_compatible {ι : Type u} (W : ι → X.Opens) (V : X.Opens) (h
 end LocGlue
 
 open LocGlue
-
-def LocProp {X : Scheme.{u}} (M : X.Modules) (V : X.Opens) (g : Γ(X, V)) : Prop :=
-  (∀ x : Γ(M, X.basicOpen g), ∃ (n : ℕ) (y : Γ(M, V)),
-      M.presheaf.map (homOfLE (X.basicOpen_le g)).op y
-        = X.presheaf.map (homOfLE (X.basicOpen_le g)).op (g ^ n) • x)
-    ∧ (∀ y : Γ(M, V), M.presheaf.map (homOfLE (X.basicOpen_le g)).op y = 0 →
-        ∃ n : ℕ, (g ^ n : Γ(X, V)) • y = 0)
 
 namespace LocGlue
 

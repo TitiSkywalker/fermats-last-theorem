@@ -36,23 +36,6 @@ theorem taylorRem_succ' (r : ℕ) :
     taylorRem v t f (r + 1)
       = (taylorRem v t f r - algebraMap K F (taylorCoeff v t r f)) * t⁻¹ := rfl
 
-theorem taylorRem_eq_add_mul_succ {t : F} (ht : t ≠ 0) (f : F) (r : ℕ) :
-    taylorRem v t f r
-      = algebraMap K F (taylorCoeff v t r f) + t * taylorRem v t f (r + 1) := by
-  rw [taylorRem_succ', mul_comm _ t⁻¹, ← mul_assoc, mul_inv_cancel₀ ht, one_mul]
-  abel
-
-theorem eq_sum_taylorCoeff_mul_pow_add_pow_mul_taylorRem {t : F} (ht : t ≠ 0) (f : F) (n : ℕ) :
-    f = (∑ q ∈ Finset.range n, algebraMap K F (taylorCoeff v t q f) * t ^ q)
-        + t ^ n * taylorRem v t f n := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [Finset.sum_range_succ, pow_succ]
-    nth_rewrite 1 [ih]
-    rw [taylorRem_eq_add_mul_succ v ht f n]
-    ring
-
 end Place
 
 def jetMatrix {M : ℕ} (P : Fin M → Place K F) (t : Fin M → F) (e : Fin M → ℕ)

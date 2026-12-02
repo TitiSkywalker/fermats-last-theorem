@@ -131,8 +131,6 @@ def rho : R →+* GaloisRep.inertiaRing Pl :=
 
 scoped instance algRO : Algebra R (GaloisRep.inertiaRing Pl) := (rho Pl R).toAlgebra
 
-theorem algebraMap_RO_apply (r : R) : algebraMap R (GaloisRep.inertiaRing Pl) r = rho Pl R r := rfl
-
 scoped instance towerRO : IsScalarTower R (GaloisRep.inertiaRing Pl) ℚ̄ :=
   IsScalarTower.of_algebraMap_eq fun r => rfl
 
@@ -196,18 +194,6 @@ noncomputable def lab (κ : PtsG Pl R H) : J := ((eG Pl R H M e κ : ↥M) : J)
 theorem lab_liftPt (φ : WithConv (H →ₐ[R] ℚ̄)) :
     lab Pl R H M e (liftPt (S := GaloisRep.inertiaRing Pl) φ) = ((e φ : ↥M) : J) := by
   unfold lab; rw [eG_liftPt]
-
-theorem lab_mem (κ : PtsG Pl R H) : lab Pl R H M e κ ∈ M := (eG Pl R H M e κ).2
-
-include he_add in
-theorem lab_mul (κ κ' : PtsG Pl R H) : lab Pl R H M e (κ * κ') = lab Pl R H M e κ + lab Pl R H M e κ' := by
-  unfold lab; rw [eG_add Pl R H M e he_add, AddSubgroup.coe_add]
-
-include he_add in
-theorem lab_one : lab Pl R H M e 1 = 0 := by
-  have h := lab_mul Pl R H M e he_add 1 1
-  erw [mul_one] at h
-  exact left_eq_add.mp h
 
 variable (he_act : ∀ (σ : Gal) (f g : WithConv (H →ₐ[R] ℚ̄)),
     (∀ x : H, g x = σ (f x)) → ((e g : ↥M) : J) = σ • ((e f : ↥M) : J))
@@ -277,11 +263,6 @@ noncomputable def ιN : SN Pl R H M e he_add he_act N hN →ₐc[GaloisRep.inert
 noncomputable def eN :
     WithConv (SN Pl R H M e he_add he_act N hN →ₐ[GaloisRep.inertiaRing Pl] ℚ̄) ≃ ↥M ⧸ N.addSubgroupOf M :=
   (SN_spec Pl R H M e he_add he_act N hN).2.2.2.choose_spec.choose
-
-theorem eN_add (x y : WithConv (SN Pl R H M e he_add he_act N hN →ₐ[GaloisRep.inertiaRing Pl] ℚ̄)) :
-    eN Pl R H M e he_add he_act N hN (x * y)
-      = eN Pl R H M e he_add he_act N hN x + eN Pl R H M e he_add he_act N hN y :=
-  (SN_spec Pl R H M e he_add he_act N hN).2.2.2.choose_spec.choose_spec.1 x y
 
 theorem eN_comp (φ : PtsG Pl R H) :
     eN Pl R H M e he_add he_act N hN

@@ -25,11 +25,6 @@ theorem mapPt_mapPt (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ
   apply Subtype.ext
   simp only [mapPt_coe, Category.assoc]
 
-theorem mapPt_congr {φ φ' : A ⟶ A'} (h : φ = φ') (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
-    mapPt φ hφ P = mapPt φ' hφ' P := by
-  subst h; rfl
-
 variable (L : GoodReductionJacobian.RelativeGroupLaw R f)
 
 theorem nsmulPt_zero {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f) :

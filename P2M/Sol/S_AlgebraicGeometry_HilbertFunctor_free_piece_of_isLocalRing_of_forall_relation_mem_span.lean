@@ -123,13 +123,6 @@ theorem eq_zero_of_mem_of_lt (u : MvPolynomial (Fin (n + 1)) A) (hu : u ∈ Idea
   rwa [homogeneousComponent_of_mem (show ∑ i, a i * F i ∈ homogeneousSubmodule (Fin (n + 1)) A e from hue),
     if_pos rfl] at this
 
-theorem homogeneousComponent_mem_span {u : MvPolynomial (Fin (n + 1)) A} (hu : u ∈ Ideal.span (Set.range F))
-    (e : ℕ) : homogeneousComponent e u ∈ Ideal.span (Set.range F) := by
-  have H := Ideal.homogeneous_span (homogeneousSubmodule (Fin (n + 1)) A) (Set.range F)
-    (by rintro _ ⟨i, rfl⟩; exact ⟨m, hF i⟩)
-  have := H e hu
-  rwa [decompose_eq] at this
-
 end SpanF
 
 section Local
@@ -147,33 +140,14 @@ theorem inM_iff_mem_smul_top (p : MvPolynomial (Fin (n + 1)) A) :
   rw [Ideal.smul_top_eq_map, Submodule.restrictScalars_mem, MvPolynomial.algebraMap_eq, MvPolynomial.mem_map_C_iff]
   rfl
 
-theorem InM.zero : InM (0 : MvPolynomial (Fin (n + 1)) A) := fun s => by simp
-
 theorem InM.add {p q : MvPolynomial (Fin (n + 1)) A} (hp : InM p) (hq : InM q) : InM (p + q) := by
   rw [inM_iff_map_eq_zero] at *
   simp [hp, hq]
-
-theorem InM.sub {p q : MvPolynomial (Fin (n + 1)) A} (hp : InM p) (hq : InM q) : InM (p - q) := by
-  rw [inM_iff_map_eq_zero] at *
-  simp [hp, hq]
-
-theorem InM.mul_left {p : MvPolynomial (Fin (n + 1)) A} (q : MvPolynomial (Fin (n + 1)) A) (hp : InM p) :
-    InM (q * p) := by
-  rw [inM_iff_map_eq_zero] at *
-  simp [hp]
-
-theorem InM.smul {p : MvPolynomial (Fin (n + 1)) A} (a : A) (hp : InM p) : InM (a • p) := by
-  rw [smul_eq_C_mul]; exact hp.mul_left _
 
 theorem inM_smul_of_mem {a : A} (ha : a ∈ IsLocalRing.maximalIdeal A) (p : MvPolynomial (Fin (n + 1)) A) :
     InM (a • p) := fun s => by
   rw [coeff_smul, smul_eq_mul]
   exact Ideal.mul_mem_right _ _ ha
-
-theorem InM.sum {ι : Type} (s : Finset ι) {p : ι → MvPolynomial (Fin (n + 1)) A} (hp : ∀ i ∈ s, InM (p i)) :
-    InM (∑ i ∈ s, p i) := by
-  simp only [inM_iff_map_eq_zero, map_sum] at *
-  exact Finset.sum_eq_zero hp
 
 theorem InM.homogeneousComponent {p : MvPolynomial (Fin (n + 1)) A} (hp : InM p) (d : ℕ) :
     InM (homogeneousComponent d p) := fun s => by

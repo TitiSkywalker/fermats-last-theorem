@@ -40,18 +40,6 @@ theorem v_term_le (ϖ : PseudoUniformizer K₀ K) (ε ε' : ℕ → Bool) (k : �
       Valued.v (algebraMap K₀ K ϖ.ϖ) ^ k := by
   split_ifs <;> simp [map_pow]
 
-theorem v_u_sub_u_le (ϖ : PseudoUniformizer K₀ K) (ε ε' : ℕ → Bool) {m n : ℕ} (hmn : m ≤ n)
-    (h : ∀ k < m, ε k = ε' k) :
-    Valued.v (u ϖ ε n - u ϖ ε' n) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ^ m := by
-  unfold u
-  rw [← Finset.sum_sub_distrib, ← Finset.sum_range_add_sum_Ico _ hmn]
-  have h0 : ∑ k ∈ Finset.range m, ((if ε k then algebraMap K₀ K ϖ.ϖ ^ k else 0) -
-      (if ε' k then algebraMap K₀ K ϖ.ϖ ^ k else 0)) = 0 :=
-    Finset.sum_eq_zero fun k hk => by rw [h k (Finset.mem_range.1 hk), sub_self]
-  rw [h0, zero_add]
-  refine Valuation.map_sum_le _ fun k hk => (v_term_le ϖ ε ε' k).trans ?_
-  exact pow_le_pow_right_of_le_one' ϖ.lt_one.le (Finset.mem_Ico.1 hk).1
-
 theorem v_u_sub_u_self_le (ϖ : PseudoUniformizer K₀ K) (ε : ℕ → Bool) {m n : ℕ} (hmn : m ≤ n) :
     Valued.v (u ϖ ε n - u ϖ ε m) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ^ m := by
   unfold u
@@ -169,10 +157,6 @@ theorem not_countable_upperHalfPlane [CompleteSpace K] (ϖ : PseudoUniformizer K
     · exact Or.inl hx
   rw [← Set.countable_univ_iff, huniv]
   exact hΩ.union hA
-
-theorem pmoebius_inv_apply {G : Type} [Group G] [DecidableEq K] (ρ : G →* PGL(2, K₀)) (γ : G) {x y : K}
-    (hx : x ∈ upperHalfPlane K₀ K) (h : pmoebius K₀ (ρ γ) x = y) : pmoebius K₀ (ρ γ⁻¹) y = x := by
-  rw [← h, map_inv, ← pmoebius_mul K₀ hx, inv_mul_cancel, pmoebius_one]
 
 end AvoidPt
 

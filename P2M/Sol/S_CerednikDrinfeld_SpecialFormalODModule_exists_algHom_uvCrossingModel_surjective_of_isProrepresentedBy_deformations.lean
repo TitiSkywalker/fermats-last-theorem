@@ -66,28 +66,6 @@ theorem mem_lieOne_iff (j : Zp2 q →+* B) (X : FormalODModule q B) (m : X.Lie) 
   simp only [FormalODModule.lieOne, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply,
     LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero, FormalODModule.lieAct, Matrix.mulVecLin_apply]
 
-theorem frob_frob (a : Zp2 q) : WittVector.frobenius (WittVector.frobenius a) = a := by
-  letI : Fintype (GaloisField q 2) := Fintype.ofFinite _
-  ext n
-  simp only [WittVector.coeff_frobenius_charP]
-  rw [← pow_mul, ← pow_two, ← GaloisField.card q 2 two_ne_zero, Nat.card_eq_fintype_card,
-    FiniteField.pow_card]
-
-theorem linearPart_varpi_mul_self (X : FormalODModule q B) :
-    MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart X.varpi =
-      ((q : ℕ) : B) • (1 : Matrix (Fin 2) (Fin 2) B) := by
-  have h := congrArg MvFormalGroup.linearPart X.varpi_comp_varpi
-  rw [linearPart_comp _ _ X.isLawHom_varpi.1, FormalODModule.act_natCast, MvFormalGroup.linearPart_nthSeries] at h
-  rw [h]
-  ext i i'
-  simp [Matrix.smul_apply, nsmul_eq_mul]
-
-theorem linearPart_varpi_mul_act (X : FormalODModule q B) (a : Zp2 q) :
-    MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart (X.act a) =
-      MvFormalGroup.linearPart (X.act (WittVector.frobenius a)) * MvFormalGroup.linearPart X.varpi := by
-  have h := congrArg MvFormalGroup.linearPart (X.varpi_comp_act a)
-  rwa [linearPart_comp _ _ (X.isLawHom_act a).1, linearPart_comp _ _ X.isLawHom_varpi.1] at h
-
 theorem Hom.linearPart_mul_act {X Y : FormalODModule q B} (w : X.Hom Y) (a : Zp2 q) :
     MvFormalGroup.linearPart w.toSeries * MvFormalGroup.linearPart (X.act a) =
       MvFormalGroup.linearPart (Y.act a) * MvFormalGroup.linearPart w.toSeries := by
@@ -100,66 +78,18 @@ theorem Hom.linearPart_mul_varpi {X Y : FormalODModule q B} (w : X.Hom Y) :
   have h := congrArg MvFormalGroup.linearPart w.isODHom.2.2
   rwa [linearPart_comp _ _ X.isLawHom_varpi.1, linearPart_comp _ _ w.isODHom.1.1] at h
 
-theorem Hom.exists_mul_linearPart_eq_one {X Y : FormalODModule q B} (w : X.Hom Y) (hw : w.IsIso) :
-    ∃ W' : Matrix (Fin 2) (Fin 2) B, W' * MvFormalGroup.linearPart w.toSeries = 1 := by
-  obtain ⟨g, hg, -⟩ := hw
-  refine ⟨MvFormalGroup.linearPart g.toSeries, ?_⟩
-  have h := congrArg (fun f : X.Hom X => MvFormalGroup.linearPart f.toSeries) hg
-  simp only [FormalODModule.Hom.comp] at h
-  rw [linearPart_comp _ _ w.isODHom.1.1] at h
-  rw [h]
-  exact linearPart_id
-
-theorem Hom.isIso_cast {X X' Y : FormalODModule q B} (h : X = X') (w : X.Hom Y) (hw : w.IsIso) :
-    (h ▸ w : X'.Hom Y).IsIso := by
-  subst h
-  exact hw
-
 end Generic
 
 section MatrixLemmas
 variable {R S : Type} [CommRing R] [CommRing S]
 
-theorem map_sub_smul_one (f : R →+* S) (A : Matrix (Fin 2) (Fin 2) R) (c : R) :
-    (A - c • (1 : Matrix (Fin 2) (Fin 2) R)).map f = A.map f - f c • (1 : Matrix (Fin 2) (Fin 2) S) := by
-  ext i j
-  by_cases h : i = j
-  · subst h; simp
-  · simp [Matrix.one_apply_ne h]
-
-theorem sub_smul_one_mulVec (A : Matrix (Fin 2) (Fin 2) R) (c : R) (v : Fin 2 → R) :
-    (A - c • (1 : Matrix (Fin 2) (Fin 2) R)) *ᵥ v = A *ᵥ v - c • v := by
-  rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
-
 theorem eq_zero_of_forall_mulVec_eq_zero (A : Matrix (Fin 2) (Fin 2) R) (h : ∀ v, A *ᵥ v = 0) : A = 0 := by
   have : Matrix.toLin' A = 0 := LinearMap.ext fun v => by simpa [Matrix.toLin'_apply] using h v
   exact (LinearEquiv.map_eq_zero_iff Matrix.toLin').mp this
 
-theorem map_mulVec_apply (f : R →+* S) (A : Matrix (Fin 2) (Fin 2) R) (v : Fin 2 → R) (i : Fin 2) :
-    f ((A *ᵥ v) i) = (A.map f *ᵥ (f ∘ v)) i :=
-  RingHom.map_mulVec f A v i
-
 theorem funext_fin_two {X : Type} {f g : Fin 2 → X} (h0 : f 0 = g 0) (h1 : f 1 = g 1) : f = g := by
   funext i
   exact (Fin.forall_fin_two (p := fun i => f i = g i)).mpr ⟨h0, h1⟩ i
-
-theorem exists_smul_of_det_eq_zero {k : Type} [Field k] (v w : Fin 2 → k) (hv : v ≠ 0)
-    (h : v 0 * w 1 - v 1 * w 0 = 0) : ∃ c : k, w = c • v := by
-  by_cases h0 : v 0 = 0
-  · have h1 : v 1 ≠ 0 := by
-      intro h1; apply hv
-      exact funext_fin_two (by simp [h0]) (by simp [h1])
-    have hw0 : w 0 = 0 := by
-      rw [h0, zero_mul, zero_sub, neg_eq_zero] at h
-      exact (mul_eq_zero.mp h).resolve_left h1
-    refine ⟨w 1 / v 1, funext_fin_two ?_ ?_⟩
-    · simp [h0, hw0]
-    · simp [div_mul_cancel₀ _ h1]
-  · refine ⟨w 0 / v 0, funext_fin_two ?_ ?_⟩
-    · simp [div_mul_cancel₀ _ h0]
-    · simp only [Pi.smul_apply, smul_eq_mul]
-      field_simp
-      linear_combination h
 
 theorem existsUnique_coords (e₀ e₁ : Fin 2 → R) (δinv : R)
     (hδ : δinv * (e₀ 0 * e₁ 1 - e₀ 1 * e₁ 0) = 1) (m : Fin 2 → R) :
@@ -214,18 +144,6 @@ theorem natCast_not_mem_sq (hOnr_max : (Ideal.span {algebraMap ℤ_[q] Onr (q : 
   · have hu : IsUnit ((q : ℕ) : Onr) := IsUnit.of_mul_eq_one r (by rwa [sub_eq_zero, eq_comm] at h2)
     exact (IsLocalRing.mem_maximalIdeal _).mp (natCast_mem_maximalIdeal Onr hOnr_max) hu
 
-theorem isRegularLocalRing_powerSeries : IsRegularLocalRing (PowerSeries Onr) := by
-  haveI : IsRegularLocalRing (MvPowerSeries (Fin 1) Onr) := IsRegularLocalRing.mvPowerSeries_fin Onr 1
-  exact IsRegularLocalRing.of_ringEquiv
-    (MvPowerSeries.renameEquiv Onr finOneEquiv).toRingEquiv
-
-theorem natCast_ne_zero_powerSeries (hOnr_max : (Ideal.span {algebraMap ℤ_[q] Onr (q : ℤ_[q])}).IsMaximal) :
-    ((q : ℕ) : PowerSeries Onr) ≠ 0 := by
-  intro h
-  apply natCast_ne_zero Onr hOnr_max
-  have h1 : PowerSeries.constantCoeff (R := Onr) ((q : ℕ) : PowerSeries Onr) = 0 := by rw [h, map_zero]
-  rwa [map_natCast] at h1
-
 theorem crossing_mem_maximalIdeal (hOnr_max : (Ideal.span {algebraMap ℤ_[q] Onr (q : ℤ_[q])}).IsMaximal) :
     (MvPowerSeries.X 0 * MvPowerSeries.X 1 - MvPowerSeries.C ((q : ℕ) : Onr) : MvPowerSeries (Fin 2) Onr) ∈
       maximalIdeal (MvPowerSeries (Fin 2) Onr) := by
@@ -279,18 +197,6 @@ theorem isRegularLocalRing_uvCrossingModel (hOnr_max : (Ideal.span {algebraMap �
   have h1 := congrArg (MvPowerSeries.constantCoeff (σ := Fin 2) (R := Onr)) h
   rw [map_mul, MvPowerSeries.constantCoeff_X, zero_mul, MvPowerSeries.constantCoeff_C] at h1
   exact natCast_ne_zero Onr hOnr_max h1.symm
-
-theorem natCast_ne_zero_uvCrossingModel (hOnr_max : (Ideal.span {algebraMap ℤ_[q] Onr (q : ℤ_[q])}).IsMaximal) :
-    ((q : ℕ) : ModularCurve.UVCrossingModel Onr ((q : ℕ) : Onr)) ≠ 0 := by
-  haveI := isRegularLocalRing_uvCrossingModel Onr hOnr_max
-  have hq : ((q : ℕ) : Onr) ∈ nonZeroDivisors Onr := mem_nonZeroDivisors_of_ne_zero (natCast_ne_zero Onr hOnr_max)
-  have h := ModularCurve.UVCrossingModel.const_mem_nonZeroDivisors hq
-  have hc : ModularCurve.UVCrossingModel.const ((q : ℕ) : Onr) ((q : ℕ) : Onr) =
-      ((q : ℕ) : ModularCurve.UVCrossingModel Onr ((q : ℕ) : Onr)) := by
-    show Ideal.Quotient.mk _ (MvPowerSeries.C ((q : ℕ) : Onr)) = _
-    rw [map_natCast, map_natCast]
-  rw [hc] at h
-  exact nonZeroDivisors.ne_zero h
 
 end Models
 

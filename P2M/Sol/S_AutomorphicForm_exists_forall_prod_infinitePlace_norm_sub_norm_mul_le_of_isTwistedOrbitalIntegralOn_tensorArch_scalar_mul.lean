@@ -101,23 +101,6 @@ theorem exists_isHaarMeasure_rowIsometry [FiniteDimensional K L] :
     (isCompact_Kc K L).isClosed.isClosedEmbedding_subtypeVal.locallyCompactSpace
   exact ⟨Measure.haar, inferInstance⟩
 
-theorem isUnit_diag_entries {R : Type*} [CommRing R] (g : GL (Fin 2) R)
-    (h01 : (g : Matrix (Fin 2) (Fin 2) R) 0 1 = 0) (h10 : (g : Matrix (Fin 2) (Fin 2) R) 1 0 = 0) :
-    IsUnit ((g : Matrix (Fin 2) (Fin 2) R) 0 0) ∧ IsUnit ((g : Matrix (Fin 2) (Fin 2) R) 1 1) := by
-  have hdet : IsUnit (g : Matrix (Fin 2) (Fin 2) R).det := (Matrix.isUnits_det_units g)
-  rw [Matrix.det_fin_two, h01, h10, mul_zero, sub_zero] at hdet
-  exact IsUnit.mul_iff.mp hdet
-
-theorem map_scalar {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (z : Rˣ) :
-    Matrix.GeneralLinearGroup.map (n := Fin 2) f (Matrix.GeneralLinearGroup.scalar (Fin 2) z) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (f : R →* S) z) := by
-  apply Units.ext
-  ext i j
-  rw [Matrix.GeneralLinearGroup.map_apply]
-  simp only [Matrix.GeneralLinearGroup.scalar, Units.coe_map, MonoidHom.coe_coe, RingHom.toMonoidHom_eq_coe,
-    Matrix.scalar_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp
-
 theorem val_scalar_mul {R : Type*} [CommRing R] (c : Rˣ) (g : GL (Fin 2) R) (i j : Fin 2) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) c * g : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j =
       (c : R) * (g : Matrix (Fin 2) (Fin 2) R) i j := by
@@ -193,11 +176,6 @@ theorem exists_units_tensorArch (t : GL (Fin 2) L)
     exact (AutomorphicForm.norm_tensorPlace_apply_eq_algebraMap_norm_of_baseChangeGL_eq_globalPoints K L t δ hδ 0 0).2
   · rw [IsUnit.unit_spec]
     exact (AutomorphicForm.norm_tensorPlace_apply_eq_algebraMap_norm_of_baseChangeGL_eq_globalPoints K L t δ hδ 1 1).2
-
-theorem coe_cPrime (c : (InfiniteAdeleRing L)ˣ) :
-    ((Units.map ((AutomorphicForm.archIdentEquiv K L).symm : InfiniteAdeleRing L →* L ⊗[K] InfiniteAdeleRing K) c :
-        (L ⊗[K] InfiniteAdeleRing K)ˣ) : L ⊗[K] InfiniteAdeleRing K) =
-      (AutomorphicForm.archIdentEquiv K L).symm (c : InfiniteAdeleRing L) := rfl
 
 theorem archIdentGL_scalar_mul (c : (InfiniteAdeleRing L)ˣ) (g : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) :
     AutomorphicForm.archIdentGL K L

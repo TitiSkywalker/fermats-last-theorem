@@ -15,19 +15,3 @@ set_option synthInstance.maxHeartbeats 20000
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.MultCovering
 
-set_option maxHeartbeats 1600000 in
-set_option synthInstance.maxHeartbeats 200000 in
-
-theorem ModularCurve.MultCovering.residue_evalAt_goodFamilyZero_div_eq_evalAt_nodeSrc_of_forall_widthOne
-    (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p]
-    (Γ : ChartCtx p A) (Δ : AnnCtx Γ) {r : ℕ} (Φ : FamCtx p r)
-    (hw : ∀ e, ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728)
-    (e : Fin (mAnnuli p)) (le : Fin r) (hle : 1 ≤ (le : ℕ))
-    (hint : goodFamily Φ le ∈ (infChart Γ).integers)
-    (hord : (nodeTgt Γ e).ord ((infChart Γ).residue ⟨goodFamily Φ le, hint⟩) = 1)
-    (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμA : ∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1) :
-    ∀ i : Fin r, ∃ h0 : goodFamilyZero Φ.toFamData i * (goodFamilyZero Φ.toFamData le)⁻¹ ∈ (zeroChart Γ).integers,
-      (zeroChart Γ).residue ⟨_, h0⟩ ∈ (nodeSrc Γ e).toValuationSubring ∧
-      ∀ R ∈ (Δ.annIn e).dom, ∃ hmem : R.evalAt (goodFamilyZero Φ.toFamData i * (goodFamilyZero Φ.toFamData le)⁻¹) ∈ A,
-        IsLocalRing.residue ↥A ⟨_, hmem⟩ = (nodeSrc Γ e).evalAt ((zeroChart Γ).residue ⟨_, h0⟩) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_residue_evalAt_goodFamilyZero_div_eq_evalAt_nodeSrc_of_forall_widthOne.solution

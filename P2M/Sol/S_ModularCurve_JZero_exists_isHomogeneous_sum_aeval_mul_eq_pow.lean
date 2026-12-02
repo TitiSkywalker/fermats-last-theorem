@@ -48,10 +48,6 @@ theorem mul_mem_rr {K F : Type*} [Field K] [Field F] [Algebra K F]
   rw [Place.ord_mul _ hf0 hg0, Finsupp.add_apply, neg_add]
   exact add_le_add ((hf w).resolve_left hf0) ((hg w).resolve_left hg0)
 
-theorem rr_mul_le {K F : Type*} [Field K] [Field F] [Algebra K F] (A B : Divisor K F) :
-    riemannRochSpace A * riemannRochSpace B ≤ riemannRochSpace (A + B) := by
-  rw [mul_le]; intro f hf g hg; exact mul_mem_rr hf hg
-
 theorem mem_span_pair_mul {K F : Type*} [Field K] [Field F] [Algebra K F] {p₁ p₂ f : F} {W : Submodule K F}
     (hf : f ∈ span K {p₁, p₂} * W) : ∃ w₁ ∈ W, ∃ w₂ ∈ W, f = p₁ * w₁ + p₂ * w₂ := by
   rw [span_insert, Submodule.sup_mul, mem_sup] at hf

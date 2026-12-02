@@ -31,11 +31,6 @@ section Places
 
 abbrev pgen (w : HeightOneSpectrum (𝓞 ℚ)) : ℕ := Rat.HeightOneSpectrum.natGenerator w
 
-theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
-    (n : 𝓞 ℚ) ∈ w.asIdeal ↔ pgen w ∣ n := by
-  rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
-    ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
-
 theorem asIdeal_eq_span_pgen (w : HeightOneSpectrum (𝓞 ℚ)) :
     w.asIdeal = Ideal.span {((pgen w : ℕ) : 𝓞 ℚ)} := by
   set e := Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)
@@ -63,22 +58,8 @@ theorem valued_pgen_pow (w : HeightOneSpectrum (𝓞 ℚ)) (k : ℕ) :
     from (map_natCast _ _).symm, valued_algebraMap, valuation_pgen, ← WithZero.exp_nsmul]
   simp
 
-theorem pgen_injective : Function.Injective (pgen) := by
-  intro w w' h
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  exact Subtype.ext h
-
-theorem valuation_natCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : ¬ pgen w ∣ n) :
-    w.valuation ℚ (n : ℚ) = 1 := by
-  rw [show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
-  refine (HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w) (r := (n : 𝓞 ℚ))).2 ?_
-  rwa [natCast_mem_asIdeal_iff]
-
 abbrev Ow (w : HeightOneSpectrum (𝓞 ℚ)) : Subring (w.adicCompletion ℚ) :=
   (w.adicCompletionIntegers ℚ).toSubring
-
-theorem mem_Ow_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
-    x ∈ Ow w ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
 
 theorem mem_integers_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
     x ∈ w.adicCompletionIntegers ℚ ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
@@ -95,22 +76,6 @@ theorem exists_pgen_pow_mul_mem (w : HeightOneSpectrum (𝓞 ℚ)) (e : w.adicCo
     have := Int.self_le_toNat m
     omega
 
-theorem natCast_adicCompletion_ne_zero (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : n ≠ 0) :
-    (n : w.adicCompletion ℚ) ≠ 0 := by
-  rw [show (n : w.adicCompletion ℚ) = algebraMap ℚ (w.adicCompletion ℚ) (n : ℚ) from (map_natCast _ _).symm]
-  exact (map_ne_zero_iff _ (algebraMap ℚ (w.adicCompletion ℚ)).injective).2 (Nat.cast_ne_zero.2 hn)
-
-theorem inv_natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : ¬ pgen w ∣ n) :
-    (algebraMap ℚ (w.adicCompletion ℚ) ((n : ℚ)⁻¹)) ∈ w.adicCompletionIntegers ℚ := by
-  rw [mem_integers_iff, valued_algebraMap, map_inv₀, valuation_natCast_eq_one_of_not_dvd w hn, inv_one]
-
-theorem finite_setOf_dvd {n : ℕ} (hn : n ≠ 0) : {w : HeightOneSpectrum (𝓞 ℚ) | pgen w ∣ n}.Finite := by
-  have hsub : {w : HeightOneSpectrum (𝓞 ℚ) | pgen w ∣ n} ⊆ pgen ⁻¹' (↑(Nat.divisors n) : Set ℕ) := by
-    intro w hw
-    simp only [Set.mem_preimage, Finset.mem_coe, Nat.mem_divisors]
-    exact ⟨hw, hn⟩
-  exact Set.Finite.subset (Set.Finite.preimage (pgen_injective.injOn) (Finset.finite_toSet _)) hsub
-
 end Places
 
 section Coord
@@ -125,11 +90,6 @@ def hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : ℍ[w.adicCom
 theorem hatQ_star (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) : hatQ w (star x) = star (hatQ w x) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   ext <;> simp [hatQ, map_neg]
-
-theorem nrd_hatQ (w : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b]) :
-    QuaternionAlgebra.nrd (hatQ w x) = cst w (QuaternionAlgebra.nrd x) := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp [hatQ, QuaternionAlgebra.nrd, map_add, map_sub, map_mul, map_pow]
 
 theorem nrd_mul' {K : Type*} [CommRing K] {c₁ c₃ : K} (x y : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (x * y) = QuaternionAlgebra.nrd x * QuaternionAlgebra.nrd y := by
@@ -165,10 +125,6 @@ theorem IsCoord.tmul (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) (r : w.adicCo
     φ (z ⊗ₜ[ℚ] r) = r • hatQ w z := by
   rw [hφ]; rfl
 
-theorem IsCoord.tmul_one (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) :
-    φ (z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = hatQ w z := by
-  rw [hφ.tmul, one_smul]
-
 def barT (φ : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+*
     ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b])
     (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ :=
@@ -194,14 +150,6 @@ theorem barT_one : barT φ (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = 
   apply φ.injective
   rw [φ_barT, RingEquiv.map_one, star_one]
 
-theorem barT_mul (x x' : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : barT φ (x * x') = barT φ x' * barT φ x := by
-  apply φ.injective
-  rw [RingEquiv.map_mul, φ_barT, φ_barT, φ_barT, RingEquiv.map_mul, star_mul]
-
-theorem barT_barT (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : barT φ (barT φ x) = x := by
-  apply φ.injective
-  rw [φ_barT, φ_barT, star_star]
-
 theorem barT_tmul (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) (c : w.adicCompletion ℚ) :
     barT φ (z ⊗ₜ[ℚ] c) = (star z) ⊗ₜ[ℚ] c := by
   apply φ.injective
@@ -216,21 +164,11 @@ theorem barT_natCast_smul (hφ : IsCoord a b w φ) (M : ℕ) (x : ℍ[ℚ, a, b]
   | zero => rw [zero_smul, zero_smul, barT_zero]
   | succ n ih => rw [succ_nsmul, succ_nsmul, barT_add, ih]
 
-theorem mul_barT_of_nrd (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) (hx : QuaternionAlgebra.nrd (φ x) = 1) :
-    x * barT φ x = 1 := by
-  apply φ.injective
-  rw [RingEquiv.map_mul, φ_barT, QuaternionAlgebra.mul_star_eq_coe_nrd, hx, RingEquiv.map_one]
-  rfl
-
 theorem barT_mul_of_nrd (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) (hx : QuaternionAlgebra.nrd (φ x) = 1) :
     barT φ x * x = 1 := by
   apply φ.injective
   rw [RingEquiv.map_mul, φ_barT, QuaternionAlgebra.star_mul_eq_coe_nrd, hx, RingEquiv.map_one]
   rfl
-
-theorem nrd_φ_barT (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    QuaternionAlgebra.nrd (φ (barT φ x)) = QuaternionAlgebra.nrd (φ x) := by
-  rw [φ_barT, QuaternionAlgebra.nrd_star]
 
 theorem barT_eq_of_mul_eq_one {x x' : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ}
     (hx : QuaternionAlgebra.nrd (φ x) = 1) (h : x * x' = 1) : barT φ x = x' := by
@@ -247,11 +185,6 @@ theorem tmul_mem_localBox {z : ℍ[ℚ, a, b]} (hz : z ∈ O) (w : HeightOneSpec
     {c : w.adicCompletion ℚ} (hc : c ∈ w.adicCompletionIntegers ℚ) :
     z ⊗ₜ[ℚ] c ∈ Submodule.localBox O w :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
-
-theorem one_mem_localBox (hO : QuaternionAlgebra.IsOrder O) (w : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) ∈ Submodule.localBox O w := by
-  rw [Algebra.TensorProduct.one_def]
-  exact tmul_mem_localBox hO.one_mem w (w.adicCompletionIntegers ℚ).one_mem
 
 theorem mul_mem_localBox (hO : QuaternionAlgebra.IsOrder O) (w : HeightOneSpectrum (𝓞 ℚ))
     {x y : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ}
@@ -363,14 +296,6 @@ theorem exists_natCast_smul_mem_localBox (hO : QuaternionAlgebra.IsOrder O) (w :
     · rw [Nat.cast_mul, mul_comm, mul_smul]; exact natCast_smul_mem_localBox w d' hdx
     · rw [Nat.cast_mul, mul_smul]; exact natCast_smul_mem_localBox w d hdx'
 
-theorem tmul_one_mem_localBox_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) {z : ℍ[ℚ, a, b]} {n : ℕ}
-    (hn : n ≠ 0) (hz : (n : ℚ) • z ∈ O) (hw : ¬ pgen w ∣ n) :
-    z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox O w := by
-  have e : z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) = ((n : ℚ) • z) ⊗ₜ[ℚ] (algebraMap ℚ (w.adicCompletion ℚ) ((n : ℚ)⁻¹)) := by
-    rw [TensorProduct.smul_tmul, Algebra.smul_def, ← map_mul, mul_inv_cancel₀ (Nat.cast_ne_zero.2 hn), map_one]
-  rw [e]
-  exact tmul_mem_localBox hz w (inv_natCast_mem_integers w hw)
-
 end Boxes
 
 section Predicate
@@ -389,13 +314,6 @@ def Papprox (O : Submodule ℤ ℍ[ℚ, a, b]) (w : HeightOneSpectrum (𝓞 ℚ)
 
 variable (hO : QuaternionAlgebra.IsOrder O)
 include hO
-
-theorem descend {w' : HeightOneSpectrum (𝓞 ℚ)} {x base : ℍ[ℚ, a, b] ⊗[ℚ] w'.adicCompletion ℚ} {M k : ℕ}
-    (h : ∃ z ∈ Submodule.localBox O w', x = base + ((M * k : ℕ) : ℚ) • z) :
-    ∃ z ∈ Submodule.localBox O w', x = base + (M : ℚ) • z := by
-  obtain ⟨z, hz, e⟩ := h
-  refine ⟨(k : ℚ) • z, natCast_smul_mem_localBox w' k hz, ?_⟩
-  rw [e, smul_smul, Nat.cast_mul]
 
 theorem papprox_one (w : HeightOneSpectrum (𝓞 ℚ)) : Papprox O w (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) := by
   intro M hM

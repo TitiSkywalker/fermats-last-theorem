@@ -10,8 +10,6 @@ variable {M : ℕ} {H : Type*} [CommGroup H] (c : H) (χ : H →* (ZMod M)ˣ)
 
 abbrev sc : H →* ZMod M := (Units.coeHom (ZMod M)).comp χ
 
-theorem sc_apply (h : H) : sc χ h = ((χ h : (ZMod M)ˣ) : ZMod M) := rfl
-
 variable (hχ : Function.Injective χ) (hc : sc χ c = -1) (hM : 3 ≤ M)
   (htr : ∀ h : H, ∃ t : ℤ, (t = -2 ∨ t = -1 ∨ t = 0 ∨ t = 1 ∨ t = 2) ∧
       (sc χ h) ^ 2 - (t : ZMod M) * (sc χ h) + 1 = 0 ∧ (t = 2 → h = 1) ∧ (t = -2 → h = c))

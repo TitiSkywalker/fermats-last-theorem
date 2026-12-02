@@ -19,6 +19,3 @@ set_option maxHeartbeats 800000
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.MultCovering
 
-theorem ModularCurve.MultCovering.exists_famCtx (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) {r : ℕ}
-    (s : Fin r → ↥(modularFunctionFieldBar (1 * p))) (hs : IsEmbBasis (1 * p) s) :
-    Nonempty (ModularCurve.MultCovering.FamCtx p r) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_exists_famCtx.solution

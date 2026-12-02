@@ -168,9 +168,6 @@ theorem E1_d0 (x : G.cochain K 0) (s : K.Idx 1) :
 def σ₂ {i j : K.ι} (hij : i < j) : K.Idx 1 :=
   ⟨![i, j], Fin.strictMono_iff_lt_succ.mpr fun k => by fin_cases k; exact hij⟩
 
-theorem σ₂_fst {i j : K.ι} (hij : i < j) : (σ₂ K hij).1 0 = i := rfl
-theorem σ₂_snd {i j : K.ι} (hij : i < j) : (σ₂ K hij).1 1 = j := rfl
-
 theorem d0_eq_zero_iff (x : G.cochain K 0) :
     G.d K 0 x = 0 ↔ ∀ i j : K.ι,
       G.res (inf_le_left : K.U i ⊓ K.U j ≤ K.U i) (E0 G K x i)
@@ -219,10 +216,6 @@ def KY (hta : ∀ j : K'.ι, IsAffineOpen (t ⁻¹ᵁ (OModulePresheaf.cechPushf
   U j := t ⁻¹ᵁ (OModulePresheaf.cechPushforward.chart (g ≫ i) K' W.1 j)
   isAffineOpen := hta
   iSup_eq_top := hcov
-
-theorem KY_U (hta : ∀ j : K'.ι, IsAffineOpen (t ⁻¹ᵁ (OModulePresheaf.cechPushforward.chart (g ≫ i) K' W.1 j)))
-    (hcov : ⨆ j : K'.ι, t ⁻¹ᵁ (OModulePresheaf.cechPushforward.chart (g ≫ i) K' W.1 j) = ⊤) (j : K'.ι) :
-    (KY i g K' W t hta hcov).U j = t ⁻¹ᵁ (OModulePresheaf.cechPushforward.chart (g ≫ i) K' W.1 j) := rfl
 
 theorem iSup_preimage_chart_eq_top {S : Scheme.{u}} (sY : Y ⟶ S) (f : S ⟶ P)
     (hf : f ⁻¹ᵁ W.1 = ⊤) (hw : t ≫ (g ≫ i) = sY ≫ f) :

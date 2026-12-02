@@ -49,9 +49,6 @@ theorem translate_mem_cyc (W₀ : G → ℂ) {W : G → ℂ} (hW : W ∈ cyc W�
     rw [this]
     exact Submodule.smul_mem _ a ihx
 
-theorem self_translate_mem_cyc (W₀ : G → ℂ) (h : G) : (fun g => W₀ (g * h)) ∈ cyc W₀ :=
-  Submodule.subset_span ⟨h, rfl⟩
-
 theorem law_of_mem_cyc {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → ℂ)
     (hlaw : ∀ (x : X) (g : G), W₀ (n x * g) = ψ x * W₀ g) :
     ∀ W ∈ cyc W₀, ∀ (x : X) (g : G), W (n x * g) = ψ x * W g := by
@@ -198,14 +195,6 @@ theorem valued_varpi_zpow (m : ℤ) : Valued.v (varpi p ^ m) = WithZero.exp (-m)
   congr 1
   simp
 
-theorem valued_varpi_pow (n : ℕ) : Valued.v (varpi p ^ n) = WithZero.exp (-(n : ℤ)) := by
-  rw [← zpow_natCast, valued_varpi_zpow]
-
-theorem natCast_natGenerator : ((natGenerator p : ℕ) : F) = varpi p := by
-  rw [varpi, map_natCast]
-
-theorem primesEquiv_val : ((primesEquiv p : Nat.Primes) : ℕ) = natGenerator p := rfl
-
 theorem psiLocal_eq_one_iff (s : F) :
     NumberField.StandardAddChar.psiLocal ℚ p s = 1 ↔ Valued.v s ≤ 1 := by
   haveI : Fact (primesEquiv p : Nat.Primes).1.Prime := ⟨(primesEquiv p).2⟩
@@ -290,9 +279,6 @@ theorem valued_eq_one_of_valued_sub_one_lt {x : F} (hx : Valued.v (x - 1) < 1) :
 
 theorem exp_neg_natCast_lt_one {n : ℕ} (hn : 1 ≤ n) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) < 1 := by
   rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-
-theorem exp_neg_natCast_le_one (n : ℕ) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) ≤ 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
 
 def congr1 (n : ℕ) (hn : 1 ≤ n) : Subgroup Fˣ where
   carrier := {u | Valued.v ((u : F) - 1) ≤ WithZero.exp (-(n : ℤ))}
@@ -524,10 +510,6 @@ theorem NearZero.add {w w' : G₂ → ℂ} (hw : NearZero p w) (hw' : NearZero p
 theorem NearZero.smul {w : G₂ → ℂ} (a : ℂ) (hw : NearZero p w) : NearZero p (a • w) := by
   obtain ⟨n, hn⟩ := hw
   exact ⟨n, fun y hy => by simp [Pi.smul_apply, hn y hy]⟩
-
-theorem NearZero.sub {w w' : G₂ → ℂ} (hw : NearZero p w) (hw' : NearZero p w') : NearZero p (w - w') := by
-  rw [sub_eq_add_neg, ← neg_one_smul ℂ w']
-  exact NearZero.add p hw (NearZero.smul p _ hw')
 
 theorem NearZero.translate {w : G₂ → ℂ} (hw : NearZero p w) (a : Fˣ) :
     NearZero p (fun g => w (g * diagOne a)) := by

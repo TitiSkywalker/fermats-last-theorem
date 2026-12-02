@@ -101,8 +101,6 @@ def evL (pt : Fin 3 → ℂ) : R3 →ₗ[ℂ] ℂ where
   map_add' p q := map_add _ _ _
   map_smul' c p := by simp only [smul_eval, smul_eq_mul, RingHom.id_apply]
 
-theorem evL_apply (pt : Fin 3 → ℂ) (p : R3) : evL pt p = eval pt p := rfl
-
 def F (ℓ : ℕ) (u : Fin 3 → ℝ) : Module.Dual ℂ (V ℓ) := (evL (cpt u)).comp (V ℓ).subtype
 
 theorem F_apply (ℓ : ℕ) (u : Fin 3 → ℝ) (v : V ℓ) : F ℓ u v = eval (cpt u) (v : R3) := rfl

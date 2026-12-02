@@ -111,15 +111,6 @@ theorem continuous_coe_finFactor : Continuous fun g : AdelicGL2 (𝓞 ℚ) ℚ =
 theorem continuous_finFactor : Continuous finFactor :=
   continuous_coe_finFactor.subtype_mk fun g => (finFactor g).2
 
-theorem continuous_det_adelic : Continuous (fun g : AdelicGL2 (𝓞 ℚ) ℚ => Matrix.GeneralLinearGroup.det g) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · exact Units.continuous_val.matrix_det
-  · have : (fun g : AdelicGL2 (𝓞 ℚ) ℚ => ((Matrix.GeneralLinearGroup.det g)⁻¹ : (AdeleRing (𝓞 ℚ) ℚ)ˣ).val) =
-        fun g => ((g⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)).det := by
-      funext g; rw [← map_inv]; rfl
-    rw [this]
-    exact Units.continuous_coe_inv.matrix_det
-
 end LanglandsTunnell.RankinSelberg.ConvG
 
 end

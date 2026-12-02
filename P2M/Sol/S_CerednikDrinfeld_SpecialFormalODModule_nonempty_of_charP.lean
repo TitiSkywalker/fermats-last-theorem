@@ -314,10 +314,6 @@ def chi (i : Fin 2) : 𝕆 →+* 𝕆 := if i = 0 then RingHom.id _ else WittVec
 
 @[scoped simp] theorem chi_one : chi (p := p) 1 = WittVector.frobenius := rfl
 
-theorem chi_frobenius (i : Fin 2) (a : 𝕆) :
-    chi i (WittVector.frobenius a) = WittVector.frobenius (chi i a) := by
-  fin_cases i <;> simp
-
 theorem chi_natCast (i : Fin 2) : chi i (p : 𝕆) = p := map_natCast _ _
 
 variable (p)

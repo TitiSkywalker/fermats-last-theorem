@@ -24,30 +24,6 @@ variable (K : Type) [Field K] [NumberField K]
 
 abbrev nC (v : HeightOneSpectrum (𝓞 K)) : ℂ := ((Ideal.absNorm v.asIdeal : ℕ) : ℂ)
 
-theorem one_lt_absNorm (v : HeightOneSpectrum (𝓞 K)) : 1 < Ideal.absNorm v.asIdeal := by
-  have h0 : Ideal.absNorm v.asIdeal ≠ 0 := by
-    rw [Ne, Ideal.absNorm_eq_zero_iff]; exact v.ne_bot
-  have h1 : Ideal.absNorm v.asIdeal ≠ 1 := by
-    rw [Ne, Ideal.absNorm_eq_one_iff]; exact v.isPrime.ne_top
-  omega
-
-theorem norm_cpow_neg_lt_one {s : ℂ} (hs : 0 < s.re) (v : HeightOneSpectrum (𝓞 K)) :
-    ‖nC K v ^ (-s)‖ < 1 := by
-  have hlt := one_lt_absNorm K v
-  rw [norm_natCast_cpow_of_pos (by omega), neg_re]
-  exact Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast hlt) (by linarith)
-
-theorem one_sub_mul_cpow_ne_zero {s : ℂ} (hs : 0 < s.re) (v : HeightOneSpectrum (𝓞 K)) {z : ℂ}
-    (hz : ‖z‖ ≤ 1) : 1 - z * nC K v ^ (-s) ≠ 0 := by
-  intro h
-  have h1 : z * nC K v ^ (-s) = 1 := (sub_eq_zero.mp h).symm
-  have h2 : ‖z * nC K v ^ (-s)‖ < 1 := by
-    rw [norm_mul]
-    calc ‖z‖ * ‖nC K v ^ (-s)‖ ≤ 1 * ‖nC K v ^ (-s)‖ := by gcongr
-      _ < 1 := by rw [one_mul]; exact norm_cpow_neg_lt_one K hs v
-  rw [h1, norm_one] at h2
-  exact lt_irrefl _ h2
-
 theorem cpow_neg_two_mul (v : HeightOneSpectrum (𝓞 K)) (s : ℂ) :
     nC K v ^ (-(2 * s)) = (nC K v ^ (-s)) ^ 2 := by
   rw [show -(2 * s) = ((2 : ℕ) : ℂ) * (-s) by push_cast; ring, cpow_nat_mul]

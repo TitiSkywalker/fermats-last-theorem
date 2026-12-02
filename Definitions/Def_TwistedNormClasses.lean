@@ -135,12 +135,6 @@ theorem hom_sigmaNormPow (σ : G →* G) (τ : H →* H) (f : G →* H)
     f (sigmaNormPow σ ℓ x) = sigmaNormPow τ ℓ (f x) :=
   hom_sigmaPartialNorm σ τ f hf x ℓ
 
-theorem sigmaPartialNorm_id (x : G) (r : ℕ) :
-    sigmaPartialNorm (MonoidHom.id G) x r = x ^ r := by
-  induction r with
-  | zero => simp
-  | succ r ih => rw [sigmaPartialNorm_succ', MonoidHom.id_apply, ih, pow_succ']
-
 theorem sigmaPartialNorm_eq_prod_map_range (σ : G →* G) (x : G) (r : ℕ) :
     sigmaPartialNorm σ x r = ((List.range r).map fun i => (⇑σ)^[i] x).prod := by
   induction r with
@@ -217,17 +211,6 @@ theorem coe_generalLinearGroup_map (σ : L →+* L) (δ : GL n L) :
   ext i j
   rfl
 
-theorem charpoly_sigmaNormPow_map {σ : L →+* L} {ℓ : ℕ}
-    (hσ : ∀ a : L, (⇑σ)^[ℓ] a = a) (δ : GL n L) :
-    (Matrix.charpoly
-        ((sigmaNormPow (Matrix.GeneralLinearGroup.map σ) ℓ δ : GL n L) : Matrix n n L)).map σ
-      = Matrix.charpoly
-        ((sigmaNormPow (Matrix.GeneralLinearGroup.map σ) ℓ δ : GL n L) : Matrix n n L) := by
-  rw [← Matrix.charpoly_map, ← coe_generalLinearGroup_map,
-    map_sigmaNormPow_generalLinearGroup hσ δ, Units.val_mul, Units.val_mul,
-    Matrix.coe_units_inv]
-  exact Matrix.charpoly_units_conj' δ _
-
 end GLn
 
 section Galois
@@ -257,21 +240,6 @@ theorem iterate_finrank_apply_of_generator {σ : L ≃ₐ[F] L}
   rw [← AlgEquiv.coe_pow, ← horder, pow_orderOf_eq_one, AlgEquiv.one_apply]
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
-
-theorem charpoly_sigmaNormPow_mem_lifts {σ : L ≃ₐ[F] L}
-    (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (δ : GL n L) :
-    Matrix.charpoly
-        ((sigmaNormPow (Matrix.GeneralLinearGroup.map (σ : L →+* L)) (Module.finrank F L) δ :
-            GL n L) : Matrix n n L)
-      ∈ Polynomial.lifts (algebraMap F L) := by
-  rw [Polynomial.lifts_iff_coeff_lifts]
-  intro k
-  apply mem_range_algebraMap_of_generator_apply_eq hgen
-  have h := charpoly_sigmaNormPow_map (n := n) (σ := (σ : L →+* L))
-    (ℓ := Module.finrank F L) (fun a => iterate_finrank_apply_of_generator hgen a) δ
-  have hk := congrArg (fun p => Polynomial.coeff p k) h
-  simp only [Polynomial.coeff_map] at hk
-  exact hk
 
 theorem prod_algEquiv_eq_prod_range_of_generator {M : Type*} [CommMonoid M] {σ : L ≃ₐ[F] L}
     (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (f : (L ≃ₐ[F] L) → M) :
@@ -328,9 +296,6 @@ def traceDetCompanion (t d : K) : Matrix (Fin 2) (Fin 2) K := !![0, -d; 1, t]
 
 theorem det_traceDetCompanion (t d : K) : (traceDetCompanion t d).det = d := by
   simp [Matrix.det_fin_two]
-
-theorem trace_traceDetCompanion (t d : K) : (traceDetCompanion t d).trace = t := by
-  simp [Matrix.trace_fin_two]
 
 theorem traceDetCompanion_map {K' : Type*} [Field K'] (f : K →+* K') (t d : K) :
     (traceDetCompanion t d).map f = traceDetCompanion (f t) (f d) := by
@@ -655,20 +620,6 @@ theorem algebraMap_det_eq_det_of_conj_eq_map {N : GL (Fin 2) L} {γ : GL (Fin 2)
   rw [h, RingHom.map_det, RingHom.mapMatrix_apply]
   rfl
 
-theorem det_eq_norm_det_of_conj_sigmaNormPow {σ : L ≃ₐ[F] L}
-    (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) {δ : GL (Fin 2) L} {γ : GL (Fin 2) F}
-    {P : GL (Fin 2) L}
-    (hγ : P⁻¹ * sigmaNormPow (Matrix.GeneralLinearGroup.map (σ : L →+* L)) (Module.finrank F L) δ
-      * P = Matrix.GeneralLinearGroup.map (algebraMap F L) γ) :
-    (γ : Matrix (Fin 2) (Fin 2) F).det = Algebra.norm F ((δ : Matrix (Fin 2) (Fin 2) L).det) := by
-  apply (algebraMap F L).injective
-  rw [algebraMap_det_eq_det_of_conj_eq_map hγ]
-  have hdet := congrArg (fun u : Lˣ => (u : L))
-    (det_sigmaNormPow (n := Fin 2) (σ : L →+* L) (Module.finrank F L) δ)
-  simp only [Matrix.GeneralLinearGroup.val_det_apply] at hdet
-  rw [hdet, coe_sigmaNormPow_units_eq_algebraMap_norm hgen]
-  rfl
-
 omit [FiniteDimensional F L] [IsGalois F L] in
 
 theorem charpoly_map_eq_charpoly_of_conj_eq_map {N : GL (Fin 2) L} {γ : GL (Fin 2) F}
@@ -821,21 +772,7 @@ theorem sigmaNormPow_one_left {G : Type*} [Group G] (σ : G →* G) (ℓ : ℕ) 
 
 variable {F L : Type*} [Field F] [Field L] [Algebra F L]
 
-theorem isNormRep_one (σ : L ≃ₐ[F] L) : IsNormRep σ (1 : GL (Fin 2) F) (1 : GL (Fin 2) L) :=
-  ⟨1, by rw [sigmaNormPow_one_left, map_one]; group⟩
-
-theorem nonempty_sigmaConjClasses (σ : L ≃ₐ[F] L) : Nonempty (SigmaConjClasses σ) :=
-  ⟨SigmaConjClasses.mk σ 1⟩
-
 variable [FiniteDimensional F L] [IsGalois F L]
-
-theorem isNormClass_mk_one {σ : L ≃ₐ[F] L} (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) :
-    IsNormClass hgen (ConjClasses.mk (1 : GL (Fin 2) F)) :=
-  (isNormClass_mk_iff hgen 1).mpr ⟨1, isNormRep_one σ⟩
-
-theorem nonempty_isNormClass {σ : L ≃ₐ[F] L} (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) :
-    Nonempty {c : ConjClasses (GL (Fin 2) F) // IsNormClass hgen c} :=
-  ⟨⟨_, isNormClass_mk_one hgen⟩⟩
 
 end Inhabitants
 

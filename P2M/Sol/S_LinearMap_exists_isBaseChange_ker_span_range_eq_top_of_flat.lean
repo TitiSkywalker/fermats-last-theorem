@@ -14,8 +14,6 @@ noncomputable abbrev φ (R S : Type*) [CommRing R] [CommRing S] [Algebra R S] (n
     (Fin n → R) →ₗ[R] (Fin n → S) :=
   (Algebra.linearMap R S).compLeft (Fin n)
 
-theorem φ_apply (n : ℕ) (v : Fin n → R) (i : Fin n) : φ R S n v i = algebraMap R S (v i) := rfl
-
 theorem isBaseChange_φ (n : ℕ) : IsBaseChange S (φ R S n) :=
   IsBaseChange.finitePow (Fin n) (IsBaseChange.linearMap R S)
 

@@ -26,30 +26,9 @@ noncomputable def unitD (W : X.Opens) : (⋀[Γ(X, W)]^d Γ(f.kaehler, W)) → �
 lemma topToSections_eq (W : X.Opens) (s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
     f.topToSections d W s = unitD f d W (exteriorPower.map d (f.kaehlerToSectionsₗ W) s) := rfl
 
-lemma unitD_add (W : X.Opens) (w w' : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
-    unitD f d W (w + w') = unitD f d W w + unitD f d W w' :=
-  map_add (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre f d)).app
-    (op W)).hom _ _
-
-lemma unitD_smul (W : X.Opens) (r : Γ(X, W)) (w : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
-    unitD f d W (r • w) = r • unitD f d W w :=
-  (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre f d)).app
-    (op W)).hom.map_smul r _
-
 noncomputable abbrev resD {W' W : X.Opens} (h : W' ≤ W) (s : Γ(f.topDifferentials d, W)) :
     Γ(f.topDifferentials d, W') :=
   (f.topDifferentials d).presheaf.map (homOfLE h).op s
-
-lemma resD_resD {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂) (s : Γ(f.topDifferentials d, W₁)) :
-    resD f d h₃₂ (resD f d h₂₁ s) = resD f d (h₃₂.trans h₂₁) s := by
-  change ((f.topDifferentials d).presheaf.map (homOfLE h₂₁).op ≫
-    (f.topDifferentials d).presheaf.map (homOfLE h₃₂).op) s = _
-  rw [← Functor.map_comp]
-  rfl
-
-lemma resD_smul {W' W : X.Opens} (h : W' ≤ W) (r : Γ(X, W)) (s : Γ(f.topDifferentials d, W)) :
-    resD f d h (r • s) = X.presheaf.map (homOfLE h).op r • resD f d h s :=
-  Scheme.Modules.map_smul _ (homOfLE h) r s
 
 noncomputable abbrev preMap {W W' : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
     ⋀[Γ(X, W')]^d Γ(f.kaehler, W') :=
@@ -60,11 +39,6 @@ lemma preMap_ιMulti {W W' : X.Opens} (h : W' ≤ W) (m : Fin d → Γ(f.kaehler
       exteriorPower.ιMulti _ d (fun k => (f.kaehler.presheaf.map (homOfLE h).op : Γ(f.kaehler, W) ⟶ _) (m k)) :=
   PresheafOfModules.exteriorPower_map_ιMulti d f.kaehler.val (homOfLE h).op m
 
-lemma preMap_preMap {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂) (w : ⋀[Γ(X, W₁)]^d Γ(f.kaehler, W₁)) :
-    preMap f d h₃₂ (preMap f d h₂₁ w) = preMap f d (h₃₂.trans h₂₁) w := by
-  change _ = (pre f d).map ((homOfLE h₂₁).op ≫ (homOfLE h₃₂).op) (show (pre f d).obj (op W₁) from w)
-  rw [PresheafOfModules.map_comp_apply]
-
 lemma resD_unitD {W' W : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
     resD f d h (unitD f d W w) = unitD f d W' (preMap f d h w) := by
   have hnat := (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app
@@ -74,12 +48,6 @@ lemma resD_unitD {W' W : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)]^d Γ(f.kaehl
 noncomputable abbrev pmap {W W' : X.Opens} (i : W' ≤ W) (w : (f.kaehlerPresheaf.obj (op W) : Type u)) :
     (f.kaehlerPresheaf.obj (op W') : Type u) :=
   (f.kaehlerPresheaf.map (homOfLE i).op).hom w
-
-lemma pmap_pmap {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂)
-    (w : (f.kaehlerPresheaf.obj (op W₁) : Type u)) :
-    pmap f h₃₂ (pmap f h₂₁ w) = pmap f (h₃₂.trans h₂₁) w := by
-  change _ = (f.kaehlerPresheaf.map ((homOfLE h₂₁).op ≫ (homOfLE h₃₂).op)).hom w
-  rw [PresheafOfModules.map_comp_apply]
 
 lemma res_kaehlerToSections {W' W : X.Opens} (i : W' ≤ W) (w : (f.kaehlerPresheaf.obj (op W) : Type u)) :
     f.kaehler.val.presheaf.map (homOfLE i).op (f.kaehlerToSections W w) = f.kaehlerToSections W' (pmap f i w) := by
@@ -97,12 +65,6 @@ noncomputable abbrev emap {W W' : X.Opens} (h : W' ≤ W) (s : ⋀[Γ(X, W)]^d (
 lemma emap_ιMulti {W W' : X.Opens} (h : W' ≤ W) (m : Fin d → (f.kaehlerPresheaf.obj (op W) : Type u)) :
     emap f d h (exteriorPower.ιMulti _ d m) = exteriorPower.ιMulti _ d (fun k => pmap f h (m k)) :=
   PresheafOfModules.exteriorPower_map_ιMulti d f.kaehlerPresheaf (homOfLE h).op m
-
-lemma emap_emap {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂)
-    (s : ⋀[Γ(X, W₁)]^d (f.kaehlerPresheaf.obj (op W₁))) :
-    emap f d h₃₂ (emap f d h₂₁ s) = emap f d (h₃₂.trans h₂₁) s := by
-  change _ = (preK f d).map ((homOfLE h₂₁).op ≫ (homOfLE h₃₂).op) (show (preK f d).obj (op W₁) from s)
-  rw [PresheafOfModules.map_comp_apply]
 
 lemma emap_add {W W' : X.Opens} (h : W' ≤ W) (s s' : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
     emap f d h (s + s') = emap f d h s + emap f d h s' :=
@@ -150,11 +112,6 @@ lemma resD_top {W W' : X.Opens} (h : W' ≤ W) (s : ⋀[Γ(X, W)]^d (f.kaehlerPr
     resD f d h (f.topToSections d W s) = f.topToSections d W' (emap f d h s) := by
   rw [topToSections_eq, topToSections_eq, resD_unitD, preMap_Λ]
 
-lemma pmap_d {W W' : X.Opens} (h : W' ≤ W) (x : X.presheaf.obj (op W)) :
-    pmap f h (CommRingCat.KaehlerDifferential.d x) =
-      CommRingCat.KaehlerDifferential.d (X.presheaf.map (homOfLE h).op x) :=
-  PresheafOfModules.DifferentialsConstruction.relativeDifferentials'_map_d f.constToPresheaf (homOfLE h).op x
-
 theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Algebra R' K']
     [CommRing O] [Algebra R' O] [CommRing F] [Algebra O F] [Algebra K' F] [Algebra R' F]
     [IsScalarTower R' O F] [IsScalarTower R' K' F] (n : ℕ) (v : Fin n → Ω[O⁄R']) :
@@ -169,31 +126,6 @@ theorem topFormMap_ιMulti (R' K' O F : Type u) [CommRing R'] [CommRing K'] [Alg
 section restr
 
 variable {W W' : X.Opens} (h : W' ≤ W)
-
-lemma pmap_eq_map :
-    letI := f.sectionsAlgebra W; letI := f.sectionsAlgebra W'
-    letI : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
-    ∀ [IsScalarTower A (X.presheaf.obj (op W)) (X.presheaf.obj (op W'))]
-      (w : Ω[(X.presheaf.obj (op W))⁄A]),
-      pmap f h w = KaehlerDifferential.map A A (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) w := by
-  intro _ w
-  letI := f.sectionsAlgebra W; letI := f.sectionsAlgebra W'
-  letI : Algebra (X.presheaf.obj (op W)) (X.presheaf.obj (op W')) := (X.presheaf.map (homOfLE h).op).hom.toAlgebra
-  have hw : w ∈ Submodule.span (X.presheaf.obj (op W)) (Set.range (KaehlerDifferential.D A (X.presheaf.obj (op W)))) := by
-    rw [KaehlerDifferential.span_range_derivation]; trivial
-  induction hw using Submodule.span_induction with
-  | mem y hy =>
-      obtain ⟨x, rfl⟩ := hy
-      rw [KaehlerDifferential.map_D]
-      exact pmap_d f h x
-  | zero =>
-      rw [map_zero]; exact map_zero (f.kaehlerPresheaf.map (homOfLE h).op).hom
-  | add y z _ _ hy hz =>
-      rw [map_add, ← hy, ← hz]; exact map_add (f.kaehlerPresheaf.map (homOfLE h).op).hom _ _
-  | smul r y _ hy =>
-      rw [LinearMap.map_smul, ← hy,
-        ← algebraMap_smul (A := X.presheaf.obj (op W')) (M := Ω[(X.presheaf.obj (op W'))⁄A]) r (pmap f h y)]
-      exact (f.kaehlerPresheaf).map_smul (homOfLE h).op r y
 
 set_option maxHeartbeats 3200000 in
 

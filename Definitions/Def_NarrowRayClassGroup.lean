@@ -147,14 +147,6 @@ def NarrowRayClassGroup.mk (𝔣 : Ideal (𝓞 K)) :
     ↥(coprimeToModulus K 𝔣) →* NarrowRayClassGroup K 𝔣 :=
   QuotientGroup.mk' _
 
-theorem one_mem_narrowRaySet (𝔣 : Ideal (𝓞 K)) :
-    (1 : (FractionalIdeal ((𝓞 K)⁰) K)ˣ) ∈ narrowRaySet K 𝔣 := by
-  refine ⟨1, one_ne_zero, by simp, ?_, ?_⟩
-  · intro τ
-    rw [map_one, map_one]
-    exact one_pos
-  · rw [Units.val_one, Ideal.span_singleton_one, FractionalIdeal.coeIdeal_top]
-
 end Carriers
 
 section Symbol
@@ -212,18 +204,6 @@ def raySet (𝔣 : Ideal (𝓞 K)) : Set (FractionalIdeal ((𝓞 K)⁰) K)ˣ :=
   {I | ∃ α : 𝓞 K, α ≠ 0 ∧ α - 1 ∈ 𝔣 ∧
     (I : FractionalIdeal ((𝓞 K)⁰) K) =
       ((Ideal.span {α} : Ideal (𝓞 K)) : FractionalIdeal ((𝓞 K)⁰) K)}
-
-theorem narrowRaySet_subset_raySet (𝔣 : Ideal (𝓞 K)) : narrowRaySet K 𝔣 ⊆ raySet K 𝔣 := by
-  rintro I ⟨α, hα0, hα1, -, hI⟩
-  exact ⟨α, hα0, hα1, hI⟩
-
-theorem raySet_subset_coprimeToModulus (𝔣 : Ideal (𝓞 K)) :
-    raySet K 𝔣 ⊆ (coprimeToModulus K 𝔣 : Set (FractionalIdeal ((𝓞 K)⁰) K)ˣ) := by
-  rintro I ⟨α, hα0, hα1, hI⟩
-  rw [SetLike.mem_coe, mem_coprimeToModulus_iff]
-  intro v hv
-  rw [hI]
-  exact count_span_singleton_eq_zero_of_sub_one_mem K hα0 hα1 hv
 
 def rayClasses (𝔣 : Ideal (𝓞 K)) : Set (NarrowRayClassGroup K 𝔣) :=
   (NarrowRayClassGroup.mk K 𝔣) ''
@@ -931,17 +911,6 @@ theorem raySymbolDescend_primeClass {𝔣 : Ideal (𝓞 K)} (f : HeightOneSpectr
     raySymbolDescend K f hkill (primeClass K 𝔣 v hv) = f v := by
   rw [primeClass, raySymbolDescend_mk]
   exact raySymbolHom_prime K 𝔣 f hv
-
-def raySymbolIdealHom (f : HeightOneSpectrum (𝓞 K) → M) : ↥(Ideal (𝓞 K))⁰ →* M :=
-  (raySymbolUnitsHom K f).comp (FractionalIdeal.mk0 K)
-
-theorem raySymbolIdealHom_apply (f : HeightOneSpectrum (𝓞 K) → M) (I : ↥(Ideal (𝓞 K))⁰) :
-    raySymbolIdealHom K f I =
-      raySymbol K f ((I : Ideal (𝓞 K)) : FractionalIdeal ((𝓞 K)⁰) K) := by
-  rw [raySymbolIdealHom, MonoidHom.comp_apply]
-  show raySymbol K f ((FractionalIdeal.mk0 K I : (FractionalIdeal ((𝓞 K)⁰) K)ˣ) :
-    FractionalIdeal ((𝓞 K)⁰) K) = _
-  rw [FractionalIdeal.coe_mk0]
 
 end Packaging
 

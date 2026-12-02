@@ -281,13 +281,6 @@ theorem B_eq_S : B ℓ = S ℓ := by
       (HahnSeries.ofPowerSeries_injective hps)
   rw [B, S_eq, hbs]
 
-theorem hasSum_sharpUnitSeries (τ : ℍ) :
-    HasSum (fun m : ℤ => (((sharpUnitSeries ℓ).coeff m : ℚ) : ℂ) * 𝕢 1 (τ : ℂ) ^ m) (sharpUnitFun ℓ τ) := by
-  have h := hasSum_B ℓ τ
-  rw [B_eq_S] at h
-  refine h.congr_fun fun m => ?_
-  rw [θ_coeff]
-
 def B' : LaurentSeries ℂ :=
   HahnSeries.single ((eisensteinNumerator ℓ : ℤ)) (1 : ℂ) *
     ((PowerSeries.mk (taylorCoeff fun w => (Φ ℓ w)⁻¹) : PowerSeries ℂ) : LaurentSeries ℂ)
@@ -327,21 +320,6 @@ theorem hasSum_sharpUnitSeries_inv (τ : ℍ) :
   rw [B'_eq, S, ← map_inv₀] at h
   refine h.congr_fun fun m => ?_
   rw [θ_coeff]
-
-theorem sharpUnitFun_eq_of_qParam_eq {τ τ' : ℍ} (h : 𝕢 1 (τ : ℂ) = 𝕢 1 (τ' : ℂ)) :
-    sharpUnitFun ℓ τ = sharpUnitFun ℓ τ' := by
-  have h1 := hasSum_sharpUnitSeries ℓ τ
-  have h2 := hasSum_sharpUnitSeries ℓ τ'
-  rw [h] at h1
-  exact h1.unique h2
-
-theorem sharpUnitFun_T_smul (τ : ℍ) : sharpUnitFun ℓ (ModularGroup.T • τ) = sharpUnitFun ℓ τ := by
-  refine sharpUnitFun_eq_of_qParam_eq ℓ ?_
-  rw [UpperHalfPlane.modular_T_smul, UpperHalfPlane.coe_vadd, Periodic.qParam, Periodic.qParam]
-  push_cast
-  rw [show 2 * (Real.pi : ℂ) * Complex.I * (1 + (τ : ℂ)) / 1 =
-      2 * (Real.pi : ℂ) * Complex.I * (τ : ℂ) / 1 + 2 * Real.pi * Complex.I by ring,
-    Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one]
 
 omit [NeZero ℓ] in
 lemma csqrt_sq (w : ℂ) : Complex.sqrt w ^ 2 = w := by
@@ -407,90 +385,6 @@ theorem hasSum_smul_sharpUnitSeries_inv (τ : ℍ) :
   rw [qParam_divNat] at h
   refine (h.mul_left ((ℓ : ℂ) ^ (sharpExp ℓ / 2))).congr_fun fun m => ?_
   rw [HahnSeries.coeff_smul, smul_eq_mul, Rat.cast_mul, Rat.cast_pow, Rat.cast_natCast, mul_assoc]
-
-theorem hasSum_smul_sharpUnitSeries (τ : ℍ) :
-    HasSum (fun m : ℤ => (((((ℓ : ℚ) ^ (sharpExp ℓ / 2))⁻¹ • sharpUnitSeries ℓ).coeff m : ℚ) : ℂ) * 𝕢 ℓ (τ : ℂ) ^ m)
-      ((sharpUnitFun ℓ (ModularGroup.S • τ))⁻¹) := by
-  rw [sharpUnitFun_S_smul, mul_inv, inv_inv]
-  have h := hasSum_sharpUnitSeries ℓ (divNat ℓ τ)
-  rw [qParam_divNat] at h
-  refine (h.mul_left (((ℓ : ℂ) ^ (sharpExp ℓ / 2))⁻¹)).congr_fun fun m => ?_
-  rw [HahnSeries.coeff_smul, smul_eq_mul, Rat.cast_mul, Rat.cast_inv, Rat.cast_pow, Rat.cast_natCast, mul_assoc]
-
-theorem sharpUnitFun_U_smul (τ : ℍ) :
-    sharpUnitFun ℓ ((ModularGroup.S * ModularGroup.T ^ (-(ℓ : ℤ)) * ModularGroup.S⁻¹) • τ) = sharpUnitFun ℓ τ := by
-  set σ : ℍ := ModularGroup.S⁻¹ • τ with hσ
-  have hτ : τ = ModularGroup.S • σ := by rw [hσ, smul_inv_smul]
-  rw [mul_smul, mul_smul, ← hσ, sharpUnitFun_S_smul, hτ, sharpUnitFun_S_smul]
-  congr 2
-  refine sharpUnitFun_eq_of_qParam_eq ℓ ?_
-  rw [qParam_divNat, qParam_divNat, UpperHalfPlane.modular_T_zpow_smul, UpperHalfPlane.coe_vadd,
-    Periodic.qParam, Periodic.qParam]
-  have hℓ : (ℓ : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne ℓ)
-  push_cast
-  rw [show 2 * (Real.pi : ℂ) * Complex.I * (-(ℓ : ℂ) + (σ : ℂ)) / ℓ =
-      2 * (Real.pi : ℂ) * Complex.I * (σ : ℂ) / ℓ + ((-1 : ℤ) : ℂ) * (2 * Real.pi * Complex.I) by
-        field_simp; push_cast; ring,
-    Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, mul_one]
-
-omit [NeZero ℓ] in
-lemma continuous_sharpUnitFun : Continuous (sharpUnitFun ℓ) := by
-  have hη : ContinuousOn η {z : ℂ | 0 < z.im} := fun z hz =>
-    (ModularForm.differentiableAt_eta_of_mem_upperHalfPlaneSet hz).continuousAt.continuousWithinAt
-  have h1 : Continuous fun τ : ℍ => η (τ : ℂ) :=
-    hη.comp_continuous UpperHalfPlane.continuous_coe fun τ => τ.2
-  have h2' : Continuous fun τ : ℍ => ModularForm.heckeDiagMatrix ℓ • τ := continuous_const_smul _
-  have h2 : Continuous fun τ : ℍ => η ((ModularForm.heckeDiagMatrix ℓ • τ : ℍ) : ℂ) := h1.comp h2'
-  have : sharpUnitFun ℓ = fun τ : ℍ => (η (τ : ℂ) / η ((ModularForm.heckeDiagMatrix ℓ • τ : ℍ) : ℂ)) ^ sharpExp ℓ :=
-    rfl
-  rw [this]
-  exact (h1.div h2 fun τ : ℍ => ModularForm.eta_ne_zero (ModularForm.heckeDiagMatrix ℓ • τ).2).pow _
-
-omit [NeZero ℓ] in
-lemma continuous_sl_smul (γ : SL(2, ℤ)) : Continuous fun τ : ℍ => γ • τ := by
-  have : (fun τ : ℍ => γ • τ) = fun τ : ℍ => (γ : GL (Fin 2) ℝ) • τ := funext fun τ => ModularGroup.sl_moeb γ τ
-  rw [this]
-  exact continuous_const_smul _
-
-theorem exists_character_sharpUnitFun :
-    ∃ χ : CongruenceSubgroup.Gamma0 ℓ →* ℂˣ, (∀ γ : CongruenceSubgroup.Gamma0 ℓ, (χ γ : ℂ) ^ sharpIndex ℓ = 1) ∧
-      ∀ (γ : CongruenceSubgroup.Gamma0 ℓ) (τ : ℍ),
-        sharpUnitFun ℓ ((γ : SL(2, ℤ)) • τ) = χ γ * sharpUnitFun ℓ τ := by
-
-  let c : CongruenceSubgroup.Gamma0 ℓ → ℍ → ℂ := fun γ τ => sharpUnitFun ℓ ((γ : SL(2, ℤ)) • τ) / sharpUnitFun ℓ τ
-  have hc : ∀ γ τ, c γ τ = sharpUnitFun ℓ ((γ : SL(2, ℤ)) • τ) / sharpUnitFun ℓ τ := fun _ _ => rfl
-  have hne : ∀ γ τ, c γ τ ≠ 0 := fun γ τ => div_ne_zero (sharpUnitFun_ne_zero ℓ _) (sharpUnitFun_ne_zero ℓ _)
-  have hck : ∀ γ τ, c γ τ ^ sharpIndex ℓ = 1 := by
-    intro γ τ
-    rw [hc, div_pow, sharpUnitFun_pow_sharpIndex, sharpUnitFun_pow_sharpIndex,
-      ModularCurve.discriminant_div_discriminant_heckeDiagMatrix_smul ℓ (γ : SL(2, ℤ)) γ.2 τ, div_self]
-    exact div_ne_zero (ModularForm.discriminant_ne_zero _) (ModularForm.discriminant_ne_zero _)
-
-  have hcont : ∀ γ, Continuous (c γ) := fun γ =>
-    ((continuous_sharpUnitFun ℓ).comp (continuous_sl_smul (γ : SL(2, ℤ)))).div (continuous_sharpUnitFun ℓ)
-      (sharpUnitFun_ne_zero ℓ)
-  have hfin : ({z : ℂ | z ^ sharpIndex ℓ = 1} : Set ℂ).Finite := by
-    refine Set.Finite.subset (Finset.finite_toSet ((Polynomial.nthRoots (sharpIndex ℓ) (1 : ℂ)).toFinset)) ?_
-    intro z hz
-    simp only [Finset.mem_coe, Multiset.mem_toFinset]
-    exact (Polynomial.mem_nthRoots (sharpIndex_pos ℓ)).mpr hz
-  have hconst : ∀ γ τ τ', c γ τ = c γ τ' := fun γ τ τ' =>
-    isPreconnected_univ.constant_of_mapsTo hfin.isDiscrete (hcont γ).continuousOn
-      (fun τ _ => hck γ τ) (Set.mem_univ τ) (Set.mem_univ τ')
-
-  let τ₀ : ℍ := UpperHalfPlane.I
-  refine ⟨MonoidHom.mk' (fun γ => Units.mk0 (c γ τ₀) (hne γ τ₀)) ?_, ?_, ?_⟩
-  · intro γ γ'
-    ext
-    simp only [Units.val_mk0, Units.val_mul]
-    rw [hconst γ τ₀ ((γ' : SL(2, ℤ)) • τ₀), hc, hc, hc, Subgroup.coe_mul, mul_smul,
-      div_mul_div_cancel₀ (sharpUnitFun_ne_zero ℓ _)]
-  · intro γ
-    simp only [MonoidHom.mk'_apply, Units.val_mk0]
-    exact hck γ τ₀
-  · intro γ τ
-    simp only [MonoidHom.mk'_apply, Units.val_mk0]
-    rw [hconst γ τ₀ τ, hc, div_mul_cancel₀ _ (sharpUnitFun_ne_zero ℓ τ)]
 
 end EIT
 

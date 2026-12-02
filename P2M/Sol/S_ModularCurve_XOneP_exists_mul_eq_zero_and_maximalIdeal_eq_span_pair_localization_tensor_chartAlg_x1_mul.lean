@@ -94,23 +94,6 @@ theorem asIdeal_base_eq_maximalIdeal
   rw [hϖ, Ideal.span_le, Set.singleton_subset_iff]
   exact h2
 
-theorem germ_mem_maximalIdeal_of_asIdeal_base_eq
-    {R : Type} [CommRing R] [IsLocalRing R] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of R)) (x : ↥X) (ϖ : R)
-    (hϖ : IsLocalRing.maximalIdeal R = Ideal.span {ϖ})
-    (hx : (f.base x).asIdeal = IsLocalRing.maximalIdeal R) :
-    (X.presheaf.germ ⊤ x trivial).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom ϖ)) ∈
-      IsLocalRing.maximalIdeal (X.presheaf.stalk x) := by
-  letI : Algebra R ((Spec (CommRingCat.of R)).presheaf.stalk (f.base x)) :=
-    AlgebraicGeometry.StructureSheaf.stalkAlgebra (R := R) (f.base x)
-  haveI : IsLocalization.AtPrime ((Spec (CommRingCat.of R)).presheaf.stalk (f.base x)) (f.base x).asIdeal :=
-    AlgebraicGeometry.StructureSheaf.IsLocalization.to_stalk R (f.base x)
-  rw [← stalkMap_algebraMap_eq_germ f x ϖ]
-  have h1 : algebraMap R ((Spec (CommRingCat.of R)).presheaf.stalk (f.base x)) ϖ ∈ IsLocalRing.maximalIdeal _ := by
-    rw [IsLocalization.AtPrime.to_map_mem_maximal_iff _ (f.base x).asIdeal, hx, hϖ]
-    exact Ideal.mem_span_singleton_self ϖ
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at h1 ⊢
-  exact fun hu => h1 ((isUnit_map_iff (f.stalkMap x).hom _).mp hu)
-
 theorem nonempty_fiber_iso_spec_tensor
     {A : Type} [CommRing A] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of A)) (k : Type) [Field k] [Algebra A k]
     (z : ↥X) [Algebra A ↑(X.residueField z)]

@@ -26,8 +26,6 @@ def LapIt (A : ι → E →L[ℝ] E) (m : ℕ) : (E → ℂ) → (E → ℂ) := 
 
 variable (A : ι → E →L[ℝ] E)
 
-theorem Lap_apply (G : E → ℂ) (y : E) : Lap A G y = ∑ i, iteratedFDeriv ℝ 2 G y (fun _ => A i y) := rfl
-
 theorem Lap_eq_fderiv (G : E → ℂ) :
     Lap A G = fun y => ∑ i, fderiv ℝ (fderiv ℝ G) y (A i y) (A i y) := by
   funext y
@@ -63,8 +61,6 @@ theorem Lap_add {F G : E → ℂ} (hF : ContDiff ℝ (⊤ : ℕ∞) F) (hG : Con
   rw [iteratedFDeriv_add_apply (hF.of_le h2).contDiffAt (hG.of_le h2).contDiffAt]
   rfl
 
-theorem LapIt_zero (G : E → ℂ) : LapIt A 0 G = G := rfl
-
 theorem LapIt_succ (m : ℕ) (G : E → ℂ) : LapIt A (m + 1) G = Lap A (LapIt A m G) := by
   rw [LapIt, LapIt, Function.iterate_succ_apply']
 
@@ -81,10 +77,6 @@ theorem tsupport_LapIt_subset (m : ℕ) (G : E → ℂ) : tsupport (LapIt A m G)
   induction m with
   | zero => exact subset_rfl
   | succ m ih => rw [LapIt_succ]; exact (tsupport_Lap_subset A _).trans ih
-
-theorem hasCompactSupport_LapIt (m : ℕ) {G : E → ℂ} (hG : HasCompactSupport G) :
-    HasCompactSupport (LapIt A m G) :=
-  hG.of_isClosed_subset (isClosed_tsupport _) (tsupport_LapIt_subset A m G)
 
 theorem LapIt_add (m : ℕ) {F G : E → ℂ} (hF : ContDiff ℝ (⊤ : ℕ∞) F) (hG : ContDiff ℝ (⊤ : ℕ∞) G) :
     LapIt A m (F + G) = LapIt A m F + LapIt A m G := by

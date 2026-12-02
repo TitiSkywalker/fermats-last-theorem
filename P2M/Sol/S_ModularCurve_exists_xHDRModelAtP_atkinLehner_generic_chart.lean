@@ -200,9 +200,6 @@ theorem Gamma1_le_GammaH' {M : ℕ} (H : Subgroup (ZMod M)ˣ) : CongruenceSubgro
 def toRingAutHom {G : Type*} [Group G] {F : Type*} [Field F] {_inst : Algebra ℚ F} (ρ : G →* (F ≃ₐ[ℚ] F)) : G →* RingAut F :=
   MonoidHom.mk' (fun g => (ρ g).toRingEquiv) (fun a b => by show (ρ (a * b)).toRingEquiv = _; rw [map_mul]; rfl)
 
-theorem toRingAutHom_apply {G : Type*} [Group G] {F : Type*} [Field F] {_inst : Algebra ℚ F} (ρ : G →* (F ≃ₐ[ℚ] F)) (g : G) (x : F) :
-    toRingAutHom ρ g x = ρ g x := rfl
-
 theorem toRingAutHom_eq_one {G : Type*} [Group G] {F : Type*} [Field F] {_inst : Algebra ℚ F} (ρ : G →* (F ≃ₐ[ℚ] F)) (g : G)
     (h : ρ g = 1) : toRingAutHom ρ g = 1 := by
   show (ρ g).toRingEquiv = 1

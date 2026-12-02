@@ -43,9 +43,6 @@ noncomputable abbrev eS (v : ℕ) : CartierDual R (G.level v) →ₐc[R] G'.leve
 noncomputable def dualPt (v : ℕ) (ψ : G'.Point L v) : CartierDual R (G.level v) →ₐ[R] L :=
   (Point.toAlgHom ψ).comp (eS D v : CartierDual R (G.level v) →ₐ[R] G'.level v)
 
-theorem dualPt_apply (v : ℕ) (ψ : G'.Point L v) (φ : CartierDual R (G.level v)) :
-    dualPt D v ψ φ = Point.toAlgHom ψ ((D.equiv v).symm φ) := rfl
-
 noncomputable abbrev bas (G : PDivisibleGroup R p h) (v : ℕ) :=
   Module.Free.chooseBasis R (G.level v)
 

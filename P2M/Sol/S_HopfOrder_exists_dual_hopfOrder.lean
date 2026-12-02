@@ -20,11 +20,6 @@ variable [Algebra R (CartierDual K A)] [IsScalarTower R K (CartierDual K A)]
 
 theorem add_apply' (φ ψ : CartierDual K A) (a : A) : (φ + ψ) a = φ a + ψ a := rfl
 theorem zero_apply' (a : A) : (0 : CartierDual K A) a = 0 := rfl
-theorem smulK_apply' (k : K) (φ : CartierDual K A) (a : A) : (k • φ) a = k * φ a := rfl
-
-theorem smulR_eq (r : R) (φ : CartierDual K A) : r • φ = algebraMap R K r • φ :=
-  (algebraMap_smul K r φ).symm
-
 theorem dualDistrib_tensorSqHom_mem (S : Subalgebra R A) (φ ψ : CartierDual K A)
     (hφ : ∀ b ∈ S, φ b ∈ (algebraMap R K).range) (hψ : ∀ b ∈ S, ψ b ∈ (algebraMap R K).range)
     (z : ↥S ⊗[R] ↥S) :
@@ -118,17 +113,6 @@ theorem basisA_repr_coe (S : Subalgebra R A) [Module.Finite R ↥S]
   have := LinearMap.congr_fun hfg s
   simpa [f, g] using this
 
-theorem mem_of_forall_repr_mem (S : Subalgebra R A) [Module.Finite R ↥S]
-    (hspan : Submodule.span K (S : Set A) = ⊤) {ι : Type*} [Fintype ι] (b : Module.Basis ι R ↥S) (a : A)
-    (h : ∀ i, (basisA S hspan b).repr a i ∈ (algebraMap R K).range) : a ∈ S := by
-  choose r hr using h
-  have ha : a = ∑ i, (basisA S hspan b).repr a i • basisA S hspan b i :=
-    ((basisA S hspan b).sum_repr a).symm
-  rw [ha]
-  refine Subalgebra.sum_mem _ fun i _ => ?_
-  rw [← hr i, algebraMap_smul, basisA_apply]
-  exact Subalgebra.smul_mem _ (b i).2 _
-
 variable [Module.Finite K A] [Coalgebra.IsCocomm K A]
 variable [Algebra R (CartierDual K A)] [IsScalarTower R K (CartierDual K A)]
 
@@ -141,12 +125,6 @@ theorem basisD_apply_apply (S : Subalgebra R A) [Module.Finite R ↥S]
     (hspan : Submodule.span K (S : Set A) = ⊤) {ι : Type*} [Finite ι] [DecidableEq ι] (b : Module.Basis ι R ↥S) (i : ι) (a : A) :
     basisD S hspan b i a = (basisA S hspan b).repr a i := by
   rw [basisD, Module.Basis.map_apply, CartierDual.ofDual_apply, Module.Basis.dualBasis_apply]
-
-theorem toDual_basisD (S : Subalgebra R A) [Module.Finite R ↥S]
-    (hspan : Submodule.span K (S : Set A) = ⊤) {ι : Type*} [Finite ι] [DecidableEq ι] (b : Module.Basis ι R ↥S) (i : ι) :
-    CartierDual.toDual K A (basisD S hspan b i) = (basisA S hspan b).coord i := by
-  apply LinearMap.ext; intro a
-  rw [CartierDual.toDual_apply, basisD_apply_apply, Module.Basis.coord_apply]
 
 theorem basisD_repr (S : Subalgebra R A) [Module.Finite R ↥S]
     (hspan : Submodule.span K (S : Set A) = ⊤) {ι : Type*} [Finite ι] [DecidableEq ι] (b : Module.Basis ι R ↥S)
@@ -318,20 +296,6 @@ theorem childI (S : Subalgebra R A)
   ⟨dualOrder S hcomul hcounit, mem_dualOrder_iff S hcomul hcounit, finite_dualOrder S hfin hspan hcomul hcounit,
     span_dualOrder S hfin hspan hcomul hcounit, comul_dualOrder S hfin hspan hcomul hcounit,
     antipode_dualOrder S hcomul hanti hcounit, counit_dualOrder S hcomul hcounit⟩
-
-theorem childIII (S : Subalgebra R A)
-    (hfin : Module.Finite R ↥S) (hspan : Submodule.span K (S : Set A) = ⊤)
-    (S' : Subalgebra R (CartierDual K A))
-    (hS' : ∀ φ : CartierDual K A, φ ∈ S' ↔ ∀ b ∈ S, φ b ∈ (algebraMap R K).range)
-    (a : A) (ha : ∀ φ ∈ S', φ a ∈ (algebraMap R K).range) : a ∈ S := by
-  classical
-  haveI := hfin
-  haveI := HopfOrder.moduleFree_of_finite (K := K) S
-  let b := Module.Free.chooseBasis R ↥S
-  apply mem_of_forall_repr_mem S hspan b a
-  intro i
-  rw [← basisD_apply_apply S hspan b i a]
-  exact ha _ ((hS' _).mpr (basisD_mem S hspan b i))
 
 end Packaging
 

@@ -290,13 +290,6 @@ theorem raise₂_U_self {L₁ : ℕ} (q : ℕ) {S : Set ℕ} (θbar : Gen (L₁ 
   show (if h : q ∣ L₁ * q ∧ q ≠ q then θbar (.U q hq h.1) else 0) = _
   rw [dif_neg (fun h => h.2 rfl)]
 
-theorem raise₂_U_of_not_dvd {L₁ : ℕ} (q : ℕ) {S : Set ℕ} (θbar : Gen (L₁ * q) S → k)
-    (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓM : ℓ ∣ L₁ * q * q) (hℓL : ¬ ℓ ∣ L₁ * q) :
-    raise₂ k q θbar (.U ℓ hℓ hℓM) = 0 := by
-  classical
-  show (if h : ℓ ∣ L₁ * q ∧ ℓ ≠ q then θbar (.U ℓ hℓ h.1) else 0) = _
-  rw [dif_neg (fun h => hℓL h.1)]
-
 end CornerBasics
 
 section CornerPoint

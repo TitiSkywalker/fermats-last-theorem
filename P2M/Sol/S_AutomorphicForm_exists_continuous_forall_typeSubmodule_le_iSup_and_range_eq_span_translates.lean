@@ -20,8 +20,6 @@ def Rtr (ι : K →* G) (k : K) : (G → ℂ) →ₗ[ℂ] (G → ℂ) where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem Rtr_apply (ι : K →* G) (k : K) (u : G → ℂ) (y : G) : Rtr ι k u y = u (y * ι k) := rfl
-
 def Rrep (ι : K →* G) (V : Submodule ℂ (G → ℂ)) (hV : ∀ k : K, ∀ u ∈ V, Rtr ι k u ∈ V) :
     Representation ℂ K V where
   toFun k := (Rtr ι k).restrict (hV k)
@@ -34,15 +32,10 @@ def Rrep (ι : K →* G) (V : Submodule ℂ (G → ℂ)) (hV : ∀ k : K, ∀ u 
     show (u : G → ℂ) (y * ι (a * c)) = (u : G → ℂ) (y * ι a * ι c)
     rw [map_mul, mul_assoc]
 
-theorem Rrep_apply (ι : K →* G) (V : Submodule ℂ (G → ℂ)) (hV : ∀ k : K, ∀ u ∈ V, Rtr ι k u ∈ V)
-    (k : K) (u : V) (y : G) : (Rrep ι V hV k u : G → ℂ) y = (u : G → ℂ) (y * ι k) := rfl
-
 def Py (ι : K →* G) (y : G) : (G → ℂ) →ₗ[ℂ] (K → ℂ) where
   toFun g k := g (y * ι k)
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-theorem Py_apply (ι : K →* G) (y : G) (g : G → ℂ) (k : K) : Py ι y g k = g (y * ι k) := rfl
 
 theorem Py_mem_typeSubmodule {W : Type*} [AddCommGroup W] [Module ℂ W] (ι : K →* G)
     (ρ : Representation ℂ K W) (y : G) {f : G → ℂ} (hf : f ∈ typeSubmodule ι ρ) :
@@ -175,9 +168,6 @@ noncomputable def matRep (b : Module.Basis (Fin n) ℂ V) (R : Representation �
     rw [map_mul]
     exact LinearMap.toMatrix_mul b (R a) (R c)
 
-theorem matRep_apply (b : Module.Basis (Fin n) ℂ V) (R : Representation ℂ K V) (k : K) :
-    matRep b R k = LinearMap.toMatrix b b (R k) := rfl
-
 theorem matRep_mulVec (b : Module.Basis (Fin n) ℂ V) (R : Representation ℂ K V) (k : K) (u : V) :
     (matRep b R k).mulVec (b.equivFun u) = b.equivFun (R k u) := by
   rw [b.equivFun_apply, b.equivFun_apply]
@@ -202,9 +192,6 @@ def piRep (m : ℕ) (R : Representation ℂ K V) : Representation ℂ K (Fin m �
     show R (a * c) (w j) = R a (R c (w j))
     rw [map_mul]
     rfl
-
-theorem piRep_apply (m : ℕ) (R : Representation ℂ K V) (k : K) (w : Fin m → V) (j : Fin m) :
-    piRep m R k w j = R k (w j) := rfl
 
 end Mat
 

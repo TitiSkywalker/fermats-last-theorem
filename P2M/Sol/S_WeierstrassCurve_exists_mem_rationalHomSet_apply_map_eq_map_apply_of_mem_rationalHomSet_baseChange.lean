@@ -310,10 +310,6 @@ theorem finite_setOf_X_mem {S : Set k} (hS : S.Finite) :
 
 def OddTors (P : Pt k W) : Prop := ∃ n : ℕ, Odd n ∧ n • P = 0
 
-theorem OddTors.neg {P : Pt k W} (hP : OddTors W P) : OddTors W (-P) := by
-  obtain ⟨n, hn, h⟩ := hP
-  exact ⟨n, hn, by rw [neg_nsmul, h, neg_zero]⟩
-
 theorem OddTors.eq_zero_of_two_nsmul {P : Pt k W} (hP : OddTors W P) (h2 : P + P = 0) : P = 0 := by
   obtain ⟨n, ⟨m, rfl⟩, h⟩ := hP
   have : (2 * m + 1) • P = m • (P + P) + P := by
@@ -521,8 +517,6 @@ variable {k : Type*} {K : Type*} [Field k] [Field K] [CharZero k] [Algebra k K] 
   [IsAlgClosed K] [DecidableEq k] [DecidableEq K] (W₁ W₂ : WeierstrassCurve k) [W₁.IsElliptic] [W₂.IsElliptic]
 
 local notation "ιA" => IsScalarTower.toAlgHom k k K
-
-theorem toAlgHom_apply' (x : k) : (ιA) x = algebraMap k K x := rfl
 
 theorem nonsingular_algebraMap_iff {W : WeierstrassCurve k} (x y : k) :
     (W.baseChange K).toAffine.Nonsingular (algebraMap k K x) (algebraMap k K y) ↔

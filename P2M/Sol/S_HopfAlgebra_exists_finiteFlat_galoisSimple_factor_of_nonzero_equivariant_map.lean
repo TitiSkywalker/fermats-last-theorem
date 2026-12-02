@@ -193,9 +193,6 @@ noncomputable def quotDMA : DistribMulAction Gal (M ⧸ K) where
     | H a => induction y using QuotientAddGroup.induction_on with
       | H b => exact congrArg QuotientAddGroup.mk (smul_add σ a b)
 
-lemma quotDMA_mk (σ : Gal) (m : M) :
-    letI := quotDMA hK; (σ • (QuotientAddGroup.mk m : M ⧸ K)) = QuotientAddGroup.mk (σ • m) := rfl
-
 end Quot
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_finiteFlat_galoisSimple_factor_of_nonzero_equivariant_map.E54ChildA P2MW.S_HopfAlgebra_exists_finiteFlat_galoisSimple_factor_of_nonzero_equivariant_map.E55ConvGroup"
 

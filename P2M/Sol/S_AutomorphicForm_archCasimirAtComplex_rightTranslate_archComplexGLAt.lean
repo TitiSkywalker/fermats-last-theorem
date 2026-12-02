@@ -260,13 +260,6 @@ theorem D1_smul (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) (
   rw [map_smul, Complex.real_smul]
   rfl
 
-theorem archDerivAtComplex_comm {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAtComplex hw φ) (i j : ArchDirComplex)
-    (g : AdelicGL2 (𝓞 F) F) :
-    archDerivAtComplex hw i (archDerivAtComplex hw j φ) g - archDerivAtComplex hw j (archDerivAtComplex hw i φ) g =
-      D1 hw φ g (archDirMatrixComplex i * archDirMatrixComplex j - archDirMatrixComplex j * archDirMatrixComplex i) := by
-  rw [archDerivAtComplex_archDerivAtComplex_eq hw hφ, archDerivAtComplex_archDerivAtComplex_eq hw hφ, D2_symm hw hφ g (archDirMatrixComplex j), D1_sub]
-  ring
-
 end ArchCxGL
 
 namespace ArchCxGL
@@ -443,11 +436,6 @@ variable {F : Type} [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.IsCo
 
 def AdM (M : GL (Fin 2) ℂ) (X : Matrix (Fin 2) (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ :=
   ((M⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) * X * (M : Matrix (Fin 2) (Fin 2) ℂ)
-
-omit hw in
-theorem AdM_smul (M : GL (Fin 2) ℂ) (c : ℂ) (X : Matrix (Fin 2) (Fin 2) ℂ) : AdM M (c • X) = c • AdM M X := by
-  unfold AdM
-  rw [Matrix.mul_smul, Matrix.smul_mul]
 
 omit hw in
 theorem trace_archDirMatrixComplex (d : ArchDirComplex) : Matrix.trace (archDirMatrixComplex d) = 0 := by

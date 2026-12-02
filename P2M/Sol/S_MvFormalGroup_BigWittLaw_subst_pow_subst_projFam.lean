@@ -70,26 +70,6 @@ theorem k3 (p : ℕ) [hp : Fact p.Prime] (f : MvPowerSeries ℕ R)
   | zero => rfl
   | succ k => rfl
 
-theorem k1b (n : ℕ) (hn : 0 < n) (G : MvPowerSeries ℕ R)
-    (hG0 : MvPowerSeries.constantCoeff G = 0) :
-    MvPowerSeries.subst (fun m : ℕ => (PowerSeries.X : PowerSeries R) ^ (m + 1))
-        (MvPowerSeries.subst (frobFam R n) G)
-      = MvPowerSeries.expand n hn.ne'
-          (MvPowerSeries.subst (fun m : ℕ => (PowerSeries.X : PowerSeries R) ^ (m + 1)) G) := by
-  rw [MvPowerSeries.subst_comp_subst_apply (hasSubst_frobFam R n) (hasSubst_omega R),
-    MvPowerSeries.expand, MvPowerSeries.substAlgHom_apply,
-    MvPowerSeries.subst_comp_subst_apply (hasSubst_omega R) (MvPowerSeries.HasSubst.X_pow hn.ne')]
-  congr 1
-  funext m
-  rw [frobFam_apply, subst_omega_toFam]
-  have h := aeval_omegaInv_frobPoly (PowerSeries.X : PowerSeries R) hn.ne' m
-  rw [aeval_int_eq] at h
-  rw [h, MvPowerSeries.subst_pow (MvPowerSeries.HasSubst.X_pow hn.ne')]
-  show (PowerSeries.X : PowerSeries R) ^ (n * (m + 1)) =
-    (MvPowerSeries.subst (fun s : Unit => (MvPowerSeries.X s : MvPowerSeries Unit R) ^ n) (MvPowerSeries.X ())) ^ (m + 1)
-  rw [MvPowerSeries.subst_X (MvPowerSeries.HasSubst.X_pow hn.ne'), ← pow_mul]
-  rfl
-
 end Ws28K
 
 end

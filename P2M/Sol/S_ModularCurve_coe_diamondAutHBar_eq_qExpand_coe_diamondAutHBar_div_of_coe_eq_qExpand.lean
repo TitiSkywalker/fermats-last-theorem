@@ -32,15 +32,6 @@ abbrev Γt (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ : ℕ) : Subgroup (GL (Fin 2
 abbrev Γb (M : ℕ) (H : Subgroup (ZMod M)ˣ) : Subgroup (GL (Fin 2) ℝ) :=
   ((CohCarrier.GammaH M H : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
 
-theorem T_mem_top : ModularGroup.T ∈ ΓtSL M H ℓ := by
-  refine Subgroup.mem_inf.mpr ⟨translation_mem_GammaH M H, ?_⟩
-  rw [Gamma0_mem]
-  simp [ModularGroup.T]
-
-theorem one_mem_strictPeriods_top : (1 : ℝ) ∈ (Γt M H ℓ).strictPeriods := by
-  rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem T_mem_top]
-  exact AddSubgroup.mem_zmultiples _
-
 theorem one_mem_strictPeriods_bot : (1 : ℝ) ∈ (Γb M H).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (translation_mem_GammaH M H)]
   exact AddSubgroup.mem_zmultiples _
@@ -52,10 +43,6 @@ scoped instance [NeZero M] [NeZero ℓ] : (ΓtSL M H ℓ).FiniteIndex := by
   haveI : NeZero (M * ℓ) := NeZero.mul
   refine Subgroup.finiteIndex_of_le (H := Gamma1 (M * ℓ)) (le_inf ?_ (Gamma1_in_Gamma0 _))
   exact (Gamma1_le_of_dvd (dvd_mul_right M ℓ)).trans (Gamma1_le_GammaH M H)
-
-theorem top_le_bot : ΓtSL M H ℓ ≤ CohCarrier.GammaH M H := inf_le_left
-
-theorem Γt_le_Γb : Γt M H ℓ ≤ Γb M H := Subgroup.map_mono top_le_bot
 
 def conjMat (ℓ : ℕ) (δ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ :=
   !![δ 0 0, (ℓ : ℤ) * δ 0 1; δ 1 0 / ℓ, δ 1 1]
@@ -103,18 +90,6 @@ theorem conjSL_mem_Gamma0 {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma0 (M * ℓ)) (h�
   rw [this]; push_cast
   simp
 
-theorem conjSL_apply_10_eq {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma0 (M * ℓ)) (hℓ : ℓ ≠ 0) :
-    ∃ c : ℤ, (conjSL δ (dvd_of_mem_Gamma0_mul hδ)) 1 0 = M * c := by
-  have hd : ((M * ℓ : ℕ) : ℤ) ∣ δ 1 0 :=
-    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hδ)
-  obtain ⟨c, hc⟩ := hd
-  have hℓ' : (ℓ : ℤ) ≠ 0 := by exact_mod_cast hℓ
-  refine ⟨c, ?_⟩
-  show δ 1 0 / ℓ = M * c
-  rw [hc]; push_cast
-  rw [show (M : ℤ) * ℓ * c = ℓ * (M * c) by ring]
-  exact Int.mul_ediv_cancel_left _ hℓ'
-
 theorem conjSL_mem_GammaH {δ : SL(2, ℤ)} (hδH : δ ∈ CohCarrier.GammaH M H)
     (hδ : δ ∈ Gamma0 (M * ℓ)) (hℓ : ℓ ≠ 0) :
     conjSL δ (dvd_of_mem_Gamma0_mul hδ) ∈ CohCarrier.GammaH M H := by
@@ -139,114 +114,18 @@ theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (ℓ : ℤ) ∣ δ 1 0) (h�
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
 
-theorem conj_apply_10 (γ z : SL(2, ℤ)) :
-    (γ * z * γ⁻¹) 1 0 = γ 1 0 * z 0 0 * γ 1 1 + γ 1 1 * z 1 0 * γ 1 1
-      - γ 1 0 * z 0 1 * γ 1 0 - γ 1 1 * z 1 1 * γ 1 0 := by
-  rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
-  ring
-
 variable (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (hγℓ : (ℓ : ℤ) ∣ γ 1 1)
 
 abbrev alGL (γ : SL(2, ℤ)) (ℓ : ℕ) : GL (Fin 2) ℝ :=
   Matrix.SpecialLinearGroup.mapGL ℝ γ * ModularForm.heckeDiagMatrix ℓ
 
-include hγ hγℓ in
-
-theorem alConj_mem {δ : SL(2, ℤ)} (hδH : δ ∈ CohCarrier.GammaH M H) (hδ : δ ∈ Gamma0 (M * ℓ))
-    (hℓ : ℓ ≠ 0) : γ * conjSL δ (dvd_of_mem_Gamma0_mul hδ) * γ⁻¹ ∈ ΓtSL M H ℓ := by
-  refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
-  · exact CohCarrier.conj_mem_GammaH M H ⟨γ, hγ⟩ ⟨_, conjSL_mem_GammaH hδH hδ hℓ⟩
-  · rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd, conj_apply_10]
-    obtain ⟨r, hr⟩ : (M : ℤ) ∣ γ 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hγ)
-    obtain ⟨s, hs⟩ := hγℓ
-    obtain ⟨c, hc⟩ := conjSL_apply_10_eq (M := M) hδ hℓ
-    rw [hc, conjSL_apply_00, conjSL_apply_01, conjSL_apply_11, hr, hs]
-    exact ⟨r * δ 0 0 * s + s * c * ℓ * s - r * δ 0 1 * M * r - s * δ 1 1 * r, by push_cast; ring⟩
-
-include hγ hγℓ in
-
-theorem le_conj_al (hℓ : ℓ ≠ 0) :
-    Γt M H ℓ ≤ ConjAct.toConjAct (alGL γ ℓ)⁻¹ • Γt M H ℓ := by
-  rintro x ⟨δ, hδ, rfl⟩
-  obtain ⟨hδH, hδ0⟩ := Subgroup.mem_inf.mp hδ
-  rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, inv_inv,
-    ConjAct.toConjAct_smul]
-  refine ⟨_, alConj_mem γ hγ hγℓ hδH hδ0 hℓ, ?_⟩
-  rw [map_mul, map_mul, map_inv, ← heckeDiag_mul_mul_inv (dvd_of_mem_Gamma0_mul hδ0) hℓ]
-  simp only [alGL, _root_.mul_inv_rev, mul_assoc]
-
 variable {k : ℤ} [NeZero ℓ]
-
-def alForm (f : ModularForm (Γt M H ℓ) k) : ModularForm (Γt M H ℓ) k :=
-  ((ℓ : ℂ) ^ (k - 1))⁻¹ •
-    restrictForm (le_conj_al γ hγ hγℓ (NeZero.ne ℓ)) (ModularForm.translate f (alGL γ ℓ))
-
-theorem alForm_apply (f : ModularForm (Γt M H ℓ) k) (τ : ℍ) :
-    alForm γ hγ hγℓ f τ = (⇑f ∣[k] γ) (ModularForm.heckeDiagMatrix ℓ • τ) := by
-  have hℓ : (ℓ : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne ℓ
-  show ((ℓ : ℂ) ^ (k - 1))⁻¹ • ((⇑f ∣[k] alGL γ ℓ) τ) = _
-  rw [alGL, SlashAction.slash_mul, ModularForm.slash_heckeDiagMatrix_apply k (NeZero.ne ℓ),
-    smul_eq_mul, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ hℓ), one_mul]
-  rfl
-
-theorem coe_alForm (f : ModularForm (Γt M H ℓ) k) :
-    ⇑(alForm γ hγ hγℓ f) = fun τ => (⇑f ∣[k] γ) (ModularForm.heckeDiagMatrix ℓ • τ) :=
-  funext (alForm_apply γ hγ hγℓ f)
-
-theorem alForm_mul_apply {k₁ k₂ : ℤ} (f : ModularForm (Γt M H ℓ) k₁) (g : ModularForm (Γt M H ℓ) k₂) :
-    ⇑(alForm γ hγ hγℓ (f.mul g)) = ⇑(alForm γ hγ hγℓ f) * ⇑(alForm γ hγ hγℓ g) := by
-  funext τ
-  simp only [coe_alForm, Pi.mul_apply, ModularForm.coe_mul, ModularForm.mul_slash_SL2]
-
-theorem alForm_add (f g : ModularForm (Γt M H ℓ) k) :
-    alForm γ hγ hγℓ (f + g) = alForm γ hγ hγℓ f + alForm γ hγ hγℓ g := by
-  ext τ
-  simp only [alForm_apply, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply,
-    ModularForm.add_apply]
-
-theorem alForm_smul (c : ℂ) (f : ModularForm (Γt M H ℓ) k) :
-    ⇑(alForm γ hγ hγℓ (c • f)) = c • ⇑(alForm γ hγ hγℓ f) := by
-  funext τ
-  simp only [coe_alForm, ModularForm.IsGLPos.coe_smul, ModularForm.SL_smul_slash, Pi.smul_apply]
-
-theorem alForm_neg (f : ModularForm (Γt M H ℓ) k) :
-    ⇑(alForm γ hγ hγℓ (-f)) = -⇑(alForm γ hγ hγℓ f) := by
-  funext τ
-  simp only [coe_alForm, ModularForm.coe_neg, SlashAction.neg_slash, Pi.neg_apply]
-
-theorem alForm_zero : alForm γ hγ hγℓ (0 : ModularForm (Γt M H ℓ) k) = 0 := by
-  ext τ; simp [alForm_apply]
-
-theorem alForm_one : alForm γ hγ hγℓ (1 : ModularForm (Γt M H ℓ) 0) = 1 := by
-  ext τ
-  simp only [alForm_apply, ModularForm.one_coe_eq_one]
-  rw [ModularForm.is_invariant_one γ]
-  rfl
 
 end Group
 
 section Compose
 
 variable {M : ℕ} {H : Subgroup (ZMod M)ˣ} {ℓ : ℕ} [NeZero ℓ] {k : ℤ}
-
-theorem heckeDiag_smul_heckeMatrix_smul (τ : ℍ) :
-    ModularForm.heckeDiagMatrix ℓ • (ModularForm.heckeMatrix ℓ 0 • τ) = τ := by
-  apply UpperHalfPlane.ext
-  rw [ModularForm.coe_heckeDiagMatrix_smul (NeZero.ne ℓ), ModularForm.coe_heckeMatrix_smul (NeZero.ne ℓ) 0]
-  have : (ℓ : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne ℓ
-  field_simp
-  push_cast
-  ring
-
-theorem slash_diag_diag (k : ℤ) (F : ℍ → ℂ) :
-    F ∣[k] (ModularForm.heckeDiagMatrix ℓ * ModularForm.heckeMatrix ℓ 0) = ((ℓ : ℂ) ^ (k - 2)) • F := by
-  have hℓ : (ℓ : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne ℓ
-  funext τ
-  rw [SlashAction.slash_mul, ModularForm.slash_heckeMatrix_apply k (NeZero.ne ℓ) 0,
-    ModularForm.slash_heckeDiagMatrix_apply k (NeZero.ne ℓ), heckeDiag_smul_heckeMatrix_smul,
-    Pi.smul_apply, smul_eq_mul, show k - 2 = (k - 1) + (-1) by ring, zpow_add₀ hℓ, _root_.zpow_neg_one]
-  ring
 
 theorem real_smul_slash (k : ℤ) (r : ℝ) (F : ℍ → ℂ) (g : GL (Fin 2) ℝ) :
     ((r : ℂ) • F) ∣[k] g = (r : ℂ) • (F ∣[k] g) := by
@@ -257,26 +136,6 @@ theorem inv_pow_eq_real (k : ℤ) : ((ℓ : ℂ) ^ (k - 1))⁻¹ = ((((ℓ : ℝ
   push_cast; rfl
 
 variable (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (hγℓ : (ℓ : ℤ) ∣ γ 1 1)
-
-theorem coe_alForm_eq_smul_slash (f : ModularForm (Γt M H ℓ) k) :
-    ⇑(alForm γ hγ hγℓ f) = ((ℓ : ℂ) ^ (k - 1))⁻¹ • (⇑f ∣[k] alGL γ ℓ) := by
-  have hℓ : (ℓ : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne ℓ
-  funext τ
-  rw [alForm_apply, Pi.smul_apply, SlashAction.slash_mul,
-    ModularForm.slash_heckeDiagMatrix_apply k (NeZero.ne ℓ), smul_eq_mul, ← mul_assoc,
-    inv_mul_cancel₀ (zpow_ne_zero _ hℓ), one_mul]
-  rfl
-
-theorem alForm_alForm_of_mul_eq (γ' : SL(2, ℤ)) (hγ' : γ' ∈ Gamma0 M) (hγ'ℓ : (ℓ : ℤ) ∣ γ' 1 1)
-    (hmul : alGL γ ℓ * alGL γ' ℓ = ModularForm.heckeDiagMatrix ℓ * ModularForm.heckeMatrix ℓ 0)
-    (f : ModularForm (Γt M H ℓ) k) :
-    ⇑(alForm γ' hγ' hγ'ℓ (alForm γ hγ hγℓ f)) = ((ℓ : ℂ) ^ k)⁻¹ • ⇑f := by
-  have hℓ : (ℓ : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne ℓ
-  rw [coe_alForm_eq_smul_slash, coe_alForm_eq_smul_slash, inv_pow_eq_real, real_smul_slash,
-    ← SlashAction.slash_mul, hmul, slash_diag_diag, smul_smul, smul_smul, ← inv_pow_eq_real]
-  congr 1
-  rw [← _root_.zpow_neg, ← zpow_add₀ hℓ, ← zpow_add₀ hℓ, ← _root_.zpow_neg]
-  congr 1; ring
 
 theorem top_le_conj_bot :
     Γt M H ℓ ≤ ConjAct.toConjAct (ModularForm.heckeDiagMatrix ℓ)⁻¹ • Γb M H := by
@@ -313,32 +172,11 @@ variable {M : ℕ} {H : Subgroup (ZMod M)ˣ} {ℓ : ℕ}
 
 def qC (F : ℍ → ℂ) : LaurentSeries ℂ := ofPowerSeries ℤ ℂ (qExpansion 1 F)
 
-theorem qC_mul {k₁ k₂ : ℤ} (f : ModularForm (Γt M H ℓ) k₁) (g : ModularForm (Γt M H ℓ) k₂) :
-    qC (⇑f * ⇑g) = qC f * qC g := by
-  rw [qC, qC, qC, ← map_mul, ← ModularForm.coe_mul,
-    ModularForm.qExpansion_mul one_pos one_mem_strictPeriods_top]
-
-theorem qC_add {k : ℤ} (f g : ModularForm (Γt M H ℓ) k) : qC (⇑f + ⇑g) = qC f + qC g := by
-  rw [qC, qC, qC, ← map_add, ModularForm.qExpansion_add one_pos one_mem_strictPeriods_top f g]
-
-theorem qC_smul {k : ℤ} (c : ℂ) (f : ModularForm (Γt M H ℓ) k) : qC (c • ⇑f) = HahnSeries.C c * qC f := by
-  rw [qC, qC, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_top c f,
-    ← HahnSeries.ofPowerSeries_C, ← map_mul, PowerSeries.smul_eq_C_mul]
-
-theorem qC_neg {k : ℤ} (f : ModularForm (Γt M H ℓ) k) : qC (-⇑f) = -qC f := by
-  rw [qC, qC, ModularForm.qExpansion_neg one_pos one_mem_strictPeriods_top f, map_neg]
-
-theorem qC_eq_zero_iff {k : ℤ} (f : ModularForm (Γt M H ℓ) k) : qC f = 0 ↔ f = 0 := by
-  rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_top f]
-  exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
-
 theorem qC_eq_zero_iff_bot {k : ℤ} (f : ModularForm (Γb M H) k) : qC f = 0 ↔ f = 0 := by
   rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_bot f]
   exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
 
 theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by rw [qC, qExpansion_zero, map_zero]
-
-theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by rw [qC, qExpansion_one, map_one]
 
 abbrev ιC : LaurentSeries ℚ →+* LaurentSeries ℂ := coeffMap (algebraMap ℚ ℂ)
 
@@ -354,31 +192,9 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   · exact map_zero _
   · simp [PowerSeries.coeff_map]
 
-theorem ιC_C (c : ℚ) : ιC (HahnSeries.C c) = HahnSeries.C (c : ℂ) := by
-  rw [ιC, coeffMap]
-  ext n
-  simp
-
-theorem qC_ιC_ne_zero {k : ℤ} {g : ModularForm (Γt M H ℓ) k} {pg : PowerSeries ℤ} (hg : IsIntegralQExp g pg)
-    (hg0 : intSeriesC ℚ pg ≠ 0) : qC g ≠ 0 := by
-  rw [← ιC_intSeriesC hg]
-  exact (map_ne_zero_iff _ ιC_injective).mpr hg0
-
-theorem ne_zero_of_intSeriesC_ne_zero {k : ℤ} {g : ModularForm (Γt M H ℓ) k} {pg : PowerSeries ℤ}
-    (hg : IsIntegralQExp g pg) (hg0 : intSeriesC ℚ pg ≠ 0) : g ≠ 0 :=
-  fun h => qC_ιC_ne_zero hg hg0 ((qC_eq_zero_iff g).mpr h)
-
 theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
   simp [intSeriesC]
-
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
-  simp [intSeriesC]
-
-theorem intSeriesC_C_mul (K : Type*) [Field K] (n : ℤ) (p : PowerSeries ℤ) :
-    intSeriesC K (PowerSeries.C n * p) = HahnSeries.C (n : K) * intSeriesC K p := by
-  rw [intSeriesC_mul, intSeriesC, PowerSeries.map_C, HahnSeries.ofPowerSeries_C, eq_intCast]
 
 section RatioGen
 
@@ -411,13 +227,6 @@ theorem add_mem_ratios {a b : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ 
     exact (ModularForm.qExpansion_mul_coe one_pos hΓ g₁ g₂).symm
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul, div_add_div _ _ hg₁0 hg₂0]
-
-theorem neg_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : -a ∈ intFormRatiosC ℚ Γ := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos hΓ f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 omit hΓ in
 theorem inv_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : a⁻¹ ∈ intFormRatiosC ℚ Γ := by
@@ -478,57 +287,11 @@ variable (M H ℓ) in
 
 abbrev S : Set (LaurentSeries ℚ) := intFormRatiosC ℚ (ΓtSL M H ℓ)
 
-theorem mem_S_of_mem {y : LaurentSeries ℚ} (hy : y ∈ xHTopFunctionFieldC ℚ M H (M * ℓ)) : y ∈ S M H ℓ :=
-  mem_ratios_of_mem one_mem_strictPeriods_top hy
-
 theorem mem_Sb_of_mem {y : LaurentSeries ℚ} (hy : y ∈ xHFunctionField M H) :
     y ∈ intFormRatiosC ℚ (CohCarrier.GammaH M H) :=
   mem_ratios_of_mem one_mem_strictPeriods_bot hy
 
-theorem exists_even_rep {x : LaurentSeries ℚ} (hx : x ∈ S M H ℓ) :
-    ∃ (k : ℤ) (f g : ModularForm (Γt M H ℓ) k) (pf pg : PowerSeries ℤ), Even k ∧
-      IsIntegralQExp f pf ∧ IsIntegralQExp g pg ∧ intSeriesC ℚ pg ≠ 0 ∧
-        x = intSeriesC ℚ pf / intSeriesC ℚ pg := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := hx
-  refine ⟨k + k, f.mul g, g.mul g, pf * pg, pg * pg, ⟨k, rfl⟩, ?_, ?_, ?_, ?_⟩
-  · rw [IsIntegralQExp, map_mul, hf, hg, ModularForm.coe_mul]
-    exact (ModularForm.qExpansion_mul_coe one_pos one_mem_strictPeriods_top f g).symm
-  · rw [IsIntegralQExp, map_mul, hg, ModularForm.coe_mul]
-    exact (ModularForm.qExpansion_mul_coe one_pos one_mem_strictPeriods_top g g).symm
-  · rw [intSeriesC_mul]; exact mul_ne_zero hg0 hg0
-  · rw [intSeriesC_mul, intSeriesC_mul, mul_div_mul_right _ _ hg0]
-
-theorem mul_eq_mul_of_qC {k₁ k₂ k₃ k₄ : ℤ} (f₁ : ModularForm (Γt M H ℓ) k₁) (f₂ : ModularForm (Γt M H ℓ) k₂)
-    (f₃ : ModularForm (Γt M H ℓ) k₃) (f₄ : ModularForm (Γt M H ℓ) k₄) (hk : k₃ + k₄ = k₁ + k₂)
-    (h : qC f₁ * qC f₂ = qC f₃ * qC f₄) : (⇑f₁ * ⇑f₂ : ℍ → ℂ) = ⇑f₃ * ⇑f₄ := by
-  set D : ModularForm (Γt M H ℓ) (k₁ + k₂) := f₁.mul f₂ - ModularForm.mcast hk (f₃.mul f₄) with hD
-  have hcoe : (⇑D : ℍ → ℂ) = ⇑f₁ * ⇑f₂ - ⇑f₃ * ⇑f₄ := by
-    rw [hD, ModularForm.coe_sub, ModularForm.coe_mul, ModularForm.coe_mcast, ModularForm.coe_mul]
-  have hq : qC (⇑D) = 0 := by
-    have hsub := ModularForm.qExpansion_sub one_pos one_mem_strictPeriods_top (f₁.mul f₂)
-      (ModularForm.mcast hk (f₃.mul f₄))
-    rw [ModularForm.coe_mul, ModularForm.coe_mcast, ModularForm.coe_mul] at hsub
-    rw [hcoe, qC, hsub, map_sub]
-    change qC (⇑f₁ * ⇑f₂) - qC (⇑f₃ * ⇑f₄) = 0
-    rw [qC_mul, qC_mul, h, sub_self]
-  have hD0 : D = 0 := (qC_eq_zero_iff D).mp hq
-  have : (⇑D : ℍ → ℂ) = 0 := by rw [hD0, ModularForm.coe_zero]
-  rw [hcoe] at this
-  exact sub_eq_zero.mp this
-
 variable [NeZero ℓ] (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (hγℓ : (ℓ : ℤ) ∣ γ 1 1)
-
-theorem al_mul_eq {k₁ k₂ k₃ k₄ : ℤ} (f₁ : ModularForm (Γt M H ℓ) k₁) (f₂ : ModularForm (Γt M H ℓ) k₂)
-    (f₃ : ModularForm (Γt M H ℓ) k₃) (f₄ : ModularForm (Γt M H ℓ) k₄) (hk : k₃ + k₄ = k₁ + k₂)
-    (h : (⇑f₁ * ⇑f₂ : ℍ → ℂ) = ⇑f₃ * ⇑f₄) :
-    (⇑(alForm γ hγ hγℓ f₁) * ⇑(alForm γ hγ hγℓ f₂) : ℍ → ℂ) =
-      ⇑(alForm γ hγ hγℓ f₃) * ⇑(alForm γ hγ hγℓ f₄) := by
-  have h' := congrArg (fun F : ℍ → ℂ => F ∣[k₁ + k₂] γ) h
-  rw [ModularForm.mul_slash_SL2] at h'
-  conv at h' => rhs; rw [← hk, ModularForm.mul_slash_SL2]
-  funext τ
-  have := congrFun h' (ModularForm.heckeDiagMatrix ℓ • τ)
-  simpa only [coe_alForm, Pi.mul_apply] using this
 
 end QExp
 

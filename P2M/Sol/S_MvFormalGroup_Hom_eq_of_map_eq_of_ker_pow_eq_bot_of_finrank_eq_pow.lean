@@ -39,9 +39,6 @@ theorem nthSeries_map (F : MvFormalGroup g R) (f : R →+* S) (n : ℕ) :
     · rfl
     · simp
 
-theorem hasSubst_nthSeries (F : MvFormalGroup g R) (n : ℕ) : HasSubst (F.nthSeries n) :=
-  hasSubst_of_constantCoeff_zero (MvFormalGroup.constantCoeff_nthSeries F n)
-
 theorem hom_subst_elim (F : MvFormalGroup g R) (G : MvFormalGroup h R) (φ : F.Hom G) {τ : Type*}
     {a b : Fin g → MvPowerSeries τ R} (ha : ∀ j, (a j).constantCoeff = 0)
     (hb : ∀ j, (b j).constantCoeff = 0) (i : Fin h) :

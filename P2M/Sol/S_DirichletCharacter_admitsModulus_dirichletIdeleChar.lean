@@ -20,54 +20,12 @@ local notation "𝔸ℚf" => FiniteAdeleRing (𝓞 ℚ) ℚ
 
 attribute [local instance] RatIdele.fact_prime_of_mem_primeFactors
 
-theorem finite_setOf_natGenerator_dvd (N : ℕ) [NeZero N] :
-    {v : HeightOneSpectrum (𝓞 ℚ) | natGenerator v ∣ N}.Finite := by
-  refine Set.Finite.of_finite_image (f := fun v => natGenerator v) ?_ fun v _ w _ h => eq_of_natGenerator_eq h
-  refine (N.divisors.finite_toSet).subset ?_
-  rintro _ ⟨v, hv, rfl⟩
-  exact Finset.mem_coe.mpr (Nat.mem_divisors.mpr ⟨hv, NeZero.ne N⟩)
-
 def finCongr (N : ℕ) : Set 𝔸ℚf :=
   {y | y ∈ integralFiniteAdeles (𝓞 ℚ) ℚ ∧ ∀ v : HeightOneSpectrum (𝓞 ℚ), natGenerator v ∣ N →
     Valued.v (y v - 1) ≤ Valued.v (((N : ℕ) : v.adicCompletion ℚ))}
 
-theorem isOpen_finCongr (N : ℕ) [NeZero N] : IsOpen (finCongr N) := by
-  have h : finCongr N = integralFiniteAdeles (𝓞 ℚ) ℚ ∩
-      ⋂ v ∈ {v : HeightOneSpectrum (𝓞 ℚ) | natGenerator v ∣ N},
-        (fun y : 𝔸ℚf => finAdeleEval (𝓞 ℚ) ℚ v y - 1) ⁻¹'
-          {z | Valued.v z ≤ Valued.v (((N : ℕ) : v.adicCompletion ℚ))} := by
-    ext y
-    simp only [finCongr, Set.mem_setOf_eq, Set.mem_inter_iff, Set.mem_iInter, Set.mem_preimage,
-      finAdeleEval_apply]
-  rw [h]
-  exact (isOpen_integralFiniteAdeles _ _).inter ((finite_setOf_natGenerator_dvd N).isOpen_biInter
-    fun v _ => (isOpen_setOf_valued_le v _ (natCast_adicCompletion_ne_zero v (NeZero.ne N))).preimage
-      ((continuous_finAdeleEval (𝓞 ℚ) ℚ v).sub continuous_const))
-
-theorem continuous_archCoord : Continuous (archCoord : (𝔸ℚ)ˣ → ℝ) := by
-  unfold archCoord
-  exact (InfinitePlace.Completion.isometryEquivRealOfIsReal Rat.isReal_infinitePlace).continuous.comp
-    ((continuous_archEval ℚ Rat.infinitePlace).comp
-      ((continuous_adeleArch (𝓞 ℚ) ℚ).comp Units.continuous_val))
-
 def congrNhd (N : ℕ) : Set (𝔸ℚ)ˣ :=
   {x | (x : 𝔸ℚ).2 ∈ finCongr N ∧ ((x⁻¹ : (𝔸ℚ)ˣ) : 𝔸ℚ).2 ∈ integralFiniteAdeles (𝓞 ℚ) ℚ ∧ 0 < archCoord x}
-
-theorem isOpen_congrNhd (N : ℕ) [NeZero N] : IsOpen (congrNhd N) := by
-  refine ((isOpen_finCongr N).preimage ((continuous_adeleFin (𝓞 ℚ) ℚ).comp Units.continuous_val)).inter
-    (((isOpen_integralFiniteAdeles (𝓞 ℚ) ℚ).preimage
-      ((continuous_adeleFin (𝓞 ℚ) ℚ).comp Units.continuous_coe_inv)).inter
-        (isOpen_lt continuous_const continuous_archCoord))
-
-theorem one_mem_congrNhd (N : ℕ) : (1 : (𝔸ℚ)ˣ) ∈ congrNhd N := by
-  refine ⟨⟨fun v => one_mem _, fun v _ => ?_⟩, fun v => ?_, by rw [archCoord_one]; exact one_pos⟩
-  · rw [show ((((1 : (𝔸ℚ)ˣ) : 𝔸ℚ).2) : 𝔸ℚf) v = 1 from rfl, sub_self, map_zero]
-    exact zero_le'
-  · rw [inv_one]
-    exact one_mem _
-
-theorem congrNhd_mem_nhds_one (N : ℕ) [NeZero N] : congrNhd N ∈ 𝓝 (1 : (𝔸ℚ)ˣ) :=
-  (isOpen_congrNhd N).mem_nhds (one_mem_congrNhd N)
 
 variable {N : ℕ} {x : (𝔸ℚ)ˣ}
 
@@ -80,10 +38,6 @@ theorem valued_snd_eq_one (hx : x ∈ congrNhd N) (v : HeightOneSpectrum (𝓞 �
 theorem ρ_eq_one (hx : x ∈ congrNhd N) : ρ x = 1 :=
   ρ_eq_of_isNormalizer ⟨fun v => by rw [valued_snd_eq_one hx v, map_one],
     by rw [Rat.cast_one, mul_one]; exact hx.2.2⟩
-
-theorem unitAt_eq (hx : x ∈ congrNhd N) (v : HeightOneSpectrum (𝓞 ℚ)) : unitAt v x = (x : 𝔸ℚ).2 v := by
-  unfold unitAt
-  rw [ρ_eq_one hx, map_one, inv_one, mul_one]
 
 theorem valued_natCast_eq_valued_pow (N : ℕ) [NeZero N] (p : ℕ) [hp : Fact p.Prime] :
     Valued.v (((N : ℕ) : ((primesEquiv (R := 𝓞 ℚ)).symm ⟨p, hp.out⟩).adicCompletion ℚ))
@@ -166,37 +120,6 @@ theorem mem_congrNhd_of_modulus {N : ℕ} [NeZero N] {u : (𝔸ℚ)ˣ} (hu : (u 
 section Thm
 
 variable [NeZero N] (χ : DirichletCharacter ℂ N)
-
-theorem congrNhd_subset_ker_dirichletIdeleChar :
-    congrNhd N ⊆ ((DirichletCharacter.dirichletIdeleChar χ).ker : Set (𝔸ℚ)ˣ) := fun _ hx =>
-  (DirichletCharacter.dirichletIdeleChar χ).mem_ker.mpr (DirichletCharacter.dirichletIdeleChar_eq_one_of_unitResidue_eq_one χ
-    (unitResidue_eq_one_of_mem_congrNhd hx))
-
-theorem ker_dirichletIdeleChar_mem_nhds_one : ((DirichletCharacter.dirichletIdeleChar χ).ker : Set (𝔸ℚ)ˣ) ∈ 𝓝 (1 : (𝔸ℚ)ˣ) :=
-  Filter.mem_of_superset (congrNhd_mem_nhds_one N) (congrNhd_subset_ker_dirichletIdeleChar χ)
-
-theorem isOpen_ker_dirichletIdeleChar : IsOpen ((DirichletCharacter.dirichletIdeleChar χ).ker : Set (𝔸ℚ)ˣ) :=
-  Subgroup.isOpen_of_mem_nhds _ (ker_dirichletIdeleChar_mem_nhds_one χ)
-
-theorem continuous_dirichletIdeleChar : Continuous (DirichletCharacter.dirichletIdeleChar χ) := by
-  refine continuous_of_continuousAt_one (DirichletCharacter.dirichletIdeleChar χ) ?_
-  rw [ContinuousAt, map_one]
-  intro s hs
-  refine Filter.mem_map.mpr (Filter.mem_of_superset (ker_dirichletIdeleChar_mem_nhds_one χ) fun x hx => ?_)
-  rw [Set.mem_preimage, (DirichletCharacter.dirichletIdeleChar χ).mem_ker.mp hx]
-  exact mem_of_mem_nhds hs
-
-theorem dirichletIdeleChar_pow_card_eq_one : (DirichletCharacter.dirichletIdeleChar χ) ^ Fintype.card (ZMod N)ˣ = 1 := by
-  ext x : 1
-  rw [MonoidHom.pow_apply, MonoidHom.one_apply, DirichletCharacter.dirichletIdeleChar, MonoidHom.inv_apply, inv_pow,
-    MonoidHom.comp_apply, ← map_pow, pow_card_eq_one, map_one, inv_one]
-
-theorem isOfFinOrder_dirichletIdeleChar : IsOfFinOrder (DirichletCharacter.dirichletIdeleChar χ) :=
-  isOfFinOrder_iff_pow_eq_one.mpr ⟨Fintype.card (ZMod N)ˣ, Fintype.card_pos, dirichletIdeleChar_pow_card_eq_one χ⟩
-
-theorem isFiniteOrderHeckeChar_dirichletIdeleChar_port :
-    HeckeCharacter.IsFiniteOrderHeckeChar ℚ (DirichletCharacter.dirichletIdeleChar χ) :=
-  ⟨fun q => DirichletCharacter.dirichletIdeleChar_principal χ q, continuous_dirichletIdeleChar χ, isOfFinOrder_dirichletIdeleChar χ⟩
 
 theorem admitsModulus_dirichletIdeleChar_port :
     HeckeCharacter.AdmitsModulus ℚ (DirichletCharacter.dirichletIdeleChar χ) (Ideal.span {((N : ℕ) : 𝓞 ℚ)}) := fun _ hu hv =>

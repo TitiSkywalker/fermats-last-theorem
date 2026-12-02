@@ -78,31 +78,6 @@ theorem exists_notMem_span_and_mul_eq
 
 end H6Local
 
-theorem H6Local.xiinf_specializes_bcMap
-    (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M)
-    [NeZero (M / p)]
-    (hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ)))
-    (𝔛 : XHDRModelAtP p M H hpM hj)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [CharP (IsLocalRing.ResidueField ↥A) p] [IsAlgClosed (IsLocalRing.ResidueField ↥A)]
-    (ρ : R p →+* ↥A) (hρ : A.subtype.comp ρ = algebraMap (R p) (AlgebraicClosure ℚ))
-    {O : Type} [CommRing O] (ρO : R p →+* O) (toκ : O →+* ResidueField ↥A)
-    (htoκ : toκ.comp ρO = (IsLocalRing.residue ↥A).comp ρ)
-    (y : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))
-    (hy : y ∉ Set.range (𝔛.comp A hA ρ hρ 1).base) :
-    𝔛.ξinf A hA ρ hρ ρO toκ htoκ ⤳ (bcMap (ΓM M H) hj ρO toκ htoκ).base y := by
-  obtain ⟨z, hz⟩ : y ∈ Set.range (𝔛.comp A hA ρ hρ 0).base := (𝔛.comp_jointly_surjective A hA ρ hρ _).resolve_right hy
-  haveI := 𝔛.efib_iso A hA ρ hρ
-  have hm' : (𝔛.efib A hA ρ hρ).base ((inv (𝔛.efib A hA ρ hρ)).base z) = z := by
-    show (inv (𝔛.efib A hA ρ hρ) ≫ 𝔛.efib A hA ρ hρ).base z = z
-    rw [IsIso.inv_hom_id]
-    rfl
-  have hgen : genericPoint (𝔛.Mfib A hA ρ hρ).C ⤳ (inv (𝔛.efib A hA ρ hρ)).base z := genericPoint_specializes _
-  have hmap := hgen.map (𝔛.efib A hA ρ hρ ≫ 𝔛.comp A hA ρ hρ 0 ≫ bcMap (ΓM M H) hj ρO toκ htoκ).base.hom.continuous
-  convert hmap using 1 <;> try rfl
-  show _ = (bcMap (ΓM M H) hj ρO toκ htoκ).base ((𝔛.comp A hA ρ hρ 0).base ((𝔛.efib A hA ρ hρ).base ((inv (𝔛.efib A hA ρ hρ)).base z)))
-  rw [hm', hz]
-
 theorem H6Local.xizero_specializes_bcMap
     (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M)
     [NeZero (M / p)]

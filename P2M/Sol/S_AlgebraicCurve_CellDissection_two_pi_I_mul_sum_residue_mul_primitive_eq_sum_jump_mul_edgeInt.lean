@@ -24,7 +24,6 @@ variable {F : Type*} [Field F] [Algebra ℂ F] [TopologicalSpace (Place ℂ F)]
 
 private def _root_.AlgebraicCurve.Cell.U (C : Cell F) : Set ℂ := C.ζ.target
 p2m_export "AlgebraicCurve.Cell" "U"
-theorem hU (C : Cell F) : IsOpen C.U := C.ζ.open_target
 private theorem _root_.AlgebraicCurve.Cell.hKU (C : Cell F) : C.R.K ⊆ C.U := C.hKt
 p2m_export "AlgebraicCurve.Cell" "hKU"
 private theorem _root_.AlgebraicCurve.Cell.hUt (C : Cell F) : C.U ⊆ C.ζ.target := fun _ h => h
@@ -116,11 +115,6 @@ end Place
 end PlaceAlgebra
 
 section Analysis
-
-theorem analyticAt_dslope {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) :
-    AnalyticAt ℂ (dslope f z₀) z₀ := by
-  obtain ⟨p, hp⟩ := hf
-  exact ⟨_, hp.has_fpower_series_dslope_fslope⟩
 
 end Analysis
 

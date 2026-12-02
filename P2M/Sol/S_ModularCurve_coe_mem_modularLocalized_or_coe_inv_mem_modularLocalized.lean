@@ -303,10 +303,6 @@ theorem ϖ_qExpand_jqModC (d : ℕ) [NeZero d] :
     ϖ A (qExpand A d (jqModC A)) = qExpand kk d (jqModC kk) := by
   rw [coeffMap_qExpand, coeffMap_jqModC]
 
-theorem qExpand_jqModC_ne_zero (K : Type*) [Field K] (d : ℕ) [NeZero d] :
-    qExpand K d (jqModC K) ≠ 0 := fun h =>
-  jqModC_ne_zero_of_nontrivial K (qExpand_injective (R := K) (N := d) (by rw [h, map_zero]))
-
 theorem exists_frac_form (f : FF) (hf : f ≠ 0) :
     ∃ c : L, c ≠ 0 ∧ ∃ x₀ y₀ : LaurentSeries A, ϖ A x₀ ≠ 0 ∧ ϖ A y₀ ≠ 0 ∧
       (f : LaurentSeries L) * ι A y₀ = algebraMap L (LaurentSeries L) c * ι A x₀ := by
@@ -498,12 +494,6 @@ theorem algebraMap_mem_gaussRing_iff (c : L) : algebraMap L FF c ∈ gaussRing A
     refine ⟨HahnSeries.C ⟨c, hc⟩, 1, by simp, ?_⟩
     rw [coe_algebraMap, ι_C, map_one, mul_one]
 
-theorem resHom_algebraMap (a : A) (h : algebraMap L FF a ∈ gaussRing A N) :
-    resHom A N ⟨algebraMap L FF a, h⟩ = algebraMap kk (LaurentSeries kk) (IsLocalRing.residue A a) := by
-  rw [resHom_eq A N (x := HahnSeries.C a) (y := 1) (by simp)
-    (by rw [map_one, mul_one]; change algebraMap L (LaurentSeries L) (a : L) = _; rw [ι_C]),
-    ϖ_C, map_one, div_one]
-
 theorem coe_smul' (c : L) (f : FF) :
     ((c • f : FF) : LaurentSeries L) = algebraMap L (LaurentSeries L) c * (f : LaurentSeries L) := by
   rw [IntermediateField.coe_smul, Algebra.smul_def]
@@ -595,41 +585,6 @@ theorem coe_jF : ((jF N : FF) : LaurentSeries L) = jqModC L := coeffMap_jqModC _
 theorem coe_jF' : ((jF N : FF) : LaurentSeries L) = ι A (jqModC A) := by
   rw [coe_jF, coeffMap_jqModC]
 
-def jbar (K : Type*) [Field K] : modularFunctionFieldFullC K N := ⟨jqModC K, jqModC_mem_full K N⟩
-
-theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ modularFunctionFieldFullC kk N) :
-    ∃ f : gaussRing A N, resHom A N f = z := by
-  let S : Subfield (LaurentSeries kk) :=
-    { carrier := Set.range (resHom A N)
-      mul_mem' := by rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩; exact ⟨f * g, map_mul _ _ _⟩
-      one_mem' := ⟨1, map_one _⟩
-      add_mem' := by rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩; exact ⟨f + g, map_add _ _ _⟩
-      zero_mem' := ⟨0, map_zero _⟩
-      neg_mem' := by rintro _ ⟨f, rfl⟩; exact ⟨-f, map_neg _ _⟩
-      inv_mem' := by
-        rintro _ ⟨f, rfl⟩
-        by_cases h0 : resHom A N f = 0
-        · exact ⟨0, by rw [h0, inv_zero, map_zero]⟩
-        · have hu : IsUnit f := by
-            by_contra hu
-            exact h0 ((resHom_eq_zero_iff A N f).mpr
-              ((IsLocalRing.mem_maximalIdeal _).mpr (mem_nonunits_iff.mpr hu)))
-          obtain ⟨u, rfl⟩ := hu
-          refine ⟨↑u⁻¹, ?_⟩
-          exact (inv_eq_of_mul_eq_one_left (by rw [← map_mul, Units.inv_mul, map_one])).symm }
-  have hle : Subfield.closure (Set.range (algebraMap kk (LaurentSeries kk)) ∪ divisorExpansionsC kk N)
-      ≤ S := by
-    rw [Subfield.closure_le]
-    rintro z (⟨t, rfl⟩ | ⟨d, hd, hdN, rfl⟩)
-    · obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective t
-      exact ⟨⟨_, (algebraMap_mem_gaussRing_iff A N (a : L)).mpr a.2⟩, resHom_algebraMap A N a _⟩
-    · have hmem : ι A (qExpand A d (jqModC A)) ∈ FF := by
-        rw [ι_qExpand_jqModC, ← coeffEmb_qExpand_jq]
-        exact coeffEmb_mem_laurentBaseChange L (jqd_mem_full N hdN)
-      exact ⟨_, (resHom_ι A N hmem).trans (ϖ_qExpand_jqModC A d)⟩
-  obtain ⟨f, hf⟩ := hle (show z ∈ Subfield.closure _ from hz)
-  exact ⟨f, hf⟩
-
 end PolyJ
 
 section Assembly
@@ -640,38 +595,6 @@ local notation "FF" => laurentBaseChange L (modularFunctionFieldFull N)
 local notation "kk" => IsLocalRing.ResidueField A
 local notation "Fb" => modularFunctionFieldFullC (IsLocalRing.ResidueField A) N
 
-theorem dedekindPsi_pos : 0 < dedekindPsi N := by
-  have h1 : (1 : ℕ) ∈ N.divisors.filter Squarefree := by
-    simp [Nat.mem_divisors, NeZero.ne N]
-  calc 0 < N / 1 := by simpa using Nat.pos_of_ne_zero (NeZero.ne N)
-    _ ≤ dedekindPsi N := Finset.single_le_sum (f := fun d => N / d) (fun _ _ => Nat.zero_le _) h1
-
-def resF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) :
-    gaussRing A N →+* Fb :=
-  (resHom A N).codRestrict (modularFunctionFieldFullC kk N) hmem
-
-theorem coe_resF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) (f : gaussRing A N) : ((resF A N hmem f : Fb) : LaurentSeries kk) = resHom A N f := rfl
-
-theorem resF_ne_zero_iff (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) (f : gaussRing A N) : resF A N hmem f ≠ 0 ↔ resHom A N f ≠ 0 := by
-  rw [Ne, Ne, ← coe_resF A N hmem f, ZeroMemClass.coe_eq_zero]
-
-theorem resF_surjective (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) : Function.Surjective (resF A N hmem) := fun z => by
-  obtain ⟨f, hf⟩ := exists_resHom_eq A N z.2
-  exact ⟨f, Subtype.ext hf⟩
-
-theorem ker_resF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) : RingHom.ker (resF A N hmem) = IsLocalRing.maximalIdeal (gaussRing A N) := by
-  ext f
-  rw [RingHom.mem_ker, ← resHom_eq_zero_iff, ← coe_resF A N hmem f, ZeroMemClass.coe_eq_zero]
-
-theorem resF_algebraMap (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) (a : A) (h : algebraMap L FF a ∈ gaussRing A N) :
-    resF A N hmem ⟨algebraMap L FF a, h⟩ = algebraMap kk Fb (IsLocalRing.residue A a) :=
-  Subtype.ext (resHom_algebraMap A N a h)
-
-theorem exists_smul_mem_resF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) (f : FF) (hf : f ≠ 0) :
-    ∃ c : L, ∃ h : c • f ∈ gaussRing A N, resF A N hmem ⟨c • f, h⟩ ≠ 0 := by
-  obtain ⟨c, h, hne⟩ := exists_smul_mem_gaussRing A N f hf
-  exact ⟨c, h, (resF_ne_zero_iff A N hmem _).mpr hne⟩
-
 theorem jF_mem_gaussRing : (jF N : FF) ∈ gaussRing A N :=
   (mem_gaussRing_iff A N _).mpr ⟨jqModC A, 1, by rw [map_one]; exact one_ne_zero,
     by rw [map_one, mul_one, coe_jF']⟩
@@ -680,13 +603,6 @@ theorem resHom_jF : resHom A N ⟨jF N, jF_mem_gaussRing A N⟩ = jqModC kk := b
   rw [resHom_eq A N (f := ⟨jF N, jF_mem_gaussRing A N⟩) (x := jqModC A) (y := 1)
     (by rw [map_one]; exact one_ne_zero) (by rw [map_one, mul_one]; exact coe_jF' A N),
     map_one, div_one, coeffMap_jqModC]
-
-theorem resF_jF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) : resF A N hmem ⟨jF N, jF_mem_gaussRing A N⟩ = jbar N kk :=
-  Subtype.ext (resHom_jF A N)
-
-theorem transcendental_jbar (K : Type*) [Field K] : Transcendental K (jbar N K : modularFunctionFieldFullC K N) :=
-  fun h => transcendental_jqModC K
-    ((isAlgebraic_algHom_iff (modularFunctionFieldFullC K N).val Subtype.val_injective).mpr h)
 
 theorem finrank_adjoin_transport {E E' : IntermediateField L (LaurentSeries L)} (h : E = E')
     {x : LaurentSeries L} (hx : x ∈ E) (hx' : x ∈ E') :
@@ -715,66 +631,6 @@ theorem isUnit_of_resHom_ne_zero {f : gaussRing A N} (h0 : resHom A N f ≠ 0) :
   exact h0 ((resHom_eq_zero_iff A N f).mpr
     ((IsLocalRing.mem_maximalIdeal _).mpr (mem_nonunits_iff.mpr hu)))
 
-theorem resHom_ne_zero_of_isUnit {f : gaussRing A N} (hu : IsUnit f) : resHom A N f ≠ 0 := by
-  intro h0
-  exact (mem_nonunits_iff.mp ((IsLocalRing.mem_maximalIdeal _).mp
-    ((resHom_eq_zero_iff A N f).mp h0))) hu
-
-def resField : IntermediateField kk (LaurentSeries kk) where
-  carrier := Set.range (resHom A N)
-  mul_mem' := by rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩; exact ⟨f * g, map_mul _ _ _⟩
-  one_mem' := ⟨1, map_one _⟩
-  add_mem' := by rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩; exact ⟨f + g, map_add _ _ _⟩
-  zero_mem' := ⟨0, map_zero _⟩
-  algebraMap_mem' t := by
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective t
-    exact ⟨⟨_, (algebraMap_mem_gaussRing_iff A N (a : L)).mpr a.2⟩, resHom_algebraMap A N a _⟩
-  inv_mem' := by
-    rintro _ ⟨f, rfl⟩
-    by_cases h0 : resHom A N f = 0
-    · exact ⟨0, by rw [h0, inv_zero, map_zero]⟩
-    · obtain ⟨u, rfl⟩ := isUnit_of_resHom_ne_zero A N h0
-      refine ⟨↑u⁻¹, ?_⟩
-      exact (inv_eq_of_mul_eq_one_left (by rw [← map_mul, Units.inv_mul, map_one])).symm
-
-theorem mem_resField_iff {z : LaurentSeries kk} : z ∈ resField A N ↔ ∃ f, resHom A N f = z :=
-  Iff.rfl
-
-def resR : gaussRing A N →+* resField A N where
-  toFun f := ⟨resHom A N f, f, rfl⟩
-  map_one' := Subtype.ext (map_one _)
-  map_mul' f g := Subtype.ext (map_mul _ _ _)
-  map_zero' := Subtype.ext (map_zero _)
-  map_add' f g := Subtype.ext (map_add _ _ _)
-
-theorem coe_resR (f : gaussRing A N) : ((resR A N f : resField A N) : LaurentSeries kk) = resHom A N f :=
-  rfl
-
-theorem resR_surjective : Function.Surjective (resR A N) := by
-  rintro ⟨_, f, rfl⟩; exact ⟨f, rfl⟩
-
-theorem resR_eq_zero_iff (f : gaussRing A N) : resR A N f = 0 ↔ resHom A N f = 0 := by
-  rw [← coe_resR A N f, ZeroMemClass.coe_eq_zero]
-
-theorem ker_resR : RingHom.ker (resR A N) = IsLocalRing.maximalIdeal (gaussRing A N) := by
-  ext f
-  rw [RingHom.mem_ker, resR_eq_zero_iff, resHom_eq_zero_iff]
-
-theorem resR_algebraMap (a : A) (h : algebraMap L FF a ∈ gaussRing A N) :
-    resR A N ⟨algebraMap L FF a, h⟩ = algebraMap kk (resField A N) (IsLocalRing.residue A a) :=
-  Subtype.ext (resHom_algebraMap A N a h)
-
-def Rgauss : RegularProlongation A FF (resField A N) where
-  integers := gaussRing A N
-  residue := resR A N
-  algebraMap_mem_iff := algebraMap_mem_gaussRing_iff A N
-  residue_surjective := resR_surjective A N
-  ker_residue := ker_resR A N
-  residue_algebraMap a := resR_algebraMap A N a _
-  exists_smul_mem f hf := by
-    obtain ⟨c, h, hne⟩ := exists_smul_mem_gaussRing A N f hf
-    exact ⟨c, h, fun h0 => hne ((resR_eq_zero_iff A N _).mp h0)⟩
-
 def gaussComap (σ : FF ≃ₐ[L] FF) : ValuationSubring FF := (gaussRing A N).comap (σ : FF →+* FF)
 
 theorem mem_gaussComap (σ : FF ≃ₐ[L] FF) {x : FF} : x ∈ gaussComap A N σ ↔ σ x ∈ gaussRing A N := Iff.rfl
@@ -787,57 +643,6 @@ def sigmaRes (σ : FF ≃ₐ[L] FF) : gaussComap A N σ →+* gaussRing A N wher
   map_add' x y := Subtype.ext (map_add σ _ _)
 
 theorem coe_sigmaRes (σ : FF ≃ₐ[L] FF) (x : gaussComap A N σ) : ((sigmaRes A N σ x : gaussRing A N) : FF) = σ x := rfl
-
-theorem isUnit_sigmaRes_iff (σ : FF ≃ₐ[L] FF) (x : gaussComap A N σ) : IsUnit (sigmaRes A N σ x) ↔ IsUnit x := by
-  constructor
-  · rintro ⟨u, hu⟩
-    have hv : σ.symm ((↑u⁻¹ : gaussRing A N) : FF) ∈ gaussComap A N σ := by
-      rw [mem_gaussComap, AlgEquiv.apply_symm_apply]; exact (↑u⁻¹ : gaussRing A N).2
-    refine ⟨⟨x, ⟨_, hv⟩, Subtype.ext ?_, Subtype.ext ?_⟩, rfl⟩
-    · apply σ.injective
-      show σ ((x : FF) * σ.symm ((↑u⁻¹ : gaussRing A N) : FF)) = σ 1
-      rw [map_mul, AlgEquiv.apply_symm_apply, map_one]
-      have := congrArg (fun w : gaussRing A N => (w : FF)) u.mul_inv
-      simpa [hu, coe_sigmaRes] using this
-    · apply σ.injective
-      show σ (σ.symm ((↑u⁻¹ : gaussRing A N) : FF) * (x : FF)) = σ 1
-      rw [map_mul, AlgEquiv.apply_symm_apply, map_one]
-      have := congrArg (fun w : gaussRing A N => (w : FF)) u.inv_mul
-      simpa [hu, coe_sigmaRes] using this
-  · intro hx
-    exact hx.map (sigmaRes A N σ)
-
-def Rsigma (σ : FF ≃ₐ[L] FF) : RegularProlongation A FF (resField A N) where
-  integers := gaussComap A N σ
-  residue := (resR A N).comp (sigmaRes A N σ)
-  algebraMap_mem_iff x := by
-    rw [mem_gaussComap, AlgEquiv.commutes]; exact algebraMap_mem_gaussRing_iff A N x
-  residue_surjective := by
-    intro z
-    obtain ⟨f, rfl⟩ := resR_surjective A N z
-    have hmem : σ.symm (f : FF) ∈ gaussComap A N σ := by
-      rw [mem_gaussComap, AlgEquiv.apply_symm_apply]; exact f.2
-    refine ⟨⟨σ.symm (f : FF), hmem⟩, ?_⟩
-    rw [RingHom.comp_apply]
-    congr 1
-    exact Subtype.ext (σ.apply_symm_apply (f : FF))
-  ker_residue := by
-    ext x
-    rw [RingHom.mem_ker, RingHom.comp_apply, resR_eq_zero_iff, resHom_eq_zero_iff,
-      IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-      mem_nonunits_iff, isUnit_sigmaRes_iff]
-  residue_algebraMap a := by
-    rw [RingHom.comp_apply]
-    convert resR_algebraMap A N a ((algebraMap_mem_gaussRing_iff A N a).mpr a.2) using 2
-    exact Subtype.ext (σ.commutes a)
-  exists_smul_mem f hf := by
-    obtain ⟨c, h, hne⟩ := exists_smul_mem_gaussRing A N (σ f) ((map_ne_zero σ).mpr hf)
-    have hσ : σ (c • f) = c • σ f := map_smul σ c f
-    have hmem : c • f ∈ gaussComap A N σ := by rw [mem_gaussComap, hσ]; exact h
-    refine ⟨c, hmem, fun h0 => hne ?_⟩
-    rw [RingHom.comp_apply, resR_eq_zero_iff] at h0
-    have : sigmaRes A N σ ⟨c • f, hmem⟩ = ⟨c • σ f, h⟩ := Subtype.ext hσ
-    rwa [this] at h0
 
 end ResField
 
@@ -936,159 +741,6 @@ theorem jNF_mem_gaussRing : (jNF A N : FF) ∈ gaussRing A N := ι_mem_gaussRing
 
 theorem resHom_jNF : resHom A N ⟨jNF A N, jNF_mem_gaussRing A N⟩ = qExpand kk N (jqModC kk) :=
   (resHom_ι A N _).trans (ϖ_qExpand_jqModC A N)
-
-def twoR (σ : FF ≃ₐ[L] FF) : Bool → RegularProlongation A FF (resField A N)
-  | true => Rgauss A N
-  | false => Rsigma A N σ
-
-theorem twoR_integers_true (σ : FF ≃ₐ[L] FF) : (twoR A N σ true).integers = gaussRing A N := rfl
-theorem twoR_integers_false (σ : FF ≃ₐ[L] FF) : (twoR A N σ false).integers = gaussComap A N σ := rfl
-
-theorem twoR_injective (σ : FF ≃ₐ[L] FF) (hσO : gaussComap A N σ ≠ gaussRing A N) :
-    Function.Injective fun b : Bool => (twoR A N σ b).integers := by
-  intro b b' h
-  cases b <;> cases b'
-  · rfl
-  · exact absurd h hσO
-  · exact absurd h.symm hσO
-  · rfl
-
-theorem jF_mem_twoR (σ : FF ≃ₐ[L] FF) (hσj : σ (jF N) = jNF A N) : ∀ b, (jF N : FF) ∈ (twoR A N σ b).integers
-  | true => jF_mem_gaussRing A N
-  | false => by
-      show σ (jF N) ∈ gaussRing A N
-      rw [hσj]; exact jNF_mem_gaussRing A N
-
-theorem coe_residue_twoR_true (σ : FF ≃ₐ[L] FF) (h : (jF N : FF) ∈ (twoR A N σ true).integers) :
-    (((twoR A N σ true).residue ⟨jF N, h⟩ : resField A N) : LaurentSeries kk) = jqModC kk :=
-  resHom_jF A N
-
-theorem coe_residue_twoR_false (σ : FF ≃ₐ[L] FF) (hσj : σ (jF N) = jNF A N) (h : (jF N : FF) ∈ (twoR A N σ false).integers) :
-    (((twoR A N σ false).residue ⟨jF N, h⟩ : resField A N) : LaurentSeries kk) = qExpand kk N (jqModC kk) := by
-  show resHom A N (sigmaRes A N σ ⟨jF N, h⟩) = _
-  have : sigmaRes A N σ ⟨jF N, h⟩ = ⟨jNF A N, jNF_mem_gaussRing A N⟩ := Subtype.ext hσj
-  rw [this, resHom_jNF]
-
-theorem transcendental_of_coe {x : resField A N}
-    (hx : Transcendental kk ((x : resField A N) : LaurentSeries kk)) : Transcendental kk x :=
-  fun h => hx (h.algHom (resField A N).val)
-
-theorem transcendental_qExpand_jqModC : Transcendental kk (qExpand kk N (jqModC kk)) := fun h =>
-  ModularCurve.transcendental_jqModC kk
-    ((isAlgebraic_algHom_iff (qExpandAlgHomC kk N) (qExpand_injective (R := kk) (N := N))).mp h)
-
-def preIF (E : IntermediateField kk (LaurentSeries kk)) : IntermediateField kk (resField A N) where
-  toSubalgebra := E.toSubalgebra.comap (resField A N).val
-  inv_mem' x hx := by
-    have hx' : (resField A N).val x ∈ E := hx
-    have h : (resField A N).val x⁻¹ ∈ E := by rw [map_inv₀]; exact E.inv_mem hx'
-    exact h
-
-theorem mem_preIF {E : IntermediateField kk (LaurentSeries kk)} {x : resField A N} :
-    x ∈ preIF A N E ↔ ((x : resField A N) : LaurentSeries kk) ∈ E := Iff.rfl
-
-theorem linearIndependent_pow_jres (jres jNres : resField A N)
-    (hj : (jres : LaurentSeries kk) = jqModC kk) (hjN : (jNres : LaurentSeries kk) = qExpand kk N (jqModC kk)) :
-    LinearIndependent (IntermediateField.adjoin kk ({jNres} : Set (resField A N)))
-      (fun i : Fin N => jres ^ (i : ℕ)) := by
-  rw [Fintype.linearIndependent_iff]
-  intro g hg i
-
-  have hS : ∀ i, (((g i : resField A N) : LaurentSeries kk)) ∈ Set.range (qExpand kk N) := by
-    intro i
-    have hle : IntermediateField.adjoin kk ({jNres} : Set (resField A N))
-        ≤ preIF A N (qExpandAlgHomC kk N).fieldRange := by
-      rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
-      show jNres ∈ preIF A N (qExpandAlgHomC kk N).fieldRange
-      rw [mem_preIF, hjN]
-      exact ⟨jqModC kk, rfl⟩
-    obtain ⟨y, hy⟩ := (mem_preIF A N).mp (hle (g i).2)
-    exact ⟨y, hy⟩
-  have hrel : ∑ i, ((g i : resField A N) : LaurentSeries kk) * jqModC kk ^ (i : ℕ) = 0 := by
-    have h1 := congrArg (resField A N).val hg
-    rw [map_sum, map_zero] at h1
-    rw [← h1]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [IntermediateField.smul_def, smul_eq_mul, map_mul, map_pow, ← hj]
-    rfl
-  have h0 := eq_zero_of_sum_mul_pow_jqModC_eq_zero kk N _ hS hrel i
-  exact Subtype.ext (Subtype.ext h0)
-
-theorem mem_adjoin_of_count (jres jNres : resField A N)
-    (hj : (jres : LaurentSeries kk) = jqModC kk)
-    (hjN : (jNres : LaurentSeries kk) = qExpand kk N (jqModC kk))
-    (hfinT : FiniteDimensional (IntermediateField.adjoin kk ({jres} : Set (resField A N))) (resField A N))
-    (hfinF : FiniteDimensional (IntermediateField.adjoin kk ({jNres} : Set (resField A N))) (resField A N))
-    (hsum : Module.finrank (IntermediateField.adjoin kk ({jres} : Set (resField A N))) (resField A N)
-      + Module.finrank (IntermediateField.adjoin kk ({jNres} : Set (resField A N))) (resField A N) ≤ N + 1)
-    (y : resField A N) : y ∈ IntermediateField.adjoin kk ({jres} : Set (resField A N)) := by
-  haveI := hfinT
-  haveI := hfinF
-
-  have hlow : N ≤ Module.finrank (IntermediateField.adjoin kk ({jNres} : Set (resField A N))) (resField A N) := by
-    have := (linearIndependent_pow_jres A N jres jNres hj hjN).fintype_card_le_finrank
-    rwa [Fintype.card_fin] at this
-
-  have hle1 : Module.finrank (IntermediateField.adjoin kk ({jres} : Set (resField A N))) (resField A N) ≤ 1 := by
-    omega
-  obtain ⟨v, hv⟩ := finrank_le_one_iff.mp hle1
-  obtain ⟨c₁, hc₁⟩ := hv 1
-  obtain ⟨c, hc⟩ := hv y
-  have hc₁0 : c₁ ≠ 0 := by
-    rintro rfl
-    rw [zero_smul] at hc₁
-    exact one_ne_zero hc₁.symm
-  have hvE : v = ((c₁⁻¹ : IntermediateField.adjoin kk ({jres} : Set (resField A N))) : resField A N) := by
-    have h2 : (c₁⁻¹ * c₁) • v = c₁⁻¹ • (1 : resField A N) := by rw [mul_smul, hc₁]
-    rwa [inv_mul_cancel₀ hc₁0, one_smul, IntermediateField.smul_def, smul_eq_mul, mul_one] at h2
-  rw [← hc, hvE, IntermediateField.smul_def, smul_eq_mul]
-  exact mul_mem c.2 (c₁⁻¹).2
-
-theorem resHom_mem_fullC_of_sigma (σ : FF ≃ₐ[L] FF) (hσO : gaussComap A N σ ≠ gaussRing A N)
-    (hN : (N : L) ≠ 0) (hp : N.Prime) (hσj : σ (jF N) = jNF A N)
-    (f : gaussRing A N) : resHom A N f ∈ modularFunctionFieldFullC kk N := by
-
-  haveI : FiniteDimensional (IntermediateField.adjoin L ({(jF N : FF)} : Set FF)) FF :=
-    Module.finite_of_finrank_pos (by rw [finrank_adjoin_jF N hN]; exact dedekindPsi_pos N)
-  have hf := jF_mem_twoR A N σ hσj
-  have htr : ∀ b, Transcendental kk ((twoR A N σ b).residue ⟨jF N, hf b⟩) := by
-    intro b; cases b
-    · exact transcendental_of_coe A N (by rw [coe_residue_twoR_false A N σ hσj]; exact transcendental_qExpand_jqModC A N)
-    · exact transcendental_of_coe A N (by rw [coe_residue_twoR_true A N σ]; exact ModularCurve.transcendental_jqModC kk)
-  obtain ⟨hfin, hsum⟩ := AlgebraicCurve.RegularProlongation.sum_finrank_adjoin_residue_le A
-    (fun _ : Bool => resField A N) (twoR A N σ) (twoR_injective A N σ hσO) (jF N : FF) hf htr
-  rw [Fintype.sum_bool, finrank_adjoin_jF N hN, dedekindPsi_prime hp] at hsum
-  have hj : (((twoR A N σ true).residue ⟨jF N, hf true⟩ : resField A N) : LaurentSeries kk) = jqModC kk :=
-    coe_residue_twoR_true A N σ (hf true)
-  have hjN : (((twoR A N σ false).residue ⟨jF N, hf false⟩ : resField A N) : LaurentSeries kk)
-      = qExpand kk N (jqModC kk) := coe_residue_twoR_false A N σ hσj (hf false)
-  have htop := mem_adjoin_of_count A N _ _ hj hjN (hfin true) (hfin false) hsum
-
-  have hle : IntermediateField.adjoin kk ({(twoR A N σ true).residue ⟨jF N, hf true⟩} : Set (resField A N))
-      ≤ preIF A N (modularFunctionFieldFullC kk N) := by
-    rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
-    show (twoR A N σ true).residue ⟨jF N, hf true⟩ ∈ preIF A N (modularFunctionFieldFullC kk N)
-    rw [mem_preIF, hj]
-    exact jqModC_mem_full kk N
-  exact (mem_preIF A N).mp (hle (htop (resR A N f)))
-
-theorem exists_regularProlongation_of_sigma (σ : FF ≃ₐ[L] FF) (hσO : gaussComap A N σ ≠ gaussRing A N)
-    (hN : (N : L) ≠ 0) (hp : N.Prime) (hσj : σ (jF N) = jNF A N) :
-    ∃ R : AlgebraicCurve.RegularProlongation A FF (modularFunctionFieldFullC kk N),
-      R.integers = gaussRing A N ∧
-      ∀ (y : LaurentSeries A) (hy : coeffMap A.subtype y ∈ FF),
-        ∃ hint : (⟨coeffMap A.subtype y, hy⟩ : FF) ∈ R.integers,
-          ((R.residue ⟨_, hint⟩ : modularFunctionFieldFullC kk N) : LaurentSeries kk) =
-            coeffMap (IsLocalRing.residue A) y := by
-  have hmem := resHom_mem_fullC_of_sigma A N σ hσO hN hp hσj
-  refine ⟨{ integers := gaussRing A N
-            residue := resF A N hmem
-            algebraMap_mem_iff := algebraMap_mem_gaussRing_iff A N
-            residue_surjective := resF_surjective A N hmem
-            ker_residue := ker_resF A N hmem
-            residue_algebraMap := fun a => resF_algebraMap A N hmem a _
-            exists_smul_mem := exists_smul_mem_resF A N hmem }, rfl, fun y hy => ?_⟩
-  exact ⟨ι_mem_gaussRing A N hy, by rw [coe_resF]; exact resHom_ι A N hy⟩
 
 end Count
 
@@ -1219,23 +871,6 @@ variable {L : Type*} [Field L] [Algebra ℚ L] (A : ValuationSubring L) (N : ℕ
 
 local notation "FF" => laurentBaseChange L (modularFunctionFieldFull N)
 local notation "kk" => IsLocalRing.ResidueField A
-
-def Rfull (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) :
-    RegularProlongation A FF (modularFunctionFieldFullC kk N) where
-  integers := gaussRing A N
-  residue := resF A N hmem
-  algebraMap_mem_iff := algebraMap_mem_gaussRing_iff A N
-  residue_surjective := resF_surjective A N hmem
-  ker_residue := ker_resF A N hmem
-  residue_algebraMap a := resF_algebraMap A N hmem a _
-  exists_smul_mem := exists_smul_mem_resF A N hmem
-
-theorem Rfull_integers (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) :
-    (Rfull A N hmem).integers = gaussRing A N := rfl
-
-theorem coe_Rfull_residue (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N)
-    (f : gaussRing A N) :
-    (((Rfull A N hmem).residue f : modularFunctionFieldFullC kk N) : LaurentSeries kk) = resHom A N f := rfl
 
 end Rfull
 p2m_reactivate "P2MW.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized.Ws25.GaussE.AlgebraicCurve.RegularProlongation"
@@ -1585,10 +1220,6 @@ theorem frickeInvolutionBar_coe_τG :
     rw [← hσj]; exact frickeInvolutionBar_frickeInvolutionBar N _
   rw [coe_τG, coe_dG, map_sub, map_pow, hσj, hσjN]
 
-theorem frickeInvolutionBar_coe_dG :
-    frickeInvolutionBar N ((dG A N : gaussRing A N) : FF) = ((τG A N : gaussRing A N) : FF) := by
-  rw [← frickeInvolutionBar_coe_τG A N, frickeInvolutionBar_frickeInvolutionBar]
-
 theorem coe_τG_mem_nonunits_gaussComap [Fact N.Prime] [CharP kk N] :
     ((τG A N : gaussRing A N) : FF) ∈ (gaussComap A N (frickeInvolutionBar N)).nonunits := by
   rw [show gaussComap A N (frickeInvolutionBar N)
@@ -1606,15 +1237,6 @@ theorem coe_τG_not_mem_nonunits [Fact N.Prime] [CharP kk N] (hp : N.Prime) :
   exact (IsLocalRing.mem_maximalIdeal _).mp hmax'
     (isUnit_of_resHom_ne_zero A N (resHom_τG_ne_zero A N hp))
 
-theorem gaussComap_frickeInvolutionBar_ne (hp : N.Prime) (hA : A.LiesOverPrime N) :
-    gaussComap A N (frickeInvolutionBar N) ≠ gaussRing A N := by
-  haveI : Fact N.Prime := ⟨hp⟩
-  haveI : CharP kk N := charP_residueField_of_liesOverPrime A hp hA
-  intro heq
-  have h := coe_τG_mem_nonunits_gaussComap A N
-  rw [heq] at h
-  exact coe_τG_not_mem_nonunits A N hp h
-
 end Fricke
 p2m_reactivate "P2MW.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized.Ws25.GaussE.AlgebraicCurve.RegularProlongation"
 
@@ -1626,86 +1248,6 @@ local notation "FF" => laurentBaseChange L (modularFunctionFieldFull N)
 local notation "kk" => IsLocalRing.ResidueField A
 
 open ModularCurve.CharPReduction
-
-theorem coeffRed_eq_ϖ (x : integralCoeffs A.toSubring) (y : LaurentSeries A)
-    (hxy : (x : LaurentSeries L) = ι A y) :
-    coeffRed A.toSubring (IsLocalRing.residue A) x = ϖ A y := by
-  ext n
-  rw [coeffRed_coeff]
-  have hc : (x : LaurentSeries L).coeff n = ((y.coeff n : A) : L) := by
-    rw [hxy]; exact coeffMap_coeff _ _ _
-  have hsub : (⟨(x : LaurentSeries L).coeff n, x.2 n⟩ : A.toSubring) = y.coeff n := Subtype.ext hc
-  rw [hsub]
-  exact (coeffMap_coeff _ _ _).symm
-
-theorem isInt_of_mem_modularLocalized {f : LaurentSeries L}
-    (hf : f ∈ modularLocalized N A.toSubring (IsLocalRing.residue A)) : IsInt A f := by
-  obtain ⟨r, s, hs, hfs⟩ := (mem_localizedAtKer _ _ _ _).mp hf
-  obtain ⟨r₀, hr₀⟩ := exists_coeffMap_subtype_eq A (r : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring r.2 n)
-  obtain ⟨s₀, hs₀⟩ := exists_coeffMap_subtype_eq A (s : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring s.2 n)
-  refine ⟨r₀, s₀, fun h0 => (notMem_redKer_iff _ _ _ _).mp hs ?_, ?_⟩
-  · rw [redRes_apply, coeffRed_eq_ϖ A _ s₀ hs₀.symm, h0]
-  · show f * ι A s₀ = ι A r₀
-    rw [show ι A s₀ = s from hs₀, show ι A r₀ = r from hr₀]
-    exact hfs
-
-theorem mem_gaussRing_of_mem_modularLocalized {f : LaurentSeries L}
-    (hf : f ∈ modularLocalized N A.toSubring (IsLocalRing.residue A)) (hF : f ∈ FF) :
-    (⟨f, hF⟩ : FF) ∈ gaussRing A N :=
-  isInt_of_mem_modularLocalized A N hf
-
-theorem resHom_eq_modularRedLocHom {f : LaurentSeries L}
-    (hO : f ∈ modularLocalized N A.toSubring (IsLocalRing.residue A)) (hF : f ∈ FF)
-    (hG : (⟨f, hF⟩ : FF) ∈ gaussRing A N) :
-    resHom A N ⟨⟨f, hF⟩, hG⟩
-      = modularRedLocHom N A.toSubring (IsLocalRing.residue A) ⟨f, hO⟩ := by
-  obtain ⟨r, s, hs, hfs⟩ := (mem_localizedAtKer _ _ _ _).mp hO
-  obtain ⟨r₀, hr₀⟩ := exists_coeffMap_subtype_eq A (r : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring r.2 n)
-  obtain ⟨s₀, hs₀⟩ := exists_coeffMap_subtype_eq A (s : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring s.2 n)
-  have hϖs : ϖ A s₀ ≠ 0 := fun h0 => (notMem_redKer_iff _ _ _ _).mp hs
-    (by rw [redRes_apply, coeffRed_eq_ϖ A _ s₀ hs₀.symm, h0])
-  have hwit : (((⟨⟨f, hF⟩, hG⟩ : gaussRing A N) : FF) : LaurentSeries L) * ι A s₀ = ι A r₀ := by
-    show f * ι A s₀ = ι A r₀
-    rw [show ι A s₀ = s from hs₀, show ι A r₀ = r from hr₀]
-    exact hfs
-  rw [resHom_eq A N hϖs hwit]
-  have hspec := redLoc_spec (A := A.toSubring) (red := IsLocalRing.residue A)
-    (R := modularRing N A.toSubring) (hR := modularRing_le_integralCoeffs N A.toSubring)
-    ⟨f, hO⟩ (r := r) (s := s) hfs
-  rw [redRes_apply, redRes_apply, coeffRed_eq_ϖ A _ s₀ hs₀.symm,
-    coeffRed_eq_ϖ A _ r₀ hr₀.symm] at hspec
-  rw [show modularRedLocHom N A.toSubring (IsLocalRing.residue A) ⟨f, hO⟩ = redLoc ⟨f, hO⟩ from rfl,
-    div_eq_iff hϖs]
-  exact hspec.symm
-
-theorem modularLocalized_le_laurentBaseChange {f : LaurentSeries L}
-    (hf : f ∈ modularLocalized N A.toSubring (IsLocalRing.residue A)) : f ∈ FF := by
-  have hR : ∀ g : LaurentSeries L, g ∈ modularRing N A.toSubring → g ∈ FF := by
-    intro g hg
-    refine Subring.closure_induction (fun x hx => ?_) (zero_mem _) (one_mem _)
-      (fun _ _ _ _ hx hy => add_mem hx hy) (fun _ _ hx => neg_mem hx)
-      (fun _ _ _ _ hx hy => mul_mem hx hy) hg
-    rcases hx with ⟨a, rfl⟩ | rfl | rfl
-    · exact (laurentBaseChange L (modularFunctionFieldFull N)).algebraMap_mem (a : L)
-    · rw [← coe_jF (L := L) N]; exact (jF N).2
-    · rw [show jqNModC L N = ((jNF A N : FF) : LaurentSeries L) from (coe_jNF A N).symm]
-      exact (jNF A N).2
-  obtain ⟨r, s, hs, hfs⟩ := (mem_localizedAtKer _ _ _ _).mp hf
-  have hs0 : (s : LaurentSeries L) ≠ 0 := by
-    intro h0
-    apply (notMem_redKer_iff _ _ _ _).mp hs
-    rw [redRes_apply]
-    have : (⟨(s : LaurentSeries L), modularRing_le_integralCoeffs N A.toSubring s.2⟩ :
-        integralCoeffs A.toSubring) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-  have hf' : f = (r : LaurentSeries L) * (s : LaurentSeries L)⁻¹ := by
-    rw [← hfs, mul_inv_cancel_right₀ hs0]
-  rw [hf']
-  exact mul_mem (hR _ r.2) (inv_mem (hR _ s.2))
 
 end Dict
 p2m_reactivate "P2MW.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized.Ws25.GaussE.AlgebraicCurve.RegularProlongation"
@@ -1733,86 +1275,6 @@ theorem coeffRed_eq_coeffMap_ϖ (x : integralCoeffs A.toSubring) (y : LaurentSer
     rw [hxy]; exact coeffMap_coeff _ _ _
   have hsub : (⟨(x : LaurentSeries L).coeff n, x.2 n⟩ : A.toSubring) = y.coeff n := Subtype.ext hc
   rw [hsub, show (ϖ A y).coeff n = IsLocalRing.residue A (y.coeff n) from coeffMap_coeff _ _ _, hred]
-
-theorem modularLocalized_le_laurentBaseChange' {f : LaurentSeries L}
-    (hf : f ∈ modularLocalized N A.toSubring red) : f ∈ FF := by
-  have hR : ∀ g : LaurentSeries L, g ∈ modularRing N A.toSubring → g ∈ FF := by
-    intro g hg
-    refine Subring.closure_induction (fun x hx => ?_) (zero_mem _) (one_mem _)
-      (fun _ _ _ _ hx hy => add_mem hx hy) (fun _ _ hx => neg_mem hx)
-      (fun _ _ _ _ hx hy => mul_mem hx hy) hg
-    rcases hx with ⟨a, rfl⟩ | rfl | rfl
-    · exact (laurentBaseChange L (modularFunctionFieldFull N)).algebraMap_mem (a : L)
-    · rw [← coe_jF (L := L) N]; exact (jF N).2
-    · rw [show jqNModC L N = ((jNF A N : FF) : LaurentSeries L) from (coe_jNF A N).symm]
-      exact (jNF A N).2
-  obtain ⟨r, s, hs, hfs⟩ := (mem_localizedAtKer _ _ _ _).mp hf
-  have hs0 : (s : LaurentSeries L) ≠ 0 := by
-    intro h0
-    apply (notMem_redKer_iff _ _ _ _).mp hs
-    rw [redRes_apply]
-    have : (⟨(s : LaurentSeries L), modularRing_le_integralCoeffs N A.toSubring s.2⟩ :
-        integralCoeffs A.toSubring) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-  have hf' : f = (r : LaurentSeries L) * (s : LaurentSeries L)⁻¹ := by
-    rw [← hfs, mul_inv_cancel_right₀ hs0]
-  rw [hf']
-  exact mul_mem (hR _ r.2) (inv_mem (hR _ s.2))
-
-include hred in
-
-theorem isInt_of_mem_modularLocalized' {f : LaurentSeries L}
-    (hf : f ∈ modularLocalized N A.toSubring red) : IsInt A f := by
-  obtain ⟨r, s, hs, hfs⟩ := (mem_localizedAtKer _ _ _ _).mp hf
-  obtain ⟨r₀, hr₀⟩ := exists_coeffMap_subtype_eq A (r : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring r.2 n)
-  obtain ⟨s₀, hs₀⟩ := exists_coeffMap_subtype_eq A (s : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring s.2 n)
-  refine ⟨r₀, s₀, fun h0 => (notMem_redKer_iff _ _ _ _).mp hs ?_, ?_⟩
-  · rw [redRes_apply, coeffRed_eq_coeffMap_ϖ A red redBar hred _ s₀ hs₀.symm, h0, map_zero]
-  · show f * ι A s₀ = ι A r₀
-    rw [show ι A s₀ = s from hs₀, show ι A r₀ = r from hr₀]
-    exact hfs
-
-include hred in
-
-theorem mem_gaussRing_of_mem_modularLocalized' {f : LaurentSeries L}
-    (hf : f ∈ modularLocalized N A.toSubring red) (hF : f ∈ FF) :
-    (⟨f, hF⟩ : FF) ∈ gaussRing A N :=
-  isInt_of_mem_modularLocalized' A N red redBar hred hf
-
-include hred in
-
-theorem coeffMap_resHom_eq_modularRedLocHom {f : LaurentSeries L}
-    (hO : f ∈ modularLocalized N A.toSubring red) (hF : f ∈ FF)
-    (hG : (⟨f, hF⟩ : FF) ∈ gaussRing A N) :
-    coeffMap redBar (resHom A N ⟨⟨f, hF⟩, hG⟩)
-      = modularRedLocHom N A.toSubring red ⟨f, hO⟩ := by
-  obtain ⟨r, s, hs, hfs⟩ := (mem_localizedAtKer _ _ _ _).mp hO
-  obtain ⟨r₀, hr₀⟩ := exists_coeffMap_subtype_eq A (r : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring r.2 n)
-  obtain ⟨s₀, hs₀⟩ := exists_coeffMap_subtype_eq A (s : LaurentSeries L)
-    (fun n => modularRing_le_integralCoeffs N A.toSubring s.2 n)
-  have hreds : redRes A.toSubring red (modularRing N A.toSubring)
-      (modularRing_le_integralCoeffs N A.toSubring) s = coeffMap redBar (ϖ A s₀) := by
-    rw [redRes_apply, coeffRed_eq_coeffMap_ϖ A red redBar hred _ s₀ hs₀.symm]
-  have hredr : redRes A.toSubring red (modularRing N A.toSubring)
-      (modularRing_le_integralCoeffs N A.toSubring) r = coeffMap redBar (ϖ A r₀) := by
-    rw [redRes_apply, coeffRed_eq_coeffMap_ϖ A red redBar hred _ r₀ hr₀.symm]
-  have hbs : coeffMap redBar (ϖ A s₀) ≠ 0 := by
-    rw [← hreds]; exact (notMem_redKer_iff _ _ _ _).mp hs
-  have hϖs : ϖ A s₀ ≠ 0 := fun h0 => hbs (by rw [h0, map_zero])
-  have hwit : (((⟨⟨f, hF⟩, hG⟩ : gaussRing A N) : FF) : LaurentSeries L) * ι A s₀ = ι A r₀ := by
-    show f * ι A s₀ = ι A r₀
-    rw [show ι A s₀ = s from hs₀, show ι A r₀ = r from hr₀]
-    exact hfs
-  rw [resHom_eq A N hϖs hwit, map_div₀]
-  have hspec := redLoc_spec (A := A.toSubring) (red := red)
-    (R := modularRing N A.toSubring) (hR := modularRing_le_integralCoeffs N A.toSubring)
-    ⟨f, hO⟩ (r := r) (s := s) hfs
-  rw [hreds, hredr] at hspec
-  rw [show modularRedLocHom N A.toSubring red ⟨f, hO⟩ = redLoc ⟨f, hO⟩ from rfl, div_eq_iff hbs]
-  exact hspec.symm
 
 end DictGeneric
 p2m_reactivate "P2MW.S_ModularCurve_coe_mem_modularLocalized_or_coe_inv_mem_modularLocalized.Ws25.GaussE.AlgebraicCurve.RegularProlongation"

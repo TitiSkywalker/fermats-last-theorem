@@ -16,15 +16,11 @@ variable {F : Type} [Field F] [NumberField F]
 def evf (v : HeightOneSpectrum (𝓞 F)) : AdeleRing (𝓞 F) F →+* v.adicCompletion F :=
   (RestrictedProduct.evalRingHom _ v).comp (RingHom.snd _ _)
 
-theorem evf_apply (v : HeightOneSpectrum (𝓞 F)) (a : AdeleRing (𝓞 F) F) : evf v a = a.2 v := rfl
-
 theorem evf_algebraMap (v : HeightOneSpectrum (𝓞 F)) (a : F) :
     evf v (algebraMap F (AdeleRing (𝓞 F) F) a) = algebraMap F (v.adicCompletion F) a := rfl
 
 def evi (w : InfinitePlace F) : AdeleRing (𝓞 F) F →+* w.Completion :=
   (Pi.evalRingHom _ w).comp (RingHom.fst _ _)
-
-theorem evi_apply (w : InfinitePlace F) (a : AdeleRing (𝓞 F) F) : evi w a = a.1 w := rfl
 
 theorem norm_evi_algebraMap (w : InfinitePlace F) (a : F) : ‖evi w (algebraMap F (AdeleRing (𝓞 F) F) a)‖ = w a := by
   have : evi w (algebraMap F (AdeleRing (𝓞 F) F) a) = (((WithAbs.equiv w.1).symm a : WithAbs w.1) : w.Completion) := rfl

@@ -42,19 +42,6 @@ theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
 theorem natCast_mem_asIdeal_iff_pr_dvd (n : ℕ) : (n : 𝓞 ℚ) ∈ v.asIdeal ↔ pr v ∣ n := by
   rw [natCast_mem_asIdeal_iff, natGenerator_eq_pr]
 
-theorem pr_mem_asIdeal : (pr v : 𝓞 ℚ) ∈ v.asIdeal := by
-  rw [natCast_mem_asIdeal_iff, natGenerator_eq_pr]
-
-theorem pr_notMem_asIdeal_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ v) :
-    (pr v : 𝓞 ℚ) ∉ w.asIdeal := by
-  rw [natCast_mem_asIdeal_iff]
-  intro h
-  have : Rat.HeightOneSpectrum.natGenerator w = pr v :=
-    (Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator w) (pr_prime v)).mp h
-  apply hw
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  exact Subtype.ext this
-
 theorem asIdeal_eq_span_pr : v.asIdeal = Ideal.span {(pr v : 𝓞 ℚ)} := by
   have h := Rat.HeightOneSpectrum.span_natGenerator (R := 𝓞 ℚ) v
   rw [natGenerator_eq_pr] at h
@@ -99,43 +86,8 @@ theorem natCast_mem_integers (n : ℕ) : ((n : ℕ) : 𝕂) ∈ 𝓞v := by
 
 theorem pr_mem_integers : ((pr v : ℕ) : 𝕂) ∈ 𝓞v := natCast_mem_integers v _
 
-theorem valued_natCast_eq_one {n : ℕ} (w : HeightOneSpectrum (𝓞 ℚ)) (hn : (n : 𝓞 ℚ) ∉ w.asIdeal) :
-    Valued.v (n : w.adicCompletion ℚ) = 1 := by
-  have h := HeightOneSpectrum.valuedAdicCompletion_eq_valuation (K := ℚ) w (n : 𝓞 ℚ)
-  rw [(HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w)).mpr hn] at h
-  change Valued.v (algebraMap (𝓞 ℚ) (w.adicCompletion ℚ) n) = 1 at h
-  rwa [map_natCast] at h
-
-theorem natCast_ne_zero_of_notMem {n : ℕ} (w : HeightOneSpectrum (𝓞 ℚ)) (hn : (n : 𝓞 ℚ) ∉ w.asIdeal) :
-    (n : w.adicCompletion ℚ) ≠ 0 := by
-  intro h
-  have := valued_natCast_eq_one w hn
-  rw [h, map_zero] at this
-  exact zero_ne_one this
-
-theorem natCast_inv_mem_integers {n : ℕ} (w : HeightOneSpectrum (𝓞 ℚ)) (hn : (n : 𝓞 ℚ) ∉ w.asIdeal) :
-    (n : w.adicCompletion ℚ)⁻¹ ∈ w.adicCompletionIntegers ℚ := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, valued_natCast_eq_one w hn, inv_one]
-
 theorem valued_le_one_of_mem {x : 𝕂} (hx : x ∈ 𝓞v) : Valued.v x ≤ 1 :=
   (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ v).1 hx
-
-theorem mem_integers_of_valued_le_one {x : 𝕂} (hx : Valued.v x ≤ 1) : x ∈ 𝓞v :=
-  (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ v).2 hx
-
-theorem pr_inv_mul_mem_integers_iff {x : 𝕂} (hx : x ∈ 𝓞v) :
-    ((pr v : ℕ) : 𝕂)⁻¹ * x ∈ 𝓞v ↔ Valued.v x < 1 := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, map_inv₀, valued_pr]
-  by_cases hx0 : x = 0
-  · simp [hx0]
-  · obtain ⟨m, hm⟩ : ∃ m : ℤ, Valued.v x = WithZero.exp m :=
-      ⟨WithZero.log (Valued.v x), (WithZero.exp_log ((Valuation.ne_zero_iff _).2 hx0)).symm⟩
-    rw [hm, ← WithZero.exp_neg, ← WithZero.exp_add, ← WithZero.exp_zero, WithZero.exp_le_exp,
-      WithZero.exp_lt_exp]
-    omega
-
-theorem valued_lt_one_iff_ne_one {x : 𝕂} (hx : x ∈ 𝓞v) : Valued.v x < 1 ↔ Valued.v x ≠ 1 :=
-  ⟨fun h => h.ne, fun h => lt_of_le_of_ne (valued_le_one_of_mem v hx) h⟩
 
 theorem valued_eq_one_of_mul_eq_one {x y : 𝕂} (hx : x ∈ 𝓞v) (hy : y ∈ 𝓞v) (h : x * y = 1) :
     Valued.v x = 1 := by
@@ -213,8 +165,6 @@ def intMat : Subring M₂ where
   zero_mem' i j := by rw [Matrix.zero_apply]; exact zero_mem _
   neg_mem' {A} hA i j := by rw [Matrix.neg_apply]; exact neg_mem (hA i j)
 
-theorem mem_intMat_iff (M : M₂) : M ∈ intMat v ↔ ∀ i j, M i j ∈ 𝓞v := Iff.rfl
-
 theorem smul_mem_intMat {c : 𝕂} (hc : c ∈ 𝓞v) {M : M₂} (hM : M ∈ intMat v) : c • M ∈ intMat v :=
   fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hc (hM i j)
 
@@ -255,19 +205,7 @@ theorem inv_mem_intMat_of_valued_det {M Mi : M₂} (hM : M ∈ intMat v) (h1 : M
   rw [eq_smul_adjugate v h1 h2]
   exact smul_mem_intMat v (inv_mem_integers_of_valued_eq_one v hdet) (adjugate_mem_intMat v hM)
 
-theorem inv_apply_one_zero {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
-    Mi 1 0 = -(M.det⁻¹ * M 1 0) := by
-  rw [eq_smul_adjugate v h1 h2, Matrix.adjugate_fin_two]
-  simp
-
-theorem inv_apply_zero_zero {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
-    Mi 0 0 = M.det⁻¹ * M 1 1 := by
-  rw [eq_smul_adjugate v h1 h2, Matrix.adjugate_fin_two]
-  simp
-
 def tM : M₂ := !![1, 0; 0, ϖ]
-
-theorem det_tM : (tM v).det = ϖ := by simp [tM, Matrix.det_fin_two_of]
 
 theorem exists_exp_valued_det {Y : M₂} (hY : Y ∈ intMat v) (hdet : Y.det ≠ 0) :
     ∃ m : ℤ, m ≤ 0 ∧ Valued.v Y.det = WithZero.exp m := by

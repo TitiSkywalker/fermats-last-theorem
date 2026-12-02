@@ -232,9 +232,6 @@ def subring (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder
   zero_mem' := Λ.zero_mem
   neg_mem' hx := Λ.neg_mem hx
 
-theorem mem_subring {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) {x : ℍ[ℚ, a, b]} :
-    x ∈ subring Λ hΛ ↔ x ∈ Λ := Iff.rfl
-
 private def _root_.P2mKcInertiaQMDvr.Ord.val (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder Λ) : ↥(subring Λ hΛ) →ₗ[ℤ] ℍ[ℚ, a, b] :=
   (subring Λ hΛ).subtype.toIntLinearMap
 

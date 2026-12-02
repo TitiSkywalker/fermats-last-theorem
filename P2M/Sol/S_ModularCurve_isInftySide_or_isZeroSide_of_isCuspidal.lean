@@ -221,12 +221,6 @@ theorem eq_zero_of_hasValue_tZero_cuspInftyBar {τ : A}
   rw [hres0, eq_comm, map_eq_zero] at hval'
   exact_mod_cast hval'
 
-theorem not_isZeroSide_cuspInftyBar' (P : PlaceSpecialization A q 1 data hKr k red hα hβ) :
-    ¬ P.IsZeroSide (cuspInftyBar (1 * q)) := by
-  rintro ⟨-, τ, hτ, hval⟩
-  rw [eq_zero_of_hasValue_tZero_cuspInftyBar hval, map_zero] at hτ
-  exact zero_ne_one hτ
-
 theorem isFrickeAutFull_one_mul :
     IsFrickeAutFull (1 * q) (frickeInvolutionFull (1 * q)) :=
   isFrickeAutFull_frickeInvolutionFull (1 * q) (ModularCurve.exists_isFrickeAutFull_of_neZero (1 * q))
@@ -337,13 +331,6 @@ theorem isZeroSide_cuspZeroBar' (P : PlaceSpecialization A q 1 data hKr k red h�
   rw [cuspZeroBar_def, ← frickeInvolutionBar_tInfty]
   exact (isInftySide_cuspInftyBar'_hasValue (q := q) (A := A)).map_algEquiv _
 
-theorem not_isInftySide_cuspZeroBar' (P : PlaceSpecialization A q 1 data hKr k red hα hβ) :
-    ¬ P.IsInftySide (cuspZeroBar (1 * q)) := by
-  rintro ⟨-, τ, hτ, hval⟩
-  rw [cuspZeroBar_def, ← frickeInvolutionBar_tZero] at hval
-  rw [eq_zero_of_hasValue_tZero_cuspInftyBar (hval.of_map_algEquiv _), map_zero] at hτ
-  exact zero_ne_one hτ
-
 end ModularCurve.PlaceSpecialization
 
 namespace ModularCurve
@@ -379,25 +366,11 @@ p2m_open "ModularCurve.PlaceSpecialization"
 
 variable {q : ℕ} [Fact q.Prime]
 
-theorem ord_cuspInftyBar_jqFun_neg : (cuspInftyBar (1 * q)).ord (jqFun (q := q)) < 0 := by
-  have hnm : jqFun (q := q) ∉ (cuspInftyBar (1 * q)).toValuationSubring := by
-    show ¬ (0 ≤ (qSeriesBar (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (jqFun (q := q))).order)
-    rw [order_qSeriesBar_jqFun]
-    have : (0 : ℤ) < ((1 * q : ℕ) : ℤ) := by
-      have := (Fact.out : q.Prime).pos; exact_mod_cast (by omega : 0 < 1 * q)
-    omega
-  by_contra! h
-  exact hnm ((cuspInftyBar (1 * q)).mem_of_ord_nonneg jqFun_ne_zero h)
-
 theorem ord_cuspInftyBar_jFun_neg : (cuspInftyBar (1 * q)).ord (jFun (q := q)) < 0 := by
   have hnm : jFun (q := q) ∉ (cuspInftyBar (1 * q)).toValuationSubring :=
     notMem_qIntegersBar_of_order_eq_neg_one (order_qSeriesBar_jFun (q := q))
   by_contra! h
   exact hnm ((cuspInftyBar (1 * q)).mem_of_ord_nonneg jFun_ne_zero h)
-
-theorem ord_cuspZeroBar_jFun_neg : (cuspZeroBar (1 * q)).ord (jFun (q := q)) < 0 := by
-  rw [cuspZeroBar_def, ← frickeInvolutionBar_jqFun, Place.ord_smul]
-  exact ord_cuspInftyBar_jqFun_neg
 
 theorem ord_cuspZeroBar_jqFun_neg : (cuspZeroBar (1 * q)).ord (jqFun (q := q)) < 0 := by
   rw [cuspZeroBar_def, ← frickeInvolutionBar_jFun, Place.ord_smul]

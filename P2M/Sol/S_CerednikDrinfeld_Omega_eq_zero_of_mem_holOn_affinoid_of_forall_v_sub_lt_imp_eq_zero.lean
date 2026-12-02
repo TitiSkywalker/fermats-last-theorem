@@ -190,13 +190,6 @@ local notation "v" => (Valued.v (R := K) (Γ₀ := Γ₀))
 local notation "R" => Valued.v (DData.R₀ d)
 
 omit [IsAlgClosed K] in
-
-theorem v_sub_le_max₃ (a b c₁ : K) : v (a - c₁) ≤ max (max (v (a - b)) (v (b - c₁))) (v (a - b)) := by
-  have : a - c₁ = (a - b) + (b - c₁) := by ring
-  rw [this]
-  exact (Valuation.map_add _ _ _).trans (le_max_left _ _)
-
-omit [IsAlgClosed K] in
 theorem v_sub_le_max (a b c₁ : K) : v (a - c₁) ≤ max (v (a - b)) (v (b - c₁)) := by
   have : a - c₁ = (a - b) + (b - c₁) := by ring
   rw [this]

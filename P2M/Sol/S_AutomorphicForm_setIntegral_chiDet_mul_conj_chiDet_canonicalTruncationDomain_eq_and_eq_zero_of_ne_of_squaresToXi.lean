@@ -78,50 +78,6 @@ theorem diagOne_mul_diagOne {A : Type*} [CommRing A] (z : Aˣ) :
 
 variable {K : Type} [Field K] [Algebra K L]
 
-def uAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) :
-    (AdeleRing (𝓞 L) L)ˣ →* (AdeleRing (𝓞 L) L)ˣ :=
-  Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom : AdeleRing (𝓞 L) L →* AdeleRing (𝓞 L) L)
-
-theorem uAct_apply (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 L) L)ˣ) :
-    uAct D σ z = Units.map ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom :
-      AdeleRing (𝓞 L) L →* AdeleRing (𝓞 L) L) z := rfl
-
-theorem coe_uAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 L) L)ˣ) :
-    ((uAct D σ z : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = (D.act σ : RingAut (AdeleRing (𝓞 L) L)) z := rfl
-
-theorem uAct_mul (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ τ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 L) L)ˣ) :
-    uAct D (σ * τ) z = uAct D σ (uAct D τ z) := by
-  apply Units.ext
-  rw [coe_uAct, coe_uAct, coe_uAct, map_mul]
-  rfl
-
-theorem uAct_one (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (z : (AdeleRing (𝓞 L) L)ˣ) :
-    uAct D 1 z = z := by
-  apply Units.ext
-  rw [coe_uAct, map_one]
-  rfl
-
-theorem uAct_pow (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) :
-    ∀ (k : ℕ) (z : (AdeleRing (𝓞 L) L)ˣ), uAct D (σ ^ k) z = (uAct D σ)^[k] z
-  | 0, z => by rw [pow_zero, uAct_one, Function.iterate_zero, id]
-  | k + 1, z => by rw [pow_succ', uAct_mul, uAct_pow D σ k z, Function.iterate_succ_apply']
-
-theorem uAct_principal (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (u : Lˣ) :
-    uAct D σ (Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L) u) =
-      Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L) (Units.map (σ : L →* L) u) := by
-  apply Units.ext
-  rw [coe_uAct]
-  exact D.compat σ u
-
-theorem det_sigmaAdelicAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (g : AdelicGL2 (𝓞 L) L) :
-    Matrix.GeneralLinearGroup.det (sigmaAdelicAct K L D σ g) = uAct D σ (Matrix.GeneralLinearGroup.det g) :=
-  Matrix.GeneralLinearGroup.map_det _ _
-
-theorem ideleNorm_uAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (z : (AdeleRing (𝓞 L) L)ˣ) :
-    NumberField.TateGlobal.ideleNorm L (uAct D σ z) = NumberField.TateGlobal.ideleNorm L z := by
-  have h := AutomorphicForm.ideleNorm_det_sigmaAdelicAct K L D σ (AdelicLevel.diagOne z)
-  rwa [det_sigmaAdelicAct, det_diagOne] at h
-
 theorem chiDet_apply (χ : (AdeleRing (𝓞 L) L)ˣ →* ℂˣ) (g : AdelicGL2 (𝓞 L) L) :
     chiDet (𝓞 L) L χ g = ((χ (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) := rfl
 
@@ -426,62 +382,6 @@ theorem exists_ideleNorm_pow_eq {m : ℕ} (hm : 0 < m) {r : ℝ} (hr : 0 < r) :
   obtain ⟨y, hy⟩ := exists_norm_eq u htpos
   refine ⟨NumberField.TateGlobal.archUnitHom u y, ?_⟩
   rw [ideleNorm_pow, ideleNorm_archUnitHom, hy, ← pow_mul, ← he, ht, Real.rpow_inv_natCast_pow hr.le he0]
-
-theorem forall_apply_uAct_eq (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (χ : (AdeleRing (𝓞 L) L)ˣ →* ℂˣ)
-    (h1 : ∀ z : (AdeleRing (𝓞 L) L)ˣ, NumberField.TateGlobal.ideleNorm L z = 1 → χ (uAct D σ z) = χ z) :
-    ∀ z : (AdeleRing (𝓞 L) L)ˣ, χ (uAct D σ z) = χ z := by
-
-  set ρ : (AdeleRing (𝓞 L) L)ˣ →* ℂˣ := (χ.comp (uAct D σ)) * χ⁻¹ with hρ
-  have hρ_apply : ∀ z, ρ z = χ (uAct D σ z) * (χ z)⁻¹ := fun z => rfl
-  have hρ1 : ∀ z, NumberField.TateGlobal.ideleNorm L z = 1 → ρ z = 1 := by
-    intro z hz
-    rw [hρ_apply, h1 z hz, mul_inv_cancel]
-
-  have hρσ : ∀ z, ρ (uAct D σ z) = ρ z := by
-    intro z
-    have hw : NumberField.TateGlobal.ideleNorm L (uAct D σ z * z⁻¹) = 1 := by
-      rw [NumberField.TateGlobal.ideleNorm_mul, ideleNorm_uAct, ideleNorm_inv,
-        mul_inv_cancel₀ (NumberField.TateGlobal.ideleNorm_pos z).ne']
-    have h := hρ1 _ hw
-    rw [map_mul, map_inv, mul_inv_eq_one] at h
-    exact h
-  have hρσk : ∀ (k : ℕ) (z), ρ ((uAct D σ)^[k] z) = ρ z := by
-    intro k
-    induction k with
-    | zero => intro z; rfl
-    | succ k ih => intro z; rw [Function.iterate_succ_apply', hρσ, ih]
-
-  have hiter : ∀ (k : ℕ) (z), χ ((uAct D σ)^[k] z) = ρ z ^ k * χ z := by
-    intro k
-    induction k with
-    | zero => intro z; rw [Function.iterate_zero, id, pow_zero, one_mul]
-    | succ k ih =>
-      intro z
-      have e1 : χ (uAct D σ ((uAct D σ)^[k] z)) = ρ ((uAct D σ)^[k] z) * χ ((uAct D σ)^[k] z) := by
-        rw [hρ_apply, inv_mul_cancel_right]
-      rw [Function.iterate_succ_apply', e1, hρσk, ih, pow_succ]
-      group
-
-  haveI : FiniteDimensional K L := Module.Finite.of_restrictScalars_finite ℚ K L
-  set m : ℕ := orderOf σ with hm
-  have hmpos : 0 < m := orderOf_pos σ
-  have hρm : ∀ z, ρ z ^ m = 1 := by
-    intro z
-    have h := hiter m z
-    rw [← uAct_pow, hm, pow_orderOf_eq_one, uAct_one] at h
-    exact (mul_eq_right.mp h.symm)
-
-  intro z
-  suffices hz : ρ z = 1 by
-    have := hρ_apply z
-    rw [hz] at this
-    exact ((eq_mul_inv_iff_mul_eq.mp this).symm.trans (one_mul _))
-  obtain ⟨a, ha⟩ := exists_ideleNorm_pow_eq (L := L) hmpos (NumberField.TateGlobal.ideleNorm_pos z)
-  have hw : NumberField.TateGlobal.ideleNorm L (z * (a ^ m)⁻¹) = 1 := by
-    rw [NumberField.TateGlobal.ideleNorm_mul, ideleNorm_inv, ha, mul_inv_cancel₀ (NumberField.TateGlobal.ideleNorm_pos z).ne']
-  have hz : z = z * (a ^ m)⁻¹ * a ^ m := by rw [inv_mul_cancel_right]
-  rw [hz, map_mul, hρ1 _ hw, one_mul, map_pow, hρm]
 
 end Rigidity
 

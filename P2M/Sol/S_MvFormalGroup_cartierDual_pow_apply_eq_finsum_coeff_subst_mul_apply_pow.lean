@@ -248,9 +248,6 @@ def rowX (a : Fin n →₀ ℕ) : MvPowerSeries (Fin n ⊕ Fin n) k →ₗ[k] Mv
     funext b
     exact map_smul _ c H
 
-theorem coeff_rowX (a b : Fin n →₀ ℕ) (H : MvPowerSeries (Fin n ⊕ Fin n) k) :
-    coeff b (rowX a H) = coeff (a.sumElim b) H := rfl
-
 def D (F : MvFormalGroup n k) (a : Fin n →₀ ℕ) : MvPowerSeries (Fin n) k →ₗ[k] MvPowerSeries (Fin n) k :=
   rowX a ∘ₗ (substAlgHom F.hasSubst_toPowerSeries).toLinearMap
 
@@ -418,10 +415,6 @@ theorem D_comm [F.IsComm] (a b : Fin n →₀ ℕ) : D F a ∘ₗ D F b = D F b 
   funext j
   rw [← rename_eq_subst, rename_sw_τ₁]
 
-theorem D_apply_comm [F.IsComm] (a b : Fin n →₀ ℕ) (G : MvPowerSeries (Fin n) k) :
-    D F a (D F b G) = D F b (D F a G) :=
-  LinearMap.congr_fun (D_comm F a b) G
-
 end Comm
 
 section Iterated
@@ -439,11 +432,6 @@ scoped instance isMulCommutative_𝒜 [F.IsComm] : IsMulCommutative (𝒜 F) :=
     exact D_comm F a b)
 
 def genD : MvPowerSeries (Fin n) (𝒜 F) := fun a => ⟨D F a, D_mem_𝒜 F a⟩
-
-theorem coeff_genD (a : Fin n →₀ ℕ) : coeff a (genD F) = ⟨D F a, D_mem_𝒜 F a⟩ := rfl
-
-theorem coe_coeff_genD (a : Fin n →₀ ℕ) :
-    ((coeff a (genD F) : 𝒜 F) : Module.End k (MvPowerSeries (Fin n) k)) = D F a := rfl
 
 def Q (m : ℕ) (s : Fin n →₀ ℕ) : Module.End k (MvPowerSeries (Fin n) k) :=
   ((coeff s (genD F ^ m) : 𝒜 F) : Module.End k (MvPowerSeries (Fin n) k))

@@ -70,10 +70,6 @@ def fibreCoeff (i : ℕ) (n : Fin d → ℤ) : ℂ :=
 def coeff (n : Fin d → ℤ) : ℂ :=
   ∑' i : ℕ, 𝒟.lam i * 𝒟.fibreCoeff i n
 
-theorem fibreTerm_of_ne (i : ℕ) (n : Fin d → ℤ) (γ : 𝒟.sub i)
-    (h : (γ : (Fin r → ℝ) × (Fin d → ℤ)).2 + 𝒟.n₀ i ≠ n) : 𝒟.fibreTerm i n γ = 0 :=
-  if_neg h
-
 theorem coeff_eq_zero_of_lam_eq_zero (h : ∀ i : ℕ, 𝒟.lam i = 0) (n : Fin d → ℤ) : 𝒟.coeff n = 0 := by
   simp [coeff, h]
 

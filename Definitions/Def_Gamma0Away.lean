@@ -112,36 +112,4 @@ theorem wConj_symm_coe (γ : SL(2, ZAway q)) :
     ((wConj q).symm γ).1 = wMat q * γ.1 * wMatInv q :=
   rfl
 
-def wMatSwap : Matrix (Fin 2) (Fin 2) (ZAway q) := !![(q : ZAway q), 0; 0, 1]
-
-noncomputable def wMatSwapInv : Matrix (Fin 2) (Fin 2) (ZAway q) :=
-  !![IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ), 0; 0, 1]
-
-theorem wMatSwap_mul_wMatSwapInv : wMatSwap q * wMatSwapInv q = 1 := by
-  rw [wMatSwap, wMatSwapInv, Matrix.mul_fin_two, Matrix.one_fin_two]
-  simp [q_mul_invSelf q]
-
-theorem wMatSwapInv_mul_wMatSwap : wMatSwapInv q * wMatSwap q = 1 := by
-  rw [wMatSwap, wMatSwapInv, Matrix.mul_fin_two, Matrix.one_fin_two]
-  simp [invSelf_mul_q q]
-
-theorem wConj_swap (γ : SL(2, ZAway q)) :
-    wMatSwapInv q * γ.1 * wMatSwap q = ((wConj q).symm γ).1 := by
-  have hu := invSelf_mul_q q
-  rw [wConj_symm_coe]
-  induction γ using Matrix.SpecialLinearGroup.fin_two_induction with
-  | h a b c d hdet =>
-    show wMatSwapInv q * !![a, b; c, d] * wMatSwap q
-        = wMat q * !![a, b; c, d] * wMatInv q
-    rw [wMat, wMatInv, wMatSwap, wMatSwapInv, Matrix.mul_fin_two, Matrix.mul_fin_two,
-      Matrix.mul_fin_two, Matrix.mul_fin_two]
-    simp only [mul_zero, zero_mul, add_zero, zero_add, one_mul, mul_one]
-    rw [mul_right_comm (IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ)) a (q : ZAway q), hu]
-    simp only [one_mul]
-    rw [mul_comm (IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ)) b,
-      mul_comm c (q : ZAway q),
-      mul_right_comm (q : ZAway q) d (IsLocalization.Away.invSelf (S := ZAway q) (q : ℤ)),
-      q_mul_invSelf q]
-    simp only [one_mul]
-
 end Ihara

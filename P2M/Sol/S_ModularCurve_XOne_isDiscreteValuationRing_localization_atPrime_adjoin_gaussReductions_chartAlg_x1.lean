@@ -308,10 +308,6 @@ theorem gaussRed_spec {f : ↥D.W₀} {x y : PowerSeries A} (h : Pres L ((f : �
     D.gaussRed f = toκ x / toκ y :=
   D.gaussRedFun_spec h
 
-theorem gaussRed_eq_zero_iff {f : ↥D.W₀} {x y : PowerSeries A} (h : Pres L ((f : ↥K) : LaurentSeries L) x y) :
-    D.gaussRed f = 0 ↔ x.map (residue A) = 0 := by
-  rw [D.gaussRed_spec h, div_eq_zero_iff, or_iff_left (toκ_ne_zero_of_pres h), toκ_eq_zero_iff]
-
 theorem gaussRed_mem (f : ↥D.W₀) :
     D.gaussRed f ∈ x1FunctionFieldC (ResidueField A) M := by
   obtain ⟨x, y, h⟩ := D.exists_pres f
@@ -393,99 +389,6 @@ theorem coe_θ_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) (a : k) (b : ↥B) :
   rw [D.θ_tmul B hB a b]
   rfl
 
-theorem coe_θ_one_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) {b : ↥B} {x y : PowerSeries A} (h : Pres L ((b : ↥K) : LaurentSeries L) x y) :
-    ((D.θ B hB ((1 : k) ⊗ₜ[A] b) : ↥(x1FunctionFieldC k M)) : LaurentSeries k) =
-      ofPowerSeries ℤ k (x.map (algebraMap A k)) / ofPowerSeries ℤ k (y.map (algebraMap A k)) := by
-  rw [D.coe_θ_tmul B hB, map_one, one_mul]
-  exact D.gaussRedK_spec h
-
-theorem coeff_coe_ρ (hB : ∀ b ∈ B, b ∈ D.W₀) (b : ↥B) (m : ℤ) :
-    ((D.ρ B hB b : ↥(x1FunctionFieldC k M)) : LaurentSeries k).coeff m =
-      residueToK k D.hp0 D.hAp ((D.gaussRed (D.inclW₀ B hB b)).coeff m) := rfl
-
-theorem ρ_eq_zero_of_gaussRed_eq_zero (hB : ∀ b ∈ B, b ∈ D.W₀) {b : ↥B} (h : D.gaussRed (D.inclW₀ B hB b) = 0) :
-    D.ρ B hB b = 0 := by
-  apply Subtype.ext
-  change D.gaussRedK (D.inclW₀ B hB b) = 0
-  rw [gaussRedK, RingHom.comp_apply, h, map_zero]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
-
-theorem ker_θ (hB : ∀ b ∈ B, b ∈ D.W₀) :
-    RingHom.ker (D.θ B hB).toRingHom = Ideal.span {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θ B hB z = 0} := by
-  classical
-  refine le_antisymm ?_ (Ideal.span_le.mpr ?_)
-  swap
-  · rintro _ ⟨b, rfl, h⟩
-    exact h
-  intro z hz
-  rw [RingHom.mem_ker] at hz
-  change D.θ B hB z = 0 at hz
-
-  letI : Algebra (ResidueField A) k := (residueToK k D.hp0 D.hAp).toAlgebra
-  have hsmul : ∀ (c : ResidueField A) (a : k), c • a = residueToK k D.hp0 D.hAp c * a := fun c a => Algebra.smul_def c a
-  let bk := Module.Basis.ofVectorSpace (ResidueField A) k
-
-  let Φ : (Module.Basis.ofVectorSpaceIndex (ResidueField A) k →₀ ↥B) →ₗ[A] k ⊗[A] ↥B :=
-    Finsupp.lsum ℕ (fun j => TensorProduct.mk A k ↥B (bk j))
-  have hΦ : ∀ f, Φ f = f.sum (fun j b => bk j ⊗ₜ[A] b) := fun f => Finsupp.lsum_apply _ _ _
-
-  let lift : ResidueField A → A := fun c => (Ideal.Quotient.mk_surjective c).choose
-  have hlift : ∀ c, residue A (lift c) = c := fun c => (Ideal.Quotient.mk_surjective c).choose_spec
-
-  have hsurj : ∀ z : k ⊗[A] ↥B, ∃ f, Φ f = z := by
-    intro z
-    induction z using TensorProduct.induction_on with
-    | zero => exact ⟨0, map_zero Φ⟩
-    | tmul a b =>
-      refine ⟨(bk.repr a).sum (fun j c => Finsupp.single j (lift c • b)), ?_⟩
-      rw [map_finsuppSum]
-      simp only [Φ, Finsupp.lsum_single, TensorProduct.mk_apply]
-      conv_rhs => rw [← bk.linearCombination_repr a]
-      rw [Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.sum, TensorProduct.sum_tmul]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [← TensorProduct.smul_tmul, Algebra.smul_def, hsmul, ← hlift ((bk.repr a) j), residueToK_residue, hlift]
-    | add x y hx hy =>
-      obtain ⟨f, rfl⟩ := hx
-      obtain ⟨g, rfl⟩ := hy
-      exact ⟨f + g, map_add Φ f g⟩
-  obtain ⟨f, rfl⟩ := hsurj z
-
-  have hρ : ∀ j ∈ f.support, D.ρ B hB (f j) = 0 := by
-
-    have hθ : D.θ B hB (Φ f) = f.sum (fun j b => algebraMap k _ (bk j) * D.ρ B hB b) := by
-      rw [hΦ, map_finsuppSum]
-      exact Finsupp.sum_congr fun j _ => D.θ_tmul B hB _ _
-    rw [hθ] at hz
-
-    have hcoeff : ∀ m : ℤ, ∀ j ∈ f.support, (D.gaussRed (D.inclW₀ B hB (f j))).coeff m = 0 := by
-      intro m
-      have h0 := congrArg (fun u : ↥(x1FunctionFieldC k M) => (u : LaurentSeries k).coeff m) hz
-      simp only [Finsupp.sum, ZeroMemClass.coe_zero] at h0
-      rw [AddSubmonoidClass.coe_finsetSum, ← HahnSeries.coeff.addMonoidHom_apply, map_sum] at h0
-      simp only [HahnSeries.coeff.addMonoidHom_apply, HahnSeries.coeff_zero] at h0
-      have h1 : ∑ j ∈ f.support, (D.gaussRed (D.inclW₀ B hB (f j))).coeff m • bk j = 0 := by
-        rw [← h0]
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [hsmul, MulMemClass.coe_mul, ← coeff_coe_ρ, mul_comm]
-        change _ = (algebraMap k (LaurentSeries k) (bk j) * _).coeff m
-        rw [algebraMap_laurentSeries_eq_single, ← HahnSeries.C_apply, HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul,
-          smul_eq_mul]
-      exact linearIndependent_iff'.mp bk.linearIndependent f.support _ h1
-    intro j hj
-    apply D.ρ_eq_zero_of_gaussRed_eq_zero B hB
-    ext m
-    rw [hcoeff m j hj, HahnSeries.coeff_zero]
-
-  rw [hΦ, Finsupp.sum]
-  refine Ideal.sum_mem _ fun j hj => ?_
-  have e : bk j ⊗ₜ[A] (f j) = (bk j ⊗ₜ[A] (1 : ↥B)) * ((1 : k) ⊗ₜ[A] f j) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  rw [e]
-  refine Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨f j, rfl, ?_⟩)
-  rw [D.θ_tmul, map_one, one_mul, hρ j hj]
-
 set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 6400000 in
 
@@ -566,27 +469,6 @@ def θChart (hB : ∀ b ∈ B, b ∈ D.W₀) {S : Set ↥K} (hSB : S ⊆ B) (hBS
       (D.θ B hB ((1 : k) ⊗ₜ[A] (⟨s, hSB hs⟩ : ↥B)))) (z : k ⊗[A] ↥B) :
     (D.θChart B hB hSB hBS u hSu z : ↥(x1FunctionFieldC k M)) = D.θ B hB z := rfl
 
-theorem ker_θChart (hB : ∀ b ∈ B, b ∈ D.W₀) {S : Set ↥K} (hSB : S ⊆ B) (hBS : ∀ b ∈ B, IsIntegral (Algebra.adjoin A S) b)
-    (u : ↥(x1FunctionFieldC k M))
-    (hSu : ∀ (s : ↥K) (hs : s ∈ S), IsIntegral (Algebra.adjoin k ({u} : Set ↥(x1FunctionFieldC k M)))
-      (D.θ B hB ((1 : k) ⊗ₜ[A] (⟨s, hSB hs⟩ : ↥B)))) :
-    RingHom.ker (D.θChart B hB hSB hBS u hSu).toRingHom =
-      Ideal.span {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θChart B hB hSB hBS u hSu z = 0} := by
-  have hk : RingHom.ker (D.θChart B hB hSB hBS u hSu).toRingHom = RingHom.ker (D.θ B hB).toRingHom := by
-    ext z
-    simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
-    rw [← Subtype.coe_inj, coe_θChart]
-    rfl
-  have hs : {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θChart B hB hSB hBS u hSu z = 0} =
-      {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θ B hB z = 0} := by
-    ext z
-    simp only [Set.mem_setOf_eq]
-    refine exists_congr fun b => and_congr_right fun _ => ?_
-    rw [← Subtype.coe_inj, coe_θChart]
-    rfl
-  rw [hk, hs]
-  exact D.ker_θ B hB
-
 end Setup
 p2m_reactivate "P2MW.S_ModularCurve_XOne_isDiscreteValuationRing_localization_atPrime_adjoin_gaussReductions_chartAlg_x1.ModularCurve.GaussRedCore.Setup"
 
@@ -610,29 +492,6 @@ p2m_open "ModularCurve~coeffMap_ofPowerSeries"
 section Generic
 
 variable {k : Type} [Field k] {Ω : Type} [Field Ω] [Algebra k Ω]
-
-open scoped IntermediateField.algebraAdjoinAdjoin in
-
-theorem mem_adjoin_of_isIntegral_of_dvr (S : Set Ω) [IsNoetherianRing ↥(Algebra.adjoin k S)]
-    [Ring.DimensionLEOne ↥(Algebra.adjoin k S)]
-    (hdvr : ∀ (𝔪 : Ideal ↥(Algebra.adjoin k S)) [𝔪.IsMaximal], IsDiscreteValuationRing (Localization.AtPrime 𝔪))
-    {z : Ω} (hzF : z ∈ IntermediateField.adjoin k S) (hz : IsIntegral ↥(Algebra.adjoin k S) z) :
-    z ∈ Algebra.adjoin k S := by
-  haveI : IsDedekindDomainDvr ↥(Algebra.adjoin k S) :=
-    { is_dvr_at_nonzero_prime := fun P hP hPp => by
-        haveI := hPp
-        haveI : P.IsMaximal := hPp.isMaximal hP
-        exact hdvr P }
-  have hz' : IsIntegral ↥(Algebra.adjoin k S) (⟨z, hzF⟩ : ↥(IntermediateField.adjoin k S)) := by
-    refine (isIntegral_algHom_iff
-      (IsScalarTower.toAlgHom ↥(Algebra.adjoin k S) ↥(IntermediateField.adjoin k S) Ω) ?_).mp hz
-    exact Subtype.val_injective
-  obtain ⟨r, hr⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral hz'
-  have := congrArg Subtype.val hr
-  rw [IntermediateField.algebraAdjoinAdjoin.coe_algebraMap] at this
-  change (r : Ω) = z at this
-  rw [← this]
-  exact r.2
 
 end Generic
 p2m_reactivate "P2MW.S_ModularCurve_XOne_isDiscreteValuationRing_localization_atPrime_adjoin_gaussReductions_chartAlg_x1.ModularCurve.GaussRedCore.Setup P2MW.S_ModularCurve_XOne_isDiscreteValuationRing_localization_atPrime_adjoin_gaussReductions_chartAlg_x1.ModularCurve P2MW.S_ModularCurve_XOne_isDiscreteValuationRing_localization_atPrime_adjoin_gaussReductions_chartAlg_x1.ModularCurve.GaussRedCore"
@@ -821,99 +680,6 @@ theorem isNoetherianRing_and_dimensionLEOne_adjoin_red (hB : ∀ b ∈ B, b ∈ 
   have hq : (P.comap (algebraMap ↥ku ↥R)) ≠ ⊥ := fun h => hP (Ideal.eq_bot_of_comap_eq_bot h)
   haveI : (P.comap (algebraMap ↥ku ↥R)).IsMaximal := Ideal.IsPrime.isMaximal inferInstance hq
   exact Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := ↥ku) P inferInstance
-
-theorem coe_mem_adjoinField_red (hB : ∀ b ∈ B, b ∈ D.W₀)
-    (h6c : ∀ r₀ : LaurentSeries (ResidueField A),
-      r₀ ∈ x1FunctionFieldC (ResidueField A) M →
-      ∃ (f : ↥K) (x y : PowerSeries A), y.map (residue A) ≠ 0 ∧
-        (f : LaurentSeries L) * ofPowerSeries ℤ L (y.map (algebraMap A L)) = ofPowerSeries ℤ L (x.map (algebraMap A L)) ∧
-        toκ x / toκ y = r₀)
-    (hfrac : ∀ f : ↥D.W₀, ∃ a b : ↥B, D.gaussRed ⟨b, hB b b.2⟩ ≠ 0 ∧ ((f : ↥K) : ↥K) * (b : ↥K) = (a : ↥K))
-    (z : ↥(x1FunctionFieldC k M)) :
-    (z : LaurentSeries k) ∈ IntermediateField.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B) := by
-  set F := IntermediateField.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B) with hF
-
-  have hRedB : ∀ b : ↥B, D.gaussRedK ⟨b, hB b b.2⟩ ∈ Red (A := A) (L := L) (K := K) (k := k) B := by
-    intro b
-    obtain ⟨x, y, h⟩ := (D.mem_W₀_iff (b : ↥K)).mp (hB b b.2)
-    exact ⟨b, x, y, h.1, h.2, D.gaussRedK_spec (f := ⟨b, hB b b.2⟩) h⟩
-
-  have key : ∀ r₀ : LaurentSeries (ResidueField A),
-      r₀ ∈ x1FunctionFieldC (ResidueField A) M →
-      coeffMap (residueToK k D.hp0 D.hAp) r₀ ∈ F := by
-    intro r₀ hr₀
-    obtain ⟨f, x, y, hy, hfy, hr⟩ := h6c r₀ hr₀
-    have hfW : f ∈ D.W₀ := (D.mem_W₀_iff f).mpr ⟨x, y, hy, hfy⟩
-    have hgf : D.gaussRed ⟨f, hfW⟩ = r₀ := by rw [D.gaussRed_spec (f := ⟨f, hfW⟩) ⟨hy, hfy⟩]; exact hr
-    obtain ⟨a, b, hb0, hfab⟩ := hfrac ⟨f, hfW⟩
-    have hW : (⟨f, hfW⟩ : ↥D.W₀) * ⟨b, hB b b.2⟩ = ⟨a, hB a a.2⟩ := Subtype.ext hfab
-    have e := congrArg D.gaussRed hW
-    rw [map_mul, hgf] at e
-    have hr₀ : r₀ = D.gaussRed ⟨a, hB a a.2⟩ / D.gaussRed ⟨b, hB b b.2⟩ := by
-      rw [eq_div_iff hb0]; exact e
-    rw [hr₀, map_div₀]
-    change D.gaussRedK ⟨a, hB a a.2⟩ / D.gaussRedK ⟨b, hB b b.2⟩ ∈ F
-    exact div_mem (IntermediateField.subset_adjoin k _ (hRedB a)) (IntermediateField.subset_adjoin k _ (hRedB b))
-
-  have hle : x1FunctionFieldC k M ≤ F := by
-    change IntermediateField.adjoin k (intFormRatiosC k (CongruenceSubgroup.Gamma1 M)) ≤ F
-    rw [IntermediateField.adjoin_le_iff]
-    rintro _ ⟨wt, f, g, pf, pg, hf, hg, hg0, rfl⟩
-    have hg0' : intSeriesC (ResidueField A) pg ≠ 0 := by
-      intro h0
-      apply hg0
-      rw [← coeffMap_residueToK_intSeriesC k D.hp0 D.hAp, h0, map_zero]
-    have hmem : intSeriesC (ResidueField A) pf / intSeriesC (ResidueField A) pg ∈
-        x1FunctionFieldC (ResidueField A) M :=
-      div_mem_qExpFunctionFieldC f g hf hg hg0'
-    have := key _ hmem
-    rwa [map_div₀, coeffMap_residueToK_intSeriesC, coeffMap_residueToK_intSeriesC] at this
-  exact hle z.2
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
-
-theorem coe_mem_adjoin_red_of_mem_chartRing (hB : ∀ b ∈ B, b ∈ D.W₀)
-    (h6c : ∀ r₀ : LaurentSeries (ResidueField A),
-      r₀ ∈ x1FunctionFieldC (ResidueField A) M →
-      ∃ (f : ↥K) (x y : PowerSeries A), y.map (residue A) ≠ 0 ∧
-        (f : LaurentSeries L) * ofPowerSeries ℤ L (y.map (algebraMap A L)) = ofPowerSeries ℤ L (x.map (algebraMap A L)) ∧
-        toκ x / toκ y = r₀)
-    (hfrac : ∀ f : ↥D.W₀, ∃ a b : ↥B, D.gaussRed ⟨b, hB b b.2⟩ ≠ 0 ∧ ((f : ↥K) : ↥K) * (b : ↥K) = (a : ↥K))
-    (s : ↥B) (hfin : letI := (Polynomial.aeval (R := A) s).toRingHom.toAlgebra; Module.Finite (Polynomial A) ↥B)
-    (htr : Transcendental k (ρK D B hB s))
-    (hdvr : ∀ (𝔪 : Ideal ↥(Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B))) [𝔪.IsMaximal],
-      IsDiscreteValuationRing (Localization.AtPrime 𝔪))
-    (u : ↥(x1FunctionFieldC k M)) (hu : (u : LaurentSeries k) ∈ Red (A := A) (L := L) (K := K) (k := k) B)
-    (z : ↥(x1FunctionFieldC k M))
-    (hz : z ∈ AlgebraicCurve.CurveModel.chartRing k ({u} : Set ↥(x1FunctionFieldC k M))) :
-    (z : LaurentSeries k) ∈ Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B) := by
-  obtain ⟨hN, hD⟩ := isNoetherianRing_and_dimensionLEOne_adjoin_red D B hB s hfin htr
-  haveI := hN
-  haveI := hD
-  set R := Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B) with hR
-
-  rw [AlgebraicCurve.CurveModel.mem_chartRing_iff] at hz
-  have hle : ∀ x ∈ Algebra.adjoin k ({u} : Set ↥(x1FunctionFieldC k M)), (x : LaurentSeries k) ∈ R := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx =>
-      rw [Set.mem_singleton_iff] at hx
-      subst hx
-      exact Algebra.subset_adjoin hu
-    | algebraMap c => exact Subalgebra.algebraMap_mem R c
-    | add x y _ _ hx hy => rw [AddMemClass.coe_add]; exact Subalgebra.add_mem R hx hy
-    | mul x y _ _ hx hy => rw [MulMemClass.coe_mul]; exact Subalgebra.mul_mem R hx hy
-  let φ : ↥(Algebra.adjoin k ({u} : Set ↥(x1FunctionFieldC k M))) →+* ↥R :=
-    { toFun := fun x => ⟨((x : ↥(x1FunctionFieldC k M)) : LaurentSeries k), hle x x.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
-  have hz' : IsIntegral ↥R (z : LaurentSeries k) :=
-    hz.map_of_comp_eq φ ((x1FunctionFieldC k M).val : ↥(x1FunctionFieldC k M) →+* LaurentSeries k)
-      (by ext x; rfl)
-  exact mem_adjoin_of_isIntegral_of_dvr _ hdvr (coe_mem_adjoinField_red D B hB h6c hfrac z) hz'
 
 end Chart
 p2m_reactivate "P2MW.S_ModularCurve_XOne_isDiscreteValuationRing_localization_atPrime_adjoin_gaussReductions_chartAlg_x1.ModularCurve.GaussRedCore.Setup P2MW.S_ModularCurve_XOne_isDiscreteValuationRing_localization_atPrime_adjoin_gaussReductions_chartAlg_x1.ModularCurve P2MW.S_ModularCurve_XOne_isDiscreteValuationRing_localization_atPrime_adjoin_gaussReductions_chartAlg_x1.ModularCurve.GaussRedCore"

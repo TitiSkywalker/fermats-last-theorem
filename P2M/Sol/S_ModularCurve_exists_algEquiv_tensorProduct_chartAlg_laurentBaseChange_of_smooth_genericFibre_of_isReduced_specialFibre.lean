@@ -195,10 +195,6 @@ theorem coe_gB (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) (x : ↥F₀) 
     ((gB p F₀ x L b : ↥(laurentBaseChange L F₀)) : LaurentSeries L) = coeffEmb L ((b : ↥F₀) : LaurentSeries ℚ) :=
   rfl
 
-theorem gB_apply (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) (x : ↥F₀) (L : Type) [Field L] [CharZero L]
-    (b : ↥(TwoChartIntegralModel.chartAlg ℤp ↥F₀ ({x} : Set ↥F₀))) :
-    gB p F₀ x L b = coeffEmbK L F₀ (b : ↥F₀) := rfl
-
 noncomputable def psi (F₀ : IntermediateField ℚ (LaurentSeries ℚ)) (x : ↥F₀) (L : Type) [Field L] [CharZero L]
     (C : Type) [CommRing C] [Algebra ℤp C] [Algebra C ↥(laurentBaseChange L F₀)]
     [IsScalarTower ℤp C ↥(laurentBaseChange L F₀)] :

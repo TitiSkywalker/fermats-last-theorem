@@ -36,13 +36,6 @@ theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
 def place (q : ℕ) (hq : q.Prime) : HeightOneSpectrum (𝓞 ℚ) :=
   (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨q, hq⟩
 
-theorem natGenerator_place (q : ℕ) (hq : q.Prime) : Rat.HeightOneSpectrum.natGenerator (place q hq) = q := by
-  have := (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).apply_symm_apply ⟨q, hq⟩
-  exact congrArg Subtype.val this
-
-theorem natCast_mem_asIdeal_place (q : ℕ) (hq : q.Prime) : (q : 𝓞 ℚ) ∈ (place q hq).asIdeal := by
-  rw [natCast_mem_asIdeal_iff, natGenerator_place]
-
 theorem eq_place_of_mem {q : ℕ} (hq : q.Prime) {w : HeightOneSpectrum (𝓞 ℚ)} (hw : (q : 𝓞 ℚ) ∈ w.asIdeal) :
     w = place q hq := by
   rw [natCast_mem_asIdeal_iff] at hw

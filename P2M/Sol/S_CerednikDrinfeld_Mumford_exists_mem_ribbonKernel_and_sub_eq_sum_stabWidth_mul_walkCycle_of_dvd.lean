@@ -28,10 +28,6 @@ theorem exists_smul_eq_out (d : 𝒯.Dart) :
   have h := Quotient.out_eq (Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯)
   exact (quotEdge_eq_iff _ _).1 h
 
-theorem exists_smul_eq_out' (q : QuotEdge G 𝒯) (d : 𝒯.Dart) (h : Quotient.mk (orbitRel G 𝒯.Dart) d = q) :
-    ∃ g : G, g • d = q.out := by
-  subst h; exact exists_smul_eq_out d
-
 section Colour
 
 variable (τ : W → ZMod 2) (hτ : ∀ (g : G) (w : W), τ (g • w) = τ w) (hadj : ∀ u v : W, 𝒯.Adj u v → τ u ≠ τ v)

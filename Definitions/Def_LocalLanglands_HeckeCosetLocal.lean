@@ -355,44 +355,6 @@ theorem finite_image_mul_diagPi (hϖirr : Irreducible ϖ)
     exact (Ideal.Quotient.mk_out _).symm
   · exact ⟨none, hinf⟩
 
-noncomputable def localHeckeOperator (hϖirr : Irreducible ϖ)
-    [Finite (R ⧸ Ideal.span {ϖ})]
-    {A : Type*} [AddCommMonoid A] [DistribMulAction (GL (Fin 2) K) A]
-    (S : Type*) [Ring S] [Module S A] [SMulCommClass (GL (Fin 2) K) S A] :
-    MulAction.fixedPoints (integralSubgroup R K) A
-      →ₗ[S] MulAction.fixedPoints (integralSubgroup R K) A :=
-  AbstractHeckeOperator.HeckeOperator (R := S) (diagPi ϖ hϖ0) (integralSubgroup R K)
-    (integralSubgroup R K) (finite_image_mul_diagPi ϖ hϖ0 hϖirr)
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem three_distinct_cosets (hϖirr : Irreducible ϖ) :
-    (QuotientGroup.mk (localRepSome ϖ hϖ0 0) : _ ⧸ integralSubgroup R K)
-        ≠ QuotientGroup.mk (localRepSome ϖ hϖ0 1)
-      ∧ (QuotientGroup.mk (localRepSome ϖ hϖ0 0) : _ ⧸ integralSubgroup R K)
-          ≠ QuotientGroup.mk (localRepInf ϖ hϖ0)
-      ∧ (QuotientGroup.mk (localRepSome ϖ hϖ0 1) : _ ⧸ integralSubgroup R K)
-          ≠ QuotientGroup.mk (localRepInf ϖ hϖ0) := by
-  refine ⟨fun h => ?_, mk_localRepSome_ne_mk_localRepInf ϖ hϖ0 hϖirr.not_isUnit 0,
-    mk_localRepSome_ne_mk_localRepInf ϖ hϖ0 hϖirr.not_isUnit 1⟩
-  have := dvd_sub_of_mk_localRepSome_eq ϖ hϖ0 h
-  rw [sub_zero] at this
-  exact hϖirr.not_isUnit (isUnit_of_dvd_one this)
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem localRepInf_not_covered_by_finite (hϖirr : Irreducible ϖ) :
-    ∀ b : R, (QuotientGroup.mk (localRepInf ϖ hϖ0) : _ ⧸ integralSubgroup R K)
-      ≠ QuotientGroup.mk (localRepSome ϖ hϖ0 b) :=
-  fun b h => mk_localRepSome_ne_mk_localRepInf ϖ hϖ0 hϖirr.not_isUnit b h.symm
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-theorem localRepSome_collapse_of_isUnit (hϖu : IsUnit ϖ) (b : R) :
-    (QuotientGroup.mk (localRepSome ϖ hϖ0 b) : _ ⧸ integralSubgroup R K)
-      = QuotientGroup.mk (localRepSome ϖ hϖ0 0) :=
-  mk_localRepSome_eq_of_dvd_sub ϖ hϖ0 hϖu.dvd
-
 end Defs
 
 end LocalGL2

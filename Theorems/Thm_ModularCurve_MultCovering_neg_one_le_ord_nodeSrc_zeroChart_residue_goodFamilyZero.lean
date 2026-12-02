@@ -15,10 +15,3 @@ set_option synthInstance.maxHeartbeats 400000
 
 open AlgebraicCurve IsLocalRing ModularCurve.MultCovering
 
-theorem ModularCurve.MultCovering.neg_one_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
-    {r : ℕ} (Φ : FamCtx p r)
-    (hw : ∀ e, ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728) :
-    ∃ hint : ∀ l, goodFamilyZero Φ.toFamData l ∈ (zeroChart Γ).integers,
-      ∀ (e : Fin (mAnnuli p)) (l : Fin r),
-        -1 ≤ (nodeSrc Γ e).ord ((zeroChart Γ).residue ⟨goodFamilyZero Φ.toFamData l, hint l⟩) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_neg_one_le_ord_nodeSrc_zeroChart_residue_goodFamilyZero.solution

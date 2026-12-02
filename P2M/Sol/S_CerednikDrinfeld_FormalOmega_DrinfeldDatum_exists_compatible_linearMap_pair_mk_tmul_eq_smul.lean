@@ -72,12 +72,6 @@ theorem inclBaseChange_tmul {M₁ M₂ : FullLattice 𝒪 K} (h : M₁.1 ≤ M�
     inclBaseChange B h (b ⊗ₜ[𝒪] v) = b ⊗ₜ[𝒪] (⟨v, h v.2⟩ : ↥M₂.1) :=
   rfl
 
-theorem smulInto_baseChange_tmul {M' M : FullLattice 𝒪 K} (hπM : ∀ v ∈ M.1, algebraMap 𝒪 K π • v ∈ M'.1) (b : B)
-    (v : ↥M.1) :
-    ((smulInto π hπM).baseChange B : latticeBaseChange 𝒪 K B M →ₗ[B] latticeBaseChange 𝒪 K B M') (b ⊗ₜ[𝒪] v) =
-      b ⊗ₜ[𝒪] (smulInto π hπM v) :=
-  LinearMap.baseChange_tmul _ _ _
-
 theorem inclBaseChange_surjective_of_eq (C : Type) [CommRing C] [Algebra 𝒪 C] {M₁ M₂ : FullLattice 𝒪 K} (h : M₁.1 ≤ M₂.1)
     (he : M₁.1 = M₂.1) : Function.Surjective (inclBaseChange C h) := by
   have hs : Function.Surjective (Submodule.inclusion h) := by

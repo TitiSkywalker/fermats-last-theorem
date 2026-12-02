@@ -101,18 +101,6 @@ theorem residue_intCast_ne_zero (hℓ : ℓ.Prime) (hA : A.LiesOverPrime ℓ) {n
     (hn : ¬(ℓ : ℤ) ∣ n) : residue A ((n : ℤ) : A) ≠ 0 :=
   (residue_ne_zero_iff_isUnit _).mpr (intCast_isUnit_of_not_dvd hℓ hA hn)
 
-theorem gate_not_liesOverPrime_of_ne (hℓ : ℓ.Prime) (hA : A.LiesOverPrime ℓ) {q : ℕ}
-    (hq : q.Prime) (hne : q ≠ ℓ) : ¬A.LiesOverPrime q := by
-  intro hq'
-  have hqmem : ((q : ℕ) : A) ∈ maximalIdeal A := natCast_mem_maximalIdeal_of_liesOverPrime hq'
-  have hqdvd : ¬(ℓ : ℤ) ∣ (q : ℤ) := by
-    intro h
-    rcases (Nat.prime_dvd_prime_iff_eq hℓ hq).mp (Int.natCast_dvd_natCast.mp h) with rfl
-    exact hne rfl
-  have := intCast_isUnit_of_not_dvd hℓ hA hqdvd
-  rw [IsLocalRing.mem_maximalIdeal] at hqmem
-  exact hqmem (by exact_mod_cast this)
-
 end IntegerUnits
 
 section Algebraicity
@@ -171,16 +159,6 @@ theorem isAlgebraic_residue [CharZero L] [Algebra ℚ L]
       ← aeval_def]
     exact hPres
 
-theorem gate_isAlgebraic_int_vacuous_of_charP {R : Type*} [CommRing R] [Nontrivial R]
-    {ℓ : ℕ} (hℓ : ℓ.Prime) [CharP R ℓ] (x : R) : IsAlgebraic ℤ x := by
-  refine ⟨C (ℓ : ℤ) * X, ?_, ?_⟩
-  · intro h
-    have hc := congrArg (fun q : ℤ[X] => q.coeff 1) h
-    simp only [coeff_C_mul, coeff_X_one, mul_one, coeff_zero] at hc
-    have h2 := hℓ.two_le
-    omega
-  · simp
-
 end Algebraicity
 
 section Identification
@@ -230,9 +208,6 @@ theorem reduceAt_of_mem {a : L} (h : a ∈ A) :
     reduceAt A hA a = residueFieldEquivAlgebraicClosure A hA (residue A ⟨a, h⟩) :=
   dif_pos h
 
-theorem reduceAt_of_notMem {a : L} (h : a ∉ A) : reduceAt A hA a = 0 :=
-  dif_neg h
-
 @[simp]
 theorem reduceAt_coe (a : A) :
     reduceAt A hA (a : L) = residueFieldEquivAlgebraicClosure A hA (residue A a) :=
@@ -248,28 +223,6 @@ theorem reduceAt_one : reduceAt A hA (1 : L) = 1 := by
   have h := reduceAt_coe (A := A) (hA := hA) (1 : A)
   simpa using h
 
-theorem reduceAt_add {a b : L} (ha : a ∈ A) (hb : b ∈ A) :
-    reduceAt A hA (a + b) = reduceAt A hA a + reduceAt A hA b := by
-  rw [reduceAt_of_mem ha, reduceAt_of_mem hb, reduceAt_of_mem (A.add_mem _ _ ha hb),
-    show (⟨a + b, A.add_mem _ _ ha hb⟩ : A) = ⟨a, ha⟩ + ⟨b, hb⟩ from rfl, map_add, map_add]
-
-theorem reduceAt_mul {a b : L} (ha : a ∈ A) (hb : b ∈ A) :
-    reduceAt A hA (a * b) = reduceAt A hA a * reduceAt A hA b := by
-  rw [reduceAt_of_mem ha, reduceAt_of_mem hb, reduceAt_of_mem (A.mul_mem _ _ ha hb),
-    show (⟨a * b, A.mul_mem _ _ ha hb⟩ : A) = ⟨a, ha⟩ * ⟨b, hb⟩ from rfl, map_mul, map_mul]
-
-theorem reduceAt_surjective : Function.Surjective (reduceAt A hA) := by
-  intro y
-  obtain ⟨a, ha⟩ :=
-    residue_surjective (R := A) ((residueFieldEquivAlgebraicClosure A hA).symm y)
-  exact ⟨(a : L), by rw [reduceAt_coe, ha, RingEquiv.apply_symm_apply]⟩
-
-theorem reduceAt_eq_zero_iff_of_mem {a : L} (h : a ∈ A) :
-    reduceAt A hA a = 0 ↔ (⟨a, h⟩ : A) ∈ maximalIdeal A := by
-  rw [reduceAt_of_mem h,
-    map_eq_zero_iff _ (residueFieldEquivAlgebraicClosure A hA).injective]
-  exact residue_eq_zero_iff _
-
 @[simp]
 theorem reduceAt_intCast (n : ℤ) :
     reduceAt A hA ((n : ℤ) : L) = ((n : ℤ) : AlgebraicClosure (ZMod ℓ)) := by
@@ -283,21 +236,6 @@ theorem reduceAt_natCast (n : ℕ) :
   have h := reduceAt_intCast (A := A) (hA := hA) (n : ℤ)
   push_cast at h
   exact h
-
-theorem reduceAt_residueChar : reduceAt A hA ((ℓ : ℕ) : L) = 0 := by
-  rw [reduceAt_natCast]
-  exact CharP.cast_eq_zero (AlgebraicClosure (ZMod ℓ)) ℓ
-
-theorem reduceAt_intCast_ne_zero {n : ℤ} (hn : ¬(ℓ : ℤ) ∣ n) :
-    reduceAt A hA ((n : ℤ) : L) ≠ 0 := by
-  rw [reduceAt_intCast]
-  intro h
-  apply hn
-  rw [show ((n : ℤ) : AlgebraicClosure (ZMod ℓ))
-      = algebraMap (ZMod ℓ) (AlgebraicClosure (ZMod ℓ)) ((n : ℤ) : ZMod ℓ) from
-    (map_intCast _ n).symm] at h
-  exact (ZMod.intCast_zmod_eq_zero_iff_dvd n ℓ).mp
-    ((map_eq_zero_iff _ (algebraMap (ZMod ℓ) (AlgebraicClosure (ZMod ℓ))).injective).mp h)
 
 end ReduceAt
 

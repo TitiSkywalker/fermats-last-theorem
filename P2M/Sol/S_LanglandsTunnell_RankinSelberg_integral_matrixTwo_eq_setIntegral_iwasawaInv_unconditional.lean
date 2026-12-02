@@ -365,9 +365,6 @@ theorem dom_ae_eq_region : dom =ᵐ[volume] region := by
   · rw [Set.diff_eq_empty.2 hsub]; exact measure_empty
   · exact measure_mono_null hdiff (measure_union_null_iff.2 ⟨volume_null_y₁, volume_null_last _⟩)
 
-theorem measurableSet_region : MeasurableSet region :=
-  MeasurableSet.univ.prod (MeasurableSet.univ.prod (measurableSet_Ioi.prod measurableSet_Ioc))
-
 abbrev M : Type := Fin 2 → Fin 2 → ℝ
 
 def T : M ≃ᵐ P :=

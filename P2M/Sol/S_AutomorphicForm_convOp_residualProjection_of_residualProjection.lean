@@ -201,18 +201,6 @@ end Ws31.Adjoint
 namespace Ws31
 namespace PairForm
 
-theorem norm_integral_mul_conj_le {X : Type*} [MeasurableSpace X] (ν : Measure X)
-    (φ ψ : X → ℂ) (hφ : MemLp φ 2 ν) (hψ : MemLp ψ 2 ν) :
-    ‖∫ x, φ x * conj (ψ x) ∂ν‖ ≤ (eLpNorm φ 2 ν).toReal * (eLpNorm ψ 2 ν).toReal := by
-  have h1 : ∫ x, φ x * conj (ψ x) ∂ν = inner ℂ (hψ.toLp ψ) (hφ.toLp φ) := by
-    rw [MeasureTheory.L2.inner_def]
-    refine integral_congr_ae ?_
-    filter_upwards [hφ.coeFn_toLp, hψ.coeFn_toLp] with x hx1 hx2
-    rw [hx1, hx2, RCLike.inner_apply, mul_comm]
-  rw [h1]
-  calc ‖inner ℂ (hψ.toLp ψ) (hφ.toLp φ)‖ ≤ ‖hψ.toLp ψ‖ * ‖hφ.toLp φ‖ := norm_inner_le_norm _ _
-    _ = (eLpNorm φ 2 ν).toReal * (eLpNorm ψ 2 ν).toReal := by rw [Lp.norm_toLp, Lp.norm_toLp, mul_comm]
-
 theorem comp_mul_mem_residualSpan (K : Type) [Field K] [NumberField K]
     (Z : Subgroup (AdeleRing (𝓞 K) K)ˣ) (ξ : Z →* ℂˣ) (r : AdelicGL2 (𝓞 K) K → ℂ)
     (hr : r ∈ AutomorphicForm.residualSpan (𝓞 K) K Z ξ) (y : AdelicGL2 (𝓞 K) K) :

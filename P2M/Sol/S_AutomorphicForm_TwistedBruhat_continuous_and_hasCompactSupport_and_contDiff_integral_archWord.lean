@@ -46,36 +46,6 @@ theorem secondCountableTopology_gl : SecondCountableTopology (GL (Fin 2) (Infini
     (MulOpposite.opHomeomorph (M := Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L))).symm.secondCountableTopology
   exact Units.isInducing_embedProduct.secondCountableTopology
 
-theorem locallyCompactSpace_matrix : LocallyCompactSpace (Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) :=
-  inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → InfiniteAdeleRing L))
-
-theorem t2Space_matrix : T2Space (Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing L)) :=
-  inferInstanceAs (T2Space (Fin 2 → Fin 2 → InfiniteAdeleRing L))
-
-theorem locallyCompactSpace_gl : LocallyCompactSpace (GL (Fin 2) (InfiniteAdeleRing L)) := by
-  haveI := locallyCompactSpace_matrix L
-  haveI := t2Space_matrix L
-  exact Units.isClosedEmbedding_embedProduct.locallyCompactSpace
-
-theorem locallyCompactSpace_units : LocallyCompactSpace (InfiniteAdeleRing L)ˣ :=
-  Units.isClosedEmbedding_embedProduct.locallyCompactSpace
-
-theorem t2Space_gl : T2Space (GL (Fin 2) (InfiniteAdeleRing L)) := by
-  haveI := t2Space_matrix L
-  exact Units.isEmbedding_embedProduct.t2Space
-
-theorem continuous_unipotentGL2 {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] :
-    Continuous (unipotentGL2 : R → GL (Fin 2) R) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> fun_prop
-  · have : ∀ x : R, ((unipotentGL2 x)⁻¹ : GL (Fin 2) R) = unipotentGL2 (-x) := fun x => by
-      apply inv_eq_of_mul_eq_one_right
-      rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero]
-    simp_rw [this]
-    refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> fun_prop
-
 theorem continuous_diagOne {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R] :
     Continuous (diagOne : Rˣ → GL (Fin 2) R) := by
   have h1 : Continuous (fun u : Rˣ => ((diagOne u : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R)) := by
@@ -108,13 +78,6 @@ theorem continuous_archEntries : Continuous (archEntries L) := by
   refine continuous_pi fun i => continuous_pi fun j => ?_
   exact (NumberField.AdelicBox.continuous_ringEquiv_mixedSpace L).comp (Units.continuous_val.matrix_elem i j)
 
-theorem continuous_of_isArchTestFactor {φ : GL (Fin 2) (InfiniteAdeleRing L) → ℂ} (hφ : IsArchTestFactor L φ) :
-    Continuous φ := by
-  obtain ⟨⟨Φ, hΦ, hφΦ⟩, -⟩ := hφ
-  have : φ = Φ ∘ archEntries L := funext hφΦ
-  rw [this]
-  exact hΦ.continuous.comp (continuous_archEntries L)
-
 noncomputable def word (A : InfiniteAdeleRing L ≃+* InfiniteAdeleRing L) (y : InfiniteAdeleRing L)
     (p : (InfiniteAdeleRing L)ˣ × GL (Fin 2) (InfiniteAdeleRing L) × (InfiniteAdeleRing L)ˣ) :
     GL (Fin 2) (InfiniteAdeleRing L) :=
@@ -122,22 +85,6 @@ noncomputable def word (A : InfiniteAdeleRing L ≃+* InfiniteAdeleRing L) (y : 
     diagOne (Units.map A.toRingHom.toMonoidHom p.1 * p.1⁻¹) *
     Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map A.toRingHom.toMonoidHom p.2.2) *
     Matrix.GeneralLinearGroup.map A.toRingHom p.2.1
-
-theorem continuous_word (A : InfiniteAdeleRing L ≃+* InfiniteAdeleRing L) (hA : Continuous A) :
-    Continuous (fun q : InfiniteAdeleRing L × (InfiniteAdeleRing L)ˣ × GL (Fin 2) (InfiniteAdeleRing L) ×
-      (InfiniteAdeleRing L)ˣ => word L A q.1 q.2) := by
-  have hAu : Continuous (Units.map A.toRingHom.toMonoidHom : (InfiniteAdeleRing L)ˣ → (InfiniteAdeleRing L)ˣ) :=
-    Continuous.units_map _ hA
-  unfold word
-  refine ((((Continuous.inv ?_).mul ?_).mul ?_).mul ?_).mul ?_
-  · exact continuous_fst.comp (continuous_snd.comp continuous_snd)
-  · refine continuous_unipotentGL2.comp (continuous_fst.mul ?_)
-    exact Units.continuous_coe_inv.comp (continuous_fst.comp continuous_snd)
-  · refine continuous_diagOne.comp ?_
-    exact (hAu.comp (continuous_fst.comp continuous_snd)).mul
-      ((continuous_fst.comp continuous_snd).inv)
-  · exact continuous_scalar.comp (hAu.comp (continuous_snd.comp (continuous_snd.comp continuous_snd)))
-  · exact (continuous_glMap A hA).comp (continuous_fst.comp (continuous_snd.comp continuous_snd))
 
 end Topology
 

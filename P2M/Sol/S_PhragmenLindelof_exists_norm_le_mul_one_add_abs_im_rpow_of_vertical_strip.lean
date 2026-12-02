@@ -8,11 +8,6 @@ open Complex Set Filter Topology
 
 namespace R4PLpoly
 
-theorem re_add_shift {a b : ℝ} (z : ℂ) (hza : a ≤ z.re) (hzb : z.re ≤ b) :
-    1 ≤ (z + ((1 - a : ℝ) : ℂ)).re ∧ (z + ((1 - a : ℝ) : ℂ)).re ≤ 1 + (b - a) := by
-  simp only [add_re, ofReal_re]
-  constructor <;> linarith
-
 theorem norm_shift_lower {a : ℝ} (z : ℂ) (hza : a ≤ z.re) :
     (1 + |z.im|) / 2 ≤ ‖z + ((1 - a : ℝ) : ℂ)‖ := by
   set w : ℂ := z + ((1 - a : ℝ) : ℂ) with hw

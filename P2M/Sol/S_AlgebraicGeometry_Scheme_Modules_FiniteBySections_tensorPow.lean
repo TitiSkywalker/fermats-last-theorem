@@ -32,11 +32,6 @@ variable {R : Type u} [CommRing R] {X : Scheme.{u}}
 abbrev resTop (M : X.Modules) (s : Γ(M, ⊤)) (V : X.Opens) : Γ(M, V) :=
   M.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op s
 
-theorem resTop_map {M : X.Modules} (s : Γ(M, ⊤)) {V W : X.Opens} (h : W ≤ V) :
-    M.presheaf.map (homOfLE h).op (resTop M s V) = resTop M s W := by
-  simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
-  rfl
-
 theorem isFrameOn_top_iff {M : X.Modules} (s : Γ(M, ⊤)) (V : X.Opens) :
     IsFrameOn s V ↔ ∀ W : X.Opens, W ≤ V →
       Function.Bijective fun g : Γ(X, W) => g • (M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op s : Γ(M, W)) :=

@@ -26,9 +26,6 @@ theorem shift (hx : IsSol a b c x) (j : ℕ) : IsSol a b c (fun n => x (n + j)) 
     show n + j + 1 = n + 1 + j by ring] at this
   exact this
 
-theorem add (hx : IsSol a b c x) (hy : IsSol a b c y) : IsSol a b c (fun n => x n + y n) := by
-  intro n; simp only [hx n, hy n]; ring
-
 theorem sub (hx : IsSol a b c x) (hy : IsSol a b c y) : IsSol a b c (fun n => x n - y n) := by
   intro n; simp only [hx n, hy n]; ring
 

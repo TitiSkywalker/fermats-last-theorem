@@ -24,9 +24,6 @@ def curryFun (f : MvPowerSeries (σ ⊕ τ) R) : MvPowerSeries σ (MvPowerSeries
 def uncurryFun (g : MvPowerSeries σ (MvPowerSeries τ R)) : MvPowerSeries (σ ⊕ τ) R :=
   fun d => g (d.comapDomain Sum.inl Sum.inl_injective.injOn) (d.comapDomain Sum.inr Sum.inr_injective.injOn)
 
-theorem coeff_coeff_curryFun (f : MvPowerSeries (σ ⊕ τ) R) (d₁ : σ →₀ ℕ) (d₂ : τ →₀ ℕ) :
-    MvPowerSeries.coeff d₂ (MvPowerSeries.coeff d₁ (curryFun f)) = MvPowerSeries.coeff (d₁.sumElim d₂) f := rfl
-
 omit [CommRing R] in
 theorem uncurryFun_curryFun [CommRing R] (f : MvPowerSeries (σ ⊕ τ) R) : uncurryFun (curryFun f) = f := by
   funext d
@@ -183,17 +180,6 @@ theorem exists_le_degree_eq (N : ℕ) (x : σ →₀ ℕ) (hx : N ≤ x.degree) 
     · rw [Finsupp.single_apply, if_neg h]
       omega
 
-omit [Finite σ] in
-
-theorem monomial_one_mem_pow_span_X (y : σ →₀ ℕ) :
-    (monomial y (1 : R) : MvPowerSeries σ R) ∈
-      Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ y.degree := by
-  classical
-  rw [MvPowerSeries.monomial_one_eq, Finsupp.prod, Finsupp.degree_apply,
-    ← Finset.prod_pow_eq_pow_sum]
-  refine Ideal.prod_mem_prod fun i _ => ?_
-  exact Ideal.pow_mem_pow (Ideal.subset_span (Set.mem_range_self i)) _
-
 theorem mem_of_forall_coeff_eq_zero_of_forall_monomial_mem (N : ℕ) (I : Ideal (MvPowerSeries σ R))
     (hI : ∀ y : σ →₀ ℕ, y.degree = N → (monomial y (1 : R) : MvPowerSeries σ R) ∈ I)
     (q : MvPowerSeries σ R) (hq : ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) : q ∈ I := by
@@ -247,12 +233,6 @@ theorem mem_of_forall_coeff_eq_zero_of_forall_monomial_mem (N : ℕ) (I : Ideal 
   refine Ideal.sum_mem _ fun y hy => ?_
   exact Ideal.mul_mem_right _ _ (hI y ((hmemD y).mp hy))
 
-theorem mem_pow_span_X_of_forall_coeff_eq_zero (N : ℕ) (q : MvPowerSeries σ R)
-    (hq : ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) :
-    q ∈ Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N :=
-  mem_of_forall_coeff_eq_zero_of_forall_monomial_mem N _
-    (fun y hy => hy ▸ monomial_one_mem_pow_span_X (R := R) y) q hq
-
 end L0
 
 section Bridges
@@ -270,10 +250,6 @@ def lowVanishing (σ : Type w) (R : Type u) [CommRing R] (N : ℕ) : Ideal (MvPo
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
     have hj : ij.2 ≤ x := hij ▸ le_add_self
     rw [hq ij.2 ((Finsupp.degree_mono hj).trans_lt hx), mul_zero]
-
-theorem mem_lowVanishing_iff (N : ℕ) (q : MvPowerSeries σ R) :
-    q ∈ lowVanishing σ R N ↔ ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0 :=
-  Iff.rfl
 
 theorem span_X_le_lowVanishing_one :
     Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ≤ lowVanishing σ R 1 := by
@@ -311,16 +287,6 @@ theorem pow_span_X_le_of_forall_monomial_mem [Finite σ] (N : ℕ) (I : Ideal (M
     (hI : ∀ y : σ →₀ ℕ, y.degree = N → (monomial y (1 : R) : MvPowerSeries σ R) ∈ I) :
     Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
   mem_of_forall_coeff_eq_zero_of_forall_monomial_mem N I hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem pow_span_X_le_of_forall_coeff_eq_zero_imp_mem (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hI : ∀ q : MvPowerSeries σ R, (∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) → q ∈ I) :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
-  hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem mem_of_pow_span_X_le [Finite σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hN : Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I)
-    (q : MvPowerSeries σ R) (hq : ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) : q ∈ I :=
-  hN (mem_pow_span_X_of_forall_coeff_eq_zero N q hq)
 
 theorem pow_span_X_le_of_forall_X_pow_mem [Fintype σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
     (hI : ∀ i : σ, (X i : MvPowerSeries σ R) ^ N ∈ I) :
@@ -397,9 +363,6 @@ theorem ker_θ : RingHom.ker (θ (S := S) (σ := σ) φ) =
 def θbar : (MvPowerSeries σ A ⧸ Ideal.span (Set.range fun i => (MvPowerSeries.C (φ i) : MvPowerSeries σ A))) ≃ₐ[S]
     MvPowerSeries σ (A ⧸ Ideal.span (Set.range φ)) :=
   (Ideal.quotientEquivAlgOfEq S (ker_θ (S := S) (σ := σ) φ)).symm.trans (Ideal.quotientKerAlgEquivOfSurjective (θ_surjective φ))
-
-theorem θbar_mk (p : MvPowerSeries σ A) :
-    θbar (S := S) φ (Ideal.Quotient.mk _ p) = MvPowerSeries.map (Ideal.Quotient.mk (Ideal.span (Set.range φ))) p := rfl
 
 end ModCoeff
 

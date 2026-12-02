@@ -100,11 +100,6 @@ theorem exists_v_le_exp (x : F) : ∃ j : ℕ, Valued.v x ≤ WithZero.exp (j : 
     rw [WithZero.exp_le_exp]
     exact Int.self_le_toNat _
 
-theorem v_eq_one_of_sub_one_lt {x : F} (hx : Valued.v (x - 1) < 1) : Valued.v x = 1 := by
-  have : x = 1 + (x - 1) := by ring
-  rw [this]
-  exact Valuation.map_one_add_of_lt _ hx
-
 theorem v_inv_sub_one {x : F} (h1 : Valued.v x = 1) : Valued.v (x⁻¹ - 1) = Valued.v (x - 1) := by
   have hx0 := ne_zero_of_v_eq_one h1
   have : x⁻¹ - 1 = x⁻¹ * (-(x - 1)) := by field_simp; ring
@@ -197,8 +192,6 @@ def stab (W : G → ℂ) : Subgroup G where
     have := ha (g * a⁻¹)
     rw [inv_mul_cancel_right] at this
     exact this.symm
-
-theorem mem_stab {W : G → ℂ} {h : G} : h ∈ stab W ↔ ∀ g, W (g * h) = W g := Iff.rfl
 
 variable (p) in
 
@@ -845,20 +838,8 @@ theorem K1_le_K1 {c b : ℕ} (hcb : c ≤ b) : PsNvLocal.K1 p b ≤ PsNvLocal.K1
     ⟨hm.integral, hm.lowerLeft.trans hle, hm.lowerRight.trans hle⟩
   exact ⟨key _ hk.1, key _ hk.2⟩
 
-theorem localLevelOne_top_eq_K1_zero :
-    AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ = PsNvLocal.K1 p 0 := by
-  rw [PsNvLocal.K1, pow_zero, Ideal.one_eq_top]
-
 theorem unipotent_eq (x : F) : (UnramifiedWhittaker.unipotent x : G) = AutomorphicForm.unipotentGL2 x :=
   Units.ext rfl
-
-theorem diagZ_eq_diagOne (π : F) (hπ : π ≠ 0) (m : ℤ) :
-    (diagZ π hπ m : G) = AdelicLevel.diagOne ((Units.mk0 π hπ) ^ m) := by
-  refine Units.ext ?_
-  change (!![π ^ m, 0; 0, 1] : Mat) = _
-  ext i j
-  rw [AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp
 
 section Transport
 

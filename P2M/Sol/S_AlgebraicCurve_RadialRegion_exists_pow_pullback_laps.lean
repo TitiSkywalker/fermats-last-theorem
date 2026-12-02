@@ -347,17 +347,11 @@ theorem efold_q (R : RadialRegion) (e : ℕ) (he : e ≠ 0) : (efold R e he).q =
 
 theorem efold_N (R : RadialRegion) (e : ℕ) (he : e ≠ 0) : (efold R e he).N = e * R.N := rfl
 
-theorem efold_r (R : RadialRegion) (e : ℕ) (he : e ≠ 0) (ψ : ℝ) :
-    (efold R e he).r ψ = (R.r (e * ψ)) ^ ((e : ℝ)⁻¹) := rfl
-
 def lapIdx (R : RadialRegion) (e : ℕ) (he : e ≠ 0) (j : Fin e) (k : Fin R.N) :
     Fin (efold R e he).N :=
   ⟨j.val * R.N + k.val, by
     show j.val * R.N + k.val < e * R.N
     exact lap_lt j.isLt k.isLt⟩
-
-theorem lapIdx_val (R : RadialRegion) (e : ℕ) (he : e ≠ 0) (j : Fin e) (k : Fin R.N) :
-    (lapIdx R e he j k).val = j.val * R.N + k.val := rfl
 
 theorem lapIdx_injective (R : RadialRegion) (e : ℕ) (he : e ≠ 0) :
     Function.Injective (fun jk : Fin e × Fin R.N => lapIdx R e he jk.1 jk.2) := by
@@ -461,11 +455,6 @@ theorem mem_Kint_iff (R : RadialRegion) (e : ℕ) (he : e ≠ 0) (u : ℂ) :
   rw [sub_zero]
   exact norm_lt_rootRadius_iff R.hper R.hpos he R.q u
 
-theorem zero_mem_Kint (R : RadialRegion) (e : ℕ) (he : e ≠ 0) (h : R.q ∈ R.Kint) :
-    (0 : ℂ) ∈ (efold R e he).Kint := by
-  rw [mem_Kint_iff, zero_pow he, add_zero]
-  exact h
-
 theorem loop_pow (R : RadialRegion) (e : ℕ) (he : e ≠ 0) (ψ : ℝ) :
     R.q + ((efold R e he).loop ψ) ^ e = R.loop (e * ψ) := by
   have hA : (0 : ℝ) ≤ R.r (e * ψ) := (R.hpos _).le
@@ -535,10 +524,6 @@ private theorem injOn_loop_of_radialRegion (S : RadialRegion) :
     omega
   rw [hreal, hn0]
   simp
-
-theorem injOn_loop (R : RadialRegion) (e : ℕ) (he : e ≠ 0) :
-    Set.InjOn (efold R e he).loop (Set.Ico 0 (2 * Real.pi)) :=
-  injOn_loop_of_radialRegion (efold R e he)
 
 private theorem arcLength_lt (R : RadialRegion) (hN : 2 ≤ R.N) (k : Fin R.N) :
     R.φs k.succ - R.φs k.castSucc < 2 * Real.pi := by

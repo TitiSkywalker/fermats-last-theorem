@@ -32,9 +32,6 @@ theorem Xmap_comp {U V W : X.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (k :
     X.presheaf.map j (X.presheaf.map i x) = X.presheaf.map k x := by
   rw [← CategoryTheory.comp_apply, ← Functor.map_comp, op_hom_eq (i ≫ j) k]
 
-theorem Mmap_congr (M : X.Modules) {U V : X.Opens} (i j : op U ⟶ op V) (x : Γ(M, U)) :
-    M.presheaf.map i x = M.presheaf.map j x := by rw [op_hom_eq i j]
-
 theorem Mmap_comp (M : X.Modules) {U V W : X.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (k : op U ⟶ op W)
     (x : Γ(M, U)) : M.presheaf.map j (M.presheaf.map i x) = M.presheaf.map k x := by
   rw [← CategoryTheory.comp_apply, ← Functor.map_comp, op_hom_eq (i ≫ j) k]

@@ -36,29 +36,6 @@ lemma curve_a₃ : (curve W).a₃ = (W.a₃ : AlgebraicClosure ℚ) := by
   show algebraMap ℚ (AlgebraicClosure ℚ) ((Int.castRingHom ℚ) W.a₃) = _
   rw [eq_intCast, map_intCast]
 
-lemma curve_a₄ : (curve W).a₄ = (W.a₄ : AlgebraicClosure ℚ) := by
-  show algebraMap ℚ (AlgebraicClosure ℚ) ((Int.castRingHom ℚ) W.a₄) = _
-  rw [eq_intCast, map_intCast]
-
-lemma curve_a₆ : (curve W).a₆ = (W.a₆ : AlgebraicClosure ℚ) := by
-  show algebraMap ℚ (AlgebraicClosure ℚ) ((Int.castRingHom ℚ) W.a₆) = _
-  rw [eq_intCast, map_intCast]
-
-lemma equation_iff_cast (x y : AlgebraicClosure ℚ) :
-    (curve W).toAffine.Equation x y ↔
-      y ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * x * y + (W.a₃ : AlgebraicClosure ℚ) * y
-        = x ^ 3 + (W.a₂ : AlgebraicClosure ℚ) * x ^ 2 + (W.a₄ : AlgebraicClosure ℚ) * x
-          + (W.a₆ : AlgebraicClosure ℚ) := by
-  rw [equation_iff]
-  show y ^ 2 + (curve W).a₁ * x * y + (curve W).a₃ * y
-      = x ^ 3 + (curve W).a₂ * x ^ 2 + (curve W).a₄ * x + (curve W).a₆ ↔ _
-  rw [curve_a₁, curve_a₂, curve_a₃, curve_a₄, curve_a₆]
-
-lemma negY_cast (x y : AlgebraicClosure ℚ) :
-    (curve W).toAffine.negY x y = -y - (W.a₁ : AlgebraicClosure ℚ) * x - (W.a₃ : AlgebraicClosure ℚ) := by
-  show -y - (curve W).a₁ * x - (curve W).a₃ = _
-  rw [curve_a₁, curve_a₃]
-
 lemma addX_cast (x₁ x₂ L : AlgebraicClosure ℚ) :
     (curve W).toAffine.addX x₁ x₂ L
       = L ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * L - (W.a₂ : AlgebraicClosure ℚ) - x₁ - x₂ := by
@@ -79,47 +56,6 @@ end coefficients
 variable (W : WeierstrassCurve ℤ) (A : ValuationSubring (AlgebraicClosure ℚ))
 
 local notation "v" => ValuationSubring.valuation A
-
-lemma mem_of_equation {x y : AlgebraicClosure ℚ} (h : (curve W).toAffine.Equation x y)
-    (hx : x ∈ A) : y ∈ A := by
-  rw [equation_iff_cast] at h
-  by_contra hy
-  have hvy : 1 < v y := lt_of_not_ge fun hle => hy ((A.valuation_le_one_iff y).mp hle)
-  have hy0 : v y ≠ 0 := ne_of_gt (lt_trans zero_lt_one hvy)
-  have ha₁ : v (W.a₁ : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr (intCast_mem A _)
-  have ha₂ : v (W.a₂ : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr (intCast_mem A _)
-  have ha₃ : v (W.a₃ : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr (intCast_mem A _)
-  have ha₄ : v (W.a₄ : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr (intCast_mem A _)
-  have ha₆ : v (W.a₆ : AlgebraicClosure ℚ) ≤ 1 := (A.valuation_le_one_iff _).mpr (intCast_mem A _)
-  have hxv : v x ≤ 1 := (A.valuation_le_one_iff x).mpr hx
-
-  have hR : v (x ^ 3 + (W.a₂ : AlgebraicClosure ℚ) * x ^ 2 + (W.a₄ : AlgebraicClosure ℚ) * x
-      + (W.a₆ : AlgebraicClosure ℚ)) ≤ 1 := by
-    refine Valuation.map_add_le _ (Valuation.map_add_le _ (Valuation.map_add_le _ ?_ ?_) ?_) ha₆
-    · rw [map_pow]; exact pow_le_one₀ zero_le' hxv
-    · rw [map_mul, map_pow]; exact mul_le_one' ha₂ (pow_le_one₀ zero_le' hxv)
-    · rw [map_mul]; exact mul_le_one' ha₄ hxv
-
-  have h2 : v y < v (y ^ 2) := by
-    rw [map_pow, sq]
-    calc v y = v y * 1 := (mul_one _).symm
-      _ < v y * v y := mul_lt_mul_of_pos_left hvy (zero_lt_iff.mpr hy0)
-  have hxy : v ((W.a₁ : AlgebraicClosure ℚ) * x * y) ≤ v y := by
-    rw [map_mul, map_mul]
-    calc v (W.a₁ : AlgebraicClosure ℚ) * v x * v y ≤ 1 * 1 * v y :=
-          mul_le_mul' (mul_le_mul' ha₁ hxv) le_rfl
-      _ = v y := by rw [one_mul, one_mul]
-  have h3y : v ((W.a₃ : AlgebraicClosure ℚ) * y) ≤ v y := by
-    rw [map_mul]
-    calc v (W.a₃ : AlgebraicClosure ℚ) * v y ≤ 1 * v y := mul_le_mul' ha₃ le_rfl
-      _ = v y := one_mul _
-  have e1 : v (y ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * x * y) = v (y ^ 2) :=
-    Valuation.map_add_eq_of_lt_left _ (lt_of_le_of_lt hxy h2)
-  have e2 : v (y ^ 2 + (W.a₁ : AlgebraicClosure ℚ) * x * y + (W.a₃ : AlgebraicClosure ℚ) * y)
-      = v (y ^ 2) := by
-    rw [Valuation.map_add_eq_of_lt_left _ (by rw [e1]; exact lt_of_le_of_lt h3y h2), e1]
-  rw [h] at e2
-  exact absurd (hvy.trans (h2.trans_le (e2 ▸ hR))) (lt_irrefl 1)
 
 theorem node_chord_core {xs α β : AlgebraicClosure ℚ} (hxs : xs ∈ A) (hα : α ∈ A)
     (hsum : α + β = -(W.a₁ : AlgebraicClosure ℚ))

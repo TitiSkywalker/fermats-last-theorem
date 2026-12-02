@@ -137,41 +137,8 @@ variable {R : Type u} [CommRing R]
 variable {K0 K1 C0 C1 : Type u} [AddCommGroup K0] [Module R K0] [AddCommGroup K1] [Module R K1]
   [AddCommGroup C0] [Module R C0] [AddCommGroup C1] [Module R C1]
 
-theorem lid_baseChange_apply (f : C0 →ₗ[R] C1) (x : R ⊗[R] C0) :
-    TensorProduct.lid R C1 (f.baseChange R x) = f (TensorProduct.lid R C0 x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul r m => rw [LinearMap.baseChange_tmul, TensorProduct.lid_tmul, TensorProduct.lid_tmul, map_smul]
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
-
 variable (dK : K0 →ₗ[R] K1) (d : C0 →ₗ[R] C1) (ι0 : K0 →ₗ[R] C0) (ι1 : K1 →ₗ[R] C1)
   (comm : d ∘ₗ ι0 = ι1 ∘ₗ dK)
-
-theorem tmul_one_mem_ker {N P : Type u} [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P]
-    (f : N →ₗ[R] P) (x : LinearMap.ker f) :
-    (1 : R) ⊗ₜ[R] (x : N) ∈ LinearMap.ker (f.baseChange R) := by
-  rw [LinearMap.mem_ker, LinearMap.baseChange_tmul, LinearMap.mem_ker.mp x.2, tmul_zero]
-
-theorem kerMap_bijective (h : Function.Bijective (TwoChartCech.kerMapBaseChange dK d ι0 ι1 comm R)) :
-    Function.Bijective (TwoChartCech.kerMap dK d ι0 ι1 comm) := by
-  constructor
-  · intro x y hxy
-    have hv : ι0 x = ι0 y := congrArg Subtype.val hxy
-    have h1 : TwoChartCech.kerMapBaseChange dK d ι0 ι1 comm R ⟨_, tmul_one_mem_ker dK x⟩
-        = TwoChartCech.kerMapBaseChange dK d ι0 ι1 comm R ⟨_, tmul_one_mem_ker dK y⟩ := by
-      apply Subtype.ext
-      change ι0.baseChange R ((1 : R) ⊗ₜ[R] (x : K0)) = ι0.baseChange R ((1 : R) ⊗ₜ[R] (y : K0))
-      rw [LinearMap.baseChange_tmul, LinearMap.baseChange_tmul, hv]
-    have h2 := congrArg (fun z => TensorProduct.lid R K0 (Subtype.val z)) (h.1 h1)
-    simp only [TensorProduct.lid_tmul, one_smul] at h2
-    exact Subtype.ext h2
-  · intro y
-    obtain ⟨x, hx⟩ := h.2 ⟨_, tmul_one_mem_ker d y⟩
-    have hxv : ι0.baseChange R (x : R ⊗[R] K0) = (1 : R) ⊗ₜ[R] (y : C0) := congrArg Subtype.val hx
-    refine ⟨⟨TensorProduct.lid R K0 x, ?_⟩, Subtype.ext ?_⟩
-    · rw [LinearMap.mem_ker, ← lid_baseChange_apply, LinearMap.mem_ker.mp x.2, map_zero]
-    · change ι0 (TensorProduct.lid R K0 x) = y
-      rw [← lid_baseChange_apply, hxv, TensorProduct.lid_tmul, one_smul]
 
 end KerTransfer
 
@@ -190,15 +157,6 @@ def kerEquivOfEquiv (d : C0 →ₗ[A] C1) (d' : D0 →ₗ[A] D1) (E0 : C0 ≃ₗ
 theorem coe_kerEquivOfEquiv (d : C0 →ₗ[A] C1) (d' : D0 →ₗ[A] D1) (E0 : C0 ≃ₗ[A] D0) (E1 : C1 ≃ₗ[A] D1)
     (h : E1.toLinearMap ∘ₗ d = d' ∘ₗ E0.toLinearMap) (x : LinearMap.ker d) :
     (kerEquivOfEquiv d d' E0 E1 h x : D0) = E0 x := rfl
-
-theorem coe_kerEquivOfEquiv_symm (d : C0 →ₗ[A] C1) (d' : D0 →ₗ[A] D1) (E0 : C0 ≃ₗ[A] D0)
-    (E1 : C1 ≃ₗ[A] D1) (h : E1.toLinearMap ∘ₗ d = d' ∘ₗ E0.toLinearMap) (y : LinearMap.ker d') :
-    ((kerEquivOfEquiv d d' E0 E1 h).symm y : C0) = E0.symm y := by
-  set x := (kerEquivOfEquiv d d' E0 E1 h).symm y with hx
-  have hy : (kerEquivOfEquiv d d' E0 E1 h) x = y := LinearEquiv.apply_symm_apply _ _
-  have hcoe : E0 (x : C0) = (y : D0) := by
-    rw [← coe_kerEquivOfEquiv d d' E0 E1 h x, hy]
-  rw [← hcoe, LinearEquiv.symm_apply_apply]
 
 end KerOfEquiv
 

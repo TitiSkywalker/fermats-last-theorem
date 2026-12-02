@@ -488,12 +488,6 @@ theorem inclInf_jInv_mul_inclFin_j :
     IgusaScheme.coe_jInvChartInf, IgusaScheme.coe_jChartFin]
   exact inv_mul_cancel₀ (IgusaScheme.jFull_ne_zero N)
 
-theorem natCast_eq_inclFin : ((ℓ : ℕ) : ↥(IgusaScheme.chartAlgMid N ℓ)) = (IgusaScheme.inclFin N ℓ) (ℓ : ↥(IgusaScheme.chartAlgFin N ℓ)) :=
-  (map_natCast _ ℓ).symm
-
-theorem natCast_eq_inclInf : ((ℓ : ℕ) : ↥(IgusaScheme.chartAlgMid N ℓ)) = (IgusaScheme.inclInf N ℓ) (ℓ : ↥(IgusaScheme.chartAlgInf N ℓ)) :=
-  (map_natCast _ ℓ).symm
-
 variable {N ℓ}
 
 theorem map_inclFin_isPrime {𝔭 : Ideal ↥(IgusaScheme.chartAlgFin N ℓ)} (h𝔭 : 𝔭.IsPrime)

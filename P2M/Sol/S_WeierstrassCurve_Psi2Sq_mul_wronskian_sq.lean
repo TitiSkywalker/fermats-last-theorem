@@ -872,9 +872,6 @@ theorem Ψ₂Sq_eval_div (φ s : L W) (hs : s ≠ 0) :
 
 variable [CharZero K]
 
-theorem charZero_L : CharZero (L W) :=
-  charZero_of_injective_algebraMap (algebraMap K (L W)).injective
-
 theorem ΨSq_aeval_ne_zero (n : ℤ) (hn : n ≠ 0) : aeval (x₀ W) (W.ΨSq n) ≠ 0 := by
   intro h
   have h0 : W.ΨSq n = 0 := aeval_x₀_injective W (by rw [h, map_zero])
@@ -999,75 +996,8 @@ abbrev Rp (p : ℕ) : Type := MvPolynomial (Fin 5) (ZMod p)
 
 abbrev Fp (p : ℕ) [Fact p.Prime] : Type := FractionRing (Rp p)
 
-def 𝓦p (p : ℕ) : WeierstrassCurve (Rp p) := ⟨X 0, X 1, X 2, X 3, X 4⟩
-
-theorem 𝓦p_eq_map (p : ℕ) : 𝓦p p = 𝓦.map (MvPolynomial.map (Int.castRingHom (ZMod p))) := by
-  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · show (X 0 : Rp p) = MvPolynomial.map (Int.castRingHom (ZMod p)) (X 0); rw [MvPolynomial.map_X]
-  · show (X 1 : Rp p) = MvPolynomial.map (Int.castRingHom (ZMod p)) (X 1); rw [MvPolynomial.map_X]
-  · show (X 2 : Rp p) = MvPolynomial.map (Int.castRingHom (ZMod p)) (X 2); rw [MvPolynomial.map_X]
-  · show (X 3 : Rp p) = MvPolynomial.map (Int.castRingHom (ZMod p)) (X 3); rw [MvPolynomial.map_X]
-  · show (X 4 : Rp p) = MvPolynomial.map (Int.castRingHom (ZMod p)) (X 4); rw [MvPolynomial.map_X]
-
-def univHomP {R : Type*} [CommRing R] (p : ℕ) [CharP R p] (W : WeierstrassCurve R) : Rp p →+* R :=
-  MvPolynomial.eval₂Hom (ZMod.castHom (dvd_refl p) R) ![W.a₁, W.a₂, W.a₃, W.a₄, W.a₆]
-
-theorem map_univHomP {R : Type*} [CommRing R] (p : ℕ) [CharP R p] (W : WeierstrassCurve R) :
-    (𝓦p p).map (univHomP p W) = W := by
-  ext
-  · show univHomP p W (X 0) = W.a₁; simp [univHomP]
-  · show univHomP p W (X 1) = W.a₂; simp [univHomP]
-  · show univHomP p W (X 2) = W.a₃; simp [univHomP]
-  · show univHomP p W (X 3) = W.a₄; simp [univHomP]
-  · show univHomP p W (X 4) = W.a₆; simp [univHomP]
-
-def ev1728 (p : ℕ) : Rp p →+* ZMod p := MvPolynomial.eval ![0, 0, 0, 1, 0]
-
-theorem map_ev1728 (p : ℕ) : (𝓦p p).map (ev1728 p) = WeierstrassCurve.ofJ1728 (ZMod p) := by
-  ext
-  · show ev1728 p (X 0) = 0; simp [ev1728]
-  · show ev1728 p (X 1) = 0; simp [ev1728]
-  · show ev1728 p (X 2) = 0; simp [ev1728]
-  · show ev1728 p (X 3) = 1; simp [ev1728]
-  · show ev1728 p (X 4) = 0; simp [ev1728]
-
-theorem two_ne_zero_zmod (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (2 : ZMod p) ≠ 0 := by
-  have : ((2 : ℕ) : ZMod p) ≠ 0 := by
-    rw [Ne, CharP.cast_eq_zero_iff (ZMod p) p]
-    intro h
-    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
-
-theorem Δ_𝓦p_ne_zero (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (𝓦p p).Δ ≠ 0 := by
-  intro h
-  have := congrArg (ev1728 p) h
-  rw [← WeierstrassCurve.map_Δ, map_ev1728, WeierstrassCurve.ofJ1728_Δ, map_zero, neg_eq_zero,
-    show (64 : ZMod p) = 2 ^ 6 by norm_num] at this
-  exact pow_ne_zero 6 (two_ne_zero_zmod p hp2) this
-
 scoped instance charP_Fp (p : ℕ) [Fact p.Prime] : CharP (Fp p) p :=
   charP_of_injective_algebraMap (IsFractionRing.injective (Rp p) (Fp p)) p
-
-theorem isElliptic_𝓦p_Fp (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) :
-    ((𝓦p p).map (algebraMap (Rp p) (Fp p))).IsElliptic := by
-  refine ⟨?_⟩
-  rw [WeierstrassCurve.map_Δ, isUnit_iff_ne_zero]
-  exact fun h => Δ_𝓦p_ne_zero p hp2 ((IsFractionRing.injective (Rp p) (Fp p)) (by rw [h, map_zero]))
-
-theorem two_ne_zero_Fp (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (2 : Fp p) ≠ 0 := by
-  have : ((2 : ℕ) : Fp p) ≠ 0 := by
-    rw [Ne, CharP.cast_eq_zero_iff (Fp p) p]
-    intro h
-    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  simpa using this
-
-theorem four_ne_zero_Rp (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) : (4 : Rp p) ≠ 0 := by
-  have h2 : ((2 : ℕ) : Rp p) ≠ 0 := by
-    rw [Ne, CharP.cast_eq_zero_iff (Rp p) p]
-    intro h
-    exact hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h)
-  have : (4 : Rp p) = ((2 : ℕ) : Rp p) ^ 2 := by norm_num
-  rw [this]; exact pow_ne_zero 2 h2
 
 end WeierstrassCurve.Universal
 p2m_reactivate "P2MW.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq.WeierstrassCurve.InvariantDerivation P2MW.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq.WeierstrassCurve P2MW.S_WeierstrassCurve_Psi2Sq_mul_wronskian_sq.WeierstrassCurve.Universal"

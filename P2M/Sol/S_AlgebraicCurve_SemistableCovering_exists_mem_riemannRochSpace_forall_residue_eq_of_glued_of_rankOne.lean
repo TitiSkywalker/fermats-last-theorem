@@ -181,17 +181,6 @@ theorem evalAt_sub (v : Place K E) (hv : v.IsRational) {f g : E} (hf : f ∈ v.t
     v.algebraMap_evalAt hv hg, ← map_sub]
   rfl
 
-theorem evalAt_sum_smul (v : Place K E) (hv : v.IsRational) {k : ℕ} (c : Fin k → K) (b : Fin k → E)
-    (hb : ∀ j, b j ∈ v.toValuationSubring) :
-    v.evalAt (∑ j, c j • b j) = ∑ j, c j * v.evalAt (b j) := by
-  classical
-  induction (Finset.univ : Finset (Fin k)) using Finset.induction_on with
-  | empty => simpa using Place.evalAt_algebraMap v (0 : K)
-  | insert j s hj ih =>
-    rw [Finset.sum_insert hj, Finset.sum_insert hj, evalAt_add v hv ?_ ?_, evalAt_smul v hv _ (hb j), ih]
-    · rw [Algebra.smul_def]; exact mul_mem (v.algebraMap_mem' _) (hb j)
-    · exact Subring.sum_mem _ fun i _ => by rw [Algebra.smul_def]; exact mul_mem (v.algebraMap_mem' _) (hb i)
-
 theorem isUnit_mk_of_ord_eq_zero (v : Place K E) {f : E} (hf : f ≠ 0) (h : v.ord f = 0)
     (hmem : f ∈ v.toValuationSubring) : IsUnit (⟨f, hmem⟩ : v.toValuationSubring) := by
   obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring

@@ -97,12 +97,6 @@ theorem nilEval_natural {R : Type} [CommRing R] {C C' : Type} [CommRing C] [Alge
   rw [MvPolynomial.comp_aeval_apply]
   rfl
 
-theorem nilEval_level {R : Type} [CommRing R] {C : Type} [CommRing C] [Algebra R C] (J : Ideal C) {n m : ℕ}
-    (hn : J ^ (n + 1) = ⊥) (hm : J ^ (m + 1) = ⊥) (f : MvPowerSeries (Fin 2) R) (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) :
-    MvFormalGroup.nilEval n f x = MvFormalGroup.nilEval m f x := by
-  rw [MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hn f x hx,
-    MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J m hm f x hx]
-
 theorem nilEval_map_algebraMap {B R C : Type} [CommRing B] [CommRing R] [CommRing C] [Algebra B R] [Algebra B C]
     [Algebra R C] [IsScalarTower B R C] (n : ℕ) (f : MvPowerSeries (Fin 2) B) (x : Fin 2 → C) :
     MvFormalGroup.nilEval n (MvPowerSeries.map (algebraMap B R) f) x = MvFormalGroup.nilEval n f x := by
@@ -246,11 +240,6 @@ section Points
 
 variable {B : Type} [CommRing B] {A A' A'' : Scheme.{0}}
   {f : A ⟶ Spec (CommRingCat.of B)} {f' : A' ⟶ Spec (CommRingCat.of B)} {f'' : A'' ⟶ Spec (CommRingCat.of B)}
-
-theorem mapPt_mapPt (h : A ⟶ A') (hh : h ≫ f' = f) (h' : A' ⟶ A'') (hh' : h' ≫ f'' = f')
-    (hhh' : (h ≫ h') ≫ f'' = f) {T : Scheme.{0}} {tT : T ⟶ Spec (CommRingCat.of B)} (P : SchemeHomOver tT f) :
-    mapPt h' hh' (mapPt h hh P) = mapPt (h ≫ h') hhh' P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc])
 
 theorem mapPt_id {T : Scheme.{0}} {tT : T ⟶ Spec (CommRingCat.of B)} (P : SchemeHomOver tT f) :
     mapPt (𝟙 A) (Category.id_comp f) P = P :=

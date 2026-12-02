@@ -35,13 +35,6 @@ noncomputable def seriesEquiv : MvPowerSeries (Fin 2) B ≃+* MvPowerSeries (Fin
 @[scoped simp] theorem seriesEquiv_apply (x : MvPowerSeries (Fin 2) B) :
     seriesEquiv e x = MvPowerSeries.map (σ := Fin 2) (e : B →+* B') x := rfl
 
-theorem coe_seriesEquiv :
-    ((seriesEquiv e : MvPowerSeries (Fin 2) B ≃+* MvPowerSeries (Fin 2) B') : MvPowerSeries (Fin 2) B →+* _) =
-      MvPowerSeries.map (σ := Fin 2) (e : B →+* B') :=
-  RingHom.ext fun _ => rfl
-
-theorem map_eq (φ : Series B) : φ.map (e : B →+* B') = fun i => seriesEquiv e (φ i) := rfl
-
 theorem span_map (φ : Series B) :
     Ideal.span (Set.range (φ.map (e : B →+* B'))) =
       Ideal.map ((seriesEquiv e : MvPowerSeries (Fin 2) B ≃+* MvPowerSeries (Fin 2) B') : MvPowerSeries (Fin 2) B →+* _)

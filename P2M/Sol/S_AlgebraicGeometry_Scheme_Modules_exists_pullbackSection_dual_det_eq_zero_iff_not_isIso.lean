@@ -43,22 +43,9 @@ lemma res_self {Z : Scheme.{u}} (M : Z.Modules) {W : Z.Opens} (h : W ≤ W) (s :
   rw [Subsingleton.elim (homOfLE h) (𝟙 W), op_id, M.presheaf.map_id]
   rfl
 
-lemma res_eq_map {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (f : W' ⟶ W) (s : Γ(M, W)) :
-    M.presheaf.map f.op s = res M f.le s := by
-  rw [Subsingleton.elim f (homOfLE f.le)]
-
 lemma res_smul {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) (r : Γ(Z, W)) (s : Γ(M, W)) :
     res M h (r • s) = Z.presheaf.map (homOfLE h).op r • res M h s :=
   Scheme.Modules.map_smul M (homOfLE h) r s
-
-lemma res_sum {Z : Scheme.{u}} (M : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) {ι : Type*} (T : Finset ι)
-    (s : ι → Γ(M, W)) : res M h (∑ t ∈ T, s t) = ∑ t ∈ T, res M h (s t) := map_sum _ s T
-
-lemma app_res {Z : Scheme.{u}} {M N : Z.Modules} (φ : M ⟶ N) {W' W : Z.Opens} (h : W' ≤ W) (s : Γ(M, W)) :
-    φ.app W' (res M h s) = res N h (φ.app W s) := by
-  have hx := ConcreteCategory.congr_hom (φ.mapPresheaf.naturality (homOfLE h).op) s
-  simp only [ConcreteCategory.comp_apply, Scheme.Modules.mapPresheaf_app] at hx
-  exact hx
 
 lemma localBasis_of_le {X : Scheme.{u}} {M : X.Modules} {n : ℕ} {V U : X.Opens} (hUV : U ≤ V)
     (e : Fin n → Γ(M, V))

@@ -542,10 +542,6 @@ theorem le_liftSub (n : ℕ) (W : Submodule R (Gr I X n)) : F I X (n + 1) ≤ li
   have h0 : (Fsub I X n).mkQ ⟨z, hz'⟩ = 0 := (Submodule.Quotient.mk_eq_zero (Fsub I X n)).2 hz
   exact (mem_liftSub_iff I X n W ⟨z, hz'⟩).2 (by rw [h0]; exact zero_mem _)
 
-theorem liftSub_mono (n : ℕ) {W W' : Submodule R (Gr I X n)} (h : W ≤ W') :
-    liftSub I X n W ≤ liftSub I X n W' :=
-  Submodule.map_mono (Submodule.comap_mono h)
-
 theorem smul_liftSub_le {s : ℕ} (x : Fin s → R) (hxI : Ideal.span (Set.range x) = I) (hx : ∀ i, x i ∈ I)
     (n : ℕ) (W : Submodule R (Gr I X n)) (T : Submodule R (Gr I X (n + 1)))
     (h : ∀ i, W.map (grMul I X (hx i) n) ≤ T) : I • liftSub I X n W ≤ liftSub I X (n + 1) T := by

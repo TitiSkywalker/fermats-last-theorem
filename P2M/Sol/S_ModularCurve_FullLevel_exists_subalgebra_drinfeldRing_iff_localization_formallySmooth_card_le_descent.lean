@@ -262,14 +262,6 @@ theorem Place.mem_of_ord_nonneg {K F : Type*} [Field K] [Field F] [Algebra K F] 
     zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
 
-theorem inv_mem_of_isUnit {L : Type*} [Field L] (O : ValuationSubring L) (x : O) (hx : IsUnit x) :
-    (x : L)⁻¹ ∈ O := by
-  obtain ⟨u, hu⟩ := hx
-  have h1 : (((u⁻¹ : (↥O)ˣ) : O) : L) * (x : L) = 1 := by
-    rw [← hu, ← Subring.coe_mul O.toSubring, Units.inv_mul]; rfl
-  have h2 : (((u⁻¹ : (↥O)ˣ) : O) : L) = (x : L)⁻¹ := eq_inv_of_mul_eq_one_left h1
-  rw [← h2]; exact ((u⁻¹ : (↥O)ˣ) : O).2
-
 theorem isUnit_of_inv_mem {L : Type*} [Field L] (O : ValuationSubring L) (x : O) (hx : (x : L) ≠ 0)
     (h : (x : L)⁻¹ ∈ O) : IsUnit x :=
   isUnit_iff_exists_inv.mpr ⟨⟨_, h⟩, Subtype.ext (mul_inv_cancel₀ hx)⟩

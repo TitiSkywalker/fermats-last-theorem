@@ -25,14 +25,6 @@ def exitIdealGens : Set (CuspForm.heckeAlgebra N 2 {n : ℕ | n ∣ N}) :=
 def exitIdeal : Ideal (CuspForm.heckeAlgebra N 2 {n : ℕ | n ∣ N}) :=
   Ideal.span (exitIdealGens N W p)
 
-theorem natCast_mem_exitIdeal : ((p : ℕ) : CuspForm.heckeAlgebra N 2 {n : ℕ | n ∣ N}) ∈ exitIdeal N W p :=
-  Ideal.subset_span (Set.mem_insert _ _)
-
-theorem exitGen_mem_exitIdeal (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N)
-    (hgood : W.IsGoodPrimeFor ℓ) (hℓp : ℓ ≠ p) :
-    exitGen N W ℓ hℓ hℓN ∈ exitIdeal N W p :=
-  Ideal.subset_span (Set.mem_insert_of_mem _ ⟨ℓ, hℓ, hℓN, hgood, hℓp, rfl⟩)
-
 end ExitIdeal
 
 section SupportTransfer

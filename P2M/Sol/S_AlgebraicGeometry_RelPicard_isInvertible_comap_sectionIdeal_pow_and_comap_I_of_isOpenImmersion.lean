@@ -55,9 +55,6 @@ theorem fibreIso_hom_fst :
   subst hx
   simp [fibreIso, pullback.congrHom_hom]
 
-theorem fibreIso_inv_fibreAt : (fibreIso c t s x hx).inv ≫ fibreAt c t s = pullback.snd c x := by
-  rw [← fibreIso_hom_snd c t s x hx, Iso.inv_hom_id_assoc]
-
 theorem fibreIso_hom_baseChangeSnd :
     (fibreIso c t s x hx).hom ≫ baseChangeSnd c (⟨s, hx⟩ : SchemeHomOver x t)
       = pullback.fst (pullback.snd c t) s := by

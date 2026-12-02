@@ -186,9 +186,6 @@ def xK (x : L) : Kx x := ⟨x, IntermediateField.mem_adjoin_simple_self ℚ x⟩
 
 @[scoped simp] theorem coe_xK (x : L) : ((xK x : Kx x) : L) = x := rfl
 
-theorem valuation_eq_one_of_not_mem {b : Bx x} (hb : b ∉ 𝔮 Pl x) : Pl.valuation (toL x b) = 1 :=
-  le_antisymm (by simpa using Pl.valuation_le_one (toPl Pl x b)) (not_lt.mp ((mem_𝔮_iff Pl b).not.mp hb))
-
 theorem isUnit_toPl_of_not_mem {b : Bx x} (hb : b ∉ 𝔮 Pl x) : IsUnit (toPl Pl x b) := by
   by_contra h
   have : toPl Pl x b ∈ maximalIdeal Pl := (mem_maximalIdeal _).mpr h

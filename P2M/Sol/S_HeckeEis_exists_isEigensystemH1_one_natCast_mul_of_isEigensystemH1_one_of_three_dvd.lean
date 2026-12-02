@@ -486,11 +486,6 @@ theorem phi_Tg_zpow (n : ℤ) : phi M (Tg M ^ n) = (n : ZMod 3) := by
       congrFun (congrFun (coe_Tg_zpow M n) 1) 1]
   simp
 
-omit h3M in
-theorem phi_Tg : phi M (Tg M) = 1 := by
-  have := phi_Tg_zpow M 1
-  rwa [zpow_one, Int.cast_one] at this
-
 theorem natCast_zmod_ne_zero {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) : (ℓ : ZMod 3) ≠ 0 := by
   rw [Ne, ZMod.natCast_eq_zero_iff]
   intro h
@@ -699,13 +694,6 @@ theorem heckeFun_Zr (ℓ : ℕ) [NeZero ℓ] (nu : κ) (hx : heckeOperatorHom M 
   have h := heckeOperatorHom_apply M ℓ κ x g
   rw [hx, AddMonoidHom.smul_apply, smul_eq_mul] at h
   exact h.symm
-
-omit [CharP κ 3] in
-theorem cocycle_one {z : Gamma0 M → ZMod 3 → κ} (hz : z ∈ coeffCocycles (rhoW M h3M κ)) : z 1 = 0 := by
-  have h := hz 1 1
-  rw [mul_one, map_one, Module.End.one_apply] at h
-  have : z 1 + z 1 = z 1 + 0 := by rw [add_zero]; exact h.symm
-  exact add_left_cancel this
 
 omit [CharP κ 3] in
 

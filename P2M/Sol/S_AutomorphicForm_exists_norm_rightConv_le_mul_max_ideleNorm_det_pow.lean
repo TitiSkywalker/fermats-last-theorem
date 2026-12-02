@@ -115,13 +115,6 @@ theorem rightConv_const_mul (c : ℂ) (φ f : AdelicGL2 (𝓞 F) F → ℂ) (g :
   funext x
   ring
 
-theorem det_centralScalar (z : (AdeleRing (𝓞 F) F)ˣ) :
-    Matrix.GeneralLinearGroup.det (centralScalar (𝓞 F) F z) = z * z := by
-  ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two, centralScalar_apply_eq,
-    centralScalar_apply_eq, centralScalar_apply_ne (F := F) z (show (0 : Fin 2) ≠ 1 by decide), Units.val_mul]
-  ring
-
 theorem continuous_centralScalar :
     Continuous (fun z : (AdeleRing (𝓞 F) F)ˣ => centralScalar (𝓞 F) F z) := by
   refine Units.continuous_iff.2 ⟨?_, ?_⟩

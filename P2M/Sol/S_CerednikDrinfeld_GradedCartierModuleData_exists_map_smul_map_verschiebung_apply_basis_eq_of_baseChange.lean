@@ -29,12 +29,6 @@ theorem map_frobIter {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (n :
   | zero => rfl
   | succ n ih => simp only [frobIter, ih, witt_map_frobenius]
 
-theorem frobIter_mul {R : Type} [CommRing R] (n : ℕ) (u v : WittVector p R) :
-    frobIter n (u * v) = frobIter n u * frobIter n v := by
-  induction n generalizing u v with
-  | zero => rfl
-  | succ n ih => simp only [frobIter, map_mul, ih]
-
 theorem witt_split {R : Type} [CommRing R] (u : WittVector p R) :
     ∃ (t : R) (u' : WittVector p R), u = WittVector.teichmuller p t + WittVector.verschiebung u' := by
   set w : WittVector p R := u - WittVector.teichmuller p (u.coeff 0) with hw
@@ -142,8 +136,6 @@ def rest (x : E.M) : ℕ → E.M
   | n + 1 => (step E hβ (rest x n)).2
 
 def coef (x : E.M) (n : ℕ) : Fin 2 → R := (step E hβ (rest E hβ x n)).1
-
-theorem rest_zero (x : E.M) : rest E hβ x 0 = x := rfl
 
 theorem rest_succ (x : E.M) (n : ℕ) :
     rest E hβ x n = (∑ k : Fin 2, WittVector.teichmuller p (coef E hβ x n k) • β k) +

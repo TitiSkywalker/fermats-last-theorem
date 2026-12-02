@@ -68,12 +68,6 @@ theorem B_sub_left (hB : FormPackage M B) {a b u : G3 → ℂ} (ha : a ∈ M) (h
     B_smul_left hB (-1) hb hu]
   ring
 
-theorem B_sub_right (hB : FormPackage M B) {a u w : G3 → ℂ} (ha : a ∈ M) (hu : u ∈ M) (hw : w ∈ M) :
-    B a (u - w) = B a u - B a w := by
-  rw [sub_eq_add_neg, B_add_right hB ha hu (M.neg_mem hw), ← neg_one_smul ℂ w,
-    B_smul_right hB (-1) ha hw, map_neg, map_one]
-  ring
-
 theorem B_self_eq_zero (hB : FormPackage M B) {a : G3 → ℂ} (ha : a ∈ M) (h : B a a = 0) : a = 0 := by
   by_contra hne
   have := hB.2.2.1 a ha hne
@@ -164,9 +158,6 @@ def perp (hB : FormPackage M B) (N : Submodule ℂ (G3 → ℂ)) (hNM : N ≤ M)
   smul_mem' := by
     rintro c a ⟨ha, ha'⟩
     exact ⟨M.smul_mem c ha, fun u hu => by rw [B_smul_left hB c ha (hNM hu), ha' u hu, mul_zero]⟩
-
-theorem mem_perp (hB : FormPackage M B) {N : Submodule ℂ (G3 → ℂ)} (hNM : N ≤ M) {m : G3 → ℂ} :
-    m ∈ perp hB N hNM ↔ m ∈ M ∧ ∀ u ∈ N, B m u = 0 := Iff.rfl
 
 end Form
 

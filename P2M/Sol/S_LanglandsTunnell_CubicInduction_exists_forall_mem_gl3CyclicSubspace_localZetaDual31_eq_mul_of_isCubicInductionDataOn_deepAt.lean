@@ -99,50 +99,6 @@ theorem primeFibre_finite (K : Type) [Field K] [NumberField K] (p : HeightOneSpe
   rw [← h𝔓]
   rfl
 
-theorem primeFibre_nonempty (K : Type) [Field K] [NumberField K] (p : HeightOneSpectrum (𝓞 ℚ)) :
-    ∃ 𝔓 : HeightOneSpectrum (𝓞 K), 𝔓 ∈ primeFibre ℚ K p := by
-  have hfund := Ideal.sum_ramification_inertia (𝓞 K) ℚ K p.ne_bot
-  have hne : (IsDedekindDomain.primesOverFinset p.asIdeal (𝓞 K)).Nonempty := by
-    by_contra h
-    rw [Finset.not_nonempty_iff_eq_empty] at h
-    rw [h, Finset.sum_empty] at hfund
-    have : 0 < Module.finrank ℚ K := Module.finrank_pos
-    omega
-  obtain ⟨P, hP⟩ := hne
-  have hP' := (IsDedekindDomain.mem_primesOverFinset_iff p.ne_bot (𝓞 K)).mp hP
-  refine ⟨⟨P, hP'.1, Ideal.ne_bot_of_mem_primesOver p.ne_bot ⟨hP'.1, hP'.2⟩⟩, ?_⟩
-  rw [mem_primeFibre]
-  exact HeightOneSpectrum.ext hP'.2.over.symm
-
-theorem not_isUnramifiedCharAt_of_hasConductorExponentAt_of_pos
-    (K : Type) [Field K] [NumberField K] (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
-    (𝔓 : HeightOneSpectrum (𝓞 K)) (a : ℕ) (ha : 0 < a) (h : HasConductorExponentAt K 𝔓 (localChar χ 𝔓) a) :
-    ¬ IsUnramifiedCharAt χ 𝔓 := by
-  intro hunr
-  obtain ⟨u, hu, hne⟩ := h.2 (a - 1) (Nat.sub_lt ha Nat.one_pos)
-  have hu1 : Valued.v (u : 𝔓.adicCompletion K) = 1 := ((LanglandsTunnell.TateLocal.mem_higherUnitsAt_iff K 𝔓).mp hu).1
-  have hu2 : Valued.v (((u⁻¹ : (𝔓.adicCompletion K)ˣ) : 𝔓.adicCompletion K)) = 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, hu1, inv_one]
-  refine hne (hunr u ?_ ?_)
-  · rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    exact hu1.le
-  · rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    exact hu2.le
-
-theorem isBadPlace_of_one_le_conductorExponentAt
-    (K : Type) [Field K] [NumberField K] (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hμc : Continuous μ)
-    (p : HeightOneSpectrum (𝓞 ℚ))
-    (hdeep : ∀ 𝔓 : HeightOneSpectrum (𝓞 K), 𝔓.under (𝓞 ℚ) = p →
-      1 ≤ LanglandsTunnell.TateLocal.conductorExponentAt K 𝔓 (localChar μ 𝔓)) :
-    IsBadPlace K μ p := by
-  obtain ⟨𝔓, h𝔓⟩ := primeFibre_nonempty K p
-  refine Or.inr ⟨𝔓, h𝔓, ?_⟩
-  obtain ⟨n, hn⟩ := LanglandsTunnell.TateLocal.exists_hasConductorExponentAt_of_continuous K 𝔓 (localChar μ 𝔓)
-    (NumberField.TateGlobal.continuous_localChar μ hμc 𝔓)
-  have h1 := hdeep 𝔓 ((mem_primeFibre ℚ p 𝔓).mp h𝔓)
-  rw [LanglandsTunnell.TateLocal.conductorExponentAt_eq_of_hasConductorExponentAt K 𝔓 hn] at h1
-  exact not_isUnramifiedCharAt_of_hasConductorExponentAt_of_pos K μ 𝔓 n h1 hn
-
 theorem exists_mul_adelicBox_toReal_eq_one :
     ∃ c : ℂ, c * ((NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ (AdelicBox.adelicBox ℚ)).toReal : ℂ) = 1 := by
   have hpos := adelicAddHaar_adelicBox_pos ℚ
@@ -214,36 +170,6 @@ theorem exists_nat_cast_eq_finsum_pinnedExp (K : Type) [Field K] [NumberField K]
     rw [← h] at h2
     exact h2
   exact ⟨_, (Int.toNat_of_nonneg hnn)⟩
-
-theorem inducedEulerPoly_ne_zero (K : Type) [Field K] [NumberField K]
-    (c : HeightOneSpectrum (𝓞 K) → ℂ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    inducedEulerPoly ℚ c v ≠ 0 := by
-  haveI : Module.Finite (𝓞 ℚ) (𝓞 K) := Module.Finite.of_restrictScalars_finite ℤ (𝓞 ℚ) (𝓞 K)
-  have hev : (inducedEulerPoly ℚ c v).eval 0 = 1 := by
-    unfold inducedEulerPoly
-    refine finprod_mem_induction (fun P : Polynomial ℂ => P.eval 0 = 1) (by simp)
-      (fun P Q hP hQ => by rw [Polynomial.eval_mul, hP, hQ, one_mul]) ?_
-    intro 𝔓 _
-    unfold inducedFactor
-    haveI : 𝔓.asIdeal.LiesOver (𝔓.under (𝓞 ℚ)).asIdeal := ⟨rfl⟩
-    have hf : 0 < (𝔓.under (𝓞 ℚ)).asIdeal.inertiaDeg' 𝔓.asIdeal := Ideal.inertiaDeg'_pos _ _
-    show Polynomial.eval 0 _ = 1
-    rw [Polynomial.eval_sub, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_C,
-      Polynomial.eval_X, zero_pow hf.ne', mul_zero, sub_zero]
-  intro h
-  rw [h, Polynomial.eval_zero] at hev
-  exact zero_ne_one hev
-
-theorem not_isRamifiedIn_of_forall_ramificationIdx_eq_one (K : Type) [Field K] [NumberField K]
-    (SQ : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hSQ : ∀ 𝔓 : HeightOneSpectrum (𝓞 K), 𝔓.under (𝓞 ℚ) ∉ SQ →
-      Ideal.ramificationIdx' (𝔓.under (𝓞 ℚ)).asIdeal 𝔓.asIdeal = 1)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hv : v ∉ SQ) : ¬ IsRamifiedIn K v := by
-  rintro ⟨𝔓, h𝔓, hne⟩
-  rw [mem_primeFibre] at h𝔓
-  apply hne
-  rw [← h𝔓]
-  exact hSQ 𝔓 (h𝔓 ▸ hv)
 
 theorem apply_neg_one_eq_one_or (G : Type) [Monoid G] [HasDistribNeg G] (η : G →* ℂˣ) :
     ((η (-1) : ℂˣ) : ℂ) = 1 ∨ ((η (-1) : ℂˣ) : ℂ) = -1 := by

@@ -34,11 +34,6 @@ theorem frobenius_frobenius (a : Zp2 p) :
   have : p * p = Fintype.card (GaloisField p 2) := by rw [hcard, pow_two]
   rw [this, FiniteField.pow_card]
 
-theorem frobenius_bijective_Zp2 :
-    Function.Bijective (WittVector.frobenius : Zp2 p → Zp2 p) :=
-  Function.bijective_iff_has_inverse.mpr
-    ⟨WittVector.frobenius, frobenius_frobenius, frobenius_frobenius⟩
-
 end Zp2
 
 section Special

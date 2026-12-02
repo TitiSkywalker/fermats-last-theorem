@@ -69,9 +69,6 @@ scoped instance instFiniteIndexGammaH (n : ℕ) [NeZero n] (H : Subgroup (ZMod n
     (CohCarrier.GammaH n H).FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH n H)
 
-theorem T_mem_GammaH (n : ℕ) (H : Subgroup (ZMod n)ˣ) : ModularGroup.T ∈ CohCarrier.GammaH n H :=
-  Gamma1_le_GammaH n H (T_mem_Gamma1 n)
-
 def restrict {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} (hle : Γ' ≤ Γ) {k : ℤ} (f : ModularForm Γ k) :
     ModularForm Γ' k where
   toFun := f
@@ -221,12 +218,6 @@ include hH₁ in
 theorem coe_stretch [NeZero N] [NeZero M] {k : ℤ} (R : ModularForm (GammaMid L M : Subgroup (GL (Fin 2) ℝ)) k) :
     (⇑(stretch N L M hLM H₁ hH₁ R) : ℍ → ℂ) = (⇑R : ℍ → ℂ) ∣[k] ModularForm.heckeDiagMatrix N := rfl
 
-include hH₁ in
-theorem stretch_apply [NeZero N] [NeZero M] {k : ℤ} (R : ModularForm (GammaMid L M : Subgroup (GL (Fin 2) ℝ)) k)
-    (τ : ℍ) :
-    stretch N L M hLM H₁ hH₁ R τ = (N : ℂ) ^ (k - 1) * R (ModularForm.heckeDiagMatrix N • τ) := by
-  rw [coe_stretch, ModularForm.slash_heckeDiagMatrix_apply k (NeZero.ne N)]
-
 end Stretch
 
 section QExp
@@ -262,78 +253,8 @@ theorem qExpansion_coe_prod {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.HasDetPlusMinus
       rw [hs]; exact ModularFormClass.analyticAt_cuspFunction_zero _ one_pos hΓ
     exact qExpansion_mul (ModularFormClass.analyticAt_cuspFunction_zero (F a) one_pos hΓ) han
 
-theorem qParam_heckeDiagMatrix_smul (N : ℕ) (hN : N ≠ 0) (τ : ℍ) :
-    𝕢 1 ((ModularForm.heckeDiagMatrix N • τ : ℍ) : ℂ) = 𝕢 1 (τ : ℂ) ^ N := by
-  rw [Function.Periodic.qParam, Function.Periodic.qParam, ModularForm.coe_heckeDiagMatrix_smul hN,
-    ← Complex.exp_nat_mul]
-  congr 1
-  push_cast
-  ring
-
-theorem hasSum_expand {a : ℕ → ℂ} {q x : ℂ} (N : ℕ) (hN : N ≠ 0)
-    (h : HasSum (fun m : ℕ => a m • (q ^ N) ^ m) x) :
-    HasSum (fun n : ℕ => (if N ∣ n then a (n / N) else 0) • q ^ n) x := by
-  have hinj : Function.Injective (fun m : ℕ => N * m) := mul_right_injective₀ hN
-  rw [← hinj.hasSum_iff]
-  · convert h using 1
-    ext m
-    simp [Function.comp, Nat.mul_div_cancel_left m (Nat.pos_of_ne_zero hN), pow_mul]
-  · intro n hn
-    have : ¬ N ∣ n := fun ⟨m, hm⟩ => hn ⟨m, hm.symm⟩
-    simp [this]
-
 variable (N L M : ℕ) [NeZero N] [NeZero L] [NeZero M] (hLM : L ∣ M) (H₁ : Subgroup (ZMod (N ^ 2 * M))ˣ)
   (hH₁ : H₁ = ModularCurve.FullLevel.levelH N M ⊓ (ZMod.unitsMap (Dvd.dvd.mul_left hLM (N ^ 2))).ker)
-
-include hH₁ in
-
-theorem coe_qExpansion_stretch {k : ℤ} (R : ModularForm (GammaMid L M : Subgroup (GL (Fin 2) ℝ)) k) :
-    HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 (stretch N L M hLM H₁ hH₁ R)) =
-      HahnSeries.C ((N : ℂ) ^ (k - 1)) *
-        qExpand ℂ N (HahnSeries.ofPowerSeries ℤ ℂ (qExpansion 1 R)) := by
-  have hN : N ≠ 0 := NeZero.ne N
-  have hsum : ∀ τ : ℍ, HasSum (fun n : ℕ =>
-      ((N : ℂ) ^ (k - 1) * (if N ∣ n then (qExpansion 1 R).coeff (n / N) else 0)) • 𝕢 1 τ ^ n)
-      (stretch N L M hLM H₁ hH₁ R τ) := by
-    intro τ
-    have h1 := hasSum_qExpansion_of_mf R (one_mem_strictPeriods_of_T_mem (T_mem_GammaMid L M))
-      (ModularForm.heckeDiagMatrix N • τ)
-    rw [qParam_heckeDiagMatrix_smul N hN] at h1
-    have h2 := hasSum_expand N hN h1
-    have h3 := h2.mul_left ((N : ℂ) ^ (k - 1))
-    rw [stretch_apply]
-    convert h3 using 1 <;> try rfl
-    ext n
-    simp only [smul_eq_mul, mul_assoc]
-  have hcoeff : ∀ n : ℕ, (qExpansion 1 (stretch N L M hLM H₁ hH₁ R)).coeff n =
-      (N : ℂ) ^ (k - 1) * (if N ∣ n then (qExpansion 1 R).coeff (n / N) else 0) :=
-    fun n => (ModularFormClass.qExpansion_coeff_unique one_pos
-      (one_mem_strictPeriods_of_T_mem (T_mem_GammaH _ _)) hsum n).symm
-  ext i
-  rw [HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul, smul_eq_mul]
-  by_cases hi : (N : ℤ) ∣ i
-  · obtain ⟨j, rfl⟩ := hi
-    rw [qExpand_coeff_mul]
-    obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg j
-    · rw [show ((N : ℤ) * (m : ℕ) : ℤ) = ((N * m : ℕ) : ℤ) by push_cast; ring,
-        HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, hcoeff,
-        if_pos (dvd_mul_right N m), Nat.mul_div_cancel_left m (Nat.pos_of_ne_zero hN)]
-    · rcases Nat.eq_zero_or_pos m with rfl | hm
-      · simp only [Nat.cast_zero, neg_zero, mul_zero]
-        rw [show (0 : ℤ) = ((0 : ℕ) : ℤ) by simp, HahnSeries.ofPowerSeries_apply_coeff,
-          HahnSeries.ofPowerSeries_apply_coeff, hcoeff, if_pos (dvd_zero N), Nat.zero_div]
-      · have hNpos : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
-        have hmpos : (0 : ℤ) < m := by exact_mod_cast hm
-        rw [PowerSeries.coeff_coe, PowerSeries.coeff_coe, if_pos (by nlinarith), if_pos (by omega),
-          mul_zero]
-  · rw [qExpand_coeff_of_not_dvd (hk := hi), mul_zero, PowerSeries.coeff_coe]
-    split_ifs with hneg
-    · rfl
-    · rw [hcoeff, if_neg, mul_zero]
-      intro hdvd
-      apply hi
-      rw [show i = (i.natAbs : ℤ) from (Int.natAbs_of_nonneg (not_lt.mp hneg)).symm]
-      exact_mod_cast hdvd
 
 end QExp
 
@@ -374,12 +295,6 @@ theorem toricPoint_one_fst (u : ℂ) :
     simp only [one_dvd, if_true, Nat.div_one]
     congr 1
     exact Nat.sum_div_divisors m (fun e => (e : ℂ) * (u ^ e + u⁻¹ ^ e))
-
-theorem toricPoint_fst_eq_qExpand (N : ℕ) [NeZero N] (u : ℂ) :
-    (toricPoint ℂ N u).1 = qExpand ℂ N (HahnSeries.ofPowerSeries ℤ ℂ (X₁ u)) := by
-  have h := ModularCurve.toricPoint_level_mul ℂ 1 N u
-  rw [Nat.mul_one] at h
-  rw [h, toricPoint_one_fst]
 
 variable {n : ℕ} (ζ : ℂ) (hζ : ζ ^ n = 1)
 
@@ -631,11 +546,6 @@ omit [NeZero P] in
 theorem coe_formPLow (S : Finset ℕ) : (⇑(formPLow N M P hPM WN WP t c S) : ℍ → ℂ) =
     ∏ i ∈ S, ⇑(formFac N M P hPM WN WP t c i) :=
   ModularForm.coe_prod _ _ _
-
-theorem coe_formQ (S : Finset ℕ) : (⇑(formQ N M WN t S) : ℍ → ℂ) =
-    ∏ _i ∈ S, (⇑(WN (t : ZMod N)) - ⇑(WN ((2 * t : ℕ) : ZMod N))) := by
-  rw [formQ, ModularForm.coe_prod]
-  rfl
 
 variable
   (hslashN : ∀ (s : ZMod N) (γ : SL(2, ℤ)), γ ∈ Gamma0 N →

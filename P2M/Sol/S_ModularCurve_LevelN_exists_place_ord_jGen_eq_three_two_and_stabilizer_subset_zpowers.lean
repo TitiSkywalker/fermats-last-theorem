@@ -481,11 +481,6 @@ theorem analyticOrderAt_jsub (τ₀ : ℍ) :
     simp only [ENat.map_coe, WithTop.coe_eq_coe, Nat.cast_inj] at hmero
     exact_mod_cast hmero
 
-theorem coe_algebraMap_ring (c : ℂ) :
-    ((algebraMap ℂ (LevelN.ring M) c : LevelN.ring M) : ℍ → ℂ) = fun _ => c := by
-  funext τ
-  simp [Algebra.algebraMap_eq_smul_one]
-
 theorem jsub_mem (c : ℂ) : (fun τ : ℍ => LevelN.jAnalytic τ - c) ∈ LevelN.ring M := by
   have : (fun τ : ℍ => LevelN.jAnalytic τ - c) =
       ((LevelN.jGen M - algebraMap ℂ (LevelN.ring M) c : LevelN.ring M) : ℍ → ℂ) := by
@@ -565,8 +560,6 @@ theorem isIntegral_of_apply_eq (t : K) (hfin : FiniteDimensional ℂ⟮t⟯ K) (
 
 def liftGal (t : K) (φ : K ≃ₐ[ℂ] K) (hφ : ∀ z ∈ ℂ⟮t⟯, φ z = z) : K ≃ₐ[ℂ⟮t⟯] K :=
   { φ.toRingEquiv with commutes' := fun z => hφ z z.2 }
-
-theorem liftGal_apply (t : K) (φ : K ≃ₐ[ℂ] K) (hφ : ∀ z ∈ ℂ⟮t⟯, φ z = z) (y : K) : liftGal K t φ hφ y = φ y := rfl
 
 theorem restrictScalars_liftGal (t : K) (φ : K ≃ₐ[ℂ] K) (hφ : ∀ z ∈ ℂ⟮t⟯, φ z = z) :
     (liftGal K t φ hφ).restrictScalars ℂ = φ := AlgEquiv.ext fun _ => rfl

@@ -108,39 +108,6 @@ theorem exists_iwasawa (g : GL (Fin 2) K) :
     refine ⟨b, k * (weylInt R K)⁻¹, mul_mem hk (inv_mem (weylInt_mem)), hb, ?_⟩
     rw [← mul_assoc, ← hbk, mul_inv_cancel_right]
 
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-theorem exists_iwasawa_of_upper_triangular (g : GL (Fin 2) K)
-    (hg : (g : Matrix (Fin 2) (Fin 2) K) 1 0 = 0) :
-    ∃ b k : GL (Fin 2) K, k ∈ integralSubgroup R K ∧
-      (b : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 ∧ g = b * k :=
-  ⟨g, 1, one_mem _, hg, (mul_one g).symm⟩
-
-theorem diag_ne_zero_of_isUnit_of_upper_triangular {b : Matrix (Fin 2) (Fin 2) K}
-    (hb : IsUnit b) (h10 : b 1 0 = 0) : b 0 0 ≠ 0 ∧ b 1 1 ≠ 0 := by
-  have hdet : b.det ≠ 0 := by
-    intro h0
-    simpa [h0] using (Matrix.isUnit_iff_isUnit_det b).mp hb
-  rw [Matrix.det_fin_two, h10, mul_zero, sub_zero] at hdet
-  exact ⟨left_ne_zero_of_mul hdet, right_ne_zero_of_mul hdet⟩
-
-theorem exists_iwasawa_diag (g : GL (Fin 2) K) :
-    ∃ (z : K) (a₁ a₂ : Kˣ) (k : GL (Fin 2) K), k ∈ integralSubgroup R K ∧
-      (g : Matrix (Fin 2) (Fin 2) K) = !![1, z; 0, 1] * !![(a₁ : K), 0; 0, (a₂ : K)] * k := by
-  obtain ⟨b, k, hk, hb, rfl⟩ := exists_iwasawa (R := R) g
-  obtain ⟨h00, h11⟩ := diag_ne_zero_of_isUnit_of_upper_triangular b.isUnit hb
-  have hsplit : (b : Matrix (Fin 2) (Fin 2) K)
-      = !![1, (b : Matrix (Fin 2) (Fin 2) K) 0 1 / (b : Matrix (Fin 2) (Fin 2) K) 1 1; 0, 1]
-        * !![(b : Matrix (Fin 2) (Fin 2) K) 0 0, 0; 0, (b : Matrix (Fin 2) (Fin 2) K) 1 1] := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hb, div_mul_cancel₀ _ h11]
-  refine ⟨(b : Matrix (Fin 2) (Fin 2) K) 0 1 / (b : Matrix (Fin 2) (Fin 2) K) 1 1,
-    Units.mk0 _ h00, Units.mk0 _ h11, k, hk, ?_⟩
-  rw [Units.val_mul]
-  simp only [Units.val_mk0]
-  rw [← hsplit]
-
 section Gates
 
 variable (ϖ : R)
@@ -160,55 +127,6 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
       = !![1, 0; (algebraMap R K ϖ)⁻¹, 1] :=
   rfl
 
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-lemma bigCellWitness_apply_one_zero :
-    (bigCellWitness (K := K) ϖ : Matrix (Fin 2) (Fin 2) K) 1 0 = (algebraMap R K ϖ)⁻¹ := by
-  rw [coe_bigCellWitness]
-  simp
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-theorem bigCellWitness_eq_mul (hϖ0 : algebraMap R K ϖ ≠ 0) :
-    (bigCellWitness (K := K) ϖ : Matrix (Fin 2) (Fin 2) K)
-      = !![-(algebraMap R K ϖ), 1; 0, (algebraMap R K ϖ)⁻¹]
-        * !![0, 1; 1, algebraMap R K ϖ] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ hϖ0]
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem bigCellWitness_notMem_integralSubgroup (hϖ : Irreducible ϖ) :
-    bigCellWitness (K := K) ϖ ∉ integralSubgroup R K := by
-  intro hmem
-  obtain ⟨r, hr⟩ := exists_entry_eq_of_mem_integralSubgroup hmem 1 0
-
-  have hϖ0 : algebraMap R K ϖ ≠ 0 := fun h0 =>
-    hϖ.ne_zero (IsFractionRing.injective R K (by rw [h0, map_zero]))
-  have hr' : algebraMap R K r = (algebraMap R K ϖ)⁻¹ :=
-    hr.trans (bigCellWitness_apply_one_zero ϖ)
-
-  have h1 : ϖ * r = 1 := by
-    apply IsFractionRing.injective R K
-    rw [map_mul, map_one, hr', mul_inv_cancel₀ hϖ0]
-  exact hϖ.not_isUnit (IsUnit.of_mul_eq_one r h1)
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-theorem bigCellWitness_apply_one_zero_ne_zero (hϖ0 : algebraMap R K ϖ ≠ 0) :
-    (bigCellWitness (K := K) ϖ : Matrix (Fin 2) (Fin 2) K) 1 0 ≠ 0 := by
-  rw [bigCellWitness_apply_one_zero]
-  exact inv_ne_zero hϖ0
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem not_exists_iwasawa_integral (hϖ : Irreducible ϖ) :
-    ¬ ∃ b k : GL (Fin 2) K, b ∈ integralSubgroup R K ∧ k ∈ integralSubgroup R K ∧
-      bigCellWitness (K := K) ϖ = b * k := by
-  rintro ⟨b, k, hb, hk, hbk⟩
-  exact bigCellWitness_notMem_integralSubgroup ϖ hϖ (hbk ▸ mul_mem hb hk)
-
 end Gates
 
 end LocalGL2
@@ -222,14 +140,6 @@ theorem LocalGL2.iwasawa_decomposition_impl (R : Type*) [CommRing R] [IsDomain R
     ∃ b k : GL (Fin 2) K, k ∈ LocalGL2.integralSubgroup R K ∧
       (b : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 ∧ g = b * k :=
   LocalGL2.exists_iwasawa (R := R) g
-
-p2m_open_scoped "LocalGL2" in
-
-theorem LocalGL2.iwasawa_decomposition_diag_impl (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
-    (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (g : GL (Fin 2) K) :
-    ∃ (z : K) (a₁ a₂ : Kˣ) (k : GL (Fin 2) K), k ∈ LocalGL2.integralSubgroup R K ∧
-      (g : Matrix (Fin 2) (Fin 2) K) = !![1, z; 0, 1] * !![(a₁ : K), 0; 0, (a₂ : K)] * k :=
-  LocalGL2.exists_iwasawa_diag (R := R) g
 
 theorem solution (R : Type*) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
     (K : Type*) [Field K] [Algebra R K] [IsFractionRing R K] (g : GL (Fin 2) K) :

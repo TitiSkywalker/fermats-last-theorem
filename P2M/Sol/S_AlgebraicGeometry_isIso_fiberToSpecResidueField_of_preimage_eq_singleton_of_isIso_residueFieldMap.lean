@@ -29,18 +29,6 @@ theorem isField_of_isLocalRing_of_field {K A : Type*} [Field K] [CommRing A] [Is
   rw [(IsLocalRing.isField_iff_maximalIdeal_eq).mp (Field.toIsField K), Ideal.map_bot] at h
   exact IsLocalRing.isField_iff_maximalIdeal_eq.mpr h.symm
 
-theorem bijective_algebraMap_of_surjective_residue {K A : Type*} [Field K] [CommRing A] [IsLocalRing A] [Algebra K A]
-    [Algebra.EssFiniteType K A] [Algebra.FormallyUnramified K A]
-    (h : Function.Surjective ((IsLocalRing.residue A).comp (algebraMap K A))) :
-    Function.Bijective (algebraMap K A) := by
-  have hF := isField_of_isLocalRing_of_field (K := K) (A := A)
-  have hbot : IsLocalRing.maximalIdeal A = ⊥ := (IsLocalRing.isField_iff_maximalIdeal_eq).mp hF
-  have hinj : Function.Injective (IsLocalRing.residue A) := by
-    rw [RingHom.injective_iff_ker_eq_bot, IsLocalRing.ker_residue, hbot]
-  refine ⟨(algebraMap K A).injective, fun a => ?_⟩
-  obtain ⟨k, hk⟩ := h (IsLocalRing.residue A a)
-  exact ⟨k, hinj hk⟩
-
 end Algebra.FormallyUnramified
 
 namespace AlgebraicGeometry

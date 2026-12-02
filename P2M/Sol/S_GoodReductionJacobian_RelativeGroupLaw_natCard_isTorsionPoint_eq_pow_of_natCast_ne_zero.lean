@@ -122,17 +122,6 @@ theorem natCard_isTorsionPoint_eq_pow
   exact Nat.card_congr (Equiv.subtypeEquivRight (fun x =>
     isTorsionPoint_iff_schemeHomOverComp_eq L (𝟙 _) n x))
 
-theorem finite_isTorsionPoint
-    (K : Type u) [Field K] [IsAlgClosed K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of K))
-    (L : RelativeGroupLaw K f) (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle K f)
-    (g : ℕ) [SmoothOfRelativeDimension g f] (n : ℕ) (hn : (n : K) ≠ 0) :
-    Finite {x : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) f //
-        L.IsTorsionPoint (𝟙 (Spec (CommRingCat.of K))) n x} := by
-  apply Nat.finite_of_card_ne_zero
-  rw [natCard_isTorsionPoint_eq_pow K f L hc hA g n hn]
-  have hn0 : n ≠ 0 := by rintro rfl; exact hn (by simp)
-  exact pow_ne_zero _ hn0
-
 end P2mTorsionCount
 
 theorem solution

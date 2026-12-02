@@ -74,8 +74,6 @@ theorem top_lt_of_lt_choose (d a k : ℕ) (h : a < k.choose (d + 1)) : top d a <
   have := choose_top_le d a
   omega
 
-theorem d_le_top (d a : ℕ) : d ≤ top d a := le_top_of_choose_le d a d (by simp)
-
 theorem top_zero_right (d : ℕ) : top d 0 = d := top_eq_of d 0 d (by simp) (by simp)
 
 theorem d_lt_top_of_pos (d a : ℕ) (ha : 0 < a) : d < top d a := by
@@ -328,9 +326,6 @@ theorem mem_Ik {I : Ideal (MvPolynomial (Fin (n + 1)) L)} {d : ℕ}
 theorem Ik_mono {I I' : Ideal (MvPolynomial (Fin (n + 1)) L)} (h : I ≤ I') (d : ℕ) : Ik I d ≤ Ik I' d :=
   fun x hx => (mem_Ik x).mpr (h ((mem_Ik x).mp hx))
 
-theorem piece_eq (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) :
-    piece I d = (↥(homogeneousSubmodule (Fin (n + 1)) L d) ⧸ Ik I d) := rfl
-
 scoped instance finite_homogeneousSubmodule (d : ℕ) :
     Module.Finite L ↥(homogeneousSubmodule (Fin (n + 1)) L d) := by
   rw [MvPolynomial.homogeneousSubmodule_eq_finsupp_supported]
@@ -349,13 +344,6 @@ theorem finrank_piece_add (I : Ideal (MvPolynomial (Fin (n + 1)) L)) (d : ℕ) :
 theorem finrank_piece_eq_of_Ik_eq {I I' : Ideal (MvPolynomial (Fin (n + 1)) L)} {d : ℕ} (h : Ik I d = Ik I' d) :
     Module.finrank L (piece I d) = Module.finrank L (piece I' d) := by
   unfold Ik at h; exact (Submodule.quotEquivOfEq _ _ h).finrank_eq
-
-theorem finrank_piece_anti {I I' : Ideal (MvPolynomial (Fin (n + 1)) L)} (h : I ≤ I') (d : ℕ) :
-    Module.finrank L (piece I' d) ≤ Module.finrank L (piece I d) := by
-  have h1 := finrank_piece_add I d
-  have h2 := finrank_piece_add I' d
-  have h3 : Module.finrank L ↥(Ik I d) ≤ Module.finrank L ↥(Ik I' d) := Submodule.finrank_mono (Ik_mono h d)
-  omega
 
 theorem finrank_piece_eq_zero_of_forall {I : Ideal (MvPolynomial (Fin (n + 1)) L)} {d : ℕ}
     (h : ∀ f : MvPolynomial (Fin (n + 1)) L, f.IsHomogeneous d → f ∈ I) : Module.finrank L (piece I d) = 0 := by

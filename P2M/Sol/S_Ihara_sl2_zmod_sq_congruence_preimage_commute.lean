@@ -131,138 +131,10 @@ private lemma not_dvd_primeSel {c d : ℤ} {p : ℕ} (hp : p.Prime) (hpd : (p : 
     have hq' : q.Prime := (Nat.mem_primeFactors.mp hq).1
     exact hqd (((Nat.prime_dvd_prime_iff_eq hp hq').mp hpq) ▸ natCast_dvd_int.mp hpd)
 
-theorem exists_coprime_lift (N : ℕ) [NeZero N] {c₀ d₀ : ℤ}
-    (H : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ c₀ → (p : ℤ) ∣ d₀ → ¬(p : ℤ) ∣ (N : ℤ)) :
-    ∃ γ δ : ℤ, Int.gcd γ δ = 1 ∧
-      (γ : ZMod N) = (c₀ : ZMod N) ∧ (δ : ZMod N) = (d₀ : ZMod N) := by
-
-  set γ : ℤ := if c₀ = 0 then (N : ℤ) else c₀ with hγ_def
-  have hγ0 : γ ≠ 0 := by
-    rw [hγ_def]
-    split
-    · exact_mod_cast NeZero.ne N
-    · assumption
-  have hγc : (γ : ZMod N) = (c₀ : ZMod N) := by
-    rw [hγ_def]
-    split
-    · next h => simp [h]
-    · rfl
-  have Hγ : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ γ → (p : ℤ) ∣ d₀ → ¬(p : ℤ) ∣ (N : ℤ) := by
-    intro p pp hpγ hpd
-    refine H p pp ?_ hpd
-    rw [hγ_def] at hpγ
-    by_cases h : c₀ = 0
-    · simp [h]
-    · rwa [if_neg h] at hpγ
-
-  refine ⟨γ, d₀ + (primeSel γ d₀ : ℤ) * (N : ℤ), ?_, hγc, ?_⟩
-  ·
-    by_contra hne
-    obtain ⟨p, pp, hpdvd⟩ := Nat.exists_prime_and_dvd hne
-    have h1 : (p : ℤ) ∣ γ :=
-      natCast_dvd_int.mpr (hpdvd.trans (Nat.gcd_dvd_left _ _))
-    have h2 : (p : ℤ) ∣ d₀ + (primeSel γ d₀ : ℤ) * (N : ℤ) :=
-      natCast_dvd_int.mpr (hpdvd.trans (Nat.gcd_dvd_right _ _))
-    by_cases hpd : (p : ℤ) ∣ d₀
-    ·
-      have h3 : (p : ℤ) ∣ (primeSel γ d₀ : ℤ) * (N : ℤ) := by
-        have := h2.sub hpd
-        rwa [add_sub_cancel_left] at this
-      rcases (Nat.prime_iff_prime_int.mp pp).dvd_or_dvd h3 with h4 | h4
-      · exact not_dvd_primeSel pp hpd (natCast_dvd_int.mp h4)
-      · exact Hγ p pp h1 hpd h4
-    ·
-      have h3 : (p : ℤ) ∣ (primeSel γ d₀ : ℤ) :=
-        natCast_dvd_int.mpr (dvd_primeSel hγ0 pp h1 hpd)
-      refine hpd ?_
-      have := h2.sub (h3.mul_right (N : ℤ))
-      rwa [add_sub_cancel_right] at this
-  ·
-    push_cast
-    simp
-
 end ArithmeticLemmas
 p2m_reactivate "P2MW.S_Ihara_sl2_zmod_sq_congruence_preimage_commute.Ihara"
 
 section Lifting
-
-theorem exists_sl2_int_lift {N : ℕ} [NeZero N] {a b c d : ZMod N}
-    (h : a * d - b * c = 1) :
-    ∃ α β γ δ : ℤ, α * δ - β * γ = 1 ∧
-      (α : ZMod N) = a ∧ (β : ZMod N) = b ∧ (γ : ZMod N) = c ∧ (δ : ZMod N) = d := by
-
-  set a₀ : ℤ := ZMod.cast a with ha₀
-  set b₀ : ℤ := ZMod.cast b with hb₀
-  set c₀ : ℤ := ZMod.cast c with hc₀
-  set d₀ : ℤ := ZMod.cast d with hd₀
-  have hcasta : ((a₀ : ℤ) : ZMod N) = a := ZMod.intCast_zmod_cast a
-  have hcastb : ((b₀ : ℤ) : ZMod N) = b := ZMod.intCast_zmod_cast b
-  have hcastc : ((c₀ : ℤ) : ZMod N) = c := ZMod.intCast_zmod_cast c
-  have hcastd : ((d₀ : ℤ) : ZMod N) = d := ZMod.intCast_zmod_cast d
-
-  have hdvd : (N : ℤ) ∣ a₀ * d₀ - b₀ * c₀ - 1 := by
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd]
-    push_cast
-    rw [hcasta, hcastb, hcastc, hcastd]
-    rw [sub_eq_zero]
-    exact h
-
-  have H : ∀ p : ℕ, p.Prime → (p : ℤ) ∣ c₀ → (p : ℤ) ∣ d₀ → ¬(p : ℤ) ∣ (N : ℤ) := by
-    intro p pp hpc hpd hpN
-    have hone : (p : ℤ) ∣ 1 := by
-      have h1 : (p : ℤ) ∣ a₀ * d₀ - b₀ * c₀ - 1 := hpN.trans hdvd
-      have h2 : (p : ℤ) ∣ a₀ * d₀ := hpd.mul_left a₀
-      have h3 : (p : ℤ) ∣ b₀ * c₀ := hpc.mul_left b₀
-      have key : (1 : ℤ) = a₀ * d₀ - b₀ * c₀ - (a₀ * d₀ - b₀ * c₀ - 1) := by ring
-      rw [key]
-      exact (h2.sub h3).sub h1
-    exact pp.one_lt.ne' (Nat.dvd_one.mp (by exact_mod_cast hone))
-
-  obtain ⟨γ, δ, hγδ, hγ, hδ⟩ := exists_coprime_lift N H
-  rw [hcastc] at hγ
-  rw [hcastd] at hδ
-
-  set α₀ : ℤ := Int.gcdB γ δ with hα₀
-  set β₀ : ℤ := -Int.gcdA γ δ with hβ₀
-  have hdet₀ : α₀ * δ - β₀ * γ = 1 := by
-    have hbez := Int.gcd_eq_gcd_ab γ δ
-    rw [hγδ] at hbez
-    push_cast at hbez
-    rw [hα₀, hβ₀]
-    linear_combination -hbez
-
-  have hdet₀' : (α₀ : ZMod N) * d - (β₀ : ZMod N) * c = 1 := by
-    have := congrArg (fun z : ℤ => (z : ZMod N)) hdet₀
-    push_cast at this
-    rwa [hγ, hδ] at this
-
-  set lam : ZMod N := b * (α₀ : ZMod N) - a * (β₀ : ZMod N) with hlam
-  set l : ℤ := ZMod.cast lam with hl
-  have hcastl : ((l : ℤ) : ZMod N) = lam := ZMod.intCast_zmod_cast lam
-  refine ⟨α₀ + l * γ, β₀ + l * δ, γ, δ, ?_, ?_, ?_, hγ, hδ⟩
-  · linear_combination hdet₀
-  ·
-    push_cast
-    rw [hcastl, hγ, hlam]
-    linear_combination (-(α₀ : ZMod N)) * h + a * hdet₀'
-  ·
-    push_cast
-    rw [hcastl, hδ, hlam]
-    linear_combination (-(β₀ : ZMod N)) * h + b * hdet₀'
-
-theorem SL2_reduction_surjective (N : ℕ) [NeZero N] :
-    Function.Surjective
-      (SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) := by
-  intro M
-  have hdet : M 0 0 * M 1 1 - M 0 1 * M 1 0 = 1 := by
-    have hM := M.prop
-    rwa [Matrix.det_fin_two] at hM
-  obtain ⟨α, β, γ, δ, h1, ha, hb, hc, hd⟩ := exists_sl2_int_lift hdet
-  refine ⟨⟨!![α, β; γ, δ], by rw [Matrix.det_fin_two_of]; exact h1⟩, ?_⟩
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simpa [SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply, Matrix.map_apply]
-      using ‹_›
 
 end Lifting
 p2m_reactivate "P2MW.S_Ihara_sl2_zmod_sq_congruence_preimage_commute.Ihara"
@@ -284,59 +156,8 @@ section ThreeTermBinomial
 
 variable {R : Type*} [CommRing R]
 
-theorem one_add_smul_pow_three (n : ℕ) (c : R) (A : Matrix (Fin 2) (Fin 2) R) :
-    ∃ B : Matrix (Fin 2) (Fin 2) R, (1 + c • A) ^ n =
-      1 + ((n : R) * c) • A + (((n.choose 2 : ℕ) : R) * c ^ 2) • (A * A) + c ^ 3 • B := by
-  induction n with
-  | zero =>
-    refine ⟨0, ?_⟩
-    simp [Nat.choose_eq_zero_of_lt (show 0 < 2 from Nat.zero_lt_two)]
-  | succ l ih =>
-    obtain ⟨B, hB⟩ := ih
-    refine ⟨((l.choose 2 : ℕ) : R) • (A * A * A) + B + c • (B * A), ?_⟩
-    have hc2 : (l + 1).choose 2 = l.choose 2 + l := by
-      have := Nat.choose_succ_succ' l 1
-      simpa [Nat.choose_one_right, add_comm] using this
-    rw [pow_succ, hB, hc2]
-    simp only [Nat.cast_add, Nat.cast_succ, add_mul, mul_add, one_mul, mul_one, smul_mul_assoc,
-      mul_smul_comm, smul_add, smul_smul]
-    module
-
 end ThreeTermBinomial
 p2m_reactivate "P2MW.S_Ihara_sl2_zmod_sq_congruence_preimage_commute.Ihara"
-
-theorem one_add_smul_pow_eq_of_odd (q m : ℕ) (hq : Odd q) (hm : 3 ≤ m)
-    (A : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) :
-    (1 + ((q : ZMod (q ^ m)) ^ (m - 2)) • A) ^ q
-      = 1 + ((q : ZMod (q ^ m)) ^ (m - 1)) • A := by
-  obtain ⟨B, hB⟩ := one_add_smul_pow_three q ((q : ZMod (q ^ m)) ^ (m - 2)) A
-
-  have hqm : (q : ZMod (q ^ m)) ^ m = 0 := by rw [← Nat.cast_pow, ZMod.natCast_self]
-  have hvan : ∀ k : ℕ, m ≤ k → (q : ZMod (q ^ m)) ^ k = 0 := fun k hk => by
-    rw [show k = m + (k - m) by omega, pow_add, hqm, zero_mul]
-  have h1 : (q : ZMod (q ^ m)) * (q : ZMod (q ^ m)) ^ (m - 2) = (q : ZMod (q ^ m)) ^ (m - 1) := by
-    rw [← pow_succ']
-    congr 1
-    omega
-  have h2 : ((q.choose 2 : ℕ) : ZMod (q ^ m)) * ((q : ZMod (q ^ m)) ^ (m - 2)) ^ 2 = 0 := by
-    obtain ⟨k, hk⟩ := hq
-    have hc : q.choose 2 = q * k := by
-      rw [Nat.choose_two_right, hk, show 2 * k + 1 - 1 = 2 * k by omega,
-        show (2 * k + 1) * (2 * k) = 2 * ((2 * k + 1) * k) by ring,
-        Nat.mul_div_cancel_left _ Nat.zero_lt_two]
-    rw [hc, Nat.cast_mul, mul_comm ((q : ℕ) : ZMod (q ^ m)) ((k : ℕ) : ZMod (q ^ m)), mul_assoc,
-      ← pow_mul, ← pow_succ', hvan _ (by omega), mul_zero]
-  have h3 : ((q : ZMod (q ^ m)) ^ (m - 2)) ^ 3 = 0 := by
-    rw [← pow_mul]
-    exact hvan _ (by omega)
-  rw [hB, h1, h2, h3]
-  simp only [zero_smul, add_zero]
-
-theorem one_add_smul_pow_prime_eq (q m : ℕ) (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m)
-    (A : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) :
-    (1 + ((q : ZMod (q ^ m)) ^ (m - 2)) • A) ^ q
-      = 1 + ((q : ZMod (q ^ m)) ^ (m - 1)) • A :=
-  one_add_smul_pow_eq_of_odd q m (hq.odd_of_ne_two hq2) hm A
 
 end Ihara
 p2m_reactivate "P2MW.S_Ihara_sl2_zmod_sq_congruence_preimage_commute.Ihara"
@@ -433,71 +254,6 @@ theorem congFilt_of_self_le {a : ℕ} (ha : m ≤ a) : congFilt q m a = ⊥ := b
         = (1 : Matrix (Fin 2) (Fin 2) (ZMod (q^m))) i j from rfl, ← hA]
   · rintro rfl; exact ⟨0, by simp⟩
 
-theorem congFilt_antitone {a b : ℕ} (hab : a ≤ b) : congFilt q m b ≤ congFilt q m a := by
-  rintro g ⟨A, hA⟩
-  exact ⟨((q : ZMod (q ^ m)) ^ (b - a)) • A, by
-    rw [hA, smul_smul, ← pow_add, Nat.add_sub_cancel' hab]⟩
-
-def slReduceLevel (a : ℕ) (ha : a ≤ m) :
-    SL(2, ZMod (q ^ m)) →* SL(2, ZMod (q ^ a)) :=
-  SpecialLinearGroup.map (ZMod.castHom (pow_dvd_pow q ha) (ZMod (q ^ a)))
-
-theorem congFilt_eq_ker_reduceLevel {a : ℕ} (ha : a ≤ m) [NeZero q] :
-    congFilt q m a = (slReduceLevel q m a ha).ker := by
-  haveI : NeZero (q ^ m) := ⟨pow_ne_zero m (NeZero.ne q)⟩
-  have hqa0 : ((q : ZMod (q ^ a)) ^ a) = 0 := by
-    rw [← Nat.cast_pow]; exact ZMod.natCast_self (q ^ a)
-  ext g
-  constructor
-  · rintro ⟨A, hA⟩
-    rw [MonoidHom.mem_ker]
-    ext i j
-    have hcoe : ((slReduceLevel q m a ha g : SL(2, ZMod (q^a)))
-        : Matrix (Fin 2) (Fin 2) (ZMod (q^a))) i j
-        = ZMod.castHom (pow_dvd_pow q ha) (ZMod (q^a))
-            ((g : Matrix (Fin 2) (Fin 2) (ZMod (q^m))) i j) := by
-      simp only [slReduceLevel, SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply,
-        Matrix.map_apply]
-    rw [hcoe, hA, Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, map_add, map_mul,
-      map_pow, map_natCast, hqa0, zero_mul, add_zero,
-      show ((1 : SL(2, ZMod (q^a))) : Matrix _ _ _) i j
-        = (1 : Matrix (Fin 2) (Fin 2) (ZMod (q^a))) i j from rfl]
-    simp only [Matrix.one_apply, apply_ite (ZMod.castHom (pow_dvd_pow q ha) (ZMod (q^a))),
-      map_one, map_zero]
-  · intro hker
-
-    rw [MonoidHom.mem_ker] at hker
-    have hentry : ∀ i j, (q : ZMod (q ^ m)) ^ a ∣
-        ((g : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j
-          - (1 : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j) := by
-      intro i j
-      set x := (g : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j
-          - (1 : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) i j with hxdef
-      have hcast : ZMod.castHom (pow_dvd_pow q ha) (ZMod (q ^ a)) x = 0 := by
-        have h1 : ZMod.castHom (pow_dvd_pow q ha) (ZMod (q^a))
-            ((g : Matrix (Fin 2) (Fin 2) (ZMod (q^m))) i j)
-            = (1 : Matrix (Fin 2) (Fin 2) (ZMod (q^a))) i j := by
-          have h0 : ((slReduceLevel q m a ha g : SL(2, ZMod (q^a)))
-              : Matrix (Fin 2) (Fin 2) (ZMod (q^a))) i j
-              = ((1 : SL(2, ZMod (q^a))) : Matrix _ _ _) i j := by rw [hker]
-          simpa only [slReduceLevel, SpecialLinearGroup.map_apply_coe,
-            RingHom.mapMatrix_apply, Matrix.map_apply, sl2coe_one] using h0
-        rw [hxdef, map_sub, h1]
-        simp only [Matrix.one_apply,
-          apply_ite (ZMod.castHom (pow_dvd_pow q ha) (ZMod (q^a))), map_one, map_zero,
-          sub_self]
-
-      have hrepr : ((x.val : ℕ) : ZMod (q ^ m)) = x := by
-        rw [ZMod.natCast_val, ZMod.cast_id]
-      rw [← hrepr, map_natCast, ZMod.natCast_eq_zero_iff] at hcast
-      obtain ⟨y, hy⟩ := hcast
-      exact ⟨(y : ZMod (q ^ m)), by rw [← hrepr, hy, Nat.cast_mul, Nat.cast_pow]⟩
-    choose Y hY using hentry
-    refine ⟨Matrix.of Y, ?_⟩
-    ext i j
-    rw [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply, ← hY,
-      add_sub_cancel]
-
 theorem commutator_mem_congFilt_add {a b : ℕ}
     {g h : SL(2, ZMod (q ^ m))} (hg : g ∈ congFilt q m a) (hh : h ∈ congFilt q m b) :
     g * h * g⁻¹ * h⁻¹ ∈ congFilt q m (a + b) := by
@@ -534,12 +290,6 @@ theorem commutator_mem_congFilt_add {a b : ℕ}
           • ((A * B - B * A) * (1 + x • A') * (1 + y • B')) := by
         rw [hxinv, mul_one, hyinv, hx, hy, ← pow_add, mul_assoc]
 
-theorem congFilt_commutator_le (a b : ℕ) :
-    ⁅congFilt q m a, congFilt q m b⁆ ≤ congFilt q m (a + b) := by
-  rw [Subgroup.commutator_le]
-  intro g hg h hh
-  exact commutator_mem_congFilt_add q m hg hh
-
 theorem congFilt_commutative {a : ℕ} (ha : m ≤ a + a) :
     ∀ g ∈ congFilt q m a, ∀ h ∈ congFilt q m a, g * h = h * g := by
   intro g hg h hh
@@ -549,12 +299,6 @@ theorem congFilt_commutative {a : ℕ} (ha : m ≤ a + a) :
     Subgroup.mem_bot.mp ((congFilt_of_self_le q m ha).symm ▸ hc)
   have h2 : g * h = g * h * g⁻¹ * h⁻¹ * (h * g) := by group
   rw [h2, h1, one_mul]
-
-theorem pow_q_of_one_add_smul_sub_two (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m)
-    (A : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) :
-    (1 + ((q : ZMod (q ^ m)) ^ (m - 2)) • A) ^ q
-      = 1 + ((q : ZMod (q ^ m)) ^ (m - 1)) • A :=
-  one_add_smul_pow_prime_eq q m hq hq2 hm A
 
 theorem pow_q_mem_congFilt_add_one {a : ℕ} (ha : 1 ≤ a)
     {g : SL(2, ZMod (q ^ m))} (hg : g ∈ congFilt q m a) :
@@ -579,52 +323,6 @@ theorem congFilt_pow_q_eq_one {g : SL(2, ZMod (q ^ m))} (hm : 2 ≤ m)
   rw [Nat.sub_add_cancel (by omega : 1 ≤ m)] at h
   exact Subgroup.mem_bot.mp ((congFilt_of_self_le q m le_rfl).symm ▸ h)
 
-theorem coe_pow_q_of_mem_congFilt_sub_two (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m)
-    {l : SL(2, ZMod (q ^ m))} {X : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))}
-    (hl : (l : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m)))
-        = 1 + ((q : ZMod (q ^ m)) ^ (m - 2)) • X) :
-    ((l ^ q : SL(2, ZMod (q ^ m))) : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m)))
-        = 1 + ((q : ZMod (q ^ m)) ^ (m - 1)) • X := by
-  rw [sl2coe_pow]
-  rw [hl, pow_q_of_one_add_smul_sub_two q m hq hq2 hm]
-
-theorem zmod_dvd_of_pow_mul_eq_zero (hq : q.Prime) (hm : 1 ≤ m) {x : ZMod (q ^ m)}
-    (hx : (q : ZMod (q ^ m)) ^ (m - 1) * x = 0) : (q : ZMod (q ^ m)) ∣ x := by
-  haveI : NeZero (q ^ m) := ⟨pow_ne_zero m hq.ne_zero⟩
-  have hrepr : ((x.val : ℕ) : ZMod (q ^ m)) = x := by
-    rw [ZMod.natCast_val, ZMod.cast_id]
-  rw [← hrepr, ← Nat.cast_pow, ← Nat.cast_mul, ZMod.natCast_eq_zero_iff] at hx
-  set v := x.val with hv
-  have hdvd : q ∣ v := by
-    have heq : q ^ m = q ^ (m - 1) * q := by rw [← pow_succ, Nat.sub_add_cancel hm]
-    rw [heq] at hx
-    exact (Nat.mul_dvd_mul_iff_left (pow_pos hq.pos (m - 1))).mp hx
-  obtain ⟨y, hy⟩ := hdvd
-  exact ⟨(y : ZMod (q ^ m)), by rw [← hrepr, hy, Nat.cast_mul]⟩
-
-theorem congFilt_pow_q_injOn (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m) :
-    ∀ l ∈ congFilt q m (m - 2), l ^ q = 1 → l ∈ congFilt q m (m - 1) := by
-  rintro l ⟨X, hX⟩ hlq
-  have h := coe_pow_q_of_mem_congFilt_sub_two q m hq hq2 hm hX
-  rw [hlq] at h
-  rw [sl2coe_one] at h
-  rw [eq_comm, add_eq_left] at h
-
-  have hdvd : ∀ i j, (q : ZMod (q ^ m)) ∣ X i j := by
-    intro i j
-    apply zmod_dvd_of_pow_mul_eq_zero q m hq (by omega)
-    have hentry := congrArg (fun M => M i j) h
-    simpa only [Matrix.smul_apply, smul_eq_mul, Matrix.zero_apply] using hentry
-  choose Y hY using hdvd
-  refine ⟨Matrix.of Y, ?_⟩
-  rw [hX]
-  congr 1
-  ext i j
-  simp only [Matrix.smul_apply, smul_eq_mul, Matrix.of_apply, hY,
-    ← mul_assoc, ← pow_succ]
-  congr 2
-  omega
-
 theorem det_one_add_smul_fin_two {R : Type*} [CommRing R] (c : R)
     (X : Matrix (Fin 2) (Fin 2) R) :
     (1 + c • X).det = 1 + c * Matrix.trace X + c ^ 2 * X.det := by
@@ -633,91 +331,6 @@ theorem det_one_add_smul_fin_two {R : Type*} [CommRing R] (c : R)
     Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one,
     Matrix.empty_val']
   ring
-
-theorem congFilt_exists_pow_q (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m) [NeZero q] :
-    ∀ k ∈ congFilt q m (m - 1), ∃ l ∈ congFilt q m (m - 2), l ^ q = k := by
-  intro k hk
-  rw [mem_congFilt_iff] at hk
-  obtain ⟨X, hX⟩ := hk
-  haveI : NeZero (q ^ m) := ⟨pow_ne_zero m (NeZero.ne q)⟩
-  set qm : ZMod (q ^ m) := (q : ZMod (q ^ m)) with hqm
-  have hqm_pow_m : qm ^ m = 0 := by
-    simp only [hqm, ← Nat.cast_pow, ZMod.natCast_self]
-  have hqm_pow_of_le : ∀ {j : ℕ}, m ≤ j → qm ^ j = 0 := fun {j} hj => by
-    obtain ⟨d, hd⟩ := Nat.exists_eq_add_of_le hj
-    rw [hd, pow_add, hqm_pow_m, zero_mul]
-
-  have hdetk := k.det_coe
-  rw [hX, det_one_add_smul_fin_two] at hdetk
-  have hqm2m2 : (qm ^ (m - 1)) ^ 2 = 0 := by
-    rw [← pow_mul]; exact hqm_pow_of_le (by omega)
-  rw [hqm2m2, zero_mul, add_zero] at hdetk
-  have htr0 : qm ^ (m - 1) * Matrix.trace X = 0 := by linear_combination hdetk
-
-  obtain ⟨t, ht⟩ := zmod_dvd_of_pow_mul_eq_zero q m hq (by omega) htr0
-
-  set a : ZMod (q ^ m) := -t - qm ^ (m - 3) * X.det with ha
-  set Y : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m)) := !![a, 0; 0, 0] with hY
-  set Z : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m)) := X + qm • Y with hZ
-
-  have hdetl : (1 + qm ^ (m - 2) • Z).det = 1 := by
-    rw [det_one_add_smul_fin_two]
-
-    have htrZ : Matrix.trace Z = qm * (t + a) := by
-      rw [hZ, Matrix.trace_add, Matrix.trace_smul, hY, Matrix.trace_fin_two_of,
-        smul_eq_mul, add_zero, ht, ← hqm]
-      ring
-    have hdetZ : Z.det = X.det + qm * a * X 1 1 := by
-      rw [hZ, Matrix.det_fin_two, Matrix.det_fin_two, hY]
-      simp only [Matrix.add_apply, Matrix.smul_apply, smul_eq_mul, Matrix.of_apply,
-        Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_fin_one, Matrix.empty_val', mul_zero, add_zero]
-      ring
-    rw [htrZ, hdetZ]
-
-    have heq1 : qm ^ (m - 2) * (qm * (t + a)) = qm ^ (m - 1) * (t + a) := by
-      rw [show m - 1 = m - 2 + 1 from by omega, pow_succ]; ring
-    have heq2 : (qm ^ (m - 2)) ^ 2 = qm ^ (2 * (m - 2)) := by rw [← pow_mul, mul_comm]
-    rw [heq1, heq2]
-
-    have hta : t + a = -(qm ^ (m - 3) * X.det) := by rw [ha]; ring
-    rw [hta, mul_neg, ← mul_assoc, ← pow_add]
-    have hstep : m - 1 + (m - 3) = 2 * (m - 2) := by omega
-    rw [hstep, mul_add, ← add_assoc, neg_add_cancel_right]
-
-    rw [show qm ^ (2 * (m - 2)) * (qm * a * X 1 1)
-        = qm ^ (2 * (m - 2) + 1) * (a * X 1 1) from by ring,
-      hqm_pow_of_le (by omega), zero_mul, add_zero]
-
-  refine ⟨⟨_, hdetl⟩, (mem_congFilt_iff q m).mpr ⟨Z, rfl⟩, ?_⟩
-
-  apply Matrix.SpecialLinearGroup.ext
-  intro i j
-  have hlq := coe_pow_q_of_mem_congFilt_sub_two q m hq hq2 hm
-    (l := ⟨_, hdetl⟩) (X := Z) rfl
-  rw [hlq, hX, hZ, smul_add, smul_smul, ← pow_succ,
-    show m - 1 + 1 = m from by omega, hqm_pow_m, zero_smul, add_zero]
-
-theorem slReduceLevel_surjective [NeZero q] {a : ℕ} (ha : a ≤ m) :
-    Function.Surjective (slReduceLevel q m a ha) := by
-  intro g
-  haveI : NeZero (q ^ a) := ⟨pow_ne_zero a (NeZero.ne q)⟩
-  haveI : NeZero (q ^ m) := ⟨pow_ne_zero m (NeZero.ne q)⟩
-
-  obtain ⟨g', hg'⟩ := SL2_reduction_surjective (q ^ a) g
-  refine ⟨SpecialLinearGroup.map (Int.castRingHom (ZMod (q ^ m))) g', ?_⟩
-  rw [← hg']
-  ext i j
-  simp only [slReduceLevel, SpecialLinearGroup.map_apply_coe, RingHom.mapMatrix_apply,
-    Matrix.map_apply]
-  exact map_intCast _ _
-
-noncomputable def congFiltQuotientEquiv (hm : 1 ≤ m) [NeZero q] :
-    SL(2, ZMod (q ^ m)) ⧸ congFilt q m (m - 1) ≃* SL(2, ZMod (q ^ (m - 1))) :=
-  (QuotientGroup.quotientMulEquivOfEq
-    (congFilt_eq_ker_reduceLevel q m (a := m - 1) (by omega))).trans
-  (QuotientGroup.quotientKerEquivOfSurjective _
-    (slReduceLevel_surjective q m (by omega)))
 
 end
 p2m_reactivate "P2MW.S_Ihara_sl2_zmod_sq_congruence_preimage_commute.Ihara"
@@ -799,11 +412,6 @@ theorem kH_mem : kH q ∈ congFilt q 2 1 :=
 
 omit [NeZero q] in
 
-theorem kE_pow_q : (kE q) ^ q = 1 :=
-  congFilt_pow_q_eq_one q 2 (by omega) (kE_mem q)
-
-omit [NeZero q] in
-
 theorem one_add_q_smul_pow {g : SL(2, ZMod (q ^ 2))}
     {X : Matrix (Fin 2) (Fin 2) (ZMod (q ^ 2))}
     (hg : (g : Matrix (Fin 2) (Fin 2) (ZMod (q ^ 2))) = 1 + (q : ZMod (q ^ 2)) • X)
@@ -833,23 +441,6 @@ theorem uElt_pow {R : Type*} [CommRing R] (b : R) (n : ℕ) :
     simp [uElt, Matrix.one_fin_two]
   | succ k ih =>
     rw [_root_.pow_succ, ih, ← uElt_add, Nat.cast_succ, add_mul, one_mul]
-
-omit [NeZero q] in
-
-theorem vElt_pow {R : Type*} [CommRing R] (c : R) (n : ℕ) :
-    (vElt c) ^ n = vElt ((n : R) * c) := by
-  induction n with
-  | zero =>
-    apply Matrix.SpecialLinearGroup.ext; intro i j
-    simp [vElt, Matrix.one_fin_two]
-  | succ k ih =>
-    rw [_root_.pow_succ, ih]
-    apply Matrix.SpecialLinearGroup.ext; intro i j
-    simp only [vElt, sl2coe_mul', sl2coe_mk',
-      Nat.cast_succ]
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
-    all_goals ring
 
 omit [NeZero q] in
 
@@ -1015,11 +606,6 @@ theorem commutatorElement_conj_of_central {a b g : E}
   rw [← conjugate_commutatorElement]
   have h1 : g * ⁅a, b⁆ = ⁅a, b⁆ * g := Subgroup.mem_center_iff.mp hab g
   rw [h1, mul_assoc, mul_inv_cancel, mul_one]
-
-theorem commutatorElement_mul_central_right {a b c : E} (hc : c ∈ Subgroup.center E) :
-    ⁅a, b * c⁆ = ⁅a, b⁆ := by
-  rw [← commutatorElement_inv (g₁ := b * c), commutatorElement_mul_central_left hc,
-    commutatorElement_inv]
 
 theorem commutatorElement_mul_right_of_central {a b c : E}
     (hac : ⁅a, c⁆ ∈ Subgroup.center E) : ⁅a, b * c⁆ = ⁅a, b⁆ * ⁅a, c⁆ := by

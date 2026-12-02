@@ -79,28 +79,11 @@ theorem archSliceAt_zero (w : InfinitePlace F) (hw : w.IsReal) (g : AdelicGL2 (�
   · simp [archSliceAt, h]
   · simp [archSliceAt, h]
 
-theorem archSliceAt_const_mul (w : InfinitePlace F) (hw : w.IsReal)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) (a : ℂ) (g : AdelicGL2 (𝓞 F) F) :
-    archSliceAt w hw (fun x => a * φ x) g = fun m => a * archSliceAt w hw φ g m := by
-  funext m
-  by_cases h : (Matrix.of m).det ≠ 0
-  · simp [archSliceAt, h]
-  · simp [archSliceAt, h]
-
 def IsArchLoweringAnnihilatedAt (w : InfinitePlace F) (hw : w.IsReal)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   ∀ (g : AdelicGL2 (𝓞 F) F) (z : UpperHalfPlane),
     DifferentiableAt ℝ (archSliceAt w hw φ g) (!![z.im, z.re; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) ∧
       loweringAt (archSliceAt w hw φ g) !![z.im, z.re; 0, 1] = 0
-
-theorem isArchLoweringAnnihilatedAt_iff (w : InfinitePlace F) (hw : w.IsReal)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) :
-    IsArchLoweringAnnihilatedAt w hw φ ↔
-      ∀ (g : AdelicGL2 (𝓞 F) F) (z : UpperHalfPlane),
-        DifferentiableAt ℝ (archSliceAt w hw φ g)
-            (!![z.im, z.re; 0, 1] : Matrix (Fin 2) (Fin 2) ℝ) ∧
-          loweringAt (archSliceAt w hw φ g) !![z.im, z.re; 0, 1] = 0 :=
-  Iff.rfl
 
 theorem isArchLoweringAnnihilatedAt_zero (w : InfinitePlace F) (hw : w.IsReal) :
     IsArchLoweringAnnihilatedAt w hw (fun _ => (0 : ℂ)) := by

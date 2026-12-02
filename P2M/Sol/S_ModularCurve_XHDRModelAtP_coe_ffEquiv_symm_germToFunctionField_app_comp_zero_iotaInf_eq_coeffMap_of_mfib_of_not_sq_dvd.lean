@@ -32,29 +32,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicCurve 
 open scoped MatrixGroups
 
 namespace LaurentSeries p2m_export "LaurentSeries" "powerSeriesPart ofPowerSeries_powerSeriesPart single_order_mul_powerSeriesPart" end LaurentSeries
-p2m_open_scoped "LaurentSeries" in
-
-theorem LaurentSeries.eq_zero_of_sum_smul_eq_zero_of_linearIndependent
-    {κ : Type*} [Field κ] (k₀ : Subfield κ) {ι : Type*} [Fintype ι]
-    (e : ι → κ) (he : LinearIndependent k₀ e)
-    (g : ι → LaurentSeries κ) (hg : ∀ i (n : ℤ), (g i).coeff n ∈ k₀)
-    (h : ∑ i, e i • g i = 0) : ∀ i, g i = 0 := by
-  classical
-  intro i
-  ext n
-  rw [HahnSeries.coeff_zero]
-
-  have hn : ∑ j, e j * (g j).coeff n = 0 := by
-    have h1 := congrArg (fun x : LaurentSeries κ => x.coeff n) h
-    simpa [HahnSeries.coeff_sum, HahnSeries.coeff_smul, smul_eq_mul] using h1
-
-  have hrel : ∑ j, (⟨(g j).coeff n, hg j n⟩ : k₀) • e j = 0 := by
-    rw [← hn]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [Subfield.smul_def, smul_eq_mul, mul_comm]
-  have h0 := Fintype.linearIndependent_iff.mp he (fun j => ⟨(g j).coeff n, hg j n⟩) hrel i
-  exact congrArg Subtype.val h0
-
 namespace GaloisRep p2m_export "GaloisRep" "ratLocalizedAt ratLocalizedAtResidue isLocalization_ratLocalizedAt isFractionRing_ratLocalizedAt ratLocalizedAt.isLocalRing ratLocalizedAt.maximalIdeal_eq_span_natCast" end GaloisRep
 p2m_open_scoped "GaloisRep" in
 
@@ -308,10 +285,6 @@ theorem red_eq_of_coeffMap_eq {κ : Type*} [CommRing κ] (τ : R p →+* κ) (b 
     red p Γ hj τ b = coeffMap τ y := by
   show coeffMap τ (lift p Γ hj b) = _
   rw [lift_eq_of_coeffMap_eq p Γ hj b y hy]
-
-theorem red_coeff_mem_range {κ : Type*} [CommRing κ] (τ : R p →+* κ) (b : ↥(chartAlgInf p Γ hj)) (n : ℤ) :
-    (red p Γ hj τ b).coeff n ∈ Set.range τ :=
-  ⟨_, rfl⟩
 
 theorem coeffMap_ofPowerSeries {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (x : PowerSeries A) :
     coeffMap f (HahnSeries.ofPowerSeries ℤ A x) = HahnSeries.ofPowerSeries ℤ B (x.map f) := by

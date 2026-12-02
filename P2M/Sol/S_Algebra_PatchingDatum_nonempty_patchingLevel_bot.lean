@@ -2547,8 +2547,6 @@ def algEquiv : MvPowerSeries (Fin r) 𝒪 ≃ₐ[𝒪] Coeff 𝒪 r := AlgEquiv.
 
 @[scoped simp] lemma equiv_apply_symm_apply (a : Coeff 𝒪 r) : equiv 𝒪 r ((equiv 𝒪 r).symm a) = a := rfl
 
-lemma algebraMap_eq (c : 𝒪) : algebraMap 𝒪 (Coeff 𝒪 r) c = equiv 𝒪 r (MvPowerSeries.C c) := rfl
-
 variable [IsLocalRing 𝒪]
 
 scoped instance : IsLocalRing (Coeff 𝒪 r) := inferInstanceAs (IsLocalRing (MvPowerSeries (Fin r) 𝒪))
@@ -2657,11 +2655,6 @@ theorem one_add_X_pow_pow_sub_one_mem_pow {ℓ : ℕ} (hℓ : (ℓ : 𝒪) ∈ m
     ((1 + MvPowerSeries.X j) ^ (ℓ ^ n) - 1 : MvPowerSeries (Fin r) 𝒪) ∈
       maximalIdeal (MvPowerSeries (Fin r) 𝒪) ^ (n + 1) :=
   one_add_pow_pow_sub_one_mem_pow _ (natCast_mem_maximalIdeal hℓ) (X_mem_maximalIdeal j) n
-
-theorem one_add_X_pow_pow_sub_one_mem {ℓ : ℕ} (hℓ : (ℓ : 𝒪) ∈ maximalIdeal 𝒪) (j : Fin r) (k : ℕ) :
-    ∃ n₀ : ℕ, ∀ n ≥ n₀, ((1 + MvPowerSeries.X j) ^ (ℓ ^ n) - 1 : MvPowerSeries (Fin r) 𝒪) ∈
-      maximalIdeal (MvPowerSeries (Fin r) 𝒪) ^ k :=
-  ⟨k, fun n hn ↦ Ideal.pow_le_pow_right (by omega) (one_add_X_pow_pow_sub_one_mem_pow hℓ j n)⟩
 
 omit [IsLocalRing 𝒪] in
 
@@ -2791,16 +2784,6 @@ lemma J_le_maximalIdeal_pow [IsLocalRing 𝒪] (hℓ : (ℓ : 𝒪) ∈ maximalI
   rintro _ ⟨j, rfl⟩
   exact Input.one_add_X_pow_pow_sub_one_mem_pow hℓ j n
 
-lemma J_le_J₀ (n : ℕ) : J 𝒪 ℓ r n ≤ J₀ 𝒪 r := by
-  rw [Ideal.span_le]
-  rintro _ ⟨j, rfl⟩
-  obtain ⟨q, hq⟩ := Input.exists_one_add_pow_sub_one_eq (MvPowerSeries.X j : MvPowerSeries (Fin r) 𝒪) (ℓ ^ n)
-  change ((1 + MvPowerSeries.X j) ^ (ℓ ^ n) - 1 : MvPowerSeries (Fin r) 𝒪) ∈ J₀ 𝒪 r
-  rw [hq]
-  refine Ideal.add_mem _ (Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨j, rfl⟩)) ?_
-  rw [pow_two, mul_assoc]
-  exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨j, rfl⟩)
-
 def θ₀ (R : Type) [CommRing R] [Algebra 𝒪 R] : Coeff 𝒪 r →+* R :=
   (algebraMap 𝒪 R).comp (MvPowerSeries.constantCoeff.comp (Coeff.equiv 𝒪 r).symm.toRingHom)
 
@@ -2895,10 +2878,6 @@ scoped instance : Module (Coeff 𝒪 r) (viaφ P n) :=
     (Coeff.equiv 𝒪 r).symm.toRingHom))
 
 def of : (P.level n).N ≃+ viaφ P n := AddEquiv.refl _
-
-lemma coeff_smul_def (a : Coeff 𝒪 r) (x : viaφ P n) : a • x = algebraMap (Coeff 𝒪 r) (Bφ P n) a • x := rfl
-
-lemma of_smul (f : MvPowerSeries (Fin r) 𝒪) (x : (P.level n).N) : of P n (f • x) = Bφ.of P n f • of P n x := rfl
 
 lemma equiv_smul_of (f : MvPowerSeries (Fin r) 𝒪) (x : (P.level n).N) :
     Coeff.equiv 𝒪 r f • of P n x = of P n ((P.level n).φ f • x) := rfl
@@ -3021,10 +3000,6 @@ private def _root_.FrobDictPC.πₗ : viaφ P n →ₗ[Coeff 𝒪 r] Base P wher
 p2m_export "FrobDictPC" "πₗ"
 lemma πₗ_apply (x : (P.level n).N) : πₗ P n (viaφ.of P n x) = Base.of P ((P.level n).π x) := rfl
 
-lemma πₗ_Bsmul (b : Bφ P n) (x : viaφ P n) :
-    πₗ P n (b • x) = (P.level n).ψ ((Bφ.of P n).symm b) • πₗ P n x :=
-  (P.level n).π_smul _ _
-
 private lemma _root_.FrobDictPC.πₗ_surjective : Function.Surjective (πₗ P n) := fun m ↦
   let ⟨x, hx⟩ := (P.level n).π_surjective ((Base.of P).symm m); ⟨viaφ.of P n x, by rw [πₗ_apply, hx]; rfl⟩
 
@@ -3058,11 +3033,6 @@ theorem ker_πₗ : LinearMap.ker (πₗ P n) = (J₀' 𝒪 r • ⊤ : Submodul
     intro a ha x _
     rw [LinearMap.mem_ker, map_smul, Base.coeff_smul_def, show θ₀ 𝒪 r R a = 0 from J₀'_le_ker_θ₀ 𝒪 r R ha,
       zero_smul]
-
-def sM : (viaφ P n ⧸ (J₀' 𝒪 r • ⊤ : Submodule (Coeff 𝒪 r) (viaφ P n))) ≃ₗ[Coeff 𝒪 r] Base P :=
-  (Submodule.quotEquivOfEq _ _ (ker_πₗ P n).symm).trans (LinearMap.quotKerEquivOfSurjective _ (πₗ_surjective P n))
-
-lemma sM_mk (x : viaφ P n) : sM P n (Submodule.Quotient.mk x) = πₗ P n x := rfl
 
 scoped instance : Module.Finite (Coeff 𝒪 r) (Base P) :=
   Module.Finite.of_surjective (πₗ P 0) (πₗ_surjective P 0)
@@ -3204,15 +3174,6 @@ lemma toPA_φInf (f : MvPowerSeries (Fin r) 𝒪) :
 
 theorem coeff_smul_eq (a : Coeff 𝒪 r) (x : NInf P) : a • x = φInf P ((Coeff.equiv 𝒪 r).symm a) • x := by
   rw [B_smul_def, toPA_φInf, Coeff.equiv_apply_symm_apply, algebraMap_smul]
-
-theorem φInf_spec (f : MvPowerSeries (Fin r) 𝒪) (k : ℕ) :
-    ∀ᶠ n in (F : Filter ℕ), (P.level n).φ f - φInf P f ∈ maximalIdeal (MvPowerSeries (Fin r) 𝒪) ^ k := by
-  have h := congr_arg (fun x : PA P ↦ x.1 k) (toPA_φInf P f)
-  simp only [toPA_apply_coe, algebraMap_PA_apply_coe, UltraProduct.π_eq_iff, Bφ.algebraMap_apply,
-    Coeff.equiv_symm_apply_apply, Ideal.Quotient.eq] at h
-  filter_upwards [h] with n hn
-  rw [← neg_sub, Ideal.neg_mem_iff] at hn
-  exact hn
 
 variable [Fact ((ℓ : 𝒪) ∈ maximalIdeal 𝒪)] [Nontrivial M]
 
@@ -3363,22 +3324,6 @@ noncomputable def limHom : PatchingAlgebra R F →+* R₀ :=
 lemma constEquiv_limHom (x : PatchingAlgebra R F) :
     constEquiv F R₀ (limHom R F g x) = PatchingAlgebra.map F g x :=
   (constEquiv F R₀).apply_symm_apply _
-
-lemma mk_limHom_eq (x : PatchingAlgebra R F) (k : ℕ) (m : Π i, R i)
-    (hm : x.1 k = UltraProduct.π (fun i ↦ R i ⧸ maximalIdeal (R i) ^ k) F
-      (fun i ↦ Ideal.Quotient.mk _ (m i))) :
-    ∀ᶠ i in F, Ideal.Quotient.mk (maximalIdeal R₀ ^ k) (limHom R F g x) =
-      Ideal.Quotient.mk (maximalIdeal R₀ ^ k) (g i (m i)) := by
-  have h := congr_fun (congr_arg Subtype.val (constEquiv_limHom R F g x)) k
-  rw [constEquiv_val_apply, PatchingAlgebra.map_apply, hm] at h
-  simp only [UltraProduct.mapRingHom_π, Ideal.quotientMap_mk, UltraProduct.π_eq_iff] at h
-  exact h
-
-lemma mk_limHom_ofPi_eq (m : ℕ → Π i, R i) (hm : PatchingAlgebra.ofPi R F m ∈ PatchingAlgebra.subring R F)
-    (k : ℕ) :
-    ∀ᶠ i in F, Ideal.Quotient.mk (maximalIdeal R₀ ^ k) (limHom R F g ⟨PatchingAlgebra.ofPi R F m, hm⟩) =
-      Ideal.Quotient.mk (maximalIdeal R₀ ^ k) (g i (m k i)) :=
-  mk_limHom_eq R F g _ k (m k) (PatchingAlgebra.ofPi_apply R F m k)
 
 lemma limHom_eq_of_forall (x : PatchingAlgebra R F) (r : R₀)
     (h : ∀ k, ∃ m : Π i, R i, x.1 k = UltraProduct.π (fun i ↦ R i ⧸ maximalIdeal (R i) ^ k) F
@@ -3680,11 +3625,6 @@ noncomputable def ψInf : MvPowerSeries (Fin r) 𝒪 →ₐ[𝒪] R where
     rw [ψlev_of, AlgHom.commutes]
 
 lemma ψInf_apply (f : MvPowerSeries (Fin r) 𝒪) : ψInf P f = limHom (Bφ P) F (ψlev P) (toPA P f) := rfl
-
-theorem ψInf_spec (f : MvPowerSeries (Fin r) 𝒪) (k : ℕ) :
-    ∀ᶠ n in (F : Filter ℕ), Ideal.Quotient.mk (maximalIdeal R ^ k) (ψInf P f) =
-      Ideal.Quotient.mk (maximalIdeal R ^ k) ((P.level n).ψ f) :=
-  mk_limHom_eq (Bφ P) F (ψlev P) (toPA P f) k (fun n ↦ Bφ.of P n f) (toPA_apply_coe P f k)
 
 variable [IsNoetherianRing 𝒪] [IsAdicComplete (maximalIdeal 𝒪) 𝒪] [Finite (ResidueField 𝒪)]
 

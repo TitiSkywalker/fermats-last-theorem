@@ -144,12 +144,6 @@ theorem D_pos : 0 < D K := by
 theorem D_cast : (((|NumberField.discr K| : ℤ)) : ℂ) = ((D K : ℝ) : ℂ) := by
   unfold D; exact (Complex.ofReal_intCast _).symm
 
-theorem one_le_D : 1 ≤ D K := by
-  unfold D
-  have h := NumberField.discr_ne_zero K
-  have : (1 : ℤ) ≤ |NumberField.discr K| := Int.one_le_abs h
-  exact_mod_cast this
-
 def invGammaFactor (s : ℂ) : ℂ :=
   (((D K : ℝ) : ℂ) ^ (s / 2))⁻¹ * (Gammaℝ s)⁻¹ ^ NumberField.InfinitePlace.nrRealPlaces K *
     (Gammaℂ s)⁻¹ ^ NumberField.InfinitePlace.nrComplexPlaces K

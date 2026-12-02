@@ -54,8 +54,6 @@ theorem preCover_preι : preCover B E ≫ preι B E = 0 := by
 
 abbrev defectQ : Rep ℤ G := GroupCohomology.RepImage.obj (preι B E)
 
-abbrev defectX : Rep ℤ G := GroupCohomology.RepCokernel.obj (preι B E)
-
 def homSeq₁ : ShortComplex (Rep ℤ G) :=
   ShortComplex.mk (preCover B E) (GroupCohomology.RepImage.toImage (preι B E))
     (Rep.hom_ext (DFunLike.ext _ _ fun x => Subtype.ext

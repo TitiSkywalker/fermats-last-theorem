@@ -46,16 +46,6 @@ theorem unipotentGL2_inv' {L : Type} [Field L] [NumberField L] (q : AdeleRing (�
     (AutomorphicForm.unipotentGL2 q : AutomorphicForm.AdelicGL2 (𝓞 L) L)⁻¹ = AutomorphicForm.unipotentGL2 (-q) :=
   Units.ext rfl
 
-theorem centralScalar_mul_comm' {L : Type} [Field L] [NumberField L] (z : (AdeleRing (𝓞 L) L)ˣ)
-    (h : AdelicGL2 (𝓞 L) L) :
-    AutomorphicForm.centralScalar (𝓞 L) L z * h = h * AutomorphicForm.centralScalar (𝓞 L) L z := by
-  have hcoe : ((AutomorphicForm.centralScalar (𝓞 L) L z : AdelicGL2 (𝓞 L) L) :
-      Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
-  ext i j
-  have hc := (Matrix.scalar_commute (z : AdeleRing (𝓞 L) L) (fun r => Commute.all _ r)
-    ((h : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))).eq
-  rw [Units.val_mul, Units.val_mul, hcoe, hc]
-
 theorem globalPoints_unipotentGL2' {L : Type} [Field L] [NumberField L] (k : L) :
     AutomorphicForm.globalPoints (𝓞 L) L (AutomorphicForm.unipotentGL2 k) =
       AutomorphicForm.unipotentGL2 (algebraMap L (AdeleRing (𝓞 L) L) k) := by
@@ -146,41 +136,6 @@ theorem arg_unipotent (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L 
 
 variable [IsGalois K L]
 
-theorem forall_apply_eq_of_apply_eq (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
-    {r : L} (hr : σ r = r) (τ : L ≃ₐ[K] L) : τ r = r := by
-  have hle : Subgroup.zpowers σ ≤ MulAction.stabilizer (L ≃ₐ[K] L) r := by
-    rw [Subgroup.zpowers_le, MulAction.mem_stabilizer_iff]
-    exact hr
-  exact (MulAction.mem_stabilizer_iff).1 (hle (hgen τ))
-
-theorem unipotentGL2_mem_normUnipotentSet_iff (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
-    (b : L) : (unipotentGL2 b : GL (Fin 2) L) ∈ normUnipotentSet K L σ hgen ↔ Algebra.trace K L b ≠ 0 := by
-  haveI : FiniteDimensional K L := Module.Finite.of_restrictScalars_finite ℚ K L
-  have h10 : ((unipotentGL2 b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := by simp
-  have h00 : ((unipotentGL2 b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 0 = 1 := by simp
-  have h11 : ((unipotentGL2 b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 1 = 1 := by simp
-  have h01 : ((unipotentGL2 b : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 0 1 = b := by simp
-  have h := LT.TwistedNorm.exists_mem_unipotentCell_and_normClassMap_eq_iff_exists_mul_eq_mul_map_and_trace_ne_zero_of_apply_one_zero_eq_zero
-    hgen (unipotentGL2 b : GL (Fin 2) L) h10
-  rw [h00, h11, h01] at h
-  show (∃ γ : Matrix.GeneralLinearGroup (Fin 2) K, γ ∈ AutomorphicForm.unipotentCell K ∧
-        LT.TwistedNorm.normClassMap hgen (LT.TwistedNorm.SigmaConjClasses.mk σ (unipotentGL2 b)) = ConjClasses.mk γ) ↔ _
-  rw [h]
-  simp only [one_mul, div_one]
-  constructor
-  · rintro ⟨r, hr0, hrσ, htr⟩
-    have hfix : ∀ τ : L ≃ₐ[K] L, τ r = r := forall_apply_eq_of_apply_eq K L σ hgen hrσ.symm
-    have key : algebraMap K L (Algebra.trace K L (r * b)) = r * algebraMap K L (Algebra.trace K L b) := by
-      rw [trace_eq_sum_automorphisms, trace_eq_sum_automorphisms, Finset.mul_sum]
-      refine Finset.sum_congr rfl fun τ _ => ?_
-      rw [map_mul, hfix τ]
-    intro hb
-    apply htr
-    have : algebraMap K L (Algebra.trace K L (r * b)) = 0 := by rw [key, hb, map_zero, mul_zero]
-    exact (algebraMap K L).injective (this.trans (map_zero _).symm)
-  · intro hb
-    exact ⟨1, one_ne_zero, by simp, by simpa using hb⟩
-
 end Algebra
 
 end XMerge
@@ -204,48 +159,7 @@ theorem eq_unipotentGL2_of_entries {δ : GL (Fin 2) L}
   rw [unipotentGL2_coe]
   fin_cases i <;> fin_cases j <;> simp [h10, h11, h00]
 
-theorem arg_unipotent₀ (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (x b : 𝔸) (t ζ : (𝔸)ˣ) (k : AdelicGL2 (𝓞 L) L) :
-    (unipotentGL2 x * diagOne t * k)⁻¹ * unipotentGL2 b *
-        sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L ζ * (unipotentGL2 x * diagOne t * k)) =
-      k⁻¹ * unipotentGL2 ((b + actSubId K L D σ x) * ((t⁻¹ : (𝔸)ˣ) : 𝔸)) *
-        diagOne (M4aHerbrand.IdeleGaloisDescent.unitsAct D σ t * t⁻¹) *
-        centralScalar (𝓞 L) L (M4aHerbrand.IdeleGaloisDescent.unitsAct D σ ζ) * sigmaAdelicAct K L D σ k := by
-  have h := arg_unipotent K L D σ x 0 b t ζ k
-  rw [unipotentGL2_zero, one_mul, map_zero, add_zero] at h
-  exact h
-
 variable [IsGalois K L]
-
-theorem finsum_unitFibre_eq (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) (φ : AdelicGL2 (𝓞 L) L → ℂ)
-    (x : 𝔸) (t ζ : (𝔸)ˣ) (k : AdelicGL2 (𝓞 L) L) :
-    (∑ᶠ δ ∈ {δ : GL (Fin 2) L | δ ∈ TwistedBruhat.normUnipotentSet K L σ hgen ∧
-        (δ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 ∧ (δ : Matrix (Fin 2) (Fin 2) L) 1 1 = 1 ∧
-        (δ : Matrix (Fin 2) (Fin 2) L) 0 0 = 1},
-        φ ((unipotentGL2 x * diagOne t * k)⁻¹ * AutomorphicForm.globalPoints (𝓞 L) L δ *
-          AutomorphicForm.sigmaAdelicAct K L D σ
-            (AutomorphicForm.centralScalar (𝓞 L) L ζ * (unipotentGL2 x * diagOne t * k)))) =
-      ∑ᶠ b ∈ {b : L | Algebra.trace K L b ≠ 0},
-        φ (k⁻¹ * unipotentGL2 ((algebraMap L 𝔸 b + actSubId K L D σ x) * ((t⁻¹ : (𝔸)ˣ) : 𝔸)) *
-          diagOne (M4aHerbrand.IdeleGaloisDescent.unitsAct D σ t * t⁻¹) *
-          centralScalar (𝓞 L) L (M4aHerbrand.IdeleGaloisDescent.unitsAct D σ ζ) *
-          AutomorphicForm.sigmaAdelicAct K L D σ k) := by
-  symm
-  refine finsum_mem_eq_of_bijOn (fun b : L => (unipotentGL2 b : GL (Fin 2) L)) ⟨?_, ?_, ?_⟩ ?_
-  · intro b hb
-    refine ⟨(unipotentGL2_mem_normUnipotentSet_iff K L σ hgen b).2 hb, ?_, ?_, ?_⟩ <;> simp
-  · intro b _ b' _ h
-    have := congrArg (fun δ : GL (Fin 2) L => (δ : Matrix (Fin 2) (Fin 2) L) 0 1) h
-    simpa using this
-  · intro δ hδ
-    obtain ⟨hN, h10, h11, h00⟩ := hδ
-    refine ⟨(δ : Matrix (Fin 2) (Fin 2) L) 0 1, ?_, (eq_unipotentGL2_of_entries L h10 h11 h00).symm⟩
-    show Algebra.trace K L ((δ : Matrix (Fin 2) (Fin 2) L) 0 1) ≠ 0
-    rw [← unipotentGL2_mem_normUnipotentSet_iff K L σ hgen, ← eq_unipotentGL2_of_entries L h10 h11 h00]
-    exact hN
-  · intro b _
-    rw [globalPoints_unipotentGL2', arg_unipotent₀]
 
 theorem finsum_unitFibre_box_eq (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
     (φ : AdelicGL2 (𝓞 L) L → ℂ) (x q : 𝔸) (t ζ : (𝔸)ˣ) (k : AdelicGL2 (𝓞 L) L) :
@@ -333,8 +247,6 @@ noncomputable def actEquiv : AdeleRing (𝓞 L) L ≃ₜ+ AdeleRing (𝓞 L) L :
       rw [map_inv] at h
       exact h }
 
-theorem actEquiv_apply (q : AdeleRing (𝓞 L) L) : actEquiv K L D σ q = D.act σ q := rfl
-
 theorem iterate_act (n : ℕ) (q : AdeleRing (𝓞 L) L) : (⇑(D.act σ))^[n] q = D.act (σ ^ n) q := by
   induction n with
   | zero => rw [Function.iterate_zero, pow_zero, map_one]; rfl
@@ -387,9 +299,6 @@ noncomputable def principalEquiv : L ≃ ↥(AdeleRing.principalSubgroup (𝓞 L
   Equiv.ofBijective (fun b => ⟨algebraMap L (AdeleRing (𝓞 L) L) b, ⟨b, rfl⟩⟩)
     ⟨fun a b h => NumberField.AdeleRing.algebraMap_injective (𝓞 L) L (congrArg Subtype.val h),
      fun g => by obtain ⟨_, b, rfl⟩ := g; exact ⟨b, rfl⟩⟩
-
-theorem principalEquiv_vadd (b : L) (u : AdeleRing (𝓞 L) L) :
-    (principalEquiv L b) +ᵥ u = algebraMap L (AdeleRing (𝓞 L) L) b + u := rfl
 
 theorem integral_cond_tsum_comp_act_eq (F : AdeleRing (𝓞 L) L → ℂ) (hF : Integrable F (adelicAddHaar (𝓞 L) L))
     (a : AdeleRing (𝓞 L) L) :

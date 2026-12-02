@@ -354,79 +354,7 @@ abbrev B2 : Type := MvPolynomial (Fin 2 × ℕ) ℤ
 
 abbrev emb (i : Fin 2) : MvPolynomial ℕ ℤ →+* B2 := (rename (Prod.mk i)).toRingHom
 
-abbrev coadd : MvPolynomial ℕ ℤ →+* B2 := (aeval fun m => addPoly m).toRingHom
-
-theorem constantCoeff_map_of {S : Type*} [CommRing S] (φ : MvPolynomial ℕ ℤ →+* S) {f : PowerSeries (MvPolynomial ℕ ℤ)}
-    (hf : PowerSeries.constantCoeff f = 1) : PowerSeries.constantCoeff (PowerSeries.map φ f) = 1 := by
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map,
-    PowerSeries.coeff_zero_eq_constantCoeff_apply, hf, map_one]
-
-theorem ext_succ {S : Type*} [CommRing S] {F G : PowerSeries S} (hF : PowerSeries.constantCoeff F = 1)
-    (hG : PowerSeries.constantCoeff G = 1) (h : ∀ m, PowerSeries.coeff (m + 1) F = PowerSeries.coeff (m + 1) G) :
-    F = G := by
-  ext j
-  rcases j with _ | m
-  · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply, hF, hG]
-  · exact h m
-
-theorem pair_eq (F G : PowerSeries B2) (im : Fin 2 × ℕ) :
-    (![fun m => PowerSeries.coeff (m + 1) F, fun m => PowerSeries.coeff (m + 1) G] : Fin 2 → ℕ → B2) im.1 im.2 =
-      Fin.cases (PowerSeries.coeff (im.2 + 1) F) (fun _ => PowerSeries.coeff (im.2 + 1) G) im.1 := by
-  rcases im with ⟨i, m⟩
-  fin_cases i <;> rfl
-
-theorem map_coadd_genSeries :
-    PowerSeries.map coadd genSeries = PowerSeries.map (emb 0) genSeries * PowerSeries.map (emb 1) genSeries := by
-  have h0 := constantCoeff_map_of (emb 0) constantCoeff_genSeries
-  have h1 := constantCoeff_map_of (emb 1) constantCoeff_genSeries
-  refine ext_succ (constantCoeff_map_of coadd constantCoeff_genSeries) (by rw [map_mul, h0, h1, mul_one]) fun m => ?_
-  rw [coeff_succ_mul_eq_aeval h0 h1, PowerSeries.coeff_map, coeff_genSeries_succ]
-  change aeval (fun m => addPoly m) (X m : MvPolynomial ℕ ℤ) = _
-  rw [aeval_X]
-  rw [aeval_addPoly]
-  simp [addPoly, PowerSeries.coeff_map, coeff_genSeries_succ, rename_X]
-
 variable {n : ℕ} (hn : 0 < n)
-
-include hn in
-
-theorem map_coadd_frobSeries :
-    PowerSeries.map coadd (frobSeries n) =
-      PowerSeries.map (emb 0) (frobSeries n) * PowerSeries.map (emb 1) (frobSeries n) := by
-  have hc := constantCoeff_map_of coadd (constantCoeff_frobSeries n)
-  have h0 := constantCoeff_map_of (emb 0) (constantCoeff_frobSeries n)
-  have h1 := constantCoeff_map_of (emb 1) (constantCoeff_frobSeries n)
-  have g0 := constantCoeff_map_of (emb 0) constantCoeff_genSeries
-  have g1 := constantCoeff_map_of (emb 1) constantCoeff_genSeries
-  apply eq_of_gh_eq hc (by rw [map_mul, h0, h1, mul_one])
-  rw [gh_mul h0 h1, ← map_gh _ (constantCoeff_frobSeries n), ← map_gh _ (constantCoeff_frobSeries n),
-    ← map_gh _ (constantCoeff_frobSeries n)]
-  ext m
-  rw [map_add, PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_map, coeff_gh_frobSeries hn,
-    ← PowerSeries.coeff_map, ← PowerSeries.coeff_map, ← PowerSeries.coeff_map,
-    map_gh _ constantCoeff_genSeries, map_gh _ constantCoeff_genSeries, map_gh _ constantCoeff_genSeries,
-    map_coadd_genSeries, gh_mul g0 g1, map_add]
-
-include hn in
-
-theorem aeval_addPoly_frobPoly (m : ℕ) :
-    aeval (fun j => addPoly j) (frobPoly n m) =
-      aeval (fun im : Fin 2 × ℕ => (![fun j => rename (Prod.mk (0 : Fin 2)) (frobPoly n j),
-        fun j => rename (Prod.mk (1 : Fin 2)) (frobPoly n j)] : Fin 2 → ℕ → B2) im.1 im.2) (addPoly m) := by
-  have h0 := constantCoeff_map_of (emb 0) (constantCoeff_frobSeries n)
-  have h1 := constantCoeff_map_of (emb 1) (constantCoeff_frobSeries n)
-  have := congrArg (PowerSeries.coeff (m + 1)) (map_coadd_frobSeries hn)
-  rw [PowerSeries.coeff_map, coeff_frobSeries_succ, coeff_succ_mul_eq_aeval h0 h1] at this
-  have hF : (fun im : Fin 2 × ℕ => (![fun j => rename (Prod.mk (0 : Fin 2)) (frobPoly n j),
-        fun j => rename (Prod.mk (1 : Fin 2)) (frobPoly n j)] : Fin 2 → ℕ → B2) im.1 im.2) =
-      fun im : Fin 2 × ℕ => (![fun m => PowerSeries.coeff (m + 1) (PowerSeries.map (emb 0) (frobSeries n)),
-        fun m => PowerSeries.coeff (m + 1) (PowerSeries.map (emb 1) (frobSeries n))] : Fin 2 → ℕ → B2)
-        im.1 im.2 := by
-    funext im
-    rcases im with ⟨i, j⟩
-    fin_cases i <;> simp [PowerSeries.coeff_map, coeff_frobSeries_succ]
-  rw [hF]
-  exact this
 
 end TwoVar
 
@@ -554,18 +482,6 @@ theorem logOf_prod_of_constantCoeff_one {ι : Type*} (s : Finset ι) (f : ι →
               hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
-theorem logOf_subst {f g : A⟦X⟧} (hf : constantCoeff f = 1)
-    (hg : constantCoeff g = 0) :
-    logOf (f.subst g) = (logOf f).subst g := by
-  have hgs : HasSubst g := HasSubst.of_constantCoeff_zero' hg
-  have hfg : constantCoeff (f.subst g) = 1 := by
-    rw [constantCoeff_subst_self hg, hf]
-  refine derivative.ext ?_ ?_
-  · refine cancel_unit_left (isUnit_of_constantCoeff_one hfg) ?_
-    rw [mul_derivative_logOf hfg, derivative_subst hgs, derivative_subst hgs,
-      ← mul_assoc, ← subst_mul hgs, mul_derivative_logOf hf]
-  · rw [constantCoeff_logOf hfg, constantCoeff_subst_self hg, constantCoeff_logOf hf]
-
 theorem logOf_exp_subst {g : A⟦X⟧} (hg : constantCoeff g = 0) :
     logOf ((exp A).subst g) = g := by
   have hgs : HasSubst g := HasSubst.of_constantCoeff_zero' hg
@@ -575,39 +491,6 @@ theorem logOf_exp_subst {g : A⟦X⟧} (hg : constantCoeff g = 0) :
   · refine cancel_unit_left (isUnit_of_constantCoeff_one heg) ?_
     rw [mul_derivative_logOf heg, derivative_subst hgs, derivative_exp]
   · rw [constantCoeff_logOf heg, hg]
-
-theorem coeff_eq_of_forall_coeff_logOf_eq {f g : A⟦X⟧}
-    (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) (k : ℕ)
-    (h : ∀ j ≤ k, coeff j (logOf f) = coeff j (logOf g)) :
-    coeff k f = coeff k g := by
-
-  suffices H : ∀ j ≤ k, coeff j f = coeff j g from H k le_rfl
-  induction k with
-  | zero =>
-    intro j hj
-    interval_cases j
-    simp [coeff_zero_eq_constantCoeff, hf, hg]
-  | succ n ih =>
-    intro j hj
-    rcases Nat.lt_succ_iff_lt_or_eq.mp (Nat.lt_succ_of_le hj) with hj' | rfl
-    · exact ih (fun m hm => h m (hm.trans (Nat.le_succ _))) j (Nat.lt_succ_iff.mp hj')
-
-    have Hf := congr_arg (coeff n) (mul_derivative_logOf hf)
-    have Hg := congr_arg (coeff n) (mul_derivative_logOf hg)
-    rw [coeff_derivative, coeff_mul] at Hf Hg
-    have sums_eq : ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, coeff ij.1 f * coeff ij.2 (d⁄dX A (logOf f))
-        = ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, coeff ij.1 g * coeff ij.2 (d⁄dX A (logOf g)) := by
-      refine Finset.sum_congr rfl fun ⟨i, j⟩ hij => ?_
-      have hij' := Finset.HasAntidiagonal.mem_antidiagonal.mp hij
-      have hi : i ≤ n := by omega
-      have hj1 : j + 1 ≤ n + 1 := by omega
-      rw [ih (fun m hm => h m (hm.trans (Nat.le_succ _))) i hi,
-        coeff_derivative, coeff_derivative, h (j + 1) hj1]
-    have key : coeff (n + 1) f * (↑n + 1) = coeff (n + 1) g * (↑n + 1) :=
-      Hf.symm.trans (sums_eq.trans Hg)
-    rw [show ((n : A) + 1) = ((n + 1 : ℕ) : A) from by push_cast; ring,
-      mul_comm, mul_comm (coeff (n + 1) g), ← nsmul_eq_mul, ← nsmul_eq_mul] at key
-    exact (smul_right_inj (Nat.succ_ne_zero n)).mp key
 
 end Glue
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_artinHasse_frobFam.LambdaGhost"

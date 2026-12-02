@@ -30,22 +30,6 @@ noncomputable def frac (i : Fin (n + 1)) (d : ℕ) (F : S) (hF : F.IsHomogeneous
 theorem val_frac (i : Fin (n + 1)) (d : ℕ) (F : S) (hF : F.IsHomogeneous d) :
     (frac i d F hF).val = Localization.mk F (⟨X i ^ d, ⟨d, rfl⟩⟩ : ↥(Submonoid.powers (X i : S))) := rfl
 
-theorem frac_add (i : Fin (n + 1)) (d : ℕ) (F G : S) (hF : F.IsHomogeneous d) (hG : G.IsHomogeneous d) :
-    frac i d F hF + frac i d G hG = frac i d (F + G) (hF.add hG) := by
-  apply HomogeneousLocalization.val_injective
-  rw [HomogeneousLocalization.val_add, val_frac, val_frac, val_frac, Localization.add_mk_self]
-
-theorem frac_zero (i : Fin (n + 1)) (d : ℕ) : frac i d (0 : S) (MvPolynomial.isHomogeneous_zero _ _ d) = 0 :=
-  HomogeneousLocalization.mk_eq_zero_of_num _ rfl
-
-theorem frac_mul (i : Fin (n + 1)) (d e : ℕ) (he : e ≤ d) (c G : S) (hc : c.IsHomogeneous (d - e)) (hG : G.IsHomogeneous e)
-    (hcG : (c * G).IsHomogeneous d) :
-    frac i (d - e) c hc * frac i e G hG = frac i d (c * G) hcG := by
-  apply HomogeneousLocalization.val_injective
-  rw [HomogeneousLocalization.val_mul, val_frac, val_frac, val_frac, Localization.mk_mul]
-  congr 1
-  exact Subtype.ext (by simp [← pow_add, Nat.sub_add_cancel he])
-
 theorem val_sum {ι' : Type} (s : Finset ι') (i : Fin (n + 1)) (g : ι' → Away 𝒜 (X i : S)) :
     (∑ k ∈ s, g k).val = ∑ k ∈ s, (g k).val := by
   classical

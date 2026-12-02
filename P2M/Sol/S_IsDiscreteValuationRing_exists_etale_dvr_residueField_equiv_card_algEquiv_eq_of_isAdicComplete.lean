@@ -235,9 +235,6 @@ theorem mem_rootsW'_iff (x : W' W k) :
     x ∈ rootsW' W k ↔ ((f W k).map (algebraMap W (W' W k))).IsRoot x := by
   rw [rootsW', Set.mem_setOf_eq, IsRoot, eval_map, ← aeval_def]
 
-theorem root_mem_rootsW' : AdjoinRoot.root (f W k) ∈ rootsW' W k := by
-  simp only [rootsW', Set.mem_setOf_eq, AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]
-
 theorem rootsW'_finite : (rootsW' W k).Finite := by
   apply ((((f W k).map (algebraMap W (W' W k))).roots.toFinset).finite_toSet).subset
   intro x hx

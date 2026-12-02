@@ -24,9 +24,6 @@ variable (φ : ∀ v : ℕ, G.level v →ₐc[R] Γ.level v)
 
 def q (w : ℕ) : Γ.Point L w →* G.Point L w := Hopf.convCompMonoidHom L (φ w)
 
-theorem q_eq_ofAlgHom (w : ℕ) (f₁ : Γ.Point L w) :
-    q G Γ φ w f₁ = Point.ofAlgHom ((Point.toAlgHom f₁).comp (φ w : G.level w →ₐ[R] Γ.level w)) := rfl
-
 @[scoped simp] theorem q_apply (w : ℕ) (f₁ : Γ.Point L w) (a : G.level w) :
     Point.toAlgHom (q G Γ φ w f₁) a = Point.toAlgHom f₁ (φ w a) := rfl
 

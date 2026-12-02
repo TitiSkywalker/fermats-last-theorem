@@ -25,10 +25,6 @@ def restrict {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} (hle : Γ' ≤ Γ) {k : ℤ} (
   holo' := f.holo'
   bdd_at_cusps' := fun hc => f.bdd_at_cusps' (hc.mono hle)
 
-theorem coe_restrict {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} (hle : Γ' ≤ Γ) {k : ℤ}
-    (f : ModularForm Γ k) [Γ'.HasDetPlusMinusOne] :
-    ((restrict hle f : ModularForm Γ' k) : ℍ → ℂ) = f := rfl
-
 theorem map_le_of_le {Γ Γ' : Subgroup SL(2, ℤ)} (hle : Γ' ≤ Γ) :
     ((Γ' : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤ ((Γ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) :=
   Subgroup.map_mono hle

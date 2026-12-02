@@ -254,17 +254,6 @@ theorem pathDual_add (a b : X0MqComponents e → ℤ) :
   ext D
   simp only [pathDual_apply, LinearMap.add_apply, coeff_add, add_mul, Finset.sum_add_distrib]
 
-theorem dotDual_eq_gramMap (c : ι → ℤ) (y : characterLattice ι) (κ : ℤ)
-    (h : ∀ s, c s = (e s : ℤ) * (y : ι → ℤ) s + κ) : dotDual c = gramMap e y := by
-  ext D
-  rw [dotDual_apply, gramMap_apply]
-  have hD : ∑ s, (D : ι → ℤ) s = 0 := mem_characterLattice.mp D.2
-  calc ∑ s, c s * (D : ι → ℤ) s
-      = ∑ s, ((e s : ℤ) * ((y : ι → ℤ) s * (D : ι → ℤ) s) + κ * (D : ι → ℤ) s) :=
-        Finset.sum_congr rfl fun s _ => by rw [h s]; ring
-    _ = ∑ s, (e s : ℤ) * ((y : ι → ℤ) s * (D : ι → ℤ) s) := by
-        rw [Finset.sum_add_distrib, ← Finset.mul_sum, hD, mul_zero, add_zero]
-
 def bvec (s : ι) : characterLattice ι :=
   ⟨Pi.single s 1 - Pi.single s₀ 1, by
     rw [mem_characterLattice]
@@ -476,12 +465,6 @@ theorem apos_succ (a : X0MqComponents e → ℤ) (s : ι) (k : Fin (e s - 1)) :
   have hk := k.2
   rw [apos, dif_pos ⟨Nat.succ_pos _, by simpa using hk⟩]
   congr
-
-omit [Fintype ι] [DecidableEq ι] in
-theorem apos_of_le (a : X0MqComponents e → ℤ) (s : ι) (i : ℕ) (hi : e s ≤ i) (hpos : 0 < e s) :
-    apos e a s i = 0 := by
-  rw [apos, dif_neg]
-  omega
 
 omit [DecidableEq ι] in
 

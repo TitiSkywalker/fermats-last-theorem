@@ -18,11 +18,6 @@ noncomputable def phiT (φ : GL (Fin 2) ℂ → ℂ) (z : GL (Fin 2) (ℂ ⊗[�
               (@AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
                 (Algebra.TensorProduct.rid ℝ ℝ ℂ)).toRingHom z : GL (Fin 2) ℂ)
 
-theorem phiT_apply (φ : GL (Fin 2) ℂ → ℂ) (z : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) :
-    phiT φ z = φ (Matrix.GeneralLinearGroup.map
-              (@AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
-                (Algebra.TensorProduct.rid ℝ ℝ ℂ)).toRingHom z : GL (Fin 2) ℂ) := rfl
-
 theorem sigmaGL_toTensorGL (m : GL (Fin 2) ℝ) :
     sigmaGL ℝ ℂ ℝ Complex.conjAe (toTensorGL ℝ ℂ ℝ m) = toTensorGL ℝ ℂ ℝ m := by
   apply Units.ext

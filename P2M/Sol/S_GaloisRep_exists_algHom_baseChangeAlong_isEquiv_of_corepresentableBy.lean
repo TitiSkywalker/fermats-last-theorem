@@ -78,34 +78,6 @@ theorem isEquiv_baseChangeAlong_congr {A B : Type} [CommRing A] [IsLocalRing A] 
     (ρ.baseChangeAlong φ hφ).IsEquiv (ρ.baseChangeAlong ψ hψ) := by
   subst h; exact ⟨GaloisRepAdic.Equiv.refl _⟩
 
-theorem exists_conj_of_isEquiv_mkStd (Y : ProartinianCat 𝒪) (τ₁ τ₂ : Γℚ →ₜ* GL (Fin 2) Y)
-    (hc₁ : StdCont Y τ₁) (hc₂ : StdCont Y τ₂) (h : (mkStd Y τ₁ hc₁).IsEquiv (mkStd Y τ₂ hc₂)) :
-    ∃ g : GL (Fin 2) Y, ∀ σ, g * τ₁ σ * g⁻¹ = τ₂ σ := by
-  obtain ⟨e⟩ := h
-  let L : (Fin 2 → Y) ≃ₗ[Y] (Fin 2 → Y) := e.toLinearEquiv
-  have h1 : LinearMap.toMatrix' L.toLinearMap * LinearMap.toMatrix' L.symm.toLinearMap = 1 := by
-    rw [← LinearMap.toMatrix'_comp, ← LinearMap.toMatrix'_id]
-    exact congrArg _ (LinearMap.ext fun v => L.apply_symm_apply v)
-  have h2 : LinearMap.toMatrix' L.symm.toLinearMap * LinearMap.toMatrix' L.toLinearMap = 1 := by
-    rw [← LinearMap.toMatrix'_comp, ← LinearMap.toMatrix'_id]
-    exact congrArg _ (LinearMap.ext fun v => L.symm_apply_apply v)
-  let g : GL (Fin 2) Y := ⟨LinearMap.toMatrix' L.toLinearMap, LinearMap.toMatrix' L.symm.toLinearMap, h1, h2⟩
-  have hg : ∀ w, (g : Matrix (Fin 2) (Fin 2) Y).mulVec w = L w := fun w => LinearMap.toMatrix'_mulVec _ _
-  refine ⟨g, fun σ => ?_⟩
-  have key : (g : Matrix (Fin 2) (Fin 2) Y) * ((τ₁ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) =
-      ((τ₂ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) * (g : Matrix (Fin 2) (Fin 2) Y) := by
-    apply Matrix.toLin'.injective
-    rw [Matrix.toLin'_mul, Matrix.toLin'_mul]
-    apply LinearMap.ext
-    intro v
-    simp only [LinearMap.comp_apply, Matrix.toLin'_apply]
-    rw [hg, hg]
-    have := e.map_apply σ v
-    rw [mkStd_ρ_apply, mkStd_ρ_apply] at this
-    exact this
-  rw [mul_inv_eq_iff_eq_mul]
-  exact Units.ext key
-
 open Deformation Deformation.ProartinianCat TensorProduct
 
 theorem discreteTopology_of_isArtinianRing (B : ProartinianCat 𝒪) [IsArtinianRing B] :

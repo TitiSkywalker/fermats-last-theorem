@@ -118,10 +118,6 @@ theorem finite_quotEdge_of_equiv_oriented {G : Type} [Group G] {W : Type} [MulAc
 
 end Skel
 
-theorem Skel.graphAction_subgroup {P : Type} [Group P] {W : Type} [MulAction P W] (𝒯 : SimpleGraph W)
-    [Mumford.GraphAction P 𝒯] (S : Subgroup P) : Mumford.GraphAction ↥S 𝒯 :=
-  ⟨fun g _ _ h => Mumford.GraphAction.smul_adj (g : P) h⟩
-
 set_option maxHeartbeats 4000000 in
 theorem solution
 

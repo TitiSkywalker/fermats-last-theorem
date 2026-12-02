@@ -231,13 +231,6 @@ theorem isModPFormFn_generator (p : ℕ) [hp : Fact p.Prime] (N : ℕ) [NeZero N
   have hK := ModularCurve.IsModPFormFn.coeffMap (ZMod.castHom (dvd_refl p) K) m _ hFp
   rwa [coeffMap_coeffMap, coeffMap_congr (RingHom.ext_int _ (Int.castRingHom K))] at hK
 
-theorem thetaL_ne (K : Type*) [Field K] : thetaL K (jqModC K) ≠ 0 := by
-  intro h
-  have := congrArg (fun x : LaurentSeries K => x.coeff (-1)) h
-  simp only [HahnSeries.coeff_zero] at this
-  rw [← coeffMap_thetaZ (Int.castRingHom K), coeffMap_coeff, coeff_thetaZ_neg_one] at this
-  simp at this
-
 theorem C_eq_algebraMap' {F : Type*} [Field F] (a : F) :
     (HahnSeries.C a : LaurentSeries F) = algebraMap F (LaurentSeries F) a := by
   rw [HahnSeries.algebraMap_apply']

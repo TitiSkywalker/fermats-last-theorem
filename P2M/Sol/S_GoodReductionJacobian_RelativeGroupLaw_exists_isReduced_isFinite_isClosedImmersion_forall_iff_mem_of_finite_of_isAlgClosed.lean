@@ -505,10 +505,6 @@ noncomputable abbrev cv' {Y : Scheme.{u}} {h : Y ⟶ Spec (CommRingCat.of k)}
     (cv z).1 = z.1 := Category.id_comp _
 @[scoped simp] theorem cv'_coe {Y : Scheme.{u}} {h : Y ⟶ Spec (CommRingCat.of k)}
     (z : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k k))) h) : (cv' z).1 = z.1 := Category.id_comp _
-theorem cv'_cv {Y : Scheme.{u}} {h : Y ⟶ Spec (CommRingCat.of k)} (z : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) h) :
-    cv' (cv z) = z := Subtype.ext (by simp)
-theorem cv_cv' {Y : Scheme.{u}} {h : Y ⟶ Spec (CommRingCat.of k)}
-    (z : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap k k))) h) : cv (cv' z) = z := Subtype.ext (by simp)
 theorem cv_injective {Y : Scheme.{u}} {h : Y ⟶ Spec (CommRingCat.of k)} :
     Function.Injective (cv (k := k) (Y := Y) (h := h)) := fun a b hab => by
   have := congrArg Subtype.val hab; simp only [cv_coe] at this; exact Subtype.ext this

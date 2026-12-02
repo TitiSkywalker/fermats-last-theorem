@@ -54,122 +54,6 @@ theorem frac_mul (i : Fin (n + 1)) (e d : ℕ) (G : ↥(homogeneousSubmodule (Fi
 def comp (d : ℕ) (p : MvPolynomial (Fin (n + 1)) A) : ↥(homogeneousSubmodule (Fin (n + 1)) A d) :=
   ⟨homogeneousComponent d p, homogeneousComponent_mem d p⟩
 
-theorem comp_zero (d : ℕ) : comp (A := A) (n := n) d 0 = 0 := Subtype.ext (by simp [comp])
-
-theorem comp_add (d : ℕ) (p q : MvPolynomial (Fin (n + 1)) A) : comp d (p + q) = comp d p + comp d q :=
-  Subtype.ext (by simp [comp])
-
-theorem coe_decompose (φ : MvPolynomial (Fin (n + 1)) A) (i : ℕ) :
-    ((DirectSum.decompose 𝒜 φ) i : MvPolynomial (Fin (n + 1)) A) = homogeneousComponent i φ :=
-  MvPolynomial.decomposition.decompose'_apply φ i
-
-theorem homogeneousComponent_mul_of_mem_right {e : ℕ} (a : MvPolynomial (Fin (n + 1)) A)
-    {g : MvPolynomial (Fin (n + 1)) A} (hg : g ∈ homogeneousSubmodule (Fin (n + 1)) A e) (d : ℕ) :
-    homogeneousComponent d (a * g) = if e ≤ d then homogeneousComponent (d - e) a * g else 0 := by
-  have h := DirectSum.coe_decompose_mul_of_right_mem 𝒜 (a := a) d hg
-  simpa only [coe_decompose] using h
-
-theorem comp_of_mem {e : ℕ} {F : MvPolynomial (Fin (n + 1)) A}
-    (hF : F ∈ homogeneousSubmodule (Fin (n + 1)) A e) (d : ℕ) :
-    comp d F = if h : d = e then ⟨F, h ▸ hF⟩ else 0 := by
-  apply Subtype.ext
-  simp only [comp, homogeneousComponent_of_mem hF]
-  split_ifs <;> rfl
-
-def fcHom (i : Fin (n + 1)) (d : ℕ) :
-    MvPolynomial (Fin (n + 1)) A →+ HomogeneousLocalization.Away 𝒜 (MvPolynomial.X i) where
-  toFun p := frac i d (comp d p)
-  map_zero' := by simp only [comp_zero, frac_zero]
-  map_add' p q := by simp only [comp_add, frac_add]
-
-theorem fcHom_apply (i : Fin (n + 1)) (d : ℕ) (p : MvPolynomial (Fin (n + 1)) A) :
-    fcHom (A := A) i d p = frac i d (comp d p) := rfl
-
-theorem fcHom_mul_of_mem (i : Fin (n + 1)) (d e : ℕ) (a : MvPolynomial (Fin (n + 1)) A)
-    {g : MvPolynomial (Fin (n + 1)) A} (hg : g ∈ homogeneousSubmodule (Fin (n + 1)) A e) :
-    fcHom (A := A) i d (a * g) = if e ≤ d then fcHom (A := A) i (d - e) a * frac i e ⟨g, hg⟩ else 0 := by
-  rcases Nat.lt_or_ge d e with hde | hed
-  · rw [if_neg (not_le.mpr hde), fcHom_apply]
-    have h0 : comp d (a * g) = 0 := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg d, if_neg (not_le.mpr hde),
-        Submodule.coe_zero])
-    rw [h0, frac_zero]
-  · obtain ⟨d', rfl⟩ := Nat.exists_eq_add_of_le' hed
-    rw [if_pos hed, fcHom_apply, fcHom_apply, Nat.add_sub_cancel]
-    have h1 : comp (d' + e) (a * g) =
-        ⟨(comp d' a : MvPolynomial (Fin (n + 1)) A) * ((⟨g, hg⟩ : ↥(𝒜 e)) : MvPolynomial (Fin (n + 1)) A),
-          SetLike.mul_mem_graded (comp d' a).2 hg⟩ := Subtype.ext (by
-      simp only [comp, homogeneousComponent_mul_of_mem_right a hg (d' + e), if_pos hed,
-        Nat.add_sub_cancel])
-    rw [h1, frac_mul]
-
-theorem fg_span_chart (I : Ideal (MvPolynomial (Fin (n + 1)) A))
-    (hI : ∀ p ∈ I, ∀ d : ℕ, homogeneousComponent d p ∈ I) (hfg : I.FG) (i : Fin (n + 1)) :
-    (Ideal.span { s | ∃ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous d),
-          F ∈ I ∧
-          s = (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i))
-              (HomogeneousLocalization.mk
-                { deg := d
-                  num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                  den := ⟨X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                  den_mem := ⟨d, rfl⟩ }) }).FG := by
-  classical
-  obtain ⟨s, hs⟩ := hfg
-
-  set aTS := (Proj.awayToSection 𝒜 (MvPolynomial.X i)).hom with haTS
-
-  let ι := Σ g : ↥s, Fin (g.1.totalDegree + 1)
-  let w : ι → HomogeneousLocalization.Away 𝒜 (MvPolynomial.X i) := fun q => frac i q.2 (comp q.2 q.1.1)
-  have hsI : ∀ g ∈ s, g ∈ I := fun g hg => hs ▸ Ideal.subset_span hg
-
-  have key : ∀ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A), F ∈ I →
-      fcHom (A := A) i d F ∈ Ideal.span (Set.range w) := by
-    intro d F hF
-    have hF' : F ∈ Ideal.span (Set.range (Subtype.val : ↥s → MvPolynomial (Fin (n + 1)) A)) := by
-      have : Set.range (Subtype.val : ↥s → MvPolynomial (Fin (n + 1)) A) = ↑s := by
-        ext x; simp
-      rw [this, hs]; exact hF
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_range_iff_exists_fun.mp hF'
-    rw [map_sum]
-    refine Submodule.sum_mem _ fun g _ => ?_
-    have hsplit : c g * (g : MvPolynomial (Fin (n + 1)) A) =
-        ∑ e ∈ Finset.range ((g : MvPolynomial (Fin (n + 1)) A).totalDegree + 1),
-          c g * homogeneousComponent e (g : MvPolynomial (Fin (n + 1)) A) := by
-      conv_lhs => rw [← sum_homogeneousComponent (g : MvPolynomial (Fin (n + 1)) A)]
-      rw [Finset.mul_sum]
-    rw [hsplit, map_sum]
-    refine Submodule.sum_mem _ fun e he => ?_
-    rw [fcHom_mul_of_mem i d e (c g) (homogeneousComponent_mem e (g : MvPolynomial (Fin (n + 1)) A))]
-    split_ifs with hed
-    · apply Ideal.mul_mem_left
-      refine Ideal.subset_span ⟨⟨g, ⟨e, Finset.mem_range.mp he⟩⟩, ?_⟩
-      rfl
-    · exact Submodule.zero_mem _
-
-  have hEq : Ideal.span { s | ∃ (d : ℕ) (F : MvPolynomial (Fin (n + 1)) A) (hF : F.IsHomogeneous d),
-          F ∈ I ∧
-          s = (Proj.awayToSection (MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A) (X i))
-              (HomogeneousLocalization.mk
-                { deg := d
-                  num := ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩
-                  den := ⟨X i ^ d, (MvPolynomial.mem_homogeneousSubmodule d _).mpr (MvPolynomial.isHomogeneous_X_pow i d)⟩
-                  den_mem := ⟨d, rfl⟩ }) } = Ideal.span (Set.range (aTS ∘ w)) := by
-    apply le_antisymm
-    · rw [Ideal.span_le]
-      rintro _ ⟨d, F, hF, hFI, rfl⟩
-      have hmem := key d F hFI
-      have hcF : comp d F = ⟨F, (MvPolynomial.mem_homogeneousSubmodule d F).mpr hF⟩ := by
-        rw [comp_of_mem ((MvPolynomial.mem_homogeneousSubmodule d F).mpr hF), dif_pos rfl]
-      rw [fcHom_apply, hcF] at hmem
-      have := Ideal.mem_map_of_mem aTS hmem
-      rw [Ideal.map_span, ← Set.range_comp] at this
-      exact this
-    · apply Ideal.span_mono
-      rintro _ ⟨⟨⟨g, hg⟩, ⟨e, he⟩⟩, rfl⟩
-      exact ⟨e, homogeneousComponent e g, homogeneousComponent_isHomogeneous e g, hI g (hsI g hg) e, rfl⟩
-  rw [hEq]
-  exact ⟨(Finset.univ : Finset ι).image (aTS ∘ w), by rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]⟩
-
 end ChartIdeal
 
 section Sat
@@ -177,11 +61,6 @@ section Sat
 variable {A : Type} [CommRing A] {n : ℕ}
 
 local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) A
-
-theorem frac_congr (i : Fin (n + 1)) {d d' : ℕ} (h : d = d') (F : ↥(𝒜 d)) (F' : ↥(𝒜 d'))
-    (hF : (F : MvPolynomial (Fin (n + 1)) A) = F') : frac i d F = frac i d' F' := by
-  subst h
-  rw [Subtype.ext hF]
 
 theorem frac_xpow (i : Fin (n + 1)) (N : ℕ) : frac i N (xpow (A := A) i N) = 1 := by
   apply HomogeneousLocalization.val_injective

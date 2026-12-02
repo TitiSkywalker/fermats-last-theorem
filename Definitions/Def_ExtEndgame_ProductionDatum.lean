@@ -53,9 +53,6 @@ noncomputable def extArithLoc :
 @[simp] lemma extArithLoc_inl (v : Unit) : extArithLoc S (Sum.inl v) = archimedeanLoc := rfl
 @[simp] lemma extArithLoc_inr (q : ↥S) : extArithLoc S (Sum.inr q) = primeLocalToGlobal q.1 := rfl
 
-def extArithDistinguished (P₂ : Set ↥S) : Set (extArithIndex S) :=
-  Sum.inr '' P₂ ∪ Set.range Sum.inl
-
 end Datum
 
 variable (p : ℕ) [Fact p.Prime]
@@ -63,23 +60,5 @@ variable (p : ℕ) [Fact p.Prime]
 def pPrime : Nat.Primes := ⟨p, Fact.out⟩
 
 @[simp] lemma pPrime_coe : ((pPrime p : Nat.Primes) : ℕ) = p := rfl
-
-def pSet : Finset Nat.Primes := {pPrime p}
-
-noncomputable abbrev extDualModule :
-    Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :=
-  ofChar (k := ZMod p) ((cycloChar p) ^ 2)
-
-noncomputable abbrev extDualSelmerAdm
-    (pairing : ∀ v, H1 (Rep.res (extArithLoc (pSet p) v)
-        (ofChar (k := ZMod p) (cycloChar p)⁻¹)) →ₗ[ZMod p]
-      H1 (Rep.res (extArithLoc (pSet p) v) (extDualModule p)) →ₗ[ZMod p] (ZMod p))
-    (adm' : Submodule (ZMod p) (H1 (extDualModule p))) :
-    Submodule (ZMod p) (H1 (extDualModule p)) :=
-  selmerAdm (extArithLoc (pSet p)) (extDualModule p)
-    (dualConditions (extArithLoc (pSet p)) (ofChar (k := ZMod p) (cycloChar p)⁻¹)
-      (extDualModule p) pairing
-      (extConditions (extArithLoc (pSet p)) (ofChar (k := ZMod p) (cycloChar p)⁻¹)
-        (extArithDistinguished (pSet p) Set.univ) (fun _ => ⊥))) adm'
 
 end ExtCitation

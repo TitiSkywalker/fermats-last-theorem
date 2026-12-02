@@ -625,8 +625,6 @@ noncomputable def imageField (hq : CharP k q) : Subfield k where
       apply eq_inv_of_mul_eq_one_right
       rw [← hcx, show redRestrict red K ⟨(c' : AlgebraicClosure ℚ), _⟩ = red c' from rfl, ← map_mul, hc', map_one]
 
-theorem mem_imageField_iff (hq : CharP k q) {y : k} : y ∈ imageField red K q hq ↔ ∃ x, redRestrict red K x = y := Iff.rfl
-
 noncomputable def redF (hq : CharP k q) : coeffSubring A K →+* ↥(imageField red K q hq) :=
   (redRestrict red K).codRestrict _ fun x => ⟨x, rfl⟩
 
@@ -913,118 +911,6 @@ section CardD
 
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {k : Type*} [Field k] [CharP k q] [DecidableEq k]
-
-set_option maxHeartbeats 6400000 in
-theorem cardD (red : A →+* k) (a : k) (ha2 : a ^ (q ^ 2) = a)
-    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ K]
-    (ϖ : ↥(coeffSubring A K)) (hϖ : ∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d)
-    (g : ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q)))
-    (h₁ : (g : LaurentSeries (AlgebraicClosure ℚ)) ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red)
-    (h₁F : CharPReduction.modularRedLocHom (1 * q) A.toSubring red ⟨_, h₁⟩ ∈ modularFunctionFieldC k 1)
-    (h0 : CharPReduction.modularRedLocHom (1 * q) A.toSubring red ⟨_, h₁⟩ ≠ 0) (n : ℕ) :
-    (frobNodePair q a).1.ord (⟨_, h₁F⟩ : ↥(modularFunctionFieldC k 1)) = n ↔
-      ∃ u : ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q)), IsUnit u ∧
-        g - modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q) ^ n * u
-          ∈ Ideal.span {modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.C ϖ),
-                        modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 1 - MvPolynomial.X 0 ^ q)} := by
-  classical
-  haveI hfact : Fact (RingHom.ker (modularEval (1 * q) (coeffSubring A K)) ≤
-      RingHom.ker (pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q))) :=
-    ⟨fun s hs => (RingHom.mem_ker).mpr
-      (ModularCurve.NodeLocalized.pointEval_eq_zero_of_modularEval_eq_zero red a K s ((RingHom.mem_ker).mp hs))⟩
-  have hmemF : ∀ x : modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q),
-      piZero red a K x ∈ modularFunctionFieldC k 1 := fun x => by
-    have h := modularRedLocHom_mem A.toSubring red (1 * q) ⟨_, le_modularLocalized red a K x.2⟩
-    rw [modularFunctionFieldC_one_mul q k] at h
-    exact h
-
-  have ord_unit : ∀ u : modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q), IsUnit u →
-      (charLGeomPlaceOfPoint k a).ord (⟨piZero red a K u, hmemF u⟩ : ↥(modularFunctionFieldC k 1)) = 0 := by
-    intro u hu
-    obtain ⟨v, hv⟩ := hu.exists_right_inv
-    have h1 : (⟨piZero red a K u, hmemF u⟩ : ↥(modularFunctionFieldC k 1)) * ⟨piZero red a K v, hmemF v⟩ = 1 := by
-      apply Subtype.ext
-      rw [MulMemClass.coe_mul, OneMemClass.coe_one, ← map_mul, hv, map_one]
-    have hu0 : (⟨piZero red a K u, hmemF u⟩ : ↥(modularFunctionFieldC k 1)) ≠ 0 := left_ne_zero_of_mul_eq_one h1
-    have hv0 : (⟨piZero red a K v, hmemF v⟩ : ↥(modularFunctionFieldC k 1)) ≠ 0 := right_ne_zero_of_mul_eq_one h1
-    have h2 := congrArg (charLGeomPlaceOfPoint k a).ord h1
-    rw [Place.ord_mul _ hu0 hv0, Place.ord_one] at h2
-    have h3 := ord_piZero_nonneg red a K u (hmemF u)
-    have h4 := ord_piZero_nonneg red a K v (hmemF v)
-    omega
-  have hfst : (frobNodePair q a).1 = charLGeomPlaceOfPoint k a := rfl
-  rw [hfst]
-  constructor
-  · intro hn
-
-    have hC := (cardC red a ha2 K ϖ hϖ g h₁ h₁F h0 n).mp (by rw [hfst]; exact hn.ge)
-    obtain ⟨p, hp, z, hz, hpz⟩ := Submodule.mem_sup.mp hC
-    obtain ⟨w, rfl⟩ := Ideal.mem_span_singleton'.mp hz
-
-    have hπp : piZero red a K p = 0 := (cardB red a ha2 K ϖ hϖ p (le_modularLocalized red a K p.2)).mpr hp
-    have hπg : piZero red a K g = piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)) ^ n * piZero red a K w := by
-      rw [← hpz, map_add, hπp, zero_add, map_mul, map_pow, mul_comm]
-    have hHmem := hmemF (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q))
-    have hordH : (charLGeomPlaceOfPoint k a).ord (⟨piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)), hHmem⟩ : ↥(modularFunctionFieldC k 1)) = 1 :=
-      ord_piZero_H red a K ha2 hHmem
-    have hHne : (⟨piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)), hHmem⟩ : ↥(modularFunctionFieldC k 1)) ≠ 0 := piZero_H_ne_zero red a K ha2 hHmem
-    have hmk : (⟨_, h₁F⟩ : ↥(modularFunctionFieldC k 1))
-        = (⟨piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)), hHmem⟩ : ↥(modularFunctionFieldC k 1)) ^ n * ⟨piZero red a K w, hmemF w⟩ := by
-      apply Subtype.ext
-      show modularRedLocHom (1 * q) A.toSubring red ⟨_, h₁⟩ = _
-      rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
-      exact hπg
-    have hw0 : (⟨piZero red a K w, hmemF w⟩ : ↥(modularFunctionFieldC k 1)) ≠ 0 := by
-      intro hw; apply h0
-      have := hmk; rw [hw, mul_zero] at this; exact congrArg Subtype.val this
-    have hordw : (charLGeomPlaceOfPoint k a).ord (⟨piZero red a K w, hmemF w⟩ : ↥(modularFunctionFieldC k 1)) = 0 := by
-      have := congrArg (charLGeomPlaceOfPoint k a).ord hmk
-      rw [Place.ord_mul _ (pow_ne_zero _ hHne) hw0, Place.ord_pow' _ hHne, hordH, mul_one, hn] at this
-      omega
-    obtain ⟨r, s, hs, hws⟩ := w.2
-    have hw0' : piZero red a K w ≠ 0 := fun h => hw0 (Subtype.ext h)
-    obtain ⟨hrne, hordw'⟩ := ord_piZero_eq red a K w (hmemF w) hw0' hs hws
-    rw [hordw] at hordw'
-    have hra : pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) r ≠ 0 := by
-      intro h
-      have hroot : (nodePoly q (redRestrict red K) r).IsRoot a := by
-        rw [IsRoot, eval_nodePoly_eq_pointEval]; exact h
-      have := (Polynomial.rootMultiplicity_pos hrne).mpr hroot
-      omega
-
-    obtain ⟨ur, hur⟩ := isUnit_modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) hra
-    obtain ⟨us, hus⟩ := isUnit_modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) hs
-    have hwE : w * modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) s
-        = modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) r := Subtype.ext hws
-    have hwu : IsUnit w := by
-      have : w = ↑ur * ↑us⁻¹ := by
-        rw [hur, ← hwE, ← hus, mul_assoc, Units.mul_inv, mul_one]
-      rw [this]
-      exact (Units.isUnit _).mul (Units.isUnit _)
-    refine ⟨w, hwu, ?_⟩
-    have : g - (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)) ^ n * w = p := by rw [← hpz]; ring
-    rw [this]
-    exact hp
-  · rintro ⟨u, hu, hmem⟩
-    have hπp : piZero red a K (g - (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)) ^ n * u) = 0 :=
-      (cardB red a ha2 K ϖ hϖ _ (le_modularLocalized red a K (g - (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)) ^ n * u).2)).mpr hmem
-    have hπg : piZero red a K g = piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)) ^ n * piZero red a K u := by
-      rw [map_sub, sub_eq_zero, map_mul, map_pow] at hπp
-      exact hπp
-    have hHmem := hmemF (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q))
-    have hordH : (charLGeomPlaceOfPoint k a).ord (⟨piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)), hHmem⟩ : ↥(modularFunctionFieldC k 1)) = 1 :=
-      ord_piZero_H red a K ha2 hHmem
-    have hHne : (⟨piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)), hHmem⟩ : ↥(modularFunctionFieldC k 1)) ≠ 0 := piZero_H_ne_zero red a K ha2 hHmem
-    have hmk : (⟨_, h₁F⟩ : ↥(modularFunctionFieldC k 1))
-        = (⟨piZero red a K (modularEvalAt (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q)), hHmem⟩ : ↥(modularFunctionFieldC k 1)) ^ n * ⟨piZero red a K u, hmemF u⟩ := by
-      apply Subtype.ext
-      show modularRedLocHom (1 * q) A.toSubring red ⟨_, h₁⟩ = _
-      rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
-      exact hπg
-    have hu0 : (⟨piZero red a K u, hmemF u⟩ : ↥(modularFunctionFieldC k 1)) ≠ 0 := by
-      intro hu'; apply h0
-      have := hmk; rw [hu', mul_zero] at this; exact congrArg Subtype.val this
-    rw [hmk, Place.ord_mul _ (pow_ne_zero _ hHne) hu0, Place.ord_pow' _ hHne, hordH, mul_one, ord_unit u hu, add_zero]
 
 end CardD
 p2m_reactivate "P2MW.S_ModularCurve_NodeLocalized_natCast_le_ord_modularRedLocHom_iff_mem_sup_span_pow.FltWs29 P2MW.S_ModularCurve_NodeLocalized_natCast_le_ord_modularRedLocHom_iff_mem_sup_span_pow.FltWs29.BCD"

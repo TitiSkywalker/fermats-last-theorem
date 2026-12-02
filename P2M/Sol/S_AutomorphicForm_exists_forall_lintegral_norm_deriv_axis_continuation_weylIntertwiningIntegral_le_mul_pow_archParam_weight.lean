@@ -170,16 +170,6 @@ theorem logDeriv_congr_of_eventuallyEq (F G : ℂ → ℂ) (w : ℂ) (h : F =ᶠ
     logDeriv F w = logDeriv G w := by
   rw [logDeriv_apply, logDeriv_apply, h.deriv_eq, h.eq_of_nhds]
 
-theorem L3_logDeriv_re_one (Λ γ L : ℂ → ℂ) (w : ℂ) (hw : w.re = 1) (hΛ : ∀ z : ℂ, 0 < z.re → Λ z = γ z * L z)
-    (hγ : γ w ≠ 0) (hL : L w ≠ 0) (hγd : DifferentiableAt ℂ γ w) (hLd : DifferentiableAt ℂ L w) :
-    logDeriv Λ w = logDeriv γ w + logDeriv L w := by
-  have hopen : IsOpen {z : ℂ | 0 < z.re} := isOpen_lt continuous_const Complex.continuous_re
-  have hwmem : w ∈ {z : ℂ | 0 < z.re} := by show 0 < w.re; rw [hw]; exact one_pos
-  have hev : Λ =ᶠ[𝓝 w] (fun z => γ z * L z) :=
-    Filter.eventuallyEq_iff_exists_mem.mpr ⟨_, hopen.mem_nhds hwmem, fun z hz => hΛ z hz⟩
-  rw [logDeriv_congr_of_eventuallyEq _ _ w hev]
-  exact logDeriv_mul w hγ hL hγd hLd
-
 theorem L3_logDeriv_of_pos_re (Λ γ L : ℂ → ℂ) (w : ℂ) (hw : 0 < w.re) (hΛ : ∀ z : ℂ, 0 < z.re → Λ z = γ z * L z)
     (hγ : γ w ≠ 0) (hL : L w ≠ 0) (hγd : DifferentiableAt ℂ γ w) (hLd : DifferentiableAt ℂ L w) :
     logDeriv Λ w = logDeriv γ w + logDeriv L w := by
@@ -188,56 +178,6 @@ theorem L3_logDeriv_of_pos_re (Λ γ L : ℂ → ℂ) (w : ℂ) (hw : 0 < w.re) 
     Filter.eventuallyEq_iff_exists_mem.mpr ⟨_, hopen.mem_nhds hw, fun z hz => hΛ z hz⟩
   rw [logDeriv_congr_of_eventuallyEq _ _ w hev]
   exact logDeriv_mul w hγ hL hγd hLd
-
-theorem L3_logDeriv_prod_shift {ι : Type*} [Fintype ι] (G : ℂ → ℂ) (c : ι → ℂ) (w : ℂ)
-    (hG : ∀ i, G (w + c i) ≠ 0) (hGd : ∀ i, DifferentiableAt ℂ G (w + c i)) :
-    (∏ i, G (w + c i)) ≠ 0 ∧
-    DifferentiableAt ℂ (fun z => ∏ i, G (z + c i)) w ∧
-    logDeriv (fun z => ∏ i, G (z + c i)) w = ∑ i, logDeriv G (w + c i) := by
-  have hdi : ∀ i, DifferentiableAt ℂ (fun z => G (z + c i)) w := fun i =>
-    (hGd i).comp w (differentiableAt_id.add_const (c i))
-  refine ⟨Finset.prod_ne_zero_iff.mpr fun i _ => hG i, ?_, ?_⟩
-  · have h := DifferentiableAt.finsetProd (u := Finset.univ) (f := fun i z => G (z + c i)) (x := w) fun i _ => hdi i
-    rwa [Finset.prod_fn] at h
-  · rw [logDeriv_prod (s := Finset.univ) (f := fun i z => G (z + c i)) (x := w) (fun i _ => hG i) (fun i _ => hdi i)]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [logDeriv_apply, logDeriv_apply, deriv_comp_add_const]
-
-theorem L3_norm_logDeriv_prod_shift_le {ι : Type*} [Fintype ι] (G : ℂ → ℂ) (c : ι → ℂ) (w : ℂ) (M : ι → ℝ)
-    (hG : ∀ i, G (w + c i) ≠ 0) (hGd : ∀ i, DifferentiableAt ℂ G (w + c i))
-    (hM : ∀ i, ‖logDeriv G (w + c i)‖ ≤ M i) :
-    ‖logDeriv (fun z => ∏ i, G (z + c i)) w‖ ≤ ∑ i, M i := by
-  rw [(L3_logDeriv_prod_shift G c w hG hGd).2.2]
-  exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun i _ => hM i)
-
-theorem log_two_add_abs_im_add_le {ι : Type*} [Fintype ι] (c : ι → ℂ) (w : ℂ) (i : ι) :
-    Real.log (2 + |(w + c i).im|) ≤ Real.log (2 + |w.im| + ∑ j, |(c j).im|) := by
-  have h1 : |(w + c i).im| ≤ |w.im| + |(c i).im| := by rw [Complex.add_im]; exact abs_add_le _ _
-  have h2 : |(c i).im| ≤ ∑ j, |(c j).im| :=
-    Finset.single_le_sum (f := fun j => |(c j).im|) (fun j _ => abs_nonneg _) (Finset.mem_univ i)
-  apply Real.log_le_log (by positivity)
-  linarith
-
-theorem conj_GammaReal_conj (w : ℂ) : conj (Complex.Gammaℝ (conj w)) = Complex.Gammaℝ w := by
-  have hpi : ((Real.pi : ℝ) : ℂ).arg ≠ Real.pi := by
-    rw [Complex.arg_ofReal_of_nonneg Real.pi_pos.le]; exact Real.pi_ne_zero.symm
-  have h1 : -(conj w) / 2 = conj (-w / 2) := by
-    rw [map_div₀, map_neg, map_ofNat]
-  have h2 : conj w / 2 = conj (w / 2) := by rw [map_div₀, map_ofNat]
-  unfold Complex.Gammaℝ
-  rw [h1, h2, Complex.cpow_conj _ _ hpi, Complex.conj_ofReal, Complex.Gamma_conj, map_mul, Complex.conj_conj,
-    Complex.conj_conj]
-
-theorem conj_GammaComplex_conj (w : ℂ) : conj (Complex.Gammaℂ (conj w)) = Complex.Gammaℂ w := by
-  have h2pi : ((2 : ℂ) * (Real.pi : ℂ)) = (((2 * Real.pi : ℝ)) : ℂ) := by push_cast; ring
-  have harg : ((2 : ℂ) * (Real.pi : ℂ)).arg ≠ Real.pi := by
-    rw [h2pi, Complex.arg_ofReal_of_nonneg (by positivity)]; exact Real.pi_ne_zero.symm
-  have h1 : -(conj w) = conj (-w) := by rw [map_neg]
-  unfold Complex.Gammaℂ
-  rw [h1, Complex.cpow_conj _ _ harg, map_mul, map_mul, Complex.conj_conj, Complex.Gamma_conj, Complex.conj_conj,
-    map_ofNat]
-  congr 2
-  rw [map_mul, map_ofNat, Complex.conj_ofReal]
 
 end Ws31.C3Glue
 
@@ -300,23 +240,6 @@ namespace Ws31
 namespace C3Glue
 
 open Complex Filter Topology
-
-theorem L6_zero_branch {X : Type*} (N : ℂ → X → ℂ) (O : Set ℂ) (hO : IsOpen O) (hOc : IsPreconnected O)
-    (h0 : {s : ℂ | s.re = 0} ⊆ O) (h12 : {s : ℂ | 1 / 2 < s.re} ⊆ O)
-    (hN : ∀ x, AnalyticOnNhd ℂ (fun s => N s x) O)
-    (hz : ∀ s : ℂ, 1 / 2 < s.re → ∀ x, N s x = 0) (t : ℝ) (x : X) :
-    N ((t : ℂ) * I) x = 0 ∧ deriv (fun s => N s x) ((t : ℂ) * I) = 0 := by
-  have hopen : IsOpen {s : ℂ | 1 / 2 < s.re} := isOpen_lt continuous_const Complex.continuous_re
-  have h1mem : (1 : ℂ) ∈ {s : ℂ | 1 / 2 < s.re} := by simp; norm_num
-  have hev : (fun s => N s x) =ᶠ[𝓝 (1 : ℂ)] 0 :=
-    Filter.eventuallyEq_iff_exists_mem.mpr ⟨{s : ℂ | 1 / 2 < s.re}, hopen.mem_nhds h1mem, fun s hs => hz s hs x⟩
-  have hEq : Set.EqOn (fun s => N s x) 0 O :=
-    (hN x).eqOn_zero_of_preconnected_of_eventuallyEq_zero hOc (h12 h1mem) hev
-  have hit : ((t : ℂ) * I) ∈ O := h0 (by simp)
-  refine ⟨hEq hit, ?_⟩
-  have hev' : (fun s => N s x) =ᶠ[𝓝 ((t : ℂ) * I)] (fun _ => (0 : ℂ)) :=
-    Filter.eventuallyEq_iff_exists_mem.mpr ⟨O, hO.mem_nhds hit, fun s hs => hEq hs⟩
-  rw [hev'.deriv_eq, deriv_const]
 
 end Ws31.C3Glue
 
@@ -401,23 +324,6 @@ theorem archShift_re_nonneg (τ : InfinitePlace K → ℝ) (m : InfinitePlace K 
   · simp [archShift, if_pos hv]
   · simp [archShift, if_neg hv]; positivity
 
-theorem norm_archShift_le (τ : InfinitePlace K → ℝ) (m : InfinitePlace K → ℤ) (v : InfinitePlace K) :
-    ‖archShift K τ m v‖ ≤ |τ v| + |(m v : ℝ)| := by
-  have hm : ((m v).natAbs : ℝ) = |(m v : ℝ)| := by
-    rw [Nat.cast_natAbs, Int.cast_abs]
-  by_cases hv : v.IsReal
-  · simp only [archShift, if_pos hv]
-    refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
-    · rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
-    · rw [Complex.norm_natCast, ← hm]
-      exact_mod_cast Nat.mod_le _ _
-  · simp only [archShift, if_neg hv]
-    refine (norm_add_le _ _).trans (add_le_add ?_ ?_)
-    · rw [norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
-    · rw [norm_div, Complex.norm_natCast, Complex.norm_two, ← hm]
-      have : (0 : ℝ) ≤ (m v).natAbs := Nat.cast_nonneg _
-      linarith
-
 theorem archFactor_ne_zero (v : InfinitePlace K) (z : ℂ) (hz : 0 < z.re) : archFactor K v z ≠ 0 := by
   by_cases hv : v.IsReal
   · simp only [archFactor, if_pos hv]; exact Complex.Gammaℝ_ne_zero_of_re_pos hz
@@ -448,38 +354,6 @@ theorem L8_archGamma_ne_zero_differentiableAt_logDeriv (τ : InfinitePlace K →
       (fun v _ => hne v) (fun v _ => hdi v)]
     refine Finset.sum_congr rfl fun v _ => ?_
     rw [logDeriv_apply, logDeriv_apply, deriv_comp_add_const]
-
-theorem L8_norm_logDeriv_archGamma_le (τ : InfinitePlace K → ℝ) (m : InfinitePlace K → ℤ)
-    (δ C : ℝ) (hC : 0 ≤ C)
-    (hdig : ∀ s : ℂ, δ ≤ s.re →
-      ‖logDeriv Complex.Gammaℝ s‖ ≤ C * Real.log (2 + ‖s‖) ∧ ‖logDeriv Complex.Gammaℂ s‖ ≤ C * Real.log (2 + ‖s‖))
-    (w : ℂ) (hw : 0 < w.re) (hwδ : δ ≤ w.re) :
-    ‖logDeriv (archGamma K τ m) w‖ ≤
-      (Fintype.card (InfinitePlace K)) * C * Real.log (2 + ‖w‖ + ∑ v : InfinitePlace K, (|τ v| + |(m v : ℝ)|)) := by
-  rw [(L8_archGamma_ne_zero_differentiableAt_logDeriv K τ m w hw).2.2]
-  set Lg := Real.log (2 + ‖w‖ + ∑ v : InfinitePlace K, (|τ v| + |(m v : ℝ)|)) with hLg
-  have hS0 : 0 ≤ ∑ v : InfinitePlace K, (|τ v| + |(m v : ℝ)|) := Finset.sum_nonneg fun v _ => by positivity
-  have hterm : ∀ v, ‖logDeriv (archFactor K v) (w + archShift K τ m v)‖ ≤ C * Lg := by
-    intro v
-    have hreδ : δ ≤ (w + archShift K τ m v).re := by
-      rw [Complex.add_re]; linarith [archShift_re_nonneg K τ m v]
-    have hlog : Real.log (2 + ‖w + archShift K τ m v‖) ≤ Lg := by
-      apply Real.log_le_log (by positivity)
-      have h1 := norm_add_le w (archShift K τ m v)
-      have h2 := norm_archShift_le K τ m v
-      have h3 : |τ v| + |(m v : ℝ)| ≤ ∑ v : InfinitePlace K, (|τ v| + |(m v : ℝ)|) :=
-        Finset.single_le_sum (f := fun v => |τ v| + |(m v : ℝ)|) (fun v _ => by positivity) (Finset.mem_univ v)
-      linarith
-    by_cases hv : v.IsReal
-    · have := (hdig _ hreδ).1; simp only [archFactor, if_pos hv] at this ⊢
-      exact this.trans (mul_le_mul_of_nonneg_left hlog hC)
-    · have := (hdig _ hreδ).2; simp only [archFactor, if_neg hv] at this ⊢
-      exact this.trans (mul_le_mul_of_nonneg_left hlog hC)
-  calc ‖∑ v : InfinitePlace K, logDeriv (archFactor K v) (w + archShift K τ m v)‖
-      ≤ ∑ v : InfinitePlace K, ‖logDeriv (archFactor K v) (w + archShift K τ m v)‖ := norm_sum_le _ _
-    _ ≤ ∑ v : InfinitePlace K, C * Lg := Finset.sum_le_sum fun v _ => hterm v
-    _ = (Fintype.card (InfinitePlace K)) * C * Lg := by
-        rw [Finset.sum_const, Finset.card_univ, nsmul_eq_mul]; ring
 
 theorem L8_archGamma_neg_eq_conj (τ : InfinitePlace K → ℝ) (m : InfinitePlace K → ℤ) (w : ℂ) :
     archGamma K (fun v => -τ v) m w = conj (archGamma K τ m (conj w)) := by

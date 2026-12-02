@@ -248,10 +248,6 @@ section TorsionTransport
 
 variable {L : Type*} [Field L] [DecidableEq L]
 
-theorem castPt_symm_castPt {V V' : WeierstrassCurve L} (h : V = V') (P : V.toAffine.Point) :
-    castPt h.symm (castPt h P) = P := by
-  subst h; rfl
-
 theorem castPt_castPt_symm {V V' : WeierstrassCurve L} (h : V = V') (P : V'.toAffine.Point) :
     castPt h (castPt h.symm P) = P := by
   subst h; rfl

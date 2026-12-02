@@ -63,8 +63,6 @@ def snd (x : Sq ε c) : k := x.2
 
 @[scoped simp] theorem fst_mk (r : R) (a : k) : fst (mk r a : Sq ε c) = r := rfl
 @[scoped simp] theorem snd_mk (r : R) (a : k) : snd (mk r a : Sq ε c) = a := rfl
-theorem mk_fst_snd (x : Sq ε c) : mk (fst x) (snd x) = x := rfl
-
 @[scoped ext] theorem ext {x y : Sq ε c} (h1 : fst x = fst y) (h2 : snd x = snd y) : x = y := Prod.ext h1 h2
 
 @[scoped simp] theorem fst_add (x y : Sq ε c) : fst (x + y) = fst x + fst y := rfl
@@ -304,8 +302,6 @@ def frobIm : Subalgebra k R where
   algebraMap_mem' a := ⟨algebraMap k R ((frobeniusEquiv k p).symm a), by
     rw [← map_pow, frobeniusEquiv_symm_pow_p]⟩
 
-theorem mem_frobIm_iff {r : R} : r ∈ frobIm k p R ↔ ∃ φ : R, φ ^ p = r := Iff.rfl
-
 theorem pow_mem_frobIm (φ : R) : φ ^ p ∈ frobIm k p R := ⟨φ, rfl⟩
 
 theorem exists_linearMap_apply_pow (ℓ : R →ₗ[k] k) (hℓ : ∀ r : R, r ^ p = 0 → ℓ r = 0) :
@@ -389,9 +385,6 @@ theorem flat_frobIm : Module.Flat ↥(frobIm k p R) R := by
 
 def Ip : Ideal ↥(frobIm k p R) :=
   RingHom.ker ((Bialgebra.counitAlgHom k R : R →+* k).comp (frobIm k p R).val.toRingHom)
-
-theorem mem_Ip_iff (ρ : ↥(frobIm k p R)) : ρ ∈ Ip k p R ↔ Bialgebra.counitAlgHom k R (ρ : R) = 0 :=
-  Iff.rfl
 
 def mult : R ⊗[↥(frobIm k p R)] ↥(Ip k p R) →ₗ[↥(frobIm k p R)] R :=
   (TensorProduct.rid ↥(frobIm k p R) R).toLinearMap ∘ₗ LinearMap.lTensor R (Submodule.subtype (Ip k p R))

@@ -47,18 +47,6 @@ p2m_open "AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ≠ 0) (h : f ∈ v.toValuationSubring) :
-    0 ≤ v.ord f :=
-  ((v.adicValuation_le_one_iff).mp (v.adicValuation_le_one_of_mem h)).resolve_left hf
-
-theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h
-  rw [hu, hn, zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem π.2 n)
-
 theorem hasValue_zero_of_ord_pos (v : Place K F) {f : F} (h : f = 0 ∨ 0 < v.ord f) :
     v.HasValue f 0 := by
   rcases h with rfl | h
@@ -92,16 +80,6 @@ theorem hvSmul {v : Place K F} {f : F} {a : K} (c : K) (hf : v.HasValue f a) :
   rw [Algebra.smul_def]
   exact (Place.hasValue_algebraMap v c).mul hf
 
-theorem hvSum {v : Place K F} {ι : Type*} (s : Finset ι) (f : ι → F) (b : ι → K)
-    (h : ∀ j ∈ s, v.HasValue (f j) (b j)) :
-    v.HasValue (∑ j ∈ s, f j) (∑ j ∈ s, b j) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using hasValue_zero v
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha]
-    exact hvAdd (h a (Finset.mem_insert_self a s)) (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
 theorem riemannRochSpace_mono {D D' : Divisor K F} (h : D ≤ D') :
     riemannRochSpace D ≤ riemannRochSpace D' := by
   intro f hf
@@ -110,27 +88,6 @@ theorem riemannRochSpace_mono {D D' : Divisor K F} (h : D ≤ D') :
   rcases hf v with h0 | h0
   · exact Or.inl h0
   · exact Or.inr ((neg_le_neg (Finsupp.le_def.mp h v)).trans h0)
-
-theorem ne_zero_and_ord_add_eq_zero {D : Divisor K F} {f : F} {w : Place K F}
-    (hf : f ∈ riemannRochSpace D) (hf' : f ∉ riemannRochSpace (D - Finsupp.single w 1)) :
-    f ≠ 0 ∧ w.ord f + D w = 0 := by
-  rw [mem_riemannRochSpace_iff] at hf hf'
-  push Not at hf'
-  obtain ⟨v, hf0, hv⟩ := hf'
-  have hvw : v = w := by
-    by_contra hne
-    have h1 : (D - Finsupp.single w 1 : Divisor K F) v = D v := by
-      rw [Finsupp.sub_apply, Finsupp.single_eq_of_ne hne, sub_zero]
-    rcases hf v with h | h
-    · exact hf0 h
-    · rw [h1] at hv
-      exact absurd h (not_le.mpr hv)
-  subst hvw
-  refine ⟨hf0, ?_⟩
-  rcases hf v with h | h
-  · exact absurd h hf0
-  · rw [Finsupp.sub_apply, Finsupp.single_eq_same] at hv
-    omega
 
 theorem exists_mem_riemannRochSpace_not_mem_of_finrank_lt {D D' : Divisor K F}
     [FiniteDimensional K ↥(riemannRochSpace D')]
@@ -141,56 +98,9 @@ theorem exists_mem_riemannRochSpace_not_mem_of_finrank_lt {D D' : Divisor K F}
   have hle : riemannRochSpace D ≤ riemannRochSpace D' := fun p hp => hcon p hp
   exact absurd (LinearMap.finrank_le_finrank_of_injective (Submodule.inclusion_injective hle)) (not_le.mpr h)
 
-theorem twist_mul_mem {E : Divisor K F} {v : Place K F} {t p : F} (ht0 : t ≠ 0) (ht : v.ord t = E v)
-    (hp : p ∈ riemannRochSpace E) : t * p ∈ v.toValuationSubring := by
-  rcases eq_or_ne p 0 with rfl | hp0
-  · rw [mul_zero]; exact zero_mem _
-  · apply mem_of_ord_nonneg v (mul_ne_zero ht0 hp0)
-    rcases (mem_riemannRochSpace_iff.mp hp) v with h | h
-    · exact absurd h hp0
-    · rw [v.ord_mul ht0 hp0, ht]
-      omega
-
-theorem exists_hasValue_twist_mul {E : Divisor K F} {v : Place K F} {t p : F}
-    (hrat : Function.Surjective (algebraMap K v.ResidueField))
-    (ht0 : t ≠ 0) (ht : v.ord t = E v) (hp : p ∈ riemannRochSpace E) :
-    ∃ a : K, v.HasValue (t * p) a := by
-  obtain ⟨a, ha, -⟩ := v.exists_hasValue_of_surjective hrat (twist_mul_mem ht0 ht hp)
-  exact ⟨a, ha⟩
-
 section TwistedPairs
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-def twistedPairs {ι : Type*} (E₁ E₂ : Divisor K F) (v₁ v₂ : ι → Place K F) (t₁ t₂ : ι → F) (lam : ι → K) :
-    Submodule K (F × F) where
-  carrier := {p | p.1 ∈ riemannRochSpace E₁ ∧ p.2 ∈ riemannRochSpace E₂ ∧
-    ∀ i, ∃ c : K, (v₁ i).HasValue (t₁ i * p.1) (lam i * c) ∧ (v₂ i).HasValue (t₂ i * p.2) c}
-  zero_mem' := by
-    refine ⟨zero_mem _, zero_mem _, fun i => ⟨0, ?_, ?_⟩⟩
-    · rw [Prod.fst_zero, mul_zero, mul_zero]; exact hasValue_zero _
-    · rw [Prod.snd_zero, mul_zero]; exact hasValue_zero _
-  add_mem' := by
-    rintro p q ⟨hp₁, hp₂, hp⟩ ⟨hq₁, hq₂, hq⟩
-    refine ⟨add_mem hp₁ hq₁, add_mem hp₂ hq₂, fun i => ?_⟩
-    obtain ⟨c, hc₁, hc₂⟩ := hp i
-    obtain ⟨d, hd₁, hd₂⟩ := hq i
-    refine ⟨c + d, ?_, ?_⟩
-    · rw [Prod.fst_add, mul_add, mul_add]; exact hvAdd hc₁ hd₁
-    · rw [Prod.snd_add, mul_add]; exact hvAdd hc₂ hd₂
-  smul_mem' := by
-    rintro a p ⟨hp₁, hp₂, hp⟩
-    refine ⟨Submodule.smul_mem _ _ hp₁, Submodule.smul_mem _ _ hp₂, fun i => ?_⟩
-    obtain ⟨c, hc₁, hc₂⟩ := hp i
-    refine ⟨a * c, ?_, ?_⟩
-    · rw [Prod.smul_fst, mul_smul_comm, mul_left_comm]; exact hvSmul a hc₁
-    · rw [Prod.smul_snd, mul_smul_comm]; exact hvSmul a hc₂
-
-theorem mem_twistedPairs_iff {ι : Type*} (E₁ E₂ : Divisor K F) (v₁ v₂ : ι → Place K F) (t₁ t₂ : ι → F)
-    (lam : ι → K) (p : F × F) :
-    p ∈ twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam ↔ p.1 ∈ riemannRochSpace E₁ ∧ p.2 ∈ riemannRochSpace E₂ ∧
-      ∀ i, ∃ c : K, (v₁ i).HasValue (t₁ i * p.1) (lam i * c) ∧ (v₂ i).HasValue (t₂ i * p.2) c :=
-  Iff.rfl
 
 end TwistedPairs
 
@@ -198,65 +108,11 @@ section Avoid
 
 variable {k₀ K M : Type*} [Field k₀] [Field K] [AddCommGroup M] [Module K M]
 
-def coeffPreimage (σ : k₀ →+* K) {n : ℕ} (p : Fin n → M) (H : Submodule K M) :
-    Submodule k₀ (Fin n → k₀) where
-  carrier := {μ | (∑ j, σ (μ j) • p j) ∈ H}
-  zero_mem' := by
-    show (∑ j, σ ((0 : Fin n → k₀) j) • p j) ∈ H
-    simp only [Pi.zero_apply, map_zero, zero_smul, Finset.sum_const_zero]
-    exact H.zero_mem
-  add_mem' := by
-    intro μ ν hμ hν
-    show (∑ j, σ ((μ + ν) j) • p j) ∈ H
-    simp only [Pi.add_apply, map_add, add_smul, Finset.sum_add_distrib]
-    exact H.add_mem hμ hν
-  smul_mem' := by
-    intro c μ hμ
-    show (∑ j, σ ((c • μ) j) • p j) ∈ H
-    simp only [Pi.smul_apply, smul_eq_mul, map_mul, mul_smul, ← Finset.smul_sum]
-    exact H.smul_mem _ hμ
-
-theorem mem_coeffPreimage_iff (σ : k₀ →+* K) {n : ℕ} (p : Fin n → M) (H : Submodule K M)
-    (μ : Fin n → k₀) : μ ∈ coeffPreimage σ p H ↔ (∑ j, σ (μ j) • p j) ∈ H :=
-  Iff.rfl
-
-theorem exists_forall_sum_smul_notMem [Infinite k₀] (σ : k₀ →+* K) {n : ℕ} (p : Fin n → M)
-    {ι : Type*} [Finite ι] (H : ι → Submodule K M)
-    (hH : ∀ i, ¬ (Submodule.span K (Set.range p) ≤ H i)) :
-    ∃ μ : Fin n → k₀, ∀ i, (∑ j, σ (μ j) • p j) ∉ H i := by
-  classical
-  have hne : ∀ i, coeffPreimage σ p (H i) ≠ ⊤ := by
-    intro i htop
-    apply hH i
-    rw [Submodule.span_le]
-    rintro _ ⟨j, rfl⟩
-    have hj : (Pi.single j (1 : k₀) : Fin n → k₀) ∈ coeffPreimage σ p (H i) := by
-      rw [htop]; exact Submodule.mem_top
-    have hsum : (∑ l, σ ((Pi.single j (1 : k₀) : Fin n → k₀) l) • p l) = p j := by
-      rw [Finset.sum_eq_single j]
-      · rw [Pi.single_eq_same, map_one, one_smul]
-      · intro l _ hl
-        rw [Pi.single_eq_of_ne hl, map_zero, zero_smul]
-      · intro h
-        exact absurd (Finset.mem_univ j) h
-    have hj' : (∑ l, σ ((Pi.single j (1 : k₀) : Fin n → k₀) l) • p l) ∈ H i := hj
-    rw [hsum] at hj'
-    exact hj'
-  obtain ⟨μ, hμ⟩ :=
-    Submodule.exists_forall_notMem_of_forall_ne_top (fun i => coeffPreimage σ p (H i)) hne
-  exact ⟨μ, fun i h => hμ i h⟩
-
 end Avoid
 
 section Closed
 
 variable [IsAlgClosed K] [IsCurveOver K F]
-
-theorem surjective_algebraMap_residueField (v : Place K F) :
-    Function.Surjective (algebraMap K v.ResidueField) := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
-  exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
 
 end Closed
 

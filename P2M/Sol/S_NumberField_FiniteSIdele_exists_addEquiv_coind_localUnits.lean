@@ -72,8 +72,6 @@ variable (v : HeightOneSpectrum (𝓞 E))
 
 noncomputable def fval (f : Cv E K v) (x : K ≃ₐ[E] K) : ((PlaceAbove.above E K v).adicCompletion K)ˣ := Additive.toMul (f.1 x)
 
-theorem fval_ρ (g : K ≃ₐ[E] K) (f : Cv E K v) (x : K ≃ₐ[E] K) : fval v ((Cv E K v).ρ g f) x = fval v f (x * g) := rfl
-
 theorem fval_add (f₁ f₂ : Cv E K v) (x : K ≃ₐ[E] K) : fval v (f₁ + f₂) x = fval v f₁ x * fval v f₂ x := rfl
 
 theorem coind_mem (f : Cv E K v) (d : FiniteSIdele.D E K v) (x : K ≃ₐ[E] K) :

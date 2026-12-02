@@ -126,10 +126,6 @@ lemma cls_eq_zero_of_mem_NΛ {x : maximalIdeal R} (hx : x ∈ NΛ Λ R) : cls Λ
   simp only [cls, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact toCotangent_mem_W hx
 
-lemma cls_eq_zero_of_mem_sq {x : maximalIdeal R} (hx : (x : R) ∈ maximalIdeal R ^ 2) : cls Λ R x = 0 := by
-  simp only [cls, Submodule.mkQ_apply]
-  rw [(Ideal.toCotangent_eq_zero _ x).2 hx, Submodule.Quotient.mk_zero]
-
 lemma cls_surjective : Function.Surjective (cls Λ R) :=
   (Submodule.mkQ_surjective _).comp (Ideal.toCotangent_surjective _)
 
@@ -284,12 +280,6 @@ lemma snd_eq_zero_of_mem_map {y : R} (hy : y ∈ (maximalIdeal Λ).map (algebraM
       rw [smul_eq_mul, snd_mul Φ hΦ, hx, hxm, mul_zero, zero_mul, add_zero]
   exact key y hy
 
-include hres hΦ in
-lemma snd_eq_zero_of_mem_sup {y : R} (hy : y ∈ maximalIdeal R ^ 2 ⊔ (maximalIdeal Λ).map (algebraMap Λ R)) :
-    (Φ y).snd = 0 := by
-  obtain ⟨a, ha, b, hb, rfl⟩ := Submodule.mem_sup.1 hy
-  rw [map_add, snd_add, snd_eq_zero_of_mem_sq Φ hΦ ha, snd_eq_zero_of_mem_map hres Φ hΦ hb, add_zero]
-
 noncomputable def sndLin : maximalIdeal R →ₗ[R] ResidueField R where
   toFun x := (Φ (x : R)).snd
   map_add' x y := by
@@ -360,15 +350,6 @@ include hdim hΦ₁ Φ₁ hres in
 lemma finrank_V_le_one : Module.finrank (ResidueField R) (V Λ R) ≤ 1 := by
   rw [← Subspace.dual_finrank_eq]
   exact finrank_le_one (lamOf hres Φ₁ hΦ₁) (exists_eq_smul_lamOf hres Φ₁ hΦ₁ hdim)
-
-include hdim hΦ₁ in
-
-lemma exists_smul_D_eq {t : R} (ht : D hres t ≠ 0) (v : V Λ R) :
-    ∃ c : ResidueField R, c • D hres t = v := by
-  have h1 : Module.finrank (ResidueField R) (V Λ R) = 1 := by
-    refine le_antisymm (finrank_V_le_one hres Φ₁ hΦ₁ hdim) ?_
-    exact Module.finrank_pos_iff_exists_ne_zero.2 ⟨D hres t, ht⟩
-  exact (finrank_eq_one_iff_of_nonzero' (D hres t) ht).1 h1 v
 
 end Count
 

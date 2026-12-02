@@ -44,23 +44,4 @@ theorem mem_mTorsionDiffOf_iff (K : Type*) [Field K] (p : ℕ) [Fact p.Prime] [C
               (qExpansionDiffAlong (modularFunctionFieldC K N).val ω) = 0 := by
   rw [mTorsionDiffOf, Submodule.mem_inf, Submodule.mem_comap, Module.End.CommFamily.mem_annPart_iff]
 
-noncomputable def mTorsionDiff (K : Type*) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
-    (N : ℕ) [NeZero N] {ι : Type*} (ℓ : ι → ℕ) (hℓ : ∀ i, 0 < ℓ i)
-    (hcomm : ∀ a b : Option ι, Commute (qExpGens K p ℓ hℓ a) (qExpGens K p ℓ hℓ b))
-    (θbar : Option ι → K) : Submodule K (Ω[↥(modularFunctionFieldC K N)⁄K]) :=
-  mTorsionDiffOf K p N (Module.End.CommFamily.mk (qExpGens K p ℓ hℓ) hcomm) θbar
-
-theorem mem_mTorsionDiff_iff (K : Type*) [Field K] (p : ℕ) [Fact p.Prime] [CharP K p]
-    (N : ℕ) [NeZero N] {ι : Type*} (ℓ : ι → ℕ) (hℓ : ∀ i, 0 < ℓ i)
-    (hcomm : ∀ a b : Option ι, Commute (qExpGens K p ℓ hℓ a) (qExpGens K p ℓ hℓ b))
-    (θbar : Option ι → K) (ω : Ω[↥(modularFunctionFieldC K N)⁄K]) :
-    ω ∈ mTorsionDiff K p N ℓ hℓ hcomm θbar ↔
-      ω ∈ regularDifferentials K (modularFunctionFieldC K N) ∧
-        ∀ Q : MvPolynomial (Option ι) (ZMod p),
-          MvPolynomial.aeval θbar (MvPolynomial.map (ZMod.castHom (dvd_refl p) K) Q) = 0 →
-            (Module.End.CommFamily.mk (qExpGens K p ℓ hℓ) hcomm).eval
-                (MvPolynomial.map (ZMod.castHom (dvd_refl p) K) Q)
-              (qExpansionDiffAlong (modularFunctionFieldC K N).val ω) = 0 := by
-  rw [mTorsionDiff, mem_mTorsionDiffOf_iff]
-
 end ModularCurve

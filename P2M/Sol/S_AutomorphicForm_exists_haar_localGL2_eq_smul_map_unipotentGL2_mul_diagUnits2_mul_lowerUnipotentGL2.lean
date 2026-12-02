@@ -120,12 +120,6 @@ def cellMap (q : Q) : G := lowerUnipotentGL2 q.2.2.2 * diagUnits2 q.2.2.1 q.2.1 
 
 def cellMap' (q : Q) : G := unipotentGL2 q.1 * diagUnits2 q.2.2.1 q.2.1 * lowerUnipotentGL2 q.2.2.2
 
-theorem cellMap_eq :
-    (cellMap : Q → G) = fun q => lowerUnipotentGL2 q.2.2.2 * diagUnits2 q.2.2.1 q.2.1 * unipotentGL2 q.1 := rfl
-
-theorem cellMap'_eq :
-    (cellMap' : Q → G) = fun q => unipotentGL2 q.1 * diagUnits2 q.2.2.1 q.2.1 * lowerUnipotentGL2 q.2.2.2 := rfl
-
 def sig (q : Q) : Q := (-q.1, (q.2.1)⁻¹, (q.2.2.1)⁻¹, -q.2.2.2)
 
 theorem sig_eq : (sig : Q → Q) = Prod.map Neg.neg (Prod.map Inv.inv (Prod.map Inv.inv Neg.neg)) := by
@@ -179,10 +173,6 @@ theorem measurable_sig : Measurable (sig : Q → Q) := by
 def wt (q : Q) : ℝ≥0∞ := (modulus (((q.2.2.1 * (q.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0∞)
 
 def wt' (q : Q) : ℝ≥0∞ := (modulus (((q.2.1 * (q.2.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0∞)
-
-theorem wt_eq : (wt : Q → ℝ≥0∞) = fun q => (modulus (((q.2.2.1 * (q.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0∞) := rfl
-
-theorem wt'_eq : (wt' : Q → ℝ≥0∞) = fun q => (modulus (((q.2.1 * (q.2.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0∞) := rfl
 
 theorem wt_comp_sig : (wt ∘ sig : Q → ℝ≥0∞) = wt' := by
   funext q

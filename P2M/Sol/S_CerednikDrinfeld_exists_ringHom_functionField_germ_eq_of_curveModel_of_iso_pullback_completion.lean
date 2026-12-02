@@ -41,16 +41,6 @@ theorem pull_germ (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y)
   simp only [pull, CommRingCat.comp_apply]
   rw [TopCat.Presheaf.germ_stalkSpecializes_apply, Scheme.Hom.germ_stalkMap_apply]
 
-theorem pull_algebraMap (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y) (x : X)
-    (a : Y.presheaf.stalk (f.base x)) :
-    pull f h (algebraMap (Y.presheaf.stalk (f.base x)) Y.functionField a) =
-      algebraMap (X.presheaf.stalk x) X.functionField (f.stalkMap x a) := by
-  simp only [pull, RingHom.algebraMap_toAlgebra, CommRingCat.comp_apply]
-  rw [TopCat.Presheaf.stalkSpecializes_comp_apply (Y.presheaf)]
-  have := Scheme.Hom.stalkSpecializes_stalkMap_apply f (genericPoint X) x
-    ((genericPoint_spec X).specializes trivial) a
-  convert this using 2
-
 theorem pull_id : pull (𝟙 X) (specializes_refl _) = 𝟙 _ := by
   simp [pull]
 
@@ -90,42 +80,6 @@ def equivOfIso (e : X ≅ Y) : Y.functionField ≃+* X.functionField :=
           rw [e.hom_inv_id]; intro k; exact pull_id
         exact this _ } : Y.functionField ≅ X.functionField)).commRingCatIsoToRingEquiv
 
-theorem equivOfIso_apply (e : X ≅ Y) (a : Y.functionField) :
-    equivOfIso e a = pull e.hom (specializes_of_iso e) a := rfl
-
-theorem equivOfIso_symm_apply (e : X ≅ Y) (a : X.functionField) :
-    (equivOfIso e).symm a = pull e.inv (specializes_of_iso_inv e) a := rfl
-
-theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
-    (algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range.map
-        (equivOfIso e).toRingHom =
-      (algebraMap (X.presheaf.stalk x) X.functionField).range := by
-  haveI : IsIso (e.hom.stalkMap x) := inferInstance
-  ext b
-  simp only [Subring.mem_map, RingHom.mem_range, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
-  constructor
-  · rintro ⟨_, ⟨a, rfl⟩, rfl⟩
-    exact ⟨e.hom.stalkMap x a, (pull_algebraMap e.hom (specializes_of_iso e) x a).symm⟩
-  · rintro ⟨a, rfl⟩
-    obtain ⟨a', rfl⟩ : ∃ a', e.hom.stalkMap x a' = a :=
-      ⟨inv (e.hom.stalkMap x) a, by
-        rw [← CommRingCat.comp_apply, IsIso.inv_hom_id]; rfl⟩
-    exact ⟨_, ⟨a', rfl⟩, pull_algebraMap e.hom (specializes_of_iso e) x a'⟩
-
-theorem image_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
-    (equivOfIso e) ''
-        ((algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range : Set _) =
-      ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) := by
-  have h := congrArg (fun S : Subring X.functionField => (S : Set X.functionField))
-    (map_equivOfIso_range_stalk e x)
-  simpa [Subring.coe_map] using h
-
-theorem image_equivOfIso_symm_range_stalk (e : X ≅ Y) (x : X) :
-    (equivOfIso e).symm '' ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) =
-      ((algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range : Set _) := by
-  rw [← image_equivOfIso_range_stalk e x, ← Set.image_comp]
-  simp
-
 theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
     (h : f.base (genericPoint X) ⤳ genericPoint Y)
     (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K)) (hf : f ≫ cY = cX)
@@ -150,36 +104,6 @@ open FunctionFieldPull
 
 section PullExtras
 variable {X Y : Scheme.{u}} [IrreducibleSpace ↥X] [IrreducibleSpace ↥Y]
-
-theorem pull_baseToFunctionField_twist [IsIntegral X] [IsIntegral Y] {K : Type u} [Field K] (f : X ⟶ Y)
-    (h : f.base (genericPoint X) ⤳ genericPoint Y)
-    (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K)) (τ : K ≃+* K)
-    (hf : f ≫ cY = cX ≫ Spec.map (CommRingCat.ofHom (τ : K →+* K))) (a : K) :
-    pull f h (baseToFunctionField cY a) = baseToFunctionField cX (τ a) := by
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
-  change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) = X.presheaf.germ ⊤ (genericPoint X) trivial _
-  rw [pull_germ]
-  have key : (f.app ⊤).hom (cY.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
-      cX.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom (τ a)) := by
-    have h1 : (f.app ⊤).hom (cY.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
-        cX.appTop.hom ((Spec.map (CommRingCat.ofHom (τ : K →+* K))).appTop.hom
-          ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) :=
-      congrArg (fun φ => (Scheme.Hom.appTop φ).hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) hf
-    rw [h1]
-    congr 1
-    have h2 := congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (τ : K →+* K)))
-    exact h2.symm
-  exact congrArg _ key
-
-theorem pull_germToFunctionField [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y)
-    (U : Y.Opens) [hU : Nonempty (Scheme.Opens.toScheme U)] [hU' : Nonempty (Scheme.Opens.toScheme (f ⁻¹ᵁ U))] (t : Γ(Y, U)) :
-    pull f h (Y.germToFunctionField U t) = X.germToFunctionField (f ⁻¹ᵁ U) ((f.app U).hom t) := by
-  obtain ⟨⟨y, hy⟩⟩ := hU
-  exact pull_germ f h U (((genericPoint_spec Y).mem_open_set_iff U.isOpen).mpr ⟨y, trivial, hy⟩) t
-
-theorem pull_congr' (f g : X ⟶ Y) (hfg : f = g) (hf : f.base (genericPoint X) ⤳ genericPoint Y)
-    (hg : g.base (genericPoint X) ⤳ genericPoint Y) : pull f hf = pull g hg := by
-  subst hfg; rfl
 
 theorem pull_baseToFunctionField_map [IsIntegral X] [IsIntegral Y] {K K' : Type u} [Field K] [Field K']
     (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y)

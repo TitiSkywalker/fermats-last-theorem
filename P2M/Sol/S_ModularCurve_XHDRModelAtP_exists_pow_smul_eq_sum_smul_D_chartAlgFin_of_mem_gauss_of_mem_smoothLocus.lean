@@ -52,11 +52,6 @@ theorem exists_D_mul_inv_eq_smul {t a s ca cs : F}
   rw [Derivation.leibniz, hinv, hs, ha]
   module
 
-theorem D_eq_of_D_inv_eq {x t c : F} (hx : x ≠ 0)
-    (h : KaehlerDifferential.D K F x⁻¹ = c • KaehlerDifferential.D K F t) :
-    KaehlerDifferential.D K F x = (-(x ^ 2) * c) • KaehlerDifferential.D K F t := by
-  rw [(KaehlerDifferential.D K F).leibniz_of_mul_eq_one (mul_inv_cancel₀ hx), h, smul_smul]
-
 theorem D_ne_zero_of_D_eq_smul {x t c : F} (hx : KaehlerDifferential.D K F x ≠ 0)
     (h : KaehlerDifferential.D K F x = c • KaehlerDifferential.D K F t) : KaehlerDifferential.D K F t ≠ 0 := by
   intro h0
@@ -162,44 +157,6 @@ theorem jAt_mem_gauss : (jAt Γ hj : FF Γ) ∈ W₀ ∧ (jAt Γ hj : FF Γ)⁻�
     rw [Polynomial.map_X]; exact Polynomial.X_ne_zero)
   simpa using h
 
-include hW₀ in
-
-theorem aeval_inv_jAt_mem_gauss (Q : Polynomial (R p)) (hQ : Q.map (GaloisRep.ratLocalizedAtResidue p) ≠ 0) :
-    Polynomial.aeval (jAt Γ hj : FF Γ)⁻¹ Q ∈ W₀ ∧ (Polynomial.aeval (jAt Γ hj : FF Γ)⁻¹ Q)⁻¹ ∈ W₀ := by
-  obtain ⟨-, -, h2, -⟩ := gauss_props p Γ hj W₀ hW₀
-  obtain ⟨hjW, hjiW⟩ := jAt_mem_gauss p Γ hj W₀ hW₀
-  set j : FF Γ := jAt Γ hj with hjdef
-  have hj0 : j ≠ 0 := (fact_jAt_ne_zero Γ hj).out
-
-  have hrev : Q.reverse.map (GaloisRep.ratLocalizedAtResidue p) ≠ 0 := by
-    obtain ⟨i, hi⟩ : ∃ i, (Q.map (GaloisRep.ratLocalizedAtResidue p)).coeff i ≠ 0 := by
-      by_contra h
-      push Not at h
-      exact hQ (Polynomial.ext (by simpa using h))
-    rw [Polynomial.coeff_map] at hi
-    have hile : i ≤ Q.natDegree := by
-      by_contra hlt
-      push Not at hlt
-      exact hi (by rw [Polynomial.coeff_eq_zero_of_natDegree_lt hlt, map_zero])
-    intro h0
-    have := congrArg (fun P => P.coeff (Polynomial.revAt Q.natDegree i)) h0
-    simp only [Polynomial.coeff_map, Polynomial.coeff_zero, Polynomial.coeff_reverse,
-      Polynomial.revAt_invol] at this
-    exact hi this
-  obtain ⟨hrW, hriW⟩ := h2 Q.reverse hrev
-
-  haveI : Invertible (j⁻¹) := invertibleOfNonzero (inv_ne_zero hj0)
-  have key : Polynomial.aeval j⁻¹ Q = Polynomial.aeval j Q.reverse * (j⁻¹) ^ Q.natDegree := by
-    have h := Polynomial.eval₂_reverse_mul_pow (algebraMap (R p) (FF Γ)) j⁻¹ Q
-    rw [invOf_eq_inv, inv_inv] at h
-    rw [Polynomial.aeval_def, Polynomial.aeval_def, ← h]
-  have hpow : (j⁻¹) ^ Q.natDegree ∈ W₀ := pow_mem hjiW _
-  have hpowi : ((j⁻¹) ^ Q.natDegree)⁻¹ ∈ W₀ := by
-    rw [← inv_pow, inv_inv]; exact pow_mem hjW _
-  refine ⟨?_, ?_⟩
-  · rw [key]; exact mul_mem hrW hpow
-  · rw [key, mul_inv]; exact mul_mem hriW hpowi
-
 end Gauss
 
 section Centre
@@ -224,9 +181,6 @@ theorem transcendental_jAt : Transcendental (R p) (jAt Γ hj : FF Γ) := by
         (IsScalarTower.algebraMap_apply (R p) ℚ (FF Γ) x).trans
           (RingHom.congr_fun (Subsingleton.elim _ _) _))
     (jAt Γ hj) hjq
-
-theorem transcendental_jAt_inv : Transcendental (R p) (jAt Γ hj : FF Γ)⁻¹ := fun h =>
-  transcendental_jAt p Γ hj (IsAlgebraic.inv_iff.mp h)
 
 theorem finiteDimensional_adjoin_congr_inst {F : Type*} [Field F] {i₁ i₂ : Algebra ℚ F} (x : F)
     (h : letI := i₁; FiniteDimensional ↥(IntermediateField.adjoin ℚ ({x} : Set F)) F) :
@@ -339,8 +293,6 @@ abbrev ΩQ : Type := @KaehlerDifferential ℚ (FF Γ) _ _ (instQ Γ)
 
 abbrev DQ : FF Γ → ΩQ Γ := fun x => @KaehlerDifferential.D ℚ (FF Γ) _ _ (instQ Γ) x
 
-theorem DQ_apply (x : FF Γ) : DQ Γ x = @KaehlerDifferential.D ℚ (FF Γ) _ _ (instQ Γ) x := rfl
-
 end Pinned
 
 section RankOne
@@ -401,10 +353,6 @@ variable {R : Type u} [CommRing R] {F : Type u} [Field F] [Algebra R F]
   (A : Subalgebra R F) (𝔭 : Ideal ↥A) [h𝔭 : 𝔭.IsPrime]
 
 def IsFracAt (x : F) : Prop := ∃ a s : ↥A, s ∉ 𝔭 ∧ x = (a : F) * ((s : F))⁻¹
-
-omit h𝔭 in
-theorem isFracAt_coe (a : ↥A) (h1 : (1 : ↥A) ∉ 𝔭) : IsFracAt A 𝔭 (a : F) :=
-  ⟨a, 1, h1, by simp⟩
 
 theorem transport_frame (M : Submonoid ↥A) (hM : M ≤ 𝔭.primeCompl)
     (C : Type u) [CommRing C] [Algebra ↥A C] [Algebra R C] [IsScalarTower R ↥A C] [IsLocalization M C]

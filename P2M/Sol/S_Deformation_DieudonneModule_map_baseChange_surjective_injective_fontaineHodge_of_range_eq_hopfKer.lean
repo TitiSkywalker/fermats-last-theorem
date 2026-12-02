@@ -430,9 +430,6 @@ noncomputable def ofKer : ↥(hopfKer π) →ₐc[𝓞] ℛ₃ :=
 theorem j_comp_ofKer : j.comp (ofKer π j hj hrange) = hopfKerVal π :=
   BialgHom.ext fun s => j_kerEquiv_symm π j hj hrange s
 
-theorem ofKer_comp_toKer : (ofKer π j hj hrange).comp (toKer π j hj hrange) = BialgHom.id 𝓞 ℛ₃ :=
-  BialgHom.ext fun y => (kerEquiv π j hj hrange).symm_apply_apply y
-
 end KernelIso
 
 section Functoriality

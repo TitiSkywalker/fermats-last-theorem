@@ -36,16 +36,6 @@ theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubri
   rw [this, v.ord_unit_smul_zpow u hπ]
   exact Int.natCast_nonneg n
 
-theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  by_cases hf : f = 0
-  · rw [hf]; exact zero_mem _
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le h
-  rw [hu, hn, zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem π.2 n)
-
 theorem ord_eq_zero_of_mem_of_inv_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring)
     (hfi : f⁻¹ ∈ v.toValuationSubring) : v.ord f = 0 := by
   have h1 := ord_nonneg_of_mem v hf
@@ -137,15 +127,6 @@ theorem two_le_ord_of_mem_sq {w : Place K F} (hw : w.restrict E = v)
   · left; rw [hr0, map_zero]
   right
   exact_mod_cast (Place.le_ord_iff_mem_pow_fiberCenter hw hr0 2).mpr hr
-
-theorem one_le_ord_of_mem {w : Place K F} (hw : w.restrict E = v)
-    {r : Place.integralClosureAt F v} (hr : r ∈ (Place.fiberCenter F v hw).asIdeal) :
-    algebraMap (Place.integralClosureAt F v) F r = 0 ∨
-      1 ≤ w.ord (algebraMap (Place.integralClosureAt F v) F r) := by
-  by_cases hr0 : r = 0
-  · left; rw [hr0, map_zero]
-  right
-  exact_mod_cast (Place.le_ord_iff_mem_pow_fiberCenter hw hr0 1).mpr (by rwa [pow_one])
 
 end Fibre
 

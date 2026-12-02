@@ -17,32 +17,6 @@ namespace P2mIntegralE2
 
 variable {A : Type*} [Ring A]
 
-def conjAlgHom {R : Type*} [CommSemiring R] [Algebra R A] (γ γ' : A) (h : γ * γ' = 1) (h' : γ' * γ = 1) :
-    A →ₐ[R] A where
-  toFun x := γ' * x * γ
-  map_one' := by rw [mul_one, h']
-  map_mul' x y := by
-    calc γ' * (x * y) * γ = γ' * x * (γ * γ') * y * γ := by rw [h]; noncomm_ring
-      _ = γ' * x * γ * (γ' * y * γ) := by noncomm_ring
-  map_zero' := by rw [mul_zero, zero_mul]
-  map_add' x y := by rw [mul_add, add_mul]
-  commutes' r := by
-    rw [Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one, h']
-
-theorem conjAlgHom_apply {R : Type*} [CommSemiring R] [Algebra R A] (γ γ' : A) (h : γ * γ' = 1) (h' : γ' * γ = 1)
-    (x : A) : conjAlgHom (R := R) γ γ' h h' x = γ' * x * γ := rfl
-
-theorem conjAlgHom_injective {R : Type*} [CommSemiring R] [Algebra R A] (γ γ' : A) (h : γ * γ' = 1)
-    (h' : γ' * γ = 1) : Function.Injective (conjAlgHom (R := R) γ γ' h h') := by
-  intro x y hxy
-  rw [conjAlgHom_apply, conjAlgHom_apply] at hxy
-  have := congrArg (fun z => γ * z * γ') hxy
-  calc x = (γ * γ') * x * (γ * γ') := by rw [h, one_mul, mul_one]
-    _ = γ * (γ' * x * γ) * γ' := by noncomm_ring
-    _ = γ * (γ' * y * γ) * γ' := this
-    _ = (γ * γ') * y * (γ * γ') := by noncomm_ring
-    _ = y := by rw [h, one_mul, mul_one]
-
 theorem mul_mul_apply_eq_mulVec (γ' X γ : Matrix (Fin 2) (Fin 2) A) (i l : Fin 2) :
     (γ' * X * γ) i l = (γ'.mulVec (X.mulVec (γ.mulVec (Pi.single l 1)))) i := by
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_single_one]

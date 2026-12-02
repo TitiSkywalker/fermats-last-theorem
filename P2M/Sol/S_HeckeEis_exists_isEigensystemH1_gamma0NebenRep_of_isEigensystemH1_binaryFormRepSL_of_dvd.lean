@@ -729,10 +729,6 @@ def W (j : ℕ) : Submodule κ ↥(BinaryForm κ n) where
     intro c F hF m hm
     simp [hF m hm]
 
-theorem mem_W {j : ℕ} (F : ↥(BinaryForm κ n)) :
-    F ∈ W κ n j ↔ ∀ m : Fin 2 →₀ ℕ, m 0 < j → coeff m (F : MvPolynomial (Fin 2) κ) = 0 :=
-  Iff.rfl
-
 theorem W_zero : W κ n 0 = ⊤ :=
   eq_top_iff.mpr fun _ _ _ hm => absurd hm (Nat.not_lt_zero _)
 
@@ -777,9 +773,6 @@ noncomputable def gr (j : ℕ) : ↥(W κ n j) →ₗ[κ] κ where
   toFun F := coeff (expo n j) ((F : ↥(BinaryForm κ n)) : MvPolynomial (Fin 2) κ)
   map_add' F G := by simp
   map_smul' c F := by simp
-
-theorem gr_apply {j : ℕ} (F : ↥(W κ n j)) :
-    gr κ n j F = coeff (expo n j) ((F : ↥(BinaryForm κ n)) : MvPolynomial (Fin 2) κ) := rfl
 
 theorem mem_ker_gr_iff {j : ℕ} (F : ↥(W κ n j)) :
     gr κ n j F = 0 ↔ (F : ↥(BinaryForm κ n)) ∈ W κ n (j + 1) := by
@@ -860,11 +853,6 @@ variable (p : ℕ) [Fact p.Prime] (κ : Type) [Field κ] [CharP κ p] (N : ℕ) 
 
 noncomputable abbrev ρSym : Representation κ (Gamma0 N) ↥(BinaryForm κ n) :=
   (binaryFormRepSL κ n).comp (Gamma0 N).subtype
-
-omit [Fact p.Prime] [CharP κ p] [NeZero N] in
-theorem ρSym_apply_coe (γ : Gamma0 N) (F : ↥(BinaryForm κ n)) :
-    ((ρSym κ N n γ F : ↥(BinaryForm κ n)) : MvPolynomial (Fin 2) κ) =
-      binarySubst κ ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) F := rfl
 
 include hpN in
 omit [Fact p.Prime] [NeZero N] in
@@ -1017,18 +1005,6 @@ theorem goodCompat_neben (e j : ℕ) :
     rfl
   rw [hdd]
   ring
-
-omit [Fact p.Prime] [NeZero N] in
-theorem goodCompat_neben_id (e : ℕ) :
-    GoodCompat S₀ (gamma0NebenRep p N hpN κ e) (fun _ => (LinearMap.id : κ →ₗ[κ] κ)) := by
-  intro ℓ h u
-  haveI := h.neZero
-  refine LinearMap.ext fun v => ?_
-  simp only [LinearMap.comp_apply, LinearMap.id_apply, gamma0NebenRep_apply]
-  have hdd : gamma0NebenChar p N hpN κ e (heckeConj N ℓ u) = gamma0NebenChar p N hpN κ e (u : Gamma0 N) := by
-    rw [gamma0NebenChar_apply, gamma0NebenChar_apply]
-    rfl
-  rw [hdd]
 
 def Goal (lam : ℕ → κ) : Prop :=
   ∃ (j e : ℕ) (nu : ℕ → κ), j ≤ n ∧ e + 2 * j ≡ n [MOD (p - 1)] ∧

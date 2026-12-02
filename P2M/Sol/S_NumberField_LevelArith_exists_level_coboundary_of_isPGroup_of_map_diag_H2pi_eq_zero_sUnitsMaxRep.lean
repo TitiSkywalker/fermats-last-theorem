@@ -243,10 +243,6 @@ theorem valued_snd_ne_zero (b : (AdeleRing (𝓞 K) K)ˣ) (w : HeightOneSpectrum
   rw [Valuation.ne_zero_iff]
   exact (FiniteAdeleRing.isUnit_iff.1 (Units.map (RingHom.snd (InfiniteAdeleRing K) (FiniteAdeleRing (𝓞 K) K)).toMonoidHom b).isUnit).1 w
 
-theorem valued_snd_eq_exp (b : (AdeleRing (𝓞 K) K)ˣ) (w : HeightOneSpectrum (𝓞 K)) :
-    Valued.v (((b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 w) = WithZero.exp (logv K b w) := by
-  rw [logv, WithZero.exp_log (valued_snd_ne_zero K b w)]
-
 theorem logv_mul (b c : (AdeleRing (𝓞 K) K)ˣ) (w : HeightOneSpectrum (𝓞 K)) : logv K (b * c) w = logv K b w + logv K c w := by
   rw [logv, logv, logv, ← WithZero.log_mul (valued_snd_ne_zero K b w) (valued_snd_ne_zero K c w), ← Valuation.map_mul]
   rfl

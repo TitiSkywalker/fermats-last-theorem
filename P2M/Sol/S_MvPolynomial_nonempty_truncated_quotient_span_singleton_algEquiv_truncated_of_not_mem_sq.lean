@@ -21,9 +21,6 @@ local notation "T" => MvPolynomial (Fin e) k ⧸ (𝔫) ^ (M + 1)
 
 local notation "𝔱" => Ideal.map (Ideal.Quotient.mk ((𝔫) ^ (M + 1))) (𝔫)
 
-theorem mem_ker_constantCoeff_iff (f : MvPolynomial (Fin e) k) : f ∈ (𝔫) ↔ MvPolynomial.constantCoeff f = 0 :=
-  RingHom.mem_ker
-
 theorem X_mem_ker_constantCoeff (j : Fin e) : (MvPolynomial.X j : MvPolynomial (Fin e) k) ∈ (𝔫) := by
   rw [RingHom.mem_ker, MvPolynomial.constantCoeff_X]
 
@@ -43,15 +40,6 @@ theorem ker_constantCoeff_eq_span : (𝔫) = Ideal.span (Set.range (MvPolynomial
   · rw [Ideal.span_le]
     rintro _ ⟨j, rfl⟩
     exact X_mem_ker_constantCoeff k e j
-
-theorem pow_eq_zero_of_mem (x : T) (hx : x ∈ (𝔱)) : x ^ (M + 1) = 0 := by
-  have : x ^ (M + 1) ∈ ((𝔱) ^ (M + 1) : Ideal T) := Ideal.pow_mem_pow hx _
-  rwa [← Ideal.map_pow, Ideal.map_quotient_self, Ideal.mem_bot] at this
-
-theorem apply_mem_maximalIdeal {C : Type*} [CommRing C] [Algebra k C] [IsLocalRing C]
-    (γ : T →ₐ[k] C) (x : T) (hx : x ∈ (𝔱)) : γ x ∈ IsLocalRing.maximalIdeal C := by
-  have hnil : IsNilpotent (γ x) := ⟨M + 1, by rw [← map_pow, pow_eq_zero_of_mem k e M x hx, map_zero]⟩
-  exact nilradical_le_prime (IsLocalRing.maximalIdeal C) (mem_nilradical.mpr hnil)
 
 variable {k e M}
 

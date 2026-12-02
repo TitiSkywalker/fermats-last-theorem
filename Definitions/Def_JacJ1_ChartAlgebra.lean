@@ -150,10 +150,6 @@ def _root_.ValuationSubring.toSubalgebraOfBase (O : ValuationSubring L)
     (hK : ∀ a : K, algebraMap K L a ∈ O) : Subalgebra K L :=
   { O.toSubring with algebraMap_mem' := hK }
 
-theorem _root_.ValuationSubring.mem_toSubalgebraOfBase_iff (O : ValuationSubring L)
-    (hK : ∀ a : K, algebraMap K L a ∈ O) {x : L} : x ∈ O.toSubalgebraOfBase hK ↔ x ∈ O :=
-  Iff.rfl
-
 theorem _root_.ValuationSubring.integers_toSubalgebraOfBase (O : ValuationSubring L)
     (hK : ∀ a : K, algebraMap K L a ∈ O) : O.valuation.Integers (O.toSubalgebraOfBase hK) where
   hom_inj := Subtype.val_injective
@@ -215,13 +211,6 @@ instance centre_isPrime (O : ValuationSubring L) (hK : ∀ a : K, algebraMap K L
     exact lt_irrefl _ hab
 
 def chartPlaces (s : L) : Set (Place K L) := {v | s ∈ v.toValuationSubring}
-
-theorem mem_chartPlaces_iff {s : L} {v : Place K L} :
-    v ∈ chartPlaces K s ↔ s ∈ v.toValuationSubring := Iff.rfl
-
-theorem mem_chartPlaces_or_mem_chartPlaces_inv (v : Place K L) (t : L) :
-    v ∈ chartPlaces K t ∨ v ∈ chartPlaces K t⁻¹ :=
-  v.toValuationSubring.mem_or_inv_mem t
 
 variable [FiniteDimensional K⟮s⟯ L] [CharZero K]
 

@@ -46,24 +46,6 @@ namespace IsFrameOn
 
 variable {s t : Γ(M, ⊤)} {V W : X.Opens}
 
-theorem mono (h : IsFrameOn M s V) (hWV : W ≤ V) : IsFrameOn M s W :=
-  fun V' hV' => h V' (hV'.trans hWV)
-
-theorem bijective (h : IsFrameOn M s V) :
-    Function.Bijective fun g : Γ(X, V) => g • resTop M s V := h V le_rfl
-
-theorem injective (h : IsFrameOn M s V) {g g' : Γ(X, V)}
-    (hg : g • resTop M s V = g' • resTop M s V) : g = g' :=
-  h.bijective.1 hg
-
-theorem isUnit_of_eq_smul (hs : IsFrameOn M s V) (ht : IsFrameOn M t V) (g : Γ(X, V))
-    (hg : resTop M t V = g • resTop M s V) : IsUnit g := by
-  obtain ⟨g', hg'⟩ := ht.bijective.2 (resTop M s V)
-  simp only at hg'
-  rw [hg, ← mul_smul] at hg'
-  have h1 : g' * g = 1 := hs.injective (hg'.trans (one_smul _ _).symm)
-  exact isUnit_iff_exists_inv'.mpr ⟨g', h1⟩
-
 end IsFrameOn
 
 end Frames
@@ -105,10 +87,6 @@ theorem map_app_awayToSection (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (F
     X.presheaf.map (homOfLE hle).op (t.app (Proj.basicOpen 𝒜 (MvPolynomial.X i)) (Proj.awayToSection 𝒜 (MvPolynomial.X i) z))
       = chartRing t i V hle z := by
   rw [← ConcreteCategory.comp_apply, Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_map]; rfl
-
-theorem map_chartRing {W : X.Opens} (h : W ≤ V) (z : Away 𝒜 (MvPolynomial.X i : MvPolynomial (Fin (N + 1)) R)) :
-    X.presheaf.map (homOfLE h).op (chartRing t i V hle z) = chartRing t i W (h.trans hle) z := by
-  rw [chartRing_apply, ← ConcreteCategory.comp_apply, Scheme.Hom.appLE_map t hle (homOfLE h).op]; rfl
 
 include hle in
 
@@ -191,25 +169,6 @@ theorem IsFrameOn.of_eq_unit_smul {s t : Γ(M, ⊤)} {V : X.Opens} (ht : IsFrame
     show b * ↑hg'.unit⁻¹ * X.presheaf.map (homOfLE hV').op g = b
     rw [mul_assoc, hg'.val_inv_mul, mul_one]⟩⟩
 
-theorem isUnit_of_basicOpen_eq {U : X.Opens} (s : Γ(X, U)) (h : X.basicOpen s = U) : IsUnit s := by
-  have h1 := RingedSpace.isUnit_res_basicOpen X.toLocallyRingedSpace.toRingedSpace s
-  let ι1 : op U ⟶ op (X.basicOpen s) := (homOfLE (X.basicOpen_le s)).op
-  let ι2 : op (X.basicOpen s) ⟶ op U := eqToHom (congrArg op h)
-  have hcomp : X.presheaf.map ι1 ≫ X.presheaf.map ι2 = 𝟙 _ := by
-    rw [← X.presheaf.map_comp, show ι1 ≫ ι2 = 𝟙 _ from Subsingleton.elim _ _, X.presheaf.map_id]
-  have hs : s = X.presheaf.map ι2 (X.presheaf.map ι1 s) := by
-    rw [← CommRingCat.comp_apply, hcomp]; rfl
-  rw [hs]
-  exact h1.map _
-
-theorem base_apply_eq_of_fac {Y Z W : Scheme.{u}} {V : X.Opens} {t : X ⟶ Y} {a : (V : Scheme.{u}) ⟶ Z} {b : Z ⟶ W} {c : W ⟶ Y}
-    (hfac : V.ι ≫ t = a ≫ b ≫ c) (x : X) (hx : x ∈ V) :
-    t.base x = c.base (b.base (a.base ⟨x, hx⟩)) := by
-  have := congrArg (fun φ : (V : Scheme.{u}) ⟶ Y => φ.base ⟨x, hx⟩) hfac
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
-  rw [← this]
-  exact (congrArg t.base (Scheme.Opens.ι_apply V ⟨x, hx⟩)).symm
-
 end Aux
 
 section PSideWrap
@@ -223,9 +182,6 @@ abbrev ell (i : Fin (N + 1)) : MvPolynomial (Fin (N + 1)) R := ProjSpace.linSubs
 theorem ell_mem (i : Fin (N + 1)) : ell U i ∈ 𝒜 1 := (ProjSpace.linSubst R N U).2 (ProjSpace.X_mem_one R N i)
 
 theorem ell_mem' (i : Fin (N + 1)) : ell U i ∈ 𝒜 (1 • 1) := by simpa using ell_mem U i
-
-theorem X_mul_ell_mem (k i : Fin (N + 1)) : MvPolynomial.X k * ell U i ∈ 𝒜 2 :=
-  SetLike.mul_mem_graded (ProjSpace.X_mem_one R N k) (ell_mem U i)
 
 def ellOver (i k : Fin (N + 1)) : Away 𝒜 (MvPolynomial.X k) :=
   Away.mk 𝒜 (ProjSpace.X_mem_one R N k) 1 (ell U i) (ell_mem' U i)
@@ -245,15 +201,6 @@ def ellRatio (i j : Fin (N + 1)) : Away 𝒜 (ell U i) :=
 
 theorem ellRatio_eq (i j : Fin (N + 1)) : ellRatio U i j = Away.mk 𝒜 (ell_mem U i) 1 (ell U j) (ell_mem' U j) := by
   rw [ellRatio, ProjSpace.ratio, Away.map_mk]
-
-theorem isUnit_awayMap_ellOver (i k : Fin (N + 1)) :
-    IsUnit (awayMap 𝒜 (ell_mem U i) (rfl : MvPolynomial.X k * ell U i = MvPolynomial.X k * ell U i) (ellOver U i k)) := by
-  refine IsUnit.of_mul_eq_one (Away.mk 𝒜 (X_mul_ell_mem U k i) 1 (MvPolynomial.X k * MvPolynomial.X k)
-    (SetLike.mul_mem_graded (ProjSpace.X_mem_one R N k) (ProjSpace.X_mem_one R N k))) ?_
-  apply HomogeneousLocalization.val_injective
-  rw [ellOver, awayMap_mk, HomogeneousLocalization.val_mul, Away.val_mk, Away.val_mk, HomogeneousLocalization.val_one,
-    Localization.mk_mul, ← Localization.mk_one, Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-  exact ⟨1, by push_cast; ring⟩
 
 theorem awayMap_ellRatio_mul (i j k : Fin (N + 1)) :
     awayMap 𝒜 (ProjSpace.X_mem_one R N k) (mul_comm (MvPolynomial.X k) (ell U i)) (ellRatio U i j) *
@@ -419,10 +366,6 @@ theorem key_identity (i j k : Fin (N + 1)) (W : X.Opens)
     rw [chartRing_apply]
     exact h.symm
   rw [e1, e2, e2, ← map_mul, ← map_mul, awayMap_ellRatio_mul]
-
-theorem preimage_comp_linMap (i : Fin (N + 1)) :
-    (𝔓.toProj ≫ ProjSpace.linMap R N U hU) ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X i) =
-      𝔓.toProj ⁻¹ᵁ Proj.basicOpen 𝒜 (ell U i) := rfl
 
 theorem app_ratio_smul_σ' (i j : Fin (N + 1)) :
     ((𝔓.toProj ≫ ProjSpace.linMap R N U hU).app (Proj.basicOpen 𝒜 (MvPolynomial.X i))

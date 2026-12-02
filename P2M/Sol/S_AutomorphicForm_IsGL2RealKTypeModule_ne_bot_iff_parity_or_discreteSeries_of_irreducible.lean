@@ -39,9 +39,6 @@ theorem refl_ne_zero {x : M} (hx : x ≠ 0) : ε x ≠ 0 := fun h => by
   apply refl_injective hM
   rw [h, map_zero]
 
-theorem refl_eq_zero_iff {x : M} : ε x = 0 ↔ x = 0 :=
-  ⟨fun h => by_contra fun hx => refl_ne_zero hM hx h, fun h => by rw [h, map_zero]⟩
-
 theorem lower_raise_of_mem {n : ℤ} {x : M} (hx : x ∈ wt n) :
     L (E x) = E (L x) - (n : ℂ) • x := by
   have h := hM.raise_lower_sub n x hx
@@ -78,12 +75,6 @@ theorem pow_lower_mem {n : ℤ} {x : M} (hx : x ∈ wt n) (b : ℕ) :
     refine mem_wt_of_eq ?_ this
     push_cast
     ring
-
-theorem refl_pow_raise (x : M) (a : ℕ) : ε ((E ^ a) x) = (L ^ a) (ε x) := by
-  induction a with
-  | zero => simp
-  | succ a ih =>
-    rw [pow_succ', Module.End.mul_apply, refl_raise hM, ih, pow_succ', Module.End.mul_apply]
 
 theorem refl_pow_lower (x : M) (b : ℕ) : ε ((L ^ b) x) = (E ^ b) (ε x) := by
   induction b with

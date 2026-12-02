@@ -20,12 +20,6 @@ theorem finsum_cond_eq_sum_filter {α M : Type*} [AddCommMonoid M] (P : α → P
   · rintro ⟨hP, hf⟩; exact ⟨⟨hF a hP hf, hP⟩, hf⟩
   · rintro ⟨⟨-, hP⟩, hf⟩; exact ⟨hP, hf⟩
 
-theorem toNat_sum_of_nonneg {ι : Type*} (s : Finset ι) (g : ι → ℤ) (hg : ∀ i ∈ s, 0 ≤ g i) :
-    (∑ i ∈ s, g i).toNat = ∑ i ∈ s, (g i).toNat := by
-  apply Int.ofNat.inj
-  rw [Int.ofNat_eq_natCast, Int.ofNat_eq_natCast, Int.toNat_of_nonneg (Finset.sum_nonneg hg), Nat.cast_sum]
-  exact Finset.sum_congr rfl fun i hi => (Int.toNat_of_nonneg (hg i hi)).symm
-
 end FltWs21.DepthSum
 
 open FltWs21.DepthSum in

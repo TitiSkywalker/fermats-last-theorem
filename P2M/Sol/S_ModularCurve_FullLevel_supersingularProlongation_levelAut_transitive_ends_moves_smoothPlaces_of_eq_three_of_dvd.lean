@@ -56,8 +56,6 @@ def gen (ζ : ↥C) : drinfeldFunctionField q k ≃ₐ[k] drinfeldFunctionField 
 def G : Subgroup (drinfeldFunctionField q k ≃ₐ[k] drinfeldFunctionField q k) :=
   Subgroup.closure (Set.range (gen q k C))
 
-theorem quotField_eq : quotField q k C = IntermediateField.fixedField (G q k C) := rfl
-
 theorem gen_one : gen q k C 1 = 1 := by
   have : (⟨(1, (((1 : ↥C) : rootsOfUnity (q + 1) (GaloisField q 2)) : (GaloisField q 2)ˣ)),
       one_mem_hSubgroup_of_mem q _⟩ : ↥(hSubgroup q)) = 1 := rfl

@@ -130,58 +130,6 @@ private theorem cast_point_eq_zero_iff {k₀ : Type*} [Field k₀] [DecidableEq 
 private theorem cast_point_zero {k₀ : Type*} [Field k₀] [DecidableEq k₀] {W₁ W₂ : WeierstrassCurve k₀} (e : W₁ = W₂) :
     e ▸ (0 : W₁.toAffine.Point) = (0 : W₂.toAffine.Point) := by subst e; rfl
 
-theorem mem_ssJSet_of_map_mem {q : ℕ} {k₀ k : Type*} [Field k₀] [Field k] [DecidableEq k₀] [DecidableEq k]
-    (θ : k₀ →+* k) (a : k₀) (h : θ a ∈ ssJSet q k) : a ∈ ssJSet q k₀ := by
-  rw [mem_ssJSet_iff] at h ⊢
-  intro W _ hW P hP
-  letI : Algebra k₀ k := θ.toAlgebra
-  have e : W = W.baseChange k₀ := by
-    rw [WeierstrassCurve.baseChange, Algebra.algebraMap_self, WeierstrassCurve.map_id]
-  let P' : (W.baseChange k₀).toAffine.Point := e ▸ P
-  have hP' : q • P' = 0 := by
-    change q • (e ▸ P) = 0
-    rw [← cast_point_nsmul e P q, hP]; exact cast_point_zero e
-  let f : k₀ →ₐ[k₀] k := Algebra.ofId k₀ k
-  haveI : (W.baseChange k).IsElliptic := by dsimp only [WeierstrassCurve.baseChange]; infer_instance
-  let Pk : (W.baseChange k).toAffine.Point := WeierstrassCurve.Affine.Point.map f P'
-  have hPk : q • Pk = 0 := by
-    change q • (WeierstrassCurve.Affine.Point.map f P') = 0
-    rw [← map_nsmul, hP', map_zero]
-  have hj : (W.baseChange k).j = θ a := by
-    simp only [WeierstrassCurve.baseChange]
-    rw [WeierstrassCurve.map_j, hW]; rfl
-  have hzero : Pk = 0 := h (W.baseChange k) hj Pk hPk
-  have hP'0 : P' = 0 := WeierstrassCurve.Affine.Point.map_injective f (by rw [map_zero]; exact hzero)
-  exact (cast_point_eq_zero_iff e P).mp hP'0
-
-theorem mem_ssJSet_of_ringHom_of_mem_ssJSet {q : ℕ} [Fact q.Prime]
-    {κ Ω₀ Ω : Type*} [CommRing κ] [IsDomain κ] [Field Ω₀] [Field Ω] [CharP Ω₀ q] [CharP Ω q]
-    [IsAlgClosed Ω₀] [IsAlgClosed Ω] [DecidableEq Ω₀] [DecidableEq Ω]
-    (ψ : κ →+* Ω₀) (χ : κ →+* Ω) (hψ : Function.Injective ψ) (hχ : Function.Injective χ)
-    (a : κ) (h : ψ a ∈ ssJSet q Ω₀) : χ a ∈ ssJSet q Ω := by
-  classical
-  haveI : CharP κ q := ψ.charP hψ q
-  let F := FractionRing κ
-  let k₁ := AlgebraicClosure F
-  let ψF : F →+* Ω₀ := IsFractionRing.lift hψ
-  let χF : F →+* Ω := IsFractionRing.lift hχ
-  letI algψ : Algebra F Ω₀ := ψF.toAlgebra
-  letI algχ : Algebra F Ω := χF.toAlgebra
-  let e₀ : k₁ →ₐ[F] Ω₀ := IsAlgClosed.lift
-  let e : k₁ →ₐ[F] Ω := IsAlgClosed.lift
-  let a₁ : k₁ := algebraMap F k₁ (algebraMap κ F a)
-  have h₀ : e₀ a₁ = ψ a := by
-    change e₀ (algebraMap F k₁ (algebraMap κ F a)) = ψ a
-    rw [e₀.commutes]
-    exact IsFractionRing.lift_algebraMap hψ a
-  have h₁ : e a₁ = χ a := by
-    change e (algebraMap F k₁ (algebraMap κ F a)) = χ a
-    rw [e.commutes]
-    exact IsFractionRing.lift_algebraMap hχ a
-  have hk₁ : a₁ ∈ ssJSet q k₁ := mem_ssJSet_of_map_mem e₀.toRingHom a₁ (by rw [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, h₀]; exact h)
-  have := ModularCurve.mem_ssJSet_map_of_isAlgClosed e.toRingHom a₁ hk₁
-  rwa [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, h₁] at this
-
 end SSTransfer
 
 theorem mem_nonunits_iff_mem_and {K : Type*} [Field K] (W : ValuationSubring K) (x : K) :
@@ -227,23 +175,6 @@ theorem under_mem_minimalPrimes_of_mem_minimalPrimes
   have heq : 𝔭₀ = 𝔭 := le_antisymm h𝔭₀le (h𝔭.2 ⟨h𝔭₀prime, hr𝔭₀⟩ h𝔭₀le)
   have : 𝔭.under R = 𝔮₀ := by rw [← heq]; exact h𝔭₀over.over.symm
   rw [this]; exact h𝔮₀
-
-theorem le_of_mem_minimalPrimes_of_bottom
-    {R A₂ B : Type*} [CommRing R] [CommRing A₂] [CommRing B] [Algebra R A₂] [Algebra R B] [Algebra A₂ B] [IsScalarTower R A₂ B]
-    [Algebra.HasGoingDown A₂ B]
-    (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [SMulCommClass G A₂ B] [Algebra.IsInvariant A₂ B G]
-    (ϖ : R) (y : Ideal B) [y.IsPrime]
-    (hstab : ∀ 𝔭 ∈ (Ideal.span {algebraMap R B ϖ}).minimalPrimes, ∀ g : G, g • 𝔭 = 𝔭)
-    (hbottom : ∀ 𝔮 ∈ (Ideal.span {algebraMap R A₂ ϖ}).minimalPrimes, 𝔮 ≤ y.under A₂) :
-    ∀ 𝔭 ∈ (Ideal.span {algebraMap R B ϖ}).minimalPrimes, 𝔭 ≤ y := by
-  intro 𝔭 h𝔭
-  haveI : 𝔭.IsPrime := h𝔭.1.1
-  have h𝔭' : 𝔭 ∈ (Ideal.span {algebraMap A₂ B (algebraMap R A₂ ϖ)}).minimalPrimes := by
-    rwa [← IsScalarTower.algebraMap_apply]
-  have hunder := under_mem_minimalPrimes_of_mem_minimalPrimes (algebraMap R A₂ ϖ) 𝔭 h𝔭'
-  haveI : (y.under A₂).IsPrime := Ideal.IsPrime.under A₂ y
-  exact (Ideal.le_of_liesOver_of_forall_smul_eq_of_isInvariant G 𝔭 𝔭 (hstab 𝔭 h𝔭) (hstab 𝔭 h𝔭)
-    (y.under A₂) (hbottom _ hunder) (hbottom _ hunder) y rfl).1
 
 theorem hasGoingDown_floor
     (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] (L : Type) [Field L] [Algebra A L]
@@ -297,55 +228,6 @@ theorem smul_eq_of_mem_minimalPrimes_of_comap_eq
   rcases hi 𝔭 h𝔭 with h𝔭W | h𝔭W
   · exact key W₀ hfixW.1 h𝔭W
   · exact key W₁ hfixW.2 h𝔭W
-
-theorem sstoken_under {p : ℕ} [Fact p.Prime] {A₂ B : Type} [CommRing A₂] [CommRing B] [Algebra A₂ B]
-    (j₂ : A₂) (j : B) (hj : algebraMap A₂ B j₂ = j)
-    (y : Ideal B) [y.IsPrime] (hpy : ((p : ℕ) : B) ∈ y)
-    (hss : ∀ (Ω : Type) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] [DecidableEq Ω] (φ : B →+* Ω),
-      RingHom.ker φ = y → φ j ∈ ModularCurve.ssJSet p Ω) :
-    ∀ (Ω : Type) [Field Ω] [CharP Ω p] [IsAlgClosed Ω] [DecidableEq Ω] (φ₂ : A₂ →+* Ω),
-      RingHom.ker φ₂ = y.under A₂ → φ₂ j₂ ∈ ModularCurve.ssJSet p Ω := by
-  classical
-  intro Ω _ _ _ _ φ₂ hφ₂
-
-  haveI : IsDomain (B ⧸ y) := Ideal.Quotient.isDomain y
-  let Ω₀ : Type := AlgebraicClosure (FractionRing (B ⧸ y))
-  let ψ₀ : B →+* Ω₀ :=
-    (algebraMap (FractionRing (B ⧸ y)) Ω₀).comp ((algebraMap (B ⧸ y) (FractionRing (B ⧸ y))).comp (Ideal.Quotient.mk y))
-  have hψ₀inj : Function.Injective ((algebraMap (FractionRing (B ⧸ y)) Ω₀).comp (algebraMap (B ⧸ y) (FractionRing (B ⧸ y)))) :=
-    (algebraMap (FractionRing (B ⧸ y)) Ω₀).injective.comp (IsFractionRing.injective _ _)
-  have hker₀ : RingHom.ker ψ₀ = y := by
-    ext b
-    rw [RingHom.mem_ker]
-    change ((algebraMap (FractionRing (B ⧸ y)) Ω₀).comp (algebraMap (B ⧸ y) (FractionRing (B ⧸ y)))) (Ideal.Quotient.mk y b) = 0 ↔ _
-    rw [map_eq_zero_iff _ hψ₀inj, Ideal.Quotient.eq_zero_iff_mem]
-  haveI : CharP Ω₀ p := by
-    have h0 : ((p : ℕ) : Ω₀) = 0 := by
-      rw [← map_natCast ψ₀, ← RingHom.mem_ker, hker₀]; exact hpy
-    exact (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr h0
-  have h₀ : ψ₀ j ∈ ModularCurve.ssJSet p Ω₀ := hss Ω₀ ψ₀ hker₀
-  haveI : IsDomain (A₂ ⧸ y.under A₂) := Ideal.Quotient.isDomain _
-  have hkerψ : RingHom.ker (ψ₀.comp (algebraMap A₂ B)) = y.under A₂ := by
-    rw [← RingHom.comap_ker, hker₀]
-  let ψ : (A₂ ⧸ y.under A₂) →+* Ω₀ :=
-    Ideal.Quotient.lift _ (ψ₀.comp (algebraMap A₂ B)) (fun a ha => by rwa [← hkerψ] at ha)
-  have hψinj : Function.Injective ψ := by
-    rw [injective_iff_map_eq_zero]
-    intro a ha
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-    rw [Ideal.Quotient.lift_mk] at ha
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr (hkerψ ▸ (RingHom.mem_ker).mpr ha)
-  let χ : (A₂ ⧸ y.under A₂) →+* Ω := Ideal.Quotient.lift _ φ₂ (fun a ha => by rwa [← hφ₂] at ha)
-  have hχinj : Function.Injective χ := by
-    rw [injective_iff_map_eq_zero]
-    intro a ha
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective a
-    rw [Ideal.Quotient.lift_mk] at ha
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr (hφ₂ ▸ (RingHom.mem_ker).mpr ha)
-  have key := mem_ssJSet_of_ringHom_of_mem_ssJSet ψ χ hψinj hχinj (Ideal.Quotient.mk _ j₂) (by
-    change (ψ₀.comp (algebraMap A₂ B)) j₂ ∈ _
-    rw [RingHom.comp_apply, hj]; exact h₀)
-  first | simpa using key | exact key
 
 end SSCrossRingK11
 

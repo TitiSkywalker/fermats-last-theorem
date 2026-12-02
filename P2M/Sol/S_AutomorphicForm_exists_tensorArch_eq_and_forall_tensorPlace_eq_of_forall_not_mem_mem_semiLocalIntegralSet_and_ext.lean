@@ -66,18 +66,6 @@ theorem glFin_archEmbed (g : GL (Fin 2) (InfiniteAdeleRing K)) :
   rw [AdelicLevel.glFin_apply, coe_archEmbed, Units.val_one]
   rfl
 
-def splice2 (a : GL (Fin 2) (InfiniteAdeleRing K)) (h : GL (Fin 2) (FiniteAdeleRing R K)) :
-    GL (Fin 2) (AdeleRing R K) :=
-  archEmbed R K a * finEmbed R K h
-
-theorem glArch_splice2 (a : GL (Fin 2) (InfiniteAdeleRing K)) (h : GL (Fin 2) (FiniteAdeleRing R K)) :
-    AdelicLevel.glArch R K (splice2 R K a h) = a := by
-  rw [splice2, map_mul, glArch_archEmbed, glArch_finEmbed, mul_one]
-
-theorem glFin_splice2 (a : GL (Fin 2) (InfiniteAdeleRing K)) (h : GL (Fin 2) (FiniteAdeleRing R K)) :
-    AdelicLevel.glFin R K (splice2 R K a h) = h := by
-  rw [splice2, map_mul, glFin_archEmbed, glFin_finEmbed, one_mul]
-
 end Arch
 
 section Assemble

@@ -37,8 +37,6 @@ def S (x : WithTop K) : Set K := {b | (b : WithTop K) < x}
 
 variable {T K}
 
-theorem mem_S {x : WithTop K} {b : K} : b ∈ S x ↔ (b : WithTop K) < x := Iff.rfl
-
 theorem S_mono {y x : WithTop K} (h : y ≤ x) : S y ⊆ S x := fun _ hb => lt_of_lt_of_le hb h
 
 def incl {y x : WithTop K} (h : y ≤ x) : S y → S x := Set.inclusion (S_mono h)
@@ -82,16 +80,10 @@ theorem ρ_refl (x : WithTop K) : ρ T (le_refl x) = AlgHom.id T (P T x) := by
   simp only [ρ_X, AlgHom.id_apply]
   rfl
 
-theorem ρ_injective {y x : WithTop K} (h : y ≤ x) : Function.Injective (ρ T h) :=
-  MvPolynomial.rename_injective _ (incl_injective h)
-
 theorem ψ0_comp_ρ {y x : WithTop K} (h : y ≤ x) : (ψ0 T x).comp (ρ T h) = ψ0 T y := by
   apply MvPolynomial.algHom_ext
   intro c
   simp
-
-theorem ψ0_ρ {y x : WithTop K} (h : y ≤ x) (p : P T y) : ψ0 T x (ρ T h p) = ψ0 T y p := by
-  rw [← AlgHom.comp_apply, ψ0_comp_ρ]
 
 theorem comap_map_ρ {y x : WithTop K} (h : y ≤ x) (I : Ideal (P T y)) :
     (I.map (ρ T h)).comap (ρ T h) = I := by
@@ -167,12 +159,6 @@ theorem G_monic (a : K) : (G (T := T) a).Monic := (exists_G (T := T) a).choose_s
 theorem G_map (a : K) :
     (G (T := T) a).map (ψ0 T (a : WithTop K) : P T (a : WithTop K) →+* K) = (F a).map (algebraMap (E T (a : WithTop K)) K) :=
   (exists_G (T := T) a).choose_spec.2
-
-theorem natDegree_G_pos (a : K) : 0 < (G (T := T) a).natDegree := by
-  have h1 : (G (T := T) a).natDegree = ((G (T := T) a).map (ψ0 T (a : WithTop K) : P T (a : WithTop K) →+* K)).natDegree :=
-    ((G_monic a).natDegree_map _).symm
-  rw [h1, G_map, (F_monic a).natDegree_map]
-  exact minpoly.natDegree_pos (isIntegral_E a)
 
 variable (T) in
 
@@ -272,21 +258,7 @@ theorem φ_refl (x : WithTop K) : φ T (le_refl x) = AlgHom.id T (B T x) := by
 theorem φ_refl_apply (x : WithTop K) (h : x ≤ x) (b : B T x) : φ T h b = b := by
   rw [show φ T h = φ T (le_refl x) from rfl, φ_refl, AlgHom.id_apply]
 
-theorem ψ_comp_φ {y x : WithTop K} (h : y ≤ x) : (ψ T x).comp (φ T h) = ψ T y := by
-  refine Ideal.Quotient.algHom_ext T ?_
-  apply MvPolynomial.algHom_ext
-  intro c
-  change ψ T x (φ T h (mk T y (MvPolynomial.X c))) = ψ T y (mk T y (MvPolynomial.X c))
-  rw [φ_mk, ψ_mk, ψ_mk, ψ0_ρ]
-
-theorem ψ_φ {y x : WithTop K} (h : y ≤ x) (b : B T y) : ψ T x (φ T h b) = ψ T y b := by
-  rw [← AlgHom.comp_apply, ψ_comp_φ]
-
 theorem algebraMap_B (x : WithTop K) (t : T) : algebraMap T (B T x) t = mk T x (MvPolynomial.C t) := rfl
-
-theorem φ_comp_algebraMap {y x : WithTop K} (h : y ≤ x) :
-    (φ T h).toRingHom.comp (algebraMap T (B T y)) = algebraMap T (B T x) :=
-  (φ T h).comp_algebraMap
 
 theorem ψ_algebraMap (x : WithTop K) (t : T) : ψ T x (algebraMap T (B T x) t) = algebraMap T K t :=
   (ψ T x).commutes t
@@ -347,28 +319,15 @@ theorem φr_refl (x : WithTop K) (h : x ≤ x) : (φ T h : B T x →+* B T x) = 
   rw [show φ T h = φ T (le_refl x) from rfl, φ_refl]
   rfl
 
-theorem ψr_comp_φr {y x : WithTop K} (h : y ≤ x) :
-    (ψ T x : B T x →+* K).comp (φ T h : B T y →+* B T x) = (ψ T y : B T y →+* K) := by
-  rw [← AlgHom.comp_toRingHom, ψ_comp_φ]
-
 theorem φr_comp_algebraMap {y x : WithTop K} (h : y ≤ x) :
     (φ T h : B T y →+* B T x).comp (algebraMap T (B T y)) = algebraMap T (B T x) :=
   (φ T h).comp_algebraMap
-
-theorem map_φ_ker_le {y x : WithTop K} (h : y ≤ x) :
-    Ideal.map (φ T h : B T y →+* B T x) (RingHom.ker (ψ T y : B T y →+* K)) ≤
-      RingHom.ker (ψ T x : B T x →+* K) := by
-  rw [Ideal.map_le_iff_le_comap, RingHom.comap_ker, ψr_comp_φr]
 
 theorem comap_algebraMap_ker (x : WithTop K) :
     (RingHom.ker (ψ T x : B T x →+* K)).comap (algebraMap T (B T x)) = maximalIdeal T := by
   ext t
   rw [Ideal.mem_comap, RingHom.mem_ker, AlgHom.coe_toRingHom, ψ_algebraMap, algebraMap_TK_apply,
     map_eq_zero_iff _ (algebraMap (ResidueField T) K).injective, IsLocalRing.residue_eq_zero_iff]
-
-theorem map_algebraMap_maximalIdeal_le (x : WithTop K) :
-    Ideal.map (algebraMap T (B T x)) (maximalIdeal T) ≤ RingHom.ker (ψ T x : B T x →+* K) := by
-  rw [Ideal.map_le_iff_le_comap, comap_algebraMap_ker]
 
 variable (T) in
 
@@ -424,8 +383,6 @@ theorem good_bot (x : WithTop K) (hx : ∀ y, ¬ y < x) : Good T x := by
   · intro y h
     obtain rfl : y = x := h.eq_of_not_lt (hx y)
     exact (refl_clauses y h).2.2
-
-theorem mkr_eq (x : WithTop K) : (mk T x : P T x →+* B T x) = Ideal.Quotient.mk (𝔔 T x) := rfl
 
 theorem φr_comp_mkr {y x : WithTop K} (h : y ≤ x) :
     (φ T h : B T y →+* B T x).comp (mk T y : P T y →+* B T y) = (mk T x : P T x →+* B T x).comp (ρ T h) :=
@@ -590,8 +547,6 @@ theorem θ₂_comp_θ₁ {x : WithTop K} (a : K) (hax : (a : WithTop K) ⋖ x) :
 
 noncomputable def θ {x : WithTop K} (a : K) (hax : (a : WithTop K) ⋖ x) : AdjoinRoot (Ghat (T := T) a) ≃ₐ[T] B T x :=
   AlgEquiv.ofAlgHom (θ₁ a hax) (θ₂ a hax) (θ₁_comp_θ₂ a hax) (θ₂_comp_θ₁ a hax)
-
-theorem θ_apply {x : WithTop K} (a : K) (hax : (a : WithTop K) ⋖ x) (z : AdjoinRoot (Ghat (T := T) a)) : θ a hax z = θ₁ a hax z := rfl
 
 theorem φr_eq_comp {x : WithTop K} (a : K) (hax : (a : WithTop K) ⋖ x) :
     (φ T hax.le : B T (a : WithTop K) →+* B T x) =

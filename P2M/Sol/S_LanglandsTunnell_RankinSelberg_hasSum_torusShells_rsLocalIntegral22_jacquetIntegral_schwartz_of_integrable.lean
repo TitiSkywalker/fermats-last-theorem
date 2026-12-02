@@ -88,9 +88,6 @@ theorem varpi_le_one : Valued.v (ϖ : F) ≤ 1 := by
 def varpiO (hϖ : Valued.v (ϖ : F) = WithZero.exp (-1 : ℤ)) : p.adicCompletionIntegers ℚ :=
   ⟨(ϖ : F), (Valuation.mem_valuationSubring_iff _ _).mpr (varpi_le_one p ϖ hϖ)⟩
 
-theorem algebraMap_varpiO :
-    algebraMap (p.adicCompletionIntegers ℚ) F (varpiO p ϖ hϖ) = (ϖ : F) := rfl
-
 theorem unipotentGL2_eq_upperUnipotent2 (x : F) : (unipotentGL2 x : G₂) = upperUnipotent2 p x :=
   Units.ext (by simp [unipotentGL2_coe, upperUnipotent2_coe])
 
@@ -102,12 +99,6 @@ theorem exists_eq_upperUnipotent2_of_mem_range {x : G₂}
     ∃ t : F, x = upperUnipotent2 p t := by
   obtain ⟨m, rfl⟩ := hx
   exact ⟨Multiplicative.toAdd m, unipotentGL2_eq_upperUnipotent2 p _⟩
-
-theorem coe_range_eq (x : ↥(unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion ℚ p)).range) :
-    ((x : G₂) : Matrix (Fin 2) (Fin 2) F) = !![1, ((x : G₂) : Matrix (Fin 2) (Fin 2) F) 0 1; 0, 1] := by
-  obtain ⟨t, ht⟩ := exists_eq_upperUnipotent2_of_mem_range p x.2
-  rw [ht, upperUnipotent2_coe]
-  simp
 
 theorem coe_scalar (z : Fˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) z : G₂) : Matrix (Fin 2) (Fin 2) F) = (z : F) • (1 : Matrix (Fin 2) (Fin 2) F) := by

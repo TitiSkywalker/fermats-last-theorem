@@ -38,10 +38,6 @@ def diagEmb (p : Rˣ × Rˣ) : GL (Fin 2) R := diagUnits2 p.1 p.2
 theorem coe_diagEmb (p : Rˣ × Rˣ) :
     ((diagEmb R p : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = !![(p.1 : R), 0; 0, (p.2 : R)] := rfl
 
-theorem coe_inv_diagEmb (p : Rˣ × Rˣ) :
-    (((diagEmb R p)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
-      !![((p.1⁻¹ : Rˣ) : R), 0; 0, ((p.2⁻¹ : Rˣ) : R)] := rfl
-
 theorem continuous_diagEmb : Continuous (diagEmb R) := by
   rw [Units.continuous_iff]
   refine ⟨continuous_matrix fun i j => ?_, continuous_matrix fun i j => ?_⟩

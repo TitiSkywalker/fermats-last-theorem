@@ -763,14 +763,6 @@ theorem expand_pSeries [CharP R p] (i : Fin d) :
   exact MvFormalGroup.coeff_eq_zero_of_linearPart_eq_zero_of_subst_eq_charP p Φ Φ
     (Φ.nthSeries p) (MvFormalGroup.constantCoeff_nthSeries Φ p) hlin hF i m hm
 
-omit [Φ.IsComm] in
-theorem constantCoeff_pSeries (i : Fin d) : (pSeries p Φ i).constantCoeff = 0 :=
-  constantCoeff_contract _ (MvFormalGroup.constantCoeff_nthSeries Φ p i)
-
-omit [Φ.IsComm] in
-theorem hasSubst_pSeries : HasSubst (pSeries p Φ) :=
-  hasSubst_of_constantCoeff_zero (constantCoeff_pSeries Φ)
-
 end MulP
 
 namespace CartierModule

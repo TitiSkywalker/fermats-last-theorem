@@ -316,14 +316,6 @@ theorem exists_transcendental_finiteDimensional_roof (L : Type*) [Field L] [Alge
   ModularCurve.JOneES.exists_transcendental_finiteDimensional_laurentBaseChange L
     (CohCarrier.GammaH M HM ⊓ Gamma0 (M * q)) (T_mem_GammaH_inf_Gamma0 M q HM)
 
-theorem isIntegral_roofMap (L : Type*) [Field L] [Algebra ℚ L] {M M' q : ℕ} [NeZero M] [NeZero M']
-    [NeZero q] {HM : Subgroup (ZMod M)ˣ} {HM' : Subgroup (ZMod M')ˣ}
-    (φ : R L q M HM →ₐ[L] R L q M' HM') : φ.toRingHom.IsIntegral := by
-  obtain ⟨x₀, hx₀, -⟩ := exists_transcendental_finiteDimensional_roof L M q HM
-  obtain ⟨x₁, hx₁, hfin⟩ := exists_transcendental_finiteDimensional_roof L M' q HM'
-  haveI := hfin
-  exact RoofGeneric.isIntegral_of_finiteAlong φ (RoofGeneric.finiteAlong_of_transcendental φ hx₀ hx₁)
-
 end RoofIntegral
 
 end XHDegHecke

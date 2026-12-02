@@ -25,58 +25,6 @@ namespace BCPlace
 
 variable {X Y : Scheme.{u}} {K L : Type u} [Field K] [Field L] [Algebra K L]
 
-theorem pullbackMap_fst
-    (x : X ⟶ Spec (CommRingCat.of K)) (y : Y ⟶ Spec (CommRingCat.of K)) (π₀ : Y ⟶ X)
-    (h1 : y ≫ 𝟙 _ = π₀ ≫ x)
-    (h2 : Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ 𝟙 _ =
-      𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap K L))) :
-    pullback.map y (Spec.map (CommRingCat.ofHom (algebraMap K L))) x
-        (Spec.map (CommRingCat.ofHom (algebraMap K L))) π₀ (𝟙 _) (𝟙 _) h1 h2 ≫
-      pullback.fst x (Spec.map (CommRingCat.ofHom (algebraMap K L))) =
-    pullback.fst y (Spec.map (CommRingCat.ofHom (algebraMap K L))) ≫ π₀ :=
-  pullback.lift_fst _ _ _
-
-theorem pullbackMap_snd
-    (x : X ⟶ Spec (CommRingCat.of K)) (y : Y ⟶ Spec (CommRingCat.of K)) (π₀ : Y ⟶ X)
-    (h1 : y ≫ 𝟙 _ = π₀ ≫ x)
-    (h2 : Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ 𝟙 _ =
-      𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap K L))) :
-    pullback.map y (Spec.map (CommRingCat.ofHom (algebraMap K L))) x
-        (Spec.map (CommRingCat.ofHom (algebraMap K L))) π₀ (𝟙 _) (𝟙 _) h1 h2 ≫
-      pullback.snd x (Spec.map (CommRingCat.ofHom (algebraMap K L))) =
-    pullback.snd y (Spec.map (CommRingCat.ofHom (algebraMap K L))) :=
-  (pullback.lift_snd _ _ _).trans (Category.comp_id _)
-
-theorem flat_pullbackMap_of_flat
-    (x : X ⟶ Spec (CommRingCat.of K)) (y : Y ⟶ Spec (CommRingCat.of K)) (π₀ : Y ⟶ X)
-    (hπ₀ : π₀ ≫ x = y) [Flat π₀]
-    (h1 : y ≫ 𝟙 _ = π₀ ≫ x)
-    (h2 : Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ 𝟙 _ =
-      𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap K L))) :
-    Flat (pullback.map y (Spec.map (CommRingCat.ofHom (algebraMap K L))) x
-        (Spec.map (CommRingCat.ofHom (algebraMap K L))) π₀ (𝟙 _) (𝟙 _) h1 h2) := by
-  have hflat : (@Flat : MorphismProperty Scheme) π₀ := ‹Flat π₀›
-  have hid : (@Flat : MorphismProperty Scheme) (𝟙 (Spec (CommRingCat.of L))) := inferInstance
-  exact MorphismProperty.pullbackMap (P := @Flat) hflat hid hπ₀.symm (Category.id_comp _).symm
-
-theorem comp_toBase_eq {C₀ C₀' Cη Cη' : Scheme.{u}}
-    (t₀ : C₀ ⟶ Spec (CommRingCat.of K)) (t₀' : C₀' ⟶ Spec (CommRingCat.of K))
-    (π₀ : C₀' ⟶ C₀)
-    (tη : Cη ⟶ Spec (CommRingCat.of L))
-    (eη : Cη ⟶ pullback t₀ (Spec.map (CommRingCat.ofHom (algebraMap K L)))) [IsIso eη]
-    (heη : eη ≫ pullback.snd _ _ = tη)
-    (tη' : Cη' ⟶ Spec (CommRingCat.of L))
-    (eη' : Cη' ⟶ pullback t₀' (Spec.map (CommRingCat.ofHom (algebraMap K L))))
-    (heη' : eη' ≫ pullback.snd _ _ = tη')
-    (h1 : t₀' ≫ 𝟙 _ = π₀ ≫ t₀)
-    (h2 : Spec.map (CommRingCat.ofHom (algebraMap K L)) ≫ 𝟙 _ =
-      𝟙 _ ≫ Spec.map (CommRingCat.ofHom (algebraMap K L))) :
-    (eη' ≫ pullback.map t₀' (Spec.map (CommRingCat.ofHom (algebraMap K L))) t₀
-        (Spec.map (CommRingCat.ofHom (algebraMap K L))) π₀ (𝟙 _) (𝟙 _) h1 h2 ≫ inv eη) ≫ tη = tη' := by
-  rw [← heη, ← heη']
-  simp only [Category.assoc, IsIso.inv_hom_id_assoc]
-  rw [pullbackMap_snd]
-
 end BCPlace
 
 namespace BCPlace
@@ -159,10 +107,6 @@ theorem vanishesAt_zero (w : Place K L) : VanishesAt w (0 : L) :=
     rw [h0]
     exact zero_mem _⟩
 
-theorem vanishesAt_of_mem_maximalIdeal {w : Place K L} {a : w.toValuationSubring}
-    (ha : a ∈ maximalIdeal w.toValuationSubring) : VanishesAt w (a : L) :=
-  ⟨a.2, by simpa using ha⟩
-
 theorem vanishesAt_of_ord_pos {w : Place K L} {z : L} (hz : 0 < w.ord z) : VanishesAt w z := by
   rcases eq_or_ne z 0 with rfl | hz0
   · exact vanishesAt_zero w
@@ -182,17 +126,6 @@ theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K L] {g : L} (hg : g ≠ 
   refine Set.Finite.subset D.support.finite_toSet fun w hw => ?_
   simp only [Finset.mem_coe, Finsupp.mem_support_iff, hD w]
   exact hw
-
-theorem exists_sub_algebraMap_mem_maximalIdeal [IsAlgClosed K] (v : Place K L)
-    [Module.Finite K v.ResidueField] (a : v.toValuationSubring) :
-    ∃ c : K, a - algebraMap K v.toValuationSubring c ∈ maximalIdeal v.toValuationSubring := by
-  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
-  have hbij : Function.Bijective (algebraMap K v.ResidueField) :=
-    IsAlgClosed.algebraMap_bijective_of_isIntegral
-  obtain ⟨c, hc⟩ := hbij.2 (residue v.toValuationSubring a)
-  refine ⟨c, ?_⟩
-  rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero, ← hc]
-  exact IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField c
 
 theorem exists_ord_pos_of_ord_neg [IsAlgClosed K] [IsCurveOver K L] {g : L} (hg : g ≠ 0)
     {w₀ : Place K L} (hneg : w₀.ord g < 0) : ∃ w : Place K L, 0 < w.ord g := by
@@ -215,63 +148,6 @@ theorem exists_ord_pos_of_ord_neg [IsAlgClosed K] [IsCurveOver K L] {g : L} (hg 
       Finset.sum_nonpos fun v _ => by rw [hD]; exact hcon v
     omega
   omega
-
-theorem infinite_place [IsAlgClosed K] [IsCurveOver K L] (w₀ : Place K L) : Infinite (Place K L) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible w₀.toValuationSubring
-  set t : L := ((ϖ : L))⁻¹ with ht_def
-  have ht : w₀.ord t = -1 := by rw [ht_def, Place.ord_inv, w₀.ord_coe_irreducible hϖ]
-  have ht_not_mem : t ∉ w₀.toValuationSubring := fun h => by
-    have := ord_nonneg_of_mem w₀ h
-    omega
-  have hne : ∀ c : K, t - algebraMap K L c ≠ 0 := fun c h0 =>
-    ht_not_mem (by rw [sub_eq_zero.mp h0]; exact w₀.algebraMap_mem' c)
-  have hneg : ∀ c : K, w₀.ord (t - algebraMap K L c) < 0 := by
-    intro c
-    by_contra h
-    push_neg at h
-    have hmem : t - algebraMap K L c ∈ w₀.toValuationSubring := mem_of_ord_nonneg w₀ (hne c) h
-    exact ht_not_mem (by simpa using add_mem hmem (w₀.algebraMap_mem' c))
-  choose wc hwc using fun c => exists_ord_pos_of_ord_neg (hne c) (hneg c)
-  haveI : Infinite K := inferInstance
-  refine Infinite.of_injective wc fun c c' h => ?_
-  by_contra hcc
-  have h1 : 0 < (wc c).ord (t - algebraMap K L c) := hwc c
-  have h2 : 0 < (wc c).ord (t - algebraMap K L c') := by rw [h]; exact hwc c'
-  have hd := (vanishesAt_of_ord_pos h2).sub (vanishesAt_of_ord_pos h1)
-  have hval : t - algebraMap K L c' - (t - algebraMap K L c) = algebraMap K L (c - c') := by
-    rw [map_sub]; ring
-  rw [hval] at hd
-  rcases hd.eq_zero_or_ord_pos with h0 | hpos
-  · exact hcc (sub_eq_zero.mp ((map_eq_zero _).mp h0)).symm.symm
-  ·
-    have hu : IsUnit (algebraMap K (wc c).toValuationSubring (c - c')) :=
-      (IsUnit.mk0 _ (sub_ne_zero.2 (fun e => hcc e))).map _
-    have hz : ((algebraMap K (wc c).toValuationSubring (c - c') : (wc c).toValuationSubring) : L) ≠ 0 := by
-      rw [Place.coe_algebraMap]; exact (map_ne_zero _).2 (sub_ne_zero.2 fun e => hcc e)
-    have := (ord_coe_eq_zero_iff_isUnit (wc c) _ hz).2 hu
-    rw [Place.coe_algebraMap] at this
-    omega
-
-theorem eq_zero_of_vanishesAt_off_finite [IsAlgClosed K] [IsCurveOver K L] [Nonempty (Place K L)]
-    {g : L} (S : Set (Place K L)) (hS : S.Finite) (h : ∀ w, w ∉ S → VanishesAt w g) : g = 0 := by
-  by_contra hg
-  haveI := infinite_place (K := K) (Classical.arbitrary (Place K L))
-  have hT := finite_setOf_ord_ne_zero (K := K) hg
-  have hsub : (Set.univ : Set (Place K L)) ⊆ S ∪ {w | w.ord g ≠ 0} := fun w _ => by
-    by_cases hw : w ∈ S
-    · exact Or.inl hw
-    · rcases (h w hw).eq_zero_or_ord_pos with h0 | hpos
-      · exact absurd h0 hg
-      · exact Or.inr hpos.ne'
-  exact Set.infinite_univ ((hS.union hT).subset hsub)
-
-theorem mem_maximalIdeal_iff_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
-    [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) (x : R) :
-    x ∈ maximalIdeal R ↔ e x ∈ maximalIdeal S := by
-  simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  constructor
-  · intro hx hu; exact hx (by simpa using hu.map e.symm)
-  · intro hx hu; exact hx (hu.map e)
 
 end FieldSide
 
@@ -536,9 +412,6 @@ noncomputable def stalkToField (M : CurveModel K L) (z : M.C) : M.C.presheaf.sta
   (M.ffEquiv.symm : M.C.functionField ≃+* L).toRingHom.comp
     (algebraMap (M.C.presheaf.stalk z) M.C.functionField)
 
-theorem stalkToField_apply (M : CurveModel K L) (z : M.C) (s : M.C.presheaf.stalk z) :
-    stalkToField M z s = M.ffEquiv.symm (algebraMap (M.C.presheaf.stalk z) M.C.functionField s) := rfl
-
 theorem stalkToField_injective (M : CurveModel K L) (z : M.C) : Function.Injective (stalkToField M z) :=
   M.ffEquiv.symm.injective.comp (FaithfulSMul.algebraMap_injective _ _)
 
@@ -567,43 +440,6 @@ p2m_reactivate "P2MW.S_ModularCurve_coe_ffEquiv_symm_algebraMap_stalkMap_fst_eq_
 
 section ConverseRigidity
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry AlgebraicCurve
-
-theorem HG1b.hplace_of_ffEquiv_symm_stalkMap_eq
-    {k : Type u} [Field k] [IsAlgClosed k] {F F' : Type v} [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    [Algebra F F'] [IsScalarTower k F F'] [Algebra.IsIntegral F F']
-    (M : CurveModel k F) (M' : CurveModel k F')
-    (π : M'.C ⟶ M.C) (hπ : π ≫ M.toBase = M'.toBase)
-    (hφ : ∀ (p : M'.C) (s : M.C.presheaf.stalk (π.base p)),
-      M'.ffEquiv.symm (algebraMap _ M'.C.functionField (π.stalkMap p s)) =
-        algebraMap F F' (M.ffEquiv.symm (algebraMap _ M.C.functionField s)))
-    (y : {q : Spec (CommRingCat.of k) ⟶ M'.C // q ≫ M'.toBase = 𝟙 _})
-    (x : {q : Spec (CommRingCat.of k) ⟶ M.C // q ≫ M.toBase = 𝟙 _}) (hyx : y.1 ≫ π = x.1) :
-    (M'.pointEquivPlace y).restrict F = M.pointEquivPlace x := by
-  set ypt := pointEquivClosedPoint M'.toBase y with hypt
-  set xpt := pointEquivClosedPoint M.toBase x with hxpt
-  have hπy : π.base ypt.1 = xpt.1 := by
-    rw [hypt, hxpt, pointEquivClosedPoint_apply_coe, pointEquivClosedPoint_apply_coe, ← hyx]
-    rfl
-  refine Place.restrict_eq_of_forall_mem _ _ fun f hf => ?_
-  rw [CurveModel.pointEquivPlace_apply] at hf ⊢
-
-  have hfr : f ∈ (HG1b.stalkToField M xpt.1).range := by
-    rw [show (HG1b.stalkToField M xpt.1).range = (M.placeOfPoint xpt).toValuationSubring.toSubring from
-      M.range_stalk_eq xpt]
-    exact hf
-  obtain ⟨s, rfl⟩ := hfr
-
-  obtain ⟨s', hs'⟩ : ∃ s' : M.C.presheaf.stalk (π.base ypt.1), HG1b.stalkToField M (π.base ypt.1) s' =
-      HG1b.stalkToField M xpt.1 s := by
-    clear hf
-    revert s
-    rw [← hπy]
-    exact fun s => ⟨s, rfl⟩
-  rw [← hs', HG1b.stalkToField_apply, ← hφ ypt.1 s', ← HG1b.stalkToField_apply]
-  have hmem : HG1b.stalkToField M' ypt.1 (π.stalkMap ypt.1 s') ∈ (HG1b.stalkToField M' ypt.1).range := ⟨_, rfl⟩
-  rw [show (HG1b.stalkToField M' ypt.1).range = (M'.placeOfPoint ypt).toValuationSubring.toSubring from
-    M'.range_stalk_eq ypt] at hmem
-  exact hmem
 
 end ConverseRigidity
 p2m_reactivate "P2MW.S_ModularCurve_coe_ffEquiv_symm_algebraMap_stalkMap_fst_eq_coeffEmb_ffEquiv_symm_of_baseChange.HG1b"
@@ -634,21 +470,6 @@ noncomputable def fieldMap (f : X ⟶ Y) (h : f.base (genericPoint X) = genericP
     Y.functionField →+* X.functionField :=
   (f.stalkMap (genericPoint X)).hom.comp
     (Y.presheaf.stalkSpecializes (specializes_of_eq h : f.base (genericPoint X) ⤳ genericPoint Y)).hom
-
-theorem fieldMap_eq (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y) :
-    CommRingCat.ofHom (fieldMap f h) =
-      Y.presheaf.stalkSpecializes (specializes_of_eq h : f.base (genericPoint X) ⤳ genericPoint Y) ≫
-        f.stalkMap (genericPoint X) := rfl
-
-theorem algebraMap_stalkMap (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
-    (p : X) (s : Y.presheaf.stalk (f.base p)) :
-    algebraMap _ X.functionField (f.stalkMap p s) = fieldMap f h (algebraMap _ Y.functionField s) := by
-  change (X.presheaf.stalkSpecializes (genericPoint_specializes p)).hom (f.stalkMap p s) =
-    (f.stalkMap (genericPoint X)).hom ((Y.presheaf.stalkSpecializes _).hom
-      ((Y.presheaf.stalkSpecializes (genericPoint_specializes (f.base p))).hom s))
-  rw [← Scheme.Hom.stalkSpecializes_stalkMap_apply f (genericPoint X) p (genericPoint_specializes p) s]
-  congr 1
-  rw [← CommRingCat.comp_apply, TopCat.Presheaf.stalkSpecializes_comp]
 
 theorem fieldMap_germToFunctionField (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
     (U : Y.Opens) [hU : Nonempty (U : Scheme.{u})] [hU' : Nonempty ((f ⁻¹ᵁ U : X.Opens) : Scheme.{u})]
@@ -684,26 +505,8 @@ theorem fieldMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : f.base (genericPoint X) 
   rw [e1, e2, e3]
   rfl
 
-theorem fieldMap_eq_of_fromSpecStalk_comp_eq (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
-    (c : Y.functionField →+* X.functionField)
-    (hc : X.fromSpecStalk (genericPoint X) ≫ f = Spec.map (CommRingCat.ofHom c) ≫ Y.fromSpecStalk (genericPoint Y)) :
-    fieldMap f h = c := by
-  have key : Spec.map (CommRingCat.ofHom (fieldMap f h)) ≫ Y.fromSpecStalk (genericPoint Y) =
-      Spec.map (CommRingCat.ofHom c) ≫ Y.fromSpecStalk (genericPoint Y) := by
-    rw [← hc, fieldMap_eq, Spec.map_comp, Category.assoc, Scheme.SpecMap_stalkSpecializes_fromSpecStalk,
-      Scheme.SpecMap_stalkMap_fromSpecStalk]
-  have := (cancel_mono (Y.fromSpecStalk (genericPoint Y))).mp key
-  have := Spec.map_injective this
-  exact congrArg CommRingCat.Hom.hom this
-
 end FieldMap
 p2m_reactivate "P2MW.S_ModularCurve_coe_ffEquiv_symm_algebraMap_stalkMap_fst_eq_coeffEmb_ffEquiv_symm_of_baseChange.HG1b"
-
-theorem germToFunctionField_app_congr {X Y : Scheme.{u}} [IsIntegral X] {f g : X ⟶ Y} (h : f = g)
-    (U : Y.Opens) [Nonempty ((f ⁻¹ᵁ U : X.Opens) : Scheme.{u})] [Nonempty ((g ⁻¹ᵁ U : X.Opens) : Scheme.{u})]
-    (s : Γ(Y, U)) :
-    X.germToFunctionField (f ⁻¹ᵁ U) (f.app U s) = X.germToFunctionField (g ⁻¹ᵁ U) (g.app U s) := by
-  subst h; rfl
 
 theorem germToFunctionField_comp_app {X Y Z : Scheme.{u}} [IsIntegral X] (f : X ⟶ Y) (g : Y ⟶ Z)
     (U : Z.Opens) [Nonempty (((f ≫ g) ⁻¹ᵁ U : X.Opens) : Scheme.{u})]
@@ -716,66 +519,6 @@ section
 variable {K : Type u} [Field K] (K' : Type u) [Field K'] [Algebra K K']
 
 local notation "bK" => Spec.map (CommRingCat.ofHom (algebraMap K K'))
-
-theorem fieldMap_baseChange_apply_algEquiv
-    {X Y : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K)) (y : Y ⟶ Spec (CommRingCat.of K))
-    [IsIntegral X] [IsIntegral Y]
-    [IsIntegral ↑(pullback x bK)] [IsIntegral ↑(pullback y bK)]
-    (π₀ : Y ⟶ X) (hπ₀gen : π₀.base (genericPoint Y) = genericPoint X)
-    (πbar : pullback y bK ⟶ pullback x bK)
-    (hsq : πbar ≫ pullback.fst x bK = pullback.fst y bK ≫ π₀)
-    (hπgen : πbar.base (genericPoint ↑(pullback y bK)) = genericPoint ↑(pullback x bK))
-    (ΦX : letI := (baseToFunctionField x).toAlgebra
-      letI := (baseToFunctionField (pullback.snd x bK)).toAlgebra
-      K' ⊗[K] X.functionField ≃ₐ[K'] (pullback x bK).functionField)
-    (hΦX : letI := (baseToFunctionField x).toAlgebra
-      letI := (baseToFunctionField (pullback.snd x bK)).toAlgebra
-      ∀ (U : X.Opens) [hU : Nonempty (U : Scheme.{u})]
-        [hU' : Nonempty (((pullback.fst x bK) ⁻¹ᵁ U : (pullback x bK).Opens) : Scheme.{u})] (s : Γ(X, U)),
-        ΦX (1 ⊗ₜ X.germToFunctionField U s) =
-          (pullback x bK).germToFunctionField ((pullback.fst x bK) ⁻¹ᵁ U) ((pullback.fst x bK).app U s))
-    (ΦY : letI := (baseToFunctionField y).toAlgebra
-      letI := (baseToFunctionField (pullback.snd y bK)).toAlgebra
-      K' ⊗[K] Y.functionField ≃ₐ[K'] (pullback y bK).functionField)
-    (hΦY : letI := (baseToFunctionField y).toAlgebra
-      letI := (baseToFunctionField (pullback.snd y bK)).toAlgebra
-      ∀ (U : Y.Opens) [hU : Nonempty (U : Scheme.{u})]
-        [hU' : Nonempty (((pullback.fst y bK) ⁻¹ᵁ U : (pullback y bK).Opens) : Scheme.{u})] (s : Γ(Y, U)),
-        ΦY (1 ⊗ₜ Y.germToFunctionField U s) =
-          (pullback y bK).germToFunctionField ((pullback.fst y bK) ⁻¹ᵁ U) ((pullback.fst y bK).app U s))
-    (g : X.functionField) :
-    letI := (baseToFunctionField x).toAlgebra
-    letI := (baseToFunctionField y).toAlgebra
-    fieldMap πbar hπgen (ΦX (1 ⊗ₜ g)) = ΦY (1 ⊗ₜ fieldMap π₀ hπ₀gen g) := by
-  letI := (baseToFunctionField x).toAlgebra
-  letI := (baseToFunctionField y).toAlgebra
-  letI := (baseToFunctionField (pullback.snd x bK)).toAlgebra
-  letI := (baseToFunctionField (pullback.snd y bK)).toAlgebra
-
-  obtain ⟨U, hU, s, rfl⟩ := TopCat.Presheaf.germ_exist (F := X.presheaf) (x := genericPoint X) g
-  haveI : Nonempty (U : Scheme.{u}) := ⟨⟨_, hU⟩⟩
-
-  have hfx : (pullback.fst x bK).base (genericPoint ↑(pullback x bK)) = genericPoint X :=
-    apply_genericPoint_eq _
-  have hfy : (pullback.fst y bK).base (genericPoint ↑(pullback y bK)) = genericPoint Y :=
-    apply_genericPoint_eq _
-  haveI i1 : Nonempty (((pullback.fst x bK) ⁻¹ᵁ U : (pullback x bK).Opens) : Scheme.{u}) :=
-    ⟨⟨genericPoint _, show (pullback.fst x bK).base _ ∈ U by rw [hfx]; exact hU⟩⟩
-  have hηπ : π₀.base (genericPoint Y) ∈ U := by rw [hπ₀gen]; exact hU
-  haveI i2 : Nonempty ((π₀ ⁻¹ᵁ U : Y.Opens) : Scheme.{u}) := ⟨⟨_, hηπ⟩⟩
-  haveI i3 : Nonempty (((pullback.fst y bK) ⁻¹ᵁ (π₀ ⁻¹ᵁ U) : (pullback y bK).Opens) : Scheme.{u}) :=
-    ⟨⟨genericPoint _, show (pullback.fst y bK).base _ ∈ π₀ ⁻¹ᵁ U by rw [hfy]; exact hηπ⟩⟩
-  have hmemx : genericPoint ↑(pullback x bK) ∈ (pullback.fst x bK) ⁻¹ᵁ U := by
-    show (pullback.fst x bK).base _ ∈ U; rw [hfx]; exact hU
-  haveI i4 : Nonempty ((πbar ⁻¹ᵁ ((pullback.fst x bK) ⁻¹ᵁ U) : (pullback y bK).Opens) : Scheme.{u}) :=
-    ⟨⟨genericPoint _, show πbar.base _ ∈ (pullback.fst x bK) ⁻¹ᵁ U by rw [hπgen]; exact hmemx⟩⟩
-  haveI i5 : Nonempty (((πbar ≫ pullback.fst x bK) ⁻¹ᵁ U : (pullback y bK).Opens) : Scheme.{u}) := i4
-  haveI i6 : Nonempty ((((pullback.fst y bK) ≫ π₀) ⁻¹ᵁ U : (pullback y bK).Opens) : Scheme.{u}) := i3
-  change fieldMap πbar hπgen (ΦX (1 ⊗ₜ X.germToFunctionField U s)) =
-    ΦY (1 ⊗ₜ fieldMap π₀ hπ₀gen (X.germToFunctionField U s))
-  rw [hΦX U s, fieldMap_germToFunctionField, fieldMap_germToFunctionField, hΦY (π₀ ⁻¹ᵁ U),
-    ← germToFunctionField_comp_app, ← germToFunctionField_comp_app,
-    germToFunctionField_app_congr hsq]
 
 end
 p2m_reactivate "P2MW.S_ModularCurve_coe_ffEquiv_symm_algebraMap_stalkMap_fst_eq_coeffEmb_ffEquiv_symm_of_baseChange.HG1b"
@@ -816,9 +559,6 @@ noncomputable def fieldMapEquiv (e : X ⟶ Y) [IsIso e] : Y.functionField ≃+* 
         have : fieldMap (inv e ≫ e) (apply_genericPoint_eq (inv e ≫ e)) = fieldMap (𝟙 Y) rfl := by
           congr 1 <;> simp
         rw [this, fieldMap_id])
-
-theorem fieldMapEquiv_apply (e : X ⟶ Y) [IsIso e] (t : Y.functionField) :
-    fieldMapEquiv e t = fieldMap e (apply_genericPoint_eq e) t := rfl
 
 end MoreFieldMap
 p2m_reactivate "P2MW.S_ModularCurve_coe_ffEquiv_symm_algebraMap_stalkMap_fst_eq_coeffEmb_ffEquiv_symm_of_baseChange.HG1b"
@@ -917,9 +657,6 @@ theorem isClosed_image_point (x : {q : Spec (CommRingCat.of Qb) ⟶ Mη.C // q �
 
 noncomputable def under (x : {q : Spec (CommRingCat.of Qb) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _}) : closedPoints M₀.C :=
   ⟨(x.1 ≫ eη ≫ pullback.fst M₀.toBase bQ).base (IsLocalRing.closedPoint Qb), isClosed_image_point F₀ M₀ Mη eη x⟩
-
-theorem under_coe (x : {q : Spec (CommRingCat.of Qb) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _}) :
-    (under F₀ M₀ Mη eη x).1 = (x.1 ≫ eη ≫ pullback.fst M₀.toBase bQ).base (IsLocalRing.closedPoint Qb) := rfl
 
 theorem toFF_injective {X : Scheme} [IsIntegral X] (p : X) :
     Function.Injective (algebraMap (X.presheaf.stalk p) X.functionField) :=
@@ -1085,76 +822,6 @@ variable (F₀ F₀' : IntermediateField ℚ (LaurentSeries ℚ))
     (πbar : pullback M₀'.toBase bQ ⟶ pullback M₀.toBase bQ) [Flat πbar]
     (hsq : πbar ≫ pullback.fst M₀.toBase bQ = pullback.fst M₀'.toBase bQ ≫ π₀)
     (hπtoBase : (eη' ≫ πbar ≫ inv eη) ≫ Mη.toBase = Mη'.toBase)
-
-include hφφ hgen₀ heη heη' hΦ hΦ' hsq hπtoBase in
-set_option maxHeartbeats 3200000 in
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem fieldMap_B_eq (z : ↥(laurentBaseChange Qb F₀)) :
-    fieldMap (eη' ≫ πbar ≫ inv eη) (apply_genericPoint_eq _) (B F₀ M₀ Mη eη Φ z) =
-      B F₀' M₀' Mη' eη' Φ' (φbar z) := by
-  letI := (baseToFunctionField M₀.toBase).toAlgebra
-  letI := (baseToFunctionField (pullback.snd M₀.toBase bQ)).toAlgebra
-  letI i3 := (baseToFunctionField M₀'.toBase).toAlgebra
-  letI i4 := (baseToFunctionField (pullback.snd M₀'.toBase bQ)).toAlgebra
-  have hgenπ₀ : π₀.base (genericPoint M₀'.C) = genericPoint M₀.C := apply_genericPoint_eq π₀
-  have hπbargen : πbar.base (genericPoint _) = genericPoint _ := apply_genericPoint_eq πbar
-  have hfield₀ : fieldMap π₀ hgenπ₀ = M₀'.ffEquiv.toRingHom.comp (φ₀.comp M₀.ffEquiv.symm.toRingHom) :=
-    fieldMap_eq_of_fromSpecStalk_comp_eq π₀ hgenπ₀ _ hgen₀
-
-  have hdec : ∀ t, fieldMap (eη' ≫ πbar ≫ inv eη) (apply_genericPoint_eq _) (fieldMap eη (apply_genericPoint_eq eη) t) =
-      fieldMap eη' (apply_genericPoint_eq eη') (fieldMap πbar hπbargen t) := by
-    intro t
-    have e1 := fieldMap_comp eη' (πbar ≫ inv eη) (apply_genericPoint_eq eη') (apply_genericPoint_eq _)
-      (apply_genericPoint_eq (eη' ≫ πbar ≫ inv eη))
-    have e2 := fieldMap_comp πbar (inv eη) hπbargen (apply_genericPoint_eq _) (apply_genericPoint_eq _)
-    have e3 := fieldMap_comp (inv eη) eη (apply_genericPoint_eq (inv eη)) (apply_genericPoint_eq eη)
-      (apply_genericPoint_eq (inv eη ≫ eη))
-    have e4 : fieldMap (inv eη ≫ eη) (apply_genericPoint_eq (inv eη ≫ eη)) = fieldMap (𝟙 _) rfl := by
-      congr 1 <;> simp
-    rw [e1, RingHom.comp_apply, e2, RingHom.comp_apply]
-    congr 1
-    have := congrArg (fun h : _ →+* _ => h t) e3
-    simp only [RingHom.comp_apply] at this
-    rw [← this, e4, fieldMap_id]; rfl
-
-  obtain ⟨w, rfl⟩ := (baseChangeEquiv Qb F₀).surjective z
-  induction w using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | add u v hu hv => simp only [map_add, hu, hv]
-  | tmul a f =>
-
-    have hsplit : (a ⊗ₜ[ℚ] f : Qb ⊗[ℚ] ↥F₀) = (a ⊗ₜ 1) * (1 ⊗ₜ f) := by
-      rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-    rw [hsplit, map_mul, map_mul, map_mul, map_mul, map_mul]
-    congr 1
-    ·
-      have ha0 : (a ⊗ₜ[ℚ] (1 : ↥F₀) : Qb ⊗[ℚ] ↥F₀) = algebraMap Qb _ a := by
-        rw [Algebra.TensorProduct.algebraMap_apply]; rfl
-      have ha : (baseChangeEquiv Qb F₀) (a ⊗ₜ 1) = algebraMap Qb _ a := by
-        rw [ha0, AlgEquiv.commutes]
-      have ha' : φbar (algebraMap Qb _ a) = algebraMap Qb _ a := AlgHom.commutes _ _
-      rw [ha, ha', B_algebraMap F₀ M₀ Mη eη heη Φ a, B_algebraMap F₀' M₀' Mη' eη' heη' Φ' a]
-      exact fieldMap_baseToFunctionField (eη' ≫ πbar ≫ inv eη) (apply_genericPoint_eq _) Mη'.toBase Mη.toBase hπtoBase a
-    ·
-      rw [hφφ, B_baseChangeEquiv_one_tmul, B_baseChangeEquiv_one_tmul, hdec,
-        fieldMap_baseChange_apply_algEquiv Qb M₀.toBase M₀'.toBase π₀ hgenπ₀ πbar hsq hπbargen Φ hΦ Φ' hΦ',
-        hfield₀]
-      congr 2
-      show (1 : Qb) ⊗ₜ[ℚ] _ = (1 : Qb) ⊗ₜ[ℚ] _
-      congr 1
-      change M₀'.ffEquiv (φ₀ (M₀.ffEquiv.symm (M₀.ffEquiv f))) = _
-      rw [RingEquiv.symm_apply_apply]
-
-include hφφ hgen₀ heη heη' hΦ hΦ' hsq hπtoBase in
-set_option maxHeartbeats 3200000 in
-
-theorem B2prime (p : Mη'.C) (s : Mη.C.presheaf.stalk ((eη' ≫ πbar ≫ inv eη).base p)) :
-    (B F₀' M₀' Mη' eη' Φ').symm (algebraMap _ Mη'.C.functionField ((eη' ≫ πbar ≫ inv eη).stalkMap p s)) =
-      φbar ((B F₀ M₀ Mη eη Φ).symm (algebraMap _ Mη.C.functionField s)) := by
-  rw [algebraMap_stalkMap (eη' ≫ πbar ≫ inv eη) (apply_genericPoint_eq _) p s, RingEquiv.symm_apply_eq,
-    ← fieldMap_B_eq F₀ F₀' φ₀ φbar hφφ M₀ M₀' π₀ hgen₀ Mη eη heη Mη' eη' heη' Φ hΦ Φ' hΦ' πbar hsq hπtoBase,
-    RingEquiv.apply_symm_apply]
 
 end B2prime
 p2m_reactivate "P2MW.S_ModularCurve_coe_ffEquiv_symm_algebraMap_stalkMap_fst_eq_coeffEmb_ffEquiv_symm_of_baseChange.HG1b"

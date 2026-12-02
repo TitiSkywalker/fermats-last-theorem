@@ -190,25 +190,9 @@ abbrev kernelIntegralCLM (K : Lp ℂ 2 (μ.prod ν)) : Lp ℂ 2 ν →L[ℂ] Lp 
   kernelIntegralₗ K
 
 omit [IsFiniteMeasure μ] in
-lemma kernelIntegralCLM_apply (K : Lp ℂ 2 (μ.prod ν)) (f : Lp ℂ 2 ν) :
-    kernelIntegralCLM K f = kernelIntegralLM K f := rfl
-
-omit [IsFiniteMeasure μ] in
 lemma kernelIntegralCLM_coeFn (K : Lp ℂ 2 (μ.prod ν)) (f : Lp ℂ 2 ν) :
     kernelIntegralCLM K f =ᵐ[μ] fun x => ∫ y, (K : α × β → ℂ) (x, y) * f y ∂ν :=
   kernelIntegralLM_coeFn K f
-
-omit [IsFiniteMeasure μ] in
-
-theorem norm_kernelIntegralCLM_le (K : Lp ℂ 2 (μ.prod ν)) : ‖kernelIntegralCLM K‖ ≤ ‖K‖ :=
-  ContinuousLinearMap.opNorm_le_bound _ (norm_nonneg K) fun f =>
-    norm_kernelIntegralLM_apply_le K f
-
-omit [IsFiniteMeasure μ] in
-
-theorem norm_kernelIntegralₗ_le :
-    ‖(kernelIntegralₗ : Lp ℂ 2 (μ.prod ν) →L[ℂ] _)‖ ≤ 1 :=
-  LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
 end Operator
 
@@ -455,13 +439,6 @@ theorem compactKernels_eq_top : compactKernels μ ν = ⊤ := by
 theorem isCompactOperator_kernelIntegralCLM (K : Lp ℂ 2 (μ.prod ν)) :
     IsCompactOperator (kernelIntegralCLM K) :=
   mem_compactKernels.mp (compactKernels_eq_top μ ν ▸ Submodule.mem_top)
-
-theorem finiteDimensional_of_kernelIntegralCLM_eq_id {K : Lp ℂ 2 (ν.prod ν)}
-    (h : kernelIntegralCLM K = ContinuousLinearMap.id ℂ (Lp ℂ 2 ν)) :
-    FiniteDimensional ℂ (Lp ℂ 2 ν) := by
-  have hcompact := isCompactOperator_kernelIntegralCLM K
-  rw [h] at hcompact
-  exact FiniteDimensional.of_isCompactOperator_id hcompact
 
 end Compactness
 

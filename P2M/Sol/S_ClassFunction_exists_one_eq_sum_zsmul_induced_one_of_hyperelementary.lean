@@ -244,8 +244,6 @@ def Psub : Subring (G → ℤ) where
   zero_mem' := Submodule.zero_mem _
   neg_mem' := fun ha => Submodule.neg_mem _ ha
 
-theorem mem_Psub {f : G → ℤ} : f ∈ (Psub : Subring (G → ℤ)) ↔ f ∈ (P : Submodule ℤ (G → ℤ)) := Iff.rfl
-
 section Arith
 
 variable (q : ℕ) [hq : Fact q.Prime]

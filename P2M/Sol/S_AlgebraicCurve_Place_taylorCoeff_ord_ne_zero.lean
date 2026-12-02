@@ -14,19 +14,6 @@ namespace P2MJetT2
 open AlgebraicCurve AlgebraicCurve.Place IsLocalRing
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem evalAt_eq_zero_of_ord_pos (v : Place K F) {g : F} (hg0 : g ≠ 0) (hpos : 0 < v.ord g) :
-    v.evalAt g = 0 := by
-  have hmem : g ∈ v.toValuationSubring := v.mem_toValuationSubring_of_ord_nonneg_alt hg0 hpos.le
-  have hnu : ¬ IsUnit (⟨g, hmem⟩ : v.toValuationSubring) := by
-    intro hu
-    have := v.ord_coe_unit hu.unit
-    simp only [IsUnit.unit_spec] at this
-    change v.ord g = 0 at this
-    omega
-  have hres : residue v.toValuationSubring ⟨g, hmem⟩ = 0 :=
-    (residue_eq_zero_iff _).mpr (by simpa [mem_nonunits_iff] using hnu)
-  rw [v.evalAt_of_mem hmem, hres, ← map_zero (algebraMap K v.ResidueField), v.residueInv_algebraMap]
-
 theorem ord_mul_inv_pow (v : Place K F) {t f : F} (ht0 : t ≠ 0) (hf0 : f ≠ 0) (ht : v.ord t = 1)
     (q : ℕ) : v.ord (f * t⁻¹ ^ q) = v.ord f - q := by
   have hq0 : t⁻¹ ^ q ≠ 0 := pow_ne_zero _ (inv_ne_zero ht0)

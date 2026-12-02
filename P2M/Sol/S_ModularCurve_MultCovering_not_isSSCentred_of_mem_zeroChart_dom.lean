@@ -27,25 +27,10 @@ theorem isFrickeAutFull_frickeInvolutionFull_oneMul (p : ℕ) [Fact p.Prime] :
     IsFrickeAutFull (1 * p) (frickeInvolutionFull (1 * p)) :=
   isFrickeAutFull_frickeInvolutionFull (1 * p) (exists_isFrickeAutFull_of_neZero (1 * p))
 
-theorem frickeInvolutionBar_jF (p : ℕ) [Fact p.Prime] : frickeInvolutionBar (1 * p) (jF p) = jpF p := by
-  haveI : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
-  have h := frickeInvolutionBar_coeffEmb_qExpand (1 * p) (isFrickeAutFull_frickeInvolutionFull_oneMul p) 1 p rfl
-  have e1 : (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ 1 jq),
-      coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full (1 * p) (Dvd.intro p rfl))⟩ :
-        modularFunctionFieldBar (1 * p)) = jF p := Subtype.ext (by simp only [qExpand_one_apply])
-  have e2 : (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ p jq),
-      coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full (1 * p) (Dvd.intro_left 1 rfl))⟩ :
-        modularFunctionFieldBar (1 * p)) = jpF p := Subtype.ext rfl
-  rw [e1, e2] at h
-  exact h
-
 theorem frickeInvolutionBar_symm_apply (p : ℕ) [Fact p.Prime] (y : modularFunctionFieldBar (1 * p)) :
     (frickeInvolutionBar (1 * p)).symm y = frickeInvolutionBar (1 * p) y := by
   apply (frickeInvolutionBar (1 * p)).injective
   rw [AlgEquiv.apply_symm_apply, frickeInvolutionBar_frickeInvolutionBar]
-
-theorem frickeInvolutionBar_jpF (p : ℕ) [Fact p.Prime] : frickeInvolutionBar (1 * p) (jpF p) = jF p := by
-  rw [← frickeInvolutionBar_jF p, frickeInvolutionBar_frickeInvolutionBar]
 
 theorem frickeInvolutionBar_jFun (p : ℕ) [Fact p.Prime] :
     frickeInvolutionBar (1 * p) (PlaceSpecialization.jFun (q := p)) = PlaceSpecialization.jqFun (q := p) := by

@@ -168,10 +168,6 @@ lemma iso_hom_inv_apply {A B : Rep.{0} k G} (φ : A ≅ B) (b : B) : φ.hom.hom 
   have h := congrArg (fun f : B ⟶ B => f.hom b) φ.inv_hom_id
   simpa using h
 
-lemma iso_inv_hom_apply {A B : Rep.{0} k G} (φ : A ≅ B) (a : A) : φ.inv.hom (φ.hom.hom a) = a := by
-  have h := congrArg (fun f : A ⟶ A => f.hom a) φ.hom_inv_id
-  simpa using h
-
 end transport
 
 section twist

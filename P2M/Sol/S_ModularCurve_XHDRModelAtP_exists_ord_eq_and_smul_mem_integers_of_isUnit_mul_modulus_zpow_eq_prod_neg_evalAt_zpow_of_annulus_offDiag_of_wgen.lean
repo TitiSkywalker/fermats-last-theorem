@@ -115,8 +115,6 @@ theorem isUnit_of_valuation_eq_one {x : L} (hx : A.valuation x = 1) : ∃ h : x 
   have hxA : x ∈ A := (A.valuation_le_one_iff x).mp hx.le
   exact ⟨hxA, (A.valuation_eq_one_iff ⟨x, hxA⟩).mpr hx⟩
 
-theorem valuation_coe_unit {u : A} (hu : IsUnit u) : A.valuation (u : L) = 1 := (A.valuation_eq_one_iff u).mp hu
-
 theorem coe_units_inv (S : ValuationSubring L) (u : (↥S)ˣ) : (((u⁻¹ : (↥S)ˣ) : ↥S) : L) = ((u : ↥S) : L)⁻¹ := by
   have h1 : ((u : ↥S) : L) * (((u⁻¹ : (↥S)ˣ) : ↥S) : L) = 1 := by
     rw [← MulMemClass.coe_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, OneMemClass.coe_one]

@@ -43,8 +43,6 @@ abbrev place (d : Dir K) : InfinitePlace K := Sum.elim (fun e => e.1) (fun e => 
 abbrev slab (K : Type) [Field K] [NumberField K] (a b : ℝ) : Set (AdelicGL2 (𝓞 K) K) :=
   {g | NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem Wd_append (l l' : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (l ++ l') b = Wd l (Wd l' b) :=
@@ -84,20 +82,10 @@ theorem D1_smul (d : Dir K) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) : D1 d
   · exact archDerivAt_smul hw x c φ
   · exact (AutomorphicForm.isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm K w hw).2.2.1 c φ x
 
-theorem D1_zero (d : Dir K) : D1 d (0 : AdelicGL2 (𝓞 K) K → ℂ) = 0 := by
-  rcases d with ⟨w, hw, x⟩ | ⟨w, hw, x⟩
-  · exact archDerivAt_const hw x 0
-  · exact archDerivAtComplex_const hw x 0
-
 theorem Wd_smul (l : List (Dir K)) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) : Wd l (c • φ) = c • Wd l φ := by
   induction l with
   | nil => rfl
   | cons d l ih => rw [Wd_cons, Wd_cons, ih, D1_smul]
-
-theorem Wd_zero (l : List (Dir K)) : Wd l (0 : AdelicGL2 (𝓞 K) K → ℂ) = 0 := by
-  induction l with
-  | nil => rfl
-  | cons d l ih => rw [Wd_cons, ih, D1_zero]
 
 def RegL (α β : ℝ) (j : ℕ) (ψ : AdelicGL2 (𝓞 K) K → ℂ) : Prop :=
   (∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), ψ (globalPoints (𝓞 K) K γ * g) = ψ g) ∧
@@ -115,18 +103,8 @@ theorem RegL.smoothFor {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL �
   · exact (h.2 l hl).2.1 w hw
   · exact (h.2 l hl).2.2.1 w hw
 
-theorem RegL.smoothFor0 {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α β j ψ) (d : Dir K) :
-    SmoothFor d ψ :=
-  h.smoothFor d [] (Nat.zero_le _)
-
 theorem RegL.mono {j j' : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α β j ψ) (hj : j' ≤ j) : RegL α β j' ψ :=
   ⟨h.1, fun l hl => h.2 l (hl.trans hj)⟩
-
-theorem RegL.zero (j : ℕ) : RegL α β j (0 : AdelicGL2 (𝓞 K) K → ℂ) := by
-  refine ⟨fun _ _ => rfl, fun l _ => ?_⟩
-  rw [Wd_zero]
-  exact ⟨continuous_const, fun v hv => isArchSmoothAt_const hv 0, fun v hv => isArchSmoothAtComplex_const hv 0,
-    ⟨0, fun g _ => by simp⟩⟩
 
 theorem RegL.smul {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α β j ψ) (c : ℂ) : RegL α β j (c • ψ) := by
   refine ⟨fun γ g => by simp only [Pi.smul_apply, h.1 γ g], fun l hl => ?_⟩
@@ -156,25 +134,6 @@ theorem RegL.add {j : ℕ} {φ ψ : AdelicGL2 (𝓞 K) K → ℂ} (hφ : RegL α
   exact ⟨hc.add hc', fun v hv => (hsR v hv).add (hsR' v hv), fun v hv => IsArchSmoothAtComplex.add' (hsC v hv) (hsC' v hv),
     ⟨B + B', fun g hg => (norm_add_le _ _).trans (add_le_add (hB g hg) (hB' g hg))⟩⟩
 
-theorem RegL.sum {j : ℕ} {ι : Type} (s : Finset ι) {p : ι → AdelicGL2 (𝓞 K) K → ℂ}
-    (h : ∀ i ∈ s, RegL α β j (p i)) : RegL α β j (∑ i ∈ s, p i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact RegL.zero j
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    exact (h a (Finset.mem_insert_self a s)).add (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem D1_sum_of_regL {j : ℕ} {ι : Type} (s : Finset ι) {p : ι → AdelicGL2 (𝓞 K) K → ℂ}
-    (h : ∀ i ∈ s, RegL α β j (p i)) (d : Dir K) : D1 d (∑ i ∈ s, p i) = ∑ i ∈ s, D1 d (p i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, D1_zero]
-  | insert a s ha ih =>
-    have h' : ∀ i ∈ s, RegL α β j (p i) := fun i hi => h i (Finset.mem_insert_of_mem hi)
-    rw [Finset.sum_insert ha, Finset.sum_insert ha,
-      D1_add d ((h a (Finset.mem_insert_self a s)).smoothFor0 d) ((RegL.sum s h').smoothFor0 d), ih h']
-
 theorem RegL.letter {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α β (j + 1) ψ) (d : Dir K) :
     RegL α β j (D1 d ψ) := by
   refine ⟨fun γ g => ?_, fun l hl => ?_⟩
@@ -185,13 +144,6 @@ theorem RegL.letter {j : ℕ} {ψ : AdelicGL2 (𝓞 K) K → ℂ} (h : RegL α �
   · have e : Wd l (D1 d ψ) = Wd (l ++ [d]) ψ := by rw [Wd_append]; rfl
     rw [e]
     exact h.2 (l ++ [d]) (by rw [List.length_append, List.length_singleton]; omega)
-
-theorem RegL.of_mem_span {j : ℕ} {ι : Type} {f : ι → AdelicGL2 (𝓞 K) K → ℂ} (hf : ∀ i, RegL α β j (f i))
-    {c : AdelicGL2 (𝓞 K) K → ℂ} (hc : c ∈ Submodule.span ℂ (Set.range f)) : RegL α β j c := by
-  refine Submodule.span_induction (p := fun c _ => RegL α β j c) ?_ (RegL.zero j) (fun _ _ _ _ h₁ h₂ => h₁.add h₂)
-    (fun a _ _ h₁ => h₁.smul a) hc
-  rintro _ ⟨i, rfl⟩
-  exact hf i
 
 section Translate
 
@@ -210,12 +162,6 @@ theorem incl_eq (hw : w.IsReal) (k : rowIsometrySubgroup₀ w.Completion) : incl
 
 abbrev Rk (k : rowIsometrySubgroup₀ w.Completion) (f : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (𝓞 K) K → ℂ :=
   fun x => f (x * incl w k)
-
-theorem Rk_add (k : rowIsometrySubgroup₀ w.Completion) (f g : AdelicGL2 (𝓞 K) K → ℂ) :
-    Rk k (f + g) = Rk k f + Rk k g := rfl
-
-theorem Rk_smul (k : rowIsometrySubgroup₀ w.Completion) (c : ℂ) (f : AdelicGL2 (𝓞 K) K → ℂ) :
-    Rk k (c • f) = c • Rk k f := rfl
 
 theorem ideleNorm_det_incl (k : rowIsometrySubgroup₀ w.Completion) :
     NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det (incl w k)) = 1 := by

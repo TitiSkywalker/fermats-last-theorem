@@ -20,22 +20,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {Y : Scheme.{u}}
 
-lemma map_map {O₁ O₂ O₃ : Y.Opens} (f : O₂ ⟶ O₁) (g : O₃ ⟶ O₂) (c : Γ(Y, O₁)) :
-    Y.presheaf.map g.op (Y.presheaf.map f.op c) = Y.presheaf.map (g ≫ f).op c := by
-  rw [op_comp, Functor.map_comp]; rfl
-
-lemma map_irrel {O₁ O₂ : Y.Opens} (f g : O₂ ⟶ O₁) (c : Γ(Y, O₁)) :
-    Y.presheaf.map f.op c = Y.presheaf.map g.op c := by
-  rw [Subsingleton.elim f g]
-
-lemma mmap_mmap (N : Y.Modules) {O₁ O₂ O₃ : Y.Opens} (f : O₂ ⟶ O₁) (g : O₃ ⟶ O₂) (c : Γ(N, O₁)) :
-    N.presheaf.map g.op (N.presheaf.map f.op c) = N.presheaf.map (g ≫ f).op c := by
-  rw [op_comp, Functor.map_comp]; rfl
-
-lemma mmap_irrel (N : Y.Modules) {O₁ O₂ : Y.Opens} (f g : O₂ ⟶ O₁) (c : Γ(N, O₁)) :
-    N.presheaf.map f.op c = N.presheaf.map g.op c := by
-  rw [Subsingleton.elim f g]
-
 lemma image_top_of_isIso {P₂ P₁ : Scheme.{u}} (θ : P₂ ⟶ P₁) [IsIso θ] : θ ''ᵁ ⊤ = ⊤ := by
   rw [Scheme.Hom.image_top_eq_opensRange, Scheme.Hom.opensRange_of_isIso]
 

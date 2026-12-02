@@ -23,9 +23,6 @@ local notation "𝒜" => MvPolynomial.homogeneousSubmodule (Fin (n + 1)) R
 def linForm (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (i : Fin (n + 1)) : MvPolynomial (Fin (n + 1)) R :=
   ∑ j, C (M i j) * X j
 
-theorem linForm_eq_mulVec (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) :
-    linForm R n M = Matrix.mulVec (M.map C) X := rfl
-
 theorem isHomogeneous_linForm (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (i : Fin (n + 1)) :
     (linForm R n M i).IsHomogeneous 1 :=
   IsHomogeneous.sum _ _ _ fun j _ => isHomogeneous_C_mul_X (M i j) j
@@ -40,9 +37,6 @@ def linSubst (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) : 𝒜 →+*ᵍ 𝒜 whe
     have h := hp.aeval (linForm R n M) (isHomogeneous_linForm R n M)
     rw [one_mul] at h
     exact (mem_homogeneousSubmodule i _).mpr h
-
-theorem linSubst_apply (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (p : MvPolynomial (Fin (n + 1)) R) :
-    linSubst R n M p = MvPolynomial.aeval (linForm R n M) p := rfl
 
 @[simp] theorem linSubst_X (M : Matrix (Fin (n + 1)) (Fin (n + 1)) R) (i : Fin (n + 1)) :
     linSubst R n M (X i) = linForm R n M i :=

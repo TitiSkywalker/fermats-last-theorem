@@ -89,10 +89,6 @@ theorem exists_ringHom_of_matrix {p : ℕ} [Fact p.Prime] {R : Type} [Ring R] {S
   · show (p : ℚ_[p]) • ((p : ℚ_[p])⁻¹ • (A e).map ((↑) : ℤ_[p] → ℚ_[p])) = _
     rw [smul_smul, mul_inv_cancel₀ hp, one_smul]
 
-theorem map_coe_injective {p : ℕ} [Fact p.Prime] :
-    Function.Injective (fun A : Matrix (Fin 2) (Fin 2) ℤ_[p] => A.map ((↑) : ℤ_[p] → ℚ_[p])) :=
-  fun A B h => Matrix.ext fun i j => PadicInt.ext (by simpa using congrFun (congrFun h i) j)
-
 end ReduceE1
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalODModule_exists_ringHom_centralizer_matrix_smul_eq_map_and_nsmul_apply_rigidification_eq.ReduceE1"
 

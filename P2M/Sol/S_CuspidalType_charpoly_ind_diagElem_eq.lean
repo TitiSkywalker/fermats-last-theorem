@@ -369,13 +369,6 @@ private theorem _root_.CuspidalType.IndPerm.smul_mk (g : GL2 q) (v : Fin 2 → Z
 
 p2m_export "CuspidalType.IndPerm" "smul_mk"
 
-theorem ind_eq_permLin (K : Type*) [Field K] (g : GL2 q) :
-    ind q K g = permLin K (MulAction.toPermHom (GL2 q) (ProjLine q) g) := by
-  rw [Representation.ofMulActionFinsupp_def]; rfl
-
-theorem card_projLine' [Fintype (ProjLine q)] : Fintype.card (ProjLine q) = q + 1 := by
-  rw [← Nat.card_eq_fintype_card, card_projLine]
-
 end CuspidalType.IndPerm
 
 namespace CuspidalType
@@ -478,17 +471,6 @@ theorem smul_eq_self_iff {b : (ZMod q)ˣ} (hb : b ≠ 1) (x : ProjLine q) :
         have := congrFun hc 0
         simp [Units.smul_def] at this
         exact this.symm
-
-theorem card_fixed {b : (ZMod q)ˣ} (hb : b ≠ 1) [Fintype (ProjLine q)]
-    [DecidablePred fun x : ProjLine q => diagElem q b • x = x] :
-    Fintype.card {x : ProjLine q // diagElem q b • x = x} = 2 := by
-  classical
-  rw [Fintype.card_subtype]
-  have hset : (Finset.univ.filter fun x : ProjLine q => diagElem q b • x = x) = {P0 q, P1 q} := by
-    ext x
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert, Finset.mem_singleton]
-    exact smul_eq_self_iff q hb x
-  rw [hset, Finset.card_pair (P0_ne_P1 q)]
 
 theorem charpoly_ind_diagElem (K : Type*) [Field K] (a : (ZMod q)ˣ) (ha : a ≠ 1) :
     LinearMap.charpoly (ind q K (diagElem q a)) = (X - 1) ^ 2 * (X ^ orderOf a - 1) ^ ((q - 1) / orderOf a) := by

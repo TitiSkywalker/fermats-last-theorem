@@ -50,19 +50,6 @@ def Wstd (v : HeightOneSpectrum (𝓞 K)) : Set (GL (Fin 2) (L ⊗[K] v.adicComp
   {x | ∀ i j, ((x : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) i j ∈
     AutomorphicForm.semiLocalIntegers K L v}
 
-def Wfirst (v : HeightOneSpectrum (𝓞 K)) (y : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
-    Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :=
-  {x | ∃ g : GL (Fin 2) (v.adicCompletion K),
-    (∀ i j, (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j ∈ v.adicCompletionIntegers K) ∧
-    y⁻¹ * x * y = AutomorphicForm.toTensorGL K L (v.adicCompletion K) g}
-
-def Wsecond (v : HeightOneSpectrum (𝓞 K)) : Set (GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :=
-  ⋃ n : ℕ, {x : GL (Fin 2) (L ⊗[K] v.adicCompletion K) | ∃ s : (v.adicCompletion K)ˣ,
-    Valued.v (s : v.adicCompletion K) = WithZero.exp (-(n : ℤ)) ∧
-    Matrix.GeneralLinearGroup.det x =
-      Units.map (Algebra.TensorProduct.includeRight :
-        v.adicCompletion K →ₐ[K] L ⊗[K] v.adicCompletion K).toRingHom.toMonoidHom s}
-
 def Lfirst (v : HeightOneSpectrum (𝓞 K)) (δv y : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :
     Set (Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) :=
   Dloc K L σ v δv ∩ {x | ∃ m : Matrix (Fin 2) (Fin 2) (v.adicCompletion K),
@@ -388,17 +375,6 @@ theorem isOpen_image_colv (v : HeightOneSpectrum (𝓞 K)) (b : Fin 2 → L)
       rw [← hDv]; exact x.2
   rw [hset]
   exact e.isOpenMap _ (hV.preimage continuous_subtype_val)
-
-omit σ in
-
-theorem isOpen_image_colv' (v : HeightOneSpectrum (𝓞 K)) (b : Fin 2 → L)
-    (D V : Set (Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)))
-    (Dv : Submodule (v.adicCompletion K) (Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)))
-    (e : Dv ≃L[v.adicCompletion K] (Fin 2 → L ⊗[K] v.adicCompletion K))
-    (hDv : (Dv : Set (Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K))) = D)
-    (he : ∀ x : Dv, e x = (x : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)).mulVec (fun i => b i ⊗ₜ[K] 1))
-    (hV : IsOpen V) : IsOpen (colv K L v b '' (D ∩ V)) := by
-  rw [Set.inter_comm]; exact isOpen_image_colv K L v b D V Dv e hDv he hV
 
 omit σ in
 

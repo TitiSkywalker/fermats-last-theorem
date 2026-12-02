@@ -8,63 +8,6 @@ universe u v
 
 namespace P2mWs2AffEtale
 
-theorem isDomain_of_isPrincipal_maximalIdeal
-    (A : Type*) [CommRing A] [IsLocalRing A] [IsNoetherianRing A] [IsReduced A]
-    (h : (IsLocalRing.maximalIdeal A).IsPrincipal) : IsDomain A := by
-  classical
-  obtain ⟨ϖ, hϖ⟩ := h
-  replace hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ} := hϖ
-  have hpow : ∀ n : ℕ, IsLocalRing.maximalIdeal A ^ n = Ideal.span {ϖ ^ n} := fun n ↦ by
-    rw [hϖ, Ideal.span_singleton_pow]
-  have hinf : ⨅ n : ℕ, IsLocalRing.maximalIdeal A ^ n = ⊥ :=
-    Ideal.iInf_pow_eq_bot_of_isLocalRing _ (IsLocalRing.maximalIdeal.isMaximal A).ne_top
-  have key : ∀ a : A, a ≠ 0 → ∃ (n : ℕ) (u : A), IsUnit u ∧ a = u * ϖ ^ n := by
-    intro a ha
-    have hex : ∃ n : ℕ, a ∉ IsLocalRing.maximalIdeal A ^ n := by
-      by_contra hcon
-      push Not at hcon
-      have hmem : a ∈ ⨅ n : ℕ, IsLocalRing.maximalIdeal A ^ n := Ideal.mem_iInf.mpr hcon
-      rw [hinf, Ideal.mem_bot] at hmem
-      exact ha hmem
-    have hN := Nat.find_spec hex
-    have hNmin : ∀ m < Nat.find hex, a ∈ IsLocalRing.maximalIdeal A ^ m := fun m hm ↦ by
-      have := Nat.find_min hex hm
-      simpa using this
-    obtain ⟨k, hk⟩ : ∃ k, Nat.find hex = k + 1 := by
-      refine Nat.exists_eq_add_one.mpr (Nat.pos_of_ne_zero fun h0 ↦ ?_)
-      rw [h0, pow_zero, Ideal.one_eq_top] at hN
-      exact hN trivial
-    have hak : a ∈ Ideal.span {ϖ ^ k} := by rw [← hpow]; exact hNmin k (by omega)
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hak
-    refine ⟨k, c, ?_, rfl⟩
-    by_contra hcu
-    have hcm : c ∈ IsLocalRing.maximalIdeal A :=
-      (IsLocalRing.mem_maximalIdeal c).mpr (mem_nonunits_iff.mpr hcu)
-    rw [hϖ] at hcm
-    obtain ⟨d, rfl⟩ := Ideal.mem_span_singleton'.mp hcm
-    apply hN
-    rw [hk, hpow]
-    exact Ideal.mem_span_singleton'.mpr ⟨d, by ring⟩
-  have hnz : NoZeroDivisors A := by
-    refine ⟨fun {a b} hab ↦ ?_⟩
-    by_contra hcon
-    push Not at hcon
-    obtain ⟨ha, hb⟩ := hcon
-    obtain ⟨n, u, hu, rfl⟩ := key a ha
-    obtain ⟨m, v, hv, rfl⟩ := key b hb
-    have hϖ0 : ϖ ^ (n + m) = 0 := by
-      have : u * v * ϖ ^ (n + m) = 0 := by rw [← hab]; ring
-      exact (hu.mul hv).mul_right_eq_zero.mp this
-    have hϖ0' : ϖ = 0 := IsNilpotent.eq_zero ⟨n + m, hϖ0⟩
-    subst hϖ0'
-    rcases n with _ | n
-    · rcases m with _ | m
-      · simp only [pow_zero, mul_one] at hab
-        exact (hu.mul hv).ne_zero hab
-      · exact hb (by simp)
-    · exact ha (by simp)
-  exact NoZeroDivisors.to_isDomain A
-
 theorem exists_notMem_isDomain_away
     {R Rp : Type*} [CommRing R] [CommRing Rp] [Algebra R Rp] [IsNoetherianRing R] [IsReduced R]
     (P : Ideal R) [P.IsPrime] [IsLocalization.AtPrime Rp P] [IsDomain Rp] :

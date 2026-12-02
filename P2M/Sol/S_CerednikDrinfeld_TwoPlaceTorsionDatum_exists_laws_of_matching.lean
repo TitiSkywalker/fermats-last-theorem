@@ -117,9 +117,6 @@ variable (Dm : JPrimeTorsionDatum p E V A) (H' : HeckeData D')
 @[scoped simp] theorem transport_hecke : (Dm.transport H' e hiso).hecke = Dm.hecke := rfl
 @[scoped simp] theorem transport_gal : (Dm.transport H' e hiso).gal = Dm.gal := rfl
 @[scoped simp] theorem transport_toric : (Dm.transport H' e hiso).toric = Dm.toric := rfl
-theorem transport_invariants : (Dm.transport H' e hiso).invariants = Dm.invariants := rfl
-theorem transport_toricEquiv_apply (t : ↥Dm.toric) :
-    (Dm.transport H' e hiso).toricEquiv t = (Dm.toricEquiv t) ∘ₗ (e.symm : ↥(ribbonKernel D') →ₗ[ℤ] ↥(ribbonKernel Dm.D)) := rfl
 theorem transport_sp_apply (t : ↥Dm.invariants) :
     (Dm.transport H' e hiso).sp t = psi e hiso (Dm.sp t) := rfl
 

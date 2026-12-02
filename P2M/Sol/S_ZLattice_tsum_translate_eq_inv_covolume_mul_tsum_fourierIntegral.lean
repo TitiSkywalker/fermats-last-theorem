@@ -51,20 +51,6 @@ theorem piFourierIntegral_eq_fourier_euclidean (h : SchwartzMap (d → ℝ) ℂ)
   rw [← hinner, mul_comm]
   rfl
 
-theorem SchwartzMap.tsum_intVec_eq_tsum_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) :
-    ∑' n : d → ℤ, h (intVec n) = ∑' m : d → ℤ, piFourierIntegral h (intVec m) := by
-  set f : SchwartzMap (EuclideanSpace ℝ d) ℂ :=
-    SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)) h with hf
-  have key := _root_.SchwartzMap.tsum_eq_tsum_fourier_euclideanSpace f 0
-  simp only [zero_add, inner_zero_right, AddChar.map_zero_eq_one, Circle.coe_one, mul_one] at key
-  have hL : ∀ n : d → ℤ, f (WithLp.toLp 2 (fun i ↦ (n i : ℝ))) = h (intVec n) := fun n => by
-    simp only [hf, SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
-    rfl
-  have hR : ∀ m : d → ℤ, 𝓕 f (WithLp.toLp 2 (fun i ↦ (m i : ℝ))) = piFourierIntegral h (intVec m) :=
-    fun m => by rw [piFourierIntegral_eq_fourier_euclidean h (intVec m)]; rfl
-  simp only [hL, hR] at key
-  exact key
-
 theorem SchwartzMap.tsum_add_intVec_eq_tsum_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ)
     (x : d → ℝ) :
     ∑' n : d → ℤ, h (x + intVec n)

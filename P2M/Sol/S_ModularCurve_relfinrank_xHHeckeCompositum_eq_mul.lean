@@ -43,9 +43,6 @@ theorem T_zpow_mem_Gamma1 (M : ℕ) (j : ℤ) : ModularGroup.T ^ j ∈ Gamma1 M 
 theorem T_zpow_mem_Gamma0 (n : ℕ) (j : ℤ) : ModularGroup.T ^ j ∈ Gamma0 n :=
   Subgroup.zpow_mem _ (T_mem_Gamma0 n) j
 
-theorem T_mem_inf (M t : ℕ) : ModularGroup.T ∈ Gamma1 M ⊓ Gamma0 t :=
-  Subgroup.mem_inf.mpr ⟨T_mem_Gamma1 M, T_mem_Gamma0 t⟩
-
 theorem Gamma0_mul_inf_Gamma0_mul (M ℓ ℓ' : ℕ) (h : Nat.Coprime ℓ ℓ') :
     Gamma0 (M * ℓ) ⊓ Gamma0 (M * ℓ') = Gamma0 (M * ℓ * ℓ') := by
   ext A
@@ -234,34 +231,6 @@ theorem exists_mul_eq_of_mem_Gamma1 (M ℓ ℓ' : ℕ) [NeZero ℓ'] (hcop : Nat
   calc g = g * ModularGroup.T ^ j * ModularGroup.T ^ (-j) := by
           rw [mul_assoc, ← _root_.zpow_add, add_neg_cancel, zpow_zero, mul_one]
     _ = a * (b₀ * ModularGroup.T ^ (-j)) := by rw [hgT, mul_assoc]
-
-theorem relIndex_le_relIndex_inf (M ℓ ℓ' : ℕ) [NeZero M] [NeZero ℓ'] (hcop : Nat.Coprime ℓ ℓ') :
-    (Gamma1 M ⊓ Gamma0 (M * ℓ')).relIndex (Gamma1 M) ≤
-      (Gamma1 M ⊓ Gamma0 (M * ℓ')).relIndex (Gamma1 M ⊓ Gamma0 (M * ℓ)) := by
-  classical
-  set B := Gamma1 M ⊓ Gamma0 (M * ℓ') with hB
-  set A := Gamma1 M ⊓ Gamma0 (M * ℓ) with hA
-  have hle : A ≤ Gamma1 M := inf_le_left
-  let e := Subgroup.quotientSubgroupOfEmbeddingOfLE B hle
-  have hsurj : Function.Surjective e := by
-    intro q
-    induction q using QuotientGroup.induction_on with
-    | H g =>
-      obtain ⟨a, ha, b, hb, hgab⟩ := exists_mul_eq_of_mem_Gamma1 M ℓ ℓ' hcop g.2
-      refine ⟨QuotientGroup.mk ⟨a, ha⟩, ?_⟩
-      rw [Subgroup.quotientSubgroupOfEmbeddingOfLE_apply_mk]
-      apply QuotientGroup.eq.mpr
-      rw [Subgroup.mem_subgroupOf]
-      have : ((Subgroup.inclusion hle ⟨a, ha⟩)⁻¹ * g : ↥(Gamma1 M)) = ⟨b, hb.1⟩ := by
-        ext1
-        simp [hgab]
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_inclusion]
-      rw [hgab, ← mul_assoc, inv_mul_cancel, one_mul]
-      exact hb
-  have hcard : Nat.card (↥A ⧸ B.subgroupOf A) = Nat.card (↥(Gamma1 M) ⧸ B.subgroupOf (Gamma1 M)) :=
-    Nat.card_eq_of_bijective e ⟨e.injective, hsurj⟩
-  show (B.subgroupOf (Gamma1 M)).index ≤ (B.subgroupOf A).index
-  rw [Subgroup.index, Subgroup.index, hcard]
 
 theorem T_mem_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : ModularGroup.T ∈ CohCarrier.GammaH M H :=
   ModularCurve.translation_mem_GammaH M H
@@ -510,9 +479,6 @@ def qExpAlg (ℓ : ℕ) [NeZero ℓ] : LaurentSeries K →ₐ[K] LaurentSeries K
 
 @[scoped simp]
 theorem qExpAlg_apply (ℓ : ℕ) [NeZero ℓ] (f : LaurentSeries K) : qExpAlg K ℓ f = qExpand K ℓ f :=
-  rfl
-
-theorem coe_qExpAlg (ℓ : ℕ) [NeZero ℓ] : (⇑(qExpAlg K ℓ) : LaurentSeries K → LaurentSeries K) = qExpand K ℓ :=
   rfl
 
 theorem adjoin_qExpand_image (ℓ : ℕ) [NeZero ℓ] (X : IntermediateField K (LaurentSeries K)) :

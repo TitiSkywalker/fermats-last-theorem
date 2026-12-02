@@ -53,23 +53,6 @@ theorem subst_omega_toFam (P : MvPolynomial ℕ ℤ) :
   congr 1
   exact RingHom.ext_int _ _
 
-theorem k3 (p : ℕ) [hp : Fact p.Prime] (f : MvPowerSeries ℕ R)
-    (hf0 : MvPowerSeries.constantCoeff f = 0) :
-    MvPowerSeries.subst (fun m : ℕ => (PowerSeries.X : PowerSeries R) ^ (m + 1))
-        (MvPowerSeries.subst (projFam R p) f)
-      = MvPowerSeries.subst (MvFormalGroup.CartierModule.curveFam R) f := by
-  have hp2 : 2 ≤ p := hp.out.two_le
-  rw [MvPowerSeries.subst_comp_subst_apply (hasSubst_projFam R hp2) (hasSubst_omega R)]
-  congr 1
-  funext k
-  rw [projFam_apply, subst_omega_toFam]
-  have h := aeval_omegaInv_projPoly (PowerSeries.X : PowerSeries R) hp2 k
-  rw [aeval_int_eq] at h
-  rw [h]
-  cases k with
-  | zero => rfl
-  | succ k => rfl
-
 theorem k1b (n : ℕ) (hn : 0 < n) (G : MvPowerSeries ℕ R)
     (hG0 : MvPowerSeries.constantCoeff G = 0) :
     MvPowerSeries.subst (fun m : ℕ => (PowerSeries.X : PowerSeries R) ^ (m + 1))

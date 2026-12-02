@@ -266,28 +266,6 @@ variable {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat
   {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
   {k : Type u} [Field k] (s : Spec (CommRingCat.of k) ⟶ T)
 
-noncomputable def coverOfFibre (𝒱 : C.TwoAffineOpenCover) : (pullback c (s ≫ t)).TwoAffineOpenCover :=
-  haveI : IsAffineHom (pullback.fst c (s ≫ t)) :=
-    MorphismProperty.pullback_fst (P := @IsAffineHom) _ _ inferInstance
-  { U0 := (pullback.fst c (s ≫ t)) ⁻¹ᵁ 𝒱.U0
-    U1 := (pullback.fst c (s ≫ t)) ⁻¹ᵁ 𝒱.U1
-    isAffineOpen_U0 := 𝒱.isAffineOpen_U0.preimage _
-    isAffineOpen_U1 := 𝒱.isAffineOpen_U1.preimage _
-    sup_eq_top := by rw [← Scheme.Hom.preimage_sup, 𝒱.sup_eq_top]; rfl
-    isAffineOpen_inf := by rw [← Scheme.Hom.preimage_inf]; exact 𝒱.isAffineOpen_inf.preimage _ }
-
-theorem zeroSchemeIdeal_eq_of_forall_finrank_H0_eq_one (𝒱 : C.TwoAffineOpenCover) (M : (pullback c t).Modules) (hM : Scheme.Modules.IsInvertible M)
-    (h0 : ∀ 𝒲 : (pullback (pullback.snd c t) s).TwoAffineOpenCover,
-      Module.finrank k (𝒲.sectionsOf (fibreAt c t s) (fibreModule c t s M)).H0 = 1)
-    (σ₀ σ : 𝟙_ (pullback c (s ≫ t)).Modules ⟶ (Scheme.Modules.pullback (mapOnProdOver c s rfl)).obj M)
-    (hσ₀ : σ₀ ≠ 0) (hσ : σ ≠ 0) :
-    Scheme.Modules.zeroSchemeIdeal σ = Scheme.Modules.zeroSchemeIdeal σ₀ := by
-  obtain ⟨𝒲, ⟨e2⟩, -⟩ := exists_twoAffineOpenCover_fibre_linearEquiv_sectionsOf_of_isPullback c t M s
-    (pullback.snd c (s ≫ t)) (mapOnProdOver c s rfl) (isPullback_mapOnProdOver c s rfl)
-    ((Scheme.Modules.pullback (mapOnProdOver c s rfl)).obj M) (Iso.refl _) (coverOfFibre c t s 𝒱)
-  exact zeroSchemeIdeal_eq_of_finrank_H0_eq_one (pullback.snd c (s ≫ t)) _ (hM.pullback _) (coverOfFibre c t s 𝒱)
-    (by rw [e2.finrank_eq, h0 𝒲]) σ₀ σ hσ₀ hσ
-
 end AlgebraicGeometry.RelPicard.H0LINK
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_exists_opens_range_subset_iff_forall_support_zeroSchemeIdeal_subset_of_forall_fibre.AlgebraicGeometry P2MW.S_AlgebraicGeometry_RelPicard_exists_opens_range_subset_iff_forall_support_zeroSchemeIdeal_subset_of_forall_fibre.AlgebraicGeometry.RelPicard P2MW.S_AlgebraicGeometry_RelPicard_exists_opens_range_subset_iff_forall_support_zeroSchemeIdeal_subset_of_forall_fibre.AlgebraicGeometry.RelPicard.FinTransport"
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_exists_opens_range_subset_iff_forall_support_zeroSchemeIdeal_subset_of_forall_fibre.AlgebraicGeometry P2MW.S_AlgebraicGeometry_RelPicard_exists_opens_range_subset_iff_forall_support_zeroSchemeIdeal_subset_of_forall_fibre.AlgebraicGeometry.RelPicard P2MW.S_AlgebraicGeometry_RelPicard_exists_opens_range_subset_iff_forall_support_zeroSchemeIdeal_subset_of_forall_fibre.AlgebraicGeometry.RelPicard.FinTransport"

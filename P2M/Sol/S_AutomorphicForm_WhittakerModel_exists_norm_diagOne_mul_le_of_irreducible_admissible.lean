@@ -58,11 +58,6 @@ theorem v_sub_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x �
     Valued.v (x - y) ≤ γ := by
   rw [sub_eq_add_neg]; exact v_add_le hx (by rwa [Valuation.map_neg])
 
-theorem v_mul_le {x y : v.adicCompletion K} {a b : ℤ} (hx : Valued.v x ≤ WithZero.exp a)
-    (hy : Valued.v y ≤ WithZero.exp b) : Valued.v (x * y) ≤ WithZero.exp (a + b) := by
-  rw [Valuation.map_mul, WithZero.exp_add]
-  exact mul_le_mul' hx hy
-
 theorem exp_neg_succ_lt_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) < (1 : ℤᵐ⁰) := by
   rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
 
@@ -98,15 +93,6 @@ theorem v_eq_one_of_sub_one {x : v.adicCompletion K} {n : ℕ}
 
 theorem ne_zero_of_v_eq_one {x : v.adicCompletion K} (hx : Valued.v x = 1) : x ≠ 0 := by
   intro h; rw [h, Valuation.map_zero] at hx; exact zero_ne_one hx
-
-theorem v_inv_sub_one {x : v.adicCompletion K} {n : ℕ}
-    (hx : Valued.v (x - 1) ≤ WithZero.exp (-((n : ℤ) + 1))) :
-    Valued.v (x⁻¹ - 1) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
-  have h1 := v_eq_one_of_sub_one hx
-  have hx0 := ne_zero_of_v_eq_one h1
-  have : x⁻¹ - 1 = x⁻¹ * (-(x - 1)) := by field_simp; ring
-  rw [this, Valuation.map_mul, Valuation.map_neg, map_inv₀, h1, inv_one, one_mul]
-  exact hx
 
 theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ WithZero.exp m} := by
   obtain ⟨ϖ, hϖ⟩ := exists_uniformizer K v
@@ -189,9 +175,6 @@ theorem unipotent_mul (x y : F) :
       UnramifiedWhittaker.unipotent (x + y) := by
   apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe] <;> ring
 
-theorem unipotent_zero : (UnramifiedWhittaker.unipotent (0 : F) : G) = 1 := by
-  apply gl_eq_of_entries <;> simp [unipotent_coe]
-
 theorem diagOne_mul_unipotent (a : Fˣ) (x : F) :
     (AdelicLevel.diagOne a : G) * UnramifiedWhittaker.unipotent x =
       UnramifiedWhittaker.unipotent ((a : F) * x) * AdelicLevel.diagOne a := by
@@ -232,8 +215,6 @@ def lvl (n : ℕ) : ℤᵐ⁰ := WithZero.exp (-((n : ℤ) + 1))
 
 theorem lvl_le_one (n : ℕ) : lvl n ≤ 1 := exp_neg_succ_le_one n
 
-theorem lvl_lt_one (n : ℕ) : lvl n < 1 := exp_neg_succ_lt_one n
-
 theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
@@ -243,10 +224,6 @@ theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : 
 theorem v_mul_le_lvl_right {n : ℕ} {x y : F} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ lvl n) :
     Valued.v (x * y) ≤ lvl n := by
   rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
-
-theorem v_le_one_of_sub_one_le {n : ℕ} {x : F} (hx : Valued.v (x - 1) ≤ lvl n) : Valued.v x ≤ 1 := by
-  have : x = (x - 1) + 1 := by ring
-  rw [this]; exact v_add_le (hx.trans (lvl_le_one n)) (by simp)
 
 structure IsCong (n : ℕ) (m : Mat) : Prop where
   h00 : Valued.v (m 0 0 - 1) ≤ lvl n
@@ -482,11 +459,6 @@ theorem isLocalLevelOne_top_of_integral {m : Mat}
   · rw [AdelicLevel.idealBound_top]
     exact v_sub_le ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mp (h 1 1)) (by simp)
 
-theorem mem_localLevelOne_top_of_mem_localIntegralSet {k : G}
-    (hk : k ∈ AutomorphicForm.localIntegralSet K v) : k ∈ AdelicDock.localLevelOne (𝓞 K) K v ⊤ := by
-  rw [AdelicDock.mem_localLevelOne_iff]
-  exact ⟨isLocalLevelOne_top_of_integral hk.1, isLocalLevelOne_top_of_integral hk.2⟩
-
 theorem diagOne_mem_localLevelOne_top {t : Fˣ} (ht : Valued.v (t : F) = 1) :
     (AdelicLevel.diagOne t : G) ∈ AdelicDock.localLevelOne (𝓞 K) K v ⊤ := by
   have key : ∀ u : Fˣ, Valued.v (u : F) = 1 →
@@ -563,9 +535,6 @@ def fixedSp (V : Submodule ℂ (G → ℂ)) (n : ℕ) : Submodule ℂ (G → ℂ
   smul_mem' := by
     rintro c a ⟨ha, ha'⟩
     exact ⟨V.smul_mem c ha, fun k hk => by rw [rt_smul, ha' k hk]⟩
-
-theorem mem_fixedSp {V : Submodule ℂ (G → ℂ)} {n : ℕ} {u : G → ℂ} :
-    u ∈ fixedSp K v V n ↔ u ∈ V ∧ ∀ k ∈ congr K v n, rt k u = u := Iff.rfl
 
 theorem finite_fixedSp {ψ : AddChar F ℂ} {V : Submodule ℂ (G → ℂ)} (hV : WhittData ψ V) (n : ℕ) :
     Module.Finite ℂ (fixedSp K v V n) := by
@@ -673,13 +642,6 @@ def resLift (r : 𝓀) : 𝒪 := (IsLocalRing.residue_surjective r).choose
 
 theorem residue_resLift (r : 𝓀) : IsLocalRing.residue 𝒪 (resLift r) = r :=
   (IsLocalRing.residue_surjective r).choose_spec
-
-theorem v_le_exp_neg_one_of_residue_eq {x y : 𝒪} (h : IsLocalRing.residue 𝒪 x = IsLocalRing.residue 𝒪 y) :
-    Valued.v ((x : F) - (y : F)) ≤ WithZero.exp (-1 : ℤ) := by
-  rw [← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff,
-    AdelicHaar.mem_maximalIdeal_iff_valued_lt_one] at h
-  rw [← v_lt_one_iff]
-  simpa using h
 
 def repU (ϖ : F) (n : ℕ) (r : 𝓀) : G := UnramifiedWhittaker.unipotent (ϖ ^ (n + 1) * (resLift r : F))
 
@@ -832,10 +794,6 @@ def Nsp : Submodule ℂ (G → ℂ) where
   smul_mem' := by
     rintro c f ⟨m, h⟩
     exact ⟨m, fun y hy => by rw [Pi.smul_apply, h y hy, smul_zero]⟩
-
-theorem mem_Nsp {f : G → ℂ} :
-    f ∈ Nsp K v ↔ ∃ m : ℤ, ∀ y : Fˣ, Valued.v (y : F) ≤ WithZero.exp m → f (AdelicLevel.diagOne y) = 0 :=
-  Iff.rfl
 
 theorem rt_aElt_mem_Nsp {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) {f : G → ℂ} (hf : f ∈ Nsp K v) :
     rt (aElt ϖ hϖ) f ∈ Nsp K v := by

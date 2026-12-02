@@ -309,11 +309,6 @@ theorem constantCoeff_UAt (ha : MvPowerSeries.constantCoeff a = 0) :
     MvPowerSeries.constantCoeff (UAt W C a) = 0 := by
   simp [UAt, constantCoeff_wAt ha]
 
-theorem constantCoeff_denAt (ha : MvPowerSeries.constantCoeff a = 0) :
-    MvPowerSeries.constantCoeff (denAt W C a) = 1 := by
-  rw [denAt_eq ha]
-  simp [ha, constantCoeff_wAt ha]
-
 theorem isUnit_invDenAt (ha : MvPowerSeries.constantCoeff a = 0) : IsUnit (invDenAt W C a) :=
   IsUnit.of_mul_eq_one_right _ (denAt_mul_invDenAt ha)
 
@@ -482,11 +477,6 @@ theorem equivEq_symm_add {F : Type*} [Field F] [DecidableEq F] (D : VariableChan
       = (Affine.Point.equivOfVariableChangeEq h).symm P + (Affine.Point.equivOfVariableChangeEq h).symm Q := by
   subst h
   exact Affine.Point.vcInvFun_add D V P Q
-
-theorem equivEq_symm_injective {F : Type*} [Field F] [DecidableEq F] (D : VariableChange F)
-    (V V' : WeierstrassCurve.Affine F) (h : D • V = V') :
-    Function.Injective (Affine.Point.equivOfVariableChangeEq h).symm :=
-  (Affine.Point.equivOfVariableChangeEq h).symm.injective
 
 theorem genericPoint_psiAt [W.IsElliptic] [DecidableEq (GenK σ R)]
     (ha : MvPowerSeries.constantCoeff a = 0) (ha0 : a ≠ 0)

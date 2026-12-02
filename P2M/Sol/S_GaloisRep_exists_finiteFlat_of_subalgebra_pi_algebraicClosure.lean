@@ -388,8 +388,6 @@ def antipodeLin : B →ₗ[Rp p] B where
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
-theorem coe_antipodeLin (F : B) (x : X) : (antipodeLin H F : X → Qb) x = (F : X → Qb) (-x) := rfl
-
 theorem antipode_left (F : B) (y : X) :
     ((LinearMap.mul' (Rp p) B (LinearMap.rTensor B (antipodeLin H) (comulLin hp H F)) : B) :
       X → Qb) y = (F : X → Qb) 0 := by

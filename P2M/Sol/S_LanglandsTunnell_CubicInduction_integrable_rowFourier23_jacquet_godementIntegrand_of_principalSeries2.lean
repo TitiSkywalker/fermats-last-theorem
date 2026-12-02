@@ -53,9 +53,6 @@ theorem regular_selfDualHaarAt : (selfDualHaarAt ℚ p : Measure F).Regular := b
 theorem norm_le_iff_valued_le (x y : F) : ‖x‖ ≤ ‖y‖ ↔ Valued.v x ≤ Valued.v y :=
   Valued.toNormedField.norm_le_iff
 
-theorem norm_lt_iff_valued_lt (x y : F) : ‖x‖ < ‖y‖ ↔ Valued.v x < Valued.v y :=
-  Valued.toNormedField.norm_lt_iff
-
 theorem coe_modulus_eq_norm (x : F) : ((modulus x : ℝ≥0) : ℝ) = ‖x‖ := by
   rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ p x, coe_nnnorm]
 
@@ -97,12 +94,6 @@ theorem ext23_apply_castSucc (M : M2) (u : F × F) (i k : Fin 2) :
 theorem ext23_apply_last (M : M2) (u : F × F) (i : Fin 2) :
     ext23 p M u i (Fin.last 2) = if i = 0 then u.1 else u.2 := by
   simp only [ext23, Matrix.of_apply, Fin.lastCases_last]
-
-theorem ext23_apply_zero (M : M2) (u : F × F) (i : Fin 2) : ext23 p M u i 0 = M i 0 :=
-  ext23_apply_castSucc p M u i 0
-
-theorem ext23_apply_one (M : M2) (u : F × F) (i : Fin 2) : ext23 p M u i 1 = M i 1 :=
-  ext23_apply_castSucc p M u i 1
 
 theorem ext23_apply_two (M : M2) (u : F × F) (i : Fin 2) : ext23 p M u i 2 = if i = 0 then u.1 else u.2 :=
   ext23_apply_last p M u i
@@ -169,12 +160,6 @@ theorem mem_K0 (k : G₂) (h : ∀ i j, Valued.v ((k : M2) i j) ≤ 1)
       refine (Valuation.map_sub _ _ _).trans (max_le (hm 1 1) ?_)
       rw [Valuation.map_one]
   exact ⟨aux _ h, aux _ h'⟩
-
-theorem valued_le_one_of_mem_K0 {k : G₂} (hk : k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤) (i j : Fin 2) :
-    Valued.v ((k : M2) i j) ≤ 1 := by
-  rw [AdelicDock.mem_localLevelOne_iff] at hk
-  have := hk.1.1 i j
-  rwa [IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers] at this
 
 theorem valued_le_one_iff_norm_le_one (x : F) : Valued.v x ≤ 1 ↔ ‖x‖ ≤ 1 :=
   (Valued.toNormedField.norm_le_one_iff).symm

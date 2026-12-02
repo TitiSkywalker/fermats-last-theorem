@@ -516,32 +516,6 @@ theorem secant_slope_identity {x₁ y₁ x₂ y₂ : L}
       - a2*a3*x₁^2 + a2*x₁^2*y₁ + a3^2*y₁ - a3*a4*x₁ - a3*a6 - a3*x₁^3 + a4*x₁*y₁ + a6*y₁
       + x₁^3*y₁) * h₂
 
-theorem tangent_slope_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    -(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁)
-      * ((W.map A.subtype).toAffine.a₁*x₁*y₁ - (W.map A.subtype).toAffine.a₂*x₁^2
-        + 2*(W.map A.subtype).toAffine.a₃*y₁ - 2*(W.map A.subtype).toAffine.a₄*x₁
-        - 3*(W.map A.subtype).toAffine.a₆ + y₁^2) =
-    (y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁))
-      * (3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination (3*(W.map A.subtype).toAffine.a₁*y₁ - 6*(W.map A.subtype).toAffine.a₂*x₁
-    - 3*(W.map A.subtype).toAffine.a₄ - 9*x₁^2) * h₁
-
-theorem tangent_intercept_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁) =
-      -(x₁^3 - (W.map A.subtype).toAffine.a₄*x₁ - 2*(W.map A.subtype).toAffine.a₆
-        + (W.map A.subtype).toAffine.a₃*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination 2 * h₁
-
 theorem slope_div_intercept_estimate {x₁ y₁ x₂ y₂ τ : L}
     (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁)
     (h₂ : (W.map A.subtype).toAffine.Equation x₂ y₂)
@@ -1156,12 +1130,6 @@ theorem X_mem_of_nsmul_eq_zero' [DecidableEq L] {n : ℕ}
   refine hn ?_
   rw [← A.natCast_mem_nonunits_iff_residue_eq_zero]
   exact (formal_param_nsmul (W := W) h hx n).1 hP
-
-theorem X_mem_of_nsmul_eq_zero'' [DecidableEq L] (hΔ : (W.map (residue A)).Δ ≠ 0) {n : ℕ}
-    (hn : (n : ResidueField A) ≠ 0) {x y : L}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hP : n • (Affine.Point.some x y h : (W.map A.subtype).toAffine.Point) = 0) : x ∈ A :=
-  X_mem_of_nsmul_eq_zero' W hn h hP
 
 open Affine.Point in
 

@@ -36,31 +36,6 @@ theorem exists_chart :
     rw [Category.assoc, hι]; exact sq.w.symm
   exact ⟨pullback.lift _ _ hcompat, pullback.lift_fst _ _ _, pullback.lift_snd _ _ _⟩
 
-include hι in
-
-theorem mem_range_chart
-    (c : Spec (CommRingCat.of (κ ⊗[R] A)) ⟶ pullback f (Spec.map (CommRingCat.ofHom (algebraMap R κ))))
-    (hcfst : c ≫ pullback.fst _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := A)).toRingHom) ≫ ι)
-    (hcsnd : c ≫ pullback.snd _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := κ) (B := A))))
-    (x : ↥(pullback f (Spec.map (CommRingCat.ofHom (algebraMap R κ)))))
-    (hx : (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R κ)))).base x ∈ Set.range ι.base) :
-    x ∈ Set.range c.base := by
-  have sq := isPullback_SpecMap_of_isPushout _ _ _ _ (CommRingCat.isPushout_tensorProduct R κ A)
-  have s : IsPullback (c ≫ pullback.snd _ _)
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := A)).toRingHom))
-      (Spec.map (CommRingCat.ofHom (algebraMap R κ))) (ι ≫ f) := by
-    rw [hcsnd, hι]; exact sq
-  have H : IsPullback c
-      (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := A)).toRingHom))
-      (pullback.fst _ _) ι :=
-    IsPullback.of_right s hcfst (IsPullback.of_hasPullback _ _).flip
-  have hx' : x ∈ Set.range (pullback.fst (pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap R κ)))) ι).base := by
-    rw [Scheme.Pullback.range_fst]; exact hx
-  obtain ⟨t, rfl⟩ := hx'
-  exact ⟨H.isoPullback.inv.base t, by rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst]⟩
-
 end Chart
 
 section Invol

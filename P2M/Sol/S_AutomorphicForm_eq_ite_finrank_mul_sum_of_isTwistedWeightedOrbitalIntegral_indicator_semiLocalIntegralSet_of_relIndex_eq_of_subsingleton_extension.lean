@@ -26,11 +26,6 @@ section Setup
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (v : HeightOneSpectrum (𝓞 K))
 
-theorem liesOver_of_extension (w : v.Extension (𝓞 L)) : w.1.asIdeal.LiesOver v.asIdeal := by
-  refine ⟨?_⟩
-  have h := congrArg HeightOneSpectrum.asIdeal w.2
-  exact h.symm
-
 theorem nonempty_extension : Nonempty (v.Extension (𝓞 L)) := by
   haveI := v.isMaximal
   obtain ⟨Q, hQmax, hQover⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 L) v.asIdeal
@@ -100,10 +95,6 @@ theorem mem_semiLocalIntegers_iff_Φ (x : L ⊗[K] v.adicCompletion K) :
     have hw : w = w₀ K L v := Subsingleton.elim _ _
     subst hw
     exact h
-
-theorem semiLocalPlaceComponent_val (g : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) (p q : Fin 2) :
-    ((semiLocalPlaceComponent K L v (w₀ K L v) g : GL (Fin 2) ((w₀ K L v).1.adicCompletion L)) :
-        Matrix (Fin 2) (Fin 2) _) p q = Φ K L v hinert ((g : Matrix (Fin 2) (Fin 2) _) p q) := rfl
 
 variable (σ : L ≃ₐ[K] L)
 
@@ -382,10 +373,6 @@ theorem glPhi_val (g : GL (Fin 2) (L ⊗[K] Kv)) (p q : Fin 2) :
     ((glPhi K L v hinert g : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw) p q =
       Φ K L v hinert ((g : Matrix (Fin 2) (Fin 2) (L ⊗[K] Kv)) p q) := rfl
 
-theorem glPhi_symm_val (g : GL (Fin 2) Lw) (p q : Fin 2) :
-    (((glPhi K L v hinert).symm g : GL (Fin 2) (L ⊗[K] Kv)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] Kv)) p q =
-      (Φ K L v hinert).symm ((g : Matrix (Fin 2) (Fin 2) Lw) p q) := rfl
-
 abbrev thetaGL : GL (Fin 2) Lw →* GL (Fin 2) Lw :=
   Matrix.GeneralLinearGroup.map (θ K L v hinert σ).toAlgHom.toRingHom
 
@@ -507,13 +494,6 @@ def torusEquivE (T' : Subgroup (GL (Fin 2) (L ⊗[K] v.adicCompletion K)))
     continuous_toFun := Continuous.subtype_mk ((glPhi K L v hinert).continuous.comp continuous_subtype_val) _
     continuous_invFun :=
       Continuous.subtype_mk ((glPhi K L v hinert).symm.continuous.comp continuous_subtype_val) _ }
-
-theorem torusEquivE_apply_val (T' : Subgroup (GL (Fin 2) (L ⊗[K] v.adicCompletion K)))
-    (TE : Subgroup (GL (Fin 2) ((w₀ K L v).1.adicCompletion L)))
-    (h : TE = T'.map (glPhi K L v hinert).toMonoidHom) (t : T') :
-    ((torusEquivE K L v hinert T' TE h t : TE) : GL (Fin 2) ((w₀ K L v).1.adicCompletion L)) =
-      glPhi K L v hinert (t : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :=
-  rfl
 
 end TorusTransport
 

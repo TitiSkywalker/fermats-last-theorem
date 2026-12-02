@@ -36,8 +36,6 @@ def val (P : Pts E t) : SchemeHomOver t E.f := P
 @[scoped simp] theorem val_of (P : SchemeHomOver t E.f) : val E t (of E t P) = P := rfl
 @[scoped simp] theorem of_val (P : Pts E t) : of E t (val E t P) = P := rfl
 
-def equiv : SchemeHomOver t E.f ≃ Pts E t := Equiv.refl _
-
 scoped instance instZero : Zero (Pts E t) := ⟨E.L.one t⟩
 scoped instance instAdd : Add (Pts E t) := ⟨fun P Q => E.L.mul t P Q⟩
 scoped instance instNeg : Neg (Pts E t) := ⟨fun P => E.L.inv t P⟩
@@ -53,12 +51,6 @@ scoped instance instAddCommGroup : AddCommGroup (Pts E t) where
   add_comm := E.comm t
   zsmul := zsmulRec (fun n P => nsmulPt E.L t n P)
 
-theorem add_def (P Q : Pts E t) : P + Q = E.L.mul t P Q := rfl
-theorem zero_def : (0 : Pts E t) = E.L.one t := rfl
-theorem neg_def (P : Pts E t) : -P = E.L.inv t P := rfl
-
-theorem nsmul_eq_nsmulPt (n : ℕ) (P : Pts E t) : n • P = nsmulPt E.L t n P := rfl
-
 def actHom (m : ↥Λ) : Pts E t →+ Pts E t where
   toFun P := pushPt (E.act m) (E.act_over m) P
   map_zero' := by
@@ -71,17 +63,6 @@ def actHom (m : ↥Λ) : Pts E t →+ Pts E t where
     exact this.symm
   map_add' P Q := E.act_hom m t P Q
 
-theorem actHom_apply (m : ↥Λ) (P : Pts E t) : actHom E t m P = pushPt (E.act m) (E.act_over m) P := rfl
-
-theorem coe_actHom_apply (m : ↥Λ) (P : Pts E t) :
-    (val E t (actHom E t m P)).1 = (val E t P).1 ≫ E.act m := rfl
-
-theorem actHom_one (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) : actHom E t ⟨1, h⟩ = AddMonoidHom.id _ := by
-  ext P
-  apply Subtype.ext
-  show (val E t P).1 ≫ E.act ⟨1, h⟩ = (val E t P).1
-  rw [E.act_one h, Category.comp_id]
-
 theorem actHom_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]) ∈ Λ) :
     actHom E t ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ = (actHom E t x).comp (actHom E t y) := by
   ext P
@@ -92,39 +73,6 @@ theorem actHom_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]
 theorem actHom_add (x y : ↥Λ) : actHom E t (x + y) = actHom E t x + actHom E t y := by
   ext P
   exact E.act_add x y t P
-
-theorem actHom_mul' (x y : ℍ[ℚ, a, b]) (hx : x ∈ Λ) (hy : y ∈ Λ) (h : x * y ∈ Λ) :
-    actHom E t ⟨x * y, h⟩ = (actHom E t ⟨x, hx⟩).comp (actHom E t ⟨y, hy⟩) :=
-  actHom_mul E t ⟨x, hx⟩ ⟨y, hy⟩ h
-
-theorem actHom_zero : actHom E t (0 : ↥Λ) = 0 := by
-  have h2 := actHom_add E t (0 : ↥Λ) 0
-  rw [add_zero] at h2
-  have := congrArg (fun f => f - actHom E t (0 : ↥Λ)) h2
-  simp only [sub_self, add_sub_cancel_right] at this
-  exact this.symm
-
-theorem actHom_nsmul (k : ℕ) (m : ↥Λ) (P : Pts E t) : actHom E t (k • m) P = k • actHom E t m P := by
-  induction k with
-  | zero => rw [zero_smul, zero_smul, actHom_zero]; rfl
-  | succ k ih => rw [succ_nsmul, succ_nsmul, actHom_add, AddMonoidHom.add_apply, ih]
-
-theorem natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-  have : ((n : ℚ) : ℍ[ℚ, a, b]) = (n : ℤ) • (1 : ℍ[ℚ, a, b]) := by
-    rw [zsmul_eq_mul, mul_one]; norm_cast
-  rw [this]; exact Λ.smul_mem _ hΛ.one_mem
-
-theorem actHom_natCast (hΛ : IsOrder Λ) (n : ℕ) (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (P : Pts E t) :
-    actHom E t ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ P = n • P := by
-  induction n with
-  | zero =>
-    have e : (⟨(((0 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = 0 := by apply Subtype.ext; simp
-    rw [e, zero_smul, actHom_zero]; rfl
-  | succ n ih =>
-    have hn' : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := natCast_mem hΛ n
-    have e : (⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn'⟩ + ⟨1, hΛ.one_mem⟩ := by
-      apply Subtype.ext; push_cast; rfl
-    rw [e, actHom_add, AddMonoidHom.add_apply, ih hn', actHom_one, AddMonoidHom.id_apply, succ_nsmul]
 
 end Pts
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve.Pts"
@@ -153,16 +101,6 @@ theorem mem_iff (P : Pts E t) : P ∈ TorsPts E t n ↔ nsmulPt E.L t n P = E.L.
 
 theorem mem_iff_nsmul_eq_zero (P : Pts E t) : P ∈ TorsPts E t n ↔ n • P = 0 := Iff.rfl
 
-def equivSubtype : ↥(TorsPts E t n) ≃ {P : SchemeHomOver t E.f // nsmulPt E.L t n P = E.L.one t} := Equiv.refl _
-
-theorem natCard_eq :
-    Nat.card ↥(TorsPts E t n) = Nat.card {P : SchemeHomOver t E.f // nsmulPt E.L t n P = E.L.one t} := rfl
-
-theorem nsmul_eq_zero (P : ↥(TorsPts E t n)) : n • P = 0 := by
-  apply Subtype.ext
-  rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero]
-  exact (mem_iff_nsmul_eq_zero E t n P.1).1 P.2
-
 theorem actHom_mem (m : ↥Λ) {P : Pts E t} (hP : P ∈ TorsPts E t n) : Pts.actHom E t m P ∈ TorsPts E t n := by
   rw [mem_iff_nsmul_eq_zero] at hP ⊢
   rw [← map_nsmul, hP, map_zero]
@@ -174,16 +112,6 @@ def torsAct (m : ↥Λ) : ↥(TorsPts E t n) →+ ↥(TorsPts E t n) :=
 @[scoped simp] theorem coe_torsAct (m : ↥Λ) (P : ↥(TorsPts E t n)) :
     ((torsAct E t n m P) : Pts E t) = Pts.actHom E t m P := rfl
 
-theorem torsAct_apply_coe_coe (m : ↥Λ) (P : ↥(TorsPts E t n)) :
-    (Pts.val E t (torsAct E t n m P)).1 = (Pts.val E t (P : Pts E t)).1 ≫ E.act m := rfl
-
-theorem val_torsAct (m : ↥Λ) (P : ↥(TorsPts E t n)) :
-    Pts.val E t (torsAct E t n m P) = pushPt (E.act m) (E.act_over m) (Pts.val E t (P : Pts E t)) := rfl
-
-theorem torsAct_one (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) : torsAct E t n ⟨1, h⟩ = AddMonoidHom.id _ := by
-  ext P; apply Subtype.ext
-  rw [coe_torsAct, Pts.actHom_one]; rfl
-
 theorem torsAct_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]) ∈ Λ) :
     torsAct E t n ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ = (torsAct E t n x).comp (torsAct E t n y) := by
   ext P; apply Subtype.ext
@@ -192,24 +120,6 @@ theorem torsAct_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b
 theorem torsAct_add (x y : ↥Λ) : torsAct E t n (x + y) = torsAct E t n x + torsAct E t n y := by
   ext P; apply Subtype.ext
   rw [coe_torsAct, Pts.actHom_add]; rfl
-
-theorem torsAct_natCast (hΛ : IsOrder Λ) (m : ℕ) (hm : ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (P : ↥(TorsPts E t n)) :
-    torsAct E t n ⟨((m : ℚ) : ℍ[ℚ, a, b]), hm⟩ P = m • P := by
-  apply Subtype.ext
-  rw [coe_torsAct, Pts.actHom_natCast E t hΛ m hm, AddSubgroup.coe_nsmul]
-
-theorem torsAct_self_eq_zero (hΛ : IsOrder Λ) (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) :
-    torsAct E t n ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ = 0 := by
-  ext P
-  rw [torsAct_natCast E t n hΛ n hn, nsmul_eq_zero]; rfl
-
-theorem torsAct_eq_zero_of_eq_natCast_mul (hΛ : IsOrder Λ) (m m' : ↥Λ)
-    (h : (m : ℍ[ℚ, a, b]) = ((n : ℚ) : ℍ[ℚ, a, b]) * (m' : ℍ[ℚ, a, b])) : torsAct E t n m = 0 := by
-  have hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := Pts.natCast_mem hΛ n
-  obtain ⟨mv, hmv⟩ := m
-  change mv = ((n : ℚ) : ℍ[ℚ, a, b]) * (m' : ℍ[ℚ, a, b]) at h
-  subst h
-  rw [torsAct_mul E t n ⟨_, hn⟩ m' hmv, torsAct_self_eq_zero E t n hΛ hn, AddMonoidHom.zero_comp]
 
 end TorsPts
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts"
@@ -277,13 +187,6 @@ def idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : Submodule (Matrix 
 
 theorem mem_idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) : X ∈ idealOf W ↔ ∀ i, X i ∈ W := Iff.rfl
 
-theorem rowSp_idealOf (W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : rowSp (idealOf W) = W := by
-  ext x
-  rw [mem_rowSp, mem_idealOf]
-  constructor
-  · intro h; simpa using h 0
-  · intro h i; fin_cases i <;> simp [h]
-
 theorem idealOf_rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) : idealOf (rowSp I) = I := by
   ext X
   rw [mem_idealOf]
@@ -297,30 +200,12 @@ theorem idealOf_rowSp (I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix
     rw [mem_rowSp, ← single_mul_eq_row0]
     exact I.smul_mem _ hX
 
-def idealEquiv : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) ≃ Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) where
-  toFun := rowSp
-  invFun := idealOf
-  left_inv := idealOf_rowSp
-  right_inv := rowSp_idealOf
-
 theorem rowSp_bot : rowSp (⊥ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) = ⊥ := by
   ext x; rw [mem_rowSp, Submodule.mem_bot, Submodule.mem_bot, row0_eq_zero_iff]
 theorem rowSp_top : rowSp (⊤ : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ))) = ⊤ := by
   ext x; simp [mem_rowSp]
-theorem idealOf_inf (W W' : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) : idealOf (W ⊓ W') = idealOf W ⊓ idealOf W' := by
-  ext X; simp only [mem_idealOf, Submodule.mem_inf]; exact forall_and
 theorem idealOf_bot : idealOf (⊥ : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)) = ⊥ := by
   rw [← rowSp_bot, idealOf_rowSp]
-
-def properEquiv :
-    {I : Submodule (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) // I ≠ ⊥ ∧ I ≠ ⊤} ≃
-    {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤} where
-  toFun I := ⟨rowSp I.1, fun h => I.2.1 (by rw [← idealOf_rowSp I.1, h, ← rowSp_bot, idealOf_rowSp]),
-    fun h => I.2.2 (by rw [← idealOf_rowSp I.1, h, ← rowSp_top, idealOf_rowSp])⟩
-  invFun W := ⟨idealOf W.1, fun h => W.2.1 (by rw [← rowSp_idealOf W.1, h, rowSp_bot]),
-    fun h => W.2.2 (by rw [← rowSp_idealOf W.1, h, rowSp_top])⟩
-  left_inv I := Subtype.ext (idealOf_rowSp I.1)
-  right_inv W := Subtype.ext (rowSp_idealOf W.1)
 
 section lines
 variable [Fact ℓ.Prime]
@@ -340,42 +225,6 @@ theorem exists_eq_span {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)} (h1 : W �
   symm
   apply Submodule.eq_of_le_of_finrank_le hle
   omega
-
-theorem span_ne_bot_ne_top (p : Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ)) : p.submodule ≠ ⊥ ∧ p.submodule ≠ ⊤ := by
-  have h := p.finrank_submodule
-  constructor
-  · intro hb; rw [hb, finrank_bot] at h; exact zero_ne_one h
-  · intro ht; rw [ht, finrank_top, finrank_two] at h; omega
-
-noncomputable def linesEquiv :
-    {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤} ≃ Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ) := by
-  classical
-  refine (Equiv.ofBijective (fun p : Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ) =>
-    (⟨p.submodule, span_ne_bot_ne_top p⟩ : {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤})) ⟨?_, ?_⟩).symm
-  · intro p q h; exact Projectivization.submodule_injective (congrArg Subtype.val h)
-  · rintro ⟨W, hW1, hW2⟩
-    obtain ⟨v, hv, rfl⟩ := exists_eq_span hW1 hW2
-    exact ⟨_, rfl⟩
-
-theorem natCard_lines : Nat.card {W : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ) // W ≠ ⊥ ∧ W ≠ ⊤} = ℓ + 1 := by
-  rw [Nat.card_congr linesEquiv, Projectivization.card_of_finrank_two (ZMod ℓ) (Fin 2 → ZMod ℓ) finrank_two,
-    Nat.card_eq_fintype_card, ZMod.card]
-
-theorem inf_eq_bot_of_ne {W W' : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ)} (h1 : W ≠ ⊥) (h2 : W ≠ ⊤) (h1' : W' ≠ ⊥) (h2' : W' ≠ ⊤)
-    (hne : W ≠ W') : W ⊓ W' = ⊥ := by
-  obtain ⟨v, hv, rfl⟩ := exists_eq_span h1 h2
-  obtain ⟨v', hv', rfl⟩ := exists_eq_span h1' h2'
-  by_contra h
-  obtain ⟨u, hu, hu0⟩ := (Submodule.ne_bot_iff _).1 h
-  obtain ⟨huv, huv'⟩ := Submodule.mem_inf.1 hu
-  apply hne
-  have key : ∀ (p : Projectivization (ZMod ℓ) (Fin 2 → ZMod ℓ)), u ∈ p.submodule → p.submodule = Submodule.span (ZMod ℓ) {u} := by
-    intro p hup
-    have hle : Submodule.span (ZMod ℓ) {u} ≤ p.submodule := Submodule.span_le.2 (by simpa using hup)
-    symm
-    apply Submodule.eq_of_le_of_finrank_le hle
-    rw [p.finrank_submodule, finrank_span_singleton hu0]
-  rw [key _ huv, key _ huv']
 
 end lines
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve"
@@ -443,9 +292,6 @@ def idealImg (J : Submodule ℤ ℍ[ℚ, a, b]) (hleft : ∀ m ∈ Λ, ∀ x ∈
     obtain ⟨n, rfl⟩ := hφsurj A
     exact ⟨⟨(n : ℍ[ℚ, a, b]) * m, hord.mul_mem n.2 m.2⟩, hleft _ n.2 _ hm, by rw [hφmul, smul_eq_mul]⟩
 
-theorem mem_idealImg (J : Submodule ℤ ℍ[ℚ, a, b]) (hleft : ∀ m ∈ Λ, ∀ x ∈ J, m * x ∈ J) (A : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) :
-    A ∈ idealImg Λ hord ℓ φ hφmul hφsurj J hleft ↔ ∃ m : ↥Λ, (m : ℍ[ℚ, a, b]) ∈ J ∧ φ m = A := Iff.rfl
-
 include hφker in
 
 theorem mem_of_phi_mem_idealImg (J : Submodule ℤ ℍ[ℚ, a, b]) (hℓJ : ∀ y ∈ Λ, (ℓ : ℤ) • y ∈ J)
@@ -492,20 +338,6 @@ theorem natCard_M : Nat.card M = ℓ ^ 4 := by
   rw [Nat.card_congr (equivMat Λ ℓ M ρ ρ_add P₀ hgen hann φ hφsurj hφker), Nat.card_eq_fintype_card]
   show Fintype.card (Fin 2 → Fin 2 → ZMod ℓ) = ℓ ^ 4
   rw [Fintype.card_fun, Fintype.card_fun, ZMod.card, Fintype.card_fin, ← pow_mul]
-
-theorem eq_bot_or_eq_of_le_span {v : Fin 2 → ZMod ℓ} (hv : v ≠ 0) (W' : Submodule (ZMod ℓ) (Fin 2 → ZMod ℓ))
-    (h : W' ≤ Submodule.span (ZMod ℓ) {v}) : W' = ⊥ ∨ W' = Submodule.span (ZMod ℓ) {v} := by
-  by_cases hb : W' = ⊥
-  · exact Or.inl hb
-  · right
-    apply le_antisymm h
-    obtain ⟨w, hw, hw0⟩ := (Submodule.ne_bot_iff W').1 hb
-    obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp (h hw)
-    have hc : c ≠ 0 := by rintro rfl; exact hw0 (zero_smul _ v)
-    rw [Submodule.span_le, Set.singleton_subset_iff]
-    have : v = c⁻¹ • (c • v) := by rw [smul_smul, inv_mul_cancel₀ hc, one_smul]
-    rw [SetLike.mem_coe, this]
-    exact W'.smul_mem _ hw
 
 end Dict
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.CerednikDrinfeld.QM.FakeEllipticCurve P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.ASM21 P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_natCard_properLine_image_subset_lev.ASM21.M2L"

@@ -222,12 +222,6 @@ theorem mul_coe_congr {R : Type} [CommRing R] {B : Scheme.{0}} {q : B ⟶ Spec (
   obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
   rfl
 
-theorem compat_congr {X : Type} [CommRing X] {AX : Scheme.{0}} (pX : AX ⟶ Spec (CommRingCat.of X))
-    {jX jX' : Spec (CommRingCat.of X) ⟶ Spec (CommRingCat.of S)} (hj : jX = jX') (aX : AX ⟶ A) (haX : aX ≫ f = pX ≫ jX)
-    (LX : RelativeGroupLaw X pX) (h : Compat L pX jX aX haX LX) : Compat L pX jX' aX (hj ▸ haX) LX := by
-  subst hj
-  exact h
-
 theorem compat_of_compat {X Y : Type} [CommRing X] [CommRing Y]
     {AX AY : Scheme.{0}} {pX : AX ⟶ Spec (CommRingCat.of X)} {pY : AY ⟶ Spec (CommRingCat.of Y)}
     {jX : Spec (CommRingCat.of X) ⟶ Spec (CommRingCat.of S)} {jY : Spec (CommRingCat.of Y) ⟶ Spec (CommRingCat.of S)}

@@ -75,10 +75,6 @@ theorem hahnTwist_single (χ : Multiplicative ℚ →* Rˣ) (a : ℚ) (r : R) :
     hahnTwist χ (single a r) = single a (χ (Multiplicative.ofAdd a) * r) :=
   hahnTwistFun_single χ a r
 
-theorem support_hahnTwist (χ : Multiplicative ℚ →* Rˣ) (x : HahnSeries ℚ R) :
-    (hahnTwist χ x).support = x.support :=
-  support_hahnTwistFun χ x
-
 theorem order_hahnTwist (χ : Multiplicative ℚ →* Rˣ) (x : HahnSeries ℚ R) :
     (hahnTwist χ x).order = x.order := by
   by_cases hx : x = 0
@@ -215,15 +211,6 @@ def fixedTransport [DecidableEq K] (σ : K ≃ₐ[k] K) (E : WeierstrassCurve K)
       · exact σ.apply_symm_apply x
       · exact σ.apply_symm_apply y
   map_add' := fixedFun_add σ E hE
-
-theorem fixedTransport_zero [DecidableEq K] (σ : K ≃ₐ[k] K) (E : WeierstrassCurve K)
-    (hE : E.map (σ : K →+* K) = E) : fixedTransport σ E hE 0 = 0 :=
-  rfl
-
-theorem fixedTransport_some [DecidableEq K] (σ : K ≃ₐ[k] K) (E : WeierstrassCurve K)
-    (hE : E.map (σ : K →+* K) = E) (x y : K) (h : E.toAffine.Nonsingular x y) :
-    fixedTransport σ E hE (some x y h) = some (σ x) (σ y) (nonsingular_of_fixed σ E hE h) :=
-  rfl
 
 end WeierstrassCurve.Affine.Point
 

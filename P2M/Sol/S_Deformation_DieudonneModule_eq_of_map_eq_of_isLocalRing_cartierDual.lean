@@ -46,9 +46,6 @@ noncomputable def antipodeBialgHom : H →ₐc[R] H :=
 @[scoped simp] theorem antipodeBialgHom_apply (x : H) :
     antipodeBialgHom R H x = HopfAlgebra.antipode R x := rfl
 
-theorem antipodeBialgHom_toAlgHom :
-    (antipodeBialgHom R H : H →ₐ[R] H) = antipodeAlgHom R H := rfl
-
 end Antipode
 
 section postComp
@@ -340,9 +337,6 @@ theorem coalgebra_comul_mk (x : B) :
       Algebra.TensorProduct.map (Ideal.Quotient.mkₐ k (kerIdeal d)) (Ideal.Quotient.mkₐ k (kerIdeal d))
         (Coalgebra.comul (R := k) x) := rfl
 
-theorem coalgebra_counit_mk (x : B) :
-    Coalgebra.counit (R := k) (Ideal.Quotient.mk (kerIdeal d) x) = Coalgebra.counit (R := k) x := rfl
-
 scoped instance instIsCocomm [Coalgebra.IsCocomm k B] : Coalgebra.IsCocomm k (B ⧸ kerIdeal d) where
   comm_comp_comul := by
     refine LinearMap.ext fun y => ?_
@@ -362,8 +356,6 @@ noncomputable def proj : B →ₐc[k] B ⧸ kerIdeal d :=
 @[scoped simp] theorem proj_apply (x : B) : proj d x = Ideal.Quotient.mk (kerIdeal d) x := rfl
 
 theorem proj_surjective : Surjective (proj d) := Ideal.Quotient.mk_surjective
-
-theorem iota_proj (x : B) : iota d (proj d x) = d x := iota_mk d x
 
 theorem iota_comp_proj : (iota d).toRingHom.comp (proj d : B →ₐ[k] B ⧸ kerIdeal d).toRingHom =
     (d : B →ₐ[k] A).toRingHom :=

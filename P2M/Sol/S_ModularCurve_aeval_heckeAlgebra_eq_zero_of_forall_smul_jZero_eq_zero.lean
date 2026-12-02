@@ -357,9 +357,6 @@ theorem heckeOperatorBar_eq_correspondence (hin : HeckeInputsAll N) :
   rw [heckeOperatorAlong_eq (hα hin ℓ) (hβ hin ℓ) (hFI hin ℓ) (hfin hin ℓ) (hNF hin ℓ)]
   rfl
 
-theorem heckeDiffBar_eq_correspondence :
-    heckeDiffBar N = fun ℓ => Differential.correspondence (legβ N ℓ) (legα N ℓ) := rfl
-
 theorem heckeDiffBar_mem (hin : HeckeInputsAll N) (ℓ : Nat.Primes) :
     ∀ ω ∈ regularDifferentialsBar N, heckeDiffBar N ℓ ω ∈ regularDifferentialsBar N := by
   intro ω hω

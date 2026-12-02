@@ -32,10 +32,6 @@ instance isLocalizationAway_uniformizer_zp (p : ℕ) [Fact p.Prime] :
     IsLocalization.Away (p : ℤ_[p]) ℚ_[p] :=
   isLocalizationAway_of_irreducible ℚ_[p] (PadicInt.irreducible_p (p := p))
 
-theorem isLocalizationAway_uniformizer_three :
-    IsLocalization.Away (3 : ℤ_[3]) ℚ_[3] := by
-  simpa using isLocalizationAway_uniformizer_zp 3
-
 end RingSide
 
 section SchemeSide
@@ -58,47 +54,9 @@ theorem range_specGenericFibreInclusion_eq_basicOpen {ϖ : R} (hϖ : Irreducible
   rw [specGenericFibreInclusion_eq]
   exact h
 
-theorem mono_specGenericFibreInclusion_of_dvr :
-    Mono (specGenericFibreInclusion R K) :=
-  inferInstance
-
-theorem flat_specGenericFibreInclusion_of_dvr :
-    Flat (specGenericFibreInclusion R K) :=
-  inferInstance
-
 end SchemeSide
 
 section PadicGates
-
-theorem gate_isOpenImmersion_specGenericFibreInclusion_zp (p : ℕ) [Fact p.Prime] :
-    IsOpenImmersion (specGenericFibreInclusion ℤ_[p] ℚ_[p]) :=
-  isOpenImmersion_specGenericFibreInclusion ℤ_[p] ℚ_[p]
-
-theorem gate_isOpenImmersion_specGenericFibreInclusion_three :
-    IsOpenImmersion (specGenericFibreInclusion ℤ_[3] ℚ_[3]) :=
-  gate_isOpenImmersion_specGenericFibreInclusion_zp 3
-
-theorem not_isIso_specGenericFibreInclusion_zp (p : ℕ) [Fact p.Prime] :
-    ¬ IsIso (specGenericFibreInclusion ℤ_[p] ℚ_[p]) := by
-  intro h
-  exact (isEmpty_schemeHomOver_id_specGenericFibreInclusion_zp p).false
-    ⟨inv (specGenericFibreInclusion ℤ_[p] ℚ_[p]),
-      IsIso.inv_hom_id (specGenericFibreInclusion ℤ_[p] ℚ_[p])⟩
-
-theorem not_isIso_specGenericFibreInclusion_three :
-    ¬ IsIso (specGenericFibreInclusion ℤ_[3] ℚ_[3]) :=
-  not_isIso_specGenericFibreInclusion_zp 3
-
-theorem gate_strictOpenImmersion_specGenericFibreInclusion_zp (p : ℕ) [Fact p.Prime] :
-    IsOpenImmersion (specGenericFibreInclusion ℤ_[p] ℚ_[p]) ∧
-      ¬ IsIso (specGenericFibreInclusion ℤ_[p] ℚ_[p]) :=
-  ⟨gate_isOpenImmersion_specGenericFibreInclusion_zp p,
-    not_isIso_specGenericFibreInclusion_zp p⟩
-
-theorem gate_strictOpenImmersion_specGenericFibreInclusion_three :
-    IsOpenImmersion (specGenericFibreInclusion ℤ_[3] ℚ_[3]) ∧
-      ¬ IsIso (specGenericFibreInclusion ℤ_[3] ℚ_[3]) :=
-  gate_strictOpenImmersion_specGenericFibreInclusion_zp 3
 
 end PadicGates
 

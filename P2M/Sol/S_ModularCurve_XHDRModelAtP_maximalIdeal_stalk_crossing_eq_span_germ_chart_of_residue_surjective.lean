@@ -42,23 +42,6 @@ theorem exists_sub_algebraMap_mem_span {W : Type u} [CommRing W] (t : W) (c : Cr
       · exact Ideal.subset_span (Or.inr rfl)
   exact congrFun (congrArg DFunLike.coe hφψ) q
 
-theorem ideal_eq_of_U_V_mem {W : Type u} [CommRing W] (t : W) {P₁ P₂ : Ideal (CrossingQuotient W t)}
-    (hU₁ : CrossingQuotient.U t ∈ P₁) (hV₁ : CrossingQuotient.V t ∈ P₁) (hU₂ : CrossingQuotient.U t ∈ P₂) (hV₂ : CrossingQuotient.V t ∈ P₂)
-    (h : P₁.comap (algebraMap W (CrossingQuotient W t)) = P₂.comap (algebraMap W (CrossingQuotient W t))) : P₁ = P₂ := by
-  have key : ∀ (P : Ideal (CrossingQuotient W t)), CrossingQuotient.U t ∈ P → CrossingQuotient.V t ∈ P →
-      ∀ (c : CrossingQuotient W t) (a : W), c - algebraMap W _ a ∈ Ideal.span {CrossingQuotient.U t, CrossingQuotient.V t} →
-        (c ∈ P ↔ a ∈ P.comap (algebraMap W (CrossingQuotient W t))) := by
-    intro P hU hV c a hca
-    have hle : Ideal.span {CrossingQuotient.U t, CrossingQuotient.V t} ≤ P := by
-      rw [Ideal.span_le]; rintro x (rfl | rfl); exacts [hU, hV]
-    rw [Ideal.mem_comap]
-    constructor
-    · intro hc; simpa using P.sub_mem hc (hle hca)
-    · intro ha; simpa using P.add_mem (hle hca) ha
-  ext c
-  obtain ⟨a, ha⟩ := exists_sub_algebraMap_mem_span t c
-  rw [key P₁ hU₁ hV₁ c a ha, key P₂ hU₂ hV₂ c a ha, h]
-
 theorem comap_eq_maximalIdeal {O : Type u} [CommRing O] [IsLocalRing O] (p : O) (e : ℕ) (he : 1 ≤ e)
     (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {p})
     (P : Ideal (CrossingQuotient O (p ^ e))) [P.IsPrime]

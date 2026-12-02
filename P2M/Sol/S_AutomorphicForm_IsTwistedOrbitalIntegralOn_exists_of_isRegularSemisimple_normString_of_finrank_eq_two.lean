@@ -199,9 +199,6 @@ theorem sigmaTensor_tmul (l : L) (a : A) : sT (l ⊗ₜ[K] a) = σ l ⊗ₜ[K] a
 theorem sigmaTensor_one_tmul (a : A) : sT ((1 : L) ⊗ₜ[K] a) = (1 : L) ⊗ₜ[K] a := by
   rw [sigmaTensor_tmul, map_one]
 
-theorem sigmaTensor_includeRight (a : A) : sT (incl a) = incl a :=
-  sigmaTensor_one_tmul K L A σ a
-
 theorem sigmaTensor_sigmaTensor (hσ : ∀ l : L, σ (σ l) = l) (b : L ⊗[K] A) : sT (sT b) = b := by
   induction b using TensorProduct.induction_on with
   | zero => simp
@@ -336,20 +333,6 @@ theorem twistedCentralizer_le_centralizer_normString (δ : GL (Fin 2) (L ⊗[K] 
     _ = t * δ * sG δ := by rw [← ht]
     _ = t * (δ * sG δ) := by rw [mul_assoc]
 
-theorem mem_twistedCentralizer_conj_iff (δ x t : GL (Fin 2) (L ⊗[K] A)) :
-    t ∈ AutomorphicForm.twistedCentralizer K L A σ (x⁻¹ * δ * sG x) ↔
-      x * t * x⁻¹ ∈ AutomorphicForm.twistedCentralizer K L A σ δ := by
-  rw [mem_twistedCentralizer_iff, mem_twistedCentralizer_iff, map_mul, map_mul, map_inv]
-  constructor
-  · intro h
-    calc x * t * x⁻¹ * δ = x * (t * (x⁻¹ * δ * sG x)) * (sG x)⁻¹ := by group
-      _ = x * (x⁻¹ * δ * sG x * sG t) * (sG x)⁻¹ := by rw [h]
-      _ = δ * (sG x * sG t * (sG x)⁻¹) := by group
-  · intro h
-    calc t * (x⁻¹ * δ * sG x) = x⁻¹ * (x * t * x⁻¹ * δ) * sG x := by group
-      _ = x⁻¹ * (δ * (sG x * sG t * (sG x)⁻¹)) * sG x := by rw [h]
-      _ = x⁻¹ * δ * sG x * sG t := by group
-
 end Twist
 
 section Galois
@@ -434,14 +417,6 @@ private theorem _root_.P2mTwistedOrbitalExists.includeRight_injective :
 
 p2m_export "P2mTwistedOrbitalExists" "includeRight_injective"
 
-theorem toTensorGL_injective : Function.Injective (AutomorphicForm.toTensorGL K L A) := by
-  intro g g' h
-  apply Units.ext
-  ext i j
-  have := congrArg (fun m : GL (Fin 2) (L ⊗[K] A) => (m : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j) h
-  simp only [toTensorGL_apply] at this
-  exact includeRight_injective K L A this
-
 theorem exists_toTensorGL_eq_of_sigmaGL_eq (h2 : Module.finrank K L = 2) (σ : L ≃ₐ[K] L)
     (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) {g : GL (Fin 2) (L ⊗[K] A)}
     (hg : AutomorphicForm.sigmaGL K L A σ g = g) : ∃ m : GL (Fin 2) A, AutomorphicForm.toTensorGL K L A m = g := by
@@ -506,14 +481,6 @@ theorem phi_smul (ε : GL (Fin 2) (L ⊗[K] A)) (b : L ⊗[K] A) (w : Fin 2 → 
   congr 1
   funext i
   simp
-
-theorem phi_neg (ε : GL (Fin 2) (L ⊗[K] A)) (w : Fin 2 → L ⊗[K] A) :
-    phi K L A σ ε (-w) = -phi K L A σ ε w := by
-  rw [← neg_one_smul (L ⊗[K] A) w, phi_smul, map_neg, map_one, neg_one_smul]
-
-theorem phi_sub (ε : GL (Fin 2) (L ⊗[K] A)) (w w' : Fin 2 → L ⊗[K] A) :
-    phi K L A σ ε (w - w') = phi K L A σ ε w - phi K L A σ ε w' := by
-  rw [sub_eq_add_neg, phi_add, phi_neg, ← sub_eq_add_neg]
 
 theorem phi_algebraMap_smul (ε : GL (Fin 2) (L ⊗[K] A)) (a : A) (w : Fin 2 → L ⊗[K] A) :
     phi K L A σ ε (a • w) = a • phi K L A σ ε w := by
@@ -719,12 +686,6 @@ theorem sigmaGL_mem_centralizer_toTensorGL {γ₁ : GL (Fin 2) A} {a : GL (Fin 2
   have := congrArg sG ha
   rwa [map_mul, map_mul, sigmaGL_toTensorGL] at this
 
-theorem toTensorGL_mem_centralizer_iff {γ₁ m : GL (Fin 2) A} :
-    ι m ∈ Subgroup.centralizer ({ι γ₁} : Set (GL (Fin 2) (L ⊗[K] A))) ↔
-      m ∈ Subgroup.centralizer ({γ₁} : Set (GL (Fin 2) A)) := by
-  rw [Subgroup.mem_centralizer_singleton_iff, Subgroup.mem_centralizer_singleton_iff, ← map_mul, ← map_mul]
-  exact ⟨fun h => toTensorGL_injective K L A h, fun h => by rw [h]⟩
-
 include h2 hgen
 
 theorem mem_centralizer_of_normString_eq {δ₀ : GL (Fin 2) (L ⊗[K] A)} {γ₁ : GL (Fin 2) A}
@@ -738,32 +699,6 @@ theorem mem_centralizer_of_normString_eq {δ₀ : GL (Fin 2) (L ⊗[K] A)} {γ�
   symm
   calc δ₀ * sG δ₀ * δ₀ = δ₀ * (sG δ₀ * δ₀) := by rw [mul_assoc]
     _ = δ₀ * (δ₀ * sG δ₀) := by rw [h1]
-
-theorem mem_twistedCentralizer_iff_of_normString_eq {δ₀ : GL (Fin 2) (L ⊗[K] A)} {γ₁ : GL (Fin 2) A}
-    (hγ₁ : AutomorphicForm.IsRegularSemisimple γ₁) (hN : Nm δ₀ = ι γ₁) (t : GL (Fin 2) (L ⊗[K] A)) :
-    t ∈ AutomorphicForm.twistedCentralizer K L A σ δ₀ ↔
-      ∃ m ∈ Subgroup.centralizer ({γ₁} : Set (GL (Fin 2) A)), ι m = t := by
-  have hσ := (sigma_involutive_and_ne_one K L h2 σ hgen).1
-  have hδ₀ := mem_centralizer_of_normString_eq K L A h2 σ hgen hN
-  constructor
-  · intro ht
-    have htC : t ∈ Subgroup.centralizer ({ι γ₁} : Set (GL (Fin 2) (L ⊗[K] A))) := by
-      rw [← hN]
-      exact twistedCentralizer_le_centralizer_normString K L A σ h2 hσ δ₀ ht
-    rw [mem_twistedCentralizer_iff] at ht
-    have hcomm : t * δ₀ = δ₀ * t := comm_of_mem_centralizer_toTensorGL K L A hγ₁ htC hδ₀
-    have hfix : sG t = t := by
-      rw [hcomm] at ht
-      exact (mul_left_cancel ht).symm
-    obtain ⟨m, hm⟩ := exists_toTensorGL_eq_of_sigmaGL_eq K L A h2 σ hgen hfix
-    refine ⟨m, ?_, hm⟩
-    rw [← toTensorGL_mem_centralizer_iff K L A, hm]
-    exact htC
-  · rintro ⟨m, hm, rfl⟩
-    have htC : ι m ∈ Subgroup.centralizer ({ι γ₁} : Set (GL (Fin 2) (L ⊗[K] A))) :=
-      (toTensorGL_mem_centralizer_iff K L A).2 hm
-    rw [mem_twistedCentralizer_iff, sigmaGL_toTensorGL]
-    exact comm_of_mem_centralizer_toTensorGL K L A hγ₁ htC hδ₀
 
 theorem exists_coboundary_mem_centralizer {γ₁ : GL (Fin 2) A} (hγ₁ : AutomorphicForm.IsRegularSemisimple γ₁)
     {t : GL (Fin 2) (L ⊗[K] A)} (ht : t ∈ Subgroup.centralizer ({ι γ₁} : Set (GL (Fin 2) (L ⊗[K] A))))

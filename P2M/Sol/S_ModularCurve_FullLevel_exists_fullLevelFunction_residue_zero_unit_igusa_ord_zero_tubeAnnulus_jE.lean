@@ -141,10 +141,6 @@ theorem valuation_evalAt_w {P Q : Place L F} (hP : P ∈ An.dom)
   rw [evalAt_w An hP, sub_eq_add_neg, Valuation.map_add_of_distinct_val _ (by rwa [Valuation.map_neg]),
     Valuation.map_neg]
 
-theorem prod_w_zpow_ne_zero (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q ∈ An.dom) (n : Place L F → ℤ) :
-    (∏ Q ∈ Z, w An Q ^ n Q) ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun Q hQ => zpow_ne_zero _ (w_ne_zero An (hZ Q hQ))
-
 theorem ord_prod_w_zpow_of_mem (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q ∈ An.dom) (n : Place L F → ℤ)
     {P : Place L F} (hP : P ∈ An.dom) (hPZ : P ∈ Z) :
     P.ord (∏ Q ∈ Z, w An Q ^ n Q) = n P := by
@@ -162,26 +158,6 @@ theorem ord_prod_w_zpow_of_not_mem (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q
   simp_rw [Place.ord_zpow]
   exact Finset.sum_eq_zero fun Q hQ => by
     rw [ord_w_of_ne An hP (hZ Q hQ) (fun h => hPZ (h ▸ hQ)), mul_zero]
-
-theorem exists_finset_ord_ne_zero [HasPrincipalDivisors L F] (f : F) (hf : f ≠ 0) :
-    ∃ Z : Finset (Place L F), (∀ Q ∈ Z, Q ∈ An.dom) ∧ ∀ P ∈ An.dom, (P ∈ Z ↔ P.ord f ≠ 0) := by
-  classical
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := L) f hf
-  refine ⟨D.support.filter (fun Q => Q ∈ An.dom), fun Q hQ => (Finset.mem_filter.mp hQ).2, fun P hP => ?_⟩
-  rw [Finset.mem_filter, Finsupp.mem_support_iff, hD]
-  exact ⟨fun h => h.1, fun h => ⟨h, hP⟩⟩
-
-theorem ord_mul_inv_prod_w_zpow_eq_zero (f : F) (hf : f ≠ 0) (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q ∈ An.dom)
-    (hZf : ∀ P ∈ An.dom, (P ∈ Z ↔ P.ord f ≠ 0)) {P : Place L F} (hP : P ∈ An.dom) :
-    P.ord (f * (∏ Q ∈ Z, w An Q ^ Q.ord f)⁻¹) = 0 := by
-  classical
-  rw [Place.ord_mul _ hf (inv_ne_zero (prod_w_zpow_ne_zero An Z hZ _)), Place.ord_inv]
-  by_cases hPZ : P ∈ Z
-  · rw [ord_prod_w_zpow_of_mem An Z hZ (fun Q => Q.ord f) hP hPZ]; ring
-  · rw [ord_prod_w_zpow_of_not_mem An Z hZ (fun Q => Q.ord f) hP hPZ]
-    have := (not_iff_not.mpr ((hZf P hP))).mp hPZ
-    push Not at this
-    rw [this]; ring
 
 theorem exists_outer [IsAlgClosed L] (S : Finset (Place L F)) (hS : ∀ Q ∈ S, Q ∈ An.dom)
     {P₀ : Place L F} (hP₀ : P₀ ∈ An.dom) :
@@ -245,16 +221,6 @@ theorem residue_w (hz : An.param ∈ C.integers) {Q : Place L F} (hQ : Q ∈ An.
         (C.algebraMap_mem_iff _).mpr (evalAt_param_mem An hQ)⟩ := Subtype.ext rfl
   rw [hsplit, map_sub, C.residue_algebraMap ⟨Q.evalAt An.param, evalAt_param_mem An hQ⟩,
     (IsLocalRing.residue_eq_zero_iff _).mpr (evalAt_param_mem_maximalIdeal An hQ), map_zero, sub_zero]
-
-theorem isUnit_w (hz : An.param ∈ C.integers) (hzres : C.residue ⟨An.param, hz⟩ ≠ 0) {Q : Place L F}
-    (hQ : Q ∈ An.dom) : IsUnit (⟨w An Q, w_mem_integers An C hz hQ⟩ : ↥C.integers) := by
-  by_contra hnu
-  apply hzres
-  rw [← residue_w An C hz hQ]
-  have : (⟨w An Q, w_mem_integers An C hz hQ⟩ : ↥C.integers) ∈ maximalIdeal ↥C.integers :=
-    (IsLocalRing.mem_maximalIdeal _).mpr hnu
-  rw [← C.ker_residue] at this
-  exact this
 
 end Annulus
 
@@ -624,10 +590,6 @@ theorem evalAt_add_of_mem (v : Place K F) (hv : v.IsRational) {f g : F}
 
 theorem evalAt_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubring) : v.evalAt f = 0 := by
   rw [Place.evalAt, dif_neg hf]
-
-theorem single_zero_eq_algebraMap {L : Type*} [Field L] (x : L) :
-    HahnSeries.single (0 : ℤ) x = algebraMap L (LaurentSeries L) x := by
-  rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C, HahnSeries.C_apply]
 
 end Ws33.B00
 

@@ -250,32 +250,12 @@ end HelperG
 section HelperF
 variable {Q : Type*} [MeasurableSpace Q] {G : Type*} [Group G]
 
-theorem constantTerm_sub_of_integrable (μ : Measure Q) (u : Q → G) (φ ψ : G → ℂ) (g : G)
-    (hφ : Integrable (fun q => φ (u q * g)) μ) (hψ : Integrable (fun q => ψ (u q * g)) μ) :
-    AutomorphicForm.constantTerm μ u (fun y => φ y - ψ y) g =
-      AutomorphicForm.constantTerm μ u φ g - AutomorphicForm.constantTerm μ u ψ g := by
-  unfold AutomorphicForm.constantTerm AutomorphicForm.constantTermIntegrand
-  exact integral_sub hφ hψ
-
 theorem constantTerm_add_of_integrable (μ : Measure Q) (u : Q → G) (φ ψ : G → ℂ) (g : G)
     (hφ : Integrable (fun q => φ (u q * g)) μ) (hψ : Integrable (fun q => ψ (u q * g)) μ) :
     AutomorphicForm.constantTerm μ u (fun y => φ y + ψ y) g =
       AutomorphicForm.constantTerm μ u φ g + AutomorphicForm.constantTerm μ u ψ g := by
   unfold AutomorphicForm.constantTerm AutomorphicForm.constantTermIntegrand
   exact integral_add hφ hψ
-
-theorem lambdaT_sub_of_integrable (μ : Measure Q) (u : Q → G) (H : G → ℝ) (T : ℝ)
-    (φ ψ : G → ℂ) (g : G)
-    (hφ : Integrable (fun q => φ (u q * g)) μ) (hψ : Integrable (fun q => ψ (u q * g)) μ) :
-    AutomorphicForm.lambdaT μ u H T (fun y => φ y - ψ y) g =
-      AutomorphicForm.lambdaT μ u H T φ g - AutomorphicForm.lambdaT μ u H T ψ g := by
-  simp only [AutomorphicForm.lambdaT_apply]
-  by_cases hg : g ∈ AutomorphicForm.highSet H T
-  · rw [Set.indicator_of_mem hg, Set.indicator_of_mem hg, Set.indicator_of_mem hg,
-      constantTerm_sub_of_integrable μ u φ ψ g hφ hψ]
-    ring
-  · rw [Set.indicator_of_notMem hg, Set.indicator_of_notMem hg, Set.indicator_of_notMem hg]
-    ring
 
 theorem lambdaT_add_of_integrable (μ : Measure Q) (u : Q → G) (H : G → ℝ) (T : ℝ)
     (φ ψ : G → ℂ) (g : G)
@@ -290,27 +270,6 @@ theorem lambdaT_add_of_integrable (μ : Measure Q) (u : Q → G) (H : G → ℝ)
   · rw [Set.indicator_of_notMem hg, Set.indicator_of_notMem hg, Set.indicator_of_notMem hg]
     ring
 
-theorem lambdaT_sub_sub_of_integrable (μ : Measure Q) (u : Q → G) (H : G → ℝ) (T : ℝ)
-    (φ ψ χ : G → ℂ) (g : G)
-    (hφ : Integrable (fun q => φ (u q * g)) μ) (hψ : Integrable (fun q => ψ (u q * g)) μ)
-    (hχ : Integrable (fun q => χ (u q * g)) μ) :
-    AutomorphicForm.lambdaT μ u H T (fun y => φ y - ψ y - χ y) g =
-      AutomorphicForm.lambdaT μ u H T φ g - AutomorphicForm.lambdaT μ u H T ψ g
-        - AutomorphicForm.lambdaT μ u H T χ g := by
-  have h1 := lambdaT_sub_of_integrable μ u H T (fun y => φ y - ψ y) χ g (hφ.sub hψ) hχ
-  have h2 := lambdaT_sub_of_integrable μ u H T φ ψ g hφ hψ
-  rw [← h2, ← h1]
-
-theorem lambdaT_const_mul (μ : Measure Q) (u : Q → G) (H : G → ℝ) (T : ℝ) (c : ℂ)
-    (φ : G → ℂ) (g : G) :
-    AutomorphicForm.lambdaT μ u H T (fun y => c * φ y) g = c * AutomorphicForm.lambdaT μ u H T φ g := by
-  simp only [AutomorphicForm.lambdaT_apply]
-  have : AutomorphicForm.constantTerm μ u (fun y => c * φ y) g = c * AutomorphicForm.constantTerm μ u φ g := by
-    unfold AutomorphicForm.constantTerm AutomorphicForm.constantTermIntegrand
-    exact integral_const_mul c _
-  by_cases hg : g ∈ AutomorphicForm.highSet H T
-  · rw [Set.indicator_of_mem hg, Set.indicator_of_mem hg, this]; ring
-  · rw [Set.indicator_of_notMem hg, Set.indicator_of_notMem hg]; ring
 end HelperF
 
 theorem setIntegral_axis_continuation_mul_conj_lambdaT_eq

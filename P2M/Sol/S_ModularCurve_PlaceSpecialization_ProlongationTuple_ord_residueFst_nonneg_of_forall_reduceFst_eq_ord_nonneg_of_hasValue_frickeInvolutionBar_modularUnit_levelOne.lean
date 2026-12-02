@@ -82,24 +82,6 @@ theorem ord_nonneg_of_mem {g : F} (hm : g ∈ v.toValuationSubring) : 0 ≤ v.or
 
 end PlaceHelpers
 
-theorem hasValue_of_ord_sub_pos' {K E : Type*} [Field K] [Field E] [Algebra K E] {v : Place K E} {g : E} {c : K}
-    (h : 0 < v.ord (g - algebraMap K E c)) : v.HasValue g c := by
-  have hne : g - algebraMap K E c ≠ 0 := by
-    intro h0; rw [h0, Place.ord_zero] at h; exact lt_irrefl _ h
-  have hmem : g - algebraMap K E c ∈ v.toValuationSubring := GaussReduction.mem_of_ord_nonneg_gen v hne h.le
-  have hnu : ¬ IsUnit (⟨g - algebraMap K E c, hmem⟩ : v.toValuationSubring) := by
-    intro hu
-    have h0 := v.ord_coe_unit hu.unit
-    rw [IsUnit.unit_spec] at h0
-    have h0' : v.ord (g - algebraMap K E c) = 0 := h0
-    rw [h0'] at h; exact lt_irrefl _ h
-  have hmax : (⟨g - algebraMap K E c, hmem⟩ : v.toValuationSubring) ∈ maximalIdeal v.toValuationSubring := by
-    rw [mem_maximalIdeal, mem_nonunits_iff]; exact hnu
-  have hres0 : residue v.toValuationSubring ⟨g - algebraMap K E c, hmem⟩ = algebraMap K v.ResidueField 0 := by
-    rw [map_zero]; exact (residue_eq_zero_iff _).mpr hmax
-  have hd := Ws19.SHEETREG.hasValue_add (⟨hmem, hres0⟩ : v.HasValue (g - algebraMap K E c) 0) (v.hasValue_algebraMap c)
-  rwa [sub_add_cancel, zero_add] at hd
-
 theorem ramificationIndexAlong_pos' {K E E' : Type*} [Field K] [Field E] [Field E'] [Algebra K E] [Algebra K E']
     (φ : E →ₐ[K] E') (hφ : φ.toRingHom.IsIntegral) (w : Place K E') : 0 < Place.ramificationIndexAlong φ w := by
   letI := algebraAlong φ
@@ -144,9 +126,6 @@ private theorem _root_.AlgebraicCurve.Place.isRational_of_deg_eq_one' {L E : Typ
   exact Algebra.mem_bot.mp hz
 
 p2m_alias "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residueFst_nonneg_of_forall_reduceFst_eq_ord_nonneg_of_hasValue_frickeInvolutionBar_modularUnit_levelOne.AlgebraicCurve.Place.isRational_of_deg_eq_one'" "AlgebraicCurve.Place.isRational_of_deg_eq_one'"
-theorem isRational_F (W : Place ℚ̄ F) : W.IsRational :=
-  W.isRational_of_deg_eq_one' (deg_eq_one_modularFunctionFieldBar (1 * q) W)
-
 theorem jFun_mem_of_not_isCuspidal {W : Place ℚ̄ F} (h : ¬ P.IsCuspidal W) :
     (jFun (q := q) : F) ∈ W.toValuationSubring := by
   simp only [IsCuspidal, not_forall, not_le] at h
@@ -275,10 +254,6 @@ theorem U_facts :
   exact ⟨h₁, hne, hord⟩
 
 theorem U_mem₁ : (U q : F) ∈ R.R₁.integers := (U_facts R).1
-theorem res₁_U_ne : R.R₁.residue ⟨U q, U_mem₁ R⟩ ≠ 0 := (U_facts R).2.1
-theorem order_res₁_U : ((R.R₁.residue ⟨U q, U_mem₁ R⟩ : modularFunctionFieldFullC (ResidueField A) 1) :
-    LaurentSeries (ResidueField A)).order = 1 - (q : ℤ) := (U_facts R).2.2
-
 theorem U_mem₂_and_res₂ : ∃ h₂ : (U q : F) ∈ R.R₂.integers, R.R₂.residue ⟨U q, h₂⟩ = 0 := by
   obtain ⟨R', -, h2⟩ := exists_levelOneProlongationPair_of_prolongationTuple R
   obtain ⟨hm, hres⟩ := R'.coeffEmb_modularUnitSeries_mem_integersSnd_residue_eq_zero
@@ -288,12 +263,6 @@ theorem U_mem₂_and_res₂ : ∃ h₂ : (U q : F) ∈ R.R₂.integers, R.R₂.r
 theorem U_mem₂ : (U q : F) ∈ R.R₂.integers := (U_mem₂_and_res₂ R).1
 theorem res₂_U : R.R₂.residue ⟨U q, U_mem₂ R⟩ = 0 := (U_mem₂_and_res₂ R).2
 
-theorem U_ne_zero' (R : ProlongationTuple P) : (U q : F) ≠ 0 := by
-  intro h
-  apply res₁_U_ne R
-  have : (⟨U q, U_mem₁ R⟩ : R.R₁.integers) = 0 := Subtype.ext h
-  rw [this, map_zero]
-
 theorem red_eq_zero_iff (R : ProlongationTuple P) (c : A) : red c = 0 ↔ c ∈ maximalIdeal A := by
   rw [← R.redBar_residue, map_eq_zero_iff _ (R.redBar).injective, IsLocalRing.residue_eq_zero_iff]
 
@@ -302,9 +271,6 @@ theorem algebraMap_mem₂ (c : A) : algebraMap ℚ̄ F (c : ℚ̄) ∈ R.R₂.in
 
 theorem res₁_algebraMap (c : A) : R.R₁.residue ⟨algebraMap ℚ̄ F (c : ℚ̄), algebraMap_mem₁ R c⟩ =
     algebraMap (ResidueField A) _ (IsLocalRing.residue A c) := R.R₁.residue_algebraMap c
-theorem res₂_algebraMap (c : A) : R.R₂.residue ⟨algebraMap ℚ̄ F (c : ℚ̄), algebraMap_mem₂ R c⟩ =
-    algebraMap (ResidueField A) _ (IsLocalRing.residue A c) := R.R₂.residue_algebraMap c
-
 theorem ι_algebraMap (c : ResidueField A) :
     R.ι (algebraMap (ResidueField A) (modularFunctionFieldFullC (ResidueField A) 1) c)
       = algebraMap k (modularFunctionFieldC k 1) (R.redBar c) := by
@@ -320,26 +286,6 @@ theorem ι_algebraMap (c : ResidueField A) :
 theorem residue₁_algebraMap (c : A) :
     R.residue₁ ⟨algebraMap ℚ̄ F (c : ℚ̄), algebraMap_mem₁ R c⟩ = algebraMap k _ (red c) := by
   rw [R.residue₁_apply, res₁_algebraMap, ι_algebraMap, R.redBar_residue]
-theorem residue₂_algebraMap (c : A) :
-    R.residue₂ ⟨algebraMap ℚ̄ F (c : ℚ̄), algebraMap_mem₂ R c⟩ = algebraMap k _ (red c) := by
-  rw [R.residue₂_apply, res₂_algebraMap, ι_algebraMap, R.redBar_residue]
-
-theorem res₁_U_sub_const_ne_zero (t : A) :
-    R.R₁.residue ⟨U q - algebraMap ℚ̄ F (t : ℚ̄), sub_mem (U_mem₁ R) (algebraMap_mem₁ R t)⟩ ≠ 0 := by
-  intro h
-  have hord := order_res₁_U R
-  have e : (⟨U q - algebraMap ℚ̄ F (t : ℚ̄), sub_mem (U_mem₁ R) (algebraMap_mem₁ R t)⟩ : R.R₁.integers)
-      = ⟨U q, U_mem₁ R⟩ - ⟨_, algebraMap_mem₁ R t⟩ := rfl
-  rw [e, map_sub, sub_eq_zero, res₁_algebraMap] at h
-  have hq2 : (1 : ℤ) - q < 0 := by have := (Fact.out : q.Prime).two_le; omega
-  rw [h, show ((algebraMap (ResidueField A) (modularFunctionFieldFullC (ResidueField A) 1) (IsLocalRing.residue A t) :
-      modularFunctionFieldFullC (ResidueField A) 1) : LaurentSeries (ResidueField A))
-        = algebraMap (ResidueField A) (LaurentSeries (ResidueField A)) (IsLocalRing.residue A t) from rfl,
-    algebraMap_laurentSeries_eq_single] at hord
-  by_cases h0 : IsLocalRing.residue A t = 0
-  · rw [h0, map_zero, HahnSeries.order_zero] at hord; omega
-  · rw [HahnSeries.order_single h0] at hord; omega
-
 end Tuple
 
 end Ws19.SHEETREG
@@ -397,20 +343,6 @@ variable (T : ProlongationTuple P)
 @[scoped simp] theorem toLevelOnePairS19_redBar : T.toLevelOnePairS19.redBar = T.redBar := rfl
 @[scoped simp] theorem toLevelOnePairS19_ι : T.toLevelOnePairS19.ι = T.ι := rfl
 theorem toLevelOnePairS19_residue₁ : T.toLevelOnePairS19.residue₁ = T.residue₁ := rfl
-theorem toLevelOnePairS19_residue₂ : T.toLevelOnePairS19.residue₂ = T.residue₂ := rfl
-
-theorem isModel_toLevelOnePairS19 : T.toLevelOnePairS19.IsModel :=
-  ⟨T.toLevelOnePairS19.divisorLawFst,
-    T.toLevelOnePairS19.divisorLawSnd_of_divisorLawFst T.toLevelOnePairS19.divisorLawFst,
-    T.toLevelOnePairS19.cuspLawInfty,
-    T.toLevelOnePairS19.cuspLawZero_of_cuspLawInfty T.toLevelOnePairS19.cuspLawInfty⟩
-
-theorem orderLawFixed_toLevelOnePairS19 : T.toLevelOnePairS19.OrderLawFixed := T.toLevelOnePairS19.orderLawFixed
-
-theorem regularityLaw_toLevelOnePairS19 [IsAlgClosed k] [DecidableEq k] {S₀ : Finset k}
-    (hS₀ : ∀ a ∈ S₀, a ∈ ssJSet q k) : T.toLevelOnePairS19.RegularityLaw S₀ :=
-  T.toLevelOnePairS19.regularityLaw hS₀
-
 end ProlongationTuple
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residueFst_nonneg_of_forall_reduceFst_eq_ord_nonneg_of_hasValue_frickeInvolutionBar_modularUnit_levelOne.Ws19 P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residueFst_nonneg_of_forall_reduceFst_eq_ord_nonneg_of_hasValue_frickeInvolutionBar_modularUnit_levelOne.Ws19.SHEETREG P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_ord_residueFst_nonneg_of_forall_reduceFst_eq_ord_nonneg_of_hasValue_frickeInvolutionBar_modularUnit_levelOne.ModularCurve.PlaceSpecialization.ProlongationTuple"
 end PlaceSpecialization

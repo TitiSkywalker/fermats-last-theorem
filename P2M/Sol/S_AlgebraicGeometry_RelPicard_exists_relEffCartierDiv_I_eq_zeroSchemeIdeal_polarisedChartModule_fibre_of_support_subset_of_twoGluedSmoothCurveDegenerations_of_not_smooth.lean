@@ -57,38 +57,6 @@ p2m_export "AlgebraicGeometry.RelPicard" "baseChangeSnd RigidifiedLineBundle fib
 namespace ZBadE
 p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
-theorem smoothOfRelativeDimension_one_snd_of_range_subset
-    {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)]
-    {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-    (hU : Set.range (pullback.fst c x).base ⊆ (U : Set C)) :
-    SmoothOfRelativeDimension 1 (pullback.snd c x) := by
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)
-  set j := pullback.map (U.ι ≫ c) x c x U.ι (𝟙 _) (𝟙 _) (by simp) (by simp) with hj
-  have hrange : Set.range ⇑j = (pullback.fst c x) ⁻¹' (U : Set C) := by
-    rw [hj, Scheme.Pullback.range_map]
-    simp [Scheme.Opens.range_ι]
-  haveI : IsIso j := by
-    refine isIso_of_isOpenImmersion_of_opensRange_eq_top _ ?_
-    ext z
-    simp only [Scheme.Hom.coe_opensRange, TopologicalSpace.Opens.coe_top, Set.mem_univ, iff_true]
-    rw [hrange]
-    exact hU ⟨z, rfl⟩
-  have hjsnd : j ≫ pullback.snd c x = pullback.snd (U.ι ≫ c) x := by
-    rw [hj, pullback.lift_snd, Category.comp_id]
-  haveI : SmoothOfRelativeDimension 1 (pullback.snd (U.ι ≫ c) x) :=
-    MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension 1) _ _ inferInstance
-  have : pullback.snd c x = inv j ≫ pullback.snd (U.ι ≫ c) x := by
-    rw [← hjsnd, IsIso.inv_hom_id_assoc]
-  rw [this]
-  exact inferInstanceAs (SmoothOfRelativeDimension (0 + 1) _)
-
-theorem isIntegral_of_geometricallyIrreducible_of_isReduced
-    {k : Type u} [Field k] {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of k))
-    [GeometricallyIrreducible q] [IsReduced X] : IsIntegral X := by
-  haveI : IrreducibleSpace X := GeometricallyIrreducible.irreducibleSpace_of_subsingleton (f := q)
-  exact (isIntegral_iff_irreducibleSpace_and_isReduced (X := X)).mpr ⟨inferInstance, inferInstance⟩
-
 theorem finrank_H0_H1_congr {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))
     (𝒱 : X.TwoAffineOpenCover) {M M' : X.Modules} (e : M ≅ M') :
     Module.finrank k (𝒱.sectionsOf x M).H0 = Module.finrank k (𝒱.sectionsOf x M').H0 ∧
@@ -107,42 +75,6 @@ theorem χ_congr {k : Type u} [Field k] {X : Scheme.{u}} (q : X ⟶ Spec (CommRi
     (𝒲 : X.TwoAffineOpenCover) {M M' : X.Modules} (e : M ≅ M') : χ q 𝒲 M = χ q 𝒲 M' := by
   obtain ⟨h0, h1⟩ := finrank_H0_H1_congr q 𝒲 e
   simp only [χ, h0, h1]
-
-theorem χ_tensor_invModule_tensor_module_eq
-    {k : Type u} [Field k] [IsAlgClosed k] {X : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of k))
-    [IsProper q] [IsIntegral X] [SmoothOfRelativeDimension 1 q]
-    (Lx : X.Modules) (hLx : Scheme.Modules.IsInvertible Lx) (h0 : IsAlgEquivZero q Lx)
-    (K : X.IdealSheafData) (hK : K.IsInvertible) (ρ : ℕ)
-    (hKfin : IsFinite (K.subschemeι ≫ q)) (hKdeg : ∀ t, (K.subschemeι ≫ q).finrank t = ρ)
-    (I : X.IdealSheafData) (hI : I.IsInvertible) (e : ℕ)
-    (hIfin : IsFinite (I.subschemeι ≫ q)) (hIdeg : ∀ t, (I.subschemeι ≫ q).finrank t = e)
-    (g : ℕ) (hr : g + e = ρ) (𝒲 : X.TwoAffineOpenCover) :
-    χ q 𝒲 (Lx ⊗ (K.invModule ⊗ I.module)) = χ q 𝒲 (𝟙_ X.Modules) + g := by
-  haveI : IsSeparated q := inferInstance
-
-  have hKinv : Scheme.Modules.IsInvertible K.invModule := hK.isInvertible_invModule
-  have hImod : Scheme.Modules.IsInvertible I.module := hI.isInvertible_module
-  set P : X.Modules := Lx ⊗ (K.invModule ⊗ I.module) with hP
-  have hPinv : Scheme.Modules.IsInvertible P := hLx.tensor (hKinv.tensor hImod)
-
-  have ha := Scheme.IdealSheafData.IsInvertible.eulerChar_sectionsOf_tensor_invModule_eq q hI hIfin hIdeg P hPinv 𝒲
-
-  have eII : I.module ⊗ I.invModule ≅ 𝟙_ X.Modules :=
-    @asIso _ _ _ _ ((ihom.ev I.module).app (𝟙_ X.Modules)) (Scheme.Modules.IsInvertible.isIso_ev_app_tensorUnit hImod)
-  have eb : P ⊗ I.invModule ≅ Lx ⊗ K.invModule :=
-    (α_ Lx (K.invModule ⊗ I.module) I.invModule) ≪≫
-      (Iso.refl Lx ⊗ᵢ ((α_ _ _ _) ≪≫ (Iso.refl _ ⊗ᵢ eII) ≪≫ (ρ_ _)))
-
-  have hc := Scheme.IdealSheafData.IsInvertible.eulerChar_sectionsOf_tensor_invModule_eq q hK hKfin hKdeg Lx hLx 𝒲
-
-  have hd := (isAlgEquivZero_iff_eulerChar_sectionsOf_eq k q Lx hLx 𝒲).mp h0
-
-  have hb := χ_congr q 𝒲 eb
-  simp only [χ] at hb ⊢
-  change _ = (Module.finrank k (𝒲.sectionsOf q (𝟙_ X.Modules)).H0 : ℤ) -
-    Module.finrank k (𝒲.sectionsOf q (𝟙_ X.Modules)).H1 at hd
-  have hr' : (ρ : ℤ) = g + e := by exact_mod_cast hr.symm
-  linarith [ha, hb, hc, hd, hr']
 
 noncomputable def coverOfFibre {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
     (𝒱 : C.TwoAffineOpenCover) {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)) :

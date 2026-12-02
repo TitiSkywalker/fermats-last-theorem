@@ -632,11 +632,6 @@ theorem coe_formPLow (S : Finset ℕ) : (⇑(formPLow N M P hPM WN WP t c S) : �
     ∏ i ∈ S, ⇑(formFac N M P hPM WN WP t c i) :=
   ModularForm.coe_prod _ _ _
 
-theorem coe_formQ (S : Finset ℕ) : (⇑(formQ N M WN t S) : ℍ → ℂ) =
-    ∏ _i ∈ S, (⇑(WN (t : ZMod N)) - ⇑(WN ((2 * t : ℕ) : ZMod N))) := by
-  rw [formQ, ModularForm.coe_prod]
-  rfl
-
 variable
   (hslashN : ∀ (s : ZMod N) (γ : SL(2, ℤ)), γ ∈ Gamma0 N →
     (⇑(WN s) : ℍ → ℂ) ∣[(2 : ℤ)] γ = ⇑(WN (s * ((γ 1 1 : ℤ) : ZMod N))))

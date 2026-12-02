@@ -34,10 +34,6 @@ variable (K : Type) [Field K] (Kbar : Type) [Field Kbar] [Algebra K Kbar]
     apply WithConv.ofConv_injective
     exact AlgHom.comp_convMul_distrib (σ : Kbar →ₐ[K] Kbar) (Additive.toMul a) (Additive.toMul b)
 
-theorem galAction_smul_def (E : Type) [CommRing E] [HopfAlgebra K E] (σ : Kbar ≃ₐ[K] Kbar) (a : Additive (WithConv (E →ₐ[K] Kbar))) :
-    (letI := galAction K Kbar E; σ • a) =
-      Additive.ofMul (WithConv.toConv ((σ : Kbar →ₐ[K] Kbar).comp (WithConv.ofConv (Additive.toMul a)))) := rfl
-
 end AGREE
 
 open AGREE in

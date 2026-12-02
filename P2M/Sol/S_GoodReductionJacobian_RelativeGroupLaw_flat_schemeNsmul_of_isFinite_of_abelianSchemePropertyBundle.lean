@@ -63,21 +63,6 @@ theorem kwFF15_kerEq_of_congr_hom {S X : Scheme.{u}} (f f' : X ⟶ S) (hff' : f 
         (f.stalkMap ((f.fiberι s).base q)).hom := by
   subst hff'; exact hall q
 
-theorem kwFF15_kerEq_congr_point {S X : Scheme.{u}} (f : X ⟶ S) (s : S)
-    (q q' : f.fiber s) (hqq' : q = q')
-    (h : RingHom.ker ((f.fiberι s).stalkMap q).hom =
-      (IsLocalRing.maximalIdeal (S.presheaf.stalk (f.base ((f.fiberι s).base q)))).map
-        (f.stalkMap ((f.fiberι s).base q)).hom) :
-    RingHom.ker ((f.fiberι s).stalkMap q').hom =
-      (IsLocalRing.maximalIdeal (S.presheaf.stalk (f.base ((f.fiberι s).base q')))).map
-        (f.stalkMap ((f.fiberι s).base q')).hom := by
-  subst hqq'; exact h
-
-theorem kwFF15_ker_hom_comp_of_isIso {A B C : CommRingCat.{u}} (f : A ⟶ B) (g : B ⟶ C)
-    [IsIso g] : RingHom.ker (f ≫ g).hom = RingHom.ker f.hom := by
-  rw [CommRingCat.hom_comp]
-  exact RingHom.ker_comp_of_injective _ (ConcreteCategory.bijective_of_isIso g).1
-
 theorem kwFF15_ker_hom_comp_comap {A B C : CommRingCat.{u}} (f : A ⟶ B) (g : B ⟶ C) :
     RingHom.ker (f ≫ g).hom = (RingHom.ker g.hom).comap f.hom := by
   rw [CommRingCat.hom_comp, ← RingHom.comap_ker]
@@ -418,13 +403,6 @@ def kwFF8_asFiberOf {S X : Scheme.{u}} (f : X ⟶ S) (h : X ⟶ X) (hcomm : h �
     (hcomm : h ≫ f = f) (x : X) :
     f.fiberι (f.base (h.base x)) (kwFF8_asFiberOf f h hcomm x) = x :=
   f.fiberι_fiberHomeo_symm _ _
-
-theorem kwFF8_fibreEndo_asFiberOf {S X : Scheme.{u}} (f : X ⟶ S) (h : X ⟶ X)
-    (hcomm : h ≫ f = f) (x : X) :
-    (schemeFibreEndo f h hcomm (f.base (h.base x))).base (kwFF8_asFiberOf f h hcomm x)
-      = f.asFiber (h.base x) := by
-  apply (f.fiberι (f.base (h.base x))).isEmbedding.injective
-  rw [kwFF8_fiberι_fibreEndo, kwFF8_fiberι_asFiberOf, Scheme.Hom.fiberι_asFiber]
 
 abbrev KwFF8KmfEquivNaturality : Prop :=
   ∀ (R : Type u) [CommRing R] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of R))

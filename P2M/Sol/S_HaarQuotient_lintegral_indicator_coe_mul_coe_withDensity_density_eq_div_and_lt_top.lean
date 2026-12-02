@@ -77,55 +77,6 @@ section Translate
 variable [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G]
   [MeasurableSpace G] [BorelSpace G]
 
-theorem exists_lintegral_comp_mul_right_eq
-    (μ : Measure G) [μ.IsHaarMeasure]
-    (H : Subgroup G) (hH : IsClosed (H : Set G))
-    (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant] (x : G) :
-    ∃ c : ℝ≥0, c ≠ 0 ∧ ∀ (Φ : G → ℝ≥0∞), Measurable Φ → (∀ (h : H) (g : G), Φ ((h : G) * g) = Φ g) →
-      ∫⁻ g, Φ (g * x) ∂(μ.withDensity (HaarQuotient.density H μH)) =
-        c * ∫⁻ g, Φ g ∂(μ.withDensity (HaarQuotient.density H μH)) := by
-  haveI : SigmaCompactSpace G := sigmaCompactSpace_of_locallyCompact_secondCountable
-  haveI : LocallyCompactSpace H := hH.isClosedEmbedding_subtypeVal.locallyCompactSpace
-  haveI : SecondCountableTopology H := TopologicalSpace.Subtype.secondCountableTopology _
-  haveI : SigmaCompactSpace H := sigmaCompactSpace_of_locallyCompact_secondCountable
-  haveI : SigmaFinite μH := Measure.IsHaarMeasure.sigmaFinite μH
-  haveI : SFinite μH := instSFiniteOfSigmaFinite
-  haveI : SigmaFinite μ := Measure.IsHaarMeasure.sigmaFinite μ
-  haveI : SFinite μ := instSFiniteOfSigmaFinite
-  set D := HaarQuotient.density H μH with hDdef
-  have hD : Measurable D := measurable_density H μH
-
-  let μx : Measure G := Measure.map (fun g : G => g * x) μ
-  haveI : μx.IsHaarMeasure := Measure.isHaarMeasure_map_mul_right (μ := μ) x
-  let c : ℝ≥0 := Measure.haarScalarFactor μx μ
-  have hc : μx = c • μ := Measure.isMulLeftInvariant_eq_smul μx μ
-  have hcpos : 0 < c := Measure.haarScalarFactor_pos_of_isHaarMeasure μx μ
-  refine ⟨c, hcpos.ne', fun Φ hΦ hinv => ?_⟩
-
-  let ρ : G → ℝ≥0∞ := fun g => D (g * x⁻¹)
-  have hρ : Measurable ρ := hD.comp (measurable_mul_const _)
-  have hρc : ∀ g : G, ∫⁻ h : H, ρ ((h : G) * g) ∂μH = 1 := by
-    intro g
-    show ∫⁻ h : H, D ((h : G) * g * x⁻¹) ∂μH = 1
-    simp_rw [mul_assoc]
-    exact HaarQuotient.lintegral_density_mul_eq_one H hH μH (g * x⁻¹)
-
-  have hΦx : Measurable fun g : G => Φ (g * x) := hΦ.comp (measurable_mul_const x)
-  have h1 : ∫⁻ g, Φ (g * x) ∂(μ.withDensity D) = ∫⁻ g, (fun g' => ρ g' * Φ g') (g * x) ∂μ := by
-    rw [lintegral_withDensity_eq_lintegral_mul μ hD hΦx]
-    refine lintegral_congr fun g => ?_
-    show D g * Φ (g * x) = D (g * x * x⁻¹) * Φ (g * x)
-    rw [mul_inv_cancel_right]
-  have h2 : ∫⁻ g, (fun g' => ρ g' * Φ g') (g * x) ∂μ = ∫⁻ g, ρ g * Φ g ∂μx :=
-    (lintegral_map (hρ.mul hΦ) (measurable_mul_const x)).symm
-  have h3 : ∫⁻ g, ρ g * Φ g ∂μx = c * ∫⁻ g, ρ g * Φ g ∂μ := by
-    rw [hc, lintegral_smul_measure]
-    rfl
-  have h4 : ∫⁻ g, ρ g * Φ g ∂μ = ∫⁻ g, Φ g ∂(μ.withDensity ρ) := by
-    rw [lintegral_withDensity_eq_lintegral_mul μ hρ hΦ]
-    rfl
-  rw [h1, h2, h3, h4, ← lintegral_withDensity_eq_of_admissible μ H hH μH ρ hρ hρc Φ hΦ hinv]
-
 end Translate
 
 section CompactOpen

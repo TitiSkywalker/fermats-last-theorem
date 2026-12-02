@@ -201,10 +201,6 @@ theorem ptHS_fst (A : Type) [CommRing A] (ψ : S →+* A) (p : Point A n h) :
     (ptHS H pH ptH hoverH S A ψ p).1 ≫ pullback.fst _ _ = ptH A p :=
   pullback.lift_fst _ _ _
 
-theorem ptHS_symm_apply (A : Type) [CommRing A] (ψ : S →+* A)
-    (v : SchemeHomOver (Spec.map (CommRingCat.ofHom ψ)) (πHS H pH S)) :
-    (ptHS H pH ptH hoverH S A ψ).symm v = (ptH A).symm (v.1 ≫ pullback.fst _ _) := rfl
-
 include hoverH in
 theorem hnatHS
     (hnatH : ∀ (A B : Type) [CommRing A] [CommRing B] (φ : A →+* B) (x : Point A n h) (y : Point B n h),

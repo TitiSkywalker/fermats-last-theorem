@@ -106,41 +106,6 @@ theorem isPeriodicPt_smul_one_iff {G : Type*} [Group G] (H : Subgroup G) (σ : G
   change σ ^ n • ((1 : G) : G ⧸ H) = ((1 : G) : G ⧸ H) ↔ _
   rw [MulAction.Quotient.smul_mk, smul_eq_mul, mul_one, QuotientGroup.eq, mul_one, inv_mem_iff]
 
-theorem orbit_zpowers_quotient_ncard_eq_one_iff {G : Type*} [Group G] (N : Subgroup G) [N.Normal] (τ g : G) :
-    (MulAction.orbit (Subgroup.zpowers τ) ((g : G) : (G) ⧸ N)).ncard = 1 ↔ τ ∈ N := by
-  constructor
-  · intro h
-    obtain ⟨a, ha⟩ := Set.ncard_eq_one.mp h
-    have hg : ((g : G) : (G) ⧸ N) ∈ MulAction.orbit (Subgroup.zpowers τ) ((g : G) : (G) ⧸ N) :=
-      MulAction.mem_orbit_self _
-    have hτg : (⟨τ, Subgroup.mem_zpowers τ⟩ : Subgroup.zpowers τ) • ((g : G) : (G) ⧸ N) ∈
-        MulAction.orbit (Subgroup.zpowers τ) ((g : G) : (G) ⧸ N) := MulAction.mem_orbit _ _
-    rw [ha, Set.mem_singleton_iff] at hg hτg
-    rw [← hg] at hτg
-    change τ • ((g : G) : (G) ⧸ N) = _ at hτg
-    rw [MulAction.Quotient.smul_mk, smul_eq_mul, QuotientGroup.eq] at hτg
-
-    have h2 := ‹N.Normal›.conj_mem _ hτg g
-    have h3 : g * ((τ * g)⁻¹ * g) * g⁻¹ = τ⁻¹ := by group
-    rw [h3] at h2
-    simpa using N.inv_mem h2
-  · intro hτ
-    rw [Set.ncard_eq_one]
-    refine ⟨((g : G) : (G) ⧸ N), ?_⟩
-    ext x
-    rw [Set.mem_singleton_iff, MulAction.mem_orbit_iff]
-    constructor
-    · rintro ⟨⟨s, hs⟩, rfl⟩
-      obtain ⟨k, rfl⟩ := Subgroup.mem_zpowers_iff.mp hs
-      change (τ ^ k) • ((g : G) : (G) ⧸ N) = _
-      rw [MulAction.Quotient.smul_mk, smul_eq_mul, QuotientGroup.eq]
-      have hk : (τ ^ k)⁻¹ ∈ N := N.inv_mem (N.zpow_mem hτ k)
-      have h2 := ‹N.Normal›.conj_mem _ hk g⁻¹
-      have h3 : g⁻¹ * (τ ^ k)⁻¹ * g⁻¹⁻¹ = (τ ^ k * g)⁻¹ * g := by group
-      rwa [h3] at h2
-    · rintro rfl
-      exact ⟨1, one_smul _ _⟩
-
 variable {E K : Type} [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] [IsGalois E K] (F : IntermediateField E K)
 
 omit [IsGalois E K] in

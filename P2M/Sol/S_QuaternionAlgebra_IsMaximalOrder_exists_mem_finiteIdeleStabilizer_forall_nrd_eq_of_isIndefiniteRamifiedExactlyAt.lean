@@ -109,23 +109,10 @@ theorem natCast_mem_asIdeal_iff (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
   rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
     ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) n, Ideal.apply_mem_of_equiv_iff]
 
-theorem natGenerator_mem_asIdeal (w : HeightOneSpectrum (𝓞 ℚ)) :
-    ((Rat.HeightOneSpectrum.natGenerator w : ℕ) : 𝓞 ℚ) ∈ w.asIdeal :=
-  (natCast_mem_asIdeal_iff w _).2 dvd_rfl
-
 theorem natGenerator_eq_of_mem (w : HeightOneSpectrum (𝓞 ℚ)) {q : ℕ} (hq : q.Prime)
     (hw : (q : 𝓞 ℚ) ∈ w.asIdeal) : Rat.HeightOneSpectrum.natGenerator w = q := by
   rw [natCast_mem_asIdeal_iff] at hw
   exact (Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator w) hq).mp hw
-
-theorem one_notMem_asIdeal (w : HeightOneSpectrum (𝓞 ℚ)) : ((1 : ℕ) : 𝓞 ℚ) ∉ w.asIdeal := by
-  rw [Nat.cast_one]
-  exact w.isPrime.one_notMem
-
-theorem natCast_adicCompletion_ne_zero (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : n ≠ 0) :
-    (n : w.adicCompletion ℚ) ≠ 0 := by
-  rw [← map_natCast (algebraMap ℚ (w.adicCompletion ℚ)) n]
-  exact (map_ne_zero _).2 (Nat.cast_ne_zero.2 hn)
 
 end Places
 
@@ -306,12 +293,6 @@ section Boxes
 variable {a b : ℚ}
 
 variable {K : Type*} [Field K]
-
-theorem units_conj_conj (u : (Matrix (Fin 2) (Fin 2) K)ˣ) (D : Matrix (Fin 2) (Fin 2) K) :
-    ((u⁻¹ : (Matrix (Fin 2) (Fin 2) K)ˣ) : Matrix (Fin 2) (Fin 2) K) *
-      ((u : Matrix (Fin 2) (Fin 2) K) * D * ((u⁻¹ : (Matrix (Fin 2) (Fin 2) K)ˣ) : Matrix (Fin 2) (Fin 2) K)) *
-      (u : Matrix (Fin 2) (Fin 2) K) = D := by
-  rw [← mul_assoc, ← mul_assoc, Units.inv_mul, one_mul, mul_assoc, Units.inv_mul, mul_one]
 
 theorem diagonal_entries_mem (S : ValuationSubring K) (d : Fin 2 → K) (hd : ∀ i, d i ∈ S) (i j : Fin 2) :
     Matrix.diagonal d i j ∈ S := by

@@ -154,15 +154,6 @@ noncomputable def germEquiv (U : C.Opens) [Nonempty U]
       obtain ⟨s, rfl⟩ := this
       exact ⟨s, rfl⟩⟩
 
-theorem coe_germEquiv_apply (U : C.Opens) [Nonempty U]
-    (hsec : letI := (baseToFunctionField c).toAlgebra
-      (C.germToFunctionField U).hom.range = ⨅ v ∈ placesOf c U, v.toValuationSubring.toSubring)
-    (s : Γ(C, U)) :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-    letI := (baseToFunctionField c).toAlgebra
-    ((germEquiv c U hsec s : ↥(lSpaceOn (placesOf c U) (0 : Divisor K C.functionField))) : C.functionField)
-      = (C.germToFunctionField U).hom s := rfl
-
 theorem nonempty_linearEquiv_cechH0_and_cechH1' [IsSeparated c] [SmoothOfRelativeDimension 1 c]
     (𝒱 : C.TwoAffineOpenCover) (h0 : Nonempty 𝒱.U0) (h1 : Nonempty 𝒱.U1) :
     letI := (baseToFunctionField c).toAlgebra

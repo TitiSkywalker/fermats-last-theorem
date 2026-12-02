@@ -222,10 +222,6 @@ private def _root_.HopfAlgebra.HopfIdealQuotient.antipode : H ⧸ I →ₐ[R] H 
     exact hI.antipode_mem x hx)
 
 p2m_export "HopfAlgebra.HopfIdealQuotient" "antipode"
-theorem antipode_comp_mkₐ :
-    (antipode R I).comp (Ideal.Quotient.mkₐ R I) = (Ideal.Quotient.mkₐ R I).comp (sAlgHom R) :=
-  Ideal.Quotient.liftₐ_comp _ _ _
-
 private theorem lift_antipode_id_comp_map :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
         (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)) =
@@ -319,9 +315,6 @@ def quotientBialgHom : H →ₐc[R] H ⧸ I :=
 @[scoped simp] theorem quotientBialgHom_apply (x : H) :
     quotientBialgHom R I x = Ideal.Quotient.mk I x := rfl
 
-theorem quotientBialgHom_surjective : Function.Surjective (quotientBialgHom R I) :=
-  Ideal.Quotient.mk_surjective
-
 end HopfIdealQuotient
 p2m_reactivate "P2MW.S_Deformation_adjoin_coeff_wittHom_eq_top_of_isLocalRing_cartierDual.Ideal P2MW.S_Deformation_adjoin_coeff_wittHom_eq_top_of_isLocalRing_cartierDual.HopfAlgebra.HopfIdealQuotient"
 
@@ -400,10 +393,6 @@ variable {k p B}
 theorem coeff_mem_Bsub {n : ℕ} (x : wittHom k p n B) (i : Fin n) :
     (x : TruncatedWittVector p n B).coeff i ∈ Bsub k p B :=
   Algebra.subset_adjoin ⟨n, x, i, rfl⟩
-
-theorem counit_eq_zero_of_mem_coords {b : B} (hb : b ∈ coords k p B) : counit (R := k) b = 0 := by
-  obtain ⟨n, x, i, rfl⟩ := hb
-  exact counit_coeff_of_mem_wittHom x.2 i
 
 theorem comul_coeff_mem_range {n : ℕ} (x : wittHom k p n B) (i : Fin n) :
     comul (R := k) ((x : TruncatedWittVector p n B).coeff i) ∈

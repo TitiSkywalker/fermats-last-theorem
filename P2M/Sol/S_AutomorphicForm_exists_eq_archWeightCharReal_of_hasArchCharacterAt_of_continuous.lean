@@ -119,10 +119,6 @@ theorem rotGL_mem (θ : ℝ) : rotGL θ ∈ rowIsometrySubgroup₀ ℝ := by
 
 def rotSO (θ : ℝ) : rowIsometrySubgroup₀ ℝ := ⟨rotGL θ, rotGL_mem θ⟩
 
-theorem rotSO_coe_apply (θ : ℝ) (i j : Fin 2) :
-    (((rotSO θ : rowIsometrySubgroup₀ ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j =
-      rotMat θ i j := rfl
-
 theorem rotSO_add (a b : ℝ) : rotSO (a + b) = rotSO a * rotSO b := by
   apply Subtype.ext
   apply Units.ext

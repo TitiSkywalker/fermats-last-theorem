@@ -131,24 +131,6 @@ theorem addOrderOf_add_eq_mul {u w : G} {N q : ℕ} (hu : addOrderOf u = N) (hw 
   rw [(AddCommute.all u w).addOrderOf_add_eq_mul_addOrderOf_of_coprime (by rw [hu, hw]; exact hcop),
     hu, hw]
 
-theorem mem_zmultiples_add_of_coprime {N q : ℕ} (hcop : Nat.Coprime N q)
-    {u w : G} (hu : N • u = 0) (hw : q • w = 0) :
-    u ∈ AddSubgroup.zmultiples (u + w) ∧ w ∈ AddSubgroup.zmultiples (u + w) := by
-  obtain ⟨α, β, hαβ⟩ : IsCoprime (N : ℤ) (q : ℤ) := Nat.isCoprime_iff_coprime.mpr hcop
-  have hu' : (N : ℤ) • u = 0 := by rw [natCast_zsmul]; exact hu
-  have hw' : (q : ℤ) • w = 0 := by rw [natCast_zsmul]; exact hw
-  have hu1 : (β * (q : ℤ)) • u = u := by
-    have h1 : (α * (N : ℤ) + β * (q : ℤ)) • u = u := by rw [hαβ, one_smul]
-    rwa [add_smul, mul_smul α, hu', smul_zero, zero_add] at h1
-  have hw1 : (α * (N : ℤ)) • w = w := by
-    have h1 : (α * (N : ℤ) + β * (q : ℤ)) • w = w := by rw [hαβ, one_smul]
-    rwa [add_smul, mul_smul β, hw', smul_zero, add_zero] at h1
-  constructor
-  · refine AddSubgroup.mem_zmultiples_iff.mpr ⟨β * q, ?_⟩
-    rw [smul_add, hu1, mul_smul, hw', smul_zero, add_zero]
-  · refine AddSubgroup.mem_zmultiples_iff.mpr ⟨α * N, ?_⟩
-    rw [smul_add, hw1, mul_smul, hu', smul_zero, zero_add]
-
 theorem exists_torsion_not_mem_of_card {q : ℕ} (hq : 1 < q) (P : G) (hP : addOrderOf P = q)
     (hcard : Nat.card {x : G // q • x = 0} = q ^ 2) :
     ∃ t : G, q • t = 0 ∧ t ∉ AddSubgroup.zmultiples P := by
@@ -306,20 +288,10 @@ theorem addOrderOf_castPt {W₁ W₂ : WeierstrassCurve F} (e : W₁ = W₂) (P 
     addOrderOf (castPt e P) = addOrderOf P := by
   subst e; rfl
 
-theorem fullKernelQuotient_castPt {W₁ W₂ : WeierstrassCurve F} (e : W₁ = W₂) (Q : W₁.toAffine.Point)
-    (N : ℕ) : W₂.fullKernelQuotient (castPt e Q) N = W₁.fullKernelQuotient Q N := by
-  subst e; rfl
-
 theorem cyclicQuotientJ_zmultiples_castPt {V₁ V₂ : WeierstrassCurve F} (e : V₁ = V₂)
     (R : V₁.toAffine.Point) (N : ℕ) :
     V₂.cyclicQuotientJ (AddSubgroup.zmultiples (castPt e R)) N =
       V₁.cyclicQuotientJ (AddSubgroup.zmultiples R) N := by
-  subst e; rfl
-
-theorem vcInvFun_castPt (γ : VariableChange F) {W₁ W₂ : WeierstrassCurve F} (e : W₁ = W₂)
-    (P : W₁.toAffine.Point) :
-    Point.vcInvFun γ W₂.toAffine (castPt e P) =
-      castPt (congrArg (fun W : WeierstrassCurve F => γ • W) e) (Point.vcInvFun γ W₁.toAffine P) := by
   subst e; rfl
 
 theorem nsmul_vcInvFun (γ : VariableChange F) (W : WeierstrassCurve F) (Q : W.toAffine.Point) (k : ℕ) :
@@ -775,10 +747,6 @@ end Pins
 section Main
 
 variable (K : Type u) [Field K] [IsAlgClosed K] [DecidableEq K] (N q : ℕ) [NeZero N] [NeZero q]
-
-theorem jqNFull_eq_mk (L : ℕ) (d : ℕ) [NeZero d] (hd : d ∣ L)
-    (h : qExpand K d (jqModC K) ∈ modularFunctionFieldFullC K L) :
-    jqNFull K L d hd = ⟨qExpand K d (jqModC K), h⟩ := rfl
 
 variable (τ : modularFunctionFieldFullC K (N * q) ≃ₐ[K] modularFunctionFieldFullC K (N * q))
   (hτ : ∀ (d : ℕ) (_ : NeZero d) (hd : d ∣ N),

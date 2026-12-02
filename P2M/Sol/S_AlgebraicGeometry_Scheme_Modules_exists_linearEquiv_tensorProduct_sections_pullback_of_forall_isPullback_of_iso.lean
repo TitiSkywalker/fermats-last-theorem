@@ -33,17 +33,6 @@ theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{u}} (f : 
 
   exact h2.symm
 
-theorem pullbackComp_hom_app_app_pullbackLocalSection {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    (M : Z.Modules) (U : Z.Opens) (m : Γ(M, U)) :
-    ((Scheme.Modules.pullbackComp f g).hom.app M).app (f ⁻¹ᵁ (g ⁻¹ᵁ U))
-        (pullbackLocalSection f (pullbackLocalSection g m)) =
-      pullbackLocalSection (f ≫ g) m := by
-  rw [← pullbackComp_inv_app_app_pullbackLocalSection]
-  change (((Scheme.Modules.pullbackComp f g).inv.app M) ≫ ((Scheme.Modules.pullbackComp f g).hom.app M)).app
-    ((f ≫ g) ⁻¹ᵁ U) (pullbackLocalSection (f ≫ g) m) = _
-  rw [Iso.inv_hom_id_app, Scheme.Modules.Hom.id_app]
-  rfl
-
 end AlgebraicGeometry.Scheme.Modules
 
 open _root_.AlgebraicGeometry.Scheme.Modules _root_.P2MW.S_AlgebraicGeometry_Scheme_Modules_exists_linearEquiv_tensorProduct_sections_pullback_of_forall_isPullback_of_iso.AlgebraicGeometry.Scheme.Modules in

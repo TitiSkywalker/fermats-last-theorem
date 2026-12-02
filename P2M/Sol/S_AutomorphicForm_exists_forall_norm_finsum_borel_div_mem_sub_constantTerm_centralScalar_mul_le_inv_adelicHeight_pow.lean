@@ -64,10 +64,6 @@ def sliceScale (t₁ t₂ : Rˣ) : Rˣ := t₁⁻¹ * t₂
 theorem unipotentGL2_inv (w : R) : (unipotentGL2 w)⁻¹ = unipotentGL2 (-w) :=
   inv_eq_of_mul_eq_one_right (by rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero])
 
-theorem unipotentGL2_apply_zero_one (w : R) :
-    ((unipotentGL2 w : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1 = w := by
-  simp [unipotentGL2_coe]
-
 theorem diag_mul_unipotent_eq (ν τ : R) (t₁ t₂ d₁ d₂ : Rˣ) :
     diagGL2 d₁ d₂ * unipotentGL2 τ
       = (unipotentGL2 ν * diagGL2 t₁ t₂) *
@@ -97,18 +93,6 @@ theorem borel_inv_mul_diag_mul_unipotent (ν τ : R) (t₁ t₂ d₁ d₂ : Rˣ)
           (diagGL2 d₁ d₂ * (diagGL2 t₁ t₂)⁻¹) := by
   rw [diag_mul_unipotent_eq ν τ t₁ t₂ d₁ d₂, inv_mul_cancel_left]
 
-theorem diag_mul_unipotent (d₁ d₂ : Rˣ) (s : R) :
-    diagGL2 d₁ d₂ * unipotentGL2 s = unipotentGL2 (((d₁ * d₂⁻¹ : Rˣ) : R) * s) * diagGL2 d₁ d₂ := by
-  apply Units.ext
-  have hD2 : (d₂ : R) * ((d₂⁻¹ : Rˣ) : R) = 1 := Units.mul_inv d₂
-  ext i j
-  fin_cases i <;> fin_cases j
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
-    linear_combination (-(d₁ : R) * s) * hD2
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
-  · simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_mul]
-
 theorem inv_apply_one_zero {L : Type*} [Field L] (γ : GL (Fin 2) L)
     (h : (γ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) :
     ((γ⁻¹ : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := by
@@ -133,16 +117,6 @@ theorem eq_unipotent_mul_diag_of_apply_one_zero (b : GL (Fin 2) R)
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, diagGL2, h]
   rw [mul_assoc, h1.val_inv_mul, mul_one]
-
-theorem eq_diag_mul_unipotent_of_apply_one_zero (b : GL (Fin 2) R)
-    (h : (b : Matrix (Fin 2) (Fin 2) R) 1 0 = 0) :
-    ∃ (w : R) (t₁ t₂ : Rˣ), b = diagGL2 t₁ t₂ * unipotentGL2 w ∧
-      (t₁ : R) = (b : Matrix (Fin 2) (Fin 2) R) 0 0 ∧ (t₂ : R) = (b : Matrix (Fin 2) (Fin 2) R) 1 1 := by
-  obtain ⟨w, t₁, t₂, hb, h1, h2⟩ := eq_unipotent_mul_diag_of_apply_one_zero b h
-  refine ⟨((t₁⁻¹ * t₂ : Rˣ) : R) * w, t₁, t₂, ?_, h1, h2⟩
-  rw [hb, diag_mul_unipotent, ← mul_assoc ((t₁ * t₂⁻¹ : Rˣ) : R), ← Units.val_mul]
-  rw [show t₁ * t₂⁻¹ * (t₁⁻¹ * t₂) = 1 by rw [mul_mul_mul_comm, mul_inv_cancel, inv_mul_cancel, one_mul],
-    Units.val_one, one_mul]
 
 theorem diag_mul_mul_diag_apply (a d a' d' : Rˣ) (M : GL (Fin 2) R) (i j : Fin 2) :
     ((diagGL2 a d * M * diagGL2 a' d' : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j
@@ -215,23 +189,6 @@ def borelEquiv : (Fˣ × Fˣ × F) ≃ borelSubgroup F where
       field_simp
     · exact ((mem_borelSubgroup_iff F).1 hγ).symm
     · rfl
-
-theorem finsum_mem_borelSubgroup_eq {M : Type*} [AddCommMonoid M] (h : GL (Fin 2) F → M) :
-    ∑ᶠ γ ∈ (borelSubgroup F : Set (GL (Fin 2) F)), h γ = ∑ᶠ p : Fˣ × Fˣ × F, h (borelOf F p) := by
-  rw [← finsum_set_coe_eq_finsum_mem]
-  exact (finsum_comp_equiv (borelEquiv F)
-    (f := fun γ : ((borelSubgroup F : Set (GL (Fin 2) F)) : Type) => h γ)).symm
-
-theorem finsum_mem_borelSubgroup_mul_right {M : Type*} [AddCommMonoid M] (h : GL (Fin 2) F → M)
-    {b : GL (Fin 2) F} (hb : b ∈ borelSubgroup F) :
-    ∑ᶠ γ ∈ (borelSubgroup F : Set (GL (Fin 2) F)), h (γ * b)
-      = ∑ᶠ γ ∈ (borelSubgroup F : Set (GL (Fin 2) F)), h γ := by
-  refine finsum_mem_eq_of_bijOn (fun γ => γ * b) ⟨?_, ?_, ?_⟩ fun _ _ => rfl
-  · intro γ hγ
-    exact (borelSubgroup F).mul_mem hγ hb
-  · exact fun _ _ _ _ hxy => mul_right_cancel hxy
-  · intro γ hγ
-    exact ⟨γ * b⁻¹, (borelSubgroup F).mul_mem hγ ((borelSubgroup F).inv_mem hb), by group⟩
 
 end Borel
 

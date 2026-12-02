@@ -44,10 +44,6 @@ variable {K ℓ} in
 theorem mem_Top_of_mem_FC {x : LaurentSeries K} (hx : x ∈ FC K ℓ) : x ∈ Top K ℓ :=
   (mem_restrictScalars K).mp ((Top_restrictScalars K ℓ).symm ▸ hx)
 
-variable {K ℓ} in
-theorem mem_FC_of_mem_Top {x : LaurentSeries K} (hx : x ∈ Top K ℓ) : x ∈ FC K ℓ :=
-  (Top_restrictScalars K ℓ) ▸ (mem_restrictScalars K).mpr hx
-
 variable (hdeg : Module.finrank (Kj K) (Top K ℓ) = dedekindPsi ℓ)
 
 include hdeg in
@@ -75,11 +71,7 @@ theorem qExpand_algebraMap (c : K) :
 def qExpandK : LaurentSeries K →ₐ[K] LaurentSeries K :=
   { qExpand K ℓ with commutes' := qExpand_algebraMap K ℓ }
 
-theorem qExpandK_apply (x : LaurentSeries K) : qExpandK K ℓ x = qExpand K ℓ x := rfl
-
 def base : Kj K →ₐ[K] LaurentSeries K := (qExpandK K ℓ).comp (Kj K).val
-
-theorem base_apply (x : Kj K) : base K ℓ x = qExpand K ℓ (x : LaurentSeries K) := rfl
 
 theorem base_jg : base K ℓ (jg K) = jqNModC K ℓ := rfl
 

@@ -44,12 +44,6 @@ theorem piv_dot {a b : F} (h : ¬ (a = 0 ∧ b = 0)) : (piv a b).1 * a + (piv a 
       intro hb; apply hle; simp [hb]
     simp [hb]
 
-theorem norm_piv_fst_le (a b : F) : ‖(piv a b).1‖ ≤ ‖a‖⁻¹ := by
-  unfold piv; split_ifs <;> simp
-
-theorem norm_piv_snd_le (a b : F) : ‖(piv a b).2‖ ≤ ‖b‖⁻¹ := by
-  unfold piv; split_ifs <;> simp
-
 theorem norm_piv_le_one {a b : F} (ha : ‖a‖ ≤ 1) (hb : ‖b‖ ≤ 1) (h : ¬ (‖a‖ < 1 ∧ ‖b‖ < 1)) :
     ‖(piv a b).1‖ ≤ 1 ∧ ‖(piv a b).2‖ ≤ 1 := by
   unfold piv
@@ -87,84 +81,6 @@ def IsUnimod (c : Fin 2 → AdeleRing (𝓞 K) K) : Prop :=
 theorem mem_integers_iff (v : HeightOneSpectrum (𝓞 K)) (x : v.adicCompletion K) :
     x ∈ v.adicCompletionIntegers K ↔ ‖x‖ ≤ 1 := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
-
-theorem fst_apply_ne_zero_of_units (u : (AdeleRing (𝓞 K) K)ˣ) (w : InfinitePlace K) : (u : 𝔸).1 w ≠ 0 := by
-  intro h
-  have h1 : ((u : 𝔸) * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸)).1 w = 1 := by rw [Units.mul_inv]; rfl
-  have h2 : ((u : 𝔸) * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸)).1 w = (u : 𝔸).1 w * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸).1 w :=
-    rfl
-  rw [h2, h, zero_mul] at h1
-  exact zero_ne_one h1
-
-theorem snd_apply_ne_zero_of_units (u : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
-    (u : 𝔸).2 v ≠ 0 := by
-  intro h
-  have h1 : ((u : 𝔸) * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸)).2 v = 1 := by rw [Units.mul_inv]; rfl
-  have h2 : ((u : 𝔸) * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸)).2 v = (u : 𝔸).2 v * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸).2 v :=
-    rfl
-  rw [h2, h, zero_mul] at h1
-  exact zero_ne_one h1
-
-theorem norm_snd_units_mul_inv (u : (AdeleRing (𝓞 K) K)ˣ) (v : HeightOneSpectrum (𝓞 K)) :
-    ‖(u : 𝔸).2 v‖ * ‖((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸).2 v‖ = 1 := by
-  have h1 : ((u : 𝔸) * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸)).2 v = 1 := by rw [Units.mul_inv]; rfl
-  have h2 : ((u : 𝔸) * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸)).2 v = (u : 𝔸).2 v * ((u⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸).2 v :=
-    rfl
-  rw [← norm_mul, ← h2, h1, norm_one]
-
-theorem isUnimod_col (g : Gp) : IsUnimod (fun i => (g : Matrix (Fin 2) (Fin 2) 𝔸) i 0) := by
-  have hcol0 : (fun i => (g : Matrix (Fin 2) (Fin 2) 𝔸) i 0) 0 = (g : Matrix (Fin 2) (Fin 2) 𝔸) 0 0 := rfl
-  have hcol1 : (fun i => (g : Matrix (Fin 2) (Fin 2) 𝔸) i 0) 1 = (g : Matrix (Fin 2) (Fin 2) 𝔸) 1 0 := rfl
-  set d : (AdeleRing (𝓞 K) K)ˣ := Matrix.GeneralLinearGroup.det g with hd
-  have hdv : (d : 𝔸) = (g : Matrix (Fin 2) (Fin 2) 𝔸) 0 0 * (g : Matrix (Fin 2) (Fin 2) 𝔸) 1 1 -
-      (g : Matrix (Fin 2) (Fin 2) 𝔸) 0 1 * (g : Matrix (Fin 2) (Fin 2) 𝔸) 1 0 := by
-    rw [hd, Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two]
-  refine ⟨fun w h => ?_, fun v h => ?_, ?_⟩
-  · apply fst_apply_ne_zero_of_units d w
-    show (d : 𝔸).1 w = 0
-    rw [hdv]
-    show ((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 0).1 w * ((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 1).1 w -
-      ((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 1).1 w * ((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 0).1 w = 0
-    rw [h.1, h.2]; ring
-  · apply snd_apply_ne_zero_of_units d v
-    show (d : 𝔸).2 v = 0
-    rw [hdv]
-    show ((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 0).2 v * ((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 1).2 v -
-      ((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 1).2 v * ((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 0).2 v = 0
-    rw [h.1, h.2]; ring
-  ·
-    have h01 := ((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 1).2.2
-    have h11 := ((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 1).2.2
-    have hdi := (((d⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸)).2.2
-    filter_upwards [h01, h11, hdi] with v h01 h11 hdi
-    rintro ⟨ha, hc⟩
-    rw [SetLike.mem_coe, mem_integers_iff] at h01 h11 hdi
-    have hnon := IsUltrametricDist.isNonarchimedean_norm (R := v.adicCompletion K)
-    have hdet : ‖(d : 𝔸).2 v‖ < 1 := by
-      have : (d : 𝔸).2 v = ((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 0).2 v * ((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 1).2 v -
-          ((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 1).2 v * ((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 0).2 v := by
-        rw [hdv]; rfl
-      rw [this, sub_eq_add_neg]
-      refine lt_of_le_of_lt (hnon _ _) (max_lt ?_ ?_)
-      · dsimp only
-        rw [norm_mul]
-        calc ‖((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 0).2 v‖ * ‖((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 1).2 v‖
-            ≤ ‖((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 0).2 v‖ * 1 :=
-              mul_le_mul_of_nonneg_left h11 (norm_nonneg _)
-          _ < 1 := by rw [mul_one]; exact ha
-      · dsimp only
-        rw [norm_neg, norm_mul]
-        calc ‖((g : Matrix (Fin 2) (Fin 2) 𝔸) 0 1).2 v‖ * ‖((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 0).2 v‖
-            ≤ 1 * ‖((g : Matrix (Fin 2) (Fin 2) 𝔸) 1 0).2 v‖ :=
-              mul_le_mul_of_nonneg_right h01 (norm_nonneg _)
-          _ < 1 := by rw [one_mul]; exact hc
-    have h1 := norm_snd_units_mul_inv d v
-    have : ‖(d : 𝔸).2 v‖ * ‖((d⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸).2 v‖ < 1 := by
-      calc ‖(d : 𝔸).2 v‖ * ‖((d⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : 𝔸).2 v‖ ≤ ‖(d : 𝔸).2 v‖ * 1 :=
-            mul_le_mul_of_nonneg_left hdi (norm_nonneg _)
-        _ < 1 := by rw [mul_one]; exact hdet
-    rw [h1] at this
-    exact lt_irrefl _ this
 
 def pv {F : Type*} [NormedField F] (i : Fin 2) (a b : F) : F := ![(piv a b).1, (piv a b).2] i
 
@@ -577,11 +493,6 @@ scoped instance sigmaCompactSpace_infiniteAdeleRing : SigmaCompactSpace (Infinit
 def bnd (S : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) (v : HeightOneSpectrum (𝓞 K)) : ℝ :=
   if v ∈ S then (2 : ℝ) ^ n else 1
 
-theorem one_le_bnd (S : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) (v : HeightOneSpectrum (𝓞 K)) : 1 ≤ bnd K S n v := by
-  unfold bnd; split_ifs
-  · exact one_le_pow₀ (by norm_num)
-  · exact le_rfl
-
 theorem bnd_of_not_mem {S : Finset (HeightOneSpectrum (𝓞 K))} {n : ℕ} {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) :
     bnd K S n v = 1 := by
   unfold bnd; rw [if_neg hv]
@@ -599,20 +510,6 @@ theorem bnd_mono {S S' : Finset (HeightOneSpectrum (𝓞 K))} {n n' : ℕ} (hS :
 
 def box (S : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) : Set (AdeleRing (𝓞 K) K) :=
   {x | x.1 ∈ compactCovering (InfiniteAdeleRing K) n ∧ ∀ v : HeightOneSpectrum (𝓞 K), ‖x.2 v‖ ≤ bnd K S n v}
-
-theorem isClosed_box (S : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) : IsClosed (box K S n) := by
-  have h1 : IsClosed {x : 𝔸 | x.1 ∈ compactCovering (InfiniteAdeleRing K) n} :=
-    (isCompact_compactCovering (InfiniteAdeleRing K) n).isClosed.preimage continuous_fst
-  have h2 : ∀ v : HeightOneSpectrum (𝓞 K), IsClosed {x : 𝔸 | ‖x.2 v‖ ≤ bnd K S n v} := fun v => by
-    have hc : Continuous fun x : 𝔸 => x.2 v := (RestrictedProduct.continuous_eval v).comp continuous_snd
-    exact isClosed_le (continuous_norm.comp hc) continuous_const
-  have : box K S n = {x : 𝔸 | x.1 ∈ compactCovering (InfiniteAdeleRing K) n} ∩ ⋂ v, {x : 𝔸 | ‖x.2 v‖ ≤ bnd K S n v} := by
-    ext x; simp [box]
-  rw [this]
-  exact h1.inter (isClosed_iInter h2)
-
-theorem measurableSet_box (S : Finset (HeightOneSpectrum (𝓞 K))) (n : ℕ) : MeasurableSet (box K S n) :=
-  (isClosed_box K S n).measurableSet
 
 theorem box_mono {S S' : Finset (HeightOneSpectrum (𝓞 K))} {n n' : ℕ} (hS : S ⊆ S') (hn : n ≤ n') :
     box K S n ⊆ box K S' n' := by

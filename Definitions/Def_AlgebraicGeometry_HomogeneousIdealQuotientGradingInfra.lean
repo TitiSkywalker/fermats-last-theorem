@@ -21,13 +21,6 @@ def pieceHom (hmem : ∀ (i : ι) (a : A), a ∈ 𝒜 i → Ideal.Quotient.mk I 
     (i : ι) (a : 𝒜 i) :
     (pieceHom 𝒜 I ℬ hmem i a : A ⧸ I) = Ideal.Quotient.mk I (a : A) := rfl
 
-lemma pieceHom_surjective (hmem : ∀ (i : ι) (a : A), a ∈ 𝒜 i → Ideal.Quotient.mk I a ∈ ℬ i)
-    (hsurj : ∀ (i : ι), ∀ b ∈ ℬ i, ∃ a ∈ 𝒜 i, Ideal.Quotient.mk I a = b) (i : ι) :
-    Function.Surjective (pieceHom 𝒜 I ℬ hmem i) := by
-  rintro ⟨b, hb⟩
-  obtain ⟨a, ha, rfl⟩ := hsurj i b hb
-  exact ⟨⟨a, ha⟩, rfl⟩
-
 omit [AddSubmonoidClass σ A] [AddSubmonoidClass τ (A ⧸ I)] in
 
 theorem gradedMonoidOfImages [AddMonoid ι] [SetLike.GradedMonoid 𝒜]
@@ -177,11 +170,6 @@ def quotGradingPieceHom (i : ι) : 𝒜 i →+ quotGrading 𝒜 I i :=
 @[simp] lemma quotGradingPieceHom_coe (i : ι) (a : 𝒜 i) :
     (quotGradingPieceHom 𝒜 I i a : A ⧸ I) = Ideal.Quotient.mk I (a : A) := rfl
 
-lemma quotGradingPieceHom_surjective (i : ι) :
-    Function.Surjective (quotGradingPieceHom 𝒜 I i) :=
-  pieceHom_surjective 𝒜 I (quotGrading 𝒜 I) (fun _ _ ha => mk_mem_quotGrading 𝒜 I ha)
-    (fun _ _ hb => (mem_quotGrading_iff 𝒜 I).mp hb) i
-
 instance quotGradingGradedMonoid [AddMonoid ι] [SetLike.GradedMonoid 𝒜] :
     SetLike.GradedMonoid (quotGrading 𝒜 I) :=
   gradedMonoidOfImages 𝒜 I (quotGrading 𝒜 I)
@@ -207,13 +195,6 @@ variable (I : Ideal A)
 instance quotGradingGradedRingOfHomogeneous (J : HomogeneousIdeal 𝒜) :
     GradedRing (quotGrading 𝒜 J.toIdeal) :=
   quotGradingGradedRing 𝒜 J.toIdeal J.isHomogeneous
-
-theorem decompose_quotGrading_mk_apply (J : HomogeneousIdeal 𝒜) (a : A) (i : ι) :
-    (DirectSum.decompose (quotGrading 𝒜 J.toIdeal) (Ideal.Quotient.mk J.toIdeal a) i
-        : A ⧸ J.toIdeal)
-      = Ideal.Quotient.mk J.toIdeal (DirectSum.decompose 𝒜 a i) :=
-  decompose_mk_apply 𝒜 J.toIdeal (quotGrading 𝒜 J.toIdeal)
-    (fun _ _ ha => mk_mem_quotGrading 𝒜 J.toIdeal ha) a i
 
 end QuotGradingGraded
 
@@ -283,38 +264,6 @@ lemma gateIdeal_isHomogeneous :
   rcases Set.mem_singleton_iff.mp hx with rfl
   exact ⟨2, (mem_homogeneousSubmodule _ _).mpr ((isHomogeneous_X _ _).mul (isHomogeneous_X _ _))⟩
 
-noncomputable def gateHomogeneousIdeal :
-    HomogeneousIdeal (homogeneousSubmodule (Fin 2) ℤ) :=
-  ⟨gateIdeal, gateIdeal_isHomogeneous⟩
-
-lemma gate_gateIdeal_ne_bot : gateIdeal ≠ ⊥ := by
-  intro h
-  have hmem : (X 0 * X 1 : MvPolynomial (Fin 2) ℤ) ∈ gateIdeal :=
-    Ideal.mem_span_singleton_self _
-  rw [h, Ideal.mem_bot] at hmem
-  exact mul_ne_zero (MvPolynomial.X_ne_zero _) (MvPolynomial.X_ne_zero _) hmem
-
-lemma gate_mk_X0X1_eq_zero :
-    Ideal.Quotient.mk gateIdeal (X 0 * X 1 : MvPolynomial (Fin 2) ℤ) = 0 :=
-  Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self _)
-
-lemma gate_X0_not_mem : (X 0 : MvPolynomial (Fin 2) ℤ) ∉ gateIdeal := by
-  intro h
-  rw [gateIdeal, Ideal.mem_span_singleton] at h
-  obtain ⟨c, hc⟩ := h
-  have := congrArg (MvPolynomial.eval (fun j : Fin 2 => if j = 0 then (1 : ℤ) else 0)) hc
-  simp [MvPolynomial.eval_X, MvPolynomial.eval_mul] at this
-
-lemma gate_mk_X0_ne_zero :
-    Ideal.Quotient.mk gateIdeal (X 0 : MvPolynomial (Fin 2) ℤ) ≠ 0 := by
-  rw [Ne, Ideal.Quotient.eq_zero_iff_mem]
-  exact gate_X0_not_mem
-
-lemma gate_mk_X0_mem :
-    Ideal.Quotient.mk gateIdeal (X 0 : MvPolynomial (Fin 2) ℤ)
-      ∈ quotGrading (homogeneousSubmodule (Fin 2) ℤ) gateIdeal 1 :=
-  mk_mem_quotGrading _ _ ((mem_homogeneousSubmodule _ _).mpr (isHomogeneous_X _ _))
-
 @[reducible] noncomputable def gateGradedRing :
     GradedRing (quotGrading (homogeneousSubmodule (Fin 2) ℤ) gateIdeal) :=
   quotGradingGradedRing _ _ gateIdeal_isHomogeneous
@@ -322,17 +271,6 @@ lemma gate_mk_X0_mem :
 @[reducible] noncomputable def gateGradedAlgebra :
     GradedAlgebra (quotGradingSubmodule (homogeneousSubmodule (Fin 2) ℤ) gateIdeal) :=
   quotGradingSubmoduleGradedAlgebra _ _ gateIdeal_isHomogeneous
-
-lemma gate_decompose_mk_X0 :
-    (DirectSum.decompose (quotGrading (homogeneousSubmodule (Fin 2) ℤ) gateHomogeneousIdeal.toIdeal)
-        (Ideal.Quotient.mk gateHomogeneousIdeal.toIdeal (X 0 : MvPolynomial (Fin 2) ℤ)) 1
-      : MvPolynomial (Fin 2) ℤ ⧸ gateHomogeneousIdeal.toIdeal)
-      = Ideal.Quotient.mk gateHomogeneousIdeal.toIdeal (X 0 : MvPolynomial (Fin 2) ℤ) := by
-  rw [decompose_quotGrading_mk_apply]
-  congr 1
-  have hX : (X 0 : MvPolynomial (Fin 2) ℤ) ∈ homogeneousSubmodule (Fin 2) ℤ 1 :=
-    (mem_homogeneousSubmodule _ _).mpr (isHomogeneous_X _ _)
-  exact DirectSum.decompose_of_mem_same _ hX
 
 end Gate
 

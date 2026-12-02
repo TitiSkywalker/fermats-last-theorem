@@ -107,16 +107,6 @@ theorem tendsto_prod_rf_complex {s : ℝ} (hs : 1 < s) :
   rw [Complex.ofReal_prod]
   exact Finset.prod_congr rfl fun v _ => complex_factor_eq v s
 
-theorem W_im {s : ℝ} (hs : 1 < s) : (W K s).im = 0 := by
-  have h := (Complex.continuous_im.tendsto _).comp (tendsto_prod_rf_complex (K := K) hs)
-  have h0 : Tendsto (fun T : Finset (HeightOneSpectrum (𝓞 K)) =>
-      ((((∏ v ∈ T, rf v s : ℝ)) : ℂ)).im) atTop (𝓝 0) := by
-    simp only [Complex.ofReal_im]; exact tendsto_const_nhds
-  exact tendsto_nhds_unique h h0
-
-theorem W_eq_ofReal_re {s : ℝ} (hs : 1 < s) : W K s = (((W K s).re : ℝ) : ℂ) :=
-  Complex.ext (by simp) (by simp [W_im hs])
-
 theorem tendsto_prod_rf {s : ℝ} (hs : 1 < s) :
     Tendsto (fun T : Finset (HeightOneSpectrum (𝓞 K)) => ∏ v ∈ T, rf v s) atTop (𝓝 (W K s).re) := by
   have h := (Complex.continuous_re.tendsto _).comp (tendsto_prod_rf_complex (K := K) hs)
@@ -130,10 +120,6 @@ theorem one_le_W_re {s : ℝ} (hs : 1 < s) : 1 ≤ (W K s).re := by
         Finset.prod_le_prod (fun _ _ => zero_le_one) fun v _ => one_le_rf v (by linarith)
 
 theorem W_re_pos {s : ℝ} (hs : 1 < s) : 0 < (W K s).re := lt_of_lt_of_le zero_lt_one (one_le_W_re hs)
-
-theorem prod_rf_ne_zero (S : Finset (HeightOneSpectrum (𝓞 K))) {s : ℝ} (hs : 1 / 2 < s) :
-    ∏ v ∈ S, rf v s ≠ 0 :=
-  Finset.prod_ne_zero_iff.2 fun v _ => (rf_pos v hs).ne'
 
 theorem prod_rf_mul_prod_gf (S : Finset (HeightOneSpectrum (𝓞 K))) {s : ℝ} (hs : 1 / 2 < s) :
     (∏ v ∈ S, rf v s) * ∏ v ∈ S, gf v s = 1 := by

@@ -49,15 +49,6 @@ scoped instance isStandardSmoothOfRelativeDimension_polynomial (R : Type u) [Com
 
 variable (K : Type u) [Field K]
 
-theorem smoothOfRelativeDimension_one_Spec_polynomial :
-    SmoothOfRelativeDimension 1
-      (Spec.map (CommRingCat.ofHom (algebraMap K K[X]))) := by
-  rw [HasRingHomProperty.Spec_iff (P := @SmoothOfRelativeDimension 1)]
-  exact RingHom.locally_of RingHom.isStandardSmoothOfRelativeDimension_respectsIso
-    (algebraMap K K[X])
-    ((RingHom.isStandardSmoothOfRelativeDimension_algebraMap 1).mpr
-      (isStandardSmoothOfRelativeDimension_polynomial K))
-
 variable {L : Type u} [Field L] [Algebra K L]
 
 section Coordinate

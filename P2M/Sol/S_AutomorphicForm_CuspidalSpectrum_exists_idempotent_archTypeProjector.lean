@@ -94,38 +94,6 @@ theorem archComponent_inclArch (κ : Kprod F) (w : InfinitePlace F) :
   ext i j
   rw [AdelicLevel.archComponent_apply, inclArch_entry]
 
-theorem continuous_inclArch : Continuous (inclArch F) := by
-  have hval : Continuous fun κ : Kprod F =>
-      ((inclArch F κ : GL (Fin 2) (InfiniteAdeleRing F)) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) := by
-    refine continuous_matrix fun i j => ?_
-    refine continuous_pi fun w => ?_
-    simp only [inclArch_entry]
-    exact (Units.continuous_val.comp (continuous_subtype_val.comp (continuous_apply w))).matrix_elem i j
-  refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-  simp only [← map_inv]
-  exact hval.comp continuous_inv
-
-theorem continuous_adelicArchGLIncl : Continuous (adelicArchGLIncl F) := by
-  have hval : Continuous fun g : GL (Fin 2) (InfiniteAdeleRing F) =>
-      ((adelicArchGLIncl F g : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-    refine continuous_matrix fun i j => ?_
-    show Continuous fun g : GL (Fin 2) (InfiniteAdeleRing F) =>
-      (((g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j,
-        (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j) :
-          InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F)
-    exact (Units.continuous_val.matrix_elem i j).prodMk continuous_const
-  refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-  simp only [← map_inv]
-  exact hval.comp continuous_inv
-
-theorem continuous_rowIsometryInclAt₀ (w : InfinitePlace F) : Continuous (rowIsometryInclAt₀ F w) := by
-  classical
-  have h : (rowIsometryInclAt₀ F w : Kw F w → AdelicGL2 (𝓞 F) F)
-      = fun k => adelicArchGLIncl F (inclArch F (Pi.mulSingle w k)) :=
-    funext fun k => (adelicArchGLIncl_inclArch_mulSingle w k).symm
-  rw [h]
-  exact continuous_adelicArchGLIncl.comp (continuous_inclArch.comp (continuous_mulSingle w))
-
 theorem injective_rowIsometryInclAt₀ (w : InfinitePlace F) : Function.Injective (rowIsometryInclAt₀ F w) := by
   intro a b hab
   have h : archComponent F w (glArch (𝓞 F) F (rowIsometryInclAt₀ F w a))
@@ -279,12 +247,6 @@ theorem commute_listProd {T : M} (h : ∀ i, Commute T (f i)) (l : List ι) : Co
     obtain ⟨i, -, rfl⟩ := List.mem_map.mp hx
     exact h i
 
-theorem listProd_eq_mul_of_mem [DecidableEq ι] (hcomm : ∀ i j, Commute (f i) (f j)) (l : List ι) (i : ι)
-    (hi : i ∈ l) : (l.map f).prod = f i * ((l.erase i).map f).prod := by
-  have hp : (l.map f).Perm ((i :: l.erase i).map f) := (List.perm_cons_erase hi).map f
-  rw [hp.prod_eq' ?_, List.map_cons, List.prod_cons]
-  exact (List.pairwise_of_forall (l := l) fun a b => hcomm a b).map f fun _ _ h => h
-
 variable {H : Type*} [TopologicalSpace H] [AddCommMonoid H] [Module ℂ H] (A : ι → (H →L[ℂ] H))
 
 theorem listProd_apply_eq_self {v : H} (h : ∀ i, A i v = v) : ∀ l : List ι, (l.map A).prod v = v
@@ -348,30 +310,15 @@ theorem norm_piK_apply (κ : Kprod F) (v : ↥(cuspSubcarrier F hΦ₀ σ ξ)) :
 theorem continuous_piK_apply (v : ↥(cuspSubcarrier F hΦ₀ σ ξ)) : Continuous fun κ : Kprod F => piK F hΦ₀ σ ξ hσ κ v :=
   (sir F hΦ₀ σ ξ hσ).choose_spec.2.2 v
 
-theorem piK_apply_toCuspSubcarrier (κ : Kprod F) (φ : ↥(cuspMemberSubmodule F Φ₀ ξ)) :
-    piK F hΦ₀ σ ξ hσ κ (toCuspSubcarrier F hΦ₀ σ ξ φ)
-      = toCuspSubcarrier F hΦ₀ σ ξ ⟨rightTranslate F (adelicArchGLIncl F (inclArch F κ)) φ,
-          rightTranslate_mem (hΦ₀ := hΦ₀) _ _ φ.2⟩ :=
-  isCuspLift_piK F hΦ₀ σ ξ hσ κ φ _
-
 include hσ in
 
 def Sw (w : InfinitePlace F) : Kw F w →* (↥(cuspSubcarrier F hΦ₀ σ ξ) →L[ℂ] ↥(cuspSubcarrier F hΦ₀ σ ξ)) :=
   (piK F hΦ₀ σ ξ hσ).comp (MonoidHom.mulSingle (fun v : InfinitePlace F => Kw F v) w)
 
-theorem Sw_apply (w : InfinitePlace F) (k : Kw F w) :
-    Sw F hΦ₀ σ ξ hσ w k = piK F hΦ₀ σ ξ hσ (Pi.mulSingle w k) := rfl
-
 theorem isCuspLift_Sw (w : InfinitePlace F) (k : Kw F w) :
     IsCuspLift F hΦ₀ σ ξ (rightTranslate F (rowIsometryInclAt₀ F w k)) (Sw F hΦ₀ σ ξ hσ w k) := by
   have h := isCuspLift_piK F hΦ₀ σ ξ hσ (Pi.mulSingle w k)
   rwa [adelicArchGLIncl_inclArch_mulSingle] at h
-
-theorem Sw_apply_toCuspSubcarrier (w : InfinitePlace F) (k : Kw F w) (φ : ↥(cuspMemberSubmodule F Φ₀ ξ)) :
-    Sw F hΦ₀ σ ξ hσ w k (toCuspSubcarrier F hΦ₀ σ ξ φ)
-      = toCuspSubcarrier F hΦ₀ σ ξ ⟨rightTranslate F (rowIsometryInclAt₀ F w k) φ,
-          rightTranslate_mem (hΦ₀ := hΦ₀) _ _ φ.2⟩ :=
-  isCuspLift_Sw F hΦ₀ σ ξ hσ w k φ _
 
 theorem norm_Sw_apply (w : InfinitePlace F) (k : Kw F w) (v : ↥(cuspSubcarrier F hΦ₀ σ ξ)) :
     ‖Sw F hΦ₀ σ ξ hσ w k v‖ = ‖v‖ :=
@@ -450,16 +397,6 @@ def ew (w : InfinitePlace F) : Kw F w → ℂ := (charIdem F tys w).choose
 
 theorem continuous_ew (w : InfinitePlace F) : Continuous (ew F tys w) := (charIdem F tys w).choose_spec.1
 
-theorem ew_conj (w : InfinitePlace F) (k l : Kw F w) : ew F tys w (l * k * l⁻¹) = ew F tys w k :=
-  (charIdem F tys w).choose_spec.2.1 k l
-
-theorem ew_inv (w : InfinitePlace F) (k : Kw F w) : ew F tys w k⁻¹ = (starRingEnd ℂ) (ew F tys w k) :=
-  (charIdem F tys w).choose_spec.2.2.1 k
-
-theorem ew_conv (w : InfinitePlace F) (k : Kw F w) :
-    ∫ l, ew F tys w l * ew F tys w (l⁻¹ * k) ∂(μw F w) = ew F tys w k :=
-  (charIdem F tys w).choose_spec.2.2.2.1 k
-
 theorem ew_isotypic (w : InfinitePlace F) :
     ∀ (H : Type) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
         (π : Kw F w →* (H →L[ℂ] H)), (∀ (k : Kw F w) (v : H), ‖π k v‖ = ‖v‖) →
@@ -490,11 +427,6 @@ def Ew (w : InfinitePlace F) : ↥(cuspSubcarrier F hΦ₀ σ ξ) →L[ℂ] ↥(
 theorem Ew_apply (w : InfinitePlace F) (v : ↥(cuspSubcarrier F hΦ₀ σ ξ)) :
     Ew F hΦ₀ σ ξ hσ tys w v = ∫ c, (ew F tys w c) • (Sw F hΦ₀ σ ξ hσ w c v) ∂(μw F w) :=
   (avgOp F hΦ₀ σ ξ hσ tys w).choose_spec.1 v
-
-theorem norm_Ew_apply_le (w : InfinitePlace F) (M : ℝ) (hM : ∀ c, ‖ew F tys w c‖ ≤ M)
-    (v : ↥(cuspSubcarrier F hΦ₀ σ ξ)) : ‖Ew F hΦ₀ σ ξ hσ tys w v‖ ≤ M * ‖v‖ := by
-  have h := (avgOp F hΦ₀ σ ξ hσ tys w).choose_spec.2.1 M hM v
-  rwa [mul_one] at h
 
 theorem Ew_map_le (w : InfinitePlace F) (L : Submodule ℂ ↥(cuspSubcarrier F hΦ₀ σ ξ))
     (hL : IsClosed (L : Set ↥(cuspSubcarrier F hΦ₀ σ ξ)))
@@ -552,9 +484,6 @@ include hσ tys in
 def E : ↥(cuspSubcarrier F hΦ₀ σ ξ) →L[ℂ] ↥(cuspSubcarrier F hΦ₀ σ ξ) :=
   (((Finset.univ : Finset (InfinitePlace F)).toList).map (Ew F hΦ₀ σ ξ hσ tys)).prod
 
-theorem E_def : E F hΦ₀ σ ξ hσ tys
-    = (((Finset.univ : Finset (InfinitePlace F)).toList).map (Ew F hΦ₀ σ ξ hσ tys)).prod := rfl
-
 theorem E_mul_E : E F hΦ₀ σ ξ hσ tys * E F hΦ₀ σ ξ hσ tys = E F hΦ₀ σ ξ hσ tys :=
   listProd_mul_self _ (Ew_mul_Ew F hΦ₀ σ ξ hσ tys) (commute_Ew F hΦ₀ σ ξ hσ tys) _
 
@@ -565,10 +494,6 @@ theorem Ew_mul_E (w : InfinitePlace F) : Ew F hΦ₀ σ ξ hσ tys w * E F hΦ�
 theorem Ew_apply_E_apply (w : InfinitePlace F) (v : ↥(cuspSubcarrier F hΦ₀ σ ξ)) :
     Ew F hΦ₀ σ ξ hσ tys w (E F hΦ₀ σ ξ hσ tys v) = E F hΦ₀ σ ξ hσ tys v := by
   rw [← ContinuousLinearMap.mul_apply, Ew_mul_E]
-
-theorem E_eq_Ew_mul (w : InfinitePlace F) : E F hΦ₀ σ ξ hσ tys
-    = Ew F hΦ₀ σ ξ hσ tys w * ((((Finset.univ : Finset (InfinitePlace F)).toList).erase w).map (Ew F hΦ₀ σ ξ hσ tys)).prod :=
-  listProd_eq_mul_of_mem _ (commute_Ew F hΦ₀ σ ξ hσ tys) _ w (Finset.mem_toList.mpr (Finset.mem_univ w))
 
 theorem commute_E {T : ↥(cuspSubcarrier F hΦ₀ σ ξ) →L[ℂ] ↥(cuspSubcarrier F hΦ₀ σ ξ)}
     (h : ∀ w, Commute T (Ew F hΦ₀ σ ξ hσ tys w)) : Commute T (E F hΦ₀ σ ξ hσ tys) :=
@@ -657,38 +582,11 @@ theorem eq_of_glArch_eq_of_glFin_eq {g h : AdelicGL2 (𝓞 F) F}
     rw [AdelicLevel.glFin_apply, AdelicLevel.glFin_apply] at h1
     exact h1
 
-theorem commute_rowIsometryInclAt₀_of_mem_finiteAdelicGL2Subgroup (w : InfinitePlace F) (k : Kw F w)
-    {u : AdelicGL2 (𝓞 F) F} (hu : u ∈ finiteAdelicGL2Subgroup F) :
-    Commute (rowIsometryInclAt₀ F w k) u := by
-  rw [mem_finiteAdelicGL2Subgroup_iff] at hu
-  refine eq_of_glArch_eq_of_glFin_eq ?_ ?_
-  · rw [map_mul, map_mul, hu, mul_one, one_mul]
-  · rw [map_mul, map_mul, glFin_rowIsometryInclAt₀, mul_one, one_mul]
-
 end Helpers
 
 section Restrict
 
 variable {G : Type*} [Monoid G] {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
-
-def restrictHom (S : G →* (E →L[ℂ] E)) (W : Submodule ℂ E) (hW : ∀ (g : G) (x : ↥W), S g x ∈ W) :
-    G →* (↥W →L[ℂ] ↥W) where
-  toFun g := ((S g).comp W.subtypeL).codRestrict W (hW g)
-  map_one' := ContinuousLinearMap.ext fun x => Subtype.ext (by
-    show S 1 (x : E) = x
-    rw [map_one]; rfl)
-  map_mul' g h := ContinuousLinearMap.ext fun x => Subtype.ext (by
-    show S (g * h) (x : E) = S g (S h (x : E))
-    rw [map_mul]; rfl)
-
-theorem restrictHom_coe (S : G →* (E →L[ℂ] E)) (W : Submodule ℂ E) (hW : ∀ (g : G) (x : ↥W), S g x ∈ W)
-    (g : G) (x : ↥W) : ((restrictHom S W hW g x : ↥W) : E) = S g x := rfl
-
-def restrictCLM (A : E →L[ℂ] E) (W : Submodule ℂ E) (hW : ∀ x : ↥W, A x ∈ W) : ↥W →L[ℂ] ↥W :=
-  (A.comp W.subtypeL).codRestrict W hW
-
-theorem restrictCLM_coe (A : E →L[ℂ] E) (W : Submodule ℂ E) (hW : ∀ x : ↥W, A x ∈ W) (x : ↥W) :
-    ((restrictCLM A W hW x : ↥W) : E) = A x := rfl
 
 end Restrict
 

@@ -20,8 +20,3 @@ set_option maxHeartbeats 3200000
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization ModularCurve.MultCovering
 
-theorem solution {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (hA : A.LiesOverPrime p)
-    (h : jF p ∈ (infChart Γ).integers) :
-    (infChart Γ).residue ⟨jF p, h⟩ = jBar (IsLocalRing.ResidueField ↥A) :=
-  (infChart_residue_jF_jpF Γ hA).2.2.1

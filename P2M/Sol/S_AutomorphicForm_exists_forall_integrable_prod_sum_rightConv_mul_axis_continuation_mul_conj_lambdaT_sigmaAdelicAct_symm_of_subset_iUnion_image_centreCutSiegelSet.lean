@@ -82,9 +82,6 @@ theorem norm_sum_sum_mul_le {n : ℕ} (a : Fin n → Fin n → ℂ) (u v : Fin n
   rw [norm_mul, norm_mul, Complex.norm_conj]
   exact mul_le_mul_of_nonneg_left (hP i j) (norm_nonneg _)
 
-theorem one_le_gauge {ι : Type*} [Fintype ι] (v : ι → ℂ) : (1 : ℝ) ≤ 1 + ∑ w, ‖v w‖ :=
-  le_add_of_nonneg_right (Finset.sum_nonneg fun _ _ => norm_nonneg _)
-
 theorem rpow_neg_add_mul_pow {x : ℝ} (hx : 1 ≤ x) (M k : ℕ) :
     x ^ (-((M + k : ℕ) : ℝ)) * x ^ k = x ^ (-(M : ℝ)) := by
   have hx0 : 0 < x := one_pos.trans_le hx

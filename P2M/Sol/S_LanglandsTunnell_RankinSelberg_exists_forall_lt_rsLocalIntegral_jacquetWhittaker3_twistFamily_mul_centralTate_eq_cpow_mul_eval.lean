@@ -73,9 +73,6 @@ noncomputable def normPow (p : HeightOneSpectrum (𝓞 ℚ)) (u : ℂ) : (p.adic
 @[scoped simp] theorem normPow_apply (p : HeightOneSpectrum (𝓞 ℚ)) (u : ℂ) (a : (p.adicCompletion ℚ)ˣ) :
     ((normPow p u a : ℂˣ) : ℂ) = ((‖(a : p.adicCompletion ℚ)‖ : ℂ)) ^ u := rfl
 
-theorem normPow_zero (p : HeightOneSpectrum (𝓞 ℚ)) : normPow p 0 = 1 := by
-  ext a; simp
-
 private theorem _root_.M2PGlue.eventually_norm_eq (p : HeightOneSpectrum (𝓞 ℚ)) (x : (p.adicCompletion ℚ)ˣ) :
     ∀ᶠ y : (p.adicCompletion ℚ)ˣ in 𝓝 x, ‖(y : p.adicCompletion ℚ)‖ = ‖(x : p.adicCompletion ℚ)‖ := by
   have h0 : (Valued.v (x : p.adicCompletion ℚ)) ≠ 0 := by simp
@@ -87,36 +84,6 @@ private theorem _root_.M2PGlue.eventually_norm_eq (p : HeightOneSpectrum (𝓞 �
   exact (Units.continuous_val.tendsto x).eventually h1
 
 p2m_export "M2PGlue" "eventually_norm_eq"
-theorem isLocallyConstant_normPow (p : HeightOneSpectrum (𝓞 ℚ)) (u : ℂ) :
-    IsLocallyConstant (normPow p u) := by
-  rw [IsLocallyConstant.iff_eventually_eq]
-  intro x
-  exact (eventually_norm_eq p x).mono (fun y hy => Units.ext (by simp [hy]))
-
-theorem exists_twistFamily (p : HeightOneSpectrum (𝓞 ℚ))
-    (lam : Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (hlam : ∀ i, IsLocallyConstant (lam i)) :
-    ∃ lamU : ℂ → Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ),
-      lamU 0 = lam ∧
-      (∀ (u : ℂ) (a : (p.adicCompletion ℚ)ˣ),
-        ((lamU u 0 a : ℂˣ) : ℂ) = ((lam 0 a : ℂˣ) : ℂ) * ((‖(a : p.adicCompletion ℚ)‖ : ℂ)) ^ u ∧
-          ((lamU u 1 a : ℂˣ) : ℂ) = ((lam 1 a : ℂˣ) : ℂ) ∧
-            ((lamU u 2 a : ℂˣ) : ℂ) = ((lam 2 a : ℂˣ) : ℂ) * ((‖(a : p.adicCompletion ℚ)‖ : ℂ)) ^ (-u)) ∧
-      (∀ (u : ℂ) (i : Fin 3), IsLocallyConstant (lamU u i)) := by
-  refine ⟨fun u => ![lam 0 * normPow p u, lam 1, lam 2 * normPow p (-u)], ?_, ?_, ?_⟩
-  · funext i
-    fin_cases i <;> ext a <;> simp
-  · intro u a
-    simp
-  · intro u i
-    have hmul : ∀ (f g : (p.adicCompletion ℚ)ˣ →* ℂˣ), IsLocallyConstant f → IsLocallyConstant g →
-        IsLocallyConstant (f * g) := fun f g hf hg => by
-      have : ⇑(f * g) = ⇑f * ⇑g := rfl
-      rw [this]; exact hf.mul hg
-    fin_cases i
-    · simpa using hmul _ _ (hlam 0) (isLocallyConstant_normPow p u)
-    · simpa using hlam 1
-    · simpa using hmul _ _ (hlam 2) (isLocallyConstant_normPow p (-u))
-
 theorem exists_forall_chamber_of_twistFamily (p : HeightOneSpectrum (𝓞 ℚ))
     (lam : Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (hlam : ∀ i, IsLocallyConstant (lam i))
     (lamU : ℂ → Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ))
@@ -258,140 +225,6 @@ theorem hfe_shift (p : HeightOneSpectrum (𝓞 ℚ))
     rw [shift_eval _ hN, mul_assoc (E₀ * _), shift_eval _ hN, h5 (s + u), mul_add,
       Complex.cpow_add _ _ hN]
     ring
-
-theorem evev (P : Polynomial (Polynomial ℂ)) (x y : ℂ) :
-    (P.eval (Polynomial.C y)).eval x = (P.map (Polynomial.evalRingHom x)).eval y := by
-  have h := Polynomial.eval₂_at_apply (p := P) (Polynomial.evalRingHom x) (Polynomial.C y)
-  simp only [Polynomial.coe_evalRingHom, Polynomial.eval_C] at h
-  rw [Polynomial.eval_map, h]
-
-theorem s_continuation (N : ℕ) (hN : 1 < N) (P Q' P' Q : Polynomial ℂ) (m m' : ℤ) (c : ℝ)
-    (h : ∀ s : ℂ, c < s.re →
-      (N : ℂ) ^ ((m : ℂ) * s) * P.eval ((N : ℂ) ^ (-s)) * Q'.eval ((N : ℂ) ^ (-s)) =
-        (N : ℂ) ^ ((m' : ℂ) * s) * P'.eval ((N : ℂ) ^ (-s)) * Q.eval ((N : ℂ) ^ (-s))) :
-    ∀ s : ℂ, (N : ℂ) ^ ((m : ℂ) * s) * P.eval ((N : ℂ) ^ (-s)) * Q'.eval ((N : ℂ) ^ (-s)) =
-        (N : ℂ) ^ ((m' : ℂ) * s) * P'.eval ((N : ℂ) ^ (-s)) * Q.eval ((N : ℂ) ^ (-s)) := by
-  have key := LanglandsTunnell.forall_cpow_mul_eval_eq_of_forall_lt_re N hN (P * Q') (P' * Q) m m' c
-    (fun u hu => by simpa only [Polynomial.eval_mul, mul_assoc] using h u hu)
-  intro s
-  simpa only [Polynomial.eval_mul, mul_assoc] using key s
-
-theorem u_continuation (N : ℕ) (hN : 1 < N) (K E₀ E₁ E₂ : ℂ) (e₀ e₁ e₂ r : ℤ)
-    (P₂ Pd₂ Q₂ Qd₂ : Polynomial (Polynomial ℂ)) (m₂ md₂ j jd : ℤ) (c : ℝ)
-    (h : ∀ u : ℂ, c < u.re → ∀ s : ℂ,
-        (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) *
-          ((N : ℂ) ^ ((md₂ : ℂ) * s) * (Polynomial.C ((N : ℂ) ^ ((jd : ℂ) * u)) * Pd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s))) *
-          (Q₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s) =
-        ((Polynomial.C (K * (E₀ * (N : ℂ) ^ ((e₀ : ℂ) * u) * (E₁ * (N : ℂ) ^ ((e₁ : ℂ) * 0)) * (E₂ * (N : ℂ) ^ ((e₂ : ℂ) * (-u)))))).eval ((N : ℂ) ^ s) *
-            (N : ℂ) ^ ((r : ℂ) * s)) *
-          ((N : ℂ) ^ ((m₂ : ℂ) * (-s)) * (Polynomial.C ((N : ℂ) ^ ((j : ℂ) * u)) * P₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s)) *
-          (Qd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s))) :
-    ∀ s : ℂ, (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) * ((N : ℂ) ^ ((md₂ : ℂ) * s) * (Pd₂.eval 1).eval ((N : ℂ) ^ (-s))) *
-          (Q₂.eval 1).eval ((N : ℂ) ^ s) =
-        ((Polynomial.C (K * (E₀ * E₁ * E₂))).eval ((N : ℂ) ^ s) * (N : ℂ) ^ ((r : ℂ) * s)) *
-          ((N : ℂ) ^ ((m₂ : ℂ) * (-s)) * (P₂.eval 1).eval ((N : ℂ) ^ s)) * (Qd₂.eval 1).eval ((N : ℂ) ^ (-s)) := by
-  have hNc : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (by omega)
-  intro s
-
-  have keyL : ∀ u : ℂ,
-      (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) *
-          ((N : ℂ) ^ ((md₂ : ℂ) * s) * (Polynomial.C ((N : ℂ) ^ ((jd : ℂ) * u)) * Pd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s))) *
-          (Q₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s) =
-        (N : ℂ) ^ ((jd : ℂ) * u) *
-          (Polynomial.C ((N : ℂ) ^ ((md₂ : ℂ) * s)) * Pd₂.map (Polynomial.evalRingHom ((N : ℂ) ^ (-s))) *
-            Q₂.map (Polynomial.evalRingHom ((N : ℂ) ^ s))).eval ((N : ℂ) ^ (-u)) := by
-    intro u
-    simp only [Polynomial.eval_one, Polynomial.eval_mul, Polynomial.eval_C, evev]
-    ring
-  have keyR : ∀ u : ℂ,
-      ((Polynomial.C (K * (E₀ * (N : ℂ) ^ ((e₀ : ℂ) * u) * (E₁ * (N : ℂ) ^ ((e₁ : ℂ) * 0)) * (E₂ * (N : ℂ) ^ ((e₂ : ℂ) * (-u)))))).eval ((N : ℂ) ^ s) *
-            (N : ℂ) ^ ((r : ℂ) * s)) *
-          ((N : ℂ) ^ ((m₂ : ℂ) * (-s)) * (Polynomial.C ((N : ℂ) ^ ((j : ℂ) * u)) * P₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ s)) *
-          (Qd₂.eval (Polynomial.C ((N : ℂ) ^ (-u)))).eval ((N : ℂ) ^ (-s)) =
-        (N : ℂ) ^ (((j + e₀ - e₂ : ℤ) : ℂ) * u) *
-          (Polynomial.C (K * (E₀ * E₁ * E₂) * (N : ℂ) ^ ((r : ℂ) * s) * (N : ℂ) ^ ((m₂ : ℂ) * (-s))) *
-            P₂.map (Polynomial.evalRingHom ((N : ℂ) ^ s)) * Qd₂.map (Polynomial.evalRingHom ((N : ℂ) ^ (-s)))).eval ((N : ℂ) ^ (-u)) := by
-    intro u
-    simp only [Polynomial.eval_mul, Polynomial.eval_C, evev, mul_zero, Complex.cpow_zero, mul_one]
-    rw [show (((j + e₀ - e₂ : ℤ)) : ℂ) * u = (j : ℂ) * u + ((e₀ : ℂ) * u + (e₂ : ℂ) * (-u)) by push_cast; ring,
-      Complex.cpow_add _ _ hNc, Complex.cpow_add _ _ hNc]
-    ring
-  have key := LanglandsTunnell.forall_cpow_mul_eval_eq_of_forall_lt_re N hN _ _ jd (j + e₀ - e₂) c
-    (fun u hu => by rw [← keyL u, ← keyR u]; exact h u hu s) 0
-  rw [← keyL 0, ← keyR 0] at key
-  simpa only [neg_zero, mul_zero, Complex.cpow_zero, Polynomial.C_1, one_mul, mul_one] using key
-
-open Polynomial in
-
-theorem transfer (N : ℕ) (hN : 1 < N) (K : ℂ) (r : ℤ)
-    (P Pd Q Qd : Polynomial ℂ) (m md : ℤ)
-    (P₀ Pd₀ Q₀ Qd₀ : Polynomial ℂ) (m₀ md₀ : ℤ)
-    (hQ₀ : Q₀ ≠ 0) (hQd₀ : Qd₀ ≠ 0)
-    (ha : ∀ s : ℂ, (N : ℂ) ^ ((m : ℂ) * s) * P.eval ((N : ℂ) ^ (-s)) * Q₀.eval ((N : ℂ) ^ (-s)) =
-      (N : ℂ) ^ ((m₀ : ℂ) * s) * P₀.eval ((N : ℂ) ^ (-s)) * Q.eval ((N : ℂ) ^ (-s)))
-    (hb : ∀ s : ℂ, (N : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((N : ℂ) ^ (-s)) * Qd₀.eval ((N : ℂ) ^ (-s)) =
-      (N : ℂ) ^ ((md₀ : ℂ) * s) * Pd₀.eval ((N : ℂ) ^ (-s)) * Qd.eval ((N : ℂ) ^ (-s)))
-    (hc : ∀ s : ℂ, (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) * ((N : ℂ) ^ ((md₀ : ℂ) * s) * Pd₀.eval ((N : ℂ) ^ (-s))) * Q₀.eval ((N : ℂ) ^ s) =
-      ((Polynomial.C K).eval ((N : ℂ) ^ s) * (N : ℂ) ^ ((r : ℂ) * s)) * ((N : ℂ) ^ ((m₀ : ℂ) * (-s)) * P₀.eval ((N : ℂ) ^ s)) * Qd₀.eval ((N : ℂ) ^ (-s))) :
-    ∀ s : ℂ, (1 : Polynomial ℂ).eval ((N : ℂ) ^ s) * ((N : ℂ) ^ ((md : ℂ) * s) * Pd.eval ((N : ℂ) ^ (-s))) * Q.eval ((N : ℂ) ^ s) =
-      ((Polynomial.C K).eval ((N : ℂ) ^ s) * (N : ℂ) ^ ((r : ℂ) * s)) * ((N : ℂ) ^ ((m : ℂ) * (-s)) * P.eval ((N : ℂ) ^ s)) * Qd.eval ((N : ℂ) ^ (-s)) := by
-  have hNc : (N : ℂ) ≠ 0 := by exact_mod_cast (show N ≠ 0 by omega)
-
-  have hsplit : ∀ a b c : ℂ, c = a + b → (N : ℂ) ^ c = (N : ℂ) ^ a * (N : ℂ) ^ b := by
-    intro a b c h; rw [h, Complex.cpow_add _ _ hNc]
-  have e1 : ∀ s : ℂ, (N : ℂ) ^ (((r - m₀ : ℤ) : ℂ) * s) = (N : ℂ) ^ ((r : ℂ) * s) * (N : ℂ) ^ ((m₀ : ℂ) * (-s)) :=
-    fun s => hsplit _ _ _ (by push_cast; ring)
-  have e2 : ∀ s : ℂ, (N : ℂ) ^ (((r - m : ℤ) : ℂ) * s) = (N : ℂ) ^ ((r : ℂ) * s) * (N : ℂ) ^ ((m : ℂ) * (-s)) :=
-    fun s => hsplit _ _ _ (by push_cast; ring)
-  have e0 : ∀ s : ℂ, (N : ℂ) ^ (((0 : ℤ) : ℂ) * s) = 1 := fun s => by simp
-
-  have stepA := LanglandsTunnell.clearedFE_of_clearedFE_of_forall_eval_mul_eval_mul_cpow_eq N hN
-    (Polynomial.C K * P₀) Q₀ (Polynomial.C K * P) Q (r - m₀) (r - m) hQ₀
-    (by
-      intro s
-      have h := ha (-s)
-      simp only [neg_neg] at h
-      simp only [Polynomial.eval_mul, Polynomial.eval_C, e1, e2]
-
-      linear_combination (K * (N : ℂ) ^ ((r : ℂ) * s)) * h.symm)
-    1 Pd₀ 1 Qd₀ 0 md₀
-    (by
-      intro s
-      have h := hc s
-      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, one_mul, mul_one] at h
-      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, one_mul, mul_one, e1, e0]
-      linear_combination h)
-
-  have stepB := LanglandsTunnell.clearedFE_of_clearedFE_of_forall_eval_mul_eval_mul_cpow_eq N hN
-    Pd₀ Qd₀ Pd Qd (-md₀) (-md) hQd₀
-    (by
-      intro t
-      have h := hb (-t)
-      simp only [neg_neg] at h
-      have f1 : (N : ℂ) ^ (((-md₀ : ℤ) : ℂ) * t) = (N : ℂ) ^ ((md₀ : ℂ) * (-t)) := by congr 1; push_cast; ring
-      have f2 : (N : ℂ) ^ (((-md : ℤ) : ℂ) * t) = (N : ℂ) ^ ((md : ℂ) * (-t)) := by congr 1; push_cast; ring
-      rw [f1, f2]
-      linear_combination h.symm)
-    1 (Polynomial.C K * P) 1 Q 0 (m - r)
-    (by
-      intro t
-      have h := stepA (-t)
-      simp only [neg_neg, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one, one_mul] at h
-      have f1 : (N : ℂ) ^ (((-md₀ : ℤ) : ℂ) * t) = (N : ℂ) ^ ((md₀ : ℂ) * (-t)) := by congr 1; push_cast; ring
-      have f3 : (N : ℂ) ^ (((m - r : ℤ) : ℂ) * t) = (N : ℂ) ^ (((r - m : ℤ) : ℂ) * (-t)) := by congr 1; push_cast; ring
-      simp only [e0, mul_one, one_mul] at h
-      simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one, one_mul, f1, f3, e0]
-      linear_combination h.symm)
-
-  intro s
-  have h := stepB (-s)
-  simp only [neg_neg, Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, mul_one, one_mul] at h
-  have f2 : (N : ℂ) ^ (((m - r : ℤ) : ℂ) * (-s)) = (N : ℂ) ^ ((r : ℂ) * s) * (N : ℂ) ^ ((m : ℂ) * (-s)) :=
-    hsplit _ _ _ (by push_cast; ring)
-  have f4 : (N : ℂ) ^ (((-md : ℤ) : ℂ) * (-s)) = (N : ℂ) ^ ((md : ℂ) * s) := by congr 1; push_cast; ring
-  simp only [f2, f4, e0, mul_one, one_mul] at h
-  simp only [Polynomial.eval_mul, Polynomial.eval_C, Polynomial.eval_one, one_mul]
-  linear_combination h.symm
 
 end M2PGlue
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_lt_rsLocalIntegral_jacquetWhittaker3_twistFamily_mul_centralTate_eq_cpow_mul_eval.M2PGlue"

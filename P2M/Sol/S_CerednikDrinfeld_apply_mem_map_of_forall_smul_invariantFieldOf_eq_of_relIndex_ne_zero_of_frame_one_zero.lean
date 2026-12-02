@@ -125,17 +125,6 @@ theorem v_natCast_eq_one_of_not_dvd {K Γ₀ : Type} [Field K] [LinearOrderedCom
           _ < 1 := hlt
       exact absurd h1 (ne_of_lt this))
 
-theorem natCard_stabilizer_dvd_of_injective {H G X : Type} [Group H] [Group G] [MulAction H X] [MulAction G X]
-    (f : H →* G) (hf : Function.Injective f) (hact : ∀ (h : H) (x : X), h • x = f h • x) (x : X)
-    [Finite (MulAction.stabilizer G x)] :
-    Nat.card (MulAction.stabilizer H x) ∣ Nat.card (MulAction.stabilizer G x) := by
-  let φ : MulAction.stabilizer H x →* MulAction.stabilizer G x :=
-    { toFun := fun s => ⟨f s, by rw [MulAction.mem_stabilizer_iff, ← hact]; exact s.2⟩
-      map_one' := Subtype.ext (by simp)
-      map_mul' := fun a b => Subtype.ext (by simp) }
-  have hφ : Function.Injective φ := fun a b h => Subtype.ext (hf (congrArg (fun t : MulAction.stabilizer G x => (t : G)) h))
-  exact Subgroup.card_dvd_of_injective φ hφ
-
 end CerednikDrinfeld.SqGlue
 
 namespace CerednikDrinfeld

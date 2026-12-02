@@ -39,10 +39,6 @@ theorem differentiable_natCast_cpow_neg (N : ℕ) (hN : 0 < N) :
   have h : Differentiable ℂ (fun s : ℂ => -s) := differentiable_id.neg
   exact h.const_cpow (Or.inl (by exact_mod_cast hN.ne'))
 
-theorem differentiable_eval_cpow (D : Polynomial ℂ) (N : ℕ) (hN : 0 < N) :
-    Differentiable ℂ (fun s : ℂ => D.eval ((N : ℂ) ^ (-s))) :=
-  (Polynomial.differentiable D).comp (differentiable_natCast_cpow_neg N hN)
-
 theorem eq_zero_of_forall_eval_cpow_nat (D : Polynomial ℂ) (N : ℕ) (hN : 1 < N)
     (h : ∀ n : ℕ, D.eval ((N : ℂ) ^ (-(n : ℂ))) = 0) : D = 0 := by
   apply Polynomial.eq_zero_of_infinite_isRoot
@@ -301,44 +297,6 @@ theorem localZeta31_shift (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure 
   unfold localZeta31
   congr 1; funext a
   exact integrand_shift v χ χ' c h a s _
-
-theorem isLocalZeta30ConvergentAbove_shift (μ : Measure (v.adicCompletion ℚ)ˣ) (W : LocalGL3 v → ℂ)
-    (χ χ' : (v.adicCompletion ℚ)ˣ →* ℂˣ) (c : ℂ)
-    (h : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) =
-      ((χ' a : ℂˣ) : ℂ) * ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (-c))
-    (g : LocalGL3 v) (σ₀ : ℝ) (hc : IsLocalZeta30ConvergentAbove v μ W χ g σ₀) :
-    IsLocalZeta30ConvergentAbove v μ W χ' g (σ₀ - c.re) := by
-  intro s hs
-  have h1 := hc (s + c) (by simp only [Complex.add_re]; linarith)
-  have heq : (fun a : (v.adicCompletion ℚ)ˣ =>
-      W (iotaGL (diagUnitGL2 a) * g) * ((χ a : ℂˣ) : ℂ) *
-        ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + c - 1)) =
-      (fun a : (v.adicCompletion ℚ)ˣ =>
-      W (iotaGL (diagUnitGL2 a) * g) * ((χ' a : ℂˣ) : ℂ) *
-        ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)) := by
-    funext a
-    rw [integrand_shift v χ χ' c h a (s + c) _]
-    congr 2; ring
-  rw [← heq]; exact h1
-
-theorem isLocalZeta31ConvergentAbove_shift (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure (v.adicCompletion ℚ))
-    (W : LocalGL3 v → ℂ) (χ χ' : (v.adicCompletion ℚ)ˣ →* ℂˣ) (c : ℂ)
-    (h : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) =
-      ((χ' a : ℂˣ) : ℂ) * ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (-c))
-    (g : LocalGL3 v) (σ₀ : ℝ) (hc : IsLocalZeta31ConvergentAbove v μ ν W χ g σ₀) :
-    IsLocalZeta31ConvergentAbove v μ ν W χ' g (σ₀ - c.re) := by
-  intro s hs
-  have h1 := hc (s + c) (by simp only [Complex.add_re]; linarith)
-  have heq : (fun p : (v.adicCompletion ℚ)ˣ × v.adicCompletion ℚ =>
-      W (iotaGL (diagUnitGL2 p.1) * lowerUnipotent21 p.2 * g) * ((χ p.1 : ℂˣ) : ℂ) *
-        ((LanglandsTunnell.TateLocal.modulus (p.1 : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + c - 1)) =
-      (fun p : (v.adicCompletion ℚ)ˣ × v.adicCompletion ℚ =>
-      W (iotaGL (diagUnitGL2 p.1) * lowerUnipotent21 p.2 * g) * ((χ' p.1 : ℂˣ) : ℂ) *
-        ((LanglandsTunnell.TateLocal.modulus (p.1 : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)) := by
-    funext p
-    rw [integrand_shift v χ χ' c h p.1 (s + c) _]
-    congr 2; ring
-  rw [← heq]; exact h1
 
 theorem inv_shift (χ χ' : (v.adicCompletion ℚ)ˣ →* ℂˣ) (c : ℂ)
     (h : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) =

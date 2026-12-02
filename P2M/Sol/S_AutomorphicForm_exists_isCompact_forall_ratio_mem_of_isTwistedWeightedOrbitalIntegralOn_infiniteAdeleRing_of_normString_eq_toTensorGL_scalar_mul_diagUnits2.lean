@@ -128,23 +128,6 @@ theorem continuous_P [TopologicalSpace A] [IsTopologicalRing A] [FiniteDimension
 
 end sigma
 
-theorem isCompact_sq_preimage {F : Type*} [NormedField F] [ProperSpace F] (C : Set F) (hC : IsCompact C) :
-    IsCompact {x : F | x ^ 2 ∈ C} := by
-  obtain ⟨R, hR⟩ := hC.isBounded.subset_closedBall 0
-  have hcl : IsClosed {x : F | x ^ 2 ∈ C} := hC.isClosed.preimage (continuous_pow 2)
-  refine (isCompact_closedBall (0 : F) (Real.sqrt R)).of_isClosed_subset hcl fun x hx => ?_
-  have h := hR hx
-  rw [mem_closedBall_zero_iff, norm_pow] at h
-  rw [mem_closedBall_zero_iff]
-  have h2 := Real.abs_le_sqrt h
-  rwa [abs_of_nonneg (norm_nonneg x)] at h2
-
-theorem val_mul_apply {R : Type*} [CommRing R] (x y : GL (Fin 2) R) (i j : Fin 2) :
-    ((x * y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j =
-      (x : Matrix (Fin 2) (Fin 2) R) i 0 * (y : Matrix (Fin 2) (Fin 2) R) 0 j +
-        (x : Matrix (Fin 2) (Fin 2) R) i 1 * (y : Matrix (Fin 2) (Fin 2) R) 1 j := by
-  rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-
 theorem det_scalar_mul_diagUnits2 {R : Type*} [CommRing R] (b a : Rˣ) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) b * diagUnits2 a 1 : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det =
       (b : R) ^ 2 * a := by

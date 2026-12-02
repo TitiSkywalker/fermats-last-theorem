@@ -68,37 +68,6 @@ theorem coeff_zero_qexp_eq_zero_of_mem (hx : M.placeOfPoint x = ModularCurve.cus
     le_antisymm (HahnSeries.order_le_of_coeff_ne_zero h0) (order_qexp_nonneg hx g)
   exact (IsLocalRing.mem_maximalIdeal _).mp hg (isUnit_of_order_qexp_eq_zero hx hg0 horder)
 
-theorem coeff_zero_qexp_eq (hx : M.placeOfPoint x = ModularCurve.cuspInftyFull p)
-    (ev : M.C.presheaf.stalk x.1 →+* ℚ) (hev : RingHom.ker ev = IsLocalRing.maximalIdeal _)
-    (g : M.C.presheaf.stalk x.1) :
-    (qexp p M x g).coeff 0 = ev g := by
-  set r : ℚ := ev g with hr
-
-  have hden : IsUnit ((r.den : ℕ) : M.C.presheaf.stalk x.1) := by
-    by_contra hu
-    have hmem : ((r.den : ℕ) : M.C.presheaf.stalk x.1) ∈ IsLocalRing.maximalIdeal _ :=
-      (IsLocalRing.mem_maximalIdeal _).mpr hu
-    rw [← hev, RingHom.mem_ker, map_natCast] at hmem
-    exact r.den_nz (by exact_mod_cast hmem)
-  obtain ⟨u, hu⟩ := hden
-  set a' : M.C.presheaf.stalk x.1 := (r.num : M.C.presheaf.stalk x.1) * ((u⁻¹ : (M.C.presheaf.stalk x.1)ˣ) : M.C.presheaf.stalk x.1)
-    with ha'
-  have heva' : ev a' = r := by
-    rw [ha', map_mul, map_intCast, map_units_inv, hu, map_natCast]
-    rw [← div_eq_mul_inv]
-    exact Rat.num_div_den r
-  have hqa' : qexp p M x a' = HahnSeries.C (r : ℚ) := by
-    rw [ha', map_mul, map_intCast, map_units_inv, hu, map_natCast]
-    rw [← div_eq_mul_inv]
-    have : (r : ℚ) = (r.num : ℚ) / (r.den : ℚ) := (Rat.num_div_den r).symm
-    conv_rhs => rw [this]
-    rw [map_div₀, map_intCast, map_natCast]
-  have hdiff : g - a' ∈ IsLocalRing.maximalIdeal _ := by
-    rw [← hev, RingHom.mem_ker, map_sub, heva', ← hr, sub_self]
-  have h0 := coeff_zero_qexp_eq_zero_of_mem hx hdiff
-  rw [map_sub, HahnSeries.coeff_sub', Pi.sub_apply, sub_eq_zero] at h0
-  rw [h0, hqa', HahnSeries.C_apply, HahnSeries.coeff_single_same]
-
 end CuspExpansion
 end ModularCurve
 end

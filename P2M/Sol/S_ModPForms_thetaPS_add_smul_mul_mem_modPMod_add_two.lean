@@ -147,20 +147,6 @@ theorem natCast_smul_heckeV_qP_sub_qP_mem (d : ℕ) (hd : d ≠ 0) :
     (d : ℚ) • PowerSeries.heckeV d (SwdAlgebra.qP ℚ) - SwdAlgebra.qP ℚ ∈ ModPForms.modPMod d 2 ℚ :=
   eis_mem ℚ d hd
 
-theorem natCast_smul_heckeV_qP_sub_qP_mem' (F : Type) [Field F] (d : ℕ) (hd : d ≠ 0) :
-    (d : F) • PowerSeries.heckeV d (SwdAlgebra.qP F) - SwdAlgebra.qP F ∈ ModPForms.modPMod d 2 F :=
-  eis_mem F d hd
-
-theorem coeff_eis (F : Type) [Field F] (d n : ℕ) :
-    coeff n (eis F d) = (d : F) * (if d ∣ n then ((coeff (n / d) Pz : ℤ) : F) else 0) - ((coeff n Pz : ℤ) : F) := by
-  simp only [eis, map_sub, coeff_smul, coeff_heckeV, qP_eq_map, coeff_map, eq_intCast, smul_eq_mul]
-
-theorem ite_coeff_Pz_sub_coeff_Pz (d : ℕ) (hd : d ≠ 0) (n : ℕ) :
-    (if d ∣ n then coeff (n / d) Pz else 0) - coeff n Pz = 24 * coeff n (Bz d) := by
-  have h := congrArg (coeff n) (heckeV_Pz_sub_Pz d hd)
-  rw [map_sub, coeff_heckeV, coeff_C_mul] at h
-  exact h
-
 end LAW3
 p2m_reactivate "P2MW.S_ModPForms_thetaPS_add_smul_mul_mem_modPMod_add_two.LAW3"
 

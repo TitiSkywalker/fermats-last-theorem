@@ -154,15 +154,6 @@ theorem ord_algebraMap (v : Place K F) (a : K) : v.ord (algebraMap K F a) = 0 :=
     have := v.ord_coe_unit hu.unit
     rwa [IsUnit.unit_spec] at this
 
-theorem differentialCoeff_mem (v : Place K F) [v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
-    {η : Ω[F⁄K]} (hη : η ∈ regularDifferentials K F) :
-    v.differentialCoeff η ∈ v.toValuationSubring := by
-  obtain ⟨f, hf, hfe⟩ := (mem_regularDifferentials_iff (K := K) (F := F)).1 hη v
-  rwa [v.differentialCoeff_unique hfe]
-
-theorem dCoordFn_mem (v : Place K F) : v.dCoordFn ∈ v.toValuationSubring :=
-  mem_of_ord_nonneg v (by rw [v.ord_dCoordFn]; exact zero_le_one)
-
 end Algebra
 
 theorem isOpen_setOf_mem {F : Type*} [Field F] [Algebra ℂ F] [IsCurveOver ℂ F]
@@ -229,18 +220,6 @@ variable [TopologicalSpace (Place ℂ F)] [ChartedSpace ℂ (Place ℂ F)] [T2Sp
 theorem isRational (w : Place ℂ F) : w.IsRational := isRational_of_isAlgClosed w
 
 variable [IsManifold 𝓘(ℂ, ℂ) ω (Place ℂ F)]
-
-theorem analyticAt_chartRead (hF : ChartCompatible F) (w Q : Place ℂ F)
-    (hQ : Q ∈ (extChartAt 𝓘(ℂ, ℂ) w).source) {f : F} (hf : f ∈ Q.toValuationSubring) :
-    AnalyticAt ℂ (w.chartRead f) (extChartAt 𝓘(ℂ, ℂ) w Q) := by
-  have hD : AnalyticAt ℂ (Q.chartRead f) (extChartAt 𝓘(ℂ, ℂ) Q Q) :=
-    AlgebraicCurve.Place.analyticAt_evalAt_extChartAt_symm_of_mem F hF Q hf
-  have hτ := analyticAt_coordChange w Q Q hQ (mem_extChartAt_source Q)
-  have hcomp := hD.comp_of_eq hτ
-    (by rw [Function.comp_apply, (extChartAt 𝓘(ℂ, ℂ) w).left_inv hQ])
-  refine hcomp.congr ?_
-  filter_upwards [eventually_chartRead_eq w Q Q hQ (mem_extChartAt_source Q)] with z hz
-  exact (hz f).symm
 
 theorem chartRead_center (P : Place ℂ F) (f : F) :
     P.chartRead f (extChartAt 𝓘(ℂ, ℂ) P P) = P.evalAt f := by

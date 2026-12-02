@@ -94,12 +94,6 @@ theorem sndDiv_add (D D' : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFie
   unfold PlaceSpecialization.sndDiv
   exact Finsupp.filter_add
 
-theorem fstDiv_add (D D' : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) :
-    P.fstDiv (D + D') = P.fstDiv D + P.fstDiv D' := by
-  classical
-  unfold PlaceSpecialization.fstDiv
-  exact Finsupp.filter_add
-
 set_option maxHeartbeats 64000000 in
 theorem cls_add (s₀ : ↥(nodePairsOfPlaces g W))
     (D D' : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) :
@@ -218,14 +212,6 @@ theorem admW_sub {D D' : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionField
     (h : AdmW P W D) (h' : AdmW P W D') : AdmW P W (D - D') := by
   classical
   rw [sub_eq_add_neg]; exact admW_add P W h (admW_neg P W h')
-
-theorem adm_add [DecidableEq (Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)))]
-    {D D' : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (h : Adm P W D) (h' : Adm P W D') : Adm P W (D + D') := by
-  intro V hV
-  rcases Finset.mem_union.mp (Finsupp.support_add hV) with h1 | h1
-  · exact h V h1
-  · exact h' V h1
 
 theorem adm_zero : Adm P W (0 : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) := by
   intro V hV

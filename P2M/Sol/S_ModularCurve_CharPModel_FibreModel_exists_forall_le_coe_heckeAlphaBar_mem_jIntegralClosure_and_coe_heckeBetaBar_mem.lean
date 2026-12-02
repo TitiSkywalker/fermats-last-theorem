@@ -27,49 +27,6 @@ section Basics
 
 variable (A : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
 
-theorem c4_mem_coeffSubring_iff {x : AlgebraicClosure ℚ} : x ∈ coeffSubring A K ↔ x ∈ A ∧ x ∈ K := by
-  simp only [coeffSubring, Subring.mem_inf]
-  exact Iff.rfl
-
-theorem c4_constSeries_coeffSubring_apply (a : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) a
-      = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (a : AlgebraicClosure ℚ) := rfl
-
-theorem c4_algebraMap_mem_fieldOver (M : ℕ) [NeZero M] {x : AlgebraicClosure ℚ} (hx : x ∈ K) :
-    algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) x ∈ fieldOver M K :=
-  Subfield.subset_closure (Or.inl ⟨⟨x, hx⟩, rfl⟩)
-
-theorem c4_jqModC_mem_fieldOver (M : ℕ) [NeZero M] : jqModC (AlgebraicClosure ℚ) ∈ fieldOver M K :=
-  Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
-
-theorem c4_jqNModC_mem_fieldOver (M : ℕ) [NeZero M] : jqNModC (AlgebraicClosure ℚ) M ∈ fieldOver M K :=
-  Subfield.subset_closure (Or.inr (Set.mem_insert_of_mem _ rfl))
-
-theorem c4_jqModC_mem_jRing : jqModC (AlgebraicClosure ℚ) ∈ jRing A K :=
-  Subring.subset_closure (Or.inr rfl)
-
-theorem c4_constSeries_mem_jRing (a : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) a ∈ jRing A K :=
-  Subring.subset_closure (Or.inl ⟨a, rfl⟩)
-
-theorem c4_jRing_le_fieldOver (M : ℕ) [NeZero M] : jRing A K ≤ (fieldOver M K).toSubring := by
-  rw [jRing, Subring.closure_le]
-  rintro x (⟨a, rfl⟩ | rfl)
-  · exact c4_algebraMap_mem_fieldOver K M ((c4_mem_coeffSubring_iff A K).mp a.2).2
-  · exact c4_jqModC_mem_fieldOver K M
-
-variable {A K} in
-theorem c4_coeffSubring_mono {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') :
-    coeffSubring A K ≤ coeffSubring A K' :=
-  inf_le_inf_left _ (fun _ hx => h hx)
-
-variable {A K} in
-theorem c4_jRing_mono {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') : jRing A K ≤ jRing A K' := by
-  rw [jRing, Subring.closure_le]
-  rintro x (⟨a, rfl⟩ | rfl)
-  · exact c4_constSeries_mem_jRing A K' ⟨a, c4_coeffSubring_mono h a.2⟩
-  · exact c4_jqModC_mem_jRing A K'
-
 variable {K} in
 theorem c4_fieldOver_mono (M : ℕ) [NeZero M] {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') :
     fieldOver M K ≤ fieldOver M K' := by
@@ -77,16 +34,6 @@ theorem c4_fieldOver_mono (M : ℕ) [NeZero M] {K' : IntermediateField ℚ (Alge
   rintro x (⟨a, rfl⟩ | hx)
   · exact Subfield.subset_closure (Or.inl ⟨⟨a, h a.2⟩, rfl⟩)
   · exact Subfield.subset_closure (Or.inr hx)
-
-variable {A K} in
-
-theorem c4_jIntegralClosure_mono (M : ℕ) [NeZero M] {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K')
-    {x : LaurentSeries (AlgebraicClosure ℚ)} (hx : x ∈ jIntegralClosure M A K) : x ∈ jIntegralClosure M A K' := by
-  refine ⟨c4_fieldOver_mono M h hx.1, ?_⟩
-  obtain ⟨p, hp, hpx⟩ := hx.2
-  refine ⟨p.map (Subring.inclusion (c4_jRing_mono h)), hp.map _, ?_⟩
-  rw [Polynomial.eval₂_map]
-  exact hpx
 
 end Basics
 

@@ -47,14 +47,6 @@ theorem range_bcMap (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f) (e₂ : g' ≫ 𝟙 B =
     Set.range_eq_univ.mpr, Set.image_univ, Scheme.Pullback.range_fst]
   exact (ConcreteCategory.bijective_of_isIso h.isoPullback.hom.base).2
 
-theorem bcMap_comp {T'' : Scheme.{u}} (g'' : T'' ⟶ B) (a' : T'' ⟶ T') (e₁ : f ≫ 𝟙 B = 𝟙 X ≫ f)
-    (e₂ : g' ≫ 𝟙 B = a ≫ g) (e₂' : g'' ≫ 𝟙 B = a' ≫ g') (e₂'' : g'' ≫ 𝟙 B = (a' ≫ a) ≫ g) :
-    pullback.map f g'' f g' (𝟙 X) a' (𝟙 B) e₁ e₂' ≫ pullback.map f g' f g (𝟙 X) a (𝟙 B) e₁ e₂ =
-      pullback.map f g'' f g (𝟙 X) (a' ≫ a) (𝟙 B) e₁ e₂'' := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, bcMap_fst, bcMap_fst, bcMap_fst]
-  · rw [Category.assoc, bcMap_snd, ← Category.assoc, bcMap_snd, bcMap_snd, Category.assoc]
-
 end bc
 
 section chart

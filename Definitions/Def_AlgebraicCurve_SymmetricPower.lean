@@ -66,8 +66,6 @@ noncomputable def permAct : Equiv.Perm (Fin r) →* Aut (finFibrePow c r) :=
 
 theorem permAct_hom (σ : Equiv.Perm (Fin r)) : (permAct c r σ).hom = permHom c r σ := rfl
 
-theorem permAct_inv (σ : Equiv.Perm (Fin r)) : (permAct c r σ).inv = permHom c r σ⁻¹ := rfl
-
 @[reassoc]
 theorem permAct_hom_proj (σ : Equiv.Perm (Fin r)) (i : Fin r) :
     (permAct c r σ).hom ≫ proj c r (σ i) = proj c r i := by

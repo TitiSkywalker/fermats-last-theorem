@@ -46,22 +46,6 @@ section Transport
 
 variable {k L : Type*} [Field k] [Field L] [Algebra k L]
 
-theorem algHom_eq_of_coe_eq {A E : IntermediateField k L} (ψ ψ' : ↥A →ₐ[k] ↥E)
-    (h : ∀ x, (ψ x : L) = (ψ' x : L)) : ψ = ψ' :=
-  AlgHom.ext fun x => Subtype.ext (h x)
-
-theorem finiteAlong_transport {A E₁ E₂ : IntermediateField k L} (hE : E₁ = E₂)
-    (ψ₁ : ↥A →ₐ[k] ↥E₁) (ψ₂ : ↥A →ₐ[k] ↥E₂) (h : ∀ x, (ψ₁ x : L) = (ψ₂ x : L))
-    (hf : FiniteAlong k ψ₁) : FiniteAlong k ψ₂ := by
-  subst hE
-  rw [← algHom_eq_of_coe_eq ψ₁ ψ₂ h]; exact hf
-
-theorem separableAlong_transport {A E₁ E₂ : IntermediateField k L} (hE : E₁ = E₂)
-    (ψ₁ : ↥A →ₐ[k] ↥E₁) (ψ₂ : ↥A →ₐ[k] ↥E₂) (h : ∀ x, (ψ₁ x : L) = (ψ₂ x : L))
-    (hf : SeparableAlong k ψ₁) : SeparableAlong k ψ₂ := by
-  subst hE
-  rw [← algHom_eq_of_coe_eq ψ₁ ψ₂ h]; exact hf
-
 end Transport
 
 section Places
@@ -148,43 +132,6 @@ section FinSep
 variable (M s q' : ℕ) [NeZero M] [NeZero s] (hs : s.Prime) [Fact q'.Prime]
   (hsq' : s ≠ q') (hq'M : ¬ q' ∣ M)
   {k : Type*} [Field k] [CharP k q'] [IsAlgClosed k]
-
-include hs hsq' hq'M in
-theorem not_dvd_mul : ¬ q' ∣ M * s := by
-  intro h
-  rcases (Nat.Prime.dvd_mul (Fact.out)).mp h with h1 | h2
-  · exact hq'M h1
-  · exact hsq' ((Nat.prime_dvd_prime_iff_eq (Fact.out) hs).mp h2).symm
-
-include hs hsq' hq'M in
-
-theorem roof_eq [NeZero (M * s)] : charLDegeneracyRoof k M s = modularFunctionFieldC k (M * s) := by
-  haveI : NeZero q' := ⟨(Fact.out : q'.Prime).ne_zero⟩
-  rw [charLDegeneracyRoof_eq_modularFunctionFieldFullC_mul k q' M s (not_dvd_mul M s q' hs hsq' hq'M),
-    modularFunctionFieldC_eq_modularFunctionFieldFullC_of_charP_pos k q' (M * s) (not_dvd_mul M s q' hs hsq' hq'M)]
-
-include hs hsq' hq'M in
-theorem finite_separable [NeZero (M * s)]
-    (φ : Fin 2 → (↥(modularFunctionFieldC k M) →ₐ[k] ↥(modularFunctionFieldC k (M * s))))
-    (hφα : ∀ x, ((φ 0 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) = x)
-    (hφβ : ∀ x, ((φ 1 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) = qExpand k s x) :
-    (∀ i, FiniteAlong k (φ i)) ∧ (∀ i, SeparableAlong k (φ i)) := by
-  haveI : Fact s.Prime := ⟨hs⟩
-  have hR := roof_eq M s q' hs hsq' hq'M (k := k)
-  have hcoeα : ∀ x, ((heckeAlphaC k M s x : ↥(charLDegeneracyRoof k M s)) : LaurentSeries k) =
-      ((φ 0 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) := fun x => by
-    rw [coe_heckeAlphaC, hφα]
-  have hcoeβ : ∀ x, ((heckeBetaC k M s x : ↥(charLDegeneracyRoof k M s)) : LaurentSeries k) =
-      ((φ 1 x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) := fun x => by
-    rw [coe_heckeBetaC, hφβ]
-  obtain ⟨hsepα, hsepβ⟩ := separableAlong_heckeAlphaC_heckeBetaC k (ℓ := q') M s (not_dvd_mul M s q' hs hsq' hq'M)
-  refine ⟨?_, ?_⟩
-  · refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
-    · exact finiteAlong_transport hR _ _ hcoeα (finiteAlong_heckeAlphaC k M s)
-    · exact finiteAlong_transport hR _ _ hcoeβ (finiteAlong_heckeBetaC k M s)
-  · refine Fin.forall_fin_two.2 ⟨?_, ?_⟩
-    · exact separableAlong_transport hR _ _ hcoeα hsepα
-    · exact separableAlong_transport hR _ _ hcoeβ hsepβ
 
 end FinSep
 
@@ -310,35 +257,6 @@ variable (M s : ℕ) [NeZero M] [NeZero s] [NeZero (M * s)]
   (hφ₀ : φ₀.toRingHom.IsIntegral)
   (hφα : ∀ x, ((φ₀ x : ↥(modularFunctionFieldC k (M * s))) : LaurentSeries k) = x)
 
-include hφα in
-theorem isAffine_alpha_iff (p : Place k ↥(modularFunctionFieldC k (M * s))) :
-    IsAffineGeomPlace k M (Place.restrictAlong φ₀ hφ₀ p) ↔ IsAffineGeomPlace k (M * s) p := by
-  letI := algebraAlong φ₀
-  haveI := isScalarTower_along φ₀
-  haveI := isIntegral_along φ₀ hφ₀
-  have hres : Place.restrictAlong φ₀ hφ₀ p = p.restrict ↥(modularFunctionFieldC k M) := rfl
-  have hjmem : jGeomGen k M ∈ (Place.restrictAlong φ₀ hφ₀ p).toValuationSubring ↔
-      jGeomGen k (M * s) ∈ p.toValuationSubring := by
-    rw [hres, Place.mem_restrict_iff, show algebraMap _ _ (jGeomGen k M) = φ₀ (jGeomGen k M) from rfl,
-      map_jGeomGen M s φ₀ hφα]
-  exact ⟨fun h => isAffineGeomPlace_of_mem k (M * s) _ (hjmem.1 h.1),
-    fun h => isAffineGeomPlace_of_mem k M _ (hjmem.2 h.1)⟩
-
-include hφα in
-theorem evalAt_alpha (p : Place k ↥(modularFunctionFieldC k (M * s)))
-    (hp : IsAffineGeomPlace k (M * s) p) :
-    (Place.restrictAlong φ₀ hφ₀ p).evalAt (jGeomGen k M) = p.evalAt (jGeomGen k (M * s)) := by
-  letI := algebraAlong φ₀
-  haveI := isScalarTower_along φ₀
-  haveI := isIntegral_along φ₀ hφ₀
-  have hres : Place.restrictAlong φ₀ hφ₀ p = p.restrict ↥(modularFunctionFieldC k M) := rfl
-  have hratM := isRational k M (Place.restrictAlong φ₀ hφ₀ p)
-  rw [hres, ← map_jGeomGen M s φ₀ hφα, show φ₀ (jGeomGen k M) = algebraMap _ _ (jGeomGen k M) from rfl]
-  refine (Place.evalAt_algebraMap_eq_evalAt_restrict p (hres ▸ hratM) ?_).symm
-  rw [Place.mem_restrict_iff, show algebraMap _ _ (jGeomGen k M) = φ₀ (jGeomGen k M) from rfl,
-    map_jGeomGen M s φ₀ hφα]
-  exact hp.1
-
 end AlphaAffine
 
 end DegPair
@@ -430,10 +348,6 @@ variable (M s : ℕ) [NeZero M] [NeZero s] [NeZero (M * s)]
   {k : Type*} [Field k] [IsAlgClosed k]
   (ψ : ↥(modularFunctionFieldC k M) →ₐ[k] ↥(modularFunctionFieldC k (M * s))) (hψ : ψ.toRingHom.IsIntegral)
 
-theorem isRational_iff (p : Place k ↥(modularFunctionFieldC k (M * s))) :
-    (Place.restrictAlong ψ hψ p).IsRational ↔ p.IsRational :=
-  iff_of_true (isRational k M _) (isRational k (M * s) p)
-
 end Rational
 
 end DegPair
@@ -457,18 +371,6 @@ theorem map_eval₂_aeval_toRingHom {A B : Type*} [CommRing A] [CommRing B] [Alg
   refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
   simp
 
-theorem eval₂_aeval_jqModC_jqNModC_eq_zero (K : Type*) [Field K] (ℓ : ℕ) [NeZero ℓ]
-    (data : ModularPolynomialData ℓ) :
-    data.Φ.eval₂ (aeval (R := ℤ) (jqModC K)).toRingHom (jqNModC K ℓ) = 0 := by
-  have h0 : data.Φ.eval₂ (aeval (R := ℤ) (jqModC ℚ)).toRingHom (jqNModC ℚ ℓ) = 0 := by
-    rw [jqNModC_rat, jqModC_rat]
-    exact data.eval_eq_zero
-  have hZ : data.Φ.eval₂ (aeval (R := ℤ) (jqModC ℤ)).toRingHom (jqNModC ℤ ℓ) = 0 := by
-    apply coeffMap_injective (Int.castRingHom ℚ) (RingHom.injective_int _)
-    rw [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, h0, map_zero]
-  have := congrArg (coeffMap (Int.castRingHom K)) hZ
-  rwa [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, map_zero] at this
-
 theorem eval₂_aeval_jqNModC_jqModC_eq_zero (K : Type*) [Field K] (ℓ : ℕ) [NeZero ℓ]
     (data : ModularPolynomialData ℓ) (hsym : EvalSymm data.Φ) :
     data.Φ.eval₂ (aeval (R := ℤ) (jqNModC K ℓ)).toRingHom (jqModC K) = 0 := by
@@ -480,25 +382,6 @@ theorem eval₂_aeval_jqNModC_jqModC_eq_zero (K : Type*) [Field K] (ℓ : ℕ) [
     rw [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, h0, map_zero]
   have := congrArg (coeffMap (Int.castRingHom K)) hZ
   rwa [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, map_zero] at this
-
-theorem isIntegral_adjoin_of_eval₂_eq_zero (K : Type*) [Field K] (F : IntermediateField K (LaurentSeries K))
-    (Φ : Polynomial (Polynomial ℤ)) (hΦ : Φ.Monic) (a b : ↥F)
-    (h : Φ.eval₂ (aeval (R := ℤ) (a : LaurentSeries K)).toRingHom (b : LaurentSeries K) = 0) :
-    IsIntegral (Algebra.adjoin K ({a} : Set ↥F)) b := by
-  refine ⟨Φ.map (Polynomial.eval₂RingHom (Int.castRingHom _) ⟨a, Algebra.self_mem_adjoin_singleton K _⟩),
-    hΦ.map _, ?_⟩
-  apply (algebraMap ↥F (LaurentSeries K)).injective
-  have hcomp : (algebraMap ↥F (LaurentSeries K)).comp
-      ((algebraMap _ ↥F).comp
-        (Polynomial.eval₂RingHom (Int.castRingHom _)
-          (⟨a, Algebra.self_mem_adjoin_singleton K _⟩ : ↥(Algebra.adjoin K ({a} : Set ↥F))))) =
-      (aeval (R := ℤ) (a : LaurentSeries K)).toRingHom := by
-    refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    rw [RingHom.comp_apply, RingHom.comp_apply, Polynomial.coe_eval₂RingHom, eval₂_X, AlgHom.toRingHom_eq_coe,
-      RingHom.coe_coe, aeval_X]
-    rfl
-  rw [eval₂_map, hom_eval₂, hcomp, map_zero]
-  exact h
 
 end CuspsLegsE4
 

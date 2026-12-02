@@ -818,18 +818,6 @@ private theorem _root_.ModularCurve.ModularPolynomialData.transposeToAdjoin_moni
 
 p2m_export "ModularCurve.ModularPolynomialData" "transposeToAdjoin_monic_of_coeff_bounds"
 
-theorem transposeToAdjoin_monic_of_qExpansion
-    (h0top : (evalAtJ (data.Φ.coeff 0)).coeff (-(dedekindPsi N : ℤ)) = 1)
-    (h0le : ∀ m : ℕ, dedekindPsi N < m → (evalAtJ (data.Φ.coeff 0)).coeff (-(m : ℤ)) = 0)
-    (hk : ∀ k, k ≠ 0 → ∀ m : ℕ, dedekindPsi N ≤ m →
-      (evalAtJ (data.Φ.coeff k)).coeff (-(m : ℤ)) = 0) :
-    ((swapBivar data.Φ).map evalAtJGen).Monic ∧
-      ((swapBivar data.Φ).map evalAtJGen).natDegree = dedekindPsi N := by
-  obtain ⟨h0monic, h0deg⟩ := monic_of_evalAtJ_coeff_eq_one
-    (natDegree_le_of_evalAtJ_coeff_eq_zero h0le) h0top
-  exact data.transposeToAdjoin_monic_of_coeff_bounds h0monic h0deg
-    fun k hk0 => degree_lt_of_evalAtJ_coeff_eq_zero (hk k hk0)
-
 end ModularPolynomialData
 
 namespace PhiGen

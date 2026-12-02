@@ -45,18 +45,6 @@ theorem map_eval₂_aeval_toRingHom {A B : Type*} [CommRing A] [CommRing B] [Alg
   refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
   simp
 
-theorem eval₂_aeval_jqModC_jqNModC_eq_zero (K : Type*) [Field K] (ℓ : ℕ) [NeZero ℓ]
-    (data : ModularPolynomialData ℓ) :
-    data.Φ.eval₂ (aeval (R := ℤ) (jqModC K)).toRingHom (jqNModC K ℓ) = 0 := by
-  have h0 : data.Φ.eval₂ (aeval (R := ℤ) (jqModC ℚ)).toRingHom (jqNModC ℚ ℓ) = 0 := by
-    rw [jqNModC_rat, jqModC_rat]
-    exact data.eval_eq_zero
-  have hZ : data.Φ.eval₂ (aeval (R := ℤ) (jqModC ℤ)).toRingHom (jqNModC ℤ ℓ) = 0 := by
-    apply coeffMap_injective (Int.castRingHom ℚ) (RingHom.injective_int _)
-    rw [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, h0, map_zero]
-  have := congrArg (coeffMap (Int.castRingHom K)) hZ
-  rwa [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, map_zero] at this
-
 theorem eval₂_aeval_jqNModC_jqModC_eq_zero (K : Type*) [Field K] (ℓ : ℕ) [NeZero ℓ]
     (data : ModularPolynomialData ℓ) (hsym : EvalSymm data.Φ) :
     data.Φ.eval₂ (aeval (R := ℤ) (jqNModC K ℓ)).toRingHom (jqModC K) = 0 := by
@@ -68,25 +56,6 @@ theorem eval₂_aeval_jqNModC_jqModC_eq_zero (K : Type*) [Field K] (ℓ : ℕ) [
     rw [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, h0, map_zero]
   have := congrArg (coeffMap (Int.castRingHom K)) hZ
   rwa [map_eval₂_aeval_toRingHom, coeffMap_jqNModC, coeffMap_jqModC, map_zero] at this
-
-theorem isIntegral_adjoin_of_eval₂_eq_zero (K : Type*) [Field K] (F : IntermediateField K (LaurentSeries K))
-    (Φ : Polynomial (Polynomial ℤ)) (hΦ : Φ.Monic) (a b : ↥F)
-    (h : Φ.eval₂ (aeval (R := ℤ) (a : LaurentSeries K)).toRingHom (b : LaurentSeries K) = 0) :
-    IsIntegral (Algebra.adjoin K ({a} : Set ↥F)) b := by
-  refine ⟨Φ.map (Polynomial.eval₂RingHom (Int.castRingHom _) ⟨a, Algebra.self_mem_adjoin_singleton K _⟩),
-    hΦ.map _, ?_⟩
-  apply (algebraMap ↥F (LaurentSeries K)).injective
-  have hcomp : (algebraMap ↥F (LaurentSeries K)).comp
-      ((algebraMap _ ↥F).comp
-        (Polynomial.eval₂RingHom (Int.castRingHom _)
-          (⟨a, Algebra.self_mem_adjoin_singleton K _⟩ : ↥(Algebra.adjoin K ({a} : Set ↥F))))) =
-      (aeval (R := ℤ) (a : LaurentSeries K)).toRingHom := by
-    refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    rw [RingHom.comp_apply, RingHom.comp_apply, Polynomial.coe_eval₂RingHom, eval₂_X, AlgHom.toRingHom_eq_coe,
-      RingHom.coe_coe, aeval_X]
-    rfl
-  rw [eval₂_map, hom_eval₂, hcomp, map_zero]
-  exact h
 
 end CuspsLegsE4
 

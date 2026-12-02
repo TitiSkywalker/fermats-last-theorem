@@ -100,13 +100,6 @@ theorem finite_stabilizer_vertex [Finite (IsLocalRing.ResidueField R₀)] (Δ : 
   rw [Subgroup.card_eq_card_quotient_mul_card_subgroup (stabilizer ↥S d₀)]
   exact Nat.mul_ne_zero Nat.card_pos.ne' Nat.card_pos.ne'
 
-omit [IsDomain R₀] [IsDiscreteValuationRing R₀] [IsFractionRing R₀ K₀] in
-
-theorem natCard_stabilizer_smul (Δ : Subgroup PGL(2, K₀)) (g : ↥Δ) (w : Vertex R₀ K₀) :
-    Nat.card (stabilizer ↥Δ (g • w)) = Nat.card (stabilizer ↥Δ w) := by
-  rw [stabilizer_smul_eq_stabilizer_map_conj]
-  exact Subgroup.card_map_of_injective (MulAut.conj g).injective
-
 end CerednikDrinfeld.BruhatTits.StabExp
 
 namespace CerednikDrinfeld p2m_export "CerednikDrinfeld" "Omega.PseudoUniformizer Omega.IsExhausted Omega.holRing Omega.coe_smul_upperHalfPlane Omega.HolRingOf Omega.HolRingOf.isDomain_iff Omega.merField Omega.upperHalfPlane Omega.theta Mumford.fracAct Mumford.fracAct_algebraMap Mumford.frac_smul_def Mumford.invariantFieldOf Mumford.mem_invariantFieldOf_iff Mumford.vertexType Mumford.typePreserving Mumford.mem_typePreserving_iff tree BruhatTits.tree Mumford.GraphAction Mumford.QuotEdge Mumford.QuotVert Mumford.ActsThrough Omega.IsThetaPair Omega.thetaMer Omega.IsDiscrete Omega.exists_holRing_div_eq_theta Omega.exists_monoidHom_fracAct_thetaMer_eq Omega.thetaMer_eq_mk_of_isThetaPair Omega.isDiscrete_of_finite_stabilizer_stdVertex BruhatTits.finite_setOf_dist_le BruhatTits.tree_connected_and_colorable_two BruhatTits.exists_pos_forall_isOfFinOrder_pow_eq_one Omega.exists_eq_prod_theta_forall_ne_pmoebius_of_forall_isOfFinOrder_of_colouring Mumford.vertexType_add_one_of_adj_and_vertexType_smul_and_exists_typeCharacter" namespace Omega p2m_export "CerednikDrinfeld.Omega" "PseudoUniformizer affinoid affinoid_subset_upperHalfPlane affinoid_mono mem_affinoid_iff' IsExhausted holRing coe_smul_upperHalfPlane HolRingOf HolRingOf.isDomain_iff merField pmoebius upperHalfPlane theta IsThetaPair thetaMer IsDiscrete exists_holRing_div_eq_theta exists_monoidHom_fracAct_thetaMer_eq thetaMer_eq_mk_of_isThetaPair isDiscrete_of_finite_stabilizer_stdVertex finite_setOf_pmoebius_mem_affinoid exists_eq_prod_theta_forall_ne_pmoebius_of_forall_isOfFinOrder_of_colouring" namespace SepGlue end CerednikDrinfeld.Omega.SepGlue

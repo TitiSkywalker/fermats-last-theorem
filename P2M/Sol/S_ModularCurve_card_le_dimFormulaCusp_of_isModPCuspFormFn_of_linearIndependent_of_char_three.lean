@@ -72,15 +72,6 @@ theorem genusFF_eq_genusFormula (K : Type) [Field K] [IsAlgClosed K] (N : ℕ) [
   rw [← genus_eq_genusFF_modularFunctionFieldBar N]
   exact genus_modularFunctionFieldBar_eq_genusFormula N
 
-theorem degree_eq_sum {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (hdeg : ∀ w : Place K F, w.deg = 1) (E : Divisor K F) (U : Finset (Place K F))
-    (hU : E.support ⊆ U) : E.degree = ∑ w ∈ U, E w := by
-  rw [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.sum_of_support_subset E hU]
-  · refine Finset.sum_congr rfl fun w _ => ?_
-    simp [hdeg w]
-  · intro w _
-    simp
-
 theorem isIntegral_adjoin_of_coe {K : Type*} [Field K]
     (F : IntermediateField K (LaurentSeries K)) (a x : ↥F)
     (h : IsIntegral (Algebra.adjoin K ({(a : LaurentSeries K)} : Set (LaurentSeries K)))

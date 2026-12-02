@@ -28,15 +28,6 @@ theorem piRep_apply (ρ : ∀ a, Representation ℂ H (W a)) (k : H) (v : ∀ a,
     piRep ρ k v a = ρ a k (v a) :=
   rfl
 
-theorem piRep_single [DecidableEq A] (ρ : ∀ a, Representation ℂ H (W a)) (k : H) (a : A)
-    (v : W a) : piRep ρ k (Pi.single a v) = Pi.single a (ρ a k v) := by
-  funext b
-  rw [piRep_apply]
-  by_cases hb : b = a
-  · subst hb
-    simp only [Pi.single_eq_same]
-  · simp only [Pi.single_eq_of_ne hb, map_zero]
-
 end PiRep
 
 section Transport
@@ -95,12 +86,6 @@ def rtLinear (x₀ : G) : (G → ℂ) →ₗ[ℂ] (G → ℂ) where
   toFun := rt x₀
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-theorem rtLinear_apply (x₀ : G) (v : G → ℂ) : rtLinear x₀ v = rt x₀ v := rfl
-
-theorem rt_mul (x₀ x₁ : G) (v : G → ℂ) : rt (x₀ * x₁) v = rt x₀ (rt x₁ v) := by
-  funext x
-  simp only [rt_apply, mul_assoc]
 
 theorem rt_mem_typeSubmodule_of_commute {W : Type*} [AddCommGroup W] [Module ℂ W] {ι : H →* G}
     {ρ : Representation ℂ H W} {x₀ : G} (hx₀ : ∀ k : H, x₀ * ι k = ι k * x₀) {v : G → ℂ}

@@ -87,20 +87,6 @@ theorem Pres.unique {f : LaurentSeries L} {x y x' y' : PowerSeries A}
   have := toL_injective this
   rw [← map_mul, ← map_mul, this]
 
-theorem Pres.ne_zero {f : LaurentSeries L} {x y : PowerSeries A} (h : Pres L f x y)
-    (hx : x.map (IsLocalRing.residue A) ≠ 0) : f ≠ 0 := by
-  rintro rfl
-  have h2 := h.2
-  rw [zero_mul, eq_comm] at h2
-  have : x = 0 := toL_injective (L := L) (h2.trans (toL_zero (L := L)).symm)
-  exact hx (by simp [this])
-
-theorem Pres.inv {f : LaurentSeries L} {x y : PowerSeries A} (h : Pres L f x y)
-    (hx : x.map (IsLocalRing.residue A) ≠ 0) : Pres L f⁻¹ y x := by
-  refine ⟨hx, ?_⟩
-  have hf := h.ne_zero hx
-  rw [← h.2, ← mul_assoc, inv_mul_cancel₀ hf, one_mul]
-
 theorem Pres.map_ne_zero_of_inv {f : LaurentSeries L} {x y x' y' : PowerSeries A}
     (h : Pres L f x y) (hf : f ≠ 0) (h' : Pres L f⁻¹ x' y') :
     x.map (IsLocalRing.residue A) ≠ 0 := by
@@ -111,16 +97,6 @@ theorem Pres.map_ne_zero_of_inv {f : LaurentSeries L} {x y x' y' : PowerSeries A
   intro hx0
   rw [hx0, zero_mul] at hu
   exact mul_ne_zero h.1 h'.1 hu.symm
-
-theorem Pres.red_eq {f : LaurentSeries L} {x y x' y' : PowerSeries A}
-    (h : Pres L f x y) (h' : Pres L f x' y') :
-    toκ x / toκ y = toκ x' / toκ y' := by
-  have hy : toκ y ≠ 0 := fun e => h.1 ((toκ_eq_zero_iff y).mp e)
-  have hy' : toκ y' ≠ 0 := fun e => h'.1 ((toκ_eq_zero_iff y').mp e)
-  have e := congrArg (ofPowerSeries ℤ (IsLocalRing.ResidueField A)) (h.unique h')
-  rw [map_mul, map_mul] at e
-  rw [div_eq_div_iff hy hy']
-  exact e
 
 end Pres
 

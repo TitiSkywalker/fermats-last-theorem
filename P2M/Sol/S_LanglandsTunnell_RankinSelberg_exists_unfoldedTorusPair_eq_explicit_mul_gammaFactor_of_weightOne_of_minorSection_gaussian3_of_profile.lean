@@ -89,8 +89,6 @@ theorem W_diagOne_mul_gM {P : RealArchParam} (D : ArchDatumR P)
   rw [diagOne_mul_gM c x y₁ y₂ θ hy₂.ne', D.unip_law, D.central_law y₂ _ hy₂.ne', hK]
   ring
 
-theorem Gc_def : (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) = fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := rfl
-
 theorem deriv_Gc (η : ℝ) :
     deriv (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) η = -(2 * Real.pi * η) * (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := by
   have h1 : HasDerivAt (fun y : ℝ => -(Real.pi * y ^ 2)) (-(Real.pi * (2 * η))) η := by
@@ -182,26 +180,6 @@ theorem x_moment (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) :
   simp only [Complex.ofReal_mul, Complex.ofReal_pow]
   have habs' : ((|y₁| : ℝ) : ℂ) * ((c : ℂ) * ((|y₁| : ℝ) : ℂ)) = (c : ℂ) * (y₁ : ℂ) ^ 2 := by exact_mod_cast habs
   linear_combination ((Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) * (-( ((|y₁| : ℝ) : ℂ)))) * habs'
-
-theorem W_diagOne_mul_gM_weight {P : RealArchParam} (D : ArchDatumR P) (k : ℤ)
-    (hDW : ∀ (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),
-        D.W ((x * (r : GL (Fin 2) ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
-          (archWeightCharℝ k r : ℂ) * D.W (x : Matrix (Fin 2) (Fin 2) ℝ))
-    {c : ℝ} (hc : c ≠ 0) (x : ℝ) {y₁ y₂ : ℝ} (hy₁ : y₁ ≠ 0) (hy₂ : 0 < y₂) (θ : ℝ) :
-    D.W (ArchR.diagOne c * gM x y₁ y₂ θ) =
-      psi (c * x) * (centralChar P y₂ * ((|y₂| : ℝ) : ℂ)) *
-        ((archWeightCharℝ k ⟨rotGL θ, rotGL_mem θ⟩ : ℂ) * D.W (ArchR.diagOne (c * y₁ / y₂))) := by
-  have hτ : c * y₁ / y₂ ≠ 0 := div_ne_zero (mul_ne_zero hc hy₁) hy₂.ne'
-  set X : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.mkOfDetNeZero (ArchR.diagOne (c * y₁ / y₂))
-    (by rw [ArchR.diagOne, Matrix.det_fin_two_of]; simpa using hτ) with hX
-  have hXc : ((X : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = ArchR.diagOne (c * y₁ / y₂) := rfl
-  have hK : D.W (ArchR.diagOne (c * y₁ / y₂) * rotM θ) =
-      (archWeightCharℝ k ⟨rotGL θ, rotGL_mem θ⟩ : ℂ) * D.W (ArchR.diagOne (c * y₁ / y₂)) := by
-    have h := hDW ⟨rotGL θ, rotGL_mem θ⟩ X
-    rw [Units.val_mul, hXc] at h
-    exact h
-  rw [diagOne_mul_gM c x y₁ y₂ θ hy₂.ne', D.unip_law, D.central_law y₂ _ hy₂.ne', hK]
-  ring
 
 end Ws23K7kit
 
@@ -382,13 +360,6 @@ theorem inv_mul_cpow {y₁ y₂ : ℝ} (hy₁ : 0 < y₁) (hy₂ : 0 < y₂) (z 
     (((y₁ * y₂)⁻¹ : ℝ) : ℂ) ^ z = (((y₁ : ℝ) : ℂ) ^ z)⁻¹ * (((y₂ : ℝ) : ℂ) ^ z)⁻¹ := by
   rw [pos_cpow (inv_pos.2 (mul_pos hy₁ hy₂)), pos_cpow hy₁, pos_cpow hy₂, Real.log_inv, Real.log_mul hy₁.ne' hy₂.ne',
     ← Complex.exp_neg, ← Complex.exp_neg, ← Complex.exp_add]
-  congr 1; push_cast; ring
-
-theorem pi_sq_cpow {y : ℝ} (hy : 0 < y) (w : ℂ) :
-    ((Real.pi * (-1) ^ 2 * y ^ 2 : ℝ) : ℂ) ^ (-(w / 2)) = ((Real.pi : ℝ) : ℂ) ^ (-w / 2) * (((y : ℝ) : ℂ) ^ w)⁻¹ := by
-  have hpos : 0 < Real.pi * (-1) ^ 2 * y ^ 2 := by positivity
-  rw [pos_cpow hpos, pos_cpow Real.pi_pos, pos_cpow hy, neg_one_sq, mul_one, Real.log_mul Real.pi_pos.ne' (by positivity),
-    Real.log_pow, ← Complex.exp_neg, ← Complex.exp_add]
   congr 1; push_cast; ring
 
 theorem pos_cpow_ne_zero {x : ℝ} (hx : 0 < x) (z : ℂ) : ((x : ℝ) : ℂ) ^ z ≠ 0 := by
@@ -1212,16 +1183,8 @@ theorem archWeightCharℝ_zero (r : rowIsometrySubgroup₀ ℝ) : ((archWeightCh
 theorem zmod2_eq_add_one_of_ne {a c : ZMod 2} (h : a ≠ c) : a = c + 1 := by
   revert a c; decide
 
-theorem zmod2_ne_add (c : ZMod 2) : c + 1 ≠ c := by
-  revert c; decide
-
-theorem zmod2_add_self (c : ZMod 2) : c + c = 0 := CharTwo.add_self_eq_zero c
-
 theorem zmod2_or_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) (c : ZMod 2) : e₁ = c ∨ e₂ = c := by
   revert e₁ e₂ c; decide
-
-theorem zmod2_any_of_ne {x y : ZMod 2} (h : x ≠ y) (b : ZMod 2) : b = x ∨ b = y := by
-  revert x y b; decide
 
 theorem zmod2_sum_one_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) : e₁ + e₂ = 1 := by
   revert e₁ e₂; decide

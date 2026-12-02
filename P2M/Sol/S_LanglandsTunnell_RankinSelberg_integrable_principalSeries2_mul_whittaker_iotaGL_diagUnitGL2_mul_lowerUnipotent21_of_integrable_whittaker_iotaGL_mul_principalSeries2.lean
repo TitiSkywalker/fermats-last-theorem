@@ -326,9 +326,6 @@ def scaleHomeo : (HeightOneSpectrum.adicCompletion ℚ p)ˣ × F ≃ₜ (HeightO
     refine continuous_fst.prodMk (Continuous.mul ?_ continuous_snd)
     exact Units.continuous_val.comp (continuous_inv.comp continuous_fst)
 
-theorem scaleHomeo_apply (q : (HeightOneSpectrum.adicCompletion ℚ p)ˣ × F) :
-    scaleHomeo p q = (q.1, (q.1 : F) * q.2) := rfl
-
 theorem map_scale (τ : Measure (HeightOneSpectrum.adicCompletion ℚ p)ˣ) [SFinite τ] (ν : Measure F) [ν.IsAddHaarMeasure] :
     Measure.map (scaleHomeo p) (τ.prod ν) =
       (τ.prod ν).withDensity

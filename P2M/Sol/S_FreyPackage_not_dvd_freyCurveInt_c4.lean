@@ -45,16 +45,6 @@ theorem freyCurveInt_map (P : FreyPackage) :
         _        ∣ _         := Int.dvd_mul_left _ _
   · rfl
 
-theorem freyCurve_Δ (P : FreyPackage) :
-    P.freyCurve.Δ = (P.a * P.b * P.c) ^ (2 * P.p) / 2 ^ 8 := by
-  trans (P.a ^ P.p) ^ 2 * (P.b ^ P.p) ^ 2 * (P.c ^ P.p) ^ 2 / 2 ^ 8
-  · field_simp
-    norm_cast
-    simp [← P.hFLT, WeierstrassCurve.Δ, freyCurve, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
-      WeierstrassCurve.b₆, WeierstrassCurve.b₈]
-    ring
-  · simp [← mul_pow, ← pow_mul, mul_comm 2]
-
 def c₄Int (P : FreyPackage) : ℤ :=
   (P.a ^ P.p) ^ 2 + P.a ^ P.p * P.b ^ P.p + (P.b ^ P.p) ^ 2
 
@@ -101,48 +91,6 @@ theorem freyCurveInt_c₄ (P : FreyPackage) : (freyCurveInt P).c₄ = c₄Int P 
     rw [← map_c₄, freyCurveInt_map, ← freyCurve_c₄_eq_intCast]
   rw [eq_intCast] at h
   exact_mod_cast h
-
-theorem freyCurveInt_Δ_mul (P : FreyPackage) :
-    (freyCurveInt P).Δ * 2 ^ 8 = (P.a * P.b * P.c) ^ (2 * P.p) := by
-  have hΔ : (algebraMap ℤ ℚ) (freyCurveInt P).Δ
-      = (P.a * P.b * P.c : ℚ) ^ (2 * P.p) / 2 ^ 8 := by
-    rw [← map_Δ, freyCurveInt_map, freyCurve_Δ]
-  rw [eq_intCast] at hΔ
-  have h : ((((freyCurveInt P).Δ * 2 ^ 8 : ℤ)) : ℚ)
-      = (((P.a * P.b * P.c) ^ (2 * P.p) : ℤ) : ℚ) := by
-    push_cast
-    rw [hΔ]
-    field_simp
-    norm_num
-  exact_mod_cast h
-
-theorem freyCurveInt_Δ_ne_zero (P : FreyPackage) : (freyCurveInt P).Δ ≠ 0 := by
-  intro h
-  have := freyCurveInt_Δ_mul P
-  rw [h, zero_mul] at this
-  exact pow_ne_zero _ P.habc0 this.symm
-
-theorem dvd_abc_of_dvd_freyCurveInt_Δ (P : FreyPackage) {q : ℕ} (hq : q.Prime)
-    (hdvd : (q : ℤ) ∣ (freyCurveInt P).Δ) : (q : ℤ) ∣ P.a * P.b * P.c := by
-  have hqZ : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
-  exact hqZ.dvd_of_dvd_pow (n := 2 * P.p)
-    (freyCurveInt_Δ_mul P ▸ hdvd.mul_right (2 ^ 8))
-
-theorem padicValInt_freyCurveInt_Δ (P : FreyPackage) {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) :
-    padicValInt q (freyCurveInt P).Δ = 2 * P.p * padicValInt q (P.a * P.b * P.c) := by
-  haveI : Fact q.Prime := ⟨hq⟩
-  have hqZ : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
-  have hq28 : ¬ (q : ℤ) ∣ 2 ^ 8 := by
-    intro h
-    have h2 : (q : ℤ) ∣ 2 := hqZ.dvd_of_dvd_pow h
-    have h2' : q ∣ 2 := by exact_mod_cast h2
-    exact hq2 ((Nat.prime_dvd_prime_iff_eq hq Nat.prime_two).mp h2')
-  have hmul : padicValInt q ((freyCurveInt P).Δ * 2 ^ 8) = padicValInt q (freyCurveInt P).Δ := by
-    rw [padicValInt.mul (freyCurveInt_Δ_ne_zero P) (by norm_num),
-      padicValInt.eq_zero_of_not_dvd hq28, add_zero]
-  rw [← hmul, freyCurveInt_Δ_mul]
-  simp only [padicValInt, Int.natAbs_pow]
-  exact padicValNat.pow _ _
 
 end FreyArith
 

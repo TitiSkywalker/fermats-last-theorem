@@ -42,13 +42,6 @@ theorem order_coeffMap_of_injective {R S : Type*} [CommRing R] [CommRing S] (f :
   rw [coeffMap_coeff, HahnSeries.coeff_eq_zero_of_lt_order h, map_zero] at h2
   exact h2 rfl
 
-theorem coeffMap_ne_zero_of_injective {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
-    (hf : Function.Injective f) {y : LaurentSeries R} (hy : y ≠ 0) : coeffMap f y ≠ 0 := by
-  intro h0
-  have h1 : (coeffMap f y).coeff y.order = 0 := by rw [h0, HahnSeries.coeff_zero]
-  rw [coeffMap_coeff, map_eq_zero_iff f hf] at h1
-  exact coeff_order_ne_zero' hy h1
-
 theorem order_smul_of_ne_zero {L : Type*} [Field L] {c : L} (hc : c ≠ 0) (x : LaurentSeries L) :
     (c • x).order = x.order := by
   by_cases hx : x = 0
@@ -72,23 +65,6 @@ theorem order_mul_eq {L : Type*} [Field L] {x y : LaurentSeries L} (hx : x ≠ 0
     (x * y).order = x.order + y.order := HahnSeries.order_mul hx hy
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem Place.ord_algebraMap' (v : Place K F) (c : K) : v.ord (algebraMap K F c) = 0 := by
-  by_cases hc : c = 0
-  · subst hc; simp
-  have hmem : algebraMap K F c ∈ v.toValuationSubring := v.algebraMap_mem' c
-  have hmem' : (algebraMap K F c)⁻¹ ∈ v.toValuationSubring := by
-    rw [← map_inv₀]; exact v.algebraMap_mem' c⁻¹
-  have hu : IsUnit (⟨algebraMap K F c, hmem⟩ : v.toValuationSubring) := by
-    refine isUnit_iff_exists_inv.mpr ⟨⟨(algebraMap K F c)⁻¹, hmem'⟩, ?_⟩
-    apply Subtype.ext
-    show algebraMap K F c * (algebraMap K F c)⁻¹ = 1
-    exact mul_inv_cancel₀ ((map_ne_zero _).mpr hc)
-  exact v.ord_coe_unit hu.unit
-
-theorem Place.ord_smul' (v : Place K F) {c : K} (hc : c ≠ 0) {x : F} (hx : x ≠ 0) :
-    v.ord (c • x) = v.ord x := by
-  rw [Algebra.smul_def, v.ord_mul ((map_ne_zero _).mpr hc) hx, Place.ord_algebraMap', zero_add]
 
 theorem Place.ord_div' (v : Place K F) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) :
     v.ord (x / y) = v.ord x - v.ord y := by

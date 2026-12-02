@@ -67,8 +67,6 @@ section Base
 
 variable (F : Type u) [Field F] (M : ℕ) [NeZero M]
 
-theorem tateBase_eq_map : tateBase F M = (tateLaurent F).map (qExpand F M) := rfl
-
 theorem toricPoint_eq_qExpand (c : F) :
     toricPoint F M c =
       (qExpand F M (toricPoint F 1 c).1, qExpand F M (toricPoint F 1 c).2) := by

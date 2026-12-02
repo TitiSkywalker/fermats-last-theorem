@@ -412,9 +412,6 @@ def s1_Zhat : Subring 𝔸f where
     have : (-a) v = -(a v) := rfl
     rw [this]; exact neg_mem (ha v)
 
-theorem s1_mem_Zhat_iff (a : 𝔸f) : a ∈ s1_Zhat ↔ ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ :=
-  Iff.rfl
-
 theorem s1_valued_algebraMap_apply (q : ℚ) (v : HOS) :
     Valued.v ((algebraMap ℚ 𝔸f q) v) = v.valuation ℚ q := by
   have h : (algebraMap ℚ 𝔸f q) v = ((WithVal.equiv (v.valuation ℚ)).symm q : v.adicCompletion ℚ) := rfl
@@ -429,10 +426,6 @@ theorem s1_valuation_intCast_le_one (v : HOS) (m : ℤ) : v.valuation ℚ (m : �
   have h : v.valuation ℚ (algebraMap (𝓞 ℚ) ℚ (m : 𝓞 ℚ)) ≤ 1 :=
     IsDedekindDomain.HeightOneSpectrum.valuation_le_one (K := ℚ) v (m : 𝓞 ℚ)
   rwa [map_intCast] at h
-
-theorem s1_valuation_natCast_le_one (v : HOS) (n : ℕ) : v.valuation ℚ (n : ℚ) ≤ 1 := by
-  have h := s1_valuation_intCast_le_one v (n : ℤ)
-  rwa [Int.cast_natCast] at h
 
 theorem s1_algebraMap_intCast_mem_Zhat (m : ℤ) : algebraMap ℚ 𝔸f (m : ℚ) ∈ s1_Zhat := fun v =>
   (s1_algebraMap_apply_mem_integers_iff _ v).mpr (s1_valuation_intCast_le_one v m)
@@ -672,11 +665,6 @@ theorem s3_box_mul_one_tmul_mem (Λ : Submodule ℤ K) {t : K ⊗[ℚ] 𝔸f}
     convert neg_mem hx using 1
     exact neg_mul x _
 
-theorem s3_natCast_smul_mem_box (Λ : Submodule ℤ K) {t : K ⊗[ℚ] 𝔸f}
-    (ht : t ∈ Submodule.finiteAdeleBox Λ) (n : ℕ) : (n : ℚ) • t ∈ Submodule.finiteAdeleBox Λ := by
-  rw [Nat.cast_smul_eq_nsmul]
-  exact AddSubgroup.nsmul_mem _ ht n
-
 theorem s3_exists_natCast_smul_mem (Λ : Submodule ℤ K) [Submodule.IsLattice ℚ Λ] (z : K) :
     ∃ n : ℕ, n ≠ 0 ∧ (n : ℚ) • z ∈ Λ := by
   classical
@@ -827,33 +815,6 @@ theorem s3_finiteAdeleBox_ofFiniteIdele
     s1_tmul_mem_finiteAdeleBox hxΦ (one_mem _)
   have := add_mem hx hx2
   rwa [sub_add_cancel] at this
-
-theorem s3_smul_coe_finiteAdeleBox (Λ : Submodule ℤ K) (g : (K ⊗[ℚ] 𝔸f)ˣ) :
-    (g • ((Submodule.finiteAdeleBox Λ : AddSubgroup (K ⊗[ℚ] 𝔸f)) : Set (K ⊗[ℚ] 𝔸f)))
-      = (((Submodule.finiteAdeleBox Λ).map (AddMonoidHom.mulLeft (g : K ⊗[ℚ] 𝔸f)) :
-          AddSubgroup (K ⊗[ℚ] 𝔸f)) : Set (K ⊗[ℚ] 𝔸f)) := by
-  rw [AddSubgroup.coe_map, ← Set.image_smul]
-  rfl
-
-theorem s3_ofFiniteIdele_eq_iff
-    (hDen : ∀ a : 𝔸f, ∃ m : ℕ, m ≠ 0 ∧ algebraMap ℚ 𝔸f (m : ℚ) * a ∈ s1_Zhat)
-    (hSA : ∀ a : 𝔸f, ∃ q : ℚ, a - algebraMap ℚ 𝔸f q ∈ s1_Zhat)
-    (Λ : Submodule ℤ K) [Submodule.IsLattice ℚ Λ] (g g' : (K ⊗[ℚ] 𝔸f)ˣ) :
-    Submodule.ofFiniteIdele Λ g = Submodule.ofFiniteIdele Λ g' ↔
-      g⁻¹ * g' ∈ Submodule.finiteIdeleStabilizer Λ := by
-  rw [Submodule.mem_finiteIdeleStabilizer_iff, mul_smul, s3_smul_coe_finiteAdeleBox,
-    ← s3_finiteAdeleBox_ofFiniteIdele hDen hSA Λ g', inv_smul_eq_iff, s3_smul_coe_finiteAdeleBox,
-    ← s3_finiteAdeleBox_ofFiniteIdele hDen hSA Λ g, SetLike.coe_set_eq]
-  constructor
-  · intro h; rw [h]
-  · intro h
-
-    haveI := s3_isLattice_ofFiniteIdele hDen Λ g
-    haveI := s3_isLattice_ofFiniteIdele hDen Λ g'
-    obtain ⟨n, b, hb⟩ := s1_exists_basis_of_isLattice (Submodule.ofFiniteIdele Λ g)
-    obtain ⟨n', b', hb'⟩ := s1_exists_basis_of_isLattice (Submodule.ofFiniteIdele Λ g')
-    ext z
-    rw [← hb, ← s1_tmul_one_mem_finiteAdeleBox_iff b, hb, ← h, ← hb', s1_tmul_one_mem_finiteAdeleBox_iff b', hb']
 
 end Dictionary
 p2m_reactivate "P2MW.S_Submodule_finiteAdeleBox_ofFiniteIdele.IsDedekindDomain P2MW.S_Submodule_finiteAdeleBox_ofFiniteIdele.IsDedekindDomain.HeightOneSpectrum"

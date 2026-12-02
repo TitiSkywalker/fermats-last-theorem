@@ -464,11 +464,6 @@ scoped instance towerKLΩ : IsScalarTower K (LaurentSeries K) (Ω K p) :=
     simp only [Algebra.smul_def, algebraMap_L_eq, algebraMap_K_eq]
     rw [← HahnSeries.C_mul_eq_smul, map_mul, ι₁_C, mul_assoc]⟩
 
-theorem towerKLΩ' :
-    @IsScalarTower K (LaurentSeries K) (Ω K p) Algebra.toSMul (algL K p).toSMul (algK K p).toSMul :=
-  IsScalarTower.of_algebraMap_eq (R := K) (S := LaurentSeries K) (A := Ω K p) fun r => by
-    rw [algebraMap_K_eq, algebraMap_L_eq, algebraMap_K_laurent, ι₁_C]
-
 theorem algebraicIndependent_Cgen :
     AlgebraicIndependent (LaurentSeries K)
       ![((Cgen K p).u : Ω K p), (Cgen K p).r, (Cgen K p).s, (Cgen K p).t] := by

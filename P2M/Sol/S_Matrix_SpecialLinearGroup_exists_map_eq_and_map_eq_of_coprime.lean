@@ -57,9 +57,6 @@ theorem det_crtMat (h : m.Coprime M) (A : SL(2, ZMod m)) (B : SL(2, ZMod M)) :
 def crtSL (h : m.Coprime M) (A : SL(2, ZMod m)) (B : SL(2, ZMod M)) : SL(2, ZMod (m * M)) :=
   ⟨crtMat h A B, det_crtMat h A B⟩
 
-theorem crtSL_apply (h : m.Coprime M) (A : SL(2, ZMod m)) (B : SL(2, ZMod M)) (i j : Fin 2) :
-    (crtSL h A B) i j = crtMat h A B i j := rfl
-
 theorem π₁_intCast (h : m.Coprime M) (k : ℤ) : π₁ h (k : ZMod (m * M)) = (k : ZMod m) :=
   map_intCast (π₁ h) k
 

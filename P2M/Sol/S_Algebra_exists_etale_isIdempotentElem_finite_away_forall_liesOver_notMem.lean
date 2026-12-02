@@ -177,14 +177,6 @@ theorem finite_quot_transport (ε : T₁ ≃ₐ[A] T₂) (e : T₁)
   Module.Finite.equiv (Ideal.quotientEquivAlg (Ideal.span {compl e}) (Ideal.span {compl (ε e)}) ε
     (map_span_one_sub ε e)).toLinearEquiv
 
-theorem liesOver_comap_ringEquiv (ε : T₁ ≃+* T₂) (hε : ∀ a : A, ε (algebraMap A T₁ a) = algebraMap A T₂ a)
-    (Q : Ideal T₂) (P : Ideal A) [Q.LiesOver P] :
-    (Q.comap ε.toRingHom).LiesOver P := by
-  constructor
-  have hcomp : ε.toRingHom.comp (algebraMap A T₁) = algebraMap A T₂ := RingHom.ext hε
-  rw [Ideal.under_def, Ideal.comap_comap, hcomp, ← Ideal.under_def]
-  exact Ideal.over_def Q P
-
 end Transport
 p2m_reactivate "P2MW.S_Algebra_exists_etale_isIdempotentElem_finite_away_forall_liesOver_notMem.EtaleSplitting"
 

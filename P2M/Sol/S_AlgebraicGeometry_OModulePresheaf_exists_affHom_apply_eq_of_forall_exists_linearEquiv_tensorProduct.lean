@@ -198,16 +198,6 @@ def resV (G' : OModulePresheaf (p ≫ q)) {V W₁ W₂ : V'.Opens} (h₁ : W₁ 
       show G'.res h (rf h₁ a • x) = rf h₂ a • G'.res h x
       rw [G'.res_smul, rf_rf] }
 
-theorem resV_apply (G' : OModulePresheaf (p ≫ q)) {V W₁ W₂ : V'.Opens} (h₁ : W₁ ≤ V) (h₂ : W₂ ≤ V) (h : W₂ ≤ W₁)
-    (x : G'.obj W₁) :
-    letI := G'.moduleRestrict h₁; letI := G'.moduleRestrict h₂
-    resV G' h₁ h₂ h x = G'.res h x := rfl
-
-theorem basicOpen_mul_le_left (V : V'.affineOpens) (g₁ g₂ : Γ(V', V.1)) :
-    V'.basicOpen (g₁ * g₂) ≤ V'.basicOpen g₁ := by rw [Scheme.basicOpen_mul]; exact inf_le_left
-theorem basicOpen_mul_le_right (V : V'.affineOpens) (g₁ g₂ : Γ(V', V.1)) :
-    V'.basicOpen (g₁ * g₂) ≤ V'.basicOpen g₂ := by rw [Scheme.basicOpen_mul]; exact inf_le_right
-
 theorem isLocalizedModule_resV (G' : OModulePresheaf (p ≫ q)) (hq' : G'.IsQuasicoherent) (V : V'.affineOpens)
     (g₁ g₂ : Γ(V', V.1)) :
     letI := G'.moduleRestrict (V'.basicOpen_le g₁)
@@ -528,12 +518,6 @@ theorem app_eta (U : P.affineOpens) (V : V'.affineOpens) (h : V.1 ≤ p ⁻¹ᵁ
     app G₁ G₂ G'₁ η₁ hη₁V hη₁U hβ₁ G'₂ hq'₂ η₂ hη₂V hη₂U hβ₂ ψ V (η₁ U V h x) = η₂ U V h (ψ.app U x) := by
   have := app_spec G₁ G₂ G'₁ η₁ hη₁V hη₁U hβ₁ G'₂ hq'₂ η₂ hη₂V hη₂U hβ₂ ψ V U V le_rfl h (η₁ U V h x)
   rw [G'₂.res_refl_apply, G'₁.res_refl_apply, θ_eta] at this
-  exact this
-
-theorem app_eq_θ (U : P.affineOpens) (V : V'.affineOpens) (h : V.1 ≤ p ⁻¹ᵁ U.1) (z : G'₁.obj V.1) :
-    app G₁ G₂ G'₁ η₁ hη₁V hη₁U hβ₁ G'₂ hq'₂ η₂ hη₂V hη₂U hβ₂ ψ V z = θ G₁ G₂ G'₁ η₁ hβ₁ G'₂ η₂ hβ₂ ψ U V h z := by
-  have := app_spec G₁ G₂ G'₁ η₁ hη₁V hη₁U hβ₁ G'₂ hq'₂ η₂ hη₂V hη₂U hβ₂ ψ V U V le_rfl h z
-  rw [G'₂.res_refl_apply, G'₁.res_refl_apply] at this
   exact this
 
 include hq'₁ in

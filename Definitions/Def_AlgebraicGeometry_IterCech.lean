@@ -21,9 +21,6 @@ def restr (W : Z.Opens) : Z.OrderedOpenFamily where
   ι := 𝔅.ι
   U j := 𝔅.U j ⊓ W
 
-theorem restr_ι (W : Z.Opens) : (𝔅.restr W).ι = 𝔅.ι := rfl
-theorem restr_U (W : Z.Opens) (j : 𝔅.ι) : (𝔅.restr W).U j = 𝔅.U j ⊓ W := rfl
-
 theorem restr_inter_mono {W W' : Z.Opens} (h : W ≤ W') {q : ℕ} (t : 𝔅.Idx q) :
     (𝔅.restr W).inter (show (𝔅.restr W).Idx q from t) ≤ (𝔅.restr W').inter (show (𝔅.restr W').Idx q from t) :=
   le_iInf fun j => (iInf_le _ j).trans (inf_le_inf_left _ h)
@@ -75,10 +72,6 @@ theorem resTot_apply {W W' : Z.Opens} (h : W ≤ W') (m : ℕ)
     (c : DoubleComplex.Tot (F.biCech 𝔄 (𝔅.restr W')) m) (pq : DoubleComplex.Diag m)
     (st : 𝔄.Idx pq.1.1 × (𝔅.restr W).Idx pq.1.2) :
     resTot F 𝔄 𝔅 h m c pq st = F.res (inf_le_inf_left _ (𝔅.restr_inter_mono h st.2)) (c pq st) := rfl
-
-theorem resTot_refl (W : Z.Opens) (m : ℕ) : resTot F 𝔄 𝔅 (le_refl W) m = LinearMap.id := by
-  refine LinearMap.ext fun c => funext fun pq => funext fun st => ?_
-  rw [resTot_apply]; exact F.res_refl_apply _ _
 
 theorem resTot_comp {W W' W'' : Z.Opens} (h : W ≤ W') (h' : W' ≤ W'') (m : ℕ) :
     resTot F 𝔄 𝔅 h m ∘ₗ resTot F 𝔄 𝔅 h' m = resTot F 𝔄 𝔅 (h.trans h') m := by
@@ -337,11 +330,8 @@ end IterCech
           haveI := (𝔅.restr (ℭ.inter K)).isEmpty_idx_of_card_le (p := pq.1.2) h2; infer_instance
       exact Subsingleton.elim _ _
 
-theorem iterCech_C (r m : ℕ) : (F.iterCech 𝔄 𝔅 ℭ).C r m = IterCech.C F 𝔄 𝔅 ℭ r m := rfl
 theorem iterCech_dH (r m : ℕ) : (F.iterCech 𝔄 𝔅 ℭ).dH r m = IterCech.dH F 𝔄 𝔅 ℭ r m := rfl
 theorem iterCech_dV (r m : ℕ) : (F.iterCech 𝔄 𝔅 ℭ).dV r m = IterCech.dV F 𝔄 𝔅 ℭ r m := rfl
-theorem iterCech_N : (F.iterCech 𝔄 𝔅 ℭ).N = Fintype.card 𝔄.ι + Fintype.card 𝔅.ι + Fintype.card ℭ.ι := rfl
-
 end OModulePresheaf
 
 end AlgebraicGeometry

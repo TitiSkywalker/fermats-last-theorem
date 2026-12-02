@@ -153,17 +153,10 @@ theorem ext_ringOf {W : Scheme.{0}} {B : CommRingCat.{0}} {g₁ g₂ : W ⟶ Spe
   apply ext_of_isAffine
   simpa [ringOf, Iso.cancel_iso_inv_left] using h
 
-theorem toSpec_ringOf {W : Scheme.{0}} {B : CommRingCat.{0}} (g : W ⟶ Spec B) : toSpec (ringOf g) = g :=
-  ext_ringOf (ringOf_toSpec _)
-
 theorem ringOf_comp_specMap {W : Scheme.{0}} {B B' : CommRingCat.{0}} (g : W ⟶ Spec B) (u : B' ⟶ B) :
     ringOf (g ≫ Spec.map u) = u ≫ ringOf g := by
   simp only [ringOf, Scheme.Hom.comp_appTop]
   rw [← Category.assoc, ← Scheme.ΓSpecIso_inv_naturality, Category.assoc]
-
-theorem ringOf_precomp {W W' : Scheme.{0}} {B : CommRingCat.{0}} (m : W' ⟶ W) (g : W ⟶ Spec B) :
-    ringOf (m ≫ g) = ringOf g ≫ m.appTop := by
-  simp only [ringOf, Scheme.Hom.comp_appTop, Category.assoc]
 
 end RingOf
 p2m_reactivate "P2MW.S_AlgebraicGeometry_exists_intermediateField_finiteDimensional_comp_pullback_map_eq_of_isAlgebraic.FinSubfield"
@@ -176,11 +169,6 @@ noncomputable def bot' : FinIF k K := ⟨⊥, inferInstance⟩
 
 noncomputable def conePhi (s : Cone (D k K X fX)) (L : FinIF k K) : L.1 →+* Γ(s.pt, ⊤) :=
   (ringOf (s.π.app (op L) ≫ pullback.snd fX (gF k K L))).hom
-
-theorem ringOf_π_snd (s : Cone (D k K X fX)) (L : FinIF k K) :
-    ringOf (s.π.app (op L) ≫ pullback.snd fX (gF k K L)) = CommRingCat.ofHom (conePhi s L) := rfl
-
-theorem D_obj (i : (FinIF k K)ᵒᵖ) : (D k K X fX).obj i = pullback fX (gF k K i.unop) := rfl
 
 theorem D_map_fst {i j : (FinIF k K)ᵒᵖ} (f : i ⟶ j) :
     (D k K X fX).map f ≫ pullback.fst fX (gF k K j.unop) = pullback.fst fX (gF k K i.unop) :=

@@ -502,27 +502,6 @@ theorem range_eq_and_range_eq
       show a₁ (sp₁ s) = a₀ s from by rw [← h₁]; rfl, show a₂ (sp₂ s) = a₀ s from by rw [← h₂]; rfl]
   · exact h
 
-theorem mem_nonunits_iff_and
-    (ha₁ : Function.Injective a₁) (ha₂ : Function.Injective a₂)
-    (h₁ : a₁.comp sp₁ = a₀) (h₂ : a₂.comp sp₂ = a₀)
-    (hV₁ : Set.range a₁ = (R₁.comap φ : Set L) ∨ Set.range a₁ = (R₂.comap φ : Set L))
-    (hV₂ : Set.range a₂ = (R₁.comap φ : Set L) ∨ Set.range a₂ = (R₂.comap φ : Set L))
-    (hdist : Ideal.comap sp₁ (IsLocalRing.maximalIdeal T₁) ≠ Ideal.comap sp₂ (IsLocalRing.maximalIdeal T₂))
-    (tF : S) (htF₁ : sp₁ tF ∈ IsLocalRing.maximalIdeal T₁)
-    (htFR₁ : φ (a₀ tF) ∈ R₁.nonunits) (htFR₂ : φ (a₀ tF) ∉ R₂.nonunits) (s : S) :
-    (φ (a₀ s) ∈ R₁ ∧ (φ (a₀ s) ∈ R₁.nonunits ↔ sp₁ s ∈ IsLocalRing.maximalIdeal T₁)) ∧
-    (φ (a₀ s) ∈ R₂ ∧ (φ (a₀ s) ∈ R₂.nonunits ↔ sp₂ s ∈ IsLocalRing.maximalIdeal T₂)) := by
-  obtain ⟨e₁, e₂⟩ := range_eq_and_range_eq φ R₁ R₂ a₀ sp₁ sp₂ a₁ a₂ ha₁ ha₂ h₁ h₂ hV₁ hV₂ hdist tF htF₁ htFR₁ htFR₂
-  have hs₁ : a₀ s = a₁ (sp₁ s) := by rw [← h₁]; rfl
-  have hs₂ : a₀ s = a₂ (sp₂ s) := by rw [← h₂]; rfl
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩
-  · have : a₁ (sp₁ s) ∈ (R₁.comap φ : Set L) := e₁ ▸ Set.mem_range_self _
-    rw [hs₁]; exact this
-  · rw [hs₁, (mem_maximalIdeal_iff_mem_nonunits a₁ ha₁ (R₁.comap φ) e₁ (sp₁ s)), mem_nonunits_comap_iff]
-  · have : a₂ (sp₂ s) ∈ (R₂.comap φ : Set L) := e₂ ▸ Set.mem_range_self _
-    rw [hs₂]; exact this
-  · rw [hs₂, (mem_maximalIdeal_iff_mem_nonunits a₂ ha₂ (R₂.comap φ) e₂ (sp₂ s)), mem_nonunits_comap_iff]
-
 end Main
 
 section Residue
@@ -538,21 +517,6 @@ def toVal (hrange : Set.range a = (R₁.comap φ : Set L)) : T →+* R₁ :=
 
 @[scoped simp] theorem coe_toVal (hrange : Set.range a = (R₁.comap φ : Set L)) (u : T) :
     ((toVal φ R₁ a hrange u : R₁) : M) = φ (a u) := rfl
-
-include hρ in
-
-theorem exists_residueField_hom (ha : Function.Injective a) (hrange : Set.range a = (R₁.comap φ : Set L)) :
-    ∃ ψ : IsLocalRing.ResidueField T →+* C, Function.Injective ψ ∧
-      ∀ u : T, ψ (IsLocalRing.residue T u) = ρ (toVal φ R₁ a hrange u) := by
-  have hker : ∀ u : T, u ∈ IsLocalRing.maximalIdeal T ↔ ρ (toVal φ R₁ a hrange u) = 0 := by
-    intro u
-    rw [hρ, coe_toVal, ← mem_nonunits_comap_iff, mem_maximalIdeal_iff_mem_nonunits a ha (R₁.comap φ) hrange u]
-  refine ⟨Ideal.Quotient.lift (IsLocalRing.maximalIdeal T) (ρ.comp (toVal φ R₁ a hrange))
-    (fun u hu => (hker u).mp hu), ?_, fun u => rfl⟩
-  rw [injective_iff_map_eq_zero]
-  intro z hz
-  obtain ⟨u, rfl⟩ := Ideal.Quotient.mk_surjective z
-  exact Ideal.Quotient.eq_zero_iff_mem.mpr ((hker u).mpr hz)
 
 end Residue
 
@@ -1144,24 +1108,6 @@ theorem hval_hloc
   · rw [← mem_nonunits_comap_iff]
     exact (mem_maximalIdeal_iff_mem_nonunits _ (IsFractionRing.injective _ _) _ e₂ u).mp hu
 
-theorem residue_eq_zero_of_mem_nonunits {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type} [Field k] [CharP k p] {red : A →+* k}
-    {data : ModularPolynomialData p} {hKr : KroneckerCongruence p data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 p} {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 p}
-    {P : PlaceSpecialization A p 1 data hKr k red hα hβ} (R : ProlongationTuple P)
-    (f : ↥(modularFunctionFieldBar (1 * p))) :
-    (∀ (h : f ∈ R.R₁.integers), f ∈ R.R₁.integers.nonunits → R.residue₁ ⟨f, h⟩ = 0) ∧
-    (∀ (h : f ∈ R.R₂.integers), f ∈ R.R₂.integers.nonunits → R.residue₂ ⟨f, h⟩ = 0) := by
-  constructor
-  · intro h hn
-    rw [residue₁_apply, map_eq_zero_iff _ R.ι.injective, ← RingHom.mem_ker, RegularProlongation.ker_residue,
-      ← ValuationSubring.coe_mem_nonunits_iff]
-    exact hn
-  · intro h hn
-    rw [residue₂_apply, map_eq_zero_iff _ R.ι.injective, ← RingHom.mem_ker, RegularProlongation.ker_residue,
-      ← ValuationSubring.coe_mem_nonunits_iff]
-    exact hn
-
 set_option maxHeartbeats 12800000 in
 open Classical in
 
@@ -1240,164 +1186,6 @@ theorem attain
     show ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalkSpecializes hsp₂ ≫ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalkSpecializes _).hom tF = ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalkSpecializes _).hom tF
     rw [TopCat.Presheaf.stalkSpecializes_comp]
   rw [map_add, map_pow, map_add, map_pow, hc, htF, hu₂, hJ, sub_add_cancel]
-
-set_option maxHeartbeats 6400000 in
-open Classical in
-
-theorem nodeResidue_of_eq_jFun_sub
-    (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (𝔛 : DRModelPackage p)
-
-    (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
-    (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
-    (ιK : K →+* AlgebraicClosure ℚ)
-
-    [hint : IsIntegral (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))))]
-    (x : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (φ : ↥((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField) →+*
-      ↥(modularFunctionFieldBar (1 * p)))
-
-    (hφO : ∀ a : O,
-      φ (algebraMap ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x) _
-        (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ ⊤ x trivial).hom
-          (((pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).appTop).hom
-            ((Scheme.ΓSpecIso (CommRingCat.of O)).inv a)))) =
-        algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (ιK (algebraMap O K a)))
-
-    [hne : Nonempty (Scheme.Opens.toScheme ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)))]
-    (hφj : ∀ a : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)),
-      ((φ ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).germToFunctionField
-          ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-            ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤))
-          (((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).app
-              ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)).hom
-            (((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)).appIso ⊤).inv
-              ((Scheme.ΓSpecIso (CommRingCat.of
-                ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))).inv a)))) :
-            ↥(modularFunctionFieldBar (1 * p))) : LaurentSeries (AlgebraicClosure ℚ)) =
-        coeffEmb (AlgebraicClosure ℚ) ((a : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ))
-
-    {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type} [Field k] [CharP k p] [PerfectField k] {red : A →+* k}
-    {data : ModularPolynomialData p} {hKr : KroneckerCongruence p data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 p} {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 p}
-    (P : PlaceSpecialization A p 1 data hKr k red hα hβ) (R : ProlongationTuple P)
-    (hιA : ∀ a : O, ιK (algebraMap O K a) ∈ A)
-
-    [IsAlgClosed k] (toκ : O →+* k) (htoκ : ∀ a : O, toκ a = red ⟨ιK (algebraMap O K a), hιA a⟩)
-
-    (w : Place k (modularFunctionFieldC k 1)) (hw : w ∈ ssPlaces p 1 k)
-    (hxj : ∃ ĵ : O, red ⟨ιK (algebraMap O K ĵ), hιA ĵ⟩ = w.evalAt (jGeomGen k 1) ∧
-      ∃ t ∈ IsLocalRing.maximalIdeal ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x),
-        φ (algebraMap _ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField t) =
-          ModularCurve.PlaceSpecialization.ProlongationTuple.jFun 1 p -
-            algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (ιK (algebraMap O K ĵ)))
-
-    (n : ↥(pullback (𝔛.compInf k) (𝔛.compZero k)))
-    (hy₁ : IsClosed ({(pullback.snd (𝔛.compInf k) (𝔛.compZero k)).base n} : Set ↥(𝔛.ratModel k).C))
-    (hy₂ : IsClosed ({(pullback.fst (𝔛.compInf k) (𝔛.compZero k)).base n} : Set ↥(𝔛.ratModel k).C))
-    (hx₁ : x = (𝔛.compZero k ≫ DRModel.baseChangeMap toκ).base ((pullback.snd (𝔛.compInf k) (𝔛.compZero k)).base n))
-    (hx₂ : x = (𝔛.compInf k ≫ DRModel.baseChangeMap toκ).base ((pullback.fst (𝔛.compInf k) (𝔛.compZero k)).base n))
-    (hsp₁ : (𝔛.compZero k ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel k).C) ⤳ x)
-    (hsp₂ : (𝔛.compInf k ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel k).C) ⤳ x)
-
-    (tF : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x)
-    (htF : φ (algebraMap _ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField tF) =
-      ModularCurve.PlaceSpecialization.ProlongationTuple.jQFun 1 p - ModularCurve.PlaceSpecialization.ProlongationTuple.jFun 1 p ^ p)
-    (hor : ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalkSpecializes hsp₁).hom tF ∈ IsLocalRing.maximalIdeal _)
-
-    (hconv : ∀ s : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x, φ (algebraMap _ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField s) ∈ R.nodeIntegers w)
-    (ĵ : O) (t : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x)
-    (hφt : φ (algebraMap _ ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField) t) =
-      jFun 1 p - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (ιK (algebraMap O K ĵ))) :
-    R.nodeResidue₁ w ⟨_, hconv t⟩ = jGeomGen k 1 - algebraMap k _ (red ⟨ιK (algebraMap O K ĵ), hιA ĵ⟩) ∧
-    R.nodeResidue₂ w ⟨_, hconv t⟩ = jGeomGen k 1 ^ p - algebraMap k _ (red ⟨ιK (algebraMap O K ĵ), hιA ĵ⟩) := by
-  have hp1 : ¬ p ∣ 1 := fun h => (Fact.out : p.Prime).ne_one (Nat.dvd_one.mp h)
-  obtain ⟨h₁, h₂, -, -, e₁, e₂, -, -⟩ := R.residue_jFun_sub_jQFun_sub hp1 ⟨ιK (algebraMap O K ĵ), hιA ĵ⟩
-  constructor
-  · show R.residue₁ ⟨_, (hconv t).1⟩ = _
-    rw [← e₁]; congr 1; exact Subtype.ext hφt
-  · show R.residue₂ ⟨_, (hconv t).2.1⟩ = _
-    rw [← e₂]; congr 1; exact Subtype.ext hφt
-
-open Classical in
-
-theorem phi_germ_const
-    (p : ℕ) [Fact p.Prime] (hp : 5 ≤ p) (𝔛 : DRModelPackage p)
-
-    (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
-    (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
-    (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
-    (ιK : K →+* AlgebraicClosure ℚ)
-
-    [hint : IsIntegral (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))))]
-    (x : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))))
-    (φ : ↥((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField) →+*
-      ↥(modularFunctionFieldBar (1 * p)))
-
-    (hφO : ∀ a : O,
-      φ (algebraMap ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x) _
-        (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ ⊤ x trivial).hom
-          (((pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).appTop).hom
-            ((Scheme.ΓSpecIso (CommRingCat.of O)).inv a)))) =
-        algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (ιK (algebraMap O K a)))
-
-    [hne : Nonempty (Scheme.Opens.toScheme ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-      ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)))]
-    (hφj : ∀ a : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)),
-      ((φ ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).germToFunctionField
-          ((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))) ⁻¹ᵁ
-            ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤))
-          (((pullback.fst (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).app
-              ((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)) ''ᵁ ⊤)).hom
-            (((TwoChartIntegralModel.ιFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)).appIso ⊤).inv
-              ((Scheme.ΓSpecIso (CommRingCat.of
-                ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull p) (IgusaScheme.jFull p)))).inv a)))) :
-            ↥(modularFunctionFieldBar (1 * p))) : LaurentSeries (AlgebraicClosure ℚ)) =
-        coeffEmb (AlgebraicClosure ℚ) ((a : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ))
-
-    {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type} [Field k] [CharP k p] [PerfectField k] {red : A →+* k}
-    {data : ModularPolynomialData p} {hKr : KroneckerCongruence p data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 p} {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 p}
-    (P : PlaceSpecialization A p 1 data hKr k red hα hβ) (R : ProlongationTuple P)
-    (hιA : ∀ a : O, ιK (algebraMap O K a) ∈ A)
-
-    [IsAlgClosed k] (toκ : O →+* k) (htoκ : ∀ a : O, toκ a = red ⟨ιK (algebraMap O K a), hιA a⟩)
-
-    (w : Place k (modularFunctionFieldC k 1)) (hw : w ∈ ssPlaces p 1 k)
-    (hxj : ∃ ĵ : O, red ⟨ιK (algebraMap O K ĵ), hιA ĵ⟩ = w.evalAt (jGeomGen k 1) ∧
-      ∃ t ∈ IsLocalRing.maximalIdeal ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x),
-        φ (algebraMap _ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField t) =
-          ModularCurve.PlaceSpecialization.ProlongationTuple.jFun 1 p -
-            algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (ιK (algebraMap O K ĵ)))
-
-    (n : ↥(pullback (𝔛.compInf k) (𝔛.compZero k)))
-    (hy₁ : IsClosed ({(pullback.snd (𝔛.compInf k) (𝔛.compZero k)).base n} : Set ↥(𝔛.ratModel k).C))
-    (hy₂ : IsClosed ({(pullback.fst (𝔛.compInf k) (𝔛.compZero k)).base n} : Set ↥(𝔛.ratModel k).C))
-    (hx₁ : x = (𝔛.compZero k ≫ DRModel.baseChangeMap toκ).base ((pullback.snd (𝔛.compInf k) (𝔛.compZero k)).base n))
-    (hx₂ : x = (𝔛.compInf k ≫ DRModel.baseChangeMap toκ).base ((pullback.fst (𝔛.compInf k) (𝔛.compZero k)).base n))
-    (hsp₁ : (𝔛.compZero k ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel k).C) ⤳ x)
-    (hsp₂ : (𝔛.compInf k ≫ DRModel.baseChangeMap toκ).base (genericPoint ↥(𝔛.ratModel k).C) ⤳ x)
-
-    (tF : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x)
-    (htF : φ (algebraMap _ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField tF) =
-      ModularCurve.PlaceSpecialization.ProlongationTuple.jQFun 1 p - ModularCurve.PlaceSpecialization.ProlongationTuple.jFun 1 p ^ p)
-    (hor : ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalkSpecializes hsp₁).hom tF ∈ IsLocalRing.maximalIdeal _)
-
-    (hconv : ∀ s : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk x, φ (algebraMap _ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).functionField s) ∈ R.nodeIntegers w)
-    (ξ : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))))) (a : O) :
-    φ (algebraMap ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalk ξ) _
-        (((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ ⊤ ξ trivial).hom
-          (((pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).appTop).hom
-            ((Scheme.ΓSpecIso (CommRingCat.of O)).inv a)))) =
-      algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) (ιK (algebraMap O K a)) := by
-  rw [← hφO a]
-  congr 1
-  show ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ ⊤ ξ trivial ≫ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalkSpecializes _).hom _ =
-    ((pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.germ ⊤ x trivial ≫ (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))).presheaf.stalkSpecializes _).hom _
-  rw [TopCat.Presheaf.germ_stalkSpecializes, TopCat.Presheaf.germ_stalkSpecializes]
 
 end ResMatchDock
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackage_phi_algebraMap_stalk_mem_integers_and_exists_eq_jFun_of_specializes_of_mem_maximalIdeal_swap.ResMatchCore"

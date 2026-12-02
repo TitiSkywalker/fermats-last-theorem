@@ -351,8 +351,6 @@ abbrev ΩQ : Type := @KaehlerDifferential ℚ (FF Γ) _ _ (instQ Γ)
 
 abbrev DQ : FF Γ → ΩQ Γ := fun x => @KaehlerDifferential.D ℚ (FF Γ) _ _ (instQ Γ) x
 
-theorem DQ_apply (x : FF Γ) : DQ Γ x = @KaehlerDifferential.D ℚ (FF Γ) _ _ (instQ Γ) x := rfl
-
 end Pinned
 
 section RankOne
@@ -413,10 +411,6 @@ variable {R : Type u} [CommRing R] {F : Type u} [Field F] [Algebra R F]
   (A : Subalgebra R F) (𝔭 : Ideal ↥A) [h𝔭 : 𝔭.IsPrime]
 
 def IsFracAt (x : F) : Prop := ∃ a s : ↥A, s ∉ 𝔭 ∧ x = (a : F) * ((s : F))⁻¹
-
-omit h𝔭 in
-theorem isFracAt_coe (a : ↥A) (h1 : (1 : ↥A) ∉ 𝔭) : IsFracAt A 𝔭 (a : F) :=
-  ⟨a, 1, h1, by simp⟩
 
 theorem transport_frame (M : Submonoid ↥A) (hM : M ≤ 𝔭.primeCompl)
     (C : Type u) [CommRing C] [Algebra ↥A C] [Algebra R C] [IsScalarTower R ↥A C] [IsLocalization M C]

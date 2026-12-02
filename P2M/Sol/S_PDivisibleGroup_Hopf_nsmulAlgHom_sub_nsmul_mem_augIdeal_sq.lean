@@ -97,12 +97,6 @@ theorem nsmulAlgHom_sub_nsmul_mem_sq (n : ℕ) {x : A} (hx : x ∈ augIdeal R A)
       exact Ideal.zero_mem _
     · exact Ideal.mul_mem_left _ _ (P_pow_apply_mem_sq (by omega) x)
 
-theorem toCotangent_nsmulAlgHom (n : ℕ) (x : augIdeal R A) :
-    (augIdeal R A).toCotangent ⟨nsmulAlgHom R A n x, nsmulAlgHom_mem_augIdeal R A x.2 n⟩ =
-      n • (augIdeal R A).toCotangent x := by
-  rw [← map_nsmul, Ideal.toCotangent_eq]
-  exact nsmulAlgHom_sub_nsmul_mem_sq n x.2
-
 end NSMul
 
 end PDivTower

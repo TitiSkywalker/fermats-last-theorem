@@ -167,9 +167,6 @@ def unitsAway : Subgroup (Gad K) where
     rw [cpt_inv]
     exact inv_mem_integralUnitsSet _ (hg v hv)
 
-theorem mem_unitsAway_iff (g : Gad K) : g ∈ unitsAway S ↔ ∀ v ∉ S, cpt v g ∈ localIntegralSet K v :=
-  Iff.rfl
-
 theorem continuous_cpt (v : HeightOneSpectrum (𝓞 K)) : Continuous (cpt (K := K) v) :=
   (continuous_finComponent (𝓞 K) K v).comp (continuous_glFin (𝓞 K) K)
 
@@ -399,16 +396,6 @@ theorem toLoc_fromLoc (x : LocProd (K := K) S) : toLoc S (fromLoc S x) = x := by
   refine Prod.ext ?_ (funext fun v => ?_)
   · rw [toLoc_apply_fst, glArch_fromLoc]
   · rw [toLoc_apply_snd, cpt_fromLoc_of_mem S x v.2]
-
-theorem gad_ext {g h : Gad K} (h₁ : glArch (𝓞 K) K g = glArch (𝓞 K) K h) (h₂ : ∀ w, cpt w g = cpt w h) :
-    g = h := by
-  have e₁ : (glArch (𝓞 K) K g).val = (glArch (𝓞 K) K h).val := by rw [h₁]
-  have e₂ : ∀ w, (cpt w g).val = (cpt w h).val := fun w => by rw [h₂ w]
-  refine Matrix.GeneralLinearGroup.ext fun i j => Prod.ext ?_ ?_
-  · exact congrFun (congrFun e₁ i) j
-  · refine RestrictedProduct.ext (fun w : HeightOneSpectrum (𝓞 K) => w.adicCompletion K)
-      (fun w : HeightOneSpectrum (𝓞 K) => (w.adicCompletionIntegers K : Set (w.adicCompletion K))) fun w => ?_
-    exact congrFun (congrFun (e₂ w) i) j
 
 theorem continuous_sEmbedFin : Continuous (sEmbedFin (K := K) S) := by
   have hval : Continuous fun t : SProd (K := K) S => (sEmbedFin S t).val := by

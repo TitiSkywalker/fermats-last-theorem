@@ -167,19 +167,6 @@ theorem assoc_of_univ (huniv : mulL q m hm = mulR q m hm)
     _ = pullback.lift x.1 (pullback.lift y.1 z.1 (y.2.trans z.2.symm) ≫ m) _ ≫ m :=
         (congrArg (· ≫ m) hfactR).symm
 
-theorem comm_of_univ
-    (huniv : pullback.lift (pullback.snd q q) (pullback.fst q q) pullback.condition.symm ≫ m = m)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t q) :
-    (addPt q m hm x y).1 = (addPt q m hm y x).1 := by
-  have hfact : pullback.lift x.1 y.1 (x.2.trans y.2.symm)
-      = pullback.lift y.1 x.1 (y.2.trans x.2.symm)
-          ≫ pullback.lift (pullback.snd q q) (pullback.fst q q) pullback.condition.symm := by
-    refine pullback.hom_ext ?_ ?_
-    · simp only [Category.assoc, pullback.lift_fst, pullback.lift_snd]
-    · simp only [Category.assoc, pullback.lift_snd, pullback.lift_fst]
-  show pullback.lift _ _ _ ≫ m = pullback.lift _ _ _ ≫ m
-  rw [hfact, Category.assoc, huniv]
-
 end Yoneda
 
 end WeierstrassProjModel.Density

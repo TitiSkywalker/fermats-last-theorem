@@ -46,8 +46,6 @@ def fstMonoidHom : A[ε] →* A where
 
 def fstUnits : (A[ε])ˣ →* Aˣ := Units.map (fstMonoidHom : A[ε] →* A)
 
-lemma val_fstUnits (w : (A[ε])ˣ) : (fstUnits w : A) = (w : A[ε]).fst := rfl
-
 variable {G : Type u} [Group G]
 
 lemma fstUnits_apply_of_isDualLift {ρ₀ : G →* Aˣ} {ρ : G →* (A[ε])ˣ} (hρ : IsDualLift ρ₀ ρ)

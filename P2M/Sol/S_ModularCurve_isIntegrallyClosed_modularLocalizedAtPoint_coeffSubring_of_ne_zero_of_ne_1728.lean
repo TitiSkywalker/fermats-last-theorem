@@ -63,9 +63,6 @@ theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A
 def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
   (evHom q A red a K).comp MvPolynomial.C
 
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
-
 end Defs
 
 section RedLemmas
@@ -167,78 +164,6 @@ end RedLemmas
 section Frac
 variable (q : ℕ) [Fact q.Prime] (A : ValuationSubring Qb) {k : Type*} [Field k] (red : A →+* k) (a : k)
   (K : IntermediateField ℚ Qb)
-
-def fracField (S : Subring LQ) : Subfield LQ where
-  carrier := {x | ∃ y z : LQ, y ∈ S ∧ z ∈ S ∧ z ≠ 0 ∧ x * z = y}
-  zero_mem' := ⟨0, 1, zero_mem S, one_mem S, one_ne_zero, by ring⟩
-  one_mem' := ⟨1, 1, one_mem S, one_mem S, one_ne_zero, by ring⟩
-  add_mem' := by
-    rintro x x' ⟨y, z, hy, hz, hz0, hxz⟩ ⟨y', z', hy', hz', hz0', hxz'⟩
-    refine ⟨y * z' + y' * z, z * z', add_mem (mul_mem hy hz') (mul_mem hy' hz), mul_mem hz hz',
-      mul_ne_zero hz0 hz0', ?_⟩
-    calc (x + x') * (z * z') = x * z * z' + x' * z' * z := by ring
-      _ = y * z' + y' * z := by rw [hxz, hxz']
-  neg_mem' := by
-    rintro x ⟨y, z, hy, hz, hz0, hxz⟩
-    exact ⟨-y, z, neg_mem hy, hz, hz0, by rw [neg_mul, hxz]⟩
-  mul_mem' := by
-    rintro x x' ⟨y, z, hy, hz, hz0, hxz⟩ ⟨y', z', hy', hz', hz0', hxz'⟩
-    refine ⟨y * y', z * z', mul_mem hy hy', mul_mem hz hz', mul_ne_zero hz0 hz0', ?_⟩
-    calc x * x' * (z * z') = (x * z) * (x' * z') := by ring
-      _ = y * y' := by rw [hxz, hxz']
-  inv_mem' := by
-    rintro x ⟨y, z, hy, hz, hz0, hxz⟩
-    by_cases hx : x = 0
-    · exact ⟨0, 1, zero_mem S, one_mem S, one_ne_zero, by rw [hx, inv_zero, zero_mul]⟩
-    · refine ⟨z, y, hz, hy, ?_, ?_⟩
-      · rw [← hxz]; exact mul_ne_zero hx hz0
-      · rw [← hxz, ← mul_assoc, inv_mul_cancel₀ hx, one_mul]
-
-omit [Fact q.Prime] in
-theorem mem_fracField_iff (S : Subring LQ) (x : LQ) :
-    x ∈ fracField S ↔ ∃ y z : LQ, y ∈ S ∧ z ∈ S ∧ z ≠ 0 ∧ x * z = y := Iff.rfl
-
-theorem stepH_fieldOver_le : fieldOver (1 * q) K ≤ fracField (R₀ q A red a K) := by
-  unfold fieldOver
-  rw [Subfield.closure_le]
-  rintro x (⟨c, rfl⟩ | rfl | rfl)
-  ·
-    rcases A.mem_or_inv_mem (c : Qb) with hc | hc
-    · refine ⟨_, 1, (ev q A red a K (MvPolynomial.C ⟨(c : Qb), hc, c.2⟩)).2, one_mem _, one_ne_zero, ?_⟩
-      rw [mul_one]; simp [modularEval]; rfl
-    · by_cases hc0 : (c : Qb) = 0
-      · refine ⟨0, 1, zero_mem _, one_mem _, one_ne_zero, ?_⟩
-        show algebraMap Qb LQ (c : Qb) * 1 = 0
-        rw [mul_one, hc0, map_zero]
-      · refine ⟨1, _, one_mem _, (ev q A red a K (MvPolynomial.C ⟨(c : Qb)⁻¹, hc, K.inv_mem c.2⟩)).2, ?_, ?_⟩
-        · simp [modularEval, CharPReduction.constSeries, hc0]
-        · show algebraMap Qb LQ (c : Qb) * modularEval (1 * q) (coeffSubring A K) (MvPolynomial.C _) = 1
-          rw [modularEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
-          show algebraMap Qb LQ (c : Qb) * algebraMap Qb LQ (c : Qb)⁻¹ = 1
-          rw [← map_mul, mul_inv_cancel₀ hc0, map_one]
-  · exact ⟨_, 1, (ev q A red a K (MvPolynomial.X 0)).2, one_mem _, one_ne_zero, by rw [mul_one]; simp [modularEval]⟩
-  · exact ⟨_, 1, (ev q A red a K (MvPolynomial.X 1)).2, one_mem _, one_ne_zero, by rw [mul_one]; simp [modularEval]⟩
-
-theorem stepI_mem_of_isIntegral (hic : IsIntegrallyClosed ↥(R₀ q A red a K)) {x : LQ} (hxF : x ∈ fieldOver (1 * q) K)
-    (hint : IsIntegral ↥(R₀ q A red a K) x) : x ∈ R₀ q A red a K := by
-  classical
-  obtain ⟨y, z, hy, hz, hz0, hxz⟩ := stepH_fieldOver_le q A red a K hxF
-  set R := R₀ q A red a K with hR
-  have hinj : Function.Injective (algebraMap ↥R LQ) := Subtype.val_injective
-  let φ : FractionRing ↥R →ₐ[↥R] LQ :=
-    { IsFractionRing.lift hinj with commutes' := fun r => IsFractionRing.lift_algebraMap hinj r }
-  have hφ : Function.Injective φ := φ.toRingHom.injective
-  let w : FractionRing ↥R := algebraMap ↥R _ ⟨y, hy⟩ / algebraMap ↥R _ ⟨z, hz⟩
-  have hw : φ w = x := by
-    have h1 : φ (algebraMap ↥R _ ⟨y, hy⟩) = y := IsFractionRing.lift_algebraMap hinj _
-    have h2 : φ (algebraMap ↥R _ ⟨z, hz⟩) = z := IsFractionRing.lift_algebraMap hinj _
-    rw [map_div₀, h1, h2, div_eq_iff hz0, hxz]
-  have hwint : IsIntegral ↥R w := by
-    rw [← isIntegral_algHom_iff φ hφ, hw]; exact hint
-  obtain ⟨r, hr⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ↥R) (K := FractionRing ↥R)).mp hwint
-  have : (r : LQ) = x := by
-    rw [← hw, ← hr]; exact (IsFractionRing.lift_algebraMap hinj r).symm
-  rw [← this]; exact r.2
 
 end Frac
 

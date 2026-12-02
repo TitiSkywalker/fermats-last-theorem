@@ -125,15 +125,6 @@ theorem ord_neg (v : Place K F) (a : F) : v.ord (-a) = v.ord a := by
   rw [neg_eq_neg_one_mul, v.ord_mul (by norm_num) ha,
     show (-1 : F) = algebraMap K F (-1) by simp, ord_algebraMap', zero_add]
 
-theorem exists_eq_mul_of_ord_pos (v : Place K F) {π : F} (hπ : v.ord π = 1) {a : F}
-    (ha : 1 ≤ v.ord a) : ∃ b ∈ v.toValuationSubring, a = π * b := by
-  have hπ0 : π ≠ 0 := by rintro rfl; simp at hπ
-  refine ⟨π⁻¹ * a, mem_of_ord_nonneg v ?_, by rw [← mul_assoc, mul_inv_cancel₀ hπ0, one_mul]⟩
-  by_cases ha0 : a = 0
-  · rw [ha0, mul_zero, v.ord_zero]
-  rw [v.ord_mul (inv_ne_zero hπ0) ha0, v.ord_inv, hπ]
-  omega
-
 end PlaceFacts
 
 section LocalCalculus
@@ -480,10 +471,6 @@ local notation "ℚbar" => AlgebraicClosure ℚ
 
 scoped instance isAlgebraic_rat_bar : Algebra.IsAlgebraic ℚ ℚbar := AlgebraicClosure.isAlgebraic ℚ
 
-theorem coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] : coeffEmb L jq = jqModC L := by
-  rw [← jqModC_rat]
-  exact map_jqModC (algebraMap ℚ L)
-
 theorem jqModC_mem_Γ (K : Type*) [Field K] (Γ : Subgroup SL(2, ℤ)) :
     jqModC K ∈ qExpFunctionFieldC K Γ :=
   intFormRatiosC_subset K Γ (jqModC_mem_intFormRatiosC K Γ)
@@ -828,9 +815,6 @@ def constToIntegers (R : RegularProlongation A F Fb) : A →+* R.integers where
   map_mul' a b := Subtype.ext (by simp)
   map_zero' := Subtype.ext (by simp)
   map_add' a b := Subtype.ext (by simp)
-
-theorem coe_constToIntegers (R : RegularProlongation A F Fb) (a : A) :
-    ((constToIntegers Γ A R a : R.integers) : F) = algebraMap ℚbar F a := rfl
 
 theorem residue_constToIntegers (R : RegularProlongation A F Fb) (a : A) :
     R.residue (constToIntegers Γ A R a) = algebraMap κ Fb (residue A a) :=

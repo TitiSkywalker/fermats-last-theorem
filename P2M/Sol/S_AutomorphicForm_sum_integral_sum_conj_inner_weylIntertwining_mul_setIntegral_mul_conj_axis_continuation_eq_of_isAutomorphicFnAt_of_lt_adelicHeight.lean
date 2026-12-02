@@ -87,25 +87,6 @@ section Eta
 open AutomorphicForm NumberField.TateGlobal
 variable (K : Type) [Field K] [NumberField K]
 
-theorem cpowChar_mul_cpowChar (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a b : ℂ) :
-    cpowChar α hα a * cpowChar α hα b = cpowChar α hα (a + b) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.mul_apply, Units.val_mul, cpowChar_apply_val, cpowChar_apply_val, cpowChar_apply_val,
-    ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (hα x).ne')]
-
-theorem cpowChar_inv (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a : ℂ) :
-    (cpowChar α hα a)⁻¹ = cpowChar α hα (-a) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, cpowChar_apply_val, cpowChar_apply_val, Complex.cpow_neg]
-
-theorem normPowChar_eq_cpowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ))) (τ : ℝ) :
-    normPowChar K τ = cpowChar (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα (Complex.I * τ) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [coe_normPowChar_apply, cpowChar_apply_val]
-  rfl
-
 theorem etaFst_mul_normPowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
         (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ)))
     (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (τ : ℝ) (s : ℂ) :

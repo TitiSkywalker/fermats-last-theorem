@@ -204,16 +204,6 @@ theorem alForm_add (f g : ModularForm (Γt M H t) k) :
   simp only [alForm_apply, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply,
     ModularForm.add_apply]
 
-theorem alForm_smul (c : ℂ) (f : ModularForm (Γt M H t) k) :
-    ⇑(alForm γ hγ hγt (c • f)) = c • ⇑(alForm γ hγ hγt f) := by
-  funext τ
-  simp only [coe_alForm, ModularForm.IsGLPos.coe_smul, ModularForm.SL_smul_slash, Pi.smul_apply]
-
-theorem alForm_neg (f : ModularForm (Γt M H t) k) :
-    ⇑(alForm γ hγ hγt (-f)) = -⇑(alForm γ hγ hγt f) := by
-  funext τ
-  simp only [coe_alForm, ModularForm.coe_neg, SlashAction.neg_slash, Pi.neg_apply]
-
 theorem alForm_zero : alForm γ hγ hγt (0 : ModularForm (Γt M H t) k) = 0 := by
   ext τ; simp [alForm_apply]
 
@@ -386,9 +376,6 @@ theorem coe_levelRaise (f : ModularForm (Γb M H) k) :
     ⇑(levelRaise (t := t) f) = fun τ => f (ModularForm.heckeDiagMatrix t • τ) :=
   funext (levelRaise_apply f)
 
-theorem coe_levelRaise_eq_smul_slash (f : ModularForm (Γb M H) k) :
-    ⇑(levelRaise (t := t) f) = ((t : ℂ) ^ (k - 1))⁻¹ • (⇑f ∣[k] ModularForm.heckeDiagMatrix t) := rfl
-
 theorem alForm_γ₁_restrict (f : ModularForm (Γb M H) k) :
     ⇑(alForm d.γ₁ d.γ₁_mem_Gamma0 d.dvd_γ₁ (restrictForm Γt_le_Γb f)) = ⇑(levelRaise (t := t) f) := by
   rw [coe_alForm, coe_levelRaise]
@@ -419,20 +406,11 @@ theorem qC_smul {k : ℤ} (c : ℂ) (f : ModularForm (Γt M H t) k) : qC (c • 
   rw [qC, qC, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_top c f,
     ← HahnSeries.ofPowerSeries_C, ← map_mul, PowerSeries.smul_eq_C_mul]
 
-theorem qC_neg {k : ℤ} (f : ModularForm (Γt M H t) k) : qC (-⇑f) = -qC f := by
-  rw [qC, qC, ModularForm.qExpansion_neg one_pos one_mem_strictPeriods_top f, map_neg]
-
 theorem qC_eq_zero_iff {k : ℤ} (f : ModularForm (Γt M H t) k) : qC f = 0 ↔ f = 0 := by
   rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_top f]
   exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
 
-theorem qC_eq_zero_iff_bot {k : ℤ} (f : ModularForm (Γb M H) k) : qC f = 0 ↔ f = 0 := by
-  rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_bot f]
-  exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
-
 theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by rw [qC, qExpansion_zero, map_zero]
-
-theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by rw [qC, qExpansion_one, map_one]
 
 abbrev ιC : LaurentSeries ℚ →+* LaurentSeries ℂ := coeffMap (algebraMap ℚ ℂ)
 
@@ -464,10 +442,6 @@ theorem ne_zero_of_intSeriesC_ne_zero {k : ℤ} {g : ModularForm (Γt M H t) k} 
 
 theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
-  simp [intSeriesC]
-
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
   simp [intSeriesC]
 
 theorem intSeriesC_C_mul (K : Type*) [Field K] (n : ℤ) (p : PowerSeries ℤ) :
@@ -505,13 +479,6 @@ theorem add_mem_ratios {a b : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ 
     exact (ModularForm.qExpansion_mul_coe one_pos hΓ g₁ g₂).symm
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul, div_add_div _ _ hg₁0 hg₂0]
-
-theorem neg_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : -a ∈ intFormRatiosC ℚ Γ := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos hΓ f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 omit hΓ in
 theorem inv_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : a⁻¹ ∈ intFormRatiosC ℚ Γ := by
@@ -734,15 +701,6 @@ theorem IsImg.add {x₁ y₁ x₂ y₂ : LaurentSeries ℚ} (h₁ : IsImg H γ h
       alForm_mul_apply, qC_mul, qC_mul, qC_mul, map_add, ← hy₁, ← hy₂]
     ring
 
-theorem IsImg.neg {x y : LaurentSeries ℚ} (h : IsImg H γ hγ hγt x y) : IsImg H γ hγ hγt (-x) (-y) := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl, hy⟩ := h
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos one_mem_strictPeriods_top f).symm
-  · rw [intSeriesC_neg', neg_div]
-  · rw [alForm_neg, qC_neg, map_neg, ← hy]
-    ring
-
 omit [NeZero t] in
 theorem isIntegralQExp_one' :
     IsIntegralQExp ((1 : ModularForm (Γt M H t) 0) : ℍ → ℂ) 1 := by
@@ -869,9 +827,6 @@ def σAlgEquiv : xHTopFunctionFieldC ℚ M H (M * t) ≃ₐ[ℚ] xHTopFunctionFi
       (algebraMap ℚ (xHTopFunctionFieldC ℚ M H (M * t)))
     exact congrFun (congrArg DFunLike.coe this) c
 
-theorem σAlgEquiv_apply (x : xHTopFunctionFieldC ℚ M H (M * t)) :
-    σAlgEquiv hq hW hq' hW' x = σHom hq hW x := rfl
-
 theorem isImg_σAlgEquiv (x : xHTopFunctionFieldC ℚ M H (M * t)) :
     IsImg H γ hγ hγt (x : LaurentSeries ℚ) (σAlgEquiv hq hW hq' hW' x) :=
   isImg_σfun hq hW x
@@ -966,13 +921,6 @@ theorem ofPowerSeries_expandPS {R : Type*} [CommRing R] (P : PowerSeries R) :
       have : (m.natAbs : ℤ) = m := Int.natAbs_of_nonneg (le_of_not_gt hm)
       rw [← this, hc]; push_cast; ring
 
-omit [NeZero t] in
-theorem expandPS_map (P : PowerSeries ℤ) :
-    expandPS t (P.map (Int.castRingHom ℂ)) = (expandPS t P).map (Int.castRingHom ℂ) := by
-  ext n
-  simp only [coeff_expandPS, PowerSeries.coeff_map]
-  split_ifs <;> simp
-
 theorem qExpansion_comp_heckeDiag (f : ModularForm (Γb M H) k) :
     qExpansion 1 (fun τ => f (ModularForm.heckeDiagMatrix t • τ)) = expandPS t (qExpansion 1 f) := by
   ext n
@@ -982,18 +930,6 @@ theorem qExpansion_comp_heckeDiag (f : ModularForm (Γb M H) k) :
 theorem qC_levelRaise (f : ModularForm (Γb M H) k) :
     qC (levelRaise (t := t) f) = qExpand ℂ t (qC f) := by
   rw [qC, coe_levelRaise, qExpansion_comp_heckeDiag, ofPowerSeries_expandPS, qC]
-
-theorem isIntegralQExp_levelRaise {f : ModularForm (Γb M H) k} {pf : PowerSeries ℤ}
-    (hf : IsIntegralQExp f pf) : IsIntegralQExp (levelRaise (t := t) f) (expandPS t pf) := by
-  rw [IsIntegralQExp, coe_levelRaise, qExpansion_comp_heckeDiag, ← hf, expandPS_map]
-
-theorem intSeriesC_expandPS (K : Type*) [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (expandPS t p) = qExpand K t (intSeriesC K p) := by
-  rw [intSeriesC, intSeriesC, ← ofPowerSeries_expandPS]
-  congr 1
-  ext n
-  simp only [coeff_expandPS, PowerSeries.coeff_map]
-  split_ifs <;> simp
 
 end Expand
 p2m_reactivate "P2MW.S_ModularCurve_exists_algEquiv_laurentBaseChange_xHTopFunctionFieldC_coe_eq_qExpand_of_coprime.ALGenT.ALData"

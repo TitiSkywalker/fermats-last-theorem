@@ -189,13 +189,6 @@ theorem diagPi_mul_localRepInf_mem_center :
   rw [coe_diagPi_mul_coe_localRepInf, Matrix.mul_smul, Matrix.smul_mul, Matrix.mul_one,
     Matrix.one_mul]
 
-theorem finite_image_mul_diagPi_mul_localRepInf :
-    (QuotientGroup.mk '' ((integralSubgroup R K : Set (GL (Fin 2) K))
-        * {diagPi ϖ hϖ0 * localRepInf ϖ hϖ0}) :
-      Set (GL (Fin 2) K ⧸ integralSubgroup R K)).Finite :=
-  HeckePair.finite_image_mk_mul_singleton_of_mem_center
-    (diagPi_mul_localRepInf_mem_center ϖ hϖ0)
-
 theorem heckeIndicator_diagPi_mul_localRepInf_central_isUnit_impl
     {R₀ : Type*} [CommRing R₀]
     (hfin : (QuotientGroup.mk '' ((integralSubgroup R K : Set (GL (Fin 2) K))

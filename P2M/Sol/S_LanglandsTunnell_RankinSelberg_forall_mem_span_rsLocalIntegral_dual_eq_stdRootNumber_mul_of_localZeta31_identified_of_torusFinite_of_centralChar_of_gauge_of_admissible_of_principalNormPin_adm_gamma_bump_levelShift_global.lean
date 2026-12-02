@@ -61,62 +61,6 @@ theorem exists_hasConductorExponentAt_le
   push Not at hmin
   exact hmin
 
-theorem hasConductorExponentAt_of_eqOn_units
-    (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
-    (χ χ' : (v.adicCompletion F)ˣ →* ℂˣ) (c : ℕ)
-    (heq : ∀ u : (v.adicCompletion F)ˣ, Valued.v (u : v.adicCompletion F) = 1 → χ' u = χ u)
-    (h : LanglandsTunnell.TateLocal.HasConductorExponentAt F v χ c) :
-    LanglandsTunnell.TateLocal.HasConductorExponentAt F v χ' c := by
-  refine ⟨fun u hu => ?_, fun m hm => ?_⟩
-  · rw [heq u ((LanglandsTunnell.TateLocal.mem_higherUnitsAt_iff F v).mp hu).1]
-    exact h.1 u hu
-  · obtain ⟨u, hu, hne⟩ := h.2 m hm
-    refine ⟨u, hu, ?_⟩
-    rw [heq u ((LanglandsTunnell.TateLocal.mem_higherUnitsAt_iff F v).mp hu).1]
-    exact hne
-
-theorem modulus_coe_eq_one_of_valued_eq_one
-    (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
-    (u : (v.adicCompletion F)ˣ) (hu : Valued.v (u : v.adicCompletion F) = 1) :
-    (((modulus (u : v.adicCompletion F) : NNReal) : ℝ) : ℂ) = 1 := by
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm F v]
-  have h1 : ‖(u : v.adicCompletion F)‖ = 1 := by
-    rw [NumberField.FinitePlace.norm_def, hu, map_one, NNReal.coe_one]
-  rw [coe_nnnorm, h1, Complex.ofReal_one]
-
-theorem isAdmissibleTwist_mul (F : Type) [Field F] [NumberField F]
-    {χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
-    (h₁ : LanglandsTunnell.Converse.IsAdmissibleTwist F χ₁) (h₂ : LanglandsTunnell.Converse.IsAdmissibleTwist F χ₂) :
-    LanglandsTunnell.Converse.IsAdmissibleTwist F (χ₁ * χ₂) := by
-  refine ⟨fun u => ?_, ?_, fun x => ?_⟩
-  · rw [MonoidHom.mul_apply, h₁.1 u, h₂.1 u, mul_one]
-  · show Continuous fun x => χ₁ x * χ₂ x
-    exact h₁.2.1.mul h₂.2.1
-  · rw [MonoidHom.mul_apply, Units.val_mul, norm_mul, h₁.2.2 x, h₂.2.2 x, mul_one]
-
-theorem isAdmissibleTwist_inv (F : Type) [Field F] [NumberField F]
-    {χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ} (h : LanglandsTunnell.Converse.IsAdmissibleTwist F χ) :
-    LanglandsTunnell.Converse.IsAdmissibleTwist F χ⁻¹ := by
-  refine ⟨fun u => ?_, ?_, fun x => ?_⟩
-  · rw [MonoidHom.inv_apply, h.1 u, inv_one]
-  · show Continuous fun x => (χ x)⁻¹
-    exact h.2.1.inv
-  · rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, norm_inv, h.2.2 x, inv_one]
-
-theorem principalSeries2_scalar_mul (p : HeightOneSpectrum (𝓞 ℚ))
-    (χ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ))
-    (f : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) (hf : f ∈ principalSeries2 p χ)
-    (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
-    f (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = (((χ 0 z : ℂˣ) : ℂ) * ((χ 1 z : ℂˣ) : ℂ)) * f g := by
-  have hsc : Matrix.GeneralLinearGroup.scalar (Fin 2) z = diagonal2 p (fun _ => z) := by
-    ext i j
-    simp [Matrix.GeneralLinearGroup.scalar, diagonal2, Matrix.diagonal]
-  rw [hsc, (mem_principalSeries2_iff.mp hf).2.2]
-  have hh : halfModulus2 p (fun _ => z) = 1 := by
-    simp [halfModulus2]
-  rw [hh, mul_one]
-  simp [torusChar2, Fin.prod_univ_two]
-
 theorem scalar_mul_comm (p : HeightOneSpectrum (𝓞 ℚ)) (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
     g * Matrix.GeneralLinearGroup.scalar (Fin 2) z = Matrix.GeneralLinearGroup.scalar (Fin 2) z * g := by
   ext i j
@@ -207,11 +151,6 @@ theorem finprod_mul_cpow_zpow_eq (K : Type) [Field K] [NumberField K]
   rw [kOf, ← Finset.sum_mul]
   push_cast
   rw [Finset.sum_neg_distrib]
-
-theorem cancel_aux (C₀ C₁ X A B : ℂ) (hAB : A * B = 1) :
-    (C₀ * A * X) * (C₁ * B * X) = (C₀ * X) * (C₁ * X) := by
-  calc (C₀ * A * X) * (C₁ * B * X) = (C₀ * X) * (C₁ * X) * (A * B) := by ring
-    _ = (C₀ * X) * (C₁ * X) := by rw [hAB, mul_one]
 
 theorem count_factors_eq_of_pow_dvd_not_dvd {R : Type} [CommRing R] [IsDedekindDomain R]
     (p : HeightOneSpectrum R) (N : Ideal R) (hN : N ≠ ⊥) (b : ℕ)

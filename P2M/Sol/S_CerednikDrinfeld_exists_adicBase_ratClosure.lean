@@ -34,8 +34,6 @@ theorem algW_injective : Function.Injective (algW q k) := by
   exact (WittVector.map_injective _ (ZMod.castHom (dvd_refl q) k).injective).comp
     (WittVector.equiv q).symm.injective
 
-theorem algW_natCast (n : ℕ) : algW q k n = n := map_natCast _ n
-
 theorem frobenius_algW (x : ℤ_[q]) :
     WittVector.frobenius (algW q k x) = algW q k x := by
   unfold algW

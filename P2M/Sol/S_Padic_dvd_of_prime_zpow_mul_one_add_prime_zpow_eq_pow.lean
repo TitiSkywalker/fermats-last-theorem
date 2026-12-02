@@ -7,22 +7,6 @@ open Polynomial
 
 namespace Ws26U4
 
-theorem exists_one_add_pow_eq_cubic {R : Type*} [CommRing R] (x : R) (n : ℕ) :
-    ∃ d : R, (1 + x) ^ n = 1 + n * x + (n.choose 2 : R) * x ^ 2 + x ^ 3 * d := by
-  induction n with
-  | zero => exact ⟨0, by simp⟩
-  | succ n ih =>
-    obtain ⟨d, hd⟩ := ih
-    refine ⟨(n.choose 2 : R) + d + x * d, ?_⟩
-    rw [pow_succ, hd, Nat.choose_succ_succ, Nat.choose_one_right]
-    push_cast
-    ring
-
-theorem exists_one_add_pow_eq_quadratic {R : Type*} [CommRing R] (x : R) (n : ℕ) :
-    ∃ c : R, (1 + x) ^ n = 1 + n * x + x ^ 2 * c := by
-  obtain ⟨d, hd⟩ := exists_one_add_pow_eq_cubic x n
-  exact ⟨(n.choose 2 : R) + x * d, by rw [hd]; ring⟩
-
 end Ws26U4
 
 namespace Ws26U4
@@ -35,9 +19,6 @@ variable {p : ℕ} [hp : Fact p.Prime]
 theorem toZMod_natCast_self : toZMod (p : ℤ_[p]) = 0 := by
   rw [map_natCast, ZMod.natCast_self]
 
-theorem toZModPow_natCast_self_pow (n : ℕ) : toZModPow n ((p : ℤ_[p]) ^ n) = 0 := by
-  rw [map_pow, map_natCast, ← Nat.cast_pow, ZMod.natCast_self]
-
 theorem norm_eq_one_of_toZMod_ne_zero {z : ℤ_[p]} (hz : toZMod z ≠ 0) : ‖z‖ = 1 := by
   rcases lt_or_eq_of_le (norm_le_one z) with h | h
   · exfalso
@@ -49,30 +30,8 @@ theorem norm_eq_one_of_toZMod_ne_zero {z : ℤ_[p]} (hz : toZMod z ≠ 0) : ‖z
 theorem norm_eq_one_of_toZMod_eq_one {z : ℤ_[p]} (hz : toZMod z = 1) : ‖z‖ = 1 :=
   norm_eq_one_of_toZMod_ne_zero (by rw [hz]; exact one_ne_zero)
 
-theorem exists_eq_one_add_prime_mul_of_toZMod_eq_one {z : ℤ_[p]} (hz : toZMod z = 1) :
-    ∃ b : ℤ_[p], z = 1 + p * b := by
-  have hker : z - 1 ∈ RingHom.ker (toZMod (p := p)) := by
-    rw [RingHom.mem_ker, map_sub, hz, map_one, sub_self]
-  rw [ker_toZMod, maximalIdeal_eq_span_p, Ideal.mem_span_singleton] at hker
-  obtain ⟨b, hb⟩ := hker
-  exact ⟨b, by rw [← hb]; ring⟩
-
-theorem exists_eq_one_add_prime_sq_mul_of_toZModPow_two_eq_one {u : ℤ_[p]}
-    (hu : toZModPow 2 u = 1) : ∃ b : ℤ_[p], u = 1 + (p : ℤ_[p]) ^ 2 * b := by
-  have hker : u - 1 ∈ RingHom.ker (toZModPow (p := p) 2) := by
-    rw [RingHom.mem_ker, map_sub, hu, map_one, sub_self]
-  rw [ker_toZModPow, Ideal.mem_span_singleton] at hker
-  obtain ⟨b, hb⟩ := hker
-  exact ⟨b, by rw [← hb]; ring⟩
-
 theorem toZMod_one_add_prime : toZMod (1 + p : ℤ_[p]) = 1 := by
   rw [map_add, map_one, toZMod_natCast_self, add_zero]
-
-theorem toZModPow_two_one_add_prime_pow (j : ℕ) :
-    toZModPow 2 ((1 + p : ℤ_[p]) ^ j) = 1 + (j : ZMod (p ^ 2)) * p := by
-  obtain ⟨c, hc⟩ := exists_one_add_pow_eq_quadratic (p : ℤ_[p]) j
-  rw [hc, map_add, map_add, map_mul, map_one, map_mul, map_natCast, map_natCast,
-    toZModPow_natCast_self_pow, zero_mul, add_zero]
 
 end IntBasic
 
@@ -96,13 +55,6 @@ theorem one_add_prime_ne_zero : (1 + p : ℚ_[p]) ≠ 0 := by
   have h1 := norm_one_add_prime (p := p)
   rw [h, norm_zero] at h1
   exact zero_ne_one h1
-
-theorem exists_norm_eq_one_and_eq_zpow_mul {x : ℚ_[p]} (hx : x ≠ 0) :
-    ∃ u : ℚ_[p], ‖u‖ = 1 ∧ x = (p : ℚ_[p]) ^ x.valuation * u := by
-  refine ⟨(p : ℚ_[p]) ^ (-x.valuation) * x, ?_, ?_⟩
-  · rw [norm_mul, norm_p_zpow, neg_neg, norm_eq_zpow_neg_valuation hx, ← zpow_add₀
-      (by exact_mod_cast hp.out.pos.ne' : ((p : ℝ)) ≠ 0), add_neg_cancel, zpow_zero]
-  · rw [← mul_assoc, ← zpow_add₀ natCast_prime_ne_zero, add_neg_cancel, zpow_zero, one_mul]
 
 theorem valuation_eq_zero_of_norm_eq_one {u : ℚ_[p]} (hu : ‖u‖ = 1) : u.valuation = 0 := by
   have hu0 : u ≠ 0 := by

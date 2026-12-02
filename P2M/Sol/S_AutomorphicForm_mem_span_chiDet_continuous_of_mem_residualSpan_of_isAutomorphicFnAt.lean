@@ -38,60 +38,6 @@ open scoped Pointwise
 
 namespace AutoCont
 
-theorem continuous_of_measurable {G H : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
-    [LocallyCompactSpace G]
-    [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [OpensMeasurableSpace H]
-    [SecondCountableTopology H]
-    (f : G →* H) (hf : Measurable f) : Continuous f := by
-  classical
-  apply continuous_of_continuousAt_one f
-  rw [ContinuousAt, map_one]
-  intro U hU
-
-  obtain ⟨V, hV, hVU⟩ := exists_nhds_split_inv hU
-  let W : Set H := interior V
-  have hWo : IsOpen W := isOpen_interior
-  have h1W : (1 : H) ∈ W := mem_interior_iff_mem_nhds.2 hV
-  have hWU : ∀ v ∈ W, ∀ w ∈ W, v / w ∈ U := fun v hv w hw => hVU v (interior_subset hv) w (interior_subset hw)
-
-  have hcov : ∀ h : H, h ∈ (fun x => x * h) '' W := fun h => ⟨1, h1W, one_mul h⟩
-  obtain ⟨D, hDc, hDU⟩ := TopologicalSpace.isOpen_iUnion_countable (fun h : H => (fun x => x * h) '' W)
-    (fun h => (Homeomorph.mulRight h).isOpenMap _ hWo)
-  have hcovD : ∀ y : H, ∃ h ∈ D, y ∈ (fun x => x * h) '' W := by
-    intro y
-    have : y ∈ ⋃ h ∈ D, (fun x => x * h) '' W := by
-      rw [hDU]; exact mem_iUnion.2 ⟨y, hcov y⟩
-    simpa only [mem_iUnion, exists_prop] using this
-
-  let μ : Measure G := haar
-  let K : TopologicalSpace.PositiveCompacts G := Classical.arbitrary _
-  let E : H → Set G := fun h => interior (K : Set G) ∩ f ⁻¹' ((fun x => x * h) '' W)
-  have hEm : ∀ h, MeasurableSet (E h) := fun h =>
-    isOpen_interior.measurableSet.inter (hf ((Homeomorph.mulRight h).isOpenMap _ hWo).measurableSet)
-  have hUE : interior (K : Set G) ⊆ ⋃ h ∈ D, E h := by
-    intro x hx
-    obtain ⟨h, hD, hh⟩ := hcovD (f x)
-    exact mem_iUnion₂.2 ⟨h, hD, hx, hh⟩
-  obtain ⟨h₀, hD₀, hpos⟩ : ∃ h ∈ D, 0 < μ (E h) := by
-    by_contra hno
-    push Not at hno
-    have hnull : μ (⋃ h ∈ D, E h) = 0 :=
-      (measure_biUnion_null_iff hDc).2 fun h hh => nonpos_iff_eq_zero.1 (hno h hh)
-    have hKpos : 0 < μ (interior (K : Set G)) := isOpen_interior.measure_pos μ K.interior_nonempty
-    exact (lt_irrefl 0) (hKpos.trans_le ((measure_mono hUE).trans hnull.le))
-  have hfin : μ (E h₀) ≠ ⊤ :=
-    ((measure_mono (inter_subset_left.trans interior_subset)).trans_lt K.isCompact.measure_lt_top).ne
-
-  have hnhds : E h₀ / E h₀ ∈ 𝓝 (1 : G) := div_mem_nhds_one_of_haar_pos_ne_top μ _ (hEm h₀) hpos hfin
-  refine Filter.mem_map.2 (Filter.mem_of_superset hnhds ?_)
-  rintro z ⟨a, ha, b, hb, rfl⟩
-  obtain ⟨wa, hwa, hfa⟩ := ha.2
-  obtain ⟨wb, hwb, hfb⟩ := hb.2
-  show f (a / b) ∈ U
-  rw [map_div, ← hfa, ← hfb, mul_div_mul_right_eq_div]
-  exact hWU wa hwa wb hwb
-
 theorem continuous_of_ae_eq_measurable {G H : Type*}
     [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
     [LocallyCompactSpace G]
@@ -156,58 +102,6 @@ theorem continuous_of_ae_eq_measurable {G H : Type*}
   obtain ⟨wb, hwb, hfb⟩ := hb.2
   show f (a / b) ∈ U
   rw [map_div, hSsub a ha.1.2, hSsub b hb.1.2, ← hfa, ← hfb, mul_div_mul_right_eq_div]
-  exact hWU wa hwa wb hwb
-
-theorem continuous_of_eqOn_measurable {G H : Type*}
-    [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [MeasurableSpace G] [BorelSpace G]
-    [LocallyCompactSpace G] [T2Space G]
-    [Group H] [TopologicalSpace H] [IsTopologicalGroup H] [MeasurableSpace H] [OpensMeasurableSpace H]
-    [SecondCountableTopology H]
-    (μ : Measure G) [IsHaarMeasure μ] [μ.InnerRegularCompactLTTop]
-    (f : G →* H) (F : G → H) (hF : Measurable F) (S : Set G) (hS : MeasurableSet S) (hSpos : 0 < μ S) (hSfin : μ S ≠ ⊤)
-    (hfS : ∀ x ∈ S, f x = F x) : Continuous f := by
-  classical
-  apply continuous_of_continuousAt_one f
-  rw [ContinuousAt, map_one]
-  intro U hU
-  obtain ⟨V, hV, hVU⟩ := exists_nhds_split_inv hU
-  let W : Set H := interior V
-  have hWo : IsOpen W := isOpen_interior
-  have h1W : (1 : H) ∈ W := mem_interior_iff_mem_nhds.2 hV
-  have hWU : ∀ v ∈ W, ∀ w ∈ W, v / w ∈ U := fun v hv w hw => hVU v (interior_subset hv) w (interior_subset hw)
-  have hcov : ∀ h : H, h ∈ (fun x => x * h) '' W := fun h => ⟨1, h1W, one_mul h⟩
-  obtain ⟨D, hDc, hDU⟩ := TopologicalSpace.isOpen_iUnion_countable (fun h : H => (fun x => x * h) '' W)
-    (fun h => (Homeomorph.mulRight h).isOpenMap _ hWo)
-  have hcovD : ∀ y : H, ∃ h ∈ D, y ∈ (fun x => x * h) '' W := by
-    intro y
-    have : y ∈ ⋃ h ∈ D, (fun x => x * h) '' W := by
-      rw [hDU]; exact mem_iUnion.2 ⟨y, hcov y⟩
-    simpa only [mem_iUnion, exists_prop] using this
-
-  obtain ⟨C, hCS, hC, hCpos⟩ := hS.exists_lt_isCompact_of_ne_top hSfin hSpos
-  let E : H → Set G := fun h => (C ∩ S) ∩ F ⁻¹' ((fun x => x * h) '' W)
-  have hEm : ∀ h, MeasurableSet (E h) := fun h =>
-    (hC.measurableSet.inter hS).inter (hF ((Homeomorph.mulRight h).isOpenMap _ hWo).measurableSet)
-  have hUE : C ∩ S ⊆ ⋃ h ∈ D, E h := by
-    intro x hx
-    obtain ⟨h, hD, hh⟩ := hcovD (F x)
-    exact mem_iUnion₂.2 ⟨h, hD, hx, hh⟩
-  have hCSpos : 0 < μ (C ∩ S) := by rwa [inter_eq_left.2 hCS]
-  obtain ⟨h₀, hD₀, hpos⟩ : ∃ h ∈ D, 0 < μ (E h) := by
-    by_contra hno
-    push Not at hno
-    have hnull : μ (⋃ h ∈ D, E h) = 0 :=
-      (measure_biUnion_null_iff hDc).2 fun h hh => nonpos_iff_eq_zero.1 (hno h hh)
-    exact (lt_irrefl 0) (hCSpos.trans_le ((measure_mono hUE).trans hnull.le))
-  have hfin : μ (E h₀) ≠ ⊤ :=
-    ((measure_mono (inter_subset_left.trans inter_subset_left)).trans_lt hC.measure_lt_top).ne
-  have hnhds : E h₀ / E h₀ ∈ 𝓝 (1 : G) := div_mem_nhds_one_of_haar_pos_ne_top μ _ (hEm h₀) hpos hfin
-  refine Filter.mem_map.2 (Filter.mem_of_superset hnhds ?_)
-  rintro z ⟨a, ha, b, hb, rfl⟩
-  obtain ⟨wa, hwa, hfa⟩ := ha.2
-  obtain ⟨wb, hwb, hfb⟩ := hb.2
-  show f (a / b) ∈ U
-  rw [map_div, hfS a ha.1.2, hfS b hb.1.2, ← hfa, ← hfb, mul_div_mul_right_eq_div]
   exact hWU wa hwa wb hwb
 
 end AutoCont
@@ -303,9 +197,6 @@ open AutomorphicForm
 noncomputable def psiOf {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
     (χ : (AdeleRing R K)ˣ →* ℂˣ) : AdelicGL2 R K →* ℂ :=
   (Units.coeHom ℂ).comp (χ.comp Matrix.GeneralLinearGroup.det)
-
-theorem coe_psiOf {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
-    (χ : (AdeleRing R K)ˣ →* ℂˣ) : ⇑(psiOf χ) = chiDet R K χ := rfl
 
 end AutoContMain
 

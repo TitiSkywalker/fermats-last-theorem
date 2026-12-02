@@ -64,21 +64,6 @@ def ideleBox (S : Set (HeightOneSpectrum R)) (H : (v : HeightOneSpectrum R) → 
     exact ⟨fun v hv => by rw [map_inv]; exact inv_mem (hx1 v hv),
       fun v hv => ⟨(hx2 v hv).2, by rw [inv_inv]; exact (hx2 v hv).1⟩⟩
 
-variable {R K} in
-theorem mem_ideleBox_iff (S : Set (HeightOneSpectrum R))
-    (H : (v : HeightOneSpectrum R) → Subgroup (v.adicCompletion K)ˣ) (x : (FiniteAdeleRing R K)ˣ) :
-    x ∈ ideleBox R K S H ↔
-      (∀ v ∈ S, unitsComponent R K v x ∈ H v) ∧
-        ∀ v : HeightOneSpectrum R, v ∉ S →
-          (x : FiniteAdeleRing R K) v ∈ v.adicCompletionIntegers K ∧
-            ((x⁻¹ : (FiniteAdeleRing R K)ˣ) : FiniteAdeleRing R K) v ∈ v.adicCompletionIntegers K :=
-  Iff.rfl
-
-theorem ideleBox_mono {S : Set (HeightOneSpectrum R)}
-    {H H' : (v : HeightOneSpectrum R) → Subgroup (v.adicCompletion K)ˣ} (h : ∀ v ∈ S, H v ≤ H' v) :
-    ideleBox R K S H ≤ ideleBox R K S H' :=
-  fun _ hx => ⟨fun v hv => h v hv (hx.1 v hv), hx.2⟩
-
 theorem ideleBox_top (S : Set (HeightOneSpectrum R)) : ideleBox R K S ⊤ = unitIdelesOutside R K S :=
   Subgroup.ext fun _ => ⟨fun h => h.2, fun h => ⟨fun _ _ => Subgroup.mem_top _, h⟩⟩
 
@@ -148,13 +133,6 @@ theorem mem_ideleBox_iff (S : Set (IsDedekindDomain.HeightOneSpectrum R))
             ((x⁻¹ : (AdeleRing R K)ˣ) : AdeleRing R K).2 v ∈ v.adicCompletionIntegers K) ∧
       ∀ w : InfinitePlace K, infiniteUnitsComponent R K w x ∈ Hinf w :=
   Iff.rfl
-
-theorem ideleBox_mono {S : Set (IsDedekindDomain.HeightOneSpectrum R)}
-    {H H' : (v : IsDedekindDomain.HeightOneSpectrum R) → Subgroup (v.adicCompletion K)ˣ}
-    {Hinf Hinf' : (w : InfinitePlace K) → Subgroup (w.Completion)ˣ}
-    (h : ∀ v ∈ S, H v ≤ H' v) (hinf : ∀ w, Hinf w ≤ Hinf' w) :
-    ideleBox R K S H Hinf ≤ ideleBox R K S H' Hinf' :=
-  fun _ hx => ⟨IsDedekindDomain.FiniteAdeleRing.ideleBox_mono R K h hx.1, fun w => hinf w (hx.2 w)⟩
 
 theorem ideleBox_top_top (S : Set (IsDedekindDomain.HeightOneSpectrum R)) :
     ideleBox R K S ⊤ ⊤ = unitIdelesOutside R K S :=

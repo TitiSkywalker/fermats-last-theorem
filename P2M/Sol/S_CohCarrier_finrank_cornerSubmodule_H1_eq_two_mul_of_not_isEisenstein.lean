@@ -540,10 +540,6 @@ def castPar (R : Type) [CommRing R] : ↥(parR N ℤ) →+ ↥(parR N R) where
   map_zero' := by ext; simp
   map_add' φ ψ := by ext; simp
 
-theorem coe_castPar (R : Type) [CommRing R] (φ : ↥(parR N ℤ)) :
-    ((castPar N R φ : ↥(parR N R)) : CohCarrier.H1 N ⊤ R) =
-      (Int.castAddHom R).comp (φ : CohCarrier.H1 N ⊤ ℤ) := rfl
-
 theorem castPar_TparI (S : Set ℕ) (R : Type) [CommRing R] (i : Idx S) (φ : ↥(parR N ℤ)) :
     castPar N R (TparI N S ℤ i φ) = TparI N S R i (castPar N R φ) := by
   haveI : NeZero i.1 := ⟨i.2.1.ne_zero⟩
@@ -753,10 +749,6 @@ theorem TT_smul_mem (t : TT N S 𝒪 hcomm θbar) (v : CohCarrier.H1 N ⊤ 𝒪)
 
 abbrev res :=
   resAlg 𝒪 (B := TT N S 𝒪 hcomm θbar) (parR N 𝒪) (TT_smul_mem N S 𝒪 hcomm θbar)
-
-theorem coe_res_apply (t : TT N S 𝒪 hcomm θbar) (w : ↥(parR N 𝒪)) :
-    ((res N S 𝒪 hcomm θbar t w : ↥(parR N 𝒪)) : CohCarrier.H1 N ⊤ 𝒪) =
-      (t : Module.End 𝒪 (CohCarrier.H1 N ⊤ 𝒪)) w := rfl
 
 include hS in
 

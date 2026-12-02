@@ -115,27 +115,10 @@ theorem q_ne_zero' : ((q : ℕ) : 𝕂) ≠ 0 := by
   rw [h, map_zero] at this
   exact WithZero.zero_ne_coe this
 
-theorem natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
-    ((n : ℕ) : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, ← algebraMap_natCast, valued_algebraMap,
-    show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
-  exact HeightOneSpectrum.valuation_le_one w _
-
 theorem algebraMap_zpow_mem_integers_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳) (m : ℤ) :
     algebraMap ℚ (w.adicCompletion ℚ) ((q : ℚ) ^ m) ∈ w.adicCompletionIntegers ℚ := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, valued_algebraMap, map_zpow₀,
     valuation_q_eq_one_of_ne q hq w hw, one_zpow]
-
-theorem algebraMap_zpow_place (m : ℤ) : algebraMap ℚ 𝕂 ((q : ℚ) ^ m) = ((q : ℕ) : 𝕂) ^ m := by
-  rw [map_zpow₀, algebraMap_natCast]
-
-theorem valued_zpow (m : ℤ) : Valued.v (((q : ℕ) : 𝕂) ^ m) = WithZero.exp (-m) := by
-  rw [map_zpow₀, valued_q, ← WithZero.exp_zsmul]
-  congr 1
-  simp
-
-theorem valued_le_one_of_mem {x : 𝕂} (hx : x ∈ 𝓞v) : Valued.v x ≤ 1 :=
-  (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ 𝔳).1 hx
 
 theorem mem_integers_of_valued_le_one {x : 𝕂} (hx : Valued.v x ≤ 1) : x ∈ 𝓞v :=
   (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ 𝔳).2 hx
@@ -268,16 +251,6 @@ theorem box_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {x y 
   rw [map_mul]
   exact mul_mem_localBox Λ w (fun x y hx hy => hΛ.mul_mem hx hy) (hx w) (hy w)
 
-theorem one_mem_box {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) : (1 : 𝔹) ∈ Submodule.finiteAdeleBox Λ := by
-  rw [Algebra.TensorProduct.one_def]
-  exact AddSubgroup.subset_closure ⟨1, hΛ.one_mem, 1, fun w => one_mem _, rfl⟩
-
-theorem ev_units_mul_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    ev w (g : 𝔹) * ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) = 1 := by rw [← map_mul, Units.mul_inv, map_one]
-
-theorem ev_units_inv_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) * ev w (g : 𝔹) = 1 := by rw [← map_mul, Units.inv_mul, map_one]
-
 theorem coe_units_map_ev (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
     ((Units.map (ev w).toRingHom.toMonoidHom g : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
       ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = ev w (g : 𝔹) := rfl
@@ -358,10 +331,6 @@ theorem mem_scalarUnits_iff (w : HeightOneSpectrum (𝓞 ℚ)) (s : (CosetGraph.
 theorem sc_mul_comm (w : HeightOneSpectrum (𝓞 ℚ)) (c : (w.adicCompletion ℚ)ˣ) (g : (CosetGraph.Loc a b w)ˣ) :
     sc w c * g = g * sc w c :=
   Units.ext (by rw [Units.val_mul, Units.val_mul, coe_sc]; exact one_tmul_mul_comm w _ _)
-
-theorem mul_sc_mul (w : HeightOneSpectrum (𝓞 ℚ)) (c : (w.adicCompletion ℚ)ˣ) (g h : (CosetGraph.Loc a b w)ˣ) :
-    g * (sc w c * h) = sc w c * (g * h) := by
-  rw [← mul_assoc, ← sc_mul_comm, mul_assoc]
 
 theorem scalarUnits_normal (w : HeightOneSpectrum (𝓞 ℚ)) : (CosetGraph.scalarUnits (a := a) (b := b) w).Normal :=
   ⟨fun s hs g => by
@@ -461,21 +430,12 @@ theorem coe_ratIdele_inv (r : ℚ) (hr : r ≠ 0) :
 theorem ratIdele_comm (r : ℚ) (hr : r ≠ 0) (x : (𝔹)ˣ) : ratIdele r hr * x = x * ratIdele r hr :=
   Units.ext (Algebra.commutes r (x : 𝔹))
 
-theorem mul_ratIdele_mul (r : ℚ) (hr : r ≠ 0) (x y : (𝔹)ˣ) : x * (ratIdele r hr * y) = ratIdele r hr * (x * y) := by
-  rw [← mul_assoc, ← ratIdele_comm, mul_assoc]
-
-theorem mul_ratIdele (r : ℚ) (hr : r ≠ 0) (x : (𝔹)ˣ) : x * ratIdele r hr = ratIdele r hr * x :=
-  (ratIdele_comm r hr x).symm
-
 theorem ratIdele_inv_comm (r : ℚ) (hr : r ≠ 0) (x : (𝔹)ˣ) : (ratIdele r hr)⁻¹ * x = x * (ratIdele r hr)⁻¹ := by
   rw [inv_mul_eq_iff_eq_mul, ← mul_assoc, ratIdele_comm, mul_inv_cancel_right]
 
 theorem mul_ratIdele_inv_mul (r : ℚ) (hr : r ≠ 0) (x y : (𝔹)ˣ) :
     x * ((ratIdele r hr)⁻¹ * y) = (ratIdele r hr)⁻¹ * (x * y) := by
   rw [← mul_assoc, ← ratIdele_inv_comm, mul_assoc]
-
-theorem mul_ratIdele_inv (r : ℚ) (hr : r ≠ 0) (x : (𝔹)ˣ) : x * (ratIdele r hr)⁻¹ = (ratIdele r hr)⁻¹ * x :=
-  (ratIdele_inv_comm r hr x).symm
 
 variable (q : ℕ) (hq : q.Prime)
 
@@ -501,8 +461,6 @@ local notation "E" => (Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] (pl
 def qK : (𝕂)ˣ := Units.mk0 ϖ (q_ne_zero' q hq)
 
 theorem coe_qK : ((qK q hq : (𝕂)ˣ) : 𝕂) = ϖ := rfl
-
-theorem valued_qK : Valued.v ((qK q hq : (𝕂)ˣ) : 𝕂) = WithZero.exp (-1) := valued_q q hq
 
 include hRo in
 theorem isOrder_S : IsOrder (meetOrder R n) :=
@@ -550,11 +508,6 @@ include hRo in
 
 theorem stab_S_le : Submodule.finiteIdeleStabilizer (meetOrder R n) ≤ Submodule.finiteIdeleStabilizer R :=
   (QuaternionAlgebra.IsOrder.finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le R hRo n).2.2.1
-
-include hRo in
-theorem conj_mem_stab_R_of_mem_stab_S {u : (𝔹)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer (meetOrder R n)) :
-    n⁻¹ * u * n ∈ Submodule.finiteIdeleStabilizer R :=
-  (QuaternionAlgebra.IsOrder.finiteAdeleBox_inf_conjByFiniteIdele_eq_and_finiteIdeleStabilizer_le R hRo n).2.2.2 u hu
 
 include hRo in
 

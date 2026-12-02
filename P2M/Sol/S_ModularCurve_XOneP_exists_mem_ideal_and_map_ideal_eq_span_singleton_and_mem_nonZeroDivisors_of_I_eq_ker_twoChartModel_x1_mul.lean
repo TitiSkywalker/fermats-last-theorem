@@ -91,27 +91,6 @@ theorem forall_mul_mem_of_mem_span {R : Type*} [CommRing R] (ϖ u : R) (hϖu : �
   obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hϖu
   exact hP r (by simpa [mul_assoc] using P.mul_mem_left c hr)
 
-theorem forall_mul_mem_map_of_isLocalization {A S : Type*} [CommRing A] [CommRing S] [Algebra A S]
-    (M : Submonoid A) [IsLocalization M S] (ϖ : A) (J : Ideal A) (hJ : ∀ s : A, ϖ * s ∈ J → s ∈ J) :
-    ∀ r : S, algebraMap A S ϖ * r ∈ J.map (algebraMap A S) → r ∈ J.map (algebraMap A S) := by
-  intro r hr
-  obtain ⟨⟨a, m⟩, rfl⟩ := IsLocalization.mk'_surjective M r
-  rw [IsLocalization.mk'_mem_iff]
-  rw [IsLocalization.mul_mk'_eq_mk'_of_mul, IsLocalization.mk'_mem_iff] at hr
-  obtain ⟨⟨⟨j, hj⟩, ⟨n, hn⟩⟩, h⟩ := (IsLocalization.mem_map_algebraMap_iff M S).mp hr
-  simp only at h
-  rw [← map_mul] at h
-  obtain ⟨⟨c, hc⟩, hc'⟩ := (IsLocalization.eq_iff_exists M S).mp h
-  simp only at hc'
-  have hmem : a * (n * c) ∈ J := by
-    apply hJ
-    have h3 : ϖ * (a * (n * c)) = c * j := by rw [← hc']; ring
-    rw [h3]; exact J.mul_mem_left c hj
-  have hu : IsUnit (algebraMap A S (n * c)) := IsLocalization.map_units S ⟨n * c, M.mul_mem hn hc⟩
-  have h2 := Ideal.mem_map_of_mem (algebraMap A S) hmem
-  rw [map_mul] at h2
-  exact (Ideal.mul_unit_mem_iff_mem _ hu).mp h2
-
 theorem exists_eq_span_singleton_and_mem_nonZeroDivisors_of_one_branch
     {R : Type*} [CommRing R] [IsNoetherianRing R] [IsLocalRing R]
     {S : Type*} [CommRing S] [IsDomain S] [IsDiscreteValuationRing S]

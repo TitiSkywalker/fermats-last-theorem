@@ -220,8 +220,6 @@ noncomputable def Φ (μ : V →ₗ[κ'] κ') : R →ₐ[𝒪] DualNumber k :=
       · rw [ψ_apply_fst, c_ι, fst_inl]
       · rw [ψ_apply_snd, δ_ι, snd_inl] }
 
-lemma Φ_apply (μ : V →ₗ[κ'] κ') (r : R) : Φ hres μ r = ψ hres μ (mkR' 𝒪 R r) := rfl
-
 noncomputable def fstRingHom (φ : R →ₐ[𝒪] DualNumber k) : R →+* k where
   toFun r := (φ r).fst
   map_one' := by rw [map_one, fst_one]

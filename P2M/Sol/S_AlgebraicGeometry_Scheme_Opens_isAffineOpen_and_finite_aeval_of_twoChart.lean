@@ -600,25 +600,6 @@ theorem Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_impl [IsNoetheria
   Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_of_le c U V (U ⊓ V) inf_le_left inf_le_right
     (fun _ hu hv => ⟨hu, hv⟩) f g hcov hUV hfg hft
 
-p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Opens" in
-
-theorem Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_right_impl [IsNoetherianRing R]
-    [IsProper c] [SmoothOfRelativeDimension 1 c] [GeometricallyIntegral c]
-    (U V : C.Opens) (f : Γ(C, U)) (g : Γ(C, V))
-    (hcov : U ⊔ V = ⊤) (hVU : U ⊓ V = C.basicOpen f)
-    (hfg : (C.presheaf.map (homOfLE (inf_le_left : U ⊓ V ≤ U)).op).hom f *
-      (C.presheaf.map (homOfLE (inf_le_right : U ⊓ V ≤ V)).op).hom g = 1)
-    (hft : ∀ (K : Type u) [Field K] [Algebra R K],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (pullback.snd c (Scheme.TwoAffineOpenCover.specMap R K))
-        ((pullback.fst c (Scheme.TwoAffineOpenCover.specMap R K)) ⁻¹ᵁ V);
-      Transcendental K (((pullback.fst c (Scheme.TwoAffineOpenCover.specMap R K)).app V).hom g)) :
-    IsAffineOpen V ∧
-      (letI := Scheme.TwoAffineOpenCover.algebraOfHom c V
-       (Polynomial.aeval g : R[X] →ₐ[R] Γ(C, V)).toRingHom.Finite) :=
-  Scheme.Opens.isAffineOpen_and_finite_aeval_of_twoChart_of_le c V U (U ⊓ V) inf_le_right inf_le_left
-    (fun _ hv hu => ⟨hu, hv⟩) g f (by rw [sup_comm]; exact hcov) hVU (by rw [mul_comm]; exact hfg) hft
-
 end AlgebraicGeometry
 
 open CategoryTheory CategoryTheory.Limits _root_.AlgebraicGeometry _root_.P2MW.S_AlgebraicGeometry_Scheme_Opens_isAffineOpen_and_finite_aeval_of_twoChart.AlgebraicGeometry _root_.Polynomial _root_.AlgebraicGeometry.Polynomial in

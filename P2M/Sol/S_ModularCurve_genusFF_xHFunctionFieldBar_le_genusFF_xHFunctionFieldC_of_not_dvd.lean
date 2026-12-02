@@ -287,12 +287,6 @@ theorem exists_finset_poles [HasPrincipalDivisors K F] {f : F} (hf : f ≠ 0) :
   rw [Finset.mem_filter, Finsupp.mem_support_iff, hD v]
   exact ⟨fun h => h.2, fun h => ⟨by omega, h⟩⟩
 
-theorem natCard_subtype_eq_card {γ : Type*} (T : Finset γ) (p : γ → Prop)
-    (hT : ∀ v, v ∈ T ↔ p v) : Nat.card {v // p v} = T.card := by
-  classical
-  have e : {v // p v} ≃ {v // v ∈ T} := Equiv.subtypeEquivRight fun v => (hT v).symm
-  rw [Nat.card_congr e, Nat.card_eq_fintype_card, Fintype.card_coe]
-
 variable [IsAlgClosed K] [IsCurveOver K F]
 
 theorem degree_eq_sum_support' (D : Divisor K F) :

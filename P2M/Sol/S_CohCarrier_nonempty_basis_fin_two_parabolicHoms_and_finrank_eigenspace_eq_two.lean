@@ -326,9 +326,6 @@ def eig𝔸 (χ' : ↥(𝔸 N) → ℂ) : Submodule ℂ ↥(𝔸 N) where
   add_mem' {x y} hx hy t := by rw [mul_add, hx t, hy t, smul_add]
   smul_mem' c x hx t := by rw [mul_smul_comm, hx t, smul_comm]
 
-theorem mem_eig𝔸 {χ' : ↥(𝔸 N) → ℂ} {x : ↥(𝔸 N)} : x ∈ eig𝔸 (N := N) χ' ↔ ∀ t : ↥(𝔸 N), t * x = χ' t • x :=
-  Iff.rfl
-
 section Line
 
 variable (l : ↥(𝔸 N) →ₗ[ℂ] ℂ) (hl : ∀ a : ↥(𝔸 N), (∀ b, l (a * b) = 0) → a = 0)

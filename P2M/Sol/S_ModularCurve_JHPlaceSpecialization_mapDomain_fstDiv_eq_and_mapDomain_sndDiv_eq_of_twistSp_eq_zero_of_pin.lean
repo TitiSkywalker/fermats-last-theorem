@@ -295,159 +295,16 @@ namespace PinAux
 p2m_open "AlgebraicCurve P2MW.S_ModularCurve_JHPlaceSpecialization_mapDomain_fstDiv_eq_and_mapDomain_sndDiv_eq_of_twistSp_eq_zero_of_pin.AlgebraicCurve IsLocalRing"
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem ord_nonneg_of_mem' {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
-theorem mem_of_ord_nonneg' {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
 end PinAux
 
 namespace ChainMP
-
-theorem slope_antitone (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (d d' : ℕ) (hd : 1 ≤ d) (hdd' : d ≤ d') (hd' : d' ≤ e) :
-    y d' - y (d' - 1) ≤ y d - y (d - 1) := by
-  induction d', hdd' using Nat.le_induction with
-  | base => exact le_rfl
-  | succ n hdn ih =>
-    have h1 := hconc n (le_trans hd hdn) hd'
-    have h2 := ih (by omega)
-    rw [Nat.add_sub_cancel]
-    linarith
-
-theorem sub_le_mul_first_slope (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (d : ℕ) (hd : d ≤ e) : y d - y 0 ≤ (d : ℤ) * (y 1 - y 0) := by
-  induction d with
-  | zero => simp
-  | succ n ih =>
-    have h1 := slope_antitone e y hconc 1 (n + 1) le_rfl (by omega) hd
-    simp only [Nat.add_sub_cancel, Nat.sub_self] at h1
-    have h2 := ih (by omega)
-    push_cast
-    linarith
-
-theorem mul_last_slope_le_sub (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1)) :
-    ∀ d : ℕ, d ≤ e → (d : ℤ) * (y e - y (e - 1)) ≤ y d - y 0 := by
-  intro d
-  induction d with
-  | zero => intro _; simp
-  | succ n ih =>
-    intro hn
-    have h1 := slope_antitone e y hconc (n + 1) e (by omega) hn le_rfl
-    rw [Nat.add_sub_cancel] at h1
-    have h2 := ih (by omega)
-    push_cast
-    linarith
-
-theorem chain_const_of_concave_of_ends_eq (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (hends : y e = y 0) (hlast : 0 ≤ y e - y (e - 1)) :
-    ∀ d : ℕ, d ≤ e → y d = y 0 := by
-
-  have hslope : ∀ d : ℕ, 1 ≤ d → d ≤ e → 0 ≤ y d - y (d - 1) := fun d hd hde =>
-    hlast.trans (slope_antitone e y hconc d e hd hde le_rfl)
-  have hmono : ∀ d d' : ℕ, d ≤ d' → d' ≤ e → y d ≤ y d' := by
-    intro d d' hdd' hd'
-    induction d', hdd' using Nat.le_induction with
-    | base => exact le_rfl
-    | succ n hdn ih =>
-      have h1 := hslope (n + 1) (by omega) hd'
-      rw [Nat.add_sub_cancel] at h1
-      have h2 := ih (by omega)
-      linarith
-  intro d hd
-  have h1 := hmono 0 d (Nat.zero_le _) hd
-  have h2 := hmono d e hd le_rfl
-  rw [hends] at h2
-  exact le_antisymm h2 h1
-
-theorem one_le_first_slope_of_lt (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (hlt : y 0 < y e) : 1 ≤ y 1 - y 0 := by
-  have h := sub_le_mul_first_slope e y hconc e le_rfl
-  by_contra hc
-  push Not at hc
-  have : (e : ℤ) * (y 1 - y 0) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (by omega)
-  linarith
-
-theorem one_le_neg_last_slope_of_lt (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (hlt : y e < y 0) : 1 ≤ y (e - 1) - y e := by
-  have h := mul_last_slope_le_sub e y hconc e le_rfl
-  by_contra hc
-  push Not at hc
-  have : 0 ≤ (e : ℤ) * (y e - y (e - 1)) := mul_nonneg (by positivity) (by omega)
-  linarith
 
 end ChainMP
 
 namespace ChartOkA2
 
-def D2 (f : ℕ → ℤ) (d : ℕ) : ℤ := f (d - 1) - 2 * f d + f (d + 1)
-
-theorem D2_add (f g : ℕ → ℤ) (d : ℕ) : D2 (fun i => f i + g i) d = D2 f d + D2 g d := by
-  unfold D2; ring
-
-theorem D2_profile_add_twist_eq_neg (γ a : ℕ → ℤ) (Ecirc Dcirc : ℕ → ℤ) (d : ℕ)
-    (hslope : D2 γ d = -(Ecirc d - Dcirc d)) (htwist : Dcirc d = -(D2 a d)) :
-    D2 (fun i => γ i + a i) d = -Ecirc d := by
-  rw [D2_add, hslope, htwist]; ring
-
-theorem hconc_of_D2_nonpos (y : ℕ → ℤ) (e : ℕ)
-    (h : ∀ d, 1 ≤ d → d + 1 ≤ e → D2 y d ≤ 0) :
-    ∀ d, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1) := by
-  intro d hd hde
-  have := h d hd hde
-  unfold D2 at this
-  linarith
-
-theorem concave_profile_add_twist (γ a : ℕ → ℤ) (Ecirc Dcirc : ℕ → ℤ) (e : ℕ)
-    (hslope : ∀ d, 1 ≤ d → d + 1 ≤ e → D2 γ d = -(Ecirc d - Dcirc d))
-    (htwist : ∀ d, 1 ≤ d → d + 1 ≤ e → Dcirc d = -(D2 a d))
-    (hE : ∀ d, 0 ≤ Ecirc d) :
-    ∀ d, 1 ≤ d → d + 1 ≤ e → (γ (d + 1) + a (d + 1)) - (γ d + a d) ≤ (γ d + a d) - (γ (d - 1) + a (d - 1)) := by
-  refine hconc_of_D2_nonpos (fun i => γ i + a i) e fun d hd hde => ?_
-  rw [D2_profile_add_twist_eq_neg γ a Ecirc Dcirc d (hslope d hd hde) (htwist d hd hde)]
-  linarith [hE d]
-
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-theorem hasValue_zero_of_ord_pos (v : Place k F) {g : F} (hg : g ≠ 0) (h : 0 < v.ord g) : v.HasValue g 0 := by
-  have hmem : g ∈ v.toValuationSubring := PinAux.mem_of_ord_nonneg' v hg h.le
-  refine ⟨hmem, ?_⟩
-  rw [map_zero]
-  have : (⟨g, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
-    rw [IsLocalRing.mem_maximalIdeal]
-    intro hu
-    have h0 := v.ord_coe_unit hu.unit
-    rw [IsUnit.unit_spec] at h0
-    change v.ord g = 0 at h0
-    omega
-  rwa [← IsLocalRing.residue_eq_zero_iff] at this
-
-theorem eq_zero_of_hasValue_algebraMap_zero (v : Place k F) {c : k} (h : v.HasValue (algebraMap k F c) 0) : c = 0 :=
-  (v.hasValue_algebraMap c).unique h
 end ChartOkA2
 
 namespace ChartOkO4
@@ -459,45 +316,6 @@ set_option autoImplicit false
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_zpow' (v : Place K F) (f : F) (n : ℤ) : v.ord (f ^ n) = n * v.ord f := v.ord_zpow f n
-
-theorem ord_prod_zpow {ι : Type*} (v : Place K F) (s : Finset ι) (f : ι → F) (n : ι → ℤ)
-    (hf : ∀ i ∈ s, f i ≠ 0) :
-    v.ord (∏ i ∈ s, f i ^ n i) = ∑ i ∈ s, n i * v.ord (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [Place.ord_one]
-  | insert i s hi ih =>
-    rw [Finset.prod_insert hi, Finset.sum_insert hi]
-    have hfi : f i ≠ 0 := hf i (Finset.mem_insert_self i s)
-    have hrest : ∀ j ∈ s, f j ≠ 0 := fun j hj => hf j (Finset.mem_insert_of_mem hj)
-    have hprod : ∏ j ∈ s, f j ^ n j ≠ 0 := Finset.prod_ne_zero_iff.mpr fun j hj => zpow_ne_zero _ (hrest j hj)
-    rw [v.ord_mul (zpow_ne_zero _ hfi) hprod, v.ord_zpow, ih hrest]
-
-theorem ord_mul_mul_prod_zpow {ι : Type*} (v : Place K F) (ρ g : F) (hρ : ρ ≠ 0) (hg : g ≠ 0)
-    (s : Finset ι) (f : ι → F) (n : ι → ℤ) (hf : ∀ i ∈ s, f i ≠ 0) :
-    v.ord (ρ * g * ∏ i ∈ s, f i ^ n i) = v.ord ρ + v.ord g + ∑ i ∈ s, n i * v.ord (f i) := by
-  have hprod : ∏ i ∈ s, f i ^ n i ≠ 0 := Finset.prod_ne_zero_iff.mpr fun i hi => zpow_ne_zero _ (hf i hi)
-  rw [v.ord_mul (mul_ne_zero hρ hg) hprod, v.ord_mul hρ hg, ord_prod_zpow v s f n hf]
-
-theorem sum_mul_ord_unif (W : Finset (Place K F)) (f : Place K F → F) (n : Place K F → ℤ)
-    (w : Place K F) (hw : w ∈ W)
-    (hunif : ∀ w' ∈ W, w.ord (f w') = if w' = w then 1 else 0) :
-    ∑ w' ∈ W, n w' * w.ord (f w') = n w := by
-  classical
-  rw [Finset.sum_eq_single_of_mem w hw]
-  · rw [hunif w hw, if_pos rfl, mul_one]
-  · intro w' hw' hne
-    rw [hunif w' hw', if_neg hne, mul_zero]
-
-theorem ord_corrected_eq (W : Finset (Place K F)) (ρ g : F) (hρ : ρ ≠ 0) (hg : g ≠ 0)
-    (f : Place K F → F) (n : Place K F → ℤ) (hf : ∀ w' ∈ W, f w' ≠ 0)
-    (w : Place K F) (hw : w ∈ W) (hgw : w.ord g = 0)
-    (hunif : ∀ w' ∈ W, w.ord (f w') = if w' = w then 1 else 0)
-    (s_o : ℤ) (hEND : w.ord ρ = s_o) :
-    w.ord (ρ * g * ∏ w' ∈ W, f w' ^ n w') = s_o + n w := by
-  rw [ord_mul_mul_prod_zpow w ρ g hρ hg W f n hf, sum_mul_ord_unif W f n w hw hunif, hEND, hgw, add_zero]
-
 end ChartOkO4
 
 namespace ChartOkO4
@@ -508,23 +326,6 @@ open Classical
 set_option autoImplicit false
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem sum_mul_ord_unif' (W : Finset (Place K F)) (f : Place K F → F) (n : Place K F → ℤ)
-    (v : Place K F) (w : Place K F) (hw : w ∈ W)
-    (hunif : ∀ w' ∈ W, v.ord (f w') = if w' = w then 1 else 0) :
-    ∑ w' ∈ W, n w' * v.ord (f w') = n w := by
-  rw [Finset.sum_eq_single_of_mem w hw]
-  · rw [hunif w hw, if_pos rfl, mul_one]
-  · intro w' hw' hne
-    rw [hunif w' hw', if_neg hne, mul_zero]
-
-theorem ord_corrected_eq' (W : Finset (Place K F)) (ρ g : F) (hρ : ρ ≠ 0) (hg : g ≠ 0)
-    (f : Place K F → F) (n : Place K F → ℤ) (hf : ∀ w' ∈ W, f w' ≠ 0)
-    (v : Place K F) (w : Place K F) (hw : w ∈ W) (hgv : v.ord g = 0)
-    (hunif : ∀ w' ∈ W, v.ord (f w') = if w' = w then 1 else 0)
-    (s_o : ℤ) (hEND : v.ord ρ = s_o) :
-    v.ord (ρ * g * ∏ w' ∈ W, f w' ^ n w') = s_o + n w := by
-  rw [ord_mul_mul_prod_zpow v ρ g hρ hg W f n hf, sum_mul_ord_unif' W f n v w hw hunif, hEND, hgv, add_zero]
 
 end ChartOkO4
 
@@ -554,44 +355,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
 theorem ne_zero_of_ord_ne_zero {v : Place K F} {g : F} (h : v.ord g ≠ 0) : g ≠ 0 := by
   rintro rfl; exact h (Place.ord_zero v)
-
-theorem prod_zpow_ne_zero (W : Finset (Place K F)) (f : Place K F → F) (n : Place K F → ℤ)
-    (hf : ∀ w ∈ W, f w ≠ 0) : ∏ w ∈ W, f w ^ n w ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun w hw => zpow_ne_zero _ (hf w hw)
-
-theorem unifFst_facts (W : Finset (Place K F)) (cusp : Place K F) (hcusp : cusp ∉ W)
-    (π : Place K F → F)
-    (hunif : ∀ w' ∈ W, ∀ v : Place K F,
-      v.ord (π w') = (Finsupp.single w' 1 - Finsupp.single cusp 1 : Place K F →₀ ℤ) v) :
-    (∀ w' ∈ W, π w' ≠ 0) ∧
-    (∀ w ∈ W, ∀ w' ∈ W, w.ord (π w') = if w' = w then 1 else 0) := by
-  refine ⟨fun w' hw' => ne_zero_of_ord_ne_zero (v := w') ?_, fun w hw w' hw' => ?_⟩
-  · rw [hunif w' hw' w', Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_pos rfl,
-      if_neg (fun h : cusp = w' => hcusp (by rw [h]; exact hw'))]
-    norm_num
-  · rw [hunif w' hw' w, Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply,
-      if_neg (fun h : cusp = w => hcusp (by rw [h]; exact hw))]
-    simp
-
-theorem unifSnd_facts (W : Finset (Place K F)) (cusp : Place K F) (hcusp : cusp ∉ W)
-    (φ : Place K F → Place K F) (hφ : Function.Injective φ) (hφcusp : φ cusp = cusp)
-    (π' : Place K F → F)
-    (hunif : ∀ w' ∈ W, ∀ v : Place K F,
-      v.ord (π' w') = (Finsupp.single (φ w') 1 - Finsupp.single cusp 1 : Place K F →₀ ℤ) v) :
-    (∀ w' ∈ W, π' w' ≠ 0) ∧
-    (∀ w ∈ W, ∀ w' ∈ W, (φ w).ord (π' w') = if w' = w then 1 else 0) := by
-  have hne : ∀ w ∈ W, cusp ≠ φ w := by
-    intro w hw h
-    have : φ cusp = φ w := by rw [hφcusp]; exact h
-    exact hcusp (hφ this ▸ hw)
-  refine ⟨fun w' hw' => ne_zero_of_ord_ne_zero (v := φ w') ?_, fun w hw w' hw' => ?_⟩
-  · rw [hunif w' hw' (φ w'), Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_pos rfl,
-      if_neg (hne w' hw')]
-    norm_num
-  · rw [hunif w' hw' (φ w), Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_neg (hne w hw)]
-    by_cases h : w' = w
-    · subst h; simp
-    · rw [if_neg (fun h' => h (hφ h')), if_neg h]; simp
 
 end Unif
 
@@ -651,17 +414,6 @@ namespace Place
 p2m_export "AlgebraicCurve.Place" "ext ResidueField ord ord_zero ord_one ord_mul ord_coe_unit ord_zpow ord_unit_smul_zpow exists_unit_mul_zpow ord_smul algebraMap_mem' toValuationSubring mk HasValue hasValue_algebraMap evalAt"
 p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 set_option autoImplicit false
-theorem ord_algebraMap_mul'' {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (v : Place K F) {c : K} (hc : c ≠ 0) (g : F) : v.ord (algebraMap K F c * g) = v.ord g := by
-  rcases eq_or_ne g 0 with rfl | hg
-  · rw [mul_zero]
-  · rw [v.ord_mul ((map_ne_zero _).mpr hc) hg]
-    have hu : IsUnit (⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring) :=
-      (v.hasValue_algebraMap c).isUnit hc
-    have h0 := v.ord_coe_unit hu.unit
-    rw [IsUnit.unit_spec] at h0
-    change v.ord (algebraMap K F c) = 0 at h0
-    rw [h0, zero_add]
 end AlgebraicCurve.Place
 
 namespace PinH
@@ -677,10 +429,6 @@ theorem not_dvd_div (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)
 theorem phi_injective (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) [NeZero (M / p)]
     (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] : Function.Injective (qExpFrobeniusPlaceModL (ResidueField ↥A) (ΓN p M H hpM) p) :=
   (ModularCurve.qExpFrobeniusPlaceModL_bijective (ResidueField ↥A) p (ΓN p M H hpM)).1
-
-theorem phi_surjective (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) [NeZero (M / p)]
-    (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] : Function.Surjective (qExpFrobeniusPlaceModL (ResidueField ↥A) (ΓN p M H hpM) p) :=
-  (ModularCurve.qExpFrobeniusPlaceModL_bijective (ResidueField ↥A) p (ΓN p M H hpM)).2
 
 theorem delta_comm (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) [NeZero (M / p)]
     (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] (hpM2 : ¬ p ^ 2 ∣ M)
@@ -732,18 +480,6 @@ theorem fixed_delta_iff (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMo
   rw [key (qExpFrobeniusPlaceModL (ResidueField ↥A) (ΓN p M H hpM) p (δ v)), key v]
   exact hδinj.eq_iff
 
-theorem ss_fixed (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) [NeZero (M / p)]
-    (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
-    (δ : Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) → Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)))
-    (SS : Finset (Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) × Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A))))
-    (hSS : ∀ s, s ∈ SS ↔ s ∈ ssNodePairsQExp (ResidueField ↥A) (ΓN p M H hpM) p)
-    (hFix : ∀ y ∈ ssPlacesQExp (ResidueField ↥A) (ΓN p M H hpM) p, JHPlaceSpecialization.Fixed p M H hpM A δ y ∧ JHPlaceSpecialization.Fixed p M H hpM A δ (qExpFrobeniusPlaceModL (ResidueField ↥A) (ΓN p M H hpM) p y)) :
-    ∀ s ∈ SS, JHPlaceSpecialization.Fixed p M H hpM A δ s.1 ∧ JHPlaceSpecialization.Fixed p M H hpM A δ s.2 := by
-  intro s hs
-  obtain ⟨hss2, hs1⟩ := (ModularCurve.mem_ssNodePairsQExp_iff s).mp ((hSS s).mp hs)
-  refine ⟨?_, (hFix _ hss2).1⟩
-  rw [hs1]; exact (hFix _ hss2).2
-
 theorem ss_fst_eq_snd (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) [NeZero (M / p)]
     (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
     (SS : Finset (Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) × Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A))))
@@ -777,24 +513,6 @@ theorem ss_nonempty (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)
     (ModularCurve.Gamma1_le_GammaH (M / p) (infSubgroup p M H hpM)) (CohCarrier.GammaH_le_Gamma0 (infSubgroup p M H hpM))
     p (not_dvd_div p M H hpM hpM2) (ResidueField ↥A)
   exact ⟨(qExpFrobeniusPlaceModL (ResidueField ↥A) (ΓN p M H hpM) p y, y), (hSS _).mpr (ModularCurve.frob_mk_mem_ssNodePairsQExp hy)⟩
-
-theorem not_fixed_of_strict (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) [NeZero (M / p)]
-    (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] (hpM2 : ¬ p ^ 2 ∣ M)
-    (Psp : JHPlaceSpecialization p M H hpM A)
-    (α β : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hα : α.IsIntegral) (hβ : β.IsIntegral)
-    (pb : (ZMod (M / p))ˣ)
-    (δ : Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) → Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)))
-    (hδ : ∀ v, δ v = SemilinearAut.ofAlgAut (diamondActionModL (ResidueField ↥A) (M / p) (infSubgroup p M H hpM) (CuspForm.gammaLift (M / p) pb)) • v) (V : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) :
-    (Psp.IsStrictFst α β hα hβ δ V → ¬ JHPlaceSpecialization.Fixed p M H hpM A δ (Psp.reduceFst α hα V)) ∧
-    (Psp.IsStrictSnd α β hα hβ δ V → ¬ JHPlaceSpecialization.Fixed p M H hpM A δ (Psp.reduceSnd β hβ δ V)) ∧
-    (Psp.IsStrictSnd α β hα hβ δ V → ¬ JHPlaceSpecialization.Fixed p M H hpM A δ (Psp.reduceFst α hα V)) ∧
-    (Psp.IsStrictFst α β hα hβ δ V → ¬ JHPlaceSpecialization.Fixed p M H hpM A δ (Psp.reduceSnd β hβ δ V)) := by
-  refine ⟨fun h => h.2, fun h => h.2, fun h hf => h.2 ?_, fun h hf => h.2 ?_⟩
-  · rw [h.1] at hf
-    exact (fixed_phi_iff p M H hpM A hpM2 pb δ hδ _).mp hf
-  · rw [← h.1] at hf
-    exact (fixed_phi_iff p M H hpM A hpM2 pb δ hδ _).mp ((fixed_delta_iff p M H hpM A hpM2 pb δ hδ _).mp hf)
 
 section L7generic
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]

@@ -51,9 +51,6 @@ theorem evalAt_eq_of_ord_sub_algebraMap_pos {f : FF} (c : K) (hfc : f - algebraM
   rw [hsplit, map_add, hres0, zero_add]
   exact w.residueInv_algebraMap c
 
-theorem evalAt_eq_zero_of_ord_pos {f : FF} (hf : f ≠ 0) (h : 0 < w.ord f) : w.evalAt f = 0 := by
-  apply evalAt_eq_of_ord_sub_algebraMap_pos w (0 : K) <;> simpa using ‹_›
-
 end Ord
 
 section Level

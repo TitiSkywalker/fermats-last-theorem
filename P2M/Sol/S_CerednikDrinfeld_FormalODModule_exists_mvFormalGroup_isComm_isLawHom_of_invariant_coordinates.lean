@@ -262,25 +262,6 @@ theorem subst_uLR_injective : Function.Injective (MvPowerSeries.subst (R := B) (
   rw [subst_uLR_eq u hu0, subst_uLR_eq u hu0, subst_xuR_eq u hu0, subst_xuR_eq u hu0] at h
   exact subst_uT_injective X I u hu0 hdesc 2 (hsw (subst_uT_injective X I u hu0 hdesc 2 (hsw h)))
 
-omit hdesc in
-include hu0 in
-
-theorem constantCoeff_subst_u (W : MvPowerSeries (Fin 2) B) :
-    constantCoeff (MvPowerSeries.subst u W) = constantCoeff W := by
-  have hu := hasSubst_of_constantCoeff_zero hu0
-  have hW' : constantCoeff (W - MvPowerSeries.C (constantCoeff W)) = 0 := by
-    rw [map_sub, MvPowerSeries.constantCoeff_C, sub_self]
-  have h0 : constantCoeff (MvPowerSeries.subst u (W - MvPowerSeries.C (constantCoeff W))) = 0 :=
-    MvPowerSeries.constantCoeff_subst_eq_zero hu hu0 hW'
-  have hC : MvPowerSeries.substAlgHom (R := B) hu (MvPowerSeries.C (constantCoeff W)) =
-      MvPowerSeries.C (σ := Fin 2) (constantCoeff W) := by
-    rw [MvPowerSeries.c_eq_algebraMap]
-    exact AlgHom.commutes _ _
-  have hsplit : MvPowerSeries.subst u W =
-      MvPowerSeries.subst u (W - MvPowerSeries.C (constantCoeff W)) + MvPowerSeries.C (constantCoeff W) := by
-    rw [← MvPowerSeries.coe_substAlgHom hu, map_sub, hC, sub_add_cancel]
-  rw [hsplit, map_add, h0, MvPowerSeries.constantCoeff_C, zero_add]
-
 end Four
 
 end P2mD2
@@ -601,35 +582,6 @@ theorem constantCoeff_subst_of_constantCoeff_zero {σ τ : Type} [Finite σ] (a 
     rw [← MvPowerSeries.coe_substAlgHom hA, map_sub, hC, sub_add_cancel]
   rw [hsplit, map_add, h0, MvPowerSeries.constantCoeff_C, zero_add]
 
-include hu0 hdesc in
-
-theorem subst_block_injective {σ : Type} [Finite σ] (n : ℕ) (ε : σ ≃ Fin 2 ⊕ Fin n)
-    (a : σ → MvPowerSeries σ B) (ha : ∀ s, constantCoeff (a s) = 0)
-    (hε : ∀ s, MvPowerSeries.rename ε (a s) = uT u n (ε s)) :
-    Function.Injective (MvPowerSeries.subst (R := B) a) := by
-  have hρ : Function.Injective (MvPowerSeries.rename (R := B) (ε : σ → Fin 2 ⊕ Fin n)) :=
-    MvPowerSeries.rename_injective (R := B) ε.toEmbedding
-  have hL : ∀ W : MvPowerSeries σ B, MvPowerSeries.rename ε (MvPowerSeries.subst a W) =
-      MvPowerSeries.subst (fun s => MvPowerSeries.rename ε (a s)) W :=
-    fun W => rename_subst _ a ha W
-  have hR : ∀ W : MvPowerSeries σ B, MvPowerSeries.subst (uT u n) (MvPowerSeries.rename ε W) =
-      MvPowerSeries.subst (fun s => MvPowerSeries.subst (uT u n) (MvPowerSeries.X (ε s) : MvPowerSeries (Fin 2 ⊕ Fin n) B)) W := by
-    intro W
-    rw [MvPowerSeries.rename_eq_subst,
-      MvPowerSeries.subst_comp_subst_apply (MvPowerSeries.HasSubst.X_comp _) (hasSubst_uT u hu0 n)]
-    rfl
-  have hcomm : ∀ W : MvPowerSeries σ B, MvPowerSeries.rename ε (MvPowerSeries.subst a W) =
-      MvPowerSeries.subst (uT u n) (MvPowerSeries.rename ε W) := by
-    intro W
-    rw [hL, hR]
-    congr 1
-    funext s
-    rw [hε s, subst_X (hasSubst_uT u hu0 n)]
-  intro W W' h
-  apply hρ
-  apply subst_uT_injective X I u hu0 hdesc n
-  rw [← hcomm, ← hcomm, h]
-
 noncomputable abbrev ren₀ : MvPowerSeries (Fin 2) B →ₐ[B] MvPowerSeries (Fin 2 ⊕ Fin 0) B :=
   MvPowerSeries.rename (Sum.inl : Fin 2 → Fin 2 ⊕ Fin 0)
 
@@ -700,11 +652,6 @@ theorem uTτ_def (τ : Type) : uTτ u τ =
     Sum.elim
       (fun j => MvPowerSeries.subst (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ τ) B)) (u j))
       (fun t => MvPowerSeries.X (Sum.inr t)) := rfl
-
-theorem uLR_def : uLR u =
-    Sum.elim
-      (fun j => MvPowerSeries.subst (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (u j))
-      (fun j => MvPowerSeries.subst (fun l => (MvPowerSeries.X (Sum.inr l) : MvPowerSeries (Fin 2 ⊕ Fin 2) B)) (u j)) := rfl
 
 omit X I hdesc in
 include hu0 in

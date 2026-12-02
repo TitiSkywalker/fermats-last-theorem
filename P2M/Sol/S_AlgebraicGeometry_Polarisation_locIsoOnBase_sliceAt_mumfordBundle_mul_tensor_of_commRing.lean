@@ -62,9 +62,6 @@ theorem Spt_mul_Spt (x y : SchemeHomOver t f) :
   rw [L.overHomToSchemeHomOver_mul, Spt, Spt, Spt, overHomToSchemeHomOver_schemeHomOverToOverHom,
     overHomToSchemeHomOver_schemeHomOverToOverHom, overHomToSchemeHomOver_schemeHomOverToOverHom, sndPoint_mul]
 
-theorem left_Spt (x : SchemeHomOver t f) : (Spt L t x).left = pullback.snd f t ≫ x.1 := rfl
-theorem left_Fpt : (Fpt L t).left = pullback.fst f t := rfl
-
 abbrev Efac (𝓛 : A.Modules) : (pullback f t).Modules :=
   (Scheme.Modules.pullback (Y (f := f) t).hom).obj ((Scheme.Modules.pullback (L.one (𝟙 (Spec (CommRingCat.of S)))).1).obj 𝓛)
 

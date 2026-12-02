@@ -17,12 +17,6 @@ theorem not_X_one_dvd_X_zero (k : Type) [CommRing k] [Nontrivial k] :
   have := congrArg (MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (1 : k) else 0)) hg
   simp at this
 
-theorem not_X_zero_dvd_X_one (k : Type) [CommRing k] [Nontrivial k] :
-    ¬ (X (0 : Fin 2) : MvPolynomial (Fin 2) k) ∣ X 1 := by
-  rintro ⟨g, hg⟩
-  have := congrArg (MvPolynomial.eval (fun i : Fin 2 => if i = 0 then (0 : k) else 1)) hg
-  simp at this
-
 theorem X_dvd_of_X_dvd_pow (k : Type) [CommRing k] [IsDomain k] (i : Fin 2) (f : MvPolynomial (Fin 2) k)
     (n : ℕ) (h : (X i : MvPolynomial (Fin 2) k) ∣ f ^ n) : n = 0 ∨ (X i : MvPolynomial (Fin 2) k) ∣ f := by
   induction n with

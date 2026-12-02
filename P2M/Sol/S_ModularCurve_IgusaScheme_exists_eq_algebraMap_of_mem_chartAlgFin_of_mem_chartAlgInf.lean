@@ -19,9 +19,6 @@ local notation "ℤℓ" => ↥(GaloisRep.ratLocalizedAt ℓ)
 set_option quotPrecheck false in
 local notation "F" => ↥(modularFunctionFieldFull N)
 
-omit [NeZero N] [Fact ℓ.Prime] in
-theorem algebraMap_eq (r : ℤℓ) : algebraMap ℤℓ F r = algebraMap ℚ F (r : ℚ) := rfl
-
 set_option synthInstance.maxHeartbeats 1600000 in
 
 theorem mem_valuationSubring_of_mem_chartAlg {S : Set F} {x : F} (hx : x ∈ chartAlg N ℓ S)

@@ -112,25 +112,6 @@ theorem le_orderTop_qExpand {n : ℕ} [NeZero n] (f : LaurentSeries K) (e : ℤ)
     omega
   · exact qExpand_coeff_of_not_dvd n f hdvd
 
-theorem le_orderTop_slot (N : ℕ) [NeZero N] (ζ : Kˣ) (a b : ℕ) (ha : a ∈ N.divisors) :
-    ((-((N : ℤ) * N) : ℤ) : WithTop ℤ) ≤
-      (if h : a = 0 then (0 : LaurentSeries K) else
-        letI : NeZero a := ⟨h⟩; qExpand K (a * a) (qTwist (ζ ^ (b * a)) (coeffEmb K jq))).orderTop := by
-  have ha0 : a ≠ 0 := Nat.ne_of_gt (Nat.pos_of_mem_divisors ha)
-  rw [dif_neg ha0]
-  letI : NeZero a := ⟨ha0⟩
-  haveI : NeZero (a * a) := ⟨mul_ne_zero ha0 ha0⟩
-  have hle : a ≤ N := Nat.divisor_le ha
-  have h1 := le_orderTop_qExpand K (n := a * a) (qTwist (ζ ^ (b * a)) (coeffEmb K jq)) (-1)
-    (fun k hk => by rw [qTwist_coeff, coeffEmb_jq_coeff_of_lt K hk, mul_zero])
-  refine le_trans ?_ h1
-  have : -((N : ℤ) * N) ≤ ((a * a : ℕ) : ℤ) * (-1) := by
-    have : (a : ℤ) * a ≤ (N : ℤ) * N := by
-      have := Nat.mul_le_mul hle hle
-      exact_mod_cast this
-    push_cast; linarith
-  exact_mod_cast this
-
 theorem coeff_evalAtJ (c : Polynomial ℤ) (k : ℤ) :
     (evalAtJ c).coeff k = ∑ i ∈ Finset.range (c.natDegree + 1), (c.coeff i : ℚ) * (jq ^ i).coeff k := by
   rw [evalAtJ_def]

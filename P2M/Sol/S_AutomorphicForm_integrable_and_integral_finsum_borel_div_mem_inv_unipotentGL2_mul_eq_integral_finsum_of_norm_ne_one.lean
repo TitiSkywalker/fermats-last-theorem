@@ -260,10 +260,6 @@ theorem globalPoints_unipotent (s : L) : globalPoints (𝓞 L) L (unipotentGL2 s
 
 theorem θ_ιA (s : L) : θ K L D σ (ιA L s) = ιA L (σ s) := D.compat σ s
 
-theorem θ_symm_ιA (s : L) : (θ K L D σ).symm (ιA L s) = ιA L (σ.symm s) := by
-  apply (θ K L D σ).injective
-  rw [RingEquiv.apply_symm_apply, θ_ιA, AlgEquiv.apply_symm_apply]
-
 theorem unipotent_mul_globalPoints_diag2 (p q : Lˣ) (u : AdeleRing (𝓞 L) L) :
     unipotentGL2 u * globalPoints (𝓞 L) L (diag2 p q) =
       globalPoints (𝓞 L) L (diag2 p q) * unipotentGL2 (ιA L ((p⁻¹ * q : Lˣ) : L) * u) := by

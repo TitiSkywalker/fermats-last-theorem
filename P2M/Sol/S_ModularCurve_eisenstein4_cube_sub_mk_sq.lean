@@ -69,17 +69,6 @@ example : PowerSeries.coeff 2
     Finset.sum_pair (by norm_num : (1 : ℕ) ≠ 2)]
   norm_num
 
-def eisenstein6 : PowerSeries ℤ :=
-  PowerSeries.mk fun n => if n = 0 then 1 else -504 * ∑ d ∈ n.divisors, (d : ℤ) ^ 5
-
-theorem qExpansion_E6_eq_map_eisenstein6 :
-    UpperHalfPlane.qExpansion 1 ⇑ModularForm.E₆ = PowerSeries.map (Int.castRingHom ℂ) eisenstein6 :=
-  qExpansion_E6_eq_map_mk
-
-theorem eisenstein4_cube_sub_eisenstein6_sq :
-    eisenstein4 ^ 3 - eisenstein6 ^ 2 = 1728 * (PowerSeries.X * dedekindEtaUnit) :=
-  eisenstein4_cube_sub_mk_sq
-
 end ModularCurve
 
 end

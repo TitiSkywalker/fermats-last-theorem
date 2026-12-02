@@ -349,8 +349,6 @@ theorem hasDerivAt_psiK_negI_xIw (κ : ℂ) (y : ℝ) :
   rw [one_smul] at h3
   exact h3
 
-theorem psiK_zero (κ : ℂ) : psiK κ 0 = 1 := by simp [psiK]
-
 variable {n : ℕ} (F : Fin (n + 1) → GL (Fin 2) ℂ → ℂ) (κ : ℂ)
   (Ei : ℝ → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) (Mi : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ)
   (hN : ∀ (p : Fin (n + 1)) (x : ℂ) (h : GL (Fin 2) ℂ), F p (unipotentGL2 x * h) = psiK κ x * F p h)

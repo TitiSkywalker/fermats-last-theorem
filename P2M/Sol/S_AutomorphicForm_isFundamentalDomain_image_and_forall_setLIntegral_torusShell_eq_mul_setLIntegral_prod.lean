@@ -82,113 +82,6 @@ theorem Ψ_injective (hθi : Function.Injective θ) : Function.Injective (Ψ K L
     simpa [← mul_assoc] using this
   exact Prod.ext rfl (hθi hθ)
 
-theorem sigmaAdelicAct_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
-    AutomorphicForm.sigmaAdelicAct K L D σ (AutomorphicForm.centralScalar (𝓞 L) L z) =
-      AutomorphicForm.centralScalar (𝓞 L) L (D.unitsAct σ z) := by
-  apply Units.ext
-  ext i j
-  rw [AutomorphicForm.sigmaAdelicAct, Matrix.GeneralLinearGroup.map_apply]
-  by_cases hij : i = j
-  · subst hij
-    rw [NumberField.AdelicVolume.centralScalar_apply_eq, NumberField.AdelicVolume.centralScalar_apply_eq]
-    rfl
-  · rw [NumberField.AdelicVolume.centralScalar_apply_ne _ hij, NumberField.AdelicVolume.centralScalar_apply_ne _ hij,
-      map_zero]
-
-theorem sigmaAdelicAct_diagOne (u : (AdeleRing (𝓞 L) L)ˣ) :
-    AutomorphicForm.sigmaAdelicAct K L D σ (diagOne u) = diagOne (D.unitsAct σ u) := by
-  apply Units.ext
-  ext i j
-  rw [AutomorphicForm.sigmaAdelicAct, Matrix.GeneralLinearGroup.map_apply]
-  show ((D.act σ : RingAut (AdeleRing (𝓞 L) L)).toRingHom) ((diagOne u : Matrix (Fin 2) (Fin 2) _) i j) =
-    (diagOne (D.unitsAct σ u) : Matrix (Fin 2) (Fin 2) _) i j
-  rw [diagOne_coe_apply, diagOne_coe_apply]
-  have hu : (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (u : AdeleRing (𝓞 L) L) =
-      ((D.unitsAct σ u : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) := rfl
-  fin_cases i <;> fin_cases j <;> simp [hu]
-
-theorem sigmaAdelicAct_Ψ (hfix : ∀ a, D.unitsAct σ (θ a) = θ a)
-    (z : (AdeleRing (𝓞 L) L)ˣ) (a : (AdeleRing (𝓞 K) K)ˣ) :
-    AutomorphicForm.sigmaAdelicAct K L D σ (Ψ K L θ (z, a)) = Ψ K L θ (D.unitsAct σ z, a) := by
-  rw [Ψ_apply, Ψ_apply, map_mul, sigmaAdelicAct_centralScalar, sigmaAdelicAct_diagOne, hfix]
-
-theorem Ψ_mem (H : Subgroup (AdelicGL2 (𝓞 L) L))
-    (hH : ∀ h : (AdelicGL2 (𝓞 L) L), h ∈ H ↔
-      ((h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0 ∧ (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0 ∧
-       AutomorphicForm.sigmaAdelicAct K L D σ h * h⁻¹ ∈ Subgroup.center (AdelicGL2 (𝓞 L) L)))
-    (hfix : ∀ a, D.unitsAct σ (θ a) = θ a)
-    (z : (AdeleRing (𝓞 L) L)ˣ) (a : (AdeleRing (𝓞 K) K)ˣ) : Ψ K L θ (z, a) ∈ H := by
-  rw [hH]
-  refine ⟨by simp [Ψ_val], by simp [Ψ_val], ?_⟩
-  rw [sigmaAdelicAct_Ψ K L D σ θ hfix]
-  have : Ψ K L θ (D.unitsAct σ z, a) * (Ψ K L θ (z, a))⁻¹ = Ψ K L θ ((D.unitsAct σ z) * z⁻¹, 1) := by
-    rw [← map_inv, ← map_mul]; congr 1; ext <;> simp
-  rw [this, Ψ_apply]
-  show AutomorphicForm.centralScalar (𝓞 L) L (D.unitsAct σ z * z⁻¹) * diagOne (θ 1) ∈ _
-  rw [map_one, map_one, mul_one]
-  exact centralScalar_mem_center L _
-
-theorem exists_Ψ_eq (H : Subgroup (AdelicGL2 (𝓞 L) L))
-    (hH : ∀ h : (AdelicGL2 (𝓞 L) L), h ∈ H ↔
-      ((h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0 ∧ (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0 ∧
-       AutomorphicForm.sigmaAdelicAct K L D σ h * h⁻¹ ∈ Subgroup.center (AdelicGL2 (𝓞 L) L)))
-    (hθr : ∀ b : (AdeleRing (𝓞 L) L)ˣ, D.unitsAct σ b = b → b ∈ Set.range θ)
-    (h : (AdelicGL2 (𝓞 L) L)) (hh : h ∈ H) : ∃ p, Ψ K L θ p = h := by
-  obtain ⟨h10, h01, hcen⟩ := (hH h).mp hh
-
-  set M : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L) := (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) with hM
-  have hdet : IsUnit (M 0 0 * M 1 1) := by
-    have : M.det = M 0 0 * M 1 1 := by rw [Matrix.det_fin_two, h10, h01]; ring
-    rw [← this, hM]
-    exact Matrix.isUnits_det_units h
-  obtain ⟨u, hu⟩ := isUnit_of_mul_isUnit_left hdet
-  obtain ⟨v, hv⟩ := isUnit_of_mul_isUnit_right hdet
-
-  rw [Matrix.GeneralLinearGroup.center_eq_range_scalar] at hcen
-  obtain ⟨w, hw⟩ := hcen
-  have hσh : AutomorphicForm.sigmaAdelicAct K L D σ h = AutomorphicForm.centralScalar (𝓞 L) L w * h := by
-    show _ = Matrix.GeneralLinearGroup.scalar (Fin 2) w * h
-    rw [hw, inv_mul_cancel_right]
-  have hent : ∀ i : Fin 2, (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (M i i) = (w : AdeleRing (𝓞 L) L) * M i i := by
-    have key : ∀ i : Fin 2, (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (M i i) =
-        ∑ j : Fin 2, ((AutomorphicForm.centralScalar (𝓞 L) L w : AdelicGL2 (𝓞 L) L) :
-          Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j * M j i := by
-      intro i
-      have h1 := congrArg (fun g : (AdelicGL2 (𝓞 L) L) => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i i) hσh
-      rw [AutomorphicForm.sigmaAdelicAct, Matrix.GeneralLinearGroup.map_apply, Matrix.GeneralLinearGroup.coe_mul,
-        Matrix.mul_apply] at h1
-      exact h1
-    intro i
-    rw [key i, Fin.sum_univ_two, NumberField.AdelicVolume.centralScalar_val]
-    have hM10 : M 1 0 = 0 := h10
-    have hM01 : M 0 1 = 0 := h01
-    fin_cases i <;> simp [Matrix.diagonal, hM10, hM01]
-  have hσu : D.unitsAct σ u = w * u := by
-    apply Units.ext
-    show (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (u : AdeleRing (𝓞 L) L) = (w : AdeleRing (𝓞 L) L) * u
-    rw [hu]; exact hent 0
-  have hσv : D.unitsAct σ v = w * v := by
-    apply Units.ext
-    show (D.act σ : RingAut (AdeleRing (𝓞 L) L)) (v : AdeleRing (𝓞 L) L) = (w : AdeleRing (𝓞 L) L) * v
-    rw [hv]; exact hent 1
-  have hfixuv : D.unitsAct σ (u * v⁻¹) = u * v⁻¹ := by
-    rw [map_mul, map_inv, hσu, hσv, mul_comm w u, mul_inv_rev, mul_assoc, mul_comm v⁻¹ w⁻¹,
-      mul_inv_cancel_left]
-  obtain ⟨a, ha⟩ := hθr _ hfixuv
-  refine ⟨(v, a), ?_⟩
-  apply Units.ext
-  rw [Ψ_val, ha]
-  ext i j
-  fin_cases i <;> fin_cases j
-  · show (v : AdeleRing (𝓞 L) L) * ((u * v⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = M 0 0
-    rw [← hu, Units.val_mul, ← mul_assoc, mul_comm (v : AdeleRing (𝓞 L) L), mul_assoc, Units.mul_inv, mul_one]
-  · show (0 : AdeleRing (𝓞 L) L) = M 0 1
-    rw [h01]
-  · show (0 : AdeleRing (𝓞 L) L) = M 1 0
-    rw [h10]
-  · show (v : AdeleRing (𝓞 L) L) = M 1 1
-    rw [hv]
-
 end CPMA9
 
 namespace CPMA9
@@ -898,14 +791,6 @@ include hcH in
 theorem ofReal_cH_ne_zero : ENNReal.ofReal cH ≠ 0 := by
   rw [Ne, ENNReal.ofReal_eq_zero, not_le]; exact hcH
 
-include hμ in
-
-theorem setLIntegral_eq_mul (S : Set H) (g : H → ENNReal) :
-    ∫⁻ h in S, g h ∂μH = ENNReal.ofReal cH * ∫⁻ p in e ⁻¹' S, g (e p) ∂(νZL.prod νK) := by
-  obtain ⟨em, hem⟩ := exists_measurableEquiv K L H e
-  rw [hμ, Measure.restrict_smul, lintegral_smul_measure, smul_eq_mul, ← hem, MeasurableEquiv.restrict_map,
-    lintegral_map_equiv]
-
 include hcH hμ in
 
 private theorem _root_.FDT.integrableOn_iff (S : Set H) (g : H → ℂ) :
@@ -916,64 +801,7 @@ private theorem _root_.FDT.integrableOn_iff (S : Set H) (g : H → ℂ) :
   exact integrableOn_map_equiv em
 
 p2m_export "FDT" "integrableOn_iff"
-include hcH hμ in
-
-theorem setIntegral_eq_mul (S : Set H) (g : H → ℂ) :
-    ∫ h in S, g h ∂μH = (cH : ℂ) * ∫ p in e ⁻¹' S, g (e p) ∂(νZL.prod νK) := by
-  obtain ⟨em, hem⟩ := exists_measurableEquiv K L H e
-  rw [hμ, Measure.restrict_smul, integral_smul_measure, ENNReal.toReal_ofReal hcH.le, ← hem,
-    setIntegral_map_equiv, Complex.real_smul]
-
-include hcH hμ in
-
-theorem quasiMeasurePreserving : Measure.QuasiMeasurePreserving e (νZL.prod νK) μH := by
-  obtain ⟨em, hem⟩ := exists_measurableEquiv K L H e
-  refine ⟨hem ▸ em.measurable, ?_⟩
-  rw [hμ]
-  refine Measure.AbsolutelyContinuous.mk fun s _ hs => ?_
-  rw [Measure.smul_apply, smul_eq_mul, mul_eq_zero] at hs
-  exact hs.resolve_left (ofReal_cH_ne_zero cH hcH)
-
-include hμ in
-
-theorem quasiMeasurePreserving_symm : Measure.QuasiMeasurePreserving e.symm μH (νZL.prod νK) := by
-  obtain ⟨em, hem⟩ := exists_measurableEquiv K L H e
-  have hsm : (em.symm : H → _) = e.symm := by
-    funext h
-    apply em.injective
-    rw [em.apply_symm_apply, hem, ContinuousMulEquiv.apply_symm_apply]
-  refine ⟨hsm ▸ em.symm.measurable, ?_⟩
-  rw [hμ, Measure.map_smul, ← hem, ← hsm, MeasurableEquiv.map_symm_map]
-  exact Measure.smul_absolutelyContinuous
-
 end transport
-
-open scoped TensorProduct.RightActions in
-
-theorem preimage_setOf_eq_prod_and_eq_image
-    (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (H : Subgroup (AdelicGL2 (𝓞 L) L))
-    (θ : (AdeleRing (𝓞 K) K)ˣ →* (AdeleRing (𝓞 L) L)ˣ) (hθi : Function.Injective θ)
-    (e : ((AdeleRing (𝓞 L) L)ˣ × (AdeleRing (𝓞 K) K)ˣ) ≃ₜ* H)
-    (he : ∀ p, ((e p : H) : AdelicGL2 (𝓞 L) L) = Ψ K L θ p)
-    (ΩL : Set (AdeleRing (𝓞 L) L)ˣ) (ΩK : Set (AdeleRing (𝓞 K) K)ˣ) :
-    e ⁻¹' {h : H | ∃ z ∈ ΩL, ∃ a ∈ ΩK,
-        (h : AdelicGL2 (𝓞 L) L) = AutomorphicForm.centralScalar (𝓞 L) L z * diagOne (θ a)} = ΩL ×ˢ ΩK ∧
-    {h : H | ∃ z ∈ ΩL, ∃ a ∈ ΩK,
-        (h : AdelicGL2 (𝓞 L) L) = AutomorphicForm.centralScalar (𝓞 L) L z * diagOne (θ a)} = e '' (ΩL ×ˢ ΩK) := by
-  have h1 : e ⁻¹' {h : H | ∃ z ∈ ΩL, ∃ a ∈ ΩK,
-      (h : AdelicGL2 (𝓞 L) L) = AutomorphicForm.centralScalar (𝓞 L) L z * diagOne (θ a)} = ΩL ×ˢ ΩK := by
-    ext p
-    simp only [Set.mem_preimage, Set.mem_setOf_eq, he, Set.mem_prod]
-    constructor
-    · rintro ⟨z, hz, a, ha, hzap⟩
-      have : p = (z, a) := Ψ_injective K L θ hθi (hzap.trans (Ψ_apply K L θ (z, a)).symm)
-      subst this
-      exact ⟨hz, ha⟩
-    · rintro ⟨hz, ha⟩
-      exact ⟨p.1, hz, p.2, ha, Ψ_apply K L θ p⟩
-  refine ⟨h1, ?_⟩
-  rw [← h1, Set.image_preimage_eq _ e.surjective]
 
 end FDT
 

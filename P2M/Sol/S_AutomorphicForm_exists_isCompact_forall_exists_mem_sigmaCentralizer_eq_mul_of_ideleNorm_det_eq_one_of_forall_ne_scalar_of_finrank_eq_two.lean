@@ -225,13 +225,7 @@ def jR : DK K L σ δ₀ →+ RK K L σ δ₀ c where
 @[scoped simp] theorem coe_jR (x : DK K L σ δ₀) :
     ((jR K L σ δ₀ c x : RK K L σ δ₀ c) : MK K L) = jM K L (x : Matrix (Fin 2) (Fin 2) L) := rfl
 
-theorem jR_injective : Function.Injective (jR K L σ δ₀ c) := fun _ _ h =>
-  Subtype.ext (jM_injective K L (congrArg (fun r : RK K L σ δ₀ c => (r : MK K L)) h))
-
 def Λ : AddSubgroup (RK K L σ δ₀ c) := (jR K L σ δ₀ c).range
-
-theorem mem_Λ_iff (r : RK K L σ δ₀ c) : r ∈ Λ K L σ δ₀ c ↔ ∃ x : DK K L σ δ₀, jR K L σ δ₀ c x = r :=
-  Iff.rfl
 
 theorem Λ_mul {r s : RK K L σ δ₀ c} (hr : r ∈ Λ K L σ δ₀ c) (hs : s ∈ Λ K L σ δ₀ c) :
     r * s ∈ Λ K L σ δ₀ c := by
@@ -396,10 +390,6 @@ def algK (k : ιD K L σ δ₀ → K) : ιD K L σ δ₀ → AK := fun i => alge
 omit [NumberField L] [FiniteDimensional K L] in
 theorem algK_zero : algK K L σ δ₀ 0 = 0 := by
   funext i; simp [algK]
-
-omit [NumberField L] [FiniteDimensional K L] in
-theorem algK_injective : Function.Injective (algK K L σ δ₀) := fun _ _ h =>
-  funext fun i => NumberField.AdeleRing.algebraMap_injective (𝓞 K) K (congrFun h i)
 
 theorem eA_algK (k : ιD K L σ δ₀ → K) :
     eA K L σ δ₀ c (algK K L σ δ₀ k) = jR K L σ δ₀ c (∑ i, k i • bD K L σ δ₀ i) := by

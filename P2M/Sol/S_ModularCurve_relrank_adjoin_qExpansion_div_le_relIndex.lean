@@ -311,9 +311,6 @@ theorem qC_mul {k₁ k₂ : ℤ} (f : ModularForm (Δ : Subgroup (GL (Fin 2) ℝ
 theorem qC_add {k : ℤ} (f g : ModularForm (Δ : Subgroup (GL (Fin 2) ℝ)) k) : qC (⇑(f + g)) = qC f + qC g := by
   rw [qC, ModularForm.coe_add, ModularForm.qExpansion_add one_pos (one_mem_strictPeriods hT), map_add]
 
-theorem qC_neg {k : ℤ} (f : ModularForm (Δ : Subgroup (GL (Fin 2) ℝ)) k) : qC (⇑(-f)) = -qC f := by
-  rw [qC, ModularForm.coe_neg, ModularForm.qExpansion_neg one_pos (one_mem_strictPeriods hT), map_neg]
-
 theorem mul_mem_ratioSet {a b : LaurentSeries ℂ} (ha : a ∈ ratioSet Δ) (hb : b ∈ ratioSet Δ) :
     a * b ∈ ratioSet Δ := by
   obtain ⟨k₁, f₁, g₁, hg₁, rfl⟩ := ha
@@ -334,13 +331,6 @@ theorem add_mem_ratioSet {a b : LaurentSeries ℂ} (ha : a ∈ ratioSet Δ) (hb 
   · rw [← qC_ne_zero_iff hT, qC_mul hT]; exact mul_ne_zero h1 h2
   · change qC _ / qC _ + qC _ / qC _ = qC _ / qC _
     rw [qC_add hT, qC_mul hT, qC_mul hT, qC_mul hT, div_add_div _ _ h1 h2]
-
-theorem neg_mem_ratioSet {a : LaurentSeries ℂ} (ha : a ∈ ratioSet Δ) : -a ∈ ratioSet Δ := by
-  obtain ⟨k, f, g, hg, rfl⟩ := ha
-  refine ⟨k, -f, g, hg, ?_⟩
-  change -(qC _ / qC _) = qC _ / qC _
-  rw [qC_neg hT]
-  ring
 
 omit hT in
 theorem inv_mem_ratioSet {a : LaurentSeries ℂ} (ha : a ∈ ratioSet Δ) : a⁻¹ ∈ ratioSet Δ := by

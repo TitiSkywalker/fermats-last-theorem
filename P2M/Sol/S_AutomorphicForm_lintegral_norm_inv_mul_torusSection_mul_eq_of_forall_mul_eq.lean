@@ -125,10 +125,6 @@ theorem map_mul_left {a : E} (ha : IsUnit a) :
   rw [hfun] at h
   rw [h, wt, ENNReal.ofReal_inv_of_pos (norm_pos_iff.2 ((isUnit_iff_norm_ne_zero a).1 ha))]
 
-theorem lintegral_comp_mul_left (H : E → ℝ≥0∞) (hH : Measurable H) {a : E} (ha : IsUnit a) :
-    ∫⁻ y, H (a * y) ∂ν = (wt a)⁻¹ * ∫⁻ y, H y ∂ν := by
-  rw [← lintegral_map hH (measurable_const_mul a), map_mul_left ν ha, lintegral_smul_measure, smul_eq_mul]
-
 end Module
 
 theorem t2Space_GL : T2Space G := AutomorphicForm.t2Space_tensorGL K L F
@@ -161,8 +157,6 @@ theorem measurableMul_GL : MeasurableMul₂ G := inferInstance
 theorem measurableInv_GL : MeasurableInv G := inferInstance
 
 attribute [local instance] measurableMul_GL measurableInv_GL
-
-theorem kit_end : True := trivial
 
 section Sigma
 variable (σ : L ≃ₐ[K] L)

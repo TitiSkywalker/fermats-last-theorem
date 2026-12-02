@@ -92,11 +92,6 @@ theorem eps_smul_lift2 (A B : MvPowerSeries σ k) : (DualNumber.eps : DualNumber
 theorem lift2_add (A B A' B' : MvPowerSeries σ k) : lift2 A B + lift2 A' B' = lift2 (A + A') (B + B') := by
   simp only [lift2, map_add, smul_add]; abel
 
-theorem lift2_mul (A B A' B' : MvPowerSeries σ k) : lift2 A B * lift2 A' B' = lift2 (A * A') (A * B' + B * A') := by
-  simp only [lift2, map_add, map_mul, smul_add, add_mul, mul_add]
-  rw [smul_mul_smul_comm, eps_mul_eps', zero_smul, add_zero, mul_smul_comm, smul_mul_assoc]
-  abel
-
 theorem constantCoeff_lift2 (A B : MvPowerSeries σ k) :
     MvPowerSeries.constantCoeff (lift2 A B) =
       TrivSqZeroExt.inl (MvPowerSeries.constantCoeff A) + DualNumber.eps * TrivSqZeroExt.inl (MvPowerSeries.constantCoeff B) := by

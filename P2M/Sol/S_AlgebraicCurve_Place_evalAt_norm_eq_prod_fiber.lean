@@ -59,21 +59,6 @@ abbrev conductorIdeal : Ideal (integralClosureAt F' v) :=
 omit [Algebra K F'] [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F']
   [CharZero F] in
 
-theorem conductorIdeal_ne_top : conductorIdeal (F' := F') v ≠ ⊤ := by
-
-  obtain ⟨Q, hQmax, hQover⟩ := Ideal.exists_ideal_over_maximal_of_isIntegral
-    (R := v.toValuationSubring) (S := integralClosureAt F' v)
-    (IsLocalRing.maximalIdeal v.toValuationSubring)
-    (fun x hx => by
-      rw [RingHom.mem_ker] at hx
-      rw [show x = 0 from algebraMap_integralClosureAt_injective v (by rw [hx, map_zero])]
-      exact zero_mem _)
-  intro htop
-  exact hQmax.ne_top (top_le_iff.mp (htop ▸ Ideal.map_le_iff_le_comap.mpr hQover.ge))
-
-omit [Algebra K F'] [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F']
-  [CharZero F] in
-
 theorem conductorIdeal_ne_bot : conductorIdeal (F' := F') v ≠ ⊥ := by
   intro h
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
@@ -140,20 +125,6 @@ omit [CharZero F] in
 theorem conductorIdeal_le_fiberCenterPow (hw : w.restrict F = v) :
     conductorIdeal (F' := F') v ≤ fiberCenterPow hw :=
   Ideal.le_pow_ramificationIdx
-
-omit [CharZero F] in
-
-theorem fiberCenterPow_ne_top (hw : w.restrict F = v) : fiberCenterPow hw ≠ ⊤ := by
-  have hpos : 0 < (IsLocalRing.maximalIdeal v.toValuationSubring).ramificationIdx'
-      (fiberCenter F' v hw).asIdeal := by
-    rw [← ramificationIndex_eq_ramificationIdx_fiberCenter _ hw]
-    exact w.ramificationIndex_pos
-  intro htop
-  refine ((fiberCenter F' v hw).isPrime.isMaximal (fiberCenter F' v hw).ne_bot).ne_top
-    (top_le_iff.mp ?_)
-  calc (⊤ : Ideal (integralClosureAt F' v)) = fiberCenterPow hw := htop.symm
-    _ ≤ (fiberCenter F' v hw).asIdeal ^ 1 := Ideal.pow_le_pow_right hpos
-    _ = (fiberCenter F' v hw).asIdeal := pow_one _
 
 noncomputable scoped instance fiberCenterPowQuotientAlgebra (hw : w.restrict F = v) :
     Algebra (IsLocalRing.ResidueField v.toValuationSubring)

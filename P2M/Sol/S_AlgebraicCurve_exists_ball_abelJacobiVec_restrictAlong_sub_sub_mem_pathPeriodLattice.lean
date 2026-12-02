@@ -79,16 +79,6 @@ theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) :
   by_contra hf
   exact absurd (ord_neg_of_not_mem v hf) (not_lt.2 h)
 
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) :
-    0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  by_cases hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)
-  · have := v.ord_coe_unit hu.unit
-    rw [IsUnit.unit_spec] at this
-    exact le_of_eq this.symm
-  · exact (ord_pos_of_not_isUnit v (fun h0 => hf0 (by simpa using congrArg Subtype.val h0)) hu).le
-
 theorem finite_setOf_not_mem [HasPrincipalDivisors K F] (f : F) :
     {w : Place K F | f ∉ w.toValuationSubring}.Finite := by
   by_cases hf0 : f = 0
@@ -101,14 +91,6 @@ theorem finite_setOf_not_mem [HasPrincipalDivisors K F] (f : F) :
   have h := ord_neg_of_not_mem w hw
   rw [← hD w] at h
   simpa [Finsupp.mem_support_iff] using h.ne
-
-theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K F] {f : F} (hf0 : f ≠ 0) :
-    {w : Place K F | w.ord f ≠ 0}.Finite := by
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
-  refine (D.support.finite_toSet).subset fun w hw => ?_
-  have h : w.ord f ≠ 0 := hw
-  rw [← hD w] at h
-  simpa [Finsupp.mem_support_iff] using h
 
 theorem isRational_of_isAlgClosed [IsAlgClosed K] (w : Place K F) [w.FiniteResidue] :
     w.IsRational := by
@@ -128,23 +110,12 @@ theorem residue_algebraMap (w : Place K F) (a : K) :
 theorem evalAt_algebraMap (w : Place K F) (a : K) : w.evalAt (algebraMap K F a) = a := by
   rw [w.evalAt_of_mem (w.algebraMap_mem' a), residue_algebraMap, w.residueInv_algebraMap]
 
-theorem evalAt_zero (w : Place K F) : w.evalAt (0 : F) = 0 := by
-  simpa using evalAt_algebraMap w (0 : K)
-
 theorem evalAt_add (w : Place K F) (hw : w.IsRational) {f g : F}
     (hf : f ∈ w.toValuationSubring) (hg : g ∈ w.toValuationSubring) :
     w.evalAt (f + g) = w.evalAt f + w.evalAt g := by
   apply w.algebraMap_residueField_injective
   rw [w.algebraMap_evalAt hw (add_mem hf hg), map_add, w.algebraMap_evalAt hw hf,
     w.algebraMap_evalAt hw hg, ← map_add]
-  rfl
-
-theorem evalAt_mul (w : Place K F) (hw : w.IsRational) {f g : F}
-    (hf : f ∈ w.toValuationSubring) (hg : g ∈ w.toValuationSubring) :
-    w.evalAt (f * g) = w.evalAt f * w.evalAt g := by
-  apply w.algebraMap_residueField_injective
-  rw [w.algebraMap_evalAt hw (mul_mem hf hg), map_mul, w.algebraMap_evalAt hw hf,
-    w.algebraMap_evalAt hw hg, ← map_mul]
   rfl
 
 theorem evalAt_eq_zero_of_ord_pos (v : Place K F) {f : F} (h : 0 < v.ord f) : v.evalAt f = 0 := by
@@ -159,32 +130,6 @@ theorem evalAt_eq_zero_of_ord_pos (v : Place K F) {f : F} (h : 0 < v.ord f) : v.
     (IsLocalRing.residue_eq_zero_iff _).2 ((IsLocalRing.mem_maximalIdeal _).2
       (mem_nonunits_iff.2 hnu))
   rw [v.evalAt_of_mem hf, hres, ← map_zero (algebraMap K v.ResidueField), v.residueInv_algebraMap]
-
-theorem evalAt_ne_zero_of_ord_eq_zero (v : Place K F) (hv : v.IsRational) {f : F} (hf0 : f ≠ 0)
-    (h : v.ord f = 0) : v.evalAt f ≠ 0 := by
-  have hf : f ∈ v.toValuationSubring := mem_of_ord_nonneg v h.ge
-  have hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
-    by_contra hu
-    have := ord_pos_of_not_isUnit v (a := ⟨f, hf⟩)
-      (fun h0 => hf0 (by simpa using congrArg Subtype.val h0)) hu
-    change 0 < v.ord f at this
-    omega
-  intro h0
-  have h1 := v.algebraMap_evalAt hv hf
-  rw [h0, map_zero] at h1
-  have h2 : IsLocalRing.residue v.toValuationSubring ⟨f, hf⟩ ≠ 0 :=
-    (IsLocalRing.residue_ne_zero_iff_isUnit _).2 hu
-  exact h2 h1.symm
-
-theorem ord_algebraMap (v : Place K F) (a : K) : v.ord (algebraMap K F a) = 0 := by
-  rcases eq_or_ne a 0 with rfl | ha
-  · simp
-  · have hu : IsUnit (⟨algebraMap K F a, v.algebraMap_mem' a⟩ : v.toValuationSubring) := by
-      refine IsUnit.of_mul_eq_one ⟨algebraMap K F a⁻¹, v.algebraMap_mem' a⁻¹⟩ ?_
-      ext
-      simp [ha]
-    have := v.ord_coe_unit hu.unit
-    rwa [IsUnit.unit_spec] at this
 
 theorem differentialCoeff_mem (v : Place K F) [v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
     {η : Ω[F⁄K]} (hη : η ∈ regularDifferentials K F) :
@@ -210,13 +155,6 @@ variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra 
 theorem mem_restrictAlong_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F')
     (f : F) : f ∈ (w.restrictAlong φ hφ).toValuationSubring ↔ φ f ∈ w.toValuationSubring :=
   Iff.rfl
-
-theorem ramificationIndexAlong_pos (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
-    (w : Place K F') : 0 < w.ramificationIndexAlong φ := by
-  letI := algebraAlong φ
-  haveI := isScalarTower_along φ
-  haveI := isIntegral_along φ hφ
-  exact w.ramificationIndex_pos (F := F)
 
 theorem evalAt_restrictAlong (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F')
     (hw : w.IsRational) (hv : (w.restrictAlong φ hφ).IsRational) (f : F) :

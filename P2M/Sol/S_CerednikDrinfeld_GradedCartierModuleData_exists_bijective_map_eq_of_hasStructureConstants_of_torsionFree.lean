@@ -185,12 +185,6 @@ omit hp in
 omit hp in
 @[scoped simp] theorem scons_succ (e : Fin 2 → B) (c : ℕ → Fin 2 → B) (m : ℕ) : scons e c (m + 1) = c m := rfl
 
-theorem iterate_V_add' (N : ℕ) (a b : D.M) :
-    (⇑D.verschiebung)^[N] (a + b) = (⇑D.verschiebung)^[N] a + (⇑D.verschiebung)^[N] b := by
-  induction N generalizing a b with
-  | zero => rfl
-  | succ N ih => simp only [Function.iterate_succ_apply', ih, map_add]
-
 theorem iterate_V_zero' (N : ℕ) : (⇑D.verschiebung)^[N] (0 : D.M) = 0 :=
   Function.iterate_fixed (map_zero _) N
 
@@ -211,15 +205,6 @@ theorem ev_scons (δ : Fin 2 → D.M) (K : ℕ) (e : Fin 2 → B) (c : ℕ → F
 
 theorem ev_const_zero (δ : Fin 2 → D.M) (K : ℕ) : ev D δ K (fun _ _ => 0) = 0 := by
   simp [ev, WittVector.teichmuller_zero]
-
-theorem ev_add (δ : Fin 2 → D.M) (K L : ℕ) (c : ℕ → Fin 2 → B) :
-    ∃ r, ev D δ (K + L) c = ev D δ K c + (⇑D.verschiebung)^[K] r := by
-  induction K generalizing c with
-  | zero => exact ⟨ev D δ (0 + L) c, by simp [ev_zero]⟩
-  | succ K ih =>
-    obtain ⟨r, hr⟩ := ih (fun m => c (m + 1))
-    refine ⟨r, ?_⟩
-    rw [Nat.succ_add, ev_succ, ev_succ, hr, map_add, Function.iterate_succ_apply', add_assoc]
 
 end ev
 
@@ -621,10 +606,6 @@ theorem iterate_zero' (n : ℕ) : (⇑D.verschiebung)^[n] (0 : D.M) = 0 := by
   induction n with
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', ih, map_zero]
-
-include hγ in
-theorem iterate_injective (n : ℕ) : Function.Injective ((⇑D.verschiebung)^[n]) :=
-  Function.Injective.iterate hγ.verschiebung_injective n
 
 def expd (x : D.M) : (Fin 2 → B) × D.M := Classical.choose (hγ.2 x).exists
 

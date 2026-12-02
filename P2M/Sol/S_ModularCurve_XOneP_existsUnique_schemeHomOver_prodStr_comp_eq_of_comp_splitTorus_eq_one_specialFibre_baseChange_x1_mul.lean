@@ -321,12 +321,6 @@ theorem comp_ψ_eq_of_proj_eq (H : Hyp Ls L₁ L₂ LY ν₁ ν₂ jT ψ) {W : S
         rw [hψd, LY.one_mul]
         rfl
 
-theorem postComp_restrict {A B : Scheme.{u}} {fA : A ⟶ Spec (CommRingCat.of k)} {fB : B ⟶ Spec (CommRingCat.of k)}
-    (g : SchemeHomOver fA fB) {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {t' : T' ⟶ Spec (CommRingCat.of k)}
-    (r : T' ⟶ T) (hr : r ≫ t = t') (x : SchemeHomOver t fA) :
-    postComp g (GoodReductionJacobian.schemeHomOverComp r hr x) = GoodReductionJacobian.schemeHomOverComp r hr (postComp g x) :=
-  Subtype.ext (Category.assoc _ _ _)
-
 theorem comp_restrict {A B : Scheme.{u}} {fA : A ⟶ Spec (CommRingCat.of k)} {fB : B ⟶ Spec (CommRingCat.of k)}
     (g : SchemeHomOver fA fB) {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} {t' : T' ⟶ Spec (CommRingCat.of k)}
     (r : T' ⟶ T) (hr : r ≫ t = t') (x : SchemeHomOver t fA) :

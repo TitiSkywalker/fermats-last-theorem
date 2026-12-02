@@ -342,10 +342,6 @@ theorem sl_neg_coe {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : Mod
     ⇑(sl hmM' γ hγ (-f)) = -⇑(sl hmM' γ hγ f) := by
   simp only [coe_sl, ModularForm.coe_neg, SlashAction.neg_slash]
 
-theorem sl_zero_coe {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
-    ⇑(sl hmM' γ hγ (0 : ModularForm (Γ m M') k)) = 0 := by
-  simp only [coe_sl, ModularForm.coe_zero, SlashAction.zero_slash]
-
 theorem sl_one_coe (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') :
     ⇑(sl hmM' γ hγ (1 : ModularForm (Γ m M') 0)) = 1 := by
   funext τ
@@ -488,22 +484,6 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
 
 abbrev em (m : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / m)
 
-variable (L) in
-theorem exists_emb [IsCyclotomicExtension {m} ℚ L] (ξ : L) (hξ : IsPrimitiveRoot ξ m) :
-    ∃ ι₀ : L →+* ℂ, ι₀ ξ = em m := by
-  haveI : Module.Finite ℚ L := IsCyclotomicExtension.finite_of_singleton (n := m) ℚ L
-  haveI : Algebra.IsAlgebraic ℚ L := Algebra.IsAlgebraic.of_finite ℚ L
-  have hmin : minpoly ℚ ξ = Polynomial.cyclotomic m ℚ :=
-    (Polynomial.cyclotomic_eq_minpoly_rat hξ (Nat.pos_of_ne_zero (NeZero.ne m))).symm
-  have hroot : em m ∈ (minpoly ℚ ξ).rootSet ℂ := by
-    rw [hmin, Polynomial.mem_rootSet]
-    refine ⟨Polynomial.cyclotomic_ne_zero m ℚ, ?_⟩
-    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map, Polynomial.map_cyclotomic]
-    exact (Polynomial.isRoot_cyclotomic_iff.mpr (Complex.isPrimitiveRoot_exp m (NeZero.ne m))).eq_zero
-  rw [← Algebra.IsAlgebraic.range_eval_eq_rootSet_minpoly ℂ ξ] at hroot
-  obtain ⟨ψ, hψ⟩ := hroot
-  exact ⟨ψ.toRingHom, hψ⟩
-
 def Efield : Subfield (LaurentSeries ℂ) := (ιB ι₀).fieldRange
 
 theorem mem_Efield_iff (x : LaurentSeries ℂ) : x ∈ Efield ι₀ ↔ ∀ n : ℤ, x.coeff n ∈ Set.range ι₀ := by
@@ -583,8 +563,6 @@ def Good (x : LaurentSeries L) : Prop :=
         ιB ι₀ ((τ ⟨x, hx⟩ : KL L m M') : LaurentSeries L) * qC (sl hmM' ρ hρ G) = qC (sl hmM' ρ hρ F))
 
 variable {hmM' ξ ι₀}
-
-theorem Good.mem {x : LaurentSeries L} (h : Good hmM' ξ ι₀ x) : x ∈ KL L m M' := h.1
 
 theorem one_form_ne_zero : (1 : ModularForm (Γ m M') 0) ≠ 0 := by
   intro h

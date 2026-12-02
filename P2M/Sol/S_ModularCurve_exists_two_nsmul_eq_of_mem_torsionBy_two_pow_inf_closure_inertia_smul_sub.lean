@@ -50,12 +50,6 @@ section Nsmul
 
 variable {J : Type*} [AddCommGroup J]
 
-theorem nsmul_eq_nsmul_of_modEq {N a b : ℕ} (h : a ≡ b [MOD N]) {y : J} (hy : N • y = 0) :
-    a • y = b • y := by
-  have key : ∀ c : ℕ, c • y = (c % N) • y := fun c => by
-    conv_lhs => rw [← Nat.div_add_mod c N, add_nsmul, mul_nsmul, hy, nsmul_zero, zero_add]
-  rw [key a, key b, show a % N = b % N from h]
-
 theorem mem_of_odd_nsmul_mem {u N : ℕ} (hu : Odd u) (S : AddSubgroup J) {z : J}
     (hz : 2 ^ N • z = 0) (huz : u • z ∈ S) : z ∈ S := by
   have hcop : IsCoprime (u : ℤ) ((2 ^ N : ℕ) : ℤ) :=

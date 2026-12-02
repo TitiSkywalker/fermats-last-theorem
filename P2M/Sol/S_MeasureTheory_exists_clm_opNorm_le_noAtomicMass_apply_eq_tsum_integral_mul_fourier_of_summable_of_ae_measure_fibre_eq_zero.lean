@@ -15,16 +15,6 @@ namespace WindEngineSol
 
 abbrev Tor (d : ℕ) : Type := Fin d → AddCircle (1 : ℝ)
 
-def torPi {d : ℕ} (x : Fin d → ℝ) : Tor d := fun i => ((x i : ℝ) : AddCircle (1 : ℝ))
-
-lemma torPi_add {d : ℕ} (x y : Fin d → ℝ) : torPi (x + y) = torPi x + torPi y := by
-  funext i; simp [torPi]
-
-lemma continuous_torPi {d : ℕ} : Continuous (torPi : (Fin d → ℝ) → Tor d) := by
-  apply continuous_pi
-  intro i
-  exact (AddCircle.continuous_mk' (1 : ℝ)).comp (continuous_apply i)
-
 def chr {d : ℕ} (n : Fin d → ℤ) (θ : Tor d) : ℂ := ∏ i, fourier (n i) (θ i)
 
 lemma continuous_chr {d : ℕ} (n : Fin d → ℤ) : Continuous (chr n : Tor d → ℂ) := by
@@ -56,31 +46,10 @@ lemma chr_add_index {d : ℕ} (n n' : Fin d → ℤ) (θ : Tor d) : chr (n + n')
   refine Finset.prod_congr rfl fun i _ => ?_
   simp
 
-lemma norm_fourier_apply (n : ℤ) (x : AddCircle (1 : ℝ)) : ‖fourier n x‖ = 1 := by
-  rw [fourier_apply]
-  simp
-
 lemma norm_chr {d : ℕ} (n : Fin d → ℤ) (θ : Tor d) : ‖chr n θ‖ = 1 := by
   unfold chr
   rw [norm_prod]
   simp
-
-lemma chr_zero_index {d : ℕ} (θ : Tor d) : chr (0 : Fin d → ℤ) θ = 1 := by
-  simp [chr]
-
-lemma chr_neg_mul_self {d : ℕ} (n : Fin d → ℤ) (θ : Tor d) : chr (-n) θ * chr n θ = 1 := by
-  rw [← chr_add_index]; simp [chr_zero_index]
-
-lemma chr_torPi {d : ℕ} (n : Fin d → ℤ) (x : Fin d → ℝ) :
-    chr n (torPi x) = Complex.exp (2 * Real.pi * Complex.I * ((∑ i, (n i : ℝ) * x i : ℝ) : ℂ)) := by
-  unfold chr torPi
-  simp only [fourier_coe_apply]
-  rw [← Complex.exp_sum]
-  congr 1
-  push_cast
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  ring
 
 lemma integrable_of_continuous_tor {d : ℕ} (m : Measure (Tor d)) [IsFiniteMeasure m]
     {F : Tor d → ℂ} (hF : Continuous F) : Integrable F m :=
@@ -315,13 +284,6 @@ lemma tendsto_measure_translate_box (τ p : Tor d) :
     (fun j => ((measurable_const_add p) (isOpen_box τ j).measurableSet).nullMeasurableSet)
     (fun j j' hjj' q hq => box_antitone τ hjj' hq) ⟨0, measure_ne_top m _⟩
   exact h
-
-lemma setOf_add_eq (τ p : Tor d) : {q : Tor d | p + q = τ} = {τ - p} := by
-  ext q
-  simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
-  constructor
-  · intro h; rw [← h]; abel
-  · intro h; rw [h]; abel
 
 include hP hcc hci hcs in
 

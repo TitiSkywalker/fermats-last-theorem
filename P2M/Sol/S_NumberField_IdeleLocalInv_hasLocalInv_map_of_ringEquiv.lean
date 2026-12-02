@@ -111,13 +111,6 @@ def decompEquiv : ↥(NumberField.PlaceDecomp.decomp E' K' w') ≃* ↥(NumberFi
   right_inv g := Subtype.ext (c.symm_apply_apply _)
   map_mul' a b := Subtype.ext (map_mul c.symm _ _)
 
-theorem coe_decompEquiv (g' : ↥(NumberField.PlaceDecomp.decomp E' K' w')) :
-    ((decompEquiv c w w' hcd hcd' g' : ↥(NumberField.PlaceDecomp.decomp E K w)) : K ≃ₐ[E] K) = c.symm g' := rfl
-
-theorem subtype_comp_decompEquiv :
-    (NumberField.PlaceDecomp.decomp E K w).subtype.comp (decompEquiv c w w' hcd hcd').toMonoidHom =
-      c.symm.toMonoidHom.comp (NumberField.PlaceDecomp.decomp E' K' w').subtype := rfl
-
 end perPlace
 
 end NumberField.IdeleLocalInv.FieldIsoTransport

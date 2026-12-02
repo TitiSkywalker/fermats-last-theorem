@@ -41,150 +41,6 @@ open scoped TensorProduct Quaternion NumberField
 p2m_open "CategoryTheory AlgebraicGeometry QuaternionAlgebra CerednikDrinfeld P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_strata_point_locally_corr_of_span_eq_top.CerednikDrinfeld CerednikDrinfeld.QM P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_strata_point_locally_corr_of_span_eq_top.CerednikDrinfeld.QM NeronModelInfra GoodReductionJacobian"
 
 namespace CerednikDrinfeld p2m_export "CerednikDrinfeld" "QM.FakeEllipticCurve.Rigidification QM.IsFineModuli QM.FakeEllipticCurve Zp2 QM.FakeEllipticCurve.Rigidification.finrank_mul_finrank_act_pow_eq_of_corr" namespace QM p2m_export "CerednikDrinfeld.QM" "FakeEllipticCurve.Rigidification FakeEllipticCurve.Rigidification.IsPullbackVia FakeEllipticCurve.WithFullLevel IsFineModuli mapPt mapPt_coe pushPt FakeEllipticCurve FakeEllipticCurve.IsIsogenyPair IsOrderCoord FakeEllipticCurve.IsPullbackVia FakeEllipticCurve.WithFullLevel.IsoVia FakeEllipticCurve.WithFullLevel.iso_iff_exists_via FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair FakeEllipticCurve.isLocallyConstant_finrank_one FakeEllipticCurve.one_lt_finrank_act_pow_of_isFinite_of_flat FakeEllipticCurve.WithFullLevel.exists_isPullback_levelIff FakeEllipticCurve.Rigidification.exists_isPullbackVia_of_isPullbackVia FakeEllipticCurve.Rigidification.finrank_mul_finrank_act_pow_eq_of_corr" namespace FakeEllipticCurve p2m_export "CerednikDrinfeld.QM.FakeEllipticCurve" "IsoVia iso_iff_exists_via Rigidification Rigidification.IsPullbackVia WithFullLevel Iso IsPullback A f mk act_hom lev_stable act L act_mul C act_over IsIsogenyPair IsPullbackVia WithFullLevel.IsoVia WithFullLevel.iso_iff_exists_via isFinite_flat_surjective_of_isIsogenyPair isLocallyConstant_finrank_one one_lt_finrank_act_pow_of_isFinite_of_flat WithFullLevel.exists_isPullback_levelIff Rigidification.exists_isPullbackVia_of_isPullbackVia Rigidification.finrank_mul_finrank_act_pow_eq_of_corr" namespace Rigidification p2m_export "CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification" "IsPullbackVia φ' isIsogenyPair mk Eb d Ab preservesLevel φ isPullback_Eb isPullback_Ab gA φ_over gb exists_isPullbackVia_of_isPullbackVia finrank_mul_finrank_act_pow_eq_of_corr" end CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification
-p2m_open_scoped "CerednikDrinfeld CerednikDrinfeld.QM CerednikDrinfeld.QM.FakeEllipticCurve CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification" in
-
-theorem CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification.exists_ptX_restrict_eq_of_span_eq_top
-    {r N : ℕ} [Fact r.Prime] [NeZero N] (hrN : ¬ r ∣ N) {rbar : ℕ} [Fact rbar.Prime] (hrr : rbar ≠ r)
-
-    (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π}) (Onr : Type) [CommRing Onr] [Algebra 𝒪 Onr]
-    {a b : ℚ} (hBq : IsIndefiniteRamifiedExactlyAt a b r rbar)
-    (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ) (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-
-    (coord : ↥Λ → Zp2 r × Zp2 r) (hcoord : IsOrderCoord Λ r coord)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-
-    (n : ℕ) (hn : 3 ≤ n) (hrn : ¬ r ∣ n) (M : Scheme.{0}) (fM : M ⟶ Spec (CommRingCat.of 𝒪))
-    (ptF : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),
-      FakeEllipticCurve.WithFullLevel Λ N n S → SchemeHomOver s fM)
-    (hM : IsFineModuli Λ N n M fM ptF)
-
-    (C : Type) [CommRing C] [IsNoetherianRing C] [Algebra 𝒪 C] (hC : IsNilpotent (algebraMap 𝒪 C π)) (ψ : Onr →ₐ[𝒪] C)
-
-    (X : ℕ → Scheme.{0}) (ξ : ∀ d, X d ⟶ Limits.pullback fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))
-    (ptX : ∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-        (ψT : Onr →ₐ[𝒪] T) (_ : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp ψ)
-        (u : FakeEllipticCurve.WithFullLevel Λ N n T) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1),
-        ρ.d = d → algebraMap C T (algebraMap 𝒪 C π) = 0 → SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C T))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))))
-    (hx3 : ∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-                (ψT : Onr →ₐ[𝒪] T) (hψT : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp ψ)
-                (h0 : algebraMap C T (algebraMap 𝒪 C π) = 0) (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C T))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))),
-                ∃ (u : FakeEllipticCurve.WithFullLevel Λ N n T) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1) (hd : ρ.d = d),
-                  ptX d T ψT hψT u ρ hd h0 = x)
-
-    (d : ℕ) (A : Type) [CommRing A] [Algebra C A] [Algebra 𝒪 A] [IsScalarTower 𝒪 C A]
-    (ψA : Onr →ₐ[𝒪] A) (hψA : ψA = (IsScalarTower.toAlgHom 𝒪 C A).comp ψ)
-    (h0 : algebraMap C A (algebraMap 𝒪 C π) = 0)
-    (m : ℕ) (f : Fin m → A) (hf : Ideal.span (Set.range f) = ⊤)
-    (B : Fin m → Type) [∀ i, CommRing (B i)] [∀ i, Algebra A (B i)] [∀ i, Algebra C (B i)] [∀ i, IsScalarTower C A (B i)]
-    [∀ i, Algebra 𝒪 (B i)] [∀ i, IsScalarTower 𝒪 C (B i)] [∀ i, IsLocalization.Away (f i) (B i)]
-    (ψB : ∀ i, Onr →ₐ[𝒪] B i) (hψB : ∀ i, ψB i = (IsScalarTower.toAlgHom 𝒪 C (B i)).comp ψ)
-    (h0B : ∀ i, algebraMap C (B i) (algebraMap 𝒪 C π) = 0)
-    (uB : ∀ i, FakeEllipticCurve.WithFullLevel Λ N n (B i))
-    (ρB : ∀ i, FakeEllipticCurve.Rigidification r π A₀ (ψB i) (uB i).1) (hdB : ∀ i, (ρB i).d = d)
-
-    (hover : ∀ (i j : Fin m) (D : Type) [CommRing D] [Algebra A D] [IsLocalization.Away (f i * f j) D]
-        (ρ₁ : B i →ₐ[A] D) (ρ₂ : B j →ₐ[A] D),
-        Spec.map (CommRingCat.ofHom (ρ₁ : B i →+* D)) ≫ (ptX d (B i) (ψB i) (hψB i) (uB i) (ρB i) (hdB i) (h0B i)).1 =
-          Spec.map (CommRingCat.ofHom (ρ₂ : B j →+* D)) ≫ (ptX d (B j) (ψB j) (hψB j) (uB j) (ρB j) (hdB j) (h0B j)).1) :
-    ∃ (u : FakeEllipticCurve.WithFullLevel Λ N n A) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψA u.1) (hd : ρ.d = d),
-      ∀ i, Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ (ptX d A ψA hψA u ρ hd h0).1 =
-        (ptX d (B i) (ψB i) (hψB i) (uB i) (ρB i) (hdB i) (h0B i)).1 := by
-  classical
-  have H := AlgebraicGeometry.Scheme.section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
-    (S := A) (A := Limits.pullback (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) (Spec.map (CommRingCat.ofHom (algebraMap C A))))
-    (Limits.pullback.snd (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) (Spec.map (CommRingCat.ofHom (algebraMap C A)))) m f hf B (fun i j => Localization.Away (f i * f j))
-    (fun i j => IsLocalization.Away.awayToAwayRight (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)))
-    (fun i j => IsLocalization.Away.awayToAwayLeft (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)))
-    (fun i j => RingHom.ext fun a => IsLocalization.Away.awayToAwayRight_eq (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)) a)
-    (fun i j => RingHom.ext fun a => IsLocalization.Away.awayToAwayLeft_eq (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)) a)
-  obtain ⟨-, hex⟩ := H
-
-  have wB : ∀ i, (ptX d (B i) (ψB i) (hψB i) (uB i) (ρB i) (hdB i) (h0B i)).1 ≫ (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) =
-      Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ (Spec.map (CommRingCat.ofHom (algebraMap C A))) := by
-    intro i
-    rw [(ptX d (B i) (ψB i) (hψB i) (uB i) (ρB i) (hdB i) (h0B i)).2, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-      ← IsScalarTower.algebraMap_eq C A (B i)]
-  obtain ⟨sec, hsec1, hsec2⟩ := hex (fun i => Limits.pullback.lift _ _ (wB i)) (fun i => Limits.pullback.lift_snd _ _ _) (by
-    intro i j
-    apply Limits.pullback.hom_ext
-    · rw [Category.assoc, Category.assoc, Limits.pullback.lift_fst, Limits.pullback.lift_fst]
-      exact hover i j (Localization.Away (f i * f j))
-        { toRingHom := IsLocalization.Away.awayToAwayRight (S := B i) (f i) (f j) (P := Localization.Away (f i * f j))
-          commutes' := fun a => IsLocalization.Away.awayToAwayRight_eq (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)) a }
-        { toRingHom := IsLocalization.Away.awayToAwayLeft (S := B j) (f j) (f i) (P := Localization.Away (f i * f j))
-          commutes' := fun a => IsLocalization.Away.awayToAwayLeft_eq (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)) a }
-    · rw [Category.assoc, Category.assoc, Limits.pullback.lift_snd, Limits.pullback.lift_snd, ← Spec.map_comp, ← Spec.map_comp,
-        ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
-      congr 2
-      exact (RingHom.ext fun a => IsLocalization.Away.awayToAwayRight_eq (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)) a).trans
-        (RingHom.ext fun a => IsLocalization.Away.awayToAwayLeft_eq (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)) a).symm)
-
-  have hx : (sec ≫ Limits.pullback.fst (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) (Spec.map (CommRingCat.ofHom (algebraMap C A)))) ≫ (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) = (Spec.map (CommRingCat.ofHom (algebraMap C A))) := by
-    rw [Category.assoc, Limits.pullback.condition, ← Category.assoc, hsec1, Category.id_comp]
-  obtain ⟨u, ρ, hd, hpt⟩ := hx3 d A ψA hψA h0 ⟨sec ≫ Limits.pullback.fst (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) (Spec.map (CommRingCat.ofHom (algebraMap C A))), hx⟩
-  refine ⟨u, ρ, hd, fun i => ?_⟩
-  rw [hpt]
-  show Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ sec ≫ Limits.pullback.fst _ _ = _
-  rw [← Category.assoc, hsec2 i, Limits.pullback.lift_fst]
-
-p2m_open_scoped "CerednikDrinfeld CerednikDrinfeld.QM CerednikDrinfeld.QM.FakeEllipticCurve CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification" in
-
-theorem CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification.ptX_eq_of_forall_restrict_eq_of_span_eq_top
-    {r N : ℕ} [Fact r.Prime] [NeZero N] (hrN : ¬ r ∣ N) {rbar : ℕ} [Fact rbar.Prime] (hrr : rbar ≠ r)
-
-    (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π}) (Onr : Type) [CommRing Onr] [Algebra 𝒪 Onr]
-    {a b : ℚ} (hBq : IsIndefiniteRamifiedExactlyAt a b r rbar)
-    (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : IsMaximalOrder Λ) (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-
-    (coord : ↥Λ → Zp2 r × Zp2 r) (hcoord : IsOrderCoord Λ r coord)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-
-    (n : ℕ) (hn : 3 ≤ n) (hrn : ¬ r ∣ n) (M : Scheme.{0}) (fM : M ⟶ Spec (CommRingCat.of 𝒪))
-    (ptF : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),
-      FakeEllipticCurve.WithFullLevel Λ N n S → SchemeHomOver s fM)
-    (hM : IsFineModuli Λ N n M fM ptF)
-
-    (C : Type) [CommRing C] [IsNoetherianRing C] [Algebra 𝒪 C] (hC : IsNilpotent (algebraMap 𝒪 C π)) (ψ : Onr →ₐ[𝒪] C)
-    (X : ℕ → Scheme.{0}) (ξ : ∀ d, X d ⟶ Limits.pullback fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))
-    (ptX : ∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-        (ψT : Onr →ₐ[𝒪] T) (_ : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp ψ)
-        (u : FakeEllipticCurve.WithFullLevel Λ N n T) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1),
-        ρ.d = d → algebraMap C T (algebraMap 𝒪 C π) = 0 → SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C T))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))))
-
-    (d : ℕ) (A : Type) [CommRing A] [Algebra C A] [Algebra 𝒪 A] [IsScalarTower 𝒪 C A]
-    (ψA : Onr →ₐ[𝒪] A) (hψA : ψA = (IsScalarTower.toAlgHom 𝒪 C A).comp ψ)
-    (h0 : algebraMap C A (algebraMap 𝒪 C π) = 0)
-    (m : ℕ) (f : Fin m → A) (hf : Ideal.span (Set.range f) = ⊤)
-    (B : Fin m → Type) [∀ i, CommRing (B i)] [∀ i, Algebra A (B i)] [∀ i, Algebra C (B i)] [∀ i, IsScalarTower C A (B i)]
-    [∀ i, Algebra 𝒪 (B i)] [∀ i, IsScalarTower 𝒪 C (B i)] [∀ i, IsLocalization.Away (f i) (B i)]
-    (ψB : ∀ i, Onr →ₐ[𝒪] B i) (hψB : ∀ i, ψB i = (IsScalarTower.toAlgHom 𝒪 C (B i)).comp ψ)
-    (h0B : ∀ i, algebraMap C (B i) (algebraMap 𝒪 C π) = 0)
-    (u u' : FakeEllipticCurve.WithFullLevel Λ N n A)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψA u.1) (ρ' : FakeEllipticCurve.Rigidification r π A₀ ψA u'.1)
-    (hd : ρ.d = d) (hd' : ρ'.d = d)
-    (h : ∀ i, Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ (ptX d A ψA hψA u ρ hd h0).1 =
-      Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ (ptX d A ψA hψA u' ρ' hd' h0).1) :
-    ptX d A ψA hψA u ρ hd h0 = ptX d A ψA hψA u' ρ' hd' h0 := by
-  classical
-  have H := AlgebraicGeometry.Scheme.section_ext_and_exists_section_of_isLocalizationAway_of_span_eq_top
-    (S := A) (A := Limits.pullback (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) (Spec.map (CommRingCat.ofHom (algebraMap C A))))
-    (Limits.pullback.snd (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) (Spec.map (CommRingCat.ofHom (algebraMap C A)))) m f hf B (fun i j => Localization.Away (f i * f j))
-    (fun i j => IsLocalization.Away.awayToAwayRight (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)))
-    (fun i j => IsLocalization.Away.awayToAwayLeft (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)))
-    (fun i j => RingHom.ext fun a => IsLocalization.Away.awayToAwayRight_eq (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)) a)
-    (fun i j => RingHom.ext fun a => IsLocalization.Away.awayToAwayLeft_eq (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)) a)
-  obtain ⟨huniq, -⟩ := H
-  have w : ∀ (y : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C A))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))), y.1 ≫ (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C)))) = 𝟙 _ ≫ (Spec.map (CommRingCat.ofHom (algebraMap C A))) := fun y => by
-    rw [Category.id_comp]; exact y.2
-  have key := huniq (Limits.pullback.lift _ _ (w (ptX d A ψA hψA u ρ hd h0))) (Limits.pullback.lift _ _ (w (ptX d A ψA hψA u' ρ' hd' h0)))
-    (Limits.pullback.lift_snd _ _ _) (Limits.pullback.lift_snd _ _ _) (by
-      intro i
-      apply Limits.pullback.hom_ext
-      · rw [Category.assoc, Category.assoc, Limits.pullback.lift_fst, Limits.pullback.lift_fst]; exact h i
-      · rw [Category.assoc, Category.assoc, Limits.pullback.lift_snd, Limits.pullback.lift_snd])
-  apply Subtype.ext
-  rw [← Limits.pullback.lift_fst _ _ (w (ptX d A ψA hψA u ρ hd h0)), key, Limits.pullback.lift_fst]
-
 namespace GPShift
 p2m_open "CerednikDrinfeld.QM.FakeEllipticCurve P2MW.S_CerednikDrinfeld_QM_IsFineModuli_exists_strata_point_locally_corr_of_span_eq_top.CerednikDrinfeld.QM.FakeEllipticCurve"
 
@@ -313,12 +169,6 @@ noncomputable def castLeg {r : ℕ} {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {O
   φ_over := ρ.φ_over
   isIsogenyPair := ρ.isIsogenyPair
   preservesLevel := ρ.preservesLevel
-
-theorem castLeg_rfl {r : ℕ} {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr]
-    {A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π})}
-    {B : Type} [CommRing B] [Algebra 𝒪 B] {ψ₁ : Onr →ₐ[𝒪] B} {E : FakeEllipticCurve Λ N B}
-    (ρ : Rigidification r π A₀ ψ₁ E) : castLeg rfl ρ = ρ := by
-  cases ρ; rfl
 
 end GPShift
 
@@ -1019,16 +869,6 @@ theorem ptX_castLeg (d : ℕ) (T : Type) [CommRing T] [Algebra C T] [Algebra �
     ptX d T ψ₂ h₂ u (castLeg e ρ) hd' h0 = ptX d T ψ₁ h₁ u ρ hd h0 := by
   subst e; cases ρ; rfl
 
-theorem pad_castLeg {T : Type} [CommRing T] [Algebra 𝒪 T] {ψ₁ ψ₂ : Onr →ₐ[𝒪] T} (e : ψ₁ = ψ₂)
-    {E : FakeEllipticCurve Λ N T} (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ₁ E) (s t : ℕ) :
-    pad hΛℤ (castLeg e ρ) s t = castLeg e (pad hΛℤ ρ s t) := rfl
-
-theorem leg_comp_eq {T L : Type} [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-    [CommRing L] [Algebra C L] [Algebra 𝒪 L] [IsScalarTower 𝒪 C L] (φ : T →ₐ[C] L) :
-    (φ.restrictScalars 𝒪).comp ((IsScalarTower.toAlgHom 𝒪 C T).comp ψ) = (IsScalarTower.toAlgHom 𝒪 C L).comp ψ := by
-  ext x
-  simp [IsScalarTower.toAlgHom_apply, AlgHom.commutes]
-
 theorem restrict_ptX_pad_eq_of_witness
     (hx2 : (∀ (d : ℕ) (T T' : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
                 [CommRing T'] [Algebra C T'] [Algebra 𝒪 T'] [IsScalarTower 𝒪 C T'] (φ : T →ₐ[C] T')
@@ -1620,58 +1460,6 @@ theorem core
   refine locCorr_of_forall_restrict_eq_ptX_pad 𝒪 π Onr Λ hΛℤ A₀ n M fM C ψ X ξ ptX hx2 (B i) (hB0 i) (u i) (ρ i) (d i) e (hd i)
     (nv i) (ev i) (hevS i) (s i) (t i) (hpe i) _ (fun v => ?_)
   rw [hx₀B i, hyBv i v]
-
-theorem core_canonical
-    (hx2 : (∀ (d : ℕ) (T T' : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-                [CommRing T'] [Algebra C T'] [Algebra 𝒪 T'] [IsScalarTower 𝒪 C T'] (φ : T →ₐ[C] T')
-                (ψT : Onr →ₐ[𝒪] T) (hψT : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp ψ)
-                (hψT' : (φ.restrictScalars 𝒪).comp ψT = (IsScalarTower.toAlgHom 𝒪 C T').comp ψ)
-                (u : FakeEllipticCurve.WithFullLevel Λ N n T) (u' : FakeEllipticCurve.WithFullLevel Λ N n T')
-                (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1)
-                (ρ' : FakeEllipticCurve.Rigidification r π A₀ ((φ.restrictScalars 𝒪).comp ψT) u'.1)
-                (g : u'.1.A ⟶ u.1.A) (hg : FakeEllipticCurve.IsPullbackVia (φ : T →+* T') u.1 u'.1 g)
-                (hd : ρ.d = d) (hd' : ρ'.d = d) (h0 : algebraMap C T (algebraMap 𝒪 C π) = 0) (h0' : algebraMap C T' (algebraMap 𝒪 C π) = 0),
-                (u'.2.P).1 ≫ g = Spec.map (CommRingCat.ofHom (φ : T →+* T')) ≫ (u.2.P).1 →
-                FakeEllipticCurve.Rigidification.IsPullbackVia (φ.restrictScalars 𝒪) g hg ρ ρ' →
-                  (ptX d T' ((φ.restrictScalars 𝒪).comp ψT) hψT' u' ρ' hd' h0').1 =
-                    Spec.map (CommRingCat.ofHom (φ : T →+* T')) ≫ (ptX d T ψT hψT u ρ hd h0).1))
-    (hx3 : (∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-                (ψT : Onr →ₐ[𝒪] T) (hψT : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp ψ)
-                (h0 : algebraMap C T (algebraMap 𝒪 C π) = 0) (x : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap C T))) (ξ d ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))))),
-                ∃ (u : FakeEllipticCurve.WithFullLevel Λ N n T) (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1) (hd : ρ.d = d),
-                  ptX d T ψT hψT u ρ hd h0 = x))
-    (hx4 : (∀ (d : ℕ) (T : Type) [CommRing T] [Algebra C T] [Algebra 𝒪 T] [IsScalarTower 𝒪 C T]
-                (ψT : Onr →ₐ[𝒪] T) (hψT : ψT = (IsScalarTower.toAlgHom 𝒪 C T).comp ψ)
-                (h0 : algebraMap C T (algebraMap 𝒪 C π) = 0)
-                (u u' : FakeEllipticCurve.WithFullLevel Λ N n T)
-                (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT u.1) (ρ' : FakeEllipticCurve.Rigidification r π A₀ ψT u'.1)
-                (hd : ρ.d = d) (hd' : ρ'.d = d),
-                (ptX d T ψT hψT u ρ hd h0 = ptX d T ψT hψT u' ρ' hd' h0 ↔
-                  ∃ (i : u.1.A ≅ u'.1.A) (hi : i.hom ≫ u'.1.f = u.1.f), FakeEllipticCurve.WithFullLevel.IsoVia u u' i hi ∧
-                    ∃ (ib : ρ.Eb.A ⟶ ρ'.Eb.A) (_ : ib ≫ ρ'.gb = ρ.gb ≫ i.hom) (_ : ib ≫ ρ'.Eb.f = ρ.Eb.f)
-                      (uA : ρ'.Ab.A ⟶ ρ.Ab.A) (_ : FakeEllipticCurve.IsPullbackVia (RingHom.id _) ρ.Ab ρ'.Ab uA) (_ : uA ≫ ρ.gA = ρ'.gA),
-                      ib ≫ ρ'.φ ≫ uA = ρ.φ)))
-    (A : Type) [CommRing A] [Algebra C A] (hA0 : algebraMap C A (algebraMap 𝒪 C π) = 0)
-    (m : ℕ) (f : Fin m → A) (hf : Ideal.span (Set.range f) = ⊤)
-    (B : Fin m → Type) [∀ i, CommRing (B i)] [∀ i, Algebra A (B i)] [∀ i, Algebra C (B i)] [∀ i, IsScalarTower C A (B i)]
-    [∀ i, IsLocalization.Away (f i) (B i)]
-    (d : Fin m → ℕ) (x : ∀ i, Spec (CommRingCat.of (B i)) ⟶ X (d i))
-    (hxC : ∀ i, x i ≫ ξ (d i) ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))) =
-      Spec.map (CommRingCat.ofHom (algebraMap C (B i))))
-    (hover : ∀ (i j : Fin m),
-        LocCorr 𝒪 π Onr Λ hΛℤ A₀ n M fM C ψ X ξ ptX (Localization.Away (f i * f j)) (d i) (d j)
-          (Spec.map (CommRingCat.ofHom (IsLocalization.Away.awayToAwayRight (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)))) ≫ x i)
-          (Spec.map (CommRingCat.ofHom (IsLocalization.Away.awayToAwayLeft (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)))) ≫ x j)) :
-    ∃ (e : ℕ) (x₀ : Spec (CommRingCat.of A) ⟶ X e),
-      x₀ ≫ ξ e ≫ Limits.pullback.snd fM (Spec.map (CommRingCat.ofHom (algebraMap 𝒪 C))) = Spec.map (CommRingCat.ofHom (algebraMap C A)) ∧
-      ∀ i, LocCorr 𝒪 π Onr Λ hΛℤ A₀ n M fM C ψ X ξ ptX (B i) e (d i)
-        (Spec.map (CommRingCat.ofHom (algebraMap A (B i))) ≫ x₀) (x i) :=
-  core 𝒪 π Onr Λ hΛℤ A₀ n M fM C ψ X ξ ptX hx2 hx3 hx4 A hA0 m f hf B d x hxC (fun i j => Localization.Away (f i * f j))
-    (fun i j => { toRingHom := IsLocalization.Away.awayToAwayRight (S := B i) (f i) (f j) (P := Localization.Away (f i * f j))
-                  commutes' := fun a => IsLocalization.Away.awayToAwayRight_eq (S := B i) (f i) (f j) (P := Localization.Away (f i * f j)) a })
-    (fun i j => { toRingHom := IsLocalization.Away.awayToAwayLeft (S := B j) (f j) (f i) (P := Localization.Away (f i * f j))
-                  commutes' := fun a => IsLocalization.Away.awayToAwayLeft_eq (S := B j) (f j) (f i) (P := Localization.Away (f i * f j)) a })
-    hover
 
 end Core2
 end GPShift

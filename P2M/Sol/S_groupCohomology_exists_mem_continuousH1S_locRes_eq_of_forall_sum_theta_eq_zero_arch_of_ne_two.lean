@@ -210,7 +210,6 @@ theorem iotaW_spec (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)ˣ)
   · exact finSingle_apply_of_ne F w w' hw' x
   · rfl
 
-theorem coe_iotaW_fst (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)ˣ) : ((iotaW F w x : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 = 1 := rfl
 theorem coe_iotaW_snd_apply (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)ˣ) (w' : HeightOneSpectrum (𝓞 F)) :
     ((iotaW F w x : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 w' = finSingle F w x w' := rfl
 
@@ -230,9 +229,6 @@ variable (E F : Type) [Field E] [Field F] [NumberField F] [Algebra E F]
 
 @[reducible] noncomputable def idelesAction (D : IdeleGaloisDescent (𝓞 F) E F) : MulDistribMulAction (F ≃ₐ[E] F) (AdeleRing (𝓞 F) F)ˣ :=
   MulDistribMulAction.compHom _ D.unitsAct
-
-theorem idelesAction_smul (D : IdeleGaloisDescent (𝓞 F) E F) (g : F ≃ₐ[E] F) (x : (AdeleRing (𝓞 F) F)ˣ) :
-    (letI := idelesAction E F D; g • x) = D.unitsAct g x := rfl
 
 end actions
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95"
@@ -416,16 +412,11 @@ noncomputable def LIlin : ↥(NumberField.SArchIdele.obj ℚ F Sℚ) →ₗ[ℤ]
       rw [h]
       exact (congrArg Φ (int_smul_eq_zsmul (NumberField.SIdele.obj ℚ F Sℚ).hV2 n _)).trans (map_zsmul Φ n _))
 
-theorem LIlin_apply (x : NumberField.SArchIdele.obj ℚ F Sℚ) : LIlin F Sℚ Φ x = Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom x) := rfl
-
 noncomputable def LI : NumberField.SArchIdele.obj ℚ F Sℚ ⟶ Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) (AdeleRing (𝓞 F) F)ˣ :=
   Rep.ofHom ⟨LIlin F Sℚ Φ, fun g => LinearMap.ext fun x => by
       change Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom ((NumberField.SArchIdele.obj ℚ F Sℚ).ρ g x)) =
         (Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) (AdeleRing (𝓞 F) F)ˣ).ρ g (Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom x))
       rw [Rep.hom_comm_apply, hΦeq, Rep.ofMulDistribMulAction_ρ_apply_apply, hactI]⟩
-
-theorem LI_hom_apply (x : NumberField.SArchIdele.obj ℚ F Sℚ) :
-    (LI F Sℚ D hactI Φ hΦeq).hom x = Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom x) := rfl
 
 noncomputable def LS : NumberField.SArchIdele.obj ℚ F Sℚ ⟶ Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) (SIdeleClassGroup (𝓞 F) F T) :=
   LI F Sℚ D hactI Φ hΦeq ≫ qI F D hactI hact ≫ qS F D T hact hactS
@@ -893,8 +884,6 @@ noncomputable scoped instance fintype_Bof : Fintype (Bof M F) :=
 noncomputable def betaOf : Bof M F →+ M.dualTwist (cycloChar p) :=
   (Representation.invariants ((M.dualTwist (cycloChar p)).ρ.comp (Usub F).subtype)).subtype.toAddMonoidHom
 
-theorem betaOf_apply (b : Bof M F) : betaOf M F b = ((show ↥(Representation.invariants ((M.dualTwist (cycloChar p)).ρ.comp (Usub F).subtype)) from b) : M.dualTwist (cycloChar p)) := rfl
-
 theorem betaOf_injective : Function.Injective (betaOf M F) := Subtype.val_injective
 
 theorem betaOf_bijective (hFM' : ∀ s ∈ F.fixingSubgroup, ∀ m : M.dualTwist (cycloChar p), (M.dualTwist (cycloChar p)).ρ s m = m) :
@@ -1028,9 +1017,6 @@ variable {G : Type} [Group G] [Fintype G] {C C' : Rep ℤ G} (q : C ⟶ C')
 
 noncomputable def qH (H : Subgroup G) : groupCohomology (Rep.res H.subtype C) 2 ≃+ groupCohomology (Rep.res H.subtype C') 2 :=
   AddEquiv.ofBijective ((groupCohomology.functor ℤ ↥H 2).map ((Rep.resFunctor H.subtype).map q)).hom.toAddMonoidHom (hq H)
-
-theorem qH_apply (H : Subgroup G) (x : groupCohomology (Rep.res H.subtype C) 2) :
-    qH q hq H x = (groupCohomology.map (MonoidHom.id ↥H) ((Rep.resFunctor H.subtype).map q) 2).hom x := rfl
 
 noncomputable abbrev res2 (X : Rep ℤ G) (H : Subgroup G) : groupCohomology X 2 →+ groupCohomology (Rep.res H.subtype X) 2 :=
   (groupCohomology.map H.subtype (𝟙 (Rep.res H.subtype X)) 2).hom.toAddMonoidHom
@@ -1277,8 +1263,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes) (hpS : pPrime p ∈ S)
   (hFS : F.IsUnramifiedOutside S)
   (hFM' : ∀ s ∈ F.fixingSubgroup, ∀ m : M.dualTwist (cycloChar p), (M.dualTwist (cycloChar p)).ρ s m = m)
 
-noncomputable abbrev RB : Rep ℤ (↥F ≃ₐ[ℚ] ↥F) := Rep.relationModuleInt (Bof M F)
-
 scoped instance : Module.Free ℤ (Rep.relationCarrier (Bof M F)) := by
   haveI : Fintype (↥F ≃ₐ[ℚ] ↥F) := Fintype.ofFinite _
   exact Rep.moduleFree_relationCarrier (Bof M F)
@@ -1455,13 +1439,6 @@ noncomputable def eSigma : Additive (AlgebraicClosure ℚ)ˣ →+ Additive (Padi
   (MonoidHom.toAdditive (Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q))).comp
     ((Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)).ρ σ).toAddMonoidHom
 
-theorem toMul_eSigma (x : Additive (AlgebraicClosure ℚ)ˣ) :
-    Additive.toMul (eSigma q σ x) = Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q)
-      (Additive.toMul ((Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)).ρ σ x)) := rfl
-
-theorem toMul_eSigma_ofMul (u : (AlgebraicClosure ℚ)ˣ) :
-    Additive.toMul (eSigma q σ (Additive.ofMul u)) = Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q) (σ • u) := rfl
-
 theorem coe_toMul_eSigma_ofMul (u : (AlgebraicClosure ℚ)ˣ) :
     ((Additive.toMul (eSigma q σ (Additive.ofMul u)) : (PadicAlgCl q)ˣ) : PadicAlgCl q) = padicEmbedding q (σ (u : AlgebraicClosure ℚ)) := rfl
 
@@ -1578,9 +1555,6 @@ noncomputable abbrev DQ : Subgroup (↥F ≃ₐ[ℚ] ↥F) := NumberField.PlaceD
 
 noncomputable abbrev XQ : Rep ℤ ↥(DQ F q) := Rep.ofMulDistribMulAction ↥(DQ F q) ((wq F q).adicCompletion ↥F)ˣ
 
-noncomputable abbrev kapF : Bof M F →+ M →+ Additive (AlgebraicClosure ℚ)ˣ := kappa M ζ hζ (Bof M F) (betaOf M F)
-noncomputable abbrev kapQF : Bof M F →+ M →+ Additive (PadicAlgCl q)ˣ := kappaQF M F q (Bof M F) (kapF M ζ hζ F)
-
 end LamQ
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95"
 
@@ -1600,8 +1574,6 @@ def powZ : ZMod p →+ Additive Rˣ where
   map_add' a b := by
     rw [← ofMul_mul, ← pow_add, ZMod.val_add, ← pow_eq_pow_mod _ hu]
 
-theorem toMul_powZ (a : ZMod p) : Additive.toMul (powZ u hu a) = u ^ a.val := rfl
-
 end powZ
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95"
 
@@ -1614,8 +1586,6 @@ variable {p : ℕ} [Fact p.Prime] (M : Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ
 
 noncomputable def zetaF : (↥F)ˣ :=
   Units.mk0 ⟨ζ, hζF⟩ (fun h => (hζ.ne_zero p_ne_zero') (congrArg Subtype.val h :))
-
-theorem coe_zetaF : ((zetaF ζ hζ F hζF : (↥F)ˣ) : ↥F) = ⟨ζ, hζF⟩ := rfl
 
 theorem map_zetaF : Units.map (algebraMap ↥F (AlgebraicClosure ℚ) : ↥F →* AlgebraicClosure ℚ) (zetaF ζ hζ F hζF) = zetaU ζ hζ :=
   Units.ext (by rw [Units.coe_map, coe_zetaU]; rfl)
@@ -1986,7 +1956,6 @@ noncomputable def LamV : ∀ v : extArithIndex S,
   | Sum.inl _ => LamInfc M ζ hζ F hζF B β hβeq hβ hB
   | Sum.inr q => LamQc' M ζ hζ F B β hβeq hβ hB q.1
 
-theorem LamV_inl (u : Unit) : LamV S M ζ hζ F hζF B β hβeq hβ hB (Sum.inl u) = LamInfc M ζ hζ F hζF B β hβeq hβ hB := rfl
 theorem LamV_inr (q : ↥S) : LamV S M ζ hζ F hζF B β hβeq hβ hB (Sum.inr q) = LamQc' M ζ hζ F B β hβeq hβ hB q.1 := rfl
 
 theorem LamV_surjective : ∀ v, Function.Surjective (LamV S M ζ hζ F hζF B β hβeq hβ hB v)
@@ -2472,15 +2441,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes)
   (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F] [IsGalois ℚ ↥F]
   (B : Rep ℤ (↥F ≃ₐ[ℚ] ↥F))
 
-noncomputable abbrev toFibre (v : extArithIndex S) : (seqF S F).X₁ ⟶ J0fam S F v :=
-  (seqF S F).f ≫ rHom S F ≫ RepPi.proj (J0fam S F) v
-
-noncomputable abbrev shap (v : extArithIndex S) :
-    Rep.res (Dv S F v).subtype ((ihom (Rep.relationModuleInt B)).obj (J0fam S F v)) ⟶
-      (ihom (Rep.res (Dv S F v).subtype (Rep.relationModuleInt B))).obj (Yv S F v) :=
-  Rep.resIhom (Dv S F v).subtype (Rep.relationModuleInt B) (J0fam S F v) ≫
-    (ihom (Rep.res (Dv S F v).subtype (Rep.relationModuleInt B))).map ((Rep.resCoindAdjunction ℤ (Dv S F v).subtype).counit.app (Yv S F v))
-
 end K2
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95"
 
@@ -2731,8 +2691,6 @@ variable (F F₁ : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField �
 
 noncomputable def inclAlg : Algebra ↥F ↥F₁ := (IntermediateField.inclusion h).toRingHom.toAlgebra
 
-theorem inclAlg_algebraMap (x : ↥F) : (@algebraMap ↥F ↥F₁ _ _ (inclAlg F F₁ h) x : AlgebraicClosure ℚ) = (x : AlgebraicClosure ℚ) := rfl
-
 theorem inclAlg_isScalarTower : @IsScalarTower ℚ ↥F ↥F₁ _ (inclAlg F F₁ h).toSMul _ := by
   letI := inclAlg F F₁ h
   exact IsScalarTower.of_algebraMap_eq (fun x => Subtype.ext rfl)
@@ -2781,8 +2739,6 @@ variable (S : Finset Nat.Primes) (F F₁ : IntermediateField ℚ (AlgebraicClosu
 
 noncomputable scoped instance towerAlgebra : Algebra ↥F ↥F₁ := inclAlg F F₁ hle.out
 scoped instance towerScalar : IsScalarTower ℚ ↥F ↥F₁ := inclAlg_isScalarTower F F₁ hle.out
-
-theorem restrictNormalHom_eq_levelMapR : (AlgEquiv.restrictNormalHom ↥F : (↥F₁ ≃ₐ[ℚ] ↥F₁) →* (↥F ≃ₐ[ℚ] ↥F)) = levelMapR F F₁ hle.out := rfl
 
 variable (J : AdeleRing (𝓞 ↥F) ↥F →+* AdeleRing (𝓞 ↥F₁) ↥F₁)
   (hJF : ∀ a : ↥F, J (algebraMap ↥F (AdeleRing (𝓞 ↥F) ↥F) a) = algebraMap ↥F₁ (AdeleRing (𝓞 ↥F₁) ↥F₁) (algebraMap ↥F ↥F₁ a))
@@ -2989,8 +2945,6 @@ noncomputable def jElin : (E_ F) →ₗ[ℤ] (E_ F₁) :=
       have h3 := (jJ S F F₁ J hJeq hJout).hom.toLinearMap.map_smul n ((dg F).hom x)
       rw [Representation.IntertwiningMap.coe_toLinearMap] at h1 h2 h3
       rw [h1, diagS_jEfun, diagS_jEfun, h2, h3]))
-
-theorem jElin_apply (e : E_ F) : jElin S F F₁ J hJF hJeq hJout hJunit hJinf e = jEfun S F F₁ J hJF hJeq hJout hJunit hJinf e := rfl
 
 noncomputable def jE : Rep.res πT (E_ F) ⟶ E_ F₁ :=
   Rep.ofHom ⟨jElin S F F₁ J hJF hJeq hJout hJunit hJinf, fun g => LinearMap.ext fun e => diagS_injective ↥F₁ (Sq S) (by
@@ -3315,9 +3269,6 @@ theorem hiSY {J Y : Rep ℤ G} {J₁ Y₁ : Rep ℤ G₁} (jJ : Rep.res π J ⟶
     inflHom π B jY (t ≫ gJY) = inflHom π B jJ t ≫ gJY₁ :=
   inflHom_comp_of_sq π B jJ jY gJY gJY₁ hsq t
 
-theorem inflHom_eq_resMap_comp {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) (t : Rep.relationModuleInt B ⟶ X) :
-    inflHom π B jX t = Rep.relationModuleInt.resMap π B ≫ (Rep.resFunctor π).map t ≫ jX := rfl
-
 theorem freeResMap_comp {G₂ : Type} [Group G₂] (π' : G₂ →* G₁) :
     Rep.freeResMap (π.comp π') B = Rep.freeResMap π' (Rep.res π B) ≫ (Rep.resFunctor π').map (Rep.freeResMap π B) :=
   Rep.free_ext ℤ G₂ _ _ _ (fun b => by
@@ -3341,23 +3292,6 @@ theorem inflHom_comp_inflHom {G₂ : Type} [Group G₂] (π' : G₂ →* G₁) {
   simp only [Category.assoc]
   rfl
 
-noncomputable abbrev inflIhom {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) :
-    Rep.res π ((ihom (Rep.relationModuleInt B)).obj X) ⟶ (ihom (Rep.relationModuleInt (Rep.res π B))).obj X₁ :=
-  Rep.extInflR π B X X₁ jX
-
-theorem inflIhom_eq_extInflR {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) : inflIhom π B jX = Rep.extInflR π B X X₁ jX := rfl
-
-theorem inflIhom_hom_apply {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁)
-    (f : Rep.res π ((ihom (Rep.relationModuleInt B)).obj X)) (x : Rep.relationModuleInt (Rep.res π B)) :
-    LinearMap.toAddMonoidHom ((inflIhom π B jX).hom f) x = jX.hom (LinearMap.toAddMonoidHom f ((Rep.relationModuleInt.resMap π B).hom x)) :=
-  rfl
-
-theorem mapCocycles₁_inflIhom_apply {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁)
-    (a : groupCohomology.cocycles₁ ((ihom (Rep.relationModuleInt B)).obj X)) (d' : G₁) (x' : Rep.relationModuleInt (Rep.res π B)) :
-    LinearMap.toAddMonoidHom ((groupCohomology.mapCocycles₁ π (inflIhom π B jX) a : G₁ → _) d') x' =
-      jX.hom (LinearMap.toAddMonoidHom ((a : G → _) (π d')) ((Rep.relationModuleInt.resMap π B).hom x')) := by
-  rfl
-
 theorem inflH1_H1π (n : groupCohomology.cocycles₁ B) :
     inflH1 π B ((groupCohomology.H1π B).hom n) = (groupCohomology.H1π (Rep.res π B)).hom (groupCohomology.mapCocycles₁ π (𝟙 (Rep.res π B)) n) := by
   rw [inflH1_apply]
@@ -3371,10 +3305,6 @@ def readCocycle {Γ : Type} [Group Γ] (r : Γ →* G) {k : Type} [CommRing k] {
   ⟨fun γ => β (n (r γ)), (groupCohomology.mem_cocycles₁_iff _).2 fun g h => by
     have hn := (groupCohomology.mem_cocycles₁_iff (n : G → B)).1 n.2 (r g) (r h)
     simp only [map_mul, hn, map_add, hβeq]⟩
-
-theorem readCocycle_apply {Γ : Type} [Group Γ] (r : Γ →* G) {k : Type} [CommRing k] {W : Rep k Γ} (β : B →+ W)
-    (hβeq : ∀ (γ : Γ) (b : B), β (B.ρ (r γ) b) = W.ρ γ (β b)) (n : groupCohomology.cocycles₁ B) (γ : Γ) :
-    readCocycle B r β hβeq n γ = β (n (r γ)) := rfl
 
 theorem infl_inflH1_eq {Γ : Type} [Group Γ] (r : Γ →* G) (r₁ : Γ →* G₁) (hπ : ∀ γ, π (r₁ γ) = r γ)
     {k : Type} [CommRing k] {W : Rep k Γ} {VW : Type} [AddCommGroup VW] (cls : groupCohomology.cocycles₁ W → VW) (β : B →+ W)
@@ -3624,17 +3554,6 @@ theorem LamQc''_ker (φ) : LamQc'' M ζ hζ F B β hβeq hβ hB q w σ Φ hΦF h
   rw [← LamQ''_ker M ζ hζ F B β hβeq hβ hB q w σ Φ hΦF hcont π hπ hπsurj heqv]
   exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
 
-set_option maxHeartbeats 3200000 in
-
-theorem LamQ'_eq : LamQ' M ζ hζ F B β hβeq hβ hB q =
-    LamQ'' M ζ hζ F B β hβeq hβ hB q (wq F q) (sigmaQ F q) (PhiQ F q) (hPhiF_q F q) (hcont_q F q)
-      (piQ F q) (hpi_q F q) (hpisurj_q F q) (heqv_q F q) := rfl
-
-set_option maxHeartbeats 3200000 in
-theorem LamQc'_eq : LamQc' M ζ hζ F B β hβeq hβ hB q =
-    LamQc'' M ζ hζ F B β hβeq hβ hB q (wq F q) (sigmaQ F q) (PhiQ F q) (hPhiF_q F q) (hcont_q F q)
-      (piQ F q) (hpi_q F q) (hpisurj_q F q) (heqv_q F q) := rfl
-
 end levelCoord
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95.Infl"
 
@@ -3763,14 +3682,6 @@ noncomputable def resHomTransport (h : ↥F ≃ₐ[ℚ] ↥F) {w w' : HeightOneS
     apply Rep.hom_ext
     exact (resHomTransportIM_add R h hh φ ψ).trans
       (Rep.add_hom (Rep.ofHom (resHomTransportIM R h hh φ)) (Rep.ofHom (resHomTransportIM R h hh ψ))).symm
-
-theorem resHomTransport_apply_hom_toLinearMap (h : ↥F ≃ₐ[ℚ] ↥F) {w w' : HeightOneSpectrum (𝓞 ↥F)} (hh : h • w = w')
-    (φ : Rep.res (NumberField.PlaceDecomp.decomp ℚ ↥F w).subtype R ⟶ XQ'' F w) :
-    (resHomTransport R h hh φ).hom.toLinearMap = resHomTransportLin R h hh φ := rfl
-
-theorem resHomTransport_hom_apply (h : ↥F ≃ₐ[ℚ] ↥F) {w w' : HeightOneSpectrum (𝓞 ↥F)} (hh : h • w = w')
-    (φ : Rep.res (NumberField.PlaceDecomp.decomp ℚ ↥F w).subtype R ⟶ XQ'' F w) (x : R.V) :
-    (resHomTransport R h hh φ).hom x = transportUnitsAdd F h hh (φ.hom (R.ρ h⁻¹ x)) := rfl
 
 theorem toMul_resHomTransport_hom_apply (h : ↥F ≃ₐ[ℚ] ↥F) {w w' : HeightOneSpectrum (𝓞 ↥F)} (hh : h • w = w')
     (φ : Rep.res (NumberField.PlaceDecomp.decomp ℚ ↥F w).subtype R ⟶ XQ'' F w) (x : R.V) :
@@ -3903,21 +3814,6 @@ section frobCompAtValue
 
 variable (S : Finset Nat.Primes) (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F] [IsGalois ℚ ↥F]
   [IsTotallyComplex ↥F] (B : Rep ℤ (↥F ≃ₐ[ℚ] ↥F)) [Fintype B]
-
-omit [IsGalois ℚ ↥F] [IsTotallyComplex ↥F] [Fintype B] in
-
-theorem toMul_frobComp_rHom_hom_apply (s : Rep.relationModuleInt B ⟶ NumberField.SArchIdele.obj ℚ ↥F (Sq S)) (q : ↥S)
-    (y : Rep.relationModuleInt B) :
-    Additive.toMul ((frobComp S F B (s ≫ rHom S F) (Sum.inr q)).hom y) =
-      Additive.toMul (((s.hom y) (Sum.inl (eS S q))).1 1) := rfl
-
-omit [IsGalois ℚ ↥F] [IsTotallyComplex ↥F] [Fintype B] in
-
-theorem toMul_frobCompAt_rHom_hom_apply (s : Rep.relationModuleInt B ⟶ NumberField.SArchIdele.obj ℚ ↥F (Sq S)) (q : ↥S)
-    (w : HeightOneSpectrum (𝓞 ↥F)) (h : ↥F ≃ₐ[ℚ] ↥F) (hh : h • wq F q.1 = w) (x : Rep.relationModuleInt B) :
-    Additive.toMul ((frobCompAt S F B (s ≫ rHom S F) q w h hh).hom x) =
-      Units.map (NumberField.PlaceTransport.transport h hh : (wq F q.1).adicCompletion ↥F →* w.adicCompletion ↥F)
-        (Additive.toMul (((s.hom ((Rep.relationModuleInt B).ρ h⁻¹ x)) (Sum.inl (eS S q))).1 1)) := rfl
 
 end frobCompAtValue
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95.Infl"
@@ -4275,10 +4171,6 @@ noncomputable def jw : w.adicCompletion ↥F →+* w₂.adicCompletion ↥F₂ :
   (HeightOneSpectrum.Extension.adicCompletionSemialgHom ↥F ↥F₂ (extW F F₂ w w₂ hw)).toRingHom
 
 omit [IsGalois ℚ ↥F] [IsGalois ℚ ↥F₂] [IsScalarTower ℚ ↥F ↥F₂] in
-theorem jw_apply (x : w.adicCompletion ↥F) :
-    jw F F₂ w w₂ hw x = HeightOneSpectrum.Extension.adicCompletionSemialgHom ↥F ↥F₂ (extW F F₂ w w₂ hw) x := rfl
-
-omit [IsGalois ℚ ↥F] [IsGalois ℚ ↥F₂] [IsScalarTower ℚ ↥F ↥F₂] in
 theorem continuous_jw : Continuous (jw F F₂ w w₂ hw) :=
   HeightOneSpectrum.Extension.adicCompletionSemialgHom_continuous ↥F ↥F₂ (extW F F₂ w w₂ hw)
 
@@ -4597,9 +4489,6 @@ noncomputable def mapRes (h : LinearMap.range f.hom.toLinearMap ≤ (LinearMap.r
 theorem mapRes_hom_mk (h : LinearMap.range f.hom.toLinearMap ≤ (LinearMap.range f'.hom.toLinearMap).comap β.hom.toLinearMap) (y : Y) :
     (mapRes π f f' β h).hom (Submodule.Quotient.mk y : GroupCohomology.RepCokernel.obj f) =
       (Submodule.Quotient.mk (β.hom y) : GroupCohomology.RepCokernel.obj f') := rfl
-
-theorem mapRes_hom_π (h : LinearMap.range f.hom.toLinearMap ≤ (LinearMap.range f'.hom.toLinearMap).comap β.hom.toLinearMap) (y : Y) :
-    (mapRes π f f' β h).hom ((GroupCohomology.RepCokernel.π f).hom y) = (GroupCohomology.RepCokernel.π f').hom (β.hom y) := rfl
 
 theorem res_π_comp_mapRes (h : LinearMap.range f.hom.toLinearMap ≤ (LinearMap.range f'.hom.toLinearMap).comap β.hom.toLinearMap) :
     (Rep.resFunctor π).map (GroupCohomology.RepCokernel.π f) ≫ mapRes π f f' β h = β ≫ GroupCohomology.RepCokernel.π f' :=
@@ -5711,12 +5600,6 @@ noncomputable abbrev rhoP (B : Rep ℤ G) :
     Rep.res D₂.subtype (Rep.free ℤ G₂ (Rep.res πL B)) ⟶ Rep.res rD (Rep.res D.subtype (Rep.free ℤ G B)) :=
   resDecomp πL D D₂ rD hrD (Rep.freeResMap πL B)
 
-theorem rhoR_hom_apply (B : Rep ℤ G) (x : Rep.relationModuleInt (Rep.res πL B)) :
-    (rhoR πL D D₂ rD hrD B).hom x = (Rep.relationModuleInt.resMap πL B).hom x := rfl
-
-theorem rhoP_hom_apply (B : Rep ℤ G) (x : Rep.free ℤ G₂ (Rep.res πL B)) :
-    (rhoP πL D D₂ rD hrD B).hom x = (Rep.freeResMap πL B).hom x := rfl
-
 theorem rhoR_comp_ι (B : Rep ℤ G) :
     rhoR πL D D₂ rD hrD B ≫ (Rep.resFunctor rD).map ((Rep.resFunctor D.subtype).map (Rep.relationModuleInt.ι B)) =
       (Rep.resFunctor D₂.subtype).map (Rep.relationModuleInt.ι (Rep.res πL B)) ≫ rhoP πL D D₂ rD hrD B :=
@@ -6164,8 +6047,6 @@ noncomputable def jloc : w.adicCompletion ↥F →* w₁.adicCompletion ↥F₁ 
     ((RingHom.snd (InfiniteAdeleRing ↥F₁) (FiniteAdeleRing (𝓞 ↥F₁) ↥F₁)).toMonoidHom.comp (J : AdeleRing (𝓞 ↥F) ↥F →* AdeleRing (𝓞 ↥F₁) ↥F₁))).comp
     (adeleSingle ↥F w)
 
-theorem jloc_apply (t : w.adicCompletion ↥F) : jloc F F₁ J w w₁ t = (J (adeleSingle ↥F w t)).2 w₁ := rfl
-
 include hJloc hw in
 
 theorem coe_finPart_JJ_eq_jloc (z : (AdeleRing (𝓞 ↥F) ↥F)ˣ) :
@@ -6564,45 +6445,6 @@ theorem solution
 
 section guard
 open CategoryTheory Module groupCohomology ExtCitation
-
-theorem solution_guard :
-    ∀ {p : ℕ} [Fact p.Prime] (hp2 : p ≠ 2) (S : Finset Nat.Primes) (hpS : pPrime p ∈ S)
-    (M : Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    [FiniteDimensional (ZMod p) M]
-    (hsm : ∀ m : M, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
-      ∀ s ∈ F.fixingSubgroup, M.ρ s m = m)
-    (hMur : ∀ q : Nat.Primes, q ∉ S → ∀ A : ValuationSubring (AlgebraicClosure ℚ),
-      A.LiesOverPrime (q : ℕ) → ∀ g ∈ A.inertiaSubgroupIn ℚ, M.ρ g = 1)
-    (ζ : AlgebraicClosure ℚ) (hζ : IsPrimitiveRoot ζ p)
-    (θ : ∀ v : extArithIndex S,
-      continuousH1 (extArithLoc S v) (Rep.res (extArithLoc S v) M) →ₗ[ZMod p]
-        Module.Dual (ZMod p)
-          (continuousH1 (extArithLoc S v) (Rep.res (extArithLoc S v) (M.dualTwist (cycloChar p)))))
-    (hθ : ∀ q : ↥S,
-      haveI : Fact (((q : Nat.Primes) : ℕ)).Prime := ⟨(q : Nat.Primes).prop⟩
-      IsTheta1 (extArithLoc S (Sum.inr q))
-        (Module.Dual.eval (ZMod p) M :
-          Rep.res (extArithLoc S (Sum.inr q)) M →ₗ[ZMod p]
-            Rep.res (extArithLoc S (Sum.inr q)) (M.dualTwist (cycloChar p)) →ₗ[ZMod p]
-              ofChar (k := ZMod p) ((cycloChar p).comp (extArithLoc S (Sum.inr q))))
-        (localInv p ζ (q : Nat.Primes)) (θ (Sum.inr q)))
-    (invInf : continuousH2 (extArithLoc S (Sum.inl ()))
-        (ofChar (k := ZMod p) ((cycloChar p).comp (extArithLoc S (Sum.inl ())))) →ₗ[ZMod p] ZMod p)
-    (hinvInf : Function.Injective invInf)
-    (hθinf : IsTheta1 (extArithLoc S (Sum.inl ()))
-        (Module.Dual.eval (ZMod p) M :
-          Rep.res (extArithLoc S (Sum.inl ())) M →ₗ[ZMod p]
-            Rep.res (extArithLoc S (Sum.inl ())) (M.dualTwist (cycloChar p)) →ₗ[ZMod p]
-              ofChar (k := ZMod p) ((cycloChar p).comp (extArithLoc S (Sum.inl ()))))
-        invInf (θ (Sum.inl ())))
-    (z : ∀ v : extArithIndex S, continuousH1 (extArithLoc S v) (Rep.res (extArithLoc S v) M))
-    (horth : ∀ y ∈ continuousH1S S (M.dualTwist (cycloChar p)),
-        ∀ w : ∀ v : extArithIndex S, continuousH1 (extArithLoc S v)
-            (Rep.res (extArithLoc S v) (M.dualTwist (cycloChar p))),
-          (∀ v, (w v : H1 _) = (locRes (extArithLoc S) (M.dualTwist (cycloChar p)) v).hom y) →
-          ∑ v : extArithIndex S, θ v (z v) (w v) = 0),
-    ∃ x ∈ continuousH1S S M, ∀ v, (locRes (extArithLoc S) M v).hom x = (z v : H1 _) :=
-  @solution
 
 end guard
 p2m_reactivate "P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_mem_continuousH1S_locRes_eq_of_forall_sum_theta_eq_zero_arch_of_ne_two.Reduce95.Infl"

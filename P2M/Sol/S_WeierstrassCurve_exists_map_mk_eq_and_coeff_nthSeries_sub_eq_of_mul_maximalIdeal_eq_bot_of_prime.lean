@@ -365,18 +365,6 @@ theorem coeff_two_nthSeries_two {R : Type*} [CommRing R] (W : WeierstrassCurve R
     coeff_subst_eq_zero_of_lowdeg _ ha2 Rm 2 hRm0 _ (by rw [Finsupp.degree_single])]
   simp
 
-theorem hasseDeriv_two (k : Type) [Field k] (E₀ : WeierstrassCurve k) :
-    ∃ E₁ : WeierstrassCurve (DualNumber k),
-      E₁.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀ ∧
-      ∀ G : FormalGroup (DualNumber k), G.toPowerSeries = E₁.formalGroupLawFixed →
-        TrivSqZeroExt.snd (PowerSeries.coeff 2 (G.nthSeries 2)) ≠ 0 := by
-  refine ⟨⟨TrivSqZeroExt.inl E₀.a₁ + DualNumber.eps, TrivSqZeroExt.inl E₀.a₂, TrivSqZeroExt.inl E₀.a₃,
-    TrivSqZeroExt.inl E₀.a₄, TrivSqZeroExt.inl E₀.a₆⟩, ?_, ?_⟩
-  · ext <;> simp [WeierstrassCurve.map]
-  · intro G hG
-    rw [coeff_two_nthSeries_two _ G hG]
-    simp
-
 end M5HD2
 end WeierstrassCurve
 

@@ -368,21 +368,6 @@ omit [Module.Finite B H] [Module.Free B H] in
 
 omit [Module.Finite B H] [Module.Free B H] in
 
-theorem antipode_point_mul (f : H →ₐ[B] Ω) :
-    WithConv.toConv (f.comp (antipodeAlgHom B H)) * WithConv.toConv f = 1 := by
-  apply WithConv.ofConv_injective
-  apply AlgHom.ext
-  intro h
-  show (WithConv.toConv (f.comp (antipodeAlgHom B H)) * WithConv.toConv f) h =
-    (1 : WithConv (H →ₐ[B] Ω)) h
-  rw [AlgHom.convMul_apply, AlgHom.convOne_apply, ← (Coalgebra.Repr.arbitrary B h).eq, map_sum]
-  simp only [Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply, antipodeAlgHom_apply]
-  simp_rw [← map_mul]
-  rw [← map_sum, HopfAlgebra.sum_antipode_mul_eq_algebraMap_counit (Coalgebra.Repr.arbitrary B h),
-    AlgHom.commutes]
-
-omit [Module.Finite B H] [Module.Free B H] in
-
 theorem point_mul_antipode (f : H →ₐ[B] Ω) :
     WithConv.toConv f * WithConv.toConv (f.comp (antipodeAlgHom B H)) = 1 := by
   apply WithConv.ofConv_injective

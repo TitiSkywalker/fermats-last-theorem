@@ -99,9 +99,6 @@ theorem θ_surjective : Function.Surjective (θ K x y) := AlgHom.rangeRestrict_s
 
 @[scoped simp] theorem coe_θ (G : MvPolynomial (Fin 2) K) : ((θ K x y G : A K x y) : F) = aeval ![x, y] G := rfl
 
-theorem ker_θ : RingHom.ker (θ K x y) = RingHom.ker (aeval ![x, y] : MvPolynomial (Fin 2) K →ₐ[K] F) :=
-  AlgHom.ker_rangeRestrict _
-
 variable {K x y} {f : MvPolynomial (Fin 2) K} {a b : K}
 
 noncomputable def ev (hker : ∀ g : MvPolynomial (Fin 2) K, aeval ![x, y] g = 0 → g ∈ Ideal.span {f})
@@ -249,22 +246,6 @@ end Local
 
 section LocalGeneric
 
-theorem mk_mem_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R] {I : Ideal R}
-    [IsLocalRing (R ⧸ I)] (hI : I ≤ IsLocalRing.maximalIdeal R) {m : R}
-    (hm : m ∈ IsLocalRing.maximalIdeal R) : Ideal.Quotient.mk I m ∈ IsLocalRing.maximalIdeal (R ⧸ I) := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  rintro ⟨u, hu⟩
-  obtain ⟨w, hw⟩ := Ideal.Quotient.mk_surjective (u⁻¹ : (R ⧸ I)ˣ).val
-  have h1 : Ideal.Quotient.mk I (m * w - 1) = 0 := by
-    rw [map_sub, map_mul, map_one, hw, ← hu, Units.mul_inv, sub_self]
-  rw [Ideal.Quotient.eq_zero_iff_mem] at h1
-  have h2 : m * w - 1 ∈ IsLocalRing.maximalIdeal R := hI h1
-  have h3 : m * w ∈ IsLocalRing.maximalIdeal R := Ideal.mul_mem_right _ _ hm
-  have h4 : (1 : R) ∈ IsLocalRing.maximalIdeal R := by
-    have := Ideal.sub_mem _ h3 h2
-    rwa [sub_sub_cancel] at this
-  exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top (Ideal.eq_top_of_isUnit_mem _ h4 isUnit_one)
-
 theorem isUnit_add_mul_of_mem_maximalIdeal {S : Type*} [CommRing S] [IsLocalRing S] {u m : S} (z : S)
     (hu : IsUnit u) (hm : m ∈ IsLocalRing.maximalIdeal S) : IsUnit (u + m * z) := by
   by_contra hnu
@@ -397,13 +378,6 @@ theorem maximalIdeal_eq_span : IsLocalRing.maximalIdeal (O hker hab hF) = Ideal.
   · exact Ideal.span_mono (Set.singleton_subset_iff.mpr (Set.mem_insert _ _))
 
 include hf hsmooth in
-theorem tO_ne_zero : tO hker hab hF ≠ 0 := by
-  intro h
-  have := congrArg (fun z : O hker hab hF => (z : F)) h
-  simp only [coe_tO, ZeroMemClass.coe_zero, sub_eq_zero] at this
-  exact x_ne_algebraMap hker hab hsmooth this
-
-include hf hsmooth in
 theorem maximalIdeal_isPrincipal : (IsLocalRing.maximalIdeal (O hker hab hF)).IsPrincipal := by
   rw [maximalIdeal_eq_span hf hker hF hab hsmooth]
   exact ⟨tO hker hab hF, rfl⟩
@@ -428,8 +402,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] {x y : F} {f : MvPolyno
   (hF : Subfield.closure (Set.range (algebraMap K F) ∪ {x, y}) = ⊤)
   (hab : eval ![a, b] f = 0)
   (hsmooth : eval ![a, b] (pderiv 1 f) ≠ 0)
-
-theorem coe_algebraMap_O (z : A K x y) : ((algebraMap (A K x y) (O hker hab hF) z : O hker hab hF) : F) = z := rfl
 
 theorem mem_O_of_mem_A {z : F} (hz : z ∈ A K x y) : z ∈ O hker hab hF := by
   have := (O hker hab hF).algebraMap_mem ⟨z, hz⟩

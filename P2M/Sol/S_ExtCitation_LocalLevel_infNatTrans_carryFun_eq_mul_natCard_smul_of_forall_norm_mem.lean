@@ -28,19 +28,6 @@ p2m_export "ExtCitation.LocalLevel" "IsBase IsUnramOverlayerDatum IsLocalFundame
 namespace Prop6
 p2m_open "ExtCitation.LocalLevel ExtCitation"
 
-theorem carryFun_add {G : Type} [Group G] (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    {A : Rep ℤ G} (x y : A) :
-    carryFun s hs hfin (x + y) = carryFun s hs hfin x + carryFun s hs hfin y := by
-  funext p
-  simp only [carryFun, Pi.add_apply]
-  split_ifs <;> simp
-
-theorem carryFun_zero {G : Type} [Group G] (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    {A : Rep ℤ G} : carryFun s hs hfin (0 : A) = 0 := by
-  funext p
-  simp only [carryFun, Pi.zero_apply]
-  split_ifs <;> simp
-
 section Main
 
 variable (q : ℕ) [Fact q.Prime]
@@ -72,13 +59,6 @@ theorem ofMul_incl_mem (H' : Subgroup H) (a : (↥K)ˣ) :
 noncomputable def inclInv (H' : Subgroup H) [H'.Normal] (a : (↥K)ˣ) :
     (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants H' :=
   ⟨Additive.ofMul (incl q M H K hK a), ofMul_incl_mem q M H hcompat K hK H' a⟩
-
-include hcompat in
-theorem inclInv_mul (H' : Subgroup H) [H'.Normal] (a b : (↥K)ˣ) :
-    inclInv q M H hcompat K hK H' (a * b) = inclInv q M H hcompat K hK H' a + inclInv q M H hcompat K hK H' b := by
-  apply Subtype.ext
-  simp only [inclInv, map_mul]
-  rfl
 
 end Main
 
@@ -316,11 +296,6 @@ end ChiOf
 
 section P4
 variable {G : Type} [Group G] {N : ℕ} [NeZero N]
-
-theorem chiOf_eq_one_of_mem (S : Subgroup G) [S.Normal] (t : G ⧸ S) (ht : ∀ g : G ⧸ S, g ∈ Subgroup.zpowers t)
-    (htfin : IsOfFinOrder t) (hN : orderOf t ∣ N) (g : G) (hg : g ∈ S) : chiOf S t ht htfin hN g = 1 := by
-  have : (QuotientGroup.mk g : G ⧸ S) = 1 := (QuotientGroup.eq_one_iff g).mpr hg
-  simp only [chiOf, MonoidHom.coe_mk, OneHom.coe_mk, this, cyclicLog_one, mul_zero, Nat.cast_zero, ofAdd_zero]
 
 theorem exists_eq_natCast_div_mul {d : ℕ} (hd : d ∣ N) (hd0 : 0 < d) (w : ZMod N) (hw : d • w = 0) :
     ∃ i : ℕ, w = ((N / d * i : ℕ) : ZMod N) := by
@@ -735,8 +710,6 @@ theorem datum_fixedLevel :
 def inclUnits : (fixedLevel hH Nn)ˣ →* (↥M)ˣ :=
   Units.map (IntermediateField.inclusion (fixedLevel_le hH Nn)).toRingHom.toMonoidHom
 
-theorem coe_inclUnits (v : (fixedLevel hH Nn)ˣ) : ((inclUnits q M H hH Nn v : (↥M)ˣ) : M) = toM (v : fixedLevel hH Nn) := rfl
-
 include hcompat in
 
 def iota : Rep.res ((MulEquiv.refl (H ⧸ Nn)).symm.toMonoidHom.comp (QuotientGroup.mk' Nn))
@@ -753,9 +726,6 @@ def iota : Rep.res ((MulEquiv.refl (H ⧸ Nn)).symm.toMonoidHom.comp (QuotientGr
       change toM ((((QuotientGroup.mk h : H ⧸ Nn) • Additive.toMul (α := (fixedLevel hH Nn)ˣ) v : (fixedLevel hH Nn)ˣ)) :
           fixedLevel hH Nn) = h • toM ((Additive.toMul (α := (fixedLevel hH Nn)ˣ) v : (fixedLevel hH Nn)ˣ) : fixedLevel hH Nn)
       rw [quot_coe_smul_units, toM_mk_smul]))
-
-theorem iota_hom_apply (v : (fixedLevel hH Nn)ˣ) :
-    Additive.toMul ((iota q M H hH hcompat Nn).hom (Additive.ofMul v)) = inclUnits q M H hH Nn v := rfl
 
 include hH hcompat hK hzp hfrob hπH hπ1 hπmax hu in
 
@@ -1051,9 +1021,6 @@ noncomputable def Echi : (↥K)ˣ →* ((H →* Multiplicative (ZMod (Nat.card H
   map_mul' a b := by
     funext χ
     rw [Pi.mul_apply, ← ofAdd_add, map_mul, chiVal_mul, ← add_nsmul, nsmul_mod_card q M H hH hcompat K hK u hu]
-
-theorem toAdd_Echi (a : (↥K)ˣ) (χ : H →* Multiplicative (ZMod (Nat.card H))) :
-    Multiplicative.toAdd (Echi q M H hH hcompat K hK u hu f a χ) = chiVal χ (f a) • u := rfl
 
 end Key3
 

@@ -76,17 +76,9 @@ theorem valued_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) :
   rw [HeightOneSpectrum.algebraMap_adicCompletion]
   exact HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w r
 
-theorem algebraMap_natCast (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
-    algebraMap ℚ (w.adicCompletion ℚ) (n : ℚ) = (n : w.adicCompletion ℚ) := map_natCast _ n
-
 theorem natCast_valuation_le_one (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) : w.valuation ℚ (n : ℚ) ≤ 1 := by
   rw [show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
   exact HeightOneSpectrum.valuation_le_one w _
-
-theorem natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
-    ((n : ℕ) : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, ← algebraMap_natCast, valued_algebraMap]
-  exact natCast_valuation_le_one w n
 
 end Places
 
@@ -345,12 +337,6 @@ theorem N_conj (u : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) (x : ℍ[�
     N v φ ((u : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * x * ((u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _)) =
       N v φ x := by
   rw [N_mul, N_mul, mul_comm (N v φ (u : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)), mul_assoc, N_val_mul_N_inv, mul_one]
-
-theorem N_unit_eq_zpow (u : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) :
-    ∃ n : ℤ, N v φ (u : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) = ((pv : ℕ) : ℝ) ^ n := by
-  have hne : nrd (Θ v φ (u : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)) ≠ 0 := by
-    intro h; apply N_unit_ne_zero v φ u; unfold N; rw [h, norm_zero]
-  exact ⟨_, Padic.norm_eq_zpow_neg_valuation hne⟩
 
 include hφ in
 theorem N_one_tmul (c : v.adicCompletion ℚ) : N v φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) = ‖eK v c‖ ^ 2 := by

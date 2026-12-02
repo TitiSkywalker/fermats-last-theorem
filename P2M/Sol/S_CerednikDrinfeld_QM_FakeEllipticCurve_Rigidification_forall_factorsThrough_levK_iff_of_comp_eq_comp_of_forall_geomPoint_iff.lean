@@ -66,17 +66,6 @@ theorem mapPt_nsmulPt (φ : A ⟶ A') (hφ : φ ≫ f' = f)
     show mapPt φ hφ (L.mul t (nsmulPt L t n P) P) = L'.mul t (nsmulPt L' t n (mapPt φ hφ P)) (mapPt φ hφ P)
     rw [hhom, ih]
 
-theorem comp_nsmulPt {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (τ : T' ⟶ T) (hτ : τ ≫ t = t') (n : ℕ) (P : SchemeHomOver t f) :
-    schemeHomOverComp τ hτ (nsmulPt L t n P) = nsmulPt L t' n (schemeHomOverComp τ hτ P) := by
-  induction n with
-  | zero =>
-    show schemeHomOverComp τ hτ (L.one t) = L.one t'
-    exact eq_one_of_mul_self_eq L t' (by rw [← L.mul_natural, L.one_mul])
-  | succ n ih =>
-    show schemeHomOverComp τ hτ (L.mul t (nsmulPt L t n P) P) = L.mul t' (nsmulPt L t' n (schemeHomOverComp τ hτ P)) (schemeHomOverComp τ hτ P)
-    rw [L.mul_natural, ih]
-
 end Points
 
 section Level

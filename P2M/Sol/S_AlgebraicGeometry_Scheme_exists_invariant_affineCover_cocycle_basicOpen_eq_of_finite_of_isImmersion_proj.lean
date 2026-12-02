@@ -39,35 +39,6 @@ theorem isAffineOpen_finset_inf {R : Type} [CommRing R] {X : Scheme.{0}} (π : X
     · exact isAffineOpen_inf_of_isSeparated π (hV a) (ih hs')
     · rw [Finset.not_nonempty_iff_eq_empty.mp hs', Finset.inf_empty, inf_top_eq]; exact hV a
 
-theorem preimage_finset_univ_inf_eq {X : Scheme.{0}} {Γ : Type} [Group Γ] [Fintype Γ] (ρ : Γ →* Aut X)
-    (U₀ : X.Opens) (h : Γ) :
-    (ρ h).hom ⁻¹ᵁ (Finset.univ.inf fun g : Γ => (ρ g).hom ⁻¹ᵁ U₀) = Finset.univ.inf fun g : Γ => (ρ g).hom ⁻¹ᵁ U₀ := by
-  classical
-  set V : Γ → X.Opens := fun g => (ρ g).hom ⁻¹ᵁ U₀ with hVdef
-  ext y
-  constructor
-  · intro hy
-    have hy' : (ρ h).hom.base y ∈ Finset.univ.inf V := hy
-    rw [SetLike.mem_coe, mem_finset_inf]
-    intro g _
-    have := (mem_finset_inf V _ _).mp hy' (g * h⁻¹) (Finset.mem_univ _)
-    show (ρ g).hom.base y ∈ U₀
-    have e : (ρ h).hom ≫ (ρ (g * h⁻¹)).hom = (ρ g).hom := by
-      rw [← Iso.trans_hom, ← Aut.Aut_mul_def, ← map_mul, mul_assoc, inv_mul_cancel, mul_one]
-    rw [← e, Scheme.Hom.comp_base, TopCat.comp_app]
-    exact this
-  · intro hy
-    have hy' : y ∈ Finset.univ.inf V := hy
-    show (ρ h).hom.base y ∈ Finset.univ.inf V
-    rw [mem_finset_inf]
-    intro g _
-    have := (mem_finset_inf V _ _).mp hy' (g * h) (Finset.mem_univ _)
-    show (ρ g).hom.base ((ρ h).hom.base y) ∈ U₀
-    have e : (ρ h).hom ≫ (ρ g).hom = (ρ (g * h)).hom := by
-      rw [← Iso.trans_hom, ← Aut.Aut_mul_def, ← map_mul]
-    rw [← TopCat.comp_app, ← Scheme.Hom.comp_base, e]
-    exact this
-
 theorem isSeparated_of_isImmersion_proj (B : Type) [CommRing B] {X : Scheme.{0}} (πX : X ⟶ Spec (CommRingCat.of B))
     (m : ℕ) (ι : X ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (m + 1)) B)) [IsImmersion ι]
     (h : ι ≫ ProjSpace.π B m = πX) : IsSeparated πX := by

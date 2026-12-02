@@ -37,9 +37,6 @@ def jLineRingEquiv : RatFunc ℚ ≃+* ℚ⟮jq⟯ :=
   RingEquiv.ofBijective (RatFunc.algEquivOfTranscendental jq transcendental_jq)
     (EquivLike.bijective _)
 
-theorem jLineRingEquiv_apply (f : RatFunc ℚ) :
-    jLineRingEquiv f = RatFunc.algEquivOfTranscendental jq transcendental_jq f := rfl
-
 theorem jLineRingEquiv_X : jLineRingEquiv RatFunc.X = jGen :=
   Subtype.ext (RatFunc.algEquivOfTranscendental_X jq transcendental_jq)
 

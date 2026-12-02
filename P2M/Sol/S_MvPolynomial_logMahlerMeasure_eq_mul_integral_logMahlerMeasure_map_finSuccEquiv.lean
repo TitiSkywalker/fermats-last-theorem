@@ -23,16 +23,6 @@ scoped instance : IsFiniteMeasure (circleParamMeasure) := by
 scoped instance : IsFiniteMeasure (torusMeasure n) := by
   unfold torusMeasure; infer_instance
 
-theorem circleParamMeasure_univ : circleParamMeasure Set.univ = ENNReal.ofReal (2 * π) := by
-  simp [Real.volume_Ioc]
-
-theorem torusMeasure_univ : torusMeasure n Set.univ = ENNReal.ofReal (2 * π) ^ n := by
-  rw [torusMeasure, Measure.pi_univ]
-  simp
-
-theorem torusMeasure_real_univ : (torusMeasure n).real Set.univ = (2 * π) ^ n := by
-  simp [Measure.real, torusMeasure_univ, ENNReal.toReal_pow, ENNReal.toReal_ofReal Real.pi_pos.le]
-
 theorem logMahlerMeasure_eq_mul_integral_torusMeasure (P : MvPolynomial (Fin n) ℂ) :
     P.logMahlerMeasure =
       ((2 * π)⁻¹) ^ n * ∫ θ, Real.log ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖ ∂(torusMeasure n) := by
@@ -51,14 +41,6 @@ theorem eval_circleMap_cons (P : MvPolynomial (Fin (n + 1)) ℂ) (x : ℝ) (θ' 
   rw [this, eval_eq_eval_mv_eval']
   rfl
 
-theorem coeff_torusFiber (P : MvPolynomial (Fin (n + 1)) ℂ) (θ' : Fin n → ℝ) (k : ℕ) :
-    (torusFiber P θ').coeff k = eval (fun i ↦ circleMap 0 1 (θ' i)) ((finSuccEquiv ℂ n P).coeff k) := by
-  simp [torusFiber, Polynomial.coeff_map]
-
-theorem natDegree_torusFiber_le (P : MvPolynomial (Fin (n + 1)) ℂ) (θ' : Fin n → ℝ) :
-    (torusFiber P θ').natDegree ≤ P.degreeOf 0 :=
-  Polynomial.natDegree_map_le.trans (natDegree_finSuccEquiv P).le
-
 noncomputable abbrev torusSplit (n : ℕ) : (Fin (n + 1) → ℝ) ≃ᵐ ℝ × (Fin n → ℝ) :=
   MeasurableEquiv.piFinSuccAbove (fun _ ↦ ℝ) 0
 
@@ -71,10 +53,6 @@ theorem measurePreserving_torusSplit (n : ℕ) :
     MeasurePreserving (torusSplit n) (torusMeasure (n + 1))
       (circleParamMeasure.prod (torusMeasure n)) :=
   measurePreserving_piFinSuccAbove (fun _ : Fin (n + 1) ↦ circleParamMeasure) 0
-
-theorem finSuccEquiv_ne_zero {P : MvPolynomial (Fin (n + 1)) ℂ} (hP : P ≠ 0) :
-    finSuccEquiv ℂ n P ≠ 0 := by
-  simpa using (finSuccEquiv ℂ n).injective.ne hP
 
 theorem integrable_log_norm_eval_circleMap (P : MvPolynomial (Fin n) ℂ) :
     Integrable (fun θ : Fin n → ℝ ↦ Real.log ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖) (torusMeasure n) := by
@@ -111,19 +89,6 @@ theorem integrable_log_norm_eval_torusFiber (P : MvPolynomial (Fin (n + 1)) ℂ)
   rw [← hFG, (measurePreserving_torusSplit n).symm.integrable_comp_emb
       (torusSplit n).symm.measurableEmbedding]
   exact integrable_log_norm_eval_circleMap P
-
-theorem integrable_logMahlerMeasure_torusFiber (P : MvPolynomial (Fin (n + 1)) ℂ) :
-    Integrable (fun θ' ↦ (torusFiber P θ').logMahlerMeasure) (torusMeasure n) := by
-  have h := (integrable_log_norm_eval_torusFiber P).integral_prod_right
-  have h2 : (fun θ' : Fin n → ℝ ↦ (torusFiber P θ').logMahlerMeasure) =
-      fun θ' ↦ (2 * π)⁻¹ * ∫ x, Real.log ‖(torusFiber P θ').eval (circleMap 0 1 x)‖
-        ∂circleParamMeasure := by
-    funext θ'
-    rw [show (∫ x, Real.log ‖(torusFiber P θ').eval (circleMap 0 1 x)‖ ∂circleParamMeasure) = _
-      from (torusFiber P θ').integral_log_norm_eval_circleMap, ← mul_assoc,
-      inv_mul_cancel₀ two_pi_pos.ne', one_mul]
-  rw [h2]
-  exact h.const_mul _
 
 theorem integral_log_norm_eval_circleMap_succ (P : MvPolynomial (Fin (n + 1)) ℂ) :
     ∫ θ, Real.log ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖ ∂(torusMeasure (n + 1)) =

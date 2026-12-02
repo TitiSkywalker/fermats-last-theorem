@@ -16,10 +16,6 @@ variable {R : Type*} [CommRing R]
 variable {G : Type*} [Group G] [MulSemiringAction G R]
 variable {H : Subgroup G} [H.Normal]
 
-theorem coe_quotientMk_smul_subring (g : G) (x : FixedPoints.subring R H) :
-    (((QuotientGroup.mk g : G ⧸ H) • x : FixedPoints.subring R H) : R) = g • (x : R) :=
-  rfl
-
 theorem coe_quotientMk_smul_sub_subring (g : G) (x : FixedPoints.subring R H) :
     (((QuotientGroup.mk g : G ⧸ H) • x - x : FixedPoints.subring R H) : R) =
       g • (x : R) - (x : R) :=

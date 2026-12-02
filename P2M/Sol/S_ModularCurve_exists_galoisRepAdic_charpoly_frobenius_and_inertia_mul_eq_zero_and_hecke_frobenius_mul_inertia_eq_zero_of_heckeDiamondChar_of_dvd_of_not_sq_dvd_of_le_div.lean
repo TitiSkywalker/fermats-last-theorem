@@ -896,65 +896,6 @@ open Polynomial
 
 variable [DistribMulAction Gal J]
 
-theorem main_inertia [Module.Finite ℤ_[p] (TateModule p J)] (N : ℕ)
-    (hcomm : CommHyp p J)
-    (hi : RationalRankTwoNebentypusOf (K := ℚ) (L := AlgebraicClosure ℚ) N p J)
-    (hiii : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N * p →
-      ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-        ∀ σ : Gal, A.IsFrobeniusAt σ ℓ → ∀ x : TateModule p J,
-          TateModule.rep p J HeckeAlgOne (diamondGen ℓ)
-              (TateModule.rep p J Gal σ (TateModule.rep p J Gal σ x))
-            - TateModule.rep p J HeckeAlgOne (heckeGenOne ⟨ℓ, hℓ⟩) (TateModule.rep p J Gal σ x)
-            + ℓ • x = 0)
-    (hv : ∀ (ℓ : ℕ), ℓ.Prime → ¬ ℓ ∣ N * p →
-      ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-        ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ x : TateModule p J, TateModule.rep p J Gal σ x = x)
-    (hcont : ContHyp p J)
-    (q : ℕ) (H : Finset ℕ) (Good₁ : ℕ → Prop) (Good₂ : Gal → ℕ → Prop)
-    (hJ : ∀ P : ValuationSubring (AlgebraicClosure ℚ), P.LiesOverPrime q →
-      ∀ σ ∈ P.inertiaSubgroupIn ℚ, ∀ u : ℕ, Good₁ u → Good₂ σ u → InertiaHyp p J H u σ)
-    (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra ℤ_[p] O]
-    (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
-    (Λ : rationalHeckeAlgebraOne p J →+* K)
-    (hc : Compat p J Λ O)
-    (hpm : (p : O) ∈ IsLocalRing.maximalIdeal O)
-    (hN : Λ (∑ d ∈ H, rationalDiamondOne p J d) = 0) (hH : (H.card : K) ≠ 0) :
-    ∃ ρ : GaloisRepAdic O,
-      (∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N * p → ∀ a d : O,
-        Λ (rationalHeckeOne p J ⟨ℓ, hℓ⟩) = algebraMap O K a →
-        Λ (rationalDiamondOne p J ℓ) * algebraMap O K d = 1 →
-        ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-          ∀ σ : Gal, A.IsFrobeniusAt σ ℓ →
-            LinearMap.charpoly (ρ.ρ σ) = X ^ 2 - C (d * a) * X + C (d * (ℓ : O))) ∧
-      (∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ N * p → ρ.IsUnramifiedAt ℓ) ∧
-      (∀ P : ValuationSubring (AlgebraicClosure ℚ), P.LiesOverPrime q →
-        ∀ σ ∈ P.inertiaSubgroupIn ℚ, ∀ u : ℕ, Good₁ u → Good₂ σ u →
-          ∀ d' : O, Λ (rationalDiamondOne p J u) * algebraMap O K d' = 1 →
-            (ρ.ρ σ - 1) * (ρ.ρ σ - algebraMap O (Module.End O ρ.V) d') = 0) := by
-  obtain ⟨b, hb⟩ := hi
-  refine ⟨adicRep p J b Λ O hc hcomm hcont hpm, ?_, ?_, ?_⟩
-  · intro ℓ hℓ hℓNp a d ha hd A hA σ hσ
-    have hq := rhoL_quadratic p J b Λ O hcomm hℓ σ (hiii ℓ hℓ hℓNp A hA σ hσ) a d ha hd
-    have hdK : LinearMap.det (rhoK p J b Λ hcomm σ) = algebraMap O K (d * (ℓ : O)) := by
-      have h1 := congrArg Λ (hb ℓ hℓ hℓNp A hA σ hσ)
-      rw [map_mul, map_natCast, ← det_rhoK p J b Λ hcomm σ] at h1
-      have h2 := congrArg (fun z => algebraMap O K d * z) h1
-      beta_reduce at h2
-      rw [← mul_assoc, mul_comm (algebraMap O K d), hd, one_mul] at h2
-      rw [h2, map_mul, map_natCast]
-    have hdet : LinearMap.det (rhoL p J b Λ O hcomm σ) = d * (ℓ : O) :=
-      det_rhoL p J b Λ O hc hcomm σ _ hdK
-    rw [adicRep_ρ]
-    refine charpoly_eq_of_quadratic_of_det (adicRep p J b Λ O hc hcomm hcont hpm).finrank_eq
-      (rhoL p J b Λ O hcomm σ) ?_ (d * a) (d * (ℓ : O)) hq hdet
-    rw [← rhoLHom_apply]
-    exact (Group.isUnit σ).map (rhoLHom p J b Λ O hcomm)
-  · intro ℓ hℓ hℓNp A hA σ hσ
-    exact rhoL_eq_one p J b Λ O hcomm σ (hv ℓ hℓ hℓNp A hA σ hσ)
-  · intro P hP σ hσ u hu₁ hu₂ d' hd
-    rw [adicRep_ρ]
-    exact rhoL_inertia p J b Λ O hcomm H u σ (hJ P hP σ hσ u hu₁ hu₂) hN hH d' hd
-
 theorem main_inertia_frob [Module.Finite ℤ_[p] (TateModule p J)] (N : ℕ)
     (hcomm : CommHyp p J)
     (hi : RationalRankTwoNebentypusOf (K := ℚ) (L := AlgebraicClosure ℚ) N p J)

@@ -98,26 +98,6 @@ theorem sum_x0MqAdj_inl (hw : ∀ x, 1 ≤ width x) (b : Fin 2) :
   rw [← h]
   exact Finset.sum_congr rfl fun F _ => by rw [x0MqAdj_symm]
 
-theorem intersectionAlpha_x0MqResolvedTable_inl (hw : ∀ x, 1 ≤ width x) (c : X0MqComponents width → ℤ) (b : Fin 2) :
-    intersectionAlpha (x0MqResolvedTable width) c (Sum.inl b) =
-      (∑ x, c (DRResolvedModelPackage.chainPos width x (if b = 0 then 1 else width x - 1))) -
-        (Fintype.card node : ℤ) * c (Sum.inl b) := by
-  rw [intersectionAlpha_apply]
-  have hsplit : ∀ F, c F * (x0MqResolvedTable width).inter F (Sum.inl b) =
-      c F * (x0MqAdj width F (Sum.inl b) : ℤ) -
-        (if F = Sum.inl b then c F * ∑ j', (x0MqAdj width F j' : ℤ) else 0) := by
-    intro F
-    simp only [x0MqResolvedTable]
-    split_ifs with h
-    · subst h; ring
-    · ring
-  have key : (∑ F, if F = Sum.inl b then c F * ∑ j', (x0MqAdj width F j' : ℤ) else 0) =
-      c (Sum.inl b) * ∑ j', (x0MqAdj width (Sum.inl b) j' : ℤ) := by
-    rw [Fintype.sum_eq_single (Sum.inl b : X0MqComponents width) (fun F hF => if_neg hF), if_pos rfl]
-  rw [Finset.sum_congr rfl fun F _ => hsplit F, Finset.sum_sub_distrib, sum_mul_x0MqAdj_inl width hw, key,
-    sum_x0MqAdj_inl width hw]
-  ring
-
 theorem intersectionAlpha_x0MqResolvedTable_eq_sub (c : X0MqComponents width → ℤ) (j : X0MqComponents width) :
     intersectionAlpha (x0MqResolvedTable width) c j =
       (∑ F, c F * (x0MqAdj width F j : ℤ)) - c j * ∑ F, (x0MqAdj width j F : ℤ) := by

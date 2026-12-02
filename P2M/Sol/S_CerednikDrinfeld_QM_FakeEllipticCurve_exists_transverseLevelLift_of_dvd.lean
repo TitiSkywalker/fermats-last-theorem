@@ -45,32 +45,6 @@ p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry QuaternionAlgeb
 
 namespace C1aux
 
-theorem isReduced_carrier_of_formallyUnramified_Spec {F : Type u} [Field F] {S : CommRingCat.{u}}
-    (f : Spec S ⟶ Spec (CommRingCat.of F)) [hfu : FormallyUnramified f] [hft : LocallyOfFiniteType f] :
-    _root_.IsReduced S := by
-  rw [← Spec.map_preimage f] at hfu hft
-  have h1 := (HasRingHomProperty.Spec_iff (P := @FormallyUnramified)).1 hfu
-  have h2 := (HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)).1 hft
-  letI := (Spec.preimage f).hom.toAlgebra
-  haveI : Algebra.FormallyUnramified F S := h1
-  haveI : Algebra.FiniteType F S := h2
-  exact Algebra.FormallyUnramified.isReduced_of_field F S
-
-theorem isReduced_of_formallyUnramified_of_locallyOfFiniteType_of_field {F : Type u} [Field F] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of F)) [FormallyUnramified f] [LocallyOfFiniteType f] : IsReduced X := by
-  haveI : ∀ i, IsReduced (X.affineCover.X i) := fun i => by
-    haveI hfu : FormallyUnramified (X.affineCover.f i ≫ f) :=
-      MorphismProperty.comp_mem @FormallyUnramified _ _ inferInstance inferInstance
-    haveI hft : LocallyOfFiniteType (X.affineCover.f i ≫ f) := inferInstance
-    haveI := @isReduced_carrier_of_formallyUnramified_Spec F _ _ (X.affineCover.f i ≫ f) hfu hft
-    change IsReduced (Spec _)
-    infer_instance
-  exact IsReduced.of_openCover X X.affineCover
-
-theorem isReduced_of_etale_of_field {F : Type u} [Field F] {X : Scheme.{u}}
-    (f : X ⟶ Spec (CommRingCat.of F)) [Etale f] : IsReduced X :=
-  isReduced_of_formallyUnramified_of_locallyOfFiniteType_of_field f
-
 variable {R : Type u} [CommRing R]
 
 theorem eq_one_of_mul_self {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
@@ -94,13 +68,6 @@ theorem inv_unique {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : Rel
   rw [L.mul_assoc, L.mul_inv_cancel, L.mul_one, L.one_mul] at this
   exact this
 
-theorem inv_natural {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  apply inv_unique
-  rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
-
 theorem nsmulPt_natural {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) (x : SchemeHomOver t f) :
@@ -112,64 +79,6 @@ theorem nsmulPt_natural {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L 
 section ptsA
 
 variable {K : Type u} [Field K] [IsAlgClosed K]
-
-theorem discreteTopology_of_isFinite {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g] :
-    DiscreteTopology ↥Z := by
-  have h0 : DiscreteTopology ↥(Spec (CommRingCat.of K)) := ⟨Subsingleton.elim _ _⟩
-  have h1 : _root_.IsDiscrete (Set.univ : Set ↥(Spec (CommRingCat.of K))) := isDiscrete_univ_iff.mpr h0
-  have h2 := g.isDiscrete_preimage h1
-  rw [Set.preimage_univ] at h2
-  exact isDiscrete_univ_iff.mp h2
-
-theorem isClosed_singleton_of_isFinite {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g] (x : ↥Z) :
-    IsClosed ({x} : Set ↥Z) := by
-  haveI := discreteTopology_of_isFinite g
-  exact isClosed_discrete _
-
-theorem eq_specMap_comp_pointOfClosedPoint {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g]
-    (k' : Type u) [Field k'] (sk : K →+* k')
-    (z : Spec (CommRingCat.of k') ⟶ Z) (hz : z ≫ g = Spec.map (CommRingCat.ofHom sk)) :
-    z = Spec.map (CommRingCat.ofHom sk) ≫
-      pointOfClosedPoint g (z.base (IsLocalRing.closedPoint k')) (isClosed_singleton_of_isFinite g _) := by
-  set x := z.base (IsLocalRing.closedPoint k') with hx
-  have hxc : IsClosed ({x} : Set ↥Z) := isClosed_singleton_of_isFinite g _
-  haveI : IsAffine Z := isAffine_of_isAffineHom g
-  have hrange : Set.range z.base ⊆ {x} := by
-    rintro _ ⟨p, rfl⟩
-    rw [Set.mem_singleton_iff, Subsingleton.elim p (IsLocalRing.closedPoint k')]
-  obtain ⟨t, ht⟩ :=
-    AlgebraicGeometry.exists_comp_fromSpecResidueField_eq_of_range_subset_singleton z x hxc hrange
-  have hfrom : Z.fromSpecResidueField x =
-      Spec.map (residueFieldIsoBase g x hxc).inv ≫ pointOfClosedPoint g x hxc := by
-    rw [pointOfClosedPoint, ← Category.assoc, ← Spec.map_comp, Iso.hom_inv_id, Spec.map_id, Category.id_comp]
-  have ht' : t ≫ Spec.map (residueFieldIsoBase g x hxc).inv = Spec.map (CommRingCat.ofHom sk) := by
-    have := hz
-    rw [← ht, hfrom, Category.assoc, Category.assoc, pointOfClosedPoint_comp, Category.comp_id] at this
-    exact this
-  rw [← ht', Category.assoc, ← hfrom, ht]
-
-omit [IsAlgClosed K] in
-theorem base_specMap_comp {Z : Scheme.{u}} (k' : Type u) [Field k'] (sk : K →+* k')
-    (p : Spec (CommRingCat.of K) ⟶ Z) :
-    (Spec.map (CommRingCat.ofHom sk) ≫ p).base (IsLocalRing.closedPoint k') = p.base (IsLocalRing.closedPoint K) := by
-  rw [Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply,
-    Subsingleton.elim ((Spec.map (CommRingCat.ofHom sk)).base (IsLocalRing.closedPoint k')) (IsLocalRing.closedPoint K)]
-
-theorem bijective_specMap_comp {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g]
-    (k' : Type u) [Field k'] (sk : K →+* k') :
-    Function.Bijective (fun p : {p : Spec (CommRingCat.of K) ⟶ Z // p ≫ g = 𝟙 _} =>
-      (⟨Spec.map (CommRingCat.ofHom sk) ≫ p.1, by rw [Category.assoc, p.2, Category.comp_id]⟩ :
-        {z : Spec (CommRingCat.of k') ⟶ Z // z ≫ g = Spec.map (CommRingCat.ofHom sk)})) := by
-  constructor
-  · rintro ⟨p₁, hp₁⟩ ⟨p₂, hp₂⟩ h
-    have h' := congrArg (fun z : {z : Spec (CommRingCat.of k') ⟶ Z // z ≫ g = Spec.map (CommRingCat.ofHom sk)} =>
-      z.1.base (IsLocalRing.closedPoint k')) h
-    simp only [base_specMap_comp] at h'
-    exact Subtype.ext (ext_of_apply_closedPoint_eq g hp₁ hp₂ h')
-  · rintro ⟨z, hz⟩
-    refine ⟨⟨pointOfClosedPoint g (z.base (IsLocalRing.closedPoint k')) (isClosed_singleton_of_isFinite g _),
-      pointOfClosedPoint_comp _ _ _⟩, Subtype.ext ?_⟩
-    exact (eq_specMap_comp_pointOfClosedPoint g k' sk z hz).symm
 
 end ptsA
 
@@ -213,55 +122,6 @@ theorem finrank_sections_eq {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k))
     rw [this, RingHom.finrank_algebraMap, Module.rankAtStalk_eq_finrank_of_free]
     rfl
   rw [← h2, h1]
-
-theorem finite_algHom (B : Type u) [CommRing B] [Algebra k B] [Module.Finite k B] : Finite (B →ₐ[k] k) := by
-  classical
-  haveI : IsArtinianRing B := isArtinian_of_tower k inferInstance
-  let F : (B →ₐ[k] k) → MaximalSpectrum B := fun φ =>
-    ⟨RingHom.ker φ.toRingHom, RingHom.ker_isMaximal_of_surjective φ.toRingHom (fun x => ⟨algebraMap k B x, by simp⟩)⟩
-  refine Finite.of_injective F ?_
-  intro φ ψ h
-  have hker : RingHom.ker φ.toRingHom = RingHom.ker ψ.toRingHom := congrArg MaximalSpectrum.asIdeal h
-  apply AlgHom.ext
-  intro x
-
-  have h1 : x - algebraMap k B (φ x) ∈ RingHom.ker φ.toRingHom := by simp [RingHom.mem_ker]
-  rw [hker] at h1
-  simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, AlgHom.commutes] at h1
-  exact (sub_eq_zero.1 h1).symm
-
-theorem natCard_algHom_ge {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) [IsAffine C]
-    (hfin : letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra; Module.Finite k Γ(C, ⊤))
-    (ι : Type) (e : ι ↪ {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _}) [Finite ι] :
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
-    Nat.card ι ≤ Nat.card (Γ(C, ⊤) →ₐ[k] k) := by
-  letI alg : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
-  haveI := hfin
-  haveI : Finite (Γ(C, ⊤) →ₐ[k] k) := finite_algHom Γ(C, ⊤)
-
-  let Φ : {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} → (Γ(C, ⊤) →ₐ[k] k) := fun x =>
-    { toRingHom := (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom
-      commutes' := by
-        intro c
-        change ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop ≫ x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom c = c
-        rw [← Scheme.Hom.comp_appTop_assoc, x.2]
-        simp }
-  have hΦ : Function.Injective Φ := by
-    intro x y hxy
-    have happ : x.1.appTop = y.1.appTop := by
-      have := congrArg (fun φ : Γ(C, ⊤) →ₐ[k] k => φ.toRingHom) hxy
-      have h2 : (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) = (y.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) := by
-        ext1; exact this
-      simpa [← Iso.eq_comp_inv] using h2
-    apply Subtype.ext
-    have hx := Scheme.isoSpec_hom_naturality x.1
-    have hy := Scheme.isoSpec_hom_naturality y.1
-    rw [happ] at hx
-    rw [← cancel_mono C.isoSpec.hom, ← hx, hy]
-  calc Nat.card ι ≤ Nat.card {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} := by
-          haveI : Finite {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} := Finite.of_injective Φ hΦ
-          exact Nat.card_le_card_of_injective e e.injective
-    _ ≤ Nat.card (Γ(C, ⊤) →ₐ[k] k) := Nat.card_le_card_of_injective Φ hΦ
 
 end LEVRED
 
@@ -382,8 +242,6 @@ def val (P : Pts E t) : SchemeHomOver t E.f := P
 @[scoped simp] theorem val_of (P : SchemeHomOver t E.f) : val E t (of E t P) = P := rfl
 @[scoped simp] theorem of_val (P : Pts E t) : of E t (val E t P) = P := rfl
 
-def equiv : SchemeHomOver t E.f ≃ Pts E t := Equiv.refl _
-
 scoped instance instZero : Zero (Pts E t) := ⟨E.L.one t⟩
 scoped instance instAdd : Add (Pts E t) := ⟨fun P Q => E.L.mul t P Q⟩
 scoped instance instNeg : Neg (Pts E t) := ⟨fun P => E.L.inv t P⟩
@@ -399,12 +257,6 @@ scoped instance instAddCommGroup : AddCommGroup (Pts E t) where
   add_comm := E.comm t
   zsmul := zsmulRec (fun n P => nsmulPt E.L t n P)
 
-theorem add_def (P Q : Pts E t) : P + Q = E.L.mul t P Q := rfl
-theorem zero_def : (0 : Pts E t) = E.L.one t := rfl
-theorem neg_def (P : Pts E t) : -P = E.L.inv t P := rfl
-
-theorem nsmul_eq_nsmulPt (n : ℕ) (P : Pts E t) : n • P = nsmulPt E.L t n P := rfl
-
 def actHom (m : ↥Λ) : Pts E t →+ Pts E t where
   toFun P := pushPt (E.act m) (E.act_over m) P
   map_zero' := by
@@ -416,11 +268,6 @@ def actHom (m : ↥Λ) : Pts E t →+ Pts E t where
     rw [← E.L.mul_assoc, E.L.inv_mul_cancel, E.L.one_mul] at this
     exact this.symm
   map_add' P Q := E.act_hom m t P Q
-
-theorem actHom_apply (m : ↥Λ) (P : Pts E t) : actHom E t m P = pushPt (E.act m) (E.act_over m) P := rfl
-
-theorem coe_actHom_apply (m : ↥Λ) (P : Pts E t) :
-    (val E t (actHom E t m P)).1 = (val E t P).1 ≫ E.act m := rfl
 
 theorem actHom_one (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) : actHom E t ⟨1, h⟩ = AddMonoidHom.id _ := by
   ext P
@@ -438,31 +285,6 @@ theorem actHom_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]
 theorem actHom_add (x y : ↥Λ) : actHom E t (x + y) = actHom E t x + actHom E t y := by
   ext P
   exact E.act_add x y t P
-
-theorem natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-  have : ((n : ℚ) : ℍ[ℚ, a, b]) = (n : ℤ) • (1 : ℍ[ℚ, a, b]) := by
-    rw [zsmul_eq_mul, mul_one]; norm_cast
-  rw [this]; exact Λ.smul_mem _ hΛ.one_mem
-
-theorem actHom_natCast (hΛ : IsOrder Λ) (n : ℕ) (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (P : Pts E t) :
-    actHom E t ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ P = n • P := by
-  induction n with
-  | zero =>
-    have e : (⟨(((0 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = 0 := by apply Subtype.ext; simp
-    rw [e, zero_smul]
-
-    have h2 := actHom_add E t (0 : ↥Λ) 0
-    rw [add_zero] at h2
-    have : actHom E t (0 : ↥Λ) = 0 := by
-      have := congrArg (fun f => f - actHom E t (0 : ↥Λ)) h2
-      simp only [sub_self, add_sub_cancel_right] at this
-      exact this.symm
-    rw [this]; rfl
-  | succ n ih =>
-    have hn' : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := natCast_mem hΛ n
-    have e : (⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hn⟩ : ↥Λ) = ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn'⟩ + ⟨1, hΛ.one_mem⟩ := by
-      apply Subtype.ext; push_cast; rfl
-    rw [e, actHom_add, AddMonoidHom.add_apply, ih hn', actHom_one, AddMonoidHom.id_apply, succ_nsmul]
 
 end Pts
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve.Pts"
@@ -487,14 +309,7 @@ namespace TorsPts
 
 variable (E : FakeEllipticCurve Λ N S) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ)
 
-theorem mem_iff (P : Pts E t) : P ∈ TorsPts E t n ↔ nsmulPt E.L t n P = E.L.one t := Iff.rfl
-
 theorem mem_iff_nsmul_eq_zero (P : Pts E t) : P ∈ TorsPts E t n ↔ n • P = 0 := Iff.rfl
-
-def equivSubtype : ↥(TorsPts E t n) ≃ {P : SchemeHomOver t E.f // nsmulPt E.L t n P = E.L.one t} := Equiv.refl _
-
-theorem natCard_eq :
-    Nat.card ↥(TorsPts E t n) = Nat.card {P : SchemeHomOver t E.f // nsmulPt E.L t n P = E.L.one t} := rfl
 
 theorem nsmul_eq_zero (P : ↥(TorsPts E t n)) : n • P = 0 := by
   apply Subtype.ext
@@ -512,12 +327,6 @@ def torsAct (m : ↥Λ) : ↥(TorsPts E t n) →+ ↥(TorsPts E t n) :=
 @[scoped simp] theorem coe_torsAct (m : ↥Λ) (P : ↥(TorsPts E t n)) :
     ((torsAct E t n m P) : Pts E t) = Pts.actHom E t m P := rfl
 
-theorem torsAct_apply_coe_coe (m : ↥Λ) (P : ↥(TorsPts E t n)) :
-    (Pts.val E t (torsAct E t n m P)).1 = (Pts.val E t (P : Pts E t)).1 ≫ E.act m := rfl
-
-theorem val_torsAct (m : ↥Λ) (P : ↥(TorsPts E t n)) :
-    Pts.val E t (torsAct E t n m P) = pushPt (E.act m) (E.act_over m) (Pts.val E t (P : Pts E t)) := rfl
-
 theorem torsAct_one (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) : torsAct E t n ⟨1, h⟩ = AddMonoidHom.id _ := by
   ext P; apply Subtype.ext
   rw [coe_torsAct, Pts.actHom_one]; rfl
@@ -530,24 +339,6 @@ theorem torsAct_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b
 theorem torsAct_add (x y : ↥Λ) : torsAct E t n (x + y) = torsAct E t n x + torsAct E t n y := by
   ext P; apply Subtype.ext
   rw [coe_torsAct, Pts.actHom_add]; rfl
-
-theorem torsAct_natCast (hΛ : IsOrder Λ) (m : ℕ) (hm : ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (P : ↥(TorsPts E t n)) :
-    torsAct E t n ⟨((m : ℚ) : ℍ[ℚ, a, b]), hm⟩ P = m • P := by
-  apply Subtype.ext
-  rw [coe_torsAct, Pts.actHom_natCast E t hΛ m hm, AddSubgroup.coe_nsmul]
-
-theorem torsAct_self_eq_zero (hΛ : IsOrder Λ) (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) :
-    torsAct E t n ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ = 0 := by
-  ext P
-  rw [torsAct_natCast E t n hΛ n hn, nsmul_eq_zero]; rfl
-
-theorem torsAct_eq_zero_of_eq_natCast_mul (hΛ : IsOrder Λ) (m m' : ↥Λ)
-    (h : (m : ℍ[ℚ, a, b]) = ((n : ℚ) : ℍ[ℚ, a, b]) * (m' : ℍ[ℚ, a, b])) : torsAct E t n m = 0 := by
-  have hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := Pts.natCast_mem hΛ n
-  obtain ⟨mv, hmv⟩ := m
-  change mv = ((n : ℚ) : ℍ[ℚ, a, b]) * (m' : ℍ[ℚ, a, b]) at h
-  subst h
-  rw [torsAct_mul E t n ⟨_, hn⟩ m' hmv, torsAct_self_eq_zero E t n hΛ hn, AddMonoidHom.zero_comp]
 
 end TorsPts
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts"
@@ -694,37 +485,6 @@ noncomputable def torsEquivOne (ℓ : ℕ) [Fact ℓ.Prime] (e N' : ℕ) [NeZero
   · intro x y
     show (c (x.1 + y.1)).1 = (c x.1).1 + (c y.1).1
     rw [map_add]; rfl
-
-noncomputable def torsEquivTwo (ℓ : ℕ) [Fact ℓ.Prime] (e N' : ℕ) [NeZero N'] (hN' : ℓ.Coprime N')
-    {C : Type u} [AddCommGroup C] (eC : C ≃+ ZMod (ℓ ^ e * N') × ZMod (ℓ ^ e * N')) :
-    ↥(Submodule.torsionBy ℤ C ((ℓ ^ (e + 1) : ℕ) : ℤ)) ≃+ ZMod (ℓ ^ e) × ZMod (ℓ ^ e) := by
-  classical
-  have hcomp : ∀ x : ↥(Submodule.torsionBy ℤ C ((ℓ ^ (e + 1) : ℕ) : ℤ)),
-      ℓ ^ (e + 1) • (eC x.1).1 = 0 ∧ ℓ ^ (e + 1) • (eC x.1).2 = 0 := by
-    intro x
-    have hx := (mem_torsionBy_natCast_iff _ _).1 x.2
-    have := congrArg eC hx
-    rw [map_nsmul, map_zero, Prod.ext_iff] at this
-    exact this
-  let step1 : ↥(Submodule.torsionBy ℤ C ((ℓ ^ (e + 1) : ℕ) : ℤ)) ≃+
-      (↥(Submodule.torsionBy ℤ (ZMod (ℓ ^ e * N')) ((ℓ ^ (e + 1) : ℕ) : ℤ)) ×
-       ↥(Submodule.torsionBy ℤ (ZMod (ℓ ^ e * N')) ((ℓ ^ (e + 1) : ℕ) : ℤ))) :=
-    { toFun := fun x => (⟨(eC x.1).1, (mem_torsionBy_natCast_iff _ _).2 (hcomp x).1⟩,
-                        ⟨(eC x.1).2, (mem_torsionBy_natCast_iff _ _).2 (hcomp x).2⟩)
-      invFun := fun p => ⟨eC.symm (p.1.1, p.2.1), (mem_torsionBy_natCast_iff _ _).2 (by
-        apply eC.injective
-        rw [map_nsmul, AddEquiv.apply_symm_apply, map_zero, Prod.smul_mk,
-          (mem_torsionBy_natCast_iff _ _).1 p.1.2, (mem_torsionBy_natCast_iff _ _).1 p.2.2, Prod.mk_zero_zero])⟩
-      left_inv := fun x => by
-        apply Subtype.ext
-        show eC.symm ((eC x.1).1, (eC x.1).2) = x.1
-        rw [Prod.mk.eta, AddEquiv.symm_apply_apply]
-      right_inv := fun p => by
-        obtain ⟨⟨u, hu⟩, ⟨v, hv⟩⟩ := p
-        simp only [AddEquiv.apply_symm_apply]
-      map_add' := fun x y => by
-        ext <;> simp only [Submodule.coe_add, map_add, Prod.fst_add, Prod.snd_add, Prod.mk_add_mk] <;> rfl }
-  exact step1.trans (AddEquiv.prodCongr (torsEquivOne ℓ e N' hN') (torsEquivOne ℓ e N' hN'))
 
 end ASM21.LALG
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve"
@@ -931,17 +691,6 @@ noncomputable def torsEquivOneL (ℓ : ℕ) [Fact ℓ.Prime] (b N' : ℕ) [NeZer
         show (c (x.1 + y.1)).1 = (c x.1).1 + (c y.1).1
         rw [map_add]; rfl }
   exact step.trans (torsEquivPow ℓ b).symm
-
-def torsionBySubtypeEquiv {M : Type u} [AddCommGroup M] (S : AddSubgroup M) (t : ℕ) :
-    {P : M // P ∈ S ∧ t • P = 0} ≃ ↥(Submodule.torsionBy ℤ ↥S ((t : ℕ) : ℤ)) where
-  toFun P := ⟨⟨P.1, P.2.1⟩, (mem_torsionBy_natCast_iff _ _).2 (Subtype.ext (by
-    rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero]; exact P.2.2))⟩
-  invFun x := ⟨x.1.1, x.1.2, by
-    have := congrArg Subtype.val ((mem_torsionBy_natCast_iff _ _).1 x.2)
-    rw [AddSubgroup.coe_nsmul, AddSubgroup.coe_zero] at this
-    exact this⟩
-  left_inv P := rfl
-  right_inv x := rfl
 
 end ASM21.LALG
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve.Pts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve.TorsPts P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_transverseLevelLift_of_dvd.CerednikDrinfeld.QM.FakeEllipticCurve"

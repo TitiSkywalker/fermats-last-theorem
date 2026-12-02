@@ -192,10 +192,6 @@ def gluedPrincipal : AddSubgroup (GluingData K F S) where
       funext s
       rw [Pi.neg_apply, Pi.inv_apply, Pi.inv_apply, inv_div_inv, ← ofMul_inv, inv_div]
 
-theorem mem_gluedPrincipal {x : GluingData K F S} :
-    x ∈ gluedPrincipal S ↔ IsGluedPrincipal S x :=
-  Iff.rfl
-
 end GluingData
 
 abbrev GluedPic0 (S : Finset (Place K F × Place K F)) : Type _ :=
@@ -254,9 +250,6 @@ theorem nodeUnit_apply (w : ↥S → Additive Kˣ) :
 @[simp]
 theorem toPic0Pair_nodeUnit (w : ↥S → Additive Kˣ) : toPic0Pair S (nodeUnit S w) = 0 :=
   rfl
-
-theorem toPic0Pair_comp_nodeUnit : (toPic0Pair S).comp (nodeUnit S) = 0 :=
-  AddMonoidHom.ext (toPic0Pair_nodeUnit S)
 
 theorem nodeUnit_const (c : Kˣ) : nodeUnit S (fun _ => Additive.ofMul c) = 0 := by
   rw [nodeUnit_apply, mk_eq_zero_iff]

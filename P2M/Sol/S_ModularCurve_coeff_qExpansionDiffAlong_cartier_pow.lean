@@ -84,27 +84,6 @@ theorem finiteDimensional_adjoin_jqModC_gen :
 
 end Presentation
 
-theorem coeff_thetaL {K : Type*} [Field K] (f : LaurentSeries K) (n : ℤ) :
-    (thetaL K f).coeff n = (n : K) * f.coeff n := by
-  rw [thetaL_apply, coeff_single_mul, one_mul, LaurentSeries.derivative_apply,
-    LaurentSeries.hasseDeriv_coeff]
-  have h1 : n - 1 + ((1 : ℕ) : ℤ) = n := by push_cast; ring
-  rw [h1, Ring.choose_one_right, ← Int.cast_smul_eq_zsmul K n (f.coeff n), smul_eq_mul]
-
-theorem thetaL_jqModC_ne_zero (K : Type*) [Field K] :
-    thetaL K (jqModC K) ≠ 0 := by
-  intro h
-  have h1 := congrArg (fun s => HahnSeries.coeff s (-1)) h
-  simp only [coeff_thetaL, coeff_jqModC_neg_one, HahnSeries.coeff_zero] at h1
-  norm_num at h1
-
-theorem coeff_finset_sum {K : Type*} [Field K] {ι : Type*} (s : Finset ι) (f : ι → LaurentSeries K) (n : ℤ) :
-    (∑ i ∈ s, f i).coeff n = ∑ i ∈ s, (f i).coeff n := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, coeff_add, ih]
-
 end ModularCurve.CartierQExpAbs
 
 open ModularCurve.CartierQExpAbs

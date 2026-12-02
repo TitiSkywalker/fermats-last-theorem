@@ -27,11 +27,6 @@ variable {S : Type u} [CommRing S] {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat
   {R : Type u} [CommRing R] [Algebra S R] {𝓡 : ℕ → Submodule S R} [GradedAlgebra 𝓡]
   {ι : ∀ n : ℕ, 𝓡 n → Γ(L.tensorPow n, ⊤)}
 
-lemma app_map {N N' : X.Modules} (φ : N ⟶ N') {W W' : X.Opens} (i : W' ⟶ W) (x : Γ(N, W)) :
-    φ.app W' (N.presheaf.map i.op x) = N'.presheaf.map i.op (φ.app W x) := by
-  have h := φ.mapPresheaf.naturality i.op
-  exact ConcreteCategory.congr_hom h x
-
 lemma map_map (N : X.Modules) {W W' W'' : X.Opens} (i : W' ⟶ W) (j : W'' ⟶ W') (k : W'' ⟶ W)
     (x : Γ(N, W)) :
     N.presheaf.map j.op (N.presheaf.map i.op x) = N.presheaf.map k.op x := by

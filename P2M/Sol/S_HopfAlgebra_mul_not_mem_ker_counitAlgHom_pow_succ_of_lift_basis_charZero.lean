@@ -47,10 +47,6 @@ def kwCartier68c_augProj : A →ₗ[k] A :=
 
 variable {k A}
 
-theorem kwCartier68c_augProj_apply (a : A) :
-    kwCartier68c_augProj k A a = a - algebraMap k A (Coalgebra.counit (R := k) a) := by
-  simp [kwCartier68c_augProj]
-
 theorem kwCartier68c_augProj_mem_augIdeal (a : A) :
     kwCartier68c_augProj k A a ∈ kwCartier68a_augIdeal k A := by
   show (counitAlgHom k A) (a - algebraMap k A (Coalgebra.counit (R := k) a)) = 0

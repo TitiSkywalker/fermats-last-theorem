@@ -314,66 +314,6 @@ noncomputable def thetaEquiv : RatFunc (IsLocalRing.ResidueField A) ≃ₐ[IsLoc
 @[scoped simp] theorem thetaEquiv_X : thetaEquiv A V hVA e₁ hX hψ htr RatFunc.X = IsLocalRing.residue V ⟨e₁ RatFunc.X, hX⟩ := by
   simp [thetaEquiv]
 
-theorem thetaEquiv_algebraMap (p : Polynomial (IsLocalRing.ResidueField A)) :
-    thetaEquiv A V hVA e₁ hX hψ htr (algebraMap _ (RatFunc _) p)
-      = aeval (IsLocalRing.residue V ⟨e₁ RatFunc.X, hX⟩) p := by
-  rw [← RatFunc.aeval_X_left_eq_algebraMap, ← aeval_algHom_apply, thetaEquiv_X]
-
-include hVA hψ htr in
-
-theorem residue_e₁_C_mul_div (c : A) (P Q : Polynomial A)
-    (hP : ∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) (hQ : ∃ i, Q.coeff i ∉ IsLocalRing.maximalIdeal A) :
-    ∃ hv : e₁ (algebraMap L (RatFunc L) c *
-        (algebraMap L[X] (RatFunc L) (P.map (algebraMap A L)) / algebraMap L[X] (RatFunc L) (Q.map (algebraMap A L)))) ∈ V,
-      IsLocalRing.residue V ⟨_, hv⟩
-        = thetaEquiv A V hVA e₁ hX hψ htr
-            (algebraMap _ (RatFunc _) (IsLocalRing.residue A c) *
-              (algebraMap _ (RatFunc _) (P.map (IsLocalRing.residue A))
-                / algebraMap _ (RatFunc _) (Q.map (IsLocalRing.residue A)))) := by
-  have hO : ∀ a : A, algebraMap L K₁ a ∈ V := fun a => (hVA a).mpr a.2
-  set z := IsLocalRing.residue V ⟨e₁ RatFunc.X, hX⟩ with hz
-
-  have hbar : ∀ R : Polynomial A, (∃ i, R.coeff i ∉ IsLocalRing.maximalIdeal A) →
-      aeval z (R.map (IsLocalRing.residue A)) ≠ 0 := by
-    intro R hR h
-    obtain ⟨i, hi⟩ := hR
-    refine htr ⟨R.map (IsLocalRing.residue A), fun h0 => hi ?_, h⟩
-    rw [← IsLocalRing.residue_eq_zero_iff, ← coeff_map, h0, coeff_zero]
-  have hresQ : IsLocalRing.residue V (evalO A V hO (e₁ RatFunc.X) hX Q) = aeval z (Q.map (IsLocalRing.residue A)) :=
-    res_evalO A V hO _ _ (fun a => (hψ a).symm) _ _ Q
-  have hresP : IsLocalRing.residue V (evalO A V hO (e₁ RatFunc.X) hX P) = aeval z (P.map (IsLocalRing.residue A)) :=
-    res_evalO A V hO _ _ (fun a => (hψ a).symm) _ _ P
-  have huQ : IsUnit (evalO A V hO (e₁ RatFunc.X) hX Q) :=
-    (IsLocalRing.residue_ne_zero_iff_isUnit _).mp (by rw [hresQ]; exact hbar Q hQ)
-
-  have helt : e₁ (algebraMap L (RatFunc L) c *
-        (algebraMap L[X] (RatFunc L) (P.map (algebraMap A L)) / algebraMap L[X] (RatFunc L) (Q.map (algebraMap A L))))
-      = ((toIntegersO A V hO c * evalO A V hO (e₁ RatFunc.X) hX P * ↑(huQ.unit⁻¹) : V) : K₁) := by
-    rw [map_mul, map_div₀, AlgEquiv.commutes, ← RatFunc.aeval_X_left_eq_algebraMap, ← aeval_algHom_apply,
-      ← RatFunc.aeval_X_left_eq_algebraMap, ← aeval_algHom_apply]
-    simp only [MulMemClass.coe_mul, coe_toIntegersO, coe_evalO]
-    rw [div_eq_mul_inv, mul_assoc]
-    congr 2
-    have h1 : ((evalO A V hO (e₁ RatFunc.X) hX Q : V) : K₁) * ((↑(huQ.unit⁻¹) : V) : K₁) = 1 := by
-      rw [← MulMemClass.coe_mul, IsUnit.mul_val_inv, OneMemClass.coe_one]
-    rw [coe_evalO] at h1
-    exact (eq_inv_of_mul_eq_one_right h1).symm
-  refine ⟨helt ▸ SetLike.coe_mem _, ?_⟩
-  have hsub : (⟨_, helt ▸ SetLike.coe_mem _⟩ : V) = toIntegersO A V hO c * evalO A V hO (e₁ RatFunc.X) hX P * ↑(huQ.unit⁻¹) :=
-    Subtype.ext helt
-  have hinv : IsLocalRing.residue V (↑(huQ.unit⁻¹) : V) = (aeval z (Q.map (IsLocalRing.residue A)))⁻¹ := by
-    rw [← hresQ]
-    have h1 : IsLocalRing.residue V (↑(huQ.unit⁻¹) : V) * IsLocalRing.residue V (evalO A V hO (e₁ RatFunc.X) hX Q) = 1 := by
-      have h := congrArg (IsLocalRing.residue V) huQ.val_inv_mul
-      simp only [map_mul, map_one] at h
-      exact h
-    exact eq_inv_of_mul_eq_one_left h1
-  have hconst : IsLocalRing.residue V (toIntegersO A V hO c)
-      = algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField V) (IsLocalRing.residue A c) :=
-    (hψ c).symm
-  rw [hsub, map_mul, map_mul, hresP, hinv, hconst, map_mul, map_div₀, thetaEquiv_algebraMap,
-    thetaEquiv_algebraMap, AlgEquiv.commutes, ← hz, div_eq_mul_inv, mul_assoc]
-
 end GaussLine
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add_pencil.GaussPencil"
 
@@ -389,61 +329,6 @@ variable {L K₁ : Type*} [Field L] [Field K₁] [Algebra L K₁]
   (htr : Transcendental (IsLocalRing.ResidueField A) (IsLocalRing.residue V ⟨e₁ RatFunc.X, hX⟩))
   {k : Type*} [Field k] (σ : IsLocalRing.ResidueField A →+* k)
 
-noncomputable def ratFuncMap : RatFunc (IsLocalRing.ResidueField A) →+* RatFunc k :=
-  RatFunc.liftRingHom ((algebraMap k[X] (RatFunc k)).comp (mapRingHom σ)) (by
-    intro p hp
-    simp only [Submonoid.mem_comap, RingHom.coe_comp, Function.comp_apply, mem_nonZeroDivisors_iff_ne_zero]
-    exact RatFunc.algebraMap_ne_zero ((Polynomial.map_ne_zero_iff σ.injective).mpr
-      (mem_nonZeroDivisors_iff_ne_zero.mp hp)))
-
-theorem ratFuncMap_div (p q : Polynomial (IsLocalRing.ResidueField A)) :
-    ratFuncMap A σ (algebraMap _ (RatFunc _) p / algebraMap _ (RatFunc _) q)
-      = algebraMap k[X] (RatFunc k) (p.map σ) / algebraMap k[X] (RatFunc k) (q.map σ) := by
-  rw [ratFuncMap, RatFunc.liftRingHom_apply_div]
-  rfl
-
-noncomputable def Theta : IsLocalRing.ResidueField V →+* RatFunc k :=
-  (ratFuncMap A σ).comp (thetaEquiv A V hVA e₁ hX hψ htr).symm.toAlgHom.toRingHom
-
-theorem Theta_thetaEquiv (f : RatFunc (IsLocalRing.ResidueField A)) :
-    Theta A V hVA e₁ hX hψ htr σ (thetaEquiv A V hVA e₁ hX hψ htr f) = ratFuncMap A σ f := by
-  simp [Theta]
-
-theorem Theta_residue_X : Theta A V hVA e₁ hX hψ htr σ (IsLocalRing.residue V ⟨e₁ RatFunc.X, hX⟩) = RatFunc.X := by
-  rw [← thetaEquiv_X A V hVA e₁ hX hψ htr, Theta_thetaEquiv]
-  have : (RatFunc.X : RatFunc (IsLocalRing.ResidueField A))
-      = algebraMap (Polynomial (IsLocalRing.ResidueField A)) (RatFunc (IsLocalRing.ResidueField A)) Polynomial.X
-        / algebraMap (Polynomial (IsLocalRing.ResidueField A)) (RatFunc (IsLocalRing.ResidueField A)) 1 := by
-    rw [map_one, div_one, RatFunc.algebraMap_X]
-  rw [this, ratFuncMap_div, Polynomial.map_X, Polynomial.map_one, map_one, div_one, RatFunc.algebraMap_X]
-
-theorem Theta_algebraMap (a : IsLocalRing.ResidueField A) :
-    Theta A V hVA e₁ hX hψ htr σ (algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField V) a)
-      = RatFunc.C (σ a) := by
-  have : algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField V) a
-      = thetaEquiv A V hVA e₁ hX hψ htr (algebraMap _ (RatFunc _) (Polynomial.C a)) := by
-    rw [thetaEquiv_algebraMap, aeval_C]
-  rw [this, Theta_thetaEquiv]
-  have h1 : (algebraMap _ (RatFunc (IsLocalRing.ResidueField A)) (Polynomial.C a))
-      = algebraMap (Polynomial (IsLocalRing.ResidueField A)) (RatFunc (IsLocalRing.ResidueField A)) (Polynomial.C a)
-        / algebraMap (Polynomial (IsLocalRing.ResidueField A)) (RatFunc (IsLocalRing.ResidueField A)) 1 := by
-    rw [map_one, div_one]
-  rw [h1, ratFuncMap_div, Polynomial.map_C, Polynomial.map_one, map_one, div_one, RatFunc.algebraMap_C]
-
-theorem Theta_residue_e₁_C_mul_div (c : A) (P Q : Polynomial A)
-    (hP : ∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) (hQ : ∃ i, Q.coeff i ∉ IsLocalRing.maximalIdeal A) :
-    ∃ hv : e₁ (algebraMap L (RatFunc L) c *
-        (algebraMap L[X] (RatFunc L) (P.map (algebraMap A L)) / algebraMap L[X] (RatFunc L) (Q.map (algebraMap A L)))) ∈ V,
-      Theta A V hVA e₁ hX hψ htr σ (IsLocalRing.residue V ⟨_, hv⟩)
-        = RatFunc.C (σ (IsLocalRing.residue A c)) *
-            (algebraMap k[X] (RatFunc k) (P.map (σ.comp (IsLocalRing.residue A)))
-              / algebraMap k[X] (RatFunc k) (Q.map (σ.comp (IsLocalRing.residue A)))) := by
-  obtain ⟨hv, hres⟩ := residue_e₁_C_mul_div A V hVA e₁ hX hψ htr c P Q hP hQ
-  refine ⟨hv, ?_⟩
-  rw [hres, Theta_thetaEquiv, RatFunc.algebraMap_eq_C, ← RatFunc.algebraMap_C, ← mul_div_assoc, ← map_mul,
-    ratFuncMap_div, Polynomial.map_mul, Polynomial.map_C, map_mul, RatFunc.algebraMap_C, Polynomial.map_map,
-    Polynomial.map_map, mul_div_assoc]
-
 end Theta
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add_pencil.GaussPencil"
 
@@ -457,74 +342,6 @@ variable {L K₁ : Type*} [Field L] [Field K₁] [Algebra L K₁]
   (hψ : ∀ a : A, algebraMap (IsLocalRing.ResidueField A) (IsLocalRing.ResidueField V) (IsLocalRing.residue A a)
     = IsLocalRing.residue V ⟨algebraMap L K₁ a, (hVA a).mpr a.2⟩)
   (htr : Transcendental (IsLocalRing.ResidueField A) (IsLocalRing.residue V ⟨e₁ RatFunc.X, hX⟩))
-
-include hVA hψ htr in
-
-theorem exists_eq_e₁_C_mul_div (v : V) (hv0 : IsLocalRing.residue V v ≠ 0) :
-    ∃ (c : A) (_ : c ∉ IsLocalRing.maximalIdeal A) (P Q : Polynomial A)
-      (_ : ∃ i, P.coeff i ∉ IsLocalRing.maximalIdeal A) (_ : ∃ i, Q.coeff i ∉ IsLocalRing.maximalIdeal A),
-      (v : K₁) = e₁ (algebraMap L (RatFunc L) c *
-        (algebraMap L[X] (RatFunc L) (P.map (algebraMap A L)) / algebraMap L[X] (RatFunc L) (Q.map (algebraMap A L)))) := by
-  have hO : ∀ a : A, algebraMap L K₁ a ∈ V := fun a => (hVA a).mpr a.2
-  have hvunit : IsUnit v := (IsLocalRing.residue_ne_zero_iff_isUnit v).mp hv0
-  have hv0' : (v : K₁) ≠ 0 := fun h => hvunit.ne_zero (Subtype.ext h)
-
-  set f := e₁.symm v with hf
-  have hfv : e₁ f = v := e₁.apply_symm_apply v
-  obtain ⟨r, s, hrs⟩ := (IntermediateField.mem_adjoin_simple_iff _ _).mp (mem_adjoin_X L f)
-  rw [RatFunc.aeval_X_left_eq_algebraMap, RatFunc.aeval_X_left_eq_algebraMap] at hrs
-  have hr : r ≠ 0 := by
-    rintro rfl; apply hv0'; rw [← hfv, hrs, map_zero, zero_div, map_zero]
-  have hs : s ≠ 0 := by
-    rintro rfl; apply hv0'; rw [← hfv, hrs, map_zero, div_zero, map_zero]
-  obtain ⟨c₁, P, hc₁, hP, rfl⟩ := exists_C_mul_primitive A hr
-  obtain ⟨c₂, Q, hc₂, hQ, rfl⟩ := exists_C_mul_primitive A hs
-
-  have hvalP := valuation_aeval_map_eq_one_of_transcendental A V hO (IsLocalRing.residue V)
-    (fun z hz => (IsLocalRing.residue_ne_zero_iff_isUnit z).mp hz) (IsLocalRing.residue A)
-    (fun a ha h0 => ha ((IsLocalRing.residue_eq_zero_iff a).mp h0)) (fun a => (hψ a).symm) hX htr P hP
-  have hvalQ := valuation_aeval_map_eq_one_of_transcendental A V hO (IsLocalRing.residue V)
-    (fun z hz => (IsLocalRing.residue_ne_zero_iff_isUnit z).mp hz) (IsLocalRing.residue A)
-    (fun a ha h0 => ha ((IsLocalRing.residue_eq_zero_iff a).mp h0)) (fun a => (hψ a).symm) hX htr Q hQ
-  have hc₂K : algebraMap L K₁ c₂ ≠ 0 := (map_ne_zero_iff _ (algebraMap L K₁).injective).mpr hc₂
-  have hQ0 : aeval (e₁ RatFunc.X) (Q.map (algebraMap A L)) ≠ 0 :=
-    (Valuation.ne_zero_iff _).mp (by rw [hvalQ]; exact one_ne_zero)
-  have he₁C : ∀ c : L, e₁ (algebraMap L[X] (RatFunc L) (C c)) = algebraMap L K₁ c := by
-    intro c; rw [RatFunc.algebraMap_C, ← RatFunc.algebraMap_eq_C, AlgEquiv.commutes]
-  have he₁P : ∀ S : L[X], aeval (e₁ RatFunc.X) S = e₁ (algebraMap L[X] (RatFunc L) S) := by
-    intro S; rw [aeval_algHom_apply, RatFunc.aeval_X_left_eq_algebraMap]
-  have hvK : (v : K₁) = algebraMap L K₁ (c₁ / c₂) * aeval (e₁ RatFunc.X) (P.map (algebraMap A L))
-      / aeval (e₁ RatFunc.X) (Q.map (algebraMap A L)) := by
-    rw [← hfv, hrs, map_div₀, map_mul, map_mul, map_mul, map_mul, he₁C, he₁C, ← he₁P, ← he₁P,
-      map_div₀ (algebraMap L K₁)]
-    field_simp
-  have hval_v : V.valuation (v : K₁) = V.valuation (algebraMap L K₁ (c₁ / c₂)) := by
-    rw [hvK, map_div₀ V.valuation, map_mul, hvalP, hvalQ, mul_one, div_one]
-
-  have hcA : c₁ / c₂ ∈ A := by
-    rw [← hVA, ← V.valuation_le_one_iff, ← hval_v]; exact V.valuation_le_one v
-  have hcunit : (⟨c₁ / c₂, hcA⟩ : A) ∉ IsLocalRing.maximalIdeal A := by
-    intro hmem
-    have h1 : V.valuation (v : K₁) = 1 := (V.valuation_eq_one_iff v).mp hvunit
-    have h2 : V.valuation (algebraMap L K₁ (c₁ / c₂)) < 1 := by
-      have : (⟨algebraMap L K₁ (c₁ / c₂), (hVA _).mpr hcA⟩ : V) ∈ IsLocalRing.maximalIdeal V := by
-        have hloc := (IsLocalRing.mem_maximalIdeal _).mp hmem
-        refine (IsLocalRing.mem_maximalIdeal _).mpr fun hu => hloc ?_
-
-        obtain ⟨w, hw⟩ := hu.exists_right_inv
-        have hwL : ((w : V) : K₁) = algebraMap L K₁ (c₁ / c₂)⁻¹ := by
-          have := congrArg Subtype.val hw
-          simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at this
-          rw [map_inv₀]; exact eq_inv_of_mul_eq_one_right this
-        have hinvA : (c₁ / c₂)⁻¹ ∈ A := by rw [← hVA, ← hwL]; exact w.2
-        exact isUnit_iff_exists_inv.mpr ⟨⟨_, hinvA⟩, Subtype.ext (mul_inv_cancel₀ (div_ne_zero hc₁ hc₂))⟩
-      exact (V.valuation_lt_one_iff _).mp this
-    rw [hval_v] at h1
-    rw [h1] at h2
-    exact lt_irrefl _ h2
-  refine ⟨⟨c₁ / c₂, hcA⟩, hcunit, P, Q, hP, hQ, ?_⟩
-  change (v : K₁) = e₁ (algebraMap L (RatFunc L) (c₁ / c₂) * _)
-  rw [map_mul, AlgEquiv.commutes, map_div₀ e₁, ← he₁P, ← he₁P, hvK, mul_div_assoc]
 
 end Presentation
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add_pencil.GaussPencil"
@@ -541,84 +358,10 @@ set_option autoImplicit false
 
 namespace GaussPencil
 
-theorem finrank_adjoin_X_pow_ratFunc' (k₀ : Type*) [Field k₀] (q : ℕ) :
-    Module.finrank ↥(IntermediateField.adjoin k₀ ({(RatFunc.X : RatFunc k₀) ^ q} : Set (RatFunc k₀)))
-      (RatFunc k₀) = q := by
-  have hXq : (RatFunc.X : RatFunc k₀) ^ q = algebraMap k₀[X] (RatFunc k₀) (Polynomial.X ^ q) := by
-    rw [map_pow, RatFunc.algebraMap_X]
-  rw [RatFunc.finrank_eq_max_natDegree, hXq, RatFunc.num_algebraMap, RatFunc.denom_algebraMap,
-    natDegree_X_pow, natDegree_one, max_eq_left (Nat.zero_le _)]
-
-theorem finrank_map_algEquiv {F L L' : Type*} [Field F] [Field L] [Field L'] [Algebra F L] [Algebra F L']
-    (e : L ≃ₐ[F] L') (S : IntermediateField F L) :
-    Module.finrank ↥(S.map (e : L →ₐ[F] L')) L' = Module.finrank ↥S L := by
-  refine (Algebra.finrank_eq_of_equiv_equiv (S.equivMap (e : L →ₐ[F] L')).toRingEquiv e.toRingEquiv ?_).symm
-  ext x
-  rfl
-
-theorem finrank_adjoin_pow_of_transcendental {k₀ L' : Type*} [Field k₀] [Field L'] [Algebra k₀ L']
-    (s : L') (hs : Transcendental k₀ s) (hgen : IntermediateField.adjoin k₀ {s} = ⊤) (q : ℕ) :
-    Module.finrank ↥(IntermediateField.adjoin k₀ ({s ^ q} : Set L')) L' = q := by
-  obtain ⟨e, heX⟩ : ∃ e : RatFunc k₀ ≃ₐ[k₀] L', e RatFunc.X = s :=
-    ⟨(RatFunc.algEquivOfTranscendental s hs).trans
-      ((IntermediateField.equivOfEq hgen).trans IntermediateField.topEquiv), by simp⟩
-  have hmap : (IntermediateField.adjoin k₀ ({(RatFunc.X : RatFunc k₀) ^ q} : Set (RatFunc k₀))).map
-      (e : RatFunc k₀ →ₐ[k₀] L') = IntermediateField.adjoin k₀ ({s ^ q} : Set L') := by
-    rw [IntermediateField.adjoin_map, Set.image_singleton]
-    show IntermediateField.adjoin k₀ ({e (RatFunc.X ^ q)} : Set L') = _
-    rw [map_pow, heX]
-  rw [← hmap, finrank_map_algEquiv, finrank_adjoin_X_pow_ratFunc']
-
 end GaussPencil
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add_pencil.GaussPencil"
 
 namespace GaussPencil
-
-theorem modularFunctionFieldFullC_one_eq_adjoin (k₀ : Type*) [Field k₀] :
-    modularFunctionFieldFullC k₀ 1 = IntermediateField.adjoin k₀ {jqModC k₀} := by
-  have hS : divisorExpansionsC k₀ 1 = {jqModC k₀} := by
-    ext y
-    simp only [Set.mem_singleton_iff]
-    constructor
-    · rintro ⟨d, _, hd, rfl⟩
-      obtain rfl : d = 1 := Nat.dvd_one.mp hd
-      rw [qExpand_one_apply]
-    · rintro rfl
-      exact ⟨1, inferInstance, dvd_refl 1, (qExpand_one_apply _).symm⟩
-  show IntermediateField.adjoin k₀ (divisorExpansionsC k₀ 1) = _
-  rw [hS]
-
-theorem adjoin_jqModC_eq_top (k₀ : Type*) [Field k₀] :
-    IntermediateField.adjoin k₀
-      ({⟨jqModC k₀, jqModC_mem_full k₀ 1⟩} : Set ↥(modularFunctionFieldFullC k₀ 1)) = ⊤ := by
-  rw [eq_top_iff]
-  rintro x -
-  have hx : (x : LaurentSeries k₀) ∈ IntermediateField.adjoin k₀ {jqModC k₀} := by
-    rw [← modularFunctionFieldFullC_one_eq_adjoin]; exact x.2
-  rw [IntermediateField.mem_adjoin_simple_iff] at hx ⊢
-  obtain ⟨r, t, hrt⟩ := hx
-  refine ⟨r, t, Subtype.ext ?_⟩
-  have hval : ∀ p : k₀[X], aeval (jqModC k₀) p
-      = ((aeval (⟨jqModC k₀, jqModC_mem_full k₀ 1⟩ : ↥(modularFunctionFieldFullC k₀ 1)) p :
-          ↥(modularFunctionFieldFullC k₀ 1)) : LaurentSeries k₀) :=
-    fun p => aeval_algHom_apply (IntermediateField.val (modularFunctionFieldFullC k₀ 1))
-      (⟨jqModC k₀, jqModC_mem_full k₀ 1⟩ : ↥(modularFunctionFieldFullC k₀ 1)) p
-  rw [hrt, hval r, hval t]
-  exact (map_div₀ (IntermediateField.val (modularFunctionFieldFullC k₀ 1)) _ _).symm
-
-theorem transcendental_jqModC_full (k₀ : Type*) [Field k₀] :
-    Transcendental k₀ (⟨jqModC k₀, jqModC_mem_full k₀ 1⟩ : ↥(modularFunctionFieldFullC k₀ 1)) :=
-  fun h => ModularCurve.transcendental_jqModC k₀ (h.algHom (IntermediateField.val _))
-
-theorem finrank_adjoin_jqModC_pow (k₀ : Type*) [Field k₀] (q : ℕ) [Fact q.Prime] [CharP k₀ q] :
-    Module.finrank
-      ↥(IntermediateField.adjoin k₀ ({⟨jqModC k₀ ^ q, pow_mem (jqModC_mem_full k₀ 1) q⟩} :
-          Set ↥(modularFunctionFieldFullC k₀ 1)))
-      ↥(modularFunctionFieldFullC k₀ 1) = q := by
-  have h : (⟨jqModC k₀ ^ q, pow_mem (jqModC_mem_full k₀ 1) q⟩ : ↥(modularFunctionFieldFullC k₀ 1))
-      = ⟨jqModC k₀, jqModC_mem_full k₀ 1⟩ ^ q := Subtype.ext rfl
-  rw [h]
-  exact finrank_adjoin_pow_of_transcendental _ (transcendental_jqModC_full k₀) (adjoin_jqModC_eq_top k₀) q
 
 end GaussPencil
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_sum_filter_value_eq_sum_roots_add_pencil.GaussPencil"
@@ -821,22 +564,6 @@ theorem qExpand_one_mul_jqModC :
   rw [qExpand_congr (one_mul q)]
   exact qExpand_jqModC_eq_pow_unconditional (ResidueField A)
 
-theorem coe_residue₂_jqFun (h : jqFun (q := q) ∈ R.R₂.integers) :
-    ((R.R₂.residue ⟨_, h⟩ : modularFunctionFieldFullC (ResidueField A) 1) : LaurentSeries (ResidueField A))
-      = jqModC (ResidueField A) := by
-  rw [R.residue₂_eq]
-  obtain ⟨h₁, e₁⟩ := R.jFun_mem_integers₁.2
-  have hw : frickeInvolutionBar (1 * q) (jqFun (q := q)) = jFun (q := q) :=
-    (frickeInvolutionBar_coeffEmb_qExpand (1 * q)
-      (isFrickeAutFull_frickeInvolutionFull _ (exists_isFrickeAutFull_of_neZero (1 * q))) (1 * q) 1 (mul_one _)).trans
-      (Subtype.ext (show coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ 1 jq) = coeffEmb (AlgebraicClosure ℚ) jq from
-        congrArg (coeffEmb (AlgebraicClosure ℚ)) (qExpand_one_apply jq)))
-  obtain ⟨h', e'⟩ : ∃ h' : frickeInvolutionBar (1 * q) (jqFun (q := q)) ∈ R.R₁.integers,
-      ((R.R₁.residue ⟨_, h'⟩ : modularFunctionFieldFullC (ResidueField A) 1) : LaurentSeries (ResidueField A))
-        = jqModC (ResidueField A) := by
-    rw [hw]; exact ⟨h₁, e₁⟩
-  exact e'
-
 theorem frickeInvolutionBar_jFun' :
     frickeInvolutionBar (1 * q) (jFun (q := q)) = jqFun (q := q) := by
   have h := frickeInvolutionBar_coeffEmb_qExpand (1 * q)
@@ -848,17 +575,6 @@ theorem frickeInvolutionBar_jFun' :
       congrArg (coeffEmb (AlgebraicClosure ℚ)) (qExpand_one_apply jq))
   rw [e] at h
   exact h
-
-theorem coe_residue₂_jFun (h : jFun (q := q) ∈ R.R₂.integers) :
-    ((R.R₂.residue ⟨_, h⟩ : modularFunctionFieldFullC (ResidueField A) 1) : LaurentSeries (ResidueField A))
-      = jqModC (ResidueField A) ^ q := by
-  rw [R.residue₂_eq]
-  obtain ⟨h₁, e₁⟩ := R.jqFun_mem_integers₁.2
-  obtain ⟨h', e'⟩ : ∃ h' : frickeInvolutionBar (1 * q) (jFun (q := q)) ∈ R.R₁.integers,
-      ((R.R₁.residue ⟨_, h'⟩ : modularFunctionFieldFullC (ResidueField A) 1) : LaurentSeries (ResidueField A))
-        = qExpand (ResidueField A) (1 * q) (jqModC (ResidueField A)) := by
-    rw [frickeInvolutionBar_jFun']; exact ⟨h₁, e₁⟩
-  rw [e', qExpand_one_mul_jqModC R]
 
 private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair.jFun_mem_integers₂ : jFun (q := q) ∈ R.R₂.integers := by
   rw [R.mem_integers₂_iff, frickeInvolutionBar_jFun']; exact R.jqFun_mem_integers₁.1
@@ -947,36 +663,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
 
 p2m_export "ModularCurve.PlaceSpecialization.LevelOneProlongationPair" "exists_jqFun_mem_integers₁"
 
-theorem valuation_aeval_jFun_eq_one (Q : Polynomial A) (hQ : ∃ i, Q.coeff i ∉ maximalIdeal A) :
-    R.R₁.integers.valuation
-      (Polynomial.aeval (jFun (q := q)) (Q.map (algebraMap A (AlgebraicClosure ℚ)))) = 1 := by
-  obtain ⟨h, e⟩ := R.exists_jFun_mem_integers₁
-  refine GaussPencil.valuation_aeval_map_eq_one_of_transcendental A R.R₁.integers
-    (fun a => (R.R₁.algebraMap_mem_iff a).mpr a.2) R.R₁.residue
-    (fun z hz => R.R₁.isUnit_of_residue_ne_zero hz) (IsLocalRing.residue A)
-    (fun a ha h0 => ha ((IsLocalRing.residue_eq_zero_iff a).mp h0)) R.R₁.residue_algebraMap h ?_ Q hQ
-  intro halg
-  apply ModularCurve.transcendental_jqModC (ResidueField A)
-  rw [← e]
-  exact halg.algHom (IntermediateField.val _)
-
-theorem valuation_aeval_jqFun_eq_one (Q : Polynomial A) (hQ : ∃ i, Q.coeff i ∉ maximalIdeal A) :
-    R.R₁.integers.valuation
-      (Polynomial.aeval (jqFun (q := q)) (Q.map (algebraMap A (AlgebraicClosure ℚ)))) = 1 := by
-  obtain ⟨h, e⟩ := R.exists_jqFun_mem_integers₁
-  refine GaussPencil.valuation_aeval_map_eq_one_of_transcendental A R.R₁.integers
-    (fun a => (R.R₁.algebraMap_mem_iff a).mpr a.2) R.R₁.residue
-    (fun z hz => R.R₁.isUnit_of_residue_ne_zero hz) (IsLocalRing.residue A)
-    (fun a ha h0 => ha ((IsLocalRing.residue_eq_zero_iff a).mp h0)) R.R₁.residue_algebraMap h ?_ Q hQ
-  intro halg
-  apply ModularCurve.transcendental_jqModC (ResidueField A)
-  have h2 : IsAlgebraic (ResidueField A) (qExpand (ResidueField A) (1 * q) (jqModC (ResidueField A))) := by
-    rw [← e]
-    exact halg.algHom (IntermediateField.val _)
-  rw [← qExpandAlgHomC_apply] at h2
-  exact (isAlgebraic_algHom_iff (qExpandAlgHomC (ResidueField A) (1 * q))
-    (qExpand_injective (1 * q))).mp h2
-
 theorem frickeInvolutionBar_jqFun' :
     frickeInvolutionBar (1 * q) (jqFun (q := q)) = jFun (q := q) :=
   frickeInvolutionBar_coeffEmb_qExpand (1 * q)
@@ -1009,13 +695,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {P : PlaceSpecialization A q 1 data hKr k red hα hβ}
 
 variable (R : LevelOneProlongationPair P)
-
-theorem redBar_comp_residue : R.redBar.comp (IsLocalRing.residue A) = red :=
-  RingHom.ext R.redBar_residue
-
-include R in
-theorem red_eq_zero_of_mem (a : A) (ha : a ∈ IsLocalRing.maximalIdeal A) : red a = 0 := by
-  rw [← R.redBar_residue, (IsLocalRing.residue_eq_zero_iff a).mpr ha, map_zero]
 
 private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair.ι_algebraMap (a : ResidueField A) :
     R.ι (algebraMap (ResidueField A) (modularFunctionFieldFullC (ResidueField A) 1) a)
@@ -1327,11 +1006,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
     map_zero]
 
 p2m_export "ModularCurve.PlaceSpecialization.LevelOneProlongationPair" "isUnit_of_red_ne_zero"
-theorem coe_ne_zero_of_red_ne_zero (μ : A) (hμ : red μ ≠ 0) : (μ : AlgebraicClosure ℚ) ≠ 0 := by
-  intro h
-  apply hμ
-  rw [show μ = 0 from Subtype.ext h, map_zero]
-
 include R in
 
 private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair.exists_coe_mul_eq_one (μ : A) (hμ : red μ ≠ 0) : ∃ ν : A, (ν : AlgebraicClosure ℚ) * μ = 1 := by
@@ -1547,18 +1221,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
   exact RingHom.ext fun a => (hGconst a).symm
 
 p2m_export "ModularCurve.PlaceSpecialization.LevelOneProlongationPair" "transcendental_residue_ePencil_X"
-
-theorem natDegree_rOne {c : k} (hc : c ≠ 0) : (C c * X ^ q + X : k[X]).natDegree = q := by
-  have hq : 1 < q := (Fact.out : q.Prime).one_lt
-  have h1 : (C c * X ^ q : k[X]).natDegree = q := natDegree_C_mul_X_pow q c hc
-  rw [natDegree_add_eq_left_of_natDegree_lt, h1]
-  rw [h1, natDegree_X]; exact hq
-
-theorem natDegree_rTwo (c : k) : (X ^ q + C c * X : k[X]).natDegree = q := by
-  have hq : 1 < q := (Fact.out : q.Prime).one_lt
-  rw [natDegree_add_eq_left_of_natDegree_lt, natDegree_X_pow]
-  rw [natDegree_X_pow]
-  exact lt_of_le_of_lt (natDegree_C_mul_le c X |>.trans natDegree_X_le) hq
 
 theorem ratFuncEquivCharLOneC_algebraMap (p : k[X]) :
     ratFuncEquivCharLOneC k (algebraMap k[X] (RatFunc k) p) = aeval (ratFuncEquivCharLOneC k RatFunc.X) p :=

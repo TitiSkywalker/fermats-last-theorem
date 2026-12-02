@@ -150,13 +150,6 @@ theorem isSquare_zmod_of_isSquare_algebraMap (w : HeightOneSpectrum (𝓞 ℚ)) 
   rw [he] at h'
   exact padic_isSquare_zmod_of_isSquare u hu h'
 
-theorem isSquare_of_isSquare_sq_mul {K : Type*} [Field K] {s r : K} (hs : s ≠ 0)
-    (h : IsSquare (s ^ 2 * r)) : IsSquare r := by
-  obtain ⟨t, ht⟩ := h
-  refine ⟨t / s, ?_⟩
-  field_simp
-  linear_combination ht
-
 end NonSquare
 
 section Local

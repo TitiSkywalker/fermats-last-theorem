@@ -112,14 +112,6 @@ lemma exists_normal_level {X : Type} {f : G → X} (hf : IsLevelConstantSr₁ r 
   obtain ⟨F, hle, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S F₀ hF₀
   exact ⟨F, hF, hN, fun g s hs => h g s (IntermediateField.fixingSubgroup_antitone hle hs)⟩
 
-lemma exists_normal_level₂ {X : Type} {f : G × G → X} (hf : IsLevelConstantSr₂ r S f) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), F.IsUnramifiedOutside S ∧ Normal ℚ F ∧
-      ∀ g g' s s', s ∈ levelSubgroup r F → s' ∈ levelSubgroup r F → f (g * s, g' * s') = f (g, g') := by
-  obtain ⟨F₀, hF₀, h⟩ := hf
-  obtain ⟨F, hle, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S F₀ hF₀
-  exact ⟨F, hF, hN, fun g g' s s' hs hs' =>
-    h g g' s s' (IntermediateField.fixingSubgroup_antitone hle hs) (IntermediateField.fixingSubgroup_antitone hle hs')⟩
-
 lemma apply_mul_left_eq {X : Type} {f : G → X} (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F]
     (h : ∀ g s, s ∈ levelSubgroup r F → f (g * s) = f g) (g s : G) (hs : s ∈ levelSubgroup r F) : f (s * g) = f g := by
   haveI := levelSubgroup_normal r F
@@ -154,52 +146,7 @@ section smooth
 variable {k : Type} [CommRing k] {G : Type} [Group G] (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (S : Finset Nat.Primes)
   (E : Rep.{0} k G)
 
-lemma exists_level_forall_fixed (hsm : ∀ a : E, IsLevelConstantSr₁ r S (fun g : G => E.ρ g a))
-    (T : Set E) (hT : T.Finite) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), F.IsUnramifiedOutside S ∧ Normal ℚ F ∧
-      ∀ a ∈ T, ∀ s ∈ levelSubgroup r F, E.ρ s a = a := by
-  classical
-  induction T, hT using Set.Finite.induction_on with
-  | empty =>
-    obtain ⟨F, -, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S ⊥ (IntermediateField.isUnramifiedOutside_bot S)
-    exact ⟨F, hF, hN, fun a ha => absurd ha (Set.notMem_empty a)⟩
-  | @insert a T haT hT ih =>
-    obtain ⟨F₁, hF₁, -, h₁⟩ := ih
-    obtain ⟨F₂, hF₂, h₂⟩ := hsm a
-    obtain ⟨F, hle, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S (F₁ ⊔ F₂) (hF₁.sup hF₂)
-    refine ⟨F, hF, hN, fun b hb s hs => ?_⟩
-    rcases Set.mem_insert_iff.mp hb with rfl | hb
-    · have h3 := h₂ 1 s (IntermediateField.fixingSubgroup_antitone (le_sup_right.trans hle) hs)
-      simp only [one_mul, map_one, Module.End.one_apply] at h3
-      exact h3
-    · exact h₁ b hb s (IntermediateField.fixingSubgroup_antitone (le_sup_left.trans hle) hs)
-
-lemma isLevelConstantSr₂_d₁₂ (hsm : ∀ a : E, IsLevelConstantSr₁ r S (fun g : G => E.ρ g a)) {b : G → E}
-    (hb : IsLevelConstantSr₁ r S b) : IsLevelConstantSr₂ r S ((d₁₂ E).hom b) := by
-  obtain ⟨F₁, hF₁, hN₁, h₁⟩ := exists_normal_level r S hb
-  obtain ⟨F₂, hF₂, -, h₂⟩ := exists_level_forall_fixed r S E hsm (Set.range b) (finite_range r S hb)
-  haveI := hN₁
-  refine ⟨F₁ ⊔ F₂, hF₁.sup hF₂, fun g g' s s' hs hs' => ?_⟩
-  have hs₁ : s ∈ levelSubgroup r F₁ := IntermediateField.fixingSubgroup_antitone le_sup_left hs
-  have hs'₁ : s' ∈ levelSubgroup r F₁ := IntermediateField.fixingSubgroup_antitone le_sup_left hs'
-  have hs₂ : s ∈ levelSubgroup r F₂ := IntermediateField.fixingSubgroup_antitone le_sup_right hs
-  rw [d₁₂_hom_apply, d₁₂_hom_apply]
-  show E.ρ (g * s) (b (g' * s')) - b (g * s * (g' * s')) + b (g * s) = E.ρ g (b g') - b (g * g') + b g
-  rw [h₁ g' s' hs'₁, h₁ g s hs₁, map_mul, Module.End.mul_apply, h₂ (b g') ⟨g', rfl⟩ s hs₂]
-  congr 2
-
-  rw [show g * s * (g' * s') = g * g' * (g'⁻¹ * s * g') * s' by group]
-  haveI := levelSubgroup_normal r F₁
-  have hc : g'⁻¹ * s * g' ∈ levelSubgroup r F₁ := by
-    have := Subgroup.Normal.conj_mem inferInstance s hs₁ g'⁻¹; rwa [inv_inv] at this
-  rw [h₁ _ s' hs'₁, h₁ _ _ hc]
-
 variable (p : ℕ)
-
-lemma exists_lift (hdiv : ∀ x : E, ∃ y : E, (p : k) • y = x) {c : G → E} (hc : IsLevelConstantSr₁ r S c) :
-    ∃ b : G → E, IsLevelConstantSr₁ r S b ∧ ∀ g, (p : k) • b g = c g := by
-  choose sec hsec using hdiv
-  exact ⟨sec ∘ c, hc.comp sec, fun g => hsec (c g)⟩
 
 lemma cocycle_level {c : G → E} (hc : c ∈ cocycles₁ E) (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F]
     (h : ∀ g s, s ∈ levelSubgroup r F → c (g * s) = c g) :
@@ -2005,14 +1952,6 @@ end asm6
 end CycBaseCAP
 
 namespace CycBaseCAP
-
-theorem mem_torsionBy_iff_of_subsingleton {M : Type} [AddCommGroup M] {I J : Module ℤ M} (a : ℤ) (x : M) :
-    x ∈ @Submodule.torsionBy ℤ M _ _ I a ↔ x ∈ @Submodule.torsionBy ℤ M _ _ J a := by
-  cases Subsingleton.elim I J; exact Iff.rfl
-
-theorem torsionBy_heq_of_subsingleton {M : Type} [AddCommGroup M] {I J : Module ℤ M} (a : ℤ) :
-    HEq (@Submodule.torsionBy ℤ M _ _ I a) (@Submodule.torsionBy ℤ M _ _ J a) := by
-  cases Subsingleton.elim I J; exact HEq.rfl
 
 section main
 

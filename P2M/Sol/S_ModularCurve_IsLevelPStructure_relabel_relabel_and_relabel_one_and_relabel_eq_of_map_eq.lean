@@ -26,9 +26,6 @@ theorem toPoint_of_nonsingular (W : WeierstrassCurve F) {x y : F} (h : W.toAffin
   unfold toPoint
   rw [dif_pos h]
 
-theorem ofPoint_some (W : WeierstrassCurve F) {x y : F} (h : W.toAffine.Nonsingular x y) :
-    ofPoint W (Point.some x y h) = (x, y) := rfl
-
 theorem toPoint_ofPoint (W : WeierstrassCurve F) {P : W.toAffine.Point} (hP : P ≠ 0) :
     toPoint W (ofPoint W P).1 (ofPoint W P).2 = P := by
   rcases P with _ | ⟨x, y, h⟩

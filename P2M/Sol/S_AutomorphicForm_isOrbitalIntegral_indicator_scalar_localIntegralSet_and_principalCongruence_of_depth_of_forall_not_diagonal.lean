@@ -947,16 +947,6 @@ theorem two_ne_zero_adicCompletion : (2 : v.adicCompletion K) ≠ 0 := by
   apply (algebraMap K (v.adicCompletion K)).injective
   rw [map_ofNat, map_zero, h]
 
-theorem not_isSquare_discr_of_forall_not_diagonal (γ₀ : GL (Fin 2) (v.adicCompletion K))
-    (hreg : IsRegularSemisimple γ₀)
-    (hns : ∀ g : GL (Fin 2) (v.adicCompletion K),
-      ¬ (((g⁻¹ * γ₀ * g : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1 = 0 ∧
-         ((g⁻¹ * γ₀ * g : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0)) :
-    ¬ IsSquare (Matrix.trace (γ₀ : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) ^ 2 -
-      4 * Matrix.det (γ₀ : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))) :=
-  not_isSquare_discr_of_forall_not_diagonal' (two_ne_zero_adicCompletion K v) γ₀
-    ((isRegularSemisimple_iff_ne_zero γ₀).1 hreg) hns
-
 theorem le_exp_neg_one_of_lt_one {x : WithZero (Multiplicative ℤ)} (hx : x < 1) : x ≤ WithZero.exp (-1 : ℤ) := by
   rcases eq_or_ne x 0 with rfl | h0
   · exact zero_le'
@@ -1006,39 +996,6 @@ theorem v_sub_smul_one_of_v_le (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))
       ← mul_pow, inv_mul_cancel₀ hvβ0, one_pow, one_mul]
   · rw [smul_one_add_smul_eq_smul_sub α β hβ0 Y, Matrix.trace_smul, smul_eq_mul, map_mul, ← mul_assoc,
       inv_mul_cancel₀ hvβ0, one_mul]
-
-theorem v_le_one_of_v_det_le_one_of_v_trace_le_one
-    (ϖ : v.adicCompletion K) (hϖ : Valued.v ϖ = Multiplicative.ofAdd (-1 : ℤ))
-    (Y : Matrix (Fin 2) (Fin 2) (v.adicCompletion K))
-    (hYint : Valued.v Y.det ≤ 1 ∧ Valued.v Y.trace ≤ 1)
-    (hYgen : ∀ b : v.adicCompletion K, Valued.v b ≤ 1 →
-      ¬ (Valued.v (Y - b • 1).det ≤ Valued.v ϖ ^ 2 ∧ Valued.v (Y - b • 1).trace ≤ Valued.v ϖ))
-    (α β : v.adicCompletion K)
-    (h : Valued.v (α • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) + β • Y).det ≤ 1 ∧
-      Valued.v (α • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) + β • Y).trace ≤ 1) :
-    Valued.v α ≤ 1 ∧ Valued.v β ≤ 1 := by
-  by_contra hcon
-  rcases le_or_gt (Valued.v α) (Valued.v β) with hαβ | hβα
-  · have hβ1 : 1 < Valued.v β := by
-      by_contra h'; exact hcon ⟨hαβ.trans (not_lt.1 h'), not_lt.1 h'⟩
-    have hβ0 : β ≠ 0 := by rintro rfl; rw [map_zero] at hβ1; exact not_lt_zero hβ1
-    obtain ⟨hb, hdet, htr⟩ := v_sub_smul_one_of_v_le K v Y α β hβ0 hαβ
-    have hβinv := inv_le_v_of_one_lt K v ϖ hϖ hβ1
-    refine hYgen (-α / β) hb ⟨?_, ?_⟩
-    · rw [hdet]
-      calc (Valued.v β)⁻¹ ^ 2 * Valued.v (α • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) + β • Y).det
-          ≤ Valued.v ϖ ^ 2 * 1 := mul_le_mul' (pow_le_pow_left' hβinv 2) h.1
-        _ = Valued.v ϖ ^ 2 := mul_one _
-    · rw [htr]
-      calc (Valued.v β)⁻¹ * Valued.v (α • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) + β • Y).trace
-          ≤ Valued.v ϖ * 1 := mul_le_mul' hβinv h.2
-        _ = Valued.v ϖ := mul_one _
-  · have hα1 : 1 < Valued.v α := by
-      by_contra h'; exact hcon ⟨not_lt.1 h', hβα.le.trans (not_lt.1 h')⟩
-    have e := v_det_eq_sq_of_v_lt K v Y hYint α β hβα
-    have : 1 < Valued.v α ^ 2 := by
-      rw [pow_two]; exact one_lt_mul'' hα1 hα1
-    exact absurd h.1 (by rw [e]; exact not_le.2 this)
 
 theorem v_coe_le_one (r : v.adicCompletionIntegers K) : Valued.v (r : v.adicCompletion K) ≤ 1 := by
   have h := r.2

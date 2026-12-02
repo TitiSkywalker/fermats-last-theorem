@@ -30,13 +30,6 @@ theorem equiv_X_sub_C (b : ℚ) :
   congr 1
   exact RingHom.map_rat_algebraMap ModularCurve.jLineRingEquiv.toRingHom b
 
-theorem exists_eq_congr (v : Place ℚ ↥ℚ⟮ModularCurve.jq⟯) :
-    ∃ v' : Place ℚ (RatFunc ℚ), v = Place.congrRingEquiv ModularCurve.jLineRingEquiv
-      (RingHom.map_rat_algebraMap ModularCurve.jLineRingEquiv.toRingHom) v' :=
-  ⟨(Place.congrEquiv ModularCurve.jLineRingEquiv
-      (RingHom.map_rat_algebraMap ModularCurve.jLineRingEquiv.toRingHom)).symm v,
-    ((Place.congrEquiv _ _).apply_symm_apply v).symm⟩
-
 theorem ord_congr_jGen_sub (b : ℚ) (v' : Place ℚ (RatFunc ℚ)) :
     (Place.congrRingEquiv ModularCurve.jLineRingEquiv
         (RingHom.map_rat_algebraMap ModularCurve.jLineRingEquiv.toRingHom) v').ord
@@ -44,11 +37,6 @@ theorem ord_congr_jGen_sub (b : ℚ) (v' : Place ℚ (RatFunc ℚ)) :
     = (Finsupp.single (placeOfPoint ℚ b) (1 : ℤ) + Finsupp.single (placeInfty ℚ) (-1 : ℤ)) v' := by
   rw [← equiv_X_sub_C, Place.ord_congrRingEquiv]
   exact ord_X_sub_C ℚ b v'
-
-theorem injective_congr : Function.Injective (Place.congrRingEquiv ModularCurve.jLineRingEquiv
-      (RingHom.map_rat_algebraMap ModularCurve.jLineRingEquiv.toRingHom) : Place ℚ (RatFunc ℚ) → _) :=
-  (Place.congrEquiv ModularCurve.jLineRingEquiv
-      (RingHom.map_rat_algebraMap ModularCurve.jLineRingEquiv.toRingHom)).injective
 
 end ModularCurve.JLineOrdAux
 

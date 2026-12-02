@@ -59,11 +59,6 @@ theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 M 
   rw [CongruenceSubgroup.Gamma1_mem]
   refine ⟨?_, ?_, ?_⟩ <;> simp [ModularGroup.coe_T]
 
-theorem neg_one_mem_center : (-1 : SL(2, ℤ)) ∈ Subgroup.center SL(2, ℤ) := by
-  rw [Subgroup.mem_center_iff]
-  intro g
-  rw [mul_neg_one, neg_one_mul]
-
 section Galois
 
 variable {L : Type*} [Field L] [Algebra ℂ L]
@@ -246,9 +241,6 @@ theorem σ'_apply (γ : SL(2, ℤ)) (x : K) : σ' M K γ x = σK M K γ x := rfl
 
 theorem σ'_ker : (σ' M K).ker = Gpm M := by
   rw [σ', liftHom_ker, σK_ker]
-
-theorem σ'_eq_one_iff (γ : SL(2, ℤ)) : σ' M K γ = 1 ↔ γ ∈ Gpm M := by
-  rw [← MonoidHom.mem_ker, σ'_ker]
 
 theorem σ'_surjective : Function.Surjective (σ' M K) := by
   haveI := finiteDimensional_jK M K
@@ -531,9 +523,6 @@ theorem coeffMap_mem_laurentBaseChange {x : LaurentSeries κ} (hx : x ∈ lauren
 noncomputable def psi : ↥(laurentBaseChange κ F₀) →+* ↥(laurentBaseChange k F₀) :=
   RingHom.codRestrict ((coeffMap τ.toRingHom).comp (algebraMap ↥(laurentBaseChange κ F₀) (LaurentSeries κ)))
     (laurentBaseChange k F₀) (fun f => coeffMap_mem_laurentBaseChange τ F₀ f.2)
-
-theorem coe_psi (f : ↥(laurentBaseChange κ F₀)) :
-    ((psi τ F₀ f : ↥(laurentBaseChange k F₀)) : LaurentSeries k) = coeffMap τ.toRingHom (f : LaurentSeries κ) := rfl
 
 end CoeffMap
 p2m_reactivate "P2MW.S_ModularCurve_natCard_place_ord_neg_laurentBaseChange_gamma1_eq_natCard_doubleCoset.ModularCurve P2MW.S_ModularCurve_natCard_place_ord_neg_laurentBaseChange_gamma1_eq_natCard_doubleCoset.ModularCurve.CuspFibreGamma1"

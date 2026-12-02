@@ -470,11 +470,6 @@ theorem isCurveOver_xHFunctionFieldBar (M : ℕ) [NeZero M] (H : Subgroup (ZMod 
   obtain ⟨x, htr, hfd⟩ := exists_transcendental_xHFunctionFieldBar M H
   exact AlgebraicCurve.isCurveOver_of_transcendental_of_perfectField htr hfd
 
-theorem deg_eq_one_xHFunctionFieldBar (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
-    ∀ v : Place ℚ̄ (xHFunctionFieldBar M H), v.deg = 1 :=
-  haveI := isCurveOver_xHFunctionFieldBar M H
-  IsCurveOver.forall_deg_eq_one_of_isAlgClosed
-
 theorem essFiniteType_of_finiteDimensional_adjoin {K F : Type*} [Field K] [Field F] [Algebra K F]
     (x : F) (hfd : FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F) :
     Algebra.EssFiniteType K F := by

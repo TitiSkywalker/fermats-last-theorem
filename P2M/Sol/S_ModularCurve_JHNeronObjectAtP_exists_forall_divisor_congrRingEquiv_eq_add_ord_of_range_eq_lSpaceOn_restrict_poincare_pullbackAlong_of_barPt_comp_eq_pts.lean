@@ -123,22 +123,6 @@ theorem LinEq.add {E₁ E₁' E₂ E₂' : letI := (AlgebraicCurve.baseToFunctio
   rw [Finsupp.add_apply, Finsupp.add_apply, hE v, hE' v, AlgebraicCurve.Place.ord_mul _ hg hg']
   ring
 
-theorem LinEq.neg {E E' : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-    AlgebraicCurve.Divisor K X.functionField} (h : LinEq x E E') : LinEq x (-E) (-E') := by
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-  obtain ⟨g, hg, hE⟩ := h
-  refine ⟨g⁻¹, inv_ne_zero hg, fun v => ?_⟩
-  rw [Finsupp.neg_apply, Finsupp.neg_apply, hE v, AlgebraicCurve.Place.ord_inv]
-  ring
-
-theorem LinEq.zsmul {E E' : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-    AlgebraicCurve.Divisor K X.functionField} (n : ℤ) (h : LinEq x E E') : LinEq x (n • E) (n • E') := by
-  letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-  obtain ⟨g, hg, hE⟩ := h
-  refine ⟨g ^ n, zpow_ne_zero n hg, fun v => ?_⟩
-  rw [Finsupp.smul_apply, Finsupp.smul_apply, hE v, AlgebraicCurve.Place.ord_zpow, smul_eq_mul, smul_eq_mul]
-  ring
-
 theorem exists_rf (M : X.Modules) (hM : Scheme.Modules.IsInvertible M) : ∃ E, RF x M E := by
   haveI : IsSeparated x := inferInstance
   haveI : QuasiCompact x := inferInstance
@@ -179,11 +163,6 @@ theorem HasDiv.linEq_of_rf {M : X.Modules} {E E₂ : letI := (AlgebraicCurve.bas
       AlgebraicCurve.Divisor K X.functionField} (h : HasDiv x M E) (h₂ : RF x M E₂) : LinEq x E₂ E := by
   obtain ⟨hM, E₁, h₁, hl⟩ := h
   exact LinEq.trans (RF.linEq hM h₂ h₁) hl
-
-theorem HasDiv.congr {M : X.Modules} {E E' : letI := (AlgebraicCurve.baseToFunctionField x).toAlgebra
-      AlgebraicCurve.Divisor K X.functionField} (h : HasDiv x M E) (hl : LinEq x E E') : HasDiv x M E' := by
-  obtain ⟨hM, E₁, h₁, hl₁⟩ := h
-  exact ⟨hM, E₁, h₁, LinEq.trans hl₁ hl⟩
 
 omit [IsAlgClosed K] [IsProper x] [SmoothOfRelativeDimension 1 x] in
 theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (h : V ≤ U) (m : Γ(M, U)) :

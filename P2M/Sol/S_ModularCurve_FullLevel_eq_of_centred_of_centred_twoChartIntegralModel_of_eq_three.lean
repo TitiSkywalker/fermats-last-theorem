@@ -193,22 +193,6 @@ theorem exists_ιInf_eq_ιFin_of_notMem {R F : Type u} [CommRing R] [Field F] [A
   congr 1
   try (rw [← hz]; rfl)
 
-theorem exists_ιFin_eq_ιInf_of_notMem {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
-    (y : ↥(XInf R F j)) (hj : jInvChartInf R F j ∉ y.asIdeal) :
-    ∃ y₃ : ↥(XFin R F j), (ιFin R F j).base y₃ = (ιInf R F j).base y := by
-  letI := (inclInf R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclInf R F j
-  have hy : y ∈ Set.range (PrimeSpectrum.comap (algebraMap ↥(chartAlgInf R F j) ↥(chartAlgMid R F j))) := by
-    rw [PrimeSpectrum.localization_away_comap_range _ (jInvChartInf R F j)]
-    exact hj
-  obtain ⟨z, hz⟩ := hy
-  refine ⟨(fFin R F j).base z, ?_⟩
-  have := congrArg (fun k => k.base z) (glue_condition R F j)
-  simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
-  rw [this]
-  congr 1
-  try (rw [← hz]; rfl)
-
 theorem eq_of_stalk_spec {R F : Type u} [CommRing R] [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
     (V S : F → Prop) (hVS : V j → V j⁻¹ → ¬ S j ∧ ¬ S j⁻¹)
     (x x' : ↥(TwoChartIntegralModel R F j))

@@ -48,9 +48,6 @@ def archFactorDual (s : ℂ) : ℂ :=
 def badFactor (bad : Multiset (ℕ × ℂ[X])) (s : ℂ) : ℂ :=
   (bad.map fun x => x.2.eval ((x.1 : ℂ) ^ (-s))).prod
 
-def IsBadData (bad : Multiset (ℕ × ℂ[X])) : Prop :=
-  ∀ x ∈ bad, 2 ≤ x.1 ∧ x.2.coeff 0 = 1
-
 def WellFormed : Prop :=
   (∀ i, 2 ≤ D.norm i) ∧
   (∀ i, (D.euler i).coeff 0 = 1 ∧ (D.euler i).natDegree ≤ D.degree ∧
@@ -67,25 +64,8 @@ def Converges : Prop :=
 def BoundedOnStrips (Λ : ℂ → ℂ) : Prop :=
   ∀ a b : ℝ, ∃ C : ℝ, ∀ s : ℂ, a ≤ s.re → s.re ≤ b → ‖Λ s‖ ≤ C
 
-def IsNice : Prop :=
-  D.WellFormed ∧ D.Converges ∧
-  ∃ (bad badDual : Multiset (ℕ × ℂ[X])) (ε : ℂ) (N : ℝ) (Λ Λd : ℂ → ℂ),
-    IsBadData bad ∧ IsBadData badDual ∧ 0 < N ∧
-    Differentiable ℂ Λ ∧ Differentiable ℂ Λd ∧
-    BoundedOnStrips Λ ∧ BoundedOnStrips Λd ∧
-    (∀ s : ℂ, D.abscissa < s.re → Λ s * badFactor bad s = D.archFactor s * D.LFun s) ∧
-    (∀ s : ℂ, D.abscissa < s.re →
-      Λd s * badFactor badDual s = D.archFactorDual s * D.LFunDual s) ∧
-    (∀ s : ℂ, Λ s = ε * (N : ℂ) ^ ((D.center : ℂ) - s) * Λd (2 * (D.center : ℂ) - s))
-
 @[simp] theorem badFactor_zero (s : ℂ) : badFactor 0 s = 1 := by
   simp [badFactor]
-
-theorem isBadData_zero : IsBadData 0 := fun _ h => (Multiset.notMem_zero _ h).elim
-
-theorem archFactor_of_gammaC_eq_zero (hC : D.gammaC = 0) (s : ℂ) :
-    D.archFactor s = (D.gammaR.map fun μ => Gammaℝ (s + μ)).prod := by
-  simp [archFactor, hC]
 
 end LDatum
 

@@ -106,12 +106,6 @@ def cen (a : ZMod (2 * d)) : Heis δ d := ⟨a, 0, 0⟩
 @[simp] theorem cen_h (a : ZMod (2 * d)) : (cen a : Heis δ d).h = 0 := rfl
 @[simp] theorem cen_k (a : ZMod (2 * d)) : (cen a : Heis δ d).k = 0 := rfl
 
-theorem cen_mul (a : ZMod (2 * d)) (z : Heis δ d) : cen a * z = ⟨a + z.a, z.h, z.k⟩ := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, pair_zero_left]
-
-theorem mul_cen (a : ZMod (2 * d)) (z : Heis δ d) : z * cen a = ⟨z.a + a, z.h, z.k⟩ := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, pair_zero_right]
-
 def theta (h : HH δ) : Heis δ d := ⟨0, h, 0⟩
 
 def eta (k : HH δ) : Heis δ d := ⟨0, 0, k⟩
@@ -124,9 +118,6 @@ def eta (k : HH δ) : Heis δ d := ⟨0, 0, k⟩
 @[simp] theorem eta_k (k : HH δ) : (eta k : Heis δ d).k = k := rfl
 
 theorem cen_mul_theta_mul_eta (z : Heis δ d) : cen z.a * theta z.h * eta z.k = z := by
-  refine Heis.ext ?_ ?_ ?_ <;> simp [cen, theta, eta, pair_zero_left, pair_zero_right]
-
-theorem eta_mul_theta (h k : HH δ) : (eta k * theta h : Heis δ d) = cen (pair δ d k h) * theta h * eta k := by
   refine Heis.ext ?_ ?_ ?_ <;> simp [cen, theta, eta, pair_zero_left, pair_zero_right]
 
 variable (δ d) in
@@ -227,11 +218,6 @@ omit [NeZero d] in
 theorem schrod_one : schrod δ d B ω 1 = LinearMap.id := by
   refine LinearMap.ext fun v => funext fun x => ?_
   simp [schrod_apply, thetaChar, pair_zero_left, omegaPow_zero]
-
-def schrodHom (hω : ω ^ (2 * d) = 1) : Heis δ d →* Module.End B (HH δ → B) where
-  toFun := schrod δ d B ω
-  map_one' := schrod_one δ d B ω
-  map_mul' z z' := by rw [schrod_mul δ d B ω hω]; rfl
 
 end Schrodinger
 

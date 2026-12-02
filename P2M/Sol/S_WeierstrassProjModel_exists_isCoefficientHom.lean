@@ -51,8 +51,6 @@ noncomputable def gradedHom : projModelGradingCR W →+*ᵍ projModelGradingCR (
   __ := ringHom W f
   map_mem hx := ringHom_mem W f hx
 
-theorem gradedHom_apply (x : ProjModelRingCR W) : gradedHom W f x = ringHom W f x := rfl
-
 theorem gradedHom_mk (p : MvPolynomial (Fin 3) T) :
     gradedHom W f (Ideal.Quotient.mk _ p) = Ideal.Quotient.mk _ (MvPolynomial.map f p) :=
   ringHom_mk W f p

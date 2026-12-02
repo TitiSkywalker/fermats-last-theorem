@@ -83,21 +83,11 @@ theorem localAt_placeEmbed_of_ne (x : GL (Fin 2) (v.adicCompletion ℚ)) {w : He
     (AdelicDock.localEmbed (𝓞 ℚ) ℚ v x))) = 1
   rw [AdelicDock.glFin_finEmbed, AdelicDock.finComponent_localEmbed_of_ne _ _ _ _ hw]
 
-theorem placeEmbed_mem_fin (x : GL (Fin 2) (v.adicCompletion ℚ)) : placeEmbed ℚ v x ∈ finiteAdelicGL2Subgroup ℚ := by
-  rw [mem_finiteAdelicGL2Subgroup_iff]
-  exact AdelicDock.glArch_finEmbed _ _ _
-
 theorem map_unipotentGL2 {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (a : A) :
     Matrix.GeneralLinearGroup.map f (unipotentGL2 a) = unipotentGL2 (f a) := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   show f ((unipotentGL2 a : Matrix (Fin 2) (Fin 2) A) i j) = (unipotentGL2 (f a) : Matrix (Fin 2) (Fin 2) B) i j
   fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe]
-
-theorem det_unipotentGL2 {A : Type*} [CommRing A] (a : A) : Matrix.GeneralLinearGroup.det (unipotentGL2 a) = 1 :=
-  Units.ext (by simp [Matrix.det_fin_two, unipotentGL2_coe])
-
-noncomputable def uniAt (x : v.adicCompletion ℚ) : G2 :=
-  unipotentGL2 (((0 : InfiniteAdeleRing ℚ), AdelicDock.splice (𝓞 ℚ) ℚ v 0 x) : AA)
 
 theorem localAt_apply (w : HeightOneSpectrum (𝓞 ℚ)) (g : G2) (i j : Fin 2) :
     (localAt ℚ w g : Matrix (Fin 2) (Fin 2) (w.adicCompletion ℚ)) i j = ((g : Matrix (Fin 2) (Fin 2) AA) i j).2 w := rfl
@@ -110,91 +100,6 @@ theorem localAt_eq_map (w : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
 theorem glArch_eq_map (g : G2) :
     AdelicLevel.glArch (𝓞 ℚ) ℚ g = Matrix.GeneralLinearGroup.map (AdelicLevel.adeleArch (𝓞 ℚ) ℚ) g := rfl
 
-theorem localAt_uniAt_self (x : v.adicCompletion ℚ) : localAt ℚ v (uniAt v x) = unipotentGL2 x := by
-  rw [localAt_eq_map, uniAt, map_unipotentGL2]
-  congr 1
-  show (AdelicDock.splice (𝓞 ℚ) ℚ v 0 x) v = x
-  exact AdelicDock.splice_apply_self _ _ _ _ _
-
-theorem localAt_uniAt_of_ne (x : v.adicCompletion ℚ) {w : HeightOneSpectrum (𝓞 ℚ)} (hw : w ≠ v) :
-    localAt ℚ w (uniAt v x) = 1 := by
-  rw [localAt_eq_map, uniAt, map_unipotentGL2, ← unipotentGL2_zero]
-  congr 1
-  show (AdelicDock.splice (𝓞 ℚ) ℚ v 0 x) w = 0
-  rw [AdelicDock.splice_apply_of_ne _ _ _ _ _ hw]
-  rfl
-
-theorem uniAt_mem_fin (x : v.adicCompletion ℚ) : uniAt v x ∈ finiteAdelicGL2Subgroup ℚ := by
-  rw [mem_finiteAdelicGL2Subgroup_iff, glArch_eq_map, uniAt, map_unipotentGL2, ← unipotentGL2_zero]
-  rfl
-
-theorem uniAt_mem_unip (x : v.adicCompletion ℚ) : uniAt v x ∈ adelicUnipotent ℚ :=
-  ⟨Multiplicative.ofAdd _, rfl⟩
-
-theorem det_uniAt (x : v.adicCompletion ℚ) : Matrix.GeneralLinearGroup.det (uniAt v x) = 1 :=
-  det_unipotentGL2 _
-
-theorem eventually_mem_localLevelOne (g : G2) :
-    ∀ᶠ w in Filter.cofinite, localAt ℚ w g ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ w ⊤ := by
-  have h1 : ∀ i j : Fin 2, ∀ᶠ w : HeightOneSpectrum (𝓞 ℚ) in Filter.cofinite,
-      ((g : Matrix (Fin 2) (Fin 2) AA) i j).2 w ∈ w.adicCompletionIntegers ℚ :=
-    fun i j => ((g : Matrix (Fin 2) (Fin 2) AA) i j).2.2
-  have h2 : ∀ i j : Fin 2, ∀ᶠ w : HeightOneSpectrum (𝓞 ℚ) in Filter.cofinite,
-      (((g⁻¹ : G2) : Matrix (Fin 2) (Fin 2) AA) i j).2 w ∈ w.adicCompletionIntegers ℚ :=
-    fun i j => (((g⁻¹ : G2) : Matrix (Fin 2) (Fin 2) AA) i j).2.2
-  have hall := (Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j => h1 i j).and
-    (Filter.eventually_all.2 fun i => Filter.eventually_all.2 fun j => h2 i j)
-  refine hall.mono fun w hw => ?_
-  have hint : ∀ {x : w.adicCompletion ℚ}, x ∈ w.adicCompletionIntegers ℚ → Valued.v x ≤ NumberField.AdelicLevel.idealBound (𝓞 ℚ) (⊤ : Ideal (𝓞 ℚ)) w :=
-    fun hx => by rw [NumberField.AdelicLevel.idealBound_top]; exact (IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 hx
-  rw [AdelicDock.mem_localLevelOne_iff, ← map_inv]
-  exact ⟨⟨fun i j => hw.1 i j, hint (hw.1 1 0), hint (sub_mem (hw.1 1 1) (one_mem _))⟩,
-    ⟨fun i j => hw.2 i j, hint (hw.2 1 0), hint (sub_mem (hw.2 1 1) (one_mem _))⟩⟩
-
-theorem mem_range_unipotentGL2Hom_iff {R : Type*} [CommRing R] (g : GL (Fin 2) R) :
-    g ∈ (unipotentGL2Hom (R := R)).range ↔
-      (g : Matrix (Fin 2) (Fin 2) R) 0 0 = 1 ∧ (g : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 ∧
-        (g : Matrix (Fin 2) (Fin 2) R) 1 1 = 1 := by
-  constructor
-  · rintro ⟨a, rfl⟩
-    simp [unipotentGL2Hom]
-  · rintro ⟨h00, h10, h11⟩
-    refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) R) 0 1), ?_⟩
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2Hom, h00, h10, h11]
-
-theorem mul_comm_of_mem_range_unipotentGL2Hom {R : Type*} [CommRing R] {a b : GL (Fin 2) R}
-    (ha : a ∈ (unipotentGL2Hom (R := R)).range) (hb : b ∈ (unipotentGL2Hom (R := R)).range) : a * b = b * a := by
-  obtain ⟨x, rfl⟩ := ha
-  obtain ⟨y, rfl⟩ := hb
-  rw [← map_mul, ← map_mul, mul_comm]
-
-theorem isClosed_range_unipotentGL2Hom {R : Type*} [CommRing R] [TopologicalSpace R] [IsTopologicalRing R]
-    [T1Space R] : IsClosed (((unipotentGL2Hom (R := R)).range : Subgroup (GL (Fin 2) R)) : Set (GL (Fin 2) R)) := by
-  have hc : ∀ i j : Fin 2, Continuous fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) i j :=
-    fun i j => Units.continuous_val.matrix_elem i j
-  have : (((unipotentGL2Hom (R := R)).range : Subgroup (GL (Fin 2) R)) : Set (GL (Fin 2) R)) =
-      ((fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 0 0) ⁻¹' {1} ∩
-        (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 1 0) ⁻¹' {0}) ∩
-        (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 1 1) ⁻¹' {1} := by
-    ext g
-    simp only [SetLike.mem_coe, mem_range_unipotentGL2Hom_iff, Set.mem_inter_iff, Set.mem_preimage,
-      Set.mem_singleton_iff, and_assoc]
-  rw [this]
-  exact ((isClosed_singleton.preimage (hc 0 0)).inter (isClosed_singleton.preimage (hc 1 0))).inter
-    (isClosed_singleton.preimage (hc 1 1))
-
-theorem localAt_mem_range_of_mem_adelicUnipotent (p : HeightOneSpectrum (𝓞 ℚ)) {g : AdelicGL2 (𝓞 ℚ) ℚ}
-    (hg : g ∈ adelicUnipotent ℚ) :
-    localAt ℚ p g ∈ (unipotentGL2Hom (R := p.adicCompletion ℚ)).range := by
-  rw [mem_range_unipotentGL2Hom_iff]
-  rw [show adelicUnipotent ℚ = (unipotentGL2Hom (R := AdeleRing (𝓞 ℚ) ℚ)).range from rfl,
-    mem_range_unipotentGL2Hom_iff] at hg
-  have h : ∀ i j : Fin 2, (localAt ℚ p g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i j =
-      (finAdeleEval (𝓞 ℚ) ℚ p) ((adeleFin (𝓞 ℚ) ℚ) ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j)) :=
-    fun i j => rfl
-  simp only [h, hg.1, hg.2.1, hg.2.2, map_one, map_zero, and_self]
-
 theorem isLocalLevelOne_top_of_integral (v : HeightOneSpectrum (𝓞 ℚ)) (m : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))
     (hm : ∀ i j, m i j ∈ v.adicCompletionIntegers ℚ) : AdelicDock.IsLocalLevelOne (𝓞 ℚ) ℚ v ⊤ m := by
   refine ⟨hm, ?_, ?_⟩
@@ -203,33 +108,6 @@ theorem isLocalLevelOne_top_of_integral (v : HeightOneSpectrum (𝓞 ℚ)) (m : 
   · rw [NumberField.AdelicLevel.idealBound_top]
     exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1
       ((v.adicCompletionIntegers ℚ).sub_mem (hm 1 1) (v.adicCompletionIntegers ℚ).one_mem)
-
-theorem mem_levelOne_top_of_forall_localAt (g : G2)
-    (h : ∀ w : HeightOneSpectrum (𝓞 ℚ), localAt ℚ w g ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ w ⊤) :
-    g ∈ levelOne (𝓞 ℚ) ℚ ⊤ := by
-  rw [NumberField.AdelicLevel.mem_levelOne_iff, NumberField.AdelicLevel.mem_finiteLevelOne_iff]
-  have hint : ∀ i j, ((glFin (𝓞 ℚ) ℚ g : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
-      Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := fun i j w => by
-    have := ((AdelicDock.mem_localLevelOne_iff (𝓞 ℚ) ℚ w _).1 (h w)).1.integral i j
-    rw [localAt_apply] at this
-    rw [glFin_apply]
-    exact this
-  have hint' : ∀ i j, (((glFin (𝓞 ℚ) ℚ g)⁻¹ : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
-      Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := fun i j w => by
-    have := ((AdelicDock.mem_localLevelOne_iff (𝓞 ℚ) ℚ w _).1 (h w)).2.integral i j
-    rw [← map_inv, localAt_apply] at this
-    rw [← map_inv, glFin_apply]
-    exact this
-  have key : ∀ m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ), (∀ i j, m i j ∈ NumberField.AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ) →
-      NumberField.AdelicLevel.IsLevelOneMatrix (𝓞 ℚ) ℚ ⊤ m := fun m hm =>
-    { integral := hm
-      lowerLeft := fun w => (NumberField.AdelicLevel.idealBound_top w).symm ▸
-        NumberField.AdelicLevel.valued_apply_le_one (hm 1 0) w
-      lowerRight := fun w => (NumberField.AdelicLevel.idealBound_top w).symm ▸
-        NumberField.AdelicLevel.valued_apply_le_one
-          (NumberField.AdelicLevel.sub_mem_integralFiniteAdeles (hm 1 1)
-            NumberField.AdelicLevel.one_mem_integralFiniteAdeles) w }
-  exact ⟨key _ hint, key _ hint'⟩
 
 theorem localAt_mem_localLevelOne_of_mem_levelOne_top {g : G2} (hg : g ∈ levelOne (𝓞 ℚ) ℚ ⊤)
     (w : HeightOneSpectrum (𝓞 ℚ)) : localAt ℚ w g ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ w ⊤ := by
@@ -276,13 +154,6 @@ theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
 theorem coe_finFactor (g : G2) :
     (RSCarrier.finFactor g : G2) =
       (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
-
-theorem glFin_archRealGLAt (m : GL (Fin 2) ℝ) :
-    glFin (𝓞 ℚ) ℚ (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) m) = 1 :=
-  glFin_adelicArchGLIncl ℚ _
-
-theorem glFin_finFactor (g : G2) : glFin (𝓞 ℚ) ℚ (RSCarrier.finFactor g : G2) = glFin (𝓞 ℚ) ℚ g := by
-  rw [coe_finFactor, map_mul, map_inv, glFin_archRealGLAt, inv_one, one_mul]
 
 theorem iotaGL_mem_localMaximalCompact3 (v : HeightOneSpectrum (𝓞 ℚ)) {x : GL (Fin 2) (v.adicCompletion ℚ)}
     (h1 : ∀ i j, Valued.v ((x : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j) ≤ 1)
@@ -344,67 +215,12 @@ theorem psiLoc_psiQ_eq_psiLocal_tB (v : HeightOneSpectrum (𝓞 ℚ)) :
     LanglandsTunnell.CubicInduction.psiLoc NumberField.StandardAddChar.psiQ v = NumberField.StandardAddChar.psiLocal ℚ v := by
   rw [psiLoc_psiQ_eq_psiV_tB, NumberField.StandardAddChar.psiLocal_rat_eq_psiV]
 
-theorem supply_psi_tB (SQ : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (ϖ : ∀ p : HeightOneSpectrum (𝓞 ℚ), p.adicCompletionIntegers ℚ)
-    (hπ : ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ SQ →
-      algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p) ≠ 0)
-    (hϖ : ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ SQ →
-      Valued.v (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) = WithZero.exp (-1 : ℤ)) :
-    (∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ SQ → ∀ r : p.adicCompletionIntegers ℚ,
-      LanglandsTunnell.CubicInduction.psiLoc NumberField.StandardAddChar.psiQ p
-        (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) r) = 1) ∧
-    (∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ SQ → ∃ r : p.adicCompletionIntegers ℚ,
-      LanglandsTunnell.CubicInduction.psiLoc NumberField.StandardAddChar.psiQ p
-        (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) r /
-          algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) ≠ 1) := by
-
-  have key : ∀ p : HeightOneSpectrum (𝓞 ℚ),
-      (∀ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (0 : ℤ) → NumberField.StandardAddChar.psiLocal ℚ p x = 1) ∧
-      ∃ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧
-        NumberField.StandardAddChar.psiLocal ℚ p x ≠ 1 := by
-    intro p
-    have h := LanglandsTunnell.TateLocal.forall_eq_one_and_exists_ne_one_of_addCharLevel ℚ p
-      (NumberField.StandardAddChar.psiLocal ℚ p)
-      ⟨0, fun x hx => by
-        rw [NumberField.StandardAddChar.psiLocal_rat_eq_psiV]
-        exact NumberField.StandardAddChar.psiV_eq_one_of_mem_integers p
-          ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 (by simpa using hx))⟩
-      (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
-    rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat] at h
-  refine ⟨fun p _ r => ?_, fun p hp => ?_⟩
-  · rw [psiLoc_psiQ_eq_psiLocal_tB]
-    refine (key p).1 _ ?_
-    rw [WithZero.exp_zero]
-    exact (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).1 r.2
-  · obtain ⟨x, hx, hne⟩ := (key p).2
-    have hπ' := hπ p hp
-    refine ⟨⟨x * algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p), ?_⟩, ?_⟩
-    · rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_mul, hϖ p hp]
-      calc Valued.v x * WithZero.exp (-1 : ℤ) ≤ WithZero.exp ((0 : ℤ) + 1) * WithZero.exp (-1 : ℤ) :=
-            mul_le_mul_left hx _
-        _ = 1 := by rw [← WithZero.exp_add]; norm_num
-    · rw [psiLoc_psiQ_eq_psiLocal_tB]
-      show NumberField.StandardAddChar.psiLocal ℚ p
-        (x * algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p) /
-          algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) (ϖ p)) ≠ 1
-      rwa [mul_div_cancel_right₀ _ hπ']
-
 theorem psiLoc_apply_of_inv_eq {ψ' φ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (h : ψ'⁻¹ = φ)
     (p : HeightOneSpectrum (𝓞 ℚ)) (y : p.adicCompletion ℚ) : psiLoc ψ' p y = psiLoc φ p (-y) := by
   have hψ : ψ' = φ⁻¹ := by rw [← h, inv_inv]
   rw [hψ]
   show φ⁻¹ (NumberField.StandardAddChar.adeleSingleAt ℚ p y) = φ (NumberField.StandardAddChar.adeleSingleAt ℚ p (-y))
   rw [AddChar.inv_apply, (NumberField.StandardAddChar.adeleSingleAt ℚ p).map_neg]
-
-theorem exists_psiLoc_div_ne_one_of_inv_eq {ψ' φ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} (h : ψ'⁻¹ = φ)
-    (p : HeightOneSpectrum (𝓞 ℚ)) (ϖ' : p.adicCompletion ℚ)
-    (hw : ∃ r : p.adicCompletionIntegers ℚ,
-      psiLoc φ p (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) r / ϖ') ≠ 1) :
-    ∃ r : p.adicCompletionIntegers ℚ,
-      psiLoc ψ' p (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) r / ϖ') ≠ 1 := by
-  obtain ⟨r, hr⟩ := hw
-  refine ⟨-r, ?_⟩
-  rwa [map_neg, neg_div, psiLoc_apply_of_inv_eq h, neg_neg]
 
 end PsiSec
 
@@ -424,69 +240,6 @@ theorem iotaGL_mem_congruenceK1 (p : HeightOneSpectrum (𝓞 ℚ)) (c : ℕ) {x 
 
 def finWgen (Wl : (v : HeightOneSpectrum (𝓞 ℚ)) → LocalGL3 v → ℂ) (kf : AdelicGL 3 (𝓞 ℚ) ℚ) (g : G2) : ℂ :=
   ∏ᶠ v, Wl v (componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) * componentAt3 (𝓞 ℚ) ℚ v kf)
-
-theorem finWgen_eq_of_glFin_eq (Wl : (v : HeightOneSpectrum (𝓞 ℚ)) → LocalGL3 v → ℂ) (kf : AdelicGL 3 (𝓞 ℚ) ℚ)
-    {g g' : G2} (h : glFin (𝓞 ℚ) ℚ g = glFin (𝓞 ℚ) ℚ g') : finWgen Wl kf g = finWgen Wl kf g' := by
-  unfold finWgen
-  simp_rw [componentAt3_iota, h]
-
-theorem finWgen_finFactor (Wl : (v : HeightOneSpectrum (𝓞 ℚ)) → LocalGL3 v → ℂ) (kf : AdelicGL 3 (𝓞 ℚ) ℚ) (g : G2) :
-    finWgen Wl kf (RSCarrier.finFactor g : G2) = finWgen Wl kf g :=
-  finWgen_eq_of_glFin_eq Wl kf (glFin_finFactor g)
-
-theorem finWgen_mul_placeEmbed_of_levelInvariant (Wl : (v : HeightOneSpectrum (𝓞 ℚ)) → LocalGL3 v → ℂ)
-    {kf : AdelicGL 3 (𝓞 ℚ) ℚ} {q : HeightOneSpectrum (𝓞 ℚ)} (c : ℕ)
-    (hK1 : ∀ k ∈ congruenceK1 (𝓞 ℚ) ℚ q c, ∀ y : LocalGL3 q, Wl q (y * k) = Wl q y)
-    (hkq : componentAt3 (𝓞 ℚ) ℚ q kf = 1)
-    (x : GL (Fin 2) (q.adicCompletion ℚ)) (hx : x ∈ localLevelOne (𝓞 ℚ) ℚ q ⊤) (g : G2) :
-    finWgen Wl kf (g * placeEmbed ℚ q x) = finWgen Wl kf g := by
-  have hx' := (mem_localLevelOne_iff (𝓞 ℚ) ℚ q x).1 hx
-  have hfin : glFin (𝓞 ℚ) ℚ (placeEmbed ℚ q x) = localEmbed (𝓞 ℚ) ℚ q x := glFin_finEmbed ..
-  unfold finWgen
-  refine finprod_congr fun v => ?_
-  simp only [map_mul]
-  rw [componentAt3_iota v (placeEmbed ℚ q x), hfin]
-  by_cases hv : v = q
-  · subst hv
-    rw [finComponent_localEmbed_self, hkq, mul_one, mul_one]
-    exact hK1 _ (iotaGL_mem_congruenceK1 _ _ (fun i j => hx'.1.integral i j) (fun i j => hx'.2.integral i j)) _
-  · rw [finComponent_localEmbed_of_ne (𝓞 ℚ) ℚ q x hv, map_one, mul_one]
-
-theorem finWgen_mul_placeEmbed_of_localAt_eq_one (Wl : (v : HeightOneSpectrum (𝓞 ℚ)) → LocalGL3 v → ℂ)
-    {kf : AdelicGL 3 (𝓞 ℚ) ℚ} {q : HeightOneSpectrum (𝓞 ℚ)} (h1 : Wl q 1 = 1) (hkq : componentAt3 (𝓞 ℚ) ℚ q kf = 1)
-    (hfin : ∀ g : G2,
-      (Function.mulSupport fun v => Wl v (componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) * componentAt3 (𝓞 ℚ) ℚ v kf)).Finite)
-    (T : GL (Fin 2) (q.adicCompletion ℚ)) (g : G2) (hg : localAt ℚ q g = 1) :
-    finWgen Wl kf (g * placeEmbed ℚ q T) = finWgen Wl kf g * Wl q (iotaGL T) := by
-  classical
-  have hfinE : glFin (𝓞 ℚ) ℚ (placeEmbed ℚ q T) = localEmbed (𝓞 ℚ) ℚ q T := glFin_finEmbed ..
-  have hgq : finComponent (𝓞 ℚ) ℚ q (glFin (𝓞 ℚ) ℚ g) = 1 := hg
-  have hA : componentAt3 (𝓞 ℚ) ℚ q (iota (𝓞 ℚ) ℚ g) * componentAt3 (𝓞 ℚ) ℚ q kf = 1 := by
-    rw [componentAt3_iota, hgq, map_one, hkq, one_mul]
-  have hB : componentAt3 (𝓞 ℚ) ℚ q (iota (𝓞 ℚ) ℚ (g * placeEmbed ℚ q T)) * componentAt3 (𝓞 ℚ) ℚ q kf = iotaGL T := by
-    rw [map_mul, map_mul, componentAt3_iota q g, hgq, map_one, one_mul, componentAt3_iota, hfinE,
-      finComponent_localEmbed_self, hkq, mul_one]
-  have hpt : ∀ v, Wl v (componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ (g * placeEmbed ℚ q T)) * componentAt3 (𝓞 ℚ) ℚ v kf) =
-      Wl v (componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) * componentAt3 (𝓞 ℚ) ℚ v kf) *
-        (if v = q then Wl q (iotaGL T) else 1) := by
-    intro v
-    by_cases hv : v = q
-    · subst hv
-      rw [if_pos rfl, hA, hB, h1, one_mul]
-    · rw [if_neg hv, mul_one]
-      simp only [map_mul]
-      rw [componentAt3_iota v (placeEmbed ℚ q T), hfinE, finComponent_localEmbed_of_ne (𝓞 ℚ) ℚ q T hv, map_one,
-        mul_one]
-  have hδ : (Function.mulSupport fun v : HeightOneSpectrum (𝓞 ℚ) =>
-      (if v = q then Wl q (iotaGL T) else (1 : ℂ))).Finite :=
-    (Set.finite_singleton q).subset fun v hv => by
-      by_contra h
-      exact hv (if_neg h)
-  unfold finWgen
-  simp_rw [hpt]
-  rw [finprod_mul_distrib (hfin g) hδ,
-    finprod_eq_single (fun v : HeightOneSpectrum (𝓞 ℚ) => if v = q then Wl q (iotaGL T) else (1 : ℂ))
-      q (fun v hv => if_neg hv), if_pos rfl]
 
 theorem finite_mulSupport_finWgen (Wl : (v : HeightOneSpectrum (𝓞 ℚ)) → LocalGL3 v → ℂ)
     {kf : AdelicGL 3 (𝓞 ℚ) ℚ} (S : Finset (HeightOneSpectrum (𝓞 ℚ)))
@@ -519,15 +272,6 @@ theorem det_upperUnipotent3 {A : Type*} [CommRing A] (x y z : A) :
   rw [Matrix.GeneralLinearGroup.val_det_apply, upperUnipotent3_coe, Units.val_one, Matrix.det_fin_three]
   simp
 
-theorem isGL3PsiWhittakerFn_twist_det (v : HeightOneSpectrum (𝓞 ℚ)) (ψv : AddChar (v.adicCompletion ℚ) ℂ)
-    (χv : (v.adicCompletion ℚ)ˣ →* ℂˣ) (W : LocalGL3 v → ℂ) (hW : IsGL3PsiWhittakerFn ψv W) :
-    IsGL3PsiWhittakerFn ψv (fun y : LocalGL3 v => ((χv (Matrix.GeneralLinearGroup.det y) : ℂˣ) : ℂ) * W y) := by
-  intro x y z g
-  show ((χv (Matrix.GeneralLinearGroup.det (upperUnipotent3 x y z * g)) : ℂˣ) : ℂ) * W (upperUnipotent3 x y z * g) =
-    ψv (x + y) * (((χv (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) * W g)
-  rw [map_mul, det_upperUnipotent3, one_mul, hW]
-  ring
-
 theorem mem_congruenceK1_zero_of_mem (v : HeightOneSpectrum (𝓞 ℚ)) {k : LocalGL3 v}
     (hk : k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v) : k ∈ congruenceK1 (𝓞 ℚ) ℚ v 0 := by
   refine ⟨hk, ?_, ?_, ?_⟩
@@ -557,11 +301,6 @@ theorem Wtw_of_ne {p q : HeightOneSpectrum (𝓞 ℚ)} (χA : (AdeleRing (𝓞 �
       ((NumberField.TateGlobal.localChar χA q (Matrix.GeneralLinearGroup.det y) : ℂˣ) : ℂ) * WF q y := by
   funext y
   simp [Wtw, h]
-
-theorem localAt_finFactor' (p : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
-    localAt ℚ p (RSCarrier.finFactor g : G2) = localAt ℚ p g := by
-  show finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ (RSCarrier.finFactor g : G2)) = finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ g)
-  rw [glFin_finFactor]
 
 end WtwSec
 

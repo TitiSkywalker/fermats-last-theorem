@@ -190,9 +190,6 @@ theorem coprime_jWidth {K : Type*} [Field K] [DecidableEq K] {j₁ j₂ : K} (h 
   · exact h (h10.trans h20.symm)
   · exact h (h11.trans h21.symm)
 
-theorem one_le_jWidth {K : Type*} [Field K] [DecidableEq K] (j : K) : 1 ≤ jWidth j := by
-  unfold jWidth; split_ifs <;> omega
-
 end OrbitClass
 
 namespace OrbitClass

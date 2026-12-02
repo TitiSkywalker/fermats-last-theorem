@@ -44,9 +44,6 @@ theorem conjElem_mul (γ δ : SL(2, ℤ)) : conjElem q (γ * δ) = conjElem q γ
 theorem conjElem_one : conjElem q 1 = 1 := by
   simp only [conjElem_eq, map_one]; group
 
-theorem conjElem_inv (γ : SL(2, ℤ)) : conjElem q γ⁻¹ = (conjElem q γ)⁻¹ := by
-  simp only [conjElem_eq, map_inv]; group
-
 theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
   ext
   simp
@@ -287,10 +284,6 @@ theorem sl_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f g : Modul
     sl hqM' γ hγ (f + g) = sl hqM' γ hγ f + sl hqM' γ hγ g := by
   ext τ
   simp only [coe_sl, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply, ModularForm.add_apply]
-
-theorem sl_smul {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) (f : ModularForm (Γ q M') k) :
-    ⇑(sl hqM' γ hγ (c • f)) = c • ⇑(sl hqM' γ hγ f) := by
-  simp only [coe_sl, ModularForm.IsGLPos.coe_smul, ModularForm.smul_slash, σ_conjElem_apply]
 
 theorem sl_neg {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ q M') k) :
     ⇑(sl hqM' γ hγ (-f)) = -⇑(sl hqM' γ hγ f) := by
@@ -870,8 +863,6 @@ def ΦHom : fieldBar q M' →+* fieldBar q M' where
   map_add' X Y := Subtype.ext (Φfun_eq hqM' ζ ι₀ hι₀ γ hγ (by
     simp only [AddMemClass.coe_add, map_add]
     exact (isImgC_Φfun hqM' ζ ι₀ hι₀ γ hγ X).add (isImgC_Φfun hqM' ζ ι₀ hι₀ γ hγ Y)))
-
-theorem ΦHom_apply (X : fieldBar q M') : ΦHom hqM' ζ ι₀ hι₀ γ hγ X = Φfun hqM' ζ ι₀ hι₀ γ hγ X := rfl
 
 theorem isImgC_ΦHom (X : fieldBar q M') :
     IsImgC hqM' γ hγ (ιB ι₀ (X : LaurentSeries Qb)) (ιB ι₀ (ΦHom hqM' ζ ι₀ hι₀ γ hγ X)) :=

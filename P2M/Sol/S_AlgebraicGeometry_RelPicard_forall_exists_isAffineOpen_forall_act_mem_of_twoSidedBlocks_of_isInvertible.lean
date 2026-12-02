@@ -134,12 +134,6 @@ p2m_export "CategoryTheory.Functor.RepresentableBy" "toOverTotalIso"
 lemma uliftYonedaEquiv_toOverTotalIso_hom :
     uliftYonedaEquiv.{max w v} e.toOverTotalIso.hom = e.toOverTotalFun (𝟙 Y) := rfl
 
-lemma uliftYoneda_map_comp_toOverTotalIso_hom {T : C} (k : T ⟶ Y) :
-    uliftYonedaEquiv.{max w v} (uliftYoneda.{max w v}.map k ≫ e.toOverTotalIso.hom) = e.toOverTotalFun k := by
-  have h := uliftYonedaEquiv_naturality e.toOverTotalIso.hom k.op
-  rw [Quiver.Hom.unop_op] at h
-  rw [← h, uliftYonedaEquiv_toOverTotalIso_hom, ← toOverTotalFun_comp, comp_id]
-
 lemma toOverTotalFun_id : e.toOverTotalFun (𝟙 Y) = ⟨p, e.homEquiv (𝟙 (Over.mk p))⟩ := by
   refine OverTotal.ext' (by simp) ?_
   change G.map _ (e.homEquiv _) = e.homEquiv _
@@ -348,13 +342,6 @@ theorem graphOver_section_comp_Ψ_hom (σ : SchemeHomOver (𝟙 (Spec (CommRingC
   rw [graphOver_comp_Ψ_hom]
   simp only [Category.assoc]
 
-theorem rigSection_comp_Ψ_hom (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) :
-    rigSection (baseChange R c R') t' (sectionBaseChange R' ε) ≫ (Ψ c R' t' ht').hom = rigSection c (specMap R Ω) ε := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, Ψ_hom_fst, ← Category.assoc, BaseChange.rigSection_fst', Category.assoc,
-      sectionBaseChange_coe_fst, ← Category.assoc, ht', BaseChange.rigSection_fst']
-  · rw [Category.assoc, Ψ_hom_snd, BaseChange.rigSection_snd', BaseChange.rigSection_snd']
-
 end AlgebraicGeometry.RelPicard.G2
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory.Functor P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory.Functor.RepresentableBy"
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory.Functor P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory.Functor.RepresentableBy"
@@ -459,39 +446,11 @@ p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_fo
 section T
 open AlgebraicGeometry.RelPicard.G2
 
-p2m_open_scoped "AlgebraicGeometry AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.IdealSheafData" in
-theorem AlgebraicGeometry.Scheme.IdealSheafData.comap_pow_of_isIso {X Y : Scheme.{u}} (φ : Y ⟶ X) [IsIso φ] (I : X.IdealSheafData) (n : ℕ) :
-    (I ^ n).comap φ = I.comap φ ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero]; exact Scheme.IdealSheafData.comap_top φ
-  | succ n ih => rw [pow_succ, pow_succ, Scheme.IdealSheafData.comap_mul_of_isIso, ih]
-
 variable {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsSeparated c]
   (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
   (R' : Type u) [CommRing R'] [Algebra R R']
   {Ω : Type u} [Field Ω] [Algebra R Ω]
   (t' : Spec (CommRingCat.of Ω) ⟶ Spec (CommRingCat.of R')) (ht' : t' ≫ specMap R R' = specMap R Ω)
-
-omit [IsSeparated c] in
-
-theorem rigSection_eq_sectionFibrePoint :
-    rigSection c (specMap R Ω) ε = (sectionFibrePoint ε (specMap R Ω)).1 := rfl
-
-theorem sectionIdeal_comap_Ψ_inv :
-    (sectionIdeal (baseChange R c R') (sectionBaseChange R' ε) t').comap (Ψ c R' t' ht').inv =
-      (sectionFibrePoint ε (specMap R Ω)).1.ker := by
-  haveI : IsSeparated (baseChange R c R') := inferInstance
-  have hrig : rigSection (baseChange R c R') t' (sectionBaseChange R' ε) =
-      graphOver (baseChange R c R') (t' ≫ (sectionBaseChange R' ε).1)
-        (by rw [Category.assoc, (sectionBaseChange R' ε).2, Category.comp_id]) := rfl
-  show (rigSection (baseChange R c R') t' (sectionBaseChange R' ε)).ker.comap (Ψ c R' t' ht').inv = _
-  rw [hrig, Scheme.Hom.ker_comap_inv_of_iso, ← hrig, rigSection_comp_Ψ_hom]
-  rfl
-
-theorem sectionIdeal_pow_comap_Ψ_inv (r : ℕ) :
-    ((sectionIdeal (baseChange R c R') (sectionBaseChange R' ε) t') ^ r).comap (Ψ c R' t' ht').inv =
-      ((sectionFibrePoint ε (specMap R Ω)).1.ker) ^ r := by
-  rw [Scheme.IdealSheafData.comap_pow_of_isIso, sectionIdeal_comap_Ψ_inv]
 
 end T
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory.Functor P2MW.S_AlgebraicGeometry_RelPicard_forall_exists_isAffineOpen_forall_act_mem_of_twoSidedBlocks_of_isInvertible.CategoryTheory.Functor.RepresentableBy"
@@ -520,38 +479,6 @@ def v (σ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) (baseChange R c R'))
 @[scoped simp] theorem v_fst (σ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) (baseChange R c R')) :
     (v c R' t' ht' σ).1 ≫ pullback.fst c (specMap R Ω) = t' ≫ σ.1 ≫ pullback.fst c (specMap R R') :=
   pullback.lift_fst _ _ _
-
-theorem v_eq_graphOver_comp_Ψ (σ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) (baseChange R c R')) :
-    (v c R' t' ht' σ).1 = graphOver (baseChange R c R') (t' ≫ σ.1) (by rw [Category.assoc, σ.2, Category.comp_id]) ≫
-      (Ψ c R' t' ht').hom :=
-  (graphOver_section_comp_Ψ_hom c R' t' ht' σ).symm
-
-theorem nonempty_pullback_Ψ_inv_twist_iso [IsSeparated c]
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (r : ℕ) {n : ℕ}
-    (σs : Fin n → SchemeHomOver (𝟙 (Spec (CommRingCat.of R'))) (baseChange R c R'))
-    (E : RelEffCartierDiv (baseChange R c R') n (𝟙 (Spec (CommRingCat.of R'))))
-    (hE : E.I = prodKerGraph (baseChange R c R') (fun j => (σs j).1) (fun j => (σs j).2))
-    (hT : ((sectionIdeal (baseChange R c R') (sectionBaseChange R' ε) t') ^ r).IsInvertible)
-    (hD : (E.pullbackAlong t' (Category.comp_id t')).I.IsInvertible) :
-    Nonempty ((Scheme.Modules.pullback (Ψ c R' t' ht').inv).obj
-        (sectionTwist (baseChange R c R') (sectionBaseChange R' ε) t' r ⊗ (E.pullbackAlong t' (Category.comp_id t')).idealModule) ≅
-      ((((sectionFibrePoint ε (specMap R Ω)).1.ker) ^ r).invModule ⊗ (∏ j, (v c R' t' ht' (σs j)).1.ker).module)) := by
-
-  have hcT := sectionIdeal_pow_comap_Ψ_inv c ε R' t' ht' r
-  have hcD : ((E.pullbackAlong t' (Category.comp_id t')).I).comap (Ψ c R' t' ht').inv =
-      ∏ j, (v c R' t' ht' (σs j)).1.ker := by
-    rw [pullbackAlong_I_comap_Ψ_inv c R' t' ht' σs E hE
-      (prodKerGraph_comap_mapOnProdOver (f := baseChange R c R') (fun j => (σs j).1) (fun j => (σs j).2) t'
-        (Category.comp_id t')), prodKerGraph_eq_prod]
-    rfl
-
-  have hT' := hT.comap_of_isOpenImmersion (Ψ c R' t' ht').inv
-  have hD' := hD.comap_of_isOpenImmersion (Ψ c R' t' ht').inv
-  obtain ⟨eT⟩ := Scheme.IdealSheafData.IsInvertible.nonempty_pullback_invModule_iso (Ψ c R' t' ht').inv hT hT'
-  haveI := Scheme.IdealSheafData.IsInvertible.isIso_pullbackModuleComparison (Ψ c R' t' ht').inv hD hD'
-  let eD := asIso (((E.pullbackAlong t' (Category.comp_id t')).I).pullbackModuleComparison (Ψ c R' t' ht').inv)
-  refine ⟨Scheme.Modules.pullbackTensorObjIso (Ψ c R' t' ht').inv _ _ ≪≫ (eT ⊗ᵢ eD) ≪≫
-    (eqToIso (by rw [hcT]) ⊗ᵢ eqToIso (by rw [hcD]))⟩
 
 theorem exists_algHom_v_fst_eq {Bi : Type u} [CommRing Bi] [Algebra R Bi]
     (z : Spec (CommRingCat.of Bi) ⟶ C) (hz : z ≫ c = Spec.map (CommRingCat.ofHom (algebraMap R Bi)))
@@ -622,9 +549,6 @@ theorem fibreIso_hom_fst :
   subst hx
   simp [fibreIso, pullback.congrHom_hom]
 
-theorem fibreIso_inv_fibreAt : (fibreIso c'' t₀ y x hx).inv ≫ fibreAt c'' t₀ y = pullback.snd c'' x := by
-  rw [← fibreIso_hom_snd c'' t₀ y x hx, Iso.inv_hom_id_assoc]
-
 theorem fibreIso_hom_baseChangeSnd :
     (fibreIso c'' t₀ y x hx).hom ≫ baseChangeSnd c'' (⟨y, hx⟩ : SchemeHomOver x t₀)
       = pullback.fst (pullback.snd c'' t₀) y := by
@@ -643,11 +567,6 @@ def fibreModuleIso (M : (pullback c'' t₀).Modules) :
   (Scheme.Modules.pullbackCongr (fibreIso_hom_baseChangeSnd c'' t₀ y x hx).symm).app M ≪≫
     ((Scheme.Modules.pullbackComp (fibreIso c'' t₀ y x hx).hom
       (baseChangeSnd c'' (⟨y, hx⟩ : SchemeHomOver x t₀))).app M).symm
-
-def fibreUnitIso :
-    (𝟙_ (pullback (pullback.snd c'' t₀) y).Modules) ≅
-      (Scheme.Modules.pullback (fibreIso c'' t₀ y x hx).hom).obj (𝟙_ (pullback c'' x).Modules) :=
-  (Scheme.Modules.pullbackTensorUnitObjIso (fibreIso c'' t₀ y x hx).hom).symm
 
 def fibreModuleTensorIso (M N : (pullback c'' t₀).Modules) :
     fibreModule c'' t₀ y (M ⊗ N) ≅ (Scheme.Modules.pullback (fibreIso c'' t₀ y x hx).hom).obj

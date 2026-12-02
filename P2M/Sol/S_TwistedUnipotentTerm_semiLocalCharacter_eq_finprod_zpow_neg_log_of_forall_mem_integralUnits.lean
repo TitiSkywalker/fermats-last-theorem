@@ -19,14 +19,6 @@ noncomputable abbrev E : (L ⊗[K] v.adicCompletion K) ≃ₐ[L] (Π w : v.Exten
 noncomputable def Ψ : (L ⊗[K] v.adicCompletion K)ˣ ≃* (Π w : v.Extension (𝓞 L), (w.1.adicCompletion L)ˣ) :=
   (Units.mapEquiv (E K L v).toRingEquiv.toMulEquiv).trans MulEquiv.piUnits
 
-theorem coe_Ψ_apply (ζ : (L ⊗[K] v.adicCompletion K)ˣ) (w : v.Extension (𝓞 L)) :
-    ((Ψ K L v ζ w : (w.1.adicCompletion L)ˣ) : w.1.adicCompletion L) =
-      E K L v (ζ : L ⊗[K] v.adicCompletion K) w := rfl
-
-theorem coe_Ψ_symm_apply (η : Π w : v.Extension (𝓞 L), (w.1.adicCompletion L)ˣ) :
-    (((Ψ K L v).symm η : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) =
-      (E K L v).symm (fun w => (η w : w.1.adicCompletion L)) := rfl
-
 theorem semiLocalUnitComponent_eq (w : v.Extension (𝓞 L)) (ζ : (L ⊗[K] v.adicCompletion K)ˣ) :
     TwistedUnipotentTerm.semiLocalUnitComponent K L v w ζ = Ψ K L v ζ w :=
   Units.ext rfl

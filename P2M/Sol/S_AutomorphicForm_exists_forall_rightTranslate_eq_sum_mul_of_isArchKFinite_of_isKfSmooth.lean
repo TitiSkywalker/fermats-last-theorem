@@ -115,14 +115,6 @@ theorem list_prod_ofFn_eq_single {M : Type*} [Monoid M] :
       rw [h 0 (Fin.succ_ne_zero j₀).symm, one_mul]
       exact ih (fun i => f i.succ) j₀ (fun i hi => h _ (fun he => hi (Fin.succ_injective _ he)))
 
-theorem list_prod_ofFn_eq_one {M : Type*} [Monoid M] {n : ℕ} (f : Fin n → M) (h : ∀ i, f i = 1) :
-    (List.ofFn f).prod = 1 := by
-  apply List.prod_eq_one
-  intro x hx
-  rw [List.mem_ofFn] at hx
-  obtain ⟨i, rfl⟩ := hx
-  exact h i
-
 end KCLProof
 
 namespace KCLProof
@@ -256,11 +248,6 @@ theorem isK_mul {k k' : AdelicGL2 (𝓞 F) F} (hk : IsK F k) (hk' : IsK F k') : 
   · rw [map_mul]; exact (finiteIntegralGL2 (𝓞 F) F).mul_mem hk.1 hk'.1
   · rw [map_mul, map_mul]; exact (hk.2 w).mul (hk'.2 w)
 
-theorem isK_inv {k : AdelicGL2 (𝓞 F) F} (hk : IsK F k) : IsK F k⁻¹ := by
-  refine ⟨?_, fun w => ?_⟩
-  · rw [map_inv]; exact (finiteIntegralGL2 (𝓞 F) F).inv_mem hk.1
-  · rw [map_inv, map_inv]; exact (hk.2 w).inv
-
 theorem isK_of_mem_iSup {x : AdelicGL2 (𝓞 F) F} (hx : x ∈ ⨆ j, Ksub F j) : IsK F x := by
   refine Subgroup.iSup_induction (Ksub F) (C := fun x => IsK F x) hx (fun i x hx => isK_of_mem_Ksub F hx) ?_ ?_
   · refine ⟨?_, fun w => ?_⟩
@@ -338,8 +325,6 @@ theorem isArchKFiniteAt_smul {w : InfinitePlace F} {φ : AdelicGL2 (𝓞 F) F �
   rw [this]
   exact Submodule.smul_mem _ c (hs k hk)
 
-theorem isArchKFinite_zero' : IsArchKFinite F (0 : AdelicGL2 (𝓞 F) F → ℂ) := isArchKFinite_zero F
-
 theorem isKfSmooth_translate {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsKfSmooth F φ)
     {k₀ : AdelicGL2 (𝓞 F) F} (_hk₀ : IsK F k₀) : IsKfSmooth F (fun x => φ (x * k₀)) := by
 
@@ -396,9 +381,6 @@ theorem isKfSmooth_smul {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsKfSmooth F 
 def Tset (φ : AdelicGL2 (𝓞 F) F → ℂ) : Set (AdelicGL2 (𝓞 F) F → ℂ) :=
   {ψ | ∃ k, IsK F k ∧ ψ = fun x => φ (x * k)}
 
-theorem translate_mem_Tset (φ : AdelicGL2 (𝓞 F) F → ℂ) {k : AdelicGL2 (𝓞 F) F} (hk : IsK F k) :
-    (fun x => φ (x * k)) ∈ Tset F φ := ⟨k, hk, rfl⟩
-
 theorem isArchKFinite_and_isKfSmooth_of_mem_span {φ : AdelicGL2 (𝓞 F) F → ℂ}
     (hφK : IsArchKFinite F φ) (hφf : IsKfSmooth F φ) {f : AdelicGL2 (𝓞 F) F → ℂ}
     (hf : f ∈ Submodule.span ℂ (Tset F φ)) : IsArchKFinite F f ∧ IsKfSmooth F f := by
@@ -409,16 +391,6 @@ theorem isArchKFinite_and_isKfSmooth_of_mem_span {φ : AdelicGL2 (𝓞 F) F → 
   | zero => exact ⟨isArchKFinite_zero F, isKfSmooth_zero F⟩
   | add x y _ _ hx hy => exact ⟨fun w => isArchKFiniteAt_add F (hx.1 w) (hy.1 w), isKfSmooth_add F hx.2 hy.2⟩
   | smul c x _ hx => exact ⟨fun w => isArchKFiniteAt_smul F (hx.1 w) c, isKfSmooth_smul F hx.2 c⟩
-
-theorem continuous_of_mem_span {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφc : Continuous φ)
-    {f : AdelicGL2 (𝓞 F) F → ℂ} (hf : f ∈ Submodule.span ℂ (Tset F φ)) : Continuous f := by
-  induction hf using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨k, _, rfl⟩ := hx
-    exact hφc.comp (continuous_mul_const k)
-  | zero => exact continuous_const
-  | add x y _ _ hx hy => exact hx.add hy
-  | smul c x _ hx => exact hx.const_smul c
 
 theorem rightTranslatesSpanFinite_Kf {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφf : IsKfSmooth F φ) :
     ∃ s : Finset (AdelicGL2 (𝓞 F) F → ℂ), ∀ k ∈ Kf F,

@@ -259,8 +259,6 @@ theorem ζ₁_not_mem_closure_ζ₂ : ζ₁ p 𝔛 k₀ k i ∉ closure {ζ₂ p
 def U : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k₀)))).Opens :=
   ⟨(closure {ζ₁ p 𝔛 k₀ k i})ᶜ, isClosed_closure.isOpen_compl⟩
 
-theorem mem_U_iff (x : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k₀))))) : x ∈ U p 𝔛 k₀ k i ↔ x ∉ closure {ζ₁ p 𝔛 k₀ k i} := Iff.rfl
-
 theorem ζ₂_mem_U : ζ₂ p 𝔛 k₀ k i ∈ U p 𝔛 k₀ k i := ζ₂_not_mem_closure_ζ₁ p 𝔛 k₀ k i
 
 theorem U_subset_closure_ζ₂ : ((U p 𝔛 k₀ k i : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k₀)))).Opens) : Set ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k₀))))) ⊆ closure {ζ₂ p 𝔛 k₀ k i} := by
@@ -909,8 +907,6 @@ variable (p : ℕ) [Fact p.Prime] (𝔛 : DRModelPackage p) (k₀ : Type) [Field
 
 def U : (pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k₀)))).Opens :=
   ⟨(closure {ζ₂ p 𝔛 k₀ k i})ᶜ, isClosed_closure.isOpen_compl⟩
-
-theorem mem_U_iff (x : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ k₀))))) : x ∈ U p 𝔛 k₀ k i ↔ x ∉ closure {ζ₂ p 𝔛 k₀ k i} := Iff.rfl
 
 theorem ζ₁_mem_U : ζ₁ p 𝔛 k₀ k i ∈ U p 𝔛 k₀ k i := ζ₁_not_mem_closure_ζ₂ p 𝔛 k₀ k i
 

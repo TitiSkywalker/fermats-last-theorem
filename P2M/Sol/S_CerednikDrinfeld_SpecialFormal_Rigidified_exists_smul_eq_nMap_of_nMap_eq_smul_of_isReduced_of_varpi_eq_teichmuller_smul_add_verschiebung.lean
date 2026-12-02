@@ -90,17 +90,6 @@ theorem exists_eq_teichmuller_smul_add_verschiebung {γ : Fin 2 → D.M} (hγ : 
     rw [hdec, hzero, add_zero]
     rfl
 
-theorem teichmuller_coeff_unique {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ)
-    (c c' : Fin 2 → B) (y y' : D.M)
-    (h : (∑ i : Fin 2, WittVector.teichmuller p (c i) • γ i) + D.verschiebung y =
-      (∑ i : Fin 2, WittVector.teichmuller p (c' i) • γ i) + D.verschiebung y') :
-    c = c' ∧ y = y' := by
-  obtain ⟨cy, -, huniq⟩ := hγ.2 ((∑ i : Fin 2, WittVector.teichmuller p (c i) • γ i) + D.verschiebung y)
-  have h1 : (c, y) = cy := huniq (c, y) rfl
-  have h2 : (c', y') = cy := huniq (c', y') h
-  have := h1.trans h2.symm
-  exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
-
 theorem fin_two_add_one_add_one (l : Fin 2) : l + 1 + 1 = l := by
   fin_cases l <;> rfl
 
@@ -158,34 +147,10 @@ theorem nMk_mem_nPiece (l : Fin 2) {m m' : D.M} (hm : m ∈ D.piece l) (hm' : m'
     D.nMk (m, m') ∈ D.nPiece l :=
   (mem_nPiece_iff D l _).2 ⟨m, m', hm, hm', rfl⟩
 
-theorem smul_mem_nPiece (l : Fin 2) (w : WittVector p B) {z : D.NMod} (hz : z ∈ D.nPiece l) :
-    w • z ∈ D.nPiece l := by
-  obtain ⟨m, m', hm, hm', rfl⟩ := (mem_nPiece_iff D l z).1 hz
-  rw [smul_nMk]
-  exact nMk_mem_nPiece D l (Submodule.smul_mem _ _ hm) (Submodule.smul_mem _ _ hm')
-
 theorem lambda_mem_piece (l : Fin 2) {z : D.NMod} (hz : z ∈ D.nPiece l) : D.lambda z ∈ D.piece (l + 1) := by
   obtain ⟨m, m', hm, hm', rfl⟩ := (mem_nPiece_iff D l z).1 hz
   rw [lambda_nMk]
   exact Submodule.add_mem _ (D.varpi_mem l m hm) (D.verschiebung_mem l m' hm')
-
-theorem teichmuller_smul_eq_sum (γ : Fin 2 → D.M) (i : Fin 2) (c : B) :
-    WittVector.teichmuller p c • γ i =
-      ∑ r : Fin 2, WittVector.teichmuller p ((if r = i then c else 0 : B)) • γ r := by
-  fin_cases i <;> simp [Fin.sum_univ_two, WittVector.teichmuller_zero]
-
-theorem digit_unique {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ) (i : Fin 2) (c c' : B) (y y' : D.M)
-    (h : WittVector.teichmuller p c • γ i + D.verschiebung y =
-      WittVector.teichmuller p c' • γ i + D.verschiebung y') : c = c' ∧ y = y' := by
-  rw [teichmuller_smul_eq_sum D γ i c, teichmuller_smul_eq_sum D γ i c'] at h
-  obtain ⟨hcc, hyy⟩ := teichmuller_coeff_unique D hγ _ _ y y' h
-  have := congrFun hcc i
-  simp only [] at this
-  exact ⟨by simpa using this, hyy⟩
-
-theorem nsmul_eq_verschiebung_verschiebung (n : D.M) (hn : D.varpi n = D.verschiebung n) :
-    p • n = D.verschiebung (D.verschiebung n) := by
-  rw [← D.varpi_varpi, hn, D.varpi_verschiebung, hn]
 
 theorem nVarpi_nMk (m m' : D.M) : D.nVarpi (D.nMk (m, m')) = D.nMk (D.varpi m, D.varpi m') := rfl
 
@@ -268,19 +233,6 @@ theorem crit_of_basis (γ : Fin 2 → (X.toGradedCartierModuleData jR hc).M)
 
 variable [CharP R p]
 
-theorem nMk_mem_etaPiece (L : (X.toGradedCartierModuleData jR hc).M →+ (X.toGradedCartierModuleData jR hc).NMod)
-    (hL : (X.toGradedCartierModuleData jR hc).IsCanonicalLMap L) (i : Fin 2)
-    (hi : ∀ m ∈ X.gradedPiece jR (i : ℕ), ∃ g : CartierModule p X.F, verschiebungInt g = endAct X.varpiEnd m)
-    (n : CartierModule p X.F) (hn : n ∈ X.gradedPiece jR (i : ℕ))
-    (hinv : endAct X.varpiEnd n = verschiebungInt n) :
-    (X.toGradedCartierModuleData jR hc).nMk (n, 0) ∈
-      (X.toGradedCartierModuleData jR hc).etaPiece L hL.isCartierLMap.map_verschiebung i := by
-  have hLe : L n = (X.toGradedCartierModuleData jR hc).nMk (n, 0) :=
-    CerednikDrinfeld.FormalODModule.isCanonicalLMap_apply_eq_nMk_of_charP p jR X hc L hL (i : ℕ) hi n n hn hinv.symm
-  refine AddSubgroup.mem_inf.2 ⟨?_, ?_⟩
-  · rw [mem_eta_iff, phi_nMk, hLe, ← map_add, Prod.mk_add_mk, add_zero, zero_add]
-  · exact AddSubgroup.mem_map.2 ⟨(n, 0), AddSubgroup.mem_prod.2 ⟨hn, zero_mem _⟩, rfl⟩
-
 end Law
 
 theorem hasHeight_map_field {p : ℕ} [Fact p.Prime] {B : Type} [CommRing B] (X : FormalODModule p B)
@@ -305,12 +257,6 @@ theorem isBaseChangeAlong'_of_eq {p : ℕ} [Fact p.Prime] {B S : Type} [CommRing
       (CartierModule.baseChangeEq g hF) := by
   subst hX; subst hj
   exact CerednikDrinfeld.FormalODModule.isBaseChangeAlong_toGradedCartierModuleData_baseChange p j g X γ hγ hc hc'
-
-theorem isHausdorff_of_eq_zero {p : ℕ} {S : Type} [CommRing S] (hS : ((p : ℕ) : S) = 0) :
-    IsHausdorff (Ideal.span {((p : ℕ) : S)}) S := by
-  refine ⟨fun x hx => ?_⟩
-  have := hx 1
-  rwa [pow_one, hS, Ideal.span_singleton_eq_bot.mpr rfl, Submodule.bot_smul, SModEq.bot] at this
 
 end SdncAsm
 

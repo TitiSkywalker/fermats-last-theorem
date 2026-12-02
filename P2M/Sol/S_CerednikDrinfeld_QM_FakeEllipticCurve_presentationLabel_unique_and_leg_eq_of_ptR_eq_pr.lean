@@ -38,15 +38,6 @@ theorem schemeHomOverComp_pushPt (E : FakeEllipticCurve Λ N S) (x : ↥Λ) {T T
   apply Subtype.ext
   simp only [mapPt_coe, GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]
 
-theorem nsmulPt_natural (E : FakeEllipticCurve Λ N S) {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t' : T' ⟶ Spec (CommRingCat.of S)) (τ : T' ⟶ T) (hτ : τ ≫ t = t') (m : ℕ) (P : SchemeHomOver t E.f) :
-    schemeHomOverComp τ hτ (nsmulPt E.L t m P) = nsmulPt E.L t' m (schemeHomOverComp τ hτ P) := by
-  induction m with
-  | zero => exact E.L.one_natural t t' τ hτ
-  | succ m ih =>
-    show schemeHomOverComp τ hτ (E.L.mul t (nsmulPt E.L t m P) P) = E.L.mul t' (nsmulPt E.L t' m (schemeHomOverComp τ hτ P)) _
-    rw [E.L.mul_natural, ih]
-
 theorem pushPt_act_one (E : FakeEllipticCurve Λ N S) (x : ↥Λ) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
     pushPt (E.act x) (E.act_over x) (E.L.one t) = E.L.one t := by
   letI := E.L.pointGroup t

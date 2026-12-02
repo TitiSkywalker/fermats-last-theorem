@@ -33,12 +33,6 @@ theorem valuation_le {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) (j : ℕ) :
 theorem coeff_mem {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) (j : ℕ) : t.coeff j ∈ A :=
   (A.valuation_le_one_iff _).mp (ht.valuation_le j)
 
-theorem ne_zero {d : ℕ} {t : L[X]} (ht : IsGoodAt A d t) : t ≠ 0 := by
-  intro h
-  have := ht.1
-  rw [h, coeff_zero, map_zero] at this
-  exact zero_ne_one this
-
 theorem mul {d d' : ℕ} {t s : L[X]} (ht : IsGoodAt A d t) (hs : IsGoodAt A d' s) :
     IsGoodAt A (d + d') (t * s) := by
   classical
@@ -197,19 +191,11 @@ def Sg (g : F) : Subalgebra A F where
   zero_mem' := ⟨fun _ => zero_mem _, InT.zero L _⟩
   algebraMap_mem' := fun a => ⟨fun i => algebraMap_mem (R i) a.2, InT.const L _ _⟩
 
-theorem mem_Sg_iff {g u : F} : u ∈ Sg R g ↔ (∀ i, u ∈ (R i).integers) ∧ InT L g u := Iff.rfl
-
 theorem aeval_mem_Sg {g : F} (hg : ∀ i, g ∈ (R i).integers) {p : L[X]} (hp : ∀ j, p.coeff j ∈ A) :
     aeval g p ∈ Sg R g :=
   ⟨fun i => aeval_mem_valuationSubring (hg i) fun j => algebraMap_mem (R i) (hp j), InT.aeval _ _⟩
 
 theorem self_mem_Sg {g : F} (hg : ∀ i, g ∈ (R i).integers) : g ∈ Sg R g := ⟨hg, InT.self L g⟩
-
-omit [∀ i, Algebra (ResidueField A) (Fb i)] in
-
-theorem smul_mem_Sg_like (M : Subalgebra A F) {u : F} (hu : u ∈ M) {c : L} (hc : c ∈ A) : c • u ∈ M := by
-  rw [Algebra.smul_def]
-  exact mul_mem (M.algebraMap_mem ⟨c, hc⟩) hu
 
 def Pg (g : F) (hg : ∀ i, g ∈ (R i).integers) : Subalgebra A F where
   carrier := {x | ∃ t : L[X], IsGoodAt A 0 t ∧ x * aeval g t ∈ Sg R g}

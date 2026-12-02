@@ -12,18 +12,6 @@ namespace EvalAtAux
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  have h1 : v.adicValuation f ≤ 1 := by
-    rw [show f = ((⟨f, hf⟩ : v.toValuationSubring) : F) from rfl, v.adicValuation_coe]
-    exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  · have hne := v.adicValuation_ne_zero hf0
-    have : WithZero.log (v.adicValuation f) ≤ WithZero.log 1 := (WithZero.log_le_log hne one_ne_zero).mpr h1
-    rw [WithZero.log_one] at this
-    show 0 ≤ -(WithZero.log (v.adicValuation f))
-    omega
-
 theorem ord_pos_of_mem_of_not_isUnit {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0)
     (hu : ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring)) : 0 < v.ord f := by
   have hmem : (⟨f, hf⟩ : v.toValuationSubring) ∈ v.heightOneSpectrum.asIdeal := by

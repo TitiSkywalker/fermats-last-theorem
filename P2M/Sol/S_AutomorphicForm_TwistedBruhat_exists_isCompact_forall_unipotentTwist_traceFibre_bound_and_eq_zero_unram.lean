@@ -139,67 +139,6 @@ attribute [local instance] NumberField.AdelicHaar.adeleBorel NumberField.AdelicH
 
 attribute [local instance] NumberField.AdelicHaar.isAddHaarMeasure_adelicAddHaar
 
-theorem genuineTensorEquiv_tmul (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (w : AdeleRing (𝓞 K) K) (l : L) :
-    M4aHerbrand.Bridge.genuineTensorEquiv K L (w ⊗ₜ[K] l) =
-      M4aHerbrand.Bridge.genuineβ K L w * algebraMap L (AdeleRing (𝓞 L) L) l := by
-  have h : (w ⊗ₜ[K] l : AdeleRing (𝓞 K) K ⊗[K] L) = (w ⊗ₜ[K] (1 : L)) * ((1 : AdeleRing (𝓞 K) K) ⊗ₜ[K] l) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  rw [h, map_mul, M4aHerbrand.Bridge.genuineTensorEquiv_tmul_one, M4aHerbrand.Bridge.genuineTensorEquiv_one_tmul]
-
-theorem exists_eq_smul_of_isAddHaarMeasure {G : Type*} [AddGroup G] [TopologicalSpace G]
-    [IsTopologicalAddGroup G] [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
-    (μ' μ : Measure G) [μ.IsAddHaarMeasure] [μ'.IsAddHaarMeasure] :
-    ∃ a : ℝ≥0∞, a ≠ 0 ∧ a ≠ ∞ ∧ μ' = a • μ :=
-  ⟨μ'.addHaarScalarFactor μ, by exact_mod_cast (Measure.addHaarScalarFactor_pos_of_isAddHaarMeasure μ' μ).ne',
-    ENNReal.coe_ne_top, by rw [← ENNReal.smul_def]; exact Measure.isAddLeftInvariant_eq_smul μ' μ⟩
-
-theorem isAddFundamentalDomain_pi {ι G α : Type*} [Fintype ι] [AddGroup G] [AddAction G α]
-    [MeasurableSpace α] {s : Set α} {μ : Measure α} [SigmaFinite μ] (hs : MeasurableSet s)
-    (h : IsAddFundamentalDomain G s μ) :
-    IsAddFundamentalDomain (ι → G) (Set.pi Set.univ fun _ : ι => s) (Measure.pi fun _ : ι => μ) where
-  nullMeasurableSet := (MeasurableSet.univ_pi fun _ => hs).nullMeasurableSet
-  ae_covers := by
-    have hi : ∀ i : ι, ∀ᵐ w ∂(Measure.pi fun _ : ι => μ), ∃ g : G, g +ᵥ w i ∈ s := fun i =>
-      (Measure.quasiMeasurePreserving_eval (fun _ : ι => μ) i).tendsto_ae.eventually h.ae_covers
-    filter_upwards [Filter.eventually_all.2 hi] with w hw
-    choose g hg using hw
-    exact ⟨g, Set.mem_univ_pi.mpr fun i => hg i⟩
-  aedisjoint := by
-    intro g g' hne
-    obtain ⟨i, hi⟩ := Function.ne_iff.mp hne
-    have hsub : (g +ᵥ Set.pi Set.univ fun _ : ι => s) ∩ (g' +ᵥ Set.pi Set.univ fun _ : ι => s) ⊆
-        Function.eval i ⁻¹' ((g i +ᵥ s) ∩ (g' i +ᵥ s)) := by
-      rintro w ⟨⟨x, hx, rfl⟩, ⟨y, hy, hxy⟩⟩
-      exact ⟨⟨x i, Set.mem_univ_pi.mp hx i, rfl⟩, ⟨y i, Set.mem_univ_pi.mp hy i, congrFun hxy i⟩⟩
-    exact measure_mono_null hsub
-      ((Measure.quasiMeasurePreserving_eval (fun _ : ι => μ) i).preimage_null (h.aedisjoint hi))
-
-theorem map_eq_of_isAddFundamentalDomain {Λ V : Type*} [AddGroup Λ] [Countable Λ] [AddCommGroup V]
-    [AddAction Λ V] [TopologicalSpace V] [IsTopologicalAddGroup V] [LocallyCompactSpace V]
-    [SecondCountableTopology V] [MeasurableSpace V] [BorelSpace V] [MeasurableConstVAdd Λ V]
-    (μ : Measure V) [μ.IsAddHaarMeasure] [VAddInvariantMeasure Λ V μ]
-    (T : V ≃ₜ+ V) (ε : Λ ≃ Λ) (hT : ∀ (l : Λ) (x : V), T (ε l +ᵥ x) = l +ᵥ T x)
-    {s : Set V} (hs : IsAddFundamentalDomain Λ s μ) (h0 : μ s ≠ 0) (htop : μ s ≠ ∞) :
-    Measure.map T μ = μ := by
-  haveI : (Measure.map T μ).IsAddHaarMeasure := T.toAddEquiv.isAddHaarMeasure_map μ T.continuous T.symm.continuous
-  haveI : (Measure.map T.symm μ).IsAddHaarMeasure :=
-    T.symm.toAddEquiv.isAddHaarMeasure_map μ T.symm.continuous T.continuous
-  obtain ⟨κ, -, -, hκ⟩ := exists_eq_smul_of_isAddHaarMeasure (Measure.map T μ) μ
-  obtain ⟨κ', -, -, hκ'⟩ := exists_eq_smul_of_isAddHaarMeasure (Measure.map T.symm μ) μ
-  have hqmp : Measure.QuasiMeasurePreserving T.toEquiv.symm μ μ := by
-    refine ⟨T.symm.continuous.measurable, ?_⟩
-    show Measure.map T.symm μ ≪ μ
-    rw [hκ']
-    exact Measure.smul_absolutelyContinuous
-  have himg : IsAddFundamentalDomain Λ (T '' s) μ := hs.image_of_equiv T.toEquiv hqmp ε fun l x => hT l x
-  have hme : MeasurableEmbedding (T : V → V) := T.toHomeomorph.measurableEmbedding
-  have h1 : μ (T '' s) = μ s := (hs.measure_eq himg).symm
-  have h2 : Measure.map T μ (T '' s) = μ s := by rw [hme.map_apply, T.injective.preimage_image]
-  rw [hκ, Measure.smul_apply, smul_eq_mul, h1] at h2
-  have h3 : κ * μ s = 1 * μ s := by rw [one_mul]; exact h2
-  rw [hκ, (ENNReal.mul_left_inj h0 htop).mp h3, one_smul]
-
 section AdeleProjections
 
 variable {R F : Type*} [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F] [IsFractionRing R F]

@@ -22,15 +22,6 @@ noncomputable abbrev res (M : X.Modules) (m : Γ(M, ⊤)) (W : X.Opens) : Γ(M, 
 def IsFrame (M : X.Modules) (m : Γ(M, ⊤)) (U : X.Opens) : Prop :=
   ∀ W : X.Opens, W ≤ U → Function.Bijective fun g : Γ(X, W) => g • res M m W
 
-theorem res_map (M : X.Modules) (m : Γ(M, ⊤)) {W W' : X.Opens} (i : W' ⟶ W) :
-    M.presheaf.map i.op (res M m W) = res M m W' := by
-  simp only [res, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
-  rfl
-
-theorem smul_res (M : X.Modules) (m : Γ(M, ⊤)) {W W' : X.Opens} (i : W' ⟶ W) (g : Γ(X, W)) :
-    M.presheaf.map i.op (g • res M m W) = X.presheaf.map i.op g • res M m W' := by
-  rw [Scheme.Modules.map_smul, res_map]
-
 theorem res_smul (M : X.Modules) (H : Γ(X, ⊤)) (m : Γ(M, ⊤)) (W : X.Opens) :
     res M (H • m) W = X.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op H • res M m W := by
   rw [res, Scheme.Modules.map_smul]

@@ -362,41 +362,6 @@ noncomputable def θ : Γ(Y, (e ≫ pullback.fst c (Spec.map (CommRingCat.ofHom 
     CommRingCat.of (K ⊗[R] B) :=
   asIso (φ c ιB hιB e) ≪≫ Scheme.ΓSpecIso (CommRingCat.of (K ⊗[R] B))
 
-theorem φ_section (b : B) :
-    φ c ιB hιB e (((e ≫ pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap R K)))).app (ιB ''ᵁ ⊤))
-      ((ιB.appIso ⊤).inv ((Scheme.ΓSpecIso (CommRingCat.of B)).inv b))) =
-    (Scheme.ΓSpecIso (CommRingCat.of (K ⊗[R] B))).inv ((1 : K) ⊗ₜ[R] b) := by
-  have key : ∀ {f₁ f₂ : Spec (CommRingCat.of (K ⊗[R] B)) ⟶ X} (_ : f₁ = f₂)
-      (e₁ : ⊤ ≤ f₁ ⁻¹ᵁ (ιB ''ᵁ ⊤)) (e₂ : ⊤ ≤ f₂ ⁻¹ᵁ (ιB ''ᵁ ⊤)),
-      f₁.appLE (ιB ''ᵁ ⊤) ⊤ e₁ = f₂.appLE (ιB ''ᵁ ⊤) ⊤ e₂ := by
-    rintro _ _ rfl _ _; rfl
-  have hle : ⊤ ≤ (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := K) (B := B)).toRingHom)
-      ≫ ιB) ⁻¹ᵁ (ιB ''ᵁ ⊤) := by
-    rw [← gChart_comp_fst c ιB hιB e]
-    exact (top_le_preimage_U c ιB hιB e)
-  have h1 : (e ≫ pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap R K)))).app (ιB ''ᵁ ⊤) ≫ φ c ιB hιB e =
-      (ιB.appIso ⊤).hom ≫ (Spec.map (CommRingCat.ofHom
-        (Algebra.TensorProduct.includeRight (R := R) (A := K) (B := B)).toRingHom)).appTop := by
-    unfold φ
-    rw [Scheme.Hom.app_eq_appLE, Scheme.Hom.appLE_comp_appLE, key (gChart_comp_fst c ιB hιB e) _ hle,
-      ← Scheme.Hom.appLE_comp_appLE _ _ _ ⊤ _ (ιB.preimage_image_eq ⊤).ge le_top,
-      Scheme.Hom.appIso_hom', appLE_top_top]
-  have h2 := congrArg (fun ψ => ψ.hom ((ιB.appIso ⊤).inv ((Scheme.ΓSpecIso (CommRingCat.of B)).inv b))) h1
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply] at h2
-  rw [h2, Iso.inv_hom_id_apply]
-  have h3 := congrArg (fun ψ => ψ.hom b) (Scheme.ΓSpecIso_inv_naturality
-    (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := R) (A := K) (B := B)).toRingHom))
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at h3
-  rw [← h3]
-  rfl
-
-theorem θ_section (b : B) :
-    (θ c ιB hιB e).hom (((e ≫ pullback.fst c (Spec.map (CommRingCat.ofHom (algebraMap R K)))).app (ιB ''ᵁ ⊤))
-      ((ιB.appIso ⊤).inv ((Scheme.ΓSpecIso (CommRingCat.of B)).inv b))) = (1 : K) ⊗ₜ[R] b := by
-  simp only [θ, Iso.trans_hom, asIso_hom]
-  show (Scheme.ΓSpecIso (CommRingCat.of (K ⊗[R] B))).hom (φ c ιB hιB e _) = _
-  rw [φ_section c ιB hιB e b, Iso.inv_hom_id_apply]
-
 theorem φ_const (cK : Y ⟶ Spec (CommRingCat.of K))
     (hcK : gChart c ιB hιB e ≫ cK = Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := K) (B := B))))
     (α : K) :
@@ -437,9 +402,6 @@ theorem specθ_comp_fromSpec :
 theorem fromSpec_specθ (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
     (isAffineOpen_U c ιB hιB e).fromSpec (Spec.map (θ c ιB hιB e).hom 𝔮') = gChart c ιB hιB e 𝔮' := by
   rw [← Scheme.Hom.comp_apply, specθ_comp_fromSpec]
-
-theorem specθ_asIdeal (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
-    (Spec.map (θ c ιB hιB e).hom 𝔮').asIdeal = 𝔮'.asIdeal.comap (θ c ιB hιB e).hom.hom := rfl
 
 end Generic
 

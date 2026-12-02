@@ -56,14 +56,6 @@ theorem ofDual_pow_eq_zero {β : WithConv (A →ₗ[k] k)} {m : ℕ} (h : β ^ m
   rw [← convPow_apply, h]
   rfl
 
-theorem convPow_eq_zero {φ : CartierDual k A} {m : ℕ} (h : φ ^ m = 0) :
-    (WithConv.toConv (CartierDual.toDual k A φ)) ^ m = 0 := by
-  have : (WithConv.toConv (CartierDual.toDual k A φ) ^ m).ofConv = 0 := by
-    refine LinearMap.ext fun x => ?_
-    rw [convPow_apply, WithConv.ofConv_toConv, CartierDual.ofDual_toDual, h]
-    rfl
-  exact (WithConv.ofConv_injective this : _)
-
 theorem mul_apply_one (φ ψ : CartierDual k A) : (φ * ψ) 1 = φ 1 * ψ 1 := by
   rw [CartierDual.mul_apply, Bialgebra.comul_one, Algebra.TensorProduct.one_def,
     TensorProduct.dualDistrib_apply]
@@ -96,17 +88,6 @@ theorem antipode_pow (φ : CartierDual k A) (m : ℕ) :
   induction m with
   | zero => rw [pow_zero, pow_zero, HopfAlgebra.antipode_one]
   | succ m ih => rw [pow_succ, HopfAlgebra.antipode_mul, ih, ← pow_succ']
-
-theorem tmul_ext {z : A ⊗[k] A}
-    (h : ∀ φ ψ : Module.Dual k A, TensorProduct.dualDistrib k A A (φ ⊗ₜ[k] ψ) z = 0) : z = 0 := by
-  rw [← Module.forall_dual_apply_eq_zero_iff k]
-  intro F
-  obtain ⟨w, rfl⟩ := (TensorProduct.dualDistribEquiv k A A).surjective F
-  change TensorProduct.dualDistrib k A A w z = 0
-  induction w with
-  | zero => simp
-  | add x y hx hy => rw [map_add, LinearMap.add_apply, hx, hy, add_zero]
-  | tmul φ ψ => exact h φ ψ
 
 theorem dualDistrib_eq_apply_rid_lTensor (θ ψ : Module.Dual k A) (z : A ⊗[k] A) :
     TensorProduct.dualDistrib k A A (θ ⊗ₜ[k] ψ) z =
@@ -233,9 +214,6 @@ def annVSub : Submodule k A where
   smul_mem' c {a} ha φ hφ := by rw [map_smul, ha φ hφ, smul_zero]
 
 variable {k p A}
-
-theorem mem_annVSub_iff {a : A} : a ∈ annVSub k p A ↔ ∀ φ : CartierDual k A, φ ^ p = 0 → φ a = 0 :=
-  Iff.rfl
 
 theorem one_mem_annVSub : (1 : A) ∈ annVSub k p A := fun φ hφ => by
   have h : (φ 1) ^ p = 0 := by rw [← pow_apply_one, hφ]; rfl
@@ -376,11 +354,6 @@ def annV : Subalgebra k A where
     exact (annVSub k p A).smul_mem c one_mem_annVSub
 
 variable {k p A}
-
-theorem mem_annV_iff {a : A} : a ∈ annV k p A ↔ ∀ φ : CartierDual k A, φ ^ p = 0 → φ a = 0 :=
-  Iff.rfl
-
-theorem annV_toSubmodule : (annV k p A).toSubmodule = annVSub k p A := rfl
 
 theorem rid_lTensor_comul_mem {a : A} (ha : a ∈ annV k p A) (ψ : Module.Dual k A) :
     TensorProduct.rid k A (LinearMap.lTensor A ψ (Coalgebra.comul (R := k) a)) ∈ annV k p A := by

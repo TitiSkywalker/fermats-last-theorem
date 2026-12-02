@@ -239,8 +239,6 @@ def splitL : Matrix (Fin 2) (Fin 2) ((i : ι) → E i) ≃ₗ[ℝ] ((i : ι) →
   right_inv := split_unsplit E
 
 theorem splitL_apply (X : Matrix (Fin 2) (Fin 2) ((i : ι) → E i)) : splitL E X = split E X := rfl
-theorem splitL_symm_apply (Y : (i : ι) → Matrix (Fin 2) (Fin 2) (E i)) : (splitL E).symm Y = unsplit E Y := rfl
-
 def emb (i : ι) (X : Matrix (Fin 2) (Fin 2) (E i)) : Matrix (Fin 2) (Fin 2) ((i : ι) → E i) :=
   unsplit E (Pi.single i X)
 

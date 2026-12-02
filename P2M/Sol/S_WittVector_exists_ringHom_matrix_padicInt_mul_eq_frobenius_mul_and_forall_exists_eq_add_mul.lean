@@ -93,8 +93,6 @@ abbrev ιW : W0 p →+* O p := WittVector.map (ι p)
 
 scoped instance instAlgebra : Algebra (W0 p) (O p) := (ιW p).toAlgebra
 
-theorem algebraMap_eq : algebraMap (W0 p) (O p) = ιW p := rfl
-
 theorem smul_def' (a : W0 p) (x : O p) : a • x = ιW p a * x := Algebra.smul_def a x
 
 def B : Fin 2 → O p := fun i => WittVector.teichmuller p (bF p i)

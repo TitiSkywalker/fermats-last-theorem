@@ -190,20 +190,6 @@ theorem finrank_fiber_eq_of_forall_isMaximal {B : Type u} [CommRing B] {M : Type
     Module.finrank p.asIdeal.ResidueField (p.asIdeal.Fiber M) = d := by
   rw [← Module.rankAtStalk_eq, rankAtStalk_eq_of_forall_isMaximal h p]
 
-theorem finrank_fiber_kerAlgebra_eq {B : Type u} [CommRing B] [IsNoetherianRing B] (φ : Series B)
-    {d : ℕ} (hφ : FormalODModule.HasKernelOfDegree φ d) (p : PrimeSpectrum B) :
-    Module.finrank p.asIdeal.ResidueField (p.asIdeal.Fiber (FormalODModule.KerAlgebra φ)) = d := by
-  haveI : Module.Finite B (FormalODModule.KerAlgebra φ) := hφ.1
-  haveI : Module.Projective B (FormalODModule.KerAlgebra φ) := hφ.2.1
-  exact finrank_fiber_eq_of_forall_isMaximal (fun q hq => rankAtStalk_kerAlgebra_eq_of_isMaximal φ hφ q hq) p
-
-theorem rankAtStalk_kerAlgebra_eq {B : Type u} [CommRing B] [IsNoetherianRing B] (φ : Series B)
-    {d : ℕ} (hφ : FormalODModule.HasKernelOfDegree φ d) (p : PrimeSpectrum B) :
-    Module.rankAtStalk (R := B) (FormalODModule.KerAlgebra φ) p = d := by
-  haveI : Module.Finite B (FormalODModule.KerAlgebra φ) := hφ.1
-  haveI : Module.Projective B (FormalODModule.KerAlgebra φ) := hφ.2.1
-  exact rankAtStalk_eq_of_forall_isMaximal (fun q hq => rankAtStalk_kerAlgebra_eq_of_isMaximal φ hφ q hq) p
-
 end NilAux
 
 noncomputable section
@@ -236,13 +222,6 @@ theorem mem_J {n : ℕ} {f : MvPowerSeries σ R} :
     exact lt_of_lt_of_le (by exact_mod_cast hd) hf
   · intro h
     exact nat_le_order h
-
-theorem J_mul_le (a b : ℕ) : J σ R a * J σ R b ≤ J σ R (a + b) := by
-  rw [Ideal.mul_le]
-  intro f hf g hg
-  show ((a + b : ℕ) : ℕ∞) ≤ (f * g).order
-  push_cast
-  exact le_trans (add_le_add hf hg) le_order_mul
 
 theorem mem_J_one_iff {f : MvPowerSeries σ R} : f ∈ J σ R 1 ↔ constantCoeff f = 0 := by
   show ((1 : ℕ) : ℕ∞) ≤ f.order ↔ _
@@ -405,21 +384,6 @@ theorem X_pow_mem_J (i : σ) (r : ℕ) : (X i : MvPowerSeries σ R) ^ r ∈ J σ
   rw [this]
   have h := monomial_mem_J (R := R) (Finsupp.single i r) 1
   rwa [Finsupp.degree_single] at h
-
-theorem exists_sum_smul_of_coeff_mem_span {s : ℕ} (m : Fin s → R) (u : MvPowerSeries σ R)
-    (hu : ∀ d, coeff d u ∈ Ideal.span (Set.range m)) :
-    ∃ w : Fin s → MvPowerSeries σ R, u = ∑ j, m j • w j := by
-  have hc : ∀ d, ∃ c : Fin s → R, ∑ j, c j * m j = coeff d u := fun d =>
-    Ideal.mem_span_range_iff_exists_fun.mp (hu d)
-  choose c hc using hc
-  refine ⟨fun j => fun d => c d j, ?_⟩
-  ext d
-  rw [map_sum]
-  simp only [map_smul, smul_eq_mul]
-  rw [← hc d]
-  refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [mul_comm]
-  rfl
 
 end more
 

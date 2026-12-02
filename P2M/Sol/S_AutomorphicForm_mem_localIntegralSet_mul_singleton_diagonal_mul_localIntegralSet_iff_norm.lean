@@ -117,17 +117,6 @@ theorem mem_doubleCoset_iff (d g : GL (Fin 2) Kv) :
   · rintro ⟨a, ha, b, hb, rfl⟩
     exact Set.mem_mul.2 ⟨a * d, Set.mem_mul.2 ⟨a, ha, d, Set.mem_singleton d, rfl⟩, b, hb, rfl⟩
 
-theorem norm_uniformiser_lt_one {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) : ‖(ϖ : Kv)‖ < 1 := by
-  rw [Valued.toNormedField.norm_lt_one_iff]
-  have h1 : Valued.v (ϖ : Kv) ≤ 1 := ϖ.2
-  refine lt_of_le_of_ne h1 fun h => hϖ.not_isUnit ?_
-  exact HeightOneSpectrum.adicCompletionIntegers.isUnit_iff_valued_eq_one.2 h
-
-theorem uniformiser_ne_zero {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) : (ϖ : Kv) ≠ 0 := by
-  intro h
-  apply hϖ.ne_zero
-  exact_mod_cast h
-
 theorem invariants_of_mem {π : Kv} (hπ0 : π ≠ 0) (hπ1 : ‖π‖ ≤ 1) {m₁ m₂ : ℤ} (hm : m₂ ≤ m₁)
     {dl : GL (Fin 2) Kv} (hdl : (dl : M2) = !![π ^ m₁, 0; 0, π ^ m₂])
     {g : GL (Fin 2) Kv}

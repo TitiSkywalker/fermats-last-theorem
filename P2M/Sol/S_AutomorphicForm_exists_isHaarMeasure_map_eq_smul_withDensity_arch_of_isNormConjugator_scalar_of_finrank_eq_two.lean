@@ -172,10 +172,6 @@ theorem continuous_proj : Continuous (proj K L) := IsModuleTopology.continuous_o
 
 def iotaM : MF K →ₗ[ℝ] ME K L := ((Algebra.linearMap (F K) (E K L)).restrictScalars ℝ).mapMatrix
 
-theorem iotaM_apply (Y : MF K) :
-    iotaM K L Y = Y.map (Algebra.TensorProduct.includeRight : InfiniteAdeleRing K →ₐ[K] L ⊗[K] InfiniteAdeleRing K) :=
-  rfl
-
 theorem iotaM_apply' (Y : MF K) : iotaM K L Y = (algebraMap (F K) (E K L)).mapMatrix Y := rfl
 
 def projM : ME K L → MF K := fun X => X.map (proj K L)
@@ -219,8 +215,6 @@ theorem withDensity_map_of_measurableEmbedding {α β : Type*} [MeasurableSpace 
 
 theorem iotaM_mul (X Y : MF K) : iotaM K L (X * Y) = iotaM K L X * iotaM K L Y := by
   rw [iotaM_apply', iotaM_apply', iotaM_apply', RingHom.map_mul]
-
-theorem iotaM_one : iotaM K L 1 = 1 := by rw [iotaM_apply', RingHom.map_one]
 
 theorem det_iotaM (Y : MF K) : (iotaM K L Y).det = algebraMap (F K) (E K L) Y.det := by
   rw [iotaM_apply', ← RingHom.map_det]
@@ -298,8 +292,6 @@ theorem sE_algebraMap_real (r : ℝ) : sE K L σ (algebraMap ℝ (E K L) r) = al
 def sEa : E K L →ₐ[ℝ] E K L :=
   { sE K L σ with commutes' := sE_algebraMap_real K L σ }
 
-theorem sEa_apply (z : E K L) : sEa K L σ z = sE K L σ z := rfl
-
 theorem sE_sE (h2 : Module.finrank K L = 2) (z : E K L) : sE K L σ (sE K L σ z) = z := by
   induction z using TensorProduct.induction_on with
   | zero => simp
@@ -337,11 +329,6 @@ theorem sM_sM (h2 : Module.finrank K L = 2) (X : ME K L) : sM K L σ (sM K L σ 
 
 theorem trace_sM (X : ME K L) : (sM K L σ X).trace = sE K L σ X.trace := by
   rw [sM_apply', RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace]
-
-theorem sM_iotaM (Y : MF K) : sM K L σ (iotaM K L Y) = iotaM K L Y := by
-  ext i j
-  simp only [sM_apply, iotaM_apply', RingHom.mapMatrix_apply, Matrix.map_apply]
-  exact sE_algebraMap K L σ _
 
 theorem coe_sigmaGL (t : GL (Fin 2) (E K L)) :
     ((sigmaGL K L (F K) σ t : GL (Fin 2) (E K L)) : ME K L) = sM K L σ (t : ME K L) := rfl
@@ -383,10 +370,6 @@ def Adelta : Subalgebra ℝ (ME K L) where
     exact Algebra.commutes r _
 
 theorem mem_Adelta {X : ME K L} : X ∈ Adelta K L σ δ ↔ X * (δ : ME K L) = (δ : ME K L) * sM K L σ X := Iff.rfl
-
-theorem coe_Adelta :
-    ((Adelta K L σ δ : Subalgebra ℝ (ME K L)) : Set (ME K L)) =
-      {X | X * (δ : ME K L) = (δ : ME K L) * X.map (sigmaTensor K L (InfiniteAdeleRing K) σ)} := rfl
 
 theorem mem_twistedCentralizer_iff (g : GL (Fin 2) (E K L)) :
     g ∈ twistedCentralizer K L (F K) σ δ ↔ (g : ME K L) ∈ Adelta K L σ δ := by
@@ -1049,8 +1032,6 @@ theorem continuous_χF : Continuous (χF K) := by
     (continuous_id.matrix_det : Continuous fun Y : MF K => Y.det)).pow 2
 
 def χE : ME K L →* ℝ := (Algebra.norm ℝ (S := E K L)).comp Matrix.detMonoidHom
-
-theorem χE_apply (X : ME K L) : χE K L X = Algebra.norm ℝ X.det := rfl
 
 theorem continuous_χE : Continuous (χE K L) := by
   show Continuous fun X : ME K L => Algebra.norm ℝ X.det

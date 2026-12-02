@@ -74,24 +74,6 @@ theorem singleIdele_mem_idelesTrivialOn (a : (v.adicCompletion E)ˣ) :
     singleIdele E v a ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E))) :=
   (mem_idelesTrivialOn_iff _ _).2 ⟨infPart_singleIdele a, fun _ hw => finPart_singleIdele_of_ne a (Set.mem_compl_singleton_iff.1 hw)⟩
 
-theorem idele_ext {x y : (AdeleRing (𝓞 E) E)ˣ} (hinf : infPart x = infPart y)
-    (hfin : ∀ w : HeightOneSpectrum (𝓞 E), finPart w x = finPart w y) : x = y := by
-  apply Units.ext
-  apply Prod.ext
-  · exact congrArg Units.val hinf
-  · apply RestrictedProduct.ext
-    intro w
-    exact congrArg Units.val (hfin w)
-
-theorem eq_singleIdele_of_pins {x : (AdeleRing (𝓞 E) E)ˣ} {a : (v.adicCompletion E)ˣ}
-    (hx : x ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E)))) (hxv : finPart v x = a) :
-    x = singleIdele E v a := by
-  rw [mem_idelesTrivialOn_iff] at hx
-  refine idele_ext (hx.1.trans (infPart_singleIdele a).symm) fun w => ?_
-  by_cases hw : w = v
-  · subst hw; rw [hxv, finPart_singleIdele_self]
-  · rw [hx.2 w (Set.mem_compl_singleton_iff.2 hw), finPart_singleIdele_of_ne a hw]
-
 end single
 
 section decomp

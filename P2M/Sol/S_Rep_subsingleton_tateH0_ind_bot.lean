@@ -59,12 +59,6 @@ lemma norm_E [DecidableEq G] (f : G →₀ A) :
     (Representation.ind (⊥ : Subgroup G).subtype ρ).norm (E ρ f) = E ρ (∑ h, Finsupp.lmapDomain A k (fun x => x * h⁻¹) f) := by
   simp only [Representation.norm, LinearMap.coe_sum, Finset.sum_apply, map_sum, ind_E]
 
-lemma sum_lmapDomain_apply (f : G →₀ A) (y : G) :
-    (∑ h, Finsupp.lmapDomain A k (fun x => x * h⁻¹) f) y = ∑ x, f x := by
-  rw [Finsupp.finsetSum_apply]
-  simp only [lmapDomain_apply]
-  exact Fintype.sum_equiv (Equiv.mulLeft y) _ _ (fun _ => rfl)
-
 omit [Fintype G] in
 
 lemma apply_eq_apply_one_of_invariant [DecidableEq G] (f : G →₀ A)

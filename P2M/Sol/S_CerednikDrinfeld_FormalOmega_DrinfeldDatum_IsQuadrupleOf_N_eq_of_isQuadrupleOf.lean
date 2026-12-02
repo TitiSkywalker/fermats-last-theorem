@@ -31,9 +31,6 @@ noncomputable def ιB (A : Type) [CommRing A] [Algebra 𝒪 A] [Algebra B A] [Is
       rw [rTensor_smul_left (IsScalarTower.toAlgHom 𝒪 B A) N b p, IsScalarTower.toAlgHom_apply, algebraMap_smul]
       rfl }
 
-theorem ιB_apply (N : FullLattice 𝒪 K) (p : latticeBaseChange 𝒪 K B N) :
-    ιB A N p = LinearMap.rTensor (↥N.1) (IsScalarTower.toAlgHom 𝒪 B A).toLinearMap p := rfl
-
 theorem ιB_one_tmul (N : FullLattice 𝒪 K) (v : ↥N.1) : ιB A N ((1 : B) ⊗ₜ[𝒪] v) = (1 : A) ⊗ₜ[𝒪] v :=
   rTensor_one_tmul _ N v
 
@@ -291,8 +288,6 @@ theorem algebraMap_ne_zero (hπ : Irreducible π) : algebraMap 𝒪 K π ≠ 0 :
   hπ.ne_zero ((IsFractionRing.to_map_eq_zero_iff (K := K)).mp h)
 
 noncomputable def πu (hπ : Irreducible π) : Kˣ := Units.mk0 (algebraMap 𝒪 K π) (algebraMap_ne_zero (K := K) hπ)
-
-theorem coe_πu (hπ : Irreducible π) : ((πu (K := K) hπ : Kˣ) : K) = algebraMap 𝒪 K π := rfl
 
 variable (hπ : Irreducible π) (Q : DrinfeldDatum (K := K) π B) (d : DeligneDatum (K := K) π B) (hQ : Q.IsQuadrupleOf d)
   (x : PrimeSpectrum B) (hπx : algebraMap 𝒪 B π ∈ x.asIdeal)

@@ -74,14 +74,6 @@ theorem map_e_toTensorGL (g : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
   ext i j
   exact e_one_tmul K L (g.val i j)
 
-theorem map_e_toTensorGL_globalPoints (γ : GL (Fin 2) K) :
-    Matrix.GeneralLinearGroup.map (e K L).toRingHom
-        (AutomorphicForm.toTensorGL K L (AdeleRing (𝓞 K) K) (AutomorphicForm.globalPoints (𝓞 K) K γ)) =
-      AutomorphicForm.globalPoints (𝓞 L) L (Matrix.GeneralLinearGroup.map (algebraMap K L) γ) := by
-  rw [map_e_toTensorGL]
-  ext i j
-  exact M4aHerbrand.Bridge.genuineβ_compat K L (γ.val i j)
-
 theorem map_e_includeLeft (δ : GL (Fin 2) L) :
     Matrix.GeneralLinearGroup.map (e K L).toRingHom
         (Matrix.GeneralLinearGroup.map

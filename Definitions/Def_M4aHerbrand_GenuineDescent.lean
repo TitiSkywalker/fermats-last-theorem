@@ -27,16 +27,6 @@ theorem hcont_of_continuous_β (B : AdeleBaseChange A K B' L) (hβ : Continuous 
 def descentOfContinuousβ (B : AdeleBaseChange A K B' L) (hβ : Continuous B.β) : IdeleGaloisDescent B' K L :=
   B.toIdeleGaloisDescent (hcont_of_continuous_β B hβ)
 
-theorem descentOfContinuousβ_act (B : AdeleBaseChange A K B' L) (hβ : Continuous B.β) (g : L ≃ₐ[K] L) :
-    (descentOfContinuousβ B hβ).act g = letI := B.β.toAlgebra; actOf A K B' L B.tensorEquiv g := rfl
-
-omit [NumberField K] [Module.Free ℤ A] [Module.Finite ℤ A] [NumberField L] [Module.Free ℤ B'] [Module.Finite ℤ B'] in
-
-theorem continuous_β_of_prodMap (B : AdeleBaseChange A K B' L)
-    (βi : InfiniteAdeleRing K →+* InfiniteAdeleRing L) (βf : FiniteAdeleRing A K →+* FiniteAdeleRing B' L)
-    (h : B.β = RingHom.prodMap βi βf) (hinf : Continuous βi) (hfin : Continuous βf) : Continuous B.β := by
-  rw [h]; exact Continuous.prodMap hinf hfin
-
 end AnyProducer
 section RingOfIntegers
 
@@ -69,14 +59,6 @@ def genuineDescentOfTensorEquiv
       te ((1 : AdeleRing (𝓞 K) K) ⊗ₜ[K] l) = algebraMap L (AdeleRing (𝓞 L) L) l) :
     IdeleGaloisDescent (𝓞 L) K L :=
   genuineDescent (bgenOfTensorEquiv K L te hte) (continuous_genuineβ K L)
-
-theorem genuineDescentOfTensorEquiv_act
-    (te : letI := (genuineβ K L).toAlgebra;
-      ((AdeleRing (𝓞 K) K) ⊗[K] L) ≃ₐ[AdeleRing (𝓞 K) K] AdeleRing (𝓞 L) L)
-    (hte : ∀ l : L, letI := (genuineβ K L).toAlgebra;
-      te ((1 : AdeleRing (𝓞 K) K) ⊗ₜ[K] l) = algebraMap L (AdeleRing (𝓞 L) L) l) (g : L ≃ₐ[K] L) :
-    (genuineDescentOfTensorEquiv K L te hte).act g =
-      letI := (genuineβ K L).toAlgebra; actOf (𝓞 K) K (𝓞 L) L te g := rfl
 
 end Genuine
 

@@ -148,10 +148,6 @@ theorem _root_.WeierstrassCurve.mapPointHom_eq_ratPointHom (σ : L →+* L') (V 
   induction x using Quot.ind with
   | _ P => rw [ModuliPoint.map_mk, moduliPointMapRingHom_mk, Gamma0Pair.map_eq_gamma0PairMap]
 
-theorem ModuliPoint.map_apply_eq_moduliPointMapRingHom (σ : L →+* L') (x : ModuliPoint N L) :
-    ModuliPoint.map σ x = moduliPointMapRingHom σ x := by
-  rw [ModuliPoint.map_eq_moduliPointMapRingHom]
-
 end Bridge
 
 end ModularCurve

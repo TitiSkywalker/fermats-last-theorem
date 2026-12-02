@@ -151,11 +151,6 @@ theorem fixed_delta_iff (δ : Place κ Fb → Place κ Fb)
   rw [hcomm v, hcomm (δ (Φ v))]
   exact hδ.eq_iff
 
-theorem affine_of_ss {y : Place κ Fb} (hy : y ∈ ssPlacesQExp (ResidueField ↥A) (JHNeronObjectAtP.ΓN p M H hpM) p) :
-    AffH y := by
-  obtain ⟨x, a, hx, hv, -⟩ := hy
-  exact ⟨x, a, hx, hv⟩
-
 section Frame
 
 variable {Psp : JHPlaceSpecialization p M H hpM A} {θ : FM ≃ₐ[AlgebraicClosure ℚ] FM}

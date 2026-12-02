@@ -24,10 +24,6 @@ noncomputable def box (n : ℕ) : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm
 omit [DecidableEq σ] in
 @[scoped simp] theorem box_apply (n : ℕ) (i : σ) : box (σ := σ) n i = n := rfl
 
-omit [DecidableEq σ] in
-theorem le_box_iff {n : ℕ} {m : σ →₀ ℕ} : m ≤ box n ↔ ∀ i, m i ≤ n :=
-  ⟨fun h i => h i, fun h i => h i⟩
-
 noncomputable def deep (n : ℕ) : Ideal R where
   carrier := {φ | ∀ m ≤ box n, coeff m φ = 0}
   zero_mem' := fun _ _ => map_zero _
@@ -42,8 +38,6 @@ noncomputable def deep (n : ℕ) : Ideal R where
       rw [Finset.HasAntidiagonal.mem_antidiagonal] at hpq
       rw [← hpq]; exact le_add_self
     rw [hφ pq.2 (hle.trans hm), mul_zero]
-
-theorem mem_deep {n : ℕ} {φ : R} : φ ∈ deep n ↔ ∀ m ≤ box (σ := σ) n, coeff m φ = 0 := Iff.rfl
 
 theorem deep_anti {n n' : ℕ} (h : n ≤ n') : deep (σ := σ) (B := B) n' ≤ deep n := by
   intro φ hφ m hm

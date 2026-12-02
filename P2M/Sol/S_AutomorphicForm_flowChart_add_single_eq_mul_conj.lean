@@ -18,9 +18,6 @@ namespace CCProof
 
 variable (K : Type) [Field K] [NumberField K]
 
-abbrev Letter : Type :=
-  (Σ' w : InfinitePlace K, Σ' _ : w.IsReal, ArchDir) ⊕ (Σ' w : InfinitePlace K, Σ' _ : w.IsComplex, ArchDirComplex)
-
 theorem prod_ofFn_update {G : Type*} [Group G] :
     ∀ (n : ℕ) (f g : Fin n → G) (j : Fin n) (c : G),
       (∀ i, i ≠ j → g i = f i) → g j = f j * c →

@@ -78,27 +78,6 @@ theorem isLocallyFreeOfRank_pushforward_of_forall_exists_isPullback_aux
   exact (pushforward (π ∣_ W)).mapIso ((restrictFunctorIsoPullback (π ⁻¹ᵁ W).ι).symm.app F) ≪≫
     (pushforwardRestrictIso π W).app F ≪≫ (restrictFunctorIsoPullback W.ι).app _
 
-theorem exists_iso_pullback_of_isPullback_aux
-    {X T X' W' Z : Scheme.{u}} (π : X ⟶ T) (π' : X' ⟶ W') (g' : X' ⟶ X) (j : W' ⟶ T)
-    (hcart : IsPullback g' π' π j) (s : Z ⟶ W') :
-    ∃ φ : Limits.pullback π (s ≫ j) ≅ Limits.pullback π' s,
-      φ.hom ≫ Limits.pullback.snd π' s = Limits.pullback.snd π (s ≫ j) ∧
-      φ.hom ≫ Limits.pullback.fst π' s ≫ g' = Limits.pullback.fst π (s ≫ j) ∧
-      ∀ G : X.Modules, Nonempty ((pullback (Limits.pullback.fst π (s ≫ j))).obj G ≅
-        (pullback φ.hom).obj ((pullback (Limits.pullback.fst π' s)).obj ((pullback g').obj G))) := by
-
-  have hbig : IsPullback (Limits.pullback.fst π' s ≫ g') (Limits.pullback.snd π' s) π (s ≫ j) :=
-    (IsPullback.of_hasPullback π' s).paste_horiz hcart
-  let φ : Limits.pullback π (s ≫ j) ≅ Limits.pullback π' s :=
-    (IsPullback.of_hasPullback π (s ≫ j)).isoIsPullback _ _ hbig
-  have hφ₁ : φ.hom ≫ Limits.pullback.fst π' s ≫ g' = Limits.pullback.fst π (s ≫ j) :=
-    IsPullback.isoIsPullback_hom_fst _ _ _ _
-  have hφ₂ : φ.hom ≫ Limits.pullback.snd π' s = Limits.pullback.snd π (s ≫ j) :=
-    IsPullback.isoIsPullback_hom_snd _ _ _ _
-  refine ⟨φ, hφ₂, hφ₁, fun G => ⟨?_⟩⟩
-  exact (pullbackCongr hφ₁.symm).app G ≪≫ (pullbackComp _ _).symm.app G ≪≫
-    (pullback φ.hom).mapIso ((pullbackComp _ _).symm.app G)
-
 end AlgebraicGeometry.Scheme.Modules
 
 namespace AlgebraicGeometry
@@ -108,50 +87,6 @@ p2m_export "AlgebraicGeometry.Scheme" "Modules.pushforward Modules.pullback mk �
 namespace TwoAffineOpenCover
 p2m_export "AlgebraicGeometry.Scheme.TwoAffineOpenCover" "specMap algebraOfHom pullback mk"
 p2m_open "AlgebraicGeometry.Scheme.TwoAffineOpenCover AlgebraicGeometry.Scheme AlgebraicGeometry"
-
-theorem exists_isPullback_snd_specMap_algebraOfHom_aux
-    {R : Type u} [CommRing R] {C T : Scheme.{u}} (c : C ⟶ Spec (.of R)) (t : T ⟶ Spec (.of R))
-    (W : T.Opens) (hW : IsAffineOpen W) :
-    letI := algebraOfHom t W
-    ∃ g' : Limits.pullback c (specMap R Γ(T, W)) ⟶ Limits.pullback c t,
-      IsPullback g' (Limits.pullback.snd c (specMap R Γ(T, W))) (Limits.pullback.snd c t) hW.fromSpec ∧
-        g' ≫ Limits.pullback.fst c t = Limits.pullback.fst c (specMap R Γ(T, W)) := by
-  letI := algebraOfHom t W
-
-  have key : hW.fromSpec ≫ t = specMap R Γ(T, W) := by
-    have h := IsAffineOpen.SpecMap_appLE_fromSpec t (isAffineOpen_top _) hW (le_top (a := W))
-    rw [IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, ← Spec.map_comp] at h
-
-    change _ = Spec.map (CommRingCat.ofHom ((Scheme.ΓSpecIso (.of R)).inv ≫ t.appLE ⊤ W le_top).hom)
-    rw [CommRingCat.ofHom_hom]
-    exact h.symm
-  let e₁ : Limits.pullback (Limits.pullback.snd c t) hW.fromSpec ≅ Limits.pullback c (specMap R Γ(T, W)) :=
-    pullbackLeftPullbackSndIso c t hW.fromSpec ≪≫ Limits.pullback.congrHom rfl key
-  have h1 : IsPullback (Limits.pullback.fst (Limits.pullback.snd c t) hW.fromSpec)
-      (Limits.pullback.snd (Limits.pullback.snd c t) hW.fromSpec) (Limits.pullback.snd c t) hW.fromSpec :=
-    IsPullback.of_hasPullback _ _
-  refine ⟨e₁.inv ≫ Limits.pullback.fst (Limits.pullback.snd c t) hW.fromSpec, ?_, ?_⟩
-  swap
-  · rw [Category.assoc, Iso.inv_comp_eq]
-    simp only [e₁, Iso.trans_hom, Category.assoc, Limits.pullback.congrHom_hom]
-    delta CategoryTheory.Limits.pullback.map
-    rw [Limits.pullback.lift_fst, Category.comp_id, pullbackLeftPullbackSndIso_hom_fst]
-  refine h1.of_iso e₁ (Iso.refl _) (Iso.refl _) (Iso.refl _) (by simp) ?_ (by simp) (by simp)
-  simp only [e₁, Iso.trans_hom, Iso.refl_hom, Category.comp_id, Category.assoc, Limits.pullback.congrHom_hom]
-  delta CategoryTheory.Limits.pullback.map
-  rw [Limits.pullback.lift_snd, Category.comp_id, pullbackLeftPullbackSndIso_hom_snd]
-
-theorem finiteType_algebraOfHom_aux {R : Type u} [CommRing R] {T : Scheme.{u}} (t : T ⟶ Spec (.of R))
-    [LocallyOfFiniteType t] (W : T.Opens) (hW : IsAffineOpen W) :
-    letI := algebraOfHom t W
-    Algebra.FiniteType R Γ(T, W) := by
-  letI := algebraOfHom t W
-  have h : (t.appLE ⊤ W le_top).hom.FiniteType :=
-    t.finiteType_appLE (isAffineOpen_top _) hW le_top
-  have h' : (Scheme.ΓSpecIso (.of R)).inv.hom.FiniteType :=
-    RingHom.FiniteType.of_surjective _ (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.surjective
-  rw [← RingHom.finiteType_algebraMap]
-  exact h.comp h'
 
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover
 

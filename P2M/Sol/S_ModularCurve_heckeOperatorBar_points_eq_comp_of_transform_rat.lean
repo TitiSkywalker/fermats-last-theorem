@@ -252,17 +252,6 @@ def castBase {B Y X : Scheme.{u}} {s s' : Y ⟶ B} {f : X ⟶ B} (e : s = s') (a
 @[scoped simp] theorem castBase_coe {B Y X : Scheme.{u}} {s s' : Y ⟶ B} {f : X ⟶ B} (e : s = s')
     (a : SchemeHomOver s f) : (castBase e a).1 = a.1 := rfl
 
-theorem mul_castBase {R : Type u} [CommRing R] {A T : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) {s s' : T ⟶ Spec (CommRingCat.of R)} (e : s = s') (a b : SchemeHomOver s f) :
-    G.mul s' (castBase e a) (castBase e b) = castBase e (G.mul s a b) := by
-  subst e; rfl
-
-theorem specMap_comp_specMap (R S T : Type u) [CommRing R] [CommRing S] [CommRing T] [Algebra R S]
-    [Algebra S T] [Algebra R T] [IsScalarTower R S T] :
-    specMap S T ≫ specMap R S = specMap R T := by
-  change Spec.map _ ≫ Spec.map _ = Spec.map _
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← IsScalarTower.algebraMap_eq R S T]
-
 def liftPt {R : Type u} [CommRing R] {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of R)}
     (D : RelativePic0Designation R c) (R' : Type u) [CommRing R'] [Algebra R R']
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (a : SchemeHomOver (t ≫ specMap R R') D.toBase) :
@@ -274,68 +263,6 @@ def liftPt {R : Type u} [CommRing R] {C : Scheme.{u}} {c : C ⟶ Spec (CommRingC
     {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (a : SchemeHomOver (t ≫ specMap R R') D.toBase) :
     (liftPt D R' t a).1 ≫ pullback.fst D.toBase (specMap R R') = a.1 :=
   pullback.lift_fst _ _ _
-
-theorem eq_liftPt {R : Type u} [CommRing R] {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of R)}
-    (D : RelativePic0Designation R c) (R' : Type u) [CommRing R'] [Algebra R R']
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (z : SchemeHomOver t (D.baseChange R').toBase)
-    (a : SchemeHomOver (t ≫ specMap R R') D.toBase)
-    (hz : z.1 ≫ pullback.fst D.toBase (specMap R R') = a.1) : z = liftPt D R' t a := by
-  apply Subtype.ext
-  apply pullback.hom_ext
-  · exact hz.trans (liftPt_fst D R' t a).symm
-  · exact z.2.trans (pullback.lift_snd _ _ _).symm
-
-theorem liftPt_mul {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (D : RelativePic0Designation R c)
-    (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D)
-    (R' : Type u) [CommRing R'] [Algebra R R']
-    (h' : RepresentsRelSubPic (baseChange R c R') (sectionBaseChange R' ε)
-      (algEquivZeroCut (baseChange R c R') (sectionBaseChange R' ε)) (D.baseChange R'))
-    (hP : Nonempty (h'.poincare.L ≅ (BaseChange.ofR c ε R'
-      (h.poincare.pullbackAlong ⟨pullback.fst D.toBase (specMap R R'), pullback.condition⟩)).L))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (a b : SchemeHomOver (t ≫ specMap R R') D.toBase) :
-    liftPt D R' t ((RepresentsRelSubPic.relativeGroupLaw (P := algEquivZeroGroupCut c ε) h).mul
-        (t ≫ specMap R R') a b) =
-      (RepresentsRelSubPic.relativeGroupLaw
-        (P := algEquivZeroGroupCut (baseChange R c R') (sectionBaseChange R' ε)) h').mul t
-        (liftPt D R' t a) (liftPt D R' t b) := by
-  symm
-  apply eq_liftPt
-  exact AlgebraicGeometry.RelPicard.baseChange_relativeGroupLaw_mul_compat R c ε D h R' h' hP t _ _ a b
-    (liftPt_fst D R' t a).symm (liftPt_fst D R' t b).symm
-
-theorem poincare_liftPt_iso {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (D : RelativePic0Designation R c)
-    (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D)
-    (R' : Type u) [CommRing R'] [Algebra R R']
-    (h' : RepresentsRelSubPic (baseChange R c R') (sectionBaseChange R' ε)
-      (algEquivZeroCut (baseChange R c R') (sectionBaseChange R' ε)) (D.baseChange R'))
-    (hP : Nonempty (h'.poincare.L ≅ (BaseChange.ofR c ε R'
-      (h.poincare.pullbackAlong ⟨pullback.fst D.toBase (specMap R R'), pullback.condition⟩)).L))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R')) (a : SchemeHomOver (t ≫ specMap R R') D.toBase) :
-    Nonempty ((h'.poincare.pullbackAlong (liftPt D R' t a)).L ≅
-      (Scheme.Modules.pullback (BaseChange.κ c R' t).hom).obj (h.poincare.pullbackAlong a).L) := by
-  let ψ₀ : SchemeHomOver ((D.baseChange R').toBase ≫ specMap R R') D.toBase :=
-    ⟨pullback.fst D.toBase (specMap R R'), pullback.condition⟩
-  have E : baseChangeSnd (baseChange R c R') (liftPt D R' t a) ≫
-      (BaseChange.κ c R' (D.baseChange R').toBase).hom ≫ baseChangeSnd c ψ₀ =
-      (BaseChange.κ c R' t).hom ≫ baseChangeSnd c a := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, Category.assoc, BaseChange.baseChangeSnd_fst', BaseChange.κ_hom_fst,
-        ← Category.assoc, BaseChange.baseChangeSnd_fst', Category.assoc, BaseChange.baseChangeSnd_fst',
-        BaseChange.κ_hom_fst]
-    · rw [Category.assoc, Category.assoc, BaseChange.baseChangeSnd_snd', ← Category.assoc ((BaseChange.κ c R' _).hom),
-        BaseChange.κ_hom_snd, ← Category.assoc, BaseChange.baseChangeSnd_snd', Category.assoc, liftPt_fst,
-        Category.assoc, BaseChange.baseChangeSnd_snd', ← Category.assoc, BaseChange.κ_hom_snd]
-  refine ⟨(Scheme.Modules.pullback _).mapIso hP.some ≪≫ ?_⟩
-  change (Scheme.Modules.pullback (baseChangeSnd _ (liftPt D R' t a))).obj
-      ((Scheme.Modules.pullback (BaseChange.κ c R' (D.baseChange R').toBase).hom).obj
-        ((Scheme.Modules.pullback (baseChangeSnd c ψ₀)).obj h.poincare.L)) ≅
-    (Scheme.Modules.pullback (BaseChange.κ c R' t).hom).obj
-      ((Scheme.Modules.pullback (baseChangeSnd c a)).obj h.poincare.L)
-  exact (Scheme.Modules.pullbackComp _ _).app _ ≪≫ (Scheme.Modules.pullbackComp _ _).app _ ≪≫
-    (Scheme.Modules.pullbackCongr (by rw [Category.assoc]; exact E)).app _ ≪≫
-    ((Scheme.Modules.pullbackComp _ _).app _).symm
 
 theorem poincare_mul_iso {R : Type u} [CommRing R] {C : Scheme.{u}} {c : C ⟶ Spec (CommRingCat.of R)}
     {ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c} {D : RelativePic0Designation R c}

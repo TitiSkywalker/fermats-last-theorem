@@ -17,11 +17,6 @@ def heckeCosetSum {n : ℕ} (reps : Fin n → AdelicGL2 (𝓞 F) F)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) (g : AdelicGL2 (𝓞 F) F) : ℂ :=
   ∑ i, φ (g * reps i)
 
-theorem heckeCosetSum_const {n : ℕ} (reps : Fin n → AdelicGL2 (𝓞 F) F) (c : ℂ)
-    (g : AdelicGL2 (𝓞 F) F) :
-    heckeCosetSum F reps (fun _ => c) g = (n : ℂ) * c := by
-  simp [heckeCosetSum, Finset.sum_const, Finset.card_univ, nsmul_eq_mul]
-
 theorem heckeCosetSum_mul_right {n : ℕ} {U : Subgroup (AdelicGL2 (𝓞 F) F)}
     {φ : AdelicGL2 (𝓞 F) F → ℂ}
     (hinv : ∀ g : AdelicGL2 (𝓞 F) F, ∀ u ∈ U, φ (g * u) = φ g)
@@ -58,29 +53,8 @@ structure SmoothCuspRealizationAt (pins : CarrierPins F) (Φ : HeckeEigensystem 
       toFun (centralScalar (𝓞 F) F (Matrix.GeneralLinearGroup.det (pins.gen v)) * g)
         = Φ.b v * toFun g
 
-def smoothCuspNotionOf
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F) :
-    CuspidalityNotion ℂ where
-  IsCusp := fun F _i1 _i2 Φ => Nonempty (@SmoothCuspRealizationAt F _i1 _i2 (pins F) Φ)
-
 def IsSmoothCuspRealizable (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) : Prop :=
   Nonempty (SmoothCuspRealizationAt F pins Φ)
-
-theorem isSmoothCuspRealizable_iff (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) :
-    IsSmoothCuspRealizable F pins Φ ↔ Nonempty (SmoothCuspRealizationAt F pins Φ) := Iff.rfl
-
-theorem smoothCuspNotionOf_isCusp_iff
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F)
-    (Φ : HeckeEigensystem F ℂ) :
-    (smoothCuspNotionOf pins).IsCusp F Φ ↔ IsSmoothCuspRealizable F (pins F) Φ := Iff.rfl
-
-def IsSmoothCuspRealizableVia (pins : CarrierPins F) {R : Type*} [CommRing R]
-    (ι : R →+* ℂ) (Φ : HeckeEigensystem F R) : Prop :=
-  IsSmoothCuspRealizable F pins (Φ.map ι)
-
-theorem isSmoothCuspRealizableVia_id (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) :
-    IsSmoothCuspRealizableVia F pins (RingHom.id ℂ) Φ ↔ IsSmoothCuspRealizable F pins Φ := by
-  unfold IsSmoothCuspRealizableVia; rw [HeckeEigensystem.map_id]
 
 variable {F}
 
@@ -107,19 +81,6 @@ variable (F)
 
 namespace SmoothCusp
 
-theorem not_isHeckeCosetEigenfunctionAt_top (gv : AdelicGL2 (𝓞 F) F)
-    (v : HeightOneSpectrum (𝓞 F)) (φ : AdelicGL2 (𝓞 F) F → ℂ) (c : ℂ) :
-    ¬ IsHeckeCosetEigenfunctionAt F ⊤ gv v φ c := by
-  rintro ⟨reps, hsys, -⟩
-  haveI : Subsingleton (AdelicGL2 (𝓞 F) F ⧸ (⊤ : Subgroup (AdelicGL2 (𝓞 F) F))) :=
-    QuotientGroup.subsingleton_quotient_top
-  have hN : Ideal.absNorm v.asIdeal ≠ 0 := Ideal.absNorm_eq_zero_iff.not.mpr v.ne_bot
-  have h1 : 1 < Ideal.absNorm v.asIdeal + 1 := by omega
-  have heq : (0 : Fin (Ideal.absNorm v.asIdeal + 1)) = ⟨1, h1⟩ :=
-    hsys.mk_injective (Subsingleton.elim _ _)
-  have : (0 : ℕ) = 1 := congrArg Fin.val heq
-  omega
-
 theorem not_isHeckeCosetEigenfunctionAt_bot (gv : AdelicGL2 (𝓞 F) F)
     (v : HeightOneSpectrum (𝓞 F)) (φ : AdelicGL2 (𝓞 F) F → ℂ) (c : ℂ) :
     ¬ IsHeckeCosetEigenfunctionAt F ⊥ gv v φ c := by
@@ -140,13 +101,6 @@ theorem not_isHeckeCosetEigenfunctionAt_bot (gv : AdelicGL2 (𝓞 F) F)
 end SmoothCusp
 
 variable {F}
-
-theorem SmoothCuspRealizationAt.level_ne_top_ne_bot {pins : CarrierPins F}
-    {Φ : HeckeEigensystem F ℂ} (R : SmoothCuspRealizationAt F pins Φ)
-    (v : HeightOneSpectrum (𝓞 F)) (hv : v ∉ R.exceptionalSet) :
-    pins.U Φ.level ≠ ⊤ ∧ pins.U Φ.level ≠ ⊥ :=
-  ⟨fun h => not_isHeckeCosetEigenfunctionAt_top F _ v _ _ (h ▸ R.hecke_eigen v hv),
-   fun h => not_isHeckeCosetEigenfunctionAt_bot F _ v _ _ (h ▸ R.hecke_eigen v hv)⟩
 
 theorem SmoothCuspRealizationAt.centralChar_apply_eq {pins : CarrierPins F}
     {Φ : HeckeEigensystem F ℂ} (R : SmoothCuspRealizationAt F pins Φ)
@@ -171,31 +125,6 @@ section Inhabitor
 
 variable (F)
 
-def degenerateZeroMeasurePins (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
-    (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F) : CarrierPins F where
-  mS := ⊥
-  μ := 0
-  D := Set.univ
-  Z := ⊤
-  U := U
-  gen := gen
-  nS := ⊥
-  ν := 0
-
-theorem isSmoothCuspAutomorphicFnAt_one_zeroMeasure
-    (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
-    (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F) :
-    IsSmoothCuspAutomorphicFnAt F (degenerateZeroMeasurePins F U gen)
-      (1 : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ) (fun _ => (1 : ℂ)) := by
-  refine ⟨⟨isAutomorphicFnAt_one_trivial F _ ?_, ?_⟩, isKfSmooth_const F 1⟩
-  · have hμ : (degenerateZeroMeasurePins F U gen).μ
-        = (0 : @Measure _ (degenerateZeroMeasurePins F U gen).mS) := rfl
-    rw [hμ]; simp only [Measure.coe_zero, Pi.zero_apply]; exact ENNReal.zero_lt_top
-  · intro g
-    have hν : (degenerateZeroMeasurePins F U gen).ν
-        = (0 : @Measure _ (degenerateZeroMeasurePins F U gen).nS) := rfl
-    rw [hν]; unfold constantTerm; exact integral_zero_measure _
-
 def degenerateEigensystem (N : Ideal (𝓞 F)) (hN : N ≠ ⊥) : HeckeEigensystem F ℂ where
   level := N
   level_ne_bot := hN
@@ -208,28 +137,6 @@ def degenerateEigensystem (N : Ideal (𝓞 F)) (hN : N ≠ ⊥) : HeckeEigensyst
 
 @[simp] theorem degenerateEigensystem_b (N : Ideal (𝓞 F)) (hN : N ≠ ⊥)
     (v : HeightOneSpectrum (𝓞 F)) : (degenerateEigensystem F N hN).b v = 1 := rfl
-
-def smoothCuspRealizationAt_one_of_cosetSystems
-    (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
-    (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F) (N : Ideal (𝓞 F)) (hN : N ≠ ⊥)
-    (hsys : ∀ v : HeightOneSpectrum (𝓞 F),
-      ∃ reps : Fin (Ideal.absNorm v.asIdeal + 1) → AdelicGL2 (𝓞 F) F,
-        IsHeckeCosetSystem (U N) (gen v) reps) :
-    SmoothCuspRealizationAt F (degenerateZeroMeasurePins F U gen)
-      (degenerateEigensystem F N hN) where
-  toFun := fun _ => 1
-  exists_ne_zero := ⟨1, one_ne_zero⟩
-  centralChar := 1
-  smoothCusp := isSmoothCuspAutomorphicFnAt_one_zeroMeasure F U gen
-  level_invariant := fun _ _ _ => rfl
-  exceptionalSet := ∅
-  hecke_eigen := fun v _ => by
-    obtain ⟨reps, hreps⟩ := hsys v
-    refine ⟨reps, hreps, fun g => ?_⟩
-    rw [heckeCosetSum_const, degenerateEigensystem_a, mul_one, mul_one]
-    push_cast
-    ring
-  central_eigen := fun v _ g => by simp only [degenerateEigensystem_b, one_mul]
 
 end Inhabitor
 

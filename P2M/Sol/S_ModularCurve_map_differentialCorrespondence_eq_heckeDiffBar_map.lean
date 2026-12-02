@@ -132,10 +132,6 @@ theorem kappa_D (ι : F →ₐ[K] FE) (g : F) :
   rw [kappa_apply, Differential.pullbackAlong_D, KaehlerDifferential.map_D]
   rfl
 
-theorem kappa_smul_D (ι : F →ₐ[K] FE) (f g : F) :
-    kappa K E ι (f • D K F g) = ι f • D E FE (ι g) := by
-  rw [kappa_smul, kappa_D]
-
 end
 
 theorem kappa_pullbackAlong {K E F F' FE F'E : Type*} [Field K] [Field E] [Field F] [Field F'] [Field FE]
@@ -175,15 +171,6 @@ omit [IsScalarTower K E F'E] [Algebra K F'E] [Algebra E F'E] [Field F'E] [Algebr
 
 theorem eF_tmul (eF : E ⊗[K] F ≃ₐ[E] FE) (c : E) (f : F) : eF (c ⊗ₜ f) = c • iota eF f := by
   rw [iota_apply, ← map_smul, TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-
-theorem phiE_eF (eF : E ⊗[K] F ≃ₐ[E] FE) (eF' : E ⊗[K] F' ≃ₐ[E] F'E) (φ : F →ₐ[K] F') (φE : FE →ₐ[E] F'E)
-    (hcomm : ∀ f, φE (iota eF f) = iota eF' (φ f)) (t : E ⊗[K] F) :
-    φE (eF t) = eF' (Algebra.TensorProduct.map (AlgHom.id E E) φ t) := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul c f =>
-    rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, eF_tmul, eF_tmul, map_smul, hcomm]
-  | add x y hx hy => simp only [map_add, hx, hy]
 
 theorem span_iota_basis_eq_top (eF : E ⊗[K] F ≃ₐ[E] FE) (eF' : E ⊗[K] F' ≃ₐ[E] F'E)
     (φ : F →ₐ[K] F') (φE : FE →ₐ[E] F'E) (hcomm : ∀ f, φE (iota eF f) = iota eF' (φ f))

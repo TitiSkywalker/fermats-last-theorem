@@ -30,18 +30,6 @@ section Generic
 
 variable {L : Type*} [Field L] {F : Type*} [Field F] [Algebra L F]
 
-theorem evalAt_zero' (P : Place L F) (hP : P.IsRational) : P.evalAt (0 : F) = 0 := by
-  have h := evalAt_sub_of_mem P hP (one_mem P.toValuationSubring) (one_mem P.toValuationSubring)
-  rwa [sub_self, sub_self] at h
-
-theorem evalAt_add_of_mem (P : Place L F) (hP : P.IsRational) {f g : F}
-    (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f + g) = P.evalAt f + P.evalAt g := by
-  have h1 : f + g = f - (0 - g) := by ring
-  rw [h1, evalAt_sub_of_mem P hP hf (sub_mem (zero_mem _) hg),
-    evalAt_sub_of_mem P hP (zero_mem _) hg, evalAt_zero' P hP]
-  ring
-
 theorem evalAt_prod_of_mem (P : Place L F) (hP : P.IsRational) {ι : Type*} (t : Finset ι) (u : ι → F)
     (hu : ∀ i ∈ t, u i ∈ P.toValuationSubring) :
     (∏ i ∈ t, u i) ∈ P.toValuationSubring ∧ P.evalAt (∏ i ∈ t, u i) = ∏ i ∈ t, P.evalAt (u i) := by
@@ -286,17 +274,6 @@ theorem ord_lin (An : Annulus A F) {c : L} (hc0 : c ≠ 0) {P Q : Place L F} (hP
   unfold lin
   rw [P.ord_mul ((map_ne_zero _).mpr (inv_ne_zero (dn_ne_zero hc0))) (param_sub_ne_zero An hQ),
     ConstantReduction.ord_algebraMap P (inv_ne_zero (dn_ne_zero hc0)), zero_add, ord_param_sub An hP hQ]
-
-theorem lin_zero (An : Annulus A F) (c : L) : lin An c 0 = algebraMap L F c⁻¹ * An.param := by
-  unfold lin
-  rw [dn_of_le (by rw [Valuation.map_zero]; exact zero_le'), map_zero, sub_zero]
-
-theorem cls_zero (c : L) : cls A c 0 = 0 := by
-  rw [cls_eq c 0 (by rw [mul_zero]; exact A.zero_mem)]
-  rw [show (⟨c⁻¹ * 0, _⟩ : A) = 0 from Subtype.ext (by simp), map_zero]
-
-theorem ell_zero (c : L) : ell A c 0 = RatFunc.X := by
-  rw [ell_of_le (by rw [Valuation.map_zero]; exact zero_le'), cls_zero, map_zero, sub_zero, RatFunc.algebraMap_X]
 
 end Data
 

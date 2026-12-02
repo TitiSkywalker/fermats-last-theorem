@@ -177,12 +177,6 @@ theorem hmul_hmul_inv (h : GL (Fin 2) F) (u : F × F) : hmul p h (hmul p h⁻¹ 
   · simp only []
     linear_combination u.1 * h10 + u.2 * h11
 
-theorem hz_mul_upperUnipotent3_zero (h : GL (Fin 2) F) (c : F × F) :
-    hz p h * ((upperUnipotent3 0 c.2 c.1 : LocalGL3 p) : Matrix (Fin 3) (Fin 3) F) = hcol p h (hmul p h c) := by
-  rw [hz_mul_upperUnipotent3]
-  congr 1
-  rw [upperUnipotent2_zero, mul_one]
-
 end B1aS1
 
 namespace B1ajf

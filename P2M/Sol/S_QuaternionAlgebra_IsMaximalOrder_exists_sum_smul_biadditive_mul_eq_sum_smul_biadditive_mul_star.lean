@@ -36,12 +36,7 @@ theorem trd_smul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd (c • x) = c * trd x := 
 theorem trd_neg' (x : ℍ[ℚ, a, b]) : trd (-x) = -trd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x; simp [trd]
 
-theorem trd_sub' (x y : ℍ[ℚ, a, b]) : trd (x - y) = trd x - trd y := by
-  rw [sub_eq_add_neg, trd_add', trd_neg']; ring
-
 theorem trd_one' : trd (1 : ℍ[ℚ, a, b]) = 2 := by simp [trd]
-
-theorem trd_coe' (r : ℚ) : trd ((r : ℚ) : ℍ[ℚ, a, b]) = 2 * r := by simp [trd]
 
 theorem sq_eq_smul_of_re_eq_zero {x : ℍ[ℚ, a, b]} (h : x.re = 0) : x * x = (-nrd x) • (1 : ℍ[ℚ, a, b]) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
@@ -75,9 +70,6 @@ theorem star_eq_neg_of_re_eq_zero {μ : ℍ[ℚ, a, b]} (h : μ.re = 0) : star �
   obtain ⟨m₀, m₁, m₂, m₃⟩ := μ
   simp at h; subst h
   ext <;> simp
-
-theorem re_eq_zero_iff_trd {x : ℍ[ℚ, a, b]} : x.re = 0 ↔ trd x = 0 := by
-  simp [trd]
 
 theorem re_part_of_central {x : ℍ[ℚ, a, b]} (ha : a ≠ 0) (hb : b ≠ 0)
     (hi : x * ⟨0, 1, 0, 0⟩ = ⟨0, 1, 0, 0⟩ * x) (hj : x * ⟨0, 0, 1, 0⟩ = ⟨0, 0, 1, 0⟩ * x) :
@@ -167,10 +159,6 @@ theorem sigma_smul (c : ℚ) (v : ℍ[ℚ, a, b]) :
     sigma (q := q) (q' := q') μ (c • v) = c • sigma (q := q) (q' := q') μ v := by
   unfold sigma
   rw [show Star.star (c • v) = c • Star.star v by ext <;> simp, mul_smul_comm, smul_mul_assoc, smul_comm]
-
-theorem sigma_sub (u v : ℍ[ℚ, a, b]) :
-    sigma (q := q) (q' := q') μ (u - v) = sigma (q := q) (q' := q') μ u - sigma (q := q) (q' := q') μ v := by
-  rw [sub_eq_add_neg, sigma_add, ← neg_one_smul ℚ v, sigma_smul, neg_one_smul, ← sub_eq_add_neg]
 
 include hμ in
 theorem sigma_mul (u v : ℍ[ℚ, a, b]) :
@@ -529,11 +517,6 @@ theorem dd_pos : 0 < dd hB hΛ μ hμ := by
     rcases hB.1 with h | h <;> linarith
   · exact absurd h0 (dd_ne_zero hB hΛ μ hμ)
   · exact hpos
-
-theorem rr_pos (i : Fin 4) : 0 < rr hB hΛ μ hμ i := by
-  have hs := sS_pos (q := q) (q' := q')
-  have hd := dd_pos hB hΛ μ hμ
-  fin_cases i <;> simp [rr] <;> positivity
 
 end BasisPart
 

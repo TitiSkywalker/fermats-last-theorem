@@ -28,10 +28,6 @@ noncomputable abbrev GA (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) := O.L.b
 
 noncomputable abbrev AA (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) := Λ.L.baseChange (resPt A ≫ Λ.σA)
 
-noncomputable abbrev ιG (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (m : ℕ) :
-    (GA O).schemeKer m ⟶ RelativeGroupLaw.baseChangeScheme (resPt A ≫ Λ.σA) O.g :=
-  pullback.fst ((GA O).schemeNsmul m) ((GA O).one (𝟙 _)).1
-
 noncomputable abbrev ιA (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (m : ℕ) :
     (AA O).schemeKer m ⟶ RelativeGroupLaw.baseChangeScheme (resPt A ≫ Λ.σA) Λ.f :=
   pullback.fst ((AA O).schemeNsmul m) ((AA O).one (𝟙 _)).1

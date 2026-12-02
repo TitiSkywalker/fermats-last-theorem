@@ -718,9 +718,6 @@ section Dictionary
 variable (A : ValuationSubring (AlgebraicClosure ℚ)) (L : IntermediateField ℚ (AlgebraicClosure ℚ))
   {p : ℕ}
 
-theorem coe_smul_ringOfIntegers (τ : L ≃ₐ[ℚ] L) (x : 𝓞 L) : ((τ • x : 𝓞 L) : L) = τ (x : L) :=
-  rfl
-
 variable [IsGalois ℚ L]
 
 private theorem _root_.ValuationSubring.map_restrictNormalHom_inertiaSubgroupIn_le :
@@ -771,22 +768,6 @@ private theorem _root_.ValuationSubring.card_map_restrictNormalHom_inertiaSubgro
     A.card_inertia_primeBelow_eq_ramificationIdx L hp hA]
 
 p2m_export "ValuationSubring" "card_map_restrictNormalHom_inertiaSubgroupIn"
-omit [IsGalois ℚ L] in
-
-theorem ramificationIdx_primeBelow_ne_zero (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) ≠ 0 :=
-  haveI := A.primeBelow_liesOver L hp hA
-  Ideal.IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver _
-    (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)
-
-theorem dvd_card_map_restrictNormalHom_inertiaSubgroupIn (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (z : L) {m a : ℕ} (hm : 0 < m) (hcop : Nat.Coprime a m)
-    (hval : A.valuation (algebraMap L (AlgebraicClosure ℚ) z) ^ m =
-      A.valuation (p : AlgebraicClosure ℚ) ^ a) :
-    m ∣ Nat.card ((A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L)) := by
-  rw [A.card_map_restrictNormalHom_inertiaSubgroupIn L hp hA]
-  exact A.dvd_ramificationIdx_of_valuation_pow_eq L hp hA z hm hcop hval
-
 private theorem _root_.ValuationSubring.map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff (hp : p.Prime) (hA : A.LiesOverPrime p) :
     (A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L) = ⊥ ↔
       Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) = 1 := by
@@ -807,46 +788,12 @@ private theorem _root_.ValuationSubring.ramificationIdx_primeBelow_eq_one_iff_is
 
 p2m_export "ValuationSubring" "ramificationIdx_primeBelow_eq_one_iff_isUnramifiedAt"
 
-theorem map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff_isUnramifiedAt (hp : p.Prime)
-    (hA : A.LiesOverPrime p) :
-    (A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L) = ⊥ ↔
-      Algebra.IsUnramifiedAt ℤ (A.primeBelow L) := by
-  rw [A.map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff L hp hA,
-    A.ramificationIdx_primeBelow_eq_one_iff_isUnramifiedAt L hp hA]
-
 end Dictionary
 p2m_reactivate "P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow.B6Inertia"
 
 section Extension
 
 variable (L : IntermediateField ℚ (AlgebraicClosure ℚ)) {p : ℕ}
-
-theorem exists_liesOverPrime_primeBelow_eq (𝔔 : Ideal (𝓞 L)) [h𝔔 : 𝔔.IsMaximal]
-    (hp𝔔 : (p : 𝓞 L) ∈ 𝔔) :
-    ∃ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime p ∧ A.primeBelow L = 𝔔 := by
-
-  let g : 𝓞 L →+* AlgebraicClosure ℚ :=
-    (algebraMap L (AlgebraicClosure ℚ)).comp (algebraMap (𝓞 L) L)
-  let e : 𝓞 L →+* g.range := g.rangeRestrict
-  have he : Function.Surjective e := g.rangeRestrict_surjective
-  have hg_inj : Function.Injective g := fun x y h =>
-    NumberField.RingOfIntegers.coe_injective ((algebraMap L (AlgebraicClosure ℚ)).injective h)
-  have he_inj : Function.Injective e := fun x y hxy => hg_inj (congrArg Subtype.val hxy :)
-  let I : Ideal g.range := 𝔔.map e
-  have hIcomap : I.comap e = 𝔔 := by
-    rw [Ideal.comap_map_of_surjective e he, Ideal.comap_bot_of_injective e he_inj, sup_bot_eq]
-  have hI : I ≠ ⊤ := fun htop => h𝔔.ne_top (by rw [← hIcomap, htop, Ideal.comap_top])
-  obtain ⟨A, hSA, hIA⟩ := Ideal.image_subset_nonunits_valuationSubring (A := g.range) I hI
-  have hle : 𝔔 ≤ A.primeBelow L := by
-    intro x hx
-    rw [mem_primeBelow_iff_mem_nonunits]
-    exact hIA ⟨e x, Ideal.mem_map_of_mem e hx, rfl⟩
-  have heq : A.primeBelow L = 𝔔 := (h𝔔.eq_of_le (A.primeBelow_isPrime L).ne_top hle).symm
-  refine ⟨A, ?_, heq⟩
-  have := hle hp𝔔
-  rw [mem_primeBelow_iff_mem_nonunits] at this
-  change algebraMap L (AlgebraicClosure ℚ) (algebraMap (𝓞 L) L (p : 𝓞 L)) ∈ A.nonunits at this
-  rwa [map_natCast, map_natCast] at this
 
 end Extension
 p2m_reactivate "P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow.B6Inertia"
@@ -955,28 +902,6 @@ private theorem _root_.ValuationSubring.liesOverPrime_pointwise_smul_iff (g : Al
 
 p2m_export "ValuationSubring" "liesOverPrime_pointwise_smul_iff"
 
-theorem center_pointwise_smul (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    (g • A).center = g • A.center := by
-  ext b
-  rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, mem_center_iff, mem_center_iff,
-    ← mem_nonunits_iff, ← mem_nonunits_iff, mem_nonunits_pointwise_smul_iff]
-  rfl
-
-theorem le_of_center_le (hp : p.Prime) (hA : A.LiesOverPrime p) (h : A'.center ≤ A.center) :
-    A ≤ A' := by
-  intro a ha
-  obtain ⟨x, s, hs, hax⟩ := A.exists_integralClosure_mul_eq_of_mem hp hA a ha
-  have hvs : A'.valuation (s : AlgebraicClosure ℚ) = 1 :=
-    A'.valuation_eq_one_of_notMem_center fun h' => hs (h h')
-  have hs0 : (s : AlgebraicClosure ℚ) ≠ 0 := fun h0 => by
-    rw [h0, map_zero] at hvs; exact zero_ne_one hvs
-  rw [← A'.valuation_le_one_iff, (eq_div_iff hs0).mpr hax, map_div₀, hvs, div_one]
-  exact (A'.valuation_le_one_iff _).mpr (A'.coe_integralClosure_mem x)
-
-theorem eq_of_center_eq (hp : p.Prime) (hA : A.LiesOverPrime p) (hA' : A'.LiesOverPrime p)
-    (h : A.center = A'.center) : A = A' :=
-  le_antisymm (le_of_center_le A A' hp hA h.ge) (le_of_center_le A' A hp hA' h.le)
-
 private theorem _root_.ValuationSubring.under_int_center (hp : p.Prime) (hA : A.LiesOverPrime p) :
     A.center.under ℤ = Ideal.span {(p : ℤ)} := by
   refine ((span_natCast_isMaximal hp).eq_of_le (Ideal.IsPrime.under ℤ _).ne_top ?_).symm
@@ -984,53 +909,6 @@ private theorem _root_.ValuationSubring.under_int_center (hp : p.Prime) (hA : A.
   exact A.natCast_mem_center hA
 
 p2m_export "ValuationSubring" "under_int_center"
-
-theorem exists_algEquiv_smul_eq_of_liesOverPrime' (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (hA' : A'.LiesOverPrime p) :
-    ∃ g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, g • A = A' := by
-  classical
-  letI : TopologicalSpace (integralClosure ℤ (AlgebraicClosure ℚ)) := ⊥
-  haveI : DiscreteTopology (integralClosure ℤ (AlgebraicClosure ℚ)) := ⟨rfl⟩
-  haveI : ContinuousSMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-      (integralClosure ℤ (AlgebraicClosure ℚ)) := by
-    refine continuousSMul_iff_stabilizer_isOpen.mpr fun b => ?_
-    haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {(b : AlgebraicClosure ℚ)}) :=
-      IntermediateField.adjoin.finiteDimensional
-        (Algebra.IsIntegral.isIntegral (b : AlgebraicClosure ℚ))
-    refine Subgroup.isOpen_mono ?_
-      (IntermediateField.fixingSubgroup_isOpen
-        (IntermediateField.adjoin ℚ {(b : AlgebraicClosure ℚ)}))
-    intro g hg
-    rw [MulAction.mem_stabilizer_iff]
-    apply Subtype.ext
-    change g (b : AlgebraicClosure ℚ) = b
-    rw [IntermediateField.mem_fixingSubgroup_iff] at hg
-    exact hg _ (IntermediateField.mem_adjoin_simple_self ℚ (b : AlgebraicClosure ℚ))
-  haveI : Algebra.IsInvariant ℤ (integralClosure ℤ (AlgebraicClosure ℚ))
-      (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) := ⟨fun b hb => by
-    have hb' : (b : AlgebraicClosure ℚ) ∈ Set.range (algebraMap ℚ (AlgebraicClosure ℚ)) := by
-      rw [InfiniteGalois.mem_range_algebraMap_iff_fixed]
-      intro g
-      exact congrArg (fun z : integralClosure ℤ (AlgebraicClosure ℚ) => (z : AlgebraicClosure ℚ))
-        (hb g)
-    obtain ⟨y, hy⟩ := hb'
-    have hyint : IsIntegral ℤ y := by
-      obtain ⟨q, hq, hq0⟩ := (b.2 : IsIntegral ℤ (b : AlgebraicClosure ℚ))
-      refine ⟨q, hq, (algebraMap ℚ (AlgebraicClosure ℚ)).injective ?_⟩
-      rw [Polynomial.hom_eval₂, map_zero, hy]
-      convert hq0 using 2 <;> first | rfl | exact Subsingleton.elim _ _
-    obtain ⟨z, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.mp hyint
-    refine ⟨z, Subtype.ext ?_⟩
-    rw [← hy]
-    change algebraMap ℤ (AlgebraicClosure ℚ) z =
-      algebraMap ℚ (AlgebraicClosure ℚ) (algebraMap ℤ ℚ z)
-    exact (IsScalarTower.algebraMap_apply ℤ ℚ (AlgebraicClosure ℚ) z)⟩
-  have hunder : A.center.under ℤ = A'.center.under ℤ := by
-    rw [A.under_int_center hp hA, A'.under_int_center hp hA']
-  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite (A := ℤ)
-    (G := AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) A.center A'.center hunder
-  refine ⟨g, eq_of_center_eq _ _ hp ((A.liesOverPrime_pointwise_smul_iff g).mpr hA) hA' ?_⟩
-  rw [center_pointwise_smul, ← hg]
 
 end Transitivity
 p2m_reactivate "P2MW.S_ValuationSubring_exists_mem_inertiaSubgroupIn_apply_eq_pow.B6Inertia"

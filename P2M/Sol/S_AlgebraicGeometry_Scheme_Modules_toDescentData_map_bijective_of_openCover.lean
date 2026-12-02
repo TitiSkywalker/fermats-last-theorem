@@ -173,14 +173,6 @@ theorem restrictFunctorCongr_rfl_hom_app {X' Y : Scheme.{u}} (f : X' ⟶ Y) [IsO
   simp
   rfl
 
-theorem restrictFunctorCongr_rfl_inv_app {X' Y : Scheme.{u}} (f : X' ⟶ Y) [IsOpenImmersion f] (M : Y.Modules) :
-    (restrictFunctorCongr (rfl : f = f)).inv.app M = 𝟙 _ := by
-  apply Scheme.Modules.hom_ext
-  intro U
-  change M.presheaf.map (eqToHom (rfl : f ''ᵁ U = f ''ᵁ U)).op = _
-  simp
-  rfl
-
 section CruxApp
 
 variable {Z' Z X₁ X₂ : Scheme.{u}} (e : Z' ⟶ Z) (f₁ : Z ⟶ X₁) (f₂ : Z ⟶ X₂)
@@ -516,8 +508,6 @@ noncomputable def gluePresheafHom : L₁.presheaf ⟶ L₂.presheaf where
 
 noncomputable def glueHom : L₁ ⟶ L₂ :=
   ⟨PresheafOfModules.homMk (gluePresheafHom ψ hψ hf) (fun W r m => glue_smul ψ hψ hf W.unop r m)⟩
-
-theorem glueHom_app (W : Y.Opens) (s : Γ(L₁, W)) : (glueHom ψ hψ hf).app W s = glue ψ hψ hf W s := rfl
 
 include hψ in
 

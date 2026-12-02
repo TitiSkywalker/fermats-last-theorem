@@ -41,14 +41,6 @@ lemma awayι_eq_specMap_awayCongr_comp {s s' : A} (e : s = s') {i : ℕ} (hs : s
   have : (awayCongr 𝒜 (rfl : s = s)).toRingHom = RingHom.id _ := rfl
   rw [this, CommRingCat.ofHom_id, Spec.map_id, Category.id_comp]
 
-lemma fromZeroRingHom_eq_mk {s : A} {d : ℕ} (hs : s ∈ 𝒜 d) (r : 𝒜 0) :
-    fromZeroRingHom 𝒜 (Submonoid.powers s) r = Away.mk 𝒜 hs 0 (r : A) (by simpa using r.2) := by
-  apply val_injective
-  rw [Away.val_mk]
-  show Localization.mk (r : A) _ = Localization.mk (r : A) _
-  congr 1
-  exact Subtype.ext (pow_zero s).symm
-
 end AwayCongr
 
 end BCOAux

@@ -110,12 +110,6 @@ theorem dvd (hA : IsWidthAdjoint w T A) (i j : ι) : (w j : ℤ) ∣ (w i : ℤ)
 theorem widthAdjoint_eq (hw : ∀ i, 0 < w i) (hA : IsWidthAdjoint w T A) : widthAdjoint w T = A :=
   (isWidthAdjoint_widthAdjoint hA.dvd).unique hw hA
 
-theorem symm (hA : IsWidthAdjoint w T A) : IsWidthAdjoint w A T := fun i j => (hA j i).symm
-
-theorem apply_eq (hw : ∀ i, 0 < w i) (hA : IsWidthAdjoint w T A) (j i : ι) :
-    A j i = ((w i : ℤ) * T i j) / (w j : ℤ) := by
-  rw [← hA.widthAdjoint_eq hw, widthAdjoint_apply]
-
 theorem mul [Fintype ι] (hA : IsWidthAdjoint w T A) (hB : IsWidthAdjoint w S B) :
     IsWidthAdjoint w (T * S) (B * A) := by
   intro i j
@@ -221,14 +215,6 @@ theorem permMat_rowsum [Fintype ι] [DecidableEq ι] (σ : Equiv.Perm ι) (i : �
   · intro h
     exact absurd (Finset.mem_univ _) h
 
-theorem isWidthAdjoint_permMat_transpose [DecidableEq ι] {w : ι → ℕ} (σ : Equiv.Perm ι)
-    (hw : ∀ j, w (σ j) = w j) : IsWidthAdjoint w (permMat σ) (permMat σ).transpose := by
-  intro i j
-  simp only [Matrix.transpose_apply, permMat_apply]
-  by_cases h : i = σ j
-  · subst h; simp [hw]
-  · simp [h]
-
 theorem intertwine_transpose_of_perm [Fintype ι] [DecidableEq ι] {ι' : Type*} [Fintype ι'] [DecidableEq ι']
     (Am : Matrix ι' ι ℤ) (σ : Equiv.Perm ι) (τ : Equiv.Perm ι')
     (h : Am * permMat σ = permMat τ * Am) :
@@ -289,12 +275,6 @@ theorem mem_badPrimes_iff (ℓ : Nat.Primes) : ℓ ∈ badPrimes M s q' ↔ (ℓ
   have hne : (M * q') * s ≠ 0 :=
     Nat.mul_ne_zero (Nat.mul_ne_zero (NeZero.ne M) (Fact.out : q'.Prime).ne_zero) (NeZero.ne s)
   exact ⟨fun h => h.2.1, fun h => ⟨ℓ.2, h, hne⟩⟩
-
-theorem s_mem_badPrimes : (⟨s, hs⟩ : Nat.Primes) ∈ badPrimes M s q' :=
-  (mem_badPrimes_iff M s q' _).2 (dvd_mul_left s _)
-
-theorem q'_mem_badPrimes : (⟨q', Fact.out⟩ : Nat.Primes) ∈ badPrimes M s q' :=
-  (mem_badPrimes_iff M s q' _).2 ((dvd_mul_left q' M).mul_right s)
 
 include hs in
 theorem mem_badPrimes_cases (ℓ : Nat.Primes) (h : ℓ ∈ badPrimes M s q') :
@@ -849,11 +829,6 @@ theorem heckeOffDiagDivides_pair (ℓ : Nat.Primes) (hℓ : ¬ (ℓ : ℕ) ∣ (
   ⟨divE M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb)),
     divV M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb))⟩
 
-theorem heckeWeightSymm_pair (ℓ : Nat.Primes) (hℓ : ¬ (ℓ : ℕ) ∣ (M * q') * s) :
-    HeckeWeightSymm (fun e : ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A)) => ((SSLevelDatum.degeneracyData X).w e : ℕ)) (X.edgeHecke ℓ).transpose ∧ HeckeWeightSymm (fun v : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) => ((Nat.toPNat' (placeWidth M v.1)) : ℕ)) (X.vertexHecke ℓ).transpose :=
-  ⟨symE_off M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb)),
-    symV_off M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ (fun hb => hℓ ((mem_badPrimes_iff M s q' ℓ).1 hb))⟩
-
 end Laws
 
 end Frame
@@ -1037,11 +1012,6 @@ theorem tVadj_comm (ℓ ℓ' : Nat.Primes) (x : ↥(characterLattice V)) : Q.tVa
   show (Q.adjV ℓ).mulVec ((Q.adjV ℓ').mulVec x.1) = (Q.adjV ℓ').mulVec ((Q.adjV ℓ).mulVec x.1)
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, (Q.commAdjV ℓ ℓ').eq]
 
-theorem tVadj_s : Q.tVadj Q.s = Q.tV Q.s := by
-  apply LinearMap.ext; intro x; apply Subtype.ext
-  show (Q.adjV Q.s).mulVec x.1 = (Q.TV Q.s).mulVec x.1
-  rw [Q.adjV_s]
-
 theorem compS_diag_comm (ℓ : Nat.Primes) (x : ↥(characterLattice V) × ↥(characterLattice V)) :
     Q.compS (LinearMap.prodMap (Q.tV ℓ) (Q.tV ℓ) x) = LinearMap.prodMap (Q.tV ℓ) (Q.tV ℓ) (Q.compS x) := by
   apply Prod.ext
@@ -1212,33 +1182,6 @@ theorem dual_restrict_surjective_of_saturated {ι : Type} [Fintype ι] (L Y : Su
   show ((π (Submodule.inclusion hYL y) : ↥L) : ι → ℤ) = (y : ι → ℤ)
   rw [hπy]
   rfl
-
-theorem finrank_eq_of_natCard_eq {k A B : Type} [Field k] [AddCommGroup A] [Module k A] [AddCommGroup B] [Module k B]
-    [Finite A] [Finite B] (h : Nat.card A = Nat.card B) : Module.finrank k A = Module.finrank k B := by
-  by_cases hk : Finite k
-  · haveI := Fintype.ofFinite k
-    haveI := Fintype.ofFinite A
-    haveI := Fintype.ofFinite B
-    haveI : Module.Finite k A := Module.Finite.of_finite
-    haveI : Module.Finite k B := Module.Finite.of_finite
-    have hA := Module.card_eq_pow_finrank (K := k) (V := A)
-    have hB := Module.card_eq_pow_finrank (K := k) (V := B)
-    rw [Nat.card_eq_fintype_card, Nat.card_eq_fintype_card, hA, hB] at h
-    exact Nat.pow_right_injective Fintype.one_lt_card h
-  ·
-    rw [not_finite_iff_infinite] at hk
-    have hsub : ∀ (C : Type) [AddCommGroup C] [Module k C] [Finite C], Subsingleton C := by
-      intro C _ _ _
-      by_contra hC
-      rw [not_subsingleton_iff_nontrivial] at hC
-      obtain ⟨c, hc⟩ := exists_ne (0 : C)
-      have hinj : Function.Injective fun a : k => a • c := smul_left_injective k hc
-      haveI := hk
-      haveI := Finite.of_injective _ hinj
-      exact not_finite k
-    haveI := hsub A
-    haveI := hsub B
-    rw [Module.finrank_zero_of_subsingleton, Module.finrank_zero_of_subsingleton]
 
 theorem subsingleton_of_two_smul_surjective (W : Type) [AddCommGroup W] [Module.Finite ℤ W] [Module.Free ℤ W]
     (h2 : Function.Surjective fun w : W => (2 : ℤ) • w) : Subsingleton W := by
@@ -1907,46 +1850,6 @@ theorem tEadj_eq_charAction (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (y : ↥(cha
   funext j
   simp [heckeDivisorAction_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply]
 
-theorem tVadj_eq_charAction (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (y : ↥(characterLattice V)) :
-    Q.tVadj ℓ y = heckeCharacterAction (Q.TV ℓ).transpose (Q.rowV ℓ hℓ) y := by
-  apply Subtype.ext
-  show (Q.adjV ℓ).mulVec y.1 = heckeDivisorAction (Q.TV ℓ).transpose y.1
-  rw [Q.adjV_off ℓ hℓ]
-  funext j
-  simp [heckeDivisorAction_apply, Matrix.mulVec, dotProduct, Matrix.transpose_apply]
-
-theorem flankV (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (ψ : Module.Dual ℤ ↥(characterLattice V)) :
-    ∃ z : ↥(characterLattice V),
-      (heckeCharacterAction (Q.TV ℓ).transpose (Q.rowV ℓ hℓ)).dualMap ψ - ((((ℓ : ℕ) : ℤ) + 1) • ψ) = gramMap Q.wV z := by
-  have key := ModularCurve.heckeComponentAction_eq_nsmul_of_offDiagDivides (e := Q.wV)
-    Q.wV_pos (Q.rowV ℓ hℓ) (Q.symV_off ℓ hℓ) (Q.divV ℓ hℓ) (componentGroupProj Q.wV ψ)
-  rw [componentGroupProj_heckeComponentAction, ← map_zsmul, ← sub_eq_zero, ← map_sub] at key
-  obtain ⟨z, hz⟩ := LinearMap.mem_range.1 ((Submodule.Quotient.mk_eq_zero _).1 key)
-  exact ⟨z, hz.symm⟩
-
-theorem flankX (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (φ : Q.Xd) :
-    ∃ x : Q.Xp, (heckeGen ℓ - (((ℓ : ℕ) : HeckeAlg) + 1)) • φ = Q.gX x := by
-  have hne : ℓ ≠ Q.s := fun h => hℓ (h ▸ Q.s_mem)
-  set Φ : Module.Dual ℤ (↥(characterLattice V) × ↥(characterLattice V)) := id φ with hΦ
-  obtain ⟨z₁, h₁⟩ := Q.flankV ℓ hℓ (Φ ∘ₗ LinearMap.inl ℤ _ _)
-  obtain ⟨z₂, h₂⟩ := Q.flankV ℓ hℓ (Φ ∘ₗ LinearMap.inr ℤ _ _)
-  refine ⟨(id (z₁, z₂) : Q.Xp), ?_⟩
-  rw [sub_smul, Q.Xd_heckeGen_smul, natCast_add_one_smul]
-  refine LinearMap.ext fun y => ?_
-  have hsplit : ∀ p : ↥(characterLattice V) × ↥(characterLattice V),
-      Φ p = Φ (LinearMap.inl ℤ _ _ p.1) + Φ (LinearMap.inr ℤ _ _ p.2) := by
-    intro p
-    rw [← map_add, LinearMap.inl_apply, LinearMap.inr_apply, Prod.mk_add_mk, add_zero, zero_add]
-  show Φ (Q.tXadj ℓ y) - ((((ℓ : ℕ) : ℤ) + 1) • Φ y) = gramMap Q.wV z₁ y.1 + gramMap Q.wV z₂ y.2
-  rw [tXadj, if_neg hne]
-  show Φ (Q.tVadj ℓ y.1, Q.tVadj ℓ y.2) - ((((ℓ : ℕ) : ℤ) + 1) • Φ y) = gramMap Q.wV z₁ y.1 + gramMap Q.wV z₂ y.2
-  have e1 := LinearMap.congr_fun h₁ y.1
-  have e2 := LinearMap.congr_fun h₂ y.2
-  simp only [LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.dualMap_apply, LinearMap.comp_apply] at e1 e2
-  rw [hsplit (Q.tVadj ℓ y.1, Q.tVadj ℓ y.2), hsplit y, Q.tVadj_eq_charAction ℓ hℓ, Q.tVadj_eq_charAction ℓ hℓ, ← e1, ← e2]
-  simp only [smul_eq_mul]
-  ring
-
 theorem flankL (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (m : Q.Ld) :
     ∃ l : Q.L, (heckeGen ℓ - (((ℓ : ℕ) : HeckeAlg) + 1)) • m = Q.gL l := by
   have key := ModularCurve.heckeComponentAction_eq_nsmul_of_offDiagDivides (e := fun e => (Q.D.w e : ℕ))
@@ -1965,12 +1868,6 @@ theorem flankL (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) (m : Q.Ld) :
   show (id m : Module.Dual ℤ ↥(characterLattice E)) (Q.tEadj ℓ y) = (id m : Module.Dual ℤ ↥(characterLattice E)) (heckeCharacterAction (Q.TE ℓ).transpose (Q.rowE ℓ hℓ) y)
   rw [Q.tEadj_eq_charAction ℓ hℓ]
 
-theorem hker (x : Q.Xp) (hx : Q.θ x = 0) (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) :
-    ∃ y : Q.Xp, (heckeGen ℓ - (((ℓ : ℕ) : HeckeAlg) + 1)) • x = Q.η • y := by
-  obtain ⟨l, rfl⟩ := Q.δ_surjective x
-  have hΘ : Q.Θ l = 0 := by rw [← θ_δ]; exact hx
-  exact Q.C1_applied.2.2.1 _ (fun φ => Q.flankX ℓ hℓ φ) l hΘ
-
 theorem hcoker (ψ : Q.Ψa) (ℓ : Nat.Primes) (hℓ : ℓ ∉ Q.S) :
     ∃ x : Q.Xp, (heckeGen ℓ - (((ℓ : ℕ) : HeckeAlg) + 1)) • ψ = Q.θ x := by
   obtain ⟨l, hl⟩ := Q.C1_applied.2.2.2 _ (fun m => Q.flankL ℓ hℓ m) ψ
@@ -1981,33 +1878,9 @@ p2m_reactivate "P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComp
 
 section Count
 
-theorem natCard_Xp_eq_natCard_Ψa (𝔪 : Ideal HeckeAlg) [𝔪.IsMaximal] (heis : ¬ IsEventuallyEisenstein 𝔪)
-    (hη : Q.η ∈ 𝔪) :
-    Nat.card (Q.Xp ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Q.Xp))) = Nat.card (Q.Ψa ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Q.Ψa))) :=
-  RibetLevelLowering.natCard_quotient_eq_natCard_quotient_of_eisenstein_ker_of_eisenstein_coker
-    Q.θ Q.η Q.S (fun x hx ℓ hℓ => Q.hker x hx ℓ hℓ) (fun ψ ℓ hℓ => Q.hcoker ψ ℓ hℓ) 𝔪 heis hη
-
 theorem finite_Xp_quot (𝔪 : Ideal HeckeAlg) [𝔪.IsMaximal] : Finite (Q.Xp ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Q.Xp))) :=
   finite_quot_smul_top Q.Xp
     (inferInstanceAs (Module.Finite ℤ (↥(characterLattice V) × ↥(characterLattice V)))) 𝔪
-
-theorem finite_Ψa_quot (𝔪 : Ideal HeckeAlg) [𝔪.IsMaximal] : Finite (Q.Ψa ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Q.Ψa))) :=
-  finite_quot_smul_top Q.Ψa
-    (Module.Finite.of_surjective ((LinearMap.range Q.gY).mkQ.restrictScalars ℤ ∘ₗ
-        (AddMonoidHom.id (Module.Dual ℤ ↥(ribbonKernel Q.D))).toIntLinearMap) (by
-      intro c
-      obtain ⟨φ, rfl⟩ := Submodule.mkQ_surjective (LinearMap.range Q.gY) c
-      exact ⟨(id φ : Module.Dual ℤ ↥(ribbonKernel Q.D)), rfl⟩)) 𝔪
-
-theorem finrank_Xp_eq_finrank_Ψa (𝔪 : Ideal HeckeAlg) [𝔪.IsMaximal] (heis : ¬ IsEventuallyEisenstein 𝔪)
-    (hη : Q.η ∈ 𝔪) :
-    Module.finrank (HeckeAlg ⧸ 𝔪) (Q.Xp ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Q.Xp))) =
-      Module.finrank (HeckeAlg ⧸ 𝔪) (Q.Ψa ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Q.Ψa))) :=
-  by
-  haveI := Q.finite_Xp_quot 𝔪
-  haveI := Q.finite_Ψa_quot 𝔪
-  letI := Ideal.Quotient.field 𝔪
-  exact finrank_eq_of_natCard_eq (k := HeckeAlg ⧸ 𝔪) (Q.natCard_Xp_eq_natCard_Ψa 𝔪 heis hη)
 
 end Count
 p2m_reactivate "P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice.RibetAssembly69 P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice.RibetAssembly69.InstAdj"
@@ -2228,29 +2101,6 @@ theorem finrank_quot_eq_of_linearEquiv {A B : Type} [AddCommGroup A] [Module Hec
         exact g.map_smul r x }
   exact g'.finrank_eq
 
-theorem finrank_quotient_eq_finrank_heckeTorsion
-    {Xo : Type} [AddCommGroup Xo] [Module HeckeAlg Xo]
-    (e : Xo ≃+ (↥(characterLattice V) × ↥(characterLattice V)))
-    (hT : ∀ ℓ : Nat.Primes, ℓ ≠ Q.s → ∀ x : Xo,
-        ((e (heckeGen ℓ • x)).1 : V → ℤ) = (Q.TV ℓ).mulVec ((e x).1 : V → ℤ) ∧
-        ((e (heckeGen ℓ • x)).2 : V → ℤ) = (Q.TV ℓ).mulVec ((e x).2 : V → ℤ))
-    (hU : ∀ x : Xo,
-        ((e (heckeGen Q.s • x)).1 : V → ℤ) = (Q.TV Q.s).mulVec ((e x).1 : V → ℤ) - ((e x).2 : V → ℤ) ∧
-        ((e (heckeGen Q.s • x)).2 : V → ℤ) = ((Q.s : ℕ) : ℤ) • ((e x).1 : V → ℤ))
-    (H' : HeckeData Q.D) (hH' : H' = Q.H)
-    {Ψo : Type} [AddCommGroup Ψo] [Module HeckeAlg Ψo]
-    (eΨ : Ψo ≃+ ribbonComponentGroup Q.D)
-    (hΨ : ∀ (ℓ : Nat.Primes) (c : Ψo) (φ : Module.Dual ℤ ↥(ribbonKernel Q.D)),
-        eΨ c = ribbonComponentGroupProj Q.D φ →
-          eΨ (heckeGen ℓ • c) = ribbonComponentGroupProj Q.D (φ ∘ₗ heckeKernelMap H' ℓ))
-    (𝔪 : Ideal HeckeAlg) [𝔪.IsMaximal] (heis : ¬ IsEventuallyEisenstein 𝔪)
-    (hη : heckeGen Q.s ^ 2 - 1 ∈ 𝔪) :
-    Module.finrank (HeckeAlg ⧸ 𝔪) (Xo ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Xo))) =
-      Module.finrank (HeckeAlg ⧸ 𝔪) ↥(heckeTorsion Ψo 𝔪) := by
-  subst hH'
-  rw [finrank_quot_eq_of_linearEquiv (Q.eX e hT hU) 𝔪, Q.finrank_Xp_eq_finrank_Ψa 𝔪 heis hη,
-    Q.finrank_torsion_eq_finrank_Ψa eΨ hΨ 𝔪]
-
 end Engine
 p2m_reactivate "P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice.RibetAssembly69 P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice.RibetAssembly69.InstAdj"
 
@@ -2361,154 +2211,6 @@ theorem padj_comp_perm_of_hadj {E V : Type} [Fintype E] [Fintype V] [DecidableEq
 
 end InstPress
 p2m_reactivate "P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice.RibetAssembly69 P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice.RibetAssembly69.InstAdj P2MW.S_ModularCurve_SSLevelDatum_finrank_heckeTorsion_ribbonComponentGroup_le_finrank_quotient_of_addEquiv_prod_characterLattice.RibetAssembly69.EngineDatum"
-
-theorem face69_primary
-    (M s q' : ℕ) [NeZero M] [NeZero s] [Fact q'.Prime] (hs : s.Prime)
-    (hq5 : 5 ≤ q') (hsq' : s ≠ q') (hq'M : ¬ q' ∣ M) (hsM : ¬ s ∣ M)
-    (A : ValuationSubring (AlgebraicClosure ℚ))
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) q']
-    [Fintype ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A))]
-    [Fintype ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A))]
-    [DecidableEq ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A))]
-    [DecidableEq ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A))]
-    (X : SSLevelDatum q' (IsLocalRing.ResidueField ↥A) M s)
-    [Fact s.Prime] (hlaws : X.HeckeLaws)
-    {Xo : Type} [AddCommGroup Xo] [Module HeckeAlg Xo]
-    (e : Xo ≃+ (↥(characterLattice ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A))) × ↥(characterLattice ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)))))
-    (hT : ∀ ℓ : Nat.Primes, (ℓ : ℕ) ≠ s → ∀ x : Xo,
-        ((e (heckeGen ℓ • x)).1 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) = (X.vertexHecke ℓ).mulVec ((e x).1 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) ∧
-        ((e (heckeGen ℓ • x)).2 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) = (X.vertexHecke ℓ).mulVec ((e x).2 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ))
-    (hU : ∀ x : Xo,
-        ((e (heckeGen ⟨s, hs⟩ • x)).1 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) =
-            (X.vertexHecke ⟨s, hs⟩).mulVec ((e x).1 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) - ((e x).2 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) ∧
-        ((e (heckeGen ⟨s, hs⟩ • x)).2 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) = ((s : ℕ) : ℤ) • ((e x).1 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ))
-    {Ψo : Type} [AddCommGroup Ψo] [Module HeckeAlg Ψo]
-    (eΨ : Ψo ≃+ ribbonComponentGroup X.degeneracyData)
-    (hΨ : ∀ (ℓ : Nat.Primes) (c : Ψo) (φ : Module.Dual ℤ ↥(ribbonKernel X.degeneracyData)),
-        eΨ c = ribbonComponentGroupProj X.degeneracyData φ →
-          eΨ (heckeGen ℓ • c) = ribbonComponentGroupProj X.degeneracyData (φ ∘ₗ heckeKernelMap X.heckeData ℓ))
-    (𝔪 : Ideal HeckeAlg) [𝔪.IsMaximal] (heis : ¬ IsEventuallyEisenstein 𝔪)
-    (hη : heckeGen ⟨s, hs⟩ ^ 2 - 1 ∈ 𝔪) :
-    Module.finrank (HeckeAlg ⧸ 𝔪) (Xo ⧸ (𝔪 • (⊤ : Submodule HeckeAlg Xo))) =
-      Module.finrank (HeckeAlg ⧸ 𝔪) ↥(heckeTorsion Ψo 𝔪) := by
-  classical
-
-  obtain ⟨n₁, hn₁, n₂, hn₂, padj, hpadj, hcommE, hcommV, hinter, hkerS, hsymE, hsymV, hn₁eq, hn₂eq, hfrobE, hfrobV, hadj⟩ :=
-    ModularCurve.SSLevelDatum.exists_heckeRowSums_and_adjointPair_laws M s q' hs hq5 hsq' hq'M hsM A X
-
-  obtain ⟨c3_1, c3_2, c3_3, c3_4, c3_5⟩ :=
-    ModularCurve.SSLevelDatum.degeneracyMatrix_mulVec_padj_and_edgeHecke_companion_laws M s q' hs hq5 hsq' hq'M hsM A X padj hadj
-
-  obtain ⟨cb_a, cb_b, cb_inv, cb_w, cb_U⟩ :=
-    ModularCurve.SSLevelDatum.atkinLehnerPerm_swap_degeneracy_and_width_and_edgeHecke_adjoint M s q' hs hq5 hsq' hq'M hsM A X
-
-  have honto := ModularCurve.SSLevelDatum.exists_mem_characterLattice_degeneracyMatrix_mulVec_eq_pair M s q' hs hq5 hsq' hq'M hsM A X
-
-  have hPD : ∀ (N ℓ : ℕ) [NeZero N] [NeZero ℓ] [Fact ℓ.Prime],
-      (N : (IsLocalRing.ResidueField ↥A)) ≠ 0 → (ℓ : (IsLocalRing.ResidueField ↥A)) ≠ 0 →
-        AlgebraicCurve.HasPrincipalDivisors (IsLocalRing.ResidueField ↥A)
-          ↥(charLDegeneracyRoof (IsLocalRing.ResidueField ↥A) N ℓ) :=
-    fun N ℓ _ _ _ hN hℓ => ModularCurve.hasPrincipalDivisors_charLDegeneracyRoof (IsLocalRing.ResidueField ↥A) N ℓ hN hℓ
-  obtain ⟨adjE, adjV, hcAE, hcAV, hAE, hAV, hdegAE, hdegAV, hkerAE, hinterA, hAEoff, hAVoff, hAVs, hAEs⟩ :=
-    InstAdj.exists_widthAdjoint_pair M s q' hs hq5 hsq' hq'M hsM A X hPD
-  have hdiv := fun (ℓ : Nat.Primes) (hℓ : ¬ (ℓ : ℕ) ∣ (M * q') * s) =>
-    InstAdj.heckeOffDiagDivides_pair M s q' hs hq5 hsq' hq'M hsM A X hPD ℓ hℓ
-
-  have hM0 : M ≠ 0 := NeZero.ne M
-  have hq0 : q' ≠ 0 := (Fact.out : q'.Prime).ne_zero
-  have hs0 : s ≠ 0 := hs.ne_zero
-  have hmem : ∀ ℓ : Nat.Primes, ℓ ∈ badPrimes M s q' ↔ (ℓ : ℕ) ∣ (M * q') * s := mem_badPrimes_iff hM0 hq0 hs0
-  have hsmem : (⟨s, hs⟩ : Nat.Primes) ∈ badPrimes M s q' := (hmem _).2 (dvd_mul_left s (M * q'))
-  have hnot1 : ∀ ℓ : Nat.Primes, ℓ ∉ badPrimes M s q' → ¬ (ℓ : ℕ) ∣ (M * q') * s := fun ℓ h h' => h ((hmem ℓ).2 h')
-  have hnot2 : ∀ ℓ : Nat.Primes, ℓ ∉ badPrimes M s q' → ¬ (ℓ : ℕ) ∣ M * q' := fun ℓ h h' => h ((hmem ℓ).2 (dvd_mul_of_dvd_left h' s))
-  have hne_of : ∀ ℓ : Nat.Primes, ℓ ≠ ⟨s, hs⟩ → (ℓ : ℕ) ≠ s := fun ℓ h h' => h (Subtype.ext h')
-
-  have Leqv : ∀ ℓ : Nat.Primes, ℓ ≠ ⟨s, hs⟩ → ∀ (i : Fin 2) (x : ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A)) → ℤ),
-      jointDelta X.degeneracyData i ((X.edgeHecke ℓ).mulVecLin x) = (X.vertexHecke ℓ).mulVecLin (jointDelta X.degeneracyData i x) := by
-    intro ℓ hℓ i x
-    rw [jointDelta_eq, jointDelta_eq, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec,
-      hinter i ℓ (hne_of ℓ hℓ)]
-  have LkerE : ∀ (ℓ : Nat.Primes) (x : ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A)) → ℤ),
-      x ∈ ribbonKernel X.degeneracyData → (X.edgeHecke ℓ).mulVec x ∈ ribbonKernel X.degeneracyData := by
-    intro ℓ x hx
-    rw [mem_ribbonKernel] at hx ⊢
-    by_cases hℓ : ℓ = ⟨s, hs⟩
-    · subst hℓ
-      intro i
-      rw [jointDelta_eq]
-      exact hkerS x (fun j => by rw [← jointDelta_eq]; exact hx j) i
-    · intro i
-      have := Leqv ℓ hℓ i x
-      rw [Matrix.mulVecLin_apply] at this
-      rw [this, hx i, map_zero]
-  let π : Equiv.Perm ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A)) := Function.Involutive.toPerm X.atkinLehnerPerm cb_inv
-  have hadj0 := fun x y => hadj 0 x y
-  have hadj1 := fun x y => hadj 1 x y
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.head_cons] at hadj0 hadj1
-  have Lpadjπ : ∀ (x : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) (e : ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A))),
-      padj 1 x e = padj 0 x (π e) :=
-    padj_comp_perm_of_hadj X.degeneracyData.a X.degeneracyData.b X.degeneracyData.w
-      (fun v => ((Nat.toPNat' (placeWidth M v.1) : ℕ) : ℤ)) X.atkinLehnerPerm cb_a cb_inv cb_w (padj 0) (padj 1) hadj0 hadj1
-
-  let Q : EngineDatum ↥(ssPlaces q' (M * s) (IsLocalRing.ResidueField ↥A)) ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) :=
-    { D := X.degeneracyData
-      wV := fun v => (Nat.toPNat' (placeWidth M v.1) : ℕ)
-      TE := X.edgeHecke
-      adjE := adjE
-      TV := X.vertexHecke
-      adjV := adjV
-      s := ⟨s, hs⟩
-      π := π
-      padj := padj
-      S := badPrimes M s q'
-      wV_pos := fun v => (Nat.toPNat' (placeWidth M v.1)).pos
-      s_mem := hsmem
-      commE := hcommE
-      commAdjE := hcAE
-      commV := hcommV
-      commAdjV := hcAV
-      degE := fun ℓ x hx => mulVec_mem_characterLattice_of_rowSums _ _ (hn₁ ℓ) x hx
-      degAdjE := hdegAE
-      degV := fun ℓ x hx => mulVec_mem_characterLattice_of_rowSums _ _ (hn₂ ℓ) x hx
-      degAdjV := hdegAV
-      kerE := LkerE
-      kerAdjE := hkerAE
-      adjE_law := hAE
-      adjV_law := hAV
-      adjE_off := fun ℓ hℓ => hAEoff ℓ (hnot1 ℓ hℓ)
-      adjV_off := fun ℓ hℓ => hAVoff ℓ (hnot1 ℓ hℓ)
-      symE_off := fun ℓ hℓ i j => (hsymE ℓ (hnot1 ℓ hℓ) i j).symm
-      symV_off := fun ℓ hℓ i j => (hsymV ℓ (hnot2 ℓ hℓ) i j).symm
-      adjV_s := hAVs
-      eqv := Leqv
-      eqvAdj := hinterA
-      hadj := hadj
-      c3_deg := c3_1
-      c3_ab := c3_2
-      c3_ba := c3_3
-      c3_Ua := c3_4
-      c3_Ub := c3_5
-      c3bis_a := cb_a
-      c3bis_b := cb_b
-      c3bis_inv := cb_inv
-      c3bis_w := cb_w
-      adjE_s := hAEs
-      padj_π := Lpadjπ
-      onto := honto
-      rowV := fun ℓ hℓ => hn₂eq ℓ (hnot2 ℓ hℓ) ▸ hn₂ ℓ
-      rowE := fun ℓ hℓ => hn₁eq ℓ (hnot1 ℓ hℓ) ▸ hn₁ ℓ
-      divV := fun ℓ hℓ => (hdiv ℓ (hnot1 ℓ hℓ)).2
-      divE := fun ℓ hℓ => (hdiv ℓ (hnot1 ℓ hℓ)).1 }
-
-  have hH : X.heckeData = Q.H := by
-    unfold SSLevelDatum.heckeData
-    rw [dif_pos hlaws]
-    rfl
-  have hT' : ∀ ℓ : Nat.Primes, ℓ ≠ Q.s → ∀ x : Xo,
-      ((e (heckeGen ℓ • x)).1 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) = (Q.TV ℓ).mulVec ((e x).1 : _ → ℤ) ∧
-      ((e (heckeGen ℓ • x)).2 : ↥(ssPlaces q' M (IsLocalRing.ResidueField ↥A)) → ℤ) = (Q.TV ℓ).mulVec ((e x).2 : _ → ℤ) :=
-    fun ℓ hℓ x => hT ℓ (hne_of ℓ hℓ) x
-  exact Q.finrank_quotient_eq_finrank_heckeTorsion e hT' hU X.heckeData hH eΨ hΨ 𝔪 heis hη
 
 theorem K5_primary
     (M s q' : ℕ) [NeZero M] [NeZero s] [Fact q'.Prime] (hs : s.Prime)

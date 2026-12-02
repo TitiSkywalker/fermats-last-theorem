@@ -484,9 +484,6 @@ variable (K : Type u) [Field K] [IsAlgClosed K] [DecidableEq K]
 
 abbrev modPi : OrbFamily K := fun N _ E C => moduliPlace K N E C
 
-theorem modPi_apply (N : ℕ) [NeZero N] (E : WeierstrassCurve K)
-    (C : AddSubgroup E.toAffine.Point) : modPi K N E C = moduliPlace K N E C := rfl
-
 variable (N : ℕ) [NeZero N]
 
 theorem hex_of (hN : (N : K) ≠ 0) : ∀ x : ModuliPoint N K, ∃ v, IsModuliPlaceOf K N x v :=

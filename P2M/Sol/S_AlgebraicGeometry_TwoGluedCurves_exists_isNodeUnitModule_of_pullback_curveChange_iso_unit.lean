@@ -45,8 +45,6 @@ def ofR₂ (W : (pullback x h).Opens) (g : Γ(pullback c₂ h, (curveChange i₂
 @[scoped simp] lemma ofR₁_toR₁ (W : (pullback x h).Opens) (f) : ofR₁ x i₁ h W (toR₁ x i₁ h W f) = f := rfl
 @[scoped simp] lemma toR₂_ofR₂ (W : (pullback x h).Opens) (g) : toR₂ x i₂ h W (ofR₂ x i₂ h W g) = g := rfl
 @[scoped simp] lemma ofR₂_toR₂ (W : (pullback x h).Opens) (g) : ofR₂ x i₂ h W (toR₂ x i₂ h W g) = g := rfl
-lemma toR₁_injective (W : (pullback x h).Opens) : Function.Injective (toR₁ x i₁ h W) := fun _ _ e => e
-lemma toR₂_injective (W : (pullback x h).Opens) : Function.Injective (toR₂ x i₂ h W) := fun _ _ e => e
 lemma toR₁_smul (W : (pullback x h).Opens) (r : Γ(pullback x h, W)) (f : Γ(P₁ x i₁ h, W)) :
     toR₁ x i₁ h W (r • f) = (curveChange i₁.1 i₁.2 h).app W r * toR₁ x i₁ h W f := rfl
 lemma toR₂_smul (W : (pullback x h).Opens) (r : Γ(pullback x h, W)) (g : Γ(P₂ x i₂ h, W)) :
@@ -57,10 +55,6 @@ lemma toR₁_map {W W' : (pullback x h).Opens} (e : W' ⟶ W) (f : Γ(P₁ x i�
 lemma toR₂_map {W W' : (pullback x h).Opens} (e : W' ⟶ W) (g : Γ(P₂ x i₂ h, W)) :
     toR₂ x i₂ h W' ((P₂ x i₂ h).presheaf.map e.op g) =
       (pullback c₂ h).presheaf.map (homOfLE ((curveChange i₂.1 i₂.2 h).preimage_mono e.le)).op (toR₂ x i₂ h W g) := rfl
-
-lemma pair_ext {W : (pullback x h).Opens} {p q : Γ(P₁ x i₁ h, W) × Γ(P₂ x i₂ h, W)}
-    (h1 : toR₁ x i₁ h W p.1 = toR₁ x i₁ h W q.1) (h2 : toR₂ x i₂ h W p.2 = toR₂ x i₂ h W q.2) : p = q :=
-  Prod.ext h1 h2
 
 def nv₁ (j : ι) (W : (pullback x h).Opens) (f : Γ(pullback c₁ h, (curveChange i₁.1 i₁.2 h) ⁻¹ᵁ W)) :
     Γ(T, nodeLocus x i₁ i₂ p₁ p₂ h j W) :=
@@ -87,9 +81,6 @@ lemma ρ_ρ {V V' V'' : T.Opens} (hV : V' ≤ V) (hV' : V'' ≤ V') (a : Γ(T, V
     ρ hV' (ρ hV a) = ρ (hV'.trans hV) a := by
   change (T.presheaf.map _ ≫ T.presheaf.map _) a = _
   rw [← Functor.map_comp]; rfl
-
-lemma ρ_uOn (u : ι → Γ(T, ⊤)ˣ) (j : ι) {V V' : T.Opens} (hV : V' ≤ V) :
-    ρ hV (uOn u j V) = uOn u j V' := ρ_ρ _ _ _
 
 lemma nv₁_res (j : ι) {W W' : (pullback x h).Opens} (hW : W' ≤ W) (f : Γ(pullback c₁ h, (curveChange i₁.1 i₁.2 h) ⁻¹ᵁ W)) :
     nv₁ x i₁ i₂ p₁ p₂ h j W' ((pullback c₁ h).presheaf.map (homOfLE ((curveChange i₁.1 i₁.2 h).preimage_mono hW)).op f) =

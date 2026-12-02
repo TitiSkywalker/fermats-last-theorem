@@ -58,8 +58,6 @@ noncomputable def φ₂ : CrossingQuotient W t →ₐ[W] W[T;T⁻¹] :=
     rw [map_mul, aeval_gen₂_rel, mul_zero])
 
 theorem φ₁_mk (p : MvPolynomial (Fin 2) W) : φ₁ t (mk t p) = aeval (gen₁ t) p := rfl
-theorem φ₂_mk (p : MvPolynomial (Fin 2) W) : φ₂ t (mk t p) = aeval (gen₂ t) p := rfl
-
 theorem φ₁_monomial (n : ℤ) :
     φ₁ t (monomial t n) = LaurentPolynomial.C (t ^ (-n).toNat) * LaurentPolynomial.T n := by
   rcases le_or_gt 0 n with h | h
@@ -113,46 +111,6 @@ theorem mem_nonZeroDivisors_of_injective {A B : Type*} [CommRing A] [CommRing B]
   rw [map_zero]
   exact (mem_nonZeroDivisors_iff_right.mp ha) (f b) (by rw [← map_mul, hb, map_zero])
 
-theorem mem_nonZeroDivisors_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B)
-    {a : A} (ha : a ∈ nonZeroDivisors A) : e a ∈ nonZeroDivisors B := by
-  rw [mem_nonZeroDivisors_iff_right]
-  intro b hb
-  have : e.symm b * a = 0 := by
-    apply e.injective
-    rw [map_mul, e.apply_symm_apply, map_zero, hb]
-  have h2 := (mem_nonZeroDivisors_iff_right.mp ha) _ this
-  simpa using congrArg e h2
-
-theorem T_one_sub_C_mem (a : W) :
-    (LaurentPolynomial.T 1 - LaurentPolynomial.C a : W[T;T⁻¹]) ∈ nonZeroDivisors W[T;T⁻¹] := by
-  nontriviality W
-  have hmon : (Polynomial.X - Polynomial.C a : W[X]).Monic := Polynomial.monic_X_sub_C a
-  have h1 : (Polynomial.X - Polynomial.C a : W[X]) ∈ nonZeroDivisors W[X] := hmon.mem_nonZeroDivisors
-  have h2 := IsLocalization.nonZeroDivisors_le_comap (M := .powers (Polynomial.X : W[X]))
-    (S := W[T;T⁻¹]) h1
-  rw [Submonoid.mem_comap, LaurentPolynomial.algebraMap_eq_toLaurent, map_sub, Polynomial.toLaurent_X,
-    Polynomial.toLaurent_C] at h2
-  exact h2
-
-theorem one_sub_C_mul_T_neg_one_mem (a : W) :
-    (1 - LaurentPolynomial.C a * LaurentPolynomial.T (-1) : W[T;T⁻¹]) ∈ nonZeroDivisors W[T;T⁻¹] := by
-  have h : (1 - LaurentPolynomial.C a * LaurentPolynomial.T (-1) : W[T;T⁻¹])
-      = LaurentPolynomial.T (-1) * (LaurentPolynomial.T 1 - LaurentPolynomial.C a) := by
-    rw [mul_sub, ← LaurentPolynomial.T_add, mul_comm]
-    rfl
-  rw [h]
-  exact mul_mem (LaurentPolynomial.isUnit_T (-1)).mem_nonZeroDivisors (T_one_sub_C_mem a)
-
-theorem one_sub_C_mul_T_one_mem (a : W) :
-    (1 - LaurentPolynomial.C a * LaurentPolynomial.T 1 : W[T;T⁻¹]) ∈ nonZeroDivisors W[T;T⁻¹] := by
-  have h := mem_nonZeroDivisors_of_ringEquiv (LaurentPolynomial.invert (R := W)).toRingEquiv
-    (one_sub_C_mul_T_neg_one_mem a)
-  have h2 : (LaurentPolynomial.invert (R := W)).toRingEquiv
-      (1 - LaurentPolynomial.C a * LaurentPolynomial.T (-1)) = 1 - LaurentPolynomial.C a * LaurentPolynomial.T 1 := by
-    change LaurentPolynomial.invert (1 - LaurentPolynomial.C a * LaurentPolynomial.T (-1)) = _
-    rw [map_sub, map_one, map_mul, LaurentPolynomial.invert_T, neg_neg, LaurentPolynomial.invert_C]
-  rwa [h2] at h
-
 theorem C_mul_T_mem (ht : t ∈ nonZeroDivisors W) (n : ℤ) :
     (LaurentPolynomial.C t * LaurentPolynomial.T n : W[T;T⁻¹]) ∈ nonZeroDivisors W[T;T⁻¹] := by
   refine mul_mem ?_ (LaurentPolynomial.isUnit_T n).mem_nonZeroDivisors
@@ -186,21 +144,6 @@ theorem N1 (ht : t ∈ nonZeroDivisors W) :
   · change φ₁ t (V t) ∈ _
     rw [φ₁_V]
     exact C_mul_T_mem t ht (-1)
-
-theorem N2 (ht : t ∈ nonZeroDivisors W) (w : W) :
-    1 - algebraMap W (CrossingQuotient W t) w * U t ∈ nonZeroDivisors (CrossingQuotient W t) ∧
-      1 - algebraMap W (CrossingQuotient W t) w * V t ∈ nonZeroDivisors (CrossingQuotient W t) := by
-  refine ⟨mem_nonZeroDivisors_of_injective (φ₁ t : CrossingQuotient W t →+* W[T;T⁻¹])
-      (φ₁_injective_of_mem t ht) ?_,
-    mem_nonZeroDivisors_of_injective (φ₁ t : CrossingQuotient W t →+* W[T;T⁻¹])
-      (φ₁_injective_of_mem t ht) ?_⟩
-  · change φ₁ t (1 - algebraMap W (CrossingQuotient W t) w * U t) ∈ _
-    rw [map_sub, map_one, map_mul, AlgHom.commutes, φ₁_U, ← LaurentPolynomial.C_eq_algebraMap]
-    exact one_sub_C_mul_T_one_mem w
-  · change φ₁ t (1 - algebraMap W (CrossingQuotient W t) w * V t) ∈ _
-    rw [map_sub, map_one, map_mul, AlgHom.commutes, φ₁_V, ← LaurentPolynomial.C_eq_algebraMap,
-      ← mul_assoc, ← map_mul]
-    exact one_sub_C_mul_T_neg_one_mem (w * t)
 
 end NZDKIT
 

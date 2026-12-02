@@ -150,11 +150,6 @@ def moduliPointMapRingHom (σ : L →+* L') : ModuliPoint N L → ModuliPoint N 
     moduliPointMapRingHom σ (Quot.mk _ P : ModuliPoint N L) =
       (Quot.mk _ (gamma0PairMap σ P) : ModuliPoint N L') := rfl
 
-theorem j_moduliPointMapRingHom (σ : L →+* L') (x : ModuliPoint N L) :
-    (moduliPointMapRingHom σ x).j = σ x.j := by
-  induction x using Quot.ind with
-  | _ P => exact (P.toCurve.map_j σ)
-
 end Map
 
 end ModularCurve

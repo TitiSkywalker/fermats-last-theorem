@@ -27,24 +27,6 @@ lemma tensorSqHom_tmul (t t' : ↥S) :
   simp [tensorSqHom, Algebra.TensorProduct.productMap_apply_tmul,
     Algebra.TensorProduct.tmul_mul_tmul]
 
-variable {S} in
-lemma tmul_mem_range_tensorSqHom {x y : A} (hx : x ∈ S) (hy : y ∈ S) :
-    x ⊗ₜ[K] y ∈ (tensorSqHom (K := K) S).range :=
-  ((tensorSqHom S).mem_range).mpr ⟨(⟨x, hx⟩ : ↥S) ⊗ₜ[R] (⟨y, hy⟩ : ↥S), by rw [tensorSqHom_tmul]⟩
-
-omit S in
-lemma range_tensorSqHom_mono {S S' : Subalgebra R A} (h : S ≤ S') :
-    (tensorSqHom (K := K) S).range ≤ (tensorSqHom (K := K) S').range := by
-  rintro w hw
-  obtain ⟨z, rfl⟩ := ((tensorSqHom (K := K) S).mem_range).mp hw
-  clear hw
-  induction z with
-  | zero => rw [map_zero]; exact Subalgebra.zero_mem _
-  | tmul t t' =>
-      rw [tensorSqHom_tmul]
-      exact tmul_mem_range_tensorSqHom (h t.2) (h t'.2)
-  | add z₁ z₂ h₁ h₂ => rw [map_add]; exact Subalgebra.add_mem _ h₁ h₂
-
 noncomputable def baseChangeHom : (K ⊗[R] ↥S) →ₐ[K] A :=
   AlgHom.liftEquiv R K (↥S) A S.val
 
@@ -184,10 +166,6 @@ noncomputable def baseChangeSq : ((K ⊗[K] K) ⊗[R] (↥S ⊗[R] ↥S)) →ₗ
   (TensorProduct.map (baseChangeHom S).toLinearMap (baseChangeHom S).toLinearMap).comp
     (TensorProduct.AlgebraTensorModule.tensorTensorTensorComm R K R K K K ↥S ↥S).toLinearMap
 
-lemma baseChangeSq_apply (x : (K ⊗[K] K) ⊗[R] (↥S ⊗[R] ↥S)) :
-    baseChangeSq S x = TensorProduct.map (baseChangeHom S).toLinearMap (baseChangeHom S).toLinearMap
-      (TensorProduct.AlgebraTensorModule.tensorTensorTensorComm R K R K K K ↥S ↥S x) := rfl
-
 lemma baseChangeSq_one_tmul (z : ↥S ⊗[R] ↥S) :
     baseChangeSq S (((1 : K) ⊗ₜ[K] (1 : K)) ⊗ₜ[R] z) = tensorSqHom S z := by
   induction z with
@@ -257,9 +235,6 @@ noncomputable def baseChangeEquiv (hspan : Submodule.span K (S : Set A) = ⊤) :
     (K ⊗[R] ↥S) ≃ₐ[K] A :=
   AlgEquiv.ofBijective (baseChangeHom S)
     ⟨baseChangeHom_injective S, baseChangeHom_surjective S hspan⟩
-
-lemma baseChangeEquiv_apply (hspan : Submodule.span K (S : Set A) = ⊤) (x : K ⊗[R] ↥S) :
-    baseChangeEquiv S hspan x = baseChangeHom S x := rfl
 
 lemma baseChangeEquiv_tmul (hspan : Submodule.span K (S : Set A) = ⊤) (k : K) (t : ↥S) :
     baseChangeEquiv S hspan (k ⊗ₜ[R] t) = k • (t : A) := rfl
@@ -429,19 +404,6 @@ theorem tensorSqHom_comulS
     (t : ↥S) :
     tensorSqHom S (comulS hcomul t) = Coalgebra.comul (R := K) (t : A) := by
   rw [← doubleCmp_eq_tensorSqHom, doubleCmp_comulS]
-
-theorem comulS_eq_iff
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (t : ↥S) (z : ↥S ⊗[R] ↥S) :
-    comulS hcomul t = z ↔ tensorSqHom S z = Coalgebra.comul (R := K) (t : A) := by
-  constructor
-  · rintro rfl; exact tensorSqHom_comulS hcomul t
-  · intro h
-    apply tensorSqHom_injective (K := K) S
-    rw [tensorSqHom_comulS, h]
 
 omit [IsDomain R] [Module.Flat R ↥S] in
 lemma val_lid_rTensor_counitS
@@ -720,17 +682,6 @@ theorem algebraMap_counit_eq
     algebraMap R K (Coalgebra.counit (R := R) t) = Coalgebra.counit (R := K) (t : A) :=
   algebraMap_counitS hcounit t
 
-theorem coe_antipode_eq
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hantipode : ∀ x ∈ S, HopfAlgebra.antipode K x ∈ S) (t : ↥S) :
-    letI : HopfAlgebra R ↥S := HopfOrder.hopfAlgebra S hcomul hcounit hantipode
-    ((HopfAlgebra.antipode R t : ↥S) : A) = HopfAlgebra.antipode K (t : A) :=
-  rfl
-
 theorem val_comul
     (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
       (Algebra.TensorProduct.productMap
@@ -745,28 +696,6 @@ theorem val_comul
         (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
         (Coalgebra.comul (R := R) h) :=
   (tensorSqHom_comulS hcomul h).symm
-
-theorem val_counit
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hantipode : ∀ x ∈ S, HopfAlgebra.antipode K x ∈ S) (h : ↥S) :
-    letI : HopfAlgebra R ↥S := HopfOrder.hopfAlgebra S hcomul hcounit hantipode
-    algebraMap R K (Coalgebra.counit (R := R) h) = Coalgebra.counit (R := K) (S.val h) :=
-  algebraMap_counitS hcounit h
-
-theorem val_antipode
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hantipode : ∀ x ∈ S, HopfAlgebra.antipode K x ∈ S) (h : ↥S) :
-    letI : HopfAlgebra R ↥S := HopfOrder.hopfAlgebra S hcomul hcounit hantipode
-    S.val (HopfAlgebra.antipode R h) = HopfAlgebra.antipode K (S.val h) :=
-  rfl
 
 end Descent
 
@@ -818,25 +747,6 @@ theorem counit_baseChangeHom
       rw [Algebra.smul_def, Algebra.smul_def, Algebra.algebraMap_self, RingHom.id_apply, mul_comm]
   | add x y hx hy => simp only [map_add, hx, hy]
 
-theorem antipode_baseChangeHom
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hantipode : ∀ x ∈ S, HopfAlgebra.antipode K x ∈ S) (x : K ⊗[R] ↥S) :
-    letI : HopfAlgebra R ↥S := HopfOrder.hopfAlgebra S hcomul hcounit hantipode
-    HopfAlgebra.antipode K (baseChangeHom S x) = baseChangeHom S (HopfAlgebra.antipode K x) := by
-  letI : HopfAlgebra R ↥S := HopfOrder.hopfAlgebra S hcomul hcounit hantipode
-  induction x with
-  | zero => simp only [map_zero]
-  | tmul k h =>
-      rw [TensorProduct.antipode_def, TensorProduct.AlgebraTensorModule.map_tmul,
-        CommSemiring.antipode_eq_id, LinearMap.id_apply, baseChangeHom_tmul, baseChangeHom_tmul,
-        map_smul]
-      rfl
-  | add x y hx hy => simp only [map_add, hx, hy]
-
 variable (S) in
 
 noncomputable def baseChangeBialgEquiv
@@ -862,15 +772,6 @@ noncomputable def baseChangeBialgEquiv
         = Coalgebra.comul (R := K) (baseChangeHom S x)
       rw [comul_baseChangeHom hcomul hcounit x]
       rfl)
-
-theorem baseChangeBialgEquiv_apply
-    (hspan : Submodule.span K (S : Set A) = ⊤)
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range) (x : K ⊗[R] ↥S) :
-    baseChangeBialgEquiv S hspan hcomul hcounit x = baseChangeHom S x := rfl
 
 end GenericFibre
 
@@ -933,54 +834,6 @@ noncomputable def mapBialgHom
       rw [← map_tensorSqHom (π : A →ₗ[K] B) f hf, tensorSqHom_comulS, tensorSqHom_comulS, hf]
       exact CoalgHomClass.map_comp_comul_apply π (s : A))
 
-theorem coe_mapBialgHom
-    {S : Subalgebra R A} [Module.Flat R ↥S] {T : Subalgebra R B} [Module.Flat R ↥T]
-    (π : A →ₐc[K] B) (hπ : ∀ x ∈ S, π x ∈ T)
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hcomul' : ∀ x ∈ T, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : B →ₐ[K] B ⊗[K] B).restrictScalars R).comp T.val)
-          (((Algebra.TensorProduct.includeRight : B →ₐ[K] B ⊗[K] B).restrictScalars R).comp T.val)).range)
-    (hcounit' : ∀ x ∈ T, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range) (s : ↥S) :
-    ((mapBialgHom π hπ hcomul hcounit hcomul' hcounit' s : ↥T) : B) = π (s : A) := rfl
-
-noncomputable def toMap
-    {S : Subalgebra R A} [Module.Flat R ↥S] (π : A →ₐc[K] B)
-    [Module.Flat R ↥(S.map ((π : A →ₐ[K] B).restrictScalars R))]
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hcomul' : ∀ x ∈ (S.map ((π : A →ₐ[K] B).restrictScalars R)), Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : B →ₐ[K] B ⊗[K] B).restrictScalars R).comp (S.map ((π : A →ₐ[K] B).restrictScalars R)).val)
-          (((Algebra.TensorProduct.includeRight : B →ₐ[K] B ⊗[K] B).restrictScalars R).comp (S.map ((π : A →ₐ[K] B).restrictScalars R)).val)).range)
-    (hcounit' : ∀ x ∈ (S.map ((π : A →ₐ[K] B).restrictScalars R)), Coalgebra.counit (R := K) x ∈ (algebraMap R K).range) :
-    letI : Bialgebra R ↥S := HopfOrder.bialgebra S hcomul hcounit
-    letI : Bialgebra R ↥(S.map ((π : A →ₐ[K] B).restrictScalars R)) := HopfOrder.bialgebra (S.map ((π : A →ₐ[K] B).restrictScalars R)) hcomul' hcounit'
-    ↥S →ₐc[R] ↥(S.map ((π : A →ₐ[K] B).restrictScalars R)) :=
-  mapBialgHom π (fun x hx => Subalgebra.mem_map.mpr ⟨x, hx, rfl⟩) hcomul hcounit hcomul' hcounit'
-
-theorem coe_toMap
-    {S : Subalgebra R A} [Module.Flat R ↥S] (π : A →ₐc[K] B)
-    [Module.Flat R ↥(S.map ((π : A →ₐ[K] B).restrictScalars R))]
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hcomul' : ∀ x ∈ (S.map ((π : A →ₐ[K] B).restrictScalars R)), Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : B →ₐ[K] B ⊗[K] B).restrictScalars R).comp (S.map ((π : A →ₐ[K] B).restrictScalars R)).val)
-          (((Algebra.TensorProduct.includeRight : B →ₐ[K] B ⊗[K] B).restrictScalars R).comp (S.map ((π : A →ₐ[K] B).restrictScalars R)).val)).range)
-    (hcounit' : ∀ x ∈ (S.map ((π : A →ₐ[K] B).restrictScalars R)), Coalgebra.counit (R := K) x ∈ (algebraMap R K).range) (s : ↥S) :
-    (S.map ((π : A →ₐ[K] B).restrictScalars R)).val (toMap π hcomul hcounit hcomul' hcounit' s) = π (S.val s) := rfl
-
 noncomputable def inclusion
     {S S' : Subalgebra R A} [Module.Flat R ↥S] [Module.Flat R ↥S'] (h : S ≤ S')
     (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
@@ -1018,20 +871,6 @@ noncomputable def inclusion
       rw [← map_tensorSqHom (LinearMap.id : A →ₗ[K] A) (Subalgebra.inclusion h) hf,
         tensorSqHom_comulS, tensorSqHom_comulS, TensorProduct.map_id, LinearMap.id_apply]
       rfl)
-
-theorem coe_inclusion
-    {S S' : Subalgebra R A} [Module.Flat R ↥S] [Module.Flat R ↥S'] (h : S ≤ S')
-    (hcomul : ∀ x ∈ S, Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S.val)).range)
-    (hcounit : ∀ x ∈ S, Coalgebra.counit (R := K) x ∈ (algebraMap R K).range)
-    (hcomul' : ∀ x ∈ S', Coalgebra.comul (R := K) x ∈
-      (Algebra.TensorProduct.productMap
-          (((Algebra.TensorProduct.includeLeft : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S'.val)
-          (((Algebra.TensorProduct.includeRight : A →ₐ[K] A ⊗[K] A).restrictScalars R).comp S'.val)).range)
-    (hcounit' : ∀ x ∈ S', Coalgebra.counit (R := K) x ∈ (algebraMap R K).range) (s : ↥S) :
-    ((inclusion h hcomul hcounit hcomul' hcounit' s : ↥S') : A) = (s : A) := rfl
 
 end Functorial
 

@@ -34,9 +34,6 @@ abbrev inv1 (f : A⟦X⟧) : A⟦X⟧ := f.invOfUnit 1
 theorem mul_inv1 {f : A⟦X⟧} (hf : constantCoeff f = 1) : f * inv1 f = 1 :=
   mul_invOfUnit f 1 (by rw [hf, Units.val_one])
 
-theorem constantCoeff_inv1 (f : A⟦X⟧) : constantCoeff (inv1 f) = 1 := by
-  rw [inv1, constantCoeff_invOfUnit, inv_one, Units.val_one]
-
 def gh (f : A⟦X⟧) : A⟦X⟧ := X * d⁄dX A f * inv1 f
 
 theorem mul_gh {f : A⟦X⟧} (hf : constantCoeff f = 1) : f * gh f = X * d⁄dX A f := by
@@ -70,12 +67,6 @@ theorem gh_prod {ι : Type*} (s : Finset ι) (f : ι → A⟦X⟧) (hf : ∀ i �
     rw [map_prod]
     exact Finset.prod_eq_one fun j hj => hf j (Finset.mem_insert_of_mem hj)
 
-theorem gh_pow {f : A⟦X⟧} (hf : constantCoeff f = 1) (d : ℕ) : gh (f ^ d) = d • gh f := by
-  induction d with
-  | zero => simp
-  | succ d ih =>
-    rw [pow_succ, gh_mul (by rw [map_pow, hf, one_pow]) hf, ih, succ_nsmul]
-
 theorem coeff_zero_gh (f : A⟦X⟧) : coeff 0 (gh f) = 0 := by
   rw [gh, mul_assoc, coeff_zero_X_mul]
 
@@ -87,28 +78,6 @@ theorem map_gh {B : Type*} [CommRing B] (φ : A →+* B) {f : A⟦X⟧} (hf : co
   ext n
   rw [coeff_map, coeff_derivative, coeff_derivative, coeff_map, map_mul]
   simp
-
-theorem eq_of_gh_eq [IsAddTorsionFree A] {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoeff g = 1)
-    (h : gh f = gh g) : f = g := by
-
-  have hg' : constantCoeff (inv1 g) = 1 := constantCoeff_inv1 g
-  have hinv : gh (inv1 g) = -gh g := by
-    have := gh_mul hg hg'
-    rw [mul_inv1 hg, gh_one] at this
-    linear_combination -this
-  have h0 : gh (f * inv1 g) = 0 := by rw [gh_mul hf hg', hinv, h, add_neg_cancel]
-  have hder : d⁄dX A (f * inv1 g) = 0 := by
-    have := mul_gh (f := f * inv1 g) (by rw [map_mul, hf, hg', mul_one])
-    rw [h0, mul_zero] at this
-
-    ext n
-    have := congrArg (coeff (n + 1)) this
-    rwa [map_zero, coeff_succ_X_mul, eq_comm] at this
-  have hconst : f * inv1 g = 1 := by
-    apply derivative.ext (by rw [hder, Derivation.map_one_eq_zero])
-    rw [map_mul, hf, hg', map_one, mul_one]
-  calc f = f * (inv1 g * g) := by rw [mul_comm (inv1 g), mul_inv1 hg, mul_one]
-    _ = g := by rw [← mul_assoc, hconst, one_mul]
 
 theorem coeff_gh_eq_of_coeff_eq {f g : A⟦X⟧} (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) (K : ℕ)
     (h : ∀ j ≤ K, coeff j f = coeff j g) : ∀ j ≤ K, coeff j (gh f) = coeff j (gh g) := by
@@ -150,47 +119,6 @@ variable {A : Type*} [CommRing A]
 theorem inv1_eq_of_mul_eq_one {f g : A⟦X⟧} (hf : constantCoeff f = 1) (h : f * g = 1) : inv1 f = g := by
   calc inv1 f = inv1 f * (f * g) := by rw [h, mul_one]
     _ = g := by rw [← mul_assoc, mul_comm (inv1 f), mul_inv1 hf, one_mul]
-
-theorem coeff_mul_eq_of_dvd_sub_one {f g : A⟦X⟧} {j : ℕ} (hg : (X : A⟦X⟧) ^ (j + 1) ∣ g - 1)
-    (i : ℕ) (hi : i ≤ j) : coeff i (f * g) = coeff i f := by
-  have : f * g = f + f * (g - 1) := by ring
-  rw [this, map_add, add_eq_left]
-  exact (X_pow_dvd_iff.mp (Dvd.dvd.mul_left hg f)) i (by omega)
-
-theorem dvd_prod_sub_one {ι : Type*} (s : Finset ι) (g : ι → A⟦X⟧) (N : ℕ)
-    (h : ∀ i ∈ s, (X : A⟦X⟧) ^ N ∣ g i - 1) : (X : A⟦X⟧) ^ N ∣ (∏ i ∈ s, g i) - 1 := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | @insert i s hi ih =>
-    rw [Finset.prod_insert hi]
-    have e : g i * ∏ x ∈ s, g x - 1 = (g i - 1) * ∏ x ∈ s, g x + (∏ x ∈ s, g x - 1) := by ring
-    rw [e]
-    exact dvd_add (Dvd.dvd.mul_right (h i (Finset.mem_insert_self i s)) _)
-      (ih fun x hx => h x (Finset.mem_insert_of_mem hx))
-
-theorem dvd_pow_sub_one {g : A⟦X⟧} {N : ℕ} (h : (X : A⟦X⟧) ^ N ∣ g - 1) (d : ℕ) :
-    (X : A⟦X⟧) ^ N ∣ g ^ d - 1 := by
-  induction d with
-  | zero => simp
-  | succ d ih =>
-    have e : g ^ (d + 1) - 1 = (g - 1) * g ^ d + (g ^ d - 1) := by ring
-    rw [e]
-    exact dvd_add (Dvd.dvd.mul_right h _) ih
-
-theorem X_pow_dvd_geomSeries_sub_one (c : A) {e : ℕ} (he : e ≠ 0) :
-    (X : A⟦X⟧) ^ e ∣ geomSeries c e - 1 := by
-  rw [X_pow_dvd_iff]
-  intro i hi
-  rw [map_sub, coeff_geomSeries, coeff_one]
-  by_cases hi0 : i = 0
-  · subst hi0; simp
-  · rw [if_neg, if_neg hi0, sub_zero]
-    rintro ⟨r, rfl⟩
-    rcases r with _ | r
-    · exact hi0 (mul_zero e)
-    · have : e * (r + 1) ≥ e := Nat.le_mul_of_pos_right e (Nat.succ_pos r)
-      omega
 
 theorem coeff_gh_geomSeries (c : A) {e : ℕ} (he : e ≠ 0) (m : ℕ) :
     coeff m (gh (geomSeries c e)) = if e ∣ m ∧ m ≠ 0 then (e : A) * c ^ (m / e) else 0 := by
@@ -257,95 +185,6 @@ def frobSeries : PowerSeries (MvPolynomial ℕ ℤ) :=
 @[scoped simp] theorem constantCoeff_frobSeries : constantCoeff (frobSeries n) = 1 := by
   rw [← coeff_zero_eq_constantCoeff_apply, frobSeries, coeff_mk, if_pos rfl]
 
-theorem coeff_frobSeries_succ (m : ℕ) : coeff (m + 1) (frobSeries n) = frobPoly n m := by
-  rw [frobSeries, coeff_mk, if_neg (Nat.succ_ne_zero m), Nat.add_sub_cancel]
-
-theorem X_pow_dvd_frobFactor_sub_one {n k j : ℕ} (hn : 0 < n) (hk : n * j ≤ k) :
-    (X : (MvPolynomial ℕ ℤ)⟦X⟧) ^ (j + 1) ∣ frobFactor n k - 1 := by
-  rw [frobFactor]
-  set d := Nat.gcd (k + 1) n with hd
-  have hdpos : 0 < d := Nat.gcd_pos_of_pos_right _ hn
-  have hdk : d ∣ k + 1 := Nat.gcd_dvd_left _ _
-  have hdn : d ≤ n := Nat.le_of_dvd hn (Nat.gcd_dvd_right _ _)
-  set e := (k + 1) / d with he
-  have hed : e * d = k + 1 := Nat.div_mul_cancel hdk
-  have hej : j + 1 ≤ e := by
-    by_contra h
-    have h' : e ≤ j := by omega
-    have : e * d ≤ n * j := by
-      calc e * d ≤ j * n := Nat.mul_le_mul h' hdn
-        _ = n * j := mul_comm _ _
-    omega
-  have he0 : e ≠ 0 := by omega
-  obtain ⟨r, hr⟩ := X_pow_dvd_geomSeries_sub_one (wittCoord k ^ (n / d)) he0
-  apply dvd_pow_sub_one
-  refine ⟨X ^ (e - (j + 1)) * r, ?_⟩
-  rw [hr, ← mul_assoc, ← pow_add, Nat.add_sub_cancel' hej]
-
-theorem coeff_frobSeries_eq_coeff_prod {n : ℕ} (hn : 0 < n) {m j : ℕ} (hj : j ≤ m) :
-    coeff j (frobSeries n) = coeff j (∏ k ∈ Finset.range (n * m), frobFactor n k) := by
-  rcases j with _ | j
-  · rw [coeff_zero_eq_constantCoeff_apply, constantCoeff_frobSeries, coeff_zero_eq_constantCoeff_apply,
-      map_prod, Finset.prod_eq_one fun k _ => constantCoeff_frobFactor n k]
-  · rw [coeff_frobSeries_succ, frobPoly]
-    have hsplit : Finset.range (n * m) =
-        Finset.range (n * (j + 1)) ∪ (Finset.range (n * m) \ Finset.range (n * (j + 1))) := by
-      rw [Finset.union_sdiff_of_subset]
-      exact Finset.range_subset_range.2 (Nat.mul_le_mul_left n hj)
-    rw [hsplit, Finset.prod_union Finset.disjoint_sdiff,
-      coeff_mul_eq_of_dvd_sub_one (dvd_prod_sub_one _ _ _ fun k hk => ?_) _ le_rfl]
-    have hk : n * (j + 1) ≤ k := by
-      have := (Finset.mem_sdiff.mp hk).2
-      rw [Finset.mem_range, not_lt] at this
-      exact this
-    exact X_pow_dvd_frobFactor_sub_one hn hk
-
-theorem frob_term_eq (b : MvPolynomial ℕ ℤ) {n : ℕ} (hn : 0 < n) (k m : ℕ) (hm : m ≠ 0) :
-    (Nat.gcd (k + 1) n : MvPolynomial ℕ ℤ) *
-        (if (k + 1) / Nat.gcd (k + 1) n ∣ m ∧ m ≠ 0 then
-          (((k + 1) / Nat.gcd (k + 1) n : ℕ) : MvPolynomial ℕ ℤ) *
-            (b ^ (n / Nat.gcd (k + 1) n)) ^ (m / ((k + 1) / Nat.gcd (k + 1) n))
-        else 0) =
-      if (k + 1) ∣ n * m then ((k + 1 : ℕ) : MvPolynomial ℕ ℤ) * b ^ (n * m / (k + 1)) else 0 := by
-  have hdpos : 0 < Nat.gcd (k + 1) n := Nat.gcd_pos_of_pos_right _ hn
-  have hcop := Nat.coprime_div_gcd_div_gcd (m := k + 1) (n := n) hdpos
-  obtain ⟨e, hed⟩ := Nat.gcd_dvd_left (k + 1) n
-  obtain ⟨n', hnd⟩ := Nat.gcd_dvd_right (k + 1) n
-  set d := Nat.gcd (k + 1) n with hd
-  have he' : (k + 1) / d = e := by rw [hed, Nat.mul_div_cancel_left _ hdpos]
-  have hn'' : n / d = n' := by rw [hnd, Nat.mul_div_cancel_left _ hdpos]
-  rw [he', hn''] at hcop ⊢
-  have hepos : 0 < e := Nat.pos_of_ne_zero fun h0 => by rw [h0, mul_zero] at hed; omega
-  have hiff : (k + 1) ∣ n * m ↔ e ∣ m := by
-    rw [hed, hnd, mul_assoc, Nat.mul_dvd_mul_iff_left hdpos]
-    exact ⟨fun h => hcop.dvd_of_dvd_mul_left h, fun h => Dvd.dvd.mul_left h _⟩
-  by_cases h : e ∣ m
-  · rw [if_pos ⟨h, hm⟩, if_pos (hiff.2 h), ← mul_assoc, ← Nat.cast_mul, ← hed, ← pow_mul]
-    congr 2
-    obtain ⟨r, rfl⟩ := h
-    rw [Nat.mul_div_cancel_left _ hepos, hed, hnd, show d * n' * (e * r) = (d * e) * (n' * r) by ring,
-      Nat.mul_div_cancel_left _ (Nat.mul_pos hdpos hepos)]
-  · rw [if_neg (fun h' => h h'.1), if_neg (fun h' => h (hiff.1 h')), mul_zero]
-
-theorem coeff_gh_frobSeries {n : ℕ} (hn : 0 < n) (m : ℕ) :
-    coeff m (gh (frobSeries n)) = coeff (n * m) (gh genSeries) := by
-  rcases Nat.eq_zero_or_pos m with rfl | hm
-  · rw [mul_zero, coeff_zero_gh, coeff_zero_gh]
-  have hm0 : m ≠ 0 := by omega
-  have hP1 : constantCoeff (∏ k ∈ Finset.range (n * m), frobFactor n k) = 1 := by
-    rw [map_prod]; exact Finset.prod_eq_one fun k _ => constantCoeff_frobFactor n k
-  rw [coeff_gh_eq_of_coeff_eq (constantCoeff_frobSeries n) hP1 m
-      (fun j hj => coeff_frobSeries_eq_coeff_prod hn hj) m le_rfl,
-    gh_prod _ _ (fun k _ => constantCoeff_frobFactor n k), map_sum,
-    coeff_gh_genSeries (n * m) (Nat.mul_ne_zero hn.ne' hm0)]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  have hdpos : 0 < Nat.gcd (k + 1) n := Nat.gcd_pos_of_pos_right _ hn
-  have he0 : (k + 1) / Nat.gcd (k + 1) n ≠ 0 := by
-    have := Nat.div_mul_cancel (Nat.gcd_dvd_left (k + 1) n)
-    intro h; rw [h, zero_mul] at this; omega
-  rw [frobFactor, gh_pow (constantCoeff_geomSeries _ _), map_nsmul, coeff_gh_geomSeries _ he0, nsmul_eq_mul]
-  exact frob_term_eq (wittCoord k) hn k m hm0
-
 end Lambda
 
 section TwoVar
@@ -371,12 +210,6 @@ theorem ext_succ {S : Type*} [CommRing S] {F G : PowerSeries S} (hF : PowerSerie
   · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply, hF, hG]
   · exact h m
 
-theorem pair_eq (F G : PowerSeries B2) (im : Fin 2 × ℕ) :
-    (![fun m => PowerSeries.coeff (m + 1) F, fun m => PowerSeries.coeff (m + 1) G] : Fin 2 → ℕ → B2) im.1 im.2 =
-      Fin.cases (PowerSeries.coeff (im.2 + 1) F) (fun _ => PowerSeries.coeff (im.2 + 1) G) im.1 := by
-  rcases im with ⟨i, m⟩
-  fin_cases i <;> rfl
-
 theorem map_coadd_genSeries :
     PowerSeries.map coadd genSeries = PowerSeries.map (emb 0) genSeries * PowerSeries.map (emb 1) genSeries := by
   have h0 := constantCoeff_map_of (emb 0) constantCoeff_genSeries
@@ -389,46 +222,6 @@ theorem map_coadd_genSeries :
   simp [addPoly, PowerSeries.coeff_map, coeff_genSeries_succ, rename_X]
 
 variable {n : ℕ} (hn : 0 < n)
-
-include hn in
-
-theorem map_coadd_frobSeries :
-    PowerSeries.map coadd (frobSeries n) =
-      PowerSeries.map (emb 0) (frobSeries n) * PowerSeries.map (emb 1) (frobSeries n) := by
-  have hc := constantCoeff_map_of coadd (constantCoeff_frobSeries n)
-  have h0 := constantCoeff_map_of (emb 0) (constantCoeff_frobSeries n)
-  have h1 := constantCoeff_map_of (emb 1) (constantCoeff_frobSeries n)
-  have g0 := constantCoeff_map_of (emb 0) constantCoeff_genSeries
-  have g1 := constantCoeff_map_of (emb 1) constantCoeff_genSeries
-  apply eq_of_gh_eq hc (by rw [map_mul, h0, h1, mul_one])
-  rw [gh_mul h0 h1, ← map_gh _ (constantCoeff_frobSeries n), ← map_gh _ (constantCoeff_frobSeries n),
-    ← map_gh _ (constantCoeff_frobSeries n)]
-  ext m
-  rw [map_add, PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_map, coeff_gh_frobSeries hn,
-    ← PowerSeries.coeff_map, ← PowerSeries.coeff_map, ← PowerSeries.coeff_map,
-    map_gh _ constantCoeff_genSeries, map_gh _ constantCoeff_genSeries, map_gh _ constantCoeff_genSeries,
-    map_coadd_genSeries, gh_mul g0 g1, map_add]
-
-include hn in
-
-theorem aeval_addPoly_frobPoly (m : ℕ) :
-    aeval (fun j => addPoly j) (frobPoly n m) =
-      aeval (fun im : Fin 2 × ℕ => (![fun j => rename (Prod.mk (0 : Fin 2)) (frobPoly n j),
-        fun j => rename (Prod.mk (1 : Fin 2)) (frobPoly n j)] : Fin 2 → ℕ → B2) im.1 im.2) (addPoly m) := by
-  have h0 := constantCoeff_map_of (emb 0) (constantCoeff_frobSeries n)
-  have h1 := constantCoeff_map_of (emb 1) (constantCoeff_frobSeries n)
-  have := congrArg (PowerSeries.coeff (m + 1)) (map_coadd_frobSeries hn)
-  rw [PowerSeries.coeff_map, coeff_frobSeries_succ, coeff_succ_mul_eq_aeval h0 h1] at this
-  have hF : (fun im : Fin 2 × ℕ => (![fun j => rename (Prod.mk (0 : Fin 2)) (frobPoly n j),
-        fun j => rename (Prod.mk (1 : Fin 2)) (frobPoly n j)] : Fin 2 → ℕ → B2) im.1 im.2) =
-      fun im : Fin 2 × ℕ => (![fun m => PowerSeries.coeff (m + 1) (PowerSeries.map (emb 0) (frobSeries n)),
-        fun m => PowerSeries.coeff (m + 1) (PowerSeries.map (emb 1) (frobSeries n))] : Fin 2 → ℕ → B2)
-        im.1 im.2 := by
-    funext im
-    rcases im with ⟨i, j⟩
-    fin_cases i <;> simp [PowerSeries.coeff_map, coeff_frobSeries_succ]
-  rw [hF]
-  exact this
 
 end TwoVar
 
@@ -556,18 +349,6 @@ theorem logOf_prod_of_constantCoeff_one {ι : Type*} (s : Finset ι) (f : ι →
               hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
-theorem logOf_subst {f g : A⟦X⟧} (hf : constantCoeff f = 1)
-    (hg : constantCoeff g = 0) :
-    logOf (f.subst g) = (logOf f).subst g := by
-  have hgs : HasSubst g := HasSubst.of_constantCoeff_zero' hg
-  have hfg : constantCoeff (f.subst g) = 1 := by
-    rw [constantCoeff_subst_self hg, hf]
-  refine derivative.ext ?_ ?_
-  · refine cancel_unit_left (isUnit_of_constantCoeff_one hfg) ?_
-    rw [mul_derivative_logOf hfg, derivative_subst hgs, derivative_subst hgs,
-      ← mul_assoc, ← subst_mul hgs, mul_derivative_logOf hf]
-  · rw [constantCoeff_logOf hfg, constantCoeff_subst_self hg, constantCoeff_logOf hf]
-
 theorem logOf_exp_subst {g : A⟦X⟧} (hg : constantCoeff g = 0) :
     logOf ((exp A).subst g) = g := by
   have hgs : HasSubst g := HasSubst.of_constantCoeff_zero' hg
@@ -577,39 +358,6 @@ theorem logOf_exp_subst {g : A⟦X⟧} (hg : constantCoeff g = 0) :
   · refine cancel_unit_left (isUnit_of_constantCoeff_one heg) ?_
     rw [mul_derivative_logOf heg, derivative_subst hgs, derivative_exp]
   · rw [constantCoeff_logOf heg, hg]
-
-theorem coeff_eq_of_forall_coeff_logOf_eq {f g : A⟦X⟧}
-    (hf : constantCoeff f = 1) (hg : constantCoeff g = 1) (k : ℕ)
-    (h : ∀ j ≤ k, coeff j (logOf f) = coeff j (logOf g)) :
-    coeff k f = coeff k g := by
-
-  suffices H : ∀ j ≤ k, coeff j f = coeff j g from H k le_rfl
-  induction k with
-  | zero =>
-    intro j hj
-    interval_cases j
-    simp [coeff_zero_eq_constantCoeff, hf, hg]
-  | succ n ih =>
-    intro j hj
-    rcases Nat.lt_succ_iff_lt_or_eq.mp (Nat.lt_succ_of_le hj) with hj' | rfl
-    · exact ih (fun m hm => h m (hm.trans (Nat.le_succ _))) j (Nat.lt_succ_iff.mp hj')
-
-    have Hf := congr_arg (coeff n) (mul_derivative_logOf hf)
-    have Hg := congr_arg (coeff n) (mul_derivative_logOf hg)
-    rw [coeff_derivative, coeff_mul] at Hf Hg
-    have sums_eq : ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, coeff ij.1 f * coeff ij.2 (d⁄dX A (logOf f))
-        = ∑ ij ∈ Finset.HasAntidiagonal.antidiagonal n, coeff ij.1 g * coeff ij.2 (d⁄dX A (logOf g)) := by
-      refine Finset.sum_congr rfl fun ⟨i, j⟩ hij => ?_
-      have hij' := Finset.HasAntidiagonal.mem_antidiagonal.mp hij
-      have hi : i ≤ n := by omega
-      have hj1 : j + 1 ≤ n + 1 := by omega
-      rw [ih (fun m hm => h m (hm.trans (Nat.le_succ _))) i hi,
-        coeff_derivative, coeff_derivative, h (j + 1) hj1]
-    have key : coeff (n + 1) f * (↑n + 1) = coeff (n + 1) g * (↑n + 1) :=
-      Hf.symm.trans (sums_eq.trans Hg)
-    rw [show ((n : A) + 1) = ((n + 1 : ℕ) : A) from by push_cast; ring,
-      mul_comm, mul_comm (coeff (n + 1) g), ← nsmul_eq_mul, ← nsmul_eq_mul] at key
-    exact (smul_right_inj (Nat.succ_ne_zero n)).mp key
 
 end Glue
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
@@ -769,19 +517,6 @@ theorem coeff_pow_logOf_prodSeries (z : ℕ → A) {N i : ℕ} (hi : i < N) :
   rw [pow_sub₀ _ (Nat.cast_ne_zero.mpr hp.out.ne_zero) hm']
   field_simp
 
-theorem coeff_logOf_prodSeries_eq_zero (z : ℕ → A) (N : ℕ) {j : ℕ} (hj : ¬ IsPPow p j) :
-    coeff j (logOf (prodSeries p z N)) = 0 := by
-  rw [coeff_logOf_prodSeries]
-  refine Finset.sum_eq_zero fun m _ => ?_
-  split_ifs with hdvd
-  · rw [coeff_arg, if_neg, zero_mul]
-    intro hpp
-    apply hj
-    obtain ⟨r, hr⟩ := (isPPow_iff_exists p).mp hpp
-    refine (isPPow_iff_exists p).mpr ⟨m + r, ?_⟩
-    rw [pow_add, ← hr, Nat.mul_div_cancel' hdvd]
-  · rfl
-
 end OverQp
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
 
@@ -812,19 +547,6 @@ theorem coeff_prodSeries_of_le {A : Type*} [CommRing A] [Algebra ℤ_[p] A] (z :
       (lt_of_lt_of_le hk (Nat.pow_le_pow_right hp.out.pos (Finset.mem_Ico.mp hm).1))
   rw [← coeff_coe_trunc_of_lt (Nat.lt_succ_self k), ← trunc_mul_trunc, htr, Polynomial.coe_one,
     mul_one, coeff_coe_trunc_of_lt (Nat.lt_succ_self k)]
-
-theorem aeval_X_eq_map {σ : Type*} (S : Type*) [CommRing S] (φ : MvPolynomial σ ℤ) :
-    MvPolynomial.aeval (MvPolynomial.X : σ → MvPolynomial σ S) φ =
-      MvPolynomial.map (Int.castRingHom S) φ := by
-  refine RingHom.congr_fun (?_ :
-    (MvPolynomial.aeval (MvPolynomial.X : σ → MvPolynomial σ S)).toRingHom =
-      MvPolynomial.map (Int.castRingHom S)) φ
-  refine MvPolynomial.ringHom_ext (fun r => ?_) (fun i => ?_)
-  · exact RingHom.congr_fun (RingHom.ext_int
-      ((MvPolynomial.aeval (MvPolynomial.X : σ → MvPolynomial σ S)).toRingHom.comp
-        (MvPolynomial.C : ℤ →+* MvPolynomial σ ℤ))
-      ((MvPolynomial.map (Int.castRingHom S)).comp (MvPolynomial.C : ℤ →+* MvPolynomial σ ℤ))) r
-  · simp
 
 end W1Extra
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
@@ -863,11 +585,6 @@ theorem coeff_pow_gh_prodSeries (z : ℕ → A) {N i : ℕ} (hi : i < N) :
       mul_inv_cancel₀ (pow_ne_zero _ (Nat.cast_ne_zero.mpr hp.out.ne_zero)), map_one]
   rw [this, one_mul]
 
-theorem coeff_gh_prodSeries_eq_zero (z : ℕ → A) (N : ℕ) {j : ℕ} (hj : ¬ IsPPow p j) :
-    coeff j (LambdaGhost.gh (prodSeries p z N)) = 0 := by
-  rw [coeff_gh_eq_mul_coeff_logOf (constantCoeff_prodSeries p z N), coeff_logOf_prodSeries_eq_zero p z N hj,
-    zero_mul]
-
 end GhostAH
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
 
@@ -893,13 +610,6 @@ theorem map_genSeries (φ : MvPolynomial ℕ ℤ →+* A) :
   cases j with
   | zero => rw [MvFormalGroup.BigWittLaw.coeff_genSeries_zero, coeff_genAt_zero, map_one]
   | succ k => rw [MvFormalGroup.BigWittLaw.coeff_genSeries_succ, coeff_genAt_succ]
-
-theorem coeff_gh_map_frobSeries (φ : MvPolynomial ℕ ℤ →+* A) (m : ℕ) :
-    coeff m (LambdaGhost.gh (PowerSeries.map φ (LambdaGhost.frobSeries p))) =
-      coeff (p * m) (LambdaGhost.gh (genAt (fun k => φ (MvPolynomial.X k)))) := by
-  rw [← LambdaGhost.map_gh _ (LambdaGhost.constantCoeff_frobSeries p), coeff_map,
-    LambdaGhost.coeff_gh_frobSeries hp.out.pos, ← coeff_map,
-    LambdaGhost.map_gh _ MvFormalGroup.BigWittLaw.constantCoeff_genSeries, map_genSeries]
 
 end GenAt
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
@@ -931,12 +641,6 @@ theorem coeff_pow_gh_genAt_ahc (z : ℕ → A) (i : ℕ) :
       (p ^ i) (fun j hj => coeff_genAt_ahc p z (p ^ i + 1) j (by omega)) (p ^ i) le_rfl,
     coeff_pow_gh_prodSeries p z hi]
 
-theorem coeff_gh_genAt_ahc_eq_zero (z : ℕ → A) {j : ℕ} (hj : ¬ IsPPow p j) :
-    coeff j (LambdaGhost.gh (genAt (ahc p z))) = 0 := by
-  rw [LambdaGhost.coeff_gh_eq_of_coeff_eq (constantCoeff_genAt _) (constantCoeff_prodSeries p z (j + 1))
-      j (fun j' hj' => coeff_genAt_ahc p z (j + 1) j' (by omega)) j le_rfl,
-    coeff_gh_prodSeries_eq_zero p z (j + 1) hj]
-
 end AHPoint
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
 
@@ -946,63 +650,6 @@ abbrev Q : Type := MvPolynomial ℕ ℚ_[p]
 
 def xQ : ℕ → Q p := fun n => MvPolynomial.X n
 
-def zF : ℕ → Q p := fun n => MvPolynomial.aeval (xQ p) (WittVector.frobeniusPoly p n)
-
-theorem not_isPPow_mul {j : ℕ} (hj : ¬ IsPPow p j) : ¬ IsPPow p (p * j) := by
-  intro h
-  obtain ⟨i, hi⟩ := (isPPow_iff_exists p).mp h
-  apply hj
-  cases i with
-  | zero =>
-    rw [pow_zero] at hi
-    have : p * j = 1 := hi
-    have hp2 := hp.out.two_le
-    rcases Nat.eq_zero_or_pos j with rfl | hj0
-    · simp at this
-    · nlinarith
-  | succ i =>
-    refine (isPPow_iff_exists p).mpr ⟨i, ?_⟩
-    rw [pow_succ, mul_comm (p ^ i)] at hi
-    exact Nat.eq_of_mul_eq_mul_left hp.out.pos hi
-
-theorem sum_zF_pow (i : ℕ) :
-    ∑ m ∈ Finset.range (i + 1), (p : Q p) ^ m * zF p m ^ p ^ (i - m) =
-      ∑ m ∈ Finset.range (i + 1 + 1), (p : Q p) ^ m * xQ p m ^ p ^ (i + 1 - m) := by
-  rw [← aeval_wittPolynomial (p := p) (R := ℤ) (f := zF p) (n := i),
-    ← aeval_wittPolynomial (p := p) (R := ℤ) (f := xQ p) (n := i + 1)]
-  have : (MvPolynomial.aeval (zF p) : MvPolynomial ℕ ℤ →ₐ[ℤ] Q p) =
-      (MvPolynomial.aeval (xQ p)).comp (MvPolynomial.bind₁ (WittVector.frobeniusPoly p)) := by
-    refine MvPolynomial.algHom_ext fun n => ?_
-    rw [MvPolynomial.aeval_X, AlgHom.comp_apply, MvPolynomial.bind₁_X_right]
-    rfl
-  rw [this, AlgHom.comp_apply, WittVector.bind₁_frobeniusPoly_wittPolynomial]
-
-theorem aeval_ahc_frobPoly_eq (m : ℕ) :
-    MvPolynomial.aeval (ahc p (xQ p)) (MvFormalGroup.BigWittLaw.frobPoly p m) = ahc p (zF p) m := by
-
-  set φ : MvPolynomial ℕ ℤ →+* Q p :=
-    ((MvPolynomial.aeval (ahc p (xQ p)) : MvPolynomial ℕ ℤ →ₐ[ℤ] Q p) : MvPolynomial ℕ ℤ →+* Q p) with hφ
-  have hφX : (fun k => φ (MvPolynomial.X k)) = ahc p (xQ p) := by
-    funext k; rw [hφ, RingHom.coe_coe, MvPolynomial.aeval_X]
-  set FP : (Q p)⟦X⟧ := PowerSeries.map φ (LambdaGhost.frobSeries p) with hFP
-  set RP : (Q p)⟦X⟧ := genAt (ahc p (zF p)) with hRP
-  have hF1 : constantCoeff FP = 1 := by
-    rw [hFP, ← coeff_zero_eq_constantCoeff_apply, coeff_map, coeff_zero_eq_constantCoeff_apply,
-      LambdaGhost.constantCoeff_frobSeries, map_one]
-  have hR1 : constantCoeff RP = 1 := constantCoeff_genAt _
-  have hgh : LambdaGhost.gh FP = LambdaGhost.gh RP := by
-    refine PowerSeries.ext fun j => ?_
-    by_cases hpp : IsPPow p j
-    · obtain ⟨i, rfl⟩ := (isPPow_iff_exists p).mp hpp
-      rw [hFP, coeff_gh_map_frobSeries, hφX, ← pow_succ', coeff_pow_gh_genAt_ahc, hRP,
-        coeff_pow_gh_genAt_ahc, sum_zF_pow]
-    · rw [hFP, coeff_gh_map_frobSeries, hφX, coeff_gh_genAt_ahc_eq_zero p _ (not_isPPow_mul p hpp), hRP,
-        coeff_gh_genAt_ahc_eq_zero p _ hpp]
-  have heq : FP = RP := LambdaGhost.eq_of_gh_eq hF1 hR1 hgh
-  have := congrArg (coeff (m + 1)) heq
-  rw [hFP, hRP, coeff_map, LambdaGhost.coeff_frobSeries_succ, coeff_genAt_succ, hφ, RingHom.coe_coe] at this
-  exact this
-
 end Compare
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
 
@@ -1010,113 +657,12 @@ section Descent
 
 abbrev U : Type := MvPolynomial ℕ ℤ_[p]
 
-def inclQ : U p →ₐ[ℤ_[p]] Q p := MvPolynomial.mapAlgHom (Algebra.ofId ℤ_[p] ℚ_[p])
-
-theorem inclQ_apply (P : U p) : inclQ p P = MvPolynomial.map (algebraMap ℤ_[p] ℚ_[p]) P := by
-  rw [inclQ, MvPolynomial.mapAlgHom_apply]
-  rfl
-
-theorem inclQ_injective : Function.Injective (inclQ p) := by
-  intro P P' h
-  rw [inclQ_apply, inclQ_apply] at h
-  exact MvPolynomial.map_injective _ (IsFractionRing.injective ℤ_[p] ℚ_[p]) h
-
-theorem inclQ_eq_aeval : (inclQ p : U p →ₐ[ℤ_[p]] Q p) = MvPolynomial.aeval (xQ p) :=
-  MvPolynomial.algHom_ext fun n => by
-    rw [inclQ_apply, MvPolynomial.map_X, MvPolynomial.aeval_X]
-    rfl
-
-theorem inclQ_coord (k : ℕ) : inclQ p (coord p k) = ahc p (xQ p) k := by
-  rw [inclQ_eq_aeval]
-  rfl
-
-def frobW (n : ℕ) : U p := MvPolynomial.map (Int.castRingHom ℤ_[p]) (WittVector.frobeniusPoly p n)
-
-theorem inclQ_frobW (n : ℕ) : inclQ p (frobW p n) = zF p n := by
-  have hc : (algebraMap ℤ_[p] ℚ_[p]).comp (Int.castRingHom ℤ_[p]) = Int.castRingHom ℚ_[p] :=
-    RingHom.ext_int _ _
-  rw [inclQ_apply, frobW, MvPolynomial.map_map, zF,
-    show (xQ p) = (MvPolynomial.X : ℕ → Q p) from rfl, aeval_X_eq_map, hc]
-
-def LU (m : ℕ) : U p :=
-  MvPolynomial.aeval (fun k => coord p k) (MvFormalGroup.BigWittLaw.frobPoly p m)
-
-def RU (m : ℕ) : U p := MvPolynomial.aeval (frobW p) (coord p m)
-
-theorem inclQ_LU (m : ℕ) :
-    inclQ p (LU p m) = MvPolynomial.aeval (ahc p (xQ p)) (MvFormalGroup.BigWittLaw.frobPoly p m) := by
-  rw [LU]
-  let ψ₁ : MvPolynomial ℕ ℤ →+* Q p :=
-    (inclQ p : U p →+* Q p).comp (MvPolynomial.aeval fun k => coord p k : MvPolynomial ℕ ℤ →ₐ[ℤ] U p)
-  let ψ₂ : MvPolynomial ℕ ℤ →+* Q p :=
-    (MvPolynomial.aeval (ahc p (xQ p)) : MvPolynomial ℕ ℤ →ₐ[ℤ] Q p)
-  have hψ : ψ₁ = ψ₂ := by
-    refine MvPolynomial.ringHom_ext (fun r => ?_) (fun k => ?_)
-    · exact RingHom.congr_fun (RingHom.ext_int (ψ₁.comp MvPolynomial.C) (ψ₂.comp MvPolynomial.C)) r
-    · simp only [ψ₁, ψ₂, RingHom.coe_comp, RingHom.coe_coe, Function.comp_apply, MvPolynomial.aeval_X]
-      exact inclQ_coord p k
-  exact RingHom.congr_fun hψ _
-
-theorem inclQ_RU (m : ℕ) : inclQ p (RU p m) = ahc p (zF p) m := by
-  rw [RU, ← AlgHom.comp_apply, MvPolynomial.comp_aeval, ahc_apply]
-  congr 2
-  funext n
-  exact inclQ_frobW p n
-
-theorem LU_eq_RU (m : ℕ) : LU p m = RU p m :=
-  inclQ_injective p (by rw [inclQ_LU, inclQ_RU, aeval_ahc_frobPoly_eq])
-
 end Descent
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"
 
 section Transfer
 
 variable {S : Type*} [CommRing S] {R : Type u} [CommRing R] {σ τ : Type*}
-
-theorem subst_coe_map_int (φ : S →+* R) (g : σ → MvPolynomial τ S) (P : MvPolynomial σ ℤ) :
-    MvPowerSeries.subst (fun s => ((MvPolynomial.map φ (g s) : MvPolynomial τ R) : MvPowerSeries τ R))
-      ((MvPolynomial.map (Int.castRingHom R) P : MvPolynomial σ R) : MvPowerSeries σ R) =
-      ((MvPolynomial.map φ (MvPolynomial.aeval g P) : MvPolynomial τ R) : MvPowerSeries τ R) := by
-  rw [MvPowerSeries.subst_coe]
-  set G : σ → MvPowerSeries τ R := fun s =>
-    ((MvPolynomial.map φ (g s) : MvPolynomial τ R) : MvPowerSeries τ R)
-  let ψ₁ : MvPolynomial σ ℤ →+* MvPowerSeries τ R :=
-    (MvPolynomial.aeval G).toRingHom.comp (MvPolynomial.map (Int.castRingHom R))
-  let ψ₂ : MvPolynomial σ ℤ →+* MvPowerSeries τ R :=
-    (MvPolynomial.coeToMvPowerSeries.ringHom (σ := τ) (R := R)).comp
-      ((MvPolynomial.map φ).comp (MvPolynomial.aeval g : MvPolynomial σ ℤ →ₐ[ℤ] MvPolynomial τ S).toRingHom)
-  have hψ : ψ₁ = ψ₂ := by
-    refine MvPolynomial.ringHom_ext (fun r => ?_) (fun s => ?_)
-    · exact RingHom.congr_fun (RingHom.ext_int (ψ₁.comp MvPolynomial.C) (ψ₂.comp MvPolynomial.C)) r
-    · simp [ψ₁, ψ₂, G]
-  exact RingHom.congr_fun hψ P
-
-theorem subst_coe_int_map (φ : S →+* R) (g : σ → MvPolynomial τ ℤ) (P : MvPolynomial σ S) :
-    MvPowerSeries.subst
-        (fun s => ((MvPolynomial.map (Int.castRingHom R) (g s) : MvPolynomial τ R) : MvPowerSeries τ R))
-        ((MvPolynomial.map φ P : MvPolynomial σ R) : MvPowerSeries σ R) =
-      ((MvPolynomial.map φ (MvPolynomial.aeval
-          (fun s => MvPolynomial.map (Int.castRingHom S) (g s)) P) : MvPolynomial τ R) : MvPowerSeries τ R) := by
-  rw [MvPowerSeries.subst_coe]
-  set G : σ → MvPowerSeries τ R := fun s =>
-    ((MvPolynomial.map (Int.castRingHom R) (g s) : MvPolynomial τ R) : MvPowerSeries τ R)
-  let ψ₁ : MvPolynomial σ S →+* MvPowerSeries τ R :=
-    (MvPolynomial.aeval G).toRingHom.comp (MvPolynomial.map φ)
-  let ψ₂ : MvPolynomial σ S →+* MvPowerSeries τ R :=
-    (MvPolynomial.coeToMvPowerSeries.ringHom (σ := τ) (R := R)).comp
-      ((MvPolynomial.map φ).comp
-        (MvPolynomial.aeval fun s => MvPolynomial.map (Int.castRingHom S) (g s)).toRingHom)
-  have hc : φ.comp (Int.castRingHom S) = Int.castRingHom R := RingHom.ext_int _ _
-  have hmap : ∀ s, MvPolynomial.map φ (MvPolynomial.map (Int.castRingHom S) (g s)) =
-      MvPolynomial.map (Int.castRingHom R) (g s) := by
-    intro s
-    rw [MvPolynomial.map_map, hc]
-  have hψ : ψ₁ = ψ₂ := by
-    refine MvPolynomial.ringHom_ext (fun r => ?_) (fun s => ?_)
-    · simp [ψ₁, ψ₂, G]
-      rfl
-    · simp [ψ₁, ψ₂, G, hmap]
-  exact RingHom.congr_fun hψ P
 
 end Transfer
 p2m_reactivate "P2MW.S_MvFormalGroup_BigWittLaw_subst_addFam_projFam_and_subst_artinHasse_projFam.LambdaGhost"

@@ -53,11 +53,6 @@ section Generic
 
 variable {R : Type} [CommRing R]
 
-theorem diagUnits2_apply_00 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 0 = x := rfl
-theorem diagUnits2_apply_01 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1 = 0 := rfl
-theorem diagUnits2_apply_10 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 := rfl
-theorem diagUnits2_apply_11 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 1 = y := rfl
-
 theorem diagUnits2_mul (x y x' y' : Rˣ) :
     (diagUnits2 (x * x') (y * y') : GL (Fin 2) R) = diagUnits2 x y * diagUnits2 x' y' := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
@@ -86,20 +81,6 @@ theorem diagUnits2_injective {x y x' y' : Rˣ} (h : (diagUnits2 x y : GL (Fin 2)
   have h00 := congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 0 0) h
   have h11 := congrArg (fun g : GL (Fin 2) R => (g : Matrix (Fin 2) (Fin 2) R) 1 1) h
   exact ⟨Units.ext h00, Units.ext h11⟩
-
-theorem map_diagUnits2 {S : Type} [CommRing S] (f : R →+* S) (x y : Rˣ) :
-    Matrix.GeneralLinearGroup.map f (diagUnits2 x y) = diagUnits2 (Units.map f.toMonoidHom x) (Units.map f.toMonoidHom y) := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  show f (((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) i j) = _
-  fin_cases i <;> fin_cases j
-  · rfl
-  · show f (((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1) =
-      ((diagUnits2 (Units.map f.toMonoidHom x) (Units.map f.toMonoidHom y) : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) 0 1
-    rw [diagUnits2_apply_01, diagUnits2_apply_01, map_zero]
-  · show f (((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 0) =
-      ((diagUnits2 (Units.map f.toMonoidHom x) (Units.map f.toMonoidHom y) : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) 1 0
-    rw [diagUnits2_apply_10, diagUnits2_apply_10, map_zero]
-  · rfl
 
 theorem exists_eq_diagUnits2_of_offdiag (h : GL (Fin 2) R)
     (h10 : (h : Matrix (Fin 2) (Fin 2) R) 1 0 = 0) (h01 : (h : Matrix (Fin 2) (Fin 2) R) 0 1 = 0)

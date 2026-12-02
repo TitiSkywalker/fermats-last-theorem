@@ -31,10 +31,6 @@ def Mhat : Submodule (AdicCompletion J B) (AdicCompletion J E) where
     rw [← hb, ← hyx, mkQ_apply, AdicCompletion.mk_smul_mk, ← Submodule.Quotient.mk_smul]
     exact ⟨b • y, (Msub j).smul_mem b hy, rfl⟩
 
-theorem mem_Mhat_iff (x : AdicCompletion J E) :
-    x ∈ Mhat J Msub ↔ ∀ j : ℕ, x.val (j + 1) ∈ (Msub j).map (mkQ (J ^ (j + 1) • ⊤ : Submodule B E)) :=
-  Iff.rfl
-
 variable {J Msub}
 
 theorem exists_mem_succ_sub_mem (hstep : ∀ k, Msub k ≤ Msub (k + 1) ⊔ J ^ (k + 1) • ⊤)
@@ -74,9 +70,6 @@ noncomputable def cseq (hstep : ∀ k, Msub k ≤ Msub (k + 1) ⊔ J ^ (k + 1) �
     · rw [hcongr (m + 1 - n) (m - n + 1) (by omega)]
       have hle : J ^ (n + (m - n) + 1) ≤ J ^ m := Ideal.pow_le_pow_right (by omega)
       exact Submodule.smul_mono_left hle (tseq_sub_succ_mem hstep n x hx (m - n)))
-
-theorem cseq_apply (hstep : ∀ k, Msub k ≤ Msub (k + 1) ⊔ J ^ (k + 1) • ⊤) (n : ℕ) (x : E)
-    (hx : x ∈ Msub n) (m : ℕ) : cseq hstep n x hx m = (tseq hstep n x hx (m - n)).1 := rfl
 
 noncomputable def xhat (hstep : ∀ k, Msub k ≤ Msub (k + 1) ⊔ J ^ (k + 1) • ⊤) (n : ℕ) (x : E)
     (hx : x ∈ Msub n) : AdicCompletion J E :=
@@ -199,8 +192,6 @@ noncomputable def lifts (hγs : ∀ k, Function.Surjective (γ k)) (u0 : E →�
 theorem comp_lifts_succ (hγs : ∀ k, Function.Surjective (γ k)) (u0 : E →ₗ[B] G 0) (k : ℕ) :
     γ k ∘ₗ lifts γ hγs u0 (k + 1) = lifts γ hγs u0 k :=
   Classical.choose_spec (Module.projective_lifting_property (γ k) (lifts γ hγs u0 k) (hγs k))
-
-theorem lifts_zero (hγs : ∀ k, Function.Surjective (γ k)) (u0 : E →ₗ[B] G 0) : lifts γ hγs u0 0 = u0 := rfl
 
 theorem eq_top_of_sup_smul_top {M : Type*} [AddCommGroup M] [Module B M] (I : Ideal B) (R : Submodule B M)
     (h : R ⊔ I • ⊤ = ⊤) (hI : (I * I) • (⊤ : Submodule B M) = ⊥) : R = ⊤ := by

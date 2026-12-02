@@ -32,20 +32,6 @@ theorem coeff_single_one_mul_derivative (f : LaurentSeries R) (n : ℤ) :
 theorem coeff_thetaR (f : LaurentSeries R) (n : ℤ) : (thetaR f).coeff n = (n : R) * f.coeff n :=
   coeff_single_one_mul_derivative f n
 
-theorem thetaR_add (f g : LaurentSeries R) : thetaR (f + g) = thetaR f + thetaR g := by
-  ext n; simp [coeff_thetaR, mul_add]
-
-theorem thetaR_sub (f g : LaurentSeries R) : thetaR (f - g) = thetaR f - thetaR g := by
-  ext n; simp [coeff_thetaR, mul_sub]
-
-theorem thetaR_natCast_mul (m : ℕ) (f : LaurentSeries R) :
-    thetaR ((m : LaurentSeries R) * f) = (m : LaurentSeries R) * thetaR f := by
-  ext n
-  rw [← map_natCast (HahnSeries.C (Γ := ℤ) (R := R)) m, HahnSeries.C_mul_eq_smul,
-    HahnSeries.C_mul_eq_smul, coeff_thetaR, HahnSeries.coeff_smul, HahnSeries.coeff_smul,
-    coeff_thetaR, smul_eq_mul, smul_eq_mul]
-  ring
-
 theorem support_thetaR_subset (f : LaurentSeries R) : (thetaR f).support ⊆ f.support := by
   intro n hn
   rw [HahnSeries.mem_support, coeff_thetaR] at hn

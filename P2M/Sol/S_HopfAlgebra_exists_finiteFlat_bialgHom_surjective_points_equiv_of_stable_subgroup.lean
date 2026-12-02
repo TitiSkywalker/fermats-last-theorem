@@ -33,30 +33,9 @@ lemma mem_of_kerInf_le {S : Finset (A →ₐ[L] L)} {χ : A →ₐ[L] L}
     with ⟨s, hs, hle⟩
   exact (algHom_eq_of_ker_le s χ hle) ▸ hs
 
-lemma ker_pairwise_coprime {S : Finset (A →ₐ[L] L)} :
-    ∀ s ∈ S, ∀ t ∈ S, s ≠ t → IsCoprime (RingHom.ker s) (RingHom.ker t) := by
-  intro s _ t _ hst
-  rw [Ideal.isCoprime_iff_sup_eq]
-  by_contra hne
-  have heq : RingHom.ker s = RingHom.ker s ⊔ RingHom.ker t :=
-    (ker_isMaximal s).eq_of_le hne le_sup_left
-  have hle : RingHom.ker t ≤ RingHom.ker s := by
-    rw [heq]
-    exact le_sup_right
-  exact hst ((algHom_eq_of_ker_le t s hle).symm)
-
 lemma kerInf_eq_iInf (S : Finset (A →ₐ[L] L)) :
     kerInf S = ⨅ s : { s // s ∈ S }, RingHom.ker (s : A →ₐ[L] L) := by
   rw [kerInf, Finset.inf_eq_iInf, iInf_subtype]
-
-def quotKerInfEquiv (S : Finset (A →ₐ[L] L)) :
-    (A ⧸ kerInf S) ≃+* ({ s // s ∈ S } → L) :=
-  (Ideal.quotEquivOfEq (kerInf_eq_iInf S)).trans <|
-    (Ideal.quotientInfRingEquivPiQuotient
-      (fun s : { s // s ∈ S } => RingHom.ker (s : A →ₐ[L] L))
-      (fun s t hst =>
-        ker_pairwise_coprime s.1 s.2 t.1 t.2 (fun h => hst (Subtype.ext h)))).trans <|
-    RingEquiv.piCongrRight (fun s => RingHom.quotientKerEquivOfSurjective (algHom_surjective s.1))
 
 end B1CRT
 open scoped TensorProduct
@@ -674,9 +653,6 @@ noncomputable scoped instance : Group (WithConv (G →ₐ[R] C)) where
   inv φ := toConv (φ.ofConv.comp (antipodeAlgHom R G))
   inv_mul_cancel φ := convMul_comp_antipode_left φ
 
-lemma convInv_def (φ : WithConv (G →ₐ[R] C)) :
-    φ⁻¹ = toConv (φ.ofConv.comp (antipodeAlgHom R G)) := rfl
-
 lemma convInv_apply (φ : WithConv (G →ₐ[R] C)) (g : G) :
     φ⁻¹ g = φ (HopfAlgebra.antipode R g) := rfl
 
@@ -892,10 +868,6 @@ noncomputable def mkBialgHom :
       intro a
       exact (qComul_mk I h₂ a).symm }
 
-lemma mkBialgHom_apply (a : A) :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    mkBialgHom I h₁ h₂ a = Ideal.Quotient.mk I a := rfl
-
 variable {L : Type} [CommRing L] [Algebra R L]
 
 noncomputable def ptOfQuot (χ : WithConv ((A ⧸ I) →ₐ[R] L)) : WithConv (A →ₐ[R] L) :=
@@ -903,12 +875,6 @@ noncomputable def ptOfQuot (χ : WithConv ((A ⧸ I) →ₐ[R] L)) : WithConv (A
 
 @[scoped simp] lemma ptOfQuot_apply (χ : WithConv ((A ⧸ I) →ₐ[R] L)) (a : A) :
     ptOfQuot I χ a = χ (Ideal.Quotient.mk I a) := rfl
-
-theorem ptOfQuot_injective : Function.Injective (ptOfQuot (R := R) I (L := L)) := by
-  intro χ χ' h
-  apply WithConv.ext
-  refine Ideal.Quotient.algHom_ext R ?_
-  exact congrArg WithConv.ofConv h
 
 theorem mem_range_ptOfQuot_iff (φ : WithConv (A →ₐ[R] L)) :
     φ ∈ Set.range (ptOfQuot (R := R) I (L := L)) ↔ ∀ a ∈ I, φ a = 0 := by
@@ -925,17 +891,6 @@ theorem ptOfQuot_mul (χ χ' : WithConv ((A ⧸ I) →ₐ[R] L)) :
   letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
   apply WithConv.ext
   exact AlgHom.convMul_comp_bialgHom_distrib χ χ' (mkBialgHom I h₁ h₂)
-
-theorem ptOfQuot_one :
-    letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-    ptOfQuot I (1 : WithConv ((A ⧸ I) →ₐ[R] L)) = 1 := by
-  letI : Bialgebra R (A ⧸ I) := quotBialgebra I h₁ h₂
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro a
-  show (1 : WithConv ((A ⧸ I) →ₐ[R] L)) (Ideal.Quotient.mk I a) = (1 : WithConv (A →ₐ[R] L)) a
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply]
-  exact congrArg (algebraMap R L) (qCounit_mk I h₁ a)
 
 end Quot
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1Gal P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1Pts P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1HI P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1Bridge"
@@ -1716,102 +1671,6 @@ theorem ptEquiv_mem_Spts_of_kills_Jid
   rcases mul_eq_zero.mp hval with h | h
   · exact absurd (hRK (show algebraMap R K s = algebraMap R K 0 by rw [h, map_zero])) hs0
   · exact h
-
-include he_add he_act hι_eq in
-set_option maxHeartbeats 4000000 in
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem exists_finiteFlat_sub [IsPrincipalIdealRing R] [Coalgebra.IsCocomm R G]
-    (hRK : Function.Injective (algebraMap R K))
-    (hfix : ∀ c : K, (∀ σ : K ≃ₐ[k] K, σ c = c) → c ∈ Set.range (algebraMap k K))
-    (hι : Function.Injective ι) :
-    ∃ (H : Type) (_ : CommRing H) (_ : HopfAlgebra R H),
-      Module.Finite R H ∧ Module.Flat R H ∧ Coalgebra.IsCocomm R H ∧
-      ∃ e' : WithConv (H →ₐ[R] K) ≃ N,
-        (∀ f g, e' (f * g) = e' f + e' g) ∧
-        ∀ (σ : K ≃ₐ[k] K) (f g : WithConv (H →ₐ[R] K)),
-          (∀ x : H, g x = σ (f x)) → e' g = σ • (e' f) := by
-  classical
-  set J := Jid (k := k) e ι with hJ
-  letI hopfH : HopfAlgebra R (G ⧸ J) :=
-    QH.quotHopfAlgebra J (Jid_h1 e ι he_add hRK) (Jid_h2 e ι he_add he_act hι_eq hRK hfix)
-      (Jid_h3 e ι he_add)
-  haveI hfree : Module.Free R (G ⧸ J) := free_quot_Jid e ι hRK
-  haveI hflat : Module.Flat R (G ⧸ J) := Module.Flat.of_free
-  haveI hcc : Coalgebra.IsCocomm R (G ⧸ J) :=
-    QH.quot_isCocomm J (Jid_h1 e ι he_add hRK) (Jid_h2 e ι he_add he_act hι_eq hRK hfix)
-
-  have hkills : ∀ ψ : WithConv ((G ⧸ J) →ₐ[R] K), ∀ g ∈ J, (QH.ptOfQuot J ψ) g = 0 := by
-    intro ψ g hg
-    rw [QH.ptOfQuot_apply, Ideal.Quotient.eq_zero_iff_mem.mpr hg, map_zero]
-
-  have hrange : ∀ ψ : WithConv ((G ⧸ J) →ₐ[R] K),
-      e (QH.ptOfQuot J ψ) ∈ Set.range ι := by
-    intro ψ
-    have hmem := ptEquiv_mem_Spts_of_kills_Jid e ι he_act hι_eq hRK hfix
-      (QH.ptOfQuot J ψ) (hkills ψ)
-    obtain ⟨φ', hφ'r, hφ'e⟩ := (B1S.mem_Spts_iff e ι).mp hmem
-    have : φ' = QH.ptOfQuot J ψ := by
-      apply WithConv.ofConv_injective
-      exact (B1Bridge.ptEquiv (k := k)).injective hφ'e
-    rwa [this] at hφ'r
-
-  have e'spec : ∀ ψ : WithConv ((G ⧸ J) →ₐ[R] K),
-      ∃ n : N, ι n = e (QH.ptOfQuot J ψ) := fun ψ => (hrange ψ).imp (fun _ h => h)
-  choose e'f he'f using e'spec
-
-  have hinj : Function.Injective e'f := by
-    intro ψ₁ ψ₂ h
-    have h2 : e (QH.ptOfQuot J ψ₁) = e (QH.ptOfQuot J ψ₂) := by
-      rw [← he'f ψ₁, ← he'f ψ₂, h]
-    exact QH.ptOfQuot_injective J (e.injective h2)
-
-  have hsurj : Function.Surjective e'f := by
-    intro n
-    set φ := e.symm (ι n) with hφdef
-    have hkill : ∀ g ∈ J, φ g = 0 := by
-      intro g hg
-      have hmem := (B1S.mem_Spts_iff (R := R) (k := k) (K := K) (G := G) e ι).mpr
-        ⟨φ, by rw [hφdef, e.apply_symm_apply]; exact ⟨n, rfl⟩, rfl⟩
-      have h0 := (B1HI.mem_kerInf_iff.mp ((mem_Jid_iff_ker e ι).mp hg))
-        (B1Bridge.ptEquiv (k := k) φ.ofConv) hmem
-      rwa [show B1Bridge.ptEquiv (k := k) φ.ofConv (αG (R := R) (k := k) (K := K) g)
-          = φ.ofConv g from B1Bridge.ptEquiv_one_tmul φ.ofConv g] at h0
-    obtain ⟨ψ, hψ⟩ := (QH.mem_range_ptOfQuot_iff (R := R) J (L := K) φ).mpr hkill
-    refine ⟨ψ, hι ?_⟩
-    rw [he'f ψ, hψ, hφdef, e.apply_symm_apply]
-  refine ⟨G ⧸ J, inferInstance, hopfH, inferInstance, hflat, hcc,
-    Equiv.ofBijective e'f ⟨hinj, hsurj⟩, ?_, ?_⟩
-  ·
-    intro f g
-    apply hι
-    show ι (e'f (f * g)) = ι (e'f f + e'f g)
-    rw [map_add, he'f, he'f, he'f]
-    rw [QH.ptOfQuot_mul J (Jid_h1 e ι he_add hRK) (Jid_h2 e ι he_add he_act hι_eq hRK hfix) f g]
-    exact he_add _ _
-  ·
-    intro σ f g hfg
-    apply hι
-    show ι (e'f g) = ι (σ • e'f f)
-    rw [hι_eq, he'f, he'f]
-    refine he_act σ _ _ ?_
-    intro x
-    rw [QH.ptOfQuot_apply, QH.ptOfQuot_apply]
-    exact hfg (Ideal.Quotient.mk J x)
-
-theorem ratAlgClosure_fixed (c : AlgebraicClosure ℚ)
-    (hc : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, σ c = c) :
-    c ∈ Set.range (algebraMap ℚ (AlgebraicClosure ℚ)) := by
-  obtain ⟨q, hq⟩ := (@InfiniteGalois.mem_range_algebraMap_iff_fixed ℚ (AlgebraicClosure ℚ) _ _
-    (AlgebraicClosure.instAlgebra ℚ) inferInstance c).mpr fun f => by
-      let σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ :=
-        AlgEquiv.ofRingEquiv (f := @AlgEquiv.toRingEquiv ℚ (AlgebraicClosure ℚ)
-            (AlgebraicClosure ℚ) _ _ _ (AlgebraicClosure.instAlgebra ℚ)
-            (AlgebraicClosure.instAlgebra ℚ) f)
-          fun q => by
-            rw [eq_ratCast (algebraMap ℚ (AlgebraicClosure ℚ)) q, map_ratCast]
-      exact hc σ
-  exact ⟨q, by rw [← hq]; exact (eq_ratCast _ q).trans (eq_ratCast _ q).symm⟩
 
 end Pipeline
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1Gal P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1Pts P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1HI P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1Bridge P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.QH P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.Desc P2MW.S_HopfAlgebra_exists_finiteFlat_bialgHom_surjective_points_equiv_of_stable_subgroup.B1S"

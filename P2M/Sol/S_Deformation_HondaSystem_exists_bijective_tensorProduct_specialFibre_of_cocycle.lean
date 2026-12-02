@@ -140,40 +140,6 @@ theorem adicEval_eq_aeval_of_forall_prod_eq_zero
       fun r hr => ?_) tendsto_const_nhds
     exact (key r fun m hm => by rw [← MvPolynomial.coeff_coe]; exact hr m hm).symm
 
-theorem adicEval_eq_adicEval_bot_of_forall_prod_eq_zero
-    (J : Ideal S) (hJ : IsHausdorff J S) (x : σ → S) (F : MvPowerSeries σ R)
-    (T : Finset (σ →₀ ℕ)) (hT : ∀ m, m ∉ T → m.prod (fun s e => x s ^ e) = 0) :
-    adicEval J x F = adicEval ⊥ x F := by
-  classical
-  have hq : ∀ m ∈ T, MvPolynomial.coeff m (∑ n ∈ T, MvPolynomial.monomial n (MvPowerSeries.coeff n F)) =
-      MvPowerSeries.coeff m F := fun m hm => by
-    rw [MvPolynomial.coeff_sum, Finset.sum_eq_single m (fun n _ hnm => by
-      rw [MvPolynomial.coeff_monomial, if_neg hnm]) (fun h => absurd hm h),
-      MvPolynomial.coeff_monomial, if_pos rfl]
-  rw [adicEval_eq_aeval_of_forall_prod_eq_zero J hJ x F _ T hT hq,
-    adicEval_eq_aeval_of_forall_prod_eq_zero ⊥ inferInstance x F _ T hT hq]
-
-theorem adicEval_eq_aeval_of_degree [Finite σ]
-    (J : Ideal S) (hJ : IsHausdorff J S) (x : σ → S) (F : MvPowerSeries σ R)
-    (q : MvPolynomial σ R) (N : ℕ)
-    (hx : ∀ m : σ →₀ ℕ, N ≤ m.degree → m.prod (fun s e => x s ^ e) = 0)
-    (hq : ∀ m : σ →₀ ℕ, m.degree < N → MvPolynomial.coeff m q = MvPowerSeries.coeff m F) :
-    adicEval J x F = MvPolynomial.aeval x q := by
-  classical
-  haveI := Fintype.ofFinite σ
-  let d : σ →₀ ℕ := Finsupp.equivFunOnFinite.symm fun _ => N
-  have hd : ∀ s, d s = N := fun _ => rfl
-  let T : Finset (σ →₀ ℕ) := (Finset.Iic d).filter fun m => m.degree < N
-  have hT : ∀ m, m ∉ T → m.prod (fun s e => x s ^ e) = 0 := by
-    intro m hm
-    refine hx m (not_lt.1 fun hlt => hm ?_)
-    refine Finset.mem_filter.2 ⟨Finset.mem_Iic.2 ?_, hlt⟩
-    intro s
-    rw [hd]
-    exact ((Finsupp.le_degree s m).trans hlt.le)
-  exact adicEval_eq_aeval_of_forall_prod_eq_zero J hJ x F q T hT
-    fun m hm => hq m (Finset.mem_filter.1 hm).2
-
 theorem exists_forall_degree_le_prod_eq_zero_of_isNilpotent [Finite σ]
     (x : σ → S) (hx : ∀ s, IsNilpotent (x s)) :
     ∃ N : ℕ, ∀ m : σ →₀ ℕ, N ≤ m.degree → m.prod (fun s e => x s ^ e) = 0 := by
@@ -193,25 +159,6 @@ theorem exists_forall_degree_le_prod_eq_zero_of_isNilpotent [Finite σ]
 
 end AdicEvalFinite
 p2m_reactivate "P2MW.S_Deformation_HondaSystem_exists_bijective_tensorProduct_specialFibre_of_cocycle.MvFormalGroup"
-
-theorem isHausdorff_span_natCast_of_free
-    {𝓞 : Type*} [CommRing 𝓞] (p : ℕ) [hO : IsHausdorff (Ideal.span {(p : 𝓞)}) 𝓞]
-    (g : Type*) [CommRing g] [Algebra 𝓞 g] [Module.Free 𝓞 g] :
-    IsHausdorff (Ideal.span {(p : g)}) g := by
-  classical
-  let b := Module.Free.chooseBasis 𝓞 g
-  refine ⟨fun y hy => ?_⟩
-  refine b.ext_elem_iff.2 fun i => ?_
-  rw [map_zero, Finsupp.zero_apply]
-  refine IsHausdorff.haus hO _ fun n => ?_
-  have hyn := hy n
-  rw [SModEq.zero, Ideal.span_singleton_pow, smul_eq_mul, Ideal.mul_top,
-    Ideal.mem_span_singleton'] at hyn ⊢
-  obtain ⟨z, hz⟩ := hyn
-  refine ⟨b.repr z i, ?_⟩
-  have : y = ((p : 𝓞) ^ n) • z := by
-    rw [← hz, Algebra.smul_def, map_pow, map_natCast, mul_comm]
-  rw [this, map_smul, Finsupp.smul_apply, smul_eq_mul, mul_comm]
 
 end MvFormalGroup
 p2m_reactivate "P2MW.S_Deformation_HondaSystem_exists_bijective_tensorProduct_specialFibre_of_cocycle.MvFormalGroup"
@@ -240,16 +187,6 @@ theorem exists_finset_of_forall_degree_le_prod_eq_zero [Finite σ] (x : σ → S
   refine Finset.mem_filter.2 ⟨Finset.mem_Iic.2 fun s => ?_, hlt⟩
   rw [hd]
   exact (Finsupp.le_degree s m).trans hlt.le
-
-theorem adicEval_span_natCast_eq_adicEval_bot_of_isNilpotent
-    {𝓞 : Type*} [CommRing 𝓞] (p : ℕ) [IsAdicComplete (Ideal.span {(p : 𝓞)}) 𝓞]
-    {g : Type*} [CommRing g] [Algebra 𝓞 g] [Module.Free 𝓞 g]
-    {σ : Type*} [Finite σ] {w : σ → g} (hw : ∀ s, IsNilpotent (w s)) (F : MvPowerSeries σ 𝓞) :
-    adicEval (Ideal.span {(p : g)}) w F = adicEval ⊥ w F := by
-  obtain ⟨N, hN⟩ := exists_forall_degree_le_prod_eq_zero_of_isNilpotent w hw
-  obtain ⟨T, hT, -⟩ := exists_finset_of_forall_degree_le_prod_eq_zero w N hN
-  exact adicEval_eq_adicEval_bot_of_forall_prod_eq_zero _
-    (isHausdorff_span_natCast_of_free (𝓞 := 𝓞) p g) w F T hT
 
 end Packaged
 p2m_reactivate "P2MW.S_Deformation_HondaSystem_exists_bijective_tensorProduct_specialFibre_of_cocycle.MvFormalGroup"

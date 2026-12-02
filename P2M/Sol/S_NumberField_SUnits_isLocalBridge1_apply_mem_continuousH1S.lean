@@ -28,15 +28,8 @@ def homAdd {V W : Rep.{0} k D} (χ : V ⟶ W) : V →+ W := χ.hom.toLinearMap.t
 
 lemma homAdd_apply {V W : Rep.{0} k D} (χ : V ⟶ W) (v : V) : homAdd χ v = χ.hom v := rfl
 
-def homOfLinear {V W : Rep.{0} k D} (L : V →ₗ[k] W) (hL : ∀ (d : D) (v : V), L (V.ρ d v) = W.ρ d (L v)) : V ⟶ W :=
-  Rep.ofHom ⟨L, fun d => LinearMap.ext (hL d)⟩
-
-lemma homOfLinear_hom_apply {V W : Rep.{0} k D} (L : V →ₗ[k] W) (hL : ∀ (d : D) (v : V), L (V.ρ d v) = W.ρ d (L v)) (v : V) :
-    (homOfLinear L hL).hom v = L v := rfl
-
 def ev (ψ : (ihom (Rep.res π P)).obj A) : P →+ A := LinearMap.toAddMonoidHom (show P →ₗ[k] A from ψ)
 
-lemma ev_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ + ψ') x = ev π ψ x + ev π ψ' x := rfl
 lemma ev_sub (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ - ψ') x = ev π ψ x - ev π ψ' x := rfl
 
 noncomputable def cob (ψ : (ihom (Rep.res π P)).obj A) (h : H) : P →+ A := ev π ((d₀₁ ((ihom (Rep.res π P)).obj A)).hom ψ h)
@@ -47,20 +40,8 @@ lemma cob_apply (ψ : (ihom (Rep.res π P)).obj A) (h : H) (x : P) :
   rw [ev_sub]
   congr 1
 
-lemma cob_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (h : H) (x : P) : cob π (ψ + ψ') h x = cob π ψ h x + cob π ψ' h x := by
-  simp only [cob, map_add, Pi.add_apply, ev_add]
-
-lemma cob_sub (ψ ψ' : (ihom (Rep.res π P)).obj A) (h : H) (x : P) : cob π (ψ - ψ') h x = cob π ψ h x - cob π ψ' h x := by
-  simp only [cob, map_sub, Pi.sub_apply, ev_sub]
-
 lemma ρ_ρ_inv {V : Rep.{0} k D} (d : D) (v : V) : V.ρ d (V.ρ d⁻¹ v) = v := by
   rw [← Module.End.mul_apply, ← map_mul, mul_inv_cancel, map_one, Module.End.one_apply]
-
-lemma ρ_one_apply {V : Rep.{0} k D} (v : V) : V.ρ 1 v = v := by
-  rw [map_one, Module.End.one_apply]
-
-lemma ρ_inv_ρ {V : Rep.{0} k D} (d : D) (v : V) : V.ρ d⁻¹ (V.ρ d v) = v := by
-  rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
 
 section hyps
 
@@ -132,66 +113,6 @@ lemma mem_cocycles₁_of_forall_κ (ψ : (ihom (Rep.res π P)).obj A) (n : H →
   simp only [cob_apply, map_mul, mul_inv_rev, Module.End.mul_apply, map_sub]
   abel
 
-include hg hκ hκeq in
-
-lemma sub_mem_coboundaries₁ (ψ ψ' : (ihom (Rep.res π P)).obj A) (n n' : H → M)
-    (hn : ∀ (h : H) (x : P), κ (g.hom x) (n h) = cob π ψ h x) (hn' : ∀ (h : H) (x : P), κ (g.hom x) (n' h) = cob π ψ' h x)
-    (m₀ : M) (hm₀ : ∀ x : P, κ (g.hom x) m₀ = ev π (ψ - ψ') x) : n - n' ∈ coboundaries₁ M := by
-  refine ⟨m₀, funext fun h => ?_⟩
-  apply κ_inj κ hκ
-  intro b
-  obtain ⟨x, rfl⟩ := hg b
-  rw [d₀₁_hom_apply, Pi.sub_apply, map_sub, map_sub, hn, hn', κ_ρ π κ hκeq, ← Rep.hom_comm_apply g, hm₀, hm₀, ← cob_sub,
-    cob_apply]
-
-include hιeq in
-
-lemma cob_eq_zero_of_hom (χ : P ⟶ X) (ψ : (ihom (Rep.res π P)).obj A) (hψ : ∀ x : P, ev π ψ x = ι (χ.hom x)) (h : H) (x : P) :
-    cob π ψ h x = 0 := by
-  rw [cob_apply, hψ, hψ, Rep.hom_comm_apply χ, ← hιeq, map_inv, ρ_ρ_inv, sub_self]
-
-include hκeq in
-
-lemma cob_of_κ (m₀ : M) (θ : (ihom (Rep.res π P)).obj A) (hθ : ∀ x : P, ev π θ x = κ (g.hom x) m₀) (h : H) (x : P) :
-    cob π θ h x = κ (g.hom x) (M.ρ h m₀) - κ (g.hom x) m₀ := by
-  rw [cob_apply, hθ, hθ, Rep.hom_comm_apply g, ← κ_ρ π κ hκeq]
-
-lemma ρ_ev_of_cob_eq_zero (ψ : (ihom (Rep.res π P)).obj A) (hψ : ∀ (h : H) (x : P), cob π ψ h x = 0) (h : H) (x : P) :
-    A.ρ h (ev π ψ x) = ev π ψ (P.ρ (π h) x) := by
-  have := hψ h (P.ρ (π h) x)
-  rw [cob_apply, sub_eq_zero, map_inv, ρ_inv_ρ] at this
-  exact this
-
-lemma ρ_ev_of_cob_eq_zero_of_ker (ψ : (ihom (Rep.res π P)).obj A) (hψ : ∀ (h : H) (x : P), cob π ψ h x = 0) (s : H)
-    (hs : π s = 1) (x : P) : A.ρ s (ev π ψ x) = ev π ψ x := by
-  rw [ρ_ev_of_cob_eq_zero π ψ hψ, hs, map_one, Module.End.one_apply]
-
-lemma ev_ext {s t : (ihom (Rep.res π P)).obj A} (hst : ∀ x : P, ev π s x = ev π t x) : s = t := LinearMap.ext hst
-
-lemma ev_ρ (h : H) (t : (ihom (Rep.res π P)).obj A) (x : P) :
-    ev π (((ihom (Rep.res π P)).obj A).ρ h t) x = A.ρ h (ev π t (P.ρ (π h⁻¹) x)) := rfl
-
-include hg hκ in
-
-lemma isLevelConstant₁_of_forall_κ (r : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (hπlev : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧ ∀ s : H, r s ∈ F.fixingSubgroup → π s = 1)
-    (ψ : (ihom (Rep.res π P)).obj A)
-    (hψlev : ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
-      ∀ s : H, r s ∈ F.fixingSubgroup → ∀ x : P, A.ρ s (ev π ψ x) = ev π ψ x)
-    (n : H → M) (hn : ∀ (h : H) (x : P), κ (g.hom x) (n h) = cob π ψ h x) : IsLevelConstant₁ r n := by
-  obtain ⟨F₁, hF₁, h₁⟩ := hπlev
-  obtain ⟨F₂, hF₂, h₂⟩ := hψlev
-  haveI := hF₁
-  haveI := hF₂
-  refine ⟨F₁ ⊔ F₂, inferInstance, fun h s hs => ?_⟩
-  have hs₁ : π s = 1 := h₁ s (IntermediateField.fixingSubgroup_antitone le_sup_left hs)
-  have hs₂ := h₂ s (IntermediateField.fixingSubgroup_antitone le_sup_right hs)
-  apply κ_inj κ hκ
-  intro b
-  obtain ⟨x, rfl⟩ := hg b
-  rw [hn, hn, cob_apply, cob_apply, mul_inv_rev, map_mul π, map_inv π s, hs₁, inv_one, one_mul, map_mul, Module.End.mul_apply,
-    hs₂]
-
 end hyps
 
 def toIntLinearMapOfModules {V W : Type} [AddCommGroup V] [AddCommGroup W] (instV : Module ℤ V) (instW : Module ℤ W)
@@ -200,10 +121,6 @@ def toIntLinearMapOfModules {V W : Type} [AddCommGroup V] [AddCommGroup W] (inst
     letI := instV
     letI := instW
     exact map_intCast_smul u ℤ ℤ c m)
-
-theorem toIntLinearMapOfModules_apply {V W : Type} [AddCommGroup V] [AddCommGroup W] (instV : Module ℤ V) (instW : Module ℤ W)
-    (u : V →+ W) (m : V) : @DFunLike.coe _ _ _ (@LinearMap.instFunLike ℤ ℤ V W _ _ _ _ instV instW (RingHom.id ℤ))
-      (toIntLinearMapOfModules instV instW u) m = u m := rfl
 
 end LB1EX
 
@@ -257,15 +174,6 @@ lemma ιE_equivariant (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Number
   change _ = ((Additive.toMul (Additive.ofMul (h • Additive.toMul (ιE x))) : (AlgebraicClosure ℚ)ˣ) : AlgebraicClosure ℚ)
   rw [toMul_ofMul, hιE]
   exact AlgEquiv.restrictNormal_commutes h ↥F _
-
-variable {k : Type} [CommRing k] {H : Type} [Group H] in
-lemma ρ_zero {V : Rep.{0} k H} (h : H) : V.ρ h 0 = 0 := map_zero _
-
-variable {k : Type} [CommRing k] {H : Type} [Group H] in
-lemma ρ_add {V : Rep.{0} k H} (h : H) (v w : V) : V.ρ h (v + w) = V.ρ h v + V.ρ h w := map_add _ _ _
-
-variable {k : Type} [CommRing k] {H : Type} [Group H] in
-lemma ρ_neg {V : Rep.{0} k H} (h : H) (v : V) : V.ρ h (-v) = -V.ρ h v := map_neg _ _
 
 end ExtECont
 

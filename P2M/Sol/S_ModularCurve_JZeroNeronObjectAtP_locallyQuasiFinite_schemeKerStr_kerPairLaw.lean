@@ -89,9 +89,6 @@ theorem degA_isHom (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (i : Fin 2) :
     RelativeGroupLaw.IsHom (O.L.baseChange Λ.σA) (Λ.L.baseChange Λ.σA) (degA O i) :=
   RelativeGroupLaw.IsHom.fibreRestrictAlong Λ.σA (fun t x y => O.degeneracyHom_mul i t x y)
 
-noncomputable abbrev kerA (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : Scheme.{0} :=
-  RelativeGroupLaw.kerPair (Λ.L.baseChange Λ.σA) (degA O)
-
 noncomputable abbrev kerALaw (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) :
     RelativeGroupLaw ↥A (RelativeGroupLaw.kerPairStr (Λ.L.baseChange Λ.σA) (degA O)) :=
   RelativeGroupLaw.kerPairLaw (O.L.baseChange Λ.σA) (Λ.L.baseChange Λ.σA) (degA O) (degA_isHom O)
@@ -519,11 +516,6 @@ theorem reb_coe {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (e : s =
     (reb e x).1 = x.1 :=
   rfl
 
-theorem comp_reb {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (e : s = s') (x : SchemeHomOver s f)
-    (ψ : SchemeHomOver f f') :
-    NeronModelInfra.schemeHomOverComp (reb e x) ψ = reb e (NeronModelInfra.schemeHomOverComp x ψ) :=
-  Subtype.ext rfl
-
 theorem reb_one (G : RelativeGroupLaw R f) {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (e : s = s') :
     reb e (G.one s) = G.one s' := by
   cases e; rfl
@@ -597,50 +589,6 @@ theorem Q_hom_ext {T : Scheme.{u}} {a b : T ⟶ (Lbc G G' φ hφ ι).schemeKer m
     simp only [Category.assoc] at ha hb ⊢
     rw [ha, hb, hS]
 
-theorem Q_mk_aux1 {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver (t ≫ ι) f)
-    (hx1 : ∀ i, NeronModelInfra.schemeHomOverComp x (φ i) = G'.one (t ≫ ι)) (i : Fin 2) :
-    NeronModelInfra.schemeHomOverComp (baseChangePointOfBase ι x)
-      (NeronSpecialFibreInfra.fibreRestrictAlong ι f' f (φ i)) = (G'.baseChange ι).one t := by
-  apply (baseChangePointEquiv ι (f := f') t).injective
-  change baseChangePointToBase ι _ = baseChangePointToBase ι _
-  rw [baseChangePointToBase_comp_fibreRestrictAlong, baseChangePointToBase_one, baseChangePointToBase_ofBase]
-  exact hx1 i
-
-def zOf {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver (t ≫ ι) f)
-    (hx1 : ∀ i, NeronModelInfra.schemeHomOverComp x (φ i) = G'.one (t ≫ ι)) :
-    SchemeHomOver t (kerPairStr (G'.baseChange ι) (φbc φ ι)) :=
-  (kerPairPointEquiv (G'.baseChange ι) (φbc φ ι) t).symm ⟨baseChangePointOfBase ι x, Q_mk_aux1 G' φ ι t x hx1⟩
-
-theorem Q_mk_aux2 {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver (t ≫ ι) f)
-    (hx1 : ∀ i, NeronModelInfra.schemeHomOverComp x (φ i) = G'.one (t ≫ ι))
-    (hx2 : G.nsmul (t ≫ ι) m x = G.one (t ≫ ι)) :
-    (Lbc G G' φ hφ ι).nsmul t m (zOf G' φ ι t x hx1) = (Lbc G G' φ hφ ι).one t := by
-  apply (kerPairPointEquiv (G'.baseChange ι) (φbc φ ι) t).injective
-  apply Subtype.ext
-  rw [kerPairPointEquiv_nsmul, kerPairPointEquiv_one, zOf, Equiv.apply_symm_apply]
-  apply (baseChangePointEquiv ι (f := f) t).injective
-  change baseChangePointToBase ι _ = baseChangePointToBase ι _
-  rw [baseChangePointToBase_nsmul, baseChangePointToBase_one, baseChangePointToBase_ofBase]
-  exact hx2
-
-def Q_mk {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver (t ≫ ι) f)
-    (hx1 : ∀ i, NeronModelInfra.schemeHomOverComp x (φ i) = G'.one (t ≫ ι))
-    (hx2 : G.nsmul (t ≫ ι) m x = G.one (t ≫ ι)) : T ⟶ (Lbc G G' φ hφ ι).schemeKer m :=
-  kerPtIn (Lbc G G' φ hφ ι) m t (zOf G' φ ι t x hx1) (Q_mk_aux2 G G' φ hφ ι m t x hx1 hx2)
-
-theorem Q_mk_X {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver (t ≫ ι) f)
-    (hx1 : ∀ i, NeronModelInfra.schemeHomOverComp x (φ i) = G'.one (t ≫ ι))
-    (hx2 : G.nsmul (t ≫ ι) m x = G.one (t ≫ ι)) :
-    Q_mk G G' φ hφ ι m t x hx1 hx2 ≫ pullback.fst _ _ ≫ kerPairι _ _ ≫ pullback.fst f ι = x.1 := by
-  rw [Q_mk, ← Category.assoc, kerPtIn_fst, zOf, ← Category.assoc, kerPairPointEquiv_symm_apply_coe]
-  exact pullback.lift_fst _ _ _
-
-theorem Q_mk_str {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver (t ≫ ι) f)
-    (hx1 : ∀ i, NeronModelInfra.schemeHomOverComp x (φ i) = G'.one (t ≫ ι))
-    (hx2 : G.nsmul (t ≫ ι) m x = G.one (t ≫ ι)) :
-    Q_mk G G' φ hφ ι m t x hx1 hx2 ≫ (Lbc G G' φ hφ ι).schemeKerStr m = t := by
-  rw [Q_mk, kerPtIn_str]
-
 def Q_out {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (a : T ⟶ (Lbc G G' φ hφ ι).schemeKer m)
     (ha : a ≫ (Lbc G G' φ hφ ι).schemeKerStr m = t) : SchemeHomOver (t ≫ ι) f :=
   baseChangePointToBase ι
@@ -650,17 +598,6 @@ theorem Q_out_coe {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (a : T �
     (ha : a ≫ (Lbc G G' φ hφ ι).schemeKerStr m = t) :
     (Q_out G G' φ hφ ι m t a ha).1 = a ≫ pullback.fst _ _ ≫ kerPairι _ _ ≫ pullback.fst f ι := by
   simp only [Q_out, baseChangePointToBase_coe, kerPairPointEquiv_apply_coe_coe, kerPtOut_coe, Category.assoc]
-
-theorem Q_out_comp {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (a : T ⟶ (Lbc G G' φ hφ ι).schemeKer m)
-    (ha : a ≫ (Lbc G G' φ hφ ι).schemeKerStr m = t) (i : Fin 2) :
-    NeronModelInfra.schemeHomOverComp (Q_out G G' φ hφ ι m t a ha) (φ i) = G'.one (t ≫ ι) := by
-  have h2 : NeronModelInfra.schemeHomOverComp
-      (kerPairPointEquiv (G'.baseChange ι) (φbc φ ι) t (kerPtOut (Lbc G G' φ hφ ι) m t a ha)).1
-      (NeronSpecialFibreInfra.fibreRestrictAlong ι f' f (φ i)) = (G'.baseChange ι).one t :=
-    (kerPairPointEquiv (G'.baseChange ι) (φbc φ ι) t (kerPtOut (Lbc G G' φ hφ ι) m t a ha)).2 i
-  have h3 := congrArg (baseChangePointToBase ι) h2
-  rw [baseChangePointToBase_comp_fibreRestrictAlong, baseChangePointToBase_one] at h3
-  exact h3
 
 theorem Q_out_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (a : T ⟶ (Lbc G G' φ hφ ι).schemeKer m)
     (ha : a ≫ (Lbc G G' φ hφ ι).schemeKerStr m = t) :

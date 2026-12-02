@@ -86,71 +86,6 @@ theorem shear_comul (b : H) {ιr : Type*} (r : Coalgebra.Repr R b ιr) :
     rw [shear_tmul (r.left i) (r.right i) (a₂ i)]
   rw [← hright, ← hco, hleft]
 
-theorem kaehlerDifferential_ideal_le_sq
-    (hI : RingHom.ker (Bialgebra.counitAlgHom R H) = RingHom.ker (Bialgebra.counitAlgHom R H) ^ 2) :
-    KaehlerDifferential.ideal R H ≤ KaehlerDifferential.ideal R H ^ 2 := by
-  set I : Ideal H := RingHom.ker (Bialgebra.counitAlgHom R H) with hIdef
-
-  set K : Ideal (H ⊗[R] H) := I.map (Algebra.TensorProduct.includeRight (R := R) (A := H) (B := H))
-    with hK
-  have hKsq : K = K ^ 2 := by
-    rw [hK, ← Ideal.map_pow, ← hI]
-
-  have hKJ : K.map (shear (R := R) (H := H)) ≤ KaehlerDifferential.ideal R H := by
-    rw [Ideal.map_le_iff_le_comap, hK, Ideal.map_le_iff_le_comap]
-    intro i hi
-    rw [Ideal.mem_comap, Ideal.mem_comap, KaehlerDifferential.ideal, RingHom.mem_ker]
-    change Algebra.TensorProduct.lmul' (S := H) R (shear (R := R) ((1 : H) ⊗ₜ[R] i)) = 0
-    rw [lmul'_shear_one_tmul]
-    have : Coalgebra.counit (R := R) i = 0 := by
-      rwa [hIdef, RingHom.mem_ker, Bialgebra.counitAlgHom_apply] at hi
-    rw [this, map_zero]
-
-  have hgen : ∀ b : H, (1 : H) ⊗ₜ[R] b - b ⊗ₜ[R] 1 ∈ K.map (shear (R := R) (H := H)) := by
-    intro b
-    have r := Coalgebra.Repr.arbitrary R b
-
-    have hpre : ∑ i ∈ r.index, r.left i ⊗ₜ[R] r.right i - b ⊗ₜ[R] (1 : H) ∈ K := by
-      have h3 : ∑ i ∈ r.index, r.left i ⊗ₜ[R] algebraMap R H (Coalgebra.counit (r.right i))
-          = b ⊗ₜ[R] (1 : H) := by
-        have h := congrArg (LinearMap.lTensor H (Algebra.linearMap R H)) (Coalgebra.sum_tmul_counit_eq r)
-        simpa only [map_sum, LinearMap.lTensor_tmul, Algebra.linearMap_apply, map_one] using h
-      rw [← h3, ← Finset.sum_sub_distrib]
-      refine Ideal.sum_mem _ fun i _ => ?_
-      rw [← tmul_sub, show r.left i ⊗ₜ[R] (r.right i - algebraMap R H (Coalgebra.counit (r.right i)))
-          = (r.left i ⊗ₜ[R] (1 : H)) * ((1 : H) ⊗ₜ[R] (r.right i - algebraMap R H (Coalgebra.counit (r.right i)))) by
-            rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]]
-      refine Ideal.mul_mem_left _ _ (Ideal.mem_map_of_mem _ ?_)
-      rw [hIdef, RingHom.mem_ker, Bialgebra.counitAlgHom_apply, map_sub, Bialgebra.counit_algebraMap,
-        sub_self]
-    have himg := Ideal.mem_map_of_mem (shear (R := R) (H := H)) hpre
-    rw [map_sub, map_sum, shear_comul b r, shear_tmul b 1 (Coalgebra.Repr.arbitrary R (1 : H))] at himg
-
-    have hone : ∑ i ∈ (Coalgebra.Repr.arbitrary R (1 : H)).index,
-        (b * antipode R ((Coalgebra.Repr.arbitrary R (1 : H)).left i)) ⊗ₜ[R]
-          (Coalgebra.Repr.arbitrary R (1 : H)).right i = b ⊗ₜ[R] (1 : H) := by
-      have := shear_tmul (R := R) b 1 (Coalgebra.Repr.arbitrary R (1 : H))
-      rw [← this, shear, Algebra.TensorProduct.lift_tmul, map_one, mul_one,
-        Algebra.TensorProduct.includeLeft_apply]
-    rwa [hone] at himg
-
-  have hJle : KaehlerDifferential.ideal R H ≤ K.map (shear (R := R) (H := H)) := by
-    rw [← KaehlerDifferential.span_range_eq_ideal, Ideal.span_le]
-    rintro _ ⟨b, rfl⟩
-    exact hgen b
-  calc KaehlerDifferential.ideal R H ≤ K.map (shear (R := R) (H := H)) := hJle
-    _ = (K.map (shear (R := R) (H := H))) ^ 2 := by rw [← Ideal.map_pow, ← hKsq]
-    _ ≤ KaehlerDifferential.ideal R H ^ 2 := Ideal.pow_right_mono hKJ 2
-
-theorem subsingleton_kaehlerDifferential
-    (hI : RingHom.ker (Bialgebra.counitAlgHom R H) = RingHom.ker (Bialgebra.counitAlgHom R H) ^ 2) :
-    Subsingleton (Ω[H⁄R]) := by
-  have hle := kaehlerDifferential_ideal_le_sq (R := R) (H := H) hI
-  refine ⟨fun x y => ?_⟩
-  obtain ⟨x, rfl⟩ := (KaehlerDifferential.ideal R H).toCotangent_surjective x
-  obtain ⟨y, rfl⟩ := (KaehlerDifferential.ideal R H).toCotangent_surjective y
-  rw [(Ideal.toCotangent_eq_zero _ _).2 (hle x.2), (Ideal.toCotangent_eq_zero _ _).2 (hle y.2)]
-
 noncomputable def unshear : H ⊗[R] H →ₐ[R] H ⊗[R] H :=
   Algebra.TensorProduct.lift (Algebra.TensorProduct.includeLeft (S := R)) (Bialgebra.comulAlgHom R H)
     (fun _ _ => .all _ _)
@@ -168,10 +103,6 @@ theorem shear_tmul_one (a : H) : shear (R := R) (a ⊗ₜ[R] (1 : H)) = a ⊗ₜ
 
 theorem unshear_tmul_one (a : H) : unshear (R := R) (a ⊗ₜ[R] (1 : H)) = a ⊗ₜ[R] 1 := by
   rw [unshear, Algebra.TensorProduct.lift_tmul, map_one, mul_one, Algebra.TensorProduct.includeLeft_apply]
-
-theorem unshear_one_tmul (b : H) : unshear (R := R) ((1 : H) ⊗ₜ[R] b) = Coalgebra.comul (R := R) b := by
-  rw [unshear, Algebra.TensorProduct.lift_tmul, map_one, one_mul]
-  rfl
 
 theorem unshear_shear_one_tmul (b : H) : unshear (R := R) (shear (R := R) ((1 : H) ⊗ₜ[R] b)) = (1 : H) ⊗ₜ[R] b := by
   have r := Coalgebra.Repr.arbitrary R b
@@ -224,8 +155,6 @@ noncomputable def shearEquiv : H ⊗[R] H ≃ₐ[R] H ⊗[R] H :=
         simp [AlgHom.comp_apply, Algebra.TensorProduct.includeLeft_apply, unshear_tmul_one, shear_tmul_one]
       · ext b
         simp [AlgHom.comp_apply, Algebra.TensorProduct.includeRight_apply, unshear_shear_one_tmul])
-
-theorem shearEquiv_apply (x : H ⊗[R] H) : shearEquiv (R := R) (H := H) x = shear (R := R) x := rfl
 
 noncomputable def extIdeal : Ideal (H ⊗[R] H) :=
   (RingHom.ker (Bialgebra.counitAlgHom R H)).map (Algebra.TensorProduct.includeRight (R := R) (A := H) (B := H))

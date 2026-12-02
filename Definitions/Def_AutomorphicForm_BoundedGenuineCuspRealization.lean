@@ -40,21 +40,7 @@ def IsArithBoundedGenuineCuspRealizableVia (pins : CarrierPins F)
     (Φ : HeckeEigensystem F R) : Prop :=
   IsArithBoundedGenuineCuspRealizable F pins ψ (Φ.map ι)
 
-def boundedGenuineCuspNotionOf
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F) :
-    CuspidalityNotion ℂ where
-  IsCusp := fun F _i1 _i2 Φ =>
-    @IsArithBoundedGenuineCuspRealizable F _i1 _i2 (pins F)
-      (@NumberField.StandardAddChar.stdAddChar F _i1 _i2) Φ
-
 variable {F}
-
-theorem boundedGenuineCuspNotionOf_isCusp_iff
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F)
-    (Φ : HeckeEigensystem F ℂ) :
-    (boundedGenuineCuspNotionOf pins).IsCusp F Φ ↔
-      IsArithBoundedGenuineCuspRealizable F (pins F) (NumberField.StandardAddChar.stdAddChar F) Φ :=
-  Iff.rfl
 
 theorem isBoundedGenuineFn_iff (pins : CarrierPins F) (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) :
@@ -64,19 +50,6 @@ theorem isBoundedGenuineFn_iff (pins : CarrierPins F) (ψ : AddChar (AdeleRing (
           ∃ C : ℝ, ∀ g ∈ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂), ‖φ g‖ ≤ C) ∧
         (∀ (α : F) (g : AdelicGL2 (𝓞 F) F), WhittakerCoefficientIntegrable F pins ψ φ α g) ∧
         ∀ g : AdelicGL2 (𝓞 F) F, Summable (fun α : F => whittakerCoefficient F pins ψ φ α g) :=
-  Iff.rfl
-
-theorem isBoundedGenuineCuspRealizable_iff (pins : CarrierPins F)
-    (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (Φ : HeckeEigensystem F ℂ) :
-    IsBoundedGenuineCuspRealizable F pins ψ Φ ↔
-      ∃ R : SmoothCuspRealizationAt F pins Φ,
-        Continuous R.toFun ∧
-          (∀ (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 F) F)), 0 < c → 0 < d₁ →
-            ∃ C : ℝ, ∀ g ∈ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂),
-              ‖R.toFun g‖ ≤ C) ∧
-          (∀ (α : F) (g : AdelicGL2 (𝓞 F) F), WhittakerCoefficientIntegrable F pins ψ R.toFun α g) ∧
-          ∀ g : AdelicGL2 (𝓞 F) F,
-            Summable (fun α : F => whittakerCoefficient F pins ψ R.toFun α g) :=
   Iff.rfl
 
 theorem isBoundedGenuineFn_productionPinsOf_iff
@@ -95,24 +68,6 @@ variable {pins : CarrierPins F} {ψ : AddChar (AdeleRing (𝓞 F) F) ℂ} {φ : 
 
 theorem continuous (h : IsBoundedGenuineFn F pins ψ φ) : Continuous φ :=
   h.1
-
-theorem isBoundedOnSiegelWindows (h : IsBoundedGenuineFn F pins ψ φ) :
-    IsBoundedOnSiegelWindows F φ :=
-  h.2.1
-
-theorem exists_bound_on_window (h : IsBoundedGenuineFn F pins ψ φ) (c u d₁ d₂ : ℝ)
-    (T : Finset (AdelicGL2 (𝓞 F) F)) (hc : 0 < c) (hd₁ : 0 < d₁) :
-    ∃ C : ℝ, ∀ g ∈ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂), ‖φ g‖ ≤ C :=
-  h.2.1 c u d₁ d₂ T hc hd₁
-
-theorem whittakerCoefficientIntegrable (h : IsBoundedGenuineFn F pins ψ φ) (α : F)
-    (g : AdelicGL2 (𝓞 F) F) : WhittakerCoefficientIntegrable F pins ψ φ α g :=
-  h.2.2.1 α g
-
-theorem summable_whittakerCoefficient (h : IsBoundedGenuineFn F pins ψ φ)
-    (g : AdelicGL2 (𝓞 F) F) :
-    Summable (fun α : F => whittakerCoefficient F pins ψ φ α g) :=
-  h.2.2.2 g
 
 end IsBoundedGenuineFn
 
@@ -173,11 +128,6 @@ theorem isBoundedOnSiegelWindows (h : IsBoundedGenuineCuspRealizationAt F pins �
     IsBoundedOnSiegelWindows F R.toFun :=
   h.2.1
 
-theorem exists_bound_on_window (h : IsBoundedGenuineCuspRealizationAt F pins ψ Φ R)
-    (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 F) F)) (hc : 0 < c) (hd₁ : 0 < d₁) :
-    ∃ C : ℝ, ∀ g ∈ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet F c u d₁ d₂), ‖R.toFun g‖ ≤ C :=
-  h.2.1 c u d₁ d₂ T hc hd₁
-
 theorem whittakerCoefficientIntegrable (h : IsBoundedGenuineCuspRealizationAt F pins ψ Φ R) (α : F)
     (g : AdelicGL2 (𝓞 F) F) : WhittakerCoefficientIntegrable F pins ψ R.toFun α g :=
   h.2.2.1 α g
@@ -194,23 +144,7 @@ theorem of_toFun_eq {Φ' : HeckeEigensystem F ℂ} {R' : SmoothCuspRealizationAt
   rw [he]
   exact h
 
-theorem detTwist {Φ' : HeckeEigensystem F ℂ} {R' : SmoothCuspRealizationAt F pins Φ'}
-    (h : IsBoundedGenuineCuspRealizationAt F pins ψ Φ R) (c : (AdeleRing (𝓞 F) F)ˣ → ℂ)
-    (hc : Continuous fun g : AdelicGL2 (𝓞 F) F => c (Matrix.GeneralLinearGroup.det g))
-    (hc₁ : ∀ u : (AdeleRing (𝓞 F) F)ˣ, ‖c u‖ ≤ 1)
-    (he : R'.toFun = fun g => c (Matrix.GeneralLinearGroup.det g) * R.toFun g) :
-    IsBoundedGenuineCuspRealizationAt F pins ψ Φ' R' := by
-  unfold IsBoundedGenuineCuspRealizationAt
-  rw [he]
-  exact IsBoundedGenuineFn.detTwist h c hc hc₁
-
 end IsBoundedGenuineCuspRealizationAt
-
-theorem isBoundedGenuineCuspRealizationAt_of_isBoundedGenuineFn {pins : CarrierPins F}
-    {ψ : AddChar (AdeleRing (𝓞 F) F) ℂ} {Φ : HeckeEigensystem F ℂ}
-    (R : SmoothCuspRealizationAt F pins Φ) (h : IsBoundedGenuineFn F pins ψ R.toFun) :
-    IsBoundedGenuineCuspRealizationAt F pins ψ Φ R :=
-  h
 
 theorem IsBoundedGenuineCuspRealizationAt.of_toFun_eq_productionPinsOf
     {D D' : Set (AdelicGL2 (𝓞 F) F)} {U U' : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F)}
@@ -242,12 +176,6 @@ theorem IsArithBoundedGenuineCuspRealizableVia.isArithGenuineCuspRealizableVia
     {ι : R →+* ℂ} {Φ : HeckeEigensystem F R}
     (h : IsArithBoundedGenuineCuspRealizableVia F pins ψ ι Φ) :
     IsArithGenuineCuspRealizableVia F pins ι Φ :=
-  IsArithBoundedGenuineCuspRealizable.isArithGenuineCuspRealizable h
-
-theorem boundedGenuineCuspNotionOf_isCusp_imp
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F)
-    (Φ : HeckeEigensystem F ℂ) (h : (boundedGenuineCuspNotionOf pins).IsCusp F Φ) :
-    (genuineCuspNotionOf pins).IsCusp F Φ :=
   IsArithBoundedGenuineCuspRealizable.isArithGenuineCuspRealizable h
 
 end AutomorphicForm

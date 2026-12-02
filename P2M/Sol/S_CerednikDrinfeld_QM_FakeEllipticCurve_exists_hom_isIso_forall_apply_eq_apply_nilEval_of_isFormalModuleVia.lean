@@ -80,12 +80,6 @@ theorem nilEval_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal C) (n :
   rw [MvPowerSeries.coeff_trunc', if_pos (Finsupp.le_def.2 fun _ => Nat.zero_le _),
     MvPowerSeries.coeff_zero_eq_constantCoeff_apply, hφ]
 
-theorem adicEval_mem {σ : Type} [Fintype σ] [DecidableEq σ] (J : Ideal C) (n : ℕ) (hJ : J ^ (n + 1) = ⊥)
-    (φ : MvPowerSeries σ R) (hφ : constantCoeff φ = 0) (a : σ → C) (ha : ∀ i, a i ∈ J) :
-    MvFormalGroup.adicEval J a φ ∈ J := by
-  rw [← MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ φ a ha]
-  exact nilEval_mem J n φ hφ a ha
-
 theorem forall_sumElim {M : Type} {p : M → Prop} {x y : Fin 2 → M} (hx : ∀ i, p (x i)) (hy : ∀ i, p (y i)) :
     ∀ c, p (Sum.elim x y c) := by
   rintro (i | i)
@@ -276,65 +270,6 @@ theorem comp_eq_id_of_leftInverse (hq : IsNilpotent ((q : ℕ) : B)) (X Y : Form
     exact (MvFormalGroup.adicEval_X J x i).symm
 
 end Equivariance
-
-theorem exists_hom_isIso
-    {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {q : ℕ} [Fact q.Prime]
-    (coord : ↥Λ → Zp2 q × Zp2 q) (hcoord : IsOrderCoord Λ q coord)
-    (B : Type) [CommRing B] (hq : IsNilpotent ((q : ℕ) : B))
-    (E : FakeEllipticCurve Λ N B) (X Y : FormalODModule q B)
-    (hX : E.IsFormalModuleOf coord X) (hY : E.IsFormalModuleOf coord Y) :
-    ∃ φ : FormalODModule.Hom X Y, φ.IsIso := by
-  obtain ⟨θ, hXθ⟩ := hX
-  obtain ⟨θ', hYθ⟩ := hY
-
-  set D : Set (Zp2 q × Zp2 q) := Set.range coord with hD_def
-  have hD : ∀ (k : ℕ) (α β : Zp2 q), ∃ d ∈ D,
-      d.1 - α ∈ Ideal.span {((q : Zp2 q)) ^ k} ∧ d.2 - β ∈ Ideal.span {((q : Zp2 q)) ^ k} := by
-    intro k α β
-    obtain ⟨m, hm⟩ := hcoord.dense k α β
-    exact ⟨coord m, ⟨m, rfl⟩, hm⟩
-
-  have key : ∀ (X Y : FormalODModule q B) (θ θ' : RelativeGroupLaw.FormalCoordinates E.f 2),
-      E.IsFormalModuleVia coord X θ → E.IsFormalModuleVia coord Y θ' →
-      ∃ u : X.Hom Y, ∀ (C : Type) [CommRing C] [Algebra B C] (J : Ideal C), IsNilpotent J →
-        ∀ x : Fin 2 → C, (∀ j, x j ∈ J) →
-          ∀ i, transition θ θ' C J x i = MvFormalGroup.adicEval J x (u.toSeries i) := by
-    intro X Y θ θ' hX hY
-    obtain ⟨u, hu, -⟩ :=
-      CerednikDrinfeld.FormalODModule.existsUnique_hom_apply_eq_adicEval_of_natural_of_dense_of_isNilpotent
-        hq X Y D hD (transition θ θ')
-        (fun C _ _ J hJ x hx i => by
-          obtain ⟨n, hn⟩ := exists_pow_succ_eq_bot hJ
-          exact transition_mem hX.1 hY.1 C J J n hn x hx i)
-        (fun C C' _ _ _ _ J J' hJ hJ' φ hφ x hx => transition_natural hX.1 hY.1 C C' J J' hJ hJ' φ hφ x hx)
-        (fun C _ _ J hJ x y hx hy => transition_add hX.1 hY.1 C J hJ x y hx hy)
-        (by
-          rintro C _ _ J hJ _ ⟨m, rfl⟩ x hx
-          exact transition_act coord E X Y hX hY C J hJ m x hx)
-    exact ⟨u, hu⟩
-  obtain ⟨u, hu⟩ := key X Y θ θ' hXθ hYθ
-  obtain ⟨v, hv⟩ := key Y X θ' θ hYθ hXθ
-  have hmem : ∀ (θ θ' : RelativeGroupLaw.FormalCoordinates E.f 2) (F F' : MvFormalGroup 2 B),
-      E.L.IsFormalCoordinates F θ → E.L.IsFormalCoordinates F' θ' →
-      ∀ (C : Type) [CommRing C] [Algebra B C] (J : Ideal C), IsNilpotent J →
-        ∀ x : Fin 2 → C, (∀ j, x j ∈ J) → ∀ i, transition θ θ' C J x i ∈ J := by
-    intro θ θ' F F' hθ hθ' C _ _ J hJ x hx i
-    obtain ⟨n, hn⟩ := exists_pow_succ_eq_bot hJ
-    exact transition_mem hθ hθ' C J J n hn x hx i
-  have hinv : ∀ (θ θ' : RelativeGroupLaw.FormalCoordinates E.f 2) (F F' : MvFormalGroup 2 B),
-      E.L.IsFormalCoordinates F θ → E.L.IsFormalCoordinates F' θ' →
-      ∀ (C : Type) [CommRing C] [Algebra B C] (J : Ideal C), IsNilpotent J →
-        ∀ x : Fin 2 → C, (∀ j, x j ∈ J) → transition θ' θ C J (transition θ θ' C J x) = x := by
-    intro θ θ' F F' hθ hθ' C _ _ J hJ x hx
-    obtain ⟨n, hn⟩ := exists_pow_succ_eq_bot hJ
-    exact transition_transition hθ hθ' C J n hn x hx
-  have hvu : v.comp u = FormalODModule.Hom.id X :=
-    comp_eq_id_of_leftInverse hq X Y D hD (transition θ θ') (transition θ' θ)
-      (hmem θ θ' X.F Y.F hXθ.1 hYθ.1) (hinv θ θ' X.F Y.F hXθ.1 hYθ.1) u v hu hv
-  have huv : u.comp v = FormalODModule.Hom.id Y :=
-    comp_eq_id_of_leftInverse hq Y X D hD (transition θ' θ) (transition θ θ')
-      (hmem θ' θ Y.F X.F hYθ.1 hXθ.1) (hinv θ' θ Y.F X.F hYθ.1 hXθ.1) v u hv hu
-  exact ⟨u, v, hvu, huv⟩
 
 end P2mWs2C2
 

@@ -61,10 +61,6 @@ def nodalPrincipal : AddSubgroup (NodalData K Fbar) where
     · simpa only [Pi.inv_apply, Units.val_inv_eq_inv_val] using (hv e).1.inv (a e).ne_zero
     · simpa only [Pi.inv_apply, Units.val_inv_eq_inv_val] using (hv e).2.inv (a e).ne_zero
 
-theorem mem_nodalPrincipal {E : NodalData K Fbar} :
-    E ∈ nodalPrincipal src tgt xs xt ↔ IsNodalPrincipal src tgt xs xt E :=
-  Iff.rfl
-
 end NodalData
 
 abbrev NodalPic0 (src tgt : Fin m → Fin n) (xs : ∀ e, Place K (Fbar (src e))) (xt : ∀ e, Place K (Fbar (tgt e))) : Type _ :=

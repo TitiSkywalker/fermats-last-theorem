@@ -193,12 +193,6 @@ lemma θ_spec (i : ℕ) (v : V p) (x : O p) :
       rw [Ideal.Quotient.eq_zero_iff_mem.2 h, RingHom.map_zero]
     rwa [RingHom.map_sub, key, sub_eq_zero] at this
 
-lemma θ_ιV (i : ℕ) (x : O p) : θ p i (ιV p x) = Ideal.Quotient.mk _ x := by
-  rw [θ_spec, sub_self]; exact Ideal.zero_mem _
-
-lemma θ_surjective (i : ℕ) : Function.Surjective (θ p i) := by
-  intro t; obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective t; exact ⟨ιV p x, θ_ιV p i x⟩
-
 lemma span_pow_le {R : Type*} [CommRing R] (a : R) {i j : ℕ} (h : i ≤ j) :
     Ideal.span {a ^ j} ≤ Ideal.span {a ^ i} :=
   Ideal.span_singleton_le_span_singleton.2 (pow_dvd_pow a h)
@@ -454,10 +448,6 @@ lemma exists_eq_p_mul_of_pow_mul_eq_zero (i : ℕ) (c : T p (i + 1))
     rw [dvd_O_iff p _ _ (by rw [coe_p_O]; exact hp_ne_zero p), coe_p_O]; exact ha
   obtain ⟨t, rfl⟩ := hdvd
   exact ⟨Ideal.Quotient.mk _ t, by rw [map_mul]⟩
-
-lemma mk_p_pow_succ_eq_zero (i : ℕ) :
-    (Ideal.Quotient.mk (Ideal.span {((p : O p)) ^ (i + 1)}) (p : O p)) ^ (i + 1) = 0 := by
-  rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]; exact Ideal.mem_span_singleton_self _
 
 lemma exists_eq_p_smul (i : ℕ) (w : D.B (i + 1))
     (hw : (Ideal.Quotient.mk _ ((p : O p) ^ i) : T p (i + 1)) • w = 0) :

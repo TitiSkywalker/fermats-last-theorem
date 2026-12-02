@@ -71,22 +71,6 @@ theorem torusPt_pow_coe (χ : WithConv (torusCoord S t →ₐ[S] S)) (n : ℕ) :
   show Spec.map _ = Spec.map _ ≫ Spec.map _
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, ← convPow_ofConv_toRingHom]
 
-noncomputable def convInv (χ : WithConv (torusCoord S t →ₐ[S] S)) : WithConv (torusCoord S t →ₐ[S] S) :=
-  WithConv.toConv (χ.ofConv.comp (AddMonoidAlgebra.mapDomainAlgHom S S (-AddMonoidHom.id (Fin t → ℤ))))
-
-theorem convMul_convInv (χ : WithConv (torusCoord S t →ₐ[S] S)) : χ * convInv χ = 1 := by
-  apply WithConv.ofConv_injective
-  refine AddMonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
-  intro v
-  show (χ * convInv χ) (AddMonoidAlgebra.single v 1) = (1 : WithConv (torusCoord S t →ₐ[S] S)) (AddMonoidAlgebra.single v 1)
-  rw [convMul_single, convOne_single]
-  show χ (AddMonoidAlgebra.single v 1) *
-      χ.ofConv (AddMonoidAlgebra.mapDomainAlgHom S S (-AddMonoidHom.id (Fin t → ℤ)) (AddMonoidAlgebra.single v 1)) = 1
-  rw [AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
-  show χ.ofConv (AddMonoidAlgebra.single v 1) * χ.ofConv (AddMonoidAlgebra.single (-v) 1) = 1
-  rw [← map_mul, AddMonoidAlgebra.single_mul_single, add_neg_cancel, mul_one]
-  exact map_one χ.ofConv
-
 end TorusPoints
 
 section Generic

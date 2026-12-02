@@ -129,8 +129,6 @@ def lattice (p : ℕ) [Fact p.Prime] (a : ℤ → M →ₗ[ℚ] ℚ) : Submodule
     rw [show (r • x : M) = ((r : ℚ) • x) from rfl, map_smul, smul_eq_mul]
     exact mul_mem r.2 (hx m)
 
-theorem mem_lattice_iff {a : ℤ → M →ₗ[ℚ] ℚ} {x : M} : x ∈ lattice p a ↔ ∀ m, a m x ∈ intSubring p := Iff.rfl
-
 theorem exists_finset_forall_eq_zero [FiniteDimensional ℚ M] (a : ℤ → M →ₗ[ℚ] ℚ)
     (hinj : ∀ x, (∀ m, a m x = 0) → x = 0) :
     ∃ S : Finset ℤ, ∀ x : M, (∀ m ∈ S, a m x = 0) → x = 0 := by
@@ -324,15 +322,6 @@ theorem exists_basis_of_latticeBasis (p : ℕ) [Fact p.Prime] (a : ℤ → M →
       rfl
     rw [this]
     exact SetLike.coe_mem _
-
-theorem exists_basis_forall_padicValRat_nonneg_iff [FiniteDimensional ℚ M] (p : ℕ) [Fact p.Prime]
-    (a : ℤ → M →ₗ[ℚ] ℚ) (hinj : ∀ x, (∀ m, a m x = 0) → x = 0)
-    (hbd : ∀ x, ∃ N : ℕ, ∀ m, 0 ≤ padicValRat p ((p : ℚ) ^ N * a m x)) :
-    ∃ (n : ℕ) (b : Module.Basis (Fin n) ℚ M), ∀ c : Fin n → ℚ,
-      (∀ m, 0 ≤ padicValRat p (a m (∑ i, c i • b i))) ↔ ∀ i, 0 ≤ padicValRat p (c i) := by
-  obtain ⟨n, ⟨bΛ⟩⟩ := exists_latticeBasis p a hinj
-  obtain ⟨b, -, hb⟩ := exists_basis_of_latticeBasis p a hbd bΛ
-  exact ⟨n, b, fun c => hb c⟩
 
 end PadicLattice
 p2m_reactivate "P2MW.S_Module_exists_basis_padicValRat_apply_nonneg_iff_pair.PadicLattice"

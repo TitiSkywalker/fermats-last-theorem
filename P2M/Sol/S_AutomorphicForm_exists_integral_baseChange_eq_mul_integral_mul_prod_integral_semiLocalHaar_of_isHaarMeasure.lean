@@ -252,10 +252,6 @@ def unitsAway : Subgroup (Gad L) where
     rw [cpt_inv]
     exact inv_mem_semiLocalIntegralSet v (hg v hv)
 
-theorem mem_unitsAway_iff (g : Gad L) :
-    g ∈ unitsAway L S ↔ ∀ v ∉ S, cpt v g ∈ semiLocalIntegralSet K L v :=
-  Iff.rfl
-
 theorem continuous_semiLocalEval (v : HeightOneSpectrum (𝓞 K)) : Continuous (semiLocalEval K L v) := by
   have h : (semiLocalEval K L v : FiniteAdeleRing (𝓞 L) L → SL K L v) =
       (semiLocalHomeomorph K L v).symm ∘ fun a w => finAdeleEval (𝓞 L) L w.1 a := by
@@ -348,9 +344,6 @@ def entryAdele (i j : Fin 2) (t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1
   RestrictedProduct.inclusion (fun w : HeightOneSpectrum (𝓞 L) => w.adicCompletion L)
     (fun w : HeightOneSpectrum (𝓞 L) => (w.adicCompletionIntegers L : Set (w.adicCompletion L)))
     (cofinite_le_principal_compl S) (entryPrincipal S i j t)
-
-theorem entryAdele_apply (i j : Fin 2) (t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1))
-    (w : HeightOneSpectrum (𝓞 L)) : entryAdele S i j t w = entryFun S i j t w := rfl
 
 open scoped Classical in
 theorem continuous_entryAdele (i j : Fin 2) : Continuous (entryAdele (K := K) (L := L) S i j) := by
@@ -543,18 +536,6 @@ theorem toLoc_fromLoc (x : LocProd K L S) : toLoc S (fromLoc S x) = x := by
   refine Prod.ext ?_ (funext fun v => ?_)
   · rw [toLoc_apply_fst, glArch_fromLoc]
   · rw [toLoc_apply_snd, cpt_fromLoc_of_mem S x v.2]
-
-theorem gad_ext {g h : Gad L} (h₁ : glArch (𝓞 L) L g = glArch (𝓞 L) L h)
-    (h₂ : ∀ v : HeightOneSpectrum (𝓞 K), cpt (L := L) v g = cpt v h) : g = h := by
-  have e₁ : (glArch (𝓞 L) L g).val = (glArch (𝓞 L) L h).val := by rw [h₁]
-  have e₂ : (glFin (𝓞 L) L g).val = (glFin (𝓞 L) L h).val := by
-    refine matrix_eq_of_forall_mapMatrix_eq (K := K) fun v => ?_
-    have hv : (cpt (L := L) v g).val = (cpt v h).val := by rw [h₂ v]
-    ext i j
-    exact congrFun (congrFun hv i) j
-  refine Matrix.GeneralLinearGroup.ext fun i j => Prod.ext ?_ ?_
-  · exact congrFun (congrFun e₁ i) j
-  · exact congrFun (congrFun e₂ i) j
 
 theorem continuous_sEmbedFin : Continuous (sEmbedFin (K := K) (L := L) S) := by
   have hval : Continuous fun t : SProd K L S => (sEmbedFin S t).val := by

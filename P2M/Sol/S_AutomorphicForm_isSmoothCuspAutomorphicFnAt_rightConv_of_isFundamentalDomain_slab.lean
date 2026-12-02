@@ -78,10 +78,6 @@ theorem isKfSmooth_of_invariant {N : Ideal (𝓞 L)} (hN : N ≠ ⊥) (w : Adeli
     FLT.SmoothVectors.RightTranslationFn.toFun_mk]
   exact hw x _ (Subgroup.mem_inf.mpr ⟨hk, k.2⟩)
 
-theorem integrable_mul_of_continuous (F φ : AdelicGL2 (𝓞 L) L → ℂ) (hF : Continuous F) (hφ : Continuous φ)
-    (hφc : HasCompactSupport φ) : Integrable (fun x => F x * φ x) (adelicGLHaar (Fin 2) (𝓞 L) L) :=
-  (hF.mul hφ).integrable_of_hasCompactSupport hφc.mul_left
-
 theorem continuous_rightConv (v φ : AdelicGL2 (𝓞 L) L → ℂ) (hv : Continuous v) (hφ : Continuous φ)
     (hφc : HasCompactSupport φ) : Continuous (rightConv L v φ) := by
   have h : rightConv L v φ = fun g => ∫ x in tsupport φ, v (g * x) * φ x ∂adelicGLHaar (Fin 2) (𝓞 L) L := by

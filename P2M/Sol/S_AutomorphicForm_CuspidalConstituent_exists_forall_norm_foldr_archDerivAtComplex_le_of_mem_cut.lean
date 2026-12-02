@@ -56,11 +56,6 @@ theorem exists_foldr_eq_rightConv {w : InfinitePlace K} (hw : w.IsComplex) (x' �
 theorem rightTranslate_one' (φ : AdelicGL2 (𝓞 K) K → ℂ) : rightTranslate K 1 φ = φ := by
   funext x; simp [rightTranslate]
 
-def dirs : List ArchDirComplex := [.H, .E, .Fm, .iH, .iE, .iFm]
-
-theorem mem_dirs (d : ArchDirComplex) : d ∈ dirs := by
-  cases d <;> simp [dirs]
-
 end CoreSupplyC
 
 end

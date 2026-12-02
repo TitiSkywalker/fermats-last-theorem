@@ -32,15 +32,6 @@ theorem mapDomain_apply_eq_sum [DecidableEq β] (E : α →₀ ℤ) (r : α → 
   refine Finset.sum_congr rfl fun W _ => ?_
   rw [Finsupp.single_apply]
 
-theorem mapDomain_nonneg (E : α →₀ ℤ) (r : α → β) (v : β)
-    (h : ∀ W, r W = v → 0 ≤ E W) : 0 ≤ Finsupp.mapDomain r E v := by
-  classical
-  rw [mapDomain_apply_eq_sum]
-  exact Finset.sum_nonneg fun W _ => by
-    split_ifs with h'
-    · exact h W h'
-    · exact le_rfl
-
 theorem le_mapDomain (E : α →₀ ℤ) (r : α → β) (v : β)
     (h : ∀ W, r W = v → 0 ≤ E W) {V : α} (hV : r V = v) :
     E V ≤ Finsupp.mapDomain r E v := by
@@ -76,14 +67,6 @@ theorem add_le_mapDomain (E : α →₀ ℤ) (r : α → β) (v : β)
   gcongr
   exact le_mapDomain (E.erase V) r v herase hV'
 
-theorem mapDomain_filter_nonneg (D : α →₀ ℤ) (p : α → Prop) [DecidablePred p] (r : α → β) (v : β)
-    (h : ∀ W, p W → r W = v → 0 ≤ D W) : 0 ≤ Finsupp.mapDomain r (D.filter p) v := by
-  refine mapDomain_nonneg _ r v fun W hW => ?_
-  rw [Finsupp.filter_apply]
-  split_ifs with hp
-  · exact h W hp hW
-  · exact le_rfl
-
 theorem le_mapDomain_filter (D : α →₀ ℤ) (p : α → Prop) [DecidablePred p] (r : α → β) (v : β)
     (h : ∀ W, p W → r W = v → 0 ≤ D W) {V : α} (hp : p V) (hV : r V = v) :
     D V ≤ Finsupp.mapDomain r (D.filter p) v := by
@@ -107,12 +90,6 @@ theorem add_le_mapDomain_filter (D : α →₀ ℤ) (p : α → Prop) [Decidable
   split_ifs with hp''
   · exact h W hp'' hW
   · exact le_rfl
-
-theorem mapDomain_eq_zero_of_forall_ne (E : α →₀ ℤ) (r : α → β) (v : β)
-    (h : ∀ W, E W ≠ 0 → r W ≠ v) : Finsupp.mapDomain r E v = 0 := by
-  classical
-  rw [mapDomain_apply_eq_sum]
-  exact Finset.sum_eq_zero fun W hW => if_neg (h W (Finsupp.mem_support_iff.mp hW))
 
 theorem sum_single_apply {ι : Type*} [Fintype ι] (Q : ι → α) (W : α) [DecidableEq α] :
     (∑ i, Finsupp.single (Q i) (1 : ℤ)) W = ∑ i, if Q i = W then (1 : ℤ) else 0 := by
@@ -270,12 +247,6 @@ theorem ord_const_mul (v : Place K F) {c : K} (hc : c ≠ 0) (g : F) :
     change v.ord (algebraMap K F c) = 0 at h0
     rw [h0, zero_add]
 
-theorem degree_sum_single [IsAlgClosed K] [IsCurveOver K F] {ι : Type*} [Fintype ι] (Q : ι → Place K F) :
-    Divisor.degree (∑ i, Finsupp.single (Q i) (1 : ℤ)) = Fintype.card ι := by
-  rw [map_sum]
-  simp_rw [Divisor.degree_single, IsCurveOver.deg_eq_one_of_isAlgClosed]
-  simp
-
 end PlaceValues
 
 section GeometryN
@@ -310,18 +281,6 @@ variable {P}
 
 theorem not_fixed_reduceFst_of_isStrictFst {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
     (h : P.IsStrictFst W) : φ (φ (P.reduceFst W)) ≠ P.reduceFst W := h.2
-
-theorem not_fixed_reduceSnd_of_isStrictSnd {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (h : P.IsStrictSnd W) : φ (φ (P.reduceSnd W)) ≠ P.reduceSnd W := h.2
-
-theorem not_fixed_reduceSnd_of_isStrictFst {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (h : P.IsStrictFst W) : φ (φ (P.reduceSnd W)) ≠ P.reduceSnd W := by
-  intro hfix
-  apply h.2
-  have e : P.reduceSnd W = φ (P.reduceFst W) := h.1.symm
-  rw [e] at hfix
-
-  exact frobOnPlacesGeomLevel_injective k N data hKr hfix
 
 theorem not_fixed_reduceFst_of_isStrictSnd {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
     (h : P.IsStrictSnd W) : φ (φ (P.reduceFst W)) ≠ P.reduceFst W := by
@@ -825,14 +784,6 @@ theorem residue₂_one_sub_smul (f : ↥(modularFunctionFieldBar (N * q))) (h : 
     R.residue₂ ⟨_, h'⟩ = 1 := by
   have hx : (⟨_, h'⟩ : R.R₂.integers) = 1 - ⟨_, algebraMap_mem_integers₂ R a⟩ * ⟨f, h⟩ := rfl
   rw [hx, map_sub, map_one, map_mul, residue₂_algebraMap R a, ha, map_zero, zero_mul, sub_zero]
-
-theorem residue_ne_zero_iff₁ (x : R.R₁.integers) : R.residue₁ x ≠ 0 ↔ R.R₁.residue x ≠ 0 := by
-  rw [ProlongationTuple.residue₁_apply]
-  exact map_ne_zero_iff R.ι R.ι.injective
-
-theorem residue_ne_zero_iff₂ (x : R.R₂.integers) : R.residue₂ x ≠ 0 ↔ R.R₂.residue x ≠ 0 := by
-  rw [ProlongationTuple.residue₂_apply]
-  exact map_ne_zero_iff R.ι R.ι.injective
 
 end SeamN
 

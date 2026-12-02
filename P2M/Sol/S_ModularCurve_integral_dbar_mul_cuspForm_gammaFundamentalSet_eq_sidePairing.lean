@@ -612,29 +612,6 @@ def Pd (L' : ℂ → ℂ →L[ℝ] ℂ) (g : ℍ → ℂ) (τ : ℍ) : ℂ :=
 def Hd (L' : ℂ → ℂ →L[ℝ] ℂ) (g : ℍ → ℂ) (σ : SL(2, ℤ)) (z : ℂ) : ℂ :=
   slashC g σ z * (conj (dsm σ z) * dbarL (L' (sm σ z)))
 
-include hL hLc in
-
-theorem dbarL_smul (γ : SL(2, ℤ)) (hγ : γ ∈ Γ) (τ : ℍ) :
-    dbarL (L' ((γ • τ : ℍ) : ℂ)) = conj (denom (γ : GL (Fin 2) ℝ) τ) ^ 2 * dbarL (L' τ) := by
-  have hτ : 0 < (τ : ℂ).im := τ.im_pos
-
-  have hev : (fun u => L (sm γ u)) =ᶠ[𝓝 (τ : ℂ)] fun u => L u + c γ := by
-    filter_upwards [isOpen_upperHalfPlaneSet.mem_nhds hτ] with u hu
-    have := hLc γ hγ (ofComplex u)
-    rw [coe_ofComplex hu] at this
-    exact this
-  have h1 : HasFDerivAt (fun u => L (sm γ u)) (L' τ) τ := by
-    refine HasFDerivAt.congr_of_eventuallyEq ?_ hev
-    exact (hL _ hτ).add_const _
-  have h2 : HasFDerivAt (fun u => L (sm γ u)) (Fd L' γ τ) τ := hasFDerivAt_Lt L L' hL γ hτ
-  have heq : Fd L' γ τ = L' τ := h2.unique h1
-  have h3 := dbarL_Fd L' γ τ
-  rw [heq, sm_coe, dsm_coe] at h3
-  have hD : denom (γ : GL (Fin 2) ℝ) τ ≠ 0 := UpperHalfPlane.denom_ne_zero _ _
-  have hcD : conj (denom (γ : GL (Fin 2) ℝ) τ) ≠ 0 := (map_ne_zero _).2 hD
-  rw [h3, map_div₀, map_one, map_pow]
-  field_simp
-
 theorem Pd_smul (σ : SL(2, ℤ)) (τ : ℍ) : Pd L' g (σ • τ) = Hd L' g σ τ * ((τ.im : ℂ) ^ 2) := by
   simp only [Pd, Hd]
   have hD : denom (σ : GL (Fin 2) ℝ) τ ≠ 0 := UpperHalfPlane.denom_ne_zero _ _

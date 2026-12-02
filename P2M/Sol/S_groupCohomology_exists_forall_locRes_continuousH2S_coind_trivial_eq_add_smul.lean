@@ -130,9 +130,6 @@ def shmEquiv : continuousH2 r (Rep.res r (P k V U)) ≃ₗ[k]
     (Γ ⧸ (U ⊔ r.range) → continuousH2 (r.comp (U.comap r).subtype) (A k V r U)) :=
   LinearEquiv.ofBijective (shm k V r U γ) ⟨shm_injective k V r U γ hγ hUo, shm_surjective k V r U γ hγ hUo⟩
 
-lemma shmEquiv_apply (z : continuousH2 r (Rep.res r (P k V U))) :
-    shmEquiv k V r U γ hγ hUo z = shm k V r U γ z := rfl
-
 end Local
 
 section Global

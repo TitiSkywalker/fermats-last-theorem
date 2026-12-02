@@ -504,15 +504,6 @@ theorem apply_eq_of_mem_orbit {E : Divisor (AlgebraicClosure ℚ) ↥(modularFun
   conv_lhs => rw [← hst σ hσ]
   exact SemilinearAut.divisor_smul_apply_smul _ _ _
 
-theorem not_fixed_of_mem_orbit {V V' : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N₀ * q))} (hV : ¬ Fixed A q V) (hV' : V' ∈ orbit A q V) : ¬ Fixed A q V' := by
-  obtain ⟨τ, hτ, rfl⟩ := hV'
-  intro hfix
-  apply hV
-  intro σ hσ
-  have h := hfix (τ * σ * τ⁻¹) (mul_mem (mul_mem hτ hσ) (inv_mem hτ))
-  rw [map_mul, map_mul, map_inv, mul_smul, mul_smul, inv_smul_smul] at h
-  exact smul_left_cancel _ h
-
 theorem smul_orbitSum {σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ}
     (hσ : σ ∈ A.inertiaSubgroupIn ℚ) (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N₀ * q))) (hfin : (orbit A q V).Finite) :
     arithmeticGalois (modularFunctionFieldFull (N₀ * q)) σ • (∑ V' ∈ hfin.toFinset, Finsupp.single V' (1 : ℤ) : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N₀ * q))) =

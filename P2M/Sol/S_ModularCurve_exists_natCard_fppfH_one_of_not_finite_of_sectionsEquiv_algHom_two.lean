@@ -63,9 +63,6 @@ noncomputable def precomp (A : Type) [CommRing A] :
 @[scoped simp] theorem precomp_apply (A : Type) [CommRing A] (w : WithConv (K →ₐ[ℤ] A)) (x : K₀) :
     precomp ψ A w x = w (ψ x) := rfl
 
-theorem precomp_ofConv (A : Type) [CommRing A] (w : WithConv (K →ₐ[ℤ] A)) :
-    (precomp ψ A w).ofConv = w.ofConv.comp (ψ : K₀ →ₐ[ℤ] K) := rfl
-
 variable [Algebra K₀ K] (f : K₀) (hf : IsLocalization.Away f K)
 include hf
 
@@ -526,13 +523,6 @@ theorem mu_eq_counit_of_eq_one (φ₀ : K₀ →ₐ[ℤ] R)
     rw [counit_grpAlg_single_gen, map_one]
   rw [this]
   rfl
-
-theorem muChar_counit_single_gen :
-    muChar e ((Bialgebra.counitAlgHom ℤ K₀ : K₀ →ₐ[ℤ] ℤ)) (MonoidAlgebra.single gen 1) = 1 := by
-  have := muChar_apply e (Bialgebra.counitAlgHom ℤ K₀ : K₀ →ₐ[ℤ] ℤ)
-    (e.symm (MonoidAlgebra.single gen 1))
-  rw [BialgEquiv.apply_symm_apply] at this
-  rw [← this, counit_eq_counit_grpAlg e, BialgEquiv.apply_symm_apply, counit_grpAlg_single_gen]
 
 variable {p : ℕ} {f : K₀}
   (hef : e f = MonoidAlgebra.single 1 (((p : ℤ) + 1) / 2) +

@@ -56,31 +56,6 @@ def integralWindowedSiegelSet (c u : ℝ) : Set (AdelicGL2 (𝓞 F) F) :=
   {g | AdelicLevel.glFin (𝓞 F) F g ∈ AdelicLevel.finiteIntegralGL2 (𝓞 F) F ∧ c ≤ archHeight F (AdelicLevel.glArch (𝓞 F) F g) ∧
     ∀ v : InfinitePlace F, xWindowSq (AdelicLevel.archComponent F v (AdelicLevel.glArch (𝓞 F) F g)) ≤ u ^ 2}
 
-def globalTranslate (γ : GL (Fin 2) F) (g : AdelicGL2 (𝓞 F) F) : AdelicGL2 (𝓞 F) F :=
-  globalPoints (𝓞 F) F γ * g
-
-def siegelOverlapSet (c u : ℝ) : Set (GL (Fin 2) F) :=
-  {γ | ∃ g ∈ integralWindowedSiegelSet F c u,
-    globalTranslate F γ g ∈ integralWindowedSiegelSet F c u}
-
-def WindowedSiegelProperty (c u : ℝ) : Prop :=
-  (((QuotientGroup.mk : GL (Fin 2) F → GL (Fin 2) F ⧸ Subgroup.center (GL (Fin 2) F))) ''
-    siegelOverlapSet F c u).Finite
-
-def WindowedAdelicReduction (c u : ℝ) : Prop :=
-  ∀ g : AdelicGL2 (𝓞 F) F, ∃ γ : GL (Fin 2) F,
-    globalTranslate F γ g ∈ integralWindowedSiegelSet F c u
-
-theorem one_mem_integralWindowedSiegelSet {c u : ℝ} (hc : c ≤ 1) :
-    (1 : AdelicGL2 (𝓞 F) F) ∈ integralWindowedSiegelSet F c u := by
-  refine ⟨?_, ?_, fun v => ?_⟩
-  · rw [map_one]
-    exact one_mem _
-  · rw [map_one, archHeight_one]
-    exact hc
-  · rw [map_one, map_one, xWindowSq_one]
-    exact sq_nonneg u
-
 section Invariance
 
 variable {K : Type*} [NormedField K]
@@ -285,20 +260,6 @@ variable (F : Type) [Field F] [NumberField F]
 theorem archHeight_pos (g : GL (Fin 2) (InfiniteAdeleRing F)) : 0 < archHeight F g := by
   unfold archHeight
   exact Finset.prod_pos fun v _ => pow_pos (localHeight_pos _) _
-
-def MeasureZeroOrInfiniteAt [MeasurableSpace (AdelicGL2 (𝓞 F) F)]
-    (μ : Measure (AdelicGL2 (𝓞 F) F)) (c u : ℝ) : Prop :=
-  μ (integralWindowedSiegelSet F c u) = 0 ∨ μ (integralWindowedSiegelSet F c u) = ⊤
-
-theorem not_pos_and_lt_top_of_eq_zero_or_top {x : ℝ≥0∞} (h : x = 0 ∨ x = ⊤) :
-    ¬(0 < x ∧ x < ⊤) := by
-  rcases h with h | h <;> simp [h]
-
-theorem not_pos_and_lt_top_of_measureZeroOrInfiniteAt [MeasurableSpace (AdelicGL2 (𝓞 F) F)]
-    {μ : Measure (AdelicGL2 (𝓞 F) F)}
-    {c u : ℝ} (h : MeasureZeroOrInfiniteAt F μ c u) :
-    ¬(0 < μ (integralWindowedSiegelSet F c u) ∧ μ (integralWindowedSiegelSet F c u) < ⊤) :=
-  not_pos_and_lt_top_of_eq_zero_or_top h
 
 end WindowedSiegel
 

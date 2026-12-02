@@ -26,7 +26,6 @@ noncomputable section
 namespace W1DI
 variable (m : ℕ) [NeZero m]
 
-theorem mpos : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
 theorem mne : (m : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne m
 theorem mneZ : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
 
@@ -52,23 +51,6 @@ theorem conjElemN_mul (γ δ : SL(2, ℤ)) : conjElemN m (γ * δ) = conjElemN m
 
 theorem conjElemN_one : conjElemN m 1 = 1 := by
   simp only [conjElemN_eq, map_one]; group
-
-theorem conjElemN_inv (γ : SL(2, ℤ)) : conjElemN m γ⁻¹ = (conjElemN m γ)⁻¹ := by
-  simp only [conjElemN_eq, map_inv]; group
-
-theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
-  ext
-  simp
-
-theorem det_conjElemN (γ : SL(2, ℤ)) : (conjElemN m γ).det = 1 := by
-  rw [conjElemN_eq, map_mul, map_mul, map_inv, det_coeSL, mul_one, inv_mul_cancel]
-
-theorem det_conjElemN_val (γ : SL(2, ℤ)) : ((conjElemN m γ).det : ℝ) = 1 := by
-  rw [det_conjElemN]; rfl
-
-theorem σ_conjElemN_apply (γ : SL(2, ℤ)) (z : ℂ) : UpperHalfPlane.σ (conjElemN m γ) z = z := by
-  rw [UpperHalfPlane.σ, if_pos (by rw [det_conjElemN_val]; exact one_pos)]
-  rfl
 
 variable {m}
 
@@ -269,40 +251,6 @@ section Pair
 
 variable {q : ℕ} [NeZero q] {M' : ℕ} {ℓ : ℕ} [NeZero ℓ]
 
-theorem Dr_mul_Dr : Dr (q * ℓ) = Dr q * Dr ℓ := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem ell_dvd_of_mem {γ' : SL(2, ℤ)} (h : γ' ∈ GH (q * ℓ) M') : (ℓ : ℤ) ∣ γ' 1 0 := by
-  obtain ⟨h10, _⟩ := (mem_GH_iff γ').mp h
-  rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h10
-  exact dvd_trans ⟨q * q * ℓ * M', by push_cast; ring⟩ h10
-
-theorem upSL_mem {γ' : SL(2, ℤ)} (h : γ' ∈ GH (q * ℓ) M') : upSL (m := ℓ) γ' (ell_dvd_of_mem h) ∈ GH q M' := by
-  obtain ⟨h10, h11⟩ := (mem_GH_iff γ').mp h
-  rw [mem_GH_iff]
-  constructor
-  · show ((γ' 1 0 / ℓ : ℤ) : ZMod (q ^ 2 * M')) = 0
-    rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h10 ⊢
-    obtain ⟨c, hc⟩ := h10
-    rw [hc]
-    refine ⟨ℓ * c, ?_⟩
-    push_cast
-    rw [show ((q : ℤ) * ℓ) ^ 2 * M' * c = ℓ * ((q : ℤ) ^ 2 * M' * (ℓ * c)) by ring,
-      Int.mul_ediv_cancel_left _ (mneZ ℓ)]
-  · show ((γ' 1 1 : ℤ) : ZMod q) = 1
-    have := congrArg (ZMod.castHom (dvd_mul_right q ℓ) (ZMod q)) h11
-    rwa [map_intCast, map_one] at this
-
-theorem le_conj_ell : Γ (q * ℓ) M' ≤ ConjAct.toConjAct (Dr ℓ)⁻¹ • Γ q M' := by
-  rintro x ⟨γ', hγ', rfl⟩
-  rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, inv_inv,
-    ConjAct.toConjAct_smul]
-  refine ⟨upSL γ' (ell_dvd_of_mem hγ'), upSL_mem hγ', ?_⟩
-  rw [eq_mul_inv_iff_mul_eq]
-  exact upSL_coe γ' _
-
 end Pair
 
 section SlashSec
@@ -321,24 +269,6 @@ def sl {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ
 @[scoped simp]
 theorem coe_sl {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ m M') k) :
     ⇑(sl hmM' γ hγ f) = ⇑f ∣[k] conjElemN m γ := rfl
-
-theorem sl_mul_apply {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M')
-    (f : ModularForm (Γ m M') k₁) (g : ModularForm (Γ m M') k₂) :
-    ⇑(sl hmM' γ hγ (f.mul g)) = ⇑(sl hmM' γ hγ f) * ⇑(sl hmM' γ hγ g) := by
-  simp only [coe_sl, ModularForm.coe_mul, ModularForm.mul_slash, det_conjElemN_val, abs_one, one_smul]
-
-theorem sl_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f g : ModularForm (Γ m M') k) :
-    sl hmM' γ hγ (f + g) = sl hmM' γ hγ f + sl hmM' γ hγ g := by
-  ext τ
-  simp only [coe_sl, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply, ModularForm.add_apply]
-
-theorem sl_smul {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) (f : ModularForm (Γ m M') k) :
-    ⇑(sl hmM' γ hγ (c • f)) = c • ⇑(sl hmM' γ hγ f) := by
-  simp only [coe_sl, ModularForm.IsGLPos.coe_smul, ModularForm.smul_slash, σ_conjElemN_apply]
-
-theorem sl_neg {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ m M') k) :
-    ⇑(sl hmM' γ hγ (-f)) = -⇑(sl hmM' γ hγ f) := by
-  simp only [coe_sl, ModularForm.coe_neg, SlashAction.neg_slash]
 
 theorem sl_sl {k : ℤ} (γ δ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (hδ : δ ∈ Gamma0 M')
     (f : ModularForm (Γ m M') k) :
@@ -365,16 +295,6 @@ theorem sl_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') {f : Mod
   rw [← sl_inv_sl hmM' γ hγ f, h]
   ext τ
   simp [coe_sl]
-
-theorem sl_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') : sl hmM' γ hγ (0 : ModularForm (Γ m M') k) = 0 := by
-  ext τ; simp [coe_sl]
-
-theorem sl_const (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) :
-    sl hmM' γ hγ (ModularForm.const c : ModularForm (Γ m M') 0) = ModularForm.const c := by
-  ext τ
-  simp only [coe_sl, ModularForm.slash_def, ModularForm.coe_const, Function.const_apply, σ_conjElemN_apply,
-    det_conjElemN_val, ModularForm.const_apply]
-  simp
 
 end SlashSec
 
@@ -414,13 +334,6 @@ theorem coeffMap_injective_of_injective : Function.Injective (coeffMap ι₀) :=
     have := congrArg (fun z : LaurentSeries ℂ => z.coeff n) h
     simpa using this))
 
-theorem coeffMap_coeffEmb' (x : LaurentSeries ℚ) : coeffMap ι₀ (coeffEmb L x) = ιC x := by
-  rw [coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (Subsingleton.elim _ _) x
-
-theorem C_eq_algebraMap (c : L) : (HahnSeries.C c : LaurentSeries L) = algebraMap L (LaurentSeries L) c := by
-  rw [algebraMap_laurentSeries_eq_single, HahnSeries.C_apply]
-
 theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
     ιC (intSeriesC ℚ p) = qC F := by
   rw [qC, ← h]
@@ -439,14 +352,6 @@ theorem ne_zero_of_intSeriesC_ne_zero {m : ℕ} [NeZero m] {M' : ℕ} {k : ℤ} 
     {pg : PowerSeries ℤ} (hg : IsIntegralQExp g pg) (hg0 : intSeriesC ℚ pg ≠ 0) : g ≠ 0 :=
   fun h => qC_ne_zero_of_intSeriesC hg hg0 ((qC_eq_zero_iff g).mpr h)
 
-theorem coeffMap_qExpand {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (n : ℕ) [NeZero n]
-    (x : LaurentSeries R) : coeffMap f (qExpand R n x) = qExpand S n (coeffMap f x) := by
-  ext m
-  by_cases hdvd : (n : ℤ) ∣ m
-  · obtain ⟨m', rfl⟩ := hdvd
-    rw [coeffMap_coeff, qExpand_coeff_mul, qExpand_coeff_mul, coeffMap_coeff]
-  · rw [coeffMap_coeff, qExpand_coeff_of_not_dvd n _ hdvd, qExpand_coeff_of_not_dvd n _ hdvd, map_zero]
-
 abbrev en (n : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / n)
 
 theorem exists_emb_bar {n : ℕ} (hn : 0 < n) {z : AlgebraicClosure ℚ} (hz : IsPrimitiveRoot z n) :
@@ -464,14 +369,6 @@ theorem exists_emb_bar {n : ℕ} (hn : 0 < n) {z : AlgebraicClosure ℚ} (hz : I
   rw [← Algebra.IsAlgebraic.range_eval_eq_rootSet_minpoly ℂ z] at hroot
   obtain ⟨ψ, hψ⟩ := hroot
   exact ⟨ψ.toRingHom, hψ⟩
-
-theorem en_mul_pow {q ℓ : ℕ} (hq : q ≠ 0) (hℓ : ℓ ≠ 0) : en (q * ℓ) ^ ℓ = en q := by
-  rw [en, en, ← Complex.exp_nat_mul]
-  congr 1
-  have hq' : (q : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hq
-  have hℓ' : (ℓ : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hℓ
-  push_cast
-  field_simp
 
 end Emb
 

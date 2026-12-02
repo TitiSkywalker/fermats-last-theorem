@@ -32,11 +32,6 @@ theorem gal_smul_add (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
   rw [galois_smul_pic0_def, galois_smul_pic0_def, galois_smul_pic0_def, smul_add]
 
 omit [NeZero p] in
-theorem gal_smul_sub (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x y : JZero p) :
-    σ • (x - y) = σ • x - σ • y := by
-  rw [galois_smul_pic0_def, galois_smul_pic0_def, galois_smul_pic0_def, smul_sub]
-
-omit [NeZero p] in
 theorem gal_mul_smul (σ τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : JZero p) :
     (σ * τ) • x = σ • (τ • x) := by
   rw [galois_smul_pic0_def, galois_smul_pic0_def, galois_smul_pic0_def, map_mul, mul_smul]

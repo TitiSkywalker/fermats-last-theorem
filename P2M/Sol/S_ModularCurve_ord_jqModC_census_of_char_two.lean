@@ -43,15 +43,8 @@ theorem neg_eq (a : K) : -a = a := by
   have h : a + a = 0 := by rw [← two_mul, two_eq_zero, zero_mul]
   exact (neg_eq_of_add_eq_zero_left h)
 
-theorem sub_eq_add' (a b : K) : a - b = a + b := by
-  rw [sub_eq_add_neg, neg_eq]
-
 theorem add_self (a : K) : a + a = 0 := by
   rw [← two_mul, two_eq_zero, zero_mul]
-
-theorem sq_add (a b : K) : (a + b) ^ 2 = a ^ 2 + b ^ 2 := by
-  have : (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * (a * b) := by ring
-  rw [this, two_eq_zero, zero_mul, add_zero]
 
 theorem sq_add_self_eq_zero_iff (x : K) : x ^ 2 + x = 0 ↔ x = 0 ∨ x = 1 := by
   constructor
@@ -85,11 +78,6 @@ theorem omega_ne_zero : ω ≠ 0 := by
   intro h
   rw [h] at hω
   simp at hω
-
-theorem omega_sq : ω ^ 2 = ω + 1 := by
-  have h1 := neg_eq ω
-  have h2 := neg_eq (1 : K)
-  linear_combination hω + h1 + h2
 
 theorem sq_add_self_add_one_eq_zero_iff (x : K) : x ^ 2 + x + 1 = 0 ↔ x = ω ∨ x = ω + 1 := by
   constructor
@@ -820,10 +808,6 @@ theorem orbit_G_eq {N : ℕ} (H : X K N) : MulAction.orbit (G K) H = MulAction.o
     | H γ => exact ⟨γ, (mk_smul_X γ H).symm⟩
   · rintro ⟨γ, rfl⟩
     exact ⟨(QuotientGroup.mk γ : G K), mk_smul_X γ H⟩
-
-theorem mem_fixedBy_mk_iff {N : ℕ} (γ : Γ K) (H : X K N) :
-    H ∈ MulAction.fixedBy (X K N) (QuotientGroup.mk γ : G K) ↔ γ • H = H := by
-  rw [MulAction.mem_fixedBy, mk_smul_X]
 
 end Action
 

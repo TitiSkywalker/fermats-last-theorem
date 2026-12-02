@@ -24,9 +24,6 @@ theorem ACoeff.X : ACoeff A (X : L[X]) := fun j => by
 theorem ACoeff.add {p q : L[X]} (hp : ACoeff A p) (hq : ACoeff A q) : ACoeff A (p + q) :=
   fun j => by rw [coeff_add]; exact add_mem (hp j) (hq j)
 
-theorem ACoeff.neg {p : L[X]} (hp : ACoeff A p) : ACoeff A (-p) :=
-  fun j => by rw [coeff_neg]; exact neg_mem (hp j)
-
 theorem ACoeff.sub {p q : L[X]} (hp : ACoeff A p) (hq : ACoeff A q) : ACoeff A (p - q) :=
   fun j => by rw [coeff_sub]; exact sub_mem (hp j) (hq j)
 

@@ -29,15 +29,6 @@ theorem isPullback_of_sections {C : Type*} [Category C] {A₁ A₂ B₁ B₂ : C
     rw [hs₁, hs₂]; exact IsPullback.of_horiz_isIso ⟨by simp⟩
   exact (IsPullback.of_right outer hsq.symm H.flip).flip
 
-lemma isPullback_of_right_lift {X X₁ Y B B' : Scheme.{u}} {p : X ⟶ X₁} {g : X ⟶ Y} {f : X₁ ⟶ B} {ι : Y ⟶ B}
-    (sq : IsPullback p g f ι) (κ : B' ⟶ B) (ι' : Y ⟶ B') (hι : ι' ≫ κ = ι)
-    (w : p ≫ f = (g ≫ ι') ≫ κ) :
-    IsPullback (pullback.lift p (g ≫ ι') w) g (pullback.snd f κ) ι' := by
-  refine IsPullback.of_right (h₁₂ := pullback.fst f κ) (v₁₃ := f) (h₂₂ := κ) ?_ (pullback.lift_snd _ _ _)
-    (IsPullback.of_hasPullback f κ)
-  rw [pullback.lift_fst, hι]
-  exact sq
-
 end P2mWs41FHA
 
 open P2mWs41FHA in

@@ -27,12 +27,6 @@ theorem resEquiv_symm_mk (hk : Surjective (algebraMap 𝓞 k))
     (resEquiv hk hker).symm (Ideal.Quotient.mk _ x) = algebraMap 𝓞 k x := by
   simp [resEquiv, RingEquiv.symm_trans_apply]
 
-omit hp in
-theorem resEquiv_algebraMap (hk : Surjective (algebraMap 𝓞 k))
-    (hker : RingHom.ker (algebraMap 𝓞 k) = Ideal.span {(p : 𝓞)}) (x : 𝓞) :
-    resEquiv hk hker (algebraMap 𝓞 k x) = Ideal.Quotient.mk _ x := by
-  rw [← resEquiv_symm_mk hk hker x, RingEquiv.apply_symm_apply]
-
 theorem not_isUnit_natCast [CharP k p]
     (hker : RingHom.ker (algebraMap 𝓞 k) = Ideal.span {(p : 𝓞)}) : ¬ IsUnit (p : 𝓞) := by
   haveI : Nontrivial k := CharP.nontrivial_of_char_ne_one (R := k) hp.out.ne_one

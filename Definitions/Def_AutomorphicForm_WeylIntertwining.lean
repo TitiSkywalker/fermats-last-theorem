@@ -39,17 +39,6 @@ def weylIntertwiningIntegral (ν : Measure (NumberField.AdeleRing R K))
     (f : AdelicGL2 R K → ℂ) (g : AdelicGL2 R K) : ℂ :=
   ∫ x, f ((adelicWeyl R K)⁻¹ * unipotentGL2 x * g) ∂ν
 
-theorem weylIntertwiningIntegral_const (ν : Measure (NumberField.AdeleRing R K))
-    [IsProbabilityMeasure ν] (c : ℂ) (g : AdelicGL2 R K) :
-    weylIntertwiningIntegral R K ν (fun _ => c) g = c := by
-  unfold weylIntertwiningIntegral
-  simp [integral_const, measureReal_def]
-
-theorem weylIntertwiningIntegral_zero_measure (f : AdelicGL2 R K → ℂ) (g : AdelicGL2 R K) :
-    weylIntertwiningIntegral R K 0 f g = 0 := by
-  unfold weylIntertwiningIntegral
-  simp
-
 end Intertwining
 
 end AutomorphicForm

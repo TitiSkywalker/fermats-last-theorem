@@ -643,40 +643,13 @@ theorem tsum_onePoint {X : Type} {M : Type*} [AddCommMonoid M] [TopologicalSpace
   simp [e]
   rfl
 
-theorem summable_onePoint {X : Type} {M : Type*} [AddCommMonoid M] [TopologicalSpace M] [ContinuousAdd M]
-    (h : OnePoint X → M) (hs : Summable fun ξ : X => h ξ) : Summable h := by
-  let e : X ⊕ PUnit.{1} ≃ OnePoint X := (Equiv.optionEquivSumPUnit.{0, 0} X).symm
-  have h1 : Summable ((h ∘ e) ∘ Sum.inl) := by
-    have : (h ∘ e) ∘ Sum.inl = fun ξ : X => h ξ := by
-      funext ξ; simp [e]; rfl
-    rw [this]; exact hs
-  have h2 : Summable ((h ∘ e) ∘ Sum.inr) := Summable.of_finite
-  exact (Equiv.summable_iff e).mp (h1.hasSum.sum h2.hasSum).summable
-
 variable {F : Type} [Field F] [NumberField F]
-
-def fam (ψ : AdelicGL2 (𝓞 F) F → ℂ) (x : AdelicGL2 (𝓞 F) F) : OnePoint F → ℂ :=
-  fun P => ψ (globalPoints (𝓞 F) F (rep P) * x)
 
 theorem globalPoints_unipotentGL2 (ξ : F) :
     globalPoints (𝓞 F) F (unipotentGL2 ξ) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ) := by
   ext i j
   rw [globalPoints_apply]
   fin_cases i <;> fin_cases j <;> simp
-
-theorem fam_infty (ψ : AdelicGL2 (𝓞 F) F → ℂ) (x : AdelicGL2 (𝓞 F) F) : fam ψ x ∞ = ψ x := by
-  simp [fam]
-
-theorem fam_coe (ψ : AdelicGL2 (𝓞 F) F → ℂ) (x : AdelicGL2 (𝓞 F) F) (ξ : F) :
-    fam ψ x ξ = ψ (adelicWeyl (𝓞 F) F * unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) ξ) * x) := by
-  simp only [fam, rep_coe, map_mul, globalPoints_unipotentGL2]
-  rfl
-
-theorem pseudoEisenstein_eq_tsum_fam (ψ : AdelicGL2 (𝓞 F) F → ℂ) (x : AdelicGL2 (𝓞 F) F)
-    (hs : Summable fun ξ : F => fam ψ x ξ) :
-    pseudoEisenstein F ψ x = ∑' P : OnePoint F, fam ψ x P := by
-  rw [tsum_onePoint _ hs, fam_infty, pseudoEisenstein_apply]
-  simp only [fam_coe]
 
 end Sums
 

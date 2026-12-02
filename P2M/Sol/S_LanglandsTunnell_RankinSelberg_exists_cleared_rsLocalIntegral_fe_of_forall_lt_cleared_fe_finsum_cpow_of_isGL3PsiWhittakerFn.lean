@@ -110,17 +110,6 @@ theorem sum_mul_zpow_eq_zero_of_forall_lt {ι : Type*} (N : ℕ) (hN : 1 < N) (T
   refine ⟨hmain, ?_⟩
   simpa using hmain 1 one_ne_zero
 
-theorem sum_eq_sum_of_forall_lt {ι : Type*} (N : ℕ) (hN : 1 < N) (T : Finset ι) (a b : ι → ℂ) (k : ι → ℤ)
-    (u₀ : ℝ) (h : ∀ u : ℝ, u₀ < u →
-      ∑ t ∈ T, a t * (N : ℂ) ^ (-(k t : ℂ) * (u : ℂ)) = ∑ t ∈ T, b t * (N : ℂ) ^ (-(k t : ℂ) * (u : ℂ))) :
-    ∑ t ∈ T, a t = ∑ t ∈ T, b t := by
-  have h' : ∀ u : ℝ, u₀ < u → ∑ t ∈ T, (a t - b t) * (N : ℂ) ^ (-(k t : ℂ) * (u : ℂ)) = 0 := by
-    intro u hu
-    simp only [sub_mul, Finset.sum_sub_distrib, h u hu, sub_self]
-  have := (sum_mul_zpow_eq_zero_of_forall_lt N hN T _ k u₀ h').2
-  simp only [Finset.sum_sub_distrib] at this
-  exact sub_eq_zero.mp this
-
 theorem exists_polynomial_eq_sum_cpow (N : ℕ) (hN : 1 < N) (M : Finset (ℤ × ℤ)) (c : ℤ × ℤ → ℂ) :
     ∃ (P : Polynomial ℂ) (m₀ : ℤ), ∀ s : ℂ,
       ∑ mi ∈ M, c mi * (N : ℂ) ^ (-(mi.1 : ℂ) * s) = (N : ℂ) ^ ((m₀ : ℂ) * s) * P.eval ((N : ℂ) ^ (-s)) := by

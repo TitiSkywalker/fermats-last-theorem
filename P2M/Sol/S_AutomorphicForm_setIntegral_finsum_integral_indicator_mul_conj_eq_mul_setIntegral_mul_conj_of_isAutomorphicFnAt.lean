@@ -255,9 +255,6 @@ noncomputable def repEquiv : (GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K)) �
     simp only
     rw [(exists_scalar_eq K δ).choose_spec, inv_mul_cancel_right]
 
-theorem repEquiv_apply (q : GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K)) (a : Kˣ) :
-    repEquiv K (q, a) = Matrix.GeneralLinearGroup.scalar (Fin 2) a * q.out := rfl
-
 theorem tsum_tsum_eq_tsum_gl (Φ : GL (Fin 2) K → ℝ≥0∞) :
     ∑' q : GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K), ∑' a : Kˣ,
         Φ (Matrix.GeneralLinearGroup.scalar (Fin 2) a * q.out) = ∑' δ : GL (Fin 2) K, Φ δ := by

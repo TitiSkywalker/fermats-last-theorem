@@ -146,9 +146,6 @@ noncomputable def tateCohomology (A : Rep.{u} k G) : ℤ → ModuleCat.{u} k
 lemma tateCohomology_ofNat_succ (A : Rep.{u} k G) (n : ℕ) : A.tateCohomology (n + 1 : ℕ) = groupCohomology A (n + 1) := rfl
 lemma tateCohomology_zero (A : Rep.{u} k G) : A.tateCohomology 0 = ModuleCat.of k A.tateH0 := rfl
 lemma tateCohomology_neg_one (A : Rep.{u} k G) : A.tateCohomology (-1) = ModuleCat.of k A.tateHneg1 := rfl
-lemma tateCohomology_negSucc_succ (A : Rep.{u} k G) (n : ℕ) :
-    A.tateCohomology (Int.negSucc (n + 1)) = groupHomology A (n + 1) := rfl
-
 end graded
 
 end Rep

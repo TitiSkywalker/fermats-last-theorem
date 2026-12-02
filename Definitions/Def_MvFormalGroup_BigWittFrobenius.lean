@@ -93,9 +93,6 @@ abbrev awt : ℕ → ℕ := fun m => m + 1
 def IsIsobaric (n : ℕ) (P : PowerSeries (MvPolynomial ℕ ℤ)) : Prop :=
   ∀ j, IsWeightedHomogeneous awt (PowerSeries.coeff j P) (n * j)
 
-theorem IsIsobaric.coeff {n : ℕ} {P : PowerSeries (MvPolynomial ℕ ℤ)} (h : IsIsobaric n P) (j : ℕ) :
-    IsWeightedHomogeneous awt (PowerSeries.coeff j P) (n * j) := h j
-
 theorem isIsobaric_one (n : ℕ) : IsIsobaric n 1 := by
   intro j
   rw [PowerSeries.coeff_one]
@@ -282,14 +279,6 @@ theorem coeff_prod_geomSeries_wittCoord {K j : ℕ} (hj : j ≤ K) :
   intro i hi
   rw [coeff_killProd_eq_zero (Nat.succ_pos i) (by have := Finset.mem_range.mp hi; omega), zero_mul]
 
-theorem frobFactor_one (k : ℕ) : frobFactor 1 k = geomSeries (wittCoord k) (k + 1) := by
-  rw [frobFactor, Nat.gcd_one_right, Nat.div_one, Nat.div_one, pow_one, pow_one]
-
-theorem frobPoly_one (m : ℕ) : frobPoly 1 m = X m := by
-  rw [frobPoly, one_mul]
-  simp only [frobFactor_one]
-  rw [coeff_prod_geomSeries_wittCoord le_rfl, coeff_genSeries_succ]
-
 section OmegaInv
 
 variable {A : Type*} [CommRing A] (t : A)
@@ -437,28 +426,12 @@ def projFam (p : ℕ) : ℕ → MvPowerSeries ℕ R := fun k => toFam R (projPol
 @[simp] theorem frobFam_apply (n m : ℕ) : frobFam R n m = toFam R (frobPoly n m) := rfl
 @[simp] theorem projFam_apply (p k : ℕ) : projFam R p k = toFam R (projPoly p k) := rfl
 
-theorem projFam_zero (p : ℕ) : projFam R p 0 = MvPowerSeries.X 0 := by
-  rw [projFam_apply, projPoly_zero, toFam, map_X, MvPolynomial.coe_X]
-
-theorem wittCoordFam_zero : wittCoordFam R 0 = MvPowerSeries.X 0 := by
-  rw [wittCoordFam_apply, wittCoord_zero, toFam, map_X, MvPolynomial.coe_X]
-
-theorem constantCoeff_wittCoordFam (k : ℕ) : MvPowerSeries.constantCoeff (wittCoordFam R k) = 0 :=
-  constantCoeff_toFam R (constantCoeff_wittCoord k)
-
 theorem constantCoeff_frobFam {n : ℕ} (hn : n ≠ 0) (m : ℕ) :
     MvPowerSeries.constantCoeff (frobFam R n m) = 0 :=
   constantCoeff_toFam R (constantCoeff_frobPoly hn m)
 
 theorem constantCoeff_projFam (p k : ℕ) : MvPowerSeries.constantCoeff (projFam R p k) = 0 :=
   constantCoeff_toFam R (constantCoeff_projPoly p k)
-
-theorem hasSubst_wittCoordFam : MvPowerSeries.HasSubst (wittCoordFam R) := by
-  refine ⟨fun k => by rw [constantCoeff_wittCoordFam]; exact IsNilpotent.zero, fun e => ?_⟩
-  refine (Set.finite_le_nat (Finsupp.weight awt e)).subset fun k hk => ?_
-  have hw := weight_eq_of_coeff_toFam_ne_zero R (isWeightedHomogeneous_wittCoord k) hk
-  show k ≤ Finsupp.weight awt e
-  omega
 
 theorem hasSubst_frobFam (n : ℕ) : MvPowerSeries.HasSubst (frobFam R n) := by
   rcases Nat.eq_zero_or_pos n with hn | hn

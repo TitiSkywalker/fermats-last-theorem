@@ -25,9 +25,6 @@ def incl : ↥(OI (K := K) A I) →+* ↥A := Subring.inclusion inf_le_left
 
 theorem incl_coe (o : ↥(OI (K := K) A I)) : ((incl (K := K) A I o : ↥A) : L) = (o : L) := rfl
 
-theorem incl_injective : Function.Injective (incl (K := K) A I) := fun x y h =>
-  Subtype.ext (by rw [← incl_coe (K := K) A I x, ← incl_coe (K := K) A I y, h])
-
 theorem mem_fixed (o : ↥(OI (K := K) A I)) : (o : L) ∈ IntermediateField.fixedField I := (Subring.mem_inf.mp o.2).2
 
 theorem isUnit_iff (o : ↥(OI (K := K) A I)) : IsUnit o ↔ IsUnit (incl (K := K) A I o) := by
@@ -55,10 +52,6 @@ scoped instance isLocalRing : IsLocalRing ↥(OI (K := K) A I) := by
   rw [_root_.mem_nonunits_iff, isUnit_iff, ← _root_.mem_nonunits_iff, ← mem_maximalIdeal] at ha hb ⊢
   rw [map_add]
   exact Ideal.add_mem _ ha hb
-
-theorem mem_maximalIdeal_iff (o : ↥(OI (K := K) A I)) :
-    o ∈ maximalIdeal ↥(OI (K := K) A I) ↔ incl (K := K) A I o ∈ maximalIdeal ↥A := by
-  rw [mem_maximalIdeal, mem_maximalIdeal, _root_.mem_nonunits_iff, _root_.mem_nonunits_iff, isUnit_iff]
 
 end ValuationSubring.ResOI
 p2m_reactivate "P2MW.S_ValuationSubring_surjective_residue_comp_inclusion_inf_fixedField_and_isUnit_iff_of_le_inertiaSubgroupIn.ValuationSubring P2MW.S_ValuationSubring_surjective_residue_comp_inclusion_inf_fixedField_and_isUnit_iff_of_le_inertiaSubgroupIn.ValuationSubring.ResOI"

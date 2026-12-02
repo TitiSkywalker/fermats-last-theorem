@@ -218,14 +218,6 @@ end PsiStubR
 
 namespace OccE4
 
-theorem algebraMap_mem_of_mem_maximalIdeal {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪]
-    {B : Type} [CommRing B] [Algebra 𝒪 B] [Module.Finite 𝒪 B]
-    (J : Ideal B) [hJ : J.IsMaximal] {a : 𝒪} (ha : a ∈ maximalIdeal 𝒪) : algebraMap 𝒪 B a ∈ J := by
-  have hmax : (J.comap (algebraMap 𝒪 B)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal J
-  have heq : J.comap (algebraMap 𝒪 B) = maximalIdeal 𝒪 := IsLocalRing.eq_maximalIdeal hmax
-  have : a ∈ J.comap (algebraMap 𝒪 B) := heq ▸ ha
-  exact this
-
 noncomputable def localSplitting (R : Type) [CommRing R] [IsLocalRing R] : IdempotentSplitting R where
   n := 1
   e := fun _ => 1
@@ -410,9 +402,6 @@ noncomputable def D1 : HeckeData 𝒪 (H1 (N * r * p) H 𝒪) (ResidueField 𝒪
 theorem DA_op (x : Gen (N * r) (↑S : Set ℕ) ⊕ (ZMod (N * r * p))ˣ) :
     (DA S N r p hpS H 𝒪).op x = opFamily (N * r * p) H (↑S : Set ℕ) 𝒪 (phiA S N r p hpS x) := rfl
 
-theorem D1_op (x : (Gen (N * r) (↑S : Set ℕ) ⊕ (ZMod (N * r * p))ˣ) ⊕ Unit) :
-    (D1 S N r p hpS H 𝒪).op x = opFamily (N * r * p) H (↑S : Set ℕ) 𝒪 (phi1 S N r p hpS x) := rfl
-
 theorem DA_le_D1 : (DA S N r p hpS H 𝒪).opSubalgebra ≤ (D1 S N r p hpS H 𝒪).opSubalgebra := by
   refine Algebra.adjoin_mono ?_
   rintro _ ⟨x, rfl⟩
@@ -472,11 +461,6 @@ noncomputable def stabL : ↥(cornerSubmodule (M := H1 M Hs 𝒪) (S₀.e i₀))
       c • (iDegL _ _ _ _ 1 𝒪 𝒪 h1 ((αt • m : ↥(cornerSubmodule (M := H1 M Hs 𝒪) (S₀.e i₀))) : H1 M Hs 𝒪)
         - iDegL _ _ _ _ q 𝒪 𝒪 hq' (m : H1 M Hs 𝒪))
     rw [hαc, Submodule.coe_smul_of_tower, Submodule.coe_smul_of_tower, map_smul, map_smul, smul_sub]
-
-theorem stabL_apply (m : ↥(cornerSubmodule (M := H1 M Hs 𝒪) (S₀.e i₀))) :
-    stabL M q Hs Hs' h1 hq' S₀ i₀ αt m =
-      iDegL M (M * q) Hs Hs' 1 𝒪 𝒪 h1 ((αt • m : ↥(cornerSubmodule (M := H1 M Hs 𝒪) (S₀.e i₀))) : H1 M Hs 𝒪)
-        - iDegL M (M * q) Hs Hs' q 𝒪 𝒪 hq' (m : H1 M Hs 𝒪) := rfl
 
 end Stab
 

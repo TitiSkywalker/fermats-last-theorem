@@ -49,22 +49,6 @@ theorem FilTot_antitone (n : ℕ) : Antitone (fun p => FilTot D p n) := by
 theorem FilTot_zero (n : ℕ) : FilTot D 0 n = ⊤ := by
   simp only [FilTot, Nat.not_lt_zero, iInf_false, iInf_top]
 
-theorem FilTot_top (n : ℕ) : FilTot D (n + 1) n = ⊥ := by
-  refine le_antisymm (fun c hc => ?_) bot_le
-  rw [mem_FilTot] at hc
-  refine Submodule.mem_bot R |>.mpr (funext fun i => hc i ?_)
-  have h := i.2; omega
-
-theorem FilTot_N_subsingleton (n : ℕ) (c : Tot D n)
-    (hc : c ∈ FilTot D D.N n) (i : Diag n) : c i = 0 := by
-  rcases Nat.lt_or_ge i.1.1 D.N with h | h
-  · exact (mem_FilTot D c).mp hc i h
-  · exact @Subsingleton.elim _ (D.hBound i.1.1 i.1.2 (Or.inl h)) _ _
-
-theorem FilTot_N (n : ℕ) : FilTot D D.N n = ⊥ := by
-  refine le_antisymm (fun c hc => ?_) bot_le
-  exact Submodule.mem_bot R |>.mpr (funext fun i => FilTot_N_subsingleton D n c hc i)
-
 theorem dTot_FilTot_le (p n : ℕ) :
     (FilTot D p n).map (dTot D n)
       ≤ FilTot D p (n + 1) := by
@@ -200,14 +184,6 @@ def FilH (p n : ℕ) : Submodule R (HTot D n) :=
   Submodule.map (HTotB D n).mkQ
     ((FilTot D p n).comap (LinearMap.ker (dTot D n)).subtype)
 
-theorem FilH_zero (n : ℕ) : FilH D 0 n = ⊤ := by
-  rw [FilH, FilTot_zero, Submodule.comap_top, Submodule.map_top,
-    Submodule.range_mkQ]
-
-theorem FilH_top (n : ℕ) : FilH D (n + 1) n = ⊥ := by
-  rw [FilH, FilTot_top, Submodule.comap_bot,
-    Submodule.ker_subtype, Submodule.map_bot]
-
 def colH0_equiv (p : ℕ) :
     colH D p 0 ≃ₗ[R] ↥(LinearMap.ker (D.dV p 0)) :=
   Submodule.quotEquivOfEqBot _ rfl
@@ -264,12 +240,6 @@ theorem A_mono (p : ℕ) : Monotone fun r => A D r p := by
   intro r r' hrr'
   exact inf_le_inf_right _ (FilTot_antitone D p (by omega))
 
-theorem A_zero (p : ℕ) : A D 0 p = ⊥ := by
-  rw [A, Nat.sub_zero, FilTot_top, bot_inf_eq]
-
-theorem A_full (p : ℕ) : A D (p + 1) p = zigTarget D p := by
-  rw [A, Nat.sub_self, FilTot_zero, top_inf_eq]
-
 def zigOut (p : ℕ) : Tot D p →ₗ[R] D.C (p + 1) 0 :=
   LinearMap.proj (R := R)
       (φ := fun j : Diag (p + 1) => D.C j.1.1 j.1.2)
@@ -307,17 +277,6 @@ def B (r p : ℕ) : Submodule R (E₂I D (p + 1) 0) :=
 
 theorem B_mono (p : ℕ) : Monotone fun r => B D r p := fun _ _ h =>
   Submodule.map_mono (Submodule.comap_mono (A_mono D p h))
-
-theorem B_zero (p : ℕ) : B D 0 p = ⊥ := by
-  rw [B, A_zero, Submodule.comap_bot, Submodule.ker_subtype,
-    Submodule.map_bot]
-
-theorem A_inter_FilTot (r p : ℕ) (hr : 1 ≤ r) :
-    A D r p ⊓ FilTot D (p + 2 - r) p = A D (r - 1) p := by
-  unfold A
-  rw [inf_right_comm, inf_eq_right.mpr
-      (FilTot_antitone D p (by omega : p + 1 - r ≤ p + 2 - r)),
-    show p + 1 - (r - 1) = p + 2 - r from by omega]
 
 theorem θ_mem_ker_dV (p a q : ℕ) (haq : a + q = p) (ha : a ≤ p - q)
     (b : Tot D p) (hbF : b ∈ FilTot D a p)

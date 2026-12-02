@@ -39,9 +39,6 @@ private theorem _root_.AlgebraicCurve.Place.mem_of_ord_nonneg {f : F} (hf : f �
     zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
 p2m_export "AlgebraicCurve.Place" "mem_of_ord_nonneg"
-theorem mem_iff_ord_nonneg {f : F} (hf : f ≠ 0) :
-    f ∈ v.toValuationSubring ↔ 0 ≤ v.ord f :=
-  ⟨v.ord_nonneg_of_mem, v.mem_of_ord_nonneg hf⟩
 end Place
 end AlgebraicCurve
 
@@ -62,25 +59,6 @@ theorem Divisor.degree_nonneg_of_nonneg [IsCurveOver K F]
     {D : Divisor K F} (hD : ∀ v, 0 ≤ D v) : 0 ≤ Divisor.degree D := by
   rw [Divisor.degree_eq_sum_support]
   exact Finset.sum_nonneg fun v _ => mul_nonneg (hD v) (Int.natCast_nonneg _)
-theorem lSpace_eq_bot_of_degree_neg [IsCurveOver K F]
-    (hD : Divisor.degree D < 0) : LSpace D = ⊥ := by
-  rw [eq_bot_iff]
-  intro f hf
-  rw [Submodule.mem_bot]
-  by_contra hf0
-  obtain ⟨P, hPord, hPdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf0
-  have heff : ∀ v : Place K F, 0 ≤ (P + D) v := by
-    intro v
-    rw [Finsupp.add_apply, hPord]
-    rcases mem_lSpace_iff_ord.mp hf with rfl | h
-    · exact absurd rfl hf0
-    · linarith [h v]
-  have hdegPD : 0 ≤ Divisor.degree (P + D) := Divisor.degree_nonneg_of_nonneg heff
-  rw [map_add, hPdeg, zero_add] at hdegPD
-  exact absurd hdegPD (not_le.mpr hD)
-theorem ell_eq_zero_of_degree_neg [IsCurveOver K F] (hD : Divisor.degree D < 0) :
-    ell D = 0 := by
-  rw [ell, lSpace_eq_bot_of_degree_neg hD, finrank_bot]
 end AlgebraicCurve
 
 set_option autoImplicit false
@@ -279,69 +257,6 @@ theorem ell_le_degree_add_ellZero_port [IsCurveOver K F] {D : Divisor K F}
       have hstep' : (ell D : ℤ) ≤ (ell E : ℤ) + P.deg := by exact_mod_cast hstep
       rw [hdegE] at hIH
       linarith
-
-theorem ell_le_degree_add_one_of_effective [IsCurveOver K F]
-    (hC : ConstantsAreBase K F) {D : Divisor K F} (hD : ∀ v, 0 ≤ D v) :
-    (ell D : ℤ) ≤ Divisor.degree D + 1 := by
-  have h := ell_le_degree_add_ellZero_port hD
-  rw [ell_zero_eq_one_of_constantsAreBase hC] at h
-  exact_mod_cast h
-
-def lSpaceShiftEquiv (D : Divisor K F) {g : F} (hg : g ≠ 0)
-    {Dg : Divisor K F} (hDg : ∀ v, Dg v = v.ord g) :
-    LSpace D ≃ₗ[K] LSpace (D + Dg) where
-  toFun h := ⟨(h : F) * g⁻¹, by
-    rw [mem_lSpace_iff_ord]
-    rcases eq_or_ne (h : F) 0 with hh0 | hh0
-    · left; rw [hh0, zero_mul]
-    · right; intro v
-      rw [Finsupp.add_apply, hDg, v.ord_mul hh0 (inv_ne_zero hg), v.ord_inv]
-      have := (mem_lSpace_iff_ord.mp h.2).resolve_left hh0 v
-      linarith⟩
-  invFun k := ⟨(k : F) * g, by
-    rw [mem_lSpace_iff_ord]
-    rcases eq_or_ne (k : F) 0 with hk0 | hk0
-    · left; rw [hk0, zero_mul]
-    · right; intro v
-      have := (mem_lSpace_iff_ord.mp k.2).resolve_left hk0 v
-      rw [Finsupp.add_apply, hDg] at this
-      rw [v.ord_mul hk0 hg]
-      linarith⟩
-  map_add' h₁ h₂ := by apply Subtype.ext; push_cast; ring
-  map_smul' c h := by
-    apply Subtype.ext
-    simp only [RingHom.id_apply, SetLike.val_smul, Algebra.smul_def]
-    ring
-  left_inv h := by
-    apply Subtype.ext
-    show (h : F) * g⁻¹ * g = (h : F)
-    rw [mul_assoc, inv_mul_cancel₀ hg, mul_one]
-  right_inv k := by
-    apply Subtype.ext
-    show (k : F) * g * g⁻¹ = (k : F)
-    rw [mul_assoc, mul_inv_cancel₀ hg, mul_one]
-
-theorem ell_le_degree_add_one [IsCurveOver K F] (hC : ConstantsAreBase K F)
-    {D : Divisor K F} (hD : 0 ≤ Divisor.degree D) :
-    (ell D : ℤ) ≤ Divisor.degree D + 1 := by
-  rcases eq_or_ne (ell D) 0 with h0 | h0
-  · rw [h0]; push_cast; linarith
-  ·
-    have hbot : LSpace D ≠ ⊥ := fun h => h0 (by rw [ell, h, finrank_bot])
-    obtain ⟨g, hgL, hg0⟩ := (Submodule.ne_bot_iff _).mp hbot
-    obtain ⟨Dg, hDgord, hDgdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) g hg0
-
-    have heff : ∀ v, 0 ≤ (D + Dg) v := by
-      intro v; rw [Finsupp.add_apply, hDgord]
-      have := (mem_lSpace_iff_ord.mp hgL).resolve_left hg0 v
-      linarith
-    have hdeg : Divisor.degree (D + Dg) = Divisor.degree D := by
-      rw [map_add, hDgdeg, add_zero]
-    have hell : ell D = ell (D + Dg) :=
-      LinearEquiv.finrank_eq (lSpaceShiftEquiv D hg0 hDgord)
-    have hfin := ell_le_degree_add_one_of_effective hC heff
-    rw [hdeg] at hfin
-    rw [hell]; exact hfin
 
 end AlgebraicCurve
 

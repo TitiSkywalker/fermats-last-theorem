@@ -67,35 +67,6 @@ end LAGeneric
 
 namespace LAAux
 
-theorem zlinComb_eq_of_one_eq {T : Type} [CommRing T] (W : WeierstrassCurve.Projective T) [W.toAffine.IsElliptic]
-    (G₀ G₁ : RelativeGroupLaw T (projModelStrCR W))
-    (h1 : (G₀.one (𝟙 _)).1 = (G₁.one (𝟙 _)).1) (P Q : Section W) (a b : ℤ) :
-    zlinComb G₀ P Q a b = zlinComb G₁ P Q a b := by
-  have hmul : ∀ x y : Section W, G₀.mul (𝟙 _) x y = G₁.mul (𝟙 _) x y :=
-    fun x y => RelativeGroupLaw.mul_eq_of_one_eq_of_isElliptic W G₀ G₁ h1 (𝟙 _) x y
-  have hone : G₀.one (𝟙 (base (T := T))) = G₁.one (𝟙 _) := Subtype.ext h1
-  have hnsmul : ∀ (n : ℕ) (x : Section W), G₀.nsmul (𝟙 _) n x = G₁.nsmul (𝟙 _) n x := by
-    intro n x
-    induction n with
-    | zero => exact hone
-    | succ n ih => rw [G₀.nsmul_succ, G₁.nsmul_succ, ih, hmul]
-  have hinv : ∀ x : Section W, G₀.inv (𝟙 _) x = G₁.inv (𝟙 _) x := by
-    intro x
-    letI := G₁.pointGroup (𝟙 (base (T := T)))
-    have h : G₀.inv (𝟙 _) x * x = 1 := by
-      show G₁.mul (𝟙 _) (G₀.inv (𝟙 _) x) x = G₁.one (𝟙 _)
-      rw [← hmul, G₀.inv_mul_cancel, hone]
-    exact eq_inv_of_mul_eq_one_left h
-  have hz : ∀ (n : ℤ) (x : Section W), zsmulSection G₀ n x = zsmulSection G₁ n x := by
-    intro n x
-    cases n with
-    | ofNat k => exact hnsmul k x
-    | negSucc k =>
-      show G₀.inv _ (G₀.nsmul _ (k + 1) x) = G₁.inv _ (G₁.nsmul _ (k + 1) x)
-      rw [hnsmul, hinv]
-  show G₀.mul _ (zsmulSection G₀ a P) (zsmulSection G₀ b Q) = G₁.mul _ (zsmulSection G₁ a P) (zsmulSection G₁ b Q)
-  rw [hz, hz, hmul]
-
 theorem exists_isSectionThrough_comb_one_one_field
     (A : Type) [CommRing A] (𝒢 : GroupLaws A) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
     (ℓ : ℕ) [Fact ℓ.Prime] (hℓ3 : 3 ≤ ℓ) (q : ℕ) [Fact q.Prime] (hℓq : ℓ ≠ q)

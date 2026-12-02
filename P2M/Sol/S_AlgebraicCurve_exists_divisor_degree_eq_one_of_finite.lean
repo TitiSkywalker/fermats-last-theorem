@@ -371,9 +371,6 @@ theorem one_sub_mul_geomP (p : ℕ) (hp : 0 < p) (c : ℚ) :
 noncomputable def Qpoly (p : ℕ) (R : ℚ) : Polynomial ℚ :=
   (1 - Polynomial.X ^ p) * (1 - Polynomial.C R * Polynomial.X ^ p)
 
-theorem eval_one_Qpoly (p : ℕ) (R : ℚ) : (Qpoly p R).eval 1 = 0 := by
-  simp [Qpoly]
-
 theorem rat_lemma (w : ℕ → ℚ) (p N₀ : ℕ) (hp : 0 < p) (hN₀ : p ∣ N₀) (α β R : ℚ)
     (hzero : ∀ n, ¬ p ∣ n → w n = 0) (htail : ∀ m, w (N₀ + p * m) = α * R ^ m - β) :
     ∃ P : Polynomial ℚ, ((Qpoly p R : Polynomial ℚ) : ℚ⟦X⟧) * PowerSeries.mk w = (P : ℚ⟦X⟧) ∧
@@ -423,10 +420,6 @@ theorem coeff_Eu (f : ℚ⟦X⟧) (n : ℕ) :
   · rw [Eu, PowerSeries.coeff_succ_X_mul, PowerSeries.coeff_derivative]
     push_cast
     ring
-
-theorem Eu_mul (f g : ℚ⟦X⟧) : Eu (f * g) = Eu f * g + f * Eu g := by
-  simp only [Eu, Derivation.leibniz, smul_eq_mul]
-  ring
 
 theorem Eu_pow (f : ℚ⟦X⟧) (d : ℕ) :
     Eu (f ^ d) = (d : ℚ⟦X⟧) * f ^ (d - 1) * Eu f := by

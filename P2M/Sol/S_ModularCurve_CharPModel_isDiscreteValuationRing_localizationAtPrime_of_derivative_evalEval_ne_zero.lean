@@ -148,12 +148,6 @@ theorem fibre_exists_isDiscreteValuationRing (hP : P.Monic)
   refine exists_isDiscreteValuationRing_localization_adjoinRoot hP 𝔪 hd ?_
   exact Ring.ne_bot_of_isMaximal_of_not_isField inferInstance (Polynomial.not_isField k)
 
-theorem fibre_isIntegrallyClosed (hP : P.Monic)
-    (𝔪 : Ideal (AdjoinRoot P)) [𝔪.IsMaximal] (hd : AdjoinRoot.mk P (derivative P) ∉ 𝔪) :
-    IsIntegrallyClosed (Localization.AtPrime 𝔪) := by
-  obtain ⟨_, _⟩ := fibre_exists_isDiscreteValuationRing hP 𝔪 hd
-  exact UniqueFactorizationMonoid.instIsIntegrallyClosed
-
 theorem sub_CC_evalEval_mem_span (F : k[X][Y]) (a b : k) :
     F - CC (F.evalEval a b) ∈ Ideal.span {C (X - C a), Y - CC b} := by
   have h1 : Y - CC b ∣ F - C (F.eval (C b)) := X_sub_C_dvd_sub_C_eval

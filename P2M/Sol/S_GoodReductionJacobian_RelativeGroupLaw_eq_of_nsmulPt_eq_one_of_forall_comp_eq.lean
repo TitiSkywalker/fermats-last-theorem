@@ -48,13 +48,6 @@ theorem coe_comp_schemeNsmul_of_nsmulPt_eq_one (L : RelativeGroupLaw R f) (n : �
   rw [← nsmulPt_coe, hP]
   exact (comp_one L (𝟙 _) t t (Category.comp_id _)).symm
 
-theorem schemeKerStr_eq (L : RelativeGroupLaw R f) (n : ℕ) :
-    L.schemeKerStr n = pullback.fst (L.schemeNsmul n) (L.one (𝟙 _)).1 ≫ f := by
-  show pullback.snd (L.schemeNsmul n) (L.one (𝟙 _)).1 = _
-  have h1 : pullback.fst (L.schemeNsmul n) (L.one (𝟙 _)).1 ≫ f =
-      pullback.fst (L.schemeNsmul n) (L.one (𝟙 _)).1 ≫ (L.schemeNsmul n ≫ f) := by rw [L.schemeNsmul_over]
-  rw [h1, ← Category.assoc, pullback.condition, Category.assoc, (L.one (𝟙 _)).2, Category.comp_id]
-
 end PointAlgebra
 
 section Geom

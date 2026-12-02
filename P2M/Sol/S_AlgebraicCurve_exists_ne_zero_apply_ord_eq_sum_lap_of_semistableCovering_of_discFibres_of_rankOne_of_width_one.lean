@@ -50,38 +50,12 @@ theorem evalAt_smul (v : Place K E) (hv : v.IsRational) (c : K) {f : E} (hf : f 
     v.evalAt (c • f) = c * v.evalAt f := by
   rw [Algebra.smul_def, Place.evalAt_mul v hv (v.algebraMap_mem' c) hf, Place.evalAt_algebraMap]
 
-theorem evalAt_sub (v : Place K E) (hv : v.IsRational) {f g : E} (hf : f ∈ v.toValuationSubring)
-    (hg : g ∈ v.toValuationSubring) : v.evalAt (f - g) = v.evalAt f - v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [map_sub, v.algebraMap_evalAt hv (sub_mem hf hg), v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_sub]
-  rfl
-
-theorem evalAt_sum_smul (v : Place K E) (hv : v.IsRational) {k : ℕ} (c : Fin k → K) (b : Fin k → E)
-    (hb : ∀ j, b j ∈ v.toValuationSubring) :
-    v.evalAt (∑ j, c j • b j) = ∑ j, c j * v.evalAt (b j) := by
-  classical
-  induction (Finset.univ : Finset (Fin k)) using Finset.induction_on with
-  | empty => simpa using Place.evalAt_algebraMap v (0 : K)
-  | insert j s hj ih =>
-    rw [Finset.sum_insert hj, Finset.sum_insert hj, evalAt_add v hv ?_ ?_, evalAt_smul v hv _ (hb j), ih]
-    · rw [Algebra.smul_def]; exact mul_mem (v.algebraMap_mem' _) (hb j)
-    · exact Subring.sum_mem _ fun i _ => by rw [Algebra.smul_def]; exact mul_mem (v.algebraMap_mem' _) (hb i)
-
 theorem evalAt_zero' (v : Place K E) : v.evalAt (0 : E) = 0 := by
   rw [← map_zero (algebraMap K E), AlgebraicCurve.Place.evalAt_algebraMap]
 
 end Eval
 
 section MapDomain
-
-theorem mapDomain_apply_eq_sum {α β : Type*} [DecidableEq β] (φ : α → β) (D : α →₀ ℤ) (b : β) :
-    Finsupp.mapDomain φ D b = ∑ a ∈ D.support, if φ a = b then D a else 0 := by
-  rw [Finsupp.mapDomain, Finsupp.sum_apply]
-  apply Finset.sum_congr rfl
-  intro a _
-  show (Finsupp.single (φ a) (D a)) b = _
-  rw [Finsupp.single_apply]
 
 end MapDomain
 
@@ -98,30 +72,11 @@ theorem degree_single_eq (v : Place K F) (n : ℤ) :
     Divisor.degree (Finsupp.single v n) = n := by
   rw [Divisor.degree_single, IsCurveOver.deg_eq_one_of_isAlgClosed v]; simp
 
-theorem degree_eq_sum (D : Divisor K F) : Divisor.degree D = D.sum fun _ n => n := by
-  have : Divisor.degree D = D.sum fun Q n => n * (Q.deg : ℤ) := by
-    unfold Divisor.degree
-    rw [Finsupp.liftAddHom_apply]
-    rfl
-  rw [this]
-  apply Finsupp.sum_congr
-  intro Q _
-  rw [IsCurveOver.deg_eq_one_of_isAlgClosed Q]
-  simp
-
 theorem ord_ge_of_mem_lSpace {D : Divisor K F} {f : F} (hf : f ∈ LSpace D) (hf0 : f ≠ 0)
     (v : Place K F) : -D v ≤ v.ord f := by
   rcases (mem_lSpace_iff_ord.mp hf) with h | h
   · exact absurd h hf0
   · exact h v
-
-theorem mem_toValuationSubring_of_mem_lSpace {D : Divisor K F} {f : F} (hf : f ∈ LSpace D)
-    (v : Place K F) (hv : D v ≤ 0) : f ∈ v.toValuationSubring := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact zero_mem _
-  · rw [Place.mem_iff_ord_nonneg v hf0]
-    have := ord_ge_of_mem_lSpace hf hf0 v
-    omega
 
 theorem ell_eq (D : Divisor K F) (hD : 2 * (genusFF K F : ℤ) - 1 ≤ D.degree) :
     (ell D : ℤ) = D.degree + 1 - (genusFF K F : ℤ) := by

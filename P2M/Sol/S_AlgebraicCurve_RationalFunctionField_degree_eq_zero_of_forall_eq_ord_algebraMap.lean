@@ -44,11 +44,6 @@ def finitePlace {p : K[X]} (hp : Irreducible p) : Place K (RatFunc K) :=
 
 variable {K}
 
-theorem ne_finitePlace_of_forall_ne {v : Place K (RatFunc K)}
-    (hv : ∀ w : HeightOneSpectrum K[X], v ≠ Place.ofHeightOneSpectrum w) {p : K[X]} (hp : Irreducible p) :
-    v ≠ finitePlace K hp :=
-  hv _
-
 theorem single_add_single_apply_eq_ord {vinf : Place K (RatFunc K)}
     (hvinf : ∀ w : HeightOneSpectrum K[X], vinf ≠ Place.ofHeightOneSpectrum w)
     {p : K[X]} (hp : Irreducible p) (v : Place K (RatFunc K)) :

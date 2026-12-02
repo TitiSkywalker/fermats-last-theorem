@@ -49,8 +49,6 @@ theorem conj_u (φ : ℝ) : (starRingEnd ℂ) (u φ) = ub φ := by
 
 theorem norm_u (φ : ℝ) : ‖u φ‖ = 1 := norm_exp_ofReal_mul_I φ
 
-theorem u_ne_zero (φ : ℝ) : u φ ≠ 0 := exp_ne_zero _
-
 theorem continuous_u : Continuous u := by unfold u; fun_prop
 
 theorem continuous_ub : Continuous ub := by unfold ub; fun_prop
@@ -312,10 +310,6 @@ theorem continuous_Bsc {a b : ℝ} (hab : a < b) (hC : ContDiffOn ℝ 2 r (Icc a
 theorem continuous_slice_left {f : ℝ → ℝ → ℂ} (hf : Continuous fun p : ℝ × ℝ => f p.1 p.2)
     (φ : ℝ) : Continuous fun s => f φ s :=
   hf.comp (continuous_const.prodMk continuous_id)
-
-theorem continuous_slice_right {f : ℝ → ℝ → ℂ} (hf : Continuous fun p : ℝ × ℝ => f p.1 p.2)
-    (s : ℝ) : Continuous fun φ => f φ s :=
-  hf.comp (continuous_id.prodMk continuous_const)
 
 theorem continuous_param_integral {f : ℝ → ℝ → ℂ} (hf : Continuous fun p : ℝ × ℝ => f p.1 p.2) :
     Continuous fun φ => ∫ s in (0 : ℝ)..1, f φ s :=

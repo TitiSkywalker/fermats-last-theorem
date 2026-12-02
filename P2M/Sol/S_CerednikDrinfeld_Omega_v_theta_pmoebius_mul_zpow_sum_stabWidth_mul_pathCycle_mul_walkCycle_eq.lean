@@ -276,24 +276,6 @@ theorem exists_v_algebraMap_eq_zpow (hϖ : Irreducible ϖ)
   rw [Units.smul_def, Algebra.smul_def, map_mul, map_zpow₀, Valuation.map_mul, map_zpow₀,
     v_algebraMap_units_eq_one hint, one_mul]
 
-theorem v_algebraMap_le_or_one_le (hϖ : Irreducible ϖ)
-    (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
-    (hv : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 1 → IsLocalization.IsInteger R a) (a : K₀) :
-    Valued.v (algebraMap K₀ K a) ≤ Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ∨
-      1 ≤ Valued.v (algebraMap K₀ K a) := by
-  by_cases ha : a = 0
-  · left; rw [ha, map_zero, Valuation.map_zero]; exact zero_le'
-  obtain ⟨k, hk⟩ := exists_v_algebraMap_eq_zpow hϖ hint a ha
-  rw [hk]
-  have h0 := v_algebraMap_pos (K₀ := K₀) (K := K) hϖ
-  have h1 := (v_algebraMap_lt_one hϖ hv).le
-  rcases le_or_gt k 0 with hk0 | hk0
-  · exact Or.inr (one_le_zpow_of_nonpos₀ h0 h1 hk0)
-  · left
-    calc Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ^ k
-        ≤ Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ^ (1 : ℤ) := zpow_le_zpow_right_of_le_one₀ h0 h1 (by omega)
-      _ = _ := zpow_one _
-
 theorem exists_pow_le_v_algebraMap_le (hϖ : Irreducible ϖ)
     (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
     (hv : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 1 → IsLocalization.IsInteger R a) (a : K₀) (ha : a ≠ 0) :
@@ -401,20 +383,6 @@ theorem dartSum_eq_neg (μ Wt : W → W → ℤ) (h : ∀ x y, 𝒯.Adj x y → 
   | nil => simp
   | cons h' p ih => rw [dartSum_cons, dartSum_cons, ih, h _ _ h']; ring
 
-theorem sum_mul_walkCycle_eq_dartSum {G : Type} [Group G] [MulAction G W] [Mumford.GraphAction G 𝒯]
-    [DecidableEq (Mumford.QuotEdge G 𝒯)] [DecidableRel 𝒯.Adj] {E : Type} [Fintype E]
-    (orb : E → Mumford.QuotEdge G 𝒯) (A : E → ℤ) :
-    ∀ {u v : W} (p : 𝒯.Walk u v),
-      ∑ e, A e * Mumford.walkCycle 𝒯 orb p e =
-        dartSum (fun x y => if h : 𝒯.Adj x y then ∑ e, A e * Mumford.dartIndex 𝒯 (orb e) ⟨(x, y), h⟩ else 0) p := by
-  intro u v p
-  induction p with
-  | nil => simp [Mumford.walkCycle_nil]
-  | cons h p ih =>
-    rw [dartSum_cons, dif_pos h, ← ih, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun e _ => ?_
-    rw [Mumford.walkCycle_cons, mul_add]
-
 end WalkSum
 p2m_reactivate "P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq.CerednikDrinfeld P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq.CerednikDrinfeld.Omega P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq.CerednikDrinfeld.Omega.GlobalCurrent"
 
@@ -444,10 +412,6 @@ theorem exists_smul_eq_out (d : 𝒯.Dart) :
   have h := Quotient.out_eq (Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯)
   exact (quotEdge_eq_iff _ _).1 h
 
-theorem exists_smul_eq_out' (q : QuotEdge G 𝒯) (d : 𝒯.Dart) (h : Quotient.mk (orbitRel G 𝒯.Dart) d = q) :
-    ∃ g : G, g • d = q.out := by
-  subst h; exact exists_smul_eq_out d
-
 section Colour
 
 variable (τ : W → ZMod 2) (hτ : ∀ (g : G) (w : W), τ (g • w) = τ w) (hadj : ∀ u v : W, 𝒯.Adj u v → τ u ≠ τ v)
@@ -457,13 +421,6 @@ theorem colour_snd_of_fst_eq_zero (d : 𝒯.Dart) (h : τ d.fst = 0) : τ d.snd 
   rcases zmod2_cases (τ d.snd) with h1 | h1
   · exact absurd (h.trans h1.symm) (hadj _ _ d.adj)
   · exact h1
-
-theorem colour_fst_of_ne_zero (d : 𝒯.Dart) (h : τ d.fst ≠ 0) : τ d.fst = 1 ∧ τ d.snd = 0 := by
-  rcases zmod2_cases (τ d.fst) with h0 | h1
-  · exact absurd h0 h
-  · rcases zmod2_cases (τ d.snd) with h2 | h2
-    · exact ⟨h1, h2⟩
-    · exact absurd (h1.trans h2.symm) (hadj _ _ d.adj)
 
 theorem colour_out_fst (d : 𝒯.Dart) :
     τ (Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯).out.fst = τ d.fst := by
@@ -476,11 +433,6 @@ p2m_reactivate "P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stab
 section Kernel
 
 variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
-
-noncomputable def orientDatum (τ : W → ZMod 2) [DecidableEq (QuotEdge G 𝒯)] {E : Type} [Fintype E]
-    (eE : E ≃ {e : QuotEdge G 𝒯 // τ e.out.fst = 0}) : DegeneracyData E (QuotVert G W) :=
-  ⟨fun e => Quotient.mk (MulAction.orbitRel G W) (eE e).1.out.fst,
-   fun e => Quotient.mk (MulAction.orbitRel G W) (eE e).1.out.snd, fun _ => 1⟩
 
 theorem pathCycle_mem_ribbonKernel (hT : 𝒯.IsTree)
     (τ : W → ZMod 2) (hτ : ∀ (g : G) (w : W), τ (g • w) = τ w) (hadj : ∀ u v : W, 𝒯.Adj u v → τ u ≠ τ v)
@@ -574,10 +526,6 @@ section OneDart
 
 variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
 variable [DecidableEq (QuotEdge G 𝒯)] {E : Type} (orb : E → QuotEdge G 𝒯)
-
-theorem walkCycle_cons_nil {x y : W} (h : 𝒯.Adj x y) (e : E) :
-    walkCycle 𝒯 orb (SimpleGraph.Walk.cons h SimpleGraph.Walk.nil) e = dartIndex 𝒯 (orb e) ⟨(x, y), h⟩ := by
-  rw [walkCycle_cons, walkCycle_nil, Pi.zero_apply, add_zero]
 
 variable (τ : W → ZMod 2) (hτ : ∀ (g : G) (w : W), τ (g • w) = τ w) (hadj : ∀ u v : W, 𝒯.Adj u v → τ u ≠ τ v)
 variable [Fintype E] (eE : E ≃ {e : QuotEdge G 𝒯 // τ e.out.fst = 0})
@@ -1148,11 +1096,6 @@ variable {K₀ : Type} [Field K₀] {K : Type} [Field K] [Algebra K₀ K] [Decid
 theorem pmoebius_mk_one (z : K) : pmoebius K₀ (Matrix.ProjGenLinGroup.mk (1 : GL (Fin 2) K₀)) z = z := by
   rw [map_one, pmoebius_one]
 
-theorem pmoebius_rho_mul {G : Type} [Group G] (ρ : G →* PGL(2, K₀)) (γ δ : G) {z : K}
-    (hz : z ∈ upperHalfPlane K₀ K) :
-    pmoebius K₀ (ρ (γ * δ)) z = pmoebius K₀ (ρ γ) (pmoebius K₀ (ρ δ) z) := by
-  rw [map_mul, pmoebius_mul K₀ hz]
-
 end
 p2m_reactivate "P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq.CerednikDrinfeld P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq.CerednikDrinfeld.Omega P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq.CerednikDrinfeld.Omega.GlobalCurrent P2MW.S_CerednikDrinfeld_Omega_v_theta_pmoebius_mul_zpow_sum_stabWidth_mul_pathCycle_mul_walkCycle_eq.FTWcore"
 
@@ -1160,16 +1103,6 @@ section
 
 variable (R K₀ : Type) [CommRing R] [IsDomain R] [IsDiscreteValuationRing R] [Field K₀] [Algebra R K₀]
   [IsFractionRing R K₀]
-
-theorem mk_smul_vertex (h : GL (Fin 2) K₀) (v : LT.LatticeTree.Vertex R K₀) :
-    Matrix.ProjGenLinGroup.mk h • v = h • v :=
-  BruhatTits.pgl_mk_smul h v
-
-theorem smul_vertex_eq_of_mk_eq {G : Type} [Group G] (ρ : G →* PGL(2, K₀))
-    [MulAction G (LT.LatticeTree.Vertex R K₀)] (hρ : ActsThrough (LT.LatticeTree.Vertex R K₀) ρ)
-    (γ : G) (h : GL (Fin 2) K₀) (hh : Matrix.ProjGenLinGroup.mk h = ρ γ) (v : LT.LatticeTree.Vertex R K₀) :
-    γ • v = h • v := by
-  rw [hρ γ v, ← hh, BruhatTits.pgl_mk_smul]
 
 theorem ne_of_colour_ne (ϖ : R) (hϖ : Irreducible ϖ)
     (K : Type) [Field K] [Algebra K₀ K] [DecidableEq K]

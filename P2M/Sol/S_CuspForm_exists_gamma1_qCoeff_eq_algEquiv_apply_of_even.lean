@@ -76,11 +76,6 @@ def gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) : Idx N → ℍ → ℂ 
 
 def ds (s : ℕ) (v : Fin 2 → ZMod N) : Fin 2 → ZMod N := ![v 0, (s : ZMod N) * v 1]
 
-theorem gen_id_eq : gen N id = fun o : Idx N => o.elim jf fun v => fricke N v.1 := rfl
-
-theorem gen_ds_eq (s : ℕ) :
-    gen N (ds N s) = fun o : Idx N => o.elim jf fun v => fricke N ![v.1 0, (s : ZMod N) * v.1 1] := rfl
-
 section Cyclo
 
 variable [NeZero N]
@@ -165,9 +160,6 @@ theorem isBoundedAtImInfty_disc : IsBoundedAtImInfty (Δ : ℍ → ℂ) := by
   have := ModularFormClass.bdd_at_infty CuspForm.discriminant
   rwa [CuspForm.coe_discriminant] at this
 
-theorem disc_pow_ne_zero (m : ℕ) (τ : ℍ) : (Δ ^ m : ℍ → ℂ) τ ≠ 0 := by
-  rw [Pi.pow_apply]; exact pow_ne_zero _ (discriminant_ne_zero τ)
-
 theorem periodic_ofComplex_natCast {g : ℍ → ℂ} (h : Periodic (g ∘ ofComplex) 1) (n : ℕ) :
     Periodic (g ∘ ofComplex) n := by
   simpa using h.nat_mul n
@@ -179,12 +171,6 @@ theorem periodic_mul {g g' : ℍ → ℂ} {c : ℂ} (h : Periodic (g ∘ ofCompl
   have h2 := h' z
   simp only [comp_apply, Pi.mul_apply] at h1 h2 ⊢
   rw [h1, h2]
-
-theorem periodic_pow {g : ℍ → ℂ} {c : ℂ} (h : Periodic (g ∘ ofComplex) c) (m : ℕ) :
-    Periodic ((g ^ m) ∘ ofComplex) c := by
-  induction m with
-  | zero => intro z; simp
-  | succ m ih => rw [pow_succ]; exact periodic_mul ih h
 
 theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : ℕ → ℂ}
     (hg : AnalyticAt ℂ (cuspFunction h g) 0)
@@ -350,11 +336,6 @@ variable (N : ℕ)
 
 local notation "Δ" => ModularForm.discriminant
 
-def redN (γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) (ZMod N) :=
-  (γ : Matrix (Fin 2) (Fin 2) ℤ).map ((↑) : ℤ → ZMod N)
-
-def vm (γ : SL(2, ℤ)) (v : Fin 2 → ZMod N) : Fin 2 → ZMod N := Matrix.vecMul v (redN N γ)
-
 theorem conj_mem_Gamma (α : SL(2, ℤ)) {g : SL(2, ℤ)} (hg : g ∈ CongruenceSubgroup.Gamma N) :
     α * g * α⁻¹ ∈ CongruenceSubgroup.Gamma N :=
   Subgroup.Normal.conj_mem (Gamma_normal N) g hg α
@@ -443,8 +424,6 @@ theorem ev_prod_ne_zero {ι : Type*} (s : Finset ι) (Q : ι → MvPolynomial (I
       rcases adjoin_isDomain (ev_mem_adjoin _) (ev_mem_adjoin _) h0' with h | h
       · exact hQ a (Finset.mem_insert_self a s) h
       · exact ih (fun i hi => hQ i (Finset.mem_insert_of_mem hi)) h
-
-theorem smul_eq_coe_smul (K : IntermediateField ℚ ℂ) (κ : K) (f : ℍ → ℂ) : κ • f = (κ : ℂ) • f := rfl
 
 theorem exists_rat_combination (K : IntermediateField ℚ ℂ) {n M : ℕ} {Gi : Fin n → ℍ → ℂ}
     {G : ℍ → ℂ} (hGi : ∀ i, RatAt N K M (Gi i)) (hG : RatAt N K M G)

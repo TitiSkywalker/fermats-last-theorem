@@ -16,16 +16,6 @@ namespace TateCurve
 p2m_export "TateCurve" "symSumNum AddParams pointX pointY DiffHyp ExpansionRegion ks17_D2_exports symAdd_sum_regional diffHyp_unconditional"
 p2m_open "TateCurve"
 
-theorem diffHyp_of_region_closed : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K] [DecidableEq K] {q τ : K} (hq0 : q ≠ 0) (hq : ‖q‖ < 1) (hτ : τ ^ 2 = q)
-    (hregS1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') + pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        symSumNum q (pointX q u') (pointX q v'))
-    (hregD1 : ∀ u' v' : K, ExpansionRegion q u' v' →
-      (pointX q (u' * v') - pointX q (u' * v'⁻¹)) * (pointX q u' - pointX q v') ^ 2 =
-        -((2 * pointY q u' + pointX q u') * (2 * pointY q v' + pointX q v'))),
-      DiffHyp q :=
-  TateCurve.ks17_D2_exports.{u_1}.1
-
 theorem exists_sqrt_of_isAlgClosed : ∀ {K : Type u_1} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K] [CharZero K] [DecidableEq K] [IsAlgClosed K] (q : K),
       ∃ τ : K, τ ^ 2 = q :=
   TateCurve.ks17_D2_exports.{u_1}.2.1

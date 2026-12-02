@@ -183,18 +183,11 @@ def desc {A : Type*} [CommGroup A] (f : Γ →* A) (hf : ∀ γ ∈ Ell Γ, f γ
     rintro _ ⟨γ, hγ, rfl⟩
     rw [SetLike.mem_coe, MonoidHom.mem_ker, Abelianization.lift_apply_of, hf γ hγ]))
 
-theorem desc_piM {A : Type*} [CommGroup A] (f : Γ →* A) (hf : ∀ γ ∈ Ell Γ, f γ = 1)
-    (γ : Γ) : desc f hf (piM Γ γ) = f γ := rfl
-
 variable {Γ} in
 
 def descA {A : Type*} [AddCommGroup A] (φ : Additive Γ →+ A)
     (hφ : ∀ γ ∈ Ell Γ, φ (Additive.ofMul γ) = 0) : Q Γ →+ A :=
   MonoidHom.toAdditiveLeft (desc (AddMonoidHom.toMultiplicativeRight φ) hφ)
-
-theorem descA_piA {A : Type*} [AddCommGroup A] (φ : Additive Γ →+ A)
-    (hφ : ∀ γ ∈ Ell Γ, φ (Additive.ofMul γ) = 0) (γ : Γ) :
-    descA φ hφ (piA Γ (Additive.ofMul γ)) = φ (Additive.ofMul γ) := rfl
 
 theorem fg_SL2Z : Group.FG SL(2, ℤ) :=
   Group.fg_iff.mpr ⟨{ModularGroup.S, ModularGroup.T},
@@ -205,13 +198,6 @@ scoped instance fgQ [Γ.FiniteIndex] : AddGroup.FG (Q Γ) := by
   haveI : Group.FG Γ := inferInstance
   haveI : Group.FG (Qm Γ) := Group.fg_of_surjective (piM_surjective Γ)
   infer_instance
-
-theorem apply_eq_zero_of_nsmul_eq_zero {A : Type*} [AddGroup A] (ψ : A →+ ℝ) {x : A} {m : ℕ}
-    (hm : m ≠ 0) (hx : m • x = 0) : ψ x = 0 := by
-  have h : (m : ℝ) * ψ x = 0 := by rw [← nsmul_eq_mul, ← map_nsmul, hx, map_zero]
-  rcases mul_eq_zero.mp h with h | h
-  · exact absurd h (Nat.cast_ne_zero.mpr hm)
-  · exact h
 
 section Decomp
 
@@ -235,18 +221,6 @@ theorem hom_ext_of_basis {A : Type*} [AddCommGroup A] (ψ₁ ψ₂ : Q Γ →+ A
   rw [hsplit, map_add, map_add, map_add, ht t]
   congr 1
   exact DFunLike.congr_fun hfree v
-
-theorem realChar_eq_zero (hp : ∀ i, (p i).Prime) (ψ : Q Γ →+ ℝ)
-    (hψ : ∀ j, ψ (eqv.symm (Finsupp.single j 1, 0)) = 0) : ψ = 0 := by
-  classical
-  haveI : ∀ i, NeZero (p i ^ e i) := fun i => ⟨pow_ne_zero _ (hp i).ne_zero⟩
-  haveI : Finite (DirectSum ι fun i => ZMod (p i ^ e i)) :=
-    Finite.of_equiv _ DFinsupp.equivFunOnFintype.symm
-  refine hom_ext_of_basis eqv ψ 0 (by simpa using hψ) fun t => ?_
-  obtain ⟨m, hm, hmt⟩ := (isOfFinAddOrder_of_finite t).exists_nsmul_eq_zero
-  rw [AddMonoidHom.zero_apply]
-  refine apply_eq_zero_of_nsmul_eq_zero _ hm.ne' ?_
-  rw [← map_nsmul, Prod.smul_mk, smul_zero, hmt, Prod.mk_zero_zero, map_zero]
 
 end Decomp
 

@@ -204,8 +204,6 @@ def heckeSMulAux (T : HA N) : LatticeMod3 N →ₗ[ℤ] LatticeMod3 N :=
 
 scoped instance : SMul (HA N) (LatticeMod3 N) := ⟨fun T m => heckeSMulAux T m⟩
 
-theorem heckeSMul_def (T : HA N) (m : LatticeMod3 N) : T • m = heckeSMulAux T m := rfl
-
 theorem heckeSMul_mk (T : HA N) (f : Lat N) : T • latticeMk f = latticeMk (latticeAction T f) := rfl
 
 scoped instance : Module (HA N) (LatticeMod3 N) where

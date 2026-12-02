@@ -57,8 +57,6 @@ def eqFun : Submodule k (Z → N) where
     rw [hF h z, map_smul]
 
 variable {Z N}
-lemma mem_eqFun (F : Z → N) : F ∈ eqFun Z N ↔ ∀ (h : H) (z : Z), F (h • z) = N.ρ h (F z) := Iff.rfl
-
 end EqFun
 
 section A

@@ -186,14 +186,6 @@ theorem subst_ea_injective : Function.Injective (MvPowerSeries.subst (R := k) (e
   have := congrArg (MvPolynomial.coeff d) h0
   rwa [MvPowerSeries.coeff_truncFinset_of_mem _ (mem_wtSet.mpr rfl), MvPolynomial.coeff_zero] at this
 
-theorem rename_subst_ea (σ : Equiv.Perm (Fin r)) (f : MvPowerSeries (Fin r) k) :
-    MvPowerSeries.rename σ (MvPowerSeries.subst (ea k r) f) = MvPowerSeries.subst (ea k r) f := by
-  rw [MvPowerSeries.rename_eq_subst,
-    MvPowerSeries.subst_comp_subst_apply (hasSubst_ea k r) (MvPowerSeries.HasSubst.X_comp _)]
-  congr 1
-  funext i
-  rw [← MvPowerSeries.rename_eq_subst, ea, MvPowerSeries.rename_coe, es, MvPolynomial.rename_esymm]
-
 theorem coeff_mapDomain_of_fixed {g : MvPowerSeries (Fin r) k}
     (hg : ∀ σ : Equiv.Perm (Fin r), MvPowerSeries.rename σ g = g) (τ : Equiv.Perm (Fin r))
     (x : Fin r →₀ ℕ) : MvPowerSeries.coeff (Finsupp.mapDomain τ x) g = MvPowerSeries.coeff x g := by
@@ -253,56 +245,6 @@ section Equiv
 open PowerSeriesFTSym
 
 variable (k : Type u) [CommRing k] (r : ℕ)
-
-def substEsymmAlgHom :
-    letI := permMulSemiringActionMvPowerSeries k r
-    letI := permSMulCommClassMvPowerSeries k r
-    MvPowerSeries (Fin r) k →ₐ[k]
-      FixedPoints.subalgebra k (MvPowerSeries (Fin r) k) (Equiv.Perm (Fin r)) :=
-  letI := permMulSemiringActionMvPowerSeries k r
-  letI := permSMulCommClassMvPowerSeries k r
-  (MvPowerSeries.substAlgHom (hasSubst_ea k r)).codRestrict
-    (FixedPoints.subalgebra k (MvPowerSeries (Fin r) k) (Equiv.Perm (Fin r))) fun f σ => by
-      change MvPowerSeries.renameEquiv k σ (MvPowerSeries.substAlgHom (hasSubst_ea k r) f) = _
-      rw [MvPowerSeries.coe_substAlgHom]
-      exact rename_subst_ea σ f
-
-theorem substEsymmAlgHom_apply_coe (f : MvPowerSeries (Fin r) k) :
-    ((substEsymmAlgHom k r f : _) : MvPowerSeries (Fin r) k) = MvPowerSeries.subst (ea k r) f := by
-  change MvPowerSeries.substAlgHom (hasSubst_ea k r) f = _
-  rw [MvPowerSeries.coe_substAlgHom]
-
-theorem substEsymmAlgHom_bijective : Function.Bijective (substEsymmAlgHom k r) := by
-  letI := permMulSemiringActionMvPowerSeries k r
-  letI := permSMulCommClassMvPowerSeries k r
-  constructor
-  · intro f g h
-    apply subst_ea_injective
-    rw [← substEsymmAlgHom_apply_coe, ← substEsymmAlgHom_apply_coe, h]
-  · rintro ⟨g, hg⟩
-    obtain ⟨f, hf⟩ := exists_subst_ea_eq (g := g) fun σ => hg σ
-    exact ⟨f, Subtype.ext (by rw [substEsymmAlgHom_apply_coe, hf])⟩
-
-def mvPowerSeriesEsymmAlgEquiv :
-    letI := permMulSemiringActionMvPowerSeries k r
-    letI := permSMulCommClassMvPowerSeries k r
-    (FixedPoints.subalgebra k (MvPowerSeries (Fin r) k) (Equiv.Perm (Fin r)))
-      ≃ₐ[k] MvPowerSeries (Fin r) k :=
-  letI := permMulSemiringActionMvPowerSeries k r
-  letI := permSMulCommClassMvPowerSeries k r
-  (AlgEquiv.ofBijective (substEsymmAlgHom k r) (substEsymmAlgHom_bijective k r)).symm
-
-theorem mvPowerSeriesEsymmAlgEquiv_symm_apply_coe (f : MvPowerSeries (Fin r) k) :
-    (((mvPowerSeriesEsymmAlgEquiv k r).symm f : _) : MvPowerSeries (Fin r) k)
-      = MvPowerSeries.subst (ea k r) f := by
-  rw [mvPowerSeriesEsymmAlgEquiv, AlgEquiv.symm_symm]
-  exact substEsymmAlgHom_apply_coe k r f
-
-theorem mvPowerSeriesEsymmAlgEquiv_symm_X (i : Fin r) :
-    (((mvPowerSeriesEsymmAlgEquiv k r).symm (MvPowerSeries.X i) : _) : MvPowerSeries (Fin r) k)
-      = (MvPolynomial.esymm (Fin r) k (i + 1) : MvPowerSeries (Fin r) k) := by
-  rw [mvPowerSeriesEsymmAlgEquiv_symm_apply_coe, MvPowerSeries.subst_X (hasSubst_ea k r)]
-  rfl
 
 end Equiv
 

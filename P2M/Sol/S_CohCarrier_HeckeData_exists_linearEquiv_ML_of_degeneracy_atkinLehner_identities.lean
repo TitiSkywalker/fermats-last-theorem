@@ -65,13 +65,6 @@ theorem isUnit_iff_Θ_ne_zero (z : Loc D) : IsUnit z ↔ Θ D z ≠ 0 := by
     show D.thetaTilde f = D.thetaTilde s * 0
     rw [hf, mul_zero]
 
-theorem isUnit_algebraMap_of_ne (f : D.FreeAlg) (hf : D.thetaTilde f ≠ 0) :
-    IsUnit (algebraMap D.FreeAlg (Loc D) f) :=
-  (isUnit_iff_Θ_ne_zero D _).mpr (by rwa [Θ_algebraMap])
-
-theorem mem_maximalIdeal_iff_Θ_eq_zero (z : Loc D) : z ∈ maximalIdeal (Loc D) ↔ Θ D z = 0 := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_Θ_ne_zero, not_not]
-
 end Residue
 
 section LocMod
@@ -87,14 +80,6 @@ theorem mk_eq_zero_iff (m : M) (s : S) :
     exact ⟨u * s, by rw [Submonoid.coe_mul, mul_smul]; exact hu⟩
   · rintro ⟨u, hu⟩
     exact ⟨u, by rw [smul_comm, hu, smul_zero]⟩
-
-theorem isUnit_smul_loc (s : S) :
-    IsUnit (algebraMap R (Module.End R (LocalizedModule S M)) s) :=
-  IsLocalizedModule.map_units (LocalizedModule.mkLinearMap S M) s
-
-theorem smul_loc_injective (s : S) {x y : LocalizedModule S M} (h : (s : R) • x = (s : R) • y) :
-    x = y :=
-  (Module.End.isUnit_iff _).mp (isUnit_smul_loc (M := M) s) |>.1 h
 
 end LocMod
 
@@ -146,27 +131,6 @@ theorem Θ_inverse {z : Loc D} (hz : IsUnit z) : Θ D (Ring.inverse z) = (Θ D z
   have hz0 : Θ D z ≠ 0 := (isUnit_iff_Θ_ne_zero D z).mp hz
   field_simp
   rw [mul_comm]; exact h1
-
-theorem algebraMap_smul_ML (f : D.FreeAlg) (x : D.ML) :
-    algebraMap D.FreeAlg (Loc D) f • x = f • x :=
-  IsScalarTower.algebraMap_smul (Loc D) f x
-
-theorem X_smul_mk (g : D.Gen) (v : V) (s : D.mTheta.primeCompl) :
-    (MvPolynomial.X g : D.FreeAlg) • LocalizedModule.mk v s = LocalizedModule.mk (D.op g v) s := by
-  rw [LocalizedModule.smul'_mk]
-  congr 1
-  show D.opAlgHom (MvPolynomial.X g) v = D.op g v
-  rw [HeckeData.opAlgHom_X]
-
-theorem X_smul_raw (g : D.Gen) (v : V) : (MvPolynomial.X g : D.FreeAlg) • v = D.op g v := by
-  show D.opAlgHom (MvPolynomial.X g) v = D.op g v
-  rw [HeckeData.opAlgHom_X]
-
-theorem smul_injective_of_isUnit {z : Loc D} (hz : IsUnit z) {x y : D.ML} (h : z • x = z • y) :
-    x = y := by
-  have := congrArg (fun w => Ring.inverse z • w) h
-  simp only [← mul_smul, Ring.inverse_mul_cancel _ hz, one_smul] at this
-  exact this
 
 theorem isUnit_algebraMap_X {g : D.Gen} (hg : D.θbar g ≠ 0) :
     IsUnit (algebraMap D.FreeAlg (Loc D) (MvPolynomial.X g)) :=
@@ -239,9 +203,6 @@ include hdV in
 theorem inv_mul_Dv : Dvi * Dv = 1 := Ring.inverse_mul_cancel _ hdV
 include hdW in
 theorem Dw_mul_inv : Dw * Dwi = 1 := Ring.mul_inverse_cancel _ hdW
-include hdW in
-theorem inv_mul_Dw : Dwi * Dw = 1 := Ring.inverse_mul_cancel _ hdW
-
 theorem comm_of_comm_inv {R : Type} [Ring R] {f D Di : R} (h : f * D = D * f) (h1 : D * Di = 1)
     (h2 : Di * D = 1) : f * Di = Di * f := by
   calc f * Di = (Di * D) * f * Di := by rw [h2, one_mul]

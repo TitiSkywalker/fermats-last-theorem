@@ -398,19 +398,6 @@ def ModularCurve.placesOverEquivAlgHom (N : ℕ) [NeZero N] (j₀ : AlgebraicClo
 p2m_open_scoped "ModularCurve" in
 open B2Places in
 
-theorem ModularCurve.nonempty_equiv_place_pos_ord_algHom_normalization (N : ℕ) [NeZero N]
-    (j₀ : AlgebraicClosure ℚ)
-    (hdeg : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), w.deg = 1) :
-    Nonempty ({v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
-        0 < v.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)} ≃
-      {ψ : normalization (AlgebraicClosure ℚ) (jBar N : modularFunctionFieldBar N)
-          →ₐ[AlgebraicClosure ℚ] AlgebraicClosure ℚ //
-        ψ (gen (jBar N : modularFunctionFieldBar N)) = j₀}) :=
-  ⟨ModularCurve.placesOverEquivAlgHom N j₀ hdeg⟩
-
-p2m_open_scoped "ModularCurve" in
-open B2Places in
-
 private theorem ModularCurve.nonempty_equiv_place_pos_ord_algHom_integralClosure (N : ℕ) [NeZero N]
     (j₀ : AlgebraicClosure ℚ)
     (hdeg : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), w.deg = 1) :
@@ -433,26 +420,4 @@ private theorem ModularCurve.nonempty_equiv_place_pos_ord_algHom_integralClosure
 
 end
 p2m_reactivate "P2MW.S_ModularCurve_nonempty_equiv_place_pos_ord_algHom_integralClosure.B2Places"
-
-open AlgebraicCurve _root_.ModularCurve _root_.P2MW.S_ModularCurve_nonempty_equiv_place_pos_ord_algHom_integralClosure.ModularCurve in
-
-theorem solution (N : ℕ) [NeZero N]
-    (j₀ : AlgebraicClosure ℚ)
-    (hdeg : ∀ w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), w.deg = 1) :
-    Nonempty ({v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) //
-        0 < v.ord (jBar N - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N) j₀)} ≃
-      {ψ : ↥(integralClosure
-            ↥(Algebra.adjoin (AlgebraicClosure ℚ)
-              ({(jBar N : modularFunctionFieldBar N)} : Set (modularFunctionFieldBar N)))
-            (modularFunctionFieldBar N)) →ₐ[AlgebraicClosure ℚ] AlgebraicClosure ℚ //
-        ψ (algebraMap
-            ↥(Algebra.adjoin (AlgebraicClosure ℚ)
-              ({(jBar N : modularFunctionFieldBar N)} : Set (modularFunctionFieldBar N)))
-            ↥(integralClosure
-              ↥(Algebra.adjoin (AlgebraicClosure ℚ)
-                ({(jBar N : modularFunctionFieldBar N)} : Set (modularFunctionFieldBar N)))
-              (modularFunctionFieldBar N))
-            ⟨jBar N, Algebra.self_mem_adjoin_singleton (AlgebraicClosure ℚ)
-              (jBar N : modularFunctionFieldBar N)⟩) = j₀}) :=
-  ModularCurve.nonempty_equiv_place_pos_ord_algHom_integralClosure N j₀ hdeg
 

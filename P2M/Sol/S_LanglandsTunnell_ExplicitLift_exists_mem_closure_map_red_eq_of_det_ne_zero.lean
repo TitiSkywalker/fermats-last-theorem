@@ -121,15 +121,7 @@ def evalWord : List (Fin 2) → Mat
 
 theorem K48_eq_map_evalWord : K48 = W48.map evalWord := by decide
 
-theorem length_K48 : K48.length = 48 := by decide
-
-theorem nodup_K48 : K48.Nodup := by decide
-
 theorem one_mem_K48 : (1 : Mat) ∈ K48 := by decide
-
-theorem Slift_mem_K48 : Slift ∈ K48 := by decide
-
-theorem Tlift_mem_K48 : Tlift ∈ K48 := by decide
 
 theorem Slift_mul_mem_K48 : ∀ k ∈ K48, Slift * k ∈ K48 := by decide
 
@@ -168,13 +160,8 @@ theorem red_eq_redc (z : ℤ√(-2)) : red z = redc z := by
 theorem map_red_eq_map_redc (m : Mat) : m.map red = m.map redc := by
   ext i j; simp [Matrix.map_apply, red_eq_redc]
 
-theorem eq_one_of_mem_K48_of_map_redc_eq_one :
-    ∀ k ∈ K48, k.map redc = 1 → k = 1 := by decide
-
 theorem mem_map_redc_K48_of_det_ne_zero :
     ∀ m : Matrix (Fin 2) (Fin 2) (ZMod 3), m.det ≠ 0 → m ∈ K48.map (·.map redc) := by decide
-
-theorem K48_map_redc_injective : ∀ M ∈ K48, ∀ N ∈ K48, M.map redc = N.map redc → M = N := by decide
 
 end LanglandsTunnell.P0
 

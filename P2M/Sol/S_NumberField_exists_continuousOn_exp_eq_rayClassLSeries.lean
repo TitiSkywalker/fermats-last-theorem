@@ -343,9 +343,6 @@ open FrobeniusDensity (IsFactoredBy)
 
 def Fac (T : Finset (HeightOneSpectrum (𝓞 K))) : Set (Ideal (𝓞 K)) := {I | IsFactoredBy T I}
 
-theorem mem_Fac {T : Finset (HeightOneSpectrum (𝓞 K))} {I : Ideal (𝓞 K)} :
-    I ∈ Fac T ↔ I ≠ ⊥ ∧ ∀ v : HeightOneSpectrum (𝓞 K), v.asIdeal ∣ I → v ∈ T := Iff.rfl
-
 theorem top_mem_Fac (T : Finset (HeightOneSpectrum (𝓞 K))) : (⊤ : Ideal (𝓞 K)) ∈ Fac T := by
   refine ⟨by simp, fun v hv => ?_⟩
   exact absurd (Ideal.isUnit_iff.mp (isUnit_of_dvd_one (by rwa [Ideal.one_eq_top]))) v.isPrime.ne_top

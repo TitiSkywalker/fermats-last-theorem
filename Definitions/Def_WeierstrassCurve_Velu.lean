@@ -26,9 +26,6 @@ lemma veluU_eq_Ψ₂Sq_eval {x y : R} (h : W.toAffine.Equation x y) :
   simp only [veluU, veluGy, Ψ₂Sq, b₂, b₄, b₆, eval_add, eval_mul, eval_pow, eval_C, eval_X]
   linear_combination 4 * h
 
-lemma veluGy_negY (x y : R) : W.veluGy x (W.toAffine.negY x y) = -W.veluGy x y := by
-  simp only [veluGy, Affine.negY]; ring
-
 lemma veluT_negY (x y : R) : W.veluT x (W.toAffine.negY x y) = W.veluT x y := by
   simp only [veluT_eq]
 
@@ -92,7 +89,5 @@ lemma veluQuotient_b₈ :
 
 structure IsVeluSet : Prop where
   equation : ∀ P ∈ S, W.toAffine.Equation P.1 P.2
-
-lemma isVeluSet_empty : W.IsVeluSet ∅ := ⟨by simp⟩
 
 end WeierstrassCurve

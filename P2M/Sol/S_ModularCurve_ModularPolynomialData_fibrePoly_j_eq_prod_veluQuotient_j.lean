@@ -61,9 +61,6 @@ def mapFun : W.toAffine.Point → (W.map φ).toAffine.Point
   | .some x y h => .some (φ x) (φ y) (nonsingular_map φ W h)
 
 omit [DecidableEq R] [DecidableEq S] in
-theorem mapFun_zero : mapFun φ W 0 = 0 := rfl
-
-omit [DecidableEq R] [DecidableEq S] in
 theorem mapFun_some {x y : R} (h : W.toAffine.Nonsingular x y) :
     mapFun φ W (.some x y h) = .some (φ x) (φ y) (nonsingular_map φ W h) := rfl
 
@@ -99,9 +96,6 @@ def mapPoint : W.toAffine.Point →+ (W.map φ).toAffine.Point where
   toFun := mapFun φ W
   map_zero' := rfl
   map_add' := mapFun_add φ W
-
-theorem mapPoint_some {x y : R} (h : W.toAffine.Nonsingular x y) :
-    mapPoint φ W (.some x y h) = .some (φ x) (φ y) (nonsingular_map φ W h) := rfl
 
 theorem mapPoint_injective : Function.Injective (mapPoint φ W) := by
   intro P Q hPQ
@@ -176,18 +170,6 @@ theorem veluQuotient_map (T : Finset (R × R)) (hφ : Set.InjOn (Prod.map φ φ)
     rfl
 
 end Velu
-
-theorem isRoot_map_iff {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
-    (hφ : Function.Injective φ) (Φ : Polynomial (Polynomial ℤ)) (a b : R) :
-    (Φ.map (Polynomial.eval₂RingHom (Int.castRingHom S) (φ a))).IsRoot (φ b) ↔
-      (Φ.map (Polynomial.eval₂RingHom (Int.castRingHom R) a)).IsRoot b := by
-  have hcomp : Polynomial.eval₂RingHom (Int.castRingHom S) (φ a) =
-      φ.comp (Polynomial.eval₂RingHom (Int.castRingHom R) a) := by
-    refine Polynomial.ringHom_ext (fun z => ?_) ?_
-    · simp
-    · simp
-  rw [hcomp, ← Polynomial.map_map, Polynomial.IsRoot.def, Polynomial.IsRoot.def, Polynomial.eval_map,
-    Polynomial.eval₂_hom, map_eq_zero_iff φ hφ]
 
 theorem j_congr {F : Type*} [Field F] {A B : WeierstrassCurve F} (h : A = B)
     (hA : A.IsElliptic) (hB : B.IsElliptic) : @WeierstrassCurve.j F _ A hA = @WeierstrassCurve.j F _ B hB := by

@@ -109,8 +109,6 @@ theorem linFam_evalAt (κ w : ι → K) (d : ι → Polynomial K) (γ : ι) (z :
     (linFam κ w d γ).evalAt z = κ γ * (z - w γ) / (d γ).eval z := by
   simp [linFam, RatPair.evalAt]
 
-theorem linFam_den (κ w : ι → K) (d : ι → Polynomial K) (γ : ι) : (linFam κ w d γ).den = d γ := rfl
-
 end Family
 
 section Omega

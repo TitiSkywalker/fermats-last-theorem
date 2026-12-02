@@ -151,24 +151,6 @@ lemma stalkMapOfEq_mem_maximalIdeal (g : X ⟶ Y) (x : X) (y : Y) (h : g x = y)
     Scheme.Hom.mem_preimage, h]
   rwa [germ_mem_maximalIdeal_iff] at ha
 
-lemma stalkMapOfEq_mem_maximalIdeal_iff (g : X ⟶ Y) (x : X) (y : Y) (h : g x = y)
-    (U : Y.Opens) (hy : y ∈ U) (s : Γ(Y, U)) :
-    stalkMapOfEq g x y h (Y.presheaf.germ U y hy s) ∈ IsLocalRing.maximalIdeal (X.presheaf.stalk x) ↔
-      Y.presheaf.germ U y hy s ∈ IsLocalRing.maximalIdeal (Y.presheaf.stalk y) := by
-  refine ⟨fun H ↦ ?_, stalkMapOfEq_mem_maximalIdeal g x y h _⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at H ⊢
-  exact fun hu ↦ H (hu.map _)
-
-lemma germ_app_congr {g g' : X ⟶ Y} (hg : g = g') (U : Y.Opens) (x : X) (h₁ : g x ∈ U)
-    (h₂ : g' x ∈ U) (s : Γ(Y, U)) :
-    X.presheaf.germ (g ⁻¹ᵁ U) x h₁ (g.app U s) = X.presheaf.germ (g' ⁻¹ᵁ U) x h₂ (g'.app U s) := by
-  subst hg; rfl
-
-lemma germ_id_app (U : X.Opens) (x : X) (h₁ : (𝟙 X : X ⟶ X) x ∈ U) (h₂ : x ∈ U) (s : Γ(X, U)) :
-    X.presheaf.germ ((𝟙 X : X ⟶ X) ⁻¹ᵁ U) x h₁ ((𝟙 X : X ⟶ X).app U s) =
-      X.presheaf.germ U x h₂ s := by
-  rfl
-
 lemma stalkMapOfEq_stalkMapOfEq_germ (g : X ⟶ Y) (g' : Y ⟶ Z) (x : X) (y : Y) (z : Z)
     (h : g x = y) (h' : g' y = z) (U : Z.Opens) (hz : z ∈ U) (s : Γ(Z, U)) :
     stalkMapOfEq g x y h (stalkMapOfEq g' y z h' (Z.presheaf.germ U z hz s)) =

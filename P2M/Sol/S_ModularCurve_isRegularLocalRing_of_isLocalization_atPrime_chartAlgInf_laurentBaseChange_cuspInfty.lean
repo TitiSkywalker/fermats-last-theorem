@@ -200,9 +200,6 @@ def phi0 : F →+* ↥KL where
 
 @[scoped simp] theorem coe_phi0 (f : F) : ((phi0 M L f : ↥KL) : Λ) = coeffEmb L (f : LaurentSeries ℚ) := rfl
 
-theorem coeff_coe_phi0 (f : F) (k : ℤ) :
-    ((phi0 M L f : ↥KL) : Λ).coeff k = algebraMap ℚ L ((f : LaurentSeries ℚ).coeff k) := rfl
-
 variable [Algebra A ↥KL] [IsScalarTower A L ↥KL]
 
 theorem coe_algebraMap_KL (a : A) : ((algebraMap A ↥KL a : ↥KL) : Λ) = HahnSeries.single 0 (algebraMap A L a) := by
@@ -263,16 +260,6 @@ theorem phi_jInv (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hj : ((j : ↥K
   rw [coe_phi, IgusaScheme.coe_jInvChartInf, map_inv₀, phi0_jFull M L j hj]
   rfl
 
-theorem phi_injective (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hj : ((j : ↥KL) : Λ) = coeffEmb L jq) : Function.Injective (phi M p L A j hAp hj) := by
-  intro x y hxy
-  have h := congrArg (fun z : B => ((z : ↥KL) : Λ)) hxy
-  simp only [coe_coe_phi] at h
-  apply Subtype.ext
-  apply Subtype.ext
-  ext k
-  have hk := congrArg (fun z : Λ => z.coeff k) h
-  simpa [coeffEmb_coeff] using hk
-
 def Bp : Subalgebra A ↥KL := Algebra.adjoin A (Set.range fun b : B0 => phi0 M L (b : F))
 
 theorem phi0_mem_Bp (b : B0) : phi0 M L (b : F) ∈ Bp M p L A := Algebra.subset_adjoin ⟨b, rfl⟩
@@ -290,8 +277,6 @@ def phip : B0 →+* ↥(Bp M p L A) :=
 def incl (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hj : ((j : ↥KL) : Λ) = coeffEmb L jq) : ↥(Bp M p L A) →ₐ[A] B := Subalgebra.inclusion (Bp_le M p L A j hAp hj)
 
 @[scoped simp] theorem coe_incl (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hj : ((j : ↥KL) : Λ) = coeffEmb L jq) (x : ↥(Bp M p L A)) : ((incl M p L A j hAp hj x : B) : ↥KL) = (x : ↥KL) := rfl
-
-theorem incl_injective (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hj : ((j : ↥KL) : Λ) = coeffEmb L jq) : Function.Injective (incl M p L A j hAp hj) := Subalgebra.inclusion_injective _
 
 theorem incl_phip (hAp : (p : A) ∈ IsLocalRing.maximalIdeal A) (hj : ((j : ↥KL) : Λ) = coeffEmb L jq) (b : B0) : incl M p L A j hAp hj (phip M p L A b) = phi M p L A j hAp hj b := rfl
 

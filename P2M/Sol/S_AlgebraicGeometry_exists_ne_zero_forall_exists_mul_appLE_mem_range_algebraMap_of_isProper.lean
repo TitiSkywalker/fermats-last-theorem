@@ -493,11 +493,6 @@ def valuationSubringOf (V L : Type u) [CommRing V] [IsDomain V] [ValuationRing V
       · exact Or.inl h
       · exact Or.inr h }
 
-theorem mem_valuationSubringOf_iff {V L : Type u} [CommRing V] [IsDomain V] [ValuationRing V] [Field L]
-    [Algebra V L] [IsFractionRing V L] (x : L) :
-    x ∈ valuationSubringOf V L ↔ x ∈ Set.range (algebraMap V L) :=
-  Iff.rfl
-
 end Main
 
 end AlgebraicGeometry.ProperBounded

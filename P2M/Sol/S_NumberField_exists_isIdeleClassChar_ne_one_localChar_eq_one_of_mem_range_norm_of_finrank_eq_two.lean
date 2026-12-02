@@ -406,10 +406,6 @@ theorem exists_injective_monoidHom_units_complex (G : Type*) [Group G] [Finite G
 
 variable (F E : Type) [Field F] [NumberField F] [Field E] [NumberField E] [Algebra F E]
 
-omit [NumberField F] in
-theorem admissibleExpOfDegree_ne_zero (n : ℕ) (v : HeightOneSpectrum (𝓞 F)) : admissibleExpOfDegree F n v ≠ 0 := by
-  unfold admissibleExpOfDegree; omega
-
 theorem exists_isAdmissibleModulusOfDegree [IsGalois F E] (n : ℕ) :
     ∃ 𝔣 : Ideal (𝓞 F), IsAdmissibleModulusOfDegree F E n 𝔣 := by
   classical

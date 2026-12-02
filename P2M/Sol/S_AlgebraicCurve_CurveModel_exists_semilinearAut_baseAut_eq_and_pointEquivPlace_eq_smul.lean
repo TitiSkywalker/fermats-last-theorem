@@ -90,9 +90,6 @@ def equivOfIso (e : X ≅ Y) : Y.functionField ≃+* X.functionField :=
 theorem equivOfIso_apply (e : X ≅ Y) (a : Y.functionField) :
     equivOfIso e a = pull e.hom (specializes_of_iso e) a := rfl
 
-theorem equivOfIso_symm_apply (e : X ≅ Y) (a : X.functionField) :
-    (equivOfIso e).symm a = pull e.inv (specializes_of_iso_inv e) a := rfl
-
 theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
     (algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range.map
         (equivOfIso e).toRingHom =
@@ -116,30 +113,6 @@ theorem image_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
   have h := congrArg (fun S : Subring X.functionField => (S : Set X.functionField))
     (map_equivOfIso_range_stalk e x)
   simpa [Subring.coe_map] using h
-
-theorem image_equivOfIso_symm_range_stalk (e : X ≅ Y) (x : X) :
-    (equivOfIso e).symm '' ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) =
-      ((algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range : Set _) := by
-  rw [← image_equivOfIso_range_stalk e x, ← Set.image_comp]
-  simp
-
-theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
-    (h : f.base (genericPoint X) ⤳ genericPoint Y)
-    (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K)) (hf : f ≫ cY = cX)
-    (a : K) :
-    pull f h (baseToFunctionField cY a) = baseToFunctionField cX a := by
-  subst hf
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
-  change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
-    X.presheaf.germ ⊤ (genericPoint X) trivial _
-  rw [pull_germ]
-  rfl
-
-theorem equivOfIso_baseToFunctionField {K : Type u} [Field K] (e : X ≅ Y)
-    (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K))
-    (hf : e.hom ≫ cY = cX) (a : K) :
-    equivOfIso e (baseToFunctionField cY a) = baseToFunctionField cX a :=
-  pull_baseToFunctionField e.hom _ cX cY hf a
 
 end FunctionFieldPull
 

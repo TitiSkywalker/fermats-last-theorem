@@ -44,12 +44,6 @@ theorem Cong.symm {n : ℕ} {x y : ℍ[ℚ, a, b]} (h : Cong Λ n x y) : Cong Λ
   refine ⟨-z, ?_⟩
   rw [Submodule.coe_neg, smul_neg, ← hz, neg_sub]
 
-theorem Cong.trans {n : ℕ} {x y w : ℍ[ℚ, a, b]} (h : Cong Λ n x y) (h' : Cong Λ n y w) : Cong Λ n x w := by
-  obtain ⟨z, hz⟩ := h
-  obtain ⟨z', hz'⟩ := h'
-  refine ⟨z + z', ?_⟩
-  rw [Submodule.coe_add, smul_add, ← hz, ← hz', sub_add_sub_cancel]
-
 theorem Cong.mul (hΛ : IsOrder Λ) {n : ℕ} {x x' y y' : ℍ[ℚ, a, b]} (hx : Cong Λ n x x') (hy : Cong Λ n y y')
     (hy0 : y ∈ Λ) (hx'0 : x' ∈ Λ) : Cong Λ n (x * y) (x' * y') := by
   obtain ⟨z, hz⟩ := hx
@@ -58,13 +52,6 @@ theorem Cong.mul (hΛ : IsOrder Λ) {n : ℕ} {x x' y y' : ℍ[ℚ, a, b]} (hx :
   have : x * y - x' * y' = (x - x') * y + x' * (y - y') := by
     rw [sub_mul, mul_sub]; abel
   rw [this, hz, hw, smul_mul_assoc, mul_smul_comm, ← smul_add]
-
-theorem eq_of_cong {N n : ℕ} {𝒪 : Type} [CommRing 𝒪] {M : Scheme.{0}} {fM : M ⟶ Spec (CommRingCat.of 𝒪)}
-    {ptF : ∀ (S : Type) [CommRing S] (s : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of 𝒪)),
-      FakeEllipticCurve.WithFullLevel Λ N n S → SchemeHomOver s fM}
-    {G : Type} [Group G] {ρ : G →* Aut M} {χ : G → ↥Λ} (hρ : IsLevelTwistAction Λ N n M fM ptF G ρ χ)
-    {g g' : G} (h : Cong Λ n (χ g : ℍ[ℚ, a, b]) (χ g' : ℍ[ℚ, a, b])) : g = g' :=
-  hρ.label_injective g g' h
 
 section Act
 
@@ -170,9 +157,6 @@ theorem rep_one_cong : Cong Λ n (rep hΛℤ (1 : ZMod n) : ℍ[ℚ, a, b]) 1 :=
   push_cast at this ⊢
   exact this
 
-theorem rep_comm (x : ZMod n) (q : ℍ[ℚ, a, b]) : (rep hΛℤ x : ℍ[ℚ, a, b]) * q = q * (rep hΛℤ x : ℍ[ℚ, a, b]) := by
-  rw [rep_coe]; exact QuaternionAlgebra.coe_commutes _ _
-
 end Residues
 
 section ActR
@@ -227,13 +211,6 @@ theorem pushPt_rep_one (hΛ : IsOrder Λ) (hΛℤ : ∀ m : ℤ, ((m : ℚ) : �
     pushPt (A.act (rep hΛℤ (1 : ZMod n))) (A.act_over _) P = P := by
   rw [pushPt_act_eq_of_cong A hΛ (y := ⟨1, one_mem hΛℤ⟩) (rep_one_cong hΛℤ) t P hP]
   exact pushPt_act_one_eq A _ P
-
-theorem pushPt_rep_pushPt_act (hΛ : IsOrder Λ) (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) {n : ℕ} [NeZero n] (x : ZMod n) (u : ↥Λ) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t A.f) :
-    pushPt (A.act (rep hΛℤ x)) (A.act_over _) (pushPt (A.act u) (A.act_over u) P) =
-      pushPt (A.act u) (A.act_over u) (pushPt (A.act (rep hΛℤ x)) (A.act_over _) P) := by
-  rw [pushPt_pushPt A (rep hΛℤ x) u (hΛ.mul_mem (rep hΛℤ x).2 u.2),
-    pushPt_pushPt A u (rep hΛℤ x) (hΛ.mul_mem u.2 (rep hΛℤ x).2)]
-  exact pushPt_act_congr A (Subtype.ext (rep_comm hΛℤ x (u : ℍ[ℚ, a, b]))) P
 
 end ActR
 

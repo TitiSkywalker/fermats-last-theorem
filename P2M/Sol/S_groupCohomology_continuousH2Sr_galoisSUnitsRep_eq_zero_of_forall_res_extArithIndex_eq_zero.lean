@@ -45,21 +45,6 @@ section Coeff
 
 variable (S : Finset Nat.Primes)
 
-lemma not_liesOverPrime_of_liesOverPrime (A : ValuationSubring ℚb) {q q' : ℕ} (hq : q.Prime) (hq' : q'.Prime) (hne : q ≠ q')
-    (h : A.LiesOverPrime q) : ¬ A.LiesOverPrime q' := by
-  intro h'
-  rw [LiesOverPrime, ValuationSubring.mem_nonunits_iff] at h h'
-  have hcop : Nat.Coprime q q' := (Nat.coprime_primes hq hq').2 hne
-  obtain ⟨a, b, hab⟩ := Nat.isCoprime_iff_coprime.2 hcop
-  have hint : ∀ z : ℤ, A.valuation (z : ℚb) ≤ 1 := fun z => (A.valuation_le_one_iff _).2 (by simp)
-  have h1 : A.valuation ((a : ℚb) * q + (b : ℚb) * q') < 1 := by
-    refine lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ?_ ?_)
-    · rw [Valuation.map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right (hint a) zero_le' h
-    · rw [Valuation.map_mul]; exact mul_lt_one_of_nonneg_of_lt_one_right (hint b) zero_le' h'
-  have h2 : ((a : ℚb) * q + (b : ℚb) * q') = 1 := by exact_mod_cast hab
-  rw [h2, Valuation.map_one] at h1
-  exact lt_irrefl _ h1
-
 lemma valuation_ratCast_eq_one (A : ValuationSubring ℚb) (hA : ∀ q : ℕ, q.Prime → ¬ A.LiesOverPrime q) (r : ℚ) (hr : r ≠ 0) :
     A.valuation (r : ℚb) = 1 := by
   have hnat : ∀ n : ℕ, n ≠ 0 → A.valuation (n : ℚb) = 1 := by
@@ -148,8 +133,6 @@ lemma φE_val (x : ES S F) : ((Additive.toMul (φE S F x) : ↥(galoisSUnits S))
 
 lemma φE_ρ (g : ↥U) (a : ES S F) : φE S F ((ES S F).ρ g a) = (SUn S F).ρ g (φE S F a) := rfl
 
-lemma galoisSUnitsToUnits_φE (x : ES S F) : galoisSUnitsToUnits S (φE S F x) = (x.1 : Additive ℚbˣ) := rfl
-
 abbrev Φ : continuousH2Sr (U).subtype S (ES S F) →ₗ[ℤ] continuousH2Sr (U).subtype S (SUn S F) :=
   continuousH2SrMap (rH := (U).subtype) (rG := (U).subtype) (A := ES S F) (B := SUn S F)
     (MonoidHom.id ↥U) (fun _ => rfl) S (φE S F) (φE_ρ S F)
@@ -203,11 +186,6 @@ lemma exists_normal_level (F' : IntermediateField ℚ ℚb) [FiniteDimensional �
     IntermediateField.fixingSubgroup_antitone (IntermediateField.le_normalClosure F')⟩
   have := groupCohomology.normal_comap_fixingSubgroup (MonoidHom.id Γ) (IntermediateField.normalClosure ℚ F' ℚb)
   rwa [Subgroup.comap_id] at this
-
-lemma finiteDimensional_sup' {E E' : IntermediateField ℚ ℚb} (h : FiniteDimensional ℚ E) (h' : FiniteDimensional ℚ E') :
-    FiniteDimensional ℚ (↥(E ⊔ E')) := by
-  have := @IntermediateField.finiteDimensional_sup ℚ ℚb _ _ _ E E' (by convert h) (by convert h')
-  convert this
 
 variable (F : IntermediateField ℚ ℚb)
 
@@ -327,13 +305,6 @@ lemma map_srTo_srMap_π_eq_zero_iff (S : Finset Nat.Primes) {A : Rep k I} {A' : 
       cochainsPullPush₂ f φ (cochainsPullPush₂ f' φ' (α : I × I → A)) ∈ levelCoboundaries₂ rG B :=
   continuousH2π_eq_zero_iff _ _ _
 
-lemma srMap_π_eq_zero_iff (S : Finset Nat.Primes) {A : Rep k I} {A' : Rep k H}
-    (f' : H →* I) (hf' : ∀ h, rI (f' h) = rH h) (φ' : A →ₗ[k] A') (hφ' : ∀ (h : H) (a : A), φ' (A.ρ (f' h) a) = A'.ρ h (φ' a))
-    (α : ↥(levelCocyclesSr₂ rI S A)) :
-    continuousH2SrMap f' hf' S φ' hφ' (continuousH2Srπ rI S A α) = 0 ↔
-      cochainsPullPush₂ f' φ' (α : I × I → A) ∈ levelCoboundariesSr₂ rH S A' :=
-  continuousH2Srπ_eq_zero_iff _ _ _ _
-
 lemma zsmul_π_eq_zero_iff (S : Finset Nat.Primes) {A : Rep k H} (n : ℤ) (α : ↥(levelCocyclesSr₂ rH S A)) :
     n • continuousH2Srπ rH S A α = 0 ↔ n • (α : H × H → A) ∈ levelCoboundariesSr₂ rH S A := by
   rw [← map_zsmul, continuousH2Srπ_eq_zero_iff, Submodule.coe_smul_of_tower]
@@ -388,15 +359,6 @@ set_option hygiene false in
 local notation "U" => IntermediateField.fixingSubgroup F
 
 abbrev Dq (q : ↥S) (σ : Γ) : Subgroup Γ := (U) ⊓ ((extArithLoc S (Sum.inr q)).range.map (MulAut.conj σ).toMonoidHom)
-
-def vα (α : ↥U × ↥U → ES S F) : ↥U × ↥U → Additive ℚbˣ := fun g => ((α g : ES S F).1 : Additive ℚbˣ)
-
-lemma isGood_vα (α : ↥(levelCocyclesSr₂ (U).subtype S (ES S F))) : IsGood F (vα S F α) := by
-  obtain ⟨hc, hl⟩ := (mem_levelCocyclesSr₂_iff _ _ _ _).1 α.2
-  refine ⟨(mem_cocycles₂_iff (A := Un (U)) _).2 fun g h j => ?_, hl.isLevelConstant₂.comp _⟩
-  rw [mem_cocycles₂_iff] at hc
-  have := congrArg (fun e : ES S F => (e.1 : Additive ℚbˣ)) (hc g h j)
-  first | simpa using this | (have h_1 := this; simp at h_1; exact h_1) | (have h_1 := this; simp at h_1 ⊢; exact h_1) | exact (this)
 
 include hpS in
 

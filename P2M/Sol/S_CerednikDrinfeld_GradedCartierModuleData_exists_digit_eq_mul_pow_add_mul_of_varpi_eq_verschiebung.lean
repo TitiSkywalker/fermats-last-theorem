@@ -36,18 +36,6 @@ theorem frobenius_teichmuller {S : Type} [CommRing S] (a : S) :
   rw [← map_teichmuller, ← WittVector.IsPoly.map (WittVector.frobenius_isPoly p), frobenius_teichmuller_aux₂,
     map_teichmuller, map_pow]
 
-theorem exists_natCast_eq_teichmuller_add_verschiebung {S : Type} [CommRing S] :
-    ∃ ε : WittVector p S, ((p : ℕ) : WittVector p S) = teichmuller p (p : S) + verschiebung ε := by
-  have h0 : (((p : ℕ) : WittVector p S) - teichmuller p (p : S)).coeff 0 = 0 := by
-    have := add_coeff_zero (teichmuller p (p : S)) (((p : ℕ) : WittVector p S) - teichmuller p (p : S))
-    rw [add_sub_cancel, teichmuller_coeff_zero, ← constantCoeff_apply, map_natCast] at this
-    exact left_eq_add.mp this
-  refine ⟨(((p : ℕ) : WittVector p S) - teichmuller p (p : S)).shift 1, ?_⟩
-  have := eq_iterate_verschiebung (x := ((p : ℕ) : WittVector p S) - teichmuller p (p : S)) (n := 1)
-    (by intro i hi; interval_cases i; exact h0)
-  rw [Function.iterate_one] at this
-  rw [← this, add_sub_cancel]
-
 end Witt
 
 section Datum
@@ -161,29 +149,6 @@ theorem exists_eq_teichmuller_add_verschiebung' (w : WittVector p S) :
     (by intro i hi; interval_cases i; exact h0)
   rw [Function.iterate_one] at this
   rw [← this, add_sub_cancel]
-
-theorem eq_verschiebung_shift_of_coeff_zero (w : WittVector p S) (h : w.coeff 0 = 0) :
-    w = verschiebung (w.shift 1) ∧ (w.shift 1).coeff 0 = w.coeff 1 := by
-  refine ⟨?_, by rw [shift_coeff, add_zero]⟩
-  have := eq_iterate_verschiebung (x := w) (n := 1) (by intro i hi; interval_cases i; exact h)
-  rwa [Function.iterate_one] at this
-
-theorem smul_teichmuller_smul_add_verschiebung (D : GradedCartierModuleData p S jS) (w w₁ : WittVector p S)
-    (hw : w = teichmuller p (w.coeff 0) + verschiebung w₁) (k : S) (g y : D.M) :
-    w • (teichmuller p k • g + D.verschiebung y) =
-      teichmuller p (w.coeff 0 * k) • g +
-        D.verschiebung (WittVector.frobenius (teichmuller p (w.coeff 0)) • y +
-          w₁ • D.frobenius (teichmuller p k • g + D.verschiebung y)) := by
-  conv_lhs => rw [hw]
-  rw [add_smul, ← D.verschiebung_smul_frobenius, smul_add, smul_smul, ← map_mul, D.smul_verschiebung, map_add, map_add]
-  abel
-
-theorem coeff_one_teichmuller_add_mem_span (α β : S) :
-    (teichmuller p α + teichmuller p β - teichmuller p (α + β)).coeff 1 ∈ Ideal.span {α} := by
-  rw [← Ideal.Quotient.eq_zero_iff_mem, ← WittVector.map_coeff (Ideal.Quotient.mk (Ideal.span {α}))]
-  have hα : Ideal.Quotient.mk (Ideal.span {α}) α = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self α)
-  rw [map_sub, map_add, map_teichmuller, map_teichmuller, map_teichmuller, map_add, hα, teichmuller_zero, zero_add, zero_add,
-    sub_self, WittVector.zero_coeff]
 
 end More
 

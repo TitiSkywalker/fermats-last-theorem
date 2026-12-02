@@ -1449,13 +1449,6 @@ p2m_reactivate "P2MW.S_AlgebraicCurve_genus_ratFunc_eq_zero_of_perfectField.Alge
 end
 p2m_reactivate "P2MW.S_AlgebraicCurve_genus_ratFunc_eq_zero_of_perfectField.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_genus_ratFunc_eq_zero_of_perfectField.AlgebraicCurve"
 
-theorem solution_inst (K : Type*) [Field K] [PerfectField K] [AlgebraicCurve.IsCurveOver K (RatFunc K)] : AlgebraicCurve.HasCanonicalDivisor (K := K) (F := RatFunc K) :=
-  AlgebraicCurve.instHasCanonicalDivisorRatFuncPerfectField_s17 K
-
-theorem solution_degree (K : Type*) [Field K] [PerfectField K] [AlgebraicCurve.IsCurveOver K (RatFunc K)] [AlgebraicCurve.HasCanonicalDivisor (K := K) (F := RatFunc K)]
-    {ω : Ω[RatFunc K⁄K]} (hω : ω ≠ 0) : AlgebraicCurve.Divisor.degree (AlgebraicCurve.canonicalDivisorOf hω) = -2 :=
-  AlgebraicCurve.degree_canonicalDivisorOf_ratFunc_of_perfectField_s17 K hω
-
 theorem solution (K : Type*) [Field K] [PerfectField K] [AlgebraicCurve.IsCurveOver K (RatFunc K)] [AlgebraicCurve.HasCanonicalDivisor (K := K) (F := RatFunc K)] :
     AlgebraicCurve.genus K (RatFunc K) = 0 :=
   AlgebraicCurve.genus_ratFunc_eq_zero_of_perfectField_s17 K

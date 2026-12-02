@@ -76,19 +76,6 @@ theorem sumElim_tsub (f f' : α →₀ ℕ) (g g' : β →₀ ℕ) :
   · simp only [Finsupp.tsub_apply, Finsupp.sumElim_inl]
   · simp only [Finsupp.tsub_apply, Finsupp.sumElim_inr]
 
-theorem sumElim_zero_zero : (0 : α →₀ ℕ).sumElim (0 : β →₀ ℕ) = 0 := by
-  ext v; rcases v with x | y <;> simp
-
-theorem eq_embDomain_inr (g : β →₀ ℕ) :
-    (0 : α →₀ ℕ).sumElim g = Finsupp.embDomain Function.Embedding.inr g := by
-  ext v
-  rcases v with x | y
-  · rw [Finsupp.sumElim_inl, Finsupp.embDomain_notin_range]
-    · rfl
-    · rintro ⟨y, hy⟩; cases hy
-  · rw [Finsupp.sumElim_inr]
-    exact (Finsupp.embDomain_apply_self Function.Embedding.inr g y).symm
-
 theorem eq_embDomain_inl (f : α →₀ ℕ) :
     f.sumElim (0 : β →₀ ℕ) = Finsupp.embDomain Function.Embedding.inl f := by
   ext v
@@ -98,16 +85,6 @@ theorem eq_embDomain_inl (f : α →₀ ℕ) :
   · rw [Finsupp.sumElim_inr, Finsupp.embDomain_notin_range]
     · rfl
     · rintro ⟨x, hx⟩; cases hx
-
-theorem not_mem_range_mapDomain_inr {f : α →₀ ℕ} (g : β →₀ ℕ) (hf : f ≠ 0) :
-    f.sumElim g ∉ Set.range (Finsupp.mapDomain (Sum.inr : β → α ⊕ β)) := by
-  rintro ⟨g', hg'⟩
-  obtain ⟨x, hx⟩ : ∃ x, f x ≠ 0 := by
-    by_contra h; push Not at h; exact hf (Finsupp.ext h)
-  have h1 : (Finsupp.mapDomain Sum.inr g') (Sum.inl x : α ⊕ β) = 0 :=
-    Finsupp.mapDomain_notin_range _ _ (by rintro ⟨y, hy⟩; cases hy)
-  rw [hg', Finsupp.sumElim_inl] at h1
-  exact hx h1
 
 theorem not_mem_range_mapDomain_inl (f : α →₀ ℕ) {g : β →₀ ℕ} (hg : g ≠ 0) :
     f.sumElim g ∉ Set.range (Finsupp.mapDomain (Sum.inl : α → α ⊕ β)) := by

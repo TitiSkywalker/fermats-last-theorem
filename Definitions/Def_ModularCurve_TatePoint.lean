@@ -84,27 +84,7 @@ structure W4Conclusions (data : ModularPolynomialData p) : Prop where
   distinct : Function.Injective fun i : Fin (p + 1) =>
     @WeierstrassCurve.j _ _ (slotQuotient K p veluSlotSet i) (instQ i)
 
-open scoped Classical in
-
-def W3Proper : Prop :=
-  ∀ i, (veluSlotSet i).card = (p - 1) / 2 ∧
-    ∃ g : (basePoint K p).toAffine.Point, addOrderOf g = p ∧
-      ∀ P ∈ veluSlotSet i, ∃ (k : ℕ) (h : (basePoint K p).toAffine.Nonsingular P.1 P.2),
-        0 < k ∧ (k • g : (basePoint K p).toAffine.Point) = WeierstrassCurve.Affine.Point.some P.1 P.2 h
-
 end TatePoint
-
-open scoped Classical in
-
-def ModuliDictionary (p : ℕ) [NeZero p] (data : ModularPolynomialData p) : Prop :=
-  ∀ (E : WeierstrassCurve H) [E.IsElliptic], Transcendental Qbar E.j →
-    Nonempty {e : RootsAt data E.j ≃ CycSubH E p //
-      ∀ r : RootsAt data E.j, ∃ S : Finset (H × H),
-        E.IsOddVeluSet S ∧
-        (∀ P ∈ S, ∃ h : E.toAffine.Nonsingular P.1 P.2,
-          WeierstrassCurve.Affine.Point.some P.1 P.2 h ∈ (e r).1) ∧
-        ∃ hQ : (E.veluQuotient S).IsElliptic,
-          @WeierstrassCurve.j H _ (E.veluQuotient S) hQ = r.1}
 
 end ModularCurve.TatePoint
 

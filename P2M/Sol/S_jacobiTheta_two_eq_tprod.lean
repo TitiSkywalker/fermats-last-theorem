@@ -296,9 +296,6 @@ theorem one_sub_pow_ne_zero (hQ : ‖Q‖ < 1) (i : ℕ) : (1 : ℂ) - Q ^ (i + 
   rw [h1, norm_one] at h2
   exact lt_irrefl _ h2
 
-theorem qfact_ne_zero (hQ : ‖Q‖ < 1) (m : ℕ) : qfact Q m ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun i _ => one_sub_pow_ne_zero hQ i
-
 theorem summable_norm_neg_pow (hQ : ‖Q‖ < 1) : Summable fun n : ℕ => ‖-Q ^ (n + 1)‖ := by
   have h : ∀ n : ℕ, ‖-Q ^ (n + 1)‖ = ‖Q‖ ^ n * ‖Q‖ := fun n => by
     rw [norm_neg, norm_pow, pow_succ]

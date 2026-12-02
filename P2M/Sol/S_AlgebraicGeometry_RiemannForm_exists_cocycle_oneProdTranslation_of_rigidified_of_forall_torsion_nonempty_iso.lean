@@ -48,10 +48,6 @@ lemma pullbackCongr_hom_app_eq {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
     (pullbackCongr H).hom.app N = eqToHom (by rw [H]) := by
   subst H; simp [pullbackCongr]
 
-lemma pullbackCongr_inv_app_eq {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
-    (pullbackCongr H).inv.app N = eqToHom (by rw [H]) := by
-  subst H; simp [pullbackCongr]
-
 lemma assoc_app {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
     (Scheme.Modules.pullback f).map ((pullbackComp g h).inv.app N) ≫
       (pullbackComp f g).hom.app ((Scheme.Modules.pullback h).obj N) ≫ (pullbackComp (f ≫ g) h).hom.app N =
@@ -70,54 +66,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules"
 
 variable {T' T A' : Scheme.{u}}
 
-lemma pullbackCongr_refl {q : T ⟶ A'} : pullbackCongr (rfl : q = q) = Iso.refl _ := rfl
-
-lemma congr_comp {W : Scheme.{u}} {q q' : T ⟶ W} (H : q = q') (ι : W ⟶ A') (N : A'.Modules) :
-    (pullbackCongr H).hom.app ((Scheme.Modules.pullback ι).obj N) =
-      (pullbackComp q ι).hom.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp q' ι).inv.app N := by
-  subst H
-  simp only [pullbackCongr, eqToIso_refl, eqToHom_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp]
-  exact ((pullbackComp q ι).hom_inv_id_app N).symm
-
-lemma map_congr (lam : T' ⟶ T) {q q' : T ⟶ A'} (H : q = q') (N : A'.Modules) :
-    (Scheme.Modules.pullback lam).map ((pullbackCongr H).hom.app N) =
-      (pullbackComp lam q).hom.app N ≫ eqToHom (by rw [H]) ≫ (pullbackComp lam q').inv.app N := by
-  subst H
-  simp only [pullbackCongr, eqToIso_refl, eqToHom_refl, Iso.refl_hom, NatTrans.id_app, Category.id_comp,
-    CategoryTheory.Functor.map_id]
-  first
-    | exact ((pullbackComp lam q).hom_inv_id_app N).symm
-    | (erw [CategoryTheory.Functor.map_id]; exact ((pullbackComp lam q).hom_inv_id_app N).symm)
-
-lemma assoc_app' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
-    (pullbackComp f g).inv.app ((Scheme.Modules.pullback h).obj N) ≫
-      (Scheme.Modules.pullback f).map ((pullbackComp g h).hom.app N) =
-    (pullbackComp (f ≫ g) h).hom.app N ≫ eqToHom (by rw [Category.assoc]) ≫ (pullbackComp f (g ≫ h)).inv.app N := by
-  have h1 := assoc_app f g h N
-
-  let α : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) :=
-    (Scheme.Modules.pullback f).mapIso ((pullbackComp g h).app N)
-  let β : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) :=
-    (pullbackComp f g).app ((Scheme.Modules.pullback h).obj N)
-  let γ : (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) ≅
-      (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N := (pullbackComp (f ≫ g) h).app N
-  let δ : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) ≅
-      (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N := (pullbackComp f (g ≫ h)).app N
-  let η : (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N ≅ (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N :=
-    eqToIso (by rw [Category.assoc])
-  have h2 : α.symm ≪≫ β ≪≫ γ = δ ≪≫ η := Iso.ext h1
-  have h3 : β.symm ≪≫ α = γ ≪≫ η.symm ≪≫ δ.symm := by
-    have h2' : β ≪≫ γ = α ≪≫ δ ≪≫ η := by
-      rw [← h2]; simp
-    calc β.symm ≪≫ α = β.symm ≪≫ α ≪≫ (δ ≪≫ η) ≪≫ (δ ≪≫ η).symm := by simp
-      _ = β.symm ≪≫ (α ≪≫ δ ≪≫ η) ≪≫ (η.symm ≪≫ δ.symm) := by simp
-      _ = β.symm ≪≫ (β ≪≫ γ) ≪≫ (η.symm ≪≫ δ.symm) := by rw [h2']
-      _ = γ ≪≫ η.symm ≪≫ δ.symm := by simp
-  have h4 := congrArg Iso.hom h3
-  simpa [α, β, γ, δ, η, eqToIso] using h4
-
 end coh2
 
 section coh3
@@ -125,31 +73,6 @@ section coh3
 p2m_open "AlgebraicGeometry.Scheme.Modules"
 
 variable {T' T A' : Scheme.{u}}
-
-lemma assoc_app'' {W : Scheme.{u}} (f : T' ⟶ T) (g : T ⟶ W) (h : W ⟶ A') (N : A'.Modules) :
-    (Scheme.Modules.pullback f).map ((pullbackComp g h).inv.app N) =
-      (pullbackComp f (g ≫ h)).hom.app N ≫ eqToHom (by rw [Category.assoc]) ≫ (pullbackComp (f ≫ g) h).inv.app N ≫
-        (pullbackComp f g).inv.app ((Scheme.Modules.pullback h).obj N) := by
-  have h1 := assoc_app f g h N
-  let α : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) :=
-    (Scheme.Modules.pullback f).mapIso ((pullbackComp g h).app N)
-  let β : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback g).obj ((Scheme.Modules.pullback h).obj N)) ≅
-      (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) :=
-    (pullbackComp f g).app ((Scheme.Modules.pullback h).obj N)
-  let γ : (Scheme.Modules.pullback (f ≫ g)).obj ((Scheme.Modules.pullback h).obj N) ≅
-      (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N := (pullbackComp (f ≫ g) h).app N
-  let δ : (Scheme.Modules.pullback f).obj ((Scheme.Modules.pullback (g ≫ h)).obj N) ≅
-      (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N := (pullbackComp f (g ≫ h)).app N
-  let η : (Scheme.Modules.pullback (f ≫ g ≫ h)).obj N ≅ (Scheme.Modules.pullback ((f ≫ g) ≫ h)).obj N :=
-    eqToIso (by rw [Category.assoc])
-  have h2 : α.symm ≪≫ β ≪≫ γ = δ ≪≫ η := Iso.ext h1
-  have h3 : α.symm = δ ≪≫ η ≪≫ γ.symm ≪≫ β.symm := by
-    calc α.symm = (α.symm ≪≫ β ≪≫ γ) ≪≫ (γ.symm ≪≫ β.symm) := by simp
-      _ = (δ ≪≫ η) ≪≫ (γ.symm ≪≫ β.symm) := by rw [h2]
-      _ = δ ≪≫ η ≪≫ γ.symm ≪≫ β.symm := by simp
-  have h4 := congrArg Iso.hom h3
-  simpa [α, β, γ, δ, η, eqToIso] using h4
 
 end coh3
 
@@ -259,23 +182,6 @@ noncomputable abbrev triv {T Y : Scheme.{u}} (ε : T ⟶ Y) (ι : Y ⟶ A) (p : 
   (pullbackComp ε ι).app N ≪≫ (pullbackCongr hp).app N ≪≫ ((pullbackComp p e).app N).symm ≪≫
     (Scheme.Modules.pullback p).mapIso t ≪≫ pullbackUnitIso p
 
-include hlam in
-lemma core (N : A.Modules) (t : (Scheme.Modules.pullback e).obj N ≅ SheafOfModules.unit B.ringCatSheaf) :
-    ((Scheme.Modules.pullback ε₂).mapIso ((pullbackComp j ι).app N)).symm ≪≫
-      ((pullbackComp ε₂ j).app ((Scheme.Modules.pullback ι).obj N) ≪≫
-        (pullbackCongr hlam).app ((Scheme.Modules.pullback ι).obj N) ≪≫
-        ((pullbackComp lam ε).app ((Scheme.Modules.pullback ι).obj N)).symm) ≪≫
-      (Scheme.Modules.pullback lam).mapIso (triv e ε ι p hp N t) ≪≫ pullbackUnitIso lam =
-    triv e ε₂ (j ≫ ι) (lam ≫ p) hp₂ N t := by
-  simp only [Functor.comp_obj, triv, Functor.mapIso_trans, Functor.mapIso_symm, Iso.trans_symm, Iso.symm_symm_eq,
-    Iso.trans_assoc,
-    mapIso_pullbackComp_app, congr_app_comp hlam, mapIso_congr_app lam hp, congr_app_eqToIso hp₂,
-    mapIso_mapIso, mapIso_pullbackUnitIso, Iso.symm_self_id, Iso.self_symm_id, Iso.symm_self_id_assoc,
-    Iso.self_symm_id_assoc, Iso.refl_trans, Iso.trans_refl]
-  ext : 1
-  simp only [Iso.trans_hom, Iso.symm_hom, eqToIso.hom, eqToIso.inv, eqToHom_trans, eqToHom_trans_assoc,
-    Category.assoc]
-
 end core
 
 section more_rules
@@ -283,13 +189,6 @@ section more_rules
 p2m_open "AlgebraicGeometry.Scheme.Modules"
 
 variable {T A' : Scheme.{u}}
-
-lemma mapIso_congr_nat {q q' : T ⟶ A'} (H : q = q') {N N' : A'.Modules} (ψ : N ≅ N') :
-    (Scheme.Modules.pullback q).mapIso ψ =
-      (pullbackCongr H).app N ≪≫ (Scheme.Modules.pullback q').mapIso ψ ≪≫ ((pullbackCongr H).app N').symm := by
-  subst H
-  ext : 1
-  simp [pullbackCongr]
 
 lemma congr_app_refl {q : T ⟶ A'} (N : A'.Modules) :
     (pullbackCongr (rfl : q = q)).app N = Iso.refl _ := by

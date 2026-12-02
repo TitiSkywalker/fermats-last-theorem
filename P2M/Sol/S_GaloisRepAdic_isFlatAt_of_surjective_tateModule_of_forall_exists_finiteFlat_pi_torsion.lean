@@ -56,10 +56,6 @@ abbrev actionOfRep {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
     (act : G →* Module.End R M) : DistribMulAction G M :=
   DistribMulAction.compHom M act
 
-theorem actionOfRep_smul {R M : Type*} [Semiring R] [AddCommMonoid M] [Module R M]
-    (act : G →* Module.End R M) (g : G) (x : M) :
-    (letI := actionOfRep act; g • x) = act g x := rfl
-
 def quotRep {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] (act : G →* Module.End R M)
     (N : Submodule R M) (hN : ∀ g, N ≤ N.comap (act g)) : G →* Module.End R (M ⧸ N) where
   toFun g := N.mapQ N (act g) (hN g)
@@ -74,10 +70,6 @@ def quotRep {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] (act : G →* M
       rw [Module.End.mul_apply, Submodule.mapQ_apply, Submodule.mapQ_apply, Submodule.mapQ_apply,
         map_mul]
       rfl
-
-theorem quotRep_mk {R M : Type*} [Ring R] [AddCommGroup M] [Module R M] (act : G →* Module.End R M)
-    (N : Submodule R M) (hN : ∀ g, N ≤ N.comap (act g)) (g : G) (x : M) :
-    quotRep act N hN g (Submodule.Quotient.mk x) = Submodule.Quotient.mk (act g x) := rfl
 
 theorem smul_top_le_comap {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (I : Ideal R)
     (f : Module.End R M) : (I • ⊤ : Submodule R M) ≤ (I • ⊤ : Submodule R M).comap f := by
@@ -296,11 +288,6 @@ def levelPi (m r : ℕ) :
   toFun x i := ⟨TateModule.proj p J m (x i), TateModule.proj_mem_torsionBy m (x i)⟩
   map_zero' := by ext i; rfl
   map_add' x y := by ext i; rfl
-
-omit [Fact p.Prime] [DistribMulAction Galℚ J] in
-theorem levelPi_apply_coe (m r : ℕ) (x : Fin r → TateModule p J) (i : Fin r) :
-    ((levelPi p m r x i : ↥(Submodule.torsionBy ℤ J ((p ^ m : ℕ) : ℤ)).toAddSubgroup) : J) =
-      ((x i : TateModule p J) : ℕ → J) m := rfl
 
 set_option maxHeartbeats 16000000 in
 set_option synthInstance.maxHeartbeats 1600000 in

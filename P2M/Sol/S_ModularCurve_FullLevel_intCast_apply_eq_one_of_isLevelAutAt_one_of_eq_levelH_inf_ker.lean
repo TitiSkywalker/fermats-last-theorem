@@ -17,7 +17,6 @@ noncomputable section
 namespace K2A
 variable (m : ℕ) [NeZero m]
 
-theorem mpos : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
 theorem mne : (m : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne m
 theorem mneZ : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
 
@@ -39,39 +38,7 @@ theorem Dr_mul_conjElem (γ : SL(2, ℤ)) : Dr m * conjElemN m γ = (γ : GL (Fi
 theorem conjElemN_eq (γ : SL(2, ℤ)) : conjElemN m γ = (Dr m)⁻¹ * (γ : GL (Fin 2) ℝ) * Dr m := by
   rw [mul_assoc, ← Dr_mul_conjElem, inv_mul_cancel_left]
 
-theorem conjElemN_mul (γ δ : SL(2, ℤ)) : conjElemN m (γ * δ) = conjElemN m γ * conjElemN m δ := by
-  simp only [conjElemN_eq, map_mul]; group
-
-theorem conjElemN_one : conjElemN m 1 = 1 := by
-  simp only [conjElemN_eq, map_one]; group
-
-theorem conjElemN_inv (γ : SL(2, ℤ)) : conjElemN m γ⁻¹ = (conjElemN m γ)⁻¹ := by
-  simp only [conjElemN_eq, map_inv]; group
-
-theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
-  ext
-  simp
-
-theorem det_conjElemN (γ : SL(2, ℤ)) : (conjElemN m γ).det = 1 := by
-  rw [conjElemN_eq, map_mul, map_mul, map_inv, det_coeSL, mul_one, inv_mul_cancel]
-
-theorem det_conjElemN_val (γ : SL(2, ℤ)) : ((conjElemN m γ).det : ℝ) = 1 := by
-  rw [det_conjElemN]; rfl
-
 variable {m}
-
-def upMat (δ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ := !![δ 0 0, (m : ℤ) * δ 0 1; δ 1 0 / m, δ 1 1]
-
-theorem det_upMat (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : (upMat (m := m) δ).det = 1 := by
-  obtain ⟨c, hc⟩ := h
-  have hdet := Matrix.SpecialLinearGroup.det_coe δ
-  rw [Matrix.det_fin_two] at hdet ⊢
-  have h1 : (m : ℤ) * c / m = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (mneZ m)
-  simp only [upMat, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-    Matrix.cons_val_fin_one, hc, h1] at hdet ⊢
-  linear_combination hdet
-
-def upSL (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) : SL(2, ℤ) := ⟨upMat (m := m) δ, det_upMat δ h⟩
 
 def downMat (ε : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ := !![ε 0 0, ε 0 1 / m; (m : ℤ) * ε 1 0, ε 1 1]
 
@@ -85,15 +52,6 @@ theorem det_downMat (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : (downMat (m :
   linear_combination hdet
 
 def downSL (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : SL(2, ℤ) := ⟨downMat (m := m) ε, det_downMat ε h⟩
-
-theorem upSL_coe (δ : SL(2, ℤ)) (h : (m : ℤ) ∣ δ 1 0) :
-    ((upSL δ h : SL(2, ℤ)) : GL (Fin 2) ℝ) * Dr m = Dr m * (δ : GL (Fin 2) ℝ) := by
-  obtain ⟨c, hc⟩ := h
-  have h1 : (m : ℤ) * c / m = c := by rw [mul_comm]; exact Int.mul_ediv_cancel c (mneZ m)
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp only [Matrix.GeneralLinearGroup.coe_mul, Dr_coe]
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, upSL, upMat, hc, h1] <;> ring
 
 theorem downSL_coe (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
     Dr m * ((downSL ε h : SL(2, ℤ)) : GL (Fin 2) ℝ) = (ε : GL (Fin 2) ℝ) * Dr m := by
@@ -115,10 +73,6 @@ theorem downSL_eq_conjElemN (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) :
 theorem downSL_apply_10 (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : (downSL ε h) 1 0 = (m : ℤ) * ε 1 0 := rfl
 
 theorem downSL_apply_11 (ε : SL(2, ℤ)) (h : (m : ℤ) ∣ ε 0 1) : (downSL ε h) 1 1 = ε 1 1 := rfl
-
-theorem σ_conjElemN_apply (γ : SL(2, ℤ)) (z : ℂ) : UpperHalfPlane.σ (conjElemN m γ) z = z := by
-  rw [UpperHalfPlane.σ, if_pos (by rw [det_conjElemN_val]; exact one_pos)]
-  rfl
 
 omit [NeZero m] in
 theorem one_mem_strictPeriods (N : ℕ) (H : Subgroup (ZMod N)ˣ) :

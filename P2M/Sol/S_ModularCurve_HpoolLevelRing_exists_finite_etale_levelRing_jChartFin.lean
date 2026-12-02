@@ -138,10 +138,6 @@ theorem quotToBj_comp_mk (f : ℤ) (g : ℤ[X]) :
   rw [RingHom.algebraMap_toAlgebra]
   exact Ideal.quotientMap_comp_mk (Ig_le_comap p f g)
 
-theorem algebraMap_quot_mk (f : ℤ) (g : ℤ[X]) (a : Afin p) :
-    algebraMap (Afin p ⧸ Ig p g) (Bj p f g) (Ideal.Quotient.mk _ a) =
-      Ideal.Quotient.mk _ (algebraMap (Afin p) (AfinAway p f) a) := rfl
-
 set_option maxHeartbeats 3200000 in
 
 scoped instance isLocalization_Bj (f : ℤ) (g : ℤ[X]) :

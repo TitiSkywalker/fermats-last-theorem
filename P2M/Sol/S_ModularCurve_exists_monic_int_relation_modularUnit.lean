@@ -102,13 +102,6 @@ theorem ModularCurve.exists_int_polynomial_of_aeval_jqModC_coeff_int (S : Polyno
   ModularCurve.QDescent.exists_map_eq_of_degree_lt (S.natDegree + 1) S
     (lt_of_le_of_lt Polynomial.degree_le_natDegree (by exact_mod_cast Nat.lt_succ_self S.natDegree)) h
 
-p2m_open_scoped "ModularCurve" in
-
-theorem ModularCurve.coeffMap_intCast_aeval_jqModC (T : Polynomial ℤ) :
-    ModularCurve.coeffMap (Int.castRingHom ℚ) (Polynomial.aeval (ModularCurve.jqModC ℤ) T) =
-      Polynomial.aeval (ModularCurve.jqModC ℚ) (T.map (Int.castRingHom ℚ)) :=
-  (ModularCurve.QDescent.aeval_map_intCast T).symm
-
 namespace WZDev
 
 private theorem coeffMap_int_rat_injective :

@@ -55,10 +55,6 @@ variable {B : Type w} [CommRing B] [Bialgebra R B]
 theorem counit_bialgHom_apply (π : A →ₐc[R] B) (a : A) : counit (R := R) (π a) = counit (R := R) a :=
   CoalgHomClass.counit_comp_apply π a
 
-theorem ker_le_augIdeal (π : A →ₐc[R] B) : RingHom.ker (π : A →ₐ[R] B) ≤ augIdeal R A := by
-  intro a ha
-  rw [mem_augIdeal_iff, ← counit_bialgHom_apply π a, show π a = 0 from ha, map_zero]
-
 theorem map_augIdeal_le (π : A →ₐc[R] B) : (augIdeal R A).map (π : A →ₐ[R] B) ≤ augIdeal R B := by
   rw [Ideal.map_le_iff_le_comap]
   intro a ha
@@ -143,14 +139,6 @@ theorem torsionIdeal_eq_bot_of_ker_eq_torsionIdeal (π : A →ₐc[R] B) (hπ : 
   rw [nsmulAlgHom_apply_of_ker_eq_torsionIdeal π hπ n hker, (mem_augIdeal_iff R B b).1 hb, map_zero]
   exact Ideal.zero_mem _
 
-theorem point_pow_eq_one_of_ker_eq_torsionIdeal (π : A →ₐc[R] B) (hπ : Function.Surjective π) (n : ℕ)
-    (hker : RingHom.ker (π : A →ₐ[R] B) = torsionIdeal R A n)
-    {L : Type x} [CommRing L] [Algebra R L] (f : WithConv (B →ₐ[R] L)) : f ^ n = 1 := by
-  have h := toConv_pow_eq_toConv_comp_nsmulAlgHom f.ofConv n
-  rw [toConv_ofConv] at h
-  rw [h, nsmulAlgHom_eq_of_ker_eq_torsionIdeal π hπ n hker, AlgHom.convOne_def, ← AlgHom.comp_assoc,
-    Algebra.comp_ofId]
-
 theorem comp_injective_of_surjective (π : A →ₐc[R] B) (hπ : Function.Surjective π)
     {L : Type x} [Semiring L] [Algebra R L] :
     Function.Injective fun g : B →ₐ[R] L => g.comp (π : A →ₐ[R] B) := by
@@ -170,22 +158,6 @@ theorem exists_comp_eq_of_pow_eq_one (π : A →ₐc[R] B) (hπ : Function.Surje
       exact ha
     exact apply_eq_zero_of_mem_torsionIdeal_of_pow_eq_one R A f n hf ha'
   exact ⟨AlgHom.liftOfSurjective (π : A →ₐ[R] B) hπ f.ofConv hle, AlgHom.liftOfSurjective_comp _ _ _ _⟩
-
-theorem exists_comp_eq_iff_pow_eq_one (π : A →ₐc[R] B) (hπ : Function.Surjective π) (n : ℕ)
-    (hker : RingHom.ker (π : A →ₐ[R] B) = torsionIdeal R A n)
-    {L : Type x} [CommRing L] [Algebra R L] (f : WithConv (A →ₐ[R] L)) :
-    (∃ g : B →ₐ[R] L, g.comp (π : A →ₐ[R] B) = f.ofConv) ↔ f ^ n = 1 := by
-  refine ⟨?_, exists_comp_eq_of_pow_eq_one π hπ n hker f⟩
-  rintro ⟨g, hg⟩
-  have hf : f = toConv (g.comp (π : A →ₐ[R] B)) := by rw [hg, toConv_ofConv]
-  rw [hf, ← WithConv.ofConv_injective.eq_iff,
-    show toConv (g.comp (π : A →ₐ[R] B)) = toConv ((toConv g).ofConv.comp (π : A →ₐ[R] B)) from rfl,
-    ← convPow_comp_bialgHom, point_pow_eq_one_of_ker_eq_torsionIdeal π hπ n hker (toConv g),
-    AlgHom.convOne_def, AlgHom.convOne_def]
-  change ((Algebra.ofId R L).comp (counitAlgHom R B)).comp (π : A →ₐ[R] B) = _
-  refine AlgHom.ext fun a => ?_
-  change algebraMap R L (counit (R := R) (π a)) = algebraMap R L (counit (R := R) a)
-  rw [counit_bialgHom_apply]
 
 end OneStep
 
@@ -231,17 +203,9 @@ variable (ht : ∀ w, Function.Surjective (t w))
 
 include ht hkerL
 
-theorem nsmulAlgHom_pow_eq (w : ℕ) :
-    Hopf.nsmulAlgHom R (L w) (p ^ w) = (Algebra.ofId R (L w)).comp (counitAlgHom R (L w)) :=
-  Hopf.nsmulAlgHom_eq_of_ker_eq_torsionIdeal (t w) (ht w) (p ^ w) (hkerL w)
-
 theorem nsmulAlgHom_pow_apply (w : ℕ) (b : L w) :
     Hopf.nsmulAlgHom R (L w) (p ^ w) b = algebraMap R (L w) (counit (R := R) b) :=
   Hopf.nsmulAlgHom_apply_of_ker_eq_torsionIdeal (t w) (ht w) (p ^ w) (hkerL w) b
-
-theorem point_pow_eq_one (w : ℕ) {T : Type x} [CommRing T] [Algebra R T]
-    (f : WithConv (L w →ₐ[R] T)) : f ^ (p ^ w) = 1 :=
-  Hopf.point_pow_eq_one_of_ker_eq_torsionIdeal (t w) (ht w) (p ^ w) (hkerL w) f
 
 theorem torsionIdeal_pow_self (w : ℕ) : Hopf.torsionIdeal R (L w) (p ^ w) = ⊥ :=
   Hopf.torsionIdeal_eq_bot_of_ker_eq_torsionIdeal (t w) (ht w) (p ^ w) (hkerL w)
@@ -269,29 +233,7 @@ theorem ker_transitionLE (v : ℕ) :
     rw [hkerL (v + u)] at ha'
     exact Hopf.torsionIdeal_le_of_dvd (pow_dvd_pow p (Nat.le_add_right v u)) ha'
 
-theorem mem_ker_transitionLE_iff (v u : ℕ) (a : L (v + u)) :
-    transitionLE t v u a = 0 ↔ a ∈ Hopf.torsionIdeal R (L (v + u)) (p ^ v) := by
-  rw [← ker_transitionLE ht hkerL v u, RingHom.mem_ker]
-
-theorem exists_comp_transitionLE_eq (v u : ℕ) {T : Type x} [CommRing T] [Algebra R T]
-    (f : WithConv (L (v + u) →ₐ[R] T)) (hf : f ^ (p ^ v) = 1) :
-    ∃ g : L v →ₐ[R] T, g.comp (transitionLE t v u : L (v + u) →ₐ[R] L v) = f.ofConv :=
-  Hopf.exists_comp_eq_of_pow_eq_one (transitionLE t v u) (transitionLE_surjective t ht v u) (p ^ v)
-    (ker_transitionLE ht hkerL v u) f hf
-
-theorem exists_comp_transitionLE_eq_iff (v u : ℕ) {T : Type x} [CommRing T] [Algebra R T]
-    (f : WithConv (L (v + u) →ₐ[R] T)) :
-    (∃ g : L v →ₐ[R] T, g.comp (transitionLE t v u : L (v + u) →ₐ[R] L v) = f.ofConv) ↔
-      f ^ (p ^ v) = 1 :=
-  Hopf.exists_comp_eq_iff_pow_eq_one (transitionLE t v u) (transitionLE_surjective t ht v u) (p ^ v)
-    (ker_transitionLE ht hkerL v u) f
-
 end Exactness
-
-theorem comp_transitionLE_injective (ht : ∀ w, Function.Surjective (t w)) (v u : ℕ)
-    {T : Type x} [Semiring T] [Algebra R T] :
-    Function.Injective fun g : L v →ₐ[R] T => g.comp (transitionLE t v u : L (v + u) →ₐ[R] L v) :=
-  Hopf.comp_injective_of_surjective (transitionLE t v u) (transitionLE_surjective t ht v u)
 
 section OfLE
 
@@ -335,21 +277,6 @@ theorem transitionOfLE_eq_comp_left (a : ℕ) :
         transitionOfLE_eq_comp_left a b (by omega)]
       rfl
 
-theorem transitionOfLE_comp (a b : ℕ) (hab : a ≤ b) :
-    ∀ (c : ℕ) (hbc : b ≤ c),
-      (transitionOfLE t a b hab).comp (transitionOfLE t b c hbc) = transitionOfLE t a c (hab.trans hbc)
-  | 0, hbc => by
-    obtain rfl : b = 0 := Nat.le_zero.1 hbc
-    obtain rfl : a = 0 := Nat.le_zero.1 hab
-    rfl
-  | c + 1, hbc => by
-    by_cases hbc' : b = c + 1
-    · subst hbc'
-      rw [transitionOfLE_self]
-      exact BialgHom.comp_id _
-    · rw [transitionOfLE_succ t b c (by omega), transitionOfLE_succ t a c (by omega),
-        ← BialgHom.comp_assoc, transitionOfLE_comp a b hab c (by omega)]
-
 theorem transitionLE_eq_transitionOfLE (a : ℕ) :
     ∀ u : ℕ, transitionLE t a u = transitionOfLE t a (a + u) (Nat.le_add_right a u)
   | 0 => (transitionOfLE_self t a le_rfl).symm
@@ -369,10 +296,6 @@ theorem transitionOfLE_surjective (ht : ∀ w, Function.Surjective (t w)) (a : �
       exact Function.surjective_id
     · rw [transitionOfLE_succ t a b (by omega), BialgHom.coe_comp]
       exact (transitionOfLE_surjective ht a b (by omega)).comp (ht b)
-
-theorem counit_transitionOfLE (a b : ℕ) (h : a ≤ b) (x : L b) :
-    counit (R := R) (transitionOfLE t a b h x) = counit (R := R) x :=
-  Hopf.counit_bialgHom_apply _ x
 
 variable {t} {p : ℕ}
 variable (ht : ∀ w, Function.Surjective (t w))
@@ -408,16 +331,6 @@ theorem ker_transitionOfLE (a : ℕ) :
       have hx' : x ∈ RingHom.ker (t b) := hx
       rw [hkerL b] at hx'
       exact Hopf.torsionIdeal_le_of_dvd (pow_dvd_pow p (show a ≤ b by omega)) hx'
-
-theorem mem_ker_transitionOfLE_iff (a b : ℕ) (h : a ≤ b) (x : L b) :
-    transitionOfLE t a b h x = 0 ↔ x ∈ Hopf.torsionIdeal R (L b) (p ^ a) := by
-  rw [← ker_transitionOfLE ht hkerL a b h, RingHom.mem_ker]
-
-theorem exists_comp_transitionOfLE_eq (a b : ℕ) (h : a ≤ b) {T : Type x} [CommRing T] [Algebra R T]
-    (f : WithConv (L b →ₐ[R] T)) (hf : f ^ (p ^ a) = 1) :
-    ∃ g : L a →ₐ[R] T, g.comp (transitionOfLE t a b h : L b →ₐ[R] L a) = f.ofConv :=
-  Hopf.exists_comp_eq_of_pow_eq_one (transitionOfLE t a b h) (transitionOfLE_surjective t ht a b h)
-    (p ^ a) (ker_transitionOfLE ht hkerL a b h) f hf
 
 end OfLE
 

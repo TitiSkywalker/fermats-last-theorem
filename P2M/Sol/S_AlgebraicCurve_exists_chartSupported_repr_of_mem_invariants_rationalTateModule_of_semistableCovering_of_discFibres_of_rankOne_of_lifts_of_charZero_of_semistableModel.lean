@@ -190,12 +190,6 @@ theorem prod_zpow_sub {G : Type} [CommGroupWithZero G] (f g : α →₀ ℤ) (h 
   refine Finset.prod_congr rfl fun a ha => ?_
   rw [Finsupp.sub_apply, zpow_sub₀ (hne a ha)]
 
-omit [DecidableEq α] in
-theorem prod_zpow_congr {G : Type} [CommGroupWithZero G] (f : α →₀ ℤ) (h h' : α → G)
-    (hh : ∀ a ∈ f.support, h a = h' a) :
-    f.prod (fun a k => h a ^ k) = f.prod (fun a k => h' a ^ k) :=
-  Finset.prod_congr rfl fun a ha => by simp only [hh a ha]
-
 end Finsupp
 
 end RepAsm

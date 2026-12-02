@@ -261,9 +261,6 @@ theorem fromSpec_specθ (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
     (isAffineOpen_U c ιB hιB e).fromSpec (Spec.map (θ c ιB hιB e).hom 𝔮') = gChart c ιB hιB e 𝔮' := by
   rw [← Scheme.Hom.comp_apply, specθ_comp_fromSpec]
 
-theorem specθ_asIdeal (𝔮' : PrimeSpectrum (K ⊗[R] B)) :
-    (Spec.map (θ c ιB hιB e).hom 𝔮').asIdeal = 𝔮'.asIdeal.comap (θ c ιB hιB e).hom.hom := rfl
-
 end Generic
 
 section ChartA
@@ -340,23 +337,6 @@ theorem germToFunctionField_app_app_of_comp_eq {M X Y : Scheme.{0}} [Irreducible
   rfl
 
 namespace ScalarReadAux
-
-theorem germ_top_appTop_congr {Y X : Scheme.{0}} [IsIntegral Y] {φ ψ : Y ⟶ X} (h : φ = ψ) (x : Γ(X, ⊤)) :
-    (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom (φ.appTop.hom x) =
-      (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom (ψ.appTop.hom x) := by
-  subst h
-  rfl
-
-theorem germToFunctionField_preimage_top_eq {Y X : Scheme.{0}} [IsIntegral Y] (φ : Y ⟶ X)
-    [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ ⊤))] (x : Γ(X, ⊤)) :
-    Y.germToFunctionField (φ ⁻¹ᵁ ⊤) ((φ.app ⊤).hom x) = (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom (φ.appTop.hom x) := by
-  rfl
-
-theorem germToFunctionField_app_appTop_eq_germ_comp_appTop {Y X Z : Scheme.{0}} [IsIntegral Y] (φ : Y ⟶ X) (χ : X ⟶ Z)
-    [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ ⊤))] (x : Γ(Z, ⊤)) :
-    Y.germToFunctionField (φ ⁻¹ᵁ ⊤) ((φ.app ⊤).hom (χ.appTop.hom x)) =
-      (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom ((φ ≫ χ).appTop.hom x) := by
-  rfl
 
 theorem germToFunctionField_app_appTop_eq_of_comp_eq {Y X S : Scheme.{0}} [IsIntegral Y] (φ : Y ⟶ X) (snd : X ⟶ S) (ψ : Y ⟶ S)
     (hc : φ ≫ snd = ψ) [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ ⊤))] (x : Γ(S, ⊤)) :
@@ -811,10 +791,6 @@ theorem top_le_preimage_of_mem {κ : Type} [Field κ] {Y : Scheme.{0}} (ζ : Spe
   rw [hx]
   exact h
 
-theorem mem_of_top_le_preimage {κ : Type} [Field κ] {Y : Scheme.{0}} (ζ : Spec (CommRingCat.of κ) ⟶ Y) (U : Y.Opens)
-    (h : ⊤ ≤ ζ ⁻¹ᵁ U) : ζ.base (closedPoint κ) ∈ U :=
-  h (Set.mem_univ (closedPoint κ))
-
 theorem ev_specMap_comp {κ B : Type} [CommRing κ] [CommRing B] {Y : Scheme.{0}} (g : Spec (CommRingCat.of B) ⟶ Y) (χ : B →+* κ)
     (U : Y.Opens) (hU : ⊤ ≤ g ⁻¹ᵁ U) (h : ⊤ ≤ (Spec.map (CommRingCat.ofHom χ) ≫ g) ⁻¹ᵁ U) (s : Γ(Y, U)) :
     ev (Spec.map (CommRingCat.ofHom χ) ≫ g) U h s = χ ((Scheme.ΓSpecIso (CommRingCat.of B)).hom.hom ((g.appLE U ⊤ hU).hom s)) := by
@@ -988,11 +964,6 @@ variable (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : 
   (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
   [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] [Algebra (R p) ↥A]
   (hρ : A.subtype.comp (algebraMap (R p) ↥A) = algebraMap (R p) (AlgebraicClosure ℚ))
-
-theorem germ_app_congr {Y X : Scheme.{0}} [IsIntegral Y] {φ ψ : Y ⟶ X} (h : φ = ψ) (O : X.Opens)
-    [Nonempty (Scheme.Opens.toScheme (φ ⁻¹ᵁ O))] [Nonempty (Scheme.Opens.toScheme (ψ ⁻¹ᵁ O))] (x : Γ(X, O)) :
-    Y.germToFunctionField (φ ⁻¹ᵁ O) ((φ.app O).hom x) = Y.germToFunctionField (ψ ⁻¹ᵁ O) ((ψ.app O).hom x) := by
-  subst h; rfl
 
 include hρ in
 

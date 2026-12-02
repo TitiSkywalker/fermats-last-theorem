@@ -287,9 +287,6 @@ variable (p M H hpM) in
 
 attribute [local instance] algIncl
 
-theorem algebraMap_incl_apply (u : FH' p M H hpM) :
-    algebraMap (FH' p M H hpM) (FH M H) u = incl p M H hpM u := rfl
-
 theorem finrank_bottom (hpM2 : ¬ p ^ 2 ∣ M)
     (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H)
     {θ : FH M H ≃ₐ[Qb] FH M H} (hθ : Pin (p := p) (hpM := hpM) θ) :

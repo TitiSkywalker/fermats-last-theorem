@@ -61,8 +61,6 @@ section Tower
 variable (L F F'' : IntermediateField ℚ (AlgebraicClosure ℚ)) (hLF : L ≤ F) (hLF'' : L ≤ F'')
   [Normal ↥L ↥(levelField L F hLF)] [Normal ↥L ↥(levelField L F'' hLF'')]
 
-theorem levelField_mono (hFF'' : F ≤ F'') : levelField L F hLF ≤ levelField L F'' hLF'' := fun _ hx => hFF'' hx
-
 theorem restrictNormalHom_levelGal
     (inst : Algebra ↥(levelField L F hLF) ↥(levelField L F'' hLF''))
     (halg : ∀ y : ↥(levelField L F hLF), ((algebraMap ↥(levelField L F hLF) ↥(levelField L F'' hLF'') y : ↥(levelField L F'' hLF'')) :
@@ -379,10 +377,6 @@ theorem nonempty_bridgeFC (E F : Type) [Field E] [NumberField E] [Field F] [Numb
   have hsolv : Group.IsSolvable (↥(NumberField.PlaceDecomp.decomp E F w)) := isSolvable_layer q L (↥(NumberField.PlaceDecomp.decomp E F w)) h1 K₀ base
   obtain ⟨u, hu⟩ := (ExtCitation.LocalLevel.existsUnique_isLocalFundamentalClass q L (↥(NumberField.PlaceDecomp.decomp E F w)) h1 h2 hsolv K₀ base).exists
   exact ⟨{ q := q, L := L, Φ := Φ, h1 := h1, h2 := h2, h3 := h3, hqw := hqw, K₀ := K₀, base := base, θ := θ, hθ := hθ, u := u, hu := hu }⟩
-
-noncomputable def chosen (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    (w : HeightOneSpectrum (𝓞 F)) : BridgeFC E F w :=
-  Classical.choice (nonempty_bridgeFC E F w)
 
 end NumberField.PlaceDecomp.FCFamily
 p2m_reactivate "P2MW.S_NumberField_LevelArith_hasLocalInv_of_hasLocalInv_of_le.NumberField P2MW.S_NumberField_LevelArith_hasLocalInv_of_hasLocalInv_of_le.NumberField.LevelArith P2MW.S_NumberField_LevelArith_hasLocalInv_of_hasLocalInv_of_le.NumberField.LevelArith.N5"

@@ -242,10 +242,6 @@ noncomputable def liftAlgHom : B →ₐ[𝒪] tsze 𝒪 M where
 @[scoped simp] theorem snd_liftAlgHom (r : B) :
     (liftAlgHom x φ r).snd = φ ((RingHom.ker (x : B →+* 𝒪)).toCotangent (δ x r)) := rfl
 
-theorem fstHom_comp_liftAlgHom :
-    (fstHom 𝒪 𝒪 M).comp (liftAlgHom x φ) = x := by
-  ext r; rfl
-
 end LiftAlgHom
 
 section ModuleFinite
@@ -280,11 +276,6 @@ noncomputable def cotOfEntry : B →ₗ[𝒪] (RingHom.ker (x : B →+* 𝒪)).C
 
 theorem cotOfEntry_apply (r : B) :
     cotOfEntry x r = (RingHom.ker (x : B →+* 𝒪)).toCotangent (δ x r) := rfl
-
-theorem snd_liftAlgHom_eq_cotOfEntry {M : Type*} [AddCommGroup M] [Module 𝒪 M]
-    [Module 𝒪ᵐᵒᵖ M] [IsCentralScalar 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) (r : B) :
-    (liftAlgHom x φ r).snd = φ (cotOfEntry x r) := rfl
 
 variable {V : Type} [AddCommGroup V] [Module B V] (b : Module.Basis (Fin 2) B V)
   (G : Type) (ρ : G → V →ₗ[B] V)
@@ -524,39 +515,6 @@ noncomputable def derivOfLift (x : B →ₐ[𝒪] 𝒪) (ψ : B →ₐ[𝒪] tsz
     (hψ : ∀ r : B, (ψ r).fst = algebraMap 𝒪 S (x r)) (i : RingHom.ker (x : B →+* 𝒪)) :
     derivOfLift x ψ hψ ((RingHom.ker (x : B →+* 𝒪)).toCotangent i) = (ψ (i : B)).snd :=
   Ideal.Cotangent.lift_toCotangent _ _ _
-
-theorem sub_algebraMap_mem (x : B →ₐ[𝒪] 𝒪) (r : B) :
-    r - algebraMap 𝒪 B (x r) ∈ RingHom.ker (x : B →+* 𝒪) := by
-  rw [RingHom.mem_ker, map_sub]
-  change x r - x (algebraMap 𝒪 B (x r)) = 0
-  rw [AlgHom.commutes, Algebra.algebraMap_self_apply, sub_self]
-
-theorem snd_eq_derivOfLift (x : B →ₐ[𝒪] 𝒪) (ψ : B →ₐ[𝒪] tsze S S)
-    (hψ : ∀ r : B, (ψ r).fst = algebraMap 𝒪 S (x r)) (r : B) :
-    (ψ r).snd = derivOfLift x ψ hψ
-      ((RingHom.ker (x : B →+* 𝒪)).toCotangent ⟨r - algebraMap 𝒪 B (x r), sub_algebraMap_mem x r⟩) := by
-  rw [derivOfLift_toCotangent, map_sub, snd_sub, AlgHom.commutes, algebraMap_eq_inl', snd_inl, sub_zero]
-
-theorem ext_of_derivOfLift_eq (x : B →ₐ[𝒪] 𝒪) (ψ₁ ψ₂ : B →ₐ[𝒪] tsze S S)
-    (h₁ : ∀ r : B, (ψ₁ r).fst = algebraMap 𝒪 S (x r)) (h₂ : ∀ r : B, (ψ₂ r).fst = algebraMap 𝒪 S (x r))
-    (hD : derivOfLift x ψ₁ h₁ = derivOfLift x ψ₂ h₂) : ψ₁ = ψ₂ := by
-  apply AlgHom.ext
-  intro r
-  apply TrivSqZeroExt.ext
-  · rw [h₁, h₂]
-  · rw [snd_eq_derivOfLift x ψ₁ h₁, snd_eq_derivOfLift x ψ₂ h₂, hD]
-
-theorem derivOfLift_eq_zero_iff (x : B →ₐ[𝒪] 𝒪) (ψ : B →ₐ[𝒪] tsze S S)
-    (hψ : ∀ r : B, (ψ r).fst = algebraMap 𝒪 S (x r)) :
-    derivOfLift x ψ hψ = 0 ↔ ∀ r : B, (ψ r).snd = 0 := by
-  constructor
-  · intro h r
-    rw [snd_eq_derivOfLift x ψ hψ, h, LinearMap.zero_apply]
-  · intro h
-    apply LinearMap.ext
-    intro c
-    obtain ⟨i, rfl⟩ := (RingHom.ker (x : B →+* 𝒪)).toCotangent_surjective c
-    rw [derivOfLift_toCotangent, h, LinearMap.zero_apply]
 
 end WCOTInvDict
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_length_level_quotient_le_of_isUnramifiedAt.WCOTTameD P2MW.S_GaloisRep_DeformationRingData_length_level_quotient_le_of_isUnramifiedAt.WCOTInvDict"

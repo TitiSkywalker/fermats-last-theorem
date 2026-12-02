@@ -24,9 +24,6 @@ def idx (i : ℕ) : K.Idx i ≃ K'.Idx i where
   left_inv s := Subtype.ext (funext fun j => e.symm_apply_apply (s.1 j))
   right_inv s' := Subtype.ext (funext fun j => e.apply_symm_apply (s'.1 j))
 
-theorem idx_face {i : ℕ} (s : K.Idx (i + 1)) (j : Fin (i + 2)) :
-    idx K K' e i (K.face s j) = K'.face (idx K K' e (i + 1) s) j := rfl
-
 variable (hU : ∀ i, K'.U (e i) = K.U i)
 
 include hU in

@@ -27,14 +27,6 @@ lemma g_zero : g 0 = 1 := by
   rw [g₀.one_of_mem_closedBall (Metric.mem_closedBall_self g₀.rIn_pos.le)]
   simp
 
-lemma g_eq_zero {x : ℝ} (hx : 2 ≤ |x|) : g x = 0 := by
-  unfold g
-  have : (g₀ : ℝ → ℝ) x = 0 := by
-    rw [← Function.notMem_support, g₀.support_eq]
-    simp only [Metric.mem_ball, dist_zero_right, Real.norm_eq_abs, not_lt]
-    exact hx
-  rw [this]; simp
-
 lemma conj_g (x : ℝ) : conj (g x) = g x := by unfold g; exact Complex.conj_ofReal _
 
 lemma g_integrable : Integrable g := g_continuous.integrable_of_hasCompactSupport g_hasCompactSupport

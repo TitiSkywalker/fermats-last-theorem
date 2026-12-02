@@ -29,34 +29,9 @@ namespace Nat
 p2m_export "Nat" "prime_iff log count divisors Prime Prime.factorization_self prime_iff_prime_int eq_zero_or_pos card_fin cast_zero card_congr all zero"
 p2m_open "Nat"
 
-noncomputable def placesOf (ℓ : ℕ) : Finset (HeightOneSpectrum (𝓞 ℚ)) :=
-  if h : (Ideal.span {(ℓ : 𝓞 ℚ)} : Ideal (𝓞 ℚ)) = ⊥ then ∅ else (Ideal.finite_factors h).toFinset
-
 theorem span_natCast_ne_bot {ℓ : ℕ} (hℓ : ℓ ≠ 0) : (Ideal.span {(ℓ : 𝓞 ℚ)} : Ideal (𝓞 ℚ)) ≠ ⊥ := by
   rw [Ne, Ideal.span_singleton_eq_bot]
   exact_mod_cast hℓ
-
-theorem mem_placesOf_iff {ℓ : ℕ} (hℓ : ℓ ≠ 0) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    v ∈ placesOf ℓ ↔ (ℓ : 𝓞 ℚ) ∈ v.asIdeal := by
-  rw [placesOf, dif_neg (span_natCast_ne_bot hℓ), Set.Finite.mem_toFinset, Set.mem_setOf_eq,
-    Ideal.dvd_span_singleton]
-
-theorem inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf {ℓ : ℕ} (hℓ : ℓ ≠ 0)
-    {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∉ placesOf ℓ) :
-    algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ := by
-  rw [mem_placesOf_iff hℓ] at hv
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers,
-    show Valued.v (algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹)) = v.valuation ℚ ((ℓ : ℚ)⁻¹) from
-      HeightOneSpectrum.valuedAdicCompletion_eq_valuation' v _, map_inv₀]
-  have h1 : v.valuation ℚ (ℓ : ℚ) = 1 := by
-    have : (ℓ : ℚ) = algebraMap (𝓞 ℚ) ℚ (ℓ : 𝓞 ℚ) := by simp
-    rw [this, HeightOneSpectrum.valuation_of_algebraMap]
-    have hle := v.intValuation_le_one (ℓ : 𝓞 ℚ)
-    have hnlt : ¬ v.intValuation (ℓ : 𝓞 ℚ) < 1 := by
-      rw [HeightOneSpectrum.intValuation_lt_one_iff_mem]
-      exact hv
-    exact le_antisymm hle (not_lt.mp hnlt)
-  rw [h1, inv_one]
 
 theorem isMaximal_span_natCast_of_prime {p : ℕ} (hp : p.Prime) :
     (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsMaximal := by
@@ -69,15 +44,6 @@ theorem isMaximal_span_natCast_of_prime {p : ℕ} (hp : p.Prime) :
   have hprime : (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsPrime := (Ideal.span_singleton_prime hpO.ne_zero).mpr hpO
   exact hprime.isMaximal (span_natCast_ne_bot hp.ne_zero)
 
-theorem HeightOneSpectrum.eq_of_natCast_prime_mem {p : ℕ} (hp : p.Prime) {v v' : HeightOneSpectrum (𝓞 ℚ)}
-    (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) (hv' : (p : 𝓞 ℚ) ∈ v'.asIdeal) : v = v' := by
-  have hmax := isMaximal_span_natCast_of_prime hp
-  have h1 : v.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv)).symm
-  have h2 : v'.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v'.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv')).symm
-  exact HeightOneSpectrum.ext (h1.trans h2.symm)
-
 end Nat
 
 namespace HeckeLocal
@@ -85,16 +51,6 @@ namespace HeckeLocal
 variable {a b : ℚ}
 
 local notation "ℍ𝔸" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
-
-def boxGen (Λ : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ𝔸 :=
-  {x | ∃ z ∈ Λ, ∃ c : FiniteAdeleRing (𝓞 ℚ) ℚ,
-      (∀ v : HeightOneSpectrum (𝓞 ℚ), c v ∈ v.adicCompletionIntegers ℚ) ∧ x = z ⊗ₜ[ℚ] c}
-
-theorem mem_box_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ𝔸} :
-    x ∈ Submodule.finiteAdeleBox Λ ↔ x ∈ Submodule.span ℤ (boxGen Λ) := by
-  have : Submodule.finiteAdeleBox Λ = (Submodule.span ℤ (boxGen Λ)).toAddSubgroup := by
-    rw [Submodule.span_int_eq_addSubgroupClosure]; rfl
-  rw [this]; rfl
 
 def localBoxGen (Λ : Submodule ℤ ℍ[ℚ, a, b]) (v : HeightOneSpectrum (𝓞 ℚ)) : Set (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :=
   {x | ∃ z ∈ Λ, ∃ c : v.adicCompletion ℚ, c ∈ v.adicCompletionIntegers ℚ ∧ x = z ⊗ₜ[ℚ] c}
@@ -104,55 +60,6 @@ theorem mem_localBox_iff_span {Λ : Submodule ℤ ℍ[ℚ, a, b]} {v : HeightOne
   have : Submodule.localBox Λ v = (Submodule.span ℤ (localBoxGen Λ v)).toAddSubgroup := by
     rw [Submodule.span_int_eq_addSubgroupClosure]; rfl
   rw [this]; rfl
-
-theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {x : ℍ𝔸} (hx : x ∈ Submodule.finiteAdeleBox Λ) :
-    Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v x ∈ Submodule.localBox Λ v := by
-  rw [mem_box_iff] at hx
-  rw [mem_localBox_iff_span]
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
-  | zero => rw [map_zero]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
-
-theorem tmul_one_mul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) :
-    ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * x ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span] at hx ⊢
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c * c', mul_mem hc hc', ?_⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
-
-theorem map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet {Λ : Submodule ℤ ℍ[ℚ, a, b]}
-    (ℓ : ℕ) {h : (ℍ𝔸)ˣ} (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hℓv : algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ) :
-    Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v).toRingHom.toMonoidHom h ∈ Submodule.localBoxUnits Λ v := by
-  obtain ⟨h1, h2, -, h4⟩ := hh
-  rcases Nat.eq_zero_or_pos ℓ with rfl | hℓpos
-  · exfalso; apply h4
-    rw [Nat.cast_zero, inv_zero, zero_smul]; exact zero_mem _
-  have hℓ0 : (ℓ : ℚ) ≠ 0 := by exact_mod_cast hℓpos.ne'
-  rw [Submodule.mem_localBoxUnits_iff]
-  refine ⟨finiteAdeleEvalAt_mem_localBox v h1, ?_⟩
-  set f := Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v with hf
-  have e1 : (((Units.map f.toRingHom.toMonoidHom h)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) = f ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) :=
-    Units.coe_map_inv _ _
-  have e2 : f ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) =
-      ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹)) * f ((ℓ : ℚ) • ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-    rw [map_smul, ← Algebra.TensorProduct.algebraMap_apply', ← Algebra.smul_def, smul_smul, inv_mul_cancel₀ hℓ0, one_smul]
-  show (((Units.map f.toRingHom.toMonoidHom h)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ _
-  rw [e1, e2]
-  exact tmul_one_mul_mem_localBox v hℓv (finiteAdeleEvalAt_mem_localBox v h2)
 
 theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     {x y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
@@ -207,18 +114,6 @@ theorem isU_of_mem_of_inv_mem {x : K} (hx : x ∈ 𝒪) (hxi : x⁻¹ ∈ 𝒪) 
 theorem val_lt_one_of_not_isU {x : K} (hx : x ∈ 𝒪) (hu : ¬ IsU 𝒪 x) : val x < 1 :=
   lt_of_le_of_ne (mem_iff_val.mp hx) hu
 
-theorem isU_or_isU_of_isU_add {a₀ a₁ b₀ b₁ : K} (ha₀ : a₀ ∈ 𝒪) (ha₁ : a₁ ∈ 𝒪) (hb₀ : b₀ ∈ 𝒪) (hb₁ : b₁ ∈ 𝒪)
-    (h : IsU 𝒪 (a₀ * b₀ + a₁ * b₁)) : IsU 𝒪 b₀ ∨ IsU 𝒪 b₁ := by
-  by_contra hcon
-  push_neg at hcon
-  have h0 : val (a₀ * b₀) < 1 := by
-    rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (mem_iff_val.mp ha₀)) (val_lt_one_of_not_isU hb₀ hcon.1)
-  have h1 : val (a₁ * b₁) < 1 := by
-    rw [map_mul]; exact lt_of_le_of_lt (mul_le_of_le_one_left' (mem_iff_val.mp ha₁)) (val_lt_one_of_not_isU hb₁ hcon.2)
-  have := Valuation.map_add_lt (val) h0 h1
-  rw [h] at this
-  exact lt_irrefl _ this
-
 def IsInt (𝒪 : ValuationSubring K) (y : Matrix (Fin 2) (Fin 2) K) : Prop := ∀ i j, y i j ∈ 𝒪
 
 def IsIntU (𝒪 : ValuationSubring K) (y : Matrix (Fin 2) (Fin 2) K) : Prop :=
@@ -232,9 +127,6 @@ theorem IsInt.mul {y z : Matrix (Fin 2) (Fin 2) K} (hy : IsInt 𝒪 y) (hz : IsI
 theorem IsInt.one : IsInt 𝒪 (1 : Matrix (Fin 2) (Fin 2) K) := by
   intro i j; rw [Matrix.one_apply]; split_ifs <;> simp [one_mem, zero_mem]
 
-theorem IsInt.smul {y : Matrix (Fin 2) (Fin 2) K} (hy : IsInt 𝒪 y) {c : K} (hc : c ∈ 𝒪) : IsInt 𝒪 (c • y) :=
-  fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hc (hy i j)
-
 theorem IsIntU.isInt_conj_iff {k : Matrix (Fin 2) (Fin 2) K} (hk : IsIntU 𝒪 k) (Y : Matrix (Fin 2) (Fin 2) K) :
     IsInt 𝒪 (k⁻¹ * Y * k) ↔ IsInt 𝒪 Y := by
   have hdet : IsUnit k.det := hk.2.1
@@ -244,30 +136,6 @@ theorem IsIntU.isInt_conj_iff {k : Matrix (Fin 2) (Fin 2) K} (hk : IsIntU 𝒪 k
     rwa [← mul_assoc, ← mul_assoc, Matrix.mul_nonsing_inv _ hdet, one_mul, mul_assoc, Matrix.mul_nonsing_inv _ hdet,
       mul_one] at this
   · intro h; exact (hk.2.2.mul h).mul hk.1
-
-theorem IsIntU.exists_isU_col {k : Matrix (Fin 2) (Fin 2) K} (hk : IsIntU 𝒪 k) (j : Fin 2) :
-    IsU 𝒪 (k 0 j) ∨ IsU 𝒪 (k 1 j) := by
-  have h := congrFun (congrFun (Matrix.nonsing_inv_mul k hk.2.1) j) j
-  rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq] at h
-  exact isU_or_isU_of_isU_add (hk.2.2 j 0) (hk.2.2 j 1) (hk.1 0 j) (hk.1 1 j) (by rw [h]; exact isU_one)
-
-theorem IsIntU.exists_isU_inv_row {k : Matrix (Fin 2) (Fin 2) K} (hk : IsIntU 𝒪 k) (i : Fin 2) :
-    IsU 𝒪 (k⁻¹ i 0) ∨ IsU 𝒪 (k⁻¹ i 1) := by
-  have h := congrFun (congrFun (Matrix.nonsing_inv_mul k hk.2.1) i) i
-  rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq] at h
-
-  have h' : k 0 i * k⁻¹ i 0 + k 1 i * k⁻¹ i 1 = 1 := by rw [mul_comm (k 0 i), mul_comm (k 1 i)]; exact h
-  exact isU_or_isU_of_isU_add (hk.1 0 i) (hk.1 1 i) (hk.2.2 i 0) (hk.2.2 i 1) (by rw [h']; exact isU_one)
-
-theorem IsIntU.smul {k : Matrix (Fin 2) (Fin 2) K} (hk : IsIntU 𝒪 k) {u : K} (hu : IsU 𝒪 u) : IsIntU 𝒪 (u • k) := by
-  refine ⟨hk.1.smul hu.mem, ?_, ?_⟩
-  · rw [Matrix.det_smul, Fintype.card_fin]; exact (hu.ne_zero.isUnit.pow 2).mul hk.2.1
-  · have e : (u • k)⁻¹ = u⁻¹ • k⁻¹ := by
-      have h1 : u • k = (Units.mk0 u hu.ne_zero) • k := rfl
-      rw [h1, Matrix.inv_smul' k (Units.mk0 u hu.ne_zero) hk.2.1, Units.smul_def]
-      simp
-    rw [e]
-    exact hk.2.2.smul hu.inv.mem
 
 theorem IsInt.det_mem {y : Matrix (Fin 2) (Fin 2) K} (hy : IsInt 𝒪 y) : y.det ∈ 𝒪 := by
   rw [Matrix.det_fin_two]; exact sub_mem (mul_mem (hy 0 0) (hy 1 1)) (mul_mem (hy 0 1) (hy 1 0))
@@ -300,9 +168,6 @@ theorem Dm'_inv (hϖ0 : ϖ ≠ 0) : (Dm' ϖ)⁻¹ = Matrix.diagonal ![ϖ⁻¹, (
 theorem det_Dm (hϖ0 : ϖ ≠ 0) : (Dm ϖ).det = ϖ := by simp [Dm, Matrix.det_diagonal]
 theorem det_Dm' (hϖ0 : ϖ ≠ 0) : (Dm' ϖ).det = ϖ := by simp [Dm', Matrix.det_diagonal]
 
-theorem smul_Dm_inv (hϖ0 : ϖ ≠ 0) : ϖ • (Dm ϖ)⁻¹ = Dm' ϖ := by
-  rw [Dm_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, hϖ0]
-
 theorem Dm_inv_conj (hϖ0 : ϖ ≠ 0) (Y : Matrix (Fin 2) (Fin 2) K) :
     (Dm ϖ)⁻¹ * Y * Dm ϖ = !![Y 0 0, ϖ * Y 0 1; ϖ⁻¹ * Y 1 0, Y 1 1] := by
   rw [Dm_inv hϖ0, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
@@ -311,19 +176,8 @@ theorem Dm'_inv_conj (hϖ0 : ϖ ≠ 0) (Y : Matrix (Fin 2) (Fin 2) K) :
     (Dm' ϖ)⁻¹ * Y * Dm' ϖ = !![Y 0 0, ϖ⁻¹ * Y 0 1; ϖ * Y 1 0, Y 1 1] := by
   rw [Dm'_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
 
-theorem Dm_inv_mul_mul_Dm' (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) :
-    (Dm ϖ)⁻¹ * k * Dm' ϖ = !![ϖ * k 0 0, k 0 1; k 1 0, ϖ⁻¹ * k 1 1] := by
-  rw [Dm_inv hϖ0, Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
-
-theorem Dm'_inv_mul_mul_Dm (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) :
-    (Dm' ϖ)⁻¹ * k * Dm ϖ = !![ϖ⁻¹ * k 0 0, k 0 1; k 1 0, ϖ * k 1 1] := by
-  rw [Dm'_inv hϖ0, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm, hϖ0]
-
 theorem mul_Dm' (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) : k * Dm' ϖ = !![ϖ * k 0 0, k 0 1; ϖ * k 1 0, k 1 1] := by
   rw [Dm']; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm]
-
-theorem mul_Dm_inv (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) : k * (Dm ϖ)⁻¹ = !![k 0 0, ϖ⁻¹ * k 0 1; k 1 0, ϖ⁻¹ * k 1 1] := by
-  rw [Dm_inv hϖ0]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm]
 
 theorem Dm_mul (hϖ0 : ϖ ≠ 0) (k : Matrix (Fin 2) (Fin 2) K) : Dm ϖ * k = !![k 0 0, k 0 1; ϖ * k 1 0, ϖ * k 1 1] := by
   rw [Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
@@ -338,111 +192,6 @@ theorem isIw_iff_isInt_and (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) {y : Matrix (Fi
   · simpa using mul_mem hϖ (hy 0 1)
   · simpa using h
   · simpa using hy 1 1
-
-theorem normalForm (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hmax : ∀ x : K, x ∈ 𝒪 → ¬ IsU 𝒪 x → ϖ⁻¹ * x ∈ 𝒪) (y : Matrix (Fin 2) (Fin 2) K) (hy : IsUnit y.det)
-    (h1 : IsIw 𝒪 ϖ y) (h2 : IsIw 𝒪 ϖ (ϖ • y⁻¹))
-    (hii : ∀ Y : Matrix (Fin 2) (Fin 2) K, IsInt 𝒪 ((Dm ϖ)⁻¹ * (y⁻¹ * Y * y) * Dm ϖ) ↔ IsInt 𝒪 Y)
-    (hiii : ¬ ∀ Y : Matrix (Fin 2) (Fin 2) K, IsInt 𝒪 (y⁻¹ * Y * y) ↔ IsInt 𝒪 ((Dm ϖ)⁻¹ * Y * Dm ϖ)) :
-    ∃ k : Matrix (Fin 2) (Fin 2) K, IsIntU 𝒪 k ∧ IsU 𝒪 (k 1 1) ∧ y = k * Dm' ϖ := by
-
-  have hDdet : IsUnit (Dm ϖ).det := by rw [det_Dm hϖ0]; exact hϖ0.isUnit
-  set g : Matrix (Fin 2) (Fin 2) K := y * Dm ϖ with hg
-  have hgdet : IsUnit g.det := by rw [hg, Matrix.det_mul]; exact hy.mul hDdet
-  have hginv : g⁻¹ = (Dm ϖ)⁻¹ * y⁻¹ := by rw [hg, Matrix.mul_inv_rev]
-  have hgconj : ∀ M : Matrix (Fin 2) (Fin 2) K, IsInt 𝒪 M → IsInt 𝒪 (g⁻¹ * M * g) := by
-    intro M hM
-    have := (hii M).mpr hM
-    rwa [hginv, hg, ← mul_assoc, ← mul_assoc, mul_assoc ((Dm ϖ)⁻¹ * y⁻¹)] at *
-
-  have hginvdet : (g⁻¹).det ≠ 0 := by rw [Matrix.det_nonsing_inv, Ring.inverse_eq_inv']; exact inv_ne_zero hgdet.ne_zero
-  let G : GL (Fin 2) K := Matrix.GeneralLinearGroup.mkOfDetNeZero (g⁻¹) hginvdet
-  have hGcoe : ((G : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = g⁻¹ := rfl
-  have hGinv : ((G⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = g := by
-    rw [Matrix.coe_units_inv, hGcoe, Matrix.nonsing_inv_nonsing_inv _ hgdet]
-  obtain ⟨c, hc1, hc2⟩ :=
-    Matrix.GeneralLinearGroup.exists_forall_inv_mul_apply_mem_and_mul_inv_apply_mem_of_forall_conj_apply_mem 𝒪 G
-      (fun M hM i j => by rw [hGcoe, hGinv]; exact hgconj M hM i j)
-  simp only [hGcoe, hGinv] at hc1 hc2
-
-  have hc0 : (c : K) ≠ 0 := c.ne_zero
-  have hk₀ : IsIntU 𝒪 ((c : K) • g) := by
-    refine ⟨fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact hc2 i j, ?_, ?_⟩
-    · rw [Matrix.det_smul, Fintype.card_fin]; exact (hc0.isUnit.pow 2).mul hgdet
-    · have e : ((c : K) • g)⁻¹ = (c : K)⁻¹ • g⁻¹ := by
-        rw [show (c : K) • g = c • g from rfl, Matrix.inv_smul' g c hgdet, Units.smul_def, Units.val_inv_eq_inv_val]
-      rw [e]; intro i j; rw [Matrix.smul_apply, smul_eq_mul, ← Units.val_inv_eq_inv_val]; exact hc1 i j
-
-  have hyeq : y = (c : K)⁻¹ • (((c : K) • g) * (Dm ϖ)⁻¹) := by
-    rw [Matrix.smul_mul, smul_smul, inv_mul_cancel₀ hc0, one_smul, hg, mul_assoc, Matrix.mul_nonsing_inv _ hDdet, mul_one]
-  set k₀ := (c : K) • g with hk₀def
-
-  have ha : (c : K)⁻¹ * ϖ⁻¹ ∈ 𝒪 := by
-    have hcol : ∀ i, y i 1 = (c : K)⁻¹ * ϖ⁻¹ * k₀ i 1 := by
-      intro i; rw [hyeq, Matrix.smul_apply, smul_eq_mul, mul_Dm_inv hϖ0]
-      fin_cases i <;> simp [mul_assoc, mul_comm, mul_left_comm]
-    rcases hk₀.exists_isU_col 1 with hu | hu
-    · have := mul_mem (h1.1 0 1) hu.inv.mem
-      rwa [hcol 0, mul_assoc, mul_inv_cancel₀ hu.ne_zero, mul_one] at this
-    · have := mul_mem (h1.1 1 1) hu.inv.mem
-      rwa [hcol 1, mul_assoc, mul_inv_cancel₀ hu.ne_zero, mul_one] at this
-
-  have hyinv : y⁻¹ = (c : K) • (Dm ϖ * k₀⁻¹) := by
-    rw [hyeq, show ((c : K)⁻¹ • (k₀ * (Dm ϖ)⁻¹)) = (c⁻¹ : Kˣ) • (k₀ * (Dm ϖ)⁻¹) from by rw [Units.smul_def, Units.val_inv_eq_inv_val],
-      Matrix.inv_smul' _ c⁻¹ (by rw [Matrix.det_mul, Matrix.det_nonsing_inv, Ring.inverse_eq_inv']; exact hk₀.2.1.mul hDdet.ne_zero.isUnit.inv),
-      inv_inv, Matrix.mul_inv_rev, Matrix.nonsing_inv_nonsing_inv _ hDdet, Units.smul_def]
-  have hb : ϖ * (c : K) ∈ 𝒪 := by
-    have hrow : ∀ j, (ϖ • y⁻¹) 0 j = ϖ * (c : K) * k₀⁻¹ 0 j := by
-      intro j; rw [hyinv, Matrix.smul_apply, Matrix.smul_apply, smul_eq_mul, smul_eq_mul, Dm_mul hϖ0]
-      fin_cases j <;> simp [mul_assoc]
-    rcases hk₀.exists_isU_inv_row 0 with hu | hu
-    · have := mul_mem (h2.1 0 0) hu.inv.mem
-      rwa [hrow 0, mul_assoc, mul_inv_cancel₀ hu.ne_zero, mul_one] at this
-    · have := mul_mem (h2.1 0 1) hu.inv.mem
-      rwa [hrow 1, mul_assoc, mul_inv_cancel₀ hu.ne_zero, mul_one] at this
-
-  have hu : IsU 𝒪 (ϖ * (c : K)) :=
-    isU_of_mem_of_inv_mem hb (by rwa [_root_.mul_inv_rev]) (mul_ne_zero hϖ0 hc0)
-  refine ⟨(ϖ * (c : K))⁻¹ • k₀, hk₀.smul hu.inv, ?_, ?_⟩
-  rotate_left
-  ·
-    rw [Matrix.smul_mul, hyeq, ← smul_Dm_inv hϖ0, Matrix.mul_smul, smul_smul, _root_.mul_inv_rev, mul_assoc, inv_mul_cancel₀ hϖ0, mul_one]
-  ·
-    by_contra hnu
-    apply hiii
-    set k := (ϖ * (c : K))⁻¹ • k₀ with hkdef
-    have hk : IsIntU 𝒪 k := hk₀.smul hu.inv
-    have hyk : y = k * Dm' ϖ := by
-      rw [hkdef, Matrix.smul_mul, hyeq, ← smul_Dm_inv hϖ0, Matrix.mul_smul, smul_smul, _root_.mul_inv_rev, mul_assoc, inv_mul_cancel₀ hϖ0, mul_one]
-
-    have hdiv : ϖ⁻¹ * k 1 1 ∈ 𝒪 := hmax _ (hk.1 1 1) hnu
-    have hkdet : IsU 𝒪 k.det := hk.isU_det
-    set Z := (Dm ϖ)⁻¹ * k * Dm' ϖ with hZ
-    have hZdet : IsUnit Z.det := by
-      rw [hZ, Matrix.det_mul, Matrix.det_mul, Matrix.det_nonsing_inv, det_Dm hϖ0, det_Dm' hϖ0, Ring.inverse_eq_inv']
-      exact (hϖ0.isUnit.inv.mul hk.2.1).mul hϖ0.isUnit
-    have hZint : IsInt 𝒪 Z := by
-      rw [hZ, Dm_inv_mul_mul_Dm' hϖ0]
-      intro i j; fin_cases i <;> fin_cases j
-      · simpa using mul_mem hϖ (hk.1 0 0)
-      · simpa using hk.1 0 1
-      · simpa using hk.1 1 0
-      · simpa using hdiv
-    have hZinv : Z⁻¹ = (Dm' ϖ)⁻¹ * k⁻¹ * Dm ϖ := by
-      rw [hZ, Matrix.mul_inv_rev, Matrix.mul_inv_rev, Matrix.nonsing_inv_nonsing_inv _ hDdet, mul_assoc]
-    have hZinvint : IsInt 𝒪 Z⁻¹ := by
-      rw [hZinv, Dm'_inv_mul_mul_Dm hϖ0, inv_fin_two k hk.2.1]
-      intro i j; fin_cases i <;> fin_cases j
-      · simpa [mul_comm, mul_left_comm, mul_assoc] using mul_mem hdiv hkdet.inv.mem
-      · simpa using mul_mem hkdet.inv.mem (neg_mem (hk.1 0 1))
-      · simpa using mul_mem hkdet.inv.mem (neg_mem (hk.1 1 0))
-      · simpa [mul_comm, mul_left_comm] using mul_mem hϖ (mul_mem hkdet.inv.mem (hk.1 0 0))
-    have hZU : IsIntU 𝒪 Z := ⟨hZint, hZdet, hZinvint⟩
-
-    have hyZ : y = Dm ϖ * Z := by rw [hZ, ← mul_assoc, ← mul_assoc, Matrix.mul_nonsing_inv _ hDdet, one_mul, hyk]
-    intro Y
-    rw [hyZ, Matrix.mul_inv_rev, show Z⁻¹ * (Dm ϖ)⁻¹ * Y * (Dm ϖ * Z) = Z⁻¹ * ((Dm ϖ)⁻¹ * Y * Dm ϖ) * Z by
-      simp only [mul_assoc]]
-    exact hZU.isInt_conj_iff _
 
 def IsB (𝒪 : ValuationSubring K) (ϖ : K) (z : Matrix (Fin 2) (Fin 2) K) : Prop := IsIw 𝒪 ϖ z ∧ IsUnit z.det ∧ IsIw 𝒪 ϖ z⁻¹
 
@@ -474,36 +223,6 @@ theorem not_isIw_yRep_inv (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hϖu : ¬ IsU �
 theorem not_isIw_smul_yRep (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hϖu : ¬ IsU 𝒪 ϖ) (t : K) : ¬ IsIw 𝒪 ϖ (ϖ⁻¹ • yRep ϖ t) := by
   intro h
   have := h.1 1 1; simp [yRep] at this
-  exact hϖu (isU_of_mem_of_inv_mem hϖ this hϖ0)
-
-theorem isInt_conj_yRep_Dm_iff (hϖ0 : ϖ ≠ 0) {t : K} (ht : t ∈ 𝒪) (Y : Matrix (Fin 2) (Fin 2) K) :
-    IsInt 𝒪 ((Dm ϖ)⁻¹ * ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) * Dm ϖ) ↔ IsInt 𝒪 Y := by
-
-  have hU : IsIntU 𝒪 !![(1 : K), t; 0, 1] := by
-    refine ⟨fun i j => ?_, by simp [Matrix.det_fin_two], ?_⟩
-    · fin_cases i <;> fin_cases j <;> simp [ht, one_mem, zero_mem]
-    · rw [inv_fin_two _ (by simp [Matrix.det_fin_two])]
-      intro i j; fin_cases i <;> fin_cases j <;> simp [Matrix.det_fin_two, ht, neg_mem, one_mem, zero_mem]
-  have hyD : yRep ϖ t * Dm ϖ = ϖ • !![(1 : K), t; 0, 1] := by
-    rw [yRep, Dm]; ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal, mul_comm]
-  have e : (Dm ϖ)⁻¹ * ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) * Dm ϖ = (!![(1 : K), t; 0, 1])⁻¹ * Y * !![(1 : K), t; 0, 1] := by
-    have h1 : (Dm ϖ)⁻¹ * (yRep ϖ t)⁻¹ = (yRep ϖ t * Dm ϖ)⁻¹ := by rw [Matrix.mul_inv_rev]
-    calc (Dm ϖ)⁻¹ * ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) * Dm ϖ
-        = ((Dm ϖ)⁻¹ * (yRep ϖ t)⁻¹) * Y * (yRep ϖ t * Dm ϖ) := by simp only [mul_assoc]
-      _ = (ϖ • !![(1 : K), t; 0, 1])⁻¹ * Y * (ϖ • !![(1 : K), t; 0, 1]) := by rw [h1, hyD]
-      _ = (!![(1 : K), t; 0, 1])⁻¹ * Y * !![(1 : K), t; 0, 1] := by
-          rw [show ϖ • !![(1 : K), t; 0, 1] = (Units.mk0 ϖ hϖ0) • !![(1 : K), t; 0, 1] from rfl,
-            Matrix.inv_smul' _ (Units.mk0 ϖ hϖ0) hU.2.1, Matrix.smul_mul, Matrix.mul_smul, Matrix.smul_mul, smul_smul, mul_inv_cancel, one_smul]
-  rw [e]; exact hU.isInt_conj_iff Y
-
-theorem not_forall_isInt_conj_yRep_iff (hϖ0 : ϖ ≠ 0) (hϖ : ϖ ∈ 𝒪) (hϖu : ¬ IsU 𝒪 ϖ) (t : K) :
-    ¬ ∀ Y : Matrix (Fin 2) (Fin 2) K, IsInt 𝒪 ((yRep ϖ t)⁻¹ * Y * yRep ϖ t) ↔ IsInt 𝒪 ((Dm ϖ)⁻¹ * Y * Dm ϖ) := by
-  intro h
-  have h1 := (h !![(0 : K), 1; 0, 0]).mpr (by
-    rw [Dm_inv_conj hϖ0]; intro i j; fin_cases i <;> fin_cases j <;> simp [hϖ, one_mem, zero_mem])
-  have := h1 0 1
-  rw [yRep_inv hϖ0, yRep] at this
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at this
   exact hϖu (isU_of_mem_of_inv_mem hϖ this hϖ0)
 
 theorem isB_conj_unipotent_iff (hϖ0 : ϖ ≠ 0) {s : K} (hs : s ∈ 𝒪) :
@@ -946,25 +665,6 @@ open Matrix
 
 variable {K : Type*} [Field K] {𝒪 : ValuationSubring K} {ϖ : K}
 
-theorem IsIw.mul' (hϖ0 : ϖ ≠ 0) {y z : Matrix (Fin 2) (Fin 2) K} (hy : IsIw 𝒪 ϖ y) (hz : IsIw 𝒪 ϖ z) :
-    IsIw 𝒪 ϖ (y * z) := by
-  refine ⟨hy.1.mul hz.1, ?_⟩
-  have e : (y * z) 1 0 = y 1 0 * z 0 0 + y 1 1 * z 1 0 := by
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
-  rw [e, mul_add, ← mul_assoc, ← mul_assoc, mul_comm ϖ⁻¹ (y 1 1), mul_assoc (y 1 1)]
-  exact add_mem (mul_mem hy.2 (hz.1 0 0)) (mul_mem (hy.1 1 1) hz.2)
-
-theorem IsB.mul' (hϖ0 : ϖ ≠ 0) {y z : Matrix (Fin 2) (Fin 2) K} (hy : IsB 𝒪 ϖ y) (hz : IsB 𝒪 ϖ z) :
-    IsB 𝒪 ϖ (y * z) := by
-  refine ⟨hy.1.mul' hϖ0 hz.1, by rw [Matrix.det_mul]; exact hy.2.1.mul hz.2.1, ?_⟩
-  rw [Matrix.mul_inv_rev]
-  exact hz.2.2.mul' hϖ0 hy.2.2
-
-theorem IsB.inv' {z : Matrix (Fin 2) (Fin 2) K} (hz : IsB 𝒪 ϖ z) : IsB 𝒪 ϖ z⁻¹ := by
-  refine ⟨hz.2.2, ?_, ?_⟩
-  · rw [Matrix.det_nonsing_inv]; exact hz.2.1.ringInverse
-  · rw [Matrix.nonsing_inv_nonsing_inv _ hz.2.1]; exact hz.1
-
 theorem IsB.isIntU {z : Matrix (Fin 2) (Fin 2) K} (hz : IsB 𝒪 ϖ z) : IsIntU 𝒪 z := ⟨hz.1.1, hz.2.1, hz.2.2.1⟩
 
 theorem isB_upper (hϖ0 : ϖ ≠ 0) {s : K} (hs : s ∈ 𝒪) : IsB 𝒪 ϖ !![(1 : K), s; 0, 1] := by
@@ -976,9 +676,6 @@ theorem isB_upper (hϖ0 : ϖ ≠ 0) {s : K} (hs : s ∈ 𝒪) : IsB 𝒪 ϖ !![(
   · rw [hinv]
     refine ⟨fun i j => ?_, by simp⟩
     fin_cases i <;> fin_cases j <;> simp [hs, neg_mem, one_mem, zero_mem]
-
-theorem upper_mul_yRep (t t' : K) : !![(1 : K), t' - t; 0, 1] * yRep ϖ t = yRep ϖ t' := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [yRep, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem isU_add_of_lt {x y : K} (hy : IsU 𝒪 y) (hx : 𝒪.valuation x < 1) : IsU 𝒪 (x + y) := by
   unfold IsU at *
@@ -1307,29 +1004,6 @@ theorem clause_i_iff (g : (Dv)ˣ) :
   haveI : CharZero (Kv) := charZero_of_injective_algebraMap (algebraMap ℚ (Kv)).injective
   simp only [mem_Sv_iff v φ hR n q hq0 hq hRv hR'v, psiP_ratSmul v φ hP hφ, psiP_units_inv v φ hP, Rat.cast_inv,
     Rat.cast_natCast]
-
-include hq0 hRv hR'v hP in
-
-theorem clause_ii_iff (g : (Dv)ˣ) :
-    (∀ x : Dv, ((g⁻¹ : (Dv)ˣ) : Dv) * x * g ∈ Submodule.localBox (Submodule.conjByFiniteIdele R n) v ↔ x ∈ Submodule.localBox R v) ↔
-      (∀ Y : Matrix (Fin 2) (Fin 2) Kv, IsInt (Ov) ((Dm ϖ)⁻¹ * ((ψ g)⁻¹ * Y * ψ g) * Dm ϖ) ↔ IsInt (Ov) Y) := by
-  constructor
-  · intro h Y
-    obtain ⟨x, rfl⟩ := psiP_surj v φ hP Y
-    rw [← hRv x, ← h x, hR'v, psiP_mul v φ hP, psiP_mul v φ hP, psiP_units_inv v φ hP]
-  · intro h x
-    rw [hR'v, hRv, psiP_mul v φ hP, psiP_mul v φ hP, psiP_units_inv v φ hP]
-    exact h _
-
-include hq0 hRv hR'v hP in
-
-theorem clause_iii_iff (g : (Dv)ˣ) :
-    (¬ ∀ x : Dv, ((g⁻¹ : (Dv)ˣ) : Dv) * x * g ∈ Submodule.localBox R v ↔ x ∈ Submodule.localBox (Submodule.conjByFiniteIdele R n) v) ↔
-      (¬ ∀ Y : Matrix (Fin 2) (Fin 2) Kv, IsInt (Ov) ((ψ g)⁻¹ * Y * ψ g) ↔ IsInt (Ov) ((Dm ϖ)⁻¹ * Y * Dm ϖ)) := by
-  refine not_congr ⟨fun h Y => ?_, fun h x => ?_⟩
-  · obtain ⟨x, rfl⟩ := psiP_surj v φ hP Y
-    rw [← psiP_units_inv v φ hP, ← psiP_mul v φ hP, ← psiP_mul v φ hP, ← hRv, ← hR'v]; exact h x
-  · rw [hRv, hR'v, psiP_mul v φ hP, psiP_mul v φ hP, psiP_units_inv v φ hP]; exact h _
 
 end dict
 

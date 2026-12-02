@@ -28,22 +28,6 @@ set_option linter.unusedVariables false
 
 namespace S2Mul
 
-theorem mul_coe_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
-    {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (ht : t₁ = t₂)
-    (P₁ Q₁ : SchemeHomOver t₁ f) (P₂ Q₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) (hQ : Q₁.1 = Q₂.1) :
-    (L.mul t₁ P₁ Q₁).1 = (L.mul t₂ P₂ Q₂).1 := by
-  subst ht
-  rw [Subtype.ext hP, Subtype.ext hQ]
-
-theorem mul_coe_comp {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
-    {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (P Q : SchemeHomOver t f) :
-    ψ ≫ (L.mul t P Q).1 =
-      (L.mul (ψ ≫ t) ⟨ψ ≫ P.1, by rw [Category.assoc, P.2]⟩ ⟨ψ ≫ Q.1, by rw [Category.assoc, Q.2]⟩).1 := by
-  have h := congrArg Subtype.val (L.mul_natural t (ψ ≫ t) ψ rfl P Q)
-  simp only [schemeHomOverComp_coe] at h
-  rw [h]
-  rfl
-
 section trunc
 
 variable (R : Type) [CommRing R] [IsLocalRing R]
@@ -96,9 +80,7 @@ noncomputable def P₂ : pullback (pullback.fst fZ fZ ≫ fZ) (sR R n) ⟶ A :=
       have hc : pullback.fst fZ fZ ≫ fZ = pullback.snd fZ fZ ≫ fZ := pullback.condition
       rw [Category.assoc, ← hc]; exact pullback.condition)
 
-theorem P₁_j : P₁ fZ n fA j h ≫ j = pullback.fst _ _ ≫ pullback.fst _ _ := IsPullback.lift_fst _ _ _ _
 theorem P₁_f : P₁ fZ n fA j h ≫ fA = pullback.snd _ _ := IsPullback.lift_snd _ _ _ _
-theorem P₂_j : P₂ fZ n fA j h ≫ j = pullback.fst _ _ ≫ pullback.snd _ _ := IsPullback.lift_fst _ _ _ _
 theorem P₂_f : P₂ fZ n fA j h ≫ fA = pullback.snd _ _ := IsPullback.lift_snd _ _ _ _
 
 noncomputable def M : pullback (pullback.fst fZ fZ ≫ fZ) (sR R n) ⟶ A :=
@@ -109,58 +91,14 @@ theorem M_f : M fZ n fA L j h ≫ fA = pullback.snd _ _ := (L.mul _ _ _).2
 noncomputable def φ : pullback (pullback.fst fZ fZ ≫ fZ) (sR R n) ⟶ pullback fZ (sR R n) :=
   pullback.lift (M fZ n fA L j h ≫ j) (pullback.snd _ _) (by rw [Category.assoc, h.w, ← Category.assoc, M_f])
 
-theorem φ_fst : φ fZ n fA L j h ≫ pullback.fst _ _ = M fZ n fA L j h ≫ j := pullback.lift_fst _ _ _
-theorem φ_snd : φ fZ n fA L j h ≫ pullback.snd _ _ = pullback.snd _ _ := pullback.lift_snd _ _ _
-
-theorem lift_φ_fst {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (R ⧸ IsLocalRing.maximalIdeal R ^ (n + 1))))
-    (P Q : SchemeHomOver t' fA) :
-    pullback.lift (pullback.lift (P.1 ≫ j) (Q.1 ≫ j) (by rw [Category.assoc, h.w, ← Category.assoc, P.2, Category.assoc, h.w,
-        ← Category.assoc, Q.2])) t'
-        (by rw [pullback.lift_fst_assoc, Category.assoc, h.w, ← Category.assoc, P.2]) ≫
-      φ fZ n fA L j h ≫ pullback.fst _ _ = (L.mul t' P Q).1 ≫ j := by
-  rw [φ_fst, ← Category.assoc]
-  congr 1
-  rw [M, mul_coe_comp]
-  refine mul_coe_congr L (pullback.lift_snd _ _ _) _ _ _ _ ?_ ?_
-  · apply h.hom_ext
-    · rw [Category.assoc, P₁_j, ← Category.assoc, pullback.lift_fst, pullback.lift_fst]
-    · rw [Category.assoc, P₁_f, pullback.lift_snd, P.2]
-  · apply h.hom_ext
-    · rw [Category.assoc, P₂_j, ← Category.assoc, pullback.lift_fst, pullback.lift_snd]
-    · rw [Category.assoc, P₂_f, pullback.lift_snd, Q.2]
-
 end edata
 
 section ptgroup
-
-theorem inv_coe_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
-    {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (ht : t₁ = t₂)
-    (P₁ : SchemeHomOver t₁ f) (P₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) :
-    (L.inv t₁ P₁).1 = (L.inv t₂ P₂).1 := by
-  subst ht
-  rw [Subtype.ext hP]
 
 theorem one_coe_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
     {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (ht : t₁ = t₂) :
     (L.one t₁).1 = (L.one t₂).1 := by
   subst ht; rfl
-
-theorem inv_natural {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
-    {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t f) :
-    schemeHomOverComp ψ hψ (L.inv t x) = L.inv t' (schemeHomOverComp ψ hψ x) := by
-  have h1 : L.mul t' (schemeHomOverComp ψ hψ (L.inv t x)) (schemeHomOverComp ψ hψ x) = L.one t' := by
-    rw [← L.mul_natural, L.inv_mul_cancel, L.one_natural]
-  letI := L.pointGroup t'
-  exact eq_inv_of_mul_eq_one_left h1
-
-theorem inv_coe_eq_comp {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (x : SchemeHomOver t f) :
-    (L.inv t x).1 = x.1 ≫ (L.inv f ⟨𝟙 A, Category.id_comp _⟩).1 := by
-  have h := congrArg Subtype.val (inv_natural L f t x.1 x.2 ⟨𝟙 A, Category.id_comp _⟩)
-  rw [schemeHomOverComp_coe] at h
-  rw [h]
-  exact inv_coe_congr L rfl _ _ (by rw [schemeHomOverComp_coe, Category.comp_id])
 
 variable {S S' : Type} [CommRing S] [CommRing S'] {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
   {f' : A' ⟶ Spec (CommRingCat.of S')} (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
@@ -180,21 +118,6 @@ theorem one_comp_hom {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : (L.o
     rw [← L.one_mul t (L.one t), hmul]
   letI := L'.pointGroup (t ≫ σ)
   have h2 : u = 1 := mul_left_cancel (a := u) (h1.trans (mul_one u).symm)
-  exact congrArg Subtype.val h2
-
-include hmul in
-
-theorem inv_comp_hom {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t f) :
-    (L.inv t P).1 ≫ g =
-      (L'.inv (t ≫ σ) ⟨P.1 ≫ g, by rw [Category.assoc, hg, ← Category.assoc, P.2]⟩).1 := by
-  let v : SchemeHomOver (t ≫ σ) f' := ⟨(L.inv t P).1 ≫ g, by rw [Category.assoc, hg, ← Category.assoc, (L.inv t P).2]⟩
-  let p : SchemeHomOver (t ≫ σ) f' := ⟨P.1 ≫ g, by rw [Category.assoc, hg, ← Category.assoc, P.2]⟩
-  have h1 : L'.mul (t ≫ σ) v p = L'.one (t ≫ σ) := by
-    apply Subtype.ext
-    show (L'.mul (t ≫ σ) v p).1 = (L'.one (t ≫ σ)).1
-    rw [← one_comp_hom L L' σ g hg hmul t, ← L.inv_mul_cancel t P, hmul]
-  letI := L'.pointGroup (t ≫ σ)
-  have h2 : v = p⁻¹ := eq_inv_of_mul_eq_one_left h1
   exact congrArg Subtype.val h2
 
 end ptgroup

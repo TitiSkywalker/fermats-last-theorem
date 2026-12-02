@@ -81,13 +81,6 @@ theorem coe_chart_of_mem {x : P} (h : (mat x).det ≠ 0) :
   rw [chart_of_mem h]; rfl
 
 omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
-theorem chart_flat (g : G) : chart (flat (g : Matrix (Fin 2) (Fin 2) F)) = g := by
-  have h : (mat (flat (g : Matrix (Fin 2) (Fin 2) F))).det ≠ 0 := by
-    rw [mat_flat]; exact (Matrix.GeneralLinearGroup.det_ne_zero g)
-  apply Units.ext
-  rw [coe_chart_of_mem h, mat_flat]
-
-omit [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)] in
 theorem t2Space_GL : T2Space G := by
   haveI : T2Space (Matrix (Fin 2) (Fin 2) F) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → F))
   exact Units.isEmbedding_embedProduct.t2Space
@@ -142,9 +135,6 @@ theorem measurable_chart : Measurable (chart : P → G) := by
       have hx : ¬ ((mat (x : P)).det ≠ 0) := x.2
       simp [Set.domRestrict_apply, chart, hx]
     rw [this]; exact measurable_const
-
-theorem measurable_flat_coe : Measurable fun g : G => flat (g : Matrix (Fin 2) (Fin 2) F) :=
-  (continuous_flat.comp Units.continuous_val).measurable
 
 def Lmat (g : Matrix (Fin 2) (Fin 2) F) : Matrix (Fin 4) (Fin 4) F :=
   !![g 0 0, 0, g 0 1, 0; 0, g 0 0, 0, g 0 1; g 1 0, 0, g 1 1, 0; 0, g 1 0, 0, g 1 1]

@@ -27,10 +27,6 @@ theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) : (1 : ℝ) ∈ (Γ')
   exact AddSubgroup.mem_zmultiples 1
 
 include hΓ in
-theorem analytic {k : ℤ} (f : ModularForm Γ' k) : AnalyticAt ℂ (cuspFunction 1 (⇑f)) 0 :=
-  ModularFormClass.analyticAt_cuspFunction_zero f one_pos hΓ
-
-include hΓ in
 theorem isIntegralQExp_mul {k₁ k₂ : ℤ} (f : ModularForm Γ' k₁) (g : ModularForm Γ' k₂)
     {pf pg : PowerSeries ℤ} (hf : IsIntegralQExp f pf) (hg : IsIntegralQExp g pg) :
     IsIntegralQExp (⇑(f.mul g)) (pf * pg) := by
@@ -103,8 +99,6 @@ def ratios : Subfield (LaurentSeries K) where
 
 theorem mem_ratios_iff {x : LaurentSeries K} : x ∈ ratios K hΓ ↔ x ∈ intFormRatiosC K Γ := Iff.rfl
 
-theorem coe_ratios : (ratios K hΓ : Set (LaurentSeries K)) = intFormRatiosC K Γ := rfl
-
 theorem intCast_div_intCast_smul_mem (m n : ℤ) {x : LaurentSeries K} (hx : x ∈ ratios K hΓ) :
     ((m : K) / (n : K)) • x ∈ ratios K hΓ := by
   by_cases hn : (n : K) = 0
@@ -147,16 +141,6 @@ theorem intSeriesC_mem_fieldRange (p : PowerSeries ℤ) : intSeriesC K p ∈ (em
 theorem ratios_le_fieldRange : ratios K hΓ ≤ (embQ K).fieldRange := by
   rintro _ ⟨k, f, g, pf, pg, -, -, -, rfl⟩
   exact div_mem (intSeriesC_mem_fieldRange K pf) (intSeriesC_mem_fieldRange K pg)
-
-theorem coe_smul_mem_fieldRange (c : primeField K) {x : LaurentSeries K} (hx : x ∈ (embQ K).fieldRange) :
-    (c : K) • x ∈ (embQ K).fieldRange := by
-  obtain ⟨y, rfl⟩ := hx
-  refine ⟨HahnSeries.C c * y, ?_⟩
-  rw [map_mul, ← HahnSeries.C_mul_eq_smul]
-  congr 1
-  show coeffMap _ (HahnSeries.single 0 c) = HahnSeries.single 0 (c : K)
-  rw [coeffMap_single]
-  rfl
 
 theorem eq_zero_of_sum_smul_eq_zero {ι : Type*} (s : Finset ι) (e : ι → K)
     (he : LinearIndependent (primeField K) e) (g : ι → LaurentSeries (primeField K))

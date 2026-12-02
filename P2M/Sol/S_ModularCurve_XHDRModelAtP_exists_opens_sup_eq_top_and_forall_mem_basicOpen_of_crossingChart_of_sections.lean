@@ -72,31 +72,6 @@ theorem isIso_residueFieldMap_section {E T : Scheme.{u}} (q : E ⟶ T) (τ : T �
   rw [h3]
   exact IsIso.comp_isIso
 
-theorem mem_range_of_specializes_section {E T : Scheme.{u}} (q : E ⟶ T) [FormallyUnramified q] [LocallyOfFiniteType q]
-    (τ : T ⟶ E) (hτ : τ ≫ q = 𝟙 T) (c : T) (z : E) (hz : z ⤳ τ.base c) : z ∈ Set.range τ.base := by
-  classical
-  set d := pullback.lift (𝟙 E) (q ≫ τ) (by rw [Category.id_comp, Category.assoc, hτ, Category.comp_id]) with hd
-  haveI := isIso_residueFieldMap_section q τ hτ c
-  have hmem : d.base (τ.base c) ∈ Set.range (pullback.diagonal q).base := by
-    refine ⟨τ.base c, ?_⟩
-    apply pullback_point_eq_of_isIso_residueFieldMap q (τ.base c)
-    · rw [← Scheme.Hom.comp_apply, pullback.diagonal_fst]; rfl
-    · rw [← Scheme.Hom.comp_apply, pullback.diagonal_snd]; rfl
-    · rw [← Scheme.Hom.comp_apply, hd, pullback.lift_fst]; rfl
-    · rw [← Scheme.Hom.comp_apply, hd, pullback.lift_snd, Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply τ q, hτ]; rfl
-
-  have hzO : z ∈ d ⁻¹ᵁ (pullback.diagonal q).opensRange := hz.mem_open (d ⁻¹ᵁ (pullback.diagonal q).opensRange).isOpen hmem
-  obtain ⟨w, hw⟩ : d.base z ∈ Set.range (pullback.diagonal q).base := hzO
-  have h1 : w = z := by
-    have := congrArg (pullback.fst q q).base hw
-    rw [← Scheme.Hom.comp_apply, pullback.diagonal_fst, ← Scheme.Hom.comp_apply, hd, pullback.lift_fst] at this
-    exact this
-  have h2 : w = τ.base (q.base z) := by
-    have := congrArg (pullback.snd q q).base hw
-    rw [← Scheme.Hom.comp_apply, pullback.diagonal_snd, ← Scheme.Hom.comp_apply, hd, pullback.lift_snd] at this
-    exact this
-  exact ⟨q.base z, h2 ▸ h1⟩
-
 theorem exists_opens_section {E T : Scheme.{u}} (q : E ⟶ T) [FormallyUnramified q] [LocallyOfFiniteType q]
     (τ : T ⟶ E) (hτ : τ ≫ q = 𝟙 T) (c : T) :
     ∃ O : E.Opens, τ.base c ∈ O ∧ ∀ z : E, z ∈ O → z ∈ Set.range τ.base := by

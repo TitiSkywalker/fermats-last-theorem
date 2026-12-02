@@ -99,14 +99,6 @@ theorem fg_top_fractionRing (k : Type u) [Field k] (B : Type*) [CommRing B] [IsD
   obtain ⟨p, q, -, rfl⟩ := IsFractionRing.div_surjective (A := B) z
   exact div_mem (hB p) (hB q)
 
-theorem adjoin_algebra_adjoin (k : Type u) [Field k] {L : Type*} [Field L] [Algebra k L]
-    (S : Set L) :
-    IntermediateField.adjoin k (↑(Algebra.adjoin k S) : Set L) = IntermediateField.adjoin k S := by
-  refine le_antisymm ?_ ?_
-  · rw [IntermediateField.adjoin_le_iff]
-    exact IntermediateField.algebra_adjoin_le_adjoin k S
-  · exact IntermediateField.adjoin.mono k _ _ Algebra.subset_adjoin
-
 theorem transcendental_add_mul {S L : Type*} [CommRing S] [IsDomain S] [Field L] [Algebra S L]
     {v : L} (hv : Transcendental S v) (c d : S) (hd : algebraMap S L d ≠ 0) :
     Transcendental S (algebraMap S L c + v * algebraMap S L d) := by

@@ -179,29 +179,6 @@ theorem subst_mem_span [Fintype σ] {τ : Type*} {a : σ → MvPowerSeries τ R}
   rw [map_mul, coe_substAlgHom hsa, subst_X hsa]
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨s, rfl⟩)
 
-theorem injective_of_existsUnique_expansion {A : Type*} [CommRing A] [NoZeroDivisors A]
-    [Nontrivial A] (φ : A →+* A) {ι : Type*} [Fintype ι] (b : ι → A)
-    (hb : ∀ x : A, ∃! c : ι → A, x = ∑ i, φ (c i) * b i) :
-    Function.Injective φ := by
-  rw [injective_iff_map_eq_zero]
-  intro c hc
-  obtain ⟨c₁, hc₁, huniq⟩ := hb 1
-  have hc₁' : (1 : A) = ∑ i, φ (c₁ i + c * c₁ i) * b i := by
-    refine hc₁.trans (Finset.sum_congr rfl fun i _ => ?_)
-    rw [map_add, map_mul, hc, zero_mul, add_zero]
-  have hcc : (fun i => c₁ i + c * c₁ i) = c₁ := huniq _ hc₁'
-  by_contra hne
-  have hzero : ∀ i, c₁ i = 0 := fun i => by
-    have hi := congrFun hcc i
-    have hmul : c * c₁ i = 0 := by
-      have := congrArg (fun t => t - c₁ i) hi
-      simpa using this
-    exact (mul_eq_zero.mp hmul).resolve_left hne
-  have : (1 : A) = 0 := by
-    rw [hc₁]
-    exact Finset.sum_eq_zero fun i _ => by rw [hzero i, map_zero, zero_mul]
-  exact one_ne_zero this
-
 end PowerSeries
 
 section Quotient
@@ -360,9 +337,6 @@ theorem hasSubst_torsorFam : HasSubst (torsorFam F I) :=
 
 omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
 theorem algebraMap_eq (a : A) : algebraMap A B a = map (algebraMap k (A ⧸ I)) a := rfl
-
-omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
-theorem smul_def' (a : A) (G : B) : a • G = map (algebraMap k (A ⧸ I)) a * G := Algebra.smul_def a G
 
 theorem subst_evFam_subst_inl (f : A) :
     subst (evFam I) (subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) k)) f) =
@@ -624,17 +598,9 @@ theorem hasSubst_Xl (n : ℕ) (k : Type u) [Field k] :
     HasSubst (fun l : Fin n => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) k)) :=
   hasSubst_of_constantCoeff_zero fun l => constantCoeff_X _
 
-theorem hasSubst_Xr (n : ℕ) (k : Type u) [Field k] :
-    HasSubst (fun l : Fin n => (X (Sum.inr l) : MvPowerSeries (Fin n ⊕ Fin n) k)) :=
-  hasSubst_of_constantCoeff_zero fun l => constantCoeff_X _
-
 abbrev inlAlgHom (n : ℕ) (k : Type u) [Field k] :
     MvPowerSeries (Fin n) k →ₐ[k] MvPowerSeries (Fin n ⊕ Fin n) k :=
   substAlgHom (hasSubst_Xl n k)
-
-abbrev inrAlgHom (n : ℕ) (k : Type u) [Field k] :
-    MvPowerSeries (Fin n) k →ₐ[k] MvPowerSeries (Fin n ⊕ Fin n) k :=
-  substAlgHom (hasSubst_Xr n k)
 
 theorem apply_mem_of_mem_smul_top {A : Type*} [CommRing A] {r : ℕ} (I : Ideal A)
     {x : Fin r → A} (hx : x ∈ I • (⊤ : Submodule A (Fin r → A))) (j : Fin r) : x j ∈ I := by

@@ -46,10 +46,6 @@ theorem iSup_pos_of_exists {L Φ : Type*} {ι : Type*} [Finite ι] [FunLike Φ L
   obtain ⟨i, hi⟩ := h
   exact lt_of_lt_of_le hi (Finite.le_ciSup_of_le i le_rfl)
 
-theorem iSup_apply_zero {L Φ : Type*} {ι : Type*} [FunLike Φ L ℝ] [Zero L] [ZeroHomClass Φ L ℝ] (ν : Φ) :
-    (⨆ _ : ι, ν (0 : L)) = 0 := by
-  simp only [map_zero, Real.iSup_const_zero]
-
 end Sup
 
 section AbsHeight
@@ -193,20 +189,6 @@ theorem neg_log_natCast_nonneg (v : FinitePlace M) (p : ℕ) (hp : p ≠ 0) : 0 
   rw [neg_nonneg]
   exact Real.log_nonpos (apply_nonneg v _) (natCast_le_one v p)
 
-theorem abs_PSL_le (T : Finset (FinitePlace M)) (g : (M → ℝ) → ℝ) (a : ℝ) (h : FinitePlace M → ℝ)
-    (hinf : ∀ w : InfinitePlace M, |g w| ≤ a) (hfin : ∀ v ∈ T, |g v| ≤ h v) :
-    |PSL T g| ≤ (Module.finrank ℚ M : ℝ) * a + ∑ v ∈ T, h v := by
-  rw [PSL_apply]
-  refine (abs_add_le _ _).trans (add_le_add ?_ ?_)
-  · refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
-    calc ∑ w : InfinitePlace M, |(w.mult : ℝ) * g w|
-        ≤ ∑ w : InfinitePlace M, (w.mult : ℝ) * a := Finset.sum_le_sum fun w _ => by
-          rw [abs_mul, abs_of_nonneg (Nat.cast_nonneg _)]
-          exact mul_le_mul_of_nonneg_left (hinf w) (Nat.cast_nonneg _)
-      _ = (Module.finrank ℚ M : ℝ) * a := by
-          rw [← Finset.sum_mul, ← Nat.cast_sum, InfinitePlace.sum_mult_eq]
-  · exact (Finset.abs_sum_le_sum_abs _ _).trans (Finset.sum_le_sum hfin)
-
 end Places
 
 section Bridge
@@ -239,51 +221,6 @@ theorem PSL_La {ι : Type} [Fintype ι] (z : ι → ↥L) (T : Finset (FinitePla
   · intro w _; exact pow_ne_zero _ (iSup_pos_inf w hz).ne'
   · exact Finset.prod_ne_zero_iff.mpr fun w _ => pow_ne_zero _ (iSup_pos_inf w hz).ne'
   · exact Finset.prod_ne_zero_iff.mpr fun v _ => (iSup_pos_fin v hz).ne'
-
-def lineF {α : Type*} {r : ℕ} (x : α → Fin r → ↥L) (o : α) (S₀ : Finset α) (β : α → ℝ) (κ e : ℝ)
-    (yy : Fin r × Fin r → ↥L) (cc : ↥L) : (↥L → ℝ) → ℝ :=
-  (∑ w ∈ S₀, β w • (La (x o) + La (x w) - La (fun q : Fin r × Fin r => x o q.1 * x w q.2 - x o q.2 * x w q.1)))
-    - (κ • La (x o) + e • La yy - Lc cc)
-
-omit [FiniteDimensional ℚ L] in
-theorem lineF_apply {α : Type*} {r : ℕ} (x : α → Fin r → ↥L) (o : α) (S₀ : Finset α) (β : α → ℝ) (κ e : ℝ)
-    (yy : Fin r × Fin r → ↥L) (cc : ↥L) (ν : ↥L → ℝ) :
-    lineF L x o S₀ β κ e yy cc ν
-      = (∑ w ∈ S₀, β w * prox ν (x o) (x w))
-        - (κ * Real.log (⨆ i, ν (x o i)) + e * Real.log (⨆ q, ν (yy q)) - Real.log (ν cc)) := by
-  simp only [lineF, Pi.sub_apply, Pi.add_apply, Finset.sum_apply, Pi.smul_apply, smul_eq_mul, La, Lc, prox]
-
-theorem PSL_lineF {α : Type*} {r : ℕ} (T : Finset (FinitePlace ↥L)) (x : α → Fin r → ↥L) (o : α)
-    (S₀ : Finset α) (β : α → ℝ) (κ e : ℝ) (yy : Fin r × Fin r → ↥L) (cc : ↥L)
-    (hx : ∀ w, w = o ∨ w ∈ S₀ → x w ≠ 0 →
-      Function.mulSupport (fun v : FinitePlace ↥L => ⨆ i, v (x w i)) ⊆ ↑T)
-    (hmn : ∀ w ∈ S₀, (fun q : Fin r × Fin r => x o q.1 * x w q.2 - x o q.2 * x w q.1) ≠ 0 →
-      Function.mulSupport (fun v : FinitePlace ↥L =>
-        ⨆ q : Fin r × Fin r, v (x o q.1 * x w q.2 - x o q.2 * x w q.1)) ⊆ ↑T)
-    (hyy : yy ≠ 0 → Function.mulSupport (fun v : FinitePlace ↥L => ⨆ q, v (yy q)) ⊆ ↑T)
-    (hcc : cc ≠ 0 → Function.mulSupport (fun v : FinitePlace ↥L => v cc) ⊆ ↑T) :
-    PSL T (lineF L x o S₀ β κ e yy cc)
-      = (Module.finrank ℚ ↥L : ℝ) *
-        ((∑ w ∈ S₀, β w * (absLogHeight (fun i => ((x o i : ↥L) : AlgebraicClosure ℚ))
-            + absLogHeight (fun i => ((x w i : ↥L) : AlgebraicClosure ℚ))
-            - absLogHeight (fun q : Fin r × Fin r =>
-                (((x o q.1 * x w q.2 - x o q.2 * x w q.1 : ↥L)) : AlgebraicClosure ℚ))))
-          - (κ * absLogHeight (fun i => ((x o i : ↥L) : AlgebraicClosure ℚ))
-              + e * absLogHeight (fun q => ((yy q : ↥L) : AlgebraicClosure ℚ)))) := by
-  have ho := PSL_La L (x o) T (hx o (Or.inl rfl))
-  have hterm : ∀ w ∈ S₀,
-      PSL T (β w • (La (x o) + La (x w) - La (fun q : Fin r × Fin r => x o q.1 * x w q.2 - x o q.2 * x w q.1)))
-        = (Module.finrank ℚ ↥L : ℝ) * (β w * (absLogHeight (fun i => ((x o i : ↥L) : AlgebraicClosure ℚ))
-            + absLogHeight (fun i => ((x w i : ↥L) : AlgebraicClosure ℚ))
-            - absLogHeight (fun q : Fin r × Fin r =>
-                (((x o q.1 * x w q.2 - x o q.2 * x w q.1 : ↥L)) : AlgebraicClosure ℚ)))) := by
-    intro w hw
-    rw [LinearMap.map_smul, map_sub, map_add, ho, PSL_La L (x w) T (hx w (Or.inr hw)),
-      PSL_La L (fun q : Fin r × Fin r => x o q.1 * x w q.2 - x o q.2 * x w q.1) T (hmn w hw), smul_eq_mul]
-    ring
-  rw [lineF, map_sub, map_sum, map_sub, map_add, LinearMap.map_smul, LinearMap.map_smul, PSL_Lc T cc hcc,
-    ho, PSL_La L yy T hyy, Finset.sum_congr rfl hterm, ← Finset.mul_sum, smul_eq_mul, smul_eq_mul]
-  ring
 
 end Bridge
 
@@ -422,10 +359,6 @@ noncomputable def cofSec (i₀ : Fin M) : F :=
 
 theorem cofSec_def (i₀ : Fin M) :
     cofSec P t e u i₀ = ∑ j, (jetMatrix P t e u).adjugate j i₀ • u j := rfl
-
-theorem cofSec_mem_submodule {V : Submodule K F} (huV : ∀ j, u j ∈ V) (i₀ : Fin M) :
-    cofSec P t e u i₀ ∈ V :=
-  Submodule.sum_mem _ fun j _ => Submodule.smul_mem _ _ (huV j)
 
 theorem cofSec_mem_toValuationSubring (v : Place K F) (huv : ∀ j, u j ∈ v.toValuationSubring)
     (i₀ : Fin M) : cofSec P t e u i₀ ∈ v.toValuationSubring :=
@@ -584,9 +517,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 variable {n : ℕ} (P : Fin (n + 1) → Place K F) (t : Fin (n + 1) → F) (e : Fin (n + 1) → ℕ)
   (u : Fin (n + 1) → F)
 
-theorem jetMatrix_submatrix {m : ℕ} (ρ σ : Fin m → Fin (n + 1)) :
-    (jetMatrix P t e u).submatrix ρ σ = jetMatrix (P ∘ ρ) (t ∘ ρ) (e ∘ ρ) (u ∘ σ) := rfl
-
 theorem jetMult_comp_succAbove_of_ne (i₀ : Fin (n + 1)) {v : Place K F} (h : P i₀ ≠ v) :
     jetMult (P ∘ i₀.succAbove) v = jetMult P v := by
   classical
@@ -618,12 +548,6 @@ theorem isConfluentPattern_comp_succAbove (hpat : IsConfluentPattern P t e) {i�
     omega
   · rw [jetMult_comp_succAbove_of_ne P i₀ hP]
     exact hlt
-
-theorem adjugate_jetMatrix_eq (i₀ j : Fin (n + 1)) :
-    (jetMatrix P t e u).adjugate j i₀
-      = (-1) ^ (i₀ + j : ℕ) * (jetMatrix (P ∘ i₀.succAbove) (t ∘ i₀.succAbove) (e ∘ i₀.succAbove)
-          (u ∘ j.succAbove)).det :=
-  Matrix.adjugate_fin_succ_eq_det_submatrix _ _ _
 
 end Succ
 

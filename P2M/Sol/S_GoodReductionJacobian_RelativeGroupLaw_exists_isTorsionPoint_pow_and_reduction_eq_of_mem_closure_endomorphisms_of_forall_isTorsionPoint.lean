@@ -143,44 +143,6 @@ variable {R : Type u} [CommRing R]
 
 include hihom
 
-lemma hom_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    NeronModelInfra.schemeHomOverComp (LB.one t) i = L.one t := by
-  letI := L.pointGroup t
-  have h : NeronModelInfra.schemeHomOverComp (LB.one t) i * NeronModelInfra.schemeHomOverComp (LB.one t) i
-      = NeronModelInfra.schemeHomOverComp (LB.one t) i * 1 := by
-    show L.mul t _ _ = _
-    rw [← hihom, LB.one_mul]; exact (mul_one _).symm
-  exact mul_left_cancel h
-
-lemma hom_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (m : ℕ) (x : SchemeHomOver t g) :
-    NeronModelInfra.schemeHomOverComp (LB.nsmul t m x) i = L.nsmul t m (NeronModelInfra.schemeHomOverComp x i) := by
-  induction m with
-  | zero => rw [RelativeGroupLaw.nsmul_zero, RelativeGroupLaw.nsmul_zero]; exact hom_one L LB i hihom t
-  | succ m ih => rw [RelativeGroupLaw.nsmul_succ, RelativeGroupLaw.nsmul_succ, hihom, ih]
-
-omit hihom in
-lemma comp_injective [IsClosedImmersion i.1] {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    Function.Injective (fun x : SchemeHomOver t g => NeronModelInfra.schemeHomOverComp x i) := by
-  intro x x' h
-  apply Subtype.ext
-  have h1 := congrArg Subtype.val h
-  simp only [NeronModelInfra.schemeHomOverComp_coe] at h1
-  exact (cancel_mono i.1).mp h1
-
-lemma isTorsionPoint_of_comp [IsClosedImmersion i.1] {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (m : ℕ) (x : SchemeHomOver t g)
-    (h : L.IsTorsionPoint t m (NeronModelInfra.schemeHomOverComp x i)) : LB.IsTorsionPoint t m x := by
-  rw [RelativeGroupLaw.isTorsionPoint_def] at h ⊢
-  apply comp_injective i t
-  show NeronModelInfra.schemeHomOverComp (LB.nsmul t m x) i = NeronModelInfra.schemeHomOverComp (LB.one t) i
-  rw [hom_nsmul L LB i hihom, hom_one L LB i hihom]; exact h
-
-lemma isTorsionPoint_comp {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (m : ℕ) (x : SchemeHomOver t g) (h : LB.IsTorsionPoint t m x) :
-    L.IsTorsionPoint t m (NeronModelInfra.schemeHomOverComp x i) := by
-  rw [RelativeGroupLaw.isTorsionPoint_def] at h ⊢
-  rw [← hom_nsmul L LB i hihom, h, hom_one L LB i hihom]
-
 omit hihom in
 
 lemma comp_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {t' : T' ⟶ Spec (CommRingCat.of R)}

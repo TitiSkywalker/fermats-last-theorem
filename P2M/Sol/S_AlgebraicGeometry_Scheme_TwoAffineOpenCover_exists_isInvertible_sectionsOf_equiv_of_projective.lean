@@ -65,11 +65,6 @@ theorem ring_map_endo {U : Y.Opens} (i : op U ⟶ op U) (x : Y.presheaf.obj (op 
   rw [op_hom_eq i (𝟙 _), CategoryTheory.Functor.map_id]; rfl
 
 omit U0 U1 in
-theorem ring_map_map {U V W : Y.Opens} (i : op U ⟶ op V) (j : op V ⟶ op W) (x : Y.presheaf.obj (op U)) :
-    Y.presheaf.map j (Y.presheaf.map i x) = Y.presheaf.map (i ≫ j) x := by
-  rw [Functor.map_comp]; rfl
-
-omit U0 U1 in
 
 theorem app_naturality {M N : Y.Modules} (φ : M ⟶ N) {U V : Y.Opens} (i : op U ⟶ op V) (x : Γ(M, U)) :
     φ.app V (M.presheaf.map i x) = N.presheaf.map i (φ.app U x) :=
@@ -228,10 +223,6 @@ def σinv : Q1 U0 U1 P1 ⟶ Q0 U0 U1 P0 :=
     { toFun := fun x => σ.symm x
       map_add' := fun x y => σ.symm.map_add x y
       map_smul' := fun r x => σ.symm.map_smul r x }
-
-theorem σinv_apply (x : Q1 U0 U1 P1) :
-    letI := (ρ0 U0 U1).hom.toAlgebra; letI := (ρ1 U0 U1).hom.toAlgebra
-    σinv U0 U1 P0 P1 σ x = σ.symm x := rfl
 
 set_option backward.isDefEq.respectTransparency false in
 theorem bijective_σinv : Function.Bijective (σinv U0 U1 P0 P1 σ) :=
@@ -493,10 +484,6 @@ section SchemeGeneric
 
 variable {Y Z : Scheme.{u}}
 
-theorem pushforward_map_apply (f : Y ⟶ Z) (M : Y.Modules) {U V : Z.Opens} (i : op U ⟶ op V)
-    (x : Γ((pushforward f).obj M, U)) :
-    ((pushforward f).obj M).presheaf.map i x = M.presheaf.map ((Opens.map f.base).map i.unop).op x := rfl
-
 theorem bijective_map_of_eq (M : Y.Modules) {U V : Y.Opens} (h : U = V) (i : op U ⟶ op V) :
     Function.Bijective (M.presheaf.map i) := by
   subst h
@@ -547,10 +534,6 @@ def κ0 : Γ(L U0 U1 hU0 hU1 hU01 P0 P1 σ, U0) →ₗ[X.presheaf.obj (op U0)] G
     simp only [RingHom.id_apply]
     rw [Scheme.Modules.Hom.app_smul, pushforward_smul_def, Scheme.Modules.map_smul, fromSpec_app_res_top]
     exact (Γsmul_def' (M0 U0 P0) r _).symm
-
-theorem κ0_apply (s : Γ(L U0 U1 hU0 hU1 hU01 P0 P1 σ, U0)) : (κ0 U0 U1 hU0 hU1 hU01 P0 P1 σ s : Γ(M0 U0 P0, ⊤)) =
-    (M0 U0 P0).presheaf.map (homOfLE (top_le_f0 U0 hU0)).op
-      ((π0 U0 U1 hU0 hU1 hU01 P0 P1 σ).app U0 s : Γ(M0 U0 P0, hU0.fromSpec ⁻¹ᵁ U0)) := rfl
 
 theorem bijective_κ0 : Function.Bijective (κ0 U0 U1 hU0 hU1 hU01 P0 P1 σ) :=
   (bijective_map_of_eq (M0 U0 P0) hU0.fromSpec_preimage_self _).comp

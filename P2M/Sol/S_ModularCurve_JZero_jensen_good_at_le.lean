@@ -292,14 +292,6 @@ theorem ord_le_ord_residue_of_fibre_nonneg (f : R.integers) (hf : R.residue f �
     rw [h0]
     exact Finset.sum_nonneg fun P hP => hreg P (Finset.mem_filter.mp hP).2
 
-theorem ord_residue_nonneg_of_fibre_nonneg (f : R.integers) (hf : R.residue f ≠ 0) (D : Divisor L F)
-    (hD : ∀ P, D P = P.ord (f : F)) (Q : Place (ResidueField A) Fbar)
-    (hreg : ∀ P, R.placeMap P = Q → 0 ≤ P.ord (f : F)) :
-    0 ≤ Q.ord (R.residue f) := by
-  classical
-  rw [ord_residue_eq_sum_fibre R f hf D hD Q]
-  exact Finset.sum_nonneg fun P hP => hreg P (Finset.mem_filter.mp hP).2
-
 theorem ord_residue_pos_of_vanishing (f : R.integers) (hf : R.residue f ≠ 0) (D : Divisor L F)
     (hD : ∀ P, D P = P.ord (f : F)) (Q : Place (ResidueField A) Fbar)
     (hreg : ∀ P, R.placeMap P = Q → 0 ≤ P.ord (f : F))
@@ -461,18 +453,6 @@ theorem evalAt_placeMap_residue_eq_residue_evalAt [HasPrincipalDivisors L F] (R 
       IsLocalRing.residue A ⟨v₀.evalAt f, ConstantReduction.evalAt_mem_of_mem_integers R f hf v₀ hv₀ hreg⟩ :=
   (residue_mem_and_evalAt_eq R f hf v₀ hv₀ hQ hreg _).2
 
-theorem evalAt_sub_evalAt_mem_maximalIdeal [HasPrincipalDivisors L F] (R : ConstantReduction A F Fbar)
-    (f : F) (hf : f ∈ R.integers) {v₀ w : Place L F} (hv₀ : v₀.IsRational) (hw : w.IsRational)
-    (hQ : (R.placeMap v₀).IsRational) (hfib : R.placeMap w = R.placeMap v₀)
-    (hreg : ∀ P, R.placeMap P = R.placeMap v₀ → f ∈ P.toValuationSubring) :
-    (⟨v₀.evalAt f, ConstantReduction.evalAt_mem_of_mem_integers R f hf v₀ hv₀ hreg⟩ -
-        ⟨w.evalAt f, ConstantReduction.evalAt_mem_of_mem_integers R f hf w hw
-          (fun P hP => hreg P (hP.trans hfib))⟩ : A) ∈ maximalIdeal A := by
-  rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero,
-    ← evalAt_placeMap_residue_eq_residue_evalAt R f hf v₀ hv₀ hQ hreg,
-    ← evalAt_placeMap_residue_eq_residue_evalAt R f hf w hw (hfib ▸ hQ) (fun P hP => hreg P (hP.trans hfib)),
-    hfib]
-
 end AlgebraicCurve.ConstantReduction.RoadD
 
 namespace AlgebraicCurve
@@ -485,19 +465,6 @@ p2m_open "AlgebraicCurve.ConstantReduction AlgebraicCurve"
 variable {L : Type*} [Field L] {A : ValuationSubring L}
 variable {F : Type*} [Field F] [Algebra L F]
 variable {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
-
-theorem isRational_of_deg_eq_one {K E : Type*} [Field K] [Field E] [Algebra K E] (v : Place K E)
-    (h : v.deg = 1) : v.IsRational := by
-
-  intro x
-  have hfd : Module.finrank K v.ResidueField = 1 := h
-  haveI : FiniteDimensional K v.ResidueField := Module.finite_of_finrank_eq_succ hfd
-  obtain ⟨c, hc⟩ := (finrank_eq_one_iff_of_nonzero' (1 : v.ResidueField) one_ne_zero).mp hfd x
-  exact ⟨c, by rw [Algebra.algebraMap_eq_smul_one]; exact hc⟩
-
-theorem isRational_placeMap_of_isRational (R : ConstantReduction A F Fbar) {v₀ : Place L F}
-    (hv₀ : v₀.IsRational) : (R.placeMap v₀).IsRational :=
-  isRational_of_deg_eq_one _ ((R.deg_placeMap v₀).trans (Place.deg_eq_one_of_isRational hv₀))
 
 end AlgebraicCurve.ConstantReduction.RoadD
 
@@ -880,24 +847,6 @@ theorem residue_evalAt_eq_evalAt_placeMap [HasPrincipalDivisors L F] (R : Consta
     IsLocalRing.residue A ⟨v₀.evalAt f, evalAt_mem_of_mem_integers R f hf v₀ hv₀ hreg⟩
       = (R.placeMap v₀).evalAt (R.residue ⟨f, hf⟩) :=
   (AlgebraicCurve.ConstantReduction.RoadD.evalAt_placeMap_residue_eq_residue_evalAt R f hf v₀ hv₀ hQ hreg).symm
-
-theorem exists_evalAt_sub_evalAt_not_mem_maximalIdeal [HasPrincipalDivisors L F]
-    (R : ConstantReduction A F Fbar) {ι : Type*} (x : ι → F) (hx : ∀ i, x i ∈ R.integers)
-    (hsep : ∀ Q Q' : Place (ResidueField A) Fbar, Q ≠ Q' →
-      ∃ i, Q.evalAt (R.residue ⟨x i, hx i⟩) ≠ Q'.evalAt (R.residue ⟨x i, hx i⟩))
-    {v₀ w : Place L F} (hv₀ : v₀.IsRational) (hw₁ : w.IsRational)
-    (hQ₀ : (R.placeMap v₀).IsRational) (hQw : (R.placeMap w).IsRational) (hw : R.placeMap w ≠ R.placeMap v₀)
-    (hreg₀ : ∀ i P, R.placeMap P = R.placeMap v₀ → x i ∈ P.toValuationSubring)
-    (hregw : ∀ i P, R.placeMap P = R.placeMap w → x i ∈ P.toValuationSubring) :
-    ∃ i, (⟨v₀.evalAt (x i), evalAt_mem_of_mem_integers R (x i) (hx i) v₀ hv₀ (hreg₀ i)⟩
-          - ⟨w.evalAt (x i), evalAt_mem_of_mem_integers R (x i) (hx i) w hw₁ (hregw i)⟩ : A)
-        ∉ maximalIdeal A := by
-  obtain ⟨i, hi⟩ := hsep (R.placeMap v₀) (R.placeMap w) (Ne.symm hw)
-  refine ⟨i, fun hmem => hi ?_⟩
-  have h1 := residue_evalAt_eq_evalAt_placeMap R (x i) (hx i) v₀ hv₀ hQ₀ (hreg₀ i)
-  have h2 := residue_evalAt_eq_evalAt_placeMap R (x i) (hx i) w hw₁ hQw (hregw i)
-  rw [← h1, ← h2, ← sub_eq_zero, ← map_sub, IsLocalRing.residue_eq_zero_iff]
-  exact hmem
 
 theorem dist_aux [HasPrincipalDivisors L F] (R : ConstantReduction A F Fbar)
     (τ : F) (hτ : τ ∈ R.integers) (v₀ : Place L F) (hv₀ : v₀.IsRational) (hQ : (R.placeMap v₀).IsRational)
@@ -1336,12 +1285,6 @@ theorem prox_smul_right (ν : AbsoluteValue K ℝ) {r : ℕ} (c : K) (hc : c ≠
   rw [prox_comm, prox_smul_left ν c hc y x ?_, prox_comm]
   obtain ⟨p, hp⟩ := hm
   exact ⟨(p.2, p.1), by intro h; apply hp; linear_combination h⟩
-
-theorem prox_map {K' : Type*} [Field K'] (φ : K →+* K') (ν : K → ℝ) (ν' : K' → ℝ)
-    (hν : ∀ a, ν' (φ a) = ν a) {r : ℕ} (x y : Fin r → K) :
-    prox ν' (fun i => φ (x i)) (fun i => φ (y i)) = prox ν x y := by
-  unfold prox
-  simp_rw [← map_mul, ← map_sub, hν]
 
 theorem iSup_mul_abv' (ν : AbsoluteValue K ℝ) {ι₀ : Type*} [Finite ι₀] [Nonempty ι₀] (c : K) (a : ι₀ → K) :
     (⨆ i, ν (c * a i)) = ν c * ⨆ i, ν (a i) := by
@@ -2565,9 +2508,6 @@ def muBall (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμ : IsNonarchimede
       show μ a⁻¹ ≤ 1
       rw [map_inv₀]
       exact inv_le_one_of_one_le₀ (le_of_not_ge h)
-
-theorem mem_muBall_iff (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμ : IsNonarchimedean μ) (a : AlgebraicClosure ℚ) :
-    a ∈ muBall μ hμ ↔ μ a ≤ 1 := Iff.rfl
 
 theorem muBall_hA (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμ : IsNonarchimedean μ) :
     ∀ a : AlgebraicClosure ℚ, μ a ≤ 1 ↔ (RingHom.id (AlgebraicClosure ℚ)) a ∈ muBall μ hμ :=

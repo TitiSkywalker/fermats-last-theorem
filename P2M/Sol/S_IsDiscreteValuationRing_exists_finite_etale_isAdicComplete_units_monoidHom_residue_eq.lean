@@ -129,15 +129,6 @@ noncomputable def residueEquiv (hP : P.Monic) (hirr : Irreducible (P.map (residu
   letI := isLocalRing hP hirr
   (Ideal.quotEquivOfEq (maximalIdeal_eq hP hirr)).trans (quotEquiv P)
 
-theorem residueEquiv_residue_mk (hP : P.Monic) (hirr : Irreducible (P.map (residue R))) (g : R[X]) :
-    letI := isLocalRing hP hirr
-    residueEquiv hP hirr (residue (AdjoinRoot P) (AdjoinRoot.mk P g))
-      = AdjoinRoot.mk (P.map (residue R)) (g.map (residue R)) := by
-  letI := isLocalRing hP hirr
-  show quotEquiv P (Ideal.quotEquivOfEq (maximalIdeal_eq hP hirr) (Ideal.Quotient.mk _ (AdjoinRoot.mk P g))) = _
-  rw [Ideal.quotEquivOfEq_mk]
-  exact quotEquiv_mk P g
-
 theorem isDomain [IsDomain R] [UniqueFactorizationMonoid R] (hP : P.Monic)
     (hirr : Irreducible (P.map (residue R))) : IsDomain (AdjoinRoot P) :=
   AdjoinRoot.isDomain_of_prime (hP.irreducible_of_irreducible_map (residue R) P hirr).prime

@@ -221,9 +221,6 @@ scoped instance instFintypeExtension : Fintype (v.Extension (𝓞 L)) :=
 abbrev bc : L ⊗[K] v.adicCompletion K ≃ₐ[L] Π w : v.Extension (𝓞 L), w.1.adicCompletion L :=
   HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v
 
-theorem semiLocalHomeomorph_apply (y : L ⊗[K] v.adicCompletion K) :
-    semiLocalHomeomorph K L v y = bc K L v y := rfl
-
 def slMod (x : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) : ℝ :=
   ∏ w : v.Extension (𝓞 L),
     ‖bc K L v ((Matrix.GeneralLinearGroup.det x : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) w‖

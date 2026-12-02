@@ -185,9 +185,6 @@ theorem wt_ne_zero {a : E} (ha : IsUnit a) : wt (K := K) (L := L) (v := v) a ≠
 
 theorem wt_ne_top (a : E) : wt (K := K) (L := L) (v := v) a ≠ ⊤ := ENNReal.ofReal_ne_top
 
-theorem measurable_wt : Measurable (wt : E → ℝ≥0∞) :=
-  ENNReal.measurable_ofReal.comp (continuous_algebraNorm.norm).measurable
-
 theorem map_mul_left {a : E} (ha : IsUnit a) :
     Measure.map (fun x : E => a * x) ν = (wt a)⁻¹ • ν := by
   have hdet : LinearMap.det (Algebra.lmul F E a) = Algebra.norm F a := (Algebra.norm_apply F a).symm
@@ -204,85 +201,6 @@ theorem map_mul_left {a : E} (ha : IsUnit a) :
 theorem lintegral_comp_mul_left (H : E → ℝ≥0∞) (hH : Measurable H) {a : E} (ha : IsUnit a) :
     ∫⁻ y, H (a * y) ∂ν = (wt a)⁻¹ * ∫⁻ y, H y ∂ν := by
   rw [← lintegral_map hH (measurable_const_mul a), map_mul_left ν ha, lintegral_smul_measure, smul_eq_mul]
-
-omit [NumberField L] [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)] in
-
-theorem exists_ne_zero_norm_lt_one : ∃ c : F, c ≠ 0 ∧ ‖c‖ < 1 := by
-  obtain ⟨x, hxv, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot v.ne_bot
-  set c : F := FinitePlace.embedding v (x : K) with hc
-  have hc0 : c ≠ 0 := by
-    intro h; apply hx0
-    have h' : ((x : K) : F) = 0 := h
-    have h2 : (x : K) = 0 := (algebraMap K F).injective (by rw [map_zero]; exact h')
-    exact_mod_cast h2
-  exact ⟨c, hc0, (FinitePlace.norm_lt_one_iff_mem (K := K) v x).2 hxv⟩
-
-theorem measure_submodule_eq_zero (W : Submodule F E) (hW : W ≠ ⊤) : ν W = 0 := by
-  by_contra hpos
-  have hpos' : 0 < ν W := pos_iff_ne_zero.2 hpos
-  have hclosed : IsClosed (W : Set E) := by
-    letI : TopologicalSpace (E ⧸ W) := moduleTopology F (E ⧸ W)
-    haveI : IsModuleTopology F (E ⧸ W) := ⟨rfl⟩
-    haveI : ContinuousAdd (E ⧸ W) := IsModuleTopology.toContinuousAdd F _
-    haveI : ContinuousSMul F (E ⧸ W) := IsModuleTopology.toContinuousSMul F _
-    haveI : T2Space (E ⧸ W) := IsModuleTopology.t2Space F
-    have hc : Continuous (W.mkQ : E → E ⧸ W) := IsModuleTopology.continuous_of_linearMap W.mkQ
-    have : (W : Set E) = W.mkQ ⁻¹' {0} := by
-      ext x; simp [Submodule.Quotient.mk_eq_zero]
-    rw [this]
-    exact isClosed_singleton.preimage hc
-  haveI : ν.Regular := inferInstance
-  have hnhds : (W : Set E) - (W : Set E) ∈ nhds (0 : E) :=
-    Measure.sub_mem_nhds_zero_of_addHaar_pos ν (W : Set E) hclosed.measurableSet hpos'
-  have hsub : (W : Set E) - (W : Set E) ⊆ W := by
-    rintro _ ⟨x, hx, y, hy, rfl⟩; exact W.sub_mem hx hy
-  have hWn : (W : Set E) ∈ nhds (0 : E) := Filter.mem_of_superset hnhds hsub
-  obtain ⟨x, hx⟩ : ∃ x : E, x ∉ W := by
-    by_contra h
-    push Not at h
-    exact hW (eq_top_iff.2 fun x _ => h x)
-  have hcont : Continuous fun c : F => c • x := continuous_id.smul continuous_const
-  have htend : Filter.Tendsto (fun c : F => c • x) (nhds 0) (nhds 0) := by
-    simpa using hcont.tendsto 0
-  have hev : ∀ᶠ c : F in nhds 0, c • x ∈ W := htend hWn
-  obtain ⟨c₀, hc₀0, hc₀1⟩ := exists_ne_zero_norm_lt_one (K := K) (v := v)
-  have hpow : Filter.Tendsto (fun n : ℕ => c₀ ^ n) Filter.atTop (nhds 0) :=
-    tendsto_pow_atTop_nhds_zero_of_norm_lt_one hc₀1
-  obtain ⟨n, hn⟩ := (hpow.eventually hev).exists
-  set c : F := c₀ ^ n with hc
-  have hc0 : c ≠ 0 := pow_ne_zero n hc₀0
-  have hcx : c • x ∈ W := hn
-  apply hx
-  have : x = c⁻¹ • (c • x) := by rw [smul_smul, inv_mul_cancel₀ hc0, one_smul]
-  rw [this]
-  exact W.smul_mem c⁻¹ hcx
-
-theorem measure_nonunits_eq_zero : ν {x : E | ¬ IsUnit x} = 0 := by
-  haveI : IsArtinianRing E := IsArtinianRing.of_finite F E
-  have hfin : {I : Ideal E | I.IsMaximal}.Finite := IsArtinianRing.setOf_isMaximal_finite E
-  have hcover : {x : E | ¬ IsUnit x} ⊆ ⋃ I ∈ {I : Ideal E | I.IsMaximal}, (I : Set E) := by
-    intro x hx
-    obtain ⟨I, hI, hxI⟩ := exists_max_ideal_of_mem_nonunits (mem_nonunits_iff.2 hx)
-    exact Set.mem_biUnion hI hxI
-  refine measure_mono_null hcover ?_
-  refine (measure_biUnion_null_iff hfin.countable).2 fun I hI => ?_
-  let W : Submodule F E :=
-    { carrier := (I : Set E)
-      add_mem' := fun ha hb => I.add_mem ha hb
-      zero_mem' := I.zero_mem
-      smul_mem' := fun c x hx => by
-        have h1 : c • x = algebraMap F E c * x := Algebra.smul_def c x
-        show c • x ∈ I
-        rw [h1]
-        exact I.mul_mem_left _ hx }
-  have hW : W ≠ ⊤ := by
-    intro h
-    apply hI.ne_top
-    rw [eq_top_iff]
-    intro x _
-    have : x ∈ W := by rw [h]; trivial
-    exact this
-  exact measure_submodule_eq_zero ν W hW
 
 end Module
 
@@ -393,14 +311,6 @@ theorem coe_toTensorGL (t : GF) :
     ((AutomorphicForm.toTensorGL K L F t : G) : Matrix (Fin 2) (Fin 2) E) =
       (t : Matrix (Fin 2) (Fin 2) F).map emb := rfl
 
-theorem sigmaGL_toTensorGL (t : GF) :
-    AutomorphicForm.sigmaGL K L F σ (AutomorphicForm.toTensorGL K L F t) = AutomorphicForm.toTensorGL K L F t := by
-  apply Units.ext
-  rw [coe_sigmaGL, coe_toTensorGL, Matrix.map_map]
-  congr 1
-  funext c
-  exact sigmaTensor_emb σ c
-
 end Sigma
 
 section Charts
@@ -437,9 +347,6 @@ theorem uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : uGL p = Matrix.GeneralLinea
 
 theorem coe_uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) = tm p := by
   rw [uGL_of_mem h]; rfl
-
-theorem uGL_of_not {p : Q} (h : ¬ IsUnit (tm p).det) : uGL p = 1 := by
-  simp [uGL, h]
 
 theorem coe_uGL_inv_of_mem {p : Q} (h : IsUnit (tm p).det) :
     (((uGL p)⁻¹ : G) : Matrix (Fin 2) (Fin 2) E) = Ring.inverse (tm p).det • (tm p).adjugate := by
@@ -484,21 +391,6 @@ theorem measurable_uGL : Measurable (uGL : Q → G) := by
       have hx : ¬ IsUnit (tm (x : Q)).det := x.2
       simp [Set.domRestrict_apply, uGL, hx]
     rw [this]; exact measurable_const
-
-theorem measure_goodT_compl (ν : Measure (L ⊗[K] v.adicCompletion K)) [ν.IsAddHaarMeasure] :
-    (ν.prod ν) (goodTᶜ : Set Q) = 0 := by
-  have hnull : ν {x : E | ¬ IsUnit x} = 0 := measure_nonunits_eq_zero ν
-  have hsub : (goodTᶜ : Set Q) ⊆ (Prod.fst ⁻¹' {x : E | ¬ IsUnit x}) ∪ (Prod.snd ⁻¹' {x : E | ¬ IsUnit x}) := by
-    intro p hp
-    simp only [mem_compl_iff, mem_goodT_iff, not_and_or] at hp
-    rcases hp with h | h
-    · exact Or.inl h
-    · exact Or.inr h
-  refine measure_mono_null hsub (measure_union_null ?_ ?_)
-  · rw [← Measure.map_apply measurable_fst isClosed_nonunits.measurableSet, Measure.map_fst_prod,
-      Measure.smul_apply, smul_eq_mul, hnull, mul_zero]
-  · rw [← Measure.map_apply measurable_snd isClosed_nonunits.measurableSet, Measure.map_snd_prod,
-      Measure.smul_apply, smul_eq_mul, hnull, mul_zero]
 
 end Meas
 
@@ -668,18 +560,6 @@ theorem act_one (p : Q) : act (K := K) (L := L) (1 : GF) p = p := by
   rcases p with ⟨p1, p2⟩
   simp [act, c1, c2, emb_one]
 
-theorem act_inv_act (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
-    (t : AutomorphicForm.localCentralizer K v γ) (p : Q) :
-    act (K := K) (L := L) ((t⁻¹ : AutomorphicForm.localCentralizer K v γ) : GF) (act (t : GF) p) = p := by
-  rw [← act_mul_of_mem hab hγ, inv_mul_cancel]
-  exact act_one p
-
-theorem act_act_inv (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
-    (t : AutomorphicForm.localCentralizer K v γ) (p : Q) :
-    act (K := K) (L := L) (t : GF) (act ((t⁻¹ : AutomorphicForm.localCentralizer K v γ) : GF) p) = p := by
-  rw [← act_mul_of_mem hab hγ, mul_inv_cancel]
-  exact act_one p
-
 end TorusF
 
 section Coords
@@ -705,11 +585,6 @@ def Dr (p : Q) : ℝ := if p ∈ goodT then ‖Algebra.norm F (p.1 * p.2)‖⁻�
 
 def D (p : Q) : ℝ≥0∞ := ENNReal.ofReal (Dr p)
 
-theorem Dr_nonneg (p : Q) : 0 ≤ Dr (K := K) (L := L) (v := v) p := by
-  unfold Dr; split_ifs
-  · exact inv_nonneg.2 (norm_nonneg _)
-  · exact le_rfl
-
 theorem Dr_of_mem {p : Q} (hp : p ∈ goodT) : Dr (K := K) (L := L) (v := v) p = ‖Algebra.norm F (p.1 * p.2)‖⁻¹ := by
   simp [Dr, hp]
 
@@ -730,8 +605,6 @@ theorem measurable_D : Measurable (D : Q → ℝ≥0∞) := ENNReal.measurable_o
 
 theorem D_lt_top (p : Q) : D (K := K) (L := L) (v := v) p < ⊤ := ENNReal.ofReal_lt_top
 
-theorem D_toReal (p : Q) : (D (K := K) (L := L) (v := v) p).toReal = Dr p := ENNReal.toReal_ofReal (Dr_nonneg p)
-
 def ρ : Measure Q := (ν²).withDensity D
 
 scoped instance sigmaFinite_ρ : SigmaFinite (ρ (K := K) (L := L) ν) :=
@@ -739,14 +612,6 @@ scoped instance sigmaFinite_ρ : SigmaFinite (ρ (K := K) (L := L) ν) :=
 
 theorem lintegral_ρ {H : Q → ℝ≥0∞} (hH : Measurable H) : ∫⁻ p, H p ∂(ρ ν) = ∫⁻ p, D p * H p ∂ν² := by
   rw [ρ, lintegral_withDensity_eq_lintegral_mul _ measurable_D hH]; rfl
-
-theorem integral_ρ (H : Q → ℂ) : ∫ p, H p ∂(ρ ν) = ∫ p, (Dr p : ℂ) * H p ∂ν² := by
-  rw [ρ, integral_withDensity_eq_integral_toReal_smul measurable_D (Filter.Eventually.of_forall D_lt_top)]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun p => ?_)
-  simp only [D_toReal, Complex.real_smul]
-
-theorem ρ_goodT_compl : (ρ ν) (goodTᶜ : Set Q) = 0 :=
-  withDensity_absolutelyContinuous _ _ (measure_goodT_compl ν)
 
 end Coords
 
@@ -875,13 +740,6 @@ theorem isInvInvariant_of_isHaarMeasure (hab : a ≠ b) (hγ : (γ : Matrix (Fin
   haveI : τ.Regular := Measure.Regular.of_sigmaCompactSpace_of_isLocallyFiniteMeasure τ
   exact Measure.IsHaarMeasure.isInvInvariant_of_regular τ
 
-theorem continuous_act_A (p : Q) : Continuous fun t : A => act (K := K) (L := L) (t : GF) p :=
-  continuous_act.comp (continuous_subtype_val.prodMk continuous_const)
-
-theorem measurable_act_uncurry :
-    Measurable fun z : Q × A => act (K := K) (L := L) (z.2 : GF) z.1 :=
-  (continuous_act.comp ((continuous_subtype_val.comp continuous_snd).prodMk continuous_fst)).measurable
-
 @[reducible] def mulActionA (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b]) : MulAction A Q where
   smul t p := act (K := K) (L := L) (t : GF) p
   one_smul p := act_one p
@@ -927,28 +785,6 @@ variable (σ : L ≃ₐ[K] L) {δ : GL (Fin 2) (L ⊗[K] v.adicCompletion K)}
 
 local notation "A" => AutomorphicForm.localCentralizer K v γ
 
-theorem toTensorGL_mul_diag (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
-    (hδ₀₁ : (δ : Matrix (Fin 2) (Fin 2) E) 0 1 = 0) (hδ₁₀ : (δ : Matrix (Fin 2) (Fin 2) E) 1 0 = 0) (t : A) :
-    AutomorphicForm.toTensorGL K L F (t : GF) * δ = δ * AutomorphicForm.toTensorGL K L F (t : GF) := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, coe_toTensorGL_of_mem hab hγ t.2]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hδ₀₁, hδ₁₀, mul_comm]
-
-theorem twConj_mul (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
-    (hδ₀₁ : (δ : Matrix (Fin 2) (Fin 2) E) 0 1 = 0) (hδ₁₀ : (δ : Matrix (Fin 2) (Fin 2) E) 1 0 = 0) (t : A) (x : G) :
-    (AutomorphicForm.toTensorGL K L F (t : GF) * x)⁻¹ * δ *
-        AutomorphicForm.sigmaGL K L F σ (AutomorphicForm.toTensorGL K L F (t : GF) * x) =
-      x⁻¹ * δ * AutomorphicForm.sigmaGL K L F σ x := by
-  set X := AutomorphicForm.toTensorGL K L F (t : GF) with hX
-  have hc : X * δ = δ * X := toTensorGL_mul_diag hab hγ hδ₀₁ hδ₁₀ t
-  rw [map_mul, sigmaGL_toTensorGL, mul_inv_rev]
-  calc x⁻¹ * X⁻¹ * δ * (X * AutomorphicForm.sigmaGL K L F σ x)
-      = x⁻¹ * (X⁻¹ * (δ * X)) * AutomorphicForm.sigmaGL K L F σ x := by group
-    _ = x⁻¹ * (X⁻¹ * (X * δ)) * AutomorphicForm.sigmaGL K L F σ x := by rw [hc]
-    _ = x⁻¹ * δ * AutomorphicForm.sigmaGL K L F σ x := by group
-
 end Twist
 
 section Coset
@@ -978,40 +814,6 @@ theorem continuous_toTensorGL : Continuous (AutomorphicForm.toTensorGL K L F : G
 
 theorem measurable_toTensorGL_A : Measurable fun t : A => AutomorphicForm.toTensorGL K L F (t : GF) :=
   (continuous_toTensorGL.comp continuous_subtype_val).measurable
-
-theorem integral_tw_eq (τ : Measure A)
-    (τ' : @Measure Tw (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ))
-    (hττ' : @Measure.map _ _ (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ)
-        (AutomorphicForm.glBorelOf E) Subtype.val τ' =
-      Measure.map (fun s : A => AutomorphicForm.toTensorGL K L F (s : GF)) τ)
-    {w : G → ℝ} (hwm : Measurable w) (x : G) :
-    (letI := AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ
-     ∫ c : Tw, w ((c : G) * x) ∂τ') = ∫ t : A, w (AutomorphicForm.toTensorGL K L F (t : GF) * x) ∂τ := by
-  letI := AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ
-  haveI : BorelSpace Tw := ⟨rfl⟩
-  have hval : Measurable (Subtype.val : Tw → G) := continuous_subtype_val.measurable
-  have hg : Measurable fun g : G => w (g * x) := hwm.comp (measurable_id.mul_const x)
-  have h1 : ∫ c : Tw, w ((c : G) * x) ∂τ' = ∫ g, w (g * x) ∂(Measure.map (Subtype.val : Tw → G) τ') :=
-    (integral_map hval.aemeasurable hg.aestronglyMeasurable).symm
-  rw [h1, hττ', integral_map measurable_toTensorGL_A.aemeasurable hg.aestronglyMeasurable]
-
-theorem lintegral_section (τ : Measure A)
-    (τ' : @Measure Tw (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ))
-    (hττ' : @Measure.map _ _ (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ)
-        (AutomorphicForm.glBorelOf E) Subtype.val τ' =
-      Measure.map (fun s : A => AutomorphicForm.toTensorGL K L F (s : GF)) τ)
-    {φ : G → ℂ} {w : G → ℝ} (hw : AutomorphicForm.IsTwistedSectionFnOn K L F σ δ τ' φ w)
-    (x : G) (hx : φ (x⁻¹ * δ * AutomorphicForm.sigmaGL K L F σ x) ≠ 0) :
-    ∫⁻ t : A, ENNReal.ofReal (w (AutomorphicForm.toTensorGL K L F (t : GF) * x)) ∂τ = 1 := by
-  obtain ⟨hw0, hwm, -, hsec⟩ := hw
-  have h1 : ∫ t : A, w (AutomorphicForm.toTensorGL K L F (t : GF) * x) ∂τ = 1 := by
-    rw [← integral_tw_eq σ τ τ' hττ' hwm x]; exact hsec x hx
-  have hint : Integrable (fun t : A => w (AutomorphicForm.toTensorGL K L F (t : GF) * x)) τ := by
-    by_contra h
-    rw [integral_undef h] at h1
-    exact zero_ne_one h1
-  rw [← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun t => hw0 _), h1,
-    ENNReal.ofReal_one]
 
 end Coset
 
@@ -1043,72 +845,6 @@ theorem measurable_Φf_uncurry {φ : G → ℂ} (hφm : Measurable φ) :
   have hx : Measurable fun z : Q × Q => uGL z.2 * sGL z.1 :=
     (measurable_uGL.comp measurable_snd).mul (measurable_sGL.comp measurable_fst)
   exact hφm.comp ((measurable_twConj σ).comp hx)
-
-theorem measurable_Φf {φ : G → ℂ} (hφm : Measurable φ) (q : Q) : Measurable (Φf σ δ φ q) := by
-  show Measurable fun p : Q => φ ((uGL p * sGL q)⁻¹ * δ * AutomorphicForm.sigmaGL K L F σ (uGL p * sGL q))
-  have hx : Measurable fun p : Q => uGL p * sGL q := measurable_uGL.mul_const _
-  exact hφm.comp ((measurable_twConj σ).comp hx)
-
-def hf (δ : G) (φ : G → ℂ) (q p : Q) : ℂ := if p ∈ goodT then Φf σ δ φ q p else 0
-
-theorem measurable_hf {φ : G → ℂ} (hφm : Measurable φ) (q : Q) : Measurable (hf σ δ φ q) :=
-  Measurable.ite measurableSet_goodT (measurable_Φf σ hφm q) measurable_const
-
-theorem hf_ae_eq {φ : G → ℂ} (q : Q) : (hf σ δ φ q : Q → ℂ) =ᵐ[ρ ν] Φf σ δ φ q := by
-  filter_upwards [(measure_eq_zero_iff_ae_notMem (μ := ρ ν)).1 (ρ_goodT_compl ν)] with p hp
-  have hp' : p ∈ goodT := not_not.1 hp
-  simp [hf, hp']
-
-theorem hf_act (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b])
-    (hδ₀₁ : (δ : Matrix (Fin 2) (Fin 2) E) 0 1 = 0) (hδ₁₀ : (δ : Matrix (Fin 2) (Fin 2) E) 1 0 = 0)
-    (φ : G → ℂ) (q : Q) (t : A) (p : Q) :
-    hf σ δ φ q (act (K := K) (L := L) (t : GF) p) = hf σ δ φ q p := by
-  by_cases hp : p ∈ goodT
-  · have hp' : act (K := K) (L := L) (t : GF) p ∈ goodT := (act_mem_goodT_iff hab hγ t p).2 hp
-    simp only [hf, if_pos hp, if_pos hp', Φf]
-    rw [← toTensorGL_mul_uGL hab hγ t hp, mul_assoc (AutomorphicForm.toTensorGL K L F (t : GF)) (uGL p) (sGL q),
-      twConj_mul σ hab hγ hδ₀₁ hδ₁₀ t (uGL p * sGL q)]
-  · have hp' : act (K := K) (L := L) (t : GF) p ∉ goodT := fun h => hp ((act_mem_goodT_iff hab hγ t p).1 h)
-    simp [hf, hp, hp']
-
-theorem mem_goodT_of_hf_ne_zero {φ : G → ℂ} {q p : Q} (h : hf σ δ φ q p ≠ 0) : p ∈ goodT := by
-  by_contra hp; exact h (by simp [hf, hp])
-
-theorem Φf_ne_zero_of_hf_ne_zero {φ : G → ℂ} {q p : Q} (h : hf σ δ φ q p ≠ 0) : Φf σ δ φ q p ≠ 0 := by
-  intro h0; apply h; simp [hf, h0]
-
-theorem section_w (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b]) (τ : Measure A)
-    (τ' : @Measure Tw (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ))
-    (hττ' : @Measure.map _ _ (AutomorphicForm.twistedCentralizerBorel K L (v.adicCompletion K) σ δ)
-        (AutomorphicForm.glBorelOf E) Subtype.val τ' =
-      Measure.map (fun s : A => AutomorphicForm.toTensorGL K L F (s : GF)) τ)
-    {φ : G → ℂ} {w : G → ℝ} (hw : AutomorphicForm.IsTwistedSectionFnOn K L F σ δ τ' φ w) (q p : Q)
-    (hp : hf σ δ φ q p ≠ 0) :
-    ∫⁻ t : A, ENNReal.ofReal (w (uGL (act (K := K) (L := L) (t : GF) p) * sGL q)) ∂τ = 1 := by
-  have hgood := mem_goodT_of_hf_ne_zero σ hp
-  have h1 : ∀ t : A, uGL (act (K := K) (L := L) (t : GF) p) * sGL q =
-      AutomorphicForm.toTensorGL K L F (t : GF) * (uGL p * sGL q) := by
-    intro t; rw [← toTensorGL_mul_uGL hab hγ t hgood, mul_assoc (AutomorphicForm.toTensorGL K L F (t : GF)) (uGL p) (sGL q)]
-  simp_rw [h1]
-  exact lintegral_section σ τ τ' hττ' hw (uGL p * sGL q) (Φf_ne_zero_of_hf_ne_zero σ hp)
-
-theorem section_β (hab : a ≠ b) (hγ : (γ : Matrix (Fin 2) (Fin 2) F) = !![a, 0; 0, b]) (τ : Measure A)
-    {β : G → ℝ} (hβ0 : ∀ x, 0 ≤ β x)
-    (hβ : ∀ u : G, (u : Matrix (Fin 2) (Fin 2) E) 0 1 = 0 → (u : Matrix (Fin 2) (Fin 2) E) 1 0 = 0 →
-      ∫ t : A, β (AutomorphicForm.toTensorGL K L F (t : GF) * u) ∂τ = 1)
-    {φ : G → ℂ} (q p : Q) (hp : hf σ δ φ q p ≠ 0) :
-    ∫⁻ t : A, ENNReal.ofReal (β (uGL (act (K := K) (L := L) (t : GF) p))) ∂τ = 1 := by
-  have hgood := mem_goodT_of_hf_ne_zero σ hp
-  simp_rw [← toTensorGL_mul_uGL hab hγ _ hgood]
-  have h01 : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) 0 1 = 0 := by rw [coe_uGL_of_mem hgood]; rfl
-  have h10 : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) 1 0 = 0 := by rw [coe_uGL_of_mem hgood]; rfl
-  have h1 : ∫ t : A, β (AutomorphicForm.toTensorGL K L F (t : GF) * uGL p) ∂τ = 1 := hβ (uGL p) h01 h10
-  have hint : Integrable (fun t : A => β (AutomorphicForm.toTensorGL K L F (t : GF) * uGL p)) τ := by
-    by_contra h
-    rw [integral_undef h] at h1
-    exact zero_ne_one h1
-  rw [← ofReal_integral_eq_lintegral_ofReal hint (Filter.Eventually.of_forall fun t => hβ0 _), h1,
-    ENNReal.ofReal_one]
 
 variable (τ : Measure (AutomorphicForm.localCentralizer K v γ)) [τ.IsHaarMeasure]
 
@@ -1271,8 +1007,6 @@ variable (ν : Measure (L ⊗[K] v.adicCompletion K)) [ν.IsAddHaarMeasure]
 
 def V (g : G) (α β : E) : ℝ≥0∞ :=
   ν {ξ : E | ∃ h ∈ Sset (K := K) (L := L) (v := v) g, (h : Matrix (Fin 2) (Fin 2) E) = !![α, ξ; 0, β]}
-
-theorem V_le_iSup (g : G) (α β : E) : V ν g α β ≤ ⨆ β', V ν g α β' := le_iSup (fun β' => V ν g α β') β
 
 def Mset (g : G) : Set (Q × E) :=
   {w | ∃ h ∈ Sset (K := K) (L := L) (v := v) g, (h : Matrix (Fin 2) (Fin 2) E) = !![w.1.1, w.2; 0, w.1.2]}
@@ -1863,10 +1597,6 @@ theorem enorm_φS_twConj_mul (g X : G) {k : G} (hk : k ∈ 𝒦) :
 def sliceInd (g : G) (α β ξ : E) : ℝ≥0∞ :=
   {ξ' : E | ∃ h ∈ Sset (K := K) (L := L) (v := v) g, (h : Matrix (Fin 2) (Fin 2) E) = !![α, ξ'; 0, β]}.indicator (fun _ => 1) ξ
 
-theorem lintegral_sliceInd (g : G) (α β : E) : ∫⁻ ξ, sliceInd (K := K) (L := L) (v := v) g α β ξ ∂ν = V ν g α β := by
-  unfold sliceInd V
-  rw [lintegral_indicator (measurableSet_sliceSet g α β), setLIntegral_one]
-
 theorem sliceInd_eq_indicator_Mset (g : G) (α β ξ : E) :
     sliceInd (K := K) (L := L) (v := v) g α β ξ = (Mset (K := K) (L := L) (v := v) g).indicator (fun _ => (1 : ℝ≥0∞)) (((α, β) : Q), ξ) := by
   simp only [sliceInd, Mset, Set.indicator, Set.mem_setOf_eq]
@@ -1927,9 +1657,6 @@ theorem lintegral_indicator_comp_sub [IsGalois K L] (hgen : ∀ τ₀ : L ≃ₐ
     ENNReal.ofReal_inv_of_pos (norm_pos_iff.2 (sub_ne_zero.2 hN))]
 
 def shiftT (η : E) (p : Q) : Q := (p.1 * Ring.inverse η, p.2 * η)
-
-theorem measurable_shiftT (η : E) : Measurable (shiftT (K := K) (L := L) (v := v) η) :=
-  (measurable_fst.mul_const _).prodMk (measurable_snd.mul_const _)
 
 theorem shiftT_apply (η : E) (p : Q) : shiftT (K := K) (L := L) (v := v) η p = (p.1 * Ring.inverse η, p.2 * η) := rfl
 

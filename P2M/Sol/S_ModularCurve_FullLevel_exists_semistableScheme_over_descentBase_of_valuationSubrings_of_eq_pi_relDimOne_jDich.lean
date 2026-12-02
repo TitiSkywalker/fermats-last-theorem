@@ -187,38 +187,6 @@ theorem mem_range_algebraMap_of_isAlgebraic_of_isAlgClosed
 
 section Dominate
 
-theorem mem_maximalIdeal_comap_of_inv_not_mem
-    {F : Type} [Field F] (F₀ : Subfield F) (O : ValuationSubring F)
-    (c : F) (hcF₀ : c ∈ F₀) (hcO : c ∈ O) (hinv : c⁻¹ ∉ O) :
-    ∃ hO : (⟨c, hcF₀⟩ : ↥F₀) ∈ O.comap F₀.subtype,
-      (⟨⟨c, hcF₀⟩, hO⟩ : ↥(O.comap F₀.subtype)) ∈ IsLocalRing.maximalIdeal ↥(O.comap F₀.subtype) := by
-  have hO : (⟨c, hcF₀⟩ : ↥F₀) ∈ O.comap F₀.subtype := by
-    rw [ValuationSubring.mem_comap]; exact hcO
-  refine ⟨hO, ?_⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  obtain ⟨u, hu⟩ := hu
-  apply hinv
-
-  have hc0 : c ≠ 0 := by
-    intro h0
-    have : (u : ↥(O.comap F₀.subtype)) = 0 := by
-      rw [hu]; ext; exact h0
-    exact u.ne_zero this
-  have hval : (((u⁻¹ : (↥(O.comap F₀.subtype))ˣ) : ↥(O.comap F₀.subtype)) : ↥F₀) * ⟨c, hcF₀⟩ = 1 := by
-    have := u.inv_mul
-    rw [hu] at this
-    exact congrArg Subtype.val this
-  have hval' : ((((u⁻¹ : (↥(O.comap F₀.subtype))ˣ) : ↥(O.comap F₀.subtype)) : ↥F₀) : F) * c = 1 := by
-    have := congrArg Subtype.val hval
-    simpa using this
-  have hinv' : c⁻¹ = ((((u⁻¹ : (↥(O.comap F₀.subtype))ˣ) : ↥(O.comap F₀.subtype)) : ↥F₀) : F) := by
-    rw [eq_comm, ← mul_eq_one_iff_eq_inv₀ hc0]; exact hval'
-  rw [hinv']
-  have hmem := ((u⁻¹ : (↥(O.comap F₀.subtype))ˣ) : ↥(O.comap F₀.subtype)).2
-  rw [ValuationSubring.mem_comap] at hmem
-  exact hmem
-
 end Dominate
 
 section ConstTrace
@@ -483,16 +451,6 @@ theorem exists_quot_span_of_mem_laurentBaseChange
       have hz' : (z : LaurentSeries L) ≠ 0 := hz0
       field_simp
 
-theorem coeff_algebraMap_mem
-    (L : Type) [Field L] (F : IntermediateField L (LaurentSeries L)) (K₀ : Subfield L)
-    (c : L) (hc : c ∈ K₀) (n : ℤ) :
-    ((algebraMap L ↥F c : ↥F) : LaurentSeries L).coeff n ∈ K₀ := by
-  have h1 : ((algebraMap L ↥F c : ↥F) : LaurentSeries L) = algebraMap L (LaurentSeries L) c := rfl
-  rw [h1, algebraMap_laurentSeries_eq_single]
-  by_cases hn : n = 0
-  · subst hn; rw [HahnSeries.coeff_single_same]; exact hc
-  · rw [HahnSeries.coeff_single_of_ne hn]; exact zero_mem K₀
-
 theorem algebraMap_mem_igusaRing
     (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
     (A : ValuationSubring (AlgebraicClosure ℚ)) (ζ : Idx q)
@@ -741,23 +699,6 @@ theorem M10R_eq_of_localRing_eq {F : Type} [Field F] (X : Scheme.{0}) [IsIntegra
   apply AlgebraicGeometry.eq_of_range_algebraMap_stalk_eq_of_isSeparated x y
   ext z
   rw [M10R_mem_range_iff X φ x, M10R_mem_range_iff X φ y, h]
-
-theorem M10R_le_of_forall_loc_iff {K : Type} [Field K] (B : Subring K) (𝔮₁ 𝔮₂ : Ideal ↥B)
-    (h : ∀ x : K, (∃ b c : ↥B, c ∉ 𝔮₁ ∧ x * c = b) → (∃ b c : ↥B, c ∉ 𝔮₂ ∧ x * c = b)) : 𝔮₂ ≤ 𝔮₁ := by
-  intro c hc2
-  by_contra hc1
-  have hc0 : (c : K) ≠ 0 := by
-    intro h0; apply hc1
-    have : c = 0 := Subtype.ext h0
-    rw [this]; exact Ideal.zero_mem _
-  obtain ⟨b', c', hc', he⟩ := h (c : K)⁻¹ ⟨1, c, hc1, by rw [inv_mul_cancel₀ hc0]; rfl⟩
-  apply hc'
-  have : c' = c * b' := by
-    apply Subtype.ext
-    have := congrArg (fun z => (c : K) * z) he
-    simp only [← mul_assoc, mul_inv_cancel₀ hc0, one_mul] at this
-    simpa using this
-  rw [this]; exact Ideal.mul_mem_right _ _ hc2
 
 theorem M10R_exists_mul_mem_maximalIdeal {F : Type} [Field F] (O : ValuationSubring F) (x y : F)
     (hx : x ∈ O) (hy : y ∈ O) (hym : (⟨y, hy⟩ : ↥O) ∈ IsLocalRing.maximalIdeal ↥O) :

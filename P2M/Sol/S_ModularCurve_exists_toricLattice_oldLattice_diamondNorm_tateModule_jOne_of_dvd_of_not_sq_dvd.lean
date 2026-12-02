@@ -107,15 +107,6 @@ noncomputable def tmap (f : A →+ B) : TateModule p A →ₗ[ℤ_[p]] TateModul
 @[scoped simp] theorem tmap_apply (f : A →+ B) (x : TateModule p A) (n : ℕ) :
     ((tmap p f x : TateModule p B) : ℕ → B) n = f ((x : ℕ → A) n) := rfl
 
-theorem tmap_comp (g : B →+ C) (f : A →+ B) : tmap p (g.comp f) = tmap p g ∘ₗ tmap p f :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
-theorem tmap_comp_apply (g : B →+ C) (f : A →+ B) (x : TateModule p A) :
-    tmap p g (tmap p f x) = tmap p (g.comp f) x := rfl
-
-theorem tmap_id : tmap p (AddMonoidHom.id A) = LinearMap.id :=
-  LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
-
 theorem tmap_zero : tmap p (0 : A →+ B) = 0 :=
   LinearMap.ext fun _ => Subtype.ext (funext fun _ => rfl)
 
@@ -134,11 +125,6 @@ theorem tmap_tmap_eq_natCast_smul_of_comp_eq_nsmul (f : A →+ B) (g : B →+ A)
     tmap p g (tmap p f x) = (c : ℤ_[p]) • x := by
   refine Subtype.ext (funext fun n => ?_)
   rw [tmap_apply, tmap_apply, hgf, TateModule.natCast_padicInt_smul_apply, natCast_zsmul]
-
-theorem eq_tmap_of_forall_apply (f : A →+ B) (e : TateModule p A →ₗ[ℤ_[p]] TateModule p B)
-    (he : ∀ (x : TateModule p A) (n : ℕ), ((e x : TateModule p B) : ℕ → B) n = f ((x : ℕ → A) n)) :
-    e = tmap p f :=
-  LinearMap.ext fun x => Subtype.ext (funext fun n => he x n)
 
 theorem eq_zero_of_natCast_p_smul_eq_zero (x : TateModule p A) (h : (p : ℤ_[p]) • x = 0) : x = 0 := by
   refine Subtype.ext (funext fun n => ?_)
@@ -204,22 +190,6 @@ theorem tmap_rep_apply {G : Type} [Monoid G] [DistribMulAction G A] [DistribMulA
     tmap p f (TateModule.rep p A G σ x) = TateModule.rep p B G σ (tmap p f x) :=
   LinearMap.congr_fun (tmap_comp_rep_eq_rep_comp_tmap f σ hf) x
 
-theorem tmap_comp_tmap_of_comm (f : A →+ B) (u : A →+ A) (v : B →+ B) (h : ∀ a : A, f (u a) = v (f a)) :
-    tmap p f ∘ₗ tmap p u = tmap p v ∘ₗ tmap p f :=
-  LinearMap.ext fun x => Subtype.ext (funext fun n => by
-    show f (u ((x : ℕ → A) n)) = v (f ((x : ℕ → A) n))
-    exact h _)
-
-theorem map_inf_of_injective {R X Y : Type*} [Semiring R] [AddCommMonoid X] [AddCommMonoid Y] [Module R X]
-    [Module R Y] (T : X →ₗ[R] Y) (hT : Function.Injective T) (U V : Submodule R X) :
-    Submodule.map T (U ⊓ V) = Submodule.map T U ⊓ Submodule.map T V :=
-  Submodule.map_inf T hT
-
-theorem map_sup' {R X Y : Type*} [Semiring R] [AddCommMonoid X] [AddCommMonoid Y] [Module R X]
-    [Module R Y] (T : X →ₗ[R] Y) (U V : Submodule R X) :
-    Submodule.map T (U ⊔ V) = Submodule.map T U ⊔ Submodule.map T V :=
-  Submodule.map_sup U V T
-
 theorem map_inf_eq_bot_of_injective {R X Y : Type*} [Semiring R] [AddCommMonoid X] [AddCommMonoid Y] [Module R X]
     [Module R Y] (T : X →ₗ[R] Y) (hT : Function.Injective T) {U V : Submodule R X} (h : U ⊓ V = ⊥) :
     Submodule.map T U ⊓ Submodule.map T V = ⊥ := by
@@ -236,16 +206,6 @@ theorem sum_tateHeckeRepOne_diamondGen_eq_tmap (M : ℕ) (hcomm : ModularCurve.H
   rw [ModularCurve.coe_tateHeckeRepOne_apply_apply, tmap_apply, ModularCurve.heckeModuleOneBar_diamondGen_smul hcomm]
   rfl
 
-theorem sum_tateHeckeRepOne_diamondGen_apply (M : ℕ) (hcomm : ModularCurve.HeckeDiamondCommuteBar M)
-    (S : Finset ℕ) (x : TateModule p (ModularCurve.JOne M)) (n : ℕ) :
-    letI := ModularCurve.heckeModuleOneBar M
-    (((∑ d ∈ S, ModularCurve.tateHeckeRepOne p (ModularCurve.JOne M) (ModularCurve.diamondGen d)) x :
-        TateModule p (ModularCurve.JOne M)) : ℕ → ModularCurve.JOne M) n =
-      ∑ d ∈ S, ModularCurve.diamondOneBar M d ((x : ℕ → ModularCurve.JOne M) n) := by
-  letI := ModularCurve.heckeModuleOneBar M
-  rw [sum_tateHeckeRepOne_diamondGen_eq_tmap M hcomm S, tmap_apply, AddMonoidHom.finset_sum_apply]
-  rfl
-
 variable (p) in
 
 noncomputable def tmapEquiv (e : A ≃+ B) : TateModule p A ≃ₗ[ℤ_[p]] TateModule p B :=
@@ -260,9 +220,6 @@ noncomputable def tmapEquiv (e : A ≃+ B) : TateModule p A ≃ₗ[ℤ_[p]] Tate
 @[scoped simp] theorem tmapEquiv_apply (e : A ≃+ B) (x : TateModule p A) :
     tmapEquiv p e x = tmap p e.toAddMonoidHom x := rfl
 
-theorem coe_tmapEquiv (e : A ≃+ B) :
-    (tmapEquiv p e : TateModule p A →ₗ[ℤ_[p]] TateModule p B) = tmap p e.toAddMonoidHom := rfl
-
 theorem tmap_bijective_of_bijective (f : A →+ B) (hf : Function.Bijective f) :
     Function.Bijective (tmap p f) := by
   have h : tmap p f = (tmapEquiv p (AddEquiv.ofBijective f hf) : TateModule p A →ₗ[ℤ_[p]] TateModule p B) :=
@@ -275,12 +232,6 @@ theorem bijective_of_leftInverse_of_comp_bijective (f : A →+ B) (g : B →+ A)
   refine ⟨fun a a' h => by rw [← hgf a, ← hgf a', h], fun b => ?_⟩
   obtain ⟨b', hb'⟩ := hu.2 b
   exact ⟨g b', by rw [hfg, hb']⟩
-
-theorem exists_linearEquiv_coe_eq_tmap_of_leftInverse_of_comp_bijective (f : A →+ B) (g : B →+ A) (u : B → B)
-    (hu : Function.Bijective u) (hgf : ∀ a : A, g (f a) = a) (hfg : ∀ b : B, f (g b) = u b) :
-    ∃ e : TateModule p A ≃ₗ[ℤ_[p]] TateModule p B, (e : TateModule p A →ₗ[ℤ_[p]] TateModule p B) = tmap p f :=
-  ⟨LinearEquiv.ofBijective (tmap p f)
-      (tmap_bijective_of_bijective f (bijective_of_leftInverse_of_comp_bijective f g u hu hgf hfg)), rfl⟩
 
 end TateTransfer
 p2m_reactivate "P2MW.S_ModularCurve_exists_toricLattice_oldLattice_diamondNorm_tateModule_jOne_of_dvd_of_not_sq_dvd.TateTransfer"
@@ -877,23 +828,6 @@ theorem betaPackage
   have hsep : SeparableAlong (AlgebraicClosure ℚ) βH := AlgebraicCurve.separableAlong_of_charZero βH hint
   exact ⟨hint, hfin, hsep, hrank, AlgebraicCurve.fundamentalIdentityAlong βH hint hfin hsep⟩
 
-theorem inclusionPackage
-    (N : ℕ) [NeZero N] (H' : Subgroup (ZMod N)ˣ)
-    (hle : xHFunctionFieldBar N H' ≤ x1FunctionFieldBar N)
-    [HasPrincipalDivisors (AlgebraicClosure ℚ) ↥(x1FunctionFieldBar N)]
-    (ι : ↥(xHFunctionFieldBar N H') →ₐ[AlgebraicClosure ℚ] ↥(x1FunctionFieldBar N))
-    (hι : ∀ u, ((ι u : ↥(x1FunctionFieldBar N)) : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ))) :
-    ∃ (hint : ι.toRingHom.IsIntegral), FiniteAlong (AlgebraicClosure ℚ) ι ∧ SeparableAlong (AlgebraicClosure ℚ) ι ∧
-      FundamentalIdentityAlong (AlgebraicClosure ℚ) ι hint := by
-  have e : IntermediateField.inclusion hle = ι :=
-    AlgHom.ext fun u => Subtype.ext ((IntermediateField.coe_inclusion hle u).trans (hι u).symm)
-  have hfin0 := ModularCurve.finiteAlong_inclusion_xHFunctionFieldBar_x1FunctionFieldBar N H' hle
-  have hfin : FiniteAlong (AlgebraicClosure ℚ) ι := e ▸ hfin0
-  have hint : ι.toRingHom.IsIntegral := isIntegral_of_finiteAlong ι hfin
-  haveI := charZero_xHFunctionFieldBar N H'
-  have hsep : SeparableAlong (AlgebraicClosure ℚ) ι := AlgebraicCurve.separableAlong_of_charZero ι hint
-  exact ⟨hint, hfin, hsep, AlgebraicCurve.fundamentalIdentityAlong ι hint hfin hsep⟩
-
 end C1v2Glue
 p2m_reactivate "P2MW.S_ModularCurve_exists_toricLattice_oldLattice_diamondNorm_tateModule_jOne_of_dvd_of_not_sq_dvd.TateTransfer"
 
@@ -967,14 +901,6 @@ theorem eq_pullbackAlongHom_of_pin {K F F' : Type*} [Field K] [Field F] [Field F
   obtain ⟨Dw, rfl⟩ := Pic0.mk_surjective x
   rw [Pic0.pullbackAlongHom_mk]
   exact hpin Dw ⟨Divisor.pullbackAlong φ hφ (Dw : Divisor K F), Divisor.pullbackAlong_mem_degZero φ hφ hFI Dw.2⟩ rfl
-
-theorem eq_pullbackAlongHom_of_pin' {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-    [HasPrincipalDivisors K F'] (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hFI : FundamentalIdentityAlong K φ hφ)
-    (g : Pic0 K F →+ Pic0 K F')
-    (hpin : ∀ (Dw : Divisor.degZero (K := K) (F := F)) (Dv : Divisor.degZero (K := K) (F := F')),
-      (Dv : Divisor K F') = Divisor.pullbackAlong φ hφ (Dw : Divisor K F) → g (Pic0.mk Dw) = Pic0.mk Dv) :
-    g = Pic0.pullbackAlongHom φ hφ hFI :=
-  AddMonoidHom.ext (eq_pullbackAlongHom_of_pin φ hφ hFI g hpin)
 
 end C1v2Glue
 p2m_reactivate "P2MW.S_ModularCurve_exists_toricLattice_oldLattice_diamondNorm_tateModule_jOne_of_dvd_of_not_sq_dvd.TateTransfer"

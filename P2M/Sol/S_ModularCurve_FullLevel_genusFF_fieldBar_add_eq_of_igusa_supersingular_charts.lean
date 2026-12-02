@@ -83,34 +83,6 @@ p2m_open "ModularCurve.FullLevel ModularCurve"
 
 set_option synthInstance.maxHeartbeats 1600000 in
 
-theorem fieldBar_isRational (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] :
-    ∀ P : Place (AlgebraicClosure ℚ) (fieldBar q M'), P.IsRational := by
-  intro P
-  haveI : NeZero (q ^ 2 * M') := ⟨mul_ne_zero (pow_ne_zero _ (Fact.out : q.Prime).ne_zero) (NeZero.ne M')⟩
-  haveI : IsCurveOver (AlgebraicClosure ℚ) (fieldBar q M') :=
-    (ModularCurve.isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-      (AlgebraicClosure ℚ) (q ^ 2 * M') (levelH q M')).1
-  haveI : Module.Finite (AlgebraicClosure ℚ) P.ResidueField := IsCurveOver.finiteResidue P
-  haveI : Algebra.IsIntegral (AlgebraicClosure ℚ) P.ResidueField :=
-    Algebra.IsIntegral.of_finite (AlgebraicClosure ℚ) P.ResidueField
-  show Function.Surjective (algebraMap (AlgebraicClosure ℚ) P.ResidueField)
-  exact IsAlgClosed.algebraMap_bijective_of_isIntegral.2
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem igusaField_transcendental (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime q) :
-    ∃ t : (xHFunctionFieldC (ResidueField A) (q ^ 2 * M') (levelH q M')), Transcendental (ResidueField A) t := by
-  refine ⟨⟨jqModC (ResidueField A), ?_⟩, ?_⟩
-  · show jqModC (ResidueField A) ∈
-      qExpFunctionFieldC (ResidueField A) (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))
-    exact intFormRatiosC_subset _ _ (jqModC_mem_intFormRatiosC _ _)
-  · exact (transcendental_algebraMap_iff
-      (algebraMap (↥(xHFunctionFieldC (ResidueField A) (q ^ 2 * M') (levelH q M')))
-        (LaurentSeries (ResidueField A))).injective).1 (transcendental_jqModC (ResidueField A))
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
 theorem exists_inftyProlongation
     (q : ℕ) [Fact q.Prime] (hq : 5 ≤ q) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)
@@ -162,17 +134,6 @@ theorem exists_inftyProlongation
   rw [hR]
   ext f
   rw [hinf', hIg_inf]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem W_card_pos (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M') (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime q)
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q M' (ResidueField A)) : 0 < W.card := by
-  haveI : CharP (ResidueField A) q := ValuationSubring.charP_residueField_of_liesOverPrime_def (Fact.out : q.Prime) hA
-  haveI : IsAlgClosed (ResidueField A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  obtain ⟨w, hw⟩ := ModularCurve.ssPlaces_nonempty q M' hqM' (ResidueField A)
-  exact Finset.card_pos.2 ⟨w, (hW w).2 hw⟩
 
 end ModularCurve.FullLevel.W1c.Plumbing
 
@@ -253,59 +214,12 @@ section Nodes
 
 variable {α ι : Type*}
 
-theorem forall_existsUnique_of_injective [Finite ι] (nodes : Finset α) (x : ι → α) (hx : ∀ i, x i ∈ nodes)
-    (hinj : Function.Injective x) (hcard : Nat.card ι = nodes.card) :
-    ∀ y ∈ nodes, ∃! i, x i = y := by
-  classical
-  haveI : Fintype ι := Fintype.ofFinite ι
-  let x' : ι → ↥nodes := fun i => ⟨x i, hx i⟩
-  have hinj' : Function.Injective x' := fun i j hij => hinj (congrArg Subtype.val hij)
-  have hbij : Function.Bijective x' := by
-    rw [Fintype.bijective_iff_injective_and_card]
-    refine ⟨hinj', ?_⟩
-    rw [← Nat.card_eq_fintype_card, hcard, Fintype.card_coe]
-  intro y hy
-  obtain ⟨i, hi⟩ := hbij.2 ⟨y, hy⟩
-  refine ⟨i, congrArg Subtype.val hi, fun j hj => hinj ?_⟩
-  rw [hj]
-  exact (congrArg Subtype.val hi).symm
-
-theorem forall_existsUnique_coe_eq_of_injective [Finite ι] (nodes : Finset α) (x : ι → ↥nodes)
-    (hinj : Function.Injective x) (hcard : Nat.card ι = nodes.card) :
-    ∀ y ∈ nodes, ∃! i, (x i : α) = y :=
-  forall_existsUnique_of_injective nodes (fun i => (x i : α)) (fun i => (x i).2)
-    (fun _ _ hij => hinj (Subtype.ext hij)) hcard
-
-theorem forall_existsUnique_of_injective_finset {β : Type*} (W : Finset β) (nodes : Finset α) (x : ↥W → α)
-    (hx : ∀ s, x s ∈ nodes) (hinj : Function.Injective x) (hcard : nodes.card = W.card) :
-    ∀ y ∈ nodes, ∃! s : ↥W, x s = y :=
-  forall_existsUnique_of_injective nodes x hx hinj (by rw [hcard, Nat.card_eq_fintype_card, Fintype.card_coe])
-
-theorem forall_existsUnique_of_injective_projLine (q : ℕ) [Fact q.Prime] (nodes : Finset α)
-    (x : CuspidalType.ProjLine q → α) (hx : ∀ ℓ, x ℓ ∈ nodes) (hinj : Function.Injective x)
-    (hcard : nodes.card = q + 1) :
-    ∀ y ∈ nodes, ∃! ℓ : CuspidalType.ProjLine q, x ℓ = y :=
-  forall_existsUnique_of_injective nodes x hx hinj (by rw [hcard, CuspidalType.card_projLine])
-
 end Nodes
 
 section Genus
 
 variable {q : ℕ} [Fact q.Prime] {M' : ℕ} [NeZero M'] {A : ValuationSubring (AlgebraicClosure ℚ)}
 variable {SS : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M'))}
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem genusClause_iff (𝒞 : SemistableCovering q M' A SS) :
-    𝒞.GenusClause ↔
-      haveI : Fintype (CuspidalType.ProjLine q) := Fintype.ofFinite _
-      AlgebraicCurve.genusFF (AlgebraicClosure ℚ) ↥(fieldBar q M') + (q + 1) + SS.card =
-        ∑ ℓ : CuspidalType.ProjLine q, AlgebraicCurve.genusFF (ResidueField A) (𝒞.FIg ℓ) +
-          ∑ s : ↥SS, AlgebraicCurve.genusFF (ResidueField A) (𝒞.FSS s) + (q + 1) * SS.card + 1 := by
-  haveI : Fintype (CuspidalType.ProjLine q) := Fintype.ofFinite _
-  simp only [SemistableCovering.GenusClause, CuspidalType.card_projLine, finsum_eq_sum_of_fintype,
-    ← Finset.univ_eq_attach, add_assoc]
-  exact Iff.of_eq (by congr!)
 
 end Genus
 
@@ -332,29 +246,6 @@ def integersEquivOfEq (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart
 
 @[scoped simp] theorem coe_integersEquivOfEq (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart A F Fbar₂)
     (h : C₁.integers = C₂.integers) (x : C₁.integers) : ((integersEquivOfEq C₁ C₂ h x : C₂.integers) : F) = x := rfl
-
-def algEquivOfIntegersEq (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart A F Fbar₂)
-    (h : C₁.integers = C₂.integers) : Fbar₁ ≃ₐ[ResidueField A] Fbar₂ :=
-  AlgEquiv.ofRingEquiv
-    (f := (residueFieldEquiv C₁).symm.trans
-      ((IsLocalRing.ResidueField.mapEquiv (integersEquivOfEq C₁ C₂ h)).trans (residueFieldEquiv C₂)))
-    (by
-      intro k
-      obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective k
-      have h₁ := C₁.residue_algebraMap a
-      have h₂ := C₂.residue_algebraMap a
-      rw [← h₁, RingEquiv.trans_apply, RingEquiv.trans_apply, ← residueFieldEquiv_residue, RingEquiv.symm_apply_apply,
-        IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue, residueFieldEquiv_residue, ← h₂]
-      rfl)
-
-theorem algEquivOfIntegersEq_residue (C₁ : ComponentChart A F Fbar₁) (C₂ : ComponentChart A F Fbar₂)
-    (h : C₁.integers = C₂.integers) (x : C₁.integers) :
-    algEquivOfIntegersEq C₁ C₂ h (C₁.residue x) = C₂.residue ⟨x, h ▸ x.2⟩ := by
-  show ((residueFieldEquiv C₁).symm.trans
-      ((IsLocalRing.ResidueField.mapEquiv (integersEquivOfEq C₁ C₂ h)).trans (residueFieldEquiv C₂))) (C₁.residue x) = _
-  rw [RingEquiv.trans_apply, RingEquiv.trans_apply, ← residueFieldEquiv_residue, RingEquiv.symm_apply_apply,
-    IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue, residueFieldEquiv_residue]
-  rfl
 
 theorem residue_eq_algebraMap_of_sub_mem_maximalIdeal (C : ComponentChart A F Fbar₁) {f : F} (hf : f ∈ C.integers)
     (a : A) (h : ∃ h : f - algebraMap L F (a : L) ∈ C.integers, (⟨_, h⟩ : C.integers) ∈ maximalIdeal C.integers) :

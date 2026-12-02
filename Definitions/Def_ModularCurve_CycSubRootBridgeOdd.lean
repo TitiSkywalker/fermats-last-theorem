@@ -78,17 +78,6 @@ def dictOdd (N : ℕ) [NeZero N] (hN : Odd N) (data : ModularPolynomialData N) (
     RootsAt data (nearCurve j₀).j ≃ CycSubH (nearCurve j₀) N :=
   rootsEquivCycSubHOdd (nearCurve j₀) hN data (nearCurve_j_transcendental j₀)
 
-theorem dictOdd_symm_apply_coe (N : ℕ) [NeZero N] (hN : Odd N) (data : ModularPolynomialData N)
-    (j₀ : Qbar) (G : CycSubH (nearCurve j₀) N) :
-    ((dictOdd N hN data j₀).symm G).1 =
-      @WeierstrassCurve.j H _ ((nearCurve j₀).veluQuotient (cycSubSummingSet (nearCurve j₀) G))
-        (isElliptic_veluQuotient_cycSubSummingSet_of_odd (nearCurve j₀) hN G) := rfl
-
-theorem dictOdd_apply_eq_iff (N : ℕ) [NeZero N] (hN : Odd N) (data : ModularPolynomialData N)
-    (j₀ : Qbar) (r : RootsAt data (nearCurve j₀).j) (G : CycSubH (nearCurve j₀) N) :
-    dictOdd N hN data j₀ r = G ↔ r = cycSubRootOdd (nearCurve j₀) hN data G :=
-  rootsEquivCycSubHOdd_apply_eq_iff (nearCurve j₀) hN data (nearCurve_j_transcendental j₀) r G
-
 end ModularCurve.TatePoint
 
 end

@@ -125,13 +125,6 @@ theorem ordAt_eq_zero_of_apply_ne_zero {F : ↥(holRing ϖ)} {z : ↥Ω} (h : (F
   by_contra hn0
   exact h (apply_eq_zero_of_pow_dvd ϖ (by omega) hn)
 
-theorem coordSub_ne_zero [Nontrivial K] (z : ↥Ω) (hΩ : ∃ w : ↥Ω, (w : K) ≠ z) : coordSub ϖ z ≠ 0 := by
-  obtain ⟨w, hw⟩ := hΩ
-  intro h
-  have := congrArg (fun F : ↥(holRing ϖ) => (F : ↥Ω → K) w) h
-  simp only [coordSub_apply] at this
-  exact hw (sub_eq_zero.1 this)
-
 variable [CompleteSpace K] [IsAlgClosed K]
 variable (hrk : ∀ x y : K, Valued.v x < 1 → y ≠ 0 → ∃ n : ℕ, Valued.v x ^ n ≤ Valued.v y)
 variable (hex : IsExhausted ϖ)
@@ -231,9 +224,6 @@ def ordVal [IsDomain ↥(holRing ϖ)] (z : ↥Ω) : Valuation ↥(holRing ϖ) �
     · exact le_max_of_le_left (WithZero.exp_le_exp.2 (by omega))
     · exact le_max_of_le_right (WithZero.exp_le_exp.2 (by omega))
 
-theorem ordVal_apply [IsDomain ↥(holRing ϖ)] (z : ↥Ω) (F : ↥(holRing ϖ)) :
-    ordVal ϖ hrk hex hlf z F = ordFun ϖ z F := rfl
-
 variable [DecidableEq K]
 
 include hrk hex in
@@ -241,16 +231,6 @@ include hrk hex in
 theorem coordSub_smul_dvd (γ : PGL(2, K₀)) (z : ↥Ω) : coordSub ϖ (γ • z) ∣ γ • coordSub ϖ z := by
   refine CerednikDrinfeld.Omega.coordSub_dvd_of_apply_eq_zero K₀ K ϖ hrk hex _ _ ?_
   rw [coe_smul_holRing_apply, inv_smul_smul, coordSub_apply_self]
-
-include hrk hex in
-
-theorem smul_coordSub_dvd (γ : PGL(2, K₀)) (z : ↥Ω) : γ • coordSub ϖ z ∣ coordSub ϖ (γ • z) := by
-  have h : coordSub ϖ z ∣ γ⁻¹ • coordSub ϖ (γ • z) := by
-    refine CerednikDrinfeld.Omega.coordSub_dvd_of_apply_eq_zero K₀ K ϖ hrk hex _ _ ?_
-    rw [coe_smul_holRing_apply, inv_inv, coordSub_apply_self]
-  obtain ⟨H, hH⟩ := h
-  refine ⟨γ • H, ?_⟩
-  rw [← smul_mul', ← hH, smul_inv_smul]
 
 include hrk hex in
 theorem pow_dvd_smul_iff (γ : PGL(2, K₀)) (z : ↥Ω) (F : ↥(holRing ϖ)) (n : ℕ) :
@@ -297,8 +277,6 @@ def toHol : 𝓞 →+* ↥(holRing ϖ) where
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem toHol_apply (F : 𝓞) : toHol ϖ ρ F = (show ↥(holRing ϖ) from F) := rfl
-
 theorem toHol_injective : Function.Injective (toHol ϖ ρ) := fun _ _ h => h
 
 theorem toHol_smul (g : G) (F : 𝓞) : toHol ϖ ρ (g • F) = ρ g • toHol ϖ ρ F := rfl
@@ -307,8 +285,6 @@ theorem toHol_algebraMap (c : K) : toHol ϖ ρ (algebraMap K 𝓞 c) = algebraMa
 
 theorem toHol_ne_zero {F : 𝓞} : toHol ϖ ρ F ≠ 0 ↔ F ≠ 0 :=
   (map_ne_zero_iff _ (toHol_injective ϖ ρ))
-
-theorem toHol_surjective : Function.Surjective (toHol ϖ ρ) := fun F => ⟨F, rfl⟩
 
 variable [CompleteSpace K] [IsAlgClosed K]
 variable (hrk : ∀ x y : K, Valued.v x < 1 → y ≠ 0 → ∃ n : ℕ, Valued.v x ^ n ≤ Valued.v y)
@@ -324,8 +300,6 @@ theorem isDomain_holRing_of (ρ' : G →* PGL(2, K₀)) [IsDomain (HolRingOf ϖ 
 
 def ordValOf (z : ↥Ω) : Valuation 𝓞 ℤᵐ⁰ :=
   (@ordVal K₀ _ K _ _ Γ₀ _ _ ϖ _ _ hrk hex hlf (isDomain_holRing_of ϖ ρ) z).comap (toHol ϖ ρ)
-
-theorem ordValOf_apply (z : ↥Ω) (F : 𝓞) : ordValOf ϖ ρ hrk hex hlf z F = ordFun ϖ z (toHol ϖ ρ F) := rfl
 
 theorem ordValOf_ne_zero (z : ↥Ω) {F : 𝓞} (hF : F ≠ 0) : ordValOf ϖ ρ hrk hex hlf z F ≠ 0 :=
   ordFun_ne_zero ϖ z ((toHol_ne_zero ϖ ρ).2 hF)
@@ -409,9 +383,6 @@ omit [CompleteSpace K] [IsAlgClosed K] [IsDomain (HolRingOf ϖ ρ)] in
 
 omit [CompleteSpace K] [IsAlgClosed K] [IsDomain (HolRingOf ϖ ρ)] in
 @[scoped simp] theorem ofHol_toHol (F : 𝓞) : ofHol ϖ ρ (toHol ϖ ρ F) = F := rfl
-
-omit [CompleteSpace K] [IsAlgClosed K] [IsDomain (HolRingOf ϖ ρ)] in
-theorem ofHol_smul (g : G) (F : ↥(holRing ϖ)) : ofHol ϖ ρ (ρ g • F) = g • ofHol ϖ ρ F := rfl
 
 omit [CompleteSpace K] [IsAlgClosed K] [IsDomain (HolRingOf ϖ ρ)] in
 theorem ofHol_algebraMap (c : K) : ofHol ϖ ρ (algebraMap K ↥(holRing ϖ) c) = algebraMap K 𝓞 c := rfl

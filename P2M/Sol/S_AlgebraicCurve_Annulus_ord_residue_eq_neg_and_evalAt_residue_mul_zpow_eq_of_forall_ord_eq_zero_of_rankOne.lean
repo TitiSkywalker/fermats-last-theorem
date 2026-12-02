@@ -41,10 +41,6 @@ theorem evalAt_algebraMap (v : Place K F) (hv : v.IsRational) (a : K) : v.evalAt
   rw [this]
   exact (IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField a).symm
 
-theorem mem_of_evalAt_ne_zero (v : Place K F) {f : F} (h : v.evalAt f ≠ 0) : f ∈ v.toValuationSubring := by
-  by_contra hf
-  exact h (by rw [Place.evalAt, dif_neg hf])
-
 end PlaceFacts
 
 section UnitFacts

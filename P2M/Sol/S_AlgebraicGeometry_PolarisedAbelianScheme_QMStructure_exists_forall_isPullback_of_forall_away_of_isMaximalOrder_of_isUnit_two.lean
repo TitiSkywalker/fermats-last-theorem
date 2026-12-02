@@ -60,14 +60,6 @@ theorem mul_fst_congr' {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec 
   subst ht
   rw [Subtype.ext hx, Subtype.ext hy]
 
-open _root_.AlgebraicGeometry.Scheme.Modules in
-
-noncomputable def transportIso {X Y Z : Scheme.{0}} (a : X ⟶ Z) (b : Y ⟶ Z) (ε : X ⟶ Y) (h : ε ≫ b = a)
-    {M N : Z.Modules} (φ : (Scheme.Modules.pullback b).obj M ≅ (Scheme.Modules.pullback b).obj N) :
-    (Scheme.Modules.pullback a).obj M ≅ (Scheme.Modules.pullback a).obj N :=
-  (pullbackCongr h.symm).app M ≪≫ ((pullbackComp ε b).symm).app M ≪≫ (Scheme.Modules.pullback ε).mapIso φ ≪≫
-    (pullbackComp ε b).app N ≪≫ (pullbackCongr h).app N
-
 end T3QMUP
 
 open _root_.CategoryTheory.MonoidalCategory in

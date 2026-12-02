@@ -64,15 +64,9 @@ variable (F) in
 def finPart : (AdeleRing (𝓞 F) F)ˣ →* (AdeleRing (𝓞 F) F)ˣ :=
   (Units.map (finIncl (𝓞 F) F)).comp (Units.map (adeleFin (𝓞 F) F : AdeleRing (𝓞 F) F →+* FiniteAdeleRing (𝓞 F) F).toMonoidHom)
 
-theorem archPart_fst (y : (AdeleRing (𝓞 F) F)ˣ) : ((archPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 =
-    (y : AdeleRing (𝓞 F) F).1 := rfl
-
 theorem archPart_snd (y : (AdeleRing (𝓞 F) F)ˣ) : ((archPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 = 1 := rfl
 
 theorem finPart_fst (y : (AdeleRing (𝓞 F) F)ˣ) : ((finPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 = 1 := rfl
-
-theorem finPart_snd (y : (AdeleRing (𝓞 F) F)ˣ) : ((finPart F y : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 =
-    (y : AdeleRing (𝓞 F) F).2 := rfl
 
 theorem archPart_mul_finPart (y : (AdeleRing (𝓞 F) F)ˣ) : archPart F y * finPart F y = y :=
   Units.ext (Prod.ext (mul_one _) (one_mul _))

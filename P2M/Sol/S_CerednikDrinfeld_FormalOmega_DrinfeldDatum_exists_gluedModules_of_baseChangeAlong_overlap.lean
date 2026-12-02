@@ -99,9 +99,6 @@ def linB (φ : A →ₐ[𝒪] C) (hφ : ∀ b, φ (algebraMap B A b) = algebraMa
     show φ (algebraMap B A b) • τ m = b • τ m
     rw [hφ, algebraMap_smul]
 
-theorem linB_apply (φ : A →ₐ[𝒪] C) (hφ : ∀ b, φ (algebraMap B A b) = algebraMap B C b)
-    (τ : M →ₛₗ[(φ : A →+* C)] N) (m : M) : linB φ hφ τ m = τ m := rfl
-
 end SemilinearGen
 
 section Semilinear

@@ -157,41 +157,6 @@ theorem eq_of_mul_inv_eq_one {x y : SchemeHomOver t f} (h : L.mul t x (L.inv t y
   rw [L.mul_assoc, L.inv_mul_cancel, L.mul_one, L.one_mul] at this
   exact this
 
-theorem nsmulPt_add (n m : ℕ) (P : SchemeHomOver t f) :
-    nsmulPt L t (n + m) P = L.mul t (nsmulPt L t n P) (nsmulPt L t m P) := by
-  induction m with
-  | zero => simp [nsmulPt, L.mul_one]
-  | succ m ih => rw [Nat.add_succ]; simp only [nsmulPt]; rw [ih, L.mul_assoc]
-
-theorem nsmulPt_one_pt (n : ℕ) : nsmulPt L t n (L.one t) = L.one t := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [nsmulPt]; rw [ih, L.one_mul]
-
-theorem nsmulPt_mul (n m : ℕ) (P : SchemeHomOver t f) :
-    nsmulPt L t (n * m) P = nsmulPt L t n (nsmulPt L t m P) := by
-  induction n with
-  | zero => simp [nsmulPt]
-  | succ n ih => rw [Nat.succ_mul, nsmulPt_add, ih]; simp only [nsmulPt]
-
-theorem nsmulPt_mod_eq_one {n m : ℕ} (P : SchemeHomOver t f)
-    (hn : nsmulPt L t n P = L.one t) (hm : nsmulPt L t m P = L.one t) : nsmulPt L t (n % m) P = L.one t := by
-  have e : n = n / m * m + n % m := (Nat.div_add_mod' n m).symm
-  have := hn
-  rw [e, nsmulPt_add, nsmulPt_mul, hm, nsmulPt_one_pt, L.one_mul] at this
-  exact this
-
-theorem eq_one_of_nsmulPt_eq_one_of_coprime {r N : ℕ} (hc : Nat.Coprime r N) (P : SchemeHomOver t f)
-    (hr : nsmulPt L t r P = L.one t) (hN : nsmulPt L t N P = L.one t) : P = L.one t := by
-  have key : ∀ a b : ℕ, nsmulPt L t a P = L.one t → nsmulPt L t b P = L.one t → nsmulPt L t (Nat.gcd a b) P = L.one t := by
-    intro a b
-    refine Nat.gcd.induction a b (fun n _ hn => by simpa using hn) (fun m n _ ih hm hn => ?_)
-    rw [Nat.gcd_rec]
-    exact ih (nsmulPt_mod_eq_one L t P hn hm) hm
-  have := key r N hr hN
-  rw [hc] at this
-  simpa [nsmulPt, L.one_mul] using this
-
 end GLUEgrp
 
 namespace GLUEbc
@@ -234,15 +199,6 @@ theorem eq_specMap_comp_pointOfClosedPoint {Z : Scheme.{u}} (g : Z ⟶ Spec (Com
     rw [← ht, hfrom, Category.assoc, Category.assoc, pointOfClosedPoint_comp, Category.comp_id] at this
     exact this
   rw [← ht', Category.assoc, ← hfrom, ht]
-
-theorem ext_of_base_eq {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g]
-    (k' : Type u) [Field k'] (sk : K →+* k')
-    {z₁ z₂ : Spec (CommRingCat.of k') ⟶ Z} (h₁ : z₁ ≫ g = Spec.map (CommRingCat.ofHom sk))
-    (h₂ : z₂ ≫ g = Spec.map (CommRingCat.ofHom sk))
-    (h : z₁.base (IsLocalRing.closedPoint k') = z₂.base (IsLocalRing.closedPoint k')) : z₁ = z₂ := by
-  rw [eq_specMap_comp_pointOfClosedPoint g k' sk z₁ h₁, eq_specMap_comp_pointOfClosedPoint g k' sk z₂ h₂]
-  congr 1
-  exact congrArg (fun y => pointOfClosedPoint g y (isClosed_singleton_of_isFinite g y)) h
 
 theorem base_specMap_comp {Z : Scheme.{u}} (k' : Type u) [Field k'] (sk : K →+* k')
     (p : Spec (CommRingCat.of K) ⟶ Z) :
@@ -299,13 +255,6 @@ noncomputable def sectionsEquivKerPts (hφ : φ ≫ E'.f = E.f) :
   right_inv P := by
     apply Subtype.ext; apply Subtype.ext
     simp only [pullback.lift_fst]
-
-theorem natCard_sections_eq_natCard_kerPts (hφ : φ ≫ E'.f = E.f) :
-    Nat.card {x : Spec (CommRingCat.of K) ⟶ pullback φ (E'.L.one (𝟙 (Spec (CommRingCat.of K)))).1 //
-        x ≫ (pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of K)))).1 ≫ E.f) = 𝟙 _} =
-    Nat.card {P : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) E.f //
-        mapPt φ hφ P = E'.L.one (𝟙 (Spec (CommRingCat.of K)))} :=
-  Nat.card_congr (sectionsEquivKerPts E E' φ hφ)
 
 noncomputable def ptsOverEquivFactorsThrough (hφ : φ ≫ E'.f = E.f) (k' : Type u) [Field k'] (sk : K →+* k') :
     {z : Spec (CommRingCat.of k') ⟶ pullback φ (E'.L.one (𝟙 (Spec (CommRingCat.of K)))).1 //
@@ -660,55 +609,6 @@ theorem finrank_sections_eq {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k))
     rw [this, RingHom.finrank_algebraMap, Module.rankAtStalk_eq_finrank_of_free]
     rfl
   rw [← h2, h1]
-
-theorem finite_algHom (B : Type u) [CommRing B] [Algebra k B] [Module.Finite k B] : Finite (B →ₐ[k] k) := by
-  classical
-  haveI : IsArtinianRing B := isArtinian_of_tower k inferInstance
-  let F : (B →ₐ[k] k) → MaximalSpectrum B := fun φ =>
-    ⟨RingHom.ker φ.toRingHom, RingHom.ker_isMaximal_of_surjective φ.toRingHom (fun x => ⟨algebraMap k B x, by simp⟩)⟩
-  refine Finite.of_injective F ?_
-  intro φ ψ h
-  have hker : RingHom.ker φ.toRingHom = RingHom.ker ψ.toRingHom := congrArg MaximalSpectrum.asIdeal h
-  apply AlgHom.ext
-  intro x
-
-  have h1 : x - algebraMap k B (φ x) ∈ RingHom.ker φ.toRingHom := by simp [RingHom.mem_ker]
-  rw [hker] at h1
-  simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, map_sub, AlgHom.commutes] at h1
-  exact (sub_eq_zero.1 h1).symm
-
-theorem natCard_algHom_ge {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) [IsAffine C]
-    (hfin : letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra; Module.Finite k Γ(C, ⊤))
-    (ι : Type) (e : ι ↪ {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _}) [Finite ι] :
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
-    Nat.card ι ≤ Nat.card (Γ(C, ⊤) →ₐ[k] k) := by
-  letI alg : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
-  haveI := hfin
-  haveI : Finite (Γ(C, ⊤) →ₐ[k] k) := finite_algHom Γ(C, ⊤)
-
-  let Φ : {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} → (Γ(C, ⊤) →ₐ[k] k) := fun x =>
-    { toRingHom := (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom
-      commutes' := by
-        intro c
-        change ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop ≫ x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom).hom c = c
-        rw [← Scheme.Hom.comp_appTop_assoc, x.2]
-        simp }
-  have hΦ : Function.Injective Φ := by
-    intro x y hxy
-    have happ : x.1.appTop = y.1.appTop := by
-      have := congrArg (fun φ : Γ(C, ⊤) →ₐ[k] k => φ.toRingHom) hxy
-      have h2 : (x.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) = (y.1.appTop ≫ (Scheme.ΓSpecIso (CommRingCat.of k)).hom) := by
-        ext1; exact this
-      simpa [← Iso.eq_comp_inv] using h2
-    apply Subtype.ext
-    have hx := Scheme.isoSpec_hom_naturality x.1
-    have hy := Scheme.isoSpec_hom_naturality y.1
-    rw [happ] at hx
-    rw [← cancel_mono C.isoSpec.hom, ← hx, hy]
-  calc Nat.card ι ≤ Nat.card {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} := by
-          haveI : Finite {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _} := Finite.of_injective Φ hΦ
-          exact Nat.card_le_card_of_injective e e.injective
-    _ ≤ Nat.card (Γ(C, ⊤) →ₐ[k] k) := Nat.card_le_card_of_injective Φ hΦ
 
 end LEVRED
 

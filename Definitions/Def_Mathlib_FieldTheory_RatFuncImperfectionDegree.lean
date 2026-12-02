@@ -31,34 +31,7 @@ end Bridges
 
 section Transport
 
-theorem Subfield.finrank_map_ringEquiv {F F' : Type*} [Field F] [Field F'] (A : Subfield F)
-    (e : F ≃+* F') :
-    Module.finrank (A.map (e : F →+* F')) F' = Module.finrank A F := by
-  have htop : (⊤ : Subfield F).map (e : F →+* F') = ⊤ := by
-    rw [← RingHom.fieldRange_eq_map]
-    exact Subfield.ext fun x =>
-      ⟨fun _ => Subfield.mem_top x, fun _ => ⟨e.symm x, e.apply_symm_apply x⟩⟩
-  rw [← Subfield.relfinrank_top_right (A.map (e : F →+* F')), ← htop,
-    Subfield.relfinrank_map_map, Subfield.relfinrank_top_right]
-
 variable {F F' : Type*} [Field F] [Field F'] (ℓ : ℕ) [Fact ℓ.Prime]
-
-theorem map_fieldRange_frobenius [CharP F ℓ] [CharP F' ℓ] (e : F ≃+* F') :
-    ((frobenius F ℓ).fieldRange).map (e : F →+* F') = (frobenius F' ℓ).fieldRange := by
-  ext y
-  simp only [Subfield.mem_map, RingHom.mem_fieldRange, frobenius_def]
-  constructor
-  · rintro ⟨x, ⟨g, rfl⟩, rfl⟩
-    exact ⟨e g, (map_pow e g ℓ).symm⟩
-  · rintro ⟨g, rfl⟩
-    refine ⟨e.symm g ^ ℓ, ⟨e.symm g, rfl⟩, ?_⟩
-    have h : (e : F →+* F') (e.symm g) = g := e.apply_symm_apply g
-    rw [map_pow, h]
-
-theorem finrank_fieldRange_frobenius_eq_of_ringEquiv [CharP F ℓ] [CharP F' ℓ] (e : F ≃+* F') :
-    Module.finrank (frobenius F ℓ).fieldRange F
-      = Module.finrank (frobenius F' ℓ).fieldRange F' := by
-  rw [← map_fieldRange_frobenius ℓ e, Subfield.finrank_map_ringEquiv]
 
 end Transport
 
@@ -122,12 +95,6 @@ theorem finrank_fieldRange_frobenius_eq_of_finiteDimensional [FiniteDimensional 
   rw [mul_comm (Module.finrank (frobenius K ℓ).fieldRange K)] at h1
   exact (Nat.eq_of_mul_eq_mul_left hpos h1).symm
 
-theorem finrank_fieldRange_frobenius_eq_of_isSeparable [FiniteDimensional K F]
-    [Algebra.IsSeparable K F] :
-    Module.finrank (frobenius F ℓ).fieldRange F
-      = Module.finrank (frobenius K ℓ).fieldRange K :=
-  finrank_fieldRange_frobenius_eq_of_finiteDimensional K F ℓ
-
 end Engine
 
 namespace RatFunc
@@ -186,49 +153,13 @@ theorem powerBasisAdjoinXPow_dim (n : ℕ) (hn : n ≠ 0) :
     (powerBasisAdjoinXPow K n hn).dim = n := by
   rw [← (powerBasisAdjoinXPow K n hn).finrank, finrank_adjoin_X_pow K n]
 
-theorem powerBasisAdjoinXPow_basis_apply (n : ℕ) (hn : n ≠ 0)
-    (i : Fin (powerBasisAdjoinXPow K n hn).dim) :
-    (powerBasisAdjoinXPow K n hn).basis i = (RatFunc.X : RatFunc K) ^ (i : ℕ) := by
-  rw [(powerBasisAdjoinXPow K n hn).basis_eq_pow i, powerBasisAdjoinXPow_gen]
-
 end AnyField
 
 section NotAPower
 
 variable (K : Type*) [Field K]
 
-theorem intDegree_pow (x : RatFunc K) (hx : x ≠ 0) (n : ℕ) :
-    (x ^ n).intDegree = n * x.intDegree := by
-  induction n with
-  | zero => simp
-  | succ m ih =>
-    rw [pow_succ, RatFunc.intDegree_mul (pow_ne_zero m hx) hx, ih]
-    push_cast
-    ring
-
-theorem pow_ne_X {n : ℕ} (hn : 2 ≤ n) (g : RatFunc K) : g ^ n ≠ RatFunc.X := by
-  intro h
-  rcases eq_or_ne g 0 with rfl | hg
-  · rw [zero_pow (by omega : n ≠ 0)] at h
-    exact RatFunc.X_ne_zero h.symm
-  · have hd := congrArg RatFunc.intDegree h
-    rw [intDegree_pow K g hg n, RatFunc.intDegree_X] at hd
-    have hdvd : (n : ℤ) ∣ 1 := ⟨g.intDegree, hd.symm⟩
-    have hle := Int.le_of_dvd one_pos hdvd
-    omega
-
 variable (ℓ : ℕ) [Fact ℓ.Prime] [CharP K ℓ]
-
-theorem X_notMem_fieldRange_frobenius :
-    (RatFunc.X : RatFunc K) ∉ (frobenius (RatFunc K) ℓ).fieldRange := by
-  intro hmem
-  obtain ⟨g, hg⟩ := RingHom.mem_fieldRange.mp hmem
-  exact pow_ne_X K (Fact.out : ℓ.Prime).two_le g hg
-
-theorem fieldRange_frobenius_ne_top :
-    (frobenius (RatFunc K) ℓ).fieldRange ≠ ⊤ := by
-  intro h
-  exact X_notMem_fieldRange_frobenius K ℓ (h ▸ Subfield.mem_top (RatFunc.X : RatFunc K))
 
 end NotAPower
 
@@ -299,46 +230,9 @@ section Consumer
 variable {K₀ F : Type*} [Field K₀] [Field F] [Algebra K₀ F]
 variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP F ℓ]
 
-theorem AlgHom.finrank_fieldRange_of_forall_pow (φ : F →ₐ[K₀] F) (hφ : ∀ x, φ x = x ^ ℓ) :
-    Module.finrank φ.fieldRange F = Module.finrank (frobenius F ℓ).fieldRange F := by
-  have h1 : (φ : F →+* F) = frobenius F ℓ := RingHom.ext fun x => hφ x
-  rw [← IntermediateField.finrank_toSubfield_eq φ.fieldRange,
-    AlgHom.fieldRange_toSubfield, h1]
-
-theorem AlgHom.finrank_fieldRange_eq_char_of_ringEquiv_ratFunc {K : Type*} [Field K]
-    [CharP K ℓ] [PerfectRing K ℓ] (e : F ≃+* RatFunc K) (φ : F →ₐ[K₀] F)
-    (hφ : ∀ x, φ x = x ^ ℓ) :
-    Module.finrank φ.fieldRange F = ℓ := by
-  rw [AlgHom.finrank_fieldRange_of_forall_pow φ hφ,
-    finrank_fieldRange_frobenius_eq_of_ringEquiv ℓ e]
-  exact RatFunc.finrank_fieldRange_frobenius K ℓ
-
-theorem AlgHom.finrank_fieldRange_eq_char_of_finiteDimensional {K F₀ : Type*} [Field K]
-    [Field F₀] [Algebra F₀ F] [FiniteDimensional F₀ F] [CharP K ℓ] [CharP F₀ ℓ]
-    [PerfectRing K ℓ] (e : F₀ ≃+* RatFunc K) (φ : F →ₐ[K₀] F) (hφ : ∀ x, φ x = x ^ ℓ) :
-    Module.finrank φ.fieldRange F = ℓ := by
-  rw [AlgHom.finrank_fieldRange_of_forall_pow φ hφ,
-    finrank_fieldRange_frobenius_eq_of_finiteDimensional F₀ F ℓ,
-    finrank_fieldRange_frobenius_eq_of_ringEquiv ℓ e]
-  exact RatFunc.finrank_fieldRange_frobenius K ℓ
-
 end Consumer
 
 section Gates
-
-theorem RatFunc.finrank_fieldRange_frobenius_two :
-    Module.finrank (frobenius (RatFunc (ZMod 2)) 2).fieldRange (RatFunc (ZMod 2)) = 2 :=
-  RatFunc.finrank_fieldRange_frobenius (ZMod 2) 2
-
-theorem RatFunc.gate_finrank_ne_one :
-    Module.finrank (frobenius (RatFunc (ZMod 2)) 2).fieldRange (RatFunc (ZMod 2)) ≠ 1 := by
-  rw [RatFunc.finrank_fieldRange_frobenius_two]
-  omega
-
-theorem RatFunc.gate_engine_self :
-    Module.finrank (frobenius (RatFunc (ZMod 2)) 2).fieldRange (RatFunc (ZMod 2)) = 2 :=
-  (finrank_fieldRange_frobenius_eq_of_finiteDimensional (RatFunc (ZMod 2))
-    (RatFunc (ZMod 2)) 2).trans (RatFunc.finrank_fieldRange_frobenius (ZMod 2) 2)
 
 end Gates
 

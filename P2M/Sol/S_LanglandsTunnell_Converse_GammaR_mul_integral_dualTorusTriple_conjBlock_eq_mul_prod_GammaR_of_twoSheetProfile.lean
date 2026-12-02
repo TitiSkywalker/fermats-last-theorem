@@ -42,13 +42,6 @@ theorem gamma_bookkeeping (x₁₁ x₂₂ w X : ℂ) (hw : w + 1 = x₁₁ + x�
 @[scoped simp] theorem val_one_zmod2 : (1 : ZMod 2).val = 1 := rfl
 @[scoped simp] theorem val_zero_zmod2 : (0 : ZMod 2).val = 0 := rfl
 
-theorem quasiChar_zero_zero (y : ℝ) : ArchR.quasiChar 0 0 y = 1 := by
-  simp [ArchR.quasiChar]
-
-theorem quasiChar_zero_one {y : ℝ} (hy : y ≠ 0) :
-    ArchR.quasiChar 0 1 y = ((SignType.sign y : ℝ) : ℂ) := by
-  simp [ArchR.quasiChar]
-
 theorem quasiChar_zero_of_pos (a : ZMod 2) {y : ℝ} (hy : 0 < y) : ArchR.quasiChar 0 a y = 1 := by
   unfold ArchR.quasiChar
   rw [cpow_zero, one_mul, sign_pos hy]
@@ -91,38 +84,6 @@ theorem signChars_neg_neg (a₀ : ZMod 2) {T Q : ℝ} (hT : 0 < T) (hQ : 0 < Q) 
     quasiChar_zero_of_neg 1 (neg_neg_of_pos hT), Nat.cast_zero, quasiChar_zero_of_neg 0 (neg_neg_of_pos hQ),
     quasiChar_zero_of_neg a₀ (neg_neg_of_pos hQ)]
   simp
-
-theorem sheet_solve {Wp Wm T G₀ G₁ : ℂ} (h0 : Wp + (-1 : ℂ) ^ (0 : ZMod 2).val * Wm = T * G₀)
-    (h1 : Wp + (-1 : ℂ) ^ (1 : ZMod 2).val * Wm = T * G₁) :
-    Wm = T * (G₀ - G₁) / 2 ∧ Wp = T * (G₀ + G₁) / 2 := by
-  have e0 : (0 : ZMod 2).val = 0 := rfl
-  have e1 : (1 : ZMod 2).val = 1 := rfl
-  rw [e0, pow_zero, one_mul] at h0
-  rw [e1, pow_one, neg_one_mul] at h1
-  constructor
-  · linear_combination (h0 - h1) / 2
-  · linear_combination (h0 + h1) / 2
-
-theorem fold_pointwise (ε Wp Wm Dp Dm T τ ρ G₀ G₁ H₀ H₁ P Qi : ℂ) (hε : ε = 1 ∨ ε = -1)
-    (hWm : Wm = T * (G₀ - G₁) / 2) (hWp : Wp = T * (G₀ + G₁) / 2)
-    (hDm : Dm = ρ * τ * (H₀ - H₁) / 2) (hDp : Dp = ρ * τ * (H₀ + H₁) / 2) :
-
-    (-ε) * (Wm * (1 - T * P + Qi) * Dm) +
-
-    (-1) * (Wp * (1 + T * P - Qi) * Dm) +
-
-    (-1) * (Wm * (1 - T * P - Qi) * Dp) +
-
-    (-ε) * (Wp * (1 + T * P + Qi) * Dp) =
-      -(T * (ρ * τ)) *
-        ((1 + ε) / 2 * (G₀ * H₀ + T * P * (G₁ * H₀) + Qi * (G₁ * H₁)) +
-         (1 - ε) / 2 * -(G₁ * H₁ + T * P * (G₀ * H₁) + Qi * (G₀ * H₀))) := by
-  rcases hε with rfl | rfl
-  · rw [hWm, hWp, hDm, hDp]; ring
-  · rw [hWm, hWp, hDm, hDp]; ring
-
-theorem inv_ofReal_cpow {x : ℝ} (hx : 0 < x) (r : ℂ) : ((x⁻¹ : ℝ) : ℂ) ^ r = ((x : ℂ) ^ r)⁻¹ := by
-  rw [ofReal_inv, inv_cpow _ _ (by rw [arg_ofReal_of_nonneg hx.le]; exact Real.pi_ne_zero.symm)]
 
 theorem mcg_symm (p₁ p₂ : ℂ) {t : ℝ} (ht : 0 < t) :
     (∫ r in Set.Ioi (0 : ℝ),
@@ -445,12 +406,6 @@ noncomputable def comm (u₀ cP c₂ s : ℂ) (a : ℝ) (t q p : ℝ) : ℂ :=
       (((p : ℝ) : ℂ) ^ (u₀ - c₂ - 3))) *
     ((Real.exp (-(Real.pi * t ^ 2 * p ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / p ^ 2)) : ℂ) *
       (Real.exp (-(Real.pi * a ^ 2 / q ^ 2)) : ℂ))
-
-theorem comm_neg_left (u₀ cP c₂ s : ℂ) (a t q p : ℝ) : comm u₀ cP c₂ s a (-t) q p = comm u₀ cP c₂ s a t q p := by
-  simp [comm, abs_neg]
-
-theorem comm_neg_mid (u₀ cP c₂ s : ℂ) (a t q p : ℝ) : comm u₀ cP c₂ s a t (-q) p = comm u₀ cP c₂ s a t q p := by
-  simp [comm, abs_neg]
 
 noncomputable def Gw (W DW : ℝ → ℂ) (a : ℝ) (u₀ cP c₂ : ℂ) (a₀ sP : ZMod 2) (n : ℕ) (b₀ b₁ b₂ s : ℂ)
     (z : ℝ × ℝ × ℝ) : ℂ :=

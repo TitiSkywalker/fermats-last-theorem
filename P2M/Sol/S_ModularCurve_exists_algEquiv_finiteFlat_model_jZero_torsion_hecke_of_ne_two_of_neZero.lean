@@ -352,15 +352,6 @@ theorem ext_res (F : (ℚ ⊗[GaloisRep.ratLocalizedAt q] X) →ₐ[ℚ] Algebra
       F ((1 : ℚ) ⊗ₜ[GaloisRep.ratLocalizedAt q] x)
     rw [ext_tmul, map_one, one_mul, res_apply]
 
-theorem ext_comp_apply {Y : Type} [CommRing Y] [HopfAlgebra (GaloisRep.ratLocalizedAt q) Y]
-    (u : X →ₐ[GaloisRep.ratLocalizedAt q] Y) (g : Y →ₐ[GaloisRep.ratLocalizedAt q] AlgebraicClosure ℚ)
-    (z : ℚ ⊗[GaloisRep.ratLocalizedAt q] X) :
-    ext (g.comp u) z = ext g (u.toLinearMap.baseChange ℚ z) := by
-  induction z using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul r x => rw [LinearMap.baseChange_tmul, ext_tmul, ext_tmul]; rfl
-  | add a b ha hb => rw [map_add, map_add, map_add, ha, hb]
-
 def ptsEquiv : WithConv ((ℚ ⊗[GaloisRep.ratLocalizedAt q] X) →ₐ[ℚ] AlgebraicClosure ℚ) ≃
     WithConv (X →ₐ[GaloisRep.ratLocalizedAt q] AlgebraicClosure ℚ) where
   toFun F := WithConv.toConv (res F.ofConv)
@@ -371,12 +362,6 @@ def ptsEquiv : WithConv ((ℚ ⊗[GaloisRep.ratLocalizedAt q] X) →ₐ[ℚ] Alg
   right_inv f := by
     show WithConv.toConv (res (ext f.ofConv)) = f
     rw [res_ext]
-
-theorem ptsEquiv_apply (F : WithConv ((ℚ ⊗[GaloisRep.ratLocalizedAt q] X) →ₐ[ℚ] AlgebraicClosure ℚ))
-    (x : X) : (ptsEquiv F) x = F ((1 : ℚ) ⊗ₜ[GaloisRep.ratLocalizedAt q] x) := rfl
-
-theorem ptsEquiv_symm_apply (f : WithConv (X →ₐ[GaloisRep.ratLocalizedAt q] AlgebraicClosure ℚ))
-    (z : ℚ ⊗[GaloisRep.ratLocalizedAt q] X) : (ptsEquiv.symm f) z = ext f.ofConv z := rfl
 
 theorem ptsEquiv_mul (F G : WithConv ((ℚ ⊗[GaloisRep.ratLocalizedAt q] X) →ₐ[ℚ] AlgebraicClosure ℚ)) :
     ptsEquiv (F * G) = ptsEquiv F * ptsEquiv G := by
@@ -394,11 +379,6 @@ theorem ptsEquiv_mul (F G : WithConv ((ℚ ⊗[GaloisRep.ratLocalizedAt q] X) �
       Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lift_tmul]
     rfl
 
-theorem ptsEquiv_symm_mul (f g : WithConv (X →ₐ[GaloisRep.ratLocalizedAt q] AlgebraicClosure ℚ)) :
-    ptsEquiv.symm (f * g) = ptsEquiv.symm f * ptsEquiv.symm g := by
-  apply ptsEquiv.injective
-  rw [ptsEquiv_mul, Equiv.apply_symm_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
-
 theorem ptsEquiv_act (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
     (F G : WithConv ((ℚ ⊗[GaloisRep.ratLocalizedAt q] X) →ₐ[ℚ] AlgebraicClosure ℚ))
     (h : ∀ a, G a = σ (F a)) : ∀ x : X, (ptsEquiv G) x = σ ((ptsEquiv F) x) :=
@@ -411,20 +391,6 @@ section Graph
 variable {q : ℕ} {H₀ H C : Type} [CommRing H₀] [HopfAlgebra (GaloisRep.ratLocalizedAt q) H₀]
   [CommRing H] [HopfAlgebra (GaloisRep.ratLocalizedAt q) H]
   [CommRing C] [HopfAlgebra (GaloisRep.ratLocalizedAt q) C]
-
-theorem comp_eq_ptsEquiv_of_compat
-    (lam : (ℚ ⊗[GaloisRep.ratLocalizedAt q] H₀) ≃ₐ[ℚ] (ℚ ⊗[GaloisRep.ratLocalizedAt q] H))
-    (j₀ : H₀ →ₐ[GaloisRep.ratLocalizedAt q] C) (j : H →ₐ[GaloisRep.ratLocalizedAt q] C)
-    (hcompat : ∀ y : H₀, (1 : ℚ) ⊗ₜ[GaloisRep.ratLocalizedAt q] (j₀ y) =
-      (j.toLinearMap.baseChange ℚ) (lam ((1 : ℚ) ⊗ₜ[GaloisRep.ratLocalizedAt q] y)))
-    (g : C →ₐ[GaloisRep.ratLocalizedAt q] AlgebraicClosure ℚ) :
-    WithConv.toConv (g.comp j₀) =
-      ptsEquiv (WithConv.toConv ((ext (g.comp j)).comp lam.toAlgHom)) := by
-  apply WithConv.ofConv_injective
-  apply AlgHom.ext
-  intro y
-  show g (j₀ y) = ext (g.comp j) (lam ((1 : ℚ) ⊗ₜ[GaloisRep.ratLocalizedAt q] y))
-  rw [ext_comp_apply, ← hcompat, ext_tmul, map_one, one_mul]
 
 end Graph
 
@@ -448,12 +414,6 @@ def torsionAction :
   mul_smul σ τ x := Subtype.ext (mul_smul σ τ (x : JZero p))
   smul_zero σ := Subtype.ext (smul_zero (A := JZero p) σ)
   smul_add σ x y := Subtype.ext (smul_add σ (x : JZero p) (y : JZero p))
-
-theorem torsionAction_smul_coe (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (x : ↥(Submodule.torsionBy ℤ (JZero p) ((q : ℤ) ^ 1))) :
-    letI := torsionAction p q
-    ((σ • x : ↥(Submodule.torsionBy ℤ (JZero p) ((q : ℤ) ^ 1))) : JZero p) = σ • (x : JZero p) :=
-  rfl
 
 end Gal
 

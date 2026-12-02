@@ -309,9 +309,6 @@ theorem sig0_X (i : Fin 2) :
   simp only [sig0_apply, MvPolynomial.aeval_X, hvL, map_mul, Polynomial.toLaurent_X_pow,
     Polynomial.toLaurent_C]
 
-theorem sig0_C (r : R) : sig0 R (C r) = LaurentPolynomial.C (algebraMap R (L R) r) := by
-  rw [sig0_apply, MvPolynomial.aeval_C, Polynomial.algebraMap_apply, Polynomial.toLaurent_C]
-
 def WSΛ : WeierstrassCurve (Lam R) := (WSL R).map (LaurentPolynomial.C)
 
 theorem map_sig0_eq : (WS R).map (sig0 R).toRingHom = Cee R • WSΛ R := by
@@ -485,11 +482,6 @@ def i6 (h6 : IsUnit (6 : R)) : R := ↑(h6.unit⁻¹)
 theorem six_mul_i6 (h6 : IsUnit (6 : R)) : 6 * i6 h6 = 1 := h6.mul_val_inv
 
 theorem isUnit_i6 (h6 : IsUnit (6 : R)) : IsUnit (i6 h6) := Units.isUnit _
-
-theorem isUnit_two_alg {A : Type} [CommRing A] [Algebra R A] (h6 : IsUnit (6 : R)) :
-    IsUnit (2 : A) := by
-  have h := (isUnit_two h6).map (algebraMap R A)
-  rwa [map_ofNat] at h
 
 section Norm
 

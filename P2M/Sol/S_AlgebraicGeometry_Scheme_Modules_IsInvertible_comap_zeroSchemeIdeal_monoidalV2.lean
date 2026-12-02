@@ -31,8 +31,6 @@ variable {X : Scheme.{u}} {M : X.Modules} (s : 𝟙_ X.Modules ⟶ M) (U : X.Ope
 def sAt (V : (U : Scheme.{u}).Opens) : Γ(M, U.ι ''ᵁ V) :=
   s.app (U.ι ''ᵁ V) (toUnitSection (U.ι ''ᵁ V) 1)
 
-lemma sAt_top : sAt s U ⊤ = restrictSection s U := rfl
-
 lemma unit_map_one {W W' : X.Opens} (i : W' ⟶ W) :
     (𝟙_ X.Modules).presheaf.map i.op (toUnitSection W 1) = toUnitSection W' 1 :=
   ofUnitSection_injective W' (by rw [ofUnitSection_map]; exact map_one _)
@@ -44,23 +42,6 @@ lemma map_sAt {V V' : (U : Scheme.{u}).Opens} (i : V' ⟶ V) :
     (s.mapPresheaf.naturality (U.ι.opensFunctor.map i).op)
   simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
   rw [← nat, unit_map_one]
-
-lemma restrict_smul (V : (U : Scheme.{u}).Opens) (r : Γ((U : Scheme.{u}), V))
-    (m : Γ(M.restrict U.ι, V)) :
-    r • m = (id r : Γ(X, U.ι ''ᵁ V)) • (id m : Γ(M, U.ι ''ᵁ V)) := by
-  change ((U.ι.appIso V).inv.hom r) • (id m : Γ(M, U.ι ''ᵁ V)) = _
-  rw [Scheme.Opens.ι_appIso]
-  rfl
-
-variable {U} in
-
-lemma app_smul' {N : (U : Scheme.{u}).Modules} (φ : M.restrict U.ι ⟶ N) (V : (U : Scheme.{u}).Opens)
-    (r : Γ(X, U.ι ''ᵁ V)) (m : Γ(M, U.ι ''ᵁ V)) :
-    φ.app V (r • m) = (id r : Γ((U : Scheme.{u}), V)) • φ.app V m := by
-  have h := Scheme.Modules.Hom.app_smul φ (id r : Γ((U : Scheme.{u}), V))
-    (id m : Γ(M.restrict U.ι, V))
-  rw [restrict_smul] at h
-  exact h
 
 variable {U} in
 
@@ -97,42 +78,9 @@ lemma map_cf (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {V V' : (
 
 variable {U} in
 
-lemma coord_smul (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens)
-    (r : Γ(X, U.ι ''ᵁ V)) (m : Γ(M, U.ι ''ᵁ V)) :
-    coord φ V (r • m) = r * coord φ V m := by
-  unfold coord
-  rw [app_smul']
-  rfl
-
-variable {U} in
-
 def gen (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens) :
     Γ(M, U.ι ''ᵁ V) :=
   τ.inv.app V (toUnitSection V 1)
-
-variable {U} in
-
-lemma coord_smul_gen (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens)
-    (m : Γ(M, U.ι ''ᵁ V)) : coord τ.hom V m • gen τ V = m := by
-  have h1 : (id (coord τ.hom V m) : Γ((U : Scheme.{u}), V)) • toUnitSection V 1 = τ.hom.app V m :=
-    congrArg (toUnitSection V) (mul_one (ofUnitSection V (τ.hom.app V m)))
-  have h2 := Scheme.Modules.Hom.app_smul τ.inv (id (coord τ.hom V m) : Γ((U : Scheme.{u}), V))
-    (toUnitSection V 1)
-  rw [restrict_smul, h1] at h2
-  have h3 := congrArg (fun g => Scheme.Modules.Hom.app g V m) τ.hom_inv_id
-  simp only [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.id_app] at h3
-  change τ.inv.app V (τ.hom.app V m) = m at h3
-  rw [h3] at h2
-  exact h2.symm
-
-variable {U} in
-
-lemma cf_eq_mul (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules)
-    (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens) :
-    cf s φ V = cf s τ.hom V * coord φ V (gen τ V) := by
-  unfold cf
-  conv_lhs => rw [← coord_smul_gen τ V (sAt s U V)]
-  exact coord_smul φ V _ _
 
 variable {U}
 
@@ -143,46 +91,8 @@ lemma image_preimage_eq_of_le {W : X.Opens} (hW : W ≤ U) : U.ι ''ᵁ (U.ι �
 def resX {W : X.Opens} (hW : W ≤ U) : Γ(X, U.ι ''ᵁ (U.ι ⁻¹ᵁ W)) ⟶ Γ(X, W) :=
   X.presheaf.map (homOfLE (image_preimage_eq_of_le hW).ge).op
 
-def resX' {W : X.Opens} (hW : W ≤ U) : Γ(X, W) ⟶ Γ(X, U.ι ''ᵁ (U.ι ⁻¹ᵁ W)) :=
-  X.presheaf.map (homOfLE (image_preimage_eq_of_le hW).le).op
-
-def resM {W : X.Opens} (hW : W ≤ U) : Γ(M, U.ι ''ᵁ (U.ι ⁻¹ᵁ W)) ⟶ Γ(M, W) :=
-  M.presheaf.map (homOfLE (image_preimage_eq_of_le hW).ge).op
-
 def resM' {W : X.Opens} (hW : W ≤ U) : Γ(M, W) ⟶ Γ(M, U.ι ''ᵁ (U.ι ⁻¹ᵁ W)) :=
   M.presheaf.map (homOfLE (image_preimage_eq_of_le hW).le).op
-
-omit s in
-lemma resX_resX' {W : X.Opens} (hW : W ≤ U) (r : Γ(X, W)) : resX hW (resX' hW r) = r := by
-  unfold resX resX'
-  rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp,
-    Subsingleton.elim (homOfLE _ ≫ homOfLE _) (𝟙 _), op_id, CategoryTheory.Functor.map_id]
-  rfl
-
-omit s in
-lemma resX'_resX {W : X.Opens} (hW : W ≤ U) (r : Γ(X, U.ι ''ᵁ (U.ι ⁻¹ᵁ W))) :
-    resX' hW (resX hW r) = r := by
-  unfold resX resX'
-  rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp,
-    Subsingleton.elim (homOfLE _ ≫ homOfLE _) (𝟙 _), op_id, CategoryTheory.Functor.map_id]
-  rfl
-
-omit s in
-lemma resM_resM' {W : X.Opens} (hW : W ≤ U) (m : Γ(M, W)) : resM (M := M) hW (resM' hW m) = m := by
-  unfold resM resM'
-  rw [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp,
-    Subsingleton.elim (homOfLE _ ≫ homOfLE _) (𝟙 _), op_id, CategoryTheory.Functor.map_id]
-  rfl
-
-omit s in
-lemma resM_smul {W : X.Opens} (hW : W ≤ U) (r : Γ(X, U.ι ''ᵁ (U.ι ⁻¹ᵁ W)))
-    (m : Γ(M, U.ι ''ᵁ (U.ι ⁻¹ᵁ W))) : resM (M := M) hW (r • m) = resX hW r • resM hW m :=
-  Scheme.Modules.map_smul M _ r m
-
-omit s in
-lemma resM'_smul {W : X.Opens} (hW : W ≤ U) (r : Γ(X, W)) (m : Γ(M, W)) :
-    resM' (M := M) (U := U) hW (r • m) = resX' hW r • resM' hW m :=
-  Scheme.Modules.map_smul M _ r m
 
 lemma resM'_sApp {W : X.Opens} (hW : W ≤ U) :
     resM' (U := U) hW (s.app W (toUnitSection W 1)) = sAt s U (U.ι ⁻¹ᵁ W) := by
@@ -194,38 +104,6 @@ lemma resM'_sApp {W : X.Opens} (hW : W ≤ U) :
 
 def cX (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U) : Γ(X, W) :=
   resX hW (cf s φ (U.ι ⁻¹ᵁ W))
-
-def tX (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U)
-    (m : Γ(M, W)) : Γ(X, W) :=
-  resX hW (coord φ (U.ι ⁻¹ᵁ W) (resM' hW m))
-
-def eX (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U) : Γ(M, W) :=
-  resM hW (gen τ (U.ι ⁻¹ᵁ W))
-
-lemma tX_sApp (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U) :
-    tX φ hW (s.app W (toUnitSection W 1)) = cX s φ hW := by
-  unfold tX cX cf
-  rw [resM'_sApp]
-
-omit s in
-lemma tX_smul (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U)
-    (r : Γ(X, W)) (m : Γ(M, W)) : tX φ hW (r • m) = r * tX φ hW m := by
-  unfold tX
-  rw [resM'_smul, coord_smul, map_mul, resX_resX']
-
-omit s in
-lemma tX_smul_eX (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U)
-    (m : Γ(M, W)) : tX τ.hom hW m • eX τ hW = m := by
-  unfold tX eX
-  rw [← resM_smul]
-  exact (congrArg (resM hW) (coord_smul_gen τ (U.ι ⁻¹ᵁ W) (resM' hW m))).trans (resM_resM' hW m)
-
-lemma cX_dvd (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) {W : X.Opens} (hW : W ≤ U)
-    (t : Γ(M, W) → Γ(X, W)) (ht : ∀ (r : Γ(X, W)) (m : Γ(M, W)), t (r • m) = r * t m) :
-    cX s τ.hom hW ∣ t (s.app W (toUnitSection W 1)) := by
-  refine ⟨t (eX τ hW), ?_⟩
-  conv_lhs => rw [← tX_smul_eX τ hW (s.app W (toUnitSection W 1))]
-  rw [ht, tX_sApp]
 
 lemma map_cX (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) {W W' : X.Opens} (hW : W ≤ U)
     (h : W' ≤ W) : X.presheaf.map (homOfLE h).op (cX s φ hW) = cX s φ (h.trans hW) := by
@@ -329,18 +207,6 @@ lemma map_pullSec {N N' : X.Modules} (g : N ⟶ N') (U : X.Opens) (m : Γ(N, U))
   rw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app,
     Scheme.Modules.pushforward_map_app] at h
   exact h.symm
-
-lemma pullSec_map (N : X.Modules) {U V : X.Opens} (i : V ⟶ U) (m : Γ(N, U)) :
-    ((Scheme.Modules.pullback F).obj N).presheaf.map
-        ((TopologicalSpace.Opens.map F.base).map i).op (pullSec F N U m) =
-      pullSec F N V (N.presheaf.map i.op m) := by
-  have nat := congrArg (fun g => g m) ((unitApp F N).mapPresheaf.naturality i.op)
-  simp only [Scheme.Modules.mapPresheaf_app, Opposite.unop_op, ConcreteCategory.comp_apply] at nat
-  exact nat.symm
-
-lemma pullSec_smul (N : X.Modules) (U : X.Opens) (r : Γ(X, U)) (m : Γ(N, U)) :
-    pullSec F N U (r • m) = F.app U r • pullSec F N U m :=
-  Scheme.Modules.Hom.app_smul (unitApp F N) r m
 
 lemma pullbackUnitIso_hom_pullSec (U : X.Opens) (r : Γ(X, U)) :
     (Scheme.Modules.pullbackUnitIso F).hom.app (F ⁻¹ᵁ U)

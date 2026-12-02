@@ -46,11 +46,6 @@ theorem eq_δ_of_degree {a : ℕ} {d : Fin 2 →₀ ℕ} (hd : d.degree = a) : d
     omega
   · simp
 
-theorem degree_δ {a k : ℕ} (hk : k ≤ a) : (δ a k).degree = a := by
-  rw [Finsupp.degree_eq_sum]
-  simp [Fin.sum_univ_two]
-  omega
-
 theorem D_monomial (d : Fin 2 →₀ ℕ) (c : K) :
     D (monomial d c) = Polynomial.C c * Polynomial.X ^ (d 1) := by
   rw [D_apply, aeval_monomial, Finsupp.prod_fintype _ _ (by simp)]

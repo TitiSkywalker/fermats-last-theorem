@@ -66,10 +66,6 @@ theorem proj_inl (n : N) : proj p δ (inl p δ n) = 0 := by
 
 theorem proj_inr (v : Fin r → B) : proj p δ (inr p δ v) = p v := rfl
 
-theorem proj_comp_inl : proj p δ ∘ₗ inl p δ = 0 := LinearMap.ext (proj_inl p δ)
-
-theorem proj_comp_inr : proj p δ ∘ₗ inr p δ = p := LinearMap.ext (proj_inr p δ)
-
 theorem inl_injective : Function.Injective (inl p δ) := by
   intro n n' h
   have h0 : inl p δ (n - n') = 0 := by rw [map_sub, h, sub_self]
@@ -119,13 +115,6 @@ theorem lift_inl (f : N →ₗ[B] Q) (g : (Fin r → B) →ₗ[B] Q) (h : ∀ s 
 theorem lift_inr (f : N →ₗ[B] Q) (g : (Fin r → B) →ₗ[B] Q) (h : ∀ s : ↥(ker p), f (δ s) = g s) (v : Fin r → B) :
     lift p δ f g h (inr p δ v) = g v := by
   rw [inr_apply, lift_mk, map_zero, zero_add]
-
-theorem hom_ext {φ ψ : ExtPushout p δ →ₗ[B] Q} (h₁ : ∀ n : N, φ (inl p δ n) = ψ (inl p δ n))
-    (h₂ : ∀ v : Fin r → B, φ (inr p δ v) = ψ (inr p δ v)) : φ = ψ := by
-  apply LinearMap.ext
-  intro x
-  obtain ⟨⟨n, v⟩, rfl⟩ := mk_surjective p δ x
-  rw [mk_eq_inl_add_inr, map_add, map_add, h₁, h₂]
 
 end lift
 

@@ -79,11 +79,6 @@ theorem jAlg_comp_transition (v : ℕ) :
     jAlg G v (G.transition v a) = Hopf.nsmulAlgHom R (G.level (v + 1)) p a :=
   DFunLike.congr_fun (jAlg_comp_transition G v) a
 
-theorem transition_jAlg (v : ℕ) (b : G.level v) :
-    G.transition v (jAlg G v b) = Hopf.nsmulAlgHom R (G.level v) p b := by
-  obtain ⟨a, rfl⟩ := G.transition_surjective v b
-  rw [jAlg_transition, G.nsmulAlgHom_transition]
-
 theorem algHom_eq_of_comp_transition_eq {v : ℕ} {X : Type v} [Semiring X] [Algebra R X]
     {f g : G.level v →ₐ[R] X}
     (hfg : f.comp (G.transitionAlgHom v) = g.comp (G.transitionAlgHom v)) : f = g := by
@@ -147,10 +142,6 @@ theorem proj_comp_jAlg (v : ℕ) :
   refine AlgHom.ext fun a => ?_
   change counit (R := R) a = counit (R := R) (G.transition v a)
   rw [G.counit_transition]
-
-theorem proj_jAlg (v : ℕ) (b : G.level v) :
-    proj G v (jAlg G v b) = algebraMap R (G.level 1) (counit (R := R) b) :=
-  DFunLike.congr_fun (proj_comp_jAlg G v) b
 
 abbrev C (v : ℕ) : Subalgebra R (G.level (v + 1)) := HopfAlgebra.hopfKer (proj G v)
 
@@ -312,11 +303,6 @@ theorem jC_surjective (v : ℕ) : Function.Surjective (jC G v) := by
     exact this.symm
   exact Algebra.isEpi_iff_surjective_algebraMap_of_finite.1 hepi
 
-theorem exists_jAlg_eq_of_mem_C (v : ℕ) {c : G.level (v + 1)} (hc : c ∈ C G v) :
-    ∃ s : G.level v, jAlg G v s = c := by
-  obtain ⟨s, hs⟩ := jC_surjective G v ⟨c, hc⟩
-  exact ⟨s, congrArg Subtype.val hs⟩
-
 end Surj
 
 section Inj
@@ -441,13 +427,6 @@ def ret (v : ℕ) : G.level (v + 1) →ₗ[↥(C G v)] ↥(C G v) :=
 theorem ret_coe (v : ℕ) (c : ↥(C G v)) : ret G v (c : G.level (v + 1)) = c :=
   (HopfAlgebra.exists_retraction_hopfKer_and_rankAtStalk_mul_finrank_of_surjective
       (proj G v) (proj_surjective G v)).1.choose_spec c
-
-def jLeftInv (v : ℕ) : G.level (v + 1) →ₗ[R] G.level v :=
-  (jEquiv G v).symm.toLinearMap.comp ((ret G v).restrictScalars R)
-
-theorem jLeftInv_jAlg (v : ℕ) (s : G.level v) : jLeftInv G v (jAlg G v s) = s := by
-  change (jEquiv G v).symm (ret G v (jC G v s : G.level (v + 1))) = s
-  rw [ret_coe, ← jEquiv_apply, LinearEquiv.symm_apply_apply]
 
 end Inj
 

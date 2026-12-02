@@ -6460,13 +6460,6 @@ theorem exists_ne_zero_far_right {ι : Type} (T : Finset ι) (Z : ι → ℂ →
 theorem hasProd_unique_eval {ι : Type} (f : ι → ℂ) (a b : ℂ) (ha : HasProd f a) (hb : HasProd f b) : a = b :=
   ha.unique hb
 
-theorem reshape (c cS Zi Zv P L : ℂ) : c * (cS * Zi * Zv * P) * L = (c * cS * Zi * P * L) * Zv := by
-  ring
-
-theorem reshape_dual (c v k cS Ad iv Zd P L : ℂ) :
-    c * v * k * (cS * Ad * (iv * Zd) * P) * L = (c * v * k * cS * Ad * iv * P * L) * Zd := by
-  ring
-
 end E2PTB
 
 private theorem E2PT_archZeta30_shift

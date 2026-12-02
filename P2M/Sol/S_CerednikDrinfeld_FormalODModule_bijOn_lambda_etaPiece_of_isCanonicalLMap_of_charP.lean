@@ -71,17 +71,6 @@ theorem exists_eq_teichmuller_smul_add_verschiebung {γ : Fin 2 → D.M} (hγ : 
     rw [hdec, hzero, add_zero]
     rfl
 
-theorem teichmuller_coeff_unique {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ)
-    (c c' : Fin 2 → B) (y y' : D.M)
-    (h : (∑ i : Fin 2, WittVector.teichmuller p (c i) • γ i) + D.verschiebung y =
-      (∑ i : Fin 2, WittVector.teichmuller p (c' i) • γ i) + D.verschiebung y') :
-    c = c' ∧ y = y' := by
-  obtain ⟨cy, -, huniq⟩ := hγ.2 ((∑ i : Fin 2, WittVector.teichmuller p (c i) • γ i) + D.verschiebung y)
-  have h1 : (c, y) = cy := huniq (c, y) rfl
-  have h2 : (c', y') = cy := huniq (c', y') h
-  have := h1.trans h2.symm
-  exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩
-
 theorem fin_two_add_one_add_one (l : Fin 2) : l + 1 + 1 = l := by
   fin_cases l <;> rfl
 

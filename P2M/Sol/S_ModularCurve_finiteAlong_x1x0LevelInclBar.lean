@@ -120,13 +120,6 @@ theorem finiteAlong_of_transcendental (φ : F →ₐ[L] F') {x₀ : F} (hx₀ : 
   show Module.Finite F F'
   exact Module.Finite.of_restrictScalars_finite E₀ F F'
 
-theorem isIntegral_of_finiteAlong (φ : F →ₐ[L] F') (h : AlgebraicCurve.FiniteAlong L φ) :
-    φ.toRingHom.IsIntegral := by
-  letI := AlgebraicCurve.algebraAlong φ
-  haveI : Module.Finite F F' := h
-  haveI : Algebra.IsIntegral F F' := Algebra.IsIntegral.of_finite F F'
-  exact fun x => Algebra.IsIntegral.isIntegral x
-
 end Along
 
 end RoofGeneric
@@ -141,13 +134,6 @@ theorem finiteAlong_laurentBaseChange_qExpFunctionFieldC (L : Type*) [Field L] [
     ModularCurve.JOneES.exists_transcendental_finiteDimensional_laurentBaseChange L Γ' hT'
   haveI := hfin
   exact RoofGeneric.finiteAlong_of_transcendental φ hx₀ hx₁
-
-theorem isIntegral_laurentBaseChange_qExpFunctionFieldC (L : Type*) [Field L] [Algebra ℚ L]
-    {Γ Γ' : Subgroup SL(2, ℤ)} [Γ.FiniteIndex] [Γ'.FiniteIndex]
-    (hT : ModularGroup.T ∈ Γ) (hT' : ModularGroup.T ∈ Γ')
-    (φ : laurentBaseChange L (qExpFunctionFieldC ℚ Γ) →ₐ[L] laurentBaseChange L (qExpFunctionFieldC ℚ Γ')) :
-    φ.toRingHom.IsIntegral :=
-  RoofGeneric.isIntegral_of_finiteAlong φ (finiteAlong_laurentBaseChange_qExpFunctionFieldC L hT hT' φ)
 
 theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
   simp [Gamma1_mem, ModularGroup.T]

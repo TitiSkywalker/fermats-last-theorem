@@ -53,15 +53,6 @@ theorem coeffMap_ofPowerSeries (f : R →+* S) (u : PowerSeries R) :
     rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
   · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
 
-theorem coeffMap_qExpand (f : R →+* S) (n : ℕ) [NeZero n] (x : LaurentSeries R) :
-    coeffMap f (qExpand R n x) = qExpand S n (coeffMap f x) := by
-  ext k
-  rw [coeffMap_coeff]
-  by_cases hk : (n : ℤ) ∣ k
-  · obtain ⟨m, rfl⟩ := hk
-    rw [qExpand_coeff_mul, qExpand_coeff_mul, coeffMap_coeff]
-  · rw [qExpand_coeff_of_not_dvd n _ hk, qExpand_coeff_of_not_dvd n _ hk, map_zero]
-
 theorem coeffMap_jqModC (f : R →+* S) : coeffMap f (jqModC R) = jqModC S :=
   map_jqModC f
 
@@ -110,42 +101,7 @@ theorem transcendental_jqModC (K : Type*) [Field K] : Transcendental K (jqModC K
   transcendental_of_order_neg _ (order_neg_of_coeff_ne_zero (n := -1) (by norm_num)
     (by rw [jqModC_coeff_neg_one]; exact one_ne_zero))
 
-theorem transcendental_qExpand_jqModC (K : Type*) [Field K] (n : ℕ) [NeZero n] :
-    Transcendental K (qExpand K n (jqModC K)) := by
-  refine transcendental_of_order_neg _ (order_neg_of_coeff_ne_zero (n := (n : ℤ) * (-1)) ?_ ?_)
-  · have : (0 : ℤ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
-    linarith
-  · rw [qExpand_coeff_mul, jqModC_coeff_neg_one]
-    exact one_ne_zero
-
-theorem transcendental_of_coe {K L : Type*} [Field K] [Field L] [Algebra K L] (E : IntermediateField K L)
-    (z : E) (h : Transcendental K (z : L)) : Transcendental K z :=
-  fun hz => h (IntermediateField.isAlgebraic_iff.mp hz)
-
 end Laurent
-
-theorem mem_or_neg_mem_gammaH_of_mem_gammaH_sup {M : ℕ} (H : Subgroup (ZMod M)ˣ) (γ : SL(2, ℤ))
-    (hγ : γ ∈ CohCarrier.GammaH M (H ⊔ Subgroup.zpowers (-1))) :
-    γ ∈ CohCarrier.GammaH M H ∨ -γ ∈ CohCarrier.GammaH M H := by
-  obtain ⟨h0, hu⟩ := CohCarrier.mem_GammaH_iff.mp hγ
-  rw [Subgroup.mem_sup] at hu
-  obtain ⟨y, hy, z, hz, hyz⟩ := hu
-  rw [Subgroup.mem_zpowers_iff] at hz
-  obtain ⟨k, rfl⟩ := hz
-  rcases Int.even_or_odd k with hk | hk
-  · rw [hk.neg_one_zpow, mul_one] at hyz
-    exact Or.inl (CohCarrier.mem_GammaH_iff.mpr ⟨h0, hyz ▸ hy⟩)
-  · rw [hk.neg_one_zpow, mul_neg_one] at hyz
-    right
-    have h0' : -γ ∈ CongruenceSubgroup.Gamma0 M := by
-      rw [CongruenceSubgroup.Gamma0_mem] at h0 ⊢
-      simp [h0]
-    refine CohCarrier.mem_GammaH_iff.mpr ⟨h0', ?_⟩
-    have : CohCarrier.gamma0Units M ⟨-γ, h0'⟩ = -CohCarrier.gamma0Units M ⟨γ, h0⟩ := by
-      ext
-      simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map]
-    rw [this, ← hyz, neg_neg]
-    exact hy
 
 end ModularCurve.O4Eng
 

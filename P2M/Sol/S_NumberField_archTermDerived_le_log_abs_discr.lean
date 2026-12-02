@@ -255,24 +255,6 @@ def gapsw50_t2_OdlyzkoAdmissibleKernel (F : ℝ → ℝ) : Prop :=
     (∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧ ∀ x : ℝ, |F x| ≤ c * Real.exp (-(1 / 2 + ε) * |x|)) ∧
     ∀ t : ℝ, 0 ≤ ∫ x : ℝ, F x * Real.cos (t * x)
 
-set_option maxHeartbeats 3200000 in
-
-theorem gapsw50_t2_row20_wire_core (n : ℕ) (D M P Z : ℝ) (hD : 0 < D)
-    (hM : (n : ℝ) * Real.log (9805 / 1000) ≤ M)
-    (hP : 0 ≤ P) (hZ : 0 ≤ Z) (hEq : Real.log D = M + P + Z) :
-    (9805 : ℝ) ^ n ≤ 1000 ^ n * D := by
-  have _em := Classical.em
-  have hpow : (0 : ℝ) < ((9805 : ℝ) / 1000) ^ n := by positivity
-  have hlog : Real.log (((9805 : ℝ) / 1000) ^ n) ≤ Real.log D := by
-    rw [Real.log_pow]
-    linarith
-  have hle : ((9805 : ℝ) / 1000) ^ n ≤ D := (Real.log_le_log_iff hpow hD).mp hlog
-  have key : (1000 : ℝ) ^ n * ((9805 / 1000 : ℝ) ^ n) = 9805 ^ n := by
-    rw [← mul_pow]
-    norm_num
-  calc (9805 : ℝ) ^ n = 1000 ^ n * ((9805 / 1000 : ℝ) ^ n) := key.symm
-    _ ≤ 1000 ^ n * D := mul_le_mul_of_nonneg_left hle (by positivity)
-
 end FLT.Gapsw50T2ExplicitFormulaDecompositionPin
 
 end
@@ -392,11 +374,6 @@ theorem gapsw80_t9_pkg_spec :
 
 theorem gapsw80_t9_isClosed_pair : IsClosed ({(0:ℂ), 1} : Set ℂ) :=
   (Set.toFinite _).isClosed
-
-theorem gapsw80_t9_isPreconnected_compl :
-    IsPreconnected ({(0:ℂ), 1}ᶜ : Set ℂ) :=
-  (IsConnected.isPreconnected (Set.Countable.isConnected_compl_of_one_lt_rank
-    (by rw [Complex.rank_real_complex]; norm_num) (Set.toFinite _).countable))
 
 theorem gapsw80_t9_differentiableOn_completedDedekindZeta :
     DifferentiableOn ℂ (gapsw80_t9_completedDedekindZeta K) {(0:ℂ), 1}ᶜ :=
@@ -524,10 +501,6 @@ theorem gapsw80_t10_summable_idealNorm {s : ℂ} (hs : 1 < s.re) :
               = fun _ => ‖(n : ℂ) ^ (-s)‖ from funext fun c => by
             simp only [Function.comp_apply, Equiv.sigmaFiberEquiv_apply, c.2]]
           rw [Finset.sum_const, Finset.card_univ, ← Nat.card_eq_fintype_card, nsmul_eq_mul]
-
-theorem gapsw80_t10_discrCoercion :
-    (((|discr K| : ℤ) : ℂ)) = (((|(discr K : ℝ)| : ℝ) : ℂ)) := by
-  rw [← Complex.ofReal_intCast, Int.cast_abs]
 
 theorem gapsw80_t10_completedDedekindZeta_eq_T1 {s : ℂ} (hs : 1 < s.re) :
     gapsw80_t9_completedDedekindZeta K s
@@ -718,22 +691,6 @@ open FLT.Gapsw80T1OdlyzkoFoundationAtomDecomposition
 open FLT.Gapsw80T11ExplicitFormulaA34Decomp
 open FLT.Gapsw80T13AffineArchTermA34Redecomp
 p2m_open "NumberField P2MW.S_NumberField_archTermDerived_le_log_abs_discr.NumberField NumberField.InfinitePlace P2MW.S_NumberField_archTermDerived_le_log_abs_discr.NumberField.InfinitePlace Module P2MW.S_NumberField_archTermDerived_le_log_abs_discr.Module"
-
-set_option maxHeartbeats 3200000 in
-
-theorem gapsw80_t18_poleTerm_nonneg {F : ℝ → ℝ}
-    (hF : gapsw50_t2_OdlyzkoAdmissibleKernel F) :
-    0 ≤ gapsw80_t13_poleTerm F := by
-  have _em := Classical.em
-  have hFpos : ∀ x : ℝ, 0 ≤ F x := hF.2.2.2.1
-  have hInt : 0 ≤ ∫ x in Set.Ioi (0:ℝ),
-      F x * (Real.exp (x / 2) + Real.exp (-(x / 2))) := by
-    apply MeasureTheory.setIntegral_nonneg measurableSet_Ioi
-    intro x _
-    exact mul_nonneg (hFpos x)
-      (add_nonneg (Real.exp_pos _).le (Real.exp_pos _).le)
-  simp only [gapsw80_t13_poleTerm]
-  linarith [hInt]
 
 noncomputable def gapsw80_t18_archDerived (F : ℝ → ℝ) : ℝ :=
   Real.eulerMascheroniConstant + Real.log (4 * Real.pi)
@@ -3567,17 +3524,6 @@ def gapsw80_t69_KernelC2Decay (F : ℝ → ℝ) : Prop :=
   ContDiff ℝ 2 F ∧
     (∃ c ε : ℝ, 0 < c ∧ 0 < ε ∧ ∀ k : Fin 3, ∀ x : ℝ,
       |iteratedDeriv k F x| ≤ c * Real.exp (-(1 / 2 + ε) * |x|))
-
-def gapsw80_t69_OdlyzkoAdmissibleKernelStripC2 (F : ℝ → ℝ) : Prop :=
-  gapsw80_t23_OdlyzkoAdmissibleKernelStrip F ∧ gapsw80_t69_KernelC2Decay F
-
-set_option maxHeartbeats 3200000 in
-
-theorem gapsw80_t69_stripC2_implies_line {F : ℝ → ℝ}
-    (hF : gapsw80_t69_OdlyzkoAdmissibleKernelStripC2 F) :
-    gapsw50_t2_OdlyzkoAdmissibleKernel F := by
-  have _em := Classical.em
-  exact gapsw80_t23_stripAdmissible_implies_lineAdmissible hF.1
 
 def gapsw80_t69_ContourPairedExplicitFormulaC2 : Prop :=
   gapsw80_t62_ArchGammaKernelIdentityCorrected →

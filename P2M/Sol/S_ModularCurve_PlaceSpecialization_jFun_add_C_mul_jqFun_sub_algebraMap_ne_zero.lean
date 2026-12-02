@@ -36,11 +36,6 @@ theorem min_ord_le_ord_add {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (hfg : f + g 
   · have h2 := (WithZero.log_le_log (v.adicValuation_ne_zero hfg) (v.adicValuation_ne_zero hg)).mpr h'
     exact (min_le_right _ _).trans (neg_le_neg h2)
 
-theorem ord_add_pos {f g : F} (hf : 0 < v.ord f) (hg : 0 < v.ord g) (hfg : f + g ≠ 0) : 0 < v.ord (f + g) := by
-  have hf0 : f ≠ 0 := by rintro rfl; rw [Place.ord_zero] at hf; exact lt_irrefl 0 hf
-  have hg0 : g ≠ 0 := by rintro rfl; rw [Place.ord_zero] at hg; exact lt_irrefl 0 hg
-  exact lt_of_lt_of_le (lt_min hf hg) (min_ord_le_ord_add v hf0 hg0 hfg)
-
 theorem ord_neg' (f : F) : v.ord (-f) = v.ord f := by
   change -(WithZero.log (v.adicValuation (-f))) = -(WithZero.log (v.adicValuation f))
   rw [Valuation.map_neg]
@@ -53,22 +48,6 @@ theorem ord_algebraMap_eq_zero {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c)
   obtain ⟨u, hu⟩ := hu
   have h := v.ord_coe_unit u
   rwa [hu] at h
-
-theorem algebraMap_eq_of_ord_sub_pos (g : F) {a a' : K} (h : 0 < v.ord (g - algebraMap K F a))
-    (h' : 0 < v.ord (g - algebraMap K F a')) : a = a' := by
-  by_contra hne
-  have hd : algebraMap K F (a' - a) ≠ 0 :=
-    (_root_.map_ne_zero _).mpr (sub_ne_zero.mpr (Ne.symm hne))
-  have heq : (g - algebraMap K F a) + (-(g - algebraMap K F a')) = algebraMap K F (a' - a) := by
-    rw [map_sub]; ring
-  have hpos := ord_add_pos v h (by rw [ord_neg']; exact h') (by rw [heq]; exact hd)
-  rw [heq, ord_algebraMap_eq_zero v (sub_ne_zero.mpr (Ne.symm hne))] at hpos
-  exact lt_irrefl 0 hpos
-
-theorem ord_const_mul_pos {c : K} (hc : c ≠ 0) {f : F} (hf : 0 < v.ord f) : 0 < v.ord (algebraMap K F c * f) := by
-  have hf0 : f ≠ 0 := by rintro rfl; rw [Place.ord_zero] at hf; exact lt_irrefl 0 hf
-  rw [v.ord_mul ((_root_.map_ne_zero _).mpr hc) hf0, ord_algebraMap_eq_zero v hc, zero_add]
-  exact hf
 
 end GaussPencil.B6
 
@@ -100,19 +79,6 @@ theorem ord_add_eq_of_lt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f < 
     · exact lt_irrefl _ (lt_of_lt_of_le h h2)
   · have h1 := GaussPencil.B6.min_ord_le_ord_add v hf hg hfg
     rwa [min_eq_left h.le] at h1
-
-theorem ord_add_eq_of_gt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord g < v.ord f) :
-    v.ord (f + g) = v.ord g := by
-  rw [add_comm]; exact ord_add_eq_of_lt v hg hf h
-
-theorem ord_add_nonneg {f g : F} (hf : 0 ≤ v.ord f) (hg : 0 ≤ v.ord g) : 0 ≤ v.ord (f + g) := by
-  by_cases hf0 : f = 0
-  · rw [hf0, zero_add]; exact hg
-  by_cases hg0 : g = 0
-  · rw [hg0, add_zero]; exact hf
-  by_cases hfg : f + g = 0
-  · rw [hfg, Place.ord_zero]
-  exact (le_min hf hg).trans (GaussPencil.B6.min_ord_le_ord_add v hf0 hg0 hfg)
 
 theorem ne_zero_of_ord_ne_zero {f : F} (h : v.ord f ≠ 0) : f ≠ 0 := by
   rintro rfl; exact h (Place.ord_zero v)
@@ -180,47 +146,6 @@ theorem jFun_ne_zero : jFun (q := q) ≠ 0 :=
 theorem jqFun_ne_zero : jqFun (q := q) ≠ 0 :=
   GaussPencil.Mu.ne_zero_of_ord_ne_zero (cuspZeroBar (1 * q)) (by rw [ord_cuspZeroBar_jqFun]; norm_num)
 
-theorem cuspInftyBar_ne_cuspZeroBar : cuspInftyBar (1 * q) ≠ cuspZeroBar (1 * q) := by
-  intro h
-  have e := ord_cuspInftyBar_jFun (q := q)
-  rw [h, ord_cuspZeroBar_jFun] at e
-  have : (q : ℤ) = 1 := by omega
-  exact (Fact.out : q.Prime).one_lt.ne' (by exact_mod_cast this)
-
-theorem frickeInvolutionBar_mul_self : frickeInvolutionBar (1 * q) * frickeInvolutionBar (1 * q) = 1 :=
-  AlgEquiv.ext fun y => ModularCurve.frickeInvolutionBar_frickeInvolutionBar (1 * q) y
-
-theorem frickeInvolutionBar_smul_smul (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) :
-    frickeInvolutionBar (1 * q) • frickeInvolutionBar (1 * q) • W = W := by
-  rw [smul_smul, frickeInvolutionBar_mul_self, one_smul]
-
-theorem frickeInvolutionBar_smul_cuspInftyBar :
-    frickeInvolutionBar (1 * q) • cuspInftyBar (1 * q) = cuspZeroBar (1 * q) := rfl
-
-theorem frickeInvolutionBar_smul_cuspZeroBar :
-    frickeInvolutionBar (1 * q) • cuspZeroBar (1 * q) = cuspInftyBar (1 * q) := by
-  rw [← frickeInvolutionBar_smul_cuspInftyBar, frickeInvolutionBar_smul_smul]
-
-theorem ord_eq_ord_smul_frickeInvolutionBar (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
-    (f : modularFunctionFieldBar (1 * q)) :
-    W.ord f = (frickeInvolutionBar (1 * q) • W).ord (frickeInvolutionBar (1 * q) f) :=
-  (Place.ord_smul (frickeInvolutionBar (1 * q)) W f).symm
-
-theorem ord_jFun_nonneg_of_ne (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
-    (h₁ : W ≠ cuspInftyBar (1 * q)) (h₂ : W ≠ cuspZeroBar (1 * q)) : 0 ≤ W.ord (jFun (q := q)) := by
-  by_contra h
-  rcases ModularCurve.eq_cuspInftyBar_or_eq_cuspZeroBar_of_ord_jFun_neg W (not_le.mp h) with e | e
-  exacts [h₁ e, h₂ e]
-
-theorem ord_jqFun_nonneg_of_ne (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
-    (h₁ : W ≠ cuspInftyBar (1 * q)) (h₂ : W ≠ cuspZeroBar (1 * q)) : 0 ≤ W.ord (jqFun (q := q)) := by
-  rw [ord_eq_ord_smul_frickeInvolutionBar, frickeInvolutionBar_jqFun'']
-  apply ord_jFun_nonneg_of_ne
-  · intro h; apply h₂
-    rw [← frickeInvolutionBar_smul_smul W, h, frickeInvolutionBar_smul_cuspInftyBar]
-  · intro h; apply h₁
-    rw [← frickeInvolutionBar_smul_smul W, h, frickeInvolutionBar_smul_cuspZeroBar]
-
 variable (c : AlgebraicClosure ℚ) (hc0 : c ≠ 0)
 
 include hc0 in
@@ -237,28 +162,12 @@ theorem ord_algebraMap_mul_jqFun (W : Place (AlgebraicClosure ℚ) (modularFunct
   rw [W.ord_mul hc jqFun_ne_zero, GaussPencil.B6.ord_algebraMap_eq_zero W hc0, zero_add]
 
 include hc0 in
-theorem ord_cuspInftyBar_gLine : (cuspInftyBar (1 * q)).ord (gLine (q := q) c) = -(q : ℤ) := by
-  have hq : (1 : ℤ) < q := by exact_mod_cast (Fact.out : q.Prime).one_lt
-  rw [gLine, GaussPencil.Mu.ord_add_eq_of_gt _ jFun_ne_zero (algebraMap_mul_jqFun_ne_zero c hc0),
-    ord_algebraMap_mul_jqFun c hc0, ord_cuspInftyBar_jqFun]
-  rw [ord_algebraMap_mul_jqFun c hc0, ord_cuspInftyBar_jqFun, ord_cuspInftyBar_jFun]
-  omega
-
-include hc0 in
 theorem ord_cuspZeroBar_gLine : (cuspZeroBar (1 * q)).ord (gLine (q := q) c) = -(q : ℤ) := by
   have hq : (1 : ℤ) < q := by exact_mod_cast (Fact.out : q.Prime).one_lt
   rw [gLine, GaussPencil.Mu.ord_add_eq_of_lt _ jFun_ne_zero (algebraMap_mul_jqFun_ne_zero c hc0),
     ord_cuspZeroBar_jFun]
   rw [ord_algebraMap_mul_jqFun c hc0, ord_cuspZeroBar_jqFun, ord_cuspZeroBar_jFun]
   omega
-
-include hc0 in
-theorem ord_gLine_nonneg_of_ne (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
-    (h₁ : W ≠ cuspInftyBar (1 * q)) (h₂ : W ≠ cuspZeroBar (1 * q)) :
-    0 ≤ W.ord (gLine (q := q) c) := by
-  rw [gLine]
-  refine GaussPencil.Mu.ord_add_nonneg W (ord_jFun_nonneg_of_ne W h₁ h₂) ?_
-  rw [ord_algebraMap_mul_jqFun c hc0]; exact ord_jqFun_nonneg_of_ne W h₁ h₂
 
 theorem ord_sub_algebraMap_of_ord_neg (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)))
     {f : modularFunctionFieldBar (1 * q)} (hf : W.ord f < 0) (a : AlgebraicClosure ℚ) :

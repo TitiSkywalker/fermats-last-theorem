@@ -25,14 +25,6 @@ lemma mem_inertiaSubgroupIn_iff {A : ValuationSubring L} {σ : L ≃ₐ[K] L} :
   · rintro ⟨h, hI⟩
     exact ⟨⟨σ, h⟩, hI, rfl⟩
 
-theorem apply_mem_iff {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.decompositionSubgroup K) (x : L) : σ x ∈ A ↔ x ∈ A := by
-  have hσ' : σ⁻¹ • A = A :=
-    MulAction.mem_stabilizer_iff.mp ((A.decompositionSubgroup K).inv_mem hσ)
-  calc σ x ∈ A ↔ σ • x ∈ A := Iff.rfl
-    _ ↔ x ∈ σ⁻¹ • A := by rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, inv_inv]
-    _ ↔ x ∈ A := by rw [hσ']
-
 theorem apply_sub_self_mem_nonunits {A : ValuationSubring L}
     {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.inertiaSubgroupIn K) {x : L} (hx : x ∈ A) :
     σ x - x ∈ A.nonunits := by

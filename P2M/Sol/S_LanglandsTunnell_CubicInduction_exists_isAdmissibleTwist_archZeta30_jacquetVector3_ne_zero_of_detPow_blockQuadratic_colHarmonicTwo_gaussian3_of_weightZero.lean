@@ -42,14 +42,6 @@ theorem archWeightCharℝ_zero (r : rowIsometrySubgroup₀ ℝ) : ((archWeightCh
   show ((((archWeightOneℝ r) ^ (0 : ℤ)) : ℂˣ) : ℂ) = 1
   rw [zpow_zero, Units.val_one]
 
-theorem neg_one_pow_mul_neg_one_pow_of_ne {a c : ZMod 2} (h : a ≠ c) : (-1 : ℂ) ^ a.val * (-1 : ℂ) ^ c.val = -1 := by
-  rcases (by decide : ∀ c : ZMod 2, c = 0 ∨ c = 1) a with ha | ha <;>
-  rcases (by decide : ∀ c : ZMod 2, c = 0 ∨ c = 1) c with hc | hc <;> subst ha hc
-  · exact absurd rfl h
-  · simp [show (1 : ZMod 2).val = 1 from rfl]
-  · simp [show (1 : ZMod 2).val = 1 from rfl]
-  · exact absurd rfl h
-
 end Ws46K6bQ
 
 open Ws46K6bQ LanglandsTunnell.Converse.ArchR Set in

@@ -64,11 +64,6 @@ theorem finite_of_surjective_of_ker_le [IsPrecomplete I R] [IsHausdorff I M] [Mo
     rw [LinearMap.mem_ker, map_sub, ← LinearMap.comp_apply π f, hf, hc, sub_self]
   exact Module.Finite.of_surjective f hsurj
 
-theorem finite_of_finite_quotient [IsPrecomplete I R] [IsHausdorff I M]
-    (hfin : Module.Finite R (M ⧸ (I • ⊤ : Submodule R M))) : Module.Finite R M :=
-  finite_of_surjective_of_ker_le I (I • ⊤ : Submodule R M).mkQ (Submodule.mkQ_surjective _)
-    (le_of_eq (Submodule.ker_mkQ _))
-
 end Engine
 
 section LocalAlgebra

@@ -114,40 +114,6 @@ theorem forall_exists_of_generator
   · rintro x y - - ⟨d₁, hd₁, h₁⟩ ⟨d₂, hd₂, h₂⟩
     exact ⟨d₁ * d₂, Subalgebra.mul_mem _ hd₁ hd₂, by rw [map_mul, map_mul, h₁, h₂]⟩
 
-theorem isIntegral_adjoin_of_isIntegral_adjoin_of_isIntegral
-    {R F : Type*} [CommRing R] [CommRing F] [Algebra R F] (j y x : F)
-    (hy : IsIntegral ↥(Algebra.adjoin R ({j} : Set F)) y)
-    (hx : IsIntegral ↥(Algebra.adjoin R ({y} : Set F)) x) :
-    IsIntegral ↥(Algebra.adjoin R ({j} : Set F)) x := by
-  classical
-  set T : Subalgebra R F := Algebra.adjoin R ({j} : Set F) with hT
-
-  let B : Subalgebra R F :=
-    { carrier := {z | IsIntegral ↥T z}
-      mul_mem' := fun ha hb => ha.mul hb
-      one_mem' := isIntegral_one
-      add_mem' := fun ha hb => ha.add hb
-      zero_mem' := isIntegral_zero
-      algebraMap_mem' := fun a => by
-        have : IsIntegral ↥T (algebraMap ↥T F (algebraMap R ↥T a)) := isIntegral_algebraMap
-        simpa [← IsScalarTower.algebraMap_apply] using this }
-  have hTB : T ≤ B := fun z hz => (isIntegral_algebraMap (x := (⟨z, hz⟩ : ↥T)))
-  have hyB : Algebra.adjoin R ({y} : Set F) ≤ B := Algebra.adjoin_le (Set.singleton_subset_iff.mpr hy)
-
-  have hxB : IsIntegral ↥B x := by
-    refine isIntegral_transfer (Algebra.adjoin R ({y} : Set F)) B
-      (RingHom.id F) (RingHom.id F) (fun _ _ h => h) ?_ hx rfl
-    intro c hc
-    exact ⟨c, hyB hc, rfl⟩
-
-  letI : Algebra ↥T ↥B := (Subalgebra.inclusion hTB).toRingHom.toAlgebra
-  haveI : IsScalarTower ↥T ↥B F := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  haveI : Algebra.IsIntegral ↥T ↥B := by
-    refine ⟨fun b => ?_⟩
-    let f : ↥B →ₐ[↥T] F := { (algebraMap ↥B F) with commutes' := fun _ => rfl }
-    exact (isIntegral_algHom_iff f Subtype.val_injective).mp b.2
-  exact isIntegral_trans (R := ↥T) (A := ↥B) x hxB
-
 section RatLoc
 
 variable (q : ℕ) [hq : Fact q.Prime]

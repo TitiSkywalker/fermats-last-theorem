@@ -14,11 +14,6 @@ theorem map_apply_symm (e : GaloisRepAdic.Equiv ρ₁ ρ₂)
     ρ₂.ρ σ y = e.toLinearEquiv (ρ₁.ρ σ (e.toLinearEquiv.symm y)) := by
   rw [e.map_apply, LinearEquiv.apply_symm_apply]
 
-theorem map_span_singleton (e : GaloisRepAdic.Equiv ρ₁ ρ₂) (w : ρ₁.V) :
-    (A ∙ w).map (e.toLinearEquiv : ρ₁.V →ₗ[A] ρ₂.V) = A ∙ e.toLinearEquiv w := by
-  rw [Submodule.map_span, Set.image_singleton]
-  rfl
-
 end P2mStrictEquiv
 
 open P2mStrictEquiv in

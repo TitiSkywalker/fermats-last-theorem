@@ -66,23 +66,6 @@ lemma exists_normal_level {X : Type} {f : G → X} (hf : IsLevelConstantSr₁ r 
   obtain ⟨F, hle, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S F₀ hF₀
   exact ⟨F, hF, hN, fun g s hs => h g s (IntermediateField.fixingSubgroup_antitone hle hs)⟩
 
-lemma exists_normal_level₂ {X : Type} {f : G × G → X} (hf : IsLevelConstantSr₂ r S f) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), F.IsUnramifiedOutside S ∧ Normal ℚ F ∧
-      ∀ g g' s s', s ∈ levelSubgroup r F → s' ∈ levelSubgroup r F → f (g * s, g' * s') = f (g, g') := by
-  obtain ⟨F₀, hF₀, h⟩ := hf
-  obtain ⟨F, hle, hF, hN⟩ := IntermediateField.exists_normal_isUnramifiedOutside_of_le S F₀ hF₀
-  exact ⟨F, hF, hN, fun g g' s s' hs hs' =>
-    h g g' s s' (IntermediateField.fixingSubgroup_antitone hle hs) (IntermediateField.fixingSubgroup_antitone hle hs')⟩
-
-lemma apply_mul_left_eq {X : Type} {f : G → X} (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F]
-    (h : ∀ g s, s ∈ levelSubgroup r F → f (g * s) = f g) (g s : G) (hs : s ∈ levelSubgroup r F) : f (s * g) = f g := by
-  haveI := levelSubgroup_normal r F
-  have h1 : g⁻¹ * s * g ∈ levelSubgroup r F := by
-    have := Subgroup.Normal.conj_mem inferInstance s hs g⁻¹
-    rwa [inv_inv] at this
-  have h2 := h g (g⁻¹ * s * g) h1
-  rwa [← mul_assoc, ← mul_assoc, mul_inv_cancel, one_mul] at h2
-
 private lemma _root_.CycBaseLES3.finite_range {X : Type} {f : G → X} (hf : IsLevelConstantSr₁ r S f) : (Set.range f).Finite := by
   obtain ⟨F, hF, hN, h⟩ := exists_normal_level r S hf
   haveI := hN
@@ -155,19 +138,6 @@ lemma exists_lift (hdiv : ∀ x : E, ∃ y : E, (p : k) • y = x) {c : G → E}
   choose sec hsec using hdiv
   exact ⟨sec ∘ c, hc.comp sec, fun g => hsec (c g)⟩
 
-lemma cocycle_level {c : G → E} (hc : c ∈ cocycles₁ E) (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F]
-    (h : ∀ g s, s ∈ levelSubgroup r F → c (g * s) = c g) :
-    (∀ s ∈ levelSubgroup r F, c s = 0) ∧ ∀ g, ∀ s ∈ levelSubgroup r F, E.ρ s (c g) = c g := by
-  have h0 : ∀ s ∈ levelSubgroup r F, c s = 0 := by
-    intro s hs
-    have h1 := h 1 s hs
-    rw [one_mul, cocycles₁_map_one ⟨c, hc⟩ |> fun e => (show c 1 = 0 from e)] at h1
-    exact h1
-  refine ⟨h0, fun g s hs => ?_⟩
-  have h1 := (mem_cocycles₁_iff c).mp hc s g
-  rw [apply_mul_left_eq r F h g s hs, h0 s hs, add_zero] at h1
-  exact h1.symm
-
 end smooth
 
 section finlevels
@@ -224,10 +194,6 @@ lemma read₂_unread₂ {X : Type} (b : (Fin 2 → G) → X) : read₂ (unread�
   funext i
   fin_cases i <;> rfl
 
-omit [Group G] in
-lemma unread₂_read₂ {X : Type} (f : G × G → X) : unread₂ (read₂ f) = f := by
-  funext x; rfl
-
 lemma LCF_read₂_iff {X : Type} (f : G × G → X) : LCF r S (read₂ f) ↔ IsLevelConstantSr₂ r S f := by
   constructor
   · rintro ⟨F, hF, h⟩
@@ -238,17 +204,6 @@ lemma LCF_read₂_iff {X : Type} (f : G × G → X) : LCF r S (read₂ f) ↔ Is
     refine ⟨F, hF, fun g s hs => ?_⟩
     simp only [read₂, Pi.mul_apply]
     exact h _ _ _ _ (hs 0) (hs 1)
-
-lemma LCF_read₁_iff {X : Type} (f : G → X) : LCF r S (read₁ f) ↔ IsLevelConstantSr₁ r S f := by
-  constructor
-  · rintro ⟨F, hF, h⟩
-    refine ⟨F, hF, fun g s hs => ?_⟩
-    have := h ![g] ![s] (fun i => by fin_cases i; exact hs)
-    simpa [read₁] using this
-  · rintro ⟨F, hF, h⟩
-    refine ⟨F, hF, fun g s hs => ?_⟩
-    simp only [read₁, Pi.mul_apply]
-    exact h _ _ (hs 0)
 
 lemma LCF_unread₂ {X : Type} {b : (Fin 2 → G) → X} (hb : LCF r S b) : IsLevelConstantSr₂ r S (unread₂ b) := by
   rw [← LCF_read₂_iff, read₂_unread₂]; exact hb

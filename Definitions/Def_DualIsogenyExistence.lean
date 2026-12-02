@@ -45,30 +45,11 @@ theorem exists_isDualPair_of_surjective_of_ker_le (φ : A →+ B)
     ∃ ψ : B →+ A, IsDualPair φ ψ n :=
   ⟨dualOfSurjective φ hsurj n hker, isDualPair_dualOfSurjective φ hsurj n hker⟩
 
-theorem dualOfSurjective_unique (φ : A →+ B) (hsurj : Function.Surjective φ)
-    (n : ℤ) (hker : ∀ a, φ a = 0 → n • a = 0)
-    {ψ' : B →+ A} (hψ' : ∀ a, ψ' (φ a) = n • a) :
-    ψ' = dualOfSurjective φ hsurj n hker :=
-  (isDualPair_dualOfSurjective φ hsurj n hker).left_unique_of_surjective hsurj hψ'
-
 end AddMonoidHom
 
 namespace AddMonoidHom
 
 variable {A B C : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
-
-theorem exists_isDualPair_of_factor {φ' : A →+ B} {ψ' : B →+ C} {m n : ℤ}
-    (hφ : ∃ φ : B →+ A, IsDualPair φ' φ m) (hψ : ∃ ψ : C →+ B, IsDualPair ψ' ψ n) :
-    ∃ χ : C →+ A, IsDualPair (ψ'.comp φ') χ (m * n) := by
-  obtain ⟨φ, hφ⟩ := hφ; obtain ⟨ψ, hψ⟩ := hψ
-  exact ⟨φ.comp ψ, hφ.comp hψ⟩
-
-theorem exists_isDualPair_of_sepFrobFactor {Frob : A →+ B} {ψ' : B →+ C} {q d : ℤ}
-    (hFrob : ∃ V : B →+ A, IsDualPair Frob V q)
-    (hsurj : Function.Surjective ψ') (hker : ∀ b, ψ' b = 0 → d • b = 0) :
-    ∃ χ : C →+ A, IsDualPair (ψ'.comp Frob) χ (q * d) :=
-  exists_isDualPair_of_factor hFrob
-    (exists_isDualPair_of_surjective_of_ker_le ψ' hsurj d hker)
 
 end AddMonoidHom
 
@@ -85,47 +66,11 @@ private theorem intCast_sub_mem {S : Subring (AddMonoid.End A)} {φ : AddMonoid.
     (hφ : φ ∈ S) (t : ℤ) : (t : AddMonoid.End A) - φ ∈ S :=
   S.sub_mem (intCast_mem S t) hφ
 
-theorem dualIsogenyExistence_of_charPoly {S : Subring (AddMonoid.End A)}
-    (hcp : ∀ φ ∈ S, ∃ t n : ℤ,
-      φ * φ = (t : AddMonoid.End A) * φ - (n : AddMonoid.End A) ∧
-      (φ ∉ (⊥ : Subring (AddMonoid.End A)) → t ^ 2 < 4 * n)) :
-    DualIsogenyExistence S := by
-  intro φ hφS
-  by_cases hint : φ ∈ (⊥ : Subring (AddMonoid.End A))
-  ·
-    obtain ⟨m, rfl⟩ := Subring.mem_bot.mp hint
-    exact ⟨dualEndData_intCast m, intCast_mem S m, sq_nonneg m⟩
-  ·
-    obtain ⟨t, n, hquad, hdisc⟩ := hcp φ hφS
-    have hchar : φ * φ - (t : AddMonoid.End A) * φ + (n : AddMonoid.End A) = 0 := by
-      rw [hquad]; abel
-    refine ⟨DualEndData.ofCharPoly φ t n hchar, ?_, norm_nonneg_of_disc_neg (hdisc hint)⟩
-    rw [DualEndData.ofCharPoly_dual]
-    exact intCast_sub_mem hφS t
-
-theorem charPoly_of_dualIsogenyExistence {S : Subring (AddMonoid.End A)}
-    (hex : DualIsogenyExistence S) :
-    ∀ φ ∈ S, ∃ t n : ℤ,
-      φ * φ = (t : AddMonoid.End A) * φ - (n : AddMonoid.End A) ∧ 0 ≤ n := by
-  intro φ hφS
-  obtain ⟨D, _, hn⟩ := hex φ hφS
-  refine ⟨D.trace, D.norm, ?_, hn⟩
-  have h := D.charPoly
-  have : (D.norm : AddMonoid.End A)
-      = (D.trace : AddMonoid.End A) * φ - φ * φ := by
-    rw [eq_sub_iff_add_eq, ← sub_eq_zero, ← h]; abel
-  rw [this]; abel
-
 end Discharge
 
 namespace AddMonoid.End
 
 variable {A : Type*} [AddCommGroup A]
-
-theorem exists_isDualPair_of_surjective_of_ker_le (φ : AddMonoid.End A)
-    (hsurj : Function.Surjective φ) (n : ℤ) (hker : ∀ a, φ a = 0 → n • a = 0) :
-    ∃ ψ : AddMonoid.End A, AddMonoidHom.IsDualPair (A := A) (B := A) φ ψ n :=
-  AddMonoidHom.exists_isDualPair_of_surjective_of_ker_le φ hsurj n hker
 
 noncomputable def dualEndDataOfSurjective (φ : AddMonoid.End A)
     (hsurj : Function.Surjective φ) (n : ℤ) (hker : ∀ a, φ a = 0 → n • a = 0)
@@ -160,32 +105,5 @@ noncomputable def dualEndDataOfSurjective (φ : AddMonoid.End A)
 end AddMonoid.End
 
 section SatGates
-
-theorem gate_dualOfSurjective_id :
-    AddMonoidHom.dualOfSurjective (AddMonoidHom.id ℤ) Function.surjective_id 1
-      (fun a ha => by rwa [one_zsmul]) = AddMonoidHom.id ℤ :=
-  ((AddMonoidHom.dualOfSurjective_unique (AddMonoidHom.id ℤ) Function.surjective_id 1
-    (fun a ha => by rwa [one_zsmul]) (fun a => (one_zsmul a).symm))).symm
-
-theorem gate_exists_of_factor_intCast :
-    ∃ χ : ℤ →+ ℤ, AddMonoidHom.IsDualPair
-      ((3 : AddMonoid.End ℤ).comp (2 : AddMonoid.End ℤ)) χ ((2 : ℤ)^2 * 3^2) :=
-  AddMonoidHom.exists_isDualPair_of_factor
-    ⟨_, AddMonoidHom.isDualPair_intCast (A := ℤ) 2⟩
-    ⟨_, AddMonoidHom.isDualPair_intCast (A := ℤ) 3⟩
-
-theorem gate_dualIsogenyExistence_of_charPoly_bot {A : Type*} [AddCommGroup A] :
-    DualIsogenyExistence (⊥ : Subring (AddMonoid.End A)) := by
-  apply dualIsogenyExistence_of_charPoly
-  intro φ hφ
-  obtain ⟨m, rfl⟩ := Subring.mem_bot.mp hφ
-  refine ⟨2 * m, m ^ 2, ?_, fun hbot => absurd (Subring.mem_bot.mpr ⟨m, rfl⟩) hbot⟩
-  rw [← Int.cast_mul, ← Int.cast_mul, ← Int.cast_sub]
-  exact congrArg Int.cast (by ring)
-
-theorem gate_charPoly_of_dualIsogenyExistence_bot {A : Type*} [AddCommGroup A] :
-    ∀ φ ∈ (⊥ : Subring (AddMonoid.End A)), ∃ t n : ℤ,
-      φ * φ = (t : AddMonoid.End A) * φ - (n : AddMonoid.End A) ∧ 0 ≤ n :=
-  charPoly_of_dualIsogenyExistence dualIsogenyExistence_bot
 
 end SatGates

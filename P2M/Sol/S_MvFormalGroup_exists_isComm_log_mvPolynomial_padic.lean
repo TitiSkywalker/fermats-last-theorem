@@ -238,12 +238,6 @@ theorem law_isComm (hf0 : ∀ i, (f i).constantCoeff = 0) (hψ0 : ∀ i, (ψ i).
   simp only [Sum.elim_inl, Sum.elim_inr]
   rw [add_comm]
 
-theorem law_toPowerSeries (hf0 : ∀ i, (f i).constantCoeff = 0)
-    (hψ0 : ∀ i, (ψ i).constantCoeff = 0)
-    (hf1 : ∀ i j, coeff (Finsupp.single j 1) (f i) = if i = j then 1 else 0)
-    (hfψ : ∀ i, subst f (ψ i) = X i) (hψf : ∀ i, subst ψ (f i) = X i) :
-    (law f ψ hf0 hψ0 hf1 hfψ hψf).toPowerSeries = lawSeries f ψ := rfl
-
 end
 
 end LogLaw

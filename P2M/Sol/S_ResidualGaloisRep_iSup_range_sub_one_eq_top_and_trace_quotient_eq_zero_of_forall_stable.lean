@@ -11,47 +11,9 @@ open Module
 variable {k V : Type} [Field k] [AddCommGroup V] [Module k V]
 variable {G : Type} [Group G]
 
-theorem iSup_range_le (ρ : G →* Module.End k V) (I : Subgroup G) (L : Submodule k V)
-    (hI : ∀ τ ∈ I, ∀ v : V, ρ τ v - v ∈ L) :
-    (⨆ τ ∈ I, LinearMap.range (ρ τ - 1)) ≤ L := by
-  refine iSup₂_le fun τ hτ => ?_
-  rintro _ ⟨v, rfl⟩
-  simpa using hI τ hτ v
-
 theorem range_le_iSup (ρ : G →* Module.End k V) (I : Subgroup G) {τ : G} (hτ : τ ∈ I) :
     LinearMap.range (ρ τ - 1) ≤ ⨆ τ ∈ I, LinearMap.range (ρ τ - 1) :=
   le_iSup₂_of_le (f := fun τ (_ : τ ∈ I) => LinearMap.range (ρ τ - 1)) τ hτ le_rfl
-
-theorem eq_of_le_of_ne_bot_of_finrank_eq_one [FiniteDimensional k V]
-    {W L : Submodule k V} (hWL : W ≤ L) (hW : W ≠ ⊥) (hL : finrank k L = 1) : W = L := by
-  refine Submodule.eq_of_le_of_finrank_le hWL ?_
-  rw [hL, Nat.one_le_iff_ne_zero, Ne, Submodule.finrank_eq_zero]
-  exact hW
-
-theorem iSup_range_eq_of_line [FiniteDimensional k V] (ρ : G →* Module.End k V) (I : Subgroup G)
-    (L : Submodule k V) (hL : finrank k L = 1)
-    (hI : ∀ τ ∈ I, ∀ v : V, ρ τ v - v ∈ L) (hram : ∃ τ ∈ I, ρ τ ≠ 1) :
-    (⨆ τ ∈ I, LinearMap.range (ρ τ - 1)) = L := by
-  refine eq_of_le_of_ne_bot_of_finrank_eq_one (iSup_range_le ρ I L hI) ?_ hL
-  obtain ⟨τ, hτ, hne⟩ := hram
-  intro hbot
-  apply hne
-  have hr : LinearMap.range (ρ τ - 1) = ⊥ :=
-    le_bot_iff.mp (hbot ▸ range_le_iSup ρ I hτ)
-  have h0 : ρ τ - 1 = 0 := LinearMap.range_eq_bot.mp hr
-  exact sub_eq_zero.mp h0
-
-theorem trace_eq_of_induced_of_sub_smul_mem [FiniteDimensional k V] (W : Submodule k V)
-    (φ : Module.End k V) (a : k) (hφ : ∀ v : V, φ v - a • v ∈ W)
-    (E : (V ⧸ W) →ₗ[k] (V ⧸ W))
-    (hE : ∀ v : V, E (Submodule.Quotient.mk v) = Submodule.Quotient.mk (φ v)) :
-    LinearMap.trace k (V ⧸ W) E = a * (finrank k (V ⧸ W) : k) := by
-  have hEa : E = a • LinearMap.id := by
-    refine Submodule.quot_hom_ext _ _ _ fun v => ?_
-    rw [hE, LinearMap.smul_apply, LinearMap.id_apply, ← Submodule.Quotient.mk_smul,
-      Submodule.Quotient.eq]
-    exact hφ v
-  rw [hEa, map_smul, LinearMap.trace_id, smul_eq_mul]
 
 theorem trace_eq_zero_of_eq_top (W : Submodule k V) (hW : W = ⊤)
     (E : (V ⧸ W) →ₗ[k] (V ⧸ W)) : LinearMap.trace k (V ⧸ W) E = 0 := by

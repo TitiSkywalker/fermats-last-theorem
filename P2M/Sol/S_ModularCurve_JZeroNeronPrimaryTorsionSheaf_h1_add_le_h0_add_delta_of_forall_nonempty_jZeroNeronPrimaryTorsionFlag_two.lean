@@ -231,16 +231,6 @@ variable (p : ℕ) [Fact p.Prime]
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
     (S : JZeroNeronPrimaryTorsionSheaf p 2 A hA) (m : ℕ)
 
-theorem htf' : ∀ s : ℤ, s ≠ 0 → ∀ y : S.core.H m, (s : S.core.H m) * y = 0 → y = 0 := by
-  have hflat : @Module.Flat ℤ (S.core.H m) _ _ (AddCommGroup.toIntModule (S.core.H m)) := by
-    convert S.core.instFlat_H m
-  intro s hs y hy
-  have hreg := @Module.Flat.isSMulRegular_of_nonZeroDivisors ℤ (S.core.H m) _ _
-    (AddCommGroup.toIntModule (S.core.H m)) s (mem_nonZeroDivisors_of_ne_zero hs) hflat
-  refine hreg ?_
-  change s • y = s • (0 : S.core.H m)
-  rw [zsmul_eq_mul, zsmul_eq_mul, mul_zero, hy]
-
 omit [Fact p.Prime] in
 theorem exists_prime_ne' : ∃ ℓ : ℕ, ℓ.Prime ∧ ℓ ≠ p := by
   by_cases h : p = 2

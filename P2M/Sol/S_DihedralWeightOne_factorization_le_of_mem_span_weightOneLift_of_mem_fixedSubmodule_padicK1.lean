@@ -391,18 +391,6 @@ theorem centralGL_apply_one_one (z : ℚ_[q]ˣ) :
   rw [Matrix.algebraMap_matrix_apply, if_pos rfl]
   rfl
 
-theorem isUnit_of_sub_mem {m : ℕ} (hm : 1 ≤ m) {x y : ℤ_[q]} (hx : IsUnit x)
-    (hxy : x - y ∈ Ideal.span {(q : ℤ_[q]) ^ m}) : IsUnit y := by
-  by_contra hy
-  have hmax : Ideal.span {(q : ℤ_[q]) ^ m} ≤ IsLocalRing.maximalIdeal ℤ_[q] := by
-    rw [Ideal.span_singleton_le_iff_mem, PadicInt.maximalIdeal_eq_span_p, Ideal.mem_span_singleton]
-    exact dvd_pow_self _ (by omega)
-  have hy' : y ∈ IsLocalRing.maximalIdeal ℤ_[q] := (IsLocalRing.mem_maximalIdeal _).mpr hy
-  have hx' : x ∈ IsLocalRing.maximalIdeal ℤ_[q] := by
-    have : x = (x - y) + y := by ring
-    rw [this]; exact add_mem (hmax hxy) hy'
-  exact (IsLocalRing.mem_maximalIdeal _).mp hx' hx
-
 theorem padicToFinAdelic_centralGL_mem_finiteLevelZero (L : ℕ) (u : ℤ_[q]ˣ) :
     padicToFinAdelic q (centralGL q (Units.map (algebraMap ℤ_[q] ℚ_[q]).toMonoidHom u))
       ∈ finiteLevelZero (𝓞 ℚ) ℚ (ratLevel L) := by

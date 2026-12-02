@@ -62,12 +62,6 @@ theorem evalAt_sub (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubrin
   rw [map_sub, v.algebraMap_evalAt hv (sub_mem hf hg), v.algebraMap_evalAt hv hf, v.algebraMap_evalAt hv hg, ← map_sub]
   rfl
 
-theorem evalAt_add (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [map_add, v.algebraMap_evalAt hv (add_mem hf hg), v.algebraMap_evalAt hv hf, v.algebraMap_evalAt hv hg, ← map_add]
-  rfl
-
 theorem ord_div {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) : v.ord (f / g) = v.ord f - v.ord g := by
   rw [div_eq_mul_inv, v.ord_mul hf (inv_ne_zero hg), v.ord_inv, sub_eq_add_neg]
 

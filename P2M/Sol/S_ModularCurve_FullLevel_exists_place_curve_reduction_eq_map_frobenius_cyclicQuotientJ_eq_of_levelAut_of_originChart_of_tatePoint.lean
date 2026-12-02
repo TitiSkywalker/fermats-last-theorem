@@ -96,10 +96,6 @@ def pointCongr {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂) : W₁.toAffin
     pointCongr h (0 : W₁.toAffine.Point) = 0 := by
   subst h; rfl
 
-theorem pointCongr_some {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂) {x y : F} (hxy : W₁.toAffine.Nonsingular x y) :
-    pointCongr h (Affine.Point.some x y hxy) = Affine.Point.some x y (h ▸ hxy) := by
-  subst h; rfl
-
 theorem pointCongr_some' {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂) {x y : F} (hxy : W₁.toAffine.Nonsingular x y)
     (hxy' : W₂.toAffine.Nonsingular x y) :
     pointCongr h (Affine.Point.some x y hxy) = Affine.Point.some x y hxy' := by
@@ -112,11 +108,6 @@ theorem pointCongr_some' {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂) {x y
 theorem pointCongr_nsmul {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂) (n : ℕ) (P : W₁.toAffine.Point) :
     pointCongr h (n • P) = n • pointCongr h P :=
   map_nsmul _ n P
-
-theorem mapPoint_pointCongr {k : Type v} [Field k] [DecidableEq k] (σ : F →+* k) {W₁ W₂ : WeierstrassCurve F}
-    (h : W₁ = W₂) (P : W₁.toAffine.Point) :
-    mapPoint σ (pointCongr h P) = pointCongr (congrArg (fun W : WeierstrassCurve F => W.map σ) h) (mapPoint σ P) := by
-  subst h; rfl
 
 end PointCongr
 

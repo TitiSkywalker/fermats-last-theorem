@@ -111,10 +111,6 @@ theorem coeffHom_bijective (hB : HB (A := A) B) (hdom : HD hB) (hK : HK L K) :
 def coeffEquiv (hB : HB (A := A) B) (hdom : HD hB) (hK : HK L K) : A ≃+* ↥(ModularCurve.NodeLocalized.coeffSubring B K) :=
   RingEquiv.ofBijective (coeffHom hB hK) (coeffHom_bijective hB hdom hK)
 
-theorem coe_coeffEquiv (hB : HB (A := A) B) (hdom : HD hB) (hK : HK L K) (a : A) :
-    ((coeffEquiv hB hdom hK a : ↥(ModularCurve.NodeLocalized.coeffSubring B K)) : AlgebraicClosure ℚ) =
-      algebraMap A (AlgebraicClosure ℚ) a := rfl
-
 theorem redRestrict_coeffEquiv_eq_zero_iff (hB : HB (A := A) B) (hdom : HD hB) (hK : HK L K) (a : A) :
     ModularCurve.NodeLocalized.redRestrict (IsLocalRing.residue ↥B) K (coeffEquiv hB hdom hK a) = 0 ↔
       a ∈ maximalIdeal A := by
@@ -150,18 +146,6 @@ section Residue
 variable {A : Type} [CommRing A] [IsLocalRing A] {Ω : Type} [Field Ω] [Algebra A Ω]
   {B : ValuationSubring Ω} (hB : ∀ a : A, algebraMap A Ω a ∈ B)
   (hdom : ∀ a : A, (⟨algebraMap A Ω a, hB a⟩ : ↥B) ∈ maximalIdeal ↥B ↔ a ∈ maximalIdeal A)
-
-include hdom in
-
-theorem charP_residueField (p : ℕ) [Fact p.Prime] (hAp : (p : A) ∈ maximalIdeal A) :
-    CharP (ResidueField ↥B) p := by
-  have h0 : IsLocalRing.residue ↥B ((p : ℕ) : ↥B) = 0 := by
-    rw [IsLocalRing.residue_eq_zero_iff]
-    have : ((p : ℕ) : ↥B) = ⟨algebraMap A Ω p, hB p⟩ := Subtype.ext (by simp)
-    rw [this]
-    exact (hdom _).mpr hAp
-  rw [map_natCast] at h0
-  exact (CharP.charP_iff_prime_eq_zero Fact.out).mpr h0
 
 end Residue
 

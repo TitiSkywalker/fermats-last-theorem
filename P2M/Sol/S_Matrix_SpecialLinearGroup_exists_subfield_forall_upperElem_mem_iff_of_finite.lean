@@ -254,9 +254,6 @@ def lowerSub : Subgroup G where
 
 variable {G}
 
-lemma mem_upperSub {g : G} : g ∈ upperSub G ↔ ∃ t : K, (g : SL(2, K)) = upperElem t := Iff.rfl
-lemma mem_lowerSub {g : G} : g ∈ lowerSub G ↔ ∃ t : K, (g : SL(2, K)) = lowerElem t := Iff.rfl
-
 omit [Fact p.Prime] in
 lemma upperElem_pow_char (t : K) : (upperElem t) ^ p = 1 := by
   rw [upperElem_pow, CharP.cast_eq_zero, zero_mul, upperElem_zero]

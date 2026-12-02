@@ -91,37 +91,6 @@ theorem isFractionRing_chartAlgFin : IsFractionRing (chartAlgFin N ℓ) FN := by
   · intro a b h
     exact ⟨1, by rw [Subtype.ext h]⟩
 
-theorem isFractionRing_chartAlgInf : IsFractionRing (chartAlgInf N ℓ) FN := by
-  refine (isLocalization_iff _ _).mpr ⟨?_, ?_, ?_⟩
-  · rintro ⟨y, hy⟩
-    exact isUnit_iff_ne_zero.mpr fun h => nonZeroDivisors.ne_zero hy (Subtype.ext h)
-  · intro x
-    obtain ⟨g, hg, hg0, hgx⟩ := exists_mul_mem_adjoin_jFull_jqN N ℓ x
-    have hgA : g ∈ chartAlgFin N ℓ := adjoin_le_chartAlg N ℓ _ hg
-    have hgxA : g * x ∈ chartAlgFin N ℓ := adjoin_jFull_jNFull_le_chartAlgFin N ℓ hgx
-
-    have hsub : ({jFull N} : Set FN) ⊆ insert (jFull N)⁻¹⁻¹ {(jFull N)⁻¹} := by
-      rw [inv_inv]; exact Set.singleton_subset_iff.mpr (Set.mem_insert _ _)
-    obtain ⟨m, hm⟩ := exists_pow_mul_mem_chartAlg (N := N) (ℓ := ℓ) (Set.mem_singleton _)
-      (inv_ne_zero (jFull_ne_zero N)) (chartAlg_mono N ℓ hsub hgA)
-    obtain ⟨n, hn⟩ := exists_pow_mul_mem_chartAlg (N := N) (ℓ := ℓ) (Set.mem_singleton _)
-      (inv_ne_zero (jFull_ne_zero N)) (chartAlg_mono N ℓ hsub hgxA)
-    have hjinv : (jFull N)⁻¹ ∈ chartAlgInf N ℓ := subset_chartAlg N ℓ _ rfl
-    have hs : (jFull N)⁻¹ ^ (m + n) * g ∈ chartAlgInf N ℓ := by
-      rw [_root_.pow_add, mul_comm ((jFull N)⁻¹ ^ m), mul_assoc]
-      exact Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hjinv n) hm
-    have ha : (jFull N)⁻¹ ^ (m + n) * (g * x) ∈ chartAlgInf N ℓ := by
-      rw [_root_.pow_add, mul_assoc]
-      exact Subalgebra.mul_mem _ (Subalgebra.pow_mem _ hjinv m) hn
-    have hs0 : (jFull N)⁻¹ ^ (m + n) * g ≠ 0 :=
-      mul_ne_zero (pow_ne_zero _ (inv_ne_zero (jFull_ne_zero N))) hg0
-    refine ⟨(⟨_, ha⟩, ⟨⟨_, hs⟩, mem_nonZeroDivisors_of_ne_zero fun h => hs0 ?_⟩), ?_⟩
-    · exact congrArg Subtype.val h
-    · show x * ((jFull N)⁻¹ ^ (m + n) * g) = (jFull N)⁻¹ ^ (m + n) * (g * x)
-      ring
-  · intro a b h
-    exact ⟨1, by rw [Subtype.ext h]⟩
-
 theorem isFractionRing_ratLocalizedAt_rat : IsFractionRing ℤℓ ℚ := by
   refine (isLocalization_iff _ _).mpr ⟨?_, ?_, ?_⟩
   · rintro ⟨y, hy⟩

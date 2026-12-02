@@ -60,12 +60,6 @@ theorem N_mul_T01 (c : A) : Dg (-1) 1 * T01 c = T01 (-c) * Dg (-1) 1 := by
   simp only [Units.val_mul, T01, Dg, coe_glOf]
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem N_mul_T10 (c : A) : Dg 1 (-1) * T10 c = T10 (-c) * Dg 1 (-1) := by
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  simp only [Units.val_mul, T10, Dg, coe_glOf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
 theorem W_mul_Dg (a b : Aˣ) : W * Dg a b = Dg b a * W := by
   apply Matrix.GeneralLinearGroup.ext
   intro i j

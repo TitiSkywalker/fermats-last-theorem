@@ -36,11 +36,6 @@ def homSub (U : V.Opens) : Submodule R (HomPi F G U) where
         smul_smul, smul_smul, mul_comm]
     · simp only [Pi.smul_apply, LinearMap.smul_apply, hφ.2 W W' h, map_smul]
 
-theorem mem_homSub_iff (U : V.Opens) (φ : HomPi F G U) :
-    φ ∈ homSub F G U ↔ (∀ (W : AffBelow U) (a : Γ(V, W.1.1)) (x : F.obj W.1.1), φ W (a • x) = a • φ W x) ∧
-      ∀ (W W' : AffBelow U) (h : W.1.1 ≤ W'.1.1) (x : F.obj W'.1.1), φ W (F.res h x) = G.res h (φ W' x) :=
-  Iff.rfl
-
 theorem smul_comm_sections (W : V.Opens) (c : R) (b : Γ(V, W)) (y : G.obj W) : c • (b • y) = b • (c • y) := by
   letI := Scheme.TwoAffineOpenCover.algebraOfHom π W
   rw [← algebraMap_smul (A := Γ(V, W)) c (b • y), ← algebraMap_smul (A := Γ(V, W)) c y, smul_smul, smul_smul,
@@ -59,9 +54,6 @@ def sectionsSMul (U : V.Opens) (a : Γ(V, U)) (φ : homSub F G U) : homSub F G U
         G.res h ((V.presheaf.map (homOfLE W'.2).op).hom a • φ.1 W' x)
       rw [φ.2.2 W W' h, G.res_smul, ← CommRingCat.comp_apply, ← V.presheaf.map_comp]
       rfl⟩
-
-theorem sectionsSMul_apply (U : V.Opens) (a : Γ(V, U)) (φ : homSub F G U) (W : AffBelow U) (x : F.obj W.1.1) :
-    (sectionsSMul F G U a φ).1 W x = (V.presheaf.map (homOfLE W.2).op).hom a • φ.1 W x := rfl
 
 instance smulSections (U : V.Opens) : SMul Γ(V, U) (homSub F G U) := ⟨sectionsSMul F G U⟩
 
@@ -118,11 +110,6 @@ def internalHom : OModulePresheaf π where
   res_refl U := rfl
   res_comp h h' := rfl
 
-theorem internalHom_obj (U : V.Opens) : (internalHom F G).obj U = homSub F G U := rfl
-
-theorem internalHom_res_apply {U U' : V.Opens} (h : U ≤ U') (φ : (internalHom F G).obj U') (W : AffBelow U) :
-    ((internalHom F G).res h φ).1 W = φ.1 ⟨W.1, W.2.trans h⟩ := rfl
-
 theorem internalHom_smul_apply (U : V.Opens) (a : Γ(V, U)) (φ : (internalHom F G).obj U) (W : AffBelow U)
     (x : F.obj W.1.1) : (a • φ).1 W x = (V.presheaf.map (homOfLE W.2).op).hom a • φ.1 W x := rfl
 
@@ -132,9 +119,6 @@ def eval {U : V.Opens} (W : V.affineOpens) (hW : W.1 ≤ U) : (internalHom F G).
   toFun φ := φ.1 ⟨W, hW⟩
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
-
-theorem eval_apply {U : V.Opens} (W : V.affineOpens) (hW : W.1 ≤ U) (φ : (internalHom F G).obj U) (x : F.obj W.1) :
-    eval F G W hW φ x = φ.1 ⟨W, hW⟩ x := rfl
 
 def toAffHom (φ : (internalHom F G).obj ⊤) : AffHom F G where
   app W := φ.1 ⟨W, le_top⟩
@@ -151,8 +135,6 @@ def ofAffHom (ψ : AffHom F G) : (internalHom F G).obj ⊤ :=
     (ofAffHom F G ψ).1 W x = ψ.app W.1 x := rfl
 
 theorem toAffHom_ofAffHom (ψ : AffHom F G) : toAffHom F G (ofAffHom F G ψ) = ψ := rfl
-
-theorem ofAffHom_toAffHom (φ : (internalHom F G).obj ⊤) : ofAffHom F G (toAffHom F G φ) = φ := rfl
 
 end internalHom
 

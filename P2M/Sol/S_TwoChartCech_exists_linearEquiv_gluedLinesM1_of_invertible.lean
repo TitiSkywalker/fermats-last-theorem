@@ -20,23 +20,6 @@ p2m_open "TwoChartCech"
 
 variable {k : Type u} [Field k] {s : ℕ}
 
-theorem T_eq_single (j : ℤ) : (T j : k[T;T⁻¹]) = AddMonoidAlgebra.single j 1 := rfl
-
-theorem support_mul_T (f : k[T;T⁻¹]) (j : ℤ) :
-    (f * T j).coeff.support = f.coeff.support.map (addRightEmbedding j) := by
-  rw [T_eq_single]
-  exact AddMonoidAlgebra.support_coeff_mul_single f (1 : k) (fun y => by simp) j
-
-theorem mul_T_mem_invPolyPart_iff (f : k[T;T⁻¹]) (j : ℤ) :
-    f * T j ∈ invPolyPart k ↔ ∀ n ∈ f.coeff.support, n + j ≤ 0 := by
-  rw [mem_invPolyPart_iff, support_mul_T]
-  constructor
-  · intro h n hn
-    exact h (n + j) (Finset.mem_map_of_mem _ hn)
-  · intro h n hn
-    obtain ⟨m, hm, rfl⟩ := Finset.mem_map.mp hn
-    exact h m hm
-
 theorem toLaurent_mem_polyPart (p : Polynomial k) : Polynomial.toLaurent p ∈ polyPart k := by
   intro n hn
   rw [LaurentPolynomial.support_coeff_toLaurent] at hn
@@ -77,50 +60,8 @@ theorem toLaurent_trunc_of_mem_polyPart {f : k[T;T⁻¹]} (hf : f ∈ polyPart k
     by_contra hne
     exact h (hf n (Finsupp.mem_support_iff.mpr hne))
 
-theorem toLaurent_mul_T_mem_invPolyPart_iff_degree_lt (p : Polynomial k) (d : ℕ) :
-    Polynomial.toLaurent p * T (-((d : ℤ) - 1)) ∈ invPolyPart k ↔ p.degree < d := by
-  rw [mul_T_mem_invPolyPart_iff, Polynomial.degree_lt_iff_coeff_zero]
-  constructor
-  · intro h m hm
-    by_contra hne
-    have hmem : (m : ℤ) ∈ (Polynomial.toLaurent p).coeff.support := by
-      rw [LaurentPolynomial.support_coeff_toLaurent]
-      exact Finset.mem_map.mpr ⟨m, Polynomial.mem_support_iff.mpr hne, rfl⟩
-    have hle := h _ hmem
-    omega
-  · intro h n hn
-    rw [LaurentPolynomial.support_coeff_toLaurent] at hn
-    obtain ⟨m, hm, rfl⟩ := Finset.mem_map.mp hn
-    have hlt : m < d := lt_of_not_ge fun hge => (Polynomial.mem_support_iff.mp hm) (h m hge)
-    change (m : ℤ) + -((d : ℤ) - 1) ≤ 0
-    omega
-
 theorem eval_toLaurent (u : kˣ) (p : Polynomial k) : levalUnit k u (Polynomial.toLaurent p) = p.eval (u : k) := by
   rw [levalUnit, LaurentPolynomial.eval₂_toLaurent, Polynomial.eval₂_id]
-
-theorem eval_C (u : kˣ) (c : k) : levalUnit k u (LaurentPolynomial.C c) = c := by
-  simp [LaurentPolynomial.eval₂_C]
-
-theorem C_mem_polyPart (c : k) : (LaurentPolynomial.C c : k[T;T⁻¹]) ∈ polyPart k := by
-  intro n hn
-  rw [← LaurentPolynomial.single_eq_C, AddMonoidAlgebra.coeff_single] at hn
-  rw [Finset.mem_singleton.mp (Finsupp.support_single_subset hn)]
-
-theorem C_mem_invPolyPart (c : k) : (LaurentPolynomial.C c : k[T;T⁻¹]) ∈ invPolyPart k := by
-  intro n hn
-  rw [← LaurentPolynomial.single_eq_C, AddMonoidAlgebra.coeff_single] at hn
-  rw [Finset.mem_singleton.mp (Finsupp.support_single_subset hn)]
-
-theorem eq_C_of_mem_polyPart_of_mem_invPolyPart {f : k[T;T⁻¹]} (h0 : f ∈ polyPart k) (h1 : f ∈ invPolyPart k) :
-    f = LaurentPolynomial.C (f.coeff 0) := by
-  apply LaurentPolynomial.ext
-  intro n
-  rcases eq_or_ne n 0 with rfl | hn
-  · rw [← LaurentPolynomial.single_eq_C, AddMonoidAlgebra.coeff_single, Finsupp.single_eq_same]
-  · rw [← LaurentPolynomial.single_eq_C, AddMonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg (Ne.symm hn)]
-    by_contra hne
-    have hmem : n ∈ f.coeff.support := Finsupp.mem_support_iff.mpr hne
-    exact hn (le_antisymm (h1 n hmem) (h0 n hmem))
 
 def ι₁ : Polynomial k →ₐ[k] k[T;T⁻¹] :=
   (LaurentPolynomial.invert (R := k)).toAlgHom.comp Polynomial.toLaurentAlg

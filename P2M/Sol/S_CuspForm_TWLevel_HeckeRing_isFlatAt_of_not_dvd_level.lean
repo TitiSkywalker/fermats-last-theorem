@@ -71,10 +71,6 @@ variable {A : Type} [CommRing A] [IsLocalRing A]
   smul_zero σ := map_zero _
   smul_add σ v w := map_add _ v w
 
-theorem levelDistribMulAction_smul (ρ : GaloisRepAdic A) (I : Ideal A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (v : ρ.V ⧸ (I • (⊤ : Submodule A ρ.V))) :
-    (letI := levelDistribMulAction ρ I; σ • v) = ρ.levelAction I σ v := rfl
-
 end LevelAction
 
 section SubAction
@@ -88,10 +84,6 @@ variable {G : Type} [Monoid G] {M : Type} [AddCommGroup M] [DistribMulAction G M
   mul_smul g h x := Subtype.ext (mul_smul g h (x : M))
   smul_zero g := Subtype.ext (smul_zero g)
   smul_add g x y := Subtype.ext (smul_add g (x : M) (y : M))
-
-theorem subgroupDistribMulAction_coe_smul (X : AddSubgroup M) (hX : ∀ g : G, ∀ x ∈ X, g • x ∈ X)
-    (g : G) (x : ↥X) :
-    (letI := subgroupDistribMulAction X hX; ((g • x : ↥X) : M)) = g • (x : M) := rfl
 
 end SubAction
 

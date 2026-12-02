@@ -165,31 +165,6 @@ theorem integrableOn_rpow_mul_kb (N σ : ℝ) : IntegrableOn (fun t : ℝ => t ^
           mul_le_mul h3 (mul_le_mul_of_nonneg_left h2 (Real.exp_pos _).le) (by positivity) (by positivity)
       _ = t ^ p' * Real.exp (-b * t ^ 2) := by ring_nf
 
-theorem mellinConvergent_kb (N : ℝ) (s : ℂ) : MellinConvergent (fun w : ℝ => (kb b N w : ℂ)) s := by
-  have hmeas : AEStronglyMeasurable (fun w : ℝ => (kb b N w : ℂ)) (volume.restrict (Ioi 0)) :=
-    (Complex.continuous_ofReal.continuousOn.comp (continuousOn_kb hb N) (mapsTo_univ _ _)).aestronglyMeasurable measurableSet_Ioi
-  rw [MellinConvergent, mellin_convergent_iff_norm (subset_refl _) measurableSet_Ioi hmeas]
-  refine (integrableOn_rpow_mul_kb hb N s.re).congr_fun (fun t ht => ?_) measurableSet_Ioi
-  rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (kb_pos hb N ht)]
-
-theorem mellin_kb_ofReal (N x : ℝ) :
-    mellin (fun w : ℝ => (kb b N w : ℂ)) (x : ℂ) = ((∫ t in Ioi (0 : ℝ), t ^ (x - 1) * kb b N t : ℝ) : ℂ) := by
-  rw [mellin]
-  refine (setIntegral_congr_fun measurableSet_Ioi fun t (ht : 0 < t) => ?_).trans integral_ofReal
-  show (t : ℂ) ^ ((x : ℂ) - 1) • ((kb b N t : ℝ) : ℂ) = ((t ^ (x - 1) * kb b N t : ℝ) : ℂ)
-  rw [smul_eq_mul, Complex.ofReal_mul, Complex.ofReal_cpow ht.le]
-  push_cast
-  rfl
-
-theorem mellin_kb_re_pos (N x : ℝ) : 0 < ∫ t in Ioi (0 : ℝ), t ^ (x - 1) * kb b N t := by
-  rw [setIntegral_pos_iff_support_of_nonneg_ae ?_ (integrableOn_rpow_mul_kb hb N x)]
-  · have : Function.support (fun t : ℝ => t ^ (x - 1) * kb b N t) ∩ Ioi 0 = Ioi 0 := by
-      refine inter_eq_right.2 fun t ht => ?_
-      exact (mul_pos (Real.rpow_pos_of_pos ht _) (kb_pos hb N ht)).ne'
-    rw [this, Real.volume_Ioi]; simp
-  · exact (ae_restrict_iff' measurableSet_Ioi).2 (ae_of_all _ fun t ht =>
-      (mul_pos (Real.rpow_pos_of_pos ht _) (kb_pos hb N ht)).le)
-
 end KB
 
 theorem continuousOn_torus {P : RealArchParam} (D : ArchDatumR P) :

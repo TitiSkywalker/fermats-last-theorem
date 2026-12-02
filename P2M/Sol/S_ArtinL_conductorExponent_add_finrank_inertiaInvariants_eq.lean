@@ -229,14 +229,6 @@ theorem finiteDimensional_splittingField (hρ : GaloisFactorsThroughFiniteLevel 
   exact Module.Finite.of_injective (IntermediateField.inclusion hle).toLinearMap
     (IntermediateField.inclusion hle).injective
 
-theorem finite_range (hρ : GaloisFactorsThroughFiniteLevel ρ) : Finite ρ.range := by
-  obtain ⟨L, hL, hker⟩ := hρ
-  haveI := hL
-
-  have hopen : IsOpen (ρ.ker : Set Γℚ) := isOpen_ker ρ ⟨L, hL, hker⟩
-  have : Finite (Γℚ ⧸ ρ.ker) := Subgroup.quotient_finite_of_isOpen _ hopen
-  exact Finite.of_equiv _ (QuotientGroup.quotientKerEquivRange ρ).toEquiv
-
 end Level
 
 section DVR

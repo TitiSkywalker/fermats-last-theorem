@@ -29,18 +29,8 @@ variable (p : ℕ) [Fact p.Prime] (ζ : AlgebraicClosure ℚ) (hζ : IsPrimitive
 
 include hζ in
 
-lemma pow_val_add (a b : ZMod p) : ζ ^ (a + b).val = ζ ^ a.val * ζ ^ b.val := by
-  rw [← pow_add, ZMod.val_add]
-  conv_rhs => rw [← Nat.div_add_mod (a.val + b.val) p, pow_add, pow_mul, hζ.pow_eq_one, one_pow, one_mul]
-
-include hζ in
-
 lemma eq_of_pow_val_eq {a b : ZMod p} (h : ζ ^ a.val = ζ ^ b.val) : a = b :=
   ZMod.val_injective p (hζ.pow_inj (ZMod.val_lt a) (ZMod.val_lt b) h)
-
-include hζ in
-lemma eq_zero_of_pow_val_eq_one {a : ZMod p} (h : ζ ^ a.val = 1) : a = 0 :=
-  eq_of_pow_val_eq p ζ hζ (by rw [h, ZMod.val_zero, pow_zero])
 
 variable (F : IntermediateField ℚ (AlgebraicClosure ℚ))
 
@@ -53,16 +43,6 @@ include hζ in
 lemma mem_of_pow_eq_one (hζF : ζ ∈ F) {ε : AlgebraicClosure ℚ} (hε : ε ^ p = 1) : ε ∈ F := by
   obtain ⟨i, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hε
   exact pow_mem hζF i
-
-lemma kummerChar_eq_zero_of_apply_eq (x : (↥F)ˣ) (σ : ↥F.fixingSubgroup)
-    (h : (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (kummerRoot p F x) = kummerRoot p F x) :
-    kummerChar p ζ hζ F x σ = 0 := by
-  apply eq_zero_of_pow_val_eq_one p ζ hζ
-  have h2 := kummerChar_spec p ζ hζ F x σ
-  rw [h] at h2
-
-  have h3 := mul_left_eq_self₀.mp h2.symm
-  exact h3.resolve_right (kummerRoot_ne_zero p F x)
 
 end CycBaseKummer
 

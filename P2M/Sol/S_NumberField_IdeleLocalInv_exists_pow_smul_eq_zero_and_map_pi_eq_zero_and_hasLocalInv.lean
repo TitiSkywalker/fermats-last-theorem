@@ -400,11 +400,6 @@ def resRepHomOfMulEquivariant {P Q : Type} [Group P] [Group Q] {M N : Type} [Com
     change Additive.ofMul (f (c q • Additive.toMul x)) = Additive.ofMul (q • f (Additive.toMul x))
     rw [hf]⟩
 
-theorem resRepHomOfMulEquivariant_hom_apply {P Q : Type} [Group P] [Group Q] {M N : Type} [CommGroup M] [CommGroup N]
-    [MulDistribMulAction P M] [MulDistribMulAction Q N]
-    (c : Q →* P) (f : M →* N) (hf : ∀ (q : Q) (m : M), f (c q • m) = q • f m) (x : Additive M) :
-    (resRepHomOfMulEquivariant c f hf).hom x = Additive.ofMul (f (Additive.toMul x)) := rfl
-
 noncomputable def Ttransport (σ : K ≃ₐ[E] K) {w w₁ : HeightOneSpectrum (𝓞 K)} (hσ : σ • w = w₁) :
     Rep.res (conjD σ hσ) (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E K w) (w.adicCompletion K)ˣ) ⟶
       Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E K w₁) (w₁.adicCompletion K)ˣ :=

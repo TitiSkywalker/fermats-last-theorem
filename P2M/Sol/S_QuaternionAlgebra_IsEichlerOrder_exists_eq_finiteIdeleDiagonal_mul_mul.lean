@@ -72,19 +72,6 @@ variable {a b : ℚ}
 
 local notation "𝔸ℍ" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 
-theorem isMaximal_span_natCast_of_prime {p : ℕ} (hp : p.Prime) :
-    (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsMaximal := by
-  have e : 𝓞 ℚ ≃+* ℤ := Rat.ringOfIntegersEquiv
-  have hpZ : _root_.Prime (p : ℤ) := Nat.prime_iff_prime_int.mp hp
-  have hpO : _root_.Prime (p : 𝓞 ℚ) := by
-    have : (p : 𝓞 ℚ) = e.symm (p : ℤ) := by rw [map_natCast]
-    rw [this]
-    exact (MulEquiv.prime_iff (e.symm : ℤ ≃* 𝓞 ℚ)).mpr hpZ
-  have hprime : (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsPrime := (Ideal.span_singleton_prime hpO.ne_zero).mpr hpO
-  refine hprime.isMaximal ?_
-  rw [Ne, Ideal.span_singleton_eq_bot]
-  exact_mod_cast hp.ne_zero
-
 theorem natCast_not_mem_of_ne {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q) {v : HeightOneSpectrum (𝓞 ℚ)}
     (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) : (q : 𝓞 ℚ) ∉ v.asIdeal := by
   intro hqv

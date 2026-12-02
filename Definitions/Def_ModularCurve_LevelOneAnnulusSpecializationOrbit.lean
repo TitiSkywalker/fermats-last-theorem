@@ -66,10 +66,6 @@ def endSlopeFst (a : TwistVector (k := k) W) (w : Place k (modularFunctionFieldC
 def endSlopeSnd (a : TwistVector (k := k) W) (w : Place k (modularFunctionFieldC k 1)) : ℤ :=
   dat.chainVal a w (dat.width w - 1) - dat.chainVal a w (dat.width w)
 
-def IsNodeAnnulusPlace (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : Prop :=
-  P.reduceFst V ∈ W ∧ ¬ P.IsStrictFst V ∧ ¬ P.IsStrictSnd V ∧
-    0 < dat.depthQ V ∧ dat.depthQ V < dat.width (P.reduceFst V)
-
 open Classical in
 
 def circleDeg (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
@@ -98,20 +94,6 @@ def IsTwistOf (a : TwistVector (k := k) W) (D : Divisor (AlgebraicClosure ℚ) �
     Divisor.degree (P.sndDiv D) = -∑ w ∈ W, dat.endOrderSnd a D w ∧
     ∀ w ∈ W, ∀ d : ℕ, 1 ≤ d → d + 1 ≤ dat.width w →
       dat.circleDeg D w d = -((dat.chainVal a w (d - 1) - 2 * dat.chainVal a w d + dat.chainVal a w (d + 1) : ℤ) : ℚ)
-
-open Classical in
-
-def angCoord (w : Place k (modularFunctionFieldC k 1)) (hw : w ∈ W)
-    (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : k :=
-  if h : (dat.depthQ V).den = 1 ∧
-      V.evalAt ((dat.coord w hw).y : ↥(modularFunctionFieldBar (1 * q))) *
-        ((q : AlgebraicClosure ℚ) ^ (dat.depthQ V).num)⁻¹ ∈ A
-  then red ⟨_, h.2⟩ else 0
-
-open Classical in
-def angUnit (w : Place k (modularFunctionFieldC k 1)) (hw : w ∈ W)
-    (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : kˣ :=
-  if h : dat.angCoord w hw V ≠ 0 then Units.mk0 _ h else 1
 
 open Classical in
 

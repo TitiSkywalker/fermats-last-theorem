@@ -42,12 +42,6 @@ theorem natCast_mul_mem_integral (m : ℕ) {b : 𝔸f} (hb : b ∈ integralFinit
   rw [natCast_eq]
   exact algebraMap_mul_mem_integral F _ hb
 
-theorem algebraMap_mem_integral (r : 𝓞 F) : algebraMap (𝓞 F) 𝔸f r ∈ integralFiniteAdeles (𝓞 F) F := by
-  have := algebraMap_mul_mem_integral F r (b := 1) (by
-    rw [mem_integral_iff]; intro v
-    exact (show (1 : 𝔸f) v = 1 from rfl) ▸ one_mem _)
-  rwa [mul_one] at this
-
 theorem exists_nat_mul_mem (y : 𝔸f) :
     ∃ n : ℕ, 0 < n ∧ ((n : ℕ) : 𝔸f) * y ∈ integralFiniteAdeles (𝓞 F) F := by
   obtain ⟨s, hs0, hsy⟩ := exists_mul_mem_integralFiniteAdeles (𝓞 F) F y
@@ -100,9 +94,6 @@ theorem finFactor_of_not_mem {n : ℕ} {x : Fin 2 → AdeleRing (𝓞 F) F}
   exact Set.indicator_of_notMem
     (show x ∉ {x : Fin 2 → AdeleRing (𝓞 F) F | ∀ i, ((n : ℕ) : 𝔸f) * (x i).2 ∈ integralFiniteAdeles (𝓞 F) F}
       from h) _
-
-theorem finFactor_nonneg (n : ℕ) (x : Fin 2 → AdeleRing (𝓞 F) F) : 0 ≤ finFactor F n x := by
-  unfold finFactor; exact Set.indicator_nonneg (fun _ _ => zero_le_one) _
 
 theorem finFactor_le_one (n : ℕ) (x : Fin 2 → AdeleRing (𝓞 F) F) : finFactor F n x ≤ 1 := by
   unfold finFactor; exact Set.indicator_le_self' (fun _ _ => zero_le_one) _

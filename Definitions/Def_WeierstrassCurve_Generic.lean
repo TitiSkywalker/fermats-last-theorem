@@ -59,13 +59,6 @@ def classify (W : WeierstrassCurve A) : MvPolynomial (Fin 5) K →ₐ[K] A :=
   rcases W with ⟨a₁, a₂, a₃, a₄, a₆⟩
   simp [poly, WeierstrassCurve.map, coeffs]
 
-theorem eq_classify_of_poly_map_eq (W : WeierstrassCurve A) (f : MvPolynomial (Fin 5) K →ₐ[K] A)
-    (hf : (poly K).map (f : MvPolynomial (Fin 5) K →+* A) = W) : f = classify K W := by
-  refine MvPolynomial.algHom_ext fun i => ?_
-  rw [classify_X]
-  subst hf
-  fin_cases i <;> rfl
-
 variable (K) in
 
 theorem Δ_poly_ne_zero [Nontrivial K] : (poly K).Δ ≠ 0 := by

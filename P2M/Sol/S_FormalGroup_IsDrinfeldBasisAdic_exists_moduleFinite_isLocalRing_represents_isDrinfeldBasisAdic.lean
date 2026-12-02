@@ -94,9 +94,6 @@ section Eval
 
 variable (I : Ideal T)
 
-theorem eval_eq_adicEval (F : FormalGroup T) (u v : T) :
-    (letI : WithIdeal T := ⟨I⟩; F.eval u v) = MvFormalGroup.adicEval I ![u, v] F.toPowerSeries := rfl
-
 theorem mem_radical_of_mem {x : Fin 2 → T} (hx : ∀ s, x s ∈ I) : ∀ s, x s ∈ I.radical :=
   fun s => Ideal.le_radical (hx s)
 

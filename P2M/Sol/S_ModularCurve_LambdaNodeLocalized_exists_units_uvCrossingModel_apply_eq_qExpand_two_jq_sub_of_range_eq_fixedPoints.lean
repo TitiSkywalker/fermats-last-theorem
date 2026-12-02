@@ -131,10 +131,6 @@ theorem maximalIdeal_mvPowerSeries_fin_two {W : Type u} [CommRing W] [IsLocalRin
 
 variable {W : Type u} [CommRing W]
 
-theorem const_pow (π : W) (w : W) (n : ℕ) : const π (w ^ n) = const π w ^ n := by
-  show mk π (MvPowerSeries.C (w ^ n)) = mk π (MvPowerSeries.C w) ^ n
-  rw [map_pow, map_pow]
-
 theorem maximalIdeal_eq_span [IsLocalRing W] {ϖ : W} (hW : maximalIdeal W = Ideal.span {ϖ})
     (π : W) [IsLocalRing (UVCrossingModel W π)] :
     maximalIdeal (UVCrossingModel W π) = Ideal.span {U π, V π, const π ϖ} := by
@@ -143,14 +139,6 @@ theorem maximalIdeal_eq_span [IsLocalRing W] {ϖ : W} (hW : maximalIdeal W = Ide
   congr 1
   rw [Set.image_insert_eq, Set.image_insert_eq, Set.image_singleton]
   rfl
-
-theorem U_mem_maximalIdeal [IsLocalRing W] (π : W) [IsLocalRing (UVCrossingModel W π)] :
-    U π ∈ maximalIdeal (UVCrossingModel W π) := by
-  rw [← map_maximalIdeal_of_surjective (mk π) (mk_surjective π)]
-  refine Ideal.mem_map_of_mem _ ?_
-  rw [mem_maximalIdeal, mem_nonunits_iff, MvPowerSeries.isUnit_iff_constantCoeff,
-    MvPowerSeries.constantCoeff_X]
-  exact not_isUnit_zero
 
 end PortB3
 
@@ -640,11 +628,6 @@ noncomputable def lconst {q : ℕ} [Fact q.Prime] {A : ValuationSubring (Algebra
       (lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))
       (lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q))).comp
     MvPolynomial.C
-
-theorem lconst_apply {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {k : Type*} [Field k]
-    (red : A →+* k) (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (l : k) (o : ↥(coeffSubring A K)) :
-    lconst red K l o = ⟨lambdaEval q (coeffSubring A K) (MvPolynomial.C o),
-      lambdaEval_mem_lambdaLocalizedAtPoint q (coeffSubring A K) (redRestrict red K) l (l ^ q) _⟩ := rfl
 
 theorem isUnit_six {q : ℕ} [Fact q.Prime] (hq : 5 ≤ q) {A : ValuationSubring (AlgebraicClosure ℚ)}
     {k : Type*} [Field k] [CharP k q] (red : A →+* k)

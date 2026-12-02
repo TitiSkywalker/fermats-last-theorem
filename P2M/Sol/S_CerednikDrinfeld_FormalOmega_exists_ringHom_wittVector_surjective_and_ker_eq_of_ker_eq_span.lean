@@ -41,38 +41,6 @@ theorem surjective_of_comp_eq_of_ker_le {W B K : Type*} [CommRing W] [CommRing B
   refine ⟨w, hker ?_⟩
   rw [RingHom.mem_ker, map_sub, ← RingHom.comp_apply, hcomp, hw, sub_self]
 
-theorem surjective_quotient_pow_of_comp_eq {𝒪 Onr : Type*} [CommRing 𝒪] [CommRing Onr] [Algebra 𝒪 Onr]
-    (r : ℕ) (π : 𝒪) (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π}) (N : ℕ)
-    {W K : Type*} [CommRing W] [CommRing K]
-    (f : W →+* Onr ⧸ (Ideal.span {algebraMap 𝒪 Onr π}) ^ (N + 1))
-    (ρ : Onr ⧸ (Ideal.span {algebraMap 𝒪 Onr π}) ^ (N + 1) →+* K)
-    (hρ : ∀ y : Onr, ρ (Ideal.Quotient.mk _ y) = 0 → y ∈ Ideal.span {algebraMap 𝒪 Onr π})
-    (c : W →+* K) (hc : Function.Surjective c) (hcomp : ρ.comp f = c) :
-    Function.Surjective f := by
-
-  have hπr : algebraMap 𝒪 Onr π ∈ Ideal.span {((r : ℕ) : Onr)} := by
-    have : π ∈ Ideal.span {((r : ℕ) : 𝒪)} := by rw [hunr]; exact Ideal.mem_span_singleton_self π
-    obtain ⟨s, hs⟩ := Ideal.mem_span_singleton'.1 this
-    refine Ideal.mem_span_singleton'.2 ⟨algebraMap 𝒪 Onr s, ?_⟩
-    rw [← hs, map_mul, map_natCast]
-  have hrπ : ((r : ℕ) : Onr) ∈ Ideal.span {algebraMap 𝒪 Onr π} := by
-    have : ((r : ℕ) : 𝒪) ∈ Ideal.span {π} := by rw [← hunr]; exact Ideal.mem_span_singleton_self _
-    obtain ⟨s, hs⟩ := Ideal.mem_span_singleton'.1 this
-    refine Ideal.mem_span_singleton'.2 ⟨algebraMap 𝒪 Onr s, ?_⟩
-    rw [← map_mul, hs, map_natCast]
-  refine surjective_of_comp_eq_of_ker_le f ρ c hc hcomp ((r : ℕ) : Onr ⧸ (Ideal.span {algebraMap 𝒪 Onr π}) ^ (N + 1)) ?_ ⟨(r : W), map_natCast f r⟩ (N + 1) ?_
-  ·
-    intro x hx
-    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective x
-    have hy : y ∈ Ideal.span {algebraMap 𝒪 Onr π} := hρ y hx
-    obtain ⟨s, hs⟩ := Ideal.mem_span_singleton'.1 hy
-    obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.1 hπr
-    refine Ideal.mem_span_singleton'.2 ⟨Ideal.Quotient.mk _ (s * t), ?_⟩
-    rw [← map_natCast (Ideal.Quotient.mk ((Ideal.span {algebraMap 𝒪 Onr π}) ^ (N + 1))) r, ← map_mul, mul_assoc, ht, hs]
-  ·
-    rw [← map_natCast (Ideal.Quotient.mk ((Ideal.span {algebraMap 𝒪 Onr π}) ^ (N + 1))) r, ← map_pow, Ideal.Quotient.eq_zero_iff_mem]
-    exact Ideal.pow_mem_pow hrπ (N + 1)
-
 end P8W2
 
 namespace OnrWitt
@@ -91,9 +59,6 @@ theorem I_le (N : ℕ) : I π Onr (N + 1) ≤ I π Onr N := by
   refine Ideal.span_le.2 ?_
   rintro _ rfl
   exact Ideal.mem_span_singleton'.2 ⟨algebraMap 𝒪 Onr π, by ring⟩
-
-theorem I_le_one : I π Onr 1 ≤ Ideal.span {algebraMap 𝒪 Onr π} := by
-  rw [I, pow_one]
 
 section residue
 

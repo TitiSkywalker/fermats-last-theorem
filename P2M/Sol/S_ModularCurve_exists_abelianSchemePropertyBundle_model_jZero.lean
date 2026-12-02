@@ -60,14 +60,6 @@ namespace GRAroadGlue
 
 variable {R : Type} [CommRing R] {J : Scheme.{0}} {f : J ⟶ Spec (CommRingCat.of R)}
 
-theorem mul_val_congr (L : RelativeGroupLaw R f) {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) (x₁ y₁ : SchemeHomOver t₁ f) (x₂ y₂ : SchemeHomOver t₂ f)
-    (hx : x₁.1 = x₂.1) (hy : y₁.1 = y₂.1) : (L.mul t₁ x₁ y₁).1 = (L.mul t₂ x₂ y₂).1 := by
-  subst h
-  have hx' : x₁ = x₂ := Subtype.ext hx
-  have hy' : y₁ = y₂ := Subtype.ext hy
-  subst hx'; subst hy'; rfl
-
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
 

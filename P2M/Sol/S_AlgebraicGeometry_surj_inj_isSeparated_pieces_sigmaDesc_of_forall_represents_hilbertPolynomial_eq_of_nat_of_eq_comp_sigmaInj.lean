@@ -53,21 +53,6 @@ theorem HP_iff (ι : Z ⟶ pullback f s) (P : Polynomial ℚ) :
     HP f 𝓛X ι P ↔ ∀ (k : Type) [Field k] [IsAlgClosed k] (sk : S' →+* k), ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d →
       ((hval f 𝓛X ι k sk d : ℕ) : ℚ) = P.eval (d : ℚ) := Iff.rfl
 
-theorem poly_eq_of_eventually {P Q : Polynomial ℚ} {h : ℕ → ℕ}
-    (hP : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ((h d : ℕ) : ℚ) = P.eval (d : ℚ))
-    (hQ : ∃ d₀ : ℕ, ∀ d : ℕ, d₀ ≤ d → ((h d : ℕ) : ℚ) = Q.eval (d : ℚ)) : P = Q := by
-  obtain ⟨a, ha⟩ := hP
-  obtain ⟨b, hb⟩ := hQ
-  apply Polynomial.eq_of_infinite_eval_eq
-  have hsub : Set.range (fun n : ℕ => ((max a b + n : ℕ) : ℚ)) ⊆ {x | Polynomial.eval x P = Polynomial.eval x Q} := by
-    rintro _ ⟨n, rfl⟩
-    simp only [Set.mem_setOf_eq]
-    rw [← ha _ (by omega), ← hb _ (by omega)]
-  refine Set.Infinite.mono hsub (Set.infinite_range_of_injective ?_)
-  intro m n hmn
-  have := (Nat.cast_injective (R := ℚ)) hmn
-  omega
-
 end Pow
 
 section BC
@@ -132,14 +117,6 @@ theorem hval_eq_of_isPullback
   AlgebraicGeometry.Scheme.Modules.geomFibreH0Finrank_eq_of_isPullback ψ (ι ≫ pullback.snd f s)
     (ι'' ≫ pullback.snd f s'') e hpb (Lpow f 𝓛X ι d) (Lpow f 𝓛X ι'' d) (powIsoOfComm f 𝓛X ψ s s'' hs ι ι'' e hcomm d) k sk
 
-theorem HP_of_isPullback
-    (hpb : IsPullback e (ι'' ≫ pullback.snd f s'') (ι ≫ pullback.snd f s) (Spec.map (CommRingCat.ofHom ψ)))
-    (hcomm : ι'' ≫ jmap f ψ s s'' hs = e ≫ ι) {P : Polynomial ℚ} (h : HP f 𝓛X ι P) : HP f 𝓛X ι'' P := by
-  rw [HP_iff] at h ⊢
-  intro k _ _ sk
-  obtain ⟨d₀, hd⟩ := h k (sk.comp ψ)
-  exact ⟨d₀, fun d hdd => by rw [hval_eq_of_isPullback f 𝓛X ψ s s'' hs ι ι'' e hpb hcomm]; exact hd d hdd⟩
-
 abbrev bcObj : Scheme.{0} := pullback ι (jmap f ψ s s'' hs)
 
 abbrev bcι : bcObj f ψ s s'' hs ι ⟶ pullback f s'' := pullback.snd ι (jmap f ψ s s'' hs)
@@ -162,9 +139,6 @@ theorem bc_flat [Flat (ι ≫ pullback.snd f s)] : Flat (bcι f ψ s s'' hs ι �
 theorem bc_lfp [LocallyOfFinitePresentation (ι ≫ pullback.snd f s)] :
     LocallyOfFinitePresentation (bcι f ψ s s'' hs ι ≫ pullback.snd f s'') :=
   MorphismProperty.of_isPullback (isPullback_bc f ψ s s'' hs ι) inferInstance
-
-theorem bc_HP {P : Polynomial ℚ} (h : HP f 𝓛X ι P) : HP f 𝓛X (bcι f ψ s s'' hs ι) P :=
-  HP_of_isPullback f 𝓛X ψ s s'' hs ι _ _ (isPullback_bc f ψ s s'' hs ι) (bc_comm f ψ s s'' hs ι) h
 
 scoped instance bcE_isOpenImmersion [IsOpenImmersion (Spec.map (CommRingCat.ofHom ψ))] :
     IsOpenImmersion (bcE f ψ s s'' hs ι) :=
@@ -414,8 +388,6 @@ section Partition
 variable {S' : Type} [CommRing S'] (u : Spec (CommRingCat.of S') ⟶ ∐ F.C)
 
 abbrev T (P : Polynomial ℚ) : (Spec (CommRingCat.of S')).Opens := u ⁻¹ᵁ (Sigma.ι F.C P).opensRange
-
-theorem T_def (P : Polynomial ℚ) : F.T u P = u ⁻¹ᵁ (Sigma.ι F.C P).opensRange := rfl
 
 theorem isClosed_T (P : Polynomial ℚ) : IsClosed (F.T u P : Set ↥(Spec (CommRingCat.of S'))) :=
   (AlgebraicGeometry.Scheme.isClopen_preimage_sigmaInj_and_existsUnique_lift_of_hom_sigma F.C u).1 P

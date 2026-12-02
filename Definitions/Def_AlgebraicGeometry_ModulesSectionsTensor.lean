@@ -75,28 +75,6 @@ lemma tensorSections_smul_right (g : Γ(X, U)) (s : Γ(L, U)) (t : Γ(M, U)) :
   rw [tensorSections_def]
   erw [TensorProduct.tmul_zero, map_zero]
 
-lemma tensorSections_neg_left (s : Γ(L, U)) (t : Γ(M, U)) :
-    tensorSections (-s) t = -tensorSections s t := by
-  rw [eq_neg_iff_add_eq_zero, ← tensorSections_add_left, neg_add_cancel, tensorSections_zero_left]
-
-lemma tensorSections_neg_right (s : Γ(L, U)) (t : Γ(M, U)) :
-    tensorSections s (-t) = -tensorSections s t := by
-  rw [eq_neg_iff_add_eq_zero, ← tensorSections_add_right, neg_add_cancel, tensorSections_zero_right]
-
-lemma tensorSections_sum_left {ι : Type*} (S : Finset ι) (s : ι → Γ(L, U)) (t : Γ(M, U)) :
-    tensorSections (∑ i ∈ S, s i) t = ∑ i ∈ S, tensorSections (s i) t := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp
-  | insert i S hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, tensorSections_add_left, ih]
-
-lemma tensorSections_sum_right {ι : Type*} (S : Finset ι) (s : Γ(L, U)) (t : ι → Γ(M, U)) :
-    tensorSections s (∑ i ∈ S, t i) = ∑ i ∈ S, tensorSections s (t i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp
-  | insert i S hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, tensorSections_add_right, ih]
-
 variable (L M U) in
 
 def tensorSectionsBilin : Γ(L, U) →ₗ[Γ(X, U)] Γ(M, U) →ₗ[Γ(X, U)] Γ(L ⊗ M, U) :=
@@ -153,9 +131,6 @@ def tensorPowSection (s : Γ(L, U)) : (n : ℕ) → Γ(L.tensorPow n, U)
 lemma tensorPowSection_succ (s : Γ(L, U)) (n : ℕ) :
     tensorPowSection s (n + 1) = tensorSections (L := L.tensorPow n) (M := L) (tensorPowSection s n) s := rfl
 
-lemma tensorPowSection_one (s : Γ(L, U)) :
-    tensorPowSection s 1 = tensorSections (L := 𝟙_ X.Modules) (M := L) (unitSection U) s := rfl
-
 lemma map_tensorPowSection {V : X.Opens} (i : V ⟶ U) (s : Γ(L, U)) (n : ℕ) :
     (L.tensorPow n).presheaf.map i.op (tensorPowSection s n) =
       tensorPowSection (L.presheaf.map i.op s) n := by
@@ -188,9 +163,6 @@ lemma mono (h : IsFrameOn s V) {V' : X.Opens} (hV' : V' ≤ V) : IsFrameOn s V' 
 
 lemma of_inf (h : IsFrameOn s (V ⊓ U)) : IsFrameOn s V :=
   fun _ hWU hWV => h hWU (le_inf hWV hWU)
-
-lemma inf_iff : IsFrameOn s (V ⊓ U) ↔ IsFrameOn s V :=
-  ⟨of_inf, fun h => h.mono inf_le_left⟩
 
 lemma map (h : IsFrameOn s V) {U' : X.Opens} (i : U' ⟶ U) :
     IsFrameOn (M.presheaf.map i.op s) V := by

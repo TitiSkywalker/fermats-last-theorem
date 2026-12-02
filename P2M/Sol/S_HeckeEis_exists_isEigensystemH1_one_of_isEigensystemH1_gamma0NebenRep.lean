@@ -140,7 +140,6 @@ theorem dP_ne_zero (γ : Gamma0 M) : dP p M γ ≠ 0 := fun h => by
   rw [h, mul_zero] at this
   exact zero_ne_one this
 
-theorem aP_one : aP p M 1 = 1 := by simp [aP]
 theorem bP_one : bP p M 1 = 0 := by simp [bP]
 theorem dP_one : dP p M 1 = 1 := by simp [dP]
 
@@ -525,9 +524,6 @@ theorem basisW_mem_Wk {k : ℕ} {i : Fin p} (hi : i.val ≤ k) : basisW p κ i �
 theorem mono_mem_Wk {k m : ℕ} (hm : m ≤ k) (hmp : m < p) : mono p κ m ∈ Wk p κ k := by
   rw [← basisW_apply p κ ⟨m, hmp⟩]
   exact basisW_mem_Wk p κ hm
-
-theorem Wk_mono {k k' : ℕ} (h : k ≤ k') : Wk p κ k ≤ Wk p κ k' :=
-  Submodule.span_mono (Set.image_mono fun _ hi => le_trans hi h)
 
 theorem Wk_eq_top {k : ℕ} (hk : p - 1 ≤ k) : Wk p κ k = ⊤ := by
   rw [Wk, show {i : Fin p | i.val ≤ k} = Set.univ from

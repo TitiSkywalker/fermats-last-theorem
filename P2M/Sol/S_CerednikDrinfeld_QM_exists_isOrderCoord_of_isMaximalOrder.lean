@@ -36,39 +36,10 @@ section Algebra
 
 variable {K : Type*} [Field K] {A B : K}
 
-theorem nrd_mul' (x y : ℍ[K, A, B]) : nrd (x * y) = nrd x * nrd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk]
-  ring
-
-theorem nrd_add' (x y : ℍ[K, A, B]) : nrd (x + y) = nrd x + nrd y + trd (x * star y) := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_add_mk, QuaternionAlgebra.star_mk, QuaternionAlgebra.mk_mul_mk, nrd_mk, trd_mk]
-  ring
-
 theorem trd_add' (x y : ℍ[K, A, B]) : trd (x + y) = trd x + trd y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   obtain ⟨y₀, y₁, y₂, y₃⟩ := y
   simp only [QuaternionAlgebra.mk_add_mk, trd_mk]
-  ring
-
-theorem trd_mul_comm' (x y : ℍ[K, A, B]) : trd (x * y) = trd (y * x) := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, trd_mk]
-  ring
-
-theorem trd_sub' (x y : ℍ[K, A, B]) : trd (x - y) = trd x - trd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_sub_mk, trd_mk]
-  ring
-
-theorem trd_neg' (x : ℍ[K, A, B]) : trd (-x) = -trd x := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp only [QuaternionAlgebra.neg_mk, trd_mk]
   ring
 
 theorem coe_eq_mk (c : K) : ((c : K) : ℍ[K, A, B]) = ⟨c, 0, 0, 0⟩ := rfl
@@ -76,19 +47,10 @@ theorem coe_eq_mk (c : K) : ((c : K) : ℍ[K, A, B]) = ⟨c, 0, 0, 0⟩ := rfl
 theorem trd_coe' (c : K) : trd ((c : K) : ℍ[K, A, B]) = 2 * c := by
   rw [coe_eq_mk, trd_mk]
 
-theorem nrd_coe' (c : K) : nrd ((c : K) : ℍ[K, A, B]) = c ^ 2 := by
-  rw [coe_eq_mk, nrd_mk]; ring
-
 theorem trd_coe_mul' (c : K) (x : ℍ[K, A, B]) : trd ((c : ℍ[K, A, B]) * x) = c * trd x := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x
   rw [coe_eq_mk, QuaternionAlgebra.mk_mul_mk, trd_mk, trd_mk]
   ring
-
-theorem nrd_coe_mul' (c : K) (x : ℍ[K, A, B]) : nrd ((c : ℍ[K, A, B]) * x) = c ^ 2 * nrd x := by
-  rw [nrd_mul', nrd_coe']
-
-theorem star_coe' (c : K) : star ((c : K) : ℍ[K, A, B]) = c := by
-  rw [coe_eq_mk, QuaternionAlgebra.star_mk]; ext <;> simp
 
 theorem sq_eq_trd_mul_sub_nrd (x : ℍ[K, A, B]) :
     x * x = ((trd x : K) : ℍ[K, A, B]) * x - ((nrd x : K) : ℍ[K, A, B]) := by
@@ -110,23 +72,6 @@ section Division
 
 variable (hD : ∀ x : ℍ[K, A, B], x ≠ 0 → IsUnit x)
 include hD
-
-theorem nrd_ne_zero_of_ne_zero {x : ℍ[K, A, B]} (hx : x ≠ 0) : nrd x ≠ 0 := by
-  intro h0
-  have h2 : x * star x = 0 := by rw [mul_star_eq_coe_nrd, h0]; rfl
-  have hs : star x = 0 := (hD x hx).mul_right_eq_zero.1 h2
-  apply hx
-  have := congrArg star hs
-  rwa [star_star, star_zero] at this
-
-theorem eq_zero_of_nrd_eq_zero {x : ℍ[K, A, B]} (h : nrd x = 0) : x = 0 := by
-  by_contra hx
-  exact nrd_ne_zero_of_ne_zero hD hx h
-
-theorem eq_zero_or_eq_zero_of_mul_eq_zero {x y : ℍ[K, A, B]} (h : x * y = 0) : x = 0 ∨ y = 0 := by
-  by_cases hx : x = 0
-  · exact Or.inl hx
-  · exact Or.inr ((hD x hx).mul_right_eq_zero.1 h)
 
 theorem trd_eq_and_nrd_eq_of_sq_eq {x : ℍ[K, A, B]} (hx : ∀ c : K, x ≠ (c : ℍ[K, A, B]))
     {s r : K} (h : x * x = ((s : K) : ℍ[K, A, B]) * x - ((r : K) : ℍ[K, A, B])) :
@@ -155,12 +100,6 @@ theorem trd_eq_and_nrd_eq_of_sq_eq {x : ℍ[K, A, B]} (hx : ∀ c : K, x ≠ (c 
     calc x = (((trd x - s)⁻¹ : K) : ℍ[K, A, B]) * ((((trd x - s : K)) : ℍ[K, A, B]) * x) := h1
       _ = (((trd x - s)⁻¹ : K) : ℍ[K, A, B]) * (((nrd x - r : K)) : ℍ[K, A, B]) := by rw [key]
       _ = ((((trd x - s)⁻¹ * (nrd x - r) : K)) : ℍ[K, A, B]) := by rw [QuaternionAlgebra.coe_mul]
-
-theorem trd_eq_zero_of_sq_eq_coe {x : ℍ[K, A, B]} (hx : ∀ c : K, x ≠ (c : ℍ[K, A, B]))
-    {d : K} (h : x * x = ((d : K) : ℍ[K, A, B])) : trd x = 0 ∧ nrd x = -d := by
-  have := trd_eq_and_nrd_eq_of_sq_eq hD hx (s := 0) (r := -d)
-    (by rw [h, QuaternionAlgebra.coe_zero, zero_mul, QuaternionAlgebra.coe_neg, zero_sub, neg_neg])
-  exact this
 
 end Division
 
@@ -203,13 +142,6 @@ theorem ell_add (c d c' d' : K) : ell θ c d + ell θ c' d' = ell θ (c + c') (d
 
 theorem coe_mul_ell (s c d : K) : ((s : K) : ℍ[K, A, B]) * ell θ c d = ell θ (s * c) (s * d) := by
   simp only [ell, QuaternionAlgebra.coe_mul, mul_add, mul_assoc]
-
-theorem ell_mul_coe (s c d : K) : ell θ c d * ((s : K) : ℍ[K, A, B]) = ell θ (s * c) (s * d) := by
-  rw [← QuaternionAlgebra.coe_commutes, coe_mul_ell]
-
-theorem ell_mul_theta' (c d : K) : ell θ c d * θ = θ * ell θ c d := by
-  obtain ⟨θ₀, θ₁, θ₂, θ₃⟩ := θ
-  ext <;> simp [ell, coe_eq_mk] <;> ring
 
 theorem ell_mul_ell' (hsq : θ * θ = ((t : K) : ℍ[K, A, B]) * θ - ((n : K) : ℍ[K, A, B])) (c₀ c₁ c₂ c₃ : K) :
     ell θ c₀ c₁ * ell θ c₂ c₃ = ell θ (c₀ * c₂ - n * c₁ * c₃) (c₀ * c₃ + c₁ * c₂ + t * c₁ * c₃) := by

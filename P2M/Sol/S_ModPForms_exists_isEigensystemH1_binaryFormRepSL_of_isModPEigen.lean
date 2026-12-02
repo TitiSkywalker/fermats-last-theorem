@@ -74,20 +74,6 @@ theorem heckeH1_mk (ha : IsCompat N ℓ ρ a) (z : ↥(coeffCocycles ρ)) :
 theorem isCoeffHeckeOnH1_heckeH1 (ha : IsCompat N ℓ ρ a) : IsCoeffHeckeOnH1 N ℓ ρ a (heckeH1 ha) :=
   fun z => ⟨heckeZ1 ha z, rfl, rfl⟩
 
-theorem unique_of_isCoeffHeckeOnH1 {T T' : coeffH1 ρ →ₗ[K] coeffH1 ρ} (hT : IsCoeffHeckeOnH1 N ℓ ρ a T)
-    (hT' : IsCoeffHeckeOnH1 N ℓ ρ a T') : T = T' := by
-  refine LinearMap.ext fun x => ?_
-  obtain ⟨z, rfl⟩ := coeffH1Mk_surjective ρ x
-  obtain ⟨w, hw, hTw⟩ := hT z
-  obtain ⟨w', hw', hTw'⟩ := hT' z
-  rw [hTw, hTw']
-  congr 1
-  exact Subtype.ext (hw.trans hw'.symm)
-
-theorem eq_heckeH1_of_isCoeffHeckeOnH1 (ha : IsCompat N ℓ ρ a) {T : coeffH1 ρ →ₗ[K] coeffH1 ρ}
-    (hT : IsCoeffHeckeOnH1 N ℓ ρ a T) : T = heckeH1 ha :=
-  unique_of_isCoeffHeckeOnH1 hT (isCoeffHeckeOnH1_heckeH1 ha)
-
 theorem coeffH1Mk_eq_iff (z w : ↥(coeffCocycles ρ)) :
     coeffH1Mk ρ z = coeffH1Mk ρ w ↔ (z : Gamma0 N → V) - w ∈ coeffCoboundaries ρ :=
   (Submodule.Quotient.eq _).trans Submodule.mem_comap
@@ -147,13 +133,6 @@ noncomputable def TH (ℓ : ℕ) [NeZero ℓ] : H1 R N n →ₗ[R] H1 R N n :=
 theorem isCoeffHeckeOnH1_TH (ℓ : ℕ) [NeZero ℓ] :
     IsCoeffHeckeOnH1 N ℓ (ρSym R N n) (binaryFormAlphaAdj R n ℓ) (TH R N n ℓ) :=
   isCoeffHeckeOnH1_heckeH1 _
-
-theorem TH_mk (ℓ : ℕ) [NeZero ℓ] (z : ↥(coeffCocycles (ρSym R N n))) :
-    TH R N n ℓ (coeffH1Mk _ z) = coeffH1Mk _ (heckeZ1 (isCompat_sym R N n ℓ) z) := rfl
-
-theorem eq_TH {ℓ : ℕ} [NeZero ℓ] {T : H1 R N n →ₗ[R] H1 R N n}
-    (hT : IsCoeffHeckeOnH1 N ℓ (ρSym R N n) (binaryFormAlphaAdj R n ℓ) T) : T = TH R N n ℓ :=
-  eq_heckeH1_of_isCoeffHeckeOnH1 _ hT
 
 theorem TH_comm {ℓ ℓ' : ℕ} [NeZero ℓ] [NeZero ℓ'] (hℓ : ℓ.Prime) (hℓ' : ℓ'.Prime)
     (hℓN : ¬ ℓ ∣ N) (hℓ'N : ¬ ℓ' ∣ N) : Commute (TH R N n ℓ) (TH R N n ℓ') := by
@@ -270,17 +249,6 @@ end Words
 
 section Coeff
 
-theorem map_binarySubst {R R' : Type*} [CommRing R] [CommRing R'] (φ : R →+* R')
-    (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial (Fin 2) R) :
-    MvPolynomial.map φ (binarySubst R M P) = binarySubst R' M (MvPolynomial.map φ P) := by
-  have h : (MvPolynomial.map φ).comp (binarySubst R M : MvPolynomial (Fin 2) R →+* MvPolynomial (Fin 2) R) =
-      (binarySubst R' M : MvPolynomial (Fin 2) R' →+* MvPolynomial (Fin 2) R').comp (MvPolynomial.map φ) := by
-    refine MvPolynomial.ringHom_ext (fun r => ?_) (fun j => ?_)
-    · simp only [RingHom.comp_apply, RingHom.coe_coe, binarySubst_C, MvPolynomial.map_C]
-    · simp only [RingHom.comp_apply, RingHom.coe_coe, binarySubst_X, MvPolynomial.map_X, map_sum,
-        map_mul, map_intCast]
-  exact congrFun (congrArg DFunLike.coe h) P
-
 variable (N n : ℕ)
 
 structure IsCoeffMap {R R' : Type} [CommRing R] [CommRing R'] (φ : R →+* R')
@@ -376,9 +344,6 @@ noncomputable def intFormsAdd : AddSubgroup (MF N k) where
 
 noncomputable def intForms : Submodule ℤ (MF N k) := (intFormsAdd N k).toIntSubmodule
 
-theorem mem_intForms (f : MF N k) : f ∈ intForms N k ↔ ∀ m : ℕ, ∃ z : ℤ, qCoeff f m = (z : ℂ) :=
-  Iff.rfl
-
 variable {N k}
 
 noncomputable def zc (f : ↥(intForms N k)) (m : ℕ) : ℤ := (f.2 m).choose
@@ -400,16 +365,6 @@ noncomputable def zcHom : ↥(intForms N k) →+ (ℕ → ℤ) where
   map_add' f g := funext fun m => zc_add f g m
 
 theorem zcHom_apply (f : ↥(intForms N k)) (m : ℕ) : zcHom N k f m = zc f m := rfl
-
-theorem zcHom_injective : Function.Injective (zcHom N k) := by
-  intro f g h
-  apply Subtype.ext
-  rw [← sub_eq_zero]
-  refine eq_zero_of_forall_qCoeff N k _ fun m => ?_
-  have hm := congrFun h m
-  rw [zcHom_apply, zcHom_apply] at hm
-  change qCoeff (⇑((f : MF N k) - (g : MF N k))) m = 0
-  rw [← qCoeffLin_apply, map_sub, qCoeffLin_apply, qCoeffLin_apply, ← zc_spec, ← zc_spec, hm, sub_self]
 
 theorem zc_zsmul (d : ℤ) (f : ↥(intForms N k)) (m : ℕ) : zc (d • f) m = d * zc f m := by
   have h := congrFun (map_zsmul (zcHom N k) d f) m
@@ -494,13 +449,6 @@ theorem zc_TL (hk : 1 ≤ k) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ 
   apply Int.cast_injective (α := ℂ)
   rw [zc_spec, coe_TL, qCoeff_heckeTLin hk hℓ hℓN f m]
 
-theorem TL_comm (hk : 1 ≤ k) {ℓ ℓ' : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) (hℓ' : ℓ'.Prime)
-    (hℓ'N : ¬ ℓ' ∣ N) : Commute (TL N k hk hℓ hℓN) (TL N k hk hℓ' hℓ'N) := by
-  refine LinearMap.ext fun f => Subtype.ext ?_
-  change ModularForm.heckeTLin k hℓ hℓN (ModularForm.heckeTLin k hℓ' hℓ'N (f : MF N k)) =
-    ModularForm.heckeTLin k hℓ' hℓ'N (ModularForm.heckeTLin k hℓ hℓN (f : MF N k))
-  exact congrFun (congrArg DFunLike.coe (ModularForm.heckeTLin_comm k hℓ hℓN hℓ' hℓ'N).eq) (f : MF N k)
-
 variable (F : Type) [Field F]
 
 noncomputable def redL : ↥(intForms N k) →ₗ[ℤ] PowerSeries F :=
@@ -523,15 +471,6 @@ noncomputable def red : F ⊗[ℤ] ↥(intForms N k) →ₗ[F] PowerSeries F :=
 
 @[scoped simp] theorem red_tmul (c : F) (f : ↥(intForms N k)) : red N k F (c ⊗ₜ f) = c • redL N k F f :=
   LinearMap.liftBaseChange_tmul F _ c f
-
-theorem red_mem_modPMod (y : F ⊗[ℤ] ↥(intForms N k)) : red N k F y ∈ ModPForms.modPMod N k F := by
-  induction y using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact Submodule.zero_mem _
-  | tmul c f =>
-    rw [red_tmul]
-    refine Submodule.smul_mem _ c (Submodule.subset_span ⟨(f : MF N k), zc f, fun m => (zc_spec f m).symm, ?_⟩)
-    rfl
-  | add x y hx hy => rw [map_add]; exact Submodule.add_mem _ hx hy
 
 theorem heckePS_add (ℓ : ℕ) (φ ψ : PowerSeries F) :
     ModPForms.heckePS k ℓ (φ + ψ) = ModPForms.heckePS k ℓ φ + ModPForms.heckePS k ℓ ψ := by
@@ -879,9 +818,6 @@ theorem exists_eigenclass_of_baseChange {p : ℕ} [Fact p.Prime] {F : Type} [Fie
   rw [← hhecke, hy i, map_smul]
 
 variable (N S₀ n)
-
-theorem moduleFinite_H1_int [NeZero N] : Module.Finite ℤ (H1 ℤ N n) :=
-  moduleFinite_coeffH1 N (ρSym ℤ N n)
 
 end Main
 

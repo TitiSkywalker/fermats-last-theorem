@@ -206,58 +206,6 @@ theorem placeWidth_le_three {k : Type*} [Field k] [DecidableEq k] (N : ℕ) [NeZ
   refine le_trans (Nat.div_le_self _ _) ?_
   rcases jWidth_eq_one_or (v.evalAt (jGeomGen k N)) with h | h | h <;> omega
 
-theorem ord_pos_of_placeWidth_eq_two {k : Type*} [Field k] [DecidableEq k] (N : ℕ) [NeZero N]
-    (v : Place k (modularFunctionFieldC k N)) (h : placeWidth N v = 2) :
-    0 < v.ord (jGeomGen k N - algebraMap k (modularFunctionFieldC k N) 1728) := by
-  unfold placeWidth at h
-  have hW : jWidth (v.evalAt (jGeomGen k N)) ≤ 3 := by
-    rcases jWidth_eq_one_or (v.evalAt (jGeomGen k N)) with h' | h' | h' <;> omega
-  have hrpos : 0 < placeRamificationJ N v := by
-    refine Nat.pos_of_ne_zero fun h0 => ?_
-    rw [h0, Nat.div_zero] at h
-    omega
-  have hr1 : placeRamificationJ N v = 1 := by
-    by_contra hne
-    have hlt : jWidth (v.evalAt (jGeomGen k N)) / placeRamificationJ N v < 2 :=
-      (Nat.div_lt_iff_lt_mul hrpos).mpr (by omega)
-    omega
-  rw [hr1, Nat.div_one] at h
-  have hev : v.evalAt (jGeomGen k N) = 1728 := by
-    unfold jWidth at h
-    split_ifs at h with h0 h1 <;> first | assumption | omega
-  have hr1' := hr1
-  unfold placeRamificationJ at hr1'
-  rw [hev] at hr1'
-  have hpos : 0 < (v.ord (jGeomGen k N - algebraMap k (modularFunctionFieldC k N) 1728)).toNat := by
-    rw [hr1']; exact one_pos
-  exact Int.lt_toNat.mp hpos
-
-theorem ord_pos_of_placeWidth_eq_three {k : Type*} [Field k] [DecidableEq k] (N : ℕ) [NeZero N]
-    (v : Place k (modularFunctionFieldC k N)) (h : placeWidth N v = 3) :
-    0 < v.ord (jGeomGen k N - algebraMap k (modularFunctionFieldC k N) 0) := by
-  unfold placeWidth at h
-  have hW : jWidth (v.evalAt (jGeomGen k N)) ≤ 3 := by
-    rcases jWidth_eq_one_or (v.evalAt (jGeomGen k N)) with h' | h' | h' <;> omega
-  have hrpos : 0 < placeRamificationJ N v := by
-    refine Nat.pos_of_ne_zero fun h0 => ?_
-    rw [h0, Nat.div_zero] at h
-    omega
-  have hr1 : placeRamificationJ N v = 1 := by
-    by_contra hne
-    have hlt : jWidth (v.evalAt (jGeomGen k N)) / placeRamificationJ N v < 2 :=
-      (Nat.div_lt_iff_lt_mul hrpos).mpr (by omega)
-    omega
-  rw [hr1, Nat.div_one] at h
-  have hev : v.evalAt (jGeomGen k N) = 0 := by
-    unfold jWidth at h
-    split_ifs at h with h0 h1 <;> first | assumption | omega
-  have hr1' := hr1
-  unfold placeRamificationJ at hr1'
-  rw [hev] at hr1'
-  have hpos : 0 < (v.ord (jGeomGen k N - algebraMap k (modularFunctionFieldC k N) 0)).toNat := by
-    rw [hr1']; exact one_pos
-  exact Int.lt_toNat.mp hpos
-
 theorem one_le_placeWidth_of_mem_ssPlaces {q : ℕ} [Fact q.Prime] {N : ℕ} [NeZero N]
     {k : Type*} [Field k] [CharP k q] [IsAlgClosed k] [DecidableEq k]
     (hq5 : 5 ≤ q) (hqN : ¬ q ∣ N)

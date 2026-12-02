@@ -61,40 +61,6 @@ theorem laurentBaseChange_eq_adjoin_gens :
     laurentBaseChange L (modularFunctionFieldFull N) = adjoin L (gens L N) :=
   le_antisymm (laurentBaseChange_le_adjoin_gens L N) (adjoin_gens_le L N)
 
-theorem exists_fg_coeff_mem {x : LaurentSeries L} (hx : x ∈ Algebra.adjoin L (gens L N)) :
-    ∃ M : Submodule ℤ L, M.FG ∧ ∀ n, x.coeff n ∈ M := by
-  induction hx using Algebra.adjoin_induction with
-  | mem x hx =>
-      obtain ⟨_, ⟨d, hd, hdN, rfl⟩, rfl⟩ := hx
-      refine ⟨Submodule.span ℤ {(1 : L)}, Submodule.fg_span (Set.finite_singleton _), fun n => ?_⟩
-      obtain ⟨m, hm⟩ : ∃ m : ℤ, (coeffEmb L (qExpand ℚ d jq)).coeff n = (m : L) := by
-        rw [coeffEmb_coeff]
-        by_cases hdn : (d : ℤ) ∣ n
-        · obtain ⟨n', rfl⟩ := hdn
-          refine ⟨(jqModC ℤ).coeff n', ?_⟩
-          rw [qExpand_coeff_mul, ← jqModC_rat, coeff_jqModC_eq_intCast, map_intCast]
-        · exact ⟨0, by rw [qExpand_coeff_of_not_dvd _ _ hdn, map_zero, Int.cast_zero]⟩
-      rw [hm, ← zsmul_one]
-      exact Submodule.smul_mem _ _ (Submodule.subset_span rfl)
-  | algebraMap a =>
-      refine ⟨Submodule.span ℤ {a}, Submodule.fg_span (Set.finite_singleton _), fun n => ?_⟩
-      rw [algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single]
-      split_ifs
-      · exact Submodule.subset_span rfl
-      · exact Submodule.zero_mem _
-  | add x y _ _ hx hy =>
-      obtain ⟨M₁, hM₁, h₁⟩ := hx
-      obtain ⟨M₂, hM₂, h₂⟩ := hy
-      refine ⟨M₁ ⊔ M₂, hM₁.sup hM₂, fun n => ?_⟩
-      rw [HahnSeries.coeff_add]
-      exact Submodule.add_mem _ (Submodule.mem_sup_left (h₁ n)) (Submodule.mem_sup_right (h₂ n))
-  | mul x y _ _ hx hy =>
-      obtain ⟨M₁, hM₁, h₁⟩ := hx
-      obtain ⟨M₂, hM₂, h₂⟩ := hy
-      refine ⟨M₁ * M₂, hM₁.mul hM₂, fun n => ?_⟩
-      rw [HahnSeries.coeff_mul]
-      exact Submodule.sum_mem _ fun ij _ => Submodule.mul_mem_mul (h₁ _) (h₂ _)
-
 theorem coeffEmb_qExpand_jq (d : ℕ) [NeZero d] :
     coeffEmb L (qExpand ℚ d jq) = qExpand L d (jqModC L) := by
   rw [coeffEmb, ← jqModC_rat, coeffMap_qExpand, coeffMap_jqModC]

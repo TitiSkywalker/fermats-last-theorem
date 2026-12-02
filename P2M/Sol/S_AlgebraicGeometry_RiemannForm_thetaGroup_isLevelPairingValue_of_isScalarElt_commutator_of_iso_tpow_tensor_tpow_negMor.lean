@@ -74,11 +74,6 @@ theorem pairHom_fst {G : Type} [Group G] (M₁ M₂ : A.Modules) (π : G →* Mu
     (hα : ∀ g, thetaGroup.pt f L hc M₁ (α g) = π g) (hβ : ∀ g, thetaGroup.pt f L hc M₂ (β g) = π g) (g : G) :
     (pairHom f L hc M₁ M₂ π α β hα hβ g).1.1 = α g := rfl
 
-theorem pairHom_snd {G : Type} [Group G] (M₁ M₂ : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
-    (α : G →* thetaGroup f L hc M₁) (β : G →* thetaGroup f L hc M₂)
-    (hα : ∀ g, thetaGroup.pt f L hc M₁ (α g) = π g) (hβ : ∀ g, thetaGroup.pt f L hc M₂ (β g) = π g) (g : G) :
-    (pairHom f L hc M₁ M₂ π α β hα hβ g).1.2 = β g := rfl
-
 theorem tensor_of {G : Type} [Group G] (M₁ M₂ : A.Modules) (π : G →* Multiplicative (L.AlgPoints hc k))
     {C : Type} (S : G → C → Prop) (φ₁ φ₂ : C → k)
     (h₁ : Over f L hc M₁ π S φ₁) (h₂ : Over f L hc M₂ π S φ₂) :
@@ -117,15 +112,6 @@ theorem tpow_succ_of {G : Type} [Group G] (M : A.Modules) (π : G →* Multiplic
       have h' := tensor_of f L hc (Scheme.Modules.tpow M (n + 1)) M π S (fun c => φ c ^ (n + 1)) φ
         (tpow_succ_of M π S φ h n) h
       exact over_congr f L hc _ π S (fun c => (pow_succ (φ c) (n + 1)).symm) h'
-
-theorem tpow_hom (M : A.Modules) (n : ℕ) (hn : 1 ≤ n) :
-    ∃ ρ : thetaGroup f L hc M →* thetaGroup f L hc (Scheme.Modules.tpow M n),
-      (∀ g, thetaGroup.pt f L hc (Scheme.Modules.tpow M n) (ρ g) = thetaGroup.pt f L hc M g) ∧
-      (∀ g c, thetaGroup.IsScalarElt f L hc M g c →
-        thetaGroup.IsScalarElt f L hc (Scheme.Modules.tpow M n) (ρ g) (c ^ n)) := by
-  obtain ⟨m, rfl⟩ : ∃ m, n = m + 1 := ⟨n - 1, by omega⟩
-  exact tpow_succ_of f L hc M (thetaGroup.pt f L hc M) (fun g c => thetaGroup.IsScalarElt f L hc M g c) (fun c => c)
-    ⟨MonoidHom.id _, fun _ => rfl, fun _ _ hg => hg⟩ m
 
 theorem tpow_tensor_hom (𝓜 𝓝 : A.Modules) (a b : ℕ) (hab : 1 ≤ a + b) :
     ∃ ρ : H f L hc 𝓜 𝓝 →* thetaGroup f L hc (Scheme.Modules.tpow 𝓜 a ⊗ Scheme.Modules.tpow 𝓝 b),

@@ -151,12 +151,6 @@ def strictZeroEquiv (he : 0 < e) :
   AlgEquiv.ofAlgHom (strictZeroHom t e he) (strictZeroInv t e)
     (strictZeroHom_comp_strictZeroInv t e he) (strictZeroInv_comp_strictZeroHom t e he)
 
-theorem exists_algEquiv_comp_mk_eq_mk_comp_resolutionChart_zero (he : 0 < e) :
-    ∃ E : (CrossingQuotient W (t ^ e) ⧸ strictVIdeal t e) ≃ₐ[W] (CrossingQuotient W t ⧸ Ideal.span {V t}),
-      E.toAlgHom.comp (Ideal.Quotient.mkₐ W _) =
-        (Ideal.Quotient.mkₐ W (Ideal.span {V t})).comp (resolutionChart t e ⟨0, he⟩) :=
-  ⟨strictZeroEquiv t e he, Ideal.Quotient.algHom_ext _ rfl⟩
-
 theorem mk_comp_resolutionChart_zero_surjective (he : 0 < e) :
     Function.Surjective ((Ideal.Quotient.mkₐ W (Ideal.span {V t})).comp (resolutionChart t e ⟨0, he⟩)) := by
   intro z
@@ -270,12 +264,6 @@ def strictLastEquiv (he : 0 < e) :
   AlgEquiv.ofAlgHom (strictLastHom t e he) (strictLastInv t e)
     (strictLastHom_comp_strictLastInv t e he) (strictLastInv_comp_strictLastHom t e he)
 
-theorem exists_algEquiv_comp_mk_eq_mk_comp_resolutionChart_last (he : 0 < e) :
-    ∃ E : (CrossingQuotient W (t ^ e) ⧸ strictUIdeal t e) ≃ₐ[W] (CrossingQuotient W t ⧸ Ideal.span {U t}),
-      E.toAlgHom.comp (Ideal.Quotient.mkₐ W _) =
-        (Ideal.Quotient.mkₐ W (Ideal.span {U t})).comp (resolutionChart t e (lastIdx e he)) :=
-  ⟨strictLastEquiv t e he, Ideal.Quotient.algHom_ext _ rfl⟩
-
 theorem mk_comp_resolutionChart_last_surjective (he : 0 < e) :
     Function.Surjective ((Ideal.Quotient.mkₐ W (Ideal.span {U t})).comp (resolutionChart t e (lastIdx e he))) := by
   intro z
@@ -283,17 +271,6 @@ theorem mk_comp_resolutionChart_last_surjective (he : 0 < e) :
   refine ⟨a, ?_⟩
   change (strictLastEquiv t e he) (Ideal.Quotient.mk _ a) = z
   rw [ha, AlgEquiv.apply_symm_apply]
-
-theorem ker_mk_comp_resolutionChart_last (he : 0 < e) :
-    RingHom.ker ((Ideal.Quotient.mkₐ W (Ideal.span {U t})).comp (resolutionChart t e (lastIdx e he))).toRingHom =
-      strictUIdeal t e := by
-  apply le_antisymm _ (strictUIdeal_le_ker t e he)
-  intro a ha
-  rw [RingHom.mem_ker] at ha
-  rw [← Ideal.Quotient.eq_zero_iff_mem]
-  apply (strictLastEquiv t e he).injective
-  rw [map_zero]
-  exact ha
 
 end chartLast
 
@@ -363,20 +340,9 @@ theorem range_strictVι_toCrossing (he : 0 < e) :
   rw [strictVι_toCrossing, ← ker_mk_comp_resolutionChart_zero t e he, Spec.map_base]
   exact _root_.range_comap_of_surjective _ _ (mk_comp_resolutionChart_zero_surjective t e he)
 
-theorem range_strictUι_toCrossing (he : 0 < e) :
-    Set.range (strictUι t e he ≫ toCrossing t e).base = PrimeSpectrum.zeroLocus (strictUIdeal t e : Set (CrossingQuotient W (t ^ e))) := by
-  rw [strictUι_toCrossing, ← ker_mk_comp_resolutionChart_last t e he, Spec.map_base]
-  exact _root_.range_comap_of_surjective _ _ (mk_comp_resolutionChart_last_surjective t e he)
-
 theorem mem_zeroLocus_strictVIdeal_iff (P : PrimeSpectrum (CrossingQuotient W (t ^ e))) :
     P ∈ PrimeSpectrum.zeroLocus (strictVIdeal t e : Set (CrossingQuotient W (t ^ e))) ↔
       V (t ^ e) ∈ P.asIdeal ∧ algebraMap W _ t ∈ P.asIdeal := by
-  rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
-  rfl
-
-theorem mem_zeroLocus_strictUIdeal_iff (P : PrimeSpectrum (CrossingQuotient W (t ^ e))) :
-    P ∈ PrimeSpectrum.zeroLocus (strictUIdeal t e : Set (CrossingQuotient W (t ^ e))) ↔
-      U (t ^ e) ∈ P.asIdeal ∧ algebraMap W _ t ∈ P.asIdeal := by
   rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, Ideal.span_le, Set.insert_subset_iff, Set.singleton_subset_iff]
   rfl
 
@@ -386,12 +352,6 @@ theorem algebraMap_mem_of_V_mem (P : PrimeSpectrum (CrossingQuotient W (t ^ e)))
   rw [← map_pow, ← U_mul_V]
   exact P.asIdeal.mul_mem_left _ hV
 
-theorem algebraMap_mem_of_U_mem (P : PrimeSpectrum (CrossingQuotient W (t ^ e)))
-    (hU : U (t ^ e) ∈ P.asIdeal) : algebraMap W _ t ∈ P.asIdeal := by
-  apply P.isPrime.mem_of_pow_mem e
-  rw [← map_pow, ← U_mul_V]
-  exact P.asIdeal.mul_mem_right _ hU
-
 theorem mem_range_strictVι_toCrossing_iff (he : 0 < e) (P : PrimeSpectrum (CrossingQuotient W (t ^ e))) :
     P ∈ Set.range (strictVι t e he ≫ toCrossing t e).base ↔ V (t ^ e) ∈ P.asIdeal := by
   have h1 : P ∈ Set.range (strictVι t e he ≫ toCrossing t e).base ↔
@@ -400,15 +360,6 @@ theorem mem_range_strictVι_toCrossing_iff (he : 0 < e) (P : PrimeSpectrum (Cros
     exact Iff.rfl
   exact h1.trans ((mem_zeroLocus_strictVIdeal_iff t e P).trans
     ⟨fun h => h.1, fun h => ⟨h, algebraMap_mem_of_V_mem t e P h⟩⟩)
-
-theorem mem_range_strictUι_toCrossing_iff (he : 0 < e) (P : PrimeSpectrum (CrossingQuotient W (t ^ e))) :
-    P ∈ Set.range (strictUι t e he ≫ toCrossing t e).base ↔ U (t ^ e) ∈ P.asIdeal := by
-  have h1 : P ∈ Set.range (strictUι t e he ≫ toCrossing t e).base ↔
-      P ∈ PrimeSpectrum.zeroLocus (strictUIdeal t e : Set (CrossingQuotient W (t ^ e))) := by
-    rw [range_strictUι_toCrossing]
-    exact Iff.rfl
-  exact h1.trans ((mem_zeroLocus_strictUIdeal_iff t e P).trans
-    ⟨fun h => h.1, fun h => ⟨h, algebraMap_mem_of_U_mem t e P h⟩⟩)
 
 end MvPolynomial.CrossingQuotient.Resolution
 p2m_reactivate "P2MW.S_V3Asm_strict_iso_inf.MvPolynomial P2MW.S_V3Asm_strict_iso_inf.MvPolynomial.CrossingQuotient P2MW.S_V3Asm_strict_iso_inf.MvPolynomial.CrossingQuotient.Resolution"
@@ -1439,13 +1390,6 @@ theorem exists_iso_spec_lineV :
     rw [ha]
     exact E.symm.commutes a
 
-theorem isIntegral_spec_lineV [IsDomain (W ⧸ Ideal.span {t})] :
-    IsIntegral (Spec (CommRingCat.of (CrossingQuotient W t ⧸ Ideal.span {V t}))) := by
-  obtain ⟨-, E, -⟩ := MvPolynomial.CrossingQuotient.exists_algEquiv_quotient_span_U_and_span_V_polynomial t
-  haveI : IsDomain (CrossingQuotient W t ⧸ Ideal.span {V t}) :=
-    MulEquiv.isDomain (Polynomial (W ⧸ Ideal.span {t})) E.toMulEquiv
-  exact (affine_isIntegral_iff _).mpr ‹_›
-
 section chartPiece
 
 variable (e : ℕ) (he : 0 < e) {Uc : Scheme.{w}} (f : Uc ⟶ crossingScheme (t ^ e)) [Etale f]
@@ -1486,90 +1430,11 @@ theorem isReduced_pullback_chartPiece_strictV_fibre :
 end chartPiece
 p2m_reactivate "P2MW.S_V3Asm_strict_iso_inf.MvPolynomial P2MW.S_V3Asm_strict_iso_inf.MvPolynomial.CrossingQuotient P2MW.S_V3Asm_strict_iso_inf.MvPolynomial.CrossingQuotient.Resolution P2MW.S_V3Asm_strict_iso_inf.AlgebraicGeometry P2MW.S_V3Asm_strict_iso_inf.V3Glue P2MW.S_V3Asm_strict_iso_inf.V3Glue.ChartInput P2MW.S_V3Asm_strict_iso_inf.AlgebraicGeometry.Scheme P2MW.S_V3Asm_strict_iso_inf.AlgebraicGeometry.Scheme.IdealSheafData"
 
-def lineUAlgHom : W ⧸ Ideal.span {t} →+* CrossingQuotient W t ⧸ Ideal.span {U t} :=
-  Ideal.Quotient.lift (Ideal.span {t}) (algebraMap W _) (fun a ha => by
-    rw [Ideal.mem_span_singleton'] at ha
-    obtain ⟨b, rfl⟩ := ha
-    rw [IsScalarTower.algebraMap_apply W (CrossingQuotient W t) (_ ⧸ _), Ideal.Quotient.algebraMap_eq,
-      Ideal.Quotient.eq_zero_iff_mem, map_mul]
-    exact Ideal.mul_mem_left _ _ (algebraMap_mem_span_U' t))
-
-theorem lineUAlgHom_comp_mk : (lineUAlgHom t).comp (Ideal.Quotient.mk _) = algebraMap W _ :=
-  Ideal.Quotient.lift_comp_mk _ _ _
-
-theorem exists_iso_spec_lineU :
-    ∃ eF : Spec (CommRingCat.of (CrossingQuotient W t ⧸ Ideal.span {U t})) ≅
-        Spec (CommRingCat.of (Polynomial (W ⧸ Ideal.span {t}))),
-      eF.hom ≫ Spec.map (CommRingCat.ofHom (algebraMap (W ⧸ Ideal.span {t}) (Polynomial (W ⧸ Ideal.span {t})))) =
-        Spec.map (CommRingCat.ofHom (lineUAlgHom t)) := by
-  obtain ⟨⟨E, -⟩, -⟩ := MvPolynomial.CrossingQuotient.exists_algEquiv_quotient_span_U_and_span_V_polynomial t
-  refine ⟨⟨Spec.map (CommRingCat.ofHom E.symm.toAlgHom.toRingHom), Spec.map (CommRingCat.ofHom E.toAlgHom.toRingHom), ?_, ?_⟩, ?_⟩
-  · rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    have : E.symm.toAlgHom.toRingHom.comp E.toAlgHom.toRingHom = RingHom.id _ :=
-      RingHom.ext fun x => E.symm_apply_apply x
-    rw [this, CommRingCat.ofHom_id, Spec.map_id]
-  · rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    have : E.toAlgHom.toRingHom.comp E.symm.toAlgHom.toRingHom = RingHom.id _ :=
-      RingHom.ext fun x => E.apply_symm_apply x
-    rw [this, CommRingCat.ofHom_id, Spec.map_id]
-  · dsimp only
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-
-    apply Ideal.Quotient.ringHom_ext
-    rw [lineUAlgHom_comp_mk]
-    ext a
-    change E.symm (algebraMap (W ⧸ Ideal.span {t}) (Polynomial (W ⧸ Ideal.span {t})) (Ideal.Quotient.mk _ a)) =
-      algebraMap W _ a
-    have ha : algebraMap (W ⧸ Ideal.span {t}) (Polynomial (W ⧸ Ideal.span {t})) (Ideal.Quotient.mk _ a) =
-        algebraMap W (Polynomial (W ⧸ Ideal.span {t})) a :=
-      (IsScalarTower.algebraMap_apply W (W ⧸ Ideal.span {t}) _ a).symm
-    rw [ha]
-    exact E.symm.commutes a
-
-theorem isIntegral_spec_lineU [IsDomain (W ⧸ Ideal.span {t})] :
-    IsIntegral (Spec (CommRingCat.of (CrossingQuotient W t ⧸ Ideal.span {U t}))) := by
-  obtain ⟨⟨E, -⟩, -⟩ := MvPolynomial.CrossingQuotient.exists_algEquiv_quotient_span_U_and_span_V_polynomial t
-  haveI : IsDomain (CrossingQuotient W t ⧸ Ideal.span {U t}) :=
-    MulEquiv.isDomain (Polynomial (W ⧸ Ideal.span {t})) E.toMulEquiv
-  exact (affine_isIntegral_iff _).mpr ‹_›
-
 section chartPieceU
 
 variable (e : ℕ) (he : 0 < e) {Uc : Scheme.{w}} (f : Uc ⟶ crossingScheme (t ^ e)) [Etale f]
 
-theorem isReduced_chartPiece_strictU [IsDomain (W ⧸ Ideal.span {t})] :
-    IsReduced (pullback (pullback.snd f (toCrossing t e)) (strictUι t e he)) := by
-  obtain ⟨eF, -⟩ := exists_iso_spec_lineU t
-  haveI : IsDomain (Polynomial (W ⧸ Ideal.span {t})) := inferInstance
-  haveI : Etale (pullback.snd (pullback.snd f (toCrossing t e)) (strictUι t e he) ≫ eF.hom) := inferInstance
-  exact isReduced_of_etale (pullback.snd (pullback.snd f (toCrossing t e)) (strictUι t e he) ≫ eF.hom)
-
-theorem strictUι_toSpec :
-    strictUι t e he ≫ toSpec t e = Spec.map (CommRingCat.ofHom (algebraMap W (CrossingQuotient W t ⧸ Ideal.span {U t}))) := by
-  rw [strictUι, Category.assoc, ι_toSpec, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-
 variable (hmax : (Ideal.span {t}).IsMaximal) {κ : Type w} [Field κ] (toκ : W →+* κ) (htoκ : toκ t = 0)
-
-include hmax htoκ in
-
-theorem isReduced_pullback_chartPiece_strictU_fibre :
-    IsReduced (pullback (pullback.fst (pullback.snd f (toCrossing t e)) (strictUι t e he) ≫
-      (pullback.snd f (toCrossing t e) ≫ toSpec t e)) (Spec.map (CommRingCat.ofHom toκ))) := by
-  letI : Field (W ⧸ Ideal.span {t}) := Ideal.Quotient.field (Ideal.span {t})
-  have hle : Ideal.span {t} ≤ RingHom.ker toκ := by
-    rw [Ideal.span_singleton_le_iff_mem, RingHom.mem_ker]; exact htoκ
-  letI : Algebra (W ⧸ Ideal.span {t}) κ := (Ideal.Quotient.lift (Ideal.span {t}) toκ fun a ha => hle ha).toAlgebra
-  have halg : (algebraMap (W ⧸ Ideal.span {t}) κ).comp (Ideal.Quotient.mk _) = toκ := Ideal.Quotient.lift_comp_mk _ _ _
-  obtain ⟨eF, heF⟩ := exists_iso_spec_lineU t
-  refine AlgebraicGeometry.isReduced_pullback_of_etale_over_line
-    (pullback.snd (pullback.snd f (toCrossing t e)) (strictUι t e he)) (Ideal.Quotient.mk (Ideal.span {t}))
-    Ideal.Quotient.mk_surjective (Spec.map (CommRingCat.ofHom (lineUAlgHom t))) eF heF _ ?_ _ ?_
-  ·
-    rw [Category.assoc (pullback.snd _ _), ← Spec.map_comp, ← CommRingCat.ofHom_comp, lineUAlgHom_comp_mk,
-      ← strictUι_toSpec t e he, ← Category.assoc (pullback.snd _ _) (strictUι t e he), ← pullback.condition,
-      Category.assoc]
-  · rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, halg]
 
 end chartPieceU
 p2m_reactivate "P2MW.S_V3Asm_strict_iso_inf.MvPolynomial P2MW.S_V3Asm_strict_iso_inf.MvPolynomial.CrossingQuotient P2MW.S_V3Asm_strict_iso_inf.MvPolynomial.CrossingQuotient.Resolution P2MW.S_V3Asm_strict_iso_inf.AlgebraicGeometry P2MW.S_V3Asm_strict_iso_inf.V3Glue P2MW.S_V3Asm_strict_iso_inf.V3Glue.ChartInput P2MW.S_V3Asm_strict_iso_inf.AlgebraicGeometry.Scheme P2MW.S_V3Asm_strict_iso_inf.AlgebraicGeometry.Scheme.IdealSheafData"
@@ -1616,10 +1481,6 @@ theorem coe_toChartU (n : Node p 𝔛 κ) (y : (chartInputOfDR p 𝔛 O κ bc h�
 theorem ι_toChartU (n : Node p 𝔛 κ) (y : (chartInputOfDR p 𝔛 O κ bc hϖ M hC ET hxinj hxcl).U n) :
     ((chartData p 𝔛 O κ bc hC n).U).ι.base (toChartU p 𝔛 O κ bc hϖ M hC ET hxinj hxcl n y) = (y : XO p O) :=
   coe_toChartU p 𝔛 O κ bc hϖ M hC ET hxinj hxcl n y
-
-theorem chartInputOfDR_f_base (n : Node p 𝔛 κ) (y : (chartInputOfDR p 𝔛 O κ bc hϖ M hC ET hxinj hxcl).U n) :
-    ((chartInputOfDR p 𝔛 O κ bc hϖ M hC ET hxinj hxcl).f n).base y =
-      (chartData p 𝔛 O κ bc hC n).f.base (toChartU p 𝔛 O κ bc hϖ M hC ET hxinj hxcl n y) := rfl
 
 private theorem _root_.V3Glue.Site.orient_inf (n : Node p 𝔛 κ) (y : (chartInputOfDR p 𝔛 O κ bc hϖ M hC ET hxinj hxcl).U n)
     (h : CrossingQuotient.V (((p : ℕ) : O) ^ (chartData p 𝔛 O κ bc hC n).e) ∈
@@ -1679,10 +1540,6 @@ theorem etale_f (n : V3Glue.Site.Node p 𝔛 κ) : Etale ((C p 𝔛 O κ toκ h�
   haveI := H.nodeFinite
   exact (R p 𝔛 O κ toκ hϖ H).etale_toChartInput_f ((R p 𝔛 O κ toκ hϖ H).hnbhd_of H.ET) n
 
-theorem comp_integral' : ∀ v, IsIntegral (comp p 𝔛 O κ toκ hϖ H hξ v).subscheme := fun v => by
-  unfold comp V3Glue.ChartInput.compG
-  exact Scheme.IdealSheafData.isIntegral_subscheme_vanishingIdeal_closure_singleton _
-
 theorem isPullback_bc :
     IsPullback (bc p O κ toκ) (pullback.snd _ _) (πX p O) (Spec.map (CommRingCat.ofHom toκ)) :=
   AlgebraicGeometry.isPullback_map_snd_snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O)))
@@ -1705,8 +1562,6 @@ theorem πX_bc_apply (w : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat
 
 abbrev iB : Spec (CommRingCat.of (O ⧸ IsLocalRing.maximalIdeal O)) ⟶ Spec (CommRingCat.of O) :=
   Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O)))
-
-theorem iB_isClosedImmersion : IsClosedImmersion (iB O) := IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
 
 theorem iB_mono : Mono (iB O) := by
   haveI : Epi (CommRingCat.ofHom (Ideal.Quotient.mk (IsLocalRing.maximalIdeal O))) :=
@@ -1741,30 +1596,13 @@ abbrev lamInf (n : V3Glue.Site.Node p 𝔛 κ) :
   MvPolynomial.CrossingQuotient.Resolution.strictVι ((p : ℕ) : O) ((C p 𝔛 O κ toκ hϖ H).thick n)
     ((C p 𝔛 O κ toκ hϖ H).one_le_thick n)
 
-abbrev lamZero (n : V3Glue.Site.Node p 𝔛 κ) :
-    Spec (CommRingCat.of (CrossingQuotient O ((p : ℕ) : O) ⧸ Ideal.span {CrossingQuotient.U ((p : ℕ) : O)})) ⟶
-      (C p 𝔛 O κ toκ hϖ H).Res n :=
-  MvPolynomial.CrossingQuotient.Resolution.strictUι ((p : ℕ) : O) ((C p 𝔛 O κ toκ hϖ H).thick n)
-    ((C p 𝔛 O κ toκ hϖ H).one_le_thick n)
-
 theorem lamInf_isClosedImmersion (n : V3Glue.Site.Node p 𝔛 κ) : IsClosedImmersion (lamInf p 𝔛 O hϖ κ toκ H n) :=
   MvPolynomial.CrossingQuotient.Resolution.isClosedImmersion_strictVι _ _ _
-theorem lamZero_isClosedImmersion (n : V3Glue.Site.Node p 𝔛 κ) : IsClosedImmersion (lamZero p 𝔛 O hϖ κ toκ H n) :=
-  MvPolynomial.CrossingQuotient.Resolution.isClosedImmersion_strictUι _ _ _
 theorem lamInf_ρ_isClosedImmersion (n : V3Glue.Site.Node p 𝔛 κ) : IsClosedImmersion (lamInf p 𝔛 O hϖ κ toκ H n ≫ (C p 𝔛 O κ toκ hϖ H).ρ n) :=
   MvPolynomial.CrossingQuotient.Resolution.isClosedImmersion_strictVι_toCrossing _ _ _
-theorem lamZero_ρ_isClosedImmersion (n : V3Glue.Site.Node p 𝔛 κ) : IsClosedImmersion (lamZero p 𝔛 O hϖ κ toκ H n ≫ (C p 𝔛 O κ toκ hϖ H).ρ n) :=
-  MvPolynomial.CrossingQuotient.Resolution.isClosedImmersion_strictUι_toCrossing _ _ _
-
 theorem isReduced_pieceInf (n : V3Glue.Site.Node p 𝔛 κ) :
     IsReduced (pullback ((C p 𝔛 O κ toκ hϖ H).g n) (lamInf p 𝔛 O hϖ κ toκ H n)) := by
   exact @MvPolynomial.CrossingQuotient.Resolution.isReduced_chartPiece_strictV O _ ((p : ℕ) : O)
-    ((C p 𝔛 O κ toκ hϖ H).thick n) ((C p 𝔛 O κ toκ hϖ H).one_le_thick n) _
-    ((C p 𝔛 O κ toκ hϖ H).f n) (etale_f p 𝔛 O hϖ κ toκ H hξ n) (isDomain_quot_p p 𝔛 O hϖ κ toκ H hξ)
-
-theorem isReduced_pieceZero (n : V3Glue.Site.Node p 𝔛 κ) :
-    IsReduced (pullback ((C p 𝔛 O κ toκ hϖ H).g n) (lamZero p 𝔛 O hϖ κ toκ H n)) := by
-  exact @MvPolynomial.CrossingQuotient.Resolution.isReduced_chartPiece_strictU O _ ((p : ℕ) : O)
     ((C p 𝔛 O κ toκ hϖ H).thick n) ((C p 𝔛 O κ toκ hϖ H).one_le_thick n) _
     ((C p 𝔛 O κ toκ hϖ H).f n) (etale_f p 𝔛 O hϖ κ toκ H hξ n) (isDomain_quot_p p 𝔛 O hϖ κ toκ H hξ)
 
@@ -1772,14 +1610,6 @@ theorem hGκ_inf (n : V3Glue.Site.Node p 𝔛 κ) :
     IsReduced (pullback (pullback.fst ((C p 𝔛 O κ toκ hϖ H).g n) (lamInf p 𝔛 O hϖ κ toκ H n) ≫
       (C p 𝔛 O κ toκ hϖ H).toB n) (Spec.map (CommRingCat.ofHom toκ))) := by
   exact @MvPolynomial.CrossingQuotient.Resolution.isReduced_pullback_chartPiece_strictV_fibre O _ ((p : ℕ) : O)
-    ((C p 𝔛 O κ toκ hϖ H).thick n) ((C p 𝔛 O κ toκ hϖ H).one_le_thick n) _
-    ((C p 𝔛 O κ toκ hϖ H).f n) (etale_f p 𝔛 O hϖ κ toκ H hξ n)
-    (hϖ ▸ IsLocalRing.maximalIdeal.isMaximal O) κ _ toκ (by rw [map_natCast, CharP.cast_eq_zero])
-
-theorem hGκ_zero (n : V3Glue.Site.Node p 𝔛 κ) :
-    IsReduced (pullback (pullback.fst ((C p 𝔛 O κ toκ hϖ H).g n) (lamZero p 𝔛 O hϖ κ toκ H n) ≫
-      (C p 𝔛 O κ toκ hϖ H).toB n) (Spec.map (CommRingCat.ofHom toκ))) := by
-  exact @MvPolynomial.CrossingQuotient.Resolution.isReduced_pullback_chartPiece_strictU_fibre O _ ((p : ℕ) : O)
     ((C p 𝔛 O κ toκ hϖ H).thick n) ((C p 𝔛 O κ toκ hϖ H).one_le_thick n) _
     ((C p 𝔛 O κ toκ hϖ H).f n) (etale_f p 𝔛 O hϖ κ toκ H hξ n)
     (hϖ ▸ IsLocalRing.maximalIdeal.isMaximal O) κ _ toκ (by rw [map_natCast, CharP.cast_eq_zero])
@@ -1800,31 +1630,9 @@ theorem horientInf_conv (n : V3Glue.Site.Node p 𝔛 κ) (y : (C p 𝔛 O κ to�
   exact (MvPolynomial.CrossingQuotient.Resolution.mem_range_strictVι_toCrossing_iff _ _ _ _).mpr
     (V3Glue.Site.orient_inf_conv p 𝔛 O κ (bc p O κ toκ) hϖ H.model H.hC H.ET H.hxinj H.hxcl n y h)
 
-theorem horientZero_fwd (n : V3Glue.Site.Node p 𝔛 κ) (y : (C p 𝔛 O κ toκ hϖ H).U n)
-    (h : ((C p 𝔛 O κ toκ hϖ H).f n).base y ∈
-      Set.range (lamZero p 𝔛 O hϖ κ toκ H n ≫ (C p 𝔛 O κ toκ hϖ H).ρ n).base) :
-    (y : V3Glue.Site.XO p O) ∈ Set.range (𝔛.compZero κ ≫ bc p O κ toκ).base := by
-  haveI := H.nodeFinite
-  exact V3Glue.Site.orient_zero p 𝔛 O κ (bc p O κ toκ) hϖ H.model H.hC H.ET H.hxinj H.hxcl n y
-    ((MvPolynomial.CrossingQuotient.Resolution.mem_range_strictUι_toCrossing_iff _ _ _ _).mp h)
-
-theorem horientZero_conv (n : V3Glue.Site.Node p 𝔛 κ) (y : (C p 𝔛 O κ toκ hϖ H).U n)
-    (h : (y : V3Glue.Site.XO p O) ∈ Set.range (𝔛.compZero κ ≫ bc p O κ toκ).base) :
-    ((C p 𝔛 O κ toκ hϖ H).f n).base y ∈
-      Set.range (lamZero p 𝔛 O hϖ κ toκ H n ≫ (C p 𝔛 O κ toκ hϖ H).ρ n).base := by
-  haveI := H.nodeFinite
-  exact (MvPolynomial.CrossingQuotient.Resolution.mem_range_strictUι_toCrossing_iff _ _ _ _).mpr
-    (V3Glue.Site.orient_zero_conv p 𝔛 O κ (bc p O κ toκ) hϖ H.model H.hC H.ET H.hxinj H.hxcl n y h)
-
 theorem x_mem_range_compInf (n : V3Glue.Site.Node p 𝔛 κ) :
     (C p 𝔛 O κ toκ hϖ H).x n ∈ Set.range (𝔛.compInf κ ≫ bc p O κ toκ).base :=
   ⟨(pullback.fst (𝔛.compInf κ) (𝔛.compZero κ)).base n, rfl⟩
-
-theorem x_mem_range_compZero (n : V3Glue.Site.Node p 𝔛 κ) :
-    (C p 𝔛 O κ toκ hϖ H).x n ∈ Set.range (𝔛.compZero κ ≫ bc p O κ toκ).base :=
-  ⟨(pullback.snd (𝔛.compInf κ) (𝔛.compZero κ)).base n, by
-    show ((pullback.snd _ _ ≫ 𝔛.compZero κ) ≫ bc p O κ toκ).base n = _
-    rw [← pullback.condition]; rfl⟩
 
 theorem nonempty_node : Nonempty (V3Glue.Site.Node p 𝔛 κ) := by
   classical
@@ -1893,39 +1701,6 @@ theorem strict_iso_inf : ∃ e : pullback ((comp p 𝔛 O κ toκ hϖ H hξ (Sum
     n₀ (iB O) (aB p 𝔛 O hϖ κ toκ H hξ) (specMap_toκ_eq p 𝔛 O hϖ κ toκ H hξ) s₀ hs₀ (hGκ_inf p 𝔛 O hϖ κ toκ H hξ n₀)
   refine ⟨e, he₁, ?_, he₃⟩
   rw [← 𝔛.compInf_over κ]
-  exact he₂
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 3200000 in
-
-theorem strict_iso_zero : ∃ e : pullback ((comp p 𝔛 O κ toκ hϖ H hξ (Sum.inl 1)).subschemeι ≫ toBase p 𝔛 O κ toκ hϖ H) (Spec.map (CommRingCat.ofHom toκ)) ⟶ (𝔛.ratModel κ).C,
-    IsIso e ∧ e ≫ (𝔛.ratModel κ).toBase = pullback.snd _ _ ∧
-      e ≫ 𝔛.compZero κ ≫ DRModel.baseChangeMap toκ = pullback.fst _ _ ≫ (comp p 𝔛 O κ toκ hϖ H hξ (Sum.inl 1)).subschemeι ≫ toDR p 𝔛 O κ toκ hϖ H := by
-  unfold toBase toDR D comp
-  obtain ⟨n₀⟩ := nonempty_node p 𝔛 O hϖ κ toκ H hξ
-  haveI : ∀ n, IsReduced (pullback ((C p 𝔛 O κ toκ hϖ H).g n) (lamZero p 𝔛 O hϖ κ toκ H n)) :=
-    fun n => isReduced_pieceZero p 𝔛 O hϖ κ toκ H hξ n
-  haveI : @Mono Scheme _ _ (C p 𝔛 O κ toκ hϖ H).B (iB O) := iB_mono p 𝔛 O hϖ κ toκ H hξ
-  haveI : Flat (aB p 𝔛 O hϖ κ toκ H hξ) := aB_flat p 𝔛 O hϖ κ toκ H hξ
-  haveI : ∀ n, IsClosedImmersion (lamZero p 𝔛 O hϖ κ toκ H n) := fun n => lamZero_isClosedImmersion p 𝔛 O hϖ κ toκ H hξ n
-  haveI : ∀ n, IsClosedImmersion (lamZero p 𝔛 O hϖ κ toκ H n ≫ (C p 𝔛 O κ toκ hϖ H).ρ n) :=
-    fun n => lamZero_ρ_isClosedImmersion p 𝔛 O hϖ κ toκ H hξ n
-  obtain ⟨s₀, hs₀⟩ := exists_factor_comp_inl p 𝔛 O hϖ κ toκ H hξ 1
-  haveI := 𝔛.compZero_isClosedImmersion κ
-  obtain ⟨e, he₁, he₂, he₃⟩ := (C p 𝔛 O κ toκ hϖ H).strict_iso_of
-    (hRF p 𝔛 O κ toκ hϖ H) (gRes p 𝔛 O κ toκ hϖ H) (hgRes p 𝔛 O κ toκ hϖ H)
-    (ξ p 𝔛 O κ toκ) hξ 1
-    (𝔛.compZero κ) (bc p O κ toκ) (pullback.snd _ _) (Spec.map (CommRingCat.ofHom toκ)) (isPullback_bc p 𝔛 O hϖ κ toκ H hξ)
-    rfl
-    (DRModelPackage.preimage_closure_image_range_compInf_eq_of_comp_fst_eq p 𝔛 O κ (bc p O κ toκ)
-      (bc_fst p O κ toκ)).2
-    (IsLocalRing.isClosed_singleton_closedPoint O) (range_bc p 𝔛 O hϖ κ toκ H hξ)
-    (fun r => πX_bc_apply p 𝔛 O hϖ κ toκ H hξ _)
-    (lamZero p 𝔛 O hϖ κ toκ H) (horientZero_fwd p 𝔛 O hϖ κ toκ H hξ) (horientZero_conv p 𝔛 O hϖ κ toκ H hξ)
-    (x_mem_range_compZero p 𝔛 O hϖ κ toκ H hξ)
-    n₀ (iB O) (aB p 𝔛 O hϖ κ toκ H hξ) (specMap_toκ_eq p 𝔛 O hϖ κ toκ H hξ) s₀ hs₀ (hGκ_zero p 𝔛 O hϖ κ toκ H hξ n₀)
-  refine ⟨e, he₁, ?_, he₃⟩
-  rw [← 𝔛.compZero_over κ]
   exact he₂
 
 end V3Asm

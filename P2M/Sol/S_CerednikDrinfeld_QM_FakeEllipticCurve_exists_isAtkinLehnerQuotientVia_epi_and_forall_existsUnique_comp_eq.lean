@@ -164,12 +164,6 @@ namespace ALQUPpts
 
 variable {k : Type} [Field k] {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (E : FakeEllipticCurve Λ N k)
 
-theorem nsmulPt_eq_nsmul {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (P : SchemeHomOver t E.f) :
-    nsmulPt E.L t n P = E.L.nsmul t n P := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ← ih]; rfl
-
 theorem pushPt_act_zero (h0 : (0 : ℍ[ℚ, a, b]) ∈ Λ) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t E.f) :
     pushPt (E.act ⟨0, h0⟩) (E.act_over _) P = E.L.one t := by
   letI := E.L.pointGroup t
@@ -203,32 +197,6 @@ theorem act_natCast_eq_schemeNsmul (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, 
   rw [mapPt_coe] at h
   rw [RelativeGroupLaw.schemeNsmul, ← h]
   exact (Category.id_comp _).symm
-
-theorem comp_schemeNsmul {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t E.f) :
-    x.1 ≫ E.L.schemeNsmul n = (E.L.nsmul t n x).1 := by
-  have h := E.L.nsmul_natural E.f t x.1 x.2 n RelativeGroupLaw.idPoint
-  have hx : GoodReductionJacobian.schemeHomOverComp x.1 x.2 (RelativeGroupLaw.idPoint) = x := by
-    apply Subtype.ext; rw [GoodReductionJacobian.schemeHomOverComp_coe]; exact Category.comp_id _
-  rw [hx] at h
-  have := congrArg Subtype.val h
-  rw [GoodReductionJacobian.schemeHomOverComp_coe] at this
-  exact this
-
-theorem pushPt_nsmul (φ : E.A ⟶ E.A) (hφ : φ ≫ E.f = E.f)
-    (hφ_hom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t E.f),
-      mapPt φ hφ (E.L.mul t P Q) = E.L.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (P : SchemeHomOver t E.f) :
-    mapPt φ hφ (E.L.nsmul t n P) = E.L.nsmul t n (mapPt φ hφ P) := by
-  letI := E.L.pointGroup t
-  induction n with
-  | zero =>
-    rw [RelativeGroupLaw.nsmul_zero, RelativeGroupLaw.nsmul_zero]
-
-    have h := hφ_hom t (E.L.one t) (E.L.one t)
-    rw [E.L.one_mul] at h
-    have h' : (mapPt φ hφ (E.L.one t) : SchemeHomOver t E.f) = mapPt φ hφ (E.L.one t) * mapPt φ hφ (E.L.one t) := h
-    exact mul_eq_left.mp h'.symm
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, RelativeGroupLaw.nsmul_succ, hφ_hom, ih]
 
 theorem mapPt_comp' {S : Type} [CommRing S] {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
     {f' : A' ⟶ Spec (CommRingCat.of S)} {f'' : A'' ⟶ Spec (CommRingCat.of S)}

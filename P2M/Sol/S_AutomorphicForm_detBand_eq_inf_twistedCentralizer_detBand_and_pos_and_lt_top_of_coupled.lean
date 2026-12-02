@@ -16,15 +16,6 @@ namespace BandTransfer
 
 section Group
 
-theorem locallyCompactSpace_GL : LocallyCompactSpace (GL (Fin 2) ℝ) := by
-  haveI : LocallyCompactSpace (Matrix (Fin 2) (Fin 2) ℝ) :=
-    inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → ℝ))
-  haveI : T2Space (Matrix (Fin 2) (Fin 2) ℝ) := inferInstanceAs (T2Space (Fin 2 → Fin 2 → ℝ))
-  exact Units.isClosedEmbedding_embedProduct.locallyCompactSpace
-
-theorem det_val_ne_zero (g : GL (Fin 2) ℝ) : Matrix.det (g : Matrix (Fin 2) (Fin 2) ℝ) ≠ 0 :=
-  ((Matrix.isUnit_iff_isUnit_det _).1 g.isUnit).ne_zero
-
 theorem continuous_det_val : Continuous fun g : GL (Fin 2) ℝ => Matrix.det (g : Matrix (Fin 2) (Fin 2) ℝ) :=
   (Units.continuous_val (M := Matrix (Fin 2) (Fin 2) ℝ)).matrix_det
 
@@ -42,26 +33,10 @@ def rotAB (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) : GL (Fin 2) ℝ :=
 @[scoped simp] theorem rotAB_val (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) :
     ((rotAB a b h : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![a, b; -b, a] := rfl
 
-theorem rotAB_mem (a b : ℝ) (h : a ^ 2 + b ^ 2 = 1) : rotAB a b h ∈ rowIsometrySubgroup₀ ℝ := by
-  rw [mem_rowIsometrySubgroup₀_iff]
-  refine ⟨?_, ?_, ?_⟩
-  · rw [rotAB_val, Matrix.det_fin_two_of]
-    linear_combination h
-  · rw [rotAB_val, Matrix.det_fin_two_of]
-    rw [show a * a - b * -b = 1 by linear_combination h, norm_one]
-  · intro x y
-    simp only [rotAB_val, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one, Matrix.empty_val', Real.norm_eq_abs, sq_abs]
-    linear_combination (x ^ 2 + y ^ 2) * h
-
 def rotGL (θ : ℝ) : GL (Fin 2) ℝ := rotAB (Real.cos θ) (Real.sin θ) (Real.cos_sq_add_sin_sq θ)
 
 theorem rotGL_val (θ : ℝ) :
     ((rotGL θ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.cos θ, Real.sin θ; -Real.sin θ, Real.cos θ] :=
-  rfl
-
-theorem rotGL_inv_val (θ : ℝ) :
-    (((rotGL θ)⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![Real.cos θ, -Real.sin θ; Real.sin θ, Real.cos θ] :=
   rfl
 
 theorem continuous_rotGL : Continuous rotGL := by
@@ -75,12 +50,6 @@ theorem continuous_rotGL : Continuous rotGL := by
     rw [this]
     refine continuous_pi fun i => continuous_pi fun j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
-
-theorem rotGL_zero : rotGL 0 = 1 := by
-  refine Units.ext ?_
-  rw [rotGL_val, Real.cos_zero, Real.sin_zero]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
 
 def triU (q : ℝ × ℝ × ℝ) : GL (Fin 2) ℝ :=
   ⟨!![max q.1 1, max q.1 1 * q.2.2; 0, max q.2.1 1],
@@ -150,44 +119,6 @@ theorem exists_angle {a b : ℝ} (h : a ^ 2 + b ^ 2 = 1) :
 theorem ellipticElt_val (r θ : ℝ) (hr : 0 < r) :
     ((ellipticElt r θ hr : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
       !![r * Real.cos θ, r * Real.sin θ; -(r * Real.sin θ), r * Real.cos θ] := rfl
-
-theorem val_scalar_two (cu : ℝˣ) :
-    ((Matrix.GeneralLinearGroup.scalar (Fin 2) cu : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
-      !![(cu : ℝ), 0; 0, (cu : ℝ)] := by
-  rw [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem ellipticElt_eq (r θ : ℝ) (hr : 0 < r) (cu : ℝˣ) (hcu : (cu : ℝ) = r) :
-    ellipticElt r θ hr = Matrix.GeneralLinearGroup.scalar (Fin 2) cu * rotGL θ := by
-  refine Units.ext ?_
-  rw [Units.val_mul, ellipticElt_val, val_scalar_two, rotGL_val, hcu]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem continuous_ellipticElt (r : ℝ) (hr : 0 < r) : Continuous fun θ => ellipticElt r θ hr := by
-  have : (fun θ => ellipticElt r θ hr) =
-      fun θ => Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 r hr.ne') * rotGL θ :=
-    funext fun θ => ellipticElt_eq r θ hr _ rfl
-  rw [this]
-  exact continuous_const.mul continuous_rotGL
-
-theorem ellipticElt_zero (r : ℝ) (hr : 0 < r) (cu : ℝˣ) (hcu : (cu : ℝ) = r) :
-    ellipticElt r 0 hr = Matrix.GeneralLinearGroup.scalar (Fin 2) cu := by
-  rw [ellipticElt_eq r 0 hr cu hcu, rotGL_zero, mul_one]
-
-theorem det_ellipticElt (r θ : ℝ) (hr : 0 < r) (cu : ℝˣ) (hcu : (cu : ℝ) = r) :
-    Matrix.GeneralLinearGroup.det (ellipticElt r θ hr) = cu ^ 2 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, ellipticElt_val, Matrix.det_fin_two_of, Units.val_pow_eq_pow_val, hcu]
-  linear_combination r ^ 2 * Real.cos_sq_add_sin_sq θ
-
-theorem isRegularSemisimple_ellipticElt {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0) :
-    IsRegularSemisimple (ellipticElt r θ hr) := by
-  rw [isRegularSemisimple_iff_ne_zero, ellipticElt_val, Matrix.trace_fin_two_of, Matrix.det_fin_two_of]
-  intro h
-  have h2 : (r * Real.sin θ) ^ 2 = 0 := by linear_combination (-1 / 4 : ℝ) * h
-  exact mul_ne_zero hr.ne' hs (pow_eq_zero_iff two_ne_zero |>.1 h2)
 
 end Group
 
@@ -315,14 +246,6 @@ theorem centralizerBox_pos {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0)
     constructor <;> norm_num
     linarith
   exact (hO.measure_pos τ hne).trans_le (measure_mono fun t ht => ⟨ht.1.le, ht.2.le⟩)
-
-theorem toReal_centralizerBox_pos {r θ : ℝ} (hr : 0 < r) (hs : Real.sin θ ≠ 0)
-    [MeasurableSpace (Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)))]
-    [BorelSpace (Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)))]
-    (τ : Measure (Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)))) [Measure.IsHaarMeasure τ] :
-    0 < (τ {t : Subgroup.centralizer ({ellipticElt r θ hr} : Set (GL (Fin 2) ℝ)) |
-        Matrix.det ((t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) ∈ Set.Icc (1 : ℝ) (Real.exp 2)}).toReal :=
-  ENNReal.toReal_pos (centralizerBox_pos hr hs τ).ne' (isCompact_centralizerBox hr hs).measure_lt_top.ne
 
 end Torus
 

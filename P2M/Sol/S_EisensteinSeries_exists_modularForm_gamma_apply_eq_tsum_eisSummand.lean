@@ -181,9 +181,6 @@ def GMF {k : ℤ} {N : ℕ} [NeZero N] (hk : 3 ≤ k) (v : Fin 2 → ZMod N) :
     rw [OnePoint.isBoundedAt_iff_forall_SL2Z hc]
     exact fun γ hγ ↦ isBoundedAtImInfty_GSIF hk v γ
 
-theorem GMF_apply {k : ℤ} {N : ℕ} [NeZero N] (hk : 3 ≤ k) (v : Fin 2 → ZMod N) (z : ℍ) :
-    GMF hk v z = G N k v z := rfl
-
 theorem coe_GMF {k : ℤ} {N : ℕ} [NeZero N] (hk : 3 ≤ k) (v : Fin 2 → ZMod N) :
     (⇑(GMF hk v) : ℍ → ℂ) = G N k v := rfl
 

@@ -99,9 +99,6 @@ def vec2 (q : F × F) : Fin 2 → F := ![q.1, q.2]
 def rowAct (g : G) (q : F × F) : F × F :=
   (q.1 * (g : Mat) 0 0 + q.2 * (g : Mat) 1 0, q.1 * (g : Mat) 0 1 + q.2 * (g : Mat) 1 1)
 
-theorem rowAct_apply (g : G) (q : F × F) :
-    rowAct p g q = (q.1 * (g : Mat) 0 0 + q.2 * (g : Mat) 1 0, q.1 * (g : Mat) 0 1 + q.2 * (g : Mat) 1 1) := rfl
-
 theorem vec2_rowAct (g : G) (q : F × F) : vec2 p (rowAct p g q) = Matrix.vecMul (vec2 p q) (g : Mat) := by
   funext j
   fin_cases j <;> simp [vec2, rowAct, Matrix.vecMul, dotProduct, Fin.sum_univ_two]

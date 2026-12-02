@@ -177,31 +177,7 @@ scoped instance instNoZeroSMulDivisors : NoZeroSMulDivisors ℤ_[p] Tp :=
 
 scoped instance instIsTorsionFreeT : Module.IsTorsionFree ℤ_[p] Tp := inferInstance
 
-def toV : Tp →ₗ[ℤ_[p]] RationalTateModule p J := TensorProduct.mk ℤ_[p] ℚ_[p] (TateModule p J) 1
-
-theorem toV_injective : Function.Injective (toV p J) := by
-  rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
-  intro x hx
-  rw [LinearMap.mem_ker] at hx
-  haveI : IsLocalizedModule (nonZeroDivisors ℤ_[p])
-      (TensorProduct.mk ℤ_[p] ℚ_[p] (TateModule p J) 1) := inferInstance
-  obtain ⟨s, hs⟩ := (IsLocalizedModule.eq_zero_iff (nonZeroDivisors ℤ_[p])
-    (TensorProduct.mk ℤ_[p] ℚ_[p] (TateModule p J) 1)).mp hx
-  exact tate_smul_eq_zero p J hs (nonZeroDivisors.ne_zero s.2)
-
 def jHom : EndT →ₐ[ℤ_[p]] EndV := Module.End.baseChangeHom ℤ_[p] ℚ_[p] (TateModule p J)
-
-theorem jHom_toV (f : EndT) (x : Tp) : jHom p J f (toV p J x) = toV p J (f x) := rfl
-
-theorem jHom_injective : Function.Injective (jHom p J) := by
-  intro f g hfg
-  apply LinearMap.ext
-  intro x
-  apply toV_injective p J
-  rw [← jHom_toV, ← jHom_toV, hfg]
-
-theorem rationalHeckeRep_eq (t : HeckeAlg) :
-    rationalHeckeRep p J t = jHom p J (tateHeckeRep p J t) := rfl
 
 theorem jHom_algebraMap (z : ℤ_[p]) :
     jHom p J (algebraMap ℤ_[p] EndT z) = algebraMap ℚ_[p] EndV (z : ℚ_[p]) := by

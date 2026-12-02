@@ -70,30 +70,6 @@ theorem isLevelPStructure_of_map {K F : Type*} [Field K] [Field F] (φ : K →+*
   exact ⟨heq h.equation_P, heq h.equation_Q, hpsi h.preΨ_P, hpsi h.preΨ_Q, hind h.isUnit_indepElt_PQ,
     hind h.isUnit_indepElt_QP⟩
 
-theorem isCyclicKernel_of_map {K F : Type*} [Field K] [Field F] (φ : K →+* F)
-    {W : WeierstrassCurve K} {N : ℕ} {h : Polynomial K}
-    (hh : (W.map φ).IsCyclicKernel N (h.map φ)) : W.IsCyclicKernel N h := by
-  have hinj : Function.Injective φ := φ.injective
-  have hdeg : h.natDegree = (h.map φ).natDegree := (Polynomial.natDegree_map_eq_of_injective hinj h).symm
-  have hcoeff : h.coeff ((N - 1) / 2) = 1 := by
-    apply hinj; rw [← Polynomial.coeff_map, hh.coeff_eq_one, map_one]
-  have hmonic : h.Monic := by
-    rw [Polynomial.Monic, Polynomial.leadingCoeff]
-    have hle : h.natDegree ≤ (N - 1) / 2 := hdeg ▸ hh.natDegree_le
-    rcases hle.lt_or_eq with hlt | heq
-    · exfalso
-      have := Polynomial.coeff_eq_zero_of_natDegree_lt hlt
-      rw [hcoeff] at this; exact one_ne_zero this
-    · rw [heq]; exact hcoeff
-  refine ⟨hdeg ▸ hh.natDegree_le, hcoeff, ?_, ?_⟩
-  · have := hh.dvd_preΨ
-    rw [WeierstrassCurve.map_preΨ] at this
-    exact (Polynomial.map_dvd_map φ hinj hmonic).mp this
-  · intro a ha ha'
-    have := hh.dvd_smulNumerator a ha ha'
-    rw [W.smulNumerator_map φ] at this
-    exact (Polynomial.map_dvd_map φ hinj hmonic).mp this
-
 theorem dvd_of_comb_eq_zero {F : Type*} [Field F] {W : WeierstrassCurve F} {ℓ : ℕ} [Fact ℓ.Prime]
     {P Q : W.toAffine.Point}
     (hP : ℓ • P = 0) (hQ : ℓ • Q = 0) (hP0 : P ≠ 0) (hQP : Q ∉ AddSubgroup.zmultiples P)

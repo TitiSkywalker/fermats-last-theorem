@@ -18,20 +18,3 @@ set_option synthInstance.maxHeartbeats 400000
 set_option maxHeartbeats 800000
 open AlgebraicCurve ModularCurve KaehlerDifferential
 
-theorem ModularCurve.ord_heckeMultiplier_eq_zero_of_evalAt_ne
-    (q : ℕ) [Fact q.Prime] (hq5 : 5 ≤ q) (k : Type*) [Field k] [CharP k q] [IsAlgClosed k]
-    (N ℓ : ℕ) [NeZero N] [NeZero ℓ] [Fact ℓ.Prime] (hℓN : ¬ ℓ ∣ N) (hqN : ¬ q ∣ N) (hqℓ : ℓ ≠ q)
-    (hα : (heckeAlphaC k N ℓ).toRingHom.IsIntegral) (hβ : (heckeBetaC k N ℓ).toRingHom.IsIntegral)
-    [Algebra.IsAlgebraic ↥(IntermediateField.adjoin k ({jGeomGen k N} : Set ↥(modularFunctionFieldC k N))) ↥(modularFunctionFieldC k N)]
-    [FiniteDimensional ↥(IntermediateField.adjoin k ({heckeAlphaC k N ℓ (jGeomGen k N)} : Set ↥(charLDegeneracyRoof k N ℓ))) ↥(charLDegeneracyRoof k N ℓ)]
-    (h : ↥(charLDegeneracyRoof k N ℓ))
-    (hD : KaehlerDifferential.D k ↥(charLDegeneracyRoof k N ℓ) (heckeBetaC k N ℓ (jGeomGen k N))
-          = h • pullbackDiff (heckeAlphaC k N ℓ) (KaehlerDifferential.D k ↥(modularFunctionFieldC k N) (jGeomGen k N)))
-    (hDα : KaehlerDifferential.D k ↥(charLDegeneracyRoof k N ℓ) (heckeAlphaC k N ℓ (jGeomGen k N)) ≠ 0)
-    (hDβ : KaehlerDifferential.D k ↥(charLDegeneracyRoof k N ℓ) (heckeBetaC k N ℓ (jGeomGen k N)) ≠ 0)
-    (y : Place k ↥(charLDegeneracyRoof k N ℓ))
-    (hyα : heckeAlphaC k N ℓ (jGeomGen k N) ∈ y.toValuationSubring)
-    (hyβ : heckeBetaC k N ℓ (jGeomGen k N) ∈ y.toValuationSubring)
-    (h0α : y.evalAt (heckeAlphaC k N ℓ (jGeomGen k N)) ≠ 0) (h1728α : y.evalAt (heckeAlphaC k N ℓ (jGeomGen k N)) ≠ 1728)
-    (h0β : y.evalAt (heckeBetaC k N ℓ (jGeomGen k N)) ≠ 0) (h1728β : y.evalAt (heckeBetaC k N ℓ (jGeomGen k N)) ≠ 1728) :
-    y.ord h = 0 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_ord_heckeMultiplier_eq_zero_of_evalAt_ne.solution

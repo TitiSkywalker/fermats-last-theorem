@@ -67,9 +67,6 @@ def finPart (x : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K)ˣ where
 theorem archPart_val (x : (AdeleRing (𝓞 K) K)ˣ) :
     ((archPart x : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) = ((x : AdeleRing (𝓞 K) K).1, 1) := rfl
 
-theorem finPart_val (x : (AdeleRing (𝓞 K) K)ˣ) :
-    ((finPart x : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) = (1, (x : AdeleRing (𝓞 K) K).2) := rfl
-
 theorem archPart_mul_finPart (x : (AdeleRing (𝓞 K) K)ˣ) : archPart x * finPart x = x :=
   Units.ext (Prod.ext (mul_one _) (one_mul _))
 

@@ -1011,9 +1011,6 @@ theorem aeval_algebraMap_eq (u : A) (g : ℤ[X]) (r : ℤ) :
   rw [Polynomial.aeval_def, Polynomial.aeval_def, Polynomial.hom_eval₂]
   exact congrArg (fun f : ℤ →+* Aaway A r => eval₂ f (algebraMap A (Aaway A r) u) g) (Subsingleton.elim _ _)
 
-theorem ringHom_away_ext {r : ℤ} {X : Type*} [CommRing X] (f₁ f₂ : Localization.Away r →+* X) : f₁ = f₂ :=
-  IsLocalization.ringHom_ext (Submonoid.powers r) (Subsingleton.elim _ _)
-
 theorem dvd_of_irreducible_of_root {k K : Type*} [Field k] [Field K] [Algebra k K] {q r : k[X]} (hq : Irreducible q)
     {β : K} (hqβ : aeval β q = 0) (hrβ : aeval β r = 0) : q ∣ r := by
   have hmin : minpoly k β ∣ q := minpoly.dvd k β hqβ

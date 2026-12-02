@@ -52,51 +52,11 @@ attribute [local instance] NumberField.AdelicHaar.borelSpace_glBorel
 open scoped Pointwise ENNReal
 open AutomorphicForm
 
-theorem T6B.enorm_integral_mul_sq_le {α : Type*} [MeasurableSpace α] (μ : Measure α) (u f : α → ℂ)
-    (hu : AEMeasurable (fun a => ‖u a‖ₑ) μ) (hf : AEMeasurable (fun a => ‖f a‖ₑ) μ) :
-    ‖∫ a, u a * f a ∂μ‖ₑ ^ 2 ≤ (∫⁻ a, ‖u a‖ₑ ^ 2 * ‖f a‖ₑ ∂μ) * ∫⁻ a, ‖f a‖ₑ ∂μ := by
-  have hhalf : ∀ x : ℝ≥0∞, (x ^ (1 / 2 : ℝ)) ^ 2 = x := fun x => by
-    rw [← ENNReal.rpow_natCast, ← ENNReal.rpow_mul]; norm_num
-  have hhalf' : ∀ x : ℝ≥0∞, (x ^ (1 / 2 : ℝ)) ^ (2 : ℝ) = x := fun x => by
-    rw [← ENNReal.rpow_mul]; norm_num
-  have htwo : ∀ x : ℝ≥0∞, x ^ (2 : ℝ) = x ^ 2 := fun x => by
-    rw [← ENNReal.rpow_natCast]; norm_num
-  have h1 : ‖∫ a, u a * f a ∂μ‖ₑ ≤ ∫⁻ a, (‖u a‖ₑ * ‖f a‖ₑ ^ (1 / 2 : ℝ)) * ‖f a‖ₑ ^ (1 / 2 : ℝ) ∂μ := by
-    refine (enorm_integral_le_lintegral_enorm _).trans (le_of_eq (lintegral_congr fun a => ?_))
-    rw [enorm_mul, mul_assoc, ← pow_two, hhalf]
-  have h2 := ENNReal.lintegral_mul_le_Lp_mul_Lq μ Real.HolderConjugate.two_two
-    (f := fun a => ‖u a‖ₑ * ‖f a‖ₑ ^ (1 / 2 : ℝ)) (g := fun a => ‖f a‖ₑ ^ (1 / 2 : ℝ))
-    (hu.mul (hf.pow_const _)) (hf.pow_const _)
-  have hA : (∫⁻ a, (‖u a‖ₑ * ‖f a‖ₑ ^ (1 / 2 : ℝ)) ^ (2 : ℝ) ∂μ) = ∫⁻ a, ‖u a‖ₑ ^ 2 * ‖f a‖ₑ ∂μ := by
-    refine lintegral_congr fun a => ?_
-    rw [ENNReal.mul_rpow_of_nonneg _ _ (by norm_num), hhalf', htwo]
-  have hB : (∫⁻ a, (‖f a‖ₑ ^ (1 / 2 : ℝ)) ^ (2 : ℝ) ∂μ) = ∫⁻ a, ‖f a‖ₑ ∂μ :=
-    lintegral_congr fun a => hhalf' _
-  have h3 : ‖∫ a, u a * f a ∂μ‖ₑ ≤
-      (∫⁻ a, ‖u a‖ₑ ^ 2 * ‖f a‖ₑ ∂μ) ^ (1 / 2 : ℝ) * (∫⁻ a, ‖f a‖ₑ ∂μ) ^ (1 / 2 : ℝ) := by
-    refine h1.trans ?_
-    have h2' := h2
-    simp only [Pi.mul_apply] at h2'
-    rwa [hA, hB] at h2'
-  calc ‖∫ a, u a * f a ∂μ‖ₑ ^ 2
-      ≤ ((∫⁻ a, ‖u a‖ₑ ^ 2 * ‖f a‖ₑ ∂μ) ^ (1 / 2 : ℝ) * (∫⁻ a, ‖f a‖ₑ ∂μ) ^ (1 / 2 : ℝ)) ^ 2 :=
-        pow_le_pow_left' h3 2
-    _ = _ := by rw [mul_pow, hhalf, hhalf]
-
 theorem T6B.iSup_ofReal_min_natCast (r : ℝ) (hr : 0 ≤ r) :
     (⨆ n : ℕ, ENNReal.ofReal (min r n)) = ENNReal.ofReal r := by
   refine le_antisymm (iSup_le fun n => ENNReal.ofReal_le_ofReal (min_le_left _ _)) ?_
   refine le_iSup_of_le ⌈r⌉₊ ?_
   rw [min_eq_left (Nat.le_ceil r)]
-
-theorem T6B.enorm_integral_mul_sq_le' {α : Type*} [MeasurableSpace α] (μ : Measure α) (u f : α → ℂ)
-    (hu : AEStronglyMeasurable u μ) (hf : AEStronglyMeasurable f μ) :
-    ‖∫ a, u a * f a ∂μ‖ₑ ^ 2 ≤ (∫⁻ a, ENNReal.ofReal (‖u a‖ ^ 2) * ‖f a‖ₑ ∂μ) * ∫⁻ a, ‖f a‖ₑ ∂μ := by
-  have h := T6B.enorm_integral_mul_sq_le μ u f hu.enorm hf.enorm
-  refine h.trans (le_of_eq ?_)
-  congr 1
-  refine lintegral_congr fun a => ?_
-  rw [← ofReal_norm_eq_enorm, ENNReal.ofReal_pow (norm_nonneg _)]
 
 theorem T6B.setLIntegral_ofReal_norm_sq_comp_mul_eq (K : Type) [Field K] [NumberField K]
     (α β : ℝ) (Φ : Set (AdelicGL2 (𝓞 K) K))

@@ -85,9 +85,6 @@ private theorem _root_.R4CartanWindow.one_lt_absNorm : (1 : ℝ) < (Ideal.absNor
   exact_mod_cast NumberField.HeightOneSpectrum.one_lt_absNorm v
 
 p2m_export "R4CartanWindow" "one_lt_absNorm"
-theorem norm_uniformiser_pos {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) : 0 < ‖(ϖ : Kv)‖ :=
-  norm_pos_iff.2 (uniformiser_ne_zero K v hϖ)
-
 theorem norm_uniformiser_lt_one {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) : ‖(ϖ : Kv)‖ < 1 := by
   rw [norm_uniformiser K v hϖ]
   exact inv_lt_one_of_one_lt₀ (one_lt_absNorm K v)

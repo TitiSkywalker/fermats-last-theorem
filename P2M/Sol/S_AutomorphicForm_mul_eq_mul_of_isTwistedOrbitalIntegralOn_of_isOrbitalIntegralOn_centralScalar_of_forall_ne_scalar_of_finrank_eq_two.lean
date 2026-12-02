@@ -78,18 +78,6 @@ theorem map_congr_gl {f g : R →+* S} (h : ∀ r, f r = g r) (x : GL (Fin 2) R)
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   exact h _
 
-theorem det_map_gl (f : R →+* S) (x : GL (Fin 2) R) :
-    Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.map f x) = Units.map (f : R →* S) (Matrix.GeneralLinearGroup.det x) := by
-  refine Units.ext ?_
-  show Matrix.det (f.mapMatrix (x : Matrix (Fin 2) (Fin 2) R)) = f (Matrix.det (x : Matrix (Fin 2) (Fin 2) R))
-  exact (RingHom.map_det f _).symm
-
-theorem det_sc (c : Rˣ) : Matrix.GeneralLinearGroup.det (sc c) = c * c := by
-  refine Units.ext ?_
-  show Matrix.det ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = (c : R) * c
-  rw [show ((Matrix.GeneralLinearGroup.scalar (Fin 2) c : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) =
-      Matrix.scalar (Fin 2) (c : R) from rfl, Matrix.scalar_apply, Matrix.det_diagonal, Fin.prod_univ_two]
-
 end LinearAlgebra
 
 section Tensor
@@ -100,17 +88,6 @@ variable (K L : Type) [Field K] [Field L] [Algebra K L]
 theorem sigmaTensor_tmul (l : L) (a : A) : sigmaTensor K L A σ (l ⊗ₜ a) = σ l ⊗ₜ a := by
   simp [sigmaTensor]
 
-theorem sigmaTensor_includeRight (a : A) :
-    sigmaTensor K L A σ ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) a) =
-      (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) a := by
-  simp [sigmaTensor]
-
-theorem sigmaGL_toTensorGL (g : GL (Fin 2) A) : sigmaGL K L A σ (toTensorGL K L A g) = toTensorGL K L A g := by
-  ext i j
-  change sigmaTensor K L A σ ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom ((g : Matrix (Fin 2) (Fin 2) A) i j)) =
-    (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom ((g : Matrix (Fin 2) (Fin 2) A) i j)
-  exact sigmaTensor_includeRight K L σ A _
-
 theorem sigmaGL_map_includeLeft (δ₀ : GL (Fin 2) L) :
     sigmaGL K L A σ (Matrix.GeneralLinearGroup.map (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] A) δ₀) =
       Matrix.GeneralLinearGroup.map (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] A)
@@ -118,10 +95,6 @@ theorem sigmaGL_map_includeLeft (δ₀ : GL (Fin 2) L) :
   ext i j
   change sigmaTensor K L A σ (((δ₀ : Matrix (Fin 2) (Fin 2) L) i j) ⊗ₜ[K] (1 : A)) = (σ ((δ₀ : Matrix (Fin 2) (Fin 2) L) i j)) ⊗ₜ[K] (1 : A)
   exact sigmaTensor_tmul K L σ A _ _
-
-theorem coe_toTensorGL (g : GL (Fin 2) A) :
-    ((toTensorGL K L A g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
-      (g : Matrix (Fin 2) (Fin 2) A).map (fun a => (1 : L) ⊗ₜ[K] a) := rfl
 
 theorem toTensorGL_scalar (c : Aˣ) :
     toTensorGL K L A (sc c) =
@@ -153,16 +126,6 @@ theorem normString_two (h2 : Module.finrank K L = 2) (δ : GL (Fin 2) (L ⊗[K] 
   unfold normString
   rw [h2]
   simp [List.range_succ]
-
-theorem continuous_toTensorGL' [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A] : Continuous (toTensorGL K L A) := by
-  refine Continuous.units_map _ ?_
-  have h : Continuous fun a : A => a • (1 : L ⊗[K] A) := continuous_id.fun_smul continuous_const
-  have h' : Continuous (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) := by
-    refine h.congr fun a => ?_
-    rw [← Algebra.algebraMap_eq_smul_one]
-    rfl
-  change Continuous fun M : Matrix (Fin 2) (Fin 2) A => M.map ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom)
-  exact continuous_id.matrix_map h'
 
 theorem forall_not_isSigmaConjugate_mul_scalar_iff (δ : GL (Fin 2) (L ⊗[K] A)) (ζ : (L ⊗[K] A)ˣ) :
     (∀ z : (L ⊗[K] A)ˣ, ¬ IsSigmaConjugate K L A σ (δ * sc ζ) (sc z)) ↔
@@ -277,40 +240,6 @@ theorem archEval_tensorArch_map_includeLeft (w : InfinitePlace K) (δ₀ : GL (F
       (tensorArchHom K L (l ⊗ₜ[K] (1 : AdeleRing (𝓞 K) K))) = l ⊗ₜ[K] (1 : w.Completion)
   rw [tensorArchHom_tmul]
   rfl
-
-theorem nonempty_extension (v : HeightOneSpectrum (𝓞 K)) : Nonempty (v.Extension (𝓞 L)) := by
-  by_contra h
-  rw [not_nonempty_iff] at h
-  have := Ideal.sum_ramification_inertia_extensions (𝓞 K) K L (𝓞 L) v
-  simp at this
-  exact Module.finrank_pos.ne' this.symm
-
-theorem one_tmul_mem_semiLocalIntegers_iff (v : HeightOneSpectrum (𝓞 K)) (a : v.adicCompletion K) :
-    (1 : L) ⊗ₜ[K] a ∈ semiLocalIntegers K L v ↔ a ∈ v.adicCompletionIntegers K := by
-  constructor
-  · intro h
-    rw [semiLocalIntegers_eq_preimage, Set.mem_preimage, semiLocalHomeomorph_eq] at h
-    obtain ⟨w⟩ := nonempty_extension K L v
-    have hw := h w (Set.mem_univ w)
-    change (HeightOneSpectrum.adicCompletion.baseChange K L (𝓞 L) v ((1 : L) ⊗ₜ[K] a)) w ∈
-      (w.1.adicCompletionIntegers L : Set (w.1.adicCompletion L)) at hw
-    rw [HeightOneSpectrum.adicCompletion.baseChange_tmul_apply, map_one, one_mul] at hw
-    change HeightOneSpectrum.Extension.adicCompletionSemialgHom K L w a ∈ w.1.adicCompletionIntegers L at hw
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers, HeightOneSpectrum.Extension.valued_adicCompletionSemialgHom] at hw
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers]
-    exact (pow_le_one_iff (HeightOneSpectrum.ramificationIdx_ne_zero (𝓞 K) (𝓞 L)
-      (algebraMap_injective_of_field_isFractionRing (𝓞 K) (𝓞 L) K L) w.1)).1 hw
-  · intro ha
-    exact ⟨(1 : 𝓞 L) ⊗ₜ ⟨a, ha⟩, by rw [HeightOneSpectrum.tensorAdicCompletionIntegersTo_tmul, map_one]⟩
-
-theorem toTensorGL_mem_semiLocalIntegralSet_iff (v : HeightOneSpectrum (𝓞 K)) (g : Gv K v) :
-    toTensorGL K L (v.adicCompletion K) g ∈ semiLocalIntegralSet K L v ↔ g ∈ localIntegralSet K v := by
-  rw [mem_localIntegralSet]
-  show (∀ i j, ((toTensorGL K L (v.adicCompletion K) g : Gsl K L v) : Matrix (Fin 2) (Fin 2) _) i j ∈ semiLocalIntegers K L v) ∧
-      (∀ i j, (((toTensorGL K L (v.adicCompletion K) g)⁻¹ : Gsl K L v) : Matrix (Fin 2) (Fin 2) _) i j ∈
-        semiLocalIntegers K L v) ↔ _
-  rw [← map_inv]
-  simp only [coe_toTensorGL, Matrix.map_apply, one_tmul_mem_semiLocalIntegers_iff]
 
 end Places
 

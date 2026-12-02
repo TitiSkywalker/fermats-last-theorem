@@ -67,55 +67,7 @@ theorem isUnit_natCast_of_coprime (A : ValuationSubring L) {q m : ℕ} (hq : A.L
     exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hm) (Ideal.mul_mem_left _ _ hqA)
   exact (IsLocalRing.maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
 
-theorem apply_eq_pow_of_isFrobeniusAt (A : ValuationSubring L) (σ : L ≃ₐ[K] L) (q : ℕ)
-    (hσ : A.IsFrobeniusAt σ q) (hq : A.LiesOverPrime q) {m : ℕ} (hm : m ≠ 0) (hmq : Nat.Coprime m q)
-    (μ : L) (hμ : μ ^ m = 1) : σ μ = μ ^ q := by
-  obtain ⟨hσD, hfrob⟩ := hσ
-  have hμA : μ ∈ A := mem_of_pow_eq_one A hm hμ
-  have hσμ : (σ μ) ^ m = 1 := by rw [← map_pow, hμ, map_one]
-  have hσμA : σ μ ∈ A := mem_of_pow_eq_one A hm hσμ
-  have hx : (⟨σ μ, hσμA⟩ : A) ^ m = 1 := Subtype.ext (by
-    rw [SubmonoidClass.coe_pow, OneMemClass.coe_one]; exact hσμ)
-  have hy : ((⟨μ, hμA⟩ : A) ^ q) ^ m = 1 := Subtype.ext (by
-    rw [SubmonoidClass.coe_pow, SubmonoidClass.coe_pow, OneMemClass.coe_one, ← pow_mul, mul_comm, pow_mul]
-    change (μ ^ m) ^ q = 1
-    rw [hμ, one_pow])
-
-  have hsmul : ((⟨σ, hσD⟩ : A.decompositionSubgroup K) • (⟨μ, hμA⟩ : A)) = ⟨σ μ, hσμA⟩ :=
-    Subtype.ext rfl
-  have hxy : (⟨σ μ, hσμA⟩ : A) - (⟨μ, hμA⟩ : A) ^ q ∈ IsLocalRing.maximalIdeal A := by
-    have h1 := hfrob (IsLocalRing.residue A ⟨μ, hμA⟩)
-    rw [← IsLocalRing.ResidueField.residue_smul, hsmul, ← map_pow] at h1
-    rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero]
-    exact h1
-  have key := eq_of_pow_eq_one_of_sub_mem hm (isUnit_natCast_of_coprime A hq hmq) _ _ hx hy hxy
-  have := congrArg Subtype.val key
-  simpa using this
-
 end valuation
-
-theorem det_sub_natCast_mem_span_of_isFrobeniusAt {A : Type} [CommRing A] [IsLocalRing A]
-    (ρ : GaloisRepAdic A) {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
-    (hdet : ρ.DetIsCyclotomic p) (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime q)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : P.IsFrobeniusAt σ q) (n : ℕ) :
-    LinearMap.det (ρ.ρ σ) - (q : A) ∈ Ideal.span {((p ^ n : ℕ) : A)} :=
-  hdet.2 n σ q fun μ hμ =>
-    apply_eq_pow_of_isFrobeniusAt P σ q hσ hP (pow_ne_zero n hp.ne_zero)
-      (((Nat.coprime_primes hp hq).mpr hpq).pow_left n) μ hμ
-
-theorem det_eq_natCast_of_isFrobeniusAt {A : Type} [CommRing A] [IsLocalRing A] [IsNoetherianRing A]
-    (ρ : GaloisRepAdic A) {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
-    (hdet : ρ.DetIsCyclotomic p) (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime q)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : P.IsFrobeniusAt σ q) :
-    LinearMap.det (ρ.ρ σ) = (q : A) := by
-  have hmem : LinearMap.det (ρ.ρ σ) - (q : A) ∈ ⨅ i : ℕ, IsLocalRing.maximalIdeal A ^ i := by
-    refine Ideal.mem_iInf.mpr fun i => ?_
-    have h := det_sub_natCast_mem_span_of_isFrobeniusAt ρ hp hq hpq hdet P hP σ hσ i
-    refine (Ideal.span_singleton_le_iff_mem _).mpr ?_ h
-    rw [Nat.cast_pow]
-    exact Ideal.pow_mem_pow hdet.1 i
-  rw [Ideal.iInf_pow_eq_bot_of_isLocalRing _ (IsLocalRing.maximalIdeal.isMaximal A).ne_top] at hmem
-  exact sub_eq_zero.mp hmem
 
 end WCOTDetFrob
 

@@ -30,9 +30,6 @@ p2m_open "AlgebraicCurve.Place~restrict"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] {v : Place K F}
 
-theorem hasValue_zero (v : Place K F) : v.HasValue (0 : F) 0 := by
-  simpa using hasValue_algebraMap v (0 : K)
-
 namespace HasValue p2m_export "AlgebraicCurve.Place.HasValue" "mul inv unique" end HasValue
 namespace HasValue
 p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
@@ -56,11 +53,6 @@ private theorem _root_.AlgebraicCurve.Place.HasValue.neg {g : F} {a : K} (h : v.
 
 end HasValue
 p2m_export "AlgebraicCurve.Place" "HasValue.neg"
-p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
-theorem HasValue.sub {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g - g') (a - a') := by
-  simpa [sub_eq_add_neg] using h.add h'.neg
-
 namespace HasValue
 p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
 private theorem _root_.AlgebraicCurve.Place.HasValue.const_mul {g : F} {a : K} (c : K) (h : v.HasValue g a) :
@@ -121,45 +113,6 @@ end Place
 section TwistedPairs
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-def twistedPairs (E₁ E₂ : Divisor K F) {ι : Type*} (v₁ v₂ : ι → Place K F) (t₁ t₂ : ι → F)
-    (lam : ι → K) : Submodule K (F × F) where
-  carrier := {p | p.1 ∈ riemannRochSpace E₁ ∧ p.2 ∈ riemannRochSpace E₂ ∧
-    ∀ i, ∃ c : K, (v₁ i).HasValue (t₁ i * p.1) (lam i * c) ∧ (v₂ i).HasValue (t₂ i * p.2) c}
-  zero_mem' := ⟨Submodule.zero_mem _, Submodule.zero_mem _, fun i =>
-    ⟨0, by simpa using Place.hasValue_zero (v₁ i), by simpa using Place.hasValue_zero (v₂ i)⟩⟩
-  add_mem' := by
-    rintro p q ⟨hp1, hp2, hp⟩ ⟨hq1, hq2, hq⟩
-    refine ⟨Submodule.add_mem _ hp1 hq1, Submodule.add_mem _ hp2 hq2, fun i => ?_⟩
-    obtain ⟨c, hc1, hc2⟩ := hp i
-    obtain ⟨d, hd1, hd2⟩ := hq i
-    refine ⟨c + d, ?_, ?_⟩
-    · simpa [mul_add] using hc1.add hd1
-    · simpa [mul_add] using hc2.add hd2
-  smul_mem' := by
-    rintro a p ⟨hp1, hp2, hp⟩
-    refine ⟨Submodule.smul_mem _ a hp1, Submodule.smul_mem _ a hp2, fun i => ?_⟩
-    obtain ⟨c, hc1, hc2⟩ := hp i
-    refine ⟨a * c, ?_, ?_⟩
-    · have := hc1.const_mul a
-      rw [Prod.smul_fst, mul_smul_comm]
-      convert this using 1
-      ring
-    · have := hc2.const_mul a
-      rw [Prod.smul_snd, mul_smul_comm]
-      exact this
-
-theorem mem_twistedPairs_iff {E₁ E₂ : Divisor K F} {ι : Type*} {v₁ v₂ : ι → Place K F}
-    {t₁ t₂ : ι → F} {lam : ι → K} {p : F × F} :
-    p ∈ twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam ↔ p.1 ∈ riemannRochSpace E₁ ∧ p.2 ∈ riemannRochSpace E₂ ∧
-      ∀ i, ∃ c : K, (v₁ i).HasValue (t₁ i * p.1) (lam i * c) ∧ (v₂ i).HasValue (t₂ i * p.2) c :=
-  Iff.rfl
-
-theorem twistedPairs_le_comp {E₁ E₂ : Divisor K F} {ι ι' : Type*} (v₁ v₂ : ι → Place K F)
-    (t₁ t₂ : ι → F) (lam : ι → K) (u : ι' → ι) :
-    twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam
-      ≤ twistedPairs E₁ E₂ (v₁ ∘ u) (v₂ ∘ u) (t₁ ∘ u) (t₂ ∘ u) (lam ∘ u) :=
-  fun _ ⟨h1, h2, h⟩ => ⟨h1, h2, fun i => h (u i)⟩
 
 end TwistedPairs
 
@@ -279,14 +232,6 @@ theorem degree_eq_sum_divisorPoints [IsAlgClosed k] [DecidableEq (RatFunc k)] (E
   · simp only [Finset.mem_image, not_exists, not_and]
     exact fun a _ h => placeOfPoint_ne_placeInfty k a h
 
-theorem degree_eq_sum_of_subset [IsAlgClosed k] [DecidableEq (RatFunc k)] {E : Divisor k (RatFunc k)}
-    {S : Finset k} (hS : divisorPoints k E ⊆ S) :
-    E.degree = (∑ a ∈ S, E (placeOfPoint k a)) + E (placeInfty k) := by
-  rw [degree_eq_sum_divisorPoints, Finset.sum_subset hS]
-  intro a _ ha
-  rw [mem_divisorPoints, not_not] at ha
-  exact ha
-
 end Points
 
 end RationalFunctionField
@@ -335,39 +280,6 @@ theorem ord_placeInfty_div_divisorFn [DecidableEq (RatFunc k)] (E : Divisor k (R
     ord_placeInfty_divisorFn]
   ring
 
-theorem exists_eq_algebraMap_of_forall_ord_nonneg [IsAlgClosed k] {f : RatFunc k}
-    (hf : ∀ a : k, 0 ≤ (placeOfPoint k a).ord f) :
-    ∃ P : k[X], f = algebraMap k[X] (RatFunc k) P := by
-  have key : f = algebraMap k[X] (RatFunc k) f.num / algebraMap k[X] (RatFunc k) f.denom :=
-    (RatFunc.num_div_denom f).symm
-  suffices hden : f.denom = 1 by
-    refine ⟨f.num, ?_⟩
-    rw [key, hden, map_one, div_one, RatFunc.num_algebraMap]
-  by_contra hden
-  have hdeg : f.denom.degree ≠ 0 := by
-    intro h0
-    apply hden
-    have h1 : f.denom.natDegree = 0 := natDegree_eq_zero_iff_degree_le_zero.mpr h0.le
-    exact (RatFunc.monic_denom f).natDegree_eq_zero.mp h1
-  obtain ⟨a, ha⟩ := IsAlgClosed.exists_root f.denom hdeg
-  have hnum0 : f.num ≠ 0 := by
-    intro h
-    rw [RatFunc.num_eq_zero_iff] at h
-    subst h
-    exact hden RatFunc.denom_zero
-  have hnum : ¬ f.num.IsRoot a := fun hn =>
-    not_isUnit_X_sub_C a ((RatFunc.isCoprime_num_denom f).isUnit_of_dvd'
-      (dvd_iff_isRoot.mpr hn) (dvd_iff_isRoot.mpr ha))
-  have h1 : rootMultiplicity a f.num = 0 := rootMultiplicity_eq_zero hnum
-  have h2 : 0 < rootMultiplicity a f.denom :=
-    (rootMultiplicity_pos (RatFunc.denom_ne_zero f)).mpr ha
-  have h3 := hf a
-  rw [key, div_eq_mul_inv, (placeOfPoint k a).ord_mul (algebraMap_ne_zero' hnum0)
-      (inv_ne_zero (algebraMap_ne_zero' (RatFunc.denom_ne_zero f))), Place.ord_inv,
-    ord_placeOfPoint_algebraMap a hnum0, ord_placeOfPoint_algebraMap a (RatFunc.denom_ne_zero f), h1] at h3
-  simp only [CharP.cast_eq_zero, zero_add, Left.nonneg_neg_iff] at h3
-  omega
-
 variable [IsAlgClosed k] [DecidableEq (RatFunc k)]
 
 theorem div_divisorFn_mem_riemannRochSpace (E : Divisor k (RatFunc k)) {P : k[X]}
@@ -390,35 +302,6 @@ theorem div_divisorFn_mem_riemannRochSpace (E : Divisor k (RatFunc k)) {P : k[X]
     rw [degree_eq_sum_divisorPoints] at hPd
     linarith
 
-set_option maxHeartbeats 1600000 in
-
-theorem exists_eq_div_divisorFn_of_mem (E : Divisor k (RatFunc k)) {f : RatFunc k}
-    (hf : f ∈ riemannRochSpace E) :
-    ∃ P : k[X], P ∈ degreeLT k (E.degree + 1).toNat ∧
-      f = algebraMap k[X] (RatFunc k) P / divisorFn k E (divisorPoints k E) := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact ⟨0, Submodule.zero_mem _, by simp⟩
-  have hh := divisorFn_ne_zero E (divisorPoints k E)
-  have hg : ∀ a : k, 0 ≤ (placeOfPoint k a).ord (f * divisorFn k E (divisorPoints k E)) := by
-    intro a
-    rw [(placeOfPoint k a).ord_mul hf0 hh, ord_placeOfPoint_divisorFn subset_rfl]
-    have := ((mem_riemannRochSpace_iff.mp hf) (placeOfPoint k a)).resolve_left hf0
-    linarith
-  obtain ⟨P, hP⟩ := exists_eq_algebraMap_of_forall_ord_nonneg hg
-  have hP0 : P ≠ 0 := by
-    rintro rfl
-    rw [map_zero] at hP
-    exact (mul_ne_zero hf0 hh) hP
-  have hfP : f = algebraMap k[X] (RatFunc k) P / divisorFn k E (divisorPoints k E) := by
-    rw [eq_div_iff hh, hP]
-  refine ⟨P, ?_, hfP⟩
-  have hinf := ((mem_riemannRochSpace_iff.mp hf) (placeInfty k)).resolve_left hf0
-  rw [hfP, ord_placeInfty_div_divisorFn _ _ hP0] at hinf
-  have hd := degree_eq_sum_divisorPoints (k := k) E
-  rw [mem_degreeLT_iff_natDegree]
-  right
-  omega
-
 omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
 
 def divDivisorFn (E : Divisor k (RatFunc k)) : k[X] →ₗ[k] RatFunc k :=
@@ -430,32 +313,6 @@ omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
 theorem divDivisorFn_apply (E : Divisor k (RatFunc k)) (P : k[X]) :
     divDivisorFn E P = algebraMap k[X] (RatFunc k) P / divisorFn k E (divisorPoints k E) := by
   simp [divDivisorFn, div_eq_mul_inv]
-
-omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
-theorem divDivisorFn_injective (E : Divisor k (RatFunc k)) : Function.Injective (divDivisorFn E) := by
-  intro P Q hPQ
-  simp only [divDivisorFn_apply] at hPQ
-  exact IsFractionRing.injective k[X] (RatFunc k) ((div_left_inj' (divisorFn_ne_zero E _)).mp hPQ)
-
-def riemannRochSpaceEquiv (E : Divisor k (RatFunc k)) :
-    degreeLT k (E.degree + 1).toNat ≃ₗ[k] riemannRochSpace E :=
-  LinearEquiv.ofBijective
-    ((divDivisorFn E).restrict (p := degreeLT k (E.degree + 1).toNat) (q := riemannRochSpace E)
-      (fun P hP => by
-        rw [divDivisorFn_apply]
-        exact div_divisorFn_mem_riemannRochSpace E hP))
-    ⟨fun P Q h => Subtype.ext (divDivisorFn_injective E (congrArg Subtype.val h)),
-      fun ⟨f, hf⟩ => by
-        obtain ⟨P, hP, rfl⟩ := exists_eq_div_divisorFn_of_mem E hf
-        exact ⟨⟨P, hP⟩, Subtype.ext (by simp [LinearMap.restrict_apply])⟩⟩
-
-omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
-theorem finrank_degreeLT (n : ℕ) : Module.finrank k (degreeLT k n) = n := by
-  rw [LinearEquiv.finrank_eq (degreeLTEquiv k n), Module.finrank_fin_fun]
-
-theorem finrank_riemannRochSpace (E : Divisor k (RatFunc k)) :
-    Module.finrank k (riemannRochSpace E) = (E.degree + 1).toNat := by
-  rw [← (riemannRochSpaceEquiv E).finrank_eq, finrank_degreeLT]
 
 end RiemannRoch
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve"
@@ -590,22 +447,6 @@ theorem wEvalAt_surjective {a w : ι → k} (ha : Function.Injective a) (hw : �
 variable {V₁ V₂ W : Type*} [AddCommGroup V₁] [Module k V₁] [AddCommGroup V₂] [Module k V₂]
   [AddCommGroup W] [Module k W]
 
-omit [Fintype ι] [DecidableEq ι] in
-theorem finrank_ker_coprod_neg_add [FiniteDimensional k V₁] [FiniteDimensional k V₂] [FiniteDimensional k W]
-    (e₁ : V₁ →ₗ[k] W) (e₂ : V₂ →ₗ[k] W) (h : Function.Surjective e₁ ∨ Function.Surjective e₂) :
-    Module.finrank k (LinearMap.ker (e₁.coprod (-e₂))) + Module.finrank k W
-      = Module.finrank k V₁ + Module.finrank k V₂ := by
-  have hsurj : LinearMap.range (e₁.coprod (-e₂)) = ⊤ := by
-    rw [LinearMap.range_coprod]
-    rcases h with h | h
-    · rw [LinearMap.range_eq_top.mpr h, top_sup_eq]
-    · have : LinearMap.range (-e₂) = ⊤ := by
-        rw [LinearMap.range_neg, LinearMap.range_eq_top.mpr h]
-      rw [this, sup_top_eq]
-  have hrn := LinearMap.finrank_range_add_finrank_ker (e₁.coprod (-e₂))
-  rw [hsurj, finrank_top, Module.finrank_prod] at hrn
-  omega
-
 end Interp
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve"
 
@@ -633,105 +474,7 @@ theorem hasValue_twist' (E : Divisor k (RatFunc k)) (b : k) (P : k[X]) :
 def twistFn (E : Divisor k (RatFunc k)) (b : k) : RatFunc k :=
   (RatFunc.X - RatFunc.C b) ^ (E (placeOfPoint k b))
 
-set_option maxHeartbeats 1600000 in
-
-theorem twistedPairs_eq_map (E₁ E₂ : Divisor k (RatFunc k)) (a b : ι → k) (lam : ι → k) :
-    twistedPairs E₁ E₂ (fun i => placeOfPoint k (a i)) (fun i => placeOfPoint k (b i))
-        (fun i => twistFn E₁ (a i)) (fun i => twistFn E₂ (b i)) lam
-      = Submodule.map
-          ((divDivisorFn E₁ ∘ₗ (degreeLT k (E₁.degree + 1).toNat).subtype).prodMap
-            (divDivisorFn E₂ ∘ₗ (degreeLT k (E₂.degree + 1).toNat).subtype))
-          (LinearMap.ker
-            ((wEvalAt a (fun i => twistWeight E₁ (a i)) (E₁.degree + 1).toNat).coprod
-              (-(wEvalAt b (fun i => lam i * twistWeight E₂ (b i)) (E₂.degree + 1).toNat)))) := by
-  ext ⟨g₁, g₂⟩
-  simp only [twistFn, mem_twistedPairs_iff, Submodule.mem_map, LinearMap.mem_ker, LinearMap.coprod_apply,
-    LinearMap.neg_apply, LinearMap.prodMap_apply, LinearMap.coe_comp, Function.comp_apply,
-    Submodule.coe_subtype, divDivisorFn_apply, Prod.mk.injEq, Prod.exists]
-  constructor
-  · rintro ⟨hg₁, hg₂, hnode⟩
-    obtain ⟨P₁, hP₁, rfl⟩ := exists_eq_div_divisorFn_of_mem E₁ hg₁
-    obtain ⟨P₂, hP₂, rfl⟩ := exists_eq_div_divisorFn_of_mem E₂ hg₂
-    refine ⟨⟨P₁, hP₁⟩, ⟨P₂, hP₂⟩, ?_, rfl, rfl⟩
-    ext i
-    obtain ⟨c, hc₁, hc₂⟩ := hnode i
-    have h₁ := hc₁.unique (hasValue_twist' E₁ (a i) P₁)
-    have h₂ := hc₂.unique (hasValue_twist' E₂ (b i) P₂)
-    simp only [Pi.add_apply, Pi.neg_apply, wEvalAt_apply, Pi.zero_apply]
-    rw [mul_assoc, ← h₂, ← h₁, add_neg_cancel]
-  · rintro ⟨P₁, P₂, hker, rfl, rfl⟩
-    refine ⟨div_divisorFn_mem_riemannRochSpace E₁ P₁.2, div_divisorFn_mem_riemannRochSpace E₂ P₂.2,
-      fun i => ?_⟩
-    refine ⟨twistWeight E₂ (b i) * (P₂ : k[X]).eval (b i), ?_, hasValue_twist' E₂ (b i) _⟩
-    have hi := congrFun hker i
-    simp only [Pi.add_apply, Pi.neg_apply, wEvalAt_apply, Pi.zero_apply, add_neg_eq_zero] at hi
-    have := hasValue_twist' E₁ (a i) (P₁ : k[X])
-    rwa [hi, mul_assoc] at this
-
-theorem finiteDimensional_twistedPairs (E₁ E₂ : Divisor k (RatFunc k)) (a b : ι → k) (lam : ι → k) :
-    FiniteDimensional k
-      (twistedPairs E₁ E₂ (fun i => placeOfPoint k (a i)) (fun i => placeOfPoint k (b i))
-        (fun i => twistFn E₁ (a i)) (fun i => twistFn E₂ (b i)) lam) := by
-  rw [twistedPairs_eq_map E₁ E₂ a b lam]
-  infer_instance
-
 variable [Fintype ι] [DecidableEq ι]
-
-set_option maxHeartbeats 1600000 in
-
-theorem finrank_twistedPairs_add_card (E₁ E₂ : Divisor k (RatFunc k))
-    (a b : ι → k) (ha : Function.Injective a) (hb : Function.Injective b)
-    (lam : ι → k) (hlam : ∀ i, lam i ≠ 0)
-    (hcard : Fintype.card ι ≤ max (E₁.degree + 1).toNat (E₂.degree + 1).toNat) :
-    Module.finrank k (twistedPairs E₁ E₂ (fun i => placeOfPoint k (a i)) (fun i => placeOfPoint k (b i))
-        (fun i => twistFn E₁ (a i)) (fun i => twistFn E₂ (b i)) lam)
-      + Fintype.card ι = (E₁.degree + 1).toNat + (E₂.degree + 1).toNat := by
-  rw [twistedPairs_eq_map E₁ E₂ a b lam]
-  have hinj : Function.Injective
-      ((divDivisorFn E₁ ∘ₗ (degreeLT k (E₁.degree + 1).toNat).subtype).prodMap
-        (divDivisorFn E₂ ∘ₗ (degreeLT k (E₂.degree + 1).toNat).subtype)) :=
-    Function.Injective.prodMap ((divDivisorFn_injective E₁).comp Subtype.val_injective)
-      ((divDivisorFn_injective E₂).comp Subtype.val_injective)
-  rw [← (Submodule.equivMapOfInjective _ hinj _).finrank_eq]
-  have key := finrank_ker_coprod_neg_add
-    (wEvalAt a (fun i => twistWeight E₁ (a i)) (E₁.degree + 1).toNat)
-    (wEvalAt b (fun i => lam i * twistWeight E₂ (b i)) (E₂.degree + 1).toNat) ?_
-  · rw [finrank_degreeLT, finrank_degreeLT, Module.finrank_fintype_fun_eq_card] at key
-    exact key
-  · rcases le_max_iff.mp hcard with h | h
-    · left
-      exact wEvalAt_surjective ha (fun i => twistWeight_ne_zero E₁ (a i)) h
-    · right
-      exact wEvalAt_surjective hb (fun i => mul_ne_zero (hlam i) (twistWeight_ne_zero E₂ (b i))) h
-
-set_option maxHeartbeats 1600000 in
-omit [DecidableEq ι] in
-
-theorem finrank_twistedPairs_add_min_le (E₁ E₂ : Divisor k (RatFunc k))
-    (a b : ι → k) (ha : Function.Injective a) (hb : Function.Injective b)
-    (lam : ι → k) (hlam : ∀ i, lam i ≠ 0) :
-    Module.finrank k (twistedPairs E₁ E₂ (fun i => placeOfPoint k (a i)) (fun i => placeOfPoint k (b i))
-        (fun i => twistFn E₁ (a i)) (fun i => twistFn E₂ (b i)) lam)
-      + min (Fintype.card ι) (max (E₁.degree + 1).toNat (E₂.degree + 1).toNat)
-      ≤ (E₁.degree + 1).toNat + (E₂.degree + 1).toNat := by
-  set m := min (Fintype.card ι) (max (E₁.degree + 1).toNat (E₂.degree + 1).toNat) with hm
-  let u : Fin m ↪ ι := (Fin.castLEEmb (min_le_left _ _)).trans (Fintype.equivFin ι).symm.toEmbedding
-  have hle := twistedPairs_le_comp (E₁ := E₁) (E₂ := E₂)
-    (fun i => placeOfPoint k (a i)) (fun i => placeOfPoint k (b i))
-    (fun i => twistFn E₁ (a i)) (fun i => twistFn E₂ (b i)) lam u
-  have heq := finrank_twistedPairs_add_card E₁ E₂ (a ∘ u) (b ∘ u)
-    (ha.comp u.injective) (hb.comp u.injective) (lam ∘ u) (fun i => hlam (u i))
-    (by rw [Fintype.card_fin]; exact min_le_right _ _)
-  rw [Fintype.card_fin] at heq
-  haveI : FiniteDimensional k (twistedPairs E₁ E₂ ((fun i => placeOfPoint k (a i)) ∘ u)
-      ((fun i => placeOfPoint k (b i)) ∘ u) ((fun i => twistFn E₁ (a i)) ∘ u) ((fun i => twistFn E₂ (b i)) ∘ u)
-      (lam ∘ u)) :=
-    finiteDimensional_twistedPairs E₁ E₂ (a ∘ u) (b ∘ u) (lam ∘ u)
-  have hmono := Submodule.finrank_mono hle
-  change Module.finrank k _ ≤ Module.finrank k
-    (twistedPairs E₁ E₂ (fun i => placeOfPoint k ((a ∘ u) i)) (fun i => placeOfPoint k ((b ∘ u) i))
-      (fun i => twistFn E₁ ((a ∘ u) i)) (fun i => twistFn E₂ ((b ∘ u) i)) (lam ∘ u)) at hmono
-  omega
 
 end Nodes
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve"
@@ -823,45 +566,6 @@ section CongrTwisted
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 variable (e : F ≃+* F') (he : ∀ a : K, e (algebraMap K F a) = algebraMap K F' a)
 
-set_option maxHeartbeats 1600000 in
-
-theorem twistedPairs_mapDomain_congrEquiv (E₁ E₂ : Divisor K F) {ι : Type*} (v₁ v₂ : ι → Place K F)
-    (t₁ t₂ : ι → F) (lam : ι → K) :
-    twistedPairs (Finsupp.mapDomain (Place.congrEquiv e he) E₁) (Finsupp.mapDomain (Place.congrEquiv e he) E₂)
-        (fun i => Place.congrEquiv e he (v₁ i)) (fun i => Place.congrEquiv e he (v₂ i))
-        (fun i => e (t₁ i)) (fun i => e (t₂ i)) lam
-      = Submodule.map (((AlgEquiv.ofRingEquiv (f := e) he).toLinearEquiv.prodCongr
-          (AlgEquiv.ofRingEquiv (f := e) he).toLinearEquiv) : F × F →ₗ[K] F' × F')
-          (twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam) := by
-  ext ⟨g₁', g₂'⟩
-  obtain ⟨g₁, rfl⟩ := e.surjective g₁'
-  obtain ⟨g₂, rfl⟩ := e.surjective g₂'
-  have hmem : (e g₁, e g₂) ∈ Submodule.map (((AlgEquiv.ofRingEquiv (f := e) he).toLinearEquiv.prodCongr
-          (AlgEquiv.ofRingEquiv (f := e) he).toLinearEquiv) : F × F →ₗ[K] F' × F')
-          (twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam) ↔ (g₁, g₂) ∈ twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam := by
-    constructor
-    · rintro ⟨⟨f₁, f₂⟩, hf, hfe⟩
-      have h1 : e f₁ = e g₁ := congrArg Prod.fst hfe
-      have h2 : e f₂ = e g₂ := congrArg Prod.snd hfe
-      obtain rfl := e.injective h1
-      obtain rfl := e.injective h2
-      exact hf
-    · intro h
-      exact ⟨(g₁, g₂), h, rfl⟩
-  rw [hmem, mem_twistedPairs_iff, mem_twistedPairs_iff,
-    Place.mem_riemannRochSpace_mapDomain_congrEquiv_iff, Place.mem_riemannRochSpace_mapDomain_congrEquiv_iff]
-  simp only [Place.congrEquiv_apply, ← map_mul, Place.hasValue_congrRingEquiv_iff]
-
-theorem finrank_twistedPairs_mapDomain_congrEquiv (E₁ E₂ : Divisor K F) {ι : Type*}
-    (v₁ v₂ : ι → Place K F) (t₁ t₂ : ι → F) (lam : ι → K) :
-    Module.finrank K (twistedPairs (Finsupp.mapDomain (Place.congrEquiv e he) E₁)
-        (Finsupp.mapDomain (Place.congrEquiv e he) E₂)
-        (fun i => Place.congrEquiv e he (v₁ i)) (fun i => Place.congrEquiv e he (v₂ i))
-        (fun i => e (t₁ i)) (fun i => e (t₂ i)) lam)
-      = Module.finrank K (twistedPairs E₁ E₂ v₁ v₂ t₁ t₂ lam) := by
-  rw [twistedPairs_mapDomain_congrEquiv]
-  exact LinearEquiv.finrank_map_eq _ _
-
 end CongrTwisted
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve"
 
@@ -873,53 +577,6 @@ section Model
 
 variable {k F : Type*} [Field k] [DecidableEq k] [IsAlgClosed k] [DecidableEq (RatFunc k)] [Field F] [Algebra k F]
 variable {ι : Type*} [Fintype ι]
-
-set_option maxHeartbeats 1600000 in
-
-theorem finrank_twistedPairs_add_min_le_of_ringEquiv
-    (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
-    (E₁ E₂ : Divisor k F)
-    (a b : ι → k) (ha : Function.Injective a) (hb : Function.Injective b)
-    (lam : ι → k) (hlam : ∀ i, lam i ≠ 0) :
-    Module.finrank k (twistedPairs E₁ E₂
-        (fun i => Place.congrEquiv e he (placeOfPoint k (a i)))
-        (fun i => Place.congrEquiv e he (placeOfPoint k (b i)))
-        (fun i => e ((RatFunc.X - RatFunc.C (a i)) ^ (E₁ (Place.congrEquiv e he (placeOfPoint k (a i))))))
-        (fun i => e ((RatFunc.X - RatFunc.C (b i)) ^ (E₂ (Place.congrEquiv e he (placeOfPoint k (b i))))))
-        lam)
-      + min (Fintype.card ι) (max (E₁.degree + 1).toNat (E₂.degree + 1).toNat)
-      ≤ (E₁.degree + 1).toNat + (E₂.degree + 1).toNat := by
-  set E₁₀ : Divisor k (RatFunc k) := Finsupp.mapDomain (Place.congrEquiv e he).symm E₁ with hE₁₀
-  set E₂₀ : Divisor k (RatFunc k) := Finsupp.mapDomain (Place.congrEquiv e he).symm E₂ with hE₂₀
-  have h1 : E₁ = Finsupp.mapDomain (Place.congrEquiv e he) E₁₀ :=
-    (Place.mapDomain_congrEquiv_mapDomain_symm e he E₁).symm
-  have h2 : E₂ = Finsupp.mapDomain (Place.congrEquiv e he) E₂₀ :=
-    (Place.mapDomain_congrEquiv_mapDomain_symm e he E₂).symm
-  have hd1 : E₁₀.degree = E₁.degree := by rw [h1, Place.degree_mapDomain_congrEquiv]
-  have hd2 : E₂₀.degree = E₂.degree := by rw [h2, Place.degree_mapDomain_congrEquiv]
-  have ht1 : ∀ i, E₁ (Place.congrEquiv e he (placeOfPoint k (a i))) = E₁₀ (placeOfPoint k (a i)) :=
-    fun i => (Place.mapDomain_symm_apply e he E₁ _).symm
-  have ht2 : ∀ i, E₂ (Place.congrEquiv e he (placeOfPoint k (b i))) = E₂₀ (placeOfPoint k (b i)) :=
-    fun i => (Place.mapDomain_symm_apply e he E₂ _).symm
-  have key := finrank_twistedPairs_add_min_le (k := k) E₁₀ E₂₀ a b ha hb lam hlam
-  have hfin := finrank_twistedPairs_mapDomain_congrEquiv e he E₁₀ E₂₀
-    (fun i => placeOfPoint k (a i)) (fun i => placeOfPoint k (b i))
-    (fun i => twistFn E₁₀ (a i)) (fun i => twistFn E₂₀ (b i)) lam
-  rw [← hfin, ← h1, ← h2, hd1, hd2] at key
-  have hsub : twistedPairs E₁ E₂
-        (fun i => Place.congrEquiv e he (placeOfPoint k (a i)))
-        (fun i => Place.congrEquiv e he (placeOfPoint k (b i)))
-        (fun i => e ((RatFunc.X - RatFunc.C (a i)) ^ (E₁ (Place.congrEquiv e he (placeOfPoint k (a i))))))
-        (fun i => e ((RatFunc.X - RatFunc.C (b i)) ^ (E₂ (Place.congrEquiv e he (placeOfPoint k (b i))))))
-        lam
-      = twistedPairs E₁ E₂
-        (fun i => Place.congrEquiv e he (placeOfPoint k (a i)))
-        (fun i => Place.congrEquiv e he (placeOfPoint k (b i)))
-        (fun i => e (twistFn E₁₀ (a i))) (fun i => e (twistFn E₂₀ (b i))) lam := by
-    ext p
-    simp only [mem_twistedPairs_iff, twistFn, ht1, ht2]
-  rw [hsub]
-  exact key
 
 end Model
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve"
@@ -956,34 +613,6 @@ theorem exists_mem_riemannRochSpace_forall_hasValue_twist (E : Divisor k (RatFun
   rw [hi] at hv
   exact hv
 
-omit [DecidableEq k] [Fintype ι] [DecidableEq ι] in
-
-theorem exists_mem_riemannRochSpace_ord_eq (E : Divisor k (RatFunc k)) (hE : 0 ≤ E.degree)
-    (w : Place k (RatFunc k)) :
-    ∃ p ∈ riemannRochSpace E, p ≠ 0 ∧ w.ord p = -E w := by
-  have hsum := degree_eq_sum_divisorPoints (k := k) E
-  rcases eq_placeOfPoint_or_eq_placeInfty k w with ⟨b, rfl⟩ | rfl
-  · refine ⟨algebraMap k[X] (RatFunc k) 1 / divisorFn k E (divisorPoints k E),
-      div_divisorFn_mem_riemannRochSpace E ?_, ?_, ?_⟩
-    · rw [mem_degreeLT_iff_natDegree]
-      right
-      rw [natDegree_one]
-      omega
-    · exact div_ne_zero (algebraMap_ne_zero' one_ne_zero) (divisorFn_ne_zero _ _)
-    · rw [ord_placeOfPoint_div_divisorFn subset_rfl one_ne_zero]
-      have : rootMultiplicity b (1 : k[X]) = 0 := rootMultiplicity_eq_zero (by simp)
-      rw [this]
-      simp
-  · refine ⟨algebraMap k[X] (RatFunc k) (X ^ E.degree.toNat) / divisorFn k E (divisorPoints k E),
-      div_divisorFn_mem_riemannRochSpace E ?_, ?_, ?_⟩
-    · rw [mem_degreeLT_iff_natDegree]
-      right
-      rw [natDegree_X_pow]
-      omega
-    · exact div_ne_zero (algebraMap_ne_zero' (pow_ne_zero _ X_ne_zero)) (divisorFn_ne_zero _ _)
-    · rw [ord_placeInfty_div_divisorFn _ _ (pow_ne_zero _ X_ne_zero), natDegree_X_pow]
-      omega
-
 end Avoidance
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve"
 
@@ -1011,26 +640,6 @@ theorem exists_mem_riemannRochSpace_forall_hasValue_twist_of_ringEquiv
     rwa [← h1] at this
   · rw [ht i, ← map_mul, Place.congrEquiv_apply, Place.hasValue_congrRingEquiv_iff]
     exact hv i
-
-omit [DecidableEq k] [Fintype ι] [DecidableEq ι] in
-
-theorem exists_mem_riemannRochSpace_ord_eq_of_ringEquiv
-    (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
-    (E : Divisor k F) (hE : 0 ≤ E.degree) (w : Place k F) :
-    ∃ p ∈ riemannRochSpace E, p ≠ 0 ∧ w.ord p = -E w := by
-  set E₀ : Divisor k (RatFunc k) := Finsupp.mapDomain (Place.congrEquiv e he).symm E with hE₀
-  have h1 : E = Finsupp.mapDomain (Place.congrEquiv e he) E₀ :=
-    (Place.mapDomain_congrEquiv_mapDomain_symm e he E).symm
-  have hd : E₀.degree = E.degree := by rw [h1, Place.degree_mapDomain_congrEquiv]
-  set v : Place k (RatFunc k) := (Place.congrEquiv e he).symm w with hv
-  have hw : w = Place.congrEquiv e he v := ((Place.congrEquiv e he).apply_symm_apply w).symm
-  have hEv : E w = E₀ v := by rw [hw]; exact (Place.mapDomain_symm_apply e he E v).symm
-  obtain ⟨p, hp, hp0, hord⟩ := exists_mem_riemannRochSpace_ord_eq E₀ (by rwa [hd]) v
-  refine ⟨e p, ?_, (map_ne_zero e).mpr hp0, ?_⟩
-  · have := (Place.mem_riemannRochSpace_mapDomain_congrEquiv_iff e he E₀ p).mpr hp
-    rwa [← h1] at this
-  · rw [hEv, hw, Place.congrEquiv_apply, Place.ord_congrRingEquiv]
-    exact hord
 
 end AvoidanceModel
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_exists_mem_riemannRochSpace_forall_hasValue_zpow_mul_of_ringEquiv_ratFunc.AlgebraicCurve"

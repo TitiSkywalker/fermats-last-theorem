@@ -113,16 +113,6 @@ theorem exists_factor_algHom [Finite J] [IsDomain Ω] (φ : (Π j, A j) →ₐ[K
       Finset.sum_eq_single j₀ hzero (fun h => absurd (Finset.mem_univ j₀) h)
   _ = (factorComponent φ j₀ h1).comp (Pi.evalAlgHom K A j₀) g := rfl
 
-theorem factor_index_unique [Nontrivial Ω] [∀ j, Nontrivial (A j)] {j j' : J}
-    {φ₀ : A j →ₐ[K] Ω} {φ₁ : A j' →ₐ[K] Ω}
-    (h : φ₀.comp (Pi.evalAlgHom K A j) = φ₁.comp (Pi.evalAlgHom K A j')) : j = j' := by
-  classical
-  by_contra hne
-  have happ := DFunLike.congr_fun h (Pi.single j 1)
-  simp only [AlgHom.comp_apply, Pi.evalAlgHom_apply] at happ
-  rw [Pi.single_eq_same, Pi.single_eq_of_ne (Ne.symm hne), map_one, map_zero] at happ
-  exact one_ne_zero happ
-
 end Factorisation
 
 section Faithfulness
@@ -339,17 +329,6 @@ theorem exists_algHom_realizing_equivariant_pointsMap_of_etale
   _ = Φ χ := by
         rw [hcancelC, AlgHom.comp_assoc, hcancelB, AlgHom.comp_id]
 
-theorem existsUnique_algHom_realizing_equivariant_pointsMap_of_etale
-    {B : Type u} {C : Type v} [CommRing B] [CommRing C] [Algebra K B] [Algebra K C]
-    [Algebra.Etale K B] [Algebra.Etale K C]
-    (Φ : (C →ₐ[K] Ω) → (B →ₐ[K] Ω))
-    (hΦ : ∀ (γ : Ω ≃ₐ[K] Ω) (χ : C →ₐ[K] Ω),
-      Φ (γ.toAlgHom.comp χ) = γ.toAlgHom.comp (Φ χ)) :
-    ∃! ψ : B →ₐ[K] C, ∀ χ : C →ₐ[K] Ω, χ.comp ψ = Φ χ := by
-  obtain ⟨ψ, hψ⟩ := exists_algHom_realizing_equivariant_pointsMap_of_etale Φ hΦ
-  exact ⟨ψ, hψ, fun ψ' hψ' =>
-    algHom_ext_of_points (fun χ => (hψ' χ).trans (hψ χ).symm)⟩
-
 end EtaleDescent
 
 end HopfAlgebra.GenMuDescent
@@ -371,8 +350,6 @@ noncomputable def ιL : WithConv (A →ₐ[K] Ω) →* WithConv (A →ₗ[K] Ω)
   toFun χ := toConv χ.ofConv.toLinearMap
   map_one' := AlgHom.toLinearMap_convOne
   map_mul' := AlgHom.toLinearMap_convMul
-
-theorem ιL_apply (χ : WithConv (A →ₐ[K] Ω)) : ιL χ = toConv χ.ofConv.toLinearMap := rfl
 
 theorem ιL_injective : Function.Injective (ιL : WithConv (A →ₐ[K] Ω) → WithConv (A →ₗ[K] Ω)) :=
   fun _ _ h => WithConv.ofConv_injective (AlgHom.toLinearMap_injective (WithConv.toConv_injective h))
@@ -537,10 +514,6 @@ theorem pointOfRoot_gen (ζ : Ω) (hζ : ζ ^ q = 1) : pointOfRoot K Ω q ζ hζ
   rw [pointOfRoot, gen, MonoidAlgebra.lift_single, one_smul, powHomOfPowEqOne_apply, toAdd_ofAdd,
     ZMod.val_one, pow_one]
 
-theorem convMul_apply_gen (χ₁ χ₂ : WithConv (MonoidAlgebra K (Multiplicative (ZMod q)) →ₐ[K] Ω)) :
-    (χ₁ * χ₂).ofConv (gen K q) = χ₁.ofConv (gen K q) * χ₂.ofConv (gen K q) :=
-  convMul_apply_of_isGroupLikeElem _ _ (isGroupLikeElem_gen K q)
-
 theorem convPow_apply_gen (χ : WithConv (MonoidAlgebra K (Multiplicative (ZMod q)) →ₐ[K] Ω)) (n : ℕ) :
     (χ ^ n).ofConv (gen K q) = χ.ofConv (gen K q) ^ n :=
   convPow_apply_of_isGroupLikeElem _ (isGroupLikeElem_gen K q) n
@@ -560,14 +533,6 @@ theorem toConv_pointOfRoot_pow_q (ζ : Ω) (hζ : ζ ^ q = 1) :
   apply WithConv.ext
   apply algHom_ext_gen
   rw [convPow_apply_gen, pointOfRoot_gen, hζ, convOne_apply_gen]
-
-theorem toConv_pointOfRoot_ne_one (ζ : Ω) (hζ : ζ ^ q = 1) (h1 : ζ ≠ 1) :
-    toConv (pointOfRoot K Ω q ζ hζ) ≠ 1 := by
-  intro h
-  apply h1
-  have := congrArg (fun χ : WithConv (MonoidAlgebra K (Multiplicative (ZMod q)) →ₐ[K] Ω) =>
-    χ.ofConv (gen K q)) h
-  simpa only [pointOfRoot_gen, convOne_apply_gen] using this
 
 end MuSide
 p2m_reactivate "P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra.GenMuDescent P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra.GenMu"
@@ -669,92 +634,6 @@ variable {K : Type*} [Field K] [CharZero K] {Ω : Type*} [Field Ω] [Algebra K �
 
 local notation "V" => MonoidAlgebra K (Multiplicative (ZMod q))
 
-theorem exists_isGroupLikeElem_of_natCard_algHom_eq_of_convPow
-    (hgenq : Nat.card (A →ₐ[K] Ω) = q)
-    (hgal : ∀ (γ : Ω ≃ₐ[K] Ω) (n : ℕ), (∀ ζ : Ω, ζ ^ q = 1 → γ ζ = ζ ^ n) →
-      ∀ χ : WithConv (A →ₐ[K] Ω), toConv (γ.toAlgHom.comp χ.ofConv) = χ ^ n) :
-    ∃ u : A, IsGroupLikeElem K u ∧ u ^ q = 1 ∧ u ≠ 1 := by
-  classical
-  let M := WithConv (A →ₐ[K] Ω)
-
-  haveI : Algebra.Etale K A := etale_of_hopf_charZero K A
-  haveI : Algebra.Etale K V := etale_of_hopf_charZero K V
-  haveI : Algebra.Etale K (A ⊗[K] A) := etale_of_hopf_charZero K (A ⊗[K] A)
-
-  haveI : Finite (A →ₐ[K] Ω) := Nat.finite_of_card_ne_zero (hgenq ▸ hq.out.ne_zero)
-  letI : Group M := pointsGroup
-  have hcardM : Nat.card M = q := natCard_withConv.trans hgenq
-  haveI hcyc : IsCyclic M := isCyclic_of_prime_card hcardM
-  let eM : M ≃* Multiplicative (ZMod q) :=
-    (zmodCyclicMulEquiv hcyc).symm.trans
-      (AddEquiv.toMultiplicative (ZMod.ringEquivCongr hcardM).toAddEquiv)
-
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot Ω q
-  have hζq : ζ ^ q = 1 := hζ.pow_eq_one
-  have hζ1 : ζ ≠ 1 := hζ.ne_one hq.out.one_lt
-  let χζ : WithConv (V →ₐ[K] Ω) := toConv (pointOfRoot K Ω q ζ hζq)
-  have hχζq : χζ ^ q = 1 := toConv_pointOfRoot_pow_q K Ω q ζ hζq
-
-  let Φ : M → WithConv (V →ₐ[K] Ω) := fun m => powHomOfPowEqOne χζ hχζq (eM m)
-  have hΦmul : ∀ m m' : M, Φ (m * m') = Φ m * Φ m' := fun m m' => by
-    simp only [Φ, map_mul]
-  have hΦpow : ∀ (m : M) (n : ℕ), Φ (m ^ n) = Φ m ^ n := fun m n => by
-    simp only [Φ, map_pow]
-
-  let Φfun : (A →ₐ[K] Ω) → (V →ₐ[K] Ω) := fun χ => (Φ (toConv χ)).ofConv
-  have hΦeq : ∀ (γ : Ω ≃ₐ[K] Ω) (χ : A →ₐ[K] Ω),
-      Φfun (γ.toAlgHom.comp χ) = γ.toAlgHom.comp (Φfun χ) := by
-    intro γ χ
-    obtain ⟨n, hn⟩ := exists_pow_of_algEquiv q γ
-    simp only [Φfun]
-    rw [comp_eq_convPow_of_forall_pow K Ω q γ.toAlgHom n hn, ← hΦpow]
-    congr 2
-    exact hgal γ n hn (toConv χ)
-
-  obtain ⟨e, he⟩ :=
-    HopfAlgebra.GenMuDescent.exists_algHom_realizing_equivariant_pointsMap_of_etale
-      (K := K) (Ω := Ω) (B := V) (C := A) Φfun hΦeq
-
-  have he' : ∀ m : M, toConv (m.ofConv.comp e) = Φ m := fun m => by
-    rw [he]
-
-  refine ⟨e (gen K q), ?_, ?_, ?_⟩
-  ·
-    rw [isGroupLikeElem_iff]
-    constructor
-    ·
-      have h1 := he' 1
-      rw [show Φ 1 = 1 by simp only [Φ, map_one]] at h1
-      have h2 := congrArg (fun χ : WithConv (V →ₐ[K] Ω) => χ.ofConv (gen K q)) h1
-      simp only [AlgHom.comp_apply, AlgHom.convOne_apply] at h2
-      apply (algebraMap K Ω).injective
-      rw [h2, (isGroupLikeElem_gen K q).counit_eq_one]
-    ·
-      have hmul : ∀ χ₁ χ₂ : WithConv (A →ₐ[K] Ω),
-          toConv ((χ₁ * χ₂).ofConv.comp e) = toConv (χ₁.ofConv.comp e) * toConv (χ₂.ofConv.comp e) := by
-        intro χ₁ χ₂
-        rw [he', he', he']
-        exact hΦmul χ₁ χ₂
-      have hc := map_comp_comul_eq_of_points (K := K) (Ω := Ω) e hmul
-      have hcg := DFunLike.congr_fun hc (gen K q)
-      simp only [AlgHom.comp_apply, Bialgebra.comulAlgHom_apply] at hcg
-      rw [← hcg, (isGroupLikeElem_gen K q).comul_eq_tmul_self, Algebra.TensorProduct.map_tmul]
-  ·
-    rw [← map_pow, gen_pow_q, map_one]
-  ·
-    intro hu
-    apply hζ1
-    let m₀ : M := eM.symm (Multiplicative.ofAdd 1)
-    have hΦm₀ : Φ m₀ = χζ := by
-      simp only [Φ, m₀, MulEquiv.apply_symm_apply, powHomOfPowEqOne_apply, toAdd_ofAdd, ZMod.val_one,
-        pow_one]
-    have h1 := he' m₀
-    rw [hΦm₀] at h1
-    have h2 := congrArg (fun χ : WithConv (V →ₐ[K] Ω) => χ.ofConv (gen K q)) h1
-    simp only [AlgHom.comp_apply, χζ] at h2
-    rw [pointOfRoot_gen] at h2
-    rw [← h2, hu, map_one]
-
 end Core
 p2m_reactivate "P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra.GenMuDescent P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra.GenMu"
 
@@ -767,26 +646,6 @@ p2m_export "HopfAlgebra" "ofAlgHom mul_antipode_rTensor_comul mul_antipode_lTens
 namespace GenMu
 p2m_open "HopfAlgebra"
 open WithConv
-
-theorem exists_isGroupLikeElem_of_natCard_algHom_eq_of_convPow_rat
-    (q : ℕ) [Fact q.Prime]
-    (A : Type) [CommRing A] [HopfAlgebra ℚ A] [Module.Finite ℚ A]
-    (hgenq : Nat.card (A →ₐ[ℚ] AlgebraicClosure ℚ) = q)
-    (hgal : ∀ (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) (nσ : ℕ),
-      (∀ ζ : AlgebraicClosure ℚ, ζ ^ q = 1 → σ ζ = ζ ^ nσ) →
-      ∀ (ψ : A →ₐ[ℚ] AlgebraicClosure ℚ) (a : A),
-        σ (ψ a) = (WithConv.ofConv (WithConv.toConv ψ ^ nσ)) a) :
-    ∃ u : A, IsGroupLikeElem ℚ u ∧ u ^ q = 1 ∧ u ≠ 1 := by
-  haveI : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := AlgebraicClosure.isAlgebraic ℚ
-  haveI : IsAlgClosure ℚ (AlgebraicClosure ℚ) := ⟨inferInstance, inferInstance⟩
-  haveI : IsGalois ℚ (AlgebraicClosure ℚ) := IsAlgClosure.isGalois ℚ _
-  refine exists_isGroupLikeElem_of_natCard_algHom_eq_of_convPow (K := ℚ)
-    (Ω := AlgebraicClosure ℚ) q hgenq ?_
-  intro γ n hn χ
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro a
-  exact hgal γ.toRingEquiv n hn χ.ofConv a
 
 end HopfAlgebra.GenMu
 p2m_reactivate "P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra.GenMuDescent P2MW.S_HopfAlgebra_nonempty_bialgEquiv_monoidAlgebra_of_natCard_algHom_eq_of_convPow_rat.HopfAlgebra.GenMu"

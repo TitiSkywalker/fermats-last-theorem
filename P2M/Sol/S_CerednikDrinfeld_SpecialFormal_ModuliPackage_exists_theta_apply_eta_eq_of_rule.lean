@@ -70,10 +70,6 @@ theorem span_range_comp_eq_top {B' : Type} [CommRing B'] (φ : B →+* B') {n : 
 theorem nilp_away (p : ℕ) (hB : IsNilpotent (p : B)) (x : B) : IsNilpotent (p : Localization.Away x) := by
   simpa using hB.map (algebraMap B (Localization.Away x))
 
-theorem nilp_of_algebra (p : ℕ) (hB : IsNilpotent (p : B)) (C : Type) [CommRing C] [Algebra B C] :
-    IsNilpotent (p : C) := by
-  simpa using hB.map (algebraMap B C)
-
 end Loc
 
 section Om

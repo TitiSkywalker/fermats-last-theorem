@@ -111,10 +111,6 @@ theorem norm_coeff_le_one {χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ} (hu : IsUni
   · exact (hu _).le
   · simp
 
-theorem re_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).re = σ := by simp
-
-theorem im_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).im = t := by simp
-
 set_option maxHeartbeats 6400000 in
 open scoped Classical in
 theorem main (T : Finset (HeightOneSpectrum (𝓞 K))) (𝔣 : Ideal (𝓞 K)) :

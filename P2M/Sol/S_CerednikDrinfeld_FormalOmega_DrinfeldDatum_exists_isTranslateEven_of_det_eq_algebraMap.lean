@@ -11,40 +11,6 @@ open LT.LatticeTree CerednikDrinfeld CerednikDrinfeld.FormalOmega
 
 namespace ReduceTE
 
-theorem exists_eq_unit_mul_zpow {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] {K : Type} [Field K]
-    [Algebra 𝒪 K] [IsFractionRing 𝒪 K] {π : 𝒪} (hπ : Irreducible π) (x : Kˣ) :
-    ∃ (n : ℤ) (u : 𝒪ˣ), (x : K) = algebraMap 𝒪 K u * algebraMap 𝒪 K π ^ n := by
-  have hπK : algebraMap 𝒪 K π ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective 𝒪 K)).mpr hπ.ne_zero
-  obtain ⟨a, b, hb, hx⟩ := IsFractionRing.div_surjective (A := 𝒪) (x : K)
-  have ha : a ≠ 0 := by
-    rintro rfl; rw [map_zero, zero_div] at hx; exact x.ne_zero hx.symm
-  have hb0 : b ≠ 0 := nonZeroDivisors.ne_zero hb
-  obtain ⟨i, ua, hua⟩ := IsDiscreteValuationRing.associated_pow_irreducible ha hπ
-  obtain ⟨j, ub, hub⟩ := IsDiscreteValuationRing.associated_pow_irreducible hb0 hπ
-
-  refine ⟨(i : ℤ) - (j : ℤ), ua⁻¹ * ub, ?_⟩
-  have hbK : algebraMap 𝒪 K b ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective 𝒪 K)).mpr hb0
-  have ea : algebraMap 𝒪 K a = algebraMap 𝒪 K π ^ i * algebraMap 𝒪 K ((ua⁻¹ : 𝒪ˣ) : 𝒪) := by
-    rw [← map_pow, ← map_mul, ← hua, mul_assoc, Units.mul_inv, mul_one]
-  have eb : algebraMap 𝒪 K b = algebraMap 𝒪 K π ^ j * algebraMap 𝒪 K ((ub⁻¹ : 𝒪ˣ) : 𝒪) := by
-    rw [← map_pow, ← map_mul, ← hub, mul_assoc, Units.mul_inv, mul_one]
-  have hπj : algebraMap 𝒪 K π ^ j ≠ 0 := pow_ne_zero _ hπK
-  have hub1 : algebraMap 𝒪 K (ub : 𝒪) * algebraMap 𝒪 K ((ub⁻¹ : 𝒪ˣ) : 𝒪) = 1 := by
-    rw [← map_mul, Units.mul_inv, map_one]
-  rw [← hx, div_eq_iff hbK, zpow_sub₀ hπK, zpow_natCast, zpow_natCast, ea, eb, Units.val_mul, map_mul]
-  field_simp
-  linear_combination (-1 : K) * hub1
-
-theorem hasDetIndex_latticeMap {𝒪 : Type} [CommRing 𝒪] {K : Type} [Field K] [Algebra 𝒪 K] (π : 𝒪)
-    (hπK : algebraMap 𝒪 K π ≠ 0) {N : Submodule 𝒪 (Fin 2 → K)} {e : ℤ} (hN : HasDetIndex π N e)
-    (m : Matrix.GeneralLinearGroup (Fin 2) K) {n : ℤ} {w : 𝒪ˣ}
-    (hm : ((Matrix.GeneralLinearGroup.det m : Kˣ) : K) = algebraMap 𝒪 K w * algebraMap 𝒪 K π ^ n) :
-    HasDetIndex π (latticeMap m N) (n + e) := by
-  obtain ⟨g, hg, u, hu⟩ := hN
-  refine ⟨m * g, by rw [latticeMap_mul, hg], w * u, ?_⟩
-  rw [map_mul, Units.val_mul, hm, hu, Units.val_mul, map_mul, zpow_add₀ hπK]
-  ring
-
 end ReduceTE
 
 namespace ReduceTE

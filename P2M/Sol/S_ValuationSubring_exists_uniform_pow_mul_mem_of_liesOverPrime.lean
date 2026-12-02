@@ -57,68 +57,6 @@ theorem aeval_int_mem (A : ValuationSubring 𝕂) {c : 𝕂} (hc : c ∈ A) (q :
     rw [aeval_monomial, eq_intCast]
     exact mul_mem (intCast_mem A a) (pow_mem hc n)
 
-theorem exists_intCast_mul_inv_mem {A : ValuationSubring 𝕂} {c : 𝕂} (hc : c ∈ A) (hc0 : c ≠ 0) :
-    ∃ b : ℤ, b ≠ 0 ∧ (b : 𝕂) * c⁻¹ ∈ A := by
-  have halg : IsAlgebraic ℤ c :=
-    (IsFractionRing.isAlgebraic_iff ℤ ℚ 𝕂).mpr ((AlgebraicClosure.isAlgebraic ℚ).isAlgebraic c)
-  obtain ⟨f, hf0, hfc⟩ := halg
-  obtain ⟨g, hfg, hXg⟩ := Polynomial.exists_eq_pow_rootMultiplicity_mul_and_not_dvd f hf0 0
-  have hg0 : g.coeff 0 ≠ 0 := by
-    intro h
-    apply hXg
-    rw [map_zero, sub_zero]
-    exact X_dvd_iff.mpr h
-  have hgc : aeval c g = 0 := by
-    have h := hfc
-    rw [hfg, map_mul, map_pow, map_sub, aeval_X, aeval_C, map_zero, sub_zero] at h
-    exact (mul_eq_zero.mp h).resolve_left (pow_ne_zero _ hc0)
-  have key : (g.coeff 0 : 𝕂) * c⁻¹ = -(aeval c g.divX) := by
-    have h := congrArg (aeval c) (X_mul_divX_add g)
-    rw [map_add, map_mul, aeval_X, aeval_C, hgc, eq_intCast] at h
-
-    field_simp
-    linear_combination h
-  exact ⟨g.coeff 0, hg0, key ▸ neg_mem (aeval_int_mem A hc g.divX)⟩
-
-theorem exists_window {A : ValuationSubring 𝕂} {p : ℕ} (hp : p.Prime)
-    (hA : (p : 𝕂) ∈ A.nonunits) {c : 𝕂} (hc0 : c ≠ 0) :
-    ∃ B : ℕ, (p : 𝕂) ^ B * c ∈ A ∧ (p : 𝕂) ^ B * c⁻¹ ∈ A := by
-
-  have step : ∀ {x : 𝕂}, x ∈ A → x ≠ 0 → ∃ B : ℕ, (p : 𝕂) ^ B * x⁻¹ ∈ A := by
-    intro x hx hx0
-    obtain ⟨b, hb0, hb⟩ := exists_intCast_mul_inv_mem hx hx0
-    have hbn0 : b.natAbs ≠ 0 := Int.natAbs_ne_zero.mpr hb0
-    obtain ⟨B, m, hm, hbm⟩ := Nat.exists_eq_pow_mul_and_not_dvd hbn0 p hp.ne_one
-    obtain ⟨u, hu⟩ := Int.dvd_natAbs.mpr (dvd_refl b)
-
-    have hnat : (b.natAbs : 𝕂) * x⁻¹ ∈ A := by
-      have : (b.natAbs : 𝕂) * x⁻¹ = (u : 𝕂) * ((b : 𝕂) * x⁻¹) := by
-        rw [← Int.cast_natCast, hu]; push_cast; ring
-      rw [this]
-      exact mul_mem (intCast_mem A u) hb
-    have hm0 : (m : 𝕂) ≠ 0 := by
-      intro h
-      rw [Nat.cast_eq_zero] at h
-      rw [h, mul_zero] at hbm
-      exact hbn0 hbm
-    refine ⟨B, ?_⟩
-    have : (p : 𝕂) ^ B * x⁻¹ = ((m : 𝕂))⁻¹ * ((b.natAbs : 𝕂) * x⁻¹) := by
-      rw [hbm]; push_cast; field_simp
-    rw [this]
-    exact mul_mem (inv_natCast_mem_of_not_dvd hp hA hm) hnat
-  have hpA : (p : 𝕂) ∈ A := natCast_mem A p
-  rcases A.mem_or_inv_mem c with hc | hc
-  · obtain ⟨B, hB⟩ := step hc hc0
-    exact ⟨B, mul_mem (pow_mem hpA B) hc, hB⟩
-  · obtain ⟨B, hB⟩ := step hc (inv_ne_zero hc0)
-    rw [inv_inv] at hB
-    exact ⟨B, hB, mul_mem (pow_mem hpA B) hc⟩
-
-theorem window_mono {A : ValuationSubring 𝕂} {p : ℕ} {c : 𝕂} {B B' : ℕ} (h : B ≤ B')
-    (hB : (p : 𝕂) ^ B * c ∈ A) : (p : 𝕂) ^ B' * c ∈ A := by
-  rw [← Nat.sub_add_cancel h, pow_add, mul_assoc]
-  exact mul_mem (pow_mem (natCast_mem A p) _) hB
-
 theorem mem_of_isIntegral_int (A : ValuationSubring 𝕂) {y : 𝕂} (hy : IsIntegral ℤ y) : y ∈ A := by
   obtain ⟨f, hfm, hf⟩ := hy
   have hA : IsIntegral A y := by

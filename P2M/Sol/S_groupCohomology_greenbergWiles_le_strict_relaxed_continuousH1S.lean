@@ -201,8 +201,6 @@ lemma menuL'_inr_of_not_mem (q : ↥S') (hq : (q : Nat.Primes) ∉ Q) :
   simp [menuL', hq]
 
 lemma menuL_inl (u : Unit) : menuL S' Q M (Sum.inl u) = ⊤ := rfl
-lemma menuL'_inl (u : Unit) : menuL' S' Q M (Sum.inl u) = ⊤ := rfl
-
 lemma mem_continuousH1_iff' {G : Type} [Group G] (r : G →* Γ) (A : Rep (ZMod p) G) (x : H1 A) :
     x ∈ continuousH1 r A ↔
       ∃ c : cocycles₁ A,

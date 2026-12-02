@@ -94,22 +94,6 @@ section Tuples
 
 variable {ιP ιU ιV : Type*}
 
-def tupA (fstP : ιP → ιU) (r p' p : ℕ) (h : r + p' + 1 = p) (K : Fin (r + 1) → ιP) (s : Fin (p' + 1) → ιU) :
-    Fin (p + 1) → ιU :=
-  fun j => if hj : (j : ℕ) ≤ r then fstP (K ⟨j, by omega⟩) else s ⟨(j : ℕ) - (r + 1), by omega⟩
-
-def tupT (q' q : ℕ) (h : q' = q) (t : Fin (q' + 1) → ιV) : Fin (q + 1) → ιV := fun j => t ⟨j, by omega⟩
-
-def tupK (fstP : ιP → ιU) (r p : ℕ) (h : p ≤ r) (K : Fin (r + 1) → ιP) : Fin (p + 1) → ιU :=
-  fun j => fstP (K ⟨j, by omega⟩)
-
-def tupB (sndP : ιP → ιV) (r q' p q : ℕ) (h : p ≤ r) (h' : r + q' + 1 = p + q) (K : Fin (r + 1) → ιP)
-    (t : Fin (q' + 1) → ιV) : Fin (q + 1) → ιV :=
-  fun j => if hj : p + (j : ℕ) ≤ r then sndP (K ⟨p + j, by omega⟩) else t ⟨p + (j : ℕ) - (r + 1), by omega⟩
-
-def tupKB (sndP : ιP → ιV) (n p q : ℕ) (h : p + q = n) (K : Fin (n + 1) → ιP) : Fin (q + 1) → ιV :=
-  fun j => sndP (K ⟨p + j, by omega⟩)
-
 end Tuples
 
 section Setup
@@ -126,62 +110,7 @@ abbrev OO {r p' q' : ℕ} (K : ((𝔘.preimageFamily (pullback.fst πX πY)).pro
 
 variable {r p' q' : ℕ} (K : ((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.Idx r) (s : (𝔘.preimageFamily (pullback.fst πX πY)).Idx p') (t : ((𝔙.preimageFamily (pullback.snd πX πY)).restr (((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.inter K)).Idx q')
 
-theorem OO_le_interK : OO πX πY 𝔘 𝔙 haff hcov K s t ≤ ((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.inter K :=
-  inf_le_right.trans (((𝔙.preimageFamily (pullback.snd πX πY)).restr_inter_le _ t).trans inf_le_right)
-
-theorem OO_le_fst (a : Fin (p' + 1)) : OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.fst πX πY) ⁻¹ᵁ 𝔘.U (s.1 a) :=
-  inf_le_left.trans ((𝔘.preimageFamily (pullback.fst πX πY)).inter_le s a)
-
-theorem OO_le_K_fst (l : Fin (r + 1)) : OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.fst πX πY) ⁻¹ᵁ 𝔘.U (ofLex (K.1 l)).1 :=
-  (OO_le_interK πX πY 𝔘 𝔙 haff hcov K s t).trans ((((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.inter_le K l).trans inf_le_left)
-
-theorem OO_le_K_snd (l : Fin (r + 1)) : OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.snd πX πY) ⁻¹ᵁ 𝔙.U (ofLex (K.1 l)).2 :=
-  (OO_le_interK πX πY 𝔘 𝔙 haff hcov K s t).trans ((((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily.inter_le K l).trans inf_le_right)
-
-theorem OO_le_snd (b : Fin (q' + 1)) : OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.snd πX πY) ⁻¹ᵁ 𝔙.U (t.1 b) :=
-  inf_le_right.trans ((((𝔙.preimageFamily (pullback.snd πX πY)).restr_inter_le _ t).trans inf_le_left).trans ((𝔙.preimageFamily (pullback.snd πX πY)).inter_le t b))
-
-theorem le_tupA (p : ℕ) (h : r + p' + 1 = p) :
-    OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.fst πX πY) ⁻¹ᵁ 𝔘.ointer (tupA (fun ij => (ofLex ij).1) r p' p h K.1 s.1) := by
-  refine le_preimage_ointer _ 𝔘 _ _ fun j => ?_
-  unfold tupA
-  split_ifs with hj
-  · exact OO_le_K_fst πX πY 𝔘 𝔙 haff hcov K s t _
-  · exact OO_le_fst πX πY 𝔘 𝔙 haff hcov K s t _
-
-theorem le_tupT (q : ℕ) (h : q' = q) :
-    OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.snd πX πY) ⁻¹ᵁ 𝔙.ointer (tupT q' q h t.1) :=
-  le_preimage_ointer _ 𝔙 _ _ fun j => OO_le_snd πX πY 𝔘 𝔙 haff hcov K s t _
-
-theorem le_tupK (p : ℕ) (h : p ≤ r) :
-    OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.fst πX πY) ⁻¹ᵁ 𝔘.ointer (tupK (fun ij => (ofLex ij).1) r p h K.1) :=
-  le_preimage_ointer _ 𝔘 _ _ fun j => OO_le_K_fst πX πY 𝔘 𝔙 haff hcov K s t _
-
-theorem le_tupB (p q : ℕ) (h : p ≤ r) (h' : r + q' + 1 = p + q) :
-    OO πX πY 𝔘 𝔙 haff hcov K s t ≤ (pullback.snd πX πY) ⁻¹ᵁ 𝔙.ointer (tupB (fun ij => (ofLex ij).2) r q' p q h h' K.1 t.1) := by
-  refine le_preimage_ointer _ 𝔙 _ _ fun j => ?_
-  unfold tupB
-  split_ifs with hj
-  · exact OO_le_K_snd πX πY 𝔘 𝔙 haff hcov K s t _
-  · exact OO_le_snd πX πY 𝔘 𝔙 haff hcov K s t _
-
 variable (p q : ℕ) (α : (unit πX).cochain 𝔘 p) (β : (unit πY).cochain 𝔙 q)
-
-omit K s t in
-
-def ent (r m' : ℕ) : IterCech.C (OModulePresheaf.unit (pullback.fst πX πY ≫ πX)) (𝔘.preimageFamily (pullback.fst πX πY)) (𝔙.preimageFamily (pullback.snd πX πY)) ((𝔘.preimageFamily (pullback.fst πX πY)).prodCover (𝔙.preimageFamily (pullback.snd πX πY)) haff hcov).toOpenFamily r m' :=
-  fun K pq st =>
-    if hA : r + pq.1.1 + 1 = p ∧ pq.1.2 = q then
-      (show Γ((pullback πX πY), OO πX πY 𝔘 𝔙 haff hcov K st.1 st.2) from
-        ((-1 : ℤ) ^ r) •
-          (aval (pullback.fst πX πY) 𝔘 p α _ _ (le_tupA πX πY 𝔘 𝔙 haff hcov K st.1 st.2 p hA.1) *
-            aval (pullback.snd πX πY) 𝔙 q β _ _ (le_tupT πX πY 𝔘 𝔙 haff hcov K st.1 st.2 q hA.2)))
-    else if hB : p ≤ r ∧ pq.1.1 = 0 ∧ r + pq.1.2 + 1 = p + q then
-      (show Γ((pullback πX πY), OO πX πY 𝔘 𝔙 haff hcov K st.1 st.2) from
-        ((-1 : ℤ) ^ r) •
-          (aval (pullback.fst πX πY) 𝔘 p α _ _ (le_tupK πX πY 𝔘 𝔙 haff hcov K st.1 st.2 p hB.1) *
-            aval (pullback.snd πX πY) 𝔙 q β _ _ (le_tupB πX πY 𝔘 𝔙 haff hcov K st.1 st.2 p q hB.1 hB.2.2)))
-    else 0
 
 end Setup
 
@@ -207,10 +136,6 @@ theorem map_map_app_eq_aval (p : ℕ) (α : (unit πX).cochain 𝔘 p) (s : 𝔘
     (P.presheaf.map (homOfLE i).op).hom ((P.presheaf.map (homOfLE e).op).hom ((f.app (𝔘.inter s)).hom (α s)))
       = aval f 𝔘 p α s.1 W (i.trans e) := by
   rw [map_app_eq_appLE, map_appLE, aval_val]
-
-omit 𝔘 in
-theorem tuple_one_eq (ι : Type*) (u : Fin 1 → ι) : u = fun _ => u 0 :=
-  funext fun j => congrArg u (Fin.eq_zero j)
 
 theorem aval_zero_eq (α : (unit πX).cochain 𝔘 0) (hα : (unit πX).d 𝔘 0 α = 0) (u v : Fin 1 → 𝔘.ι)
     (O : P.Opens) (hu : O ≤ f ⁻¹ᵁ 𝔘.ointer u) (hv : O ≤ f ⁻¹ᵁ 𝔘.ointer v) :

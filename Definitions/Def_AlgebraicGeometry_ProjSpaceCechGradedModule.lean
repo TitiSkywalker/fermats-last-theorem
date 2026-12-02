@@ -259,23 +259,6 @@ theorem GradedModule.sec_mk_smul (r : R) (x : GradedModule.Frac D I) :
           ⟨x.denExp, x.hden, r • x.num, Submodule.smul_mem _ r x.hnum⟩ := by
   rfl
 
-theorem GradedModule.sec_mk_neg (x : GradedModule.Frac D I) :
-    -GradedModule.sec.mk D I x
-      = GradedModule.sec.mk D I
-          ⟨x.denExp, x.hden, -x.num, by simpa using neg_mem x.hnum⟩ := by
-  rfl
-
-theorem GradedModule.sec_mk_zero_num (a : Fin (n + 1) → ℕ) (ha : ∀ j ∉ I, a j = 0) :
-    GradedModule.sec.mk D I ⟨a, ha, 0, by simp⟩ = 0 := by
-  refine (GradedModule.sec_mk_eq D I).mpr ⟨0, fun _ _ => rfl, ?_⟩
-  simp
-
-theorem GradedModule.sec_mk_congr {a a' : Fin (n + 1) → ℕ} (ha : ∀ j ∉ I, a j = 0)
-    (ha' : ∀ j ∉ I, a' j = 0) (haa : a = a') {m : D.M} (hm : m ∈ D.grade (∑ j, (a j : ℤ))) :
-    GradedModule.sec.mk D I ⟨a, ha, m, hm⟩
-      = GradedModule.sec.mk D I ⟨a', ha', m, haa ▸ hm⟩ := by
-  subst haa; rfl
-
 instance GradedModule.sec.instAddCommGroup : AddCommGroup (GradedModule.sec D I) where
   add_assoc := by
     rintro ⟨x⟩ ⟨y⟩ ⟨z⟩
@@ -431,10 +414,6 @@ section SecInclIrrel
 
 variable {R : Type u} [CommRing R] {n : ℕ}
 variable (D : GradedModule R n)
-
-theorem GradedModule.secIncl_irrel {I J : Finset (Fin (n + 1))} (h₁ h₂ : I ⊆ J) :
-    GradedModule.secIncl D h₁ = GradedModule.secIncl D h₂ := by
-  rfl
 
 end SecInclIrrel
 

@@ -201,8 +201,6 @@ def intMat : Subring M₂ where
   zero_mem' i j := by rw [Matrix.zero_apply]; exact zero_mem _
   neg_mem' {A} hA i j := by rw [Matrix.neg_apply]; exact neg_mem (hA i j)
 
-theorem mem_intMat_iff (M : M₂) : M ∈ intMat q hq ↔ ∀ i j, M i j ∈ 𝓞v := Iff.rfl
-
 def rep : Option (Fin q) → M₂
   | some t => !![1, 0; ((t : ℕ) : 𝕂), ϖ]
   | none => !![ϖ, 0; 0, 1]

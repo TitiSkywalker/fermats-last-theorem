@@ -14,21 +14,6 @@ namespace AlgFAC
 
 noncomputable def tors (G : Type) [AddCommGroup G] (N : ℕ) : ℕ := Nat.card {x : G // N • x = 0}
 
-theorem tors_congr {G G' : Type} [AddCommGroup G] [AddCommGroup G'] (e : G ≃+ G') (N : ℕ) :
-    tors G N = tors G' N := by
-  unfold tors
-  refine Nat.card_congr ⟨fun x => ⟨e x.1, by rw [← map_nsmul, x.2, map_zero]⟩,
-    fun y => ⟨e.symm y.1, by rw [← map_nsmul, y.2, map_zero]⟩, fun x => ?_, fun y => ?_⟩
-  · apply Subtype.ext; simp
-  · apply Subtype.ext; simp
-
-theorem tors_prod (G G' : Type) [AddCommGroup G] [AddCommGroup G'] (N : ℕ) :
-    tors (G × G') N = tors G N * tors G' N := by
-  unfold tors
-  rw [← Nat.card_prod]
-  refine Nat.card_congr ⟨fun x => (⟨x.1.1, (Prod.ext_iff.mp x.2).1⟩, ⟨x.1.2, (Prod.ext_iff.mp x.2).2⟩),
-    fun y => ⟨(y.1.1, y.2.1), Prod.ext y.1.2 y.2.2⟩, fun x => rfl, fun y => rfl⟩
-
 theorem tors_pi {ι : Type} [Fintype ι] (G : ι → Type) [∀ i, AddCommGroup (G i)] (N : ℕ) :
     tors (∀ i, G i) N = ∏ i, tors (G i) N := by
   unfold tors

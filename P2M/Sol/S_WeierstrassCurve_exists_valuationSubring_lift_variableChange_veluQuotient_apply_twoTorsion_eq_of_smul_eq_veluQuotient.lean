@@ -183,13 +183,6 @@ theorem two_smul_eq_zero_of_Y (h2 : (2 : F) ≠ 0) {x y : F} (h : W.toAffine.Non
   apply mul_left_cancel₀ h2
   linear_combination 2 * hy
 
-theorem Y_mul_two_of_two_smul_eq_zero {x y : F} (h : W.toAffine.Nonsingular x y)
-    (h2P : (2 : ℤ) • Affine.Point.some x y h = 0) : y * 2 = -(W.a₁ * x + W.a₃) := by
-  rw [two_zsmul, add_eq_zero_iff_eq_neg, Affine.Point.neg_some, Affine.Point.some.injEq] at h2P
-  have hy := h2P.2
-  simp only [Affine.negY] at hy
-  linear_combination hy
-
 theorem eq_of_fst_eq_of_two_smul_eq_zero {x y y' : F} (h : W.toAffine.Nonsingular x y)
     (h' : W.toAffine.Nonsingular x y') (h2P : (2 : ℤ) • Affine.Point.some x y h = 0) :
     Affine.Point.some x y' h' = Affine.Point.some x y h := by

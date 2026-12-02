@@ -58,30 +58,6 @@ theorem walkCycle_eq_pot_sub_pot (v₀ : W) {x y : W} (p : 𝒯.Walk x y) :
     rw [this, walkCycle_append, ih, pot_adj 𝒯 hT orb v₀ h]
     abel
 
-theorem pathCycle_eq_pot (v₀ : W) (g : G) : pathCycle 𝒯 orb v₀ g = pot 𝒯 hT orb v₀ (g • v₀) :=
-  pathCycle_eq_walkCycle 𝒯 orb hT.isAcyclic v₀ g (treePath 𝒯 hT v₀ (g • v₀))
-
-theorem walkCycle_copy {u v u' v' : W} (p : 𝒯.Walk u v) (hu : u = u') (hv : v = v') :
-    walkCycle 𝒯 orb (p.copy hu hv) = walkCycle 𝒯 orb p := by
-  subst hu hv; rfl
-
-include hT in
-
-theorem pathCycle_mul (v₀ : W) (g h : G) :
-    pathCycle 𝒯 orb v₀ (g * h) = pathCycle 𝒯 orb v₀ g + pathCycle 𝒯 orb v₀ h := by
-  rw [pathCycle_eq_pot 𝒯 hT, pathCycle_eq_pot 𝒯 hT, pathCycle_eq_pot 𝒯 hT]
-  have h1 := walkCycle_eq_pot_sub_pot 𝒯 hT orb v₀
-    ((((treePath 𝒯 hT v₀ (h • v₀) : 𝒯.Walk v₀ (h • v₀)).map (smulHom g)).copy rfl (mul_smul g h v₀).symm))
-  rw [walkCycle_copy, walkCycle_map_smulHom] at h1
-  change pot 𝒯 hT orb v₀ (h • v₀) = _ at h1
-  simp only [smulHom_apply] at h1
-  rw [h1]
-  abel
-
-include hT in
-theorem pathCycle_one (v₀ : W) : pathCycle 𝒯 orb v₀ 1 = 0 := by
-  rw [pathCycle_eq_pot 𝒯 hT, one_smul, pot_self]
-
 end Tree
 
 end BP

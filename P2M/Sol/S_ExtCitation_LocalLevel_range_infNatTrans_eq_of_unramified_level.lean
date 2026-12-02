@@ -36,17 +36,6 @@ noncomputable abbrev UANS (N : Subgroup G) [N.Normal] (S : Subgroup G) : Rep ℤ
 abbrev iota (N : Subgroup G) [N.Normal] (S : Subgroup G) : S ⧸ N.subgroupOf S →* G ⧸ N :=
   QuotientGroup.map (N.subgroupOf S) N S.subtype (le_of_eq rfl)
 
-theorem iota_injective (N : Subgroup G) [N.Normal] (S : Subgroup G) : Function.Injective (iota N S) := by
-  rw [← MonoidHom.ker_eq_bot_iff, eq_bot_iff]
-  intro z hz
-  induction z using QuotientGroup.induction_on with
-  | H s =>
-    rw [MonoidHom.mem_ker] at hz
-    change (QuotientGroup.mk (s : G) : G ⧸ N) = 1 at hz
-    rw [QuotientGroup.eq_one_iff] at hz
-    rw [Subgroup.mem_bot, QuotientGroup.eq_one_iff]
-    exact hz
-
 theorem mem_invariants_res (N : Subgroup G) [N.Normal] (S : Subgroup G) (v : UAN M N) :
     (v.1 : UA (G := G) M) ∈ Representation.invariants ((UAS M S).ρ.comp (N.subgroupOf S).subtype) := by
   intro n

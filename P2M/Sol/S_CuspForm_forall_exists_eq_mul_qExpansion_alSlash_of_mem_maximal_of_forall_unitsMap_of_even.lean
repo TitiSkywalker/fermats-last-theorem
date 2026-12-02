@@ -72,8 +72,6 @@ def intValued (ι : Type*) : Submodule ℤ (ι → ℚ) where
     obtain ⟨m, hm⟩ := hx a
     exact ⟨c * m, by simp [hm]⟩
 
-theorem mem_intValued {ι : Type*} {w : ι → ℚ} : w ∈ intValued ι ↔ ∀ a, ∃ m : ℤ, w a = m := Iff.rfl
-
 end SatMinor
 
 open SatMinor in

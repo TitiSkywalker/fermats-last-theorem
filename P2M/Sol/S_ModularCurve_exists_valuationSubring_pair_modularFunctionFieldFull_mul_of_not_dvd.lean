@@ -329,8 +329,6 @@ def gaussZ : ValuationSubring FQ where
               rw [pow_sub_mul_pow π hab.le]
         _ = _ := by ring
 
-theorem mem_gaussZ_iff (f : FQ) : f ∈ gaussZ p M ↔ IsGaussZ p (f : LaurentSeries ℚ) := Iff.rfl
-
 variable {p M}
 
 theorem isUnit_iff_inv_mem {K : Type*} [Field K] (A : ValuationSubring K) {a : K} (ha : a ∈ A)

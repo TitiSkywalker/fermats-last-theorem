@@ -52,23 +52,6 @@ p2m_open "AlgebraicGeometry.SmoothProperCurve AlgebraicGeometry"
 
 variable {X Y : Scheme.{u}}
 
-lemma app_map {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : V ⟶ U) (x : Γ(M, U)) :
-    φ.app V (M.presheaf.map i.op x) = N.presheaf.map i.op (φ.app U x) := by
-  simpa using ConcreteCategory.congr_hom (φ.mapPresheaf.naturality i.op) x
-
-lemma hom_ext_of_app_top {N : X.Modules} {f g : 𝟙_ X.Modules ⟶ N}
-    (h : f.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1) = g.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1)) :
-    f = g := by
-  apply Scheme.Modules.hom_ext
-  intro U
-  ext x
-  have hx : x = (Scheme.Modules.ofUnitSection U x) •
-      (𝟙_ X.Modules).presheaf.map (homOfLE (le_top : U ≤ ⊤)).op (Scheme.Modules.toUnitSection ⊤ 1) := by
-    apply Scheme.Modules.ofUnitSection_injective
-    rw [Scheme.Modules.ofUnitSection_smul, Scheme.Modules.ofUnitSection_map,
-      Scheme.Modules.ofUnitSection_toUnitSection, map_one, mul_one]
-  rw [hx, Scheme.Modules.Hom.app_smul, Scheme.Modules.Hom.app_smul, app_map, app_map, h]
-
 lemma exists_hom_app_top_eq {N : X.Modules} (s₀ : Γ(N, ⊤)) :
     ∃ s : 𝟙_ X.Modules ⟶ N, s.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1) = s₀ := by
   let σ : N.val.sections := PresheafOfModules.sectionsMk
@@ -90,30 +73,6 @@ lemma exists_hom_app_top_eq {N : X.Modules} (s₀ : Γ(N, ⊤)) :
     rfl
   change ((SheafOfModules.unitHomEquiv N).symm σ).val.app (Opposite.op ⊤) (1 : Γ(X, ⊤)) = s₀
   exact h.symm.trans h'
-
-lemma exists_pullbackSection_eq (F : X ⟶ Y) (M : Y.Modules)
-    (hsurj : Function.Surjective
-      (((Scheme.Modules.pullbackPushforwardAdjunction F).unit.app M).app ⊤).hom)
-    (t' : 𝟙_ X.Modules ⟶ (Scheme.Modules.pullback F).obj M) :
-    ∃ s : 𝟙_ Y.Modules ⟶ M, Scheme.Modules.pullbackSection F s = t' := by
-  set adj := Scheme.Modules.pullbackPushforwardAdjunction F with hadj
-  let t : (Scheme.Modules.pullback F).obj (𝟙_ Y.Modules) ⟶ (Scheme.Modules.pullback F).obj M :=
-    (Scheme.Modules.pullbackUnitIso F).hom ≫ t'
-  let tflat : 𝟙_ Y.Modules ⟶ (Scheme.Modules.pushforward F).obj ((Scheme.Modules.pullback F).obj M) :=
-    adj.homEquiv _ _ t
-  obtain ⟨s₀, hs₀⟩ := hsurj (tflat.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1))
-  obtain ⟨s, hs⟩ := exists_hom_app_top_eq (N := M) s₀
-  refine ⟨s, ?_⟩
-  have h1 : s ≫ adj.unit.app M = tflat := by
-    apply hom_ext_of_app_top
-    rw [Scheme.Modules.Hom.comp_app, CategoryTheory.ConcreteCategory.comp_apply, hs]
-    exact hs₀
-  have h2 : adj.homEquiv _ _ ((Scheme.Modules.pullback F).map s) = s ≫ adj.unit.app M := by
-    rw [Adjunction.homEquiv_apply]
-    exact (adj.unit.naturality s).symm
-  have h3 : (Scheme.Modules.pullback F).map s = t := (adj.homEquiv _ _).injective (h2.trans h1)
-  rw [Scheme.Modules.pullbackSection_def]
-  exact (congrArg (fun φ => (Scheme.Modules.pullbackUnitIso F).inv ≫ φ) h3).trans (by simp [t])
 
 end AlgebraicGeometry.SmoothProperCurve.LIFT2Aux
 

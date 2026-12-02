@@ -170,10 +170,6 @@ theorem rootSum_add (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R) :
 theorem rootSum_zero (u : Rˣ) (ℓ : ℕ) : rootSum u ℓ (0 : LaurentSeries R) = 0 := by
   simp only [rootSum, map_zero, Finset.sum_const_zero]
 
-theorem rootSum_C_mul (u : Rˣ) (ℓ : ℕ) (r : R) (x : LaurentSeries R) :
-    rootSum u ℓ (C r * x) = C r * rootSum u ℓ x := by
-  simp only [rootSum, map_mul, twist_C, Finset.mul_sum]
-
 theorem rootSum_mul_of_fixed (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R)
     (hy : ∀ j : ℕ, twist (u ^ j) y = y) : rootSum u ℓ (x * y) = rootSum u ℓ x * y := by
   rw [rootSum_apply, rootSum_apply, Finset.sum_mul]
@@ -371,10 +367,6 @@ def sigmaTwist (c : Qbˣ) (hc : c ^ ℓ = 1) :
         LaurentSeries Qb)) = ιE ℓ ((heckeBetaBar Qb N ℓ f : modularFunctionFieldBar (N * ℓ)) :
         LaurentSeries Qb)
     rw [coe_heckeBetaBar, twist_qExpand_of_pow_eq_one c ℓ hc]
-
-omit [NeZero N] in
-theorem sigmaTwist_apply (c : Qbˣ) (hc : c ^ ℓ = 1) (v : modularFunctionFieldBar (N * ℓ)) :
-    sigmaTwist (N := N) c hc v = ιE ℓ (twist c (v : LaurentSeries Qb)) := rfl
 
 def sigmaLast (w : modularFunctionFieldBar (N * ℓ) ≃ₐ[Qb] modularFunctionFieldBar (N * ℓ))
     (hw : ALSpec N ℓ w) :

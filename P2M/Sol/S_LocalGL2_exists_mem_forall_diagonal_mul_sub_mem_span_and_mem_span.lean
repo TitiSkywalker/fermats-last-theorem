@@ -83,9 +83,6 @@ def ball (j : ℤ) : AddSubgroup (HeightOneSpectrum.adicCompletion K v) where
 
 theorem mem_ball {j : ℤ} {x : F} : x ∈ ball K v j ↔ Valued.v x ≤ WithZero.exp j := Iff.rfl
 
-theorem ball_mono {j j' : ℤ} (h : j ≤ j') : ball K v j ≤ ball K v j' :=
-  fun _ hx => le_trans hx (WithZero.exp_le_exp.mpr h)
-
 theorem coe_ball_eq_image (j : ℤ) :
     (ball K v j : Set F) = (fun x : F => unif K v ^ (-j) * x) '' (v.adicCompletionIntegers K : Set F) := by
   ext x
@@ -294,8 +291,6 @@ end Level
 
 abbrev nU (x : HeightOneSpectrum.adicCompletion K v) : GL (Fin 2) (HeightOneSpectrum.adicCompletion K v) :=
   AutomorphicForm.unipotentGL2 x
-
-theorem nU_coe (x : F) : ((nU x : G) : Mat) = !![1, x; 0, 1] := rfl
 
 theorem gl_eq_of_entries {g h : G}
     (h00 : (g : Mat) 0 0 = (h : Mat) 0 0) (h01 : (g : Mat) 0 1 = (h : Mat) 0 1)

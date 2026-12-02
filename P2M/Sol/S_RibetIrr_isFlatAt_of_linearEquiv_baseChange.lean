@@ -97,49 +97,6 @@ theorem finite_quotient_span_pow {R : Type} [CommRing R] [IsDomain R]
       exact Set.finite_iUnion hfib
     exact Set.finite_univ_iff.mp this
 
-theorem finite_quotient_of_ne_bot {R : Type} [CommRing R] [IsDomain R]
-    [IsDiscreteValuationRing R] [Finite (IsLocalRing.ResidueField R)]
-    (I : Ideal R) (hI : I ≠ ⊥) : Finite (R ⧸ I) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible R
-  obtain ⟨n, hn⟩ := IsDiscreteValuationRing.ideal_eq_span_pow_irreducible hI hϖ
-  rw [hn]
-  exact finite_quotient_span_pow hϖ n
-
-theorem injective_mapQ_comap {A M : Type} [CommRing A] [AddCommGroup M] [Module A M]
-    (L W : Submodule A M) :
-    Function.Injective (Submodule.mapQ (W.comap L.subtype) W L.subtype
-      (fun _ hx => hx)) := by
-  intro a b hab
-  obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ a
-  obtain ⟨y, rfl⟩ := Submodule.Quotient.mk_surjective _ b
-  rw [Submodule.mapQ_apply, Submodule.mapQ_apply] at hab
-  rw [Submodule.Quotient.eq] at hab ⊢
-  exact hab
-
-theorem mem_smul_top_of_exists {A M : Type} [CommRing A] [AddCommGroup M] [Module A M]
-    (c : A) (L : Submodule A M) (x : ↥L)
-    (hx : ∃ v ∈ L, (x : M) = c • v) :
-    x ∈ (Ideal.span {c} : Ideal A) • (⊤ : Submodule A ↥L) := by
-  obtain ⟨v, hvL, hv⟩ := hx
-  have hxv : x = c • (⟨v, hvL⟩ : ↥L) := Subtype.ext (by simpa using hv)
-  rw [hxv]
-  exact Submodule.smul_mem_smul (Ideal.mem_span_singleton_self c) trivial
-
-theorem comap_smul_top_le {A M : Type} [CommRing A] [AddCommGroup M] [Module A M]
-    (ϖ : A) (j k : ℕ) (L : Submodule A M)
-    (hj : (Ideal.span {ϖ ^ j} : Ideal A) • (⊤ : Submodule A M) ≤ L) :
-    ((Ideal.span {ϖ ^ (k + j)} : Ideal A) • (⊤ : Submodule A M)).comap L.subtype ≤
-      (Ideal.span {ϖ ^ k} : Ideal A) • (⊤ : Submodule A ↥L) := by
-  intro x hx
-  have hxM : (x : M) ∈ (Ideal.span {ϖ ^ (k + j)} : Ideal A) • (⊤ : Submodule A M) := hx
-  rw [Submodule.ideal_span_singleton_smul] at hxM
-  obtain ⟨v, -, hv⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp hxM
-  have hvL : ϖ ^ j • v ∈ L := hj <| by
-    rw [Submodule.ideal_span_singleton_smul]
-    exact Submodule.smul_mem_pointwise_smul v _ _ trivial
-  exact mem_smul_top_of_exists (ϖ ^ k) L x
-    ⟨ϖ ^ j • v, hvL, by rw [← hv, pow_add, mul_smul]⟩
-
 end Sol7Lat
 
 end
@@ -322,14 +279,6 @@ theorem w01b_mapQ_comap_equivariant
   obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ x
   simp only [GaloisRepAdic.levelAction, Submodule.mapQ_apply, heq]
 
-theorem w01b_factor_surjective
-    {A : Type} [CommRing A] {V : Type} [AddCommGroup V] [Module A V]
-    {W W' : Submodule A V} (h : W ≤ W') :
-    Function.Surjective (Submodule.factor h) := by
-  intro y
-  obtain ⟨v, rfl⟩ := Submodule.Quotient.mk_surjective _ y
-  exact ⟨Submodule.Quotient.mk v, Submodule.factor_mk h v⟩
-
 theorem w01b_factor_equivariant
     {A : Type} [CommRing A] [IsLocalRing A] (ρ : GaloisRepAdic A)
     (W : Submodule A ρ.V)
@@ -373,12 +322,6 @@ lemma w01c_Ismul_stable (ρ : GaloisRepAdic A) (I : Ideal A)
     (I • (⊤ : Submodule A ρ.V)) ≤ Submodule.comap (ρ.ρ σ) (I • (⊤ : Submodule A ρ.V)) := by
   rw [← Submodule.map_le_iff_le_comap, Submodule.map_smul'']
   exact Submodule.smul_mono le_rfl le_top
-
-lemma w01c_smul_eq_levelAction (ρ : GaloisRepAdic A) (I : Ideal A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (x : ρ.V ⧸ (I • (⊤ : Submodule A ρ.V))) :
-    letI := stableQuotDMA ρ.ρ (I • ⊤) (w01c_Ismul_stable ρ I)
-    σ • x = ρ.levelAction I σ x := rfl
 
 end LevelActionBridge
 

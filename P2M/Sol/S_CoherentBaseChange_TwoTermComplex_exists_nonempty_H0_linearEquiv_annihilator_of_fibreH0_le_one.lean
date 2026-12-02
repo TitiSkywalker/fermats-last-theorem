@@ -236,9 +236,6 @@ variable (B : Type u) [CommRing B] [Algebra R B]
 
 def pair (v : ι0 G → R) (x : ι0 G → B) : B := ∑ i, algebraMap R B (v i) * x i
 
-theorem pair_add_left (v v' : ι0 G → R) (x : ι0 G → B) : pair G B (v + v') x = pair G B v x + pair G B v' x := by
-  simp [pair, add_mul, Finset.sum_add_distrib]
-
 theorem pair_smul_left (r : R) (v : ι0 G → R) (x : ι0 G → B) :
     pair G B (r • v) x = algebraMap R B r * pair G B v x := by
   simp [pair, Finset.mul_sum, mul_assoc]

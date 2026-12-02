@@ -97,30 +97,6 @@ theorem mem_basicOpen_one_sub_mul {x : X} (hxV : x ∈ V) (hxU : x ∉ U) :
   rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, ← Scheme.mem_basicOpen _ _ _ hxV, ← hg]
   exact fun h => hxU h.1
 
-include hg hfg hUV in
-
-theorem compl_sup_eq :
-    ((X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g) : X.Opens) : Set X)ᶜ =
-      (U : Set X) ∩ (X.basicOpen (f - res (le_top : U ≤ ⊤) s) : Set X)ᶜ := by
-  have hAB := basicOpen_inf_basicOpen_eq U V f g hg hfg s
-  ext x
-  simp only [Opens.coe_sup, Set.compl_union, Set.mem_inter_iff, Set.mem_compl_iff, SetLike.mem_coe]
-  constructor
-  · rintro ⟨hA, hB⟩
-    refine ⟨?_, hA⟩
-    by_contra hxU
-    have hx : x ∈ (⊤ : X.Opens) := trivial
-    rw [← hUV] at hx
-    rcases (show x ∈ (U : Set X) ∪ (V : Set X) by exact hx) with h | h
-    · exact hxU h
-    · exact hB (mem_basicOpen_one_sub_mul U V g hg s h hxU)
-  · rintro ⟨hxU, hA⟩
-    refine ⟨hA, fun hB => hA ?_⟩
-    have key := inf_basicOpen_eq U V f g hg hfg s
-    have : x ∈ (U ⊓ V) ⊓ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g) := ⟨⟨hxU, X.basicOpen_le _ hB⟩, hB⟩
-    rw [key] at this
-    exact this.2
-
 include hU hV hf hg hfg in
 theorem isAffineOpen_sup :
     IsAffineOpen (X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g)) := by
@@ -216,53 +192,7 @@ theorem isAffineOpen_sup :
     · rw [Set.mem_singleton_iff] at hi
       rw [hi, hDu]; exact hV.basicOpen _
 
-include hg hUV in
-
-theorem left_sup_sup_eq_top :
-    U ⊔ (X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g)) = ⊤ := by
-  apply top_le_iff.mp
-  intro x _
-  have hx : x ∈ U ⊔ V := by rw [hUV]; trivial
-  rcases hx with hx | hx
-  · exact Or.inl hx
-  · by_cases hxU : x ∈ U
-    · exact Or.inl hxU
-    · exact Or.inr (Or.inr (mem_basicOpen_one_sub_mul U V g hg s hx hxU))
-
-include hg hfg in
-
-theorem left_inf_sup_eq :
-    U ⊓ (X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g)) =
-      X.basicOpen (f - res (le_top : U ≤ ⊤) s) := by
-  have key := inf_basicOpen_eq U V f g hg hfg s
-  rw [inf_sup_left]
-  apply le_antisymm
-  · refine sup_le inf_le_right ?_
-    calc U ⊓ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g)
-          ≤ (U ⊓ V) ⊓ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g) :=
-            le_inf (le_inf inf_le_left (inf_le_right.trans (X.basicOpen_le _))) inf_le_right
-      _ = (U ⊓ V) ⊓ X.basicOpen (f - res (le_top : U ≤ ⊤) s) := key
-      _ ≤ _ := inf_le_right
-  · exact le_sup_of_le_left (le_inf (X.basicOpen_le _) le_rfl)
-
 end Main
-
-theorem exists_cover_left (U V : X.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (f : Γ(X, U)) (g : Γ(X, V))
-    (hf : U ⊓ V = X.basicOpen f) (hg : U ⊓ V = X.basicOpen g)
-    (hfg : res (inf_le_left : U ⊓ V ≤ U) f * res (inf_le_right : U ⊓ V ≤ V) g = 1)
-    (hUV : U ⊔ V = ⊤) (s : Γ(X, ⊤)) :
-    ∃ 𝒲 : X.TwoAffineOpenCover,
-      𝒲.U0 = U ∧
-      𝒲.U1 = X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g) :=
-  ⟨{ U0 := U
-     U1 := X.basicOpen (f - res (le_top : U ≤ ⊤) s) ⊔ X.basicOpen (1 - res (le_top : V ≤ ⊤) s * g)
-     isAffineOpen_U0 := hU
-     isAffineOpen_U1 := isAffineOpen_sup U V hU hV f g hf hg hfg s
-     sup_eq_top := left_sup_sup_eq_top U V f g hg hUV s
-     isAffineOpen_inf := by
-       rw [left_inf_sup_eq U V f g hg hfg s]
-       exact hU.basicOpen _ }, rfl, rfl⟩
 
 theorem exists_cover_pair (U V : X.Opens) (hU : IsAffineOpen U) (hV : IsAffineOpen V)
     (f : Γ(X, U)) (g : Γ(X, V))

@@ -17,9 +17,6 @@ variable {X Y : Scheme.{u}}
 def normModule (π : X ⟶ Y) (d : ℕ) (L : X.Modules) : Y.Modules :=
   det d ((pushforward π).obj L) ⊗ dual (det d ((pushforward π).obj (𝟙_ X.Modules)))
 
-theorem normModule_def (π : X ⟶ Y) (d : ℕ) (L : X.Modules) :
-    normModule π d L = det d ((pushforward π).obj L) ⊗ dual (det d ((pushforward π).obj (𝟙_ X.Modules))) := rfl
-
 def normModuleFunctor (π : X ⟶ Y) (d : ℕ) : X.Modules ⥤ Y.Modules :=
   (pushforward π ⋙ exteriorPower Y d) ⋙ tensorRight (dual (det d ((pushforward π).obj (𝟙_ X.Modules))))
 
@@ -51,10 +48,6 @@ def normModuleCongr {π π' : X ⟶ Y} (h : π = π') (d : ℕ) (L : X.Modules) 
     normModule π d L ≅ normModule π' d L :=
   ((exteriorPower Y d).mapIso ((pushforwardCongr h).app L)) ⊗ᵢ
     dualCongr ((exteriorPower Y d).mapIso ((pushforwardCongr h).app (𝟙_ X.Modules)))
-
-theorem normModule_tensorUnit (π : X ⟶ Y) (d : ℕ) :
-    normModule π d (𝟙_ X.Modules) =
-      det d ((pushforward π).obj (𝟙_ X.Modules)) ⊗ dual (det d ((pushforward π).obj (𝟙_ X.Modules))) := rfl
 
 def normModuleUnitEval (π : X ⟶ Y) (d : ℕ) : normModule π d (𝟙_ X.Modules) ⟶ 𝟙_ Y.Modules :=
   (ihom.ev (det d ((pushforward π).obj (𝟙_ X.Modules)))).app (𝟙_ Y.Modules)

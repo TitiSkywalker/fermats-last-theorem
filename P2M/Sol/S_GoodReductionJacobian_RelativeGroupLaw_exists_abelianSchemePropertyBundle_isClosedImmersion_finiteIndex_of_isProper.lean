@@ -67,15 +67,8 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     rw [← LN.mul_natural t t' ψ hψ, LN.inv_mul_cancel, LN.one_natural]
   exact eq_inv_of_mul_eq_one_left h
 
-theorem const_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (s : SchemeHomOver pt gN) :
-    const t (LN.inv pt s) = LN.inv t (const t s) :=
-  inv_natural LN pt t t (Category.comp_id t) s
-
 def transl (s : SchemeHomOver pt gN) : N ⟶ N :=
   (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).1
-
-theorem transl_over (s : SchemeHomOver pt gN) : transl LN s ≫ gN = gN :=
-  (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).2
 
 theorem comp_transl {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t gN)
     (s : SchemeHomOver pt gN) : x.1 ≫ transl LN s = (LN.mul t (const t s) x).1 := by
@@ -87,12 +80,6 @@ theorem comp_transl {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : Sc
     Subtype.ext (Category.comp_id _)
   rw [h1, h2] at h
   exact congrArg Subtype.val h
-
-theorem transl_point {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t gN)
-    (s : SchemeHomOver pt gN) :
-    (⟨x.1 ≫ transl LN s, by rw [Category.assoc, transl_over, x.2]⟩ : SchemeHomOver t gN) =
-      LN.mul t (const t s) x :=
-  Subtype.ext (comp_transl LN x s)
 
 theorem transl_one : transl LN (LN.one pt) = 𝟙 N := by
   have h := comp_transl LN (RelativeGroupLaw.idPoint : SchemeHomOver gN gN) (LN.one pt)
@@ -121,10 +108,6 @@ theorem transl_clpt (x s : SchemeHomOver pt gN) :
   rw [const_pt] at h
   show (x.1 ≫ transl LN s) (IsLocalRing.closedPoint k) = _
   rw [h]
-
-theorem transl_clpt_one (s : SchemeHomOver pt gN) :
-    transl LN s (clpt (LN.one pt)) = clpt s := by
-  rw [transl_clpt, LN.mul_one]
 
 end Maps
 
@@ -270,28 +253,6 @@ theorem subset_range_mulMap_left (C₁ C₂ : Closeds N) (e₂ : clpt (LN.one pt
   have hz' : z ∈ Set.range (redι C₁) := by rw [range_redι]; exact hz
   obtain ⟨a, rfl⟩ := hz'
   exact ⟨pullback.lift (𝟙 _) ((redι C₁ ≫ gN) ≫ e₂') ((Category.id_comp _).trans hb.symm) a,
-    by rw [← Scheme.Hom.comp_apply, hj']⟩
-
-theorem subset_range_mulMap_right (C₁ C₂ : Closeds N) (e₁ : clpt (LN.one pt) ∈ (C₁ : Set N)) :
-    (C₂ : Set N) ⊆ Set.range (mulMap LN C₁ C₂) := by
-  let e₁' : Spec (CommRingCat.of k) ⟶ redSub C₁ := ratLift C₁ (LN.one pt) e₁
-  have ha : ((redι C₂ ≫ gN) ≫ e₁') ≫ redι C₁ ≫ gN = redι C₂ ≫ gN := by
-    simp only [Category.assoc, e₁']
-    rw [ratLift_over, Category.comp_id]
-  have hj := lift_mulMap LN C₁ C₂ (redι C₂ ≫ gN) ((redι C₂ ≫ gN) ≫ e₁') (𝟙 _)
-    ha (Category.id_comp _)
-  have hone : (⟨((redι C₂ ≫ gN) ≫ e₁') ≫ redι C₁, by simpa using ha⟩ :
-      SchemeHomOver (redι C₂ ≫ gN) gN) = LN.one (redι C₂ ≫ gN) := by
-    apply Subtype.ext
-    rw [← const_one LN, const_coe]
-    simp [e₁']
-  rw [hone, LN.one_mul] at hj
-  have hj' : pullback.lift ((redι C₂ ≫ gN) ≫ e₁') (𝟙 _) (ha.trans (Category.id_comp _).symm) ≫
-      mulMap LN C₁ C₂ = redι C₂ := hj.trans (Category.id_comp _)
-  intro z hz
-  have hz' : z ∈ Set.range (redι C₂) := by rw [range_redι]; exact hz
-  obtain ⟨b, rfl⟩ := hz'
-  exact ⟨pullback.lift ((redι C₂ ≫ gN) ≫ e₁') (𝟙 _) (ha.trans (Category.id_comp _).symm) b,
     by rw [← Scheme.Hom.comp_apply, hj']⟩
 
 variable [IsAlgClosed k] [LocallyOfFiniteType gN]

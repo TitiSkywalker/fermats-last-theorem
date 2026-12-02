@@ -53,9 +53,6 @@ noncomputable def inv₀ (φ : A ⟶ B) : A.ρ.invariants →ₗ[k] B.ρ.invaria
 
 lemma coe_inv₀ (φ : A ⟶ B) (a : A.ρ.invariants) : (inv₀ φ a : B) = φ.hom a := rfl
 
-lemma inv₀_injective (φ : A ⟶ B) (hφ : Function.Injective φ.hom) : Function.Injective (inv₀ φ) :=
-  fun a b h => Subtype.ext (hφ (by simpa only [coe_inv₀] using congrArg Subtype.val h))
-
 lemma exact_inv₀ (φ : A ⟶ B) (ψ : B ⟶ C) (hφ : Function.Injective φ.hom)
     (hex : ∀ b : B, ψ.hom b = 0 ↔ ∃ a : A, φ.hom a = b) :
     Function.Exact (inv₀ φ) (inv₀ ψ) := by

@@ -63,13 +63,6 @@ theorem yF_ne_zero : yF q k ≠ 0 := by
   rw [h, zero_pow hq, mul_zero, mul_zero, sub_zero] at h1
   exact zero_ne_one h1
 
-theorem xF_ne_zero : xF q k ≠ 0 := by
-  intro h
-  have h1 := relF q k
-  have hq : q ≠ 0 := (Fact.out : q.Prime).ne_zero
-  rw [h, zero_pow hq, zero_mul, zero_mul, sub_zero] at h1
-  exact zero_ne_one h1
-
 noncomputable def uFF : drinfeldFunctionField q k :=
   algebraMap (CoordRing q k) (drinfeldFunctionField q k) (x q k) /
     algebraMap (CoordRing q k) (drinfeldFunctionField q k) (y q k)
@@ -83,9 +76,6 @@ theorem wFF_def : wFF q k = (yF q k)⁻¹ := rfl
 
 theorem wFF_ne_zero : wFF q k ≠ 0 := by
   rw [wFF_def]; exact inv_ne_zero (yF_ne_zero q k)
-
-theorem uFF_ne_zero : uFF q k ≠ 0 := by
-  rw [uFF_def]; exact div_ne_zero (xF_ne_zero q k) (yF_ne_zero q k)
 
 theorem xF_eq : xF q k = uFF q k / wFF q k := by
   rw [uFF_def, wFF_def, div_inv_eq_mul, div_mul_cancel₀ _ (yF_ne_zero q k)]
@@ -105,10 +95,6 @@ theorem wFF_pow : wFF q k ^ (q + 1) = uFF q k - uFF q k ^ q := by
     _ = (xF q k * yF q k ^ q - xF q k ^ q * yF q k) * (yF q k)⁻¹ ^ (q + 1) := by rw [h]
     _ = xF q k * (yF q k ^ q * (yF q k)⁻¹ ^ (q + 1)) - xF q k ^ q * (yF q k * (yF q k)⁻¹ ^ (q + 1)) := by ring
     _ = uFF q k - uFF q k ^ q := by rw [h1, h2, uFF_def, div_eq_mul_inv, mul_pow]
-
-theorem uFF_sub_pow_ne_zero : uFF q k - uFF q k ^ q ≠ 0 := by
-  rw [← wFF_pow]
-  exact pow_ne_zero _ (wFF_ne_zero q k)
 
 theorem q_add_one_le_totalDegree : q + 1 ≤ (drinfeldPoly q k - 1).totalDegree := by
   classical
@@ -197,9 +183,6 @@ noncomputable def phi : RatFunc k →ₐ[k] drinfeldFunctionField q k :=
   RatFunc.liftAlgHom (Polynomial.aeval (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k))
 
-theorem phi_injective : Function.Injective (phi q k) :=
-  RatFunc.liftAlgHom_injective _ (aeval_uFF_injective q k)
-
 theorem phi_algebraMap (p : k[X]) : phi q k (algebraMap k[X] (RatFunc k) p) = Polynomial.aeval (uFF q k) p := by
   have h := RatFunc.liftAlgHom_apply_div (Polynomial.aeval (R := k) (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k)) p 1
@@ -217,14 +200,10 @@ theorem phi_X_sub_X_pow : phi q k (RatFunc.X - RatFunc.X ^ q) = wFF q k ^ (q + 1
 
 noncomputable scoped instance algRatFunc : Algebra (RatFunc k) (drinfeldFunctionField q k) := (phi q k).toRingHom.toAlgebra
 
-theorem algebraMap_ratFunc_eq : algebraMap (RatFunc k) (drinfeldFunctionField q k) = (phi q k).toRingHom := rfl
-
 theorem algebraMap_ratFunc_apply (f : RatFunc k) : algebraMap (RatFunc k) (drinfeldFunctionField q k) f = phi q k f := rfl
 
 scoped instance isScalarTower_ratFunc : IsScalarTower k (RatFunc k) (drinfeldFunctionField q k) :=
   AlgebraicCurve.isScalarTower_along (phi q k)
-
-theorem algebraAlong_phi_eq : AlgebraicCurve.algebraAlong (phi q k) = algRatFunc q k := rfl
 
 theorem algebraMap_coordRing_mem_adjoin (a : CoordRing q k) :
     algebraMap (CoordRing q k) (drinfeldFunctionField q k) a ∈
@@ -265,11 +244,6 @@ theorem adjoin_wFF_eq_top :
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := CoordRing q k) z
   exact IntermediateField.div_mem _ (algebraMap_coordRing_mem_adjoin q k a) (algebraMap_coordRing_mem_adjoin q k b)
 
-theorem closure_range_phi_eq_top : Subfield.closure (Set.range (phi q k) ∪ {wFF q k}) = ⊤ := by
-  have h := congrArg IntermediateField.toSubfield (adjoin_wFF_eq_top q k)
-  rw [IntermediateField.adjoin_toSubfield] at h
-  exact h
-
 theorem X_sub_X_pow_ne_zero : (RatFunc.X - RatFunc.X ^ q : RatFunc k) ≠ 0 := by
   intro h
   have := congrArg (phi q k) h
@@ -306,18 +280,11 @@ theorem isIntegral_wFF : IsIntegral (RatFunc k) (wFF q k) := by
   refine ⟨X ^ (q + 1) - C (RatFunc.X - RatFunc.X ^ q), Polynomial.monic_X_pow_sub_C _ (Nat.succ_ne_zero q), ?_⟩
   rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C, algebraMap_ratFunc_apply, phi_X_sub_X_pow, sub_self]
 
-theorem natDegree_minpoly_wFF : (minpoly (RatFunc k) (wFF q k)).natDegree = q + 1 := by
-  rw [minpoly_wFF, Polynomial.natDegree_X_pow_sub_C]
-
 scoped instance finiteDimensional_ratFunc : FiniteDimensional (RatFunc k) (drinfeldFunctionField q k) := by
   have h : FiniteDimensional (RatFunc k) (IntermediateField.adjoin (RatFunc k) ({wFF q k} : Set (drinfeldFunctionField q k))) :=
     IntermediateField.adjoin.finiteDimensional (isIntegral_wFF q k)
   rw [adjoin_wFF_eq_top] at h
   exact LinearEquiv.finiteDimensional (IntermediateField.topEquiv (F := RatFunc k) (E := drinfeldFunctionField q k)).toLinearEquiv
-
-theorem finrank_ratFunc : Module.finrank (RatFunc k) (drinfeldFunctionField q k) = q + 1 := by
-  rw [← IntermediateField.finrank_top', ← adjoin_wFF_eq_top, IntermediateField.adjoin.finrank (isIntegral_wFF q k),
-    natDegree_minpoly_wFF]
 
 theorem cast_q_add_one_ne_zero_ratFunc : ((q + 1 : ℕ) : RatFunc k) ≠ 0 := by
   intro h
@@ -336,15 +303,6 @@ scoped instance isSeparable_ratFunc : Algebra.IsSeparable (RatFunc k) (drinfeldF
   rw [adjoin_wFF_eq_top] at h
   exact Algebra.IsSeparable.of_algHom (RatFunc k) _
     (IntermediateField.topEquiv (F := RatFunc k) (E := drinfeldFunctionField q k)).symm.toAlgHom
-
-theorem finiteAlong_phi : AlgebraicCurve.FiniteAlong k (phi q k) := finiteDimensional_ratFunc q k
-
-theorem separableAlong_phi : AlgebraicCurve.SeparableAlong k (phi q k) := isSeparable_ratFunc q k
-
-theorem finrankAlong_phi : AlgebraicCurve.finrankAlong k (phi q k) = q + 1 := finrank_ratFunc q k
-
-theorem phi_isIntegral : (phi q k).toRingHom.IsIntegral := fun z =>
-  (IsIntegral.of_finite (RatFunc k) z)
 
 end Presentation
 
@@ -378,16 +336,6 @@ theorem derivative_P0 : derivative (P0 q k) = 1 := by
 theorem separable_P0 : (P0 q k).Separable := by
   rw [Polynomial.separable_def, derivative_P0]
   exact isCoprime_one_right
-
-theorem rootMultiplicity_P0_le_one (a : k) : rootMultiplicity a (P0 q k) ≤ 1 := by
-  rw [← count_roots]
-  exact count_roots_le_one (separable_P0 q k) a
-
-theorem rootMultiplicity_P0_of_isRoot {a : k} (ha : (P0 q k).IsRoot a) : rootMultiplicity a (P0 q k) = 1 :=
-  le_antisymm (rootMultiplicity_P0_le_one q k a) ((rootMultiplicity_pos (P0_ne_zero q k)).mpr ha)
-
-theorem rootMultiplicity_P0_of_not_isRoot {a : k} (ha : ¬ (P0 q k).IsRoot a) : rootMultiplicity a (P0 q k) = 0 :=
-  rootMultiplicity_eq_zero ha
 
 theorem card_roots_P0 : (P0 q k).roots.toFinset.card = q := by
   rw [Multiset.toFinset_card_of_nodup (nodup_roots (separable_P0 q k)),
@@ -431,28 +379,13 @@ theorem not_mem_or_not_mem_iff_direction (v : Place k (drinfeldFunctionField q k
         ∃ a : k, a ^ q = a ∧ 0 < v.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a)) :=
   (DrinfeldCurve.placesAtInfinity_census q k).1 v
 
-theorem existsUnique_ord_uFF_sub_pos {a : k} (ha : a ^ q = a) :
-    ∃! v : Place k (drinfeldFunctionField q k), 0 < v.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a) :=
-  (DrinfeldCurve.placesAtInfinity_census q k).2.2.1 a ha
-
 theorem existsUnique_uFF_not_mem :
     ∃! v : Place k (drinfeldFunctionField q k), uFF q k ∉ v.toValuationSubring :=
   (DrinfeldCurve.placesAtInfinity_census q k).2.2.2
 
-theorem eq_of_ord_uFF_sub_pos {a : k} (ha : a ^ q = a) {v w : Place k (drinfeldFunctionField q k)}
-    (hv : 0 < v.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a))
-    (hw : 0 < w.ord (uFF q k - algebraMap k (drinfeldFunctionField q k) a)) : v = w :=
-  (existsUnique_ord_uFF_sub_pos q k ha).unique hv hw
-
 theorem eq_of_uFF_not_mem {v w : Place k (drinfeldFunctionField q k)}
     (hv : uFF q k ∉ v.toValuationSubring) (hw : uFF q k ∉ w.toValuationSubring) : v = w :=
   (existsUnique_uFF_not_mem q k).unique hv hw
-
-theorem existsUnique_place_of_point {a b : k} (hab : a * b ^ q - a ^ q * b = 1) :
-    ∃! v : Place k (drinfeldFunctionField q k),
-      xF q k - algebraMap k (drinfeldFunctionField q k) a ∈ v.toValuationSubring.nonunits ∧
-        yF q k - algebraMap k (drinfeldFunctionField q k) b ∈ v.toValuationSubring.nonunits :=
-  (DrinfeldCurve.affinePlaces_census q k).1 a b hab
 
 end CensusAdapter
 
@@ -482,19 +415,7 @@ theorem mem_nonunits_iff' (A : ValuationSubring F) (g : F) : g ∈ A.nonunits �
   · rw [one_lt_inv₀ ((map_ne_zero _).mpr hg |>.bot_lt)]
     simp [hg]
 
-theorem mem_nonunits_comap_iff {F' : Type*} [Field F'] (A : ValuationSubring F') (φ : F →+* F') (g : F) :
-    g ∈ (A.comap φ).nonunits ↔ φ g ∈ A.nonunits := by
-  rw [mem_nonunits_iff', mem_nonunits_iff', ValuationSubring.mem_comap, map_inv₀, map_eq_zero]
-
 variable {K : Type*} [Field K] [Algebra K F]
-
-open scoped Pointwise in
-
-theorem mem_nonunits_smul_iff (σ : F ≃ₐ[K] F) (A : ValuationSubring F) (g : F) :
-    g ∈ (σ • A).nonunits ↔ σ.symm g ∈ A.nonunits := by
-  rw [mem_nonunits_iff', mem_nonunits_iff', ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def,
-    map_inv₀, EmbeddingLike.map_eq_zero_iff]
-  rfl
 
 theorem mul_mem_nonunits (A : ValuationSubring F) {a g : F} (ha : a ∈ A) (hg : g ∈ A.nonunits) : a * g ∈ A.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff] at hg ⊢
@@ -503,12 +424,6 @@ theorem mul_mem_nonunits (A : ValuationSubring F) {a g : F} (ha : a ∈ A) (hg :
     _ ≤ 1 * A.valuation g := mul_le_mul_left ha _
     _ = A.valuation g := one_mul _
     _ < 1 := hg
-
-theorem pow_mem_nonunits (A : ValuationSubring F) {g : F} (hg : g ∈ A.nonunits) {n : ℕ} (hn : n ≠ 0) : g ^ n ∈ A.nonunits := by
-  obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn
-  rw [pow_succ]
-  have hgA : g ∈ A := A.nonunits_le hg
-  exact mul_mem_nonunits A (pow_mem hgA m) hg
 
 theorem sub_mem_nonunits (A : ValuationSubring F) {g g' : F} (hg : g ∈ A.nonunits) (hg' : g' ∈ A.nonunits) : g - g' ∈ A.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff] at hg hg' ⊢
@@ -550,9 +465,6 @@ theorem hasVal_iff_residue {f : F} (hf : f ∈ v.toValuationSubring) (c : k) :
   rw [this, map_sub, sub_eq_zero, IsScalarTower.algebraMap_apply k v.toValuationSubring v.ResidueField c,
     IsLocalRing.ResidueField.algebraMap_eq]
 
-theorem exists_hasVal (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) : ∃ c : k, HasVal v f c :=
-  ⟨v.evalAt f, (hasVal_iff_residue hf _).mpr (v.algebraMap_evalAt hv hf).symm⟩
-
 theorem hasVal_algebraMap (c : k) : HasVal v (algebraMap k F c) c := by
   rw [HasVal, sub_self]
   exact (mem_nonunits_iff' _ _).mpr (Or.inl rfl)
@@ -566,24 +478,8 @@ theorem HasVal.mul {f g : F} {c d : k} (hf : HasVal v f c) (hg : HasVal v g d) :
   have : (⟨f * g, mul_mem hfm hgm⟩ : v.toValuationSubring) = ⟨f, hfm⟩ * ⟨g, hgm⟩ := rfl
   rw [this, map_mul, hf, hg, ← map_mul]
 
-theorem HasVal.pow {f : F} {c : k} (hf : HasVal v f c) (n : ℕ) : HasVal v (f ^ n) (c ^ n) := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, ← (algebraMap k F).map_one]; exact hasVal_algebraMap 1
-  | succ n ih => rw [pow_succ, pow_succ]; exact ih.mul hf
-
-theorem HasVal.sub {f g : F} {c d : k} (hf : HasVal v f c) (hg : HasVal v g d) : HasVal v (f - g) (c - d) := by
-  have := sub_mem_nonunits _ hf hg
-  rw [HasVal, map_sub]
-  convert this using 1
-  ring
-
 theorem HasVal.const_mul (e : k) {f : F} {c : k} (hf : HasVal v f c) : HasVal v (algebraMap k F e * f) (e * c) :=
   (hasVal_algebraMap e).mul hf
-
-theorem HasVal.eq_one_of_eq_one {f : F} {c : k} (hf : HasVal v f c) (h1 : f = 1) : c = 1 := by
-  apply hf.unique
-  rw [h1, ← (algebraMap k F).map_one]
-  exact hasVal_algebraMap 1
 
 end Values
 p2m_reactivate "P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve"
@@ -592,17 +488,6 @@ section Transport
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
-theorem hasVal_restrictAlong_iff (φ : F →ₐ[k] F) (hφ : φ.toRingHom.IsIntegral) (w : Place k F) (f : F) (c : k) :
-    HasVal (w.restrictAlong φ hφ) f c ↔ HasVal w (φ f) c := by
-  rw [HasVal, HasVal]
-  have : (w.restrictAlong φ hφ).toValuationSubring = w.toValuationSubring.comap φ.toRingHom := rfl
-  rw [this, mem_nonunits_comap_iff]
-  simp
-
-theorem hasVal_smul_iff (σ : F ≃ₐ[k] F) (w : Place k F) (f : F) (c : k) :
-    HasVal (σ • w) f c ↔ HasVal w (σ.symm f) c := by
-  rw [HasVal, HasVal, Place.smul_toValuationSubring, mem_nonunits_smul_iff, map_sub, AlgEquiv.commutes]
-
 end Transport
 p2m_reactivate "P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve"
 
@@ -610,78 +495,12 @@ section Drinfeld
 
 variable (q : ℕ) [hq : Fact q.Prime] (k : Type) [Field k] [Algebra (GaloisField q 2) k] [IsDomain (CoordRing q k)]
 
-theorem charP_k : CharP k q := charP_of_injective_algebraMap' (GaloisField q 2) q
-
-theorem charP_F : CharP (drinfeldFunctionField q k) q := by
-  haveI := charP_k q k
-  exact charP_of_injective_algebraMap (algebraMap k (drinfeldFunctionField q k)).injective q
-
 abbrev xF : drinfeldFunctionField q k := algebraMap (CoordRing q k) (drinfeldFunctionField q k) (x q k)
 abbrev yF : drinfeldFunctionField q k := algebraMap (CoordRing q k) (drinfeldFunctionField q k) (y q k)
 
-theorem relF : xF q k * yF q k ^ q - xF q k ^ q * yF q k = 1 := by
-  have h := congrArg (algebraMap (CoordRing q k) (drinfeldFunctionField q k)) (relation q k)
-  simp only [map_sub, map_mul, map_pow, map_one] at h
-  exact h
-
 variable (η : rootsOfUnity (q + 1) (GaloisField q 2))
 
-abbrev ση : drinfeldFunctionField q k ≃ₐ[k] drinfeldFunctionField q k :=
-  hFunctionFieldAction q k ⟨_, one_mem_hSubgroup_of_mem q η⟩
-
-abbrev ηk : k := algebraMap (GaloisField q 2) k ((η : (GaloisField q 2)ˣ) : GaloisField q 2)
-
-theorem ηk_ne_zero : ηk q k η ≠ 0 := by
-  rw [ηk, map_ne_zero]; exact Units.ne_zero _
-
-theorem ση_eq : ση q k η = IsFractionRing.algEquivOfAlgEquiv (muAction q k η) := hFunctionFieldAction_mu q k η
-
-theorem ση_xF : ση q k η (xF q k) = algebraMap k _ (ηk q k η) * xF q k := by
-  rw [ση_eq, xF, IsFractionRing.algEquivOfAlgEquiv_algebraMap, muAction_x, map_mul, ← IsScalarTower.algebraMap_apply]
-  rfl
-
-theorem ση_yF : ση q k η (yF q k) = algebraMap k _ (ηk q k η) * yF q k := by
-  rw [ση_eq, yF, IsFractionRing.algEquivOfAlgEquiv_algebraMap, muAction_y, map_mul, ← IsScalarTower.algebraMap_apply]
-  rfl
-
-theorem ση_symm_xF : (ση q k η).symm (xF q k) = algebraMap k _ (ηk q k η)⁻¹ * xF q k := by
-  rw [AlgEquiv.symm_apply_eq, map_mul, AlgEquiv.commutes, ση_xF, ← mul_assoc, ← map_mul, inv_mul_cancel₀ (ηk_ne_zero q k η),
-    map_one, one_mul]
-
-theorem ση_symm_yF : (ση q k η).symm (yF q k) = algebraMap k _ (ηk q k η)⁻¹ * yF q k := by
-  rw [AlgEquiv.symm_apply_eq, map_mul, AlgEquiv.commutes, ση_yF, ← mul_assoc, ← map_mul, inv_mul_cancel₀ (ηk_ne_zero q k η),
-    map_one, one_mul]
-
 variable (φ : drinfeldFunctionField q k →ₐ[k] drinfeldFunctionField q k) (hφi : φ.toRingHom.IsIntegral)
-
-theorem value_transport {w : Place k (drinfeldFunctionField q k)} (hrel : w.restrictAlong φ hφi = ση q k η • w)
-    {f : drinfeldFunctionField q k} {c : k} (hf : HasVal w f c) (hφf : φ f = f ^ q ^ 2)
-    (hσf : (ση q k η).symm f = algebraMap k _ (ηk q k η)⁻¹ * f) : ηk q k η * c ^ q ^ 2 = c := by
-  haveI := charP_k q k
-  haveI := charP_F q k
-
-  have h1 : HasVal (w.restrictAlong φ hφi) f (c ^ q ^ 2) := by
-    rw [hasVal_restrictAlong_iff, hφf]
-    exact hf.pow _
-
-  have h2 : HasVal (w.restrictAlong φ hφi) f ((ηk q k η)⁻¹ * c) := by
-    rw [hrel, hasVal_smul_iff, hσf]
-    exact hf.const_mul _
-  have h := h1.unique h2
-  rw [h, ← mul_assoc, mul_inv_cancel₀ (ηk_ne_zero q k η), one_mul]
-
-theorem values_mem_affineFixed (hφx : φ (xF q k) = xF q k ^ q ^ 2) (hφy : φ (yF q k) = yF q k ^ q ^ 2)
-    {w : Place k (drinfeldFunctionField q k)} (hw : w.IsRational)
-    (hx : xF q k ∈ w.toValuationSubring) (hy : yF q k ∈ w.toValuationSubring)
-    (hrel : w.restrictAlong φ hφi = ση q k η • w) :
-    ∃ a b : k, HasVal w (xF q k) a ∧ HasVal w (yF q k) b ∧
-      a * b ^ q - a ^ q * b = 1 ∧ ηk q k η * a ^ q ^ 2 = a ∧ ηk q k η * b ^ q ^ 2 = b := by
-  obtain ⟨a, ha⟩ := exists_hasVal hw hx
-  obtain ⟨b, hb⟩ := exists_hasVal hw hy
-  refine ⟨a, b, ha, hb, ?_, ?_, ?_⟩
-  · exact ((ha.mul (hb.pow q)).sub ((ha.pow q).mul hb)).eq_one_of_eq_one (relF q k)
-  · exact value_transport q k η φ hφi hrel ha hφx (ση_symm_xF q k η)
-  · exact value_transport q k η φ hφi hrel hb hφy (ση_symm_yF q k η)
 
 end Drinfeld
 p2m_reactivate "P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve"
@@ -766,18 +585,6 @@ theorem hFunctionFieldAction_symm (p : hSubgroup q) :
     (hFunctionFieldAction q k p).symm = hFunctionFieldAction q k p⁻¹ := by
   rw [map_inv]; rfl
 
-theorem hasVal_hFunctionFieldAction_smul (p : hSubgroup q) {w : Place k (drinfeldFunctionField q k)} {a b : k}
-    (ha : HasVal w (xF q k) a) (hb : HasVal w (yF q k) b) :
-    HasVal (hFunctionFieldAction q k p • w) (xF q k)
-        (sc q k p⁻¹ * ent q k p⁻¹ 0 0 * a + sc q k p⁻¹ * ent q k p⁻¹ 1 0 * b) ∧
-      HasVal (hFunctionFieldAction q k p • w) (yF q k)
-        (sc q k p⁻¹ * ent q k p⁻¹ 0 1 * a + sc q k p⁻¹ * ent q k p⁻¹ 1 1 * b) := by
-  constructor
-  · rw [hasVal_smul_iff, hFunctionFieldAction_symm, hFunctionFieldAction_xF]
-    exact (ha.const_mul _).add (hb.const_mul _)
-  · rw [hasVal_smul_iff, hFunctionFieldAction_symm, hFunctionFieldAction_yF]
-    exact (ha.const_mul _).add (hb.const_mul _)
-
 end GeneralTransport
 p2m_reactivate "P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve"
 
@@ -804,8 +611,6 @@ variable (q : ℕ) [hq : Fact q.Prime] (k : Type) [Field k] [Algebra (GaloisFiel
   (hφx : φ (CNTAux.xF q k) = CNTAux.xF q k ^ q ^ 2) (hφy : φ (CNTAux.yF q k) = CNTAux.yF q k ^ q ^ 2)
   (p : hSubgroup q)
 
-def Rel (w : Place k (drinfeldFunctionField q k)) : Prop := w.restrictAlong φ hφi = hFunctionFieldAction q k p • w
-
 def Aff (w : Place k (drinfeldFunctionField q k)) : Prop :=
   CNTAux.xF q k ∈ w.toValuationSubring ∧ CNTAux.yF q k ∈ w.toValuationSubring
 
@@ -815,91 +620,6 @@ noncomputable def Ly (a b : k) : k := sc q k p * (ent q k p 0 1 * a + ent q k p 
 def S : Set (k × k) :=
   {ab : k × k | ab.1 * ab.2 ^ q - ab.1 ^ q * ab.2 = 1 ∧
       Lx q k p (ab.1 ^ q ^ 2) (ab.2 ^ q ^ 2) = ab.1 ∧ Ly q k p (ab.1 ^ q ^ 2) (ab.2 ^ q ^ 2) = ab.2}
-
-theorem isRational (w : Place k (drinfeldFunctionField q k)) : w.IsRational := Place.isRational_of_isAlgClosed w
-
-theorem hasVal_evalAt {w : Place k (drinfeldFunctionField q k)} (hw : w.IsRational) {f : drinfeldFunctionField q k}
-    (hf : f ∈ w.toValuationSubring) : HasVal w f (w.evalAt f) :=
-  (hasVal_iff_residue hf _).mpr (w.algebraMap_evalAt hw hf).symm
-
-theorem rel_pow {a b : k} (hab : a * b ^ q - a ^ q * b = 1) (n : ℕ) :
-    a ^ q ^ n * (b ^ q ^ n) ^ q - (a ^ q ^ n) ^ q * b ^ q ^ n = 1 := by
-  haveI := charP_k q k
-  have h := congrArg (fun t : k => t ^ q ^ n) hab
-  try simp only at h
-  rw [one_pow, sub_pow_char_pow, mul_pow, mul_pow, ← pow_mul, ← pow_mul] at h
-  rw [← pow_mul, ← pow_mul, mul_comm (q ^ n) q]
-  exact h
-
-theorem rel_iff_inv_smul (w : Place k (drinfeldFunctionField q k)) :
-    Rel q k φ hφi p w ↔ hFunctionFieldAction q k p⁻¹ • w.restrictAlong φ hφi = w := by
-  rw [Rel, map_inv, inv_smul_eq_iff]
-
-include hφx hφy in
-
-theorem hasVal_inv_smul_restrictAlong {w : Place k (drinfeldFunctionField q k)} {a b : k}
-    (ha : HasVal w (CNTAux.xF q k) a) (hb : HasVal w (CNTAux.yF q k) b) :
-    HasVal (hFunctionFieldAction q k p⁻¹ • w.restrictAlong φ hφi) (CNTAux.xF q k) (Lx q k p (a ^ q ^ 2) (b ^ q ^ 2)) ∧
-      HasVal (hFunctionFieldAction q k p⁻¹ • w.restrictAlong φ hφi) (CNTAux.yF q k) (Ly q k p (a ^ q ^ 2) (b ^ q ^ 2)) := by
-  have ha' : HasVal (w.restrictAlong φ hφi) (CNTAux.xF q k) (a ^ q ^ 2) := by
-    rw [hasVal_restrictAlong_iff, hφx]; exact ha.pow _
-  have hb' : HasVal (w.restrictAlong φ hφi) (CNTAux.yF q k) (b ^ q ^ 2) := by
-    rw [hasVal_restrictAlong_iff, hφy]; exact hb.pow _
-  have h := hasVal_hFunctionFieldAction_smul q k p⁻¹ ha' hb'
-  simp only [inv_inv] at h
-  refine ⟨?_, ?_⟩
-  · convert h.1 using 1; simp [Lx]; ring
-  · convert h.2 using 1; simp [Ly]; ring
-
-include hφx hφy in
-
-theorem rel_iff_mem_S {w : Place k (drinfeldFunctionField q k)} {a b : k}
-    (ha : HasVal w (CNTAux.xF q k) a) (hb : HasVal w (CNTAux.yF q k) b) :
-    Rel q k φ hφi p w ↔ (a, b) ∈ S q k p := by
-  have hrel : a * b ^ q - a ^ q * b = 1 := ((ha.mul (hb.pow q)).sub ((ha.pow q).mul hb)).eq_one_of_eq_one (relF q k)
-  obtain ⟨hLx, hLy⟩ := hasVal_inv_smul_restrictAlong q k φ hφi hφx hφy p ha hb
-  rw [rel_iff_inv_smul]
-  constructor
-  · intro h
-    rw [h] at hLx hLy
-    exact ⟨hrel, (hLx.unique ha), (hLy.unique hb)⟩
-  · rintro ⟨-, h1, h2⟩
-    obtain ⟨v, -, huniq⟩ := GenusAux.existsUnique_place_of_point q k hrel
-    rw [h1] at hLx
-    rw [h2] at hLy
-    exact (huniq _ ⟨hLx, hLy⟩).trans (huniq _ ⟨ha, hb⟩).symm
-
-include hφx hφy in
-
-noncomputable def affEquiv :
-    {w : Place k (drinfeldFunctionField q k) // Rel q k φ hφi p w ∧ Aff q k w} ≃ ↥(S q k p) where
-  toFun w := ⟨(w.1.evalAt (CNTAux.xF q k), w.1.evalAt (CNTAux.yF q k)),
-    (rel_iff_mem_S q k φ hφi hφx hφy p (hasVal_evalAt q k (isRational q k w.1) w.2.2.1)
-      (hasVal_evalAt q k (isRational q k w.1) w.2.2.2)).mp w.2.1⟩
-  invFun s := ⟨Classical.choose (GenusAux.existsUnique_place_of_point q k s.2.1).exists, by
-    have hc := Classical.choose_spec (GenusAux.existsUnique_place_of_point q k s.2.1).exists
-    exact ⟨(rel_iff_mem_S q k φ hφi hφx hφy p (a := s.1.1) (b := s.1.2) hc.1 hc.2).mpr s.2,
-      HasVal.mem hc.1, HasVal.mem hc.2⟩⟩
-  left_inv w := by
-    apply Subtype.ext
-    have hrat := isRational q k w.1
-    have ha := hasVal_evalAt q k hrat w.2.2.1
-    have hb := hasVal_evalAt q k hrat w.2.2.2
-    have hrel : w.1.evalAt (CNTAux.xF q k) * w.1.evalAt (CNTAux.yF q k) ^ q -
-        w.1.evalAt (CNTAux.xF q k) ^ q * w.1.evalAt (CNTAux.yF q k) = 1 :=
-      ((ha.mul (hb.pow q)).sub ((ha.pow q).mul hb)).eq_one_of_eq_one (relF q k)
-    have hu := GenusAux.existsUnique_place_of_point q k hrel
-    exact hu.unique (Classical.choose_spec hu.exists) ⟨ha, hb⟩
-  right_inv s := by
-    obtain ⟨⟨a, b⟩, hs⟩ := s
-    apply Subtype.ext
-    simp only
-    have hc := Classical.choose_spec (GenusAux.existsUnique_place_of_point q k hs.1).exists
-    set w := Classical.choose (GenusAux.existsUnique_place_of_point q k hs.1).exists
-    have hrat := isRational q k w
-    ext
-    · exact (hasVal_evalAt q k hrat (HasVal.mem hc.1)).unique hc.1
-    · exact (hasVal_evalAt q k hrat (HasVal.mem hc.2)).unique hc.2
 
 end Affine
 p2m_reactivate "P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve"
@@ -927,32 +647,6 @@ open AlgebraicCurve IsLocalRing
 section ValDiv
 variable {k F : Type*} [Field k] [Field F] [Algebra k F] {v : Place k F}
 
-theorem HasVal.isUnit {f : F} {c : k} (hf : HasVal v f c) (hc : c ≠ 0) :
-    f ∈ v.toValuationSubring ∧ f⁻¹ ∈ v.toValuationSubring := by
-  refine ⟨hf.mem, ?_⟩
-  by_contra hinv
-
-  have hfn : f ∈ v.toValuationSubring.nonunits := (mem_nonunits_iff' _ _).mpr (Or.inr hinv)
-  have h0 : HasVal v f 0 := by rw [HasVal, map_zero, sub_zero]; exact hfn
-  exact hc (hf.unique h0)
-
-theorem HasVal.inv {f : F} {c : k} (hf : HasVal v f c) (hc : c ≠ 0) : HasVal v f⁻¹ c⁻¹ := by
-  obtain ⟨-, hfi⟩ := hf.isUnit hc
-  have h0 : HasVal v (0 : F) 0 := by simpa using hasVal_algebraMap (v := v) (0 : k)
-  have hf0 : f ≠ 0 := by rintro rfl; exact hc (hf.unique h0)
-  have hc' : algebraMap k F c ≠ 0 := (map_ne_zero _).mpr hc
-  have key : -(f⁻¹ * (algebraMap k F c)⁻¹) * (f - algebraMap k F c) = f⁻¹ - (algebraMap k F c)⁻¹ := by
-    have e1 : f⁻¹ * f = 1 := inv_mul_cancel₀ hf0
-    have e2 : (algebraMap k F c)⁻¹ * algebraMap k F c = 1 := inv_mul_cancel₀ hc'
-    linear_combination (-(algebraMap k F c)⁻¹) * e1 + f⁻¹ * e2
-  rw [HasVal, map_inv₀, ← key]
-  refine mul_mem_nonunits _ (neg_mem (mul_mem hfi ?_)) hf
-  rw [← map_inv₀]; exact v.algebraMap_mem' _
-
-theorem HasVal.div {f g : F} {c d : k} (hf : HasVal v f c) (hg : HasVal v g d) (hd : d ≠ 0) :
-    HasVal v (f / g) (c / d) := by
-  rw [div_eq_mul_inv, div_eq_mul_inv]; exact hf.mul (hg.inv hd)
-
 theorem div_not_mem_of_hasVal {f g : F} {c d : k} (hf : HasVal v f c) (hc : c ≠ 0) (hg : HasVal v g d) (hd0 : d = 0)
     (hg0 : g ≠ 0) : f / g ∉ v.toValuationSubring := by
   subst hd0
@@ -963,10 +657,6 @@ theorem div_not_mem_of_hasVal {f g : F} {c d : k} (hf : HasVal v f c) (hc : c �
     rwa [div_mul_cancel₀ _ hg0] at h
   have h0 : HasVal v f 0 := by rw [HasVal, map_zero, sub_zero]; exact this
   exact hc (hf.unique h0)
-
-theorem inv_hasVal_zero_of_not_mem {f : F} (hf : f ∉ v.toValuationSubring) : HasVal v f⁻¹ 0 := by
-  rw [HasVal, map_zero, sub_zero, mem_nonunits_iff']
-  right; rw [inv_inv]; exact hf
 
 end ValDiv
 p2m_reactivate "P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve"
@@ -1036,24 +726,6 @@ theorem den_ne_zero : algebraMap k _ (ent q k p⁻¹ 0 1) * GenusAux.uFF q k + a
     rw [map_div₀, map_neg, sub_eq_zero, eq_div_iff ((map_ne_zero _).mpr h01)]
     linear_combination h0
 
-theorem num_ne_zero : algebraMap k _ (ent q k p⁻¹ 0 0) * GenusAux.uFF q k + algebraMap k _ (ent q k p⁻¹ 1 0) ≠ 0 := by
-  intro h0
-  rcases eq_or_ne (ent q k p⁻¹ 0 0) 0 with h00 | h00
-  · rw [h00, map_zero, zero_mul, zero_add, map_eq_zero] at h0
-    apply det_ne_zero q k p
-    rw [h00, h0]; ring
-  · apply uFF_sub_algebraMap_ne_zero q k (-(ent q k p⁻¹ 1 0) / ent q k p⁻¹ 0 0)
-    rw [map_div₀, map_neg, sub_eq_zero, eq_div_iff ((map_ne_zero _).mpr h00)]
-    linear_combination h0
-
-theorem hasVal_smul_uFF {w : Place k (drinfeldFunctionField q k)} {a : k} (ha : HasVal w (GenusAux.uFF q k) a)
-    (hd : ent q k p⁻¹ 0 1 * a + ent q k p⁻¹ 1 1 ≠ 0) :
-    HasVal (hFunctionFieldAction q k p • w) (GenusAux.uFF q k)
-      ((ent q k p⁻¹ 0 0 * a + ent q k p⁻¹ 1 0) / (ent q k p⁻¹ 0 1 * a + ent q k p⁻¹ 1 1)) := by
-  rw [hasVal_smul_iff, symm_uFF]
-  obtain ⟨hn, hd'⟩ := hasVal_forms q k p ha
-  exact hn.div hd' hd
-
 theorem uFF_not_mem_smul {w : Place k (drinfeldFunctionField q k)} {a : k} (ha : HasVal w (GenusAux.uFF q k) a)
     (hd : ent q k p⁻¹ 0 1 * a + ent q k p⁻¹ 1 1 = 0) :
     GenusAux.uFF q k ∉ (hFunctionFieldAction q k p • w).toValuationSubring := by
@@ -1062,44 +734,6 @@ theorem uFF_not_mem_smul {w : Place k (drinfeldFunctionField q k)} {a : k} (ha :
   rw [symm_uFF]
   obtain ⟨hn, hd'⟩ := hasVal_forms q k p ha
   exact div_not_mem_of_hasVal hn (fun h => forms_ne_zero q k p a h hd) hd' hd (den_ne_zero q k p)
-
-theorem symm_uFF' (hu : GenusAux.uFF q k ≠ 0) : (hFunctionFieldAction q k p).symm (GenusAux.uFF q k) =
-    (algebraMap k _ (ent q k p⁻¹ 0 0) + algebraMap k _ (ent q k p⁻¹ 1 0) * (GenusAux.uFF q k)⁻¹) /
-      (algebraMap k _ (ent q k p⁻¹ 0 1) + algebraMap k _ (ent q k p⁻¹ 1 1) * (GenusAux.uFF q k)⁻¹) := by
-  rw [symm_uFF, ← mul_div_mul_right _ _ (inv_ne_zero hu)]
-  congr 1 <;> field_simp
-
-theorem hasVal_forms' {w : Place k (drinfeldFunctionField q k)} (hw : GenusAux.uFF q k ∉ w.toValuationSubring) :
-    HasVal w (algebraMap k _ (ent q k p⁻¹ 0 0) + algebraMap k _ (ent q k p⁻¹ 1 0) * (GenusAux.uFF q k)⁻¹) (ent q k p⁻¹ 0 0) ∧
-      HasVal w (algebraMap k _ (ent q k p⁻¹ 0 1) + algebraMap k _ (ent q k p⁻¹ 1 1) * (GenusAux.uFF q k)⁻¹) (ent q k p⁻¹ 0 1) := by
-  have h0 := inv_hasVal_zero_of_not_mem (v := w) hw
-  constructor
-  · simpa using (hasVal_algebraMap (v := w) (ent q k p⁻¹ 0 0)).add (h0.const_mul (ent q k p⁻¹ 1 0))
-  · simpa using (hasVal_algebraMap (v := w) (ent q k p⁻¹ 0 1)).add (h0.const_mul (ent q k p⁻¹ 1 1))
-
-theorem hasVal_smul_uFF_of_not_mem {w : Place k (drinfeldFunctionField q k)} (hw : GenusAux.uFF q k ∉ w.toValuationSubring)
-    (h01 : ent q k p⁻¹ 0 1 ≠ 0) :
-    HasVal (hFunctionFieldAction q k p • w) (GenusAux.uFF q k) (ent q k p⁻¹ 0 0 / ent q k p⁻¹ 0 1) := by
-  rw [hasVal_smul_iff, symm_uFF' q k p (GenusAux.uFF_ne_zero q k)]
-  obtain ⟨hn, hd⟩ := hasVal_forms' q k p hw
-  exact hn.div hd h01
-
-theorem uFF_not_mem_smul_of_not_mem {w : Place k (drinfeldFunctionField q k)} (hw : GenusAux.uFF q k ∉ w.toValuationSubring)
-    (h01 : ent q k p⁻¹ 0 1 = 0) :
-    GenusAux.uFF q k ∉ (hFunctionFieldAction q k p • w).toValuationSubring := by
-  rw [Place.smul_toValuationSubring, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem]
-  change (hFunctionFieldAction q k p).symm (GenusAux.uFF q k) ∉ w.toValuationSubring
-  rw [symm_uFF' q k p (GenusAux.uFF_ne_zero q k)]
-  obtain ⟨hn, hd⟩ := hasVal_forms' q k p hw
-  have h00 : ent q k p⁻¹ 0 0 ≠ 0 := by
-    intro h; apply det_ne_zero q k p; rw [h, h01]; ring
-  refine div_not_mem_of_hasVal hn h00 hd h01 ?_
-  intro h0
-
-  rw [h01, map_zero, zero_add, mul_eq_zero, map_eq_zero, inv_eq_zero] at h0
-  rcases h0 with h11 | hu
-  · apply det_ne_zero q k p; rw [h01, h11]; ring
-  · exact GenusAux.uFF_ne_zero q k hu
 
 end Infty
 p2m_reactivate "P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve.GenusAux P2MW.S_DrinfeldCurve_exists_sl_hFunctionFieldAction_smul_eq_of_not_mem.DrinfeldCurve"
@@ -1147,27 +781,6 @@ theorem hmx_apply : hmx q p 0 0 = ((gm q p).det)⁻¹ * gm q p 1 1 ∧ hmx q p 0
   rw [hmx_eq, Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv']
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [Matrix.smul_apply] <;> ring
 
-theorem eqn_iff (t : ZMod q) :
-    hmx q p 0 0 * t + hmx q p 1 0 = t * (hmx q p 0 1 * t + hmx q p 1 1) ↔
-      t * gm q p 0 0 + gm q p 1 0 = t * (t * gm q p 0 1 + gm q p 1 1) := by
-  obtain ⟨h00, h01, h10, h11⟩ := hmx_apply q p
-  have hD := det_gm_ne_zero q p
-  rw [h00, h01, h10, h11]
-  constructor
-  · intro h
-    have := congrArg (· * (gm q p).det) h
-    try simp only at this
-    field_simp at this
-    linear_combination -this
-  · intro h
-    field_simp
-    linear_combination -h
-
-theorem hmx01_eq_zero_iff : hmx q p 0 1 = 0 ↔ gm q p 0 1 = 0 := by
-  obtain ⟨-, h01, -, -⟩ := hmx_apply q p
-  rw [h01, neg_eq_zero, mul_eq_zero, inv_eq_zero]
-  exact or_iff_right (det_gm_ne_zero q p)
-
 theorem exists_ofZMod {a : k} (ha : a ^ q = a) : ∃ t : ZMod q, ofZMod q k t = a := by
   have hsub : (Finset.univ.image (ofZMod q k)) ⊆ (GenusAux.P0 q k).roots.toFinset := by
     intro b hb
@@ -1182,17 +795,6 @@ theorem exists_ofZMod {a : k} (ha : a ^ q = a) : ∃ t : ZMod q, ofZMod q k t = 
   rw [← heq] at this
   obtain ⟨t, -, ht⟩ := Finset.mem_image.mp this
   exact ⟨t, ht⟩
-
-theorem ofZMod_pow_q2 (t : ZMod q) : ofZMod q k t ^ q ^ 2 = ofZMod q k t := by
-  rw [pow_two, pow_mul, ofZMod_pow_card, ofZMod_pow_card]
-
-omit hq [Algebra (GaloisField q 2) k] [IsAlgClosed k] [IsDomain (CoordRing q k)] in
-theorem pow_mem_iff' {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F} (hf : f ≠ 0) {n : ℕ}
-    (hn : 0 < n) : f ^ n ∈ v.toValuationSubring ↔ f ∈ v.toValuationSubring := by
-  rw [Place.mem_iff_ord_nonneg _ (pow_ne_zero _ hf), Place.mem_iff_ord_nonneg _ hf, ← zpow_natCast, Place.ord_zpow]
-  constructor
-  · intro h; by_contra h'; push_neg at h'; nlinarith
-  · intro h; positivity
 
 theorem hasVal_uFF_iff_ord_pos (w : Place k (drinfeldFunctionField q k)) (a : k) :
     HasVal w (GenusAux.uFF q k) a ↔ 0 < w.ord (GenusAux.uFF q k - algebraMap k _ a) :=
@@ -1220,9 +822,6 @@ noncomputable def slH : Matrix.SpecialLinearGroup (Fin 2) (ZMod q) →* hSubgrou
   map_mul' g h := by
     apply Subtype.ext
     simp
-
-theorem slH_apply (g : Matrix.SpecialLinearGroup (Fin 2) (ZMod q)) :
-    slH q g = ⟨(Matrix.SpecialLinearGroup.toGL g, (1 : (GaloisField q 2)ˣ)), toGL_one_mem_hSubgroup q g⟩ := rfl
 
 theorem gm_slH (g : Matrix.SpecialLinearGroup (Fin 2) (ZMod q)) :
     GenCount.gm q (slH q g) = (g : Matrix (Fin 2) (Fin 2) (ZMod q)) := rfl

@@ -41,35 +41,6 @@ variable {S : Type} [CommRing S] {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCa
   (hhom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t f),
     mapPt p hp (L.mul t P Q) = L'.mul t (mapPt p hp P) (mapPt p hp Q))
 
-include hhom in
-theorem mapPt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : mapPt p hp (L.one t) = L'.one t := by
-  have h := hhom t (L.one t) (L.one t)
-  rw [L.one_mul] at h
-  have := congrArg (L'.mul t (L'.inv t (mapPt p hp (L.one t)))) h
-  rw [← L'.mul_assoc, L'.inv_mul_cancel, L'.one_mul] at this
-  exact this.symm
-
-include hc' hhom in
-theorem mapPt_inv {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t f) :
-    mapPt p hp (L.inv t P) = L'.inv t (mapPt p hp P) := by
-  have h := hhom t (L.inv t P) P
-  rw [L.inv_mul_cancel, mapPt_one L L' p hp hhom] at h
-
-  have h2 : L'.mul t (mapPt p hp (L.inv t P)) (L'.mul t (mapPt p hp P) (L'.inv t (mapPt p hp P))) =
-      L'.mul t (L'.one t) (L'.inv t (mapPt p hp P)) := by
-    rw [← L'.mul_assoc, ← h]
-  rw [hc' t (mapPt p hp P) (L'.inv t (mapPt p hp P)), L'.inv_mul_cancel, L'.mul_one, L'.one_mul] at h2
-  exact h2
-
-include hhom in
-theorem mapPt_nsmulPt {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (P : SchemeHomOver t f) :
-    mapPt p hp (nsmulPt L t n P) = nsmulPt L' t n (mapPt p hp P) := by
-  induction n with
-  | zero => exact mapPt_one L L' p hp hhom t
-  | succ n ih =>
-    show mapPt p hp (L.mul t (nsmulPt L t n P) P) = L'.mul t (nsmulPt L' t n (mapPt p hp P)) (mapPt p hp P)
-    rw [hhom, ih]
-
 end homs
 
 end ASM21.QEX

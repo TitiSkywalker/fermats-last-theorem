@@ -162,17 +162,6 @@ variable {R : Type u} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {d : ℕ} [SmoothOfRelativeDimension d gK]
   {ω : Γ(gK.topDifferentials d, ⊤)}
 
-theorem lift_comp_genericFibreRestrict
-    {Y Y' : Scheme.{u}} (fY : Y ⟶ Spec (CommRingCat.of R)) (fY' : Y' ⟶ Spec (CommRingCat.of R))
-    (W : Y.Opens) (v : SchemeHomOver (W.ι ≫ fY) fY')
-    {S : Scheme.{u}} (a : S ⟶ (W : Scheme.{u})) (b : S ⟶ Spec (CommRingCat.of K))
-    (hab : (a ≫ v.1) ≫ fY' = b ≫ specGenericFibreInclusion R K) :
-    pullback.lift (a ≫ v.1) b hab =
-      pullback.lift a b (by rw [← hab, Category.assoc, v.2]) ≫ (genericFibreRestrict R K fY' (W.ι ≫ fY) v).1 := by
-  apply pullback.hom_ext
-  · rw [pullback.lift_fst, Category.assoc, genericFibreRestrict_coe_comp_fst, ← Category.assoc, pullback.lift_fst]
-  · rw [pullback.lift_snd, Category.assoc, genericFibreRestrict_coe_comp_snd, pullback.lift_snd]
-
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in
 theorem main (hω : Scheme.Modules.IsFrameOn ω ⊤)

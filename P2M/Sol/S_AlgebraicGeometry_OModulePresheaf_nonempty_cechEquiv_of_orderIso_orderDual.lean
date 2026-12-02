@@ -26,9 +26,6 @@ def idx (i : ℕ) : K.Idx i ≃ K'.Idx i where
   left_inv s := Subtype.ext (funext fun j => by simp [Fin.rev_rev])
   right_inv s' := Subtype.ext (funext fun j => by simp [Fin.rev_rev])
 
-theorem idx_apply {i : ℕ} (s : K.Idx i) (k : Fin (i + 1)) : (idx K K' e i s).1 k = ofDual (e (s.1 (Fin.rev k))) :=
-  rfl
-
 theorem idx_face {i : ℕ} (s : K.Idx (i + 1)) (j : Fin (i + 2)) :
     idx K K' e i (K.face s j) = K'.face (idx K K' e (i + 1) s) (Fin.rev j) := by
   apply Subtype.ext

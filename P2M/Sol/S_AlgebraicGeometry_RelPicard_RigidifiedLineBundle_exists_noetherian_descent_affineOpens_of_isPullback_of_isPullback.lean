@@ -36,9 +36,6 @@ abbrev φ (i j : Idx B) (h : i ≤ j) : G B i →+* G B j := (Subalgebra.inclusi
 
 abbrev g (i : Idx B) : G B i →+* A := algebraMap ↥i.1 A
 
-theorem φ_apply (i j : Idx B) (h : i ≤ j) (x : G B i) : (φ B i j h x : A) = (x : A) := rfl
-theorem g_apply (i : Idx B) (x : G B i) : g B i x = (x : A) := rfl
-
 scoped instance : DirectedSystem (G B) (fun i j h => ⇑(φ B i j h)) where
   map_self _ _ := rfl
   map_map _ _ _ _ _ _ := rfl

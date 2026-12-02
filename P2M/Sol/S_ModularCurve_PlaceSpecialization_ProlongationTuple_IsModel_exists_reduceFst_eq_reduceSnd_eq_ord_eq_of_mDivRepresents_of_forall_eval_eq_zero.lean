@@ -317,10 +317,6 @@ theorem aeval_congr_of_not_mem_vars {R : Type*} [CommRing R] {σ : Type*} {S : T
 def sw : Option (Fin 2) ≃ Option (Fin 2) := Equiv.swap none (some 0)
 
 theorem sw_none : sw none = some 0 := by simp [sw]
-theorem sw_some0 : sw (some 0) = none := by simp [sw]
-theorem sw_some1 : sw (some 1) = some 1 := by
-  simp [sw, Equiv.swap_apply_of_ne_of_ne]
-
 theorem jet_eq_taylorCoeff_of_branch {K F : Type*} [Field K] [Field F] [Algebra K F]
     (Q : Place K F) (hQ : Q.IsRational) {t : F} (ht : Q.ord t = 1)
     {m : ℕ} (H : MvPolynomial (Option (Fin 2)) K) (hvars : (some 1 : Option (Fin 2)) ∉ H.vars)

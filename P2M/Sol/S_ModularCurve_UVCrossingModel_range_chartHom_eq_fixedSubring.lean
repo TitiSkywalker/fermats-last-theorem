@@ -153,9 +153,6 @@ theorem elemSym2_def :
 
 def elemSymPair : Fin 2 → MvPowerSeries (Fin 2) W := ![elemSym1, elemSym2]
 
-theorem elemSymPair_def :
-    elemSymPair (W := W) = ![elemSym1, elemSym2] := rfl
-
 @[scoped simp] theorem elemSymPair_zero : elemSymPair (W := W) 0 = elemSym1 := rfl
 
 @[scoped simp] theorem elemSymPair_one : elemSymPair (W := W) 1 = elemSym2 := rfl
@@ -165,28 +162,11 @@ theorem constantCoeff_elemSym1 :
   rw [elemSym1_def, map_add, MvPowerSeries.constantCoeff_X, MvPowerSeries.constantCoeff_X,
     add_zero]
 
-theorem constantCoeff_elemSym2 :
-    MvPowerSeries.constantCoeff (elemSym2 (W := W)) = 0 := by
-  rw [elemSym2_def, map_mul, MvPowerSeries.constantCoeff_X, zero_mul]
-
 theorem elemSym2_eq_monomial :
     elemSym2 (W := W) = MvPowerSeries.monomial (pairIdx 1 1) 1 := by
   rw [elemSym2_def, MvPowerSeries.X_def, MvPowerSeries.X_def,
     MvPowerSeries.monomial_mul_monomial, one_mul]
   rfl
-
-theorem elemSym2_pow (q : ℕ) :
-    elemSym2 (W := W) ^ q = MvPowerSeries.monomial (pairIdx q q) 1 := by
-  rw [elemSym2_def, mul_pow, MvPowerSeries.X_pow_eq, MvPowerSeries.X_pow_eq,
-    MvPowerSeries.monomial_mul_monomial, one_mul]
-  rfl
-
-theorem X_zero_eq_monomial :
-    (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) W)
-      = MvPowerSeries.monomial (pairIdx 1 0) 1 := by
-  rw [MvPowerSeries.X_def]
-  congr 1
-  rw [pairIdx_def, Finsupp.single_zero, add_zero]
 
 theorem coeff_monomial_pairIdx (i j k l : ℕ) (a : W) :
     coeff (pairIdx i j) (MvPowerSeries.monomial (pairIdx k l) a)
@@ -194,16 +174,6 @@ theorem coeff_monomial_pairIdx (i j k l : ℕ) (a : W) :
   classical
   rw [MvPowerSeries.coeff_monomial]
   simp only [pairIdx_injEq]
-
-theorem swapInvariant_elemSym1 : SwapInvariant (elemSym1 (W := W)) := by
-  apply swapInvariant_of
-  rw [elemSym1_def, map_add, MvPowerSeries.rename_X, MvPowerSeries.rename_X,
-    Equiv.swap_apply_left, Equiv.swap_apply_right, add_comm]
-
-theorem swapInvariant_elemSym2 : SwapInvariant (elemSym2 (W := W)) := by
-  apply swapInvariant_of
-  rw [elemSym2_def, map_mul, MvPowerSeries.rename_X, MvPowerSeries.rename_X,
-    Equiv.swap_apply_left, Equiv.swap_apply_right, mul_comm]
 
 theorem coeff_elemSym1_pow (p i j : ℕ) :
     coeff (pairIdx i j) (elemSym1 (W := W) ^ p)
@@ -267,10 +237,6 @@ def bottomSeries (f : MvPowerSeries (Fin 2) W) : PowerSeries W :=
 @[scoped simp] theorem coeff_bottomSeries (f : MvPowerSeries (Fin 2) W) (n : ℕ) :
     PowerSeries.coeff n (bottomSeries f) = coeff (pairIdx n 0) f :=
   PowerSeries.coeff_mk _ _
-
-theorem bottomSeries_substS (φ : PowerSeries W) : bottomSeries (substS φ) = φ := by
-  ext n
-  rw [coeff_bottomSeries, coeff_substS, Nat.add_zero, Nat.choose_self, Nat.cast_one, one_mul]
 
 private def _root_.ModularCurve.SymmetricTwoVars.shiftDiag (f : MvPowerSeries (Fin 2) W) : MvPowerSeries (Fin 2) W :=
   fun d => coeff (d + pairIdx 1 1) f
@@ -349,152 +315,6 @@ theorem newton_telescope {f : MvPowerSeries (Fin 2) W} (hf : SwapInvariant f) (K
     rw [Finset.sum_range_succ]
     ring
 
-theorem hasSubst_elemSymPair : MvPowerSeries.HasSubst (elemSymPair (W := W)) :=
-  MvPowerSeries.hasSubst_of_constantCoeff_zero
-    (Fin.forall_fin_two.mpr
-      ⟨by rw [elemSymPair_zero]; exact constantCoeff_elemSym1,
-       by rw [elemSymPair_one]; exact constantCoeff_elemSym2⟩)
-
-theorem finsupp_prod_elemSymPair (e : Fin 2 →₀ ℕ) :
-    (e.prod fun s n => elemSymPair (W := W) s ^ n)
-      = elemSym1 ^ (e 0) * elemSym2 ^ (e 1) := by
-  rw [Finsupp.prod_fintype _ _ fun i => pow_zero _, Fin.prod_univ_two,
-    elemSymPair_zero, elemSymPair_one]
-
-theorem coeff_elemSym1_pow_mul_elemSym2_pow (p q i j : ℕ) :
-    coeff (pairIdx i j) (elemSym1 (W := W) ^ p * elemSym2 ^ q)
-      = if q ≤ i ∧ q ≤ j then
-          (if (i - q) + (j - q) = p then (p.choose (i - q) : W) else 0)
-        else 0 := by
-  classical
-  rw [elemSym2_pow, MvPowerSeries.coeff_mul_monomial, mul_one, pairIdx_tsub,
-    coeff_elemSym1_pow]
-  simp only [pairIdx_le_iff]
-
-theorem coeff_subst_elemSymPair (h : MvPowerSeries (Fin 2) W) (i j : ℕ) :
-    coeff (pairIdx i j) (MvPowerSeries.subst elemSymPair h)
-      = ∑ q ∈ Finset.range (min i j + 1),
-          ((i + j - 2 * q).choose (i - q) : W) * coeff (pairIdx (i + j - 2 * q) q) h := by
-  classical
-  rw [MvPowerSeries.coeff_subst hasSubst_elemSymPair]
-  have hprod : ∀ e : Fin 2 →₀ ℕ,
-      coeff (pairIdx i j) (e.prod fun s n => elemSymPair (W := W) s ^ n)
-        = if e 1 ≤ i ∧ e 1 ≤ j then
-            (if (i - e 1) + (j - e 1) = e 0 then ((e 0).choose (i - e 1) : W) else 0)
-          else 0 := by
-    intro e
-    rw [finsupp_prod_elemSymPair, coeff_elemSym1_pow_mul_elemSym2_pow]
-  have hsupp : (Function.support fun e : Fin 2 →₀ ℕ =>
-      coeff e h • coeff (pairIdx i j) (e.prod fun s n => elemSymPair (W := W) s ^ n))
-      ⊆ ↑((Finset.range (min i j + 1)).image fun q => pairIdx (i + j - 2 * q) q) := by
-    intro e he
-    rw [Function.mem_support] at he
-    have hco : coeff (pairIdx i j) (e.prod fun s n => elemSymPair (W := W) s ^ n) ≠ 0 := by
-      intro hzero
-      exact he (by rw [hzero, smul_zero])
-    rw [hprod e] at hco
-    by_cases hc1 : e 1 ≤ i ∧ e 1 ≤ j
-    swap
-    · rw [if_neg hc1] at hco
-      exact absurd rfl hco
-    rw [if_pos hc1] at hco
-    by_cases hc2 : (i - e 1) + (j - e 1) = e 0
-    swap
-    · rw [if_neg hc2] at hco
-      exact absurd rfl hco
-    rw [Finset.coe_image, Set.mem_image]
-    refine ⟨e 1, ?_, ?_⟩
-    · rw [Finset.mem_coe, Finset.mem_range]
-      omega
-    · rw [show i + j - 2 * (e 1) = e 0 by omega]
-      exact (eq_pairIdx e).symm
-  rw [finsum_eq_sum_of_support_subset _ hsupp]
-  rw [Finset.sum_image
-    (fun q1 _ q2 _ hq => by simpa using (pairIdx_injEq.mp hq).2)]
-  apply Finset.sum_congr rfl
-  intro q hq
-  rw [Finset.mem_range] at hq
-  have hqi : q ≤ i := by omega
-  have hqj : q ≤ j := by omega
-  rw [hprod (pairIdx (i + j - 2 * q) q)]
-  simp only [pairIdx_apply_zero, pairIdx_apply_one]
-  rw [if_pos ⟨hqi, hqj⟩, if_pos (by omega), smul_eq_mul, mul_comm]
-
-def newtonAssembled (f : MvPowerSeries (Fin 2) W) : MvPowerSeries (Fin 2) W :=
-  fun d => coeff (pairIdx (d 0) 0) (newton f (d 1))
-
-theorem coeff_newtonAssembled (f : MvPowerSeries (Fin 2) W) (a b : ℕ) :
-    coeff (pairIdx a b) (newtonAssembled f) = coeff (pairIdx a 0) (newton f b) := by
-  have h : coeff (pairIdx a b) (newtonAssembled f)
-      = coeff (pairIdx ((pairIdx a b) 0) 0) (newton f ((pairIdx a b) 1)) := rfl
-  rw [h, pairIdx_apply_zero, pairIdx_apply_one]
-
-theorem subst_newtonAssembled {f : MvPowerSeries (Fin 2) W} (hf : SwapInvariant f) :
-    MvPowerSeries.subst elemSymPair (newtonAssembled f) = f := by
-  classical
-  apply MvPowerSeries.ext
-  intro d
-  obtain ⟨i, j, rfl⟩ : ∃ i j, d = pairIdx i j := ⟨d 0, d 1, eq_pairIdx d⟩
-  have hR : coeff (pairIdx i j) f
-      = ∑ q ∈ Finset.range (min i j + 1),
-          ((i + j - 2 * q).choose (i - q) : W)
-            * coeff (pairIdx (i + j - 2 * q) 0) (newton f q) := by
-    conv_lhs => rw [newton_telescope hf (min i j + 1)]
-    rw [map_add, map_sum]
-    have hrem : coeff (pairIdx i j)
-        (elemSym2 ^ (min i j + 1) * newton f (min i j + 1)) = 0 := by
-      rw [elemSym2_pow, MvPowerSeries.coeff_monomial_mul,
-        if_neg (by rw [pairIdx_le_iff]; omega)]
-    rw [hrem, add_zero]
-    apply Finset.sum_congr rfl
-    intro q hq
-    rw [Finset.mem_range] at hq
-    rw [elemSym2_pow, MvPowerSeries.coeff_mul_monomial,
-      if_pos (pairIdx_le_iff.mpr ⟨by omega, by omega⟩), mul_one, pairIdx_tsub,
-      coeff_substS, coeff_bottomSeries, show (i - q) + (j - q) = i + j - 2 * q by omega]
-  rw [coeff_subst_elemSymPair, hR]
-  exact Finset.sum_congr rfl fun q _ => by rw [coeff_newtonAssembled]
-
-theorem swapInvariant_subst_elemSymPair (g : MvPowerSeries (Fin 2) W) :
-    SwapInvariant (MvPowerSeries.subst (elemSymPair (W := W)) g) := by
-  rw [swapInvariant_iff_coeff]
-  intro i j
-  rw [coeff_subst_elemSymPair, coeff_subst_elemSymPair, min_comm j i, Nat.add_comm j i]
-  apply Finset.sum_congr rfl
-  intro q hq
-  rw [Finset.mem_range] at hq
-  have hqi : q ≤ i := by omega
-  have hqj : q ≤ j := by omega
-  have h := Nat.choose_symm (n := i + j - 2 * q) (k := i - q) (by omega)
-  rw [show i + j - 2 * q - (i - q) = j - q by omega] at h
-  rw [h]
-
-theorem exists_eq_subst_of_swapInvariant {f : MvPowerSeries (Fin 2) W}
-    (hf : SwapInvariant f) :
-    ∃ g : MvPowerSeries (Fin 2) W, MvPowerSeries.subst elemSymPair g = f :=
-  ⟨newtonAssembled f, subst_newtonAssembled hf⟩
-
-theorem swapInvariant_iff_exists_eq_subst (f : MvPowerSeries (Fin 2) W) :
-    SwapInvariant f ↔ ∃ g : MvPowerSeries (Fin 2) W,
-      MvPowerSeries.subst elemSymPair g = f := by
-  constructor
-  · exact exists_eq_subst_of_swapInvariant
-  · rintro ⟨g, rfl⟩
-    exact swapInvariant_subst_elemSymPair g
-
-theorem completed_fundamental_theorem_symmetric_two_vars (f : MvPowerSeries (Fin 2) W)
-    (hf : MvPowerSeries.rename (⇑(Equiv.swap (0 : Fin 2) 1)) f = f) :
-    ∃ g : MvPowerSeries (Fin 2) W,
-      f = MvPowerSeries.subst
-        ![MvPowerSeries.X (0 : Fin 2) + MvPowerSeries.X 1,
-          MvPowerSeries.X (0 : Fin 2) * MvPowerSeries.X 1] g := by
-  obtain ⟨g, hg⟩ := exists_eq_subst_of_swapInvariant (swapInvariant_of hf)
-  refine ⟨g, ?_⟩
-  rw [show (![MvPowerSeries.X (0 : Fin 2) + MvPowerSeries.X 1,
-      MvPowerSeries.X (0 : Fin 2) * MvPowerSeries.X 1] : Fin 2 → MvPowerSeries (Fin 2) W)
-      = elemSymPair from rfl]
-  exact hg.symm
-
 theorem swapInvariant_iff_uvSwapEquiv_eq (f : MvPowerSeries (Fin 2) W) :
     SwapInvariant f ↔ uvSwapEquiv f = f := by
   constructor
@@ -505,17 +325,6 @@ theorem swapInvariant_iff_uvSwapEquiv_eq (f : MvPowerSeries (Fin 2) W) :
     apply swapInvariant_of
     rw [← uvSwapEquiv_apply]
     exact h
-
-theorem exists_eq_subst_of_uvSwapEquiv_fixed {f : MvPowerSeries (Fin 2) W}
-    (hf : uvSwapEquiv f = f) :
-    ∃ g : MvPowerSeries (Fin 2) W, MvPowerSeries.subst elemSymPair g = f :=
-  exists_eq_subst_of_swapInvariant ((swapInvariant_iff_uvSwapEquiv_eq f).mpr hf)
-
-theorem uvSwapEquiv_fixed_iff_exists_eq_subst (f : MvPowerSeries (Fin 2) W) :
-    uvSwapEquiv f = f ↔ ∃ g : MvPowerSeries (Fin 2) W,
-      MvPowerSeries.subst elemSymPair g = f := by
-  rw [← swapInvariant_iff_uvSwapEquiv_eq]
-  exact swapInvariant_iff_exists_eq_subst f
 
 end
 
@@ -558,70 +367,6 @@ theorem coeff_mul_crossing (π : W) (h : MvPowerSeries (Fin 2) W) (i j : ℕ) :
   · rw [if_pos hij, if_pos (pairIdx_le_iff.mp hij), pairIdx_tsub, mul_one]
   · rw [if_neg hij, if_neg fun hc => hij (pairIdx_le_iff.mpr hc)]
 
-theorem eq_zero_of_mul_crossing_eq_zero [IsDomain W] {π : W}
-    {h : MvPowerSeries (Fin 2) W}
-    (hzero : h * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-      - MvPowerSeries.C π) = 0) :
-    h = 0 := by
-  have hrel : ∀ i j : ℕ,
-      (if 1 ≤ i ∧ 1 ≤ j then MvPowerSeries.coeff (pairIdx (i - 1) (j - 1)) h else 0)
-        = MvPowerSeries.coeff (pairIdx i j) h * π := by
-    intro i j
-    have h0 : MvPowerSeries.coeff (pairIdx i j)
-        (h * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-          - MvPowerSeries.C π)) = 0 := by
-      rw [hzero, map_zero]
-    rw [coeff_mul_crossing] at h0
-    exact sub_eq_zero.mp h0
-  rcases eq_or_ne π 0 with rfl | hπ
-  ·
-    apply MvPowerSeries.ext
-    intro d
-    obtain ⟨i, j, rfl⟩ : ∃ i j, d = pairIdx i j := ⟨d 0, d 1, eq_pairIdx d⟩
-    have hr := hrel (i + 1) (j + 1)
-    rw [if_pos ⟨by omega, by omega⟩, mul_zero] at hr
-    rw [map_zero]
-    simpa using hr
-  ·
-    apply MvPowerSeries.ext
-    intro d
-    obtain ⟨i, j, rfl⟩ : ∃ i j, d = pairIdx i j := ⟨d 0, d 1, eq_pairIdx d⟩
-    rw [map_zero]
-    suffices hkey : ∀ m i j : ℕ, min i j ≤ m → MvPowerSeries.coeff (pairIdx i j) h = 0 from
-      hkey (min i j) i j le_rfl
-    intro m
-    induction m with
-    | zero =>
-      intro i j hm
-      have hr := hrel i j
-      rw [if_neg (by omega)] at hr
-      rcases mul_eq_zero.mp hr.symm with hc | hc
-      · exact hc
-      · exact absurd hc hπ
-    | succ m ih =>
-      intro i j hm
-      by_cases hij : 1 ≤ i ∧ 1 ≤ j
-      · have hr := hrel i j
-        rw [if_pos hij, ih (i - 1) (j - 1) (by omega)] at hr
-        rcases mul_eq_zero.mp hr.symm with hc | hc
-        · exact hc
-        · exact absurd hc hπ
-      · have hr := hrel i j
-        rw [if_neg hij] at hr
-        rcases mul_eq_zero.mp hr.symm with hc | hc
-        · exact hc
-        · exact absurd hc hπ
-
-theorem crossingGen_mem_nonZeroDivisors [IsDomain W] (π : W) :
-    ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1 - MvPowerSeries.C π)
-      ∈ nonZeroDivisors (MvPowerSeries (Fin 2) W) := by
-  rw [mem_nonZeroDivisors_iff]
-  constructor
-  · intro x hx
-    exact eq_zero_of_mul_crossing_eq_zero (by rw [mul_comm] at hx; exact hx)
-  · intro x hx
-    exact eq_zero_of_mul_crossing_eq_zero hx
-
 theorem mk_crossing_eq_zero (π : W) :
     mk π ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
       - MvPowerSeries.C π) = 0 :=
@@ -663,17 +408,6 @@ theorem coeff_lowerPart (g : MvPowerSeries (Fin 2) W) (i j : ℕ) :
       = if j < i then MvPowerSeries.coeff (pairIdx i j) g else 0 := by
   rw [coeff_lowerPart', pairIdx_apply_zero, pairIdx_apply_one]
 
-theorem coeff_diag_eq_zero_of_anti (htwo : ∀ w : W, w + w = 0 → w = 0)
-    {g : MvPowerSeries (Fin 2) W} (hanti : uvSwapEquiv g = -g) (i : ℕ) :
-    MvPowerSeries.coeff (pairIdx i i) g = 0 := by
-  have h6 : MvPowerSeries.coeff (pairIdx i i) (uvSwapEquiv g)
-      = MvPowerSeries.coeff (pairIdx i i) g := coeff_uvSwapEquiv g i i
-  rw [hanti, map_neg] at h6
-  have h7 : MvPowerSeries.coeff (pairIdx i i) g
-      = -MvPowerSeries.coeff (pairIdx i i) g := h6.symm
-  rw [eq_neg_iff_add_eq_zero] at h7
-  exact htwo _ h7
-
 theorem lowerPart_sub_uvSwapEquiv {g : MvPowerSeries (Fin 2) W}
     (hanti : uvSwapEquiv g = -g)
     (hdiag : ∀ i : ℕ, MvPowerSeries.coeff (pairIdx i i) g = 0) :
@@ -702,52 +436,6 @@ p2m_reactivate "P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubri
 section SymmetricLift
 
 variable {W : Type u} [CommRing W]
-
-theorem exists_uvSwapEquiv_fixed_lift {π : W}
-    (hreg : ∀ h : MvPowerSeries (Fin 2) W,
-      h * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-        - MvPowerSeries.C π) = 0 → h = 0)
-    (htwo : ∀ w : W, w + w = 0 → w = 0)
-    {x : UVCrossingModel W π} (hx : x ∈ fixedSubring π) :
-    ∃ F : MvPowerSeries (Fin 2) W, uvSwapEquiv F = F ∧ mk π F = x := by
-  obtain ⟨F₀, hF₀⟩ := mk_surjective π x
-  have h1 : mk π (uvSwapEquiv F₀) = mk π F₀ := by
-    have hswap := mem_fixedSubring_iff.mp hx
-    calc mk π (uvSwapEquiv F₀) = crossingSwap π (mk π F₀) := (crossingSwap_mk π F₀).symm
-      _ = crossingSwap π x := by rw [hF₀]
-      _ = x := hswap
-      _ = mk π F₀ := hF₀.symm
-  have h2 : uvSwapEquiv F₀ - F₀ ∈ uvCrossingIdeal W π := by
-    rw [← Ideal.Quotient.mk_eq_mk_iff_sub_mem]
-    exact h1
-  obtain ⟨g, hg⟩ := Ideal.mem_span_singleton'.mp h2
-
-  have hanti : uvSwapEquiv g = -g := by
-    have h3 : uvSwapEquiv (W := W)
-        (g * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-          - MvPowerSeries.C π))
-        = uvSwapEquiv (uvSwapEquiv F₀ - F₀) := by rw [hg]
-    rw [map_mul, uvSwapEquiv_crossing, map_sub, uvSwapEquiv_uvSwapEquiv] at h3
-    have h4 : (uvSwapEquiv g + g)
-        * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-          - MvPowerSeries.C π) = 0 := by
-      rw [add_mul, h3, hg]
-      ring
-    exact eq_neg_of_add_eq_zero_left (hreg _ h4)
-  have hdiag := coeff_diag_eq_zero_of_anti htwo hanti
-  have hsplit := lowerPart_sub_uvSwapEquiv hanti hdiag
-  refine ⟨F₀ + lowerPart g
-    * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-      - MvPowerSeries.C π), ?_, ?_⟩
-  · have h8 : uvSwapEquiv F₀ = F₀ + g
-        * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-          - MvPowerSeries.C π) := by
-      rw [hg]
-      ring
-    set lp := lowerPart g with hlp
-    rw [map_add, map_mul, uvSwapEquiv_crossing, h8, ← hsplit]
-    ring
-  · rw [map_add, map_mul, mk_crossing_eq_zero, mul_zero, add_zero, hF₀]
 
 end SymmetricLift
 p2m_reactivate "P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring.ModularCurve.SymmetricTwoVars P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring.ModularCurve"
@@ -869,64 +557,6 @@ theorem mk_mem_range_chartHom_of_uvSwapEquiv_fixed {π : W}
     rw [hkey, Ideal.span_singleton_pow]
     exact Ideal.mem_span_singleton'.mpr ⟨_, mul_comm _ _⟩
   exact sub_eq_zero.mp hzero
-
-theorem chartHom_surjOn_fixedSubring {π : W} [IsPrecomplete (Ideal.span {π}) W]
-    (hreg : ∀ h : MvPowerSeries (Fin 2) W,
-      h * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-        - MvPowerSeries.C π) = 0 → h = 0)
-    (htwo : ∀ w : W, w + w = 0 → w = 0)
-    (hsep : ∀ x : UVCrossingModel W π,
-      (∀ B : ℕ, x ∈ Ideal.span {const π π} ^ B) → x = 0) :
-    ∀ x ∈ fixedSubring π, x ∈ Set.range (chartHom π) := by
-  intro x hx
-  obtain ⟨F, hFsym, hFmk⟩ := exists_uvSwapEquiv_fixed_lift hreg htwo hx
-  rw [← hFmk]
-  exact mk_mem_range_chartHom_of_uvSwapEquiv_fixed hsep hFsym
-
-theorem fixedSubring_le_range_chartHom {π : W} [IsPrecomplete (Ideal.span {π}) W]
-    (hreg : ∀ h : MvPowerSeries (Fin 2) W,
-      h * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-        - MvPowerSeries.C π) = 0 → h = 0)
-    (htwo : ∀ w : W, w + w = 0 → w = 0)
-    (hsep : ∀ x : UVCrossingModel W π,
-      (∀ B : ℕ, x ∈ Ideal.span {const π π} ^ B) → x = 0) :
-    fixedSubring π ≤ (chartHom π).range := by
-  intro x hx
-  obtain ⟨f, hf⟩ := chartHom_surjOn_fixedSubring hreg htwo hsep x hx
-  exact RingHom.mem_range.mpr ⟨f, hf⟩
-
-theorem range_chartHom_eq_fixedSubring' {π : W} [IsPrecomplete (Ideal.span {π}) W]
-    (hreg : ∀ h : MvPowerSeries (Fin 2) W,
-      h * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-        - MvPowerSeries.C π) = 0 → h = 0)
-    (htwo : ∀ w : W, w + w = 0 → w = 0)
-    (hsep : ∀ x : UVCrossingModel W π,
-      (∀ B : ℕ, x ∈ Ideal.span {const π π} ^ B) → x = 0) :
-    (chartHom π).range = fixedSubring π :=
-  le_antisymm (range_chartHom_le_fixedSubring π)
-    (fixedSubring_le_range_chartHom hreg htwo hsep)
-
-theorem not_isUnit_const_self {π : W} (hπ : ¬IsUnit π) : ¬IsUnit (const π π) := by
-  intro hu
-  apply hπ
-  obtain ⟨z, hz⟩ := hu.exists_right_inv
-  obtain ⟨Z, rfl⟩ := mk_surjective π z
-  have h1 : mk π (MvPowerSeries.C π * Z - 1) = 0 := by
-    rw [map_sub, map_mul, map_one,
-      show mk π (MvPowerSeries.C π) = const π π from rfl, hz, sub_self]
-  have h2 : MvPowerSeries.C π * Z - 1 ∈ uvCrossingIdeal W π :=
-    Ideal.Quotient.eq_zero_iff_mem.mp h1
-  obtain ⟨h, hh⟩ := Ideal.mem_span_singleton'.mp h2
-  have hcc : MvPowerSeries.constantCoeff (σ := Fin 2) (R := W)
-      (h * ((MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W) * MvPowerSeries.X 1
-        - MvPowerSeries.C π))
-      = MvPowerSeries.constantCoeff (σ := Fin 2) (R := W)
-        (MvPowerSeries.C π * Z - 1) := by rw [hh]
-  simp only [map_mul, map_sub, map_one, MvPowerSeries.constantCoeff_X,
-    MvPowerSeries.constantCoeff_C, mul_zero, zero_sub, mul_neg] at hcc
-  refine IsUnit.of_mul_eq_one
-    (MvPowerSeries.constantCoeff Z + MvPowerSeries.constantCoeff h) ?_
-  linear_combination -hcc
 
 end Surjectivity
 p2m_reactivate "P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring.ModularCurve.SymmetricTwoVars P2MW.S_ModularCurve_UVCrossingModel_range_chartHom_eq_fixedSubring.ModularCurve"

@@ -52,13 +52,6 @@ section L2
 
 variable {X : Type*} [MeasurableSpace X] {μ : Measure X}
 
-theorem inner_toLp_eq {f g : X → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
-    (⟪hf.toLp f, hg.toLp g⟫_ℂ : ℂ) = ∫ x, g x * conj (f x) ∂μ := by
-  rw [MeasureTheory.L2.inner_def]
-  refine integral_congr_ae ?_
-  filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hfx hgx
-  rw [hfx, hgx, RCLike.inner_apply, mul_comm]
-
 theorem integrable_mul_conj {f g : X → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     Integrable (fun x => g x * conj (f x)) μ := by
   have h := MeasureTheory.L2.integrable_inner (𝕜 := ℂ) (hf.toLp f) (hg.toLp g)
@@ -66,43 +59,7 @@ theorem integrable_mul_conj {f g : X → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 
   filter_upwards [hf.coeFn_toLp, hg.coeFn_toLp] with x hfx hgx
   rw [hfx, hgx, RCLike.inner_apply, mul_comm]
 
-theorem norm_integral_mul_conj_le {f g : X → ℂ} (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
-    ‖∫ x, g x * conj (f x) ∂μ‖ ≤ (eLpNorm g 2 μ).toReal * (eLpNorm f 2 μ).toReal := by
-  rw [← inner_toLp_eq hf hg, mul_comm]
-  have := norm_inner_le_norm (𝕜 := ℂ) (hf.toLp f) (hg.toLp g)
-  rwa [Lp.norm_toLp, Lp.norm_toLp] at this
-
 end L2
-
-theorem eq_zero_of_forall_le_mul {D L : ℝ} (hD : 0 ≤ D) (hL : 0 ≤ L) (h : ∀ ε > 0, D ≤ L * ε) : D = 0 := by
-  by_contra hne
-  have hDpos : 0 < D := lt_of_le_of_ne hD (Ne.symm hne)
-  have := h (D / (2 * (L + 1))) (by positivity)
-  have hL1 : 0 < L + 1 := by linarith
-  have hle : D ≤ L * (D / (2 * (L + 1))) := this
-  have hlt : L * (D / (2 * (L + 1))) < D := by
-    have hq : L / (2 * (L + 1)) < 1 := by
-      rw [div_lt_one (by positivity)]; linarith
-    calc L * (D / (2 * (L + 1))) = D * (L / (2 * (L + 1))) := by ring
-      _ < D * 1 := mul_lt_mul_of_pos_left hq hDpos
-      _ = D := mul_one D
-  linarith
-
-theorem measure_canonicalTruncationDomain_lt_top (K : Type) [Field K] [NumberField K]
-    (α β : ℝ) (hα : 0 < α) (hαβ : α < β) :
-    adelicGLHaar (Fin 2) (𝓞 K) K (AutomorphicForm.canonicalTruncationDomain K α β) < ⊤ := by
-  by_cases h : ∃ d, AutomorphicForm.IsTruncationDatum K α β d
-  · have hspec := AutomorphicForm.canonicalTruncationData_spec K h
-    obtain ⟨-, -, -, hsub, hFD⟩ := hspec
-    have := AutomorphicForm.adelicGLHaar_inter_setOf_ideleNorm_det_mem_Icc_lt_top_of_isFundamentalDomain
-      K α β hα hαβ (AutomorphicForm.canonicalTruncationDomain K α β) hFD
-    exact lt_of_le_of_lt (measure_mono (Set.subset_inter Set.Subset.rfl hsub)) this
-  · have : AutomorphicForm.canonicalTruncationDomain K α β = ∅ := by
-      show (AutomorphicForm.canonicalTruncationData K α β).2.2 = ∅
-      unfold AutomorphicForm.canonicalTruncationData
-      rw [dif_neg h]
-    rw [this, measure_empty]
-    exact ENNReal.zero_lt_top
 
 end P1Alg19
 

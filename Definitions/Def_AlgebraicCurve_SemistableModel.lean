@@ -135,16 +135,6 @@ namespace SemistableModel
 
 variable {A F Fbar C An src tgt xs xt}
 
-abbrev closedPointι (A : ValuationSubring L) :
-    Spec (CommRingCat.of (ResidueField A)) ⟶ Spec (CommRingCat.of A) :=
-  Spec.map (CommRingCat.ofHom (IsLocalRing.residue A))
-
-abbrev closedFibre (M : SemistableModel A F Fbar C An src tgt xs xt) : Scheme.{u} :=
-  Limits.pullback M.toBase (closedPointι A)
-
-abbrev closedFibreι (M : SemistableModel A F Fbar C An src tgt xs xt) : M.closedFibre ⟶ M.X :=
-  Limits.pullback.fst M.toBase (closedPointι A)
-
 instance isClosedImmersion_specMap_residue (R : Type u) [CommRing R] [IsLocalRing R] :
     IsClosedImmersion (Spec.map (CommRingCat.ofHom (IsLocalRing.residue R))) :=
   IsClosedImmersion.spec_of_surjective _ Ideal.Quotient.mk_surjective
@@ -192,9 +182,6 @@ structure Descent (M : SemistableModel A F Fbar C An src tgt xs xt) where
 attribute [instance] Descent.commRing Descent.isNoetherianRing Descent.henselianLocalRing Descent.isLocalHom
   Descent.isAlgebraic Descent.isIntegral₀ Descent.isProper₀ Descent.flat₀ Descent.locallyOfFinitePresentation₀
   Descent.isAlgebraic_F₀
-
-abbrev Descent.closedFibre₀ {M : SemistableModel A F Fbar C An src tgt xs xt} (D : M.Descent) : Scheme.{u} :=
-  Limits.pullback D.toBase₀ (Spec.map (CommRingCat.ofHom (IsLocalRing.residue D.A₀)))
 
 end SemistableModel
 

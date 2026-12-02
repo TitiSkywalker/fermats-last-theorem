@@ -140,12 +140,6 @@ theorem inv_mem_nonunits_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValu
     f⁻¹ ∈ v.toValuationSubring.nonunits :=
   (ValuationSubring.inv_mem_nonunits_iff _).mpr (Or.inr hf)
 
-theorem not_mem_of_inv_mem_nonunits (v : Place K F) {f : F} (hf : f ≠ 0)
-    (h : f⁻¹ ∈ v.toValuationSubring.nonunits) : f ∉ v.toValuationSubring := by
-  rcases (ValuationSubring.inv_mem_nonunits_iff _).mp h with h | h
-  · exact absurd h hf
-  · exact h
-
 theorem exists_sub_algebraMap_mem_nonunits (v : Place K F)
     (hsurj : Function.Surjective (algebraMap K v.ResidueField)) {f : F}
     (hf : f ∈ v.toValuationSubring) :
@@ -354,14 +348,6 @@ section Charts
 open ModularCurve ModularCurve.CharPModel ModularCurve.CharPReduction
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem isIntegral_of_subalgebra_le {S₁ S₂ : Subalgebra K F} (hle : S₁ ≤ S₂) {h : F}
-    (hh : IsIntegral S₁ h) : IsIntegral S₂ h := by
-  obtain ⟨p, hp, he⟩ := hh
-  have hcomp : (algebraMap S₂ F).comp (Subalgebra.inclusion hle).toRingHom = algebraMap S₁ F :=
-    RingHom.ext fun _ => rfl
-  refine ⟨p.map (Subalgebra.inclusion hle).toRingHom, hp.map _, ?_⟩
-  rw [Polynomial.eval₂_map, hcomp]; exact he
 
 theorem isIntegral_subalgebra_of_eval₂_subtype (B : Subring F) (S : Subalgebra K F)
     (hle : ∀ x ∈ B, x ∈ S) {b : F}
@@ -607,18 +593,6 @@ theorem jB_sub_ne_zero (hintj : jB[N] ∈ R.integers) (hresj : R.residue ⟨jB[N
     congr 1; exact Subtype.ext heq
   rw [hresj, residue_algebraMap' R a hmem] at h1
   exact transcendental_jC (N := N) (A := A) (h1 ▸ isAlgebraic_algebraMap _)
-
-omit hℓN in
-theorem jB_inv_sub_ne_zero (hinti : (jB[N])⁻¹ ∈ R.integers)
-    (hresi : R.residue ⟨(jB[N])⁻¹, hinti⟩ = (jC[A,N])⁻¹)
-    (a : A) : (jB[N])⁻¹ - algebraMap ℚ̄ FF[N] (a : ℚ̄) ≠ 0 := by
-  intro h
-  have heq : (jB[N])⁻¹ = algebraMap ℚ̄ FF[N] (a : ℚ̄) := sub_eq_zero.mp h
-  have hmem : algebraMap ℚ̄ FF[N] (a : ℚ̄) ∈ R.integers := heq ▸ hinti
-  have h1 : R.residue ⟨(jB[N])⁻¹, hinti⟩ = R.residue ⟨algebraMap ℚ̄ FF[N] (a : ℚ̄), hmem⟩ := by
-    congr 1; exact Subtype.ext heq
-  rw [hresi, residue_algebraMap' R a hmem] at h1
-  exact transcendental_jC_inv (N := N) (A := A) (h1 ▸ isAlgebraic_algebraMap _)
 
 theorem data_fin (fm : FibreModel N A ℓ kk[A] (IsLocalRing.residue A)) (hR : QExp N A R)
     (hintj : jB[N] ∈ R.integers) (hresj : R.residue ⟨jB[N], hintj⟩ = jC[A,N]) :

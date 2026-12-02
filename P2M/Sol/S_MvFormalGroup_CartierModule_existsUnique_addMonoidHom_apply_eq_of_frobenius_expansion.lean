@@ -41,10 +41,6 @@ theorem eq_zero_of_forall_exists_iterate (x : CartierModule p Φ)
   · intro N
     exact ⟨0, by simp [Function.iterate_fixed (map_zero _)]⟩
 
-theorem eq_of_forall_sub_mem (x y : CartierModule p Φ)
-    (h : ∀ N : ℕ, ∃ t : CartierModule p Φ, x - y = (⇑VV)^[N] t) : x = y :=
-  sub_eq_zero.mp (eq_zero_of_forall_exists_iterate (x - y) h)
-
 noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ where
   toFun := (⇑VV)^[N]
   map_zero' := Function.iterate_fixed (map_zero _) N
@@ -59,30 +55,6 @@ noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ w
 theorem iterate_V_sub (N : ℕ) (a b : CartierModule p Φ) :
     (⇑VV)^[N] a - (⇑VV)^[N] b = (⇑VV)^[N] (a - b) := by
   rw [← iterV_apply, ← iterV_apply, ← iterV_apply, map_sub]
-
-theorem iterate_V_add (N : ℕ) (a b : CartierModule p Φ) :
-    (⇑VV)^[N] a + (⇑VV)^[N] b = (⇑VV)^[N] (a + b) := by
-  rw [← iterV_apply, ← iterV_apply, ← iterV_apply, map_add]
-
-theorem iterate_V_nsmul (N n : ℕ) (a : CartierModule p Φ) :
-    n • (⇑VV)^[N] a = (⇑VV)^[N] (n • a) := by
-  rw [← iterV_apply, ← iterV_apply, map_nsmul]
-
-theorem iterate_V_sum {ι : Type*} (s : Finset ι) (N : ℕ) (a : ι → CartierModule p Φ) :
-    ∑ i ∈ s, (⇑VV)^[N] (a i) = (⇑VV)^[N] (∑ i ∈ s, a i) := by
-  simp only [← iterV_apply, map_sum]
-
-theorem iterate_V_comm (N m : ℕ) (a : CartierModule p Φ) :
-    (⇑VV)^[m] ((⇑VV)^[N] a) = (⇑VV)^[N] ((⇑VV)^[m] a) := by
-  rw [← Function.iterate_add_apply, ← Function.iterate_add_apply, Nat.add_comm]
-
-theorem homothety_iterate_V (N : ℕ) (b : R) (a : CartierModule p Φ) :
-    homothety b ((⇑VV)^[N] a) = (⇑VV)^[N] (homothety (b ^ p ^ N) a) := by
-  induction N generalizing b a with
-  | zero => simp
-  | succ N ih =>
-    rw [Function.iterate_succ_apply', homothety_verschiebungInt, ih, Function.iterate_succ_apply',
-      ← pow_mul, ← pow_succ']
 
 theorem map_iterate_V (θ : CartierModule p Φ →+ CartierModule p Φ')
     (hV : ∀ f, θ (verschiebungInt f) = verschiebungInt (θ f)) (N : ℕ) (f : CartierModule p Φ) :

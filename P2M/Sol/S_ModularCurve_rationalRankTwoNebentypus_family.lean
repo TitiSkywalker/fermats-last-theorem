@@ -79,8 +79,6 @@ end PrivateSupply
 variable {L : Type*} [Field L] [Algebra ℚ L]
 variable (M : ℕ) (Γ : Subgroup SL(2, ℤ)) (ℓ : ℕ) [NeZero ℓ]
 
-abbrev bot : IntermediateField ℚ (LaurentSeries ℚ) := qExpFunctionFieldC ℚ Γ
-
 abbrev top : IntermediateField ℚ (LaurentSeries ℚ) := qExpFunctionFieldC ℚ (Γ ⊓ Gamma0 (M * ℓ))
 
 variable (L) in

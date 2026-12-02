@@ -138,8 +138,6 @@ section Cosets
 variable (N : ℕ) (ℓ : ℕ) [Fact ℓ.Prime]
 
 theorem hℓ0 : ℓ ≠ 0 := (Fact.out : ℓ.Prime).ne_zero
-theorem hℓ0' : (ℓ : ℤ) ≠ 0 := by exact_mod_cast hℓ0 ℓ
-
 def Tpow (j : ℤ) : CongruenceSubgroup.Gamma0 N :=
   ⟨ModularGroup.T ^ j, by
     rw [CongruenceSubgroup.Gamma0_mem, ModularGroup.coe_T_zpow]
@@ -211,10 +209,6 @@ omit [Fact ℓ.Prime] in
 
 omit [Fact ℓ.Prime] in
 @[scoped simp] theorem none_mem_idxSet : none ∈ idxSet N ℓ ↔ ¬ ℓ ∣ N := by
-  simp [idxSet]
-
-omit [Fact ℓ.Prime] in
-theorem mem_idxSet_iff (i : Option (Fin ℓ)) : i ∈ idxSet N ℓ ↔ (i.isSome ∨ ¬ ℓ ∣ N) := by
   simp [idxSet]
 
 theorem mem_heckeUpper_iff (γ : CongruenceSubgroup.Gamma0 N) :

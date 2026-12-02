@@ -141,28 +141,6 @@ theorem dmap_sub_counit_nilpotent {Ω : Type*} [CommRing Ω] [Algebra R Ω] {n :
     rw [h, AlgHom.convOne_def, WithConv.ofConv_toConv, AlgHom.comp_apply, Algebra.ofId_apply]
   rw [map_sub, hpt, AlgHom.commutes, sub_self]
 
-theorem withConv_pow_eq_one_of_nilpotent {L : Type*} [Field L] [Algebra R L] {n : ℕ}
-    (hnil : ∀ x : H, IsNilpotent (Dmap R H n x - algebraMap R H (Bialgebra.counitAlgHom R H x)))
-    (ψ : WithConv (H →ₐ[R] L)) : ψ ^ n = 1 := by
-  classical
-  have hψpt : ∀ x : H, ψ.ofConv (Dmap R H n x)
-      = algebraMap R L (Bialgebra.counitAlgHom R H x) := by
-    intro x
-    have h0 : ψ.ofConv (Dmap R H n x - algebraMap R H (Bialgebra.counitAlgHom R H x)) = 0 :=
-      ((hnil x).map (ψ.ofConv : H →+* L)).eq_zero
-    rw [map_sub, sub_eq_zero] at h0
-    rw [h0]
-    exact ψ.ofConv.commutes (Bialgebra.counitAlgHom R H x)
-  have hcomp : ψ.ofConv.comp (Dmap R H n) = (1 : WithConv (H →ₐ[R] L)).ofConv := by
-    apply AlgHom.ext
-    intro x
-    rw [AlgHom.comp_apply, hψpt x, AlgHom.convOne_def, WithConv.ofConv_toConv,
-      AlgHom.comp_apply, Algebra.ofId_apply]
-  calc ψ ^ n = (WithConv.toConv ψ.ofConv) ^ n := by rw [WithConv.toConv_ofConv]
-    _ = WithConv.toConv (ψ.ofConv.comp (Dmap R H n)) := toConv_pow_eq ψ.ofConv n
-    _ = WithConv.toConv ((1 : WithConv (H →ₐ[R] L)).ofConv) := by rw [hcomp]
-    _ = 1 := WithConv.toConv_ofConv _
-
 end Engine
 
 theorem withConv_pow_eq_one_of_dmap_eq {R : Type*} [CommRing R] {H : Type*} [CommRing H]

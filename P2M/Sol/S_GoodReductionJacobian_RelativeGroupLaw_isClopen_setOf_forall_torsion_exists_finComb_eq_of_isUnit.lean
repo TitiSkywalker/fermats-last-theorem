@@ -91,20 +91,6 @@ def torsLift (n : ℕ) (Q : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) f)
     (hQ : L.nsmul (𝟙 _) n Q = L.one (𝟙 _)) :
     torsLift L n Q hQ ≫ L.schemeKerStr n = 𝟙 _ := pullback.lift_snd _ _ _
 
-theorem comp_torsLift_eq_iff (n : ℕ) (Q Q' : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) f)
-    (hQ : L.nsmul (𝟙 _) n Q = L.one (𝟙 _)) (hQ' : L.nsmul (𝟙 _) n Q' = L.one (𝟙 _))
-    {T : Scheme.{0}} (g : T ⟶ Spec (CommRingCat.of S)) :
-    g ≫ torsLift L n Q hQ = g ≫ torsLift L n Q' hQ' ↔ g ≫ Q.1 = g ≫ Q'.1 := by
-  constructor
-  · intro h
-    rw [← torsLift_fst L n Q hQ, ← torsLift_fst L n Q' hQ', ← Category.assoc, h, Category.assoc]
-  · intro h
-    apply pullback.hom_ext
-    · rw [Category.assoc, Category.assoc, torsLift_fst, torsLift_fst, h]
-    · rw [Category.assoc, Category.assoc]
-      show g ≫ torsLift L n Q hQ ≫ L.schemeKerStr n = g ≫ torsLift L n Q' hQ' ≫ L.schemeKerStr n
-      rw [torsLift_snd, torsLift_snd]
-
 theorem nsmulPt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
     ∀ m : ℕ, CerednikDrinfeld.QM.nsmulPt L t m (L.one t) = L.one t
   | 0 => rfl
@@ -164,16 +150,6 @@ theorem range_specMap_eq_singleton {k : Type} [Field k] (sk : S →+* k) (s : Sp
     rw [Set.mem_singleton_iff] at hy
     obtain ⟨x⟩ : Nonempty (Spec (CommRingCat.of k)) := ⟨(default : PrimeSpectrum k)⟩
     exact ⟨x, hy ▸ hpt x⟩
-
-theorem exists_geomPoint (s : Spec (CommRingCat.of S)) :
-    ∃ (k : Type) (_ : Field k) (_ : IsAlgClosed k) (sk : S →+* k), RingHom.ker sk = s.asIdeal := by
-  let D := S ⧸ s.asIdeal
-  let K := FractionRing D
-  refine ⟨AlgebraicClosure K, inferInstance, inferInstance,
-    (algebraMap K (AlgebraicClosure K)).comp ((algebraMap D K).comp (Ideal.Quotient.mk s.asIdeal)), ?_⟩
-  rw [RingHom.ker_eq_comap_bot, ← Ideal.comap_comap, ← Ideal.comap_comap,
-    Ideal.comap_bot_of_injective _ (algebraMap K (AlgebraicClosure K)).injective,
-    Ideal.comap_bot_of_injective _ (IsFractionRing.injective D K), ← RingHom.ker_eq_comap_bot, Ideal.mk_ker]
 
 theorem kerFst_comp (n : ℕ) :
     pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of S)))).1 ≫ f = L.schemeKerStr n := by

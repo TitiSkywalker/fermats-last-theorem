@@ -165,10 +165,6 @@ theorem ord_jNF_nonneg (P : Place Qb ↥(modularFunctionFieldBar M')) (hP : 0 �
     0 ≤ P.ord (jNF M') :=
   AlgebraicCurve.Place.ord_nonneg_of_isIntegral_adjoin_of_ord_nonneg P (isIntegral_adjoin_jF_jNF M') hP
 
-theorem coe_algebraMap_bar (c : Qb) :
-    ((algebraMap Qb ↥(modularFunctionFieldBar M') c : ↥(modularFunctionFieldBar M')) : LaurentSeries Qb) =
-      algebraMap Qb (LaurentSeries Qb) c := rfl
-
 end FunctionField
 
 section OverQ
@@ -211,15 +207,6 @@ theorem natCast_q_mem_maximalIdeal (hA : A.LiesOverPrime q) : ((q : ↥A)) ∈ m
   rw [← ValuationSubring.coe_mem_nonunits_iff]
   simp at hA ⊢
   exact hA
-
-theorem inv_natCast_q_not_mem (hA : A.LiesOverPrime q) : ((q : Qb))⁻¹ ∉ A := by
-  intro h
-  have hq0 : ((q : ℕ) : Qb) ≠ 0 := by exact_mod_cast hq.out.ne_zero
-  have hunit : IsUnit ((q : ↥A)) := by
-    refine ⟨⟨(q : ↥A), ⟨((q : Qb))⁻¹, h⟩, Subtype.ext ?_, Subtype.ext ?_⟩, rfl⟩
-    · simp [mul_inv_cancel₀ hq0]
-    · simp [inv_mul_cancel₀ hq0]
-  exact (IsLocalRing.mem_maximalIdeal _).mp (natCast_q_mem_maximalIdeal hA) hunit
 
 theorem residue_mem_bot_of_rat (hA : A.LiesOverPrime q) (r : ℚ) (hr : algebraMap ℚ Qb r ∈ A) :
     IsLocalRing.residue ↥A ⟨algebraMap ℚ Qb r, hr⟩ ∈ (⊥ : Subfield (ResidueField ↥A)) := by

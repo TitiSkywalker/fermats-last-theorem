@@ -170,62 +170,6 @@ end SndTT
 
 namespace TwistH
 
-theorem sum_laplace_Ico (f : ℕ → ℤ) (n : ℕ) (hn : 1 ≤ n) :
-    ∑ d ∈ Finset.Ico 1 n, (f (d - 1) - 2 * f d + f (d + 1)) = f 0 - f 1 - f (n - 1) + f n := by
-  induction n with
-  | zero => omega
-  | succ m ih =>
-    rcases Nat.eq_zero_or_pos m with rfl | hm
-    · simp
-    · rw [Finset.sum_Ico_succ_top (by omega), ih hm]
-      obtain ⟨e, rfl⟩ : ∃ e, m = e + 1 := ⟨m - 1, by omega⟩
-      simp only [Nat.add_sub_cancel]
-      ring
-
-theorem tent_sum (n : ℕ) (δ : ℚ) (h0 : 0 ≤ δ) (hn : δ ≤ n) :
-    ∑ d ∈ Finset.range (n + 1), max 0 (1 - |δ - (d : ℚ)|) = 1 := by
-  have hfl : (⌊δ⌋₊ : ℚ) ≤ δ := Nat.floor_le h0
-  have hlt : δ < ⌊δ⌋₊ + 1 := Nat.lt_floor_add_one δ
-  have hmn : ⌊δ⌋₊ ≤ n := Nat.floor_le_of_le (by exact_mod_cast hn)
-
-  have hterm : ∀ d ∈ Finset.range (n + 1), max 0 (1 - |δ - (d : ℚ)|) =
-      (if d = ⌊δ⌋₊ then 1 - (δ - ⌊δ⌋₊) else 0) + (if d = ⌊δ⌋₊ + 1 then δ - ⌊δ⌋₊ else 0) := by
-    intro d _
-    by_cases h1 : d = ⌊δ⌋₊
-    · subst h1
-      have h2 : ¬ (⌊δ⌋₊ = ⌊δ⌋₊ + 1) := by omega
-      rw [if_pos rfl, if_neg h2, add_zero, abs_of_nonneg (by linarith)]
-      exact max_eq_right (by linarith)
-    · rw [if_neg h1, zero_add]
-      by_cases h2 : d = ⌊δ⌋₊ + 1
-      · subst h2
-        rw [if_pos rfl, abs_of_nonpos (by push_cast; linarith)]
-        push_cast
-        rw [max_eq_right (by linarith)]
-        ring
-      · rw [if_neg h2]
-        apply max_eq_left
-
-        rcases Nat.lt_or_gt_of_ne h1 with h | h
-        ·
-          have : (d : ℚ) + 1 ≤ ⌊δ⌋₊ := by exact_mod_cast h
-          rw [abs_of_nonneg (by linarith)]
-          linarith
-        ·
-          have : (⌊δ⌋₊ : ℚ) + 2 ≤ d := by exact_mod_cast (show ⌊δ⌋₊ + 2 ≤ d by omega)
-          rw [abs_of_nonpos (by linarith)]
-          linarith
-  rw [Finset.sum_congr rfl hterm, Finset.sum_add_distrib, Finset.sum_ite_eq' , Finset.sum_ite_eq']
-  have hm : ⌊δ⌋₊ ∈ Finset.range (n + 1) := Finset.mem_range.mpr (by omega)
-  rw [if_pos hm]
-  by_cases hm1 : ⌊δ⌋₊ + 1 ∈ Finset.range (n + 1)
-  · rw [if_pos hm1]; ring
-  · rw [if_neg hm1, add_zero]
-
-    have h3 : ⌊δ⌋₊ = n := by rw [Finset.mem_range] at hm1; omega
-    have h4 : δ = n := le_antisymm hn (by rw [← h3]; exact hfl)
-    rw [h4]; simp
-
 theorem tent_one (d : ℕ) : max 0 (1 - |(1 : ℚ) - (d : ℚ)|) = if d = 1 then 1 else 0 := by
   by_cases h : d = 1
   · subst h; simp
@@ -330,48 +274,6 @@ theorem degree_decomp (h1 : ∀ V : Place (AlgebraicClosure ℚ) ↥(xHFunctionF
 variable (SS : Finset (Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A)) × Place (ResidueField ↥A) (Fbar p M H hpM (ResidueField ↥A))))
   (An : ↥SS → AlgebraicCurve.Annulus A ↥(xHFunctionFieldBar M H))
   (pos : ↥SS → Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) → ℚ)
-
-open Classical in
-
-noncomputable def tentFn (s : ↥SS) (d : ℕ) (V : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) : ℚ :=
-  if V ∈ (An s).dom then max 0 (1 - |pos s V - d|) else 0
-
-noncomputable def circleHom (s : ↥SS) (d : ℕ) : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) →+ ℚ :=
-  Finsupp.liftAddHom fun V => (AddMonoidHom.mulRight (tentFn SS An pos s d V)).comp (Int.castAddHom ℚ)
-
-open Classical in
-theorem circleDeg_eq_circleHom (D : Divisor (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) (s : ↥SS) (d : ℕ) :
-    JHPlaceSpecialization.twistCircleDeg SS An pos D s d = circleHom SS An pos s d D := by
-  unfold JHPlaceSpecialization.twistCircleDeg circleHom
-  rw [Finsupp.liftAddHom_apply, Finsupp.sum, Finset.sum_filter]
-  refine Finset.sum_congr rfl fun V _ => ?_
-  unfold tentFn
-  simp only [AddMonoidHom.coe_comp, AddMonoidHom.coe_mulRight, Function.comp_apply, Int.coe_castAddHom]
-  split_ifs <;> simp
-
-theorem circleHom_single (s : ↥SS) (d : ℕ) (V : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) (n : ℤ) :
-    circleHom SS An pos s d (Finsupp.single V n) = n * tentFn SS An pos s d V := by
-  unfold circleHom
-  rw [Finsupp.liftAddHom_apply_single]
-  simp
-
-open Classical in
-theorem tentFn_of_not_mem (s : ↥SS) (d : ℕ) (V : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) (h : V ∉ (An s).dom) :
-    tentFn SS An pos s d V = 0 := by
-  unfold tentFn
-  rw [if_neg h]
-
-open Classical in
-
-theorem tentFn_of_strict (s : ↥SS) (d : ℕ) (V : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H))
-    (hAn : V ∈ (An s).dom → ¬ Psp.IsStrictFst α β hα hβ δ V ∧ ¬ Psp.IsStrictSnd α β hα hβ δ V)
-    (h : Psp.IsStrictFst α β hα hβ δ V ∨ Psp.IsStrictSnd α β hα hβ δ V) :
-    tentFn SS An pos s d V = 0 := by
-  apply tentFn_of_not_mem
-  intro hmem
-  rcases h with h | h
-  · exact (hAn hmem).1 h
-  · exact (hAn hmem).2 h
 
 end JH
 

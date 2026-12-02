@@ -510,87 +510,6 @@ theorem adjoin_le_valuationSubring (e : M) (W : ValuationSubring M) (hOW : ∀ b
   | add x y _ _ hx hy => exact add_mem hx hy
   | mul x y _ _ hx hy => exact mul_mem hx hy
 
-theorem valuation_eq_one_of_mem_adjoin (E : Subfield M) (hE : ∀ x ∈ E, IsSeparable K x)
-    (W : ValuationSubring M) (hKW : ∀ c : K, algebraMap K M c ∈ W)
-    {c : M} (hc : c ∈ IntermediateField.adjoin K (E : Set M)) (hc0 : c ≠ 0) : W.valuation c = 1 := by
-  have hmem : ∀ x ∈ IntermediateField.adjoin K (E : Set M), x ∈ W :=
-    fun x hx => mem_of_isIntegral W hKW (isSeparable_of_mem_adjoin E hE hx).isIntegral
-  apply le_antisymm ((W.valuation_le_one_iff _).mpr (hmem c hc))
-  have h1 : W.valuation c⁻¹ ≤ 1 := (W.valuation_le_one_iff _).mpr (hmem _ (inv_mem hc))
-  have hc0' : W.valuation c ≠ 0 := (Valuation.ne_zero_iff _).mpr hc0
-  rw [map_inv₀, inv_le_one₀ (zero_lt_iff.mpr hc0')] at h1
-  exact h1
-
-theorem valuation_lt_one_iff_of_mem_adjoin (E : Subfield M) (hE : ∀ x ∈ E, IsSeparable K x)
-    (W W' : ValuationSubring M) (hKW : ∀ c : K, algebraMap K M c ∈ W) (hKW' : ∀ c : K, algebraMap K M c ∈ W')
-    (hOW : ∀ b : O, algebraMap O M b ∈ W) (hOW' : ∀ b : O, algebraMap O M b ∈ W')
-    (hval : ∀ b : O, ∃ c : M, c ∈ E ∧
-      W.valuation (algebraMap O M b - c) < 1 ∧ W'.valuation (algebraMap O M b - c) < 1)
-    {e : M} (he : e ∈ IntermediateField.adjoin K (E : Set M))
-    {d : M} (hd : d ∈ Algebra.adjoin O ({e} : Set M)) :
-    W.valuation d < 1 ↔ W'.valuation d < 1 := by
-  have hmemW : ∀ x ∈ IntermediateField.adjoin K (E : Set M), x ∈ W :=
-    fun x hx => mem_of_isIntegral W hKW (isSeparable_of_mem_adjoin E hE hx).isIntegral
-  have hmemW' : ∀ x ∈ IntermediateField.adjoin K (E : Set M), x ∈ W' :=
-    fun x hx => mem_of_isIntegral W' hKW' (isSeparable_of_mem_adjoin E hE hx).isIntegral
-  have heW : e ∈ W := hmemW e he
-  have heW' : e ∈ W' := hmemW' e he
-
-  have key : ∀ d ∈ Algebra.adjoin O ({e} : Set M), ∃ c ∈ IntermediateField.adjoin K (E : Set M),
-      W.valuation (d - c) < 1 ∧ W'.valuation (d - c) < 1 := by
-    intro d hd
-    induction hd using Algebra.adjoin_induction with
-    | mem x hx =>
-      rw [Set.mem_singleton_iff] at hx
-      refine ⟨x, hx ▸ he, ?_, ?_⟩ <;> simp
-    | algebraMap r =>
-      obtain ⟨c, hc, h1, h2⟩ := hval r
-      exact ⟨c, IntermediateField.subset_adjoin K _ hc, h1, h2⟩
-    | add x y hx hy ihx ihy =>
-      obtain ⟨c, hc, h1, h2⟩ := ihx
-      obtain ⟨c', hc', h1', h2'⟩ := ihy
-      refine ⟨c + c', add_mem hc hc', ?_, ?_⟩
-      · rw [show x + y - (c + c') = (x - c) + (y - c') by ring]; exact Valuation.map_add_lt _ h1 h1'
-      · rw [show x + y - (c + c') = (x - c) + (y - c') by ring]; exact Valuation.map_add_lt _ h2 h2'
-    | mul x y hx hy ihx ihy =>
-      obtain ⟨c, hc, h1, h2⟩ := ihx
-      obtain ⟨c', hc', h1', h2'⟩ := ihy
-      refine ⟨c * c', mul_mem hc hc', ?_, ?_⟩
-      · rw [show x * y - c * c' = (x - c) * y + c * (y - c') by ring]
-        refine Valuation.map_add_lt _ ?_ ?_
-        · rw [map_mul]
-          calc W.valuation (x - c) * W.valuation y ≤ W.valuation (x - c) * 1 :=
-                mul_le_mul_right ((W.valuation_le_one_iff _).mpr (adjoin_le_valuationSubring e W hOW heW y hy)) _
-            _ < 1 := by rw [mul_one]; exact h1
-        · rw [map_mul]
-          calc W.valuation c * W.valuation (y - c') ≤ 1 * W.valuation (y - c') :=
-                mul_le_mul_left ((W.valuation_le_one_iff _).mpr (hmemW c hc)) _
-            _ < 1 := by rw [one_mul]; exact h1'
-      · rw [show x * y - c * c' = (x - c) * y + c * (y - c') by ring]
-        refine Valuation.map_add_lt _ ?_ ?_
-        · rw [map_mul]
-          calc W'.valuation (x - c) * W'.valuation y ≤ W'.valuation (x - c) * 1 :=
-                mul_le_mul_right ((W'.valuation_le_one_iff _).mpr (adjoin_le_valuationSubring e W' hOW' heW' y hy)) _
-            _ < 1 := by rw [mul_one]; exact h2
-        · rw [map_mul]
-          calc W'.valuation c * W'.valuation (y - c') ≤ 1 * W'.valuation (y - c') :=
-                mul_le_mul_left ((W'.valuation_le_one_iff _).mpr (hmemW' c hc)) _
-            _ < 1 := by rw [one_mul]; exact h2'
-  obtain ⟨c, hc, h1, h2⟩ := key d hd
-  have one_dir : ∀ (W W' : ValuationSubring M), (∀ c : K, algebraMap K M c ∈ W) → W.valuation (d - c) < 1 →
-      W'.valuation (d - c) < 1 → W.valuation d < 1 → W'.valuation d < 1 := by
-    intro W W' hKW hW hW' hd1
-    have hc1 : W.valuation c < 1 := by
-      have : c = d + -(d - c) := by ring
-      rw [this]
-      exact Valuation.map_add_lt _ hd1 (by rwa [Valuation.map_neg])
-    have hc0 : c = 0 := by
-      by_contra hc0
-      exact absurd (valuation_eq_one_of_mem_adjoin E hE W hKW hc hc0) (ne_of_lt hc1)
-    rw [hc0, sub_zero] at hW'
-    exact hW'
-  exact ⟨one_dir W W' hKW h1 h2, one_dir W' W hKW' h2 h1⟩
-
 end Assembly
 
 section Main
@@ -608,68 +527,9 @@ theorem exists_centre (e : M) (W : ValuationSubring M) (hOW : ∀ b : O, algebra
   rw [Ideal.mem_comap, ValuationSubring.valuation_lt_one_iff]
   rfl
 
-theorem le_of_forall_exists_sub_valuation_lt_one
-    (hinj : Function.Injective (algebraMap O M))
-    (hKO : ∀ c : K, algebraMap K M c ∈ (algebraMap O M).range)
-    (E : Subfield M) (hE : ∀ x ∈ E, IsSeparable K x)
-    (hgen : Subfield.closure (((algebraMap O M).range : Set M) ∪ (E : Set M)) = ⊤)
-    (W W' : ValuationSubring M) (hOW : ∀ b : O, algebraMap O M b ∈ W) (hOW' : ∀ b : O, algebraMap O M b ∈ W')
-    (hdom : ∀ b : O, b ∈ IsLocalRing.maximalIdeal O →
-      W.valuation (algebraMap O M b) < 1 ∧ W'.valuation (algebraMap O M b) < 1)
-    (hval : ∀ b : O, ∃ c : M, c ∈ E ∧
-      W.valuation (algebraMap O M b - c) < 1 ∧ W'.valuation (algebraMap O M b - c) < 1) :
-    W ≤ W' := by
-  classical
-  intro x hxW
-  have hKW : ∀ c : K, algebraMap K M c ∈ W := fun c => by
-    obtain ⟨b, hb⟩ := hKO c; rw [← hb]; exact hOW b
-  have hKW' : ∀ c : K, algebraMap K M c ∈ W' := fun c => by
-    obtain ⟨b, hb⟩ := hKO c; rw [← hb]; exact hOW' b
-  have hKS : Set.range (algebraMap K M) ⊆ ((algebraMap O M).range : Set M) := by
-    rintro _ ⟨c, rfl⟩; exact hKO c
-
-  have hx : x ∈ Subfield.closure (((algebraMap O M).range : Set M) ∪ (E : Set M)) := by rw [hgen]; trivial
-  obtain ⟨T₀, hT₀E, hxT⟩ := exists_finset_of_mem_closure _ _ hx
-  have hTsep : ∀ t ∈ T₀, IsSeparable K t := fun t ht => hE t (hT₀E ht)
-  obtain ⟨e, heT, hle⟩ := exists_primitive (K := K) _ hKS T₀ hTsep
-  have heE : e ∈ IntermediateField.adjoin K (E : Set M) := IntermediateField.adjoin.mono K _ _ hT₀E heT
-  have hesep : IsSeparable K e := isSeparable_of_mem_adjoin E hE heE
-  have hxe : x ∈ Subfield.closure (Set.range (algebraMap O M) ∪ {e}) := by
-    have := hle hxT
-    rwa [RingHom.coe_range] at this
-  obtain ⟨f, hf, hfe, hsep⟩ := exists_monic_aeval_eq_zero_separable hinj hKO hesep
-  have heW : e ∈ W := mem_of_isIntegral W hKW hesep.isIntegral
-  have heW' : e ∈ W' := mem_of_isIntegral W' hKW' hesep.isIntegral
-
-  obtain ⟨P, hPW⟩ := exists_centre e W hOW heW
-  have hPW' : ∀ d : ↥(Algebra.adjoin O ({e} : Set M)), d ∈ P ↔ W'.valuation (d : M) < 1 := fun d =>
-    (hPW d).trans (valuation_lt_one_iff_of_mem_adjoin E hE W W' hKW hKW' hOW hOW' hval heE d.2)
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible O
-  obtain ⟨h1, -, -⟩ := local_picture hinj e f hf hfe hsep W hOW heW (fun b hb => (hdom b hb).1) P hPW π hπ
-  obtain ⟨h1', -, -⟩ := local_picture hinj e f hf hfe hsep W' hOW' heW' (fun b hb => (hdom b hb).2) P hPW' π hπ
-  exact (h1' x hxe).mpr ((h1 x hxe).mp hxW)
-
 end Main
 
 end ConstExt
-
-theorem ConstExt.valuationSubring_eq_of_forall_exists_sub_valuation_lt_one
-    {K M O : Type*} [Field K] [Field M] [Algebra K M]
-    [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra O M]
-    (hinj : Function.Injective (algebraMap O M))
-    (hKO : ∀ c : K, algebraMap K M c ∈ (algebraMap O M).range)
-    (E : Subfield M) (hE : ∀ x ∈ E, IsSeparable K x)
-    (hgen : Subfield.closure (((algebraMap O M).range : Set M) ∪ (E : Set M)) = ⊤)
-    (V V' : ValuationSubring M) (hOV : ∀ b : O, algebraMap O M b ∈ V) (hOV' : ∀ b : O, algebraMap O M b ∈ V')
-    (hdom : ∀ b : O, b ∈ IsLocalRing.maximalIdeal O →
-      V.valuation (algebraMap O M b) < 1 ∧ V'.valuation (algebraMap O M b) < 1)
-    (hval : ∀ b : O, ∃ c : M, c ∈ E ∧
-      V.valuation (algebraMap O M b - c) < 1 ∧ V'.valuation (algebraMap O M b - c) < 1) :
-    V = V' :=
-  le_antisymm
-    (ConstExt.le_of_forall_exists_sub_valuation_lt_one hinj hKO E hE hgen V V' hOV hOV' hdom hval)
-    (ConstExt.le_of_forall_exists_sub_valuation_lt_one hinj hKO E hE hgen V' V hOV' hOV
-      (fun b hb => (hdom b hb).symm) (fun b => by obtain ⟨c, hc, h1, h2⟩ := hval b; exact ⟨c, hc, h2, h1⟩))
 
 theorem ConstExt.isPrincipalIdealRing_and_ne_top_and_maximalIdeal_eq_span
     {K M O : Type*} [Field K] [Field M] [Algebra K M]

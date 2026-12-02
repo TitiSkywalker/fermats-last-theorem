@@ -108,13 +108,6 @@ def kC (ζ : Circle) : rowIsometrySubgroup₀ w.Completion :=
   rowIsometrySubgroup₀Map (ringEquivComplexOfIsComplex hw).symm (norm_symm_ringEquivComplexOfIsComplex hw)
     ⟨circleGL2 (cU ζ), circleGL2_mem (cU ζ) (norm_cU ζ)⟩
 
-theorem archCircleAt_eq (ζ : Circle) : archCircleAt hw (cU ζ) = rowIsometryInclAt₀ F w (kC hw ζ) := rfl
-
-theorem apply_mul_kC {m : ℤ} {f : AdelicGL2 (𝓞 F) F → ℂ} (hf : HasCircleWeightAt hw m f) (ζ : Circle)
-    (g : AdelicGL2 (𝓞 F) F) : f (g * rowIsometryInclAt₀ F w (kC hw ζ)) = (ζ : ℂ) ^ m * f g := by
-  rw [← archCircleAt_eq]
-  exact hf (cU ζ) (norm_cU ζ) g
-
 def χ (m : ℤ) : Circle →* ℂ where
   toFun ζ := (ζ : ℂ) ^ m
   map_one' := by simp

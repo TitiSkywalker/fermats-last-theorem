@@ -673,10 +673,6 @@ theorem ord_algebraMap_eq_zero {K F : Type*} [Field K] [Field F] [Algebra K F] (
   have h := v.ord_coe_unit (Units.map (algebraMap K v.toValuationSubring).toMonoidHom (Units.mk0 a ha))
   simpa using h
 
-theorem coe_smul' (c : L) (f : FF) :
-    ((c • f : FF) : LaurentSeries L) = algebraMap L (LaurentSeries L) c * (f : LaurentSeries L) := by
-  rw [IntermediateField.coe_smul, Algebra.smul_def]
-
 def genElt {W : ℕ} (h : ModularForm (Γ : Subgroup (GL (Fin 2) ℝ)) (12 * (W : ℤ))) (p : PowerSeries ℤ)
     (hp : IsIntegralQExp h p) : FF :=
   ⟨coeffEmb L (intSeriesC ℚ p / intSeriesC ℚ (δZ ^ W)),

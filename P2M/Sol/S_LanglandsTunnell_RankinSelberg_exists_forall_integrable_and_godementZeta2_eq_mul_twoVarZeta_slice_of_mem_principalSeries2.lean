@@ -64,50 +64,6 @@ theorem secondCountableTopology_localGL : SecondCountableTopology (GL (Fin 2) (p
 theorem secondCountableTopology_units : SecondCountableTopology (p.adicCompletion ℚ)ˣ :=
   (Units.isEmbedding_val₀ (G₀ := p.adicCompletion ℚ)).secondCountableTopology
 
-theorem coe_unip_eq :
-    (((unipotentGL2Hom (R := p.adicCompletion ℚ)).range : Subgroup (GL (Fin 2) (p.adicCompletion ℚ))) :
-      Set (GL (Fin 2) (p.adicCompletion ℚ))) =
-      {g : GL (Fin 2) (p.adicCompletion ℚ) | (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 0 = 1 ∧
-        (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0 = 0 ∧
-        (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1 = 1} := by
-  ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨x, rfl⟩
-    simp [unipotentGL2Hom, unipotentGL2_coe]
-  · rintro ⟨h00, h10, h11⟩
-    refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1), Units.ext ?_⟩
-    change ((unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1) : GL (Fin 2) (p.adicCompletion ℚ)) :
-      Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))
-    rw [unipotentGL2_coe]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [h00, h10, h11]
-
-theorem isClosed_unip :
-    IsClosed (((unipotentGL2Hom (R := p.adicCompletion ℚ)).range : Subgroup (GL (Fin 2) (p.adicCompletion ℚ))) :
-      Set (GL (Fin 2) (p.adicCompletion ℚ))) := by
-  rw [coe_unip_eq]
-  have hc : ∀ i j : Fin 2, Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-      (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i j := fun i j => (Units.continuous_val).matrix_elem i j
-  exact ((isClosed_singleton.preimage (hc 0 0)).inter
-    ((isClosed_singleton.preimage (hc 1 0)).inter (isClosed_singleton.preimage (hc 1 1))))
-
-theorem unip_comm (a b : (unipotentGL2Hom (R := p.adicCompletion ℚ)).range) : a * b = b * a := by
-  obtain ⟨x, hx⟩ := a.2
-  obtain ⟨y, hy⟩ := b.2
-  refine Subtype.ext ?_
-  change (a : GL (Fin 2) (p.adicCompletion ℚ)) * b = b * a
-  rw [← hx, ← hy, ← map_mul, ← map_mul, mul_comm]
-
-theorem isMulRightInvariant_unip [MeasurableSpace (GL (Fin 2) (p.adicCompletion ℚ))]
-    (μN : Measure (unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN.IsMulLeftInvariant] :
-    μN.IsMulRightInvariant := by
-  constructor
-  intro g
-  have : (fun x : (unipotentGL2Hom (R := p.adicCompletion ℚ)).range => x * g) = fun x => g * x :=
-    funext fun x => unip_comm p x g
-  rw [this]
-  exact map_mul_left_eq_self μN g
-
 theorem borelSpace_units [MeasurableSpace (p.adicCompletion ℚ)] [BorelSpace (p.adicCompletion ℚ)] :
     BorelSpace (p.adicCompletion ℚ)ˣ :=
   ⟨by
@@ -129,38 +85,6 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   have hdef : selfDualHaarAt ℚ p = (c : ℝ≥0∞) • Measure.addHaarMeasure (integersPositiveCompacts ℚ p) := rfl
   rw [hdef]
   exact Measure.IsAddHaarMeasure.smul _ (by exact_mod_cast hc0) ENNReal.coe_ne_top
-
-theorem continuous_diagUnits2 :
-    Continuous fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ => diagUnits2 q.1 q.2 := by
-  have hval : Continuous fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-      ((diagUnits2 q.1 q.2 : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) := by
-    refine continuous_matrix (f := fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-      ((diagUnits2 q.1 q.2 : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) ?_
-    intro i j
-    fin_cases i <;> fin_cases j
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_fin_one]
-      exact Units.continuous_val.comp continuous_fst
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      exact continuous_const
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      exact continuous_const
-    · simp only [coe_diagUnits2, Matrix.cons_val', Matrix.cons_val_one, Matrix.cons_val_fin_one]
-      exact Units.continuous_val.comp continuous_snd
-  rw [Units.continuous_iff]
-  refine ⟨hval, ?_⟩
-  have : (fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-      (((diagUnits2 q.1 q.2)⁻¹ : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) =
-      (fun q : (p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ =>
-        ((diagUnits2 q.1 q.2 : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))) ∘
-      (fun q => (q.1⁻¹, q.2⁻¹)) := by
-    funext q; rfl
-  rw [this]
-  exact hval.comp ((continuous_inv.comp continuous_fst).prodMk (continuous_inv.comp continuous_snd))
-
-theorem continuous_chart :
-    Continuous fun q : GL (Fin 2) (p.adicCompletion ℚ) × ((p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ) =>
-      diagUnits2 q.2.1 q.2.2 * q.1 :=
-  ((continuous_diagUnits2 p).comp continuous_snd).mul continuous_fst
 
 end Local
 
@@ -331,68 +255,6 @@ theorem v_uniformizer_zpow {ϖ : v.adicCompletion K} (hϖ : Valued.v ϖ = WithZe
   congr 1
   simp
 
-theorem v_uniformizer_pow {ϖ : v.adicCompletion K} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ))
-    (n : ℕ) : Valued.v (ϖ ^ n) = WithZero.exp (-(n : ℤ)) := by
-  rw [← zpow_natCast, v_uniformizer_zpow hϖ]
-
-theorem v_add_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x ≤ γ) (hy : Valued.v y ≤ γ) :
-    Valued.v (x + y) ≤ γ :=
-  (Valuation.map_add _ x y).trans (max_le hx hy)
-
-theorem v_sub_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x ≤ γ) (hy : Valued.v y ≤ γ) :
-    Valued.v (x - y) ≤ γ := by
-  rw [sub_eq_add_neg]; exact v_add_le hx (by rwa [Valuation.map_neg])
-
-theorem v_mul_le {x y : v.adicCompletion K} {a b : ℤ} (hx : Valued.v x ≤ WithZero.exp a)
-    (hy : Valued.v y ≤ WithZero.exp b) : Valued.v (x * y) ≤ WithZero.exp (a + b) := by
-  rw [Valuation.map_mul, WithZero.exp_add]
-  exact mul_le_mul' hx hy
-
-theorem exp_neg_succ_lt_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) < (1 : ℤᵐ⁰) := by
-  rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-
-theorem exp_neg_succ_le_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) ≤ (1 : ℤᵐ⁰) :=
-  (exp_neg_succ_lt_one n).le
-
-theorem exp_antitone_succ (n : ℕ) :
-    WithZero.exp (-(((n + 1 : ℕ) : ℤ) + 1)) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
-  rw [WithZero.exp_le_exp]; push_cast; omega
-
-theorem v_lt_one_iff (x : v.adicCompletion K) :
-    Valued.v x < 1 ↔ Valued.v x ≤ WithZero.exp (-1 : ℤ) := by
-  by_cases hx : Valued.v x = 0
-  · simp [hx]
-  · rw [← WithZero.exp_log hx, ← WithZero.exp_zero, WithZero.exp_lt_exp, WithZero.exp_le_exp]
-    omega
-
-theorem eq_zero_of_forall_v_le (x : v.adicCompletion K)
-    (h : ∀ n : ℕ, Valued.v x ≤ WithZero.exp (-((n : ℤ) + 1))) : x = 0 := by
-  by_contra hx
-  have hx' : Valued.v x ≠ 0 := by rwa [ne_eq, Valuation.zero_iff]
-  set L := WithZero.log (Valued.v x) with hL
-  have hxL : Valued.v x = WithZero.exp L := (WithZero.exp_log hx').symm
-  have := h ((-L).toNat)
-  rw [hxL, WithZero.exp_le_exp] at this
-  omega
-
-theorem v_eq_one_of_sub_one {x : v.adicCompletion K} {n : ℕ}
-    (hx : Valued.v (x - 1) ≤ WithZero.exp (-((n : ℤ) + 1))) : Valued.v x = 1 := by
-  have : x = 1 + (x - 1) := by ring
-  rw [this]
-  exact Valuation.map_one_add_of_lt _ (hx.trans_lt (exp_neg_succ_lt_one n))
-
-theorem ne_zero_of_v_eq_one {x : v.adicCompletion K} (hx : Valued.v x = 1) : x ≠ 0 := by
-  intro h; rw [h, Valuation.map_zero] at hx; exact zero_ne_one hx
-
-theorem v_inv_sub_one {x : v.adicCompletion K} {n : ℕ}
-    (hx : Valued.v (x - 1) ≤ WithZero.exp (-((n : ℤ) + 1))) :
-    Valued.v (x⁻¹ - 1) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
-  have h1 := v_eq_one_of_sub_one hx
-  have hx0 := ne_zero_of_v_eq_one h1
-  have : x⁻¹ - 1 = x⁻¹ * (-(x - 1)) := by field_simp; ring
-  rw [this, Valuation.map_mul, Valuation.map_neg, map_inv₀, h1, inv_one, one_mul]
-  exact hx
-
 theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ WithZero.exp m} := by
   obtain ⟨ϖ, hϖ⟩ := exists_uniformizer K v
   have hϖ0 : ϖ ≠ 0 := uniformizer_ne_zero hϖ
@@ -414,20 +276,6 @@ theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ 
         _ = WithZero.exp m := mul_one _
   rw [hset]
   exact (Valued.isOpen_valuationSubring _).preimage (continuous_const_mul _)
-
-theorem exists_eq_zpow_mul (ϖ : v.adicCompletion K) (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ))
-    (y : v.adicCompletion K) (hy : y ≠ 0) :
-    ∃ (j : ℤ) (t : v.adicCompletion K), Valued.v t = 1 ∧ y = ϖ ^ j * t ∧
-      Valued.v y = WithZero.exp (-j) := by
-  have hϖ0 : ϖ ≠ 0 := uniformizer_ne_zero hϖ
-  have hy' : Valued.v y ≠ 0 := by rwa [ne_eq, Valuation.zero_iff]
-  set L := WithZero.log (Valued.v y) with hL
-  have hyL : Valued.v y = WithZero.exp L := (WithZero.exp_log hy').symm
-  refine ⟨-L, ϖ ^ L * y, ?_, ?_, ?_⟩
-  · rw [Valuation.map_mul, v_uniformizer_zpow hϖ, hyL, ← WithZero.exp_add, neg_add_cancel,
-      WithZero.exp_zero]
-  · rw [zpow_neg, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ hϖ0), one_mul]
-  · rw [neg_neg, hyL]
 
 end Valuation
 
@@ -462,10 +310,6 @@ theorem norm_eq_qR_zpow (y : F) (j : ℤ) (hy : Valued.v y = WithZero.exp (-j)) 
   rw [NumberField.FinitePlace.norm_def, hy, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, NNReal.coe_zpow]
   unfold qR
   congr 1
-
-theorem norm_eq_one_of_v (u : F) (hu : Valued.v u = 1) : ‖u‖ = 1 := by
-  have := norm_eq_qR_zpow p u 0 (by rw [hu, neg_zero, WithZero.exp_zero])
-  rw [this, neg_zero, zpow_zero]
 
 theorem isCompact_units_sphere : IsCompact {u : (F)ˣ | Valued.v (u : F) = 1} := by
   have hO : IsCompact ((p.adicCompletionIntegers ℚ : Set F)) := by

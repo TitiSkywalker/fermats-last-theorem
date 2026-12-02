@@ -19,8 +19,6 @@ namespace DehomSol
 
 open AlgebraicGeometry.GradedOAlgebra AlgebraicGeometry.Scheme.Modules
 
-theorem smul_one_nat (m : ℕ) : m • (1 : ℕ) = m := by simp
-
 theorem map_app {X : Scheme.{u}} {M N : X.Modules} (φ : M ⟶ N) {U W : X.Opens} (i : W ⟶ U) (x : Γ(M, U)) :
     N.presheaf.map i.op (φ.app U x) = φ.app W (M.presheaf.map i.op x) := by
   have h := congr($(φ.mapPresheaf.naturality i.op) x)
@@ -115,15 +113,6 @@ theorem φ_coe (d : ℕ) (s : 𝓡 d) : φ hR τ V hτ (s : R) = ψfun hR τ V h
   simp only [φ, RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom]
   rw [show DirectSum.decomposeRingEquiv 𝓡 (s : R) = DirectSum.decompose 𝓡 (s : R) from rfl,
     DirectSum.decompose_coe, DirectSum.toSemiring_of, ψ_apply]
-
-theorem φ_algebraMap (a : S) :
-    φ hR τ V hτ (algebraMap S R a) = X.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (baseScalar f a) := by
-  have hmem : algebraMap S R a ∈ 𝓡 0 := SetLike.algebraMap_mem_graded 𝓡 a
-  rw [show algebraMap S R a = ((⟨algebraMap S R a, hmem⟩ : 𝓡 0) : R) from rfl, φ_coe]
-  symm; apply eq_ψfun
-  have e : (⟨algebraMap S R a, hmem⟩ : 𝓡 0) = a • (⟨1, SetLike.GradedOne.one_mem⟩ : 𝓡 0) :=
-    Subtype.ext (Algebra.algebraMap_eq_smul_one a)
-  rw [e, hR.map_smul, Scheme.Modules.map_smul, τpow_zero]
 
 end DehomSol
 p2m_reactivate "P2MW.S_AlgebraicGeometry_GradedOAlgebra_IsCanonicalToProj_exists_pow_mul_eq_zero_of_map_eq_zero.DehomSol"

@@ -50,12 +50,6 @@ theorem modPMod_le_modPMod_of_dvd (M N : ℕ) (hMN : M ∣ N) (k : ℤ) (F : Typ
   rintro φ ⟨f, a, ha, rfl⟩
   exact ⟨restrictMod k hMN f, a, fun n => by rw [coe_restrictMod]; exact ha n, rfl⟩
 
-theorem modPCusp_le_modPCusp_of_dvd (M N : ℕ) (hMN : M ∣ N) (k : ℤ) (F : Type) [Field F] :
-    ModPForms.modPCusp M k F ≤ ModPForms.modPCusp N k F := by
-  refine Submodule.span_mono ?_
-  rintro φ ⟨f, a, ha, rfl⟩
-  exact ⟨restrictCusp k hMN f, a, fun n => by rw [coe_restrictCusp]; exact ha n, rfl⟩
-
 end ModPForms.LevelIncl
 p2m_reactivate "P2MW.S_ModPForms_modPMod_le_modPMod_of_dvd.ModPForms P2MW.S_ModPForms_modPMod_le_modPMod_of_dvd.ModPForms.LevelIncl"
 p2m_reactivate "P2MW.S_ModPForms_modPMod_le_modPMod_of_dvd.ModPForms"

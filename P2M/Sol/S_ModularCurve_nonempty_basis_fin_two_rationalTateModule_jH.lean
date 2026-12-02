@@ -53,12 +53,6 @@ theorem toLin'_Φm_apply (x : Module.End R Wm) (w : Wm) :
   rw [Matrix.toLin'_apply, Φm_apply, Module.Basis.equivFun_apply, Module.Basis.equivFun_apply,
     LinearMap.toMatrix_mulVec_repr]
 
-theorem toLin'_Φm_comp (x : Module.End R Wm) :
-    Matrix.toLin' (Φm bR x) ∘ₗ (bR.equivFun : Wm →ₗ[R] (Fin n → R)) =
-      (bR.equivFun : Wm →ₗ[R] (Fin n → R)) ∘ₗ x := by
-  ext w
-  exact congrFun (toLin'_Φm_apply bR x w) _
-
 variable (A : Subalgebra R (Module.End R Wm))
 
 abbrev idxEquiv : ↥A ≃ₐ[R] ↥(A.map (ΦmH bR)) :=
@@ -263,14 +257,6 @@ def TparI (S : Set ℕ) (R : Type) [CommRing R] : Idx M S → Module.End R ↥(p
       (heckeTL M Hs R i.1).restrict fun φ hφ => heckeT_mem_parR M Hs R i.1 φ hφ
   | Sum.inr d => (diamondL M Hs R d).restrict fun φ hφ => diamondL_mem_parR M Hs R d φ hφ
 
-theorem coe_TparI_inl (S : Set ℕ) (R : Type) [CommRing R] (i : {ℓ : ℕ // ℓ.Prime ∧ (ℓ ∉ S ∨ ℓ ∣ M)})
-    (φ : ↥(parR M Hs R)) :
-    ((TparI M Hs S R (Sum.inl i) φ : ↥(parR M Hs R)) : H1 M Hs R) =
-      (haveI : NeZero i.1 := ⟨i.2.1.ne_zero⟩; heckeT M Hs i.1 R φ) := rfl
-
-theorem coe_TparI_inr (S : Set ℕ) (R : Type) [CommRing R] (d : (ZMod M)ˣ) (φ : ↥(parR M Hs R)) :
-    ((TparI M Hs S R (Sum.inr d) φ : ↥(parR M Hs R)) : H1 M Hs R) = diamondL M Hs R d φ := rfl
-
 def castPar (R : Type) [CommRing R] : ↥(parR M Hs ℤ) →+ ↥(parR M Hs R) where
   toFun φ := ⟨(Int.castAddHom R).comp (φ : H1 M Hs ℤ), by
     intro γ hγ
@@ -278,10 +264,6 @@ def castPar (R : Type) [CommRing R] : ↥(parR M Hs ℤ) →+ ↥(parR M Hs R) w
     rw [φ.2 γ hγ, map_zero]⟩
   map_zero' := by ext; simp
   map_add' φ ψ := by ext; simp
-
-theorem coe_castPar (R : Type) [CommRing R] (φ : ↥(parR M Hs ℤ)) :
-    ((castPar M Hs R φ : ↥(parR M Hs R)) : H1 M Hs R) =
-      (Int.castAddHom R).comp (φ : H1 M Hs ℤ) := rfl
 
 theorem castPar_TparI (S : Set ℕ) (R : Type) [CommRing R] (i : Idx M S) (φ : ↥(parR M Hs ℤ)) :
     castPar M Hs R (TparI M Hs S ℤ i φ) = TparI M Hs S R i (castPar M Hs R φ) := by

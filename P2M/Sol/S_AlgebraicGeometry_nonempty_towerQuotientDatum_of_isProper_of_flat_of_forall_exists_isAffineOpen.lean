@@ -1373,12 +1373,6 @@ theorem hom_Spec_ext (S : Scheme.{0}) (B : CommRingCat.{0}) (f g : S ⟶ Spec B)
     (h : (Scheme.ΓSpecIso B).inv ≫ f.appTop = (Scheme.ΓSpecIso B).inv ≫ g.appTop) : f = g :=
   ext_of_isAffine ((cancel_epi (Scheme.ΓSpecIso B).inv).mp h)
 
-omit 𝒪 hdvr π hπ hcomplete X xb xt G a in
-theorem eq_homSpecOf (S : Scheme.{0}) (B : CommRingCat.{0}) (f : S ⟶ Spec B) :
-    f = homSpecOf S B ((Scheme.ΓSpecIso B).inv ≫ f.appTop) := by
-  apply ext_of_isAffine
-  rw [homSpecOf_appTop, Iso.hom_inv_id_assoc]
-
 noncomputable def secOf {Z : Scheme.{0}} (V : Z.Opens) (B : CommRingCat.{0}) (w : (↑V : Scheme.{0}) ⟶ Spec B) :
     B →+* Γ(Z, V) :=
   ((Scheme.ΓSpecIso B).inv ≫ w.appTop ≫ V.topIso.hom).hom
@@ -1921,15 +1915,6 @@ theorem epi_morphismRestrict_of_surjective_of_stalkMap_injective
   have hm : Mono (f.stalkMap x.1) := ConcreteCategory.mono_of_injective _ (hinj x.1)
   exact ((MorphismProperty.monomorphisms CommRingCat).arrow_mk_iso_iff (morphismRestrictStalkMap f U x)).2 hm
 
-theorem epi_of_surjective_of_stalkMap_injective
-    {X Y : Scheme.{u_el}} (f : X ⟶ Y) [Surjective f]
-    (hinj : ∀ x : X, Function.Injective (f.stalkMap x)) : Epi f := by
-  apply CategoryTheory.Functor.epi_of_epi_map (Scheme.forgetToLocallyRingedSpace)
-  apply CategoryTheory.Functor.epi_of_epi_map (LocallyRingedSpace.forgetToSheafedSpace)
-  apply SheafedSpace.epi_of_base_surjective_of_stalk_mono _ ‹Surjective f›.surj
-  intro x
-  exact ConcreteCategory.mono_of_injective _ (hinj x)
-
 theorem exists_not_mem_under_and_mul_mem_of_mul_mem
     {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
     (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [SMulCommClass G A B] [Algebra.IsInvariant A B G]
@@ -2211,15 +2196,6 @@ noncomputable def GChain.cut (C : GChain X xt G a) (RC : ChartRing 𝒪 π X xb 
   compat m := by
     apply preimage_eq_of_inf_eq (xt m) (C.W m) (C.W (m + 1)) _ _ (C.compat m) ((X (m + 1)).basicOpen_le _)
     rw [← Scheme.basicOpen_appLE (xt m) (C.W m) (C.W (m + 1)) (by rw [C.compat]), RC.lvl_compat]
-
-omit hdvr hπ hcomplete in
-theorem GChain.cut_W (C : GChain X xt G a) (RC : ChartRing 𝒪 π X xb xt G a C) (f : ↥(ChartRing.A 𝒪 π X xb xt G a RC)) (m : ℕ) :
-    (C.cut 𝒪 π X xb xt G a RC f).W m = (X m).basicOpen (RC.lvl m (Ideal.Quotient.mk _ (f : RC.R))) := rfl
-
-omit hdvr hπ hcomplete in
-theorem GChain.cut_W_le (C : GChain X xt G a) (RC : ChartRing 𝒪 π X xb xt G a C) (f : ↥(ChartRing.A 𝒪 π X xb xt G a RC))
-    (m : ℕ) : (C.cut 𝒪 π X xb xt G a RC f).W m ≤ C.W m :=
-  (X m).basicOpen_le _
 
 include hdvr hπ hcomplete in
 
@@ -3350,18 +3326,6 @@ theorem exists_chartRing_restrict (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 
 
 omit hdvr hπ hcomplete hcart hproper hflat haff ha_over ha_xt hcov in
 
-theorem chartRing_restrict_unique (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C)
-    (C C' : GChain X xt G a) (h : ∀ m : ℕ, C'.W m ≤ C.W m) (res res' : (RC C).R →+* (RC C').R)
-    (hres : ∀ (m : ℕ) (r : (RC C).R), (RC C').lvl m (Ideal.Quotient.mk _ (res r)) =
-      (X m).presheaf.map (homOfLE (h m)).op ((RC C).lvl m (Ideal.Quotient.mk _ r)))
-    (hres' : ∀ (m : ℕ) (r : (RC C).R), (RC C').lvl m (Ideal.Quotient.mk _ (res' r)) =
-      (X m).presheaf.map (homOfLE (h m)).op ((RC C).lvl m (Ideal.Quotient.mk _ r))) :
-    res = res' := by
-  ext r
-  exact (RC C').eq_of_forall_lvl_eq 𝒪 π X xb xt G a _ _ fun m => by rw [hres, hres']
-
-omit hdvr hπ hcomplete hcart hproper hflat haff ha_over ha_xt hcov in
-
 theorem exists_gchain_basicOpen (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C)
     (C : GChain X xt G a) (f : ↥(ChartRing.A 𝒪 π X xb xt G a (RC C))) :
     ∃ Cf : GChain X xt G a, ∀ m : ℕ,
@@ -3646,30 +3610,6 @@ theorem exists_invariant_basicOpen_le (RC : ∀ C : GChain X xt G a, ChartRing �
       exact this
   exact ⟨⟨f, hf⟩, hxD, fun m => inf_le_right.trans (hDm m)⟩
 
-include hcart hproper in
-omit hdvr hπ hcomplete hflat haff ha_over ha_xt hcov in
-
-theorem exists_invariant_basicOpen_le_level (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C)
-    (C C' : GChain X xt G a) (h : ∀ m : ℕ, C'.W m ≤ C.W m) (m : ℕ) (x : X m) (hx : x ∈ C'.W m) :
-    ∃ f : ↥(ChartRing.A 𝒪 π X xb xt G a (RC C)),
-      x ∈ (X m).basicOpen ((RC C).lvl m (Ideal.Quotient.mk _ (f : (RC C).R))) ∧
-      ∀ k : ℕ, C.W k ⊓ (X k).basicOpen ((RC C).lvl k (Ideal.Quotient.mk _ (f : (RC C).R))) ≤ C'.W k := by
-  induction m with
-  | zero => exact exists_invariant_basicOpen_le 𝒪 π X xb xt hcart hproper G a RC C C' h x hx
-  | succ m ih =>
-    obtain ⟨y, rfl⟩ := (isHomeomorph_xt 𝒪 π X xb xt hcart m).surjective x
-    have hy : y ∈ C'.W m := by
-      rw [← C'.compat m]
-      exact hx
-    obtain ⟨f, hyf, hf⟩ := ih y hy
-    refine ⟨f, ?_, hf⟩
-
-    have e := Scheme.basicOpen_appLE (xt m) (C.W m) (C.W (m + 1)) (by rw [C.compat])
-      ((RC C).lvl (m + 1) (Ideal.Quotient.mk _ (f : (RC C).R)))
-    rw [(RC C).lvl_compat] at e
-    rw [e] at hyf
-    exact hyf.2
-
 scoped instance GChain.instLE : LE (GChain X xt G a) := ⟨fun C' C => ∀ m : ℕ, C'.W m ≤ C.W m⟩
 
 p2m_reactivate "P2MW.S_AlgebraicGeometry_nonempty_towerQuotientDatum_of_isProper_of_flat_of_forall_exists_isAffineOpen.F4Cover12 P2MW.S_AlgebraicGeometry_nonempty_towerQuotientDatum_of_isProper_of_flat_of_forall_exists_isAffineOpen.F4Cover12.GChain"
@@ -3679,9 +3619,6 @@ scoped instance GChain.instPreorder : Preorder (GChain X xt G a) where
   le_trans := fun C₁ C₂ C₃ h₁ h₂ m => (h₁ m).trans (h₂ m)
 
 p2m_reactivate "P2MW.S_AlgebraicGeometry_nonempty_towerQuotientDatum_of_isProper_of_flat_of_forall_exists_isAffineOpen.F4Cover12 P2MW.S_AlgebraicGeometry_nonempty_towerQuotientDatum_of_isProper_of_flat_of_forall_exists_isAffineOpen.F4Cover12.GChain"
-omit hdvr hπ hcomplete hcart hproper hflat haff ha_over ha_xt hcov in
-theorem GChain.le_def {C' C : GChain X xt G a} : C' ≤ C ↔ ∀ m : ℕ, C'.W m ≤ C.W m := Iff.rfl
-
 noncomputable def chartRes (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C) {C' C : GChain X xt G a} (h : C' ≤ C) :
     (RC C).R →ₐ[𝒪] (RC C').R :=
   (exists_chartRing_restrict 𝒪 π X xb xt G a RC C C' h).choose
@@ -3820,26 +3757,6 @@ theorem ChartRing.quotientMap_algebraMap_injective {C : GChain X xt G a} (RC : C
       hcomplete RC.R RC.complete RC.torsionFree RC.finiteType G
   exact htors (n + 1) x hz
 
-include hdvr hπ hcomplete in
-omit hcart hproper hflat haff ha_over ha_xt hcov in
-
-theorem ChartRing.quotientMap_algebraMap_finite {C : GChain X xt G a} (RC : ChartRing 𝒪 π X xb xt G a C)
-    (n : ℕ)
-    (h : Ideal.span {algebraMap 𝒪 (↥(ChartRing.A 𝒪 π X xb xt G a RC)) π ^ (n + 1)} ≤
-      (Ideal.span {algebraMap 𝒪 RC.R π ^ (n + 1)}).comap
-        (algebraMap (↥(ChartRing.A 𝒪 π X xb xt G a RC)) RC.R)) :
-    (Ideal.quotientMap (Ideal.span {algebraMap 𝒪 RC.R π ^ (n + 1)})
-        (algebraMap (↥(ChartRing.A 𝒪 π X xb xt G a RC)) RC.R) h).Finite := by
-  obtain ⟨-, hfin, -, -⟩ :=
-    AlgebraicGeometry.AdmissibleAlgebra.fixedPoints_isAdicComplete_and_finite_and_finiteType 𝒪 hdvr π hπ
-      hcomplete RC.R RC.complete RC.torsionFree RC.finiteType G
-  apply RingHom.Finite.of_comp_finite
-    (f := Ideal.Quotient.mk (Ideal.span {algebraMap 𝒪 (↥(ChartRing.A 𝒪 π X xb xt G a RC)) π ^ (n + 1)}))
-  rw [Ideal.quotientMap_comp_mk]
-  refine RingHom.Finite.comp (RingHom.Finite.of_surjective _ Ideal.Quotient.mk_surjective) ?_
-  rw [RingHom.finite_algebraMap]
-  exact hfin
-
 omit hdvr hπ hcomplete hcart hproper hflat haff ha_over ha_xt hcov in
 
 theorem ChartRing.quotientMap_toRingHom_mk {C : GChain X xt G a} (RC : ChartRing 𝒪 π X xb xt G a C)
@@ -3975,11 +3892,6 @@ noncomputable def qChart (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb x
     (C.W n).toScheme ⟶ (glueFunctor 𝒪 π X xb xt G a RC n).obj C :=
   (ChartRing.isoSpec 𝒪 π X xb xt G a (RC C) n).hom ≫
     Spec.map (CommRingCat.ofHom (ChartRing.ιbar 𝒪 π X xb xt G a (RC C) n))
-
-omit hdvr hπ hcomplete hcart hproper hflat haff ha_over ha_xt hcov in
-theorem qChart_def (RC : ∀ C : GChain X xt G a, ChartRing 𝒪 π X xb xt G a C) (n : ℕ) (C : GChain X xt G a) :
-    qChart 𝒪 π X xb xt G a RC n C = (ChartRing.isoSpec 𝒪 π X xb xt G a (RC C) n).hom ≫
-      Spec.map (CommRingCat.ofHom (ChartRing.ιbar 𝒪 π X xb xt G a (RC C) n)) := rfl
 
 omit hdvr hπ hcomplete hcart hproper hflat haff ha_over ha_xt hcov in
 

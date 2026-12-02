@@ -34,11 +34,6 @@ lemma mul_entries_mem_right {I : Ideal R} {X Y : Matrix n n R}
   rw [Matrix.mul_apply]
   exact Submodule.sum_mem _ fun k _ => I.mul_mem_left _ (hY k j)
 
-lemma mul_entries_mem_left {I : Ideal R} {X Y : Matrix n n R}
-    (hX : ∀ i j, X i j ∈ I) (i j : n) : (X * Y) i j ∈ I := by
-  rw [Matrix.mul_apply]
-  exact Submodule.sum_mem _ fun k _ => I.mul_mem_right _ (hX i k)
-
 lemma trace_mem_of_entries_mem {I : Ideal R} {X : Matrix n n R}
     (hX : ∀ i j, X i j ∈ I) : Matrix.trace X ∈ I :=
   Submodule.sum_mem _ fun k _ => hX k k
@@ -59,11 +54,6 @@ lemma matVal_mul (ρ' : G →ₜ* GL n A) (g h : G) :
     matVal ρ' (g * h) = matVal ρ' g * matVal ρ' h := by
   show ((ρ' (g * h) : GL n A.carrier) : Matrix n n A.carrier) = _
   rw [map_mul]
-  rfl
-
-lemma matVal_one (ρ' : G →ₜ* GL n A) : matVal ρ' 1 = 1 := by
-  show ((ρ' 1 : GL n A.carrier) : Matrix n n A.carrier) = 1
-  rw [map_one]
   rfl
 
 lemma trace_matVal_mem (ρ' : G →ₜ* GL n A) (g : G) :
@@ -444,11 +434,6 @@ lemma matVal_mem_Mset (g : G) : matVal ρ' g ∈ Mset ρ' gg := by
   exact mem_Mset_iff.mpr ⟨_, hmem, heq⟩
 
 include hρ' hgg_li hgg_span in
-lemma one_mem_Mset : (1 : Matrix n n A.carrier) ∈ Mset ρ' gg := by
-  rw [← matVal_one ρ']
-  exact matVal_mem_Mset hρ' hgg_li hgg_span 1
-
-include hρ' hgg_li hgg_span in
 
 lemma mul_mem_Mset {X Y : Matrix n n A.carrier} (hX : X ∈ Mset ρ' gg) (hY : Y ∈ Mset ρ' gg) :
     X * Y ∈ Mset ρ' gg := by
@@ -475,9 +460,6 @@ lemma isCompact_Mset : IsCompact (Mset ρ' gg) := by
     refine Continuous.continuousOn ?_
     refine continuous_finset_sum _ fun a _ => ?_
     exact (continuous_apply a).smul continuous_const
-
-lemma isClosed_Mset : IsClosed (Mset ρ' gg) :=
-  (isCompact_Mset (gg := gg) (ρ' := ρ')).isClosed
 
 include hρ' hgg_li hgg_span in
 

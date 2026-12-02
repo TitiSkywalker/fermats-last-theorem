@@ -67,9 +67,6 @@ instance : DiscreteTopology (dualNumbers 𝓞) :=
 noncomputable def dualNumbersFst : dualNumbers 𝓞 ⟶ residueField where
   hom := ⟨TrivSqZeroExt.fstHom 𝓞 (𝓴 𝓞) (𝓴 𝓞), continuous_of_discreteTopology⟩
 
-lemma eq_dualNumbersFst (f : dualNumbers 𝓞 ⟶ residueField) : f = dualNumbersFst 𝓞 :=
-  Subsingleton.elim _ _
-
 end ProartinianCat
 
 end Deformation

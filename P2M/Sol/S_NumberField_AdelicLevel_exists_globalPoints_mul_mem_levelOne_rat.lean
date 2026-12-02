@@ -21,10 +21,6 @@ def realProj (w : InfinitePlace ℚ) (hw : w.IsReal) :
   (Matrix.GeneralLinearGroup.map (Completion.ringEquivRealOfIsReal hw).toRingHom).comp
     ((archComponent ℚ w).comp (glArch (𝓞 ℚ) ℚ))
 
-theorem realProj_apply (w : InfinitePlace ℚ) (hw : w.IsReal) (h : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) :
-    realProj w hw h = Matrix.GeneralLinearGroup.map (Completion.ringEquivRealOfIsReal hw).toRingHom
-      (archComponent ℚ w (glArch (𝓞 ℚ) ℚ h)) := rfl
-
 def ratToReal (w : InfinitePlace ℚ) (hw : w.IsReal) : ℚ →+* ℝ :=
   (Completion.ringEquivRealOfIsReal hw).toRingHom.comp
     ((archEval ℚ w).comp ((adeleArch (𝓞 ℚ) ℚ).comp (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ))))

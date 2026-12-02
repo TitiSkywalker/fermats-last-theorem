@@ -95,26 +95,6 @@ def zetaK : kN N := ⟨zetaN N, IntermediateField.subset_adjoin ℚ _ (Set.mem_s
 
 @[scoped simp] theorem coe_zetaK : ((zetaK N : kN N) : ℂ) = zetaN N := rfl
 
-theorem isPrimitiveRoot_zetaK : IsPrimitiveRoot (zetaK N) N := by
-  have h := isPrimitiveRoot_zetaN N
-  rw [← coe_zetaK] at h
-  exact IsPrimitiveRoot.coe_submonoidClass_iff.mp h
-
-theorem exists_pow_of_aut (σ : (kN N) ≃ₐ[ℚ] (kN N)) :
-    ∃ s : ℕ, s.Coprime N ∧ σ (zetaK N) = zetaK N ^ s := by
-  have hμ := isPrimitiveRoot_zetaK N
-  refine ⟨((hμ.autToPow ℚ σ : (ZMod N)ˣ) : ZMod N).val, ZMod.val_coe_unit_coprime _, ?_⟩
-  rw [hμ.autToPow_spec ℚ σ]
-
-theorem exists_rat_of_fixed (x : kN N) (hx : ∀ σ : (kN N) ≃ₐ[ℚ] (kN N), σ x = x) :
-    ∃ r : ℚ, (x : ℂ) = (r : ℂ) := by
-  have := (IsGalois.mem_bot_iff_fixed x).2 hx
-  rw [IntermediateField.mem_bot] at this
-  obtain ⟨r, hr⟩ := this
-  refine ⟨r, ?_⟩
-  rw [← hr]
-  rfl
-
 def phiOf (σ : (kN N) ≃ₐ[ℚ] (kN N)) : kN N →+* ℂ :=
   (algebraMap (kN N) ℂ).comp σ.toRingEquiv.toRingHom
 
@@ -269,15 +249,6 @@ theorem qExpansion_coeff_width_mul (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : 
     rw [qParam_eq_pow_mul N h τ, ← pow_mul]
   rw [← qExpansion_coeff_unique' (natCast_pos (N * h)) (analyticAt_cuspFunction_zero (natCast_pos (N * h))
     (by simpa using hperN) hg hbd) hsum n]
-
-theorem qExpansion_widthDiv_rat (h : ℕ) [NeZero h] {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g)
-    (hper : Periodic (g ∘ ofComplex) h) (hbd : IsBoundedAtImInfty g)
-    (hrat : ∀ n, ∃ r : ℚ, (qExpansion ((N * h : ℕ) : ℝ) g).coeff n = (r : ℂ)) (n : ℕ) :
-    ∃ r : ℚ, (qExpansion h g).coeff n = (r : ℂ) := by
-  obtain ⟨r, hr⟩ := hrat (N * n)
-  rw [qExpansion_coeff_width_mul N h hg hper hbd, if_pos (dvd_mul_right N n),
-    Nat.mul_div_cancel_left _ (NeZero.pos N)] at hr
-  exact ⟨r, hr⟩
 
 theorem qExpansion_disc_rat_one (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (Δ : ℍ → ℂ)).coeff n = (r : ℂ) := by
 

@@ -49,10 +49,6 @@ def inv (x : ∀ v : InfinitePlace K, (∀ w : v.Extension L, w.1.Completion)ˣ)
 def fwd (y : (InfiniteAdeleRing L)ˣ) : ∀ v : InfinitePlace K, (∀ w : v.Extension L, w.1.Completion)ˣ :=
   fun v => AutomorphicForm.TransversalMeasure.archFibre K L v y
 
-theorem fwd_val (y : (InfiniteAdeleRing L)ˣ) (v : InfinitePlace K) (w : v.Extension L) :
-    ((fwd K L y v : (∀ w : v.Extension L, w.1.Completion)ˣ) : ∀ w : v.Extension L, w.1.Completion) w =
-      (y : InfiniteAdeleRing L) w.1 := rfl
-
 theorem inv_fwd (y : (InfiniteAdeleRing L)ˣ) : inv K L (fwd K L y) = y := by
   apply Units.ext
   funext w

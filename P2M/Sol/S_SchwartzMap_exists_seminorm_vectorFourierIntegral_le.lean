@@ -38,18 +38,6 @@ theorem piFourierIntegral_eq_fourier_euclidean (g : (d → ℝ) → ℂ) (ξ : d
     ring
   rw [← hinner, mul_comm]
 
-theorem exists_schwartz_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) :
-    ∃ g : SchwartzMap (d → ℝ) ℂ, ∀ ξ, piFourierIntegral (⇑h) ξ = g ξ := by
-  let h' : SchwartzMap (EuclideanSpace ℝ d) ℂ :=
-    SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)) h
-  let g' : SchwartzMap (EuclideanSpace ℝ d) ℂ := 𝓕 h'
-  let g : SchwartzMap (d → ℝ) ℂ :=
-    SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)).symm g'
-  refine ⟨g, fun ξ => ?_⟩
-  rw [piFourierIntegral_eq_fourier_euclidean]
-  simp only [g, g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
-  rfl
-
 def piFourierSchwartz : SchwartzMap (d → ℝ) ℂ →L[ℝ] SchwartzMap (d → ℝ) ℂ :=
   (SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)).symm).comp
     ((SchwartzMap.fourierTransformCLM ℝ).comp
@@ -62,26 +50,6 @@ theorem piFourierSchwartz_apply (h : SchwartzMap (d → ℝ) ℂ) (ξ : d → �
     SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply,
     SchwartzMap.fourierTransformCLM_apply]
   rfl
-
-theorem piFourierIntegral_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) (u : d → ℝ) :
-    piFourierIntegral (piFourierIntegral (⇑h)) u = h (-u) := by
-  let h' : SchwartzMap (EuclideanSpace ℝ d) ℂ :=
-    SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)) h
-  have hh' : ∀ v, h' v = h (ofLp v) := fun v => by
-    simp only [h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
-    rfl
-
-  have h1 : (fun v : EuclideanSpace ℝ d => piFourierIntegral (⇑h) (ofLp v)) = 𝓕 (⇑h') := by
-    funext v
-    rw [piFourierIntegral_eq_fourier_euclidean, WithLp.toLp_ofLp]
-    congr 1
-  rw [piFourierIntegral_eq_fourier_euclidean, h1]
-
-  have h2 := Real.fourierInv_eq_fourier_neg (𝓕 (⇑h')) (-(toLp 2 u))
-  rw [neg_neg] at h2
-  rw [← h2, h'.continuous.fourierInv_fourier_eq h'.integrable]
-  · rw [hh', ← WithLp.toLp_neg]
-  · exact SchwartzMap.integrable (𝓕 h' : SchwartzMap (EuclideanSpace ℝ d) ℂ)
 
 end PiFourier
 

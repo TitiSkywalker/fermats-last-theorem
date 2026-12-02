@@ -20,9 +20,6 @@ def weight (x : GL (Fin 2) F) : ℝ :=
         AdelicHeight.rowMaxNorm (x : Matrix (Fin 2) (Fin 2) F) /
       ‖(x : Matrix (Fin 2) (Fin 2) F).det‖)
 
-theorem weight_one : weight (1 : GL (Fin 2) F) = 0 := by
-  simp [weight, AdelicHeight.rowMaxNorm]
-
 end LocalWeight
 
 section Untwisted
@@ -36,12 +33,6 @@ def IsWeightedOrbitalIntegralOn (μ : @Measure (GL (Fin 2) A) (glBorelOf A)) (wt
   letI := glBorelOf A
   ∃ s : GL (Fin 2) A → ℝ, IsSectionFnOn A γ τ f s ∧
     J = ∫ x, f (x⁻¹ * γ * x) * (wt x : ℂ) * (s x : ℂ) ∂μ
-
-theorem isWeightedOrbitalIntegralOn_zero (μ : @Measure (GL (Fin 2) A) (glBorelOf A)) (wt : GL (Fin 2) A → ℝ)
-    (γ : GL (Fin 2) A)
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ)) :
-    IsWeightedOrbitalIntegralOn A μ wt γ τ (fun _ => 0) 0 :=
-  ⟨fun _ => 0, isSectionFnOn_zero A γ τ, by simp⟩
 
 end Untwisted
 
@@ -57,13 +48,6 @@ def IsTwistedWeightedOrbitalIntegralOn (μ : @Measure (GL (Fin 2) (L ⊗[K] A)) 
   letI := glBorelOf (L ⊗[K] A)
   ∃ s : GL (Fin 2) (L ⊗[K] A) → ℝ, IsTwistedSectionFnOn K L A σ δ τ' φ s ∧
     J' = ∫ x, φ (x⁻¹ * δ * sigmaGL K L A σ x) * (wt x : ℂ) * (s x : ℂ) ∂μ
-
-theorem isTwistedWeightedOrbitalIntegralOn_zero
-    (μ : @Measure (GL (Fin 2) (L ⊗[K] A)) (glBorelOf (L ⊗[K] A))) (wt : GL (Fin 2) (L ⊗[K] A) → ℝ)
-    (δ : GL (Fin 2) (L ⊗[K] A))
-    (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ)) :
-    IsTwistedWeightedOrbitalIntegralOn K L A σ μ wt δ τ' (fun _ => 0) 0 :=
-  ⟨fun _ => 0, isTwistedSectionFnOn_zero K L A σ δ τ', by simp⟩
 
 end Twisted
 
@@ -92,17 +76,6 @@ def IsTwistedWeightedOrbitalIntegral (δ : GL (Fin 2) (L ⊗[K] v.adicCompletion
     (φv : GL (Fin 2) (L ⊗[K] v.adicCompletion K) → ℂ) (J' : ℂ) : Prop :=
   IsTwistedWeightedOrbitalIntegralOn K L (v.adicCompletion K) σ (semiLocalHaar K L v) (semiLocalWeight K L v)
     δ τ' φv J'
-
-theorem isWeightedOrbitalIntegral_zero (γ : GL (Fin 2) (v.adicCompletion K))
-    (τ : @Measure (localCentralizer K v γ) (localCentralizerBorel K v γ)) :
-    IsWeightedOrbitalIntegral K v γ τ (fun _ => 0) 0 :=
-  isWeightedOrbitalIntegralOn_zero _ _ _ γ τ
-
-theorem isTwistedWeightedOrbitalIntegral_zero (δ : GL (Fin 2) (L ⊗[K] v.adicCompletion K))
-    (τ' : @Measure (twistedCentralizer K L (v.adicCompletion K) σ δ)
-      (twistedCentralizerBorel K L (v.adicCompletion K) σ δ)) :
-    IsTwistedWeightedOrbitalIntegral K L v σ δ τ' (fun _ => 0) 0 :=
-  isTwistedWeightedOrbitalIntegralOn_zero K L _ σ _ _ δ τ'
 
 end FinitePlaces
 

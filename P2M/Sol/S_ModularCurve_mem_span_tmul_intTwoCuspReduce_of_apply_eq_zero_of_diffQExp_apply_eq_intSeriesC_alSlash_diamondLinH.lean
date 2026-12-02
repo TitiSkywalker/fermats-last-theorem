@@ -270,8 +270,6 @@ def ψ : letI := modA p; L →ₗ[A] PowerSeries (ZMod p) :=
     map_add' := fun y y' => by rw [expZ_add, map_add]
     map_smul' := fun a y => psi_aux_smul p M hpM H hHp W e a y }
 
-theorem ψ_apply (y : L) : letI := modA p; ψ p M hpM H hHp W e y = (expZ p M hpM H hHp W e y).map (Int.castRingHom (ZMod p)) := rfl
-
 theorem smul_top_le_ker_ψ : letI := modA p;
     (CuspForm.intIdeal p • ⊤ : Submodule A L) ≤ LinearMap.ker (ψ p M hpM H hHp W e) := by
   letI := modA p

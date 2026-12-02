@@ -29,16 +29,6 @@ theorem mem_radical_bot_of_isNilpotent {A : Type} [CommRing A] {a : A} (h : IsNi
   obtain ⟨n, hn⟩ := h
   exact Ideal.mem_radical_iff.mpr ⟨n, by rw [hn]; exact Ideal.zero_mem _⟩
 
-theorem isNilpotent_of_mem_radical_bot {A : Type} [CommRing A] {a : A} (h : a ∈ (⊥ : Ideal A).radical) :
-    IsNilpotent a := by
-  obtain ⟨n, hn⟩ := Ideal.mem_radical_iff.mp h
-  exact ⟨n, Ideal.mem_bot.mp hn⟩
-
-theorem map_mem_radical_bot {R A C : Type} [CommRing R] [CommRing A] [CommRing C] {_iA : Algebra R A}
-    {_iC : Algebra R C} (φ : A →ₐ[R] C) {a : A} (h : a ∈ (⊥ : Ideal A).radical) :
-    φ a ∈ (⊥ : Ideal C).radical :=
-  mem_radical_bot_of_isNilpotent ((isNilpotent_of_mem_radical_bot h).map φ)
-
 theorem tmul_one_mem_radical_bot {R A C : Type} [CommRing R] [CommRing A] [CommRing C] [Algebra R A]
     [Algebra R C] {a : A} (h : a ∈ (⊥ : Ideal A).radical) :
     a ⊗ₜ[R] (1 : C) ∈ (⊥ : Ideal (A ⊗[R] C)).radical := by
@@ -59,11 +49,6 @@ theorem forall_sumElim' {α β M : Type} {p : M → Prop} {x : α → M} {y : β
     (hx : ∀ a, p (x a)) (hy : ∀ b, p (y b)) : ∀ c, p (Sum.elim x y c) := by
   rintro (a | b)
   exacts [hx a, hy b]
-
-theorem adicEval_mem_radical_bot {R A : Type} [CommRing R] [CommRing A] {_iA : Algebra R A} {σ : Type} [Finite σ]
-    {x : σ → A} (hx : ∀ s, x s ∈ (⊥ : Ideal A).radical) {f : MvPowerSeries σ R} (hf : f.constantCoeff = 0) :
-    MvFormalGroup.adicEval (⊥ : Ideal A) x f ∈ (⊥ : Ideal A).radical :=
-  MvFormalGroup.adicEval_mem_radical ⊥ hx hf
 
 end Helpers
 

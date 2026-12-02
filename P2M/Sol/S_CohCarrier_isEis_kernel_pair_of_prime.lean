@@ -607,10 +607,6 @@ def cU (N q : ℕ) : ↥(GammaHUpper N ⊤ q) →* ↥(GammaH (N * q) ⊤) where
     Subtype.ext (conjUpperMat_mul q _ _ (dvd_of_mem_GammaHUpper N ⊤ q γ)
       (dvd_of_mem_GammaHUpper N ⊤ q δ) (dvd_of_mem_GammaHUpper N ⊤ q (γ * δ)))
 
-theorem coe_cU (δ : ↥(GammaHUpper N ⊤ q)) :
-    ((cU N q δ : ↥(GammaH (N * q) ⊤)) : SL(2, ℤ))
-      = conjUpperMat q ((δ : ↥(GammaH N ⊤)) : SL(2, ℤ)) (dvd_of_mem_GammaHUpper N ⊤ q δ) := rfl
-
 section TopMain
 
 variable (hqp : q.Prime) (hqN : ¬ q ∣ N)
@@ -692,11 +688,6 @@ def invSubgroup {A : Type*} [AddCommGroup A] (z' : H1 (N * q) ⊤ A) : Subgroup 
       = ((k : ↥(GammaH N ⊤)) : SL(2, ℤ))
     push_cast
     group
-
-omit hqp hqN in
-theorem mem_invSubgroup_iff {A : Type*} [AddCommGroup A] (z' : H1 (N * q) ⊤ A)
-    (hqp : q.Prime) (hqN : ¬ q ∣ N) (δ : ↥(GammaH N ⊤)) :
-    δ ∈ invSubgroup hqp hqN z' ↔ IsInv hqp hqN z' δ := Iff.rfl
 
 theorem deltaOne_le_invSubgroup {A : Type*} [AddCommGroup A] (z' : H1 (N * q) ⊤ A) :
     DeltaOne N q ≤ invSubgroup hqp hqN z' := by

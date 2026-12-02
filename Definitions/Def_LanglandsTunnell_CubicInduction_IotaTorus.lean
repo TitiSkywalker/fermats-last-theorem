@@ -64,10 +64,6 @@ def iotaTorusLocal (n : ℕ) : GL (Fin 3) (v.adicCompletion ℚ) :=
 @[simp] theorem iotaTorusLocal_zero : iotaTorusLocal v 0 = 1 := by
   simp only [iotaTorusLocal, pow_zero, map_one]
 
-theorem iotaTorusLocal_add (m n : ℕ) :
-    iotaTorusLocal v (m + n) = iotaTorusLocal v m * iotaTorusLocal v n := by
-  simp only [iotaTorusLocal, pow_add, map_mul]
-
 end RatTorus
 
 section Countable

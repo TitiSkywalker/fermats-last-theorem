@@ -29,8 +29,6 @@ local notation "Deg" => (Fin 2 →₀ ℕ)
 def xq (B : Type u) [CommRing B] (q : ℕ) : Series B :=
   fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) B) ^ q
 
-theorem xq_def (q : ℕ) : xq B q = fun i => (MvPowerSeries.X i : MvPowerSeries (Fin 2) B) ^ q := rfl
-
 theorem constantCoeff_xq {q : ℕ} (hq : q ≠ 0) (i : Fin 2) : constantCoeff (xq B q i) = 0 := by
   rw [xq, map_pow, MvPowerSeries.constantCoeff_X, zero_pow hq]
 
@@ -105,15 +103,10 @@ theorem theta_monomial {q : ℕ} (hq : q ≠ 0) (d : Deg) (c : B) :
 theorem theta_add {q : ℕ} (hq : q ≠ 0) (h h' : S) : theta (q := q) (h + h') = theta (q := q) h + theta (q := q) h' := by
   rw [theta, theta, theta, ← coe_substAlgHom (hasSubst_xq hq), map_add]
 
-theorem theta_mul {q : ℕ} (hq : q ≠ 0) (h h' : S) : theta (q := q) (h * h') = theta (q := q) h * theta (q := q) h' := by
-  rw [theta, theta, theta, ← coe_substAlgHom (hasSubst_xq hq), map_mul]
-
 theorem theta_sum {q : ℕ} (hq : q ≠ 0) {ι : Type*} (s : Finset ι) (h : ι → S) :
     theta (q := q) (∑ i ∈ s, h i) = ∑ i ∈ s, theta (q := q) (h i) := by
   simp only [theta_def]
   rw [← coe_substAlgHom (hasSubst_xq hq), map_sum]
-
-theorem comp_xq {q : ℕ} (φ : Series B) : φ.comp (xq B q) = fun i => theta (q := q) (φ i) := rfl
 
 abbrev Idx (q : ℕ) : Type := Fin 2 → Fin q
 
@@ -142,11 +135,6 @@ theorem quo_emb {q : ℕ} (hq : q ≠ 0) (α : Idx q) (m : Deg) : quo q (emb α 
   ext i
   simp only [quo_apply, emb_apply]
   rw [Nat.add_mul_div_left _ _ (Nat.pos_of_ne_zero hq), Nat.div_eq_of_lt (α i).isLt, zero_add]
-
-theorem emb_injective {q : ℕ} (hq : q ≠ 0) {α α' : Idx q} {m m' : Deg} (h : emb α m = emb α' m') : α = α' ∧ m = m' := by
-  constructor
-  · rw [← resIdx_emb hq α m, h, resIdx_emb hq]
-  · rw [← quo_emb hq α m, h, quo_emb hq]
 
 def decim {q : ℕ} (hq : q ≠ 0) : S ≃ₗ[B] (Idx q → S) where
   toFun f α := fun m => f (emb α m)

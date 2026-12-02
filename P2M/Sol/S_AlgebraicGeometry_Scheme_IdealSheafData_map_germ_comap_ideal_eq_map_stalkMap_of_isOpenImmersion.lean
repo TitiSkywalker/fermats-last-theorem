@@ -60,15 +60,6 @@ lemma G_comap {Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (I : Y.IdealShe
   erw [TopCat.Presheaf.germ_res]
   rw [Scheme.Hom.germ_stalkMap]
 
-lemma map_le_map_iff_of_isIso {R S : CommRingCat.{u}} (φ : R ⟶ S) [IsIso φ] (A B : Ideal R) :
-    Ideal.map φ.hom A ≤ Ideal.map φ.hom B ↔ A ≤ B := by
-  constructor
-  · intro h
-    have := Ideal.map_mono (f := (inv φ).hom) h
-    rwa [Ideal.map_map, Ideal.map_map, ← CommRingCat.hom_comp, IsIso.hom_inv_id, CommRingCat.hom_id,
-      Ideal.map_id, Ideal.map_id] at this
-  · exact Ideal.map_mono
-
 end G3bAux
 
 open G3bAux in

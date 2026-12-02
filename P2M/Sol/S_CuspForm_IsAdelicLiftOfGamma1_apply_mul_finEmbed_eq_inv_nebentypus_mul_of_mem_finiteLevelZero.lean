@@ -274,9 +274,6 @@ local notation "Int𝔸" => integralFiniteAdeles (𝓞 ℚ) ℚ
 theorem neg_mem_idealBall {x : FiniteAdeleRing (𝓞 ℚ) ℚ} (hx : x ∈ Ball) : -x ∈ Ball := fun v => by
   rw [show (-x) v = -(x v) from rfl, Valuation.map_neg]; exact hx v
 
-theorem sub_mem_idealBall {x y : FiniteAdeleRing (𝓞 ℚ) ℚ} (hx : x ∈ Ball) (hy : y ∈ Ball) : x - y ∈ Ball := by
-  rw [sub_eq_add_neg]; exact add_mem_idealBall hx (neg_mem_idealBall hy)
-
 theorem lowerRight_mul_sub_mem {X Y : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)}
     (hX : IsLevelZeroMatrix (𝓞 ℚ) ℚ N X) (hY : IsLevelZeroMatrix (𝓞 ℚ) ℚ N Y) :
     (X * Y) 1 1 - X 1 1 * Y 1 1 ∈ Ball := by

@@ -22,11 +22,6 @@ section Width
 
 variable (Δ : Subgroup SL(2, ℤ))
 
-theorem exists_out_smul (x : SL(2, ℤ)) (q : SL(2, ℤ) ⧸ Δ) : ∃ κ : Δ, (x • q).out = x * q.out * κ := by
-  have h : (x * q.out)⁻¹ * (x • q).out ∈ Δ := by
-    rw [← QuotientGroup.eq, QuotientGroup.out_eq', ← MulAction.Quotient.coe_smul_out, smul_eq_mul]
-  exact ⟨⟨_, h⟩, by simp only [mul_inv_cancel_left]⟩
-
 noncomputable def width (ζ : SL(2, ℤ) ⧸ Δ) : ℕ := minimalPeriod (ModularGroup.T • ·) ζ
 
 theorem width_ne_zero [Δ.FiniteIndex] (ζ : SL(2, ℤ) ⧸ Δ) : width Δ ζ ≠ 0 := by
@@ -129,10 +124,6 @@ theorem conj_T_zpow_zpow (z : SL(2, ℤ)) (w c : ℤ) :
 end Width
 
 section Frames
-
-theorem sl2_eq_mk (B : SL(2, ℤ)) :
-    (B : Matrix (Fin 2) (Fin 2) ℤ) = !![B 0 0, B 0 1; B 1 0, B 1 1] := by
-  ext i j; fin_cases i <;> fin_cases j <;> rfl
 
 theorem eq_T_zpow_of_commute (B : SL(2, ℤ)) (a : ℤ) (ha : a ≠ 0)
     (hc : ModularGroup.T ^ a * B = B * ModularGroup.T ^ a) :

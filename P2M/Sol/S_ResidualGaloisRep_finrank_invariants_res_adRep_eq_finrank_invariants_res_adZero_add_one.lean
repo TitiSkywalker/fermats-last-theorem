@@ -54,15 +54,6 @@ noncomputable def splitMap (ρbar : ResidualGaloisRep k) (h2 : (2 : k) ≠ 0) (�
         rw [adRep_proj, hf]))
     (((2 : k)⁻¹ • LinearMap.trace k ρbar.V).comp (Submodule.subtype _))
 
-theorem splitMap_apply_fst (ρbar : ResidualGaloisRep k) (h2 : (2 : k) ≠ 0) (φ : G →* Γℚ)
-    (f : (Rep.res φ (Rep.of ρbar.adRep)).ρ.invariants) :
-    (((splitMap ρbar h2 φ f).1 : LinearMap.ker (LinearMap.trace k ρbar.V)) : Module.End k ρbar.V)
-      = proj ρbar (f : Module.End k ρbar.V) := rfl
-
-theorem splitMap_apply_snd (ρbar : ResidualGaloisRep k) (h2 : (2 : k) ≠ 0) (φ : G →* Γℚ)
-    (f : (Rep.res φ (Rep.of ρbar.adRep)).ρ.invariants) :
-    (splitMap ρbar h2 φ f).2 = (2 : k)⁻¹ * LinearMap.trace k ρbar.V (f : Module.End k ρbar.V) := rfl
-
 theorem splitMap_bijective (ρbar : ResidualGaloisRep k) (h2 : (2 : k) ≠ 0) (φ : G →* Γℚ) :
     Function.Bijective (splitMap ρbar h2 φ) := by
   constructor

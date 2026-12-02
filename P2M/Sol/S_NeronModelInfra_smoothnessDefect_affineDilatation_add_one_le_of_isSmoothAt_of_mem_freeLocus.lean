@@ -92,38 +92,6 @@ where
     rw [← this]
     exact (e.submoduleMap (Submodule.torsion S M)).length_eq
 
-theorem algebraMap_globalPointAlgebra_globalAlgebra [Algebra R R']
-    (ha : a ≫ f = Spec.map (CommRingCat.ofHom (algebraMap R R'))) (r : R) :
-    (letI : Algebra R Γ(X, ⊤) := globalAlgebra f
-     letI : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
-     algebraMap Γ(X, ⊤) R' (algebraMap R Γ(X, ⊤) r)) = algebraMap R R' r := by
-  letI iRA : Algebra R Γ(X, ⊤) := globalAlgebra f
-  letI iAR' : Algebra Γ(X, ⊤) R' := globalPointAlgebra a
-  change (Scheme.stalkClosedPointTo a).hom ((X.presheaf.germ ⊤ (a (IsLocalRing.closedPoint R')) trivial).hom
-    (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))) = algebraMap R R' r
-
-  have h1 := Scheme.Hom.germ_stalkMap_apply f ⊤ (a (IsLocalRing.closedPoint R')) trivial
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r)
-
-  change (Scheme.stalkClosedPointTo a).hom ((X.presheaf.germ (f ⁻¹ᵁ ⊤) (a (IsLocalRing.closedPoint R')) trivial).hom
-    ((f.app ⊤).hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom r))) = algebraMap R R' r
-  rw [← h1]
-
-  rw [← CommRingCat.comp_apply, ← Scheme.stalkClosedPointTo_comp]
-  have key : ∀ (g : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)),
-      g = Spec.map (CommRingCat.ofHom (algebraMap R R')) → ∀ s,
-      (Scheme.stalkClosedPointTo g).hom
-        (((Spec (CommRingCat.of R)).presheaf.germ ⊤ (g (IsLocalRing.closedPoint R')) trivial).hom s) =
-        algebraMap R R' ((Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom s) := by
-    rintro g rfl s
-    have h3 := Scheme.germ_stalkClosedPointTo_Spec (CommRingCat.ofHom (algebraMap R R'))
-    have := congrArg (fun φ : (Spec (CommRingCat.of R)).presheaf.obj (Opposite.op ⊤) ⟶ CommRingCat.of R' =>
-      φ.hom s) h3
-    simp only [CommRingCat.comp_apply, CommRingCat.hom_ofHom] at this
-    exact this
-  refine (key (a ≫ f) ha _).trans ?_
-  rw [← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
-
 theorem smoothnessDefect_Spec_eq {R : Type u} [CommRing R] {A : Type u} [CommRing A] [Algebra R A]
     {R' : Type u} [CommRing R'] [IsLocalRing R'] (φ : A →+* R') :
     smoothnessDefect (Spec.map (CommRingCat.ofHom (algebraMap R A))) (Spec.map (CommRingCat.ofHom φ)) =

@@ -199,17 +199,6 @@ theorem mem_localMaximalCompact3_iff {k : GL (Fin 3) (v.adicCompletion K)} :
         Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) i j) ≤ 1) :=
   Iff.rfl
 
-theorem not_mem_localMaximalCompact3_of_entry {k : GL (Fin 3) (v.adicCompletion K)} {i j : Fin 3}
-    (h : 1 < Valued.v ((k : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) i j)) :
-    k ∉ localMaximalCompact3 R K v :=
-  fun hk => not_le_of_gt h (hk.1 i j)
-
-theorem not_mem_localMaximalCompact3_of_inv_entry {k : GL (Fin 3) (v.adicCompletion K)} {i j : Fin 3}
-    (h : 1 < Valued.v (((k⁻¹ : GL (Fin 3) (v.adicCompletion K)) :
-      Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) i j)) :
-    k ∉ localMaximalCompact3 R K v :=
-  fun hk => not_le_of_gt h (hk.2 i j)
-
 end LocalCompact
 
 section Components

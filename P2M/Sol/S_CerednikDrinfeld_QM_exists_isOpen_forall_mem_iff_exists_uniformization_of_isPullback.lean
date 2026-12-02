@@ -92,69 +92,12 @@ noncomputable def coord (i : Fin 2) : ↥(stdFullLattice (𝒪 := 𝒪) K).1 →
     show ((r • (v : Fin 2 → K)) i) = _
     rw [Pi.smul_apply, Algebra.smul_def]
 
-omit [IsDomain 𝒪] in
-theorem coord_eq_iff (i : Fin 2) (v : ↥(stdFullLattice (𝒪 := 𝒪) K).1) (a : 𝒪) :
-    coord 𝒪 K i v = a ↔ (v : Fin 2 → K) i = algebraMap 𝒪 K a := by
-  constructor
-  · rintro rfl; exact ((isInteger_apply v i).choose_spec).symm
-  · intro h; exact IsFractionRing.injective 𝒪 K (((isInteger_apply v i).choose_spec).trans h)
-
-theorem coord_stdBasisVec_self (i : Fin 2) : coord 𝒪 K i (stdBasisVec (𝒪 := 𝒪) K i) = 1 := by
-  rw [coord_eq_iff, show ((stdBasisVec (𝒪 := 𝒪) K i : ↥(stdFullLattice (𝒪 := 𝒪) K).1) : Fin 2 → K) = Pi.single i 1 from rfl,
-    Pi.single_eq_same, map_one]
-
-theorem coord_stdBasisVec_of_ne {i j : Fin 2} (h : j ≠ i) : coord 𝒪 K i (stdBasisVec (𝒪 := 𝒪) K j) = 0 := by
-  rw [coord_eq_iff, show ((stdBasisVec (𝒪 := 𝒪) K j : ↥(stdFullLattice (𝒪 := 𝒪) K).1) : Fin 2 → K) = Pi.single j 1 from rfl,
-    Pi.single_eq_of_ne h.symm, map_zero]
-
 variable (B : Type) [CommRing B] [Algebra 𝒪 B]
 
 variable (𝒪 K) in
 
 noncomputable def κ (i : Fin 2) : latticeBaseChange 𝒪 K B (stdFullLattice K) →ₗ[B] B :=
   (TensorProduct.AlgebraTensorModule.rid 𝒪 B B).toLinearMap ∘ₗ (coord 𝒪 K i).baseChange B
-
-omit [IsDomain 𝒪] in
-theorem κ_tmul (i : Fin 2) (b : B) (v : ↥(stdFullLattice (𝒪 := 𝒪) K).1) :
-    κ 𝒪 K B i (b ⊗ₜ[𝒪] v) = algebraMap 𝒪 B (coord 𝒪 K i v) * b := by
-  simp only [κ, LinearMap.comp_apply, LinearMap.baseChange_tmul, LinearEquiv.coe_coe,
-    TensorProduct.AlgebraTensorModule.rid_tmul, Algebra.smul_def]
-
-theorem κ_zero_tmul_add_tmul (a b : B) :
-    κ 𝒪 K B 0 (a ⊗ₜ[𝒪] stdBasisVec K 0 + b ⊗ₜ[𝒪] stdBasisVec K 1) = a := by
-  rw [map_add, κ_tmul, κ_tmul, coord_stdBasisVec_self, coord_stdBasisVec_of_ne (by decide), map_one, one_mul, map_zero,
-    zero_mul, add_zero]
-
-theorem κ_one_tmul_add_tmul (a b : B) :
-    κ 𝒪 K B 1 (a ⊗ₜ[𝒪] stdBasisVec K 0 + b ⊗ₜ[𝒪] stdBasisVec K 1) = b := by
-  rw [map_add, κ_tmul, κ_tmul, coord_stdBasisVec_of_ne (by decide), coord_stdBasisVec_self, map_zero, zero_mul, map_one,
-    one_mul, zero_add]
-
-theorem eq_of_span_tmul_zero_eq {a a' : B}
-    (h : Submodule.span B {a ⊗ₜ[𝒪] stdBasisVec K 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec K 1} =
-      Submodule.span B {a' ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec K 1}) : a = a' := by
-  have hmem : a ⊗ₜ[𝒪] stdBasisVec K 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec K 1 ∈
-      Submodule.span B {a' ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec K 1} :=
-    h ▸ Submodule.subset_span (Set.mem_singleton _)
-  obtain ⟨μ, hμ⟩ := Submodule.mem_span_singleton.mp hmem
-  have h1 := congrArg (κ 𝒪 K B 1) hμ
-  rw [map_smul, κ_one_tmul_add_tmul, κ_one_tmul_add_tmul, smul_eq_mul, mul_one] at h1
-  have h0 := congrArg (κ 𝒪 K B 0) hμ
-  rw [map_smul, κ_zero_tmul_add_tmul, κ_zero_tmul_add_tmul, h1, one_smul] at h0
-  exact h0.symm
-
-theorem eq_of_span_tmul_one_eq {a a' : B}
-    (h : Submodule.span B {(1 : B) ⊗ₜ[𝒪] stdBasisVec K 0 + a ⊗ₜ[𝒪] stdBasisVec K 1} =
-      Submodule.span B {(1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0 + a' ⊗ₜ[𝒪] stdBasisVec K 1}) : a = a' := by
-  have hmem : (1 : B) ⊗ₜ[𝒪] stdBasisVec K 0 + a ⊗ₜ[𝒪] stdBasisVec K 1 ∈
-      Submodule.span B {(1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0 + a' ⊗ₜ[𝒪] stdBasisVec K 1} :=
-    h ▸ Submodule.subset_span (Set.mem_singleton _)
-  obtain ⟨μ, hμ⟩ := Submodule.mem_span_singleton.mp hmem
-  have h0 := congrArg (κ 𝒪 K B 0) hμ
-  rw [map_smul, κ_zero_tmul_add_tmul, κ_zero_tmul_add_tmul, smul_eq_mul, mul_one] at h0
-  have h1 := congrArg (κ 𝒪 K B 1) hμ
-  rw [map_smul, κ_one_tmul_add_tmul, κ_one_tmul_add_tmul, h0, one_smul] at h1
-  exact h1.symm
 
 end Coordinates
 
@@ -194,13 +137,6 @@ noncomputable def ofOChart (c : chartERing 𝒪 π r →ₐ[𝒪] D) : Rch π r 
 
 @[scoped simp] theorem ofOChart_η (c : chartERing 𝒪 π r →ₐ[𝒪] D) : ofOChart (C := C) c (chartERing.η C (algebraMap 𝒪 C π) r) = c (chartERing.η 𝒪 π r) :=
   chartERing.lift_η _
-
-omit [Algebra 𝒪 D] [IsScalarTower 𝒪 C D] in
-
-theorem chartPoint_ext {x x' : Rch π r C →ₐ[C] D}
-    (hξ : x (chartERing.ξ C (algebraMap 𝒪 C π) r) = x' (chartERing.ξ C (algebraMap 𝒪 C π) r))
-    (hη : x (chartERing.η C (algebraMap 𝒪 C π) r) = x' (chartERing.η C (algebraMap 𝒪 C π) r)) : x = x' :=
-  (chartERing.corepEquiv C (algebraMap 𝒪 C π) r D).injective (Subtype.ext (Prod.ext hξ hη))
 
 end Ring
 

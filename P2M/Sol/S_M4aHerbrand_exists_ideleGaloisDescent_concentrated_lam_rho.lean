@@ -137,20 +137,12 @@ def homToResOfMulEquivariant [MulDistribMulAction Q M] [MulDistribMulAction P N]
     change Additive.ofMul (f (q • Additive.toMul x)) = Additive.ofMul (c q • f (Additive.toMul x))
     rw [hf]⟩
 
-theorem homToResOfMulEquivariant_apply [MulDistribMulAction Q M] [MulDistribMulAction P N] (c : Q →* P) (f : M →* N)
-    (hf : ∀ (q : Q) (m : M), f (q • m) = c q • f m) (x : Additive M) :
-    (homToResOfMulEquivariant c f hf).hom x = Additive.ofMul (f (Additive.toMul x)) := rfl
-
 def resHomOfMulEquivariant [MulDistribMulAction P M] [MulDistribMulAction Q N] (c : Q →* P) (f : M →* N)
     (hf : ∀ (q : Q) (m : M), f (c q • m) = q • f m) :
     Rep.res c (Rep.ofMulDistribMulAction P M) ⟶ Rep.ofMulDistribMulAction Q N :=
   Rep.ofHom ⟨(MonoidHom.toAdditive f).toIntLinearMap, fun q => LinearMap.ext fun (x : Additive M) => by
     change Additive.ofMul (f (c q • Additive.toMul x)) = Additive.ofMul (q • f (Additive.toMul x))
     rw [hf]⟩
-
-theorem resHomOfMulEquivariant_apply [MulDistribMulAction P M] [MulDistribMulAction Q N] (c : Q →* P) (f : M →* N)
-    (hf : ∀ (q : Q) (m : M), f (c q • m) = q • f m) (x : Additive M) :
-    (resHomOfMulEquivariant c f hf).hom x = Additive.ofMul (f (Additive.toMul x)) := rfl
 
 end Generic
 

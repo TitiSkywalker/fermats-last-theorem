@@ -203,35 +203,6 @@ theorem coeffMap_jqModC {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) 
   show (jqModC R).map f = jqModC S
   exact map_jqModC _
 
-theorem qExpand_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] (d : ℕ) [NeZero d] :
-    qExpand L d (coeffEmb L jq) = jqNModC L d := by
-  rw [coeffEmb_jq]; rfl
-
-theorem qExpand_coeffEmb_jq_mem_laurentBaseChange_xHFunctionField (L : Type*) [Field L] [Algebra ℚ L]
-    (N : ℕ) [NeZero N] (H : Subgroup (ZMod N)ˣ) (d : ℕ) [NeZero d] (hd : d ∣ N) :
-    qExpand L d (coeffEmb L jq) ∈ laurentBaseChange L (xHFunctionField N H) := by
-  have h1 : qExpand ℚ d jq ∈ xHFunctionField N H :=
-    x0_le_xHFunctionFieldC ℚ N H
-      (ModularCurve.modularFunctionFieldFullC_le_qExpFunctionFieldC_gamma0 ℚ N (jqd_mem_full N hd))
-  have h2 := coeffEmb_mem_laurentBaseChange L h1
-  rwa [coeffEmb, ModularCurve.coeffMap_qExpand] at h2
-
-theorem isIntegral_of_eq_jqNModC {k : Type*} [CommRing k] {F : Type*} [CommRing F] {S : Type*} [CommRing S] [Algebra S F]
-    (ι : F →+* LaurentSeries k) (hι : Function.Injective ι) (jS : S) (z : F) (d : ℕ) [NeZero d]
-    (D : ModularPolynomialData d) (hj : ι (algebraMap S F jS) = jqModC k) (hz : ι z = jqNModC k d) :
-    IsIntegral S z := by
-  refine ⟨D.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom S) jS), D.monic.map _, ?_⟩
-  apply hι
-  rw [map_zero, Polynomial.eval₂_map, Polynomial.hom_eval₂, hz]
-  have hhom : (ι.comp ((algebraMap S F).comp (Polynomial.eval₂RingHom (Int.castRingHom S) jS))) =
-      (Polynomial.aeval (R := ℤ) (jqNModC k 1)).toRingHom := by
-    refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp [hj, jqNModC_one]
-  rw [hhom]
-  have h := D.eval_jqNModC_mul_eq_zero k 1
-  have hd1 : jqNModC k (1 * d) = jqNModC k d := qExpand_congr (one_mul d) _
-  rwa [hd1] at h
-
 theorem exists_mem_integers_residue_eq_jGeomGen (A : ValuationSubring (AlgebraicClosure ℚ)) (M' : ℕ) [NeZero M']
     [Algebra (ResidueField ↥A) ↥(modularFunctionFieldC (ResidueField ↥A) M')]
     (R₀ : ConstantReduction A ↥(modularFunctionFieldBar M') (modularFunctionFieldC (ResidueField A) M'))

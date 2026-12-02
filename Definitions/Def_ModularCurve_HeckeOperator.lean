@@ -103,12 +103,6 @@ def heckeBetaBar :
       show qExpand L ℓ (algebraMap L (LaurentSeries L) a) = algebraMap L (LaurentSeries L) a
       rw [algebraMap_laurentSeries_eq_single, qExpand_single, mul_zero] }
 
-theorem heckeAlphaBar_eq_inclusion
-    (h : laurentBaseChange L (modularFunctionFieldFull N)
-      ≤ laurentBaseChange L (modularFunctionFieldFull (N * ℓ))) :
-    heckeAlphaBar L N ℓ = IntermediateField.inclusion h :=
-  rfl
-
 omit [NeZero N] in
 @[simp]
 theorem coe_heckeBetaBar (x : laurentBaseChange L (modularFunctionFieldFull N)) :
@@ -153,11 +147,6 @@ section Transpose
 variable {N ℓ}
 variable (hα : HeckeAlphaBarIntegral L N ℓ) (hβ : HeckeBetaBarIntegral L N ℓ)
 variable [HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (N * ℓ)))]
-
-def heckeDivBarTranspose :
-    Divisor L (laurentBaseChange L (modularFunctionFieldFull N)) →+
-      Divisor L (laurentBaseChange L (modularFunctionFieldFull N)) :=
-  Divisor.correspondence (heckeAlphaBar L N ℓ) (heckeBetaBar L N ℓ) hα hβ
 
 def heckePic0BarTranspose
     (hFI : FundamentalIdentityAlong L (heckeAlphaBar L N ℓ) hα)

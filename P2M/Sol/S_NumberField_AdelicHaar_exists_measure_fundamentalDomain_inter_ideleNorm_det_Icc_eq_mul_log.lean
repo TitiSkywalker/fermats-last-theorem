@@ -41,9 +41,6 @@ theorem slabMeasure_apply (hφ : Measurable φ) (Ω : Set G) {B : Set ℝ} (hB :
     slabMeasure μ φ Ω B = μ (φ ⁻¹' B ∩ Ω) := by
   rw [slabMeasure, Measure.map_apply hφ hB, Measure.restrict_apply (hφ hB)]
 
-theorem slabMeasure_mono (Ω : Set G) {B B' : Set ℝ} (h : B ⊆ B') :
-    slabMeasure μ φ Ω B ≤ slabMeasure μ φ Ω B' := measure_mono h
-
 variable {Γ s}
 
 theorem preimage_smul_preimage_eq (hφmul : ∀ x y, φ (x * y) = φ x + φ y)
@@ -128,15 +125,6 @@ theorem exists_measure_preimage_Icc_inter_eq (hφ : Measurable φ)
   · rw [← hΩ₀.measure_set_eq hΩ (hφ measurableSet_Icc) (preimage_smul_preimage_eq hφmul hΓ _),
       ← slabMeasure_apply hφ Ω₀ measurableSet_Icc]
     exact hIcc a b
-
-theorem measure_preimage_inter_lt_top_of_subset_iUnion_smul [IsFiniteMeasureOnCompacts μ]
-    {Ω : Set G} (hΩ : IsFundamentalDomain Γ Ω μ) {A C : Set G} (hC : IsCompact C)
-    (hAC : A ⊆ ⋃ γ : Γ, γ • C) : μ (A ∩ Ω) < ⊤ := by
-  calc μ (A ∩ Ω) ≤ μ ((⋃ γ : Γ, γ • C) ∩ Ω) := measure_mono (inter_subset_inter_left _ hAC)
-    _ = μ (⋃ γ : Γ, γ • C ∩ Ω) := by rw [iUnion_inter]
-    _ ≤ ∑' γ : Γ, μ (γ • C ∩ Ω) := measure_iUnion_le _
-    _ = μ C := (hΩ.measure_eq_tsum C).symm
-    _ < ⊤ := hC.measure_lt_top
 
 theorem measure_preimage_Icc_inter_lt_top_of_one (hφ : Measurable φ)
     (hφmul : ∀ x y, φ (x * y) = φ x + φ y) (hΓ : ∀ γ ∈ Γ, φ γ = 0)
@@ -465,10 +453,6 @@ theorem norm_toCompletion (w : InfinitePlace F) (r : ℝ) : ‖toCompletion w r�
   rw [(isometry_toCompletion w).norm_map_of_map_zero (toCompletion_zero w), Real.norm_eq_abs]
 
 variable {F} in
-theorem continuous_toCompletion (w : InfinitePlace F) : Continuous (toCompletion w) :=
-  (isometry_toCompletion w).continuous
-
-variable {F} in
 theorem toCompletion_ne_zero (w : InfinitePlace F) {r : ℝ} (hr : r ≠ 0) : toCompletion w r ≠ 0 := by
   rw [← norm_ne_zero_iff, norm_toCompletion]
   exact abs_ne_zero.mpr hr
@@ -483,42 +467,8 @@ theorem norm_expUnit (w : InfinitePlace F) (t : ℝ) :
     ‖((expUnit w t : (w.Completion)ˣ) : w.Completion)‖ = Real.exp (t / w.mult) := by
   rw [expUnit, Units.val_mk0, norm_toCompletion, abs_of_pos (Real.exp_pos _)]
 
-variable {F} in
-theorem continuous_expUnit (w : InfinitePlace F) : Continuous (expUnit w) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact (continuous_toCompletion w).comp (Real.continuous_exp.comp (continuous_id.div_const _))
-  · have : (fun t => ((expUnit w t)⁻¹ : (w.Completion)ˣ) : ℝ → w.Completion) =
-        fun t => (toCompletion w (Real.exp (t / w.mult)))⁻¹ := by
-      funext t; rfl
-    rw [this]
-    exact ((continuous_toCompletion w).comp
-      (Real.continuous_exp.comp (continuous_id.div_const _))).inv₀
-      fun t => toCompletion_ne_zero w (Real.exp_pos _).ne'
-
 def archSection (t : ℝ) : (AdeleRing (𝓞 F) F)ˣ :=
   archUnitHom (basePlace F) (expUnit (basePlace F) t)
-
-theorem continuous_archSection : Continuous (archSection F) := by
-  classical
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · have h1 : Continuous fun t => ((expUnit (basePlace F) t : ((basePlace F).Completion)ˣ) :
-        (basePlace F).Completion) := Units.continuous_val.comp (continuous_expUnit _)
-    have : (Units.val ∘ archSection F) = fun t =>
-        ((Function.update (1 : InfiniteAdeleRing F) (basePlace F)
-          ((expUnit (basePlace F) t : ((basePlace F).Completion)ˣ) : (basePlace F).Completion), 1) :
-            InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F) := by
-      funext t; rfl
-    rw [this]
-    exact (continuous_const.update (basePlace F) h1).prodMk continuous_const
-  · have h1 : Continuous fun t => (((expUnit (basePlace F) t)⁻¹ : ((basePlace F).Completion)ˣ) :
-        (basePlace F).Completion) := Units.continuous_coe_inv.comp (continuous_expUnit _)
-    have : (fun t => ((archSection F t)⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : ℝ → AdeleRing (𝓞 F) F) = fun t =>
-        ((Function.update (1 : InfiniteAdeleRing F) (basePlace F)
-          (((expUnit (basePlace F) t)⁻¹ : ((basePlace F).Completion)ˣ) : (basePlace F).Completion), 1) :
-            InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F) := by
-      funext t; rfl
-    rw [this]
-    exact (continuous_const.update (basePlace F) h1).prodMk continuous_const
 
 theorem ideleNorm_archSection (t : ℝ) : ideleNorm F (archSection F t) = Real.exp t := by
   classical

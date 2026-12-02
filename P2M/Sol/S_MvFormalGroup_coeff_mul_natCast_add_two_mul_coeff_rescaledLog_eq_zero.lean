@@ -22,19 +22,6 @@ namespace Cong
 variable {n : ℕ} {f g h : MvPowerSeries σ S}
 
 theorem refl (f : MvPowerSeries σ S) : Cong n f f := fun _ _ => rfl
-theorem symm (hfg : Cong n f g) : Cong n g f := fun m hm => (hfg m hm).symm
-theorem trans (hfg : Cong n f g) (hgh : Cong n g h) : Cong n f h := fun m hm => (hfg m hm).trans (hgh m hm)
-theorem of_eq (e : f = g) : Cong n f g := fun _ _ => by rw [e]
-theorem mono {n' : ℕ} (h' : n' ≤ n) (hfg : Cong n f g) : Cong n' f g := fun m hm => hfg m (hm.trans h')
-
-theorem add {f' g' : MvPowerSeries σ S} (h₁ : Cong n f g) (h₂ : Cong n f' g') : Cong n (f + f') (g + g') :=
-  fun m hm => by rw [map_add, map_add, h₁ m hm, h₂ m hm]
-theorem neg (h₁ : Cong n f g) : Cong n (-f) (-g) := fun m hm => by rw [map_neg, map_neg, h₁ m hm]
-theorem sub {f' g' : MvPowerSeries σ S} (h₁ : Cong n f g) (h₂ : Cong n f' g') : Cong n (f - f') (g - g') :=
-  fun m hm => by rw [map_sub, map_sub, h₁ m hm, h₂ m hm]
-theorem smul (c : S) (h₁ : Cong n f g) : Cong n (c • f) (c • g) :=
-  fun m hm => by rw [map_smul, map_smul, h₁ m hm]
-
 theorem sum {ι : Type*} (s : Finset ι) {F G : ι → MvPowerSeries σ S} (h : ∀ i ∈ s, Cong n (F i) (G i)) :
     Cong n (∑ i ∈ s, F i) (∑ i ∈ s, G i) := fun m hm => by
   rw [map_sum, map_sum]
@@ -52,24 +39,6 @@ theorem mul {f' g' : MvPowerSeries σ S} (h₁ : Cong n f g) (h₂ : Cong n f' g
     have := congrArg Finsupp.degree hx'; rw [map_add] at this; omega
   rw [h₁ _ h1, h₂ _ h2]
 
-theorem prod {ι : Type*} (s : Finset ι) {F G : ι → MvPowerSeries σ S} (h : ∀ i ∈ s, Cong n (F i) (G i)) :
-    Cong n (∏ i ∈ s, F i) (∏ i ∈ s, G i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp only [Finset.prod_empty]; exact refl _
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.prod_insert ha]
-    exact mul (h a (Finset.mem_insert_self a s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
-
-theorem pow (h₁ : Cong n f g) (k : ℕ) : Cong n (f ^ k) (g ^ k) := by
-  induction k with
-  | zero => simp only [pow_zero]; exact refl _
-  | succ k ih => rw [pow_succ, pow_succ]; exact ih.mul h₁
-
-theorem finsuppProd {ι : Type*} (d : ι →₀ ℕ) {F G : ι → MvPowerSeries σ S} (h : ∀ i, Cong n (F i) (G i)) :
-    Cong n (d.prod fun i e => F i ^ e) (d.prod fun i e => G i ^ e) :=
-  prod _ fun i _ => (h i).pow _
-
 theorem iff_le_order : Cong n f g ↔ ((n + 1 : ℕ) : ℕ∞) ≤ (f - g).order := by
   constructor
   · intro h
@@ -77,9 +46,6 @@ theorem iff_le_order : Cong n f g ↔ ((n + 1 : ℕ) : ℕ∞) ≤ (f - g).order
   · intro h m hm
     have := coeff_of_lt_order (d := m) (lt_of_lt_of_le (by exact_mod_cast Nat.lt_succ_of_le hm) h)
     rwa [map_sub, sub_eq_zero] at this
-
-theorem zero_iff_le_order : Cong n f 0 ↔ ((n + 1 : ℕ) : ℕ∞) ≤ f.order := by
-  rw [iff_le_order, sub_zero]
 
 theorem substLeft {τ : Type*} {a : σ → MvPowerSeries τ S} (ha : HasSubst a) (ha0 : ∀ i, constantCoeff (a i) = 0)
     (hfg : Cong n f g) : Cong n (subst a f) (subst a g) := by
@@ -89,12 +55,6 @@ theorem substLeft {τ : Type*} {a : σ → MvPowerSeries τ S} (ha : HasSubst a)
   refine le_iInf fun i => nat_le_order fun d hd => ?_
   have : d = 0 := (Finsupp.degree_eq_zero_iff d).1 (by omega)
   rw [this, coeff_zero_eq_constantCoeff_apply, ha0]
-
-theorem substRight {τ : Type*} {a b : τ → MvPowerSeries σ S} (ha : HasSubst a) (hb : HasSubst b)
-    (hab : ∀ i, Cong n (a i) (b i)) (F : MvPowerSeries τ S) : Cong n (subst a F) (subst b F) := by
-  intro m hm
-  rw [coeff_subst ha, coeff_subst hb]
-  exact finsum_congr fun d => by rw [(finsuppProd d hab) m hm]
 
 end Cong
 
@@ -216,24 +176,6 @@ theorem isHomogeneous_homogPart (N : ℕ) (g : MvPowerSeries σ S) : (homogPart 
   refine MvPolynomial.IsHomogeneous.sum _ _ _ fun m hm => ?_
   exact MvPolynomial.isHomogeneous_monomial _ (Finset.mem_filter.1 hm).2
 
-theorem Cong.homogPart {N : ℕ} {g : MvPowerSeries σ S} (hg : Cong N g 0) :
-    Cong (N + 1) g (homogPart (N + 1) g : MvPolynomial σ S) := by
-  intro m hm
-  rw [MvPolynomial.coeff_coe, coeff_homogPart]
-  split_ifs with h
-  · rfl
-  · rw [hg m (by omega), map_zero]
-
-omit [Fintype σ] in
-
-theorem eq_of_cong_of_isHomogeneous {N : ℕ} {P Q : MvPolynomial σ S} (hP : P.IsHomogeneous N) (hQ : Q.IsHomogeneous N)
-    (h : Cong N (P : MvPowerSeries σ S) Q) : P = Q := by
-  ext m
-  by_cases hm : m.degree ≤ N
-  · have := h m hm
-    rwa [MvPolynomial.coeff_coe, MvPolynomial.coeff_coe] at this
-  · rw [hP.coeff_eq_zero (by omega), hQ.coeff_eq_zero (by omega)]
-
 end Fin
 
 theorem exists_eq_single_of_degree_eq_one {m : σ →₀ ℕ} (hm : m.degree = 1) : ∃ u, m = Finsupp.single u 1 := by
@@ -267,25 +209,6 @@ theorem Cong.one_iff {f g : MvPowerSeries σ S} :
       rw [this, coeff_zero_eq_constantCoeff_apply, coeff_zero_eq_constantCoeff_apply, h0]
     · obtain ⟨u, rfl⟩ := exists_eq_single_of_degree_eq_one (m := m) (by omega)
       exact h1 u
-
-theorem coeff_mapDomain_subst_X_comp {τ : Type*} {e : σ → τ} (he : Function.Injective e) (g : MvPowerSeries σ S)
-    (d : σ →₀ ℕ) : coeff (d.mapDomain e) (subst (fun s => (X (e s) : MvPowerSeries τ S)) g) = coeff d g := by
-  classical
-  have ha : HasSubst (fun s => (X (e s) : MvPowerSeries τ S)) := by
-    refine ⟨fun s => by rw [constantCoeff_X]; exact IsNilpotent.zero, fun d' => ?_⟩
-    apply Set.Subsingleton.finite
-    intro s₁ h₁ s₂ h₂
-    simp only [Set.mem_setOf_eq, coeff_X] at h₁ h₂
-    split_ifs at h₁ h₂ with e₁ e₂
-    · rw [e₁] at e₂; exact he (Finsupp.single_left_injective one_ne_zero e₂)
-    all_goals simp_all
-  have hmono : ∀ d' : σ →₀ ℕ, (d'.prod fun s k => (X (e s) : MvPowerSeries τ S) ^ k) = monomial (d'.mapDomain e) 1 := by
-    intro d'
-    rw [MvPowerSeries.monomial_one_eq, Finsupp.prod_mapDomain_index_inj he]
-  rw [coeff_subst ha, finsum_eq_single _ d]
-  · rw [hmono, coeff_monomial, if_pos rfl, smul_eq_mul, mul_one]
-  · intro d' hd'
-    rw [hmono, coeff_monomial, if_neg (fun h => hd' (Finsupp.mapDomain_injective he h).symm), smul_zero]
 
 end Pieces
 

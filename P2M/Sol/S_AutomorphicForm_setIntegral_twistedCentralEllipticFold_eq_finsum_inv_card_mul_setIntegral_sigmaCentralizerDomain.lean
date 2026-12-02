@@ -102,10 +102,6 @@ theorem gammaHom_mem_stabU (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) (w : Lˣ)
   rw [gammaHom_apply, σG_sc, ← map_inv, mul_assoc (sc w⁻¹), mul_sc, ← mul_assoc, ← map_mul,
     mul_comm w⁻¹]
 
-theorem range_gammaHom_le_stabU (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) :
-    (gammaHom σ).range ≤ stabU σ δ₀ := by
-  rintro _ ⟨w, rfl⟩; exact gammaHom_mem_stabU σ δ₀ w
-
 theorem mk_sc_mul_eq_mk_sc_mul_iff (σ : L ≃ₐ[F] L) (δ₀ : GL (Fin 2) L) (u u' : Lˣ) :
     SigmaConjClasses.mk σ (sc u * δ₀) = SigmaConjClasses.mk σ (sc u' * δ₀) ↔ u⁻¹ * u' ∈ stabU σ δ₀ := by
   rw [SigmaConjClasses.mk_eq_mk_iff_exists_eq_inv_mul_mul_map, mem_stabU_iff]
@@ -284,14 +280,6 @@ theorem sc_mul_mem_I {σ : L ≃ₐ[F] L} (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈
     group
   refine ⟨_, scalar_mul_mem_cells (normUnit (F := F) u) hγ, ?_⟩
   exact normClassMap_mk_eq_of_isNormRep hgen (isNormRep_sc_mul hgen hrep u)
-
-theorem mem_I_of_mk_eq {σ : L ≃ₐ[F] L} (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    {δ δ' : GL (Fin 2) L} (hmk : SigmaConjClasses.mk σ δ' = SigmaConjClasses.mk σ δ)
-    (hδ : ∃ γ : GL (Fin 2) F, (γ ∈ AutomorphicForm.ellipticCell F ∨ γ ∈ AutomorphicForm.centralCell F) ∧
-      normClassMap hgen (SigmaConjClasses.mk σ δ) = ConjClasses.mk γ) :
-    ∃ γ : GL (Fin 2) F, (γ ∈ AutomorphicForm.ellipticCell F ∨ γ ∈ AutomorphicForm.centralCell F) ∧
-      normClassMap hgen (SigmaConjClasses.mk σ δ') = ConjClasses.mk γ := by
-  rwa [hmk]
 
 end NormScalar
 

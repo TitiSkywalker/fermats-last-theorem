@@ -50,15 +50,6 @@ theorem Bdd.sub {e₁ e₂ : ℝ} {f₁ f₂ : AdelicGL2 (𝓞 K) K → ℂ} (h�
   rw [h]
   exact h₁.add (h₂.smul _)
 
-theorem Bdd.of_le₃ {e₁ e₂ : ℝ} {f f₁ f₂ f₃ : AdelicGL2 (𝓞 K) K → ℂ} (h₁ : Bdd e₁ e₂ f₁) (h₂ : Bdd e₁ e₂ f₂)
-    (h₃ : Bdd e₁ e₂ f₃) (a : ℝ) (ha : 0 ≤ a)
-    (hle : ∀ g, ‖f g‖ ≤ ‖f₁ g‖ + ‖f₂ g‖ + a * ‖f₃ g‖) : Bdd e₁ e₂ f := by
-  obtain ⟨C₁, hC₁, h₁⟩ := h₁
-  obtain ⟨C₂, hC₂, h₂⟩ := h₂
-  obtain ⟨C₃, hC₃, h₃⟩ := h₃
-  refine ⟨C₁ + C₂ + a * C₃, by positivity, fun g hg => (hle g).trans ?_⟩
-  exact add_le_add (add_le_add (h₁ g hg) (h₂ g hg)) (mul_le_mul_of_nonneg_left (h₃ g hg) ha)
-
 theorem Bdd.of_rpow {e₁ e₂ : ℝ} (he₁ : 0 < e₁) {z : AdelicGL2 (𝓞 K) K → ℂ} {a : ℝ}
     (h : ∃ M : ℝ, ∀ g : AdelicGL2 (𝓞 K) K,
       ‖z g‖ ≤ M * NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ^ a) :

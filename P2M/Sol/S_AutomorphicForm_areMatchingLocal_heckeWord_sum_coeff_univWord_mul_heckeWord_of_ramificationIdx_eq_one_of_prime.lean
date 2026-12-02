@@ -33,8 +33,6 @@ theorem finite_image_mk_of_isHeckeCosetSystem {g : G} {n : ℕ} {reps : Fin n �
   obtain ⟨i, hi⟩ := h.covers x hx
   exact ⟨i, hi.symm⟩
 
-theorem coe_apply_zero (x : G) : ((0 : HeckeAlgebra U R₀) : G → R₀) x = 0 := rfl
-
 theorem coe_apply_sum {ι : Type*} (s : Finset ι) (f : ι → HeckeAlgebra U R₀) (x : G) :
     ((∑ i ∈ s, f i : HeckeAlgebra U R₀) : G → R₀) x = ∑ i ∈ s, (f i : G → R₀) x := by
   classical
@@ -732,10 +730,6 @@ noncomputable def iotaInt (w : v.Extension (𝓞 L))
   map_mul' a b := Subtype.ext (map_mul _ _ _)
   map_add' a b := Subtype.ext (map_add _ _ _)
 
-theorem coe_iotaInt_symm (w : v.Extension (𝓞 L))
-    (h1 : Module.finrank (v.adicCompletion K) (w.1.adicCompletion L) = 1) (hw) (y : w.1.adicCompletionIntegers L) :
-    ((iotaInt K L v w h1 hw).symm y : v.adicCompletion K) = (iota K L v w h1).symm y := rfl
-
 end SemiLocal
 
 end P2mHeckeWordFL
@@ -934,12 +928,6 @@ noncomputable def splitEquiv
   (e₁ K L v).trans
     ((AlgEquiv.piCongrRight fun w => (iota K L v w (h1 w)).symm).trans
       (AlgEquiv.piCongrLeft' (v.adicCompletion K) (fun _ => v.adicCompletion K) ε))
-
-open scoped TensorProduct.RightActions in
-theorem splitEquiv_apply (h1) (ε : v.Extension (𝓞 L) ≃ Fin (Module.finrank K L))
-    (x : L ⊗[K] v.adicCompletion K) (i : Fin (Module.finrank K L)) :
-    splitEquiv K L v h1 ε x i = (iota K L v (ε.symm i) (h1 (ε.symm i))).symm (e₁ K L v x (ε.symm i)) :=
-  rfl
 
 open scoped TensorProduct.RightActions in
 

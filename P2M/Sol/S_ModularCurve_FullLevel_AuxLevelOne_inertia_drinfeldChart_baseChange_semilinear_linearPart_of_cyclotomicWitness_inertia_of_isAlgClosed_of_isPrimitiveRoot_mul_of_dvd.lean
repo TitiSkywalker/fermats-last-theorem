@@ -42,12 +42,6 @@ theorem injective_of_iso {X Y : CommRingCat} (e : X ≅ Y) : Function.Injective 
     have := congrArg (fun φ : X ⟶ X => φ.hom b) e.hom_inv_id; simpa using this
   rw [← ha, ← hb, h]
 
-theorem iso_inv_hom {X Y : CommRingCat} (e : X ≅ Y) (a : X) : e.inv.hom (e.hom.hom a) = a := by
-  have := congrArg (fun φ : X ⟶ X => φ.hom a) e.hom_inv_id; simpa using this
-
-theorem iso_hom_inv {X Y : CommRingCat} (e : X ≅ Y) (b : Y) : e.hom.hom (e.inv.hom b) = b := by
-  have := congrArg (fun φ : Y ⟶ Y => φ.hom b) e.inv_hom_id; simpa using this
-
 theorem isNoetherianRing_of_baseChange (A₀ A C₀ C : Type*) [CommRing A₀] [CommRing A] [Algebra A₀ A]
     [IsNoetherianRing A] [CommRing C₀] [Algebra A₀ C₀] [Algebra.FiniteType A₀ C₀] [CommRing C] [Algebra A C]
     (c : C₀ →+* C) (β : A ⊗[A₀] C₀ ≃+* C) (hβ : ∀ (a : A) (b : C₀), β (a ⊗ₜ[A₀] b) = algebraMap A C a * c b) :
@@ -111,25 +105,6 @@ theorem core_fix {A C C₀ : Type} [CommRing A] [CommRing C] [Algebra A C] [Comm
   | mul x y _ _ hx hy =>
     have : τ' (x * y) - x * y = (τ' x - x) * τ' y + x * (τ' y - y) := by rw [map_mul]; ring
     rw [this]; exact I.add_mem (I.mul_mem_right _ hx) (I.mul_mem_left _ hy)
-
-theorem core_lin {A C C₀ S : Type} [CommRing A] [CommRing C] [Algebra A C] [CommRing C₀] [CommRing S]
-    (f g : C →+* S) (cc : C₀ →+* C)
-    (halg : ∀ a : A, f (algebraMap A C a) = g (algebraMap A C a))
-    (hc : ∀ b : C₀, f (cc b) = g (cc b))
-    (hgen : ∀ x : C, x ∈ Subring.closure (Set.range (algebraMap A C) ∪ Set.range cc)) :
-    ∀ x : C, f x = g x := by
-  intro x
-  have hx := hgen x
-  induction hx using Subring.closure_induction with
-  | mem x hx =>
-    rcases hx with ⟨a, rfl⟩ | ⟨b, rfl⟩
-    · exact halg a
-    · exact hc b
-  | zero => rw [map_zero, map_zero]
-  | one => rw [map_one, map_one]
-  | add x y _ _ hx hy => rw [map_add, map_add, hx, hy]
-  | neg x _ hx => rw [map_neg, map_neg, hx]
-  | mul x y _ _ hx hy => rw [map_mul, map_mul, hx, hy]
 
 theorem symm_apply_eq_pow_of_apply_eq_pow {R : Type*} [CommRing R] {q : ℕ} [Fact q.Prime]
     {ζ : R} (hζ : IsPrimitiveRoot ζ q) (σ : R ≃+* R) (d : (ZMod q)ˣ)

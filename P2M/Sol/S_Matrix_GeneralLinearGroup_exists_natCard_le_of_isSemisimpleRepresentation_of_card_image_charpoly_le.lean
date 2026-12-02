@@ -24,8 +24,6 @@ def Omega (G : Type*) [Group G] (X : Type*) [MulAction G X] : SubMulAction G X w
       simpa [mul_assoc] using h'
     · rw [mul_smul, mul_smul, inv_smul_smul, hgx]
 
-lemma mem_Omega {x : X} : x ∈ Omega G X ↔ ∃ g : G, g ≠ 1 ∧ g • x = x := Iff.rfl
-
 lemma core2 (n a b c eb ec : ℕ) (ha : a * 2 = n) (hb : b * eb = n) (hc : c * ec = n)
     (heb : eb = 2 ∨ eb = 3) (hec : 2 ≤ ec) (hs : a + b + c = n + 2) :
     b = 2 ∨ c = 2 ∨ n = 12 ∨ n = 24 ∨ n = 60 := by
@@ -344,14 +342,6 @@ lemma exists_eigenvector_of_isRoot (M : Matrix (Fin 2) (Fin 2) F) (a : F)
   refine ⟨v, hv, ?_⟩
   rw [Matrix.sub_mulVec, sub_eq_zero] at hMv
   rw [← hMv, Matrix.scalar_apply]
-  ext i
-  simp [Matrix.mulVec_diagonal]
-
-lemma isRoot_of_eigenvector (M : Matrix (Fin 2) (Fin 2) F) (a : F) (v : Fin 2 → F) (hv : v ≠ 0)
-    (h : M *ᵥ v = a • v) : M.charpoly.IsRoot a := by
-  rw [Polynomial.IsRoot, Matrix.eval_charpoly]
-  refine Matrix.exists_mulVec_eq_zero_iff.mp ⟨v, hv, ?_⟩
-  rw [Matrix.sub_mulVec, h, Matrix.scalar_apply, sub_eq_zero]
   ext i
   simp [Matrix.mulVec_diagonal]
 

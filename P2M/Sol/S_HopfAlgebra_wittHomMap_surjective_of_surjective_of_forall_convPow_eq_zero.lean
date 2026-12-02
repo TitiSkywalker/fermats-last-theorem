@@ -257,11 +257,6 @@ private def _root_.HopfAlgebra.WittLevelInduction.Quot.antipode : H ⧸ I →ₐ
     exact hI.antipode_mem x hx)
 
 p2m_export "HopfAlgebra.WittLevelInduction.Quot" "antipode"
-theorem antipode_comp_mkₐ :
-    (antipode R I).comp (Ideal.Quotient.mkₐ R I) =
-      (Ideal.Quotient.mkₐ R I).comp (antipodeAlgHom' R) :=
-  Ideal.Quotient.liftₐ_comp _ _ _
-
 private theorem lift_antipode_id_comp_map :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
         (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)) =
@@ -546,10 +541,6 @@ theorem pow_apply_one (φ : CartierDual k X) (m : ℕ) : (φ ^ m) 1 = (φ 1) ^ m
   induction m with
   | zero => rw [pow_zero, pow_zero, CartierDual.one_apply, Bialgebra.counit_one]
   | succ m ih => rw [pow_succ, mul_apply_one, ih, pow_succ]
-
-theorem smul_apply' (c : k) (φ : CartierDual k X) (x : X) : (c • φ) x = c * φ x := rfl
-
-theorem add_apply' (φ ψ : CartierDual k X) (x : X) : (φ + ψ) x = φ x + ψ x := rfl
 
 theorem sub_apply' (φ ψ : CartierDual k X) (x : X) : (φ - ψ) x = φ x - ψ x := rfl
 

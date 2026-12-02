@@ -250,11 +250,6 @@ theorem rd_le (i : ℕ) : rd p i ≤ p - 1 := by
   unfold rd
   omega
 
-theorem rd_le_self {i : ℕ} (hi : 1 ≤ i) : rd p i ≤ i := by
-  have := Nat.mod_le (i - 1) (p - 1)
-  unfold rd
-  omega
-
 theorem rd_spec {i : ℕ} (hi : 1 ≤ i) : i = rd p i + (i - 1) / (p - 1) * (p - 1) := by
   have := Nat.div_add_mod' (i - 1) (p - 1)
   unfold rd
@@ -361,23 +356,11 @@ variable (p : ℕ) [hp : Fact p.Prime] (K : Type*) [Field K] [CharP K p]
 noncomputable def dmap (a : ℕ) : MvPolynomial (Fin 2) K →ₗ[K] MvPolynomial (Fin 2) K :=
   remap K (Ico a p) (a + (p - 1)) (fun i => (i.descFactorial a : K)) (fun i => i - a) (fun i => p - 1 - i)
 
-theorem dmap_mem (a : ℕ) (F : MvPolynomial (Fin 2) K) : dmap p K a F ∈ BinaryForm K (p - 1 - a) :=
-  remap_mem K (fun i hi => by simp only [mem_Ico] at hi; omega) F
-
 theorem dmap_monomial (a i : ℕ) :
     dmap p K a (monomial (e i (a + (p - 1) - i)) 1)
       = if a ≤ i ∧ i < p then monomial (e (i - a) (p - 1 - i)) (i.descFactorial a : K) else 0 := by
   rw [dmap, remap_monomial]
   simp only [mem_Ico]
-
-theorem cast_descFactorial_eq_zero {a i : ℕ} (hpi : p ≤ i) (hi : i < p + a) :
-    ((i.descFactorial a : ℕ) : K) = 0 := by
-  apply (CharP.cast_eq_zero_iff K p _).mpr
-  rw [Nat.descFactorial_eq_prod_range]
-  have hmem : i - p ∈ range a := by simp; omega
-  have h := Finset.dvd_prod_of_mem (fun t => i - t) hmem
-  beta_reduce at h
-  rwa [show i - (i - p) = p by omega] at h
 
 theorem cast_descFactorial_ne_zero {a i : ℕ} (hai : a ≤ i) (hip : i < p) :
     ((i.descFactorial a : ℕ) : K) ≠ 0 := by

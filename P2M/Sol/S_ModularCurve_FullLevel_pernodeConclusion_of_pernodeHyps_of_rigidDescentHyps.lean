@@ -56,18 +56,6 @@ theorem isUnit_subring_mk_iff {L : Type*} [Field L] (S : Subring L) (x : L) (hx 
   · rintro ⟨hx0, hinv⟩
     exact isUnit_iff_exists_inv.mpr ⟨⟨x⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
 
-theorem isUnit_mk_iff_isUnit_mk {F K : Type*} [Field F] [Field K] (ι : F →+* K)
-    (V : Subring F) (W : Subring K) (hVW : ∀ f : F, f ∈ V ↔ ι f ∈ W) (f : F) (hf : f ∈ V) :
-    IsUnit (⟨f, hf⟩ : ↥V) ↔ IsUnit (⟨ι f, (hVW f).mp hf⟩ : ↥W) := by
-  rw [isUnit_subring_mk_iff V f hf, isUnit_subring_mk_iff W (ι f) ((hVW f).mp hf), map_ne_zero_iff ι ι.injective,
-    ← map_inv₀, ← hVW]
-
-theorem mem_maximalIdeal_iff_of_mem_iff {F K : Type*} [Field F] [Field K] (ι : F →+* K)
-    (V : Subring F) (W : Subring K) [IsLocalRing ↥V] [IsLocalRing ↥W] (hVW : ∀ f : F, f ∈ V ↔ ι f ∈ W) (f : F) (hf : f ∈ V) :
-    (⟨f, hf⟩ : ↥V) ∈ maximalIdeal ↥V ↔ (⟨ι f, (hVW f).mp hf⟩ : ↥W) ∈ maximalIdeal ↥W := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-    isUnit_mk_iff_isUnit_mk ι V W hVW f hf]
-
 noncomputable def subringEquivOfMemIff {F K : Type*} [Field F] [Field K] (ι : F →+* K)
     (V : Subring F) (W : Subring K) (hVW : ∀ f : F, f ∈ V ↔ ι f ∈ W) (hsurj : ∀ g : K, g ∈ W → ∃ f : F, ι f = g) :
     ↥V ≃+* ↥W :=

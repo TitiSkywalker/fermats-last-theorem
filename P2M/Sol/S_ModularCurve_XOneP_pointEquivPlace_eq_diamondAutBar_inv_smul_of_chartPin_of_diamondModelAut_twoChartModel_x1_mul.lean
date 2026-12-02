@@ -121,19 +121,6 @@ end FFMap
 
 section Misc
 
-theorem spec_map_comp_eq_id {A B : Type u} [CommRing A] [CommRing B] (a : A →+* B) (b : B →+* A)
-    (hab : ∀ x, a (b x) = x) :
-    Spec.map (CommRingCat.ofHom a) ≫ Spec.map (CommRingCat.ofHom b) = 𝟙 _ := by
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp,
-    show a.comp b = RingHom.id B from RingHom.ext hab, CommRingCat.ofHom_id]
-  exact Spec.map_id _
-
-theorem isIso_spec_map_equiv {A B : Type u} [CommRing A] [CommRing B] (e : A ≃+* B) :
-    IsIso (Spec.map (CommRingCat.ofHom e.toRingHom)) :=
-  ⟨⟨Spec.map (CommRingCat.ofHom e.symm.toRingHom),
-    spec_map_comp_eq_id _ _ (fun x => e.apply_symm_apply x),
-    spec_map_comp_eq_id _ _ (fun x => e.symm_apply_apply x)⟩⟩
-
 theorem coeffMap_mem_laurentBaseChange (L : Type) [Field L] [CharZero L] [Algebra L (AlgebraicClosure ℚ)]
     (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
     (K : IntermediateField L (LaurentSeries L)) (hK : K = ModularCurve.laurentBaseChange L F₀) (b : ↥K) :

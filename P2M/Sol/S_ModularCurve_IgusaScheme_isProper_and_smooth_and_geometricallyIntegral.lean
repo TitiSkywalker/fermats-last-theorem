@@ -175,18 +175,6 @@ theorem smooth_pullback_snd_comp {X S T T' : Scheme.{0}} (f : X ⟶ S) (g : T �
 
 omit [NeZero N] [Fact ℓ.Prime] in
 
-theorem smoothOfRelativeDimension_pullback_snd_comp (n : ℕ) {X S T T' : Scheme.{0}}
-    (f : X ⟶ S) (g : T ⟶ S) (h : T' ⟶ T)
-    [SmoothOfRelativeDimension n (pullback.snd f g)] :
-    SmoothOfRelativeDimension n (pullback.snd f (h ≫ g)) := by
-  rw [← pullbackLeftPullbackSndIso_inv_snd_snd f g h]
-  haveI := smoothOfRelativeDimension_isStableUnderBaseChange (n := n)
-  have : SmoothOfRelativeDimension n (pullback.snd (pullback.snd f g) h) :=
-    MorphismProperty.pullback_snd (P := @SmoothOfRelativeDimension n) _ _ inferInstance
-  exact (MorphismProperty.cancel_left_of_respectsIso (@SmoothOfRelativeDimension n) _ _).mpr this
-
-omit [NeZero N] [Fact ℓ.Prime] in
-
 theorem of_pullback_snd_comp_of_descendsAlong {P Q : MorphismProperty Scheme.{0}}
     [P.RespectsIso] (hPQ : P.DescendsAlong Q)
     {X S T T' : Scheme.{0}} (f : X ⟶ S) (g : T ⟶ S) (h : T' ⟶ T) (hQ : Q h)

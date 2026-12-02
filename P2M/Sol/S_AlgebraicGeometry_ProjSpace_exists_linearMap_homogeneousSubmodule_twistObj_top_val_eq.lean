@@ -149,9 +149,6 @@ theorem pullAway_mul (i : Fin (n + 1)) (a b : Away 𝒜 (X i)) :
     pullAway φ i (a * b) = pullAway φ i a * pullAway φ i b :=
   map_mul ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom) a b
 
-theorem pullAway_zero (i : Fin (n + 1)) : pullAway φ i 0 = 0 :=
-  map_zero ((φ.app (Proj.basicOpen 𝒜 (X i))).hom.comp (Proj.awayToSection 𝒜 (X i)).hom)
-
 theorem restrictFun_pullAway_left (i j : Fin (n + 1)) (a : Away 𝒜 (X i)) :
     ProjSpace.restrictFun (ProjSpace.pullbackOverlap_le_left φ i j) (pullAway φ i a)
       = (φ.app (Proj.basicOpen 𝒜 (X i * X j))).hom

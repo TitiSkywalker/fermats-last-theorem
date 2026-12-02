@@ -209,26 +209,6 @@ theorem tendsto_avgSum {κ : Kc K → ℝ} (hκc : Continuous κ) {f : AdelicGL2
       (nhds (∫ k, (κ k : ℂ) * f (x * (k : AdelicGL2 (𝓞 K) K)) ∂(μK K))) :=
   tendsto_riemannSum _ ((Complex.continuous_ofReal.comp hκc).mul (hf.comp (continuous_const_mul x |>.comp continuous_subtype_val)))
 
-theorem tendsto_sum_weights {κ : Kc K → ℝ} (hκc : Continuous κ) (hκ1 : ∫ k, κ k ∂(μK K) = 1) :
-    Filter.Tendsto (fun m => ∑ i, (μK K (partE (K := K) m i)).toReal * κ (partC (K := K) m i)) Filter.atTop (nhds 1) := by
-  have h : Filter.Tendsto (fun m => riemannSum m fun k => (κ k : ℂ)) Filter.atTop (nhds (∫ k, (κ k : ℂ) ∂(μK K))) :=
-    tendsto_riemannSum (K := K) (fun k => (κ k : ℂ)) (Complex.continuous_ofReal.comp hκc)
-  have hint : Integrable (fun k => (κ k : ℂ)) (μK K) :=
-    (Complex.continuous_ofReal.comp hκc).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-  have hre : (∫ k, (κ k : ℂ) ∂(μK K)).re = 1 := by
-    rw [← hκ1]
-    have := Complex.reCLM.integral_comp_comm hint
-    simp only [Complex.reCLM_apply, Complex.ofReal_re] at this
-    exact this.symm
-  have h' := (Complex.continuous_re.tendsto _).comp h
-  rw [hre] at h'
-  refine h'.congr fun m => ?_
-  simp only [Function.comp_apply, riemannSum, Complex.re_sum, ← Complex.ofReal_mul, Complex.ofReal_re]
-
-theorem weights_nonneg {κ : Kc K → ℝ} (hκ0 : ∀ k, 0 ≤ κ k) (m : ℕ) (i : Fin (partN (K := K) m)) :
-    0 ≤ (μK K (partE (K := K) m i)).toReal * κ (partC (K := K) m i) :=
-  mul_nonneg ENNReal.toReal_nonneg (hκ0 _)
-
 end Sums
 
 section Cusp

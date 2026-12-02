@@ -340,14 +340,6 @@ variable {ι : Type*} [Fintype ι] {H : ι → Type*} [∀ i, Group (H i)] [∀ 
   [∀ i, IsTopologicalGroup (H i)] [∀ i, MeasurableSpace (H i)] [∀ i, BorelSpace (H i)]
   [∀ i, LocallyCompactSpace (H i)] [∀ i, SecondCountableTopology (H i)]
 
-theorem exists_map_eq_smul_pi (μ : Measure G) [μ.IsHaarMeasure] (ν : ∀ i, Measure (H i))
-    [∀ i, (ν i).IsHaarMeasure] (Θ : G ≃* (∀ i, H i)) (hΘ : Continuous Θ) (hΘs : Continuous Θ.symm) :
-    ∃ c : NNReal, c ≠ 0 ∧ Measure.map Θ μ = c • Measure.pi ν := by
-  haveI : (Measure.map Θ μ).IsHaarMeasure := Θ.isHaarMeasure_map μ hΘ hΘs
-  exact ⟨Measure.haarScalarFactor (Measure.map Θ μ) (Measure.pi ν),
-    (Measure.haarScalarFactor_pos_of_isHaarMeasure _ _).ne',
-    Measure.isMulLeftInvariant_eq_smul _ _⟩
-
 end Generic
 
 end HaarScalar
@@ -399,32 +391,11 @@ theorem measurable_toTensorGL :
   haveI := borelSpace_glBorelOf (L ⊗[K] A)
   exact (continuous_toTensorGL K L A).measurable
 
-theorem measurableEmbedding_conj (y : GL (Fin 2) (L ⊗[K] A)) :
-    @MeasurableEmbedding _ _ (glBorelOf (L ⊗[K] A)) (glBorelOf (L ⊗[K] A))
-      (fun t : GL (Fin 2) (L ⊗[K] A) => y⁻¹ * t * y) := by
-  letI := glBorelOf (L ⊗[K] A)
-  haveI := borelSpace_glBorelOf (L ⊗[K] A)
-  haveI := isTopologicalGroup_tensorGL K L A
-  exact ((Homeomorph.mulLeft y⁻¹).trans (Homeomorph.mulRight y)).measurableEmbedding
-
 end Embed
 
 section Tori
 
 variable (A : Type) [CommRing A] [TopologicalSpace A]
-
-theorem measurableEmbedding_centralizer_val (γ : GL (Fin 2) A)
-    (hc : IsClosed ((Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) : Subgroup (GL (Fin 2) A)) :
-      Set (GL (Fin 2) A))) :
-    @MeasurableEmbedding _ _ (centralizerBorel A γ) (glBorelOf A)
-      ((↑) : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) → GL (Fin 2) A) := by
-  letI := glBorelOf A
-  letI := centralizerBorel A γ
-  haveI := borelSpace_glBorelOf A
-  haveI : BorelSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) := ⟨rfl⟩
-  have he : IsClosedEmbedding ((↑) : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A)) → GL (Fin 2) A) :=
-    hc.isClosedEmbedding_subtypeVal
-  exact he.measurableEmbedding
 
 end Tori
 
@@ -432,19 +403,6 @@ section TwistedTori
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] (σ : L ≃ₐ[K] L)
-
-theorem measurableEmbedding_twistedCentralizer_val (δ : GL (Fin 2) (L ⊗[K] A))
-    (hc : IsClosed ((twistedCentralizer K L A σ δ : Subgroup (GL (Fin 2) (L ⊗[K] A))) :
-      Set (GL (Fin 2) (L ⊗[K] A)))) :
-    @MeasurableEmbedding _ _ (twistedCentralizerBorel K L A σ δ) (glBorelOf (L ⊗[K] A))
-      ((↑) : twistedCentralizer K L A σ δ → GL (Fin 2) (L ⊗[K] A)) := by
-  letI := glBorelOf (L ⊗[K] A)
-  letI := twistedCentralizerBorel K L A σ δ
-  haveI := borelSpace_glBorelOf (L ⊗[K] A)
-  haveI : BorelSpace (twistedCentralizer K L A σ δ) := ⟨rfl⟩
-  have he : IsClosedEmbedding ((↑) : twistedCentralizer K L A σ δ → GL (Fin 2) (L ⊗[K] A)) :=
-    hc.isClosedEmbedding_subtypeVal
-  exact he.measurableEmbedding
 
 end TwistedTori
 
@@ -601,13 +559,6 @@ omit [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A] in
 theorem secondCountable_gl : SecondCountableTopology (GL (Fin 2) A) :=
   OrbitalCarriers.secondCountableTopology_gl A
 
-theorem sigmaCompact_gl : SigmaCompactSpace (GL (Fin 2) A) :=
-  OrbitalCarriers.sigmaCompactSpace_gl A
-
-omit [SecondCountableTopology A] in
-theorem locallyCompact_gl : LocallyCompactSpace (GL (Fin 2) A) :=
-  OrbitalCarriers.locallyCompactSpace_gl A
-
 omit [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A] in
 theorem borelSpace_pi (m : ℕ) :
     @BorelSpace (Fin m → GL (Fin 2) A) _ (@MeasurableSpace.pi _ _ fun _ => glBorelOf A) :=
@@ -696,23 +647,6 @@ theorem twisted_torus_facts (δ : GL (Fin 2) (L ⊗[K] A))
   exact ⟨OrbitalCarriers.sfinite_of_isHaarMeasure_of_isClosed _ hT τ' hτ',
     OrbitalCarriers.isInvInvariant_of_isHaarMeasure_of_isClosed _ hT hcomm τ' hτ'⟩
 
-theorem exists_scalar {n : ℕ} (Θ : GL (Fin 2) (L ⊗[K] A) ≃* (Fin (n + 1) → GL (Fin 2) A))
-    (hΘ : Continuous Θ) (hΘs : Continuous Θ.symm)
-    (μL : @Measure (GL (Fin 2) (L ⊗[K] A)) (glBorelOf (L ⊗[K] A)))
-    (hμL : @Measure.IsHaarMeasure (GL (Fin 2) (L ⊗[K] A)) _ _ (glBorelOf (L ⊗[K] A)) μL)
-    (μA : @Measure (GL (Fin 2) A) (glBorelOf A))
-    (hμA : @Measure.IsHaarMeasure (GL (Fin 2) A) _ _ (glBorelOf A) μA) :
-    ∃ c : NNReal, c ≠ 0 ∧
-      @Measure.map _ _ (glBorelOf (L ⊗[K] A)) (@MeasurableSpace.pi _ _ fun _ => glBorelOf A) Θ μL =
-        c • @Measure.pi (Fin (n + 1)) (fun _ => GL (Fin 2) A) _ (fun _ => glBorelOf A) (fun _ => μA) := by
-  exact @HaarScalar.exists_map_eq_smul_pi _ _ _ (isTopologicalGroup_tensorGL K L A)
-    (glBorelOf (L ⊗[K] A)) (borelSpace_glBorelOf (L ⊗[K] A))
-    (Fin (n + 1)) _ (fun _ => GL (Fin 2) A) _ _ _
-    (fun _ => glBorelOf A) (fun _ => borelSpace_glBorelOf A)
-    (fun _ => OrbitalCarriers.locallyCompactSpace_gl A)
-    (fun _ => OrbitalCarriers.secondCountableTopology_gl A)
-    μL hμL (fun _ => μA) (fun _ => hμA) Θ hΘ hΘs
-
 omit [T2Space A] [LocallyCompactSpace A] [SecondCountableTopology A] in
 
 theorem coupling {n : ℕ} (Θ : GL (Fin 2) (L ⊗[K] A) ≃* (Fin (n + 1) → GL (Fin 2) A))
@@ -736,21 +670,6 @@ theorem coupling {n : ℕ} (Θ : GL (Fin 2) (L ⊗[K] A) ≃* (Fin (n + 1) → G
     (fun s => congrFun (hΘ1 s) 0) (fun g => by simp)
     (twisted_carrier_facts K L A σ δ).2 (carrier_facts A γ).2
     (CentralizerEmbedding.measurable_toTensorGL K L A)
-
-omit [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A] [SecondCountableTopology A] in
-
-theorem phi_facts (φ : GL (Fin 2) (L ⊗[K] A) → ℂ) (hφc : Continuous φ) (hφcs : HasCompactSupport φ) :
-    @Measurable _ _ (glBorelOf (L ⊗[K] A)) _ φ ∧ (∃ C, ∀ x, ‖φ x‖ ≤ C) := by
-  refine ⟨?_, ?_⟩
-  · letI : MeasurableSpace (GL (Fin 2) (L ⊗[K] A)) := glBorelOf (L ⊗[K] A)
-    haveI := borelSpace_glBorelOf (L ⊗[K] A)
-    exact hφc.measurable
-  · obtain ⟨C, hC⟩ := hφcs.isCompact.exists_bound_of_continuousOn hφc.continuousOn
-    refine ⟨max C 0, fun x => ?_⟩
-    by_cases hx : x ∈ tsupport φ
-    · exact (hC x hx).trans (le_max_left _ _)
-    · rw [image_eq_zero_of_notMem_tsupport hx, norm_zero]
-      exact le_max_right _ _
 
 omit [IsTopologicalRing A] [T2Space A] [LocallyCompactSpace A] [SecondCountableTopology A] in
 
@@ -837,19 +756,9 @@ def toImage (Θ : Γ ≃* (Fin (n + 1) → G)) (Tw : Subgroup Γ) (t : Tw) : ima
 @[scoped simp] theorem coe_toImage (Θ : Γ ≃* (Fin (n + 1) → G)) (Tw : Subgroup Γ) (t : Tw) :
     ((toImage Θ Tw t : imageSubgroup Θ Tw) : Fin (n + 1) → G) = Θ (t : Γ) := rfl
 
-theorem toImage_mul (Θ : Γ ≃* (Fin (n + 1) → G)) (Tw : Subgroup Γ) (s t : Tw) :
-    toImage Θ Tw (s * t) = toImage Θ Tw s * toImage Θ Tw t :=
-  Subtype.ext (by simp [coe_toImage, map_mul])
-
 theorem toImage_inv (Θ : Γ ≃* (Fin (n + 1) → G)) (Tw : Subgroup Γ) (t : Tw) :
     toImage Θ Tw t⁻¹ = (toImage Θ Tw t)⁻¹ :=
   Subtype.ext (by simp [coe_toImage, map_inv])
-
-theorem toImage_surjective (Θ : Γ ≃* (Fin (n + 1) → G)) (Tw : Subgroup Γ) :
-    Function.Surjective (toImage Θ Tw) := by
-  rintro ⟨t, ht⟩
-  obtain ⟨s, hs, rfl⟩ := Subgroup.mem_map.1 ht
-  exact ⟨⟨s, hs⟩, rfl⟩
 
 variable [MeasurableSpace Γ] [MeasurableSpace G]
 
@@ -972,15 +881,6 @@ theorem mem_twistedCentralizer_iff_shift {n : ℕ} (Θ : GL (Fin 2) (L ⊗[K] A)
     (δ s : GL (Fin 2) (L ⊗[K] A)) :
     s ∈ twistedCentralizer K L A σ δ ↔ ∀ j, (Θ s j)⁻¹ * Θ δ j * Θ s (j + 1) = Θ δ j := by
   rw [twistedCentralizer, mem_sigmaCentralizer_iff_inv, ← Θ.injective.eq_iff, hΘσ, funext_iff]
-
-theorem eq_conj_prod_of_isNormConjugator {n : ℕ} (Θ : GL (Fin 2) (L ⊗[K] A) ≃* (Fin (n + 1) → GL (Fin 2) A))
-    (hΘ1 : ∀ g : GL (Fin 2) A, Θ (toTensorGL K L A g) = fun _ => g)
-    (hΘN : ∀ δ : GL (Fin 2) (L ⊗[K] A), Θ (normString K L A σ δ) 0 = (List.ofFn (Θ δ)).prod)
-    (γ : GL (Fin 2) A) (δ y : GL (Fin 2) (L ⊗[K] A)) (hy : IsNormConjugator K L A σ γ δ y) :
-    γ = (Θ y 0)⁻¹ * (List.ofFn (Θ δ)).prod * Θ y 0 := by
-  have h1 := congrArg (fun g => Θ g 0) (show toTensorGL K L A γ = y⁻¹ * normString K L A σ δ * y from hy)
-  simp only [hΘ1, map_mul, map_inv, Pi.mul_apply, Pi.inv_apply, hΘN] at h1
-  exact h1
 
 end ShiftFacts
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_pos_forall_isOrbitalIntegralOn_smul_splitFibreIntegral_of_isTwistedOrbitalIntegralOn_of_algHom_of_prime_of_forall_exists_isSectionFnOn_of_isMulRightInvariant.AutomorphicForm.SplitTransfer.Transport"

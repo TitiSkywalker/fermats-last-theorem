@@ -70,21 +70,6 @@ theorem eval_Ψ₃_variableChange (W : WeierstrassCurve T) (C : VariableChange T
     WeierstrassCurve.variableChange_b₆, WeierstrassCurve.variableChange_b₈]
   ring
 
-theorem isUnit_sub_of_isUnit_indepElt (W : WeierstrassCurve T) {ℓ : ℕ} (hℓ3 : 3 ≤ ℓ) {x₀ x : T}
-    (h : IsUnit (indepElt W ℓ x₀ x)) : IsUnit (x - x₀) := by
-  unfold indepElt at h
-  have h1 : 1 ∈ Finset.Icc 1 ((ℓ - 1) / 2) := Finset.mem_Icc.mpr ⟨le_rfl, by omega⟩
-  rw [← Finset.mul_prod_erase _ _ h1] at h
-  have h' := isUnit_of_mul_isUnit_left h
-  simpa [WeierstrassCurve.ΨSq_one, WeierstrassCurve.Φ_one] using h'
-
-theorem isUnit_y_of_deuring (W : WeierstrassCurve T) {x y : T} (h2 : W.a₂ = 0) (h4 : W.a₄ = 0)
-    (h6 : W.a₆ = 0) (heq : W.toAffine.Equation x y) (hx : IsUnit x) : IsUnit y := by
-  simp only [WeierstrassCurve.Affine.equation_iff, h2, h4, h6] at heq
-  have e : y * (y + W.a₁ * x + W.a₃) = x ^ 3 := by linear_combination heq
-  have hu : IsUnit (y * (y + W.a₁ * x + W.a₃)) := by rw [e]; exact hx.pow 3
-  exact isUnit_of_mul_isUnit_left hu
-
 theorem forced (W : WeierstrassCurve T) (D : LevelPData T) (C : VariableChange T)
     (hx : (D.variableChange C).xP = 0) (hy : (D.variableChange C).yP = 0) (h4 : (C • W).a₄ = 0) :
     C.r = D.xP ∧ C.t = D.yP ∧

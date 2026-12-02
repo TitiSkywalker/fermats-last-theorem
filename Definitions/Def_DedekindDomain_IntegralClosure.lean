@@ -214,19 +214,6 @@ lemma LinearEquivTensorProduct_symm_tmul (k : K) (b : B) :
 
 variable (M : Type*) [AddCommGroup M] [Module K M] [Module A M] [IsScalarTower A K M]
 
-noncomputable def linearEquivTensorProductModule : L ⊗[K] M ≃ₗ[A] B ⊗[A] M :=
-  let f₁ : L ⊗[K] M ≃ₗ[A] L ⊗[A] M := IsLocalization.moduleTensorEquiv (nonZeroDivisors A) K L M
-    |>.restrictScalars A
-  let f₂ : L ≃ₗ[A] B ⊗[A] K := LinearEquivTensorProduct A K L B
-    |>.restrictScalars A
-    |>.trans (TensorProduct.comm A K B)
-  let f₃ : L ⊗[A] M ≃ₗ[A] (B ⊗[A] K) ⊗[A] M := TensorProduct.congr f₂ (LinearEquiv.refl A M)
-  let f₄ : (B ⊗[A] K) ⊗[A] M ≃ₗ[A] B ⊗[A] (K ⊗[A] M) :=
-    TensorProduct.assoc A B K M
-  let f₅ : B ⊗[A] (K ⊗[A] M) ≃ₗ[A] B ⊗[A] M := TensorProduct.congr (LinearEquiv.refl A B)
-    (IsLocalization.moduleLid (nonZeroDivisors A) K M |>.restrictScalars A)
-  f₁.trans f₃ |>.trans f₄ |>.trans f₅
-
 noncomputable def linearEquivTensorProductModuleLeft : L ⊗[K] M ≃ₗ[B] B ⊗[A] M :=
   let f₁ : L ⊗[K] M ≃ₗ[B] L ⊗[A] M :=
     IsLocalization.leftModuleTensorEquiv B (nonZeroDivisors A) K L M
@@ -249,19 +236,6 @@ noncomputable def linearEquivTensorProductModuleLeft : L ⊗[K] M ≃ₗ[B] B �
       (IsLocalization.moduleLid (nonZeroDivisors A) K M |>.restrictScalars A)
   f₁.trans f₃.symm |>.trans f₄ |>.trans f₅
 
-lemma linearEquivTensorProductModuleLeft_restrictScalars :
-    (linearEquivTensorProductModuleLeft A K L B M).restrictScalars A =
-      linearEquivTensorProductModule A K L B M := by
-  rfl
-
-lemma linearEquivTensorProductModule_symm_tmul (b : B) (m : M) :
-    (linearEquivTensorProductModule A K L B M).symm (b ⊗ₜ m) = (algebraMap B L b) ⊗ₜ m := by
-  simp [linearEquivTensorProductModule, LinearEquivTensorProduct_symm_one_tmul]
-
-lemma linearEquivTensorProductModule_tmul (b : B) (m : M) :
-    (linearEquivTensorProductModule A K L B M) ((algebraMap B L b) ⊗ₜ m) = b ⊗ₜ m := by
-  rw [← LinearEquiv.eq_symm_apply, linearEquivTensorProductModule_symm_tmul]
-
 lemma linearEquivTensorProductModuleLeft_symm_tmul (b : B) (m : M) :
     (linearEquivTensorProductModuleLeft A K L B M).symm (b ⊗ₜ m) = (algebraMap B L b) ⊗ₜ m := by
   simp [linearEquivTensorProductModuleLeft, LinearEquivTensorProduct_symm_one_tmul]
@@ -277,24 +251,3 @@ variable (A K L B : Type*) [CommRing A] [CommRing B] [Algebra A B] [Field K] [Fi
     [Algebra K L] [Algebra A L] [IsScalarTower A B L] [IsScalarTower A K L]
     [IsIntegralClosure B A L] [Algebra.IsAlgebraic K L]
 
-include K in
-lemma _root_.IsIntegralClosure.isLocalizedModule : IsLocalizedModule (nonZeroDivisors A)
-    ((Algebra.linearMap B L).restrictScalars A) := by
-  have hlocal := IsIntegralClosure.isLocalization A K L B
-  rw [← isLocalizedModule_iff_isLocalization'] at hlocal
-  exact {
-    map_units x := by
-      obtain ⟨x, hx⟩ := x
-      have h := hlocal.map_units ⟨_, x, hx, rfl⟩
-      rw [Module.End.isUnit_iff] at h ⊢
-      convert h using 1
-      ext l
-      simp [Module.algebraMap_end_apply, algebraMap_smul]
-    surj y := by
-      obtain ⟨⟨b, _, s, hs, rfl⟩, hx⟩ := (hlocal.surj) y
-      exact ⟨(b, ⟨s, hs⟩), by simpa [Submonoid.smul_def] using hx⟩
-    exists_of_eq {x₁ x₂} e := by
-      obtain ⟨⟨_, c, hc, rfl⟩, he⟩ := hlocal.exists_of_eq e
-      use ⟨c, hc⟩
-      simpa only [Submonoid.smul_def, smul_eq_mul, Algebra.smul_def] using he
-  }

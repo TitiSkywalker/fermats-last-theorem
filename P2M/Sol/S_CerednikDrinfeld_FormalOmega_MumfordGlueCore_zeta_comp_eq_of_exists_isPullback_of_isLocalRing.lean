@@ -57,9 +57,6 @@ theorem pullback_mul (a b : Matrix.GeneralLinearGroup (Fin 2) K) (d : DeligneDat
   simp only [mul_inv_rev, inv_inv] at h
   exact h
 
-theorem IsPullback.one (d : DeligneDatum (K := K) π B) : DeligneDatum.IsPullback (K := K) (π := π) B 1 d d := by
-  rw [isPullback_iff_eq_pullback, pullback_one]
-
 namespace IsPullback
 
 private theorem _root_.CerednikDrinfeld.FormalOmega.DeligneDatum.IsPullback.trans {a b : Matrix.GeneralLinearGroup (Fin 2) K} {d d' d'' : DeligneDatum (K := K) π B}

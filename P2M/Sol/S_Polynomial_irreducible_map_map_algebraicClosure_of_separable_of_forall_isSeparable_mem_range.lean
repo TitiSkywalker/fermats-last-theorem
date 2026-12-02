@@ -153,10 +153,6 @@ lemma liftQ_mkQ (F : (MvPolynomial (Fin d) K)[X]) {B : Type*} [CommRing B] [Alge
 noncomputable def evalXY (x : Fin d → L) (y : L) : (MvPolynomial (Fin d) K)[X] →ₐ[K] L :=
   Polynomial.aevalTower (MvPolynomial.aeval x) y
 
-lemma evalXY_apply (x : Fin d → L) (y : L) (G : (MvPolynomial (Fin d) K)[X]) :
-    evalXY x y G = G.eval₂ (MvPolynomial.aeval x : MvPolynomial (Fin d) K →ₐ[K] L).toRingHom y :=
-  rfl
-
 noncomputable def jH (x : Fin d → L) (y : L) (F : (MvPolynomial (Fin d) K)[X])
     (hroot : F.eval₂ (MvPolynomial.aeval x : MvPolynomial (Fin d) K →ₐ[K] L).toRingHom y = 0) :
     H F →ₐ[K] L :=

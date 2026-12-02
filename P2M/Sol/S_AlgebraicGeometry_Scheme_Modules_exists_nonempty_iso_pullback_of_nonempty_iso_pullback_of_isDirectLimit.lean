@@ -32,11 +32,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {X : Scheme.{u}}
 
-lemma presheaf_map_homOfLE_refl' {U : X.Opens} (s : Γ(X, U)) :
-    X.presheaf.map (homOfLE (le_refl U)).op s = s := by
-  have : homOfLE (le_refl U) = 𝟙 U := rfl
-  rw [this, op_id, X.presheaf.map_id]; rfl
-
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "app_smul mapPresheaf comp_app id_app app" end Hom
 p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.Hom" in
 
@@ -302,15 +297,6 @@ lemma exists_ge₂ {J : Type u} [Preorder J] [Nonempty J] [IsDirected J (· ≤ 
   obtain ⟨m, hm⟩ := Finset.exists_le (Finset.univ.image f ∪ Finset.univ.image g)
   exact ⟨m, fun a => hm _ (Finset.mem_union_left _ (Finset.mem_image_of_mem f (Finset.mem_univ a))),
     fun b => hm _ (Finset.mem_union_right _ (Finset.mem_image_of_mem g (Finset.mem_univ b)))⟩
-
-lemma nonempty_iso_pullback_of_fac {X Y Z : Scheme.{u}} (h : X ⟶ Y) (π : Y ⟶ Z) (p : X ⟶ Z) (hp : h ≫ π = p)
-    (L₁ L₂ : Z.Modules)
-    (e : Nonempty ((Scheme.Modules.pullback π).obj L₁ ≅ (Scheme.Modules.pullback π).obj L₂)) :
-    Nonempty ((Scheme.Modules.pullback p).obj L₁ ≅ (Scheme.Modules.pullback p).obj L₂) := by
-  obtain ⟨e⟩ := e
-  exact ⟨((Scheme.Modules.pullbackComp h π).app L₁ ≪≫ (Scheme.Modules.pullbackCongr hp).app L₁).symm ≪≫
-    (Scheme.Modules.pullback h).mapIso e ≪≫
-    ((Scheme.Modules.pullbackComp h π).app L₂ ≪≫ (Scheme.Modules.pullbackCongr hp).app L₂)⟩
 
 end LimitIsoFil
 

@@ -27,12 +27,6 @@ omit hp in
   | succ c ih =>
     rw [Function.iterate_succ_apply', coeff_frobeniusFun, ih, ← pow_mul, ← pow_succ]
 
-omit hp in
-theorem frobeniusFun_iterate_mk (c : ℕ) (g : Fin n → R) :
-    frobeniusFun^[c] (TruncatedWittVector.mk p g) = TruncatedWittVector.mk p fun i => g i ^ p ^ c :=
-  TruncatedWittVector.ext fun i => by
-    rw [coeff_frobeniusFun_iterate, TruncatedWittVector.coeff_mk, TruncatedWittVector.coeff_mk]
-
 theorem map_frobeniusFun_iterate (f : R →+* S) (c : ℕ) (x : TruncatedWittVector p n R) :
     map f (frobeniusFun^[c] x) = frobeniusFun^[c] (map f x) :=
   TruncatedWittVector.ext fun i => by
@@ -213,10 +207,6 @@ variable {k p n a b J}
 @[simp] theorem π_apply (x : WittGroup.Coord k p n J) :
     π k p n a b J x = Ideal.Quotient.mk (ideal k p n a b J) x := rfl
 
-theorem π_toAlgHom :
-    (π k p n a b J : WittGroup.Coord k p n J →ₐ[k] Coord k p n a b J) =
-      Ideal.Quotient.mkₐ k (ideal k p n a b J) := rfl
-
 theorem π_surjective : Surjective (π k p n a b J) := Ideal.Quotient.mk_surjective
 
 theorem π_relation (j : J) (i : Fin n) : π k p n a b J (relation k p n a b J j i) = 0 :=
@@ -355,62 +345,7 @@ section Points
 
 variable {T : Type w} [CommRing T] [Algebra k T]
 
-noncomputable def pointsEquiv :
-    (Coord k p n a b J →ₐ[k] T) ≃
-      {x : J → TruncatedWittVector p n T // ∀ j, frobeniusFun^[b] (x j) = frobeniusFun^[a] (x j)} where
-  toFun f := ⟨WittGroup.pointsEquiv (f.comp (π k p n a b J : WittGroup.Coord k p n J →ₐ[k] _)),
-    fun j => by
-      have hle : ideal k p n a b J ≤ RingHom.ker
-          (f.comp (π k p n a b J : WittGroup.Coord k p n J →ₐ[k] _)).toRingHom := by
-        intro x hx
-        rw [RingHom.mem_ker]
-        change f (π k p n a b J x) = 0
-        rw [π_apply, Ideal.Quotient.eq_zero_iff_mem.2 hx, map_zero]
-      have := (ideal_le_ker_iff _).1 hle j
-      rwa [← pointsEquiv_eq_map_univ] at this⟩
-  invFun x := Ideal.Quotient.liftₐ (ideal k p n a b J) (WittGroup.pointsEquiv.symm x.1)
-    (fun y hy => (ideal_le_ker_iff (WittGroup.pointsEquiv.symm x.1 :
-        WittGroup.Coord k p n J →ₐ[k] T).toRingHom).2 (fun j => by
-      rw [← pointsEquiv_eq_map_univ, Equiv.apply_symm_apply]
-      exact x.2 j) hy)
-  left_inv f := by
-    refine Ideal.Quotient.algHom_ext k ?_
-    rw [Ideal.Quotient.liftₐ_comp, Equiv.symm_apply_apply]
-    rfl
-  right_inv x := by
-    apply Subtype.ext
-    change WittGroup.pointsEquiv _ = x.1
-    conv_rhs => rw [← (WittGroup.pointsEquiv (R := k) (p := p) (n := n) (J := J)).apply_symm_apply x.1]
-    congr 1
-
-theorem pointsEquiv_apply_coeff (f : Coord k p n a b J →ₐ[k] T) (j : J) (i : Fin n) :
-    ((pointsEquiv f).1 j).coeff i = f (π k p n a b J (X j i)) := by
-  change (WittGroup.pointsEquiv _ j).coeff i = _
-  rw [coeff_pointsEquiv]
-  rfl
-
 end Points
-
-theorem π_X_ne_zero [Nontrivial k] (j : J) (i : Fin n) :
-    π k p n a b J (X j i) ≠ 0 := by
-  classical
-
-  let x : J → TruncatedWittVector p n k := fun j' =>
-    TruncatedWittVector.mk p fun i' => if j' = j ∧ i' = i then 1 else 0
-  have hx : ∀ j', frobeniusFun^[b] (x j') = frobeniusFun^[a] (x j') := by
-    intro j'
-    refine TruncatedWittVector.ext fun i' => ?_
-    simp only [coeff_frobeniusFun_iterate, x, TruncatedWittVector.coeff_mk]
-    split_ifs
-    · rw [one_pow, one_pow]
-    · rw [zero_pow (pow_ne_zero _ hp.out.ne_zero), zero_pow (pow_ne_zero _ hp.out.ne_zero)]
-  let f : Coord k p n a b J →ₐ[k] k := pointsEquiv.symm ⟨x, hx⟩
-  intro h
-  have h1 : f (π k p n a b J (X j i)) = 1 := by
-    rw [← pointsEquiv_apply_coeff, Equiv.apply_symm_apply]
-    simp [x]
-  rw [h, map_zero] at h1
-  exact zero_ne_one h1
 
 end WittKernel
 

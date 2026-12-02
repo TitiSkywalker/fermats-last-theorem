@@ -816,35 +816,6 @@ theorem exists_syzygy_of_psi_eq_zero (w : Fin n → 𝒪) (hw : psi π a hI w = 
   rw [← hsum]
   simp [smul_eq_mul]
 
-theorem det_mem_eta (v : Fin n → (Fin n → 𝒪)) (hv : ∀ j, psi π a hI (v j) = 0) :
-    (Matrix.of fun i j => v j i).det ∈ (RingHom.ker π).annihilator.map π := by
-  classical
-  choose C hC hCsum using fun j => exists_syzygy_of_psi_eq_zero π a hI (v j) (hv j)
-  let V : Matrix (Fin n) (Fin n) R := Matrix.of fun j i => algebraMap 𝒪 R (v j i) - C j i
-  have hVa : V *ᵥ a = 0 := by
-    ext j
-    simp only [V, Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply]
-    exact hCsum j
-  have hdet : ∀ i, V.det * a i = 0 := by
-    intro i
-    have h := congrArg (fun u => (V.adjugate *ᵥ u) i) hVa
-    simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.mulVec_zero, Pi.zero_apply] at h
-    rw [Matrix.smul_mulVec, Matrix.one_mulVec] at h
-    simpa using h
-  have hann : V.det ∈ (RingHom.ker π).annihilator := by
-    rw [← hI, show Ideal.span (Set.range a) = Submodule.span R (Set.range a) from rfl,
-      Submodule.mem_annihilator_span]
-    rintro ⟨_, ⟨i, rfl⟩⟩
-    exact hdet i
-  have hmap : π V.det = (Matrix.of fun i j => v j i).det := by
-    rw [AlgHom.map_det, ← Matrix.det_transpose]
-    congr 1
-    ext i j
-    have : π (C j i) = 0 := hC j i
-    simp [V, Matrix.transpose_apply, AlgHom.mapMatrix_apply, this]
-  rw [← hmap]
-  exact Ideal.mem_map_of_mem _ hann
-
 end Cotangent
 
 section Syzygy

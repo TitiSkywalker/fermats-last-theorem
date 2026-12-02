@@ -138,10 +138,6 @@ def U (n : ℕ) : Subalgebra k A where
     rw [Algebra.algebraMap_eq_smul_one, map_smul, map_smul, pow_apply_one, Bialgebra.counit_one,
       smul_eq_mul, smul_eq_mul, mul_one, mul_comm]
 
-theorem mem_U {n : ℕ} {a : A} :
-    a ∈ U k p A n ↔ ∀ φ : CartierDual k A, (φ ^ p ^ n) a = φ 1 ^ p ^ n * Coalgebra.counit (R := k) a :=
-  Iff.rfl
-
 theorem coeff_mem_U {n : ℕ} {x : TruncatedWittVector p n A} (hx : x ∈ Deformation.wittHom k p n A)
     (i : Fin n) : x.coeff i ∈ U k p A n := by
   intro φ

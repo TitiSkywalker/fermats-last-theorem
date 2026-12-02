@@ -71,14 +71,6 @@ theorem eq_zero_of_p_smul_eq_zero (y : TateModule p M) (hy : (p : ℤ_[p]) • y
   rw [TateModule.natCast_padicInt_smul_apply, TateModule.compat] at h
   rw [h]; rfl
 
-theorem eq_zero_of_pow_smul_eq_zero (N : ℕ) (y : TateModule p M)
-    (hy : (p : ℤ_[p]) ^ N • y = 0) : y = 0 := by
-  induction N generalizing y with
-  | zero => rwa [pow_zero, one_smul] at hy
-  | succ N ih =>
-    rw [pow_succ, mul_smul] at hy
-    exact eq_zero_of_p_smul_eq_zero y (ih _ hy)
-
 end MapT
 
 section Descent
@@ -405,10 +397,6 @@ def Repr (α : Pt k W₁ →+ Pt k W₂) (nX dX nY dY : F[X][Y]) (B : Set k) : P
     bc x y dX ≠ 0 ∧ bc x y dY ≠ 0 ∧
       ∃ h', α (.some x y h) = .some (bc x y nX / bc x y dX) (bc x y nY / bc x y dY) h'
 
-theorem isRationallyRepresented_iff (α : Pt k W₁ →+ Pt k W₂) :
-    IsRationallyRepresented k W₁ W₂ α ↔
-      ∃ (nX dX nY dY : F[X][Y]) (B : Set k), B.Finite ∧ Repr α nX dX nY dY B := Iff.rfl
-
 theorem ker_subset_not_good {α : Pt k W₁ →+ Pt k W₂} {nX dX nY dY : F[X][Y]} {B : Set k}
     (hrep : Repr α nX dX nY dY B) : {P | α P = 0} ⊆ {P | ¬ Good W₁ B P} := by
   rintro P (hP : α P = 0) ⟨x, y, h, rfl, hx⟩
@@ -496,17 +484,6 @@ theorem zsmul_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsEllip
   | zero => rw [zero_zsmul]; exact zero_mem_rationalHomSet k W₁ W₂
   | succ n ih => rw [add_zsmul, one_zsmul]; exact add_mem_rationalHomSet k W₁ W₂ ih hα
   | pred n ih => rw [sub_zsmul, one_zsmul]; exact sub_mem_rationalHomSet ih hα
-
-theorem sum_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic] {ι : Type*}
-    (s : Finset ι) {f : ι → (Pt k W₁ →+ Pt k W₂)} (hf : ∀ i ∈ s, f i ∈ rationalHomSet k W₁ W₂) :
-    ∑ i ∈ s, f i ∈ rationalHomSet k W₁ W₂ := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact zero_mem_rationalHomSet k W₁ W₂
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    exact add_mem_rationalHomSet k W₁ W₂ (hf a (Finset.mem_insert_self a s))
-      (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
 
 theorem comp_mem_rationalHomSet {α : Pt k W₁ →+ Pt k W₂} {β : Pt k W₂ →+ Pt k W₃}
     (hα : α ∈ rationalHomSet k W₁ W₂) (hβ : β ∈ rationalHomSet k W₂ W₃) :

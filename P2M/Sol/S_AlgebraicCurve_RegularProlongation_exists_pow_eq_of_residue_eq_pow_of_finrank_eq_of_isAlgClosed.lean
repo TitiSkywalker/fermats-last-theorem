@@ -79,35 +79,6 @@ theorem exists_finset_roots {E : Type*} [Field E] {q : ℕ} {ξ : E}
     obtain ⟨i, -, rfl⟩ := Finset.mem_image.mp hs
     rw [mul_pow, ← pow_mul, mul_comm i q, pow_mul, hξ.pow_eq_one, one_pow, one_mul]
 
-theorem exists_transcendental_of_finiteDimensional {L F F' : Type*} [Field L] [Field F] [Field F']
-    [Algebra L F] [Algebra F F'] [Algebra L F'] [IsScalarTower L F F'] [FiniteDimensional F F']
-    (hF : ∃ x : F, Transcendental L x ∧
-      FiniteDimensional (IntermediateField.adjoin L ({x} : Set F)) F) :
-    ∃ y : F', Transcendental L y ∧
-      FiniteDimensional (IntermediateField.adjoin L ({y} : Set F')) F' := by
-  obtain ⟨x, hx, hfin⟩ := hF
-  set φ : F →ₐ[L] F' := IsScalarTower.toAlgHom L F F' with hφ
-  refine ⟨φ x, (transcendental_algebraMap_iff (algebraMap F F').injective).mpr hx, ?_⟩
-  set E : IntermediateField L F := IntermediateField.adjoin L ({x} : Set F) with hE
-  set E' : IntermediateField L F' := IntermediateField.adjoin L ({φ x} : Set F') with hE'
-  have hmap : E.map φ = E' := by
-    rw [hE, IntermediateField.adjoin_map, Set.image_singleton]
-  have hle : ∀ e : E, φ (e : F) ∈ E' := fun e => by
-    rw [← hmap]
-    exact ⟨e, e.2, rfl⟩
-  let ψ : E →+* E' :=
-    { toFun := fun e => ⟨φ e, hle e⟩
-      map_one' := Subtype.ext (by simp)
-      map_mul' := fun a b => Subtype.ext (by simp)
-      map_zero' := Subtype.ext (by simp)
-      map_add' := fun a b => Subtype.ext (by simp) }
-  letI : Algebra E E' := ψ.toAlgebra
-  haveI : IsScalarTower E E' F' := IsScalarTower.of_algebraMap_eq (fun e => by
-    rw [IsScalarTower.algebraMap_apply E F F' e]
-    rfl)
-  haveI : Module.Finite E F' := Module.Finite.trans F F'
-  exact Module.Finite.of_restrictScalars_finite E E' F'
-
 theorem finrank_adjoin_algebraMap_mul {L F F' : Type*} [Field L] [Field F] [Field F']
     [Algebra L F] [Algebra F F'] [Algebra L F'] [IsScalarTower L F F'] (x : F) :
     Module.finrank (IntermediateField.adjoin L ({algebraMap F F' x} : Set F')) F' =

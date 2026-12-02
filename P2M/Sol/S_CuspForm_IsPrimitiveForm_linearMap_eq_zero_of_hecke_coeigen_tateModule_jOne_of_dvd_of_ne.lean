@@ -769,11 +769,6 @@ theorem qCoeff_sum {ι : Type} (s : Finset ι) (F : ι → CuspForm (Γ₁ℝ M)
   | empty => rw [Finset.sum_empty, Finset.sum_empty, qCoeff_zero']
   | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, qCoeff_add, ih]
 
-theorem ne_zero_of_qCoeff_one (F : CuspForm (Γ₁ℝ M) k) (h1 : qCoeff (⇑F) 1 = 1) : F ≠ 0 := by
-  rintro rfl
-  rw [qCoeff_zero'] at h1
-  exact zero_ne_one h1
-
 theorem repr_rational_of_qCoeff_rational {n : ℕ} (bs : Basis (Fin n) ℂ (CuspForm (Γ₁ℝ M) k))
     (hbs : ∀ (i : Fin n) (m : ℕ), qCoeff (⇑(bs i)) m ∈ Set.range (algebraMap ℚ ℂ))
     (F : CuspForm (Γ₁ℝ M) k) (hF : ∀ m : ℕ, qCoeff (⇑F) m ∈ Set.range (algebraMap ℚ ℂ)) (i : Fin n) :
@@ -823,32 +818,6 @@ variable {M : ℕ} [NeZero M]
 
 omit [NeZero M] in
 
-theorem diamond_eigen {χ : DirichletCharacter ℂ M} {h : CuspForm (Gamma1 M) 2}
-    (hh : CuspForm.IsEigenformWith χ h) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
-    CuspForm.diamondLinOne M 2 ℓ h = χ (ℓ : ZMod M) • h :=
-  hh.hasNebentypus.diamondLinOne_apply_eq_smul ((Nat.Prime.coprime_iff_not_dvd hℓ).2 hℓM)
-
-omit [NeZero M] in
-
-theorem hecke_eigen {χ : DirichletCharacter ℂ M} {h : CuspForm (Gamma1 M) 2}
-    (hh : CuspForm.IsEigenformWith χ h) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
-    CuspForm.heckeTLinOne 2 hℓ hℓM h = qCoeff (⇑h) ℓ • h := by
-  refine cusp_ext_of_qCoeff fun n => ?_
-  rw [CuspForm.qCoeff_heckeTLinOne 2 hℓ hℓM h n, diamond_eigen hh hℓ hℓM, qCoeff_smul, qCoeff_smul,
-    ← hh.hecke_of_not_dvd hℓ hℓM n]
-  split_ifs <;> ring
-
-omit [NeZero M] in
-
-theorem heckeU_eigen {χ : DirichletCharacter ℂ M} {h : CuspForm (Gamma1 M) 2}
-    (hh : CuspForm.IsEigenformWith χ h) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ℓ ∣ M)
-    (U : Module.End ℂ (CuspForm (Gamma1 M) 2)) (hU : ∀ f n, qCoeff (⇑(U f)) n = qCoeff (⇑f) (ℓ * n)) :
-    U h = qCoeff (⇑h) ℓ • h := by
-  refine cusp_ext_of_qCoeff fun n => ?_
-  rw [hU, qCoeff_smul, hh.hecke_of_dvd hℓ hℓM n]
-
-omit [NeZero M] in
-
 theorem dirichlet_pow_totient (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
     χ (ℓ : ZMod M) ^ Nat.totient M = 1 := by
   rw [← ZMod.coe_unitOfCoprime ℓ hℓ, ← map_pow, ← Units.val_pow_eq_pow_val, ZMod.pow_totient,
@@ -861,88 +830,6 @@ theorem dirichlet_ne_zero (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Na
   have h := dirichlet_pow_totient χ hℓ
   rw [h0, zero_pow totient_ne_zero] at h
   exact zero_ne_one h
-
-theorem conj_dirichlet (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
-    conj (χ (ℓ : ZMod M)) = (χ (ℓ : ZMod M))⁻¹ :=
-  (Complex.inv_eq_conj (Complex.norm_eq_one_of_pow_eq_one (dirichlet_pow_totient χ hℓ)
-    totient_ne_zero)).symm
-
-omit [NeZero M] in
-theorem inv_apply_dirichlet (χ : DirichletCharacter ℂ M) (ℓ : ℕ) :
-    χ⁻¹ (ℓ : ZMod M) = (χ (ℓ : ZMod M))⁻¹ :=
-  MulChar.inv_apply_eq_inv' χ _
-
-theorem dirichlet_ext {χ₁ χ₂ : DirichletCharacter ℂ M} (S : Finset ℕ)
-    (h : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → ℓ ∉ S → χ₁ (ℓ : ZMod M) = χ₂ (ℓ : ZMod M)) : χ₁ = χ₂ := by
-  refine MulChar.ext fun u => ?_
-  obtain ⟨ℓ, hℓgt, hℓp, hℓu⟩ := Nat.forall_exists_prime_gt_and_eq_mod (Units.isUnit u) (S.sup id)
-  have hℓS : ℓ ∉ S := fun hmem => by
-    have : ℓ ≤ S.sup id := Finset.le_sup (f := id) hmem
-    omega
-  have hcop : Nat.Coprime ℓ M := by
-    have hu : IsUnit ((ℓ : ℕ) : ZMod M) := by rw [hℓu]; exact Units.isUnit u
-    exact (ZMod.isUnit_iff_coprime ℓ M).1 hu
-  have hℓM : ¬ ℓ ∣ M := fun hdvd => by
-    have := Nat.Coprime.eq_one_of_dvd hcop hdvd
-    exact hℓp.one_lt.ne' this
-  rw [← hℓu]
-  exact h ℓ hℓp hℓM hℓS
-
-theorem eigenvalue_eq_of_common_eigenvector {χ : DirichletCharacter ℂ M} {G : CuspForm (Gamma1 M) 2}
-    (hG : CuspForm.IsPrimitiveForm χ G) (S : Finset ℕ) (v : CuspForm (Gamma1 M) 2) (hv0 : v ≠ 0)
-    (t : ℕ → ℂ) (δ : ℕ → ℂ)
-    (hvT : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M), CuspForm.heckeTLinOne 2 hℓ hℓM v = t ℓ • v)
-    (hvD : ∀ d : ℕ, Nat.Coprime d M → CuspForm.diamondLinOne M 2 d v = δ d • v)
-    (ht : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → ℓ ∉ S → t ℓ = qCoeff (⇑G) ℓ)
-    (hδ : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → ℓ ∉ S → δ ℓ = χ (ℓ : ZMod M))
-    (O : Module.End ℂ (CuspForm (Gamma1 M) 2)) (τ a : ℂ) (hOv : O v = τ • v) (hOG : O G = a • G) :
-    τ = a := by
-
-  have hrel : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → ∀ m : ℕ,
-      qCoeff (⇑v) (ℓ * m) + (ℓ * δ ℓ) * (if ℓ ∣ m then qCoeff (⇑v) (m / ℓ) else 0)
-        = t ℓ * qCoeff (⇑v) m := by
-    intro ℓ hℓ hℓM m
-    have h := congrArg (fun F : CuspForm (Gamma1 M) 2 => qCoeff (⇑F) m) (hvT ℓ hℓ hℓM)
-    rw [CuspForm.qCoeff_heckeTLinOne 2 hℓ hℓM v m, hvD ℓ ((Nat.Prime.coprime_iff_not_dvd hℓ).2 hℓM),
-      qCoeff_smul, qCoeff_smul] at h
-    rw [← h]
-    have e : ((2 : ℤ) - 1) = 1 := by norm_num
-    rw [e, zpow_one]
-    split_ifs <;> ring
-
-  obtain ⟨χv, hχv, hχval⟩ := CuspForm.exists_hasNebentypus_of_qCoeff_hecke_eigen M 2 v hv0
-    (fun ℓ => ℓ * δ ℓ) (fun ℓ hℓ hℓM => ⟨t ℓ, fun m => hrel ℓ hℓ hℓM m⟩)
-  have hχvℓ : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → χv (ℓ : ZMod M) = δ ℓ := by
-    intro ℓ hℓ hℓM
-    have h := hχval ℓ hℓ hℓM
-    have e : ((2 : ℤ) - 1) = 1 := by norm_num
-    rw [e, zpow_one, mul_comm] at h
-    exact mul_left_cancel₀ (Nat.cast_ne_zero.2 hℓ.ne_zero) h
-  have hχeq : χv = χ := dirichlet_ext S (fun ℓ hℓ hℓM hℓS => by rw [hχvℓ ℓ hℓ hℓM, hδ ℓ hℓ hℓM hℓS])
-  rw [hχeq] at hχv
-
-  have hmult := CuspForm.eq_smul_of_isPrimitiveForm_of_qCoeff_hecke_eigen M 2 χ G hG v hχv S
-    (fun ℓ hℓ hℓS hℓM m => by
-      have h := hrel ℓ hℓ hℓM m
-      have e : ((2 : ℤ) - 1) = 1 := by norm_num
-      rw [e, zpow_one, ← hδ ℓ hℓ hℓM hℓS, ← ht ℓ hℓ hℓM hℓS]
-      linear_combination h)
-
-  set c₁ := qCoeff (⇑v) 1 with hc₁
-  have hc₁0 : c₁ ≠ 0 := by
-    intro h0
-    apply hv0
-    rw [hmult, h0, zero_smul]
-  have hG0 : G ≠ 0 := ne_zero_of_qCoeff_one G hG.isEigenformWith.qCoeff_one
-  have h1 : O v = (c₁ * a) • G := by rw [hmult, map_smul, hOG, smul_smul]
-  have h2 : O v = (τ * c₁) • G := by rw [hOv, hmult, smul_smul]
-  have h3 : (c₁ * a - τ * c₁) • G = 0 := by rw [sub_smul, ← h1, ← h2, sub_self]
-  have h4 : c₁ * a - τ * c₁ = 0 := by
-    by_contra hne
-    exact hG0 ((smul_eq_zero.1 h3).resolve_left hne)
-  have h5 : c₁ * (a - τ) = 0 := by linear_combination h4
-  have h6 : a - τ = 0 := (mul_eq_zero.1 h5).resolve_left hc₁0
-  linear_combination -h6
 
 end Cusp
 
@@ -985,9 +872,6 @@ theorem isIntegral_qCoeff {M : ℕ} [NeZero M] {χ : DirichletCharacter ℂ M}
   refine IsIntegral.of_mem_of_fg _ hh.fg_adjoin_qCoeff _ ?_
   exact Algebra.subset_adjoin (Or.inl ⟨n, rfl⟩)
 
-theorem isIntegral_conj {z : ℂ} (hz : IsIntegral ℤ z) : IsIntegral ℤ (starRingEnd ℂ z) :=
-  hz.map (starRingEnd ℂ).toIntAlgHom
-
 end Device
 
 section Main
@@ -1001,15 +885,6 @@ def vIdx (M : ℕ) : Idx M → Nat.Primes ⊕ ℕ := Sum.map id Subtype.val
 
 @[scoped simp] theorem vIdx_inl (M : ℕ) (ℓ : Nat.Primes) : vIdx M (Sum.inl ℓ) = Sum.inl ℓ := rfl
 @[scoped simp] theorem vIdx_inr (M : ℕ) (d : {d : ℕ // Nat.Coprime d M}) : vIdx M (Sum.inr d) = Sum.inr d.1 := rfl
-
-theorem rationalHeckeRepOne_eq_zero_of_mem (p : ℕ) [Fact p.Prime] (J : Type) [AddCommGroup J]
-    [Module HeckeAlgOne J] {t : HeckeAlgOne} (ht : t ∈ Module.annihilator HeckeAlgOne J) :
-    rationalHeckeRepOne p J t = 0 := by
-  have h0 : tateHeckeRepOne p J t = 0 := by
-    refine LinearMap.ext fun x => Subtype.ext (funext fun n => ?_)
-    rw [coe_tateHeckeRepOne_apply_apply, LinearMap.zero_apply, TateModule.coe_zero, Pi.zero_apply]
-    exact Module.mem_annihilator.1 ht _
-  rw [rationalHeckeRepOne_apply, h0, LinearMap.baseChange_zero]
 
 section PartA
 

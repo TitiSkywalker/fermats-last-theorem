@@ -59,9 +59,6 @@ def preD (W : Rep.{u} k G) {A B : Rep.{u} k G} (φ : A ⟶ B) : (ihom B).obj W �
     change W.ρ g (ofD B W f (B.ρ g⁻¹ (φ.hom a))) = W.ρ g (ofD B W f (φ.hom (A.ρ g⁻¹ a)))
     rw [Rep.hom_comm_apply]⟩
 
-lemma ofD_preD (W : Rep.{u} k G) {A B : Rep.{u} k G} (φ : A ⟶ B) (f : (ihom B).obj W) :
-    ofD A W ((preD W φ).hom f) = ofD B W f ∘ₗ φ.hom.toLinearMap := rfl
-
 def dualSC (W : Rep.{u} k G) (X : ShortComplex (Rep.{u} k G)) : ShortComplex (Rep.{u} k G) where
   X₁ := (ihom X.X₃).obj W
   X₂ := (ihom X.X₂).obj W
@@ -75,9 +72,6 @@ def dualSC (W : Rep.{u} k G) (X : ShortComplex (Rep.{u} k G)) : ShortComplex (Re
       LinearMap.ext fun x => Rep.seam_g_f_apply X x, LinearMap.comp_zero]
 
 variable {X : ShortComplex (Rep.{u} k G)}
-
-lemma seam_exact (hX : X.ShortExact) : Function.Exact X.f.hom.toLinearMap X.g.hom.toLinearMap :=
-  LinearMap.exact_iff.2 (Rep.seam_range_eq_ker hX).symm
 
 lemma mem_range (hX : X.ShortExact) (s : X.X₃ →ₗ[k] X.X₂) (hs : ∀ x : X.X₃, X.g.hom (s x) = x) (x : X.X₂) :
     x - s (X.g.hom x) ∈ LinearMap.range X.f.hom.toLinearMap := by

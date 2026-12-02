@@ -66,28 +66,6 @@ end H4C2c
 
 namespace H4C2c
 
-theorem exists_finset_card_gt_of_zmod_independent {κ : Type*} [Field κ] {p : ℕ} [Fact p.Prime] [CharP κ p]
-    (y : Fin 2 → κ)
-    (hind : ∀ a : Fin 2 → ZMod p, (∑ r, ZMod.castHom (dvd_refl p) κ (a r) * y r) = 0 → a = 0) :
-    ∃ s : Finset κ, p < s.card ∧ ∀ x ∈ s, ∃ a : Fin 2 → ZMod p, x = ∑ r, ZMod.castHom (dvd_refl p) κ (a r) * y r := by
-  classical
-  let f : (Fin 2 → ZMod p) → κ := fun a => ∑ r, ZMod.castHom (dvd_refl p) κ (a r) * y r
-  have hf : Function.Injective f := by
-    intro a b hab
-    have h0 : f (a - b) = 0 := by
-      have : f (a - b) = f a - f b := by
-        simp only [f, Pi.sub_apply, map_sub, sub_mul, Finset.sum_sub_distrib]
-      rw [this, sub_eq_zero]; exact hab
-    exact sub_eq_zero.mp (hind (a - b) h0)
-  refine ⟨Finset.univ.image f, ?_, ?_⟩
-  · rw [Finset.card_image_of_injective _ hf, Finset.card_univ, Fintype.card_fun, ZMod.card, Fintype.card_fin]
-    have hp := (Fact.out : p.Prime).two_le
-    calc p < p * p := by nlinarith
-      _ = p ^ 2 := (sq p).symm
-  · intro x hx
-    obtain ⟨a, -, rfl⟩ := Finset.mem_image.mp hx
-    exact ⟨a, rfl⟩
-
 end H4C2c
 
 open H4C2c in

@@ -70,17 +70,6 @@ def corepEquiv (B : Type) [CommRing B] [Algebra R B] :
 @[simp] theorem corepEquiv_apply_val (B : Type) [CommRing B] [Algebra R B] (φ : chartVRing R q →ₐ[R] B) :
     (corepEquiv R q B φ).1 = φ (ζ R q) := rfl
 
-theorem corepEquiv_natural {B : Type} [CommRing B] [Algebra R B] {B' : Type} [CommRing B'] [Algebra R B']
-    (f : B →ₐ[R] B') (φ : chartVRing R q →ₐ[R] B) :
-    corepEquiv R q B' ((AlgFunctor.corep (𝒪 := R) (chartVRing R q)).map f φ) = (chartV R q).map f (corepEquiv R q B φ) :=
-  Subtype.ext rfl
-
-variable (R q) in
-
-def corepNatTrans : AlgFunctor.NatTrans (AlgFunctor.corep (𝒪 := R) (chartVRing R q)) (chartV R q) where
-  app B _ _ φ := corepEquiv R q B φ
-  naturality f φ := corepEquiv_natural f φ
-
 end chartVRing
 
 abbrev edgeRel (π : R) : MvPolynomial (Fin 2) R := MvPolynomial.X 0 * MvPolynomial.X 1 - MvPolynomial.C π
@@ -213,36 +202,11 @@ def corepEquiv (B : Type) [CommRing B] [Algebra R B] :
 @[simp] theorem corepEquiv_apply_val (B : Type) [CommRing B] [Algebra R B] (φ : chartERing R π q →ₐ[R] B) :
     (corepEquiv R π q B φ).1 = (φ (ξ R π q), φ (η R π q)) := rfl
 
-theorem corepEquiv_natural {B : Type} [CommRing B] [Algebra R B] {B' : Type} [CommRing B'] [Algebra R B']
-    (f : B →ₐ[R] B') (φ : chartERing R π q →ₐ[R] B) :
-    corepEquiv R π q B' ((AlgFunctor.corep (𝒪 := R) (chartERing R π q)).map f φ) = (chartE R π q).map f (corepEquiv R π q B φ) :=
-  Subtype.ext rfl
-
-variable (R π q) in
-
-def corepNatTrans : AlgFunctor.NatTrans (AlgFunctor.corep (𝒪 := R) (chartERing R π q)) (chartE R π q) where
-  app B _ _ φ := corepEquiv R π q B φ
-  naturality f φ := corepEquiv_natural f φ
-
 end chartERing
 
 section Level
 
 variable (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (q n : ℕ)
-
-abbrev truncRing : Type := 𝒪 ⧸ Ideal.span {π ^ (n + 1)}
-
-abbrev chartVRingMod : Type := chartVRing (truncRing 𝒪 π n) q
-
-abbrev chartERingMod : Type :=
-  chartERing (truncRing 𝒪 π n) (Ideal.Quotient.mk (Ideal.span {π ^ (n + 1)}) π) q
-
-theorem isNilpotent_algebraMap_of_isScalarTower (B : Type) [CommRing B] [Algebra 𝒪 B]
-    [Algebra (truncRing 𝒪 π n) B] [IsScalarTower 𝒪 (truncRing 𝒪 π n) B] : IsNilpotent (algebraMap 𝒪 B π) := by
-  refine ⟨n + 1, ?_⟩
-  rw [← map_pow, IsScalarTower.algebraMap_apply 𝒪 (truncRing 𝒪 π n) B,
-    Ideal.Quotient.algebraMap_eq, Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _)),
-    map_zero]
 
 end Level
 

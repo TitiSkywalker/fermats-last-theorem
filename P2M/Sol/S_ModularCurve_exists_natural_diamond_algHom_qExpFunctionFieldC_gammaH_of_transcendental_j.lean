@@ -89,10 +89,6 @@ theorem addOrderOf_units_smul {P : A} (hP : addOrderOf P = M) (u : (ZMod M)ˣ) :
       addOrderOf_dvd_iff_nsmul_eq_zero.mpr this
     rwa [hP] at key
 
-theorem addOrderOf_map_eq {φ : A →+ B} (hφ : Function.Injective φ) {P : A}
-    (hP : addOrderOf P = M) : addOrderOf (φ P) = M := by
-  rw [addOrderOf_injective φ hφ, hP]
-
 theorem addOrderOf_neg_eq {P : A} (hP : addOrderOf P = M) : addOrderOf (-P) = M := by
   rw [addOrderOf_neg, hP]
 
@@ -129,15 +125,6 @@ theorem neg_mem_orb {P : A} (hP : M • P = 0) {T : A} (hT : T ∈ orb H P) : -T
   refine ⟨-1 * u, Subgroup.mul_mem _ (neg_one_mem_Hpm H) hu, ?_⟩
   rw [Units.val_mul, val_mul_nsmul hP, Units.val_neg, Units.val_one,
     val_neg_one_nsmul (nsmul_val_nsmul_eq_zero hP _)]
-
-theorem image_orb (m : A →+ B) (P : A) : m '' orb H P = orb H (m P) := by
-  ext W
-  simp only [Set.mem_image, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨T, ⟨u, hu, rfl⟩, rfl⟩
-    exact ⟨u, hu, by rw [map_nsmul]⟩
-  · rintro ⟨u, hu, rfl⟩
-    exact ⟨(u : ZMod M).val • P, ⟨u, hu, rfl⟩, by rw [map_nsmul]⟩
 
 theorem eq_or_eq_of_mem_zpowers_neg_one {b : (ZMod M)ˣ} (hb : b ∈ Subgroup.zpowers (-1 : (ZMod M)ˣ)) :
     b = 1 ∨ b = -1 := by
@@ -186,10 +173,6 @@ theorem exists_gamma0_diag (h : (ZMod M)ˣ) :
     simp
   · simpa using hcast_a
   · simpa using hcast_d
-
-theorem val_gamma0Units_inv (γ : CongruenceSubgroup.Gamma0 M) :
-    (((CohCarrier.gamma0Units M γ)⁻¹ : (ZMod M)ˣ) : ZMod M) = (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod M) :=
-  rfl
 
 theorem gamma0Units_mem_of_mem {H : Subgroup (ZMod M)ˣ} (γ : CongruenceSubgroup.Gamma0 M)
     (hγ : (γ : SL(2, ℤ)) ∈ CohCarrier.GammaH M H) : CohCarrier.gamma0Units M γ ∈ H := by
@@ -369,10 +352,6 @@ def FH (K : Type*) [Field K] (M : ℕ) (H : Subgroup (ZMod M)ˣ) :
     IntermediateField K (LaurentSeries K) :=
   qExpFunctionFieldC K (CohCarrier.GammaH M H)
 
-theorem Fb_eq : Fb K M = qExpFunctionFieldC K (CohCarrier.GammaH M ⊥) := rfl
-
-theorem FH_eq : FH K M H = qExpFunctionFieldC K (CohCarrier.GammaH M H) := rfl
-
 scoped instance instFieldFb : Field (Fb K M) := inferInstance
 scoped instance instAlgebraFb : Algebra K (Fb K M) := inferInstance
 scoped instance instFieldFH : Field (FH K M H) := inferInstance
@@ -458,19 +437,6 @@ theorem PhiFun_spec (P : {P : Pt // addOrderOf P = M}) (s : XH Pt M H) (hs : s.1
   have h1 : orb H (pt H s).1 = orb H P.1 := (pt_spec H s).symm.trans hs
   have h2 := mem_orb_self H (nsmul_of_addOrderOf_eq (pt H s).2)
   rwa [h1] at h2
-
-include hρH hdia hneg in
-
-theorem PhiFun_natural (m : Pt →+ Pt) (hm : Function.Injective m) (τ : Ω →ₐ[K] Ω)
-    (hΨ : ∀ P P' : {P : Pt // addOrderOf P = M}, P'.1 = m P.1 →
-      ((Ψ P').1 : Fb K M →ₐ[K] Ω) = τ.comp (Ψ P).1)
-    (s s' : XH Pt M H) (hs : s'.1 = m '' s.1) :
-    ((PhiFun H x c Ψ s').1 : FH K M H →ₐ[K] Ω) = τ.comp (PhiFun H x c Ψ s).1 := by
-  set P := pt H s with hP
-  let Pm : {P : Pt // addOrderOf P = M} := ⟨m P.1, addOrderOf_map_eq hm P.2⟩
-  have hs' : s'.1 = orb H Pm.1 := by rw [hs, pt_spec H s, image_orb]
-  rw [PhiFun_spec H x c ρ Ψ hρH hdia hneg Pm s' hs', hΨ P Pm rfl, PhiFun_val]
-  rfl
 
 def GH : Subgroup (Fb K M ≃ₐ[K] Fb K M) :=
   ((CohCarrier.GammaH M H).comap (CongruenceSubgroup.Gamma0 M).subtype).map ρ

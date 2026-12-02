@@ -231,9 +231,6 @@ def archEmbed : (InfiniteAdeleRing F)ˣ →* (AdeleRing (𝓞 F) F)ˣ :=
 def locEmbed (w : HeightOneSpectrum (𝓞 F)) : (w.adicCompletion F)ˣ →* (AdeleRing (𝓞 F) F)ˣ :=
   (Units.map (finIncl (𝓞 F) F)).comp (localUnit (𝓞 F) F w)
 
-theorem coe_archEmbed (u : (InfiniteAdeleRing F)ˣ) :
-    ((archEmbed u : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) = ((u : InfiniteAdeleRing F), 1) := rfl
-
 theorem infPart_archEmbed (u : (InfiniteAdeleRing F)ˣ) : M4aHerbrand.infPart (archEmbed (F := F) u) = u :=
   Units.ext rfl
 

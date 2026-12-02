@@ -250,11 +250,6 @@ theorem nth_app [F.IsComm] (m : ℕ) {a b : Fin n → MvPowerSeries τ k}
 
 variable {Γ : MvPowerSeries (Fin n ⊕ Fin n) k}
 
-theorem ev_add (Γ₁ Γ₂ : MvPowerSeries (Fin n ⊕ Fin n) k) {a b : Fin n → MvPowerSeries τ k}
-    (ha : ∀ i, (a i).constantCoeff = 0) (hb : ∀ i, (b i).constantCoeff = 0) :
-    ev (Γ₁ + Γ₂) a b = ev Γ₁ a b + ev Γ₂ a b :=
-  subst_add (MvFormalGroup.hasSubst_elim ha hb) _ _
-
 theorem ev_cocycle (hΓ : F.IsSymmTwoCocycle Γ) {a b c : Fin n → MvPowerSeries τ k}
     (ha : ∀ i, (a i).constantCoeff = 0) (hb : ∀ i, (b i).constantCoeff = 0)
     (hc : ∀ i, (c i).constantCoeff = 0) :
@@ -372,11 +367,6 @@ theorem ev_zero_right (hΓ : F.IsSymmTwoCocycle Γ) {a : Fin n → MvPowerSeries
 
   have := congrArg (fun t => t - ev Γ a (fun _ => 0)) key
   simpa using this
-
-theorem ev_zero_left (hΓ : F.IsSymmTwoCocycle Γ) {b : Fin n → MvPowerSeries τ k}
-    (hb : ∀ i, (b i).constantCoeff = 0) : ev Γ (fun _ => 0) b = 0 := by
-  rw [ev_symm hΓ (constantCoeff_zeroFam) hb]
-  exact ev_zero_right hΓ hb
 
 theorem ev_interchange [F.IsComm] (hΓ : F.IsSymmTwoCocycle Γ) {a b c d : Fin n → MvPowerSeries τ k}
     (ha : ∀ i, (a i).constantCoeff = 0) (hb : ∀ i, (b i).constantCoeff = 0)

@@ -191,45 +191,6 @@ theorem pts_smul_eq (O : JHNeronObjectAtP p M H hpM A hA Λ) {σ : AlgebraicClos
   show _ = barPt A ≫ Spec.map (CommRingCat.ofHom (decAut σ hσ)) ≫ s.1
   rw [O.pts_galois, hs, ← Category.assoc, specMap_comp_barPt, Category.assoc]
 
-omit [Fact p.Prime] [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] in
-theorem exists_algHom_valuationSubring_of_muCoord {t m : ℕ} (hm : 0 < m)
-    (χ : muCoord ↥A t m →ₐ[↥A] AlgebraicClosure ℚ) :
-    ∃ χA : muCoord ↥A t m →ₐ[↥A] ↥A, χ = (Algebra.ofId ↥A (AlgebraicClosure ℚ)).comp χA := by
-  classical
-
-  have hroot : ∀ g : Fin t → ZMod m, (χ (AddMonoidAlgebra.single g 1)) ^ m = 1 := by
-    intro g
-    rw [← map_pow, AddMonoidAlgebra.single_pow, one_pow]
-    have hg : m • g = 0 := by
-      funext i
-      show m • g i = 0
-      rw [nsmul_eq_mul, ZMod.natCast_self, zero_mul]
-    rw [hg]
-    exact map_one χ
-  have hmem : ∀ g : Fin t → ZMod m, χ (AddMonoidAlgebra.single g 1) ∈ A := by
-    intro g
-    have hint : IsIntegral ↥A (χ (AddMonoidAlgebra.single g 1)) := by
-      refine ⟨Polynomial.X ^ m - 1, Polynomial.monic_X_pow_sub_C 1 hm.ne', ?_⟩
-      simp only [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_one, hroot g, sub_self]
-    obtain ⟨y, hy⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ↥A) (K := AlgebraicClosure ℚ)).mp hint
-    rw [← hy]
-    exact y.2
-
-  let φ : Multiplicative (Fin t → ZMod m) →* ↥A :=
-    { toFun := fun g => ⟨χ (AddMonoidAlgebra.single (Multiplicative.toAdd g) 1), hmem _⟩
-      map_one' := Subtype.ext (by
-        show χ (AddMonoidAlgebra.single (0 : Fin t → ZMod m) 1) = 1
-        exact map_one χ)
-      map_mul' := fun g h => Subtype.ext (by
-        show χ (AddMonoidAlgebra.single (Multiplicative.toAdd (g * h)) 1) =
-          χ (AddMonoidAlgebra.single (Multiplicative.toAdd g) 1) * χ (AddMonoidAlgebra.single (Multiplicative.toAdd h) 1)
-        rw [← map_mul, AddMonoidAlgebra.single_mul_single, one_mul]
-        rfl) }
-  refine ⟨AddMonoidAlgebra.lift ↥A ↥A (Fin t → ZMod m) φ, ?_⟩
-  refine AddMonoidAlgebra.algHom_ext (fun g => ?_) (Subsingleton.elim _ _)
-  rw [AlgHom.comp_apply, AddMonoidAlgebra.lift_single, one_smul]
-  rfl
-
 theorem exists_toricSection (O : JHNeronObjectAtP p M H hpM A hA Λ) (m : ℕ) (hm : 0 < m)
     (χA : muCoord ↥A O.toricRank m →ₐ[↥A] ↥A) :
     ∃ s : SchemeHomOver Λ.σA O.g,

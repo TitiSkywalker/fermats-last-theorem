@@ -23,10 +23,6 @@ def limSub (E : ℕ → Type u) [∀ k, AddCommGroup (E k)] [∀ k, Module R (E 
     intro c a ha k
     simp only [Pi.smul_apply, map_smul, ha k]
 
-theorem mem_limSub {E : ℕ → Type u} [∀ k, AddCommGroup (E k)] [∀ k, Module R (E k)]
-    (τ : ∀ k, E (k + 1) →ₗ[R] E k) (e : ∀ k, E k) :
-    e ∈ limSub E τ ↔ ∀ k, τ k (e (k + 1)) = e k := Iff.rfl
-
 theorem apply_eq_zero_of_le {E : ℕ → Type u} [∀ k, AddCommGroup (E k)] [∀ k, Module R (E k)]
     (τ : ∀ k, E (k + 1) →ₗ[R] E k) {e : ∀ k, E k} (he : e ∈ limSub E τ) {N j : ℕ} (hj : j ≤ N)
     (hN : e N = 0) : e j = 0 := by

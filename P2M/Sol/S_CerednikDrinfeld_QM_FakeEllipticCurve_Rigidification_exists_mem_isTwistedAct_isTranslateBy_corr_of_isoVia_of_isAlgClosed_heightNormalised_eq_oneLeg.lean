@@ -182,35 +182,6 @@ end G3Aux
 
 namespace G3Aux
 
-theorem mapPt_hom_inv {R : Type} [CommRing R] {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (i : A ≅ A') (hi : i.hom ≫ f' = f) (hi' : i.inv ≫ f = f') {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (P : SchemeHomOver t f) : mapPt i.inv hi' (mapPt i.hom hi P) = P :=
-  Subtype.ext (by simp [mapPt])
-
-theorem mapPt_inv_hom {R : Type} [CommRing R] {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (i : A ≅ A') (hi : i.hom ≫ f' = f) (hi' : i.inv ≫ f = f') {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (P : SchemeHomOver t f') : mapPt i.hom hi (mapPt i.inv hi' P) = P :=
-  Subtype.ext (by simp [mapPt])
-
-open CerednikDrinfeld.QM.FakeEllipticCurve in
-
-theorem isIsogenyPair_one_of_isoVia {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-    {E E' : FakeEllipticCurve Λ N S} (i : E.A ≅ E'.A) (hi : i.hom ≫ E'.f = E.f) (h : IsoVia E E' i hi) :
-    IsIsogenyPair 1 E E' i.hom i.inv := by
-  obtain ⟨hm, ha, -⟩ := h
-  have hi' : i.inv ≫ E.f = E'.f := by rw [← hi, Iso.inv_hom_id_assoc]
-  refine ⟨hi, hi', hm, ?_, ha, ?_, ?_⟩
-  · intro T t P Q
-    have := hm t (mapPt i.inv hi' P) (mapPt i.inv hi' Q)
-    rw [mapPt_inv_hom, mapPt_inv_hom] at this
-    rw [← this, mapPt_hom_inv]
-  · intro x
-    rw [Iso.eq_inv_comp, ← Category.assoc, ← ha, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  · intro hd
-    have h1 : (⟨(((1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), hd⟩ : ↥Λ) = ⟨1, by simpa using hd⟩ := Subtype.ext (by simp)
-    rw [h1, E.act_one, E'.act_one]
-    exact ⟨i.hom_inv_id, i.inv_hom_id⟩
-
 end G3Aux
 
 namespace G3Aux

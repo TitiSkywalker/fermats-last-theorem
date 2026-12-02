@@ -160,23 +160,6 @@ namespace PeriodPair
 p2m_export "PeriodPair" "lattice ω₁ mk latticeEquivProd g₃ ω₂ indep latticeEquiv_symm_apply mk.injEq G g₂ DiscriminantNeZero jLattice ofTau ofTau_ω₁ ofTau_ω₂ scale_indep scale scale_ω₁ scale_ω₂ sublatticeIndex sublatticeQuotient"
 p2m_open "PeriodPair"
 
-theorem kw_linearIndependent_tau_one (τ : ℍ) :
-    LinearIndependent ℝ ![(τ : ℂ), (1 : ℂ)] := by
-  rw [LinearIndependent.pair_iff]
-  intro a b h
-
-  have him : (a • (τ : ℂ) + b • (1 : ℂ)).im = 0 := by rw [h]; simp
-  simp only [Complex.add_im, Complex.smul_im, Complex.one_im, smul_zero,
-    add_zero] at him
-
-  have ha : a = 0 := by
-    rcases mul_eq_zero.mp him with ha | him0
-    · exact ha
-    · exact absurd him0 (ne_of_gt τ.im_pos)
-  subst ha
-  simp only [zero_smul, zero_add, smul_eq_zero, one_ne_zero, or_false] at h
-  exact ⟨rfl, h⟩
-
 theorem kw_ofTau_latticeEquivProd_symm_apply (τ : ℍ) (p : ℤ × ℤ) :
     ((ofTau τ).latticeEquivProd.symm p : ℂ) = p.1 * (τ : ℂ) + p.2 := by
   rw [latticeEquiv_symm_apply]; simp

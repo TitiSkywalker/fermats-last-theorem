@@ -184,10 +184,6 @@ theorem exists_integral_pair₂ {k : ℤ} (a b : ModularForm (ΓH M H) k) {pa pb
   · rw [sF, sF, hF₁s, ModularForm.SL_smul_slash]
   · rw [sF, sF, hG₁s, ModularForm.SL_smul_slash]
 
-theorem intSeriesC_sub (K : Type*) [Field K] (q q' : PowerSeries ℤ) :
-    intSeriesC K (q - q') = intSeriesC K q - intSeriesC K q' := by
-  simp [intSeriesC]
-
 theorem intSeriesC_C (K : Type*) [Field K] (z : ℤ) : intSeriesC K (PowerSeries.C z) = HahnSeries.C (z : K) := by
   rw [intSeriesC, PowerSeries.map_C, eq_intCast, HahnSeries.ofPowerSeries_C]
 

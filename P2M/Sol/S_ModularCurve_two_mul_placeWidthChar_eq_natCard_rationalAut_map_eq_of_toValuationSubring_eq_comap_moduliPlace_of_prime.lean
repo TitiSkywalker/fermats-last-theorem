@@ -283,10 +283,6 @@ theorem Lb_placeRamificationJ_eq_natCard_and_evalAt_jGeomGen_eq
   show (P.ord (jGeomGen κ M' - algebraMap κ ↥(modularFunctionFieldC κ M') (P.evalAt (jGeomGen κ M')))).toNat = _
   rw [hev, hordP, Int.toNat_natCast]
 
-theorem Le_two_mul_div_eq {J F s : ℕ} (hF : 0 < F) (h : F * s = 2 * J) (hs : 2 ∣ s) :
-    2 * (J / F) = s ∧ J / F = s / 2 :=
-  ⟨(congrArg (2 * ·) (nat_div_eq_div_two hF h)).trans (Nat.mul_div_cancel' hs), nat_div_eq_div_two hF h⟩
-
 end Interface
 
 end HwCurve

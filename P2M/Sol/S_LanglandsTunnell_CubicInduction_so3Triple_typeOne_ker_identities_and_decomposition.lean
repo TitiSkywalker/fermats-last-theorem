@@ -37,37 +37,6 @@ theorem mem_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
     (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
     (hNM : N ≤ M₀) (w : W) : w ∈ orthoIn M₀ N B hlin hNM ↔ w ∈ M₀ ∧ ∀ n ∈ N, B w n = 0 := Iff.rfl
 
-theorem orthoIn_mapsTo (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hNM : N ≤ M₀) (admD : W → W) (hDM : ∀ w ∈ M₀, admD w ∈ M₀) (hDN : ∀ n ∈ N, admD n ∈ N)
-    (hskew : ∀ w ∈ M₀, ∀ w' ∈ M₀, B (admD w) w' = - B w (admD w')) :
-    ∀ w ∈ orthoIn M₀ N B hlin hNM, admD w ∈ orthoIn M₀ N B hlin hNM := by
-  intro w hw
-  refine ⟨hDM w hw.1, fun n hn => ?_⟩
-  rw [hskew w hw.1 n (hNM hn), hw.2 (admD n) (hDN n hn), neg_zero]
-
-theorem orthoIn_mapsTo_of_isometry (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hNM : N ≤ M₀) (T : W → W) (hTM : ∀ w ∈ M₀, T w ∈ M₀) (hTN : ∀ n ∈ N, ∃ n' ∈ N, T n' = n)
-    (hTB : ∀ w ∈ M₀, ∀ w' ∈ M₀, B (T w) (T w') = B w w') :
-    ∀ w ∈ orthoIn M₀ N B hlin hNM, T w ∈ orthoIn M₀ N B hlin hNM := by
-  intro w hw
-  refine ⟨hTM w hw.1, fun n hn => ?_⟩
-  obtain ⟨n', hn', rfl⟩ := hTN n hn
-  rw [hTB w hw.1 n' (hNM hn')]
-  exact hw.2 n' hn'
-
-theorem eq_zero_of_mem_orthoIn {Z : Type*} [AddCommGroup Z] (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hNM : N ≤ M₀) (hpos : ∀ w ∈ M₀, w ≠ 0 → 0 < (B w w).re) (Λ : W → Z)
-    (hker : ∀ w ∈ M₀, Λ w = 0 → w ∈ N) :
-    ∀ w ∈ orthoIn M₀ N B hlin hNM, Λ w = 0 → w = 0 := by
-  intro w hw hΛ
-  by_contra hne
-  have h := hpos w hw.1 hne
-  rw [hw.2 w (hker w hw.1 hΛ), Complex.zero_re] at h
-  exact lt_irrefl _ h
-
 theorem exists_ne_zero_mem_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
     (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
     (hsymm : ∀ w ∈ M₀, ∀ w' ∈ M₀, B w' w = (starRingEnd ℂ) (B w w'))
@@ -138,16 +107,6 @@ theorem exists_ne_zero_mem_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → �
   obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hnebot
   exact ⟨(x : W), hker x (LinearMap.mem_ker.1 hx), fun h => hx0 (Subtype.ext h)⟩
 
-theorem eq_zero_of_mem_inf_orthoIn (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hpos : ∀ w ∈ M₀, w ≠ 0 → 0 < (B w w).re)
-    (hNM : N ≤ M₀) {w : W} (hwN : w ∈ N) (hwP : w ∈ orthoIn M₀ N B hlin hNM) : w = 0 := by
-  obtain ⟨hwM, hperp⟩ := (mem_orthoIn M₀ N B hlin hNM w).1 hwP
-  by_contra hne
-  have h := hpos w hwM hne
-  rw [hperp w hwN, Complex.zero_re] at h
-  exact lt_irrefl _ h
-
 theorem sup_orthoIn_eq (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
     (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
     (hsymm : ∀ w ∈ M₀, ∀ w' ∈ M₀, B w' w = (starRingEnd ℂ) (B w w'))
@@ -167,78 +126,6 @@ theorem sup_orthoIn_eq (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
   have := hpos w hwM hw0
   rw [hself, Complex.zero_re] at this
   exact lt_irrefl _ this
-
-theorem orthoIn_mapsTo_comp (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hNM : N ≤ M₀) (T₁ T₂ : W → W)
-    (h₁ : ∀ w ∈ orthoIn M₀ N B hlin hNM, T₁ w ∈ orthoIn M₀ N B hlin hNM)
-    (h₂ : ∀ w ∈ orthoIn M₀ N B hlin hNM, T₂ w ∈ orthoIn M₀ N B hlin hNM) :
-    ∀ w ∈ orthoIn M₀ N B hlin hNM, T₁ (T₂ w) ∈ orthoIn M₀ N B hlin hNM :=
-  fun w hw => h₁ _ (h₂ w hw)
-
-theorem exists_mem_orthoIn_map_eq_of_killed {Z : Type*} [AddCommGroup Z] [Module ℂ Z]
-    (M₀ : Submodule ℂ W) (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hsymm : ∀ w ∈ M₀, ∀ w' ∈ M₀, B w' w = (starRingEnd ℂ) (B w w'))
-    (hpos : ∀ w ∈ M₀, w ≠ 0 → 0 < (B w w).re)
-    [FiniteDimensional ℂ M₀] (Φ : W →ₗ[ℂ] Z) (δ : W → W) (δ' : Z → Z)
-    (hδM : ∀ x ∈ M₀, δ x ∈ M₀)
-    (hδP : ∀ x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right,
-      δ x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right)
-    (hcomm : ∀ x ∈ M₀, Φ (δ x) = δ' (Φ x))
-    {v₀ : Z} (hv : ∃ y ∈ M₀, Φ y = v₀) (hkill : δ' v₀ = 0) :
-    ∃ x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right, Φ x = v₀ ∧ δ x = 0 := by
-  obtain ⟨y, hy, rfl⟩ := hv
-  have hdec := sup_orthoIn_eq M₀ (LinearMap.ker Φ ⊓ M₀) B hlin hsymm hpos inf_le_right
-  rw [← hdec] at hy
-  obtain ⟨n, hn, x, hx, rfl⟩ := Submodule.mem_sup.1 hy
-  have hnK : Φ n = 0 := LinearMap.mem_ker.1 (Submodule.mem_inf.1 hn).1
-  have hxM : x ∈ M₀ := ((mem_orthoIn M₀ _ B hlin inf_le_right x).1 hx).1
-  have hΦx : Φ x = Φ (n + x) := by rw [map_add, hnK, zero_add]
-  refine ⟨x, hx, hΦx, ?_⟩
-  have hδx : δ x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right := hδP x hx
-  have hδK : δ x ∈ LinearMap.ker Φ ⊓ M₀ := by
-    refine Submodule.mem_inf.2 ⟨LinearMap.mem_ker.2 ?_, hδM x hxM⟩
-    rw [hcomm x hxM, hΦx, hkill]
-  exact eq_zero_of_mem_inf_orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin hpos inf_le_right hδK hδx
-
-theorem exists_mem_orthoIn_map_eq_of_killed' {Z : Type*} [AddCommGroup Z] [Module ℂ Z]
-    (M₀ admE : Submodule ℂ W) (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hsymm : ∀ w ∈ M₀, ∀ w' ∈ M₀, B w' w = (starRingEnd ℂ) (B w w'))
-    (hpos : ∀ w ∈ M₀, w ≠ 0 → 0 < (B w w).re)
-    (hEM : admE ≤ M₀) [FiniteDimensional ℂ admE] (Φ : W →ₗ[ℂ] Z) (δ : W → W) (δ' : Z → Z)
-    (hδM : ∀ x ∈ M₀, δ x ∈ M₀)
-    (hδP : ∀ x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right,
-      δ x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right)
-    (hcomm : ∀ x ∈ M₀, Φ (δ x) = δ' (Φ x))
-    (hproj : ∀ z ∈ LinearMap.ker Φ ⊓ M₀, ∃ e ∈ LinearMap.ker Φ ⊓ admE, ∀ x ∈ admE, B x z = B x e)
-    {v₀ : Z} (hv : ∃ y ∈ admE, Φ y = v₀) (hkill : δ' v₀ = 0) :
-    ∃ x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right, Φ x = v₀ ∧ δ x = 0 := by
-  obtain ⟨y, hy, rfl⟩ := hv
-  have hlinE : ∀ (z : ℂ), ∀ w₁ ∈ admE, ∀ w₂ ∈ admE, ∀ w' ∈ admE, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w' :=
-    fun z w₁ h₁ w₂ h₂ w' h' => hlin z w₁ (hEM h₁) w₂ (hEM h₂) w' (hEM h')
-  have hsymmE : ∀ w ∈ admE, ∀ w' ∈ admE, B w' w = (starRingEnd ℂ) (B w w') :=
-    fun w hw w' hw' => hsymm w (hEM hw) w' (hEM hw')
-  have hposE : ∀ w ∈ admE, w ≠ 0 → 0 < (B w w).re := fun w hw => hpos w (hEM hw)
-  have hdec := sup_orthoIn_eq admE (LinearMap.ker Φ ⊓ admE) B hlinE hsymmE hposE inf_le_right
-  rw [← hdec] at hy
-  obtain ⟨n, hn, x, hx, rfl⟩ := Submodule.mem_sup.1 hy
-  obtain ⟨hxE, hxperp⟩ := (mem_orthoIn admE _ B hlinE inf_le_right x).1 hx
-  have hnK : Φ n = 0 := LinearMap.mem_ker.1 (Submodule.mem_inf.1 hn).1
-  have hΦx : Φ x = Φ (n + x) := by rw [map_add, hnK, zero_add]
-
-  have hxW : x ∈ orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin inf_le_right := by
-    refine (mem_orthoIn M₀ _ B hlin inf_le_right x).2 ⟨hEM hxE, fun z hz => ?_⟩
-    obtain ⟨e, he, hpair⟩ := hproj z hz
-    rw [hpair x hxE]
-    exact hxperp e he
-  refine ⟨x, hxW, hΦx, ?_⟩
-  have hδx := hδP x hxW
-  have hδK : δ x ∈ LinearMap.ker Φ ⊓ M₀ := by
-    refine Submodule.mem_inf.2 ⟨LinearMap.mem_ker.2 ?_, hδM x (hEM hxE)⟩
-    rw [hcomm x (hEM hxE), hΦx, hkill]
-  exact eq_zero_of_mem_inf_orthoIn M₀ (LinearMap.ker Φ ⊓ M₀) B hlin hpos inf_le_right hδK hδx
 
 theorem orthoIn_mapsTo_of_symm (M₀ N : Submodule ℂ W) (B : W → W → ℂ)
     (hlin : ∀ (z : ℂ), ∀ w₁ ∈ M₀, ∀ w₂ ∈ M₀, ∀ w' ∈ M₀, B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
@@ -887,151 +774,9 @@ theorem triplet (F : Submodule ℂ V) [FiniteDimensional ℂ F] (J₁ J₂ J₃ 
 
 end SO3
 
-theorem fin3_cases' (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> simp
-
 section TripletBasis
 
 open Module
-
-theorem exists_tripletBasis
-    (W : Type*) [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
-    (ρ : Fin 3 → Fin 3 → (W →ₗ[ℂ] W))
-    (hanti : ∀ (i j : Fin 3) (x : W), ρ j i x = -ρ i j x)
-    (hrel₁ : ∀ x : W, ρ 0 1 (ρ 0 2 x) - ρ 0 2 (ρ 0 1 x) = -ρ 1 2 x)
-    (hrel₂ : ∀ x : W, ρ 0 1 (ρ 1 2 x) - ρ 1 2 (ρ 0 1 x) = ρ 0 2 x)
-    (hrel₃ : ∀ x : W, ρ 0 2 (ρ 1 2 x) - ρ 1 2 (ρ 0 2 x) = -ρ 0 1 x)
-    (hcas : ∀ x : W, ρ 0 1 (ρ 0 1 x) + ρ 0 2 (ρ 0 2 x) + ρ 1 2 (ρ 1 2 x) = -((2 : ℂ) • x))
-    (B : W → W → ℂ)
-    (hlin : ∀ (z : ℂ) (w₁ w₂ w' : W), B (z • w₁ + w₂) w' = z * B w₁ w' + B w₂ w')
-    (hsymm : ∀ w w' : W, B w' w = (starRingEnd ℂ) (B w w'))
-    (hpos : ∀ w : W, w ≠ 0 → 0 < (B w w).re)
-    (hskew : ∀ (i j : Fin 3) (x y : W), B (ρ i j x) y = -B x (ρ i j y)) :
-    ∃ (m : ℕ) (b : Module.Basis (Fin m × Fin 3) ℂ W), ∀ (i j : Fin 3) (t : Fin m) (c : Fin 3),
-      ρ i j (b (t, c)) = ∑ d : Fin 3, ((Matrix.single i j (1 : ℂ) - Matrix.single j i 1 : Matrix (Fin 3) (Fin 3) ℂ) d c) • b (t, d) := by
-  classical
-
-  set J₁ := ρ 1 2 with hJ₁
-  set J₂ := ρ 0 2 with hJ₂
-  set J₃ := ρ 0 1 with hJ₃
-  have h12 : ∀ f ∈ (⊤ : Submodule ℂ W), J₁ (J₂ f) - J₂ (J₁ f) = J₃ f := fun f _ => by
-    have := hrel₃ f; rw [hJ₁, hJ₂, hJ₃]; linear_combination (norm := module) (-1 : ℂ) • this
-  have h23 : ∀ f ∈ (⊤ : Submodule ℂ W), J₂ (J₃ f) - J₃ (J₂ f) = J₁ f := fun f _ => by
-    have := hrel₁ f; rw [hJ₁, hJ₂, hJ₃]; linear_combination (norm := module) (-1 : ℂ) • this
-  have h31 : ∀ f ∈ (⊤ : Submodule ℂ W), J₃ (J₁ f) - J₁ (J₃ f) = J₂ f := fun f _ => by
-    have := hrel₂ f; rw [hJ₁, hJ₂, hJ₃]; exact this
-  have hcas' : ∀ f ∈ (⊤ : Submodule ℂ W), J₁ (J₁ f) + J₂ (J₂ f) + J₃ (J₃ f) = (-2 : ℂ) • f := fun f _ => by
-    have := hcas f; rw [hJ₁, hJ₂, hJ₃]; linear_combination (norm := module) this
-  have hT := triplet (⊤ : Submodule ℂ W) J₁ J₂ J₃ (fun _ _ => Submodule.mem_top) (fun _ _ => Submodule.mem_top)
-    (fun _ _ => Submodule.mem_top) h12 h23 h31 hcas' B (fun z w₁ _ w₂ _ w' _ => hlin z w₁ w₂ w')
-    (fun w _ w' _ => hsymm w w') (fun w _ hw => hpos w hw)
-    (fun x _ y _ => by rw [hJ₁]; exact hskew 1 2 x y) (fun x _ y _ => by rw [hJ₂]; exact hskew 0 2 x y)
-    (fun x _ y _ => by rw [hJ₃]; exact hskew 0 1 x y)
-  obtain ⟨hT1, hT2⟩ := hT
-
-  have hker : ∀ h : W, J₃ h = 0 →
-      J₁ (J₁ h) = -h ∧ J₂ (J₂ h) = -h ∧ J₁ (J₂ h) = 0 ∧ J₂ (J₁ h) = 0 ∧ J₃ (J₂ h) = -J₁ h ∧ J₃ (J₁ h) = J₂ h :=
-    fun h h3 => by
-    obtain ⟨a, b', c, d⟩ := hT1 h Submodule.mem_top h3
-    refine ⟨a, b', c, d, ?_, ?_⟩
-    · have := h23 h Submodule.mem_top; rw [h3, map_zero] at this
-      linear_combination (norm := module) (-1 : ℂ) • this
-    · have := h31 h Submodule.mem_top; rw [h3, map_zero, sub_zero] at this; exact this
-
-  let Kr : Submodule ℂ W := LinearMap.ker J₃
-  let bK := Module.finBasis ℂ Kr
-  let m := Module.finrank ℂ Kr
-  let hv : Fin m → W := fun t => (bK t : W)
-  have hv3 : ∀ t, J₃ (hv t) = 0 := fun t => (bK t).2
-
-  let v : Fin m × Fin 3 → W := fun tc => if tc.2 = 0 then J₂ (hv tc.1) else if tc.2 = 1 then J₁ (hv tc.1) else hv tc.1
-  have v0 : ∀ t, v (t, 0) = J₂ (hv t) := fun t => rfl
-  have v1 : ∀ t, v (t, 1) = J₁ (hv t) := fun t => rfl
-  have v2 : ∀ t, v (t, 2) = hv t := fun t => rfl
-
-  have hsum : ∀ g : Fin m × Fin 3 → ℂ, ∑ tc, g tc • v tc =
-      J₂ (∑ t, g (t, 0) • hv t) + J₁ (∑ t, g (t, 1) • hv t) + ∑ t, g (t, 2) • hv t := by
-    intro g
-    rw [Fintype.sum_prod_type]
-    simp only [Fin.sum_univ_three, v0, v1, v2, map_sum, map_smul, Finset.sum_add_distrib]
-  have hkerA : ∀ (a : Fin m → ℂ), J₃ (∑ t, a t • hv t) = 0 := fun a => by
-    rw [map_sum]; exact Finset.sum_eq_zero fun t _ => by rw [map_smul, hv3, smul_zero]
-
-  have hli : LinearIndependent ℂ v := by
-    rw [Fintype.linearIndependent_iff]
-    intro g hg
-    rw [hsum] at hg
-    set A₀ := ∑ t, g (t, 0) • hv t with hA₀
-    set A₁ := ∑ t, g (t, 1) • hv t with hA₁
-    set A₂ := ∑ t, g (t, 2) • hv t with hA₂
-    have k₀ := hker A₀ (hkerA _)
-    have k₁ := hker A₁ (hkerA _)
-    have k₂ := hker A₂ (hkerA _)
-
-    have e2 : A₂ = 0 := by
-      have h := congrArg (fun w => w + J₃ (J₃ w)) hg
-      simp only [map_add, map_zero, add_zero] at h
-      rw [k₀.2.2.2.2.1, k₁.2.2.2.2.2, map_neg, k₀.2.2.2.2.2, k₁.2.2.2.2.1, hkerA, map_zero] at h
-
-      linear_combination (norm := module) h
-    have hg' : J₂ A₀ + J₁ A₁ = 0 := by rw [e2, add_zero] at hg; exact hg
-    have e0 : A₀ = 0 := by
-      have h := congrArg J₂ hg'
-      rw [map_add, k₀.2.1, k₁.2.2.2.1, map_zero, add_zero, neg_eq_zero] at h; exact h
-    have e1 : A₁ = 0 := by
-      have h := congrArg J₁ hg'
-      rw [map_add, k₀.2.2.1, k₁.1, map_zero, zero_add, neg_eq_zero] at h; exact h
-
-    have hind : ∀ (c : Fin 3) (a : Fin m → ℂ), (∑ t, a t • hv t) = 0 → ∀ t, a t = 0 := by
-      intro c a ha t
-      have : (∑ t, a t • bK t : Kr) = 0 := by
-        apply Subtype.ext
-        rw [Submodule.coe_sum]; simp only [Submodule.coe_smul]; exact ha
-      exact Fintype.linearIndependent_iff.1 bK.linearIndependent a this t
-    rintro ⟨t, c⟩
-    rcases KSpec.fin3_cases' c with rfl | rfl | rfl
-    · exact hind 0 _ e0 t
-    · exact hind 1 _ e1 t
-    · exact hind 2 _ e2 t
-
-  have hsp : ⊤ ≤ Submodule.span ℂ (Set.range v) := by
-    intro x _
-    obtain ⟨h0k, h1k, h2k, hx⟩ := hT2 x Submodule.mem_top
-
-    have hexp : ∀ h : W, J₃ h = 0 → ∃ a : Fin m → ℂ, h = ∑ t, a t • hv t := by
-      intro h hh
-      refine ⟨fun t => bK.repr ⟨h, hh⟩ t, ?_⟩
-      have := congrArg Subtype.val (bK.sum_repr ⟨h, hh⟩)
-      rw [Submodule.coe_sum] at this
-      simp only [Submodule.coe_smul] at this
-      exact this.symm
-    obtain ⟨a0, ha0⟩ := hexp _ h0k
-    obtain ⟨a1, ha1⟩ := hexp _ h1k
-    obtain ⟨a2, ha2⟩ := hexp _ h2k
-    rw [hx, ha0, ha1, ha2]
-    refine Submodule.add_mem _ (Submodule.add_mem _ ?_ ?_) ?_
-    · rw [map_sum]; refine Submodule.sum_mem _ fun t _ => ?_
-      rw [map_smul]; exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨(t, 0), v0 t⟩)
-    · rw [map_sum]; refine Submodule.sum_mem _ fun t _ => ?_
-      rw [map_smul]; exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨(t, 1), v1 t⟩)
-    · refine Submodule.sum_mem _ fun t _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨(t, 2), v2 t⟩)
-  let b : Module.Basis (Fin m × Fin 3) ℂ W := Module.Basis.mk hli hsp
-  have hb : ∀ tc, b tc = v tc := fun tc => Module.Basis.mk_apply hli hsp tc
-  refine ⟨m, b, fun i j t c => ?_⟩
-  obtain ⟨k11, k22, k12, k21, k32, k31⟩ := hker (hv t) (hv3 t)
-  have k3 := hv3 t
-  have a10 : ∀ x, ρ 1 0 x = -J₃ x := fun x => by rw [hanti 0 1 x]
-  have a20 : ∀ x, ρ 2 0 x = -J₂ x := fun x => by rw [hanti 0 2 x]
-  have a21 : ∀ x, ρ 2 1 x = -J₁ x := fun x => by rw [hanti 1 2 x]
-  have adiag : ∀ (i : Fin 3) (x : W), ρ i i x = 0 := fun i x => by
-    have h := hanti i i x
-    have h2 : (2 : ℂ) • ρ i i x = 0 := by rw [two_smul]; nth_rewrite 1 [h]; exact neg_add_cancel _
-    exact (smul_eq_zero.1 h2).resolve_left (by norm_num)
-  have e3 : ∀ x, ρ 0 1 x = J₃ x := fun x => by rw [hJ₃]
-  have e2 : ∀ x, ρ 0 2 x = J₂ x := fun x => by rw [hJ₂]
-  have e1 : ∀ x, ρ 1 2 x = J₁ x := fun x => by rw [hJ₁]
-  fin_cases i <;> fin_cases j <;> fin_cases c <;>
-    simp [hb, v0, v1, v2, Fin.sum_univ_three, Matrix.single_apply, adiag, a10, a20, a21, e1, e2, e3,
-      k11, k22, k12, k21, k32, k31, k3]
 
 end TripletBasis
 

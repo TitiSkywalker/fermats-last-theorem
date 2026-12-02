@@ -158,15 +158,6 @@ theorem intSeriesC_e46Int_ne_zero : intSeriesC K e46Int ≠ 0 := by
     PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_e46Int, map_one] at h1
   exact one_ne_zero h1
 
-theorem intSeriesC_deltaInt_ne_zero : intSeriesC K deltaInt ≠ 0 := by
-  intro h
-  have h1 := congrArg (fun z : LaurentSeries K => z.coeff 1) h
-  simp only [intSeriesC, HahnSeries.coeff_zero] at h1
-  rw [show (1 : ℤ) = ((1 : ℕ) : ℤ) from rfl, ofPowerSeries_apply_coeff, PowerSeries.coeff_map, deltaInt,
-    show (1 : ℕ) = 0 + 1 from rfl, PowerSeries.coeff_succ_X_mul,
-    PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_dedekindEtaUnit, map_one] at h1
-  exact one_ne_zero h1
-
 theorem thetaL_jqModC_ne_zero : thetaL K (jqModC K) ≠ 0 := by
   intro h
   have h1 := thetaL_jqModC_mul_delta K

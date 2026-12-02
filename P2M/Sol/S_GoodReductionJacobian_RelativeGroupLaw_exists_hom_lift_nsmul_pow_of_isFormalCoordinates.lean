@@ -72,14 +72,6 @@ theorem mapPt_mul_of_affine {A' : Scheme.{0}} {f' : A' ⟶ Spec (CommRingCat.of 
   rw [← mapPt_schemeHomOverComp, L.mul_natural, L'.mul_natural, key, mapPt_schemeHomOverComp,
     mapPt_schemeHomOverComp]
 
-theorem hom_eq_of_affine {Y : Scheme.{0}} (u v : A ⟶ Y)
-    (h : ∀ (C : Type) [CommRing C] [Algebra R C] (P : SchemeHomOver (Scheme.specOver (𝒪 := R) C) f),
-      P.1 ≫ u = P.1 ≫ v) : u = v := by
-  refine A.affineOpenCover.openCover.hom_ext _ _ fun i => ?_
-  change A.affineOpenCover.f i ≫ u = A.affineOpenCover.f i ≫ v
-  obtain ⟨inst, ht⟩ := exists_algebra_eq_specOver (A.affineOpenCover.X i) (A.affineOpenCover.f i ≫ f)
-  exact @h _ _ inst ⟨A.affineOpenCover.f i, ht⟩
-
 theorem RelativeGroupLaw.eq_one_of_mul_self (L : RelativeGroupLaw R f) {T : Scheme.{0}}
     (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) (h : L.mul t x x = x) : x = L.one t := by
   calc x = L.mul t (L.one t) x := (L.one_mul t x).symm
@@ -228,22 +220,6 @@ theorem exists_algebra_quotient_isScalarTower {B B₀ : Type} [CommRing B] [Comm
   rw [this, Ideal.quotientMap_mk]
 
 variable {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
-
-theorem pushPt_nsmulPt (L : RelativeGroupLaw R f) (u : A ⟶ A) (hu : u ≫ f = f)
-    (hhom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      pushPt u hu (L.mul t P Q) = L.mul t (pushPt u hu P) (pushPt u hu Q))
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (m : ℕ) (P : SchemeHomOver t f) :
-    pushPt u hu (nsmulPt L t m P) = nsmulPt L t m (pushPt u hu P) := by
-  induction m with
-  | zero =>
-      change pushPt u hu (L.one t) = L.one t
-      apply RelativeGroupLaw.eq_one_of_mul_self
-      have := hhom t (L.one t) (L.one t)
-      rw [L.one_mul] at this
-      exact this.symm
-  | succ m ih =>
-      change pushPt u hu (L.mul t (nsmulPt L t m P) P) = L.mul t (nsmulPt L t m (pushPt u hu P)) (pushPt u hu P)
-      rw [hhom, ih]
 
 end reductionHelpers
 

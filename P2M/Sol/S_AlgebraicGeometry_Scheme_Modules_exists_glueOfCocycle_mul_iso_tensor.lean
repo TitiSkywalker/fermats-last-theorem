@@ -27,30 +27,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules.GlueOfCocycle"
 
 variable {X : Scheme.{u}} {M : X.Modules}
 
-theorem map_smul' {A B : X.Opens} (h : B ≤ A) (r : Γ(X, A)) (m : Γ(M, A)) :
-    M.presheaf.map (homOfLE h).op (r • m) = X.presheaf.map (homOfLE h).op r • M.presheaf.map (homOfLE h).op m :=
-  Scheme.Modules.map_smul M _ r m
-
-theorem map_map {A B C : X.Opens} (hBA : B ≤ A) (hCB : C ≤ B) (m : Γ(M, A)) :
-    M.presheaf.map (homOfLE hCB).op (M.presheaf.map (homOfLE hBA).op m) = M.presheaf.map (homOfLE (hCB.trans hBA)).op m := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp]; rfl
-
-theorem map_refl {A : X.Opens} (m : Γ(M, A)) : M.presheaf.map (homOfLE (le_refl A)).op m = m := by
-  rw [Subsingleton.elim (homOfLE (le_refl A)) (𝟙 A), op_id, M.presheaf.map_id]; rfl
-
-theorem isFrameOn_unit_smul_map {A W : X.Opens} (hW : W ≤ A) {s : Γ(M, A)} (hs : IsFrameOn s A)
-    (g : Γ(X, W)) (hg : IsUnit g) : IsFrameOn (g • M.presheaf.map (homOfLE hW).op s) W := by
-  intro W' hW'W _
-  have hg' : IsUnit (X.presheaf.map (homOfLE hW'W).op g) := hg.map _
-  obtain ⟨v, hv⟩ := hg'
-  have hb := hs (hW'W.trans hW) (hW'W.trans hW)
-  have hcomp : (fun a : Γ(X, W') => a • M.presheaf.map (homOfLE hW'W).op (g • M.presheaf.map (homOfLE hW).op s)) =
-      (fun a : Γ(X, W') => a • M.presheaf.map (homOfLE (hW'W.trans hW)).op s) ∘ (fun a => a * ↑v) := by
-    funext a
-    simp only [Function.comp_apply, map_smul', map_map, ← hv, smul_smul]
-  rw [hcomp]
-  exact hb.comp (Units.mulRight_bijective v)
-
 end AlgebraicGeometry.Scheme.Modules.GlueRecon
 
 namespace AlgebraicGeometry

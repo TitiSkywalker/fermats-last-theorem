@@ -22,12 +22,6 @@ variable {N' : ℕ} [NeZero N'] {k : ℤ}
 
 abbrev V (N' : ℕ) (k : ℤ) := CuspForm (CongruenceSubgroup.Gamma0 N') k
 
-theorem isAddTorsionFree_V (N' : ℕ) (k : ℤ) : IsAddTorsionFree (V N' k) where
-  nsmul_right_injective n hn a b hab := by
-    have h : (n : ℂ) • a = (n : ℂ) • b := by
-      simpa only [Nat.cast_smul_eq_nsmul] using hab
-    exact smul_right_injective _ (Nat.cast_ne_zero.mpr hn) h
-
 theorem hΓ (N' : ℕ) :
     (1 : ℝ) ∈ (Subgroup.map (Matrix.SpecialLinearGroup.mapGL ℝ)
       (CongruenceSubgroup.Gamma0 N')).strictPeriods :=
@@ -39,13 +33,6 @@ theorem qCoeff_add (f g : V N' k) (n : ℕ) :
     ModularFormClass.qCoeff (⇑f + ⇑g) n = ModularFormClass.qCoeff f n + ModularFormClass.qCoeff g n := by
   unfold ModularFormClass.qCoeff
   rw [ModularForm.qExpansion_add one_pos (hΓ N') f g, map_add]
-
-omit [NeZero N'] in
-
-theorem qCoeff_smul (c : ℂ) (f : V N' k) (n : ℕ) :
-    ModularFormClass.qCoeff (c • ⇑f) n = c * ModularFormClass.qCoeff f n := by
-  unfold ModularFormClass.qCoeff
-  rw [ModularForm.qExpansion_smul one_pos (hΓ N') c f, map_smul, smul_eq_mul]
 
 abbrev L (N' : ℕ) (k : ℤ) := ↥(CuspForm.intLattice N' k)
 
@@ -86,15 +73,6 @@ noncomputable def actL {S₀ : Set ℕ} (hk : 1 ≤ k) (t : heckeAlgebra N' k S�
 
 @[scoped simp] theorem coe_actL {S₀ : Set ℕ} (hk : 1 ≤ k) (t : heckeAlgebra N' k S₀) (f : L N' k) :
     ((actL hk t f : L N' k) : V N' k) = (t : Module.End ℂ (V N' k)) (f : V N' k) := rfl
-
-theorem actL_mul {S₀ : Set ℕ} (hk : 1 ≤ k) (t s : heckeAlgebra N' k S₀) :
-    actL hk (t * s) = actL hk t ∘ₗ actL hk s := by
-  ext f
-  rfl
-
-theorem actL_comm {S₀ : Set ℕ} (hk : 1 ≤ k) (t s : heckeAlgebra N' k S₀) :
-    actL hk t ∘ₗ actL hk s = actL hk s ∘ₗ actL hk t := by
-  rw [← actL_mul, ← actL_mul, mul_comm]
 
 theorem ic_heckeT {S₀ : Set ℕ} (hk : 1 ≤ k) (hk2 : 2 ≤ k) {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N')
     (hℓS : ℓ ∉ S₀) (f : L N' k) (n : ℕ) :

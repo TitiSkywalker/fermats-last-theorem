@@ -151,11 +151,6 @@ noncomputable def qChar {H : Type} [Group H] {Z : Type} [AddCommGroup Z] [Module
   (Units.map ((algebraMap ↥Kp C : ↥Kp →+* C) : ↥Kp →* C)).comp
     (AddMonoidHom.toMultiplicative (qx.toAddMonoidHom.comp (Φ.comp (MonoidHom.toAdditive (Abelianization.of (G := H))))))
 
-theorem qChar_apply {H : Type} [Group H] {Z : Type} [AddCommGroup Z] [Module ℤ Z] {C : Type} [Field C] [Algebra ℚ C]
-    (Kp : IntermediateField ℚ C)
-    (Φ : Additive (Abelianization H) →+ Z) (qx : Z →ₗ[ℤ] Additive (↥Kp)ˣ) (β : H) :
-    ((qChar Kp Φ qx β : Cˣ) : C) = (((Additive.toMul (qx (Φ (Additive.ofMul (Abelianization.of β)))) : (↥Kp)ˣ) : ↥Kp) : C) := rfl
-
 noncomputable def qCharInv {H : Type} [Group H] {Z : Type} [AddCommGroup Z] [Module ℤ Z] {C : Type} [Field C] [Algebra ℚ C]
     (Kp : IntermediateField ℚ C)
     (Φ : Additive (Abelianization H) →+ Z) (qx : Z →ₗ[ℤ] Additive (↥Kp)ˣ) : H →* Cˣ :=
@@ -172,27 +167,6 @@ end Skel
 
 noncomputable section
 namespace ProjS1
-
-theorem lift_toMul_eq_one_of_mem_closure {H A : Type} [Group H] [CommGroup A] (Q : H →* A) (S : Set H)
-    (hS : ∀ g ∈ S, Q g = 1) (x : Additive (Abelianization H))
-    (hx : x ∈ AddSubgroup.closure ((fun g : H => Additive.ofMul (Abelianization.of g)) '' S)) :
-    Abelianization.lift Q (Additive.toMul x) = 1 := by
-  induction hx using AddSubgroup.closure_induction with
-  | mem x hx =>
-    obtain ⟨g, hg, rfl⟩ := hx
-    rw [toMul_ofMul, Abelianization.lift_apply_of]
-    exact hS g hg
-  | zero => simp
-  | add x y _ _ hx hy => rw [toMul_add, map_mul, hx, hy, one_mul]
-  | neg x _ hx => rw [toMul_neg, map_inv, hx, inv_one]
-
-theorem apply_apply_eq_one_of_mem_closure {H A : Type} [Group H] [CommGroup A] (Q : H →* H →* A) (S : Set H)
-    (hS : ∀ g ∈ S, ∀ b : H, Q g b = 1) (x : Additive (Abelianization H))
-    (hx : x ∈ AddSubgroup.closure ((fun g : H => Additive.ofMul (Abelianization.of g)) '' S))
-    (h : H) (hh : Additive.ofMul (Abelianization.of h) = x) (b : H) : Q h b = 1 := by
-  have hsuff := lift_toMul_eq_one_of_mem_closure Q S (fun g hg => MonoidHom.ext (hS g hg)) x hx
-  rw [← hh, toMul_ofMul, Abelianization.lift_apply_of] at hsuff
-  rw [hsuff, MonoidHom.one_apply]
 
 section PUTree
 

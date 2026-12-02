@@ -85,20 +85,6 @@ attribute [local instance] NumberField.AdelicHaar.glBorel AutomorphicForm.centra
 open LanglandsTunnell.CubicInduction (diagUnits2)
 
 namespace H5ASMw47
-theorem affine_combine {ι κ : Type*} (s : Finset ι) (t : Finset κ) (R AL BL c₀ : ℂ) (coeff : κ → ℂ)
-    (AK BK : ι → κ → ℂ) :
-    (R * AL + BL) - c₀ * ∑ i ∈ s, ∑ j ∈ t, coeff j * (R * AK i j + BK i j) =
-      R * (AL - c₀ * ∑ i ∈ s, ∑ j ∈ t, coeff j * AK i j) + (BL - c₀ * ∑ i ∈ s, ∑ j ∈ t, coeff j * BK i j) := by
-  have e1 : ∑ i ∈ s, ∑ j ∈ t, coeff j * (R * AK i j + BK i j) =
-      R * (∑ i ∈ s, ∑ j ∈ t, coeff j * AK i j) + ∑ i ∈ s, ∑ j ∈ t, coeff j * BK i j := by
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    ring
-  rw [e1]
-  ring
-
 theorem affine_unique {A B A' B' : ℂ} {R₀ : ℝ}
     (h : ∀ R : ℝ, R₀ ≤ R → (R : ℂ) * A + B = (R : ℂ) * A' + B') : A = A' ∧ B = B' := by
   have h0 := h R₀ le_rfl
@@ -245,30 +231,6 @@ theorem isRegularSemisimple_map_of_diagonal {K A : Type*} [Field K] [CommRing A]
 end H5ASMw47
 
 namespace H5ASMw47
-theorem isHaarMeasure_archHaarK' (K : Type) [Field K] [NumberField K] :
-    @Measure.IsHaarMeasure (GL (Fin 2) (InfiniteAdeleRing K)) _ _
-      (AutomorphicForm.glBorelOf (InfiniteAdeleRing K)) (AutomorphicForm.archHaarK K) := by
-  letI := AutomorphicForm.glBorelOf (InfiniteAdeleRing K)
-  haveI := AutomorphicForm.borelSpace_glBorelOf (InfiniteAdeleRing K)
-  haveI : T2Space (Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :=
-    inferInstanceAs (T2Space (Fin 2 → Fin 2 → InfiniteAdeleRing K))
-  haveI : LocallyCompactSpace (Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) :=
-    inferInstanceAs (LocallyCompactSpace (Fin 2 → Fin 2 → InfiniteAdeleRing K))
-  haveI : LocallyCompactSpace (GL (Fin 2) (InfiniteAdeleRing K)) :=
-    Units.isClosedEmbedding_embedProduct.locallyCompactSpace
-  unfold AutomorphicForm.archHaarK
-  infer_instance
-
-open scoped TensorProduct.RightActions in
-theorem isHaarMeasure_archHaarL (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L] :
-    @Measure.IsHaarMeasure (GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) _ _
-      (AutomorphicForm.glBorelOf (L ⊗[K] InfiniteAdeleRing K)) (AutomorphicForm.archHaarL K L) := by
-  letI := AutomorphicForm.glBorelOf (L ⊗[K] InfiniteAdeleRing K)
-  haveI := AutomorphicForm.borelSpace_glBorelOf (L ⊗[K] InfiniteAdeleRing K)
-  haveI := AutomorphicForm.isTopologicalGroup_tensorGL K L (InfiniteAdeleRing K)
-  haveI := AutomorphicForm.locallyCompactSpace_tensorGL K L (InfiniteAdeleRing K)
-  unfold AutomorphicForm.archHaarL
-  infer_instance
 end H5ASMw47
 
 namespace H5ASMw47

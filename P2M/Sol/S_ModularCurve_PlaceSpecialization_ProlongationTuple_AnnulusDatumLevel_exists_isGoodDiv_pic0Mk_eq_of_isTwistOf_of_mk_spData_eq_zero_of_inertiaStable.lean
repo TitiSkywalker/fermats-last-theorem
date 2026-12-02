@@ -65,13 +65,6 @@ theorem sum_single_apply_eq_zero' {α ι : Type*} [Fintype ι] (Q : ι → α) (
   rw [Finsupp.finsetSum_apply]
   exact Finset.sum_eq_zero fun i _ => Finsupp.single_eq_of_ne (h i).symm
 
-theorem exists_divisor_degree_eq_zero {f : ↥(modularFunctionFieldBar (N * q))} (hf : f ≠ 0) :
-    ∃ Df : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)),
-      (∀ V, Df V = V.ord f) ∧ Df.degree = 0 := by
-  haveI : NeZero (N * q) := ⟨mul_ne_zero (NeZero.ne N) (Fact.out : q.Prime).ne_zero⟩
-  haveI := ModularCurve.isCurveOver_modularFunctionFieldBar (N * q)
-  exact HasPrincipalDivisors.exists_divisor (K := AlgebraicClosure ℚ) f hf
-
 end CHARTOKB
 
 namespace CHARTOKB

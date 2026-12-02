@@ -13,19 +13,6 @@ noncomputable section
 
 abbrev R3 := MvPolynomial (Fin 3) ℂ
 
-theorem pderiv_comm (i j : Fin 3) (p : R3) :
-    pderiv i (pderiv j p) = pderiv j (pderiv i p) := by
-  have h : ⁅(pderiv i : Derivation ℂ R3 R3), (pderiv j : Derivation ℂ R3 R3)⁆ = 0 := by
-    refine MvPolynomial.derivation_ext (fun k => ?_)
-    rw [Derivation.commutator_apply]
-    classical
-    simp only [pderiv_X, Pi.single_apply]
-    split_ifs <;> simp
-  have h2 := congrArg (fun D : Derivation ℂ R3 R3 => D p) h
-  simp only [Derivation.commutator_apply] at h2
-  have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := by simpa using h2
-  exact sub_eq_zero.mp h3
-
 theorem ne01 : (0 : Fin 3) ≠ 1 := by decide
 theorem ne10 : (1 : Fin 3) ≠ 0 := by decide
 theorem ne02 : (0 : Fin 3) ≠ 2 := by decide

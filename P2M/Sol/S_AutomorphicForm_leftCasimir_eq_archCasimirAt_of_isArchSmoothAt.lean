@@ -337,13 +337,6 @@ theorem archDerivAt_Dconj (M : GL (Fin 2) ℝ) (d i : ArchDir) {θ : AdelicGL2 (
     archDerivAt_smul]
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
 
-omit hw in
-theorem rightTranslate_combo (k : AdelicGL2 (𝓞 F) F) (a b : ℂ) (θ₁ θ₂ θ₃ : AdelicGL2 (𝓞 F) F → ℂ) :
-    -(a • rightTranslate F k θ₁ - b • rightTranslate F k θ₂ + rightTranslate F k θ₃) =
-      rightTranslate F k (-(a • θ₁ - b • θ₂ + θ₃)) := by
-  funext g
-  simp only [rightTranslate, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
-
 end CasCore17
 
 namespace CasCore17
@@ -479,25 +472,6 @@ open NumberField.InfinitePlace NumberField.InfinitePlace.Completion Matrix
 
 variable {F : Type} [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.IsReal)
 
-omit hw in
-theorem continuous_rightTranslate {θ : AdelicGL2 (𝓞 F) F → ℂ} (hθ : Continuous θ) (k : AdelicGL2 (𝓞 F) F) :
-    Continuous (rightTranslate F k θ) :=
-  hθ.comp (continuous_id.mul continuous_const)
-
-theorem continuous_Dconj (M : GL (Fin 2) ℝ) (d : ArchDir) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (h : ∀ e : ArchDir, Continuous (archDerivAt hw e θ)) : Continuous (Dconj hw M d θ) := by
-  unfold Dconj
-  exact (((h .H).const_smul (cf M d .H)).add ((h .E).const_smul (cf M d .E))).add ((h .Fm).const_smul (cf M d .Fm))
-
-theorem continuous_archDerivAt_Dconj (M : GL (Fin 2) ℝ) (d i : ArchDir) {θ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hθ : IsArchSmoothAt hw θ) (h2 : ∀ e e' : ArchDir, Continuous (archDerivAt hw e (archDerivAt hw e' θ))) :
-    Continuous (archDerivAt hw i (Dconj hw M d θ)) := by
-  have : archDerivAt hw i (Dconj hw M d θ) = fun g => cf M d .H * archDerivAt hw i (archDerivAt hw .H θ) g +
-      cf M d .E * archDerivAt hw i (archDerivAt hw .E θ) g + cf M d .Fm * archDerivAt hw i (archDerivAt hw .Fm θ) g :=
-    funext fun g => archDerivAt_Dconj hw M d i hθ g
-  rw [this]
-  exact ((continuous_const.mul (h2 i .H)).add (continuous_const.mul (h2 i .E))).add (continuous_const.mul (h2 i .Fm))
-
 theorem casimir_identity (M : GL (Fin 2) ℝ) {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAt hw φ) (g : AdelicGL2 (𝓞 F) F) :
     -((1 / 4 : ℂ) * Dconj hw M .H (Dconj hw M .H φ) g - (1 / 2 : ℂ) * Dconj hw M .H φ g + Dconj hw M .E (Dconj hw M .Fm φ) g) =
       archCasimirAt hw φ g := by
@@ -536,20 +510,6 @@ private theorem _root_.CasCore17.archCasimirAt_rightTranslate (M : GL (Fin 2) �
   exact casimir_identity hw M hφ (g * archRealGLAt hw M)
 
 p2m_export "CasCore17" "archCasimirAt_rightTranslate"
-
-theorem package (M : GL (Fin 2) ℝ) (x : AdelicGL2 (𝓞 F) F → ℂ) (hxs : IsArchSmoothAt hw x)
-    (hD1 : ∀ d : ArchDir, Continuous (archDerivAt hw d x))
-    (hD2 : ∀ d d' : ArchDir, Continuous (archDerivAt hw d (archDerivAt hw d' x))) :
-    IsArchSmoothAt hw (rightTranslate F (archRealGLAt hw M) x) ∧
-    (∀ d : ArchDir, Continuous (archDerivAt hw d (rightTranslate F (archRealGLAt hw M) x))) ∧
-    (∀ d d' : ArchDir, Continuous (archDerivAt hw d (archDerivAt hw d' (rightTranslate F (archRealGLAt hw M) x)))) ∧
-    archCasimirAt hw (rightTranslate F (archRealGLAt hw M) x) = rightTranslate F (archRealGLAt hw M) (archCasimirAt hw x) := by
-  refine ⟨isArchSmoothAt_rightTranslate hw M hxs, fun d => ?_, fun d d' => ?_, archCasimirAt_rightTranslate hw M hxs⟩
-  · rw [archDerivAt_rightTranslate_eq_Dconj hw M hxs]
-    exact continuous_rightTranslate (continuous_Dconj hw M d hD1) _
-  · rw [archDerivAt_rightTranslate_eq_Dconj hw M hxs, archDerivAt_rightTranslate_eq_Dconj hw M (isArchSmoothAt_Dconj hw M d' hxs)]
-    refine continuous_rightTranslate (continuous_Dconj hw M d fun e => ?_) _
-    exact continuous_archDerivAt_Dconj hw M d' e hxs hD2
 
 end CasCore17
 
@@ -603,32 +563,7 @@ private theorem _root_.CommAway17.archCasimirAt_rightTranslate (φ : AdelicGL2 (
   rfl
 
 p2m_export "CommAway17" "archCasimirAt_rightTranslate"
-omit hk in
-theorem continuous_rightTranslate {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) (k' : AdelicGL2 (𝓞 F) F) :
-    Continuous (rightTranslate F k' φ) :=
-  hφ.comp (continuous_id.mul continuous_const)
-
-theorem package (x : AdelicGL2 (𝓞 F) F → ℂ) (hxs : IsArchSmoothAt hw x)
-    (hD1 : ∀ d : ArchDir, Continuous (archDerivAt hw d x))
-    (hD2 : ∀ d d' : ArchDir, Continuous (archDerivAt hw d (archDerivAt hw d' x))) :
-    IsArchSmoothAt hw (rightTranslate F k x) ∧
-    (∀ d : ArchDir, Continuous (archDerivAt hw d (rightTranslate F k x))) ∧
-    (∀ d d' : ArchDir, Continuous (archDerivAt hw d (archDerivAt hw d' (rightTranslate F k x)))) ∧
-    archCasimirAt hw (rightTranslate F k x) = rightTranslate F k (archCasimirAt hw x) := by
-  refine ⟨isArchSmoothAt_rightTranslate hw hk hxs, fun d => ?_, fun d d' => ?_, archCasimirAt_rightTranslate hw hk x⟩
-  · rw [archDerivAt_rightTranslate hw hk]
-    exact continuous_rightTranslate (hD1 d) k
-  · rw [archDerivAt_rightTranslate hw hk, archDerivAt_rightTranslate hw hk]
-    exact continuous_rightTranslate (hD2 d d') k
-
 end Commuting
-
-theorem archRealGLAt_mul_rowIsometryInclAt₀_comm {w w' : InfinitePlace F} (hw : w.IsReal) (hne : w' ≠ w)
-    (k : rowIsometrySubgroup₀ w'.Completion) (m : GL (Fin 2) ℝ) :
-    archRealGLAt hw m * rowIsometryInclAt₀ F w' k = rowIsometryInclAt₀ F w' k * archRealGLAt hw m := by
-  rw [rowIsometryInclAt₀_apply]
-  show adelicArchGLInclAt F w _ * adelicArchGLInclAt F w' _ = adelicArchGLInclAt F w' _ * adelicArchGLInclAt F w _
-  exact (commute_adelicArchGLInclAt_of_ne F (Ne.symm hne) _ _).eq
 
 end CommAway17
 

@@ -23,8 +23,6 @@ def antipodeAlgHom : H →ₐ[R] H :=
 
 @[simp] theorem antipodeAlgHom_apply (x : H) : antipodeAlgHom R H x = antipode R x := rfl
 
-theorem antipodeAlgHom_toLinearMap : (antipodeAlgHom R H).toLinearMap = antipode R := rfl
-
 variable {R H}
 variable {A : Type*} [CommSemiring A] [Algebra R A]
 
@@ -110,8 +108,6 @@ def ofAlgHom (f : G.level v →ₐ[R] L) : G.Point L v := WithConv.toConv f
 @[simp] theorem ofAlgHom_toAlgHom (x : G.Point L v) : ofAlgHom (toAlgHom x) = x := rfl
 @[simp] theorem toConv_ofConv (f : WithConv (G.level v →ₐ[R] L)) : toConv (ofConv f : G.Point L v) = f := rfl
 @[simp] theorem ofConv_toConv (x : G.Point L v) : ofConv (toConv x) = x := rfl
-theorem toConv_eq (x : G.Point L v) : toConv x = WithConv.toConv (toAlgHom x) := rfl
-
 @[ext] theorem ext {x y : G.Point L v} (hxy : ∀ a, toAlgHom x a = toAlgHom y a) : x = y :=
   WithConv.ext (AlgHom.ext hxy)
 
@@ -261,12 +257,6 @@ noncomputable def pointsMk (v : ℕ) : G.Point L v →* Multiplicative (G.Points
 
 variable {L}
 
-theorem pointsMk_apply (v : ℕ) (x : G.Point L v) :
-    G.pointsMk L v x = Multiplicative.ofAdd (G.pointsMkAdd L v (Additive.ofMul x)) := rfl
-
-theorem toAdd_pointsMk (v : ℕ) (x : G.Point L v) :
-    (G.pointsMk L v x).toAdd = G.pointsMkAdd L v (Additive.ofMul x) := rfl
-
 @[simp] theorem pointsMkAdd_pointInclLE {v w : ℕ} (hvw : v ≤ w) (x : G.Point L v) :
     G.pointsMkAdd L w (Additive.ofMul (G.pointInclLE L hvw x)) = G.pointsMkAdd L v (Additive.ofMul x) :=
   AddCommGroup.DirectLimit.of_f (G := fun v => Additive (G.Point L v)) hvw (Additive.ofMul x)
@@ -305,9 +295,6 @@ theorem pointsMkAdd_injective (v : ℕ) : Function.Injective (G.pointsMkAdd L v)
   have : Additive.toMul (x - y) = 1 := hinj (by rw [hw', map_one])
   exact sub_eq_zero.1 this
 
-theorem pointsMk_injective (v : ℕ) : Function.Injective (G.pointsMk L v) := fun _ _ hxy =>
-  G.pointsMkAdd_injective v (congrArg Multiplicative.toAdd hxy)
-
 theorem pointsMkAdd_eq_pointsMkAdd_iff {v : ℕ} (x y : G.Point L v) :
     G.pointsMkAdd L v (Additive.ofMul x) = G.pointsMkAdd L v (Additive.ofMul y) ↔ x = y :=
   ⟨fun hxy => G.pointsMkAdd_injective v hxy, fun hxy => by rw [hxy]⟩
@@ -315,10 +302,6 @@ theorem pointsMkAdd_eq_pointsMkAdd_iff {v : ℕ} (x y : G.Point L v) :
 theorem nsmul_pointsMkAdd_eq_zero (v : ℕ) (x : G.Point L v) :
     (p ^ v) • G.pointsMkAdd L v (Additive.ofMul x) = 0 := by
   rw [← map_nsmul, ← ofMul_pow, Point.pow_card_eq_one, ofMul_one, map_zero]
-
-theorem isTorsion_points_of_pos (hp : 0 < p) (z : G.Points L) : ∃ n : ℕ, 0 < n ∧ n • z = 0 := by
-  obtain ⟨v, x, rfl⟩ := Points.exists_mkAdd G z
-  exact ⟨p ^ v, pow_pos hp v, G.nsmul_pointsMkAdd_eq_zero v x⟩
 
 section Map
 
@@ -431,8 +414,6 @@ section Tate
 
 variable [Fact p.Prime]
 variable (L)
-
-abbrev tateModule : AddSubgroup (ℕ → G.Points L) := TateModule p (G.Points L)
 
 noncomputable abbrev tateModuleRep : (L ≃ₐ[R] L) →* Module.End ℤ_[p] (TateModule p (G.Points L)) :=
   TateModule.rep p (G.Points L) (L ≃ₐ[R] L)

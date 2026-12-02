@@ -32,10 +32,6 @@ theorem CS_mono (A : ValuationSubring L) (C' : Subring L) {S S' : Finset L} (h :
   rw [mem_CS_iff] at hc ⊢
   exact ⟨hc.1, Subfield.closure_mono (Set.union_subset_union_right _ (Finset.coe_subset.mpr h)) hc.2⟩
 
-theorem le_CS (A : ValuationSubring L) (C' : Subring L) (hC'A : ∀ c : L, c ∈ C' → c ∈ A) (S : Finset L) :
-    C' ≤ CS A C' S := fun c hc =>
-  (mem_CS_iff A C' S c).mpr ⟨hC'A c hc, Subfield.subset_closure (Set.mem_union_left _ hc)⟩
-
 theorem mem_CS_of_mem (A : ValuationSubring L) (C' : Subring L) (S : Finset L) (hS : ∀ s ∈ S, s ∈ A)
     {s : L} (hs : s ∈ S) : s ∈ CS A C' S :=
   (mem_CS_iff A C' S s).mpr ⟨hS s hs, Subfield.subset_closure (Set.mem_union_right _ (Finset.mem_coe.mpr hs))⟩
@@ -350,9 +346,6 @@ def locAt (Lx : Subring F) (Q : Ideal ↥Lx) [Q.IsPrime] : Subring F where
   neg_mem' := by
     rintro x ⟨b, c, hc, hx⟩
     exact ⟨-b, c, hc, by push_cast; rw [neg_mul, hx]⟩
-
-theorem mem_locAt_iff (Lx : Subring F) (Q : Ideal ↥Lx) [Q.IsPrime] (f : F) :
-    f ∈ locAt Lx Q ↔ ∃ b c : ↥Lx, c ∉ Q ∧ f * (c : F) = (b : F) := Iff.rfl
 
 end S2Body
 

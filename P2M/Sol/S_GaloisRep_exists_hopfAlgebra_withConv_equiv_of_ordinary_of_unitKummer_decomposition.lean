@@ -173,17 +173,11 @@ scoped instance instFiniteLoc [Finite E] : Finite (Loc E p g) := inferInstanceAs
 def twist : (AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p]) →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :=
   (MulAut.conj g).toMonoidHom.comp (localGaloisToGlobal p)
 
-theorem twist_apply (σ : AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p]) :
-    twist p g σ = g * localGaloisToGlobal p σ * g⁻¹ := rfl
-
 scoped instance instDistribMulActionLoc :
     DistribMulAction (AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p]) (Loc E p g) :=
   DistribMulAction.compHom E (twist p g)
 
 def toLoc : E ≃+ Loc E p g := AddEquiv.refl E
-
-theorem smul_toLoc (σ : AlgebraicClosure ℚ_[p] ≃ₐ[ℚ_[p]] AlgebraicClosure ℚ_[p]) (x : E) :
-    σ • toLoc E p g x = toLoc E p g ((g * localGaloisToGlobal p σ * g⁻¹) • x) := rfl
 
 end local_
 

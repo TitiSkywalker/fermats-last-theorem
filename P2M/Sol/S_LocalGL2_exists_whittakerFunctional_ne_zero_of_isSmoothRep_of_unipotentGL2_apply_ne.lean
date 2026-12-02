@@ -111,11 +111,6 @@ scoped instance fintype_Q (j k : ℤ) : Fintype (Q K v j k) := Fintype.ofFinite 
 
 abbrev cl (j k : ℤ) (x : F) (hx : x ∈ ball K v j) : Q K v j k := QuotientAddGroup.mk ⟨x, hx⟩
 
-theorem cl_add (j k : ℤ) (x y : F) (hx : x ∈ ball K v j) (hy : y ∈ ball K v j) :
-    cl j k (x + y) ((ball K v j).add_mem hx hy) = cl j k x hx + cl j k y hy := rfl
-
-theorem cl_zero (j k : ℤ) : cl j k (0 : F) (ball K v j).zero_mem = 0 := rfl
-
 section Rep
 
 variable {V : Type} [AddCommGroup V] [Module ℂ V]
@@ -138,12 +133,6 @@ def Fix (k : ℤ) (w : V) : Prop := ∀ t : F, Valued.v t ≤ WithZero.exp k →
 
 theorem Fix.mono {k k' : ℤ} {w : V} (h : Fix π k w) (hk : k' ≤ k) : Fix π k' w :=
   fun t ht => h t (ht.trans (WithZero.exp_le_exp.mpr hk))
-
-theorem Fix.act {k : ℤ} {w : V} (h : Fix π k w) (x : F) : Fix π k (π (nU x) w) := by
-  intro t ht
-  rw [nU_comm_apply, h t ht]
-
-theorem Fix.zero (k : ℤ) : Fix π k (0 : V) := fun t _ => by rw [map_zero]
 
 theorem exists_fix (hsm : IsSmoothRep π) (w : V) : ∃ k : ℤ, Fix π k w := by
   have hopen : IsOpen ((repStabilizer π w : Subgroup G) : Set G) := hsm w

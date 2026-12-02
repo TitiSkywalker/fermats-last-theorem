@@ -169,13 +169,6 @@ noncomputable def torusEquiv (γ : GL (Fin 2) A)
     · exact Units.continuous_iff.mpr ⟨hc.matrix_elem 0 0, hci.matrix_elem 0 0⟩
     · exact Units.continuous_iff.mpr ⟨hc.matrix_elem 1 1, hci.matrix_elem 1 1⟩
 
-theorem torusEquiv_apply (γ : GL (Fin 2) A)
-    (h10 : (γ : Matrix (Fin 2) (Fin 2) A) 1 0 = 0) (h01 : (γ : Matrix (Fin 2) (Fin 2) A) 0 1 = 0)
-    (hreg : IsUnit ((γ : Matrix (Fin 2) (Fin 2) A) 0 0 - (γ : Matrix (Fin 2) (Fin 2) A) 1 1)) (p : Aˣ × Aˣ) :
-    ((torusEquiv γ h10 h01 hreg p : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) : GL (Fin 2) A) =
-      diagUnits2 p.1 p.2 := by
-  simp [torusEquiv]
-
 end PccTorus
 
 namespace PccArch

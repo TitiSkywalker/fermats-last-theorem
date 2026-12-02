@@ -34,8 +34,6 @@ theorem rs_def {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : rs M h x = M.presh
 theorem rs_rs {U V W : X.Opens} (h : V ≤ U) (h' : W ≤ V) (x : Γ(M, U)) : rs M h' (rs M h x) = rs M (h'.trans h) x := by
   simp only [rs, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
 
-theorem rs_irrel {U V : X.Opens} (h h' : V ≤ U) (x : Γ(M, U)) : rs M h x = rs M h' x := rfl
-
 theorem rs_refl {U : X.Opens} (x : Γ(M, U)) : rs M (le_refl U) x = x := by
   rw [rs_def, Subsingleton.elim (homOfLE (le_refl U)).op (𝟙 (op U)), M.presheaf.map_id]
   rfl
@@ -43,13 +41,6 @@ theorem rs_refl {U : X.Opens} (x : Γ(M, U)) : rs M (le_refl U) x = x := by
 theorem rs_sub {U V : X.Opens} (h : V ≤ U) (x y : Γ(M, U)) : rs M h (x - y) = rs M h x - rs M h y := map_sub _ _ _
 theorem rs_add {U V : X.Opens} (h : V ≤ U) (x y : Γ(M, U)) : rs M h (x + y) = rs M h x + rs M h y := map_add _ _ _
 theorem rs_zero {U V : X.Opens} (h : V ≤ U) : rs M h (0 : Γ(M, U)) = 0 := map_zero _
-theorem rs_neg {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : rs M h (-x) = -rs M h x := map_neg _ _
-
-theorem rs_injective_of_eq {U V : X.Opens} (e : V = U) : Function.Injective (rs M e.le) := by
-  subst e
-  intro a b hab
-  rwa [rs_refl, rs_refl] at hab
-
 def sh : TopCat.Sheaf Ab X.carrier := ⟨M.presheaf, M.isSheaf⟩
 
 theorem glue {ι : Type u} (Q : ι → X.Opens) {V : X.Opens} (hQ : ∀ i, Q i ≤ V) (hcov : V ≤ ⨆ i, Q i)
@@ -101,7 +92,6 @@ def idx2 {a b c : K.ι} (hab : a < b) (hbc : b < c) : K.Idx 2 :=
     · exact absurd hxy (by decide)
     · exact absurd hxy (lt_irrefl _)⟩
 
-theorem inter_idx0_le (a : K.ι) : K.inter (idx0 K a) ≤ K.U a := K.inter_le _ 0
 theorem le_inter_idx0 (a : K.ι) : K.U a ≤ K.inter (idx0 K a) := le_iInf fun _ => le_rfl
 
 theorem inter_le_pair (s : K.Idx 1) : K.inter s ≤ K.U (s.1 0) ⊓ K.U (s.1 1) :=
@@ -113,16 +103,7 @@ theorem pair_le_inter (s : K.Idx 1) : K.U (s.1 0) ⊓ K.U (s.1 1) ≤ K.inter s 
     · exact inf_le_left
     · exact inf_le_right
 
-theorem inter_pair_eq (s : K.Idx 1) : K.inter s = K.U (s.1 0) ⊓ K.U (s.1 1) :=
-  le_antisymm (inter_le_pair K s) (pair_le_inter K s)
-
-theorem inter_le_triple (t : K.Idx 2) : K.inter t ≤ K.U (t.1 0) ⊓ K.U (t.1 1) ⊓ K.U (t.1 2) :=
-  le_inf (le_inf (K.inter_le t 0) (K.inter_le t 1)) (K.inter_le t 2)
-
 theorem lt01 (s : K.Idx 1) : s.1 0 < s.1 1 := s.2 (show (0 : Fin 2) < 1 by decide)
-theorem lt01' (t : K.Idx 2) : t.1 0 < t.1 1 := t.2 (show (0 : Fin 3) < 1 by decide)
-theorem lt12' (t : K.Idx 2) : t.1 1 < t.1 2 := t.2 (show (1 : Fin 3) < 2 by decide)
-
 theorem face_idx1_zero {a b : K.ι} (hab : a < b) : K.face (idx1 K hab) 0 = idx0 K b := by
   apply Subtype.ext; funext k; fin_cases k; rfl
 
@@ -132,16 +113,12 @@ theorem face_idx1_one {a b : K.ι} (hab : a < b) : K.face (idx1 K hab) 1 = idx0 
 theorem eq_idx1 (s : K.Idx 1) : s = idx1 K (lt01 K s) := by
   apply Subtype.ext; funext k; fin_cases k <;> rfl
 
-theorem face1_val (s : K.Idx 1) (j : Fin 2) : (K.face s j).1 0 = s.1 (j.succAbove 0) := rfl
 theorem face2_val (t : K.Idx 2) (j : Fin 3) (k : Fin 2) : (K.face t j).1 k = t.1 (j.succAbove k) := rfl
 
 end Idx
 
 section Dif
 variable {R : Type u} [CommRing R] (π : X ⟶ Spec (.of R)) (M : X.Modules) (K : X.OrderedAffineCover)
-
-theorem res_eq_rs {O O' : X.Opens} (h : O ≤ O') (x : Γ(M, O')) :
-    (OModulePresheaf.ofModules π M).res h (show (OModulePresheaf.ofModules π M).obj O' from x) = rs M h x := rfl
 
 theorem d_zero_apply (e : (OModulePresheaf.ofModules π M).cochain K 0) (s : K.Idx 1) :
     (OModulePresheaf.ofModules π M).d K 0 e s

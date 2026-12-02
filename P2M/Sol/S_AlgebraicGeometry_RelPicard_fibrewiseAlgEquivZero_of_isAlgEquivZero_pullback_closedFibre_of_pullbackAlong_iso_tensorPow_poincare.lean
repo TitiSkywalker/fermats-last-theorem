@@ -57,18 +57,6 @@ theorem exists_comp_eq_of_ker_le {O k k' : Type*} [CommRing O] [CommRing k] [Com
     simp [RingHom.quotientKerEquivOfSurjective_apply_mk]
   rw [RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, this, Ideal.Quotient.lift_mk]
 
-theorem isAlgEquivZero_snd_comp_of_fibreAt {R : Type u} [CommRing R] {C T : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
-    (t : T ⟶ Spec (CommRingCat.of R)) {k : Type u} [Field k] (s : Spec (CommRingCat.of k) ⟶ T) (L : (pullback c t).Modules)
-    (h : IsAlgEquivZero (fibreAt c t s) ((Scheme.Modules.pullback (pullback.fst (pullback.snd c t) s)).obj L)) :
-    IsAlgEquivZero (pullback.snd c (s ≫ t)) ((Scheme.Modules.pullback (mapOnProdOver c s (rfl : s ≫ t = s ≫ t))).obj L) := by
-  let e : pullback c (s ≫ t) ⟶ pullback (pullback.snd c t) s :=
-    pullback.lift (mapOnProdOver c s rfl) (pullback.snd c (s ≫ t)) (mapOnProdOver_snd c s rfl)
-  have he : e ≫ fibreAt c t s = pullback.snd c (s ≫ t) := pullback.lift_snd _ _ _
-  have hefst : e ≫ pullback.fst (pullback.snd c t) s = mapOnProdOver c s rfl := pullback.lift_fst _ _ _
-  refine IsAlgEquivZero.of_iso ?_ (h.pullback e he)
-  exact (Scheme.Modules.pullbackComp e (pullback.fst (pullback.snd c t) s)).app L ≪≫
-    (Scheme.Modules.pullbackCongr hefst).app L
-
 end GlueKit
 
 namespace GenericLeg

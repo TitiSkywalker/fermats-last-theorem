@@ -38,12 +38,6 @@ noncomputable def evalAt (w : HeightOneSpectrum R) : FiniteAdeleRing R K →* w.
 noncomputable abbrev finUnitAt (w : HeightOneSpectrum R) (u : (FiniteAdeleRing R K)ˣ) : (w.adicCompletion K)ˣ :=
   Units.map (evalAt w) u
 
-theorem coe_finUnitAt (w : HeightOneSpectrum R) (u : (FiniteAdeleRing R K)ˣ) :
-    (finUnitAt w u : w.adicCompletion K) = (u : FiniteAdeleRing R K) w := rfl
-
-theorem coe_inv_finUnitAt (w : HeightOneSpectrum R) (u : (FiniteAdeleRing R K)ˣ) :
-    (((finUnitAt w u)⁻¹ : (w.adicCompletion K)ˣ) : w.adicCompletion K) = ((u⁻¹ : (FiniteAdeleRing R K)ˣ) : FiniteAdeleRing R K) w := rfl
-
 noncomputable def finIdeleOfUnits (u : Π w : HeightOneSpectrum R, (w.adicCompletion K)ˣ)
     (h₁ : ∀ᶠ w in Filter.cofinite, (u w : w.adicCompletion K) ∈ w.adicCompletionIntegers K)
     (h₂ : ∀ᶠ w in Filter.cofinite, (((u w)⁻¹ : (w.adicCompletion K)ˣ) : w.adicCompletion K) ∈ w.adicCompletionIntegers K) :
@@ -82,12 +76,6 @@ noncomputable abbrev infPartOf (u : (AdeleRing (𝓞 K) K)ˣ) : Π w : InfiniteP
 
 noncomputable def ideleOf (a : Π w : InfinitePlace K, (w.Completion)ˣ) (f : (FiniteAdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K)ˣ :=
   (MulEquiv.prodUnits (M := InfiniteAdeleRing K) (N := FiniteAdeleRing (𝓞 K) K)).symm (MulEquiv.piUnits.symm a, f)
-
-theorem ideleOf_snd_apply (a : Π w : InfinitePlace K, (w.Completion)ˣ) (f : (FiniteAdeleRing (𝓞 K) K)ˣ) (w : HeightOneSpectrum (𝓞 K)) :
-    (ideleOf a f : AdeleRing (𝓞 K) K).2 w = (f : FiniteAdeleRing (𝓞 K) K) w := rfl
-
-theorem ideleOf_fst_apply (a : Π w : InfinitePlace K, (w.Completion)ˣ) (f : (FiniteAdeleRing (𝓞 K) K)ˣ) (w : InfinitePlace K) :
-    (ideleOf a f : AdeleRing (𝓞 K) K).1 w = a w := rfl
 
 theorem finPartOf_ideleOf (a : Π w : InfinitePlace K, (w.Completion)ˣ) (f : (FiniteAdeleRing (𝓞 K) K)ˣ) :
     finPartOf (ideleOf a f) = f := by
@@ -310,10 +298,6 @@ variable {E K : Type} [Field E] [NumberField E] [Field K] [NumberField K] [Algeb
 variable {S : Finset (HeightOneSpectrum (𝓞 E))}
 
 omit [NumberField E] [IsGalois E K] in
-theorem coe_transportUnits (σ : K ≃ₐ[E] K) {w w' : HeightOneSpectrum (𝓞 K)} (h : σ • w = w') (u : (w.adicCompletion K)ˣ) :
-    (NumberField.PlaceTransport.transportUnits σ h u : w'.adicCompletion K) = NumberField.PlaceTransport.transport σ h u := rfl
-
-omit [NumberField E] [IsGalois E K] in
 theorem transportUnits_transportUnits (σ τ : K ≃ₐ[E] K) {w w' w'' : HeightOneSpectrum (𝓞 K)}
     (h₁ : τ • w = w') (h₂ : σ • w' = w'') (h₃ : (σ * τ) • w = w'') (u : (w.adicCompletion K)ˣ) :
     NumberField.PlaceTransport.transportUnits σ h₂ (NumberField.PlaceTransport.transportUnits τ h₁ u) =
@@ -438,10 +422,6 @@ noncomputable def unitOfMem {w : HeightOneSpectrum (𝓞 K)} (z : (w.adicComplet
   ⟨⟨(z : w.adicCompletion K), h₁⟩, ⟨((z⁻¹ : (w.adicCompletion K)ˣ) : w.adicCompletion K), h₂⟩, Subtype.ext z.mul_inv, Subtype.ext z.inv_mul⟩
 
 omit [NumberField E] [IsGalois E K] in
-theorem coe_coe_unitOfMem {w : HeightOneSpectrum (𝓞 K)} (z : (w.adicCompletion K)ˣ) (h₁ h₂) :
-    ((unitOfMem z h₁ h₂ : w.adicCompletionIntegers K) : w.adicCompletion K) = z := rfl
-
-omit [NumberField E] [IsGalois E K] in
 theorem mem_and_mem {u : (AdeleRing (𝓞 K) K)ˣ} (hu : u ∈ NumberField.AdeleRing.unitIdelesOutside (𝓞 K) K {w | w.under (𝓞 E) ∈ S})
     (w : HeightOneSpectrum (𝓞 K)) (hw : w.under (𝓞 E) ∉ S) :
     (finUnitAt w (finPartOf u) : w.adicCompletion K) ∈ w.adicCompletionIntegers K ∧
@@ -495,9 +475,6 @@ theorem transportInf_algebraMap (σ : K ≃ₐ[E] K) {w w' : InfinitePlace K} (h
     (((WithAbs.equiv w'.1).symm (σ k) : WithAbs w'.1) : w'.Completion)
   rw [NumberField.InfinitePlaceTransport.transport_coe, WithAbs.congr_apply]
   rfl
-
-omit [NumberField E] [NumberField K] [IsGalois E K] in
-theorem coe_smul_val (y : K ≃ₐ[E] K) (u : Kˣ) : ((y • u : Kˣ) : K) = y (u : K) := rfl
 
 theorem conj_d (a : NumberField.SUnits.sUnitsRep E K S) :
     Φ E K S ((NumberField.SIdele.diag E K S).hom a) =

@@ -44,22 +44,13 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 def iotaL (y : L ⊗[K] InfiniteAdeleRing K) : NumberField.mixedEmbedding.mixedSpace L :=
   NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y)
 
-theorem iotaL_apply (y : L ⊗[K] InfiniteAdeleRing K) :
-    iotaL K L y = NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y) := rfl
-
 def iotaLHomeomorph : (L ⊗[K] InfiniteAdeleRing K) ≃ₜ NumberField.mixedEmbedding.mixedSpace L :=
   (AutomorphicForm.archIdentHomeomorph K L).trans
     ((NumberField.InfiniteAdeleRing.isHomeomorph_ringEquiv_mixedSpace L).homeomorph
       (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L))
 
-theorem iotaLHomeomorph_apply (y : L ⊗[K] InfiniteAdeleRing K) : iotaLHomeomorph K L y = iotaL K L y := rfl
-
 def iotaLRingEquiv : (L ⊗[K] InfiniteAdeleRing K) ≃+* NumberField.mixedEmbedding.mixedSpace L :=
   (AutomorphicForm.archIdentEquiv K L).trans (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L)
-
-theorem iotaLRingEquiv_apply (y : L ⊗[K] InfiniteAdeleRing K) : iotaLRingEquiv K L y = iotaL K L y := rfl
-
-theorem continuous_iotaL : Continuous (iotaL K L) := (iotaLHomeomorph K L).continuous
 
 theorem isUnit_iotaL {y : L ⊗[K] InfiniteAdeleRing K} (hy : IsUnit y) : IsUnit (iotaL K L y) :=
   hy.map (iotaLRingEquiv K L).toMonoidHom
@@ -67,37 +58,6 @@ theorem isUnit_iotaL {y : L ⊗[K] InfiniteAdeleRing K} (hy : IsUnit y) : IsUnit
 section Transport
 variable {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
 variable [MeasurableSpace (L ⊗[K] InfiniteAdeleRing K)] [BorelSpace (L ⊗[K] InfiniteAdeleRing K)]
-
-theorem integral_comp_iotaL {G : Type} [NormedAddCommGroup G] [NormedSpace ℝ G]
-    (lam : Measure (L ⊗[K] InfiniteAdeleRing K)) (e : NumberField.mixedEmbedding.mixedSpace L ≃ₜ X)
-    (ν : Measure X) (κ : NNReal)
-    (hmap : Measure.map (fun y : L ⊗[K] InfiniteAdeleRing K =>
-      e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y))) lam = κ • ν)
-    (F : X → G) :
-    ∫ y, F (e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y))) ∂lam =
-      (κ : ℝ) • ∫ x, F x ∂ν := by
-  set H : (L ⊗[K] InfiniteAdeleRing K) ≃ₜ X := (iotaLHomeomorph K L).trans e with hH
-  have hHc : (H.toMeasurableEquiv : (L ⊗[K] InfiniteAdeleRing K) → X) =
-      fun y => e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y)) := rfl
-  have h1 := integral_map_equiv (μ := lam) H.toMeasurableEquiv F
-  rw [hHc, hmap] at h1
-  rw [← h1, show ((κ • ν : Measure X)) = ((κ : ENNReal) • ν) from rfl, integral_smul_measure, ENNReal.coe_toReal]
-
-theorem integrable_comp_iotaL_iff {G : Type} [NormedAddCommGroup G]
-    (lam : Measure (L ⊗[K] InfiniteAdeleRing K)) (e : NumberField.mixedEmbedding.mixedSpace L ≃ₜ X)
-    (ν : Measure X) (κ : NNReal) (hκ : κ ≠ 0)
-    (hmap : Measure.map (fun y : L ⊗[K] InfiniteAdeleRing K =>
-      e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y))) lam = κ • ν)
-    (F : X → G) :
-    Integrable (fun y => F (e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y)))) lam ↔
-      Integrable F ν := by
-  set H : (L ⊗[K] InfiniteAdeleRing K) ≃ₜ X := (iotaLHomeomorph K L).trans e with hH
-  have hHc : (H.toMeasurableEquiv : (L ⊗[K] InfiniteAdeleRing K) → X) =
-      fun y => e (NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L y)) := rfl
-  have h1 := integrable_map_equiv (μ := lam) H.toMeasurableEquiv F
-  rw [hHc, hmap] at h1
-  rw [show ((κ • ν : Measure X)) = ((κ : ENNReal) • ν) from rfl, integrable_smul_measure (by simpa using hκ) (by simp)] at h1
-  exact h1.symm
 
 end Transport
 
@@ -320,19 +280,6 @@ theorem contDiff_reparamMap (K : Type) [Field K] [NumberField K] :
   · simp only [Matrix.cons_val_one]
     exact (contDiff_apply ℝ (mixedEmbedding.mixedSpace K) (1 : Fin 2)).mul
       (contDiff_apply ℝ (mixedEmbedding.mixedSpace K) (0 : Fin 2))
-
-theorem reparam_apply {K : Type} [Field K] {β : Type}
-    (F : (Fin 2 → mixedEmbedding.mixedSpace K) → β) (x y : mixedEmbedding.mixedSpace K) :
-    (fun z : Fin 2 → mixedEmbedding.mixedSpace K => F ![z 1, z 1 * z 0]) ![x, y] = F ![y, y * x] := by
-  simp
-
-theorem reparam_apply_ringEquiv {K : Type} [Field K] {β : Type}
-    (F : (Fin 2 → mixedEmbedding.mixedSpace K) → β) (t a : InfiniteAdeleRing K) :
-    (fun z : Fin 2 → mixedEmbedding.mixedSpace K => F ![z 1, z 1 * z 0])
-        ![InfiniteAdeleRing.ringEquiv_mixedSpace K t, InfiniteAdeleRing.ringEquiv_mixedSpace K a]
-      = F ![InfiniteAdeleRing.ringEquiv_mixedSpace K a,
-            InfiniteAdeleRing.ringEquiv_mixedSpace K (a * t)] := by
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, map_mul]
 
 set_option linter.unusedVariables false in
 

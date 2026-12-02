@@ -13,8 +13,6 @@ variable {T S : Type} [CommRing T] [CommRing S] (σ : T →+* S)
 def fibreProd : Subring (T × T) :=
   RingHom.eqLocus (σ.comp (RingHom.fst T T)) (σ.comp (RingHom.snd T T))
 
-theorem mem_fibreProd {x : T × T} : x ∈ fibreProd σ ↔ σ x.1 = σ x.2 := Iff.rfl
-
 def fst : fibreProd σ →+* T := (RingHom.fst T T).comp (fibreProd σ).subtype
 
 def snd : fibreProd σ →+* T := (RingHom.snd T T).comp (fibreProd σ).subtype
@@ -103,14 +101,6 @@ def res : Tangent σ →+* ResidueField T :=
     · rintro c y - hy; rw [smul_eq_mul, map_mul]; exact Ideal.mul_mem_left _ _ hy)
 
 @[simp] theorem res_mk (x : fibreProd σ) : res σ (mk σ x) = residue T (fst σ x) := rfl
-
-theorem res_surjective : Function.Surjective (res σ) := by
-  intro c
-  obtain ⟨a, rfl⟩ := residue_surjective c
-  exact ⟨mk σ (diag σ a), rfl⟩
-
-theorem res_algebraMap {A : Type} [CommRing A] [Algebra A T] (a : A) :
-    res σ (algebraMap A (Tangent σ) a) = residue T (algebraMap A T a) := rfl
 
 end Local
 

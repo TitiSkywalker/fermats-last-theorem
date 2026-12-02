@@ -97,10 +97,6 @@ include hϖ in
 theorem p_ne_zero : ((p : ℕ) : O) ≠ 0 := fun h =>
   IsDiscreteValuationRing.not_a_field O (by rw [hϖ, h, Ideal.span_singleton_eq_bot.mpr rfl])
 
-theorem toB_eq_g_toSpec (n : V3Glue.Site.Node p 𝔛 κ) :
-    (V3Asm.C p 𝔛 O κ toκ hϖ H).toB n =
-      (V3Asm.C p 𝔛 O κ toκ hϖ H).g n ≫ Resolution.toSpec ((p : ℕ) : O) ((V3Asm.C p 𝔛 O κ toκ hϖ H).thick n) := rfl
-
 local notation "ℭ" => V3Asm.C p 𝔛 O κ toκ hϖ H
 
 theorem hExcMax_of_model

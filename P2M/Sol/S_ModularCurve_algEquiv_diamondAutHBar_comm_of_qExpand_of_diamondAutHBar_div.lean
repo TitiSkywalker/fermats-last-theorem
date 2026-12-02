@@ -115,38 +115,6 @@ theorem comm [NeZero p]
         DMUL₀, DMUL₀, mul_comm]
   exact congrArg (fun φ : ↥(xHFunctionFieldBar M H) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H) => φ x) key
 
-theorem sq [NeZero p]
-    (hgen : xHFunctionFieldBar (M / p) (infSubgroup p M H hpM) ⊔
-        IntermediateField.adjoin (AlgebraicClosure ℚ) (⇑(qExpand (AlgebraicClosure ℚ) p) '' (xHFunctionFieldBar (M / p) (infSubgroup p M H hpM) : Set (LaurentSeries (AlgebraicClosure ℚ)))) =
-      xHFunctionFieldBar M H)
-    (DRES : ∀ (d : (ZMod M)ˣ) (x : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (x : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)) →
-      ((diamondAutHBar M H d x : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = ((diamondAutHBar (M / p) (infSubgroup p M H hpM) (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)))
-    (DBETA : ∀ (d : (ZMod M)ˣ) (x : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (x : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p (u : LaurentSeries (AlgebraicClosure ℚ)) →
-      ((diamondAutHBar M H d x : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p ((diamondAutHBar (M / p) (infSubgroup p M H hpM) (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)))
-    (DMUL₀ : ∀ (a b : (ZMod (M / p))ˣ) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), diamondAutHBar (M / p) (infSubgroup p M H hpM) a (diamondAutHBar (M / p) (infSubgroup p M H hpM) b u) = diamondAutHBar (M / p) (infSubgroup p M H hpM) (a * b) u)
-    (DONE₀ : ∀ u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)), diamondAutHBar (M / p) (infSubgroup p M H hpM) 1 u = u)
-    (θ : ↥(xHFunctionFieldBar M H) ≃ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hθα : ∀ (f : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (f : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)) → ((θ f : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p (u : LaurentSeries (AlgebraicClosure ℚ)))
-    (c : (ZMod (M / p))ˣ)
-    (hθβ : ∀ (f : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (f : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p (u : LaurentSeries (AlgebraicClosure ℚ)) →
-      ((θ f : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = ((diamondAutHBar (M / p) (infSubgroup p M H hpM) c u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)))
-    (hc : (c : ZMod (M / p)) = (p : ZMod (M / p))) (d : (ZMod M)ˣ)
-    (hd : ((ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) : ZMod (M / p)) * (p : ZMod (M / p)) = 1)
-    (x : ↥(xHFunctionFieldBar M H)) : diamondAutHBar M H d (θ (θ x)) = x := by
-  have hdc : (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) * c = 1 := by
-    apply Units.ext
-    rw [Units.val_mul, hc, Units.val_one]
-    exact hd
-  have key : (diamondAutHBar M H d).toAlgHom.comp (θ.toAlgHom.comp θ.toAlgHom) = AlgHom.id (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) := by
-    refine algHom_ext_of_gen p M H hpM hgen _ _ (fun y u hyu => ?_) (fun y u hyu => ?_)
-    · apply Subtype.ext
-      show ((diamondAutHBar M H d (θ (θ y)) : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = (y : LaurentSeries (AlgebraicClosure ℚ))
-      rw [DRES d (θ (θ y)) (diamondAutHBar (M / p) (infSubgroup p M H hpM) c u) (hθβ (θ y) u (hθα y u hyu)), DMUL₀, hdc, DONE₀, hyu]
-    · apply Subtype.ext
-      show ((diamondAutHBar M H d (θ (θ y)) : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = (y : LaurentSeries (AlgebraicClosure ℚ))
-      rw [DBETA d (θ (θ y)) (diamondAutHBar (M / p) (infSubgroup p M H hpM) c u) (hθα (θ y) (diamondAutHBar (M / p) (infSubgroup p M H hpM) c u) (hθβ y u hyu)), DMUL₀, hdc, DONE₀, hyu]
-  exact congrArg (fun φ : ↥(xHFunctionFieldBar M H) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H) => φ x) key
-
 end Main
 
 end WDiaBody

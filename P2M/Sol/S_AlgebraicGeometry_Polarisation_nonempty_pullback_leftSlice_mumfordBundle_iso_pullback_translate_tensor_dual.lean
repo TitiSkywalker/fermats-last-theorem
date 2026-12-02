@@ -26,21 +26,6 @@ theorem triv_of_isInvertible_field (N : (Spec (CommRingCat.of k)).Modules) (hN :
     ((Scheme.Modules.pullbackComp s U.ι).app N).symm ≪≫ (Scheme.Modules.pullback s).mapIso e ≪≫
     Scheme.Modules.pullbackUnitIso s⟩
 
-theorem mulRight_eq (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
-    L.mulRight (𝟙 (Spec (CommRingCat.of k))) x = pullback.fst f (𝟙 _) ≫ L.translate x := by
-  have hψ : pullback.fst f (𝟙 (Spec (CommRingCat.of k))) ≫ f = pullback.snd f (𝟙 _) ≫ 𝟙 _ := pullback.condition
-  have h := congrArg Subtype.val (L.mul_natural f _ (pullback.fst f (𝟙 _)) hψ RelativeGroupLaw.idPoint
-    ⟨f ≫ x.1, by rw [Category.assoc, x.2, Category.comp_id]⟩)
-  have h1 : schemeHomOverComp (pullback.fst f (𝟙 _)) hψ (RelativeGroupLaw.idPoint (f := f)) = L.fstPoint (𝟙 _) :=
-    Subtype.ext (Category.comp_id _)
-  have h2 : schemeHomOverComp (pullback.fst f (𝟙 _)) hψ
-      (⟨f ≫ x.1, by rw [Category.assoc, x.2, Category.comp_id]⟩ : SchemeHomOver f f) = L.sndPoint (𝟙 _) x := by
-    apply Subtype.ext
-    change pullback.fst f (𝟙 _) ≫ f ≫ x.1 = pullback.snd f (𝟙 _) ≫ x.1
-    rw [← Category.assoc, hψ, Category.assoc, Category.id_comp]
-  rw [h1, h2] at h
-  exact h.symm
-
 theorem leftMul_eq_translate (hc : L.IsCommutative) (y : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f) :
     (L.mul f (⟨f ≫ y.1, by rw [Category.assoc, y.2, Category.comp_id]⟩ : SchemeHomOver f f) RelativeGroupLaw.idPoint).1 =
       L.translate y := by

@@ -454,11 +454,6 @@ private def _root_.ModularCurve.ModularPolynomialData.biResultantPacket {m n : �
 end ModularPolynomialData
 p2m_export "ModularCurve" "ModularPolynomialData.biResultantPacket"
 
-theorem nonempty_modularPolynomialData_mul_of_coprime {m n : ℕ} [NeZero m] [NeZero n]
-    (data : ModularPolynomialData m) (data' : ModularPolynomialData n)
-    (hmn : Nat.Coprime m n) : Nonempty (ModularPolynomialData (m * n)) :=
-  ⟨data.biResultantPacket data' hmn⟩
-
 private def castModularPolynomialData {M N : ℕ} [NeZero M] [NeZero N] (h : M = N)
     (d : ModularPolynomialData M) : ModularPolynomialData N where
   Φ := d.Φ

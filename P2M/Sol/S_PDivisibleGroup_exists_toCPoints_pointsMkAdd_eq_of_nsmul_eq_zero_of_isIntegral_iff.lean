@@ -27,8 +27,6 @@ theorem ι_apply (c : O p R) : ι p R c = ((c : PadicAlgCl p) : ℂ_[p]) := rfl
 
 def φ : R →+* ℂ_[p] := (algebraMap (PadicAlgCl p) ℂ_[p]).comp (algebraMap R (PadicAlgCl p))
 
-theorem φ_apply (r : R) : φ p R r = ((algebraMap R (PadicAlgCl p) r : PadicAlgCl p) : ℂ_[p]) := rfl
-
 theorem ι_comp_algebraMap : (ι p R).comp (algebraMap R (O p R)) = φ p R :=
   RingHom.ext fun _ => rfl
 

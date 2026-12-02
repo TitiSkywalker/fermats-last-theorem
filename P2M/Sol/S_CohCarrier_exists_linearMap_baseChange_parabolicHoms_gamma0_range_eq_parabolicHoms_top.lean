@@ -97,9 +97,6 @@ def L : ↥(parabolicHoms ℤ (Gamma0 N) ℤ) →ₗ[ℤ] CohCarrier.H1 N ⊤ �
   map_add' _ _ := by ext; simp
   map_smul' _ _ := by ext; simp
 
-theorem L_apply (x : ↥(parabolicHoms ℤ (Gamma0 N) ℤ)) (γ : ↥(CohCarrier.GammaH N ⊤)) :
-    L N 𝒪 x (Additive.ofMul γ) = ((x : Additive ↥(Gamma0 N) →+ ℤ) (Additive.ofMul (jTop N γ)) : 𝒪) := rfl
-
 theorem L_eq (x : ↥(parabolicHoms ℤ (Gamma0 N) ℤ)) :
     L N 𝒪 x = (Int.castAddHom 𝒪).comp (τ N ℤ ℤ (x : Additive ↥(Gamma0 N) →+ ℤ)) := rfl
 

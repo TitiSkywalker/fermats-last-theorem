@@ -19,9 +19,6 @@ variable {F : Type*} [Field F]
 
 def mCurve (d₂ d₃ : F) : WeierstrassCurve F := ⟨0, -(d₂ + d₃), 0, d₂ * d₃, 0⟩
 
-theorem mCurve_one (t : F) : mCurve 1 t = legendreCurve t := by
-  simp only [mCurve, legendreCurve, one_mul]
-
 theorem quad_rel (E : WeierstrassCurve F) {x₁ x₂ : F} (hx : x₁ ≠ x₂)
     (hr₁ : 4 * x₁ ^ 3 + E.b₂ * x₁ ^ 2 + 2 * E.b₄ * x₁ + E.b₆ = 0)
     (hr₂ : 4 * x₂ ^ 3 + E.b₂ * x₂ ^ 2 + 2 * E.b₄ * x₂ + E.b₆ = 0) :
@@ -132,11 +129,6 @@ end PointMap
 section Legendre
 
 variable [DecidableEq F]
-
-theorem legendre_Δ (l : F) : (legendreCurve l).Δ = 16 * l ^ 2 * (l - 1) ^ 2 := by
-  simp only [legendreCurve, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄,
-    WeierstrassCurve.b₆, WeierstrassCurve.b₈]
-  ring
 
 theorem legendreVariableChange_image₁ (h2 : (2 : F) ≠ 0) {E V : WeierstrassCurve F} {x₁ y₁ w : F}
     (hw : w ≠ 0) (h₁ : E.toAffine.Nonsingular x₁ y₁) (hy₁ : 2 * y₁ + E.a₁ * x₁ + E.a₃ = 0)

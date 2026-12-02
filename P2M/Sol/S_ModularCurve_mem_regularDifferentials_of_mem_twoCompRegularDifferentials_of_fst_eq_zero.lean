@@ -173,27 +173,6 @@ theorem mem_regularDifferentials_of_mem_gluedPolarDifferentials_of_fst_eq_zero
   · obtain ⟨g, hg, hωg⟩ := (hω2 v).1 hv
     exact ⟨g, hg, hωg⟩
 
-theorem fst_eq_zero_iff (S : Set (Place K F × Place K F)) (ω : gluedPolarDifferentials K F S) :
-    gluedPolarDifferentials.fst K F S ω = 0 ↔
-      (ω : Ω[F⁄K] × Ω[F⁄K]).1 = 0 ∧ (ω : Ω[F⁄K] × Ω[F⁄K]).2 ∈ regularDifferentials K F := by
-  constructor
-  · intro h
-    have h0 : (ω : Ω[F⁄K] × Ω[F⁄K]).1 = 0 := by
-      have := congrArg (fun x : polarDifferentials K F (Prod.fst '' S) => (x : Ω[F⁄K])) h
-      simpa using this
-    exact ⟨h0, mem_regularDifferentials_of_mem_gluedPolarDifferentials_of_fst_eq_zero S ω.2 h0⟩
-  · rintro ⟨h0, -⟩
-    exact Subtype.ext h0
-
-theorem zero_prod_mem_gluedPolarDifferentials (S : Set (Place K F × Place K F)) {ω₂ : Ω[F⁄K]}
-    (h : ω₂ ∈ regularDifferentials K F) : ((0 : Ω[F⁄K]), ω₂) ∈ gluedPolarDifferentials K F S := by
-  refine mem_gluedPolarDifferentials_of_isGluedPolarPair ⟨Submodule.zero_mem _,
-    regularDifferentials_le_polarDifferentials _ h, fun s hs a b ha hb => ?_⟩
-  rw [eq_zero_of_hasSimpleResidue_zero ha, zero_add]
-  obtain ⟨g, hg, hωg⟩ := (mem_regularDifferentials_iff.mp h) s.2
-  exact (eq_res hb.hasSimplePoleAt hb).trans
-    (eq_res hb.hasSimplePoleAt (hωg ▸ s.2.hasSimpleResidue_zero_of_mem hg)).symm
-
 end FstSurj
 
 end AlgebraicCurve

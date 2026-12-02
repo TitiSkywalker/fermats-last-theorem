@@ -27,11 +27,6 @@ section Places
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem isRational_of_isAlgClosed [IsAlgClosed K] [IsCurveOver K F] (v : Place K F) : v.IsRational := by
-  haveI : Module.Finite K v.ResidueField := IsCurveOver.finite_residueField v
-  haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
-  exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
-
 theorem evalAt_eq_of_sub_algebraMap_mem_nonunits (v : Place K F) {f : F} (c : K)
     (hf : f ∈ v.toValuationSubring)
     (h : f - algebraMap K F c ∈ v.toValuationSubring.nonunits) : v.evalAt f = c := by

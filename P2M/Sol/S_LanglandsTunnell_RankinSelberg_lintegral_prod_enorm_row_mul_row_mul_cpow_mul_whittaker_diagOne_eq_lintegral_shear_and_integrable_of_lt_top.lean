@@ -62,28 +62,6 @@ theorem isAddHaarMeasure_selfDualHaarAt : (selfDualHaarAt ℚ p : Measure F).IsA
   rw [ENNReal.smul_def]
   exact Measure.IsAddHaarMeasure.smul _ (by exact_mod_cast hc) ENNReal.coe_ne_top
 
-theorem scalar_identity (r t : ℝ) (hr : 0 < r) (ht : 0 < t) (s : ℂ) :
-    ((Real.sqrt (1 / r) : ℝ) : ℂ) * ((r * t : ℝ) : ℂ) ^ s =
-      ((r : ℝ) : ℂ) ^ (s - 1 / 2) * ((t : ℝ) : ℂ) ^ s := by
-  have hr0 : ((r : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-  have ht0 : ((t : ℝ) : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
-  have htr0 : ((r * t : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (mul_pos hr ht).ne'
-  have e1 : ((Real.sqrt (1 / r) : ℝ) : ℂ) = Complex.exp ((((-Real.log r) / 2 : ℝ)) : ℂ) := by
-    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos (by positivity), one_div, Real.log_inv, Complex.ofReal_exp]
-    congr 1
-    push_cast
-    ring
-  have e2 : ((r * t : ℝ) : ℂ) ^ s = Complex.exp (((Real.log r + Real.log t : ℝ) : ℂ) * s) := by
-    rw [Complex.cpow_def_of_ne_zero htr0, ← Complex.ofReal_log (mul_pos hr ht).le, Real.log_mul hr.ne' ht.ne']
-  have e4 : ((r : ℝ) : ℂ) ^ (s - 1 / 2) = Complex.exp (((Real.log r : ℝ) : ℂ) * (s - 1 / 2)) := by
-    rw [Complex.cpow_def_of_ne_zero hr0, ← Complex.ofReal_log hr.le]
-  have e5 : ((t : ℝ) : ℂ) ^ s = Complex.exp (((Real.log t : ℝ) : ℂ) * s) := by
-    rw [Complex.cpow_def_of_ne_zero ht0, ← Complex.ofReal_log ht.le]
-  rw [e1, e2, e4, e5, ← Complex.exp_add, ← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
 end LocalField
 
 section GL2
@@ -138,20 +116,6 @@ theorem unip_eq_unipotentGL2 (n : unip p) : (n : G) = unipotentGL2 (((n : G) : M
   change (unipotentGL2 z.toAdd : G) = unipotentGL2 (((unipotentGL2 z.toAdd : G) : Mat) 0 1)
   have h01 : (((unipotentGL2 z.toAdd : G) : Mat) 0 1) = z.toAdd := by simp [unipotentGL2_coe]
   rw [h01]
-
-theorem unip_comm (m n : unip p) : m * n = n * m := by
-  refine Subtype.ext ?_
-  change (m : G) * (n : G) = (n : G) * (m : G)
-  rw [unip_eq_unipotentGL2 p m, unip_eq_unipotentGL2 p n, ← unipotentGL2_add, ← unipotentGL2_add, add_comm]
-
-theorem det_unipotentGL2 (x : F) : Matrix.GeneralLinearGroup.det (unipotentGL2 x : G) = 1 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
-  simp
-
-theorem row_unipotentGL2_mul (x : F) (g : G) : (((unipotentGL2 x * g : G)) : Mat) 1 = (g : Mat) 1 := by
-  funext j
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
 
 theorem continuous_unipotentGL2 : Continuous fun y : F => (unipotentGL2 y : G) := by
   rw [Units.continuous_iff]
@@ -217,13 +181,6 @@ theorem torA_eq_diagOne (a : torA p) : (a : G) = diagOne (Matrix.GeneralLinearGr
   obtain ⟨y, hy⟩ := a.2
   rw [← hy, det_diagOne]
 
-theorem torA_comm (a b : torA p) : a * b = b * a := by
-  refine Subtype.ext ?_
-  change (a : G) * (b : G) = (b : G) * (a : G)
-  obtain ⟨y, hy⟩ := a.2
-  obtain ⟨y', hy'⟩ := b.2
-  rw [← hy, ← hy', ← map_mul, ← map_mul, mul_comm]
-
 theorem row_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G) :
     (((diagOne y * h : G)) : Mat) 1 = (h : Mat) 1 := by
   funext j
@@ -274,23 +231,6 @@ theorem continuous_modulus_det :
   rw [this]
   exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
 
-theorem antidiag_mul_diagOne (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    w₀ * diagOne y = diagonal2 p ![1, y] * w₀ := by
-  refine Units.ext ?_
-  change (w₀ : Mat) * ((diagOne y : G) : Mat) = ((diagonal2 p ![1, y] : G) : Mat) * (w₀ : Mat)
-  rw [hw₀, coe_diagOne, diagonal2_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
-
-theorem torusChar2_one_left (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ))
-    (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    torusChar2 p χ ![1, y] = ((χ 1 y : ℂˣ) : ℂ) := by
-  simp [torusChar2, Fin.prod_univ_two]
-
-theorem halfModulus2_one_left (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    halfModulus2 p ![1, y] = ((Real.sqrt (1 / ‖(y : F)‖) : ℝ) : ℂ) := by
-  simp [halfModulus2]
-
 end GL2
 
 section SubgroupHaar
@@ -316,18 +256,6 @@ scoped instance locallyCompactSpace_torA : LocallyCompactSpace (torA p) := (isCl
 scoped instance secondCountable_torA : SecondCountableTopology (torA p) :=
   TopologicalSpace.Subtype.secondCountableTopology ((torA p : Subgroup G) : Set G)
 
-theorem isMulRightInvariant_unip (μN : Measure (unip p)) [μN.IsMulLeftInvariant] : μN.IsMulRightInvariant := by
-  refine ⟨fun n₀ => ?_⟩
-  have h : (fun n : unip p => n * n₀) = fun n => n₀ * n := funext fun n => unip_comm p n n₀
-  rw [h]
-  exact map_mul_left_eq_self μN n₀
-
-theorem isMulRightInvariant_torA (μA : Measure (torA p)) [μA.IsMulLeftInvariant] : μA.IsMulRightInvariant := by
-  refine ⟨fun a₀ => ?_⟩
-  have h : (fun a : torA p => a * a₀) = fun a => a₀ * a := funext fun a => torA_comm p a a₀
-  rw [h]
-  exact map_mul_left_eq_self μA a₀
-
 def unipMeasure (ν : Measure F) : Measure (unip p) := Measure.map (unipHomeo p) ν
 
 theorem measurable_unipHomeo : Measurable (unipHomeo p) := (unipHomeo p).continuous.measurable
@@ -352,19 +280,6 @@ scoped instance isHaarMeasure_unipMeasure (ν : Measure F) [ν.IsAddHaarMeasure]
     unfold unipMeasure
     rw [Measure.map_apply (measurable_unipHomeo p) hU.measurableSet]
     exact (hU.preimage (unipHomeo p).continuous).measure_ne_zero ν (hne.preimage (unipHomeo p).surjective)
-
-theorem exists_eq_smul_unipMeasure (ν : Measure F) [ν.IsAddHaarMeasure] (μN : Measure (unip p)) [μN.IsHaarMeasure] :
-    ∃ c : ℝ≥0, 0 < c ∧ μN = c • unipMeasure p ν :=
-  ⟨μN.haarScalarFactor (unipMeasure p ν), Measure.haarScalarFactor_pos_of_isHaarMeasure _ _,
-    Measure.isMulLeftInvariant_eq_smul _ _⟩
-
-theorem integral_unip_eq (ν : Measure F) [ν.IsAddHaarMeasure] (μN : Measure (unip p)) [μN.IsHaarMeasure]
-    {c : ℝ≥0} (hc : μN = c • unipMeasure p ν) (h : unip p → ℂ) :
-    ∫ n, h n ∂μN = (c : ℂ) * ∫ y, h (unipHomeo p y) ∂ν := by
-  rw [hc, integral_smul_nnreal_measure]
-  unfold unipMeasure
-  rw [← Homeomorph.toMeasurableEquiv_coe, integral_map_equiv]
-  rw [NNReal.smul_def, Complex.real_smul]
 
 def torMeasure (τ : Measure (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : Measure (torA p) := Measure.map (torHomeo p) τ
 
@@ -393,99 +308,12 @@ scoped instance isHaarMeasure_torMeasure (τ : Measure (HeightOneSpectrum.adicCo
     rw [Measure.map_apply (measurable_torHomeo p) hU.measurableSet]
     exact (hU.preimage (torHomeo p).continuous).measure_ne_zero τ (hne.preimage (torHomeo p).surjective)
 
-theorem exists_eq_smul_torMeasure (τ : Measure (HeightOneSpectrum.adicCompletion ℚ p)ˣ) [τ.IsHaarMeasure]
-    (μA : Measure (torA p)) [μA.IsHaarMeasure] :
-    ∃ c : ℝ≥0, 0 < c ∧ μA = c • torMeasure p τ :=
-  ⟨μA.haarScalarFactor (torMeasure p τ), Measure.haarScalarFactor_pos_of_isHaarMeasure _ _,
-    Measure.isMulLeftInvariant_eq_smul _ _⟩
-
-theorem integral_torA_eq (τ : Measure (HeightOneSpectrum.adicCompletion ℚ p)ˣ) [τ.IsHaarMeasure]
-    (μA : Measure (torA p)) [μA.IsHaarMeasure]
-    {c : ℝ≥0} (hc : μA = c • torMeasure p τ) (h : torA p → ℂ) :
-    ∫ a, h a ∂μA = (c : ℂ) * ∫ y, h (torHomeo p y) ∂τ := by
-  rw [hc, integral_smul_nnreal_measure]
-  unfold torMeasure
-  rw [← Homeomorph.toMeasurableEquiv_coe, integral_map_equiv]
-  rw [NNReal.smul_def, Complex.real_smul]
-
 end SubgroupHaar
 
 section Unfold
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G]
   [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
-
-theorem integrable_and_integral_eq_unfold
-    (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
-    (H : Subgroup G) (hH : IsClosed (H : Set G))
-    (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
-    (Φ : G → ℂ) (hΦm : Measurable Φ) (hΦi : Integrable Φ μ) :
-    (∀ᵐ g ∂(μ.withDensity (HaarQuotient.density H μH)), Integrable (fun x : H => Φ ((x : G) * g)) μH) ∧
-    Integrable (fun g : G => ∫ x : H, Φ ((x : G) * g) ∂μH) (μ.withDensity (HaarQuotient.density H μH)) ∧
-    ∫ g, Φ g ∂μ = ∫ g, (∫ x : H, Φ ((x : G) * g) ∂μH) ∂(μ.withDensity (HaarQuotient.density H μH)) := by
-  classical
-
-  have hS : IsFundamentalDomain (↥(⊥ : Subgroup G)) (Set.univ : Set G) μ :=
-    ⟨MeasurableSet.univ.nullMeasurableSet, Filter.Eventually.of_forall fun x => ⟨1, Set.mem_univ _⟩,
-      Subsingleton.pairwise⟩
-  haveI : Subsingleton (↥((⊥ : Subgroup G).subgroupOf H)) := ⟨fun a b => by
-    refine Subtype.ext (Subtype.ext ?_)
-    have ha := a.2
-    have hb := b.2
-    rw [Subgroup.mem_subgroupOf, Subgroup.mem_bot] at ha hb
-    rw [ha, hb]⟩
-  have hT : IsFundamentalDomain (↥((⊥ : Subgroup G).subgroupOf H)) (Set.univ : Set H) μH :=
-    ⟨MeasurableSet.univ.nullMeasurableSet, Filter.Eventually.of_forall fun x => ⟨1, Set.mem_univ _⟩,
-      Subsingleton.pairwise⟩
-  have hfin : ∫⁻ g in Set.univ, ‖Φ g‖ₑ ∂μ < ⊤ := by
-    rw [Measure.restrict_univ]
-    exact hΦi.2
-  obtain ⟨h1, h2, h3⟩ :=
-    HaarQuotient.integrable_setIntegral_mul_out_and_setIntegral_eq_integral_setIntegral_mul_out μ H hH μH ⊥ bot_le Φ
-      hΦm (fun γ hγ g => by rw [Subgroup.mem_bot.mp hγ, one_mul]) Set.univ hS Set.univ hT hfin
-  simp only [Measure.restrict_univ] at h2 h3
-  simp only [integrableOn_univ] at h1
-
-  set μD := μ.withDensity (HaarQuotient.density H μH) with hμD
-  set Ξ : MulAction.orbitRel.Quotient H G → ℂ := fun q => ∫ x : H, Φ ((x : G) * q.out) ∂μH with hΞ
-  have hmk : Measurable (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G) := measurable_quotient_mk''
-  have hmeas : HaarQuotient.measure μ H μH = Measure.map (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G) μD :=
-    rfl
-  rw [hmeas] at h1 h2 h3
-  have hΞi : Integrable Ξ (Measure.map (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G) μD) := h2
-  have hcomp : Integrable (Ξ ∘ (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G)) μD :=
-    (integrable_map_measure hΞi.aestronglyMeasurable hmk.aemeasurable).mp hΞi
-  have hint : ∫ q, Ξ q ∂(Measure.map (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G) μD) =
-      ∫ g, Ξ (Quotient.mk'' g) ∂μD :=
-    integral_map hmk.aemeasurable hΞi.aestronglyMeasurable
-
-  have hfib : ∀ g : G, Ξ (Quotient.mk'' g) = ∫ x : H, Φ ((x : G) * g) ∂μH := by
-    intro g
-    have hrel : @Setoid.r _ (MulAction.orbitRel H G) ((Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out) g :=
-      Quotient.mk_out' g
-    rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hrel
-    obtain ⟨n, hn⟩ := hrel
-    simp only [hΞ]
-    rw [← hn, Subgroup.smul_def, smul_eq_mul]
-    have := integral_mul_right_eq_self (μ := μH) (fun x : H => Φ ((x : G) * g)) n
-    simpa only [Subgroup.coe_mul, mul_assoc] using this
-  have hfun : (Ξ ∘ (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G)) = fun g => ∫ x : H, Φ ((x : G) * g) ∂μH :=
-    funext fun g => hfib g
-
-  have hae : ∀ᵐ g ∂μD, Integrable (fun x : H => Φ ((x : G) * g)) μH := by
-    have h1' := ae_of_ae_map hmk.aemeasurable h1
-    filter_upwards [h1'] with g hg
-    have hrel : @Setoid.r _ (MulAction.orbitRel H G) ((Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out) g :=
-      Quotient.mk_out' g
-    rw [MulAction.orbitRel_apply, MulAction.mem_orbit_iff] at hrel
-    obtain ⟨n, hn⟩ := hrel
-    rw [← hn, Subgroup.smul_def, smul_eq_mul] at hg
-    have := hg.comp_mul_right n⁻¹
-    refine this.congr (Filter.Eventually.of_forall fun x => ?_)
-    simp only [Subgroup.coe_mul, Subgroup.coe_inv, mul_assoc, inv_mul_cancel_left]
-  refine ⟨hae, hfun ▸ hcomp, ?_⟩
-  rw [h3, hint]
-  exact integral_congr_ae (Filter.Eventually.of_forall hfib)
 
 end Unfold
 
@@ -514,28 +342,9 @@ theorem adet_pos (g : G) : 0 < adet p g := by
   simp only [adet, coe_modulus_eq_norm]
   exact norm_units_pos p _
 
-theorem adet_unipotentGL2_mul (x : F) (g : G) : adet p (unipotentGL2 x * g) = adet p g := by
-  simp only [adet, map_mul, det_unipotentGL2, one_mul]
-
 theorem adet_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G) :
     adet p (diagOne y * h) = ‖(y : F)‖ * adet p h := by
   simp only [adet, map_mul, det_diagOne, Units.val_mul, coe_modulus_eq_norm, norm_mul]
-
-theorem row_one_antidiag_mul (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (h : G) :
-    (((w₀ * h : G)) : Mat) 1 = (h : Mat) 0 := by
-  funext j
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hw₀]
-
-theorem det_antidiag (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) :
-    Matrix.GeneralLinearGroup.det w₀ = -1 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, hw₀, Matrix.det_fin_two_of]
-  simp
-
-theorem adet_antidiag_mul (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (h : G) :
-    adet p (w₀ * h) = adet p h := by
-  simp only [adet, map_mul, det_antidiag p w₀ hw₀, Units.val_mul, Units.val_neg, Units.val_one,
-    coe_modulus_eq_norm, norm_mul, norm_neg, norm_one, one_mul]
 
 theorem row_zero_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G) (j : Fin 2) :
     (((diagOne y * h : G)) : Mat) 0 j = (y : F) * (h : Mat) 0 j := by
@@ -546,47 +355,6 @@ scoped instance isMulRightInvariant_mulHaar : (mulHaar p).IsMulRightInvariant :=
   have h : (fun y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ => y * y₀) = fun y => y₀ * y := funext fun y => mul_comm y y₀
   rw [h]
   exact map_mul_left_eq_self (mulHaar p) y₀
-
-theorem coe_modulus_units_ne_zero (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : ((modulus (y : F) : ℝ) : ℂ) ≠ 0 := by
-  rw [coe_modulus_eq_norm]
-  exact_mod_cast (norm_units_pos p y).ne'
-
-theorem modulus_mul_cpow (t y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (e : ℂ) :
-    ((modulus (((t * y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ)) : F) : ℝ) : ℂ) ^ e =
-      ((modulus (t : F) : ℝ) : ℂ) ^ e * ((modulus (y : F) : ℝ) : ℂ) ^ e := by
-  rw [Units.val_mul, coe_modulus_eq_norm, coe_modulus_eq_norm, coe_modulus_eq_norm, norm_mul, Complex.ofReal_mul]
-  exact Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _) e
-
-theorem scalar_identity2 (r t : ℝ) (hr : 0 < r) (ht : 0 < t) (s : ℂ) :
-    ((r * t : ℝ) : ℂ) ^ (s + 1 / 2) * ((r : ℝ) : ℂ) ^ (1 / 2 - s) = ((r : ℝ) : ℂ) * ((t : ℝ) : ℂ) ^ (s + 1 / 2) := by
-  have hr0 : ((r : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg hr.le ht.le]
-  have e : ((r : ℝ) : ℂ) ^ (s + 1 / 2) * ((r : ℝ) : ℂ) ^ (1 / 2 - s) = ((r : ℝ) : ℂ) := by
-    rw [← Complex.cpow_add _ _ hr0]
-    have : s + 1 / 2 + (1 / 2 - s) = (1 : ℂ) := by ring
-    rw [this, Complex.cpow_one]
-  linear_combination (((t : ℝ) : ℂ) ^ (s + 1 / 2)) * e
-
-theorem norm_psiLocal (x : F) : ‖NumberField.StandardAddChar.psiLocal ℚ p x‖ = 1 := by
-  rw [NumberField.StandardAddChar.psiLocal_apply]
-  exact NumberField.AdelicFourier.norm_apply_eq_one_of_isGlobalAddChar ℚ
-    (NumberField.StandardAddChar.adelicTraceData ℚ).isGlobalAddChar_psiK _
-
-theorem map_mul_left_eq_smul (ν : Measure F) [ν.IsAddHaarMeasure] (t : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    Measure.map (fun x : F => (t : F) * x) ν = ((modulus (t : F))⁻¹ : ℝ≥0) • ν := by
-  ext s hs
-  rw [Measure.map_apply (measurable_const_mul _) hs, Measure.coe_nnreal_smul_apply]
-  have hpre : (fun x : F => (t : F) * x) ⁻¹' s = (t⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) • s := by
-    rw [← Set.preimage_smul t s]
-    rfl
-  rw [hpre, ← distribHaarChar_mul ν (t⁻¹) s, map_inv, modulus_coe_units]
-
-theorem integral_comp_mul_left {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (ν : Measure F) [ν.IsAddHaarMeasure] (t : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (f : F → E) :
-    ∫ x, f ((t : F) * x) ∂ν = ((modulus (t : F))⁻¹ : ℝ≥0) • ∫ y, f y ∂ν := by
-  have e := integral_map_equiv (MeasurableEquiv.mulLeft₀ (t : F) t.ne_zero) (μ := ν) f
-  simp only [MeasurableEquiv.coe_mulLeft₀] at e
-  rw [← e, map_mul_left_eq_smul p ν t, integral_smul_nnreal_measure]
 
 theorem isOpen_setOf_valued_units_eq (γ : WithZero (Multiplicative ℤ)) :
     IsOpen {y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ | Valued.v (y : F) = γ} := by
@@ -751,27 +519,6 @@ theorem kerW_shear (w : G → ℂ) (χ : Fin 2 → ((HeightOneSpectrum.adicCompl
     wt (Valued.v (y : F)) ((Valued.v (y : F))⁻¹ * Valued.v ((Matrix.GeneralLinearGroup.det h : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F)) *
     w h * ((χ 1 y : ℂˣ) : ℂ)) * key
 
-theorem cXi_unipotent_mul (w : G → ℂ) (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)) (Φ₂ : (Fin 2 → F) → ℂ) (s : ℂ)
-    (hwlaw : ∀ (x : F) (g : G), w (unipotentGL2 x * g) = NumberField.StandardAddChar.psiLocal ℚ p x * w g)
-    (x : F) (h : G) :
-    cXi p w χ Φ₂ s (unipotentGL2 x * h) = NumberField.StandardAddChar.psiLocal ℚ p x * cXi p w χ Φ₂ s h := by
-  simp only [cXi, hwlaw, row_unipotentGL2_mul, map_mul, det_unipotentGL2, one_mul, adet_unipotentGL2_mul]
-  ring
-
-theorem row_zero_unipotentGL2_mul (x : F) (h : G) (j : Fin 2) :
-    (((unipotentGL2 x * h : G)) : Mat) 0 j = (h : Mat) 0 j + x * (h : Mat) 1 j := by
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
-
-theorem kXi_unipotent_mul (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)) (Φ₁ : (Fin 2 → F) → ℂ) (wt : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (x : F) (h : G) (t : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    kXi p χ Φ₁ wt (unipotentGL2 x * h) t =
-      wt (Valued.v (t : F))⁻¹ (Valued.v (t : F) * Valued.v ((Matrix.GeneralLinearGroup.det h : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F)) *
-        Φ₁ (fun j : Fin 2 => (t : F) * (h : Mat) 0 j + ((t : F) * x) * (h : Mat) 1 j) *
-        ((χ 0 t : ℂˣ) : ℂ) * (((χ 1 t : ℂˣ) : ℂ))⁻¹ * ((modulus (t : F) : ℝ) : ℂ) := by
-  simp only [kXi, map_mul, det_unipotentGL2, one_mul, row_zero_unipotentGL2_mul]
-  have e : (fun j : Fin 2 => (t : F) * ((h : Mat) 0 j + x * (h : Mat) 1 j))
-      = fun j : Fin 2 => (t : F) * (h : Mat) 0 j + (t : F) * x * (h : Mat) 1 j := funext fun j => by ring
-  rw [e]
-
 theorem continuous_coe_modulus_snd :
     Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
       ((modulus ((q.2 : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) : ℝ) : ℂ) := by
@@ -837,51 +584,6 @@ theorem measurable_cXi {w : G → ℂ} (hw : IsLocallyConstant w)
   unfold cXi
   exact (((h1.mul h2).mul h3).measurable).mul h4
 
-def Xi (w : G → ℂ) (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)) (Φ₁ Φ₂ : (Fin 2 → F) → ℂ)
-    (wt : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (s : ℂ) (h : G) : ℂ :=
-  ∫ y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ, cXi p w χ Φ₂ s h * kXi p χ Φ₁ wt h y⁻¹ ∂(mulHaar p)
-
-theorem measurable_Xi {w : G → ℂ} (hw : IsLocallyConstant w)
-    {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} (hχ : ∀ i, IsLocallyConstant (χ i))
-    {Φ₁ Φ₂ : (Fin 2 → F) → ℂ} (hΦ₁ : IsLocallyConstant Φ₁) (hΦ₂ : IsLocallyConstant Φ₂)
-    (wt : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (s : ℂ) :
-    Measurable (Xi p w χ Φ₁ Φ₂ wt s) := by
-  have h1 : Measurable fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => cXi p w χ Φ₂ s q.1 := by
-    have := (measurable_cXi p hw hχ hΦ₂ s).comp
-      (measurable_fst : Measurable fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => q.1)
-    simpa only [Function.comp_def] using this
-  have h2 : Measurable fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => kXi p χ Φ₁ wt q.1 q.2⁻¹ := by
-    have := (measurable_kXi p hχ hΦ₁ wt).comp
-      ((measurable_fst.prodMk measurable_snd.inv : Measurable fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => (q.1, q.2⁻¹)))
-    simpa only [Function.comp_def] using this
-  have hK : Measurable (fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
-      cXi p w χ Φ₂ s q.1 * kXi p χ Φ₁ wt q.1 q.2⁻¹) := h1.mul h2
-  have e : Xi p w χ Φ₁ Φ₂ wt s = fun h => ∫ y, (fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
-      cXi p w χ Φ₂ s q.1 * kXi p χ Φ₁ wt q.1 q.2⁻¹) (h, y) ∂(mulHaar p) := by
-    funext h; rfl
-  rw [e]
-  exact (hK.stronglyMeasurable.integral_prod_right' (ν := mulHaar p)).measurable
-
-theorem norm_kXi_one {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} {σ : Fin 2 → ℝ}
-    (hσ : ∀ (i : Fin 2) (a : (HeightOneSpectrum.adicCompletion ℚ p)ˣ), ‖((χ i a : ℂˣ) : ℂ)‖ = ‖(a : F)‖ ^ (σ i))
-    (Φ₁ : (Fin 2 → F) → ℂ) (h : G) (t : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    ‖kXi p χ Φ₁ (fun _ _ => 1) h t‖ = ‖Φ₁ (fun j : Fin 2 => (t : F) * (h : Mat) 0 j)‖ * ‖(t : F)‖ ^ (1 + σ 0 - σ 1) := by
-  simp only [kXi, norm_mul, norm_inv, one_mul, norm_one, hσ, coe_modulus_eq_norm, Complex.norm_real, Real.norm_eq_abs,
-    abs_norm]
-  have ht : 0 < ‖(t : F)‖ := norm_units_pos p t
-  rw [Real.rpow_sub ht, Real.rpow_add ht, Real.rpow_one]
-  field_simp
-
-theorem norm_cXi {w : G → ℂ} {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} {σ : Fin 2 → ℝ}
-    (hσ : ∀ (i : Fin 2) (a : (HeightOneSpectrum.adicCompletion ℚ p)ˣ), ‖((χ i a : ℂˣ) : ℂ)‖ = ‖(a : F)‖ ^ (σ i))
-    (Φ₂ : (Fin 2 → F) → ℂ) (s : ℂ) (h : G) :
-    ‖cXi p w χ Φ₂ s h‖ = ‖w h‖ * ‖Φ₂ ((h : Mat) 1)‖ * adet p h ^ (σ 0) * adet p h ^ (s.re + 1 / 2) := by
-  simp only [cXi, norm_mul, hσ]
-  rw [Complex.norm_cpow_eq_rpow_re_of_pos (adet_pos p h)]
-  simp only [adet, coe_modulus_eq_norm, Complex.add_re, Complex.one_re, Complex.div_re, Complex.re_ofNat]
-  norm_num
-  try ring
-
 theorem lintegral_enorm_kerW_one_eq (μ₂ : Measure G) [μ₂.IsHaarMeasure]
     {w : G → ℂ} (hw : IsLocallyConstant w)
     {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} (hχ : ∀ i, IsLocallyConstant (χ i))
@@ -917,18 +619,6 @@ theorem lintegral_enorm_kerW_one_eq (μ₂ : Measure G) [μ₂.IsHaarMeasure]
       (fun t => ‖kXi p χ Φ₁ (fun _ _ => 1) h t‖ₑ)
   rw [h1, h2]
   simp_rw [h3]
-
-theorem integrable_kerW_one_of_lintegral_lt_top (μ₂ : Measure G) [μ₂.IsHaarMeasure]
-    {w : G → ℂ} (hw : IsLocallyConstant w)
-    {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} (hχ : ∀ i, IsLocallyConstant (χ i))
-    {Φ₁ Φ₂ : (Fin 2 → F) → ℂ} (hΦ₁ : IsLocallyConstant Φ₁) (hΦ₂ : IsLocallyConstant Φ₂) (s : ℂ)
-    (hfin : ∫⁻ h, ‖cXi p w χ Φ₂ s h‖ₑ *
-        ∫⁻ t, ‖kXi p χ Φ₁ (fun _ _ => 1) h t‖ₑ ∂(mulHaar p) ∂μ₂ < ⊤) :
-    Integrable (kerW p w χ Φ₁ Φ₂ (fun _ _ => 1) s) (μ₂.prod (mulHaar p)) := by
-  refine ⟨(measurable_kerW p hw hχ hΦ₁ hΦ₂ _ s).aestronglyMeasurable, ?_⟩
-  show ∫⁻ q, ‖kerW p w χ Φ₁ Φ₂ (fun _ _ => 1) s q‖ₑ ∂(μ₂.prod (mulHaar p)) < ⊤
-  rw [lintegral_enorm_kerW_one_eq p μ₂ hw hχ hΦ₁ hΦ₂ s]
-  exact hfin
 
 theorem enorm_cXi (w : G → ℂ) (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ))
     (Φ₂ : (Fin 2 → F) → ℂ) (s : ℂ) (h : G) :

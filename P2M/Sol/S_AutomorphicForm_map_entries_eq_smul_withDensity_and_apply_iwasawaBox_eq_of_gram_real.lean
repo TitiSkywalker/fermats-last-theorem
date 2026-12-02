@@ -452,9 +452,6 @@ theorem rho_comp_iotaMof : rho ∘ iotaMof = densE := by
   funext q
   exact rho_iotaM (Matrix.of q)
 
-theorem measurable_densE : Measurable densE := by
-  rw [← rho_comp_iotaMof]; exact measurable_rho.comp measurable_iotaMof
-
 def entC (c : ℝˣ) (t : Subgroup.centralizer
     ({Matrix.GeneralLinearGroup.scalar (Fin 2) c} : Set (GL (Fin 2) ℝ))) : Ent :=
   fun i j : Fin 2 => ((t : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j

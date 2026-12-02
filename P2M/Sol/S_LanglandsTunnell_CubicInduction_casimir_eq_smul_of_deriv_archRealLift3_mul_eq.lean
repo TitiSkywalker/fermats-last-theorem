@@ -152,17 +152,6 @@ theorem e_comm (i j k l : Fin 3) :
   · simp only [if_neg hjk, if_neg hli, Complex.ofReal_zero, zero_smul, add_zero]
     ext1 ψ; simp [LinearMap.sub_apply]
 
-theorem Lop_mul3_apply (X Y Z : Fin 3 → Fin 3 → ℝ) (ψ : smoothFunctions3) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
-    (((Lop Z * (Lop Y * Lop X)) ψ : smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) g =
-      deriv (fun u : ℝ => deriv (fun t : ℝ => deriv (fun s : ℝ => (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
-        (WhittakerBlock.archRealLift3 (dirEntries X s) *
-          (WhittakerBlock.archRealLift3 (dirEntries Y t) * (WhittakerBlock.archRealLift3 (dirEntries Z u) * g)))) 0) 0) 0 := rfl
-
-theorem Lop_mul2_apply (X Y : Fin 3 → Fin 3 → ℝ) (ψ : smoothFunctions3) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
-    (((Lop Y * Lop X) ψ : smoothFunctions3) : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) g =
-      deriv (fun t : ℝ => deriv (fun s : ℝ => (ψ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ)
-        (WhittakerBlock.archRealLift3 (dirEntries X s) * (WhittakerBlock.archRealLift3 (dirEntries Y t) * g))) 0) 0 := rfl
-
 end LanglandsTunnell.CubicInduction.InfCharAsm
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_casimir_eq_smul_of_deriv_archRealLift3_mul_eq.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_casimir_eq_smul_of_deriv_archRealLift3_mul_eq.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_casimir_eq_smul_of_deriv_archRealLift3_mul_eq.LanglandsTunnell.CubicInduction.InfCharAsm"
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_casimir_eq_smul_of_deriv_archRealLift3_mul_eq.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_casimir_eq_smul_of_deriv_archRealLift3_mul_eq.LanglandsTunnell.CubicInduction"

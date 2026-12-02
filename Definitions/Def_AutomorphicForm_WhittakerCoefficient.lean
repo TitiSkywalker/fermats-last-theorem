@@ -20,14 +20,6 @@ structure IsGlobalAddChar (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) : Prop where
   continuous : Continuous ψ
   nontrivial : ψ ≠ 1
 
-theorem isPrincipalInvariantAddChar_one :
-    IsPrincipalInvariantAddChar F (1 : AddChar (AdeleRing (𝓞 F) F) ℂ) :=
-  fun _ => rfl
-
-theorem not_isGlobalAddChar_one :
-    ¬ IsGlobalAddChar F (1 : AddChar (AdeleRing (𝓞 F) F) ℂ) :=
-  fun h => h.nontrivial rfl
-
 def whittakerCoefficient (pins : CarrierPins F) (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) (α : F) (g : AdelicGL2 (𝓞 F) F) : ℂ :=
   letI := pins.nS

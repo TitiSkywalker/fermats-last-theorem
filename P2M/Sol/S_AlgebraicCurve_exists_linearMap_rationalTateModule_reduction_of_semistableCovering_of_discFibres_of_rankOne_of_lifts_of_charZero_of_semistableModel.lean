@@ -121,9 +121,6 @@ private def _root_.RedExistsWire.Descend.dom (cls : R →+ M) : Submodule ℤ_[p
     rw [map_zsmul, hr, TateModule.proj_apply, TateModule.proj_apply, TateModule.smul_apply]
 
 p2m_export "RedExistsWire.Descend" "dom"
-theorem mem_dom {cls : R →+ M} {x : TateModule p M} :
-    x ∈ dom (p := p) cls ↔ ∀ k, ∃ r : R, cls r = TateModule.proj p M k x := Iff.rfl
-
 variable {cls : R →+ M} {push : R →+ N}
 
 theorem push_eq_of_cls_eq (hker : ∀ r, cls r = 0 → push r = 0) {r r' : R} (h : cls r = cls r') :
@@ -199,10 +196,6 @@ def incl (W : Submodule ℚ_[p] (ℚ_[p] ⊗[ℤ_[p]] TateModule p M)) :
   map_smul' a x := Subtype.ext (by
     show (1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] (a • (x : TateModule p M)) = a • ((1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] (x : TateModule p M))
     exact TensorProduct.tmul_smul _ _ _)
-
-theorem incl_apply (W : Submodule ℚ_[p] (ℚ_[p] ⊗[ℤ_[p]] TateModule p M)) (x : intOf W) :
-    ((incl W x : W.restrictScalars ℤ_[p]) : ℚ_[p] ⊗[ℤ_[p]] TateModule p M) = (1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] (x : TateModule p M) :=
-  rfl
 
 theorem isUnit_algebraMap_end {X : Type} [AddCommGroup X] [Module ℚ_[p] X] [Module ℤ_[p] X]
     [IsScalarTower ℤ_[p] ℚ_[p] X] (s : nonZeroDivisors ℤ_[p]) :
@@ -303,9 +296,6 @@ def Tuples : AddSubgroup (Fin n → Divisor L F) where
     · rw [Pi.neg_apply, Finsupp.support_neg] at hP
       exact ha.1 i P hP
     · rw [Pi.neg_apply, map_neg, ha.2 i, neg_zero]
-
-theorem mem_Tuples {Di : Fin n → Divisor L F} :
-    Di ∈ Tuples C ↔ (∀ i, ∀ P ∈ (Di i).support, P ∈ (C i).dom) ∧ ∀ i, Divisor.degree (Di i) = 0 := Iff.rfl
 
 theorem degree_sum_eq_zero (r : Tuples C) :
     Divisor.degree (∑ i, (r : Fin n → Divisor L F) i) = 0 := by

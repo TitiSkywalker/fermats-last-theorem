@@ -303,15 +303,6 @@ lemma norm_iteratedFDeriv_χ (ε : ℝ) (hε : 0 < ε) (k : ℕ) (p : ℝ × ℝ
   rw [hfun] at hcomp
   rw [hcomp, norm_smul, scale_apply, Real.norm_of_nonneg (pow_nonneg (inv_nonneg.2 hε.le) k)]
 
-lemma iteratedFDeriv_χ_eq_zero_of_lt {ε : ℝ} (hε : 0 < ε) {k : ℕ} (hk : 1 ≤ k) {p : ℝ × ℝ}
-    (h : ‖p‖ < ε / 2) : iteratedFDeriv ℝ k (χ ε) p = 0 := by
-  have hopen : IsOpen {q : ℝ × ℝ | ‖q‖ < ε / 2} := isOpen_lt continuous_norm continuous_const
-  have hev : χ ε =ᶠ[nhds p] (fun _ => (1 : ℝ)) := by
-    filter_upwards [hopen.mem_nhds h] with q hq
-    exact χ_eq_one hε hq.le
-  rw [(hev.iteratedFDeriv ℝ k).eq_of_nhds, iteratedFDeriv_const_of_ne (by omega)]
-  rfl
-
 lemma iteratedFDeriv_χ_eq_zero_of_gt {ε : ℝ} (hε : 0 < ε) (k : ℕ) {p : ℝ × ℝ}
     (h : 2 * ε < ‖p‖) : iteratedFDeriv ℝ k (χ ε) p = 0 := by
   have hopen : IsOpen {q : ℝ × ℝ | 2 * ε < ‖q‖} := isOpen_lt continuous_const continuous_norm

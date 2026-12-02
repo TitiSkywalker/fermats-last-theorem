@@ -402,20 +402,6 @@ noncomputable def algClosedQuotientMaximal
   (AlgEquiv.ofBijective (Algebra.ofId L (C ⧸ M))
     (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := L) (K := C ⧸ M))).symm
 
-theorem algClosedQuotientMaximal_comp_mk_ker
-    {C : Type*} [CommRing C] [Algebra L C] [Algebra.IsIntegral L C]
-    (M : Ideal C) [M.IsMaximal] :
-    RingHom.ker ((algClosedQuotientMaximal M).toAlgHom.comp (Ideal.Quotient.mkₐ L M)) = M := by
-  ext c
-  simp [RingHom.mem_ker, Ideal.Quotient.eq_zero_iff_mem]
-
-theorem exists_algHom_of_finite_of_isAlgClosed
-    {C : Type*} [CommRing C] [Nontrivial C] [Algebra L C] [Module.Finite L C] :
-    ∃ _ψ : C →ₐ[L] L, True := by
-  haveI : Algebra.IsIntegral L C := .of_finite L C
-  obtain ⟨M, hM⟩ := Ideal.exists_maximal C
-  exact ⟨(algClosedQuotientMaximal M).toAlgHom.comp (Ideal.Quotient.mkₐ L M), trivial⟩
-
 omit [IsAlgClosed L] in
 
 theorem algHom_toSelf_ext_ker {A : Type*} [CommRing A] [Algebra L A]
@@ -474,21 +460,6 @@ section FinitePoints
 
 variable {L : Type*} [Field L] {C : Type*} [CommRing C] [Algebra L C] [Module.Finite L C]
 
-theorem finite_algHom_of_finite : Finite (C →ₐ[L] L) := by
-  haveI : IsArtinianRing C := isArtinian_of_tower L inferInstance
-  have hinj : Function.Injective
-      (fun ψ : C →ₐ[L] L => (⟨RingHom.ker (ψ : C →+* L),
-        RingHom.ker_isPrime (ψ : C →+* L)⟩ : PrimeSpectrum C)) := by
-    intro ψ₁ ψ₂ hk
-    replace hk := congrArg PrimeSpectrum.asIdeal hk
-    exact algHom_toSelf_ext_ker (L := L) hk
-  exact Finite.of_injective _ hinj
-
-theorem finite_algHom_toField_of_finite_tensor {R : Type*} [CommRing R]
-    {G : Type*} [CommRing G] [Algebra R G] [Algebra R L] [Module.Finite L (L ⊗[R] G)] :
-    Finite (G →ₐ[R] L) :=
-  Finite.of_equiv _ (AlgHom.liftEquiv R L G L).symm
-
 end FinitePoints
 
 section ResSurjective
@@ -541,11 +512,6 @@ theorem flat_field_ext_of_fractionRing {R F L : Type*} [CommRing R] [Field F] [F
   haveI : Module.Flat R F := IsLocalization.flat F (nonZeroDivisors R)
   exact Module.Flat.trans R F L
 
-theorem finite_baseChange_of_finite {R G L : Type*} [CommRing R] [CommRing G] [Algebra R G]
-    [CommRing L] [Algebra R L] [Module.Finite R G] :
-    Module.Finite L (L ⊗[R] G) :=
-  inferInstance
-
 end CallSiteInstances
 
 open scoped TensorProduct
@@ -587,12 +553,6 @@ noncomputable scoped instance : Group (WithConv (G →ₐ[R] C)) where
   inv φ := toConv (φ.ofConv.comp (antipodeAlgHom R G))
   inv_mul_cancel φ := convMul_comp_antipode_left φ
 
-lemma convInv_def (φ : WithConv (G →ₐ[R] C)) :
-    φ⁻¹ = toConv (φ.ofConv.comp (antipodeAlgHom R G)) := rfl
-
-lemma convInv_apply (φ : WithConv (G →ₐ[R] C)) (g : G) :
-    φ⁻¹ g = φ (HopfAlgebra.antipode R g) := rfl
-
 noncomputable scoped instance [Coalgebra.IsCocomm R G] : CommGroup (WithConv (G →ₐ[R] C)) where
   __ := (inferInstance : Group (WithConv (G →ₐ[R] C)))
   mul_comm := mul_comm
@@ -623,8 +583,6 @@ lemma iLpt_mul (κ κ' : WithConv (G →ₐ[R] L)) : iLpt G (κ * κ') = iLpt G 
   show (includeLeft : L →ₐ[R] L ⊗[R] G).comp (κ * κ').ofConv = _
   rw [AlgHom.comp_convMul_distrib]
   rfl
-
-lemma iLpt_inv (κ : WithConv (G →ₐ[R] L)) : iLpt G κ⁻¹ = (iLpt G κ)⁻¹ := rfl
 
 noncomputable def translPt (κ : WithConv (G →ₐ[R] L)) : WithConv (G →ₐ[R] L ⊗[R] G) :=
   iLpt G κ * iR R G L
@@ -692,8 +650,6 @@ noncomputable def constPt (X : Type) [CommSemiring X] [Algebra L X] [Algebra R X
 lemma constPt_self (κ : WithConv (G →ₐ[R] L)) : constPt G L κ = κ := by
   apply WithConv.ext; apply AlgHom.ext; intro g; rfl
 
-lemma iLpt_eq_constPt (κ : WithConv (G →ₐ[R] L)) : iLpt G κ = constPt G (L ⊗[R] G) κ := rfl
-
 lemma comp_iLpt_eq_constPt {X : Type} [CommSemiring X] [Algebra L X] [Algebra R X]
     [IsScalarTower R L X] (T : L ⊗[R] G →ₐ[L] X) (κ : WithConv (G →ₐ[R] L)) :
     toConv ((T.restrictScalars R).comp (iLpt G κ).ofConv) = constPt G X κ := by
@@ -721,84 +677,6 @@ noncomputable def jR : WithConv (G →ₐ[R] (L ⊗[R] G) ⊗[L] (L ⊗[R] G)) :
 @[scoped simp] lemma jL_apply (g : G) : jL R G L g = ((1 : L) ⊗ₜ[R] g) ⊗ₜ[L] 1 := rfl
 
 @[scoped simp] lemma jR_apply (g : G) : jR R G L g = 1 ⊗ₜ[L] ((1 : L) ⊗ₜ[R] g) := rfl
-
-lemma comulAlgHom_comp_iR :
-    ((Bialgebra.comulAlgHom L (L ⊗[R] G)).restrictScalars R).comp (iR R G L).ofConv =
-      (jL R G L * jR R G L).ofConv := by
-  apply AlgHom.ext
-  intro g
-  show Coalgebra.comul (R := L) ((1 : L) ⊗ₜ[R] g) = (jL R G L * jR R G L) g
-  rw [AlgHom.convMul_apply, TensorProduct.comul_tmul, CommSemiring.comul_apply]
-  generalize Coalgebra.comul (R := R) g = c
-  induction c using TensorProduct.induction_on with
-  | zero => rw [TensorProduct.tmul_zero, LinearEquiv.map_zero, map_zero]
-  | tmul x y =>
-    rw [TensorProduct.AlgebraTensorModule.tensorTensorTensorComm_tmul,
-      Algebra.TensorProduct.lift_tmul]
-    show _ = (((1 : L) ⊗ₜ[R] x) ⊗ₜ[L] (1 : L ⊗[R] G)) * ((1 : L ⊗[R] G) ⊗ₜ[L] ((1 : L) ⊗ₜ[R] y))
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  | add a b ha hb => rw [TensorProduct.tmul_add, LinearEquiv.map_add, map_add, ha, hb]
-
-theorem map_transl_id_comp_comul (κ : WithConv (G →ₐ[R] L)) :
-    (Algebra.TensorProduct.map (transl κ) (AlgHom.id L (L ⊗[R] G))).comp
-        (Bialgebra.comulAlgHom L (L ⊗[R] G)) =
-      (Bialgebra.comulAlgHom L (L ⊗[R] G)).comp (transl κ) := by
-  apply algHom_ext_iR
-  show ((Algebra.TensorProduct.map (transl κ) (AlgHom.id L (L ⊗[R] G))).restrictScalars R).comp
-      (((Bialgebra.comulAlgHom L (L ⊗[R] G)).restrictScalars R).comp (iR R G L).ofConv) =
-    ((Bialgebra.comulAlgHom L (L ⊗[R] G)).restrictScalars R).comp
-      (((transl κ).restrictScalars R).comp (iR R G L).ofConv)
-  rw [comulAlgHom_comp_iR, transl_comp_iR, AlgHom.comp_convMul_distrib, translPt,
-    AlgHom.comp_convMul_distrib, comp_iLpt_eq_constPt, comulAlgHom_comp_iR]
-
-  have h1 : toConv (((Algebra.TensorProduct.map (transl κ) (AlgHom.id L (L ⊗[R] G))).restrictScalars
-        R).comp (jL R G L).ofConv) =
-      constPt G _ κ * jL R G L := by
-    show toConv ((((Algebra.TensorProduct.map (transl κ) (AlgHom.id L (L ⊗[R] G))).comp
-      includeLeft).restrictScalars R).comp (iR R G L).ofConv) = _
-    rw [Algebra.TensorProduct.map_comp_includeLeft]
-    show toConv (((includeLeft : L ⊗[R] G →ₐ[L] (L ⊗[R] G) ⊗[L] (L ⊗[R] G)).restrictScalars R).comp
-      (((transl κ).restrictScalars R).comp (iR R G L).ofConv)) = _
-    rw [transl_comp_iR, translPt, AlgHom.comp_convMul_distrib, comp_iLpt_eq_constPt]
-    rfl
-  have h2 : toConv (((Algebra.TensorProduct.map (transl κ) (AlgHom.id L (L ⊗[R] G))).restrictScalars
-        R).comp (jR R G L).ofConv) = jR R G L := by
-    show toConv ((((Algebra.TensorProduct.map (transl κ) (AlgHom.id L (L ⊗[R] G))).comp
-      includeRight).restrictScalars R).comp (iR R G L).ofConv) = _
-    rw [Algebra.TensorProduct.map_comp_includeRight]
-    rfl
-  rw [h1, h2]
-  exact congrArg WithConv.ofConv (mul_assoc _ _ _)
-
-theorem map_id_transl_comp_comul [Coalgebra.IsCocomm R G] (κ : WithConv (G →ₐ[R] L)) :
-    (Algebra.TensorProduct.map (AlgHom.id L (L ⊗[R] G)) (transl κ)).comp
-        (Bialgebra.comulAlgHom L (L ⊗[R] G)) =
-      (Bialgebra.comulAlgHom L (L ⊗[R] G)).comp (transl κ) := by
-  apply algHom_ext_iR
-  show ((Algebra.TensorProduct.map (AlgHom.id L (L ⊗[R] G)) (transl κ)).restrictScalars R).comp
-      (((Bialgebra.comulAlgHom L (L ⊗[R] G)).restrictScalars R).comp (iR R G L).ofConv) =
-    ((Bialgebra.comulAlgHom L (L ⊗[R] G)).restrictScalars R).comp
-      (((transl κ).restrictScalars R).comp (iR R G L).ofConv)
-  rw [comulAlgHom_comp_iR, transl_comp_iR, AlgHom.comp_convMul_distrib, translPt,
-    AlgHom.comp_convMul_distrib, comp_iLpt_eq_constPt, comulAlgHom_comp_iR]
-  have h1 : toConv (((Algebra.TensorProduct.map (AlgHom.id L (L ⊗[R] G)) (transl κ)).restrictScalars
-        R).comp (jL R G L).ofConv) = jL R G L := by
-    show toConv ((((Algebra.TensorProduct.map (AlgHom.id L (L ⊗[R] G)) (transl κ)).comp
-      includeLeft).restrictScalars R).comp (iR R G L).ofConv) = _
-    rw [Algebra.TensorProduct.map_comp_includeLeft]
-    rfl
-  have h2 : toConv (((Algebra.TensorProduct.map (AlgHom.id L (L ⊗[R] G)) (transl κ)).restrictScalars
-        R).comp (jR R G L).ofConv) =
-      constPt G _ κ * jR R G L := by
-    show toConv ((((Algebra.TensorProduct.map (AlgHom.id L (L ⊗[R] G)) (transl κ)).comp
-      includeRight).restrictScalars R).comp (iR R G L).ofConv) = _
-    rw [Algebra.TensorProduct.map_comp_includeRight]
-    show toConv (((includeRight : L ⊗[R] G →ₐ[L] (L ⊗[R] G) ⊗[L] (L ⊗[R] G)).restrictScalars R).comp
-      (((transl κ).restrictScalars R).comp (iR R G L).ofConv)) = _
-    rw [transl_comp_iR, translPt, AlgHom.comp_convMul_distrib, comp_iLpt_eq_constPt]
-    rfl
-  rw [h1, h2]
-  exact congrArg WithConv.ofConv (mul_left_comm _ _ _)
 
 end Comul
 
@@ -940,9 +818,6 @@ noncomputable abbrev gtwistPt (σ : L ≃ₐ[F] L) (κ : WithConv (G →ₐ[R] L
     WithConv (G →ₐ[R] L) :=
   twistPt ((σ : L →ₐ[F] L).restrictScalars R) κ
 
-lemma gtwistPt_apply (σ : L ≃ₐ[F] L) (κ : WithConv (G →ₐ[R] L)) (g : G) :
-    gtwistPt σ κ g = σ (κ g) := rfl
-
 lemma gtwist_tmul (σ : L ≃ₐ[F] L) (a : L) (g : G) : gtwist (G := G) σ (a ⊗ₜ[R] g) = σ a ⊗ₜ[R] g :=
   rfl
 
@@ -954,12 +829,6 @@ lemma gtwist_incl (σ : L ≃ₐ[F] L) (x : F ⊗[R] G) :
     show σ (algebraMap F L q) ⊗ₜ[R] g = algebraMap F L q ⊗ₜ[R] g
     rw [AlgEquiv.commutes]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
-
-lemma gtwist_smul (σ : L ≃ₐ[F] L) (a : L) (z : L ⊗[R] G) :
-    gtwist (G := G) σ (a • z) = σ a • gtwist σ z := by
-  have h1 : a • z = (a ⊗ₜ[R] (1 : G)) * z := Algebra.smul_def a z
-  have h2 : σ a • gtwist (G := G) σ z = (σ a ⊗ₜ[R] (1 : G)) * gtwist σ z := Algebra.smul_def _ _
-  rw [h1, h2, map_mul, gtwist_tmul]
 
 theorem basis_repr_gtwist {ι : Type} (b : Module.Basis ι R G) (σ : L ≃ₐ[F] L) (z : L ⊗[R] G)
     (i : ι) :
@@ -1000,11 +869,6 @@ noncomputable def sumTransl : (L ⊗[R] G) →ₗ[L] (L ⊗[R] G) :=
 lemma sumTransl_apply (y : L ⊗[R] G) :
     sumTransl K y = ∑ κ : K, transl (κ : WithConv (G →ₐ[R] L)) y := by
   simp [sumTransl]
-
-lemma sumTransl_of_fixed {y : L ⊗[R] G}
-    (hy : ∀ κ ∈ K, transl κ y = y) : sumTransl K y = Fintype.card K • y := by
-  rw [sumTransl_apply, Finset.sum_congr rfl fun (κ : K) _ => hy κ κ.2, Finset.sum_const,
-    Finset.card_univ]
 
 lemma transl_sumTransl {κ : WithConv (G →ₐ[R] L)} (hκ : κ ∈ K) (y : L ⊗[R] G) :
     transl κ (sumTransl K y) = sumTransl K y := by
@@ -1080,10 +944,6 @@ lemma mem_invSubalg_iff {x : F ⊗[R] G} :
 lemma dSum_mem (x : F ⊗[R] G) : dSum K hfix hK x ∈ invSubalg (F := F) K := fun κ hκ => by
   rw [incl_dSum, transl_sumTransl K hκ]
 
-lemma dSum_of_mem {x : F ⊗[R] G} (hx : x ∈ invSubalg (F := F) K) :
-    dSum K hfix hK x = Fintype.card K • x :=
-  incl_injective (L := L) (by rw [incl_dSum, sumTransl_of_fixed K hx, map_nsmul])
-
 omit [Fintype K] [Module.Free R G] [Module.Finite R G] in
 
 theorem mem_flatClosure_invSubalg_iff {g : G} :
@@ -1121,10 +981,6 @@ noncomputable def y₁ : WithConv (G →ₐ[R] (L ⊗[R] G) ⊗[R] G) :=
 variable (R G L) in
 
 noncomputable def y₂ : WithConv (G →ₐ[R] (L ⊗[R] G) ⊗[R] G) := toConv includeRight
-
-lemma Dpt_apply (g : G) :
-    Dpt R G L g = TensorProduct.map (iR R G L).ofConv.toLinearMap LinearMap.id
-      (Coalgebra.comul (R := R) g) := rfl
 
 lemma Dpt_eq_mul : Dpt R G L = y₁ R G L * y₂ R G L := by
   apply WithConv.ext
@@ -1279,11 +1135,6 @@ lemma dAvg_mem (x : F ⊗[R] G) : dAvg K hfix hK x ∈ invSubalg (F := F) (L := 
   Subalgebra.smul_mem _ (dSum_mem K hfix hK x) _
 
 variable [CharZero F]
-
-lemma dAvg_of_mem {x : F ⊗[R] G} (hx : x ∈ invSubalg (F := F) (L := L) K) :
-    dAvg K hfix hK x = x := by
-  rw [dAvg, LinearMap.smul_apply, dSum_of_mem K hfix hK hx, ← Nat.cast_smul_eq_nsmul F,
-    inv_smul_smul₀ (Nat.cast_ne_zero.mpr (Fintype.card_ne_zero (α := K)))]
 
 theorem map_dAvg_id_comul {g : G} (hg : g ∈ flatClosure (invSubalg (F := F) (L := L) K)) :
     TensorProduct.map (dAvg K hfix hK) LinearMap.id
@@ -1512,10 +1363,6 @@ variable (F) in
 noncomputable def res (B : Subalgebra F (F ⊗[R] G)) (φ : WithConv (G →ₐ[R] L)) :
     WithConv ((flatClosure B) →ₐ[R] L) :=
   toConv (φ.ofConv.comp (flatClosure B).val)
-
-omit [Algebra F L] [IsScalarTower R F L] in
-lemma res_apply (B : Subalgebra F (F ⊗[R] G)) (φ : WithConv (G →ₐ[R] L)) (h : flatClosure B) :
-    res F B φ h = φ h := rfl
 
 theorem res_eq_of_mem [Coalgebra.IsCocomm R G] (K : Subgroup (WithConv (G →ₐ[R] L)))
     {φ φ' : WithConv (G →ₐ[R] L)} (hmem : φ⁻¹ * φ' ∈ K) :

@@ -63,15 +63,6 @@ theorem eq_one_of_mul_self_eq {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S
     _ = F.L.mul t (F.L.inv t x) x := by rw [h]
     _ = F.L.one t := F.L.inv_mul_cancel t x
 
-theorem mul_left_cancel' {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (c x y : SchemeHomOver t F.f)
-    (h : F.L.mul t c x = F.L.mul t c y) : x = y := by
-  calc x = F.L.mul t (F.L.one t) x := (F.L.one_mul t x).symm
-    _ = F.L.mul t (F.L.mul t (F.L.inv t c) c) x := by rw [F.L.inv_mul_cancel]
-    _ = F.L.mul t (F.L.inv t c) (F.L.mul t c x) := by rw [F.L.mul_assoc]
-    _ = F.L.mul t (F.L.inv t c) (F.L.mul t c y) := by rw [h]
-    _ = F.L.mul t (F.L.mul t (F.L.inv t c) c) y := by rw [F.L.mul_assoc]
-    _ = y := by rw [F.L.inv_mul_cancel, F.L.one_mul]
-
 abbrev actPt (x : ↥Λ) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t F.f) :
     SchemeHomOver t F.f :=
   pushPt (F.act x) (F.act_over x) P

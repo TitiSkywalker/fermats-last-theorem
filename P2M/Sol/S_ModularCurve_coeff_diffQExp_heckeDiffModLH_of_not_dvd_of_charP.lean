@@ -151,23 +151,6 @@ theorem pullbackAlong_pullbackAlong (F₁ F₂ F₃ : Type*) [Field F₁] [Field
     | smul a x _ hx => intro f; rw [smul_smul]; exact hx (f * a)
   simpa using key η (by rw [KaehlerDifferential.span_range_derivation]; trivial) 1
 
-theorem pullbackAlong_id (F₁ : Type*) [Field F₁] [Algebra L F₁] (η : Ω[F₁⁄L]) :
-    pullbackAlong (AlgHom.id L F₁) η = η := by
-  have key : ∀ η : Ω[F₁⁄L], η ∈ Submodule.span F₁ (Set.range (D L F₁)) → ∀ f : F₁,
-      pullbackAlong (AlgHom.id L F₁) (f • η) = f • η := by
-    intro η hη
-    induction hη using Submodule.span_induction with
-    | mem η h =>
-      obtain ⟨g, rfl⟩ := h
-      intro f
-      rw [pullbackAlong_smul, pullbackAlong_D, AlgHom.id_apply, AlgHom.id_apply]
-    | zero => intro f; simp
-    | add x y _ _ hx hy =>
-      intro f
-      rw [smul_add, map_add, hx, hy]
-    | smul a x _ hx => intro f; rw [smul_smul]; exact hx (f * a)
-  simpa using key η (by rw [KaehlerDifferential.span_range_derivation]; trivial) 1
-
 theorem diffQExp_smul (F : IntermediateField L (LaurentSeries L)) (u : F) (ξ : Ω[F⁄L]) :
     diffQExp F (u • ξ) = (u : LaurentSeries L) * diffQExp F ξ := by
   rw [map_smul]; rfl
@@ -194,10 +177,6 @@ theorem rootSum_add (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R) :
 
 theorem rootSum_zero (u : Rˣ) (ℓ : ℕ) : rootSum u ℓ (0 : LaurentSeries R) = 0 := by
   simp only [rootSum, map_zero, Finset.sum_const_zero]
-
-theorem rootSum_C_mul (u : Rˣ) (ℓ : ℕ) (r : R) (x : LaurentSeries R) :
-    rootSum u ℓ (C r * x) = C r * rootSum u ℓ x := by
-  simp only [rootSum, map_mul, twist_C, Finset.mul_sum]
 
 theorem rootSum_mul_of_fixed (u : Rˣ) (ℓ : ℕ) (x y : LaurentSeries R)
     (hy : ∀ j : ℕ, twist (u ^ j) y = y) : rootSum u ℓ (x * y) = rootSum u ℓ x * y := by

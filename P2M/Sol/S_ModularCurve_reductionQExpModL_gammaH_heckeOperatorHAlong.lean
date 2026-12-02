@@ -213,34 +213,6 @@ section CharL
 variable {k : Type*} [Field k] {Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)}
 variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP k ℓ]
 
-omit [Fact ℓ.Prime] [CharP k ℓ] in
-
-theorem coeffMap_intSeriesC (g : k →+* k) (p : PowerSeries ℤ) : coeffMap g (intSeriesC k p) = intSeriesC k p := by
-  ext n
-  rw [coeffMap_coeff]
-  rcases lt_or_ge n 0 with hn | hn
-  · rw [intSeriesC, ofPowerSeries_coeff_of_neg _ hn, map_zero]
-  · lift n to ℕ using hn with n
-    rw [intSeriesC, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, eq_intCast, map_intCast]
-
-omit [Fact ℓ.Prime] [CharP k ℓ] in
-
-theorem coeffMap_mem (g : k →+* k) {x : LaurentSeries k} (hx : x ∈ qExpFunctionFieldC k Γ) :
-    coeffMap g x ∈ qExpFunctionFieldC k Γ := by
-  have hx' : x ∈ (qExpFunctionFieldC k Γ).toSubfield := hx
-  rw [qExpFunctionFieldC, IntermediateField.adjoin_toSubfield] at hx'
-  have key : (Subfield.closure (Set.range (algebraMap k (LaurentSeries k)) ∪ intFormRatiosC k Γ)).map
-      (coeffMap g) ≤ (qExpFunctionFieldC k Γ).toSubfield := by
-    rw [RingHom.map_field_closure, Subfield.closure_le]
-    rintro _ ⟨y, hy, rfl⟩
-    rcases hy with ⟨c, rfl⟩ | ⟨w, f, g', pf, pg, hf, hg, hg0, rfl⟩
-    · rw [coeffMap_algebraMap]
-      exact (qExpFunctionFieldC k Γ).algebraMap_mem _
-    · change coeffMap g (intSeriesC k pf / intSeriesC k pg) ∈ qExpFunctionFieldC k Γ
-      rw [map_div₀, coeffMap_intSeriesC, coeffMap_intSeriesC]
-      exact div_mem_qExpFunctionFieldC f g' hf hg hg0
-  exact key ⟨x, hx', rfl⟩
-
 theorem norm_frobenius_eq (hrank : finrankAlong k (qExpFrobeniusModL k Γ ℓ) = ℓ)
     {f g : qExpFunctionFieldC k Γ} (hg : qExpFrobeniusModL k Γ ℓ g = f ^ ℓ) :
     (letI := algebraAlong (qExpFrobeniusModL k Γ ℓ);

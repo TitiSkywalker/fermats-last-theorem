@@ -231,27 +231,6 @@ theorem slice_jqModC_separable (hNK : (N : K) ≠ 0) : (slice data.Φ (jqModC K)
   rw [← separable_map (coeffMap (algebraMap K (AlgebraicClosure K))), slice_map, coeffMap_jqModC]
   exact slice_jqModC_separable_of_prim (AlgebraicClosure K) data hsymm _ hz'
 
-include hsymm in
-
-theorem isSeparable_jqNModC (hNK : (N : K) ≠ 0) :
-    IsSeparable (IntermediateField.adjoin K {jqModC K}) (jqNModC K N) := by
-  set E := IntermediateField.adjoin K {jqModC K}
-  let jE : E := ⟨jqModC K, IntermediateField.mem_adjoin_simple_self K (jqModC K)⟩
-  have hmap : (slice data.Φ jE).map (algebraMap E (LaurentSeries K)) = slice data.Φ (jqModC K) := slice_map _ _ _
-  have hsep : (slice data.Φ jE).Separable :=
-    (separable_map (algebraMap E (LaurentSeries K))).mp (hmap ▸ slice_jqModC_separable K data hsymm hNK)
-  have h0 : Polynomial.aeval (jqNModC K N) (slice data.Φ jE) = 0 := by
-    rw [Polynomial.aeval_def, ← Polynomial.eval_map, hmap, eval_slice]; exact ev_jq data K
-  exact hsep.of_dvd (minpoly.dvd E _ h0)
-
-theorem isIntegral_jqNModC {N : ℕ} [NeZero N] (data : ModularPolynomialData N) :
-    IsIntegral (IntermediateField.adjoin K {jqModC K}) (jqNModC K N) := by
-  set E := IntermediateField.adjoin K {jqModC K}
-  let jE : E := ⟨jqModC K, IntermediateField.mem_adjoin_simple_self K (jqModC K)⟩
-  refine ⟨slice data.Φ jE, slice_monic data.monic _, ?_⟩
-  rw [← Polynomial.aeval_def, Polynomial.aeval_def, ← Polynomial.eval_map, slice_map, eval_slice]
-  exact ev_jq data K
-
 end noroot
 
 end SepFibre

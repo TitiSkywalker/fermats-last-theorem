@@ -31,9 +31,6 @@ theorem injective_of (T : ℂ →L[ℝ] ℂ) (h : ∀ z : ℂ, T z = 0 → z = 0
 def equivOfInj (T : ℂ →L[ℝ] ℂ) (h : ∀ z : ℂ, T z = 0 → z = 0) : ℂ ≃L[ℝ] ℂ :=
   (LinearMap.linearEquivOfInjective (T : ℂ →ₗ[ℝ] ℂ) (injective_of T h) rfl).toContinuousLinearEquiv
 
-theorem equivOfInj_apply (T : ℂ →L[ℝ] ℂ) (h : ∀ z : ℂ, T z = 0 → z = 0) (z : ℂ) :
-    equivOfInj T h z = T z := rfl
-
 theorem coe_equivOfInj (T : ℂ →L[ℝ] ℂ) (h : ∀ z : ℂ, T z = 0 → z = 0) :
     (equivOfInj T h : ℂ →L[ℝ] ℂ) = T := by
   ext z; rfl

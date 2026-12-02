@@ -308,26 +308,6 @@ theorem mulPull_genericX_mul_ΨSq {n : ℤ} (hn : (n : F) ≠ 0) :
   rw [mulPull_genericX' W F hgood, ← hψ, ← hφ]
   exact key
 
-theorem aeval_genericX_injective : Function.Injective (aeval (R := F) (genericX W F) : F[X] → (W⁄F).FunctionField) := by
-  intro p q h
-  rw [aeval_genericX, aeval_genericX] at h
-  have h' : CoordinateRing.mk (W⁄F) (C p) = CoordinateRing.mk (W⁄F) (C q) :=
-    IsFractionRing.injective (W⁄F).CoordinateRing (W⁄F).FunctionField h
-
-  have hinj : Function.Injective (algebraMap F[X] (W⁄F).CoordinateRing) := by
-    intro a b hab
-    have h1 : a • (CoordinateRing.basis (W⁄F) 0) = b • (CoordinateRing.basis (W⁄F) 0) := by
-      rw [CoordinateRing.basis_zero, Algebra.smul_def, Algebra.smul_def, mul_one, mul_one]
-      exact hab
-    have h2 := congrArg (fun v => (CoordinateRing.basis (W⁄F)).repr v 0) h1
-    simp only [map_smul, Finsupp.smul_apply, Module.Basis.repr_self, Finsupp.single_eq_same,
-      smul_eq_mul, mul_one] at h2
-    exact h2
-  exact hinj h'
-
-theorem aeval_genericX_ne_zero {p : F[X]} (hp : p ≠ 0) : aeval (genericX W F) p ≠ 0 := fun h =>
-  hp (aeval_genericX_injective W (h.trans (_root_.map_zero _).symm))
-
 end GenericPoint
 
 section Seam

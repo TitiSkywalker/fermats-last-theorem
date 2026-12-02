@@ -79,9 +79,6 @@ def IsResiduallyModularOfLevel (W : WeierstrassCurve ℤ) (p M : ℕ) : Prop :=
       ∃ a : integralClosure ℤ ℂ, (a : ℂ) = ModularFormClass.qCoeff f ℓ ∧
         a - ((W.apOfModel ℓ : ℤ) : integralClosure ℤ ℂ) ∈ 𝔪
 
-def IsResiduallyModular (W : WeierstrassCurve ℤ) (p : ℕ) : Prop :=
-  ∃ M : ℕ, 0 < M ∧ W.IsResiduallyModularOfLevel p M
-
 def IsModularModelOfConductorLevel (W : WeierstrassCurve ℤ) : Prop :=
   ∃ N : ℕ, 0 < N ∧ W.IsModularModelOfLevel N ∧
     ∀ ℓ : ℕ, ℓ.Prime → (ℓ : ℤ) ∣ W.Δ → ℓ ∣ N

@@ -14,20 +14,6 @@ open scoped MatrixGroups ModularForm Manifold Topology
 
 namespace GalConjW
 
-theorem coeff_mem_of_mul_eq {S : Subfield ℂ} {x a b : PowerSeries ℂ}
-    (hb : ∀ n, b.coeff n ∈ S) (hb0 : b.coeff 0 = 1) (ha : ∀ n, a.coeff n ∈ S) (h : x * b = a) :
-    ∀ n, x.coeff n ∈ S := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-    have hn := congrArg (fun s : PowerSeries ℂ => s.coeff n) h
-    simp only [PowerSeries.coeff_mul] at hn
-    rw [Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk, Finset.sum_range_succ, Nat.sub_self, hb0, mul_one] at hn
-    have : x.coeff n = a.coeff n - ∑ i ∈ Finset.range n, x.coeff i * b.coeff (n - i) := by
-      rw [← hn]; ring
-    rw [this]
-    exact sub_mem (ha n) (sum_mem fun i hi => mul_mem (ih i (Finset.mem_range.mp hi)) (hb _))
-
 private theorem _root_.GalConjW.ratCast_mem (S : Subfield ℂ) (r : ℚ) : (r : ℂ) ∈ S := SubfieldClass.ratCast_mem S r
 
 p2m_export "GalConjW" "ratCast_mem"

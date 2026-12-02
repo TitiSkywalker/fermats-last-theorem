@@ -24,14 +24,6 @@ noncomputable def appT {F F' : OModulePresheaf π} (φ : AffHom F F') (U : V.aff
   map_smul' r t := map_smul ((φ.appSections U).rTensor (G.obj U.1))
     ((Scheme.TwoAffineOpenCover.algebraOfHom π U.1).algebraMap r) t
 
-theorem appT_apply {F F' : OModulePresheaf π} (φ : AffHom F F') (U : V.affineOpens)
-    (t : F.obj U.1 ⊗[Γ(V, U.1)] G.obj U.1) :
-    appT G φ U (show (F.tensor G).obj U.1 from t) =
-      (show (F'.tensor G).obj U.1 from (φ.appSections U).rTensor (G.obj U.1) t) := rfl
-
-theorem appT_tmul {F F' : OModulePresheaf π} (φ : AffHom F F') (U : V.affineOpens) (x : F.obj U.1) (y : G.obj U.1) :
-    appT G φ U (show (F.tensor G).obj U.1 from x ⊗ₜ y) = (show (F'.tensor G).obj U.1 from φ.app U x ⊗ₜ y) := rfl
-
 noncomputable def rTensorAffHom {F F' : OModulePresheaf π} (φ : AffHom F F') : AffHom (F.tensor G) (F'.tensor G) where
   app U := appT G φ U
   app_smul U a t := map_smul ((φ.appSections U).rTensor (G.obj U.1)) a t
@@ -45,9 +37,6 @@ noncomputable def rTensorAffHom {F F' : OModulePresheaf π} (φ : AffHom F F') :
       rw [tensorResₛₗ_tmul, LinearMap.rTensor_tmul, LinearMap.rTensor_tmul, tensorResₛₗ_tmul,
         AffHom.appSections_apply, AffHom.appSections_apply, φ.naturality_apply h]
     | add s t hs ht => simp only [map_add, hs, ht]
-
-theorem rTensorAffHom_app {F F' : OModulePresheaf π} (φ : AffHom F F') (U : V.affineOpens) :
-    (rTensorAffHom G φ).app U = appT G φ U := rfl
 
 variable {F₁ F₂ F₃ : OModulePresheaf π} (S : AffSES F₁ F₂ F₃)
   (hG : ∀ U : V.affineOpens, Module.Flat Γ(V, U.1) (G.obj U.1))

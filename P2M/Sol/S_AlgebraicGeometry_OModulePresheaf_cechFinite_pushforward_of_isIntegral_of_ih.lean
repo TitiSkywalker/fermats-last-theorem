@@ -157,25 +157,6 @@ theorem isQuasicoherent_restrOpen {F : OModulePresheaf π} (W₀ : V.Opens)
     · show (V.presheaf.map (homOfLE (inf_le_left : U.1 ⊓ W₀ ≤ U.1)).op).hom (f ^ n) • y₀ = 0
       rw [map_pow]; exact hn
 
-theorem eq_zero_of_res_basicOpen_eq_zero {F : OModulePresheaf π} (hF : F.IsQuasicoherent)
-    (U : V.affineOpens) {ι : Type*} [Fintype ι] (h : ι → Γ(V, U.1))
-    (hcov : U.1 ≤ ⨆ j, V.basicOpen (h j)) (x : F.obj U.1)
-    (hx : ∀ j, F.res (V.basicOpen_le (h j)) x = 0) : x = 0 := by
-  choose n hn using fun j => (hF U (h j)).2 x (hx j)
-  have hspan : Ideal.span (Set.range fun j => (h j) ^ (n j + 1)) = ⊤ := by
-    rw [← U.2.self_le_iSup_basicOpen_iff]
-    exact (hcov.trans (iSup_mono fun j =>
-        (V.basicOpen_pow (h j) (n j).succ_pos).ge)).trans
-      (iSup_le fun j => le_iSup_of_le ⟨_, j, rfl⟩ le_rfl)
-  obtain ⟨c, hc⟩ := Ideal.mem_span_range_iff_exists_fun.mp
-    (show (1 : Γ(V, U.1)) ∈ Ideal.span _ from hspan ▸ Submodule.mem_top)
-  calc x = (1 : Γ(V, U.1)) • x := (one_smul _ x).symm
-    _ = (∑ j, c j * (h j) ^ (n j + 1)) • x := by rw [hc]
-    _ = ∑ j, c j • ((h j) ^ (n j + 1) • x) := by
-        rw [Finset.sum_smul]; exact Finset.sum_congr rfl fun j _ => mul_smul _ _ _
-    _ = 0 := Finset.sum_eq_zero fun j _ => by
-        rw [pow_succ', mul_smul, hn j, smul_zero, smul_zero]
-
 theorem isNoetherian_of_isProper [IsNoetherianRing R] (π : V ⟶ Spec (.of R)) [IsProper π] :
     IsNoetherian V := by
   haveI : LocallyOfFiniteType π := inferInstance

@@ -34,16 +34,6 @@ theorem leftUnitor_conj_tensorIso {C : Type*} [Category C] [MonoidalCategory C] 
 
 variable {Y : Scheme.{u}}
 
-theorem unitAutSection_trans (W : Y.Opens)
-    (e e' : SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ≅ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf) :
-    unitAutSection W (e ≪≫ e') = unitAutSection W e * unitAutSection W e' := by
-  simp only [unitAutSection, ← map_mul]
-  congr 1
-  have key : ∀ (f g : ((W : Scheme.{u}).ringCatSheaf.val.obj (Opposite.op ⊤)) →ₗ[(W : Scheme.{u}).ringCatSheaf.val.obj (Opposite.op ⊤)]
-      ((W : Scheme.{u}).ringCatSheaf.val.obj (Opposite.op ⊤))), g (f 1) = f 1 * g 1 := fun f g => by
-    conv_lhs => rw [← mul_one (f 1), ← smul_eq_mul, LinearMap.map_smul, smul_eq_mul]
-  exact key (e.hom.val.app (Opposite.op ⊤)).hom (e'.hom.val.app (Opposite.op ⊤)).hom
-
 theorem pullbackCongr_app_tensorObj {X : Scheme.{u}} {f g : X ⟶ Y} (p : f = g) (L M : Y.Modules) :
     (pullbackCongr p).app (L ⊗ M) =
       pullbackTensorObjIso f L M ≪≫ ((pullbackCongr p).app L ⊗ᵢ (pullbackCongr p).app M) ≪≫

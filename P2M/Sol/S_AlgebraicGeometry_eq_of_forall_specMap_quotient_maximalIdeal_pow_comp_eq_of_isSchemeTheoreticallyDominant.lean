@@ -52,19 +52,6 @@ theorem eq_of_forall_jets_eq {X Y Z : Scheme.{u}} [IsLocallyNoetherian X]
   haveI : IsSchemeTheoreticallyDominant U.ι := hX U ⟨x, hxU⟩
   exact eq_of_isSchemeTheoreticallyDominant_comp_eq U.ι f g s hs hU
 
-theorem eq_of_forall_jets_eq_of_isIntegral {X Y Z : Scheme.{u}} [IsIntegral X]
-    [IsLocallyNoetherian X]
-    (f g : X ⟶ Y) (s : Y ⟶ Z) [IsSeparated s] (hs : f ≫ s = g ≫ s) (x : X)
-    (h : ∀ n : ℕ,
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
-          (IsLocalRing.maximalIdeal (X.presheaf.stalk x) ^ n))) ≫ X.fromSpecStalk x ≫ f =
-        Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk
-          (IsLocalRing.maximalIdeal (X.presheaf.stalk x) ^ n))) ≫ X.fromSpecStalk x ≫ g) :
-    f = g := by
-  refine eq_of_forall_jets_eq (fun U hU => ?_) f g s hs x h
-  haveI : IsDominant U.ι := AlgebraicGeometry.Opens.isDominant_ι (U.2.dense hU)
-  exact IsSchemeTheoreticallyDominant.of_isDominant _
-
 end AlgebraicGeometry.InfinitesimalRigidityGlobal
 
 theorem solution

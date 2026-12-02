@@ -118,11 +118,6 @@ noncomputable abbrev X₂ (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
 noncomputable abbrev E₁ := (ModuleCat.extendScalars (i₁ A B).hom).obj (Nc N)
 noncomputable abbrev E₂ := (ModuleCat.extendScalars (i₂ A B).hom).obj (Nc N)
 
-theorem X₁_smul_def (b : B) (x : B ⊗[A] B) :
-    (b • (show X₁ A B from x) : X₁ A B) = (show X₁ A B from (b ⊗ₜ[A] (1 : B)) * x) := rfl
-theorem X₂_smul_def (b : B) (x : B ⊗[A] B) :
-    (b • (show X₂ A B from x) : X₂ A B) = (show X₂ A B from ((1 : B) ⊗ₜ[A] b) * x) := rfl
-
 noncomputable def k₁ : B ⊗[A] B →ₗ[A] N →ₗ[A] N ⊗[A] B :=
   TensorProduct.lift (LinearMap.mk₂ A
     (fun (b₁ b₂ : B) => (TensorProduct.mk A N B).flip b₂ ∘ₗ DistribSMul.toLinearMap A N b₁)
@@ -242,8 +237,6 @@ noncomputable abbrev X₃ (A B : Type u) [CommRing A] [CommRing B] [Algebra A B]
   ↑((ModuleCat.restrictScalars (i₂ A B ≫ c₂₃ A B).hom).obj (ModuleCat.of (R₃ A B) (R₃ A B)))
 noncomputable abbrev F₃ := (ModuleCat.extendScalars (i₂ A B ≫ c₂₃ A B).hom).obj (Nc N)
 
-theorem j₃_apply (b : B) : (i₂ A B ≫ c₂₃ A B).hom b = 1 ⊗ₜ (1 ⊗ₜ b) := rfl
-
 noncomputable def act : B ⊗[A] N →ₗ[A] N :=
   TensorProduct.lift (LinearMap.mk₂ A (fun (b : B) (n : N) => b • n)
     (fun (b b' : B) (n : N) => add_smul b b' n) (fun (a : A) (b : B) (n : N) => smul_assoc a b n)
@@ -306,8 +299,6 @@ theorem u₃_tmul (b₁ b₂ b₃ : B) (n : N) :
 
 noncomputable abbrev Xc (c : R₂ A B ⟶ R₃ A B) :=
   ↑((ModuleCat.restrictScalars (i₂ A B ≫ c).hom).obj (ModuleCat.of (R₃ A B) (R₃ A B)))
-noncomputable abbrev Fc (c : R₂ A B ⟶ R₃ A B) := (ModuleCat.extendScalars (i₂ A B ≫ c).hom).obj (Nc N)
-
 noncomputable def push (c : R₂ A B ⟶ R₃ A B) : X₂ A B ⊗[B] N →ₗ[B] Xc c ⊗[B] N :=
   TensorProduct.lift (LinearMap.mk₂' B B
     (fun (x : X₂ A B) (n : N) => ((c.hom x : B ⊗[A] (B ⊗[A] B)) ⊗ₜ[B] n : Xc c ⊗[B] N))
@@ -589,9 +580,6 @@ theorem mem_Msub_iff (n : N) :
     n ∈ Msub N φ' ↔ φ' ((1 : B ⊗[A] B) ⊗ₜ[B] n : E₁ (A := A) (B := B) N) = ((1 : B ⊗[A] B) ⊗ₜ[B] n : E₂ (A := A) (B := B) N) :=
   Iff.rfl
 
-theorem δ₂_of_mem {m : N} (hm : m ∈ Msub N φ') : δ₂ N φ' m = m ⊗ₜ 1 := by
-  rw [δ₂_apply, show δ N φ' m = _ from hm, u₂_one_tmul]
-
 theorem δ₂_smul_of_mem {m : N} (hm : m ∈ Msub N φ') (b : B) : δ₂ N φ' (b • m) = m ⊗ₜ b := by
   rw [δ₂_apply, δ_smul, show δ N φ' m = _ from hm, u₂_i₁_smul, u₂_one_tmul, LinearMap.lTensor_tmul,
     LinearMap.mulLeft_apply, mul_one]
@@ -698,8 +686,6 @@ theorem lTensor_comm_comp (f : N →ₗ[A] N ⊗[A] B) (z : N ⊗[A] B) :
 
 noncomputable abbrev δt : N →ₗ[A] B ⊗[A] N := (TensorProduct.comm A N B).toLinearMap ∘ₗ δ₂ N φ'
 noncomputable abbrev ιt : N →ₗ[A] B ⊗[A] N := (TensorProduct.comm A N B).toLinearMap ∘ₗ ι₂ (A := A) (B := B) N
-
-theorem ιt_apply (n : N) : ιt (A := A) (B := B) N n = (1 : B) ⊗ₜ n := rfl
 
 theorem Msub_eq : Msub N φ' = LinearMap.eqLocus (δt N φ') (ιt (A := A) (B := B) N) := by
   ext n

@@ -79,15 +79,6 @@ theorem ssHeckeFamilyC_apply_of_ne (data : ModularPolynomialData p) (hKr : Krone
   rw [if_neg hℓ]
   exact ssHeckeMatrixC_apply_eq_correspondence p K N ℓ (hlegs ℓ).1 (hlegs ℓ).2 y x
 
-open Classical in
-theorem ssHeckeFamilyC_apply_self (data : ModularPolynomialData p) (hKr : KroneckerCongruence p data)
-    (hlegs : ∀ (ℓ : ℕ) [NeZero ℓ], (heckeAlphaC K N ℓ).toRingHom.IsIntegral ∧ (heckeBetaC K N ℓ).toRingHom.IsIntegral)
-    (ℓ : Nat.Primes) (hℓ : (ℓ : ℕ) = p) (y x : ↥(ssPlaces p N K)) :
-    ssHeckeFamilyC p K N data hKr hlegs ℓ y x = if frobOnPlacesGeomLevel K N data hKr x.1 = y.1 then 1 else 0 := by
-  unfold ssHeckeFamilyC
-  rw [if_pos hℓ]
-  rfl
-
 end SS
 
 section Datum
@@ -110,27 +101,6 @@ theorem vertexHecke_apply_of_ne (ℓ : Nat.Primes) (hℓ : (ℓ : ℕ) ≠ p) [N
       Divisor.correspondence (heckeBetaC K M ℓ) (heckeAlphaC K M ℓ)
         (X.legsIntegral M ℓ).2 (X.legsIntegral M ℓ).1 (Finsupp.single x.1 1) y.1 :=
   ssHeckeFamilyC_apply_of_ne p K M X.frobData X.kronecker (X.legsIntegral M) ℓ hℓ y x
-
-open Classical in
-theorem edgeHecke_apply_self (ℓ : Nat.Primes) (hℓ : (ℓ : ℕ) = p) (y x : ↥(ssPlaces p (M * s) K)) :
-    X.edgeHecke ℓ y x = if frobOnPlacesGeomLevel K (M * s) X.frobData X.kronecker x.1 = y.1 then 1 else 0 :=
-  ssHeckeFamilyC_apply_self p K (M * s) X.frobData X.kronecker (X.legsIntegral (M * s)) ℓ hℓ y x
-
-open Classical in
-theorem vertexHecke_apply_self (ℓ : Nat.Primes) (hℓ : (ℓ : ℕ) = p) (y x : ↥(ssPlaces p M K)) :
-    X.vertexHecke ℓ y x = if frobOnPlacesGeomLevel K M X.frobData X.kronecker x.1 = y.1 then 1 else 0 :=
-  ssHeckeFamilyC_apply_self p K M X.frobData X.kronecker (X.legsIntegral M) ℓ hℓ y x
-
-theorem degeneracyData_a (W : ↥(ssPlaces p (M * s) K)) :
-    (X.degeneracyData.a W : Place K (modularFunctionFieldC K M)) =
-      Place.restrictAlong (levelAlphaC K M s X.mem_M) X.fstIntegral W.1 := rfl
-
-theorem degeneracyData_b (W : ↥(ssPlaces p (M * s) K)) :
-    (X.degeneracyData.b W : Place K (modularFunctionFieldC K M)) =
-      Place.restrictAlong (levelBetaC K M s X.mem_s) X.sndIntegral W.1 := rfl
-
-theorem degeneracyData_w (W : ↥(ssPlaces p (M * s) K)) :
-    X.degeneracyData.w W = Nat.toPNat' (placeWidth (M * s) W.1) := rfl
 
 end Datum
 

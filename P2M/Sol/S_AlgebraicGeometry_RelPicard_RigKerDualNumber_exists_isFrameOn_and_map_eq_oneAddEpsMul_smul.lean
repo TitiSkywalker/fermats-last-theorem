@@ -26,27 +26,6 @@ section Frames
 
 variable {X : Scheme.{u}} {M : X.Modules} {U : X.Opens}
 
-theorem map_homOfLE_refl (s : Γ(M, U)) : M.presheaf.map (homOfLE (le_refl U)).op s = s := by
-  have : (homOfLE (le_refl U)).op = 𝟙 (op U) := rfl
-  rw [this, M.presheaf.map_id]
-  rfl
-
-theorem exists_smul_eq_of_isFrameOn {s s' : Γ(M, U)} (hs : Scheme.Modules.IsFrameOn s U)
-    (hs' : Scheme.Modules.IsFrameOn s' U) :
-    ∃ v w : Γ(X, U), v • s = s' ∧ w • s' = s ∧ v * w = 1 := by
-  obtain ⟨v, hv⟩ := (hs (le_refl U) (le_refl U)).2 s'
-  obtain ⟨w, hw⟩ := (hs' (le_refl U) (le_refl U)).2 s
-  simp only [map_homOfLE_refl] at hv hw
-  refine ⟨v, w, hv, hw, ?_⟩
-  apply (hs (le_refl U) (le_refl U)).1
-  simp only [map_homOfLE_refl]
-  rw [mul_comm, mul_smul, hv, hw, one_smul]
-
-theorem smul_left_cancel_of_isFrameOn {V W : X.Opens} {s : Γ(M, U)} (hs : Scheme.Modules.IsFrameOn s V)
-    (hWU : W ≤ U) (hWV : W ≤ V) {g g' : Γ(X, W)}
-    (h : g • M.presheaf.map (homOfLE hWU).op s = g' • M.presheaf.map (homOfLE hWU).op s) : g = g' :=
-  (hs hWU hWV).1 h
-
 end Frames
 
 end PicTanF
@@ -195,22 +174,6 @@ theorem res_U1_eq (v : Γ(Limits.pullback c (specMap R (DualNumber A)), (𝒱.pu
         (𝒱.pullback c (DualNumber A)).U0 ⊓ (𝒱.pullback c (DualNumber A)).U1) from
       ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).ρ1 v) := rfl
 
-theorem ρ0_split (a b : ((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).A0) :
-    ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).ρ0
-        (ι0 c A 𝒱 a + algebraMap (DualNumber A) _ DualNumber.eps * ι0 c A 𝒱 b) =
-      ι01 c A 𝒱 (((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).ρ0 a) +
-        algebraMap (DualNumber A) _ DualNumber.eps * ι01 c A 𝒱 (((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).ρ0 b) := by
-  rw [map_add, map_mul, AlgHom.commutes, ← map0_eq, ← map0_eq, ← HomOver.map01_ρ0, ← HomOver.map01_ρ0]
-  rfl
-
-theorem ρ1_split (a b : ((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).A1) :
-    ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).ρ1
-        (ι1 c A 𝒱 a + algebraMap (DualNumber A) _ DualNumber.eps * ι1 c A 𝒱 b) =
-      ι01 c A 𝒱 (((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).ρ1 a) +
-        algebraMap (DualNumber A) _ DualNumber.eps * ι01 c A 𝒱 (((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).ρ1 b) := by
-  rw [map_add, map_mul, AlgHom.commutes, ← map1_eq, ← map1_eq, ← HomOver.map01_ρ1, ← HomOver.map01_ρ1]
-  rfl
-
 end Main
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RigKerDualNumber_exists_isFrameOn_and_map_eq_oneAddEpsMul_smul.PicTanF"
 
@@ -229,13 +192,9 @@ noncomputable abbrev red :
       (pullback.snd c (specMap R (DualNumber A))) (𝒱.pullback c A) (pullback.snd c (specMap R A)) :=
   HomOver.stage 𝒱 c (TrivSqZeroExt.fstHom R A A)
 
-theorem red_hom_eq : (red c A 𝒱).hom = RelPicard.baseChangeSnd c (dualNumberReductionOver R A) := rfl
-
 noncomputable def r01 : ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).A01 →+*
     ((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).A01 :=
   ((red c A 𝒱).hom.appLE _ _ (red c A 𝒱).inf_le).hom
-
-theorem red_map01_eq (x) : (red c A 𝒱).map01 x = r01 c A 𝒱 x := rfl
 
 theorem red_comp_thickening : (red c A 𝒱).hom ≫ (dualNumberThickening A 𝒱 c).hom = 𝟙 _ := by
   change RelPicard.baseChangeSnd c (LFP.stageHom R (TrivSqZeroExt.fstHom R A A)) ≫
@@ -344,15 +303,6 @@ theorem fst_dualChartEquiv (r : Bε →+* B) (hrι : ∀ x, r (ι x) = x)
     zero_mul, add_zero]
   simp
 
-theorem fstHom_comp_dualChartEquiv (r : Bε →+* B) (hrι : ∀ x, r (ι x) = x)
-    (hre : r (algebraMap (DualNumber A) Bε DualNumber.eps) = 0) :
-    (TrivSqZeroExt.fstHom B B B).toRingHom.comp (dualChartEquiv E ι hι).toRingHom = r :=
-  RingHom.ext fun z => fst_dualChartEquiv E ι hι r hrι hre z
-
-theorem dualChartEquiv_comp_ι :
-    (dualChartEquiv E ι hι).toRingHom.comp ι = (TrivSqZeroExt.inlHom B B : B →+* DualNumber B) :=
-  RingHom.ext fun s => dualChartEquiv_ι E ι hι s
-
 end DualChart
 p2m_reactivate "P2MW.S_AlgebraicGeometry_RelPicard_RigKerDualNumber_exists_isFrameOn_and_map_eq_oneAddEpsMul_smul.PicTanF"
 
@@ -373,14 +323,6 @@ noncomputable def r0 : ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (
 noncomputable def r1 : ((𝒱.pullback c (DualNumber A)).cover (pullback.snd c (specMap R (DualNumber A)))).A1 →+*
     ((𝒱.pullback c A).cover (pullback.snd c (specMap R A))).A1 :=
   ((red c A 𝒱).hom.appLE _ _ (red c A 𝒱).U1_le).hom
-
-theorem r0_apply (z) : r0 c A 𝒱 z = ((HomOver.stage 𝒱 c (TrivSqZeroExt.fstHom R A A)).hom.appLE
-    ((𝒱.pullback c (DualNumber A)).U0) ((𝒱.pullback c A).U0)
-    (HomOver.stage 𝒱 c (TrivSqZeroExt.fstHom R A A)).U0_le).hom z := rfl
-
-theorem r1_apply (z) : r1 c A 𝒱 z = ((HomOver.stage 𝒱 c (TrivSqZeroExt.fstHom R A A)).hom.appLE
-    ((𝒱.pullback c (DualNumber A)).U1) ((𝒱.pullback c A).U1)
-    (HomOver.stage 𝒱 c (TrivSqZeroExt.fstHom R A A)).U1_le).hom z := rfl
 
 theorem red_thickening_appLE {U : (Limits.pullback c (specMap R A)).Opens}
     {V : (Limits.pullback c (specMap R (DualNumber A))).Opens}

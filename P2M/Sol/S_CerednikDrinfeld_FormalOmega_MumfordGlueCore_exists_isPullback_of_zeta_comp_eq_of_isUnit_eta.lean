@@ -100,14 +100,6 @@ abbrev CH (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] (xq : An 𝒪 π r 
         (actBaseChange B g₁ (stdFullLattice K₀)).toLinearMap ∧
     d.InEdgeChart π (FullLattice.act g₁ (stdFullLattice K₀)) (stdFullLattice K₀)
 
-abbrev VCH (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] (y : Vn 𝒪 π r n →ₐ[𝒪] B) (d : DeligneDatum (K := K₀) π B) : Prop :=
-  d.line (stdFullLattice K₀) =
-      Submodule.span B {(y (Ideal.Quotient.mk _ (chartVRing.ζ 𝒪 r))) ⊗ₜ[𝒪] stdBasisVec K₀ 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec K₀ 1} ∧
-    d.line (FullLattice.act g₁ (stdFullLattice K₀)) =
-      (Submodule.span B {(y (Ideal.Quotient.mk _ (chartVRing.ζ 𝒪 r))) ⊗ₜ[𝒪] stdBasisVec K₀ 0 +
-          (algebraMap 𝒪 B π) ⊗ₜ[𝒪] stdBasisVec K₀ 1}).map (actBaseChange B g₁ (stdFullLattice K₀)).toLinearMap ∧
-    d.InEdgeChart π (FullLattice.act g₁ (stdFullLattice K₀)) (stdFullLattice K₀)
-
 end Charts
 
 section Comb
@@ -119,12 +111,6 @@ variable (g₁ : Matrix.GeneralLinearGroup (Fin 2) K₀) (hg₁ : (g₁ : Matrix
 theorem act_scalarGL (c : K₀ˣ) (v : Vertex 𝒪 K₀) : Vertex.act (scalarGL c) v = v := by
   rw [← BruhatTits.gl_smul_def, ← BruhatTits.scalar_eq_scalarGL]
   exact BruhatTits.scalar_smul_vertex c v
-
-theorem act_inv_eq_iff (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (v w : Vertex 𝒪 K₀) :
-    Vertex.act g⁻¹ v = w ↔ v = Vertex.act g w := by
-  constructor
-  · intro h; rw [← h, ← Vertex.act_mul, mul_inv_cancel, Vertex.act_one]
-  · intro h; rw [h, ← Vertex.act_mul, inv_mul_cancel, Vertex.act_one]
 
 def swapO : Matrix.GeneralLinearGroup (Fin 2) 𝒪 :=
   ⟨!![0, 1; 1, 0], !![0, 1; 1, 0], by ext i j; fin_cases i <;> fin_cases j <;> simp, by ext i j; fin_cases i <;> fin_cases j <;> simp⟩
@@ -168,10 +154,6 @@ theorem act_wrev_s₁ : Vertex.act (wrev 𝒪 K₀ g₁) (s₁ 𝒪 K₀ g₁) =
   show Vertex.act (g₁ * swap 𝒪 K₀) (Vertex.act g₁ (stdVertex 𝒪 K₀)) = stdVertex 𝒪 K₀
   rw [← Vertex.act_mul, key, Vertex.act_mul, act_swap_s₀, act_scalarGL]
 
-include hπ hg₁ in
-theorem Sset_wrev : Sset 𝒪 K₀ g₁ (wrev 𝒪 K₀ g₁) :=
-  Or.inr ⟨act_wrev_s₀ 𝒪 K₀ g₁, act_wrev_s₁ 𝒪 π hπ K₀ g₁ hg₁⟩
-
 end Comb
 
 section Iota
@@ -182,56 +164,6 @@ variable (ι : An 𝒪 π r n →ₐ[𝒪] Vn 𝒪 π r n)
 variable (hιξ : ι (xiq 𝒪 π r n) = zetaq 𝒪 π r n)
 variable (hιη : ι (etaq 𝒪 π r n) * zetaq 𝒪 π r n = algebraMap 𝒪 (Vn 𝒪 π r n) π)
 variable (hloc : @IsLocalization.Away (An 𝒪 π r n) _ (xiq 𝒪 π r n) (Vn 𝒪 π r n) _ ι.toRingHom.toAlgebra)
-
-theorem isUnit_zetaq : IsUnit (zetaq 𝒪 π r n) := by
-  have h := (chartVRing.isUnit_ζ_pow_sub 𝒪 r).map (Ideal.Quotient.mk (Ideal.span {(algebraMap 𝒪 (chartVRing 𝒪 r) π) ^ (n + 1)}))
-  have hr : 1 ≤ r := (Fact.out : r.Prime).one_lt.le
-  have : chartVRing.ζ 𝒪 r ^ r - chartVRing.ζ 𝒪 r = chartVRing.ζ 𝒪 r * (chartVRing.ζ 𝒪 r ^ (r - 1) - 1) := by
-    rw [mul_sub, mul_one, ← pow_succ', Nat.sub_add_cancel hr]
-  rw [this, map_mul] at h
-  exact isUnit_of_mul_isUnit_left h
-
-include hιξ hιη in
-
-theorem VCH_iff_CH {B : Type} [CommRing B] [Algebra 𝒪 B] (y : Vn 𝒪 π r n →ₐ[𝒪] B) (d : DeligneDatum (K := K₀) π B) :
-    VCH 𝒪 π r K₀ g₁ n y d ↔ CH 𝒪 π r K₀ g₁ n (y.comp ι) d := by
-  have e1 : ((y.comp ι).comp (Ideal.Quotient.mkₐ 𝒪 (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})))
-      (chartERing.ξ 𝒪 π r) = y (zetaq 𝒪 π r n) := by
-    show y (ι (xiq 𝒪 π r n)) = _; rw [hιξ]
-  have hu : IsUnit (y (zetaq 𝒪 π r n)) := (isUnit_zetaq 𝒪 π r n).map y
-  have e2 : Submodule.span B {(y (zetaq 𝒪 π r n)) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (algebraMap 𝒪 B π) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1} =
-      Submodule.span B {(1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 +
-        (((y.comp ι).comp (Ideal.Quotient.mkₐ 𝒪 (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})))
-          (chartERing.η 𝒪 π r)) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1} := by
-    have hprod : y (zetaq 𝒪 π r n) * y (ι (etaq 𝒪 π r n)) = algebraMap 𝒪 B π := by
-      rw [mul_comm, ← map_mul, hιη, AlgHom.commutes]
-    have : (y (zetaq 𝒪 π r n)) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (algebraMap 𝒪 B π) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1 =
-        y (zetaq 𝒪 π r n) • ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (y (ι (etaq 𝒪 π r n))) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1) := by
-      rw [smul_add, TensorProduct.smul_tmul', TensorProduct.smul_tmul', smul_eq_mul, mul_one, smul_eq_mul, hprod]
-    rw [this, Submodule.span_singleton_smul_eq hu]
-    rfl
-  unfold VCH CH
-  rw [e1, e2]
-
-include hloc in
-
-theorem exists_lift {B : Type} [CommRing B] [Algebra 𝒪 B] (xq : An 𝒪 π r n →ₐ[𝒪] B) (hu : IsUnit (xq (xiq 𝒪 π r n))) :
-    ∃ y : Vn 𝒪 π r n →ₐ[𝒪] B, y.comp ι = xq := by
-  letI : Algebra (An 𝒪 π r n) (Vn 𝒪 π r n) := ι.toRingHom.toAlgebra
-  haveI := hloc
-  have hu' : IsUnit (xq.toRingHom (xiq 𝒪 π r n)) := hu
-  let f : Vn 𝒪 π r n →+* B := IsLocalization.Away.lift (xiq 𝒪 π r n) hu'
-  have hf : f.comp (algebraMap (An 𝒪 π r n) (Vn 𝒪 π r n)) = xq.toRingHom := IsLocalization.Away.lift_comp (xiq 𝒪 π r n) hu'
-  have hfι : ∀ a, f (ι a) = xq a := fun a => by
-    have := congrArg (fun φ : An 𝒪 π r n →+* B => φ a) hf
-    exact this
-  refine ⟨{ toRingHom := f, commutes' := ?_ }, ?_⟩
-  · intro o
-    show f (algebraMap 𝒪 (Vn 𝒪 π r n) o) = algebraMap 𝒪 B o
-    rw [← ι.commutes o, hfι, xq.commutes]
-  · apply AlgHom.ext
-    intro a
-    exact hfι a
 
 end Iota
 
@@ -257,19 +189,6 @@ theorem exists_CH {r : ℕ} [Fact r.Prime]
     exact h1
   exact CerednikDrinfeld.FormalOmega.exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent π hπ r hres g₁ hg₁ B hB
     (xq.comp (Ideal.Quotient.mkₐ 𝒪 _))
-
-theorem algHom_eq_of_comp_zeta_eq {r : ℕ}
-    (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (K₀ : Type) [Field K₀] [Algebra 𝒪 K₀]
-    (g₁ : Matrix.GeneralLinearGroup (Fin 2) K₀) (N : Subgroup (PGL(2, K₀))) (M : MumfordGlueCore 𝒪 π K₀ r g₁ N)
-    (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] (h : Matrix.GeneralLinearGroup (Fin 2) K₀)
-    (x x' : An 𝒪 π r n →ₐ[𝒪] B)
-    (e : Spec.map (CommRingCat.ofHom x.toRingHom) ≫ M.ζ h n = Spec.map (CommRingCat.ofHom x'.toRingHom) ≫ M.ζ h n) :
-    x = x' := by
-  haveI := M.ζ_isOpenImmersion h n
-  have e1 := (cancel_mono (M.ζ h n)).mp e
-  have e2 : CommRingCat.ofHom x.toRingHom = CommRingCat.ofHom x'.toRingHom := Spec.map_injective e1
-  have e3 : x.toRingHom = x'.toRingHom := congrArg CommRingCat.Hom.hom e2
-  exact AlgHom.ext fun a => congrArg (fun φ : An 𝒪 π r n →+* B => φ a) e3
 
 end Main
 

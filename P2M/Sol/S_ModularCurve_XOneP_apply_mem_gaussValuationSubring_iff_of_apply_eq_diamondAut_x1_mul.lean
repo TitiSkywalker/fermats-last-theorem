@@ -178,10 +178,6 @@ theorem coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] : coeffEmb L jq = jqMo
   show (jqModC ℚ).map (algebraMap ℚ L) = jqModC L
   exact map_jqModC (algebraMap ℚ L)
 
-theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 N := by
-  rw [CongruenceSubgroup.Gamma1_mem]
-  simp [ModularGroup.coe_T]
-
 theorem mem_nonunits_iff' {F : Type*} [Field F] (W : ValuationSubring F) (x : F) :
     x ∈ W.nonunits ↔ x = 0 ∨ x⁻¹ ∉ W := by
   rw [ValuationSubring.mem_nonunits_iff]

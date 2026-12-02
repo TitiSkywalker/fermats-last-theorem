@@ -41,7 +41,6 @@ noncomputable def ψ : G ≃ Ω S × S where
     change (s : G) * ω.out * ((Quotient.mk (orbitRel S G) ((s : G) * ω.out) : Ω S).out)⁻¹ = s
     rw [hω, mul_inv_cancel_right]
 
-lemma ψ_fst (g : G) : (ψ S g).1 = Quotient.mk (orbitRel S G) g := rfl
 lemma ψ_snd_coe (g : G) : ((ψ S g).2 : G) = g * ((Quotient.mk (orbitRel S G) g : Ω S).out)⁻¹ := rfl
 
 lemma ψ_smul (s : S) (g : G) : ψ S ((s : G) * g) = ((ψ S g).1, s * (ψ S g).2) := by

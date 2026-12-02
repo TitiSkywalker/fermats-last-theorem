@@ -31,14 +31,6 @@ theorem cjGL_ι (m : GL (Fin 2) ℝ) : cjGL (ι m) = ι m := by
   funext r
   simp
 
-theorem cjGL_cjGL (y : GL (Fin 2) ℂ) : cjGL (cjGL y) = y := by
-  refine Units.ext ?_
-  rw [cjGL_val, cjGL_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (y : M2)]
-  congr 1
-  funext z
-  simp
-
 theorem continuous_GL_map {R S : Type*} [CommRing R] [CommRing S] [TopologicalSpace R] [TopologicalSpace S]
     [IsTopologicalRing R] [IsTopologicalRing S] (f : R →+* S) (hf : Continuous f) :
     Continuous (Matrix.GeneralLinearGroup.map (n := Fin 2) f) := by
@@ -47,8 +39,6 @@ theorem continuous_GL_map {R S : Type*} [CommRing R] [CommRing S] [TopologicalSp
   · exact (Units.continuous_coe_inv.matrix_map hf).congr fun x => by
       show ((x⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map f = _
       rfl
-
-theorem continuous_ι : Continuous ι := continuous_GL_map _ Complex.continuous_ofReal
 
 theorem continuous_cjGL : Continuous cjGL := continuous_GL_map _ Complex.continuous_conj
 
@@ -61,31 +51,6 @@ theorem ι_scalar_comm (d : ℝˣ) (y : GL (Fin 2) ℂ) :
     fin_cases i <;> fin_cases j <;> simp
   rw [e, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
 
-theorem trace_ι (t : GL (Fin 2) ℝ) :
-    Matrix.trace ((ι t : GL (Fin 2) ℂ) : M2) = ((Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) : ℝ) : ℂ) := by
-  rw [ι_val, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp
-
-theorem exists_ι_eq_of_map_star_eq (m : GL (Fin 2) ℂ) (hm : (m : M2).map (starRingEnd ℂ) = m) :
-    ∃ m₀ : GL (Fin 2) ℝ, ι m₀ = m := by
-  set mr : Matrix (Fin 2) (Fin 2) ℝ := fun i j => ((m : M2) i j).re with hmr
-  have hre : mr.map Complex.ofRealHom = (m : M2) := by
-    ext i j
-    have h := congrFun (congrFun hm i) j
-    simp only [Matrix.map_apply, starRingEnd_apply] at h
-    simp only [Matrix.map_apply, hmr, Complex.ofRealHom_eq_coe]
-    exact (Complex.conj_eq_iff_re.1 h)
-  have hdet : Matrix.det mr ≠ 0 := by
-    intro h0
-    have h1 : Matrix.det (m : M2) = 0 := by
-      have hmd := RingHom.map_det Complex.ofRealHom mr
-      rw [RingHom.mapMatrix_apply, hre] at hmd
-      rw [← hmd, h0, map_zero]
-    exact ((Matrix.isUnit_iff_isUnit_det _).1 m.isUnit).ne_zero h1
-  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero mr hdet, Units.ext ?_⟩
-  rw [ι_val]
-  exact hre
-
 end ProperUnifCore
 
 namespace QuatCore
@@ -97,13 +62,6 @@ def D0 (c : ℝ) (hc : c ≠ 0) : GL (Fin 2) ℂ :=
     (by rw [Matrix.det_fin_two_of]; simp [hc])
 
 theorem D0_val (c : ℝ) (hc : c ≠ 0) : ((D0 c hc : GL (Fin 2) ℂ) : M2) = !![0, (c : ℂ); 1, 0] := rfl
-
-def rs (e : ℝ) (he : e ≠ 0) : GL (Fin 2) ℂ := ι (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 e he))
-
-theorem rs_val (e : ℝ) (he : e ≠ 0) : ((rs e he : GL (Fin 2) ℂ) : M2) = ((e : ℝ) : ℂ) • (1 : M2) := by
-  rw [rs, ι_val, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
 
 def TwRel (D t : GL (Fin 2) ℂ) : Prop := t * D * (cjGL t)⁻¹ = D
 
@@ -149,25 +107,6 @@ theorem det_pos_of_twRel_D0 (c : ℝ) (hc : c < 0) (t : GL (Fin 2) ℂ) (ht : Tw
 
 def S (c : ℝ) : Set (ℂ × ℂ) := {p | ‖p.1‖ ^ 2 - c * ‖p.2‖ ^ 2 = 1}
 
-theorem isCompact_S (c : ℝ) (hc : c < 0) : IsCompact (S c) := by
-  haveI : ProperSpace (ℂ × ℂ) := inferInstance
-  refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
-  · exact isClosed_eq (by fun_prop) continuous_const
-  · refine (Metric.isBounded_closedBall (x := (0 : ℂ × ℂ)) (r := max 1 (Real.sqrt (1 / -c)))).subset ?_
-    intro p hp
-    simp only [S, Set.mem_setOf_eq] at hp
-    rw [Metric.mem_closedBall, dist_zero_right, Prod.norm_def, max_le_iff]
-    have hc' : 0 < -c := by linarith
-    have ha : ‖p.1‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg p.2, sq_nonneg ‖p.2‖]
-    have he : ‖p.2‖ ^ 2 ≤ 1 / -c := by
-      rw [div_eq_mul_inv, le_mul_inv_iff₀ hc']
-      nlinarith [sq_nonneg ‖p.1‖]
-    constructor
-    · exact le_trans (by nlinarith [norm_nonneg p.1]) (le_max_left _ _)
-    · refine le_trans ?_ (le_max_right _ _)
-      rw [← Real.sqrt_sq (norm_nonneg p.2)]
-      exact Real.sqrt_le_sqrt he
-
 def qM (c : ℝ) (p : ℂ × ℂ) : M2 := !![p.1, (c : ℂ) * (starRingEnd ℂ) p.2; p.2, (starRingEnd ℂ) p.1]
 
 theorem continuous_qM (c : ℝ) : Continuous (qM c) := by
@@ -181,36 +120,6 @@ theorem det_qM (c : ℝ) (p : ℂ × ℂ) :
   push_cast
   rw [← Complex.mul_conj, ← Complex.mul_conj]
   ring
-
-def qU (c : ℝ) (p : S c) : GL (Fin 2) ℂ :=
-  Matrix.GeneralLinearGroup.mkOfDetNeZero (qM c p.1) (by
-    rw [det_qM]
-    have hp : ‖(p.1).1‖ ^ 2 - c * ‖(p.1).2‖ ^ 2 = 1 := p.2
-    rw [hp]; simp)
-
-theorem qU_val (c : ℝ) (p : S c) : ((qU c p : GL (Fin 2) ℂ) : M2) = qM c p.1 := rfl
-
-theorem det_qU (c : ℝ) (p : S c) : Matrix.det ((qU c p : GL (Fin 2) ℂ) : M2) = 1 := by
-  rw [qU_val, det_qM]
-  have hp : ‖(p.1).1‖ ^ 2 - c * ‖(p.1).2‖ ^ 2 = 1 := p.2
-  rw [hp]; simp
-
-theorem continuous_qU (c : ℝ) : Continuous (qU c) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact ((continuous_qM c).comp continuous_subtype_val).congr fun p => rfl
-  · have e : (fun p : S c => (((qU c p)⁻¹ : GL (Fin 2) ℂ) : M2)) = fun p => (qM c p.1).adjugate := by
-      funext p
-      rw [Matrix.coe_units_inv, qU_val, Matrix.inv_def, ← qU_val, det_qU]
-      simp
-    rw [e]
-    exact (continuous_qM c).matrix_adjugate.comp continuous_subtype_val
-
-theorem twRel_qU (c : ℝ) (hc : c ≠ 0) (p : S c) : TwRel (D0 c hc) (qU c p) := by
-  rw [twRel_iff]
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, qU_val, D0_val, cjGL_val, qU_val, qM]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 section NormalForm
 
@@ -295,54 +204,6 @@ theorem twRel_iff_conj (t : GL (Fin 2) ℂ) :
 
 end NormalForm
 
-theorem core (c : ℝ) (hc : c < 0) (D : GL (Fin 2) ℂ)
-    (hD : ((D * cjGL D : GL (Fin 2) ℂ) : M2) = (c : ℂ) • (1 : M2)) :
-    ∃ C : Set (GL (Fin 2) ℂ), IsCompact C ∧ (∀ k ∈ C, TwRel D k) ∧
-      ∀ t : GL (Fin 2) ℂ, TwRel D t → ∃ (e : ℝ) (he : e ≠ 0), ∃ k ∈ C, t = rs e he * k := by
-  set x := xD c hc D hD with hx
-  set F : S c → GL (Fin 2) ℂ := fun p => x * qU c p * x⁻¹ with hF
-  have hSc : IsCompact (S c) := isCompact_S c hc
-  haveI : CompactSpace (S c) := isCompact_iff_compactSpace.1 hSc
-  have hFc : Continuous F := (continuous_const.mul (continuous_qU c)).mul continuous_const
-  refine ⟨Set.range F, isCompact_range hFc, ?_, ?_⟩
-  · rintro k ⟨p, rfl⟩
-    rw [twRel_iff_conj c hc D hD]
-    have : (xD c hc D hD)⁻¹ * (x * qU c p * x⁻¹) * xD c hc D hD = qU c p := by rw [hx]; group
-    rw [this]
-    exact twRel_qU c hc.ne p
-  · intro t ht
-    set s := x⁻¹ * t * x with hs
-    have hs' : TwRel (D0 c hc.ne) s := (twRel_iff_conj c hc D hD t).1 ht
-    obtain ⟨h01, h11⟩ := entries_of_twRel_D0 c hc.ne s hs'
-    set r : ℝ := ‖((s : GL (Fin 2) ℂ) : M2) 0 0‖ ^ 2 - c * ‖((s : GL (Fin 2) ℂ) : M2) 1 0‖ ^ 2 with hr
-    have hrpos : 0 < r := det_pos_of_twRel_D0 c hc s hs'
-    set e : ℝ := Real.sqrt r with he
-    have hepos : 0 < e := Real.sqrt_pos.2 hrpos
-    have hesq : e ^ 2 = r := Real.sq_sqrt hrpos.le
-
-    set a : ℂ := (e : ℂ)⁻¹ * ((s : GL (Fin 2) ℂ) : M2) 0 0 with ha
-    set f : ℂ := (e : ℂ)⁻¹ * ((s : GL (Fin 2) ℂ) : M2) 1 0 with hf
-    have hp : ‖a‖ ^ 2 - c * ‖f‖ ^ 2 = 1 := by
-      rw [ha, hf, norm_mul, norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hepos]
-      field_simp
-      rw [hesq, hr]
-    refine ⟨e, hepos.ne', F ⟨(a, f), hp⟩, ⟨_, rfl⟩, ?_⟩
-
-    have hsval : ((s : GL (Fin 2) ℂ) : M2) = (e : ℂ) • qM c (a, f) := by
-      rw [Matrix.eta_fin_two ((s : GL (Fin 2) ℂ) : M2), h01, h11, qM]
-      have hene : (e : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hepos.ne'
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [ha, hf, Matrix.smul_apply] <;> field_simp
-    have hsu : s = rs e hepos.ne' * qU c ⟨(a, f), hp⟩ := by
-      refine Units.ext ?_
-      show ((s : GL (Fin 2) ℂ) : M2) = _
-      rw [hsval, Units.val_mul, rs_val, qU_val, Matrix.smul_mul, Matrix.one_mul]
-    have hrs : ∀ z : GL (Fin 2) ℂ, rs e hepos.ne' * z = z * rs e hepos.ne' := fun z =>
-      ι_scalar_comm (Units.mk0 e hepos.ne') z
-    calc t = x * s * x⁻¹ := by rw [hs]; group
-      _ = x * (rs e hepos.ne' * qU c ⟨(a, f), hp⟩) * x⁻¹ := by rw [hsu]
-      _ = rs e hepos.ne' * (x * qU c ⟨(a, f), hp⟩ * x⁻¹) := by rw [← mul_assoc, ← hrs x]; group
-
 end QuatCore
 
 namespace ProperUnifBridge
@@ -412,14 +273,6 @@ theorem ρi_ρ (x : GL (Fin 2) TT) : ρi (ρ x) = x := by
   funext e
   simp
 
-theorem ρ_ρi (y : GL (Fin 2) ℂ) : ρ (ρi y) = y := by
-  refine Units.ext ?_
-  rw [ρ_val, ρi_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (y : M2)]
-  congr 1
-  funext e
-  simp
-
 theorem continuous_ρi : Continuous ρi := by
   haveI := AutomorphicForm.isTopologicalRing_tensor ℝ ℂ ℝ
   refine Continuous.units_map _ ?_
@@ -434,9 +287,6 @@ theorem ρ_toTensorGL (m : GL (Fin 2) ℝ) : ρ (AutomorphicForm.toTensorGL ℝ 
   ext i j
   rw [ρ_val, ι_val, Matrix.map_apply, Matrix.map_apply, toTensorGL_apply, ρr_tmul, mul_one]
   rfl
-
-theorem toTensorGL_eq_ρi_ι (m : GL (Fin 2) ℝ) : AutomorphicForm.toTensorGL ℝ ℂ ℝ m = ρi (ι m) := by
-  rw [← ρ_toTensorGL, ρi_ρ]
 
 theorem ρr_sigma (e : TT) :
     ρr (AutomorphicForm.sigmaTensor ℝ ℂ ℝ Complex.conjAe e) = (starRingEnd ℂ) (ρr e) := by

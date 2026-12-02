@@ -365,11 +365,6 @@ def connectedPart : AddSubgroup (JZero p) where
     rintro a ⟨⟨M, hM⟩, ha⟩
     exact ⟨⟨M, AddSubgroup.neg_mem _ hM⟩, by rw [map_neg, ha, neg_zero]⟩
 
-theorem mem_connectedPart_iff (x : JZero p) :
-    x ∈ connectedPart p B ↔
-      (∃ M : ℕ, x ∈ eisensteinTorsionBar p 2 M) ∧ reductionModL B p x = 0 :=
-  Iff.rfl
-
 include h2n hB in
 
 theorem content :

@@ -461,15 +461,6 @@ theorem isArchCompAt_of_mul_of_zero_zero (K : Type) [Field K] [NumberField K]
   rw [e, Units.val_mul, h2, mul_one] at h1
   exact h1
 
-theorem isArchCompAt_inv_zero_zero (K : Type) [Field K] [NumberField K]
-    (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (w : InfinitePlace K) (hχ : IsArchCompAt K χ w 0 0) :
-    IsArchCompAt K χ⁻¹ w 0 0 := by
-  intro x
-  have h := hχ x
-  simp only [mul_zero, Complex.cpow_zero, zpow_zero, mul_one] at h ⊢
-  have : archLocalChar χ⁻¹ w x = (archLocalChar χ w x)⁻¹ := rfl
-  rw [this, Units.val_inv_eq_inv_val, h, inv_one]
-
 theorem heckeDatum_archFactor_eq (F : Type) [Field F] [NumberField F] (χ χ' : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     (uR : ∀ w : InfinitePlace F, w.IsReal → ℂ) (aR : ∀ w : InfinitePlace F, w.IsReal → ZMod 2)
     (uC : ∀ w : InfinitePlace F, w.IsComplex → ℂ) (kC : ∀ w : InfinitePlace F, w.IsComplex → ℤ) :

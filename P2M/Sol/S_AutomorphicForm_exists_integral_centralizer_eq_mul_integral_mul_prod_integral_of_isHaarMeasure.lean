@@ -167,9 +167,6 @@ def unitsAway : Subgroup (Gad K) where
     rw [cpt_inv]
     exact inv_mem_integralUnitsSet _ (hg v hv)
 
-theorem mem_unitsAway_iff (g : Gad K) : g ∈ unitsAway S ↔ ∀ v ∉ S, cpt v g ∈ localIntegralSet K v :=
-  Iff.rfl
-
 theorem continuous_cpt (v : HeightOneSpectrum (𝓞 K)) : Continuous (cpt (K := K) v) :=
   (continuous_finComponent (𝓞 K) K v).comp (continuous_glFin (𝓞 K) K)
 
@@ -179,9 +176,6 @@ theorem isOpen_unitsAway : IsOpen (unitsAway S : Set (Gad K)) := by
   refine Filter.mem_of_superset ?_ h1
   exact ((isOpen_unitFinSet K).preimage (continuous_glFin (𝓞 K) K)).mem_nhds
     (by rw [Set.mem_preimage, map_one]; exact one_mem_unitFinSet K)
-
-theorem measurableSet_unitsAway : MeasurableSet (unitsAway S : Set (Gad K)) :=
-  (isOpen_unitsAway S).measurableSet
 
 section Embedding
 
@@ -443,9 +437,6 @@ theorem continuous_pairGL : Continuous (pairGL (K := K)) := by
 theorem continuous_fromLoc : Continuous (fromLoc (K := K) S) :=
   continuous_pairGL.comp (continuous_id.prodMap (continuous_sEmbedFin S))
 
-theorem continuous_toLoc : Continuous (toLoc (K := K) S) :=
-  (continuous_glArch (𝓞 K) K).prodMk (continuous_pi fun v => continuous_cpt v.1)
-
 end Embedding
 
 section Kernel
@@ -535,11 +526,6 @@ theorem mem_image_mul_of_mem (C : Set (LocProd (K := K) S)) {a : Gad K}
   by_cases hv : v ∈ S
   · rw [hfinS v hv]; exact one_mem_localIntegralSet K v
   · rw [hfin v hv]; exact haU v hv
-
-theorem preimage_inter_subset (C : Set (LocProd (K := K) S)) :
-    toLoc S ⁻¹' C ∩ (unitsAway S : Set (Gad K)) ⊆
-      (fun p : Gad K × Gad K => p.1 * p.2) '' ((fromLoc S '' C) ×ˢ kerSet S) :=
-  fun _ ha => mem_image_mul_of_mem S C ha.2 ha.1
 
 end Kernel
 

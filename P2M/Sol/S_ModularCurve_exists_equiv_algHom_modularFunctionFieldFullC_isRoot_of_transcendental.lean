@@ -92,9 +92,6 @@ theorem adjoin_jNF_eq_top (hN : (N : K) ≠ 0) :
 def adjoinEquivTop (hN : (N : K) ≠ 0) : (Kj K N)⟮jNF K N⟯ ≃ₐ[Kj K N] FF K N :=
   (equivOfEq (adjoin_jNF_eq_top K N hN)).trans topEquiv
 
-theorem adjoinEquivTop_gen (hN : (N : K) ≠ 0) :
-    adjoinEquivTop K N hN (AdjoinSimple.gen (Kj K N) (jNF K N)) = jNF K N := rfl
-
 theorem transcendental_jF : Transcendental K (jF K N) := by
   rw [← transcendental_algebraMap_iff
     (FaithfulSMul.algebraMap_injective (FF K N) (LaurentSeries K))]
@@ -202,9 +199,6 @@ variable {Ω : Type*} [Field Ω] [Algebra K Ω] {j₀ : Ω}
 @[reducible] def algebraKjΩ (hj₀ : Transcendental K j₀) : Algebra (Kj K N) Ω :=
   (φ₀ K N hj₀).toRingHom.toAlgebra
 
-theorem algebraMap_KjΩ (hj₀ : Transcendental K j₀) (z : Kj K N) :
-    @algebraMap (Kj K N) Ω _ _ (algebraKjΩ K N hj₀) z = φ₀ K N hj₀ z := rfl
-
 theorem isScalarTower_KjΩ (hj₀ : Transcendental K j₀) : @IsScalarTower K (Kj K N) Ω _
     (algebraKjΩ K N hj₀).toSMul _ :=
   @IsScalarTower.of_algebraMap_eq K (Kj K N) Ω _ _ _ _ (algebraKjΩ K N hj₀) _
@@ -231,10 +225,6 @@ def embEquivAlgHomKj (hj₀ : Transcendental K j₀) :
         exact φ₀_gen K N hj₀⟩
     left_inv := fun ψ => by ext; rfl
     right_inv := fun χ => by ext; rfl }
-
-theorem embEquivAlgHomKj_apply (hj₀ : Transcendental K j₀)
-    (ψ : {ψ : FF K N →ₐ[K] Ω // ψ (jF K N) = j₀}) (x : FF K N) :
-    embEquivAlgHomKj K N hj₀ ψ x = ψ.1 x := rfl
 
 theorem PhiKj_map (data : ModularPolynomialData N) (hj₀ : Transcendental K j₀) :
     (PhiKj K N data).map (φ₀ K N hj₀ : Kj K N →+* Ω) = PhiAt data j₀ := by

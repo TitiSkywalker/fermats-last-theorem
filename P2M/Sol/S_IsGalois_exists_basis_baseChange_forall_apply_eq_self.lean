@@ -21,26 +21,10 @@ include hf
 
 omit [FiniteDimensional K L] in
 
-theorem f_smul (σ : Gal) (l : L) (x : L ⊗[K] U) : f σ (l • x) = σ l • f σ x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [smul_zero, map_zero]
-  | tmul l' u =>
-      rw [TensorProduct.smul_tmul', hf, hf, TensorProduct.smul_tmul', smul_eq_mul, smul_eq_mul, map_mul]
-  | add x y hx hy => simp only [smul_add, map_add, hx, hy]
-
-omit [FiniteDimensional K L] in
-
 theorem f_mul (τ σ : Gal) (x : L ⊗[K] U) : f (τ * σ) x = f τ (f σ x) := by
   induction x using TensorProduct.induction_on with
   | zero => simp only [map_zero]
   | tmul l u => rw [hf, hf, hf, map_mul, AlgEquiv.mul_apply, Module.End.mul_apply]
-  | add x y hx hy => simp only [map_add, hx, hy]
-
-omit [FiniteDimensional K L] in
-theorem f_one (x : L ⊗[K] U) : f 1 x = x := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul l u => rw [hf, map_one, AlgEquiv.one_apply, Module.End.one_apply]
   | add x y hx hy => simp only [map_add, hx, hy]
 
 def inv : AddSubgroup (L ⊗[K] U) where
@@ -48,9 +32,6 @@ def inv : AddSubgroup (L ⊗[K] U) where
   add_mem' := fun {x y} hx hy σ => by rw [map_add, hx σ, hy σ]
   zero_mem' := fun σ => by rw [map_zero]
   neg_mem' := fun {x} hx σ => by rw [map_neg, hx σ]
-
-omit [FiniteDimensional K L] hf in
-theorem mem_inv {x : L ⊗[K] U} : x ∈ inv f ↔ ∀ σ : Gal, f σ x = x := Iff.rfl
 
 omit [FiniteDimensional K L] in
 

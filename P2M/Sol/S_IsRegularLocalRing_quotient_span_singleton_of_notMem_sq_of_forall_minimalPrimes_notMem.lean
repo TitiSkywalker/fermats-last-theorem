@@ -9,26 +9,10 @@ namespace W2RLR
 
 universe u v
 
-theorem maximalIdeal_ne_bot_of_ringKrullDim_pos (R : Type u) [CommRing R] [IsLocalRing R] (hdim : 0 < ringKrullDim R) :
-    maximalIdeal R ≠ ⊥ := by
-  intro hbot
-  rw [ringKrullDim_eq_zero_of_isField
-    (IsLocalRing.isField_iff_maximalIdeal_eq.mpr hbot)] at hdim
-  exact hdim.false
-
 namespace No4PatchingCore
 
 section FromABFreeness
 variable {R : Type u} [CommRing R]
-
-theorem isLocalRing_quotient_span_singleton [IsLocalRing R] {x : R}
-    (hx : x ∈ maximalIdeal R) : IsLocalRing (R ⧸ Ideal.span {x}) := by
-  have hne : Ideal.span {x} ≠ ⊤ := by
-    intro h
-    exact (maximalIdeal.isMaximal R).ne_top
-      (top_le_iff.mp (h ▸ Ideal.span_le.mpr (Set.singleton_subset_iff.mpr hx)))
-  haveI : Nontrivial (R ⧸ Ideal.span {x}) := Ideal.Quotient.nontrivial_iff.mpr hne
-  exact IsLocalRing.of_surjective' (Ideal.Quotient.mk _) Ideal.Quotient.mk_surjective
 
 theorem exists_ringKrullDim_eq_natCast (R : Type u) [CommRing R] [IsNoetherianRing R]
     [IsLocalRing R] : ∃ d : ℕ, ringKrullDim R = (d : WithBot ℕ∞) := by
@@ -120,72 +104,6 @@ theorem exists_finite_span_eq_maximalIdeal_mem [IsLocalRing R] [IsNoetherianRing
 end Exchange0
 
 section PrimeAvoidance
-
-theorem maximalIdeal_notMem_minimalPrimes_of_ringKrullDim_pos
-    (R : Type u) [CommRing R] [IsLocalRing R] (hdim : 0 < ringKrullDim R) :
-    maximalIdeal R ∉ minimalPrimes R := by
-  intro hmem
-
-  have hall : ∀ p : PrimeSpectrum R, p.asIdeal = maximalIdeal R := fun p =>
-    le_antisymm (IsLocalRing.le_maximalIdeal p.isPrime.ne_top)
-      (hmem.2 ⟨p.isPrime, bot_le⟩ (IsLocalRing.le_maximalIdeal p.isPrime.ne_top))
-  haveI : Subsingleton (PrimeSpectrum R) :=
-    ⟨fun p q => PrimeSpectrum.ext ((hall p).trans (hall q).symm)⟩
-  have heq : ringKrullDim R = 0 := by
-    rw [ringKrullDim]
-    haveI : Nonempty (PrimeSpectrum R) := ⟨⟨maximalIdeal R, inferInstance⟩⟩
-    letI : Unique (PrimeSpectrum R) := uniqueOfSubsingleton (Classical.arbitrary _)
-    exact Order.krullDim_eq_zero_of_unique
-  rw [heq] at hdim
-  exact hdim.false
-
-theorem exists_parameter_notMem_minimalPrimes
-    (R : Type u) [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
-    (hdim : 0 < ringKrullDim R) :
-    ∃ x ∈ maximalIdeal R, x ∉ (maximalIdeal R) ^ 2 ∧ ∀ p ∈ minimalPrimes R, x ∉ p := by
-  classical
-  have hbot : maximalIdeal R ≠ ⊥ :=
-    W2RLR.maximalIdeal_ne_bot_of_ringKrullDim_pos R hdim
-
-  have hfin : (insert ((maximalIdeal R) ^ 2) (minimalPrimes R)).Finite :=
-    Set.Finite.insert _ (minimalPrimes.finite_of_isNoetherianRing R)
-
-  have hnotle : ¬ ∃ I ∈ hfin.toFinset, maximalIdeal R ≤ I := by
-    rintro ⟨I, hIs, hle⟩
-    rw [Set.Finite.mem_toFinset, Set.mem_insert_iff] at hIs
-    rcases hIs with rfl | hI
-    ·
-      refine hbot (Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R)
-        (maximalIdeal R) (IsNoetherian.noetherian _) ?_
-        (IsLocalRing.maximalIdeal_le_jacobson _))
-      rwa [Ideal.smul_eq_mul, ← pow_two]
-    ·
-      have hp_prime : I.IsPrime := Ideal.minimalPrimes_isPrime hI
-      have heq : I = maximalIdeal R :=
-        (IsLocalRing.le_maximalIdeal hp_prime.ne_top).antisymm hle
-      rw [heq] at hI
-      exact maximalIdeal_notMem_minimalPrimes_of_ringKrullDim_pos R hdim hI
-
-  have havoid : ¬ ((maximalIdeal R : Set R) ⊆
-      ⋃ I ∈ (hfin.toFinset : Set (Ideal R)), (I : Set R)) := by
-    intro hsub
-    refine hnotle ((Ideal.subset_union_prime (s := hfin.toFinset) (f := fun I => I)
-      ((maximalIdeal R) ^ 2) ((maximalIdeal R) ^ 2) ?_).mp hsub)
-    intro I hIs hI₁ _
-    rw [Set.Finite.mem_toFinset, Set.mem_insert_iff] at hIs
-    rcases hIs with rfl | hI
-    · exact absurd rfl hI₁
-    · exact Ideal.minimalPrimes_isPrime hI
-
-  rw [hfin.coe_toFinset] at havoid
-  obtain ⟨x, hxm, hxout⟩ := Set.not_subset.mp havoid
-  refine ⟨x, hxm, ?_, ?_⟩
-  ·
-    intro hx2
-    exact hxout (Set.mem_biUnion (Set.mem_insert _ _) hx2)
-  ·
-    intro p hp hxp
-    exact hxout (Set.mem_biUnion (Set.mem_insert_of_mem _ hp) hxp)
 
 end PrimeAvoidance
 
@@ -308,73 +226,6 @@ theorem isRegularLocalRing_quotient_span_singleton_of_forall_notMem_minimalPrime
 end QuotientRegularity
 
 section MatsumuraDomain
-
-theorem isDomain_of_isRegularLocalRing_aux :
-    ∀ (n : ℕ) (R : Type u) [CommRing R] [IsRegularLocalRing R],
-      (maximalIdeal R).spanFinrank = n → IsDomain R := by
-  intro n
-  induction n with
-  | zero =>
-
-    intro R _ _ hn
-    have hbot : maximalIdeal R = ⊥ :=
-      (Submodule.spanFinrank_eq_zero_iff_eq_bot
-        ((maximalIdeal R).fg_of_isNoetherianRing)).mp hn
-    haveI hprime : (⊥ : Ideal R).IsPrime := hbot ▸ (maximalIdeal.isMaximal R).isPrime
-    exact IsDomain.of_bot_isPrime R
-  | succ n IH =>
-    intro R _ _ hn
-
-    have hdim : ringKrullDim R = ((n + 1 : ℕ) : WithBot ℕ∞) := by
-      rw [← IsRegularLocalRing.spanFinrank_maximalIdeal (R := R), hn]
-    have hdim_pos : 0 < ringKrullDim R := by
-      rw [hdim]
-      exact_mod_cast Nat.succ_pos n
-
-    obtain ⟨x, hx_mem, hx_sq, hx_min⟩ := exists_parameter_notMem_minimalPrimes R hdim_pos
-
-    haveI hloc : IsLocalRing (R ⧸ Ideal.span {x}) :=
-      isLocalRing_quotient_span_singleton hx_mem
-    obtain ⟨hreg', hsf'⟩ :=
-      isRegularLocalRing_quotient_span_singleton_of_forall_notMem_minimalPrimes R
-        hx_mem hx_sq hx_min
-    haveI := hreg'
-    have hsf'n : (maximalIdeal (R ⧸ Ideal.span {x})).spanFinrank = n := by
-      rw [hn] at hsf'
-      omega
-
-    have hdom' : IsDomain (R ⧸ Ideal.span {x}) := IH (R ⧸ Ideal.span {x}) hsf'n
-    have hprime : (Ideal.span {x}).IsPrime := by
-      rw [← Ideal.Quotient.isDomain_iff_prime]
-      exact hdom'
-
-    haveI := hprime
-    obtain ⟨p, hp_min, hp_le⟩ :=
-      Ideal.exists_minimalPrimes_le (I := (⊥ : Ideal R)) (J := Ideal.span {x}) bot_le
-    have hp_prime : p.IsPrime := Ideal.minimalPrimes_isPrime hp_min
-    have hxp : x ∉ p := hx_min p hp_min
-
-    have hple : p ≤ (maximalIdeal R) • p := by
-      intro a ha
-      obtain ⟨r, hrx⟩ := Ideal.mem_span_singleton'.mp (hp_le ha)
-      have hrp : r ∈ p := by
-        have hmem : r * x ∈ p := by rw [hrx]; exact ha
-        rcases hp_prime.mem_or_mem hmem with h | h
-        · exact h
-        · exact absurd h hxp
-      rw [Ideal.smul_eq_mul, ← hrx, mul_comm r x]
-      exact Ideal.mul_mem_mul hx_mem hrp
-
-    have hp_bot : p = ⊥ :=
-      Submodule.eq_bot_of_le_smul_of_le_jacobson_bot (maximalIdeal R) p
-        (IsNoetherian.noetherian p) hple (IsLocalRing.maximalIdeal_le_jacobson _)
-
-    haveI : (⊥ : Ideal R).IsPrime := hp_bot ▸ hp_prime
-    exact IsDomain.of_bot_isPrime R
-
-theorem isDomain_of_isRegularLocalRing (R : Type u) [CommRing R] [IsRegularLocalRing R] :
-    IsDomain R :=
-  isDomain_of_isRegularLocalRing_aux ((maximalIdeal R).spanFinrank) R rfl
 
 end MatsumuraDomain
 

@@ -37,21 +37,6 @@ variable {G : Type*} [Group G]
   {q : Nat.Primes} {S : Finset Nat.Primes} {I : Subgroup G} {φ : G}
   {J₀ : Type*} [AddCommGroup J₀] [Module HeckeAlg J₀]
 
-def toric (h : ExistsToricDichotomyDataQGuarded J q S I φ J₀) : Submodule HeckeAlg J :=
-  h.choose
-
-theorem toricFrobeniusSq (h : ExistsToricDichotomyDataQGuarded J q S I φ J₀) :
-    ToricFrobeniusSq (q : ℕ) φ h.toric :=
-  h.choose_spec.1
-
-theorem toricDichotomy (h : ExistsToricDichotomyDataQGuarded J q S I φ J₀) :
-    IsToricDichotomyQGuarded (q : ℕ) S I h.toric J₀ :=
-  h.choose_spec.2.1
-
-theorem toricFrobeniusHecke (h : ExistsToricDichotomyDataQGuarded J q S I φ J₀) :
-    ToricFrobeniusHecke q φ h.toric :=
-  h.choose_spec.2.2
-
 end ExistsToricDichotomyDataQGuarded
 
 end Bundle

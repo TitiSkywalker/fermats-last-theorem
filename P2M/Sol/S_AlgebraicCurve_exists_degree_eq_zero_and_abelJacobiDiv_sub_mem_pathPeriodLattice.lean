@@ -107,9 +107,6 @@ theorem residue_algebraMap (w : Place K F) (a : K) :
 theorem evalAt_algebraMap (w : Place K F) (a : K) : w.evalAt (algebraMap K F a) = a := by
   rw [w.evalAt_of_mem (w.algebraMap_mem' a), residue_algebraMap, w.residueInv_algebraMap]
 
-theorem evalAt_zero (w : Place K F) : w.evalAt (0 : F) = 0 := by
-  simpa using evalAt_algebraMap w (0 : K)
-
 theorem evalAt_add (w : Place K F) (hw : w.IsRational) {f g : F}
     (hf : f ∈ w.toValuationSubring) (hg : g ∈ w.toValuationSubring) :
     w.evalAt (f + g) = w.evalAt f + w.evalAt g := by

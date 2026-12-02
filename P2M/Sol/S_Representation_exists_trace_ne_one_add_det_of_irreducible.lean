@@ -442,30 +442,6 @@ theorem case_irreducible_char_sum (ρ : Representation k G V) (hfr : Module.finr
     · exact hEne h
     · exact hEtop h
 
-theorem case_irreducible_split {V₂ : Type*} [AddCommGroup V₂] [Module k V₂]
-    (ρ₁ : Representation k G V) (ρ₂ : Representation k G V₂)
-    (hfr₁ : Module.finrank k V = 2) (hfr₂ : Module.finrank k V₂ = 2)
-    (hirr : ∀ W : Submodule k V, (∀ g, ∀ v ∈ W, ρ₁ g v ∈ W) → W = ⊥ ∨ W = ⊤)
-    {L : Submodule k V₂} (hbot : L ≠ ⊥) (htop : L ≠ ⊤) (hstab : ∀ g, ∀ v ∈ L, ρ₂ g v ∈ L)
-    (htr : ∀ g, LinearMap.trace k V (ρ₁ g) = LinearMap.trace k V₂ (ρ₂ g))
-    (hdet : ∀ g, LinearMap.det (ρ₁ g) = LinearMap.det (ρ₂ g)) : False := by
-  obtain ⟨χ₁, χ₂, htr₂, hdet₂, -⟩ :=
-    ρ₂.exists_subChar_quotChar_of_stable_line hfr₂ hbot htop hstab
-  exact case_irreducible_char_sum ρ₁ hfr₁ hirr (fun g => (htr g).trans (htr₂ g))
-    (fun g => (hdet g).trans (hdet₂ g))
-
-theorem no_stable_line_of_trace_eq_of_det_eq {V₂ : Type*} [AddCommGroup V₂] [Module k V₂]
-    (ρ₁ : Representation k G V) (ρ₂ : Representation k G V₂)
-    (hfr₁ : Module.finrank k V = 2) (hfr₂ : Module.finrank k V₂ = 2)
-    (hirr : ∀ W : Submodule k V, (∀ g, ∀ v ∈ W, ρ₁ g v ∈ W) → W = ⊥ ∨ W = ⊤)
-    (htr : ∀ g, LinearMap.trace k V (ρ₁ g) = LinearMap.trace k V₂ (ρ₂ g))
-    (hdet : ∀ g, LinearMap.det (ρ₁ g) = LinearMap.det (ρ₂ g)) :
-    ∀ W : Submodule k V₂, (∀ g, ∀ v ∈ W, ρ₂ g v ∈ W) → W = ⊥ ∨ W = ⊤ := by
-  intro W hWstab
-  by_contra hcon
-  obtain ⟨hWbot, hWtop⟩ := not_or.mp hcon
-  exact case_irreducible_split ρ₁ ρ₂ hfr₁ hfr₂ hirr hWbot hWtop hWstab htr hdet
-
 end BrauerNesbitt
 
 namespace BrauerNesbitt

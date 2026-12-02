@@ -310,14 +310,6 @@ theorem ModV.add {n : ℕ} {x y x' y' : MvFormalGroup.CartierModule p Φ} (h : M
 
 theorem ModV.of_eq {n : ℕ} {x y : MvFormalGroup.CartierModule p Φ} (h : x = y) : ModV n x y := h ▸ ModV.rfl' n x
 
-theorem ModV.iterate_zero (n : ℕ) (r : MvFormalGroup.CartierModule p Φ) :
-    ModV n ((⇑(verschiebungInt (p := p) (Φ := Φ)))^[n] r) 0 := ⟨r, by rw [zero_add]⟩
-
-theorem ModV.mono {n m : ℕ} (hmn : m ≤ n) {x y : MvFormalGroup.CartierModule p Φ} (h : ModV n x y) : ModV m x y := by
-  obtain ⟨r, h⟩ := h
-  obtain ⟨j, rfl⟩ := Nat.exists_eq_add_of_le hmn
-  exact ⟨(⇑(verschiebungInt (p := p) (Φ := Φ)))^[j] r, by rw [h, ← Function.iterate_add_apply]⟩
-
 theorem ModV.verschiebungInt {n : ℕ} {x y : MvFormalGroup.CartierModule p Φ} (h : ModV n x y) :
     ModV (n + 1) (CartierModule.verschiebungInt x) (CartierModule.verschiebungInt y) := by
   obtain ⟨r, h⟩ := h
@@ -388,10 +380,6 @@ theorem one_add_eps_smul_pow (s : k) {n : ℕ} (hn : 1 ≤ n) :
 theorem eps_smul_pow (c : k) {n : ℕ} (hn : 2 ≤ n) : (c • DualNumber.eps : DualNumber k) ^ n = 0 :=
   pow_eq_zero_of_le hn (by rw [pow_two]; exact eps_smul_mul_eps_smul c c)
 
-theorem algebraMap_mul_eps_smul (a c : k) :
-    algebraMap k (DualNumber k) a * (c • DualNumber.eps) = (a * c) • DualNumber.eps := by
-  rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul, smul_smul]
-
 end Eps
 
 section Combine
@@ -403,11 +391,6 @@ local notation "Kε" => DualNumber k
 theorem piIndex_zero_piIndex_zero (i : Fin 2) :
     FormalODModule.piIndex 0 (FormalODModule.piIndex 0 i) = i := by
   fin_cases i <;> rfl
-
-theorem piIndex_zero_ne (i : Fin 2) : FormalODModule.piIndex 0 i ≠ i := by
-  fin_cases i <;> decide
-
-theorem ne_piIndex_zero (i : Fin 2) : i ≠ FormalODModule.piIndex 0 i := fun h => piIndex_zero_ne i h.symm
 
 theorem sum_homothety_ite {d : ℕ} {Φ : MvFormalGroup d Kε} [Φ.IsComm] (j : Fin 2) (c : Kε)
     (f : Fin 2 → MvFormalGroup.CartierModule q Φ) :

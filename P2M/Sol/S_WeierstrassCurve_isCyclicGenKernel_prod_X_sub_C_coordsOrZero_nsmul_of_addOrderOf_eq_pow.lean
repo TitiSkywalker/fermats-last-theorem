@@ -361,36 +361,6 @@ theorem main (hQ : addOrderOf Q = p ^ k) (hN2 : p ^ k ≠ 2) :
       exact Finset.prod_eq_zero hr (by rw [eval_sub, eval_X, eval_C, sub_self])
     rw [heval, ← eval_eq_sum_range' (by rw [hdeg]; exact Nat.lt_succ_self d) x', hroot, mul_zero]
 
-theorem isTwoKernel (hQ : addOrderOf Q = 2) : W.IsTwoKernel (X - C (xOf W Q)) := by
-  have hne : Q ≠ 0 := by
-    intro h; rw [h, addOrderOf_zero] at hQ; exact absurd hQ (by norm_num)
-  rcases Q with _ | ⟨x, y, h⟩
-  · exact absurd rfl hne
-  refine ⟨(natDegree_X_sub_C _).le, by simp [coeff_sub, coeff_X_one], ?_⟩
-  rw [xOf_some, dvd_iff_isRoot, IsRoot.def, ← WeierstrassCurve.ΨSq_two,
-    show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl]
-  refine Affine.Point.eval_psiSq_eq_zero_of_smul_eq_zero (W := W) h ?_
-  rw [natCast_zsmul, ← hQ]
-  exact addOrderOf_nsmul_eq_zero _
-
-theorem isGamma0PowAt (hQ : addOrderOf Q = p ^ k) :
-    ModularCurve.IsGamma0PowAt W p k (genKer W Q p k) := by
-  have hp : p.Prime := Fact.out
-  by_cases hN2 : p ^ k = 2
-  · rw [ModularCurve.isGamma0PowAt_of_pow_eq_two W hN2]
-    have hk : k ≠ 0 := by rintro rfl; simp at hN2
-    have hp2 : p = 2 := by
-      have : p ∣ 2 := hN2 ▸ dvd_pow_self p hk
-      exact (Nat.prime_dvd_prime_iff_eq hp Nat.prime_two).mp this
-    subst hp2
-    have hk1 : k = 1 := Nat.pow_right_injective (le_refl 2) (hN2.trans (pow_one 2).symm)
-    subst hk1
-    have hS : (Finset.Icc 1 (2 ^ 1 / 2)).filter (fun a => ¬ 2 ∣ a) = {1} := by decide
-    rw [genKer, hS, Finset.prod_singleton, one_nsmul]
-    exact isTwoKernel W Q (by rw [hQ]; norm_num)
-  · rw [ModularCurve.isGamma0PowAt_of_pow_ne_two W hN2]
-    exact main W Q p k hQ hN2
-
 end P2MtkGenKernel
 
 end

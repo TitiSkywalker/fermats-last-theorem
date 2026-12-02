@@ -502,22 +502,6 @@ theorem Burnside.surjective_algebraMap_end_of_span_eq_top (φ : G →* GL n k)
   rw [Module.algebraMap_end_apply]
   exact (he x).symm
 
-theorem Burnside.surjective_algebraMap_end_of_isAbsolutelyIrreducible (φ : G →* GL n k)
-    [Representation.IsAbsolutelyIrreducible.{u} (matrixRepresentation φ)] :
-    Function.Surjective
-      (algebraMap k (Module.End (MonoidAlgebra k G) (matrixRepresentation φ).asModule)) :=
-  Burnside.surjective_algebraMap_end_of_span_eq_top φ (Representation.span_range_eq_top_of_isAbsolutelyIrreducible_matrix φ)
-
-theorem Burnside.isAbsolutelyIrreducible_iff_span_eq_top [Nonempty n] (φ : G →* GL n k) :
-    Representation.IsAbsolutelyIrreducible.{u} (matrixRepresentation φ) ↔
-      Submodule.span k (Set.range fun g => (φ g).val) = ⊤ := by
-  constructor
-  · intro h
-    haveI := h
-    exact Representation.span_range_eq_top_of_isAbsolutelyIrreducible_matrix φ
-  · intro h
-    exact Burnside.isAbsolutelyIrreducible_of_span_eq_top φ h
-
 namespace Burnside
 
 private theorem _root_.Deformation.Burnside.port_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end
@@ -566,14 +550,6 @@ p2m_export "Representation" "congr"
 @[scoped simp]
 lemma congr_apply (ρ : Representation k G V) (e : V ≃ₗ[k] W) (g : G) (w : W) :
     ρ.congr e g w = e (ρ g (e.symm w)) := rfl
-
-noncomputable def congrEquiv (ρ : Representation k G V) (e : V ≃ₗ[k] W) :
-    ρ.Equiv (ρ.congr e) :=
-  Representation.Equiv.mk e <| fun g => by
-    apply LinearMap.ext
-    intro v
-    simp only [LinearMap.comp_apply, LinearEquiv.coe_coe, congr_apply,
-      LinearEquiv.symm_apply_apply]
 
 end Congr
 p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end.Representation"
@@ -685,22 +661,6 @@ theorem surjective_algebraMap_end_of_equiv {ρ : Representation k G V}
     rw [← IsScalarTower.algebraMap_smul (MonoidAlgebra k G) c (E.symm x), map_smul,
       IsScalarTower.algebraMap_smul, LinearEquiv.apply_symm_apply]
   rw [Module.algebraMap_end_apply, ← h2, h1, LinearEquiv.apply_symm_apply]
-
-theorem span_range_eq_top_of_equiv {ρ : Representation k G V} {σ : Representation k G W}
-    (Φ : ρ.Equiv σ) (hspan : Submodule.span k (Set.range ⇑ρ) = ⊤) :
-    Submodule.span k (Set.range ⇑σ) = ⊤ := by
-
-  have hmap : Submodule.map Φ.toLinearEquiv.conj.toLinearMap
-      (Submodule.span k (Set.range ⇑ρ)) = Submodule.span k (Set.range ⇑σ) := by
-    rw [Submodule.map_span]
-    refine congrArg (Submodule.span k) (Set.ext fun f => ?_)
-    constructor
-    · rintro ⟨-, ⟨g, rfl⟩, rfl⟩
-      exact ⟨g, (Representation.Equiv.conj_apply_self g Φ).symm⟩
-    · rintro ⟨g, rfl⟩
-      exact ⟨ρ g, ⟨g, rfl⟩, Representation.Equiv.conj_apply_self g Φ⟩
-  rw [← hmap, hspan, Submodule.map_top, LinearMap.range_eq_top]
-  exact Φ.toLinearEquiv.conj.surjective
 
 end CommutantTransport
 p2m_reactivate "P2MW.S_Representation_isAbsolutelyIrreducible_iff_isIrreducible_and_surjective_algebraMap_end.Representation"

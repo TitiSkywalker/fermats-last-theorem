@@ -49,12 +49,6 @@ variable {X : Scheme.{u}} {ι : Type*}
 abbrev twistStep (K : ι → X.IdealSheafData) (pos neg : ι → ℕ) (i : ι) (M : X.Modules) : X.Modules :=
   (K i ^ pos i).invModule ⊗ (K i ^ neg i).module ⊗ M
 
-def foldrTwistCongr (K : ι → X.IdealSheafData) (pos neg : ι → ℕ) :
-    ∀ (l : List ι) {M M' : X.Modules} (_ : M ≅ M'),
-      l.foldr (twistStep K pos neg) M ≅ l.foldr (twistStep K pos neg) M'
-  | [], _, _, e => e
-  | (i :: l), _, _, e => whiskerLeftIso _ (whiskerLeftIso _ (foldrTwistCongr K pos neg l e))
-
 theorem isInvertible_pow {I : X.IdealSheafData} (hI : I.IsInvertible) : ∀ n : ℕ, (I ^ n).IsInvertible
   | 0 => by
     rw [pow_zero, Scheme.IdealSheafData.one_eq_top]

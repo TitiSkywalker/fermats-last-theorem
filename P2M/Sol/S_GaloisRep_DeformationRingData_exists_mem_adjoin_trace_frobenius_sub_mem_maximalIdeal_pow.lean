@@ -148,10 +148,6 @@ def levelStab (ρ : GaloisRepAdic A) (I : Ideal A) :
     rw [← Submodule.neg_mem_iff, neg_sub]
     exact h
 
-theorem mem_levelStab_iff (ρ : GaloisRepAdic A) (I : Ideal A)
-    (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    τ ∈ levelStab ρ I ↔ ∀ v, ρ.ρ τ v - v ∈ I • (⊤ : Submodule A ρ.V) := Iff.rfl
-
 theorem trace_sub_trace_mem (ρ : GaloisRepAdic A) (I : Ideal A)
     {τ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} (h : τ * σ⁻¹ ∈ levelStab ρ I) :
     ρ.trace τ - ρ.trace σ ∈ I := by

@@ -19,10 +19,6 @@ variable {p : ℕ} [Fact p.Prime]
 
 theorem hp : p.Prime := Fact.out
 
-theorem norm_natCast_le_one (n : ℕ) : ‖(n : PadicAlgCl p)‖ ≤ 1 := by
-  rw [← map_natCast (algebraMap ℚ_[p] (PadicAlgCl p)) n, norm_algebraMap']
-  exact_mod_cast Padic.norm_int_le_one (p := p) (n : ℤ)
-
 theorem norm_p_lt_one : ‖(p : PadicAlgCl p)‖ < 1 := by
   rw [← map_natCast (algebraMap ℚ_[p] (PadicAlgCl p)) p, norm_algebraMap', Padic.norm_natCast_lt_one_iff]
 

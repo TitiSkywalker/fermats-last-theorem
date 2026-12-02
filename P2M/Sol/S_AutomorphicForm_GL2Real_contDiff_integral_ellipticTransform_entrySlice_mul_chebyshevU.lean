@@ -89,11 +89,6 @@ section Support
 
 variable {P : Type*}
 
-lemma apply_eq_zero_of_notMem_tsupport {X : Type*} [TopologicalSpace X] (Φ : X → ℂ) {x : X}
-    (hx : x ∉ tsupport Φ) : Φ x = 0 := by
-  by_contra h
-  exact hx (subset_tsupport _ h)
-
 lemma exists_bounds [TopologicalSpace P] (Φ : (Fin 2 → Fin 2 → ℝ) × P → ℂ)
     (hΦc : HasCompactSupport Φ)
     (hΦU : tsupport Φ ⊆ {q | IsUnit (Matrix.det (Matrix.of q.1))}) :

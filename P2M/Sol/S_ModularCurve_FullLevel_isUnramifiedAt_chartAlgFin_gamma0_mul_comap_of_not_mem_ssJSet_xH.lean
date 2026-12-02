@@ -55,18 +55,6 @@ namespace OrdRegAux
 
 p2m_open "AlgebraicCurve.TwoChartIntegralModel Polynomial AlgebraicGeometry.Polynomial"
 
-theorem essFiniteType_localization_atPrime_comap
-    {R S : Type*} [CommRing R] [CommRing S] [Algebra R S] [Module.Finite R S] (y : Ideal S) [y.IsPrime] :
-    letI := (Localization.localRingHom (y.comap (algebraMap R S)) y (algebraMap R S) rfl).toAlgebra
-    Algebra.EssFiniteType (Localization.AtPrime (y.comap (algebraMap R S))) (Localization.AtPrime y) := by
-  letI := (Localization.localRingHom (y.comap (algebraMap R S)) y (algebraMap R S) rfl).toAlgebra
-  haveI : IsScalarTower R (Localization.AtPrime (y.comap (algebraMap R S))) (Localization.AtPrime y) :=
-    IsScalarTower.of_algebraMap_eq fun r => by
-      rw [RingHom.algebraMap_toAlgebra, Localization.localRingHom_to_map]
-      exact IsScalarTower.algebraMap_apply R S (Localization.AtPrime y) r
-  haveI : Algebra.EssFiniteType R (Localization.AtPrime y) := inferInstance
-  exact Algebra.EssFiniteType.of_comp R (Localization.AtPrime (y.comap (algebraMap R S))) (Localization.AtPrime y)
-
 set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 6400000 in
 
@@ -104,27 +92,6 @@ theorem finite_chartAlgFin_of_floor
       rw [key]
       rfl
   exact Module.Finite.of_restrictScalars_finite A[X] _ _
-
-theorem ringKrullDim_le_of_isIntegral_ringHom
-    {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (hφ : φ.IsIntegral) :
-    ringKrullDim S ≤ ringKrullDim R := by
-  letI : Algebra R S := φ.toAlgebra
-  refine Order.krullDim_le_of_strictMono (fun P : PrimeSpectrum S => PrimeSpectrum.comap φ P) ?_
-  intro P Q hPQ
-  have hle : P.asIdeal ≤ Q.asIdeal := le_of_lt hPQ
-  have hne : P.asIdeal ≠ Q.asIdeal := fun h => ne_of_lt hPQ (PrimeSpectrum.ext h)
-  obtain ⟨x, hxQ, hxP⟩ : ∃ x ∈ Q.asIdeal, x ∉ P.asIdeal := by
-    by_contra h
-    exact hne (le_antisymm hle fun y hy => by_contra fun hy' => h ⟨y, hy, hy'⟩)
-  change P.asIdeal.comap φ < Q.asIdeal.comap φ
-  exact Ideal.comap_lt_comap_of_integral_mem_sdiff hle ⟨hxQ, hxP⟩ (hφ x)
-
-theorem ringKrullDim_localization_le {R : Type*} [CommRing R] (M : Submonoid R) (S : Type*) [CommRing S]
-    [Algebra R S] [IsLocalization M S] : ringKrullDim S ≤ ringKrullDim R := by
-  refine Order.krullDim_le_of_strictMono (fun P : PrimeSpectrum S => PrimeSpectrum.comap (algebraMap R S) P) ?_
-  refine Monotone.strictMono_of_injective (fun P Q h => ?_) (PrimeSpectrum.localization_comap_injective S M)
-  change (PrimeSpectrum.comap (algebraMap R S) P).asIdeal ≤ (PrimeSpectrum.comap (algebraMap R S) Q).asIdeal
-  exact Ideal.comap_mono h
 
 private lemma le_one_of_add_one_le {a : WithBot ℕ∞} (h : a + 1 ≤ (1 : WithBot ℕ∞) + 1) : a ≤ 1 := by
   induction a using WithBot.recBotCoe with
@@ -177,94 +144,6 @@ private theorem coe_polynomialToChartFin (P : A[X]) :
   rw [show j = (chartAlgFin A K j).val (jChartFin A K j) from rfl, Polynomial.aeval_algHom_apply]
   rfl
 
-set_option synthInstance.maxHeartbeats 1600000 in
-omit [Fact (j ≠ 0)] in
-
-theorem ringKrullDim_quotient_localization_eq_one (htj : Transcendental A j)
-    (ϖ : A) (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ})
-    (y : Ideal ↥(chartAlgFin A K j)) [y.IsMaximal] (hyϖ : algebraMap A _ ϖ ∈ y) :
-    ringKrullDim (Localization.AtPrime y ⧸
-      Ideal.span {algebraMap (↥(chartAlgFin A K j)) (Localization.AtPrime y) (algebraMap A _ ϖ)}) = 1 := by
-  classical
-
-  letI algP : Algebra A[X] ↥(chartAlgFin A K j) := (polynomialToChartFin A K j).toRingHom.toAlgebra
-  have halg : ∀ P : A[X], algebraMap A[X] ↥(chartAlgFin A K j) P = polynomialToChartFin A K j P := fun _ => rfl
-  have hfact : algebraMap A[X] ↥(chartAlgFin A K j) = (ι A K j).comp (ψ A K j).toRingHom :=
-    RingHom.ext fun P => Subtype.ext (by rw [halg, coe_polynomialToChartFin]; rfl)
-  haveI hint : Algebra.IsIntegral A[X] ↥(chartAlgFin A K j) := ⟨fun b => by
-    show (algebraMap A[X] ↥(chartAlgFin A K j)).IsIntegralElem b
-    rw [hfact]
-    exact RingHom.IsIntegral.trans _ _ (RingHom.isIntegral_of_surjective _ (ψ_surjective A K j))
-      (ι_isIntegral A K j) b⟩
-  have hinjP : Function.Injective (algebraMap A[X] ↥(chartAlgFin A K j)) := fun P Q h => by
-    apply transcendental_iff_injective.mp htj
-    have := congrArg (fun b : ↥(chartAlgFin A K j) => (b : K)) h
-    simpa only [halg, coe_polynomialToChartFin] using this
-  haveI : FaithfulSMul A[X] ↥(chartAlgFin A K j) := (faithfulSMul_iff_algebraMap_injective _ _).mpr hinjP
-  have hCϖ : algebraMap A[X] ↥(chartAlgFin A K j) (C ϖ) = algebraMap A _ ϖ := by
-    rw [halg, polynomialToChartFin, Polynomial.aeval_C]
-
-  have hϖ0 : ϖ ≠ 0 := fun h =>
-    IsDiscreteValuationRing.not_a_field A (by rw [hϖ, Ideal.span_singleton_eq_bot]; exact h)
-  have hϖB : algebraMap A ↥(chartAlgFin A K j) ϖ ≠ 0 := by
-    rw [← hCϖ]
-    exact fun h => (Polynomial.C_ne_zero.mpr hϖ0) (hinjP (by rw [h, map_zero]))
-  have hϖS : algebraMap (↥(chartAlgFin A K j)) (Localization.AtPrime y) (algebraMap A _ ϖ) ≠ 0 := fun h =>
-    hϖB (IsLocalization.injective (Localization.AtPrime y) y.primeCompl_le_nonZeroDivisors (by rw [h, map_zero]))
-  apply le_antisymm
-  ·
-    apply le_one_of_add_one_le
-    calc ringKrullDim (Localization.AtPrime y ⧸ Ideal.span {algebraMap (↥(chartAlgFin A K j))
-            (Localization.AtPrime y) (algebraMap A _ ϖ)}) + 1
-        ≤ ringKrullDim (Localization.AtPrime y) :=
-          ringKrullDim_quotient_succ_le_of_nonZeroDivisor (mem_nonZeroDivisors_of_ne_zero hϖS)
-      _ ≤ ringKrullDim ↥(chartAlgFin A K j) := ringKrullDim_localization_le y.primeCompl _
-      _ ≤ ringKrullDim A[X] := by
-          calc ringKrullDim ↥(chartAlgFin A K j) ≤ ringKrullDim ↥(Algebra.adjoin A ({j} : Set K)) :=
-                ringKrullDim_le_of_isIntegral_ringHom (ι A K j) (ι_isIntegral A K j)
-            _ ≤ ringKrullDim A[X] := ringKrullDim_le_of_isIntegral_ringHom (ψ A K j).toRingHom
-                (RingHom.isIntegral_of_surjective _ (ψ_surjective A K j))
-      _ = ringKrullDim A + 1 := Polynomial.ringKrullDim_of_isNoetherianRing
-      _ = 1 + 1 := by rw [IsDiscreteValuationRing.ringKrullDim_eq_one]
-  ·
-    let 𝔭 : Ideal A[X] := Ideal.map (C : A →+* A[X]) (IsLocalRing.maximalIdeal A)
-    haveI h𝔭 : 𝔭.IsPrime := Ideal.isPrime_map_C_of_isPrime
-    have hCϖ𝔭 : C ϖ ∈ 𝔭 := Ideal.mem_map_of_mem _ (by rw [hϖ]; exact Ideal.mem_span_singleton_self ϖ)
-    haveI : (y.under A[X]).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal y
-    have h𝔭le : 𝔭 ≤ y.under A[X] := by
-      rw [Ideal.map_le_iff_le_comap, hϖ, Ideal.span_singleton_le_iff_mem, Ideal.mem_comap]
-      show algebraMap A[X] ↥(chartAlgFin A K j) (C ϖ) ∈ y
-      rw [hCϖ]; exact hyϖ
-    have h𝔭ne : 𝔭 ≠ y.under A[X] := by
-      intro h
-      have hmax : 𝔭.IsMaximal := h ▸ inferInstance
-      have hf : IsField (A[X] ⧸ 𝔭) := (Ideal.Quotient.maximal_ideal_iff_isField_quotient 𝔭).mp hmax
-      exact Polynomial.not_isField (A ⧸ IsLocalRing.maximalIdeal A)
-        (MulEquiv.isField hf (Ideal.polynomialQuotientEquivQuotientPolynomial
-          (IsLocalRing.maximalIdeal A)).toMulEquiv)
-    obtain ⟨Q, hQy, hQprime, hQover⟩ :=
-      Ideal.exists_ideal_lt_liesOver_of_lt (p := 𝔭) (q := y.under A[X]) y (lt_of_le_of_ne h𝔭le h𝔭ne)
-    have hϖQ : algebraMap A ↥(chartAlgFin A K j) ϖ ∈ Q := by
-      have : C ϖ ∈ Q.under A[X] := hQover.over ▸ hCϖ𝔭
-      rw [← hCϖ]; exact Ideal.mem_comap.mp this
-
-    let P₁ : Ideal (Localization.AtPrime y) := Q.map (algebraMap _ (Localization.AtPrime y))
-    haveI : P₁.IsPrime := Ideal.isPrime_map_of_isLocalizationAtPrime y hQy.le
-    have hP₁lt : P₁ < IsLocalRing.maximalIdeal (Localization.AtPrime y) := by
-      refine lt_of_le_of_ne ?_ fun h => hQy.ne ?_
-      · rw [← Localization.AtPrime.map_eq_maximalIdeal]; exact Ideal.map_mono hQy.le
-      · rw [← Ideal.under_map_of_isLocalizationAtPrime y (S := Localization.AtPrime y) hQy.le]
-        show P₁.under _ = y
-        rw [h]; exact Localization.AtPrime.under_maximalIdeal
-    rw [ringKrullDim_quotient, Order.one_le_krullDim_iff]
-    refine ⟨⟨⟨P₁, inferInstance⟩, ?_⟩, ⟨⟨IsLocalRing.maximalIdeal _, inferInstance⟩, ?_⟩, hP₁lt⟩
-    · rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, Ideal.span_singleton_le_iff_mem]
-      exact Ideal.mem_map_of_mem _ hϖQ
-    · rw [PrimeSpectrum.mem_zeroLocus, SetLike.coe_subset_coe, Ideal.span_singleton_le_iff_mem]
-      show _ ∈ IsLocalRing.maximalIdeal (Localization.AtPrime y)
-      rw [← Localization.AtPrime.map_eq_maximalIdeal]
-      exact Ideal.mem_map_of_mem _ hyϖ
-
 end DimCount
 
 section Floor
@@ -272,42 +151,6 @@ section Floor
 variable (L : Type) [Field L] [CharZero L] (K K' : IntermediateField L (LaurentSeries L)) (hle : K' ≤ K)
   (j : ↥K) (j' : ↥K') (hjj' : (IntermediateField.inclusion hle j' : ↥K) = j)
   (hFD : FiniteDimensional ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K)
-
-set_option synthInstance.maxHeartbeats 1600000 in
-include hjj' hFD in
-omit [CharZero L] in
-
-theorem isIntegral_inclusion_of_finiteDimensional_adjoin :
-    (IntermediateField.inclusion hle).toRingHom.IsIntegral := by
-  intro x
-  haveI := hFD
-  have hx : IsIntegral ↥(IntermediateField.adjoin L ({j} : Set ↥K)) x := Algebra.IsIntegral.isIntegral x
-  obtain ⟨P, hPm, hP⟩ := hx
-
-  have hrange : IntermediateField.adjoin L ({j} : Set ↥K) ≤ (IntermediateField.inclusion hle).fieldRange := by
-    rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
-    exact ⟨j', hjj'⟩
-  set P' : Polynomial ↥K := P.map (algebraMap ↥(IntermediateField.adjoin L ({j} : Set ↥K)) ↥K) with hP'
-  have hlifts : P' ∈ Polynomial.lifts (IntermediateField.inclusion hle).toRingHom := by
-    rw [Polynomial.lifts_iff_coeff_lifts]
-    intro n
-    rw [hP', Polynomial.coeff_map]
-    obtain ⟨y, hy⟩ := hrange (P.coeff n).2
-    exact ⟨y, hy⟩
-  obtain ⟨Q, hQP, -, hQm⟩ := Polynomial.lifts_and_degree_eq_and_monic hlifts (hPm.map _)
-  refine ⟨Q, hQm, ?_⟩
-  rw [Polynomial.eval₂_eq_eval_map, hQP, hP', Polynomial.eval_map, hP]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-include hjj' hFD in
-
-theorem isSeparable_of_inclusion :
-    letI := (IntermediateField.inclusion hle).toRingHom.toAlgebra
-    Algebra.IsSeparable ↥K' ↥K := by
-  letI := (IntermediateField.inclusion hle).toRingHom.toAlgebra
-  haveI : Algebra.IsIntegral ↥K' ↥K :=
-    ⟨fun x => isIntegral_inclusion_of_finiteDimensional_adjoin L K K' hle j j' hjj' hFD x⟩
-  exact Algebra.IsSeparable.of_integral _ _
 
 end Floor
 
@@ -426,14 +269,6 @@ theorem ringKrullDim_localization_le {R : Type} [CommRing R] (M : Submonoid R) (
   refine Monotone.strictMono_of_injective (fun P Q h => ?_) (PrimeSpectrum.localization_comap_injective S M)
   change (PrimeSpectrum.comap (algebraMap R S) P).asIdeal ≤ (PrimeSpectrum.comap (algebraMap R S) Q).asIdeal
   exact Ideal.comap_mono h
-
-theorem algebraMap_stalk_eq_germ {S : Type} [CommRing S] (q : ↥(Spec (CommRingCat.of S))) (s : S) :
-    letI : Algebra S ((Spec (CommRingCat.of S)).presheaf.stalk q) :=
-      AlgebraicGeometry.StructureSheaf.stalkAlgebra (R := S) q
-    algebraMap S ((Spec (CommRingCat.of S)).presheaf.stalk q) s =
-      ((Spec (CommRingCat.of S)).presheaf.germ ⊤ q trivial).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom s) := by
-  show AlgebraicGeometry.StructureSheaf.toStalk S q s = _
-  rfl
 
 theorem exists_ringEquiv_stalk_localization
     {S : Type} [CommRing S] {X : Scheme.{0}} (ι : Spec (CommRingCat.of S) ⟶ X) [IsOpenImmersion ι]
@@ -628,16 +463,6 @@ open IsLocalRing AlgebraicCurve.TwoChartIntegralModel
 
 namespace OrdRegL4
 
-theorem mem_minimalPrimes_span_singleton_of_height_eq_one
-    {B : Type u} [CommRing B] (x : B) (hx : x ∈ nonZeroDivisors B)
-    (Q : Ideal B) [Q.IsPrime] (hxQ : x ∈ Q) (hQ : Q.height = 1) :
-    Q ∈ (Ideal.span {x}).minimalPrimes := by
-  have hle : Ideal.span {x} ≤ Q := (Ideal.span_singleton_le_iff_mem _).mpr hxQ
-  haveI : Q.FiniteHeight := Ideal.finiteHeight_iff_lt.mpr (Or.inr (by rw [hQ]; exact ENat.one_lt_top))
-  apply Ideal.mem_minimalPrimes_of_height_eq hle
-  rw [hQ]
-  exact Ideal.one_le_height_span_singleton_of_mem_nonZeroDivisors hx
-
 end OrdRegL4
 
 namespace OrdRegPort
@@ -685,15 +510,6 @@ theorem coeffMap_ofPowerSeries (f : R →+* S) (u : PowerSeries R) :
   · lift k to ℕ using hk
     rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
   · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
-
-theorem coeffMap_qExpand (f : R →+* S) (n : ℕ) [NeZero n] (x : LaurentSeries R) :
-    coeffMap f (qExpand R n x) = qExpand S n (coeffMap f x) := by
-  ext k
-  rw [coeffMap_coeff]
-  by_cases hk : (n : ℤ) ∣ k
-  · obtain ⟨m, rfl⟩ := hk
-    rw [qExpand_coeff_mul, qExpand_coeff_mul, coeffMap_coeff]
-  · rw [qExpand_coeff_of_not_dvd n _ hk, qExpand_coeff_of_not_dvd n _ hk, map_zero]
 
 theorem coeffMap_jqModC (f : R →+* S) : coeffMap f (jqModC R) = jqModC S :=
   map_jqModC f
@@ -743,42 +559,7 @@ theorem transcendental_jqModC (K : Type*) [Field K] : Transcendental K (jqModC K
   transcendental_of_order_neg _ (order_neg_of_coeff_ne_zero (n := -1) (by norm_num)
     (by rw [jqModC_coeff_neg_one]; exact one_ne_zero))
 
-theorem transcendental_qExpand_jqModC (K : Type*) [Field K] (n : ℕ) [NeZero n] :
-    Transcendental K (qExpand K n (jqModC K)) := by
-  refine transcendental_of_order_neg _ (order_neg_of_coeff_ne_zero (n := (n : ℤ) * (-1)) ?_ ?_)
-  · have : (0 : ℤ) < n := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne n)
-    linarith
-  · rw [qExpand_coeff_mul, jqModC_coeff_neg_one]
-    exact one_ne_zero
-
-theorem transcendental_of_coe {K L : Type*} [Field K] [Field L] [Algebra K L] (E : IntermediateField K L)
-    (z : E) (h : Transcendental K (z : L)) : Transcendental K z :=
-  fun hz => h (IntermediateField.isAlgebraic_iff.mp hz)
-
 end Laurent
-
-theorem mem_or_neg_mem_gammaH_of_mem_gammaH_sup {M : ℕ} (H : Subgroup (ZMod M)ˣ) (γ : SL(2, ℤ))
-    (hγ : γ ∈ CohCarrier.GammaH M (H ⊔ Subgroup.zpowers (-1))) :
-    γ ∈ CohCarrier.GammaH M H ∨ -γ ∈ CohCarrier.GammaH M H := by
-  obtain ⟨h0, hu⟩ := CohCarrier.mem_GammaH_iff.mp hγ
-  rw [Subgroup.mem_sup] at hu
-  obtain ⟨y, hy, z, hz, hyz⟩ := hu
-  rw [Subgroup.mem_zpowers_iff] at hz
-  obtain ⟨k, rfl⟩ := hz
-  rcases Int.even_or_odd k with hk | hk
-  · rw [hk.neg_one_zpow, mul_one] at hyz
-    exact Or.inl (CohCarrier.mem_GammaH_iff.mpr ⟨h0, hyz ▸ hy⟩)
-  · rw [hk.neg_one_zpow, mul_neg_one] at hyz
-    right
-    have h0' : -γ ∈ CongruenceSubgroup.Gamma0 M := by
-      rw [CongruenceSubgroup.Gamma0_mem] at h0 ⊢
-      simp [h0]
-    refine CohCarrier.mem_GammaH_iff.mpr ⟨h0', ?_⟩
-    have : CohCarrier.gamma0Units M ⟨-γ, h0'⟩ = -CohCarrier.gamma0Units M ⟨γ, h0⟩ := by
-      ext
-      simp [CohCarrier.gamma0Units, CongruenceSubgroup.Gamma0Map]
-    rw [this, ← hyz, neg_neg]
-    exact hy
 
 end ModularCurve.O4Eng
 
@@ -847,30 +628,6 @@ theorem mem_minimalPrimes_of_height_eq_one {B : Type*} [CommRing B] [IsDomain B]
   refine Ideal.mem_minimalPrimes_of_height_eq ((Ideal.span_singleton_le_iff_mem _).mpr hϖ) ?_
   rw [hh]
   exact Ideal.one_le_height_span_singleton_of_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hϖ0)
-
-theorem coe_mem_chartAlgFin_of_mem {A : Type} [CommRing A] {L : Type} [Field L]
-    (K' K : IntermediateField L (LaurentSeries L)) (hle : K' ≤ K) [Algebra A ↥K'] [Algebra A ↥K]
-    (hcompat : ∀ a : A, ((algebraMap A ↥K a : ↥K) : LaurentSeries L) = ((algebraMap A ↥K' a : ↥K') : LaurentSeries L))
-    (j' : ↥K') (j : ↥K) (hjj : ((j : ↥K) : LaurentSeries L) = ((j' : ↥K') : LaurentSeries L))
-    (b : ↥K') (hb : b ∈ chartAlgFin A (↥K') j') :
-    (IntermediateField.inclusion hle b) ∈ chartAlgFin A (↥K) j := by
-
-  let ι : ↥K' →ₐ[A] ↥K :=
-    { (IntermediateField.inclusion hle).toRingHom with
-      commutes' := fun a => Subtype.ext (by
-        show ((IntermediateField.inclusion hle (algebraMap A ↥K' a) : ↥K) : LaurentSeries L) = _
-        rw [hcompat]; rfl) }
-  have hιapp : ∀ x : ↥K', ι x = IntermediateField.inclusion hle x := fun x => rfl
-  have hιj : ι j' = j := by rw [hιapp]; exact Subtype.ext hjj.symm
-
-  have hmap : ∀ x : ↥(Algebra.adjoin A ({j'} : Set ↥K')), ι (x : ↥K') ∈ Algebra.adjoin A ({j} : Set ↥K) := by
-    intro x
-    have h1 : ι (x : ↥K') ∈ (Algebra.adjoin A ({j'} : Set ↥K')).map ι := Subalgebra.mem_map.mpr ⟨x, x.2, rfl⟩
-    rwa [AlgHom.map_adjoin, Set.image_singleton, hιj] at h1
-  let φ : ↥(Algebra.adjoin A ({j'} : Set ↥K')) →+* ↥(Algebra.adjoin A ({j} : Set ↥K)) :=
-    ((ι.comp (Algebra.adjoin A ({j'} : Set ↥K')).val).codRestrict (Algebra.adjoin A ({j} : Set ↥K)) hmap).toRingHom
-  show IsIntegral _ ((IntermediateField.inclusion hle).toRingHom (b : ↥K'))
-  exact IsIntegral.map_of_comp_eq φ (IntermediateField.inclusion hle).toRingHom (by ext x; rfl) hb
 
 section Gauss
 

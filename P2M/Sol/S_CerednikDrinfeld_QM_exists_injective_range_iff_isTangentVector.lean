@@ -28,8 +28,6 @@ theorem toBase_comp_geomPoint_eq_tangentBase :
     SquareZero.toBase k k ≫ geomPoint k sk = tangentBase k sk :=
   toBase_comp_geomPoint k sk k
 
-theorem tangentZero_eq_basePoint : tangentZero k = SquareZero.basePoint k k := rfl
-
 theorem tangentScale_eq_specMap (c : k) :
     tangentScale k c = SquareZero.specMap k (c • (LinearMap.id : k →ₗ[k] k)) := rfl
 

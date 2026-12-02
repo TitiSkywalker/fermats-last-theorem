@@ -151,10 +151,6 @@ theorem coe_chartEquiv (S : Set K) (x : ↥(ModularCurve.TwoChart.chartAlg A K S
     ((chartEquiv p A K S x : ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlg (R₀ p) K S)) : K) = x :=
   coe_toHom p A K S x
 
-theorem coe_chartEquiv_symm (S : Set K) (x : ↥(AlgebraicCurve.TwoChartIntegralModel.chartAlg (R₀ p) K S)) :
-    (((chartEquiv p A K S).symm x : ↥(ModularCurve.TwoChart.chartAlg A K S)) : K) = x :=
-  coe_invHom p A K S x
-
 theorem comp_inclFin_symm :
     (ModularCurve.TwoChart.inclFin A K j).toRingHom.comp (chartEquiv p A K {j}).symm.toRingHom =
       (chartEquiv p A K {j, (j)⁻¹}).symm.toRingHom.comp (AlgebraicCurve.TwoChartIntegralModel.inclFin (R₀ p) K j).toRingHom := by

@@ -306,10 +306,6 @@ theorem ϖ_qExpand_jqModC (d : ℕ) [NeZero d] :
     ϖ A (qExpand A d (jqModC A)) = qExpand kk d (jqModC kk) := by
   rw [coeffMap_qExpand, coeffMap_jqModC]
 
-theorem qExpand_jqModC_ne_zero (K : Type*) [Field K] (d : ℕ) [NeZero d] :
-    qExpand K d (jqModC K) ≠ 0 := fun h =>
-  jqModC_ne_zero_of_nontrivial K (qExpand_injective (R := K) (N := d) (by rw [h, map_zero]))
-
 theorem exists_frac_form (f : FF) (hf : f ≠ 0) :
     ∃ c : L, c ≠ 0 ∧ ∃ x₀ y₀ : LaurentSeries A, ϖ A x₀ ≠ 0 ∧ ϖ A y₀ ≠ 0 ∧
       (f : LaurentSeries L) * ι A y₀ = algebraMap L (LaurentSeries L) c * ι A x₀ := by
@@ -989,31 +985,6 @@ theorem genus_good [IsAlgClosed kk] (hℓN : ¬ ℓ ∣ N) (hA : A.LiesOverPrime
     genusFF kk Fb = genusFF ℚ̄ (laurentBaseChange ℚ̄ (modularFunctionFieldFull N)) :=
   genusFF_modularFunctionFieldFullC_eq_genusFF_modularFunctionFieldBar kk N
     (natCast_residueField_ne_zero A hA hℓN)
-
-theorem c1 (hℓN : ¬ ℓ ∣ N) (hA : A.LiesOverPrime ℓ) :
-    ∃ r : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N) →
-        Place (IsLocalRing.ResidueField A) (modularFunctionFieldFullC (IsLocalRing.ResidueField A) N),
-      ∀ (y : LaurentSeries A) (hy : coeffMap A.subtype y ∈ modularFunctionFieldBar N)
-        (hyk : coeffMap (IsLocalRing.residue A) y ∈
-          modularFunctionFieldFullC (IsLocalRing.ResidueField A) N),
-        coeffMap (IsLocalRing.residue A) y ≠ 0 →
-          ∀ D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N),
-            (∀ P, D P = P.ord (⟨coeffMap A.subtype y, hy⟩ : modularFunctionFieldBar N)) →
-              ∀ Q, Finsupp.mapDomain r D Q =
-                Q.ord (⟨coeffMap (IsLocalRing.residue A) y, hyk⟩ :
-                  modularFunctionFieldFullC (IsLocalRing.ResidueField A) N) := by
-  haveI : IsAlgClosed kk := isAlgClosed_residueField A
-  haveI : PerfectField kk := IsAlgClosed.perfectField _
-  haveI : IsCurveOver ℚ̄ (modularFunctionFieldBar N) := isCurveOver_modularFunctionFieldBar N
-  haveI : IsCurveOver kk Fb := isCurveOver_modularFunctionFieldFullC kk N
-  have hmem := resHom_mem N A hℓN hA
-  obtain ⟨r, hr⟩ := exists_placeMap A N hmem (finrank_data N A hℓN hA).1 (finrank_data N A hℓN hA).2
-    (genus_good N A hℓN hA)
-  refine ⟨r, fun y hy hyk hne D hD Q => ?_⟩
-  have hres : resF A N hmem ⟨⟨ι A y, hy⟩, ι_mem_gaussRing A N hy⟩ = ⟨ϖ A y, hyk⟩ :=
-    Subtype.ext (resHom_ι A N hy)
-  have := hr ⟨⟨ι A y, hy⟩, ι_mem_gaussRing A N hy⟩ (by rw [hres]; exact fun h => hne (congrArg Subtype.val h)) D hD Q
-  rwa [hres] at this
 
 set_option maxHeartbeats 8000000 in
 

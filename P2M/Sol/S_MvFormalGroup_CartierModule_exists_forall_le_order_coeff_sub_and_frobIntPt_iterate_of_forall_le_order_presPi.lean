@@ -45,10 +45,6 @@ theorem mem_ordIdeal_of_coeff {n : ℕ} {a : MvPowerSeries τ R}
     (h : ∀ e : τ →₀ ℕ, e.degree < n → coeff e a = 0) : a ∈ ordIdeal τ R n :=
   nat_le_order fun e he => h e he
 
-theorem mem_ordIdeal_iff_coeff {n : ℕ} {a : MvPowerSeries τ R} :
-    a ∈ ordIdeal τ R n ↔ ∀ e : τ →₀ ℕ, e.degree < n → coeff e a = 0 :=
-  ⟨fun ha _ he => coeff_eq_zero_of_mem_ordIdeal ha he, mem_ordIdeal_of_coeff⟩
-
 theorem ordIdeal_antitone {m n : ℕ} (h : m ≤ n) : ordIdeal τ R n ≤ ordIdeal τ R m :=
   fun _ ha => le_trans (ENat.coe_le_coe.mpr h) ha
 
@@ -149,12 +145,6 @@ theorem hasFiniteSupport_linear {c : σ → MvPowerSeries τ R} (hc : HasSubst c
     Function.HasFiniteSupport fun s => coeff (Finsupp.single s 1) g * coeff e (c s) :=
   (hc.coeff_zero e).subset (Function.support_mul_subset_right _ _)
 
-theorem coeff_subst_eq_sum_linear [Fintype σ] {n : ℕ} (hn : 1 ≤ n)
-    {c : σ → MvPowerSeries τ R} (hc : HasSubst c) (hcn : ∀ s, c s ∈ ordIdeal τ R n)
-    {g : MvPowerSeries σ R} (hg : g.constantCoeff = 0) {e : τ →₀ ℕ} (he : e.degree ≤ n) :
-    coeff e (subst c g) = ∑ s, coeff (Finsupp.single s 1) g * coeff e (c s) := by
-  rw [coeff_subst_eq_finsum_linear hn hc hcn hg he, finsum_eq_sum_of_fintype]
-
 theorem subst_sub_add_mem_ordIdeal_succ {n : ℕ} (hn : 1 ≤ n) {c c₁ c₂ : σ → MvPowerSeries τ R}
     (hc : HasSubst c) (hc₁ : HasSubst c₁) (hc₂ : HasSubst c₂)
     (hcn : ∀ s, c s ∈ ordIdeal τ R n) (hc₁n : ∀ s, c₁ s ∈ ordIdeal τ R n)
@@ -236,11 +226,6 @@ theorem neg_eq_wittSMulPt (x : WittLaw.seriesPoint p R τ) :
 theorem InI.neg {n : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : InI n x) : InI n (-x) := by
   rw [neg_eq_wittSMulPt]
   exact hx.wittSMulPt _
-
-theorem InI.sub {n : ℕ} {x y : WittLaw.seriesPoint p R τ} (hx : InI n x) (hy : InI n y) :
-    InI n (x - y) := by
-  rw [sub_eq_add_neg]
-  exact hx.add hy.neg
 
 theorem InI.sum {n : ℕ} {ι : Type*} (s : Finset ι) {x : ι → WittLaw.seriesPoint p R τ}
     (hx : ∀ i ∈ s, InI n (x i)) : InI n (∑ i ∈ s, x i) :=
@@ -736,11 +721,6 @@ private def _root_.P2mLP3Int.relPt (w : ℕ → Fin d → Fin d → WittVector p
     ((⇑(WittLaw.frobIntPt (p := p) (R := R) (τ := τ)))^[m] (u i))
 
 p2m_export "P2mLP3Int" "relPt"
-theorem InI.relPtN {n : ℕ} (w : ℕ → Fin d → Fin d → WittVector p R) (N : ℕ)
-    {u : Fin d → WittLaw.seriesPoint p R τ} (hu : ∀ i, InI n (u i)) (l : Fin d) :
-    InI n (relPt w N u l) :=
-  (hu l).verPt.sub (InI.sum _ fun i _ => InI.sum _ fun m _ => ((hu i).frobPt_iterate' m).wittSMulPt _)
-
 theorem coeff_frobIntPt_iterate_sub_mem {n : ℕ} (hn : 1 ≤ n) (m : ℕ) {x : WittLaw.seriesPoint p R τ}
     (hx : InI n x) (k : ℕ) :
     ((((⇑(WittLaw.frobIntPt (p := p) (R := R) (τ := τ)))^[m] x : WittLaw.seriesPoint p R τ) :
@@ -1147,122 +1127,6 @@ theorem pow_tsub_le_sum [hp : Fact p.Prime] {σ : Type*} (j : σ → ℕ) (B k :
     have hsplit : p ^ k = p ^ B * p ^ (k - B) := by rw [← pow_add]; congr 1; omega
     rw [hsplit] at key
     exact Nat.le_of_mul_le_mul_left key (pow_pos hp.out.pos B)
-
-theorem subst_mem_ordIdeal_weighted {σ : Type*} {c : σ → MvPowerSeries τ R} (hc : HasSubst c)
-    (j : σ → ℕ) (B k : ℕ) (hcn : ∀ s, c s ∈ ordIdeal τ R (p ^ (j s - B)))
-    {g : MvPowerSeries σ R}
-    (hg : ∀ e : σ →₀ ℕ, coeff e g ≠ 0 → e.sum (fun s a => a * p ^ j s) = p ^ k) :
-    subst c g ∈ ordIdeal τ R (p ^ (k - B)) := by
-  classical
-  refine mem_ordIdeal_of_coeff fun d hd => ?_
-  rw [coeff_subst hc]
-  refine finsum_eq_zero_of_forall_eq_zero fun m => ?_
-  by_cases hm : coeff m g = 0
-  · rw [hm, zero_smul]
-  · have hm0 : m ≠ 0 := by
-      intro h0
-      subst h0
-      have h := hg 0 hm
-      rw [Finsupp.sum_zero_index] at h
-      exact absurd h (ne_of_lt (pow_pos hp.out.pos k))
-    have hmem : ∀ m : σ →₀ ℕ,
-        (m.prod fun s a => c s ^ a) ∈ ordIdeal τ R (m.sum fun s a => a * p ^ (j s - B)) := by
-      intro m
-      induction m using Finsupp.induction with
-      | zero => rw [Finsupp.prod_zero_index, Finsupp.sum_zero_index]; exact mem_ordIdeal_zero _
-      | single_add s a m hs ha ih =>
-        rw [Finsupp.prod_add_index (fun _ _ => pow_zero _) (fun _ _ _ _ => pow_add _ _ _),
-          Finsupp.prod_single_index (h := fun s' k' => c s' ^ k') (pow_zero _),
-          Finsupp.sum_add_index (fun _ _ => zero_mul _) (fun _ _ _ _ => add_mul _ _ _),
-          Finsupp.sum_single_index (zero_mul _)]
-        exact mul_mem_ordIdeal_add (pow_mem_ordIdeal_mul (hcn s) a) ih
-    have hle := pow_tsub_le_sum (p := p) j B k m hm0 (hg m hm)
-    rw [coeff_eq_zero_of_mem_ordIdeal (ordIdeal_antitone hle (hmem m)) hd, smul_zero]
-
-def Gd (a B : ℕ) (u : WittLaw.seriesPoint p R τ) : Prop :=
-  ∀ k, (u : WittVector p (MvPowerSeries τ R)).coeff k ∈ ordIdeal τ R (p ^ (k + a - B))
-
-theorem Gd.zero (a B : ℕ) : Gd a B (0 : WittLaw.seriesPoint p R τ) := fun k => by
-  rw [ZeroMemClass.coe_zero, WittVector.zero_coeff]; exact zero_mem _
-
-theorem Gd.mono {a B : ℕ} {u : WittLaw.seriesPoint p R τ} (hu : Gd (a + 1) B u) : Gd a B u := fun k =>
-  ordIdeal_antitone (Nat.pow_le_pow_right hp.out.pos (by omega)) (hu k)
-
-theorem gd_of_support {B : ℕ} {u : WittLaw.seriesPoint p R τ}
-    (hu : ∀ k, B ≤ k → (u : WittVector p (MvPowerSeries τ R)).coeff k = 0) : Gd 0 B u := by
-  intro k
-  by_cases hk : B ≤ k
-  · rw [hu k hk]; exact zero_mem _
-  · rw [add_zero, Nat.sub_eq_zero_of_le (le_of_not_ge hk), pow_zero]
-    exact mem_ordIdeal_one_iff.mpr (WittLaw.constantCoeff_coeff u k)
-
-theorem Gd.add {a B : ℕ} {x y : WittLaw.seriesPoint p R τ} (hx : Gd a B x) (hy : Gd a B y) :
-    Gd a B (x + y) := by
-  intro k
-  rw [WittLaw.coe_add_coeff]
-  refine subst_mem_ordIdeal_weighted (WittLaw.hasSubst_pairSeries (WittLaw.hasSubst_coeff x)
-    (WittLaw.hasSubst_coeff y)) (fun im : Fin 2 × ℕ => im.2 + a) B (k + a) (fun im => ?_) (fun e he => ?_)
-  · obtain ⟨i, m⟩ := im
-    exact Fin.cases (hx m) (fun _ => hy m) i
-  · have hw := WittLaw.weight_eq_of_coeff_addFam_ne_zero p R he
-    rw [Finsupp.weight_apply, Finsupp.sum] at hw
-    rw [Finsupp.sum, pow_add, ← hw, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun im _ => ?_
-    obtain ⟨i, m⟩ := im
-    simp only [WittLaw.weight_apply, smul_eq_mul, one_mul, pow_add]
-    ring
-
-theorem Gd.wittSMulPt {a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : Gd a B x) (w : WittVector p R) :
-    Gd a B (WittLaw.wittSMulPt w x) := by
-  intro k
-  rw [WittLaw.coeff_wittSMulPt]
-  refine subst_mem_ordIdeal_weighted (WittLaw.hasSubst_coeff x) (fun m : ℕ => m + a) B (k + a) hx
-    (fun e he => ?_)
-  have hw := WittLaw.weight_eq_of_coeff_mulFam_ne_zero (p := p) (w := w) he
-  rw [Finsupp.weight_apply, Finsupp.sum] at hw
-  rw [Finsupp.sum, pow_add, ← hw, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  simp only [smul_eq_mul, pow_add]
-  ring
-
-theorem Gd.neg {a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : Gd a B x) : Gd a B (-x) := by
-  rw [neg_eq_wittSMulPt]; exact hx.wittSMulPt _
-
-theorem Gd.sub {a B : ℕ} {x y : WittLaw.seriesPoint p R τ} (hx : Gd a B x) (hy : Gd a B y) :
-    Gd a B (x - y) := by
-  rw [sub_eq_add_neg]; exact hx.add hy.neg
-
-theorem Gd.sum {a B : ℕ} {ι : Type*} (s : Finset ι) {x : ι → WittLaw.seriesPoint p R τ}
-    (hx : ∀ i ∈ s, Gd a B (x i)) : Gd a B (∑ i ∈ s, x i) :=
-  Finset.sum_induction _ (Gd a B) (fun _ _ ha hb => ha.add hb) (Gd.zero a B) hx
-
-theorem Gd.frobIntPt {a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : Gd a B x) :
-    Gd (a + 1) B (WittLaw.frobIntPt x) := by
-  intro k
-  rw [WittLaw.coeff_frobIntPt]
-  have h := subst_mem_ordIdeal_weighted (WittLaw.hasSubst_coeff x) (fun m : ℕ => m + a) B (k + 1 + a) hx
-    (g := WittLaw.frobPolyFam p R k) (fun e he => ?_)
-  · have e : k + (a + 1) - B = k + 1 + a - B := by omega
-    rw [e]; exact h
-  have hw := WittLaw.weight_eq_of_coeff_frobPolyFam_ne_zero (p := p) (R := R) he
-  rw [Finsupp.weight_apply, Finsupp.sum] at hw
-  rw [Finsupp.sum, pow_add, ← hw, Finset.sum_mul]
-  refine Finset.sum_congr rfl fun m _ => ?_
-  simp only [smul_eq_mul, pow_add]
-  ring
-
-theorem Gd.frobIntPt_iterate {a B : ℕ} {x : WittLaw.seriesPoint p R τ} (hx : Gd a B x) (N : ℕ) :
-    Gd (a + N) B ((⇑(WittLaw.frobIntPt (p := p) (R := R) (τ := τ)))^[N] x) := by
-  induction N with
-  | zero => simpa using hx
-  | succ N ih =>
-    rw [Function.iterate_succ_apply', ← add_assoc]
-    exact ih.frobIntPt
-
-theorem InI_frobIntPt_iterate_of_gd {B N n : ℕ} (hN : n ≤ p ^ (N - B)) {x : WittLaw.seriesPoint p R τ}
-    (hx : Gd 0 B x) : InI n ((⇑(WittLaw.frobIntPt (p := p) (R := R) (τ := τ)))^[N] x) := fun k =>
-  ordIdeal_antitone (le_trans hN (Nat.pow_le_pow_right hp.out.pos (by omega)))
-    ((hx.frobIntPt_iterate N) k)
 
 omit hp in
 theorem min_le_sum_min [hp : Fact p.Prime] {σ : Type*} (j : σ → ℕ) (B k C : ℕ) (e : σ →₀ ℕ)

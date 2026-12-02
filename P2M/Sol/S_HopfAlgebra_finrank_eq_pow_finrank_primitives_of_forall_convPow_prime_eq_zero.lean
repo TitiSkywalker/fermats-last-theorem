@@ -101,9 +101,6 @@ theorem evJ_mul {x : A} (hx : IsPrim k x) (φ ψ : ↥J) : evJ x (φ * ψ) = 0 :
 noncomputable def θ₀ {x : A} (hx : IsPrim k x) : (augIdeal k A).Cotangent →ₗ[k] k :=
   Ideal.Cotangent.lift (evJ x) (evJ_mul hx)
 
-theorem θ₀_toCotangent {x : A} (hx : IsPrim k x) (φ : ↥J) :
-    θ₀ hx ((augIdeal k A).toCotangent φ) = (φ : D) x := rfl
-
 noncomputable def θ : ↥(prim k A) →ₗ[k] Module.Dual k (augIdeal k A).Cotangent where
   toFun x := θ₀ ((mem_prim_iff _).1 x.2)
   map_add' x y := by

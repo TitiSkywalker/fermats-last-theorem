@@ -254,21 +254,6 @@ theorem iterate_V_add' (N : ℕ) (a b : CartierModule p Φ) : (⇑VV)^[N] (a + b
 theorem iterate_V_zero' (N : ℕ) : (⇑VV)^[N] (0 : CartierModule p Φ) = 0 :=
   Function.iterate_fixed (map_zero _) N
 
-theorem iterate_V_sum' {ι : Type*} (s : Finset ι) (N : ℕ) (a : ι → CartierModule p Φ) :
-    (⇑VV)^[N] (∑ i ∈ s, a i) = ∑ i ∈ s, (⇑VV)^[N] (a i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [Function.iterate_fixed (map_zero _) N]
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, iterate_V_add', ih]
-
-theorem homothety_iterate_V' (N : ℕ) (b : B) (a : CartierModule p Φ) :
-    homothety b ((⇑VV)^[N] a) = (⇑VV)^[N] (homothety (b ^ p ^ N) a) := by
-  induction N generalizing b a with
-  | zero => simp
-  | succ N ih =>
-    rw [Function.iterate_succ_apply', homothety_verschiebungInt, ih, Function.iterate_succ_apply',
-      ← pow_mul, ← pow_succ']
-
 theorem ev_zero (δ : Fin 2 → CartierModule p Φ) (c : ℕ → Fin 2 → B) : ev δ 0 c = 0 := by
   simp [ev]
 
@@ -363,15 +348,6 @@ theorem mem_S_homothety (K : ℕ) : ∀ (b : B) {x : CartierModule p X.F} {x' : 
     have key := mem_S_cons X X' γ γ' (ih (b ^ p) hz) (fun k => b * e k)
     rw [h1, h2]
     simpa only [map_add, map_sum, ← homothety_mul, homothety_verschiebungInt] using key
-
-theorem mem_S_mono {K : ℕ} {x : CartierModule p X.F} {x' : CartierModule p X'.F}
-    (hx : (x, x') ∈ S X X' γ γ' (K + 1)) : (x, x') ∈ S X X' γ γ' K := by
-  obtain ⟨c, h, h', h1, h2⟩ := hx
-  obtain ⟨r, hr⟩ := ev_add γ K 1 c
-  obtain ⟨r', hr'⟩ := ev_add γ' K 1 c
-  refine ⟨c, r + verschiebungInt h, r' + verschiebungInt h', ?_, ?_⟩
-  · rw [h1, hr, iterate_V_add', add_assoc, Function.iterate_succ_apply]
-  · rw [h2, hr', iterate_V_add', add_assoc, Function.iterate_succ_apply]
 
 end S
 

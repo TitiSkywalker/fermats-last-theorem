@@ -192,10 +192,6 @@ noncomputable def trivializationOfLE {U V : X.Opens} (h : V ≤ U) (L : X.Module
     (Modules.pullback (X.homOfLE h)).mapIso e ≪≫
     Scheme.Modules.pullbackUnitIso (X.homOfLE h)
 
-noncomputable def dualSheaf (L : X.Modules) : X.Modules where
-  val := PresheafOfModules.ihomObj L.val (𝟙_ X.PresheafOfModules)
-  isSheaf := PresheafOfModules.isSheaf_ihomObj L.val _ (SheafOfModules.unit X.ringCatSheaf).isSheaf
-
 variable (U : X.Opens)
 
 noncomputable def restrictRingCatSheafHom : (U : Scheme.{u}).ringCatSheaf ⟶
@@ -311,22 +307,6 @@ scoped instance isIso_sheafify_map_ev (L : X.Modules) [Fact (Scheme.Modules.IsIn
       (J := Opens.grothendieckTopology X) (R := X.ringCatSheaf) (𝟙 X.ringCatSheaf.obj)]
     exact hW
   exact h
-
-noncomputable def tensorDualSheafIso (L : X.Modules) [Fact (Scheme.Modules.IsInvertible L)] :
-    L ⊗ dualSheaf L ≅ 𝟙_ X.Modules :=
-  (Scheme.Modules.tensorIsoSheafify L (dualSheaf L)).symm ≪≫
-    asIso ((Modules.sheafify X).map (ev (R := X.sheaf.obj) L.val)) ≪≫
-    SheafOfModules.sheafifyUnitIso X.sheaf.obj X.ringCatSheaf.property
-
-theorem isInvertible_dualSheaf (L : X.Modules) [Fact (Scheme.Modules.IsInvertible L)] :
-    Scheme.Modules.IsInvertible (dualSheaf L) := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hxU, ⟨eU⟩⟩ := (Fact.out : Scheme.Modules.IsInvertible L).1 x
-  refine ⟨U, hxU, ⟨?_⟩⟩
-  exact (λ_ _).symm ≪≫ (eU.symm ⊗ᵢ Iso.refl _) ≪≫
-    Functor.Monoidal.μIso (Modules.pullback U.ι) L (dualSheaf L) ≪≫
-    (Modules.pullback U.ι).mapIso (tensorDualSheafIso L) ≪≫
-    pullbackTensorUnitObjIso U.ι
 
 end AlgebraicGeometry.Scheme.Modules
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules.InvertibleDual.TrivializationBelow P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules.InvertibleDual P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.PresheafOfModules P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry.Scheme P2MW.S_AlgebraicGeometry_Scheme_Modules_IsInvertible_dual.AlgebraicGeometry.Scheme.Modules"

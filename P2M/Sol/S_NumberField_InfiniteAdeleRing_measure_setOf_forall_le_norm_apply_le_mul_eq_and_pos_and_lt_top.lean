@@ -49,13 +49,6 @@ theorem exists_units_norm_eq (c : InfinitePlace K → ℝ) (hc : ∀ v, 0 < c v)
   · funext v; change x v * (x v)⁻¹ = 1; exact mul_inv_cancel₀ (hne v)
   · funext v; change (x v)⁻¹ * x v = 1; exact inv_mul_cancel₀ (hne v)
 
-theorem apply_ne_zero (t : Fˣ) (v : InfinitePlace K) : ((t : Fˣ) : F) v ≠ 0 := by
-  intro h0
-  have h : ((t⁻¹ : Fˣ) : F) v * ((t : Fˣ) : F) v = 1 := by
-    rw [show ((t⁻¹ : Fˣ) : F) v * ((t : Fˣ) : F) v = (((t⁻¹ * t : Fˣ) : F)) v from rfl, inv_mul_cancel]; rfl
-  rw [h0, mul_zero] at h
-  exact zero_ne_one h
-
 theorem norm_apply_inv (t : Fˣ) (v : InfinitePlace K) :
     ‖((t⁻¹ : Fˣ) : F) v‖ = ‖((t : Fˣ) : F) v‖⁻¹ := by
   have h : ((t⁻¹ : Fˣ) : F) v * ((t : Fˣ) : F) v = 1 := by

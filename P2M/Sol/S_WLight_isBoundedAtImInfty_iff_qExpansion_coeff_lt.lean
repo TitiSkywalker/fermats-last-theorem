@@ -26,17 +26,6 @@ lemma isBoundedAtImInfty_discPow (n : ℕ) :
     rw [pow_succ]
     exact ih.mul isBoundedAtImInfty_discriminant
 
-lemma IsBoundedAtImInfty.mul_discPow_mono {f : ℍ → ℂ} {m m' : ℕ} (hm : m ≤ m')
-    (h : IsBoundedAtImInfty (f * ⇑CuspForm.discriminant ^ m)) :
-    IsBoundedAtImInfty (f * ⇑CuspForm.discriminant ^ m') := by
-  have hshape : (f * ⇑CuspForm.discriminant ^ m' : ℍ → ℂ) =
-      (f * ⇑CuspForm.discriminant ^ m) * ⇑CuspForm.discriminant ^ (m' - m) := by
-    funext τ
-    simp only [Pi.mul_apply, Pi.pow_apply]
-    rw [mul_assoc, ← pow_add, Nat.add_sub_cancel' hm]
-  rw [hshape]
-  exact h.mul (isBoundedAtImInfty_discPow (m' - m))
-
 def discPowForm (m : ℕ) : ModularForm 𝒮ℒ (12 * m) :=
   ModularForm.mcast (by ring) ((CuspForm.toModularFormₗ CuspForm.discriminant).pow m)
 
@@ -141,17 +130,6 @@ theorem qExpansion_coeff_width (f : ℍ → ℂ) {N : ℕ} (hN : N ≠ 0)
         Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hN), qParam_one_eq_pow hN, ← pow_mul]
   exact (qExpansion_coeff_unique f' hN' hfan hf n).symm
 
-theorem isZeroAtImInfty_iff_qExpansion_coeff_zero_eq_zero {h : ℝ} (hh : 0 < h) {f : ℍ → ℂ}
-    (hfper : Periodic (f ∘ ofComplex) h) (hfhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f)
-    (hfbdd : IsBoundedAtImInfty f) :
-    IsZeroAtImInfty f ↔ (qExpansion h f).coeff 0 = 0 := by
-  have hanal := analyticAt_cuspFunction_zero hh hfper hfhol hfbdd
-  rw [qExpansion_coeff_zero hh hanal hfper]
-  refine ⟨fun hf ↦ hf.valueAtInfty_eq_zero, fun hv ↦ ?_⟩
-  rw [IsZeroAtImInfty, ZeroAtFilter, ← hv, ← cuspFunction_apply_zero hh hanal hfper]
-  exact (hanal.continuousAt.tendsto.comp (qParam_tendsto_atImInfty hh)).congr
-    (fun τ ↦ eq_cuspFunction τ hh.ne' hfper)
-
 open Asymptotics in
 
 theorem isBigO_qParam_pow_of_qExpansion_coeff_eq_zero {h : ℝ} (hh : 0 < h) {f : ℍ → ℂ}
@@ -190,49 +168,6 @@ theorem qParam_pow_isBigO_discPow {N : ℕ} (hN : N ≠ 0) (k : ℕ) :
   congr 2
   have hN' : (N : ℝ) ≠ 0 := Nat.cast_ne_zero.mpr hN
   field_simp
-
-open Asymptotics ModularForm in
-
-theorem isZeroAtImInfty_mul_disc_of_coeff_le {N : ℕ} (hN : N ≠ 0) {F : ℍ → ℂ} {M : ℕ}
-    (hM : 1 ≤ M)
-    (hfhol : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (F * ⇑CuspForm.discriminant ^ M))
-    (hfper : Periodic ((F * ⇑CuspForm.discriminant ^ M) ∘ ofComplex) N)
-    (hfbd : IsBoundedAtImInfty (F * ⇑CuspForm.discriminant ^ M))
-    (hcoeff : ∀ n ≤ N * (M - 1), (qExpansion N (F * ⇑CuspForm.discriminant ^ M)).coeff n = 0) :
-    IsZeroAtImInfty (F * ⇑CuspForm.discriminant) := by
-  set G : ℍ → ℂ := F * ⇑CuspForm.discriminant ^ M with hGdef
-  have hN' : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero hN
-  have hGO : G =O[atImInfty]
-      fun τ ↦ (Periodic.qParam (N : ℝ) (τ : ℂ)) ^ (N * (M - 1) + 1) :=
-    isBigO_qParam_pow_of_qExpansion_coeff_eq_zero hN' hfper hfhol hfbd hcoeff
-  have hqO : (fun τ : ℍ ↦ (Periodic.qParam (N : ℝ) (τ : ℂ)) ^ (N * (M - 1) + 1))
-      =O[atImInfty]
-        (fun τ ↦ (ModularForm.discriminant τ : ℂ) ^ (M - 1) *
-          Periodic.qParam (N : ℝ) (τ : ℂ)) :=
-    ((qParam_pow_isBigO_discPow hN (M - 1)).mul
-        (isBigO_refl (fun τ : ℍ ↦ Periodic.qParam (N : ℝ) (τ : ℂ)) atImInfty)).congr_left
-      (fun τ ↦ (pow_succ _ _).symm)
-  have hGO' : G =O[atImInfty]
-      (fun τ ↦ (ModularForm.discriminant τ : ℂ) ^ (M - 1) *
-        Periodic.qParam (N : ℝ) (τ : ℂ)) := hGO.trans hqO
-  have hfdeq : ∀ τ : ℍ, (F * ⇑CuspForm.discriminant) τ
-      = G τ / (ModularForm.discriminant τ) ^ (M - 1) := fun τ ↦ by
-    have hΔ := ModularForm.discriminant_ne_zero τ
-    simp only [hGdef, Pi.mul_apply, Pi.pow_apply, CuspForm.coe_discriminant]
-    rw [eq_div_iff (pow_ne_zero _ hΔ), mul_assoc, ← pow_succ', Nat.sub_add_cancel hM]
-  have hfneq : (fun τ : ℍ ↦ ‖G τ / ((ModularForm.discriminant τ : ℂ) ^ (M - 1) *
-        Periodic.qParam (N : ℝ) (τ : ℂ))‖)
-      = (fun τ ↦ ‖(F * ⇑CuspForm.discriminant) τ / Periodic.qParam (N : ℝ) (τ : ℂ)‖) :=
-    funext fun τ ↦ by rw [hfdeq, div_div]
-  have hbnd : IsBoundedUnder (· ≤ ·) atImInfty
-      (fun τ : ℍ ↦ ‖(F * ⇑CuspForm.discriminant) τ / Periodic.qParam (N : ℝ) (τ : ℂ)‖) :=
-    hfneq ▸ div_isBoundedUnder_of_isBigO hGO'
-  have hq_ne : ∀ τ : ℍ, Periodic.qParam (N : ℝ) (τ : ℂ) ≠ 0 := fun τ ↦
-    Complex.exp_ne_zero _
-  have hFDO : (F * ⇑CuspForm.discriminant) =O[atImInfty]
-      (fun τ : ℍ ↦ Periodic.qParam (N : ℝ) (τ : ℂ)) :=
-    (isBigO_iff_div_isBoundedUnder (.of_forall fun τ h ↦ absurd h (hq_ne τ))).mpr hbnd
-  exact hFDO.trans_tendsto (qParam_tendsto_atImInfty hN')
 
 open ModularForm in
 set_option maxHeartbeats 1600000 in

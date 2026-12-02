@@ -15,30 +15,8 @@ open TaylorWiles
 
 variable {A : Type u} [CommRing A]
 
-theorem idem_mul_compl {e : Matrix (Fin 2) (Fin 2) A} (he : e * e = e) : e * ((1 : Matrix (Fin 2) (Fin 2) A) - e) = 0 := by
-  rw [mul_sub, mul_one, he, sub_self]
-
 theorem trace_one_fin_two : (1 : Matrix (Fin 2) (Fin 2) A).trace = 2 := by
   rw [Matrix.trace_one, Fintype.card_fin, Nat.cast_ofNat]
-
-theorem trace_compl {e : Matrix (Fin 2) (Fin 2) A} (htr : e.trace = 1) : ((1 : Matrix (Fin 2) (Fin 2) A) - e).trace = 1 := by
-  rw [Matrix.trace_sub, trace_one_fin_two, htr]
-  ring
-
-theorem eq_smul_add_smul {M e : Matrix (Fin 2) (Fin 2) A} {a b : A} (h : IsEigenIdempotent M a b e) :
-    M = a • e + b • ((1 : Matrix (Fin 2) (Fin 2) A) - e) := by
-  have hM : M = M * e + M * ((1 : Matrix (Fin 2) (Fin 2) A) - e) := by
-    rw [← mul_add]
-    rw [show e + ((1 : Matrix (Fin 2) (Fin 2) A) - e) = 1 by abel, mul_one]
-  rw [hM, h.mul_left, h.mul_right]
-
-theorem mul_self_eq (M : Matrix (Fin 2) (Fin 2) A) : M * M = M.trace • M - M.det • (1 : Matrix (Fin 2) (Fin 2) A) := by
-  rw [← Matrix.ext_iff]
-  simp only [Fin.forall_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two, Matrix.sub_apply,
-    Matrix.smul_apply, smul_eq_mul, Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq,
-    Matrix.one_apply_ne, ne_eq, Fin.zero_eq_one_iff, OfNat.ofNat_ne_one, not_false_eq_true,
-    Fin.one_eq_zero_iff, mul_zero, mul_one]
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;> ring
 
 end Ws14Port
 

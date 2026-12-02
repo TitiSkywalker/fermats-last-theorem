@@ -62,27 +62,6 @@ theorem jWidthChar_pos {K : Type*} [Field K] [DecidableEq K] (q : ℕ) (j : K) :
   · exact (by decide : (0 : ℕ) < 6)
   · exact (by decide : (0 : ℕ) < 12)
 
-theorem jWidthChar_dvd_twelve {K : Type*} [Field K] [DecidableEq K] (q : ℕ) (j : K) :
-    jWidthChar q j ∣ 12 := by
-  rcases jWidthChar_eq_or q j with h | h | h | h
-  · rw [h]
-    exact (jWidth_dvd_six j).trans (by decide)
-  · rw [h]
-    exact (by decide : (1 : ℕ) ∣ 12)
-  · rw [h]
-    exact (by decide : (6 : ℕ) ∣ 12)
-  · rw [h]
-
-theorem jWidthChar_map {K L : Type*} [Field K] [DecidableEq K] [Field L] [DecidableEq L]
-    (f : K →+* L) (q : ℕ) (j : K) : jWidthChar q (f j) = jWidthChar q j := by
-  unfold jWidthChar
-  rw [jWidth_map f j]
-  by_cases hj0 : j = 0
-  · subst hj0
-    simp
-  · have hne : f j ≠ 0 := (map_ne_zero_iff f f.injective).mpr hj0
-    simp only [if_neg hj0, if_neg hne]
-
 theorem placeWidthChar_of_ne {K : Type*} [Field K] [DecidableEq K] {q : ℕ}
     (h2 : q ≠ 2) (h3 : q ≠ 3) (N : ℕ) [NeZero N] (w : Place K (modularFunctionFieldC K N)) :
     placeWidthChar q N w = placeWidth N w := by

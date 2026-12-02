@@ -21,9 +21,6 @@ private theorem _root_.Ws23HLTateM.ofReal_mul (r s : ℝ) : ofReal (r * s) = ofR
   rw [← ofRealHom_apply, ← ofRealHom_apply, ← ofRealHom_apply, map_mul]
 
 p2m_export "Ws23HLTateM" "ofReal_mul"
-theorem ofReal_neg (r : ℝ) : ofReal (-r) = -ofReal r := by
-  rw [← ofRealHom_apply, ← ofRealHom_apply, map_neg]
-
 theorem algebraMap_eq_ofReal (q : ℚ) : algebraMap ℚ (InfiniteAdeleRing ℚ) q = ofReal (q : ℝ) := by
   funext v
   apply (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).injective

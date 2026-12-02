@@ -286,78 +286,11 @@ theorem sigK_mem_A {x : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)} (hx : x 
   have := congrArg (fun φ => φ q) (sigK_comp_iota p d)
   exact this.symm
 
-theorem padicInt_exists_pow_eq (a : PadicInt p) : ∃ r : PadicInt p, a = a ^ p + p * r := by
-  have h0 : PadicInt.toZMod (a - a ^ p) = 0 := by
-    rw [map_sub, map_pow, ZMod.pow_card]
-    ring
-  have hmem : a - a ^ p ∈ RingHom.ker (PadicInt.toZMod (p := p)) := h0
-  rw [PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p, Ideal.mem_span_singleton] at hmem
-  obtain ⟨r, hr⟩ := hmem
-  exact ⟨r, by linear_combination hr⟩
-
-theorem sig0_sub_pow_mem (q : MvPolynomial (ℕ × Fin d × Fin d) (PadicInt p)) :
-    ∃ r, sig0 p d q = q ^ p + (p : MvPolynomial (ℕ × Fin d × Fin d) (PadicInt p)) * r := by
-  induction q using MvPolynomial.induction_on with
-  | C a =>
-      obtain ⟨r, hr⟩ := padicInt_exists_pow_eq p a
-      refine ⟨MvPolynomial.C r, ?_⟩
-      have hs : sig0 p d (MvPolynomial.C a) = MvPolynomial.C a := by simp [sig0]
-      rw [hs]
-      conv_lhs => rw [hr]
-      simp only [map_add, map_mul, map_pow, map_natCast]
-  | add q₁ q₂ h₁ h₂ =>
-      obtain ⟨r₁, hr₁⟩ := h₁
-      obtain ⟨r₂, hr₂⟩ := h₂
-      obtain ⟨r₃, hr₃⟩ := (Commute.all q₁ q₂).exists_add_pow_prime_eq hp.out
-      refine ⟨r₁ + r₂ - q₁ * q₂ * r₃, ?_⟩
-      rw [map_add, hr₁, hr₂, hr₃]
-      ring
-  | mul_X q v h =>
-      obtain ⟨r, hr⟩ := h
-      refine ⟨r * MvPolynomial.X v ^ p, ?_⟩
-      rw [map_mul, hr]
-      have : sig0 p d (MvPolynomial.X v) = MvPolynomial.X v ^ p := by simp [sig0]
-      rw [this, mul_pow]
-      ring
-
-theorem gain {R : Type*} [CommRing R] {x y : R} (h : (p : R) ∣ x - y) (k : ℕ) :
-    (p : R) ^ (k + 1) ∣ x ^ p ^ k - y ^ p ^ k :=
-  dvd_sub_pow_of_dvd_sub h k
-
 def CongP (s : ℕ) (x y : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) : Prop :=
   ∃ z ∈ A p d, x - y = (p : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) ^ s * z
 
 theorem CongP.refl (s : ℕ) (x : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) : CongP p d s x x :=
   ⟨0, (A p d).zero_mem, by ring⟩
-
-theorem CongP.add {s : ℕ} {x y x' y' : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)}
-    (h : CongP p d s x y) (h' : CongP p d s x' y') : CongP p d s (x + x') (y + y') := by
-  obtain ⟨z, hz, hxy⟩ := h
-  obtain ⟨z', hz', hxy'⟩ := h'
-  exact ⟨z + z', (A p d).add_mem hz hz', by rw [add_sub_add_comm, hxy, hxy']; ring⟩
-
-theorem CongP.mul_left {s : ℕ} {c x y : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)}
-    (hc : c ∈ A p d) (h : CongP p d s x y) : CongP p d s (c * x) (c * y) := by
-  obtain ⟨z, hz, hxy⟩ := h
-  exact ⟨c * z, (A p d).mul_mem hc hz, by rw [← mul_sub, hxy]; ring⟩
-
-theorem CongP.pow_pow {x y : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)}
-    (hx : x ∈ A p d) (hy : y ∈ A p d) (h : CongP p d 1 x y) (k : ℕ) :
-    CongP p d (k + 1) (x ^ p ^ k) (y ^ p ^ k) := by
-  obtain ⟨zx, hzx⟩ := hx
-  obtain ⟨zy, hzy⟩ := hy
-  obtain ⟨z, hz, hxy⟩ := h
-  obtain ⟨w, hw⟩ := hz
-
-  have hsub : zx - zy = (p : MvPolynomial (ℕ × Fin d × Fin d) (PadicInt p)) * w := by
-    apply iota_injective p d
-    rw [map_sub, map_mul, map_natCast, hzx, hzy, hw, hxy, pow_one]
-  have hdvd : (p : MvPolynomial (ℕ × Fin d × Fin d) (PadicInt p)) ∣ zx - zy := ⟨w, hsub⟩
-  obtain ⟨w', hw'⟩ := dvd_sub_pow_of_dvd_sub hdvd k
-  refine ⟨iota p d w', ⟨w', rfl⟩, ?_⟩
-  have := congrArg (iota p d) hw'
-  rw [map_sub, map_pow, map_pow, map_mul, map_pow, map_natCast, hzx, hzy] at this
-  exact this
 
 theorem X_mem_A (v : ℕ × Fin d × Fin d) :
     (MvPolynomial.X v : MvPolynomial (ℕ × Fin d × Fin d) (Padic p)) ∈ A p d :=
@@ -516,11 +449,6 @@ theorem sigK_pow_comp_iota (m : ℕ) :
     simp only [RingHom.comp_apply, RingHom.coe_pow, Function.iterate_succ_apply'] at h1 h2 ⊢
     rw [h1]
     exact h2
-
-theorem sigK_pow_iota (m : ℕ) (x : Rint p d) :
-    ((sigK p d) ^ m) (iota p d x) = iota p d (((sig0 p d) ^ m) x) := by
-  have := congrArg (fun φ => φ x) (sigK_pow_comp_iota p d m)
-  simpa using this
 
 theorem sigK_pow_mem_A (m : ℕ) {x : Krat p d} (hx : x ∈ A p d) : ((sigK p d) ^ m) x ∈ A p d := by
   rw [RingHom.coe_pow]

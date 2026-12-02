@@ -251,19 +251,3 @@ theorem kmf2_polyasc_isRegularRing_mvPolynomial_fin
       kmf2_polyasc_isRegularRing_polynomial_of_isRegularRing (MvPolynomial (Fin n) k)
     exact IsRegularRing.of_ringEquiv (MvPolynomial.finSuccEquiv k n).symm.toRingEquiv
 
-theorem kmf2_polyasc_gate_input_clause_mvPolynomial
-    (k : Type u) [Field k] (n : ℕ) :
-    Algebra.Smooth k (MvPolynomial (Fin n) k) ∧
-      ∀ (P : Ideal (MvPolynomial (Fin n) k)) [P.IsPrime],
-        IsRegularLocalRing (Localization.AtPrime P) := by
-  refine ⟨{ formallySmooth := inferInstance, finitePresentation := inferInstance }, ?_⟩
-  intro P hP
-  haveI := kmf2_polyasc_isRegularRing_mvPolynomial_fin k n
-  exact IsRegularRing.isRegularLocalRing_localization P
-
-theorem kmf2_polyasc_gate_isRegularRing_polynomial_int :
-    IsRegularRing (Polynomial ℤ) := by
-  haveI : IsRegularRing ℤ := by
-    haveI : IsDedekindDomain ℤ := inferInstance
-    infer_instance
-  exact kmf2_polyasc_isRegularRing_polynomial_of_isRegularRing ℤ

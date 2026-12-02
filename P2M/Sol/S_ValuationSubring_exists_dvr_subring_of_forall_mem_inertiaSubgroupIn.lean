@@ -241,9 +241,6 @@ scoped instance qbAlgClosure : IsAlgClosure ℚ (AlgebraicClosure ℚ) := by
 scoped instance qbNormal : Normal ℚ (AlgebraicClosure ℚ) := IsAlgClosure.normal ℚ _
 scoped instance qbGalois : IsGalois ℚ (AlgebraicClosure ℚ) := IsAlgClosure.isGalois ℚ _
 
-def algEquivOfRingEquiv {N : Type*} [Field N] [i : Algebra ℚ N] (e : N ≃+* N) : N ≃ₐ[ℚ] N :=
-  AlgEquiv.ofRingEquiv (f := e) (fun q => by rw [eq_ratCast (algebraMap ℚ N) q, map_ratCast])
-
 theorem mem_nonunits_iff_eq_zero_or_inv_not_mem {L : Type*} [Field L] (V : ValuationSubring L) (x : L) :
     x ∈ V.nonunits ↔ x = 0 ∨ x⁻¹ ∉ V := by
   rw [ValuationSubring.mem_nonunits_iff]

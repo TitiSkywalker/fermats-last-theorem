@@ -50,37 +50,17 @@ theorem mem_of_pow_eq_one {L : Type} [Field L] (A : ValuationSubring L) {ζ : L}
     rw [this]
     exact pow_mem h _
 
-theorem mem_of_pow_mem {L : Type} [Field L] (A : ValuationSubring L) {y : L} {N : ℕ} (hN : 0 < N)
-    (hy : y ^ N ∈ A) : y ∈ A := by
-  rw [← A.valuation_le_one_iff] at hy ⊢
-  rw [map_pow] at hy
-  by_contra h
-  exact absurd hy (not_le.mpr (one_lt_pow' (not_le.mp h) hN.ne'))
-
 theorem xi_pow_eq_one {L : Type} [Field L] {ℓ : ℕ} (ξ : ℕ → L) (hξ0 : ξ 0 = 1)
     (hξ : ∀ k, ξ (k + 1) ^ ℓ = ξ k) (k : ℕ) : ξ k ^ ℓ ^ k = 1 := by
   induction k with
   | zero => simpa using hξ0
   | succ k ih => rw [pow_succ', pow_mul, hξ k, ih]
 
-theorem xi_succ_pow {L : Type} [Field L] {ℓ : ℕ} (ξ : ℕ → L)
-    (hξ : ∀ k, ξ (k + 1) ^ ℓ = ξ k) (j : ℕ) : ξ (j + 1) ^ ℓ ^ j = ξ 1 := by
-  induction j with
-  | zero => simp
-  | succ j ih => rw [pow_succ', pow_mul, hξ (j + 1), ih]
-
 theorem isUnit_one_add_of_mem_maximalIdeal {R : Type} [CommRing R] [IsLocalRing R] {t : R}
     (ht : t ∈ IsLocalRing.maximalIdeal R) : IsUnit (1 + t) := by
   have := IsLocalRing.isUnit_one_sub_self_of_mem_nonunits (-t)
     (by rwa [← IsLocalRing.mem_maximalIdeal, neg_mem_iff])
   simpa using this
-
-theorem mk_eq_mk_iff {K F : Type} [Field K] [Field F] [Algebra K F]
-    (D E : Divisor.degZero (K := K) (F := F)) :
-    Pic0.mk D = Pic0.mk E ↔ ((D : Divisor K F) - E) ∈ Divisor.principal (K := K) (F := F) := by
-  unfold Pic0.mk
-  rw [QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.mem_addSubgroupOf]
-  rfl
 
 theorem mk_sub' {K F : Type} [Field K] [Field F] [Algebra K F]
     (D E : Divisor.degZero (K := K) (F := F)) : Pic0.mk (D - E) = Pic0.mk D - Pic0.mk E := rfl
@@ -93,32 +73,6 @@ theorem mk_eq_zero_iff {K F : Type} [Field K] [Field F] [Algebra K F]
     Pic0.mk D = 0 ↔ (D : Divisor K F) ∈ Divisor.principal (K := K) (F := F) := by
   unfold Pic0.mk
   rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
-
-theorem mk_congr {K F : Type} [Field K] [Field F] [Algebra K F]
-    {D E : Divisor K F} (hD : D ∈ Divisor.degZero (K := K) (F := F)) (hE : E ∈ Divisor.degZero (K := K) (F := F))
-    (h : D = E) : Pic0.mk ⟨D, hD⟩ = Pic0.mk ⟨E, hE⟩ := by
-  cases h; rfl
-
-theorem degree_eq_sum {K F : Type} [Field K] [Field F] [Algebra K F] [IsAlgClosed K] [IsCurveOver K F]
-    (D : Divisor K F) : Divisor.degree D = D.sum (fun _ n => n) := by
-  unfold Divisor.degree
-  rw [Finsupp.liftAddHom_apply]
-  apply Finsupp.sum_congr
-  intro v _
-  simp [IsCurveOver.deg_eq_one_of_isAlgClosed v]
-
-theorem degree_eq_zero_of_mapDomain_eq_zero {K F : Type} [Field K] [Field F] [Algebra K F] [IsAlgClosed K]
-    [IsCurveOver K F] {β : Type} (f : Place K F → β) (D : Divisor K F) (h : Finsupp.mapDomain f D = 0) :
-    Divisor.degree D = 0 := by
-  rw [degree_eq_sum]
-  have := congrArg (fun E : β →₀ ℤ => E.sum (fun _ n => n)) h
-  simp only [Finsupp.sum_zero_index] at this
-  rw [Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)] at this
-  exact this
-
-theorem degree_single_eq_one {K F : Type} [Field K] [Field F] [Algebra K F] [IsAlgClosed K] [IsCurveOver K F]
-    (P : Place K F) : Divisor.degree (Finsupp.single P 1) = 1 := by
-  rw [Divisor.degree_single, IsCurveOver.deg_eq_one_of_isAlgClosed P]; simp
 
 theorem mem_dom_of_mem_support_smul {K F : Type} [Field K] [Field F] [Algebra K F]
     (g : SemilinearAut K F) (S : Set (Place K F)) (hS : ∀ P ∈ S, g • P ∈ S)
@@ -145,18 +99,6 @@ theorem smul_zsmul_divisor {K F : Type} [Field K] [Field F] [Algebra K F]
 theorem smul_sum_divisor {K F : Type} [Field K] [Field F] [Algebra K F] {ι : Type} (s : Finset ι)
     (g : SemilinearAut K F) (D : ι → Divisor K F) : g • (∑ i ∈ s, D i) = ∑ i ∈ s, g • D i :=
   map_sum (DistribSMul.toAddMonoidHom (Divisor K F) g) D s
-
-theorem smul_sub_divisor {K F : Type} [Field K] [Field F] [Algebra K F]
-    (g : SemilinearAut K F) (D E : Divisor K F) : g • (D - E) = g • D - g • E :=
-  map_sub (DistribSMul.toAddMonoidHom (Divisor K F) g) D E
-
-theorem not_mem_chart_of_mem_annulus {ιP ιC ιA : Type} {domC : ιC → Set ιP} {domA : ιA → Set ιP}
-    (hcover : ∀ P : ιP, (∃ i, P ∈ domC i ∧ (∀ j, P ∈ domC j → j = i) ∧ ∀ e, P ∉ domA e) ∨
-      (∃ e, P ∈ domA e ∧ (∀ e', P ∈ domA e' → e' = e) ∧ ∀ i, P ∉ domC i))
-    {P : ιP} {e : ιA} (hP : P ∈ domA e) : ∀ i, P ∉ domC i := by
-  rcases hcover P with ⟨i, -, -, h⟩ | ⟨e', -, -, h⟩
-  · exact absurd hP (h e)
-  · exact h
 
 theorem chart_eq_of_mem {ιP ιC ιA : Type} {domC : ιC → Set ιP} {domA : ιA → Set ιP}
     (hcover : ∀ P : ιP, (∃ i, P ∈ domC i ∧ (∀ j, P ∈ domC j → j = i) ∧ ∀ e, P ∉ domA e) ∨
@@ -296,18 +238,6 @@ theorem isCur_chart (Di : Fin n → Divisor L F)
   · intro j; exact Fin.elim0 j
   · intro j; exact Fin.elim0 j
   · simp
-
-theorem degree_quad [IsAlgClosed L] [IsCurveOver L F] (Qq : Fin 4 → Place L F) :
-    Divisor.degree (quad Qq) = 0 := by
-  unfold quad
-  rw [map_sub, map_sub, map_add, degree_single_eq_one, degree_single_eq_one, degree_single_eq_one,
-    degree_single_eq_one]; ring
-
-theorem IsCur.degree_eq_zero [IsAlgClosed L] [IsCurveOver L F] {X : Divisor L F} (hX : IsCur A π C An X) :
-    Divisor.degree X = 0 := by
-  obtain ⟨Di, r, eq, nq, Qq, -, h2, -, -, -, -, hX⟩ := hX
-  rw [hX, map_add, map_sum, map_sum, Finset.sum_eq_zero (fun i _ => degree_eq_zero_of_mapDomain_eq_zero _ _ (h2 i)),
-    Finset.sum_eq_zero (fun j _ => by rw [map_zsmul, degree_quad, smul_zero]), add_zero]
 
 end Currency
 

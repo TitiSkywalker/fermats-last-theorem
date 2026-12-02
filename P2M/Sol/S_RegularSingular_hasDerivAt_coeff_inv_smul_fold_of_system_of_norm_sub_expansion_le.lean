@@ -127,9 +127,6 @@ theorem continuousOn_fold {R d d₂ n J : ℕ} (e : Fin n → ℂ) (Mc : Fin (d�
       exact ((Complex.continuous_ofReal.pow _).continuousOn).fun_smul ((A k a).continuous.comp_continuousOn (hC i' j))
   · exact continuousOn_const
 
-theorem norm_el_shift_nonneg (x : ℂ) (l : ℕ) (y : ℝ) : 0 ≤ ‖(y : ℂ) ^ x * ((Real.log y : ℝ) : ℂ) ^ l‖ :=
-  norm_nonneg _
-
 theorem expFz_bound {R d d₂ n J : ℕ} (e : Fin n → ℂ) (he : Function.Injective e) (ρ δ : ℝ) (hδ : 0 < δ)
     (hcl : ∀ (i : Fin n) (m : ℕ), (e i + m).re ≤ ρ → ∃ i', e i' = e i + m)
     (hgap : ∀ (i : Fin n) (m : ℕ), ρ < (e i + m).re → ρ + 2 * δ ≤ (e i + m).re)

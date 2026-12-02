@@ -33,42 +33,6 @@ variable {k G : Type u} [CommRing k] [Group G]
 lemma H1π_hom_eq_zero_iff (x : cocycles₁ A) : (H1π A).hom x = 0 ↔ (x : G → A) ∈ coboundaries₁ A :=
   H1π_eq_zero_iff x
 
-lemma H1π_hom_eq_iff (x y : cocycles₁ A) : (H1π A).hom x = (H1π A).hom y ↔ (x : G → A) - y ∈ coboundaries₁ A :=
-  H1π_eq_iff x y
-
-lemma map_hom_H1π_hom (φ : A ⟶ B) (x : cocycles₁ A) :
-    (map (MonoidHom.id G) φ 1).hom ((H1π A).hom x) = (H1π B).hom (mapCocycles₁ (MonoidHom.id G) φ x) :=
-  H1π_comp_map_apply (MonoidHom.id G) φ x
-
-lemma coe_mapCocycles₁_id (φ : A ⟶ B) (x : cocycles₁ A) :
-    (mapCocycles₁ (MonoidHom.id G) φ x : G → B) = φ.hom ∘ (x : G → A) := rfl
-
-noncomputable def inv₀ (φ : A ⟶ B) : A.ρ.invariants →ₗ[k] B.ρ.invariants :=
-  (φ.hom.toLinearMap ∘ₗ A.ρ.invariants.subtype).codRestrict _ fun a g => by
-    show B.ρ g (φ.hom (a : A)) = φ.hom (a : A)
-    rw [← Rep.hom_comm_apply, a.2 g]
-
-lemma coe_inv₀ (φ : A ⟶ B) (a : A.ρ.invariants) : (inv₀ φ a : B) = φ.hom a := rfl
-
-lemma inv₀_injective (φ : A ⟶ B) (hφ : Function.Injective φ.hom) : Function.Injective (inv₀ φ) :=
-  fun a b h => Subtype.ext (hφ (by simpa only [coe_inv₀] using congrArg Subtype.val h))
-
-lemma exact_inv₀ (φ : A ⟶ B) (ψ : B ⟶ C) (hφ : Function.Injective φ.hom)
-    (hex : ∀ b : B, ψ.hom b = 0 ↔ ∃ a : A, φ.hom a = b) :
-    Function.Exact (inv₀ φ) (inv₀ ψ) := by
-  intro b
-  constructor
-  · intro hb
-    have hb' : ψ.hom (b : B) = 0 := by have h__af := congrArg Subtype.val hb; simp only [coe_inv₀] at h__af; exact h__af
-    obtain ⟨a, ha⟩ := (hex _).1 hb'
-    refine ⟨⟨a, fun g => hφ ?_⟩, Subtype.ext (by simpa only [coe_inv₀] using ha)⟩
-    rw [Rep.hom_comm_apply, ha]; exact b.2 g
-  · rintro ⟨a, rfl⟩
-    apply Subtype.ext
-    have h__af := ((hex _).2 ⟨(a : A), rfl⟩)
-    simp only [coe_inv₀] at h__af ⊢
-    exact h__af
-
 section delta0
 
 variable (φ : A ⟶ B) (ψ : B ⟶ C) (hφ : Function.Injective φ.hom) (hψ : Function.Surjective ψ.hom)
@@ -76,106 +40,7 @@ variable (φ : A ⟶ B) (ψ : B ⟶ C) (hφ : Function.Injective φ.hom) (hψ : 
   (hsm : ∀ m : B, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
       ∀ s, r s ∈ F.fixingSubgroup → B.ρ s m = m)
 
-lemma ker_lift {c : C} (hc : c ∈ C.ρ.invariants) {b : B} (hb : ψ.hom b = c) (g : G) :
-    ψ.hom (B.ρ g b - b) = 0 := by
-  rw [map_sub, Rep.hom_comm_apply, hb, sub_eq_zero]; exact hc g
-
-include hex in
-lemma φ_delta0 {c : C} (hc : c ∈ C.ρ.invariants) (g : G) :
-    φ.hom (deltaCochain₀ φ ψ hψ c g) = B.ρ g (Function.surjInv hψ c) - Function.surjInv hψ c := by
-  rw [deltaCochain₀_apply]
-  exact apply_preimageFun φ ((hex _).1 (ker_lift ψ hc (Function.surjInv_eq hψ c) g))
-
-include hφ hex in
-
-lemma delta0_sub_lift_mem {c : C} (hc : c ∈ C.ρ.invariants) (b : B) (hb : ψ.hom b = c) :
-    (deltaCochain₀ φ ψ hψ c - fun g => preimageFun φ (B.ρ g b - b)) ∈ coboundaries₁ A := by
-  obtain ⟨a₀, ha₀⟩ := (hex (Function.surjInv hψ c - b)).1
-    (by rw [map_sub, Function.surjInv_eq hψ, hb, sub_self])
-  refine ⟨a₀, funext fun g => hφ ?_⟩
-  have lhs : φ.hom ((d₀₁ A).hom a₀ g) = B.ρ g (Function.surjInv hψ c - b) - (Function.surjInv hψ c - b) := by
-    rw [d₀₁_hom_apply, map_sub, Rep.hom_comm_apply, ha₀]
-  have rhs : φ.hom ((deltaCochain₀ φ ψ hψ c - fun g => preimageFun φ (B.ρ g b - b)) g)
-      = (B.ρ g (Function.surjInv hψ c) - Function.surjInv hψ c) - (B.ρ g b - b) := by
-    rw [Pi.sub_apply, map_sub, φ_delta0 φ ψ hψ hex hc, apply_preimageFun φ ((hex _).1 (ker_lift ψ hc hb g))]
-  rw [lhs, rhs, map_sub]
-  abel
-
-include hφ hex hsm in
-variable (r) in
-
-noncomputable def delta₀ : C.ρ.invariants →ₗ[k] continuousH1 r A where
-  toFun c := ⟨(H1π A).hom ⟨deltaCochain₀ φ ψ hψ c,
-      (groupCohomology.deltaCochain0_mem_cocycles1_and_isLevelConstant1 r φ ψ hφ hψ hex hsm c c.2).1⟩,
-    H1π_mem_continuousH1 r A
-      (groupCohomology.deltaCochain0_mem_cocycles1_and_isLevelConstant1 r φ ψ hφ hψ hex hsm c c.2).2⟩
-  map_add' c c' := by
-    apply Subtype.ext
-    simp only [Submodule.coe_add]
-    rw [← map_add, H1π_hom_eq_iff]
-    have hcc' : (c : C) + c' ∈ C.ρ.invariants := add_mem c.2 c'.2
-    have hlift : ψ.hom (Function.surjInv hψ c + Function.surjInv hψ c') = (c : C) + c' := by
-      rw [map_add, Function.surjInv_eq hψ, Function.surjInv_eq hψ]
-    have key := delta0_sub_lift_mem φ ψ hφ hψ hex hcc' _ hlift
-    have e : (fun g => preimageFun φ (B.ρ g (Function.surjInv hψ c + Function.surjInv hψ c')
-        - (Function.surjInv hψ c + Function.surjInv hψ c')))
-        = deltaCochain₀ φ ψ hψ c + deltaCochain₀ φ ψ hψ c' := by
-      funext g
-      apply hφ
-      rw [apply_preimageFun φ ((hex _).1 (ker_lift ψ hcc' hlift g)), Pi.add_apply, map_add (B.ρ g),
-        map_add φ.hom, φ_delta0 φ ψ hψ hex c.2, φ_delta0 φ ψ hψ hex c'.2]
-      abel
-    rw [e] at key
-    exact key
-  map_smul' t c := by
-    apply Subtype.ext
-    simp only [Submodule.coe_smul, RingHom.id_apply]
-    rw [← map_smul, H1π_hom_eq_iff]
-    have htc : t • (c : C) ∈ C.ρ.invariants := Submodule.smul_mem _ t c.2
-    have hlift : ψ.hom (t • Function.surjInv hψ c) = t • (c : C) := by
-      rw [map_smul, Function.surjInv_eq hψ]
-    have key := delta0_sub_lift_mem φ ψ hφ hψ hex htc _ hlift
-    have e : (fun g => preimageFun φ (B.ρ g (t • Function.surjInv hψ c) - t • Function.surjInv hψ c))
-        = t • deltaCochain₀ φ ψ hψ c := by
-      funext g
-      apply hφ
-      rw [apply_preimageFun φ ((hex _).1 (ker_lift ψ htc hlift g)), Pi.smul_apply, map_smul (B.ρ g),
-        map_smul φ.hom, φ_delta0 φ ψ hψ hex c.2, smul_sub]
-    rw [e] at key
-    exact key
-
-include hφ hex hsm in
-lemma coe_delta₀ (c : C.ρ.invariants) :
-    (delta₀ r φ ψ hφ hψ hex hsm c : H1 A) = (H1π A).hom ⟨deltaCochain₀ φ ψ hψ c,
-      (groupCohomology.deltaCochain0_mem_cocycles1_and_isLevelConstant1 r φ ψ hφ hψ hex hsm c c.2).1⟩ := rfl
-
-include hφ hex hsm in
-
-lemma exact_delta₀ : Function.Exact (inv₀ ψ) (delta₀ r φ ψ hφ hψ hex hsm) := by
-  intro c
-  rw [← Submodule.coe_eq_zero, coe_delta₀, H1π_hom_eq_zero_iff, cocycles₁.coe_mk,
-    groupCohomology.deltaCochain0_mem_coboundaries1_iff φ ψ hφ hψ hex c c.2]
-  constructor
-  · rintro ⟨b, hb, hbc⟩; exact ⟨⟨b, hb⟩, Subtype.ext hbc⟩
-  · rintro ⟨b, hb⟩; exact ⟨b, b.2, congrArg Subtype.val hb⟩
-
 end delta0
-
-variable (r) in
-
-noncomputable def mapH1 (φ : A ⟶ B) : continuousH1 r A →ₗ[k] continuousH1 r B :=
-  ((map (MonoidHom.id G) φ 1).hom ∘ₗ (continuousH1 r A).subtype).codRestrict _ fun x => by
-    obtain ⟨c, hc, hx⟩ := (mem_continuousH1_iff r A _).1 x.2
-    show (map (MonoidHom.id G) φ 1).hom (x : H1 A) ∈ continuousH1 r B
-    rw [← hx, map_hom_H1π_hom]
-    exact H1π_mem_continuousH1 r B (by rw [coe_mapCocycles₁_id]; exact hc.comp _)
-
-lemma coe_mapH1 (φ : A ⟶ B) (x : continuousH1 r A) :
-    (mapH1 r φ x : H1 B) = (map (MonoidHom.id G) φ 1).hom x := rfl
-
-lemma exists_rep (x : continuousH1 r A) :
-    ∃ c : cocycles₁ A, IsLevelConstant₁ r c ∧ (H1π A).hom c = x :=
-  (mem_continuousH1_iff r A _).1 x.2
 
 section exact34
 
@@ -184,39 +49,6 @@ variable (φ : A ⟶ B) (ψ : B ⟶ C) (hφ : Function.Injective φ.hom) (hψ : 
   (hsm : ∀ m : B, ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
       ∀ s, r s ∈ F.fixingSubgroup → B.ρ s m = m)
 include hφ hψ hex hsm
-
-lemma exact_mapH1_A : Function.Exact (delta₀ r φ ψ hφ hψ hex hsm) (mapH1 r φ) := by
-  intro x
-  obtain ⟨a, ha, hax⟩ := exists_rep x
-  rw [← Submodule.coe_eq_zero, coe_mapH1, ← hax, map_hom_H1π_hom, H1π_hom_eq_zero_iff, coe_mapCocycles₁_id,
-    groupCohomology.comp_mem_coboundaries1_iff_exists_invariants_sub_deltaCochain0 φ ψ hφ hψ hex a]
-  constructor
-  · rintro ⟨c, hc, hac⟩
-    refine ⟨⟨c, hc⟩, Subtype.ext ?_⟩
-    rw [coe_delta₀, ← hax, H1π_hom_eq_iff]
-    simpa only [cocycles₁.coe_mk, neg_sub] using neg_mem hac
-  · rintro ⟨c, hcx⟩
-    refine ⟨c, c.2, ?_⟩
-    have := congrArg Subtype.val hcx
-    rw [coe_delta₀, ← hax, H1π_hom_eq_iff, cocycles₁.coe_mk] at this
-    simpa only [neg_sub] using neg_mem this
-
-lemma exact_mapH1_B : Function.Exact (mapH1 r φ) (mapH1 r ψ) := by
-  intro x
-  obtain ⟨b, hb, hbx⟩ := exists_rep x
-  rw [← Submodule.coe_eq_zero, coe_mapH1, ← hbx, map_hom_H1π_hom, H1π_hom_eq_zero_iff, coe_mapCocycles₁_id,
-    groupCohomology.comp_mem_coboundaries1_iff_exists_isLevelConstant1_sub_comp r φ ψ hφ hψ hex hsm b hb]
-  constructor
-  · rintro ⟨a, ha, hab⟩
-    refine ⟨⟨(H1π A).hom a, H1π_mem_continuousH1 r A ha⟩, Subtype.ext ?_⟩
-    rw [coe_mapH1, Submodule.coe_mk, map_hom_H1π_hom, ← hbx, H1π_hom_eq_iff, coe_mapCocycles₁_id]
-    simpa only [neg_sub] using neg_mem hab
-  · rintro ⟨y, hyx⟩
-    obtain ⟨a, ha, hay⟩ := exists_rep y
-    refine ⟨a, ha, ?_⟩
-    have := congrArg Subtype.val hyx
-    rw [coe_mapH1, ← hay, map_hom_H1π_hom, ← hbx, H1π_hom_eq_iff, coe_mapCocycles₁_id] at this
-    simpa only [neg_sub] using neg_mem this
 
 end exact34
 
@@ -315,25 +147,6 @@ noncomputable def delta₁ : continuousH1 r C →ₗ[k] continuousH2 r A where
 include hφ hex hsm in
 lemma delta₁_πlc (c : levelCocycles₁ r C) : delta₁ r φ ψ hφ hψ hex hsm (πlc r C c) = δlc φ ψ hφ hψ hex hsm c :=
   delta₁Fun_πlc φ ψ hφ hψ hex hsm c
-
-include hφ hex hsm in
-
-lemma exact_delta₁ : Function.Exact (mapH1 r ψ) (delta₁ r φ ψ hφ hψ hex hsm) := by
-  intro y
-  obtain ⟨c, rfl⟩ := πlc_surjective C y
-  rw [delta₁_πlc, δlc_eq_zero_iff,
-    groupCohomology.deltaCochain1_mem_levelCoboundaries2_iff r φ ψ hφ hψ hex hsm (c : cocycles₁ C) c.2]
-  constructor
-  · rintro ⟨b, hb, hcb⟩
-    refine ⟨⟨(H1π B).hom b, H1π_mem_continuousH1 r B hb⟩, Subtype.ext ?_⟩
-    rw [coe_mapH1, Submodule.coe_mk, map_hom_H1π_hom, coe_πlc, H1π_hom_eq_iff, coe_mapCocycles₁_id]
-    simpa only [neg_sub] using neg_mem hcb
-  · rintro ⟨y, hy⟩
-    obtain ⟨b, hb, hby⟩ := exists_rep y
-    refine ⟨b, hb, ?_⟩
-    have := congrArg Subtype.val hy
-    rw [coe_mapH1, ← hby, map_hom_H1π_hom, coe_πlc, H1π_hom_eq_iff, coe_mapCocycles₁_id] at this
-    simpa only [neg_sub] using neg_mem this
 
 lemma coe_levelCocycles₂Map_id (x : levelCocycles₂ r A) :
     (levelCocycles₂Map (MonoidHom.id G) (fun _ => rfl) φ.hom.toLinearMap (fun g a => Rep.hom_comm_apply φ g a) x

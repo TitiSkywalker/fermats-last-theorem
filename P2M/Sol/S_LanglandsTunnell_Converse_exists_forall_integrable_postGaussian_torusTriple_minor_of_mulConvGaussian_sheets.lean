@@ -48,11 +48,6 @@ theorem norm_Φ (p q A : ℂ) {lam : ℝ} (hlam : 0 < lam) {t r : ℝ} (ht : 0 <
     Complex.norm_real, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (Real.exp_nonneg _), abs_of_nonneg (Real.exp_nonneg _), abs_of_pos hr]
 
-theorem ae_pos_prod : ∀ᵐ w : ℝ × ℝ ∂((μ0).prod (μ0)), 0 < w.1 ∧ 0 < w.2 := by
-  rw [Measure.prod_restrict]
-  filter_upwards [ae_restrict_mem (measurableSet_Ioi.prod measurableSet_Ioi)] with q hq
-  exact ⟨hq.1, hq.2⟩
-
 theorem integral_rpow_mul_exp_neg_mul_sq {B q : ℝ} (hB : 0 < B) (hq : -1 < q) :
     ∫ x in Ioi (0:ℝ), x ^ q * rexp (-B * x ^ 2) = B ^ (-(q + 1) / 2) * (1 / 2) * Real.Gamma ((q + 1) / 2) := by
   have h := integral_rpow_mul_exp_neg_mul_rpow (p := 2) (q := q) (b := B) two_pos hq hB
@@ -241,40 +236,6 @@ end Profile
 
 theorem signShift_re_nonneg (e : ZMod 2) : 0 ≤ (signShift e).re := by
   unfold signShift; split_ifs <;> simp
-
-theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
-  rw [ArchR.psi, Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re, Complex.mul_im]
-  rw [this, Real.exp_zero]
-
-theorem continuous_psi : Continuous ArchR.psi := by
-  unfold ArchR.psi; fun_prop
-
-theorem integrable_X {y₁ : ℝ} (hy₁ : y₁ ≠ 0) (c₀ c₁ : ℂ) :
-    Integrable (fun x : ℝ => ((Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (c₀ + c₁ * Complex.I * (x : ℂ)))) := by
-  have hb : 0 < Real.pi / y₁ ^ 2 := by positivity
-  have hG : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℝ) = Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := by
-    intro x; congr 1; ring
-  refine Integrable.mono' (((integrable_exp_neg_mul_sq hb).const_mul ‖c₀‖).add
-    ((integrable_mul_exp_neg_mul_sq hb).norm.const_mul ‖c₁‖)) ?_ (ae_of_all _ fun x => ?_)
-  · exact ((Complex.continuous_ofReal.comp (by fun_prop)).mul (by fun_prop)).aestronglyMeasurable
-  · simp only [Pi.add_apply]
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _), hG, Real.norm_eq_abs, abs_mul,
-      abs_of_nonneg (Real.exp_nonneg _)]
-    have h1x : ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ≤ ‖c₀‖ + ‖c₁‖ * |x| := by
-      calc ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ≤ ‖c₀‖ + ‖c₁ * Complex.I * (x : ℂ)‖ := norm_add_le _ _
-        _ = ‖c₀‖ + ‖c₁‖ * |x| := by rw [norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
-    have hE : 0 ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := Real.exp_nonneg _
-    calc Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * ‖c₀ + c₁ * Complex.I * (x : ℂ)‖
-        ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * (‖c₀‖ + ‖c₁‖ * |x|) := mul_le_mul_of_nonneg_left h1x hE
-      _ = ‖c₀‖ * Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) + ‖c₁‖ * (|x| * Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2)) := by ring
-
-theorem integrableOn_Iic_of_comp_neg (F : ℝ → ℂ) (hF : IntegrableOn (fun t => F (-t)) (Ioi 0)) : IntegrableOn F (Iic 0) := by
-  have h' : IntegrableOn F (Iio 0) := by
-    rw [← (Measure.measurePreserving_neg (volume : Measure ℝ)).integrableOn_comp_preimage
-      (Homeomorph.neg ℝ).measurableEmbedding]
-    simpa only [Function.comp_def, neg_preimage, neg_Iio, neg_zero] using hF
-  exact h'.congr_set_ae Iio_ae_eq_Iic.symm
 
 end K7RA5b
 

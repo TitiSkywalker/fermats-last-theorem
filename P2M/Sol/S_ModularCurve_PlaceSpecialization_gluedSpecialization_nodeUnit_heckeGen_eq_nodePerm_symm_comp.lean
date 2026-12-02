@@ -51,50 +51,11 @@ scoped instance neZeroOfFactPrime (q : ℕ) [Fact q.Prime] : NeZero q := ⟨(Fac
 section Congr
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem pullbackAlong_congr [HasPrincipalDivisors K F'] {φ ψ : F →ₐ[K] F'} (h : φ = ψ)
-    (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (D : Divisor K F) :
-    Divisor.pullbackAlong φ hφ D = Divisor.pullbackAlong ψ hψ D := by
-  subst h; rfl
-
-theorem pushforwardAlong_congr {φ ψ : F →ₐ[K] F'} (h : φ = ψ)
-    (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (D : Divisor K F') :
-    Divisor.pushforwardAlong φ hφ D = Divisor.pushforwardAlong ψ hψ D := by
-  subst h; rfl
-
-theorem restrictAlong_congr {φ ψ : F →ₐ[K] F'} (h : φ = ψ)
-    (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral) (w : Place K F') :
-    w.restrictAlong φ hφ = w.restrictAlong ψ hψ := by
-  subst h; rfl
-
-theorem isIntegral_congr {φ ψ : F →ₐ[K] F'} (h : φ = ψ) (hφ : φ.toRingHom.IsIntegral) :
-    ψ.toRingHom.IsIntegral := by
-  subst h; exact hφ
 end Congr
 
 section LevelCongr
 variable (L : Type*) [Field L] [Algebra ℚ L] {N : ℕ} [NeZero N]
 
-theorem heckeAlphaBarIntegral_congr {ℓ ℓ' : ℕ} [NeZero ℓ] [NeZero ℓ'] (h : ℓ = ℓ')
-    (hα : HeckeAlphaBarIntegral L N ℓ) : HeckeAlphaBarIntegral L N ℓ' := by
-  subst h; exact hα
-
-theorem heckeBetaBarIntegral_congr {ℓ ℓ' : ℕ} [NeZero ℓ] [NeZero ℓ'] (h : ℓ = ℓ')
-    (hβ : HeckeBetaBarIntegral L N ℓ) : HeckeBetaBarIntegral L N ℓ' := by
-  subst h; exact hβ
-
-theorem hasPrincipalDivisors_congr {M M' : ℕ} [NeZero M] [NeZero M'] (h : M = M')
-    (inst : HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull M))) :
-    HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull M')) := by
-  subst h; exact inst
-
-theorem heckeDivBar_congr_ell {ℓ ℓ' : ℕ} [NeZero ℓ] [NeZero ℓ'] (h : ℓ = ℓ')
-    (hα : HeckeAlphaBarIntegral L N ℓ) (hβ : HeckeBetaBarIntegral L N ℓ)
-    (hα' : HeckeAlphaBarIntegral L N ℓ') (hβ' : HeckeBetaBarIntegral L N ℓ')
-    [inst : HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (N * ℓ)))]
-    [inst' : HasPrincipalDivisors L (laurentBaseChange L (modularFunctionFieldFull (N * ℓ')))]
-    (D : Divisor L (laurentBaseChange L (modularFunctionFieldFull N))) :
-    heckeDivBar hα hβ D = heckeDivBar hα' hβ' D := by
-  subst h; rfl
 end LevelCongr
 
 section L0

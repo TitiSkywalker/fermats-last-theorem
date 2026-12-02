@@ -97,12 +97,6 @@ theorem extend_T_of_not_mem (ℓ : ℕ) (hℓ : ℓ.Prime) (h0 : ℓ ∉ (∅ : 
     extend S χ Q hQ hQS hQM (.T ℓ hℓ h0 hℓM) = χ (.T ℓ hℓ hS hℓM) := by
   simp [extend, hS]
 
-theorem extend_U (q : ℕ) (hq : q.Prime) (hqM : q ∣ M) :
-    extend S χ Q hQ hQS hQM (.U q hq hqM) = χ (.U q hq hqM) := rfl
-
-theorem extend_dia (d : (ZMod M)ˣ) :
-    extend S χ Q hQ hQS hQM (.dia d) = χ (.dia d) := rfl
-
 end Extend
 
 section Assembly

@@ -92,10 +92,6 @@ theorem widthOfPlaces_apply (g : SemilinearAut K F) (W : Finset (Place K F))
     widthOfPlaces g W e ⟨smulNodePair g w, smulNodePair_mem_nodePairsOfPlaces g hw⟩ = e w :=
   rfl
 
-theorem widthOfPlaces_nodeEquiv (g : SemilinearAut K F) (W : Finset (Place K F))
-    (e : Place K F → ℕ) (w : ↥W) :
-    widthOfPlaces g W e (nodeEquivOfPlaces g W w) = e (w : Place K F) := rfl
-
 end Pairs
 
 section Supersingular

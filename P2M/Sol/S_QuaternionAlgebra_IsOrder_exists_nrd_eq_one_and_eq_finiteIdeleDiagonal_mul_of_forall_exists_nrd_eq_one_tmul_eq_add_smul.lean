@@ -79,9 +79,6 @@ theorem valuation_natCast_eq_one_of_not_dvd (w : HeightOneSpectrum (𝓞 ℚ)) {
 abbrev Ow (w : HeightOneSpectrum (𝓞 ℚ)) : Subring (w.adicCompletion ℚ) :=
   (w.adicCompletionIntegers ℚ).toSubring
 
-theorem mem_Ow_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
-    x ∈ Ow w ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
-
 theorem mem_integers_iff (w : HeightOneSpectrum (𝓞 ℚ)) (x : w.adicCompletion ℚ) :
     x ∈ w.adicCompletionIntegers ℚ ↔ Valued.v x ≤ 1 := HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
 
@@ -96,11 +93,6 @@ theorem exists_pgen_pow_mul_mem (w : HeightOneSpectrum (𝓞 ℚ)) (e : w.adicCo
       WithZero.exp_le_exp]
     have := Int.self_le_toNat m
     omega
-
-theorem natCast_adicCompletion_ne_zero (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : n ≠ 0) :
-    (n : w.adicCompletion ℚ) ≠ 0 := by
-  rw [show (n : w.adicCompletion ℚ) = algebraMap ℚ (w.adicCompletion ℚ) (n : ℚ) from (map_natCast _ _).symm]
-  exact (map_ne_zero_iff _ (algebraMap ℚ (w.adicCompletion ℚ)).injective).2 (Nat.cast_ne_zero.2 hn)
 
 theorem inv_natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) {n : ℕ} (hn : ¬ pgen w ∣ n) :
     (algebraMap ℚ (w.adicCompletion ℚ) ((n : ℚ)⁻¹)) ∈ w.adicCompletionIntegers ℚ := by
@@ -192,17 +184,9 @@ theorem barT_zero : barT φ (0 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) =
   rw [φ_barT, RingEquiv.map_zero]
   exact star_zero _
 
-theorem barT_one : barT φ (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = 1 := by
-  apply φ.injective
-  rw [φ_barT, RingEquiv.map_one, star_one]
-
 theorem barT_mul (x x' : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : barT φ (x * x') = barT φ x' * barT φ x := by
   apply φ.injective
   rw [RingEquiv.map_mul, φ_barT, φ_barT, φ_barT, RingEquiv.map_mul, star_mul]
-
-theorem barT_barT (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : barT φ (barT φ x) = x := by
-  apply φ.injective
-  rw [φ_barT, φ_barT, star_star]
 
 theorem barT_tmul (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) (c : w.adicCompletion ℚ) :
     barT φ (z ⊗ₜ[ℚ] c) = (star z) ⊗ₜ[ℚ] c := by
@@ -211,28 +195,11 @@ theorem barT_tmul (hφ : IsCoord a b w φ) (z : ℍ[ℚ, a, b]) (c : w.adicCompl
   obtain ⟨z₀, z₁, z₂, z₃⟩ := z
   ext <;> simp [hatQ]
 
-theorem barT_natCast_smul (hφ : IsCoord a b w φ) (M : ℕ) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    barT φ ((M : ℚ) • x) = (M : ℚ) • barT φ x := by
-  rw [Nat.cast_smul_eq_nsmul, Nat.cast_smul_eq_nsmul]
-  induction M with
-  | zero => rw [zero_smul, zero_smul, barT_zero]
-  | succ n ih => rw [succ_nsmul, succ_nsmul, barT_add, ih]
-
-theorem mul_barT_of_nrd (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) (hx : QuaternionAlgebra.nrd (φ x) = 1) :
-    x * barT φ x = 1 := by
-  apply φ.injective
-  rw [RingEquiv.map_mul, φ_barT, QuaternionAlgebra.mul_star_eq_coe_nrd, hx, RingEquiv.map_one]
-  rfl
-
 theorem barT_mul_of_nrd (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) (hx : QuaternionAlgebra.nrd (φ x) = 1) :
     barT φ x * x = 1 := by
   apply φ.injective
   rw [RingEquiv.map_mul, φ_barT, QuaternionAlgebra.star_mul_eq_coe_nrd, hx, RingEquiv.map_one]
   rfl
-
-theorem nrd_φ_barT (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    QuaternionAlgebra.nrd (φ (barT φ x)) = QuaternionAlgebra.nrd (φ x) := by
-  rw [φ_barT, QuaternionAlgebra.nrd_star]
 
 theorem barT_eq_of_mul_eq_one {x x' : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ}
     (hx : QuaternionAlgebra.nrd (φ x) = 1) (h : x * x' = 1) : barT φ x = x' := by
@@ -668,10 +635,6 @@ theorem exists_mem_finiteIdeleStabilizer_of_local (R : Submodule ℤ ℍ[ℚ, a,
   · rw [Units.coe_map_inv]
     change Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v t' ∈ _
     rw [ht']; exact hx' v
-
-theorem inv_unique' {R : Type*} [Monoid R] {t b c : R} (h1 : t * b = 1) (h2 : c * t = 1) : b = c := by
-  calc b = (c * t) * b := by rw [h2, one_mul]
-    _ = c := by rw [mul_assoc, h1, mul_one]
 
 theorem main (ha : a ≠ 0) (hb : b ≠ 0)
     {O : Submodule ℤ ℍ[ℚ, a, b]} (hO : QuaternionAlgebra.IsOrder O)

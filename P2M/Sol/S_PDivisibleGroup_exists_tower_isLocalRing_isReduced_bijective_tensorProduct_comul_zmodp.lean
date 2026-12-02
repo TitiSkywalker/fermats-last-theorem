@@ -69,40 +69,12 @@ theorem descend_apply (π : A →ₐc[R] B) (hπ : Function.Surjective π) (g : 
     (h : ∀ a, π a = 0 → g a = 0) (a : A) : descend π hπ g h (π a) = g a :=
   descendAlgHom_apply (π : A →ₐ[R] B) hπ (g : A →ₐ[R] C) h a
 
-theorem descend_comp (π : A →ₐc[R] B) (hπ : Function.Surjective π) (g : A →ₐc[R] C)
-    (h : ∀ a, π a = 0 → g a = 0) : (descend π hπ g h).comp π = g :=
-  BialgHom.ext (descend_apply π hπ g h)
-
-theorem toAlgHom_descend (π : A →ₐc[R] B) (hπ : Function.Surjective π) (g : A →ₐc[R] C)
-    (h : ∀ a, π a = 0 → g a = 0) :
-    (descend π hπ g h : B →ₐ[R] C) = descendAlgHom (π : A →ₐ[R] B) hπ (g : A →ₐ[R] C) h := rfl
-
 theorem ker_eq_map_of_comp_eq {f : B →ₐ[R] C} {π : A →ₐ[R] B} (hπ : Function.Surjective π)
     {g : A →ₐ[R] C} (h : f.comp π = g) :
     RingHom.ker f = Ideal.map π (RingHom.ker g) := by
   have hk : RingHom.ker g = Ideal.comap π (RingHom.ker f) := by
     ext a; rw [Ideal.mem_comap, RingHom.mem_ker, RingHom.mem_ker, ← AlgHom.comp_apply, h]
   rw [hk, Ideal.map_comap_of_surjective _ hπ]
-
-theorem map_augIdeal_le (φ : A →ₐc[R] B) :
-    Ideal.map (φ : A →ₐ[R] B) (PDivisibleGroup.Hopf.augIdeal R A) ≤ PDivisibleGroup.Hopf.augIdeal R B := by
-  rw [Ideal.map_le_iff_le_comap]
-  intro a ha
-  rw [Ideal.mem_comap, PDivisibleGroup.Hopf.mem_augIdeal_iff, BialgHom.coe_toAlgHom,
-    CoalgHomClass.counit_comp_apply]
-  exact ha
-
-theorem map_augIdeal_eq (φ : A →ₐc[R] B) (hφ : Function.Surjective φ) :
-    Ideal.map (φ : A →ₐ[R] B) (PDivisibleGroup.Hopf.augIdeal R A) = PDivisibleGroup.Hopf.augIdeal R B := by
-  refine le_antisymm (map_augIdeal_le φ) fun b hb => ?_
-  obtain ⟨a, rfl⟩ := hφ b
-  have ha : a - algebraMap R A (counit (R := R) a) ∈ PDivisibleGroup.Hopf.augIdeal R A :=
-    PDivisibleGroup.Hopf.sub_algebraMap_counit_mem_augIdeal R A a
-  have hb' : counit (R := R) a = 0 := by
-    rw [PDivisibleGroup.Hopf.mem_augIdeal_iff, CoalgHomClass.counit_comp_apply] at hb
-    exact hb
-  have := Ideal.mem_map_of_mem (φ : A →ₐ[R] B) ha
-  rwa [hb', map_zero, sub_zero] at this
 
 theorem exists_mem_augIdeal_apply_eq (φ : A →ₐc[R] B) (hφ : Function.Surjective φ) {b : B}
     (hb : b ∈ PDivisibleGroup.Hopf.augIdeal R B) : ∃ a ∈ PDivisibleGroup.Hopf.augIdeal R A, φ a = b := by

@@ -109,11 +109,6 @@ theorem finite_residueField : Finite (IsLocalRing.ResidueField ↥(w.valuation F
     obtain ⟨r, rfl⟩ := hψ y
     exact ⟨Ideal.Quotient.mk _ r, rfl⟩
 
-theorem perfectField_residueField : PerfectField (IsLocalRing.ResidueField ↥(w.valuation F).valuationSubring) := by
-  haveI := finite_residueField F w
-  haveI := Fintype.ofFinite (IsLocalRing.ResidueField ↥(w.valuation F).valuationSubring)
-  infer_instance
-
 theorem isSeparable_residue_fixedPoints :
     letI := liesOver_maximalIdeal_fixedPoints E F w
     Algebra.IsSeparable
@@ -199,10 +194,6 @@ p2m_open "NumberField"
 section Inertia
 
 variable {R : Type*} [CommRing R] (G : Type*) [Group G] [MulSemiringAction G R]
-
-theorem inertia_mono {I J : Ideal R} (h : I ≤ J) : I.inertia G ≤ J.inertia G := fun g hg => by
-  rw [Ideal.inertia, AddSubgroup.mem_inertia] at hg ⊢
-  exact fun x => h (hg x)
 
 variable [Finite G] [FaithfulSMul G R] [IsDomain R] [IsNoetherianRing R]
 

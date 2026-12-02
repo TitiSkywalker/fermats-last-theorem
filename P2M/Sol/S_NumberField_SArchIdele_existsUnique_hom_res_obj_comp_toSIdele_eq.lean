@@ -22,10 +22,6 @@ noncomputable def mkHom {k G : Type} [CommRing k] [Group G] (A B : Rep k G) (f :
     (hcomm : ∀ (g : G) (a : A), f (A.ρ g a) = B.ρ g (f a)) : A ⟶ B :=
   Rep.ofHom ⟨⟨⟨f, hadd⟩, hsmul⟩, fun g => LinearMap.ext (hcomm g)⟩
 
-theorem mkHom_hom_apply {k G : Type} [CommRing k] [Group G] (A B : Rep k G) (f : A → B)
-    (hadd : ∀ a b, f (a + b) = f a + f b) (hsmul : ∀ (c : k) (a : A), f (c • a) = c • f a)
-    (hcomm : ∀ (g : G) (a : A), f (A.ρ g a) = B.ρ g (f a)) (a : A) : (mkHom A B f hadd hsmul hcomm).hom a = f a := rfl
-
 theorem map_smul_int {V W : Type} [AddCommGroup V] [AddCommGroup W] (iV : Module ℤ V) (iW : Module ℤ W)
     (f : V →+ W) (m : ℤ) (v : V) :
     f (@SMul.smul ℤ V iV.toSMul m v) = @SMul.smul ℤ W iW.toSMul m (f v) := by
@@ -35,10 +31,6 @@ noncomputable def mkHomInt {G : Type} [Group G] (A B : Rep ℤ G) (f : A → B)
     (hadd : ∀ a b, f (a + b) = f a + f b)
     (hcomm : ∀ (g : G) (a : A), f (A.ρ g a) = B.ρ g (f a)) : A ⟶ B :=
   mkHom A B f hadd (fun c a => map_smul_int _ _ (AddMonoidHom.mk' f hadd) c a) hcomm
-
-theorem mkHomInt_hom_apply {G : Type} [Group G] (A B : Rep ℤ G) (f : A → B)
-    (hadd : ∀ a b, f (a + b) = f a + f b)
-    (hcomm : ∀ (g : G) (a : A), f (A.ρ g a) = B.ρ g (f a)) (a : A) : (mkHomInt A B f hadd hcomm).hom a = f a := rfl
 
 end Pen5Jd
 

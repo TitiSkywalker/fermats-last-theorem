@@ -342,13 +342,6 @@ def frickeAlgEquiv : modularFunctionField N ≃ₐ[ℚ] modularFunctionField N :
       rw [frickeEndoAlgHom_jN, frickeEndoAlgHom_j]
   AlgEquiv.ofAlgHom (frickeEndoAlgHom N) (frickeEndoAlgHom N) hcomp hcomp
 
-theorem coe_frickeAlgEquiv_apply (x : modularFunctionField N) :
-    ((frickeAlgEquiv N x : modularFunctionField N) : LaurentSeries ℚ) = frickeAbsoluteHom N x :=
-  rfl
-
-theorem isFrickeAut_frickeAlgEquiv : IsFrickeAut N (frickeAlgEquiv N) :=
-  ⟨frickeEndoAlgHom_j N, frickeEndoAlgHom_jN N⟩
-
 end Engine
 p2m_reactivate "P2MW.S_ModularCurve_exists_isFrickeAutFull_of_neZero.FrickeGeneral"
 

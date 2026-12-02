@@ -25,9 +25,6 @@ theorem nsmul_right_injective_quat {n : ℕ} (hn : n ≠ 0) :
     simpa only [Nat.cast_smul_eq_nsmul] using h
   exact smul_right_injective ℍ[ℚ, a, b] (Nat.cast_ne_zero.mpr hn) h'
 
-theorem isAddTorsionFree_quat : IsAddTorsionFree ℍ[ℚ, a, b] :=
-  ⟨fun _ hn => nsmul_right_injective_quat hn⟩
-
 theorem isAddTorsionFree_submodule (Λ : Submodule ℤ ℍ[ℚ, a, b]) : IsAddTorsionFree ↥Λ := by
   refine ⟨fun n hn y y' h => Subtype.ext (nsmul_right_injective_quat hn ?_)⟩
   have h' : n • y = n • y' := h
@@ -82,10 +79,6 @@ theorem lift_one (hF : Frame θ θ' Λ') : lift hF 1 hF.isOrder.one_mem = 1 :=
 
 theorem lift_zero (hF : Frame θ θ' Λ') : lift hF 0 Λ'.zero_mem = 0 :=
   hF.inj (by rw [map_zero, apply_lift])
-
-theorem lift_congr (hF : Frame θ θ' Λ') {y z : ℍ[ℚ, a, b]} (hy : y ∈ Λ') (hz : z ∈ Λ') (h : y = z) :
-    lift hF y hy = lift hF z hz := by
-  subst h; rfl
 
 def PhiL (hF : Frame θ θ' Λ') : ↥Λ' →ₗ[ℤ] ℍ[ℚ, a, b] :=
   AddMonoidHom.toIntLinearMap

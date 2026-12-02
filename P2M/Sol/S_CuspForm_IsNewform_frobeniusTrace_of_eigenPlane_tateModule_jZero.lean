@@ -110,8 +110,6 @@ section BasisTwo
 variable {R : Type*} [Field R] {V : Type*} [AddCommGroup V] [Module R V]
   (A : Subalgebra R (Module.End R V)) (b : Module.Basis (Fin 2) A V)
 
-theorem subalg_smul_def (x : A) (v : V) : x • v = (x : Module.End R V) v := rfl
-
 def evalAt (v₀ : V) : A →ₗ[R] V where
   toFun x := (x : Module.End R V) v₀
   map_add' _ _ := rfl
@@ -120,9 +118,6 @@ def evalAt (v₀ : V) : A →ₗ[R] V where
 @[scoped simp] theorem evalAt_apply (v₀ : V) (x : A) : evalAt A v₀ x = (x : Module.End R V) v₀ := rfl
 
 def Φ : (A × A) →ₗ[R] V := (evalAt A (b 0)).coprod (evalAt A (b 1))
-
-theorem Φ_apply (x : A × A) :
-    Φ A b x = (x.1 : Module.End R V) (b 0) + (x.2 : Module.End R V) (b 1) := rfl
 
 theorem Φ_bijective : Function.Bijective (Φ A b) := by
   constructor
@@ -274,13 +269,6 @@ theorem Rop_mem_Nsp (c : A) {y : K ⊗[R] A} (hy : y ∈ Nsp A K t a) : Rop A K 
   rw [mem_Nsp_iff] at hy ⊢
   intro i
   rw [Lop_Rop_comm, hy, map_smul]
-
-theorem comm_mem_EV (s : Module.End R V) (hs : ∀ x : A, (x : Module.End R V) * s = s * x)
-    {v : K ⊗[R] V} (hv : v ∈ EV A K t a) : s.baseChange K v ∈ EV A K t a := by
-  rw [mem_EV_iff] at hv ⊢
-  intro i
-  rw [← Module.End.mul_apply, ← LinearMap.baseChange_mul, hs, LinearMap.baseChange_mul,
-    Module.End.mul_apply, hv, map_smul]
 
 end BasisTwo
 

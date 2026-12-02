@@ -43,10 +43,6 @@ theorem valued_lt_valued_iff (x y : HahnSeries ℚ K) :
     (Valued.v x : Multiplicative (WithTop ℚ)ᵒᵈ) < Valued.v y ↔ y.orderTop < x.orderTop := by
   rw [valued_apply, valued_apply]; exact Iff.rfl
 
-theorem valued_le_valued_iff (x y : HahnSeries ℚ K) :
-    (Valued.v x : Multiplicative (WithTop ℚ)ᵒᵈ) ≤ Valued.v y ↔ y.orderTop ≤ x.orderTop := by
-  rw [valued_apply, valued_apply]; exact Iff.rfl
-
 theorem valued_lt_one_iff (x : HahnSeries ℚ K) :
     (Valued.v x : Multiplicative (WithTop ℚ)ᵒᵈ) < 1 ↔ 0 < x.orderTop := by
   rw [valued_apply]; exact Iff.rfl
@@ -279,13 +275,6 @@ theorem laurentEmb_single (f : F →+* K) (n : ℤ) (a : F) :
     rintro rfl
     exact hmem ⟨n, rfl⟩
 
-theorem laurentEmb_C (f : F →+* K) (a : F) :
-    laurentEmb f (HahnSeries.C a) = HahnSeries.C (f a) := by
-  rw [HahnSeries.C_apply, HahnSeries.C_apply, laurentEmb_single, Int.cast_zero]
-
-theorem laurentEmb_injective (f : F →+* K) : Function.Injective (laurentEmb f) :=
-  (laurentEmb f).injective
-
 theorem le_orderTop_laurentEmb (f : F →+* K) (x : LaurentSeries F) (D : ℤ)
     (h : ∀ n : ℤ, n < D → x.coeff n = 0) :
     ((D : ℚ) : WithTop ℚ) ≤ (laurentEmb f x).orderTop := by
@@ -341,10 +330,6 @@ theorem laurentEmb_xfun (f : F →+* K) (w : LaurentSeries F) :
     laurentEmb f (TateCurve.xfun w) = TateCurve.xfun (laurentEmb f w) := by
   simp only [TateCurve.xfun, map_div₀, map_pow, map_sub, map_one]
 
-theorem laurentEmb_yfun (f : F →+* K) (w : LaurentSeries F) :
-    laurentEmb f (TateCurve.yfun w) = TateCurve.yfun (laurentEmb f w) := by
-  simp only [TateCurve.yfun, map_div₀, map_pow, map_sub, map_one]
-
 theorem laurentEmb_term (f : F →+* K) (c : ℕ → ℕ) (q : LaurentSeries F) (n : ℕ) :
     laurentEmb f (TateCurve.term c q n) = TateCurve.term c (laurentEmb f q) n := by
   simp only [TateCurve.term, map_mul, map_natCast, map_div₀, map_sub, map_one, map_pow]
@@ -375,10 +360,6 @@ theorem laurentEmb_xTerm (f : F →+* K) (q u : LaurentSeries F) (n : ℤ) :
     laurentEmb f (TateCurve.xTerm q u n) = TateCurve.xTerm (laurentEmb f q) (laurentEmb f u) n := by
   rw [TateCurve.xTerm, TateCurve.xTerm, laurentEmb_xfun, map_mul, map_zpow₀]
 
-theorem laurentEmb_yTerm (f : F →+* K) (q u : LaurentSeries F) (n : ℤ) :
-    laurentEmb f (TateCurve.yTerm q u n) = TateCurve.yTerm (laurentEmb f q) (laurentEmb f u) n := by
-  rw [TateCurve.yTerm, TateCurve.yTerm, laurentEmb_yfun, map_mul, map_zpow₀]
-
 theorem laurentEmb_pointX (f : F →+* K) {q u : LaurentSeries F} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
     (hu0 : u ≠ 0) :
     laurentEmb f (TateCurve.pointX q u) = TateCurve.pointX (laurentEmb f q) (laurentEmb f u) := by
@@ -386,14 +367,6 @@ theorem laurentEmb_pointX (f : F →+* K) {q u : LaurentSeries F} (hq0 : q ≠ 0
     laurentEmb_tsum f (TateCurve.summable_xTerm hq0 hq hu0)]
   congr 1
   exact tsum_congr fun n => laurentEmb_xTerm f q u n
-
-theorem laurentEmb_pointY (f : F →+* K) {q u : LaurentSeries F} (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1)
-    (hu0 : u ≠ 0) :
-    laurentEmb f (TateCurve.pointY q u) = TateCurve.pointY (laurentEmb f q) (laurentEmb f u) := by
-  rw [TateCurve.pointY, TateCurve.pointY, map_add, laurentEmb_s₁ f hq,
-    laurentEmb_tsum f (TateCurve.summable_yTerm hq0 hq hu0)]
-  congr 1
-  exact tsum_congr fun n => laurentEmb_yTerm f q u n
 
 end TateCompat
 
@@ -819,9 +792,6 @@ def cB : (Bcyc p)ˣ :=
     rw [← map_mul, ← pow_succ', Nat.sub_add_cancel hp.out.one_lt.le, ρ_pow, map_one])
 
 @[scoped simp] theorem val_cB : (cB p : Bcyc p) = algebraMap (Acyc p) (Bcyc p) (ρ p) := rfl
-
-theorem cB_pow : cB p ^ p = 1 :=
-  Units.ext (by rw [Units.val_pow_eq_pow_val, val_cB, ← map_pow, ρ_pow, map_one, Units.val_one])
 
 theorem isUnit_one_sub_cB : IsUnit (1 - (cB p : Bcyc p)) := by
   rw [val_cB, ← map_one (algebraMap (Acyc p) (Bcyc p)), ← map_sub]

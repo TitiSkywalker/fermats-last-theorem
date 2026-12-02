@@ -246,8 +246,6 @@ def piE (κ : Kc) : E →ₗ[ℂ] E where
   map_add' v w := by ext x; rfl
   map_smul' c v := by ext x; rfl
 
-theorem piE_apply (κ : Kc) (v : E) (x : G) : (piE ι E hE κ v : G → ℂ) x = (v : G → ℂ) (x * ι κ) := rfl
-
 theorem piE_one : piE ι E hE 1 = LinearMap.id := by
   ext v x
   show (v : G → ℂ) (x * ι 1) = (v : G → ℂ) x
@@ -269,9 +267,6 @@ theorem Pm_one : Pm ι E hE 1 = 1 := by
 theorem Pm_mul (κ κ' : Kc) : Pm ι E hE (κ * κ') = Pm ι E hE κ * Pm ι E hE κ' := by
   rw [Pm, piE_mul, LinearMap.toMatrix_comp (Module.finBasis ℂ E) (Module.finBasis ℂ E)]
   rfl
-
-theorem Pm_inv_mul (κ : Kc) : Pm ι E hE κ⁻¹ * Pm ι E hE κ = 1 := by
-  rw [← Pm_mul, inv_mul_cancel, Pm_one]
 
 theorem Pm_mul_inv (κ : Kc) : Pm ι E hE κ * Pm ι E hE κ⁻¹ = 1 := by
   rw [← Pm_mul, mul_inv_cancel, Pm_one]
@@ -794,39 +789,6 @@ scoped instance compactSpace_Kw (w : InfinitePlace F) : CompactSpace (rowIsometr
 
 variable {F}
 
-theorem continuous_archMatrixUpdate (w : InfinitePlace F) : Continuous (archMatrixUpdate F w) := by
-  refine continuous_matrix fun i j => ?_
-  refine continuous_pi fun v => ?_
-  by_cases hv : v = w
-  · subst hv
-    simp_rw [archMatrixUpdate_apply_self]
-    exact continuous_id.matrix_elem i j
-  · simp_rw [archMatrixUpdate_apply_of_ne F w _ i j hv]
-    exact continuous_const
-
-theorem continuous_archGLIncl (w : InfinitePlace F) : Continuous (archGLIncl F w) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · exact (continuous_archMatrixUpdate w).comp Units.continuous_val
-  · exact (continuous_archMatrixUpdate w).comp Units.continuous_coe_inv
-
-theorem continuous_adelicArchGLIncl : Continuous (adelicArchGLIncl F) := by
-  have hval : Continuous fun g : GL (Fin 2) (InfiniteAdeleRing F) =>
-      ((adelicArchGLIncl F g : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) := by
-    refine continuous_matrix fun i j => ?_
-    show Continuous fun g : GL (Fin 2) (InfiniteAdeleRing F) =>
-      (((g : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j,
-        (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j) :
-          InfiniteAdeleRing F × FiniteAdeleRing (𝓞 F) F)
-    exact (Units.continuous_val.matrix_elem i j).prodMk continuous_const
-  refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-  simp only [← map_inv]
-  exact hval.comp continuous_inv
-
-theorem continuous_rowIsometryInclAt₀ (w : InfinitePlace F) : Continuous (rowIsometryInclAt₀ F w) := by
-  show Continuous fun k : rowIsometrySubgroup₀ w.Completion =>
-    adelicArchGLIncl F (archGLIncl F w (k : GL (Fin 2) w.Completion))
-  exact continuous_adelicArchGLIncl.comp ((continuous_archGLIncl w).comp continuous_subtype_val)
-
 theorem rowIsometryInclAt₀_injective (w : InfinitePlace F) :
     Function.Injective (rowIsometryInclAt₀ F w) := by
   intro k k' h
@@ -839,30 +801,6 @@ theorem rowIsometryInclAt₀_injective (w : InfinitePlace F) :
     rwa [glArch_adelicArchGLIncl, glArch_adelicArchGLIncl] at h2
   have h3 := congrArg (archComponent F w) h1
   rwa [archComponent_archGLIncl_self, archComponent_archGLIncl_self] at h3
-
-theorem star_mem_iSup_archTypeSubmodule (w : InfinitePlace F)
-    {J : Type*} {W : J → Type*} [∀ j, AddCommGroup (W j)] [∀ j, Module ℂ (W j)]
-    [∀ j, FiniteDimensional ℂ (W j)]
-    (ρ : ∀ j, Representation ℂ (rowIsometrySubgroup₀ w.Completion) (W j))
-    (f : AdelicGL2 (𝓞 F) F → ℂ) (hf : Continuous f)
-    (hfmem : f ∈ ⨆ j, typeSubmodule (rowIsometryInclAt₀ F w) (ρ j)) :
-    (fun x => conj (f x)) ∈ ⨆ j, typeSubmodule (rowIsometryInclAt₀ F w) (ρ j).dual := by
-  letI : MeasurableSpace (rowIsometrySubgroup₀ w.Completion) := borel _
-  haveI : BorelSpace (rowIsometrySubgroup₀ w.Completion) := ⟨rfl⟩
-
-  let K₀ : TopologicalSpace.PositiveCompacts (rowIsometrySubgroup₀ w.Completion) :=
-    ⟨⟨Set.univ, isCompact_univ⟩, by simp⟩
-  let μ₀ : Measure (rowIsometrySubgroup₀ w.Completion) := Measure.haarMeasure K₀
-  let μ : Measure (rowIsometrySubgroup₀ w.Completion) := μ₀.inv
-  haveI : IsFiniteMeasure μ := by
-    show IsFiniteMeasure (Measure.map _ μ₀)
-    infer_instance
-  haveI : μ.IsOpenPosMeasure := Measure.IsOpenPosMeasure.inv
-  haveI : μ.IsMulRightInvariant := Measure.inv.instIsMulRightInvariant
-  have hfc : ∀ x : AdelicGL2 (𝓞 F) F, Continuous fun κ : rowIsometrySubgroup₀ w.Completion =>
-      f (x * rowIsometryInclAt₀ F w κ) :=
-    fun x => hf.comp (continuous_const.mul (continuous_rowIsometryInclAt₀ w))
-  exact star_mem_iSup_typeSubmodule_dual μ (rowIsometryInclAt₀ F w) (rowIsometryInclAt₀_injective w) ρ f hfc hfmem
 
 end Arch
 

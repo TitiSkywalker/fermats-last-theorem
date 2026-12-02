@@ -46,9 +46,6 @@ abbrev Gam : Subgroup SL(2, ℤ) := CohCarrier.GammaH M H
 
 abbrev Gam' : Subgroup SL(2, ℤ) := CohCarrier.GammaH M H ⊓ Gamma0 (M * q)
 
-omit [NeZero M] in
-theorem Gam'_le : Gam' M H q ≤ Gam M H := inf_le_left
-
 scoped instance : (Gam M H).FiniteIndex := Subgroup.finiteIndex_of_le (Gamma1_le_GammaH M H)
 
 scoped instance [NeZero q] : (Gam' M H q).FiniteIndex := by

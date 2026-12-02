@@ -223,22 +223,10 @@ def conjPull : continuousH2 B.subtype (Tr k B) →ₗ[k] continuousH2 A.subtype 
   Submodule.mapQ _ _ ((cochainsPullPush₂ (A := Tr k B) (B := Tr k A) ψ LinearMap.id).restrict
     fun _ hy => pull_mem_levelCocycles₂ k ψ hψ hy) fun _ hy => pull_mem_levelCoboundaries₂ k ψ hψ hy
 
-lemma conjPull_mk (y : ↥(levelCocycles₂ B.subtype (Tr k B))) :
-    conjPull k ψ hψ (continuousH2π _ _ y) =
-      continuousH2π _ _ ⟨cochainsPullPush₂ (A := Tr k B) (B := Tr k A) ψ LinearMap.id y, pull_mem_levelCocycles₂ k ψ hψ y.2⟩ :=
-  rfl
-
 end finiteFamily
 
 omit [CommRing k] in
 lemma IsConj.comp' {ψ : ↥A →* ↥B} {ψ' : ↥B →* ↥C} (h' : IsConj ψ') (h : IsConj ψ) : IsConj (ψ'.comp ψ) := by
-  obtain ⟨g, hg⟩ := h
-  obtain ⟨g', hg'⟩ := h'
-  refine ⟨g * g', fun a => ?_⟩
-  rw [MonoidHom.comp_apply, hg', hg]; group
-
-omit [CommRing k] in
-lemma IsConj.comp {ψ : ↥A →* ↥B} {ψ' : ↥B →* ↥C} (h : IsConj ψ) (h' : IsConj ψ') : IsConj (ψ'.comp ψ) := by
   obtain ⟨g, hg⟩ := h
   obtain ⟨g', hg'⟩ := h'
   refine ⟨g * g', fun a => ?_⟩
@@ -357,11 +345,6 @@ lemma conjPullS_mk (y : ↥(levelCocyclesSr₂ B.subtype S (Tr k B))) :
       continuousH2Srπ _ _ _ ⟨cochainsPullPush₂ (A := Tr k B) (B := Tr k A) ψ LinearMap.id y, pullS_mem_levelCocyclesSr₂ k S ψ hψ y.2⟩ :=
   rfl
 
-lemma mixPull_mk (y : ↥(levelCocyclesSr₂ B.subtype S (Tr k B))) :
-    mixPull k S ψ hψ (continuousH2Srπ _ _ _ y) =
-      continuousH2π _ _ ⟨cochainsPullPush₂ (A := Tr k B) (B := Tr k A) ψ LinearMap.id y, pullM_mem_levelCocycles₂ k S ψ hψ y.2⟩ :=
-  rfl
-
 end SFamily
 
 variable (S : Finset Nat.Primes)
@@ -467,9 +450,6 @@ def chiS : ZMod p →+ Additive ↥(galoisSUnits S) :=
     change zeta p ^ (a + b).val = zeta p ^ a.val * zeta p ^ b.val
     rw [← pow_add, ZMod.val_add, zeta_pow_mod]
 
-lemma chiS_apply (n : ZMod p) :
-    chiS p S n = Additive.ofMul ⟨zeta p ^ n.val, Subgroup.pow_mem _ (zeta_mem_galoisSUnits p S) _⟩ := rfl
-
 variable {A : Subgroup Γ} (hA : ∀ σ ∈ A, σ • zeta p = zeta p)
 
 def expo (z : ↥A × ↥A → ZMod p) : ↥A × ↥A → Un A := chi p ∘ z
@@ -494,13 +474,6 @@ lemma ρ_chi (a : ↥A) (n : ZMod p) : (Un A).ρ a (chi p n) = chi p n := by
   change (Rep.ofMulDistribMulAction Γ ℚbˣ).ρ (a : Γ) (chi p n) = chi p n
   rw [chi_apply, Rep.ofMulDistribMulAction_ρ_apply_apply, toMul_ofMul, smul_pow', hA _ a.2]
 
-lemma ρ_chiS (a : ↥A) (n : ZMod p) : (SUn S A).ρ a (chiS p S n) = chiS p S n := by
-  change (Rep.ofMulDistribMulAction Γ ↥(galoisSUnits S)).ρ (a : Γ) (chiS p S n) = chiS p S n
-  rw [chiS_apply, Rep.ofMulDistribMulAction_ρ_apply_apply, toMul_ofMul]
-  congr 1
-  apply Subtype.ext
-  rw [coe_smul_galoisSUnits, smul_pow', hA _ a.2]
-
 lemma expo_mem_levelCocycles₂ {z : ↥A × ↥A → ZMod p} (hz : z ∈ levelCocycles₂ A.subtype (Tr (ZMod p) A)) :
     expo p z ∈ levelCocycles₂ A.subtype (Un A) := by
   refine ⟨(?_ : expo p z ∈ cocycles₂ (Un A)), hz.2.comp _⟩
@@ -511,31 +484,6 @@ lemma expo_mem_levelCocycles₂ {z : ↥A × ↥A → ZMod p} (hz : z ∈ levelC
   simp only [expo, Function.comp_apply]
   rw [ρ_chi p hA]
   have h2 := congrArg (chi p) this
-  rw [map_add, map_add] at h2
-  exact h2
-
-lemma expo_mem_levelCoboundaries₂ {z : ↥A × ↥A → ZMod p} (hz : z ∈ levelCoboundaries₂ A.subtype (Tr (ZMod p) A)) :
-    expo p z ∈ levelCoboundaries₂ A.subtype (Un A) := by
-  obtain ⟨w, hw, rfl⟩ := (mem_levelCoboundaries₂_iff _ _ _).1 hz
-  refine (mem_levelCoboundaries₂_iff _ _ _).2 ⟨chi p ∘ w, hw.comp _, ?_⟩
-  funext ⟨g, h⟩
-  simp only [expo, Function.comp_apply, d₁₂_hom_apply, Rep.trivial_ρ_apply, Representation.trivial_apply]
-  rw [ρ_chi p hA]
-  have h2 := (map_sub (chi p) (w h) (w (g * h)))
-  have h3 := map_add (chi p) (w h - w (g * h)) (w g)
-  rw [h2] at h3
-  exact h3.symm
-
-lemma expoS_mem_levelCocyclesSr₂ {z : ↥A × ↥A → ZMod p} (hz : z ∈ levelCocyclesSr₂ A.subtype S (Tr (ZMod p) A)) :
-    expoS p S z ∈ levelCocyclesSr₂ A.subtype S (SUn S A) := by
-  refine ⟨(?_ : expoS p S z ∈ cocycles₂ (SUn S A)), hz.2.comp _⟩
-  rw [mem_cocycles₂_iff]
-  intro g h j
-  have := (mem_cocycles₂_iff _).1 hz.1 g h j
-  simp only [Representation.trivial_apply] at this
-  simp only [expoS, Function.comp_apply]
-  rw [ρ_chiS p S hA]
-  have h2 := congrArg (chiS p S) this
   rw [map_add, map_add] at h2
   exact h2
 
@@ -912,9 +860,6 @@ def ω' : Γ := uu p S F γ hγ q ((u : Γ) • t') * ω p S F γ hγ q u t' * (
 lemma ω'_mem : ω' p S F γ hγ q u t' ∈ U' := (normal_U' p F).conj_mem _ (ω_mem p S F γ hγ q u t') _
 def gg : Γ := (ω' p S F γ hγ q u t')⁻¹ * u
 
-lemma gg_mem : gg p S F γ hγ q u t' ∈ U :=
-  Subgroup.mul_mem _ (Subgroup.inv_mem _ (U'_le p F (ω'_mem p S F γ hγ q u t'))) u.2
-
 lemma gg_mul_uu : gg p S F γ hγ q u t' * uu p S F γ hγ q t' = uu p S F γ hγ q ((u : Γ) • t') * κ p S F γ hγ q u t' := by
   have e := decomp_eq p S F γ hγ q u t'
   have e' : (u : Γ) * uu p S F γ hγ q t' = uu p S F γ hγ q ((u : Γ) • t') * (ω p S F γ hγ q u t' * κ p S F γ hγ q u t') := by
@@ -1094,15 +1039,6 @@ lemma cH_mul (u v : ↥U) (x' : H' p S F) : cH p S F (u * v) x' = cH p S F u (cH
 
 lemma cH_of_mem (u : ↥U) (hu : (u : Γ) ∈ U') (x' : H' p S F) : cH p S F u x' = x' :=
   conjPullS_inner k S ⟨(u : Γ), hu⟩ _ (fun _ => rfl) _ x'
-
-lemma cH_resH (u : ↥U) (x : H p S F) : cH p S F u (resH p S F x) = resH p S F x := by
-  simp only [cH, resH]
-  have hcomp : ∀ a, ((Subgroup.inclusion (U'_le p F)).comp (cj U' (u : Γ) (cj_mem_U' p F u))) a =
-      ((cj U (u : Γ) (cj_mem_U F u)).comp (Subgroup.inclusion (U'_le p F))) a := fun a => Subtype.ext rfl
-  rw [conjPullS_conjPullS k S _ _ _ _ ((isConj_inclusion _).comp' (isConj_cj _ _ _)),
-    conjPullS_congr k S _ _ _ ((isConj_cj _ _ _).comp' (isConj_inclusion _)) hcomp,
-    ← conjPullS_conjPullS k S _ (isConj_inclusion _) _ (isConj_cj _ _ _),
-    conjPullS_inner k S u _ (fun a => rfl) (isConj_cj _ _ _)]
 
 lemma loc'_resH (x : H p S F) : loc' p S F γ hγ (resH p S F x) = resLoc p S F γ hγ (loc p S F γ x) := by
   funext q t'

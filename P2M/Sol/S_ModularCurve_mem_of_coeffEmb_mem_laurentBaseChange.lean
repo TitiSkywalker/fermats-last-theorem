@@ -86,12 +86,6 @@ theorem exists_lam_ne_zero {y : LaurentSeries L} (hy : y ≠ 0) :
     exact hk ((Module.forall_dual_apply_eq_zero_iff ℚ (y.coeff k)).mp h)
   exact ⟨φ, fun h => hφ (by simpa using congrArg (fun z => HahnSeries.coeff z k) h)⟩
 
-theorem exists_dual_map_one_eq_one : ∃ φ : L →ₗ[ℚ] ℚ, φ 1 = 1 := by
-  obtain ⟨φ, hφ⟩ : ∃ φ : L →ₗ[ℚ] ℚ, φ (1 : L) ≠ 0 := by
-    by_contra h; push Not at h
-    exact one_ne_zero ((Module.forall_dual_apply_eq_zero_iff ℚ (1 : L)).mp h)
-  exact ⟨(φ 1)⁻¹ • φ, by simp [inv_mul_cancel₀ hφ]⟩
-
 theorem lam_mem_of_mem_adjoin {S : Set (LaurentSeries ℚ)} (A : Subalgebra ℚ (LaurentSeries ℚ))
     (hS : ∀ y ∈ Submonoid.closure (⇑(coeffEmb L) '' S), ∃ f ∈ A, coeffEmb L f = y)
     {r : LaurentSeries L} (hr : r ∈ Algebra.adjoin L (⇑(coeffEmb L) '' S)) (φ : L →ₗ[ℚ] ℚ) :

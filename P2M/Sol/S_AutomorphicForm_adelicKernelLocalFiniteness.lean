@@ -93,10 +93,6 @@ theorem finite_setOf_algebraMap_mem {C : Set (AdeleRing (𝓞 F) F)} (hC : IsCom
   obtain ⟨y, hy, hyO⟩ := Set.mem_iUnion₂.1 (hcover h2)
   exact Set.mem_iUnion₂.2 ⟨y, hy, hξ, hyO⟩
 
-theorem globalPoints_entry (γ : GL (Fin 2) F) (i j : Fin 2) :
-    ((globalPoints (𝓞 F) F γ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j
-      = algebraMap F (AdeleRing (𝓞 F) F) ((γ : Matrix (Fin 2) (Fin 2) F) i j) := rfl
-
 theorem adelicKernelLocalFiniteness_impl : AdelicKernelLocalFiniteness F := by
   intro C hC x y
 
@@ -122,14 +118,6 @@ theorem adelicKernelLocalFiniteness_impl : AdelicKernelLocalFiniteness F := by
   simp only [Set.mem_preimage, Set.mem_setOf_eq]
   intro i j
   exact ⟨globalPoints (𝓞 F) F γ, ⟨x⁻¹ * globalPoints (𝓞 F) F γ * y, hγ, by simp [mul_assoc]⟩, rfl⟩
-
-theorem gate_empty (x y : AdelicGL2 (𝓞 F) F) :
-    {γ : GL (Fin 2) F | x⁻¹ * globalPoints (𝓞 F) F γ * y ∈ (∅ : Set (AdelicGL2 (𝓞 F) F))}.Finite := by
-  simp
-
-theorem gate_one_mem (C : Set (AdelicGL2 (𝓞 F) F)) (x y : AdelicGL2 (𝓞 F) F) (h : x⁻¹ * y ∈ C) :
-    (1 : GL (Fin 2) F) ∈ {γ : GL (Fin 2) F | x⁻¹ * globalPoints (𝓞 F) F γ * y ∈ C} := by
-  simpa using h
 
 end M4aP3B.Rows.Discrete
 

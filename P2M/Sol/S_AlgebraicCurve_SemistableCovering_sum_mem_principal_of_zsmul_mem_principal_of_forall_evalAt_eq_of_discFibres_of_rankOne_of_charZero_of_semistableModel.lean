@@ -40,23 +40,12 @@ section PlaceFacts
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_const_smul (v : Place K F) {c : K} (hc : c ≠ 0) {f : F} (hf : f ≠ 0) :
-    v.ord (c • f) = v.ord f := by
-  rw [Algebra.smul_def, v.ord_mul ((map_ne_zero (algebraMap K F)).mpr hc) hf,
-    AlgebraicCurve.Place.ord_algebraMap, zero_add]
-
 theorem degree_eq_finsuppDegree (D : Divisor K F) (h : ∀ P ∈ D.support, Place.IsRational P) :
     Divisor.degree D = Finsupp.degree D := by
   rw [Divisor.degree, Finsupp.liftAddHom_apply, Finsupp.degree_apply, Finsupp.sum]
   refine Finset.sum_congr rfl fun P hP => ?_
   have h1 : P.deg = 1 := (AlgebraicCurve.Place.isRational_iff_deg_eq_one P).mp (h P hP)
   simp [h1]
-
-theorem degree_filter (D : Divisor K F) (p : Place K F → Prop) [DecidablePred p] :
-    Finsupp.degree (D.filter p) = ∑ P ∈ D.support.filter p, D P := by
-  rw [Finsupp.degree_apply, Finsupp.support_filter]
-  refine Finset.sum_congr rfl fun P hP => ?_
-  rw [Finsupp.filter_apply_pos _ _ (Finset.mem_filter.mp hP).2]
 
 theorem sum_eq_degree (D : Divisor K F) : (D.sum fun _ n => n) = Finsupp.degree D := by
   rw [Finsupp.degree_apply, Finsupp.sum]
@@ -159,12 +148,6 @@ theorem infinite_place : Infinite (Place K F) := by
   · exact absurd h1 (not_lt.mpr h)
   · exact absurd h2 (not_lt.mpr h)
 
-omit [Algebra.EssFiniteType K F] in
-
-theorem degree_eq_finsuppDegree' (D : Divisor K F) : Divisor.degree D = Finsupp.degree D :=
-  degree_eq_finsuppDegree D fun P _ =>
-    (AlgebraicCurve.Place.isRational_iff_deg_eq_one P).mpr (IsCurveOver.deg_eq_one_of_isAlgClosed P)
-
 end Infinite
 
 section DivisorFacts
@@ -183,13 +166,6 @@ section ChartFacts
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
 variable {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
-
-theorem residue_ne_zero_imp_ne_zero (C : ComponentChart A F Fbar) {c : L} {f : F}
-    (hc : c • f ∈ C.integers) (hc0 : C.residue ⟨c • f, hc⟩ ≠ 0) : c ≠ 0 := by
-  rintro rfl
-  apply hc0
-  have h0 : (⟨(0 : L) • f, hc⟩ : C.integers) = 0 := Subtype.ext (zero_smul L f)
-  rw [h0, map_zero]
 
 @[reducible] def toRP (C : ComponentChart A F Fbar) : RegularProlongation A F Fbar where
   integers := C.integers

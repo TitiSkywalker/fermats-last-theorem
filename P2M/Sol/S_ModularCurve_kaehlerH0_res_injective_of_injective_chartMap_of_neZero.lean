@@ -139,26 +139,14 @@ namespace RESINJ
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover) (c : X ⟶ Spec (.of R))
 
-theorem formallySmooth_cover_A1 [Smooth c] : Algebra.FormallySmooth R (𝒱.cover c).A1 :=
-  AlgebraicGeometry.Scheme.TwoAffineOpenCover.formallySmooth_cover_A0 𝒱.swap c
-
 theorem flat_kaehlerDifferential_cover_A0 [SmoothOfRelativeDimension 1 c] :
     Module.Flat (𝒱.cover c).A0 Ω[(𝒱.cover c).A0⁄R] := by
   haveI : Smooth c := SmoothOfRelativeDimension.smooth 1 c
   haveI := AlgebraicGeometry.Scheme.TwoAffineOpenCover.formallySmooth_cover_A0 𝒱 c
   infer_instance
 
-theorem flat_kaehlerDifferential_cover_A1 [SmoothOfRelativeDimension 1 c] :
-    Module.Flat (𝒱.cover c).A1 Ω[(𝒱.cover c).A1⁄R] := by
-  haveI : Smooth c := SmoothOfRelativeDimension.smooth 1 c
-  haveI := formallySmooth_cover_A1 𝒱 c
-  infer_instance
-
 theorem isDomain_cover_A0 [IsIntegral X] [Nonempty 𝒱.U0] : IsDomain (𝒱.cover c).A0 := by
   show IsDomain Γ(X, 𝒱.U0); infer_instance
-
-theorem isDomain_cover_A1 [IsIntegral X] [Nonempty 𝒱.U1] : IsDomain (𝒱.cover c).A1 := by
-  show IsDomain Γ(X, 𝒱.U1); infer_instance
 
 theorem nonempty_U0_of_ringHom {L : Type*} [Semiring L] [Nontrivial L] (ι : (𝒱.cover c).A0 →+* L) :
     Nonempty 𝒱.U0 := by

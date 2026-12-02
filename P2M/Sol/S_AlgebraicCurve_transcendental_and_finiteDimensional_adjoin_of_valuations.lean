@@ -22,11 +22,6 @@ def lSpace (V : Set (Valuation F ℤᵐ⁰))
     · simp [hc]
     · rw [hK v hv c hc, one_mul]; exact hg v hv
 
-theorem mem_lSpace_iff (V : Set (Valuation F ℤᵐ⁰))
-    (hK : ∀ v ∈ V, ∀ c : K, c ≠ 0 → v (algebraMap K F c) = 1)
-    (m : Multiset (Valuation F ℤᵐ⁰)) (g : F) :
-    g ∈ lSpace V hK m ↔ ∀ v ∈ V, v g ≤ WithZero.exp ((m.count v : ℕ) : ℤ) := Iff.rfl
-
 theorem lSpace_zero_le (V : Set (Valuation F ℤᵐ⁰))
     (hK : ∀ v ∈ V, ∀ c : K, c ≠ 0 → v (algebraMap K F c) = 1)
     (hconst : ∀ f : F, (∀ v ∈ V, v f ≤ 1) → f ∈ Set.range (algebraMap K F)) :

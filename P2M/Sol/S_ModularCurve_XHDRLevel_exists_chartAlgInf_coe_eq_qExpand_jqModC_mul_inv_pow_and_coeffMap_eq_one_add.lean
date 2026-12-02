@@ -71,10 +71,6 @@ noncomputable def jK : ↥(modularFunctionFieldFull p) := ⟨qExpand ℚ 1 jq, j
 
 noncomputable def jK' : ↥(modularFunctionFieldFull p) := ⟨qExpand ℚ p jq, jqd_mem_full p dvd_rfl⟩
 
-omit [Fact p.Prime] in
-theorem coe_jK [NeZero p] : ((⟨qExpand ℚ 1 jq, jqd_mem_full p (one_dvd p)⟩ : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ) = jqModC ℚ :=
-  qExpand_one_apply jq
-
 theorem coe_jK_eq : ((jK p : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ) = jqModC ℚ := qExpand_one_apply jq
 
 theorem coe_jK' : ((jK' p : ↥(modularFunctionFieldFull p)) : LaurentSeries ℚ) = qExpand ℚ p (jqModC ℚ) := rfl

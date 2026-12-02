@@ -63,9 +63,6 @@ noncomputable def coefLin {W : X.Opens} (hW : W ≤ V) : Γ(P, W) →ₗ[Γ(X, W
   map_add' m m' := by rw [coef_add, add_smul]
   map_smul' r m := by rw [coef_smul, mul_smul, RingHom.id_apply]
 
-lemma coefLin_apply {W : X.Opens} (hW : W ≤ V) (m : Γ(P, W)) :
-    coefLin hp hVU hW m = coef hp hVU hW m • Scheme.Modules.unitSection W := rfl
-
 noncomputable def coefFamily :
     PresheafOfModules.InternalHom.naturalFamilies ((Scheme.Modules.toPMod X).obj P)
       ((Scheme.Modules.toPMod X).obj (𝟙_ X.Modules)) (op V) :=
@@ -76,9 +73,6 @@ noncomputable def coefFamily :
     rw [show g = g.unop.op from rfl, Scheme.Modules.map_smul, Scheme.Modules.map_unitSection]
     congr 1
     exact map_coef hp hVU _ g.unop m⟩
-
-lemma coefFamily_app {W : (X.Opens)ᵒᵖ} (f : op V ⟶ W) (m : Γ(P, W.unop)) :
-    (coefFamily hp hVU).1 f m = coef hp hVU (f.unop.le : W.unop ≤ V) m • Scheme.Modules.unitSection W.unop := rfl
 
 noncomputable def dualSection : Γ(Scheme.Modules.dual P, V) :=
   (SheafOfModules.ihomSectionsEquivFamily X.sheaf.obj X.ringCatSheaf.property P (𝟙_ X.Modules) (op V)).symm

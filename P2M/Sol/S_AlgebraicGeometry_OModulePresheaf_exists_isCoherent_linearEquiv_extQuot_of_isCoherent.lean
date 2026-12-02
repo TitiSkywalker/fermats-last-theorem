@@ -257,12 +257,6 @@ theorem rho_mk (μ : M →ₗ[B] M') (hμ : IsBaseChange B' μ) (ν : N →ₗ[B
   have : kerLift (presBC B' μ p) p' G hGp (gBC μ hμ ν hν p hp s) = ⟨g (s : Fin r → B), hs⟩ := Subtype.ext hcoe
   rw [this, hδ s hs]
 
-theorem rho_smul (μ : M →ₗ[B] M') (hμ : IsBaseChange B' μ) (ν : N →ₗ[B] N') (hν : IsBaseChange B' ν)
-    {r : ℕ} (p : (Fin r → B) →ₗ[B] M) (hp : Function.Surjective p)
-    {r' : ℕ} (p' : (Fin r' → B') →ₗ[B'] M') (hp' : Function.Surjective p') (b : B) (x : EQ p N) :
-    rho μ hμ ν hν p hp p' hp' (b • x) = algebraMap B B' b • rho μ hμ ν hν p hp p' hp' x := by
-  rw [map_smul, algebraMap_smul]
-
 theorem Tmap_Phi (μ : M →ₗ[B] M') (hμ : IsBaseChange B' μ) (ν : N →ₗ[B] N') (hν : IsBaseChange B' ν)
     {r : ℕ} (p : (Fin r → B) →ₗ[B] M) (hp : Function.Surjective p)
     {r₂ : ℕ} (p₂ : (Fin r₂ → B) →ₗ[B] M) (hp₂ : Function.Surjective p₂) (y : EQ p₂ N) :
@@ -482,10 +476,6 @@ noncomputable def mu (F : OModulePresheaf q) {W W' : P.affineOpens} (h : W'.1 �
     F.obj W.1 →ₗ[RW W] F.obj W'.1 :=
   F.resₗ h
 
-theorem mu_apply (F : OModulePresheaf q) {W W' : P.affineOpens} (h : W'.1 ≤ W.1) (x : F.obj W.1) :
-    letI := modOf F h
-    mu F h x = F.res h x := rfl
-
 theorem flatOf {W W' : P.affineOpens} (h : W'.1 ≤ W.1) :
     letI := algOf (P := P) h
     Module.Flat (RW W) (RW W') :=
@@ -549,12 +539,6 @@ private noncomputable def _root_.EP3Geo.res [IsLocallyNoetherian P] (H : OModule
       rfl }
 
 p2m_export "EP3Geo" "res"
-theorem res_apply [IsLocallyNoetherian P] (H : OModulePresheaf q) (hHc : H.IsCoherent) (hHq : H.IsQuasicoherent)
-    (K : OModulePresheaf q) (hKq : K.IsQuasicoherent) {W W' : P.affineOpens} (h : W'.1 ≤ W.1) (x : E H hHc K W) :
-    letI := modA H hHc K W; letI := modA H hHc K W'
-    letI := algOf (P := P) h; letI := modOf K h; letI := towOf K h
-    res H hHc hHq K hKq h x = resΓ H hHc hHq K hKq h x := rfl
-
 section Feed
 variable [IsLocallyNoetherian P] (H : OModulePresheaf q) (hHc : H.IsCoherent) (hHq : H.IsQuasicoherent)
   (K : OModulePresheaf q) (hKc : K.IsCoherent) (hKq : K.IsQuasicoherent)

@@ -95,13 +95,8 @@ theorem exists_cover (h : Qual π L) :
 noncomputable def cover (h : Qual π L) : ↥Y → Y.Opens := Classical.choose (exists_cover h)
 
 theorem mem_cover (h : Qual π L) (y : Y) : y ∈ cover h y := (Classical.choose_spec (exists_cover h)).1 y
-theorem isAffineOpen_cover (h : Qual π L) (y : Y) : IsAffineOpen (cover h y) :=
-  (Classical.choose_spec (exists_cover h)).2.1 y
 theorem iSup_cover (h : Qual π L) : ⨆ y, cover h y = ⊤ :=
   top_le_iff.mp fun y _ => Opens.mem_iSup.mpr ⟨y, mem_cover h y⟩
-theorem iSup_preimage_cover (h : Qual π L) : ⨆ y, π ⁻¹ᵁ cover h y = ⊤ :=
-  top_le_iff.mp fun x _ => Opens.mem_iSup.mpr ⟨π x, mem_cover h (π x)⟩
-
 theorem exists_frames (h : Qual π L) :
     ∃ e : ∀ y : Y, Γ(L, π ⁻¹ᵁ cover h y), ∀ y, IsFrameOn (e y) (π ⁻¹ᵁ cover h y) := by
   choose e he using (Classical.choose_spec (exists_cover h)).2.2
@@ -119,8 +114,6 @@ theorem frameCocycle_spec (h : Qual π L) (y y' : Y) :
       (frameCocycle h).u y y' •
         L.presheaf.map (homOfLE (inf_le_left : π ⁻¹ᵁ cover h y ⊓ π ⁻¹ᵁ cover h y' ≤ π ⁻¹ᵁ cover h y)).op (frames h y) :=
   Classical.choose_spec (Scheme.Modules.exists_unitCocycle_map_eq_smul_of_isFrameOn (frames h) (isFrameOn_frames h)) y y'
-
-theorem preimage_inf (A B : Y.Opens) : π ⁻¹ᵁ (A ⊓ B) = π ⁻¹ᵁ A ⊓ π ⁻¹ᵁ B := rfl
 
 noncomputable def normCocycle (h : Qual π L) : UnitCocycle (cover h) where
   u y y' := Nf π (cover h y ⊓ cover h y')
@@ -372,10 +365,6 @@ theorem map_irrel' {A B : (Z.Opens)ᵒᵖ} (f f' : A ⟶ B) (x : Γ(Z, A.unop)) 
     Z.presheaf.map f x = Z.presheaf.map f' x := by
   have hf : f = f' := Quiver.Hom.unop_inj (Subsingleton.elim _ _)
   rw [hf]
-
-theorem map_op_irrel {A B : Z.Opens} (f f' : B ⟶ A) (x : Γ(Z, A)) :
-    Z.presheaf.map f.op x = Z.presheaf.map f'.op x := by
-  rw [Subsingleton.elim f f']
 
 theorem transitions_pullback_glueFrame {Z' : Scheme.{u}} (g : Z' ⟶ Z) {U : ι → Z.Opens} (c : UnitCocycle U) (i j : ι) :
     ((Scheme.Modules.pullback g).obj (glueOfCocycle c)).presheaf.map

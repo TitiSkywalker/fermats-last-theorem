@@ -664,16 +664,6 @@ private def _root_.GLUECI.datum [Fact (t ≠ 0)] (hm : 0 < m) (hj : ((eFin ((1 :
   surjInf := hInf.comp (Algebra.TensorProduct.comm R ↥(chartAlgInf R F j) κ).surjective
 
 p2m_export "GLUECI" "datum"
-theorem ρFin_eq :
-    (θF eFin).comp Algebra.TensorProduct.includeLeftRingHom =
-      eFin.toRingHom.comp (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := ↥(chartAlgFin R F j))).toRingHom :=
-  RingHom.ext fun b => θF_includeLeft eFin b
-
-theorem ρInf_eq :
-    (θI eInf).comp Algebra.TensorProduct.includeLeftRingHom =
-      eInf.toRingHom.comp (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := ↥(chartAlgInf R F j))).toRingHom :=
-  RingHom.ext fun b => θI_includeLeft eInf b
-
 theorem ker_θF : RingHom.ker (θF eFin) =
     RingHom.ker (eFin.toRingHom.comp (Algebra.TensorProduct.comm R ↥(chartAlgFin R F j) κ).toRingHom) := rfl
 
@@ -841,26 +831,6 @@ theorem specQuotPullbackIso_inv_fst_mk :
   rw [specQuotPullbackIso_inv_fst_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
     Ideal.Quotient.factor_comp_mk]
 
-theorem isReduced_pullback_spec_quotient_iff :
-    IsReduced (pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I₁)))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I₂)))) ↔
-      _root_.IsReduced (B ⧸ (I₁ ⊔ I₂)) := by
-  have h : IsReduced (Spec (CommRingCat.of (B ⧸ (I₁ ⊔ I₂)))) ↔ _root_.IsReduced (B ⧸ (I₁ ⊔ I₂)) :=
-    affine_isReduced_iff _
-  rw [← h]
-  exact ⟨fun _ => isReduced_of_isOpenImmersion (specQuotPullbackIso I₁ I₂).inv,
-    fun _ => isReduced_of_isOpenImmersion (specQuotPullbackIso I₁ I₂).hom⟩
-
-theorem natCard_pullback_spec_quotient :
-    Nat.card ↥(pullback (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I₁)))
-        (Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I₂)))) =
-      Nat.card (PrimeSpectrum (B ⧸ (I₁ ⊔ I₂))) :=
-  Nat.card_congr (specQuotPullbackIso I₁ I₂).schemeIsoToHomeo.toEquiv
-
-theorem ker_isPrime_of_isDomain {R C : Type*} [CommRing R] [CommRing C] [IsDomain C]
-    (f : R →+* C) : (RingHom.ker f).IsPrime :=
-  RingHom.ker_isPrime f
-
 end AlgebraicGeometry
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry"
 
@@ -887,9 +857,6 @@ def GlueDatum.IInf : Ideal (↥(chartAlgInf R F j) ⊗[R] κ) := RingHom.ker D.�
 
 omit [Fact (t ≠ 0)] in
 theorem GlueDatum.IFin_eq : D.IFin = RingHom.ker D.θFin := rfl
-
-omit [Fact (t ≠ 0)] in
-theorem GlueDatum.IInf_eq : D.IInf = RingHom.ker D.θInf := rfl
 
 def eFin : X₀ κ t ≅ pullback (es D) (gFin D) :=
   IsOpenImmersion.isoOfRangeEq (ι₀ κ t) (pullback.fst (es D) (gFin D))
@@ -920,19 +887,6 @@ theorem pullback_snd_es_gFin : pullback.snd (es D) (gFin D) = (eFin D).inv ≫ �
 
 theorem pullback_snd_es_gInf : pullback.snd (es D) (gInf D) = (eInf D).inv ≫ φInf D := by
   rw [← eInf_hom_snd, Iso.inv_hom_id_assoc]
-
-omit [Fact (t ≠ 0)] in
-
-theorem quotientKerEquiv_comp_mk_θFin :
-    (RingHom.quotientKerEquivOfSurjective D.surjFin).toRingHom.comp
-        (Ideal.Quotient.mk D.IFin) = D.θFin :=
-  RingHom.ext fun x => RingHom.quotientKerEquivOfSurjective_apply_mk D.surjFin x
-
-omit [Fact (t ≠ 0)] in
-theorem quotientKerEquiv_comp_mk_θInf :
-    (RingHom.quotientKerEquivOfSurjective D.surjInf).toRingHom.comp
-        (Ideal.Quotient.mk D.IInf) = D.θInf :=
-  RingHom.ext fun x => RingHom.quotientKerEquivOfSurjective_apply_mk D.surjInf x
 
 def legFin : pullback (es D) (gFin D) ⟶
     Spec (CommRingCat.of ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ D.IFin)) :=
@@ -985,12 +939,6 @@ p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pa
 
 variable (D₁ D₂ : GlueDatum R F j κ t)
 
-omit [Fact (t ≠ 0)] in
-theorem isoFin_irrel : isoFin D₁ = isoFin D₂ := rfl
-
-omit [Fact (t ≠ 0)] in
-theorem isoInf_irrel : isoInf D₁ = isoInf D₂ := rfl
-
 def finCompare :
     pullback (pullback.snd (es D₁) (gFin D₁)) (pullback.snd (es D₂) (gFin D₂)) ⟶
       pullback (specQuotMk D₁.IFin) (specQuotMk D₂.IFin) :=
@@ -1009,107 +957,6 @@ scoped instance isIso_infCompare : IsIso (infCompare D₁ D₂) := by unfold inf
 
 def pairCover : (pullback (es D₁) (es D₂)).OpenCover :=
   Scheme.Pullback.openCoverOfBase (fibreCover D₁) (es D₁) (es D₂)
-
-theorem isReduced_pullback_es
-    (hFin : _root_.IsReduced
-      ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ (D₁.IFin ⊔ D₂.IFin)))
-    (hInf : _root_.IsReduced
-      ((↥(chartAlgInf R F j) ⊗[R] κ) ⧸ (D₁.IInf ⊔ D₂.IInf))) :
-    IsReduced (pullback (es D₁) (es D₂)) := by
-  haveI : ∀ i, IsReduced ((pairCover D₁ D₂).X i) := by
-    rintro (_ | _)
-    · change IsReduced (pullback (pullback.snd (es D₁) (gInf D₁)) (pullback.snd (es D₂) (gInf D₂)))
-      haveI := (isReduced_pullback_spec_quotient_iff
-        D₁.IInf D₂.IInf).mpr hInf
-      exact isReduced_of_isOpenImmersion (infCompare D₁ D₂)
-    · change IsReduced (pullback (pullback.snd (es D₁) (gFin D₁)) (pullback.snd (es D₂) (gFin D₂)))
-      haveI := (isReduced_pullback_spec_quotient_iff
-        D₁.IFin D₂.IFin).mpr hFin
-      exact isReduced_of_isOpenImmersion (finCompare D₁ D₂)
-  exact IsReduced.of_openCover _ (pairCover D₁ D₂)
-
-theorem ker_sup_ker_le_of_mem_range (w : PInf D₁)
-    (h₁ : (gInf D₁).base w ∈ Set.range (es D₁).base) (h₂ : (gInf D₁).base w ∈ Set.range (es D₂).base) :
-    D₁.IInf ⊔ D₂.IInf ≤ ((isoInf D₁).hom.base w).asIdeal := by
-  refine sup_le ?_ ?_
-  · exact (mem_range_φInf_iff D₁ w).mp ((gInf_mem_range_es_iff D₁ w).mp h₁)
-  · exact (mem_range_φInf_iff D₂ w).mp ((gInf_mem_range_es_iff D₂ w).mp h₂)
-
-theorem fst_mem_range_ι₀
-    (hmid : ∀ 𝔮 : PrimeSpectrum (↥(chartAlgInf R F j) ⊗[R] κ),
-      D₁.IInf ⊔ D₂.IInf ≤ 𝔮.asIdeal →
-        (jInvChartInf R F j ⊗ₜ[R] (1 : κ)) ∉ 𝔮.asIdeal)
-    (p : ↥(pullback (es D₁) (es D₂))) :
-    (pullback.fst (es D₁) (es D₂)).base p ∈ Set.range (ι₀ κ t).base := by
-  rw [← es_fst_mem_range_ιFin_iff D₁]
-  let z : ↥(pullback (toBase R F j) (baseMap R κ)) :=
-    (es D₁).base ((pullback.fst (es D₁) (es D₂)).base p)
-  have hz₁ : z ∈ Set.range (es D₁).base := ⟨_, rfl⟩
-  have hz₂ : z ∈ Set.range (es D₂).base := by
-    refine ⟨(pullback.snd (es D₁) (es D₂)).base p, ?_⟩
-    change (pullback.snd (es D₁) (es D₂) ≫ es D₂).base p = (pullback.fst (es D₁) (es D₂) ≫ es D₁).base p
-    rw [pullback.condition]
-  change (pullback.fst (toBase R F j) (baseMap R κ)).base z ∈ Set.range (ιFin R F j).base
-  rcases mem_range_ιFin_or_mem_range_ιInf R F j ((pullback.fst (toBase R F j) (baseMap R κ)).base z)
-    with hx | hx
-  · exact hx
-  ·
-    have hzg : z ∈ Set.range (gInf D₁).base := by rw [range_gInf]; exact hx
-    obtain ⟨w, hw⟩ := hzg
-    rw [← hw] at hz₁ hz₂ ⊢
-    have hle := ker_sup_ker_le_of_mem_range D₁ D₂ w hz₁ hz₂
-    have hj := hmid _ hle
-
-    have hcond : (pullback.fst (toBase R F j) (baseMap R κ)).base ((gInf D₁).base w) =
-        (TwoChartIntegralModel.ιInf R F j).base
-          ((pullback.fst (TwoChartIntegralModel.ιInf R F j)
-            (pullback.fst (toBase R F j) (baseMap R κ))).base w) := by
-      change (gInf D₁ ≫ pullback.fst (toBase R F j) (baseMap R κ)).base w =
-        (pullback.fst (TwoChartIntegralModel.ιInf R F j) (pullback.fst (toBase R F j) (baseMap R κ)) ≫
-          TwoChartIntegralModel.ιInf R F j).base w
-      rw [pullback.condition]
-    rw [hcond, tc_ιInf_mem_range_ιFin_iff]
-    have hw : (pullback.fst (TwoChartIntegralModel.ιInf R F j)
-        (pullback.fst (toBase R F j) (baseMap R κ))).base w =
-        (Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom :
-          ↥(chartAlgInf R F j) →+* ↥(chartAlgInf R F j) ⊗[R] κ))).base ((isoInf D₁).hom.base w) := by
-      change _ = ((isoInf D₁).hom ≫ Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom)).base w
-      rw [isoInf_hom_SpecMap_includeLeft]
-    rw [hw]
-    exact hj
-
-theorem natCard_pullback_es
-    (hmid : ∀ 𝔮 : PrimeSpectrum (↥(chartAlgInf R F j) ⊗[R] κ),
-      D₁.IInf ⊔ D₂.IInf ≤ 𝔮.asIdeal →
-        (jInvChartInf R F j ⊗ₜ[R] (1 : κ)) ∉ 𝔮.asIdeal) :
-    Nat.card ↥(pullback (es D₁) (es D₂)) =
-      Nat.card (PrimeSpectrum
-        ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ (D₁.IFin ⊔ D₂.IFin))) := by
-
-  let m : pullback (pullback.snd (es D₁) (gFin D₁)) (pullback.snd (es D₂) (gFin D₂)) ⟶
-      pullback (es D₁) (es D₂) :=
-    pullback.map _ _ _ _ (pullback.fst _ _) (pullback.fst _ _) (gFin D₁)
-      pullback.condition.symm pullback.condition.symm
-  haveI : IsOpenImmersion m := (pairCover D₁ D₂).map_prop true
-  have hsurj : Function.Surjective m.base := by
-    intro p
-    have hp : p ∈ Set.range m := by
-      rw [Scheme.Pullback.range_map]
-      refine ⟨?_, ?_⟩
-      · change (pullback.fst (es D₁) (es D₂)).base p ∈ Set.range (pullback.fst (es D₁) (gFin D₁)).base
-        rw [range_pullback_fst_gFin]
-        exact fst_mem_range_ι₀ D₁ D₂ hmid p
-      · change (pullback.snd (es D₁) (es D₂)).base p ∈ Set.range (pullback.fst (es D₂) (gFin D₂)).base
-        rw [range_pullback_fst_gFin]
-        have h := fst_mem_range_ι₀ D₂ D₁ (fun 𝔮 h𝔮 => hmid 𝔮 (by rw [sup_comm]; exact h𝔮))
-          ((pullbackSymmetry (es D₁) (es D₂)).hom.base p)
-        change ((pullbackSymmetry (es D₁) (es D₂)).hom ≫ pullback.fst (es D₂) (es D₁)).base p ∈ _ at h
-        rwa [pullbackSymmetry_hom_comp_fst] at h
-    exact hp
-  have hbij : Function.Bijective m.base := ⟨m.isOpenEmbedding.injective, hsurj⟩
-  rw [← Nat.card_eq_of_bijective _ hbij,
-    ← natCard_pullback_spec_quotient D₁.IFin D₂.IFin]
-  exact Nat.card_congr (asIso (finCompare D₁ D₂)).schemeIsoToHomeo.toEquiv
 
 end Pair
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry"
@@ -1157,10 +1004,6 @@ omit [Fact (t ≠ 0)] in
 theorem GlueDatum.isPrime_IFin (D : GlueDatum R F j κ t) : D.IFin.IsPrime :=
   RingHom.ker_isPrime D.θFin
 
-omit [Fact (t ≠ 0)] in
-theorem GlueDatum.isPrime_IInf (D : GlueDatum R F j κ t) : D.IInf.IsPrime :=
-  RingHom.ker_isPrime D.θInf
-
 def genFin (D : GlueDatum R F j κ t) : PFin D :=
   (isoFin D).inv.base ⟨D.IFin, D.isPrime_IFin⟩
 
@@ -1181,14 +1024,6 @@ theorem IFin_le_of_genFin_mem_range (h : (gFin D₁).base (genFin D₁) ∈ Set.
   have e : (isoFin D₂).hom.base (genFin D₁) = ⟨D₁.IFin, D₁.isPrime_IFin⟩ := isoFin_hom_genFin D₁
   rwa [e] at h'
 
-theorem range_es_ne (hne : D₁.IFin ≠ D₂.IFin) :
-    Set.range (es D₁).base ≠ Set.range (es D₂).base := by
-  intro heq
-  apply hne
-  refine le_antisymm ?_ ?_
-  · exact IFin_le_of_genFin_mem_range D₂ D₁ (heq ▸ gFin_genFin_mem_range_es D₂)
-  · exact IFin_le_of_genFin_mem_range D₁ D₂ (heq ▸ gFin_genFin_mem_range_es D₁)
-
 end PairCover
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry"
 
@@ -1199,76 +1034,12 @@ variable {R : Type u} [CommRing R] {F : Type u} [Field F] [Algebra R F] {j : F} 
 
 variable (D₁ D₂ : GlueDatum R F j κ t)
 
-omit [Fact (t ≠ 0)] in
-
-theorem hmid_of_sup_eq_top
-    (hsep : D₁.IInf ⊔ D₂.IInf ⊔ Ideal.span {jInvChartInf R F j ⊗ₜ[R] (1 : κ)} = ⊤) :
-    ∀ 𝔮 : PrimeSpectrum (↥(chartAlgInf R F j) ⊗[R] κ),
-      D₁.IInf ⊔ D₂.IInf ≤ 𝔮.asIdeal → (jInvChartInf R F j ⊗ₜ[R] (1 : κ)) ∉ 𝔮.asIdeal := by
-  intro 𝔮 hle hmem
-  apply 𝔮.2.ne_top
-  rw [eq_top_iff, ← hsep]
-  exact sup_le hle ((Ideal.span_singleton_le_iff_mem _).mpr hmem)
-
 abbrev mFin : pullback (pullback.snd (es D₁) (gFin D₁)) (pullback.snd (es D₂) (gFin D₂)) ⟶
     pullback (es D₁) (es D₂) :=
   pullback.map _ _ _ _ (pullback.fst _ _) (pullback.fst _ _) (gFin D₁)
     pullback.condition.symm pullback.condition.symm
 
 scoped instance isOpenImmersion_mFin : IsOpenImmersion (mFin D₁ D₂) := (pairCover D₁ D₂).map_prop true
-
-theorem surjective_mFin
-    (hmid : ∀ 𝔮 : PrimeSpectrum (↥(chartAlgInf R F j) ⊗[R] κ),
-      D₁.IInf ⊔ D₂.IInf ≤ 𝔮.asIdeal → (jInvChartInf R F j ⊗ₜ[R] (1 : κ)) ∉ 𝔮.asIdeal) :
-    Function.Surjective (mFin D₁ D₂).base := by
-  intro p
-  have hp : p ∈ Set.range (mFin D₁ D₂) := by
-    rw [Scheme.Pullback.range_map]
-    refine ⟨?_, ?_⟩
-    · change (pullback.fst (es D₁) (es D₂)).base p ∈ Set.range (pullback.fst (es D₁) (gFin D₁)).base
-      rw [range_pullback_fst_gFin]
-      exact fst_mem_range_ι₀ D₁ D₂ hmid p
-    · change (pullback.snd (es D₁) (es D₂)).base p ∈ Set.range (pullback.fst (es D₂) (gFin D₂)).base
-      rw [range_pullback_fst_gFin]
-      have h := fst_mem_range_ι₀ D₂ D₁ (fun 𝔮 h𝔮 => hmid 𝔮 (by rw [sup_comm]; exact h𝔮))
-        ((pullbackSymmetry (es D₁) (es D₂)).hom.base p)
-      change ((pullbackSymmetry (es D₁) (es D₂)).hom ≫ pullback.fst (es D₂) (es D₁)).base p ∈ _ at h
-      rwa [pullbackSymmetry_hom_comp_fst] at h
-  exact hp
-
-theorem isIso_mFin
-    (hmid : ∀ 𝔮 : PrimeSpectrum (↥(chartAlgInf R F j) ⊗[R] κ),
-      D₁.IInf ⊔ D₂.IInf ≤ 𝔮.asIdeal → (jInvChartInf R F j ⊗ₜ[R] (1 : κ)) ∉ 𝔮.asIdeal) :
-    IsIso (mFin D₁ D₂) :=
-  (isIso_iff_isOpenImmersion_and_epi_base _).mpr
-    ⟨inferInstance, (TopCat.epi_iff_surjective _).mpr (surjective_mFin D₁ D₂ hmid)⟩
-
-theorem isReduced_pairFin
-    (hFin : _root_.IsReduced ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ (D₁.IFin ⊔ D₂.IFin))) :
-    IsReduced (pullback (pullback.snd (es D₁) (gFin D₁)) (pullback.snd (es D₂) (gFin D₂))) := by
-  haveI := (isReduced_pullback_spec_quotient_iff D₁.IFin D₂.IFin).mpr hFin
-  exact isReduced_of_isOpenImmersion (finCompare D₁ D₂)
-
-theorem isReduced_pullback_es_of_hmid
-    (hmid : ∀ 𝔮 : PrimeSpectrum (↥(chartAlgInf R F j) ⊗[R] κ),
-      D₁.IInf ⊔ D₂.IInf ≤ 𝔮.asIdeal → (jInvChartInf R F j ⊗ₜ[R] (1 : κ)) ∉ 𝔮.asIdeal)
-    (hFin : _root_.IsReduced ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ (D₁.IFin ⊔ D₂.IFin))) :
-    IsReduced (pullback (es D₁) (es D₂)) := by
-  haveI := isReduced_pairFin D₁ D₂ hFin
-  haveI := isIso_mFin D₁ D₂ hmid
-  exact isReduced_of_isOpenImmersion (inv (mFin D₁ D₂))
-
-theorem natCard_pullback_es_of_sup_eq_top
-    (hsep : D₁.IInf ⊔ D₂.IInf ⊔ Ideal.span {jInvChartInf R F j ⊗ₜ[R] (1 : κ)} = ⊤) :
-    Nat.card ↥(pullback (es D₁) (es D₂)) =
-      Nat.card (PrimeSpectrum ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ (D₁.IFin ⊔ D₂.IFin))) :=
-  natCard_pullback_es D₁ D₂ (hmid_of_sup_eq_top D₁ D₂ hsep)
-
-theorem isReduced_pullback_es_of_sup_eq_top
-    (hsep : D₁.IInf ⊔ D₂.IInf ⊔ Ideal.span {jInvChartInf R F j ⊗ₜ[R] (1 : κ)} = ⊤)
-    (hFin : _root_.IsReduced ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ (D₁.IFin ⊔ D₂.IFin))) :
-    IsReduced (pullback (es D₁) (es D₂)) :=
-  isReduced_pullback_es_of_hmid D₁ D₂ (hmid_of_sup_eq_top D₁ D₂ hsep) hFin
 
 end PairHmid
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry"
@@ -1291,30 +1062,8 @@ theorem secChar_tmul (b : ↥(chartAlgInf R F j)) (c : κ) :
     secChar κ ψ (b ⊗ₜ[R] c) = algebraMap R κ (ψ b) * c := by
   simp [secChar, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
 
-omit [Fact (j ≠ 0)] in
-theorem secChar_comp_includeLeftRingHom :
-    (secChar κ ψ).toRingHom.comp Algebra.TensorProduct.includeLeftRingHom =
-      (algebraMap R κ).comp ψ.toRingHom := by
-  ext b
-  simp [Algebra.TensorProduct.includeLeftRingHom_apply]
-
-omit [Fact (j ≠ 0)] in
-theorem secChar_comp_includeRight :
-    (secChar κ ψ).toRingHom.comp
-        ((Algebra.TensorProduct.includeRight :
-            κ →ₐ[R] ↥(chartAlgInf R F j) ⊗[R] κ) : κ →+* ↥(chartAlgInf R F j) ⊗[R] κ) =
-      RingHom.id κ := by
-  ext c
-  simp [Algebra.TensorProduct.includeRight_apply]
-
 abbrev secInf : Spec (CommRingCat.of R) ⟶ TwoChartIntegralModel R F j :=
   Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ TwoChartIntegralModel.ιInf R F j
-
-theorem secInf_toBase : secInf ψ ≫ toBase R F j = 𝟙 _ := by
-  rw [Category.assoc, ιInf_toBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← Spec.map_id]
-  congr 1
-  ext a
-  simp
 
 variable (x : Spec (CommRingCat.of κ) ⟶ pullback (toBase R F j) (baseMap R κ))
   (hx₁ : x ≫ pullback.fst _ _ = baseMap R κ ≫ secInf ψ)
@@ -1334,84 +1083,6 @@ theorem secW_fst : secW ψ x hx₁ D ≫ pullback.fst _ _ =
 omit [Fact (t ≠ 0)] in
 @[reassoc (attr := simp)]
 theorem secW_gInf : secW ψ x hx₁ D ≫ gInf D = x := pullback.lift_snd _ _ _
-
-omit [Fact (t ≠ 0)] in
-include hx₁ hx₂ in
-
-theorem SpecMap_secChar_eq :
-    Spec.map (CommRingCat.ofHom (secChar κ ψ).toRingHom) ≫
-        (pullbackSpecIso R ↥(chartAlgInf R F j) κ).inv =
-      secW ψ x hx₁ D ≫
-        (pullbackRightPullbackFstIso (toBase R F j) (baseMap R κ) (TwoChartIntegralModel.ιInf R F j)).hom ≫
-          (pullback.congrHom (ιInf_toBase R F j) rfl).hom := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, pullbackSpecIso_inv_fst, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-      secChar_comp_includeLeftRingHom, CommRingCat.ofHom_comp, Spec.map_comp]
-    simp only [Category.assoc, pullback.congrHom_hom, pullback.lift_fst, Category.comp_id,
-      pullbackRightPullbackFstIso_hom_fst, secW_fst]
-  · rw [Category.assoc, pullbackSpecIso_inv_snd, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
-      secChar_comp_includeRight, CommRingCat.ofHom_id]
-    simp only [Category.assoc, pullback.congrHom_hom, pullback.lift_snd, Category.comp_id,
-      pullbackRightPullbackFstIso_hom_snd, secW_gInf_assoc, hx₂]
-    exact Spec.map_id _
-
-omit [Fact (t ≠ 0)] in
-include hx₁ hx₂ in
-theorem secW_isoInf :
-    secW ψ x hx₁ D ≫ (isoInf D).hom = Spec.map (CommRingCat.ofHom (secChar κ ψ).toRingHom) := by
-  calc secW ψ x hx₁ D ≫ (isoInf D).hom
-      = (secW ψ x hx₁ D ≫
-          (pullbackRightPullbackFstIso (toBase R F j) (baseMap R κ) (TwoChartIntegralModel.ιInf R F j)).hom ≫
-            (pullback.congrHom (ιInf_toBase R F j) rfl).hom) ≫
-          (pullbackSpecIso R ↥(chartAlgInf R F j) κ).hom := by
-        simp only [isoInf, Iso.trans_hom, Category.assoc]
-    _ = (Spec.map (CommRingCat.ofHom (secChar κ ψ).toRingHom) ≫
-          (pullbackSpecIso R ↥(chartAlgInf R F j) κ).inv) ≫
-          (pullbackSpecIso R ↥(chartAlgInf R F j) κ).hom := by rw [SpecMap_secChar_eq ψ x hx₁ hx₂ D]
-    _ = Spec.map (CommRingCat.ofHom (secChar κ ψ).toRingHom) := by
-        rw [Category.assoc, Iso.inv_hom_id, Category.comp_id]
-
-omit [Fact (t ≠ 0)] in
-include hx₁ hx₂ in
-
-theorem isoInf_secW_asIdeal (pt : Spec (CommRingCat.of κ)) :
-    ((isoInf D).hom.base ((secW ψ x hx₁ D).base pt)).asIdeal =
-      RingHom.ker (secChar κ ψ).toRingHom := by
-  have h : (isoInf D).hom.base ((secW ψ x hx₁ D).base pt) =
-      (Spec.map (CommRingCat.ofHom (secChar κ ψ).toRingHom)).base pt := by
-    change (secW ψ x hx₁ D ≫ (isoInf D).hom).base pt = _
-    rw [secW_isoInf ψ x hx₁ hx₂ D]
-  have hpt : pt.asIdeal = ⊥ := Ideal.eq_bot_of_prime _
-  rw [h, RingHom.ker_eq_comap_bot, ← hpt]
-  rfl
-
-include hx₁ hx₂ in
-
-theorem mem_range_es_iff_IInf_le_ker_secChar (pt : Spec (CommRingCat.of κ)) :
-    x.base pt ∈ Set.range (es D).base ↔ D.IInf ≤ RingHom.ker (secChar κ ψ).toRingHom := by
-  have hw : x.base pt = (gInf D).base ((secW ψ x hx₁ D).base pt) := by
-    change _ = (secW ψ x hx₁ D ≫ gInf D).base pt
-    rw [secW_gInf]
-  rw [hw, gInf_mem_range_es_iff_IInf_le, isoInf_secW_asIdeal ψ x hx₁ hx₂ D pt]
-
-include hx₁ hx₂ in
-
-theorem range_subset_range_es_iff :
-    Set.range x.base ⊆ Set.range (es D).base ↔ D.IInf ≤ RingHom.ker (secChar κ ψ).toRingHom := by
-  let pt₀ : Spec (CommRingCat.of κ) := ⟨⊥, Ideal.isPrime_bot⟩
-  constructor
-  · intro h
-    exact (mem_range_es_iff_IInf_le_ker_secChar ψ x hx₁ hx₂ D pt₀).mp (h ⟨pt₀, rfl⟩)
-  · rintro h _ ⟨pt, rfl⟩
-    exact (mem_range_es_iff_IInf_le_ker_secChar ψ x hx₁ hx₂ D pt).mpr h
-
-include hx₁ hx₂ in
-
-theorem disjoint_range_es_of_not_le (h : ¬ D.IInf ≤ RingHom.ker (secChar κ ψ).toRingHom) :
-    Disjoint (Set.range x.base) (Set.range (es D).base) := by
-  refine Set.disjoint_left.mpr ?_
-  rintro _ ⟨pt, rfl⟩ hmem
-  exact h ((mem_range_es_iff_IInf_le_ker_secChar ψ x hx₁ hx₂ D pt).mp hmem)
 
 end Sec
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry"
@@ -1476,13 +1147,6 @@ def tX : ↥(chartRing κ ({RatFunc.X} : Set (RatFunc κ))) := tChart κ (RatFun
 
 @[scoped simp] theorem coe_tX : (tX κ : RatFunc κ) = RatFunc.X := rfl
 
-theorem eq_aeval_tX (y : ↥(chartRing κ ({RatFunc.X} : Set (RatFunc κ)))) :
-    ∃ f : κ[X], y = Polynomial.aeval (tX κ) f := by
-  obtain ⟨f, hf⟩ := (mem_chartRing_X_iff κ y).mp y.2
-  refine ⟨f, Subtype.ext ?_⟩
-  rw [← hf, ← aeval_X_eq_algebraMap]
-  exact Polynomial.aeval_algHom_apply ((chartRing κ ({RatFunc.X} : Set (RatFunc κ))).val) (tX κ) f
-
 end ChartRing
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry"
 
@@ -1542,15 +1206,9 @@ theorem σ_Xinv : σ κ (RatFunc.X : RatFunc κ)⁻¹ = RatFunc.X := σHom_Xinv 
 @[scoped simp]
 theorem σ_σ (x : RatFunc κ) : σ κ (σ κ x) = x := σHom_σHom κ x
 
-theorem σ_symm : (σ κ).symm = σ κ := rfl
-
 theorem σ_aeval_X (f : κ[X]) :
     σ κ (Polynomial.aeval (RatFunc.X : RatFunc κ) f) = Polynomial.aeval ((RatFunc.X : RatFunc κ)⁻¹) f := by
   rw [σ_apply, ← Polynomial.aeval_algHom_apply, σHom_X]
-
-theorem σ_aeval_Xinv (f : κ[X]) :
-    σ κ (Polynomial.aeval ((RatFunc.X : RatFunc κ)⁻¹) f) = Polynomial.aeval (RatFunc.X : RatFunc κ) f := by
-  rw [σ_apply, ← Polynomial.aeval_algHom_apply, σHom_Xinv]
 
 theorem map_mem_chartRing {L : Type} [Field L] [Algebra κ L] (e : L →ₐ[κ] L) (S : Set L)
     {x : L} (hx : x ∈ chartRing κ S) : e x ∈ chartRing κ (e '' S) := by
@@ -1582,14 +1240,6 @@ def tXinv : ↥(chartRing κ ({(RatFunc.X : RatFunc κ)⁻¹} : Set (RatFunc κ)
   tChart κ ((RatFunc.X : RatFunc κ)⁻¹)
 
 @[scoped simp] theorem coe_tXinv : (tXinv κ : RatFunc κ) = (RatFunc.X : RatFunc κ)⁻¹ := rfl
-
-theorem eq_aeval_tXinv (y : ↥(chartRing κ ({(RatFunc.X : RatFunc κ)⁻¹} : Set (RatFunc κ)))) :
-    ∃ f : κ[X], y = Polynomial.aeval (tXinv κ) f := by
-  obtain ⟨f, hf⟩ := (mem_chartRing_Xinv_iff κ y).mp y.2
-  refine ⟨f, Subtype.ext ?_⟩
-  rw [← hf]
-  exact Polynomial.aeval_algHom_apply
-    ((chartRing κ ({(RatFunc.X : RatFunc κ)⁻¹} : Set (RatFunc κ))).val) (tXinv κ) f
 
 end InvChart
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry"
@@ -1636,9 +1286,6 @@ theorem Θ_eq (z : κ ⊗[ℤ] A) :
 
 def Θqinv : κ[X] →ₐ[κ] κ ⊗[ℤ] B := Polynomial.aeval ((1 : κ) ⊗ₜ[ℤ] e.symm Polynomial.X)
 
-theorem Θqinv_C (a : κ) : Θqinv p κ e (Polynomial.C a) = a ⊗ₜ[ℤ] (1 : B) := by
-  rw [Θqinv, Polynomial.aeval_C, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self_apply]
-
 theorem Θqinv_ψq (b : B) : Θqinv p κ e (ψq p κ e b) = (1 : κ) ⊗ₜ[ℤ] b := by
 
   obtain ⟨q, rfl⟩ : ∃ q : (ZMod p)[X], e.symm q = b := ⟨e b, e.symm_apply_apply b⟩
@@ -1671,50 +1318,6 @@ theorem Θq_injective : Function.Injective (Θq p κ e) := by
 
 variable (hinj : Function.Injective (Polynomial.aeval t : κ[X] →ₐ[κ] RatFunc κ))
   (hchart : ∀ x : RatFunc κ, x ∈ chartRing κ ({t} : Set (RatFunc κ)) ↔ ∃ f : κ[X], Polynomial.aeval t f = x)
-
-theorem Θq_comp_Θqinv : (Θq p κ e).comp (Θqinv p κ e) = AlgHom.id κ _ := by
-  apply Polynomial.algHom_ext
-  show Θq p κ e (Θqinv p κ e Polynomial.X) = Polynomial.X
-  rw [Θqinv, Polynomial.aeval_X, Θq_tmul, Polynomial.C_1, one_mul, ψq, RingHom.comp_apply,
-    RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, e.apply_symm_apply, Polynomial.coe_mapRingHom, Polynomial.map_X]
-
-theorem Θq_surjective : Function.Surjective (Θq p κ e) := by
-  intro f
-  exact ⟨Θqinv p κ e f, by rw [← AlgHom.comp_apply, Θq_comp_Θqinv, AlgHom.id_apply]⟩
-
-def θP : κ ⊗[ℤ] A →+* κ[X] :=
-  (Θq p κ e).toRingHom.comp (Algebra.TensorProduct.map (AlgHom.id ℤ κ) (πₐ π)).toRingHom
-
-theorem θP_tmul (a : κ) (b : A) : θP p κ π e (a ⊗ₜ[ℤ] b) = Polynomial.C a * (e (π b)).map (algebraMap (ZMod p) κ) := by
-  show Θq p κ e (Algebra.TensorProduct.map (AlgHom.id ℤ κ) (πₐ π) (a ⊗ₜ[ℤ] b)) = _
-  rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Θq_tmul]
-  rfl
-
-theorem Θ_eq_aeval_θP (z : κ ⊗[ℤ] A) : Θ p κ π e t z = Polynomial.aeval t (θP p κ π e z) := Θ_eq p κ π e t z
-
-theorem ker_θP (hπ : Function.Surjective π) :
-    RingHom.ker (θP p κ π e) = (RingHom.ker π).map (Algebra.TensorProduct.includeRight (R := ℤ) (A := κ) (B := A)) := by
-  have hker : RingHom.ker (Algebra.TensorProduct.map (AlgHom.id ℤ κ) (πₐ π)) =
-      (RingHom.ker (πₐ π)).map (Algebra.TensorProduct.includeRight (R := ℤ) (A := κ) (B := A)) :=
-    Algebra.TensorProduct.lTensor_ker (πₐ π) hπ
-  ext z
-  rw [RingHom.mem_ker]
-  show Θq p κ e (Algebra.TensorProduct.map (AlgHom.id ℤ κ) (πₐ π) z) = 0 ↔ _
-  rw [map_eq_zero_iff _ (Θq_injective p κ e), ← RingHom.mem_ker, hker]
-  rfl
-
-theorem θP_surjective (hπ : Function.Surjective π) : Function.Surjective (θP p κ π e) := by
-  intro f
-  obtain ⟨w, rfl⟩ := Θq_surjective p κ e f
-  induction w using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
-  | tmul a b =>
-      obtain ⟨b₀, rfl⟩ := hπ b
-      exact ⟨a ⊗ₜ b₀, rfl⟩
-  | add x y hx hy =>
-      obtain ⟨x₀, hx₀⟩ := hx
-      obtain ⟨y₀, hy₀⟩ := hy
-      exact ⟨x₀ + y₀, by rw [map_add, hx₀, hy₀, map_add]⟩
 
 include hinj in
 
@@ -2125,8 +1728,6 @@ private def _root_.BranchData.datum : GLUECI.GlueDatum ℤ F j κ (RatFunc.X : R
     (θFin_surjective p κ j 𝔭 e) (θInf_surjective p κ j 𝔭 e m hej hgen)
 
 p2m_export "BranchData" "datum"
-theorem datum_m : (datum p κ j 𝔭 e m hm hej hgen).m = m := rfl
-
 theorem comap_comm_map_includeRight {A : Type} [CommRing A] (I : Ideal A) :
     (I.map (Algebra.TensorProduct.includeRight (R := ℤ) (A := κ) (B := A))).comap
         (Algebra.TensorProduct.comm ℤ A κ).toRingHom =
@@ -2191,15 +1792,6 @@ theorem tmul_mem_ker_θFin_iff (a : ↥(chartAlgFin ℤ F j)) :
     map_eq_zero_iff _ (hinj_X κ), Polynomial.map_eq_zero_iff (algebraMap (ZMod p) κ).injective,
     map_eq_zero_iff _ e.injective, Ideal.Quotient.eq_zero_iff_mem]
 
-theorem tmul_mem_ker_θInf_iff (a' : ↥(chartAlgInf ℤ F j)) :
-    a' ⊗ₜ[ℤ] (1 : κ) ∈ RingHom.ker (datum p κ j 𝔭 e m hm hej hgen).θInf ↔ a' ∈ RingHom.ker (ρ₀' p j 𝔭 e m hej) := by
-  rw [RingHom.mem_ker, RingHom.mem_ker]
-  show GLUECI.θI (θInf p κ j 𝔭 e m hej hgen) (a' ⊗ₜ[ℤ] (1 : κ)) = 0 ↔ ρ₀' p j 𝔭 e m hej a' = 0
-  rw [← RingHom.mem_ker (f := ρ₀' p j 𝔭 e m hej)]
-  rw [GLUECI.θI_tmul, ← ZeroMemClass.coe_eq_zero, coe_θInf_tmul,
-    map_eq_zero_iff _ (aeval_Xinv_injective κ), Polynomial.map_eq_zero_iff (algebraMap (ZMod p) κ).injective,
-    map_eq_zero_iff _ (e' p j 𝔭 e m hej hgen).injective, Ideal.Quotient.eq_zero_iff_mem]
-
 theorem mem_ker_ρ₀'_iff_mem_nonunits (W : ValuationSubring F)
     (h𝔭 : ∀ a : ↥(chartAlgFin ℤ F j), a ∈ 𝔭 ↔ ((a : F) ∈ W.nonunits))
     (hjW : j ∈ W) (hjW' : j⁻¹ ∈ W) (a' : ↥(chartAlgInf ℤ F j)) :
@@ -2223,39 +1815,6 @@ theorem mem_ker_ρ₀'_iff_mem_nonunits (W : ValuationSubring F)
     have h := (W.valuation_le_one_iff j⁻¹).mpr hjW'
     rwa [map_inv₀, inv_le_one₀ (zero_lt_iff.mpr hj0)] at h
   rw [hv1, one_pow, mul_one]
-
-def θpoly : ↥(chartAlgFin ℤ F j) ⊗[ℤ] κ →+* κ[X] :=
-  (θP p κ (Ideal.Quotient.mk 𝔭) e).comp (Algebra.TensorProduct.comm ℤ ↥(chartAlgFin ℤ F j) κ).toRingHom
-
-omit [Fact (j ≠ 0)] in
-theorem θpoly_tmul (b : ↥(chartAlgFin ℤ F j)) (c : κ) :
-    θpoly p κ j 𝔭 e (b ⊗ₜ[ℤ] c) = Polynomial.C c * (e (Ideal.Quotient.mk 𝔭 b)).map (algebraMap (ZMod p) κ) := by
-  show θP p κ (Ideal.Quotient.mk 𝔭) e ((Algebra.TensorProduct.comm ℤ ↥(chartAlgFin ℤ F j) κ) (b ⊗ₜ[ℤ] c)) = _
-  rw [Algebra.TensorProduct.comm_tmul, θP_tmul]
-
-omit [Fact (j ≠ 0)] in
-theorem θpoly_tmul_one (b : ↥(chartAlgFin ℤ F j)) :
-    θpoly p κ j 𝔭 e (b ⊗ₜ[ℤ] (1 : κ)) = (e (Ideal.Quotient.mk 𝔭 b)).map (algebraMap (ZMod p) κ) := by
-  rw [θpoly_tmul, Polynomial.C_1, one_mul]
-
-omit [Fact (j ≠ 0)] in
-theorem θpoly_surjective : Function.Surjective (θpoly p κ j 𝔭 e) :=
-  (θP_surjective p κ _ e Ideal.Quotient.mk_surjective).comp (Algebra.TensorProduct.comm ℤ _ κ).surjective
-
-omit [Fact (j ≠ 0)] in
-theorem ker_θpoly :
-    RingHom.ker (θpoly p κ j 𝔭 e) =
-      𝔭.map (Algebra.TensorProduct.includeLeftRingHom (R := ℤ) (A := ↥(chartAlgFin ℤ F j)) (B := κ)) := by
-  have hk := ker_θP p κ (Ideal.Quotient.mk 𝔭) e Ideal.Quotient.mk_surjective
-  rw [Ideal.mk_ker] at hk
-  rw [θpoly, ← RingHom.comap_ker]
-  erw [hk]
-  try exact comap_comm_map_includeRight κ 𝔭
-
-theorem coe_datum_θFin (z : ↥(chartAlgFin ℤ F j) ⊗[ℤ] κ) :
-    ((datum p κ j 𝔭 e m hm hej hgen).θFin z : RatFunc κ) = Polynomial.aeval (RatFunc.X : RatFunc κ) (θpoly p κ j 𝔭 e z) := by
-  show ((θFin p κ j 𝔭 e ((Algebra.TensorProduct.comm ℤ ↥(chartAlgFin ℤ F j) κ) z)) : RatFunc κ) = _
-  exact (Θ_eq_aeval_θP p κ (Ideal.Quotient.mk 𝔭) e (RatFunc.X : RatFunc κ) _)
 
 end BranchData
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.AlgebraicGeometry P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.TensorAdapt P2MW.S_ModularCurve_DRModel_exists_curveModel_closedImmersion_pair_pFibre_cover_levelSet_singleton.BranchData"
@@ -2297,10 +1856,6 @@ def chartEquiv (ht : Transcendental κ t)
     (hchart : ∀ x : L, x ∈ chartRing κ ({t} : Set L) ↔ ∃ f : κ[X], Polynomial.aeval t f = x) :
     κ[X] ≃ₐ[κ] ↥(chartRing κ ({t} : Set L)) :=
   AlgEquiv.ofBijective (aevalChart κ t) ⟨aevalChart_injective κ t ht, aevalChart_surjective κ t hchart⟩
-
-theorem chartEquiv_apply (ht : Transcendental κ t)
-    (hchart : ∀ x : L, x ∈ chartRing κ ({t} : Set L) ↔ ∃ f : κ[X], Polynomial.aeval t f = x) (f : κ[X]) :
-    chartEquiv κ t ht hchart f = Polynomial.aeval (tChart κ t) f := rfl
 
 theorem isMaximal_span_X_sub_C (a : κ) :
     (Ideal.span {Polynomial.X - Polynomial.C a} : Ideal κ[X]).IsMaximal :=
@@ -2835,17 +2390,6 @@ theorem map_le_or_map_le_of_minimalPrimes {R : Type*} [CommRing R] {A : Type*} [
 theorem not_le_of_mem_minimalPrimes {A : Type*} [CommRing A] {I 𝔭 𝔭' : Ideal A}
     (h : 𝔭 ∈ I.minimalPrimes) (h' : 𝔭' ∈ I.minimalPrimes) (hne : 𝔭 ≠ 𝔭') : ¬ 𝔭' ≤ 𝔭 :=
   fun hle => hne (le_antisymm (h.2 h'.1 hle) hle)
-
-theorem ne_of_ncard_minimalPrimes {A : Type*} [CommRing A] {I I₁ I₂ : Ideal A}
-    (hmin : ∀ 𝔭 : Ideal A, 𝔭 ∈ I.minimalPrimes → 𝔭 = I₁ ∨ 𝔭 = I₂) (hcard : I.minimalPrimes.ncard = 2) : I₁ ≠ I₂ := by
-  intro heq
-  have hsub : I.minimalPrimes ⊆ {I₁} := fun 𝔭 h𝔭 => by
-    rcases hmin 𝔭 h𝔭 with rfl | rfl
-    · rfl
-    · exact heq.symm
-  have := Set.ncard_le_ncard hsub (Set.finite_singleton _)
-  rw [hcard, Set.ncard_singleton] at this
-  omega
 
 theorem exists_pair_of_ncard_eq_two {α : Type*} {s : Set α} {P Q : α → Prop} (hcard : s.ncard = 2)
     (hmem : ∀ x ∈ s, P x ∨ Q x) (hP : ∀ x y, P x → P y → x = y) (hQ : ∀ x y, Q x → Q y → x = y) :

@@ -70,28 +70,6 @@ section Transfer
 
 variable (F : Type) [Field F] [NumberField F]
 
-theorem isCuspSubrep_iff_of_productionPinsOf (D : Set (AdelicGL2 (𝓞 F) F))
-    (U U' : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
-    (gen gen' : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F) (B : Set (AdeleRing (𝓞 F) F))
-    (ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ) (V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) :
-    IsCuspSubrep F (productionPinsOf F D U gen B) ξ V ↔ IsCuspSubrep F (productionPinsOf F D U' gen' B) ξ V :=
-  ⟨fun h => ⟨h.le, h.rightTranslate_fin_mem, h.rightTranslate_arch_mem, h.rightConv_mem⟩,
-   fun h => ⟨h.le, h.rightTranslate_fin_mem, h.rightTranslate_arch_mem, h.rightConv_mem⟩⟩
-
-theorem isCuspConstituent_iff_of_productionPinsOf (D : Set (AdelicGL2 (𝓞 F) F))
-    (U U' : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
-    (gen gen' : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F) (B : Set (AdeleRing (𝓞 F) F))
-    (ξ : (⊤ : Subgroup (AdeleRing (𝓞 F) F)ˣ) →* ℂˣ) (V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) :
-    IsCuspConstituent F (productionPinsOf F D U gen B) ξ V ↔
-      IsCuspConstituent F (productionPinsOf F D U' gen' B) ξ V := by
-  constructor
-  · rintro ⟨h1, h2, h3⟩
-    exact ⟨(isCuspSubrep_iff_of_productionPinsOf F D U U' gen gen' B ξ V).1 h1, h2,
-      fun W hW hle => h3 W ((isCuspSubrep_iff_of_productionPinsOf F D U U' gen gen' B ξ W).2 hW) hle⟩
-  · rintro ⟨h1, h2, h3⟩
-    exact ⟨(isCuspSubrep_iff_of_productionPinsOf F D U U' gen gen' B ξ V).2 h1, h2,
-      fun W hW hle => h3 W ((isCuspSubrep_iff_of_productionPinsOf F D U U' gen gen' B ξ W).1 hW) hle⟩
-
 theorem isotypicCuspSubmodule_le_levelInvariantSubmodule (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
     (N : Ideal (𝓞 F)) (S : Finset (HeightOneSpectrum (𝓞 F))) (Φ : HeckeEigensystem F ℂ) :
     isotypicCuspSubmodule F pins ξ N S Φ ≤ levelInvariantSubmodule F pins N :=
@@ -101,10 +79,6 @@ end Transfer
 
 noncomputable abbrev pinsP (K : Type) [Field K] [NumberField K] (D : Set (AdelicGL2 (𝓞 K) K)) : CarrierPins K :=
   productionPinsOf K D (fun M => principalLevel (𝓞 K) K M ⊓ finiteAdelicGL2Subgroup K)
-    (fun v => heckeGen (𝓞 K) K v) (adelicBox K)
-
-noncomputable abbrev pins1 (K : Type) [Field K] [NumberField K] (D : Set (AdelicGL2 (𝓞 K) K)) : CarrierPins K :=
-  productionPinsOf K D (fun M => levelOne (𝓞 K) K M ⊓ finiteAdelicGL2Subgroup K)
     (fun v => heckeGen (𝓞 K) K v) (adelicBox K)
 
 set_option maxHeartbeats 6400000 in

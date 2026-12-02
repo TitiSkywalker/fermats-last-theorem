@@ -156,9 +156,6 @@ noncomputable def theta (m : Fin S.s) (k : ℕ) : AffHom (S.K k) (S.K (k + 1)) w
   app_smul U f x := S.thetaFun_sectionSmul m k U f x
   naturality h := LinearMap.ext fun x => S.thetaFun_res m k h x
 
-theorem theta_app (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1) :
-    (S.theta m k).app U x = S.thetaFun m k U x := rfl
-
 theorem j_theta (m : Fin S.s) (k : ℕ) (U : V.affineOpens) (x : (S.K k).obj U.1)
     {y : (S.F (k + 1 + 1)).obj U.1} (hy : (S.φ (k + 1)).app U y = (S.j k).app U x) :
     (S.j (k + 1)).app U ((S.theta m k).app U x) = S.g m • y :=

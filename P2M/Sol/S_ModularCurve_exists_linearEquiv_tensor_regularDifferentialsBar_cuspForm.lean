@@ -58,9 +58,6 @@ lemma hasSum_qCoeff (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : ℍ) :
     (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f) τ
   (first | exact this | simpa only [smul_eq_mul] using this | (have h__ := this; simp only [smul_eq_mul] at h__; exact h__))
 
-lemma qCoeff_zero (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) : qCoeff f 0 = 0 :=
-  CuspFormClass.qExpansion_coeff_zero f one_pos one_mem_strictPeriods
-
 lemma eq_zero_of_forall_qCoeff_eq_zero (f : CuspForm (CongruenceSubgroup.Gamma0 N) k)
     (h : ∀ n, qCoeff f n = 0) : f = 0 := by
   refine DFunLike.ext _ _ fun τ => ?_

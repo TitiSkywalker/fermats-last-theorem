@@ -50,8 +50,6 @@ def ρJ : Representation ℚ_[lam] (CuspidalType.GL2 q) (V q M' lam) :=
   (Module.End.baseChangeHom ℤ_[lam] ℚ_[lam] (TateModule lam (Jac q M')) :
       Module.End ℤ_[lam] (TateModule lam (Jac q M')) →* Module.End ℚ_[lam] (V q M' lam)).comp (tateGL2 q M' lam)
 
-theorem ρJ_apply (g : CuspidalType.GL2 q) : ρJ q M' lam g = (tateGL2 q M' lam g).baseChange ℚ_[lam] := rfl
-
 variable {q M'} in
 theorem Jac.eval_sum {ι : Type} (s : Finset ι) (f : ι → Jac q M') (ζ : Idx q) :
     (∑ i ∈ s, f i).eval ζ = ∑ i ∈ s, (f i).eval ζ := by
@@ -174,12 +172,6 @@ theorem pQ_tateEnd_slJac_baseChange (γ : SL(2, ℤ)) (ζ : Idx q) (y : V q M' l
       ρ₁ q M' lam (SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ⁻¹)) (pQ q M' lam ζ y) := by
   rw [ρ₁, ModularCurve.rationalGaloisRep_apply]
   exact baseChange_pQ_of_pT q M' lam (pT_tateEnd_slJac q M' lam γ ζ) y
-
-omit [Fact q.Prime] in
-
-theorem baseChange_mul_apply (f g : Module.End ℤ_[lam] (TateModule lam (Jac q M'))) (x : V q M' lam) :
-    (f * g).baseChange ℚ_[lam] x = f.baseChange ℚ_[lam] (g.baseChange ℚ_[lam] x) := by
-  rw [Module.End.mul_eq_comp, LinearMap.baseChange_comp, LinearMap.comp_apply]
 
 variable {q M' lam}
 
@@ -333,27 +325,6 @@ theorem residue_eq_of_residue_smul_eq (C : ComponentChart A F Fbar) (C' : Compon
   apply Subtype.ext
   show (g • f - g • f') * (g • (e : F)) = 1
   rw [← smul_sub, ← smul_mul', he', smul_one]
-
-theorem TrivialOn.conj {C : ComponentChart A F Fbar} {C' : ComponentChart A F Fbar'} {u g : SemilinearAut L F}
-    (hu : TrivialOn C u)
-    (hgint : ∀ f : F, f ∈ C'.integers ↔ g • f ∈ C.integers)
-    (hgdom : ∀ P : Place L F, P ∈ C'.dom ↔ g • P ∈ C.dom)
-    (hgplace : ∀ P ∈ C'.dom, ∀ P' ∈ C'.dom, C.placeMap (g • P) = C.placeMap (g • P') → C'.placeMap P = C'.placeMap P') :
-    TrivialOn C' (g⁻¹ * u * g) := by
-  have key : ∀ {X : Type} [MulAction (SemilinearAut L F) X] (x : X), g • (g⁻¹ * u * g) • x = u • g • x := by
-    intro X _ x
-    rw [← mul_smul, ← mul_assoc, ← mul_assoc, mul_inv_cancel, one_mul, mul_smul]
-  have hint : ∀ f : F, f ∈ C'.integers ↔ (g⁻¹ * u * g) • f ∈ C'.integers := fun f => by
-    rw [hgint, hu.int, hgint ((g⁻¹ * u * g) • f), key]
-  refine ⟨hint, fun f hf => ?_, fun P => ?_, fun P hP => ?_⟩
-  · refine residue_eq_of_residue_smul_eq C C' g hgint _ hf ?_
-    rw [residue_congr C _ ((hu.int _).mp ((hgint f).mp hf)) (key f)]
-    exact hu.res (g • f) ((hgint f).mp hf)
-  · rw [hgdom, hu.dom, hgdom ((g⁻¹ * u * g) • P), key]
-  · have hP' : (g⁻¹ * u * g) • P ∈ C'.dom := by rwa [hgdom, key, ← hu.dom, ← hgdom]
-    refine hgplace _ hP' _ hP ?_
-    rw [key]
-    exact hu.place _ ((hgdom P).mp hP)
 
 end Transport
 
@@ -634,30 +605,6 @@ theorem sum_coord_eq_zero (hGL : GL2Laws q M') (γu : ZMod q → SL(2, ℤ))
   rw [← h2]
   refine Finset.sum_congr rfl fun t _ => ?_
   rw [← hγut t, ρJ_redQ lam hGL _ (hγu t), pQ_tateEnd_slJac_baseChange]
-
-theorem kill_infty (hGL : GL2Laws q M') (𝒞 : SemistableCovering q M' A W) (hEq : 𝒞.EquivClauses)
-    (hNat : 𝒞.NaturalityClauses)
-    (S : Set ↥(SemilinearAut Qbar ↥(fieldBar q M')))
-    (hS : ∀ s ∈ S, ∀ (ζ : Idx q) (γ : SL(2, ℤ)), γ ∈ CongruenceSubgroup.Gamma0 M' →
-      s * SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ) = SemilinearAut.ofAlgAut (levelAutBar q M' ζ γ) * s)
-    (Vinv : Submodule ℚ_[lam] (V₁ q M' lam))
-    (hVinv : ∀ g : ↥(SemilinearAut Qbar ↥(fieldBar q M')), (∀ s ∈ S, s * g = g * s) →
-      ∀ x : V₁ q M' lam, x ∈ Vinv → ρ₁ q M' lam g x ∈ Vinv)
-    (red : ↥Vinv →ₗ[ℚ_[lam]]
-      ∀ i, ModularCurve.RationalTateModule lam (Pic0 (IsLocalRing.ResidueField A) (𝒞.teleFbar i)))
-    (hIG : KillEngine lam 𝒞 Vinv red)
-    (γu : ZMod q → SL(2, ℤ)) (hγu : ∀ t, γu t ∈ CongruenceSubgroup.Gamma0 M')
-    (hγut : ∀ t, redQ q (γu t) = CuspidalType.unipotent q t)
-    (y : V q M' lam) (hy : IsCusp q M' lam y) (ζ : Idx q) (hyV : pQ q M' lam ζ y ∈ Vinv) :
-    red ⟨pQ q M' lam ζ y, hyV⟩ (𝒞.eIg (lineInfty q)) = 0 := by
-  have hT : ∀ t : ZMod q, TrivialOn (𝒞.teleChart (𝒞.eIg (lineInfty q)))
-      (SemilinearAut.ofAlgAut (levelAutBar q M' ζ (γu t)⁻¹)) := fun t =>
-    trivialOn_teleChart_eIg 𝒞 _ _ (trivialOn_CIg_lineInfty 𝒞 hNat ζ (γu t) (hγu t) ⟨t, hγut t⟩)
-  exact hIG (𝒞.eIg (lineInfty q)) (fun t => SemilinearAut.ofAlgAut (levelAutBar q M' ζ (γu t)⁻¹))
-    (fun t x hx => hVinv _ (fun s hs => hS s hs ζ (γu t)⁻¹ (inv_mem (hγu t))) x hx)
-    (fun t => (hT t).int) (fun t => (hT t).res) (fun t => (hT t).dom) (fun t => (hT t).place)
-    (fun t => (exists_dom_of_equivClauses 𝒞 hEq ζ (γu t)⁻¹ (inv_mem (hγu t))).1)
-    ⟨_, hyV⟩ (sum_coord_eq_zero lam hGL γu hγu hγut y hy ζ)
 
 set_option maxHeartbeats 3200000 in
 

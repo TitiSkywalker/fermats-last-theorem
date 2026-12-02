@@ -122,8 +122,6 @@ def eig : Submodule k (k ⊗[ℤ] V) where
     show smK F k V c (a • x) = algebraMap F k c • (a • x)
     rw [LinearMap.map_smul, hx c, smul_comm]
 
-theorem mem_eig {e : k ⊗[ℤ] V} : e ∈ eig F k V ↔ ∀ c : F, smK F k V c e = algebraMap F k c • e := Iff.rfl
-
 theorem card_units_ne_zero (p : ℕ) [Fact p.Prime] [CharP F p] [CharP k p] : ((Fintype.card Fˣ : ℕ) : k) ≠ 0 := by
   obtain ⟨n, hp, hq⟩ := FiniteField.card F p
   rw [Fintype.card_units, hq]
@@ -200,8 +198,6 @@ def projOne : V →ₗ[F] k ⊗[ℤ] V where
   map_smul' c v := by
     rw [RingHom.id_apply, ← smK_tmul, proj_smK, smK_proj, algebraMap_smul]
 
-theorem projOne_apply (v : V) : projOne F k V v = proj F k V ((1 : k) ⊗ₜ[ℤ] v) := rfl
-
 def sec : k ⊗[F] V →ₗ[k] k ⊗[ℤ] V :=
   TensorProduct.AlgebraTensorModule.lift
     { toFun := fun a => a • projOne F k V
@@ -246,12 +242,6 @@ theorem sec_mem_eig (x : k ⊗[F] V) : sec F k V x ∈ eig F k V := by
 
 theorem sec_injective (hq : ((Fintype.card Fˣ : ℕ) : k) ≠ 0) : Function.Injective (sec F k V) := fun x y h => by
   rw [← quo_sec F k V hq x, ← quo_sec F k V hq y, h]
-
-theorem range_sec (hq : ((Fintype.card Fˣ : ℕ) : k) ≠ 0) : LinearMap.range (sec F k V) = eig F k V := by
-  apply le_antisymm
-  · rintro _ ⟨x, rfl⟩; exact sec_mem_eig F k V x
-  · intro e he
-    exact ⟨quo F k V e, by rw [sec_quo, proj_eq_self_of_mem F k V hq he]⟩
 
 end Core
 

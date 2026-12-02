@@ -241,14 +241,6 @@ theorem isSeparable_jqNModC (hNK : (N : K) ≠ 0) :
     rw [Polynomial.aeval_def, ← Polynomial.eval_map, hmap, eval_slice]; exact ev_jq data K
   exact hsep.of_dvd (minpoly.dvd E _ h0)
 
-theorem isIntegral_jqNModC {N : ℕ} [NeZero N] (data : ModularPolynomialData N) :
-    IsIntegral (IntermediateField.adjoin K {jqModC K}) (jqNModC K N) := by
-  set E := IntermediateField.adjoin K {jqModC K}
-  let jE : E := ⟨jqModC K, IntermediateField.mem_adjoin_simple_self K (jqModC K)⟩
-  refine ⟨slice data.Φ jE, slice_monic data.monic _, ?_⟩
-  rw [← Polynomial.aeval_def, Polynomial.aeval_def, ← Polynomial.eval_map, slice_map, eval_slice]
-  exact ev_jq data K
-
 end noroot
 
 end SepFibre

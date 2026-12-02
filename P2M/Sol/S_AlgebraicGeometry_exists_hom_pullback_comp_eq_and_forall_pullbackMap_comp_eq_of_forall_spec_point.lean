@@ -15,20 +15,6 @@ attribute [local simp] pullback.lift_fst pullback.lift_snd pullback.lift_fst_ass
 
 variable {X Y B : Scheme.{u}} (f : X ⟶ B)
 
-theorem map_map {W₁ W₂ W₃ : Scheme.{u}} (t₁ : W₁ ⟶ B) (t₂ : W₂ ⟶ B) (t₃ : W₃ ⟶ B)
-    (c : W₁ ⟶ W₂) (d : W₂ ⟶ W₃)
-    (h₁ : t₁ ≫ 𝟙 B = c ≫ t₂) (h₂ : t₂ ≫ 𝟙 B = d ≫ t₃) (h₃ : t₁ ≫ 𝟙 B = (c ≫ d) ≫ t₃) :
-    pullback.map f t₁ f t₂ (𝟙 X) c (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h₁ ≫
-      pullback.map f t₂ f t₃ (𝟙 X) d (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h₂ =
-      pullback.map f t₁ f t₃ (𝟙 X) (c ≫ d) (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h₃ := by
-  apply pullback.hom_ext <;> simp [pullback.map]
-
-theorem map_eq_lift {W₁ W₂ : Scheme.{u}} (t₁ : W₁ ⟶ B) (t₂ : W₂ ⟶ B) (d : W₁ ⟶ W₂)
-    (h : t₁ ≫ 𝟙 B = d ≫ t₂) (h' : pullback.fst f t₁ ≫ f = (pullback.snd f t₁ ≫ d) ≫ t₂) :
-    pullback.map f t₁ f t₂ (𝟙 X) d (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h =
-      pullback.lift (pullback.fst f t₁) (pullback.snd f t₁ ≫ d) h' := by
-  apply pullback.hom_ext <;> simp [pullback.map]
-
 theorem isPullback_map {W W' : Scheme.{u}} (t : W ⟶ B) (d : W' ⟶ W) (t' : W' ⟶ B) (hd : t' = d ≫ t)
     (h : t' ≫ 𝟙 B = d ≫ t) :
     IsPullback (pullback.map f t' f t (𝟙 X) d (𝟙 B) (by rw [Category.comp_id, Category.id_comp]) h)

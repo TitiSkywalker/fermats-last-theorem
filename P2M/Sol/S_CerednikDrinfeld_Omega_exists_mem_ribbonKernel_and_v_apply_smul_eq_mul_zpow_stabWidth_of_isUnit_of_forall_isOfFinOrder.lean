@@ -164,24 +164,6 @@ theorem exists_v_algebraMap_eq_zpow (hϖ : Irreducible ϖ)
   rw [Units.smul_def, Algebra.smul_def, map_mul, map_zpow₀, Valuation.map_mul, map_zpow₀,
     v_algebraMap_units_eq_one hint, one_mul]
 
-theorem v_algebraMap_le_or_one_le (hϖ : Irreducible ϖ)
-    (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
-    (hv : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 1 → IsLocalization.IsInteger R a) (a : K₀) :
-    Valued.v (algebraMap K₀ K a) ≤ Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ∨
-      1 ≤ Valued.v (algebraMap K₀ K a) := by
-  by_cases ha : a = 0
-  · left; rw [ha, map_zero, Valuation.map_zero]; exact zero_le'
-  obtain ⟨k, hk⟩ := exists_v_algebraMap_eq_zpow hϖ hint a ha
-  rw [hk]
-  have h0 := v_algebraMap_pos (K₀ := K₀) (K := K) hϖ
-  have h1 := (v_algebraMap_lt_one hϖ hv).le
-  rcases le_or_gt k 0 with hk0 | hk0
-  · exact Or.inr (one_le_zpow_of_nonpos₀ h0 h1 hk0)
-  · left
-    calc Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ^ k
-        ≤ Valued.v (algebraMap K₀ K (algebraMap R K₀ ϖ)) ^ (1 : ℤ) := zpow_le_zpow_right_of_le_one₀ h0 h1 (by omega)
-      _ = _ := zpow_one _
-
 theorem exists_pow_le_v_algebraMap_le (hϖ : Irreducible ϖ)
     (hint : ∀ a : R, Valued.v (algebraMap K₀ K (algebraMap R K₀ a)) ≤ 1)
     (hv : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 1 → IsLocalization.IsInteger R a) (a : K₀) (ha : a ≠ 0) :

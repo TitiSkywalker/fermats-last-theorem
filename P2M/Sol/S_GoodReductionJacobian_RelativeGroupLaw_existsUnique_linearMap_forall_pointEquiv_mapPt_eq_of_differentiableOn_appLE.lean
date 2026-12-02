@@ -206,11 +206,6 @@ def inducedHom : (Fin g → ℂ) →+ ((Fin g' → ℂ) ⧸ Λ'.toAddSubgroup) w
       e' (mapPt u hu (e.symm (w : (Fin g → ℂ) ⧸ Λ.toAddSubgroup)))
     rw [QuotientAddGroup.mk_add, equiv_symm_add L Λ e he, hhom, he']
 
-theorem inducedHom_apply (v : Fin g → ℂ) :
-    inducedHom L L' Λ Λ' e e' he he' u hu hhom v =
-      e' (mapPt u hu (e.symm (v : (Fin g → ℂ) ⧸ Λ.toAddSubgroup))) :=
-  rfl
-
 end scheme
 
 end BenchNK4b

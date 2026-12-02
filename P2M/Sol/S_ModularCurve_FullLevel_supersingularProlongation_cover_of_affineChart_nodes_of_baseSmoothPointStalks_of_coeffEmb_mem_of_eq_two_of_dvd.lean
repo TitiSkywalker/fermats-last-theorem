@@ -233,10 +233,6 @@ theorem not_isUnit_iff_mem_maximalIdeal (f : compositeVS v hv A) :
     ¬ IsUnit f ↔ evalHom v hv A f ∈ maximalIdeal A := by
   rw [isUnit_iff_isUnit_evalHom, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
 
-theorem mem_maximalIdeal_iff (f : compositeVS v hv A) :
-    f ∈ maximalIdeal (compositeVS v hv A) ↔ evalHom v hv A f ∈ maximalIdeal A := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_isUnit_iff_mem_maximalIdeal]
-
 end Composite
 
 end CoverLiftEd2Aux

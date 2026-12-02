@@ -22,8 +22,6 @@ def soc (χ : A →ₐ[k] k) : Submodule k A where
   zero_mem' a := by simp
   smul_mem' t {x} hx a := by rw [mul_smul_comm, hx a, smul_comm]
 
-theorem mem_soc {χ : A →ₐ[k] k} {x : A} : x ∈ soc χ ↔ ∀ a : A, a * x = χ a • x := Iff.rfl
-
 variable [FiniteDimensional k A]
 
 theorem exists_char_of_forall_scalar (J : Ideal A) {x : A} (hxJ : x ∈ J) (hx : x ≠ 0)
@@ -186,8 +184,6 @@ variable {𝒜}
 variable {v : Fin d → (Fin n → k)} (hv : Function.Bijective (colMap 𝒜 v))
 
 def colEquiv : (Fin d → 𝒜) ≃ₗ[k] (Fin n → k) := LinearEquiv.ofBijective (colMap 𝒜 v) hv
-
-theorem colEquiv_apply (c : Fin d → 𝒜) : colEquiv hv c = colMap 𝒜 v c := rfl
 
 theorem colEquiv_mul (a : 𝒜) (c : Fin d → 𝒜) :
     colEquiv hv (fun j => a * c j) = (a : Matrix (Fin n) (Fin n) k) *ᵥ colEquiv hv c :=

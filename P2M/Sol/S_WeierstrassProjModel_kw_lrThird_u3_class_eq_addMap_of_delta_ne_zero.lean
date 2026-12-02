@@ -62,11 +62,6 @@ local notation "awayι₃" i => Proj.awayι (projModelGradingCR W.toProjective)
 set_option quotPrecheck false in
 local notation "W_F" => kw_lrApt_WF W F
 
-theorem kw_lrApt_coverE_f (i : Fin 3) :
-    (coverE).f i = Proj.awayι (projModelGradingCR W.toProjective)
-      (mk₃ (X i : MvPolynomial (Fin 3) R)) (kw_pbac_mk_X_mem_one_CR R W.toProjective i) one_pos :=
-  rfl
-
 theorem kw_lrApt_coverE_f_comp_π (i : Fin 3) :
     (coverE).f i ≫ π = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective i
@@ -98,21 +93,6 @@ theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
   fin_cases i <;>
     simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
-
-open scoped WeierstrassCurve.Projective in
-
-theorem pointClass_eq_pointAtInfinity {F : Type*} [Field F]
-    {V : WeierstrassCurve.Projective F} {P : Fin 3 → F}
-    (hP : eval P V.polynomial = 0) (hPz : P 2 = 0) (hP0 : P ≠ 0) :
-    (⟦P⟧ : WeierstrassCurve.Projective.PointClass F) = ⟦![0, 1, 0]⟧ := by
-  have hx : P 0 = 0 := WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero (W' := V) hP hPz
-  have hy : P 1 ≠ 0 := by
-    intro hy
-    exact hP0 (by funext i; fin_cases i <;> assumption)
-  refine Quotient.sound ⟨Units.mk0 (P 1) hy, ?_⟩
-  funext i
-  fin_cases i <;>
-    simp [hx, hPz, Units.smul_def, Pi.smul_apply, smul_eq_mul]
 
 end PointDictionary
 
@@ -160,113 +140,6 @@ theorem kw_lrApt_chartEval_equation (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
   rw [show (W_F).polynomial = MvPolynomial.map (algebraMap R F) W.toProjective.polynomial
         from Projective.map_polynomial (W' := W.toProjective) (f := algebraMap R F),
     kw_lrApt_eval_chartEval W F i ψ, kw_lrChart_dehom_polynomial W i, map_zero]
-
-noncomputable def kw_lrApt_evalℬ (P : Fin 3 → F) (hP : (W_F).Equation P) :
-    ProjModelRingCR W.toProjective →+* F :=
-  Ideal.Quotient.lift _ (MvPolynomial.aeval P).toRingHom fun a ha => by
-    refine (Ideal.span_le.mpr ?_ : Ideal.span _ ≤ RingHom.ker _)
-      (projModelHomogeneousIdealCR_toIdeal W.toProjective ▸ ha)
-    simp only [Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker,
-      AlgHom.toRingHom_eq_coe, RingHom.coe_coe, aeval_def, ← MvPolynomial.eval_map]
-    exact (Projective.map_polynomial (W' := W.toProjective) (f := algebraMap R F)).symm ▸ hP
-
-theorem kw_lrApt_evalℬ_mk_X (P : Fin 3 → F) (hP : (W_F).Equation P) (m : Fin 3) :
-    kw_lrApt_evalℬ W F P hP (mk₃ (X m : MvPolynomial (Fin 3) R)) = P m :=
-  aeval_X _ _
-
-theorem kw_lrApt_evalℬ_comp_algebraMap (P : Fin 3 → F) (hP : (W_F).Equation P) :
-    (kw_lrApt_evalℬ W F P hP).comp (algebraMap R (ProjModelRingCR W.toProjective))
-      = algebraMap R F :=
-  RingHom.ext fun _ => aeval_C _ _
-
-theorem kw_lrApt_dehom_surjective (i : Fin 3) :
-    Function.Surjective (kw_lrChart_dehom W i) := fun x => by
-  have _ := kwLRAffinePtSetEquiv_axiomAnchor
-  obtain ⟨n, a, ha, rfl⟩ := HomogeneousLocalization.Away.mk_surjective
-    (projModelGradingCR W.toProjective) (kw_lrChart_mkX_mem_one W i) x
-  have ha' : a ∈ projModelGradingCR W.toProjective n := by simpa using ha
-  obtain ⟨p, hpmem, hpeq⟩ := (mem_quotGradingSubmodule_iff _ _).mp ha'
-  refine ⟨p, ?_⟩
-  rw [kw_lrChart_dehom_isHomogeneous W i n p ((mem_homogeneousSubmodule _ _).mp hpmem)]
-  apply HomogeneousLocalization.val_injective
-  rw [HomogeneousLocalization.Away.val_mk, HomogeneousLocalization.Away.val_mk, hpeq]
-
-noncomputable def kw_lrApt_ofVecRingHom (i : Fin 3) (P : Fin 3 → F)
-    (hP : (W_F).Equation P) (hPi : P i = 1) : (𝒜 i) →+* F :=
-  (IsLocalization.Away.lift (g := kw_lrApt_evalℬ W F P hP)
-      (mk₃ (X i : MvPolynomial (Fin 3) R))
-      ((kw_lrApt_evalℬ_mk_X W F P hP i).symm ▸ hPi ▸ isUnit_one)).comp
-    (algebraMap (𝒜 i)
-      (Localization.Away (mk₃ (X i : MvPolynomial (Fin 3) R))))
-
-theorem kw_lrApt_ofVecRingHom_comp_algebraMap (i : Fin 3) (P : Fin 3 → F)
-    (hP : (W_F).Equation P) (hPi : P i = 1) :
-    (kw_lrApt_ofVecRingHom W F i P hP hPi).comp (algebraMap R (𝒜 i)) = algebraMap R F := by
-  have _ := kwLRAffinePtSetEquiv_axiomAnchor
-  refine RingHom.ext fun r => ?_
-  simp only [RingHom.comp_apply, kw_lrApt_ofVecRingHom,
-    HomogeneousLocalization.algebraMap_apply]
-  have hval :
-      (algebraMap R (𝒜 i) r).val
-        = algebraMap (ProjModelRingCR W.toProjective)
-            (Localization.Away (mk₃ (X i : MvPolynomial (Fin 3) R)))
-            (algebraMap R (ProjModelRingCR W.toProjective) r) := rfl
-  rw [hval, IsLocalization.Away.lift, IsLocalization.lift_eq]
-  exact RingHom.congr_fun (kw_lrApt_evalℬ_comp_algebraMap W F P hP) r
-
-noncomputable def kw_lrApt_ofVec (i : Fin 3) (P : Fin 3 → F)
-    (hP : (W_F).Equation P) (hPi : P i = 1) : (𝒜 i) →ₐ[R] F :=
-  { kw_lrApt_ofVecRingHom W F i P hP hPi with
-    commutes' := RingHom.congr_fun (kw_lrApt_ofVecRingHom_comp_algebraMap W F i P hP hPi) }
-
-theorem kw_lrApt_ofVec_gen (i : Fin 3) (P : Fin 3 → F)
-    (hP : (W_F).Equation P) (hPi : P i = 1) (m : Fin 3) :
-    kw_lrApt_ofVec W F i P hP hPi (gen i m) = P m := by
-  have _ := kwLRAffinePtSetEquiv_axiomAnchor
-
-  show kw_lrApt_ofVecRingHom W F i P hP hPi (gen i m) = P m
-  unfold kw_lrApt_ofVecRingHom
-  rw [RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply]
-  have hden : (gen i m).val * algebraMap (ProjModelRingCR W.toProjective)
-      (Localization.Away (mk₃ (X i : MvPolynomial (Fin 3) R)))
-      (mk₃ (X i : MvPolynomial (Fin 3) R))
-      = algebraMap _ _ (mk₃ (X m : MvPolynomial (Fin 3) R)) := by
-    rw [kw_lrChart_gen_val, ← Localization.mk_one_eq_algebraMap,
-      ← Localization.mk_one_eq_algebraMap, Localization.mk_mul, mul_one,
-      Localization.mk_eq_mk_iff, Localization.r_iff_exists]
-    exact ⟨1, by push_cast; ring⟩
-  have hu := (kw_lrApt_evalℬ_mk_X W F P hP i).symm ▸ hPi ▸ isUnit_one
-  have hlift := congrArg
-    (IsLocalization.Away.lift (g := kw_lrApt_evalℬ W F P hP)
-      (mk₃ (X i : MvPolynomial (Fin 3) R)) hu) hden
-  rw [map_mul, IsLocalization.Away.lift_eq, IsLocalization.Away.lift_eq,
-    kw_lrApt_evalℬ_mk_X, kw_lrApt_evalℬ_mk_X, hPi, mul_one] at hlift
-  exact hlift
-
-theorem kw_lrApt_chartEval_ofVec (i : Fin 3) (P : Fin 3 → F)
-    (hP : (W_F).Equation P) (hPi : P i = 1) :
-    kw_lrApt_chartEval W F i (kw_lrApt_ofVec W F i P hP hPi) = P :=
-  funext fun m => kw_lrApt_ofVec_gen W F i P hP hPi m
-
-theorem kw_lrApt_chartEval_injective (i : Fin 3) :
-    Function.Injective (kw_lrApt_chartEval W F i) := fun ψ ψ' h => by
-  have hd : ψ.comp (dehom i) = ψ'.comp (dehom i) := by
-    rw [← kw_lrApt_aeval_chartEval, ← kw_lrApt_aeval_chartEval, h]
-  exact AlgHom.ext fun x => by
-    obtain ⟨p, rfl⟩ := kw_lrApt_dehom_surjective W i x
-    exact AlgHom.congr_fun hd p
-
-theorem kw_lrApt_ofVec_chartEval (i : Fin 3) (ψ : (𝒜 i) →ₐ[R] F) :
-    kw_lrApt_ofVec W F i (kw_lrApt_chartEval W F i ψ)
-      (kw_lrApt_chartEval_equation W F i ψ) (kw_lrApt_chartEval_self W F i ψ) = ψ := by
-
-  have h1 := kw_lrApt_aeval_chartEval W F i
-    (kw_lrApt_ofVec W F i (kw_lrApt_chartEval W F i ψ)
-      (kw_lrApt_chartEval_equation W F i ψ) (kw_lrApt_chartEval_self W F i ψ))
-  rw [kw_lrApt_chartEval_ofVec, kw_lrApt_aeval_chartEval W F i ψ] at h1
-  exact AlgHom.ext fun x => by
-    obtain ⟨p, rfl⟩ := kw_lrApt_dehom_surjective W i x
-    exact (AlgHom.congr_fun h1 p).symm
 
 end ChartClassification
 
@@ -318,15 +191,6 @@ theorem kw_lrApt_chartHom_fac (φ : SchemeHomOver (t_F) π) :
     φ.1 = Spec.map (CommRingCat.ofHom (kw_lrApt_chartHom W F φ).toRingHom)
             ≫ (coverE).f (kw_lrApt_chartIdx W F φ) :=
   (kw_lrApt_schemeHom_factor W F φ).choose_spec.choose_spec
-
-theorem kw_lrApt_factor_unique (φ : Spec (CommRingCat.of F) ⟶ E) {i : Fin 3}
-    {ψ ψ' : (𝒜 i) →ₐ[R] F}
-    (hψ : φ = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ (coverE).f i)
-    (hψ' : φ = Spec.map (CommRingCat.ofHom ψ'.toRingHom) ≫ (coverE).f i) :
-    ψ = ψ' := by
-  have h := hψ.symm.trans hψ'
-  rw [show (coverE).f i = (awayι₃ i) from rfl, cancel_mono] at h
-  exact AlgHom.ext (RingHom.congr_fun (CommRingCat.hom_ext_iff.mp (Spec.map_injective h)))
 
 theorem kw_lrApt_gen_eq_awayMk (i m : Fin 3) :
     gen i m = HomogeneousLocalization.Away.mk (projModelGradingCR W.toProjective)
@@ -429,14 +293,6 @@ section Forward
 noncomputable def kw_lrApt_toVec (φ : SchemeHomOver (t_F) π) : Fin 3 → F :=
   kw_lrApt_chartEval W F (kw_lrApt_chartIdx W F φ) (kw_lrApt_chartHom W F φ)
 
-theorem kw_lrApt_toVec_equation (φ : SchemeHomOver (t_F) π) :
-    (W_F).Equation (kw_lrApt_toVec W F φ) :=
-  kw_lrApt_chartEval_equation W F _ _
-
-theorem kw_lrApt_toVec_ne_zero (φ : SchemeHomOver (t_F) π) :
-    kw_lrApt_toVec W F φ ≠ 0 :=
-  kw_lrApt_chartEval_ne_zero W F _ _
-
 noncomputable def kw_lrApt_toPointClass (φ : SchemeHomOver (t_F) π) :
     Projective.PointClass F :=
   ⟦kw_lrApt_toVec W F φ⟧
@@ -474,12 +330,6 @@ theorem kw_lrApt_nonsingular_of_equation_of_ne_zero (hΔ : algebraMap R F W.Δ �
     refine (Affine.equation_iff_nonsingular_of_Δ_ne_zero ?_).mp ?_
     · exact (kw_lrApt_WF_Δ W F).symm ▸ hΔ
     · exact (Projective.equation_of_Z_ne_zero hPz).mp hP
-
-theorem kw_lrApt_nonsingularLift_toPointClass (hΔ : algebraMap R F W.Δ ≠ 0)
-    (φ : SchemeHomOver (t_F) π) :
-    (W_F).NonsingularLift (kw_lrApt_toPointClass W F φ) :=
-  kw_lrApt_nonsingular_of_equation_of_ne_zero W hΔ
-    (kw_lrApt_toVec_equation W F φ) (kw_lrApt_toVec_ne_zero W F φ)
 
 end Nonsingular
 
@@ -616,15 +466,6 @@ local macro "peel_bihom_R" : tactic =>
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xl_pow _ _)
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xr_pow _ _))
 
-theorem kw_lrSymBihom_lrSymX_wR : (kw_lrSym_X W).IsWeightedHomogeneous wR 2 := by
-  unfold kw_lrSym_X; peel_bihom_R
-
-theorem kw_lrSymBihom_lrSymY_wR : (kw_lrSym_Y W).IsWeightedHomogeneous wR 2 := by
-  unfold kw_lrSym_Y; peel_bihom_R
-
-theorem kw_lrSymBihom_lrSymZ_wR : (kw_lrSym_Z W).IsWeightedHomogeneous wR 2 := by
-  unfold kw_lrSym_Z; peel_bihom_R
-
 theorem kw_lrThirdBihom_X_wR : (kw_lrThird_X W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_X; peel_bihom_R
 
@@ -676,13 +517,6 @@ theorem kw_lrNineCov_aeval_lrAdd_Y (P Q : Fin 3 → F) :
 theorem kw_lrNineCov_aeval_lrAdd_Z (P Q : Fin 3 → F) :
     aeval (Sum.elim P Q) (kw_lrAdd_Z W) = -(W_F).addZ P Q := by
   simp_N1; ring
-
-theorem kw_lrNineCov_aeval_lrAdd_vec (P Q : Fin 3 → F) (k : Fin 3) :
-    aeval (Sum.elim P Q) (kw_lrAdd_vec W k) = -(W_F).addXYZ P Q k := by
-  fin_cases k
-  · exact kw_lrNineCov_aeval_lrAdd_X W F P Q
-  · exact kw_lrNineCov_aeval_lrAdd_Y W F P Q
-  · exact kw_lrNineCov_aeval_lrAdd_Z W F P Q
 
 end N1
 
@@ -766,18 +600,6 @@ theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Alg
     rw [← hsum, ← Finset.prod_pow_eq_pow_sum, ← Finset.prod_mul_distrib]
     exact Finset.prod_congr rfl fun i _ => by rw [mul_pow, ← pow_mul, Nat.mul_comm (w i) (d i)]
   rw [hprod]; exact mul_left_comm _ _ _
-
-theorem kw_lrNineCov_aeval_lrSym_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
-    aeval (Sum.elim P (u • P)) (kw_lrSym_vec W k)
-      = u ^ 2 * aeval (Sum.elim P P) (kw_lrSym_vec W k) := by
-  have hwR : (kw_lrSym_vec W k).IsWeightedHomogeneous kw_lrBihom_wR 2 := by
-    fin_cases k
-    · exact kw_lrSymBihom_lrSymX_wR W
-    · exact kw_lrSymBihom_lrSymY_wR W
-    · exact kw_lrSymBihom_lrSymZ_wR W
-  have h := kw_lrNineCov_aeval_weighted_scaling (R := R) kw_lrBihom_wR hwR u (Sum.elim P P)
-  simp only [kw_lrBihom_wR, Sum.elim_inl, Sum.elim_inr, pow_one, pow_zero, one_mul] at h
-  rw [← h]; congr 1; ext m; cases m <;> simp [Pi.smul_apply, smul_eq_mul]
 
 theorem kw_lrNineCov_aeval_lrThird_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
     aeval (Sum.elim P (u • P)) (kw_lrThird_vec W k)

@@ -234,12 +234,6 @@ theorem mul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAl
     convert h' using 1
     exact mul_neg x y₁
 
-theorem mem_localBox_inf_iff {Λ₁ Λ₂ : Submodule ℤ ℍ[ℚ, a, b]}
-    (h₁ : QuaternionAlgebra.IsOrder Λ₁) (h₂ : QuaternionAlgebra.IsOrder Λ₂)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
-    x ∈ Submodule.localBox (Λ₁ ⊓ Λ₂) v ↔ x ∈ Submodule.localBox Λ₁ v ∧ x ∈ Submodule.localBox Λ₂ v := by
-  rw [Submodule.localBox_inf Λ₁ Λ₂ h₁.fg h₁.spanTop h₂.fg h₂.spanTop v, AddSubgroup.mem_inf]
-
 theorem star_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) {x : ℍ[ℚ, a, b]}
     (hx : x ∈ Λ) : star x ∈ Λ := by
   obtain ⟨⟨t, n, ht, -⟩, -⟩ := QuaternionAlgebra.IsOrder.exists_int_trd_eq_and_nrd_eq hΛ hx
@@ -269,9 +263,6 @@ def unitOfNrd (s : ℍ[ℚ, a, b]) (r : ℚ) (hs : QuaternionAlgebra.nrd s = r) 
 
 @[scoped simp] theorem val_unitOfNrd (s : ℍ[ℚ, a, b]) (r : ℚ) (hs : QuaternionAlgebra.nrd s = r) (hr : r ≠ 0) :
     ((unitOfNrd s r hs hr : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) = s := rfl
-
-theorem val_inv_unitOfNrd (s : ℍ[ℚ, a, b]) (r : ℚ) (hs : QuaternionAlgebra.nrd s = r) (hr : r ≠ 0) :
-    (((unitOfNrd s r hs hr)⁻¹ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b]) = r⁻¹ • star s := rfl
 
 theorem uniqueness {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime] (hqq' : q' ≠ q)
     (hB : QuaternionAlgebra.IsIndefiniteRamifiedExactlyAt a b q q')

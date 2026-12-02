@@ -45,8 +45,6 @@ theorem one_add_norm_sq_pos (z : ℂ) : 0 < 1 + ‖z‖ ^ 2 := by positivity
 
 theorem one_le_one_add_norm_sq (z : ℂ) : 1 ≤ 1 + ‖z‖ ^ 2 := by nlinarith [norm_nonneg z]
 
-theorem Bc_ne_zero (z : ℂ) : Bc z ≠ 0 := Complex.ofReal_ne_zero.mpr (one_add_norm_sq_pos z).ne'
-
 theorem norm_Ec (ζ z : ℂ) : ‖Ec ζ z‖ = 1 := by
   rw [Ec, ← neg_mul, ← Complex.ofReal_neg]
   exact Complex.norm_exp_ofReal_mul_I _
@@ -126,8 +124,6 @@ def Gy (a b : ℕ) (w z : ℂ) : ℂ :=
 def cX (ζ : ℂ) : ℂ := ((4 * Real.pi * ζ.re : ℝ) : ℂ) * Complex.I
 
 def cY (ζ : ℂ) : ℂ := ((4 * Real.pi * ζ.im : ℝ) : ℂ) * Complex.I
-
-theorem F_eq_G_mul (a b : ℕ) (w ζ z : ℂ) : F a b w ζ z = G a b w z * Ec ζ z := rfl
 
 theorem mk_eq (x y : ℝ) : (⟨x, y⟩ : ℂ) = (x : ℂ) + (y : ℂ) * Complex.I := Complex.mk_eq_add_mul_I x y
 

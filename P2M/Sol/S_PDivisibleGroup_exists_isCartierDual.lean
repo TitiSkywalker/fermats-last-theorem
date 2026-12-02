@@ -78,11 +78,6 @@ theorem jAlg_comp_transition (v : ℕ) :
     jAlg G v (G.transition v a) = Hopf.nsmulAlgHom R (G.level (v + 1)) p a :=
   DFunLike.congr_fun (jAlg_comp_transition G v) a
 
-theorem transition_jAlg (v : ℕ) (b : G.level v) :
-    G.transition v (jAlg G v b) = Hopf.nsmulAlgHom R (G.level v) p b := by
-  obtain ⟨a, rfl⟩ := G.transition_surjective v b
-  rw [jAlg_transition, G.nsmulAlgHom_transition]
-
 theorem algHom_eq_of_comp_transition_eq {v : ℕ} {X : Type v} [Semiring X] [Algebra R X]
     {f g : G.level v →ₐ[R] X}
     (hfg : f.comp (G.transitionAlgHom v) = g.comp (G.transitionAlgHom v)) : f = g := by
@@ -146,10 +141,6 @@ theorem proj_comp_jAlg (v : ℕ) :
   refine AlgHom.ext fun a => ?_
   change counit (R := R) a = counit (R := R) (G.transition v a)
   rw [G.counit_transition]
-
-theorem proj_jAlg (v : ℕ) (b : G.level v) :
-    proj G v (jAlg G v b) = algebraMap R (G.level 1) (counit (R := R) b) :=
-  DFunLike.congr_fun (proj_comp_jAlg G v) b
 
 abbrev C (v : ℕ) : Subalgebra R (G.level (v + 1)) := HopfAlgebra.hopfKer (proj G v)
 

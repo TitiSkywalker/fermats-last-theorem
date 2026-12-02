@@ -198,9 +198,6 @@ def tMat (t : K₀) : GL (Fin 2) K₀ :=
 def jMat : GL (Fin 2) K₀ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(0 : K₀), 1; 1, 0] (by rw [Matrix.det_fin_two_of]; simp)
 
-theorem coe_nMat (π : K₀) (hπ : π ≠ 0) : ((nMat π hπ : GL (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) = !![1, 0; 0, π] := rfl
-theorem coe_sMat (t : K₀) : ((sMat t : GL (Fin 2) K₀) : Matrix (Fin 2) (Fin 2) K₀) = !![t, 1; 1, 0] := rfl
-
 variable (K₀)
 
 theorem zero_not_mem_upperHalfPlane : (0 : K) ∉ upperHalfPlane K₀ K := by
@@ -219,10 +216,6 @@ theorem sub_mem_upperHalfPlane {z : K} (hz : z ∈ upperHalfPlane K₀ K) (t : K
   rw [mem_upperHalfPlane_iff] at hz ⊢
   intro a ha
   exact hz (a + t) (by rw [map_add, ha, sub_add_cancel])
-
-theorem add_mem_upperHalfPlane {z : K} (hz : z ∈ upperHalfPlane K₀ K) (t : K₀) :
-    z + algebraMap K₀ K t ∈ upperHalfPlane K₀ K := by
-  simpa using sub_mem_upperHalfPlane K₀ hz (-t)
 
 theorem pmoebius_nMat (π : K₀) (hπ : π ≠ 0) {z : K} (hz : z ∈ upperHalfPlane K₀ K) :
     pmoebius K₀ (Matrix.ProjGenLinGroup.mk (nMat π hπ)) z = z * (algebraMap K₀ K π)⁻¹ := by

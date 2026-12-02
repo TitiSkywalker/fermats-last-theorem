@@ -36,10 +36,6 @@ noncomputable def toZMod (p : ℕ) {M : Type} [AddCommGroup M] [Module (ZMod p) 
   map_one' := by ext; simp
   map_mul' g h := by ext; simp
 
-omit [Finite G] [Fact p.Prime] in
-theorem toZMod_apply (p : ℕ) {M : Type} [AddCommGroup M] [Module (ZMod p) M] {inst : Module ℤ M} (σ : @Representation ℤ G M _ _ _ inst)
-    (g : G) (m : M) : toZMod p σ g m = σ g m := rfl
-
 theorem exists_isCompl_of_coprime (hG : (Nat.card G).Coprime p) {M : Type} [AddCommGroup M] {inst : Module ℤ M}
     (σ : @Representation ℤ G M _ _ _ inst) (hM : ∀ m : M, p • m = 0)
     (W : @Submodule ℤ M _ _ inst) (hW : ∀ g, W ≤ W.comap (σ g)) :
@@ -212,9 +208,6 @@ theorem nonempty_equiv_e₁ {A : Type} [AddCommGroup A] (ρ : Representation ℤ
 
 noncomputable def mulp (p : ℕ) (A : Type) [AddCommGroup A] : A →ₗ[ℤ] ↥((p : ℤ) • (⊤ : Submodule ℤ A)) :=
   LinearMap.codRestrict _ ((p : ℤ) • LinearMap.id) (fun a => Submodule.smul_mem_pointwise_smul _ _ _ Submodule.mem_top)
-
-omit [Finite G] [Fact p.Prime] in
-theorem mulp_apply_coe {A : Type} [AddCommGroup A] (a : A) : ((mulp p A a : ↥((p : ℤ) • (⊤ : Submodule ℤ A))) : A) = (p : ℤ) • a := rfl
 
 theorem main (hG : (Nat.card G).Coprime p) (n : ℕ) : ∀ (A : Type) [AddCommGroup A] [Finite A] (ρ : Representation ℤ G A)
     (h1 : ∀ g, Submodule.torsionBy ℤ A (p : ℤ) ≤ (Submodule.torsionBy ℤ A (p : ℤ)).comap (ρ g))

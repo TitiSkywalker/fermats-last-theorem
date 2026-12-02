@@ -663,9 +663,6 @@ def convOp (g : AdelicGL2 (𝓞 K) K → ℂ) (hg : Continuous g) (hgc : HasComp
     change rightConv K (c • fn φ) g = c • rightConv K (fn φ) g
     exact rightConv_smul_left c (fn φ) g)
 
-theorem fn_convOp (g : AdelicGL2 (𝓞 K) K → ℂ) (hg : Continuous g) (hgc : HasCompactSupport g)
-    (φ : Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ) : fn (convOp g hg hgc φ) = rightConv K (fn φ) g := rfl
-
 def convOpFlat (g : AdelicGL2 (𝓞 K) K → ℂ) (hg : Continuous g) (hgc : HasCompactSupport g) :
     Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ →ₗ[ℂ] Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ :=
   convOp (fun y : AdelicGL2 (𝓞 K) K => conj (g y⁻¹) * ((ideleNorm K (Matrix.GeneralLinearGroup.det y) ^ (-σ) : ℝ) : ℂ))

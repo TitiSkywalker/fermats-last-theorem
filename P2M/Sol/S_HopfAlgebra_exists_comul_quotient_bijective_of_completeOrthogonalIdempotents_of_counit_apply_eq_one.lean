@@ -61,13 +61,6 @@ theorem mk_self_eq_one (e : ι → H) (j : ι) :
     Ideal.Quotient.eq_zero_iff_mem]
   exact Ideal.subset_span rfl
 
-theorem mk_eq_zero_of_ne (he : CompleteOrthogonalIdempotents e) {j k : ι} (h : k ≠ j) :
-    Ideal.Quotient.mk (Ideal.span {1 - e j}) (e k) = 0 := by
-  rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
-  refine ⟨e k, ?_⟩
-  have h' : e j * e k = 0 := he.ortho (Ne.symm h)
-  rw [sub_mul, one_mul, h', sub_zero]
-
 theorem mk_eq_zero_iff (he : CompleteOrthogonalIdempotents e) (j : ι) (x : H) :
     Ideal.Quotient.mk (Ideal.span {1 - e j}) x = 0 ↔ e j * x = 0 := by
   rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]

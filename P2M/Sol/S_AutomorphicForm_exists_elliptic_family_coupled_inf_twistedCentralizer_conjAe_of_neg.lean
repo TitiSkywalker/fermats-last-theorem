@@ -41,13 +41,6 @@ theorem ridE_iotaE (a : ℝ) : ridE (iotaE a) = (a : ℂ) := by
 theorem ridE_symm_ofReal (a : ℝ) : ridE.symm (a : ℂ) = iotaE a := by
   rw [← ridE_iotaE, RingEquiv.symm_apply_apply]
 
-theorem iotaE_eq_algebraMap (a : ℝ) : iotaE a = algebraMap ℝ Ecx a := rfl
-
-theorem iotaE_mul (a b : ℝ) : iotaE (a * b) = iotaE a * iotaE b := by
-  rw [iotaE_eq_algebraMap, iotaE_eq_algebraMap, iotaE_eq_algebraMap, map_mul]
-
-theorem iotaE_one : iotaE 1 = 1 := rfl
-
 theorem real_smul_eq (r : ℝ) (e : Ecx) : r • e = iotaE r * e := Algebra.smul_def r e
 
 scoped instance instIsScalarTowerEcx : IsScalarTower ℝ Ecx Ecx :=
@@ -72,24 +65,6 @@ theorem ridE_sigE (e : Ecx) : ridE (sigE e) = conj (ridE e) := by
       Complex.conj_ofReal]
   | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
 
-theorem sigE_iotaE (a : ℝ) : sigE (iotaE a) = iotaE a := by
-  rw [iotaE, sigE_tmul, map_one]
-
-theorem sigE_sigE (e : Ecx) : sigE (sigE e) = e := by
-  apply ridE.injective
-  rw [ridE_sigE, ridE_sigE, Complex.conj_conj]
-
-theorem sigE_eq_self_iff (e : Ecx) : sigE e = e ↔ ∃ a : ℝ, e = iotaE a := by
-  constructor
-  · intro h
-    have h1 : conj (ridE e) = ridE e := by rw [← ridE_sigE, h]
-    refine ⟨(ridE e).re, ?_⟩
-    apply ridE.injective
-    rw [ridE_iotaE]
-    exact (Complex.conj_eq_iff_re.mp h1).symm
-  · rintro ⟨a, rfl⟩
-    exact sigE_iotaE a
-
 def lamE (l : ℂ) : Ecx := l ⊗ₜ[ℝ] (1 : ℝ)
 
 theorem ridE_lamE (l : ℂ) : ridE (lamE l) = l := by
@@ -109,24 +84,7 @@ theorem isUnit_iff_ridE_ne_zero (e : Ecx) : IsUnit e ↔ ridE e ≠ 0 := by
     have := hu.map ridE.symm
     rwa [RingEquiv.symm_apply_apply] at this
 
-theorem smul_mul_M (r : ℝ) (X Y : Mcx) : (r • X) * Y = r • (X * Y) := by
-  ext i j
-  simp only [Matrix.mul_apply, Matrix.smul_apply, real_smul_eq, Finset.mul_sum, mul_assoc]
-
-theorem mul_smul_M (r : ℝ) (X Y : Mcx) : X * (r • Y) = r • (X * Y) := by
-  ext i j
-  simp only [Matrix.mul_apply, Matrix.smul_apply, real_smul_eq, Finset.mul_sum, mul_left_comm]
-
-theorem trace_smul_M (r : ℝ) (X : Mcx) : Matrix.trace (r • X) = r • Matrix.trace X := by
-  simp only [Matrix.trace, Matrix.diag_apply, Matrix.smul_apply, real_smul_eq, Finset.mul_sum]
-
 abbrev sigM : Mcx →+* Mcx := (sigE).mapMatrix
-
-theorem sigM_apply (X : Mcx) : sigM X = X.map sigE := rfl
-
-theorem sigM_sigM (X : Mcx) : sigM (sigM X) = X := by
-  ext i j
-  simp [sigE_sigE]
 
 theorem coe_sigmaGL (g : Gcx) :
     ((sigmaGL ℝ ℂ ℝ Complex.conjAe g : Gcx) : Mcx) = sigM (g : Mcx) := rfl
@@ -135,35 +93,7 @@ def iotaM (Y : Matrix (Fin 2) (Fin 2) ℝ) : Mcx := Y.map fun x : ℝ => ((1 : �
 
 theorem iotaM_apply (Y : Matrix (Fin 2) (Fin 2) ℝ) (i j : Fin 2) : iotaM Y i j = iotaE (Y i j) := rfl
 
-theorem sigM_eq_self_iff (X : Mcx) : sigM X = X ↔ X ∈ Set.range iotaM := by
-  constructor
-  · intro h
-    have h' : ∀ i j, sigE (X i j) = X i j := fun i j => by
-      have := congrFun (congrFun h i) j
-      simpa using this
-    choose a ha using fun i j => (sigE_eq_self_iff (X i j)).mp (h' i j)
-    refine ⟨Matrix.of fun i j => a i j, ?_⟩
-    ext i j
-    rw [iotaM_apply, Matrix.of_apply, ← ha]
-  · rintro ⟨Y, rfl⟩
-    ext i j
-    simp [iotaM_apply, sigE_iotaE]
-
-def lamM (l : ℂ) : Mcx := Matrix.diagonal fun _ => lamE l
-
-theorem sigM_lamM (l : ℂ) : sigM (lamM l) = lamM (conj l) := by
-  ext i j
-  by_cases h : i = j
-  · subst h; simp [lamM, sigE_lamE]
-  · simp [lamM, Matrix.diagonal_apply_ne _ h]
-
 abbrev RM : Mcx →+* Matrix (Fin 2) (Fin 2) ℂ := (ridE : Ecx →+* ℂ).mapMatrix
-
-theorem RM_lamM (l : ℂ) : RM (lamM l) = l • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-  ext i j
-  by_cases h : i = j
-  · subst h; simp [lamM, ridE_lamE]
-  · simp [lamM, Matrix.diagonal_apply_ne _ h, Matrix.one_apply_ne h]
 
 theorem det_RM (X : Mcx) : (RM X).det = ridE X.det :=
   (RingHom.map_det (ridE : Ecx →+* ℂ) X).symm
@@ -171,39 +101,10 @@ theorem det_RM (X : Mcx) : (RM X).det = ridE X.det :=
 theorem isUnit_iff_det_RM_ne_zero (X : Mcx) : IsUnit X ↔ (RM X).det ≠ 0 := by
   rw [Matrix.isUnit_iff_isUnit_det, isUnit_iff_ridE_ne_zero, det_RM]
 
-theorem det_smul_one_add_smul (a b : ℂ) (D : Matrix (Fin 2) (Fin 2) ℂ) :
-    (a • (1 : Matrix (Fin 2) (Fin 2) ℂ) + b • D).det =
-      a ^ 2 + a * b * (D 0 0 + D 1 1) + b ^ 2 * (D 0 0 * D 1 1 - D 0 1 * D 1 0) := by
-  rw [Matrix.det_fin_two]
-  simp [Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide),
-    Matrix.one_apply_ne (show (1 : Fin 2) ≠ 0 by decide)]
-  ring
-
-theorem exists_det_ne_zero (D : Matrix (Fin 2) (Fin 2) ℂ) :
-    ∃ p : ℂ × ℂ, p ∈ ({((1 : ℂ), (1 : ℂ)), (Complex.I, -Complex.I), (1 + Complex.I, 1 - Complex.I)} :
-      Set (ℂ × ℂ)) ∧ (p.1 • (1 : Matrix (Fin 2) (Fin 2) ℂ) + p.2 • D).det ≠ 0 := by
-  by_contra hcon
-  push Not at hcon
-  have h1 := hcon (1, 1) (by simp)
-  have h2 := hcon (Complex.I, -Complex.I) (by simp)
-  have h3 := hcon (1 + Complex.I, 1 - Complex.I) (by simp)
-  simp only at h1 h2 h3
-  rw [det_smul_one_add_smul] at h1 h2 h3
-  have hI2 : Complex.I ^ 2 = -1 := Complex.I_sq
-  have key : (1 + Complex.I) ^ 2 + (1 + Complex.I) * (1 - Complex.I) * (D 0 0 + D 1 1) +
-      (1 - Complex.I) ^ 2 * (D 0 0 * D 1 1 - D 0 1 * D 1 0) = 4 * Complex.I := by
-    linear_combination (1 - Complex.I) * h1 + (1 + Complex.I) * h2 +
-      (-Complex.I + Complex.I * (D 0 0 + D 1 1) - Complex.I * (D 0 0 * D 1 1 - D 0 1 * D 1 0)) * hI2
-  rw [key] at h3
-  have : (4 : ℂ) * Complex.I ≠ 0 := mul_ne_zero (by norm_num) Complex.I_ne_zero
-  exact this h3
-
 def scM (a : Ecx) : Mcx := Matrix.diagonal fun _ => a
 
 theorem scM_eq_smul_one (a : Ecx) : scM a = a • (1 : Mcx) :=
   (Matrix.smul_one_eq_diagonal a).symm
-
-theorem lamM_eq_scM (l : ℂ) : lamM l = scM (lamE l) := rfl
 
 theorem scM_comm (a : Ecx) (X : Mcx) : scM a * X = X * scM a := by
   rw [scM_eq_smul_one]
@@ -228,20 +129,6 @@ theorem Zof_comm (u : ℝˣ) (g : Gcx) : Zof u * g = g * Zof u := by
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, coe_Zof]
   exact scM_comm _ _
-
-theorem sigmaGL_Zof (u : ℝˣ) : sigmaGL ℝ ℂ ℝ Complex.conjAe (Zof u) = Zof u := by
-  apply Units.ext
-  rw [coe_sigmaGL, coe_Zof]
-  ext i j
-  by_cases h : i = j
-  · subst h; simp [scM, sigE_iotaE]
-  · simp [scM, Matrix.diagonal_apply_ne _ h]
-
-theorem Zof_mul (u v : ℝˣ) : Zof (u * v) = Zof u * Zof v := by
-  rw [Zof, Zof, Zof, map_mul, map_mul]
-
-theorem coe_Zof_mul_scM (u : ℝˣ) (X : Mcx) : ((Zof u : Gcx) : Mcx) * X = X * ((Zof u : Gcx) : Mcx) := by
-  rw [coe_Zof]; exact scM_comm _ _
 
 theorem coe_mul_sigma (δ : Gcx) :
     ((δ * sigmaGL ℝ ℂ ℝ Complex.conjAe δ : Gcx) : Mcx) = (δ : Mcx) * sigM (δ : Mcx) := rfl

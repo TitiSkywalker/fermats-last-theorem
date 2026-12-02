@@ -82,13 +82,6 @@ def kohelQuotient (h : R[X]) : WeierstrassCurve R :=
 @[simp] theorem kohelQuotient_a₁ (h : R[X]) : (W.kohelQuotient h).a₁ = W.a₁ := rfl
 @[simp] theorem kohelQuotient_a₂ (h : R[X]) : (W.kohelQuotient h).a₂ = W.a₂ := rfl
 @[simp] theorem kohelQuotient_a₃ (h : R[X]) : (W.kohelQuotient h).a₃ = W.a₃ := rfl
-theorem kohelQuotient_a₄ (h : R[X]) : (W.kohelQuotient h).a₄ = W.a₄ - 5 * W.kohelT h := rfl
-theorem kohelQuotient_a₆ (h : R[X]) :
-    (W.kohelQuotient h).a₆ = W.a₆ - W.b₂ * W.kohelT h - 7 * W.kohelW h := rfl
-
-theorem kohelQuotient_b₂ (h : R[X]) : (W.kohelQuotient h).b₂ = W.b₂ := by
-  simp [b₂]
-
 @[simp] theorem kohelT_one : W.kohelT 1 = 0 := by
   simp [kohelT, rootPowerSumOne, rootPowerSumTwo]
 
@@ -120,14 +113,6 @@ theorem map_kohelQuotient {h : R[X]} (hh : h.Monic) :
   · rfl
   · simp [kohelQuotient, veluQuotientOfSums, map_kohelT W f hh, map_ofNat]
   · simp [kohelQuotient, veluQuotientOfSums, map_kohelT W f hh, map_kohelW W f hh, map_ofNat]
-
-theorem kohelQuotient_map_j {K L : Type*} [Field K] [Field L] (f : K →+* L) (V : WeierstrassCurve K)
-    {h : K[X]} (hh : h.Monic) [(V.kohelQuotient h).IsElliptic]
-    [((V.map f).kohelQuotient (h.map f)).IsElliptic] :
-    ((V.map f).kohelQuotient (h.map f)).j = f (V.kohelQuotient h).j := by
-  have := (V.kohelQuotient h).map_j f
-  simp only [map_kohelQuotient V f hh] at this
-  convert this using 2
 
 end map
 

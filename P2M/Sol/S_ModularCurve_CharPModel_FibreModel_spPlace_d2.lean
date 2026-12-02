@@ -52,16 +52,6 @@ theorem ver_ne_frob (k : Type*) [Field k] [CharP k ℓ]
   · apply hu
     rw [← h, ← h]
 
-theorem frob_ver_or_ver_eq (k : Type*) [Field k] [CharP k ℓ]
-    (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
-    (u : Place k (modularFunctionFieldC k N)) :
-    frobOnPlacesGeomLevel k N data hKr (verOnPlacesGeomLevel k N data hKr u) = u
-      ∨ verOnPlacesGeomLevel k N data hKr u = u := by
-  unfold verOnPlacesGeomLevel
-  split_ifs with h'
-  · exact Or.inl h'.choose_spec
-  · exact Or.inr rfl
-
 section
 variable (halpha : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N ℓ)
   (hbeta : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N ℓ)
@@ -82,18 +72,6 @@ theorem mapDomain_heckeDivBar_single_apply {k : Type*} [Field k]
   rw [ModularCurve.inertiaDegAlong_eq_one_laurentBaseChange (heckeAlphaBar ℚbar N ℓ) halpha W,
     Finsupp.single_apply]
   simp
-
-theorem mapDomain_heckeDivBar_single_apply_pos {k : Type*} [Field k]
-    [DecidableEq (Place k (modularFunctionFieldC k N))]
-    (sp : Place ℚbar (modularFunctionFieldBar N) → Place k (modularFunctionFieldC k N))
-    (v : Place ℚbar (modularFunctionFieldBar N))
-    (W : Place ℚbar (laurentBaseChange ℚbar (modularFunctionFieldFull (N * ℓ))))
-    (hW : W ∈ Place.fiberAlong (heckeBetaBar ℚbar N ℓ) hbeta v) :
-    0 < Finsupp.mapDomain sp (heckeDivBar halpha hbeta (Finsupp.single v 1))
-      (sp (W.restrictAlong (heckeAlphaBar ℚbar N ℓ) halpha)) := by
-  rw [mapDomain_heckeDivBar_single_apply halpha hbeta sp v]
-  refine Finset.sum_pos (fun W' _ => ?_) ⟨W, Finset.mem_filter.mpr ⟨hW, rfl⟩⟩
-  exact_mod_cast AlgebraicCurve.Place.one_le_ramificationIndexAlong (heckeBetaBar ℚbar N ℓ) hbeta W'
 
 end
 
@@ -135,47 +113,6 @@ theorem typeOne_sum_eq_one
     frobeniusPushforwardGeomLevel_single, frobeniusPullbackGeomLevel_single, Finsupp.add_apply,
     Finsupp.single_apply, Finsupp.single_apply, if_pos rfl,
     if_neg (ver_ne_frob k data hKr (sp v) hv), add_zero]
-
-theorem sp_restrictAlong_alpha_mem
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (ℓ N : ℕ) [Fact ℓ.Prime] [NeZero N]
-    (hsq : Squarefree N) (hlN : ¬ ℓ ∣ N)
-    (data : ModularPolynomialData ℓ) (hKr : KroneckerCongruence ℓ data)
-    (k : Type*) [Field k] [CharP k ℓ] (red : A →+* k)
-    (halpha : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N ℓ)
-    (hbeta : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N ℓ)
-    [HasPrincipalDivisors (AlgebraicClosure ℚ)
-        (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull (N * ℓ)))]
-    (hred : Function.Surjective red)
-    (dataAll : ∀ (d : ℕ) [NeZero d], d ∣ N → ModularPolynomialData d)
-    (hsym : EvalSymm (dataAll N (dvd_refl N)).Φ)
-    (hsep : (((dataAll N (dvd_refl N)).Φ.map
-        (Polynomial.mapRingHom (Int.castRingHom k))).map
-      (algebraMap (Polynomial k) (RatFunc k))).Separable)
-    (fm : FibreModel N A ℓ k red)
-    (v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-    (W : Place (AlgebraicClosure ℚ)
-      (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull (N * ℓ))))
-    (hW : W ∈ Place.fiberAlong (heckeBetaBar (AlgebraicClosure ℚ) N ℓ) hbeta v) :
-    (fm.spPlace hred dataAll hsep) (W.restrictAlong (heckeAlphaBar (AlgebraicClosure ℚ) N ℓ) halpha)
-        = frobOnPlacesGeomLevel k N data hKr ((fm.spPlace hred dataAll hsep) v)
-      ∨ (fm.spPlace hred dataAll hsep) (W.restrictAlong (heckeAlphaBar (AlgebraicClosure ℚ) N ℓ)
-          halpha)
-        = verOnPlacesGeomLevel k N data hKr ((fm.spPlace hred dataAll hsep) v) := by
-  classical
-  set sp := fm.spPlace hred dataAll hsep with hsp
-  have key := ModularCurve.CharPModel.FibreModel.mapDomain_spPlace_heckeDivBar A ℓ N hsq hlN
-    data hKr k red halpha hbeta hred dataAll hsym hsep fm (Finsupp.single v 1)
-  rw [← hsp, Finsupp.mapDomain_single] at key
-  have hpos := mapDomain_heckeDivBar_single_apply_pos halpha hbeta sp v W hW
-  rw [key, show heckeFibreGeomLevel k N data hKr (Finsupp.single (sp v) 1)
-      = frobeniusPushforwardGeomLevel k N data hKr (Finsupp.single (sp v) 1)
-        + frobeniusPullbackGeomLevel k N data hKr (Finsupp.single (sp v) 1) from rfl,
-    frobeniusPushforwardGeomLevel_single, frobeniusPullbackGeomLevel_single,
-    Finsupp.add_apply, Finsupp.single_apply, Finsupp.single_apply] at hpos
-  by_contra hcon
-  push Not at hcon
-  rw [if_neg (Ne.symm hcon.1), if_neg (Ne.symm hcon.2), add_zero] at hpos
-  exact lt_irrefl _ hpos
 
 theorem exists_eq_one_of_sum_eq_one {ι : Type*} (S : Finset ι) (e : ι → ℕ)
     (he : ∀ i ∈ S, 1 ≤ e i) (hsum : ∑ i ∈ S, (e i : ℤ) = 1) :

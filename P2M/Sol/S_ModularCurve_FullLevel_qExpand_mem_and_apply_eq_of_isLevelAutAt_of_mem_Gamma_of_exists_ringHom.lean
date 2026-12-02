@@ -20,7 +20,6 @@ noncomputable section
 namespace W1xLE
 variable (m : ℕ) [NeZero m]
 
-theorem mpos : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
 theorem mne : (m : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne m
 theorem mneZ : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
 
@@ -127,11 +126,6 @@ theorem mem_GH_iff (A : SL(2, ℤ)) :
 
 scoped instance GH_finiteIndex (m M' : ℕ) [NeZero m] [NeZero M'] : (GH m M').FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH _ _)
-
-omit [NeZero m] in
-theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γ m M').strictPeriods := by
-  rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (translation_mem_GammaH _ _)]
-  exact AddSubgroup.mem_zmultiples _
 
 end GH
 
@@ -347,22 +341,6 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
 abbrev eq (m : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / m)
 
 variable {m : ℕ} [NeZero m]
-
-variable (L) in
-theorem exists_emb [IsCyclotomicExtension {m} ℚ L] (ξ : L) (hξ : IsPrimitiveRoot ξ m) :
-    ∃ ι₀ : L →+* ℂ, ι₀ ξ = eq m := by
-  haveI : Module.Finite ℚ L := IsCyclotomicExtension.finite_of_singleton (n := m) ℚ L
-  haveI : Algebra.IsAlgebraic ℚ L := Algebra.IsAlgebraic.of_finite ℚ L
-  have hmin : minpoly ℚ ξ = Polynomial.cyclotomic m ℚ :=
-    (Polynomial.cyclotomic_eq_minpoly_rat hξ (mpos m)).symm
-  have hroot : eq m ∈ (minpoly ℚ ξ).rootSet ℂ := by
-    rw [hmin, Polynomial.mem_rootSet]
-    refine ⟨Polynomial.cyclotomic_ne_zero m ℚ, ?_⟩
-    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map, Polynomial.map_cyclotomic]
-    exact (Polynomial.isRoot_cyclotomic_iff.mpr (Complex.isPrimitiveRoot_exp m (NeZero.ne m))).eq_zero
-  rw [← Algebra.IsAlgebraic.range_eval_eq_rootSet_minpoly ℂ ξ] at hroot
-  obtain ⟨ψ, hψ⟩ := hroot
-  exact ⟨ψ.toRingHom, hψ⟩
 
 end Emb
 

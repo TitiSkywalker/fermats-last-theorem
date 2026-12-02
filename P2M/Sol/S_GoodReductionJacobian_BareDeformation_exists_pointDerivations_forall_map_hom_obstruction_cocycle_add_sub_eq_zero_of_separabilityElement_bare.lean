@@ -215,9 +215,6 @@ def thetaM (θ : Λ →+* Module.End k W) : Λ →+* Module.End k (W ⊗[k] (N �
   map_zero' := by rw [map_zero, TensorProduct.map_zero_left]
   map_add' x y := by rw [map_add, TensorProduct.map_add_left]
 
-theorem thetaM_apply (θ : Λ →+* Module.End k W) (x : Λ) :
-    thetaM N H θ x = TensorProduct.map (θ x) LinearMap.id := rfl
-
 variable (W N) in
 def rhoM (ρ : Λᵐᵒᵖ →+* Module.End k H) : Λᵐᵒᵖ →+* Module.End k (W ⊗[k] (N →ₗ[k] H)) where
   toFun y := TensorProduct.map (1 : Module.End k W) (postComp N (ρ y))
@@ -225,9 +222,6 @@ def rhoM (ρ : Λᵐᵒᵖ →+* Module.End k H) : Λᵐᵒᵖ →+* Module.End 
   map_mul' x y := by rw [map_mul, postComp_mul, ← TensorProduct.map_mul, mul_one]
   map_zero' := by rw [map_zero, postComp_zero, TensorProduct.map_zero_right]
   map_add' x y := by rw [map_add, postComp_add, TensorProduct.map_add_right]
-
-theorem rhoM_apply (ρ : Λᵐᵒᵖ →+* Module.End k H) (y : Λᵐᵒᵖ) :
-    rhoM W N ρ y = TensorProduct.map LinearMap.id (LinearMap.llcomp k N H H (ρ y)) := rfl
 
 theorem thetaM_comm_rhoM (θ : Λ →+* Module.End k W) (ρ : Λᵐᵒᵖ →+* Module.End k H) (x : Λ) (y : Λᵐᵒᵖ) :
     (thetaM N H θ x).comp (rhoM W N ρ y) = (rhoM W N ρ y).comp (thetaM N H θ x) := by

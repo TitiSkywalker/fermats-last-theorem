@@ -513,8 +513,6 @@ theorem coord_eq_of {g : G} {a b : κ} (h : (D.χ₁ g : Ω) = D.ι a + D.ι b *
 
 theorem coord_one : D.coord 1 = (1, 0) := D.coord_eq_of (by simp)
 
-theorem coord_g0 : D.coord D.g₀ = (0, 1) := D.coord_eq_of (by simp)
-
 theorem coord_mul (g h : G) :
     D.coord (g * h) =
       ((D.coord g).1 * (D.coord h).1 - (D.coord g).2 * (D.coord h).2 * D.d0,

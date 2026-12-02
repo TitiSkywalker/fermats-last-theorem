@@ -34,90 +34,6 @@ theorem mem_decompositionSubgroup_iff (A : ValuationSubring F) (σ : F ≃ₐ[E]
   · intro h x
     rw [mem_pointwise_smul_iff, ← h (σ.symm x), AlgEquiv.apply_symm_apply]
 
-theorem mem_nonunits_iff_inv_not_mem (A : ValuationSubring F) (x : F) :
-    x ∈ A.nonunits ↔ x = 0 ∨ x⁻¹ ∉ A := by
-  rw [mem_nonunits_iff]
-  by_cases hx : x = 0
-  · simp [hx]
-  · simp only [hx, false_or]
-    have hv : 0 < A.valuation x := zero_lt_iff.mpr ((Valuation.ne_zero_iff _).mpr hx)
-    rw [← A.valuation_le_one_iff, map_inv₀, not_le, one_lt_inv₀ hv]
-
-theorem mem_nonunits_comap_iff (A : ValuationSubring F) {L : Type*} [Field L] (f : L →+* F) (x : L) :
-    x ∈ (A.comap f).nonunits ↔ f x ∈ A.nonunits := by
-  rw [mem_nonunits_iff_inv_not_mem, mem_nonunits_iff_inv_not_mem, mem_comap, map_inv₀,
-    map_eq_zero_iff f f.injective]
-
-theorem mem_nonunits_pointwise_smul_iff (A : ValuationSubring F) (σ : F ≃ₐ[E] F) (x : F) :
-    x ∈ (σ • A).nonunits ↔ σ.symm x ∈ A.nonunits := by
-  rw [mem_nonunits_iff_inv_not_mem, mem_nonunits_iff_inv_not_mem, mem_pointwise_smul_iff, map_inv₀,
-    map_eq_zero_iff _ σ.symm.injective]
-
-theorem mem_inertiaSubgroup_map_subtype_iff (A : ValuationSubring F) (σ : F ≃ₐ[E] F) :
-    σ ∈ (A.inertiaSubgroup E).map (A.decompositionSubgroup E).subtype ↔
-      (∀ x : F, σ x ∈ A ↔ x ∈ A) ∧ ∀ a : F, a ∈ A → σ a - a ∈ A.nonunits := by
-  constructor
-  · rintro ⟨δ, hδ, rfl⟩
-    have hD := (mem_decompositionSubgroup_iff A (δ : F ≃ₐ[E] F)).mp δ.2
-    refine ⟨hD, fun a ha => ?_⟩
-    have hker : MulSemiringAction.toRingAut (A.decompositionSubgroup E) (IsLocalRing.ResidueField A) δ = 1 :=
-      (MonoidHom.mem_ker).mp hδ
-    have h1 := RingEquiv.congr_fun hker (IsLocalRing.residue A ⟨a, ha⟩)
-    simp only [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply,
-      RingAut.one_apply] at h1
-    rw [← IsLocalRing.ResidueField.residue_smul] at h1
-    have h2 : (δ • (⟨a, ha⟩ : A)) - ⟨a, ha⟩ ∈ IsLocalRing.maximalIdeal A := Ideal.Quotient.eq.mp h1
-    rw [← coe_mem_nonunits_iff] at h2
-    simp at h2
-    exact h2
-  · rintro ⟨hD, hI⟩
-    have hmem : σ ∈ A.decompositionSubgroup E := (mem_decompositionSubgroup_iff A σ).mpr hD
-    refine ⟨⟨σ, hmem⟩, ?_, rfl⟩
-    show (⟨σ, hmem⟩ : A.decompositionSubgroup E) ∈ A.inertiaSubgroup E
-    rw [ValuationSubring.inertiaSubgroup, MonoidHom.mem_ker]
-    ext r
-    obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective r
-    rw [MulSemiringAction.toRingAut_apply, MulSemiringAction.toRingEquiv_apply,
-      ← IsLocalRing.ResidueField.residue_smul]
-    change IsLocalRing.residue A _ = IsLocalRing.residue A a
-    apply Ideal.Quotient.eq.mpr
-    rw [← coe_mem_nonunits_iff]
-    have h__af := hI a a.2
-    simp at h__af ⊢
-    exact h__af
-
-theorem inertiaSubgroup_map_subtype_pointwise_smul (A : ValuationSubring F) (σ : F ≃ₐ[E] F) :
-    ((σ • A).inertiaSubgroup E).map ((σ • A).decompositionSubgroup E).subtype =
-      ((A.inertiaSubgroup E).map (A.decompositionSubgroup E).subtype).map
-        (MulAut.conj σ).toMonoidHom := by
-  ext δ
-  rw [mem_inertiaSubgroup_map_subtype_iff, Subgroup.mem_map]
-  constructor
-  · rintro ⟨hD, hI⟩
-    refine ⟨σ⁻¹ * δ * σ, (mem_inertiaSubgroup_map_subtype_iff A _).mpr ⟨fun x => ?_, fun a ha => ?_⟩, ?_⟩
-    · have := hD (σ x)
-      rw [mem_pointwise_smul_iff, mem_pointwise_smul_iff, AlgEquiv.symm_apply_apply] at this
-      simpa [AlgEquiv.mul_apply, AlgEquiv.aut_inv] using this
-    · have := hI (σ a) ((mem_pointwise_smul_iff A σ _).mpr (by simpa using ha))
-      rw [mem_nonunits_pointwise_smul_iff, map_sub, AlgEquiv.symm_apply_apply] at this
-      simpa [AlgEquiv.mul_apply, AlgEquiv.aut_inv] using this
-    · simp [mul_assoc]
-  · rintro ⟨δ', hδ', rfl⟩
-    rw [mem_inertiaSubgroup_map_subtype_iff] at hδ'
-    obtain ⟨hD, hI⟩ := hδ'
-    refine ⟨fun x => ?_, fun a ha => ?_⟩
-    · simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, AlgEquiv.mul_apply, AlgEquiv.aut_inv,
-        mem_pointwise_smul_iff, AlgEquiv.symm_apply_apply]
-      exact hD _
-    · rw [mem_pointwise_smul_iff] at ha
-      simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, AlgEquiv.mul_apply, AlgEquiv.aut_inv,
-        mem_nonunits_pointwise_smul_iff, map_sub, AlgEquiv.symm_apply_apply]
-      exact hI _ ha
-
-theorem decompositionSubgroup_pointwise_smul (A : ValuationSubring F) (σ : F ≃ₐ[E] F) :
-    (σ • A).decompositionSubgroup E = (A.decompositionSubgroup E).map (MulAut.conj σ).toMonoidHom :=
-  MulAction.stabilizer_smul_eq_stabilizer_map_conj σ A
-
 section Restrict
 
 variable (L : IntermediateField E F) [Normal E L] (A : ValuationSubring F)
@@ -136,20 +52,6 @@ theorem map_restrictNormalHom_decompositionSubgroup_le :
   intro y
   rw [mem_comap, mem_comap, algebraMap_restrictNormalHom]
   exact hσ _
-
-theorem map_restrictNormalHom_inertiaSubgroup_le :
-    ((A.inertiaSubgroup E).map (A.decompositionSubgroup E).subtype).map (AlgEquiv.restrictNormalHom L) ≤
-      ((A.comap (algebraMap L F)).inertiaSubgroup E).map
-        ((A.comap (algebraMap L F)).decompositionSubgroup E).subtype := by
-  rintro _ ⟨σ, hσ, rfl⟩
-  rw [SetLike.mem_coe] at hσ
-  rw [mem_inertiaSubgroup_map_subtype_iff] at hσ ⊢
-  obtain ⟨hD, hI⟩ := hσ
-  refine ⟨fun y => ?_, fun y hy => ?_⟩
-  · rw [mem_comap, mem_comap, algebraMap_restrictNormalHom]
-    exact hD _
-  · rw [mem_nonunits_comap_iff, map_sub, algebraMap_restrictNormalHom]
-    exact hI _ (mem_comap.mp hy)
 
 theorem map_restrictNormalHom_decompositionSubgroup_eq [IsGalois E F] :
     (A.decompositionSubgroup E).map (AlgEquiv.restrictNormalHom L) =

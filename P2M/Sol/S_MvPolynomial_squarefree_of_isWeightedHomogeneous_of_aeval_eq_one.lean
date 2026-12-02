@@ -234,12 +234,6 @@ lemma D_apply (Φ : MvPolynomial (Fin 2) K) :
     D Φ = (-4 * X 1) * pderiv 0 Φ + (-6 * X 0 ^ 2) * pderiv 1 Φ := by
   simp [D, smul_eq_mul]
 
-lemma D_X0 : D (X 0 : MvPolynomial (Fin 2) K) = -4 * X 1 := by
-  rw [D_apply, pderiv_X_self, pderiv_X_of_ne (by decide)]; ring
-
-lemma D_X1 : D (X 1 : MvPolynomial (Fin 2) K) = -6 * X 0 ^ 2 := by
-  rw [D_apply, pderiv_X_self, pderiv_X_of_ne (by decide)]; ring
-
 lemma isWeightedHomogeneous_D {Φ : MvPolynomial (Fin 2) K} {k : ℕ}
     (h : Φ.IsWeightedHomogeneous 𝔴 k) : (D Φ).IsWeightedHomogeneous 𝔴 (k + 2) := by
   rw [← isWeightedHomogeneous_int_iff] at h ⊢

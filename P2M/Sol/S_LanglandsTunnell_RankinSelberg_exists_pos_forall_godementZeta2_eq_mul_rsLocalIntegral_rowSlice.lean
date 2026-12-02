@@ -69,26 +69,6 @@ theorem orb_mul_left [μH.IsMulRightInvariant] (φ : G → ℝ≥0∞) (x₀ : H
   rw [this]
   exact lintegral_mul_right_eq_self (fun x : H => φ ((x : G) * g)) x₀
 
-theorem orb_out_mk [μH.IsMulRightInvariant] (φ : G → ℝ≥0∞) (g : G) :
-    orb H μH φ (Quotient.mk (MulAction.orbitRel H G) g).out = orb H μH φ g := by
-  have h : (MulAction.orbitRel H G) ((Quotient.mk (MulAction.orbitRel H G) g).out) g :=
-    Quotient.mk_out g
-  rw [MulAction.orbitRel_apply] at h
-  obtain ⟨x₀, hx₀⟩ := h
-  rw [← hx₀]
-  exact orb_mul_left H μH φ x₀ g
-
-omit [TopologicalSpace G] [IsTopologicalGroup G] [LocallyCompactSpace G] [SecondCountableTopology G]
-  [MeasurableSpace G] [BorelSpace G] in
-
-theorem exists_mul_eq_out (g : G) :
-    ∃ x₀ : H, (x₀ : G) * g = (Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out := by
-  have h : (MulAction.orbitRel H G) ((Quotient.mk'' g : MulAction.orbitRel.Quotient H G).out) g :=
-    Quotient.mk_out g
-  rw [MulAction.orbitRel_apply] at h
-  obtain ⟨x₀, hx₀⟩ := h
-  exact ⟨x₀, hx₀⟩
-
 theorem measurable_comp_mul {φ : G → ℝ≥0∞} (hφ : Measurable φ) :
     Measurable fun p : G × H => φ ((p.2 : G) * p.1) := by
   apply hφ.comp
@@ -396,18 +376,6 @@ section Main
 variable (μ : Measure G) [μ.IsHaarMeasure]
   (H : Subgroup G) (hH : IsClosed (H : Set G)) (μH : Measure H)
   [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
-
-include hH in
-
-theorem lintegral_eq_lintegral_withDensity_orb {f : G → ℝ≥0∞} (hf : Measurable f) :
-    ∫⁻ g, f g ∂μ = ∫⁻ g, orb H μH f g ∂(μ.withDensity (density H μH)) := by
-  haveI : SigmaFinite μH := sigmaFinite_of_isClosed H μH hH
-  have hρ := measurable_density H hH μH
-  rw [lintegral_withDensity_eq_lintegral_mul μ hρ (measurable_orb H μH hf)]
-  have : (fun g => (density H μH * orb H μH f) g) = fun g => density H μH g * orb H μH f g := rfl
-  rw [this, lintegral_mul_orb μ H hH μH hρ hf]
-  refine lintegral_congr fun g => ?_
-  rw [orb_density H hH μH g, one_mul]
 
 include hH in
 

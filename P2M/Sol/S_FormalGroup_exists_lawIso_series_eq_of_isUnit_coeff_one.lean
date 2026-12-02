@@ -144,11 +144,6 @@ include hu0 in
 theorem subst_inv_left : PowerSeries.subst u (inv u hu1) = PowerSeries.X :=
   PowerSeries.subst_substInvOfIsUnit_left u hu0 hu1
 
-include hu0 in
-
-theorem subst_inv_right : PowerSeries.subst (inv u hu1) u = PowerSeries.X :=
-  PowerSeries.subst_substInvOfIsUnit_right u hu0 hu1
-
 theorem constantCoeff_substX (s : Fin 2) (φ : PowerSeries R) (hφ : PowerSeries.constantCoeff φ = 0) :
     MvPowerSeries.constantCoeff (LawHom.substX s φ) = 0 :=
   PowerSeries.constantCoeff_subst_eq_zero (MvPowerSeries.constantCoeff_X _) _ hφ
@@ -156,10 +151,6 @@ theorem constantCoeff_substX (s : Fin 2) (φ : PowerSeries R) (hφ : PowerSeries
 theorem hasSubst_substX (φ : PowerSeries R) (hφ : PowerSeries.constantCoeff φ = 0) :
     MvPowerSeries.HasSubst (fun s : Fin 2 => LawHom.substX s φ) :=
   MvPowerSeries.hasSubst_of_constantCoeff_zero (fun s => constantCoeff_substX s φ hφ)
-
-theorem vec_eq (φ : PowerSeries R) :
-    (![LawHom.substX 0 φ, LawHom.substX 1 φ] : Fin 2 → MvPowerSeries (Fin 2) R) = fun s => LawHom.substX s φ := by
-  funext s; fin_cases s <;> rfl
 
 noncomputable def inner : MvPowerSeries (Fin 2) R :=
   MvPowerSeries.subst (fun s : Fin 2 => LawHom.substX s (inv u hu1)) F.toPowerSeries
@@ -208,14 +199,6 @@ theorem subst_subst_inv {τ : Type} (B : MvPowerSeries τ R) (hB : MvPowerSeries
   have hsB : PowerSeries.HasSubst B := PowerSeries.HasSubst.of_constantCoeff_zero hB
   rw [← PowerSeries.subst_comp_subst_apply (PowerSeries.HasSubst.of_constantCoeff_zero' hu0) hsB,
     subst_inv_left u hu0 hu1, PowerSeries.subst_X hsB]
-
-include hu0 in
-
-theorem subst_inv_subst {τ : Type} (B : MvPowerSeries τ R) (hB : MvPowerSeries.constantCoeff B = 0) :
-    PowerSeries.subst (PowerSeries.subst B (inv u hu1)) u = B := by
-  have hsB : PowerSeries.HasSubst B := PowerSeries.HasSubst.of_constantCoeff_zero hB
-  rw [← PowerSeries.subst_comp_subst_apply (PowerSeries.HasSubst.of_constantCoeff_zero' (constantCoeff_inv u hu1)) hsB,
-    subst_inv_right u hu0 hu1, PowerSeries.subst_X hsB]
 
 theorem subst_subst_pair {τ τ' : Type} (c : τ → MvPowerSeries τ' R) (hc : MvPowerSeries.HasSubst c)
     (g₁ g₂ : MvPowerSeries τ R) (hg₁ : MvPowerSeries.constantCoeff g₁ = 0) (hg₂ : MvPowerSeries.constantCoeff g₂ = 0) :

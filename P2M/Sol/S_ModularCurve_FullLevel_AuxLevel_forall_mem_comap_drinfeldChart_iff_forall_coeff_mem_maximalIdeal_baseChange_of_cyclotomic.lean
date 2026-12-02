@@ -78,18 +78,6 @@ theorem baseChange_induction {A₀ A B₀ B : Type} [CommRing A₀] [CommRing A]
   | tmul a b => rw [hβ]; exact htmul a b
   | add s t hs ht => rw [map_add]; exact hadd _ _ hs ht
 
-theorem exists_finset_of_baseChange {A₀ A B₀ B : Type} [CommRing A₀] [CommRing A] [CommRing B₀] [CommRing B]
-    [Algebra A₀ A] [Algebra A₀ B₀] [Algebra A B]
-    (c : B₀ →+* B) (β : A ⊗[A₀] B₀ ≃+* B)
-    (hβ : ∀ (a : A) (b : B₀), β (a ⊗ₜ[A₀] b) = algebraMap A B a * c b) (x : B) :
-    ∃ s : Finset (A × B₀), x = ∑ ab ∈ s, algebraMap A B ab.1 * c ab.2 := by
-  classical
-  obtain ⟨t, rfl⟩ := β.surjective x
-  obtain ⟨s, hs⟩ := TensorProduct.exists_finset t
-  refine ⟨s, ?_⟩
-  rw [hs, map_sum]
-  exact Finset.sum_congr rfl fun ab _ => hβ ab.1 ab.2
-
 end WAnchor
 
 theorem solution

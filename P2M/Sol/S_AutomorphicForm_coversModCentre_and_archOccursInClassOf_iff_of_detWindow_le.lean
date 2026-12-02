@@ -54,12 +54,6 @@ def transport {D D' : Set (AdelicGL2 (𝓞 F) F)} {Φ : HeckeEigensystem F ℂ}
   hecke_eigen := R.hecke_eigen
   central_eigen := R.central_eigen
 
-theorem transport_genuine {D D' : Set (AdelicGL2 (𝓞 F) F)} {Φ : HeckeEigensystem F ℂ}
-    (R : SmoothCuspRealizationAt F (pinsW D) Φ)
-    (h : letI := glBorel (Fin 2) (𝓞 F) F; MemLp R.toFun 2 ((adelicGLHaar (Fin 2) (𝓞 F) F).restrict D'))
-    (hR : IsGenuineCuspRealizationAt F (pinsW D) Φ R) :
-    IsGenuineCuspRealizationAt F (pinsW D') Φ (transport R h) := hR
-
 def shrink {D D' : Set (AdelicGL2 (𝓞 F) F)} {Φ : HeckeEigensystem F ℂ}
     (R : SmoothCuspRealizationAt F (pinsW D) Φ) (hD : D' ⊆ D) :
     SmoothCuspRealizationAt F (pinsW D') Φ :=

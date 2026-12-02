@@ -15,9 +15,6 @@ namespace B0E11
 
 open TopologicalSpace Opposite
 
-theorem Hom.comp_app_apply {X : Scheme.{0}} {M N P : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ P) (U : X.Opens)
-    (x : Γ(M, U)) : (φ ≫ ψ).app U x = ψ.app U (φ.app U x) := rfl
-
 theorem pullbackId_hom_app_app_pullbackLocalSection {X : Scheme.{0}} (M : X.Modules) (U : X.Opens) (s : Γ(M, U)) :
     ((Scheme.Modules.pullbackId X).hom.app M).app ((𝟙 X) ⁻¹ᵁ U) (Scheme.Modules.pullbackLocalSection (𝟙 X) s) = s := by
   have h := unit_conjugateEquiv (CategoryTheory.Adjunction.id (C := X.Modules)) (Scheme.Modules.pullbackPushforwardAdjunction (𝟙 X))
@@ -70,11 +67,6 @@ theorem actOf_reflIso (e : X ≅ X) (h : e.hom = 𝟙 X) (s : Γ(M, ⊤)) :
   have := actOf_reflIso_trans M e h (Iso.refl M) s
   rw [Iso.trans_refl] at this
   exact this
-
-theorem unitReading_autOfIso (e : X ≅ X) (φ : (Scheme.Modules.pullback e.hom).obj M ≅ M)
-    (h : (Scheme.Modules.fibration.autOfIso M e φ).hom.base = 𝟙 X) :
-    RiemannForm.thetaGroup.unitReading M h = φ.inv ≫ (Scheme.Modules.fibration.reflIso M e h).hom := by
-  rfl
 
 theorem eq_smul_actOf_of_unitReading_eq (e : X ≅ X) (φ : (Scheme.Modules.pullback e.hom).obj M ≅ M)
     (h : (Scheme.Modules.fibration.autOfIso M e φ).hom.base = 𝟙 X) (r : Γ(X, ⊤))
@@ -212,13 +204,6 @@ variable (hL' : Compat f L t L')
 
 theorem Φ_fst (θ : ThetaPt f L 𝓛 t) : (Φ f L 𝓛 t L' hc' hL' θ).1.1 = ThetaPt.toAut θ := rfl
 
-theorem Φ_snd (θ : ThetaPt f L 𝓛 t) :
-    (Φ f L 𝓛 t L' hc' hL' θ).1.2 = Multiplicative.ofAdd (RelativeGroupLaw.AlgPoints.ofPoint (ptK f t θ.pt)) := rfl
-
-theorem pt_Φ (θ : ThetaPt f L 𝓛 t) :
-    RiemannForm.thetaGroup.pt (pullback.snd f t) L' hc' _ (Φ f L 𝓛 t L' hc' hL' θ) =
-      Multiplicative.ofAdd (RelativeGroupLaw.AlgPoints.ofPoint (ptK f t θ.pt)) := rfl
-
 theorem clause_pt (θ : ThetaPt f L 𝓛 t) :
     (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd
       (RiemannForm.thetaGroup.pt (pullback.snd f t) L' hc' _ (Φ f L 𝓛 t L' hc' hL' θ)))).1 ≫
@@ -305,9 +290,6 @@ theorem Φ_surjective : Function.Surjective (Φ f L 𝓛 t L' hc' hL') := by
   · show Multiplicative.ofAdd (RelativeGroupLaw.AlgPoints.ofPoint (L := L') (hc := hc') (ptK f t (ofPtK f t P))) = m
     rw [ptK_ofPtK]
     rfl
-
-theorem baseScalar_eq (c : K) :
-    baseScalar f t c = (pullback.snd f t).appTop ((Scheme.ΓSpecIso (CommRingCat.of K)).inv c) := rfl
 
 theorem eq_smul_act_of_isScalarElt (κ : ThetaPt f L 𝓛 t) (c : K)
     (h : RiemannForm.thetaGroup.IsScalarElt (pullback.snd f t) L' hc' _ (Φ f L 𝓛 t L' hc' hL' κ) c)

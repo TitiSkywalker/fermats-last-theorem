@@ -61,8 +61,6 @@ def idPt : SchemeHomOver f f := ⟨𝟙 G, Category.id_comp f⟩
 
 def transl (P : Pt f) : G ⟶ G := (L.mul f (liftPt P) idPt).1
 
-theorem transl_over (P : Pt f) : transl L P ≫ f = f := (L.mul f (liftPt P) idPt).2
-
 theorem comp_transl_gen (P : Pt f) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of ℂ)}
     (x : SchemeHomOver t f) :
     x.1 ≫ transl L P =
@@ -231,12 +229,6 @@ theorem connectedSpace : ConnectedSpace G := by
   rw [hfib] at h
   exact connectedSpace_iff_univ.2 h
 
-theorem nsmulPt_eq_pow (n : ℕ) (P : PtGrp L hc) :
-    (nsmulPt L (𝟙 _) n P : PtGrp L hc) = P ^ n := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ, ← ih]; rfl
-
 theorem nsmul_eq_pow (n : ℕ) (P : PtGrp L hc) :
     (L.nsmul (𝟙 _) n P : PtGrp L hc) = P ^ n := by
   induction n with
@@ -327,11 +319,6 @@ theorem ex_add_of_mem (v₀ w : Fin g → ℂ) (hw : w ∈ Metric.ball (0 : Fin 
 theorem mul_neg_add (v₀ v : Fin g → ℂ) :
     L.mul (𝟙 _) (ex L hc E (-v₀)) (ex L hc E v) = ex L hc E (v - v₀) := by
   rw [← ex_add]; congr 1; abel_nf
-
-theorem le_preimage_ex_iff (v₀ v : Fin g → ℂ) (U : G.Opens) :
-    ⊤ ≤ (ex L hc E v).1 ⁻¹ᵁ U ↔
-      ⊤ ≤ (ex L hc E (v - v₀)).1 ⁻¹ᵁ (transl L (ex L hc E v₀) ⁻¹ᵁ U) := by
-  rw [← le_preimage_mul_iff, ← ex_add]; congr! 2; abel_nf
 
 theorem an_ex (Uo : G.Opens) (φ : Γ(G, Uo)) :
       IsOpen {v : Fin g → ℂ | ⊤ ≤ (ex L hc E v).1 ⁻¹ᵁ Uo} ∧
@@ -470,8 +457,6 @@ def expAdd : (Fin g → ℂ) →+ Additive (PtGrp L hc) := MonoidHom.toAdditiveR
 theorem expAdd_apply (v : Fin g → ℂ) : expAdd L hc E v = Additive.ofMul (ex L hc E v) := rfl
 
 def Λ : Submodule ℤ (Fin g → ℂ) := (expAdd L hc E).ker.toIntSubmodule
-
-theorem Λ_toAddSubgroup : (Λ L hc E).toAddSubgroup = (expAdd L hc E).ker := rfl
 
 theorem mem_Λ_iff (v : Fin g → ℂ) : v ∈ Λ L hc E ↔ ex L hc E v = L.one (𝟙 _) := by
   show v ∈ (expAdd L hc E).ker ↔ _

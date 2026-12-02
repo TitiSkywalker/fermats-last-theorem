@@ -24,10 +24,6 @@ p2m_export "AlgebraicCurve" "algebraAlong isScalarTower_along isIntegral_along D
 namespace Divisor
 p2m_export "AlgebraicCurve.Divisor" "pullbackAlong pushforwardAlong correspondence_apply pushforwardAlong_single degree pushforwardAlong_pushforwardAlong"
 p2m_open "AlgebraicCurve.Divisor AlgebraicCurve"
-theorem pullbackAlong_congr'' {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-    [HasPrincipalDivisors K F'] {φ φ' : F →ₐ[K] F'} (h : φ = φ')
-    (hφ : φ.toRingHom.IsIntegral) (hφ' : φ'.toRingHom.IsIntegral) (D : Divisor K F) :
-    pullbackAlong φ hφ D = pullbackAlong φ' hφ' D := by subst h; rfl
 theorem pushforwardAlong_congr'' {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
     {φ φ' : F →ₐ[K] F'} (h : φ = φ')
     (hφ : φ.toRingHom.IsIntegral) (hφ' : φ'.toRingHom.IsIntegral) (D : Divisor K F') :

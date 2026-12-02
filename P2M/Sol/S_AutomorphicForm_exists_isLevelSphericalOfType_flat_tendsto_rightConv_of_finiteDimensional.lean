@@ -71,11 +71,6 @@ theorem isOpen_image_glFin_levelOne_inf {N : Ideal (𝓞 F)} (hN : N ≠ ⊥) :
   rw [image_glFin_levelOne_inf]
   exact isOpen_finiteLevelOne (𝓞 F) F hN
 
-theorem isClosed_image_glFin_levelOne_inf (N : Ideal (𝓞 F)) :
-    IsClosed ((glFin (𝓞 F) F) '' (↑(levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F) : Set (AdelicGL2 (𝓞 F) F))) := by
-  rw [image_glFin_levelOne_inf]
-  exact isClosed_finiteLevelOne (𝓞 F) F N
-
 theorem isCompact_image_glFin_levelOne_inf (N : Ideal (𝓞 F)) :
     IsCompact ((glFin (𝓞 F) F) '' (↑(levelOne (𝓞 F) F N ⊓ finiteAdelicGL2Subgroup F) : Set (AdelicGL2 (𝓞 F) F))) := by
   rw [image_glFin_levelOne_inf]

@@ -27,11 +27,6 @@ theorem convOne_apply_single (v : G) :
     (1 : WithConv (AddMonoidAlgebra S G →ₐ[S] L)) (AddMonoidAlgebra.single v 1) = 1 := by
   rw [AlgHom.convOne_apply, AddMonoidAlgebra.counit_single, CommSemiring.counit_apply, map_one]
 
-theorem conv_ext {c c' : WithConv (AddMonoidAlgebra S G →ₐ[S] L)}
-    (h : ∀ v, c (AddMonoidAlgebra.single v 1) = c' (AddMonoidAlgebra.single v 1)) : c = c' := by
-  have : c.ofConv = c'.ofConv := AddMonoidAlgebra.algHom_ext h (Subsingleton.elim _ _)
-  exact congrArg WithConv.toConv this
-
 end conv
 
 section fibre
@@ -63,23 +58,6 @@ end fibre
 section torusPts
 
 variable (κ : Type) [Field κ] (t : ℕ)
-
-theorem exists_eq_torusPt (y : SchemeHomOver (𝟙 (Spec (CommRingCat.of κ))) (torusStr κ t)) :
-    ∃ ψ : torusCoord κ t →ₐ[κ] κ, y = torusPt κ t ψ := by
-  have hy : Spec.map (Spec.preimage y.1) = y.1 := Spec.map_preimage y.1
-  have hcomp : CommRingCat.ofHom (algebraMap κ (torusCoord κ t)) ≫ Spec.preimage y.1 = 𝟙 _ := by
-    apply Spec.map_injective
-    rw [Spec.map_comp, Spec.map_id, hy]
-    exact y.2
-  let ψ : torusCoord κ t →ₐ[κ] κ :=
-    { (Spec.preimage y.1).hom with
-      commutes' := fun c => by
-        have := congrArg (fun g => (CommRingCat.Hom.hom g) c) hcomp
-        simpa using this }
-  refine ⟨ψ, Subtype.ext ?_⟩
-  change y.1 = Spec.map (CommRingCat.ofHom ψ.toRingHom)
-  rw [← hy]
-  rfl
 
 theorem torusPt_injective_of_mono {X : Scheme.{0}} {g : X ⟶ Spec (CommRingCat.of κ)}
     (T : SchemeHomOver (torusStr κ t) g) [Mono T.1] (ψ ψ' : torusCoord κ t →ₐ[κ] κ)

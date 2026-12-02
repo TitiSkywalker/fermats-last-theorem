@@ -58,8 +58,6 @@ def cusp : Submodule K V where
     simp only [Set.mem_setOf_eq] at hv
     simp [map_smul, hv g]
 
-theorem mem_cusp {v : V} : v ∈ cusp ρ ↔ ∀ g : GL2 q, uniSum ρ (ρ g v) = 0 := Iff.rfl
-
 theorem cusp_stable (g : GL2 q) {v : V} (hv : v ∈ cusp ρ) : ρ g v ∈ cusp ρ := by
   intro h
   have h1 : ρ h (ρ g v) = ρ (h * g) v := by
@@ -73,9 +71,6 @@ def eis : Submodule K V := Submodule.span K (eisSet ρ)
 
 theorem uniSum_mem_eis (w : V) : uniSum ρ w ∈ eis ρ :=
   Submodule.subset_span ⟨1, w, by simp⟩
-
-theorem rho_uniSum_mem_eis (g : GL2 q) (w : V) : ρ g (uniSum ρ w) ∈ eis ρ :=
-  Submodule.subset_span ⟨g, w, rfl⟩
 
 theorem eis_stable (g : GL2 q) {v : V} (hv : v ∈ eis ρ) : ρ g v ∈ eis ρ := by
   have hle : (eis ρ).map (ρ g) ≤ eis ρ := by

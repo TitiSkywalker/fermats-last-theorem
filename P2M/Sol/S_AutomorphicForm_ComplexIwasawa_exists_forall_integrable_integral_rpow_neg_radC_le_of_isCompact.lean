@@ -82,20 +82,6 @@ theorem radC_pos (hg : g.det ≠ 0) (z : ℂ) : 0 < radC g z := by
     rw [ha, hb]
     ring
 
-theorem norm_det_div_sqrt_le_radC (hg : g.det ≠ 0) (z : ℂ) :
-    ‖g.det‖ / Real.sqrt (botNormSqC g) ≤ radC g z := by
-  have hA := botNormSqC_pos hg
-  have hd : 0 ≤ ‖g.det‖ / Real.sqrt (botNormSqC g) := by positivity
-  have hsq : (‖g.det‖ / Real.sqrt (botNormSqC g)) ^ 2 ≤ radC g z ^ 2 := by
-    rw [div_pow, Real.sq_sqrt hA.le, Complex.sq_norm, radC_sq_eq hg z]
-    have h2 : 0 ≤ botNormSqC g * Complex.normSq (z - centerC g) :=
-      mul_nonneg (botNormSqC_pos hg).le (Complex.normSq_nonneg _)
-    linarith
-  calc ‖g.det‖ / Real.sqrt (botNormSqC g)
-      = Real.sqrt ((‖g.det‖ / Real.sqrt (botNormSqC g)) ^ 2) := (Real.sqrt_sq hd).symm
-    _ ≤ Real.sqrt (radC g z ^ 2) := Real.sqrt_le_sqrt hsq
-    _ = radC g z := Real.sqrt_sq (radC_pos hg z).le
-
 theorem contDiff_radC (hg : g.det ≠ 0) : ContDiff ℝ ∞ (radC g) := by
   have hnormSq : ContDiff ℝ ∞ Complex.normSq := by
     have h : (Complex.normSq : ℂ → ℝ) = fun z => z.re * z.re + z.im * z.im := by

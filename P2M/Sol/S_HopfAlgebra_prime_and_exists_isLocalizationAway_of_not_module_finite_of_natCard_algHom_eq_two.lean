@@ -690,9 +690,6 @@ variable (R : Type) [CommRing R] (ι : Type) [AddCommGroup ι] [Fintype ι] [Dec
 
 abbrev e (i : ι) : ι → R := Pi.single i 1
 
-lemma e_apply (i j : ι) : e R ι i j = if j = i then 1 else 0 := by
-  simp [Pi.single_apply]
-
 lemma e_mul_e (i j : ι) : e R ι i * e R ι j = if i = j then e R ι i else 0 := by
   ext k
   by_cases h : i = j

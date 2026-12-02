@@ -33,8 +33,6 @@ theorem cc_map {φ : Series A} (hφ : ∀ i, constantCoeff (φ i) = 0) (f : A �
   show constantCoeff (MvPowerSeries.map f (φ i)) = 0
   rw [MvPowerSeries.constantCoeff_map, hφ i, map_zero]
 
-theorem cc_id (i : Fin 2) : constantCoeff (Series.id A i) = 0 := constantCoeff_X _
-
 variable {X Y Z : FormalODModule q A}
 
 theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
@@ -73,13 +71,6 @@ def castHomT {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A} (
 @[scoped simp] theorem castHomT_toSeries {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
     (w : X.Hom Y) : (castHomT h w).toSeries = w.toSeries := rfl
 
-theorem castHomT_isIso {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHomT h w).IsIso := by
-  subst h
-  have : castHomT rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
-
 theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
     (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
     (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
@@ -104,17 +95,6 @@ theorem isIso_comp {g : Y.Hom Z} {f : X.Hom Y} (hg : g.IsIso) (hf : f.IsIso) : (
     rw [Series.comp_assoc _ _ _ (hom_cc f) (Series.constantCoeff_comp (hom_cc f') (hom_cc g')),
       ← Series.comp_assoc f.toSeries _ _ (hom_cc f') (hom_cc g'), e4, Series.id_comp _ (hom_cc g'), e2]
 
-theorem isIso_map (r : A →+* A') {f : X.Hom Y} (hf : f.IsIso) : (f.map r).IsIso := by
-  obtain ⟨f', hf'₁, hf'₂⟩ := hf
-  have e3 := congrArg FormalODModule.Hom.toSeries hf'₁
-  have e4 := congrArg FormalODModule.Hom.toSeries hf'₂
-  simp only [comp_toSeries, id_toSeries] at e3 e4
-  refine ⟨f'.map r, FormalODModule.Hom.ext ?_, FormalODModule.Hom.ext ?_⟩
-  · show (f'.toSeries.map r).comp (f.toSeries.map r) = Series.id A'
-    rw [← Series.map_comp r _ _ (hom_cc f), e3, Series.map_id]
-  · show (f.toSeries.map r).comp (f'.toSeries.map r) = Series.id A'
-    rw [← Series.map_comp r _ _ (hom_cc f'), e4, Series.map_id]
-
 theorem exists_inv {f : X.Hom Y} (hf : f.IsIso) :
     ∃ g : Y.Hom X, g.toSeries.comp f.toSeries = Series.id A ∧ f.toSeries.comp g.toSeries = Series.id A := by
   obtain ⟨g, hg₁, hg₂⟩ := hf
@@ -137,21 +117,6 @@ theorem resD_surjective : Function.Surjective (resD k) := fun a =>
 theorem isLocalHom_resD : IsLocalHom (resD k) := by
   refine ⟨fun x hx => ?_⟩
   exact TrivSqZeroExt.isUnit_iff_isUnit_fst.mpr hx
-
-theorem ker_resD_sq : RingHom.ker (resD k) ^ (1 + 1) = ⊥ := by
-  rw [pow_succ, pow_one, eq_bot_iff, Ideal.mul_le]
-  intro r hr s hs
-  rw [RingHom.mem_ker] at hr hs
-  change TrivSqZeroExt.fst r = 0 at hr
-  change TrivSqZeroExt.fst s = 0 at hs
-  rw [Ideal.mem_bot]
-  refine TrivSqZeroExt.ext ?_ ?_
-  · change TrivSqZeroExt.fst (r * s) = 0
-    rw [TrivSqZeroExt.fst_mul, hr, zero_mul]
-  · change TrivSqZeroExt.snd (r * s) = 0
-    rw [DualNumber.snd_mul, hr, hs, zero_mul, mul_zero, add_zero]
-
-theorem resD_comp_inl : (resD k).comp (TrivSqZeroExt.inlHom k k) = RingHom.id k := RingHom.ext fun _ => rfl
 
 variable {k}
 
@@ -220,65 +185,11 @@ theorem linearPart_id : MvFormalGroup.linearPart (Series.id B) = 1 := by
   unfold Series.id
   exact MvFormalGroup.linearPart_X
 
-theorem mem_lieZero_iff (j : Zp2 q →+* B) (X : FormalODModule q B) (m : X.Lie) :
-    m ∈ X.lieZero j ↔ ∀ a, MvFormalGroup.linearPart (X.act a) *ᵥ m = j a • m := by
-  simp only [FormalODModule.lieZero, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply,
-    LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero, FormalODModule.lieAct, Matrix.mulVecLin_apply]
-
-theorem mem_lieOne_iff (j : Zp2 q →+* B) (X : FormalODModule q B) (m : X.Lie) :
-    m ∈ X.lieOne j ↔
-      ∀ a, MvFormalGroup.linearPart (X.act a) *ᵥ m = j (WittVector.frobenius a) • m := by
-  simp only [FormalODModule.lieOne, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply,
-    LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero, FormalODModule.lieAct, Matrix.mulVecLin_apply]
-
-theorem frob_frob (a : Zp2 q) : WittVector.frobenius (WittVector.frobenius a) = a := by
-  letI : Fintype (GaloisField q 2) := Fintype.ofFinite _
-  ext n
-  simp only [WittVector.coeff_frobenius_charP]
-  rw [← pow_mul, ← pow_two, ← GaloisField.card q 2 two_ne_zero, Nat.card_eq_fintype_card,
-    FiniteField.pow_card]
-
-theorem linearPart_varpi_mul_self (X : FormalODModule q B) :
-    MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart X.varpi =
-      ((q : ℕ) : B) • (1 : Matrix (Fin 2) (Fin 2) B) := by
-  have h := congrArg MvFormalGroup.linearPart X.varpi_comp_varpi
-  rw [linearPart_comp _ _ X.isLawHom_varpi.1, FormalODModule.act_natCast, MvFormalGroup.linearPart_nthSeries] at h
-  rw [h]
-  ext i i'
-  simp [Matrix.smul_apply, nsmul_eq_mul]
-
-theorem linearPart_varpi_mul_act (X : FormalODModule q B) (a : Zp2 q) :
-    MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart (X.act a) =
-      MvFormalGroup.linearPart (X.act (WittVector.frobenius a)) * MvFormalGroup.linearPart X.varpi := by
-  have h := congrArg MvFormalGroup.linearPart (X.varpi_comp_act a)
-  rwa [linearPart_comp _ _ (X.isLawHom_act a).1, linearPart_comp _ _ X.isLawHom_varpi.1] at h
-
-theorem Hom.linearPart_mul_act {X Y : FormalODModule q B} (w : X.Hom Y) (a : Zp2 q) :
-    MvFormalGroup.linearPart w.toSeries * MvFormalGroup.linearPart (X.act a) =
-      MvFormalGroup.linearPart (Y.act a) * MvFormalGroup.linearPart w.toSeries := by
-  have h := congrArg MvFormalGroup.linearPart (w.isODHom.2.1 a)
-  rwa [linearPart_comp _ _ (X.isLawHom_act a).1, linearPart_comp _ _ w.isODHom.1.1] at h
-
 theorem Hom.linearPart_mul_varpi {X Y : FormalODModule q B} (w : X.Hom Y) :
     MvFormalGroup.linearPart w.toSeries * MvFormalGroup.linearPart X.varpi =
       MvFormalGroup.linearPart Y.varpi * MvFormalGroup.linearPart w.toSeries := by
   have h := congrArg MvFormalGroup.linearPart w.isODHom.2.2
   rwa [linearPart_comp _ _ X.isLawHom_varpi.1, linearPart_comp _ _ w.isODHom.1.1] at h
-
-theorem Hom.exists_mul_linearPart_eq_one {X Y : FormalODModule q B} (w : X.Hom Y) (hw : w.IsIso) :
-    ∃ W' : Matrix (Fin 2) (Fin 2) B, W' * MvFormalGroup.linearPart w.toSeries = 1 := by
-  obtain ⟨g, hg, -⟩ := hw
-  refine ⟨MvFormalGroup.linearPart g.toSeries, ?_⟩
-  have h := congrArg (fun f : X.Hom X => MvFormalGroup.linearPart f.toSeries) hg
-  simp only [FormalODModule.Hom.comp] at h
-  rw [linearPart_comp _ _ w.isODHom.1.1] at h
-  rw [h]
-  exact linearPart_id
-
-theorem Hom.isIso_cast {X X' Y : FormalODModule q B} (h : X = X') (w : X.Hom Y) (hw : w.IsIso) :
-    (h ▸ w : X'.Hom Y).IsIso := by
-  subst h
-  exact hw
 
 end Generic
 p2m_reactivate "P2MW.S_CerednikDrinfeld_SpecialFormalODModule_ringHom_dualNumber_ext_of_lieCoordinates_of_isProrepresentedBy_deformations.DDF3b"
@@ -286,65 +197,9 @@ p2m_reactivate "P2MW.S_CerednikDrinfeld_SpecialFormalODModule_ringHom_dualNumber
 section MatrixLemmas
 variable {R S : Type} [CommRing R] [CommRing S]
 
-theorem map_sub_smul_one (f : R →+* S) (A : Matrix (Fin 2) (Fin 2) R) (c : R) :
-    (A - c • (1 : Matrix (Fin 2) (Fin 2) R)).map f = A.map f - f c • (1 : Matrix (Fin 2) (Fin 2) S) := by
-  ext i j
-  by_cases h : i = j
-  · subst h; simp
-  · simp [Matrix.one_apply_ne h]
-
-theorem sub_smul_one_mulVec (A : Matrix (Fin 2) (Fin 2) R) (c : R) (v : Fin 2 → R) :
-    (A - c • (1 : Matrix (Fin 2) (Fin 2) R)) *ᵥ v = A *ᵥ v - c • v := by
-  rw [Matrix.sub_mulVec, Matrix.smul_mulVec, Matrix.one_mulVec]
-
 theorem eq_zero_of_forall_mulVec_eq_zero (A : Matrix (Fin 2) (Fin 2) R) (h : ∀ v, A *ᵥ v = 0) : A = 0 := by
   have : Matrix.toLin' A = 0 := LinearMap.ext fun v => by simpa [Matrix.toLin'_apply] using h v
   exact (LinearEquiv.map_eq_zero_iff Matrix.toLin').mp this
-
-theorem map_mulVec_apply (f : R →+* S) (A : Matrix (Fin 2) (Fin 2) R) (v : Fin 2 → R) (i : Fin 2) :
-    f ((A *ᵥ v) i) = (A.map f *ᵥ (f ∘ v)) i :=
-  RingHom.map_mulVec f A v i
-
-theorem funext_fin_two {X : Type} {f g : Fin 2 → X} (h0 : f 0 = g 0) (h1 : f 1 = g 1) : f = g := by
-  funext i
-  exact (Fin.forall_fin_two (p := fun i => f i = g i)).mpr ⟨h0, h1⟩ i
-
-theorem exists_smul_of_det_eq_zero {k : Type} [Field k] (v w : Fin 2 → k) (hv : v ≠ 0)
-    (h : v 0 * w 1 - v 1 * w 0 = 0) : ∃ c : k, w = c • v := by
-  by_cases h0 : v 0 = 0
-  · have h1 : v 1 ≠ 0 := by
-      intro h1; apply hv
-      exact funext_fin_two (by simp [h0]) (by simp [h1])
-    have hw0 : w 0 = 0 := by
-      rw [h0, zero_mul, zero_sub, neg_eq_zero] at h
-      exact (mul_eq_zero.mp h).resolve_left h1
-    refine ⟨w 1 / v 1, funext_fin_two ?_ ?_⟩
-    · simp [h0, hw0]
-    · simp [div_mul_cancel₀ _ h1]
-  · refine ⟨w 0 / v 0, funext_fin_two ?_ ?_⟩
-    · simp [div_mul_cancel₀ _ h0]
-    · simp only [Pi.smul_apply, smul_eq_mul]
-      field_simp
-      linear_combination h
-
-theorem existsUnique_coords (e₀ e₁ : Fin 2 → R) (δinv : R)
-    (hδ : δinv * (e₀ 0 * e₁ 1 - e₀ 1 * e₁ 0) = 1) (m : Fin 2 → R) :
-    ∃! c : R × R, m = c.1 • e₀ + c.2 • e₁ := by
-  refine ⟨(δinv * (m 0 * e₁ 1 - m 1 * e₁ 0), δinv * (e₀ 0 * m 1 - e₀ 1 * m 0)), ?_, ?_⟩
-  · refine funext_fin_two ?_ ?_
-    · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-      linear_combination (-(m 0)) * hδ
-    · simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
-      linear_combination (-(m 1)) * hδ
-  · rintro ⟨c₁, c₂⟩ hc
-    have h0 := congrFun hc 0
-    have h1 := congrFun hc 1
-    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul] at h0 h1
-    ext
-    · simp only
-      linear_combination (-c₁) * hδ - δinv * e₁ 1 * h0 + δinv * e₁ 0 * h1
-    · simp only
-      linear_combination (-c₂) * hδ + δinv * e₀ 1 * h0 - δinv * e₀ 0 * h1
 
 end MatrixLemmas
 p2m_reactivate "P2MW.S_CerednikDrinfeld_SpecialFormalODModule_ringHom_dualNumber_ext_of_lieCoordinates_of_isProrepresentedBy_deformations.DDF3b"

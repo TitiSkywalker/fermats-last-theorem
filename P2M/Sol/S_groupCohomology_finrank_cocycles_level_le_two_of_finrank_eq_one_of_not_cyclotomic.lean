@@ -325,16 +325,6 @@ noncomputable def cocyclesLineEquiv (φ : N ≃ₗ[k] k) (ψ : G →* kˣ)
     intro g
     exact φ.apply_symm_apply (f g)
 
-variable {N} in
-lemma cocyclesLineEquiv_apply (φ : N ≃ₗ[k] k) (ψ : G →* kˣ)
-    (hρ : ∀ (g : G) (m : N), N.ρ g m = (ψ g : k) • m) (c : cocycles₁ N) (g : G) :
-    cocyclesLineEquiv φ ψ hρ c g = φ (c g) := rfl
-
-variable {N} in
-lemma cocyclesLineEquiv_symm_apply (φ : N ≃ₗ[k] k) (ψ : G →* kˣ)
-    (hρ : ∀ (g : G) (m : N), N.ρ g m = (ψ g : k) • m) (f : cocycles₁ (ofChar ψ)) (g : G) :
-    (cocyclesLineEquiv φ ψ hρ).symm f g = φ.symm (f g) := rfl
-
 end Line
 
 section Restrict
@@ -348,8 +338,6 @@ def resρ : Representation R G N where
   map_mul' g h := by ext m; simp
 
 abbrev resRep : Rep.{0} R G := Rep.of (resρ (R := R) N)
-
-lemma resRep_ρ_apply (g : G) (m : N) : (resRep (R := R) N).ρ g m = N.ρ g m := rfl
 
 lemma mem_cocycles₁_resRep_iff (f : G → N) :
     f ∈ cocycles₁ (resRep (R := R) N) ↔ f ∈ cocycles₁ N := by

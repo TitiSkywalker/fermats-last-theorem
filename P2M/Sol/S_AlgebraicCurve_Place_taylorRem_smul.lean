@@ -12,14 +12,6 @@ namespace P2MJetT4
 open AlgebraicCurve AlgebraicCurve.Place
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem evalAt_add_of_mem (v : Place K F) (hv : v.IsRational) {f g : F}
-    (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [map_add, v.algebraMap_evalAt hv (add_mem hf hg), v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_add]
-  rfl
-
 theorem evalAt_smul_of_mem (v : Place K F) (hv : v.IsRational) (c : K) {f : F}
     (hf : f ∈ v.toValuationSubring) : v.evalAt (c • f) = c * v.evalAt f := by
   rw [Algebra.smul_def, v.evalAt_mul_of_mem hv (v.algebraMap_mem' c) hf, v.evalAt_algebraMap_eq]

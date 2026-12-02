@@ -34,11 +34,6 @@ theorem toAway_bvec (k : Fin (n + 1)) : toAway A n i (bvec A n i k) = ProjSpace.
   · subst h; rw [map_one, ProjSpace.ratio_self]
   · simp [toAway]
 
-theorem range_toAway : Function.Surjective (toAway A n i) := by
-  rw [← AlgHom.range_eq_top, eq_top_iff, ← ProjSpace.adjoin_range_ratio A n i, Algebra.adjoin_le_iff]
-  rintro _ ⟨k, rfl⟩
-  exact ⟨bvec A n i k, toAway_bvec A n i k⟩
-
 theorem exists_algEquiv_away :
     Nonempty (MvPolynomial {k : Fin (n + 1) // k ≠ i} A ≃ₐ[A]
       HomogeneousLocalization.Away 𝒜 (MvPolynomial.X i)) := by

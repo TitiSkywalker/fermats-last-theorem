@@ -14,28 +14,6 @@ namespace R4X9
 
 open NumberField Topology Filter MeasureTheory
 
-theorem eventually_forall_eq {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {Φ : X × Y → ℂ}
-    (hlc : IsLocallyConstant Φ) (hcs : HasCompactSupport Φ) (b₀ : X) :
-    ∀ᶠ b in 𝓝 b₀, ∀ y : Y, Φ (b, y) = Φ (b₀, y) := by
-  have hK : IsCompact (Prod.snd '' tsupport Φ) := hcs.image continuous_snd
-  have h1 : ∀ᶠ b in 𝓝 b₀, ∀ y ∈ Prod.snd '' tsupport Φ, Φ (b, y) = Φ (b₀, y) := by
-    refine hK.eventually_forall_of_forall_eventually fun y _ => ?_
-    have e1 : ∀ᶠ z : X × Y in 𝓝 (b₀, y), Φ z = Φ (b₀, y) :=
-      ((IsLocallyConstant.iff_eventually_eq Φ).1 hlc) (b₀, y)
-    have e2 : ∀ᶠ z : X × Y in 𝓝 (b₀, y), Φ (b₀, z.2) = Φ (b₀, y) := by
-      have hc : Continuous fun z : X × Y => ((b₀, z.2) : X × Y) := continuous_const.prodMk continuous_snd
-      have ht : Tendsto (fun z : X × Y => ((b₀, z.2) : X × Y)) (𝓝 (b₀, y)) (𝓝 (b₀, y)) := by
-        have := hc.tendsto (b₀, y); simpa using this
-      exact ht.eventually (((IsLocallyConstant.iff_eventually_eq Φ).1 hlc) (b₀, y))
-    filter_upwards [e1, e2] with z hz1 hz2
-    rw [hz2]; exact hz1
-  filter_upwards [h1] with b hb y
-  by_cases hy : y ∈ Prod.snd '' tsupport Φ
-  · exact hb y hy
-  · have h0 : ∀ b' : X, Φ (b', y) = 0 := fun b' =>
-      image_eq_zero_of_notMem_tsupport fun hm => hy ⟨(b', y), hm, rfl⟩
-    rw [h0, h0]
-
 theorem tsupport_eq_support {X : Type*} [TopologicalSpace X] {Φ : X → ℂ} (hlc : IsLocallyConstant Φ) :
     tsupport Φ = Function.support Φ := by
   rw [tsupport, closure_eq_iff_isClosed]

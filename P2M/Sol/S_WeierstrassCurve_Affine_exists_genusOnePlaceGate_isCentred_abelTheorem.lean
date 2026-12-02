@@ -239,10 +239,6 @@ def unitIdealOfPoint : W.Point → (FractionalIdeal W.CoordinateRing⁰ W.Functi
 
 variable [DecidableEq F]
 
-omit [DecidableEq F] in
-
-theorem placeOfPoint_eq (P : W.Point) : placeOfPoint (W := W) P = placeOfPt P := rfl
-
 theorem pointEquivPlace_symm_placeOfPt (P : W.Point) :
     (pointEquivPlace (W := W)).symm (placeOfPt P) = P :=
   pointEquivPlace_symm_placeOfPoint P

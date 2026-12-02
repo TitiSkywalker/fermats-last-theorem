@@ -48,32 +48,6 @@ theorem not_isUnit_of_ord_pos {a : v.toValuationSubring} (h : 0 < v.ord (a : F))
   rw [v.ord_coe_unit u] at h
   exact lt_irrefl _ h
 
-theorem hasValue_of_sub_mem_nonunits (g : F) (a : K) (h : g - algebraMap K F a ∈ v.toValuationSubring.nonunits) : v.HasValue g a := by
-  have ha : algebraMap K F a ∈ v.toValuationSubring := v.algebraMap_mem' a
-  have hsub : g - algebraMap K F a ∈ v.toValuationSubring := v.toValuationSubring.nonunits_subset h
-  have hg : g ∈ v.toValuationSubring := by
-    have := v.toValuationSubring.add_mem _ _ hsub ha
-    simpa using this
-  refine ⟨hg, ?_⟩
-  obtain ⟨hmem, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp h
-  have h0 : IsLocalRing.residue v.toValuationSubring ⟨g - algebraMap K F a, hsub⟩ = 0 :=
-    (IsLocalRing.residue_eq_zero_iff _).mpr hmax
-  have heq : (⟨g, hg⟩ : v.toValuationSubring) = ⟨g - algebraMap K F a, hsub⟩ + ⟨algebraMap K F a, ha⟩ := by
-    apply Subtype.ext; simp
-  rw [heq, map_add, h0, zero_add]
-  have hal : (⟨algebraMap K F a, ha⟩ : v.toValuationSubring) = algebraMap K v.toValuationSubring a := Subtype.ext rfl
-  rw [hal]
-  exact Place.residue_algebraMap v a
-
-theorem sub_mem_nonunits_of_hasValue {g : F} {a : K} (h : v.HasValue g a) : g - algebraMap K F a ∈ v.toValuationSubring.nonunits := by
-  obtain ⟨hg, hres⟩ := h
-  have hmem : g - algebraMap K F a ∈ v.toValuationSubring := sub_mem hg (v.algebraMap_mem' a)
-  refine ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr ⟨hmem, (IsLocalRing.residue_eq_zero_iff _).mp ?_⟩
-  have hsplit : (⟨g - algebraMap K F a, hmem⟩ : v.toValuationSubring) = ⟨g, hg⟩ - algebraMap K v.toValuationSubring a :=
-    Subtype.ext (by simp)
-  rw [hsplit, map_sub, hres, sub_eq_zero]
-  exact (Place.residue_algebraMap v a).symm
-
 theorem eq_zero_of_algebraMap_mem_nonunits (c : K) (h : algebraMap K F c ∈ v.toValuationSubring.nonunits) : c = 0 := by
   by_contra hc
   obtain ⟨hmem, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp h

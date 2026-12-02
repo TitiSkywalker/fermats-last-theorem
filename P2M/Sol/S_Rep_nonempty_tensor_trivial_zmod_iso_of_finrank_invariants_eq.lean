@@ -94,23 +94,6 @@ noncomputable def redHom (ρ : Representation ℤ G V) (σ : Representation ℤ 
     (hφ : ∀ g v, φ (ρ g v) = σ g (φ v)) (v : V) :
     redHom p ρ σ φ hφ (Submodule.Quotient.mk v) = (Submodule.Quotient.mk (φ v) : Red p W) := rfl
 
-lemma redHom_apply (ρ : Representation ℤ G V) (σ : Representation ℤ G W) (φ : V →ₗ[ℤ] W)
-    (hφ : ∀ g v, φ (ρ g v) = σ g (φ v)) (x : X p ρ) : redHom p ρ σ φ hφ x = redMap p φ x := rfl
-
-noncomputable def redEquiv (ρ : Representation ℤ G V) (σ : Representation ℤ G W) (e : V ≃ₗ[ℤ] W)
-    (he : ∀ g v, e (ρ g v) = σ g (e v)) : X p ρ ≃ₗ[MonoidAlgebra (ZMod p) G] X p σ :=
-  LinearEquiv.ofLinear (redHom p ρ σ e.toLinearMap he)
-    (redHom p σ ρ e.symm.toLinearMap (fun g w => by
-      apply e.injective; rw [he]; simp))
-    (by
-      apply LinearMap.ext; intro x
-      induction x using Submodule.Quotient.induction_on with
-      | H v => simp [redHom_apply])
-    (by
-      apply LinearMap.ext; intro x
-      induction x using Submodule.Quotient.induction_on with
-      | H v => simp [redHom_apply])
-
 end Functor
 
 section Sublattice
@@ -129,28 +112,6 @@ noncomputable def subRep (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v 
 noncomputable def incl (S T : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) (hT : ∀ g, ∀ v ∈ T, ρ g v ∈ T)
     (hST : S ≤ T) : X p (subRep ρ S hS) →ₗ[MonoidAlgebra (ZMod p) G] X p (subRep ρ T hT) :=
   redHom p _ _ (Submodule.inclusion hST) (fun g v => rfl)
-
-noncomputable def inclTop (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) :
-    X p (subRep ρ S hS) →ₗ[MonoidAlgebra (ZMod p) G] X p ρ :=
-  redHom p _ _ S.subtype (fun g v => rfl)
-
-def divP (S : Submodule ℤ V) : Submodule ℤ V := S.comap ((p : ℤ) • LinearMap.id)
-
-lemma mem_divP {S : Submodule ℤ V} {v : V} : v ∈ divP p S ↔ (p : ℤ) • v ∈ S := Iff.rfl
-
-lemma le_divP (S : Submodule ℤ V) : S ≤ divP p S := fun v hv => S.smul_mem _ hv
-
-lemma divP_stable (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) : ∀ g, ∀ v ∈ divP p S, ρ g v ∈ divP p S := by
-  intro g v hv
-  rw [mem_divP] at hv ⊢
-  rw [← map_smul]
-  exact hS g _ hv
-
-noncomputable def mulP (S : Submodule ℤ V) (hS : ∀ g, ∀ v ∈ S, ρ g v ∈ S) :
-    X p (subRep ρ (divP p S) (divP_stable p ρ S hS)) →ₗ[MonoidAlgebra (ZMod p) G] X p (subRep ρ S hS) :=
-  redHom p _ _ (((p : ℤ) • LinearMap.id : V →ₗ[ℤ] V).restrict (fun v hv => (mem_divP p).1 hv)) (fun g v => by
-    apply Subtype.ext
-    simp [LinearMap.restrict_apply, map_smul])
 
 end Sublattice
 
@@ -327,25 +288,6 @@ noncomputable def act (M : Type) [AddCommGroup M] [Module R M] [Module k M] [IsS
 @[scoped simp] lemma act_apply (M : Type) [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]
     (x : R) (m : M) : act k M x m = x • m := rfl
 
-lemma trace_act_eq_of_linearEquiv {M₁ M₂ : Type}
-    [AddCommGroup M₁] [Module R M₁] [Module k M₁] [IsScalarTower k R M₁]
-    [AddCommGroup M₂] [Module R M₂] [Module k M₂] [IsScalarTower k R M₂]
-    (e : M₁ ≃ₗ[R] M₂) (x : R) :
-    LinearMap.trace k M₁ (act k M₁ x) = LinearMap.trace k M₂ (act k M₂ x) := by
-  have : act k M₂ x = (e.restrictScalars k).conj (act k M₁ x) := by
-    rw [LinearEquiv.conj_apply, LinearEquiv.eq_comp_toLinearMap_symm]
-    apply LinearMap.ext
-    intro m
-    simp only [LinearMap.coe_comp, Function.comp_apply, act_apply, LinearEquiv.coe_coe,
-      LinearEquiv.restrictScalars_apply, LinearEquiv.map_smul]
-  rw [this, LinearMap.trace_conj']
-
-lemma act_prod (M₁ M₂ : Type)
-    [AddCommGroup M₁] [Module R M₁] [Module k M₁] [IsScalarTower k R M₁]
-    [AddCommGroup M₂] [Module R M₂] [Module k M₂] [IsScalarTower k R M₂] (x : R) :
-    act k (M₁ × M₂) x = LinearMap.prodMap (act k M₁ x) (act k M₂ x) := by
-  apply LinearMap.ext; intro m; rfl
-
 variable {ι : Type} [Fintype ι] (Tm : ι → Type) [∀ j, AddCommGroup (Tm j)] [∀ j, Module R (Tm j)]
   [∀ j, Module k (Tm j)] [∀ j, IsScalarTower k R (Tm j)] [∀ j, Module.Finite k (Tm j)]
 
@@ -368,58 +310,6 @@ lemma finrank_hom_simple (hsimple : ∀ j, IsSimpleModule R (Tm j))
         · exact h
       rw [hf f, hf g]⟩
     exact Module.finrank_zero_of_subsingleton
-
-theorem exists_mult (hsimple : ∀ j, IsSimpleModule R (Tm j))
-    (hne : ∀ i j, Nonempty (Tm i ≃ₗ[R] Tm j) → i = j)
-    (hcomplete : ∀ (U : Type) [AddCommGroup U] [Module R U], IsSimpleModule R U → ∃ j, Nonempty (U ≃ₗ[R] Tm j)) :
-    ∀ (n : ℕ) (M : Type) [AddCommGroup M] [Module R M] [Module k M] [IsScalarTower k R M]
-      [Module.Finite k M] [IsSemisimpleModule R M], Module.finrank k M = n →
-      ∃ m : ι → ℕ, (∀ j, Module.finrank k (Tm j →ₗ[R] M) = m j * Module.finrank k (Tm j →ₗ[R] Tm j)) ∧
-        ∀ x : R, LinearMap.trace k M (act k M x) = ∑ j, (m j : k) * LinearMap.trace k (Tm j) (act k (Tm j) x) := by
-  intro n
-  induction n using Nat.strong_induction_on with
-  | _ n ih =>
-  intro M _ _ _ _ _ _ hn
-  by_cases htriv : Subsingleton M
-  · refine ⟨0, fun j => ?_, fun x => ?_⟩
-    · rw [Pi.zero_apply, zero_mul]
-      exact Module.finrank_zero_of_subsingleton
-    · have : act k M x = 0 := LinearMap.ext fun m => Subsingleton.elim _ _
-      simp [this]
-  · haveI : Nontrivial M := not_subsingleton_iff_nontrivial.mp htriv
-
-    obtain ⟨U, hU⟩ := IsSemisimpleModule.exists_simple_submodule (R := R) (M := M)
-    haveI := hU
-    obtain ⟨W, hUW⟩ := exists_isCompl U
-    let e : (U × W) ≃ₗ[R] M := Submodule.prodEquivOfIsCompl U W hUW
-    haveI : Module.Finite k U := Module.Finite.of_injective (U.subtype.restrictScalars k) U.injective_subtype
-    haveI : Module.Finite k W := Module.Finite.of_injective (W.subtype.restrictScalars k) W.injective_subtype
-    haveI : Nontrivial U := IsSimpleModule.nontrivial R U
-
-    have hdim : Module.finrank k M = Module.finrank k U + Module.finrank k W := by
-      rw [← LinearEquiv.finrank_eq (e.restrictScalars k), Module.finrank_prod]
-    have hUpos : 0 < Module.finrank k U := Module.finrank_pos
-    have hW : Module.finrank k W < n := by omega
-    obtain ⟨mW, hmW, htW⟩ := ih _ hW W rfl
-
-    obtain ⟨c, ⟨eU⟩⟩ := hcomplete U hU
-    refine ⟨fun j => mW j + if j = c then 1 else 0, fun j => ?_, fun x => ?_⟩
-    ·
-      haveI : Module.Finite k (Tm j →ₗ[R] U) := moduleFinite_hom (k := k) (R := R) (Tm j) U
-      haveI : Module.Finite k (Tm j →ₗ[R] W) := moduleFinite_hom (k := k) (R := R) (Tm j) W
-      rw [LinearEquiv.finrank_eq ((congrRight' (Tm j) e.symm).trans (homProdEquiv (Tm j) U W)),
-        Module.finrank_prod, finrank_hom_simple k Tm hsimple hne eU j, hmW j]
-      beta_reduce
-      split_ifs with hjc
-      · subst hjc
-        ring
-      · ring
-    ·
-      rw [← trace_act_eq_of_linearEquiv k e, act_prod, LinearMap.trace_prodMap', htW x,
-        trace_act_eq_of_linearEquiv k eU x]
-      simp only [Nat.cast_add, Nat.cast_ite, Nat.cast_one, Nat.cast_zero, add_mul, Finset.sum_add_distrib,
-        ite_mul, one_mul, zero_mul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-      ring
 
 end core
 p2m_reactivate "P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq.P2mS25DecompWD"
@@ -477,16 +367,6 @@ p2m_reactivate "P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariant
 
 section rep
 variable (k : Type) [Field k] (G : Type) [Group G]
-
-lemma trace_rho_eq (V : Rep.{0} k G) (g : G) :
-    LinearMap.trace k V (V.ρ g) = LinearMap.trace k V.ρ.asModule (act k V.ρ.asModule (MonoidAlgebra.of k G g)) := by
-  have : V.ρ g = V.ρ.asModuleEquiv.conj (act k V.ρ.asModule (MonoidAlgebra.of k G g)) := by
-    rw [LinearEquiv.conj_apply, LinearEquiv.eq_comp_toLinearMap_symm]
-    apply LinearMap.ext
-    intro m
-    simp only [LinearMap.coe_comp, Function.comp_apply, LinearEquiv.coe_coe, act_apply,
-      Representation.asModuleEquiv_map_smul, Representation.asAlgebraHom_of]
-  rw [this, LinearMap.trace_conj']
 
 end rep
 p2m_reactivate "P2MW.S_Rep_nonempty_tensor_trivial_zmod_iso_of_finrank_invariants_eq.P2mS25DecompWD"

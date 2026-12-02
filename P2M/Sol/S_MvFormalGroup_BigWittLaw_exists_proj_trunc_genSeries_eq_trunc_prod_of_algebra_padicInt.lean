@@ -178,13 +178,7 @@ theorem coeff_prodSeries_of_le (z : ℕ → A) {N N' k : ℕ} (hN : N ≤ N') (h
   rw [← coeff_coe_trunc_of_lt (Nat.lt_succ_self k), ← trunc_mul_trunc, htr, Polynomial.coe_one,
     mul_one, coeff_coe_trunc_of_lt (Nat.lt_succ_self k)]
 
-theorem trunc_prodSeries_of_le (z : ℕ → A) {N N' : ℕ} (hN : N ≤ N') :
-    trunc N (prodSeries p z N') = trunc N (prodSeries p z N) :=
-  trunc_eq_of_coeff_eq fun k hk => coeff_prodSeries_of_le p z hN (lt_trans hk (Nat.lt_pow_self hp.out.one_lt))
-
 def eprod (z : ℕ → A) (K : ℕ) : A⟦X⟧ := ∏ M ∈ Finset.Ico 1 K, scaled p M (z M)
-
-theorem eprod_def (z : ℕ → A) (K : ℕ) : eprod p z K = ∏ M ∈ Finset.Ico 1 K, scaled p M (z M) := rfl
 
 theorem constantCoeff_eprod (z : ℕ → A) (K : ℕ) : constantCoeff (eprod p z K) = 1 := by
   rw [eprod, map_prod]
@@ -194,9 +188,6 @@ theorem eprod_succ (z : ℕ → A) {K : ℕ} (hK : 1 ≤ K) :
     eprod p z (K + 1) = eprod p z K * scaled p K (z K) := by
   rw [eprod, eprod, Finset.prod_Ico_succ_top hK]
 
-theorem eprod_one (z : ℕ → A) : eprod p z 1 = 1 := by
-  simp [eprod]
-
 theorem coeff_eprod_of_le (z : ℕ → A) {K K' k : ℕ} (hK : K ≤ K') (hk : k < K) :
     coeff k (eprod p z K') = coeff k (eprod p z K) := by
   have h1 : 1 ≤ K := by omega
@@ -205,10 +196,6 @@ theorem coeff_eprod_of_le (z : ℕ → A) {K K' k : ℕ} (hK : K ≤ K') (hk : k
     trunc_prod_eq_one _ _ k fun M hM => trunc_scaled_eq_one p (z M) (lt_of_lt_of_le hk (Finset.mem_Ico.mp hM).1)
   rw [← coeff_coe_trunc_of_lt (Nat.lt_succ_self k), ← trunc_mul_trunc, htr, Polynomial.coe_one, mul_one,
     coeff_coe_trunc_of_lt (Nat.lt_succ_self k)]
-
-theorem trunc_eprod_of_le (z : ℕ → A) {K K' : ℕ} (hK : K ≤ K') :
-    trunc K (eprod p z K') = trunc K (eprod p z K) :=
-  trunc_eq_of_coeff_eq fun k hk => coeff_eprod_of_le p z hK hk
 
 theorem map_eprod {B : Type*} [CommRing B] [Algebra ℤ_[p] B] (φ : A →+* B)
     (hφ : ∀ r, φ (algebraMap ℤ_[p] A r) = algebraMap ℤ_[p] B r) (z : ℕ → A) (K : ℕ) :

@@ -60,12 +60,6 @@ namespace CODEG
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N ℓ : ℕ} {S : Type} [CommRing S]
 
-theorem mapPt_comp {R : Type} [CommRing R] {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
-    {h : (φ ≫ ψ) ≫ f'' = f} {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
-    mapPt (φ ≫ ψ) h P = mapPt ψ hψ (mapPt φ hφ P) := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
-
 theorem iso_symm (u v : FakeEllipticCurve.WithExtraLevel Λ N ℓ S) (h : FakeEllipticCurve.WithExtraLevel.Iso u v) :
     FakeEllipticCurve.WithExtraLevel.Iso v u := by
   obtain ⟨e, he, he_hom, he_act, he_lev, he_levK⟩ := h

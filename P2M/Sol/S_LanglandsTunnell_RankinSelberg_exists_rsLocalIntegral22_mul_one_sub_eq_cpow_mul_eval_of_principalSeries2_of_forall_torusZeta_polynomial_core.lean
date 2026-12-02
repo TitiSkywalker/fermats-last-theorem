@@ -83,8 +83,6 @@ theorem lf_poly_mul (q : ℂ) (R : Polynomial ℂ) (m : ℤ) (P : Polynomial ℂ
     R.eval (q ^ (-s)) * lf q m P s = lf q m (R * P) s := by
   simp only [lf, Polynomial.eval_mul]; ring
 
-theorem lf_zero (q : ℂ) (s : ℂ) : lf q 0 0 s = 0 := by simp [lf]
-
 theorem lf_finset_sum (q : ℂ) (hq : q ≠ 0) {ι : Type*} (t : Finset ι) (m : ι → ℤ) (P : ι → Polynomial ℂ) :
     ∃ (M : ℤ) (Q : Polynomial ℂ), ∀ s : ℂ, ∑ i ∈ t, lf q (m i) (P i) s = lf q M Q s := by
   classical

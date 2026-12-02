@@ -108,18 +108,6 @@ theorem algebraMap_natCast (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
 theorem valued_q : Valued.v ((q : ℕ) : 𝕂) = WithZero.exp (-1) := by
   rw [← algebraMap_natCast, valued_algebraMap, valuation_q]
 
-theorem q_ne_zero' : ((q : ℕ) : 𝕂) ≠ 0 := by
-  intro h
-  have := valued_q q hq
-  rw [h, map_zero] at this
-  exact WithZero.zero_ne_coe this
-
-theorem natCast_mem_integers (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
-    ((n : ℕ) : w.adicCompletion ℚ) ∈ w.adicCompletionIntegers ℚ := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, ← algebraMap_natCast, valued_algebraMap,
-    show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
-  exact HeightOneSpectrum.valuation_le_one w _
-
 theorem algebraMap_zpow_mem_integers_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳) (m : ℤ) :
     algebraMap ℚ (w.adicCompletion ℚ) ((q : ℚ) ^ m) ∈ w.adicCompletionIntegers ℚ := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, valued_algebraMap, map_zpow₀,
@@ -132,9 +120,6 @@ theorem valued_zpow (m : ℤ) : Valued.v (((q : ℕ) : 𝕂) ^ m) = WithZero.exp
   rw [map_zpow₀, valued_q, ← WithZero.exp_zsmul]
   congr 1
   simp
-
-theorem valued_le_one_of_mem {x : 𝕂} (hx : x ∈ 𝓞v) : Valued.v x ≤ 1 :=
-  (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ 𝔳).1 hx
 
 theorem mem_integers_of_valued_le_one {x : 𝕂} (hx : Valued.v x ≤ 1) : x ∈ 𝓞v :=
   (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ 𝔳).2 hx
@@ -183,17 +168,6 @@ theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.lo
   | zero => rw [mul_zero]; exact zero_mem _
   | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
   | neg x _ hx => exact (mul_neg _ x).symm ▸ neg_mem hx
-
-theorem mul_one_tmul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) {c : 𝕂}
-    (hc : c ∈ 𝓞v) : x * ((1 : D) ⊗ₜ[ℚ] c) ∈ Submodule.localBox Λ v := by
-  induction hx using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hy
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-    exact tmul_mem_localBox Λ v hz (mul_mem hc' hc)
-  | zero => rw [zero_mul]; exact zero_mem _
-  | add x y _ _ hx hy => rw [add_mul]; exact add_mem hx hy
-  | neg x _ hx => exact (neg_mul x _).symm ▸ neg_mem hx
 
 theorem mul_mem_localBox (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ)
     {x y : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
@@ -259,15 +233,6 @@ theorem ev_units_mul_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
 
 theorem ev_units_inv_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
     ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) * ev w (g : 𝔹) = 1 := by rw [← map_mul, Units.inv_mul, map_one]
-
-theorem coe_units_map_ev (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    ((Units.map (ev w).toRingHom.toMonoidHom g : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = ev w (g : 𝔹) := rfl
-
-theorem coe_units_map_ev_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (𝔹)ˣ) :
-    (((Units.map (ev w).toRingHom.toMonoidHom g)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) := by
-  rw [← map_inv]; rfl
 
 theorem mem_conj_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔹)ˣ) (y : ℍ[ℚ, a, b]) :
     y ∈ Submodule.conjByFiniteIdele Λ g ↔
@@ -338,12 +303,6 @@ def boxUnits {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (w : HeightO
     · rw [mul_inv_rev, Units.val_mul]; exact mul_mem_localBox Λ w hmul hy.2 hx.2
   inv_mem' {x} hx := ⟨hx.2, by rw [inv_inv]; exact hx.1⟩
 
-theorem mem_boxUnits_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (w : HeightOneSpectrum (𝓞 ℚ))
-    (u : (CosetGraph.Loc a b w)ˣ) :
-    u ∈ boxUnits hΛ w ↔ (u : CosetGraph.Loc a b w) ∈ Submodule.localBox Λ w ∧
-      ((u⁻¹ : (CosetGraph.Loc a b w)ˣ) : CosetGraph.Loc a b w) ∈ Submodule.localBox Λ w :=
-  Iff.rfl
-
 theorem closure_localBoxUnits {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (w : HeightOneSpectrum (𝓞 ℚ)) :
     Subgroup.closure (Submodule.localBoxUnits Λ w) = boxUnits hΛ w :=
   (boxUnits hΛ w).closure_eq
@@ -359,10 +318,6 @@ theorem coe_sc (w : HeightOneSpectrum (𝓞 ℚ)) (c : (w.adicCompletion ℚ)ˣ)
 theorem sc_inv (w : HeightOneSpectrum (𝓞 ℚ)) (c : (w.adicCompletion ℚ)ˣ) :
     (sc w c : (CosetGraph.Loc a b w)ˣ)⁻¹ = sc w c⁻¹ := by
   rw [sc, sc, map_inv]
-
-theorem sc_mul (w : HeightOneSpectrum (𝓞 ℚ)) (c c' : (w.adicCompletion ℚ)ˣ) :
-    (sc w (c * c') : (CosetGraph.Loc a b w)ˣ) = sc w c * sc w c' := by
-  rw [sc, sc, sc, map_mul]
 
 theorem sc_mem_scalarUnits (w : HeightOneSpectrum (𝓞 ℚ)) (c : (w.adicCompletion ℚ)ˣ) :
     (sc w c : (CosetGraph.Loc a b w)ˣ) ∈ CosetGraph.scalarUnits w :=

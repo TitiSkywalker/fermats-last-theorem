@@ -61,10 +61,6 @@ theorem isPullback_inv_iff (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d d' : 
   · rintro rfl
     exact DeligneDatum.isPullback_pullback π B g⁻¹ d
 
-theorem isPullback_inv_tr (g : Matrix.GeneralLinearGroup (Fin 2) K₀) (d : DeligneDatum (K := K₀) π B) :
-    DeligneDatum.IsPullback (K := K₀) (π := π) B g⁻¹ d (tr π g d) :=
-  (isPullback_inv_iff π g d _).2 rfl
-
 end Translate
 
 end MGL
@@ -298,22 +294,6 @@ theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
   · simp
   · simp [h]
 
-omit B in
-theorem coordEquiv_smul_stdBasisVec (r : 𝒪) (j i : Fin 2) :
-    coordEquiv (r • stdBasisVec (𝒪 := 𝒪) K j) i = r * (Pi.single j 1 : Fin 2 → 𝒪) i := by
-  apply coordEquiv_eq_of
-  show r • ((Pi.single j (1 : K) : Fin 2 → K) i) = algebraMap 𝒪 K (r * (Pi.single j (1 : 𝒪) : Fin 2 → 𝒪) i)
-  rcases eq_or_ne i j with rfl | h
-  · rw [Pi.single_eq_same, Pi.single_eq_same, mul_one, Algebra.smul_def, mul_one]
-  · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne h, smul_zero, mul_zero, map_zero]
-
-theorem coord_tmul_smul_stdBasisVec (i j : Fin 2) (b : B) (r : 𝒪) :
-    coord B i (b ⊗ₜ[𝒪] (r • stdBasisVec (𝒪 := 𝒪) K j)) = if i = j then b * algebraMap 𝒪 B r else 0 := by
-  rw [coord_tmul, coordEquiv_smul_stdBasisVec]
-  rcases eq_or_ne i j with rfl | h
-  · simp
-  · simp [h]
-
 theorem eq_sum_coord (x : latticeBaseChange 𝒪 K B (stdFullLattice (𝒪 := 𝒪) K)) :
     x = coord B 0 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 0) + coord B 1 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K 1) := by
   have h := (tensorBasis B).sum_repr x
@@ -382,14 +362,6 @@ theorem algHom_An_ext (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] {x x' :
   rw [chartERing.corepEquiv_apply_val, chartERing.corepEquiv_apply_val]
   exact Prod.ext hξ hη
 
-theorem algHom_Vn_ext (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] {y y' : Vn 𝒪 π r n →ₐ[𝒪] B}
-    (hζ : y (zetaq 𝒪 π r n) = y' (zetaq 𝒪 π r n)) : y = y' := by
-  apply Ideal.Quotient.algHom_ext
-  apply (chartVRing.corepEquiv 𝒪 r B).injective
-  apply Subtype.ext
-  rw [chartVRing.corepEquiv_apply_val, chartVRing.corepEquiv_apply_val]
-  exact hζ
-
 theorem fst_eq_of_span_eq {B : Type} [CommRing B] [Algebra 𝒪 B] {a a' : B}
     (h : Submodule.span B {a ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1} =
       Submodule.span B {a' ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 0 + (1 : B) ⊗ₜ[𝒪] stdBasisVec (𝒪 := 𝒪) K₀ 1}) : a = a' := by
@@ -418,10 +390,6 @@ theorem eq_of_CH_CH (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] {x x' : A
   apply algHom_An_ext
   · exact fst_eq_of_span_eq 𝒪 K₀ (h.1.symm.trans h'.1)
   · exact snd_eq_of_span_map_eq 𝒪 K₀ g₁ (h.2.1.symm.trans h'.2.1)
-
-theorem eq_of_VCH_VCH (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] {y y' : Vn 𝒪 π r n →ₐ[𝒪] B}
-    {d : DeligneDatum (K := K₀) π B} (h : VCH 𝒪 π r K₀ g₁ n y d) (h' : VCH 𝒪 π r K₀ g₁ n y' d) : y = y' :=
-  algHom_Vn_ext 𝒪 π r n (fst_eq_of_span_eq 𝒪 K₀ (h.1.symm.trans h'.1))
 
 theorem exists_iota (n : ℕ) : ∃ ι : An 𝒪 π r n →ₐ[𝒪] Vn 𝒪 π r n,
     ι (xiq 𝒪 π r n) = zetaq 𝒪 π r n ∧ ι (etaq 𝒪 π r n) * zetaq 𝒪 π r n = algebraMap 𝒪 (Vn 𝒪 π r n) π ∧
@@ -629,20 +597,6 @@ theorem act_scalarGL (c : K₀ˣ) (v : Vertex 𝒪 K₀) : Vertex.act (scalarGL 
   rw [← BruhatTits.gl_smul_def, ← BruhatTits.scalar_eq_scalarGL]
   exact BruhatTits.scalar_smul_vertex c v
 
-theorem act_eq_of_mk_eq_one {g : Matrix.GeneralLinearGroup (Fin 2) K₀} (h : Matrix.ProjGenLinGroup.mk g = 1) (v : Vertex 𝒪 K₀) :
-    Vertex.act g v = v := by
-  obtain ⟨c, rfl⟩ := exists_scalarGL_of_mk_eq_one K₀ h
-  exact act_scalarGL 𝒪 K₀ c v
-
-theorem act_eq_act_of_mk_eq_mk {g g' : Matrix.GeneralLinearGroup (Fin 2) K₀}
-    (h : Matrix.ProjGenLinGroup.mk g = Matrix.ProjGenLinGroup.mk g') (v : Vertex 𝒪 K₀) : Vertex.act g v = Vertex.act g' v := by
-  have : Matrix.ProjGenLinGroup.mk (g'⁻¹ * g) = 1 := by rw [map_mul, map_inv, h, inv_mul_cancel]
-  have h2 := act_eq_of_mk_eq_one 𝒪 K₀ this v
-  rw [Vertex.act_mul] at h2
-  calc Vertex.act g v = Vertex.act g' (Vertex.act g'⁻¹ (Vertex.act g v)) := by
-        rw [← Vertex.act_mul, mul_inv_cancel, Vertex.act_one]
-    _ = Vertex.act g' v := by rw [h2]
-
 include hdvr hN hNtype in
 
 theorem mk_eq_one_of_act_mem_edge {g : Matrix.GeneralLinearGroup (Fin 2) K₀} (hg : Matrix.ProjGenLinGroup.mk g ∈ N)
@@ -671,11 +625,6 @@ theorem swap_val : ((swap 𝒪 K₀ : Matrix.GeneralLinearGroup (Fin 2) K₀) : 
   ext i j
   show algebraMap 𝒪 K₀ ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) 𝒪) i j) = _
   fin_cases i <;> fin_cases j <;> simp
-
-theorem swap_mul_swap : swap 𝒪 K₀ * swap 𝒪 K₀ = 1 := by
-  apply Units.ext
-  rw [Units.val_mul, swap_val, Units.val_one]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
 
 theorem act_swap_s₀ : Vertex.act (swap 𝒪 K₀) (s₀ 𝒪 K₀) = s₀ 𝒪 K₀ := by
   unfold s₀
@@ -1674,19 +1623,6 @@ theorem zeta_vertex (h g : Matrix.GeneralLinearGroup (Fin 2) K₀) (hg : Vertex.
 theorem vo_vrep (o : VOrb 𝒪 K₀ N) : vo 𝒪 K₀ N (vrep 𝒪 hdvr K₀ N o) = o := vorb_vrep 𝒪 hdvr K₀ N o
 
 include hπ hres hg₁ hN hNtype in
-theorem pV_eq (o : VOrb 𝒪 K₀ N) :
-    pV 𝒪 hdvr π r K₀ g₁ N n o = SpV 𝒪 π r n (tau 𝒪 π r K₀ g₁ (vcomp 𝒪 hdvr K₀ g₁ N (vrep 𝒪 hdvr K₀ N o))⁻¹ n) ≫ SpI 𝒪 π r n ≫
-      zeta 𝒪 hdvr π r K₀ g₁ N n (vrep 𝒪 hdvr K₀ N o) := by
-  have h := SpI_zeta 𝒪 hdvr π hπ r hres K₀ g₁ hg₁ N hN hNtype n (vrep 𝒪 hdvr K₀ N o)
-  rw [vo_vrep] at h
-  have hinv : SpV 𝒪 π r n (tau 𝒪 π r K₀ g₁ (vcomp 𝒪 hdvr K₀ g₁ N (vrep 𝒪 hdvr K₀ N o))⁻¹ n) ≫
-      SpV 𝒪 π r n (tau 𝒪 π r K₀ g₁ (vcomp 𝒪 hdvr K₀ g₁ N (vrep 𝒪 hdvr K₀ N o)) n) = 𝟙 _ := by
-    have := SpV_tau_inv 𝒪 hdvr π hπ r hres K₀ g₁ hg₁ n
-      ((act_inv_eq_iff 𝒪 K₀ _ _ _).2 (act_vcomp_s₀ 𝒪 hdvr K₀ g₁ N (vrep 𝒪 hdvr K₀ N o)).symm)
-    rwa [inv_inv] at this
-  rw [h, reassoc_of% hinv]
-
-include hπ hres hg₁ hN hNtype in
 
 theorem zeta_desc (T : Scheme.{0}) (t : Matrix.GeneralLinearGroup (Fin 2) K₀ → (Spec (CommRingCat.of (An 𝒪 π r n)) ⟶ T))
     (hinv : ∀ g h : Matrix.GeneralLinearGroup (Fin 2) K₀, Matrix.ProjGenLinGroup.mk g ∈ N → t (g * h) = t h)
@@ -1786,12 +1722,6 @@ theorem algHom_comp_toAn {B : Type} [CommRing B] [Algebra 𝒪 B] (φ : An 𝒪 
   apply Ideal.Quotient.ringHom_ext; apply RingHom.ext; intro x
   show φ (toAn 𝒪 π r n (Ideal.Quotient.mk _ x)) = ψ (Ideal.Quotient.mk _ x)
   rw [toAn_mk, hψ]; exact φ.commutes x
-
-theorem algHom_comp_toVn {B : Type} [CommRing B] [Algebra 𝒪 B] (φ : Vn 𝒪 π r n →ₐ[𝒪] B) (ψ : On 𝒪 π n →+* B)
-    (hψ : ∀ x : 𝒪, ψ (Ideal.Quotient.mk _ x) = algebraMap 𝒪 B x) : φ.toRingHom.comp (toVn 𝒪 π r n) = ψ := by
-  apply Ideal.Quotient.ringHom_ext; apply RingHom.ext; intro x
-  show φ (toVn 𝒪 π r n (Ideal.Quotient.mk _ x)) = ψ (Ideal.Quotient.mk _ x)
-  rw [toVn_mk, hψ]; exact φ.commutes x
 
 theorem toAn_comp_mk : (toAn 𝒪 π r n).comp (algebraMap 𝒪 (On 𝒪 π n)) = algebraMap 𝒪 (An 𝒪 π r n) := by
   ext x; exact toAn_mk 𝒪 π r n x
@@ -2013,14 +1943,6 @@ variable (N : Subgroup (PGL(2, K₀)))
 variable (hN : IsSchottky (↥N) (BruhatTits.tree 𝒪 K₀))
 variable (hNtype : N ≤ typePreserving (PGL(2, K₀)) (BruhatTits.tree 𝒪 K₀) (LT.LatticeTree.stdVertex 𝒪 K₀))
 variable (n : ℕ)
-
-theorem range_SpA (e : An 𝒪 π r n ≃ₐ[𝒪] An 𝒪 π r n) : Set.range (SpA 𝒪 π r n e).base = Set.univ := by
-  apply Set.range_eq_univ.mpr
-  intro x
-  refine ⟨(SpA 𝒪 π r n e.symm) x, ?_⟩
-  show (SpA 𝒪 π r n e.symm ≫ SpA 𝒪 π r n e) x = x
-  rw [← SpA_trans, AlgEquiv.self_trans_symm, SpA_refl]
-  rfl
 
 theorem mem_preimage_SpA_basicOpen (e : An 𝒪 π r n ≃ₐ[𝒪] An 𝒪 π r n) (t : An 𝒪 π r n) (x : PrimeSpectrum (An 𝒪 π r n)) :
     ((SpA 𝒪 π r n e).base x : PrimeSpectrum (An 𝒪 π r n)) ∈ PrimeSpectrum.basicOpen t ↔ x ∈ PrimeSpectrum.basicOpen (e t) := by

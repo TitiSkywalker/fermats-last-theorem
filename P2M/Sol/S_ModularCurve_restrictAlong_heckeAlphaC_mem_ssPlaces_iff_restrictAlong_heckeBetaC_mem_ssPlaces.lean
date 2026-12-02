@@ -61,54 +61,6 @@ theorem ss_iff_gen (hℓp : ℓ ≠ p) (hpN : ¬ p ∣ N) (hℓN : ¬ ℓ ∣ N)
     have hy := hrefl 1 _ h y rfl
     exact hpres 0 y hy
 
-theorem widths_gen (hp5 : 5 ≤ p) (hℓp : ℓ ≠ p) (hN : (N : K) ≠ 0) (hℓN : ¬ ℓ ∣ N)
-    (S : IntermediateField K (LaurentSeries K))
-    (hS : S = (haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩; modularFunctionFieldC K (N * ℓ)))
-    (ψα ψβ : ↥(modularFunctionFieldC K N) →ₐ[K] ↥S)
-    (hψα : ∀ x, ((ψα x : ↥S) : LaurentSeries K) = x) (hψβ : ∀ x, ((ψβ x : ↥S) : LaurentSeries K) = qExpand K ℓ x)
-    (hα : ψα.toRingHom.IsIntegral) (hβ : ψβ.toRingHom.IsIntegral)
-    (y : Place K ↥S) (hy : y.restrictAlong ψα hα ∈ ssPlaces p N K) :
-    ∃ w : ℕ, 1 ≤ w ∧ Place.ramificationIndexAlong ψα y * w = placeWidth N (y.restrictAlong ψα hα) ∧
-      Place.ramificationIndexAlong ψβ y * w = placeWidth N (y.restrictAlong ψβ hβ) := by
-  subst hS
-  classical
-  haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩
-  have hpN : ¬ p ∣ N := fun h => hN ((CharP.cast_eq_zero_iff K p N).2 h)
-  have hℓK : (ℓ : K) ≠ 0 := by
-    intro h; have := (CharP.cast_eq_zero_iff K p ℓ).1 h
-    exact hℓp ((Nat.prime_dvd_prime_iff_eq hp.out hℓ.out).1 this).symm
-  have hNl : ((N * ℓ : ℕ) : K) ≠ 0 := by push_cast; exact mul_ne_zero hN hℓK
-  have hpNl : ¬ p ∣ N * ℓ := fun h => hNl ((CharP.cast_eq_zero_iff K p _).2 h)
-
-  have H := degeneracyPair_finiteSeparableDeg_ssPlaces_preserved_reflected N ℓ p hℓ.out hℓp hpN hℓN (k := K)
-    ![ψα, ψβ] (fun i => by fin_cases i <;> assumption) hψα hψβ
-  obtain ⟨-, -, -, hpres, hrefl⟩ := H
-  have hyss : y ∈ ssPlaces p (N * ℓ) K := hrefl 0 _ hy y rfl
-
-  haveI : Fintype ↥(ssPlaces p (N * ℓ) K) := (ssPlaces_finite p (N * ℓ) K).fintype
-  haveI : Fintype ↥(ssPlaces p N K) := (ssPlaces_finite p N K).fintype
-  let φ : Fin 2 → (↥(modularFunctionFieldC K N) →ₐ[K] ↥(modularFunctionFieldC K (N * ℓ))) := ![ψα, ψβ]
-  have hφ : ∀ i, (φ i).toRingHom.IsIntegral := fun i => by fin_cases i <;> assumption
-  let ab : Fin 2 → ↥(ssPlaces p (N * ℓ) K) → ↥(ssPlaces p N K) :=
-    fun i P => ⟨Place.restrictAlong (φ i) (hφ i) P.1, hpres i P.1 P.2⟩
-  let m : Fin 2 → ↥(ssPlaces p (N * ℓ) K) → ℕ := fun i P => Place.ramificationIndexAlong (φ i) P.1
-  have HW := ramificationIndexAlong_mul_placeWidth_eq_placeWidth_restrictAlong_degeneracyPair_of_five_le N ℓ p hℓ.out hp5 hℓp hpN
-    (k := K) ab m φ hφ hψα hψβ (fun i P => rfl) (fun i P => rfl)
-
-  obtain ⟨hrat, haff, -⟩ := hyss
-  have hepos : 0 < placeRamificationJ (N * ℓ) y := by
-    have h := ord_sub_evalAt_pos_of_isRational hrat haff.1 (jGeomGen_sub_algebraMap_ne_zero K (N * ℓ) (y.evalAt (jGeomGen K (N * ℓ))))
-    unfold placeRamificationJ; omega
-  have hdvd : placeRamificationJ (N * ℓ) y ∣ jWidth (y.evalAt (jGeomGen K (N * ℓ))) :=
-    placeRamificationJ_dvd_jWidth_of_ord_pos hp5 hpNl hepos
-  have hwpos : 0 < placeWidth (N * ℓ) y := by
-    have hWpos : 0 < jWidth (y.evalAt (jGeomGen K (N * ℓ))) := by unfold jWidth; split_ifs <;> norm_num
-    unfold placeWidth
-    exact Nat.div_pos (Nat.le_of_dvd hWpos hdvd) hepos
-  refine ⟨placeWidth (N * ℓ) y, hwpos, ?_, ?_⟩
-  · exact HW 0 ⟨y, hrat, haff, (hrefl 0 _ hy y rfl).2.2⟩ hdvd
-  · exact HW 1 ⟨y, hrat, haff, (hrefl 0 _ hy y rfl).2.2⟩ hdvd
-
 theorem roof_eq (hpNl : ¬ p ∣ N * ℓ) :
     charLDegeneracyRoof K N ℓ = (haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩; modularFunctionFieldC K (N * ℓ)) := by
   haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩

@@ -53,10 +53,6 @@ theorem linkMatrixInv_apply (Φ : FamCtx p r) (s : Fin r → ↥(modularFunction
 theorem compConst_eq (Φ : FamCtx p r) (s : Fin r → ↥(modularFunctionFieldBar (1 * p)))
     (hs : IsEmbBasis (1 * p) s) : compConst Φ s hs = 4 * ((linkBudget Φ s hs : ℝ) + (modulusExp : ℝ)) := rfl
 
-theorem compConst_nonneg (Φ : FamCtx p r) (s : Fin r → ↥(modularFunctionFieldBar (1 * p)))
-    (hs : IsEmbBasis (1 * p) s) : 0 ≤ compConst Φ s hs := by
-  unfold compConst; positivity
-
 end Link
 
 end ModularCurve.MultCovering

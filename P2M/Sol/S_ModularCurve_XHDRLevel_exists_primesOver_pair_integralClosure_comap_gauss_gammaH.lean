@@ -319,13 +319,6 @@ section Main
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {F : Type*} [Field F] [Algebra O F] [FaithfulSMul O F]
 
-theorem instances_B (E : Type*) [Field E] [Algebra O E] [IsFractionRing O E] [Algebra E F]
-    [IsScalarTower O E F] [FiniteDimensional E F] [Algebra.IsSeparable E F] :
-    IsDedekindDomain ↥(integralClosure O F) ∧ Module.Finite O ↥(integralClosure O F) ∧
-      IsFractionRing ↥(integralClosure O F) F :=
-  ⟨integralClosure.isDedekindDomain O E F, IsIntegralClosure.finite O E F ↥(integralClosure O F),
-    IsIntegralClosure.isFractionRing_of_finite_extension O E F ↥(integralClosure O F)⟩
-
 scoped instance faithfulSMul_B : FaithfulSMul O ↥(integralClosure O F) :=
   (faithfulSMul_iff_algebraMap_injective O ↥(integralClosure O F)).mpr
     (fun a b h => FaithfulSMul.algebraMap_injective O F (congrArg Subtype.val h))
@@ -474,19 +467,6 @@ open IsLocalRing IsDedekindDomain
 
 variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]
   {F : Type*} [Field F] [Algebra O F] [FaithfulSMul O F]
-
-theorem centre_injective [IsDedekindDomain ↥(integralClosure O F)] [IsFractionRing ↥(integralClosure O F) F]
-    {ι : Type*} (V : ι → ValuationSubring F) (hV : ∀ i, V i ≠ ⊤) (hOV : ∀ i, ∀ x : O, algebraMap O F x ∈ V i)
-    (hdom : ∀ i, ∀ x ∈ maximalIdeal O, algebraMap O F x ∈ (V i).nonunits)
-    (hinj : Function.Injective V) :
-    Function.Injective (fun i => centre (V i) (hOV i)) := by
-  intro i j h
-  apply hinj
-  have hi := eq_valuationSubringAtPrime (V i) (hOV i) (hV i) (centre_ne_bot (V i) (hOV i) (hdom i))
-  have hj := eq_valuationSubringAtPrime (V j) (hOV j) (hV j) (centre_ne_bot (V j) (hOV j) (hdom j))
-  rw [← hi, ← hj]
-  congr 1
-  exact HeightOneSpectrum.ext h
 
 end Several
 p2m_reactivate "P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve.XHDRLevel P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve.XHDRLevel.Gamma3"
@@ -655,83 +635,6 @@ end Gamma3aPres
 p2m_reactivate "P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve.XHDRLevel P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve.XHDRLevel.Gamma3 P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.AlgVert"
 
 namespace Gamma3aW0
-
-open _root_.ModularCurve _root_.P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve _root_.ModularCurve.XHDRLevel _root_.P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve.XHDRLevel in
-
-theorem isDVR_and_eq_of_le (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ)
-    (W₀ : ValuationSubring ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)))
-    (hW₀ : ∀ f : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)), f ∈ W₀ ↔
-      ∃ a a' : PowerSeries ↥(GaloisRep.ratLocalizedAt p), a'.map (GaloisRep.ratLocalizedAtResidue p) ≠ 0 ∧
-        (f : LaurentSeries ℚ) * HahnSeries.ofPowerSeries ℤ ℚ (a'.map (GaloisRep.ratLocalizedAt p).subtype) =
-          HahnSeries.ofPowerSeries ℤ ℚ (a.map (GaloisRep.ratLocalizedAt p).subtype))
-    (hW₀₁ : ∀ a : ↥(GaloisRep.ratLocalizedAt p), algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) a ∈ W₀)
-    (hW₀₁' : ∀ a ∈ Ideal.span {((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p))}, algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) a ∈ W₀.nonunits)
-    (hW₀₆ : ∀ x : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)), x ∈ W₀.nonunits → x * (algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)))⁻¹ ∈ W₀) :
-    IsDiscreteValuationRing ↥W₀ ∧ ∀ V : ValuationSubring ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)), W₀ ≤ V → V ≠ ⊤ → V = W₀ := by
-  classical
-
-  set P : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) := algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) with hPdef
-  have hP0 : P ≠ 0 := by
-    rw [hPdef, map_natCast]; exact_mod_cast (Fact.out : p.Prime).ne_zero
-  have hPmem : P ∈ W₀ := hW₀₁ _
-  have hPnu : P ∈ W₀.nonunits := hW₀₁' _ (Ideal.mem_span_singleton_self _)
-  have hPinv : P⁻¹ ∉ W₀ := by
-    rcases (ValuationSubring.mem_nonunits_iff_or W₀).mp hPnu with h | h
-    · exact absurd h hP0
-    · exact h
-  let ϖ : ↥W₀ := ⟨P, hPmem⟩
-  have hϖmax : ϖ ∈ IsLocalRing.maximalIdeal ↥W₀ := (ValuationSubring.coe_mem_nonunits_iff (A := W₀)).mp hPnu
-  have hϖnu : ¬ IsUnit ϖ := (IsLocalRing.mem_maximalIdeal _).mp hϖmax
-
-  have hdiv : ∀ a : ↥W₀, ¬ IsUnit a → (a : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) * P⁻¹ ∈ W₀ := fun a ha =>
-    hW₀₆ a ((ValuationSubring.coe_mem_nonunits_iff (A := W₀)).mpr ((IsLocalRing.mem_maximalIdeal _).mpr ha))
-
-  have hirr : Irreducible ϖ := by
-    refine ⟨hϖnu, fun a b hab => ?_⟩
-    by_contra hcon
-    simp only [not_or] at hcon
-    obtain ⟨ha, hb⟩ := hcon
-    apply hPinv
-    have e : P⁻¹ = ((a : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) * P⁻¹) * ((b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) * P⁻¹) := by
-      have hab' : P = (a : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) * b := congrArg Subtype.val hab
-      field_simp
-      rw [hab']
-    rw [e]
-    exact mul_mem (hdiv a ha) (hdiv b hb)
-
-  have hfac : ∀ {x : ↥W₀}, x ≠ 0 → ∃ n : ℕ, Associated (ϖ ^ n) x := by
-    intro x hx
-    have hx' : (x : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ≠ 0 := fun h => hx (Subtype.ext h)
-    obtain ⟨n, u, hu, hu', hxe⟩ := Gamma3.exists_eq_pow_mul_unit_of_gaussPin p M H W₀ hW₀ (x : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) hx'
-    have hu0 : u ≠ 0 := by rintro rfl; exact hx' (by rw [hxe, mul_zero])
-
-    have hn : 0 ≤ n := by
-      by_contra hneg
-      simp only [not_le] at hneg
-      apply hPinv
-
-      have hPn : P ^ n ∈ W₀ := by
-        have : P ^ n = (x : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) * u⁻¹ := by rw [hxe, mul_assoc, mul_inv_cancel₀ hu0, mul_one]
-        rw [this]; exact mul_mem x.2 hu'
-      have e : P⁻¹ = P ^ n * P ^ ((-n - 1).toNat) := by
-        rw [← zpow_natCast, Int.toNat_of_nonneg (by omega), ← zpow_add₀ hP0]
-        have : n + (-n - 1) = -1 := by ring
-        rw [this, zpow_neg_one]
-      rw [e]
-      exact mul_mem hPn (pow_mem hPmem _)
-    refine ⟨n.toNat, ?_⟩
-
-    let uW : (↥W₀)ˣ := ⟨⟨u, hu⟩, ⟨u⁻¹, hu'⟩, Subtype.ext (mul_inv_cancel₀ hu0), Subtype.ext (inv_mul_cancel₀ hu0)⟩
-    refine ⟨uW, Subtype.ext ?_⟩
-    show (((ϖ ^ n.toNat : ↥W₀) : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)))) * u = x
-    rw [SubmonoidClass.coe_pow]
-    change P ^ n.toNat * u = (x : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)))
-    rw [hxe, ← zpow_natCast, Int.toNat_of_nonneg hn]
-  have hDVR : IsDiscreteValuationRing ↥W₀ :=
-    IsDiscreteValuationRing.ofHasUnitMulPowIrreducibleFactorization ⟨ϖ, hirr, hfac⟩
-  refine ⟨hDVR, fun V hle hV => ?_⟩
-  haveI := hDVR
-  exact (ValuationSubring.eq_of_le_of_ne_top W₀ hle hV).symm
 
 end Gamma3aW0
 p2m_reactivate "P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve.XHDRLevel P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.ModularCurve.XHDRLevel.Gamma3 P2MW.S_ModularCurve_XHDRLevel_exists_primesOver_pair_integralClosure_comap_gauss_gammaH.AlgVert"

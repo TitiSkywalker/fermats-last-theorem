@@ -82,15 +82,6 @@ theorem mapPt_nsmulPt {E E' : FakeEllipticCurve Λ N S} (e : E.A ≅ E'.A) (he :
     show mapPt e.hom he (E.L.mul t (nsmulPt E.L t n P) P) = E'.L.mul t (nsmulPt E'.L t n (mapPt e.hom he P)) (mapPt e.hom he P)
     rw [hmul, ih]
 
-theorem inv_hmul {E E' : FakeEllipticCurve Λ N S} (e : E.A ≅ E'.A) (he : e.hom ≫ E'.f = E.f)
-    (hmul : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
-      mapPt e.hom he (E.L.mul t P Q) = E'.L.mul t (mapPt e.hom he P) (mapPt e.hom he Q)) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E'.f) :
-    mapPt e.inv (he_inv e he) (E'.L.mul t P Q) =
-      E.L.mul t (mapPt e.inv (he_inv e he) P) (mapPt e.inv (he_inv e he) Q) := by
-  have h := hmul t (mapPt e.inv (he_inv e he) P) (mapPt e.inv (he_inv e he) Q)
-  rw [mapPt_hom_inv, mapPt_hom_inv] at h
-  rw [← h, mapPt_inv_hom]
-
 theorem mapPt_inv_one {E E' : FakeEllipticCurve Λ N S} (e : E.A ≅ E'.A) (he : e.hom ≫ E'.f = E.f)
     (hmul : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
       mapPt e.hom he (E.L.mul t P Q) = E'.L.mul t (mapPt e.hom he P) (mapPt e.hom he Q)) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) : mapPt e.inv (he_inv e he) (E'.L.one t) = E.L.one t := by

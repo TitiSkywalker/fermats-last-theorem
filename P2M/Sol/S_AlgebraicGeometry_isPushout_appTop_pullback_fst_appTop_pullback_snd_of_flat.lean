@@ -104,9 +104,6 @@ scoped instance secAlgebra (X : Scheme.{u}) [X.Over (Spec (CommRingCat.of k))] (
     Algebra k Γ(X, U) :=
   (toSec (X ↘ Spec (CommRingCat.of k)) U).hom.toAlgebra
 
-theorem algebraMap_sec (X : Scheme.{u}) [X.Over (Spec (CommRingCat.of k))] (U : X.Opens) :
-    algebraMap k Γ(X, U) = (toSec (X ↘ Spec (CommRingCat.of k)) U).hom := rfl
-
 variable (X : Scheme.{u}) [X.Over (Spec (CommRingCat.of k))]
 
 def resAlgHom {U V : X.Opens} (h : V ≤ U) : Γ(X, U) →ₐ[k] Γ(X, V) :=
@@ -466,20 +463,6 @@ theorem isPushout_appTop [CompactSpace X] [QuasiSeparatedSpace X] [Module.Flat k
     change baseChangeSections k X A ⊤ (1 ⊗ₜ s) = _
     rw [baseChangeSections_tmul, map_one, one_mul]
     rfl
-
-theorem bijective_appTop_snd {k : Type u} [Field k] {X : Scheme.{u}} (fX : X ⟶ Spec (CommRingCat.of k))
-    [CompactSpace X] [QuasiSeparatedSpace X]
-    (hX : Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop).hom)
-    (A : Type u) [CommRing A] [Algebra k A] :
-    Function.Bijective ((Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫
-      (pullback.snd fX (Spec.map (CommRingCat.ofHom (algebraMap k A)))).appTop).hom := by
-  have h := isPushout_appTop fX A
-  haveI : IsIso ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop) := by
-    haveI : IsIso ((forget CommRingCat).map ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ fX.appTop)) :=
-      (isIso_iff_bijective _).mpr hX
-    exact isIso_of_reflects_iso _ (forget CommRingCat)
-  haveI := h.isIso_inl_of_isIso
-  exact ConcreteCategory.bijective_of_isIso _
 
 end Final
 p2m_reactivate "P2MW.S_AlgebraicGeometry_isPushout_appTop_pullback_fst_appTop_pullback_snd_of_flat.FBC0"

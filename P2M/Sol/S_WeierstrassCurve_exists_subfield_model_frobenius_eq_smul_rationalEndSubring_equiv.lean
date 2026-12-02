@@ -60,12 +60,6 @@ theorem isAlgebraic_subfield {k : Type*} [Field k] (p : ℕ) [Fact p.Prime] [Cha
     Subsingleton.elim ((algebraMap (↥K) k).comp f) (algebraMap (ZMod p) k)]
   exact hPx
 
-theorem map_eq_of_pow {F : Type*} [Field F] {k : Type*} [Field k] [DecidableEq k] [Algebra F k]
-    (W : WeierstrassCurve F) (σ τ : k →ₐ[F] k) (hστ : ∀ x : k, σ x = τ x) (P : (W⁄k).Point) :
-    WeierstrassCurve.Affine.Point.map (W' := W) σ P = WeierstrassCurve.Affine.Point.map (W' := W) τ P := by
-  have : σ = τ := AlgHom.ext hστ
-  subst this; rfl
-
 theorem iterate_map {F : Type*} [Field F] {k : Type*} [Field k] [DecidableEq k] [Algebra F k]
     (W : WeierstrassCurve F) (σ : k →ₐ[F] k) (n : ℕ) (P : (W⁄k).Point) :
     (WeierstrassCurve.Affine.Point.map (W' := W) σ)^[n] P = WeierstrassCurve.Affine.Point.map (W' := W) (σ ^ n) P := by

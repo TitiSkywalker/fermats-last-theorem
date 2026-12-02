@@ -119,10 +119,6 @@ abbrev qexp : Ω[FF k p⁄k] →ₗ[k] LaurentSeries k :=
 
 variable {k p}
 
-theorem hqp (q : ℕ) [CharP k q] (hp : (p : k) ≠ 0) : q ≠ p := by
-  rintro rfl
-  exact hp (CharP.cast_eq_zero k q)
-
 theorem not_char_dvd (q : ℕ) [CharP k q] (hp : (p : k) ≠ 0) : ¬ q ∣ p := fun h =>
   hp ((CharP.cast_eq_zero_iff k q p).mpr h)
 

@@ -293,9 +293,6 @@ theorem subst_zero_X (F : FormalGroup R) :
   rw [subst_zero_zero F] at h
   exact h.symm
 
-theorem nthSeries_one (F : FormalGroup R) : F.nthSeries 1 = PowerSeries.X := by
-  rw [nthSeries_one_eq_subst_zero_X, subst_zero_X]
-
 end Normalisation
 
 section EvalOne

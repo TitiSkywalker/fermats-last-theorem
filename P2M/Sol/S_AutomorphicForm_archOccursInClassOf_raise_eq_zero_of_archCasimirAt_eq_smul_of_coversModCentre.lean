@@ -95,12 +95,6 @@ theorem exists_measurableSet_isFundamentalDomain (F : Type) [Field F] [NumberFie
 
 variable {F : Type} [Field F] [NumberField F] {w : InfinitePlace F} (hw : w.IsReal)
 
-theorem archDerivAt_sub' {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hφ : IsArchSmoothAt hw φ) (hψ : IsArchSmoothAt hw ψ) (d : ArchDir) :
-    archDerivAt hw d (φ - ψ) = archDerivAt hw d φ - archDerivAt hw d ψ := by
-  rw [sub_eq_add_neg, ← neg_one_smul ℂ ψ, archDerivAt_add hφ (hψ.smul _) d, archDerivAt_smul,
-    neg_one_smul, ← sub_eq_add_neg]
-
 theorem archDerivAt_left_inv {φ : AdelicGL2 (𝓞 F) F → ℂ} {h : AdelicGL2 (𝓞 F) F}
     (hφ : ∀ g, φ (h * g) = φ g) (d : ArchDir) (g : AdelicGL2 (𝓞 F) F) :
     archDerivAt hw d φ (h * g) = archDerivAt hw d φ g := by

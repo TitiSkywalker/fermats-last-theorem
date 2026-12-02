@@ -43,9 +43,6 @@ omit [NumberField F] in
 theorem archWeightCharAt_eq_wchar {w : InfinitePlace F} (hw : w.IsReal) (n : ℤ) :
     archWeightCharAt hw n = wchar hw n := rfl
 
-abbrev lowerExpr {w : InfinitePlace F} (hw : w.IsReal) (φ : AdelicGL2 (𝓞 F) F → ℂ) : AdelicGL2 (𝓞 F) F → ℂ :=
-  archDerivAt hw .H φ - Complex.I • (archDerivAt hw .E φ + archDerivAt hw .Fm φ)
-
 abbrev ShellRegular {w : InfinitePlace F} (hw : w.IsReal) (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   ∀ l : List ArchDir, Continuous (l.foldr (archDerivAt hw) φ) ∧
     ∀ e₁ e₂ : ℝ, 0 < e₁ → e₁ < e₂ → ∃ B : ℝ, ∀ g : AdelicGL2 (𝓞 F) F,

@@ -54,11 +54,6 @@ theorem coe_iota_diagUnit (a : (v.adicCompletion ℚ)ˣ) :
   ext i j
   fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnitGL2]
 
-theorem d_upper (x y z : Kv) : d v * upperUnipotent3 x y z * d v = upperUnipotent3 (-x) (-y) z := by
-  apply Units.ext
-  simp only [Units.val_mul, coe_d, upperUnipotent3_coe, Matrix.mul_fin_three]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
 theorem d_iota (a : (v.adicCompletion ℚ)ˣ) : d v * iotaGL (diagUnitGL2 a) = iotaGL (diagUnitGL2 a) * d v := by
   apply Units.ext
   simp only [Units.val_mul, coe_d, coe_iota_diagUnit, Matrix.mul_fin_three]
@@ -161,69 +156,11 @@ theorem borelSpace_units : BorelSpace (HeightOneSpectrum.adicCompletion ℚ v)ˣ
   show MeasurableSpace.comap Units.val (inferInstance : MeasurableSpace Kv) = borel (HeightOneSpectrum.adicCompletion ℚ v)ˣ
   rw [BorelSpace.measurable_eq (α := Kv), ← borel_comap, ← hind]
 
-theorem localZeta30_conj (μ : Measure (v.adicCompletion ℚ)ˣ) (W : G3 → ℂ) (s : ℂ) (g : G3) :
-    localZeta30 v μ (conj v W) 1 s g = localZeta30 v μ W 1 s (d v * g * d v) := by
-  unfold localZeta30
-  simp_rw [conj_apply, d_conj_iota_mul]
-
-theorem isLocalZeta30ConvergentAbove_conj (μ : Measure (v.adicCompletion ℚ)ˣ) (W : G3 → ℂ) (g : G3) (σ : ℝ)
-    (h : IsLocalZeta30ConvergentAbove v μ W 1 (d v * g * d v) σ) :
-    IsLocalZeta30ConvergentAbove v μ (conj v W) 1 g σ := by
-  intro s hs
-  have := h s hs
-  refine (integrable_congr (Filter.Eventually.of_forall fun a => ?_)).mp this
-  simp only [conj_apply, d_conj_iota_mul]
-
 variable (μ : Measure (v.adicCompletion ℚ)ˣ) [μ.IsMulLeftInvariant] (ν : Measure (v.adicCompletion ℚ))
 
 theorem measurableMul_units : MeasurableMul (HeightOneSpectrum.adicCompletion ℚ v)ˣ := by
   haveI := borelSpace_units v
   infer_instance
-
-theorem localZetaDual31_conj [SFinite μ] [SFinite ν] (W : G3 → ℂ) (ω : (v.adicCompletion ℚ)ˣ →* ℂˣ)
-    (hω : ∀ (t : (v.adicCompletion ℚ)ˣ) (h : G3), W (Matrix.GeneralLinearGroup.scalar (Fin 3) t * h) = ((ω t : ℂˣ) : ℂ) * W h)
-    (s : ℂ) (g : G3) :
-    localZetaDual31 v μ ν (conj v W) 1 s g =
-      ((ω (-1 : (v.adicCompletion ℚ)ˣ)⁻¹ : ℂˣ) : ℂ) * localZetaDual31 v μ ν W 1 s (d v * g * d v) := by
-  haveI := measurableMul_units v
-  unfold localZetaDual31 localZeta31
-  simp_rw [dual_conj_integrand v W ω hω]
-  rw [← integral_mul_left_eq_self _ (-1 : (v.adicCompletion ℚ)ˣ), ← integral_const_mul]
-  congr 1
-  funext a
-  have h1 : (-1 : (v.adicCompletion ℚ)ˣ) * ((-1 : (v.adicCompletion ℚ)ˣ) * a) = a := by
-    rw [← mul_assoc, neg_mul_neg, one_mul, one_mul]
-  have hmod : (modulus (((-1 : (v.adicCompletion ℚ)ˣ) * a : (v.adicCompletion ℚ)ˣ) : Kv) : ℝ) =
-      (modulus ((a : (v.adicCompletion ℚ)ˣ) : Kv) : ℝ) := by
-    rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v,
-      LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v, Units.val_mul, Units.val_neg, Units.val_one,
-      neg_one_mul, nnnorm_neg]
-  rw [h1, hmod, integral_const_mul]
-  simp only [MonoidHom.inv_apply, MonoidHom.one_apply, inv_one]
-  ring
-
-theorem isLocalZeta31ConvergentAbove_conj [SFinite μ] [SFinite ν] (W : G3 → ℂ) (ω : (v.adicCompletion ℚ)ˣ →* ℂˣ)
-    (hω : ∀ (t : (v.adicCompletion ℚ)ˣ) (h : G3), W (Matrix.GeneralLinearGroup.scalar (Fin 3) t * h) = ((ω t : ℂˣ) : ℂ) * W h)
-    (g : G3) (σ : ℝ)
-    (h : IsLocalZeta31ConvergentAbove v μ ν (dualWhittakerFn3 W) 1 (weylPrime3 * transposeInv3 (d v * g * d v)) σ) :
-    IsLocalZeta31ConvergentAbove v μ ν (dualWhittakerFn3 (conj v W)) 1 (weylPrime3 * transposeInv3 g) σ := by
-  haveI := measurableMul_units v
-  intro s hs
-  have hint := h s hs
-  have hT : MeasurePreserving (fun p : (v.adicCompletion ℚ)ˣ × Kv => ((-1 : (v.adicCompletion ℚ)ˣ) * p.1, p.2))
-      (μ.prod ν) (μ.prod ν) :=
-    (measurePreserving_mul_left μ (-1 : (v.adicCompletion ℚ)ˣ)).prod (MeasurePreserving.id ν)
-  have h2 := (hT.integrable_comp hint.aestronglyMeasurable).mpr hint
-  refine ((h2.const_mul ((ω (-1 : (v.adicCompletion ℚ)ˣ)⁻¹ : ℂˣ) : ℂ)).congr ?_)
-  refine Filter.Eventually.of_forall fun p => ?_
-  simp only [Function.comp_apply, dual_conj_integrand v W ω hω, MonoidHom.one_apply, inv_one]
-  have hmod : (modulus (((-1 : (v.adicCompletion ℚ)ˣ) * p.1 : (v.adicCompletion ℚ)ˣ) : Kv) : ℝ) =
-      (modulus ((p.1 : (v.adicCompletion ℚ)ˣ) : Kv) : ℝ) := by
-    rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v,
-      LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v, Units.val_mul, Units.val_neg, Units.val_one,
-      neg_one_mul, nnnorm_neg]
-  rw [hmod]
-  ring
 
 end Zeta
 
@@ -317,181 +254,12 @@ theorem conj_conj (F : G3 → ℂ) : conj v (conj v F) = F := by
   calc d v * (d v * g * d v) * d v = (d v * d v) * g * (d v * d v) := by simp only [mul_assoc]
     _ = g := by rw [d_mul_d, one_mul, mul_one]
 
-theorem conj_injective : Function.Injective (conj v) := fun F G h => by
-  have := congrArg (conj v) h
-  rwa [conj_conj, conj_conj] at this
-
 def conjₗ : (G3 → ℂ) →ₗ[ℂ] (G3 → ℂ) where
   toFun := conj v
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 @[scoped simp] theorem conjₗ_apply (F : G3 → ℂ) : conjₗ v F = conj v F := rfl
-
-theorem conj_translate (h : G3) (F : G3 → ℂ) :
-    conj v (gl3AmbientRightTranslate (R := ℂ) h F) = gl3AmbientRightTranslate (R := ℂ) (d v * h * d v) (conj v F) := by
-  funext g
-  simp only [conj_apply, gl3AmbientRightTranslate_apply]
-  congr 1
-  calc d v * g * d v * h = d v * g * d v * h * (d v * d v) := by rw [d_mul_d, mul_one]
-    _ = d v * (g * (d v * h * d v)) * d v := by simp only [mul_assoc]
-
-theorem map_conj_cyclic (F : G3 → ℂ) : (gl3CyclicSubspace F).map (conjₗ v) = gl3CyclicSubspace (conj v F) := by
-  unfold gl3CyclicSubspace
-  rw [Submodule.map_span]
-  congr 1
-  ext G
-  simp only [Set.mem_image, Set.mem_range, conjₗ_apply]
-  constructor
-  · rintro ⟨_, ⟨h, rfl⟩, rfl⟩
-    exact ⟨d v * h * d v, (conj_translate v h F).symm⟩
-  · rintro ⟨h, rfl⟩
-    refine ⟨gl3AmbientRightTranslate (R := ℂ) (d v * h * d v) F, ⟨d v * h * d v, rfl⟩, ?_⟩
-    rw [conj_translate]
-    have hh : d v * (d v * h * d v) * d v = h := by
-      calc d v * (d v * h * d v) * d v = (d v * d v) * h * (d v * d v) := by simp only [mul_assoc]
-        _ = h := by rw [d_mul_d, one_mul, mul_one]
-    rw [hh]
-
-theorem conj_mem_cyclic {F G : G3 → ℂ} (hG : G ∈ gl3CyclicSubspace F) : conj v G ∈ gl3CyclicSubspace (conj v F) := by
-  rw [← map_conj_cyclic]
-  exact ⟨G, hG, rfl⟩
-
-theorem mem_cyclic_of_conj {F G : G3 → ℂ} (hG : conj v G ∈ gl3CyclicSubspace (conj v F)) : G ∈ gl3CyclicSubspace F := by
-  have := conj_mem_cyclic v hG
-  rwa [conj_conj, conj_conj] at this
-
-def conjRes (F : G3 → ℂ) : gl3CyclicSubspace F →ₗ[ℂ] gl3CyclicSubspace (conj v F) :=
-  (conjₗ v).restrict fun G hG => conj_mem_cyclic v hG
-
-theorem conjRes_apply_coe (F : G3 → ℂ) (f : gl3CyclicSubspace F) : ((conjRes v F f : gl3CyclicSubspace (conj v F)) : G3 → ℂ) = conj v f := rfl
-
-theorem conjRes_surjective (F : G3 → ℂ) : Function.Surjective (conjRes v F) := by
-  intro f
-  refine ⟨⟨conj v f, mem_cyclic_of_conj v (by rw [conj_conj]; exact f.2)⟩, ?_⟩
-  apply Subtype.ext
-  simp [conjRes_apply_coe, conj_conj]
-
-theorem conjRes_rep (F : G3 → ℂ) (h : G3) (f : gl3CyclicSubspace F) :
-    conjRes v F (gl3CyclicRep F h f) = gl3CyclicRep (conj v F) (d v * h * d v) (conjRes v F f) := by
-  apply Subtype.ext
-  show conj v (fun g => (f : G3 → ℂ) (g * h)) = fun g => conj v f (g * (d v * h * d v))
-  exact conj_translate v h f
-
-theorem hasWhittakerMultOne_conj (ψ : AddChar Kv ℂ) (W : G3 → ℂ) (hmult : HasWhittakerMultOne ψ W) :
-    HasWhittakerMultOne ψ⁻¹ (conj v W) := by
-  unfold HasWhittakerMultOne GL3WhittakerUniquenessStatement at hmult ⊢
-
-  let Φ : gl3WhittakerFunctionalSpace (gl3CyclicRep (conj v W)) ψ⁻¹ →ₗ[ℂ]
-      gl3WhittakerFunctionalSpace (gl3CyclicRep W) ψ :=
-    { toFun := fun L => ⟨(L : gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) ∘ₗ conjRes v W, by
-        intro x y z w
-        show (L : gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) (conjRes v W (gl3CyclicRep W (upperUnipotent3 x y z) w)) =
-          ψ (x + y) * (L : gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) (conjRes v W w)
-        rw [conjRes_rep, d_upper, L.2 (-x) (-y) z, AddChar.inv_apply]
-        congr 2; ring⟩
-      map_add' := fun L₁ L₂ => by
-        apply Subtype.ext
-        show ((L₁ + L₂ : gl3WhittakerFunctionalSpace (gl3CyclicRep (conj v W)) ψ⁻¹) :
-            gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) ∘ₗ conjRes v W =
-          (L₁ : gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) ∘ₗ conjRes v W +
-            (L₂ : gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) ∘ₗ conjRes v W
-        rw [Submodule.coe_add, LinearMap.add_comp]
-      map_smul' := fun c L => by
-        apply Subtype.ext
-        show ((c • L : gl3WhittakerFunctionalSpace (gl3CyclicRep (conj v W)) ψ⁻¹) :
-            gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) ∘ₗ conjRes v W =
-          c • ((L : gl3CyclicSubspace (conj v W) →ₗ[ℂ] ℂ) ∘ₗ conjRes v W)
-        rw [Submodule.coe_smul, LinearMap.smul_comp] }
-  have hΦ : Function.Injective Φ := by
-    intro L₁ L₂ h
-    apply Subtype.ext
-    apply LinearMap.ext
-    intro f
-    obtain ⟨f', rfl⟩ := conjRes_surjective v W f
-    have := congrArg (fun (M : gl3WhittakerFunctionalSpace (gl3CyclicRep W) ψ) => (M : gl3CyclicSubspace W →ₗ[ℂ] ℂ) f') h
-    exact this
-  exact (LinearMap.rank_le_of_injective Φ hΦ).trans hmult
-
-theorem coe_d_diag : ((d v : G3) : M3) = Matrix.diagonal ![1, -1, 1] := by
-  rw [coe_d]; ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem conj_entry (k : G3) (i j : Fin 3) :
-    ((d v * k * d v : G3) : M3) i j = ![1, -1, 1] i * (k : M3) i j * ![1, -1, 1] j := by
-  rw [Units.val_mul, Units.val_mul, coe_d_diag, Matrix.mul_diagonal, Matrix.diagonal_mul]
-
-theorem v_conj_entry (k : G3) (i j : Fin 3) :
-    Valued.v (((d v * k * d v : G3) : M3) i j) = Valued.v ((k : M3) i j) := by
-  rw [conj_entry]
-  fin_cases i <;> fin_cases j <;> simp [Valuation.map_neg]
-
-theorem conj_inv (k : G3) : (d v * k * d v)⁻¹ = d v * k⁻¹ * d v := by
-  rw [mul_inv_rev, mul_inv_rev, d_inv, mul_assoc]
-
-theorem conj_mem_localMaximalCompact3 {k : G3} (hk : k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v) :
-    d v * k * d v ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v := by
-  obtain ⟨h1, h2⟩ := hk
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [v_conj_entry]; exact h1 i j
-  · rw [conj_inv, v_conj_entry]; exact h2 i j
-
-theorem conj_mem_congruenceK1 (c : ℕ) {k : G3} (hk : k ∈ congruenceK1 (𝓞 ℚ) ℚ v c) :
-    d v * k * d v ∈ congruenceK1 (𝓞 ℚ) ℚ v c := by
-  rw [mem_congruenceK1_iff] at hk ⊢
-  obtain ⟨h0, h1, h2, h3⟩ := hk
-  refine ⟨conj_mem_localMaximalCompact3 v h0, ?_, ?_, ?_⟩
-  · rw [v_conj_entry]; exact h1
-  · rw [v_conj_entry]; exact h2
-  · rw [conj_entry]; simpa using h3
-
-theorem d_mem_congruenceK1 (c : ℕ) : d v ∈ congruenceK1 (𝓞 ℚ) ℚ v c := by
-  rw [mem_congruenceK1_iff]
-  refine ⟨⟨fun i j => ?_, fun i j => ?_⟩, ?_, ?_, ?_⟩
-  · rw [coe_d]; fin_cases i <;> fin_cases j <;> simp
-  · rw [d_inv, coe_d]; fin_cases i <;> fin_cases j <;> simp
-  · rw [coe_d]; simp
-  · rw [coe_d]; simp
-  · rw [coe_d]; simp
-
-theorem coe_iota_diagUnits2 (a b : (v.adicCompletion ℚ)ˣ) :
-    ((iotaGL (diagUnits2 a b) : G3) : M3) = !![(a : Kv), 0, 0; 0, (b : Kv), 0; 0, 0, 1] := by
-  rw [coe_iotaGL]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnits2]
-
-theorem d_twoRow (k₁ k₂ : ℕ) : d v * twoRowPointLocal v k₁ k₂ = twoRowPointLocal v k₁ k₂ * d v := by
-  unfold twoRowPointLocal
-  apply Units.ext
-  simp only [Units.val_mul, coe_d, coe_iota_diagUnits2, Matrix.mul_fin_three]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem d_iotaTorus (n : ℕ) : d v * iotaTorusLocal v n = iotaTorusLocal v n * d v := by
-  unfold iotaTorusLocal
-  rw [diagHom_apply]
-  exact d_iota v _
-
-theorem lastRowSup_conj (h : G3) : lastRowSup (d v * h * d v) = lastRowSup h := by
-  unfold lastRowSup
-  simp only [conj_entry]
-  simp
-
-theorem bottomMinor_conj (h : G3) (j j' : Fin 3) :
-    ‖bottomMinor (d v * h * d v) j j'‖ = ‖bottomMinor h j j'‖ := by
-  unfold bottomMinor
-  simp only [conj_entry]
-  fin_cases j <;> fin_cases j' <;> simp
-  all_goals (rw [← norm_neg]; congr 1; ring)
-
-theorem minorSup_conj (h : G3) : minorSup (d v * h * d v) = minorSup h := by
-  unfold minorSup
-  rw [bottomMinor_conj, bottomMinor_conj, bottomMinor_conj]
-
-theorem detSize_conj (h : G3) : detSize (d v * h * d v) = detSize h := by
-  unfold detSize
-  rw [Units.val_mul, Units.val_mul, Matrix.det_mul, Matrix.det_mul, coe_d]
-  have : (!![(1 : Kv), 0, 0; 0, -1, 0; 0, 0, 1] : M3).det = -1 := by
-    rw [Matrix.det_fin_three]; simp
-  rw [this]; simp
 
 end SFδ
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_localZeta_conj_diagonal_signFlip.SFδ"

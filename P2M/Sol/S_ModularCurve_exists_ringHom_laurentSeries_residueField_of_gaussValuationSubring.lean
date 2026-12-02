@@ -135,10 +135,6 @@ theorem gaussResHom_eq_zero_iff (f : ↥O) : gaussResHom A O hO f = 0 ↔ ¬ IsU
     by_contra h0
     exact hnu (isUnit_of_gaussResHom_ne_zero f h0)
 
-theorem ker_gaussResHom : RingHom.ker (gaussResHom A O hO) = maximalIdeal ↥O := by
-  ext f
-  rw [RingHom.mem_ker, gaussResHom_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-
 end Gauss
 
 section Theta
@@ -148,23 +144,6 @@ variable {L : Type*} [Field L] (A : ValuationSubring L)
   (R : AlgebraicCurve.RegularProlongation A ↥F Fbar)
   (hO : ∀ f : ↥F, f ∈ R.integers ↔ ∃ x y : LaurentSeries ↥A, red A y ≠ 0 ∧
     (f : LaurentSeries L) * emb A y = emb A x)
-
-theorem exists_theta :
-    ∃ θ : Fbar →+* LaurentSeries (ResidueField ↥A),
-      ∀ f : ↥R.integers, θ (R.residue f) = gaussResHom A R.integers hO f := by
-  let Ψ := gaussResHom A R.integers hO
-  have hle : RingHom.ker R.residue ≤ RingHom.ker Ψ := by
-    rw [R.ker_residue, ker_gaussResHom]
-  let e : (↥R.integers ⧸ RingHom.ker R.residue) ≃+* Fbar :=
-    RingHom.quotientKerEquivOfSurjective R.residue_surjective
-  let ψ : (↥R.integers ⧸ RingHom.ker R.residue) →+* LaurentSeries (ResidueField ↥A) :=
-    Ideal.Quotient.lift (RingHom.ker R.residue) Ψ (fun a ha => (RingHom.mem_ker).mp (hle ha))
-  refine ⟨ψ.comp e.symm.toRingHom, fun f => ?_⟩
-  have he : e.symm (R.residue f) = Ideal.Quotient.mk (RingHom.ker R.residue) f := by
-    apply e.injective
-    rw [RingEquiv.apply_symm_apply]
-    exact (RingHom.quotientKerEquivOfSurjective_apply_mk R.residue_surjective f).symm
-  rw [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom, he, Ideal.Quotient.lift_mk]
 
 end Theta
 

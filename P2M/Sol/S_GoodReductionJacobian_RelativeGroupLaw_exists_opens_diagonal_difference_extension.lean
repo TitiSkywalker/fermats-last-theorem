@@ -326,16 +326,6 @@ theorem isReduced_pullback_of_smooth {R : Type u} [CommRing R] [IsDomain R] [IsD
     inferInstance
   exact isReduced_of_isReduced_stalk _
 
-theorem dense_inf_preimage_of_dense {R : Type u} [CommRing R] {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) [UniversallyOpen t] (V : T.Opens) (hV : Dense (V : Set T)) :
-    Dense ((((pullback.fst t t) ⁻¹ᵁ V ⊓ (pullback.snd t t) ⁻¹ᵁ V : (pullback t t).Opens)) : Set ↑(pullback t t)) := by
-  have h1 : Dense (((pullback.fst t t) ⁻¹ᵁ V : (pullback t t).Opens) : Set ↑(pullback t t)) :=
-    hV.preimage (Scheme.Hom.isOpenMap (pullback.fst t t))
-  have h2 : Dense (((pullback.snd t t) ⁻¹ᵁ V : (pullback t t).Opens) : Set ↑(pullback t t)) :=
-    hV.preimage (Scheme.Hom.isOpenMap (pullback.snd t t))
-  rw [TopologicalSpace.Opens.coe_inf]
-  exact h1.inter_of_isOpen_left h2 ((pullback.fst t t) ⁻¹ᵁ V).2
-
 end GoodReductionJacobian.RelativeGroupLaw.DENS
 
 noncomputable section

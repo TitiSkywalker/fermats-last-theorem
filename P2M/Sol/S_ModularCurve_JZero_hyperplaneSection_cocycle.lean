@@ -73,31 +73,6 @@ theorem exists_avoid [Infinite K] (xv : Fin r → K) (T : Finset (Fin r → K))
           rw [Finset.mem_image]
           exact ⟨y, hy, by rw [div_eq_iff hye]; linear_combination -h0⟩
 
-theorem finite_bad (a₀ a' : Fin r → K) (T : Finset (Fin r → K)) (hT : ∀ x ∈ T, dot x a' ≠ 0) :
-    Set.Finite {t : K | ∃ x ∈ T, dot x (a₀ + t • a') = 0} := by
-  classical
-  refine ((T.finite_toSet.image fun x => -(dot x a₀) / dot x a')).subset ?_
-  rintro t ⟨x, hx, h0⟩
-  refine ⟨x, hx, ?_⟩
-  rw [dot_add, dot_smul] at h0
-  rw [div_eq_iff (hT x hx)]; linear_combination -h0
-
-theorem finite_eq_zero (a₀ a' : Fin r → K) (ha₀ : a₀ ≠ 0) : Set.Finite {t : K | a₀ + t • a' = 0} := by
-  refine Set.Subsingleton.finite ?_
-  intro t₁ h₁ t₂ h₂
-  simp only [Set.mem_setOf_eq] at h₁ h₂
-  by_contra hne
-  have h : (t₁ - t₂) • a' = 0 := by
-    rw [sub_smul]
-    have e1 : t₁ • a' = -a₀ := eq_neg_of_add_eq_zero_right h₁
-    have e2 : t₂ • a' = -a₀ := eq_neg_of_add_eq_zero_right h₂
-    rw [e1, e2, sub_self]
-  rcases smul_eq_zero.1 h with h0 | h0
-  · exact hne (sub_eq_zero.1 h0)
-  · apply ha₀
-    rw [h0, smul_zero, add_zero] at h₁
-    exact h₁
-
 end L2lin
 
 namespace L2
@@ -237,21 +212,6 @@ theorem hypSec_eq_zero_iff (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modular
     (hZa : ∀ w, Za w = w.ord (linSec s a) + embDivisor N w) (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) :
     Za w = 0 ↔ ∑ i, evalVec s w i * a i ≠ 0 :=
   (hypSec_facts N s hs a ha Za hZa w).2
-
-theorem hypSec_nonneg (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
-    (hs : IsEmbBasis N s) (a : Fin r → AlgebraicClosure ℚ) (ha : linSec s a ≠ 0) (Za : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-    (hZa : ∀ w, Za w = w.ord (linSec s a) + embDivisor N w) (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) : 0 ≤ Za w :=
-  (hypSec_facts N s hs a ha Za hZa w).1
-
-theorem secProd_ne_zero {N : ℕ} [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
-    (k : ℕ) (u : modularFunctionFieldBar N) (Z : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (h : ∀ w, 0 < Z w → secVal s w k u ≠ 0) :
-    secProd s k u Z ≠ 0 := by
-  classical
-  rw [secProd, Finsupp.prod, Finset.prod_ne_zero_iff]
-  intro w _
-  rcases le_or_gt (Z w) 0 with hle | hlt
-  · rw [Int.toNat_of_nonpos hle, pow_zero]; exact one_ne_zero
-  · exact pow_ne_zero _ (h w hlt)
 
 theorem eval_chowForm_ne_zero_iff {N : ℕ} [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
     (Z : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (a : Fin r → AlgebraicClosure ℚ) :

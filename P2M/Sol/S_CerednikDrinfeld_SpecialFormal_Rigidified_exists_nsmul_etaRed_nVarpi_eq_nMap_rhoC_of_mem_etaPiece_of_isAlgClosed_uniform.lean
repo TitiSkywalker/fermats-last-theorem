@@ -154,18 +154,6 @@ private theorem _root_.CerednikDrinfeld.GradedCartierModuleData.R1a_phi_nMap_of_
 
 p2m_export "CerednikDrinfeld.GradedCartierModuleData" "R1a_phi_nMap_of_comp"
 
-theorem R1a_exists_nMap_eq_nsmul (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x))
-    (hc : ∀ m : D'.M, ∃ (a : ℕ) (m₀ : D.M), f m₀ = (p ^ a : ℕ) • m) (w : D'.NMod) :
-    ∃ (a : ℕ) (w₀ : D.NMod), D.nMap D' f hV hPi w₀ = (p ^ a : ℕ) • w := by
-  obtain ⟨⟨m₁, m₂⟩, rfl⟩ := D'.nMk_surjective w
-  obtain ⟨a₁, n₁, h₁⟩ := hc m₁
-  obtain ⟨a₂, n₂, h₂⟩ := hc m₂
-  refine ⟨a₁ + a₂, D.nMk ((p ^ a₂ : ℕ) • n₁, (p ^ a₁ : ℕ) • n₂), ?_⟩
-  rw [nMap_nMk, map_nsmul, map_nsmul, h₁, h₂, smul_smul, smul_smul, ← pow_add, ← pow_add,
-    add_comm a₂ a₁, ← map_nsmul, Prod.smul_mk]
-
 end CerednikDrinfeld.GradedCartierModuleData
 
 p2m_open "MvFormalGroup MvFormalGroup.CartierModule CerednikDrinfeld P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_nsmul_etaRed_nVarpi_eq_nMap_rhoC_of_mem_etaPiece_of_isAlgClosed_uniform.CerednikDrinfeld CerednikDrinfeld.GradedCartierModuleData P2MW.S_CerednikDrinfeld_SpecialFormal_Rigidified_exists_nsmul_etaRed_nVarpi_eq_nMap_rhoC_of_mem_etaPiece_of_isAlgClosed_uniform.CerednikDrinfeld.GradedCartierModuleData CerednikDrinfeld.SpecialFormal CerednikDrinfeld.SpecialFormal.Rigidified"

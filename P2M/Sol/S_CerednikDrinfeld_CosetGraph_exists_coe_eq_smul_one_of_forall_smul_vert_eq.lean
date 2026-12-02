@@ -81,17 +81,6 @@ theorem IsInt.one : IsInt v (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) 
   · exact one_mem _
   · exact zero_mem _
 
-theorem IsInt.smul {A : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)} (hA : IsInt v A) {c : v.adicCompletion ℚ}
-    (hc : c ∈ v.adicCompletionIntegers ℚ) : IsInt v (c • A) := by
-  intro i j
-  rw [Matrix.smul_apply, smul_eq_mul]
-  exact mul_mem hc (hA i j)
-
-theorem IsInt.det {A : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)} (hA : IsInt v A) :
-    A.det ∈ v.adicCompletionIntegers ℚ := by
-  rw [Matrix.det_fin_two]
-  exact sub_mem (mul_mem (hA 0 0) (hA 1 1)) (mul_mem (hA 0 1) (hA 1 0))
-
 variable (v) in
 
 def scalGL (φ : CosetGraph.Loc a b v ≃+* Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) :

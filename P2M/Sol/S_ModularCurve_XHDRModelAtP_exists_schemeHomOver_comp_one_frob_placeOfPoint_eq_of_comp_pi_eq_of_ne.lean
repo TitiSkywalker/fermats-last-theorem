@@ -353,9 +353,6 @@ def offComp1 : (fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).com
   ⟨(Set.range (𝔛.comp A hA ρ hρ 1).base)ᶜ,
     (𝔛.comp_isClosedImmersion A hA ρ hρ 1).base_closed.isClosed_range.isOpen_compl⟩
 
-theorem mem_offComp1_iff (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) :
-    z ∈ offComp1 𝔛 A hA ρ hρ ↔ z ∉ Set.range (𝔛.comp A hA ρ hρ 1).base := Iff.rfl
-
 theorem isOpenImmersion_offComp1_ι_fibreMap_pi :
     IsOpenImmersion ((offComp1 𝔛 A hA ρ hρ).ι ≫
       XHDRLevel.fibreMap (Γ := ΓM M H) (Γ' := ΓN p M H hpM) 𝔛.π ((IsLocalRing.residue ↥A).comp ρ)) := by

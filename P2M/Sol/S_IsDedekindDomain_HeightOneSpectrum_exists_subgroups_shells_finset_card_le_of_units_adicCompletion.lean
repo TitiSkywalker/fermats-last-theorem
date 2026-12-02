@@ -149,9 +149,6 @@ theorem inv_mul_mem_ballSub_iff {r : ℝ} (hr0 : 0 ≤ r) (hr : r < 1) {a b : F�
     rw [mul_sub, ← Units.val_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one]
   rw [this, norm_mul, Units.val_inv_eq_inv_val, norm_inv, ha, inv_one, one_mul]
 
-theorem zpow_lt_one_of_neg {n : ℤ} (hn : n < 0) : q K v ^ n < 1 :=
-  zpow_lt_one_of_neg₀ (one_lt_q K v) hn
-
 end ShellGeo
 
 end

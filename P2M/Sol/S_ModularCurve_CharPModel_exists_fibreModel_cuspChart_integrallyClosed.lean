@@ -466,10 +466,6 @@ theorem piChart_constantsHom (hc : ∀ a : A, constantsHom N A a ∈ B) (a : A) 
   rw [coe_piChart_apply]
   exact pi0_constSeries N A red a _
 
-theorem piChart_constantsHom_eq_zero (hc : ∀ a : A, constantsHom N A a ∈ B) {a : A}
-    (ha : red a = 0) : piChart N A red B hBO ⟨constantsHom N A a, hc a⟩ = 0 := by
-  rw [piChart_constantsHom, ha, map_zero]
-
 theorem piChart_jBar (hj : jBar N ∈ B) :
     piChart N A red B hBO ⟨jBar N, hj⟩ = ⟨jqModC k, jqModC_mem k N⟩ := by
   apply Subtype.ext
@@ -992,13 +988,6 @@ theorem const_mem_affineBaseFin (a : A) : constantsHom N A a ∈ affineBaseFin N
 theorem const_mem_affineBaseInf (a : A) : constantsHom N A a ∈ affineBaseInf N A :=
   Subring.subset_closure (Or.inl ⟨a, rfl⟩)
 
-def constO : A →+* O N A red :=
-  ((algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ))).comp A.subtype).codRestrict
-    (O N A red) fun a => mem_O_of_mem_modularRing N A red (constSeries_mem_modularRing N A.toSubring ⟨a, a.2⟩)
-
-theorem pi0_constO (a : A) : π₀ N A red (constO N A red a) = algebraMap k (LaurentSeries k) (red a) :=
-  pi0_constSeries N A red a _
-
 theorem basePoly_surjective (base : Subring (FF N)) (hc : ∀ a : A, constantsHom N A a ∈ base) (g : base)
     (hgen : base ≤ Subring.closure (Set.range (constantsHom N A) ∪ {(g : FF N)})) :
     Function.Surjective (basePoly N A base hc g) := by
@@ -1015,27 +1004,6 @@ theorem basePoly_surjective (base : Subring (FF N)) (hc : ∀ a : A, constantsHo
       rw [eval₂_X]
   obtain ⟨y, ⟨p, rfl⟩, hy⟩ := hx
   exact ⟨p, Subtype.ext hy⟩
-
-theorem coe_basePoly (base : Subring (FF N)) (hc : ∀ a : A, constantsHom N A a ∈ base) (g : base)
-    (p : Polynomial A) :
-    (((basePoly N A base hc g p : base) : FF N) : LaurentSeries (AlgebraicClosure ℚ))
-      = p.eval₂ ((algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ))).comp A.subtype)
-          ((g : FF N) : LaurentSeries (AlgebraicClosure ℚ)) := by
-  have h := congrArg (fun f : Polynomial A →+* LaurentSeries (AlgebraicClosure ℚ) => f p)
-    (algebraMap_comp_subtype_comp_basePoly N A base hc g)
-  simpa using h
-
-theorem basePoly_toO (base : Subring (FF N)) (hc : ∀ a : A, constantsHom N A a ∈ base) (g : base)
-    (gO : O N A red) (hg : ((g : FF N) : LaurentSeries (AlgebraicClosure ℚ)) = gO)
-    (p : Polynomial A)
-    (hbO : (((basePoly N A base hc g p : base) : FF N) : LaurentSeries (AlgebraicClosure ℚ)) ∈ O N A red) :
-    (⟨_, hbO⟩ : O N A red) = Polynomial.eval₂ (constO N A red) gO p := by
-  apply Subtype.ext
-  rw [show ((Polynomial.eval₂ (constO N A red) gO p : O N A red) : LaurentSeries (AlgebraicClosure ℚ))
-      = (O N A red).subtype (Polynomial.eval₂ (constO N A red) gO p) from rfl, hom_eval₂]
-  show (((basePoly N A base hc g p : base) : FF N) : LaurentSeries (AlgebraicClosure ℚ)) = _
-  rw [coe_basePoly, hg]
-  rfl
 
 end KerChart
 p2m_reactivate "P2MW.S_ModularCurve_CharPModel_exists_fibreModel_cuspChart_integrallyClosed.CharpS10bB.Model"

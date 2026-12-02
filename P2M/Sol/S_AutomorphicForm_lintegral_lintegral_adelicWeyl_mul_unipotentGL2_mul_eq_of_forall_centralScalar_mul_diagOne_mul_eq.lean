@@ -157,8 +157,6 @@ theorem continuous_P0 : Continuous (P0 F) := by
   exact (AutomorphicForm.continuous_unipotentGL2.comp continuous_snd).mul
     (continuous_subtype_val.comp continuous_fst)
 
-theorem measurable_tau : Measurable (tau F) := (continuous_tau F).measurable
-
 theorem measurable_P0 : Measurable (P0 F) := (continuous_P0 F).measurable
 
 local notation "dx" => adelicAddHaar (𝓞 F) F

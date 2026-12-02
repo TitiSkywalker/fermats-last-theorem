@@ -49,18 +49,6 @@ theorem ring_existsUnique {R A B C : Type u} [CommRing R] [CommRing A] [CommRing
 
 variable {B C : Type u} [CommRing B] [IsLocalRing B] [CommRing C] [IsLocalRing C]
 
-theorem stalkClosedPointTo_SpecMap (π : B →+* C) [IsLocalHom π]
-    (hb : (Spec.map (CommRingCat.ofHom π)).base (IsLocalRing.closedPoint C) = IsLocalRing.closedPoint B) :
-    Scheme.stalkClosedPointTo (Spec.map (CommRingCat.ofHom π)) =
-      ((Spec (CommRingCat.of B)).presheaf.stalkCongr (.of_eq hb)).hom ≫
-        (stalkClosedPointIso (CommRingCat.of B)).hom ≫ CommRingCat.ofHom π := by
-  apply TopCat.Presheaf.stalk_hom_ext
-  intro U hU
-  have hU' : IsLocalRing.closedPoint B ∈ U := hb ▸ hU
-  obtain rfl : U = ⊤ := (IsLocalRing.closed_point_mem_iff.mp hU')
-  rw [Scheme.germ_stalkClosedPointTo_Spec, TopCat.Presheaf.stalkCongr_hom,
-    TopCat.Presheaf.germ_stalkSpecializes_assoc, germ_stalkClosedPointIso_hom_assoc]
-
 theorem stalkClosedPointTo_id :
     Scheme.stalkClosedPointTo (𝟙 (Spec (CommRingCat.of B))) = (stalkClosedPointIso (CommRingCat.of B)).hom := by
   rw [Scheme.stalkClosedPointTo, Scheme.Hom.stalkMap_id]

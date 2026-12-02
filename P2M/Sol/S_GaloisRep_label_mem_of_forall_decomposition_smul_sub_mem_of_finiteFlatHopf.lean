@@ -101,10 +101,6 @@ p2m_export "P2MMultO" "not_isUnit_of_valuation_lt_one"
 variable (ℓ : ℕ) [Fact ℓ.Prime] (hA : ((ℓ : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits)
 include hA
 
-omit hA in
-theorem natCast_fixed (n : ℕ) : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, σ ∈ A.decompositionSubgroup ℚ →
-    σ ((n : ℕ) : AlgebraicClosure ℚ) = n := fun σ _ => map_natCast σ n
-
 omit [Fact ℓ.Prime] in
 theorem not_isUnit_ell : ¬ IsUnit ((ℓ : ℕ) : decDVR A) := by
   apply not_isUnit_of_valuation_lt_one
@@ -305,8 +301,6 @@ scoped instance instAlgebraField : Algebra (decRing A) (decField A) :=
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl } : decRing A →+* decField A)).toAlgebra
-
-theorem algebraMap_field_coe (x : decRing A) : ((algebraMap (decRing A) (decField A) x : decField A) : ℚ̄) = x := rfl
 
 scoped instance instTowerField : IsScalarTower (decRing A) (decField A) ℚ̄ :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -534,25 +528,12 @@ theorem liftPt_one : liftPt (S := S) (1 : WithConv (H →ₐ[R] L)) = 1 := by
       Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply, mul_comm]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-theorem liftPt_pow (φ : WithConv (H →ₐ[R] L)) (n : ℕ) : liftPt (S := S) (φ ^ n) = liftPt (S := S) φ ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, liftPt_one]
-  | succ n ih => rw [pow_succ, pow_succ, liftPt_mul, ih]
-
 end LiftPtConv
 p2m_reactivate "P2MW.S_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf.P2MMultO P2MW.S_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf.P2MMultOR"
 
 section EvGen
 
 variable (K : Type*) (L : Type*) (B : Type*) [CommRing K] [CommRing L] [CommRing B] [Algebra K L] [Algebra K B]
-
-noncomputable def evGen : L ⊗[K] B →ₐ[L] (WithConv (B →ₐ[K] L) → L) :=
-  Algebra.TensorProduct.lift (Algebra.ofId L _)
-    (Pi.algHom K _ fun ν : WithConv (B →ₐ[K] L) => (WithConv.ofConv ν : B →ₐ[K] L)) (fun _ _ => Commute.all _ _)
-
-theorem evGen_tmul (t : L) (b : B) (ν : WithConv (B →ₐ[K] L)) : evGen K L B (t ⊗ₜ[K] b) ν = t * (WithConv.ofConv ν) b := by
-  simp only [evGen, Algebra.TensorProduct.lift_tmul, Pi.mul_apply, Pi.algHom_apply]
-  rw [Algebra.ofId_apply, Pi.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
 
 variable {K L B}
 variable {S : Type*} [CommRing S] [Algebra K S] [Algebra S L] [IsScalarTower K S L]
@@ -581,38 +562,6 @@ noncomputable def liftPtEquiv : WithConv (B →ₐ[K] L) ≃ WithConv (S ⊗[K] 
 theorem finite_pts_baseChange [Finite (WithConv (B →ₐ[K] L))] : Finite (WithConv (S ⊗[K] B →ₐ[S] L)) :=
   Finite.of_surjective _ liftPt_surjective
 
-theorem evGen_baseChange_apply (x : L ⊗[S] (S ⊗[K] B)) (φ : WithConv (B →ₐ[K] L)) :
-    evGen S L (S ⊗[K] B) x (liftPt (S := S) φ)
-      = evGen K L B (Algebra.TensorProduct.cancelBaseChange K S L L B x) φ := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp only [map_zero, Pi.zero_apply]
-  | tmul t y =>
-    induction y using TensorProduct.induction_on with
-    | zero => simp only [TensorProduct.tmul_zero, map_zero, Pi.zero_apply]
-    | tmul s b =>
-      rw [evGen_tmul, Algebra.TensorProduct.cancelBaseChange_tmul, evGen_tmul, Algebra.smul_def]
-      show t * liftPt (S := S) φ (s ⊗ₜ[K] b) = _
-      rw [liftPt_tmul]
-      ring
-    | add y₁ y₂ h₁ h₂ => simp only [TensorProduct.tmul_add, map_add, Pi.add_apply, h₁, h₂]
-  | add x y hx hy => simp only [map_add, Pi.add_apply, hx, hy]
-
-theorem evGen_baseChange_bijective (hev : Function.Bijective (evGen K L B)) :
-    Function.Bijective (evGen S L (S ⊗[K] B)) := by
-
-  let pre : (WithConv (B →ₐ[K] L) → L) ≃ (WithConv (S ⊗[K] B →ₐ[S] L) → L) :=
-    (liftPtEquiv (K := K) (L := L) (B := B) (S := S)).arrowCongr (Equiv.refl L)
-  have hfac : ⇑(evGen S L (S ⊗[K] B))
-      = pre ∘ evGen K L B ∘ Algebra.TensorProduct.cancelBaseChange K S L L B := by
-    funext x
-    funext ψ
-    obtain ⟨φ, rfl⟩ := liftPt_surjective (K := K) (L := L) (S := S) ψ
-    rw [evGen_baseChange_apply]
-    show _ = evGen K L B _ ((liftPtEquiv (S := S)).symm (liftPtEquiv (S := S) φ))
-    rw [Equiv.symm_apply_apply]
-  rw [hfac]
-  exact pre.bijective.comp (hev.comp (Algebra.TensorProduct.cancelBaseChange K S L L B).bijective)
-
 end EvGen
 p2m_reactivate "P2MW.S_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf.P2MMultO P2MW.S_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf.P2MMultOR"
 
@@ -626,9 +575,6 @@ noncomputable def liftPtMulEquiv : WithConv (H →ₐ[R] L) ≃* WithConv (S ⊗
 
 @[scoped simp] theorem liftPtMulEquiv_apply (φ : WithConv (H →ₐ[R] L)) :
     liftPtMulEquiv (S := S) φ = liftPt (S := S) φ := rfl
-
-theorem liftPtMulEquiv_symm_apply (ψ : WithConv (S ⊗[R] H →ₐ[S] L)) :
-    (liftPtMulEquiv (S := S)).symm ψ = (liftPtEquiv (S := S)).symm ψ := rfl
 
 end LiftPtMulEquiv
 p2m_reactivate "P2MW.S_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf.P2MMultO P2MW.S_GaloisRep_label_mem_of_forall_decomposition_smul_sub_mem_of_finiteFlatHopf.P2MMultOR"
@@ -684,27 +630,10 @@ noncomputable def rhoD (σ : A.decompositionSubgroup ℚ) : ℚ̄ ≃ₐ[P2MMult
 
 @[scoped simp] theorem rhoD_apply (σ : A.decompositionSubgroup ℚ) (x : ℚ̄) : rhoD A σ x = (σ : Gal) x := rfl
 
-theorem hfix_D (c : ℚ̄) (hc : ∀ σ : A.decompositionSubgroup ℚ, rhoD A σ c = c) :
-    c ∈ Set.range (algebraMap (P2MMultO.decField A) ℚ̄) :=
-  ⟨⟨c, P2MMultO.mem_decField_iff.mpr fun σ hσ => hc ⟨σ, hσ⟩⟩, rfl⟩
-
 noncomputable def galO {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) : ℚ̄ →ₐ[P2MMultOR.decRing A] ℚ̄ :=
   { (σ : ℚ̄ →+* ℚ̄) with commutes' := fun z => P2MMultOR.coe_fixed A z σ hσ }
 
 @[scoped simp] theorem galO_apply {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) (x : ℚ̄) : galO A hσ x = σ x := rfl
-
-theorem galF_hn {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) {N n : ℕ}
-    (hn : ∀ ζ : ℚ̄, ζ ^ N = 1 → σ ζ = ζ ^ n) : ∀ ζ : ℚ̄, ζ ^ N = 1 → galF A hσ ζ = ζ ^ n := hn
-
-theorem galF_fix_iff {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) {X : Type*} (f : X → ℚ̄) :
-    (∀ x, galF A hσ (f x) = f x) ↔ ∀ x, σ (f x) = f x := Iff.rfl
-
-theorem galF_comp_iff {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) {X : Type*} (f g : X → ℚ̄) :
-    (∀ x, g x = galF A hσ (f x)) ↔ ∀ x, g x = σ (f x) := Iff.rfl
-
-theorem galF_restrictScalars {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) :
-    ((galF A hσ : ℚ̄ →ₐ[P2MMultO.decField A] ℚ̄).restrictScalars (P2MMultOR.decRing A)) = galO A hσ :=
-  AlgHom.ext fun _ => rfl
 
 theorem mem_D_of_forall_decRing {σ : Gal} (hσ : ∀ x ∈ P2MMultOR.decRing A, σ x = x) :
     σ ∈ A.decompositionSubgroup ℚ := by
@@ -951,28 +880,6 @@ theorem lab_liftPt (φ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)) 
     lab q Aval H M e (liftPt (S := P2MMultOR.decRing Aval) φ) = ((e φ : ↥M) : J) := by
   unfold lab; rw [eG_liftPt]
 
-include he_add in
-theorem lab_mul (κ κ' : PtsG q Aval H) : lab q Aval H M e (κ * κ') = lab q Aval H M e κ + lab q Aval H M e κ' := by
-  unfold lab; rw [eG_add q Aval H M e he_add, AddSubgroup.coe_add]
-
-include he_add in
-theorem lab_one : lab q Aval H M e 1 = 0 := by
-  have h := lab_mul q Aval H M e he_add 1 1
-  erw [mul_one] at h
-  exact left_eq_add.mp h
-
-noncomputable def labHomN (N : AddSubgroup J) : PtsG q Aval H →* Multiplicative (J ⧸ N) where
-  toFun κ := Multiplicative.ofAdd (QuotientAddGroup.mk (lab q Aval H M e κ) : J ⧸ N)
-  map_one' := by rw [lab_one q Aval H M e he_add, QuotientAddGroup.mk_zero]; rfl
-  map_mul' κ κ' := by rw [lab_mul q Aval H M e he_add, QuotientAddGroup.mk_add]; rfl
-
-noncomputable def KN (N : AddSubgroup J) : Submonoid (PtsG q Aval H) := MonoidHom.mker (labHomN q Aval H M e he_add N)
-
-theorem mem_KN_iff (N : AddSubgroup J) (κ : PtsG q Aval H) : κ ∈ KN q Aval H M e he_add N ↔ lab q Aval H M e κ ∈ N := by
-  rw [KN, MonoidHom.mem_mker]
-  show Multiplicative.ofAdd (QuotientAddGroup.mk (lab q Aval H M e κ) : J ⧸ N) = 1 ↔ _
-  rw [← ofAdd_zero, Multiplicative.ofAdd.injective.eq_iff, QuotientAddGroup.eq_zero_iff]
-
 variable (he_act : ∀ (σ : Gal) (f g : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)),
     (∀ x : H, g x = σ (f x)) → ((e g : ↥M) : J) = σ • ((e f : ↥M) : J))
 variable (N : AddSubgroup J) (hN : ∀ σ : Gal, σ ∈ Aval.decompositionSubgroup ℚ → ∀ x ∈ N, σ • x ∈ N)
@@ -986,14 +893,6 @@ theorem lab_gal {σ : Gal} (hσ : σ ∈ Aval.decompositionSubgroup ℚ) (κ : P
       = liftPt (S := P2MMultOR.decRing Aval) (toConv (((galO Aval hσ).restrictScalars _).comp φ.ofConv)) :=
     WithConv.ext (comp_liftPt (galO Aval hσ) φ)
   rw [htw, lab_liftPt, lab_liftPt, he_act σ φ _ (fun _ => rfl)]
-
-include he_act hN in
-
-theorem KN_gal {σ : Gal} (hσ : σ ∈ Aval.decompositionSubgroup ℚ) {κ : PtsG q Aval H} (hκ : κ ∈ KN q Aval H M e he_add N) :
-    toConv ((galO Aval hσ).comp κ.ofConv) ∈ KN q Aval H M e he_add N := by
-  rw [mem_KN_iff] at hκ ⊢
-  rw [lab_gal q Aval H M e he_act hσ]
-  exact hN σ hσ _ hκ
 
 include he_add he_act hN in
 theorem quot_exists :
@@ -1023,8 +922,6 @@ noncomputable scoped instance instCommRingSN : CommRing (SN q Aval H M e he_add 
 noncomputable scoped instance hopfSN : HopfAlgebra (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) :=
   (quot_exists q Aval H M e he_add he_act N hN).choose_spec.choose_spec.choose
 
-noncomputable abbrev bialgSN : Bialgebra (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) := inferInstance
-
 theorem SN_spec :
     Module.Finite (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) ∧
     Module.Flat (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) ∧
@@ -1046,10 +943,6 @@ noncomputable def ιN : SN q Aval H M e he_add he_act N hN →ₐc[P2MMultOR.dec
 
 noncomputable def eN : WithConv (SN q Aval H M e he_add he_act N hN →ₐ[P2MMultOR.decRing Aval] ℚ̄) ≃ ↥M ⧸ N.addSubgroupOf M :=
   (SN_spec q Aval H M e he_add he_act N hN).2.2.2.choose_spec.choose
-
-theorem eN_add (x y : WithConv (SN q Aval H M e he_add he_act N hN →ₐ[P2MMultOR.decRing Aval] ℚ̄)) :
-    eN q Aval H M e he_add he_act N hN (x * y) = eN q Aval H M e he_add he_act N hN x + eN q Aval H M e he_add he_act N hN y :=
-  (SN_spec q Aval H M e he_add he_act N hN).2.2.2.choose_spec.choose_spec.1 x y
 
 theorem eN_comp (φ : PtsG q Aval H) :
     eN q Aval H M e he_add he_act N hN (toConv ((ofConv φ).comp (ιN q Aval H M e he_add he_act N hN : _ →ₐ[P2MMultOR.decRing Aval] GG q Aval H)))

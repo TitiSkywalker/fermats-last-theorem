@@ -323,12 +323,6 @@ noncomputable def homFrom (hR₀ : RangeIsIntegers A R₀) (θ : v.adicCompletio
     (fun r => theta_symm_algebraMap_mem hR₀ hθ r)
   commutes _ := rfl
 
-theorem homTo_toField (hR₀ : RangeIsIntegers A R₀) (θ : v.adicCompletion ℚ ≃+* ↥(ratClosure A))
-    (hθ : PreservesIntegers θ) (x : v.adicCompletion ℚ) : (homTo hR₀ θ hθ).toField x = θ x := rfl
-
-theorem homFrom_toField (hR₀ : RangeIsIntegers A R₀) (θ : v.adicCompletion ℚ ≃+* ↥(ratClosure A))
-    (hθ : PreservesIntegers θ) (x : ↥(ratClosure A)) : (homFrom hR₀ θ hθ).toField x = θ.symm x := rfl
-
 end IntegralHoms
 
 section MapSmulOne

@@ -58,11 +58,6 @@ theorem schemeHomOverComp_mul (LA : RelativeGroupLaw R f) (φ ψ : SchemeHomOver
       LA.mul s (NeronModelInfra.schemeHomOverComp x φ) (NeronModelInfra.schemeHomOverComp x ψ) :=
   LA.mul_natural f s x.1 x.2 φ ψ
 
-theorem schemeHomOverComp_schemeHomOverId {S : Scheme.{u}} {s : S ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver s f) : NeronModelInfra.schemeHomOverComp x (schemeHomOverId f) = x := by
-  apply Subtype.ext
-  simp
-
 end Plumbing
 
 section Main

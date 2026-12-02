@@ -136,12 +136,6 @@ noncomputable def ofFibre (f : (i : FiniteSIdele.Index K S) → FiniteSIdele.fib
   (fun v => MulEquiv.piUnits.symm (Additive.toMul (heartF v.1 (f (Sum.inl v)))),
    fun v => MulEquiv.piUnits.symm (Additive.toMul (heartB v.1 (f (Sum.inr v)))))
 
-theorem toFibre_inl (u : XS (K := K) (L := L) S) (v : {v : HeightOneSpectrum (𝓞 K) // v ∈ S}) :
-    toFibre S u (Sum.inl v) = (heartF v.1).symm (Additive.ofMul (MulEquiv.piUnits (u.1 v))) := rfl
-
-theorem toFibre_inr (u : XS (K := K) (L := L) S) (v : {v : HeightOneSpectrum (𝓞 K) // v ∉ S}) :
-    toFibre S u (Sum.inr v) = (heartB v.1).symm (Additive.ofMul (MulEquiv.piUnits (u.2 v))) := rfl
-
 set_option maxHeartbeats 3200000 in
 theorem ofFibre_toFibre (u : XS (K := K) (L := L) S) : ofFibre S (toFibre S u) = u := by
   refine Prod.ext (funext fun v => ?_) (funext fun v => ?_)
@@ -482,10 +476,6 @@ theorem gal_apply (σ : L ≃ₐ[K] L) (x : L) : gal K L σ (eqv L x) = eqv L (�
   show eqv L (σ ((eqv L).symm (eqv L x))) = _
   rw [RingEquiv.symm_apply_apply]
 
-theorem eqv_symm_gal (σ : L ≃ₐ[K] L) (y : Shrink.{0} L) : (eqv L).symm (gal K L σ y) = σ ((eqv L).symm y) := by
-  obtain ⟨x, rfl⟩ := (eqv L).surjective y
-  rw [gal_apply, RingEquiv.symm_apply_apply, RingEquiv.symm_apply_apply]
-
 def galInv (τ : Shrink.{0} L ≃ₐ[Shrink.{0} K] Shrink.{0} L) : L ≃ₐ[K] L :=
   AlgEquiv.ofRingEquiv (f := ((eqv L).trans (τ : Shrink.{0} L ≃+* Shrink.{0} L)).trans (eqv L).symm) (fun k => by
     show (eqv L).symm (τ (eqv L (algebraMap K L k))) = _
@@ -519,14 +509,7 @@ theorem gal_generates {σ : L ≃ₐ[K] L} (hσ : ∀ τ : L ≃ₐ[K] L, τ ∈
 theorem gal_inv (σ : L ≃ₐ[K] L) : gal K L σ⁻¹ = (gal K L σ)⁻¹ := by
   rw [← galEquiv_apply, map_inv]; rfl
 
-theorem gal_pow (σ : L ≃ₐ[K] L) (i : ℕ) : gal K L (σ ^ i) = (gal K L σ) ^ i := by
-  rw [← galEquiv_apply, map_pow]; rfl
-
 def rint : 𝓞 L ≃+* 𝓞 (Shrink.{0} L) := RingOfIntegers.mapRingEquiv (eqv L)
-
-theorem coe_rint (x : 𝓞 L) : ((rint L x : 𝓞 (Shrink.{0} L)) : Shrink.{0} L) = eqv L (x : L) := rfl
-
-theorem coe_rint_symm (y : 𝓞 (Shrink.{0} L)) : (((rint L).symm y : 𝓞 L) : L) = (eqv L).symm (y : Shrink.{0} L) := rfl
 
 theorem algebraMap_rint (x : 𝓞 K) :
     algebraMap (𝓞 (Shrink.{0} K)) (𝓞 (Shrink.{0} L)) (rint K x) = rint L (algebraMap (𝓞 K) (𝓞 L) x) :=
@@ -543,9 +526,6 @@ theorem mem_plc_iff (w : HeightOneSpectrum (𝓞 L)) (y : 𝓞 (Shrink.{0} L)) :
 
 theorem rint_mem_plc_iff (w : HeightOneSpectrum (𝓞 L)) (x : 𝓞 L) : rint L x ∈ (plc L w).asIdeal ↔ x ∈ w.asIdeal := by
   rw [mem_plc_iff, RingEquiv.symm_apply_apply]
-
-theorem mem_plc_symm_iff (w0 : HeightOneSpectrum (𝓞 (Shrink.{0} L))) (x : 𝓞 L) :
-    x ∈ ((plc L).symm w0).asIdeal ↔ rint L x ∈ w0.asIdeal := Iff.rfl
 
 theorem under_plc (w : HeightOneSpectrum (𝓞 L)) :
     (plc L w).under (𝓞 (Shrink.{0} K)) = plc K (w.under (𝓞 K)) := by
@@ -889,12 +869,6 @@ def piF (hv : plc K v = v0) :
   map_mul' u u' := funext fun w0 => by simp only [Pi.mul_apply, map_mul]
   map_add' u u' := funext fun w0 => by simp only [Pi.add_apply, map_add]
 
-theorem piF_apply (hv : plc K v = v0) (u : Π w : Fib K L v, w.1.adicCompletion L) (w0 : Fib0 K L v0) :
-    piF hv u w0 = cpl (plc_fplcInv hv w0) (u (fplcInv hv w0)) := rfl
-
-theorem piF_symm_apply (hv : plc K v = v0) (u0 : Π w0 : Fib0 K L v0, w0.1.adicCompletion (Shrink.{0} L)) (w : Fib K L v) :
-    (piF hv).symm u0 w = (cpl (rfl : plc L w.1 = (fplc (L := L) hv w).1)).symm (u0 (fplc hv w)) := rfl
-
 set_option synthInstance.maxHeartbeats 800000 in
 theorem piB_aux1 (hv : plc K v = v0) (u : Π w : Fib K L v, w.1.adicCompletionIntegers L) (w w' : Fib K L v) (e : w' = w)
     (h' : plc L w'.1 = (fplc (L := L) hv w).1) :
@@ -917,14 +891,6 @@ def piB (hv : plc K v = v0) :
   right_inv u0 := funext fun w0 => piB_aux2 u0 w0 _ (fplc_fplcInv hv w0) _ _ _
   map_mul' u u' := funext fun w0 => by simp only [Pi.mul_apply, map_mul]
   map_add' u u' := funext fun w0 => by simp only [Pi.add_apply, map_add]
-
-set_option synthInstance.maxHeartbeats 800000 in
-theorem piB_apply (hv : plc K v = v0) (u : Π w : Fib K L v, w.1.adicCompletionIntegers L) (w0 : Fib0 K L v0) :
-    piB hv u w0 = cplInt (plc_fplcInv hv w0) (u (fplcInv hv w0)) := rfl
-
-set_option synthInstance.maxHeartbeats 800000 in
-theorem piB_symm_apply (hv : plc K v = v0) (u0 : Π w0 : Fib0 K L v0, w0.1.adicCompletionIntegers (Shrink.{0} L)) (w : Fib K L v) :
-    (piB hv).symm u0 w = (cplInt (rfl : plc L w.1 = (fplc (L := L) hv w).1)).symm (u0 (fplc hv w)) := rfl
 
 abbrev ΨF (hv : plc K v = v0) :
     (Π w : Fib K L v, w.1.adicCompletion L)ˣ ≃* (Π w0 : Fib0 K L v0, w0.1.adicCompletion (Shrink.{0} L))ˣ :=

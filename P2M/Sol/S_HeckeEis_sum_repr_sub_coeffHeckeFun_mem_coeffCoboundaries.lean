@@ -49,42 +49,6 @@ theorem out_mul_transferAux (g : Gamma0 N) (q : Gamma0 N ⧸ U) :
 
 include ha in
 
-theorem mem_coeffCocycles {z : Gamma0 N → V} (hz : z ∈ coeffCocycles ρ) :
-    coeffHeckeFun N ℓ ρ a z ∈ coeffCocycles ρ := by
-  letI := (heckeUpper N ℓ).fintypeQuotientOfFiniteIndex
-  intro g h
-  simp only [coeffHeckeFun_apply]
-  have key : ∀ q : Gamma0 N ⧸ U,
-      ρ ((g * h) • q).out (a (z (c (transferAux U (g * h) q))))
-        = ρ (g • (h • q)).out (a (z (c (transferAux U g (h • q)))))
-          + ρ g (ρ (h • q).out (a (z (c (transferAux U h q))))) := by
-    intro q
-    rw [transferAux_mul, map_mul, hz, map_add, map_add, mul_smul]
-    congr 1
-    rw [ha_apply N ℓ ρ a ha, ← Module.End.mul_apply, ← map_mul, out_mul_transferAux, map_mul,
-      Module.End.mul_apply]
-  rw [Finset.sum_congr rfl fun q _ => key q, Finset.sum_add_distrib, map_sum]
-  congr 1
-  exact Fintype.sum_bijective (h • ·) (MulAction.bijective h) _ _ fun q => rfl
-
-include ha in
-
-theorem mem_coeffCoboundaries {z : Gamma0 N → V} (hz : z ∈ coeffCoboundaries ρ) :
-    coeffHeckeFun N ℓ ρ a z ∈ coeffCoboundaries ρ := by
-  letI := (heckeUpper N ℓ).fintypeQuotientOfFiniteIndex
-  obtain ⟨v, rfl⟩ := hz
-  refine ⟨∑ q : Gamma0 N ⧸ U, ρ q.out (a v), ?_⟩
-  funext g
-  simp only [coeffCoboundaryMap_apply, coeffHeckeFun_apply, map_sub, map_sum, Finset.sum_sub_distrib]
-  congr 1
-  · refine Finset.sum_congr rfl fun q _ => ?_
-    simp only [ha_apply N ℓ ρ a ha]
-    rw [← Module.End.mul_apply (ρ (g • q).out) (ρ _), ← map_mul, out_mul_transferAux, map_mul, Module.End.mul_apply]
-  · exact (Fintype.sum_bijective (g • ·) (MulAction.bijective g)
-      (fun q : Gamma0 N ⧸ U => ρ (g • q).out (a v)) (fun q : Gamma0 N ⧸ U => ρ q.out (a v)) fun q => rfl).symm
-
-include ha in
-
 theorem sum_repr_sub_mem_coeffCoboundaries
     (s : Gamma0 N ⧸ U → Gamma0 N) (t : Gamma0 N → Gamma0 N ⧸ U → ↥U)
     (hs : ∀ q, (s q : Gamma0 N ⧸ U) = q)

@@ -39,8 +39,6 @@ theorem modulus_units_ne_zero (u : Fˣ) : modulus (u : F) ≠ 0 := modulus_ne_ze
 theorem modulusE_units_ne_zero (u : Fˣ) : (modulus (u : F) : ℝ≥0∞) ≠ 0 :=
   ENNReal.coe_ne_zero.mpr (modulus_units_ne_zero p u)
 
-theorem modulusE_units_ne_top (u : Fˣ) : (modulus (u : F) : ℝ≥0∞) ≠ ⊤ := ENNReal.coe_ne_top
-
 theorem modulus_units_inv (u : Fˣ) : modulus (((u⁻¹ : Fˣ)) : F) = (modulus (u : F))⁻¹ := by
   have h : modulus (((u⁻¹ : Fˣ)) : F) * modulus (u : F) = 1 := by
     rw [← modulus_mul, Units.inv_mul, modulus_one]
@@ -119,9 +117,6 @@ theorem lintegral_units_eq (ν : Measure F) (G : F → ℝ≥0∞) (hG : Measura
     _ = ∫⁻ t, ({0}ᶜ : Set F).indicator (fun t => ((modulus t : ℝ≥0∞))⁻¹ * G t) t ∂ν := by
         rw [← lintegral_indicator hmeas0]
 
-theorem lintegral_comp_add_left (ν : Measure F) [ν.IsAddHaarMeasure] (c : F) (H : F → ℝ≥0∞) :
-    ∫⁻ t, H (c + t) ∂ν = ∫⁻ t, H t ∂ν := lintegral_add_left_eq_self _ c
-
 theorem norm_eq_zpow_of_valued {x : F} {k : ℤ} (hx : Valued.v x = WithZero.exp k) :
     ‖x‖ = (Ideal.absNorm p.asIdeal : ℝ) ^ k := by
   rw [NumberField.FinitePlace.norm_def, hx,
@@ -189,10 +184,6 @@ theorem lintegral_pi_fin_two {α : Type*} [MeasurableSpace α] (μ : Measure α)
   refine lintegral_congr fun x => lintegral_congr fun y => ?_
   rfl
 
-theorem measurable_vecCons2 {α : Type*} [MeasurableSpace α] :
-    Measurable fun q : α × α => (![q.1, q.2] : Fin 2 → α) :=
-  measurable_pi_iff.mpr fun i => by fin_cases i <;> simp <;> fun_prop
-
 end PiPi
 
 section Key
@@ -219,10 +210,6 @@ theorem measurable_Dn : Measurable (Dn p) := by
 def M4 (t y u s : F) : Mat := ![![t, y], ![u, s]]
 
 theorem M4_eq (t y u s : F) : (M4 p t y u s : Mat) = (!![t, y; u, s] : Matrix (Fin 2) (Fin 2) F) := rfl
-
-theorem measurable_M4 : Measurable fun q : F × F × F × F => M4 p q.1 q.2.1 q.2.2.1 q.2.2.2 := by
-  refine measurable_pi_iff.mpr fun i => measurable_pi_iff.mpr fun j => ?_
-  fin_cases i <;> fin_cases j <;> simp [M4] <;> fun_prop
 
 theorem det_M4 (t y u s : F) : Matrix.det (M4 p t y u s) = t * s - y * u := by
   rw [M4_eq, Matrix.det_fin_two_of]
@@ -297,9 +284,6 @@ variable (ν : Measure (HeightOneSpectrum.adicCompletion ℚ p)) [ν.IsAddHaarMe
 def Ic (f : Mat → ℝ≥0∞) (t : F) : ℝ≥0∞ :=
   ∫⁻ u, ∫⁻ y, ∫⁻ s, Dn p (M4 p t y u s) * f (M4 p t y u s) ∂ν ∂ν ∂ν
 
-theorem measurable_M4c (a : F) : Measurable fun v : F × F × F => M4 p a v.1 v.2.1 v.2.2 :=
-  (measurable_M4 p).comp (measurable_const.prodMk (measurable_fst.prodMk ((measurable_fst.comp measurable_snd).prodMk (measurable_snd.comp measurable_snd))))
-
 theorem measurable_M4_of {α : Type*} [MeasurableSpace α] {t y u s : α → F}
     (ht : Measurable t) (hy : Measurable y) (hu : Measurable u) (hs : Measurable s) :
     Measurable fun v => M4 p (t v) (y v) (u v) (s v) := by
@@ -310,10 +294,6 @@ theorem measurable_DnMul_of {α : Type*} [MeasurableSpace α] (f : Mat → ℝ�
     (ht : Measurable t) (hy : Measurable y) (hu : Measurable u) (hs : Measurable s) :
     Measurable fun v => Dn p (M4 p (t v) (y v) (u v) (s v)) * f (M4 p (t v) (y v) (u v) (s v)) :=
   ((measurable_Dn p).mul hf).comp (measurable_M4_of p ht hy hu hs)
-
-theorem measurable_J4 (f : Mat → ℝ≥0∞) (hf : Measurable f) :
-    Measurable fun v : F × F × F × F => Dn p (M4 p v.1 v.2.1 v.2.2.1 v.2.2.2) * f (M4 p v.1 v.2.1 v.2.2.1 v.2.2.2) :=
-  (((measurable_Dn p).mul hf)).comp (measurable_M4 p)
 
 theorem measurable_J4' (f : Mat → ℝ≥0∞) (hf : Measurable f) :
     Measurable fun v : ((F × F) × F) × F => Dn p (M4 p v.1.1.1 v.1.2 v.1.1.2 v.2) * f (M4 p v.1.1.1 v.1.2 v.1.1.2 v.2) :=

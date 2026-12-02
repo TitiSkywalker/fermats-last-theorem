@@ -70,20 +70,6 @@ section PerA
 variable {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A)
 
-theorem ssPolyBar_eq_aeval :
-    ssPolyBar Γ = Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) (∏ e : Fin (mAnnuli p), (Polynomial.X - Polynomial.C (ssValue Γ e))) := by
-  rw [ssPolyBar, map_prod]
-  refine Finset.prod_congr rfl fun e _ => ?_
-  rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C]
-
-theorem ssPolyX_monic : (∏ e : Fin (mAnnuli p), (Polynomial.X - Polynomial.C (ssValue Γ e))).Monic :=
-  Polynomial.monic_prod_of_monic _ _ fun e _ => Polynomial.monic_X_sub_C _
-
-theorem ssPolyX_natDegree :
-    (∏ e : Fin (mAnnuli p), (Polynomial.X - Polynomial.C (ssValue Γ e))).natDegree = mAnnuli p := by
-  rw [Polynomial.natDegree_prod_of_monic _ _ (fun e _ => Polynomial.monic_X_sub_C _)]
-  simp
-
 theorem ssPolyBar_ne_zero : ssPolyBar Γ ≠ 0 :=
   Finset.prod_ne_zero_iff.mpr fun e _ => jBar_sub_algebraMap_ne_zero _ _
 
@@ -95,17 +81,6 @@ theorem ord_nodeTgt_ssPolyBar (e : Fin (mAnnuli p)) :
       from fun _ => rfl,
     ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap, (ssValue_injective Γ).eq_iff]
   simp [Finset.sum_ite_eq']
-
-noncomputable def ssMulAeval : Polynomial (IsLocalRing.ResidueField ↥A) →ₗ[(IsLocalRing.ResidueField ↥A)] ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) :=
-  (LinearMap.mulLeft (IsLocalRing.ResidueField ↥A) (ssPolyBar Γ)).comp (Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A))).toLinearMap
-
-theorem ssMulAeval_apply (Q : Polynomial (IsLocalRing.ResidueField ↥A)) :
-    ssMulAeval Γ Q = ssPolyBar Γ * Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) Q := rfl
-
-theorem ssMulAeval_injective : Function.Injective (ssMulAeval Γ) := by
-  intro Q Q' h
-  rw [ssMulAeval_apply, ssMulAeval_apply] at h
-  exact aeval_jBar_injective _ (mul_left_cancel₀ (ssPolyBar_ne_zero Γ) h)
 
 end PerA
 

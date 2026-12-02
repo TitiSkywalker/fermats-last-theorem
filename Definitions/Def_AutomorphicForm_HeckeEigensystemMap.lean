@@ -26,9 +26,6 @@ def map (ι : R →+* S) (Φ : HeckeEigensystem F R) : HeckeEigensystem F S wher
 
 theorem map_id (Φ : HeckeEigensystem F R) : Φ.map (RingHom.id R) = Φ := rfl
 
-theorem map_map {T : Type*} [CommRing T] (ι : R →+* S) (κ : S →+* T)
-    (Φ : HeckeEigensystem F R) : (Φ.map ι).map κ = Φ.map (κ.comp ι) := rfl
-
 theorem map_twist (ι : R →+* S) (Φ : HeckeEigensystem F R)
     (χ : HeightOneSpectrum (𝓞 F) → R) :
     (Φ.twist χ).map ι = (Φ.map ι).twist fun v => ι (χ v) := by

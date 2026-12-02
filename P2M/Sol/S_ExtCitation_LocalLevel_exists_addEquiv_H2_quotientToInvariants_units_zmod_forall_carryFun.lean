@@ -242,11 +242,6 @@ theorem smul_coe_eq_of_smul_eq (hcompat : ∀ (g : G) (u : (↥L)ˣ), ((g • u 
     {g : G} {u : (↥L)ˣ} (h : g • u = u) : g • (u : L) = u := by
   rw [← hcompat, h]
 
-theorem smul_eq_of_smul_coe_eq (hcompat : ∀ (g : G) (u : (↥L)ˣ), ((g • u : (↥L)ˣ) : L) = g • (u : L))
-    {g : G} {u : (↥L)ˣ} (h : g • (u : L) = u) : g • u = u := by
-  apply Units.ext
-  rw [hcompat, h]
-
 theorem exists_norm_eq_zpow_of_fixed (hcompat : ∀ (g : G) (u : (↥L)ˣ), ((g • u : (↥L)ˣ) : L) = g • (u : L))
     (N : Subgroup G) (π : (↥L)ˣ) (hπN : ∀ n ∈ N, n • π = π) (hπ1 : ‖((π : L) : PadicAlgCl q)‖ < 1)
     (hπmax : ∀ y : L, (∀ n ∈ N, n • y = y) → ‖(y : PadicAlgCl q)‖ < 1 → ‖(y : PadicAlgCl q)‖ ≤ ‖((π : L) : PadicAlgCl q)‖)

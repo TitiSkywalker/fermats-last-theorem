@@ -155,10 +155,6 @@ theorem sigmaTensor_iterate_of_pow_eq_one {m : ℕ} (hm : σ ^ m = 1) (y : L ⊗
   | tmul a b => simp [Algebra.TensorProduct.map_tmul]
   | add x y hx hy => rw [map_add, hx, hy]
 
-theorem sigmaGL_apply_val (x : GL (Fin 2) (L ⊗[K] A)) (i j : Fin 2) :
-    ((AutomorphicForm.sigmaGL K L A σ x : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) _) i j =
-      AutomorphicForm.sigmaTensor K L A σ ((x : Matrix (Fin 2) (Fin 2) _) i j) := rfl
-
 theorem sigmaGL_iterate_of_pow_eq_one {m : ℕ} (hm : σ ^ m = 1) (x : GL (Fin 2) (L ⊗[K] A)) :
     (AutomorphicForm.sigmaGL K L A σ)^[m] x = x := by
   have hentry : ∀ (k : ℕ) (x : GL (Fin 2) (L ⊗[K] A)) (i j : Fin 2),
@@ -853,9 +849,6 @@ def Z1 : Subgroup (GL (Fin 2) (L ⊗[K] A)) where
   mul_mem' {y z} hy hz := ⟨Subgroup.mul_mem _ hy.1 hz.1, by
     rw [ptheta_mul K L A σ hσ δ hδ _ hy.1 hz.1, hy.2, hz.2, one_mul]⟩
   inv_mem' {z} hz := ⟨Subgroup.inv_mem _ hz.1, by rw [ptheta_inv K L A σ hσ δ hδ _ hz.1, hz.2, inv_one]⟩
-
-theorem mem_Z1_iff (c : GL (Fin 2) (L ⊗[K] A)) :
-    c ∈ Z1 K L A σ hσ δ hδ ↔ c ∈ Zc K L A σ δ ∧ ptheta K L A σ δ (orderOf σ) c = 1 := Iff.rfl
 
 def psiHom : Zc K L A σ δ →* Z1 K L A σ hσ δ hδ where
   toFun z := ⟨(z : GL (Fin 2) (L ⊗[K] A))⁻¹ * theta K L A σ δ z,

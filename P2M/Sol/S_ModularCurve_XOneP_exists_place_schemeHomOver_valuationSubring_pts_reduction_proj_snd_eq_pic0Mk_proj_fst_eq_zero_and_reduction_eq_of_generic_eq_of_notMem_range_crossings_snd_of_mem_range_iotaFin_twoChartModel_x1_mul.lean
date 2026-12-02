@@ -91,15 +91,6 @@ universe u
 
 namespace PCKit
 
-theorem not_mem_range_of_forall_not_mem_range_fst {X C₁ C₂ T : Scheme.{u}} (i₁ : C₁ ⟶ X) (i₂ : C₂ ⟶ X) (c : T ⟶ C₁)
-    (h : ∀ t, c.base t ∉ Set.range (pullback.fst i₁ i₂).base) (t : T) : (c ≫ i₁).base t ∉ Set.range i₂.base := by
-  rintro ⟨w, hw⟩
-  apply h t
-  rw [Scheme.Pullback.range_fst]
-  refine ⟨w, ?_⟩
-  rw [Scheme.Hom.comp_base, TopCat.comp_app] at hw
-  exact hw
-
 theorem injective_algebraMap_of_tower (A L E : Type*) [CommRing A] [Field L] [Field E] [Algebra A L] [IsFractionRing A L]
     [Algebra L E] [Algebra A E] [IsScalarTower A L E] : Function.Injective (algebraMap A E) := by
   rw [IsScalarTower.algebraMap_eq A L E]

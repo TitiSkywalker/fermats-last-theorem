@@ -302,14 +302,6 @@ scoped instance isClosedImmersion_pullback_fst_snd_comp_fst [IsClosedImmersion (
   rw [pullback_fst_snd_comp_fst_eq]
   infer_instance
 
-theorem range_pullback_fst_snd_comp_fst :
-    Set.range (pullback.fst (pullback.snd f ρ) lam ≫ pullback.fst f ρ).base =
-      f.base ⁻¹' Set.range (lam ≫ ρ).base := by
-  have hsurj : Function.Surjective (pullbackLeftPullbackSndIso f ρ lam).hom.base :=
-    (pullbackLeftPullbackSndIso f ρ lam).hom.homeomorph.surjective
-  rw [pullback_fst_snd_comp_fst_eq, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Set.range_eq_univ.mpr hsurj, Set.image_univ, Scheme.Pullback.range_fst]
-
 scoped instance etale_pullback_snd_snd [Etale f] : Etale (pullback.snd (pullback.snd f ρ) lam) := by
   have : pullback.snd (pullback.snd f ρ) lam = (pullbackLeftPullbackSndIso f ρ lam).hom ≫ pullback.snd f (lam ≫ ρ) := by
     rw [pullbackLeftPullbackSndIso_hom_snd]
@@ -409,26 +401,6 @@ theorem IsPullback.range_fst' {P X Y Z : Scheme.{u}} {fst : P ⟶ X} {snd : P �
   rw [← h.isoPullback_hom_fst, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
     Set.range_eq_univ.mpr hsurj, Set.image_univ, Scheme.Pullback.range_fst]
 
-theorem iff_mem_closure_of_orientation {R Xκ X : Scheme.{u}} (c : R ⟶ Xκ) (bcm : Xκ ⟶ X) {U : X.Opens}
-    (P : U → Prop)
-    (hfwd : ∀ y : U, P y → (y : X) ∈ Set.range (c ≫ bcm).base)
-    (hconv : ∀ y : U, (y : X) ∈ Set.range (c ≫ bcm).base → P y)
-    (hdesc : bcm.base ⁻¹' closure (bcm.base '' Set.range c.base) = Set.range c.base)
-    (hfib : closure (Set.range (c ≫ bcm).base) ⊆ Set.range bcm.base) (y : U) :
-    P y ↔ (y : X) ∈ closure (Set.range (c ≫ bcm).base) := by
-  have him : Set.range (c ≫ bcm).base = bcm.base '' Set.range c.base := by
-    rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
-  constructor
-  · exact fun h => subset_closure (hfwd y h)
-  · intro h
-    apply hconv
-    obtain ⟨r, hr⟩ := hfib h
-    rw [him] at h ⊢
-    have hr' : r ∈ bcm.base ⁻¹' closure (bcm.base '' Set.range c.base) := by
-      rw [Set.mem_preimage, hr]; exact h
-    rw [hdesc] at hr'
-    exact ⟨r, hr', hr⟩
-
 theorem closure_subset_preimage_singleton {X B : Scheme.{u}} (π : X ⟶ B) {s : Set X} {b : B}
     (hb : IsClosed ({b} : Set B)) (hs : s ⊆ π.base ⁻¹' {b}) : closure s ⊆ π.base ⁻¹' {b} :=
   closure_minimal hs (hb.preimage π.continuous)
@@ -485,15 +457,6 @@ theorem pullbackIsoOfIsoOver_hom_fst :
 end
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme.IdealSheafData"
 
-theorem exists_iso_pullback_of_iso_over {E F B Bκ MC : Scheme.{u}} (sE : E ⟶ B) (sF : F ⟶ B) (b : Bκ ⟶ B)
-    (φ : E ≅ F) (hφ : φ.hom ≫ sF = sE) (tM : MC ⟶ Bκ)
-    (e : MC ≅ pullback sF b) (he : e.hom ≫ pullback.snd sF b = tM) :
-    ∃ e' : MC ⟶ pullback sE b, IsIso e' ∧ e' ≫ pullback.snd sE b = tM := by
-  refine ⟨e.hom ≫ (pullbackIsoOfIsoOver sE sF φ hφ b).inv, inferInstance, ?_⟩
-  rw [Category.assoc, ← he]
-  congr 1
-  rw [Iso.inv_comp_eq, pullbackIsoOfIsoOver_hom_snd]
-
 section liftOfIsIso
 
 variable {F Res Yn : Scheme.{u}} (i : F ⟶ Res) (g : Yn ⟶ Res) [IsIso (pullback.fst i g)]
@@ -508,23 +471,8 @@ scoped instance [IsClosedImmersion i] : IsClosedImmersion (liftOfIsIso i g) := b
   haveI : IsClosedImmersion (pullback.snd i g) := MorphismProperty.pullback_snd (P := @IsClosedImmersion) _ _ inferInstance
   rw [liftOfIsIso]; infer_instance
 
-theorem range_liftOfIsIso : Set.range (liftOfIsIso i g).base = g.base ⁻¹' Set.range i.base := by
-  have hsurj : Function.Surjective (inv (pullback.fst i g)).base := (inv (pullback.fst i g)).homeomorph.surjective
-  rw [liftOfIsIso, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hsurj, Set.image_univ,
-    Scheme.Pullback.range_snd]
-
 end liftOfIsIso
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme.IdealSheafData"
-
-theorem exists_iso_of_range_eq_image {E F Yn Y : Scheme.{u}} (ιE : E ⟶ Y) [IsClosedImmersion ιE] [IsReduced E]
-    (lam' : F ⟶ Yn) [IsClosedImmersion lam'] [IsReduced F] (ι : Yn ⟶ Y) [IsOpenImmersion ι]
-    (hrange : Set.range ιE.base = ι.base '' Set.range lam'.base) :
-    ∃ φ : E ≅ F, φ.hom ≫ lam' ≫ ι = ιE := by
-  have hr : Set.range (lam' ≫ ι).base = Set.range ιE.base := by
-    rw [hrange, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]
-  haveI : IsClosedImmersion (lam' ≫ ι) :=
-    IsClosedImmersion.of_isPreimmersion _ (hr ▸ ιE.isClosedEmbedding.isClosed_range)
-  exact IsClosedImmersion.exists_iso_hom_comp_eq_of_range_eq ιE (lam' ≫ ι) hr.symm
 
 end AlgebraicGeometry
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme.IdealSheafData"
@@ -876,16 +824,7 @@ variable (q : ℕ) [Fact q.Prime] (O : Type) [CommRing O] [IsDomain O] [IsDiscre
   (hne : ξb O κ toκ XZ toBaseZ τO cI ∉ closure {ξb O κ toκ XZ toBaseZ τO cZ})
   (hredF : IsReduced (XF O XZ toBaseZ τO)) (hredK : IsReduced (XK O κ toκ XZ toBaseZ τO))
 
-abbrev Vb : (Zb O κ toκ XZ toBaseZ τO cI).subscheme.Opens :=
-  (Zb O κ toκ XZ toBaseZ τO cI).subschemeι ⁻¹ᵁ (Uc O κ toκ XZ toBaseZ τO cZ)
-
 abbrev UF : (XF O XZ toBaseZ τO).Opens := (bck O XZ toBaseZ τO) ⁻¹ᵁ (Uc O κ toκ XZ toBaseZ τO cZ)
-
-theorem Vb_eq : Vb O κ toκ XZ toBaseZ τO cI cZ = (sZF q O hϖ κ toκ XZ toBaseZ τO cI) ⁻¹ᵁ (UF O κ toκ XZ toBaseZ τO cZ) := by
-  ext x
-  change (Zb O κ toκ XZ toBaseZ τO cI).subschemeι.base x ∈ (Uc O κ toκ XZ toBaseZ τO cZ : Set _) ↔
-    (bck O XZ toBaseZ τO).base ((sZF q O hϖ κ toκ XZ toBaseZ τO cI).base x) ∈ (Uc O κ toκ XZ toBaseZ τO cZ : Set _)
-  rw [← Scheme.Hom.comp_apply, sZF_bck]
 
 include hcov hZI hZZ hredF in
 
@@ -1254,32 +1193,6 @@ theorem comp1_genericPoint_notMem_range_comp0 [IsIntegral (fibre (Γ := ΓN p M 
     (𝔛.comp A hA ρ hρ 1).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) ∉ Set.range ⇑(𝔛.comp A hA ρ hρ 0).base := fun h =>
   haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
   not_surjective_of_crossing 𝔛 A hA ρ hρ _ (surjective_snd_of_mem_range _ _ h)
-
-theorem eq_of_specializes_comp0_genericPoint [IsIntegral (fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))]
-    (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))
-    (hz : z ⤳ (𝔛.comp A hA ρ hρ 0).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))) :
-    z = (𝔛.comp A hA ρ hρ 0).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 1
-  rcases 𝔛.comp_jointly_surjective A hA ρ hρ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · have hc : c ⤳ genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)) :=
-      (𝔛.comp A hA ρ hρ 0).isClosedEmbedding.isInducing.specializes_iff.mp hz
-    rw [(hc.antisymm (genericPoint_specializes c)).eq]
-  · exact absurd (hz.mem_closed (𝔛.comp A hA ρ hρ 1).isClosedEmbedding.isClosed_range ⟨c, rfl⟩)
-      (comp0_genericPoint_notMem_range_comp1 𝔛 A hA ρ hρ)
-
-theorem eq_of_specializes_comp1_genericPoint [IsIntegral (fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))]
-    (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))
-    (hz : z ⤳ (𝔛.comp A hA ρ hρ 1).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))) :
-    z = (𝔛.comp A hA ρ hρ 1).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 1
-  rcases 𝔛.comp_jointly_surjective A hA ρ hρ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · exact absurd (hz.mem_closed (𝔛.comp A hA ρ hρ 0).isClosedEmbedding.isClosed_range ⟨c, rfl⟩)
-      (comp1_genericPoint_notMem_range_comp0 𝔛 A hA ρ hρ)
-  · have hc : c ⤳ genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)) :=
-      (𝔛.comp A hA ρ hρ 1).isClosedEmbedding.isInducing.specializes_iff.mp hz
-    rw [(hc.antisymm (genericPoint_specializes c)).eq]
 
 end Engine
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.AlgebraicGeometry.Scheme.IdealSheafData P2MW.S_ModularCurve_XHDRModelAtP_exists_maximalIdeal_eq_branchIdeal_sup_span_singleton.V3AsmMock"

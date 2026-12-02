@@ -20,13 +20,6 @@ section PlaceFacts
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ne_zero_of_ord_ne_zero (v : Place K F) {g : F} (h : v.ord g ≠ 0) : g ≠ 0 := by
-  rintro rfl
-  exact h (Place.ord_zero v)
-
-theorem ord_algebraMap' (v : Place K F) {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 :=
-  (Place.hasValue_algebraMap v c).ord_eq_zero hc
-
 namespace HasValue
 
 private theorem _root_.P2MF2J.HasValue.add {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
@@ -59,34 +52,12 @@ section Values
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem hasValue_evalAt (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) :
-    v.HasValue f (v.evalAt f) :=
-  ⟨hf, (v.algebraMap_evalAt hv hf).symm⟩
-
 theorem hasValue_zero (v : Place K F) : v.HasValue (0 : F) 0 := by
   simpa using Place.hasValue_algebraMap v (0 : K)
 
 theorem hasValue_const_smul {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (c : K) :
     v.HasValue (c • g) (c * a) := by
   rw [Algebra.smul_def]; exact (Place.hasValue_algebraMap v c).mul h
-
-theorem hasValue_neg {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) : v.HasValue (-g) (-a) := by
-  have := hasValue_const_smul h (-1)
-  simpa using this
-
-theorem hasValue_sub {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g - g') (a - a') := by
-  have := P2MF2J.HasValue.add h (hasValue_neg h')
-  simpa [sub_eq_add_neg] using this
-
-theorem hasValue_sum {v : Place K F} {ι : Type*} (s : Finset ι) (g : ι → F) (a : ι → K)
-    (h : ∀ i ∈ s, v.HasValue (g i) (a i)) : v.HasValue (∑ i ∈ s, g i) (∑ i ∈ s, a i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using hasValue_zero v
-  | insert b s hb ih =>
-    rw [Finset.sum_insert hb, Finset.sum_insert hb]
-    exact P2MF2J.HasValue.add (h b (Finset.mem_insert_self b s)) (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
 
 theorem ord_eq_zero_iff_value_ne_zero {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (hg : g ≠ 0) :
     v.ord g = 0 ↔ a ≠ 0 := by
@@ -98,13 +69,6 @@ theorem ord_eq_zero_iff_value_ne_zero {v : Place K F} {g : F} {a : K} (h : v.Has
     · exact hg h1
     · omega
   · exact h.ord_eq_zero
-
-theorem ord_sub_pos_of_hasValue {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (hne : g ≠ algebraMap K F a) :
-    0 < v.ord (g - algebraMap K F a) := by
-  rw [Place.hasValue_iff_mem_and_eq_or_ord_sub_pos] at h
-  rcases h.2 with h1 | h1
-  · exact absurd h1 hne
-  · exact h1
 
 end Values
 

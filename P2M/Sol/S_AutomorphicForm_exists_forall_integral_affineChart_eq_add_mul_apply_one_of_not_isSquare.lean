@@ -314,12 +314,6 @@ theorem continuous_chart (t : F) :
   · show Continuous fun q : Fˣ × F => -q.2
     exact ha.neg
 
-theorem continuous_quot (t : F) : Continuous fun q : Fˣ × F => (t - q.2 ^ 2) / ((q.1 : Fˣ) : F) := by
-  have h := (continuous_chart t).matrix_elem 1 0
-  convert h using 1
-  funext q
-  simp [Matrix.add_apply, Y]
-
 theorem isCompact_units_annulus [ProperSpace F] {r₁ : ℝ} (r₂ : ℝ) (hr₁ : 0 < r₁) :
     IsCompact {b : Fˣ | r₁ ≤ ‖(b : F)‖ ∧ ‖(b : F)‖ ≤ r₂} := by
   rw [Units.isEmbedding_val₀.isCompact_iff]
@@ -387,16 +381,6 @@ variable [ProperSpace F] [MeasurableSpace F] [BorelSpace F] [MeasurableSpace Fˣ
 omit [IsUltrametricDist F] in
 theorem measurableSet_Rset (D : ℝ) (t : F) : MeasurableSet (Rset D t) :=
   (isClosed_Rset D t).measurableSet
-
-theorem measure_Rset_eq_lintegral (D : ℝ) (t : F) :
-    (ν.prod μ) (Rset D t) =
-      ∫⁻ b, {b : Fˣ | ‖(b : F)‖ ≤ D}.indicator (fun b => μ (fibre D t (D * ‖(b : F)‖))) b ∂ν := by
-  rw [Measure.prod_apply (measurableSet_Rset D t)]
-  refine lintegral_congr fun b => ?_
-  rw [preimage_mk_Rset]
-  by_cases hb : ‖(b : F)‖ ≤ D
-  · rw [if_pos hb, Set.indicator_of_mem (by exact hb)]
-  · rw [if_neg hb, Set.indicator_of_notMem (by exact hb), measure_empty]
 
 theorem measure_Rset_lt_top_of_not_isSquare {t : F} (ht : ¬ IsSquare t) {D : ℝ} (hD : 0 < D) :
     (ν.prod μ) (Rset D t) < ⊤ := by

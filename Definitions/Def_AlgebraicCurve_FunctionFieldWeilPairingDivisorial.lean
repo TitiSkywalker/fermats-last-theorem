@@ -197,183 +197,21 @@ namespace Divisor
 
 variable (σ : F ≃ₐ[K] F)
 
-theorem evalFun_smul {f : F} (D : Divisor K F)
-    (hrat : ∀ v ∈ D.support, Place.IsRational v)
-    (hmem : ∀ v ∈ D.support, f ∈ v.toValuationSubring) :
-    evalFun (σ f) (σ • D) = evalFun f D := by
-  classical
-  rw [show evalFun (σ f) (σ • D) = (σ • D).prod fun v n => v.evalAt (σ f) ^ n from rfl,
-    Divisor.smul_def, Finsupp.prod_mapDomain_index_inj (MulAction.injective σ)]
-  refine Finsupp.prod_congr fun v hv => ?_
-  congr 1
-  exact Place.evalAt_smul σ v (hrat v hv) (hmem v hv)
-
 end Divisor
 
 namespace WeilDatum
 
 variable {n : ℕ} (σ : F ≃ₐ[K] F)
 
-def galSmul (d : WeilDatum K F n) : WeilDatum K F n where
-  D₁ := σ • d.D₁
-  D₂ := σ • d.D₂
-  f₁ := σ d.f₁
-  f₂ := σ d.f₂
-  f₁_ne_zero := by
-    simpa using d.f₁_ne_zero
-  f₂_ne_zero := by
-    simpa using d.f₂_ne_zero
-  ord_f₁ := by
-    intro v
-    rw [show v = σ • (σ⁻¹ • v) from (smul_inv_smul σ v).symm, Place.ord_smul,
-      Divisor.smul_apply_smul]
-    exact d.ord_f₁ (σ⁻¹ • v)
-  ord_f₂ := by
-    intro v
-    rw [show v = σ • (σ⁻¹ • v) from (smul_inv_smul σ v).symm, Place.ord_smul,
-      Divisor.smul_apply_smul]
-    exact d.ord_f₂ (σ⁻¹ • v)
-  disjoint := by
-    intro v
-    rw [Divisor.smul_apply, Divisor.smul_apply]
-    exact d.disjoint (σ⁻¹ • v)
-  rational := by
-    intro v hv
-    rw [Divisor.smul_apply, Divisor.smul_apply] at hv
-    have h1 : (σ⁻¹ • v).IsRational := d.rational (σ⁻¹ • v) hv
-    have h2 := Place.isRational_smul σ (σ⁻¹ • v) h1
-    rwa [smul_inv_smul] at h2
-
-theorem galSmul_pairing (d : WeilDatum K F n) : (d.galSmul σ).pairing = d.pairing := by
-  show Divisor.evalFun (σ d.f₁) (σ • d.D₂) / Divisor.evalFun (σ d.f₂) (σ • d.D₁) = d.pairing
-  rw [Divisor.evalFun_smul σ d.D₂ (fun v hv => d.rational_of_mem_support_right hv)
-      (fun v hv => v.mem_toValuationSubring_of_ord_nonneg_alt d.f₁_ne_zero (d.ord_f₁_eq_zero_of_mem_support hv).ge),
-    Divisor.evalFun_smul σ d.D₁ (fun v hv => d.rational_of_mem_support_left hv)
-      (fun v hv => v.mem_toValuationSubring_of_ord_nonneg_alt d.f₂_ne_zero (d.ord_f₂_eq_zero_of_mem_support hv).ge)]
-  rfl
-
 variable [NeZero n] [HasPrincipalDivisors K F]
 
-theorem coe_classLeft_galSmul (d : WeilDatum K F n) :
-    ((d.galSmul σ).classLeft : Pic0 K F) = σ • (d.classLeft : Pic0 K F) := by
-  rw [coe_classLeft, coe_classLeft, Pic0.smul_mk]
-  exact congrArg Pic0.mk (Subtype.ext rfl)
-
-theorem coe_classRight_galSmul (d : WeilDatum K F n) :
-    ((d.galSmul σ).classRight : Pic0 K F) = σ • (d.classRight : Pic0 K F) := by
-  rw [coe_classRight, coe_classRight, Pic0.smul_mk]
-  exact congrArg Pic0.mk (Subtype.ext rfl)
-
 end WeilDatum
-
-theorem Pic0.smul_mem_torsion (σ : F ≃ₐ[K] F) {n : ℕ} {x : Pic0 K F}
-    (hx : x ∈ Pic0.torsion K F n) : σ • x ∈ Pic0.torsion K F n := by
-  rw [Pic0.mem_torsion] at hx ⊢
-  have hx' : n • x = 0 := by
-    rwa [show ((n : ℤ) • x : Pic0 K F) = n • x from natCast_zsmul ..] at hx
-  rw [show ((n : ℤ) • (σ • x) : Pic0 K F) = n • (σ • x) from natCast_zsmul ..]
-  have key : ∀ (m : ℕ) (y : Pic0 K F), m • (σ • y) = σ • (m • y) := by
-    intro m y
-    induction m with
-    | zero =>
-        rw [zero_nsmul, zero_nsmul]
-        exact (smul_zero σ).symm
-    | succ k ih =>
-        rw [succ_nsmul, succ_nsmul, ih]
-        exact (smul_add σ _ _).symm
-  rw [key n x, hx']
-  rw [show (0 : Pic0 K F) = Pic0.mk 0 from rfl, Pic0.smul_mk]
-  exact congrArg Pic0.mk (map_zero _)
 
 end GaloisAction
 
 namespace WeilDatum
 
 variable {n : ℕ}
-
-theorem pairing_eq_of_addPrincipalLeft (hrec : WeilReciprocity K F)
-    (d d' : WeilDatum K F n) {E : Divisor K F} {h : F} (hh : h ≠ 0)
-    (hE : ∀ v : Place K F, E v = v.ord h)
-    (hD₁ : d'.D₁ = d.D₁ + E) (hD₂ : d'.D₂ = d.D₂)
-    (hf₁ : d'.f₁ = d.f₁ * h ^ (n : ℤ)) (hf₂ : d'.f₂ = d.f₂) :
-    d'.pairing = d.pairing := by
-  classical
-
-  have hE0 : ∀ v : Place K F, d.D₂ v ≠ 0 → E v = 0 := by
-    intro v hv
-    have h1 : d.D₁ v = 0 := (d.disjoint v).resolve_right hv
-    have h2 : d'.D₁ v = 0 := (d'.disjoint v).resolve_right (by rw [hD₂]; exact hv)
-    have h3 : d'.D₁ v = d.D₁ v + E v := by rw [hD₁]; rfl
-    rw [h1, h2, zero_add] at h3
-    exact h3.symm
-  have hordh : ∀ v ∈ d.D₂.support, v.ord h = 0 := by
-    intro v hv
-    rw [← hE v]
-    exact hE0 v (Finsupp.mem_support_iff.mp hv)
-  have hratD₂ : ∀ v ∈ d.D₂.support, Place.IsRational v :=
-    fun v hv => d.rational_of_mem_support_right hv
-
-  have hratE : ∀ v ∈ E.support, Place.IsRational v := by
-    intro v hv
-    have hEv : E v ≠ 0 := Finsupp.mem_support_iff.mp hv
-    by_cases hD₁v : d.D₁ v = 0
-    · refine d'.rational v (Or.inl ?_)
-      rw [hD₁]
-      show d.D₁ v + E v ≠ 0
-      rw [hD₁v, zero_add]
-      exact hEv
-    · exact d.rational v (Or.inl hD₁v)
-
-  have hordf₂E : ∀ v ∈ E.support, v.ord d.f₂ = 0 := by
-    intro v hv
-    have hEv : E v ≠ 0 := Finsupp.mem_support_iff.mp hv
-    have hD₂v : d.D₂ v = 0 := by
-      by_contra hne
-      exact hEv (hE0 v hne)
-    rw [d.ord_f₂ v, hD₂v, mul_zero]
-  have hevalf₂E : ∀ v ∈ E.support, v.evalAt d.f₂ ≠ 0 := fun v hv =>
-    v.evalAt_ne_zero_of_ord_eq_zero (hratE v hv) d.f₂_ne_zero (hordf₂E v hv)
-
-  have hnum : Divisor.evalFun d'.f₁ d'.D₂
-      = Divisor.evalFun d.f₁ d.D₂ * Divisor.evalFun h d.D₂ ^ (n : ℤ) := by
-    rw [hf₁, hD₂,
-      Divisor.evalFun_mul_of_forall_mem hratD₂
-        (fun v hv => v.mem_toValuationSubring_of_ord_nonneg_alt d.f₁_ne_zero (d.ord_f₁_eq_zero_of_mem_support hv).ge)
-        (fun v hv => v.mem_toValuationSubring_of_ord_nonneg_alt (zpow_ne_zero _ hh)
-          (by rw [Place.ord_zpow, hordh v hv, mul_zero])),
-      Divisor.evalFun_zpow_left_of_ord_eq_zero hh (n : ℤ) hratD₂ hordh]
-
-  have hrecip : Divisor.evalFun h d.D₂ ^ (n : ℤ) = Divisor.evalFun d.f₂ E := by
-    rw [← Divisor.evalFun_zsmul_divisor]
-    refine (hrec d.f₂ h ((n : ℤ) • d.D₂) E d.f₂_ne_zero hh
-      (fun v => ?_) (fun v => (hE v).symm ▸ rfl) (fun v => ?_) (fun v hv => ?_) hratE).symm
-    · rw [Finsupp.smul_apply, smul_eq_mul, d.ord_f₂ v]
-    · by_cases hD₂v : d.D₂ v = 0
-      · exact Or.inl (by rw [d.ord_f₂ v, hD₂v, mul_zero])
-      · exact Or.inr (by rw [← hE v]; exact hE0 v hD₂v)
-    · exact hratD₂ v (Divisor.support_smul_subset _ _ hv)
-
-  have hden : Divisor.evalFun d'.f₂ d'.D₁
-      = Divisor.evalFun d.f₂ d.D₁ * Divisor.evalFun d.f₂ E := by
-    rw [hf₂, hD₁]
-    exact Divisor.evalFun_add_of_forall_ne_zero d.f₂ (fun v hv => d.evalAt_f₂_ne_zero hv) hevalf₂E
-
-  have hEne : Divisor.evalFun d.f₂ E ≠ 0 := Divisor.evalFun_ne_zero_of_forall_ne_zero hevalf₂E
-  show Divisor.evalFun d'.f₁ d'.D₂ / Divisor.evalFun d'.f₂ d'.D₁ = d.pairing
-  rw [hnum, hrecip, hden]
-  rw [show d.pairing = Divisor.evalFun d.f₁ d.D₂ / Divisor.evalFun d.f₂ d.D₁ from rfl]
-  rw [mul_div_mul_right _ _ hEne]
-
-theorem gate_pairing_eq_of_addPrincipalLeft_refl (hrec : WeilReciprocity K F)
-    (d : WeilDatum K F n) :
-    d.pairing = d.pairing := by
-  have h0 : ∀ v : Place K F, (0 : Divisor K F) v = v.ord (1 : F) := by
-    intro v
-    rw [Place.ord_one]
-    rfl
-  have h1 : d.D₁ = d.D₁ + 0 := by rw [add_zero]
-  have h2 : d.f₁ = d.f₁ * (1 : F) ^ (n : ℤ) := by rw [one_zpow, mul_one]
-  exact pairing_eq_of_addPrincipalLeft hrec d d one_ne_zero h0 h1 rfl h2 rfl
 
 end WeilDatum
 
@@ -646,34 +484,6 @@ theorem pair_pow_eq_one (hrec : WeilReciprocity K F) (x y : Pic0.torsion K F n) 
   rw [← hx, ← hy, e.compatible d]
   exact d.pairing_pow_eq_one hrec
 
-theorem pair_self_eq_one (hrec : WeilReciprocity K F) (hodd : Odd n)
-    (x : Pic0.torsion K F n) : e.pair x x = 1 := by
-  have hsq : e.pair x x * e.pair x x = 1 := e.pair_mul_pair_swap x x
-  have hpow : e.pair x x ^ n = 1 := e.pair_pow_eq_one hrec x x
-  obtain ⟨k, hk⟩ := hodd
-  set c : K := e.pair x x with hc
-  have hsq' : c ^ 2 = 1 := by rw [pow_two]; exact hsq
-  have h2k : c ^ (2 * k) = 1 := by rw [pow_mul, hsq', one_pow]
-  have hcn : c ^ n = c := by rw [hk, pow_succ, h2k, one_mul]
-  rw [← hcn]
-  exact hpow
-
-theorem pair_smul (σ : F ≃ₐ[K] F) (x y : Pic0.torsion K F n) :
-    e.pair ⟨σ • (x : Pic0 K F), Pic0.smul_mem_torsion σ x.2⟩
-      ⟨σ • (y : Pic0 K F), Pic0.smul_mem_torsion σ y.2⟩ = e.pair x y := by
-  obtain ⟨d, hx, hy⟩ := e.exists_datum x y
-  have h1 := e.compatible (d.galSmul σ)
-  have hL : (d.galSmul σ).classLeft
-      = (⟨σ • (x : Pic0 K F), Pic0.smul_mem_torsion σ x.2⟩ : Pic0.torsion K F n) := by
-    refine Subtype.ext ?_
-    rw [WeilDatum.coe_classLeft_galSmul, hx]
-  have hR : (d.galSmul σ).classRight
-      = (⟨σ • (y : Pic0 K F), Pic0.smul_mem_torsion σ y.2⟩ : Pic0.torsion K F n) := by
-    refine Subtype.ext ?_
-    rw [WeilDatum.coe_classRight_galSmul, hy]
-  rw [hL, hR, WeilDatum.galSmul_pairing] at h1
-  rw [h1, ← e.compatible d, hx, hy]
-
 end DivisorialWeilPairingData
 
 end Carrier
@@ -709,25 +519,7 @@ def toHom : Pic0.torsion K F n →+ Additive (HomPic0Gm K F n) :=
 
 def Perfect : Prop := Function.Bijective e.toHom
 
-def toWeilPairingData (h : e.Perfect) : WeilPairingData K F n where
-  toHom := e.toHom
-  bijective := h
-
-theorem toWeilPairingData_eval (h : e.Perfect) (x y : Pic0.torsion K F n) :
-    (e.toWeilPairingData h).eval x y = e.pair x y := rfl
-
 end DivisorialWeilPairingData
-
-variable (K F) in
-
-def ExistsPerfectDivisorialWeilPairing (n : ℕ) [NeZero n] [HasPrincipalDivisors K F] : Prop :=
-  ∃ e : DivisorialWeilPairingData K F n, e.Perfect
-
-theorem nonempty_weilPairingData_of_existsPerfectDivisorialWeilPairing
-    (h : ExistsPerfectDivisorialWeilPairing K F n) :
-    Nonempty (WeilPairingData K F n) := by
-  obtain ⟨e, he⟩ := h
-  exact ⟨e.toWeilPairingData he⟩
 
 end Bridge
 

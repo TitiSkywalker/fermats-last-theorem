@@ -12,9 +12,6 @@ variable (S : Type*) [Fintype S]
 theorem degreeOn_single [DecidableEq S] (s : S) (n : ℤ) : degreeOn S (Pi.single s n) = n := by
   simp [degreeOn_apply]
 
-theorem degreeOn_const (n : ℤ) : degreeOn S (fun _ => n) = Fintype.card S • n := by
-  simp [degreeOn_apply]
-
 variable {S}
 
 theorem single_sub_single_mem [DecidableEq S] (s t : S) :
@@ -94,26 +91,6 @@ def smulSum (a : S → ℤ) (v : S → M) : M := ∑ s, a s • v s
 @[simp]
 theorem smulSum_def (a : S → ℤ) (v : S → M) : smulSum a v = ∑ s, a s • v s := rfl
 
-theorem smulSum_add_left (a b : S → ℤ) (v : S → M) :
-    smulSum (a + b) v = smulSum a v + smulSum b v := by
-  simp [smulSum, add_smul, Finset.sum_add_distrib]
-
-theorem smulSum_add_right (a : S → ℤ) (v v' : S → M) :
-    smulSum a (v + v') = smulSum a v + smulSum a v' := by
-  simp [smulSum, smul_add, Finset.sum_add_distrib]
-
-theorem smulSum_smul_right (a : S → ℤ) (r : R) (v : S → M) :
-    smulSum a (r • v) = r • smulSum a v := by
-  simp only [smulSum_def, Pi.smul_apply, Finset.smul_sum]
-  exact Finset.sum_congr rfl fun s _ => smul_comm _ _ _
-
-theorem smulSum_const (a : S → ℤ) (m : M) : smulSum a (fun _ => m) = degreeOn S a • m := by
-  simp [smulSum, degreeOn_apply, Finset.sum_smul]
-
-theorem smulSum_const_of_mem {a : S → ℤ} (ha : a ∈ characterLattice S) (m : M) :
-    smulSum a (fun _ => m) = 0 := by
-  rw [smulSum_const, show degreeOn S a = 0 from ha, zero_smul]
-
 end AdditivePairing
 
 section Functoriality
@@ -184,23 +161,6 @@ def corrMap (B : S → S' → ℤ) (d : ℤ) (hB : ∀ s, ∑ s', B s s' = d) :
 theorem coe_corrMap_apply (B : S → S' → ℤ) (d : ℤ) (hB : ∀ s, ∑ s', B s s' = d)
     (a : characterLattice S) (s' : S') :
     (corrMap B d hB a : S' → ℤ) s' = ∑ s, (a : S → ℤ) s * B s s' := rfl
-
-theorem zpowProd_permMapFun {G : Type*} [CommGroup G] (σ : S ≃ S') (a : S → ℤ) (w : S' → G) :
-    zpowProd (permMapFun σ a) w = zpowProd a (w ∘ σ) := by
-  simp only [zpowProd, permMapFun_apply, Function.comp_apply]
-  exact Fintype.prod_equiv σ.symm _ _ fun _ => by simp
-
-theorem zpowProd_corrMapFun {G : Type*} [CommGroup G] (B : S → S' → ℤ) (a : S → ℤ) (w : S' → G) :
-    zpowProd (corrMapFun B a) w = zpowProd a (fun s => ∏ s', w s' ^ B s s') := by
-  simp only [zpowProd_def, corrMapFun_apply]
-  calc (∏ s', w s' ^ ∑ s, a s * B s s')
-      = ∏ s', ∏ s, w s' ^ (a s * B s s') :=
-          Finset.prod_congr rfl fun s' _ => zpow_finset_sum (w s') _ _
-    _ = ∏ s, ∏ s', w s' ^ (a s * B s s') := Finset.prod_comm
-    _ = ∏ s, (∏ s', w s' ^ B s s') ^ a s := by
-          refine Finset.prod_congr rfl fun s _ => ?_
-          rw [← Finset.prod_zpow]
-          exact Finset.prod_congr rfl fun s' _ => by rw [zpow_mul']
 
 end Functoriality
 

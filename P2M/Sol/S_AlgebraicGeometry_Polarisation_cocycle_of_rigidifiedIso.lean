@@ -98,11 +98,6 @@ theorem Framed.congr_right {T₃ X₃ : Scheme.{u}} {e₃ : T₃ ⟶ X₃} {P Q 
     {FQ FQ' : (Scheme.Modules.pullback e₃).obj Q ≅ SheafOfModules.unit T₃.ringCatSheaf}
     (h : Framed e₃ Φ FP FQ) (hQ : FQ = FQ') : Framed e₃ Φ FP FQ' := hQ ▸ h
 
-theorem Framed.congr_left {T₃ X₃ : Scheme.{u}} {e₃ : T₃ ⟶ X₃} {P Q : X₃.Modules} {Φ : P ≅ Q}
-    {FP FP' : (Scheme.Modules.pullback e₃).obj P ≅ SheafOfModules.unit T₃.ringCatSheaf}
-    {FQ : (Scheme.Modules.pullback e₃).obj Q ≅ SheafOfModules.unit T₃.ringCatSheaf}
-    (h : Framed e₃ Φ FP FQ) (hP : FP = FP') : Framed e₃ Φ FP' FQ := hP ▸ h
-
 theorem Framed.mapIso_eq {T₃ X₃ : Scheme.{u}} {e₃ : T₃ ⟶ X₃} {P Q : X₃.Modules} {Φ₁ Φ₂ : P ≅ Q}
     {FP : (Scheme.Modules.pullback e₃).obj P ≅ SheafOfModules.unit T₃.ringCatSheaf}
     {FQ : (Scheme.Modules.pullback e₃).obj Q ≅ SheafOfModules.unit T₃.ringCatSheaf}

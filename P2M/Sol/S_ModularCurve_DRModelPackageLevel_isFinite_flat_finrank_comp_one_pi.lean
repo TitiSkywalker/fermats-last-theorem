@@ -213,40 +213,6 @@ theorem isFinite_ι_comp_of_isCompl {X S : Scheme.{u}} (f : X ⟶ S) [IsFinite f
   haveI := isClosedImmersion_ι_of_isCompl U₁ U₂ hsup hinf
   inferInstance
 
-theorem flat_ι_comp {X S : Scheme.{u}} (f : X ⟶ S) [Flat f] (U : X.Opens) : Flat (U.ι ≫ f) := inferInstance
-
-theorem finrank_eq_add_of_isOpenImmersion {X S V₁ V₂ : Scheme.{u}} (f : X ⟶ S) [IsFinite f] [Flat f]
-    (j₁ : V₁ ⟶ X) (j₂ : V₂ ⟶ X) [IsOpenImmersion j₁] [IsOpenImmersion j₂]
-    (hcover : Set.range j₁.base ∪ Set.range j₂.base = Set.univ) (hdisj : Disjoint (Set.range j₁.base) (Set.range j₂.base))
-    [IsFinite (j₁ ≫ f)] [IsFinite (j₂ ≫ f)] [Flat (j₁ ≫ f)] [Flat (j₂ ≫ f)] (s : S) :
-    f.finrank s = (j₁ ≫ f).finrank s + (j₂ ≫ f).finrank s := by
-  let e₁ := IsOpenImmersion.isoOfRangeEq j₁ j₁.opensRange.ι (by rw [Scheme.Opens.range_ι]; rfl)
-  let e₂ := IsOpenImmersion.isoOfRangeEq j₂ j₂.opensRange.ι (by rw [Scheme.Opens.range_ι]; rfl)
-  have h₁ : j₁ = e₁.hom ≫ j₁.opensRange.ι := (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _).symm
-  have h₂ : j₂ = e₂.hom ≫ j₂.opensRange.ι := (IsOpenImmersion.isoOfRangeEq_hom_fac _ _ _).symm
-  haveI : IsFinite (j₁.opensRange.ι ≫ f) := by
-    rw [← MorphismProperty.cancel_left_of_respectsIso @IsFinite e₁.hom, ← Category.assoc, ← h₁]; infer_instance
-  haveI : IsFinite (j₂.opensRange.ι ≫ f) := by
-    rw [← MorphismProperty.cancel_left_of_respectsIso @IsFinite e₂.hom, ← Category.assoc, ← h₂]; infer_instance
-  haveI : Flat (j₁.opensRange.ι ≫ f) := by
-    rw [← MorphismProperty.cancel_left_of_respectsIso @Flat e₁.hom, ← Category.assoc, ← h₁]; infer_instance
-  haveI : Flat (j₂.opensRange.ι ≫ f) := by
-    rw [← MorphismProperty.cancel_left_of_respectsIso @Flat e₂.hom, ← Category.assoc, ← h₂]; infer_instance
-  have hsup : j₁.opensRange ⊔ j₂.opensRange = ⊤ := by
-    apply TopologicalSpace.Opens.ext
-    simpa using hcover
-  have hinf : j₁.opensRange ⊓ j₂.opensRange = ⊥ := by
-    apply TopologicalSpace.Opens.ext
-    simpa using hdisj.inter_eq
-  have h₁' : j₁ ≫ f = e₁.hom ≫ (j₁.opensRange.ι ≫ f) := by rw [← Category.assoc, ← h₁]
-  have h₂' : j₂ ≫ f = e₂.hom ≫ (j₂.opensRange.ι ≫ f) := by rw [← Category.assoc, ← h₂]
-  have r₁ : (j₁ ≫ f).finrank = (j₁.opensRange.ι ≫ f).finrank := by
-    rw [h₁', Scheme.Hom.finrank_comp_left_of_isIso]
-  have r₂ : (j₂ ≫ f).finrank = (j₂.opensRange.ι ≫ f).finrank := by
-    rw [h₂', Scheme.Hom.finrank_comp_left_of_isIso]
-  rw [r₁, r₂]
-  exact finrank_eq_add_of_isCompl f _ _ hsup hinf s
-
 end AlgebraicGeometry.RankAdd
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_comp_one_pi.AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_comp_one_pi.AlgebraicGeometry.RankAdd"
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackageLevel_isFinite_flat_finrank_comp_one_pi.AlgebraicGeometry"

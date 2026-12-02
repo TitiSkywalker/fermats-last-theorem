@@ -46,18 +46,9 @@ scoped instance instModuleFlat (v : ℕ) : Module.Flat R (G.level v) := inferIns
 abbrev transitionAlgHom (v : ℕ) : G.level (v + 1) →ₐ[R] G.level v :=
   (G.transition v : G.level (v + 1) →ₐ[R] G.level v)
 
-theorem transitionAlgHom_apply (v : ℕ) (a : G.level (v + 1)) :
-    G.transitionAlgHom v a = G.transition v a := rfl
-
-theorem transitionAlgHom_surjective (v : ℕ) : Function.Surjective (G.transitionAlgHom v) :=
-  G.transition_surjective v
-
 @[scoped simp] theorem counit_transition (v : ℕ) (a : G.level (v + 1)) :
     counit (R := R) (G.transition v a) = counit (R := R) a :=
   CoalgHomClass.counit_comp_apply _ a
-
-theorem finrank_level_zero : Module.finrank R (G.level 0) = 1 := by
-  rw [G.finrank_level 0, zero_mul, pow_zero]
 
 theorem mem_ker_transition_iff (v : ℕ) (a : G.level (v + 1)) :
     G.transition v a = 0 ↔ a ∈ Hopf.torsionIdeal R (G.level (v + 1)) (p ^ v) := by
@@ -91,51 +82,6 @@ theorem nsmulAlgHom_pow_level_apply (v : ℕ) (b : G.level v) :
     Hopf.nsmulAlgHom R (G.level v) (p ^ v) b = algebraMap R (G.level v) (counit (R := R) b) := by
   rw [G.nsmulAlgHom_pow_level v]
   rfl
-
-theorem toConv_linearMapId_pow_level (v : ℕ) :
-    (toConv (LinearMap.id : G.level v →ₗ[R] G.level v)) ^ (p ^ v) = 1 := by
-  rw [← Hopf.toConv_toLinearMap_nsmulAlgHom, G.nsmulAlgHom_pow_level v]
-  rfl
-
-theorem point_pow_eq_one (v : ℕ) {L : Type w} [CommRing L] [Algebra R L]
-    (f : WithConv (G.level v →ₐ[R] L)) : f ^ (p ^ v) = 1 := by
-  have h := Hopf.toConv_pow_eq_toConv_comp_nsmulAlgHom f.ofConv (p ^ v)
-  rw [toConv_ofConv] at h
-  rw [h, G.nsmulAlgHom_pow_level v, AlgHom.convOne_def, ← AlgHom.comp_assoc, Algebra.comp_ofId]
-
-theorem comp_transition_injective (v : ℕ) {L : Type w} [CommRing L] [Algebra R L] :
-    Function.Injective fun g : G.level v →ₐ[R] L => g.comp (G.transitionAlgHom v) := by
-  intro g g' hgg'
-  refine AlgHom.ext fun b => ?_
-  obtain ⟨a, rfl⟩ := G.transition_surjective v b
-  exact DFunLike.congr_fun hgg' a
-
-theorem exists_comp_transition_eq (v : ℕ) {L : Type w} [CommRing L] [Algebra R L]
-    (f : WithConv (G.level (v + 1) →ₐ[R] L)) (hf : f ^ (p ^ v) = 1) :
-    ∃ g : G.level v →ₐ[R] L, g.comp (G.transitionAlgHom v) = f.ofConv := by
-  have hle : RingHom.ker (G.transitionAlgHom v).toRingHom ≤ RingHom.ker f.ofConv.toRingHom := by
-    intro a ha
-    have ha' : a ∈ Hopf.torsionIdeal R (G.level (v + 1)) (p ^ v) := by
-      rw [← G.ker_transition v]
-      exact ha
-    exact Hopf.apply_eq_zero_of_mem_torsionIdeal_of_pow_eq_one R _ f (p ^ v) hf ha'
-  exact ⟨AlgHom.liftOfSurjective (G.transitionAlgHom v) (G.transition_surjective v) f.ofConv hle,
-    AlgHom.liftOfSurjective_comp _ _ _ _⟩
-
-theorem exists_comp_transition_eq_iff (v : ℕ) {L : Type w} [CommRing L] [Algebra R L]
-    (f : WithConv (G.level (v + 1) →ₐ[R] L)) :
-    (∃ g : G.level v →ₐ[R] L, g.comp (G.transitionAlgHom v) = f.ofConv) ↔ f ^ (p ^ v) = 1 := by
-  refine ⟨?_, G.exists_comp_transition_eq v f⟩
-  rintro ⟨g, hg⟩
-  have hf : f = toConv (g.comp (G.transitionAlgHom v)) := by rw [hg, toConv_ofConv]
-  rw [hf, ← WithConv.ofConv_injective.eq_iff]
-  rw [show toConv (g.comp (G.transitionAlgHom v)) = toConv ((toConv g).ofConv.comp (G.transitionAlgHom v))
-      from rfl, ← Hopf.convPow_comp_bialgHom, G.point_pow_eq_one v (toConv g)]
-  rw [AlgHom.convOne_def, AlgHom.convOne_def]
-  change ((Algebra.ofId R L).comp (counitAlgHom R (G.level v))).comp (G.transitionAlgHom v) = _
-  refine AlgHom.ext fun a => ?_
-  change algebraMap R L (counit (R := R) (G.transition v a)) = algebraMap R L (counit (R := R) a)
-  rw [G.counit_transition]
 
 end Tower
 p2m_reactivate "P2MW.S_PDivisibleGroup_Hopf_exists_forall_comp_transition_surjective_ker_eq_torsionIdeal.K5preTower.Tower"

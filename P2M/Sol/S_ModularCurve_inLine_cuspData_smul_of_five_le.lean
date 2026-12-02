@@ -283,13 +283,6 @@ private theorem map_tateBase (p : ℕ) [NeZero p] :
   refine RingHom.ext fun F => ?_
   simpa using laurentMap_qExpand_laurentOfInt h p F
 
-theorem alpha_main (p : ℕ) [NeZero p] (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
-    ((tateBase K' p).preΨ p).eval (nonToricPoint K' p (Units.map (h : K →* K') c) j).1 =
-      laurentMap h (((tateBase K p).preΨ p).eval (nonToricPoint K p c j).1) := by
-  rw [← laurentMap_nonToricPoint_fst h p c j hj hjp, ← map_tateBase h p,
-    WeierstrassCurve.map_preΨ, Polynomial.eval_map]
-  exact Polynomial.eval₂_at_apply (laurentMap h) _
-
 end KTORDAlpha
 p2m_reactivate "P2MW.S_ModularCurve_inLine_cuspData_smul_of_five_le.KTORDAlpha"
 
@@ -337,10 +330,6 @@ noncomputable def e₁ : U p →+* ℚ := spec p ℚ 1 (one_pow p)
 
 noncomputable def e₂ [NeZero p] : U p →+* ℂ := spec p ℂ (ζ p) (ζ_isPrimitiveRoot p).pow_eq_one
 
-theorem e₁_uT : e₁ p (uT p) = 1 := spec_uT p ℚ 1 _
-
-theorem e₂_uT [NeZero p] : e₂ p (uT p) = ζ p := spec_uT p _ _ _
-
 theorem e₁_mk (g : ℤ[X]) : e₁ p (AdjoinRoot.mk _ g) = ((g.eval 1 : ℤ) : ℚ) := by
   rw [e₁, spec_mk, eval₂_at_one, eq_intCast]
 
@@ -381,31 +370,6 @@ theorem hahnSeries_eq_zero [Fact p.Prime] {Γ : Type*} [PartialOrder Γ] (F : Ha
   have h2n := congrArg (fun G => G.coeff n) h2
   simp only [HahnSeries.map_coeff, HahnSeries.coeff_zero] at h1n h2n
   exact eq_zero_of_e₁_e₂ p (F.coeff n) h1n h2n
-
-theorem hahnSeries_eq_of_map_eq [Fact p.Prime] {Γ : Type*} [PartialOrder Γ]
-    (F G : HahnSeries Γ (U p))
-    (h1 : F.map (e₁ p) = G.map (e₁ p)) (h2 : F.map (e₂ p) = G.map (e₂ p)) : F = G := by
-  ext n
-  have h1n := congrArg (fun H => H.coeff n) h1
-  have h2n := congrArg (fun H => H.coeff n) h2
-  simp only [HahnSeries.map_coeff] at h1n h2n
-  rw [← sub_eq_zero]
-  exact eq_zero_of_e₁_e₂ p _ (by rw [map_sub, h1n, sub_self]) (by rw [map_sub, h2n, sub_self])
-
-theorem powerSeries_eq_zero [Fact p.Prime] (F : PowerSeries (U p))
-    (h1 : PowerSeries.map (e₁ p) F = 0) (h2 : PowerSeries.map (e₂ p) F = 0) : F = 0 := by
-  ext n
-  have h1n := congrArg (PowerSeries.coeff n) h1
-  have h2n := congrArg (PowerSeries.coeff n) h2
-  simp only [PowerSeries.coeff_map, map_zero] at h1n h2n
-  exact eq_zero_of_e₁_e₂ p _ h1n h2n
-
-theorem powerSeries_eq_of_map_eq [Fact p.Prime] (F G : PowerSeries (U p))
-    (h1 : PowerSeries.map (e₁ p) F = PowerSeries.map (e₁ p) G)
-    (h2 : PowerSeries.map (e₂ p) F = PowerSeries.map (e₂ p) G) : F = G := by
-  rw [← sub_eq_zero]
-  exact powerSeries_eq_zero p (F - G) (by rw [map_sub, h1, sub_self])
-    (by rw [map_sub, h2, sub_self])
 
 end KTORDBeta
 p2m_reactivate "P2MW.S_ModularCurve_inLine_cuspData_smul_of_five_le.KTORDAlpha"

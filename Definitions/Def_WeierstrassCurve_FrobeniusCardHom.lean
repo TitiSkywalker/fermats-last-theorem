@@ -66,10 +66,6 @@ lemma frobPoint_some {x y : k} (h : V.toAffine.Nonsingular x y) :
     frobPoint q hfrob (.some x y h) = .some (x ^ q) (y ^ q) (hfrob h) :=
   rfl
 
-lemma frobPoint_zero' :
-    frobPoint q hfrob (Affine.Point.zero : V.toAffine.Point) = Affine.Point.zero :=
-  rfl
-
 end FrobPoint
 
 section PowHelpers
@@ -124,14 +120,6 @@ lemma addY_slope_pow [DecidableEq k] (hφ : ∀ a : k, φ a = a ^ q) (hfix : V.m
   simpa only [hφ] using h
 
 variable {hfrob : ∀ {x y : k}, V.toAffine.Nonsingular x y → V.toAffine.Nonsingular (x ^ q) (y ^ q)}
-
-theorem frobPoint_neg (hφ : ∀ a : k, φ a = a ^ q) (hfix : V.map φ = V)
-    (P : V.toAffine.Point) :
-    frobPoint q hfrob (-P) = -frobPoint q hfrob P := by
-  rcases P with _ | ⟨x, y, h⟩
-  · rfl
-  · simp only [Affine.Point.neg_some, frobPoint_some]
-    exact some_congr rfl (negY_pow hφ hfix x y).symm _ _
 
 theorem frobPoint_add [DecidableEq k] (hφ : ∀ a : k, φ a = a ^ q) (hfix : V.map φ = V)
     (P Q : V.toAffine.Point) :
@@ -211,50 +199,6 @@ lemma frobCardHom_apply (P : (W₀.map f).toAffine.Point) :
     frobCardHom f P
       = frobPoint (Fintype.card F) (fun {_ _} h => nonsingular_pow_card_map f h) P :=
   rfl
-
-theorem frobCardHom_injective :
-    Function.Injective (frobCardHom f (W₀ := W₀)) := by
-  obtain ⟨φ, hφ, hfix⟩ := exists_ringHom_pow_card_fixing f (W₀ := W₀)
-  intro P Q hPQ
-  simp only [frobCardHom_apply] at hPQ
-  cases P with
-  | zero =>
-    cases Q with
-    | zero => rfl
-    | some x y h =>
-      rw [frobPoint_zero', frobPoint_some] at hPQ
-      simp at hPQ
-  | some x y h =>
-    cases Q with
-    | zero =>
-      rw [frobPoint_zero', frobPoint_some] at hPQ
-      simp at hPQ
-    | some x' y' h' =>
-      rw [frobPoint_some, frobPoint_some, Affine.Point.some.injEq] at hPQ
-      exact some_congr (pow_injective_of_ringHom hφ hPQ.1) (pow_injective_of_ringHom hφ hPQ.2)
-        h h'
-
-theorem frobCardHom_surjective [IsAlgClosed k] :
-    Function.Surjective (frobCardHom f (W₀ := W₀)) := by
-  obtain ⟨φ, hφ, hfix⟩ := exists_ringHom_pow_card_fixing f (W₀ := W₀)
-  intro P
-  cases P with
-  | zero => exact ⟨0, map_zero _⟩
-  | some x' y' h' =>
-    obtain ⟨x, hx⟩ := IsAlgClosed.exists_pow_nat_eq x' (n := Fintype.card F) Fintype.card_pos
-    obtain ⟨y, hy⟩ := IsAlgClosed.exists_pow_nat_eq y' (n := Fintype.card F) Fintype.card_pos
-    have hns : (W₀.map f).toAffine.Nonsingular x y := by
-      have hmap : ((W₀.map f).map φ).toAffine.Nonsingular (φ x) (φ y) := by
-        rw [hfix, hφ x, hφ y, hx, hy]
-        exact h'
-      exact ((W₀.map f).toAffine.map_nonsingular φ.injective x y).mp hmap
-    refine ⟨.some x y hns, ?_⟩
-    rw [frobCardHom_apply, frobPoint_some]
-    exact some_congr hx hy _ h'
-
-theorem frobCardHom_bijective [IsAlgClosed k] :
-    Function.Bijective (frobCardHom f (W₀ := W₀)) :=
-  ⟨frobCardHom_injective f, frobCardHom_surjective f⟩
 
 end FrobCardHom
 

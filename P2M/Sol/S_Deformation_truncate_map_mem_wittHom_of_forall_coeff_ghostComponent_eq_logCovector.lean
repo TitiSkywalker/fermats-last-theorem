@@ -107,30 +107,6 @@ theorem window {B : Type*} [CommRing B] (r N : ℕ) (x y z : WittVector p B)
   rw [hwdef, map_sub, map_sub] at ht
   linear_combination ht
 
-theorem apply_eq_zero_of_mem {𝓞 : Type*} [CommRing 𝓞] {σ : Type*} {C : Type*} [CommRing C]
-    (τ : MvPowerSeries σ 𝓞 →+* C) (hp0 : τ (p : MvPowerSeries σ 𝓞) = 0) {E : ℕ}
-    (hE : (Ideal.span (Set.range fun s => τ (X s))) ^ E = ⊥) {x : MvPowerSeries σ 𝓞}
-    (hx : x ∈ Ideal.span {(p : MvPowerSeries σ 𝓞)} ⊔ (Ideal.span (Set.range (X : σ → MvPowerSeries σ 𝓞))) ^ E) :
-    τ x = 0 := by
-  have hmap : Ideal.map τ (Ideal.span {(p : MvPowerSeries σ 𝓞)} ⊔
-      (Ideal.span (Set.range (X : σ → MvPowerSeries σ 𝓞))) ^ E) = ⊥ := by
-    rw [Ideal.map_sup, Ideal.map_pow, Ideal.map_span, Ideal.map_span, Set.image_singleton, hp0,
-      Ideal.span_singleton_eq_bot.2 rfl, bot_sup_eq, ← Set.range_comp]
-    exact hE
-  have := Ideal.mem_map_of_mem τ hx
-  rwa [hmap, Ideal.mem_bot] at this
-
-theorem exists_span_pow_eq_bot {C : Type*} [CommRing C] {ι : Type*} [Finite ι] (t : ι → C) (ht : ∀ i, IsNilpotent (t i)) :
-    ∃ E, (Ideal.span (Set.range t)) ^ E = ⊥ := by
-  have hfg : (Ideal.span (Set.range t)).FG := ⟨(Set.finite_range t).toFinset, by simp⟩
-  have hle : Ideal.span (Set.range t) ≤ nilradical C := by
-    rw [Ideal.span_le]; rintro _ ⟨i, rfl⟩; exact ht i
-  obtain ⟨E, hE⟩ := (Ideal.FG.isNilpotent_iff_le_nilradical hfg).2 hle
-  exact ⟨E, hE⟩
-
-theorem pow_eq_bot_of_le {C : Type*} [CommRing C] {I : Ideal C} {E E' : ℕ} (hE : I ^ E = ⊥) (h : E ≤ E') : I ^ E' = ⊥ :=
-  le_bot_iff.1 ((Ideal.pow_le_pow_right h).trans hE.le)
-
 theorem tmul_one_mem_radical {𝓞 : Type*} [CommRing 𝓞] {R : Type*} [CommRing R] [Algebra 𝓞 R] {a : R}
     (ha : a ∈ (Ideal.span {(p : R)}).radical) : a ⊗ₜ[𝓞] (1 : R) ∈ (Ideal.span {(p : R ⊗[𝓞] R)}).radical := by
   obtain ⟨e, he⟩ := ha

@@ -63,8 +63,6 @@ def fwd : Rep.res (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (Rep.ofMulDis
         rw [o.coe_smul_eq g h hh]
         rfl }
 
-theorem fwd_hom_apply (v : (↥L)ˣ) : (fwd hcompat o).hom (Additive.ofMul v) = Additive.ofMul (fwdUnit (hLM := hLM) v) := rfl
-
 theorem fwd_char (v : (↥L)ˣ) : (((Additive.toMul ((fwd hcompat o).hom (Additive.ofMul v)) : (↥M)ˣ) : M) : PadicAlgCl q) = ((v : L) : PadicAlgCl q) := rfl
 
 theorem eq_fwd (ι : Rep.res (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (Rep.ofMulDistribMulAction G (↥L)ˣ) ⟶ Rep.ofMulDistribMulAction H (↥M)ˣ)
@@ -127,12 +125,6 @@ def backUnit (v : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL
 
 theorem backUnit_fwd (w : (↥L)ˣ) (hw) : backUnit hcompat o ⟨(fwd hcompat o).hom (Additive.ofMul w), hw⟩ = w := by
   apply Units.ext; apply Subtype.ext; rfl
-
-theorem fwd_backUnit (v : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL) :
-    (fwd hcompat o).hom (Additive.ofMul (backUnit hcompat o v)) = (v.1 : Additive (↥M)ˣ) := by
-  have : fwdUnit (hLM := hLM) (backUnit hcompat o v) = uM v := by
-    apply Units.ext; apply Subtype.ext; rfl
-  exact congrArg Additive.ofMul this
 
 theorem map_fwd_eq_inf_map (c : cocycles₂ (Rep.ofMulDistribMulAction G (↥L)ˣ)) :
     (groupCohomology.map (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (fwd hcompat o) 2).hom ((H2π (Rep.ofMulDistribMulAction G (↥L)ˣ)).hom c) =
@@ -237,11 +229,6 @@ p2m_open "ExtCitation.LocalLevel ExtCitation"
 
 variable {q : ℕ} [Fact q.Prime]
 
-theorem cyclicLog_congr {Γ : Type} [Group Γ] {s s' : Γ} (h : s = s') (hs : ∀ g : Γ, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    (hs' : ∀ g : Γ, g ∈ Subgroup.zpowers s') (hfin' : IsOfFinOrder s') (g : Γ) :
-    cyclicLog s hs hfin g = cyclicLog s' hs' hfin' g := by
-  subst h; rfl
-
 theorem pow_cyclicLog {Γ : Type} [Group Γ] (s : Γ) (hs : ∀ g : Γ, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s) (g : Γ) :
     s ^ cyclicLog s hs hfin g = g := by
   unfold cyclicLog
@@ -260,18 +247,6 @@ theorem cyclicLog_eq_of_pow_eq {Γ : Type} [Group Γ] (s : Γ) (hs : ∀ g : Γ,
   · exact hi
   · show s ^ cyclicLog s hs hfin g = s ^ i
     rw [pow_cyclicLog, h]
-
-theorem gen_of_surj {Γ Δ : Type} [Group Γ] [Group Δ] (θ : Γ →* Δ) (hθ : Function.Surjective θ)
-    (Ñ : Subgroup Γ) [Ñ.Normal] (hÑ : ∀ a, a ∈ Ñ ↔ θ a = 1)
-    (φb : Δ) (hφ : ∀ g, g ∈ Subgroup.zpowers φb) (ψ₀ : Γ) (hψ₀ : θ ψ₀ = φb) :
-    ∀ g : Γ ⧸ Ñ, g ∈ Subgroup.zpowers (QuotientGroup.mk' Ñ ψ₀) := by
-  intro g
-  induction g using QuotientGroup.induction_on with
-  | H a =>
-    obtain ⟨k, hk⟩ := Subgroup.mem_zpowers_iff.mp (hφ (θ a))
-    refine Subgroup.mem_zpowers_iff.mpr ⟨k, ?_⟩
-    rw [← map_zpow, QuotientGroup.mk'_apply, QuotientGroup.eq]
-    rw [hÑ, map_mul, map_inv, map_zpow, hψ₀, hk, inv_mul_cancel]
 
 theorem orderOf_mk_eq {Γ Δ : Type} [Group Γ] [Group Δ] (θ : Γ →* Δ)
     (Ñ : Subgroup Γ) [Ñ.Normal] (hÑ : ∀ a, a ∈ Ñ ↔ θ a = 1) (ψ₀ : Γ) :
@@ -313,46 +288,7 @@ variable (Nn : Subgroup H) [Nn.Normal]
 
 abbrev θ : H'' →* H ⧸ Nn := (QuotientGroup.mk' Nn).comp (ε.symm.toMonoidHom.comp (QuotientGroup.mk' P))
 
-omit hHcompat o₂ in
-theorem θ_surjective : Function.Surjective (θ (ε := ε) Nn) :=
-  (QuotientGroup.mk'_surjective Nn).comp (ε.symm.surjective.comp (QuotientGroup.mk'_surjective P))
-
 include hHcompat o₂
-
-theorem map_fwd_inf_carry (Ñ : Subgroup H'') [Ñ.Normal] (hÑ : ∀ a, a ∈ Ñ ↔ θ (ε := ε) Nn a = 1)
-    (φ : H) (hφN : ∀ g : H ⧸ Nn, g ∈ Subgroup.zpowers (QuotientGroup.mk' Nn φ)) (hfin : IsOfFinOrder (QuotientGroup.mk' Nn φ))
-    (πN : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants Nn)
-    (hc : carryFun (QuotientGroup.mk' Nn φ) hφN hfin πN ∈ cocycles₂ ((Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants Nn))
-    (ψ₀ : H'') (hψ₀ : θ (ε := ε) Nn ψ₀ = QuotientGroup.mk' Nn φ)
-    (hψ : ∀ g : H'' ⧸ Ñ, g ∈ Subgroup.zpowers (QuotientGroup.mk' Ñ ψ₀)) (hfinψ : IsOfFinOrder (QuotientGroup.mk' Ñ ψ₀))
-    (πÑ : (Rep.ofMulDistribMulAction H'' (↥M'')ˣ).quotientToInvariants Ñ)
-    (hπÑ : (πÑ.1 : Additive (↥M'')ˣ) = (fwd hHcompat o₂).hom (πN.1 : Additive (↥M)ˣ))
-    (hc' : carryFun (QuotientGroup.mk' Ñ ψ₀) hψ hfinψ πÑ ∈ cocycles₂ ((Rep.ofMulDistribMulAction H'' (↥M'')ˣ).quotientToInvariants Ñ)) :
-    (groupCohomology.map (ε.symm.toMonoidHom.comp (QuotientGroup.mk' P)) (fwd hHcompat o₂) 2).hom
-        (((infNatTrans ℤ Nn 2).app (Rep.ofMulDistribMulAction H (↥M)ˣ)).hom
-          ((H2π ((Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants Nn)).hom ⟨carryFun (QuotientGroup.mk' Nn φ) hφN hfin πN, hc⟩)) =
-      ((infNatTrans ℤ Ñ 2).app (Rep.ofMulDistribMulAction H'' (↥M'')ˣ)).hom
-        ((H2π ((Rep.ofMulDistribMulAction H'' (↥M'')ˣ).quotientToInvariants Ñ)).hom ⟨carryFun (QuotientGroup.mk' Ñ ψ₀) hψ hfinψ πÑ, hc'⟩) := by
-  change (groupCohomology.map (ε.symm.toMonoidHom.comp (QuotientGroup.mk' P)) (fwd hHcompat o₂) 2).hom
-      ((groupCohomology.map (QuotientGroup.mk' Nn) (Rep.ofHom ((Rep.ofMulDistribMulAction H (↥M)ˣ).ρ.quotientToInvariants_lift Nn)) 2).hom
-        ((H2π ((Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants Nn)).hom ⟨carryFun (QuotientGroup.mk' Nn φ) hφN hfin πN, hc⟩)) =
-    (groupCohomology.map (QuotientGroup.mk' Ñ) (Rep.ofHom ((Rep.ofMulDistribMulAction H'' (↥M'')ˣ).ρ.quotientToInvariants_lift Ñ)) 2).hom
-      ((H2π ((Rep.ofMulDistribMulAction H'' (↥M'')ˣ).quotientToInvariants Ñ)).hom ⟨carryFun (QuotientGroup.mk' Ñ ψ₀) hψ hfinψ πÑ, hc'⟩)
-  rw [H2π_comp_map_apply, H2π_comp_map_apply]
-  erw [H2π_comp_map_apply]
-  refine congrArg ((H2π (Rep.ofMulDistribMulAction H'' (↥M'')ˣ)).hom) (Subtype.ext (funext fun p => ?_))
-  obtain ⟨a, b⟩ := p
-  show (fwd hHcompat o₂).hom ((carryFun (QuotientGroup.mk' Nn φ) hφN hfin πN (θ (ε := ε) Nn a, θ (ε := ε) Nn b)).1 : Additive (↥M)ˣ) =
-    ((carryFun (QuotientGroup.mk' Ñ ψ₀) hψ hfinψ πÑ (QuotientGroup.mk a, QuotientGroup.mk b)).1 : Additive (↥M'')ˣ)
-  have hla := cyclicLog_mk_eq (θ (ε := ε) Nn) (θ_surjective Nn) Ñ hÑ _ hφN hfin ψ₀ hψ₀ hψ hfinψ a
-  have hlb := cyclicLog_mk_eq (θ (ε := ε) Nn) (θ_surjective Nn) Ñ hÑ _ hφN hfin ψ₀ hψ₀ hψ hfinψ b
-  have hord : orderOf (QuotientGroup.mk' Ñ ψ₀) = orderOf (QuotientGroup.mk' Nn φ) := by rw [orderOf_mk_eq (θ (ε := ε) Nn) Ñ hÑ, hψ₀]
-  simp only [carryFun]
-  rw [show (QuotientGroup.mk a : H'' ⧸ Ñ) = QuotientGroup.mk' Ñ a from rfl, show (QuotientGroup.mk b : H'' ⧸ Ñ) = QuotientGroup.mk' Ñ b from rfl] at *
-  rw [hla, hlb, hord]
-  split_ifs
-  · exact hπÑ.symm
-  · exact ((fwd hHcompat o₂).hom.toLinearMap.map_zero)
 
 end transport
 
@@ -396,43 +332,6 @@ variable (o₂ : OL M H M'' hMM H'' P ε) (o₂' : OL M' H' M'' hMM' H'' P' ε')
 
 include hcompat o o' o₂ o₂'
 
-theorem comp_eq (a : H'') :
-    e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk a : H'' ⧸ P)) : H ⧸ NL) =
-      e'.symm (QuotientGroup.mk (ε'.symm (QuotientGroup.mk a : H'' ⧸ P')) : H' ⧸ NL') := by
-  apply FaithfulSMul.eq_of_smul_eq_smul (α := L)
-  intro x
-  apply Subtype.ext
-
-  have h1 := o.coe_smul_eq (e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk a : H'' ⧸ P)) : H ⧸ NL)) (ε.symm (QuotientGroup.mk a))
-    (by rw [e.apply_symm_apply]) x
-  have h2 := o₂.coe_smul_eq (ε.symm (QuotientGroup.mk a : H'' ⧸ P)) a (by rw [ε.apply_symm_apply]) ⟨(x : PadicAlgCl q), hLM x.2⟩
-  have h1' := o'.coe_smul_eq (e'.symm (QuotientGroup.mk (ε'.symm (QuotientGroup.mk a : H'' ⧸ P')) : H' ⧸ NL')) (ε'.symm (QuotientGroup.mk a))
-    (by rw [e'.apply_symm_apply]) x
-  have h2' := o₂'.coe_smul_eq (ε'.symm (QuotientGroup.mk a : H'' ⧸ P')) a (by rw [ε'.apply_symm_apply]) ⟨(x : PadicAlgCl q), hLM' x.2⟩
-  rw [h1, h2, h1', h2']
-
-theorem map_map_fwd_eq (c : cocycles₂ (Rep.ofMulDistribMulAction G (↥L)ˣ)) :
-    (groupCohomology.map (ε.symm.toMonoidHom.comp (QuotientGroup.mk' P)) (fwd o.coe_smul_units o₂) 2).hom
-        ((groupCohomology.map (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (fwd hcompat o) 2).hom ((H2π (Rep.ofMulDistribMulAction G (↥L)ˣ)).hom c)) =
-      (groupCohomology.map (ε'.symm.toMonoidHom.comp (QuotientGroup.mk' P')) (fwd o'.coe_smul_units o₂') 2).hom
-        ((groupCohomology.map (e'.symm.toMonoidHom.comp (QuotientGroup.mk' NL')) (fwd hcompat o') 2).hom ((H2π (Rep.ofMulDistribMulAction G (↥L)ˣ)).hom c)) := by
-  rw [H2π_comp_map_apply, H2π_comp_map_apply, H2π_comp_map_apply, H2π_comp_map_apply]
-  refine congrArg ((H2π (Rep.ofMulDistribMulAction H'' (↥M'')ˣ)).hom) (Subtype.ext (funext fun p => ?_))
-  obtain ⟨a, b⟩ := p
-  show (fwd o.coe_smul_units o₂).hom ((fwd hcompat o).hom (c (e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk a : H'' ⧸ P)) : H ⧸ NL),
-      e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk b : H'' ⧸ P)) : H ⧸ NL)))) =
-    (fwd o'.coe_smul_units o₂').hom ((fwd hcompat o').hom (c (e'.symm (QuotientGroup.mk (ε'.symm (QuotientGroup.mk a : H'' ⧸ P')) : H' ⧸ NL'),
-      e'.symm (QuotientGroup.mk (ε'.symm (QuotientGroup.mk b : H'' ⧸ P')) : H' ⧸ NL'))))
-  rw [← comp_eq hcompat o o' o₂ o₂' a, ← comp_eq hcompat o o' o₂ o₂' b]
-
-  set w : (↥L)ˣ := Additive.toMul (c (e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk a : H'' ⧸ P)) : H ⧸ NL),
-      e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk b : H'' ⧸ P)) : H ⧸ NL))) with hw
-  have hc : c (e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk a : H'' ⧸ P)) : H ⧸ NL),
-      e.symm (QuotientGroup.mk (ε.symm (QuotientGroup.mk b : H'' ⧸ P)) : H ⧸ NL)) = Additive.ofMul w := rfl
-  rw [hc]
-  show Additive.ofMul (fwdUnit (hLM := hMM) (fwdUnit (hLM := hLM) w)) = Additive.ofMul (fwdUnit (hLM := hMM') (fwdUnit (hLM := hLM') w))
-  first | rfl | exact congrArg Additive.ofMul (Units.ext (Subtype.ext rfl))
-
 end two_towers
 
 end ExtCitation.LocalLevel.Ws25IND
@@ -475,64 +374,6 @@ variable (o₂ : OL M H M'' hMM H'' P ε)
 variable (hK'' : ∀ x : M'', (x : PadicAlgCl q) ∈ K ↔ ∀ h : H'', h • x = x)
 include d o₂ hK''
 
-theorem smul_fwdUnit_pi (h : H'') : h • fwdUnit (hLM := hMM) π = fwdUnit (hLM := hMM) π := by
-  apply Units.ext
-  rw [o₂.coe_smul_units]
-  exact (hK'' _).mp d.pi_mem h
-
-theorem exists_of_fixed (Ñ : Subgroup H'') (hÑ : ∀ a, a ∈ Ñ ↔ θ (ε := ε) Nn a = 1)
-    (y : M'') (hy : ∀ n ∈ Ñ, n • y = y) :
-    ∃ y₀ : M, ((y₀ : M) : PadicAlgCl q) = (y : PadicAlgCl q) ∧ ∀ n ∈ Nn, n • y₀ = y₀ := by
-
-  have hyM : (y : PadicAlgCl q) ∈ M := by
-    rw [o₂.mem_layer_iff]
-    intro a ha
-    apply hy
-    rw [hÑ]
-    show QuotientGroup.mk' Nn (ε.symm (QuotientGroup.mk' P a)) = 1
-    have hPa : QuotientGroup.mk' P a = 1 := by rw [QuotientGroup.mk'_apply]; exact (QuotientGroup.eq_one_iff a).mpr ha
-    rw [hPa, map_one, map_one]
-  refine ⟨⟨(y : PadicAlgCl q), hyM⟩, rfl, ?_⟩
-  intro n hn
-  obtain ⟨a, ha⟩ := QuotientGroup.mk_surjective (ε n)
-  have haÑ : a ∈ Ñ := by
-    rw [hÑ]
-    show QuotientGroup.mk' Nn (ε.symm (QuotientGroup.mk' P a)) = 1
-    have hPa : QuotientGroup.mk' P a = ε n := by rw [QuotientGroup.mk'_apply]; exact ha
-    rw [hPa, ε.symm_apply_apply, QuotientGroup.mk'_apply]
-    exact (QuotientGroup.eq_one_iff n).mpr hn
-  apply Subtype.ext
-  have := o₂.coe_smul_eq n a ha ⟨(y : PadicAlgCl q), hyM⟩
-  rw [this]
-  have hy' := hy a haÑ
-  have : (⟨((⟨(y : PadicAlgCl q), hyM⟩ : M) : PadicAlgCl q), hMM hyM⟩ : M'') = y := Subtype.ext rfl
-  rw [this, hy']
-
-theorem norm_le_of_fixed (Ñ : Subgroup H'') (hÑ : ∀ a, a ∈ Ñ ↔ θ (ε := ε) Nn a = 1)
-    (y : M'') (hy : ∀ n ∈ Ñ, n • y = y) (hy1 : ‖(y : PadicAlgCl q)‖ < 1) :
-    ‖(y : PadicAlgCl q)‖ ≤ ‖(((fwdUnit (hLM := hMM) π : (↥M'')ˣ) : M'') : PadicAlgCl q)‖ := by
-  obtain ⟨y₀, hy₀, hy₀N⟩ := exists_of_fixed d o₂ hK'' Ñ hÑ y hy
-  rw [← hy₀] at hy1 ⊢
-  exact d.norm_le_norm_pi y₀ hy₀N hy1
-
-theorem frobenius_lift (Ñ : Subgroup H'') (hÑ : ∀ a, a ∈ Ñ ↔ θ (ε := ε) Nn a = 1)
-    (ψ₀ : H'') (hψ₀ : θ (ε := ε) Nn ψ₀ = QuotientGroup.mk' Nn φ)
-    (x : M'') (hx : ∀ n ∈ Ñ, n • x = x) (hx1 : ‖(x : PadicAlgCl q)‖ ≤ 1) :
-    ‖((ψ₀ • x : M'') : PadicAlgCl q) - (x : PadicAlgCl q) ^ Nat.card (IsLocalRing.ResidueField (Rw q K))‖ < 1 := by
-  obtain ⟨x₀, hx₀, hx₀N⟩ := exists_of_fixed d o₂ hK'' Ñ hÑ x hx
-
-  have h1 := o₂.coe_smul_eq (ε.symm (QuotientGroup.mk ψ₀ : H'' ⧸ P)) ψ₀ (by rw [ε.apply_symm_apply]) x₀
-  have hxx : (⟨((x₀ : M) : PadicAlgCl q), hMM x₀.2⟩ : M'') = x := Subtype.ext hx₀
-  rw [hxx] at h1
-  have hmem : φ⁻¹ * ε.symm (QuotientGroup.mk ψ₀ : H'' ⧸ P) ∈ Nn := by
-    rw [← QuotientGroup.eq]
-    exact hψ₀.symm
-  have h2 : ε.symm (QuotientGroup.mk ψ₀ : H'' ⧸ P) • x₀ = φ • x₀ := by
-    conv_lhs => rw [show ε.symm (QuotientGroup.mk ψ₀ : H'' ⧸ P) = φ * (φ⁻¹ * ε.symm (QuotientGroup.mk ψ₀ : H'' ⧸ P)) by group]
-    rw [mul_smul, hx₀N _ hmem]
-  rw [← h1, h2, ← hx₀]
-  exact d.frobenius x₀ hx₀N (by rw [hx₀]; exact hx1)
-
 end level
 
 end ExtCitation.LocalLevel.Ws25IND
@@ -563,11 +404,6 @@ theorem map_eq_map_fwd {L : IntermediateField ℚ_[q] (PadicAlgCl q)} {G : Type}
   obtain ⟨a, b⟩ := p
   exact eq_fwd hcompat o ι hι (Additive.toMul (c (Prod.map (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL))
     (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (a, b))))
-
-theorem carryFun_congr {Γ : Type} [Group Γ] {s s' : Γ} (h : s = s') (hs : ∀ g : Γ, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    (hs' : ∀ g : Γ, g ∈ Subgroup.zpowers s') (hfin' : IsOfFinOrder s') {A : Rep ℤ Γ} (a : A) :
-    carryFun s hs hfin a = carryFun s' hs' hfin' a := by
-  subst h; rfl
 
 end ExtCitation.LocalLevel.Ws25IND
 end

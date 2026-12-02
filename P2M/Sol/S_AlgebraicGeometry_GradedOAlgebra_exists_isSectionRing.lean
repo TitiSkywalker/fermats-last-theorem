@@ -37,8 +37,6 @@ scoped instance (n : ℕ) : Module Γ(X, ⊤) (Sec f L n) := inferInstanceAs (Mo
 
 def baseHom : S →+* Γ(X, ⊤) := f.appTop.hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom
 
-theorem baseHom_apply (s : S) : baseHom f s = GradedOAlgebra.baseScalar f s := rfl
-
 scoped instance (n : ℕ) : Module S (Sec f L n) := Module.compHom (Sec f L n) (baseHom f)
 
 theorem smul_def (n : ℕ) (s : S) (a : Sec f L n) :
@@ -281,9 +279,6 @@ def 𝓡 (n : ℕ) : Submodule S (⨁ n, Sec f L n) where
   smul_mem' := by
     rintro s _ ⟨a, rfl⟩
     exact ⟨s • a, DirectSum.of_smul _ _ _ _⟩
-
-omit [Fact (Scheme.Modules.IsInvertible L)] in
-theorem mem_𝓡_iff {n : ℕ} (r : ⨁ n, Sec f L n) : r ∈ 𝓡 f L n ↔ ∃ a, DirectSum.of (Sec f L) n a = r := Iff.rfl
 
 scoped instance : SetLike.GradedMonoid (𝓡 f L) where
   one_mem := ⟨GradedMonoid.GOne.one, rfl⟩

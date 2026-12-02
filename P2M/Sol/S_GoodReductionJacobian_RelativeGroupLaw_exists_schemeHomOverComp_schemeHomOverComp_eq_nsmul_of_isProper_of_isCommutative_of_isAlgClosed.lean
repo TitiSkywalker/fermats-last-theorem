@@ -42,14 +42,6 @@ abbrev pointCommGroup (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Sc
     (t : T ⟶ Spec (CommRingCat.of k)) : CommGroup (SchemeHomOver t fX) :=
   { L.pointGroup t with mul_comm := fun x y => hc t x y }
 
-theorem nsmul_eq_pow (L : RelativeGroupLaw k fX) (hc : L.IsCommutative) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
-    L.nsmul t n x = @HPow.hPow _ ℕ _ (@instHPow _ ℕ (pointCommGroup L hc t).toMonoid.toPow) x n := by
-  letI := pointCommGroup L hc t
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [L.nsmul_succ, pow_succ, ih]; rfl
-
 theorem comp_eq_transition {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)}
     (x : SchemeHomOver t fX) (P : SchemeHomOver fX fY) :
     NeronModelInfra.schemeHomOverComp x P = GoodReductionJacobian.schemeHomOverComp x.1 x.2 P :=
@@ -116,20 +108,6 @@ theorem inv {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
     rw [← h, LX.inv_mul_cancel, h.one]
   exact (inv_eq_of_mul_eq_one_left h1).symm
 
-theorem nsmul {φ : SchemeHomOver fX fY} (h : IsHom LX LY φ) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of k)) (n : ℕ) (x : SchemeHomOver t fX) :
-    NeronModelInfra.schemeHomOverComp (LX.nsmul t n x) φ =
-      LY.nsmul t n (NeronModelInfra.schemeHomOverComp x φ) := by
-  induction n with
-  | zero => exact h.one t
-  | succ n ih => rw [LX.nsmul_succ, LY.nsmul_succ, h, ih]
-
-theorem comp {φ : SchemeHomOver fX fY} {ψ : SchemeHomOver fY fZ} (h₁ : IsHom LX LY φ)
-    (h₂ : IsHom LY LZ ψ) : IsHom LX LZ (NeronModelInfra.schemeHomOverComp φ ψ) := by
-  intro T t x y
-  rw [← NeronModelInfra.schemeHomOverComp_assoc, h₁, h₂, NeronModelInfra.schemeHomOverComp_assoc,
-    NeronModelInfra.schemeHomOverComp_assoc]
-
 end IsHom
 
 theorem eq_of_comp_mono_eq (φ : SchemeHomOver fX fY) [Mono φ.1] {T : Scheme.{u}}
@@ -146,29 +124,6 @@ theorem isCommutative_of_isHom_mono {LX : RelativeGroupLaw k fX} {LY : RelativeG
   intro T t x y
   apply eq_of_comp_mono_eq φ
   rw [h t x y, h t y x, hc t]
-
-def castLaw {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂) (L : RelativeGroupLaw k f₁) :
-    RelativeGroupLaw k f₂ :=
-  e ▸ L
-
-theorem castLaw_mul_val {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂)
-    (L : RelativeGroupLaw k f₁) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
-    (x y : SchemeHomOver t f₂) :
-    ((castLaw e L).mul t x y).1 =
-      (L.mul t ⟨x.1, by rw [e]; exact x.2⟩ ⟨y.1, by rw [e]; exact y.2⟩).1 := by
-  subst e
-  rfl
-
-theorem castLaw_isCommutative {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂)
-    (L : RelativeGroupLaw k f₁) (hc : L.IsCommutative) : (castLaw e L).IsCommutative := by
-  subst e
-  exact hc
-
-theorem castLaw_isHom {f₁ f₂ : X ⟶ Spec (CommRingCat.of k)} (e : f₁ = f₂)
-    (L : RelativeGroupLaw k f₁) (LY : RelativeGroupLaw k fY) (φ : SchemeHomOver f₁ fY)
-    (h : IsHom L LY φ) : IsHom (castLaw e L) LY ⟨φ.1, by rw [φ.2, e]⟩ := by
-  subst e
-  exact h
 
 end Calculus
 

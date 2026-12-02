@@ -23,29 +23,6 @@ open ModularCurve Polynomial
 
 namespace KernelFixAux
 
-theorem eq_prod_of_monic_of_card_eq {K : Type*} [Field K] (h : K[X]) (hmon : h.Monic) (d : ℕ) (hdeg : h.natDegree = d)
-    (S : Finset K) (hS : ∀ s ∈ S, h.IsRoot s) (hcard : S.card = d) :
-    h = ∏ s ∈ S, (X - C s) := by
-  classical
-  have hne : h ≠ 0 := hmon.ne_zero
-  have hdvd : (S.val.map fun a => X - C a).prod ∣ h := by
-    rw [Multiset.prod_X_sub_C_dvd_iff_le_roots hne]
-    refine (Multiset.le_iff_subset S.nodup).2 ?_
-    intro s hs
-    exact (mem_roots hne).2 (hS s hs)
-  have hprod : (S.val.map fun a => X - C a).prod = ∏ s ∈ S, (X - C s) := rfl
-  rw [hprod] at hdvd
-  have hmon' : (∏ s ∈ S, (X - C s)).Monic := monic_prod_of_monic _ _ (fun s _ => monic_X_sub_C s)
-  refine Polynomial.eq_of_monic_of_dvd_of_natDegree_le hmon' hmon hdvd ?_
-  rw [hdeg, natDegree_prod_of_monic _ _ (fun s _ => monic_X_sub_C s)]
-  simp [hcard]
-
-theorem isRoot_prod_X_sub_C_iff {K : Type*} [Field K] (S : Finset K) (x : K) :
-    (∏ s ∈ S, (X - C s)).IsRoot x ↔ x ∈ S := by
-  classical
-  rw [IsRoot, eval_prod, Finset.prod_eq_zero_iff]
-  simp [sub_eq_zero, eq_comm (a := x)]
-
 theorem kernelVariableChangeDeg_prod {K : Type*} [Field K] (Cv : WeierstrassCurve.VariableChange K) (S : Finset K) (d : ℕ)
     (hcard : S.card = d) :
     kernelVariableChangeDeg Cv d (∏ s ∈ S, (X - C s)) =
@@ -84,31 +61,11 @@ theorem isRoot_kernelVariableChangeDeg_iff {K : Type*} [Field K] (Cv : VariableC
     · exact h1
   · intro h1; exact Or.inr h1
 
-theorem equivOfVariableChangeEq_some {K : Type*} [Field K] [DecidableEq K] {Cv : VariableChange K} {W : WeierstrassCurve K}
-    {V : WeierstrassCurve K} (hV : Cv • W = V) (x y : K) (hxy : V.toAffine.Nonsingular x y) :
-    ∃ h', Point.equivOfVariableChangeEq hV (Point.some x y hxy) = Point.some (vcX Cv x) (vcY Cv x y) h' := by
-  subst hV
-  exact ⟨_, rfl⟩
-
-theorem equivOfVariableChangeEq_zero {K : Type*} [Field K] [DecidableEq K] {Cv : VariableChange K} {W : WeierstrassCurve K}
-    {V : WeierstrassCurve K} (hV : Cv • W = V) :
-    Point.equivOfVariableChangeEq hV (0 : V.toAffine.Point) = 0 := by
-  subst hV
-  rfl
-
 theorem equivOfVariableChangeEq_symm_some {K : Type*} [Field K] [DecidableEq K] {Cv : VariableChange K} {W : WeierstrassCurve K}
     {V : WeierstrassCurve K} (hV : Cv • W = V) (x y : K) (hxy : W.toAffine.Nonsingular x y) :
     ∃ h', (Point.equivOfVariableChangeEq hV).symm (Point.some x y hxy) = Point.some (vcXInv Cv x) (vcYInv Cv x y) h' := by
   subst hV
   exact ⟨_, rfl⟩
-
-theorem coordsOrZero_symm_fst {K : Type*} [Field K] [DecidableEq K] {Cv : VariableChange K} {W : WeierstrassCurve K}
-    {V : WeierstrassCurve K} (hV : Cv • W = V) (P : W.toAffine.Point) (hP : P ≠ 0) :
-    (((Point.equivOfVariableChangeEq hV).symm P).coordsOrZero).1 = vcXInv Cv ((P.coordsOrZero).1) := by
-  rcases P with _ | ⟨x, y, hxy⟩
-  · exact absurd rfl hP
-  · obtain ⟨h', e⟩ := equivOfVariableChangeEq_symm_some hV x y hxy
-    rw [e, Point.coordsOrZero_some, Point.coordsOrZero_some]
 
 theorem eq_or_eq_neg_of_coordsOrZero_fst_eq {K : Type*} [Field K] [DecidableEq K] {W : WeierstrassCurve K}
     (P Q : W.toAffine.Point) (hP : P ≠ 0) (hQ : Q ≠ 0) (h : (P.coordsOrZero).1 = (Q.coordsOrZero).1) :

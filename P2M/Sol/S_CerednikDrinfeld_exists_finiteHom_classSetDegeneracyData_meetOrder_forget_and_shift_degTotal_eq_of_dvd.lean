@@ -293,38 +293,6 @@ theorem sum_fibre_relIndex_stabH_eq_relIndex [K'.IsFiniteRelIndex K]
 
 end PartOne
 
-theorem sum_filter_card_orbit_eq_card {M α : Type*} [Group M] [MulAction M α] [Fintype α]
-    [Fintype (orbitRel.Quotient M α)] (A : Set α) [DecidablePred (· ∈ A)]
-    (P : orbitRel.Quotient M α → Prop) [DecidablePred P]
-    (hP : ∀ a : α, P (Quotient.mk (orbitRel M α) a) ↔ a ∈ A) :
-    ∑ O ∈ Finset.univ.filter P, Nat.card (orbit M O.out) = Fintype.card A := by
-  classical
-  have hmaps : ∀ a ∈ Finset.univ.filter (fun a : α => a ∈ A),
-      Quotient.mk (orbitRel M α) a ∈ Finset.univ.filter P := by
-    intro a ha
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and] at ha ⊢
-    exact (hP a).mpr ha
-  rw [← Set.toFinset_card, show A.toFinset = Finset.univ.filter (fun a : α => a ∈ A) by ext a; simp,
-    Finset.card_eq_sum_card_fiberwise hmaps]
-  refine Finset.sum_congr rfl fun O hO => ?_
-  have hPO : P O := (Finset.mem_filter.mp hO).2
-
-  have hfib : (Finset.univ.filter (fun a : α => a ∈ A)).filter (fun a => Quotient.mk (orbitRel M α) a = O) =
-      (orbit M O.out).toFinset := by
-    ext a
-    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Set.mem_toFinset]
-    constructor
-    · rintro ⟨-, ha⟩
-      have : Quotient.mk (orbitRel M α) a = Quotient.mk (orbitRel M α) O.out := by rw [ha, Quotient.out_eq]
-      exact orbitRel_apply.mp (Quotient.exact this)
-    · intro ha
-      have hq : Quotient.mk (orbitRel M α) a = O := by
-        rw [← Quotient.out_eq O]
-        exact Quotient.sound (orbitRel_apply.mpr ha)
-      refine ⟨?_, hq⟩
-      exact (hP a).mp (hq ▸ hPO)
-  rw [hfib, Set.toFinset_card, Nat.card_eq_fintype_card]
-
 section Harmonic
 
 variable (H K K₁ K₂ K₁₂ : Subgroup G) (hK₁ : K₁ ≤ K) (hK₂ : K₂ ≤ K)
@@ -359,141 +327,7 @@ theorem theta_bijective : Function.Bijective (theta K K₁ K₂ K₁₂ hK₁ h�
     rw [theta_mk, QuotientGroup.eq, Subgroup.mem_subgroupOf]
     exact hk₁
 
-theorem theta_smul (h : stabH H K₁ z) (a : K₁ ⧸ K₁₂.subgroupOf K₁) :
-    theta K K₁ K₂ K₁₂ hK₁ h₂ (h • a) = (Subgroup.inclusion (stabH_mono (H := H) hK₁ z) h) • theta K K₁ K₂ K₁₂ hK₁ h₂ a := by
-  induction a using QuotientGroup.induction_on with
-  | H k₁ =>
-  rw [smul_mk, theta_mk, theta_mk, smul_mk]
-  rfl
-
 variable (y : G) (hyz : DoubleCoset.mk H K z = DoubleCoset.mk H K y)
-
-abbrev Fibre₂ : Type _ :=
-  {c : DoubleCoset.Quotient (H : Set G) (K₁₂ : Set G) //
-    DoubleCoset.mk H K₂ c.out = DoubleCoset.mk H K₂ y ∧ DoubleCoset.mk H K₁ c.out = DoubleCoset.mk H K₁ z}
-
-include hK₁ hK₂ h₁ h₂ hinf hyz hsurj in
-
-theorem sum_fibre₂_relIndex_stabH_eq [K₂.IsFiniteRelIndex K] [K₁₂.IsFiniteRelIndex K₁]
-    [Fintype (Fibre₂ H K₁ K₂ K₁₂ z y)] :
-    ∑ c : Fibre₂ H K₁ K₂ K₁₂ z y, (stabH H K₁₂ c.1.out).relIndex (stabH H K₁ c.1.out) =
-      (stabH H K₂ y).relIndex (stabH H K y) := by
-  classical
-
-  have hK₁₂le : K₁₂ ≤ K₁ := h₁
-  haveI : Finite (K ⧸ K₂.subgroupOf K) := Subgroup.finite_quotient_of_finiteIndex
-  haveI : Fintype (K ⧸ K₂.subgroupOf K) := Fintype.ofFinite _
-  haveI : Finite (K₁ ⧸ K₁₂.subgroupOf K₁) := Subgroup.finite_quotient_of_finiteIndex
-  haveI : Fintype (K₁ ⧸ K₁₂.subgroupOf K₁) := Fintype.ofFinite _
-
-  obtain ⟨h₀, hh₀, k₀, hk₀, hy⟩ := (DoubleCoset.eq H K z y).mp hyz
-  set y₀ : K ⧸ K₂.subgroupOf K := QuotientGroup.mk ⟨k₀, hk₀⟩ with hy₀def
-  let Ω : Set (K ⧸ K₂.subgroupOf K) := orbit (stabH H K z) y₀
-  let A : Set (K₁ ⧸ K₁₂.subgroupOf K₁) := (theta K K₁ K₂ K₁₂ hK₁ h₂) ⁻¹' Ω
-
-  have hcond : ∀ k₁ : K₁, DoubleCoset.mk H K₂ (z * k₁) = DoubleCoset.mk H K₂ y ↔
-      theta K K₁ K₂ K₁₂ hK₁ h₂ (QuotientGroup.mk k₁) ∈ Ω := by
-    intro k₁
-    rw [theta_mk, hy]
-    have e1 : DoubleCoset.mk H K₂ (h₀ * z * k₀) = DoubleCoset.mk H K₂ (z * k₀) := by
-      rw [DoubleCoset.eq]; exact ⟨h₀⁻¹, H.inv_mem hh₀, 1, K₂.one_mem, by group⟩
-    rw [e1]
-
-    have key := psi_eq_psi_iff H K K₂ hK₂ z (⟨(k₁ : G), hK₁ k₁.2⟩ : K) ⟨k₀, hk₀⟩
-    have e2 : ∀ k : K, ((psi H K K₂ hK₂ z (QuotientGroup.mk k) : Fibre H K K₂ z).1) = DoubleCoset.mk H K₂ (z * k) :=
-      fun k => rfl
-    constructor
-    · intro hk
-      have : psi H K K₂ hK₂ z (QuotientGroup.mk (⟨(k₁ : G), hK₁ k₁.2⟩ : K)) = psi H K K₂ hK₂ z (QuotientGroup.mk ⟨k₀, hk₀⟩) := by
-        apply Subtype.ext; rw [e2, e2]; exact hk
-      obtain ⟨h, hh⟩ := key.mp this
-      exact mem_orbit_iff.mpr ⟨h⁻¹, by rw [hy₀def, ← hh, inv_smul_smul]⟩
-    · intro hk
-      obtain ⟨h, hh⟩ := mem_orbit_iff.mp hk
-      have : psi H K K₂ hK₂ z (QuotientGroup.mk (⟨(k₁ : G), hK₁ k₁.2⟩ : K)) = psi H K K₂ hK₂ z (QuotientGroup.mk ⟨k₀, hk₀⟩) :=
-        key.mpr ⟨h⁻¹, by rw [← hh, inv_smul_smul]⟩
-      have hv := congrArg Subtype.val this
-      rw [e2, e2] at hv
-      exact hv
-
-  have hθbij := theta_bijective K K₁ K₂ K₁₂ hK₁ h₂ hinf hsurj
-  have hAinv : ∀ (h : stabH H K₁ z) (a : K₁ ⧸ K₁₂.subgroupOf K₁), a ∈ A → h • a ∈ A := by
-    intro h a ha
-    show theta K K₁ K₂ K₁₂ hK₁ h₂ (h • a) ∈ Ω
-    rw [theta_smul]
-    exact mem_orbit_of_mem_orbit _ ha
-  haveI : Fintype (orbitRel.Quotient (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁)) := Fintype.ofFinite _
-  let P : orbitRel.Quotient (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁) → Prop := fun O => theta K K₁ K₂ K₁₂ hK₁ h₂ O.out ∈ Ω
-  have hP : ∀ a, P (Quotient.mk (orbitRel (stabH H K₁ z) _) a) ↔ a ∈ A := by
-    intro a
-    show theta K K₁ K₂ K₁₂ hK₁ h₂ (Quotient.mk (orbitRel (stabH H K₁ z) _) a).out ∈ Ω ↔ theta K K₁ K₂ K₁₂ hK₁ h₂ a ∈ Ω
-    obtain ⟨h, hh⟩ : ∃ h : stabH H K₁ z, h • a = (Quotient.mk (orbitRel (stabH H K₁ z) _) a).out :=
-      orbitRel_apply.mp (Quotient.mk_out (s := orbitRel (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁)) a)
-    rw [← hh]
-    constructor
-    · intro h1
-      have := hAinv h⁻¹ _ h1
-      rwa [inv_smul_smul] at this
-    · intro h1; exact hAinv h _ h1
-
-  have hiff : ∀ O : orbitRel.Quotient (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁),
-      P O ↔ (DoubleCoset.mk H K₂ ((orbitEquiv H K₁ K₁₂ hK₁₂le z O : Fibre H K₁ K₁₂ z).1.out) = DoubleCoset.mk H K₂ y) := by
-    intro O
-    induction O using Quotient.inductionOn with
-    | h a =>
-    induction a using QuotientGroup.induction_on with
-    | H k₁ =>
-    rw [hP]
-    show theta K K₁ K₂ K₁₂ hK₁ h₂ (QuotientGroup.mk k₁) ∈ Ω ↔ _
-    rw [← hcond k₁]
-
-    have hval : ((orbitEquiv H K₁ K₁₂ hK₁₂le z (Quotient.mk _ (QuotientGroup.mk k₁))) : Fibre H K₁ K₁₂ z).1 =
-        DoubleCoset.mk H K₁₂ (z * k₁) := rfl
-    rw [hval]
-    obtain ⟨h, k', hh, hk', he⟩ := DoubleCoset.mk_out_eq_mul H K₁₂ (z * k₁)
-    rw [he]
-    have : DoubleCoset.mk H K₂ (h * (z * ↑k₁) * k') = DoubleCoset.mk H K₂ (z * k₁) := by
-      rw [DoubleCoset.eq]; exact ⟨h⁻¹, H.inv_mem hh, k'⁻¹, K₂.inv_mem (h₂ hk'), by group⟩
-    rw [this]
-  let eF : {O : orbitRel.Quotient (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁) // P O} ≃ Fibre₂ H K₁ K₂ K₁₂ z y :=
-    (Equiv.subtypeEquiv (orbitEquiv H K₁ K₁₂ hK₁₂le z) hiff).trans
-      { toFun := fun c => ⟨c.1.1, c.2, c.1.2⟩
-        invFun := fun c => (⟨⟨c.1, c.2.2⟩, c.2.1⟩ :
-          {b : Fibre H K₁ K₁₂ z // DoubleCoset.mk H K₂ b.1.out = DoubleCoset.mk H K₂ y})
-        left_inv := fun _ => rfl
-        right_inv := fun _ => rfl }
-  rw [← Fintype.sum_equiv eF (fun O => Nat.card (orbit (stabH H K₁ z) O.1.out))
-    (fun c => (stabH H K₁₂ c.1.out).relIndex (stabH H K₁ c.1.out)) ?_]
-  swap
-  ·
-    rintro ⟨O, hO⟩
-    induction O using Quotient.inductionOn with
-    | h a =>
-    induction a using QuotientGroup.induction_on with
-    | H k =>
-    show Nat.card (orbit (stabH H K₁ z)
-        (Quotient.mk (orbitRel (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁)) (QuotientGroup.mk k : K₁ ⧸ K₁₂.subgroupOf K₁)).out) =
-      (stabH H K₁₂ (DoubleCoset.mk H K₁₂ (z * (k : G))).out).relIndex (stabH H K₁ (DoubleCoset.mk H K₁₂ (z * (k : G))).out)
-    obtain ⟨h₁, hh₁⟩ : ∃ h₁ : stabH H K₁ z, h₁ • (QuotientGroup.mk k : K₁ ⧸ K₁₂.subgroupOf K₁) =
-        (Quotient.mk (orbitRel (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁)) (QuotientGroup.mk k : K₁ ⧸ K₁₂.subgroupOf K₁)).out :=
-      orbitRel_apply.mp (Quotient.mk_out (s := orbitRel (stabH H K₁ z) (K₁ ⧸ K₁₂.subgroupOf K₁))
-        (QuotientGroup.mk k : K₁ ⧸ K₁₂.subgroupOf K₁))
-    rw [← hh₁, orbit_smul, ← relIndex_eq_card_orbit H K₁ K₁₂ hK₁₂le z k]
-    obtain ⟨h, k', hh, hk', he⟩ := DoubleCoset.mk_out_eq_mul H K₁₂ (z * k)
-    rw [he, relIndex_stabH_mul H K₁ K₁₂ hK₁₂le (z * k) h k' hh hk', stabH_mul_right H K₁ z k k.2]
-
-  rw [show (∑ O : {O // P O}, Nat.card (orbit (stabH H K₁ z) O.1.out)) =
-      ∑ O ∈ Finset.univ.filter P, Nat.card (orbit (stabH H K₁ z) O.out) from
-    (Finset.sum_subtype (Finset.univ.filter P) (fun O => by simp) (fun O => Nat.card (orbit (stabH H K₁ z) O.out))).symm]
-  rw [sum_filter_card_orbit_eq_card A P hP]
-
-  have eAΩ : A ≃ Ω := Equiv.subtypeEquiv (Equiv.ofBijective _ hθbij) (fun a => Iff.rfl)
-  rw [Fintype.card_congr eAΩ, ← Nat.card_eq_fintype_card]
-
-  show Nat.card (orbit (stabH H K z) (QuotientGroup.mk (⟨k₀, hk₀⟩ : K) : K ⧸ K₂.subgroupOf K)) = _
-  rw [← relIndex_eq_card_orbit H K K₂ hK₂ z ⟨k₀, hk₀⟩, hy,
-    show h₀ * z * k₀ = h₀ * (z * k₀) * 1 by group,
-    relIndex_stabH_mul H K K₂ hK₂ (z * k₀) h₀ 1 hh₀ K₂.one_mem, stabH_mul_right H K z k₀ hk₀]
 
 end Harmonic
 
@@ -552,10 +386,6 @@ theorem conj_eq_conj_of_inv_mul_mem {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsO
   have h := Submodule.conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer R hR.one_mem
     (fun x y hx hy => hR.mul_mem hx hy) n (n⁻¹ * n') hnn'
   rwa [mul_inv_cancel_left] at h
-
-theorem meetOrder_eq_meetOrder_of_inv_mul_mem {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {n n' : 𝔾}
-    (hnn' : n⁻¹ * n' ∈ U R) : meetOrder R n' = meetOrder R n := by
-  rw [meetOrder_def, meetOrder_def, conj_eq_conj_of_inv_mul_mem hR hnn']
 
 theorem conj_conj {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : IsOrder X) (g g' : 𝔾) :
     conj (conj X g) g' = conj X (g' * g) := by
@@ -669,11 +499,6 @@ theorem classSetForget_mk (h : V ≤ V') (x : 𝔾) : classSetForget V V' (Class
   show ClassSet.mk V' (ClassSet.mk V x).out = _
   rw [hout, ClassSet.mk_mul_of_mem _ _ (h hu), ClassSet.mk_diagonal_mul]
 
-theorem classSetForget_eq_map (h : V ≤ V') : classSetForget V V' = ClassSet.map h := by
-  funext x
-  obtain ⟨y, rfl⟩ := ClassSet.mk_surjective x
-  rw [classSetForget_mk h, ClassSet.map_mk]
-
 theorem mk_out_mul (g : 𝔾) (hg : ∀ u ∈ V, g⁻¹ * u * g ∈ V') (x : 𝔾) :
     ClassSet.mk V' ((ClassSet.mk V x).out * g) = ClassSet.mk V' (x * g) := by
   obtain ⟨δ, u, hu, hout⟩ := exists_out_eq V x
@@ -681,10 +506,6 @@ theorem mk_out_mul (g : 𝔾) (hg : ∀ u ∈ V, g⁻¹ * u * g ∈ V') (x : �
       Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] δ * (x * g) * (g⁻¹ * u * g) := by
     simp only [mul_assoc, mul_inv_cancel_left]
   rw [hout, hre, ClassSet.mk_mul_of_mem _ _ (hg u hu), ClassSet.mk_diagonal_mul]
-
-theorem mk_mul_eq_mk_mul (g : 𝔾) (hg : ∀ u ∈ V, g⁻¹ * u * g ∈ V') {x y : 𝔾} (h : ClassSet.mk V x = ClassSet.mk V y) :
-    ClassSet.mk V' (x * g) = ClassSet.mk V' (y * g) := by
-  rw [← mk_out_mul g hg x, ← mk_out_mul g hg y, h]
 
 end ClassSetMaps
 p2m_reactivate "P2MW.S_CerednikDrinfeld_exists_finiteHom_classSetDegeneracyData_meetOrder_forget_and_shift_degTotal_eq_of_dvd.DoubleCosetFibre"
@@ -716,11 +537,6 @@ theorem b_forget (e : ClassSet (U (meetOrder (meetOrder R s) n'))) :
     mk_out_mul n' (fun u hu => stab_R'_le_R hR (inv_mul_mul_mem_stab_R'_of_mem_stab_S' hR hu))]
   have hre : x * n' = x * n * (n⁻¹ * n') := by rw [mul_assoc, mul_inv_cancel_left]
   rw [hre, ClassSet.mk_mul_of_mem _ _ hnn']
-
-theorem shift_mk_edge (x : 𝔾) :
-    ClassSet.mk (U (meetOrder R n)) ((ClassSet.mk (U (meetOrder (meetOrder R s) n')) x).out * s) =
-      ClassSet.mk (U (meetOrder R n)) (x * s) :=
-  mk_out_mul s (fun u hu => inv_mul_mul_mem_stab_S_of_mem_stab_S' hR hnn' hsn' hu) x
 
 theorem shift_mk_vertex (x : 𝔾) :
     ClassSet.mk (U R) ((ClassSet.mk (U (meetOrder R s)) x).out * s) = ClassSet.mk (U R) (x * s) :=
@@ -1577,12 +1393,6 @@ theorem mem_finiteIdeleStabilizer_meetOrder_iff {R : Submodule ℤ ℍ[ℚ, a, b
         rw [mul_inv_rev, mul_inv_rev, inv_inv, Units.val_mul, Units.val_mul, mul_assoc]
       rw [← e]; exact hgu.2
 
-theorem finiteIdeleStabilizer_meetOrder_eq {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) (g : (ℍ𝔸)ˣ) :
-    Submodule.finiteIdeleStabilizer (meetOrder R g) =
-      Submodule.finiteIdeleStabilizer R ⊓ (Submodule.finiteIdeleStabilizer R).map (MulAut.conj g).toMonoidHom := by
-  ext u
-  rw [mem_finiteIdeleStabilizer_meetOrder_iff hR, Subgroup.mem_inf, Subgroup.mem_map_equiv, MulAut.conj_symm_apply]
-
 def localBoxGen (Λ : Submodule ℤ ℍ[ℚ, a, b]) (v : HeightOneSpectrum (𝓞 ℚ)) : Set (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :=
   {x | ∃ z ∈ Λ, ∃ c : v.adicCompletion ℚ, c ∈ v.adicCompletionIntegers ℚ ∧ x = z ⊗ₜ[ℚ] c}
 
@@ -1794,95 +1604,6 @@ theorem eq_of_natCast_prime_mem {ℓ : ℕ} (hℓ : ℓ.Prime) {v w : HeightOneS
   rw [← natGenerator_dvd_iff'] at hv hw
   rw [(Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator v) hℓ).mp hv,
     (Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator w) hℓ).mp hw]
-
-theorem mem_stabilizer_tower_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {q ℓ : ℕ} (hq : q.Prime) (hℓ : ℓ.Prime)
-    (hℓq : ℓ ≠ q) {n m n' : (ℍ𝔸)ˣ} (hn : n ∈ primeHeckeSet R q) (hm : m ∈ primeHeckeSet R ℓ)
-    (hn' : n' ∈ primeHeckeSet (meetOrder R m) q) (hnn' : n⁻¹ * n' ∈ Submodule.finiteIdeleStabilizer R) (u : (ℍ𝔸)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer (meetOrder (meetOrder R m) n') ↔
-      u ∈ Submodule.finiteIdeleStabilizer (meetOrder R n) ∧ u ∈ Submodule.finiteIdeleStabilizer (meetOrder R m) := by
-  have hR' : IsOrder (meetOrder R m) := isOrder_meetOrder hR m
-  have hS : IsOrder (meetOrder R n) := isOrder_meetOrder hR n
-  have hS' : IsOrder (meetOrder (meetOrder R m) n') := isOrder_meetOrder hR' n'
-  rw [mem_stabilizer_iff_forall hS', mem_stabilizer_iff_forall hS, mem_stabilizer_iff_forall hR', ← forall_and]
-  refine forall_congr' fun v => ?_
-  rw [mem_localBoxUnits_meetOrder_iff hR' n' v, mem_localBoxUnits_meetOrder_iff hR n v]
-  by_cases hqv : ((q : ℕ) : 𝓞 ℚ) ∈ v.asIdeal
-  ·
-    have hℓv := not_mem_of_prime_ne hq hℓ hℓq hqv
-    have hmv := map_mem_localBoxUnits_of_mem_primeHeckeSet hℓ.ne_zero hm hℓv
-    have hw := map_mem_localBoxUnits_of_mem_stabilizer hR hnn' v
-    have hR'U : ∀ s, s ∈ Submodule.localBoxUnits (meetOrder R m) v ↔ s ∈ Submodule.localBoxUnits R v := fun s => by
-      rw [mem_localBoxUnits_meetOrder_iff hR m v, conj_mem_localBoxUnits_iff hR v hmv, and_self]
-    have e : (evU (a := a) (b := b) v) n' = (evU (a := a) (b := b) v) n * (evU (a := a) (b := b) v) (n⁻¹ * n') := by
-      rw [← map_mul, mul_inv_cancel_left]
-    have e2 : ((evU (a := a) (b := b) v) n')⁻¹ * (evU (a := a) (b := b) v) u * (evU (a := a) (b := b) v) n' =
-        ((evU (a := a) (b := b) v) (n⁻¹ * n'))⁻¹ *
-          (((evU (a := a) (b := b) v) n)⁻¹ * (evU (a := a) (b := b) v) u * (evU (a := a) (b := b) v) n) *
-          (evU (a := a) (b := b) v) (n⁻¹ * n') := by
-      rw [e]; group
-    rw [hR'U, hR'U, e2, conj_mem_localBoxUnits_iff hR v hw]
-    tauto
-  ·
-    have hnv := map_mem_localBoxUnits_of_mem_primeHeckeSet hq.ne_zero hn hqv
-    have hn'v := map_mem_localBoxUnits_of_mem_primeHeckeSet hq.ne_zero hn' hqv
-    have hsub : (evU (a := a) (b := b) v) u ∈ Submodule.localBoxUnits (meetOrder R m) v →
-        (evU (a := a) (b := b) v) u ∈ Submodule.localBoxUnits R v := fun h =>
-      ((mem_localBoxUnits_meetOrder_iff hR m v _).mp h).1
-    rw [conj_mem_localBoxUnits_iff hR' v hn'v, conj_mem_localBoxUnits_iff hR v hnv]
-    tauto
-
-theorem exists_mem_stabilizer_meetOrder_inv_mul_mem {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {q ℓ : ℕ}
-    (hq : q.Prime) (hℓ : ℓ.Prime) (hℓq : ℓ ≠ q) {n m : (ℍ𝔸)ˣ} (hn : n ∈ primeHeckeSet R q)
-    (hm : m ∈ primeHeckeSet R ℓ) (u : (ℍ𝔸)ˣ) (hu : u ∈ Submodule.finiteIdeleStabilizer R) :
-    ∃ k ∈ Submodule.finiteIdeleStabilizer (meetOrder R m), k⁻¹ * u ∈ Submodule.finiteIdeleStabilizer (meetOrder R n) := by
-  classical
-  have hR' : IsOrder (meetOrder R m) := isOrder_meetOrder hR m
-  have hS : IsOrder (meetOrder R n) := isOrder_meetOrder hR n
-  obtain ⟨vℓ, hvℓ⟩ := exists_place ℓ hℓ
-  obtain ⟨β, hβ1, hβ2⟩ := Submodule.exists_units_finiteAdeleEvalAt_eq (D := ℍ[ℚ, a, b]) {vℓ}
-    (fun v => ((evU (a := a) (b := b) v) u)⁻¹)
-  have eβ : ∀ v, (evU (a := a) (b := b) v) β = if v = vℓ then ((evU (a := a) (b := b) v) u)⁻¹ else 1 := by
-    intro v
-    apply Units.ext
-    by_cases hv : v = vℓ
-    · rw [if_pos hv]; exact hβ1 v (by rw [Finset.mem_singleton]; exact hv)
-    · rw [if_neg hv]; exact hβ2 v (by rw [Finset.mem_singleton]; exact hv)
-  have huv : ∀ v, (evU (a := a) (b := b) v) u ∈ Submodule.localBoxUnits R v :=
-    fun v => map_mem_localBoxUnits_of_mem_stabilizer hR hu v
-  refine ⟨u * β, ?_, ?_⟩
-  · rw [mem_stabilizer_iff_forall hR']
-    intro v
-    rw [mem_localBoxUnits_meetOrder_iff hR m v, map_mul, eβ v]
-    by_cases hv : v = vℓ
-    · rw [if_pos hv, mul_inv_cancel, mul_one, inv_mul_cancel]
-      exact ⟨one_mem_localBoxUnits hR v, one_mem_localBoxUnits hR v⟩
-    · rw [if_neg hv, mul_one]
-      have hℓv : ((ℓ : ℕ) : 𝓞 ℚ) ∉ v.asIdeal := fun h => hv (eq_of_natCast_prime_mem hℓ h hvℓ)
-      have hmv := map_mem_localBoxUnits_of_mem_primeHeckeSet hℓ.ne_zero hm hℓv
-      exact ⟨huv v, (conj_mem_localBoxUnits_iff hR v hmv _).mpr (huv v)⟩
-  · have e : (u * β)⁻¹ * u = β⁻¹ := by group
-    rw [e, mem_stabilizer_iff_forall hS]
-    intro v
-    rw [mem_localBoxUnits_meetOrder_iff hR n v, map_inv, eβ v]
-    by_cases hv : v = vℓ
-    · subst hv
-      rw [if_pos rfl, inv_inv]
-      have hqv : ((q : ℕ) : 𝓞 ℚ) ∉ v.asIdeal := not_mem_of_prime_ne hℓ hq (Ne.symm hℓq) hvℓ
-      have hnv := map_mem_localBoxUnits_of_mem_primeHeckeSet hq.ne_zero hn hqv
-      exact ⟨huv v, (conj_mem_localBoxUnits_iff hR v hnv _).mpr (huv v)⟩
-    · rw [if_neg hv, inv_one, mul_one, inv_mul_cancel]
-      exact ⟨one_mem_localBoxUnits hR v, one_mem_localBoxUnits hR v⟩
-
-theorem exists_mem_stabilizer_meetOrder_inv_mul_mem' {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {q ℓ : ℕ}
-    (hq : q.Prime) (hℓ : ℓ.Prime) (hℓq : ℓ ≠ q) {n m : (ℍ𝔸)ˣ} (hn : n ∈ primeHeckeSet R q)
-    (hm : m ∈ primeHeckeSet R ℓ) (u : (ℍ𝔸)ˣ) (hu : u ∈ Submodule.finiteIdeleStabilizer R) :
-    ∃ k ∈ Submodule.finiteIdeleStabilizer (meetOrder R n), k⁻¹ * u ∈ Submodule.finiteIdeleStabilizer (meetOrder R m) := by
-  obtain ⟨k, hk, hku⟩ := exists_mem_stabilizer_meetOrder_inv_mul_mem hR hq hℓ hℓq hn hm u⁻¹ (inv_mem hu)
-  refine ⟨u * k, ?_, ?_⟩
-  · have e : u * k = (k⁻¹ * u⁻¹)⁻¹ := by group
-    rw [e]; exact inv_mem hku
-  · have e : (u * k)⁻¹ * u = k⁻¹ := by group
-    rw [e]; exact inv_mem hk
 
 theorem mem_stabilizer_tower_iff_loc {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {q ℓ : ℕ} (hq : q.Prime) (hℓ : ℓ.Prime)
     (hℓq : ℓ ≠ q) {n m n' : (ℍ𝔸)ˣ}

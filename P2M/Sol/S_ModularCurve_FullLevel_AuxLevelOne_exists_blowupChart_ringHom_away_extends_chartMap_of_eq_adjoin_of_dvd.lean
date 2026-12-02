@@ -141,45 +141,6 @@ theorem mem_closure_of_forall {C K S L : Type*} [CommRing C] [Field K] [Algebra 
       rw [this, map_mul]
       exact Subring.mul_mem _ ihx ihy
 
-theorem exists_residue_transport {A W : Type*} [CommRing A] [IsLocalRing A] [CommRing W] [IsLocalRing W]
-    (σ : A →+* W) (hsurj : ∀ w : W, ∃ a : A, w - σ a ∈ maximalIdeal W)
-    (hcomap : Ideal.comap σ (maximalIdeal W) = maximalIdeal A) :
-    ∃ tW : W →+* ResidueField A, (∀ a : A, tW (σ a) = residue A a) ∧
-      (∀ w : W, w ∈ maximalIdeal W → tW w = 0) := by
-  let g : A →+* ResidueField W := (residue W).comp σ
-  have hg0 : ∀ a : A, a ∈ maximalIdeal A → g a = 0 := by
-    intro a ha
-    rw [← hcomap, Ideal.mem_comap] at ha
-    show residue W (σ a) = 0
-    exact (residue_eq_zero_iff _).mpr ha
-  let e₀ : ResidueField A →+* ResidueField W := Ideal.Quotient.lift (maximalIdeal A) g hg0
-  have he₀ : ∀ a : A, e₀ (residue A a) = residue W (σ a) := fun a => rfl
-  have hinj : Function.Injective e₀ := by
-    rw [injective_iff_map_eq_zero]
-    intro x hx
-    obtain ⟨a, rfl⟩ := Ideal.Quotient.mk_surjective x
-    have hx' : residue W (σ a) = 0 := hx
-    rw [residue_eq_zero_iff, ← Ideal.mem_comap, hcomap] at hx'
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr hx'
-  have hsurj' : Function.Surjective e₀ := by
-    intro w
-    obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective w
-    obtain ⟨a, ha⟩ := hsurj w
-    refine ⟨residue A a, ?_⟩
-    rw [he₀]
-    show Ideal.Quotient.mk (maximalIdeal W) (σ a) = Ideal.Quotient.mk (maximalIdeal W) w
-    rw [Ideal.Quotient.eq]
-    have : σ a - w = -(w - σ a) := by ring
-    rw [this]
-    exact (maximalIdeal W).neg_mem ha
-  let e : ResidueField A ≃+* ResidueField W := RingEquiv.ofBijective e₀ ⟨hinj, hsurj'⟩
-  have he : ∀ a : A, e (residue A a) = residue W (σ a) := fun a => rfl
-  refine ⟨e.symm.toRingHom.comp (residue W), fun a => ?_, fun w hw => ?_⟩
-  · show e.symm (residue W (σ a)) = residue A a
-    rw [← he, RingEquiv.symm_apply_apply]
-  · show e.symm (residue W w) = 0
-    rw [(residue_eq_zero_iff w).mpr hw, map_zero]
-
 end K4Phi
 
 theorem K4Phi.mem_nonZeroDivisors_of_flat {C S : Type*} [CommRing C] [IsDomain C] [CommRing S] (Ψ : C →+* S)

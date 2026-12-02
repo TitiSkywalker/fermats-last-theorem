@@ -21,9 +21,6 @@ private theorem _root_.Ws23GIHarm.ofReal_mul (r s : ℝ) : ofReal (r * s) = ofRe
   rw [← ofRealHom_apply, ← ofRealHom_apply, ← ofRealHom_apply, map_mul]
 
 p2m_export "Ws23GIHarm" "ofReal_mul"
-theorem ofReal_neg (r : ℝ) : ofReal (-r) = -ofReal r := by
-  rw [← ofRealHom_apply, ← ofRealHom_apply, map_neg]
-
 theorem algebraMap_eq_ofReal (q : ℚ) : algebraMap ℚ (InfiniteAdeleRing ℚ) q = ofReal (q : ℝ) := by
   funext v
   apply (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).injective
@@ -101,46 +98,6 @@ theorem integral_comp_mulVec (E : Matrix (Fin 2) (Fin 2) ℝ) (hE : E.det ≠ 0)
     _ = (|E.det|)⁻¹ * ∫ u : Fin 2 → ℝ, f u := by
         rw [hmap, integral_smul_measure, ENNReal.toReal_ofReal (abs_nonneg _), abs_inv, Complex.real_smul,
           Complex.ofReal_inv]
-
-theorem integral_cpow_mul_exp_neg_mul_sq {z : ℂ} (hz : -1 < z.re) {c : ℝ} (hc : 0 < c) :
-    ∫ y in Set.Ioi (0 : ℝ), ((y : ℝ) : ℂ) ^ z * Complex.exp (-((c : ℂ) * ((y : ℝ) : ℂ) ^ 2)) =
-      (1 / 2 : ℂ) * ((c : ℝ) : ℂ) ^ (-((z + 1) / 2)) * Complex.Gamma ((z + 1) / 2) := by
-
-  set g : ℝ → ℂ := fun s => (1 / 2 : ℂ) * (((s : ℝ) : ℂ) ^ ((z - 1) / 2) * Complex.exp (-((c : ℂ) * ((s : ℝ) : ℂ)))) with hg
-  have hsub := MeasureTheory.integral_comp_rpow_Ioi g (p := 2) two_ne_zero
-  have hlhs : ∫ y in Set.Ioi (0 : ℝ), ((y : ℝ) : ℂ) ^ z * Complex.exp (-((c : ℂ) * ((y : ℝ) : ℂ) ^ 2)) =
-      ∫ y in Set.Ioi (0 : ℝ), (|(2 : ℝ)| * y ^ ((2 : ℝ) - 1)) • g (y ^ (2 : ℝ)) := by
-    refine setIntegral_congr_fun measurableSet_Ioi fun y hy => ?_
-    have hy : 0 < y := hy
-    simp only [hg]
-    rw [abs_of_pos two_pos, show (2 : ℝ) - 1 = 1 by norm_num, Real.rpow_one, Complex.real_smul]
-    have h2 : ((y ^ (2 : ℝ) : ℝ) : ℂ) = ((y : ℝ) : ℂ) ^ 2 := by
-      rw [show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num, Real.rpow_natCast]; push_cast; ring
-    have hpow : ((y ^ (2 : ℝ) : ℝ) : ℂ) ^ ((z - 1) / 2) = ((y : ℝ) : ℂ) ^ (z - 1) := by
-      rw [show (y ^ (2 : ℝ) : ℝ) = y * y by rw [Real.rpow_two]; ring, Complex.ofReal_mul,
-        Complex.mul_cpow_ofReal_nonneg hy.le hy.le, ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.2 hy.ne')]
-      congr 1; ring
-    rw [hpow, h2]
-    have hy0 : ((y : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy.ne'
-    have hz1 : ((y : ℝ) : ℂ) ^ z = ((y : ℝ) : ℂ) * ((y : ℝ) : ℂ) ^ (z - 1) := by
-      rw [show z = 1 + (z - 1) by ring, Complex.cpow_add _ _ hy0, Complex.cpow_one]
-      ring_nf
-    rw [hz1]; push_cast; ring
-  rw [hlhs, hsub, hg]
-  simp only []
-  rw [integral_const_mul]
-  have hre : 0 < ((z + 1) / 2).re := by
-    rw [Complex.div_ofNat_re, Complex.add_re, Complex.one_re]
-    linarith
-  have key := Complex.integral_cpow_mul_exp_neg_mul_Ioi hre hc
-  have hI : ∫ s in Set.Ioi (0 : ℝ), ((s : ℝ) : ℂ) ^ ((z - 1) / 2) * Complex.exp (-((c : ℂ) * ((s : ℝ) : ℂ))) =
-      (1 / (c : ℂ)) ^ ((z + 1) / 2) * Complex.Gamma ((z + 1) / 2) := by
-    rw [← key]
-    refine setIntegral_congr_fun measurableSet_Ioi fun s _ => ?_
-    congr 2; ring
-  rw [hI, one_div (c : ℂ), Complex.inv_cpow _ _ ?_, ← Complex.cpow_neg]
-  · ring
-  · rw [Complex.arg_ofReal_of_nonneg hc.le]; exact Real.pi_ne_zero.symm
 
 theorem ofReal_one' : ofReal (1 : ℝ) = 1 := (ofRealHom_apply 1).symm.trans (map_one ofRealHom)
 

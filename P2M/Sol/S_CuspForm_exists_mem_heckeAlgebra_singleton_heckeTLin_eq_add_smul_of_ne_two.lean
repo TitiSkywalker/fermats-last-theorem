@@ -70,9 +70,6 @@ theorem qCoeff_smul' (c : ℂ) (f : 𝕍 N) (n : ℕ) : qCoeff (⇑(c • f)) n 
 theorem qCoeff_zsmul' (c : ℤ) (f : 𝕍 N) (n : ℕ) : qCoeff (⇑(c • f)) n = (c : ℂ) * qCoeff f n := by
   rw [← Int.cast_smul_eq_zsmul ℂ c f, qCoeff_smul']
 
-theorem qCoeff_sub' (f g : 𝕍 N) (n : ℕ) : qCoeff (⇑(f - g)) n = qCoeff f n - qCoeff g n := by
-  rw [← qCoeffLin_apply, map_sub, qCoeffLin_apply, qCoeffLin_apply]
-
 theorem qCoeff_zero' (n : ℕ) : qCoeff (⇑(0 : 𝕍 N)) n = 0 := by
   rw [← qCoeffLin_apply, map_zero]
 
@@ -166,18 +163,6 @@ def zcoeff (n : ℕ) (f : ↥(intLattice N 2)) : ℤ :=
 theorem zcoeff_spec (n : ℕ) (f : ↥(intLattice N 2)) :
     ((zcoeff n f : ℤ) : ℂ) = qCoeff (⇑(f : 𝕍 N)) n :=
   (exists_int_qCoeff_of_mem_intLattice f.2 n).choose_spec.symm
-
-def zcoeffLin (n : ℕ) : ↥(intLattice N 2) →ₗ[ℤ] ℤ where
-  toFun := zcoeff n
-  map_add' f g := by
-    apply Int.cast_injective (α := ℂ)
-    rw [Int.cast_add, zcoeff_spec, zcoeff_spec, zcoeff_spec, Submodule.coe_add, qCoeff_add']
-  map_smul' c f := by
-    apply Int.cast_injective (α := ℂ)
-    rw [RingHom.id_apply, smul_eq_mul, Int.cast_mul, zcoeff_spec, zcoeff_spec, Submodule.coe_smul,
-      qCoeff_zsmul']
-
-theorem zcoeffLin_apply (n : ℕ) (f : ↥(intLattice N 2)) : zcoeffLin n f = zcoeff n f := rfl
 
 theorem mem_intLattice_of_forall_int {f : 𝕍 N} (h : ∀ n, ∃ m : ℤ, qCoeff f n = (m : ℂ)) :
     f ∈ intLattice N 2 :=

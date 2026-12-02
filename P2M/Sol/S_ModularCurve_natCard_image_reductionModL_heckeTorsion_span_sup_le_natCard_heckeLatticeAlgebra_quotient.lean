@@ -342,10 +342,6 @@ theorem mem_kerSub_iff (red : J →+ C) (V : Submodule A J)
     (hstab : ∀ (a : A) (v : J), v ∈ V → red v = 0 → red (a • v) = 0) (v : V) :
     v ∈ kerSub red V hstab ↔ red v = 0 := Iff.rfl
 
-theorem kerSub_toAddSubgroup (red : J →+ C) (V : Submodule A J)
-    (hstab : ∀ (a : A) (v : J), v ∈ V → red v = 0 → red (a • v) = 0) :
-    (kerSub red V hstab).toAddSubgroup = (red.comp V.subtype.toAddMonoidHom).ker := rfl
-
 theorem natCard_image_eq_natCard_quotient_kerSub (red : J →+ C) (V : Submodule A J)
     (hstab : ∀ (a : A) (v : J), v ∈ V → red v = 0 → red (a • v) = 0) [Finite V] :
     Nat.card (red '' (V : Set J)) = Nat.card (V ⧸ kerSub red V hstab) := by
@@ -512,20 +508,6 @@ end CycCount
 p2m_reactivate "P2MW.S_ModularCurve_natCard_image_reductionModL_heckeTorsion_span_sup_le_natCard_heckeLatticeAlgebra_quotient.CycCount"
 
 namespace IsLocalRing p2m_export "IsLocalRing" "ResidueField maximalIdeal_le_jacobson of_surjective maximalIdeal residue_eq_zero_iff maximalIdeal.isMaximal of_unique_max_ideal residue_surjective of_injective residue" end IsLocalRing
-p2m_open_scoped "IsLocalRing" in
-
-theorem IsLocalRing.natCard_le_natCard_of_natCard_torsionBySet_maximalIdeal_le
-    {R : Type*} [CommRing R] [IsLocalRing R] [Finite R]
-    {M : Type*} [AddCommGroup M] [Module R M] [Finite M]
-    (h : Nat.card (Submodule.torsionBySet R M (IsLocalRing.maximalIdeal R : Set R)) ≤
-      Nat.card (R ⧸ IsLocalRing.maximalIdeal R)) :
-    Nat.card M ≤ Nat.card R := by
-  refine CycCount.natCard_le_natCard_of_natCard_socle_le
-    (le_of_eq_of_le (Nat.card_congr (Equiv.subtypeEquivRight ?_)) h)
-  intro x
-  rw [Submodule.mem_torsionBySet_iff, Subtype.forall]
-  rfl
-
 namespace CycCount
 
 open ModularCurve CuspForm AlgebraicCurve

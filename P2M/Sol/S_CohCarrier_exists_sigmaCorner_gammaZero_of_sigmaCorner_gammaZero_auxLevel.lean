@@ -74,29 +74,6 @@ namespace ExSm
 
 open CongruenceSubgroup
 
-theorem eq_one_of_pow_eq_one_of_sub_one_mem {C : Type} [CommRing C] [IsLocalRing C] (x : C) (n : ℕ)
-    (hn : IsUnit ((n : ℕ) : C)) (hx : x ^ n = 1) (h1 : x - 1 ∈ IsLocalRing.maximalIdeal C) : x = 1 := by
-  have hgeom : (x - 1) * (∑ k ∈ Finset.range n, x ^ k) = 0 := by
-    rw [mul_comm, geom_sum_mul, hx, sub_self]
-  have hmem : (∑ k ∈ Finset.range n, x ^ k) - (n : C) ∈ IsLocalRing.maximalIdeal C := by
-    have : (∑ k ∈ Finset.range n, x ^ k) - (n : C) = ∑ k ∈ Finset.range n, (x ^ k - 1) := by
-      rw [Finset.sum_sub_distrib, Finset.sum_const, Finset.card_range, nsmul_eq_mul, mul_one]
-    rw [this]
-    refine Ideal.sum_mem _ fun k _ => ?_
-    obtain ⟨c, hc⟩ := sub_one_dvd_pow_sub_one x k
-    rw [hc]
-    exact Ideal.mul_mem_right _ _ h1
-  have hunit : IsUnit (∑ k ∈ Finset.range n, x ^ k) := by
-    by_contra hnu
-    have hmem' : (∑ k ∈ Finset.range n, x ^ k) ∈ IsLocalRing.maximalIdeal C :=
-      (IsLocalRing.mem_maximalIdeal _).mpr hnu
-    have : (n : C) ∈ IsLocalRing.maximalIdeal C := by
-      have := Ideal.sub_mem _ hmem' hmem
-      rwa [sub_sub_cancel] at this
-    exact (IsLocalRing.mem_maximalIdeal _).mp this hn
-  rw [mul_comm] at hgeom
-  exact sub_eq_zero.mp (hunit.mul_right_eq_zero.mp hgeom)
-
 theorem algebraMap_mem_of_mem_maximalIdeal {𝒪 B : Type} [CommRing 𝒪] [IsLocalRing 𝒪] [CommRing B] [Algebra 𝒪 B]
     [Module.Finite 𝒪 B] (𝔪 : Ideal B) [𝔪.IsMaximal] {c : 𝒪} (hc : c ∈ IsLocalRing.maximalIdeal 𝒪) :
     algebraMap 𝒪 B c ∈ 𝔪 := by
@@ -246,10 +223,6 @@ noncomputable def tF0 (S : Finset ℕ) (M r : ℕ) [NeZero M] (𝒪 : Type) [Com
     ↥(D0 S M r 𝒪 c0).opSubalgebra :=
   ⟨CohCarrier.opFamily M ⊤ (↑(insert r S) : Set ℕ) 𝒪 g, Algebra.subset_adjoin ⟨g, rfl⟩⟩
 
-theorem tF0_val (S : Finset ℕ) (M r : ℕ) [NeZero M] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (c0 : CohCarrier.Gen M (↑(insert r S) : Set ℕ) → 𝒪) (g : CohCarrier.Gen M (↑(insert r S) : Set ℕ)) :
-    (tF0 S M r 𝒪 c0 g : Module.End 𝒪 (H1 M ⊤ 𝒪)) = CohCarrier.opFamily M ⊤ (↑(insert r S) : Set ℕ) 𝒪 g := rfl
-
 noncomputable def DT (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
     (cfull : CohCarrier.Gen L (↑S : Set ℕ) → 𝒪) :
     CohCarrier.HeckeData 𝒪 (H1 L ⊤ 𝒪) (ResidueField 𝒪) where
@@ -257,24 +230,6 @@ noncomputable def DT (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [Comm
   op := fun g => CohCarrier.opFamily L ⊤ (↑S : Set ℕ) 𝒪 g.1
   comm := fun g h => CohCarrier.opFamily_comm (↑S : Set ℕ) 𝒪 L ⊤ g.1 h.1
   θbar := fun g => IsLocalRing.residue 𝒪 (cfull g.1)
-
-theorem DT_op (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (cfull : CohCarrier.Gen L (↑S : Set ℕ) → 𝒪) (g : (DT S M L 𝒪 cfull).Gen) :
-    (DT S M L 𝒪 cfull).op g = CohCarrier.opFamily L ⊤ (↑S : Set ℕ) 𝒪 g.1 := rfl
-
-noncomputable def tF (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (cfull : CohCarrier.Gen L (↑S : Set ℕ) → 𝒪) (g : CohCarrier.Gen L (↑S : Set ℕ)) :
-    ↥(DT S M L 𝒪 cfull).opSubalgebra := by
-  classical
-  exact if h : (∀ (q : ℕ) (hq : q.Prime) (hqL : q ∣ L), g = CohCarrier.Gen.U q hq hqL → q ∣ M) then
-    ⟨CohCarrier.opFamily L ⊤ (↑S : Set ℕ) 𝒪 g, Algebra.subset_adjoin ⟨⟨g, h⟩, rfl⟩⟩ else 0
-
-theorem tF_val (S : Finset ℕ) (M L : ℕ) [NeZero L] (𝒪 : Type) [CommRing 𝒪] [IsLocalRing 𝒪]
-    (cfull : CohCarrier.Gen L (↑S : Set ℕ) → 𝒪) (g : CohCarrier.Gen L (↑S : Set ℕ))
-    (h : ∀ (q : ℕ) (hq : q.Prime) (hqL : q ∣ L), g = CohCarrier.Gen.U q hq hqL → q ∣ M) :
-    (tF S M L 𝒪 cfull g : Module.End 𝒪 (H1 L ⊤ 𝒪)) = CohCarrier.opFamily L ⊤ (↑S : Set ℕ) 𝒪 g := by
-  classical
-  simp only [tF, dif_pos h]
 
 end ExSm
 

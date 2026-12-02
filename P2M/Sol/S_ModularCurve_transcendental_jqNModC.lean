@@ -42,26 +42,6 @@ theorem coeff_aeval_jqNModC_natDegree (P : K[X]) :
   · intro h
     exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self _)) h
 
-theorem coeff_aeval_jqNModC_of_lt (P : K[X]) {m : ℤ} (hm : m < -((N : ℤ) * P.natDegree)) :
-    (aeval (jqNModC K N) P).coeff m = 0 := by
-  have hN : (0 : ℤ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
-  rw [aeval_eq_sum_range, HahnSeries.coeff_sum]
-  refine Finset.sum_eq_zero (fun i hi => ?_)
-  have hid : i ≤ P.natDegree := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
-  have h1 : (i : ℤ) ≤ P.natDegree := by exact_mod_cast hid
-  rw [Algebra.smul_def, algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_zero_mul,
-      coeff_jqNModC_pow_of_lt K N i (by nlinarith), mul_zero]
-
-theorem order_aeval_jqNModC (P : K[X]) (hP : P ≠ 0) :
-    (aeval (jqNModC K N) P).order = -((N : ℤ) * P.natDegree) := by
-  have hlead : (aeval (jqNModC K N) P).coeff (-((N : ℤ) * P.natDegree)) ≠ 0 := by
-    rw [coeff_aeval_jqNModC_natDegree]
-    exact leadingCoeff_ne_zero.mpr hP
-  have hne : aeval (jqNModC K N) P ≠ 0 := HahnSeries.ne_zero_of_coeff_ne_zero hlead
-  apply le_antisymm (HahnSeries.order_le_of_coeff_ne_zero hlead)
-  by_contra h
-  exact hne (HahnSeries.coeff_order_eq_zero.mp (coeff_aeval_jqNModC_of_lt K N P (not_le.mp h)))
-
 theorem aeval_jqNModC_ne_zero (P : K[X]) (hP : P ≠ 0) : aeval (jqNModC K N) P ≠ 0 :=
   HahnSeries.ne_zero_of_coeff_ne_zero
     (by rw [coeff_aeval_jqNModC_natDegree]; exact leadingCoeff_ne_zero.mpr hP)
@@ -69,22 +49,5 @@ theorem aeval_jqNModC_ne_zero (P : K[X]) (hP : P ≠ 0) : aeval (jqNModC K N) P 
 private theorem solution_impl : Transcendental K (jqNModC K N) :=
   fun ⟨P, hP0, hPx⟩ => aeval_jqNModC_ne_zero K N P hP0 hPx
 
-theorem transcendental_jqModC : Transcendental K (jqModC K) := by
-  simpa using solution_impl K 1
-
-theorem order_aeval_jqNModC_div (P Q : K[X]) (hP : P ≠ 0) (hQ : Q ≠ 0) :
-    (aeval (jqNModC K N) P / aeval (jqNModC K N) Q).order = (N : ℤ) * Q.natDegree - (N : ℤ) * P.natDegree := by
-  have hQ' := aeval_jqNModC_ne_zero K N Q hQ
-  have hP' := aeval_jqNModC_ne_zero K N P hP
-  have hdiv : aeval (jqNModC K N) P / aeval (jqNModC K N) Q ≠ 0 := div_ne_zero hP' hQ'
-  have hmul : (aeval (jqNModC K N) P / aeval (jqNModC K N) Q * aeval (jqNModC K N) Q).order =
-      (aeval (jqNModC K N) P / aeval (jqNModC K N) Q).order + (aeval (jqNModC K N) Q).order :=
-    HahnSeries.order_mul hdiv hQ'
-  rw [div_mul_cancel₀ _ hQ', order_aeval_jqNModC K N P hP, order_aeval_jqNModC K N Q hQ] at hmul
-  linarith
-
 end ModularCurve
 
-theorem solution (K : Type*) [Field K] (N : ℕ) [NeZero N] :
-    Transcendental K (ModularCurve.jqNModC K N) :=
-  ModularCurve.solution_impl K N

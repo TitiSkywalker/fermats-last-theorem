@@ -68,15 +68,6 @@ theorem whiskerRight_eq_zero_iff {L M Z : Y.Modules} (hZ : Scheme.Modules.IsInve
   · rintro rfl
     exact (tensorRight Z).map_zero _ _
 
-theorem transposeSection_eq_zero_iff' {X M : Y.Modules} (hX : Scheme.Modules.IsInvertible X) (φ : X ⟶ M)
-    (s : 𝟙_ Y.Modules ⟶ M ⊗ Scheme.Modules.dual X)
-    (hs : (ihom.ev X).app (𝟙_ Y.Modules) ≫ s = φ ▷ Scheme.Modules.dual X) :
-    s = 0 ↔ φ = 0 := by
-
-  have hiso := isIso_ev_app X hX (𝟙_ Y.Modules)
-  rw [← whiskerRight_eq_zero_iff hX.dual.1 φ, ← hs]
-  exact (@Preadditive.IsIso.comp_left_eq_zero _ _ _ _ _ _ _ s hiso).symm
-
 theorem pullbackSection_transposeSection_eq_zero_iff' {Y' : Scheme.{u}} (g : Y' ⟶ Y) {X M : Y.Modules}
     (hX : Scheme.Modules.IsInvertible X) (φ : X ⟶ M)
     (s : 𝟙_ Y.Modules ⟶ M ⊗ Scheme.Modules.dual X)

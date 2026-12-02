@@ -12,13 +12,3 @@ set_option autoImplicit false
 
 open ModularCurve AlgebraicCurve
 
-theorem ModularCurve.exists_adapted_family_modularFunctionFieldBar (N : ℕ) [NeZero N] (m : ℕ) :
-    ∃ (n : ℕ) (f : Fin (n + 1) → modularFunctionFieldBar N) (o : Fin (n + 1) → ℕ),
-      f 0 = 1 ∧ (∀ i, f i ≠ 0) ∧
-      (∀ (i : Fin (n + 1)) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ),
-        arithmeticGalois (modularFunctionFieldFull N) σ • f i = f i) ∧
-      (∀ k ≤ m, LinearIndependent (AlgebraicClosure ℚ)
-            (fun i : {i : Fin (n + 1) // o i ≤ k} => f i) ∧
-          Submodule.span (AlgebraicClosure ℚ)
-              (Set.range (fun i : {i : Fin (n + 1) // o i ≤ k} => f i))
-            = riemannRochSpace ((k : ℤ) • Finsupp.single (cuspInftyBar N) (1 : ℤ))) := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_exists_adapted_family_modularFunctionFieldBar.solution

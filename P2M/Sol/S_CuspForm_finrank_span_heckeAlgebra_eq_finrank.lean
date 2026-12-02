@@ -203,17 +203,6 @@ theorem finrank_fullC_eq_finrank_cuspForm :
       LinearMap.finrank_le_finrank_of_injective a1PairingDual_injective
     rwa [Subspace.dual_finrank_eq] at h2
 
-theorem a1PairingDual_surjective : Function.Surjective (a1PairingDual N) := by
-  haveI := CuspForm.finiteDimensional_Gamma0 N 2
-  have hdim : Module.finrank ℂ (S2 N) = Module.finrank ℂ (Module.Dual ℂ (fullC N)) := by
-    rw [Subspace.dual_finrank_eq, finrank_fullC_eq_finrank_cuspForm]
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp a1PairingDual_injective
-
-theorem exists_realizing_form_of_dual (ψ : Module.Dual ℂ (fullC N)) :
-    ∃ f : S2 N, ∀ (T : Module.End ℂ (S2 N)) (hT : T ∈ fullC N), ψ ⟨T, hT⟩ = qCoeff (⇑(T f)) 1 := by
-  obtain ⟨f, hf⟩ := a1PairingDual_surjective ψ
-  exact ⟨f, fun T hT => by rw [← hf]; rfl⟩
-
 end P2mS17A1
 p2m_reactivate "P2MW.S_CuspForm_finrank_span_heckeAlgebra_eq_finrank.P2mS17A1.fullC P2MW.S_CuspForm_finrank_span_heckeAlgebra_eq_finrank.P2mS17A1"
 

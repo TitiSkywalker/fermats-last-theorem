@@ -74,12 +74,6 @@ def liftHom : letI := algebraOfLift τ F₀; ↥(laurentBaseChange L F₀) →�
       change coeffMap τ.toRingHom (algebraMap L (LaurentSeries L) c) = algebraMap Ω (LaurentSeries Ω) (τ c)
       exact coeffMap_algebraMap' τ c) }
 
-theorem coe_liftHom (x : ↥(laurentBaseChange L F₀)) :
-    letI := algebraOfLift τ F₀; ((liftHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
-  rfl
-
-theorem liftHom_toRingHom : letI := algebraOfLift τ F₀; (liftHom τ F₀).toRingHom = liftRingHom τ F₀ := rfl
-
 set_option synthInstance.maxHeartbeats 1600000 in
 
 theorem adjoin_range_liftRingHom_eq_top :

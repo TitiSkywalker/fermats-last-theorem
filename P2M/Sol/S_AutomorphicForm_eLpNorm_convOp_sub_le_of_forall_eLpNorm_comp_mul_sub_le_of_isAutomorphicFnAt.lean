@@ -77,12 +77,6 @@ theorem T6B.enorm_integral_mul_sq_le {α : Type*} [MeasurableSpace α] (μ : Mea
         pow_le_pow_left' h3 2
     _ = _ := by rw [mul_pow, hhalf, hhalf]
 
-theorem T6B.iSup_ofReal_min_natCast (r : ℝ) (hr : 0 ≤ r) :
-    (⨆ n : ℕ, ENNReal.ofReal (min r n)) = ENNReal.ofReal r := by
-  refine le_antisymm (iSup_le fun n => ENNReal.ofReal_le_ofReal (min_le_left _ _)) ?_
-  refine le_iSup_of_le ⌈r⌉₊ ?_
-  rw [min_eq_left (Nat.le_ceil r)]
-
 theorem T6B.enorm_integral_mul_sq_le' {α : Type*} [MeasurableSpace α] (μ : Measure α) (u f : α → ℂ)
     (hu : AEStronglyMeasurable u μ) (hf : AEStronglyMeasurable f μ) :
     ‖∫ a, u a * f a ∂μ‖ₑ ^ 2 ≤ (∫⁻ a, ENNReal.ofReal (‖u a‖ ^ 2) * ‖f a‖ₑ ∂μ) * ∫⁻ a, ‖f a‖ₑ ∂μ := by

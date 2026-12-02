@@ -185,115 +185,6 @@ section PlusMinus
 
 variable {G : Type*} [Group G] {α : Type*} [MulAction G α]
 
-theorem mem_or_mul_mem_of_mem_sup_zpowers (H : Subgroup G) {z : G} (hz : z ∈ Subgroup.center G)
-    (hz2 : z * z = 1) {g : G} (hg : g ∈ H ⊔ Subgroup.zpowers z) : g ∈ H ∨ g * z ∈ H := by
-  have hcomm : ∀ g : G, g * z = z * g := fun g => (Subgroup.mem_center_iff.mp hz g)
-  let K : Subgroup G :=
-    { carrier := {g | g ∈ H ∨ g * z ∈ H}
-      one_mem' := Or.inl H.one_mem
-      mul_mem' := by
-        rintro x y (hx | hx) (hy | hy)
-        · exact Or.inl (H.mul_mem hx hy)
-        · refine Or.inr ?_
-          rw [mul_assoc]
-          exact H.mul_mem hx hy
-        · refine Or.inr ?_
-          rw [mul_assoc, hcomm y, ← mul_assoc]
-          exact H.mul_mem hx hy
-        · refine Or.inl ?_
-          have : x * y = (x * z) * (y * z) := by
-            rw [mul_assoc, ← mul_assoc z, ← hcomm y, mul_assoc y, hz2, mul_one]
-          rw [this]
-          exact H.mul_mem hx hy
-      inv_mem' := by
-        rintro x (hx | hx)
-        · exact Or.inl (H.inv_mem hx)
-        · refine Or.inr ?_
-          have hzinv : z⁻¹ = z := inv_eq_of_mul_eq_one_right hz2
-          have : x⁻¹ * z = (x * z)⁻¹ := by rw [mul_inv_rev, hzinv, hcomm]
-          rw [this]
-          exact H.inv_mem hx }
-  have hle : H ⊔ Subgroup.zpowers z ≤ K := by
-    refine sup_le (fun g hg => Or.inl hg) ?_
-    rw [Subgroup.zpowers_le]
-    exact Or.inr (by rw [hz2]; exact H.one_mem)
-  exact hle hg
-
-theorem card_stabilizer_sup_zpowers_mul_card_inf (H : Subgroup G) {z : G}
-    (hz : z ∈ Subgroup.center G) (hz2 : z * z = 1) (hz1 : z ≠ 1) (a : α) (hza : z • a = a) :
-    Nat.card (stabilizer (H ⊔ Subgroup.zpowers z : Subgroup G) a) *
-        Nat.card (H ⊓ Subgroup.zpowers z : Subgroup G) =
-      2 * Nat.card (stabilizer H a) := by
-  classical
-  set Z : Subgroup G := Subgroup.zpowers z with hZ
-  set S : Subgroup G := stabilizer G a with hS
-  have hcardZ : Nat.card Z = 2 := by
-    rw [hZ, Nat.card_zpowers]
-    exact orderOf_eq_prime (by rw [pow_two, hz2]) hz1
-  have hzS : z ∈ S := hza
-  rw [card_stabilizer_subgroup, card_stabilizer_subgroup]
-  by_cases hzH : z ∈ H
-  ·
-    have hZH : Z ≤ H := by rw [hZ, Subgroup.zpowers_le]; exact hzH
-    rw [sup_eq_left.mpr hZH, inf_eq_right.mpr hZH, hcardZ, mul_comm]
-  ·
-    have hinf : Nat.card (H ⊓ Z : Subgroup G) = 1 := by
-      have hdvd : Nat.card (H ⊓ Z : Subgroup G) ∣ 2 := hcardZ ▸ Subgroup.card_dvd_of_le inf_le_right
-      rcases (Nat.dvd_prime Nat.prime_two).mp hdvd with h1 | h2
-      · exact h1
-      · exfalso
-        apply hzH
-        haveI : Finite Z := Nat.finite_of_card_ne_zero (by rw [hcardZ]; decide)
-        have heq : H ⊓ Z = Z :=
-          Subgroup.eq_of_le_of_card_ge inf_le_right (by rw [h2, hcardZ])
-        have : z ∈ H ⊓ Z := by rw [heq, hZ]; exact Subgroup.mem_zpowers z
-        exact this.1
-    rw [hinf, mul_one]
-    set A : Subgroup G := (H ⊔ Z) ⊓ S with hA
-    set B : Subgroup G := H ⊓ S with hB
-    have hBA : B ≤ A := inf_le_inf_right S le_sup_left
-    have hidx : (B.subgroupOf A).index = 2 := by
-      rw [← Subgroup.relIndex, Subgroup.relIndex_eq_two_iff]
-      refine ⟨z, ⟨Subgroup.mem_sup_right (by rw [hZ]; exact Subgroup.mem_zpowers z), hzS⟩, ?_⟩
-      rintro b ⟨hbHZ, hbS⟩
-      have hbzS : b * z ∈ S := S.mul_mem hbS hzS
-      rcases mem_or_mul_mem_of_mem_sup_zpowers H hz hz2 hbHZ with hbH | hbzH
-      ·
-        refine Or.inr ⟨⟨hbH, hbS⟩, ?_⟩
-        rintro ⟨hbz, -⟩
-        exact hzH (by simpa using H.mul_mem (H.inv_mem hbH) hbz)
-      · refine Or.inl ⟨⟨hbzH, hbzS⟩, ?_⟩
-        rintro ⟨hbH, -⟩
-        exact hzH (by simpa using H.mul_mem (H.inv_mem hbH) hbzH)
-    have hcard : Nat.card A = Nat.card B * 2 := by
-      rw [← hidx, ← Nat.card_congr (Subgroup.subgroupOfEquivOfLe hBA).toEquiv]
-      exact (Subgroup.card_mul_index _).symm
-    rw [hcard, mul_comm]
-
-theorem negOne_mem_center : (-1 : SL(2, ℤ)) ∈ Subgroup.center SL(2, ℤ) := by
-  rw [Subgroup.mem_center_iff]
-  intro g
-  rw [mul_neg_one, neg_one_mul]
-
-theorem negOne_mul_negOne : (-1 : SL(2, ℤ)) * (-1) = 1 := by
-  rw [neg_one_mul, neg_neg]
-
-theorem negOne_ne_one : (-1 : SL(2, ℤ)) ≠ 1 := by
-  intro h
-  have h00 := congrArg (fun g : SL(2, ℤ) => (g : Matrix (Fin 2) (Fin 2) ℤ) 0 0) h
-  simp at h00
-
-theorem negOne_smul (τ : UpperHalfPlane) : (-1 : SL(2, ℤ)) • τ = τ := by
-  rw [ModularGroup.SL_neg_smul, one_smul]
-
-theorem card_stabilizer_negOne_sup_mul_card_inf_zpowers_negOne (Γ : Subgroup SL(2, ℤ))
-    (τ : UpperHalfPlane) :
-    Nat.card (stabilizer (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ)) : Subgroup SL(2, ℤ)) τ) *
-        Nat.card (Γ ⊓ Subgroup.zpowers (-1 : SL(2, ℤ)) : Subgroup SL(2, ℤ)) =
-      2 * Nat.card (stabilizer Γ τ) :=
-  card_stabilizer_sup_zpowers_mul_card_inf Γ negOne_mem_center negOne_mul_negOne negOne_ne_one τ
-    (negOne_smul τ)
-
 theorem finsum_relIndex_stabilizer_eq_index_negOne_sup (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
     (τ : UpperHalfPlane) :
     ∑ᶠ q : orbitRel.Quotient (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ)) : Subgroup SL(2, ℤ))
@@ -444,9 +335,6 @@ def res {k : ℤ} (f : ModularForm 𝒮ℒ k) : ModularForm (Γ : Subgroup SL(2,
 abbrev qL {k : ℤ} (f : ModularForm (Γ : Subgroup SL(2, ℤ)) k) : LaurentSeries ℂ :=
   ((qExpansion 1 (f : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ)
 
-abbrev qL₁ {k : ℤ} (f : ModularForm 𝒮ℒ k) : LaurentSeries ℂ :=
-  ((qExpansion 1 (f : ℍ → ℂ) : PowerSeries ℂ) : LaurentSeries ℂ)
-
 variable {Γ}
 
 theorem one_mem_strictPeriods (hT : ModularGroup.T ∈ Γ) :
@@ -479,9 +367,6 @@ theorem qL_smul (hT : ModularGroup.T ∈ Γ) {a : ℤ} (c : ℂ) (f : ModularFor
 
 theorem qL_mcast {a b : ℤ} (h : a = b) (f : ModularForm (Γ : Subgroup SL(2, ℤ)) a) :
     qL Γ (ModularForm.mcast h f) = qL Γ f := rfl
-
-variable (Γ) in
-theorem qL_res {k : ℤ} (f : ModularForm 𝒮ℒ k) : qL Γ (res Γ f) = qL₁ f := rfl
 
 variable (Γ) in
 

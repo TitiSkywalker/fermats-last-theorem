@@ -44,58 +44,11 @@ theorem isUnit_of_evalAt_ne_zero (v : Place K F) (hv : v.IsRational) {f : F}
   rw [hres] at key
   exact (algebraMap K v.ResidueField).injective (by rw [key, map_zero])
 
-theorem ord_eq_zero_of_evalAt_ne_zero (v : Place K F) (hv : v.IsRational) {f : F}
-    (hf : f ∈ v.toValuationSubring) (h : v.evalAt f ≠ 0) : v.ord f = 0 := by
-  obtain ⟨u, hu⟩ := isUnit_of_evalAt_ne_zero v hv hf h
-  have := v.ord_coe_unit u
-  rwa [hu] at this
-
-theorem evalAt_sub (v : Place K F) (hv : v.IsRational) {f g : F}
-    (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f - g) = v.evalAt f - v.evalAt g := by
-  apply (algebraMap K v.ResidueField).injective
-  rw [map_sub, v.algebraMap_evalAt hv hf, v.algebraMap_evalAt hv hg,
-    v.algebraMap_evalAt hv (sub_mem hf hg)]
-  rfl
-
 theorem evalAt_pow (v : Place K F) (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
     (n : ℕ) : v.evalAt (f ^ n) = v.evalAt f ^ n := by
   induction n with
   | zero => simp [Place.evalAt_one]
   | succ n ih => rw [pow_succ, pow_succ, v.evalAt_mul hv (pow_mem hf n) hf, ih]
-
-theorem ord_prod {ι : Type*} (v : Place K F) (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
-    v.ord (∏ i ∈ s, f i) = ∑ i ∈ s, v.ord (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.sum_insert ha,
-      v.ord_mul (hf a (Finset.mem_insert_self a s))
-        (Finset.prod_ne_zero_iff.mpr fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
-theorem zpow_mem_and_inv_mem (V : ValuationSubring F) {u : F} (hu : u ∈ V) (hu' : u⁻¹ ∈ V) (n : ℤ) :
-    u ^ n ∈ V ∧ (u ^ n)⁻¹ ∈ V := by
-  rcases n with (n | n)
-  · simp only [Int.ofNat_eq_coe, zpow_natCast]
-    exact ⟨pow_mem hu n, by rw [← inv_pow]; exact pow_mem hu' n⟩
-  · simp only [zpow_negSucc]
-    exact ⟨by rw [← inv_pow]; exact pow_mem hu' (n + 1), by rw [inv_inv]; exact pow_mem hu (n + 1)⟩
-
-theorem prod_mem_and_inv_mem {ι : Type*} (V : ValuationSubring F) (s : Finset ι) (f : ι → F)
-    (hf : ∀ i ∈ s, f i ∈ V ∧ (f i)⁻¹ ∈ V) :
-    (∏ i ∈ s, f i) ∈ V ∧ (∏ i ∈ s, f i)⁻¹ ∈ V := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [one_mem]
-  | insert a s ha ih =>
-    have h1 := hf a (Finset.mem_insert_self a s)
-    have h2 := ih fun i hi => hf i (Finset.mem_insert_of_mem hi)
-    rw [Finset.prod_insert ha]
-    refine ⟨mul_mem h1.1 h2.1, ?_⟩
-    rw [mul_inv]
-    exact mul_mem h1.2 h2.2
 
 theorem inv_mem_of_isUnit (V : ValuationSubring F) {u : F} (hu : u ∈ V) (h : IsUnit (⟨u, hu⟩ : V)) :
     u⁻¹ ∈ V := by
@@ -104,14 +57,6 @@ theorem inv_mem_of_isUnit (V : ValuationSubring F) {u : F} (hu : u ∈ V) (h : I
     have := congrArg Subtype.val hw; simpa using this
   have : u⁻¹ = (w : F) := inv_eq_of_mul_eq_one_right hw'
   rw [this]; exact w.2
-
-theorem isUnit_sub_of_mem_maximalIdeal {S : Type*} [CommRing S] [IsLocalRing S] {u m : S}
-    (hu : IsUnit u) (hm : m ∈ maximalIdeal S) : IsUnit (u - m) := by
-  by_contra h
-  have h1 : u - m ∈ maximalIdeal S := (IsLocalRing.mem_maximalIdeal _).mpr h
-  have h2 : u ∈ maximalIdeal S := by
-    have := Ideal.add_mem _ h1 hm; simpa using this
-  exact (IsLocalRing.mem_maximalIdeal _).mp h2 hu
 
 theorem evalAt_inv (v : Place K F) (hv : v.IsRational) {f : F}
     (hf : f ∈ v.toValuationSubring) (h : v.evalAt f ≠ 0) :

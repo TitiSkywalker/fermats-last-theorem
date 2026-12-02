@@ -54,12 +54,6 @@ instance finite_padicInt_quotient_span_p : Finite (ℤ_[p] ⧸ Ideal.span {(p : 
   obtain ⟨c, hc⟩ := exists_zmod_natCast_val_sub_dvd p b
   exact ⟨c, by rw [Ideal.Quotient.eq, Ideal.mem_span_singleton]; exact hc⟩
 
-theorem finite_image_mulSet_padic :
-    (QuotientGroup.mk ''
-        ((integralSubgroup ℤ_[p] ℚ_[p] : Set (GL (Fin 2) ℚ_[p])) * {padicDiagP p}) :
-      Set (GL (Fin 2) ℚ_[p] ⧸ integralSubgroup ℤ_[p] ℚ_[p])).Finite :=
-  finite_image_mul_diagPi (p : ℤ_[p]) (algebraMap_natCast_p_ne_zero p) PadicInt.irreducible_p
-
 noncomputable def padicHeckeRep : Option (ZMod p) → GL (Fin 2) ℚ_[p]
   | some c => localRepSome (p : ℤ_[p]) (algebraMap_natCast_p_ne_zero p) ((ZMod.val c : ℕ) : ℤ_[p])
   | none => localRepInf (p : ℤ_[p]) (algebraMap_natCast_p_ne_zero p)

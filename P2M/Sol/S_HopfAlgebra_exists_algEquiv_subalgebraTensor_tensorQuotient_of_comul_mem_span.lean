@@ -123,8 +123,6 @@ noncomputable def g : H →ₐ[↥K] C K :=
       rw [θ_comul_of_mem K hΔ a.2]
       rfl }
 
-theorem g_apply (h : H) : g K hΔ h = θ K (Coalgebra.comul (R := k) h) := rfl
-
 noncomputable def β : H ⊗[↥K] H →ₐ[H] C K :=
   Algebra.TensorProduct.lift (Algebra.ofId H (C K)) (g K hΔ) (fun _ _ => Commute.all _ _)
 

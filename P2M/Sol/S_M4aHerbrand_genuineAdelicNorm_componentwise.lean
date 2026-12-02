@@ -300,118 +300,11 @@ theorem adelicNorm_fst_apply (x : AdeleRing (𝓞 L) L) (v : InfinitePlace K) :
   rw [h1, norm_pi]
   rfl
 
-omit [NumberField K] [NumberField L] in
-
-theorem finrank_completion_eq (v : InfinitePlace K) (w : v.Extension L) :
-    Module.finrank v.Completion w.1.Completion = 1 ∨
-      (Module.finrank v.Completion w.1.Completion = 2 ∧ v.IsReal ∧ ¬ w.1.IsUnramified K) := by
-  by_cases h : w.1.IsUnramified K
-  · exact Or.inl (Completion.finrank_eq_one_of_isUnramified v h)
-  · refine Or.inr ⟨Completion.finrank_eq_two_of_isRamified v h, ?_, h⟩
-    have hr := (InfinitePlace.isRamified_iff.mp h).2
-    rwa [w.2] at hr
-
-omit [NumberField K] [NumberField L] in
-
-theorem exists_sq_eq_of_pos (v : InfinitePlace K) (hv : v.IsReal) (t : v.Completion)
-    (ht : 0 < Completion.extensionEmbeddingOfIsReal hv t) : ∃ c : v.Completion, c ^ 2 = t := by
-  obtain ⟨c, hc⟩ := Completion.surjective_extensionEmbeddingOfIsReal hv
-    (Real.sqrt (Completion.extensionEmbeddingOfIsReal hv t))
-  refine ⟨c, (Completion.bijective_extensionEmbeddingOfIsReal hv).1 ?_⟩
-  rw [map_pow, hc, Real.sq_sqrt ht.le]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-omit [NumberField K] in
-open scoped Classical in
-
-theorem exists_arch_local [IsGalois K L] (v : InfinitePlace K) (t : v.Completion) (ht0 : t ≠ 0)
-    (hpos : ∀ hv : v.IsReal, ¬ v.IsUnramifiedIn L → 0 < Completion.extensionEmbeddingOfIsReal hv t) :
-    ∃ z : ∀ w : v.Extension L, w.1.Completion,
-      (∀ w, z w ≠ 0) ∧ ∏ w : v.Extension L, Algebra.norm v.Completion (z w) = t := by
-  obtain ⟨w₀', hw₀'⟩ := InfinitePlace.comap_surjective (k := K) (K := L) v
-  obtain ⟨w₀⟩ : Nonempty (v.Extension L) := ⟨⟨w₀', hw₀'⟩⟩
-  haveI : FiniteDimensional v.Completion w₀.1.Completion := finiteDimensional_completion v w₀.1
-
-  obtain ⟨c, hc⟩ : ∃ c : v.Completion, c ^ Module.finrank v.Completion w₀.1.Completion = t := by
-    rcases finrank_completion_eq K L v w₀ with h1 | ⟨h2, hv, hram⟩
-    · exact ⟨t, by rw [h1, pow_one]⟩
-    · have hIn : ¬ v.IsUnramifiedIn L := by
-        rw [← w₀.2, InfinitePlace.isUnramifiedIn_comap]
-        exact hram
-      obtain ⟨c, hc⟩ := exists_sq_eq_of_pos K v hv t (hpos hv hIn)
-      exact ⟨c, by rw [h2, hc]⟩
-  have hc0 : c ≠ 0 := by
-    rintro rfl
-    rw [zero_pow Module.finrank_pos.ne'] at hc
-    exact ht0 hc.symm
-  refine ⟨Pi.mulSingle w₀ (algebraMap v.Completion w₀.1.Completion c), fun w => ?_, ?_⟩
-  · by_cases hw : w = w₀
-    · subst hw
-      rw [Pi.mulSingle_eq_same]
-      exact (map_ne_zero _).mpr hc0
-    · rw [Pi.mulSingle_eq_of_ne hw]
-      exact one_ne_zero
-  · rw [Finset.prod_eq_single w₀ (fun w _ hw => by rw [Pi.mulSingle_eq_of_ne hw, map_one])
-      (fun h => absurd (Finset.mem_univ w₀) h), Pi.mulSingle_eq_same, Algebra.norm_algebraMap, hc]
-
 end Arch
 
 section R0
 
 variable {K L}
-
-theorem adelicNorm_eq_norm_symm (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) (y : AdeleRing (𝓞 L) L) :
-    letI := B.β.toAlgebra
-    B.adelicNorm y = Algebra.norm (AdeleRing (𝓞 K) K) (B.tensorEquiv.symm y) := by
-  letI := B.β.toAlgebra
-  show Algebra.norm (AdeleRing (𝓞 K) K) y = _
-  conv_lhs => rw [← B.tensorEquiv.apply_symm_apply y]
-  exact Algebra.norm_eq_of_algEquiv B.tensorEquiv _
-
-theorem idelicNorm_range_eq_std (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) :
-    B.idelicNorm.range =
-      (Units.map (Algebra.norm (AdeleRing (𝓞 K) K) :
-        ((AdeleRing (𝓞 K) K) ⊗[K] L) →* AdeleRing (𝓞 K) K)).range := by
-  letI := B.β.toAlgebra
-  ext x
-  constructor
-  · rintro ⟨u, rfl⟩
-    let e : AdeleRing (𝓞 L) L ≃* ((AdeleRing (𝓞 K) K) ⊗[K] L) :=
-      (B.tensorEquiv.symm : AdeleRing (𝓞 L) L ≃ₐ[AdeleRing (𝓞 K) K] _).toRingEquiv.toMulEquiv
-    refine ⟨Units.mapEquiv e u, Units.ext ?_⟩
-    show Algebra.norm (AdeleRing (𝓞 K) K) (B.tensorEquiv.symm (u : AdeleRing (𝓞 L) L)) =
-      B.adelicNorm (u : AdeleRing (𝓞 L) L)
-    exact (adelicNorm_eq_norm_symm B _).symm
-  · rintro ⟨w, rfl⟩
-    let e' : ((AdeleRing (𝓞 K) K) ⊗[K] L) ≃* AdeleRing (𝓞 L) L :=
-      (B.tensorEquiv : _ ≃ₐ[AdeleRing (𝓞 K) K] AdeleRing (𝓞 L) L).toRingEquiv.toMulEquiv
-    refine ⟨Units.mapEquiv e' w, Units.ext ?_⟩
-    show B.adelicNorm (B.tensorEquiv (w : (AdeleRing (𝓞 K) K) ⊗[K] L)) =
-      Algebra.norm (AdeleRing (𝓞 K) K) (w : (AdeleRing (𝓞 K) K) ⊗[K] L)
-    rw [adelicNorm_eq_norm_symm B]
-    exact congrArg _ (B.tensorEquiv.symm_apply_apply _)
-
-theorem idelicNorm_range_eq (B B' : AdeleBaseChange (𝓞 K) K (𝓞 L) L) :
-    B.idelicNorm.range = B'.idelicNorm.range :=
-  (idelicNorm_range_eq_std B).trans (idelicNorm_range_eq_std B').symm
-
-theorem adelicNorm_β (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) (x : AdeleRing (𝓞 K) K) :
-    B.adelicNorm (B.β x) = x ^ Module.finrank K L := by
-  letI := B.β.toAlgebra
-  rw [adelicNorm_eq_norm_symm B]
-  have hx : B.tensorEquiv.symm (B.β x) = algebraMap (AdeleRing (𝓞 K) K) ((AdeleRing (𝓞 K) K) ⊗[K] L) x := by
-    apply B.tensorEquiv.injective
-    rw [AlgEquiv.apply_symm_apply, AlgEquiv.commutes]
-    rfl
-  rw [hx, Algebra.norm_algebraMap_of_basis
-      (Algebra.TensorProduct.basis (AdeleRing (𝓞 K) K) (Module.Free.chooseBasis K L)),
-    Module.finrank_eq_card_chooseBasisIndex]
-
-theorem idelicNorm_β (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) (u : (AdeleRing (𝓞 K) K)ˣ) :
-    B.idelicNorm (Units.map (B.β : AdeleRing (𝓞 K) K →* AdeleRing (𝓞 L) L) u) = u ^ Module.finrank K L :=
-  Units.ext (by
-    rw [Units.val_pow_eq_pow_val]
-    exact adelicNorm_β B (u : AdeleRing (𝓞 K) K))
 
 end R0
 

@@ -316,11 +316,6 @@ variable [NumberField K]
 theorem selectable_adeleRing : Selectable (AdeleRing (𝓞 K) K) :=
   selectable_prod (selectable_infiniteAdeleRing K) (selectable_finiteAdeleRing (R := 𝓞 K) (K := K))
 
-theorem exists_conj_adeleRing (M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))
-    (hM : IsUnit (M.trace ^ 2 - 4 * M.det)) (htr : N.trace = M.trace) (hdet : N.det = M.det) :
-    ∃ P : GL (Fin 2) (AdeleRing (𝓞 K) K), N = (P : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))⁻¹ * M * P :=
-  exists_conj_of_selectable (selectable_adeleRing K) M N hM htr hdet
-
 end Adele
 
 section Proper

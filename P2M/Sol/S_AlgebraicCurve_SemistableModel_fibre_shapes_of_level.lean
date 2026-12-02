@@ -21,23 +21,6 @@ variable {L : Type u} [Field L] {A : ValuationSubring L} {F : Type u'} [Field F]
   {xs : ∀ e, Place (IsLocalRing.ResidueField A) (Fbar (src e))} {xt : ∀ e, Place (IsLocalRing.ResidueField A) (Fbar (tgt e))}
   (M : SemistableModel A F Fbar C An src tgt xs xt)
 
-theorem pt_ne_genericPoint (P : Place L F) : M.pt P ≠ genericPoint M.X := fun h => by
-  have := @M.classify_bijective.1 (Sum.inr (Sum.inl P)) (Sum.inl ()) h
-  simp at this
-
-theorem gen_ne_genericPoint (i : ιV) : M.gen i ≠ genericPoint M.X := fun h => by
-  have := @M.classify_bijective.1 (Sum.inr (Sum.inr (Sum.inl i))) (Sum.inl ()) h
-  simp at this
-
-theorem sm_ne_genericPoint (i : ιV) (q : {Q : Place (IsLocalRing.ResidueField A) (Fbar i) // Q ∉ (C i).nodes}) :
-    M.sm i q ≠ genericPoint M.X := fun h => by
-  have := @M.classify_bijective.1 (Sum.inr (Sum.inr (Sum.inr (Sum.inl ⟨i, q⟩)))) (Sum.inl ()) h
-  simp at this
-
-theorem nd_ne_genericPoint (e₁ : ιE) : M.nd e₁ ≠ genericPoint M.X := fun h => by
-  have := @M.classify_bijective.1 (Sum.inr (Sum.inr (Sum.inr (Sum.inr e₁)))) (Sum.inl ()) h
-  simp at this
-
 theorem pt_ne_gen (P : Place L F) (i : ιV) : M.pt P ≠ M.gen i := fun h => by
   have := @M.classify_bijective.1 (Sum.inr (Sum.inl P)) (Sum.inr (Sum.inr (Sum.inl i))) h
   simp at this

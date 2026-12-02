@@ -345,10 +345,6 @@ theorem gaussRed_spec {f : ↥D.W₀} {x y : PowerSeries A} (h : Pres L ((f : �
     D.gaussRed f = toκ x / toκ y :=
   D.gaussRedFun_spec h
 
-theorem gaussRed_eq_zero_iff {f : ↥D.W₀} {x y : PowerSeries A} (h : Pres L ((f : ↥K) : LaurentSeries L) x y) :
-    D.gaussRed f = 0 ↔ x.map (residue A) = 0 := by
-  rw [D.gaussRed_spec h, div_eq_zero_iff, or_iff_left (toκ_ne_zero_of_pres h), toκ_eq_zero_iff]
-
 theorem gaussRed_mem (f : ↥D.W₀) :
     D.gaussRed f ∈ igusaFunctionFieldX1C (ResidueField A) M (overResidueField k D.hp0 D.hAp D.w) := by
   obtain ⟨x, y, h⟩ := D.exists_pres f

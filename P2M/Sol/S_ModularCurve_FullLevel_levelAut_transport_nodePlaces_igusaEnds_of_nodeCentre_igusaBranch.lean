@@ -440,15 +440,6 @@ theorem mem_maximalIdeal_iff {K : Type*} [Field K] (V : ValuationSubring K) {x :
     (⟨x, hx⟩ : ↥V) ∈ maximalIdeal ↥V ↔ x = 0 ∨ x⁻¹ ∉ V := by
   rw [← ValuationSubring.coe_mem_nonunits_iff, ValuationSubring.mem_nonunits_iff_or]
 
-theorem not_isUnit_of_mem_maximalIdeal {K : Type*} [Field K] (S : Subring K) (V : ValuationSubring K) (h : ∀ x ∈ S, x ∈ V)
-    {x : K} (hxS : x ∈ S) (hm : ∀ hxV : x ∈ V, (⟨x, hxV⟩ : ↥V) ∈ maximalIdeal ↥V) : ¬ IsUnit (⟨x, hxS⟩ : ↥S) := by
-  intro hu
-  let φ : ↥S →+* ↥V :=
-    { toFun := fun y => ⟨y.1, h y.1 y.2⟩, map_one' := rfl, map_mul' := fun _ _ => rfl, map_zero' := rfl,
-      map_add' := fun _ _ => rfl }
-  have h1 : IsUnit (φ ⟨x, hxS⟩) := hu.map φ
-  exact (IsLocalRing.mem_maximalIdeal _).mp (hm (h x hxS)) h1
-
 theorem eq_of_trace (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M']
     (A : ValuationSubring (AlgebraicClosure ℚ))
     (k₀ : IntermediateField ℚ (AlgebraicClosure ℚ)) (π₀ : ↥k₀) (hπ : (π₀ : (AlgebraicClosure ℚ)) ∈ A)

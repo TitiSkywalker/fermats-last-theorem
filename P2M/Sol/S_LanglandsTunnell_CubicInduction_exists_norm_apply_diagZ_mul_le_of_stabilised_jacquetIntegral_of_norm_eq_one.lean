@@ -34,8 +34,6 @@ theorem one_lt_qR : (1 : ℝ) < qR p := by
   unfold qR
   exact_mod_cast HeightOneSpectrum.one_lt_absNorm p
 
-theorem qR_pos : (0 : ℝ) < qR p := lt_trans one_pos (one_lt_qR p)
-
 private theorem toAdd_unzero_exp (n : ℤ) (h : (WithZero.exp n : WithZero (Multiplicative ℤ)) ≠ 0) :
     Multiplicative.toAdd (WithZero.unzero h) = n :=
   rfl
@@ -61,10 +59,6 @@ theorem valued_zpow (ϖ : Fˣ) (hϖ : Valued.v (ϖ : F) = WithZero.exp (-1 : ℤ
 theorem ball_eq_setOf_le_valued {k : ℤ} {t : F} (hvt : Valued.v t = WithZero.exp k) :
     ball p k = {y : F | Valued.v y ≤ Valued.v t} := by
   rw [hvt]; rfl
-
-theorem isClosed_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsClosed (ball p k) := by
-  rw [ball_eq_setOf_le_valued p hvt]
-  exact AdelicLevel.isClosed_setOf_valued_le p t ht
 
 theorem isOpen_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsOpen (ball p k) := by
   rw [ball_eq_setOf_le_valued p hvt]
@@ -123,14 +117,6 @@ theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
   · refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
-
-theorem continuous_upperUnipotent2 : Continuous (upperUnipotent2 p) := by
-  rw [Units.continuous_iff]
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
 
 theorem diagonal2_coe' (a : Fin 2 → Fˣ) :
     ((diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F) = !![(a 0 : F), 0; 0, (a 1 : F)] := by

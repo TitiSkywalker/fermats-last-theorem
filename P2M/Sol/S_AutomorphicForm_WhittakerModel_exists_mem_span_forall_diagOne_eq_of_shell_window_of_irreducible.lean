@@ -198,8 +198,6 @@ theorem valued_varpi_pow (n : ℕ) : Valued.v (varpi p ^ n) = WithZero.exp (-(n 
 theorem natCast_natGenerator : ((natGenerator p : ℕ) : F) = varpi p := by
   rw [varpi, map_natCast]
 
-theorem primesEquiv_val : ((primesEquiv p : Nat.Primes) : ℕ) = natGenerator p := rfl
-
 theorem psiLocal_eq_one_iff (s : F) :
     NumberField.StandardAddChar.psiLocal ℚ p s = 1 ↔ Valued.v s ≤ 1 := by
   haveI : Fact (primesEquiv p : Nat.Primes).1.Prime := ⟨(primesEquiv p).2⟩
@@ -444,13 +442,6 @@ theorem kirillov_unipotent_translate {w : G₂ → ℂ} (hw : w ∈ cyc w₀) (x
   show w (diagOne y * unipotent x) = _
   rw [diagOne_mul_unipotent]
   exact law_of_mem_cyc w₀ unipotent ψ hlaw w hw _ _
-
-include hlaw in
-
-theorem kirillov_diagOne_translate (w : G₂ → ℂ) (t y : Fˣ) :
-    (fun g => w (g * diagOne t)) (diagOne y) = w (diagOne (y * t)) := by
-  show w (diagOne y * diagOne t) = _
-  rw [← map_mul]
 
 variable {w₁ : GL (Fin 2) (p.adicCompletion ℚ) → ℂ} (hw₁ : w₁ ∈ cyc w₀)
   {k : ℕ} (hk : ∀ x : p.adicCompletion ℚ, Valued.v x ≤ WithZero.exp (-(k : ℤ)) →

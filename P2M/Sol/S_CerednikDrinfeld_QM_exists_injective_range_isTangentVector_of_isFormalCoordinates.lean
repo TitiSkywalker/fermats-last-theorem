@@ -136,8 +136,6 @@ variable {B : Type} [CommRing B] (k : Type) [Field k] [Algebra B k]
 
 def aug : DualNumber k →ₐ[B] k := (TrivSqZeroExt.fstHom k k k).restrictScalars B
 
-theorem aug_apply (x : DualNumber k) : aug (B := B) k x = x.fst := rfl
-
 theorem aug_surjective : Function.Surjective (aug (B := B) k) := fun x => ⟨TrivSqZeroExt.inl x, rfl⟩
 
 def J : Ideal (DualNumber k) := RingHom.ker (aug (B := B) k).toRingHom
@@ -174,9 +172,6 @@ def augc : CommRingCat.of (DualNumber k) ⟶ CommRingCat.of k :=
 
 def algc : CommRingCat.of B ⟶ CommRingCat.of (DualNumber k ⧸ J (B := B) k) :=
   CommRingCat.ofHom (algebraMap B (DualNumber k ⧸ J (B := B) k))
-
-theorem specOver_quot_eq : Scheme.specOver (𝒪 := B) (DualNumber k ⧸ J (B := B) k) = Spec.map (algc (B := B) k) :=
-  rfl
 
 theorem specMap_qJc_comp_specOver :
     Spec.map (qJc (B := B) k) ≫ Scheme.specOver (𝒪 := B) (DualNumber k ⧸ J (B := B) k) =

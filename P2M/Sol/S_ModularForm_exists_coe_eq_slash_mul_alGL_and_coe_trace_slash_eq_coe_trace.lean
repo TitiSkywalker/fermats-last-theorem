@@ -125,13 +125,6 @@ theorem conj_alGL_mem (hHQ : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Q_dvd W) u = 1 �
       = W.alGL * Matrix.SpecialLinearGroup.mapGL ℝ γ * W.alGL⁻¹
     rw [hW, mul_inv_cancel_right]
 
-theorem le_conj_alGL (hHQ : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Q_dvd W) u = 1 → u ∈ H) :
-    Γ M H ≤ ConjAct.toConjAct W.alGL⁻¹ • Γ M H := by
-  intro x hx
-  rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, inv_inv,
-    ConjAct.toConjAct_smul]
-  exact conj_alGL_mem W hHQ hx
-
 def scalarGL : GL (Fin 2) ℝ :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![(Q : ℝ), 0; 0, (Q : ℝ)] (by
     rw [Matrix.det_fin_two_of]

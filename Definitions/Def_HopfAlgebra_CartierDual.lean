@@ -96,13 +96,6 @@ theorem dualComul_eq_of_dualDistrib_eq {φ : Module.Dual R A}
   apply (TensorProduct.dualDistribEquiv R A A).injective
   rw [dualDistribEquiv_apply_eq, dualDistribEquiv_apply_eq, dualDistrib_dualComul, h]
 
-theorem dualDistribEquiv_comp_dualComul :
-    (TensorProduct.dualDistribEquiv R A A).toLinearMap ∘ₗ dualComul R A =
-      (LinearMap.mul' R A).dualMap := by
-  refine LinearMap.ext fun φ => ?_
-  rw [LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, dualDistribEquiv_apply_eq,
-    dualDistrib_dualComul]
-
 end TransposeOfMul
 
 section UnitCounit
@@ -144,10 +137,6 @@ theorem dualUnit_eq_smul_counit (r : R) :
 
 theorem dualUnit_one : dualUnit R A 1 = Coalgebra.counit (R := R) (A := A) := by
   rw [dualUnit_eq_smul_counit, one_smul]
-
-theorem convOne_ofConv_eq_dualUnit_one :
-    ((1 : WithConv (Module.Dual R A))).ofConv = dualUnit R A 1 := by
-  rw [dualUnit_one, convOne_ofConv_eq_counit]
 
 end UnitCounit
 
@@ -562,11 +551,6 @@ theorem dualMul_antipode_lTensor_dualComul (φ : Module.Dual R A) :
     HopfAlgebra.mul_antipode_lTensor_comul_apply, Algebra.algebraMap_eq_smul_one, map_smul,
     smul_eq_mul, dualUnit_apply, dualCounit_apply]
 
-theorem dualHopfAxioms_of_finite_free : DualHopfAxioms R A where
-  toDualBialgebraAxioms := dualBialgebraAxioms_of_finite_free R A
-  mul_antipode_rTensor_comul := dualMul_antipode_rTensor_dualComul R A
-  mul_antipode_lTensor_comul := dualMul_antipode_lTensor_dualComul R A
-
 end HopfDischarge
 
 end
@@ -634,19 +618,6 @@ variable (R : Type u) (A : Type v) [CommRing R] [CommRing A] [Bialgebra R A]
     show dualMul R A (f ⊗ₜ[R] (0 : Module.Dual R A)) = 0
     rw [TensorProduct.tmul_zero, map_zero]
 
-theorem dualConvRing_one :
-    letI : Ring (Module.Dual R A) := dualConvRing R A;
-    (1 : Module.Dual R A) = Coalgebra.counit (R := R) (A := A) := rfl
-
-theorem dualConvRing_mul (f g : Module.Dual R A) :
-    letI : Ring (Module.Dual R A) := dualConvRing R A;
-    f * g = dualMul R A (f ⊗ₜ[R] g) := rfl
-
-theorem dualConvRing_mul_eq_convMul (f g : Module.Dual R A) :
-    letI : Ring (Module.Dual R A) := dualConvRing R A;
-    f * g = (WithConv.toConv f * WithConv.toConv g).ofConv :=
-  Eq.trans (dualConvRing_mul R A f g) (dualMul_tmul_eq_convMul R A f g)
-
 @[reducible] def dualConvCommRing [IsCocomm R A] : CommRing (Module.Dual R A) where
   __ := dualConvRing R A
   mul_comm f g := by
@@ -674,13 +645,6 @@ attribute [local instance] dualConvRing
   smul_def' := fun r f => (dualMul_dualUnit_tmul R A r f).symm
 
 attribute [local instance] dualConvAlgebra
-
-theorem dualConvAlgebra_algebraMap (r : R) :
-    algebraMap R (Module.Dual R A) r = dualUnit R A r := rfl
-
-theorem dualConvAlgebra_algebraMap_eq_smul_counit (r : R) :
-    algebraMap R (Module.Dual R A) r = r • Coalgebra.counit (R := R) (A := A) :=
-  (dualConvAlgebra_algebraMap R A r).trans (dualUnit_eq_smul_counit R A r)
 
 end AlgebraCarrier
 
@@ -721,12 +685,6 @@ theorem dualComul_dualMul_eq_mul (f g : Module.Dual R A) :
     (fun {f g} => dualCounit_dualMul R A f g)
     (dualComul_counit_eq_tensorOne R A)
     (fun {f g} => dualComul_dualMul_eq_mul R A f g)
-
-theorem dualBialgebraOfFiniteFree_toAlgebra :
-    (dualBialgebraOfFiniteFree R A).toAlgebra = dualConvAlgebra R A := rfl
-
-theorem dualBialgebraOfFiniteFree_toCoalgebra :
-    (dualBialgebraOfFiniteFree R A).toCoalgebra = dualCoalgebraOfFiniteFree R A := rfl
 
 end BialgebraPackage
 
@@ -787,10 +745,6 @@ theorem dualConv_mul'_antipode_lTensor_dualComul :
 
 attribute [local instance] dualHopfAlgebraOfFiniteFree
 
-theorem dualHopfAlgebraOfFiniteFree_antipode :
-    HopfAlgebra.antipode R (A := Module.Dual R A) =
-      (HopfAlgebra.antipode R (A := A)).dualMap := rfl
-
 end HopfPackage
 
 end
@@ -837,11 +791,6 @@ theorem comm_dualComul (φ : Module.Dual R A) :
   rw [dualDistrib_comm_dualComul_pairing, LinearMap.dualMap_apply, LinearMap.mul'_apply]
   exact congrArg φ (mul_comm b a)
 
-theorem comm_comp_dualComul :
-    (TensorProduct.comm R (Module.Dual R A) (Module.Dual R A)).toLinearMap ∘ₗ dualComul R A =
-      dualComul R A :=
-  LinearMap.ext fun φ => comm_dualComul R A φ
-
 theorem dualCoalgebraOfFiniteFree_isCocomm :
     letI : Coalgebra R (Module.Dual R A) := dualCoalgebraOfFiniteFree R A
     Coalgebra.IsCocomm R (Module.Dual R A) := by
@@ -868,25 +817,6 @@ attribute [local instance] dualConvCommRing dualConvAlgebra dualCoalgebraOfFinit
     (dualComul_counit_eq_tensorOne R A)
     (fun {f g} => dualComul_dualMul_eq_mul R A f g)
 
-theorem dualCommBialgebraOfFiniteFree_toAlgebra :
-    (dualCommBialgebraOfFiniteFree R A).toAlgebra = dualConvAlgebra R A := rfl
-
-theorem dualCommBialgebraOfFiniteFree_toCoalgebra :
-    (dualCommBialgebraOfFiniteFree R A).toCoalgebra = dualCoalgebraOfFiniteFree R A := rfl
-
-theorem dualCommBialgebraOfFiniteFree_eq_dualBialgebraOfFiniteFree :
-    dualCommBialgebraOfFiniteFree R A = dualBialgebraOfFiniteFree R A := rfl
-
-theorem dualCommBialgebraOfFiniteFree_isCocomm :
-    letI : Coalgebra R (Module.Dual R A) := (dualCommBialgebraOfFiniteFree R A).toCoalgebra
-    Coalgebra.IsCocomm R (Module.Dual R A) := by
-  letI : Coalgebra R (Module.Dual R A) := (dualCommBialgebraOfFiniteFree R A).toCoalgebra
-  refine ⟨LinearMap.ext fun φ => ?_⟩
-  simp only [LinearMap.comp_apply, LinearEquiv.coe_coe]
-  show TensorProduct.comm R (Module.Dual R A) (Module.Dual R A) (dualComul R A φ) =
-    dualComul R A φ
-  exact comm_dualComul R A φ
-
 end CommBialgebraPackage
 
 section CommHopfPackage
@@ -902,17 +832,7 @@ attribute [local instance] dualConvCommRing dualConvAlgebra dualCoalgebraOfFinit
   mul_antipode_rTensor_comul := dualConv_mul'_antipode_rTensor_dualComul R A
   mul_antipode_lTensor_comul := dualConv_mul'_antipode_lTensor_dualComul R A
 
-theorem dualCommHopfAlgebraOfFiniteFree_toBialgebra :
-    (dualCommHopfAlgebraOfFiniteFree R A).toBialgebra = dualCommBialgebraOfFiniteFree R A := rfl
-
-theorem dualCommHopfAlgebraOfFiniteFree_eq_dualHopfAlgebraOfFiniteFree :
-    dualCommHopfAlgebraOfFiniteFree R A = dualHopfAlgebraOfFiniteFree R A := rfl
-
 attribute [local instance] dualCommHopfAlgebraOfFiniteFree
-
-theorem dualCommHopfAlgebraOfFiniteFree_antipode :
-    HopfAlgebra.antipode R (A := Module.Dual R A) =
-      (HopfAlgebra.antipode R (A := A)).dualMap := rfl
 
 end CommHopfPackage
 
@@ -964,9 +884,6 @@ variable {R A}
 
 @[ext] theorem ext {φ ψ : CartierDual R A} (h : ∀ a, φ a = ψ a) : φ = ψ :=
   LinearMap.ext (M := A) (f := (φ : Module.Dual R A)) (g := (ψ : Module.Dual R A)) h
-
-theorem mul_def (φ ψ : CartierDual R A) :
-    φ * ψ = ofDual R A (dualMul R A (toDual R A φ ⊗ₜ[R] toDual R A ψ)) := rfl
 
 theorem mul_apply (φ ψ : CartierDual R A) (a : A) :
     (φ * ψ) a = TensorProduct.dualDistrib R A A (toDual R A φ ⊗ₜ[R] toDual R A ψ) (Coalgebra.comul a) :=
@@ -1028,9 +945,6 @@ theorem comul_pairing (φ : CartierDual R A) (a b : A) :
         (a ⊗ₜ[R] b) = φ (a * b) := by
   rw [comul_def]
   exact dualComul_pairing R A _ a b
-
-theorem comul_eq_dualComul (φ : CartierDual R A) :
-    (Coalgebra.comul (R := R) φ : CartierDual R A ⊗[R] CartierDual R A) = dualComul R A (toDual R A φ) := rfl
 
 theorem counit_eq_dualCounit (φ : CartierDual R A) : Coalgebra.counit (R := R) φ = dualCounit R A (toDual R A φ) := rfl
 

@@ -56,12 +56,6 @@ lemma stabilizes_ofTower (D : IdeleGaloisDescent R E L) {T : Set (HeightOneSpect
     (hD : D.StabilizesUnitIdeles T) : (ofTower E' D).StabilizesUnitIdeles T :=
   fun g x hx => hD (g.restrictScalars E) x hx
 
-lemma sClassAct_ofTower (D : IdeleGaloisDescent R E L) {T : Set (HeightOneSpectrum R)}
-    (hD : D.StabilizesUnitIdeles T) (g : L ≃ₐ[E'] L) (c : SIdeleClassGroup R L T) :
-    (ofTower E' D).sClassAct (stabilizes_ofTower D hD) g c = D.sClassAct hD (g.restrictScalars E) c := by
-  obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective c
-  rfl
-
 omit [Algebra E E'] [IsScalarTower E E' L] in
 
 def liftOfFix (σ : L ≃ₐ[E] L) (h : ∀ x : E', σ (algebraMap E' L x) = algebraMap E' L x) : L ≃ₐ[E'] L :=

@@ -32,10 +32,6 @@ def md (B : G2) : ℂ := ((modulus ((Matrix.GeneralLinearGroup.det B : Fˣ) : F)
 
 theorem md_def (B : G2) : md v B = ((modulus ((Matrix.GeneralLinearGroup.det B : Fˣ) : F) : ℝ) : ℂ) := rfl
 
-theorem md_ne_zero (B : G2) : md v B ≠ 0 := by
-  rw [md_def]
-  exact_mod_cast (modulus_pos (Matrix.GeneralLinearGroup.det B).ne_zero).ne'
-
 def cw (A : Fin 3 → G2) (Y : M23) : M23 := Matrix.of fun i k => ∑ i' : Fin 2, ((A k : G2) : Mat2) i i' * Y i' k
 
 theorem cw_def (A : Fin 3 → G2) (Y : M23) :

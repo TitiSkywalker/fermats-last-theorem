@@ -53,10 +53,6 @@ theorem pderiv_X_ne {σ : Type*} [DecidableEq σ] {i j : σ} (hij : i ≠ j) :
   have := congrArg (fun e => e i) h
   simp [hij.symm] at this
 
-theorem pderiv_C_mul {σ : Type*} (i : σ) (c : R) (f : MvPowerSeries σ R) :
-    MvPowerSeries.pderivLin i (MvPowerSeries.C c * f) = MvPowerSeries.C c * MvPowerSeries.pderivLin i f := by
-  rw [MvPowerSeries.pderiv_mul, pderiv_C, zero_mul, _root_.zero_add]
-
 theorem pderiv_unit_eq_derivative (f : PowerSeries R) :
     MvPowerSeries.pderivLin () f = PowerSeries.derivative R f := by
   ext n

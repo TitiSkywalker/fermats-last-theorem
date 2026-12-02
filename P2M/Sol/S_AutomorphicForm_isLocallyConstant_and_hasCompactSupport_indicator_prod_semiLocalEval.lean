@@ -40,23 +40,6 @@ theorem semiLocalEval_mem_semiLocalIntegers_iff (a : FiniteAdeleRing (𝓞 L) L)
   refine forall_congr' fun w => ?_
   rw [semiLocalHomeomorph_semiLocalEval, SetLike.mem_coe]
 
-theorem semiLocalComponent_apply (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)) (i j : Fin 2) :
-    (AutomorphicForm.semiLocalComponent K L v h : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) i j =
-      AutomorphicForm.semiLocalEval K L v ((h : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) i j) :=
-  rfl
-
-theorem semiLocalComponent_mem_iff (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
-    AutomorphicForm.semiLocalComponent K L v h ∈ AutomorphicForm.semiLocalIntegralSet K L v ↔
-      ∀ w : v.Extension (𝓞 L), AdelicLevel.finComponent (𝓞 L) L w.1 h ∈ AutomorphicForm.localIntegralSet L w.1 := by
-  rw [AutomorphicForm.semiLocalIntegralSet, AutomorphicForm.mem_integralUnitsSet]
-  simp only [← map_inv, semiLocalComponent_apply, semiLocalEval_mem_semiLocalIntegers_iff,
-    AutomorphicForm.mem_localIntegralSet, AdelicLevel.finComponent_apply]
-  constructor
-  · rintro ⟨h1, h2⟩ w
-    exact ⟨fun i j => h1 i j w, fun i j => h2 i j w⟩
-  · intro hw
-    exact ⟨fun i j w => (hw w).1 i j, fun i j w => (hw w).2 i j⟩
-
 theorem continuous_semiLocalEval : Continuous (AutomorphicForm.semiLocalEval K L v) := by
   have h1 : Continuous fun a : FiniteAdeleRing (𝓞 L) L =>
       (fun w : v.Extension (𝓞 L) => AdelicLevel.finAdeleEval (𝓞 L) L w.1 a) :=

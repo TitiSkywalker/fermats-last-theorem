@@ -187,10 +187,6 @@ section Comm
 variable {L : RelativeGroupLaw K f} {hc : L.IsCommutative} {ι : Type v} {c : ι → SchemeHomOver f f}
   {hcHom : ∀ j, IsHom L (c j)}
 
-theorem mem_commSubgroup {β : EndPt L hc} :
-    β ∈ commSubgroup L hc c hcHom ↔ IsHom L (β : SchemeHomOver f f) ∧ ∀ j, (c j) ⊚ (β : SchemeHomOver f f) = (β : SchemeHomOver f f) ⊚ (c j) :=
-  Iff.rfl
-
 abbrev EndAdd (L : RelativeGroupLaw K f) (hc : L.IsCommutative) (c : ι → SchemeHomOver f f)
     (hcHom : ∀ j, IsHom L (c j)) : Type u := Additive (commSubgroup L hc c hcHom)
 
@@ -317,10 +313,6 @@ def actTors (β : commSubgroup L hc c hcHom) : tors L hc ℓ →* tors L hc ℓ 
     apply Subtype.ext
     exact β.2.1 _ _ _
 
-theorem coe_actTors_apply (β : commSubgroup L hc c hcHom) (x : tors L hc ℓ) :
-    ofKPt ((actTors β x : tors L hc ℓ) : KPt L hc) = ofKPt (x : KPt L hc) ⊚ ofEndPt (β : EndPt L hc) :=
-  rfl
-
 def actHom : commSubgroup L hc c hcHom →* (tors L hc ℓ →* tors L hc ℓ) where
   toFun := actTors
   map_one' := by
@@ -332,8 +324,6 @@ def actHom : commSubgroup L hc c hcHom →* (tors L hc ℓ →* tors L hc ℓ) w
     change ofKPt (x : KPt L hc) ⊚ (L.mul f (ofEndPt (β : EndPt L hc)) (ofEndPt (γ : EndPt L hc))) =
       L.mul _ (ofKPt (x : KPt L hc) ⊚ ofEndPt (β : EndPt L hc)) (ofKPt (x : KPt L hc) ⊚ ofEndPt (γ : EndPt L hc))
     exact comp_mul L _ _ _
-
-theorem actHom_apply (β : commSubgroup L hc c hcHom) : actHom (ℓ := ℓ) β = actTors β := rfl
 
 def rho : EndAdd L hc c hcHom →+ Additive (tors L hc ℓ →* tors L hc ℓ) :=
   MonoidHom.toAdditive (actHom (ℓ := ℓ))

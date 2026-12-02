@@ -163,9 +163,6 @@ theorem heckeTlower_comp_coeff [NeZero M] (f : A →+ B) (φ : H1 M Hs A) :
   rw [heckeTlower_eq_coresAdd, heckeTlower_eq_coresAdd, ← coresAdd_comp]
   rfl
 
-theorem diamondRaw_comp_coeff (σ : Gamma0 M) (f : A →+ B) (φ : H1 M Hs A) :
-    diamondRaw M Hs B σ (f.comp φ) = f.comp (diamondRaw M Hs A σ φ) := rfl
-
 noncomputable def heckeTlowerL [NeZero M] (R : Type*) [CommRing R] [Module R A] :
     H1 M Hs A →ₗ[R] H1 M Hs A where
   toFun φ := heckeTlower M Hs ℓ A φ
@@ -242,10 +239,6 @@ theorem diamondRaw_diamondRaw_inv (σ : Gamma0 N) (φ : H1 N H A) :
     group
   rw [this]; rfl
 
-theorem diamondRaw_inv_diamondRaw (σ : Gamma0 N) (φ : H1 N H A) :
-    diamondRaw N H A σ⁻¹ (diamondRaw N H A σ φ) = φ := by
-  simpa only [inv_inv] using diamondRaw_diamondRaw_inv N H σ⁻¹ φ
-
 end FrickeDiamond
 
 section Parabolic
@@ -296,9 +289,6 @@ theorem wres_wres (x : ↥(P N H R)) : wres N H R (wres N H R x) = x :=
 
 theorem Dres_Dres_inv (σ : Gamma0 N) (x : ↥(P N H R)) : Dres N H R σ (Dres N H R σ⁻¹ x) = x :=
   Subtype.ext (diamondRaw_diamondRaw_inv N H σ (x : H1 N H R))
-
-theorem Dres_inv_Dres (σ : Gamma0 N) (x : ↥(P N H R)) : Dres N H R σ⁻¹ (Dres N H R σ x) = x :=
-  Subtype.ext (diamondRaw_inv_diamondRaw N H σ (x : H1 N H R))
 
 theorem Tlres_wres (q : ℕ) [NeZero q] (x : ↥(P N H R)) :
     Tlres N H R q (wres N H R x) = wres N H R (Tres N H R q x) := by

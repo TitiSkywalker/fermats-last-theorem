@@ -50,15 +50,6 @@ noncomputable def liftToImage {X Y Z : Rep.{u} k G} (f : X ⟶ Y) (h : Z ⟶ Y)
   Rep.ofHom ⟨LinearMap.codRestrict _ h.hom.toLinearMap hh,
     fun g => LinearMap.ext fun z => Subtype.ext (Rep.hom_comm_apply h g z)⟩
 
-theorem liftToImage_hom_apply_coe {X Y Z : Rep.{u} k G} (f : X ⟶ Y) (h : Z ⟶ Y)
-    (hh : ∀ z : Z, h.hom z ∈ LinearMap.range f.hom.toLinearMap) (z : Z) :
-    ((liftToImage f h hh).hom z : Y) = h.hom z := rfl
-
-theorem liftToImage_ι {X Y Z : Rep.{u} k G} (f : X ⟶ Y) (h : Z ⟶ Y)
-    (hh : ∀ z : Z, h.hom z ∈ LinearMap.range f.hom.toLinearMap) :
-    liftToImage f h hh ≫ RepImage.ι f = h :=
-  Rep.hom_ext (DFunLike.ext _ _ fun _ => rfl)
-
 theorem ihom_map_comp_preHom {A A' E₁ E₂ : Rep.{u} k G} (f : A ⟶ A') (φ : E₁ ⟶ E₂) :
     (ihom A').map φ ≫ Rep.preHom f E₂ = Rep.preHom f E₁ ≫ (ihom A).map φ :=
   Rep.hom_ext (DFunLike.ext _ _ fun x => LinearMap.ext fun a => rfl)
@@ -74,20 +65,9 @@ variable {G G' : Type} [Group G] [Group G'] (π : G' →* G) (B E : Rep ℤ G) (
 noncomputable abbrev homB : Rep.res π ((ihom B).obj E) ⟶ (ihom (Rep.res π B)).obj E' :=
   Rep.resIhom π B E ≫ (ihom (Rep.res π B)).map φ
 
-theorem homB_hom_apply (f : Rep.res π ((ihom B).obj E)) (b : B) :
-    LinearMap.toAddMonoidHom ((homB π B E E' φ).hom f) b = φ.hom (LinearMap.toAddMonoidHom (show (ihom B).obj E from f) b) := rfl
-
-theorem extInflF_hom_apply (f : Rep.res π ((ihom (Rep.free ℤ G B)).obj E)) (y : Rep.free ℤ G' (Rep.res π B)) :
-    LinearMap.toAddMonoidHom ((Rep.extInflF π B E E' φ).hom f) y =
-      φ.hom (LinearMap.toAddMonoidHom (show (ihom (Rep.free ℤ G B)).obj E from f) ((Rep.freeResMap π B).hom y)) := rfl
-
 theorem extInflR_hom_apply (f : Rep.res π ((ihom (Rep.relationModuleInt B)).obj E)) (y : Rep.relationModuleInt (Rep.res π B)) :
     LinearMap.toAddMonoidHom ((Rep.extInflR π B E E' φ).hom f) y =
       φ.hom (LinearMap.toAddMonoidHom (show (ihom (Rep.relationModuleInt B)).obj E from f) ((Rep.relationModuleInt.resMap π B).hom y)) := rfl
-
-theorem ι_resMap_apply (y : Rep.relationModuleInt (Rep.res π B)) :
-    (Rep.relationModuleInt.ι B).hom (show Rep.relationModuleInt B from (Rep.relationModuleInt.resMap π B).hom y) =
-      (Rep.freeResMap π B).hom ((Rep.relationModuleInt.ι (Rep.res π B)).hom y) := rfl
 
 theorem resMap_comp_ι :
     Rep.relationModuleInt.resMap π B ≫ (Rep.resFunctor π).map (Rep.relationModuleInt.ι B) =
@@ -113,10 +93,6 @@ noncomputable def homQ : Rep.res π (Rep.defectQ B E) ⟶ Rep.defectQ (Rep.res �
   RepImage.map ((Rep.resFunctor π).map (Rep.preι B E)) (Rep.preι (Rep.res π B) E')
     (Rep.extInflF π B E E' φ) (Rep.extInflR π B E E' φ) (extInflF_comp_preι π B E E' φ)
 
-theorem homQ_hom_apply_coe (y : Rep.res π (Rep.defectQ B E)) :
-    ((homQ π B E E' φ).hom y : (ihom (Rep.relationModuleInt (Rep.res π B))).obj E') =
-      (Rep.extInflR π B E E' φ).hom (show Rep.defectQ B E from y).1 := rfl
-
 theorem homQ_comp_f :
     homQ π B E E' φ ≫ (Rep.homSeq₂ (Rep.res π B) E').f = (Rep.resFunctor π).map (Rep.homSeq₂ B E).f ≫ Rep.extInflR π B E E' φ :=
   Rep.hom_ext (DFunLike.ext _ _ fun _ => rfl)
@@ -129,9 +105,6 @@ noncomputable def lamQ : Rep.res π ((ihom (Rep.relationModuleInt B)).obj E) ⟶
   liftToImage (Rep.preι (Rep.res π B) E') (Rep.extInflR π B E E' φ) (fun f =>
     (RepCokernel.π_hom_apply_eq_zero_iff _ _).1 (congrArg (fun ψ => ψ.hom f)
       (Rep.extInflR_comp_homSeqTwo_g_eq_zero_of_forall_exists_eq_smul π B E E' φ p hB hφ)))
-
-theorem lamQ_comp_f : lamQ π B E E' φ hB hφ ≫ (Rep.homSeq₂ (Rep.res π B) E').f = Rep.extInflR π B E E' φ :=
-  liftToImage_ι _ _ _
 
 noncomputable def eta (x : groupCohomology ((ihom (Rep.relationModuleInt B)).obj E) 1) :
     groupCohomology (Rep.defectQ (Rep.res π B) E') 1 :=
@@ -279,10 +252,6 @@ theorem freeResMap_comp (B : Rep.{u} k G) :
     Rep.freeResMap (π.comp π') B = Rep.freeResMap π' (Rep.res π B) ≫ (Rep.resFunctor π').map (Rep.freeResMap π B) :=
   Rep.free_ext k G'' _ _ _ (fun b => by simp [Rep.freeResMap, Rep.resMap])
 
-theorem resIhom_comp (R X : Rep.{u} k G) :
-    Rep.resIhom (π.comp π') R X = (Rep.resFunctor π').map (Rep.resIhom π R X) ≫ Rep.resIhom π' (Rep.res π R) (Rep.res π X) :=
-  Rep.hom_ext (DFunLike.ext _ _ fun _ => rfl)
-
 end transGeneral
 
 section trans
@@ -328,23 +297,6 @@ end KD
 namespace KDC
 
 open NumberField.SUnits
-
-lemma finite_placesAbove (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F]
-    (Sℚ : Finset (HeightOneSpectrum (𝓞 ℚ))) : Finite (placesAbove ℚ ↥F Sℚ) := by
-  have hfib : ∀ v : HeightOneSpectrum (𝓞 ℚ),
-      {w : HeightOneSpectrum (𝓞 ↥F) | w.under (𝓞 ℚ) = v}.Finite := by
-    intro v
-    haveI := v.isMaximal
-    have hinj : Set.InjOn (fun w : HeightOneSpectrum (𝓞 ↥F) => w.asIdeal)
-        ((fun w : HeightOneSpectrum (𝓞 ↥F) => w.asIdeal) ⁻¹' (v.asIdeal.primesOver (𝓞 ↥F))) :=
-      fun _ _ _ _ h => HeightOneSpectrum.ext h
-    refine ((IsDedekindDomain.primesOver_finite v.asIdeal (𝓞 ↥F)).preimage hinj).subset fun w hw => ?_
-    have hw' : w.under (𝓞 ℚ) = v := hw
-    exact ⟨w.isPrime, ⟨by rw [← hw']; rfl⟩⟩
-  have hsub : placesAbove ℚ ↥F Sℚ ⊆ ⋃ v ∈ (↑Sℚ : Set (HeightOneSpectrum (𝓞 ℚ))),
-      {w : HeightOneSpectrum (𝓞 ↥F) | w.under (𝓞 ℚ) = v} := fun w hw =>
-    Set.mem_biUnion ((mem_placesAbove ℚ ↥F Sℚ w).1 hw) rfl
-  exact ((Sℚ.finite_toSet.biUnion fun v _ => hfib v).subset hsub).to_subtype
 
 lemma exists_prime_natCast_mem (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F]
     (w : HeightOneSpectrum (𝓞 ↥F)) : ∃ q : ℕ, q.Prime ∧ ((q : ℕ) : 𝓞 ↥F) ∈ w.asIdeal := by
@@ -464,10 +416,6 @@ noncomputable def inclAdd (S : Finset Nat.Primes) (Sℚ : Finset (HeightOneSpect
   map_zero' := Subtype.ext (by simp; rfl)
   map_add' x y := Subtype.ext (by simp; rfl)
 
-theorem val_inclAdd (S : Finset Nat.Primes) (Sℚ : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hSℚ : (↑Sℚ : Set (HeightOneSpectrum (𝓞 ℚ))) = NumberField.placesOverPrimes ℚ (↑S : Set Nat.Primes)) [NumberField ↥L] [NumberField ↥L'] (e : sUnitsRep ℚ ↥L Sℚ) :
-    val ℚ ↥L' Sℚ (inclAdd L L' h S Sℚ hSℚ e) = Units.map (IntermediateField.inclusion h : ↥L →* ↥L') (val ℚ ↥L Sℚ e) := rfl
-
 noncomputable def sUnitsIncl (S : Finset Nat.Primes) (Sℚ : Finset (HeightOneSpectrum (𝓞 ℚ)))
     (hSℚ : (↑Sℚ : Set (HeightOneSpectrum (𝓞 ℚ))) = NumberField.placesOverPrimes ℚ (↑S : Set Nat.Primes)) [NumberField ↥L] [NumberField ↥L'] [Normal ℚ ↥L] :
     Rep.res (levelHom L L' h) (sUnitsRep ℚ ↥L Sℚ) ⟶ sUnitsRep ℚ ↥L' Sℚ :=
@@ -482,11 +430,6 @@ noncomputable def sUnitsIncl (S : Finset Nat.Primes) (Sℚ : Finset (HeightOneSp
       change (((IntermediateField.inclusion h) ((levelHom L L' h σ) (val ℚ ↥L Sℚ e : ↥L)) : ↥L') : AlgebraicClosure ℚ) =
         ((σ (IntermediateField.inclusion h (val ℚ ↥L Sℚ e : ↥L)) : ↥L') : AlgebraicClosure ℚ)
       exact levelHom_apply_coe L L' h σ _⟩
-
-theorem val_sUnitsIncl (S : Finset Nat.Primes) (Sℚ : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hSℚ : (↑Sℚ : Set (HeightOneSpectrum (𝓞 ℚ))) = NumberField.placesOverPrimes ℚ (↑S : Set Nat.Primes)) [NumberField ↥L] [NumberField ↥L'] [Normal ℚ ↥L] (e : sUnitsRep ℚ ↥L Sℚ) :
-    val ℚ ↥L' Sℚ ((sUnitsIncl L L' h S Sℚ hSℚ).hom e) =
-      Units.map (IntermediateField.inclusion h : ↥L →* ↥L') (val ℚ ↥L Sℚ e) := rfl
 
 theorem map_val_sUnitsIncl (S : Finset Nat.Primes) (Sℚ : Finset (HeightOneSpectrum (𝓞 ℚ)))
     (hSℚ : (↑Sℚ : Set (HeightOneSpectrum (𝓞 ℚ))) = NumberField.placesOverPrimes ℚ (↑S : Set Nat.Primes)) [NumberField ↥L] [NumberField ↥L'] [Normal ℚ ↥L] (e : sUnitsRep ℚ ↥L Sℚ) :
@@ -554,8 +497,6 @@ noncomputable def mkIhom (f : B →+ E) : (ihom B).obj E where
   toFun := f
   map_add' := f.map_add
   map_smul' n b := by simpa using map_intCast_smul f ℤ ℤ n b
-
-theorem mkIhom_apply (f : B →+ E) (b : B) : LinearMap.toAddMonoidHom (mkIhom B E f) b = f b := rfl
 
 end ihomEl
 

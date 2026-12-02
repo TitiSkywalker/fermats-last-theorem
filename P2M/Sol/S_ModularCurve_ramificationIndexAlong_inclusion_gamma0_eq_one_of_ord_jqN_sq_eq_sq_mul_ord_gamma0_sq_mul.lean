@@ -79,9 +79,6 @@ theorem ord_pow (f : F) (n : ℕ) : v.ord (f ^ n) = n * v.ord f := by
 theorem ord_neg (f : F) : v.ord (-f) = v.ord f := by
   simp only [AlgebraicCurve.Place.ord, Valuation.map_neg]
 
-theorem ord_sub_comm (f g : F) : v.ord (f - g) = v.ord (g - f) := by
-  rw [← neg_sub, ord_neg]
-
 theorem nonneg_add {f g : F} (hf : 0 ≤ v.ord f) (hg : 0 ≤ v.ord g) : 0 ≤ v.ord (f + g) := by
   by_cases hf0 : f = 0
   · simpa [hf0] using hg

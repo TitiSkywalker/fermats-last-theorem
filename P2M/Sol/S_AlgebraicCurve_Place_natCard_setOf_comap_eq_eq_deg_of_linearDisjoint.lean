@@ -61,11 +61,6 @@ theorem sub_mem_nonunits (B : ValuationSubring L) {x y : L} (hx : x ∈ B.nonuni
   rw [ValuationSubring.mem_nonunits_iff] at hx hy ⊢
   exact lt_of_le_of_lt (Valuation.map_sub _ x y) (max_lt hx hy)
 
-theorem add_mem_nonunits (B : ValuationSubring L) {x y : L} (hx : x ∈ B.nonunits)
-    (hy : y ∈ B.nonunits) : x + y ∈ B.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff] at hx hy ⊢
-  exact lt_of_le_of_lt (Valuation.map_add _ x y) (max_lt hx hy)
-
 theorem mul_mem_nonunits (B : ValuationSubring L) {b x : L} (hb : b ∈ B)
     (hx : x ∈ B.nonunits) : b * x ∈ B.nonunits := by
   rw [ValuationSubring.mem_nonunits_iff] at hx ⊢
@@ -757,9 +752,6 @@ def Nsub (v : Place k F₀) : Submodule k F₀ where
         ≤ 1 * v.toValuationSubring.valuation y := mul_le_mul_left hc _
       _ = v.toValuationSubring.valuation y := one_mul _
       _ < 1 := hy
-
-theorem mem_Nsub (v : Place k F₀) (y : F₀) : y ∈ Nsub v ↔ v.toValuationSubring.valuation y < 1 :=
-  Iff.rfl
 
 theorem linearIndependent_pow_theta (v : Place k F₀) (θ : v.toValuationSubring) :
     LinearIndependent k

@@ -50,9 +50,6 @@ namespace PackH
 section Lattice
 variable {ι : Type*} [Fintype ι]
 
-theorem proj_comp_subtype_eq_crossingCoord (s₀ : ι) :
-    (LinearMap.proj s₀ : (ι → ℤ) →ₗ[ℤ] ℤ).comp (characterLattice ι).subtype = crossingCoord s₀ := by
-  ext γ; rfl
 end Lattice
 
 section Additivity

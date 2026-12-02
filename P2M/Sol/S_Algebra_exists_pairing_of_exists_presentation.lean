@@ -59,8 +59,6 @@ variable {𝒪 : Type u} [CommRing 𝒪] [IsLocalRing 𝒪] {n : ℕ} (f : Fin n
 
 noncomputable def fbar : Fin n → MvPowerSeries (Fin n) (ResidueField 𝒪) := fun i ↦ red n (f i)
 
-theorem fbar_apply (i : Fin n) : fbar f i = red n (f i) := rfl
-
 abbrev Fib : Type u := MvPowerSeries (Fin n) (ResidueField 𝒪) ⧸ Ideal.span (Set.range (fbar f))
 
 noncomputable def toFib₀ : MvPowerSeries (Fin n) 𝒪 →ₐ[𝒪] Fib f :=

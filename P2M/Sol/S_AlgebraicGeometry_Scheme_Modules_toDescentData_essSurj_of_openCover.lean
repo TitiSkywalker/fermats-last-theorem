@@ -174,14 +174,6 @@ theorem restrictFunctorCongr_rfl_hom_app {X' Y : Scheme.{u}} (f : X' ⟶ Y) [IsO
   simp
   rfl
 
-theorem restrictFunctorCongr_rfl_inv_app {X' Y : Scheme.{u}} (f : X' ⟶ Y) [IsOpenImmersion f] (M : Y.Modules) :
-    (restrictFunctorCongr (rfl : f = f)).inv.app M = 𝟙 _ := by
-  apply Scheme.Modules.hom_ext
-  intro U
-  change M.presheaf.map (eqToHom (rfl : f ''ᵁ U = f ''ᵁ U)).op = _
-  simp
-  rfl
-
 section CruxApp
 
 variable {Z' Z X₁ X₂ : Scheme.{u}} (e : Z' ⟶ Z) (f₁ : Z ⟶ X₁) (f₂ : Z ⟶ X₂)
@@ -282,30 +274,6 @@ theorem restrictFunctorIsoPullback_conj_pullHom {Z' Z X₁ X₂ : Scheme.{u}} (e
       ((restrictFunctorIsoPullback f₂).inv.app M₂).app (e ''ᵁ U) ≫
       ((restrictFunctorComp e f₂).inv.app M₂).app U) c3U).trans ?_
   rfl
-
-noncomputable def toRestrict {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X' : Scheme.{u}} (g : X' ⟶ Y) [IsOpenImmersion g]
-    (θ : (pullback g).obj L₁ ⟶ (pullback g).obj L₂) : L₁.restrict g ⟶ L₂.restrict g :=
-  (restrictFunctorIsoPullback g).hom.app L₁ ≫ θ ≫ (restrictFunctorIsoPullback g).inv.app L₂
-
-theorem toRestrict_injective {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X' : Scheme.{u}} (g : X' ⟶ Y) [IsOpenImmersion g] :
-    Function.Injective (toRestrict L₁ L₂ g) := by
-  intro θ θ' h
-  simpa [toRestrict, cancel_epi, cancel_mono] using h
-
-theorem toRestrict_map {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X' : Scheme.{u}} (g : X' ⟶ Y) [IsOpenImmersion g]
-    (t : L₁ ⟶ L₂) : toRestrict L₁ L₂ g ((pullback g).map t) = (restrictFunctor g).map t := by
-  simp [toRestrict]
-
-theorem toRestrict_pullHom {Y : Scheme.{u}} (L₁ L₂ : Y.Modules) {X₀ X₁ : Scheme.{u}} (h : X₀ ⟶ X₁) (g : X₁ ⟶ Y)
-    (k : X₀ ⟶ Y) [IsOpenImmersion h] [IsOpenImmersion g] [IsOpenImmersion k] (hk : h ≫ g = k)
-    (θ : (pullback g).obj L₁ ⟶ (pullback g).obj L₂) :
-    toRestrict L₁ L₂ k (Pseudofunctor.LocallyDiscreteOpToCat.pullHom (F := Mdl)
-        (X₁ := Y) (X₂ := Y) (M₁ := L₁) (M₂ := L₂) (f₁ := g) (f₂ := g) θ h k k hk hk) =
-      (restrictFunctorCongr hk.symm).hom.app L₁ ≫ (restrictFunctorComp h g).hom.app L₁ ≫
-        (restrictFunctor h).map (toRestrict L₁ L₂ g θ) ≫
-          (restrictFunctorComp h g).inv.app L₂ ≫ (restrictFunctorCongr hk).hom.app L₂ := by
-  simp only [toRestrict, Category.assoc]
-  exact restrictFunctorIsoPullback_conj_pullHom h g g k k hk hk L₁ L₂ θ
 
 end AlgebraicGeometry.Scheme.Modules.HomZar
 
@@ -470,8 +438,6 @@ theorem τ_self (i : ι) (O : Y.Opens) (hi : O ≤ U i) :
   erw [h, Category.id_comp]
   exact (restrictFunctorIsoPullback (incO U i O hi)).hom_inv_id_app (Dobj U D i)
 
-theorem ρ_self (i : ι) : (ρ U D i i).hom = 𝟙 ((Dobj U D i).restrict (p₁ U i i)) := τ_self U D i _ _
-
 theorem τ_comp (i j k : ι) (O : Y.Opens) (hi : O ≤ U i) (hj : O ≤ U j) (hk : O ≤ U k) :
     (τ U D i j O hi hj).hom ≫ (τ U D j k O hj hk).hom = (τ U D i k O hi hk).hom := by
   have h := D.hom_comp O.ι (incO U i O hi) (incO U j O hj) (incO U k O hk) (Y.homOfLE_ι hi) (Y.homOfLE_ι hj) (Y.homOfLE_ι hk)
@@ -528,9 +494,6 @@ noncomputable def gluedAb : (Opens Y)ᵒᵖ ⥤ Ab where
     apply AddCommGrpCat.ext; intro s; apply Subtype.ext; funext i
     simp
 
-theorem gluedAb_map_apply_coe {W W' : (Opens Y)ᵒᵖ} (h : W ⟶ W') (s : compatible U D W.unop) (i : ι) :
-    ((gluedAb U D).map h s).1 i = (P U D i).presheaf.map h (s.1 i) := rfl
-
 noncomputable def gluedPresheaf : Y.PresheafOfModules :=
   @PresheafOfModules.ofPresheaf _ _ _ (gluedAb U D)
     (fun W => show Module Γ(Y, W.unop) (compatible U D W.unop) from inferInstance)
@@ -568,8 +531,6 @@ theorem isSheaf_gluedPresheaf :
 
 noncomputable def glued : Y.Modules := ⟨gluedPresheaf U D, isSheaf_gluedPresheaf U D⟩
 
-theorem glued_presheaf_obj (W : Y.Opens) : ((glued U D).presheaf.obj (op W) : Type u) = compatible U D W := rfl
-
 noncomputable def projAb (k : ι) : gluedAb U D ⟶ (P U D k).presheaf where
   app W := AddCommGrpCat.ofHom
     { toFun := fun s => s.1 k, map_zero' := rfl, map_add' := fun _ _ => rfl }
@@ -577,9 +538,6 @@ noncomputable def projAb (k : ι) : gluedAb U D ⟶ (P U D k).presheaf where
 
 noncomputable def proj (k : ι) : glued U D ⟶ P U D k :=
   ⟨PresheafOfModules.homMk (M₁ := (glued U D).val) (M₂ := (P U D k).val) (projAb U D k) (fun W r s => rfl)⟩
-
-theorem proj_app (k : ι) (W : Y.Opens) (s : compatible U D W) :
-    (proj U D k).app W (show Γ(glued U D, W) from s) = s.1 k := rfl
 
 theorem presheaf_map_congr {X : Scheme.{u}} (M : X.Modules) {V V' : X.Opens} (f g : V' ⟶ V) (x : Γ(M, V)) :
     M.presheaf.map f.op x = M.presheaf.map g.op x := by rw [Subsingleton.elim f g]
@@ -644,9 +602,6 @@ theorem α_app (i j : ι) (W : Y.Opens) (x : Γ(P U D i, W)) :
     (α U D i j).app W x =
       (ρ U D i j).hom.app ((U i ⊓ U j).ι ⁻¹ᵁ W) ((Dobj U D i).presheaf.map (homOfLE (α_le U i j W)).op x) :=
   ConcreteCategory.congr_hom (α_app_hom U D i j W) x
-
-theorem restrictFunctor_map_app {X : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] {M N : Y.Modules} (t : M ⟶ N)
-    (V : X.Opens) : ((restrictFunctor f).map t).app V = t.app (f ''ᵁ V) := rfl
 
 theorem presheaf_map_injective_of_eq {X : Scheme.{u}} (M : X.Modules) {V V' : X.Opens} (e : V' = V) (h : V' ≤ V) :
     Function.Injective (M.presheaf.map (homOfLE h).op) := by
@@ -790,11 +745,6 @@ noncomputable def castComp {X₀ X₁ X₂ : Scheme.{u}} (e : X₀ ⟶ X₁) (a 
     (restrictFunctor a').obj M ⟶ (restrictFunctor e).obj ((restrictFunctor a).obj M) :=
   (restrictFunctorCongr w.symm).hom.app M ≫ (restrictFunctorComp e a).hom.app M
 
-noncomputable def castComp' {X₀ X₁ X₂ : Scheme.{u}} (e : X₀ ⟶ X₁) (a : X₁ ⟶ X₂) (a' : X₀ ⟶ X₂) [IsOpenImmersion e]
-    [IsOpenImmersion a] [IsOpenImmersion a'] (w : e ≫ a = a') (M : X₂.Modules) :
-    (restrictFunctor e).obj ((restrictFunctor a).obj M) ⟶ (restrictFunctor a').obj M :=
-  (restrictFunctorComp e a).inv.app M ≫ (restrictFunctorCongr w).hom.app M
-
 theorem castComp_app {X₀ X₁ X₂ : Scheme.{u}} (e : X₀ ⟶ X₁) (a : X₁ ⟶ X₂) (a' : X₀ ⟶ X₂) [IsOpenImmersion e]
     [IsOpenImmersion a] [IsOpenImmersion a'] (w : e ≫ a = a') (M : X₂.Modules) (V : X₀.Opens)
     (x : Γ(M, a' ''ᵁ V)) :
@@ -803,19 +753,6 @@ theorem castComp_app {X₀ X₁ X₂ : Scheme.{u}} (e : X₀ ⟶ X₁) (a : X₁
   have h := Φ_app e a a' w M V x
   rw [Φ_eq_congr_comp] at h
   exact h
-
-theorem castComp'_app {X₀ X₁ X₂ : Scheme.{u}} (e : X₀ ⟶ X₁) (a : X₁ ⟶ X₂) (a' : X₀ ⟶ X₂) [IsOpenImmersion e]
-    [IsOpenImmersion a] [IsOpenImmersion a'] (w : e ≫ a = a') (M : X₂.Modules) (V : X₀.Opens)
-    (x : Γ(M, a ''ᵁ (e ''ᵁ V))) :
-    (castComp' e a a' w M).app V x = (M.presheaf.map (eqToHom (image_comp_of_eq e a a' w V).symm).op x :
-      Γ(M, a' ''ᵁ V)) := by
-  have h1 := restrictFunctorComp_inv_app_app (U := V) e a M
-  have h2 := restrictFunctorCongr_hom_app_app (U := V) w M
-  refine (show _ = (Hom.app ((restrictFunctorCongr w).hom.app M) V)
-    ((Hom.app ((restrictFunctorComp e a).inv.app M) V) x) from rfl).trans ?_
-  refine (congrArg _ (ConcreteCategory.congr_hom h1 x)).trans ?_
-  refine (ConcreteCategory.congr_hom h2 _).trans ?_
-  exact (map_map _ _ _ _).trans (presheaf_map_congr _ _ _ _)
 
 theorem τ_hom_eq (i j : ι) (O : Y.Opens) (hi : O ≤ U i) (hj : O ≤ U j) : (τ U D i j O hi hj).hom =
     (restrictFunctorIsoPullback (incO U i O hi)).hom.app (Dobj U D i) ≫

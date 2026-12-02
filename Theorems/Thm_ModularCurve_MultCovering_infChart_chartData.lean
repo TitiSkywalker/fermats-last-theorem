@@ -11,10 +11,3 @@ set_option autoImplicit false
 
 open AlgebraicCurve IsLocalRing open ModularCurve hiding exists_uniform_window_smul_mem_integers_of_qCoeff_criterion_of_ne_zero open ModularCurve.MultCovering hiding infChart_def
 
-theorem ModularCurve.MultCovering.infChart_chartData {ι : Type} [Fintype ι] (p : ℕ) [Fact p.Prime]
-    (t : ι → ↥(modularFunctionFieldBar (1 * p))) (ht : ∀ l, t l ≠ 0) :
-    ∃ B : ℕ, ∀ (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-      [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A),
-      ∀ l : ι, ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ (p : AlgebraicClosure ℚ) ^ B * c ∈ A ∧
-        (p : AlgebraicClosure ℚ) ^ B * c⁻¹ ∈ A ∧
-        ∃ h : c • t l ∈ (infChart Γ).integers, (infChart Γ).residue ⟨c • t l, h⟩ ≠ 0 := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_infChart_chartData.solution

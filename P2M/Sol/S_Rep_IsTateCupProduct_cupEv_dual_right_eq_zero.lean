@@ -39,9 +39,6 @@ def toD (M W : Rep.{u} k G) (f : (M : Type u) →ₗ[k] W) : (ihom M).obj W := f
 @[scoped simp] theorem ofD_toD (M W : Rep.{u} k G) (f : (M : Type u) →ₗ[k] W) : ofD M W (toD M W f) = f := rfl
 @[scoped simp] theorem toD_ofD (M W : Rep.{u} k G) (f : (ihom M).obj W) : toD M W (ofD M W f) = f := rfl
 
-theorem ihom_map_hom_apply (M : Rep.{u} k G) {X Y : Rep.{u} k G} (φ : X ⟶ Y) (f : (ihom M).obj X) :
-    ((ihom M).map φ).hom f = toD M Y (φ.hom.toLinearMap ∘ₗ ofD M X f) := rfl
-
 noncomputable def ihomSC (M : Rep.{u} k G) (X : ShortComplex (Rep.{u} k G)) : ShortComplex (Rep.{u} k G) where
   X₁ := (ihom M).obj X.X₁
   X₂ := (ihom M).obj X.X₂
@@ -133,8 +130,6 @@ noncomputable def Zsc : ShortComplex (Rep ℤ G) where
     exact (AddCircle.coe_eq_zero_iff (1 : ℚ)).2 ⟨n, by simp⟩))
 
 theorem Zsc_f_apply (n : ℤ) : (Zsc G).f.hom n = (n : ℚ) := rfl
-theorem Zsc_g_apply (x : ℚ) : (Zsc G).g.hom x = (x : QZ) := rfl
-
 theorem Zsc_shortExact : (Zsc G).ShortExact := by
   refine shortExact_of_hom ?_ ?_ ?_
   · intro a b hab

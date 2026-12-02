@@ -231,9 +231,6 @@ def eEquiv : (↥(integralClosure (↥O) F) ⧸ centerQ O O' hO) ≃ₐ[IsLocalR
       rw [hcompat]
       exact congrArg _ (Subtype.ext (IsScalarTower.algebraMap_apply ↥O E F a).symm))
 
-omit [FiniteDimensional E F] in
-theorem eEquiv_apply (y) : eEquiv O O' hO hcompat y = eLift O O' hO y := rfl
-
 end galois
 
 end center

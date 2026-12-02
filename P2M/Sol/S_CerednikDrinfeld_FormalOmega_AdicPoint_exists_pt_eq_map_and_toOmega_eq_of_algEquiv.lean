@@ -18,9 +18,6 @@ theorem map_comp' {B₃ : Type} [CommRing B₃] [Algebra 𝒪 B₃] (f : B →�
     DeligneDatum.map π (g.comp f) d = DeligneDatum.map π g (DeligneDatum.map π f d) :=
   (Omega K₀ π).map_comp f g d
 
-theorem map_id' (d : DeligneDatum (K := K₀) π B) : DeligneDatum.map π (AlgHom.id 𝒪 B) d = d :=
-  (Omega K₀ π).map_id d
-
 theorem mem_lineBaseChange_iff_of_bijective (f : B →ₐ[𝒪] B') (hf : Function.Bijective f) (M : FullLattice 𝒪 K₀)
     (N : Submodule B (latticeBaseChange 𝒪 K₀ B M)) (v : latticeBaseChange 𝒪 K₀ B M) :
     LinearMap.rTensor (↥M.1) f.toLinearMap v ∈ lineBaseChange (K := K₀) f M N ↔ v ∈ N := by

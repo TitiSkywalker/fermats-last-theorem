@@ -111,9 +111,6 @@ theorem inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
 def transl (s : SchemeHomOver pt gN) : N ⟶ N :=
   (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).1
 
-theorem transl_over (s : SchemeHomOver pt gN) : transl LN s ≫ gN = gN :=
-  (LN.mul gN (const gN s) RelativeGroupLaw.idPoint).2
-
 theorem comp_transl {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t gN)
     (s : SchemeHomOver pt gN) : x.1 ≫ transl LN s = (LN.mul t (const t s) x).1 := by
   have h := LN.mul_natural gN t x.1 x.2 (const gN s) RelativeGroupLaw.idPoint
@@ -191,8 +188,6 @@ local notation "pt" => 𝟙 (Spec (CommRingCat.of k))
 def clS (H : Set (SchemeHomOver pt gN)) : Set N := (fun x => clpt x) '' H
 
 def Zcl (H : Set (SchemeHomOver pt gN)) : Closeds N := ⟨closure (clS H), isClosed_closure⟩
-
-theorem coe_Zcl (H : Set (SchemeHomOver pt gN)) : (Zcl H : Set N) = closure (clS H) := rfl
 
 def Zpts (H : Set (SchemeHomOver pt gN)) : Set (SchemeHomOver pt gN) := {x | clpt x ∈ (Zcl H : Set N)}
 
@@ -276,12 +271,6 @@ theorem mul_mem_Zpts (hc : LN.IsCommutative) {x y : SchemeHomOver pt gN} (hx : x
   show clpt (LN.mul pt x y) ∈ (Zcl H : Set N)
   rw [← transl_clpt]
   exact transl_image_Zcl_subset LN H mul_mem inv_mem hc hx ⟨clpt y, hy, rfl⟩
-
-include inv_mem in
-theorem inv_mem_Zpts {x : SchemeHomOver pt gN} (hx : x ∈ Zpts H) : LN.inv pt x ∈ Zpts H := by
-  show clpt (LN.inv pt x) ∈ (Zcl H : Set N)
-  rw [← invN_clpt, ← invN_image_Zcl LN H inv_mem]
-  exact ⟨clpt x, hx, rfl⟩
 
 end Closure
 
@@ -560,9 +549,6 @@ def lawZ : RelativeGroupLaw k (gZ H) where
 
 def ιZ' : SchemeHomOver (gZ H) gN := ⟨ιZ H, rfl⟩
 
-theorem comp_ιZ'_eq_toN {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of k)} (x : SchemeHomOver t (gZ H)) :
-    NeronModelInfra.schemeHomOverComp x (ιZ' H) = toN H x := rfl
-
 theorem toN_lawZ_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
     (x y : SchemeHomOver t (gZ H)) :
     toN H ((lawZ LN hc H one_mem mul_mem inv_mem).mul t x y) = LN.mul t (toN H x) (toN H y) :=
@@ -571,11 +557,6 @@ theorem toN_lawZ_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k))
 theorem exists_toN_eq {x : SchemeHomOver pt gN} (hx : x ∈ Zpts H) :
     ∃ z : SchemeHomOver pt (gZ H), toN H z = x :=
   ⟨⟨ratLift (Zcl H) x hx, ratLift_over (Zcl H) x hx⟩, Subtype.ext (ratLift_ι (Zcl H) x hx)⟩
-
-theorem toN_mem_Zpts (z : SchemeHomOver pt (gZ H)) : toN H z ∈ Zpts H := by
-  show (z.1 ≫ ιZ H) (IsLocalRing.closedPoint k) ∈ (Zcl H : Set N)
-  rw [Scheme.Hom.comp_apply]
-  exact redι_apply_mem _ _
 
 end SubgroupScheme
 

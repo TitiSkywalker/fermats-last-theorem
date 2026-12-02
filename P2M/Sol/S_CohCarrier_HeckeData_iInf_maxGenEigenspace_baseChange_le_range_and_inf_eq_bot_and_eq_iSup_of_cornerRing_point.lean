@@ -77,9 +77,6 @@ variable {𝒪 : Type} [CommRing 𝒪] {H : Type} [AddCommGroup H] [Module 𝒪 
   {k : Type} [Field k] [Algebra 𝒪 k] (D : CohCarrier.HeckeData 𝒪 H k)
   (Sp : IharaLemma.IdempotentSplitting ↥D.opSubalgebra)
 
-theorem opSubalgebra_smul_eq_apply (b : ↥D.opSubalgebra) (x : H) :
-    b • x = (b : Module.End 𝒪 H) x := rfl
-
 theorem isIdempotentElem_coe_e (i : Fin Sp.n) :
     IsIdempotentElem ((Sp.e i : ↥D.opSubalgebra) : Module.End 𝒪 H) := by
   have h := (Sp.idem i).eq
@@ -144,21 +141,6 @@ variable {𝒪 : Type} [CommRing 𝒪] {H : Type} [AddCommGroup H] [Module 𝒪 
   (Sp : IharaLemma.IdempotentSplitting ↥D.opSubalgebra)
   (F : Type) [CommRing F] [Algebra 𝒪 F]
 
-theorem sum_coe_e : ∑ j, ((Sp.e j : ↥D.opSubalgebra) : Module.End 𝒪 H) = 1 := by
-  have := congrArg (Subtype.val : ↥D.opSubalgebra → Module.End 𝒪 H) Sp.coi.complete
-  simpa using this
-
-theorem sum_baseChange_coe_e :
-    ∑ j, ((Sp.e j : ↥D.opSubalgebra) : Module.End 𝒪 H).baseChange F = 1 := by
-  have := congrArg (Module.End.baseChangeHom 𝒪 F H) (sum_coe_e D Sp)
-  simp [map_sum] at this
-  exact this
-
-theorem sum_baseChange_coe_e_apply (x : F ⊗[𝒪] H) :
-    ∑ j, (((Sp.e j : ↥D.opSubalgebra) : Module.End 𝒪 H).baseChange F) x = x := by
-  have := LinearMap.congr_fun (sum_baseChange_coe_e D Sp F) x
-  simpa using this
-
 theorem baseChange_coe_e_apply_mem_iInf (i : Fin Sp.n) (a : D.Gen → F) {x : F ⊗[𝒪] H}
     (hx : x ∈ ⨅ g : D.Gen, Module.End.maxGenEigenspace ((D.op g).baseChange F) (a g)) :
     (((Sp.e i : ↥D.opSubalgebra) : Module.End 𝒪 H).baseChange F) x ∈
@@ -182,29 +164,6 @@ theorem map_baseChange_coe_e_iInf_eq (i : Fin Sp.n) (a : D.Gen → F) :
     exact LinearMap.congr_fun (isIdempotentElem_baseChange_coe_e D Sp F i).eq x
   · rintro ⟨hy, hy'⟩
     exact ⟨y, hy, (mem_range_cornerSubtype_baseChange_iff D Sp F i y).mp hy'⟩
-
-theorem iInf_maxGenEigenspace_le_range_of_forall_ne (i₀ : Fin Sp.n) (a : D.Gen → F)
-    (h : ∀ j : Fin Sp.n, j ≠ i₀ →
-      (⨅ g : D.Gen, Module.End.maxGenEigenspace ((D.op g).baseChange F) (a g)) ⊓
-        LinearMap.range (((IharaLemma.cornerSubmodule (M := H) (Sp.e j)).subtype.restrictScalars 𝒪).baseChange F)
-          = ⊥) :
-    (⨅ g : D.Gen, Module.End.maxGenEigenspace ((D.op g).baseChange F) (a g)) ≤
-      LinearMap.range (((IharaLemma.cornerSubmodule (M := H) (Sp.e i₀)).subtype.restrictScalars 𝒪).baseChange F) := by
-  intro x hx
-  rw [mem_range_cornerSubtype_baseChange_iff]
-  have hzero : ∀ j : Fin Sp.n, j ≠ i₀ →
-      (((Sp.e j : ↥D.opSubalgebra) : Module.End 𝒪 H).baseChange F) x = 0 := fun j hj => by
-    have hmem : (((Sp.e j : ↥D.opSubalgebra) : Module.End 𝒪 H).baseChange F) x ∈
-        (⨅ g : D.Gen, Module.End.maxGenEigenspace ((D.op g).baseChange F) (a g)) ⊓
-          LinearMap.range (((IharaLemma.cornerSubmodule (M := H) (Sp.e j)).subtype.restrictScalars 𝒪).baseChange F) := by
-      rw [← map_baseChange_coe_e_iInf_eq]
-      exact ⟨x, hx, rfl⟩
-    rw [h j hj] at hmem
-    exact (Submodule.mem_bot F).mp hmem
-  calc (((Sp.e i₀ : ↥D.opSubalgebra) : Module.End 𝒪 H).baseChange F) x
-      = ∑ j, (((Sp.e j : ↥D.opSubalgebra) : Module.End 𝒪 H).baseChange F) x := by
-        rw [Finset.sum_eq_single i₀ (fun j _ hj => hzero j hj) (fun h' => absurd (Finset.mem_univ _) h')]
-    _ = x := sum_baseChange_coe_e_apply D Sp F x
 
 end CDecompAux
 
@@ -277,9 +236,6 @@ theorem cornerIncl_opCorner (i : Fin Sp.n) (g : D.Gen) (x : Corner D Sp i) :
 
 theorem cornerIncl_comp_opCorner (i : Fin Sp.n) (g : D.Gen) :
     cornerIncl D Sp i ∘ₗ opCorner D Sp i g = D.op g ∘ₗ cornerIncl D Sp i := rfl
-
-theorem cornerIncl_cornerProj (i : Fin Sp.n) (v : H) :
-    cornerIncl D Sp i (cornerProj D Sp i v) = (Sp.e i : ↥D.opSubalgebra) • v := rfl
 
 theorem cornerIncl_comp_cornerProj (i : Fin Sp.n) :
     cornerIncl D Sp i ∘ₗ cornerProj D Sp i = ((Sp.e i : ↥D.opSubalgebra) : Module.End 𝒪 H) := rfl

@@ -119,14 +119,6 @@ theorem isPadicLimit_wPartialSum_wSeries_of_forall_mem [IsAdicComplete (Ideal.sp
   rw [← Ideal.span_singleton_pow]
   exact Ideal.pow_le_pow_right hsN h1
 
-theorem exists_forall_wSeries_sub_wPartialSum_mem_pSub_of_forall_mem [IsAdicComplete (Ideal.span {(p : g)}) g]
-    (c : ℕ → g) (n : ℕ) (hc : ∀ k, n ≤ k → c k ∈ Ideal.span {(p : g)}) :
-    ∃ N : ℕ, ∀ n', N ≤ n' → wSeries p c - wPartialSum p c n' ∈ pSub p g := by
-  obtain ⟨N, hN⟩ := isPadicLimit_wPartialSum_wSeries_of_forall_mem p c n hc 1
-  refine ⟨N, fun n' hn' => ?_⟩
-  rw [← neg_sub]
-  exact neg_mem (hN n' hn')
-
 end Conv
 
 end Deformation.PLoc.EConv

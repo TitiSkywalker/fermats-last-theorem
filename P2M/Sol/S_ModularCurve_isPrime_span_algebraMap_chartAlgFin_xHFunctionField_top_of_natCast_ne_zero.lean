@@ -136,16 +136,6 @@ noncomputable def ratLocalizedAtToRing (p : ℕ) [Fact p.Prime]
     · have hn : ¬ p ∣ n := fun h => hy' ((Int.natCast_dvd_natCast.mpr h).neg_right)
       simpa using (hu n hn).neg)
 
-theorem ratLocalizedAtToRing_spec (p : ℕ) [Fact p.Prime]
-    (A : Type) [CommRing A] (hu : ∀ n : ℕ, ¬ p ∣ n → IsUnit (n : A)) (z : ℤ) :
-    ratLocalizedAtToRing p A hu (algebraMap ℤ _ z) = z := by
-  haveI : (Ideal.span {(p : ℤ)}).IsPrime :=
-    (Ideal.span_singleton_prime (by exact_mod_cast (Fact.out : p.Prime).ne_zero)).mpr
-      (Nat.prime_iff_prime_int.mp Fact.out)
-  haveI : IsLocalization.AtPrime (↥(GaloisRep.ratLocalizedAt p)) (Ideal.span {(p : ℤ)}) :=
-    GaloisRep.isLocalization_ratLocalizedAt (Fact.out : p.Prime)
-  simp [ratLocalizedAtToRing]
-
 theorem ringHom_ratLocalizedAt_ext (p : ℕ) [Fact p.Prime] {B : Type} [CommRing B]
     (f g : ↥(GaloisRep.ratLocalizedAt p) →+* B) : f = g := by
   haveI : (Ideal.span {(p : ℤ)}).IsPrime :=

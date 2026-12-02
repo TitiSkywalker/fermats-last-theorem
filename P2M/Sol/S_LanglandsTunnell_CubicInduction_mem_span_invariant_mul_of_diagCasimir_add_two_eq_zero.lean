@@ -432,9 +432,6 @@ theorem Kstd_smul_eq_admK_mul (i j a b : Fin 3) (p : admP) : Kstd i j a b • p 
   simp only [Kstd_apply, admK, Matrix.sub_apply, Matrix.single_apply, sub_smul, sub_mul, ite_smul, ite_mul,
     one_smul, zero_smul, one_mul, zero_mul]
 
-theorem Kstd_smul_eq_mul_admK (i j a b : Fin 3) (p : admP) : Kstd i j a b • p = p * admK i j a b := by
-  rw [Kstd_smul_eq_admK_mul, mul_comm]
-
 variable {W' : Type*} [AddCommGroup W'] [Module ℂ W']
 
 theorem isEqv_tripleMat (bW : Module.Basis (Fin 3 × Fin r) ℂ W') (ρ : Fin 3 → Fin 3 → (W' →ₗ[ℂ] W'))

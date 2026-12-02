@@ -155,11 +155,6 @@ theorem pexpo_injective (hq : 0 < q) : Function.Injective (pexpo S q) := by
   · exact hj
   · exact Nat.eq_of_mul_eq_mul_left hq hj
 
-theorem pexpo_add (n n' : ι →₀ ℕ) : pexpo S q (n + n') = pexpo S q n + pexpo S q n' := by
-  ext j
-  simp only [pexpo_apply, Finsupp.add_apply]
-  split_ifs <;> ring
-
 omit [Fintype ι] in
 theorem constantCoeff_pE (hq : 0 < q) (j : ι) : (pE (k := k) S q j).constantCoeff = 0 := by
   unfold pE
@@ -245,9 +240,6 @@ theorem subst_pE_pctr (hq : 0 < q) (f : MvPowerSeries ι k)
     push Not at hcon
     obtain ⟨n, hn⟩ := exists_pexpo_eq_of_forall_dvd (S := S) (q := q) m hcon
     exact h n hn
-
-theorem pctr_add (f g : MvPowerSeries ι k) : pctr S q (f + g) = pctr S q f + pctr S q g := by
-  ext n; simp [coeff_pctr]
 
 theorem pctr_smul (c : k) (f : MvPowerSeries ι k) : pctr S q (c • f) = c • pctr S q f := by
   ext n; simp [coeff_pctr]
@@ -484,13 +476,9 @@ theorem hβσ0 : ∀ j, (MvPowerSeries.map σ (D.β j)).constantCoeff = 0 := fun
 theorem hrho0 : ∀ j, (D.rho j).constantCoeff = 0 :=
   fun j => constantCoeff_subst_eq_zero D.hRs D.hR0 (D.hασ0 j)
 
-theorem hrhos : HasSubst D.rho := hasSubst_of_constantCoeff_zero D.hrho0
-
 theorem hpsiBar0 : ∀ i, (D.psiBar i).constantCoeff = 0 := fun i => by
   rw [psiBar, constantCoeff_pctr]
   exact constantCoeff_subst_eq_zero D.hαs D.hα0 (ψ.constantCoeff_eq_zero i)
-
-theorem hpsiBars : HasSubst D.psiBar := hasSubst_of_constantCoeff_zero D.hpsiBar0
 
 omit [CharP k p] in
 
@@ -707,16 +695,6 @@ theorem sum_coeff_β_mul_coeff_α (i l : Fin d) :
     (∑ m, coeff (Finsupp.single m 1) (D.β i) * coeff (Finsupp.single l 1) (D.α m)) = if i = l then 1 else 0 := by
   have h := linearPart_subst D.hα0 D.β
   rw [funext D.hαβ, linearPart_X] at h
-  have h2 := congrFun (congrFun h i) l
-  rw [Matrix.one_apply, Matrix.mul_apply] at h2
-  rw [h2]
-  rfl
-
-omit [CharP k p] [Φ.IsComm] in
-theorem sum_coeff_α_mul_coeff_β (i l : Fin d) :
-    (∑ m, coeff (Finsupp.single m 1) (D.α i) * coeff (Finsupp.single l 1) (D.β m)) = if i = l then 1 else 0 := by
-  have h := linearPart_subst D.hβ0 D.α
-  rw [funext D.hβα, linearPart_X] at h
   have h2 := congrFun (congrFun h i) l
   rw [Matrix.one_apply, Matrix.mul_apply] at h2
   rw [h2]
@@ -1050,12 +1028,6 @@ omit [CharP k p] in
 theorem linearPart_α_mul_β : linearPart D.α * linearPart D.β = 1 := by
   have h := linearPart_subst D.hβ0 D.α
   rw [funext D.hβα, linearPart_X] at h
-  exact h.symm
-
-omit [CharP k p] in
-theorem linearPart_β_mul_α : linearPart D.β * linearPart D.α = 1 := by
-  have h := linearPart_subst D.hα0 D.β
-  rw [funext D.hαβ, linearPart_X] at h
   exact h.symm
 
 theorem isUnit_det_linearPart_α_map : IsUnit ((linearPart D.α).map σ).det := by

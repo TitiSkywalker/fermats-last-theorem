@@ -45,26 +45,6 @@ namespace IsSchottky
 
 variable {𝒯}
 
-theorem stabilizer_dart_eq_bot (h : IsSchottky G 𝒯) (d : 𝒯.Dart) : stabilizer G d = ⊥ :=
-  le_bot_iff.mp ((stabilizer_dart_le 𝒯 d).trans (h.stabilizer_eq_bot d.fst).le)
-
-theorem stabWidth_eq_one (h : IsSchottky G 𝒯) (e : QuotEdge G 𝒯) : stabWidth G 𝒯 e = 1 := by
-  induction e using Quotient.inductionOn' with
-  | h d => rw [stabWidth_mk, h.stabilizer_dart_eq_bot d, Subgroup.card_bot]; rfl
-
-theorem quotientDegeneracyData_w (h : IsSchottky G 𝒯) (e : QuotEdge G 𝒯) : (quotientDegeneracyData G 𝒯).w e = 1 :=
-  h.stabWidth_eq_one e
-
-theorem isTreeLattice [Nonempty W] (h : IsSchottky G 𝒯) : IsTreeLattice G 𝒯 where
-  faithful := ⟨fun {g₁ g₂} hg => by
-    obtain ⟨w⟩ := ‹Nonempty W›
-    have : g₂⁻¹ * g₁ ∈ stabilizer G w := by rw [mem_stabilizer_iff, mul_smul, hg w, inv_smul_smul]
-    rw [h.stabilizer_eq_bot w, Subgroup.mem_bot] at this
-    exact (eq_of_inv_mul_eq_one this).symm⟩
-  finite_stabilizer w := by rw [h.stabilizer_eq_bot w]; infer_instance
-  finite_quotVert := h.finite_quotVert
-  finite_quotEdge := h.finite_quotEdge
-
 end IsSchottky
 
 namespace IsTreeLattice
@@ -154,10 +134,6 @@ theorem walkCycle_map_smulHom {u v : W} (g : G) (p : 𝒯.Walk u v) :
 theorem pathCycle_eq_walkCycle (hac : 𝒯.IsAcyclic) (v₀ : W) (g : G) (p : 𝒯.Path v₀ (g • v₀)) :
     pathCycle 𝒯 orb v₀ g = walkCycle 𝒯 orb (p : 𝒯.Walk v₀ (g • v₀)) := by
   rw [pathCycle, dif_pos p.1.reachable, hac.path_unique (somePath p.1.reachable) p]
-
-theorem pathCycle_of_not_reachable (v₀ : W) (g : G) (h : ¬𝒯.Reachable v₀ (g • v₀)) :
-    pathCycle 𝒯 orb v₀ g = 0 := by
-  rw [pathCycle, dif_neg h]
 
 end lemmas
 

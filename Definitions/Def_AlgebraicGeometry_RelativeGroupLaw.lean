@@ -181,13 +181,4 @@ def trivialRelativeGroupLaw (R : Type u) [CommRing R] :
     (subsingleton_schemeHomOver_of_isIso t (𝟙 (Spec (CommRingCat.of R)))).allEq _ _
   mul_natural := fun _ _ _ _ _ _ => rfl
 
-theorem relativeGroupLaw_pointwise_eq_of_isIso {R : Type u} [CommRing R] {A : Scheme.{u}}
-    (f : A ⟶ Spec (CommRingCat.of R)) [IsIso f]
-    (G G' : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (x y : SchemeHomOver t f) :
-    G.mul t x y = G'.mul t x y ∧ G.one t = G'.one t ∧ G.inv t x = G'.inv t x :=
-  ⟨(subsingleton_schemeHomOver_of_isIso t f).allEq _ _,
-    (subsingleton_schemeHomOver_of_isIso t f).allEq _ _,
-    (subsingleton_schemeHomOver_of_isIso t f).allEq _ _⟩
-
 end GoodReductionJacobian

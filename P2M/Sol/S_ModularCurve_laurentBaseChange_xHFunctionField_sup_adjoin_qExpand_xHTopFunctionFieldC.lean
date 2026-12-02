@@ -32,238 +32,6 @@ open CongruenceSubgroup Matrix
 theorem mem_Gamma0_iff_dvd (n : ℕ) (A : SL(2, ℤ)) : A ∈ Gamma0 n ↔ (n : ℤ) ∣ A 1 0 := by
   rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd]
 
-theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  simp [Gamma1_mem, ModularGroup.T]
-
-theorem T_mem_Gamma0 (n : ℕ) : ModularGroup.T ∈ Gamma0 n := by
-  simp [Gamma0_mem, ModularGroup.T]
-
-theorem T_zpow_mem_Gamma1 (M : ℕ) (j : ℤ) : ModularGroup.T ^ j ∈ Gamma1 M :=
-  Subgroup.zpow_mem _ (T_mem_Gamma1 M) j
-
-theorem T_zpow_mem_Gamma0 (n : ℕ) (j : ℤ) : ModularGroup.T ^ j ∈ Gamma0 n :=
-  Subgroup.zpow_mem _ (T_mem_Gamma0 n) j
-
-theorem T_mem_inf (M t : ℕ) : ModularGroup.T ∈ Gamma1 M ⊓ Gamma0 t :=
-  Subgroup.mem_inf.mpr ⟨T_mem_Gamma1 M, T_mem_Gamma0 t⟩
-
-theorem Gamma0_mul_inf_Gamma0_mul (M ℓ ℓ' : ℕ) (h : Nat.Coprime ℓ ℓ') :
-    Gamma0 (M * ℓ) ⊓ Gamma0 (M * ℓ') = Gamma0 (M * ℓ * ℓ') := by
-  ext A
-  rw [Subgroup.mem_inf, mem_Gamma0_iff_dvd, mem_Gamma0_iff_dvd, mem_Gamma0_iff_dvd]
-  constructor
-  · rintro ⟨ha, hb⟩
-    obtain ⟨k, hk⟩ := ha
-    rcases eq_or_ne M 0 with rfl | hM
-    · rw [hk]; simp
-    · have h2 : (M : ℤ) * ℓ' ∣ (M : ℤ) * (ℓ * k) := by
-        have : (A 1 0 : ℤ) = (M : ℤ) * (ℓ * k) := by rw [hk]; push_cast; ring
-        rw [← this]; exact_mod_cast hb
-      have h3 : (ℓ' : ℤ) ∣ (ℓ : ℤ) * k := (mul_dvd_mul_iff_left (by exact_mod_cast hM)).mp h2
-      obtain ⟨k', rfl⟩ := (Nat.isCoprime_iff_coprime.mpr h).symm.dvd_of_dvd_mul_left h3
-      exact ⟨k', by rw [hk]; push_cast; ring⟩
-  · intro hab
-    refine ⟨dvd_trans ?_ hab, dvd_trans ?_ hab⟩
-    · exact_mod_cast (dvd_mul_right (M * ℓ) ℓ')
-    · refine Int.natCast_dvd_natCast.mpr ⟨ℓ, by ring⟩
-
-theorem Gamma0_le_of_dvd {a b : ℕ} (h : a ∣ b) : Gamma0 b ≤ Gamma0 a := by
-  intro A hA
-  rw [mem_Gamma0_iff_dvd] at hA ⊢
-  exact dvd_trans (Int.natCast_dvd_natCast.mpr h) hA
-
-theorem exists_isCoprime_add_mul {c d : ℤ} (hcd : IsCoprime c d) (K : ℤ) (hK : K ≠ 0) :
-    ∃ j : ℤ, IsCoprime K (d + j * c) := by
-  classical
-  let P : Finset ℕ := K.natAbs.primeFactors.filter fun p => ¬ (p : ℤ) ∣ d
-  refine ⟨∏ p ∈ P, (p : ℤ), ?_⟩
-  set j : ℤ := ∏ p ∈ P, (p : ℤ) with hj
-  rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_eq_natAbs]
-  refine Nat.coprime_of_dvd fun p hp hpK hpd => ?_
-  have hpK' : (p : ℤ) ∣ K := Int.natCast_dvd.mpr hpK
-  have hpd' : (p : ℤ) ∣ d + j * c := Int.natCast_dvd.mpr hpd
-  have hpP : (p : ℤ) ∣ j ↔ ¬ (p : ℤ) ∣ d := by
-    constructor
-    · intro hpj
-      rw [hj] at hpj
-      obtain ⟨q, hqP, hpq⟩ :=
-        (Prime.dvd_finsetProd_iff (Int.prime_iff_natAbs_prime.mpr (by simpa using hp)) _).mp hpj
-      have hq := (Finset.mem_filter.mp hqP)
-      have hqprime : q.Prime := Nat.prime_of_mem_primeFactors hq.1
-      have : p = q := by
-        have h1 : (p : ℤ).natAbs ∣ (q : ℤ).natAbs := Int.natAbs_dvd_natAbs.mpr hpq
-        simp only [Int.natAbs_natCast] at h1
-        exact (Nat.prime_dvd_prime_iff_eq hp hqprime).mp h1
-      subst this
-      exact hq.2
-    · intro hnd
-      have hpmem : p ∈ P := by
-        refine Finset.mem_filter.mpr ⟨?_, hnd⟩
-        exact Nat.mem_primeFactors.mpr ⟨hp, hpK, Int.natAbs_ne_zero.mpr hK⟩
-      rw [hj]
-      exact Finset.dvd_prod_of_mem _ hpmem
-  by_cases hpc : (p : ℤ) ∣ c
-  ·
-    have hpd2 : (p : ℤ) ∣ d := by
-      have : (p : ℤ) ∣ d + j * c - j * c := dvd_sub hpd' (dvd_mul_of_dvd_right hpc _)
-      simpa using this
-    have hunit := hcd.isUnit_of_dvd' hpc hpd2
-    rw [Int.isUnit_iff_natAbs_eq, Int.natAbs_natCast] at hunit
-    exact hp.one_lt.ne' hunit
-  · by_cases hpdd : (p : ℤ) ∣ d
-    · have hpj : ¬ (p : ℤ) ∣ j := fun h' => (hpP.mp h') hpdd
-      have hpjc : ¬ (p : ℤ) ∣ j * c := fun h' =>
-        ((Int.prime_iff_natAbs_prime.mpr (by simpa using hp)).dvd_or_dvd h').elim hpj hpc
-      apply hpjc
-      have : (p : ℤ) ∣ d + j * c - d := dvd_sub hpd' hpdd
-      simpa using this
-    · have hpj : (p : ℤ) ∣ j := hpP.mpr hpdd
-      apply hpdd
-      have : (p : ℤ) ∣ d + j * c - j * c := dvd_sub hpd' (dvd_mul_of_dvd_left hpj _)
-      simpa using this
-
-theorem exists_mul_eq_of_mem_Gamma1 (M ℓ ℓ' : ℕ) [NeZero ℓ'] (hcop : Nat.Coprime ℓ ℓ')
-    {g : SL(2, ℤ)} (hg : g ∈ Gamma1 M) :
-    ∃ a ∈ Gamma1 M ⊓ Gamma0 (M * ℓ), ∃ b ∈ Gamma1 M ⊓ Gamma0 (M * ℓ'), g = a * b := by
-  classical
-
-  by_cases hℓ1 : ℓ = 1
-  · subst hℓ1
-    refine ⟨g, Subgroup.mem_inf.mpr ⟨hg, ?_⟩, 1, one_mem _, (mul_one g).symm⟩
-    rw [mul_one]
-    exact Gamma1_in_Gamma0 M hg
-
-  obtain ⟨u, v, huv⟩ : IsCoprime (ℓ : ℤ) (ℓ' : ℤ) := Nat.isCoprime_iff_coprime.mpr hcop
-  have hv : v ≠ 0 := by
-    rintro rfl
-    simp only [zero_mul, add_zero] at huv
-    have h1 : (ℓ : ℤ) ∣ 1 := ⟨u, by linarith⟩
-    have : ℓ = 1 := by
-      have := Int.eq_one_of_dvd_one (by positivity) h1
-      exact_mod_cast this
-    exact hℓ1 this
-
-  obtain ⟨hg00, hg11, hg10⟩ := (Gamma1_mem M g).mp hg
-  have hdet : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
-    have := Matrix.SpecialLinearGroup.det_coe g
-    rw [Matrix.det_fin_two] at this
-    linarith
-  have hM10 : (M : ℤ) ∣ g 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp hg10
-  obtain ⟨c', hc'⟩ := hM10
-
-  have hcd : IsCoprime (g 1 0) (g 1 1) := ⟨-g 0 1, g 0 0, by linarith⟩
-
-  have hK : (ℓ' : ℤ) * v ≠ 0 := mul_ne_zero (by exact_mod_cast NeZero.ne ℓ') hv
-  obtain ⟨j, hj⟩ := exists_isCoprime_add_mul hcd ((ℓ' : ℤ) * v) hK
-  set d' : ℤ := g 1 1 + j * g 1 0 with hd'
-
-  have hrs : IsCoprime ((ℓ' : ℤ) * v * g 1 0) d' := by
-    refine IsCoprime.mul_left hj ?_
-
-    obtain ⟨x, y, hxy⟩ := hcd
-    exact ⟨x - y * j, y, by rw [hd']; linear_combination hxy⟩
-  obtain ⟨x, y, hxy⟩ := hrs
-
-  let b₀ : SL(2, ℤ) := ⟨!![y, -x; (ℓ' : ℤ) * v * g 1 0, d'], by
-    rw [Matrix.det_fin_two_of]; linear_combination hxy⟩
-
-  let a : SL(2, ℤ) := ⟨!![g 0 0 * d' - (g 0 1 + j * g 0 0) * ((ℓ' : ℤ) * v * g 1 0),
-      g 0 0 * x + (g 0 1 + j * g 0 0) * y;
-      g 1 0 * d' - d' * ((ℓ' : ℤ) * v * g 1 0), g 1 0 * x + d' * y], by
-    rw [Matrix.det_fin_two_of]
-    have h2 : g 0 0 * d' - (g 0 1 + j * g 0 0) * g 1 0 = 1 := by rw [hd']; linear_combination hdet
-    linear_combination (x * ((ℓ' : ℤ) * v * g 1 0) + y * d') * h2 + hxy⟩
-  have hb₀T : b₀ * ModularGroup.T ^ (-j) ∈ Gamma1 M ⊓ Gamma0 (M * ℓ') := by
-    refine mul_mem (Subgroup.mem_inf.mpr ⟨?_, ?_⟩)
-      (Subgroup.mem_inf.mpr ⟨T_zpow_mem_Gamma1 M _, T_zpow_mem_Gamma0 _ _⟩)
-    · rw [Gamma1_mem]
-      refine ⟨?_, ?_, ?_⟩
-      · show ((y : ℤ) : ZMod M) = 1
-        have h1 : ((x * ((ℓ' : ℤ) * v * g 1 0) + y * d' : ℤ) : ZMod M) = 1 := by
-          rw [hxy]; simp
-        have h2 : ((g 1 0 : ℤ) : ZMod M) = 0 := hg10
-        have h3 : ((d' : ℤ) : ZMod M) = 1 := by
-          rw [hd']; push_cast; rw [h2, hg11]; ring
-        push_cast at h1
-        rw [h2, h3] at h1
-        simpa using h1
-      · show ((d' : ℤ) : ZMod M) = 1
-        rw [hd']; push_cast; rw [hg10, hg11]; ring
-      · show (((ℓ' : ℤ) * v * g 1 0 : ℤ) : ZMod M) = 0
-        push_cast; rw [hg10]; ring
-    · rw [mem_Gamma0_iff_dvd]
-      show ((M * ℓ' : ℕ) : ℤ) ∣ (ℓ' : ℤ) * v * g 1 0
-      rw [hc']
-      exact ⟨v * c', by push_cast; ring⟩
-  have ha : a ∈ Gamma1 M ⊓ Gamma0 (M * ℓ) := by
-    refine Subgroup.mem_inf.mpr ⟨?_, ?_⟩
-    · rw [Gamma1_mem]
-      have h2 : ((g 1 0 : ℤ) : ZMod M) = 0 := hg10
-      have h3 : ((d' : ℤ) : ZMod M) = 1 := by
-        rw [hd']; push_cast; rw [h2, hg11]; ring
-      refine ⟨?_, ?_, ?_⟩
-      · show ((g 0 0 * d' - (g 0 1 + j * g 0 0) * ((ℓ' : ℤ) * v * g 1 0) : ℤ) : ZMod M) = 1
-        push_cast; rw [h2, h3, hg00]; ring
-      · show ((g 1 0 * x + d' * y : ℤ) : ZMod M) = 1
-        have h1 : ((x * ((ℓ' : ℤ) * v * g 1 0) + y * d' : ℤ) : ZMod M) = 1 := by
-          rw [hxy]; simp
-        push_cast at h1 ⊢
-        rw [h2, h3] at h1 ⊢
-        linear_combination h1
-      · show ((g 1 0 * d' - d' * ((ℓ' : ℤ) * v * g 1 0) : ℤ) : ZMod M) = 0
-        push_cast; rw [h2]; ring
-    · rw [mem_Gamma0_iff_dvd]
-      show ((M * ℓ : ℕ) : ℤ) ∣ g 1 0 * d' - d' * ((ℓ' : ℤ) * v * g 1 0)
-      have : g 1 0 * d' - d' * ((ℓ' : ℤ) * v * g 1 0) = (M * ℓ : ℤ) * (c' * d' * u) := by
-        have h1 : (1 : ℤ) - ℓ' * v = u * ℓ := by linarith
-        rw [hc']
-        linear_combination (M : ℤ) * c' * d' * h1
-      rw [this]
-      exact ⟨c' * d' * u, by push_cast; ring⟩
-  refine ⟨a, ha, b₀ * ModularGroup.T ^ (-j), hb₀T, ?_⟩
-
-  have hgT : g * ModularGroup.T ^ j = a * b₀ := by
-    ext i j'
-    rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul,
-      ModularGroup.coe_T_zpow]
-    fin_cases i <;> fin_cases j' <;>
-      simp [a, b₀, Matrix.mul_apply, Fin.sum_univ_two]
-    · linear_combination (-(g 0 0 : ℤ)) * hxy
-    · linear_combination (-(g 0 1 + j * g 0 0 : ℤ)) * hxy
-    · linear_combination (-(g 1 0 : ℤ)) * hxy
-    · linear_combination (-d') * hxy - hd'
-  calc g = g * ModularGroup.T ^ j * ModularGroup.T ^ (-j) := by
-          rw [mul_assoc, ← _root_.zpow_add, add_neg_cancel, zpow_zero, mul_one]
-    _ = a * (b₀ * ModularGroup.T ^ (-j)) := by rw [hgT, mul_assoc]
-
-theorem relIndex_le_relIndex_inf (M ℓ ℓ' : ℕ) [NeZero M] [NeZero ℓ'] (hcop : Nat.Coprime ℓ ℓ') :
-    (Gamma1 M ⊓ Gamma0 (M * ℓ')).relIndex (Gamma1 M) ≤
-      (Gamma1 M ⊓ Gamma0 (M * ℓ')).relIndex (Gamma1 M ⊓ Gamma0 (M * ℓ)) := by
-  classical
-  set B := Gamma1 M ⊓ Gamma0 (M * ℓ') with hB
-  set A := Gamma1 M ⊓ Gamma0 (M * ℓ) with hA
-  have hle : A ≤ Gamma1 M := inf_le_left
-  let e := Subgroup.quotientSubgroupOfEmbeddingOfLE B hle
-  have hsurj : Function.Surjective e := by
-    intro q
-    induction q using QuotientGroup.induction_on with
-    | H g =>
-      obtain ⟨a, ha, b, hb, hgab⟩ := exists_mul_eq_of_mem_Gamma1 M ℓ ℓ' hcop g.2
-      refine ⟨QuotientGroup.mk ⟨a, ha⟩, ?_⟩
-      rw [Subgroup.quotientSubgroupOfEmbeddingOfLE_apply_mk]
-      apply QuotientGroup.eq.mpr
-      rw [Subgroup.mem_subgroupOf]
-      have : ((Subgroup.inclusion hle ⟨a, ha⟩)⁻¹ * g : ↥(Gamma1 M)) = ⟨b, hb.1⟩ := by
-        ext1
-        simp [hgab]
-      simp only [Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_inclusion]
-      rw [hgab, ← mul_assoc, inv_mul_cancel, one_mul]
-      exact hb
-  have hcard : Nat.card (↥A ⧸ B.subgroupOf A) = Nat.card (↥(Gamma1 M) ⧸ B.subgroupOf (Gamma1 M)) :=
-    Nat.card_eq_of_bijective e ⟨e.injective, hsurj⟩
-  show (B.subgroupOf (Gamma1 M)).index ≤ (B.subgroupOf A).index
-  rw [Subgroup.index, Subgroup.index, hcard]
-
 end X1LDGroups
 
 namespace X1LDField
@@ -276,19 +44,6 @@ theorem finite_extendScalars_of_relfinrank_ne_zero {A B : IntermediateField F E}
     (hAB : relfinrank A B ≠ 0) : FiniteDimensional A (extendScalars h) := by
   rw [relfinrank_eq_finrank_of_le h] at hAB
   exact Module.finite_of_finrank_pos (Nat.pos_of_ne_zero hAB)
-
-theorem relfinrank_sup_le {Q A B : IntermediateField F E} (hA : Q ≤ A) (hB : Q ≤ B)
-    (ha : relfinrank Q A ≠ 0) (hb : relfinrank Q B ≠ 0) :
-    relfinrank Q (A ⊔ B) ≤ relfinrank Q A * relfinrank Q B ∧ relfinrank Q (A ⊔ B) ≠ 0 := by
-  haveI := finite_extendScalars_of_relfinrank_ne_zero hA ha
-  haveI := finite_extendScalars_of_relfinrank_ne_zero hB hb
-  have hsup : extendScalars (le_sup_of_le_left hA : Q ≤ A ⊔ B) =
-      extendScalars hA ⊔ extendScalars hB := (extendScalars_sup hA hB).symm
-  rw [relfinrank_eq_finrank_of_le hA, relfinrank_eq_finrank_of_le hB,
-    relfinrank_eq_finrank_of_le (le_sup_of_le_left hA), hsup]
-  refine ⟨IntermediateField.finrank_sup_le _ _, ?_⟩
-  haveI := IntermediateField.finiteDimensional_sup (extendScalars hA) (extendScalars hB)
-  exact Module.finrank_pos.ne'
 
 theorem isIntegral_and_natDegree_minpoly_le {X' X : IntermediateField F E} (h : X' ≤ X) {x : E}
     (hx : IsIntegral X' x) :
@@ -371,10 +126,6 @@ theorem relfinrank_adjoin_simple_eq_finrank (F' : IntermediateField F E) (x : F'
   rw [hmap, hcomap, relfinrank_top_right] at h1
   exact h1.symm
 
-theorem transcendental_map {E' : Type*} [Field E'] [Algebra F E'] (f : E →ₐ[F] E')
-    {x : E} (hx : Transcendental F x) : Transcendental F (f x) := fun h =>
-  hx ((isAlgebraic_algHom_iff f f.injective).mp h)
-
 theorem transcendental_coe {F' : IntermediateField F E} {x : F'} (hx : Transcendental F x) :
     Transcendental F (x : E) :=
   (transcendental_algebraMap_iff (R := F) (S := F') (A := E)
@@ -397,9 +148,6 @@ def qExpAlg (ℓ : ℕ) [NeZero ℓ] : LaurentSeries K →ₐ[K] LaurentSeries K
 
 @[scoped simp]
 theorem qExpAlg_apply (ℓ : ℕ) [NeZero ℓ] (f : LaurentSeries K) : qExpAlg K ℓ f = qExpand K ℓ f :=
-  rfl
-
-theorem coe_qExpAlg (ℓ : ℕ) [NeZero ℓ] : (⇑(qExpAlg K ℓ) : LaurentSeries K → LaurentSeries K) = qExpand K ℓ :=
   rfl
 
 theorem adjoin_qExpand_image (ℓ : ℕ) [NeZero ℓ] (X : IntermediateField K (LaurentSeries K)) :

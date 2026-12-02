@@ -258,14 +258,6 @@ theorem toW_map_eR (a : GL (Fin 2) w.Completion) :
   apply Units.ext; ext i j
   exact (eR hw).symm_apply_apply _
 
-theorem wComp_iotaR (m : GL (Fin 2) ℝ) : wComp hw (iotaR hw m) = m := by
-  unfold wComp
-  rw [iotaR_apply, show adelicArchGLInclAt K w (toW hw m)
-      = adelicArchGLIncl K (archGLIncl K w (toW hw m)) from rfl,
-    glArch_adelicArchGLIncl, archComponent_archGLIncl_self]
-  apply Units.ext; ext i j
-  simp [Matrix.GeneralLinearGroup.map, RingHom.mapMatrix_apply, Matrix.map_apply]
-
 theorem archComponent_glArch_iotaR (m : GL (Fin 2) ℝ) :
     archComponent K w (glArch (𝓞 K) K (iotaR hw m)) = toW hw m := by
   rw [iotaR_apply, show adelicArchGLInclAt K w (toW hw m)
@@ -302,9 +294,6 @@ abbrev rot (θ : ℝ) : GL (Fin 2) ℝ :=
     (by rw [Matrix.det_fin_two_of, show Real.cos θ * Real.cos θ - Real.sin θ * -Real.sin θ
           = Real.cos θ ^ 2 + Real.sin θ ^ 2 by ring, Real.cos_sq_add_sin_sq]
         exact one_ne_zero)
-
-theorem rot_eq_rotAB (θ : ℝ) : rot θ = rotAB (Real.cos θ) (Real.sin θ) (Real.cos_sq_add_sin_sq θ) :=
-  rfl
 
 def coeff (h : GL (Fin 2) ℝ) : ℂ :=
   if 0 < ((Matrix.GeneralLinearGroup.det h : ℝˣ) : ℝ) then

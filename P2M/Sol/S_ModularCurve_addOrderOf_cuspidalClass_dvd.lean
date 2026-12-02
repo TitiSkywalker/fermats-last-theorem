@@ -114,8 +114,6 @@ theorem ord_zero (hmem : modularUnitSeries ℓ ∈ modularFunctionFieldFull ℓ)
 
 def jb : modularFunctionFieldBar ℓ := ⟨coeffEmb 𝕂 jq, coeffEmb_mem_laurentBaseChange 𝕂 (jq_mem_full ℓ)⟩
 
-theorem coe_jb : (jb ℓ : LaurentSeries 𝕂) = coeffEmb 𝕂 jq := rfl
-
 theorem isCusp_inf : IsCusp (jb ℓ) (cuspInftyBar ℓ) := isCusp_cuspInftyBar ℓ
 
 theorem isCusp_zero : IsCusp (jb ℓ) (cuspZeroBar ℓ) :=
@@ -178,11 +176,6 @@ theorem isPrincipal_smul_cuspidalDivisor : Divisor.IsPrincipal (((ℓ : ℤ) - 1
   ⟨ubar ℓ (modularUnitSeries_mem_modularFunctionFieldFull ℓ), ubar_ne_zero ℓ _,
     smul_cuspidalDivisor_apply ℓ _⟩
 
-theorem smul_cuspidalClass_eq_zero : ((ℓ : ℤ) - 1) • cuspidalClass ℓ = 0 := by
-  rw [cuspidalClass_def]
-  exact Pic0.zsmul_mk_eq_zero_of_isPrincipal _ _
-    (by rw [coe_cuspidalDivisor₀]; exact isPrincipal_smul_cuspidalDivisor ℓ)
-
 theorem addOrderOf_cuspidalClass_dvd : addOrderOf (cuspidalClass ℓ) ∣ ℓ - 1 := by
   have hℓ : ℓ.Prime := Fact.out
   rw [cuspidalClass_def]
@@ -190,70 +183,9 @@ theorem addOrderOf_cuspidalClass_dvd : addOrderOf (cuspidalClass ℓ) ∣ ℓ - 
   rw [coe_cuspidalDivisor₀, ← natCast_zsmul, Nat.cast_sub hℓ.one_le, Nat.cast_one]
   exact isPrincipal_smul_cuspidalDivisor ℓ
 
-theorem bar_eq_restrictScalars :
-    modularFunctionFieldBar ℓ =
-      (IntermediateField.adjoin (IntermediateField.adjoin 𝕂 ({jqModC 𝕂} : Set (LaurentSeries 𝕂)))
-        ({jqNModC 𝕂 ℓ} : Set (LaurentSeries 𝕂))).restrictScalars 𝕂 := by
-  have hℓ : ℓ.Prime := Fact.out
-  show laurentBaseChange 𝕂 (modularFunctionFieldFull ℓ) = _
-  rw [full_eq_of_prime hℓ, laurentBaseChange_modularFunctionField]
-  exact (adjoin_simple_adjoin_simple 𝕂 (jqModC 𝕂) (jqNModC 𝕂 ℓ)).symm
-
-theorem mem_bar_iff (x : LaurentSeries 𝕂) :
-    x ∈ modularFunctionFieldBar ℓ ↔ x ∈ 𝕂⟮jqModC 𝕂⟯⟮jqNModC 𝕂 ℓ⟯ := by
-  rw [bar_eq_restrictScalars ℓ, mem_restrictScalars]
-
-def jTr : (𝕂⟮jqModC 𝕂⟯⟮jqNModC 𝕂 ℓ⟯) ≃+* modularFunctionFieldBar ℓ where
-  toFun x := ⟨x, (mem_bar_iff ℓ _).mpr x.2⟩
-  invFun y := ⟨y, (mem_bar_iff ℓ _).mp y.2⟩
-  left_inv _ := rfl
-  right_inv _ := rfl
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-
-theorem coe_jTr (x : 𝕂⟮jqModC 𝕂⟯⟮jqNModC 𝕂 ℓ⟯) :
-    ((jTr ℓ x : modularFunctionFieldBar ℓ) : LaurentSeries 𝕂) = x := by
-  unfold jTr; rfl
-
-def e₁ : (𝕂⟮jb ℓ⟯ : IntermediateField 𝕂 (modularFunctionFieldBar ℓ)) ≃ₐ[𝕂] 𝕂⟮jqModC 𝕂⟯ :=
-  (liftAlgEquiv 𝕂⟮jb ℓ⟯).trans (equivOfEq (by rw [lift_adjoin_simple, coe_jb, coeffEmb_jq]))
-
-theorem coe_e₁ (x : (𝕂⟮jb ℓ⟯ : IntermediateField 𝕂 (modularFunctionFieldBar ℓ))) :
-    ((e₁ ℓ x : 𝕂⟮jqModC 𝕂⟯) : LaurentSeries 𝕂) = ((x : modularFunctionFieldBar ℓ) : LaurentSeries 𝕂) := by
-  unfold e₁; rfl
-
-theorem compat :
-    (algebraMap (𝕂⟮jb ℓ⟯ : IntermediateField 𝕂 (modularFunctionFieldBar ℓ)) (modularFunctionFieldBar ℓ)).comp
-        (e₁ ℓ).symm.toRingEquiv.toRingHom =
-      (jTr ℓ).toRingHom.comp (algebraMap (𝕂⟮jqModC 𝕂⟯) (𝕂⟮jqModC 𝕂⟯⟮jqNModC 𝕂 ℓ⟯)) := by
-  apply RingHom.ext
-  intro y
-  apply Subtype.ext
-  show ((((e₁ ℓ).symm y : (𝕂⟮jb ℓ⟯ : IntermediateField 𝕂 (modularFunctionFieldBar ℓ))) :
-      modularFunctionFieldBar ℓ) : LaurentSeries 𝕂) = ((jTr ℓ (algebraMap _ _ y) : modularFunctionFieldBar ℓ) :
-        LaurentSeries 𝕂)
-  rw [coe_jTr, ← coe_e₁, AlgEquiv.apply_symm_apply]
-  rfl
-
-theorem finiteDimensional_adjoin_jb :
-    FiniteDimensional (IntermediateField.adjoin 𝕂 ({jb ℓ} : Set (modularFunctionFieldBar ℓ)))
-      (modularFunctionFieldBar ℓ) := by
-  have hℓ : ℓ.Prime := Fact.out
-  obtain ⟨data⟩ := nonempty_modularPolynomialData_of_squarefree ℓ hℓ.squarefree hℓ.one_lt
-  haveI := finiteDimensional_adjoin_jqNModC 𝕂 data
-  exact Module.Finite.of_equiv_equiv (e₁ ℓ).symm.toRingEquiv (jTr ℓ) (compat ℓ)
-
 end DivUSol
 
 namespace BridgeSol
-
-theorem transcendental_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] (N : ℕ) [NeZero N] :
-    Transcendental L (⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L (jq_mem_full N)⟩ :
-      laurentBaseChange L (modularFunctionFieldFull N)) := by
-  intro h
-  apply transcendental_jqModC L
-  rw [← coeffEmb_jq]
-  exact h.algebraMap (A := LaurentSeries L)
 
 end BridgeSol
 

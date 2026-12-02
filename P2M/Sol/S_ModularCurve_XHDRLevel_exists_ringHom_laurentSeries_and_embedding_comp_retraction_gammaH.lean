@@ -206,12 +206,6 @@ theorem false_of_one_tmul_j_eq_pow {O : Type*} [CommRing O] [Algebra (R p) O] (j
   have hp1 : p = 1 := by exact_mod_cast Int.eq_one_of_dvd_one (by positivity) hdvd
   exact (Fact.out : p.Prime).one_lt.ne' hp1
 
-theorem one_tmul_natCast_mul (κ : Type) [Field κ] [CharP κ p] [Algebra (R p) κ]
-    {O : Type*} [CommRing O] [Algebra (R p) O] (c : O) :
-    (1 : κ) ⊗ₜ[R p] (((p : ℕ) : O) * c) = 0 := by
-  rw [show ((p : ℕ) : O) * c = ((p : ℕ) : R p) • c by rw [Algebra.smul_def, map_natCast],
-    ← TensorProduct.smul_tmul, Algebra.smul_def, mul_one, map_natCast, CharP.cast_eq_zero, TensorProduct.zero_tmul]
-
 theorem isDomain_tensor_chartAlgFin_gammaN
     (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
     (hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ)))

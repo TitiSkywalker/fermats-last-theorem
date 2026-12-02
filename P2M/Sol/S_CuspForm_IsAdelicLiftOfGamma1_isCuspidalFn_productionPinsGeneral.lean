@@ -54,10 +54,6 @@ theorem ratArch_mul (g g' : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) :
     LanglandsTunnell.ratArchGL2 (g * g') = LanglandsTunnell.ratArchGL2 g * LanglandsTunnell.ratArchGL2 g' := by
   rw [← ratArchHom_apply, ← ratArchHom_apply, ← ratArchHom_apply, map_mul]
 
-theorem ratArch_inv (g : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) :
-    LanglandsTunnell.ratArchGL2 g⁻¹ = (LanglandsTunnell.ratArchGL2 g)⁻¹ := by
-  rw [← ratArchHom_apply, ← ratArchHom_apply, map_inv]
-
 theorem ratArch_eq_one_of_glArch_eq_one {u : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)} (hu : glArch (𝓞 ℚ) ℚ u = 1) :
     LanglandsTunnell.ratArchGL2 u = 1 := by
   unfold LanglandsTunnell.ratArchGL2
@@ -81,76 +77,9 @@ theorem ratArch_globalPoints_mapGL (ε : SL(2, ℤ)) :
   rw [ratArch_globalPoints]
   exact Matrix.SpecialLinearGroup.map_mapGL (S := ℚ) (T := ℝ) ε
 
-theorem det_ratArch_globalPoints (γ : GL (Fin 2) ℚ) :
-    ((LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ γ)).det.val : ℝ) =
-      (((GeneralLinearGroup.det γ : ℚˣ) : ℚ) : ℝ) := by
-  rw [ratArch_globalPoints, GeneralLinearGroup.map_det, Units.coe_map, MonoidHom.coe_coe, eq_ratCast]
-
-theorem exists_algebraMap_eq_of_mem_integralFiniteAdeles {R : Type*} [CommRing R] [IsDedekindDomain R]
-    {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] {q : K}
-    (hq : algebraMap K (FiniteAdeleRing R K) q ∈ AdelicLevel.integralFiniteAdeles R K) :
-    ∃ r : R, algebraMap R K r = q := by
-  have h : ∀ v : HeightOneSpectrum R, v.valuation K q ≤ 1 := fun v => by
-    have h1 := hq v
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers,
-      show (algebraMap K (FiniteAdeleRing R K) q) v = ((q : K) : v.adicCompletion K) from rfl,
-      HeightOneSpectrum.valuedAdicCompletion_eq_valuation'] at h1
-    exact h1
-  exact HeightOneSpectrum.mem_integers_of_valuation_le_one K q h
-
-theorem exists_intCast_eq_of_mem_integralFiniteAdeles {q : ℚ}
-    (hq : algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) q ∈ AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ) :
-    ∃ n : ℤ, (n : ℚ) = q := by
-  obtain ⟨r, hr⟩ := exists_algebraMap_eq_of_mem_integralFiniteAdeles hq
-  exact ⟨Rat.ringOfIntegersEquiv r, by rw [← hr, Rat.ringOfIntegersEquiv_apply_coe]⟩
-
 theorem glFin_globalPoints_apply (γ : GL (Fin 2) ℚ) (i j : Fin 2) :
     (glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j
       = algebraMap ℚ (FiniteAdeleRing (𝓞 ℚ) ℚ) ((γ : Matrix (Fin 2) (Fin 2) ℚ) i j) := rfl
-
-theorem exists_mapGL_eq_of_mem_finiteIntegralGL2 {γ : GL (Fin 2) ℚ}
-    (hint : glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ) ∈ finiteIntegralGL2 (𝓞 ℚ) ℚ)
-    (hpos : 0 < ((Matrix.GeneralLinearGroup.det γ : ℚˣ) : ℚ)) :
-    ∃ δ : SL(2, ℤ), Matrix.SpecialLinearGroup.mapGL ℚ δ = γ := by
-  rw [mem_finiteIntegralGL2_iff] at hint
-  obtain ⟨hγ, hγinv⟩ := hint
-  have hγ' : ∀ i j, ∃ n : ℤ, (n : ℚ) = (γ : Matrix (Fin 2) (Fin 2) ℚ) i j := fun i j =>
-    exists_intCast_eq_of_mem_integralFiniteAdeles (by rw [← glFin_globalPoints_apply]; exact hγ i j)
-  have hγinv' : ∀ i j, ∃ n : ℤ, (n : ℚ) = ((γ⁻¹ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) i j :=
-    fun i j => exists_intCast_eq_of_mem_integralFiniteAdeles (by
-      rw [← glFin_globalPoints_apply, map_inv, map_inv]; exact hγinv i j)
-  choose a ha using hγ'
-  choose b hb using hγinv'
-  set A : Matrix (Fin 2) (Fin 2) ℤ := Matrix.of fun i j => a i j with hA
-  set B : Matrix (Fin 2) (Fin 2) ℤ := Matrix.of fun i j => b i j with hB
-  have hAmap : A.map (Int.castRingHom ℚ) = (γ : Matrix (Fin 2) (Fin 2) ℚ) := by
-    ext i j; simp [hA, ha]
-  have hBmap : B.map (Int.castRingHom ℚ) = ((γ⁻¹ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) := by
-    ext i j; simp [hB, hb]
-  have hAB : A * B = 1 := by
-    have hinj : Function.Injective fun M : Matrix (Fin 2) (Fin 2) ℤ => M.map (Int.castRingHom ℚ) :=
-      Matrix.map_injective (f := ⇑(Int.castRingHom ℚ)) Int.cast_injective
-    apply hinj
-    dsimp only
-    rw [Matrix.map_mul, hAmap, hBmap, Matrix.map_one _ (map_zero _) (map_one _),
-      ← Units.val_mul, mul_inv_cancel, Units.val_one]
-  have hdetAB : A.det * B.det = 1 := by rw [← Matrix.det_mul, hAB, Matrix.det_one]
-  have hdetQ : ((A.det : ℤ) : ℚ) = ((Matrix.GeneralLinearGroup.det γ : ℚˣ) : ℚ) := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply, ← hAmap]
-    exact (RingHom.map_det (Int.castRingHom ℚ) A)
-  have hdetA : A.det = 1 := by
-    rcases Int.eq_one_or_neg_one_of_mul_eq_one hdetAB with h1 | h1
-    · exact h1
-    · exfalso
-      rw [← hdetQ, h1] at hpos
-      norm_num at hpos
-  refine ⟨⟨A, hdetA⟩, ?_⟩
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  rw [Matrix.SpecialLinearGroup.mapGL_coe_matrix]
-  change (algebraMap ℤ ℚ) (A i j) = _
-  rw [← hAmap, Matrix.map_apply]
-  rfl
 
 theorem exists_eq_globalPoints_mul_mul_finEmbed_of_mem_finiteLevelOne {M : ℕ} (hM : M ≠ 0)
     (x : AdelicGL2 (𝓞 ℚ) ℚ) :
@@ -176,14 +105,6 @@ theorem exists_eq_globalPoints_mul_mul_finEmbed_of_mem_finiteLevelOne {M : ℕ} 
     group
 
 variable {M : ℕ}
-
-theorem apply_decomp {g : CuspForm (CongruenceSubgroup.Gamma0 M) 2} {φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ}
-    (hφg : g.IsAdelicLiftOf φ) {γ : GL (Fin 2) ℚ} {h : GL (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)}
-    {k : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)} (hh : glFin (𝓞 ℚ) ℚ h = 1)
-    (hpos : LanglandsTunnell.ratArchGL2 h ∈ GLPos (Fin 2) ℝ)
-    (hk : k ∈ finiteLevelOne (𝓞 ℚ) ℚ (AdelicDock.ratLevel M)) :
-    φ (globalPoints (𝓞 ℚ) ℚ γ * h * AdelicDock.finEmbed (𝓞 ℚ) ℚ k) = ((⇑g) ∣[(2 : ℤ)] LanglandsTunnell.ratArchGL2 h) UpperHalfPlane.I := by
-  rw [mul_assoc, hφg.left_inv, hφg.level_inv k hk, hφg.apply_eq h hh hpos]
 
 abbrev archPart (k : 𝔾) : 𝔾 := adelicArchGLIncl ℚ (glArch (𝓞 ℚ) ℚ k)
 
@@ -218,9 +139,6 @@ theorem archPart_mul_finPart (k : 𝔾) : archPart k * finPart k = k :=
 theorem archPart_mul_finPart_comm (k k' : 𝔾) : archPart k * finPart k' = finPart k' * archPart k :=
   eq_of_glArch_eq_of_glFin_eq (by rw [map_mul, map_mul, glArch_archPart, glArch_finPart, mul_one, one_mul])
     (by rw [map_mul, map_mul, glFin_archPart, glFin_finPart, one_mul, mul_one])
-
-theorem finPart_eq_self_of_glArch_eq_one {u : 𝔾} (hu : glArch (𝓞 ℚ) ℚ u = 1) : finPart u = u :=
-  eq_of_glArch_eq_of_glFin_eq (by rw [glArch_finPart, hu]) (glFin_finPart u)
 
 theorem ratArch_archPart (k : 𝔾) : LanglandsTunnell.ratArchGL2 (archPart k) = LanglandsTunnell.ratArchGL2 k := by
   unfold LanglandsTunnell.ratArchGL2

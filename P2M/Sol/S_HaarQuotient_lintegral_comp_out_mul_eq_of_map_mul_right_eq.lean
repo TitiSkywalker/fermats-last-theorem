@@ -79,8 +79,6 @@ def rtEquiv (H : Subgroup G) (k : G) : Q H ≃ᵐ Q H where
   measurable_toFun := measurable_rt H k
   measurable_invFun := measurable_rt H k⁻¹
 
-theorem rtEquiv_apply (H : Subgroup G) (k : G) (q : Q H) : rtEquiv H k q = rt H k q := rfl
-
 end HaarQuotientRightTranslate
 
 namespace HaarQuotientRightTranslate

@@ -49,55 +49,10 @@ noncomputable def bcComp (ρ : GaloisRepAdic A) (f : A →+* B) (hf : IsLocalHom
         ((ρ.ρ σ).baseChange C) (TensorProduct.AlgebraTensorModule.cancelBaseChange A B C C ρ.V x)
       exact cancel_naturality (ρ.ρ σ) x }
 
-theorem isUnramifiedAt_of_isEquiv {ρ₁ ρ₂ : GaloisRepAdic A} (h : ρ₁.IsEquiv ρ₂) {q : ℕ}
-    (hur : ρ₁.IsUnramifiedAt q) : ρ₂.IsUnramifiedAt q := by
-  obtain ⟨e⟩ := h
-  intro P hP τ hτ
-  apply LinearMap.ext
-  intro y
-  obtain ⟨x, rfl⟩ := e.toLinearEquiv.surjective y
-  rw [← e.map_apply, hur P hP τ hτ, Module.End.one_apply, Module.End.one_apply]
-
 variable {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
   [IsAdicComplete (IsLocalRing.maximalIdeal 𝒪) 𝒪]
   {ρbar : ResidualGaloisRep (IsLocalRing.ResidueField 𝒪)}
   {𝒟₀ 𝒟' : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A], GaloisRepAdic A → Prop}
-
-theorem isEquiv_baseChangeAlong_comp
-    (D₀ : DeformationRingData 𝒪 ρbar 𝒟₀) (D' : DeformationRingData 𝒪 ρbar 𝒟')
-    (θ : D'.R →ₐ[𝒪] D₀.R) (hθ : IsLocalHom (θ : D'.R →+* D₀.R))
-    (hθρ : (D'.ρ.baseChangeAlong (θ : D'.R →+* D₀.R) hθ).IsEquiv D₀.ρ)
-    (x₀ : D₀.R →ₐ[𝒪] 𝒪) (hx₀ : IsLocalHom (x₀ : D₀.R →+* 𝒪))
-    (hx' : IsLocalHom (x₀.comp θ : D'.R →+* 𝒪)) :
-    (D'.ρ.baseChangeAlong (x₀.comp θ : D'.R →+* 𝒪) hx').IsEquiv
-      (D₀.ρ.baseChangeAlong (x₀ : D₀.R →+* 𝒪) hx₀) := by
-  obtain ⟨e⟩ := hθρ
-  have hcomp : ((x₀ : D₀.R →+* 𝒪).comp (θ : D'.R →+* D₀.R)) = (x₀.comp θ : D'.R →+* 𝒪) :=
-    RingHom.ext fun _ => rfl
-  have hgf : IsLocalHom ((x₀ : D₀.R →+* 𝒪).comp (θ : D'.R →+* D₀.R)) := by rw [hcomp]; exact hx'
-  have h1 : (D'.ρ.baseChangeAlong (x₀.comp θ : D'.R →+* 𝒪) hx').IsEquiv
-      (D'.ρ.baseChangeAlong ((x₀ : D₀.R →+* 𝒪).comp (θ : D'.R →+* D₀.R)) hgf) := by
-    have key : ∀ (f g : D'.R →+* 𝒪) (hf : IsLocalHom f) (hg : IsLocalHom g), f = g →
-        (D'.ρ.baseChangeAlong f hf).IsEquiv (D'.ρ.baseChangeAlong g hg) := by
-      intro f g hf hg hfg
-      subst hfg
-      exact ⟨GaloisRepAdic.Equiv.refl _⟩
-    exact key _ _ hx' hgf hcomp.symm
-  obtain ⟨e1⟩ := h1
-  exact ⟨e1.trans ((bcComp D'.ρ (θ : D'.R →+* D₀.R) hθ (x₀ : D₀.R →+* 𝒪) hx₀ hgf).symm.trans
-    (e.baseChangeAlong (x₀ : D₀.R →+* 𝒪) hx₀))⟩
-
-theorem forall_inertia_apply_eq_one_comp
-    (D₀ : DeformationRingData 𝒪 ρbar 𝒟₀) (D' : DeformationRingData 𝒪 ρbar 𝒟')
-    (θ : D'.R →ₐ[𝒪] D₀.R) (hθ : IsLocalHom (θ : D'.R →+* D₀.R))
-    (hθρ : (D'.ρ.baseChangeAlong (θ : D'.R →+* D₀.R) hθ).IsEquiv D₀.ρ)
-    (x₀ : D₀.R →ₐ[𝒪] 𝒪) (hx₀ : IsLocalHom (x₀ : D₀.R →+* 𝒪))
-    (hx' : IsLocalHom (x₀.comp θ : D'.R →+* 𝒪)) {q : ℕ}
-    (hur : (D₀.ρ.baseChangeAlong (x₀ : D₀.R →+* 𝒪) hx₀).IsUnramifiedAt q) :
-    ∀ P : ValuationSubring (AlgebraicClosure ℚ), P.LiesOverPrime q →
-      ∀ τ ∈ P.inertiaSubgroupIn ℚ, (D'.ρ.baseChangeAlong (x₀.comp θ : D'.R →+* 𝒪) hx').ρ τ = 1 :=
-  isUnramifiedAt_of_isEquiv
-    ⟨(Classical.choice (isEquiv_baseChangeAlong_comp D₀ D' θ hθ hθρ x₀ hx₀ hx')).symm⟩ hur
 
 end WCOTXprime
 

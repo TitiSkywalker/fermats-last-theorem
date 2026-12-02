@@ -157,72 +157,11 @@ section Cyclotomic
 variable (p : ℕ) [Fact p.Prime] (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {p} ℚ L]
   (ζ : L) (hζ : IsPrimitiveRoot ζ p) [Algebra L (AlgebraicClosure ℚ)]
 
-include p in
-
-theorem restrict_gal (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ∃ s : L ≃ₐ[ℚ] L, ∀ l : L, σ (algebraMap L (AlgebraicClosure ℚ) l) = algebraMap L (AlgebraicClosure ℚ) (s l) := by
-  haveI : FiniteDimensional ℚ L := IsCyclotomicExtension.finiteDimensional ({p} : Set ℕ) ℚ L
-  haveI : IsGalois ℚ L := IsCyclotomicExtension.isGalois ({p} : Set ℕ) ℚ L
-  exact ⟨σ.restrictNormal L, fun l => (AlgEquiv.restrictNormal_commutes σ L l).symm⟩
-
-omit [Algebra L (AlgebraicClosure ℚ)] in
-include hζ in
-
-theorem gal_eq_one_of_apply_zeta (s : L ≃ₐ[ℚ] L) (hs : s ζ = ζ) : s = 1 := by
-  haveI : NeZero (p : L) := NeZero.charZero
-  apply AlgEquiv.coe_algHom_injective
-  refine (hζ.powerBasis ℚ).algHom_ext ?_
-  simpa [IsPrimitiveRoot.powerBasis_gen] using hs
-
-omit [IsCyclotomicExtension {p} ℚ L] in
-include hζ in
-
-theorem pow_of_forall_rootsOfUnity (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (s : L ≃ₐ[ℚ] L)
-    (hs : ∀ l : L, σ (algebraMap L (AlgebraicClosure ℚ) l) = algebraMap L (AlgebraicClosure ℚ) (s l))
-    (u : ℕ) (hu : ∀ ζ' : AlgebraicClosure ℚ, ζ' ^ p = 1 → σ ζ' = ζ' ^ u) :
-    s ζ = ζ ^ u ∧ ¬ p ∣ u := by
-  have hinj : Function.Injective (algebraMap L (AlgebraicClosure ℚ)) := (algebraMap L (AlgebraicClosure ℚ)).injective
-  have hζp : (algebraMap L (AlgebraicClosure ℚ) ζ) ^ p = 1 := by rw [← map_pow, hζ.pow_eq_one, map_one]
-  have key : algebraMap L (AlgebraicClosure ℚ) (s ζ) = algebraMap L (AlgebraicClosure ℚ) (ζ ^ u) := by
-    rw [← hs, hu _ hζp, map_pow]
-  refine ⟨hinj key, fun hpu => ?_⟩
-
-  have h1 : s ζ = 1 := by
-    rw [hinj key]; obtain ⟨c, rfl⟩ := hpu; rw [pow_mul, hζ.pow_eq_one, one_pow]
-  have hζ1 : ζ = 1 := by
-    have := congrArg s.symm h1
-    simpa using this
-  exact hζ.ne_one (Fact.out : p.Prime).one_lt hζ1
-
 end Cyclotomic
 
 section Places
 
 variable (Pl : ValuationSubring (AlgebraicClosure ℚ))
-
-theorem mem_of_mem_decompositionSubgroup (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (hσ : σ ∈ Pl.decompositionSubgroup ℚ) (x : AlgebraicClosure ℚ) (hx : x ∈ Pl) : σ x ∈ Pl := by
-  have h : σ • Pl = Pl := hσ
-  have : σ • x ∈ σ • Pl := ValuationSubring.smul_mem_pointwise_smul σ x Pl hx
-  rw [h] at this
-  exact this
-
-theorem inertiaSubgroupIn_le_decompositionSubgroup :
-    Pl.inertiaSubgroupIn ℚ ≤ Pl.decompositionSubgroup ℚ := by
-  rintro σ ⟨d, -, rfl⟩
-  exact d.2
-
-theorem residue_eq_of_mem_inertiaSubgroupIn (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (hσ : σ ∈ Pl.inertiaSubgroupIn ℚ) (x : AlgebraicClosure ℚ) (hx : x ∈ Pl) (hσx : σ x ∈ Pl) :
-    IsLocalRing.residue ↥Pl ⟨σ x, hσx⟩ = IsLocalRing.residue ↥Pl ⟨x, hx⟩ := by
-  obtain ⟨d, hd, rfl⟩ := Subgroup.mem_map.mp hσ
-  have hker : MulSemiringAction.toRingAut (Pl.decompositionSubgroup ℚ) (IsLocalRing.ResidueField ↥Pl) d = 1 := hd
-  have h1 : d • IsLocalRing.residue ↥Pl ⟨x, hx⟩ = IsLocalRing.residue ↥Pl ⟨x, hx⟩ := by
-    have := DFunLike.congr_fun hker (IsLocalRing.residue ↥Pl ⟨x, hx⟩)
-    simpa [MulSemiringAction.toRingAut_apply] using this
-  rw [← IsLocalRing.ResidueField.residue_smul] at h1
-  convert h1 using 2
-  all_goals first | rfl | skip
 
 end Places
 

@@ -348,12 +348,6 @@ def conjEquiv (δ δ₁ x : GL (Fin 2) (L ⊗[K] A)) (hx : δ₁ = x⁻¹ * δ *
     haveI := isTopologicalGroup_tensorGL K L A
     exact continuous_induced_rng.2 ((continuous_const.mul continuous_subtype_val).mul continuous_const)
 
-theorem conjEquiv_apply_val (δ δ₁ x : GL (Fin 2) (L ⊗[K] A)) (hx : δ₁ = x⁻¹ * δ * sigmaGL K L A σ x)
-    (t : twistedCentralizer K L A σ δ) :
-    ((conjEquiv K L A σ δ δ₁ x hx t : twistedCentralizer K L A σ δ₁) : GL (Fin 2) (L ⊗[K] A)) =
-      x⁻¹ * (t : GL (Fin 2) (L ⊗[K] A)) * x :=
-  rfl
-
 theorem transport (μ : @Measure (GL (Fin 2) (L ⊗[K] A)) (glBorelOf (L ⊗[K] A)))
     (hμ : ∀ g : GL (Fin 2) (L ⊗[K] A),
       @Measure.map _ _ (glBorelOf (L ⊗[K] A)) (glBorelOf (L ⊗[K] A)) (fun z => g * z) μ = μ)

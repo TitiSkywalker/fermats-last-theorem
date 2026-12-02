@@ -48,23 +48,6 @@ theorem mem_placesOf_iff {ℓ : ℕ} (hℓ : ℓ ≠ 0) (v : HeightOneSpectrum (
   rw [placesOf, dif_neg (span_natCast_ne_bot hℓ), Set.Finite.mem_toFinset, Set.mem_setOf_eq,
     Ideal.dvd_span_singleton]
 
-theorem inv_natCast_mem_adicCompletionIntegers_of_not_mem_placesOf {ℓ : ℕ} (hℓ : ℓ ≠ 0)
-    {v : HeightOneSpectrum (𝓞 ℚ)} (hv : v ∉ placesOf ℓ) :
-    algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ := by
-  rw [mem_placesOf_iff hℓ] at hv
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers,
-    show Valued.v (algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹)) = v.valuation ℚ ((ℓ : ℚ)⁻¹) from
-      HeightOneSpectrum.valuedAdicCompletion_eq_valuation' v _, map_inv₀]
-  have h1 : v.valuation ℚ (ℓ : ℚ) = 1 := by
-    have : (ℓ : ℚ) = algebraMap (𝓞 ℚ) ℚ (ℓ : 𝓞 ℚ) := by simp
-    rw [this, HeightOneSpectrum.valuation_of_algebraMap]
-    have hle := v.intValuation_le_one (ℓ : 𝓞 ℚ)
-    have hnlt : ¬ v.intValuation (ℓ : 𝓞 ℚ) < 1 := by
-      rw [HeightOneSpectrum.intValuation_lt_one_iff_mem]
-      exact hv
-    exact le_antisymm hle (not_lt.mp hnlt)
-  rw [h1, inv_one]
-
 theorem disjoint_placesOf_of_coprime {ℓ ℓ' : ℕ} (hℓ : ℓ ≠ 0) (hℓ' : ℓ' ≠ 0) (h : ℓ.Coprime ℓ') :
     Disjoint (placesOf ℓ) (placesOf ℓ') := by
   rw [Finset.disjoint_left]
@@ -94,15 +77,6 @@ theorem isMaximal_span_natCast_of_prime {p : ℕ} (hp : p.Prime) :
   have hprime : (Ideal.span {(p : 𝓞 ℚ)} : Ideal (𝓞 ℚ)).IsPrime := (Ideal.span_singleton_prime hpO.ne_zero).mpr hpO
   exact hprime.isMaximal (span_natCast_ne_bot hp.ne_zero)
 
-theorem HeightOneSpectrum.eq_of_natCast_prime_mem {p : ℕ} (hp : p.Prime) {v v' : HeightOneSpectrum (𝓞 ℚ)}
-    (hv : (p : 𝓞 ℚ) ∈ v.asIdeal) (hv' : (p : 𝓞 ℚ) ∈ v'.asIdeal) : v = v' := by
-  have hmax := isMaximal_span_natCast_of_prime hp
-  have h1 : v.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv)).symm
-  have h2 : v'.asIdeal = Ideal.span {(p : 𝓞 ℚ)} :=
-    (hmax.eq_of_le v'.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hv')).symm
-  exact HeightOneSpectrum.ext (h1.trans h2.symm)
-
 end Nat
 
 set_option autoImplicit false
@@ -117,136 +91,6 @@ variable {a b : ℚ}
 local notation "𝔸f" => FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "ℍ𝔸" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 
-def boxGen (Λ : Submodule ℤ ℍ[ℚ, a, b]) : Set ℍ𝔸 :=
-  {x | ∃ z ∈ Λ, ∃ c : FiniteAdeleRing (𝓞 ℚ) ℚ,
-      (∀ v : HeightOneSpectrum (𝓞 ℚ), c v ∈ v.adicCompletionIntegers ℚ) ∧ x = z ⊗ₜ[ℚ] c}
-
-theorem box_eq_span (Λ : Submodule ℤ ℍ[ℚ, a, b]) :
-    Submodule.finiteAdeleBox Λ = (Submodule.span ℤ (boxGen Λ)).toAddSubgroup := by
-  rw [Submodule.span_int_eq_addSubgroupClosure]; rfl
-
-theorem mem_box_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ𝔸} :
-    x ∈ Submodule.finiteAdeleBox Λ ↔ x ∈ Submodule.span ℤ (boxGen Λ) := by
-  rw [box_eq_span]; rfl
-
-theorem box_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {x y : ℍ𝔸} (hx : x ∈ Submodule.finiteAdeleBox Λ) (hy : y ∈ Submodule.finiteAdeleBox Λ) :
-    x * y ∈ Submodule.finiteAdeleBox Λ := by
-  rw [mem_box_iff] at hx hy ⊢
-  induction hy using Submodule.span_induction with
-  | mem y hy' =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hy'
-    induction hx using Submodule.span_induction with
-    | mem x hx' =>
-      obtain ⟨z', hz', c', hc', rfl⟩ := hx'
-      refine Submodule.subset_span ⟨z' * z, hΛ.mul_mem hz' hz, c' * c, fun v => ?_, ?_⟩
-      · have e : (c' * c) v = c' v * c v := rfl
-        rw [e]
-        exact mul_mem (hc' v) (hc v)
-      · rw [Algebra.TensorProduct.tmul_mul_tmul]
-    | zero => rw [zero_mul]; exact zero_mem _
-    | add x₁ x₂ _ _ h₁ h₂ => rw [add_mul]; exact add_mem h₁ h₂
-    | smul m x₁ _ h₁ => rw [smul_mul_assoc]; exact Submodule.smul_mem _ _ h₁
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add y₁ y₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
-  | smul m y₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
-
-theorem one_mem_box {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) :
-    (1 : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ := by
-  unfold Submodule.finiteAdeleBox
-  refine AddSubgroup.subset_closure ⟨1, hΛ.one_mem, 1, fun v => ?_, ?_⟩
-  · have e : (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) v = 1 := rfl
-    rw [e]; exact one_mem _
-  · rfl
-
-theorem coe_mem_box_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {u : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) :
-    (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ := by
-  have h := (Submodule.mem_finiteIdeleStabilizer_iff Λ u).mp hu
-
-  have h1 : (u : ℍ𝔸) * 1 ∈ u • ((Submodule.finiteAdeleBox Λ : AddSubgroup ℍ𝔸) : Set ℍ𝔸) :=
-    Set.smul_mem_smul_set (one_mem_box hΛ)
-  rw [h, mul_one] at h1
-  exact h1
-
-theorem coe_inv_mem_box_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {u : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) :
-    ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
-  coe_mem_box_of_mem_stabilizer hΛ (inv_mem hu)
-
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    u * h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ hub h1
-  · rw [mul_inv_rev, Units.val_mul, ← smul_mul_assoc]
-    exact box_mul_mem hΛ h2 huib
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (((u * h)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (u : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, mul_assoc, Units.inv_mul, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem hub
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * ((ℓ : ℚ)⁻¹ • ((u * h : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-      rw [mul_smul_comm, Units.val_mul, ← mul_assoc, Units.inv_mul, one_mul]
-    rw [this]; exact box_mul_mem hΛ huib hmem
-
-theorem mul_mem_primeHeckeSet_of_mem_stabilizer' {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer Λ) (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ) :
-    h * u ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  have hub := coe_mem_box_of_mem_stabilizer hΛ hu
-  have huib := coe_inv_mem_box_of_mem_stabilizer hΛ hu
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact box_mul_mem hΛ h1 hub
-  · rw [mul_inv_rev, Units.val_mul, ← mul_smul_comm]
-    exact box_mul_mem hΛ huib h2
-  · intro hmem
-    apply h3
-    have : ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = (u : ℍ𝔸) * (((h * u)⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [mul_inv_rev, Units.val_mul, ← mul_assoc, Units.mul_inv, one_mul]
-    rw [this]; exact box_mul_mem hΛ hub hmem
-  · intro hmem
-    apply h4
-    have : (ℓ : ℚ)⁻¹ • (h : ℍ𝔸) = ((ℓ : ℚ)⁻¹ • ((h * u : (ℍ𝔸)ˣ) : ℍ𝔸)) * ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := by
-      rw [smul_mul_assoc, Units.val_mul, mul_assoc, Units.mul_inv, mul_one]
-    rw [this]; exact box_mul_mem hΛ hmem huib
-
-theorem box_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') :
-    Submodule.finiteAdeleBox Λ ≤ Submodule.finiteAdeleBox Λ' := by
-  unfold Submodule.finiteAdeleBox
-  refine AddSubgroup.closure_mono ?_
-  rintro x ⟨z, hz, c, hc, rfl⟩
-  exact ⟨z, h hz, c, hc, rfl⟩
-
-theorem mem_stabilizer_of_coe_mem_of_coe_inv_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {u : (ℍ𝔸)ˣ} (hu : (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ) (hui : ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ := by
-  rw [Submodule.mem_finiteIdeleStabilizer_iff]
-  apply Set.Subset.antisymm
-  · rintro _ ⟨x, hx, rfl⟩
-    exact box_mul_mem hΛ hu hx
-  · intro x hx
-    refine ⟨(u⁻¹ : (ℍ𝔸)ˣ) • x, box_mul_mem hΛ hui hx, ?_⟩
-    show (u : ℍ𝔸) * (((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * x) = x
-    rw [← mul_assoc, Units.mul_inv, one_mul]
-
-theorem stabilizer_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlgebra.IsOrder S) (hR : QuaternionAlgebra.IsOrder R)
-    (h : S ≤ R) : Submodule.finiteIdeleStabilizer S ≤ Submodule.finiteIdeleStabilizer R := by
-  intro u hu
-  exact mem_stabilizer_of_coe_mem_of_coe_inv_mem hR (box_mono h (coe_mem_box_of_mem_stabilizer hS hu))
-    (box_mono h (coe_inv_mem_box_of_mem_stabilizer hS hu))
-
-theorem mem_stabilizer_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (u : (ℍ𝔸)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ ↔
-      (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ ∧ ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
-  ⟨fun hu => ⟨coe_mem_box_of_mem_stabilizer hΛ hu, coe_inv_mem_box_of_mem_stabilizer hΛ hu⟩,
-   fun h => mem_stabilizer_of_coe_mem_of_coe_inv_mem hΛ h.1 h.2⟩
-
 def localBoxGen (Λ : Submodule ℤ ℍ[ℚ, a, b]) (v : HeightOneSpectrum (𝓞 ℚ)) : Set (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :=
   {x | ∃ z ∈ Λ, ∃ c : v.adicCompletion ℚ, c ∈ v.adicCompletionIntegers ℚ ∧ x = z ⊗ₜ[ℚ] c}
 
@@ -256,76 +100,12 @@ theorem mem_localBox_iff_span {Λ : Submodule ℤ ℍ[ℚ, a, b]} {v : HeightOne
     rw [Submodule.span_int_eq_addSubgroupClosure]; rfl
   rw [this]; rfl
 
-theorem finiteAdeleEvalAt_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {x : ℍ𝔸} (hx : x ∈ Submodule.finiteAdeleBox Λ) :
-    Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v x ∈ Submodule.localBox Λ v := by
-  rw [mem_box_iff] at hx
-  rw [mem_localBox_iff_span]
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c v, hc v, ?_⟩
-    simp [Submodule.finiteAdeleEvalAt, Submodule.finiteAdeleEvalAlgHom_apply]
-  | zero => rw [map_zero]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [map_add]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [map_zsmul]; exact Submodule.smul_mem _ _ h₁
-
-theorem tmul_one_mul_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) :
-    ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * x ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span] at hx ⊢
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c * c', mul_mem hc hc', ?_⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
-
-theorem map_finiteAdeleEvalAt_mem_localBoxUnits_of_mem_primeHeckeSet {Λ : Submodule ℤ ℍ[ℚ, a, b]}
-    (ℓ : ℕ) {h : (ℍ𝔸)ˣ} (hh : h ∈ QuaternionAlgebra.primeHeckeSet Λ ℓ)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hℓv : algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹) ∈ v.adicCompletionIntegers ℚ) :
-    Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v).toRingHom.toMonoidHom h ∈ Submodule.localBoxUnits Λ v := by
-  obtain ⟨h1, h2, -, h4⟩ := hh
-  rcases Nat.eq_zero_or_pos ℓ with rfl | hℓpos
-  · exfalso; apply h4
-    rw [Nat.cast_zero, inv_zero, zero_smul]; exact zero_mem _
-  have hℓ0 : (ℓ : ℚ) ≠ 0 := by exact_mod_cast hℓpos.ne'
-  rw [Submodule.mem_localBoxUnits_iff]
-  refine ⟨finiteAdeleEvalAt_mem_localBox v h1, ?_⟩
-
-  set f := Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v with hf
-  have e1 : (((Units.map f.toRingHom.toMonoidHom h)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)
-      = f ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) := Units.coe_map_inv _ _
-  have e2 : f ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) =
-      ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (v.adicCompletion ℚ) ((ℓ : ℚ)⁻¹)) * f ((ℓ : ℚ) • ((h⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸)) := by
-    rw [map_smul, ← Algebra.TensorProduct.algebraMap_apply', ← Algebra.smul_def, smul_smul, inv_mul_cancel₀ hℓ0, one_smul]
-  show (((Units.map f.toRingHom.toMonoidHom h)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ _
-  rw [e1, e2]
-  exact tmul_one_mul_mem_localBox v hℓv (finiteAdeleEvalAt_mem_localBox v h2)
-
 theorem localBox_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') (v : HeightOneSpectrum (𝓞 ℚ)) :
     Submodule.localBox Λ v ≤ Submodule.localBox Λ' v := by
   unfold Submodule.localBox
   refine AddSubgroup.closure_mono ?_
   rintro x ⟨z, hz, c, hc, rfl⟩
   exact ⟨z, h hz, c, hc, rfl⟩
-
-theorem mul_tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (v : HeightOneSpectrum (𝓞 ℚ))
-    {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) :
-    x * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span] at hx ⊢
-  induction hx using Submodule.span_induction with
-  | mem x hx' =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hx'
-    refine Submodule.subset_span ⟨z, hz, c' * c, mul_mem hc' hc, ?_⟩
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-  | zero => rw [zero_mul]; exact zero_mem _
-  | add x₁ x₂ _ _ h₁ h₂ => rw [add_mul]; exact add_mem h₁ h₂
-  | smul m x₁ _ h₁ => rw [smul_mul_assoc]; exact Submodule.smul_mem _ _ h₁
 
 theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     {x y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
@@ -345,16 +125,6 @@ theorem localBox_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAl
   | zero => rw [mul_zero]; exact zero_mem _
   | add y₁ y₂ _ _ h₁ h₂ => rw [mul_add]; exact add_mem h₁ h₂
   | smul m y₁ _ h₁ => rw [mul_smul_comm]; exact Submodule.smul_mem _ _ h₁
-
-theorem one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span]
-  exact Submodule.subset_span ⟨1, hΛ.one_mem, 1, one_mem _, rfl⟩
-
-theorem tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [mem_localBox_iff_span]
-  exact Submodule.subset_span ⟨z, hz, 1, one_mem _, rfl⟩
 
 end HeckeLocal
 
@@ -389,9 +159,6 @@ def s1_Zhat : Subring 𝔸f where
     have : (-a) v = -(a v) := rfl
     rw [this]; exact neg_mem (ha v)
 
-theorem s1_mem_Zhat_iff (a : 𝔸f) : a ∈ s1_Zhat ↔ ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ :=
-  Iff.rfl
-
 theorem s1_valued_algebraMap_apply (q : ℚ) (v : HOS) :
     Valued.v ((algebraMap ℚ 𝔸f q) v) = v.valuation ℚ q := by
   have h : (algebraMap ℚ 𝔸f q) v = ((WithVal.equiv (v.valuation ℚ)).symm q : v.adicCompletion ℚ) := rfl
@@ -406,10 +173,6 @@ theorem s1_valuation_intCast_le_one (v : HOS) (m : ℤ) : v.valuation ℚ (m : �
   have h : v.valuation ℚ (algebraMap (𝓞 ℚ) ℚ (m : 𝓞 ℚ)) ≤ 1 :=
     IsDedekindDomain.HeightOneSpectrum.valuation_le_one (K := ℚ) v (m : 𝓞 ℚ)
   rwa [map_intCast] at h
-
-theorem s1_valuation_natCast_le_one (v : HOS) (n : ℕ) : v.valuation ℚ (n : ℚ) ≤ 1 := by
-  have h := s1_valuation_intCast_le_one v (n : ℤ)
-  rwa [Int.cast_natCast] at h
 
 theorem s1_algebraMap_intCast_mem_Zhat (m : ℤ) : algebraMap ℚ 𝔸f (m : ℚ) ∈ s1_Zhat := fun v =>
   (s1_algebraMap_apply_mem_integers_iff _ v).mpr (s1_valuation_intCast_le_one v m)
@@ -532,68 +295,7 @@ section idele
 
 variable (v : HeightOneSpectrum (𝓞 ℚ)) (w : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ)
 
-noncomputable def localData : ∀ v' : HeightOneSpectrum (𝓞 ℚ), (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ :=
-  fun v' => if h : v' = v then h ▸ w else 1
-
-theorem localData_self : localData v w v = w := by simp [localData]
-
-theorem localData_ne {v' : HeightOneSpectrum (𝓞 ℚ)} (h : v' ≠ v) : localData v w v' = 1 := by simp [localData, h]
-
-theorem exists_idele : ∃ n : (ℍ𝔸)ˣ, (ev v) (n : ℍ𝔸) = w ∧ ∀ v' ≠ v, (ev v') (n : ℍ𝔸) = 1 := by
-  obtain ⟨β, h1, h2⟩ := Submodule.exists_units_finiteAdeleEvalAt_eq (D := ℍ[ℚ, a, b]) {v} (localData v w)
-  refine ⟨β, ?_, fun v' hv' => ?_⟩
-  · rw [h1 v (Finset.mem_singleton_self v), localData_self]
-  · rw [h2 v' (by simpa using hv')]
-
 end idele
-
-theorem ev_inv (v' : HeightOneSpectrum (𝓞 ℚ)) (n : (ℍ𝔸)ˣ) :
-    (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = ((Units.map (ev v').toRingHom.toMonoidHom n)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) :=
-  (Units.coe_map_inv _ _).symm
-
-theorem mem_primeHeckeSet {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (q : ℕ)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (w : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) (hw : LocalAL R q v w)
-
-    (hqv : ∀ v' : HeightOneSpectrum (𝓞 ℚ), v' ≠ v → algebraMap ℚ (v'.adicCompletion ℚ) ((q : ℚ)⁻¹) ∈ v'.adicCompletionIntegers ℚ)
-    (n : (ℍ𝔸)ˣ) (hnv : (ev v) (n : ℍ𝔸) = w) (hnv' : ∀ v' ≠ v, (ev v') (n : ℍ𝔸) = 1) :
-    n ∈ QuaternionAlgebra.primeHeckeSet R q := by
-  have hbox := fun x => Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox (D := ℍ[ℚ, a, b]) R hR.fg hR.spanTop x
-
-  have hnu : ∀ v', Units.map (ev v').toRingHom.toMonoidHom n = (if h : v' = v then h ▸ w else 1 : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) := by
-    intro v'
-    ext
-    by_cases h : v' = v
-    · subst h; simp [hnv]
-    · simp [hnv' v' h, h]
-  refine ⟨?_, ?_, ?_, ?_⟩
-  ·
-    rw [hbox]
-    intro v'
-    by_cases h : v' = v
-    · subst h; rw [hnv]; exact hw.mem
-    · rw [hnv' v' h]; exact HeckeLocal.one_mem_localBox hR v'
-  ·
-    rw [hbox]
-    intro v'
-    rw [map_smul, ev_inv, hnu]
-    by_cases h : v' = v
-    · subst h; simpa using hw.qinv_mem
-    · simp only [h, ↓reduceDIte, inv_one, Units.val_one]
-      rw [Nat.cast_smul_eq_nsmul]
-      exact AddSubgroup.nsmul_mem _ (HeckeLocal.one_mem_localBox hR v') q
-  ·
-    intro hmem
-    rw [hbox] at hmem
-    have := hmem v
-    rw [ev_inv, hnu] at this
-    simp at this
-    exact hw.inv_notMem this
-  ·
-    intro hmem
-    rw [hbox] at hmem
-    have := hmem v
-    rw [map_smul, hnv] at this
-    exact hw.qinv_notMem this
 
 noncomputable def qDiag (q : ℕ) (hq : (q : ℚ) ≠ 0) : (ℍ𝔸)ˣ :=
   Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] (Units.map (algebraMap ℚ ℍ[ℚ, a, b]).toMonoidHom (Units.mk0 (q : ℚ) hq))
@@ -617,80 +319,11 @@ theorem isOrder_meetOrder {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlg
     QuaternionAlgebra.IsOrder (CerednikDrinfeld.meetOrder R n) :=
   hR.inf (QuaternionAlgebra.IsOrder.conjByFiniteIdele R hR n)
 
-theorem ev_u (q : ℕ) (hq0 : (q : ℚ) ≠ 0) (n : (ℍ𝔸)ˣ) (v' : HeightOneSpectrum (𝓞 ℚ)) :
-    ((Units.map (ev v').toRingHom.toMonoidHom ((qDiag' q hq0)⁻¹ * (n * n)) : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) :
-        ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)
-      = algebraMap ℚ _ ((q : ℚ)⁻¹) * ((ev v') (n : ℍ𝔸) * (ev v') (n : ℍ𝔸)) := by
-  rw [Units.coe_map, Units.val_mul, Units.val_mul, val_qDiag'_inv]
-  simp only [RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_coe, map_mul, AlgHom.commutes]
-
-theorem ev_u_inv (q : ℕ) (hq0 : (q : ℚ) ≠ 0) (n : (ℍ𝔸)ˣ) (v' : HeightOneSpectrum (𝓞 ℚ)) :
-    ((((Units.map (ev v').toRingHom.toMonoidHom ((qDiag' q hq0)⁻¹ * (n * n)))⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) :
-        ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ))
-      = ((ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸)) * algebraMap ℚ _ (q : ℚ) := by
-  rw [← map_inv, mul_inv_rev, inv_inv, mul_inv_rev, Units.coe_map, Units.val_mul, Units.val_mul]
-  simp only [RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_coe, map_mul, AlgHom.commutes,
-    qDiag', Units.coe_map, Units.val_mk0]
-
-theorem exists_sq {S : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlgebra.IsOrder S) (q : ℕ) (hq0 : (q : ℚ) ≠ 0)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (w : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ)
-    (hsq : (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * w = algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (q : ℚ))
-    (hqv : ∀ v' : HeightOneSpectrum (𝓞 ℚ), v' ≠ v → algebraMap ℚ (v'.adicCompletion ℚ) ((q : ℚ)⁻¹) ∈ v'.adicCompletionIntegers ℚ)
-    (n : (ℍ𝔸)ˣ) (hnv : (ev v) (n : ℍ𝔸) = w) (hnv' : ∀ v' ≠ v, (ev v') (n : ℍ𝔸) = 1) :
-    ∃ u ∈ Submodule.finiteIdeleStabilizer S, n * n = qDiag q hq0 * u := by
-  refine ⟨(qDiag' q hq0)⁻¹ * (n * n), ?_, by rw [qDiag_eq, mul_inv_cancel_left]⟩
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits S hS]
-  intro v'
-  rw [Submodule.mem_localBoxUnits_iff]
-  have hwinv : ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) * ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) *
-      algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (q : ℚ) = 1 := by
-    rw [← hsq, ← Units.val_mul, ← Units.val_mul, ← Units.val_mul, show w⁻¹ * w⁻¹ * (w * w) = 1 by group, Units.val_one]
-  have hU : ((Units.map (ev v').toRingHom.toMonoidHom ((qDiag' q hq0)⁻¹ * (n * n)) : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ) ∈ Submodule.localBox S v' := by
-    rw [ev_u]
-    by_cases h : v' = v
-    · subst h
-      rw [hnv, hsq, ← map_mul, inv_mul_cancel₀ hq0, map_one]
-      exact HeckeLocal.one_mem_localBox hS _
-    · rw [hnv' v' h, mul_one, mul_one, Algebra.TensorProduct.algebraMap_apply']
-      simpa using HeckeLocal.tmul_one_mul_mem_localBox v' (hqv v' h) (HeckeLocal.one_mem_localBox hS v')
-  have hUinv : ((((Units.map (ev v').toRingHom.toMonoidHom ((qDiag' q hq0)⁻¹ * (n * n)))⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) :
-      ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)) ∈ Submodule.localBox S v' := by
-    rw [ev_u_inv, ev_inv]
-    by_cases h : v' = v
-    · subst h
-
-      have e : (Units.map (ev v').toRingHom.toMonoidHom n)⁻¹ = w⁻¹ := by
-        rw [inv_inj]; ext; simpa using hnv
-      rw [e, hwinv]
-      exact HeckeLocal.one_mem_localBox hS _
-    · have e : (Units.map (ev v').toRingHom.toMonoidHom n)⁻¹ = 1 := by
-        have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using hnv' v' h
-        rw [this, inv_one]
-      rw [e, Units.val_one, one_mul, one_mul, Algebra.TensorProduct.algebraMap_apply']
-      refine HeckeLocal.mul_tmul_one_mem_localBox v' ?_ (HeckeLocal.one_mem_localBox hS v') |> fun h' => by simpa using h'
-      simpa using (v'.adicCompletionIntegers ℚ).natCast_mem q
-  exact ⟨hU, hUinv⟩
-
 theorem tmul_one_mem_box_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (z : ℍ[ℚ, a, b]) :
     z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ Submodule.finiteAdeleBox Λ ↔ z ∈ Λ := by
   obtain ⟨B, -, hB⟩ := QuaternionAlgebra.IsOrder.exists_basis_span_eq hΛ
   rw [← hB]
   exact AdelicSlice.s1_tmul_one_mem_finiteAdeleBox_iff B z
-
-theorem mem_conjByFiniteIdele_iff' (Λ : Submodule ℤ ℍ[ℚ, a, b]) (g : (ℍ𝔸)ˣ) (z : ℍ[ℚ, a, b]) :
-    z ∈ Submodule.conjByFiniteIdele Λ g ↔
-      ((g⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) * (g : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ := by
-  rw [Submodule.mem_conjByFiniteIdele_iff]
-  constructor
-  · rintro ⟨y, hy, hyz⟩
-    simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulRight] at hyz
-    rw [← hyz, ← mul_assoc, ← mul_assoc, Units.inv_mul, one_mul, mul_assoc, Units.inv_mul, mul_one]
-    exact hy
-  · intro h
-    refine ⟨_, h, ?_⟩
-    simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft, AddMonoidHom.coe_mulRight]
-    rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
 
 section norm
 
@@ -700,77 +333,6 @@ variable {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (
   (n : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
   (hnv : Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v (n : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) = w)
   (hnv' : ∀ v' ≠ v, Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v' (n : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) = 1)
-
-include hsq hq0 in
-
-theorem val_winv : ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) =
-    algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ((q : ℚ)⁻¹) * (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := by
-  have hq' : algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ((q : ℚ)⁻¹) * (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * w = 1 := by
-    rw [mul_assoc, hsq, ← map_mul, inv_mul_cancel₀ hq0, map_one]
-  have e : ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)
-      = (algebraMap ℚ _ ((q : ℚ)⁻¹) * (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * w) *
-          ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) := by
-    rw [hq', one_mul]
-  rw [e, mul_assoc, Units.mul_inv, mul_one]
-
-include hsq hq0 in
-
-theorem winv_mul_mul_w (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
-    ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) * x * (w : _) =
-      (w : _) * x * ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) := by
-  rw [val_winv q hq0 v w hsq]
-  rw [← mul_assoc ((w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * x) _ _, ← Algebra.commutes ((q : ℚ)⁻¹) ((w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * x)]
-  simp only [mul_assoc]
-
-include hR hnv hnv' hsq hq0 in
-
-theorem conj_mem_localBox_meetOrder_iff (v' : HeightOneSpectrum (𝓞 ℚ)) (x : ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ) :
-    (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * x * (ev v') (n : ℍ𝔸) ∈ Submodule.localBox (CerednikDrinfeld.meetOrder R n) v' ↔
-      x ∈ Submodule.localBox (CerednikDrinfeld.meetOrder R n) v' := by
-  have hRc := QuaternionAlgebra.IsOrder.conjByFiniteIdele R hR n
-  have hS : Submodule.localBox (CerednikDrinfeld.meetOrder R n) v' =
-      Submodule.localBox R v' ⊓ Submodule.localBox (Submodule.conjByFiniteIdele R n) v' :=
-    Submodule.localBox_inf R _ hR.fg hR.spanTop hRc.fg hRc.spanTop v'
-  have hconj := fun y => Submodule.mem_localBox_conjByFiniteIdele_iff (D := ℍ[ℚ, a, b]) R hR.fg hR.spanTop n v' y
-  by_cases h : v' = v
-  · subst h
-
-    have hninv : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) : _) := by
-      rw [ev_inv]; congr 1; rw [inv_inj]; ext; simpa using hnv
-    rw [hninv, hnv, hS, AddSubgroup.mem_inf, AddSubgroup.mem_inf, hconj, hconj]
-    simp only [hninv, hnv]
-    have hxw : x = (w : _) * (((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) : _) * x * (w : _)) *
-        ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) : _) := by
-      rw [← mul_assoc, ← mul_assoc, Units.mul_inv, one_mul, mul_assoc, Units.mul_inv, mul_one]
-    constructor
-    · rintro ⟨h1, y, hy, hy'⟩
-      refine ⟨?_, _, h1, hxw⟩
-
-      have ex := hxw
-      rw [hy', ← winv_mul_mul_w q hq0 v' w hsq, ← mul_assoc, ← mul_assoc, Units.inv_mul, one_mul, mul_assoc,
-        Units.inv_mul, mul_one] at ex
-      rw [ex]; exact hy
-    · rintro ⟨h1, y, hy, hy'⟩
-      refine ⟨?_, x, h1, by rw [winv_mul_mul_w q hq0 v' w hsq]⟩
-      rw [hy', ← mul_assoc, ← mul_assoc, Units.inv_mul, one_mul, mul_assoc, Units.inv_mul, mul_one]
-      exact hy
-  ·
-    have h1' : (ev v') (n : ℍ𝔸) = 1 := hnv' v' h
-    have h2' : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using h1'
-      rw [this, inv_one, Units.val_one]
-    rw [h1', h2', one_mul, mul_one]
-
-include hR hnv hnv' hsq hq0 in
-
-theorem conjByFiniteIdele_meetOrder : Submodule.conjByFiniteIdele (CerednikDrinfeld.meetOrder R n) n = CerednikDrinfeld.meetOrder R n := by
-  have hSo : QuaternionAlgebra.IsOrder (CerednikDrinfeld.meetOrder R n) := isOrder_meetOrder hR n
-  have hbox := fun x => Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox (D := ℍ[ℚ, a, b]) _ hSo.fg hSo.spanTop x
-  ext z
-  rw [mem_conjByFiniteIdele_iff', ← tmul_one_mem_box_iff hSo z, hbox, hbox]
-  refine forall_congr' fun v' => ?_
-  rw [map_mul, map_mul]
-  exact conj_mem_localBox_meetOrder_iff hR q hq0 v w hsq n hnv hnv' v' _
 
 end norm
 
@@ -782,71 +344,6 @@ variable {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (
   (n : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
   (hnv : Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v (n : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) = w)
   (hnv' : ∀ v' ≠ v, Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v' (n : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) = 1)
-
-include hR hq0 hsq hnv hnv' in
-
-theorem conj_mem_stabilizer_meetOrder {u : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer (CerednikDrinfeld.meetOrder R n)) :
-    n⁻¹ * u * n ∈ Submodule.finiteIdeleStabilizer (CerednikDrinfeld.meetOrder R n) := by
-  have hSo : QuaternionAlgebra.IsOrder (CerednikDrinfeld.meetOrder R n) := isOrder_meetOrder hR n
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits _ hSo] at hu ⊢
-  intro v'
-  have h := hu v'
-  rw [Submodule.mem_localBoxUnits_iff] at h ⊢
-  obtain ⟨h1, h2⟩ := h
-  refine ⟨?_, ?_⟩
-  · rw [SetLike.mem_coe] at h1 ⊢
-    rw [Units.coe_map, Units.val_mul, Units.val_mul]
-    simp only [RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_coe, map_mul]
-    rw [conj_mem_localBox_meetOrder_iff hR q hq0 v w hsq n hnv hnv']
-    simpa using h1
-  · rw [SetLike.mem_coe] at h2 ⊢
-    rw [← map_inv, mul_inv_rev, mul_inv_rev, inv_inv, ← mul_assoc, Units.coe_map, Units.val_mul, Units.val_mul]
-    simp only [RingHom.toMonoidHom_eq_coe, AlgHom.toRingHom_eq_coe, MonoidHom.coe_coe, RingHom.coe_coe, map_mul]
-    rw [conj_mem_localBox_meetOrder_iff hR q hq0 v w hsq n hnv hnv']
-    simpa [← map_inv] using h2
-
-theorem classSetShift_classSetShift_eq_self_of
-    (U : Subgroup (ℍ𝔸)ˣ) (m : (ℍ𝔸)ˣ) (hnorm : ∀ u ∈ U, m⁻¹ * u * m ∈ U)
-    (c : ℚ) (hc : c ≠ 0) (u₀ : (ℍ𝔸)ˣ) (hu₀ : u₀ ∈ U)
-    (hmm : m * m = Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b]
-          (Units.map (algebraMap ℚ ℍ[ℚ, a, b]).toMonoidHom (Units.mk0 c hc)) * u₀)
-    (x : QuaternionAlgebra.ClassSet U) :
-    CerednikDrinfeld.classSetShift U m (CerednikDrinfeld.classSetShift U m x) = x := by
-  classical
-  set δc : (ℍ𝔸)ˣ :=
-    Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] (Units.map (algebraMap ℚ ℍ[ℚ, a, b]).toMonoidHom (Units.mk0 c hc)) with hδc
-  have hcentral : ∀ y : (ℍ𝔸)ˣ, δc * y = y * δc := by
-    intro y
-    apply Units.ext
-    rw [Units.val_mul, Units.val_mul, hδc, Submodule.val_finiteIdeleDiagonal_apply]
-    show (algebraMap ℚ ℍ[ℚ, a, b] c) ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) * (y : ℍ𝔸) = (y : ℍ𝔸) * ((algebraMap ℚ ℍ[ℚ, a, b] c) ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ))
-    have : (algebraMap ℚ ℍ[ℚ, a, b] c) ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ) = algebraMap ℚ ℍ𝔸 c := rfl
-    rw [this]
-    exact Algebra.commutes c _
-  unfold CerednikDrinfeld.classSetShift
-  set y := x.out * m with hy
-  have hmid : QuaternionAlgebra.ClassSet.mk U ((QuaternionAlgebra.ClassSet.mk U y).out * m) =
-      QuaternionAlgebra.ClassSet.mk U (y * m) := by
-    have hrel : QuaternionAlgebra.ClassSet.mk U (QuaternionAlgebra.ClassSet.mk U y).out = QuaternionAlgebra.ClassSet.mk U y :=
-      Quotient.out_eq _
-    obtain ⟨δ, hδ, w', hw', hout⟩ := (DoubleCoset.eq _ _ _ _).mp hrel.symm
-    rw [hout, mul_assoc (δ * y), show δ * y * (w' * m) = δ * (y * m * (m⁻¹ * w' * m)) by group]
-    obtain ⟨d, rfl⟩ := MonoidHom.mem_range.mp hδ
-    rw [QuaternionAlgebra.ClassSet.mk_diagonal_mul, QuaternionAlgebra.ClassSet.mk_mul_of_mem _ _ (hnorm w' hw')]
-  rw [hmid, hy, mul_assoc, hmm, ← mul_assoc, ← hcentral, mul_assoc]
-  rw [show δc * (x.out * u₀) = Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b]
-        (Units.map (algebraMap ℚ ℍ[ℚ, a, b]).toMonoidHom (Units.mk0 c hc)) * (x.out * u₀) from rfl,
-    QuaternionAlgebra.ClassSet.mk_diagonal_mul, QuaternionAlgebra.ClassSet.mk_mul_of_mem _ _ hu₀]
-  exact Quotient.out_eq _
-
-include hR hq0 hsq hnv hnv' in
-
-theorem classSetShift_involutive (u : (ℍ𝔸)ˣ) (hu : u ∈ Submodule.finiteIdeleStabilizer (CerednikDrinfeld.meetOrder R n))
-    (hnn : n * n = qDiag q hq0 * u)
-    (x : QuaternionAlgebra.ClassSet (Submodule.finiteIdeleStabilizer (CerednikDrinfeld.meetOrder R n))) :
-    CerednikDrinfeld.classSetShift _ n (CerednikDrinfeld.classSetShift _ n x) = x :=
-  classSetShift_classSetShift_eq_self_of _ n (fun u' hu' => conj_mem_stabilizer_meetOrder hR q hq0 v w hsq n hnv hnv' hu')
-    (q : ℚ) hq0 u hu hnn x
 
 end sqprime
 
@@ -884,84 +381,6 @@ theorem mem_localBox_conj_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : Quatern
 include hΛ₁ hΛ₂ hR12 in
 theorem isOrder_R : QuaternionAlgebra.IsOrder R := by rw [hR12]; exact hΛ₁.isOrder.inf hΛ₂.isOrder
 
-include hΛ₁ hΛ₂ hR12 hq0 hsq hmax₁ hmax₂ hnv hnv' in
-
-theorem meetOrder_eq_inf_conj : CerednikDrinfeld.meetOrder R n = Λ₁ ⊓ Submodule.conjByFiniteIdele Λ₂ n := by
-  have hRo : QuaternionAlgebra.IsOrder R := isOrder_R hΛ₁ hΛ₂ hR12
-  have hSo : QuaternionAlgebra.IsOrder (CerednikDrinfeld.meetOrder R n) := isOrder_meetOrder hRo n
-  have hRc := QuaternionAlgebra.IsOrder.conjByFiniteIdele R hRo n
-  have hΛ₂c := QuaternionAlgebra.IsOrder.conjByFiniteIdele Λ₂ hΛ₂.isOrder n
-  have hTo : QuaternionAlgebra.IsOrder (Λ₁ ⊓ Submodule.conjByFiniteIdele Λ₂ n) := hΛ₁.isOrder.inf hΛ₂c
-  have hboxS := fun x => Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox (D := ℍ[ℚ, a, b]) _ hSo.fg hSo.spanTop x
-  have hboxT := fun x => Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox (D := ℍ[ℚ, a, b]) _ hTo.fg hTo.spanTop x
-
-  have hS := fun v' => Submodule.localBox_inf R _ hRo.fg hRo.spanTop hRc.fg hRc.spanTop v'
-  have hT := fun v' => Submodule.localBox_inf Λ₁ _ hΛ₁.isOrder.fg hΛ₁.isOrder.spanTop hΛ₂c.fg hΛ₂c.spanTop v'
-  have hRl : ∀ v', Submodule.localBox R v' = Submodule.localBox Λ₁ v' ⊓ Submodule.localBox Λ₂ v' := fun v' => by
-    conv_lhs => rw [hR12]
-    exact Submodule.localBox_inf Λ₁ Λ₂ hΛ₁.isOrder.fg hΛ₁.isOrder.spanTop hΛ₂.isOrder.fg hΛ₂.isOrder.spanTop v'
-  ext z
-  rw [← tmul_one_mem_box_iff hSo, ← tmul_one_mem_box_iff hTo, hboxS, hboxT]
-  refine forall_congr' fun v' => ?_
-
-  generalize (ev v') (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) = x
-  show x ∈ Submodule.localBox (CerednikDrinfeld.meetOrder R n) v' ↔ x ∈ Submodule.localBox (Λ₁ ⊓ Submodule.conjByFiniteIdele Λ₂ n) v'
-  rw [show CerednikDrinfeld.meetOrder R n = R ⊓ Submodule.conjByFiniteIdele R n from rfl, hS, hT, AddSubgroup.mem_inf, AddSubgroup.mem_inf,
-    mem_localBox_conj_iff hRo, mem_localBox_conj_iff hΛ₂.isOrder]
-  by_cases h : v' = v
-  · subst h
-
-    rw [hmax₁, hmax₂]
-  ·
-    have h1 : (ev v') (n : ℍ𝔸) = 1 := hnv' v' h
-    have h2 : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using h1
-      rw [this, inv_one, Units.val_one]
-    rw [h1, h2, one_mul, mul_one, hRl, AddSubgroup.mem_inf]
-    tauto
-
-include hΛ₁ hΛ₂ hR12 hidx hdidx hnv hnv' in
-
-theorem relIndex_meetOrder : (CerednikDrinfeld.meetOrder R n).toAddSubgroup.relIndex Λ₁.toAddSubgroup = N * q := by
-  have hRo : QuaternionAlgebra.IsOrder R := isOrder_R hΛ₁ hΛ₂ hR12
-  have hSo : QuaternionAlgebra.IsOrder (CerednikDrinfeld.meetOrder R n) := isOrder_meetOrder hRo n
-  have hRc := QuaternionAlgebra.IsOrder.conjByFiniteIdele R hRo n
-  have hSR : CerednikDrinfeld.meetOrder R n ≤ R := inf_le_left
-  have hRΛ : R ≤ Λ₁ := by rw [hR12]; exact inf_le_left
-
-  rw [← AddSubgroup.relIndex_mul_relIndex (CerednikDrinfeld.meetOrder R n).toAddSubgroup R.toAddSubgroup Λ₁.toAddSubgroup
-    (Submodule.toAddSubgroup_mono hSR) (Submodule.toAddSubgroup_mono hRΛ), hidx, mul_comm]
-  congr 1
-
-  rw [Submodule.relIndex_toAddSubgroup_eq_finprod_relIndex_localBox R (CerednikDrinfeld.meetOrder R n) hRo.fg hRo.spanTop hSo.fg hSo.spanTop hSR]
-  rw [finprod_eq_single _ v]
-  ·
-    rw [show CerednikDrinfeld.meetOrder R n = R ⊓ Submodule.conjByFiniteIdele R n from rfl,
-      Submodule.localBox_inf R _ hRo.fg hRo.spanTop hRc.fg hRc.spanTop v]
-    refine hdidx _ fun x => ?_
-    rw [mem_localBox_conj_iff hRo, ev_inv, hnv]
-    have e : (Units.map (ev v).toRingHom.toMonoidHom n)⁻¹ = w⁻¹ := by rw [inv_inj]; ext; simpa using hnv
-    rw [e]
-  · intro v' hv'
-
-    have h1 : (ev v') (n : ℍ𝔸) = 1 := hnv' v' hv'
-    have h2 : (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-      rw [ev_inv]; have : Units.map (ev v').toRingHom.toMonoidHom n = 1 := by ext; simpa using h1
-      rw [this, inv_one, Units.val_one]
-    have : Submodule.localBox (CerednikDrinfeld.meetOrder R n) v' = Submodule.localBox R v' := by
-      rw [show CerednikDrinfeld.meetOrder R n = R ⊓ Submodule.conjByFiniteIdele R n from rfl,
-        Submodule.localBox_inf R _ hRo.fg hRo.spanTop hRc.fg hRc.spanTop v']
-      refine le_antisymm inf_le_left (le_inf le_rfl fun x hx => ?_)
-      rw [mem_localBox_conj_iff hRo, h1, h2, one_mul, mul_one]; exact hx
-    rw [this, AddSubgroup.relIndex_self]
-
-include hΛ₁ hΛ₂ hR12 hidx hq0 hsq hmax₁ hmax₂ hdidx hnv hnv' in
-
-theorem isEichlerOrder_meetOrder : QuaternionAlgebra.IsEichlerOrder (CerednikDrinfeld.meetOrder R n) (N * q) :=
-  ⟨Λ₁, Submodule.conjByFiniteIdele Λ₂ n, hΛ₁, QuaternionAlgebra.IsMaximalOrder.conjByFiniteIdele hΛ₂ n,
-    meetOrder_eq_inf_conj hΛ₁ hΛ₂ hR12 q hq0 v w hsq hmax₁ hmax₂ n hnv hnv',
-    relIndex_meetOrder hΛ₁ hΛ₂ hR12 hidx q v w hdidx n hnv hnv'⟩
-
 end eichler
 
 noncomputable def placeOfPrime (q : ℕ) (hq : q.Prime) : HeightOneSpectrum (𝓞 ℚ) :=
@@ -977,31 +396,6 @@ namespace C8N
 namespace LocalAtQ
 
 variable (K : Type*) [Field K]
-
-def alMat (q : K) : Matrix (Fin 2) (Fin 2) K := !![0, 1; q, 0]
-
-theorem alMat_mul_alMat (q : K) : alMat K q * alMat K q = q • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [alMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.smul_apply]
-
-theorem alMat_eq_diagonal_mul_swap (q : K) :
-    alMat K q = Matrix.diagonal ![(1 : K), q] * !![(0 : K), 1; 1, 0] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [alMat, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem det_alMat (q : K) : (alMat K q).det = -q := by
-  simp [alMat, Matrix.det_fin_two]
-
-theorem alMat_inv (q : K) (hq : q ≠ 0) : (alMat K q)⁻¹ = !![(0 : K), q⁻¹; 1, 0] := by
-  have h : alMat K q * !![(0 : K), q⁻¹; 1, 0] = 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [alMat, Matrix.mul_apply, Fin.sum_univ_two, hq]
-  exact Matrix.inv_eq_right_inv h
-
-theorem smul_alMat_inv (q : K) (hq : q ≠ 0) : q • (alMat K q)⁻¹ = alMat K q := by
-  rw [alMat_inv K q hq]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [alMat, hq]
-
-theorem inv_smul_alMat (q : K) (hq : q ≠ 0) : q⁻¹ • alMat K q = (alMat K q)⁻¹ := by
-  rw [alMat_inv K q hq]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [alMat, hq]
 
 end C8N.LocalAtQ
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"
@@ -1041,58 +435,12 @@ theorem forall_swapMat_conj_mem_iff {σ : Type*} [SetLike σ K] (S : σ) (Y : Ma
     · simpa using h 0 1
     · simpa using h 0 0
 
-theorem alMat_inv_mul_mul_alMat (q : K) (hq : q ≠ 0) (Y : Matrix (Fin 2) (Fin 2) K) :
-    (alMat K q)⁻¹ * Y * alMat K q =
-      swapMat K * (Matrix.diagonal ![(1 : K), q⁻¹] * Y * Matrix.diagonal ![(1 : K), q]) * swapMat K := by
-  rw [alMat_inv K q hq]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [alMat, swapMat, Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal, Matrix.vecMul, dotProduct, hq, mul_comm]
-
-theorem conj_smul_one (hm hi : Matrix (Fin 2) (Fin 2) K) (hmi : hm * hi = 1) (c : K) :
-    hm * (c • (1 : Matrix (Fin 2) (Fin 2) K)) * hi = c • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  rw [Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, hmi]
-
-theorem conj_smul_one_mul (hi hm : Matrix (Fin 2) (Fin 2) K) (c : K) (M : Matrix (Fin 2) (Fin 2) K) :
-    hi * (c • (1 : Matrix (Fin 2) (Fin 2) K) * M) * hm = c • (hi * M * hm) := by
-  rw [Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul, Matrix.smul_mul]
-
-theorem mul_conj_mul_conj (hm hi : Matrix (Fin 2) (Fin 2) K) (him : hi * hm = 1) (A : Matrix (Fin 2) (Fin 2) K) :
-    hm * A * hi * (hm * A * hi) = hm * (A * A) * hi := by
-  rw [show hm * A * hi * (hm * A * hi) = hm * (A * (hi * hm) * A) * hi by simp only [mul_assoc], him, mul_one]
-
-theorem conj_sandwich (hm hi : Matrix (Fin 2) (Fin 2) K) (him : hi * hm = 1) (P Q Y : Matrix (Fin 2) (Fin 2) K) :
-    hi * (hm * P * hi * Y * (hm * Q * hi)) * hm = P * (hi * Y * hm) * Q := by
-  rw [show hi * (hm * P * hi * Y * (hm * Q * hi)) * hm = (hi * hm) * P * (hi * Y * hm) * Q * (hi * hm) by
-    simp only [mul_assoc], him, one_mul, mul_one]
-
 end Swap
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"
 
 section Local
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
-
-theorem inv_natCast_notMem_adicCompletionIntegers (q : ℕ) (hq : q.Prime)
-    (hqv : ((q : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) :
-    ((q : v.adicCompletion ℚ))⁻¹ ∉ v.adicCompletionIntegers ℚ := by
-  have hq0 : ((q : ℕ) : v.adicCompletion ℚ) ≠ 0 := by
-    rw [← map_natCast (algebraMap ℚ (v.adicCompletion ℚ))]
-    exact (map_ne_zero _).mpr (by exact_mod_cast hq.ne_zero)
-  have hval : Valued.v ((q : ℕ) : v.adicCompletion ℚ) < 1 := by
-    have h1 : ((q : ℕ) : v.adicCompletion ℚ) = algebraMap (𝓞 ℚ) (v.adicCompletion ℚ) ((q : ℕ) : 𝓞 ℚ) := by
-      rw [map_natCast]
-    rw [h1]
-    have h2 := HeightOneSpectrum.valuedAdicCompletion_eq_valuation (K := ℚ) v ((q : ℕ) : 𝓞 ℚ)
-    erw [h2]
-    exact (HeightOneSpectrum.valuation_lt_one_iff_mem v _).mpr hqv
-  intro hmem
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀] at hmem
-  have : (1 : _) < (Valued.v ((q : ℕ) : v.adicCompletion ℚ))⁻¹ :=
-    one_lt_inv_iff₀.mpr ⟨(Valuation.pos_iff _).mpr hq0, hval⟩
-  exact absurd (lt_of_lt_of_le this hmem) (lt_irrefl 1)
-
-theorem natCast_mem_adicCompletionIntegers (n : ℕ) : ((n : v.adicCompletion ℚ)) ∈ v.adicCompletionIntegers ℚ :=
-  natCast_mem _ n
 
 end Local
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"
@@ -1108,126 +456,6 @@ open Matrix
 
 variable {a b : ℚ} (v : HeightOneSpectrum (𝓞 ℚ))
 
-set_option synthInstance.maxHeartbeats 320000 in
-
-theorem exists_atkinLehner_of_box'
-    (q : ℕ) (hq : q.Prime) (hqv : ((q : ℕ) : 𝓞 ℚ) ∈ v.asIdeal)
-    (φ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ ≃+* Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))
-    (hφ : ∀ r : v.adicCompletion ℚ, φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) = r • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)))
-    (h : GL (Fin 2) (v.adicCompletion ℚ)) (O : AddSubgroup (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ))
-    (hO : ∀ x, x ∈ O ↔ ∀ i j,
-      (((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) * φ x * (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))) i j ∈ v.adicCompletionIntegers ℚ) :
-    ∃ w : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ,
-      ((w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ O ∧
-        algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (q : ℚ) * (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∈ O ∧
-        (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∉ O ∧
-        algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (q : ℚ)⁻¹ * (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) ∉ O) ∧
-      ((w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * w = algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (q : ℚ)) ∧
-      (∀ O' : AddSubgroup (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ),
-        (∀ x, x ∈ O' ↔ (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) * x * w ∈ O) →
-        (O ⊓ O').relIndex O = q) ∧
-      φ (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) =
-        (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) * alMat (v.adicCompletion ℚ) (q : v.adicCompletion ℚ) *
-          ((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) ∧
-      φ (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) =
-        (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) * (alMat (v.adicCompletion ℚ) (q : v.adicCompletion ℚ))⁻¹ *
-          ((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) := by
-
-  set hm : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ) := (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) with hhm
-  set hi : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ) := ((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) with hhi
-  have hmi : hm * hi = 1 := by
-    rw [hhm, hhi, ← Matrix.GeneralLinearGroup.coe_mul, mul_inv_cancel, Matrix.GeneralLinearGroup.coe_one]
-  have him : hi * hm = 1 := by
-    rw [hhm, hhi, ← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel, Matrix.GeneralLinearGroup.coe_one]
-  have hqK : ((q : ℕ) : v.adicCompletion ℚ) ≠ 0 := by
-    rw [← map_natCast (algebraMap ℚ (v.adicCompletion ℚ))]
-    exact (map_ne_zero _).mpr (by exact_mod_cast hq.ne_zero)
-
-  set A : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ) := alMat (v.adicCompletion ℚ) (q : v.adicCompletion ℚ) with hA
-  have hAdet : A.det ≠ 0 := by rw [hA, det_alMat]; exact neg_ne_zero.mpr hqK
-  let AU : GL (Fin 2) (v.adicCompletion ℚ) := Matrix.GeneralLinearGroup.mkOfDetNeZero A hAdet
-  have hAU : ((AU : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = A := Matrix.GeneralLinearGroup.val_mkOfDetNeZero A hAdet
-  let wM : GL (Fin 2) (v.adicCompletion ℚ) := h * AU * h⁻¹
-  let w : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ := Units.map φ.symm.toRingHom.toMonoidHom wM
-  have hwM : ((wM : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = hm * A * hi := by
-    show (((h * AU * h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ))) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = hm * A * hi
-    rw [Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, hAU]
-  have hw : (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) = φ.symm (hm * A * hi) := by
-    show ((Units.map φ.symm.toRingHom.toMonoidHom wM : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) = _
-    rw [Units.coe_map, ← hwM]
-    rfl
-  have hwMinv : ((wM⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = hm * A⁻¹ * hi := by
-    have h1 : ((wM⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = ((h * AU⁻¹ * h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) := by
-      congr 1
-      show (h * AU * h⁻¹)⁻¹ = h * AU⁻¹ * h⁻¹
-      rw [_root_.mul_inv_rev, _root_.mul_inv_rev, inv_inv, mul_assoc]
-    rw [h1, Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul, Matrix.coe_units_inv, hAU]
-  have hwi : (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) = φ.symm (hm * A⁻¹ * hi) := by
-    show (((Units.map φ.symm.toRingHom.toMonoidHom wM)⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) = _
-    rw [← map_inv (Units.map φ.symm.toRingHom.toMonoidHom) wM, Units.coe_map, hwMinv]
-    rfl
-
-  have halg : ∀ r : ℚ, φ (algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) r) = algebraMap ℚ (v.adicCompletion ℚ) r • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) := by
-    intro r
-    rw [Algebra.TensorProduct.algebraMap_apply', hφ]
-
-  have hconj : ∀ M : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ), hi * φ (φ.symm (hm * M * hi)) * hm = M := by
-    intro M
-    rw [RingEquiv.apply_symm_apply, ← mul_assoc, ← mul_assoc, him, one_mul, mul_assoc, him, mul_one]
-
-  have hAint : ∀ i j, A i j ∈ v.adicCompletionIntegers ℚ := by
-    intro i j
-    rw [hA]
-    fin_cases i <;> fin_cases j
-    · simp [alMat, zero_mem]
-    · simp [alMat, one_mem]
-    · simpa [alMat] using natCast_mem_adicCompletionIntegers v q
-    · simp [alMat, zero_mem]
-  have hAinv01 : (A⁻¹) 0 1 = ((q : v.adicCompletion ℚ))⁻¹ := by
-    rw [hA, alMat_inv _ _ hqK]; simp
-  have hqAinv : algebraMap ℚ (v.adicCompletion ℚ) (q : ℚ) • A⁻¹ = A := by
-    rw [map_natCast, hA, smul_alMat_inv _ _ hqK]
-  have hqinvA : (algebraMap ℚ (v.adicCompletion ℚ) (q : ℚ))⁻¹ • A = A⁻¹ := by
-    rw [map_natCast, hA, inv_smul_alMat _ _ hqK]
-  refine ⟨w, ⟨?_, ?_, ?_, ?_⟩, ?_, ?_, by rw [hw, RingEquiv.apply_symm_apply], by rw [hwi, RingEquiv.apply_symm_apply]⟩
-  ·
-    rw [hO, hw]
-    intro i j
-    rw [hconj A]
-    exact hAint i j
-  ·
-    rw [hO, hwi]
-    intro i j
-    rw [map_mul, halg, conj_smul_one_mul, hconj, hqAinv]
-    exact hAint i j
-  ·
-    rw [hO, hwi]
-    intro hall
-    have h01 := hall 0 1
-    rw [hconj, hAinv01] at h01
-    exact inv_natCast_notMem_adicCompletionIntegers v q hq hqv h01
-  ·
-    rw [hO, hw]
-    intro hall
-    have h01 := hall 0 1
-    rw [map_mul, halg, map_inv₀, conj_smul_one_mul, hconj, hqinvA, hAinv01] at h01
-    exact inv_natCast_notMem_adicCompletionIntegers v q hq hqv h01
-  ·
-    apply φ.injective
-    rw [map_mul, hw, RingEquiv.apply_symm_apply, halg, map_natCast]
-    rw [mul_conj_mul_conj hm hi him, hA, alMat_mul_alMat, conj_smul_one hm hi hmi]
-  ·
-    intro O' hO'
-    have hO'' : ∀ x, x ∈ O' ↔ ∀ i j,
-        (Matrix.diagonal ![(1 : v.adicCompletion ℚ), ((q : v.adicCompletion ℚ) ^ 1)⁻¹] * hi * φ x * hm *
-          Matrix.diagonal ![(1 : v.adicCompletion ℚ), (q : v.adicCompletion ℚ) ^ 1]) i j ∈ v.adicCompletionIntegers ℚ := by
-      intro x
-      rw [hO', hO, map_mul, map_mul, hw, hwi, RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply,
-        conj_sandwich hm hi him, hA, alMat_inv_mul_mul_alMat (hq := hqK), forall_swapMat_conj_mem_iff, pow_one]
-      simp only [Matrix.mul_assoc]
-    have key := Matrix.relIndex_inf_conj_diagonal_pow_eq (a := a) (b := b) v q hq hqv φ hφ h 1 O O' hO hO''
-    rw [key, pow_one]
-
 end C8N.LocalAtQ
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"
@@ -1241,149 +469,11 @@ variable {a b : ℚ}
 local notation "ℍ𝔸" => ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "ev" v => Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v
 
-theorem localBox_meetOrder_eq_of_eq_one {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R)
-    (m : (ℍ𝔸)ˣ) (v : HeightOneSpectrum (𝓞 ℚ)) (hmv : (ev v) (m : ℍ𝔸) = 1) :
-    Submodule.localBox (CerednikDrinfeld.meetOrder R m) v = Submodule.localBox R v := by
-  have hRc := QuaternionAlgebra.IsOrder.conjByFiniteIdele R hR m
-  have h1 : (ev v) ((m⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-    rw [ev_inv]
-    have : Units.map (ev v).toRingHom.toMonoidHom m = 1 := by ext; simpa using hmv
-    rw [this, inv_one, Units.val_one]
-  rw [show CerednikDrinfeld.meetOrder R m = R ⊓ Submodule.conjByFiniteIdele R m from rfl,
-    Submodule.localBox_inf R _ hR.fg hR.spanTop hRc.fg hRc.spanTop v]
-  refine le_antisymm inf_le_left fun x hx => AddSubgroup.mem_inf.mpr ⟨hx, ?_⟩
-  rw [mem_localBox_conj_iff hR m v x, hmv, h1, one_mul, mul_one]
-  exact hx
-
-theorem exists_localAL_of_chart {O : Submodule ℤ ℍ[ℚ, a, b]} (hO : QuaternionAlgebra.IsOrder O)
-    (q : ℕ) (hq : q.Prime) (v : HeightOneSpectrum (𝓞 ℚ)) (hqv : ((q : ℕ) : 𝓞 ℚ) ∈ v.asIdeal)
-    (φ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ ≃+* Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))
-    (hφ1 : ∀ r : v.adicCompletion ℚ,
-      φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) = r • (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)))
-    (hφO : ∀ x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ,
-      x ∈ Submodule.localBox O v ↔ ∀ i j, φ x i j ∈ v.adicCompletionIntegers ℚ) :
-    ∃ w : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ,
-      LocalAL O q v w ∧
-      (∀ O' : AddSubgroup (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ),
-        (∀ x, x ∈ O' ↔ ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) * x * (w : _) ∈ Submodule.localBox O v) →
-        (Submodule.localBox O v ⊓ O').relIndex (Submodule.localBox O v) = q) ∧
-      φ (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) = !![0, 1; ((q : ℕ) : v.adicCompletion ℚ), 0] ∧
-      φ ((w⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)ˣ) : _) = !![0, ((q : ℕ) : v.adicCompletion ℚ)⁻¹; 1, 0] := by
-  have hqK : ((q : ℕ) : v.adicCompletion ℚ) ≠ 0 := by
-    rw [← map_natCast (algebraMap ℚ (v.adicCompletion ℚ))]
-    exact (map_ne_zero _).mpr (by exact_mod_cast hq.ne_zero)
-  have hO1 : ∀ x, x ∈ (Submodule.localBox O v : AddSubgroup (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)) ↔ ∀ i j,
-      ((((1 : GL (Fin 2) (v.adicCompletion ℚ))⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) * φ x *
-        ((1 : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))) i j ∈ v.adicCompletionIntegers ℚ := by
-    intro x
-    rw [hφO x, inv_one, Matrix.GeneralLinearGroup.coe_one, one_mul, mul_one]
-  obtain ⟨w, ⟨ha1, ha2, ha3, ha4⟩, hb, hd, hw, hwi⟩ :=
-    C8N.LocalAtQ.exists_atkinLehner_of_box' v q hq hqv φ hφ1 1 (Submodule.localBox O v) hO1
-  rw [inv_one, Matrix.GeneralLinearGroup.coe_one, one_mul, mul_one] at hw hwi
-  refine ⟨w, ⟨ha1, ?_, ha3, ?_, hb⟩, hd, ?_, ?_⟩
-  · have e : (q : ℚ) • (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) =
-        algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (q : ℚ) * (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :=
-      Algebra.smul_def (q : ℚ) (↑w⁻¹ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)
-    rw [e]; exact ha2
-  · have e : (q : ℚ)⁻¹ • (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) =
-        algebraMap ℚ (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (q : ℚ)⁻¹ * (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :=
-      Algebra.smul_def (q : ℚ)⁻¹ (w : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ)
-    rw [e]; exact ha4
-  · rw [hw]; rfl
-  · rw [hwi, C8N.LocalAtQ.alMat_inv _ _ hqK]
-
 section GenericMatrix
 variable {K : Type*} [Field K]
 
-theorem diag_inv_mul_al (c : K) (hc : c ≠ 0) : !![(1 : K), 0; 0, c⁻¹] * !![(0 : K), 1; c, 0] = !![0, 1; 1, 0] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc]
-
-theorem alInv_mul_diag (c : K) (hc : c ≠ 0) : !![(0 : K), c⁻¹; 1, 0] * !![(1 : K), 0; 0, c] = !![0, 1; 1, 0] := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hc]
-
-theorem mul_swap_apply_mem {σ : Type*} [SetLike σ K] (S : σ) (Y : Matrix (Fin 2) (Fin 2) K)
-    (hY : ∀ i j, Y i j ∈ S) (i j : Fin 2) : (Y * !![(0 : K), 1; 1, 0]) i j ∈ S := by
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hY]
-
-theorem swap_mul_apply_mem {σ : Type*} [SetLike σ K] (S : σ) (Y : Matrix (Fin 2) (Fin 2) K)
-    (hY : ∀ i j, Y i j ∈ S) (i j : Fin 2) : (!![(0 : K), 1; 1, 0] * Y) i j ∈ S := by
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, hY]
-
 end GenericMatrix
 p2m_reactivate "P2MW.S_CerednikDrinfeld_CSTower_isEichlerOrder_meetOrder_of_finiteIdeleDiagonal_mul_inv_mem_primeHeckeSet_meetOrder.C8N"
-
-theorem inv_mul_mem_finiteIdeleStabilizer {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R)
-    (q : ℕ) (hq : q.Prime) (v : HeightOneSpectrum (𝓞 ℚ))
-    (φ : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ ≃+* Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))
-    (hφR : ∀ x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ,
-      x ∈ Submodule.localBox R v ↔ ∀ i j, φ x i j ∈ v.adicCompletionIntegers ℚ)
-    (n n' : (ℍ𝔸)ˣ)
-    (hnw : ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v →
-      (ev w) (n : ℍ𝔸) ∈ Submodule.localBox R w ∧ (ev w) ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.localBox R w)
-    (k₀ k₀i : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))
-    (hk₀ : ∀ i j, k₀ i j ∈ v.adicCompletionIntegers ℚ) (hk₀i : ∀ i j, k₀i i j ∈ v.adicCompletionIntegers ℚ)
-    (hkk : k₀ * k₀i = 1) (hkk' : k₀i * k₀ = 1)
-    (hφn : φ ((ev v) (n : ℍ𝔸)) = !![1, 0; 0, ((q : ℕ) : v.adicCompletion ℚ)] * k₀)
-    (hφni : φ ((ev v) ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸)) = k₀i * !![1, 0; 0, ((q : ℕ) : v.adicCompletion ℚ)⁻¹])
-    (hn'v : φ ((ev v) (n' : ℍ𝔸)) = !![0, 1; ((q : ℕ) : v.adicCompletion ℚ), 0])
-    (hn'vi : φ ((ev v) ((n'⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸)) = !![0, ((q : ℕ) : v.adicCompletion ℚ)⁻¹; 1, 0])
-    (hn'w : ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → (ev w) (n' : ℍ𝔸) = 1) :
-    n⁻¹ * n' ∈ Submodule.finiteIdeleStabilizer R := by
-  have hqK : ((q : ℕ) : v.adicCompletion ℚ) ≠ 0 := by
-    rw [← map_natCast (algebraMap ℚ (v.adicCompletion ℚ))]
-    exact (map_ne_zero _).mpr (by exact_mod_cast hq.ne_zero)
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits R hR]
-  intro v'
-  rw [Submodule.mem_localBoxUnits_iff]
-
-  have hn'wi : ∀ w : HeightOneSpectrum (𝓞 ℚ), w ≠ v → (ev w) ((n'⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) = 1 := by
-    intro w hw
-    rw [ev_inv]
-    have : Units.map (ev w).toRingHom.toMonoidHom n' = 1 := by ext; simpa using hn'w w hw
-    rw [this, inv_one, Units.val_one]
-  have e1 : ((Units.map (ev v').toRingHom.toMonoidHom (n⁻¹ * n') : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ) : _) =
-      (ev v') ((n⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (ev v') (n' : ℍ𝔸) := by
-    simp [Units.coe_map, Units.val_mul, map_mul]
-  have e2 : ((((Units.map (ev v').toRingHom.toMonoidHom (n⁻¹ * n'))⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] v'.adicCompletion ℚ)ˣ)) : _) =
-      (ev v') ((n'⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) * (ev v') (n : ℍ𝔸) := by
-    rw [← map_inv, mul_inv_rev, inv_inv]
-    simp [Units.coe_map, Units.val_mul, map_mul]
-  rw [SetLike.mem_coe, SetLike.mem_coe, e1, e2]
-  by_cases hv' : v' = v
-  · subst hv'
-    refine ⟨(hφR _).mpr ?_, (hφR _).mpr ?_⟩
-    · intro i j
-      rw [map_mul, hφni, hn'v, Matrix.mul_assoc, diag_inv_mul_al _ hqK]
-      exact mul_swap_apply_mem _ k₀i hk₀i i j
-    · intro i j
-      rw [map_mul, hn'vi, hφn, ← Matrix.mul_assoc, alInv_mul_diag _ hqK]
-      exact swap_mul_apply_mem _ k₀ hk₀ i j
-  · obtain ⟨h1, h2⟩ := hnw v' hv'
-    rw [hn'w v' hv', hn'wi v' hv', mul_one, one_mul]
-    exact ⟨h2, h1⟩
-
-theorem mul_comm_of_forall_eq_one_or (m n' : (ℍ𝔸)ˣ)
-    (h : ∀ v : HeightOneSpectrum (𝓞 ℚ), (ev v) (m : ℍ𝔸) = 1 ∨ (ev v) (n' : ℍ𝔸) = 1) :
-    m * n' = n' * m := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul]
-  refine Submodule.eq_of_forall_finiteAdeleEvalAt_eq (D := ℍ[ℚ, a, b]) _ _ fun v => ?_
-  rw [map_mul, map_mul]
-  rcases h v with h1 | h1 <;> rw [h1] <;> simp
-
-theorem finite_classSet_finiteIdeleStabilizer (ha : a < 0) (hb : b < 0)
-    {O : Submodule ℤ ℍ[ℚ, a, b]} (hO : QuaternionAlgebra.IsOrder O) :
-    Finite (QuaternionAlgebra.ClassSet (Submodule.finiteIdeleStabilizer O)) := by
-  have e : QuaternionAlgebra.congruenceLevel O O = Submodule.finiteIdeleStabilizer O := by
-    ext u
-    constructor
-    · intro hu; exact hu.1
-    · intro hu
-      refine ⟨hu, hu, fun x hx => ?_⟩
-      exact sub_mem (HeckeLocal.box_mul_mem hO ((HeckeLocal.mem_stabilizer_iff hO u).mp hu).1 hx) hx
-  rw [← e]
-  exact QuaternionAlgebra.finite_classSet_congruenceLevel ha hb O O hO le_rfl 1 one_ne_zero
-    (fun x hx => by simpa using hx)
 
 theorem natCast_not_mem_of_prime_ne {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     {v : HeightOneSpectrum (𝓞 ℚ)} (hqv : ((q : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) : ((p : ℕ) : 𝓞 ℚ) ∉ v.asIdeal := by

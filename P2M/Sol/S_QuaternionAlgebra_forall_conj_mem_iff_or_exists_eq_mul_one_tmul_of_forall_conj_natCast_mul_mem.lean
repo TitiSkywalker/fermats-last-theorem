@@ -178,13 +178,6 @@ def intMat : Subring M₂ where
   zero_mem' i j := by rw [Matrix.zero_apply]; exact zero_mem _
   neg_mem' {A} hA i j := by rw [Matrix.neg_apply]; exact neg_mem (hA i j)
 
-omit φ g in
-theorem mem_intMat_iff (M : M₂) : M ∈ intMat q hq ↔ ∀ i j, M i j ∈ 𝓞v := Iff.rfl
-
-omit φ g in
-theorem smul_mem_intMat {M : M₂} (hM : M ∈ intMat q hq) {c : 𝕂} (hc : c ∈ 𝓞v) : c • M ∈ intMat q hq :=
-  fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hc (hM i j)
-
 abbrev coord (y : ℍv) : M₂ := ((g⁻¹ : GL (Fin 2) 𝕂) : M₂) * φ y * (g : M₂)
 
 theorem coord_mul (x y : ℍv) : coord q hq φ g (x * y) = coord q hq φ g x * coord q hq φ g y := by
@@ -296,10 +289,6 @@ theorem Dg_mul_Dgi (m n : ℕ) : Dg q hq m n * Dgi q hq m n = 1 := by
   rw [Dg, Dgi, Matrix.mul_fin_two, Matrix.one_fin_two]
   simp [q_pow_ne_zero q hq]
 
-theorem Dgi_mul_Dg (m n : ℕ) : Dgi q hq m n * Dg q hq m n = 1 := by
-  rw [Dg, Dgi, Matrix.mul_fin_two, Matrix.one_fin_two]
-  simp [q_pow_ne_zero q hq]
-
 def E21 : M₂ := !![0, 0; 1, 0]
 
 theorem E21_mem_intMat : E21 q hq ∈ intMat q hq := by
@@ -342,10 +331,6 @@ theorem q_inv_smul_D1_notMem_intMat : ((q : ℕ) : 𝕂)⁻¹ • D1 q hq ∉ in
 theorem Dg_succ (m : ℕ) : Dg q hq m (m + 1) = (((q : ℕ) : 𝕂) ^ m) • D1 q hq := by
   rw [Dg, D1]
   ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ]
-
-theorem Dgi_succ (m : ℕ) : Dgi q hq m (m + 1) = ((((q : ℕ) : 𝕂) ^ m)⁻¹) • D1i q hq := by
-  rw [Dgi, D1i]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [pow_succ, mul_inv, mul_comm]
 
 theorem Dg_self (m : ℕ) : Dg q hq m m = (((q : ℕ) : 𝕂) ^ m) • (1 : M₂) := by
   rw [Dg, Matrix.one_fin_two]

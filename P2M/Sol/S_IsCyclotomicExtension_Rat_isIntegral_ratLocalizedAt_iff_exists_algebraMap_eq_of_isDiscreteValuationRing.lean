@@ -221,20 +221,6 @@ theorem not_dvd_absNorm {s : 𝓞 L} (hs : s ∉ 𝔮 L A) : ¬ p ∣ Ideal.absN
   rw [eq_𝔮_of_isPrime p L A hAp P hpP] at hPdvd
   exact hs (Ideal.dvd_iff_le.mp hPdvd (Ideal.mem_span_singleton_self s))
 
-theorem exists_int_sub_mem (z : 𝓞 L) : ∃ k : ℤ, z - k ∈ 𝔮 L A := by
-  haveI := liesOver p L A hAp
-  haveI := isMaximal_span_p p
-  letI := Ideal.Quotient.field (Ideal.span {(p : ℤ)})
-  have h1 := IsCyclotomicExtension.Rat.inertiaDeg_eq_of_prime p L (𝔮 L A)
-  haveI : (𝔮 L A).IsMaximal := Ideal.IsMaximal.of_liesOver_isMaximal (𝔮 L A) (Ideal.span {(p : ℤ)})
-  rw [Ideal.inertiaDeg_eq_of_isMaximal (Ideal.span {(p : ℤ)}) (𝔮 L A)] at h1
-  obtain ⟨-, hsurj⟩ := Algebra.finrank_eq_one_iff_bijective_algebraMap.mp h1
-  obtain ⟨c, hc⟩ := hsurj (Ideal.Quotient.mk (𝔮 L A) z)
-  obtain ⟨k, rfl⟩ := Ideal.Quotient.mk_surjective c
-  refine ⟨k, ?_⟩
-  rw [Ideal.Quotient.algebraMap_mk_of_liesOver] at hc
-  simpa using Ideal.Quotient.eq.mp hc.symm
-
 end Cyc
 
 section RatLoc
@@ -322,64 +308,6 @@ end Main
 section MainB
 
 open NumberField
-
-theorem surjective_algebraMap_int_residueField
-    (p : ℕ) [hp : Fact p.Prime] (L : Type) [Field L] [CharZero L] [IsCyclotomicExtension {p} ℚ L]
-    (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]
-    (hAp : (p : A) ∈ maximalIdeal A) :
-    Function.Surjective (algebraMap ℤ (IsLocalRing.ResidueField A)) := by
-  haveI := IsCyclotomicExtension.numberField {p} ℚ L
-  intro r
-  obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective r
-  obtain ⟨x, s, hs, hx⟩ := exists_eq_div p L A hAp a
-  have hs0 : (s : L) ≠ 0 := by
-    have : s ≠ 0 := by rintro rfl; exact hs (zero_mem _)
-    exact_mod_cast this
-  have h1 : a * φ L A s = φ L A x := IsFractionRing.injective A L (by
-    rw [map_mul, algebraMap_φ, algebraMap_φ, hx, inv_mul_cancel_right₀ hs0])
-  obtain ⟨m, hm⟩ := exists_int_sub_mem p L A hAp x
-  obtain ⟨n, hn⟩ := exists_int_sub_mem p L A hAp s
-  have hres : ∀ (z : 𝓞 L) (k : ℤ), z - k ∈ 𝔮 L A →
-      IsLocalRing.residue A (φ L A z) = (k : IsLocalRing.ResidueField A) := by
-    intro z k hzk
-    have : φ L A z - φ L A k ∈ maximalIdeal A := by
-      have := hzk
-      rw [𝔮, Ideal.mem_comap, map_sub] at this
-      exact this
-    rw [map_intCast, ← Ideal.Quotient.eq] at this
-    rw [IsLocalRing.residue_def, this, map_intCast]
-    rfl
-  have hn' : ¬ (p : ℤ) ∣ n := by
-    rintro ⟨k, rfl⟩
-    apply hs
-    have : s = (s - ((p * k : ℤ) : 𝓞 L)) + (p : 𝓞 L) * k := by push_cast; ring
-    rw [this]
-    exact add_mem hn (Ideal.mul_mem_right _ _ (p_mem_𝔮 p L A hAp))
-  have hcop : IsCoprime n (p : ℤ) := by
-    rw [Int.isCoprime_iff_gcd_eq_one]
-    have h1 : Int.gcd n p ∣ p := by exact_mod_cast Int.gcd_dvd_right n p
-    rcases (Nat.dvd_prime hp.out).mp h1 with h | h
-    · exact h
-    · exfalso; apply hn'
-      have := Int.gcd_dvd_left n p
-      rw [h] at this
-      exact_mod_cast this
-  obtain ⟨u, v, huv⟩ := hcop
-  refine ⟨m * u, ?_⟩
-  have hp0 : IsLocalRing.residue A (p : A) = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hAp
-  have e1 : IsLocalRing.residue A a * (n : IsLocalRing.ResidueField A) = m := by
-    rw [← hres s n hn, ← hres x m hm, ← map_mul, h1]
-  have e2 : (n : IsLocalRing.ResidueField A) * u = 1 - v * p := by
-    have : ((u * n + v * p : ℤ) : IsLocalRing.ResidueField A) = 1 := by rw [huv, Int.cast_one]
-    push_cast at this
-    linear_combination this
-  have hp0' : (p : IsLocalRing.ResidueField A) = 0 := by
-    rw [← hp0, map_natCast]
-  rw [hp0', mul_zero, sub_zero] at e2
-  calc algebraMap ℤ (IsLocalRing.ResidueField A) (m * u)
-      = (m : IsLocalRing.ResidueField A) * u := by simp
-    _ = IsLocalRing.residue A a * ((n : IsLocalRing.ResidueField A) * u) := by rw [← mul_assoc, e1]
-    _ = IsLocalRing.residue A a := by rw [e2, mul_one]
 
 end MainB
 

@@ -20,12 +20,6 @@ p2m_export "AlgebraicCurve.TwoChartIntegralModel" "chartAlgFin ιFin toBase ιFi
 namespace SectionCompGen
 p2m_open "AlgebraicCurve.TwoChartIntegralModel AlgebraicCurve"
 
-theorem range_subset_of_isOpen {A : Type u} [CommRing A] [IsLocalRing A] {Y : Scheme.{u}}
-    (f : Spec (CommRingCat.of A) ⟶ Y) {U : Set Y} (hU : IsOpen U)
-    (h : f (IsLocalRing.closedPoint A) ∈ U) : Set.range f ⊆ U := by
-  rintro _ ⟨x, rfl⟩
-  exact ((IsLocalRing.specializes_closedPoint x).map f.continuous).mem_open hU h
-
 section Chart
 
 variable (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
@@ -60,24 +54,6 @@ theorem isOpenImmersion_chart
     IsOpenImmersion c := by
   rw [← (isPullback_chart R F j κ c hcfst hcsnd).isoPullback_hom_fst]
   infer_instance
-
-theorem mem_range_chart
-    (c : Spec (CommRingCat.of (κ ⊗[R] ↥(chartAlgFin R F j))) ⟶
-      pullback (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ))))
-    (hcfst : c ≫ pullback.fst _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
-        (R := R) (A := κ) (B := ↥(chartAlgFin R F j))).toRingHom) ≫ ιFin R F j)
-    (hcsnd : c ≫ pullback.snd _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
-        (R := R) (A := κ) (B := ↥(chartAlgFin R F j)))))
-    (x : ↥(pullback (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ)))))
-    (hx : (pullback.fst (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ)))) x ∈ Set.range (ιFin R F j)) : x ∈ Set.range c := by
-  have H := isPullback_chart R F j κ c hcfst hcsnd
-  have hx' : x ∈ Set.range (pullback.fst (pullback.fst (toBase R F j)
-      (Spec.map (CommRingCat.ofHom (algebraMap R κ)))) (ιFin R F j)) := by
-    rw [Scheme.Pullback.range_fst]; exact hx
-  obtain ⟨t, rfl⟩ := hx'
-  exact ⟨H.isoPullback.inv t, by rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst]⟩
 
 end Chart
 

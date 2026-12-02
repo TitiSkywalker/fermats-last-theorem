@@ -52,82 +52,6 @@ section PlaceLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem hasValue_add {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g + g') (a + a') := by
-  obtain ⟨hg, hr⟩ := h
-  obtain ⟨hg', hr'⟩ := h'
-  refine ⟨add_mem hg hg', ?_⟩
-  have hx : (⟨g + g', add_mem hg hg'⟩ : v.toValuationSubring) = ⟨g, hg⟩ + ⟨g', hg'⟩ := rfl
-  rw [hx, map_add, hr, hr', map_add]
-
-theorem hasValue_of_ord_sub_pos {v : Place K F} {g : F} {c : K}
-    (h : 0 < v.ord (g - algebraMap K F c)) : v.HasValue g c := by
-  have hne : g - algebraMap K F c ≠ 0 := by
-    intro h0
-    rw [h0, Place.ord_zero] at h
-    exact lt_irrefl _ h
-  have hmem : g - algebraMap K F c ∈ v.toValuationSubring :=
-    v.mem_toValuationSubring_of_ord_nonneg_alt hne h.le
-  have hnu : ¬ IsUnit (⟨g - algebraMap K F c, hmem⟩ : v.toValuationSubring) := by
-    intro hu
-    have h0 := v.ord_coe_unit hu.unit
-    rw [IsUnit.unit_spec] at h0
-    have h0' : v.ord (g - algebraMap K F c) = 0 := h0
-    rw [h0'] at h
-    exact lt_irrefl _ h
-  have hmax : (⟨g - algebraMap K F c, hmem⟩ : v.toValuationSubring) ∈ maximalIdeal v.toValuationSubring := by
-    rw [mem_maximalIdeal, mem_nonunits_iff]
-    exact hnu
-  have hres0 : residue v.toValuationSubring ⟨g - algebraMap K F c, hmem⟩ = algebraMap K v.ResidueField 0 := by
-    rw [map_zero]
-    exact (residue_eq_zero_iff _).mpr hmax
-  have hd := hasValue_add (⟨hmem, hres0⟩ : v.HasValue (g - algebraMap K F c) 0) (v.hasValue_algebraMap c)
-  rwa [sub_add_cancel, zero_add] at hd
-
-theorem hasValue_congrRingEquiv {F' : Type*} [Field F'] [Algebra K F'] (e : F ≃+* F')
-    (he : ∀ a : K, e (algebraMap K F a) = algebraMap K F' a) (v : Place K F) {g : F} {c : K}
-    (h : v.HasValue g c) : (Place.congrRingEquiv e he v).HasValue (e g) c := by
-  obtain ⟨hg, hr⟩ := h
-  let φ := Place.comapSymmRingEquiv e v.toValuationSubring
-  have hg' : e g ∈ (Place.congrRingEquiv e he v).toValuationSubring := (φ ⟨g, hg⟩).2
-  refine ⟨hg', ?_⟩
-  have h1 : (⟨e g, hg'⟩ : (Place.congrRingEquiv e he v).toValuationSubring) = φ ⟨g, hg⟩ := rfl
-  have h3 : φ (algebraMap K v.toValuationSubring c)
-      = algebraMap K (Place.congrRingEquiv e he v).toValuationSubring c := by
-    ext
-    rw [Place.coe_comapSymmRingEquiv_apply, Place.coe_algebraMap, Place.coe_algebraMap]
-    exact he c
-  rw [h1, ← Place.residue_algebraMap, ← h3]
-  have key : ∀ z : v.toValuationSubring,
-      residue _ (φ z) = IsLocalRing.ResidueField.mapEquiv φ (residue _ z) := fun z => by
-    rw [IsLocalRing.ResidueField.mapEquiv_apply, IsLocalRing.ResidueField.map_residue]
-    rfl
-  show residue _ (φ ⟨g, hg⟩) = residue _ (φ (algebraMap K v.toValuationSubring c))
-  rw [key, key, hr, Place.residue_algebraMap]
-
-theorem hasValue_placeOfPoint (a : K) (p : K[X]) :
-    (RationalFunctionField.placeOfPoint K a).HasValue (algebraMap K[X] (RatFunc K) p) (p.eval a) := by
-  let w := RationalFunctionField.heightOneSpectrumOfIrreducible K (irreducible_X_sub_C a)
-  have hmem : algebraMap K[X] (RatFunc K) p ∈ (RationalFunctionField.placeOfPoint K a).toValuationSubring :=
-    RationalFunctionField.algebraMap_mem_ofHeightOneSpectrum K w p
-  refine ⟨hmem, ?_⟩
-  have hker : p - C (p.eval a) ∈ RingHom.ker (RationalFunctionField.residueOfHeightOneSpectrum K w) := by
-    rw [RationalFunctionField.ker_residueOfHeightOneSpectrum,
-      RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal, Ideal.mem_span_singleton, dvd_iff_isRoot]
-    simp [IsRoot]
-  rw [RingHom.mem_ker, map_sub, sub_eq_zero, RationalFunctionField.residueOfHeightOneSpectrum_apply,
-    RationalFunctionField.residueOfHeightOneSpectrum_apply] at hker
-  have hC : (⟨algebraMap K[X] (RatFunc K) (C (p.eval a)), RationalFunctionField.algebraMap_mem_ofHeightOneSpectrum K w _⟩ :
-        (RationalFunctionField.placeOfPoint K a).toValuationSubring)
-      = algebraMap K (RationalFunctionField.placeOfPoint K a).toValuationSubring (p.eval a) := by
-    ext
-    rw [Place.coe_algebraMap, IsScalarTower.algebraMap_apply K K[X] (RatFunc K), Polynomial.algebraMap_eq]
-  have hker' : residue (RationalFunctionField.placeOfPoint K a).toValuationSubring ⟨_, hmem⟩
-      = residue (RationalFunctionField.placeOfPoint K a).toValuationSubring
-          ⟨algebraMap K[X] (RatFunc K) (C (p.eval a)), RationalFunctionField.algebraMap_mem_ofHeightOneSpectrum K w _⟩ :=
-    hker
-  rw [hker', hC, Place.residue_algebraMap]
-
 end PlaceLemmas
 
 end Ws23.NodePlaceAPI
@@ -140,19 +64,6 @@ p2m_open "AlgebraicCurve P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_o
 section PlaceLemmas2
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem evalAt_eq_of_hasValue' {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) : v.evalAt g = a := by
-  rw [v.evalAt_of_mem h.mem, h.residue_eq, v.residueInv_algebraMap]
-
-theorem hasValue_pow {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (n : ℕ) :
-    v.HasValue (g ^ n) (a ^ n) := by
-  induction n with
-  | zero =>
-      rw [pow_zero, pow_zero]
-      exact v.hasValue_one
-  | succ n ih =>
-      rw [pow_succ, pow_succ]
-      exact ih.mul h
 
 end PlaceLemmas2
 
@@ -178,18 +89,6 @@ theorem ratFuncEquivCharLOneC_polynomial (p : K[X]) :
     rw [AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, Polynomial.aeval_X]
     exact ratFuncEquivCharLOneC_X K
   exact AlgHom.congr_fun hfun p
-
-theorem hasValue_charLGeomPlaceOfPoint_aeval (a : K) (p : K[X]) :
-    (charLGeomPlaceOfPoint K a).HasValue (Polynomial.aeval (jC1 K) p) (p.eval a) := by
-  have h := hasValue_congrRingEquiv (K := K) (ratFuncEquivCharLOneC K).toRingEquiv
-    (fun c => (ratFuncEquivCharLOneC K).commutes c) (RationalFunctionField.placeOfPoint K a)
-    (hasValue_placeOfPoint a p)
-  rw [← ratFuncEquivCharLOneC_polynomial]
-  exact h
-
-theorem hasValue_charLGeomPlaceOfPoint_jC1 (a : K) :
-    (charLGeomPlaceOfPoint K a).HasValue (jC1 K) a := by
-  simpa using hasValue_charLGeomPlaceOfPoint_aeval K a X
 
 end JLine
 
@@ -281,30 +180,6 @@ p2m_open "ModularCurve.CharPReduction ModularCurve~coeffEmb_jq"
 
 variable (N : ℕ) [NeZero N] {L : Type*} [Field L] (A : Subring L) {k : Type*} [Field k] (red : A →+* k)
 
-theorem gaussUnit_congr {x y : LaurentSeries L} (hxy : x = y)
-    (h : ∃ hx : x ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x, hx⟩ ≠ 0) :
-    ∃ hy : y ∈ modularLocalized N A red, modularRedLocHom N A red ⟨y, hy⟩ ≠ 0 := by
-  subst hxy
-  exact h
-
-theorem gaussUnit_one :
-    ∃ h : (1 : LaurentSeries L) ∈ modularLocalized N A red, modularRedLocHom N A red ⟨1, h⟩ ≠ 0 := by
-  refine ⟨one_mem _, ?_⟩
-  have h1 : (⟨1, one_mem _⟩ : modularLocalized N A red) = 1 := rfl
-  rw [h1, map_one]
-  exact one_ne_zero
-
-theorem gaussUnit_mul {x y : LaurentSeries L}
-    (hx : ∃ h : x ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x, h⟩ ≠ 0)
-    (hy : ∃ h : y ∈ modularLocalized N A red, modularRedLocHom N A red ⟨y, h⟩ ≠ 0) :
-    ∃ h : x * y ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x * y, h⟩ ≠ 0 := by
-  obtain ⟨hx, hx0⟩ := hx
-  obtain ⟨hy, hy0⟩ := hy
-  refine ⟨mul_mem hx hy, ?_⟩
-  have hxy : (⟨x * y, mul_mem hx hy⟩ : modularLocalized N A red) = ⟨x, hx⟩ * ⟨y, hy⟩ := rfl
-  rw [hxy, map_mul]
-  exact mul_ne_zero hx0 hy0
-
 theorem gaussUnit_inv {x : LaurentSeries L}
     (hx : ∃ h : x ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x, h⟩ ≠ 0) :
     ∃ h : x⁻¹ ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x⁻¹, h⟩ ≠ 0 := by
@@ -343,28 +218,6 @@ theorem gaussUnit_inv {x : LaurentSeries L}
       (hR := modularRing_le_integralCoeffs N A) ⟨x⁻¹, hmem⟩ = 0 := hzero
   rw [← hspec', hzero', zero_mul]
 
-theorem gaussUnit_pow {x : LaurentSeries L}
-    (hx : ∃ h : x ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x, h⟩ ≠ 0) (n : ℕ) :
-    ∃ h : x ^ n ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x ^ n, h⟩ ≠ 0 := by
-  induction n with
-  | zero =>
-      rw [pow_zero]
-      exact gaussUnit_one N A red
-  | succ n ih =>
-      rw [pow_succ]
-      exact gaussUnit_mul N A red ih hx
-
-theorem gaussUnit_zpow {x : LaurentSeries L}
-    (hx : ∃ h : x ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x, h⟩ ≠ 0) (n : ℤ) :
-    ∃ h : x ^ n ∈ modularLocalized N A red, modularRedLocHom N A red ⟨x ^ n, h⟩ ≠ 0 := by
-  cases n with
-  | ofNat n =>
-      rw [Int.ofNat_eq_natCast, zpow_natCast]
-      exact gaussUnit_pow N A red hx n
-  | negSucc n =>
-      rw [zpow_negSucc]
-      exact gaussUnit_inv N A red (gaussUnit_pow N A red hx (n + 1))
-
 end ModularCurve.CharPReduction
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
@@ -377,28 +230,6 @@ p2m_open "AlgebraicCurve.Place AlgebraicCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] {v : Place K F}
 
-theorem evalAt_eq_of_hasValue' {g : F} {a : K} (h : v.HasValue g a) : v.evalAt g = a := by
-  rw [v.evalAt_of_mem h.mem, h.residue_eq, v.residueInv_algebraMap]
-
-theorem hasValue_pow_of_hasValue {g : F} {a : K} (h : v.HasValue g a) (n : ℕ) : v.HasValue (g ^ n) (a ^ n) := by
-  induction n with
-  | zero =>
-      rw [pow_zero, pow_zero]
-      exact v.hasValue_one
-  | succ n ih =>
-      rw [pow_succ, pow_succ]
-      exact ih.mul h
-
-theorem hasValue_zpow_of_hasValue {g : F} {a : K} (h : v.HasValue g a) (ha : a ≠ 0) (n : ℤ) :
-    v.HasValue (g ^ n) (a ^ n) := by
-  cases n with
-  | ofNat n =>
-      rw [Int.ofNat_eq_natCast, zpow_natCast, zpow_natCast]
-      exact hasValue_pow_of_hasValue h n
-  | negSucc n =>
-      rw [zpow_negSucc, zpow_negSucc]
-      exact (hasValue_pow_of_hasValue h (n + 1)).inv (pow_ne_zero _ ha)
-
 end AlgebraicCurve.Place
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
@@ -408,11 +239,6 @@ p2m_export "ModularCurve" "CharPReduction.modularRedLocHom_mem CharPReduction.co
 namespace NodeLocalized
 p2m_export "ModularCurve.NodeLocalized" "exists_hasValue_nodeCoord_of_centred modularEval pointEval modularLocalizedAtPoint modularEval_mem_modularLocalizedAtPoint coeffSubring redRestrict"
 p2m_open "ModularCurve.NodeLocalized ModularCurve~coeffEmb_jq"
-
-theorem correction_identity {K : Type*} [Field K] (a c q w : K) (m : ℤ) :
-    a * (c⁻¹ * q ^ (-m))⁻¹ * w ^ (-m) = c * a * (q * w⁻¹) ^ m := by
-  rw [mul_zpow, inv_zpow', mul_inv, inv_inv, zpow_neg q m, inv_inv]
-  ring
 
 theorem isFrickeAutFull_one_mul (q : ℕ) [Fact q.Prime] :
     IsFrickeAutFull (1 * q) (frickeInvolutionFull (1 * q)) :=
@@ -633,108 +459,13 @@ theorem eval_graphReduce (a : k) (P : MvPolynomial (Fin 2) ↥A.toSubring) :
         Matrix.cons_val_zero, Polynomial.eval_pow, Polynomial.eval_X]
   exact RingHom.congr_fun hφ P
 
-omit [Fact q.Prime] in
-
-theorem eval₂Hom_kroneckerPolynomial (a : k) (R : Polynomial (Polynomial ℤ)) :
-    MvPolynomial.eval₂Hom red ![a, a ^ q]
-        (Polynomial.eval₂ (Polynomial.eval₂RingHom (MvPolynomial.C.comp (Int.castRingHom ↥A.toSubring)) (MvPolynomial.X 0))
-          (MvPolynomial.X 1) R : MvPolynomial (Fin 2) ↥A.toSubring)
-      = ((R.map (Polynomial.mapRingHom (Int.castRingHom k))).eval (Polynomial.C (a ^ q))).eval a := by
-  set E : MvPolynomial (Fin 2) ↥A.toSubring →+* k := MvPolynomial.eval₂Hom red ![a, a ^ q] with hE
-  set g : Polynomial ℤ →+* MvPolynomial (Fin 2) ↥A.toSubring :=
-    Polynomial.eval₂RingHom (MvPolynomial.C.comp (Int.castRingHom ↥A.toSubring)) (MvPolynomial.X 0) with hg
-  have h1 : E (Polynomial.eval₂ g (MvPolynomial.X 1) R) = R.eval₂ (E.comp g) (E (MvPolynomial.X 1)) :=
-    Polynomial.hom_eval₂ R g E (MvPolynomial.X 1)
-  have hEg : E.comp g = Polynomial.eval₂RingHom (Int.castRingHom k) a := by
-    refine Polynomial.ringHom_ext (fun z => ?_) ?_
-    · rw [RingHom.comp_apply, hg, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, RingHom.comp_apply, hE,
-        MvPolynomial.eval₂Hom_C, eq_intCast, map_intCast, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C, eq_intCast]
-    · rw [RingHom.comp_apply, hg, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, hE, MvPolynomial.eval₂Hom_X',
-        Matrix.cons_val_zero, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
-  have hEX : E (MvPolynomial.X 1) = a ^ q := by
-    rw [hE, MvPolynomial.eval₂Hom_X', Matrix.cons_val_one, Matrix.cons_val_zero]
-  rw [h1, hEg, hEX]
-
-  have h2 : ((R.map (Polynomial.mapRingHom (Int.castRingHom k))).eval (Polynomial.C (a ^ q))).eval a
-      = R.eval₂ ((Polynomial.evalRingHom a).comp (Polynomial.mapRingHom (Int.castRingHom k))) (Polynomial.eval a (Polynomial.C (a ^ q))) := by
-    rw [Polynomial.eval_map, ← Polynomial.coe_evalRingHom, Polynomial.hom_eval₂]
-  have h3 : (Polynomial.evalRingHom a).comp (Polynomial.mapRingHom (Int.castRingHom k)) = Polynomial.eval₂RingHom (Int.castRingHom k) a := by
-    refine Polynomial.ringHom_ext (fun z => ?_) ?_
-    · rw [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_C, Polynomial.coe_evalRingHom, Polynomial.eval_C,
-        Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C]
-    · rw [RingHom.comp_apply, Polynomial.coe_mapRingHom, Polynomial.map_X, Polynomial.coe_evalRingHom, Polynomial.eval_X,
-        Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
-  rw [h2, h3, Polynomial.eval_C]
-
 end Red
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
-
-theorem exists_kroneckerRemainder (q : ℕ) [Fact q.Prime] (data : ModularPolynomialData q) :
-    ∃ R : Polynomial (Polynomial ℤ),
-      data.Φ = (Polynomial.C Polynomial.X ^ q - Polynomial.X) * (Polynomial.C Polynomial.X - Polynomial.X ^ q)
-        + Polynomial.C (Polynomial.C (q : ℤ)) * R := by
-  haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
-  have hKr : KroneckerCongruence q data := kroneckerCongruence q data
-  have hdvd : Polynomial.C (Polynomial.C (q : ℤ)) ∣
-      data.Φ - (Polynomial.C Polynomial.X ^ q - Polynomial.X) * (Polynomial.C Polynomial.X - Polynomial.X ^ q) := by
-    rw [Polynomial.C_dvd_iff_dvd_coeff]
-    intro n
-    rw [Polynomial.C_dvd_iff_dvd_coeff]
-    intro m
-    have h := congrArg (fun S : Polynomial (Polynomial (ZMod q)) => (S.coeff n).coeff m) hKr
-    have hprod : reduceModBivar q ((Polynomial.C Polynomial.X ^ q - Polynomial.X) * (Polynomial.C Polynomial.X - Polynomial.X ^ q))
-        = (Polynomial.C Polynomial.X ^ q - Polynomial.X) * (Polynomial.C Polynomial.X - Polynomial.X ^ q) := by
-      simp only [map_mul, map_sub, map_pow, reduceModBivar_X, reduceModBivar_C_X]
-    rw [← hprod] at h
-    simp only [reduceModBivar, Polynomial.coe_mapRingHom, Polynomial.coeff_map, eq_intCast] at h
-    rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, Polynomial.coeff_sub, Polynomial.coeff_sub, Int.cast_sub, sub_eq_zero]
-    exact h
-  obtain ⟨R, hR⟩ := hdvd
-  exact ⟨R, by rw [← hR]; ring⟩
 
 section Gauss
 
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {k : Type*} [Field k] (red : A →+* k)
-
-theorem gaussUnit_of_mem_modularRing {x : LaurentSeries (AlgebraicClosure ℚ)}
-    (hx : x ∈ CharPReduction.modularRing (1 * q) A.toSubring)
-    (hred : CharPReduction.redRes A.toSubring red (CharPReduction.modularRing (1 * q) A.toSubring)
-        (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨x, hx⟩ ≠ 0) :
-    ∃ h : x ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red,
-      CharPReduction.modularRedLocHom (1 * q) A.toSubring red ⟨x, h⟩ ≠ 0 := by
-  refine ⟨CharPReduction.subring_le_localizedAtKer A.toSubring red _ _ hx, ?_⟩
-  show CharPReduction.redLoc _ ≠ 0
-  have h := CharPReduction.redLoc_coe (A := A.toSubring) (red := red) (R := CharPReduction.modularRing (1 * q) A.toSubring)
-    (hR := CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨x, hx⟩
-  intro h0
-  apply hred
-  rw [← h]
-  exact h0
-
-theorem gaussUnit_of_mem_modularRing_div {r s : LaurentSeries (AlgebraicClosure ℚ)}
-    (hr : r ∈ CharPReduction.modularRing (1 * q) A.toSubring) (hs : s ∈ CharPReduction.modularRing (1 * q) A.toSubring)
-    (hrred : CharPReduction.redRes A.toSubring red (CharPReduction.modularRing (1 * q) A.toSubring)
-        (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨r, hr⟩ ≠ 0)
-    (hsred : CharPReduction.redRes A.toSubring red (CharPReduction.modularRing (1 * q) A.toSubring)
-        (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨s, hs⟩ ≠ 0) :
-    ∃ h : r * s⁻¹ ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red,
-      CharPReduction.modularRedLocHom (1 * q) A.toSubring red ⟨r * s⁻¹, h⟩ ≠ 0 := by
-  have hs0 : s ≠ 0 := by
-    intro h0
-    apply hsred
-    have : (⟨s, hs⟩ : ↥(CharPReduction.modularRing (1 * q) A.toSubring)) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-  have hnot : (⟨s, hs⟩ : ↥(CharPReduction.modularRing (1 * q) A.toSubring)) ∉ CharPReduction.redKer A.toSubring red
-      (CharPReduction.modularRing (1 * q) A.toSubring) (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) :=
-    (CharPReduction.notMem_redKer_iff _ _ _ _).mpr hsred
-  have hpres : r * s⁻¹ * s = r := by rw [mul_assoc, inv_mul_cancel₀ hs0, mul_one]
-  have hmem : r * s⁻¹ ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red := ⟨⟨r, hr⟩, ⟨s, hs⟩, hnot, hpres⟩
-  refine ⟨hmem, ?_⟩
-  show CharPReduction.redLoc _ ≠ 0
-  have hspec := CharPReduction.redLoc_spec (A := A.toSubring) (red := red) (R := CharPReduction.modularRing (1 * q) A.toSubring)
-    (hR := CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨r * s⁻¹, hmem⟩ (r := ⟨r, hr⟩) (s := ⟨s, hs⟩) hpres
-  exact left_ne_zero_of_mul (ne_of_eq_of_ne hspec hrred)
 
 end Gauss
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
@@ -792,37 +523,6 @@ theorem coe_evalF (P : MvPolynomial (Fin 2) ↥A.toSubring) :
   have := RingHom.congr_fun hφ P
   rw [← this]
   rfl
-
-theorem hasValue_evalF (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
-    {x y : ↥A.toSubring} (hx : W.HasValue (jE q) (x : AlgebraicClosure ℚ))
-    (hy : W.HasValue (jqE q) (y : AlgebraicClosure ℚ)) (P : MvPolynomial (Fin 2) ↥A.toSubring) :
-    W.HasValue (evalF A q P) ((MvPolynomial.eval ![x, y] P : ↥A.toSubring) : AlgebraicClosure ℚ) := by
-  induction P using MvPolynomial.induction_on with
-  | C c =>
-      rw [evalF, MvPolynomial.eval₂Hom_C, MvPolynomial.eval_C, RingHom.comp_apply]
-      exact W.hasValue_algebraMap _
-  | add p r hp hr =>
-      rw [map_add, map_add, Subring.coe_add]
-      exact hasValue_add hp hr
-  | mul_X p i hp =>
-      rw [map_mul, map_mul, Subring.coe_mul]
-      refine hp.mul ?_
-      rw [evalF, MvPolynomial.eval₂Hom_X', MvPolynomial.eval_X]
-      revert i
-      refine Fin.forall_fin_two.mpr ⟨?_, ?_⟩
-      · simpa using hx
-      · simpa using hy
-
-theorem red_eval {k : Type*} [Field k] (red : A →+* k) (x y : ↥A.toSubring) (P : MvPolynomial (Fin 2) ↥A.toSubring) :
-    red (MvPolynomial.eval ![x, y] P) = pointEval A.toSubring red (red x) (red y) P := by
-  have h : (red : ↥A.toSubring →+* k).comp (MvPolynomial.eval ![x, y]) = pointEval A.toSubring red (red x) (red y) := by
-    refine MvPolynomial.ringHom_ext (fun c => ?_) (Fin.forall_fin_two.mpr ⟨?_, ?_⟩)
-    · rw [RingHom.comp_apply, MvPolynomial.eval_C, pointEval, MvPolynomial.eval₂Hom_C]
-    · rw [RingHom.comp_apply, MvPolynomial.eval_X, pointEval, MvPolynomial.eval₂Hom_X', Matrix.cons_val_zero,
-        Matrix.cons_val_zero]
-    · rw [RingHom.comp_apply, MvPolynomial.eval_X, pointEval, MvPolynomial.eval₂Hom_X', Matrix.cons_val_one,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_zero]
-  exact RingHom.congr_fun h P
 
 end WSide
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
@@ -955,61 +655,7 @@ theorem frickeInvolutionBar_jqE (q : ℕ) [Fact q.Prime] : frickeInvolutionBar (
     Subtype.ext (congrArg (coeffEmb (AlgebraicClosure ℚ)) (qExpand_one_apply jq))
   rw [hjq, h, hj]
 
-theorem frickeInvolutionBar_symm_jE (q : ℕ) [Fact q.Prime] : (frickeInvolutionBar (1 * q)).symm (jE q) = jqE q := by
-  rw [AlgEquiv.symm_apply_eq]
-  exact (frickeInvolutionBar_jqE q).symm
-
-theorem frickeInvolutionBar_symm_jqE (q : ℕ) [Fact q.Prime] : (frickeInvolutionBar (1 * q)).symm (jqE q) = jE q := by
-  rw [AlgEquiv.symm_apply_eq]
-  exact (frickeInvolutionBar_jE q).symm
-
-theorem frickeInvolutionBar_smul' (c : AlgebraicClosure ℚ) (x : ↥(modularFunctionFieldBar (1 * q))) :
-    frickeInvolutionBar (1 * q) (c • x) = c • frickeInvolutionBar (1 * q) x := by
-  rw [Algebra.smul_def, Algebra.smul_def, map_mul, AlgEquiv.commutes]
-
 variable (red : A →+* k)
-
-def Centred (a : k) (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : Prop :=
-  (∃ x : A, red x = a ∧
-      0 < W.ord (jE q - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (x : AlgebraicClosure ℚ))) ∧
-  (∃ y : A, red y = a ^ q ∧
-      0 < W.ord (jqE q - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (y : AlgebraicClosure ℚ)))
-
-theorem centred_smul {a : k} (ha2 : a ^ (q ^ 2) = a) {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))}
-    (hW : Centred red a W) : Centred red (a ^ q) (frickeInvolutionBar (1 * q) • W) := by
-  obtain ⟨⟨x, hxa, hx⟩, ⟨y, hya, hy⟩⟩ := hW
-  refine ⟨⟨y, hya, ?_⟩, ⟨x, ?_, ?_⟩⟩
-  · rw [← frickeInvolutionBar_jqE q, ← (frickeInvolutionBar (1 * q)).commutes (y : AlgebraicClosure ℚ), ← map_sub,
-      Place.ord_smul]
-    exact hy
-  · rw [hxa, ← pow_mul, ← pow_two, ha2]
-  · rw [← frickeInvolutionBar_jE q, ← (frickeInvolutionBar (1 * q)).commutes (x : AlgebraicClosure ℚ), ← map_sub,
-      Place.ord_smul]
-    exact hx
-
-theorem centred_of_centred_smul {a : k} (ha2 : a ^ (q ^ 2) = a)
-    {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))}
-    (hW : Centred red (a ^ q) (frickeInvolutionBar (1 * q) • W)) : Centred red a W := by
-  obtain ⟨⟨x, hxa, hx⟩, ⟨y, hya, hy⟩⟩ := hW
-  refine ⟨⟨y, ?_, ?_⟩, ⟨x, hxa, ?_⟩⟩
-  · rw [hya, ← pow_mul, ← pow_two, ha2]
-  · rw [← Place.ord_smul (frickeInvolutionBar (1 * q)) W, map_sub, frickeInvolutionBar_jE, AlgEquiv.commutes]
-    exact hy
-  · rw [← Place.ord_smul (frickeInvolutionBar (1 * q)) W, map_sub, frickeInvolutionBar_jqE, AlgEquiv.commutes]
-    exact hx
-
-theorem centred_smul_iff {a : k} (ha2 : a ^ (q ^ 2) = a) (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) :
-    Centred red (a ^ q) (frickeInvolutionBar (1 * q) • W) ↔ Centred red a W :=
-  ⟨centred_of_centred_smul red ha2, centred_smul red ha2⟩
-
-theorem forall_centred_ord_smul_eq_zero {a : k} (ha2 : a ^ (q ^ 2) = a) {f : ↥(modularFunctionFieldBar (1 * q))}
-    (hford : ∀ W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)), Centred red a W → W.ord f = 0)
-    (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) (hW : Centred red (a ^ q) W) :
-    W.ord (frickeInvolutionBar (1 * q) f) = 0 := by
-  have hW' : Centred red (a ^ q) (frickeInvolutionBar (1 * q) • ((frickeInvolutionBar (1 * q))⁻¹ • W)) := by
-    rwa [smul_inv_smul]
-  have h := hford _ (centred_of_centred_smul red ha2 hW')
-  rwa [← Place.ord_smul (frickeInvolutionBar (1 * q)), smul_inv_smul] at h
 
 end Modular
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
@@ -1028,56 +674,6 @@ section Small
 set_option synthInstance.maxHeartbeats 1600000
 
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {k : Type*} [Field k]
-
-theorem not_isUnit_natCast_zpow [CharP k q] (red : A →+* k)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A) {n : ℤ} (hn : n ≠ 0)
-    (h : ((q : AlgebraicClosure ℚ)) ^ n ∈ A) : ¬ IsUnit (⟨_, h⟩ : A) := by
-  have hqmem : ((q : ℕ) : A) ∈ IsLocalRing.maximalIdeal A :=
-    (hker _).mp (by rw [map_natCast]; exact CharP.cast_eq_zero k q)
-  have hqnu : ¬ IsUnit ((q : ℕ) : A) := by
-    rwa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hqmem
-  have hq0 : ((q : AlgebraicClosure ℚ)) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero
-  have hcoe : ∀ m : ℕ, ((((q : ℕ) : A) ^ m : A) : AlgebraicClosure ℚ) = ((q : AlgebraicClosure ℚ)) ^ (m : ℤ) := by
-    intro m
-    rw [zpow_natCast]
-    push_cast
-    rfl
-  intro hu
-  apply hqnu
-  rcases lt_or_gt_of_ne hn with hlt | hgt
-  ·
-    obtain ⟨m, hm⟩ : ∃ m : ℕ, n = -((m : ℤ) + 1) := ⟨(-n - 1).toNat, by omega⟩
-    subst hm
-    have hprod : ((q : ℕ) : A) ^ (m + 1) * (⟨_, h⟩ : A) = 1 := by
-      apply Subtype.ext
-      show ((((q : ℕ) : A) ^ (m + 1) : A) : AlgebraicClosure ℚ) * ((q : AlgebraicClosure ℚ)) ^ (-((m : ℤ) + 1))
-        = (1 : AlgebraicClosure ℚ)
-      rw [hcoe, zpow_neg, ← Nat.cast_succ, mul_inv_cancel₀ (zpow_ne_zero _ hq0)]
-    have hu2 : IsUnit (((q : ℕ) : A) ^ (m + 1)) := ⟨⟨_, _, hprod, by rwa [mul_comm] at hprod⟩, rfl⟩
-    exact (isUnit_pow_iff (Nat.succ_ne_zero m)).mp hu2
-  · obtain ⟨m, hm⟩ : ∃ m : ℕ, n = (m : ℤ) + 1 := ⟨(n - 1).toNat, by omega⟩
-    subst hm
-    have heq : (⟨_, h⟩ : A) = ((q : ℕ) : A) ^ (m + 1) := by
-      apply Subtype.ext
-      show ((q : AlgebraicClosure ℚ)) ^ ((m : ℤ) + 1) = (((q : ℕ) : A) ^ (m + 1) : A)
-      rw [hcoe, Nat.cast_succ]
-    rw [heq] at hu
-    exact (isUnit_pow_iff (Nat.succ_ne_zero m)).mp hu
-
-omit [Fact q.Prime] in
-
-theorem pow_pow_sq_eq {a : k} (ha2 : a ^ (q ^ 2) = a) : (a ^ q) ^ (q ^ 2) = a ^ q := by
-  rw [← pow_mul, mul_comm, pow_mul, ha2]
-
-theorem pow_ne_1728 [CharP k q] {a : k} (ha2 : a ^ (q ^ 2) = a) (h1728 : a ≠ 1728) : a ^ q ≠ 1728 := by
-  intro h
-  apply h1728
-  have h2 : (a ^ q) ^ q = (1728 : k) ^ q := by rw [h]
-  rw [← pow_mul, ← pow_two, ha2] at h2
-  rw [h2]
-  have h3 : frobenius k q ((1728 : ℕ) : k) = ((1728 : ℕ) : k) := map_natCast (frobenius k q) 1728
-  rw [frobenius_def] at h3
-  exact_mod_cast h3
 
 theorem ord_algebraMap_mul {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {c : K} (hc : c ≠ 0)
     {g : F} (hg : g ≠ 0) : v.ord (algebraMap K F c * g) = v.ord g := by
@@ -1138,24 +734,6 @@ theorem modularRedLocHom_smul [CharP k q] (red : A →+* k) (c : A) {g : ↥(mod
       = ⟨_, algebraMap_mem_modularLocalized red c⟩ * ⟨_, hg⟩ := Subtype.ext (coe_smul_eq c g)
   rw [hprod, map_mul, modularRedLocHom_algebraMap]
 
-theorem nodeCoord_mem_and_evalAt_ne_zero [CharP k q] [IsAlgClosed k] [DecidableEq k] (red : A →+* k)
-    (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A)
-    (hq : 5 ≤ q) (a : k) (ha : a ∈ ssJSet q k) (ha2 : a ^ (q ^ 2) = a) (h0 : a ≠ 0) (h1728 : a ≠ 1728)
-    (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) (hW : Centred red a W) :
-    (jqE q - jE q ^ q) ∈ W.toValuationSubring ∧ W.evalAt (jqE q - jE q ^ q) ≠ 0 := by
-  obtain ⟨c, -, ⟨d, -, hcd⟩, hV⟩ :=
-    ModularCurve.NodeLocalized.exists_hasValue_nodeCoord_of_centred red hker hq a ha ha2 h0 h1728 W hW
-  have hV' : W.HasValue (jqE q - jE q ^ q) (c : AlgebraicClosure ℚ) := hV
-  refine ⟨hV'.mem, ?_⟩
-  rw [evalAt_eq_of_hasValue' hV']
-  intro hc0
-  have hq0 : ((q : ℕ) : A) ≠ 0 := by
-    intro h
-    have : ((q : ℕ) : AlgebraicClosure ℚ) = 0 := by exact_mod_cast congrArg Subtype.val h
-    exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-  apply hq0
-  rw [← hcd, show c = 0 from Subtype.ext hc0, zero_mul]
-
 theorem modularFunctionFieldC_one_mul (K : Type*) [Field K] (q : ℕ) [Fact q.Prime] [CharP K q] :
     modularFunctionFieldC K (1 * q) = modularFunctionFieldC K 1 := by
   rw [modularFunctionFieldC_one, modularFunctionFieldC, ModularCurve.NodeLocalized.jqNModC_one_mul_eq_pow]
@@ -1189,52 +767,10 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
 theorem ord_one' : v.ord (1 : F) = 0 := (v.hasValue_one).ord_eq_zero one_ne_zero
 
-theorem ord_pow' {f : F} (hf : f ≠ 0) (n : ℕ) : v.ord (f ^ n) = n * v.ord f := by
-  induction n with
-  | zero => rw [pow_zero, ord_one', Nat.cast_zero, zero_mul]
-  | succ n ih => rw [pow_succ, v.ord_mul (pow_ne_zero _ hf) hf, ih]; push_cast; ring
-
 theorem ord_inv' {f : F} (hf : f ≠ 0) : v.ord f⁻¹ = - v.ord f := by
   have h := v.ord_mul hf (inv_ne_zero hf)
   rw [mul_inv_cancel₀ hf, ord_one'] at h
   omega
-
-theorem ord_zpow' {f : F} (hf : f ≠ 0) (n : ℤ) : v.ord (f ^ n) = n * v.ord f := by
-  obtain ⟨m, rfl | rfl⟩ := Int.eq_nat_or_neg n
-  · rw [zpow_natCast, ord_pow' v hf]
-  · rw [zpow_neg, zpow_natCast, ord_inv' v (pow_ne_zero _ hf), ord_pow' v hf]; ring
-
-theorem ord_nonneg_of_mem' {g : F} (hm : g ∈ v.toValuationSubring) : 0 ≤ v.ord g := by
-  by_cases hg : g = 0
-  · rw [hg, Place.ord_zero]
-  · exact GaussReduction.ord_nonneg_of_mem_gen v hm hg
-
-theorem hasValue_ne_zero_of_inv {y : F} (hy : y ≠ 0) {c c' : K} (h : v.HasValue y c) (h' : v.HasValue y⁻¹ c') :
-    c ≠ 0 := by
-  have hprod := h.mul h'
-  rw [mul_inv_cancel₀ hy] at hprod
-  have h1 : c * c' = 1 := hprod.unique v.hasValue_one
-  exact left_ne_zero_of_mul_eq_one h1
-
-theorem coe_zpow' {L : Type*} [Field L] [Algebra K L] (S : IntermediateField K L) (x : ↥S) (m : ℤ) :
-    ((x ^ m : ↥S) : L) = (x : L) ^ m := by
-  cases m with
-  | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast, zpow_natCast, SubmonoidClass.coe_pow]
-  | negSucc n => rw [zpow_negSucc, zpow_negSucc, IntermediateField.coe_inv, SubmonoidClass.coe_pow]
-
-theorem zpow_mem_of_mem_of_inv_mem {f : F} (hf : f ∈ v.toValuationSubring) (hfi : f⁻¹ ∈ v.toValuationSubring) (m : ℤ) :
-    f ^ m ∈ v.toValuationSubring := by
-  cases m with
-  | ofNat n => rw [Int.ofNat_eq_natCast, zpow_natCast]; exact pow_mem hf n
-  | negSucc n => rw [zpow_negSucc, ← inv_pow]; exact pow_mem hfi _
-
-theorem isRational_W {q : ℕ} [Fact q.Prime] (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : W.IsRational := by
-  intro z
-  have h : W.deg = 1 := deg_eq_one_modularFunctionFieldBar (1 * q) W
-  unfold Place.deg at h
-  have hbt : (⊥ : Subalgebra (AlgebraicClosure ℚ) W.ResidueField) = ⊤ := Subalgebra.bot_eq_top_of_finrank_eq_one h
-  have hz : z ∈ (⊥ : Subalgebra (AlgebraicClosure ℚ) W.ResidueField) := by rw [hbt]; exact Algebra.mem_top
-  exact Algebra.mem_bot.mp hz
 
 end PlaceGeneric
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"
@@ -1264,34 +800,6 @@ theorem rlHom_ne_zero_iff (x : ↥(CharPReduction.modularLocalized (1 * q) A.toS
   constructor
   · intro h; have := congrArg Subtype.val h; exact this
   · intro h; exact Subtype.ext h
-
-theorem rlHom_zpow {x : LaurentSeries (AlgebraicClosure ℚ)}
-    (hx : ∃ h : x ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red, CharPReduction.modularRedLocHom (1 * q) A.toSubring red ⟨x, h⟩ ≠ 0)
-    (m : ℤ) (hm : x ^ m ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red) :
-    rlHom red ⟨x ^ m, hm⟩ = (rlHom red ⟨x, hx.1⟩) ^ m := by
-  obtain ⟨hxm, hx0⟩ := hx
-  have hne : rlHom red ⟨x, hxm⟩ ≠ 0 := (rlHom_ne_zero_iff red _).mpr hx0
-  have hxne : x ≠ 0 := by
-    intro h0; apply hx0
-    have : (⟨x, hxm⟩ : ↥(CharPReduction.modularLocalized (1 * q) A.toSubring red)) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-
-  suffices key : ∀ (y : LaurentSeries (AlgebraicClosure ℚ)) (hy : y ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red),
-      y = x ^ m → rlHom red ⟨y, hy⟩ = (rlHom red ⟨x, hxm⟩) ^ m from key _ hm rfl
-  intro y hy hyx
-  obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg m
-  · have : (⟨y, hy⟩ : ↥(CharPReduction.modularLocalized (1 * q) A.toSubring red)) = ⟨x, hxm⟩ ^ n :=
-      Subtype.ext (show y = (((⟨x, hxm⟩ ^ n : ↥(CharPReduction.modularLocalized (1 * q) A.toSubring red))) : LaurentSeries (AlgebraicClosure ℚ)) by
-        rw [SubmonoidClass.coe_pow, hyx]; exact zpow_natCast x n)
-    rw [this, map_pow, zpow_natCast]
-  · have hprod : (⟨y, hy⟩ : ↥(CharPReduction.modularLocalized (1 * q) A.toSubring red)) * ⟨x, hxm⟩ ^ n = 1 := by
-      apply Subtype.ext
-      show y * x ^ n = 1
-      rw [hyx, zpow_neg, zpow_natCast, inv_mul_cancel₀ (pow_ne_zero _ hxne)]
-    have h2 := congrArg (rlHom red) hprod
-    rw [map_mul, map_pow, map_one] at h2
-    rw [zpow_neg, zpow_natCast]
-    exact eq_inv_of_mul_eq_one_left h2
 
 theorem rlHom_inv {x : LaurentSeries (AlgebraicClosure ℚ)}
     (hx : ∃ h : x ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red, CharPReduction.modularRedLocHom (1 * q) A.toSubring red ⟨x, h⟩ ≠ 0)
@@ -1364,176 +872,6 @@ theorem rootMultiplicity_X_sub_X_pow_sq_eq_one {b : k} (hb : b ^ (q ^ 2) = b) :
   have hge : 1 ≤ (Polynomial.X - Polynomial.X ^ (q ^ 2) : Polynomial k).rootMultiplicity b :=
     (Polynomial.rootMultiplicity_pos hne).mpr hroot
   omega
-
-theorem exists_gaussUnit_calibrator_ord_eq_one (hq : 5 ≤ q) (a : k) (ha : a ∈ ssJSet q k) (ha2 : a ^ (q ^ 2) = a)
-    (h0 : a ≠ 0) (h1728 : a ≠ 1728) :
-    ∃ (hz : ((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ) * (jqE q - jE q ^ q)⁻¹ :
-        ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ)) ∈ CharPReduction.modularLocalized (1 * q) A.toSubring red),
-      CharPReduction.modularRedLocHom (1 * q) A.toSubring red ⟨_, hz⟩ ≠ 0 ∧
-      (charLGeomPlaceOfPoint k a).ord (rlHom red ⟨_, hz⟩) = 1 := by
-  haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
-
-  obtain ⟨J, hJ⟩ : ∃ J : ↥(modularFunctionFieldBar (1 * q)), J = ⟨coeffEmb (AlgebraicClosure ℚ) jq,
-      coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionField_le_full (1 * q) (jq_mem (1 * q)))⟩ := ⟨_, rfl⟩
-  obtain ⟨JQ, hJQ⟩ : ∃ JQ : ↥(modularFunctionFieldBar (1 * q)), JQ = ⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ (1 * q) jq),
-      coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (jqd_mem_full (1 * q) (dvd_refl (1 * q)))⟩ := ⟨_, rfl⟩
-  have hJser : (J : LaurentSeries (AlgebraicClosure ℚ)) = jqModC (AlgebraicClosure ℚ) := by rw [hJ]; exact coeffEmb_jq
-  have hJQser : (JQ : LaurentSeries (AlgebraicClosure ℚ)) = jqNModC (AlgebraicClosure ℚ) (1 * q) := by
-    rw [hJQ]; exact coeffEmb_qExpand_jq (1 * q)
-
-  have hGser : ((JQ - J ^ q : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
-      = modularEval (1 * q) A.toSubring (MvPolynomial.X 1 - MvPolynomial.X 0 ^ q) := by
-    rw [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, hJser, hJQser]
-    simp only [modularEval, map_sub, map_pow, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X, Matrix.cons_val_one,
-      Matrix.cons_val_zero]
-  have hHser : ((J - JQ ^ q : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
-      = modularEval (1 * q) A.toSubring (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q) := by
-    rw [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, hJser, hJQser]
-    simp only [modularEval, map_sub, map_pow, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X, Matrix.cons_val_one,
-      Matrix.cons_val_zero]
-
-  have hHred : CharPReduction.redRes A.toSubring red (CharPReduction.modularRing (1 * q) A.toSubring)
-      (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring)
-      ⟨modularEval (1 * q) A.toSubring (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q), modularEval_mem_modularRing (1 * q) _⟩ ≠ 0 := by
-    rw [redRes_modularEval]
-    intro hzero
-    have hQ : (MvPolynomial.eval₂Hom (Polynomial.C.comp red) ![Polynomial.X, Polynomial.X ^ q]
-        (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q : MvPolynomial (Fin 2) ↥A.toSubring)) ≠ 0 := by
-      rw [map_sub, map_pow, MvPolynomial.eval₂Hom_X', MvPolynomial.eval₂Hom_X', Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_zero]
-      intro h
-      have hdeg := congrArg Polynomial.natDegree (sub_eq_zero.mp h)
-      rw [Polynomial.natDegree_X, ← pow_mul, Polynomial.natDegree_X_pow] at hdeg
-      have h25 : 25 ≤ q * q := Nat.mul_le_mul hq hq
-      rw [← hdeg] at h25
-      exact absurd h25 (by norm_num)
-    exact transcendental_jqModC k ⟨_, hQ, hzero⟩
-
-  obtain ⟨data⟩ := nonempty_modularPolynomialData q
-  obtain ⟨R, hR⟩ := exists_kroneckerRemainder q data
-  have hRne := eval_kroneckerRemainder_ne_zero_of_mem_ssJSet hq data R hR a ha h0 h1728
-  have hEval := modularEval_kroneckerRemainder A data R hR
-  rw [← hJ, ← hJQ] at hEval
-
-  obtain ⟨Rser, hRser⟩ : ∃ Rser : LaurentSeries (AlgebraicClosure ℚ), Rser = modularEval (1 * q) A.toSubring
-      (Polynomial.eval₂ (Polynomial.eval₂RingHom (MvPolynomial.C.comp (Int.castRingHom ↥A.toSubring)) (MvPolynomial.X 0))
-        (MvPolynomial.X 1) R : MvPolynomial (Fin 2) ↥A.toSubring) := ⟨_, rfl⟩
-  rw [← hRser] at hEval
-  have hRmem : Rser ∈ CharPReduction.modularRing (1 * q) A.toSubring := by rw [hRser]; exact modularEval_mem_modularRing (1 * q) _
-  have hRred' : CharPReduction.redRes A.toSubring red (CharPReduction.modularRing (1 * q) A.toSubring)
-      (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨Rser, hRmem⟩ ≠ 0 := by
-    have hx : (⟨Rser, hRmem⟩ : ↥(CharPReduction.modularRing (1 * q) A.toSubring)) = ⟨modularEval (1 * q) A.toSubring
-        (Polynomial.eval₂ (Polynomial.eval₂RingHom (MvPolynomial.C.comp (Int.castRingHom ↥A.toSubring)) (MvPolynomial.X 0))
-          (MvPolynomial.X 1) R : MvPolynomial (Fin 2) ↥A.toSubring), modularEval_mem_modularRing (1 * q) _⟩ := Subtype.ext hRser
-    rw [hx, redRes_modularEval]
-    intro hzero
-    have hQ : (MvPolynomial.eval₂Hom (Polynomial.C.comp red) ![Polynomial.X, Polynomial.X ^ q]
-        (Polynomial.eval₂ (Polynomial.eval₂RingHom (MvPolynomial.C.comp (Int.castRingHom ↥A.toSubring)) (MvPolynomial.X 0))
-          (MvPolynomial.X 1) R : MvPolynomial (Fin 2) ↥A.toSubring)) ≠ 0 := by
-      intro h
-      apply hRne
-      rw [← eval₂Hom_kroneckerPolynomial red a R, ← eval_graphReduce red a, h, Polynomial.eval_zero]
-    exact transcendental_jqModC k ⟨_, hQ, hzero⟩
-  have hHmem : ((J - JQ ^ q : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
-      ∈ CharPReduction.modularRing (1 * q) A.toSubring := by rw [hHser]; exact modularEval_mem_modularRing (1 * q) _
-  have hHred' : CharPReduction.redRes A.toSubring red (CharPReduction.modularRing (1 * q) A.toSubring)
-      (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) ⟨_, hHmem⟩ ≠ 0 := by
-    have hx : (⟨_, hHmem⟩ : ↥(CharPReduction.modularRing (1 * q) A.toSubring))
-        = ⟨modularEval (1 * q) A.toSubring (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q), modularEval_mem_modularRing (1 * q) _⟩ :=
-      Subtype.ext hHser
-    rw [hx]; exact hHred
-  have hH0 : (J - JQ ^ q : ↥(modularFunctionFieldBar (1 * q))) ≠ 0 := by
-    intro h
-    apply hHred'
-    have hx : (⟨_, hHmem⟩ : ↥(CharPReduction.modularRing (1 * q) A.toSubring)) = 0 :=
-      Subtype.ext (by
-        show ((J - JQ ^ q : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
-          = ((0 : ↥(CharPReduction.modularRing (1 * q) A.toSubring)) : LaurentSeries (AlgebraicClosure ℚ))
-        rw [h]; rfl)
-    rw [hx, map_zero]
-  have hq0 : ((q : ℕ) : AlgebraicClosure ℚ) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero
-
-  have hjE : jE q = J := by rw [hJ]; rfl
-  have hjqE : jqE q = JQ := by rw [hJQ]; rfl
-  have hident : algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ) * (JQ - J ^ q)⁻¹
-      = (J - JQ ^ q) * ((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ))⁻¹
-          * ((JQ - J ^ q) * (J - JQ ^ q)))⁻¹ := by
-    have h : (J - JQ ^ q) * ((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ))⁻¹
-          * ((JQ - J ^ q) * (J - JQ ^ q)))⁻¹
-        = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ) * (JQ - J ^ q)⁻¹
-          * ((J - JQ ^ q) * (J - JQ ^ q)⁻¹) := by
-      rw [mul_inv, inv_inv, mul_inv]; ring
-    rw [h, mul_inv_cancel₀ hH0, mul_one]
-  have hcoe : (((J - JQ ^ q) * ((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ))⁻¹
-          * ((JQ - J ^ q) * (J - JQ ^ q)))⁻¹ : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
-      = ((J - JQ ^ q : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ)) * Rser⁻¹ := by
-    rw [MulMemClass.coe_mul, IntermediateField.coe_inv, MulMemClass.coe_mul, IntermediateField.coe_inv, MulMemClass.coe_mul,
-      hEval, AddSubgroupClass.coe_sub, AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, SubmonoidClass.coe_pow, map_natCast,
-      map_natCast, show (((q : ℕ) : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
-        = (modularFunctionFieldBar (1 * q)).val (q : ↥(modularFunctionFieldBar (1 * q))) from rfl, map_natCast]
-  have hzser : ((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ) * (jqE q - jE q ^ q)⁻¹ :
-        ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ))
-      = ((J - JQ ^ q : ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ)) * Rser⁻¹ := by
-    rw [hjE, hjqE, hident, hcoe]
-  obtain ⟨hz, hz0⟩ := CharPReduction.gaussUnit_congr (1 * q) A.toSubring red hzser.symm
-    (gaussUnit_of_mem_modularRing_div red hHmem hRmem hHred' hRred')
-  refine ⟨hz, hz0, ?_⟩
-
-  have hRser0 : Rser ≠ 0 := by
-    intro h0; apply hRred'
-    have : (⟨Rser, hRmem⟩ : ↥(CharPReduction.modularRing (1 * q) A.toSubring)) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-  have hRloc := CharPReduction.subring_le_localizedAtKer A.toSubring red _ (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) hRmem
-  have hHloc := CharPReduction.subring_le_localizedAtKer A.toSubring red _ (CharPReduction.modularRing_le_integralCoeffs (1 * q) A.toSubring) hHmem
-  have hprodML : (⟨_, hz⟩ : ↥(CharPReduction.modularLocalized (1 * q) A.toSubring red)) * ⟨Rser, hRloc⟩ = ⟨_, hHloc⟩ := by
-    apply Subtype.ext
-    show ((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) (q : AlgebraicClosure ℚ) * (jqE q - jE q ^ q)⁻¹ :
-        ↥(modularFunctionFieldBar (1 * q))) : LaurentSeries (AlgebraicClosure ℚ)) * Rser = _
-    rw [hzser, mul_assoc, inv_mul_cancel₀ hRser0, mul_one]
-  have hprodF := congrArg (rlHom red) hprodML
-  rw [map_mul] at hprodF
-
-  have hRl : rlHom red ⟨Rser, hRloc⟩ = Polynomial.aeval (jC1 k)
-      (MvPolynomial.eval₂Hom (Polynomial.C.comp red) ![Polynomial.X, Polynomial.X ^ q]
-        (Polynomial.eval₂ (Polynomial.eval₂RingHom (MvPolynomial.C.comp (Int.castRingHom ↥A.toSubring)) (MvPolynomial.X 0))
-          (MvPolynomial.X 1) R : MvPolynomial (Fin 2) ↥A.toSubring)) := by
-    apply Subtype.ext
-    rw [coe_rlHom, E4b80310.coe_aeval_jC1]
-    have hx : (⟨Rser, hRloc⟩ : ↥(CharPReduction.modularLocalized (1 * q) A.toSubring red)) = ⟨modularEval (1 * q) A.toSubring _,
-        CharPReduction.subring_le_localizedAtKer _ _ _ _ (ModularCurve.NodeLocalized.modularEval_mem_modularRing (A := A) (1 * q) _)⟩ := Subtype.ext hRser
-    rw [hx]
-    exact E4b80310.modularRedLocHom_modularEval red _
-  have hHl : rlHom red ⟨_, hHloc⟩ = Polynomial.aeval (jC1 k) (Polynomial.X - Polynomial.X ^ (q ^ 2) : Polynomial k) := by
-    apply Subtype.ext
-    rw [coe_rlHom, E4b80310.coe_aeval_jC1]
-    have hx : (⟨_, hHloc⟩ : ↥(CharPReduction.modularLocalized (1 * q) A.toSubring red)) = ⟨modularEval (1 * q) A.toSubring (MvPolynomial.X 0 - MvPolynomial.X 1 ^ q),
-        CharPReduction.subring_le_localizedAtKer _ _ _ _ (ModularCurve.NodeLocalized.modularEval_mem_modularRing (A := A) (1 * q) _)⟩ := Subtype.ext hHser
-    rw [hx, E4b80310.modularRedLocHom_modularEval red]
-    congr 1
-    rw [map_sub, map_pow, MvPolynomial.eval₂Hom_X', MvPolynomial.eval₂Hom_X', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_zero, ← pow_mul, pow_two]
-
-  have hordR : (charLGeomPlaceOfPoint k a).ord (rlHom red ⟨Rser, hRloc⟩) = 0 := by
-    rw [hRl, Ws23.NodePlaceAPI.ord_charLGeomPlaceOfPoint_aeval]
-    have : Polynomial.rootMultiplicity a (MvPolynomial.eval₂Hom (Polynomial.C.comp red) ![Polynomial.X, Polynomial.X ^ q]
-        (Polynomial.eval₂ (Polynomial.eval₂RingHom (MvPolynomial.C.comp (Int.castRingHom ↥A.toSubring)) (MvPolynomial.X 0))
-          (MvPolynomial.X 1) R : MvPolynomial (Fin 2) ↥A.toSubring)) = 0 := by
-      rw [Polynomial.rootMultiplicity_eq_zero_iff]
-      intro hroot
-      exfalso
-      apply hRne
-      rw [← eval₂Hom_kroneckerPolynomial red a R, ← eval_graphReduce red a]
-      exact hroot
-    rw [this]; rfl
-  have hordH : (charLGeomPlaceOfPoint k a).ord (rlHom red ⟨_, hHloc⟩) = 1 := by
-    rw [hHl, Ws23.NodePlaceAPI.ord_charLGeomPlaceOfPoint_aeval, rootMultiplicity_X_sub_X_pow_sq_eq_one ha2]; rfl
-  have hz0' : rlHom red ⟨_, hz⟩ ≠ 0 := (rlHom_ne_zero_iff red _).mpr hz0
-  have hR0' : rlHom red ⟨Rser, hRloc⟩ ≠ 0 := by
-    intro h; rw [h, mul_zero] at hprodF
-    have := hordH; rw [← hprodF, Place.ord_zero] at this; exact zero_ne_one this
-  have hsum := congrArg (charLGeomPlaceOfPoint k a).ord hprodF
-  rw [Place.ord_mul _ hz0' hR0', hordR, hordH, add_zero] at hsum
-  exact hsum
 
 end Calibrator
 p2m_reactivate "P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23 P2MW.S_ModularCurve_gaussUnit_frickeInvolutionBar_and_ord_eq_one_of_crossingPresentation_of_eq_zero_or_eq_ofNat1728.Ws23.NodePlaceAPI"

@@ -11,11 +11,6 @@ namespace KummerUnram
 section Transport
 variable {K K' : Type*} [Field K] [Field K']
 
-theorem mem_nonunits_comap_iff (A : ValuationSubring K') (φ : K →+* K') (x : K) :
-    x ∈ (A.comap φ).nonunits ↔ φ x ∈ A.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, map_eq_zero_iff φ φ.injective,
-    ← map_inv₀, ValuationSubring.mem_comap]
-
 theorem inv_mem_of_not_mem_nonunits (A : ValuationSubring K) {x : K} (h : x ∉ A.nonunits) : x⁻¹ ∈ A := by
   rw [ValuationSubring.mem_nonunits_iff_or, not_or, not_not] at h
   exact h.2
@@ -27,23 +22,11 @@ theorem ne_top_of_mem_nonunits (A : ValuationSubring K) {x : K} (hx : x ∈ A.no
   · exact hx0 hx
   · apply hx; rw [h]; trivial
 
-theorem mem_nonunits_of_mem_of_not_isUnit (A : ValuationSubring K) {x : K} (hx : x ∈ A) (h : ¬ IsUnit (⟨x, hx⟩ : A)) :
-    x ∈ A.nonunits :=
-  ValuationSubring.coe_mem_nonunits_iff.mpr h
-
 theorem nonunits_mul_mem (A : ValuationSubring K) {x y : K} (hx : x ∈ A.nonunits) (hy : y ∈ A) : x * y ∈ A.nonunits := by
   have hxA : x ∈ A := A.nonunits_le hx
   have h1 : (⟨x, hxA⟩ : A) ∈ IsLocalRing.maximalIdeal A := ValuationSubring.coe_mem_nonunits_iff.mp hx
   have h2 := Ideal.mul_mem_right (⟨y, hy⟩ : A) _ h1
   exact ValuationSubring.coe_mem_nonunits_iff.mpr h2
-
-theorem not_mem_nonunits_of_inv_mem (A : ValuationSubring K) {x : K} (hx0 : x ≠ 0) (hxi : x⁻¹ ∈ A) : x ∉ A.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, not_or, not_not]
-  exact ⟨hx0, hxi⟩
-
-theorem valuation_eq_one_of_mem_of_not_mem_nonunits (A : ValuationSubring K) {x : K} (hx : x ∈ A) (hxn : x ∉ A.nonunits) :
-    A.valuation x = 1 :=
-  le_antisymm ((A.valuation_le_one_iff x).mpr hx) (not_lt.mp (fun h => hxn (A.mem_nonunits_iff.mpr h)))
 
 end Transport
 end KummerUnram
@@ -220,23 +203,6 @@ section Inertia
 variable {p : ℕ} [hp : Fact p.Prime] {M : Type*} [Field M] [CharZero M] [IsCyclotomicExtension {p} ℚ M] [NumberField M]
 variable (B : ValuationSubring M) (hB : (p : M) ∈ B.nonunits)
 include hB
-
-theorem map_mem (τ : M ≃ₐ[ℚ] M) (x : M) (hx : x ∈ B) : τ x ∈ B := by
-  obtain ⟨a, s, hs, rfl⟩ := exists_eq_div B hB x hx
-  rw [map_mul, map_inv₀]
-  have hτa : IsIntegral ℤ (τ (a : M)) := a.isIntegral_coe.map τ
-  have hτs : τ (s : M) ∉ B.nonunits := map_not_mem_nonunits B hB τ s s.isIntegral_coe hs
-  exact B.mul_mem _ _ (mem_of_isIntegral B hτa) (KummerUnram.inv_mem_of_not_mem_nonunits B hτs)
-
-theorem smul_eq (τ : M ≃ₐ[ℚ] M) : τ • B = B := by
-  apply le_antisymm
-  · intro x hx
-    rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem] at hx
-    have := map_mem B hB τ _ hx
-    simpa using this
-  · intro x hx
-    rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem]
-    exact map_mem B hB τ⁻¹ x hx
 
 theorem smul_sub_mem_nonunits (τ : M ≃ₐ[ℚ] M) (x : M) (hx : x ∈ B) : τ x - x ∈ B.nonunits := by
   obtain ⟨a, s, hs, rfl⟩ := exists_eq_div B hB x hx

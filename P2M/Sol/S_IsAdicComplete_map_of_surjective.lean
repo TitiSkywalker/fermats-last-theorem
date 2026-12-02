@@ -71,11 +71,6 @@ theorem isAdicComplete_map_of_surjective [IsNoetherianRing R] (I : Ideal R)
     exact Ideal.mem_map_of_mem _ ((smodEq_pow_smul_top_iff _ _ _ _).mp (hL n))
   exact ⟨⟩
 
-theorem isAdicComplete_map_maximalIdeal_quotient [IsLocalRing R] [IsNoetherianRing R]
-    [IsAdicComplete (maximalIdeal R) R] (J : Ideal R) :
-    IsAdicComplete ((maximalIdeal R).map (Ideal.Quotient.mk J)) (R ⧸ J) :=
-  isAdicComplete_map_of_surjective _ _ Ideal.Quotient.mk_surjective
-
 end
 
 end M4cP4PS

@@ -24,13 +24,6 @@ noncomputable section
 
 namespace SymRootFF
 
-theorem mul_coe_congr {S : Type} [CommRing S] {A T : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
-    (L : RelativeGroupLaw S f) {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (ht : t₁ = t₂)
-    {P₁ Q₁ : SchemeHomOver t₁ f} {P₂ Q₂ : SchemeHomOver t₂ f} (hP : P₁.1 = P₂.1) (hQ : Q₁.1 = Q₂.1) :
-    (L.mul t₁ P₁ Q₁).1 = (L.mul t₂ P₂ Q₂).1 := by
-  subst ht
-  rw [Subtype.ext hP, Subtype.ext hQ]
-
 def pbComp {X Y Z : Scheme.{0}} (a : X ⟶ Y) (b : Y ⟶ Z) (M : Z.Modules) :
     (Scheme.Modules.pullback a).obj ((Scheme.Modules.pullback b).obj M) ≅ (Scheme.Modules.pullback (a ≫ b)).obj M :=
   (Scheme.Modules.pullbackComp a b).app M
@@ -42,12 +35,6 @@ theorem locIsoOnBase_congr {S : Type} [CommRing S] {X : Scheme.{0}} (g : X ⟶ S
   obtain ⟨U, hs, ⟨i⟩⟩ := h s
   exact ⟨U, hs, ⟨(Scheme.Modules.pullback _).mapIso e₁.symm ≪≫ i ≪≫ (Scheme.Modules.pullback _).mapIso e₂⟩⟩
 
-theorem over_comp {B Y X : Scheme.{0}} {t : Y ⟶ B} {f : X ⟶ B} (x : SchemeHomOver t f) : x.1 ≫ f = t := x.2
-
-theorem over_comp_assoc {B Y X Z : Scheme.{0}} {t : Y ⟶ B} {f : X ⟶ B} (x : SchemeHomOver t f) (h : B ⟶ Z) :
-    x.1 ≫ f ≫ h = t ≫ h := by
-  rw [← Category.assoc, x.2]
-
 section
 
 variable {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of S)) (L : RelativeGroupLaw S f)
@@ -56,9 +43,6 @@ variable {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.o
 
 def ψ : SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap S B'))) (Spec.map (CommRingCat.ofHom (algebraMap S B))) :=
   ⟨Spec.map (CommRingCat.ofHom φ), by rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, hφ]⟩
-
-include hφ in
-theorem spec_φ_comp : Spec.map (CommRingCat.ofHom φ) ≫ (Spec.map (CommRingCat.ofHom (algebraMap S B))) = (Spec.map (CommRingCat.ofHom (algebraMap S B'))) := (ψ B B' φ hφ).2
 
 theorem g_fst : RelPicard.baseChangeSnd f (ψ B B' φ hφ) ≫ pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap S B))) = pullback.fst f (Spec.map (CommRingCat.ofHom (algebraMap S B'))) :=
   (pullback.lift_fst _ _ _).trans (Category.comp_id _)

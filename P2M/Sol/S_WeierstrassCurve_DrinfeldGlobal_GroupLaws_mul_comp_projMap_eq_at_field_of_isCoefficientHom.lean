@@ -32,30 +32,6 @@ section AwayCongr
 variable {A : Type u} {σ : Type*} [CommRing A] [SetLike σ A] [AddSubgroupClass σ A]
   (𝒜 : ℕ → σ) [GradedRing 𝒜]
 
-def awayCongr {s s' : A} (e : s = s') : Away 𝒜 s ≃+* Away 𝒜 s' := by
-  subst e; exact RingEquiv.refl _
-
-lemma awayCongr_mk {s s' : A} (e : s = s') {d : ℕ} (hs : s ∈ 𝒜 d) (hs' : s' ∈ 𝒜 d) (n : ℕ) (x : A)
-    (hx : x ∈ 𝒜 (n • d)) :
-    awayCongr 𝒜 e (Away.mk 𝒜 hs n x hx) = Away.mk 𝒜 hs' n x hx := by
-  subst e; rfl
-
-lemma awayι_eq_specMap_awayCongr_comp {s s' : A} (e : s = s') {i : ℕ} (hs : s ∈ 𝒜 i) (hs' : s' ∈ 𝒜 i)
-    (hi : 0 < i) :
-    Proj.awayι 𝒜 s' hs' hi =
-      Spec.map (CommRingCat.ofHom (awayCongr 𝒜 e).toRingHom) ≫ Proj.awayι 𝒜 s hs hi := by
-  subst e
-  have : (awayCongr 𝒜 (rfl : s = s)).toRingHom = RingHom.id _ := rfl
-  rw [this, CommRingCat.ofHom_id, Spec.map_id, Category.id_comp]
-
-lemma fromZeroRingHom_eq_mk {s : A} {d : ℕ} (hs : s ∈ 𝒜 d) (r : 𝒜 0) :
-    fromZeroRingHom 𝒜 (Submonoid.powers s) r = Away.mk 𝒜 hs 0 (r : A) (by simpa using r.2) := by
-  apply val_injective
-  rw [Away.val_mk]
-  show Localization.mk (r : A) _ = Localization.mk (r : A) _
-  congr 1
-  exact Subtype.ext (pow_zero s).symm
-
 end AwayCongr
 
 section Model

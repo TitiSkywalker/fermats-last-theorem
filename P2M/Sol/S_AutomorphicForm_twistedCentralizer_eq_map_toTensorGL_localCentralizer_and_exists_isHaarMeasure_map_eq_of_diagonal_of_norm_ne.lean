@@ -383,32 +383,6 @@ end Generic
 
 variable (K L : Type) [Field K] [Field L] [Algebra K L]
 
-theorem sigmaTensor_iterate_tmul_one (σ : L ≃ₐ[K] L) (A : Type) [CommRing A] [Algebra K A]
-    (i : ℕ) (l : L) :
-    ((⇑(AutomorphicForm.sigmaTensor K L A σ))^[i]) (l ⊗ₜ[K] (1 : A)) = ((σ ^ i) l) ⊗ₜ[K] (1 : A) := by
-  induction i with
-  | zero => simp
-  | succ i ih =>
-    rw [Function.iterate_succ_apply', ih, pow_succ', AlgEquiv.mul_apply]
-    show (Algebra.TensorProduct.map σ.toAlgHom (AlgHom.id K A)) (_ ⊗ₜ _) = _
-    rw [Algebra.TensorProduct.map_tmul]
-    rfl
-
-theorem prod_pow_apply_eq_norm [FiniteDimensional K L] [IsGalois K L] (σ : L ≃ₐ[K] L)
-    (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) (x : L) :
-    ∏ i ∈ Finset.range (Module.finrank K L), (σ ^ i) x = algebraMap K L (Algebra.norm K x) := by
-  rw [Algebra.norm_eq_prod_automorphisms]
-  have hord : orderOf σ = Nat.card (L ≃ₐ[K] L) := orderOf_eq_card_of_forall_mem_zpowers hgen
-  have hcard : Nat.card (L ≃ₐ[K] L) = Module.finrank K L := IsGalois.card_aut_eq_finrank K L
-  rw [← hcard, ← hord, Finset.prod_range (fun i => (σ ^ i) x)]
-  have hinj : Function.Injective (fun i : Fin (orderOf σ) => σ ^ (i : ℕ)) := by
-    intro i j h
-    exact Fin.ext (pow_injOn_Iio_orderOf (by simp) (by simp) h)
-  have hbij : Function.Bijective (fun i : Fin (orderOf σ) => σ ^ (i : ℕ)) :=
-    (Fintype.bijective_iff_injective_and_card _).mpr
-      ⟨hinj, by rw [Fintype.card_fin, hord, Nat.card_eq_fintype_card]⟩
-  exact hbij.prod_comp (fun τ : L ≃ₐ[K] L => τ x)
-
 end K42REG
 
 namespace K42CT
@@ -471,24 +445,11 @@ noncomputable def corrEquiv (φ : G →* H) (hφ : IsClosedEmbedding φ) (C : Su
       rw [hid]
       exact (continuous_const.mul continuous_subtype_val).mul continuous_const }
 
-theorem corrEquiv_apply_coe (φ : G →* H) (hφ : IsClosedEmbedding φ) (C : Subgroup G) (T : Subgroup H) (y : H)
-    (hCT : ∀ s ∈ C, y * φ s * y⁻¹ ∈ T) (hTC : ∀ t ∈ T, ∃ s ∈ C, φ s = y⁻¹ * t * y) (s : C) :
-    ((corrEquiv φ hφ C T y hCT hTC s : T) : H) = y * φ s * y⁻¹ := rfl
-
 end Corr
 
 section DiagTorus
 
 variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-
-omit [TopologicalSpace A] [IsTopologicalRing A] in
-theorem diagUnits2_mem_centralizer (a b : Aˣ) (p : Aˣ × Aˣ) :
-    diagUnits2 p.1 p.2 ∈ Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A)) := by
-  rw [Subgroup.mem_centralizer_singleton_iff]
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  rw [Units.val_mul, Units.val_mul]
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2, mul_comm]
 
 omit [TopologicalSpace A] [IsTopologicalRing A] in
 theorem offdiag_of_mem (a b : Aˣ) (hab : IsUnit ((b : A) - a)) (s : GL (Fin 2) A)
@@ -499,83 +460,6 @@ theorem offdiag_of_mem (a b : Aˣ) (hab : IsUnit ((b : A) - a)) (s : GL (Fin 2) 
       ((diagUnits2 a b : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) * s := by
     rw [← Units.val_mul, hs, Units.val_mul]
   exact K42Torus.offdiag_eq_zero_of_commute a b hab _ hsM
-
-def diagEntry₀ (a b : Aˣ) (hab : IsUnit ((b : A) - a))
-    (s : Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A))) : Aˣ where
-  val := ((s : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 0
-  inv := (((s : GL (Fin 2) A)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 0
-  val_inv := by
-    obtain ⟨h01, h10⟩ := offdiag_of_mem a b hab _ s.2
-    have h := congrFun (congrFun ((s : GL (Fin 2) A).mul_inv) 0) 0
-    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, h01, zero_mul, add_zero] at h
-    exact h
-  inv_val := by
-    obtain ⟨h01, h10⟩ := offdiag_of_mem a b hab _ (Subgroup.inv_mem _ s.2)
-    have h := congrFun (congrFun ((s : GL (Fin 2) A).inv_mul) 0) 0
-    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, h01, zero_mul, add_zero] at h
-    exact h
-
-def diagEntry₁ (a b : Aˣ) (hab : IsUnit ((b : A) - a))
-    (s : Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A))) : Aˣ where
-  val := ((s : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 1
-  inv := (((s : GL (Fin 2) A)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 1
-  val_inv := by
-    obtain ⟨h01, h10⟩ := offdiag_of_mem a b hab _ s.2
-    have h := congrFun (congrFun ((s : GL (Fin 2) A).mul_inv) 1) 1
-    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, h10, zero_mul, zero_add] at h
-    exact h
-  inv_val := by
-    obtain ⟨h01, h10⟩ := offdiag_of_mem a b hab _ (Subgroup.inv_mem _ s.2)
-    have h := congrFun (congrFun ((s : GL (Fin 2) A).inv_mul) 1) 1
-    rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply_eq, h10, zero_mul, zero_add] at h
-    exact h
-
-def diagTorusEquiv (a b : Aˣ) (hab : IsUnit ((b : A) - a)) :
-    Aˣ × Aˣ ≃ₜ* Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A)) where
-  toFun p := ⟨diagUnits2 p.1 p.2, diagUnits2_mem_centralizer a b p⟩
-  invFun s := (diagEntry₀ a b hab s, diagEntry₁ a b hab s)
-  left_inv p := Prod.ext (Units.ext rfl) (Units.ext rfl)
-  right_inv s := by
-    obtain ⟨h01, h10⟩ := offdiag_of_mem a b hab _ s.2
-    refine Subtype.ext (Matrix.GeneralLinearGroup.ext fun i j => ?_)
-    fin_cases i <;> fin_cases j
-    · rfl
-    · exact h01.symm
-    · exact h10.symm
-    · rfl
-  map_mul' p q := Subtype.ext (Matrix.GeneralLinearGroup.ext fun i j => by
-    show ((diagUnits2 (p * q).1 (p * q).2 : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j =
-      (((diagUnits2 p.1 p.2 : GL (Fin 2) A) * diagUnits2 q.1 q.2 : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) i j
-    rw [Units.val_mul]
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2])
-  continuous_toFun := by
-    refine Continuous.subtype_mk ?_ _
-    refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-    · refine continuous_matrix fun i j => ?_
-      fin_cases i <;> fin_cases j
-      · exact Units.continuous_val.comp continuous_fst
-      · exact continuous_const
-      · exact continuous_const
-      · exact Units.continuous_val.comp continuous_snd
-    · refine continuous_matrix fun i j => ?_
-      fin_cases i <;> fin_cases j
-      · exact Units.continuous_coe_inv.comp continuous_fst
-      · exact continuous_const
-      · exact continuous_const
-      · exact Units.continuous_coe_inv.comp continuous_snd
-  continuous_invFun := by
-    have hval : Continuous fun s : Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A)) =>
-        ((s : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) := Units.continuous_val.comp continuous_subtype_val
-    have hinv : Continuous fun s : Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A)) =>
-        (((s : GL (Fin 2) A)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) :=
-      Units.continuous_coe_inv.comp continuous_subtype_val
-    refine Continuous.prodMk ?_ ?_ <;>
-      refine Units.continuous_iff.mpr ⟨(hval.matrix_elem _ _), (hinv.matrix_elem _ _)⟩
-
-theorem diagTorusEquiv_apply_coe (a b : Aˣ) (hab : IsUnit ((b : A) - a)) (p : Aˣ × Aˣ) :
-    ((diagTorusEquiv a b hab p : Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A))) : GL (Fin 2) A) =
-      diagUnits2 p.1 p.2 := rfl
 
 end DiagTorus
 

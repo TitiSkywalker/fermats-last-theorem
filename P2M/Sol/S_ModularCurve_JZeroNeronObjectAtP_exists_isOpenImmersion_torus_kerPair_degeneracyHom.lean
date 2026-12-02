@@ -249,9 +249,6 @@ theorem eqv_nsmul_torusPt (χ : WithConv (torusCoord (ResidueField ↥A) O.toric
 
 scoped instance : IsReduced (Hκ O) := O.ker_degeneracyHom_special_isReduced
 
-theorem hcomm : (LH O).IsCommutative :=
-  RelativeGroupLaw.IsCommutative.kerPairLaw _ _ _ _ (RelativeGroupLaw.IsCommutative.baseChange (resPt A ≫ Λ.σA) O.comm)
-
 scoped instance torus_locallyOfFiniteType (S : Type) [Field S] (t : ℕ) : LocallyOfFiniteType (torusStr S t) := by
   rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType)]
   exact RingHom.finiteType_algebraMap.mpr inferInstance

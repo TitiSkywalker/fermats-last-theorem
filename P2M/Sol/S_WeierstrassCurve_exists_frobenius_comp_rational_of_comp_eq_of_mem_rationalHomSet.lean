@@ -36,9 +36,6 @@ theorem evalEvalBC_eq (p : F[X][Y]) (x y : k) :
 theorem bc_CC (x y : k) (a : F) : bc x y (C (C a)) = algebraMap F k a := by
   simp
 
-theorem bc_CX (x y : k) : bc x y (C X : F[X][Y]) = x := by
-  simp
-
 theorem bc_polynomial (W : WeierstrassCurve F) {x y : k}
     (h : (W.baseChange k).toAffine.Equation x y) : bc x y W.toAffine.polynomial = 0 := by
   rw [bc_eq_evalEval]

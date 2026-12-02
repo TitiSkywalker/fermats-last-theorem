@@ -76,19 +76,6 @@ theorem finiteAlong_comp (φ : F →ₐ[K] F') (χ : F' →ₐ[K] F'')
   haveI : Module.Finite F' F'' := hχ
   exact Module.Finite.trans F' F''
 
-theorem finiteAlong_of_comp (φ : F →ₐ[K] F') (χ : F' →ₐ[K] F'')
-    (h : FiniteAlong K (χ.comp φ)) : FiniteAlong K χ := by
-  letI := algebraAlong φ
-  letI := algebraAlong χ
-  letI := algebraAlong (χ.comp φ)
-  haveI : IsScalarTower F F' F'' := IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : Module.Finite F F'' := h
-  exact Module.Finite.of_restrictScalars_finite F F' F''
-
-theorem finiteAlong_congr {φ φ' : F →ₐ[K] F'} (h : φ = φ') (hφ : FiniteAlong K φ) :
-    FiniteAlong K φ' := by
-  subst h; exact hφ
-
 theorem isIntegral_congr {φ φ' : F →ₐ[K] F'} (h : φ = φ') (hφ : φ.toRingHom.IsIntegral) :
     φ'.toRingHom.IsIntegral := by
   subst h; exact hφ

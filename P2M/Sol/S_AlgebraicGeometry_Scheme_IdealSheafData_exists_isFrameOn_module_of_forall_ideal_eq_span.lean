@@ -69,11 +69,6 @@ theorem map_map_X {U V W : X.Opens} (h₁ : V ≤ U) (h₂ : W ≤ V) (x : Γ(X,
   rw [← ConcreteCategory.comp_apply, ← X.presheaf.map_comp]
   rfl
 
-theorem unit_map {U V : X.Opens} (i : V ⟶ U) (x : Γ(X, U)) :
-    (𝟙_ X.Modules).presheaf.map i.op x = X.presheaf.map i.op x := rfl
-
-theorem unit_smul {U : X.Opens} (g x : Γ(X, U)) : (g • (x : Γ(𝟙_ X.Modules, U)) : Γ(𝟙_ X.Modules, U)) = g * x := rfl
-
 theorem iota_map (I : X.IdealSheafData) {U V : X.Opens} (h : V ≤ U) (y : Γ(I.module, U)) :
     X.presheaf.map (homOfLE h).op (I.moduleι.app U y) = I.moduleι.app V (I.module.presheaf.map (homOfLE h).op y) :=
   (app_map I.moduleι (homOfLE h) y).symm

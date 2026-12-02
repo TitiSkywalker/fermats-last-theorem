@@ -78,8 +78,6 @@ variable {B : Type} [CommRing B] {j : CerednikDrinfeld.Zp2 p →+* B} (D : Cered
 
 theorem fin2_add_one_add_one (i : Fin 2) : i + 1 + 1 = i := by fin_cases i <;> rfl
 
-theorem fin2_ne_iff (i k : Fin 2) : k ≠ i ↔ k = i + 1 := by fin_cases i <;> fin_cases k <;> decide
-
 theorem isUnit_one_sub_pow (j : CerednikDrinfeld.Zp2 p →+* B) : IsUnit (1 - (p : B) ^ (p - 1)) := by
   have h : IsUnit (1 - (p : CerednikDrinfeld.Zp2 p) ^ (p - 1)) := by
     apply isUnit_of_coeff_zero_ne_zero

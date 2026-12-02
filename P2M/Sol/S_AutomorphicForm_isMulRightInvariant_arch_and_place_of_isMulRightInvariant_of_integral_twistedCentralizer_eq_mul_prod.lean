@@ -115,75 +115,15 @@ section IntegralSubgroup
 
 variable {A : Type*} [CommRing A]
 
-theorem mul_mem_integralUnitsSet (U : Subring A) {g h : GL (Fin 2) A}
-    (hg : g ∈ integralUnitsSet (U : Set A)) (hh : h ∈ integralUnitsSet (U : Set A)) :
-    g * h ∈ integralUnitsSet (U : Set A) := by
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Units.val_mul, Matrix.mul_apply]
-    exact U.sum_mem fun k _ => U.mul_mem (hg.1 i k) (hh.1 k j)
-  · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply]
-    exact U.sum_mem fun k _ => U.mul_mem (hh.2 i k) (hg.2 k j)
-
-theorem inv_mem_integralUnitsSet (U : Set A) {g : GL (Fin 2) A} (hg : g ∈ integralUnitsSet U) :
-    g⁻¹ ∈ integralUnitsSet U :=
-  ⟨hg.2, by rw [inv_inv]; exact hg.1⟩
-
 end IntegralSubgroup
-
-def semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) : Subring (SL K L v) :=
-  (HeightOneSpectrum.tensorAdicCompletionIntegersTo K L (𝓞 L) v).toRingHom.range
-
-theorem coe_semiLocalSubring (v : HeightOneSpectrum (𝓞 K)) :
-    (semiLocalSubring (K := K) (L := L) v : Set (SL K L v)) = semiLocalIntegers K L v := by
-  ext x
-  simp only [semiLocalSubring, RingHom.coe_range, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    semiLocalIntegers, Set.mem_range]
-
-theorem mul_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
-    (hg : g ∈ semiLocalIntegralSet K L v) (hh : h ∈ semiLocalIntegralSet K L v) :
-    g * h ∈ semiLocalIntegralSet K L v := by
-  have h' := mul_mem_integralUnitsSet (semiLocalSubring (K := K) (L := L) v)
-    (by rw [coe_semiLocalSubring]; exact hg) (by rw [coe_semiLocalSubring]; exact hh)
-  rwa [coe_semiLocalSubring] at h'
-
-theorem inv_mem_semiLocalIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g : Gsl K L v}
-    (hg : g ∈ semiLocalIntegralSet K L v) : g⁻¹ ∈ semiLocalIntegralSet K L v :=
-  inv_mem_integralUnitsSet _ hg
 
 section Dictionary
 
 variable (v : HeightOneSpectrum (𝓞 K))
 
-theorem semiLocalEval_mem_semiLocalIntegers_iff (a : FiniteAdeleRing (𝓞 L) L) :
-    semiLocalEval K L v a ∈ semiLocalIntegers K L v ↔
-      ∀ w : v.Extension (𝓞 L), a w.1 ∈ w.1.adicCompletionIntegers L := by
-  rw [semiLocalIntegers_eq_preimage, Set.mem_preimage, semiLocalHomeomorph_eq, semiLocalEval_eq,
-    AlgEquiv.apply_symm_apply, piIntegers, Set.mem_univ_pi]
-  rfl
-
 theorem semiLocalComponent_apply (h : Gfin L) (i j : Fin 2) :
     (semiLocalComponent K L v h : Matrix (Fin 2) (Fin 2) (SL K L v)) i j =
       semiLocalEval K L v ((h : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) i j) := rfl
-
-theorem semiLocalComponent_mem_iff (h : Gfin L) :
-    semiLocalComponent K L v h ∈ semiLocalIntegralSet K L v ↔
-      ∀ w : v.Extension (𝓞 L), finComponent (𝓞 L) L w.1 h ∈ localIntegralSet L w.1 := by
-  simp only [semiLocalIntegralSet, mem_integralUnitsSet, ← map_inv, semiLocalComponent_apply,
-    semiLocalEval_mem_semiLocalIntegers_iff, mem_localIntegralSet, finComponent_apply]
-  constructor
-  · rintro ⟨h1, h2⟩ w
-    exact ⟨fun i j => h1 i j w, fun i j => h2 i j w⟩
-  · intro hw
-    exact ⟨fun i j w => (hw w).1 i j, fun i j w => (hw w).2 i j⟩
-
-theorem forall_semiLocalComponent_mem_iff (h : Gfin L) :
-    (∀ v : HeightOneSpectrum (𝓞 K), semiLocalComponent K L v h ∈ semiLocalIntegralSet K L v) ↔
-      h ∈ unitFinSet L := by
-  constructor
-  · intro hh w
-    exact (semiLocalComponent_mem_iff (HeightOneSpectrum.under (𝓞 K) w) h).1 (hh _) ⟨w, rfl⟩
-  · intro hh v
-    exact (semiLocalComponent_mem_iff v h).2 fun w => hh w.1
 
 end Dictionary
 
@@ -241,18 +181,6 @@ def entryAdele (i j : Fin 2) (t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1
   RestrictedProduct.inclusion (fun w : HeightOneSpectrum (𝓞 L) => w.adicCompletion L)
     (fun w : HeightOneSpectrum (𝓞 L) => (w.adicCompletionIntegers L : Set (w.adicCompletion L)))
     (cofinite_le_principal_compl S) (entryPrincipal S i j t)
-
-open scoped Classical in
-theorem continuous_entryAdele (i j : Fin 2) : Continuous (entryAdele (K := K) (L := L) S i j) := by
-  refine (RestrictedProduct.continuous_inclusion _).comp ?_
-  refine RestrictedProduct.continuous_rng_of_principal_iff_forall.mpr fun w => ?_
-  show Continuous fun t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1) => entryFun S i j t w
-  by_cases hw : HeightOneSpectrum.under (𝓞 K) w ∈ S
-  · simp only [entryFun, dif_pos hw]
-    exact (continuous_apply _).comp
-      ((semiLocalHomeomorph K L (HeightOneSpectrum.under (𝓞 K) w)).continuous.comp
-        ((continuous_apply _).matrix_elem i j))
-  · simp only [entryFun, dif_neg hw]; exact continuous_const
 
 def sMat (t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1)) :
     Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L) :=
@@ -340,19 +268,6 @@ theorem semiLocalComponent_sEmbedFin_of_not_mem (t : SProd K L S) {v : HeightOne
   rw [semiLocalComponent_apply, coe_sEmbedFin, Units.val_one]
   exact h
 
-theorem continuous_sEmbedFin : Continuous (sEmbedFin (K := K) (L := L) S) := by
-  have hval : Continuous fun t : SProd K L S => (sEmbedFin S t).val := by
-    refine continuous_matrix fun i j => ?_
-    show Continuous fun t : SProd K L S => entryAdele S i j (fun v => (t v).val)
-    refine (continuous_entryAdele S i j).comp (continuous_pi fun v => ?_)
-    exact Units.continuous_val.comp (continuous_apply v)
-  refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-  have h : (fun t : SProd K L S => ((sEmbedFin S t)⁻¹).val) =
-      (fun t : SProd K L S => (sEmbedFin S t).val) ∘ fun t => t⁻¹ := by
-    funext t; simp only [Function.comp_apply, map_inv]
-  rw [h]
-  exact hval.comp continuous_inv
-
 theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)}
     (h₁ : (adeleArch (𝓞 L) L).mapMatrix M = (adeleArch (𝓞 L) L).mapMatrix N)
     (h₂ : (adeleFin (𝓞 L) L).mapMatrix M = (adeleFin (𝓞 L) L).mapMatrix N) : M = N := by
@@ -404,24 +319,6 @@ theorem glArch_pairGL (x : Garch L × Gfin L) : glArch (𝓞 L) L (pairGL x) = x
 theorem glFin_pairGL (x : Garch L × Gfin L) : glFin (𝓞 L) L (pairGL x) = x.2 :=
   Matrix.GeneralLinearGroup.ext fun _ _ => rfl
 
-theorem pairGL_glArch_glFin (g : Gad L) : pairGL (glArch (𝓞 L) L g, glFin (𝓞 L) L g) = g :=
-  Matrix.GeneralLinearGroup.ext fun _ _ => rfl
-
-theorem continuous_pairGL : Continuous (pairGL (L := L)) := by
-  have hval : ∀ (φ : Garch L × Gfin L → Garch L × Gfin L), Continuous φ →
-      Continuous fun x => (pairGL (φ x)).val := by
-    intro φ hφ
-    refine continuous_matrix fun i j => ?_
-    show Continuous fun x => (((φ x).1.val i j, (φ x).2.val i j) : AdeleRing (𝓞 L) L)
-    exact ((Units.continuous_val.comp (continuous_fst.comp hφ)).matrix_elem i j).prodMk
-      ((Units.continuous_val.comp (continuous_snd.comp hφ)).matrix_elem i j)
-  refine Units.continuous_iff.mpr ⟨hval id continuous_id, ?_⟩
-  have h : (fun x : Garch L × Gfin L => ((pairGL x)⁻¹).val) =
-      fun x => (pairGL (x⁻¹)).val := by
-    funext x; simp only [map_inv]
-  rw [h]
-  exact hval _ continuous_inv
-
 abbrev bcG : Gt K L ≃ₜ* Gad L := baseChangeGLEquiv K L
 
 abbrev bcH : Ht K L ≃ₜ* Garch L := archIdentGLEquiv K L
@@ -467,26 +364,6 @@ theorem tensorPlace_fromLoc_of_mem (x : LocProd K L S) {v : HeightOneSpectrum (�
 theorem tensorPlace_fromLoc_of_not_mem (x : LocProd K L S) {v : HeightOneSpectrum (𝓞 K)} (hv : v ∉ S) :
     tensorPlace K L v (fromLoc S x) = 1 := by
   rw [tensorPlace_eq, bcG_fromLoc, glFin_fromLocL, semiLocalComponent_sEmbedFin_of_not_mem S _ hv]
-
-theorem continuous_fromLoc : Continuous (fromLoc (K := K) (L := L) S) := by
-  have h1 : Continuous (fromLocL (K := K) (L := L) S) :=
-    continuous_pairGL.comp ((bcH (K := K) (L := L)).continuous.prodMap (continuous_sEmbedFin S))
-  exact (bcG (K := K) (L := L)).symm.continuous.comp h1
-
-def toLoc : Gt K L →* LocProd K L S :=
-  MonoidHom.prod (tensorArch K L) (MonoidHom.pi fun v : S => tensorPlace K L v.1)
-
-theorem toLoc_apply_fst (x : Gt K L) : (toLoc S x).1 = tensorArch K L x := rfl
-
-theorem toLoc_apply_snd (x : Gt K L) (v : S) : (toLoc S x).2 v = tensorPlace K L v.1 x := rfl
-
-theorem toLoc_fromLoc (x : LocProd K L S) : toLoc S (fromLoc S x) = x := by
-  refine Prod.ext ?_ (funext fun v => ?_)
-  · rw [toLoc_apply_fst, tensorArch_fromLoc]
-  · rw [toLoc_apply_snd, tensorPlace_fromLoc_of_mem S x v.2]
-
-theorem continuous_toLoc : Continuous (toLoc (K := K) (L := L) S) :=
-  (continuous_tensorArch K L).prodMk (continuous_pi fun v => continuous_tensorPlace K L v.1)
 
 end Embedding
 

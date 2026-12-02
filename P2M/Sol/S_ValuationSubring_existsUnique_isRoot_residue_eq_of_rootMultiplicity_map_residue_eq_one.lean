@@ -177,12 +177,6 @@ theorem rootMultiplicity_map_residue_eq_card_filter_roots (g : Polynomial A)
       ((g.map (algebraMap A K)).roots.filter fun r => ∃ h : r ∈ A, IsLocalRing.residue A ⟨r, h⟩ = b).card :=
   rootMultiplicity_map_residue_eq_card_filter_roots_of_card_roots_eq A g hg (splits_iff_card_roots.mp hsplit) b
 
-theorem isRoot_map_residue_of_mem {g : Polynomial A} {r : K} (hr : r ∈ A)
-    (hroot : (g.map (algebraMap A K)).IsRoot r) :
-    (g.map (IsLocalRing.residue A)).IsRoot (IsLocalRing.residue A ⟨r, hr⟩) := by
-  have h := isRoot_of_isRoot_map A (a := ⟨r, hr⟩) hroot
-  rw [IsRoot, eval_map, eval₂_hom, h.eq_zero, map_zero]
-
 open Classical in
 
 theorem existsUnique_isRoot_residue_eq_of_rootMultiplicity_map_residue_eq_one' (g : Polynomial A)

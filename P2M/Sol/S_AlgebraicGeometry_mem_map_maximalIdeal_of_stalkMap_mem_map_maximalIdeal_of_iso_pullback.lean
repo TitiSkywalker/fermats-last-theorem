@@ -50,9 +50,6 @@ lemma aR_ι₁ (a₁ : A₁) :
     aR ι₁ hres₁ b (ι₁ a₁) = Ideal.Quotient.mk (Ideal.map b (maximalIdeal A₁)) (b a₁) := by
   rw [aR_apply, resEquiv_symm_residue, lift₁_residue]
 
-lemma aR_comp_ι₁ : (aR ι₁ hres₁ b).comp ι₁ = (Ideal.Quotient.mk (Ideal.map b (maximalIdeal A₁))).comp b :=
-  RingHom.ext fun a₁ => aR_ι₁ ι₁ hres₁ b a₁
-
 lemma aR_eq_zero_of_mem {t : A} (ht : t ∈ maximalIdeal A) : aR ι₁ hres₁ b t = 0 := by
   rw [aR_apply, (residue_eq_zero_iff t).mpr ht, map_zero, map_zero]
 
@@ -87,16 +84,9 @@ lemma app_map_top {Z' : Scheme.{u}} (q : Z' ⟶ Z) (W : Z.Opens) (x : Γ(Z, ⊤)
   exact map_op_congr _ _ _
 lemma comp_app_apply {X Y : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (U : Z.Opens) (x : Γ(Z, U)) :
     (f ≫ g).app U x = f.app (g ⁻¹ᵁ U) (g.app U x) := rfl
-lemma map_id_apply' {A : Z.Opens} (i : A ⟶ A) (s : Γ(Z, A)) : Z.presheaf.map i.op s = s := by
-  rw [Subsingleton.elim i (𝟙 _), op_id, Z.presheaf.map_id]; rfl
-lemma map_congr' {A B : Z.Opens} (i j : op A ⟶ op B) (s : Γ(Z, A)) :
-    Z.presheaf.map i s = Z.presheaf.map j s := by
-  rw [← i.op_unop, ← j.op_unop, Subsingleton.elim i.unop j.unop]
 lemma map_map_eq {A B C : Z.Opens} (i : op A ⟶ op B) (j : op B ⟶ op C) (s : Γ(Z, A)) :
     Z.presheaf.map j (Z.presheaf.map i s) = Z.presheaf.map (i ≫ j) s := by
   rw [Z.presheaf.map_comp]; rfl
-lemma map_top_endo (i : op (⊤ : Z.Opens) ⟶ op ⊤) (s : Γ(Z, ⊤)) : Z.presheaf.map i s = s := by
-  rw [map_congr' i (𝟙 _), Z.presheaf.map_id]; rfl
 end thin
 
 section scheme

@@ -127,10 +127,6 @@ lemma cls_eq_zero_of_mem_NΛ {x : maximalIdeal R} (hx : x ∈ NΛ Λ R) : cls Λ
   simp only [cls, Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
   exact toCotangent_mem_W hx
 
-lemma cls_eq_zero_of_mem_sq {x : maximalIdeal R} (hx : (x : R) ∈ maximalIdeal R ^ 2) : cls Λ R x = 0 := by
-  simp only [cls, Submodule.mkQ_apply]
-  rw [(Ideal.toCotangent_eq_zero _ x).2 hx, Submodule.Quotient.mk_zero]
-
 lemma cls_surjective : Function.Surjective (cls Λ R) :=
   (Submodule.mkQ_surjective _).comp (Ideal.toCotangent_surjective _)
 

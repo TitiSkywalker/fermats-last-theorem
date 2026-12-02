@@ -107,9 +107,6 @@ theorem exists_zeta : ∃ ζ : Qb, ζ ^ 2 + ζ + 1 = 0 := by
   obtain ⟨ζ, hζ⟩ := IsAlgClosed.exists_root (X ^ 2 + X + 1 : Qb[X]) (by rw [hdeg]; norm_num)
   exact ⟨ζ, by simpa using hζ⟩
 
-theorem zeta_ne_zero {ζ : Qb} (hζ : ζ ^ 2 + ζ + 1 = 0) : ζ ≠ 0 := by
-  rintro rfl; norm_num at hζ
-
 theorem zeta_mem {ζ : Qb} (hζ : ζ ^ 2 + ζ + 1 = 0) : ζ ∈ A := by
   rcases A.mem_or_inv_mem ζ with h | h
   · exact h
@@ -121,9 +118,6 @@ theorem zeta_mem {ζ : Qb} (hζ : ζ ^ 2 + ζ + 1 = 0) : ζ ∈ A := by
 theorem isIntegral_zeta {ζ : Qb} (hζ : ζ ^ 2 + ζ + 1 = 0) : IsIntegral ℚ ζ := by
   refine ⟨X ^ 2 + X + 1, by monicity!, ?_⟩
   simpa using hζ
-
-theorem algebraMap_intermediateField_apply (K : IntermediateField ℚ Qb) (c : ↥K) :
-    algebraMap (↥K) Qb c = (c : Qb) := rfl
 
 theorem exists_add_mul_of_mem_adjoin (K : IntermediateField ℚ Qb) {ζ : Qb} (hζ : ζ ^ 2 + ζ + 1 = 0)
     {x : Qb} (hx : x ∈ IntermediateField.adjoin K ({ζ} : Set Qb)) :

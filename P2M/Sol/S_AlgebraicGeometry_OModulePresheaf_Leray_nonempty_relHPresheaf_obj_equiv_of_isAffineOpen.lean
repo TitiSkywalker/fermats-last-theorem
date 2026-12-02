@@ -98,22 +98,6 @@ def kerEquiv (b : ℕ) :
     (LinearMap.ext fun x => Subtype.ext
       ((cochainEquiv p πZ K' hU b).symm_apply_apply x.1))
 
-theorem kerEquiv_apply_coe (b : ℕ)
-    (x : letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ); ↥(LinearMap.ker (relAltd p πZ K' U b))) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    ((kerEquiv p πZ K' hU b x : LinearMap.ker ((restrictToPreimage p πZ K' hU).d (p ≫ πZ) b))
-        : (restrictToPreimage p πZ K' hU).cochain b)
-      = cochainEquiv p πZ K' hU b x.1 :=
-  rfl
-
-theorem kerEquiv_symm_apply_coe (b : ℕ)
-    (y : letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-      ↥(LinearMap.ker ((restrictToPreimage p πZ K' hU).d (p ≫ πZ) b))) :
-    letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)
-    (((kerEquiv p πZ K' hU b).symm y : LinearMap.ker (relAltd p πZ K' U b)) : relAltC p πZ K' U b)
-      = (cochainEquiv p πZ K' hU b).symm y.1 :=
-  rfl
-
 def H0Equiv :
     (relHPresheaf p πZ K' 0).obj U ≃ₗ[R] (restrictToPreimage p πZ K' hU).H0 (p ≫ πZ) :=
   letI := Scheme.OrderedAffineCoverOf.moduleSections (p ≫ πZ)

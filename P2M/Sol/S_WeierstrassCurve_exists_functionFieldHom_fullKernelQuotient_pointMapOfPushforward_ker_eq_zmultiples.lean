@@ -71,12 +71,6 @@ theorem addOrderOf_map_of_ker_eq_zmultiples {A B : Type*} [AddCommGroup A] [AddC
   · rw [← map_nsmul, ← AddMonoidHom.mem_ker, hker] at hk
     exact absurd (Nat.le_of_dvd hk0 (dvd_of_nsmul_mem_zmultiples_nsmul hQ hk)) (not_le.mpr hkM)
 
-theorem ker_le_zmultiples_of_ker_eq {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-    (φ : A →+ B) {Q : A} {M : ℕ} (hker : φ.ker = AddSubgroup.zmultiples (M • Q)) :
-    φ.ker ≤ AddSubgroup.zmultiples Q := by
-  rw [hker, AddSubgroup.zmultiples_le]
-  exact AddSubgroup.nsmul_mem _ (AddSubgroup.mem_zmultiples Q) M
-
 theorem ker_comp_eq_zmultiples {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
     [AddCommGroup C] (φ : A →+ B) (ψ : B →+ C) {Q : A}
     (hφ : φ.ker ≤ AddSubgroup.zmultiples Q) (hψ : ψ.ker = AddSubgroup.zmultiples (φ Q)) :
@@ -100,22 +94,6 @@ theorem ker_comp_eq_zmultiples {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
       rw [← AddMonoidHom.mem_ker, hψ]
       exact AddSubgroup.mem_zmultiples _
     rw [map_zsmul, map_zsmul, h0, zsmul_zero]
-
-theorem natCard_zmultiples_of_addOrderOf_eq {A : Type*} [AddCommGroup A] (Q : A) {N : ℕ}
-    (hQ : addOrderOf Q = N) : Nat.card (AddSubgroup.zmultiples Q) = N := by
-  rw [Nat.card_zmultiples, hQ]
-
-theorem nsmul_not_mem_ker {A B : Type*} [AddCommGroup A] [AddCommGroup B] (φ : A →+ B)
-    {Q : A} {M : ℕ} (hQ : addOrderOf Q = 2 * M)
-    (hker : φ.ker = AddSubgroup.zmultiples (M • Q)) {k : ℕ} (hk0 : 0 < k) (hk2 : k < 2 * M)
-    (hkM : k ≠ M) : k • Q ∉ φ.ker := by
-  rw [hker]
-  intro hk
-  obtain ⟨c, rfl⟩ := dvd_of_nsmul_mem_zmultiples_nsmul hQ hk
-  rcases c with _ | _ | c
-  · exact absurd rfl (Nat.pos_iff_ne_zero.mp hk0)
-  · exact hkM (mul_one M)
-  · exact absurd hk2 (by nlinarith)
 
 theorem addOrderOf_veluPointMap2 {F : Type*} [Field F] [DecidableEq F] (hchar : (2 : F) ≠ 0)
     (W : WeierstrassCurve F) [W.IsElliptic] (Q : W.toAffine.Point) (M : ℕ) (hM : M ≠ 0)
@@ -625,12 +603,6 @@ theorem exists_veluGy_eq_zero_of_addOrderOf_eq_two
       rw [this]; exact hΨ
     exact pow_eq_zero_iff two_ne_zero |>.mp hGy2
 
-theorem veluQuotient2_Delta_ne_zero_of_veluGy_eq_zero
-    {F : Type*} [Field F] [DecidableEq F] {W : WeierstrassCurve F} [W.IsElliptic]
-    {x₀ y₀ : F} (h₀ : W.toAffine.Nonsingular x₀ y₀) (hgy : W.veluGy x₀ y₀ = 0) :
-    (W.veluQuotient2 x₀ y₀).Δ ≠ 0 :=
-  (WeierstrassCurve.isElliptic_veluQuotient2_of_isElliptic h₀.1 hgy).isUnit.ne_zero
-
 end WeierstrassCurve.Affine.Point
 
 end
@@ -687,24 +659,6 @@ theorem WeierstrassCurve.Affine.pointMapOfPushforward_comp
   refine AddMonoidHom.ext fun P => ?_
   simp only [AddMonoidHom.comp_apply, pointMapOfPushforward_apply, pointClass_genusOnePic0Equiv,
     Pic0.pushforwardAlongHom_comp φ χ hφ hχ hχφ hfinφ hfinχ hfinχφ hNφ hNχ hNχφ]
-
-p2m_open_scoped "WeierstrassCurve WeierstrassCurve.Affine" in
-
-theorem WeierstrassCurve.Affine.ker_pointMapOfPushforward_comp
-    {F : Type*} [Field F] [DecidableEq F] [IsAlgClosed F] [CharZero F]
-    {U V W : Affine F} [U.IsElliptic] [V.IsElliptic] [W.IsElliptic]
-    [GenusOnePlaceGate U] [AbelTheorem U] [GenusOnePlaceGate V] [AbelTheorem V]
-    [GenusOnePlaceGate W] [AbelTheorem W]
-    (φ : U.FunctionField →ₐ[F] V.FunctionField) (χ : V.FunctionField →ₐ[F] W.FunctionField)
-    (hφ : φ.toRingHom.IsIntegral) (hχ : χ.toRingHom.IsIntegral)
-    (hχφ : (χ.comp φ).toRingHom.IsIntegral)
-    (hfinφ : FiniteAlong F φ) (hfinχ : FiniteAlong F χ) (hfinχφ : FiniteAlong F (χ.comp φ))
-    (hNφ : NormFormulaAlong F φ hfinφ) (hNχ : NormFormulaAlong F χ hfinχ)
-    (hNχφ : NormFormulaAlong F (χ.comp φ) hfinχφ) :
-    (pointMapOfPushforward (χ.comp φ) hχφ hfinχφ hNχφ).ker
-      = ((pointMapOfPushforward φ hφ hfinφ hNφ).comp
-          (pointMapOfPushforward χ hχ hfinχ hNχ)).ker := by
-  rw [pointMapOfPushforward_comp]
 
 end
 

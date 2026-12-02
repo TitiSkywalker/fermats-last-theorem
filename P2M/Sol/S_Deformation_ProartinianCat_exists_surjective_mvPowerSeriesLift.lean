@@ -79,20 +79,6 @@ structure IsCotangentFunctional (δ : R → 𝓴 𝓞) : Prop where
     δ r = 0
   exists_isOpen_eq_zero : ∃ J : Ideal R, IsOpen (J : Set R) ∧ ∀ r ∈ J, δ r = 0
 
-lemma IsCotangentFunctional.of_exists_isOpen_le
-    (hopen : ∃ J : Ideal R, IsOpen (J : Set R) ∧
-      J ≤ maximalIdeal R ^ 2 ⊔ (maximalIdeal 𝓞).map (algebraMap 𝓞 R))
-    {δ : R → 𝓴 𝓞} (h1 : ∀ r s, δ (r + s) = δ r + δ s)
-    (h2 : ∀ (o : 𝓞) (r : R), δ (algebraMap 𝓞 R o * r) = algebraMap 𝓞 (𝓴 𝓞) o * δ r)
-    (h3 : ∀ r ∈ maximalIdeal R ^ 2 ⊔ (maximalIdeal 𝓞).map (algebraMap 𝓞 R), δ r = 0) :
-    IsCotangentFunctional R δ where
-  map_add := h1
-  map_algebraMap_mul := h2
-  eq_zero_of_mem_sup := h3
-  exists_isOpen_eq_zero := by
-    obtain ⟨J, hJopen, hJle⟩ := hopen
-    exact ⟨J, hJopen, fun r hr => h3 r (hJle hr)⟩
-
 namespace IsTangentVector
 p2m_open_scoped "Deformation.ProartinianCat.IsTangentVector" in
 
@@ -215,23 +201,7 @@ theorem isTangentVector : IsTangentVector R (fun r => δ r - residueMap R r * δ
     IsLocallyConstant.comp₂ hδ.isLocallyConstant isLocallyConstant_residueMap
       fun x y => x - y * δ 1
 
-omit hδ in
-
-lemma sub_residueMap_mul_eq_of_mem {r : R} (hr : r ∈ maximalIdeal R) :
-    δ r - residueMap R r * δ 1 = δ r := by
-  rw [residueMap_eq_zero_of_mem hr, zero_mul, sub_zero]
-
 end IsCotangentFunctional
-
-theorem isTangentVector_iff_isCotangentFunctional {D : R → 𝓴 𝓞} :
-    IsTangentVector R D ↔ IsCotangentFunctional R D ∧ D 1 = 0 := by
-  constructor
-  · exact fun hD => ⟨hD.isCotangentFunctional, hD.map_one⟩
-  · rintro ⟨hδ, h1⟩
-    have key : (fun r => D r - residueMap R r * D 1) = D := by
-      funext r
-      rw [h1, mul_zero, sub_zero]
-    exact key ▸ hδ.isTangentVector
 
 lemma algebraMap_mem_maximalIdeal_of_mem {o : 𝓞} (ho : o ∈ maximalIdeal 𝓞) :
     algebraMap 𝓞 R o ∈ maximalIdeal R := by
@@ -279,135 +249,7 @@ include hgen
 
 omit [IsLocalRing 𝓞]
 
-lemma exists_sub_mem_pow_succ_of_mem_pow_succ :
-    ∀ n : ℕ, ∀ y ∈ maximalIdeal R ^ (n + 1),
-      ∃ a ∈ A, a ∈ maximalIdeal R ^ (n + 1) ∧ y - a ∈ maximalIdeal R ^ (n + 2) := by
-  intro n
-  induction n with
-  | zero =>
-    intro y hy
-    have hy' : y ∈ maximalIdeal R := by simpa using hy
-    obtain ⟨a, haA, hya⟩ := hgen y hy'
-
-    have ham : a ∈ maximalIdeal R := by
-      have ha : a = y - (y - a) := by ring
-      rw [ha]
-      exact sub_mem hy' (Ideal.pow_le_self two_ne_zero hya)
-    exact ⟨a, haA, by simpa using ham, by simpa using hya⟩
-  | succ n ih =>
-    intro y hy
-    rw [pow_succ] at hy
-    refine Submodule.mul_induction_on hy ?_ ?_
-    · intro x hx z hz
-      obtain ⟨a, haA, ham, hxa⟩ := ih x hx
-      obtain ⟨b, hbA, hzb⟩ := hgen z hz
-      have hbm : b ∈ maximalIdeal R := by
-        have hb : b = z - (z - b) := by ring
-        rw [hb]
-        exact sub_mem hz (Ideal.pow_le_self two_ne_zero hzb)
-      refine ⟨a * b, mul_mem haA hbA, ?_, ?_⟩
-      · rw [pow_succ]
-        exact Ideal.mul_mem_mul ham hbm
-      · have hdecomp : x * z - a * b = (x - a) * z + a * (z - b) := by ring
-        rw [hdecomp]
-        refine add_mem ?_ ?_
-        ·
-          rw [show n + 1 + 2 = (n + 2) + 1 by omega, pow_succ]
-          exact Ideal.mul_mem_mul hxa hz
-        ·
-          rw [pow_add]
-          exact Ideal.mul_mem_mul ham hzb
-    · rintro w₁ w₂ ⟨a, haA, ham, hw₁⟩ ⟨b, hbA, hbm, hw₂⟩
-      refine ⟨a + b, add_mem haA hbA, add_mem ham hbm, ?_⟩
-      have hsplit : w₁ + w₂ - (a + b) = (w₁ - a) + (w₂ - b) := by ring
-      rw [hsplit]
-      exact add_mem hw₁ hw₂
-
-lemma exists_sub_mem_pow (n : ℕ) (r : R) :
-    ∃ a ∈ A, r - a ∈ maximalIdeal R ^ (n + 1) := by
-  induction n with
-  | zero =>
-    obtain ⟨o, ho⟩ := IsResidueAlgebra.exists_sub_mem_maximalIdeal 𝓞 r
-    exact ⟨algebraMap 𝓞 R o, A.algebraMap_mem o, by simpa using ho⟩
-  | succ n ih =>
-    obtain ⟨a, haA, hra⟩ := ih
-    obtain ⟨b, hbA, _, hb⟩ := exists_sub_mem_pow_succ_of_mem_pow_succ A hgen n (r - a) hra
-    refine ⟨a + b, add_mem haA hbA, ?_⟩
-    have hsplit : r - (a + b) = r - a - b := by ring
-    rw [hsplit]
-    exact hb
-
-lemma exists_sub_mem_of_isOpen {J : Ideal R} (hJ : IsOpen (J : Set R)) (r : R) :
-    ∃ a ∈ A, r - a ∈ J := by
-  obtain ⟨n, hn⟩ := exists_maximalIdeal_pow_le_of_isProartinian J hJ
-  obtain ⟨a, haA, hra⟩ := exists_sub_mem_pow A hgen n r
-  exact ⟨a, haA, hn (Ideal.pow_le_pow_right (Nat.le_succ n) hra)⟩
-
-lemma dense_of_forall_exists_sub_mem_pow_two : Dense (A : Set R) := by
-  intro r
-  have hbasis : (𝓝 r).HasBasis (fun J : Ideal R => IsOpen (J : Set R))
-      (fun J : Ideal R => (r + ·) '' (J : Set R)) := by
-    rw [← map_add_left_nhds_zero r]
-    exact IsLinearTopology.hasBasis_open_ideal.map _
-  rw [mem_closure_iff_nhds_basis hbasis]
-  intro J hJ
-  obtain ⟨a, haA, hra⟩ := exists_sub_mem_of_isOpen A hgen hJ r
-  refine ⟨a, haA, a - r, ?_, by ring⟩
-  have hneg : a - r = -(r - a) := by ring
-  rw [hneg]
-  exact neg_mem hra
-
-theorem eq_top_of_isClosed_of_forall_exists_sub_mem_pow_two (hA : IsClosed (A : Set R)) :
-    A = ⊤ := by
-  rw [eq_top_iff]
-  rintro x -
-  show x ∈ (A : Set R)
-  rw [← hA.closure_eq]
-  exact dense_of_forall_exists_sub_mem_pow_two A hgen x
-
 end Nakayama
-
-theorem eq_top_of_isClosed_of_forall_exists_sub_mem_sup (A : Subalgebra 𝓞 R)
-    (hA : IsClosed (A : Set R))
-    (hgen : ∀ y ∈ maximalIdeal R, ∃ a ∈ A,
-      y - a ∈ maximalIdeal R ^ 2 ⊔ (maximalIdeal 𝓞).map (algebraMap 𝓞 R)) :
-    A = ⊤ := by
-  refine eq_top_of_isClosed_of_forall_exists_sub_mem_pow_two A ?_ hA
-  intro y hy
-  obtain ⟨a, haA, hya⟩ := hgen y hy
-  obtain ⟨z, hz, w, hw, hzw⟩ := Submodule.mem_sup.mp hya
-  obtain ⟨o, -, hwo⟩ := exists_mem_maximalIdeal_sub_algebraMap_mem_pow_two hw
-  refine ⟨a + algebraMap 𝓞 R o, add_mem haA (A.algebraMap_mem o), ?_⟩
-  have hkey : y - (a + algebraMap 𝓞 R o) = z + (w - algebraMap 𝓞 R o) := by
-    have hy' : y = a + (z + w) := by rw [hzw]; ring
-    rw [hy']; ring
-  rw [hkey]
-  exact add_mem hz hwo
-
-theorem topologicalClosure_adjoin_eq_top (s : Set R)
-    (hgen : ∀ y ∈ maximalIdeal R, ∃ a ∈ Submodule.span 𝓞 s,
-      y - a ∈ maximalIdeal R ^ 2 ⊔ (maximalIdeal 𝓞).map (algebraMap 𝓞 R)) :
-    (Algebra.adjoin 𝓞 s).topologicalClosure = ⊤ := by
-  refine eq_top_of_isClosed_of_forall_exists_sub_mem_sup _
-    (Subalgebra.isClosed_topologicalClosure _) ?_
-  intro y hy
-  obtain ⟨a, haspan, hya⟩ := hgen y hy
-  refine ⟨a, ?_, hya⟩
-  refine (Algebra.adjoin 𝓞 s).le_topologicalClosure ?_
-
-  refine Submodule.span_induction (fun x hx => Algebra.subset_adjoin hx) (zero_mem _)
-    (fun x y _ _ hx hy => add_mem hx hy) (fun c x _ hx => ?_) haspan
-  exact Subalgebra.smul_mem _ hx c
-
-theorem topologicalClosure_adjoin_range_eq_top {d : ℕ} (x : Fin d → R)
-    (hgen : ∀ y ∈ maximalIdeal R, ∃ c : Fin d → 𝓞,
-      y - ∑ i, c i • x i ∈ maximalIdeal R ^ 2 ⊔ (maximalIdeal 𝓞).map (algebraMap 𝓞 R)) :
-    (Algebra.adjoin 𝓞 (Set.range x)).topologicalClosure = ⊤ := by
-  refine topologicalClosure_adjoin_eq_top _ ?_
-  intro y hy
-  obtain ⟨c, hc⟩ := hgen y hy
-  exact ⟨∑ i, c i • x i,
-    sum_mem fun i _ => Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩), hc⟩
 
 theorem exists_isTangentVector_apply_ne_zero {K : Ideal R}
     (hKle : maximalIdeal R ^ 2 ⊔ (maximalIdeal 𝓞).map (algebraMap 𝓞 R) ≤ K)

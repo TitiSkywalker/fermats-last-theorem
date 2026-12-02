@@ -17,9 +17,6 @@ theorem IsGood.valuation_le {t : L[X]} (ht : IsGood A t) (j : ℕ) :
   · rw [hj, ht.1]
   · exact (ht.2 j hj).le
 
-theorem IsGood.coeff_mem {t : L[X]} (ht : IsGood A t) (j : ℕ) : t.coeff j ∈ A :=
-  (A.valuation_le_one_iff _).mp (ht.valuation_le A j)
-
 theorem IsGood.coeff_zero_ne {t : L[X]} (ht : IsGood A t) : t.coeff 0 ≠ 0 := by
   intro h; have := ht.1; rw [h, map_zero] at this; exact zero_ne_one this
 

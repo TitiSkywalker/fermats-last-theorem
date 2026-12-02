@@ -426,12 +426,6 @@ theorem card_Icc_cols : (Finset.Icc D.jlo (D.jhi + 1)).card = D.J + 1 := by
   have := D.hj
   omega
 
-theorem card_Icc_rows : (Finset.Icc D.klo (D.khi + 1)).card = D.K + 1 := by
-  rw [Int.card_Icc]
-  unfold K
-  have := D.hk
-  omega
-
 theorem card_Icc_cols' : (Finset.Icc D.jlo D.jhi).card = D.J := by
   rw [Int.card_Icc]
   unfold J

@@ -141,10 +141,6 @@ theorem span_singleton_map_eq_top_of_mem {M M' : Type*} [AddCommGroup M] [AddCom
   rw [eq_top_iff, ← h0, Submodule.span_singleton_le_iff_mem, map_zsmul]
   exact Submodule.smul_mem _ a (Submodule.mem_span_singleton_self _)
 
-theorem natCard_dvd_iff_of_span_eq_top {M : Type*} [AddCommGroup M] [Finite M] (g : M)
-    (hspan : Submodule.span ℤ {g} = ⊤) (k : ℤ) : k • g = 0 ↔ (Nat.card M : ℤ) ∣ k :=
-  zsmul_eq_zero_iff_dvd_of_span_eq_top g (Nat.card M) (Nat.card_pos.ne') rfl hspan k
-
 end M4aHerbrand.DescAlg
 
 namespace M4aHerbrand
@@ -156,21 +152,6 @@ theorem exists_coprime_mul_pow_eq (p n : ℕ) (hp : p.Prime) (hn : n ≠ 0) :
     ∃ m a : ℕ, p.Coprime m ∧ m * p ^ a = n := by
   obtain ⟨a, m, hm, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn p hp.one_lt.ne'
   exact ⟨m, a, (Nat.Prime.coprime_iff_not_dvd hp).2 hm, by ring⟩
-
-theorem coprime_mul_pow_inj (p : ℕ) (hp : p.Prime) {m m' a a' : ℕ} (hm : p.Coprime m) (hm' : p.Coprime m')
-    (h : m * p ^ a = m' * p ^ a') : m = m' ∧ a = a' := by
-  have hm0 : m ≠ 0 := by rintro rfl; simp [Nat.coprime_zero_right, hp.ne_one] at hm
-  have hm0' : m' ≠ 0 := by rintro rfl; simp [Nat.coprime_zero_right, hp.ne_one] at hm'
-  haveI := Fact.mk hp
-  have ha : a = a' := by
-    have h1 := congrArg (padicValNat p) h
-    rw [padicValNat.mul hm0 (pow_ne_zero _ hp.ne_zero), padicValNat.mul hm0' (pow_ne_zero _ hp.ne_zero),
-      padicValNat.prime_pow, padicValNat.prime_pow,
-      padicValNat.eq_zero_of_not_dvd ((Nat.Prime.coprime_iff_not_dvd hp).1 hm),
-      padicValNat.eq_zero_of_not_dvd ((Nat.Prime.coprime_iff_not_dvd hp).1 hm')] at h1
-    simpa using h1
-  subst ha
-  exact ⟨Nat.eq_of_mul_eq_mul_right (pow_pos hp.pos _) h, rfl⟩
 
 theorem coprime_mul_and_mul_pow_add_eq (p : ℕ) {m a k₀ b D D' k : ℕ} (hm : p.Coprime m) (hk₀ : p.Coprime k₀)
     (hD : m * p ^ a = D) (hk : k₀ * p ^ b = k) (hD' : D' = k * D) :
@@ -192,17 +173,6 @@ theorem nsmul_eq_zero_of_mul_pow_nsmul_of_mul_coprime_nsmul {M : Type*} [AddComm
       push_cast at this ⊢
       linear_combination (-(m : ℤ)) * this
     rw [e, add_smul, mul_smul u, mul_smul v, h₁', h₂', smul_zero, smul_zero, add_zero]
-  exact_mod_cast this
-
-theorem nsmul_eq_zero_of_mul_pow_nsmul_of_mul_isCoprime_zsmul {M : Type*} [AddCommGroup M] (x : M) (p m a : ℕ) (t : ℤ)
-    (hp : p.Prime) (ht : IsCoprime (p : ℤ) t) (h₁ : (m * p ^ a) • x = 0) (h₂ : ((m : ℤ) * t) • x = 0) : m • x = 0 := by
-  have hc : IsCoprime ((p : ℤ) ^ a) t := IsCoprime.pow_left ht
-  obtain ⟨u, v, huv⟩ := hc
-  have h₁' : ((m : ℤ) * (p : ℤ) ^ a) • x = 0 := by exact_mod_cast h₁
-  have : (m : ℤ) • x = 0 := by
-    have e : (m : ℤ) = u * ((m : ℤ) * (p : ℤ) ^ a) + v * ((m : ℤ) * t) := by
-      linear_combination (-(m : ℤ)) * huv
-    rw [e, add_smul, mul_smul u, mul_smul v, h₁', h₂, smul_zero, smul_zero, add_zero]
   exact_mod_cast this
 
 end M4aHerbrand.DescAlg
@@ -265,16 +235,6 @@ noncomputable def iD (r : ↥(NumberField.PlaceDecomp.decomp E F' W) →* ↥(Nu
           simp only [Units.coe_map, MonoidHom.coe_coe, NumberField.PlaceDecomp.coe_smul_units]
           exact hr σ _)
       exact congrArg Additive.ofMul (key (Additive.toMul a))⟩
-
-omit [NumberField E] [IsScalarTower E F F'] [IsGalois E F] [IsGalois E F'] in
-theorem iD_apply (r : ↥(NumberField.PlaceDecomp.decomp E F' W) →* ↥(NumberField.PlaceDecomp.decomp E F (W.under (𝓞 F))))
-    (hr : ∀ (σ : ↥(NumberField.PlaceDecomp.decomp E F' W)) (x : (W.under (𝓞 F)).adicCompletion F),
-      HeightOneSpectrum.Extension.adicCompletionSemialgHom F F' (⟨W, rfl⟩ : (W.under (𝓞 F)).Extension (𝓞 F')) (r σ • x) =
-        σ • HeightOneSpectrum.Extension.adicCompletionSemialgHom F F' (⟨W, rfl⟩ : (W.under (𝓞 F)).Extension (𝓞 F')) x)
-    (x : ((W.under (𝓞 F)).adicCompletion F)ˣ) :
-    ((Additive.toMul ((iD E F F' W r hr).hom (Additive.ofMul x)) : (W.adicCompletion F')ˣ) : W.adicCompletion F') =
-      HeightOneSpectrum.Extension.adicCompletionSemialgHom F F' (⟨W, rfl⟩ : (W.under (𝓞 F)).Extension (𝓞 F')) (x : (W.under (𝓞 F)).adicCompletion F) :=
-  rfl
 
 omit [IsGalois E F] [IsGalois E F'] in
 
@@ -475,15 +435,6 @@ noncomputable def jH (E F F' : Type) [Field E] [NumberField E] [Field F] [Number
   Rep.ofHom
     { toLinearMap := (Rep.Hom.hom j).toLinearMap
       isIntertwining' := fun h => (Rep.Hom.hom j).isIntertwining' (h : F' ≃ₐ[E] F') }
-
-theorem jH_hom_apply (E F F' : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Field F'] [NumberField F']
-    [Algebra E F] [Algebra E F'] [Algebra F F'] [IsScalarTower E F F'] [IsGalois E F] [IsGalois E F']
-    (w : HeightOneSpectrum (𝓞 F))
-    [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)] [MulDistribMulAction (F' ≃ₐ[E] F') (IdeleClassGroup (𝓞 F') F')]
-    (j : Rep.res (AlgEquiv.restrictNormalHom F : (F' ≃ₐ[E] F') →* (F ≃ₐ[E] F)) (Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)) ⟶
-      Rep.ofMulDistribMulAction (F' ≃ₐ[E] F') (IdeleClassGroup (𝓞 F') F'))
-    (c : Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F)) :
-    (jH E F F' w j).hom c = j.hom c := rfl
 
 theorem injective_map_jH (E F F' : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Field F'] [NumberField F']
     [Algebra E F] [Algebra E F'] [Algebra F F'] [IsScalarTower E F F'] [IsGalois E F] [IsGalois E F']

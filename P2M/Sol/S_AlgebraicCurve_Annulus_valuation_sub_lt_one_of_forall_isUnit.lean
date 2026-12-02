@@ -317,14 +317,6 @@ section PlaceHelpers
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem evalAt_add' (v : Place K F) (hv : v.IsRational) {f g : F}
-    (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [map_add, v.algebraMap_evalAt hv hf, v.algebraMap_evalAt hv hg,
-    v.algebraMap_evalAt hv (add_mem hf hg), ← map_add]
-  rfl
-
 theorem evalAt_mul' (v : Place K F) (hv : v.IsRational) {f g : F}
     (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
     v.evalAt (f * g) = v.evalAt f * v.evalAt g := by
@@ -418,27 +410,6 @@ theorem mem_of_ord_eq_zero (v : Place K F) {f : F} (hf0 : f ≠ 0) (h : v.ord f 
   have hpos := ord_pos_of_not_isUnit v hinv hinv0 hnu
   rw [v.ord_inv, h] at hpos
   exact absurd hpos (lt_irrefl _)
-
-theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf0 : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  by_contra hnot
-  have hinv : f⁻¹ ∈ v.toValuationSubring := (v.toValuationSubring.mem_or_inv_mem f).resolve_left hnot
-  have hinv0 : f⁻¹ ≠ 0 := inv_ne_zero hf0
-  have hnu : ¬ IsUnit (⟨f⁻¹, hinv⟩ : v.toValuationSubring) := by
-    intro hu
-    obtain ⟨u, hu⟩ := hu
-    apply hnot
-    have hval : ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring).1 = f := by
-      have h1 : ((u⁻¹ : v.toValuationSubringˣ) : v.toValuationSubring).1 * f⁻¹ = 1 := by
-        have := congrArg (fun x : v.toValuationSubring => (x : F)) (u.inv_mul)
-        simpa [hu] using this
-      have h2 := congrArg (· * f) h1
-      simpa [mul_assoc, inv_mul_cancel₀ hf0] using h2
-    rw [← hval]
-    exact SetLike.coe_mem _
-  have hpos := ord_pos_of_not_isUnit v hinv hinv0 hnu
-  rw [v.ord_inv] at hpos
-  omega
 
 theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) :
     0 ≤ v.ord f := by

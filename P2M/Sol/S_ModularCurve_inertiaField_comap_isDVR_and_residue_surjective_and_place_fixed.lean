@@ -38,23 +38,6 @@ theorem mem_inertiaSubgroupIn_of_forall_apply_fixedField (p : ℕ) [Fact p.Prime
     exact ((hiff τ).mp hτ) x hx
   exact hσ ⟨x, hxT⟩
 
-theorem fixingSubgroup_fixedField_le (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p) :
-    (T A).fixingSubgroup ≤ A.inertiaSubgroupIn ℚ := by
-  intro σ hσ
-  refine mem_inertiaSubgroupIn_of_forall_apply_fixedField A p hA σ ?_
-  intro t
-  exact (IntermediateField.mem_fixingSubgroup_iff _ _).mp hσ t t.2
-
-theorem fixingSubgroup_fixedField_eq (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p) :
-    (T A).fixingSubgroup = A.inertiaSubgroupIn ℚ :=
-  le_antisymm (fixingSubgroup_fixedField_le A p hA)
-    ((IntermediateField.le_iff_le _ _).mp le_rfl)
-
-theorem restrictScalars_mem_inertiaSubgroupIn (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p)
-    (σ : AlgebraicClosure ℚ ≃ₐ[T A] AlgebraicClosure ℚ) :
-    σ.restrictScalars ℚ ∈ A.inertiaSubgroupIn ℚ :=
-  mem_inertiaSubgroupIn_of_forall_apply_fixedField A p hA _ (fun t => σ.commutes t)
-
 theorem exists_residue_eq (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p)
     (a : ResidueField A) :
     ∃ x : Oinf A, ∃ hx : ((x : T A) : AlgebraicClosure ℚ) ∈ A,
@@ -112,15 +95,6 @@ def ιO : Oinf A →+* A :=
 
 @[scoped simp] theorem ιO_apply_coe (x : Oinf A) : ((ιO A x : A) : AlgebraicClosure ℚ) = ((x : T A) : AlgebraicClosure ℚ) := rfl
 
-theorem ιO_injective : Function.Injective (ιO A) := by
-  intro x y h
-  have h' := congrArg (fun z : A => (z : AlgebraicClosure ℚ)) h
-  simp only [ιO_apply_coe] at h'
-  exact Subtype.ext (Subtype.ext h')
-
-theorem subtype_comp_ιO :
-    A.subtype.comp (ιO A) = (algebraMap (T A) (AlgebraicClosure ℚ)).comp (Oinf A).subtype := rfl
-
 theorem dvr_facts (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p) :
     IsDiscreteValuationRing (Oinf A) ∧ Irreducible ((p : ℕ) : Oinf A) ∧ CharZero (Oinf A) := by
   obtain ⟨h1, h2, h3, -⟩ :=
@@ -134,20 +108,6 @@ private theorem _root_.InertiaFieldK1.maximalIdeal_eq (p : ℕ) [Fact p.Prime] (
   exact h2.maximalIdeal_eq
 
 p2m_export "InertiaFieldK1" "maximalIdeal_eq"
-theorem charP_residueField (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p) :
-    CharP (ResidueField (Oinf A)) p := by
-  have hp : p.Prime := Fact.out
-  have h0 : ((p : ℕ) : ResidueField (Oinf A)) = 0 := by
-    rw [← map_natCast (residue (Oinf A)), residue_eq_zero_iff, maximalIdeal_eq A p hA]
-    exact Ideal.subset_span rfl
-  exact (CharP.charP_iff_prime_eq_zero hp).mpr h0
-
-theorem residue_comp_ιO_surjective (p : ℕ) [Fact p.Prime] (hA : A.LiesOverPrime p) :
-    Function.Surjective ((residue A).comp (ιO A)) := by
-  intro a
-  obtain ⟨x, hx, h⟩ := exists_residue_eq A p hA a
-  exact ⟨x, h⟩
-
 end InertiaFieldK1
 p2m_reactivate "P2MW.S_ModularCurve_inertiaField_comap_isDVR_and_residue_surjective_and_place_fixed.InertiaFieldK1"
 

@@ -110,61 +110,14 @@ theorem nrd_mul' {K : Type*} [CommRing K] {a' b' : K} (x y : ℍ[K, a', b']) :
   simp only [QuaternionAlgebra.mk_mul_mk, QuaternionAlgebra.nrd_mk]
   ring
 
-theorem locNrd_mul (w : HeightOneSpectrum (𝓞 ℚ)) (x y : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    locNrd w (x * y) = locNrd w x * locNrd w y := by
-  unfold locNrd
-  rw [(coord w).map_mul, nrd_mul']
-
-theorem locNrd_one (w : HeightOneSpectrum (𝓞 ℚ)) : locNrd w (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = 1 := by
-  unfold locNrd
-  have h1 : coord w (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) = 1 := map_one (coord w)
-  rw [h1, QuaternionAlgebra.nrd_one]
-
 theorem locNrd_tmul_one (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) :
     locNrd w (z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = algebraMap ℚ (w.adicCompletion ℚ) (QuaternionAlgebra.nrd z) := by
   unfold locNrd
   rw [coord_formula, one_smul, QuaternionAlgebra.nrd_mk, QuaternionAlgebra.nrd]
   simp only [map_sub, map_add, map_mul, map_pow]
 
-theorem locNrd_one_tmul (w : HeightOneSpectrum (𝓞 ℚ)) (t : w.adicCompletion ℚ) :
-    locNrd w ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] t) = t ^ 2 := by
-  unfold locNrd
-  rw [coord_formula, QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk]
-  simp only [show (1 : ℍ[ℚ, a, b]).re = 1 from rfl, show (1 : ℍ[ℚ, a, b]).imI = 0 from rfl,
-    show (1 : ℍ[ℚ, a, b]).imJ = 0 from rfl, show (1 : ℍ[ℚ, a, b]).imK = 0 from rfl, map_one, map_zero,
-    smul_eq_mul, mul_one, mul_zero]
-  ring
-
-theorem ratSmul_eq (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    c • x = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (w.adicCompletion ℚ) c) * x := by
-  have e1 : ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] algebraMap ℚ (w.adicCompletion ℚ) c) = c • (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) := by
-    rw [Algebra.TensorProduct.one_def, TensorProduct.smul_tmul', TensorProduct.smul_tmul, Algebra.smul_def, mul_one]
-  rw [e1, smul_mul_assoc, one_mul]
-
-theorem locNrd_ratSmul (w : HeightOneSpectrum (𝓞 ℚ)) (c : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    locNrd w (c • x) = algebraMap ℚ (w.adicCompletion ℚ) c ^ 2 * locNrd w x := by
-  rw [ratSmul_eq, locNrd_mul, locNrd_one_tmul]
-
-theorem locNrd_conj (w : HeightOneSpectrum (𝓞 ℚ)) {g gi : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ} (hg : gi * g = 1)
-    (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) : locNrd w (gi * x * g) = locNrd w x := by
-  rw [locNrd_mul, locNrd_mul, mul_comm (locNrd w gi), mul_assoc, ← locNrd_mul, hg, locNrd_one, mul_one]
-
 section Div
 variable {p : ℕ} [Fact p.Prime]
-
-theorem mem_localBox_iff_locNrd (hdef : QuaternionAlgebra.IsDefiniteRamifiedExactlyAt a b p)
-    {R : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (hR : QuaternionAlgebra.IsEichlerOrder R N)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hv : ((p : ℕ) : 𝓞 ℚ) ∈ v.asIdeal)
-    (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
-    x ∈ Submodule.localBox R v ↔ locNrd v x ∈ v.adicCompletionIntegers ℚ := by
-  have hdiv : ∀ y : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ, y ≠ 0 → IsUnit y := (hdef.2.2 v).mpr hv
-  obtain ⟨Λ₁, Λ₂, h₁, h₂, hRdef, -⟩ := hR
-  have hbox : Submodule.localBox R v = Submodule.localBox Λ₁ v := by
-    rw [hRdef, Submodule.localBox_inf Λ₁ Λ₂ h₁.isOrder.fg h₁.isOrder.spanTop h₂.isOrder.fg h₂.isOrder.spanTop,
-      ← QuaternionAlgebra.IsMaximalOrder.localBox_eq_localBox_of_forall_isUnit v hdiv h₁ h₂, inf_idem]
-  rw [hbox]
-  exact QuaternionAlgebra.IsMaximalOrder.mem_localBox_iff_nrd_mem_adicCompletionIntegers_of_forall_isUnit h₁ v hdiv
-    (coord v) (coord_formula v) x
 
 end Div
 

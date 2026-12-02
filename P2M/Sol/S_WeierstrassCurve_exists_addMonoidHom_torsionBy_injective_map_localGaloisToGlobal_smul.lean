@@ -16,9 +16,6 @@ noncomputable def castPoint {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : W
   subst h
   exact AddEquiv.refl _
 
-theorem castPoint_zero {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂) :
-    castPoint h 0 = 0 := by subst h; simp [castPoint]
-
 theorem castPoint_some {F : Type*} [Field F] [DecidableEq F] {W₁ W₂ : WeierstrassCurve F} (h : W₁ = W₂)
     {x y : F} (hns : W₁.toAffine.Nonsingular x y) :
     castPoint h (Point.some x y hns) = Point.some x y (h ▸ hns) := by subst h; simp [castPoint]

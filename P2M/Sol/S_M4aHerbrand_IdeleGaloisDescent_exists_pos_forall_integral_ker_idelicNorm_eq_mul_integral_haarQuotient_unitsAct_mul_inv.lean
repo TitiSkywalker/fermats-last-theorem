@@ -43,15 +43,6 @@ namespace K42Polish
 
 open Topology
 
-theorem polishSpace_of_addCommGroup (A : Type*) [AddCommGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
-    [LocallyCompactSpace A] [SecondCountableTopology A] [T2Space A] : PolishSpace A := by
-  letI u : UniformSpace A := IsTopologicalAddGroup.rightUniformSpace A
-  haveI : IsUniformAddGroup A := isUniformAddGroup_of_addCommGroup
-  haveI : CompleteSpace A := IsRightUniformAddGroup.completeSpace_of_weaklyLocallyCompactSpace
-  haveI : (uniformity A).IsCountablyGenerated := IsUniformAddGroup.uniformity_countably_generated
-  haveI : TopologicalSpace.IsCompletelyMetrizableSpace A := inferInstance
-  infer_instance
-
 theorem polishSpace_of_commGroup (G : Type*) [CommGroup G] [TopologicalSpace G] [IsTopologicalGroup G]
     [LocallyCompactSpace G] [SecondCountableTopology G] [T2Space G] : PolishSpace G := by
   letI u : UniformSpace G := IsTopologicalGroup.rightUniformSpace G

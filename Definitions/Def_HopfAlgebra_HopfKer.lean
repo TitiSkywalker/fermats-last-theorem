@@ -53,16 +53,6 @@ theorem canMap_one_tmul (π : A →ₐc[R] B) (a : A) : canMap π (1 ⊗ₜ[R] a
 def balancingRelations (π : A →ₐc[R] B) : Set (A ⊗[R] A) :=
   {x | ∃ (a h a' : A), h ∈ hopfKer π ∧ x = (a * h) ⊗ₜ[R] a' - a ⊗ₜ[R] (h * a')}
 
-theorem canMap_eq_zero_of_mem_span (π : A →ₐc[R] B) {z : A ⊗[R] A}
-    (hz : z ∈ Submodule.span R (balancingRelations π)) : canMap π z = 0 := by
-  induction hz using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨a, h, a', hh, rfl⟩ := hx
-    rw [map_sub, canMap_mul_tmul π a a' hh, sub_self]
-  | zero => exact map_zero _
-  | add x y _ _ hx hy => rw [map_add, hx, hy, add_zero]
-  | smul r x _ hx => rw [map_smul, hx, smul_zero]
-
 def IsHopfGalois (π : A →ₐc[R] B) : Prop :=
   Function.Surjective (canMap π) ∧ ∀ z, canMap π z = 0 → z ∈ Submodule.span R (balancingRelations π)
 

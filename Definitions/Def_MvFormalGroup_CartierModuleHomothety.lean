@@ -24,10 +24,6 @@ omit hp in
 @[simp] theorem teichFam_apply (a : R) (n : ℕ) : teichFam p a n = (a ^ p ^ n) • X n := rfl
 
 omit hp in
-theorem teichFam_eq_smul_X (a : R) :
-    teichFam p a = (fun n => a ^ p ^ n) • (X : ℕ → MvPowerSeries ℕ R) := rfl
-
-omit hp in
 theorem constantCoeff_teichFam (a : R) (n : ℕ) : (teichFam p a n).constantCoeff = 0 := by
   rw [teichFam_apply, smul_eq_C_mul, map_mul, constantCoeff_X, mul_zero]
 
@@ -96,21 +92,6 @@ theorem subst_teichFam_verFam (a : R) (n : ℕ) :
   | succ n =>
     rw [verFam_succ, subst_X (hasSubst_teichFam _), teichFam_apply, ← pow_mul, ← pow_succ']
 
-omit hp in
-
-theorem subst_curveFam_teichFam (a : R) (n : ℕ) :
-    subst (CartierModule.curveFam R) (teichFam p a n) =
-      PowerSeries.rescale a (CartierModule.curveFam R n) := by
-  rw [teichFam_apply, subst_smul CartierModule.hasSubst_curveFam,
-    subst_X CartierModule.hasSubst_curveFam]
-  cases n with
-  | zero =>
-    show (a ^ p ^ 0) • (PowerSeries.X : PowerSeries R) = PowerSeries.rescale a PowerSeries.X
-    rw [pow_zero, pow_one, PowerSeries.rescale_X, PowerSeries.smul_eq_C_mul]
-  | succ n =>
-    show (a ^ p ^ (n + 1)) • (0 : PowerSeries R) = PowerSeries.rescale a 0
-    rw [smul_zero, map_zero]
-
 end WittLaw
 
 namespace CartierModule
@@ -120,10 +101,6 @@ variable {Φ : MvFormalGroup d R} {Φ' : MvFormalGroup d' R}
 
 def homothety [Φ.IsComm] (a : R) : CartierModule p Φ →+ CartierModule p Φ :=
   precomp (WittLaw.isEndo_teichFam a)
-
-theorem homothety_eq_precomp [Φ.IsComm] (a : R) :
-    (homothety a : CartierModule p Φ →+ CartierModule p Φ) = precomp (WittLaw.isEndo_teichFam a) :=
-  rfl
 
 @[simp] theorem toPowerSeries_homothety [Φ.IsComm] (a : R) (f : CartierModule p Φ) :
     (homothety a f).toPowerSeries = fun j => subst (WittLaw.teichFam p a) (f.toPowerSeries j) := rfl
@@ -185,10 +162,6 @@ theorem frobenius_homothety [Φ.IsComm] (a : R) (f : CartierModule p Φ) :
   funext n
   exact (WittLaw.subst_teichFam_verFam a n).symm
 
-theorem homothety_nsmul [Φ.IsComm] (a : R) (n : ℕ) (f : CartierModule p Φ) :
-    homothety a (n • f) = n • homothety a f :=
-  map_nsmul _ _ _
-
 theorem map_homothety [Φ.IsComm] [Φ'.IsComm] (φ : Φ.Hom Φ') (a : R) (f : CartierModule p Φ) :
     map φ (homothety a f) = homothety a (map φ f) :=
   map_precomp φ _ f
@@ -203,27 +176,7 @@ theorem tangent_homothety [Φ.IsComm] (a : R) (f : CartierModule p Φ) :
   rw [tangent_apply, coeff_toPowerSeries_homothety, Pi.smul_apply, tangent_apply, smul_eq_mul,
     Finsupp.prod_single_index (by simp), pow_zero, pow_one, pow_one]
 
-theorem curve_homothety [Φ.IsComm] (a : R) (f : CartierModule p Φ) (j : Fin d) :
-    curve (homothety a f) j = PowerSeries.rescale a (curve f j) := by
-  rw [curve_apply, toPowerSeries_homothety, curve_apply,
-    subst_comp_subst_apply (WittLaw.hasSubst_teichFam a) hasSubst_curveFam,
-    PowerSeries.rescale_eq, rescale_eq_subst,
-    subst_comp_subst_apply hasSubst_curveFam (HasSubst.smul_X _)]
-  congr 1
-  funext n
-  rw [WittLaw.subst_curveFam_teichFam, PowerSeries.rescale_eq, rescale_eq_subst]
-
 namespace Examples
-
-theorem homothety_addLinear (a : R) (v : Fin d → R) :
-    homothety a (addLinear p v) = addLinear p (a • v) := by
-  apply CartierModule.ext
-  funext i
-  rw [toPowerSeries_homothety, toPowerSeries_addLinear]
-  show subst (WittLaw.teichFam p a) ((addLinear p v).toPowerSeries i) = _
-  rw [toPowerSeries_addLinear, subst_smul (WittLaw.hasSubst_teichFam a),
-    subst_X (WittLaw.hasSubst_teichFam a), WittLaw.teichFam_apply, pow_zero, pow_one, smul_smul,
-    Pi.smul_apply, smul_eq_mul, mul_comm]
 
 end Examples
 

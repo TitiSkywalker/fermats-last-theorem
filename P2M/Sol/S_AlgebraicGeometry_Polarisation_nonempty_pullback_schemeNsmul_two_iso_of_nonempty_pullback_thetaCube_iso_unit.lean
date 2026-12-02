@@ -87,8 +87,6 @@ theorem sk_congr {P Q : X.Modules} (e : P ≅ Q) : toSkeleton P = toSkeleton Q :
 theorem sk_tensor (P Q : X.Modules) : toSkeleton (P ⊗ Q) = toSkeleton P * toSkeleton Q :=
   Skeleton.toSkeleton_tensorObj P Q
 
-theorem sk_unit : toSkeleton (𝟙_ X.Modules) = 1 := rfl
-
 theorem sk_pullback_tensor (ρ : Y ⟶ X) (P Q : X.Modules) :
     toSkeleton ((Scheme.Modules.pullback ρ).obj (P ⊗ Q)) =
       toSkeleton ((Scheme.Modules.pullback ρ).obj P) * toSkeleton ((Scheme.Modules.pullback ρ).obj Q) :=

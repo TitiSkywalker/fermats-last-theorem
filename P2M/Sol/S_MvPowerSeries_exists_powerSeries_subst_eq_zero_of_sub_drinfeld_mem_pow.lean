@@ -20,16 +20,7 @@ theorem VB.mono {n n' : ℕ} {x : PowerSeries k} (h : VB n x) (hle : n' ≤ n) :
 theorem VB.add {n : ℕ} {x y : PowerSeries k} (hx : VB n x) (hy : VB n y) : VB n (x + y) := by
   intro m hm; rw [map_add, hx m hm, hy m hm, add_zero]
 
-theorem VB.sub {n : ℕ} {x y : PowerSeries k} (hx : VB n x) (hy : VB n y) : VB n (x - y) := by
-  intro m hm; rw [map_sub, hx m hm, hy m hm, sub_zero]
-
-theorem VB.neg {n : ℕ} {x : PowerSeries k} (hx : VB n x) : VB n (-x) := by
-  intro m hm; rw [map_neg, hx m hm, neg_zero]
-
 theorem VB.of_zero (n : ℕ) : VB n (0 : PowerSeries k) := fun m _ => by simp
-
-theorem VB.smul {n : ℕ} {x : PowerSeries k} (hx : VB n x) (c : k) : VB n (c • x) := by
-  intro m hm; rw [map_smul, hx m hm, smul_zero]
 
 theorem VB.C_mul {n : ℕ} {x : PowerSeries k} (hx : VB n x) (c : k) : VB n (PowerSeries.C c * x) := by
   intro m hm; rw [PowerSeries.coeff_C_mul, hx m hm, mul_zero]
@@ -44,14 +35,6 @@ theorem VB.mul {n n' : ℕ} {x y : PowerSeries k} (hx : VB n x) (hy : VB n' y) :
   · have h2 : p.2 < n' := by omega
     rw [hy p.2 h2, mul_zero]
 
-theorem VB.mul_right {n : ℕ} {x : PowerSeries k} (hx : VB n x) (y : PowerSeries k) : VB n (x * y) := by
-  have := VB.mul hx (VB.zero_le (x := y))
-  simpa using this
-
-theorem VB.mul_left {n : ℕ} {y : PowerSeries k} (x : PowerSeries k) (hy : VB n y) : VB n (x * y) := by
-  have := VB.mul (VB.zero_le (x := x)) hy
-  simpa using this
-
 theorem VB.pow {n : ℕ} {x : PowerSeries k} (hx : VB n x) : ∀ j : ℕ, VB (n * j) (x ^ j)
   | 0 => by simpa using (VB.zero_le (x := (1 : PowerSeries k)))
   | j + 1 => by
@@ -61,9 +44,6 @@ theorem VB.pow {n : ℕ} {x : PowerSeries k} (hx : VB n x) : ∀ j : ℕ, VB (n 
 theorem VB.of_X_pow (j : ℕ) : VB j ((PowerSeries.X : PowerSeries k) ^ j) := by
   intro m hm
   rw [PowerSeries.coeff_X_pow, if_neg (by omega)]
-
-theorem VB.of_X : VB 1 (PowerSeries.X : PowerSeries k) := by
-  simpa using VB.of_X_pow (k := k) 1
 
 theorem VB.of_constantCoeff {x : PowerSeries k} (h : PowerSeries.constantCoeff x = 0) : VB 1 x := by
   intro m hm

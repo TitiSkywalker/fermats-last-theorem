@@ -75,9 +75,6 @@ def jRingEquiv : ℤℓ[X] ≃ₐ[ℤℓ] jRing N ℓ :=
 
 @[scoped simp] theorem coe_jRingEquiv (p : ℤℓ[X]) : ((jRingEquiv N ℓ p : jRing N ℓ) : FN) = aeval (jFull N) p := rfl
 
-theorem jRingEquiv_C (a : ℤℓ) : jRingEquiv N ℓ (C a) = algebraMap ℤℓ (jRing N ℓ) a := by
-  apply Subtype.ext; simp
-
 scoped instance isPrincipalIdealRing_ZL : IsPrincipalIdealRing ℤℓ := GaloisRep.isPrincipalIdealRing_ratLocalizedAt ℓ
 
 scoped instance isNoetherianRing_jRing : IsNoetherianRing (jRing N ℓ) :=
@@ -87,24 +84,6 @@ scoped instance isIntegrallyClosed_jRing : IsIntegrallyClosed (jRing N ℓ) := b
   haveI : UniqueFactorizationMonoid ℤℓ[X] := inferInstance
   haveI : IsIntegrallyClosed ℤℓ[X] := inferInstance
   exact IsIntegrallyClosed.of_equiv (jRingEquiv N ℓ).toRingEquiv
-
-theorem isPrime_span_natCast_ZL : (Ideal.span {(ℓ : ℤℓ)}).IsPrime := by
-  have hirr := GaloisRep.irreducible_natCast_ratLocalizedAt ℓ (Fact.out)
-  rw [Ideal.span_singleton_prime hirr.ne_zero]
-  exact hirr.prime
-
-theorem isPrime_span_natCast_jRing : (Ideal.span {(ℓ : jRing N ℓ)}).IsPrime := by
-  haveI := isPrime_span_natCast_ZL ℓ
-  have h1 : (Ideal.map (Polynomial.C : ℤℓ →+* ℤℓ[X]) (Ideal.span {(ℓ : ℤℓ)})).IsPrime :=
-    Ideal.isPrime_map_C_of_isPrime
-  rw [Ideal.map_span, Set.image_singleton] at h1
-  haveI := h1
-  have h2 : (Ideal.map ((jRingEquiv N ℓ).toRingEquiv : ℤℓ[X] →+* jRing N ℓ)
-      (Ideal.span {Polynomial.C (ℓ : ℤℓ)})).IsPrime :=
-    Ideal.map_isPrime_of_equiv (jRingEquiv N ℓ).toRingEquiv
-  rw [Ideal.map_span, Set.image_singleton] at h2
-  convert h2 using 3
-  rw [show Polynomial.C (ℓ : ℤℓ) = (ℓ : ℤℓ[X]) from map_natCast _ ℓ, map_natCast]
 
 end IgusaScheme
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_ringKrullDim_localization_chartAlgFin_tensor.ModularCurve.IgusaScheme"
@@ -128,30 +107,6 @@ local notation "ℤℓ" => ↥(GaloisRep.ratLocalizedAt ℓ)
 set_option quotPrecheck false in
 local notation "FN" => ↥(modularFunctionFieldFull N)
 
-abbrev jInv : FN := (jFull N)⁻¹
-
-theorem jInv_ne_zero : jInv N ≠ 0 := inv_ne_zero (jFull_ne_zero N)
-
-theorem transcendental_jInv : Transcendental ℤℓ (jInv N) := by
-  rintro ⟨p, hp0, hp⟩
-  apply transcendental_jFull N ℓ
-  letI : Invertible (jInv N) := invertibleOfNonzero (jInv_ne_zero N)
-  refine ⟨p.reverse, fun h => hp0 (Polynomial.reverse_eq_zero.mp h), ?_⟩
-  have key := Polynomial.eval₂_reverse_mul_pow (algebraMap ℤℓ FN) (jInv N) p
-  rw [Polynomial.aeval_def] at hp
-  have h2 : Polynomial.eval₂ (algebraMap ℤℓ FN) (⅟ (jInv N)) p.reverse = 0 := by
-    rcases mul_eq_zero.mp (key.trans hp) with h | h
-    · exact h
-    · exact absurd h (pow_ne_zero _ (jInv_ne_zero N))
-  rwa [invOf_eq_inv, inv_inv, ← Polynomial.aeval_def] at h2
-
-def jInvRing : Subalgebra ℤℓ FN := Algebra.adjoin ℤℓ {jInv N}
-
-def jInvRingEquiv : ℤℓ[X] ≃ₐ[ℤℓ] jInvRing N ℓ :=
-  (AlgEquiv.ofInjective (aeval (jInv N))
-    ((transcendental_iff_injective).mp (transcendental_jInv N ℓ))).trans
-    (Subalgebra.equivOfEq _ _ (Algebra.adjoin_singleton_eq_range_aeval ℤℓ (jInv N)).symm)
-
 theorem algebraMap_ratLocalizedAt_natCast_eq_zero (k : Type) [Field k] [CharP k ℓ] [Algebra ℤℓ k] :
     algebraMap ℤℓ k (ℓ : ℤℓ) = 0 := by
   rw [map_natCast]
@@ -166,18 +121,6 @@ theorem ringKrullDim_localization_chartAlgFin_tensor
     (GaloisRep.irreducible_natCast_ratLocalizedAt ℓ Fact.out) (jRing N ℓ) (chartAlgFin N ℓ)
     (jRingEquiv N ℓ) (adjoin_le_chartAlg N ℓ _) (fun a => a.2)
     (finiteType_chartAlgFin_and_chartAlgInf N ℓ).1 (isIntegrallyClosed_chartAlgFin N ℓ) k
-    (algebraMap_ratLocalizedAt_natCast_eq_zero ℓ k) m]
-  rfl
-
-theorem ringKrullDim_localization_chartAlgInf_tensor
-    (k : Type) [Field k] [CharP k ℓ] [Algebra ℤℓ k]
-    (m : Ideal (k ⊗[ℤℓ] chartAlgInf N ℓ)) [m.IsMaximal] :
-    ringKrullDim (Localization.AtPrime m) = (1 : ℕ∞) := by
-  haveI : IsPrincipalIdealRing ℤℓ := GaloisRep.isPrincipalIdealRing_ratLocalizedAt ℓ
-  rw [Subalgebra.ringKrullDim_localization_tensor_eq_one_of_irreducible
-    (GaloisRep.irreducible_natCast_ratLocalizedAt ℓ Fact.out) (jInvRing N ℓ) (chartAlgInf N ℓ)
-    (jInvRingEquiv N ℓ) (adjoin_le_chartAlg N ℓ _) (fun a => a.2)
-    (finiteType_chartAlgFin_and_chartAlgInf N ℓ).2 (isIntegrallyClosed_chartAlgInf N ℓ) k
     (algebraMap_ratLocalizedAt_natCast_eq_zero ℓ k) m]
   rfl
 

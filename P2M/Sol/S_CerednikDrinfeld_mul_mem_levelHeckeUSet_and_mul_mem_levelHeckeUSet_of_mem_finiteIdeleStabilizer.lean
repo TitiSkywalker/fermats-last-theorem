@@ -39,9 +39,6 @@ def s1_Zhat : Subring 𝔸f where
     have : (-a) v = -(a v) := rfl
     rw [this]; exact neg_mem (ha v)
 
-theorem s1_mem_Zhat_iff (a : 𝔸f) : a ∈ s1_Zhat ↔ ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ :=
-  Iff.rfl
-
 theorem s1_valued_algebraMap_apply (q : ℚ) (v : HOS) :
     Valued.v ((algebraMap ℚ 𝔸f q) v) = v.valuation ℚ q := by
   have h : (algebraMap ℚ 𝔸f q) v = ((WithVal.equiv (v.valuation ℚ)).symm q : v.adicCompletion ℚ) := rfl
@@ -56,10 +53,6 @@ theorem s1_valuation_intCast_le_one (v : HOS) (m : ℤ) : v.valuation ℚ (m : �
   have h : v.valuation ℚ (algebraMap (𝓞 ℚ) ℚ (m : 𝓞 ℚ)) ≤ 1 :=
     IsDedekindDomain.HeightOneSpectrum.valuation_le_one (K := ℚ) v (m : 𝓞 ℚ)
   rwa [map_intCast] at h
-
-theorem s1_valuation_natCast_le_one (v : HOS) (n : ℕ) : v.valuation ℚ (n : ℚ) ≤ 1 := by
-  have h := s1_valuation_intCast_le_one v (n : ℤ)
-  rwa [Int.cast_natCast] at h
 
 theorem s1_algebraMap_intCast_mem_Zhat (m : ℤ) : algebraMap ℚ 𝔸f (m : ℚ) ∈ s1_Zhat := fun v =>
   (s1_algebraMap_apply_mem_integers_iff _ v).mpr (s1_valuation_intCast_le_one v m)
@@ -174,36 +167,10 @@ end LatticeBasis
 section FG
 variable {K : Type*} [Ring K] [Algebra ℚ K]
 
-theorem s3_fg_of_le {M N : Submodule ℤ K} [Submodule.IsLattice ℚ N] (hle : M ≤ N) : M.FG := by
-  haveI : IsNoetherian ℤ ↥N := isNoetherian_of_fg_of_noetherian _ (Submodule.IsLattice.fg (A := ℚ))
-  have hrw : M = Submodule.map N.subtype (Submodule.comap N.subtype M) := by
-    rw [Submodule.map_comap_subtype]; exact (inf_of_le_right hle).symm
-  rw [hrw]; exact (IsNoetherian.noetherian _).map _
 end FG
 
 section Multiplier
 variable {K : Type*} [Ring K] [Algebra ℚ K]
-
-theorem s3_exists_natCast_smul_mem (Λ : Submodule ℤ K) [Submodule.IsLattice ℚ Λ] (z : K) :
-    ∃ n : ℕ, n ≠ 0 ∧ (n : ℚ) • z ∈ Λ := by
-  classical
-  obtain ⟨m, b, hb⟩ := s1_exists_basis_of_isLattice Λ
-
-  refine ⟨∏ i, (b.repr z i).den, ?_, ?_⟩
-  · exact Finset.prod_ne_zero_iff.mpr fun i _ => (b.repr z i).den_nz
-  · rw [← hb, Module.Basis.mem_span_iff_repr_mem ℤ b]
-    intro i
-    rw [map_smul, Finsupp.smul_apply, smul_eq_mul]
-    have hdvd : ((b.repr z i).den : ℤ) ∣ ((∏ j, (b.repr z j).den : ℕ) : ℤ) := by
-      exact_mod_cast Finset.dvd_prod_of_mem (fun j => (b.repr z j).den) (Finset.mem_univ i)
-    obtain ⟨k, hk⟩ := hdvd
-    refine ⟨k * (b.repr z i).num, ?_⟩
-    show ((k * (b.repr z i).num : ℤ) : ℚ) = ((∏ j, (b.repr z j).den : ℕ) : ℚ) * b.repr z i
-    have hq : ((b.repr z i).den : ℚ) * (b.repr z i) = (b.repr z i).num := by
-      rw [mul_comm]; exact Rat.mul_den_eq_num (b.repr z i)
-    have hk' : ((∏ j, (b.repr z j).den : ℕ) : ℚ) = ((b.repr z i).den : ℚ) * (k : ℚ) := by
-      exact_mod_cast hk
-    rw [hk', mul_comm ((b.repr z i).den : ℚ) (k : ℚ), mul_assoc, hq, Int.cast_mul]
 
 end Multiplier
 
@@ -382,12 +349,6 @@ theorem stabilizer_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlg
   exact mem_stabilizer_of_coe_mem_of_coe_inv_mem hR (box_mono h (coe_mem_box_of_mem_stabilizer hS hu))
     (box_mono h (coe_inv_mem_box_of_mem_stabilizer hS hu))
 
-theorem mem_stabilizer_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (u : (ℍ𝔸)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ ↔
-      (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ ∧ ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
-  ⟨fun hu => ⟨coe_mem_box_of_mem_stabilizer hΛ hu, coe_inv_mem_box_of_mem_stabilizer hΛ hu⟩,
-   fun h => mem_stabilizer_of_coe_mem_of_coe_inv_mem hΛ h.1 h.2⟩
-
 end HeckeLocal
 
 noncomputable section
@@ -457,54 +418,6 @@ theorem conj_mono {X Y : Submodule ℤ ℍ[ℚ, a, b]} (h : X ≤ Y) (g : (ℍ�
   intro z hz
   rw [q15_mem_conj_iff_conj_mem] at hz ⊢
   exact HeckeLocal.box_mono h hz
-
-theorem isOrder_meetOrder {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (n : (ℍ𝔸)ˣ) :
-    QuaternionAlgebra.IsOrder (CerednikDrinfeld.meetOrder R n) := by
-  have hRn := QuaternionAlgebra.IsOrder.conjByFiniteIdele R hR n
-  haveI := isLattice_of_isOrder hR
-  haveI := isLattice_of_isOrder hRn
-  refine ⟨⟨hR.one_mem, hRn.one_mem⟩, fun x y hx hy => ⟨hR.mul_mem hx.1 hy.1, hRn.mul_mem hx.2 hy.2⟩, ?_, ?_⟩
-  ·
-    rw [eq_top_iff]
-    intro z _
-    obtain ⟨m, hm, hmz⟩ := s3_exists_natCast_smul_mem R z
-    obtain ⟨m', hm', hm'z⟩ := s3_exists_natCast_smul_mem (Submodule.conjByFiniteIdele R n) z
-    have hmem : ((m * m' : ℕ) : ℚ) • z ∈ CerednikDrinfeld.meetOrder R n := by
-      refine ⟨?_, ?_⟩
-      · rw [Nat.cast_mul, mul_comm, mul_smul, Nat.cast_smul_eq_nsmul ℚ m']
-        exact Submodule.smul_of_tower_mem _ m' hmz
-      · rw [Nat.cast_mul, mul_smul, Nat.cast_smul_eq_nsmul ℚ m]
-        exact Submodule.smul_of_tower_mem _ m hm'z
-    have hne : ((m * m' : ℕ) : ℚ) ≠ 0 := by exact_mod_cast mul_ne_zero hm hm'
-    have : z = ((m * m' : ℕ) : ℚ)⁻¹ • (((m * m' : ℕ) : ℚ) • z) := by rw [smul_smul, inv_mul_cancel₀ hne, one_smul]
-    rw [this]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span hmem)
-  · exact s3_fg_of_le (N := R) inf_le_left
-
-theorem stabU (R : Submodule ℤ ℍ[ℚ, a, b]) (hR : QuaternionAlgebra.IsOrder R) (n : (ℍ𝔸)ˣ) (q : ℕ) {u h : (ℍ𝔸)ˣ}
-    (hu : u ∈ Submodule.finiteIdeleStabilizer (CerednikDrinfeld.meetOrder R n))
-    (hh : h ∈ CerednikDrinfeld.uHeckeSet R n q) :
-    u * h ∈ CerednikDrinfeld.uHeckeSet R n q ∧ h * u ∈ CerednikDrinfeld.uHeckeSet R n q := by
-  have hRn := QuaternionAlgebra.IsOrder.conjByFiniteIdele R hR n
-  have hS := isOrder_meetOrder hR n
-  have huR : u ∈ Submodule.finiteIdeleStabilizer R := HeckeLocal.stabilizer_mono hS hR inf_le_left hu
-  have huRn : u ∈ Submodule.finiteIdeleStabilizer (Submodule.conjByFiniteIdele R n) :=
-    HeckeLocal.stabilizer_mono hS hRn inf_le_right hu
-  obtain ⟨hp, hA, hB⟩ := hh
-  refine ⟨⟨HeckeLocal.mul_mem_primeHeckeSet_of_mem_stabilizer hS q hu hp, ?_, ?_⟩,
-    ⟨HeckeLocal.mul_mem_primeHeckeSet_of_mem_stabilizer' hS q hu hp, ?_, ?_⟩⟩
-  · rw [conj_mul hRn u h, hA, conj_unit hR huR]
-  · intro heq
-    apply hB
-    calc Submodule.conjByFiniteIdele R h
-        = Submodule.conjByFiniteIdele R (u⁻¹ * (u * h)) := by rw [inv_mul_cancel_left]
-      _ = Submodule.conjByFiniteIdele (Submodule.conjByFiniteIdele R (u * h)) u⁻¹ := conj_mul hR u⁻¹ (u * h)
-      _ = Submodule.conjByFiniteIdele R n := by rw [heq, conj_unit hRn (inv_mem huRn)]
-  · rw [Submodule.conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer _ hRn.one_mem (fun x y hx hy => hRn.mul_mem hx hy)
-      h u huRn, hA]
-  · rw [Submodule.conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer _ hR.one_mem (fun x y hx hy => hR.mul_mem hx hy)
-      h u huR]
-    exact hB
 
 theorem stabL (Λ O : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder Λ) (hO : QuaternionAlgebra.IsOrder O)
     (hOΛ : O ≤ Λ) (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer O)

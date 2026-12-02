@@ -35,12 +35,6 @@ theorem conductorExponent_eq_zero_of_isUnramifiedAt (ψ : (M ≃ₐ[K] M) →* �
   simp
 
 omit [IsGalois K M] in
-theorem one_le_conductorExponent_of_not_isUnramifiedAt (ψ : (M ≃ₐ[K] M) →* ℂˣ)
-    (v : HeightOneSpectrum (𝓞 K)) (h : ¬ IsUnramifiedAt ψ v) : 1 ≤ conductorExponent ψ v := by
-  rw [conductorExponent, if_neg h]
-  exact Nat.le_add_right 1 _
-
-omit [IsGalois K M] in
 
 theorem exists_ne_zero_forall_mem (h1 : ∀ σ : M ≃ₐ[K] M, σ ≠ 1 → ∃ x : 𝓞 M, σ • x - x ≠ 0) :
     ∃ N : 𝓞 M, N ≠ 0 ∧ ∀ σ : M ≃ₐ[K] M, σ ≠ 1 →
@@ -103,37 +97,6 @@ theorem hasFiniteMulSupport_of_finite (ψ : (M ≃ₐ[K] M) →* ℂˣ)
   rw [Set.mem_setOf_eq]
   intro hunr
   exact hw (by rw [conductorExponent_eq_zero_of_isUnramifiedAt ψ w hunr, pow_zero])
-
-theorem dvd_conductor_iff (ψ : (M ≃ₐ[K] M) →* ℂˣ) (v : HeightOneSpectrum (𝓞 K)) :
-    v.asIdeal ∣ conductor ψ ↔ ¬ IsUnramifiedAt ψ v := by
-  have hfin := hasFiniteMulSupport_of_finite ψ (finite_setOf_not_isUnramifiedAt ψ)
-  have hconductor : conductor ψ = ∏ w ∈ hfin.toFinset, w.asIdeal ^ conductorExponent ψ w := by
-    unfold ArtinL.Abelian.conductor
-    exact finprod_eq_prod _ hfin
-  rw [hconductor]
-  constructor
-  · intro hv hunr
-    have hf0 := conductorExponent_eq_zero_of_isUnramifiedAt ψ v hunr
-    have hprime : Prime v.asIdeal := Ideal.prime_of_isPrime v.ne_bot v.isPrime
-    obtain ⟨w, hw, hvw⟩ := (Prime.dvd_finsetProd_iff hprime _).1 hv
-    have hvw' : v.asIdeal ∣ w.asIdeal := hprime.dvd_of_dvd_pow hvw
-    have heq : v = w := by
-      have hle : w.asIdeal ≤ v.asIdeal := Ideal.le_of_dvd hvw'
-      exact HeightOneSpectrum.ext (w.isMaximal.eq_of_le v.isPrime.ne_top hle).symm
-    subst heq
-    rw [Set.Finite.mem_toFinset, Function.mem_mulSupport, hf0, pow_zero] at hw
-    exact hw rfl
-  · intro hram
-    have h1 := one_le_conductorExponent_of_not_isUnramifiedAt ψ v hram
-    have hmem : v ∈ hfin.toFinset := by
-      rw [Set.Finite.mem_toFinset, Function.mem_mulSupport]
-      intro h
-      have h' : v.asIdeal ^ conductorExponent ψ v ≤ v.asIdeal :=
-        Ideal.pow_le_self (by omega)
-      rw [h, Ideal.one_eq_top, top_le_iff] at h'
-      exact v.isPrime.ne_top h'
-    refine dvd_trans ?_ (Finset.dvd_prod_of_mem _ hmem)
-    exact dvd_pow_self _ (by omega)
 
 end ArtinConductorSupport
 

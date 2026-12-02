@@ -69,53 +69,9 @@ theorem constantCoeff_fvec (s : τ) : constantCoeff (fvec p k τ s) = 0 := by
 theorem hasSubst_fvec [Finite τ] : HasSubst (fvec p k τ) :=
   hasSubst_of_constantCoeff_zero constantCoeff_fvec
 
-theorem coeff_single_X_pow_card [DecidableEq τ] (s t : τ) :
-    coeff (Finsupp.single t 1) ((X s : MvPowerSeries τ (WittVector p k)) ^ Fintype.card k) = 0 := by
-  rw [coeff_X_pow, if_neg]
-  intro h
-  have := congrArg (fun d => d t) h
-  simp only [Finsupp.single_eq_same] at this
-  by_cases hts : t = s
-  · subst hts
-    rw [Finsupp.single_eq_same] at this
-    have := two_le_card (k := k)
-    omega
-  · rw [Finsupp.single_eq_of_ne hts] at this
-    exact one_ne_zero this
-
-theorem coeff_single_fvec [DecidableEq τ] (s t : τ) :
-    coeff (Finsupp.single t 1) (fvec p k τ s) = if t = s then (p : WittVector p k) else 0 := by
-  rw [fvec, map_add, coeff_C_mul, coeff_index_single_X, coeff_single_X_pow_card, add_zero]
-  split_ifs <;> simp
-
-theorem comm_X [Finite τ] (s : τ) : Comm p k (X s : MvPowerSeries τ (WittVector p k)) := by
-  unfold Comm
-  rw [subst_X hasSubst_fvec]
-  rfl
-
 theorem constantCoeff_C_mul_X (s : τ) :
     constantCoeff (C (p : WittVector p k) * (X s : MvPowerSeries τ (WittVector p k))) = 0 := by
   rw [map_mul, constantCoeff_X, mul_zero]
-
-theorem comm_subst {σ : Type*} [Finite σ] [Finite τ] {φ : MvPowerSeries σ (WittVector p k)}
-    (hφ : Comm p k φ) {a : σ → MvPowerSeries τ (WittVector p k)}
-    (ha0 : ∀ s, constantCoeff (a s) = 0) (ha : ∀ s, Comm p k (a s)) :
-    Comm p k (subst a φ) := by
-  have hsa : HasSubst a := hasSubst_of_constantCoeff_zero ha0
-  unfold Comm at *
-  calc C (p : WittVector p k) * subst a φ + subst a φ ^ Fintype.card k
-      = subst a (C (p : WittVector p k) * φ + φ ^ Fintype.card k) := by
-        rw [subst_add hsa, subst_mul hsa, subst_pow hsa, subst_C]
-    _ = subst a (subst (fvec p k σ) φ) := by rw [hφ]
-    _ = subst (fun s => subst a (fvec p k σ s)) φ :=
-        subst_comp_subst_apply hasSubst_fvec hsa φ
-    _ = subst (fun s => subst (fvec p k τ) (a s)) φ := by
-        congr 1
-        funext s
-        show subst a (C (p : WittVector p k) * X s + X s ^ Fintype.card k) = _
-        rw [subst_add hsa, subst_mul hsa, subst_C, subst_pow hsa, subst_X hsa]
-        exact ha s
-    _ = subst (fvec p k τ) (subst a φ) := (subst_comp_subst_apply hsa hasSubst_fvec φ).symm
 
 end Family
 
@@ -992,10 +948,6 @@ def rhoEnd (a : 𝕆) : MvFormalGroup.End (sigmaBar j) where
 
 @[simp] theorem rhoEnd_toPowerSeries (a : 𝕆) (i : Fin 1) :
     MvFormalGroup.Hom.toPowerSeries (rhoEnd j a) i = MvPowerSeries.map j (act₁ p a) := rfl
-
-theorem toPowerSeries_fin1 {F : MvFormalGroup 1 B} (e : MvFormalGroup.End F) :
-    MvFormalGroup.Hom.toPowerSeries e = fun _ => MvFormalGroup.Hom.toPowerSeries e 0 := by
-  funext i; rw [Fin.fin_one_eq_zero i]
 
 def rho : 𝕆 →+* MvFormalGroup.End (sigmaBar j) where
   toFun := rhoEnd j

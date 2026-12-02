@@ -41,24 +41,6 @@ theorem modularCharacter_mul_measure_image (g : G) (A : Set G) :
   congr 1
   exact (Homeomorph.mulRight g).injective.preimage_image A
 
-include μ in
-
-theorem modularCharacter_eq_one_of_mem_center (z : G) (hz : z ∈ Subgroup.center G) :
-    Measure.modularCharacter z = 1 := by
-  have h := map_mul_right_eq_modularCharacter_smul μ z
-  have hzc : (fun x : G => x * z) = fun x => z * x := by
-    funext x; exact Subgroup.mem_center_iff.mp hz x
-  rw [hzc, map_mul_left_eq_self] at h
-  obtain ⟨K, hK, hK1⟩ := exists_compact_mem_nhds (1 : G)
-  have hpos : 0 < μ K := Measure.measure_pos_of_mem_nhds μ hK1
-  have hfin : μ K < ∞ := hK.measure_lt_top
-  have hKeq := congrArg (fun ν : Measure G => ν K) h
-  simp only [Measure.coe_nnreal_smul_apply] at hKeq
-  have h1 : ((Measure.modularCharacter z : ℝ≥0) : ℝ≥0∞) = 1 := by
-    rw [← ENNReal.mul_left_inj hpos.ne' hfin.ne, one_mul]
-    exact hKeq.symm
-  exact_mod_cast h1
-
 end Aux
 
 theorem isInvInvariant_of_isCompact_mul_center
@@ -314,101 +296,6 @@ local notation "G" => GL (Fin 2) (L ⊗[K] A)
 scoped instance instTopRing : IsTopologicalRing (L ⊗[K] A) := isTopologicalRing_tensor K L A
 scoped instance instTopGroup : IsTopologicalGroup (GL (Fin 2) (L ⊗[K] A)) := isTopologicalGroup_tensorGL K L A
 
-omit [TopologicalSpace A] [IsTopologicalRing A] in
-theorem isTwistedSectionFnOn_of_ne_zero_imp [TopologicalSpace A] (δ : G)
-    (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ))
-    (φ ψ : G → ℂ) (hφψ : ∀ y, φ y ≠ 0 → ψ y ≠ 0) (w : G → ℝ)
-    (hw : IsTwistedSectionFnOn K L A σ δ τ' ψ w) : IsTwistedSectionFnOn K L A σ δ τ' φ w :=
-  ⟨hw.1, hw.2.1, hw.2.2.1, fun x hx => hw.2.2.2 x (hφψ _ hx)⟩
-
-theorem exists_continuous_bump [T2Space A] [LocallyCompactSpace A] (φ : G → ℂ) (hφ : HasCompactSupport φ) :
-    ∃ ψ : G → ℂ, Continuous ψ ∧ HasCompactSupport ψ ∧ ∀ y, φ y ≠ 0 → ψ y ≠ 0 := by
-  haveI : T2Space (GL (Fin 2) (L ⊗[K] A)) := t2Space_tensorGL K L A
-  haveI : LocallyCompactSpace (GL (Fin 2) (L ⊗[K] A)) := locallyCompactSpace_tensorGL K L A
-  obtain ⟨f, hf1, -, hfc, -⟩ :=
-    exists_continuous_one_zero_of_isCompact hφ.isCompact isClosed_empty (Set.disjoint_empty _)
-  refine ⟨fun y => ((f y : ℝ) : ℂ), Complex.continuous_ofReal.comp f.continuous, ?_, fun y hy => ?_⟩
-  · exact hfc.comp_left Complex.ofReal_zero
-  · have : f y = 1 := hf1 (subset_tsupport _ hy)
-    simp [this]
-
-omit [TopologicalSpace A] [IsTopologicalRing A] in
-theorem mem_twistedCentralizer_conj {δ y t : G} (ht : t ∈ twistedCentralizer K L A σ δ) :
-    y⁻¹ * t * y ∈ twistedCentralizer K L A σ (y⁻¹ * δ * sigmaGL K L A σ y) := by
-  rw [mem_sigmaCentralizer_iff] at ht ⊢
-  rw [map_mul, map_mul, map_inv]
-  calc y⁻¹ * t * y * (y⁻¹ * δ * sigmaGL K L A σ y) * ((sigmaGL K L A σ y)⁻¹ * sigmaGL K L A σ t * sigmaGL K L A σ y)⁻¹
-      = y⁻¹ * (t * δ * (sigmaGL K L A σ t)⁻¹) * sigmaGL K L A σ y := by group
-    _ = y⁻¹ * δ * sigmaGL K L A σ y := by rw [ht]
-
-omit [TopologicalSpace A] [IsTopologicalRing A] in
-theorem mem_twistedCentralizer_conj_iff (δ y t : G) :
-    t ∈ twistedCentralizer K L A σ δ ↔
-      y⁻¹ * t * y ∈ twistedCentralizer K L A σ (y⁻¹ * δ * sigmaGL K L A σ y) := by
-  refine ⟨mem_twistedCentralizer_conj σ, fun h => ?_⟩
-  have h' := mem_twistedCentralizer_conj σ (y := y⁻¹) h
-  have e1 : y⁻¹⁻¹ * (y⁻¹ * t * y) * y⁻¹ = t := by group
-  have e2 : y⁻¹⁻¹ * (y⁻¹ * δ * sigmaGL K L A σ y) * sigmaGL K L A σ y⁻¹ = δ := by
-    rw [map_inv]; group
-  rwa [e1, e2] at h'
-
-theorem exists_transport_conj [T2Space A] [LocallyCompactSpace A] (δ y : G)
-    (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ))
-    (hτ' : @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L A σ δ) τ') :
-    ∃ τ'' : @Measure (twistedCentralizer K L A σ (y⁻¹ * δ * sigmaGL K L A σ y))
-        (twistedCentralizerBorel K L A σ (y⁻¹ * δ * sigmaGL K L A σ y)),
-      @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L A σ (y⁻¹ * δ * sigmaGL K L A σ y)) τ'' ∧
-      ∀ (φ : G → ℂ) (w : G → ℝ),
-        IsTwistedSectionFnOn K L A σ (y⁻¹ * δ * sigmaGL K L A σ y) τ'' φ w →
-        IsTwistedSectionFnOn K L A σ δ τ' φ (fun x => w (y⁻¹ * x)) ∧
-          (Continuous w → Continuous (fun x => w (y⁻¹ * x))) := by
-  set δ' : G := y⁻¹ * δ * sigmaGL K L A σ y with hδ'
-  letI : MeasurableSpace (twistedCentralizer K L A σ δ) := twistedCentralizerBorel K L A σ δ
-  letI : MeasurableSpace (twistedCentralizer K L A σ δ') := twistedCentralizerBorel K L A σ δ'
-  haveI : BorelSpace (twistedCentralizer K L A σ δ) := ⟨rfl⟩
-  haveI : BorelSpace (twistedCentralizer K L A σ δ') := ⟨rfl⟩
-  letI : MeasurableSpace (GL (Fin 2) (L ⊗[K] A)) := glBorelOf (L ⊗[K] A)
-  haveI : BorelSpace (GL (Fin 2) (L ⊗[K] A)) := borelSpace_glBorelOf _
-  haveI : Measure.IsHaarMeasure τ' := hτ'
-
-  let cFun : twistedCentralizer K L A σ δ → twistedCentralizer K L A σ δ' :=
-    fun t => ⟨y⁻¹ * t * y, mem_twistedCentralizer_conj σ t.2⟩
-  let cInv : twistedCentralizer K L A σ δ' → twistedCentralizer K L A σ δ :=
-    fun s => ⟨y * s * y⁻¹, by
-      have h := s.2
-      rw [(mem_twistedCentralizer_conj_iff σ δ y (y * (s : G) * y⁻¹))]
-      have : y⁻¹ * (y * (s : G) * y⁻¹) * y = s := by group
-      rw [this]; exact h⟩
-  let c : twistedCentralizer K L A σ δ ≃ₜ* twistedCentralizer K L A σ δ' :=
-    { toFun := cFun
-      invFun := cInv
-      left_inv := fun t => Subtype.ext (by show y * (y⁻¹ * (t : G) * y) * y⁻¹ = t; group)
-      right_inv := fun s => Subtype.ext (by show y⁻¹ * (y * (s : G) * y⁻¹) * y = s; group)
-      map_mul' := fun s t => Subtype.ext (by
-        show y⁻¹ * ((s : G) * t) * y = (y⁻¹ * s * y) * (y⁻¹ * t * y); group)
-      continuous_toFun := by
-        refine Continuous.subtype_mk ?_ _
-        exact (continuous_const.mul continuous_subtype_val).mul continuous_const
-      continuous_invFun := by
-        refine Continuous.subtype_mk ?_ _
-        exact (continuous_const.mul continuous_subtype_val).mul continuous_const }
-  have hc_meas : Measurable c := c.continuous.measurable
-  refine ⟨Measure.map c τ', ContinuousMulEquiv.isHaarMeasure_map τ' c, fun φ w hw => ⟨?_, fun hwc => ?_⟩⟩
-  · refine ⟨fun x => hw.1 _, hw.2.1.comp (measurable_const_mul _), ?_, fun x hx => ?_⟩
-    · exact hw.2.2.1.comp_homeomorph (Homeomorph.mulLeft y⁻¹)
-    · have hx' : φ ((y⁻¹ * x)⁻¹ * δ' * sigmaGL K L A σ (y⁻¹ * x)) ≠ 0 := by
-        have : (y⁻¹ * x)⁻¹ * δ' * sigmaGL K L A σ (y⁻¹ * x) = x⁻¹ * δ * sigmaGL K L A σ x := by
-          rw [hδ', map_mul, map_inv]; group
-        rwa [this]
-      have key := hw.2.2.2 (y⁻¹ * x) hx'
-      rw [MeasureTheory.integral_map hc_meas.aemeasurable] at key
-      · convert key using 2
-        funext t
-        show w (y⁻¹ * ((t : G) * x)) = w (y⁻¹ * (t : G) * y * (y⁻¹ * x))
-        congr 1; group
-      · exact (hw.2.1.comp ((continuous_subtype_val.mul continuous_const).measurable)).aestronglyMeasurable
-  · exact hwc.comp (continuous_const.mul continuous_id)
-
 end General
 
 section Iso
@@ -543,206 +430,15 @@ variable {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   (σ : L ≃ₐ[K] L)
 
 omit [FiniteDimensional K L] in
-theorem sigmaTensor_tmul' (l : L) (a : A) : sigmaTensor K L A σ (l ⊗ₜ a) = σ l ⊗ₜ a := by
-  simp [sigmaTensor]
-
-omit [FiniteDimensional K L] in
-
-theorem exists_eq_tmul_of_fixed (hfix : ∀ l : L, σ l = l → l ∈ Set.range (algebraMap K L))
-    (u : L ⊗[K] A) (hu : sigmaTensor K L A σ u = u) : ∃ a : A, u = (1 : L) ⊗ₜ[K] a := by
-  have hex : Function.Exact (Algebra.linearMap K L) (σ.toLinearMap - LinearMap.id : L →ₗ[K] L) := by
-    intro l
-    constructor
-    · intro hl
-      have : σ l - l = 0 := hl
-      exact hfix l (sub_eq_zero.1 this)
-    · rintro ⟨k, rfl⟩
-      simp only [LinearMap.sub_apply, LinearMap.id_apply, Algebra.linearMap_apply,
-        AlgEquiv.toLinearMap_apply, AlgEquiv.commutes, sub_self]
-  have hexA := Module.Flat.rTensor_exact A hex
-  have hrT : ∀ w : L ⊗[K] A, ((σ.toLinearMap - LinearMap.id).rTensor A) w = sigmaTensor K L A σ w - w := by
-    intro w
-    induction w using TensorProduct.induction_on with
-    | zero => simp
-    | tmul l a =>
-        rw [LinearMap.rTensor_tmul, LinearMap.sub_apply, LinearMap.id_apply, TensorProduct.sub_tmul,
-          sigmaTensor_tmul']
-        rfl
-    | add x y hx hy => rw [map_add, hx, hy, map_add]; abel
-  have hu0 : ((σ.toLinearMap - LinearMap.id).rTensor A) u = 0 := by rw [hrT, hu, sub_self]
-  obtain ⟨w, hw⟩ := (hexA u).1 hu0
-  rw [← hw]
-  clear hw hu0 hu
-  induction w using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
-  | tmul k a =>
-      refine ⟨k • a, ?_⟩
-      rw [LinearMap.rTensor_tmul, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
-  | add x y hx hy =>
-      obtain ⟨a, ha⟩ := hx
-      obtain ⟨b, hb⟩ := hy
-      exact ⟨a + b, by rw [map_add, ha, hb, TensorProduct.tmul_add]⟩
-
-omit [FiniteDimensional K L] in
 private theorem _root_.Ws46.TsCent2Kit.includeRight_injective :
     Function.Injective (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) :=
   Algebra.TensorProduct.includeRight_injective (algebraMap K L).injective
 
 p2m_export "Ws46.TsCent2Kit" "includeRight_injective"
 
-theorem iterate_sigmaTensor_finrank [IsGalois K L] (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
-    (x : L ⊗[K] A) : (⇑(sigmaTensor K L A σ))^[Module.finrank K L] x = x := by
-  rw [← RingHom.coe_pow]
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul l a =>
-      have : ∀ n : ℕ, ((sigmaTensor K L A σ) ^ n) (l ⊗ₜ a) = ((⇑σ)^[n] l) ⊗ₜ a := by
-        intro n
-        induction n with
-        | zero => simp
-        | succ n ih =>
-            rw [pow_succ', RingHom.coe_mul, Function.comp_apply, ih, sigmaTensor_tmul',
-              Function.iterate_succ_apply']
-      rw [this, LT.TwistedNorm.iterate_finrank_apply_of_generator hgen]
-  | add x y hx hy => rw [map_add, hx, hy]
-
-theorem iterate_sigmaGL_finrank [IsGalois K L] (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
-    (g : GL (Fin 2) (L ⊗[K] A)) : (⇑(sigmaGL K L A σ))^[Module.finrank K L] g = g := by
-  apply Units.ext; ext i j
-  rw [show sigmaGL K L A σ = Matrix.GeneralLinearGroup.map (sigmaTensor K L A σ) from rfl,
-    LT.TwistedNorm.iterate_generalLinearGroup_map_apply]
-  exact iterate_sigmaTensor_finrank σ hgen _
-
-omit [FiniteDimensional K L] in
-theorem normString_eq_sigmaNormPow (δ : GL (Fin 2) (L ⊗[K] A)) :
-    normString K L A σ δ = LT.TwistedNorm.sigmaNormPow (sigmaGL K L A σ) (Module.finrank K L) δ := by
-  rw [LT.TwistedNorm.sigmaNormPow_def, LT.TwistedNorm.sigmaPartialNorm_eq_prod_map_range]
-  rfl
-
-omit [FiniteDimensional K L] in
-theorem sigmaGL_scalar (u : (L ⊗[K] A)ˣ) :
-    sigmaGL K L A σ (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (sigmaTensor K L A σ).toMonoidHom u) := by
-  apply Units.ext; ext i j
-  show sigmaTensor K L A σ ((Matrix.scalar (Fin 2) (u : L ⊗[K] A)) i j) = (Matrix.scalar (Fin 2) _) i j
-  rw [Matrix.scalar_apply, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
-  split_ifs
-  · rfl
-  · exact map_zero _
-
-omit [FiniteDimensional K L] in
-theorem scalar_mul_comm' (c : (L ⊗[K] A)ˣ) (g : GL (Fin 2) (L ⊗[K] A)) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) c * g = g * Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
-  refine Units.ext ?_
-  show Matrix.scalar (Fin 2) (c : L ⊗[K] A) * (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
-    (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) * Matrix.scalar (Fin 2) (c : L ⊗[K] A)
-  exact (Matrix.scalar_commute (c : L ⊗[K] A) (fun r => Commute.all _ r) _).eq
-
-omit [FiniteDimensional K L] in
-theorem scalar_includeRight (z : Aˣ) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2)
-        (Units.map (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom.toMonoidHom z) =
-      toTensorGL K L A (Matrix.GeneralLinearGroup.scalar (Fin 2) z) := by
-  apply Units.ext; ext i j
-  show (Matrix.scalar (Fin 2) _) i j =
-    (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) ((Matrix.scalar (Fin 2) (z : A)) i j)
-  rw [Matrix.scalar_apply, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
-  split_ifs
-  · rfl
-  · exact (map_zero _).symm
-
-theorem exists_normString_eq_toTensorGL_scalar [IsGalois K L]
-    (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) (δ : GL (Fin 2) (L ⊗[K] A))
-    (hδ : ∃ d : (L ⊗[K] A)ˣ, IsSigmaConjugate K L A σ δ (Matrix.GeneralLinearGroup.scalar (Fin 2) d)) :
-    ∃ z : Aˣ, normString K L A σ δ = toTensorGL K L A (Matrix.GeneralLinearGroup.scalar (Fin 2) z) := by
-  obtain ⟨d, y, hy⟩ := hδ
-  set n := Module.finrank K L with hn
-  set σG := sigmaGL K L A σ with hσG
-  set σU : (L ⊗[K] A)ˣ →* (L ⊗[K] A)ˣ := Units.map (sigmaTensor K L A σ).toMonoidHom with hσU
-
-  have hfixG : ∀ g : GL (Fin 2) (L ⊗[K] A), (⇑σG)^[n] g = g := iterate_sigmaGL_finrank σ hgen
-  have h1 : LT.TwistedNorm.sigmaNormPow σG n (Matrix.GeneralLinearGroup.scalar (Fin 2) d) =
-      y⁻¹ * LT.TwistedNorm.sigmaNormPow σG n δ * y := by
-    rw [hy, LT.TwistedNorm.sigmaNormPow_sigmaConjElt σG n (hfixG y)]
-  have h2 : LT.TwistedNorm.sigmaNormPow σG n (Matrix.GeneralLinearGroup.scalar (Fin 2) d) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (LT.TwistedNorm.sigmaNormPow σU n d) := by
-    have := LT.TwistedNorm.hom_sigmaNormPow σU σG (Matrix.GeneralLinearGroup.scalar (Fin 2))
-      (fun x => (sigmaGL_scalar σ x).symm) n d
-    exact this.symm
-  set Nd := LT.TwistedNorm.sigmaNormPow σU n d with hNd
-
-  have hfixU : ∀ u : (L ⊗[K] A)ˣ, (⇑σU)^[n] u = u := by
-    intro u; apply Units.ext
-    have : ∀ m : ℕ, (((⇑σU)^[m] u : (L ⊗[K] A)ˣ) : L ⊗[K] A) = (⇑(sigmaTensor K L A σ))^[m] (u : L ⊗[K] A) := by
-      intro m; induction m with
-      | zero => rfl
-      | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ← ih]; rfl
-    rw [this]; exact iterate_sigmaTensor_finrank σ hgen _
-  have hNdfix : sigmaTensor K L A σ (Nd : L ⊗[K] A) = Nd := by
-    have h := congrArg Units.val (LT.TwistedNorm.map_sigmaNormPow σU n (hfixU d))
-    rw [Units.val_mul, Units.val_mul] at h
-    have e : ((d⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) * (Nd : L ⊗[K] A) * (d : L ⊗[K] A) = Nd := by
-      rw [show ((d⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) * (Nd : L ⊗[K] A) * (d : L ⊗[K] A) =
-        (Nd : L ⊗[K] A) * (((d⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) * d) by ring, Units.inv_mul, mul_one]
-    rw [← hNd, e] at h
-    exact h
-  have hσUNd : σU Nd = Nd := Units.ext hNdfix
-  have hNdfix' : sigmaTensor K L A σ ((Nd⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) = (Nd⁻¹ : (L ⊗[K] A)ˣ) := by
-    show ((σU Nd⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) = _
-    rw [map_inv, hσUNd]
-  have hfix : ∀ l : L, σ l = l → l ∈ Set.range (algebraMap K L) := fun l hl =>
-    LT.TwistedNorm.mem_range_algebraMap_of_generator_apply_eq hgen hl
-  obtain ⟨a, ha⟩ := exists_eq_tmul_of_fixed σ hfix _ hNdfix
-  obtain ⟨b, hb⟩ := exists_eq_tmul_of_fixed σ hfix _ hNdfix'
-  have hab : a * b = 1 := by
-    apply includeRight_injective (K := K) (L := L) (A := A)
-    rw [map_mul, map_one]
-    show ((1 : L) ⊗ₜ[K] a) * ((1 : L) ⊗ₜ[K] b) = 1
-    rw [← ha, ← hb, ← Units.val_mul, mul_inv_cancel, Units.val_one]
-  let z : Aˣ := ⟨a, b, hab, by rw [mul_comm]; exact hab⟩
-  refine ⟨z, ?_⟩
-  have hNdz : Nd = Units.map (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom.toMonoidHom z :=
-    Units.ext ha
-  calc normString K L A σ δ = LT.TwistedNorm.sigmaNormPow σG n δ := normString_eq_sigmaNormPow σ δ
-    _ = y * (y⁻¹ * LT.TwistedNorm.sigmaNormPow σG n δ * y) * y⁻¹ := by group
-    _ = y * Matrix.GeneralLinearGroup.scalar (Fin 2) Nd * y⁻¹ := by rw [← h1, h2]
-    _ = Matrix.GeneralLinearGroup.scalar (Fin 2) Nd := by rw [← scalar_mul_comm', mul_inv_cancel_right]
-    _ = toTensorGL K L A (Matrix.GeneralLinearGroup.scalar (Fin 2) z) := by rw [hNdz, scalar_includeRight]
-
 end NormString
 
 section Model
-
-def eRing : (ℂ ⊗[ℝ] ℝ) ≃+* ℂ :=
-  @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _ (Algebra.TensorProduct.rid ℝ ℝ ℂ)
-
-theorem eRing_tmul (z : ℂ) (a : ℝ) : eRing (z ⊗ₜ[ℝ] a) = (a : ℂ) * z := by
-  show (Algebra.TensorProduct.rid ℝ ℝ ℂ) (z ⊗ₜ[ℝ] a) = (a : ℂ) * z
-  rw [Algebra.TensorProduct.rid_tmul, Complex.real_smul]
-
-theorem eRing_sigmaTensor (x : ℂ ⊗[ℝ] ℝ) :
-    eRing (sigmaTensor ℝ ℂ ℝ Complex.conjAe x) = (starRingEnd ℂ) (eRing x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul z a =>
-      rw [sigmaTensor_tmul', eRing_tmul, eRing_tmul, map_mul, Complex.conj_ofReal]
-      rfl
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add eRing x y, map_add]
-
-theorem exists_conj_eq_mul_of_norm_eq_one (ω : ℂ) (hω : ‖ω‖ = 1) :
-    ∃ c : ℂ, c ≠ 0 ∧ (starRingEnd ℂ) c = ω * c := by
-  by_cases h : ω = -1
-  · refine ⟨Complex.I, Complex.I_ne_zero, ?_⟩
-    rw [h, Complex.conj_I, neg_one_mul]
-  · refine ⟨1 + (starRingEnd ℂ) ω, ?_, ?_⟩
-    · intro h0
-      apply h
-      have : (starRingEnd ℂ) ω = -1 := by linear_combination h0
-      have := congrArg (starRingEnd ℂ) this
-      rwa [Complex.conj_conj, map_neg, map_one] at this
-    · have hωω : ω * (starRingEnd ℂ) ω = 1 := by
-        rw [Complex.mul_conj, Complex.normSq_eq_norm_sq, hω]; norm_num
-      rw [map_add, map_one, Complex.conj_conj, mul_add, mul_one, hωω, add_comm]
 
 theorem map_scalar {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (u : Rˣ) :
     Matrix.GeneralLinearGroup.map f (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
@@ -754,36 +450,6 @@ theorem map_scalar {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (u : 
   · rfl
   · exact map_zero _
 
-theorem exists_toTensorGL_real_scalar_eq (d' : (ℂ ⊗[ℝ] ℝ)ˣ) :
-    ∃ (d₀ : ℝˣ) (c : (ℂ ⊗[ℝ] ℝ)ˣ),
-      toTensorGL ℝ ℂ ℝ (Matrix.GeneralLinearGroup.scalar (Fin 2) d₀) =
-        (Matrix.GeneralLinearGroup.scalar (Fin 2) c)⁻¹ * Matrix.GeneralLinearGroup.scalar (Fin 2) d' *
-          sigmaGL ℝ ℂ ℝ Complex.conjAe (Matrix.GeneralLinearGroup.scalar (Fin 2) c) := by
-  set u : ℂ := eRing (d' : ℂ ⊗[ℝ] ℝ) with hu
-  have hu0 : u ≠ 0 := by
-    rw [hu]
-    exact (d'.isUnit.map eRing.toRingHom.toMonoidHom).ne_zero
-  set r : ℝ := ‖u‖ with hr
-  have hr0 : 0 < r := norm_pos_iff.2 hu0
-  set ω : ℂ := (r : ℂ) / u with hω
-  have hω1 : ‖ω‖ = 1 := by
-    rw [hω, norm_div, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hr0, hr, div_self (norm_ne_zero_iff.2 hu0)]
-  obtain ⟨cC, hc0, hc⟩ := exists_conj_eq_mul_of_norm_eq_one ω hω1
-
-  have key : cC⁻¹ * u * (starRingEnd ℂ) cC = r := by
-    rw [hc, hω]; field_simp
-  let d₀ : ℝˣ := Units.mk0 r hr0.ne'
-  let c : (ℂ ⊗[ℝ] ℝ)ˣ := Units.map eRing.symm.toRingHom.toMonoidHom (Units.mk0 cC hc0)
-  refine ⟨d₀, c, ?_⟩
-  rw [← scalar_includeRight, sigmaGL_scalar, ← map_inv, ← map_mul, ← map_mul]
-  congr 1
-  apply Units.ext
-  apply eRing.injective
-  rw [Units.val_mul, Units.val_mul, map_mul, map_mul]
-  show eRing ((1 : ℂ) ⊗ₜ[ℝ] (r : ℝ)) =
-    eRing (eRing.symm (cC⁻¹)) * u * eRing (sigmaTensor ℝ ℂ ℝ Complex.conjAe (eRing.symm cC))
-  rw [eRing_tmul, mul_one, eRing_sigmaTensor, RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply, key]
-
 end Model
 
 section Assembly
@@ -791,19 +457,6 @@ section Assembly
 variable {K L : Type} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L]
   {A : Type} [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A]
   (σ : L ≃ₐ[K] L)
-
-theorem exists_transport_conj' [T2Space A] [LocallyCompactSpace A] (δ y δ' : GL (Fin 2) (L ⊗[K] A))
-    (hδ' : δ' = y⁻¹ * δ * sigmaGL K L A σ y)
-    (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ))
-    (hτ' : @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L A σ δ) τ') :
-    ∃ τ'' : @Measure (twistedCentralizer K L A σ δ') (twistedCentralizerBorel K L A σ δ'),
-      @Measure.IsHaarMeasure _ _ _ (twistedCentralizerBorel K L A σ δ') τ'' ∧
-      ∀ (φ : GL (Fin 2) (L ⊗[K] A) → ℂ) (w : GL (Fin 2) (L ⊗[K] A) → ℝ),
-        IsTwistedSectionFnOn K L A σ δ' τ'' φ w →
-        IsTwistedSectionFnOn K L A σ δ τ' φ (fun x => w (y⁻¹ * x)) ∧
-          (Continuous w → Continuous (fun x => w (y⁻¹ * x))) := by
-  subst hδ'
-  exact exists_transport_conj σ δ y τ' hτ'
 
 end Assembly
 

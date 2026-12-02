@@ -17,9 +17,6 @@ def intClosureIn (R : Subring Ω) (F : Subfield Ω) : Subring Ω where
   neg_mem' := fun hx => ⟨neg_mem hx.1, hx.2.neg⟩
   mul_mem' := fun hx hy => ⟨mul_mem hx.1 hy.1, hx.2.mul hy.2⟩
 
-theorem mem_intClosureIn {R : Subring Ω} {F : Subfield Ω} {x : Ω} :
-    x ∈ intClosureIn R F ↔ x ∈ F ∧ IsIntegral ↥R x := Iff.rfl
-
 end L2FinCore
 end
 

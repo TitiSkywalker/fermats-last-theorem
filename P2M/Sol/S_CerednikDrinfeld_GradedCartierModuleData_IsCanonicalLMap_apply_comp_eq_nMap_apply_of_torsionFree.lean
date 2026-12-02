@@ -41,24 +41,6 @@ theorem nMap_nMap_apply {R₁ R₂ R₃ : Type} [CommRing R₁] [CommRing R₂] 
   obtain ⟨⟨m, m'⟩, rfl⟩ := D₁.nMk_surjective n
   rw [nMap_nMk, nMap_nMk, nMap_nMk, hbc, hbc]
 
-theorem nMap_id_apply {R : Type} [CommRing R] {j : Zp2 p →+* R} (D : GradedCartierModuleData p R j)
-    (hV : ∀ x, (AddMonoidHom.id D.M) (D.verschiebung x) = D.verschiebung ((AddMonoidHom.id D.M) x))
-    (hP : ∀ x, (AddMonoidHom.id D.M) (D.varpi x) = D.varpi ((AddMonoidHom.id D.M) x)) (n : D.NMod) :
-    D.nMap D (AddMonoidHom.id D.M) hV hP n = n := by
-  obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective n
-  rw [nMap_nMk]
-  rfl
-
-theorem isBaseChangeAlong'_id {R : Type} [CommRing R] {j : Zp2 p →+* R} (D : GradedCartierModuleData p R j)
-    (hD : D.IsSpecialCartierModule) :
-    IsBaseChangeAlong' (RingHom.id R) D D (AddMonoidHom.id D.M) := by
-  have hmap : ∀ w : WittVector p R, WittVector.map (RingHom.id R) w = w := fun w => by
-    ext n; simp
-  refine ⟨fun w x => ?_, fun x => rfl, fun x => rfl, fun x => rfl, fun i x hx => hx, ?_⟩
-  · rw [hmap]; rfl
-  · obtain ⟨γ, hγ⟩ := hD.1
-    exact ⟨γ, hγ, hγ⟩
-
 end C6dReduce
 
 open C6dReduce

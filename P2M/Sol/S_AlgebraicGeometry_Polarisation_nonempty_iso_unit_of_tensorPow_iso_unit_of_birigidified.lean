@@ -43,10 +43,6 @@ variable {k : Type} [Field k] [IsAlgClosed k] {A : Scheme.{0}} (f : A ⟶ Spec (
   (g : ℕ) (hdim : ∀ s : ↥(Spec (CommRingCat.of k)), topologicalKrullDim ↥(f.base ⁻¹' {s}) = g)
 include hA hdim
 
-omit hA hdim in
-
-def addPt {W : Scheme.{0}} {w : W ⟶ Spec (CommRingCat.of k)} (a b : SchemeHomOver w f) : SchemeHomOver w f := L.mul w a b
-
 theorem first_add {W : Scheme.{0}} {w : W ⟶ Spec (CommRingCat.of k)} (a b c : SchemeHomOver w f)
     (𝓠 : (pullback f f).Modules) (h𝓠 : Scheme.Modules.IsInvertible 𝓠)
     (h₁ : Nonempty ((Scheme.Modules.pullback (sliceAt f (RelativeGroupLaw.AlgPoints.toPoint (0 : L.AlgPoints hc k)))).obj 𝓠 ≅ 𝟙_ _))

@@ -81,10 +81,6 @@ theorem ρ_eq_one (hx : x ∈ congrNhd N) : ρ x = 1 :=
   ρ_eq_of_isNormalizer ⟨fun v => by rw [valued_snd_eq_one hx v, map_one],
     by rw [Rat.cast_one, mul_one]; exact hx.2.2⟩
 
-theorem unitAt_eq (hx : x ∈ congrNhd N) (v : HeightOneSpectrum (𝓞 ℚ)) : unitAt v x = (x : 𝔸ℚ).2 v := by
-  unfold unitAt
-  rw [ρ_eq_one hx, map_one, inv_one, mul_one]
-
 theorem valued_natCast_eq_valued_pow (N : ℕ) [NeZero N] (p : ℕ) [hp : Fact p.Prime] :
     Valued.v (((N : ℕ) : ((primesEquiv (R := 𝓞 ℚ)).symm ⟨p, hp.out⟩).adicCompletion ℚ))
       = Valued.v ((((p : ℕ) : ((primesEquiv (R := 𝓞 ℚ)).symm ⟨p, hp.out⟩).adicCompletion ℚ)) ^ N.factorization p) := by
@@ -139,30 +135,6 @@ theorem unitResidue_eq_one_of_mem_congrNhd [NeZero N] (hx : x ∈ congrNhd N) : 
   rw [← valued_natCast_eq_valued_pow N p]
   exact hx.1.2 _ hdvd
 
-theorem valued_natCast_eq_exp_neg_idealMultiplicity (N : ℕ) [NeZero N] (v : HeightOneSpectrum (𝓞 ℚ)) :
-    Valued.v (((N : ℕ) : v.adicCompletion ℚ))
-      = exp (-(HeckeCharacter.idealMultiplicity ℚ v (Ideal.span {((N : ℕ) : 𝓞 ℚ)}) : ℤ)) := by
-  rw [← map_natCast (algebraMap ℚ (v.adicCompletion ℚ)), valued_algebraMap_rat,
-    show ((N : ℕ) : ℚ) = algebraMap (𝓞 ℚ) ℚ ((N : ℕ) : 𝓞 ℚ) from (map_natCast (algebraMap (𝓞 ℚ) ℚ) N).symm,
-    valuation_of_algebraMap, intValuation_if_neg v (Nat.cast_ne_zero.mpr (NeZero.ne N))]
-  rfl
-
-theorem mem_congrNhd_of_modulus {N : ℕ} [NeZero N] {u : (𝔸ℚ)ˣ} (hu : (u : 𝔸ℚ).1 = 1)
-    (hv : ∀ v : HeightOneSpectrum (𝓞 ℚ), Valued.v ((u : 𝔸ℚ).2 v) = 1 ∧
-      Valued.v ((u : 𝔸ℚ).2 v - 1)
-        ≤ exp (-(HeckeCharacter.idealMultiplicity ℚ v (Ideal.span {((N : ℕ) : 𝓞 ℚ)}) : ℤ))) :
-    u ∈ congrNhd N := by
-  refine ⟨⟨fun v => (mem_adicCompletionIntegers (𝓞 ℚ) ℚ v).mpr (hv v).1.le, fun v _ => ?_⟩, fun v => ?_, ?_⟩
-  · rw [valued_natCast_eq_exp_neg_idealMultiplicity]
-    exact (hv v).2
-  · rw [mem_adicCompletionIntegers]
-    have h := valued_snd_inv_mul u v
-    rw [(hv v).1, mul_one] at h
-    exact h.le
-  · unfold archCoord
-    rw [hu, show (1 : InfiniteAdeleRing ℚ) Rat.infinitePlace = 1 from rfl, map_one]
-    exact one_pos
-
 section Thm
 
 variable [NeZero N] (χ : DirichletCharacter ℂ N)
@@ -174,9 +146,6 @@ theorem congrNhd_subset_ker_dirichletIdeleChar :
 
 theorem ker_dirichletIdeleChar_mem_nhds_one : ((DirichletCharacter.dirichletIdeleChar χ).ker : Set (𝔸ℚ)ˣ) ∈ 𝓝 (1 : (𝔸ℚ)ˣ) :=
   Filter.mem_of_superset (congrNhd_mem_nhds_one N) (congrNhd_subset_ker_dirichletIdeleChar χ)
-
-theorem isOpen_ker_dirichletIdeleChar : IsOpen ((DirichletCharacter.dirichletIdeleChar χ).ker : Set (𝔸ℚ)ˣ) :=
-  Subgroup.isOpen_of_mem_nhds _ (ker_dirichletIdeleChar_mem_nhds_one χ)
 
 theorem continuous_dirichletIdeleChar : Continuous (DirichletCharacter.dirichletIdeleChar χ) := by
   refine continuous_of_continuousAt_one (DirichletCharacter.dirichletIdeleChar χ) ?_
@@ -197,10 +166,6 @@ theorem isOfFinOrder_dirichletIdeleChar : IsOfFinOrder (DirichletCharacter.diric
 theorem isFiniteOrderHeckeChar_dirichletIdeleChar_port :
     HeckeCharacter.IsFiniteOrderHeckeChar ℚ (DirichletCharacter.dirichletIdeleChar χ) :=
   ⟨fun q => DirichletCharacter.dirichletIdeleChar_principal χ q, continuous_dirichletIdeleChar χ, isOfFinOrder_dirichletIdeleChar χ⟩
-
-theorem admitsModulus_dirichletIdeleChar_port :
-    HeckeCharacter.AdmitsModulus ℚ (DirichletCharacter.dirichletIdeleChar χ) (Ideal.span {((N : ℕ) : 𝓞 ℚ)}) := fun _ hu hv =>
-  DirichletCharacter.dirichletIdeleChar_eq_one_of_unitResidue_eq_one χ (unitResidue_eq_one_of_mem_congrNhd (mem_congrNhd_of_modulus hu hv))
 
 end Thm
 

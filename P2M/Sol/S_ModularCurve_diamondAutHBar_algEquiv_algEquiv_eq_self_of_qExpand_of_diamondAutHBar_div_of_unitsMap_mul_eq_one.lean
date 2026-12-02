@@ -88,33 +88,6 @@ theorem algHom_ext_of_gen [NeZero p]
 
 section Main
 
-theorem comm [NeZero p]
-    (hgen : xHFunctionFieldBar (M / p) (infSubgroup p M H hpM) ⊔
-        IntermediateField.adjoin (AlgebraicClosure ℚ) (⇑(qExpand (AlgebraicClosure ℚ) p) '' (xHFunctionFieldBar (M / p) (infSubgroup p M H hpM) : Set (LaurentSeries (AlgebraicClosure ℚ)))) =
-      xHFunctionFieldBar M H)
-    (DRES : ∀ (d : (ZMod M)ˣ) (x : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (x : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)) →
-      ((diamondAutHBar M H d x : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = ((diamondAutHBar (M / p) (infSubgroup p M H hpM) (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)))
-    (DBETA : ∀ (d : (ZMod M)ˣ) (x : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (x : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p (u : LaurentSeries (AlgebraicClosure ℚ)) →
-      ((diamondAutHBar M H d x : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p ((diamondAutHBar (M / p) (infSubgroup p M H hpM) (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)))
-    (DMUL₀ : ∀ (a b : (ZMod (M / p))ˣ) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), diamondAutHBar (M / p) (infSubgroup p M H hpM) a (diamondAutHBar (M / p) (infSubgroup p M H hpM) b u) = diamondAutHBar (M / p) (infSubgroup p M H hpM) (a * b) u)
-    (DONE₀ : ∀ u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)), diamondAutHBar (M / p) (infSubgroup p M H hpM) 1 u = u)
-    (θ : ↥(xHFunctionFieldBar M H) ≃ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hθα : ∀ (f : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (f : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)) → ((θ f : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p (u : LaurentSeries (AlgebraicClosure ℚ)))
-    (c : (ZMod (M / p))ˣ)
-    (hθβ : ∀ (f : ↥(xHFunctionFieldBar M H)) (u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))), (f : LaurentSeries (AlgebraicClosure ℚ)) = qExpand (AlgebraicClosure ℚ) p (u : LaurentSeries (AlgebraicClosure ℚ)) →
-      ((θ f : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = ((diamondAutHBar (M / p) (infSubgroup p M H hpM) c u : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)))
-    (d : (ZMod M)ˣ) (x : ↥(xHFunctionFieldBar M H)) : θ (diamondAutHBar M H d x) = diamondAutHBar M H d (θ x) := by
-  have key : θ.toAlgHom.comp (diamondAutHBar M H d).toAlgHom = (diamondAutHBar M H d).toAlgHom.comp θ.toAlgHom := by
-    refine algHom_ext_of_gen p M H hpM hgen _ _ (fun y u hyu => ?_) (fun y u hyu => ?_)
-    · apply Subtype.ext
-      show ((θ (diamondAutHBar M H d y) : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = ((diamondAutHBar M H d (θ y) : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ))
-      rw [hθα (diamondAutHBar M H d y) (diamondAutHBar (M / p) (infSubgroup p M H hpM) (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) u) (DRES d y u hyu), DBETA d (θ y) u (hθα y u hyu)]
-    · apply Subtype.ext
-      show ((θ (diamondAutHBar M H d y) : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = ((diamondAutHBar M H d (θ y) : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ))
-      rw [hθβ (diamondAutHBar M H d y) (diamondAutHBar (M / p) (infSubgroup p M H hpM) (ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) d) u) (DBETA d y u hyu), DRES d (θ y) (diamondAutHBar (M / p) (infSubgroup p M H hpM) c u) (hθβ y u hyu),
-        DMUL₀, DMUL₀, mul_comm]
-  exact congrArg (fun φ : ↥(xHFunctionFieldBar M H) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H) => φ x) key
-
 theorem sq [NeZero p]
     (hgen : xHFunctionFieldBar (M / p) (infSubgroup p M H hpM) ⊔
         IntermediateField.adjoin (AlgebraicClosure ℚ) (⇑(qExpand (AlgebraicClosure ℚ) p) '' (xHFunctionFieldBar (M / p) (infSubgroup p M H hpM) : Set (LaurentSeries (AlgebraicClosure ℚ)))) =

@@ -326,10 +326,6 @@ noncomputable def eqvSymmHom {C : VariableChange F} {X Y : WeierstrassCurve.Affi
     show P + Q = eqvHom h _
     rw [map_add, eqvHom_apply, eqvHom_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-theorem eqvSymmHom_apply {C : VariableChange F} {X Y : WeierstrassCurve.Affine F} (h : C • X = Y)
-    (P : X.toAffine.Point) :
-    eqvSymmHom h P = (Affine.Point.equivOfVariableChangeEq h).symm P := rfl
-
 theorem addOrderOf_equivOfVariableChangeEq {C : VariableChange F} {X Y : WeierstrassCurve.Affine F}
     (h : C • X = Y) (P : Y.toAffine.Point) :
     addOrderOf (Affine.Point.equivOfVariableChangeEq h P) = addOrderOf P := by

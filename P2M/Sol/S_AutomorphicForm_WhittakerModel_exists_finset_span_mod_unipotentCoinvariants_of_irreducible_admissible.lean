@@ -123,20 +123,6 @@ theorem mem_Kc_zero_iff (g : G) : g ∈ Kc p 0 ↔
       exact Valuation.map_sub_le _ (h i j) (v_one_apply_le p i j)
   rw [mem_Kc_iff, key, key]
 
-theorem isLocalLevelOne_top_iff (m : Matrix (Fin 2) (Fin 2) F) :
-    AdelicDock.IsLocalLevelOne (𝓞 ℚ) ℚ p ⊤ m ↔ ∀ i j, 𝕧 (m i j) ≤ 1 := by
-  constructor
-  · intro h i j
-    exact (HeightOneSpectrum.mem_adicCompletionIntegers (R := 𝓞 ℚ) (K := ℚ) (v := p)).mp (h.integral i j)
-  · intro h
-    refine ⟨fun i j => (HeightOneSpectrum.mem_adicCompletionIntegers (R := 𝓞 ℚ) (K := ℚ) (v := p)).mpr (h i j), ?_, ?_⟩
-    · rw [AdelicLevel.idealBound_top]; exact h 1 0
-    · rw [AdelicLevel.idealBound_top]; exact Valuation.map_sub_le _ (h 1 1) (by simp)
-
-theorem localLevelOne_top_eq_Kc_zero : AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ = Kc p 0 := by
-  ext g
-  rw [AdelicDock.mem_localLevelOne_iff, isLocalLevelOne_top_iff, isLocalLevelOne_top_iff, mem_Kc_zero_iff]
-
 theorem Kc_antitone {m n : ℕ} (h : n ≤ m) : Kc p m ≤ Kc p n := by
   intro g hg
   rw [mem_Kc_iff] at hg ⊢
@@ -293,11 +279,6 @@ theorem weyl_mul_weyl : weyl p * weyl p = 1 :=
 
 theorem weyl_inv : (weyl p)⁻¹ = weyl p := inv_eq_of_mul_eq_one_right (weyl_mul_weyl p)
 
-theorem unipotent_mem_Kc {n : ℕ} {t : F} (ht : 𝕧 t ≤ WithZero.exp (-(n : ℤ))) : (unipotent t : G) ∈ Kc p n := by
-  rw [mem_Kc_iff, unipotent_inv, unipotent_coe, unipotent_coe]
-  refine ⟨?_, ?_⟩ <;> intro i j <;> fin_cases i <;> fin_cases j <;>
-    first | (simp [Matrix.one_fin_two]; done) | simpa [Matrix.one_fin_two] using ht
-
 theorem lowerUni_mem_Kc {n : ℕ} {c : F} (hc : 𝕧 c ≤ WithZero.exp (-(n : ℤ))) : lowerUni p c ∈ Kc p n := by
   rw [mem_Kc_iff, lowerUni_inv, lowerUni_coe, lowerUni_coe]
   refine ⟨?_, ?_⟩ <;> intro i j <;> fin_cases i <;> fin_cases j <;>
@@ -445,18 +426,6 @@ theorem exists_eq_unit_mul_zpow {ϖ : (p.adicCompletion ℚ)ˣ} (hϖ : 𝕧 (ϖ 
 theorem diagU_inv (a d : (p.adicCompletion ℚ)ˣ) : (diagU p a d)⁻¹ = diagU p a⁻¹ d⁻¹ :=
   Units.ext rfl
 
-theorem diagU_inv_mul_lowerUni_mul_diagU (ϖ : (p.adicCompletion ℚ)ˣ) (c : F) :
-    (diagU p ϖ 1)⁻¹ * lowerUni p c * diagU p ϖ 1 = lowerUni p (c * (ϖ : F)) := by
-  rw [diagU_inv]
-  exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, lowerUni_coe, diagU_coe, Matrix.diagonal]
-
-theorem diagU_mul_unipotent_mul_diagU_inv (ϖ : (p.adicCompletion ℚ)ˣ) (t : F) :
-    diagU p ϖ 1 * unipotent t * (diagU p ϖ 1)⁻¹ = unipotent ((ϖ : F) * t) := by
-  rw [diagU_inv]
-  exact Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, unipotent_coe, diagU_coe, Matrix.diagonal]
-
 end KirillovJ
 
 end
@@ -501,13 +470,7 @@ def fixedIn (V : Submodule ℂ (G → ℂ)) (U : Subgroup G) : Submodule ℂ (G 
     rintro c a ⟨ha, ha'⟩
     exact ⟨V.smul_mem c ha, fun k hk => by rw [map_smul, ha' k hk]⟩
 
-theorem mem_fixedIn_iff (V : Submodule ℂ (G → ℂ)) (U : Subgroup G) (W : G → ℂ) :
-    W ∈ fixedIn p V U ↔ W ∈ V ∧ ∀ k ∈ U, rt p k W = W := Iff.rfl
-
 theorem fixedIn_le (V : Submodule ℂ (G → ℂ)) (U : Subgroup G) : fixedIn p V U ≤ V := fun _ h => h.1
-
-theorem rt_mem (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (fun g => W (g * h)) ∈ V)
-    (h : G) {W : G → ℂ} (hW : W ∈ V) : rt p h W ∈ V := hstab W hW h
 
 theorem VN_le (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (fun g => W (g * h)) ∈ V) :
     VN p V ≤ V := by
@@ -618,10 +581,6 @@ theorem diagU_comm (a d a' d' : (p.adicCompletion ℚ)ˣ) : diagU p a d * diagU 
 theorem diagU_conj_unipotent (a d : (p.adicCompletion ℚ)ˣ) (t : F) :
     diagU p a d * unipotent t * (diagU p a d)⁻¹ = unipotent ((a : F) * t * ((d⁻¹ : (p.adicCompletion ℚ)ˣ) : F)) := by
   rw [diagU_mul_unipotent, mul_inv_cancel_right]
-
-theorem unipotent_conj_unipotent (s t : F) :
-    (unipotent s : G) * unipotent t * (unipotent s)⁻¹ = unipotent t := by
-  rw [unipotent_add, add_comm, ← unipotent_add, mul_inv_cancel_right]
 
 theorem lowerUni_mul_diagU_unif (ϖ : (p.adicCompletion ℚ)ˣ) (c : F) :
     lowerUni p c * diagU p ϖ 1 = diagU p ϖ 1 * lowerUni p (c * (ϖ : F)) := by
@@ -945,9 +904,6 @@ def Stab (V : Submodule ℂ (G → ℂ)) (n : ℕ) : Subgroup G where
     intro a ha x hx
     rw [inv_inv]
     exact ⟨(ha x hx).2, (ha x hx).1⟩
-
-theorem mem_Stab_iff (V : Submodule ℂ (G → ℂ)) (n : ℕ) (h : G) :
-    h ∈ Stab p V n ↔ ∀ x ∈ Mn p V n, rt p h x ∈ Mn p V n ∧ rt p h⁻¹ x ∈ Mn p V n := Iff.rfl
 
 theorem unipotent_mem_Stab (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (fun g => W (g * h)) ∈ V)
     (n : ℕ) (s : F) : (unipotent s : G) ∈ Stab p V n := fun x hx =>

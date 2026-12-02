@@ -237,35 +237,6 @@ end Inversion
 
 section RealNegation
 
-theorem gate_real_map_neg_volume :
-    (volume : Measure ℝ).map (fun x : ℝ => -x) = volume :=
-  gate_map_neg_eq_self (volume : Measure ℝ)
-
-theorem gate_real_two_routes :
-    (volume : Measure ℝ).map (fun x : ℝ => -x) = volume ∧
-      Measure.map Neg.neg (volume : Measure ℝ) = volume :=
-  ⟨gate_real_map_neg_volume, Measure.map_neg_eq_self (volume : Measure ℝ)⟩
-
-theorem gate_neg_preimage_Icc :
-    (fun x : ℝ => -x) ⁻¹' Set.Icc (-1 : ℝ) 1 = Set.Icc (-1 : ℝ) 1 := by
-  ext x
-  simp only [Set.mem_preimage, Set.mem_Icc]
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨by linarith, by linarith⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨by linarith, by linarith⟩
-
-theorem gate_real_neg_measurePreserving_restrict_Icc :
-    MeasurePreserving (fun x : ℝ => -x)
-      ((volume : Measure ℝ).restrict (Set.Icc (-1 : ℝ) 1))
-      ((volume : Measure ℝ).restrict (Set.Icc (-1 : ℝ) 1)) := by
-  have h := MeasureTheory.measurePreserving_restrict_addHaar_of_iterate_eq_id
-    (volume : Measure ℝ) (negContinuousAddEquiv ℝ) (ℓ := 2) (by norm_num)
-    (negContinuousAddEquiv_iterate_two ℝ) (D := Set.Icc (-1 : ℝ) 1) measurableSet_Icc
-    (by rw [negContinuousAddEquiv_coe]; exact gate_neg_preimage_Icc)
-  rwa [negContinuousAddEquiv_coe] at h
-
 end RealNegation
 
 section Separation
@@ -281,29 +252,6 @@ noncomputable def doublingContinuousAddEquiv : ℝ ≃ₜ+ ℝ where
 
 @[simp] lemma doublingContinuousAddEquiv_apply (x : ℝ) :
     doublingContinuousAddEquiv x = 2 * x := rfl
-
-lemma gate_doubling_preimage_Icc :
-    (⇑doublingContinuousAddEquiv) ⁻¹' Set.Icc (0 : ℝ) 1 = Set.Icc (0 : ℝ) 2⁻¹ := by
-  ext x
-  simp only [Set.mem_preimage, doublingContinuousAddEquiv_apply, Set.mem_Icc]
-  constructor
-  · rintro ⟨h1, h2⟩
-    exact ⟨by linarith, by linarith⟩
-  · rintro ⟨h1, h2⟩
-    exact ⟨by linarith, by linarith⟩
-
-theorem gate_doubling_addHaarChar_ne_one :
-    MeasureTheory.addEquivAddHaarChar doublingContinuousAddEquiv ≠ 1 := by
-  intro hc
-  have hpre := MeasureTheory.addEquivAddHaarChar_smul_preimage (volume : Measure ℝ)
-    (X := Set.Icc (0 : ℝ) 1) doublingContinuousAddEquiv
-  rw [hc, one_smul, gate_doubling_preimage_Icc, Real.volume_Icc, Real.volume_Icc,
-    ENNReal.ofReal_eq_ofReal_iff (p := 2⁻¹ - 0) (q := 1 - 0) (by norm_num) (by norm_num)] at hpre
-  norm_num at hpre
-
-theorem gate_iterate_zero_trivial (A : Type*) [AddGroup A] [TopologicalSpace A]
-    (φ : A ≃ₜ+ A) (a : A) : (⇑φ)^[0] a = a :=
-  Function.iterate_zero_apply (⇑φ) a
 
 end Separation
 

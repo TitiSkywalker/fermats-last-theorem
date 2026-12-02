@@ -8,15 +8,6 @@ open CategoryTheory AlgebraicGeometry TopologicalSpace Opposite
 
 namespace K3Aux
 
-theorem mem_finset_inf {X : Scheme.{0}} {ι : Type} (s : Finset ι) (f : ι → X.Opens) (x : X) :
-    x ∈ s.inf f ↔ ∀ i ∈ s, x ∈ f i := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.inf_insert, TopologicalSpace.Opens.mem_inf, ih]
-    simp only [Finset.mem_insert, forall_eq_or_imp]
-
 theorem preimage_finset_inf {X Y : Scheme.{0}} (φ : X ⟶ Y) {ι : Type} (s : Finset ι) (f : ι → Y.Opens) :
     φ ⁻¹ᵁ (s.inf f) = s.inf fun i => φ ⁻¹ᵁ (f i) := by
   classical

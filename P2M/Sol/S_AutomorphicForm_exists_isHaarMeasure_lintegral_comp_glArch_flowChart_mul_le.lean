@@ -320,11 +320,6 @@ theorem coe_tangentEquiv (L₀ : List (Letter K)) (hL₀ : L₀.Nodup) (hL₀' :
       LinearMap.toContinuousLinearMap (tangentMap K L₀) :=
   ContinuousLinearMap.ext fun _ => rfl
 
-theorem tangentEquiv_symm_apply (L₀ : List (Letter K)) (hL₀ : L₀.Nodup) (hL₀' : ∀ d, d ∈ L₀) (e : E K) :
-    (tangentEquiv K L₀ hL₀ hL₀').symm e = coordMap K L₀ e := by
-  apply (tangentEquiv K L₀ hL₀ hL₀').injective
-  rw [ContinuousLinearEquiv.apply_symm_apply, tangentEquiv_apply, tangentMap_coordMap L₀ hL₀ hL₀']
-
 theorem tangentMap_single (L₀ : List (Letter K)) (j : Fin L₀.length) :
     tangentMap K L₀ (Pi.single j 1, 0) = Xhat (L₀.get j) := by
   rw [tangentMap_apply, map_zero, add_zero]
@@ -459,11 +454,6 @@ theorem isAddHaarMeasure_volume_E : (volume : Measure (n → n → mixedSpace K)
   exact @Measure.pi.isAddHaarMeasure n (fun _ => n → mixedSpace K) _ _ (fun _ => volume)
     (fun _ => sigmaFinite_volume_pi_mixedSpace n K) _ _
     (fun _ => isAddHaarMeasure_volume_pi_mixedSpace n K) (fun _ => hMA)
-
-theorem borelSpace_V (m : Type) [Fintype m] : BorelSpace ((m → ℝ) × mixedSpace K) := inferInstance
-
-theorem sigmaFinite_volume_V (m : Type) [Fintype m] :
-    SigmaFinite (volume : Measure ((m → ℝ) × mixedSpace K)) := inferInstance
 
 theorem isAddHaarMeasure_volume_V (m : Type) [Fintype m] :
     (volume : Measure ((m → ℝ) × mixedSpace K)).IsAddHaarMeasure := by
@@ -704,12 +694,6 @@ def ψ (v : (Fin L₀.length → ℝ) × mixedSpace K) : AdelicGL2 (𝓞 K) K :=
 
 def F (v : (Fin L₀.length → ℝ) × mixedSpace K) : Fin 2 → Fin 2 → mixedSpace K :=
   fun p q => ringEquiv_mixedSpace K ((glArch (𝓞 K) K (ψ K L₀ v) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) p q)
-
-theorem F_fst (v : (Fin L₀.length → ℝ) × mixedSpace K) (p q : Fin 2) (w : {w : InfinitePlace K // w.IsReal}) :
-    (F K L₀ v p q).1 w = (piR K w (ψ K L₀ v) : Matrix (Fin 2) (Fin 2) ℝ) p q := rfl
-
-theorem F_snd (v : (Fin L₀.length → ℝ) × mixedSpace K) (p q : Fin 2) (w : {w : InfinitePlace K // w.IsComplex}) :
-    (F K L₀ v p q).2 w = (piC K w (ψ K L₀ v) : Matrix (Fin 2) (Fin 2) ℂ) p q := rfl
 
 theorem F_eq : F K L₀ = fun v p q =>
     ((fun w => (piR K w (ψ K L₀ v) : Matrix (Fin 2) (Fin 2) ℝ) p q,

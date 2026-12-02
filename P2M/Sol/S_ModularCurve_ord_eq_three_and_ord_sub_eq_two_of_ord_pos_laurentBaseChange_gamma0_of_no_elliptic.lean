@@ -60,10 +60,6 @@ def liftRingHom : ↥(laurentBaseChange L F₀) →+* ↥(laurentBaseChange Ω F
   ((coeffMap τ.toRingHom).comp (laurentBaseChange L F₀).toSubring.subtype).codRestrict
     (laurentBaseChange Ω F₀).toSubring (fun x => coeffMap_mem_laurentBaseChange' τ F₀ x.2)
 
-theorem coe_liftRingHom (x : ↥(laurentBaseChange L F₀)) :
-    ((liftRingHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
-  rfl
-
 end CoeffLift
 
 end ModularCurve.NoEllK

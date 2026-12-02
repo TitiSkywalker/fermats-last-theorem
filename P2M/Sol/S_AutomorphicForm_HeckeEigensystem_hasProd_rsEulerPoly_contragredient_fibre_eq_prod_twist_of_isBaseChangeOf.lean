@@ -161,64 +161,6 @@ def chiPow {F : Type} [Field F] [NumberField F] (𝔣 : Ideal (𝓞 F)) (η : Na
     (i : ℕ) (v : HeightOneSpectrum (𝓞 F)) : ℂ :=
   if hv : ¬ v.asIdeal ∣ 𝔣 then (((η ^ i) (primeClass F 𝔣 v hv) : ℂˣ) : ℂ) else 0
 
-theorem exists_forall_eval_cpow_neg_ne_zero (P : ℂ[X]) (hP : P.coeff 0 = 1) (N : ℕ) (hN : 2 ≤ N) :
-    ∃ σ₀ : ℝ, ∀ s : ℂ, σ₀ < s.re → P.eval (((N : ℕ) : ℂ) ^ (-s)) ≠ 0 := by
-
-  have h0 : P.eval 0 = 1 := by rw [← coeff_zero_eq_eval_zero]; exact hP
-  have hcont : ContinuousAt (fun x : ℂ => P.eval x) 0 := P.continuous.continuousAt
-  obtain ⟨δ, hδ, hδP⟩ := (Metric.continuousAt_iff.mp hcont) (1 / 2) (by norm_num)
-  have hNr : (1 : ℝ) < (N : ℝ) := by exact_mod_cast (lt_of_lt_of_le (by norm_num) hN)
-  have hNpos : (0 : ℝ) < (N : ℝ) := lt_trans zero_lt_one hNr
-  refine ⟨Real.logb N (1 / δ), fun s hs => ?_⟩
-  have hsmall : ‖((N : ℕ) : ℂ) ^ (-s)‖ < δ := by
-    rw [Complex.norm_natCast_cpow_of_pos (lt_of_lt_of_le (by norm_num) hN), Complex.neg_re]
-    calc (N : ℝ) ^ (-s.re) < (N : ℝ) ^ (-Real.logb N (1 / δ)) :=
-          Real.rpow_lt_rpow_of_exponent_lt hNr (by linarith)
-      _ = δ := by
-          rw [Real.rpow_neg hNpos.le, Real.rpow_logb hNpos hNr.ne' (by positivity), one_div, inv_inv]
-  intro hzero
-  have := hδP (x := ((N : ℕ) : ℂ) ^ (-s)) (by simpa [dist_zero_right] using hsmall)
-  rw [hzero, h0, dist_eq_norm] at this
-  norm_num at this
-
-theorem rsEulerPoly_coeff_zero {R : Type*} [CommRing R] (a b e₁ e₂ e₃ : R) :
-    (LanglandsTunnell.RankinSelberg.rsEulerPoly a b e₁ e₂ e₃).coeff 0 = 1 := by
-  simp [LanglandsTunnell.RankinSelberg.rsEulerPoly, coeff_one, coeff_X, coeff_C, coeff_X_pow]
-
-theorem hasProd_units_iff {ι : Type*} (g : ι → ℂˣ) (c : ℂˣ) :
-    HasProd g c ↔ HasProd (fun i => (g i : ℂ)) (c : ℂ) := by
-  unfold HasProd
-  rw [Units.isEmbedding_val₀.tendsto_nhds_iff]
-  simp only [Function.comp_def, Units.coe_prod]
-
-theorem hasProd_subtype_of_hasProd_subtype_of_subset {β : Type*} (f : β → ℂ) (S T : Finset β) (hST : S ⊆ T)
-    (a : ℂ) (ha : a ≠ 0) (hf : ∀ b, f b ≠ 0)
-    (h : HasProd (fun x : {x // x ∉ S} => f x) a) :
-    HasProd (fun x : {x // x ∉ T} => f x) (a / ∏ b ∈ T \ S, f b) := by
-  set u : β → ℂˣ := fun b => Units.mk0 (f b) (hf b) with hu
-  have huval : ∀ b, (u b : ℂ) = f b := fun b => rfl
-  set A : ℂˣ := Units.mk0 a ha with hA
-
-  have hS : HasProd (fun x : {x // x ∉ S} => u x) A := by
-    rw [hasProd_units_iff]; (simp only [huval] at h ⊢; exact h)
-  rw [Finset.hasProd_compl_iff] at hS
-
-  set B : ℂˣ := A * (∏ i ∈ S, u i) * (∏ i ∈ T, u i)⁻¹ with hB
-  have hT : HasProd (fun x : {x // x ∉ T} => u x) B := by
-    rw [Finset.hasProd_compl_iff]
-    convert hS using 1
-    rw [hB]; group
-  have hTval := (hasProd_units_iff _ _).mp hT
-  simp only [huval] at hTval
-  convert hTval using 1
-
-  rw [hB, Units.val_mul, Units.val_mul, Units.val_inv_eq_inv_val, Units.coe_prod, Units.coe_prod]
-  simp only [huval, hA, Units.val_mk0]
-  rw [← Finset.prod_sdiff hST]
-  have hne : (∏ x ∈ S, f x) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun b _ => hf b
-  have hne' : (∏ x ∈ T \ S, f x) ≠ 0 := Finset.prod_ne_zero_iff.mpr fun b _ => hf b
-  field_simp
-
 theorem cpow_natCast_pow_neg (N f : ℕ) (hN : 0 < N) (s : ℂ) :
     (((N ^ f : ℕ) : ℂ)) ^ (-s) = ((((N : ℕ) : ℂ)) ^ (-s)) ^ f := by
   rw [Nat.cast_pow, ← Complex.cpow_natCast, ← Complex.cpow_nat_mul]

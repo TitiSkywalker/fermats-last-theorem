@@ -101,19 +101,6 @@ def localCong (n : ℕ) : Subgroup (GL (Fin 2) (v.adicCompletion K)) where
     rw [inv_inv]
     exact (ha.2 i j).1
 
-theorem mem_localCong_iff (n : ℕ) (k : GL (Fin 2) (v.adicCompletion K)) :
-    k ∈ localCong K v n ↔ k ∈ localIntegralSet K v ∧
-    ∀ i j : Fin 2,
-      Valued.v ((k : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j
-          - (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) ≤ WithZero.exp (-(n : ℤ)) ∧
-      Valued.v (((k⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j
-          - (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j) ≤ WithZero.exp (-(n : ℤ)) :=
-  Iff.rfl
-
-theorem localCong_le_localIntegralSet (n : ℕ) :
-    (localCong K v n : Set (GL (Fin 2) (v.adicCompletion K))) ⊆ localIntegralSet K v :=
-  fun _ hk => hk.1
-
 theorem isOpen_setOf_valued_sub_le (n : ℕ) (c : v.adicCompletion K) :
     IsOpen {x : v.adicCompletion K | Valued.v (x - c) ≤ WithZero.exp (-(n : ℤ))} := by
   obtain ⟨t, ht, hvt⟩ := AdelicLevel.exists_valued_eq_exp_neg (K := K) v n

@@ -52,9 +52,6 @@ theorem tw_mul (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (g h : LocalGL3 p) : t
 
 theorem tw_ne_zero (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (g : LocalGL3 p) : tw p χ g ≠ 0 := Units.ne_zero _
 
-theorem tw_inv_char (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (g : LocalGL3 p) : tw p χ⁻¹ g = (tw p χ g)⁻¹ := by
-  simp only [tw, MonoidHom.inv_apply, Units.val_inv_eq_inv_val]
-
 theorem det_upperUnipotent3 (x y z : p.adicCompletion ℚ) :
     Matrix.GeneralLinearGroup.det (upperUnipotent3 x y z : LocalGL3 p) = 1 := by
   apply Units.ext
@@ -130,11 +127,6 @@ noncomputable def untwistLM (lam : Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂ�
     apply Subtype.ext; funext k
     show (tw p χ k)⁻¹ * (c * (f : LocalGL3 p → ℂ) k) = c * ((tw p χ k)⁻¹ * (f : LocalGL3 p → ℂ) k)
     ring
-
-theorem untwistLM_apply (lam : Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ) (hχ : IsLocallyConstant χ)
-    (f : ↥(principalSeries3 p lam)) (g : LocalGL3 p) :
-    ((untwistLM p lam χ hχ f : ↥(principalSeries3 p (fun i => lam i * χ⁻¹))) : LocalGL3 p → ℂ) g =
-      (tw p χ g)⁻¹ * (f : LocalGL3 p → ℂ) g := rfl
 
 theorem isWhittakerFunctional3_comp_untwist (lam : Fin 3 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)) (χ : (p.adicCompletion ℚ)ˣ →* ℂˣ)
     (hχ : IsLocallyConstant χ) (ψ : AddChar (p.adicCompletion ℚ) ℂ)

@@ -120,26 +120,6 @@ theorem optFun_X_some (i : σ) :
     some_single_some, PowerSeries.monomial_zero_eq_C_apply]
   rfl
 
-theorem constantCoeff_optFun (φ : MvPowerSeries (Option σ) R) :
-    PowerSeries.constantCoeff (optFun φ) =
-      MvPowerSeries.killCompl (Function.Embedding.some) φ := by
-  ext d
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_coeff_optFun]
-  change _ = MvPowerSeries.coeff (embDomain Function.Embedding.some d) φ
-  have h : d.optionElim 0 = embDomain Function.Embedding.some d := by
-    ext x
-    cases x with
-    | none => rw [optionElim_apply_none]; exact (embDomain_notin_range _ _ _ (by simp)).symm
-    | some i => rw [optionElim_apply_some]; exact (embDomain_apply_self Function.Embedding.some d i).symm
-  rw [h]
-
-theorem constantCoeff_constantCoeff_optFun (φ : MvPowerSeries (Option σ) R) :
-    MvPowerSeries.constantCoeff (PowerSeries.constantCoeff (optFun φ)) =
-      MvPowerSeries.constantCoeff φ := by
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply,
-    ← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, coeff_coeff_optFun, optionElim_zero,
-    single_zero, MvPowerSeries.coeff_zero_eq_constantCoeff_apply]
-
 def optAlgEquiv : MvPowerSeries (Option σ) R ≃ₐ[R] PowerSeries (MvPowerSeries σ R) :=
   AlgEquiv.ofRingEquiv (f := optRingEquiv) fun r => by
     change optFun (algebraMap R (MvPowerSeries (Option σ) R) r) = _
@@ -165,10 +145,6 @@ theorem finSuccAlgEquiv_X_zero (R : Type*) [CommSemiring R] (n : ℕ) :
 theorem finSuccAlgEquiv_X_succ (R : Type*) [CommSemiring R] (n : ℕ) (i : Fin n) :
     finSuccAlgEquiv R n (MvPowerSeries.X i.succ) = PowerSeries.C (MvPowerSeries.X i) := by
   rw [finSuccAlgEquiv_apply, MvPowerSeries.rename_X, finSuccEquiv_succ, optFun_X_some]
-
-theorem finSuccAlgEquiv_C (R : Type*) [CommSemiring R] (n : ℕ) (r : R) :
-    finSuccAlgEquiv R n (MvPowerSeries.C r) = PowerSeries.C (MvPowerSeries.C r) := by
-  rw [finSuccAlgEquiv_apply, MvPowerSeries.rename_C, optFun_C]
 
 end Transport
 
@@ -257,41 +233,11 @@ theorem sumFun_monomial (m : σ ⊕ τ →₀ ℕ) (r : R) :
     · rw [if_neg hd, if_neg fun h => hd (expE_symm_eq_iff.mp h).1]
   · rw [if_neg he, map_zero, if_neg fun h => he (expE_symm_eq_iff.mp h).2]
 
-theorem expE_single_inl (s : σ) (k : ℕ) :
-    expE (single (Sum.inl s) k : σ ⊕ τ →₀ ℕ) = (single s k, 0) := by
-  classical
-  ext x
-  · rw [fst_sumFinsuppAddEquivProdFinsupp, single_apply, single_apply]
-    simp only [Sum.inl.injEq]
-  · rw [snd_sumFinsuppAddEquivProdFinsupp, single_apply, if_neg Sum.inl_ne_inr]
-    rfl
-
-theorem expE_single_inr (t : τ) (k : ℕ) :
-    expE (single (Sum.inr t) k : σ ⊕ τ →₀ ℕ) = (0, single t k) := by
-  classical
-  ext x
-  · rw [fst_sumFinsuppAddEquivProdFinsupp, single_apply, if_neg Sum.inr_ne_inl]
-    rfl
-  · rw [snd_sumFinsuppAddEquivProdFinsupp, single_apply, single_apply]
-    simp only [Sum.inr.injEq]
-
 theorem sumFun_C (r : R) :
     sumFun (MvPowerSeries.C r : MvPowerSeries (σ ⊕ τ) R) =
       MvPowerSeries.C (MvPowerSeries.C r) := by
   rw [← MvPowerSeries.monomial_zero_eq_C_apply, sumFun_monomial, map_zero, Prod.fst_zero,
     Prod.snd_zero, MvPowerSeries.monomial_zero_eq_C_apply, MvPowerSeries.monomial_zero_eq_C_apply]
-
-theorem sumFun_X_inl (s : σ) :
-    sumFun (MvPowerSeries.X (Sum.inl s) : MvPowerSeries (σ ⊕ τ) R) =
-      MvPowerSeries.C (MvPowerSeries.X s) := by
-  rw [MvPowerSeries.X, sumFun_monomial, expE_single_inl, MvPowerSeries.monomial_zero_eq_C_apply]
-  rfl
-
-theorem sumFun_X_inr (t : τ) :
-    sumFun (MvPowerSeries.X (Sum.inr t) : MvPowerSeries (σ ⊕ τ) R) = MvPowerSeries.X t := by
-  rw [MvPowerSeries.X, sumFun_monomial, expE_single_inr, MvPowerSeries.monomial_zero_eq_C_apply,
-    map_one]
-  rfl
 
 def sumAlgEquiv : MvPowerSeries (σ ⊕ τ) R ≃ₐ[R] MvPowerSeries τ (MvPowerSeries σ R) :=
   AlgEquiv.ofRingEquiv (f := sumRingEquiv) fun r => by
@@ -301,44 +247,9 @@ def sumAlgEquiv : MvPowerSeries (σ ⊕ τ) R ≃ₐ[R] MvPowerSeries τ (MvPowe
 
 @[scoped simp] theorem sumAlgEquiv_apply (φ : MvPowerSeries (σ ⊕ τ) R) : sumAlgEquiv φ = sumFun φ := rfl
 
-theorem sumAlgEquiv_X_inl (s : σ) :
-    sumAlgEquiv (MvPowerSeries.X (Sum.inl s) : MvPowerSeries (σ ⊕ τ) R) =
-      MvPowerSeries.C (MvPowerSeries.X s) :=
-  sumFun_X_inl s
-
-theorem sumAlgEquiv_X_inr (t : τ) :
-    sumAlgEquiv (MvPowerSeries.X (Sum.inr t) : MvPowerSeries (σ ⊕ τ) R) = MvPowerSeries.X t :=
-  sumFun_X_inr t
-
-theorem sumAlgEquiv_C (r : R) :
-    sumAlgEquiv (MvPowerSeries.C r : MvPowerSeries (σ ⊕ τ) R) =
-      MvPowerSeries.C (MvPowerSeries.C r) :=
-  sumFun_C r
-
 end SumSplit
 
 section FinAdd
-
-def finAddAlgEquiv (R : Type*) [CommSemiring R] (m n : ℕ) :
-    MvPowerSeries (Fin (m + n)) R ≃ₐ[R] MvPowerSeries (Fin n) (MvPowerSeries (Fin m) R) :=
-  (MvPowerSeries.renameEquiv R finSumFinEquiv.symm).trans sumAlgEquiv
-
-theorem finAddAlgEquiv_apply (R : Type*) [CommSemiring R] (m n : ℕ)
-    (φ : MvPowerSeries (Fin (m + n)) R) :
-    finAddAlgEquiv R m n φ = sumFun (MvPowerSeries.rename finSumFinEquiv.symm φ) := rfl
-
-theorem finAddAlgEquiv_X_castAdd (R : Type*) [CommSemiring R] (m n : ℕ) (i : Fin m) :
-    finAddAlgEquiv R m n (MvPowerSeries.X (Fin.castAdd n i)) =
-      MvPowerSeries.C (MvPowerSeries.X i) := by
-  rw [finAddAlgEquiv_apply, MvPowerSeries.rename_X, finSumFinEquiv_symm_apply_castAdd, sumFun_X_inl]
-
-theorem finAddAlgEquiv_X_natAdd (R : Type*) [CommSemiring R] (m n : ℕ) (j : Fin n) :
-    finAddAlgEquiv R m n (MvPowerSeries.X (Fin.natAdd m j)) = MvPowerSeries.X j := by
-  rw [finAddAlgEquiv_apply, MvPowerSeries.rename_X, finSumFinEquiv_symm_apply_natAdd, sumFun_X_inr]
-
-theorem finAddAlgEquiv_C (R : Type*) [CommSemiring R] (m n : ℕ) (r : R) :
-    finAddAlgEquiv R m n (MvPowerSeries.C r) = MvPowerSeries.C (MvPowerSeries.C r) := by
-  rw [finAddAlgEquiv_apply, MvPowerSeries.rename_C, sumFun_C]
 
 end FinAdd
 

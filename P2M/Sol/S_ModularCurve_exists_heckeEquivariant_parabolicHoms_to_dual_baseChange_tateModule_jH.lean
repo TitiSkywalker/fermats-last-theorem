@@ -42,9 +42,6 @@ theorem heckeT_comp (ℓ : ℕ) [NeZero ℓ] (f : A →+ B) (φ : H1 M H A) :
   simp only [Subgroup.leftTransversals.diff, toAdd_prod, map_sum, MonoidHom.comp_apply,
     AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd, AddMonoidHom.comp_apply]
 
-theorem diamondRaw_comp (σ : Gamma0 M) (f : A →+ B) (φ : H1 M H A) :
-    diamondRaw M H B σ (f.comp φ) = f.comp (diamondRaw M H A σ φ) := rfl
-
 theorem isParabolicHom_comp (f : A →+ B) (φ : H1 M H A)
     (hφ : ModularCurve.Period.IsParabolicHom (GammaH M H) φ) :
     ModularCurve.Period.IsParabolicHom (GammaH M H) (f.comp φ) := fun γ hγ => by

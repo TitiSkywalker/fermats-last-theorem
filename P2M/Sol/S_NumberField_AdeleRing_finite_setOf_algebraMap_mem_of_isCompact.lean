@@ -98,15 +98,6 @@ theorem finite_setOf_algebraMap_mem_of_isCompact_impl (F : Type) [Field F] [Numb
     {ξ : F | algebraMap F (NumberField.AdeleRing (NumberField.RingOfIntegers F) F) ξ ∈ C}.Finite :=
   finite_setOf_algebraMap_mem F hC
 
-theorem gate_empty (F : Type) [Field F] [NumberField F] :
-    {ξ : F | algebraMap F (AdeleRing (𝓞 F) F) ξ ∈ (∅ : Set (AdeleRing (𝓞 F) F))} = ∅ := by
-  ext ξ; simp
-
-theorem gate_univ_infinite (F : Type) [Field F] [NumberField F] :
-    {ξ : F | algebraMap F (AdeleRing (𝓞 F) F) ξ ∈ (Set.univ : Set (AdeleRing (𝓞 F) F))}.Infinite := by
-  simp only [Set.mem_univ, Set.setOf_true]
-  exact Set.infinite_univ
-
 end M4aP3B.Rows.DiscreteAdele
 
 end

@@ -247,18 +247,6 @@ theorem Jsec_comp {R R' : Type} [CommRing R] [CommRing R'] (ψ : R →+* R') (s 
     · rw [Category.assoc, ← he, ← Category.assoc, hpb.lift_fst, hz, Category.assoc, hy, ← Category.assoc, ← Spec.map_comp]; rfl
     · rw [Category.assoc, Category.assoc, ysec_π, Category.comp_id, show C.ι _ ≫ ProjSpace.π R' N = C.f _ from rfl, hpb.lift_snd]
 
-theorem exists_I₁ :
-    ∃ I₁ : ∀ (R : Type) [CommRing R], (Spec (CommRingCat.of R) ⟶ C.W₀) → Ideal R,
-      (∀ (R R' : Type) [CommRing R] [CommRing R'] (ψ : R →+* R') (s : Spec (CommRingCat.of R) ⟶ C.W₀),
-        I₁ R' (Spec.map (CommRingCat.ofHom ψ) ≫ s) = (I₁ R s).map ψ) ∧
-      (∀ (R : Type) [CommRing R] (s : Spec (CommRingCat.of R) ⟶ C.W₀),
-        I₁ R s = ⊥ ↔ ∀ j : Fin (2 * g + 1), ∃ z : Spec (CommRingCat.of R) ⟶ C.Z s, z ≫ C.ι s = C.ysec s j) := by
-  refine ⟨fun R _ s => ⨆ j, C.Jsec s j, fun R R' _ _ ψ s => ?_, fun R _ s => ?_⟩
-  · rw [Ideal.map_iSup]
-    exact iSup_congr fun j => C.Jsec_comp ψ s j
-  · rw [iSup_eq_bot]
-    exact forall_congr' fun j => C.Jsec_eq_bot_iff s j
-
 def U₂ {R : Type} [CommRing R] (s : Spec (CommRingCat.of R) ⟶ C.W₀) : Set ↥(Spec (CommRingCat.of R)) :=
   {t | ∀ (k : Type) [Field k] [IsAlgClosed k] (x : R →+* k), RingHom.ker x = t.asIdeal →
     Smooth (pullback.snd (C.f s) (Spec.map (CommRingCat.ofHom x))) ∧

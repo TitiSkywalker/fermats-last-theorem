@@ -422,17 +422,6 @@ theorem coi_e : CompleteOrthogonalIdempotents (e hq ε) := by
       rw [ψ₀_e hrat hq hε, if_neg (Ne.symm hb)]
     · intro h; exact absurd (Finset.mem_univ _) h
 
-include hε hsep in
-
-theorem e_mul_eq_of_forall (a : ZMod q) (k k' : K)
-    (h : ψ₀ hrat (pt hq a) k = ψ₀ hrat (pt hq a) k') : e hq ε a * k = e hq ε a * k' := by
-  apply sep₀ hrat hsep
-  intro ψ
-  rw [map_mul, map_mul, ψ₀_e hrat hq hε]
-  by_cases hψ : idxPt hq ψ = a
-  · rw [if_pos hψ, one_mul, one_mul, ← pt_idxPt hq ψ, hψ, h]
-  · rw [if_neg hψ, zero_mul, zero_mul]
-
 end Idempotents
 
 section Values

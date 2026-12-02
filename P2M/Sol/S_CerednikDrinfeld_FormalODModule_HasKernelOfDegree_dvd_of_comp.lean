@@ -78,21 +78,6 @@ theorem hasKernelOfDegree_finrank_of_field {κ : Type} [Field κ] (φ : Series �
   rw [← h1]
   exact (LinearEquiv.finrank_eq e.toLinearEquiv).symm
 
-theorem nontrivial_kerAlgebra_of_field {κ : Type} [Field κ] (φ : Series κ)
-    (hφ0 : ∀ i, MvPowerSeries.constantCoeff (φ i) = 0) : Nontrivial (FormalODModule.KerAlgebra φ) := by
-  have hle : Ideal.span (Set.range φ) ≤ RingHom.ker (MvPowerSeries.constantCoeff : MvPowerSeries (Fin 2) κ →+* κ) :=
-    Ideal.span_le.mpr (by rintro _ ⟨i, rfl⟩; exact hφ0 i)
-  have hne : Ideal.span (Set.range φ) ≠ ⊤ := fun h => by
-    have : (1 : MvPowerSeries (Fin 2) κ) ∈ RingHom.ker (MvPowerSeries.constantCoeff : MvPowerSeries (Fin 2) κ →+* κ) :=
-      hle (h.symm ▸ Submodule.mem_top)
-    rw [RingHom.mem_ker, map_one] at this
-    exact one_ne_zero this
-  refine ⟨⟨0, 1, fun h01 => hne ?_⟩⟩
-  rw [Ideal.eq_top_iff_one, ← Ideal.Quotient.eq_zero_iff_mem]
-  have : (Ideal.Quotient.mk (Ideal.span (Set.range φ)) (1 : MvPowerSeries (Fin 2) κ)) = 1 := map_one _
-  rw [this]
-  exact h01.symm
-
 end HKDDvd
 
 open HKDDvd in

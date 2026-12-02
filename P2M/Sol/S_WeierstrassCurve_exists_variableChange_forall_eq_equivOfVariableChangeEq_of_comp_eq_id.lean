@@ -322,67 +322,6 @@ theorem eval_eq_of_natDegree_le_one {p : k[X]} (hp : p.natDegree ≤ 1) (x : k) 
 
 section VC
 
-noncomputable def toVC (q : kˣ × k × k × k) : VariableChange k :=
-  ⟨q.1⁻¹, -q.2.1 / (q.1 : k) ^ 2, -q.2.2.1 / (q.1 : k) ^ 3,
-    (q.2.2.1 * q.2.1 - (q.1 : k) ^ 2 * q.2.2.2) / (q.1 : k) ^ 5⟩
-
-theorem toVC_injective : Function.Injective (toVC (k := k)) := by
-  rintro ⟨μ, r, σ, t⟩ ⟨μ', r', σ', t'⟩ h
-  have hu : μ⁻¹ = μ'⁻¹ := congrArg VariableChange.u h
-  have hμ : μ = μ' := inv_injective hu
-  subst hμ
-  have h0 : (μ : k) ≠ 0 := μ.ne_zero
-  have hr : -r / (μ : k) ^ 2 = -r' / (μ : k) ^ 2 := congrArg VariableChange.r h
-  have hs : -σ / (μ : k) ^ 3 = -σ' / (μ : k) ^ 3 := congrArg VariableChange.s h
-  have ht : (σ * r - (μ : k) ^ 2 * t) / (μ : k) ^ 5 =
-      (σ' * r' - (μ : k) ^ 2 * t') / (μ : k) ^ 5 := congrArg VariableChange.t h
-  rw [div_left_inj' (pow_ne_zero _ h0), neg_inj] at hr hs
-  subst hr hs
-  rw [div_left_inj' (pow_ne_zero _ h0), sub_right_inj] at ht
-  have htt : t = t' := mul_left_cancel₀ (pow_ne_zero 2 h0) ht
-  subst htt
-  rfl
-
-theorem toVC_smul_eq_of_relations (E : Affine k) {α β μ r σ t : k}
-    (hμ : μ ≠ 0) (hα : α = μ ^ 2) (hβ : β = μ ^ 3)
-    (L1 : 2 * β * σ + E.a₁ * α * β - β ^ 2 * E.a₁ = 0)
-    (L0 : 2 * β * t + E.a₁ * r * β + E.a₃ * β - β ^ 2 * E.a₃ = 0)
-    (M2 : σ ^ 2 + E.a₁ * α * σ - 3 * α ^ 2 * r - E.a₂ * α ^ 2 + β ^ 2 * E.a₂ = 0)
-    (M1 : 2 * σ * t + E.a₁ * (α * t + r * σ) + E.a₃ * σ - 3 * α * r ^ 2 - 2 * E.a₂ * α * r
-      - E.a₄ * α + β ^ 2 * E.a₄ = 0)
-    (M0 : t ^ 2 + E.a₁ * r * t + E.a₃ * t - r ^ 3 - E.a₂ * r ^ 2 - E.a₄ * r - E.a₆
-      + β ^ 2 * E.a₆ = 0) :
-    toVC (Units.mk0 μ hμ, r, σ, t) • (E : WeierstrassCurve k) = E := by
-  subst hα hβ
-  have h3 : μ ^ 3 ≠ 0 := pow_ne_zero 3 hμ
-  have L1' : 2 * σ + E.a₁ * μ ^ 2 - μ ^ 3 * E.a₁ = 0 := by
-    apply mul_left_cancel₀ h3
-    linear_combination L1
-  have L0' : 2 * t + E.a₁ * r + E.a₃ - μ ^ 3 * E.a₃ = 0 := by
-    apply mul_left_cancel₀ h3
-    linear_combination L0
-  have hu : (((Units.mk0 μ hμ)⁻¹)⁻¹ : kˣ) = (μ : k) := by
-    rw [inv_inv, Units.val_mk0]
-  show (⟨(Units.mk0 μ hμ)⁻¹, -r / μ ^ 2, -σ / μ ^ 3, (σ * r - μ ^ 2 * t) / μ ^ 5⟩ :
-    VariableChange k) • (E : WeierstrassCurve k) = E
-  ext
-  · simp only [variableChange_a₁, hu]
-    field_simp
-    linear_combination (-1 : k) * L1'
-  · simp only [variableChange_a₂, hu]
-    field_simp
-    linear_combination M2 - σ * L1'
-  · simp only [variableChange_a₃, hu]
-    field_simp
-    linear_combination -μ ^ 2 * L0' + r * L1'
-  · simp only [variableChange_a₄, hu]
-    field_simp
-    linear_combination μ ^ 2 * M1 - 2 * r * M2 - σ * μ ^ 2 * L0' - (μ ^ 2 * t - 2 * r * σ) * L1'
-  · simp only [variableChange_a₆, hu]
-    field_simp
-    linear_combination μ ^ 4 * M0 - μ ^ 2 * r * M1 + r ^ 2 * M2
-      + r * (μ ^ 2 * t - σ * r) * L1' - μ ^ 2 * (μ ^ 2 * t - σ * r) * L0'
-
 end VC
 
 section Points

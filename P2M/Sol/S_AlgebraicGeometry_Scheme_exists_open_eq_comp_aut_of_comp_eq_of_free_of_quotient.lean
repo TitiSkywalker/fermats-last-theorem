@@ -140,62 +140,8 @@ theorem finite (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algeb
     ⟨coord σ hσ S hinj hfix b, by
       have := congrArg (fun f => f b) (cocoord_coord σ hσ S hS hinj hfix); simpa using this⟩)
 
-theorem projective (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hinj : Function.Injective (algebraMap A₀ A)) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : Module.Projective A₀ A :=
-  Module.Projective.of_split (coord σ hσ S hinj hfix) (cocoord A₀ S) (cocoord_coord σ hσ S hS hinj hfix)
-
 noncomputable def ψ (S : Finset (A × A)) : (G → A) →ₗ[A₀] A ⊗[A₀] A :=
   ∑ g : G, ∑ p ∈ S, ((TensorProduct.mk A₀ A A).flip p.2).comp ((LinearMap.mulRight A₀ (σ g p.1)).comp (LinearMap.proj g))
-
-theorem ψ_apply (S : Finset (A × A)) (c : G → A) : ψ σ S c = ∑ g : G, ∑ p ∈ S, (c g * σ g p.1) ⊗ₜ[A₀] p.2 := by
-  simp [ψ, LinearMap.coe_sum]
-
-theorem φ_ψ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (c : G → A) : φ σ hσ (ψ σ S c) = c := by
-  funext k
-  rw [ψ_apply]
-  simp only [φ_apply, map_sum, m_tmul]
-  have : ∀ g : G, ∑ p ∈ S, c g * σ g p.1 * σ k p.2 = c g * (if g = k then 1 else 0) := by
-    intro g
-    have h1 := congrArg (σ g) (hS (g⁻¹ * k))
-    rw [map_sum] at h1
-    simp only [RingEquiv.map_mul, ← σ_mul_apply, mul_inv_cancel_left, inv_mul_eq_one] at h1
-    have h2 : σ g (if g = k then 1 else 0) = if g = k then 1 else 0 := by split_ifs <;> simp
-    rw [h2] at h1
-    rw [← h1, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun p _ => by ring
-  simp only [this, mul_ite, mul_one, mul_zero]
-  simp [Finset.sum_ite_eq, Finset.sum_ite_eq']
-
-theorem ψ_φ (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (t : A ⊗[A₀] A) : ψ σ S (φ σ hσ t) = t := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-  | tmul a b =>
-    rw [ψ_apply]
-    simp only [φ_apply, m_tmul]
-    rw [Finset.sum_comm]
-    have : ∀ p ∈ S, ∑ g : G, (a * σ g b * σ g p.1) ⊗ₜ[A₀] p.2 = a ⊗ₜ[A₀] (algebraMap A₀ A (tr σ hfix (b * p.1)) * p.2) := by
-      intro p _
-      rw [← TensorProduct.sum_tmul]
-      have : ∑ g : G, a * σ g b * σ g p.1 = (tr σ hfix (b * p.1)) • a := by
-        rw [Algebra.smul_def, algebraMap_tr, Tr, mul_comm, Finset.mul_sum]
-        exact Finset.sum_congr rfl fun g _ => by rw [map_mul]; ring
-      rw [this, TensorProduct.smul_tmul, Algebra.smul_def]
-    rw [Finset.sum_congr rfl this, ← TensorProduct.tmul_sum, recon σ S hS hfix b]
-
-noncomputable def galois (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : A ⊗[A₀] A ≃ₗ[A₀] (G → A) :=
-  LinearEquiv.ofLinear ((φ σ hσ : A ⊗[A₀] A →ₐ[A₀] (G → A)) : A ⊗[A₀] A →ₗ[A₀] (G → A)) (ψ σ S)
-    (LinearMap.ext fun c => φ_ψ σ hσ S hS c)
-    (LinearMap.ext fun t => ψ_φ σ hσ S hS hfix t)
-
-theorem galois_apply (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A))
-    (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0)
-    (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) (t : A ⊗[A₀] A) :
-    galois σ hσ S hS hfix t = φ σ hσ t := rfl
-
-theorem φ_injective (hσ : ∀ (g : G) (r : A₀), σ g (algebraMap A₀ A r) = algebraMap A₀ A r) (S : Finset (A × A)) (hS : ∀ h : G, ∑ p ∈ S, p.1 * σ h p.2 = if h = 1 then 1 else 0) (hfix : ∀ a : A, (∀ g : G, σ g a = a) → a ∈ Set.range (algebraMap A₀ A)) : Function.Injective (φ σ hσ) := by
-  intro x y hxy
-  have := congrArg (ψ (A₀ := A₀) σ S) hxy
-  rwa [ψ_φ σ hσ S hS hfix, ψ_φ σ hσ S hS hfix] at this
 
 end Main
 

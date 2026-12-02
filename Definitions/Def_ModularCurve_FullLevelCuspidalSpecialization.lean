@@ -75,39 +75,10 @@ variable
       (1 : ℚ_[lam]) ⊗ₜ Φ p.1 p.2 (red (eInv (ratCoord q M' lam Ψ p.1 v)) (c p.2)) :=
   rfl
 
-theorem cuspidalSpecialization_apply' (v : RationalTateModule lam (Jac q M')) :
-    cuspidalSpecialization q M' lam k Ψ eC Vinv eInv red c Φ v =
-      componentSpecialization q M' lam k Ψ Vinv eInv red c Φ (eC v) :=
-  rfl
-
 @[simp] theorem cuspidalSpecialization_apply (v : RationalTateModule lam (Jac q M')) (p : Idx q × T) :
     cuspidalSpecialization q M' lam k Ψ eC Vinv eInv red c Φ v p =
       (1 : ℚ_[lam]) ⊗ₜ Φ p.1 p.2 (red (eInv (ratCoord q M' lam Ψ p.1 (eC v))) (c p.2)) :=
   rfl
-
-theorem proj_comp_cuspidalSpecialization (p : Idx q × T) :
-    LinearMap.proj p ∘ₗ cuspidalSpecialization q M' lam k Ψ eC Vinv eInv red c Φ =
-      TensorProduct.mk ℚ_[lam] ℚ_[lam]
-          (RationalTateModule lam (AlgebraicCurve.Pic0 k (DrinfeldCurve.drinfeldFunctionField q k))) 1 ∘ₗ
-        Φ p.1 p.2 ∘ₗ LinearMap.proj (c p.2) ∘ₗ red ∘ₗ eInv ∘ₗ ratCoord q M' lam Ψ p.1 ∘ₗ eC :=
-  rfl
-
-theorem cuspidalSpecialization_apply_eq_of_apply_eq (v w : RationalTateModule lam (Jac q M'))
-    (h : eC v = eC w) :
-    cuspidalSpecialization q M' lam k Ψ eC Vinv eInv red c Φ v =
-      cuspidalSpecialization q M' lam k Ψ eC Vinv eInv red c Φ w :=
-  congrArg (componentSpecialization q M' lam k Ψ Vinv eInv red c Φ) h
-
-theorem cuspidalSpecialization_apply_of_apply_eq_self (v : RationalTateModule lam (Jac q M'))
-    (hv : eC v = v) :
-    cuspidalSpecialization q M' lam k Ψ eC Vinv eInv red c Φ v =
-      componentSpecialization q M' lam k Ψ Vinv eInv red c Φ v :=
-  congrArg (componentSpecialization q M' lam k Ψ Vinv eInv red c Φ) hv
-
-theorem cuspidalSpecialization_apply_eq_zero_of_apply_eq_zero (v : RationalTateModule lam (Jac q M'))
-    (hv : eC v = 0) : cuspidalSpecialization q M' lam k Ψ eC Vinv eInv red c Φ v = 0 :=
-  (congrArg (componentSpecialization q M' lam k Ψ Vinv eInv red c Φ) hv).trans
-    (LinearMap.map_zero _)
 
 theorem componentSpecialization_apply_eq_zero_iff (v : RationalTateModule lam (Jac q M')) :
     componentSpecialization q M' lam k Ψ Vinv eInv red c Φ v = 0 ↔

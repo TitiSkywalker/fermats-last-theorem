@@ -67,11 +67,6 @@ theorem mem_annSubgroup (a w : 𝔸f) :
 theorem coe_annSubgroup (a : 𝔸f) :
     (annSubgroup ψf a : Set 𝔸f) = (fun x => a * x) ⁻¹' {w | ∀ z ∈ 𝒪, ψf (w * z) = 1} := rfl
 
-theorem coe_annSubgroup_one :
-    (annSubgroup ψf 1 : Set 𝔸f) = {w | ∀ z ∈ 𝒪, ψf (w * z) = 1} := by
-  ext w
-  simp only [SetLike.mem_coe, mem_annSubgroup, one_mul, Set.mem_setOf_eq]
-
 theorem preimage_mul_eq_image_mul {a b : 𝔸f} (hab : a * b = 1) (E : Set 𝔸f) :
     (fun x => a * x) ⁻¹' E = (fun x => b * x) '' E := by
   have hba : b * a = 1 := by rw [mul_comm]; exact hab

@@ -211,9 +211,6 @@ theorem mapDomain_πR (D : Divisor k (modularFunctionFieldFullC k (N * q))) :
       (Divisor.congr (equivOfEq hR).toRingEquiv (commutes_toRingEquiv (equivOfEq hR))).symm D :=
   (congr_symm_eq_mapDomain _ _ D).symm
 
-theorem πC_injective : Function.Injective (πC hE) :=
-  (Place.congrEquiv _ _).symm.injective
-
 theorem gen_alpha
     {ρ : Place ℚ̄ (modularFunctionFieldBar N) → Place k (modularFunctionFieldFullC k N)}
     (hρ : IsPlaceReductionAlong A π N ρ)

@@ -78,10 +78,6 @@ theorem globalPoints_mul_mem_slab_iff {d₁ d₂ : ℝ} (γ : Matrix.GeneralLine
   simp only [slab, Set.mem_setOf_eq, map_mul, NumberField.TateGlobal.ideleNorm_mul,
     AutomorphicForm.ideleNorm_det_globalPoints, one_mul]
 
-theorem preimage_slab {d₁ d₂ : ℝ} (γ : Matrix.GeneralLinearGroup (Fin 2) F) :
-    (fun g => globalPoints (𝓞 F) F γ * g) ⁻¹' slab F d₁ d₂ = slab F d₁ d₂ := by
-  ext g; exact globalPoints_mul_mem_slab_iff F γ g
-
 theorem globalPoints_unipotentGL2 (β : F) :
     globalPoints (𝓞 F) F (unipotentGL2 β) = unipotentGL2 (algebraMap F (AdeleRing (𝓞 F) F) β) := by
   apply Units.ext
@@ -91,15 +87,6 @@ theorem globalPoints_unipotentGL2 (β : F) :
 
 theorem enorm_coe_real_of_nonneg {r : ℝ} (hr : 0 ≤ r) : ‖(r : ℂ)‖ₑ = ENNReal.ofReal r := by
   rw [enorm_eq_nnnorm, Complex.nnnorm_real, ← enorm_eq_nnnorm, Real.enorm_eq_ofReal hr]
-
-theorem mul_le_sq_add_sq (a b : ℝ≥0∞) : a * b ≤ a ^ 2 + b ^ 2 := by
-  rcases le_total a b with h | h
-  · calc a * b ≤ b * b := mul_le_mul_left h b
-      _ = b ^ 2 := (sq b).symm
-      _ ≤ a ^ 2 + b ^ 2 := le_add_self
-  · calc a * b ≤ a * a := mul_le_mul_right h a
-      _ = a ^ 2 := (sq a).symm
-      _ ≤ a ^ 2 + b ^ 2 := le_self_add
 
 theorem ofReal_sq_norm (z : ℂ) : ENNReal.ofReal (‖z‖ ^ 2) = ‖z‖ₑ ^ 2 := by
   rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm_eq_enorm]

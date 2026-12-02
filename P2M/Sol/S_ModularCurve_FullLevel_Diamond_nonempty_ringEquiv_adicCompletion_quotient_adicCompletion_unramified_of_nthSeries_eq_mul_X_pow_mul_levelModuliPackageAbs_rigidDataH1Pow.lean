@@ -140,29 +140,6 @@ theorem CompBC.minimalPrime_le_pow_of_isDomain_adicCompletion
   intro a ha
   exact (hkerP a).mp (by rw [← RingHom.mem_ker, heq]; exact ha) n
 
-theorem CompBC.minimalPrime_le_of_isDomain_adicCompletion
-    (S : Type*) [CommRing S] [IsNoetherianRing S]
-    (𝔮 : Ideal S) (h𝔮 : 𝔮 ∈ minimalPrimes S) (x : Ideal S) [x.IsMaximal] (hle : 𝔮 ≤ x)
-    (hdom : IsDomain (AdicCompletion x S)) (Q : Ideal S) [Q.IsPrime] (hQ : Q ≤ x) : 𝔮 ≤ Q := by
-  classical
-  intro a ha
-  have hall : ∀ n : ℕ, a ∈ x ^ n := fun n => CompBC.minimalPrime_le_pow_of_isDomain_adicCompletion S 𝔮 h𝔮 x hle hdom n ha
-  haveI : IsNoetherianRing (Localization.AtPrime x) := IsLocalization.isNoetherianRing x.primeCompl _ inferInstance
-  have hloc : algebraMap S (Localization.AtPrime x) a = 0 := by
-    have hmem : algebraMap S (Localization.AtPrime x) a ∈ ⨅ n : ℕ, (IsLocalRing.maximalIdeal (Localization.AtPrime x)) ^ n • (⊤ : Submodule (Localization.AtPrime x) (Localization.AtPrime x)) := by
-      rw [Submodule.mem_iInf]; intro n
-      rw [Ideal.smul_eq_mul, Ideal.mul_top]
-      have : Ideal.map (algebraMap S (Localization.AtPrime x)) (x ^ n) ≤ (IsLocalRing.maximalIdeal (Localization.AtPrime x)) ^ n := by
-        rw [Ideal.map_pow, Localization.AtPrime.map_eq_maximalIdeal]
-      exact this (Ideal.mem_map_of_mem _ (hall n))
-    have hK := Ideal.iInf_pow_smul_eq_bot_of_le_jacobson (M := Localization.AtPrime x) (IsLocalRing.maximalIdeal (Localization.AtPrime x))
-      (by rw [IsLocalRing.jacobson_eq_maximalIdeal ⊥ bot_ne_top])
-    rw [hK] at hmem
-    exact hmem
-  obtain ⟨⟨s, hs⟩, hsa⟩ := (IsLocalization.map_eq_zero_iff x.primeCompl (Localization.AtPrime x) a).mp hloc
-  have : s * a ∈ Q := by rw [hsa]; exact zero_mem _
-  exact ((inferInstance : Q.IsPrime).mem_or_mem this).resolve_left (fun h => hs (hQ h))
-
 theorem CompBC.exists_adicCompletion_ringEquiv_map_of_surjective_of_isDomain
     (B : Type) [CommRing B] [IsNoetherianRing B] (T : Type) [CommRing T] (θ : B →+* T) (hθ : Function.Surjective θ)
     (𝔪 : Ideal B) [𝔪.IsMaximal] (hdom : IsDomain (AdicCompletion 𝔪 B))

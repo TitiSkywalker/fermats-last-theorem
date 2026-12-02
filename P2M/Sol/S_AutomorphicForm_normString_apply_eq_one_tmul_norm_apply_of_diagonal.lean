@@ -25,10 +25,6 @@ local notation "E" => L ⊗[K] A
 theorem sigmaTensor_tmul (τ : L ≃ₐ[K] L) (l : L) (x : A) :
     AutomorphicForm.sigmaTensor K L A τ (l ⊗ₜ x) = τ l ⊗ₜ x := rfl
 
-theorem sigmaTensor_one_tmul (τ : L ≃ₐ[K] L) (x : A) :
-    AutomorphicForm.sigmaTensor K L A τ ((1 : L) ⊗ₜ x) = (1 : L) ⊗ₜ x := by
-  rw [sigmaTensor_tmul, map_one]
-
 theorem sigmaTensor_alg_one (x : E) : AutomorphicForm.sigmaTensor K L A 1 x = x := by
   induction x using TensorProduct.induction_on with
   | zero => simp
@@ -80,9 +76,6 @@ include hgen
 theorem orderOf_eq_finrank : orderOf σ = Module.finrank K L := by
   rw [orderOf_eq_card_of_forall_mem_zpowers hgen, IsGalois.card_aut_eq_finrank]
 
-theorem pow_finrank_eq_one : σ ^ Module.finrank K L = 1 := by
-  rw [← orderOf_eq_finrank K L σ hgen]; exact pow_orderOf_eq_one σ
-
 theorem prod_range_iterate_eq_prod_univ (x : E) :
     ∏ i ∈ Finset.range (Module.finrank K L), (⇑(AutomorphicForm.sigmaTensor K L A σ))^[i] x =
       ∏ τ : L ≃ₐ[K] L, AutomorphicForm.sigmaTensor K L A τ x := by
@@ -101,18 +94,6 @@ theorem prod_range_iterate_eq_one_tmul_norm (x : E) :
     ∏ i ∈ Finset.range (Module.finrank K L), (⇑(AutomorphicForm.sigmaTensor K L A σ))^[i] x =
       (1 : L) ⊗ₜ[K] Algebra.norm A x := by
   rw [prod_range_iterate_eq_prod_univ K L A σ hgen, one_tmul_norm_eq_prod_univ]
-
-theorem sigmaTensor_iterate_finrank (x : E) :
-    (⇑(AutomorphicForm.sigmaTensor K L A σ))^[Module.finrank K L] x = x := by
-  rw [sigmaTensor_iterate, pow_finrank_eq_one K L σ hgen, sigmaTensor_alg_one]
-
-theorem mem_range_of_fixed (l : L) (hl : σ l = l) : l ∈ (algebraMap K L).range := by
-  rw [RingHom.mem_range, ← Set.mem_range, IsGalois.mem_range_algebraMap_iff_fixed]
-  intro f
-  have hf : f ∈ Subgroup.zpowers σ := hgen f
-  have hstab : Subgroup.zpowers σ ≤ MulAction.stabilizer (L ≃ₐ[K] L) l :=
-    Subgroup.zpowers_le.2 (by rw [MulAction.mem_stabilizer_iff]; exact hl)
-  exact hstab hf
 
 end Norm
 
@@ -146,16 +127,6 @@ theorem P_succ (δ : GL (Fin 2) E) (k : ℕ) :
 
 theorem normString_eq_P (δ : GL (Fin 2) E) :
     AutomorphicForm.normString K L A σ δ = P K L A σ δ (Module.finrank K L) := rfl
-
-theorem mul_P_eq (δ t : GL (Fin 2) E) (h : t * δ = δ * AutomorphicForm.sigmaGL K L A σ t) (k : ℕ) :
-    t * P K L A σ δ k = P K L A σ δ k * (⇑(AutomorphicForm.sigmaGL K L A σ))^[k] t := by
-  induction k with
-  | zero => simp [P]
-  | succ k ih =>
-      have hk : (⇑(AutomorphicForm.sigmaGL K L A σ))^[k] t * (⇑(AutomorphicForm.sigmaGL K L A σ))^[k] δ =
-          (⇑(AutomorphicForm.sigmaGL K L A σ))^[k] δ * (⇑(AutomorphicForm.sigmaGL K L A σ))^[k + 1] t := by
-        rw [← iterate_map_mul, h, iterate_map_mul, Function.iterate_succ_apply]
-      rw [P_succ, ← mul_assoc, ih, mul_assoc, hk, ← mul_assoc]
 
 theorem P_apply (δ : GL (Fin 2) (L ⊗[K] A))
     (h10 : (δ : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 0 = 0) (h01 : (δ : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 1 = 0)
@@ -200,43 +171,6 @@ theorem normString_apply (δ : GL (Fin 2) (L ⊗[K] A))
   rw [normString_eq_P]
   exact ⟨p10, p01, by rw [p00, prod_range_iterate_eq_one_tmul_norm K L A σ hgen],
     by rw [p11, prod_range_iterate_eq_one_tmul_norm K L A σ hgen]⟩
-
-theorem normString_eq_toTensorGL (δ : GL (Fin 2) (L ⊗[K] A))
-    (h10 : (δ : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 1 0 = 0) (h01 : (δ : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) 0 1 = 0) :
-    ∃ γ : GL (Fin 2) A, (γ : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 ∧ (γ : Matrix (Fin 2) (Fin 2) A) 0 1 = 0 ∧
-      (γ : Matrix (Fin 2) (Fin 2) A) 0 0 = Algebra.norm A ((δ : Matrix (Fin 2) (Fin 2) E) 0 0) ∧
-      (γ : Matrix (Fin 2) (Fin 2) A) 1 1 = Algebra.norm A ((δ : Matrix (Fin 2) (Fin 2) E) 1 1) ∧
-      AutomorphicForm.normString K L A σ δ = AutomorphicForm.toTensorGL K L A γ := by
-
-  have hd : (δ : Matrix (Fin 2) (Fin 2) E) * ((δ⁻¹ : GL (Fin 2) E) : Matrix (Fin 2) (Fin 2) E) = 1 := by
-    rw [← Units.val_mul, mul_inv_cancel, Units.val_one]
-  have h00 := congrFun (congrFun hd 0) 0
-  have h11 := congrFun (congrFun hd 1) 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, h01, h10, zero_mul, add_zero, zero_add, Matrix.one_apply_eq] at h00 h11
-  have hu0 : IsUnit ((δ : Matrix (Fin 2) (Fin 2) E) 0 0) := IsUnit.of_mul_eq_one _ h00
-  have hu1 : IsUnit ((δ : Matrix (Fin 2) (Fin 2) E) 1 1) := IsUnit.of_mul_eq_one _ h11
-  have hn0 : IsUnit (Algebra.norm A ((δ : Matrix (Fin 2) (Fin 2) E) 0 0)) := hu0.map (Algebra.norm A (S := L ⊗[K] A))
-  have hn1 : IsUnit (Algebra.norm A ((δ : Matrix (Fin 2) (Fin 2) E) 1 1)) := hu1.map (Algebra.norm A (S := L ⊗[K] A))
-  obtain ⟨a, ha⟩ := hn0
-  obtain ⟨b, hb⟩ := hn1
-  let γ : GL (Fin 2) A :=
-    { val := !![(a : A), 0; 0, (b : A)]
-      inv := !![((a⁻¹ : Aˣ) : A), 0; 0, ((b⁻¹ : Aˣ) : A)]
-      val_inv := by
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-      inv_val := by
-        ext i j
-        fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] }
-  obtain ⟨p10, p01, p00, p11⟩ := normString_apply K L A σ hgen δ h10 h01
-  refine ⟨γ, rfl, rfl, ha, hb, ?_⟩
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  change _ = (1 : L) ⊗ₜ ((γ : Matrix (Fin 2) (Fin 2) A) i j)
-  fin_cases i <;> fin_cases j
-  · change _ = (1 : L) ⊗ₜ (a : A); rw [ha]; exact p00
-  · change _ = (1 : L) ⊗ₜ (0 : A); rw [TensorProduct.tmul_zero]; exact p01
-  · change _ = (1 : L) ⊗ₜ (0 : A); rw [TensorProduct.tmul_zero]; exact p10
-  · change _ = (1 : L) ⊗ₜ (b : A); rw [hb]; exact p11
 
 end NormString
 

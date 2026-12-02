@@ -18,9 +18,6 @@ def grading (n : ℕ) : AddSubgroup (Π i, A i) where
   zero_mem' i := zero_mem _
   neg_mem' ha i := neg_mem (ha i)
 
-variable {A σ 𝒜} in
-lemma mem_grading {n : ℕ} {a : Π i, A i} : a ∈ grading A σ 𝒜 n ↔ ∀ i, a i ∈ 𝒜 i n := Iff.rfl
-
 lemma single_mem_grading {n : ℕ} (i : ι') {x : A i} (hx : x ∈ 𝒜 i n) :
     Pi.single i x ∈ grading A σ 𝒜 n := by
   intro k

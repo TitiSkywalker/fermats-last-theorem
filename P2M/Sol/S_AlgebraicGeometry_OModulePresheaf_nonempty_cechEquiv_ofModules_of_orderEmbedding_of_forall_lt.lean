@@ -154,8 +154,6 @@ def coverOn : (U : Scheme.{u}).OrderedAffineCover where
     obtain ⟨i, hi⟩ := hx
     exact Opens.mem_iSup.mpr ⟨i, hi⟩
 
-theorem coverOn_U (i : K.ι) : (coverOn π K U hUa).U i = U.ι ⁻¹ᵁ K.U i := rfl
-
 theorem image_inter {n : ℕ} (s : (coverOn π K U hUa).Idx n) :
     U.ι ''ᵁ ((coverOn π K U hUa).inter s) = U ⊓ K.inter ⟨s.1, s.2⟩ := by
   show U.ι ''ᵁ (⨅ j, U.ι ⁻¹ᵁ K.U (s.1 j)) = U ⊓ ⨅ j, K.U (s.1 j)
@@ -211,9 +209,6 @@ variable {V : Scheme.{u}} (K K' : V.OrderedAffineCover) (e : K.ι ↪o K'.ι) (j
   (hj₀ : ∀ j : K'.ι, j = j₀ ∨ j ∈ Set.range e) (hlt : ∀ i, e i < j₀)
 
 def idxE (n : ℕ) (s : K.Idx n) : K'.Idx n := ⟨e ∘ s.1, e.strictMono.comp s.2⟩
-
-theorem idxE_face {n : ℕ} (s : K.Idx (n + 1)) (j : Fin (n + 2)) :
-    idxE K K' e n (K.face s j) = K'.face (idxE K K' e (n + 1) s) j := rfl
 
 theorem idxE_injective (n : ℕ) : Function.Injective (idxE K K' e n) := fun _ _ h =>
   Subtype.ext (funext fun k => e.injective (congrFun (congrArg Subtype.val h) k))
@@ -368,11 +363,6 @@ variable {R : Type u} [CommRing R] {V : Scheme.{u}} (π : V ⟶ Spec (.of R)) [I
   (j₀ : K'.ι) (hj₀ : ∀ j : K'.ι, j = j₀ ∨ j ∈ Set.range e) (hlt : ∀ i, e i < j₀)
 
 local notation "𝓕" => OModulePresheaf.ofModules π M
-
-theorem cochain_congr' {W : Scheme.{u}} {ρ : W ⟶ Spec (.of R)} (G : OModulePresheaf ρ) {L : W.OrderedAffineCover}
-    {n : ℕ} (c : G.cochain L n) {t t' : L.Idx n} (htt : t = t') {A : W.Opens} (h : A ≤ L.inter t)
-    (h' : A ≤ L.inter t') : G.res h (c t) = G.res h' (c t') := by
-  subst htt; rfl
 
 theorem res_dcongr {α : Type u} (β : α → V.Opens) (c : ∀ a, (𝓕).obj (β a)) {a₁ a₂ : α} (h12 : a₁ = a₂)
     {A : V.Opens} (h₁ : A ≤ β a₁) (h₂ : A ≤ β a₂) : (𝓕).res h₁ (c a₁) = (𝓕).res h₂ (c a₂) := by

@@ -71,10 +71,6 @@ theorem const_mem_fieldOver (c : ↥(coeffSubring A K)) :
     CharPReduction.constSeries (coeffSubring A K) c ∈ fieldOver (1 * q) K :=
   Subfield.subset_closure (Or.inl ⟨⟨(c : Qb), c.2.2⟩, rfl⟩)
 
-theorem const_mem_lambdaFieldOver (c : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) c ∈ lambdaFieldOver q K :=
-  Subfield.subset_closure (Or.inl ⟨⟨(c : Qb), c.2.2⟩, rfl⟩)
-
 theorem modularEval_mem_fieldOver (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
     modularEval (1 * q) (coeffSubring A K) p ∈ fieldOver (1 * q) K := by
   induction p using MvPolynomial.induction_on with
@@ -90,21 +86,6 @@ theorem modularEval_mem_fieldOver (p : MvPolynomial (Fin 2) ↥(coeffSubring A K
     · exact Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
     · exact Subfield.subset_closure (Or.inr (Set.mem_insert_of_mem _ (Set.mem_singleton _)))
 
-theorem lambdaEval_mem_lambdaFieldOver (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
-    lambdaEval q (coeffSubring A K) p ∈ lambdaFieldOver q K := by
-  induction p using MvPolynomial.induction_on with
-  | C c =>
-    rw [lambdaEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
-    exact const_mem_lambdaFieldOver q A K c
-  | add p p' hp hp' => rw [map_add]; exact add_mem hp hp'
-  | mul_X p i hp =>
-    rw [map_mul]
-    refine mul_mem hp ?_
-    rw [lambdaEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X]
-    fin_cases i
-    · exact lambdaModC_mem_lambdaFieldOver q K
-    · exact lambdaNModC_mem_lambdaFieldOver q K
-
 theorem R₀_le_fieldOver [CharP k q] : R₀ q A red a K ≤ (fieldOver (1 * q) K).toSubring := by
   rintro f ⟨r, s, hs, hfs⟩
   have hs0 : modularEval (1 * q) (coeffSubring A K) s ≠ 0 := fun h0 =>
@@ -119,28 +100,6 @@ omit [Fact q.Prime] in
 theorem qExpand_algebraMap (N : ℕ) [NeZero N] (c : Qb) :
     qExpand Qb N (algebraMap Qb LQ c) = algebraMap Qb LQ c := by
   rw [ModularCurve.algebraMap_laurentSeries_eq_single, qExpand_single, mul_zero]
-
-omit [Fact q.Prime] in
-
-theorem jLambda_Qb :
-    qExpand Qb 2 (jqModC Qb) * lambdaModC Qb ^ 2 * (16 * lambdaModC Qb - 1) ^ 2
-      = (256 * lambdaModC Qb ^ 2 - 16 * lambdaModC Qb + 1) ^ 3 := by
-  have h := congrArg (laurentMap (algebraMap ℚ Qb)) ModularCurve.qExpand_two_jq_mul_lambdaModC_sq
-  have hj : laurentMap (algebraMap ℚ Qb) jq = jqModC Qb := by
-    rw [← jqModC_rat]; exact map_jqModC (algebraMap ℚ Qb)
-  have hμ : laurentMap (algebraMap ℚ Qb) (lambdaModC ℚ) = lambdaModC Qb := by
-    rw [lambdaModC, lambdaModC, laurentMap_laurentMap]
-    exact congrArg (fun g => laurentMap g lambdaInt) (RingHom.ext_int _ _)
-  simpa only [map_mul, map_pow, map_sub, map_add, map_one, laurentMap_qExpand, hj, hμ, map_ofNat] using h
-
-theorem jLambda_Qb_q :
-    qExpand Qb 2 (jqNModC Qb (1 * q)) * lambdaNModC Qb q ^ 2 * (16 * lambdaNModC Qb q - 1) ^ 2
-      = (256 * lambdaNModC Qb q ^ 2 - 16 * lambdaNModC Qb q + 1) ^ 3 := by
-  have h := congrArg (qExpand Qb q) (jLambda_Qb)
-  have hj : qExpand Qb q (qExpand Qb 2 (jqModC Qb)) = qExpand Qb 2 (jqNModC Qb (1 * q)) := by
-    rw [jqNModC, qExpand_qExpand, qExpand_qExpand]
-    exact qExpand_congr (by ring) _
-  simpa only [map_mul, map_pow, map_sub, map_add, map_one, map_ofNat, hj, lambdaNModC] using h
 
 end FieldFacts
 
@@ -236,13 +195,6 @@ theorem mem_rootFinset_of_level_two_value
     · right; right
       have h' := pow_eq_zero_iff (n := 2) (by norm_num) |>.mp h
       exact eq_inv_of_mul_eq_one_left (by linear_combination h')
-
-theorem card_rootFinset_le
-    {k : Type*} [Field k] [DecidableEq k] (a l : k) :
-    (if a = 0 then ({l, 16⁻¹ - l} : Finset k) else {-16⁻¹, 8⁻¹, 32⁻¹}).card ≤ (if a = 0 then 2 else 3) := by
-  split_ifs
-  · exact Finset.card_le_two
-  · exact (Finset.card_le_three)
 
 theorem isUnit_subring_iff {F : Type*} [Field F] (S : Subring F) (x : ↥S) :
     IsUnit x ↔ (x : F) ≠ 0 ∧ (x : F)⁻¹ ∈ S := by
@@ -603,12 +555,6 @@ theorem hasVal_inv (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l) {f : LQ} {v : k} (hf 
 theorem inv_mem_SL_of_hasVal (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l) {f : LQ} {v : k}
     (hf : HasVal q A red l K f v) (hv : v ≠ 0) : f⁻¹ ∈ SL q A red l K :=
   mem_SL_of_hasVal red l K (hasVal_inv red l K hq2 hl2 hf hv)
-
-theorem ne_zero_of_hasVal (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l) {f : LQ} {v : k}
-    (hf : HasVal q A red l K f v) (hv : v ≠ 0) : f ≠ 0 := by
-  obtain ⟨r, s, hs, hfs, hvs⟩ := hf
-  have hr : pev q red l K r ≠ 0 := by rw [← hvs]; exact mul_ne_zero hv hs
-  rintro rfl; rw [zero_mul] at hfs; exact lev_ne_zero red l K hq2 hl2 r hr hfs.symm
 
 theorem isUnit_of_hasVal (hq2 : q ≠ 2) (hl2 : l ^ (q ^ 2) = l) {f : LQ} {v : k}
     (hf : HasVal q A red l K f v) (hv : v ≠ 0) (hfm : f ∈ SL q A red l K) :

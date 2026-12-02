@@ -45,17 +45,6 @@ theorem mul_mem_pow_smul_top {n : ℕ} (z : Bh) {t : Bh} (ht : t ∈ (I ^ n • 
     change z * (x + y) ∈ _
     rw [mul_add]; exact add_mem hx hy
 
-theorem mul_mem_pow_smul_top_add {a b : ℕ} {u t : Bh} (hu : u ∈ (I ^ a • ⊤ : Submodule B Bh))
-    (ht : t ∈ (I ^ b • ⊤ : Submodule B Bh)) : u * t ∈ (I ^ (a + b) • ⊤ : Submodule B Bh) := by
-  refine Submodule.smul_induction_on (p := fun u => u * t ∈ (I ^ (a + b) • ⊤ : Submodule B Bh)) hu ?_ ?_
-  · intro r hr m _
-    change (r • m) * t ∈ _
-    rw [smul_mul_assoc, pow_add, Submodule.mul_smul]
-    exact Submodule.smul_mem_smul hr (mul_mem_pow_smul_top I m ht)
-  · intro x y hx hy
-    change (x + y) * t ∈ _
-    rw [add_mul]; exact add_mem hx hy
-
 theorem mul_mem_smul_top (z : Bh) {t : Bh} (ht : t ∈ (I • ⊤ : Submodule B Bh)) :
     z * t ∈ (I • ⊤ : Submodule B Bh) := by
   refine Submodule.smul_induction_on (p := fun t => z * t ∈ (I • ⊤ : Submodule B Bh)) ht ?_ ?_
@@ -217,9 +206,6 @@ noncomputable def evalRingHom (hv : v.IsRational) (B : Subring F) (hB : ∀ g �
   map_mul' a b := by rw [MulMemClass.coe_mul, v.evalAt_mul hv (hB _ a.2) (hB _ b.2)]
   map_zero' := by rw [ZeroMemClass.coe_zero, evalAt_zero_eq]
   map_add' a b := by rw [AddMemClass.coe_add, evalAt_add_of_mem v hv (hB _ a.2) (hB _ b.2)]
-
-theorem evalRingHom_apply (hv : v.IsRational) (B : Subring F) (hB : ∀ g ∈ B, g ∈ v.toValuationSubring) (g : B) :
-    evalRingHom v hv B hB g = v.evalAt (g : F) := rfl
 
 end AlgebraicCurve.Place.CE2
 

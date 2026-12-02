@@ -24,7 +24,6 @@ variable {F : Type*} [Field F] [Algebra ℂ F] [TopologicalSpace (Place ℂ F)]
 
 private def _root_.AlgebraicCurve.Cell.U (C : Cell F) : Set ℂ := C.ζ.target
 p2m_export "AlgebraicCurve.Cell" "U"
-theorem hU (C : Cell F) : IsOpen C.U := C.ζ.open_target
 private theorem _root_.AlgebraicCurve.Cell.hKU (C : Cell F) : C.R.K ⊆ C.U := C.hKt
 p2m_export "AlgebraicCurve.Cell" "hKU"
 private theorem _root_.AlgebraicCurve.Cell.hUt (C : Cell F) : C.U ⊆ C.ζ.target := fun _ h => h
@@ -1169,8 +1168,6 @@ theorem closure_jumps_le_zv (hvert : Function.Injective 𝒟.vert) {Ψ : κ → 
   refine AddSubgroup.neg_mem _ (AddSubgroup.sum_mem _ fun l hl => ?_)
   have hmem : zv Z I l ∈ (zv Z I) '' ((𝒯 ∪ 𝒯s)ᶜ : Finset 𝒟.ιE) := ⟨l, hl, rfl⟩
   exact AddSubgroup.zsmul_mem _ (AddSubgroup.subset_closure hmem) _
-
-noncomputable def per (Z : 𝒟.ιE → 𝒟.ιE → ℤ) (Iθ : 𝒟.ιE → ℂ) (j : 𝒟.ιE) : ℂ := ∑ e, (Z j e : ℂ) * Iθ e
 
 end Identity
 

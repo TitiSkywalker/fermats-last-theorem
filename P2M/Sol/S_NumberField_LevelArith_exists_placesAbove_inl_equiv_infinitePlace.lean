@@ -34,8 +34,6 @@ namespace PlacesInf
 local notation "Qbar" => (AlgebraicClosure ℚ)
 local notation "Γ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
 
-lemma algebraMap_qbar_complex (z : Qbar) : algebraMap Qbar ℂ z = complexEmbedding z := rfl
-
 lemma mem_archimedeanDecomposition_iff (d : Γ) : d ∈ archimedeanDecomposition ↔ d = 1 ∨ d = complexConjugation := by
   constructor
   · intro hd

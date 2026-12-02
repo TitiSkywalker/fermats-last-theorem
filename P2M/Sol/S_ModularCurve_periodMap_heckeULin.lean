@@ -217,9 +217,6 @@ theorem gammaToGL_val_det (x : Gamma0 N) : (gammaToGL N x).val.det = 1 := by
   rw [gammaToGL_apply, ← Matrix.GeneralLinearGroup.val_det_apply,
     Matrix.SpecialLinearGroup.det_mapGL, Units.val_one]
 
-theorem gammaToGL_smul (x : Gamma0 N) (z : ℍ) : gammaToGL N x • z = (x : SL(2, ℤ)) • z :=
-  rfl
-
 noncomputable def heckeCosetRep (q : Gamma0 N ⧸ heckeUpper N ℓ) : GL (Fin 2) ℝ :=
   alphaGL ℓ * gammaToGL N (Quotient.out q)⁻¹
 

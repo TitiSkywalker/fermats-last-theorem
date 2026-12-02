@@ -37,9 +37,6 @@ noncomputable def dbcBialgHom : S ⊗[R] CartierDual R A →ₐc[S] CartierDual 
     map_comp_comul := LinearMap.ext fun w =>
       (CartierDual.dualBaseChangeLin_bijective_integral R S A).2.2.2.1 w }
 
-theorem dbcBialgHom_apply (w : S ⊗[R] CartierDual R A) :
-    dbcBialgHom S A w = CartierDual.dualBaseChangeLin R S A w := rfl
-
 noncomputable def dbcEquiv : S ⊗[R] CartierDual R A ≃ₐc[S] CartierDual S (S ⊗[R] A) :=
   BialgEquiv.ofBijective (dbcBialgHom S A)
     (CartierDual.dualBaseChangeLin_bijective_integral R S A).1

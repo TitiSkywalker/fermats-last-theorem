@@ -57,14 +57,6 @@ def tcCast {ι₁ ι₂ : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S)} (
     L.TorsionCharacter n ι₂ := by
   subst h; exact χ
 
-theorem tcCast_tcCast {ι₁ ι₂ ι₃ : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S)} (h : ι₁ = ι₂) (h' : ι₂ = ι₃)
-    (χ : L.TorsionCharacter n ι₁) : tcCast L n h' (tcCast L n h χ) = tcCast L n (h.trans h') χ := by
-  subst h h'; rfl
-
-theorem tcCast_symm_apply {ι₁ ι₂ : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S)} (h : ι₁ = ι₂) (χ : L.TorsionCharacter n ι₁) :
-    tcCast L n h.symm (tcCast L n h χ) = χ := by
-  subst h; rfl
-
 theorem tcCast_apply_symm {ι₁ ι₂ : Spec (CommRingCat.of R) ⟶ Spec (CommRingCat.of S)} (h : ι₁ = ι₂) (χ : L.TorsionCharacter n ι₂) :
     tcCast L n h (tcCast L n h.symm χ) = χ := by
   subst h; rfl

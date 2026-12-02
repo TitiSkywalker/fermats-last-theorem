@@ -600,9 +600,6 @@ noncomputable def restrictHom : ↥S →+* ↥S where
     rw [show (⟨((f + g : ↥S) : L₀), hSF (f + g).2⟩ : ↥F) = ⟨f, hSF f.2⟩ + ⟨g, hSF g.2⟩ from Subtype.ext rfl,
       map_add]; rfl)
 
-theorem coe_restrictHom (f : ↥S) :
-    ((restrictHom S F hSF σ hσS f : ↥S) : L₀) = ((σ ⟨(f : L₀), hSF f.2⟩ : ↥F) : L₀) := rfl
-
 theorem coe_restrictHom_iterate (n : ℕ) (f : ↥S) :
     (((restrictHom S F hSF σ hσS)^[n] f : ↥S) : L₀) = ((σ^[n] ⟨(f : L₀), hSF f.2⟩ : ↥F) : L₀) := by
   induction n generalizing f with

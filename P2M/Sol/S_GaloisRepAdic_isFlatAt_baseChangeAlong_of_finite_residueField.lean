@@ -60,9 +60,6 @@ noncomputable def tensorPointsEquiv :
 theorem tensorPointsEquiv_fst (F : WithConv ((G ⊗[R] H) →ₐ[R] L)) (x : G) :
     (tensorPointsEquiv F).1 x = F (x ⊗ₜ[R] (1 : H)) := rfl
 
-theorem tensorPointsEquiv_snd (F : WithConv ((G ⊗[R] H) →ₐ[R] L)) (y : H) :
-    (tensorPointsEquiv F).2 y = F ((1 : G) ⊗ₜ[R] y) := rfl
-
 theorem tensorPointsEquiv_mul (F₁ F₂ : WithConv ((G ⊗[R] H) →ₐ[R] L)) :
     tensorPointsEquiv (F₁ * F₂) = tensorPointsEquiv F₁ * tensorPointsEquiv F₂ := by
   refine Prod.ext (WithConv.ext (AlgHom.ext fun x => ?_)) (WithConv.ext (AlgHom.ext fun y => ?_))

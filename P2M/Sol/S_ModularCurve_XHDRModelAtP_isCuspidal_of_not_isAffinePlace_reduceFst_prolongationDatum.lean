@@ -30,34 +30,6 @@ open scoped MatrixGroups
 
 namespace CuspSidesAux
 
-theorem ord_nonneg_of_mem {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
-theorem not_isAffinePlace_of_ord_neg (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) [NeZero (M / p)]
-    (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
-    (xb : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))
-    (hxb : ((xb : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) : LaurentSeries (ResidueField ↥A)) = jqModC (ResidueField ↥A))
-    (v : Place (ResidueField ↥A) (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))) (hv : v.ord xb < 0) :
-    ¬ JHPlaceSpecialization.IsAffinePlace (p := p) (M := M) (H := H) (hpM := hpM) (A := A) v := by
-  rintro ⟨x, a, hx, hval⟩
-  have hxeq : x = xb := Subtype.ext (hx.trans hxb.symm)
-  have := ord_nonneg_of_mem v hval.mem
-  rw [hxeq] at this
-  omega
-
 theorem jqModC_mem_xHFunctionFieldBar (N : ℕ) (H' : Subgroup (ZMod N)ˣ) :
     jqModC (AlgebraicClosure ℚ) ∈ xHFunctionFieldBar N H' := by
   have hjq : jq ∈ xHFunctionField N H' := by
@@ -73,42 +45,6 @@ theorem jqModC_mem_xHFunctionFieldBar (N : ℕ) (H' : Subgroup (ZMod N)ˣ) :
 theorem jqModC_mem_Fbar (p M : ℕ) (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) (κ : Type) [Field κ] :
     jqModC κ ∈ qExpFunctionFieldC κ (JHNeronObjectAtP.ΓN p M H hpM) :=
   intFormRatiosC_subset κ _ (jqModC_mem_intFormRatiosC κ _)
-
-theorem ord_reduceFst_neg_of_isCuspidal (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M) [NeZero (M / p)]
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
-    (α : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hα_coe : ∀ u, ((α u : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)))
-    (hα : α.IsIntegral)
-    (Psp : JHPlaceSpecialization p M H hpM A)
-    (xb : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))
-    (hxb : ((xb : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) : LaurentSeries (ResidueField ↥A)) = jqModC (ResidueField ↥A))
-    (c : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H))
-    (hc : JHPlaceSpecialization.IsCuspidal (M := M) (H := H) (A := A) c) :
-    (Psp.reduceFst α hα c).ord xb < 0 := by
-
-  set x₀ : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM)) := ⟨jqModC (AlgebraicClosure ℚ), jqModC_mem_xHFunctionFieldBar (M / p) _⟩ with hx₀
-  have hx₀coe : ((x₀ : ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)) = jqModC (AlgebraicClosure ℚ) := rfl
-
-  have hepos : 0 < Place.ramificationIndexAlong α c := by
-    letI := AlgebraicCurve.algebraAlong α
-    haveI := AlgebraicCurve.isScalarTower_along α
-    haveI := AlgebraicCurve.isIntegral_along α hα
-    exact Place.ramificationIndex_pos (F := ↥(xHFunctionFieldBar (M / p) (infSubgroup p M H hpM))) c
-
-  have hpole : ∀ a : ↥A, (c.restrictAlong α hα).ord (x₀ - algebraMap (AlgebraicClosure ℚ) _ (a : AlgebraicClosure ℚ)) ≤ 0 := by
-    intro a
-    have h1 := hc (α x₀) (by rw [hα_coe]) a
-    have h2 : α (x₀ - algebraMap (AlgebraicClosure ℚ) _ (a : AlgebraicClosure ℚ)) =
-        α x₀ - algebraMap (AlgebraicClosure ℚ) _ (a : AlgebraicClosure ℚ) := by
-      rw [map_sub, AlgHom.commutes]
-    rw [← h2, Place.ord_restrictAlong α hα c] at h1
-    have he : (0 : ℤ) < (Place.ramificationIndexAlong α c : ℤ) := by exact_mod_cast hepos
-    by_contra hlt
-    push_neg at hlt
-    have := mul_pos he hlt
-    omega
-  exact ModularCurve.JHPlaceSpecialization.ord_sp_neg_of_forall_ord_sub_algebraMap_le p M H hpM hpM2 A hA Psp x₀ xb hx₀coe hxb _ hpole
 
 theorem mem_of_ord_nonneg {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
     {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) : f ∈ v.toValuationSubring := by

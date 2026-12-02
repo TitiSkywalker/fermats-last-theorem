@@ -20,17 +20,6 @@ def blockOp (a b c d : A →+ A) : A × A →+ A × A :=
 theorem blockOp_apply (a b c d : A →+ A) (x y : A) :
     blockOp a b c d (x, y) = (a x + b y, c x + d y) := rfl
 
-theorem blockOp_comp (a b c d a' b' c' d' : A →+ A) :
-    (blockOp a b c d).comp (blockOp a' b' c' d') =
-      blockOp (a.comp a' + b.comp c') (a.comp b' + b.comp d') (c.comp a' + d.comp c') (c.comp b' + d.comp d') := by
-  ext ⟨x, y⟩ <;> simp [blockOp_apply, map_add, add_add_add_comm]
-
-theorem blockOp_diag (a d : A →+ A) : blockOp a 0 0 d = a.prodMap d := by
-  ext ⟨x, y⟩ <;> simp [blockOp_apply]
-
-theorem blockOp_one_zero_zero_one : blockOp (AddMonoidHom.id A) 0 0 (AddMonoidHom.id A) = AddMonoidHom.id _ := by
-  ext ⟨x, y⟩ <;> simp [blockOp_apply]
-
 end Pic0Pair
 
 namespace NodeData
@@ -56,22 +45,6 @@ theorem corr_apply [AddCommGroup V] [Fintype S'] (B : S → S' → ℤ) (w : S' 
 
 variable [Fintype S] [Fintype S'] {G : Type*} [CommGroup G]
 
-theorem zpowProd_permMapFun_eq (σ : S ≃ S') (a : S → ℤ) (w : S' → Additive G) :
-    ModularCurve.CharacterLattice.zpowProd (ModularCurve.CharacterLattice.permMapFun σ a) (fun s' => Additive.toMul (w s')) =
-      ModularCurve.CharacterLattice.zpowProd a (fun s => Additive.toMul (perm σ w s)) :=
-  ModularCurve.CharacterLattice.zpowProd_permMapFun σ a _
-
-theorem zpowProd_corrMapFun_eq (B : S → S' → ℤ) (a : S → ℤ) (w : S' → Additive G) :
-    ModularCurve.CharacterLattice.zpowProd (ModularCurve.CharacterLattice.corrMapFun B a) (fun s' => Additive.toMul (w s')) =
-      ModularCurve.CharacterLattice.zpowProd a (fun s => Additive.toMul (corr B w s)) := by
-  rw [ModularCurve.CharacterLattice.zpowProd_corrMapFun]
-  refine congrArg (ModularCurve.CharacterLattice.zpowProd a) (funext fun s => ?_)
-  simp [corr_apply, toMul_sum, toMul_zsmul]
-
-theorem zpowProd_map {G' : Type*} [CommGroup G'] (θ : G →* G') (a : S → ℤ) (w : S → G) :
-    ModularCurve.CharacterLattice.zpowProd a (map θ w) = θ (ModularCurve.CharacterLattice.zpowProd a w) := by
-  simp [ModularCurve.CharacterLattice.zpowProd_def, map_prod, map_zpow]
-
 end NodeData
 
 namespace GluedPic0
@@ -86,12 +59,6 @@ theorem toPic0Pair_glueMap_eq_blockOp (hstab : SemilinearAut.IsNodeStable S g) (
   rw [toPic0Pair_glueMap]
   rcases toPic0Pair S ξ with ⟨x, y⟩
   simp [Pic0Pair.blockOp_apply]
-
-theorem glueMap_nodeUnit_eq (hstab : SemilinearAut.IsNodeStable S g) (w : ↥S → Additive Kˣ) :
-    glueMap S g hstab (nodeUnit S w) =
-      nodeUnit S (NodeData.map (SemilinearAut.baseAutUnitsHom g)
-        (NodeData.perm (SemilinearAut.nodePerm S g hstab).symm w)) :=
-  glueMap_nodeUnit S g hstab w
 
 end GluedPic0
 

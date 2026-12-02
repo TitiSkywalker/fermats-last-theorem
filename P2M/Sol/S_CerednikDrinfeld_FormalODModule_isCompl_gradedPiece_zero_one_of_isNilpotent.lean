@@ -26,22 +26,6 @@ section Witt
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-theorem witt_map_frobenius {R : Type u} {S : Type v} [CommRing R] [CommRing S] (g : R →+* S)
-    (x : WittVector p R) :
-    WittVector.map g (WittVector.frobenius x) = WittVector.frobenius (WittVector.map g x) := by
-  ext n
-  simp only [WittVector.map_coeff, WittVector.coeff_frobenius, MvPolynomial.map_aeval,
-    funext (WittVector.map_coeff g _)]
-  rw [RingHom.ext_int ((g : R →+* S).comp (algebraMap ℤ R)) (algebraMap ℤ S), MvPolynomial.aeval_eq_eval₂Hom]
-
-theorem ghostComponent_eq_of_coeff_eq {R : Type u} [CommRing R] (n : ℕ) (x y : WittVector p R)
-    (h : ∀ i ≤ n, x.coeff i = y.coeff i) :
-    WittVector.ghostComponent n x = WittVector.ghostComponent n y := by
-  rw [WittVector.ghostComponent_apply, WittVector.ghostComponent_apply, aeval_wittPolynomial,
-    aeval_wittPolynomial]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  rw [h i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))]
-
 theorem eq_of_forall_ghostComponent_eq {R : Type u} [CommRing R] (hpnz : (p : R) ∈ nonZeroDivisors R)
     (x y : WittVector p R) (h : ∀ k, WittVector.ghostComponent k x = WittVector.ghostComponent k y) :
     x = y := by
@@ -136,11 +120,6 @@ section Main
 open MvFormalGroup MvFormalGroup.CartierModule CerednikDrinfeld
 
 variable (p : ℕ) [hp : Fact p.Prime]
-
-theorem endAct_mul_apply {R : Type u} [CommRing R] {d : ℕ} {Φ : MvFormalGroup d R} [Φ.IsComm]
-    (φ ψ : MvFormalGroup.End Φ) (f : CartierModule p Φ) :
-    endAct (φ * ψ) f = endAct φ (endAct ψ f) := by
-  rw [map_mul]; rfl
 
 private theorem _root_.P2mGPCompl.exists_generator :
     ∃ ζ : GaloisField p 2, ζ ^ p ≠ ζ ∧ ∀ c : GaloisField p 2, c ≠ 0 → ∃ k : ℕ, ζ ^ k = c := by

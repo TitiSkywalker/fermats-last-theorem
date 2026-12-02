@@ -122,21 +122,6 @@ theorem algebraMap_mem_adjoin_of_mem_adjoin {K K' F F' : Type*} [Field K] [Field
     exact IntermediateField.mem_adjoin_simple_self F (algebraMap K' F' α)
   exact h2 h1
 
-theorem isIntegral_algebraMap_of_isIntegral {K K' F F' : Type*} [Field K] [Field K'] [Field F] [Field F']
-    [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-    [Algebra K F] [Algebra F F'] [IsScalarTower K F F'] {α : K'} (hα : IsIntegral K α) :
-    IsIntegral F (algebraMap K' F' α) := by
-  have h : IsIntegral K (algebraMap K' F' α) := hα.map (IsScalarTower.toAlgHom K K' F')
-  exact h.tower_top
-
-theorem isSeparable_algebraMap_of_isSeparable {K K' F F' : Type*} [Field K] [Field K'] [Field F] [Field F']
-    [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
-    [Algebra K F] [Algebra F F'] [IsScalarTower K F F'] {α : K'} (hα : IsSeparable K α) :
-    IsSeparable F (algebraMap K' F' α) := by
-  have h : IsSeparable K (algebraMap K' F' α) :=
-    IsSeparable.map (IsScalarTower.toAlgHom K K' F') (algebraMap K' F').injective hα
-  exact IsSeparable.tower_top F h
-
 theorem exists_layer {K K' F F' : Type*} [Field K] [Field K'] [Field F] [Field F']
     [Algebra K K'] [Algebra K' F'] [Algebra K F'] [IsScalarTower K K' F']
     [Algebra K F] [Algebra F F'] [IsScalarTower K F F']
@@ -193,22 +178,6 @@ theorem adjoin_gen_eq_top (a : F') :
           Set (IntermediateField.adjoin F ({a} : Set F'))) = ⊤ := by
   apply IntermediateField.lift_injective
   rw [IntermediateField.lift_adjoin_simple, IntermediateField.lift_top]
-
-theorem finiteDimensional_adjoin_simple_of_isIntegral {a : F'} (ha : IsIntegral F a) :
-    FiniteDimensional F (IntermediateField.adjoin F ({a} : Set F')) :=
-  IntermediateField.adjoin.finiteDimensional ha
-
-theorem isSeparable_adjoin_simple {a : F'} (ha : IsSeparable F a) :
-    Algebra.IsSeparable F (IntermediateField.adjoin F ({a} : Set F')) :=
-  (IntermediateField.isSeparable_adjoin_simple_iff_isSeparable F F').mpr ha
-
-theorem isIntegral_gen_of_isIntegral {K : Type*} [Field K] [Algebra K F] [Algebra K F'] [IsScalarTower K F F']
-    {a : F'} (ha : IsIntegral K a) :
-    IsIntegral K (⟨a, IntermediateField.mem_adjoin_simple_self F a⟩ : IntermediateField.adjoin F ({a} : Set F')) := by
-  haveI : IsScalarTower K (IntermediateField.adjoin F ({a} : Set F')) F' :=
-    IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  exact (isIntegral_algebraMap_iff (R := K) (A := IntermediateField.adjoin F ({a} : Set F')) (B := F')
-    (algebraMap (IntermediateField.adjoin F ({a} : Set F')) F').injective).mp ha
 
 end Inside
 

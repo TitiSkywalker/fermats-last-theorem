@@ -35,9 +35,6 @@ def evz (z : ↥(Omega.upperHalfPlane K₀ K)) : Omega.HolRingOf ϖ ρ →+* K w
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem evz_apply (z : ↥(Omega.upperHalfPlane K₀ K)) (f : Omega.HolRingOf ϖ ρ) :
-    evz ϖ ρ z f = (show ↥(Omega.holRing ϖ) from f : ↥(Omega.upperHalfPlane K₀ K) → K) z := rfl
-
 def shift (z : ↥(Omega.upperHalfPlane K₀ K)) : ↥(Omega.upperHalfPlane K₀ K) :=
   ⟨(z : K) + 1, by
     rw [Omega.mem_upperHalfPlane_iff]

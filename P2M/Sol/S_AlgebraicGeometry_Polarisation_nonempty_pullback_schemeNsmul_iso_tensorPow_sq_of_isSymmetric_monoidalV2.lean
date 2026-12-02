@@ -251,10 +251,6 @@ theorem left_one_inv :
 end Law
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Polarisation_nonempty_pullback_schemeNsmul_iso_tensorPow_sq_of_isSymmetric_monoidalV2.P2mWs3NsmulSymV2"
 
-noncomputable def tensorPowIso {X : Scheme.{u}} {M M' : X.Modules} (e : M ≅ M') : (n : ℕ) → (M.tensorPow n ≅ M'.tensorPow n)
-  | 0 => Iso.refl _
-  | n + 1 => tensorPowIso e n ⊗ᵢ e
-
 theorem connectedSpace {K : Type u} [Field K] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of K)}
     (hA : AbelianSchemePropertyBundle K f) : ConnectedSpace A := by
   obtain ⟨s⟩ := (inferInstance : Nonempty ↥(Spec (CommRingCat.of K)))

@@ -333,18 +333,6 @@ theorem free_toPermHom_torus (α : (GaloisField q 2)ˣ) :
   have := orderOf_dvd_of_pow_eq_one h1
   exact absurd (Nat.le_of_dvd hj0 this) (not_le.mpr hjm)
 
-theorem orderOf_pos_and_dvd (α : (GaloisField q 2)ˣ) :
-    0 < orderOf (MulAction.toPermHom (GL2 q) (ProjLine q) (torus q α)) ∧
-      orderOf (MulAction.toPermHom (GL2 q) (ProjLine q) (torus q α)) ∣ q + 1 := by
-  classical
-  set σ : Equiv.Perm (ProjLine q) := MulAction.toPermHom (GL2 q) (ProjLine q) (torus q α) with hσ
-  haveI : Fintype (ProjLine q) := Fintype.ofFinite _
-  have hcard : Fintype.card (ProjLine q) = q + 1 := by rw [← Nat.card_eq_fintype_card, card_projLine]
-  refine ⟨orderOf_pos σ, ?_⟩
-  obtain ⟨-, hdvd⟩ := charpoly_permLin_of_free (K := ZMod q) (Fintype.card (ProjLine q)) (ProjLine q) rfl σ (orderOf σ)
-    (orderOf_pos σ) (pow_orderOf_eq_one σ) (free_toPermHom_torus q α)
-  rwa [hcard] at hdvd
-
 theorem charpoly_ind_torus (K : Type*) [Field K] (α : (GaloisField q 2)ˣ) :
     LinearMap.charpoly (ind q K (torus q α)) =
       (X ^ orderOf (MulAction.toPermHom (GL2 q) (ProjLine q) (torus q α)) - 1) ^

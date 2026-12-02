@@ -187,9 +187,6 @@ theorem castPt_mul (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ Spe
     castPt h (L.mul t P Q) = L.mul t' (castPt h P) (castPt h Q) := by
   subst h; rfl
 
-theorem castPt_symm_castPt {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t')
-    (P : SchemeHomOver t f) : castPt h.symm (castPt h P) = P := rfl
-
 theorem pushPt_castPt (φ : A ⟶ A) (hφ : φ ≫ f = f) {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)}
     (h : t = t') (P : SchemeHomOver t f) : pushPt φ hφ (castPt h P) = castPt h (pushPt φ hφ P) := rfl
 
@@ -230,12 +227,7 @@ theorem aug_surjective : Function.Surjective (TrivSqZeroExt.fstHom k k k).toRing
 def quotJ : (DualNumber k ⧸ Jε k) ≃+* k :=
   RingHom.quotientKerEquivOfSurjective (aug_surjective k)
 
-theorem quotJ_mk (x : DualNumber k) : quotJ k (Ideal.Quotient.mk (Jε k) x) = x.fst := rfl
-
 def qJc : CommRingCat.of (DualNumber k ⧸ Jε k) ⟶ CommRingCat.of k := CommRingCat.ofHom (quotJ k).toRingHom
-
-def mkc : CommRingCat.of (DualNumber k) ⟶ CommRingCat.of (DualNumber k ⧸ Jε k) :=
-  CommRingCat.ofHom (Ideal.Quotient.mk (Jε k))
 
 scoped instance isIso_specMap_qJc : IsIso (Spec.map (qJc k)) := by
   have h : qJc k = (quotJ k).toCommRingCatIso.hom := by rw [RingEquiv.toCommRingCatIso_hom]; rfl

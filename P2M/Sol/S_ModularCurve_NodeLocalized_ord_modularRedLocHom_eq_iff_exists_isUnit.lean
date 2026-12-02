@@ -625,8 +625,6 @@ noncomputable def imageField (hq : CharP k q) : Subfield k where
       apply eq_inv_of_mul_eq_one_right
       rw [← hcx, show redRestrict red K ⟨(c' : AlgebraicClosure ℚ), _⟩ = red c' from rfl, ← map_mul, hc', map_one]
 
-theorem mem_imageField_iff (hq : CharP k q) {y : k} : y ∈ imageField red K q hq ↔ ∃ x, redRestrict red K x = y := Iff.rfl
-
 noncomputable def redF (hq : CharP k q) : coeffSubring A K →+* ↥(imageField red K q hq) :=
   (redRestrict red K).codRestrict _ fun x => ⟨x, rfl⟩
 

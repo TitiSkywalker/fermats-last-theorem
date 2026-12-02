@@ -37,8 +37,6 @@ abbrev R {w : InfinitePlace K} (hw : w.IsReal) (x : ArchDir) : Dir K := Sum.inl 
 
 abbrev place (d : Dir K) : InfinitePlace K := Sum.elim (fun e => e.1) (fun e => e.1) d
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem Wd_append (l l' : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (l ++ l') b = Wd l (Wd l' b) :=
@@ -81,11 +79,6 @@ theorem D1_smul (d : Dir K) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) : D1 d
   rcases d with ⟨w, hw, x⟩ | ⟨w, hw, x⟩
   · exact archDerivAt_smul hw x c φ
   · exact (AutomorphicForm.isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm K w hw).2.2.1 c φ x
-
-theorem Wd_smul (l : List (Dir K)) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) : Wd l (c • φ) = c • Wd l φ := by
-  induction l with
-  | nil => rfl
-  | cons d l ih => rw [Wd_cons, Wd_cons, ih, D1_smul]
 
 theorem D1_lin3 (d : Dir K) {f₁ f₂ f₃ : AdelicGL2 (𝓞 K) K → ℂ} (h₁ : SmoothFor d f₁) (h₂ : SmoothFor d f₂)
     (h₃ : SmoothFor d f₃) (a b c : ℂ) :

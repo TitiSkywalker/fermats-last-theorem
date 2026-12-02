@@ -49,9 +49,6 @@ theorem isRational_sumFbar : ∀ j (x : Place (ResidueField A) (𝒞.sumFbar j))
     𝒞.sumNode (Sum.inl ℓ) p = 𝒞.xs ℓ p.2 := rfl
 @[simp] theorem sumNode_inr (s : ↥W) (p : CuspidalType.ProjLine q × ↥W) :
     𝒞.sumNode (Sum.inr s) p = 𝒞.xt p.1 s := rfl
-theorem sumFbar_inl (ℓ : CuspidalType.ProjLine q) : 𝒞.sumFbar (Sum.inl ℓ) = 𝒞.FIg ℓ := rfl
-theorem sumFbar_inr (s : ↥W) : 𝒞.sumFbar (Sum.inr s) = 𝒞.FSS s := rfl
-
 abbrev teleN (_𝒞 : SemistableCovering q M' A W) : ℕ := Nat.card (CuspidalType.ProjLine q ⊕ ↥W)
 
 abbrev teleM (_𝒞 : SemistableCovering q M' A W) : ℕ := Nat.card (CuspidalType.ProjLine q × ↥W)
@@ -102,11 +99,7 @@ def teleXs (e : Fin 𝒞.teleM) : Place (ResidueField A) (𝒞.teleFbar (𝒞.te
 def teleXt (e : Fin 𝒞.teleM) : Place (ResidueField A) (𝒞.teleFbar (𝒞.teleTgt e)) :=
   𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr (𝒞.eEdge.symm e).2))) (𝒞.eEdge.symm e)
 
-theorem teleFbar_def (i : Fin 𝒞.teleN) : 𝒞.teleFbar i = 𝒞.sumFbar (𝒞.eIdx.symm i) := rfl
 theorem teleChart_def (i : Fin 𝒞.teleN) : 𝒞.teleChart i = 𝒞.sumChart (𝒞.eIdx.symm i) := rfl
-theorem teleFbar_eIdx (j : CuspidalType.ProjLine q ⊕ ↥W) : 𝒞.teleFbar (𝒞.eIdx j) = 𝒞.sumFbar j := by
-  rw [teleFbar_def, Equiv.symm_apply_apply]
-
 @[simp] theorem teleSrc_eEdge (ℓ : CuspidalType.ProjLine q) (s : ↥W) :
     𝒞.teleSrc (𝒞.eEdge (ℓ, s)) = 𝒞.eIdx (Sum.inl ℓ) := by simp [teleSrc]
 @[simp] theorem teleTgt_eEdge (ℓ : CuspidalType.ProjLine q) (s : ↥W) :
@@ -115,25 +108,12 @@ theorem teleFbar_eIdx (j : CuspidalType.ProjLine q ⊕ ↥W) : 𝒞.teleFbar (�
   simp [teleAn]
 @[simp] theorem teleAn'_eEdge (ℓ : CuspidalType.ProjLine q) (s : ↥W) : 𝒞.teleAn' (𝒞.eEdge (ℓ, s)) = 𝒞.An' ℓ s := by
   simp [teleAn']
-theorem eIdx_symm_teleSrc (e : Fin 𝒞.teleM) : 𝒞.eIdx.symm (𝒞.teleSrc e) = Sum.inl (𝒞.eEdge.symm e).1 := by
-  simp [teleSrc]
-theorem eIdx_symm_teleTgt (e : Fin 𝒞.teleM) : 𝒞.eIdx.symm (𝒞.teleTgt e) = Sum.inr (𝒞.eEdge.symm e).2 := by
-  simp [teleTgt]
-
 @[simp] theorem eIdx_symm_eIg (ℓ : CuspidalType.ProjLine q) : 𝒞.eIdx.symm (𝒞.eIg ℓ) = Sum.inl ℓ := by simp [eIg]
 @[simp] theorem eIdx_symm_eSS (s : ↥W) : 𝒞.eIdx.symm (𝒞.eSS s) = Sum.inr s := by simp [eSS]
 @[simp] theorem teleSrc_eAn (ℓ : CuspidalType.ProjLine q) (s : ↥W) : 𝒞.teleSrc (𝒞.eAn (ℓ, s)) = 𝒞.eIg ℓ :=
   𝒞.teleSrc_eEdge ℓ s
 @[simp] theorem teleTgt_eAn (ℓ : CuspidalType.ProjLine q) (s : ↥W) : 𝒞.teleTgt (𝒞.eAn (ℓ, s)) = 𝒞.eSS s :=
   𝒞.teleTgt_eEdge ℓ s
-theorem teleSrc_eq_eIg (e : Fin 𝒞.teleM) : 𝒞.teleSrc e = 𝒞.eIg (𝒞.eAn.symm e).1 := rfl
-theorem teleTgt_eq_eSS (e : Fin 𝒞.teleM) : 𝒞.teleTgt e = 𝒞.eSS (𝒞.eAn.symm e).2 := rfl
-theorem teleFbar_eIg (ℓ : CuspidalType.ProjLine q) : 𝒞.teleFbar (𝒞.eIg ℓ) = 𝒞.FIg ℓ := 𝒞.teleFbar_eIdx _
-theorem teleFbar_eSS (s : ↥W) : 𝒞.teleFbar (𝒞.eSS s) = 𝒞.FSS s := 𝒞.teleFbar_eIdx _
-theorem eIg_ne_eSS (ℓ : CuspidalType.ProjLine q) (s : ↥W) : 𝒞.eIg ℓ ≠ 𝒞.eSS s := fun h =>
-  Sum.inl_ne_inr (𝒞.eIdx.injective h)
-theorem eIg_injective : Function.Injective 𝒞.eIg := fun _ _ h => Sum.inl_injective (𝒞.eIdx.injective h)
-theorem eSS_injective : Function.Injective 𝒞.eSS := fun _ _ h => Sum.inr_injective (𝒞.eIdx.injective h)
 theorem eIg_or_eSS (i : Fin 𝒞.teleN) : (∃ ℓ, i = 𝒞.eIg ℓ) ∨ ∃ s, i = 𝒞.eSS s := by
   rcases h : 𝒞.eIdx.symm i with ℓ | s
   · exact Or.inl ⟨ℓ, by rw [eIg, ← h, Equiv.apply_symm_apply]⟩
@@ -147,28 +127,11 @@ theorem teleChart_eIdx_iff (P : ∀ j : CuspidalType.ProjLine q ⊕ ↥W, Compon
     P (𝒞.eIdx.symm (𝒞.eIdx j)) (𝒞.teleChart (𝒞.eIdx j)) ↔ P j (𝒞.sumChart j) := by
   rw [teleChart_def, Equiv.symm_apply_apply]
 
-theorem teleChart_sumNode_eIdx_iff
-    (P : ∀ j : CuspidalType.ProjLine q ⊕ ↥W, ComponentChart A (fieldBar q M') (𝒞.sumFbar j) →
-      Place (ResidueField A) (𝒞.sumFbar j) → Prop)
-    (j : CuspidalType.ProjLine q ⊕ ↥W) (p : CuspidalType.ProjLine q × ↥W) :
-    P (𝒞.eIdx.symm (𝒞.eIdx j)) (𝒞.teleChart (𝒞.eIdx j)) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx j)) p) ↔
-      P j (𝒞.sumChart j) (𝒞.sumNode j p) := by
-  rw [teleChart_def, Equiv.symm_apply_apply]
-
 theorem teleChart_eIdx_dom (j : CuspidalType.ProjLine q ⊕ ↥W) : (𝒞.teleChart (𝒞.eIdx j)).dom = (𝒞.sumChart j).dom :=
   (𝒞.teleChart_eIdx_iff (fun _ C => C.dom = (𝒞.sumChart j).dom) j).2 rfl
-theorem teleChart_eIdx_integers (j : CuspidalType.ProjLine q ⊕ ↥W) :
-    (𝒞.teleChart (𝒞.eIdx j)).integers = (𝒞.sumChart j).integers :=
-  (𝒞.teleChart_eIdx_iff (fun _ C => C.integers = (𝒞.sumChart j).integers) j).2 rfl
-
 theorem teleChart_eIg_dom (ℓ : CuspidalType.ProjLine q) : (𝒞.teleChart (𝒞.eIg ℓ)).dom = (𝒞.CIg ℓ).dom :=
   𝒞.teleChart_eIdx_dom _
 theorem teleChart_eSS_dom (s : ↥W) : (𝒞.teleChart (𝒞.eSS s)).dom = (𝒞.CSS s).dom := 𝒞.teleChart_eIdx_dom _
-theorem teleChart_eIg_integers (ℓ : CuspidalType.ProjLine q) : (𝒞.teleChart (𝒞.eIg ℓ)).integers = (𝒞.CIg ℓ).integers :=
-  𝒞.teleChart_eIdx_integers _
-theorem teleChart_eSS_integers (s : ↥W) : (𝒞.teleChart (𝒞.eSS s)).integers = (𝒞.CSS s).integers :=
-  𝒞.teleChart_eIdx_integers _
-
 theorem forall_teleChart_iff
     (Q : ∀ (F : Type) [Field F] [Algebra (ResidueField A) F], ComponentChart A (fieldBar q M') F → Prop) :
     (∀ i, Q (𝒞.teleFbar i) (𝒞.teleChart i)) ↔ (∀ ℓ, Q (𝒞.FIg ℓ) (𝒞.CIg ℓ)) ∧ ∀ s, Q (𝒞.FSS s) (𝒞.CSS s) := by
@@ -184,70 +147,6 @@ theorem forall_teleChart_iff
     rcases 𝒞.eIdx.symm i with ℓ | s
     · exact hI ℓ
     · exact hS s
-
-theorem forall_teleEdge_iff
-    (R : ∀ (F₁ F₂ : Type) [Field F₁] [Algebra (ResidueField A) F₁] [Field F₂] [Algebra (ResidueField A) F₂],
-      ComponentChart A (fieldBar q M') F₁ → Place (ResidueField A) F₁ →
-        ComponentChart A (fieldBar q M') F₂ → Place (ResidueField A) F₂ →
-        Annulus A (fieldBar q M') → Annulus A (fieldBar q M') → Prop) :
-    (∀ e, R _ _ (𝒞.teleChart (𝒞.teleSrc e)) (𝒞.teleXs e) (𝒞.teleChart (𝒞.teleTgt e)) (𝒞.teleXt e)
-        (𝒞.teleAn e) (𝒞.teleAn' e)) ↔
-      ∀ ℓ s, R _ _ (𝒞.CIg ℓ) (𝒞.xs ℓ s) (𝒞.CSS s) (𝒞.xt ℓ s) (𝒞.An ℓ s) (𝒞.An' ℓ s) := by
-
-  have key : ∀ p : CuspidalType.ProjLine q × ↥W,
-      R _ _ (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1))) p)
-          (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2))) p)
-          (𝒞.An p.1 p.2) (𝒞.An' p.1 p.2) ↔
-        R _ _ (𝒞.CIg p.1) (𝒞.xs p.1 p.2) (𝒞.CSS p.2) (𝒞.xt p.1 p.2) (𝒞.An p.1 p.2) (𝒞.An' p.1 p.2) := by
-    intro p
-    rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
-    rfl
-  have tele : ∀ e, R _ _ (𝒞.teleChart (𝒞.teleSrc e)) (𝒞.teleXs e) (𝒞.teleChart (𝒞.teleTgt e)) (𝒞.teleXt e)
-        (𝒞.teleAn e) (𝒞.teleAn' e) ↔
-      (fun p : CuspidalType.ProjLine q × ↥W =>
-        R _ _ (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1))) p)
-          (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2))) p)
-          (𝒞.An p.1 p.2) (𝒞.An' p.1 p.2)) (𝒞.eEdge.symm e) := fun _ => Iff.rfl
-  constructor
-  · intro h ℓ s
-    have h1 := (tele _).1 (h (𝒞.eEdge (ℓ, s)))
-    rw [Equiv.symm_apply_apply] at h1
-    exact (key (ℓ, s)).1 h1
-  · intro h e
-    exact (tele e).2 ((key (𝒞.eEdge.symm e)).2 (h _ _))
-
-theorem forall_teleEdge_idx_iff
-    (R : ∀ (F₁ F₂ : Type) [Field F₁] [Algebra (ResidueField A) F₁] [Field F₂] [Algebra (ResidueField A) F₂],
-      Fin 𝒞.teleN → Fin 𝒞.teleN → ComponentChart A (fieldBar q M') F₁ → Place (ResidueField A) F₁ →
-        ComponentChart A (fieldBar q M') F₂ → Place (ResidueField A) F₂ →
-        Annulus A (fieldBar q M') → Annulus A (fieldBar q M') → Prop) :
-    (∀ e, R _ _ (𝒞.teleSrc e) (𝒞.teleTgt e) (𝒞.teleChart (𝒞.teleSrc e)) (𝒞.teleXs e)
-        (𝒞.teleChart (𝒞.teleTgt e)) (𝒞.teleXt e) (𝒞.teleAn e) (𝒞.teleAn' e)) ↔
-      ∀ ℓ s, R _ _ (𝒞.eIg ℓ) (𝒞.eSS s) (𝒞.CIg ℓ) (𝒞.xs ℓ s) (𝒞.CSS s) (𝒞.xt ℓ s) (𝒞.An ℓ s) (𝒞.An' ℓ s) := by
-  have key : ∀ p : CuspidalType.ProjLine q × ↥W,
-      R _ _ (𝒞.eIg p.1) (𝒞.eSS p.2)
-          (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1))) p)
-          (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2))) p)
-          (𝒞.An p.1 p.2) (𝒞.An' p.1 p.2) ↔
-        R _ _ (𝒞.eIg p.1) (𝒞.eSS p.2) (𝒞.CIg p.1) (𝒞.xs p.1 p.2) (𝒞.CSS p.2) (𝒞.xt p.1 p.2)
-          (𝒞.An p.1 p.2) (𝒞.An' p.1 p.2) := by
-    intro p
-    rw [Equiv.symm_apply_apply, Equiv.symm_apply_apply]
-    rfl
-  have tele : ∀ e, R _ _ (𝒞.teleSrc e) (𝒞.teleTgt e) (𝒞.teleChart (𝒞.teleSrc e)) (𝒞.teleXs e)
-        (𝒞.teleChart (𝒞.teleTgt e)) (𝒞.teleXt e) (𝒞.teleAn e) (𝒞.teleAn' e) ↔
-      (fun p : CuspidalType.ProjLine q × ↥W =>
-        R _ _ (𝒞.eIg p.1) (𝒞.eSS p.2)
-          (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inl p.1))) p)
-          (𝒞.sumChart (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2)))) (𝒞.sumNode (𝒞.eIdx.symm (𝒞.eIdx (Sum.inr p.2))) p)
-          (𝒞.An p.1 p.2) (𝒞.An' p.1 p.2)) (𝒞.eEdge.symm e) := fun _ => Iff.rfl
-  constructor
-  · intro h ℓ s
-    have h1 := (tele _).1 (h (𝒞.eEdge (ℓ, s)))
-    rw [Equiv.symm_apply_apply] at h1
-    exact (key (ℓ, s)).1 h1
-  · intro h e
-    exact (tele e).2 ((key (𝒞.eEdge.symm e)).2 (h _ _))
 
 end ModularCurve.FullLevel.SemistableCovering
 

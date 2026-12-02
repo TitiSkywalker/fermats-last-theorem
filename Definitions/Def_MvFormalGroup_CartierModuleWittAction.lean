@@ -294,12 +294,6 @@ theorem constantCoeff_mulFam (w : WittVector p R) (n : ℕ) : (mulFam p w n).con
   rw [map_zero] at hw
   exact absurd hw.symm (pow_ne_zero n hp.out.ne_zero)
 
-theorem constantCoeff_mulPoly (w : WittVector p R) (n : ℕ) :
-    MvPolynomial.constantCoeff (mulPoly p w n) = 0 := by
-  have h := constantCoeff_mulFam w n
-  rwa [mulFam_apply, ← coeff_zero_eq_constantCoeff_apply, MvPolynomial.coeff_coe,
-    ← MvPolynomial.constantCoeff_eq] at h
-
 theorem hasSubst_mulFam (w : WittVector p R) : HasSubst (mulFam p w) := by
   refine ⟨fun n => by rw [constantCoeff_mulFam]; exact IsNilpotent.zero, fun e => ?_⟩
   refine (Set.finite_lt_nat (Finsupp.weight (fun m => p ^ m) e)).subset fun n hn => ?_
@@ -655,17 +649,6 @@ theorem tangent_smul_witt [Φ.IsComm] (w : WittVector p R) (f : CartierModule p 
     MvPolynomial.coeff_coe, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X_same, mul_one, mul_comm]
 
 namespace Examples
-
-theorem smul_addLinear (w : WittVector p R) (v : Fin d → R) :
-    w • addLinear p v = addLinear p (w.coeff 0 • v) := by
-  apply CartierModule.ext
-  funext i
-  rw [toPowerSeries_smul_witt, toPowerSeries_addLinear]
-  show subst (WittLaw.mulFam p w) ((addLinear p v).toPowerSeries i) = _
-  rw [toPowerSeries_addLinear, subst_smul (WittLaw.hasSubst_mulFam w),
-    subst_X (WittLaw.hasSubst_mulFam w), WittLaw.mulFam_apply, WittLaw.mulPoly_at_zero,
-    MvPolynomial.coe_mul, MvPolynomial.coe_C, MvPolynomial.coe_X, Pi.smul_apply, smul_eq_mul,
-    ← smul_eq_C_mul, smul_smul, mul_comm]
 
 end Examples
 

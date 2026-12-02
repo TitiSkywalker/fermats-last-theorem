@@ -166,13 +166,6 @@ theorem exists_apply_ne_zero
   obtain ⟨τ, hτ⟩ := (hlim.eventually_ne hL).exists
   exact ⟨τ, by simpa only [one_smul] using hτ⟩
 
-theorem multiplier_one
-    (hχ : ∀ (γ : Γ) (τ : ℍ), F ((γ : SL(2, ℤ)) • τ) = χ γ * F τ)
-    {τ₀ : ℍ} (h0 : F τ₀ ≠ 0) : χ 1 = 1 := by
-  have h := hχ 1 τ₀
-  rw [OneMemClass.coe_one, one_smul] at h
-  exact (mul_right_cancel₀ h0 ((one_mul _).trans h)).symm
-
 theorem multiplier_mul
     (hχ : ∀ (γ : Γ) (τ : ℍ), F ((γ : SL(2, ℤ)) • τ) = χ γ * F τ)
     {τ₀ : ℍ} (h0 : F τ₀ ≠ 0) (γ δ : Γ) : χ (γ * δ) = χ γ * χ δ := by

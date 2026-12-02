@@ -543,15 +543,6 @@ theorem exp_bounds_of_abs_log_le {a b : ℝ} (ha : 0 < a) (h : |Real.log a| ≤ 
   · calc a = Real.exp (Real.log a) := (Real.exp_log ha).symm
       _ ≤ Real.exp b := Real.exp_le_exp.mpr h2
 
-theorem abv_add_eq_of_lt (hμ : IsNonarchimedean μ) {a b : K} (h : μ a < μ b) : μ (a + b) = μ b := by
-  apply le_antisymm ((hμ a b).trans (max_le h.le le_rfl))
-  have h1 : μ b ≤ max (μ (a + b)) (μ a) := by
-    have := hμ (a + b) (-a)
-    rwa [add_neg_cancel_comm, μ.map_neg] at this
-  rcases le_max_iff.mp h1 with h2 | h2
-  · exact h2
-  · exact absurd h2 (not_le.mpr h)
-
 end Generic
 
 theorem exists_const (β : AlgebraicClosure ℚ) (p : ℕ) (hp : p.Prime) :
@@ -806,32 +797,6 @@ end Core
 section Curve
 
 variable {N : ℕ} [NeZero N] {r : ℕ}
-
-theorem stub_C24b_abv_evalAt_eq_of_prox_ge (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s) (h : modularFunctionFieldBar N)
-    (Q' : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hQ' : Q'.ord h = 0) (p : ℕ) (hp : p.Prime) :
-    ∃ c : ℝ, 0 ≤ c ∧ ∀ μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ, IsNonarchimedean μ → μ (p : AlgebraicClosure ℚ) < 1 →
-      ∀ R : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N), R.ord h = 0 →
-        c * (-Real.log (μ (p : AlgebraicClosure ℚ))) ≤ prox μ (evalVec s R) (evalVec s Q') →
-        μ (R.evalAt h) = μ (Q'.evalAt h) := by
-  by_cases hh : h = 0
-  · refine ⟨0, le_rfl, fun μ _ _ R _ _ => ?_⟩
-    rw [hh, ← map_zero (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar N)), Place.evalAt_algebraMap_eq, Place.evalAt_algebraMap_eq]
-  have hQreg : h ∈ Q'.toValuationSubring := Q'.mem_toValuationSubring_of_ord_nonneg_alt hh hQ'.ge
-  have hratQ := isRational_bar N Q'
-  have hQval0 : Q'.evalAt h ≠ 0 := Q'.evalAt_ne_zero_of_ord_eq_zero hratQ hh hQ'
-  obtain ⟨c, ch, hc0, hch0, hch, hcore⟩ := core hs h hh Q' hQreg p hp
-  refine ⟨c, hc0, fun μ hμ hμp R hR hprox => ?_⟩
-  have hRreg : h ∈ R.toValuationSubring := R.mem_toValuationSubring_of_ord_nonneg_alt hh hR.ge
-  have hlt := hcore μ hμ hμp R hRreg hprox
-  have hp0 : (0 : ℝ) < μ (p : AlgebraicClosure ℚ) := μ.pos (Nat.cast_ne_zero.mpr hp.ne_zero)
-  have hLpos : 0 < -Real.log (μ (p : AlgebraicClosure ℚ)) := by rw [neg_pos]; exact Real.log_neg hp0 hμp
-
-  have hlow : Real.exp (-((1 + ch) * (-Real.log (μ (p : AlgebraicClosure ℚ))))) ≤ μ (Q'.evalAt h) := by
-    refine le_trans (Real.exp_le_exp.mpr ?_) (exp_bounds_of_abs_log_le (μ.pos hQval0) (hch μ hμ hμp)).1
-    rw [neg_le_neg_iff]
-    exact mul_le_mul_of_nonneg_right (by linarith) hLpos.le
-  have := abv_add_eq_of_lt μ hμ (lt_of_lt_of_le hlt hlow)
-  rwa [sub_add_cancel] at this
 
 theorem stub_C24c_one_le_abv_evalAt_of_prox_ge (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s) (h : modularFunctionFieldBar N)
     (Q' : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hQ' : Q'.ord h < 0) (p : ℕ) (hp : p.Prime) :

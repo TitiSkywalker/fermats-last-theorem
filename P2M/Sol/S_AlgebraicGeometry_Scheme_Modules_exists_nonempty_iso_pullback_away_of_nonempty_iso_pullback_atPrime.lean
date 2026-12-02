@@ -30,11 +30,6 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {X : Scheme.{u}}
 
-lemma presheaf_map_homOfLE_refl' {U : X.Opens} (s : Γ(X, U)) :
-    X.presheaf.map (homOfLE (le_refl U)).op s = s := by
-  have : homOfLE (le_refl U) = 𝟙 U := rfl
-  rw [this, op_id, X.presheaf.map_id]; rfl
-
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "app_smul mapPresheaf comp_app id_app app" end Hom
 p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.Hom" in
 
@@ -304,9 +299,6 @@ theorem isLocalization_sections (V : B.Opens) (hV : IsAffineOpen V) :
     letI := ((pr T q).app V).hom.toAlgebra
     IsLocalization (M.map (baseFun q V : R →* Γ(B, V))) Γ(BC T q, pr T q ⁻¹ᵁ V) :=
   AlgebraicGeometry.isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen M T q V hV
-
-lemma isUnit_baseFun_pr (W : (BC T q).Opens) (m : M) : IsUnit (baseFun (pr T q ≫ q) W m) :=
-  isUnit_baseFun (pr T q ≫ q) (pullback.snd _ _) pullback.condition.symm W m (IsLocalization.map_units T m)
 
 lemma sbc_surj (V : B.Opens) (hV : IsAffineOpen V) (x : Γ(BC T q, pr T q ⁻¹ᵁ V)) :
     ∃ (y : Γ(B, V)) (m : M), x * baseFun (pr T q ≫ q) (pr T q ⁻¹ᵁ V) m = (pr T q).app V y := by

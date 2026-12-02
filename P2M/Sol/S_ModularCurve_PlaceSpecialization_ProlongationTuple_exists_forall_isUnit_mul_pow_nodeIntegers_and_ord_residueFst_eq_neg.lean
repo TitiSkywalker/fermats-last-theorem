@@ -277,19 +277,6 @@ theorem inv_mem_of_isUnit_subring {F : Type*} [Field F] (S : Subring F) {g : F} 
       rw [inv_eq_of_mul_eq_one_right hmul]
     rw [this]; exact SetLike.coe_mem _
 
-include hO in
-
-theorem isUnit_of_forall_notMem {b : ↥(BW R W)} (hb0 : (b : ↥(modularFunctionFieldBar (N * q))) ≠ 0)
-    (hb : ∀ (w) (hw : w ∈ W), b ∉ 𝔪 R hqN W hWss hreg hw) : IsUnit b := by
-  have hinv : (b : ↥(modularFunctionFieldBar (N * q)))⁻¹ ∈ BW R W := by
-    rw [mem_BW_iff]
-    intro w hw
-    have hu : IsUnit (Subring.inclusion (BW_le R W hw) b) := by
-      rw [isUnit_iff_nodeEval_ne_zero R hqN W hWss hreg hO hw]
-      intro h0; exact hb w hw ((mem_𝔪_iff R hqN W hWss hreg hw b).mpr h0)
-    exact inv_mem_of_isUnit_subring (R.nodeIntegers w) (BW_le R W hw b.2) hu
-  refine ⟨⟨b, ⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hb0), Subtype.ext (inv_mul_cancel₀ hb0)⟩, rfl⟩
-
 theorem isAlgebraic_redRestrict {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
     {k : Type*} [Field k] [CharP k q] (red : A →+* k)
     (K₀ : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ K₀]
@@ -724,54 +711,6 @@ theorem exists_corrector (hmodel : R.IsModel) (hval : R.NodeValueLaw W)
     · push Not at hpos
       nlinarith [hbnn, hpos, Int.natCast_nonneg (n w)]
 
-include hO in
-
-theorem exists_mul_eq_of_mem_nodeIntegers (hmodel : R.IsModel) (hval : R.NodeValueLaw W) {w : Place k (modularFunctionFieldC k N)} (hw : w ∈ W)
-    (g : ↥(modularFunctionFieldBar (N * q))) (hg : g ∈ R.nodeIntegers w) :
-    ∃ b s : ↥(BW R W), s ∉ 𝔪 R hqN W hWss hreg hw ∧ g * s = b := by
-  classical
-  haveI := ModularCurve.hasPrincipalDivisors_modularFunctionFieldBar_unconditional (N * q)
-  have hone : (1 : ↥(BW R W)) ∉ 𝔪 R hqN W hWss hreg hw := by
-    rw [mem_𝔪_iff, map_one]; exact one_ne_zero
-  rcases eq_or_ne g 0 with rfl | hg0
-  · exact ⟨0, 1, hone, by simp⟩
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar (N * q))) g hg0
-  let S : Finset (Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) :=
-    D.support.filter (fun V => P.reduceFst V ∈ W ∧ P.reduceFst V ≠ w ∧ V.ord g < 0)
-  have hS : ∀ V ∈ S, P.reduceFst V ∈ W ∧ P.reduceFst V ≠ w := by
-    intro V hV
-    obtain ⟨-, h1, h2, -⟩ := Finset.mem_filter.mp hV
-    exact ⟨h1, h2⟩
-  let M : ℕ := S.sup (fun V => (-V.ord g).toNat)
-  obtain ⟨s, hs, hsord⟩ := exists_notMem_𝔪_forall_le_ord R hqN W hWss hreg hO hmodel hval hw S hS M
-  have hs0 : (s : ↥(modularFunctionFieldBar (N * q))) ≠ 0 := by
-    intro h0; apply hs; rw [mem_𝔪_iff]
-    have : s = 0 := Subtype.ext h0
-    rw [this, map_zero]
-  have hmem : g * (s : ↥(modularFunctionFieldBar (N * q))) ∈ BW R W := by
-    rw [mem_BW_iff]
-    intro w' hw'
-    refine ⟨mul_mem hg.1 (BW_le R W hw' s.2).1, mul_mem hg.2.1 (BW_le R W hw' s.2).2.1, fun V hV => ?_⟩
-    by_cases hww : w' = w
-    · subst hww
-      exact mul_mem (hg.2.2 V hV) ((BW_le R W hw' s.2).2.2 V hV)
-    · apply V.mem_of_ord_nonneg'
-      rw [V.ord_mul hg0 hs0]
-      have hsnn : 0 ≤ V.ord (s : ↥(modularFunctionFieldBar (N * q))) := ord_nonneg_of_mem_BW R W s.2 V hw' hV
-      by_cases hneg : V.ord g < 0
-      · have hVS : V ∈ S := by
-          refine Finset.mem_filter.mpr ⟨?_, ?_, ?_, hneg⟩
-          · rw [Finsupp.mem_support_iff, hD V]; exact hneg.ne
-          · rw [hV]; exact hw'
-          · rw [hV]; exact hww
-        have h1 : (M : ℤ) ≤ V.ord (s : ↥(modularFunctionFieldBar (N * q))) := hsord V hVS
-        have h2 : (-V.ord g).toNat ≤ M := Finset.le_sup (f := fun V => (-V.ord g).toNat) hVS
-        have h3 : ((-V.ord g).toNat : ℤ) = -V.ord g := Int.toNat_of_nonneg (by omega)
-        omega
-      · push Not at hneg
-        omega
-  exact ⟨⟨_, hmem⟩, s, hs, rfl⟩
-
 end PartB
 
 section PartC
@@ -784,14 +723,6 @@ theorem isLocalRing_nodeIntegers {w : Place k (modularFunctionFieldC k N)} (hw :
   intro a b ha hb
   rw [mem_nonunits_iff, isUnit_iff_nodeEval_ne_zero R hqN W hWss hreg hO hw, not_not] at ha hb ⊢
   rw [map_add, ha, hb, add_zero]
-
-include hqN hWss hreg hO in
-
-theorem mem_maximalIdeal_iff {w : Place k (modularFunctionFieldC k N)} (hw : w ∈ W) (g : ↥(R.nodeIntegers w)) :
-    haveI := isLocalRing_nodeIntegers R hqN W hWss hreg hO hw
-    g ∈ maximalIdeal ↥(R.nodeIntegers w) ↔ nodeEval R hqN W hWss hreg hw g = 0 := by
-  haveI := isLocalRing_nodeIntegers R hqN W hWss hreg hO hw
-  rw [mem_maximalIdeal, mem_nonunits_iff, isUnit_iff_nodeEval_ne_zero R hqN W hWss hreg hO hw, not_not]
 
 theorem exists_forall_isUnit_div_of_cartier'
     {F : Type*} [Field F] {ι : Type*} [Fintype ι] [DecidableEq ι]

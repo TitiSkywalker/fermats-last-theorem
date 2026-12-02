@@ -163,12 +163,6 @@ def kerLaw : RelativeGroupLaw R (kerStr LY u) where
   mul_natural t t' ψ hψ x y := incl_injective LY u (by
     rw [incl_natural, incl_kmul, incl_kmul, LX.mul_natural, incl_natural, incl_natural])
 
-theorem kerLaw_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (z w : SchemeHomOver t (kerStr LY u)) : (kerLaw hu).mul t z w = kmul hu t z w := rfl
-
-theorem kerLaw_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    (kerLaw hu).one t = kone hu t := rfl
-
 theorem incl_kerLaw_mul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (z w : SchemeHomOver t (kerStr LY u)) :
     incl LY u ((kerLaw hu).mul t z w) = LX.mul t (incl LY u z) (incl LY u w) :=

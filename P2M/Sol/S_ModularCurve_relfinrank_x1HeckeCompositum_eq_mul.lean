@@ -67,11 +67,6 @@ theorem Gamma0_mul_inf_Gamma0_mul (M ℓ ℓ' : ℕ) (h : Nat.Coprime ℓ ℓ') 
     · exact_mod_cast (dvd_mul_right (M * ℓ) ℓ')
     · refine Int.natCast_dvd_natCast.mpr ⟨ℓ, by ring⟩
 
-theorem Gamma0_le_of_dvd {a b : ℕ} (h : a ∣ b) : Gamma0 b ≤ Gamma0 a := by
-  intro A hA
-  rw [mem_Gamma0_iff_dvd] at hA ⊢
-  exact dvd_trans (Int.natCast_dvd_natCast.mpr h) hA
-
 theorem exists_isCoprime_add_mul {c d : ℤ} (hcd : IsCoprime c d) (K : ℤ) (hK : K ≠ 0) :
     ∃ j : ℤ, IsCoprime K (d + j * c) := by
   classical
@@ -397,9 +392,6 @@ def qExpAlg (ℓ : ℕ) [NeZero ℓ] : LaurentSeries K →ₐ[K] LaurentSeries K
 
 @[scoped simp]
 theorem qExpAlg_apply (ℓ : ℕ) [NeZero ℓ] (f : LaurentSeries K) : qExpAlg K ℓ f = qExpand K ℓ f :=
-  rfl
-
-theorem coe_qExpAlg (ℓ : ℕ) [NeZero ℓ] : (⇑(qExpAlg K ℓ) : LaurentSeries K → LaurentSeries K) = qExpand K ℓ :=
   rfl
 
 theorem adjoin_qExpand_image (ℓ : ℕ) [NeZero ℓ] (X : IntermediateField K (LaurentSeries K)) :

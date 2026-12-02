@@ -44,9 +44,6 @@ theorem conjElem_mul (γ δ : SL(2, ℤ)) : conjElem q (γ * δ) = conjElem q γ
 theorem conjElem_one : conjElem q 1 = 1 := by
   simp only [conjElem_eq, map_one]; group
 
-theorem conjElem_inv (γ : SL(2, ℤ)) : conjElem q γ⁻¹ = (conjElem q γ)⁻¹ := by
-  simp only [conjElem_eq, map_inv]; group
-
 theorem det_coeSL (γ : SL(2, ℤ)) : ((γ : GL (Fin 2) ℝ)).det = 1 := by
   ext
   simp
@@ -288,10 +285,6 @@ theorem sl_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f g : Modul
   ext τ
   simp only [coe_sl, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply, ModularForm.add_apply]
 
-theorem sl_smul {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (c : ℂ) (f : ModularForm (Γ q M') k) :
-    ⇑(sl hqM' γ hγ (c • f)) = c • ⇑(sl hqM' γ hγ f) := by
-  simp only [coe_sl, ModularForm.IsGLPos.coe_smul, ModularForm.smul_slash, σ_conjElem_apply]
-
 theorem sl_neg {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M') (f : ModularForm (Γ q M') k) :
     ⇑(sl hqM' γ hγ (-f)) = -⇑(sl hqM' γ hγ f) := by
   simp only [coe_sl, ModularForm.coe_neg, SlashAction.neg_slash]
@@ -373,20 +366,6 @@ theorem coe_const_eq_smul_one (c : ℂ) :
 theorem qC_const (c : ℂ) : qC ((ModularForm.const c : ModularForm (Γ q M') 0) : ℍ → ℂ) = HahnSeries.C c := by
   rw [coe_const_eq_smul_one, qC_smul, ModularForm.one_coe_eq_one, qC_one, mul_one]
 
-theorem qC_sum_smul {k : ℤ} (s : Finset ℕ) (c : ℕ → ℂ) (h : ℕ → ModularForm (Γ q M') k) :
-    qC (∑ j ∈ s, c j • (⇑(h j) : ℍ → ℂ)) = ∑ j ∈ s, HahnSeries.C (c j) * qC (h j) := by
-  classical
-  have hcoe : ∀ t : Finset ℕ, (∑ j ∈ t, c j • (⇑(h j) : ℍ → ℂ)) = ⇑(∑ j ∈ t, c j • h j) := fun t => by
-    induction t using Finset.induction_on with
-    | empty => simp
-    | insert a t ha ih =>
-        rw [Finset.sum_insert ha, Finset.sum_insert ha, ModularForm.coe_add, ModularForm.IsGLPos.coe_smul, ih]
-  induction s using Finset.induction_on with
-  | empty => simp [qC_zero]
-  | insert a t ha ih =>
-      rw [Finset.sum_insert ha, Finset.sum_insert ha, hcoe t, ← ModularForm.IsGLPos.coe_smul, qC_add,
-        ModularForm.IsGLPos.coe_smul, qC_smul, ← hcoe t, ih]
-
 theorem mul_eq_mul_of_qC {k₁ k₂ k₃ k₄ : ℤ} (f₁ : ModularForm (Γ q M') k₁) (f₂ : ModularForm (Γ q M') k₂)
     (f₃ : ModularForm (Γ q M') k₃) (f₄ : ModularForm (Γ q M') k₄) (hk : k₃ + k₄ = k₁ + k₂)
     (h : qC f₁ * qC f₂ = qC f₃ * qC f₄) : (⇑f₁ * ⇑f₂ : ℍ → ℂ) = ⇑f₃ * ⇑f₄ := by
@@ -461,11 +440,6 @@ theorem IsImgC.unique {w y y' : LaurentSeries ℂ} (h : IsImgC hqM' γ hγ w y) 
   have hy := h.apply_rep f g hg hw
   rw [← hy'] at hy
   exact mul_right_cancel₀ (qC_sl_ne_zero hqM' γ hγ hg) hy
-
-theorem IsImgC.hasRep {w y : LaurentSeries ℂ} (h : IsImgC hqM' γ hγ w y) :
-    ∃ (k : ℤ) (f g : ModularForm (Γ q M') k), g ≠ 0 ∧ w = qC f / qC g := by
-  obtain ⟨k, f, g, hg, hw, _⟩ := h
-  exact ⟨k, f, g, hg, hw⟩
 
 theorem mul_ne_zero_form {k₁ k₂ : ℤ} {g₁ : ModularForm (Γ q M') k₁} {g₂ : ModularForm (Γ q M') k₂}
     (h₁ : g₁ ≠ 0) (h₂ : g₂ ≠ 0) : g₁.mul g₂ ≠ 0 := by
@@ -543,28 +517,6 @@ theorem IsImgC.inv {x y : LaurentSeries ℂ} (h : IsImgC hqM' γ hγ x y) : IsIm
         rw [e, zero_mul] at hy
         exact qC_sl_ne_zero hqM' γ hγ hf hy.symm
       rw [← hy, inv_mul_cancel_left₀ hy']
-
-theorem IsImgC.symm {x y : LaurentSeries ℂ} (h : IsImgC hqM' γ hγ x y)
-    (hyS : ∃ (k : ℤ) (P Q : ModularForm (Γ q M') k), Q ≠ 0 ∧ y = qC P / qC Q) :
-    IsImgC hqM' γ⁻¹ (inv_mem hγ) y x := by
-  obtain ⟨k, f, g, hg, hx, hy⟩ := h
-  obtain ⟨kP, P, Q, hQ, rfl⟩ := hyS
-  refine ⟨kP, P, Q, hQ, rfl, ?_⟩
-  have hQ' : qC Q ≠ 0 := fun e => hQ ((qC_eq_zero_iff Q).mp e)
-  have h1 : qC P * qC (sl hqM' γ hγ g) = qC (sl hqM' γ hγ f) * qC Q := by
-    rw [← hy, div_mul_eq_mul_div, div_mul_cancel₀ _ hQ']
-  have hfun := mul_eq_mul_of_qC P (sl hqM' γ hγ g) (sl hqM' γ hγ f) Q (add_comm k kP) h1
-  have hsl := slash_mul_eq hqM' P (sl hqM' γ hγ g) (sl hqM' γ hγ f) Q (add_comm k kP) hfun γ⁻¹ (inv_mem hγ)
-  rw [sl_inv_sl, sl_inv_sl] at hsl
-  have hq : qC (sl hqM' γ⁻¹ (inv_mem hγ) P) * qC g = qC f * qC (sl hqM' γ⁻¹ (inv_mem hγ) Q) := by
-    rw [← qC_mul, ← qC_mul, hsl]
-  have hg' : qC g ≠ 0 := fun e => hg ((qC_eq_zero_iff g).mp e)
-  rw [hx, div_mul_eq_mul_div, div_eq_iff hg']
-  exact hq.symm
-
-theorem IsImgC.congr_γ {γ' : SL(2, ℤ)} (e : γ = γ') {hγ' : γ' ∈ Gamma0 M'} {x y : LaurentSeries ℂ}
-    (h : IsImgC hqM' γ hγ x y) : IsImgC hqM' γ' hγ' x y := by
-  subst e; exact h
 
 end Img
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_levelAutBar_mul.W1GLA"

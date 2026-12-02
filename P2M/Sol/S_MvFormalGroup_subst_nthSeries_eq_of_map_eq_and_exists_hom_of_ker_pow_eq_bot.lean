@@ -24,28 +24,12 @@ theorem CoeffsIn.mono {J J' : Ideal R} (h : J ≤ J') {s : MvPowerSeries τ R} (
 
 theorem coeffsIn_top (s : MvPowerSeries τ R) : CoeffsIn ⊤ s := fun _ => Submodule.mem_top
 
-theorem coeffsIn_zero (J : Ideal R) : CoeffsIn J (0 : MvPowerSeries τ R) := fun d => by
-  rw [map_zero]; exact J.zero_mem
-
-theorem CoeffsIn.add {J : Ideal R} {s t : MvPowerSeries τ R} (hs : CoeffsIn J s) (ht : CoeffsIn J t) :
-    CoeffsIn J (s + t) := fun d => by
-  rw [map_add]; exact J.add_mem (hs d) (ht d)
-
 theorem CoeffsIn.mul {J J' : Ideal R} {s t : MvPowerSeries τ R} (hs : CoeffsIn J s)
     (ht : CoeffsIn J' t) : CoeffsIn (J * J') (s * t) := by
   classical
   intro d
   rw [coeff_mul]
   exact Ideal.sum_mem _ fun x _ => Ideal.mul_mem_mul (hs x.1) (ht x.2)
-
-theorem CoeffsIn.mul_left {J : Ideal R} (s : MvPowerSeries τ R) {t : MvPowerSeries τ R}
-    (ht : CoeffsIn J t) : CoeffsIn J (s * t) := by
-  have h := (coeffsIn_top s).mul ht
-  rwa [Ideal.top_mul] at h
-
-theorem CoeffsIn.smul {J : Ideal R} (r : R) {t : MvPowerSeries τ R} (ht : CoeffsIn J t) :
-    CoeffsIn J (r • t) := fun d => by
-  rw [map_smul, smul_eq_mul]; exact J.mul_mem_left r (ht d)
 
 theorem CoeffsIn.pow {J : Ideal R} {s : MvPowerSeries τ R} (hs : CoeffsIn J s) :
     ∀ m : ℕ, CoeffsIn (J ^ m) (s ^ m)

@@ -79,9 +79,6 @@ private def _root_.AlgebraicCurve.Place.HasValueAt (f : F) (a : K) : Prop :=
   f - algebraMap K F a ∈ w.toValuationSubring.nonunits
 
 p2m_export "AlgebraicCurve.Place" "HasValueAt"
-theorem hasValueAt_iff (f : F) (a : K) :
-    w.HasValueAt f a ↔ f - algebraMap K F a ∈ w.toValuationSubring.nonunits := Iff.rfl
-
 private theorem _root_.AlgebraicCurve.Place.hasValueAt_iff_ord_pos {f : F} {a : K} (h : f ≠ algebraMap K F a) :
     w.HasValueAt f a ↔ 0 < w.ord (f - algebraMap K F a) :=
   w.mem_nonunits_iff_ord_pos (sub_ne_zero.mpr h)
@@ -214,11 +211,6 @@ private theorem _root_.AlgebraicCurve.Place.surjective_algebraMap_residueField_o
   (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := w.ResidueField)).2
 
 p2m_export "AlgebraicCurve.Place" "surjective_algebraMap_residueField_of_isAlgClosed"
-theorem surjective_algebraMap_residueField_of_deg_eq_one [IsAlgClosed K] (h : w.deg = 1) :
-    Function.Surjective (algebraMap K w.ResidueField) :=
-  haveI : Module.Finite K w.ResidueField := Module.finite_of_finrank_eq_succ (n := 0) h
-  w.surjective_algebraMap_residueField_of_isAlgClosed
-
 variable (A : ValuationSubring K)
 
 private def _root_.AlgebraicCurve.Place.compSubring : Subring F where
@@ -293,17 +285,6 @@ private theorem _root_.AlgebraicCurve.Place.value_eq_of_hasValueAt {f : w.compSu
   Subtype.ext ((w.hasValueAt_value A f).unique h)
 
 p2m_export "AlgebraicCurve.Place" "value_eq_of_hasValueAt"
-variable {A} in
-theorem ord_sub_value_pos {f : w.compSubring A} (hf : (f : F) ≠ algebraMap K F (w.value A
-    f)) :
-    0 < w.ord ((f : F) - algebraMap K F (w.value A f)) :=
-  (w.hasValueAt_iff_ord_pos hf).mp (w.hasValueAt_value A f)
-
-variable {A} in
-theorem value_eq_of_ord_pos {f : w.compSubring A} {a : A}
-    (h : 0 < w.ord ((f : F) - algebraMap K F a)) : w.value A f = a :=
-  w.value_eq_of_hasValueAt (w.hasValueAt_of_ord_pos h)
-
 private theorem _root_.AlgebraicCurve.Place.value_algebraMap (a : A) :
     w.value A ⟨algebraMap K F a, (w.algebraMap_mem_compSubring_iff A a).mpr a.2⟩ = a :=
   w.value_eq_of_hasValueAt (w.hasValueAt_algebraMap (a : K))
@@ -340,27 +321,12 @@ private theorem _root_.AlgebraicCurve.Place.mem_centre_iff_of_hasValueAt {f : w.
 
 p2m_export "AlgebraicCurve.Place" "mem_centre_iff_of_hasValueAt"
 variable {A} in
-theorem mem_centre_iff_of_ord_pos {f : w.compSubring A} {a : A}
-    (h : 0 < w.ord ((f : F) - algebraMap K F a)) : f ∈ w.centre A ↔ a ∈ maximalIdeal A :=
-  w.mem_centre_iff_of_hasValueAt (w.hasValueAt_of_ord_pos h)
-
-variable {A} in
 private theorem _root_.AlgebraicCurve.Place.mem_centre_of_mem_nonunits {f : w.compSubring A}
     (hf : (f : F) ∈ w.toValuationSubring.nonunits) : f ∈ w.centre A := by
   rw [mem_centre_iff, w.value_eq_zero_of_mem_nonunits hf]
   exact Ideal.zero_mem _
 
 p2m_export "AlgebraicCurve.Place" "mem_centre_of_mem_nonunits"
-variable {A} in
-theorem mem_centre_of_ord_pos {f : w.compSubring A} (hf : 0 < w.ord (f : F)) : f ∈ w.centre
-    A :=
-  w.mem_centre_of_mem_nonunits ((w.mem_nonunits_iff_ord_pos (by rintro h; simp [h] at hf)).mpr hf)
-
-theorem algebraMap_mem_centre_iff (a : A) :
-    (⟨algebraMap K F a, (w.algebraMap_mem_compSubring_iff A a).mpr a.2⟩ : w.compSubring A)
-        ∈ w.centre A ↔ a ∈ maximalIdeal A := by
-  rw [mem_centre_iff, value_algebraMap]
-
 private theorem _root_.AlgebraicCurve.Place.mem_compSubring_or_inv_mem (hw : Function.Surjective (algebraMap K w.ResidueField))
     (f : F) : f ∈ w.compSubring A ∨ f⁻¹ ∈ w.compSubring A := by
   by_cases hf : f ∈ w.toValuationSubring
@@ -406,25 +372,6 @@ p2m_export "AlgebraicCurve.Place" "compValuationSubring"
 theorem compValuationSubring_toSubring (hw : Function.Surjective (algebraMap K
     w.ResidueField)) :
     (w.compValuationSubring A hw).toSubring = w.compSubring A := rfl
-
-theorem mem_compValuationSubring_iff (hw : Function.Surjective (algebraMap K
-    w.ResidueField))
-    (f : F) : f ∈ w.compValuationSubring A hw ↔ f ∈ w.compSubring A := Iff.rfl
-
-theorem mem_compSubring_of_isIntegral (hw : Function.Surjective (algebraMap K
-    w.ResidueField))
-    {S : Subring F} (hS : S ≤ w.compSubring A) {f : F} (hf : IsIntegral S f) :
-    f ∈ w.compSubring A := by
-  obtain ⟨p, hp, hpf⟩ := hf
-  let V := w.compValuationSubring A hw
-  let i : S →+* V := Subring.inclusion hS
-  have hint : IsIntegral V f := by
-    refine ⟨p.map i, hp.map i, ?_⟩
-    rw [Polynomial.eval₂_map]
-    exact hpf
-  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-  rw [← hy]
-  exact y.2
 
 private theorem _root_.AlgebraicCurve.Place.mem_compSubring_of_isIntegral' [IsAlgClosed K] {S : Subring F} (hS : S ≤
     w.compSubring A)

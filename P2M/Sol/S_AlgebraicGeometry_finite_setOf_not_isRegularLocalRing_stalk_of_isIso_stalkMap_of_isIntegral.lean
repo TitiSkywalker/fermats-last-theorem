@@ -39,10 +39,6 @@ abbrev Dom (z : C) : letI := (baseToFunctionField c).toAlgebra; Place k C.functi
     (s ∈ IsLocalRing.maximalIdeal (C.presheaf.stalk z) →
       v.adicValuation (algebraMap (C.presheaf.stalk z) C.functionField s) < 1)
 
-abbrev Sof (U : C.Opens) : letI := (baseToFunctionField c).toAlgebra; Set (Place k C.functionField) :=
-  letI := (baseToFunctionField c).toAlgebra
-  {v | ∃ z : C, z ∈ U ∧ Dom k c z v}
-
 abbrev Sat (z : C) : letI := (baseToFunctionField c).toAlgebra; Set (Place k C.functionField) :=
   letI := (baseToFunctionField c).toAlgebra
   {v | Dom k c z v}
@@ -64,13 +60,6 @@ abbrev IU (U : C.Opens) : Type u := {z : C // z ∈ U ∧ IsClosed ({z} : Set C)
 abbrev A (U : C.Opens) (hU : genericPoint C ∈ U) : letI := (baseToFunctionField c).toAlgebra; Submodule k C.functionField :=
   letI := (baseToFunctionField c).toAlgebra
   Submodule.span k (Set.range (C.presheaf.germ U (genericPoint C) hU).hom)
-
-abbrev phi (U : C.Opens) (T : letI := (baseToFunctionField c).toAlgebra; Set (Place k C.functionField))
-    (hT : letI := (baseToFunctionField c).toAlgebra; ∀ z : C, z ∈ U → Sat k c z ⊆ T) :
-    letI := (baseToFunctionField c).toAlgebra
-    ↥(lSpaceOn T (0 : Divisor k C.functionField)) →ₗ[k] ((z : IU (C := C) U) → Q k c z.1) :=
-  letI := (baseToFunctionField c).toAlgebra
-  LinearMap.pi fun z => (Submodule.mkQ _).comp (Submodule.inclusion (lSpaceOn_anti (hT z.1 z.2.1) 0))
 
 theorem coe_span_range_stalk_eq (z : C) :
     letI := (baseToFunctionField c).toAlgebra

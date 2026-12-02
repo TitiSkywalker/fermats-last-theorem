@@ -107,10 +107,6 @@ theorem placeEmbed_mul_comm_of_localAt_eq_one (p : HeightOneSpectrum (𝓞 ℚ))
       rw [← localAt_apply, ← localAt_apply, hg, localAt_placeEmbed, one_mul, mul_one]
     · rw [finComponent_placeEmbed_of_ne p x hv, one_mul, mul_one]
 
-theorem placeEmbed_mul_comm_of_ne {p q : HeightOneSpectrum (𝓞 ℚ)} (hpq : p ≠ q) (x : Gp p) (y : Gp q) :
-    placeEmbed ℚ p x * placeEmbed ℚ q y = placeEmbed ℚ q y * placeEmbed ℚ p x :=
-  placeEmbed_mul_comm_of_localAt_eq_one p x _ (localAt_placeEmbed_of_ne q y hpq)
-
 theorem mul_comm_of_glFin_eq_one_of_glArch_eq_one (a b : G) (ha : glFin (𝓞 ℚ) ℚ a = 1)
     (hb : glArch (𝓞 ℚ) ℚ b = 1) : a * b = b * a := by
   refine ext_arch_fin ?_ ?_
@@ -190,11 +186,6 @@ theorem strip_mul (g h : G) : strip T (g * h) = strip T g * strip T h := by
     · simp only [if_pos hv, mul_one]
     · simp only [if_neg hv, map_mul]
 
-theorem strip_one : strip T 1 = 1 := by
-  refine ext_of_glArch_of_localAt ?_ fun v => ?_
-  · rw [glArch_strip]
-  · rw [localAt_strip]; by_cases hv : v ∈ T <;> simp [hv]
-
 theorem strip_placeEmbed_of_mem {q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ∈ T) (x : Gp q) : strip T (placeEmbed ℚ q x) = 1 := by
   refine ext_of_glArch_of_localAt ?_ fun v => ?_
   · rw [glArch_strip, glArch_placeEmbed, map_one]
@@ -232,18 +223,6 @@ theorem placeEmbed_localAt_mul_strip_singleton (p : HeightOneSpectrum (𝓞 ℚ)
     by_cases hvp : v = p
     · subst hvp; simp
     · rw [localAt_placeEmbed_of_ne p _ hvp, one_mul, if_neg (by simpa using hvp)]
-
-theorem strip_singleton_eq (p : HeightOneSpectrum (𝓞 ℚ)) (g : G) :
-    strip ({p} : Finset _) g = g * (placeEmbed ℚ p (localAt ℚ p g))⁻¹ := by
-  rw [strip, Finset.toList_singleton, List.map_singleton, List.prod_singleton, map_inv]
-
-theorem strip_strip (g : G) : strip T (strip T g) = strip T g :=
-  strip_eq_self_of_forall_localAt_eq_one T _ fun q hq => localAt_strip_of_mem T hq g
-
-theorem strip_strip_comm (T' : Finset (HeightOneSpectrum (𝓞 ℚ))) (g : G) : strip T (strip T' g) = strip T' (strip T g) := by
-  refine ext_of_glArch_of_localAt (by rw [glArch_strip, glArch_strip, glArch_strip, glArch_strip]) fun v => ?_
-  simp only [localAt_strip]
-  split_ifs <;> rfl
 
 theorem isSupportedOn_one : IsSupportedOn T 1 :=
   ⟨map_one _, fun q _ => map_one _⟩

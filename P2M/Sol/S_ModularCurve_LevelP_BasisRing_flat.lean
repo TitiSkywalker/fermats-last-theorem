@@ -21,46 +21,13 @@ p2m_open "ModularCurve"
 
 open WeierstrassCurve
 
-theorem faithfullyFlat_of_exists_ringHom_field {B : Type u} {S : Type v} [CommRing B]
-    [CommRing S] [Algebra B S] [Module.Flat B S]
-    (h : ∀ m : Ideal B, m.IsMaximal →
-      ∃ (K : Type w) (_ : Field K) (ψ : S →+* K), m ≤ RingHom.ker (ψ.comp (algebraMap B S))) :
-    Module.FaithfullyFlat B S := by
-  rw [Module.FaithfullyFlat.iff_flat_and_ideal_smul_eq_top]
-  refine ⟨inferInstance, fun I hI => ?_⟩
-  by_contra hne
-  obtain ⟨m, hm, hIm⟩ := Ideal.exists_le_maximal I hne
-  obtain ⟨K, _, ψ, hker⟩ := h m hm
-  have h1 : (1 : S) ∈ Ideal.map (algebraMap B S) m := by
-    have hle : I • (⊤ : Submodule B S) ≤ m • ⊤ := Submodule.smul_mono_left hIm
-    rw [hI, top_le_iff, Ideal.smul_top_eq_map] at hle
-    have h := (hle ▸ Submodule.mem_top : (1 : S) ∈ (Ideal.map (algebraMap B S) m).restrictScalars B)
-    exact h
-  have h2 : ψ 1 ∈ Ideal.map ψ (Ideal.map (algebraMap B S) m) := Ideal.mem_map_of_mem ψ h1
-  rw [Ideal.map_map, map_one] at h2
-  have h3 : Ideal.map (ψ.comp (algebraMap B S)) m = ⊥ := by
-    rw [Ideal.map_eq_bot_iff_le_ker]; exact hker
-  rw [h3] at h2
-  exact one_ne_zero ((Submodule.mem_bot K).mp h2)
-
 namespace LevelP
 p2m_export "ModularCurve.LevelP" "TorsionPointRing TorsionPointRing.ofBase torsionPtCurve TwoPointRing indepDenom BasisRing BasisRing.algebraMap_eq TorsionPointRing.free_and_finrank_eq BasisRing.exists_ringHom_basisData_map_eq"
 p2m_open "ModularCurve.LevelP"
 
 variable {B : Type u} [CommRing B] (W : WeierstrassCurve B) {p : ℕ}
 
-theorem one_lt_of_odd_of_ne_one (hp : Odd p) (hp1 : p ≠ 1) : 1 < p := by
-  rcases hp with ⟨k, rfl⟩
-  omega
-
 namespace TorsionPointRing p2m_export "ModularCurve.LevelP.TorsionPointRing" "ofBase algebraMap_eq free_and_finrank_eq" end TorsionPointRing
-p2m_open_scoped "ModularCurve.LevelP.TorsionPointRing" in
-theorem TorsionPointRing.nontrivial [Nontrivial B] (hp : Odd p) (hp1 : p ≠ 1)
-    (hpu : IsUnit (p : B)) : Nontrivial (TorsionPointRing W p) :=
-  Module.nontrivial_of_finrank_pos (R := B) (by
-    rw [(TorsionPointRing.free_and_finrank_eq W hp hp1 hpu).2]
-    exact Nat.sub_pos_of_lt (Nat.one_lt_pow two_ne_zero (one_lt_of_odd_of_ne_one hp hp1)))
-
 namespace TorsionPointRing
 p2m_open_scoped "ModularCurve.LevelP.TorsionPointRing" in
 private theorem _root_.ModularCurve.LevelP.TorsionPointRing.flat (hp : Odd p) (hp1 : p ≠ 1) (hpu : IsUnit (p : B)) :
@@ -100,28 +67,6 @@ theorem BasisRing.flat' (hp : Odd p) (hp1 : p ≠ 1) (hpu : IsUnit (p : B)) :
   haveI : Module.Flat (TwoPointRing W p) (BasisRing W p) :=
     IsLocalization.flat (BasisRing W p) (Submonoid.powers (indepDenom W p))
   exact Module.Flat.trans B (TwoPointRing W p) (BasisRing W p)
-
-p2m_open_scoped "ModularCurve.LevelP.BasisRing" in
-variable (p) in
-
-theorem BasisRing.faithfullyFlat' [Fact p.Prime] (hp2 : p ≠ 2) (hpu : IsUnit (p : B))
-    (hW : IsUnit W.Δ) : Module.FaithfullyFlat B (BasisRing W p) := by
-  have hodd : Odd p := (Fact.out : p.Prime).odd_of_ne_two hp2
-  have hp1 : p ≠ 1 := (Fact.out : p.Prime).ne_one
-  haveI := BasisRing.flat' W p hodd hp1 hpu
-  refine faithfullyFlat_of_exists_ringHom_field.{u, u, u} (fun m hm => ?_)
-  haveI := hm.isPrime
-  let K := AlgebraicClosure m.ResidueField
-  let φ : B →+* K := (algebraMap m.ResidueField K).comp (algebraMap B m.ResidueField)
-  have hφm : ∀ b ∈ m, φ b = 0 := fun b hb => by
-    simp only [φ, RingHom.comp_apply, Ideal.algebraMap_residueField_eq_zero.mpr hb, map_zero]
-  have hΔ : (W.map φ).Δ ≠ 0 := by rw [WeierstrassCurve.map_Δ]; exact (hW.map φ).ne_zero
-  have hpK : (p : K) ≠ 0 := by simpa using (hpu.map φ).ne_zero
-  obtain ⟨D, hD⟩ := exists_isLevelPStructure_of_isAlgClosed (W.map φ) hp2 hpK hΔ
-  obtain ⟨ψ, hψ, -⟩ := BasisRing.exists_ringHom_basisData_map_eq W p φ D hD
-  refine ⟨K, inferInstance, ψ, fun b hb => ?_⟩
-  rw [RingHom.mem_ker, BasisRing.algebraMap_eq, hψ]
-  exact hφm b hb
 
 end LevelP
 

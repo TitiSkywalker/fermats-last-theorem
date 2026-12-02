@@ -124,12 +124,6 @@ theorem line_charLGeomPlaceEquiv_eq (v : Place (IsLocalRing.ResidueField ↥A) (
     charLGeomPlaceEquiv (IsLocalRing.ResidueField ↥A) v = Place.congrRingEquiv (ratFuncEquivCharLOneC (IsLocalRing.ResidueField ↥A)).toRingEquiv
       (fun a => (ratFuncEquivCharLOneC (IsLocalRing.ResidueField ↥A)).commutes a) v := rfl
 
-theorem line_placeOfPoint_ne_placeInfty (x₀ : IsLocalRing.ResidueField ↥A) :
-    RationalFunctionField.placeOfPoint (IsLocalRing.ResidueField ↥A) x₀ ≠ RationalFunctionField.placeInfty (IsLocalRing.ResidueField ↥A) := by
-  intro h
-  rw [RationalFunctionField.placeOfPoint_eq_ofHeightOneSpectrum] at h
-  exact ((AlgebraicCurve.RationalFunctionField.eq_placeInfty_iff_forall_ne_ofHeightOneSpectrum _).mp h) _ rfl
-
 theorem line_isRational_ratFunc (v : Place (IsLocalRing.ResidueField ↥A) (RatFunc (IsLocalRing.ResidueField ↥A))) : v.IsRational :=
   AlgebraicCurve.Place.isRational_of_isAlgClosed v
 
@@ -137,19 +131,6 @@ theorem ord_pt_aeval (Q : Polynomial (IsLocalRing.ResidueField ↥A)) (hQ : Q �
     (charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) x₀).ord (Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) Q : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) = (Q.rootMultiplicity x₀ : ℤ) := by
   rw [line_charLGeomPlaceOfPoint_eq, ← line_toRingEquiv_algebraMap, Place.ord_congrRingEquiv,
     AlgebraicCurve.RationalFunctionField.ord_placeOfPoint_algebraMap x₀ hQ]
-
-theorem aeval_mem_pt (Q : Polynomial (IsLocalRing.ResidueField ↥A)) (x₀ : IsLocalRing.ResidueField ↥A) :
-    (Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) Q : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) ∈ (charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) x₀).toValuationSubring := by
-  rw [line_charLGeomPlaceOfPoint_eq, ← line_toRingEquiv_algebraMap, line_mem_congrRingEquiv_iff]
-  exact AlgebraicCurve.RationalFunctionField.algebraMap_polynomial_mem_of_ne_placeInfty _
-    (line_placeOfPoint_ne_placeInfty x₀) Q
-
-theorem evalAt_pt_aeval (Q : Polynomial (IsLocalRing.ResidueField ↥A)) (x₀ : IsLocalRing.ResidueField ↥A) :
-    (charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) x₀).evalAt (Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) Q : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) = Q.eval x₀ := by
-  rw [line_charLGeomPlaceOfPoint_eq, ← line_toRingEquiv_algebraMap,
-    line_evalAt_congrRingEquiv _ _ _ (line_isRational_ratFunc _) _
-      (AlgebraicCurve.RationalFunctionField.algebraMap_polynomial_mem_of_ne_placeInfty _ (line_placeOfPoint_ne_placeInfty x₀) Q),
-    AlgebraicCurve.RationalFunctionField.evalAt_placeOfPoint_algebraMap]
 
 theorem ord_inf_aeval (Q : Polynomial (IsLocalRing.ResidueField ↥A)) (hQ : Q ≠ 0) :
     (charLGeomPlaceEquiv (IsLocalRing.ResidueField ↥A) (RationalFunctionField.placeInfty (IsLocalRing.ResidueField ↥A))).ord (Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) Q : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) = -(Q.natDegree : ℤ) := by
@@ -240,14 +221,6 @@ theorem isRational_inf : (charLGeomPlaceEquiv (IsLocalRing.ResidueField ↥A) (R
   intro y
   obtain ⟨a, ha⟩ := line_isRational_ratFunc _ ((Place.congrResidueAlgEquiv _ _ _).symm y)
   exact ⟨a, by rw [← (Place.congrResidueAlgEquiv _ _ _).commutes a, ha, AlgEquiv.apply_symm_apply]⟩
-
-include hunit in
-theorem isUnit_s (l : Fin r) : IsUnit (⟨s l, hint l⟩ : C.integers) := by
-  by_contra h
-  have hmem : (⟨s l, hint l⟩ : C.integers) ∈ IsLocalRing.maximalIdeal C.integers :=
-    (IsLocalRing.mem_maximalIdeal _).mpr (mem_nonunits_iff.mpr h)
-  rw [← C.ker_residue, RingHom.mem_ker] at hmem
-  exact hunit l hmem
 
 include hunit hD hR in
 

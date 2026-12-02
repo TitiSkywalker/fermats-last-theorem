@@ -276,8 +276,6 @@ def qExpAlgHom : LaurentSeries L →ₐ[L] LaurentSeries L :=
 
 @[scoped simp] theorem qExpAlgHom_apply (x : LaurentSeries L) : qExpAlgHom L ℓ x = qExpand L ℓ x := rfl
 
-theorem coe_qExpAlgHom : ⇑(qExpAlgHom L ℓ) = qExpand L ℓ := rfl
-
 variable {L ℓ}
 
 theorem coeffMap_qExpand {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (n : ℕ)
@@ -487,23 +485,6 @@ def qExpTo (A B : IntermediateField L (LaurentSeries L))
 theorem coe_qExpTo {A B : IntermediateField L (LaurentSeries L)}
     (h : qExpand L ℓ '' (A : Set (LaurentSeries L)) ⊆ B) (x : A) :
     (qExpTo ℓ A B h x : LaurentSeries L) = qExpand L ℓ x := rfl
-
-theorem fieldRange_val_comp_qExpTo {A B : IntermediateField L (LaurentSeries L)}
-    (h : qExpand L ℓ '' (A : Set (LaurentSeries L)) ⊆ B) :
-    (B.val.comp (qExpTo ℓ A B h)).fieldRange
-      = IntermediateField.adjoin L (qExpand L ℓ '' (A : Set (LaurentSeries L))) := by
-  have hmap : IntermediateField.adjoin L (qExpand L ℓ '' (A : Set (LaurentSeries L)))
-      = A.map (qExpAlgHom L ℓ) := by
-    rw [← IntermediateField.adjoin_self L A, IntermediateField.adjoin_map, IntermediateField.adjoin_self]
-    rfl
-  rw [hmap]
-  ext x
-  rw [AlgHom.mem_fieldRange, IntermediateField.mem_map]
-  constructor
-  · rintro ⟨a, rfl⟩
-    exact ⟨a, a.2, rfl⟩
-  · rintro ⟨a, ha, rfl⟩
-    exact ⟨⟨a, ha⟩, rfl⟩
 
 end Legs
 

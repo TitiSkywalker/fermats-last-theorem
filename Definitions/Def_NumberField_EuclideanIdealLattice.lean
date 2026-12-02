@@ -25,10 +25,6 @@ namespace M4aP2
 
 variable (K : Type*) [Field K] [NumberField K]
 
-def heckeScale (I : (FractionalIdeal (𝓞 K)⁰ K)ˣ) : ℝ :=
-  (|(discr K : ℝ)| * (FractionalIdeal.absNorm (I : FractionalIdeal (𝓞 K)⁰ K) : ℝ) ^ 2)
-    ^ (-(1 : ℝ) / (Module.finrank ℚ K : ℝ))
-
 end M4aP2
 
 end

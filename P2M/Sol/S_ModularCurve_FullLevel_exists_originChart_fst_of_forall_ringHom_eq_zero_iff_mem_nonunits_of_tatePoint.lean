@@ -367,14 +367,6 @@ theorem natCast_mem_maximalIdeal_comap (A : ValuationSubring (AlgebraicClosure �
     push_cast; exact hA
   exact (IsLocalRing.mem_maximalIdeal _ |>.mp hmem) hu'
 
-theorem hahnSeries_C_mem {L : Type} [Field L] (A₀ : ValuationSubring L) (L₂ : Subfield (LaurentSeries L))
-    (hL₂ : ∀ f : LaurentSeries L, f ∈ L₂ ↔ ∃ x y : PowerSeries ↥A₀, y ≠ 0 ∧
-      f * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) = HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L)))
-    (a : ↥A₀) : (HahnSeries.C (a : L) : LaurentSeries L) ∈ L₂ := by
-  rw [hL₂]
-  refine ⟨PowerSeries.C a, 1, one_ne_zero, ?_⟩
-  rw [map_one, map_one, mul_one, PowerSeries.map_C, HahnSeries.ofPowerSeries_C]; rfl
-
 theorem coe_mem_subfield_of_forall_mem_iff {L : Type} [Field L] (A₀ : ValuationSubring L)
     (K : IntermediateField L (LaurentSeries L)) (W₀ : ValuationSubring ↥K)
     (hW₀ : ∀ f : ↥K, f ∈ W₀ ↔ ∃ x y : PowerSeries ↥A₀, y.map (IsLocalRing.residue ↥A₀) ≠ 0 ∧
@@ -398,38 +390,6 @@ theorem coe_mem_subfield_of_forall_mem_iff {L : Type} [Field L] (A₀ : Valuatio
       have hcoe : ((f⁻¹ : ↥K) : LaurentSeries L) = ((f : ↥K) : LaurentSeries L)⁻¹ := by simp
       rw [hcoe] at h1
       simpa using L₂.inv_mem h1
-
-theorem mem_of_coe_eq_C {L : Type} [Field L] (A₀ : ValuationSubring L) (L₂ : Subfield (LaurentSeries L))
-    (W₂ : ValuationSubring ↥L₂)
-    (hW₂ : ∀ f : ↥L₂, f ∈ W₂ ↔ ∃ x y : PowerSeries ↥A₀, y.map (IsLocalRing.residue ↥A₀) ≠ 0 ∧
-      ((f : ↥L₂) : LaurentSeries L) * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) =
-        HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L)))
-    (a : ↥A₀) (f : ↥L₂) (hf : (f : LaurentSeries L) = HahnSeries.C (a : L)) : f ∈ W₂ := by
-  rw [hW₂]
-  refine ⟨PowerSeries.C a, 1, ?_, ?_⟩
-  · rw [map_one]; exact one_ne_zero
-  · rw [map_one, map_one, mul_one, hf, PowerSeries.map_C, HahnSeries.ofPowerSeries_C]; rfl
-
-theorem mem_of_coe_eq_C' {L : Type} [Field L] (A₀ : ValuationSubring L) (K : IntermediateField L (LaurentSeries L))
-    (W₀ : ValuationSubring ↥K)
-    (hW₀ : ∀ f : ↥K, f ∈ W₀ ↔ ∃ x y : PowerSeries ↥A₀, y.map (IsLocalRing.residue ↥A₀) ≠ 0 ∧
-      (f : LaurentSeries L) * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) =
-        HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L)))
-    (a : ↥A₀) (f : ↥K) (hf : (f : LaurentSeries L) = HahnSeries.C (a : L)) : f ∈ W₀ := by
-  rw [hW₀]
-  refine ⟨PowerSeries.C a, 1, ?_, ?_⟩
-  · rw [map_one]; exact one_ne_zero
-  · rw [map_one, map_one, mul_one, hf, PowerSeries.map_C, HahnSeries.ofPowerSeries_C]; rfl
-
-theorem coe_algebraMap_eq_C {L : Type} [Field L] (A₀ : ValuationSubring L) (K : IntermediateField L (LaurentSeries L))
-    [Algebra ↥A₀ ↥K] [IsScalarTower ↥A₀ L ↥K] (a : ↥A₀) :
-    ((algebraMap ↥A₀ ↥K a : ↥K) : LaurentSeries L) = HahnSeries.C (a : L) := by
-  rw [IsScalarTower.algebraMap_apply ↥A₀ L ↥K]
-  change algebraMap L (LaurentSeries L) (a : L) = HahnSeries.C (a : L)
-  rw [HahnSeries.algebraMap_apply']
-  have h1 : algebraMap L (PowerSeries L) (a : L) = PowerSeries.C (a : L) := by
-    simp [PowerSeries.algebraMap_apply]
-  rw [h1, HahnSeries.ofPowerSeries_C]
 
 end GPOAux
 
@@ -591,33 +551,6 @@ theorem hahnSeries_C_mem_of_forall (L : Type) [Field L] (A₀ : ValuationSubring
         rw [← map_inv₀, inv_inv]
       rw [this]
       exact L₂.inv_mem h
-
-theorem single_one_one_mem (L : Type) [Field L] (A₀ : ValuationSubring L) (L₂ : Subfield (LaurentSeries L))
-    (hL₂ : ∀ f : LaurentSeries L, f ∈ L₂ ↔ ∃ x y : PowerSeries ↥A₀, y ≠ 0 ∧
-      f * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) = HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L))) : (HahnSeries.single (1 : ℤ) (1 : L) : LaurentSeries L) ∈ L₂ := by
-  have h := ofPowerSeries_map_mem L A₀ L₂ hL₂ PowerSeries.X
-  rwa [PowerSeries.map_X, HahnSeries.ofPowerSeries_X] at h
-
-theorem single_mem (L : Type) [Field L] (A₀ : ValuationSubring L) (L₂ : Subfield (LaurentSeries L))
-    (hL₂ : ∀ f : LaurentSeries L, f ∈ L₂ ↔ ∃ x y : PowerSeries ↥A₀, y ≠ 0 ∧
-      f * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap ↥A₀ L)) = HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap ↥A₀ L))) (n : ℤ) (c : L) : (HahnSeries.single n c : LaurentSeries L) ∈ L₂ := by
-  have hX : (HahnSeries.single (1 : ℤ) (1 : L) : LaurentSeries L) ∈ L₂ := single_one_one_mem L A₀ L₂ hL₂
-  have hC : (HahnSeries.C c : LaurentSeries L) ∈ L₂ := hahnSeries_C_mem_of_forall L A₀ L₂ hL₂ c
-
-  have hpow : ∀ m : ℕ, (HahnSeries.single (m : ℤ) (1 : L) : LaurentSeries L) = (HahnSeries.single (1 : ℤ) (1 : L)) ^ m := by
-    intro m
-    rw [HahnSeries.single_pow, one_pow, nsmul_eq_mul, mul_one]
-  have hsingle : (HahnSeries.single n c : LaurentSeries L) = (HahnSeries.single (1 : ℤ) (1 : L)) ^ n * HahnSeries.C c := by
-    rw [HahnSeries.C_apply]
-    rcases Int.eq_nat_or_neg n with ⟨m, rfl | rfl⟩
-    · rw [zpow_natCast, ← hpow, HahnSeries.single_mul_single, add_zero, one_mul]
-    · rw [zpow_neg, zpow_natCast, ← hpow]
-      have hinv : ((HahnSeries.single (m : ℤ) (1 : L) : LaurentSeries L))⁻¹ = HahnSeries.single (-(m : ℤ)) (1 : L) := by
-        apply inv_eq_of_mul_eq_one_right
-        rw [HahnSeries.single_mul_single, add_neg_cancel, mul_one, HahnSeries.single_zero_one]
-      rw [hinv, HahnSeries.single_mul_single, add_zero, one_mul]
-  rw [hsingle]
-  exact L₂.mul_mem (L₂.zpow_mem hX n) hC
 
 open HahnSeries
 
@@ -804,22 +737,6 @@ theorem comp_eq_comp_kwZeroSect_residue_of_isSectionThrough_of_inv_mem_nonunits'
       simpa [originW] using this
     exact (GaussPOriginAux.originAt_iff_eq_zero W S (IsLocalRing.residue ↥𝒱)).mp
       (GaussPOriginAux.originAt_of_isOriginChartSection W.toProjective S χ hχ (IsLocalRing.residue ↥𝒱) hx hz')
-
-theorem comp_eq_comp_kwZeroSect_residue_of_isSectionThrough_of_inv_mem_nonunits
-    {F : Type} [Field F] (𝒱 : ValuationSubring F) (W : WeierstrassCurve ↥𝒱)
-    (W' : WeierstrassCurve F) (e : W' = W.map 𝒱.subtype)
-    (S : Section W.toProjective) (S' : Section W'.toProjective)
-    (φ : projModelGradingCR W.toProjective →+*ᵍ projModelGradingCR (W.map 𝒱.subtype).toProjective)
-    (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (W.map 𝒱.subtype).toProjective) ≤
-      (HomogeneousIdeal.irrelevant (projModelGradingCR W.toProjective)).map φ)
-    (hcoef : IsCoefficientHom W.toProjective 𝒱.subtype φ)
-    (hSS' : S'.1 ≫ eqToHom (congrArg projModelCR (congrArg WeierstrassCurve.toProjective e)) ≫ Proj.map φ hφ =
-      Spec.map (CommRingCat.ofHom 𝒱.subtype) ≫ S.1)
-    (xt yt : F) (hS' : IsSectionThrough S' xt yt) (hyt : yt ≠ 0) (hyt' : yt⁻¹ ∈ 𝒱.nonunits) :
-    Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥𝒱)) ≫ S.1 =
-      Spec.map (CommRingCat.ofHom (IsLocalRing.residue ↥𝒱)) ≫ (kwZeroSect ↥𝒱 W).1 :=
-  comp_eq_comp_kwZeroSect_residue_of_isSectionThrough_of_inv_mem_nonunits' 𝒱 𝒱.subtype (fun _ => rfl) W W' e S S' φ hφ hcoef
-    hSS' xt yt hS' hyt hyt'
 
 end GPOBigRing
 

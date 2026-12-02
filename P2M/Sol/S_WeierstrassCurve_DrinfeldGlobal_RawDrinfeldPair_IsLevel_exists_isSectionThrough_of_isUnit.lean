@@ -65,9 +65,6 @@ theorem bc_injective {S S' : Section W} (h : bc S = bc S') : S = S' := by
 
 variable (G : RelativeGroupLaw T (projModelStrCR W))
 
-theorem bc_mul (S S' : Section W) : bc (G.mul _ S S') = G.mul _ (bc S) (bc S') :=
-  G.mul_natural _ _ _ _ S S'
-
 theorem bc_one : bc (G.one (𝟙 _) : Section W) = G.one (σT T) :=
   G.one_natural _ _ _ _
 

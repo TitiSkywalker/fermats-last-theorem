@@ -32,10 +32,6 @@ def idl (L : Type) [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 L)) (t
     (AdeleRing (𝓞 L) L)ˣ :=
   Units.map (finIncl (𝓞 L) L) (localUnit (𝓞 L) L w t)
 
-def idlHom (L : Type) [Field L] [NumberField L] (w : HeightOneSpectrum (𝓞 L)) :
-    (w.adicCompletion L)ˣ →* (AdeleRing (𝓞 L) L)ˣ :=
-  (Units.map (finIncl (𝓞 L) L : FiniteAdeleRing (𝓞 L) L →* AdeleRing (𝓞 L) L)).comp (localUnit (𝓞 L) L w)
-
 theorem idl_fst (w : HeightOneSpectrum (𝓞 L)) (t : (w.adicCompletion L)ˣ) :
     ((idl L w t : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L).1 = 1 := rfl
 
@@ -133,27 +129,6 @@ theorem semiLocalHomeomorph_semiLocalEval (a : FiniteAdeleRing (𝓞 L) L) (w : 
   rw [AlgEquiv.apply_symm_apply]
   rfl
 
-theorem semiLocalEval_mem_semiLocalIntegers_iff (a : FiniteAdeleRing (𝓞 L) L) :
-    semiLocalEval K L v a ∈ semiLocalIntegers K L v ↔
-      ∀ w : v.Extension (𝓞 L), a w.1 ∈ w.1.adicCompletionIntegers L := by
-  rw [semiLocalIntegers_eq_preimage, Set.mem_preimage, piIntegers, Set.mem_univ_pi]
-  refine forall_congr' fun w => ?_
-  rw [semiLocalHomeomorph_semiLocalEval, SetLike.mem_coe]
-
-theorem semiLocalComponent_mem_iff (h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)) :
-    semiLocalComponent K L v h ∈ semiLocalIntegralSet K L v ↔
-      ∀ w : v.Extension (𝓞 L), finComponent (𝓞 L) L w.1 h ∈ localIntegralSet L w.1 := by
-  rw [semiLocalIntegralSet, mem_integralUnitsSet]
-  have e : ∀ (g : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)) (i j : Fin 2),
-      (semiLocalComponent K L v g : Matrix (Fin 2) (Fin 2) (L ⊗[K] v.adicCompletion K)) i j =
-        semiLocalEval K L v ((g : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L)) i j) := fun _ _ _ => rfl
-  simp only [← map_inv, e, semiLocalEval_mem_semiLocalIntegers_iff, mem_localIntegralSet, finComponent_apply]
-  constructor
-  · rintro ⟨h1, h2⟩ w
-    exact ⟨fun i j => h1 i j w, fun i j => h2 i j w⟩
-  · intro hw
-    exact ⟨fun i j w => (hw w).1 i j, fun i j w => (hw w).2 i j⟩
-
 theorem semiLocalComponent_localEmbed_of_ne (w : HeightOneSpectrum (𝓞 L))
     (hw : HeightOneSpectrum.under (𝓞 K) w ≠ v) (x : GL (Fin 2) (w.adicCompletion L)) :
     semiLocalComponent K L v (localEmbed (𝓞 L) L w x) = 1 := by
@@ -170,37 +145,6 @@ theorem semiLocalComponent_localEmbed_of_ne (w : HeightOneSpectrum (𝓞 L))
   split_ifs <;> rfl
 
 variable {K L v}
-
-theorem mul_mem_localIntegralSet {w : HeightOneSpectrum (𝓞 L)} {g h : GL (Fin 2) (w.adicCompletion L)}
-    (hg : g ∈ localIntegralSet L w) (hh : h ∈ localIntegralSet L w) : g * h ∈ localIntegralSet L w := by
-  rw [mem_localIntegralSet] at hg hh ⊢
-  refine ⟨fun i j => ?_, fun i j => ?_⟩
-  · rw [Units.val_mul, Matrix.mul_apply]
-    exact Subring.sum_mem _ fun k _ => Subring.mul_mem _ (hg.1 i k) (hh.1 k j)
-  · rw [mul_inv_rev, Units.val_mul, Matrix.mul_apply]
-    exact Subring.sum_mem _ fun k _ => Subring.mul_mem _ (hh.2 i k) (hg.2 k j)
-
-theorem inv_mem_localIntegralSet {w : HeightOneSpectrum (𝓞 L)} {g : GL (Fin 2) (w.adicCompletion L)}
-    (hg : g ∈ localIntegralSet L w) : g⁻¹ ∈ localIntegralSet L w := by
-  rw [mem_localIntegralSet] at hg ⊢
-  rw [inv_inv]
-  exact ⟨hg.2, hg.1⟩
-
-theorem mul_mem_localIntegralSet_iff_left {w : HeightOneSpectrum (𝓞 L)} {g h : GL (Fin 2) (w.adicCompletion L)}
-    (hg : g ∈ localIntegralSet L w) : g * h ∈ localIntegralSet L w ↔ h ∈ localIntegralSet L w := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet hg hh⟩
-  have := mul_mem_localIntegralSet (inv_mem_localIntegralSet hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
-theorem mul_mem_semiLocalIntegralSet_iff_left {v : HeightOneSpectrum (𝓞 K)} {g h : GL (Fin 2) (FiniteAdeleRing (𝓞 L) L)}
-    (hg : semiLocalComponent K L v g ∈ semiLocalIntegralSet K L v) :
-    semiLocalComponent K L v (g * h) ∈ semiLocalIntegralSet K L v ↔
-      semiLocalComponent K L v h ∈ semiLocalIntegralSet K L v := by
-  rw [semiLocalComponent_mem_iff] at hg
-  rw [semiLocalComponent_mem_iff, semiLocalComponent_mem_iff]
-  refine forall_congr' fun w => ?_
-  rw [map_mul]
-  exact mul_mem_localIntegralSet_iff_left (hg w)
 
 end SemiLocal
 

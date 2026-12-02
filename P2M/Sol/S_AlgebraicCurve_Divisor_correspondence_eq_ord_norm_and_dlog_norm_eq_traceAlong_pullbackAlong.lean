@@ -99,12 +99,6 @@ theorem traceAlong_pullbackAlong_dlog (φ ψ : F →ₐ[K] F') (hsep : Separable
         D K F (letI := algebraAlong ψ; Algebra.norm F (φ f)) := by
   rw [pullbackAlong_dlog, traceAlong_dlog ψ hsep]
 
-theorem differentialCorrespondence_dlog (φ ψ : F →ₐ[K] F') (hsep : SeparableAlong K ψ) (f : F) :
-    Differential.correspondence ψ φ (f⁻¹ • D K F f) =
-      (letI := algebraAlong ψ; Algebra.norm F (φ f))⁻¹ •
-        D K F (letI := algebraAlong ψ; Algebra.norm F (φ f)) := by
-  rw [Differential.correspondence_apply, traceAlong_pullbackAlong_dlog φ ψ hsep]
-
 theorem correspondence_eq_ord_norm_and_dlog_norm_eq_traceAlong_pullbackAlong
     [HasPrincipalDivisors K F']
     (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
@@ -120,75 +114,6 @@ theorem correspondence_eq_ord_norm_and_dlog_norm_eq_traceAlong_pullbackAlong
     norm_along_ne_zero ψ hfin ((map_ne_zero φ).mpr hf),
     mul_correspondence_eq_ord φ ψ hφ hψ hfin hN hf hD,
     (traceAlong_pullbackAlong_dlog φ ψ hsep f).symm⟩
-
-theorem exists_rep_of_mem_torsion {p : ℕ} {x : Pic0 K F} (hx : x ∈ Pic0.torsion K F p) :
-    ∃ (D : Divisor.degZero (K := K) (F := F)) (f : F), Pic0.mk D = x ∧ f ≠ 0 ∧
-      ∀ v : Place K F, (p : ℤ) * (D : Divisor K F) v = v.ord f := by
-  obtain ⟨D, rfl⟩ := Pic0.mk_surjective x
-  rw [Pic0.mem_torsion] at hx
-  have hmk : (Pic0.mk ((p : ℤ) • D) : Pic0 K F) = 0 := by
-    rw [Pic0.mk, QuotientAddGroup.mk_zsmul]; exact hx
-  rw [Pic0.mk, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf] at hmk
-  obtain ⟨f, hf, hDf⟩ := hmk
-  refine ⟨D, f, rfl, hf, fun v => ?_⟩
-  rw [← hDf v]
-  rfl
-
-theorem dlogMap_correspondence [HasPrincipalDivisors K F']
-    (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
-    (hFI : FundamentalIdentityAlong K φ hφ) (hfin : FiniteAlong K ψ)
-    (hN : NormFormulaAlong K ψ hfin) (hsep : SeparableAlong K ψ) (p : ℕ)
-    (δ : Pic0 K F → Ω[F⁄K])
-    (hδ : ∀ (x : Pic0 K F) (E : Divisor.degZero (K := K) (F := F)) (g : F), Pic0.mk E = x →
-      g ≠ 0 → (∀ v : Place K F, (p : ℤ) * (E : Divisor K F) v = v.ord g) → δ x = g⁻¹ • D K F g)
-    {x : Pic0 K F} (hx : x ∈ Pic0.torsion K F p) :
-    δ (Pic0.correspondence φ ψ hφ hψ hFI hfin hN x) =
-      Differential.traceAlong ψ (Differential.pullbackAlong φ (δ x)) := by
-  obtain ⟨D, f, rfl, hf, hD⟩ := exists_rep_of_mem_torsion hx
-  obtain ⟨g, -, hg0, hg, hdlog⟩ :=
-    correspondence_eq_ord_norm_and_dlog_norm_eq_traceAlong_pullbackAlong φ ψ hφ hψ hfin hN hsep
-      (p : ℤ) (D : Divisor K F) f hf hD
-  rw [hδ (Pic0.mk D) D f rfl hf hD, ← hdlog, Pic0.correspondence_mk]
-  exact hδ _ (Pic0.degZeroCorrespondence φ ψ hφ hψ hFI D) g rfl hg0 hg
-
-theorem dlogMap_correspondence' [HasPrincipalDivisors K F']
-    (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
-    (hFI : FundamentalIdentityAlong K φ hφ) (hfin : FiniteAlong K ψ)
-    (hN : NormFormulaAlong K ψ hfin) (hsep : SeparableAlong K ψ) (p : ℕ)
-    (δ : Pic0 K F → Ω[F⁄K])
-    (hδ : ∀ (x : Pic0 K F) (E : Divisor.degZero (K := K) (F := F)) (g : F), Pic0.mk E = x →
-      g ≠ 0 → (∀ v : Place K F, (p : ℤ) * (E : Divisor K F) v = v.ord g) → δ x = g⁻¹ • D K F g)
-    {x : Pic0 K F} (hx : x ∈ Pic0.torsion K F p) :
-    δ (Pic0.correspondence φ ψ hφ hψ hFI hfin hN x) = Differential.correspondence ψ φ (δ x) := by
-  rw [Differential.correspondence_apply]
-  exact dlogMap_correspondence φ ψ hφ hψ hFI hfin hN hsep p δ hδ hx
-
-theorem correspondence_mem_torsion [HasPrincipalDivisors K F']
-    (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
-    (hFI : FundamentalIdentityAlong K φ hφ) (hfin : FiniteAlong K ψ)
-    (hN : NormFormulaAlong K ψ hfin) (p : ℕ) {x : Pic0 K F} (hx : x ∈ Pic0.torsion K F p) :
-    Pic0.correspondence φ ψ hφ hψ hFI hfin hN x ∈ Pic0.torsion K F p := by
-  rw [Pic0.mem_torsion] at hx ⊢
-  rw [← map_zsmul, hx, map_zero]
-
-theorem dlogMap_torsion_correspondence [HasPrincipalDivisors K F']
-    (φ ψ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
-    (hFI : FundamentalIdentityAlong K φ hφ) (hfin : FiniteAlong K ψ)
-    (hN : NormFormulaAlong K ψ hfin) (hsep : SeparableAlong K ψ) (p : ℕ)
-    (δ : Pic0.torsion K F p → Ω[F⁄K])
-    (hδ : ∀ (x : Pic0.torsion K F p) (E : Divisor.degZero (K := K) (F := F)) (g : F),
-      Pic0.mk E = (x : Pic0 K F) → g ≠ 0 →
-      (∀ v : Place K F, (p : ℤ) * (E : Divisor K F) v = v.ord g) → δ x = g⁻¹ • D K F g)
-    (x y : Pic0.torsion K F p)
-    (hxy : (y : Pic0 K F) = Pic0.correspondence φ ψ hφ hψ hFI hfin hN x) :
-    δ y = Differential.traceAlong ψ (Differential.pullbackAlong φ (δ x)) := by
-  obtain ⟨D, f, hDx, hf, hD⟩ := exists_rep_of_mem_torsion x.2
-  obtain ⟨g, -, hg0, hg, hdlog⟩ :=
-    correspondence_eq_ord_norm_and_dlog_norm_eq_traceAlong_pullbackAlong φ ψ hφ hψ hfin hN hsep
-      (p : ℤ) (D : Divisor K F) f hf hD
-  rw [hδ x D f hDx hf hD, ← hdlog]
-  refine hδ y (Pic0.degZeroCorrespondence φ ψ hφ hψ hFI D) g ?_ hg0 hg
-  rw [hxy, ← hDx, Pic0.correspondence_mk]
 
 end DlogCorrespondence
 

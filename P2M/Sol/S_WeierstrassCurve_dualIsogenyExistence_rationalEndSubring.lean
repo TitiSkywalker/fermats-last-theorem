@@ -29,12 +29,6 @@ variable {R : Type*} [Ring R] (q : R → ℤ)
   (para : ∀ a b : R, q (a + b) + q (a - b) = 2 * q a + 2 * q b)
 include para
 
-theorem q_zero : q 0 = 0 := by
-  have := para 0 0; rw [add_zero, sub_zero] at this; linarith
-
-theorem q_neg (a : R) : q (-a) = q a := by
-  have := para 0 a; rw [zero_add, zero_sub, q_zero q para] at this; linarith
-
 omit para in
 
 theorem eq_quadratic_of_second_diff (f : ℤ → ℤ) (c : ℤ)

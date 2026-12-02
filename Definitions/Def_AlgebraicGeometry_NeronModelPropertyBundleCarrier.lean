@@ -38,12 +38,6 @@ def NeronUniqueExtension (f : X ⟶ Spec (CommRingCat.of R)) : Prop :=
   ∀ (T : Scheme.{u}) (t : T ⟶ Spec (CommRingCat.of R)), Smooth t →
     Function.Bijective (genericFibreRestrict R K f t)
 
-theorem neronUniqueExtension_iff_bijective (f : X ⟶ Spec (CommRingCat.of R)) :
-    NeronUniqueExtension R K f ↔
-      ∀ (T : Scheme.{u}) (t : T ⟶ Spec (CommRingCat.of R)), Smooth t →
-        Function.Bijective (genericFibreRestrict R K f t) :=
-  Iff.rfl
-
 structure NeronModelPropertyBundle [IsDomain R] [IsDedekindDomain R] [IsFractionRing R K]
     (f : X ⟶ Spec (CommRingCat.of R)) : Prop where
 
@@ -62,43 +56,6 @@ section ComparisonHooks
 variable {R K}
 variable [IsDomain R] [IsDedekindDomain R] [IsFractionRing R K]
 variable {f : X ⟶ Spec (CommRingCat.of R)}
-
-theorem NeronModelPropertyBundle.smooth_mathlibSpelling
-    (h : NeronModelPropertyBundle R K f) : AlgebraicGeometry.Smooth f :=
-  h.smooth
-
-theorem NeronModelPropertyBundle.isSeparated_mathlibSpelling
-    (h : NeronModelPropertyBundle R K f) : AlgebraicGeometry.IsSeparated f :=
-  h.separated
-
-theorem NeronModelPropertyBundle.locallyOfFiniteType_mathlibSpelling
-    (h : NeronModelPropertyBundle R K f) : AlgebraicGeometry.LocallyOfFiniteType f :=
-  h.locallyOfFiniteType
-
-theorem NeronModelPropertyBundle.quasiCompact_mathlibSpelling
-    (h : NeronModelPropertyBundle R K f) : AlgebraicGeometry.QuasiCompact f :=
-  h.quasiCompact
-
-theorem NeronModelPropertyBundle.neronMapping_bijective
-    (h : NeronModelPropertyBundle R K f) (T : Scheme.{u})
-    (t : T ⟶ Spec (CommRingCat.of R)) (ht : Smooth t) :
-    Function.Bijective (genericFibreRestrict R K f t) :=
-  h.neronMapping T t ht
-
-theorem neronModelPropertyBundle_iff_propertyList (f : X ⟶ Spec (CommRingCat.of R)) :
-    NeronModelPropertyBundle R K f ↔
-      (Smooth f ∧ IsSeparated f ∧ LocallyOfFiniteType f ∧ QuasiCompact f ∧
-        NeronUniqueExtension R K f) :=
-  ⟨fun h => ⟨h.smooth, h.separated, h.locallyOfFiniteType, h.quasiCompact, h.neronMapping⟩,
-    fun h => ⟨h.1, h.2.1, h.2.2.1, h.2.2.2.1, h.2.2.2.2⟩⟩
-
-theorem NeronModelPropertyBundle.existsUnique_extension
-    (h : NeronModelPropertyBundle R K f) {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of R)} (ht : Smooth t)
-    (v : SchemeHomOver (pullback.snd t (specGenericFibreInclusion R K))
-      (pullback.snd f (specGenericFibreInclusion R K))) :
-    ∃! φ : SchemeHomOver t f, genericFibreRestrict R K f t φ = v :=
-  (h.neronMapping T t ht).existsUnique v
 
 end ComparisonHooks
 
@@ -151,88 +108,13 @@ theorem subsingleton_schemeHomOver_of_isIso {B Y' X' : Scheme.{u}} (g : Y' ⟶ B
     exact h0
   rw [ha, hb]
 
-theorem nonempty_schemeHomOver_of_isIso {B Y' X' : Scheme.{u}} (g : Y' ⟶ B) (f : X' ⟶ B)
-    [IsIso f] : Nonempty (SchemeHomOver g f) :=
-  ⟨⟨g ≫ inv f, by rw [Category.assoc, IsIso.inv_hom_id, Category.comp_id]⟩⟩
-
-theorem genericFibreRestrict_bijective_of_isIso (f : X ⟶ Spec (CommRingCat.of R)) [IsIso f]
-    (g : Y ⟶ Spec (CommRingCat.of R)) :
-    Function.Bijective (genericFibreRestrict R K f g) := by
-  constructor
-  · intro a b _
-    exact (subsingleton_schemeHomOver_of_isIso g f).allEq a b
-  · intro v
-    obtain ⟨φ⟩ := nonempty_schemeHomOver_of_isIso g f
-    exact ⟨φ, (subsingleton_schemeHomOver_of_isIso
-      (pullback.snd g (specGenericFibreInclusion R K))
-      (pullback.snd f (specGenericFibreInclusion R K))).allEq _ v⟩
-
-theorem neronUniqueExtension_of_isIso (f : X ⟶ Spec (CommRingCat.of R)) [IsIso f] :
-    NeronUniqueExtension R K f :=
-  fun _ t _ => genericFibreRestrict_bijective_of_isIso R K f t
-
-theorem neronModelPropertyBundle_id [IsDomain R] [IsDedekindDomain R] [IsFractionRing R K] :
-    NeronModelPropertyBundle R K (𝟙 (Spec (CommRingCat.of R))) :=
-  { smooth := inferInstance
-    separated := inferInstance
-    locallyOfFiniteType := inferInstance
-    quasiCompact := inferInstance
-    neronMapping := neronUniqueExtension_of_isIso R K (𝟙 (Spec (CommRingCat.of R))) }
-
 end IsoEngines
 
 section SatGates
 
-theorem gate_neronModelPropertyBundle_trivialGroupScheme_zp (p : ℕ) [Fact p.Prime] :
-    NeronModelPropertyBundle ℤ_[p] ℚ_[p] (𝟙 (Spec (CommRingCat.of ℤ_[p]))) :=
-  neronModelPropertyBundle_id ℤ_[p] ℚ_[p]
-
-theorem gate_neronModelPropertyBundle_trivialGroupScheme_z3 :
-    NeronModelPropertyBundle ℤ_[3] ℚ_[3] (𝟙 (Spec (CommRingCat.of ℤ_[3]))) :=
-  gate_neronModelPropertyBundle_trivialGroupScheme_zp 3
-
 end SatGates
 
 section TeethGate
-
-theorem isEmpty_schemeHomOver_id_specGenericFibreInclusion_zp (p : ℕ) [Fact p.Prime] :
-    IsEmpty (SchemeHomOver (𝟙 (Spec (CommRingCat.of ℤ_[p])))
-      (specGenericFibreInclusion ℤ_[p] ℚ_[p])) := by
-  constructor
-  rintro ⟨s, hs⟩
-  obtain ⟨σ, rfl⟩ := Spec.map_surjective s
-  rw [specGenericFibreInclusion_eq, ← Spec.map_comp, Spec.map_eq_id] at hs
-  have h2 : σ.hom.comp (algebraMap ℤ_[p] ℚ_[p]) = RingHom.id ℤ_[p] := by
-    have h3 := congrArg CommRingCat.Hom.hom hs
-    simpa [CommRingCat.hom_comp, CommRingCat.hom_ofHom, CommRingCat.hom_id] using h3
-  have happ : σ.hom (algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p])) = (p : ℤ_[p]) := by
-    have h4 := RingHom.congr_fun h2 (p : ℤ_[p])
-    rw [RingHom.comp_apply, RingHom.id_apply] at h4
-    exact h4
-  have hunitK : IsUnit (algebraMap ℤ_[p] ℚ_[p] (p : ℤ_[p])) := by
-    refine isUnit_iff_ne_zero.mpr ?_
-    rw [PadicInt.algebraMap_apply, PadicInt.coe_ne_zero]
-    exact PadicInt.prime_p.ne_zero
-  have hunit : IsUnit ((p : ℤ_[p])) := happ ▸ hunitK.map σ.hom
-  exact (mem_nonunits_iff.mp (PadicInt.p_nonunit (p := p))) hunit
-
-theorem gate_neronUniqueExtension_fails_genericFibreOnly (p : ℕ) [Fact p.Prime] :
-    ¬ NeronUniqueExtension ℤ_[p] ℚ_[p] (specGenericFibreInclusion ℤ_[p] ℚ_[p]) := by
-  intro h
-  obtain ⟨φ, -⟩ := (h (Spec (CommRingCat.of ℤ_[p])) (𝟙 (Spec (CommRingCat.of ℤ_[p])))
-    inferInstance).2
-    ⟨pullback.snd (𝟙 (Spec (CommRingCat.of ℤ_[p]))) (specGenericFibreInclusion ℤ_[p] ℚ_[p]) ≫
-        pullback.lift (𝟙 (Spec (CommRingCat.of ℚ_[p]))) (𝟙 (Spec (CommRingCat.of ℚ_[p]))) rfl,
-      by simp [pullback.lift_snd]⟩
-  exact (isEmpty_schemeHomOver_id_specGenericFibreInclusion_zp p).false φ
-
-theorem gate_neronModelPropertyBundle_not_genericFibreOnly (p : ℕ) [Fact p.Prime] :
-    ¬ NeronModelPropertyBundle ℤ_[p] ℚ_[p] (specGenericFibreInclusion ℤ_[p] ℚ_[p]) :=
-  fun h => gate_neronUniqueExtension_fails_genericFibreOnly p h.neronMapping
-
-theorem gate_neronUniqueExtension_fails_genericFibreOnly_three :
-    ¬ NeronUniqueExtension ℤ_[3] ℚ_[3] (specGenericFibreInclusion ℤ_[3] ℚ_[3]) :=
-  gate_neronUniqueExtension_fails_genericFibreOnly 3
 
 end TeethGate
 

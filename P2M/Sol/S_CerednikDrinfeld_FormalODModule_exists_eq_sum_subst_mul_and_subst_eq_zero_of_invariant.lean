@@ -194,9 +194,6 @@ theorem hasSubst_elim_zero_X :
   apply hasSubst_of_constantCoeff_zero
   rintro (l | l) <;> simp
 
-theorem hasSubst_X' : HasSubst (fun l : Fin 2 => (X l : A B)) :=
-  hasSubst_of_constantCoeff_zero fun l => constantCoeff_X l
-
 theorem subst_X_eq_algebraMap (a : A B) :
     subst (fun l : Fin 2 => (X l : M C)) a = algebraMap (A B) (M C) a := by
   rw [← map_algebraMap_eq_subst_X]
@@ -389,30 +386,6 @@ theorem δbar_subst_eq_algebraMap {m' : ℕ} (u : Fin m' → A B) (hu0 : ∀ j, 
   exact (subst_map_algebraMap halg c).symm
 
 def N : Submodule (A B) (M C) := Submodule.span (A B) (Set.range (δbar H F))
-
-theorem mul_mem_N {x y : M C} (hx : x ∈ N H F) (hy : y ∈ N H F) : x * y ∈ N H F := by
-  induction hx using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨a, rfl⟩ := hx
-    induction hy using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨b, rfl⟩ := hy
-      rw [← map_mul]
-      exact Submodule.subset_span ⟨a * b, rfl⟩
-    | zero => simp
-    | add y z _ _ hy hz => rw [mul_add]; exact Submodule.add_mem _ hy hz
-    | smul r y _ hy => rw [mul_smul_comm]; exact Submodule.smul_mem _ r hy
-  | zero => simp
-  | add x z _ _ hx hz => rw [add_mul]; exact Submodule.add_mem _ hx hz
-  | smul r x _ hx => rw [smul_mul_assoc]; exact Submodule.smul_mem _ r hx
-
-theorem one_mem_N : (1 : M C) ∈ N H F := by
-  have : δbar H F 1 = 1 := map_one _
-  exact this ▸ Submodule.subset_span ⟨1, rfl⟩
-
-theorem algebraMap_mem_N (a : A B) : algebraMap (A B) (M C) a ∈ N H F := by
-  have := Submodule.smul_mem (N H F) a (one_mem_N H F)
-  rwa [Algebra.smul_def, mul_one] at this
 
 theorem top_le_N_sup :
     (⊤ : Submodule (A B) (M C)) ≤

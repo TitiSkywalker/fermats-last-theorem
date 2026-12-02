@@ -34,14 +34,4 @@ def ModularRepOfLevelNewAt (P : FreyPackage) (M q : ℕ) : Prop :=
   ∃ (g : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (W : WeierstrassCurve ℤ)
     (𝔪 : Ideal (integralClosure ℤ ℂ)), P.IsCongruentWitness M g W 𝔪 ∧ g.IsNewAt q
 
-def LevelRaising (P : FreyPackage) (N q' : ℕ) : Prop :=
-  ∀ (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2) (W : WeierstrassCurve ℤ)
-    (𝔪 : Ideal (integralClosure ℤ ℂ)),
-    0 < N → q'.Prime → ¬ q' ∣ N → q' ≠ P.p →
-    GaloisRepIsIrreducible (K := AlgebraicClosure ℚ) ℚ P.freyCurve P.p →
-    P.IsCongruentWitness N f W 𝔪 →
-    (∃ a : integralClosure ℤ ℂ, (a : ℂ) = ModularFormClass.qCoeff f q' ∧
-      a ^ 2 - ((q' : integralClosure ℤ ℂ) + 1) ^ 2 ∈ 𝔪) →
-    P.ModularRepOfLevelNewAt (N * q') q'
-
 end FreyPackage

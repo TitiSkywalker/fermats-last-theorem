@@ -65,18 +65,6 @@ theorem Ψ_res {W W' : M.Opens} (h : W' ≤ W) (s : Γ(M, W)) :
     rw [Scheme.Hom.naturality]; rfl
   rw [e1, e2, e3]
 
-theorem Ψ_top_of_app_top (y : Γ(X, ⊤)) (s : Γ(M, ⊤)) (hs : f.app ⊤ s = ι.appTop y) :
-    Ψ g ι f ⊤ s = C.presheaf.map (homOfLE (le_top : g ⁻¹ᵁ (ι ''ᵁ (f ⁻¹ᵁ ⊤)) ≤ ⊤)).op (g.appTop y) := by
-  rw [Ψ_apply, hs]
-  have e2 : (ι.appIso (f ⁻¹ᵁ ⊤)).inv (ι.appTop y) = X.presheaf.map (homOfLE (ι.image_le_opensRange _ |>.trans le_top)).op y := by
-    show (ι.app ⊤ ≫ (ι.appIso (ι ⁻¹ᵁ ⊤)).inv) y = _
-    rw [Scheme.Hom.app_appIso_inv]
-    rfl
-  rw [e2]
-  show (X.presheaf.map _ ≫ g.app _) y = _
-  rw [Scheme.Hom.naturality]
-  rfl
-
 theorem appTop_SpecMap {R S : CommRingCat.{uu}} (ψ : R ⟶ S) (r : R) :
     (Spec.map ψ).appTop ((Scheme.ΓSpecIso R).inv r) = (Scheme.ΓSpecIso S).inv (ψ r) := by
   have h := Scheme.ΓSpecIso_inv_naturality ψ

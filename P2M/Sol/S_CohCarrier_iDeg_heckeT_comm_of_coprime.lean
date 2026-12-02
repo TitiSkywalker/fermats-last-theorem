@@ -30,13 +30,6 @@ theorem comapQuotientMap_injective (f : G' →* G) (K : Subgroup G) :
   rw [QuotientGroup.eq, Subgroup.mem_comap, map_mul, map_inv]
   exact hab
 
-theorem index_comap_of_quotient_surjective (f : G' →* G) (K : Subgroup G) [K.FiniteIndex]
-    (hsurj : Function.Surjective (comapQuotientMap f K)) :
-    (K.comap f).index = K.index := by
-  have e : G' ⧸ (K.comap f) ≃ G ⧸ K :=
-    Equiv.ofBijective _ ⟨comapQuotientMap_injective f K, hsurj⟩
-  simp only [Subgroup.index, Nat.card_congr e]
-
 noncomputable def seedSection (f : G' →* G) (K : Subgroup G)
     (hsurj : Function.Surjective (comapQuotientMap f K)) :
     G ⧸ K → G :=
@@ -328,11 +321,6 @@ theorem natCard_rightQuot_GammaHUpper [NeZero ℓ] (hℓ : ℓ.Prime) (hℓM : �
 theorem index_GammaHUpper_prime [NeZero ℓ] (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
     (CohCarrier.GammaHUpper M H ℓ).index = ℓ + 1 := by
   rw [Subgroup.index, ← Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel (CohCarrier.GammaHUpper M H ℓ))]
-  exact natCard_rightQuot_GammaHUpper M H ℓ hℓ hℓM
-
-theorem card_rightQuot_GammaHUpper [NeZero ℓ] (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) :
-    Fintype.card (Quotient (QuotientGroup.rightRel (CohCarrier.GammaHUpper M H ℓ))) = ℓ + 1 := by
-  rw [← Nat.card_eq_fintype_card]
   exact natCard_rightQuot_GammaHUpper M H ℓ hℓ hℓM
 
 end IharaSolIdx

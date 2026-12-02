@@ -215,9 +215,6 @@ abbrev A : Type u := C p B N ⧸ relIdeal p B N
 
 noncomputable abbrev π : C p B N →ₐc[ZMod p] A p B N := HopfAlgebra.quotientBialgHom (ZMod p) (relIdeal p B N)
 
-theorem π_toRingHom : ((π p B N : C p B N →ₐ[ZMod p] A p B N)).toRingHom =
-    Ideal.Quotient.mk (relIdeal p B N) := rfl
-
 noncomputable def ubar (z : M p B) : wittHom (ZMod p) p N (A p B N) :=
   wittHomMap p N (π p B N) ⟨u p B N z, u_mem_wittHom z⟩
 

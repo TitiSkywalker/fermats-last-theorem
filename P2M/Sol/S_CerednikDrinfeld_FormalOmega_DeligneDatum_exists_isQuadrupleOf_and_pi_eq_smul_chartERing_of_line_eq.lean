@@ -1055,14 +1055,6 @@ theorem not_exists_eq_smul_of_not_mem (hπ : Irreducible π) {L : Submodule 𝒪
   rw [smul_right_injective (Fin 2 → K) (hπK_of_irreducible (K := K) hπ) h]
   exact w.2
 
-theorem exists_eq_smul_Mpi (hπ : Irreducible π) (M' : FullLattice 𝒪 K) (v' : ↥M'.1) :
-    ∃ w : ↥(Mpi (K := K) hπ M').1, (v' : Fin 2 → K) = algebraMap 𝒪 K π • (w : Fin 2 → K) := by
-  refine ⟨⟨((piUnit (K := K) hπ)⁻¹ : Kˣ) • (v' : Fin 2 → K), ?_⟩, ?_⟩
-  · exact mem_latticeMap_scalarGL.mpr ⟨v', v'.2, rfl⟩
-  · show (v' : Fin 2 → K) = algebraMap 𝒪 K π • ((((piUnit (K := K) hπ)⁻¹ : Kˣ) : K) • (v' : Fin 2 → K))
-    rw [smul_smul, Units.val_inv_eq_inv_val, show algebraMap 𝒪 K π = ((piUnit (K := K) hπ : Kˣ) : K) from rfl,
-      mul_inv_cancel₀ (piUnit (K := K) hπ).ne_zero, one_smul]
-
 theorem smulEquiv_baseChange_coe (hπ : Irreducible π) (M' : FullLattice 𝒪 K) :
     (((smulEquiv (K := K) hπ M').baseChange 𝒪 B _ _ :
       latticeBaseChange 𝒪 K B (Mpi (K := K) hπ M') ≃ₗ[B] latticeBaseChange 𝒪 K B M') :
@@ -1098,39 +1090,6 @@ theorem not_mem_sup_Mpi_of (hπ : Irreducible π) (M' : FullLattice 𝒪 K) (I :
     (1 : B) ⊗ₜ[𝒪] v ∉
       d.line (Mpi (K := K) hπ M') ⊔ (I • ⊤ : Submodule B (latticeBaseChange 𝒪 K B (Mpi (K := K) hπ M'))) :=
   fun hv => h ((one_tmul_mem_sup_Mpi_iff d hπ M' I v).mp hv)
-
-theorem inEdgeChart_Mpi_of_inEdgeChart_self (hπ : Irreducible π) (M' : FullLattice 𝒪 K)
-    (hπM : ∀ v ∈ M'.1, algebraMap 𝒪 K π • v ∈ M'.1) (hd : d.InEdgeChart π M' M') :
-    d.InEdgeChart π M' (Mpi (K := K) hπ M') := by
-  intro 𝔭 h𝔭
-  have hdx := hd 𝔭 h𝔭
-  refine ⟨le_Mpi hπ le_rfl hπM, fun v => smul_mem_of_mem_Mpi (K := K) hπ M' v v.2, ?_, ?_⟩
-  · intro v hv
-    refine not_mem_sup_Mpi_of d hπ M' 𝔭 v (hdx.2.2.2 _ ?_)
-    rw [coe_smulInto_apply]
-    exact not_exists_eq_smul_of_not_mem hπ hv
-  · intro v' hv'
-    exact (hv' (exists_eq_smul_Mpi hπ M' v')).elim
-
-theorem fst_ne_Mpi_fst (hπ : Irreducible π) (M' : FullLattice 𝒪 K) (h0 : HasDetIndex π M'.1 0) :
-    M'.1 ≠ (Mpi (K := K) hπ M').1 := by
-  intro heq
-  obtain ⟨g₀, hg₀, u, hu⟩ := h0
-  have h' : latticeMap g₀ (stdLattice 𝒪 K) = latticeMap (scalarGL (piUnit (K := K) hπ)⁻¹ * g₀) (stdLattice 𝒪 K) := by
-    rw [latticeMap_mul, hg₀]; exact heq
-  obtain ⟨w, hw⟩ := B25X2.exists_det_eq_mul g₀ _ h'
-  have hdet : ((Matrix.GeneralLinearGroup.det (scalarGL (piUnit (K := K) hπ)⁻¹) : Kˣ) : K) =
-      (((piUnit (K := K) hπ)⁻¹ : Kˣ) : K) ^ 2 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply, scalarGL_coe, Matrix.det_smul, Matrix.det_one, mul_one,
-      Fintype.card_fin]
-  rw [map_mul, Units.val_mul, hdet, mul_comm] at hw
-  have h1 : (((piUnit (K := K) hπ)⁻¹ : Kˣ) : K) ^ 2 = algebraMap 𝒪 K w :=
-    mul_left_cancel₀ (Matrix.GeneralLinearGroup.det g₀).ne_zero hw
-  refine hπ.not_isUnit (isUnit_of_algebraMap_mul_eq_one (K := K) (w := algebraMap 𝒪 K π * algebraMap 𝒪 K w)
-    ⟨π * w, by rw [map_mul]⟩ ?_)
-  rw [← h1, ← mul_assoc, ← pow_two, Units.val_inv_eq_inv_val, inv_pow,
-    show algebraMap 𝒪 K π = ((piUnit (K := K) hπ : Kˣ) : K) from rfl,
-    mul_inv_cancel₀ (pow_ne_zero 2 (piUnit (K := K) hπ).ne_zero)]
 
 theorem edgeNondegAt_loc (hπ : Irreducible π) (hle : M'.1 ≤ M.1) (hπM : ∀ v ∈ M.1, algebraMap 𝒪 K π • v ∈ M'.1)
     (hB : IsNilpotent (algebraMap 𝒪 B π)) (hd : d.InEdgeChart π M' M) (x : PrimeSpectrum B) :
@@ -1405,12 +1364,6 @@ theorem X2rec_isQuadrupleOf (hπ : Irreducible π) (hB : IsNilpotent (algebraMap
   classical
   intro x
   exact ⟨edgeNondegAt_loc d hπ hle hπM hB hd x, ker_loc₀ d hle x, ker_loc₁ d hπ hπM x⟩
-
-theorem X2rec_T₀ (hπ : Irreducible π) (hB : IsNilpotent (algebraMap 𝒪 B π))
-    {M' M : FullLattice 𝒪 K} (hle : M'.1 ≤ M.1) (hπM : ∀ v ∈ M.1, algebraMap 𝒪 K π • v ∈ M'.1)
-    (h0 : HasDetIndex π M'.1 0)
-    (d : DeligneDatum (K := K) π B) (hd : d.InEdgeChart π M' M) (hMM : M'.1 ≠ M.1) :
-    (X2rec hπ hB hle hπM h0 d hd hMM).T₀ = T0 d M' := rfl
 
 end Rec
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalOmega_DeligneDatum_exists_isQuadrupleOf_and_pi_eq_smul_chartERing_of_line_eq.X2Body"

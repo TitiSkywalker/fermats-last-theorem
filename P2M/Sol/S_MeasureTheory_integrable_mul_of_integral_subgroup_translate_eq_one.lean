@@ -22,10 +22,6 @@ theorem measurable_subgroup_mul [SecondCountableTopology G] :
     (continuous_subtype_val.comp continuous_snd).mul continuous_fst
   exact hc.measurable
 
-theorem measurable_comp_subgroup_mul [SecondCountableTopology G] {w : G → ℝ} (hw : Measurable w) :
-    Measurable fun p : G × T => w ((p.2 : G) * p.1) :=
-  hw.comp (measurable_subgroup_mul T)
-
 theorem measurable_fibre {w : G → ℝ} (hw : Measurable w) (x : G) :
     Measurable fun t : T => w ((t : G) * x) :=
   hw.comp ((continuous_subtype_val.mul continuous_const).measurable)
@@ -169,107 +165,6 @@ theorem lintegral_enorm_mul_lt_top (F : G → ℂ) (hFm : Measurable F) {C : ℝ
     _ ≤ m⁻¹ * ∫⁻ x, U.indicator (fun _ => (‖C‖₊ : ℝ≥0∞)) x ∂μ := by
         rw [step2]; exact mul_le_mul_right step3 _
     _ < ∞ := ENNReal.mul_lt_top (ENNReal.inv_lt_top.2 (pos_iff_ne_zero.2 hm_pos)) step4
-
-omit [μ.IsHaarMeasure] [τ.IsHaarMeasure] [τ.IsInvInvariant] hT in
-
-theorem enorm_integrand (F : G → ℂ) (w₁ w₂ : G → ℝ) (hw₁ : ∀ x, 0 ≤ w₁ x) (hw₂ : ∀ x, 0 ≤ w₂ x)
-    (x y : G) :
-    ‖F x * (w₁ x : ℂ) * (w₂ y : ℂ)‖ₑ = ‖F x‖ₑ * ENNReal.ofReal (w₁ x) * ENNReal.ofReal (w₂ y) := by
-  have h1 : ‖(w₁ x : ℂ)‖ₑ = ENNReal.ofReal (w₁ x) := by
-    rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg (hw₁ x)]
-  have h2 : ‖(w₂ y : ℂ)‖ₑ = ENNReal.ofReal (w₂ y) := by
-    rw [← ofReal_norm, Complex.norm_real, Real.norm_of_nonneg (hw₂ y)]
-  rw [enorm_mul, enorm_mul, h1, h2]
-
-omit [μ.IsHaarMeasure] [τ.IsHaarMeasure] [τ.IsInvInvariant] hT in
-theorem measurable_integrand (F : G → ℂ) (hFm : Measurable F) (w₁ w₂ : G → ℝ)
-    (hw₁ : Measurable w₁) (hw₂ : Measurable w₂) :
-    Measurable (Function.uncurry fun (x : G) (t : T) =>
-      F x * (w₁ x : ℂ) * (w₂ ((t : G) * x) : ℂ)) :=
-  ((hFm.comp measurable_fst).mul
-    (Complex.measurable_ofReal.comp (hw₁.comp measurable_fst))).mul
-    (Complex.measurable_ofReal.comp (measurable_comp_subgroup_mul T hw₂))
-
-theorem integrable_integrand (F : G → ℂ) (hFm : Measurable F) {C : ℝ} (hFb : ∀ x, ‖F x‖ ≤ C)
-    (hFT : ∀ (t : T) (x : G), F ((t : G) * x) = F x)
-    (w₁ w₂ : G → ℝ) (hw₁0 : ∀ x, 0 ≤ w₁ x) (hw₁m : Measurable w₁) (hw₁c : HasCompactSupport w₁)
-    (hw₁1 : ∀ x, F x ≠ 0 → ∫ t : T, w₁ ((t : G) * x) ∂τ = 1)
-    (hw₂0 : ∀ x, 0 ≤ w₂ x) (hw₂m : Measurable w₂)
-    (hw₂1 : ∀ x, F x ≠ 0 → ∫ t : T, w₂ ((t : G) * x) ∂τ = 1) :
-    Integrable (Function.uncurry fun (x : G) (t : T) =>
-      F x * (w₁ x : ℂ) * (w₂ ((t : G) * x) : ℂ)) (μ.prod τ) := by
-  haveI := sFinite_tau T τ hT
-  have hmeas := measurable_integrand T F hFm w₁ w₂ hw₁m hw₂m
-  refine ⟨hmeas.aestronglyMeasurable, ?_⟩
-  rw [hasFiniteIntegral_iff_enorm, lintegral_prod _ hmeas.enorm.aemeasurable]
-  calc ∫⁻ x, ∫⁻ t : T, ‖Function.uncurry (fun (x : G) (t : T) =>
-          F x * (w₁ x : ℂ) * (w₂ ((t : G) * x) : ℂ)) (x, t)‖ₑ ∂τ ∂μ
-      = ∫⁻ x, ‖F x‖ₑ * ENNReal.ofReal (w₁ x) *
-          ∫⁻ t : T, ENNReal.ofReal (w₂ ((t : G) * x)) ∂τ ∂μ := by
-        refine lintegral_congr fun x => ?_
-        rw [← lintegral_const_mul' _ _ (ENNReal.mul_ne_top enorm_ne_top ENNReal.ofReal_ne_top)]
-        refine lintegral_congr fun t => ?_
-        exact enorm_integrand F w₁ w₂ hw₁0 hw₂0 x _
-    _ = ∫⁻ x, ‖F x‖ₑ * ENNReal.ofReal (w₁ x) ∂μ := by
-        refine lintegral_congr fun x => ?_
-        by_cases hF : F x = 0
-        · simp [hF]
-        · rw [lintegral_fibre_eq_one T τ hw₂0 hw₂m (hw₂1 x hF), mul_one]
-    _ < ∞ := lintegral_enorm_mul_lt_top T μ τ hT F hFm hFb hFT w₁ hw₁0 hw₁m hw₁c hw₁1
-
-theorem integral_eq_integral_integral (F : G → ℂ) (hFm : Measurable F) {C : ℝ} (hFb : ∀ x, ‖F x‖ ≤ C)
-    (hFT : ∀ (t : T) (x : G), F ((t : G) * x) = F x)
-    (w₁ w₂ : G → ℝ) (hw₁0 : ∀ x, 0 ≤ w₁ x) (hw₁m : Measurable w₁) (hw₁c : HasCompactSupport w₁)
-    (hw₁1 : ∀ x, F x ≠ 0 → ∫ t : T, w₁ ((t : G) * x) ∂τ = 1)
-    (hw₂0 : ∀ x, 0 ≤ w₂ x) (hw₂m : Measurable w₂)
-    (hw₂1 : ∀ x, F x ≠ 0 → ∫ t : T, w₂ ((t : G) * x) ∂τ = 1) :
-    ∫ x, F x * (w₁ x : ℂ) ∂μ =
-      ∫ t : T, ∫ x, F x * (w₁ x : ℂ) * (w₂ ((t : G) * x) : ℂ) ∂μ ∂τ := by
-  haveI := sFinite_tau T τ hT
-  calc ∫ x, F x * (w₁ x : ℂ) ∂μ
-      = ∫ x, F x * (w₁ x : ℂ) * ((∫ t : T, w₂ ((t : G) * x) ∂τ : ℝ) : ℂ) ∂μ := by
-        refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-        by_cases hF : F x = 0
-        · simp [hF]
-        · simp [hw₂1 x hF]
-    _ = ∫ x, ∫ t : T, F x * (w₁ x : ℂ) * (w₂ ((t : G) * x) : ℂ) ∂τ ∂μ := by
-        refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-        simp only
-        rw [integral_const_mul, integral_complex_ofReal]
-    _ = ∫ t : T, ∫ x, F x * (w₁ x : ℂ) * (w₂ ((t : G) * x) : ℂ) ∂μ ∂τ :=
-        integral_integral_swap
-          (integrable_integrand T μ τ hT F hFm hFb hFT w₁ w₂ hw₁0 hw₁m hw₁c hw₁1 hw₂0 hw₂m hw₂1)
-
-theorem integral_mul_eq_integral_mul (F : G → ℂ) (hFm : Measurable F) {C : ℝ} (hFb : ∀ x, ‖F x‖ ≤ C)
-    (hFT : ∀ (t : T) (x : G), F ((t : G) * x) = F x)
-    (w₁ w₂ : G → ℝ) (hw₁0 : ∀ x, 0 ≤ w₁ x) (hw₁m : Measurable w₁) (hw₁c : HasCompactSupport w₁)
-    (hw₁1 : ∀ x, F x ≠ 0 → ∫ t : T, w₁ ((t : G) * x) ∂τ = 1)
-    (hw₂0 : ∀ x, 0 ≤ w₂ x) (hw₂m : Measurable w₂) (hw₂c : HasCompactSupport w₂)
-    (hw₂1 : ∀ x, F x ≠ 0 → ∫ t : T, w₂ ((t : G) * x) ∂τ = 1) :
-    ∫ x, F x * (w₁ x : ℂ) ∂μ = ∫ x, F x * (w₂ x : ℂ) ∂μ := by
-  rw [integral_eq_integral_integral T μ τ hT F hFm hFb hFT w₁ w₂ hw₁0 hw₁m hw₁c hw₁1 hw₂0 hw₂m hw₂1,
-    integral_eq_integral_integral T μ τ hT F hFm hFb hFT w₂ w₁ hw₂0 hw₂m hw₂c hw₂1 hw₁0 hw₁m hw₁1]
-
-  calc ∫ t : T, ∫ x, F x * (w₁ x : ℂ) * (w₂ ((t : G) * x) : ℂ) ∂μ ∂τ
-      = ∫ t : T, ∫ x, F x * (w₁ ((t : G)⁻¹ * x) : ℂ) * (w₂ x : ℂ) ∂μ ∂τ := by
-        refine integral_congr_ae (Eventually.of_forall fun t => ?_)
-        have h := integral_mul_left_eq_self (μ := μ)
-          (fun x => F ((t : G)⁻¹ * x) * (w₁ ((t : G)⁻¹ * x) : ℂ) * (w₂ x : ℂ)) (t : G)
-        simp only [inv_mul_cancel_left] at h
-        simp only
-        rw [h]
-        refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-        have hF : F ((t : G)⁻¹ * x) = F x := by simpa using hFT t⁻¹ x
-        simp only [hF]
-    _ = ∫ t : T, ∫ x, F x * (w₁ ((t : G) * x) : ℂ) * (w₂ x : ℂ) ∂μ ∂τ := by
-        have h := integral_inv_eq_self
-          (fun t : T => ∫ x, F x * (w₁ ((t : G) * x) : ℂ) * (w₂ x : ℂ) ∂μ) τ
-        simp only [Subgroup.coe_inv] at h
-        exact h
-    _ = ∫ t : T, ∫ x, F x * (w₂ x : ℂ) * (w₁ ((t : G) * x) : ℂ) ∂μ ∂τ := by
-        refine integral_congr_ae (Eventually.of_forall fun t => ?_)
-        refine integral_congr_ae (Eventually.of_forall fun x => ?_)
-        ring
 
 end Main
 

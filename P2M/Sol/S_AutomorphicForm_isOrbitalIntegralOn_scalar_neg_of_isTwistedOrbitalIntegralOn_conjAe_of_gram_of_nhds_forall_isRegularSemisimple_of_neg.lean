@@ -104,13 +104,6 @@ theorem continuous_of_entries_real {f : Gℝ → ℂ}
   rw [show f = fun g : Gℝ => F (fun i j => (g : Matrix (Fin 2) (Fin 2) ℝ) i j) from funext hfF]
   exact hF.continuous.comp (continuous_pi fun i => continuous_pi fun j => Units.continuous_val.matrix_elem i j)
 
-theorem continuous_of_entries_complex {φ : GL (Fin 2) ℂ → ℂ}
-    (hφ : (∃ Φ : (Fin 2 → Fin 2 → ℂ) → ℂ, ContDiff ℝ (⊤ : ℕ∞) Φ ∧
-      ∀ g, φ g = Φ (fun i j => (g : Matrix (Fin 2) (Fin 2) ℂ) i j)) ∧ HasCompactSupport φ) : Continuous φ := by
-  obtain ⟨⟨F, hF, hfF⟩, -⟩ := hφ
-  rw [show φ = fun g : GL (Fin 2) ℂ => F (fun i j => (g : Matrix (Fin 2) (Fin 2) ℂ) i j) from funext hfF]
-  exact hF.continuous.comp (continuous_pi fun i => continuous_pi fun j => Units.continuous_val.matrix_elem i j)
-
 theorem scalar_comm' (c : ℝˣ) (x : Gℝ) :
     x * Matrix.GeneralLinearGroup.scalar (Fin 2) c = Matrix.GeneralLinearGroup.scalar (Fin 2) c * x := by
   refine Units.ext ?_

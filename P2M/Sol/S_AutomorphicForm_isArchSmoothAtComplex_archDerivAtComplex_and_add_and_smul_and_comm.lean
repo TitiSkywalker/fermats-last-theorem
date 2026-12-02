@@ -43,15 +43,6 @@ theorem mulR_oneE_right (e : E8) : mulR e oneE = e := by
   rw [of_oneE, mul_one] at this
   exact Matrix.of.injective this
 
-theorem mulR_add (e A B : E8) : mulR e (A + B) = mulR e A + mulR e B := by
-  funext i j; simp [mulR, mul_add, Finset.sum_add_distrib]
-
-theorem mulR_sub (e A B : E8) : mulR e (A - B) = mulR e A - mulR e B := by
-  funext i j; simp [mulR, mul_sub, Finset.sum_sub_distrib]
-
-theorem mulR_smul (e A : E8) (r : ℝ) : mulR e (r • A) = r • mulR e A := by
-  funext i j; simp [mulR, Finset.smul_sum, mul_left_comm, Complex.real_smul]
-
 theorem add_mulR (e e' A : E8) : mulR (e + e') A = mulR e A + mulR e' A := by
   funext i j; simp [mulR, add_mul, Finset.sum_add_distrib]
 

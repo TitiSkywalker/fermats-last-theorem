@@ -312,14 +312,6 @@ def rhoP : T' →+* pairRing I C :=
 def rho3 : T' →+* tripleRing I C :=
   ((rhoP I C).prod (rhoP I C)).codRestrict (tripleRing I C) (fun t => by change _ = _; rfl)
 
-theorem pairFst_comp_rhoP : (pairFst I C).comp (rhoP I C) = algebraMap T' C := RingHom.ext fun _ => rfl
-theorem pairSnd_comp_rhoP : (pairSnd I C).comp (rhoP I C) = algebraMap T' C := RingHom.ext fun _ => rfl
-theorem pr12_comp_rho3 : (pr12 I C).comp (rho3 I C) = rhoP I C := RingHom.ext fun _ => rfl
-theorem pr23_comp_rho3 : (pr23 I C).comp (rho3 I C) = rhoP I C := RingHom.ext fun _ => rfl
-
-theorem rhoP_apply (t : T') :
-    rhoP I C t = ⟨(algebraMap T' C t, algebraMap T' C t), by rw [mem_pairRing]⟩ := Subtype.ext rfl
-
 theorem proj_schlessinger_apply (hιI : LinearMap.range ι = Submodule.restrictScalars T' I)
     (ϑ : pairRing I C →+* thickening T' V C) (hϑ : IsSchlessingerMap I V ι C ϑ) (q : pairRing I C) :
     proj T' C V (ϑ q) = toReduction T' C ((q : C × C).1) := by

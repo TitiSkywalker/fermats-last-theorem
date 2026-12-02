@@ -51,10 +51,6 @@ theorem lambdaEval_mem (N : ℕ) [NeZero N] (p : MvPolynomial (Fin 2) A) : lambd
 theorem red_mk_eq (x : L) (hx : x ∈ A) (y : A) (h : x = (y : L)) : red ⟨x, hx⟩ = red y := by
   congr 1; exact Subtype.ext h
 
-theorem red_intCast (m : ℤ) (h : ((m : ℤ) : L) ∈ A) : red ⟨(m : L), h⟩ = (m : k) := by
-  have : (⟨(m : L), h⟩ : A) = (m : A) := Subtype.ext (by push_cast; rfl)
-  rw [this, map_intCast]
-
 theorem coeffRed_lambdaModC : coeffRed A red ⟨lambdaModC L, lambdaModC_mem A⟩ = lambdaModC k := by
   ext n
   rw [coeffRed_coeff, red_mk_eq A red _ _ ((lambdaInt.coeff n : ℤ) : A) (by show (lambdaModC L).coeff _ = _; rw [coeff_lambdaModC]; push_cast; rfl),

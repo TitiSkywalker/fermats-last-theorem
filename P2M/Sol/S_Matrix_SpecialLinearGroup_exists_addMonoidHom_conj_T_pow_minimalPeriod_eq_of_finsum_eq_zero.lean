@@ -141,10 +141,6 @@ def Θ (hneg : (-1 : SL(2, ℤ)) ∈ Γ) : orbitRel.Quotient (zpowers ModularGro
         exact ⟨(g : SL(2, ℤ) ⧸ Γ), rfl⟩⟩)
     (fun x y => mem_orbit_iff_θ Γ hneg x y)
 
-theorem Θ_mk (hneg : (-1 : SL(2, ℤ)) ∈ Γ) (x : SL(2, ℤ) ⧸ Γ) :
-    Θ Γ hneg (Quotient.mk (orbitRel (zpowers ModularGroup.T) _) x)
-      = Quotient.mk (orbitRel (zpowers τ) _) (θ Γ x) := rfl
-
 end Main
 
 end BassSerreCuspSL2

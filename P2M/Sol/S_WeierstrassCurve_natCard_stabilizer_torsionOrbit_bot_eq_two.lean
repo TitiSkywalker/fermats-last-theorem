@@ -26,16 +26,8 @@ theorem castPt_add {V V' : WeierstrassCurve.Affine K} (h : V = V') (P Q : V.Poin
     castPt h (P + Q) = castPt h P + castPt h Q := by
   subst h; rfl
 
-theorem castPt_neg {V V' : WeierstrassCurve.Affine K} (h : V = V') (P : V.Point) :
-    castPt h (-P) = -castPt h P := by
-  subst h; rfl
-
 theorem castPt_zero {V V' : WeierstrassCurve.Affine K} (h : V = V') : castPt h (0 : V.Point) = 0 := by
   subst h; rfl
-
-theorem castPt_castPt {V V' V'' : WeierstrassCurve.Affine K} (h : V = V') (h' : V' = V'') (P : V.Point) :
-    castPt h' (castPt h P) = castPt (h.trans h') P := by
-  subst h h'; rfl
 
 section transport
 
@@ -70,10 +62,6 @@ theorem negVC_smul : negVC E • E = E := by
 theorem tr_negVC (P : E.toAffine.Point) : tr E (negVC E) (negVC_smul E) P = -P := by
   rw [← heq_vcInvFun_iff]
   exact Point.vcInvFun_neg_heq_neg E P
-
-theorem tr_one (P : E.toAffine.Point) : tr E 1 (one_smul _ E) P = P := by
-  rw [← heq_vcInvFun_iff]
-  exact Point.vcInvFun_one_heq E.toAffine P
 
 theorem tr_mul {γ γ' : VariableChange K} (hγ : γ • E = E) (hγ' : γ' • E = E) (P : E.toAffine.Point) :
     tr E (γ * γ') ((mul_smul γ γ' E).trans (by rw [hγ', hγ])) P = tr E γ hγ (tr E γ' hγ' P) := by

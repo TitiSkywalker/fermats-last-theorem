@@ -50,8 +50,6 @@ theorem descend_apply {P : Type*} [AddCommGroup P] [Module A P] (f : G →ₗ[A]
 
 def genMap {s : ℕ} (b : Fin s → A) : G →ₗ[A] (Fin s → G) := LinearMap.pi fun i => b i • LinearMap.id
 
-theorem genMap_apply {s : ℕ} (b : Fin s → A) (x : G) (i : Fin s) : genMap b x i = b i • x := rfl
-
 theorem ker_genMap {s : ℕ} (b : Fin s → A) :
     LinearMap.ker (genMap (G := G) b) = torsionBySet A G (Set.range b) := by
   ext x

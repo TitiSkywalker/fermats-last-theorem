@@ -57,9 +57,6 @@ def constToIntegers : A →+* R.integers where
   map_zero' := Subtype.ext (by simp)
   map_add' a b := Subtype.ext (by simp)
 
-theorem coe_constToIntegers (a : A) :
-    ((constToIntegers R a : R.integers) : F) = algebraMap L F a := rfl
-
 theorem residue_constToIntegers (a : A) :
     R.residue (constToIntegers R a) = algebraMap (ResidueField A) Fbar (residue A a) :=
   R.residue_algebraMap a

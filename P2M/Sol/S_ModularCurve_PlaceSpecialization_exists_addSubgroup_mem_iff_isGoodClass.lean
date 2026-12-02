@@ -25,23 +25,11 @@ theorem fstDiv_add (D D' : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldB
   simp only [PlaceSpecialization.fstDiv]
   exact Finsupp.filter_add
 
-theorem fstDiv_neg (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) :
-    P.fstDiv (-D) = -P.fstDiv D := by
-  classical
-  simp only [PlaceSpecialization.fstDiv]
-  exact Finsupp.filter_neg _ _
-
 theorem sndDiv_add (D D' : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) :
     P.sndDiv (D + D') = P.sndDiv D + P.sndDiv D' := by
   classical
   simp only [PlaceSpecialization.sndDiv]
   exact Finsupp.filter_add
-
-theorem sndDiv_neg (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) :
-    P.sndDiv (-D) = -P.sndDiv D := by
-  classical
-  simp only [PlaceSpecialization.sndDiv]
-  exact Finsupp.filter_neg _ _
 
 theorem glueData_add
     (S : Finset (Place k (modularFunctionFieldC k N) × Place k (modularFunctionFieldC k N)))

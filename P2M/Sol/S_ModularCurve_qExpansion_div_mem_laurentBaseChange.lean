@@ -164,8 +164,6 @@ def Kan : Subfield L where
   neg_mem' := IsRatio.neg
   inv_mem' := fun _ => IsRatio.inv
 
-lemma mem_Kan {x : L} : x ∈ Kan N ↔ IsRatio N x := Iff.rfl
-
 lemma JQ_mem_Kan : JQ ∈ Kan N := by
   obtain ⟨G, H, hH, hGH⟩ := ModularForm.exists_gamma0_qExpansion_div_eq_E4_cube_div_discriminant N
   exact ⟨12, G, H, hH, hGH.symm⟩
@@ -189,8 +187,6 @@ lemma K0_le_Kan : ∀ x ∈ K0, x ∈ Kan N := by
 
 def KanK0 : IntermediateField K0 L :=
   (Kan N).toIntermediateField (fun c => K0_le_Kan N c c.2)
-
-lemma mem_KanK0 {x : L} : x ∈ KanK0 N ↔ IsRatio N x := Iff.rfl
 
 lemma exists_poly_of_isRatio {x : L} (hx : IsRatio N x) :
     ∃ B : Polynomial K0, B ≠ 0 ∧ B.natDegree ≤ ModularCurve.dedekindPsi N ∧ Polynomial.aeval x B = 0 := by

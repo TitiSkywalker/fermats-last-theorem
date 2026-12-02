@@ -353,8 +353,6 @@ def algHomBase (g : L ≃ₐ[M] L) : L →ₐ[baseRing (L := L) A₀] L :=
       rintro ⟨_, m, hm, rfl⟩
       exact g.commutes m }
 
-theorem algHomBase_apply (g : L ≃ₐ[M] L) (x : L) : algHomBase A₀ g x = g x := rfl
-
 theorem smul_mem_intCl {r : L} (hr : r ∈ intCl (L := L) A₀) (g : L ≃ₐ[M] L) :
     g r ∈ intCl (L := L) A₀ := by
   have : IsIntegral _ (algHomBase A₀ g r) := IsIntegral.map (algHomBase A₀ g) hr
@@ -497,41 +495,6 @@ theorem mem_nonunits_smul_iff (B : ValuationSubring L) (g : L ≃ₐ[M] L) (x : 
   rw [mem_nonunits_iff_eq_zero_or_inv_not_mem, mem_nonunits_iff_eq_zero_or_inv_not_mem,
     ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, AlgEquiv.smul_def, map_inv₀,
     map_eq_zero_iff _ (g⁻¹).injective]
-
-theorem under_center_eq [IsGalois M L] {B B' : ValuationSubring L}
-    (hB : LiesOverVal B A₀) (hB' : LiesOverVal B' A₀) :
-    (center hB).under (fixedSubring (L := L) A₀) = (center hB').under (fixedSubring (L := L) A₀) := by
-
-  have hfix : ∀ x : L, (∀ g : L ≃ₐ[M] L, g x = x) → ∃ m : M, algebraMap M L m = x := by
-    intro x hx
-    have h := InfiniteGalois.fixedField_fixingSubgroup (⊥ : IntermediateField M L)
-    rw [IntermediateField.fixingSubgroup_bot] at h
-    have : x ∈ (⊥ : IntermediateField M L) := by
-      rw [← h, IntermediateField.mem_fixedField_iff]
-      exact fun g _ => hx g
-    rwa [IntermediateField.mem_bot] at this
-  have key : ∀ m : M, (algebraMap M L m ∈ B.nonunits ↔ algebraMap M L m ∈ B'.nonunits) := by
-    intro m
-    rw [mem_nonunits_iff_eq_zero_or_inv_not_mem, mem_nonunits_iff_eq_zero_or_inv_not_mem, ← map_inv₀,
-      hB.mem_iff, hB'.mem_iff]
-  ext ⟨a, ha⟩
-  rw [Ideal.mem_comap, Ideal.mem_comap, fixedAlgebra_algebraMap, mem_center_iff, mem_center_iff]
-  obtain ⟨m, hm⟩ := hfix (a : L) fun g => congrArg Subtype.val (ha g)
-  rw [← hm]
-  exact key m
-
-theorem exists_smul_eq_of_liesOverVal [IsGalois M L] {B B' : ValuationSubring L}
-    (hB : LiesOverVal B A₀) (hB' : LiesOverVal B' A₀) :
-    ∃ ρ : L ≃ₐ[M] L, ρ • B = B' := by
-  letI : TopologicalSpace (intCl (L := L) A₀) := ⊥
-  haveI : DiscreteTopology (intCl (L := L) A₀) := ⟨rfl⟩
-  haveI : ContinuousSMul (L ≃ₐ[M] L) (intCl (L := L) A₀) := continuousSMul_gal A₀
-  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite
-    (A := fixedSubring (L := L) A₀) (G := L ≃ₐ[M] L) (center hB) (center hB') (under_center_eq hB hB')
-  refine ⟨g, eq_of_center_eq (hB.smul g) hB' fun r hr => ?_⟩
-  rw [mem_nonunits_smul_iff, ← mem_center_iff hB' ⟨r, hr⟩, hg, Ideal.mem_pointwise_smul_iff_inv_smul_mem,
-    mem_center_iff hB]
-  rfl
 
 end Galois
 

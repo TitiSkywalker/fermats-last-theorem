@@ -26,7 +26,6 @@ variable {F : Type*} [Field F] [Algebra ℂ F] [TopologicalSpace (Place ℂ F)]
 
 private def _root_.AlgebraicCurve.Cell.U (C : Cell F) : Set ℂ := C.ζ.target
 p2m_export "AlgebraicCurve.Cell" "U"
-theorem hU (C : Cell F) : IsOpen C.U := C.ζ.open_target
 private theorem _root_.AlgebraicCurve.Cell.hKU (C : Cell F) : C.R.K ⊆ C.U := C.hKt
 p2m_export "AlgebraicCurve.Cell" "hKU"
 private theorem _root_.AlgebraicCurve.Cell.hUt (C : Cell F) : C.U ⊆ C.ζ.target := fun _ h => h
@@ -118,11 +117,6 @@ end Place
 end PlaceAlgebra
 
 section Analysis
-
-theorem analyticAt_dslope {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) :
-    AnalyticAt ℂ (dslope f z₀) z₀ := by
-  obtain ⟨p, hp⟩ := hf
-  exact ⟨_, hp.has_fpower_series_dslope_fslope⟩
 
 end Analysis
 
@@ -1029,55 +1023,6 @@ open scoped Real Topology Manifold ContDiff
 section RArg
 
 variable {r : ℝ → ℝ} (hcont : Continuous r) (hper : Function.Periodic r (2 * π))
-
-include hper in
-theorem r_arg_neg (z : ℂ) (hz : z ≠ 0) : r (arg z) = r (arg (-z) + π) := by
-  rcases lt_trichotomy z.im 0 with h | h | h
-  · rw [arg_neg_eq_arg_add_pi_of_im_neg h, add_assoc, show (π + π : ℝ) = 2 * π by ring, hper]
-  ·
-    have hre : z.re ≠ 0 := by
-      intro h'
-      exact hz (Complex.ext h' h)
-    have hz' : z = (z.re : ℂ) := Complex.ext rfl (by simp [h])
-    rcases hre.lt_or_gt with hr | hr
-    · rw [hz', ← ofReal_neg, arg_ofReal_of_neg hr, arg_ofReal_of_nonneg (by linarith), zero_add]
-    · rw [hz', ← ofReal_neg, arg_ofReal_of_nonneg hr.le, arg_ofReal_of_neg (by linarith),
-        show (π + π : ℝ) = 0 + 2 * π by ring, hper]
-  · rw [arg_neg_eq_arg_sub_pi_of_im_pos h, sub_add_cancel]
-
-include hcont hper in
-theorem continuousAt_r_arg {z : ℂ} (hz : z ≠ 0) : ContinuousAt (fun w => r (arg w)) z := by
-  rcases mem_slitPlane_or_neg_mem_slitPlane hz with h | h
-  · exact hcont.continuousAt.comp (continuousAt_arg h)
-  · have heq : (fun w => r (arg w)) =ᶠ[𝓝 z] fun w => r (arg (-w) + π) := by
-      filter_upwards [isOpen_ne.mem_nhds hz] with w hw
-      exact r_arg_neg hper w hw
-    refine (ContinuousAt.congr ?_ heq.symm)
-    have h1 : ContinuousAt (fun w : ℂ => arg (-w)) z :=
-      (continuousAt_arg h).comp (continuous_neg.continuousAt)
-    exact hcont.continuousAt.comp (h1.add continuousAt_const)
-
-include hcont hper in
-
-theorem exists_bounds (hpos : ∀ φ, 0 < r φ) :
-    ∃ m M : ℝ, 0 < m ∧ (∀ φ, m ≤ r φ) ∧ ∀ φ, r φ ≤ M := by
-  have hc : IsCompact (r '' Icc 0 (2 * π)) := isCompact_Icc.image hcont
-  have hne : (r '' Icc 0 (2 * π)).Nonempty := ⟨r 0, 0, ⟨le_rfl, by positivity⟩, rfl⟩
-  obtain ⟨m, ⟨φm, hφm, rfl⟩, hm⟩ := hc.exists_isMinOn hne continuousOn_id
-  obtain ⟨M, ⟨φM, hφM, rfl⟩, hM⟩ := hc.exists_isMaxOn hne continuousOn_id
-  have hred : ∀ φ, ∃ φ' ∈ Icc 0 (2 * π), r φ' = r φ := by
-    intro φ
-    refine ⟨toIcoMod Real.two_pi_pos 0 φ, ?_, ?_⟩
-    · have := toIcoMod_mem_Ico Real.two_pi_pos 0 φ
-      rw [zero_add] at this
-      exact ⟨this.1, this.2.le⟩
-    · rw [toIcoMod]
-      exact hper.sub_zsmul_eq _
-  refine ⟨r φm, r φM, hpos _, fun φ => ?_, fun φ => ?_⟩
-  · obtain ⟨φ', hφ', h⟩ := hred φ
-    rw [← h]; exact hm ⟨φ', hφ', rfl⟩
-  · obtain ⟨φ', hφ', h⟩ := hred φ
-    rw [← h]; exact hM ⟨φ', hφ', rfl⟩
 
 end RArg
 

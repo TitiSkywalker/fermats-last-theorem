@@ -47,9 +47,6 @@ lemma cyclicLog_mul (g h : G) :
   conv_lhs => rw [← pow_cyclicLog s hs hfin g, ← pow_cyclicLog s hs hfin h, ← pow_add]
   exact cyclicLog_pow s hs hfin _
 
-lemma cyclicLog_one : cyclicLog s hs hfin 1 = 0 := by
-  simpa using cyclicLog_pow_of_lt s hs hfin hfin.orderOf_pos
-
 end CyclicLog
 
 section NormCoboundary
@@ -135,15 +132,6 @@ lemma sum_range_orderOf_eq_sum_univ [Fintype G] (f : G → A) :
     apply Finset.eq_univ_of_card
     rw [Finset.card_image_of_injOn hinj, Finset.card_range, hord]
   rw [← himg, Finset.sum_image hinj]
-
-lemma carryFun_add (a b : A) : carryFun s hs hfin (a + b) = carryFun s hs hfin a + carryFun s hs hfin b := by
-  funext p; simp only [carryFun, Pi.add_apply]; split_ifs <;> simp
-
-lemma carryFun_zsmul (n : ℤ) (a : A) : carryFun s hs hfin (n • a) = n • carryFun s hs hfin a := by
-  funext p; simp only [carryFun, Pi.smul_apply]; split_ifs <;> simp
-
-lemma carryFun_zero : carryFun s hs hfin (0 : A) = 0 := by
-  funext p; simp only [carryFun, Pi.zero_apply]; split_ifs <;> simp
 
 end NormCoboundary
 

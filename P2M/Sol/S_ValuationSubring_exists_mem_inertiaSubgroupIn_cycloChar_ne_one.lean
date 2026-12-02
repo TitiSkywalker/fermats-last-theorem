@@ -47,20 +47,3 @@ theorem solution
   have hval : cyc σ = u := cyc_eq_of_forall_pow_eq m cyc hcyc σ u hσact
   exact ⟨σ, hσI, hval ▸ hu⟩
 
-theorem solution_corollary_neg_one
-    (q : ℕ) (hq : q.Prime) (m : ℕ) (hm : (Odd q ∧ m = q) ∨ (q = 2 ∧ m = 8))
-    (cyc : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* (ZMod m)ˣ)
-    (hcyc : ∀ σ (μ : AlgebraicClosure ℚ), μ ^ m = 1 → σ μ = μ ^ ((cyc σ : ZMod m)).val)
-    {K : Type} [Field K] (χ : (ZMod m)ˣ →* Kˣ) (hχ2 : ∀ u, χ u * χ u = 1)
-    (hχ : χ ≠ 1) :
-    ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime q →
-      ∃ σ ∈ A.inertiaSubgroupIn ℚ, χ (cyc σ) = -1 := by
-  intro A hA
-  obtain ⟨σ, hσI, hσ⟩ := solution q hq m hm cyc hcyc χ hχ A hA
-  refine ⟨σ, hσI, ?_⟩
-  have h2 : ((χ (cyc σ) : Kˣ) : K) * ((χ (cyc σ) : Kˣ) : K) = 1 := by
-    rw [← Units.val_mul, hχ2 (cyc σ), Units.val_one]
-  rcases mul_self_eq_one_iff.mp h2 with h1 | h1
-  · exact absurd (Units.ext (by rw [h1, Units.val_one])) hσ
-  · exact Units.ext (by rw [h1, Units.coe_neg_one])
-

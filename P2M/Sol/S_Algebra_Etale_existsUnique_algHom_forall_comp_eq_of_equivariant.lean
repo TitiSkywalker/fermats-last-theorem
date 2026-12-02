@@ -76,16 +76,6 @@ theorem exists_factor_algHom [Finite J] [IsDomain Ω] (φ : (Π j, A j) →ₐ[K
       Finset.sum_eq_single j₀ hzero (fun h => absurd (Finset.mem_univ j₀) h)
   _ = (factorComponent φ j₀ h1).comp (Pi.evalAlgHom K A j₀) g := rfl
 
-theorem factor_index_unique [Nontrivial Ω] [∀ j, Nontrivial (A j)] {j j' : J}
-    {φ₀ : A j →ₐ[K] Ω} {φ₁ : A j' →ₐ[K] Ω}
-    (h : φ₀.comp (Pi.evalAlgHom K A j) = φ₁.comp (Pi.evalAlgHom K A j')) : j = j' := by
-  classical
-  by_contra hne
-  have happ := DFunLike.congr_fun h (Pi.single j 1)
-  simp only [AlgHom.comp_apply, Pi.evalAlgHom_apply] at happ
-  rw [Pi.single_eq_same, Pi.single_eq_of_ne (Ne.symm hne), map_one, map_zero] at happ
-  exact one_ne_zero happ
-
 end Factorisation
 
 section SplitPoints
@@ -98,34 +88,6 @@ def piPoint (i : ι) : (ι → K) →ₐ[K] Ω :=
 
 @[scoped simp] theorem piPoint_apply (i : ι) (g : ι → K) :
     piPoint K Ω i g = algebraMap K Ω (g i) := rfl
-
-theorem piPoint_injective [Nontrivial Ω] :
-    Function.Injective (piPoint K Ω (ι := ι)) := by
-  intro i i' h
-  by_contra hne
-  classical
-  have happ := DFunLike.congr_fun h (Pi.single i 1)
-  rw [piPoint_apply, piPoint_apply, Pi.single_eq_same,
-    Pi.single_eq_of_ne (Ne.symm hne), map_one, map_zero] at happ
-  exact one_ne_zero happ
-
-theorem algHom_pi_eq_piPoint [Finite ι] [IsDomain Ω] (φ : (ι → K) →ₐ[K] Ω) :
-    ∃ i, φ = piPoint K Ω i := by
-  obtain ⟨i, φ₀, hφ⟩ := exists_factor_algHom (A := fun _ : ι => K) φ
-  refine ⟨i, hφ.trans ?_⟩
-  congr 1
-  exact AlgHom.ext fun x => φ₀.commutes x
-
-theorem existsUnique_piPoint_eq [Finite ι] [IsDomain Ω] (φ : (ι → K) →ₐ[K] Ω) :
-    ∃! i, φ = piPoint K Ω i := by
-  obtain ⟨i, hi⟩ := algHom_pi_eq_piPoint K Ω φ
-  exact ⟨i, hi, fun i' hi' => piPoint_injective K Ω (hi'.symm.trans hi)⟩
-
-noncomputable def splitPointsEquiv [Finite ι] [IsDomain Ω] :
-    ι ≃ ((ι → K) →ₐ[K] Ω) :=
-  Equiv.ofBijective (piPoint K Ω)
-    ⟨piPoint_injective K Ω,
-     fun φ => (algHom_pi_eq_piPoint K Ω φ).imp fun _ h => h.symm⟩
 
 end SplitPoints
 
@@ -357,18 +319,6 @@ theorem existsUnique_algHom_realizing_equivariant_pointsMap_of_etale
 end EtaleDescent
 
 section AbsoluteGalois
-
-theorem existsUnique_algHom_realizing_pointsMap_of_etale_absoluteGaloisGroup
-    {K : Type*} [Field K] [CharZero K]
-    {B : Type u} {C : Type v} [CommRing B] [CommRing C] [Algebra K B] [Algebra K C]
-    [Algebra.Etale K B] [Algebra.Etale K C]
-    (Φ : (C →ₐ[K] AlgebraicClosure K) → (B →ₐ[K] AlgebraicClosure K))
-    (hΦ : ∀ (γ : Field.absoluteGaloisGroup K) (χ : C →ₐ[K] AlgebraicClosure K),
-      Φ ((AlgEquiv.toAlgHom γ).comp χ) = (AlgEquiv.toAlgHom γ).comp (Φ χ)) :
-    ∃! ψ : B →ₐ[K] C, ∀ χ : C →ₐ[K] AlgebraicClosure K, χ.comp ψ = Φ χ := by
-  haveI : IsGalois K (AlgebraicClosure K) := ⟨⟩
-  exact existsUnique_algHom_realizing_equivariant_pointsMap_of_etale Φ
-    (fun γ χ => hΦ γ χ)
 
 end AbsoluteGalois
 

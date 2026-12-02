@@ -182,11 +182,6 @@ theorem law_eq (A : Type u) [CommRing A] {T : Type u} [CommRing T] [Algebra A T]
     rw [← mul_val_congr G hs x y _ _ hx hy, hmap, Category.comp_id] at h
     exact h.symm
 
-theorem eqToHom_comp_projModelStrCR {T : Type u} [CommRing T] {c c' : WeierstrassCurve.Projective T} (e : c = c') :
-    eqToHom (congrArg projModelCR e) ≫ projModelStrCR c' = projModelStrCR c := by
-  subst e
-  simp
-
 theorem section_eq_of_cartesian {T T' : Type u} [CommRing T] [CommRing T'] (V : WeierstrassCurve.Projective T)
     (f : T →+* T') (φ : projModelGradingCR V →+*ᵍ projModelGradingCR (V.map f))
     (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (V.map f)) ≤

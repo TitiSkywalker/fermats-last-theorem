@@ -28,8 +28,6 @@ variable (K : Type) [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Alg
   (pins : AutomorphicForm.CarrierPins ℚ) (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ)
   (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (F : CubicInductionForm K pins ψ ν) (χA : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ)
 
-def chiDet (x : AdelicGL 3 (𝓞 ℚ) ℚ) : ℂ := ((χA (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ)
-
 def twist : CubicInductionData :=
   { form := fun x : AdelicGL 3 (𝓞 ℚ) ℚ => ((χA (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ) * F.form x
     whittaker := fun x : AdelicGL 3 (𝓞 ℚ) ℚ => ((χA (Matrix.GeneralLinearGroup.det x) : ℂˣ) : ℂ) * F.whittaker x

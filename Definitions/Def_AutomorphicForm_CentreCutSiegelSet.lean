@@ -32,43 +32,6 @@ theorem mem_centreCutSiegelSet_iff {c u d₁ d₂ : ℝ} {g : AdelicGL2 (𝓞 F)
       (∀ w : InfinitePlace F, archDetNorm w g ∈ Icc d₁ d₂) :=
   Iff.rfl
 
-theorem one_mem_centreCutSiegelSet {c u d₁ d₂ : ℝ} (hc : c ≤ 1) (hd₁ : d₁ ≤ 1)
-    (hd₂ : 1 ≤ d₂) : (1 : AdelicGL2 (𝓞 F) F) ∈ centreCutSiegelSet F c u d₁ d₂ := by
-  refine ⟨?_, fun w => ?_, fun w => ?_, fun w => ?_⟩
-  · rw [map_one]
-    exact Subgroup.one_mem _
-  · rw [map_one, map_one, localHeight_one]
-    exact hc
-  · rw [map_one, map_one, xWindowSq_one]
-    positivity
-  · unfold archDetNorm
-    rw [map_one, map_one, Units.val_one, Matrix.det_one, norm_one]
-    exact ⟨hd₁, hd₂⟩
-
-theorem not_centrally_stable_centreCutSiegelSet {c u d₁ d₂ : ℝ} (hc : c ≤ 1)
-    (hd₁ : d₁ ≤ 1) (hd₂ : 1 ≤ d₂) (hd₂4 : d₂ < 4) :
-    ∃ z g, g ∈ centreCutSiegelSet F c u d₁ d₂ ∧
-      z * g ∉ centreCutSiegelSet F c u d₁ d₂ ∧
-      z ∈ Subgroup.center (AdelicGL2 (𝓞 F) F) := by
-  obtain ⟨v₀⟩ := (inferInstance : Nonempty (InfinitePlace F))
-  have ha₀ : ‖(2 : v₀.Completion)‖ = 2 := norm_two_completion v₀
-  have ha0 : (2 : v₀.Completion) ≠ 0 := by
-    intro h
-    rw [h, norm_zero] at ha₀
-    norm_num at ha₀
-  refine ⟨centralScalar (𝓞 F) F (archCentralUnit F v₀ (Units.mk0 2 ha0)), 1,
-    one_mem_centreCutSiegelSet hc hd₁ hd₂, fun hmem => ?_, ?_⟩
-  case refine_2 =>
-    rw [center_eq_range_scalar]
-    exact ⟨_, rfl⟩
-  have h4 := (mem_centreCutSiegelSet_iff.mp hmem).2.2.2 v₀
-  rw [archDetNorm_centralScalar_mul] at h4
-  unfold archDetNorm at h4
-  rw [map_one, map_one, Units.val_one, Matrix.det_one, norm_one, mul_one, Units.val_mk0,
-    ha₀] at h4
-  have : (2 : ℝ) * 2 ≤ d₂ := h4.2
-  linarith
-
 theorem centreCutSiegelSet_subset_integralWindowedSiegelSet {c u d₁ d₂ : ℝ}
     (hc : 0 ≤ c) :
     centreCutSiegelSet F c u d₁ d₂ ⊆
@@ -320,45 +283,6 @@ theorem inv_entry_norm_le_of_clauses {g : GL (Fin 2) K} {c u d₁ d₂ : ℝ} (h
     _ = Real.sqrt (d₂ / c * (1 + u ^ 2 + (4 * c) ^ 2)) / d₁ := by
         ring
 
-theorem isCompact_glBlock [ProperSpace K] {c u d₁ d₂ : ℝ} (hc : 0 < c)
-    (hd₁ : 0 < d₁) :
-    IsCompact {g : GL (Fin 2) K |
-      (c ≤ localHeight g ∧ localHeight g ≤ 4 * c) ∧ xWindowSq g ≤ u ^ 2 ∧
-      ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖ ∈ Icc d₁ d₂} := by
-  set B := Real.sqrt (d₂ / c * (1 + u ^ 2 + (4 * c) ^ 2)) with hB_def
-  set C : Set (Matrix (Fin 2) (Fin 2) K) :=
-    Set.pi Set.univ fun _ : Fin 2 => Set.pi Set.univ fun _ : Fin 2 =>
-      closedBall (0 : K) B with hC_def
-  set C' : Set (Matrix (Fin 2) (Fin 2) K) :=
-    Set.pi Set.univ fun _ : Fin 2 => Set.pi Set.univ fun _ : Fin 2 =>
-      closedBall (0 : K) (B / d₁) with hC'_def
-  have hC : IsCompact C :=
-    isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall _ _
-  have hC' : IsCompact C' :=
-    isCompact_univ_pi fun _ => isCompact_univ_pi fun _ => isCompact_closedBall _ _
-  have hK : IsCompact ((Units.embedProduct (Matrix (Fin 2) (Fin 2) K)) ⁻¹'
-      (C ×ˢ (MulOpposite.op '' C'))) :=
-    Units.isClosedEmbedding_embedProduct.isCompact_preimage
-      (hC.prod (hC'.image MulOpposite.continuous_op))
-  have hclosed : IsClosed {g : GL (Fin 2) K |
-      (c ≤ localHeight g ∧ localHeight g ≤ 4 * c) ∧ xWindowSq g ≤ u ^ 2 ∧
-      ‖((g : Matrix (Fin 2) (Fin 2) K)).det‖ ∈ Icc d₁ d₂} := by
-    refine IsClosed.inter (IsClosed.inter ?_ ?_) (IsClosed.inter ?_ ?_)
-    · exact isClosed_le continuous_const continuous_localHeight
-    · exact isClosed_le continuous_localHeight continuous_const
-    · exact isClosed_le continuous_xWindowSq continuous_const
-    · exact (isClosed_Icc).preimage continuous_det_gl.norm
-  refine hK.of_isClosed_subset hclosed ?_
-  rintro g ⟨⟨hlh, hlh4⟩, hxw, hdet⟩
-  have hent := entry_norm_le_of_clauses hc hlh hlh4 hxw hdet
-  have hinv := inv_entry_norm_le_of_clauses hc hd₁ hlh hlh4 hxw hdet
-  refine ⟨fun i _ => fun j _ => ?_, ?_⟩
-  · rw [mem_closedBall_zero_iff]
-    exact hent i j
-  · refine ⟨((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K), fun i _ => fun j _ => ?_, rfl⟩
-    rw [mem_closedBall_zero_iff]
-    exact hinv i j
-
 end GenericBlock
 
 section PerPlace
@@ -382,16 +306,6 @@ theorem properSpace_completion (w : InfinitePlace F) : ProperSpace w.Completion 
     Filter.Tendsto.atTop_mul_const rpos
       (tendsto_pow_atTop_atTop_of_one_lt (by norm_num : (1 : ℝ) < 2))
   exact ProperSpace.of_seq_closedBall hTop (Filter.Eventually.of_forall hC)
-
-omit [NumberField F] in
-
-theorem isCompact_archBlock (w : InfinitePlace F) {c u d₁ d₂ : ℝ} (hc : 0 < c)
-    (hd₁ : 0 < d₁) :
-    IsCompact {g : GL (Fin 2) w.Completion |
-      (c ≤ localHeight g ∧ localHeight g ≤ 4 * c) ∧ xWindowSq g ≤ u ^ 2 ∧
-      ‖((g : Matrix (Fin 2) (Fin 2) w.Completion)).det‖ ∈ Icc d₁ d₂} := by
-  haveI := properSpace_completion w
-  exact isCompact_glBlock hc hd₁
 
 end PerPlace
 

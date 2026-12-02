@@ -336,13 +336,6 @@ theorem archDerivAt_Dconj (M : GL (Fin 2) ℝ) (d i : ArchDir) {θ : AdelicGL2 (
     archDerivAt_smul]
   simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
 
-omit hw in
-theorem rightTranslate_combo (k : AdelicGL2 (𝓞 F) F) (a b : ℂ) (θ₁ θ₂ θ₃ : AdelicGL2 (𝓞 F) F → ℂ) :
-    -(a • rightTranslate F k θ₁ - b • rightTranslate F k θ₂ + rightTranslate F k θ₃) =
-      rightTranslate F k (-(a • θ₁ - b • θ₂ + θ₃)) := by
-  funext g
-  simp only [rightTranslate, Pi.neg_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply]
-
 end CasCore17
 
 namespace CasCore17

@@ -459,9 +459,6 @@ def entryCLM (i j : Fin 2) : Matrix (Fin 2) (Fin 2) ℝ →L[ℝ] ℂ :=
     ((ContinuousLinearMap.proj j : (Fin 2 → ℝ) →L[ℝ] ℝ).comp
       (ContinuousLinearMap.proj i : (Fin 2 → Fin 2 → ℝ) →L[ℝ] (Fin 2 → ℝ)))
 
-theorem entryCLM_apply (i j : Fin 2) (m : Matrix (Fin 2) (Fin 2) ℝ) :
-    entryCLM i j m = ((m i j : ℝ) : ℂ) := rfl
-
 def coordFns : Fin 4 → (Matrix (Fin 2) (Fin 2) ℝ →L[ℝ] ℂ) :=
   ![entryCLM 0 0, entryCLM 0 1, entryCLM 1 0, entryCLM 1 1]
 

@@ -124,36 +124,6 @@ theorem localBox_eq_map_intBox (b : Basis ι ℚ D) (Λ : Submodule ℤ D)
   · rintro ⟨f, hf, rfl⟩
     exact ⟨f, (mem_intBox_iff v f).mp hf, coord_apply b v f⟩
 
-theorem localBox_eq_map_scaledBox (b : Basis ι ℚ D) (a : ι → ℤ) (ha : ∀ i, a i ≠ 0) (Λ : Submodule ℤ D)
-    (hb : Submodule.span ℤ (Set.range fun i => (a i : ℚ) • b i) = Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    Submodule.localBox Λ v = (scaledBox v a).map (coord b v).toAddEquiv.toAddMonoidHom := by
-  have hu : ∀ i, IsUnit ((a i : ℚ)) := fun i => isUnit_iff_ne_zero.mpr (Int.cast_ne_zero.mpr (ha i))
-  let b₂ : Basis ι ℚ D := b.isUnitSMul hu
-  have hb₂ : ∀ i, b₂ i = (a i : ℚ) • b i := fun i => Basis.isUnitSMul_apply hu i
-  have hb₂' : Submodule.span ℤ (Set.range b₂) = Λ := by
-    rw [← hb]; congr 1; ext x; simp only [Set.mem_range, hb₂]
-  ext x
-  rw [Submodule.mem_localBox_iff_exists_eq_sum_basis_tmul b₂ Λ hb₂' v x, AddSubgroup.mem_map]
-  constructor
-  · rintro ⟨c, hc, rfl⟩
-    refine ⟨fun i => (a i : v.adicCompletion ℚ) * c i, (mem_scaledBox_iff v a _).mpr fun i => ⟨c i, hc i, rfl⟩, ?_⟩
-    show coord b v _ = _
-    rw [coord_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hb₂, TensorProduct.smul_tmul]
-    congr 1
-    rw [Algebra.smul_def, map_intCast]
-  · rintro ⟨f, hf, rfl⟩
-    obtain hf' := (mem_scaledBox_iff v a f).mp hf
-    choose c hc hfc using hf'
-    refine ⟨c, hc, ?_⟩
-    show coord b v _ = _
-    rw [coord_apply]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hb₂, TensorProduct.smul_tmul, hfc i]
-    congr 1
-    rw [Algebra.smul_def, map_intCast]
-
 theorem relIndex_map_equiv {G H : Type*} [AddCommGroup G] [AddCommGroup H] (e : G ≃+ H) (A B : AddSubgroup G) :
     (A.map e.toAddMonoidHom).relIndex (B.map e.toAddMonoidHom) = A.relIndex B := by
   rw [AddEquiv.toAddMonoidHom_eq_coe, AddSubgroup.map_equiv_eq_comap_symm e A, AddSubgroup.relIndex_comap,

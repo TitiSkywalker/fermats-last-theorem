@@ -170,8 +170,6 @@ theorem three_nsmul_genS_add_tS :
   have ht : tS = -tS := by rw [eq_neg_iff_add_eq_zero, ← two_nsmul, two_nsmul_tS]
   rw [← neg_genS_add_tS, neg_add, h3, ← ht]
 
-theorem genS_ne_zero : genS ≠ 0 := Point.some_ne_zero _
-
 theorem tS_ne_zero : tS ≠ 0 := Point.some_ne_zero _
 
 theorem two_nsmul_genS_ne_zero : 2 • genS ≠ 0 := by
@@ -472,8 +470,6 @@ theorem isTorsion_of_addSubgroup_torsion_surjective [AddGroup.FG G] {n : ℕ} (h
 
 end RankZero
 p2m_reactivate "P2MW.S_ModularCurve_FifteenA1_coords_of_equation.M4cP1"
-
-theorem isSqClass_self (a : ℚ) : IsSqClass a a := ⟨1, one_ne_zero, by ring⟩
 
 theorem isSqClass_symm {d a : ℚ} (_hd : d ≠ 0) (h : IsSqClass d a) : IsSqClass a d := by
   obtain ⟨c, hc, rfl⟩ := h

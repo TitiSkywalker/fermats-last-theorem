@@ -56,14 +56,6 @@ theorem monic_G [Nontrivial R] (β a₂ a₃ a₄ a₆ : R) : (G β a₂ a₃ a�
     _ < (12 : ℕ) := by exact_mod_cast (by norm_num : (6 : ℕ) < 12)
     _ = ((fam a₂ a₃ a₄ a₆).c₄ ^ 3).degree := by rw [degree_eq_natDegree h1.ne_zero, h2]
 
-theorem natDegree_G [Nontrivial R] (β a₂ a₃ a₄ a₆ : R) : (G β a₂ a₃ a₄ a₆).natDegree = 12 := by
-  have h1 : ((fam a₂ a₃ a₄ a₆).c₄ ^ 3).Monic := (monic_fam_c₄ a₂ a₃ a₄ a₆).pow 3
-  have h2 : ((fam a₂ a₃ a₄ a₆).c₄ ^ 3).natDegree = 12 := by
-    rw [(monic_fam_c₄ a₂ a₃ a₄ a₆).natDegree_pow, natDegree_fam_c₄]
-  have hq : (C β * (fam a₂ a₃ a₄ a₆).Δ).natDegree ≤ 6 :=
-    (natDegree_C_mul_le _ _).trans (natDegree_fam_Δ_le a₂ a₃ a₄ a₆)
-  rw [G, natDegree_sub_eq_left_of_natDegree_lt (by omega), h2]
-
 theorem G_map {S : Type*} [CommRing S] (f : R →+* S) (β a₂ a₃ a₄ a₆ : R) :
     (G β a₂ a₃ a₄ a₆).map f = G (f β) (f a₂) (f a₃) (f a₄) (f a₆) := by
   simp only [G, Polynomial.map_sub, Polynomial.map_mul, Polynomial.map_pow, map_C]

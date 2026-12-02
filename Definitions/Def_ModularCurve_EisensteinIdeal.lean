@@ -25,9 +25,6 @@ lemma natCast_mem_eisensteinMaximalIdeal (N p : ℕ) :
     (p : HeckeAlg) ∈ eisensteinMaximalIdeal N p := by
   rw [mem_eisensteinMaximalIdeal_iff, map_natCast]
 
-def IsEisensteinCongruent (m : ℕ) (N : ℕ) (a : Nat.Primes → ℤ) : Prop :=
-  ∀ ℓ : Nat.Primes, (ℓ : ℕ) ≠ N → ((a ℓ : ZMod m)) = ((ℓ : ℕ) : ZMod m) + 1
-
 def modSystem (m : ℕ) (a : Nat.Primes → ℤ) : Nat.Primes → ZMod m :=
   fun ℓ => (a ℓ : ZMod m)
 

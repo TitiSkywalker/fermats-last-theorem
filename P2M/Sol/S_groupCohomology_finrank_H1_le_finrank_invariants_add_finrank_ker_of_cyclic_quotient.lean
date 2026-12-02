@@ -218,19 +218,6 @@ theorem finrank_H1_eq_finrank_range_inf_add_finrank_range_res {G : Type u} [Grou
   rw [← hexact, add_comm] at h
   exact h.symm
 
-theorem finrank_range_inf_eq_finrank_invariants {G : Type u} [Group G] (S : Subgroup G) [S.Normal]
-    {k : Type u} [Field k] (A : Rep k G) [Finite G] [Fintype (G ⧸ S)]
-    [FiniteDimensional k A]
-    {φ : G} (hφ : ∀ x : G ⧸ S, x ∈ Subgroup.zpowers (QuotientGroup.mk φ : G ⧸ S))
-    (hN : (A.quotientToInvariants S).ρ.norm = 0) :
-    finrank k (LinearMap.range (ModuleCat.Hom.hom (groupCohomology.H1InfRes A S).f)) = finrank k A.ρ.invariants := by
-  haveI hfd : FiniteDimensional k (A.quotientToInvariants S) :=
-    inferInstanceAs (FiniteDimensional k (Representation.invariants (A.ρ.comp S.subtype)))
-  have e : finrank k (LinearMap.range (ModuleCat.Hom.hom (groupCohomology.H1InfRes A S).f)) = finrank k (groupCohomology.H1 (A.quotientToInvariants S)) :=
-    LinearMap.finrank_range_of_inj ((ModuleCat.mono_iff_injective _).1 (inferInstance : Mono (H1InfRes A S).f))
-  rw [e, _root_.groupCohomology.finrank_H1_eq_finrank_invariants_of_norm_eq_zero (A.quotientToInvariants S) hφ hN,
-    (invariantsQuotientToInvariantsEquiv' A S).finrank_eq]
-
 theorem finrank_range_inf_le_finrank_invariants {G : Type u} [Group G] (S : Subgroup G) [S.Normal]
     {k : Type u} [Field k] (A : Rep k G) [Finite G] [Fintype (G ⧸ S)]
     [FiniteDimensional k A]
@@ -270,26 +257,6 @@ lemma finrank_range_res_eq_finrank_range_evalAtGen [Finite G] [FiniteDimensional
 
   have h7 : finrank k (ModuleCat.of k (cocycles₁ A) : Type u) = finrank k (cocycles₁ A) := rfl
   rw [← h3]
-  omega
-
-theorem finrank_H1_le_finrank_invariants_add_finrank_ker
-    [Finite G] [FiniteDimensional k A] (S : Subgroup G) [S.Normal] [Fintype (G ⧸ S)]
-    (t : G) (ht : t ∈ S) (htS : S ≤ Subgroup.zpowers t)
-    {φ : G} (hφ : ∀ x : G ⧸ S, x ∈ Subgroup.zpowers (QuotientGroup.mk φ : G ⧸ S))
-    (hN : (A.quotientToInvariants S).ρ.norm = 0)
-    (m : ℕ) (hm : φ⁻¹ * t * φ = t ^ m)
-    (hst : φ * t * φ⁻¹ ∈ Subgroup.zpowers t) :
-    finrank k (H1 A) ≤ finrank k A.ρ.invariants +
-      finrank k (LinearMap.ker (m • frobeniusOnCoinvariants A t φ hst - 1)) := by
-
-  have h1 := finrank_H1_eq_finrank_range_inf_add_finrank_range_res S A
-  have h2 := finrank_range_inf_eq_finrank_invariants S A hφ hN
-  rw [h1, h2]
-
-  have h3 := finrank_range_res_eq_finrank_range_evalAtGen A S t ht htS
-  have h4 : finrank k (LinearMap.range (evalAtGen A t)) ≤
-      finrank k (LinearMap.ker (m • frobeniusOnCoinvariants A t φ hst - 1)) :=
-    Submodule.finrank_mono (range_evalAtGen_le_ker A t φ m hm hst)
   omega
 
 end DimensionCount

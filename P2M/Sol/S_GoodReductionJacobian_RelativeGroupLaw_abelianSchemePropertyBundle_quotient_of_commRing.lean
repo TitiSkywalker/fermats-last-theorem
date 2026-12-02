@@ -228,45 +228,6 @@ private theorem _root_.RingHom.FiniteType.of_comp_of_finite_of_injective
 
 p2m_alias "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_abelianSchemePropertyBundle_quotient_of_commRing.RingHom.FiniteType.of_comp_of_finite_of_injective" "RingHom.FiniteType.of_comp_of_finite_of_injective"
 
-theorem appTop_injective_of_flat_of_surjective
-    {X Y : Scheme.{v}} [IsAffine X] [IsAffine Y] (q : X ⟶ Y) [Flat q] [Surjective q] :
-    Function.Injective q.appTop.hom := by
-  have hflat : q.appTop.hom.Flat := (HasRingHomProperty.iff_of_isAffine (P := @Flat)).mp inferInstance
-  have hsurj : Surjective (Spec.map q.appTop) :=
-    (MorphismProperty.arrow_mk_iso_iff @Surjective (arrowIsoSpecΓOfIsAffine q)).mp inferInstance
-  have hcomap : Function.Surjective (PrimeSpectrum.comap q.appTop.hom) := by
-    intro x
-    obtain ⟨y, hy⟩ := hsurj.surj x
-    exact ⟨y, hy⟩
-  exact (RingHom.FaithfullyFlat.iff_flat_and_comap_surjective.mpr ⟨hflat, hcomap⟩).injective
-
-theorem locallyOfFiniteType_of_comp_of_isFinite_of_flat_of_surjective
-    {R₀ : Type v} [CommRing R₀] [IsNoetherianRing R₀]
-    {J P : Scheme.{v}} (p : J ⟶ P) (g : P ⟶ Spec (CommRingCat.of R₀))
-    [IsFinite p] [Flat p] [Surjective p] [LocallyOfFiniteType (p ≫ g)] :
-    LocallyOfFiniteType g := by
-  haveI : IsNoetherianRing Γ(Spec (CommRingCat.of R₀), ⊤) :=
-    isNoetherianRing_of_ringEquiv R₀ (Scheme.ΓSpecIso (CommRingCat.of R₀)).symm.commRingCatIsoToRingEquiv
-  rw [HasRingHomProperty.iff_of_source_openCover (P := @LocallyOfFiniteType) P.affineCover]
-  intro i
-
-  let u := P.affineCover.f i
-  let q := pullback.snd p u
-  haveI : IsAffine (pullback p u) := isAffine_of_isAffineHom q
-
-  have hcomp : LocallyOfFiniteType (q ≫ (u ≫ g)) := by
-    have : q ≫ (u ≫ g) = pullback.fst p u ≫ (p ≫ g) := by
-      rw [← Category.assoc, ← pullback.condition, Category.assoc]
-    rw [this]
-    infer_instance
-  have hC : ((q ≫ (u ≫ g)).appTop).hom.FiniteType :=
-    (HasRingHomProperty.iff_of_isAffine (P := @LocallyOfFiniteType)).mp hcomp
-  have hfin : q.appTop.hom.Finite :=
-    ((HasAffineProperty.iff_of_isAffine (P := @IsFinite)).mp inferInstance).2
-  have hinj : Function.Injective q.appTop.hom := appTop_injective_of_flat_of_surjective q
-  rw [Scheme.Hom.comp_appTop] at hC
-  exact RingHom.FiniteType.of_comp_of_finite_of_injective _ _ hfin hinj hC
-
 theorem isConnected_preimage_singleton_of_comp_surjective
     {J P S : Scheme.{v}} (p : J ⟶ P) (g : P ⟶ S) [Surjective p]
     (hconn : ∀ s : S, _root_.IsConnected ((p ≫ g).base ⁻¹' {s})) (s : S) :

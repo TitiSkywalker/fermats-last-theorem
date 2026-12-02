@@ -37,14 +37,6 @@ section PlaceCalculus
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem restrictAlong_congrEquiv (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (σ : F' ≃ₐ[K] F')
-    (hσφ : (σ.symm.toAlgHom.comp φ).toRingHom.IsIntegral) (w : Place K F') :
-    Place.restrictAlong φ hφ (Place.congrEquiv σ.toRingEquiv (fun c => σ.commutes c) w) =
-      Place.restrictAlong (σ.symm.toAlgHom.comp φ) hσφ w := by
-  apply Place.ext
-  ext f
-  exact Iff.rfl
-
 theorem ord_congrEquiv_symm (σ : F' ≃ₐ[K] F') (w : Place K F') (g : F') :
     (Place.congrEquiv σ.toRingEquiv (fun c => σ.commutes c) w).ord g = w.ord (σ.symm g) := by
   have h := Place.ord_congrRingEquiv σ.toRingEquiv (fun c => σ.commutes c) w (σ.symm g)

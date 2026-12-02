@@ -64,15 +64,6 @@ theorem IsLaurent.zpow (n : ℤ) : IsLaurent (fun u => u ^ n) := by
   rw [Polynomial.eval_pow, Polynomial.eval_X, ← zpow_natCast, ← zpow_natCast, ← zpow_add₀ hu,
     Int.toNat_of_nonneg h0]
 
-theorem IsLaurent.add {f g : ℂ → ℂ} (hf : IsLaurent f) (hg : IsLaurent g) :
-    IsLaurent (fun u => f u + g u) := by
-  obtain ⟨K, F, hF⟩ := hf
-  obtain ⟨L, G, hG⟩ := hg
-  refine ⟨K + L, F * Polynomial.X ^ L + G * Polynomial.X ^ K, fun u hu => ?_⟩
-  simp only [Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_X]
-  rw [← hF u hu, ← hG u hu]
-  ring
-
 theorem IsLaurent.sub {f g : ℂ → ℂ} (hf : IsLaurent f) (hg : IsLaurent g) :
     IsLaurent (fun u => f u - g u) := by
   obtain ⟨K, F, hF⟩ := hf

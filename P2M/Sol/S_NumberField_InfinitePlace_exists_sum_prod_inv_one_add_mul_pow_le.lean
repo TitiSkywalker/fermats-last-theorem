@@ -35,11 +35,6 @@ theorem prod_le_factor {ι : Type*} [Fintype ι] [DecidableEq ι] (f : ι → �
 def latPt (a : 𝓞 F) : mixedEmbedding.integerLattice F :=
   ⟨mixedEmbedding F (a : F), LinearMap.mem_range.mpr ⟨a, rfl⟩⟩
 
-theorem latPt_injective : Function.Injective (latPt F) := by
-  intro a b h
-  have h' : mixedEmbedding F (a : F) = mixedEmbedding F (b : F) := congrArg Subtype.val h
-  exact RingOfIntegers.coe_injective (mixedEmbedding_injective F h')
-
 theorem core_ineq {yv wu wui ws wa wx Ae S : ℝ} (hS : 0 < S) (hws : ws ≤ S) (hws0 : 0 ≤ ws)
     (hyv : 0 ≤ yv) (hbal : Ae ≤ yv * wu) (hu1 : wu * wui = 1) (hwa : wa = wui * ws * wx)
     (hwx : 0 ≤ wx) (hwui : 0 ≤ wui) : Ae * S⁻¹ * wa ≤ yv * wx := by
@@ -187,12 +182,6 @@ theorem exists_sum_prod_inv_one_add_mul_pow_le_impl {s : 𝓞 F} (hs : s ≠ 0) 
     _ ≤ (B ^ M)⁻¹ * Z := mul_le_mul_of_nonneg_left hdom (inv_nonneg.mpr (pow_nonneg hB0.le _))
     _ = (Real.exp R * S) ^ M * Z * (A ^ M)⁻¹ := by rw [hBM]; ring
     _ ≤ (Real.exp R * S) ^ M * Z * (Y ^ N)⁻¹ := mul_le_mul_of_nonneg_left hAM hC0
-
-theorem gate_empty (y : InfinitePlace F → ℝ) (M N : ℕ) (C : ℝ) (hC : 0 ≤ C) (hy : ∀ w, 0 < y w) :
-    ∑ ξ ∈ (∅ : Finset F), ∏ w : InfinitePlace F, ((1 + y w * w ξ) ^ M)⁻¹
-      ≤ C * ((∏ w : InfinitePlace F, y w ^ w.mult) ^ N)⁻¹ := by
-  rw [Finset.sum_empty]
-  exact mul_nonneg hC (inv_nonneg.mpr (pow_nonneg (Finset.prod_nonneg fun w _ => (pow_pos (hy w) _).le) _))
 
 end M4aP3B.Rows.LatticeSum
 

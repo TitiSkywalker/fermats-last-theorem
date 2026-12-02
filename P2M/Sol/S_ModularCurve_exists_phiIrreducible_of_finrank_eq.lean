@@ -17,10 +17,6 @@ p2m_open "ModularCurve"
 
 open Polynomial IntermediateField
 
-theorem coe_evalAtJGen (g : Polynomial ℤ) :
-    ((evalAtJGen g : ℚ⟮jq⟯) : LaurentSeries ℚ) = evalAtJ g :=
-  RingHom.congr_fun algebraMap_comp_evalAtJGen g
-
 theorem aeval_map_intCast (g : Polynomial ℤ) :
     Polynomial.aeval jq (g.map (algebraMap ℤ ℚ)) = evalAtJ g := by
   rw [Polynomial.aeval_def, Polynomial.eval₂_map]

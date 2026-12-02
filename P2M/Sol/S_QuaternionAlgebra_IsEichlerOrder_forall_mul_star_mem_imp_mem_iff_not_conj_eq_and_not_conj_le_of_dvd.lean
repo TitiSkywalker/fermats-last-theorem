@@ -126,40 +126,6 @@ theorem exists_annihilator (I : Submodule (Matrix (Fin 2) (Fin 2) F) (Matrix (Fi
     rw [hAX]
     exact Ideal.mul_mem_left I X hA₀I
 
-theorem det_one_add_eq_one {N : Matrix (Fin 2) (Fin 2) F} (h : N * N = 0) : (1 + N).det = 1 := by
-  have e := fun i j => congrFun (congrFun h i) j
-  have e00 := e 0 0
-  have e01 := e 0 1
-  have e10 := e 1 0
-  have e11 := e 1 1
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, Matrix.zero_apply] at e00 e01 e10 e11
-  rw [Matrix.det_fin_two]
-  simp only [Matrix.add_apply, Matrix.one_apply_eq, Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1),
-    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), zero_add]
-  by_cases ht : N 0 0 + N 1 1 = 0
-  · have h11 : N 1 1 = -N 0 0 := by linear_combination ht
-    rw [h11]
-    linear_combination (-1 : F) * e00
-  · have h01 : N 0 1 = 0 := by
-      have : N 0 1 * (N 0 0 + N 1 1) = 0 := by linear_combination e01
-      exact (mul_eq_zero.mp this).resolve_right ht
-    have h10 : N 1 0 = 0 := by
-      have : N 1 0 * (N 0 0 + N 1 1) = 0 := by linear_combination e10
-      exact (mul_eq_zero.mp this).resolve_right ht
-    have h00 : N 0 0 = 0 := by
-      have : N 0 0 * N 0 0 = 0 := by rw [h01] at e00; linear_combination e00
-      exact mul_self_eq_zero.mp this
-    have h11 : N 1 1 = 0 := by
-      have : N 1 1 * N 1 1 = 0 := by rw [h10] at e11; linear_combination e11
-      exact mul_self_eq_zero.mp this
-    exact absurd (by rw [h00, h11, add_zero]) ht
-
-theorem mul_self_eq_two' (C : Matrix (Fin 2) (Fin 2) F) :
-    C * C = C.trace • C - C.det • (1 : Matrix (Fin 2) (Fin 2) F) := by
-  ext i j
-  rw [Matrix.trace_fin_two, Matrix.det_fin_two]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] <;> ring
-
 end linalg
 
 section lattice
@@ -208,64 +174,6 @@ theorem not_dvd_of_squarefree {N p m : ℕ} (hN : Squarefree N) (hp : p.Prime) (
   rintro ⟨k, rfl⟩
   have : p * p ∣ N := ⟨k, by rw [h]; ring⟩
   exact hp.not_isUnit (hN p this)
-
-theorem mul_self_eq {x : ℍ[ℚ, a, b]} {n t : ℤ} (hn : (n : ℚ) = nrd x) (ht : (t : ℚ) = trd x) :
-    x * x = t • x - n • (1 : ℍ[ℚ, a, b]) := by
-  have h1 : x * (x + star x) = x * x + ((nrd x : ℚ) : ℍ[ℚ, a, b]) := by rw [mul_add, mul_star_eq_coe_nrd]
-  rw [add_star_eq_coe_trd, ← coe_commutes, coe_mul_eq_smul, ← ht, ← hn, Int.cast_smul_eq_zsmul] at h1
-  have h3 : (((n : ℤ) : ℚ) : ℍ[ℚ, a, b]) = n • (1 : ℍ[ℚ, a, b]) := by
-    rw [← Int.cast_smul_eq_zsmul ℚ, ← coe_mul_eq_smul, mul_one]
-  rw [h3] at h1
-  rw [h1]; abel
-
-theorem cast_eq_one_of_unipotent {p : ℕ} [Fact p.Prime] {g : Matrix (Fin 2) (Fin 2) (ZMod p)} {t n : ℤ}
-    (hg2 : (g - 1) * (g - 1) = 0) (hg1 : g ≠ 1) (hch : g * g = (t : ZMod p) • g - (n : ZMod p) • 1) :
-    ((n : ℤ) : ZMod p) = 1 := by
-  have hsq : g * g = (2 : ZMod p) • g - 1 := by
-    have e : (g - 1) * (g - 1) = g * g - (2 : ZMod p) • g + 1 := by
-      rw [sub_mul, mul_sub, mul_sub, mul_one, one_mul, one_mul, two_smul]; abel
-    rw [e] at hg2
-    rw [← sub_eq_zero, ← hg2]; abel
-  have e1 : (t : ZMod p) • g - (n : ZMod p) • (1 : Matrix (Fin 2) (Fin 2) (ZMod p)) = (2 : ZMod p) • g - 1 :=
-    hch.symm.trans hsq
-  have key : ((t : ZMod p) - 2) • g = ((n : ZMod p) - 1) • (1 : Matrix (Fin 2) (Fin 2) (ZMod p)) := by
-    rw [sub_smul, sub_smul, one_smul]
-    rw [sub_eq_sub_iff_add_eq_add]
-    rw [sub_eq_iff_eq_add] at e1
-    rw [e1]; abel
-  by_cases ht : (t : ZMod p) - 2 = 0
-  · rw [ht, zero_smul] at key
-    have h00 := congrFun (congrFun key 0) 0
-    simp at h00
-    linear_combination (-1 : ZMod p) * h00
-  · exfalso
-    apply hg1
-    set lam : ZMod p := ((t : ZMod p) - 2)⁻¹ * ((n : ZMod p) - 1) with hlam
-    have hg : g = lam • (1 : Matrix (Fin 2) (Fin 2) (ZMod p)) := by
-      rw [hlam, mul_smul, ← key, smul_smul, inv_mul_cancel₀ ht, one_smul]
-    have h1' : g - 1 = (lam - 1) • (1 : Matrix (Fin 2) (Fin 2) (ZMod p)) := by rw [hg, sub_smul, one_smul]
-    rw [h1', smul_mul_smul_comm, one_mul] at hg2
-    rcases smul_eq_zero.mp hg2 with h | h
-    · have : lam = 1 := by rwa [mul_self_eq_zero, sub_eq_zero] at h
-      rw [hg, this, one_smul]
-    · exact absurd h one_ne_zero
-
-theorem exists_nrd_add_zsmul {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {x w : ℍ[ℚ, a, b]}
-    (hx : x ∈ Λ) (hw : w ∈ Λ) (m : ℤ) :
-    ∃ j : ℤ, nrd (x + m • w) = nrd x + (m : ℚ) * (j : ℚ) := by
-  obtain ⟨n₁, hn₁⟩ := (hΛ.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hx).1
-  obtain ⟨n₂, hn₂⟩ := (hΛ.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hw).1
-  obtain ⟨n₃, hn₃⟩ := (hΛ.exists_intCast_eq_nrd_and_exists_intCast_eq_trd (add_mem hx hw)).1
-  refine ⟨n₃ - n₁ - n₂ + m * n₂, ?_⟩
-  have key : nrd (x + m • w) = nrd x + (m : ℚ) * (nrd (x + w) - nrd x - nrd w) + (m : ℚ) ^ 2 * nrd w := by
-    rw [zsmul_eq_ratCast_smul]
-    obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-    obtain ⟨w₀, w₁, w₂, w₃⟩ := w
-    simp only [nrd, QuaternionAlgebra.re_add, QuaternionAlgebra.imI_add, QuaternionAlgebra.imJ_add,
-      QuaternionAlgebra.imK_add, QuaternionAlgebra.re_smul, QuaternionAlgebra.imI_smul,
-      QuaternionAlgebra.imJ_smul, QuaternionAlgebra.imK_smul, smul_eq_mul]
-    ring
-  rw [key, ← hn₁, ← hn₂, ← hn₃]; push_cast; ring
 
 theorem nrd_mul' (x y : ℍ[ℚ, a, b]) : nrd (x * y) = nrd x * nrd y := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := x

@@ -221,10 +221,6 @@ theorem coe_Flvl_mono {S S' : Finset K'} {T T' : Finset F'} (hS : S ⊆ S') (hT 
   refine Subfield.closure_mono (Set.union_subset_union (Set.image_mono ?_) (by exact_mod_cast hT))
   exact IntermediateField.adjoin.mono _ _ _ (by exact_mod_cast hS)
 
-theorem algebraMap_mem_Flvl {S : Finset K'} (T : Finset F') {a : K'} (ha : a ∈ Klvl K' ℓ S) :
-    algebraMap K' F' a ∈ Flvl K' F' ℓ S T :=
-  IntermediateField.algebraMap_mem (Flvl K' F' ℓ S T) (⟨a, ha⟩ : Klvl K' ℓ S)
-
 theorem mem_Flvl_of_mem {S : Finset K'} {T : Finset F'} {f : F'} (hf : f ∈ T) :
     f ∈ Flvl K' F' ℓ S T :=
   IntermediateField.subset_adjoin _ _ (by exact_mod_cast hf)

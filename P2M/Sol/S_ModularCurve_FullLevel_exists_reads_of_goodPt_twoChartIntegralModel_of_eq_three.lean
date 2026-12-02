@@ -445,28 +445,6 @@ theorem exists_place_reads {R F : Type u} [CommRing R] [Field F] [Algebra R F] (
   · exact exists_place_reads_fin j t W res hFin hK y (hunitFin y rfl) (hngFin y rfl)
   · exact exists_place_reads_inf j t W res hInf hK y (hunitInf y rfl) (hngInf y rfl)
 
-theorem isUnit_restrict {F E : Type*} [Field F] [Field E] [Algebra F E] (O : ValuationSubring E)
-    (f : F) (hf : algebraMap F E f ∈ O) (hu : algebraMap F E f ∉ O.nonunits) :
-    IsUnit (⟨f, hf⟩ : O.toSubring.comap (algebraMap F E)) := by
-  have hv : O.valuation (algebraMap F E f) = 1 := by
-    have hle := (O.valuation_le_one_iff _).mpr hf
-    rw [ValuationSubring.mem_nonunits_iff] at hu
-    exact le_antisymm hle (not_lt.mp hu)
-  have hf0 : f ≠ 0 := by
-    intro h0; rw [h0, map_zero, map_zero] at hv; exact zero_ne_one hv
-  have hinv : algebraMap F E f⁻¹ ∈ O := by
-    rw [map_inv₀]
-    have hu' : IsUnit (⟨algebraMap F E f, hf⟩ : O) := (O.valuation_eq_one_iff _).mpr hv
-    obtain ⟨u, hu'⟩ := hu'
-    have : ((u⁻¹ : Oˣ) : O).1 = (algebraMap F E f)⁻¹ := by
-      apply eq_inv_of_mul_eq_one_left
-      have := congrArg (fun o : O => (o : E)) u.inv_mul
-      simpa [hu'] using this
-    exact this ▸ ((u⁻¹ : Oˣ) : O).2
-  refine IsUnit.of_mul_eq_one ⟨f⁻¹, hinv⟩ (Subtype.ext ?_)
-  change f * f⁻¹ = 1
-  exact mul_inv_cancel₀ hf0
-
 end E140CR
 
 namespace E140CR

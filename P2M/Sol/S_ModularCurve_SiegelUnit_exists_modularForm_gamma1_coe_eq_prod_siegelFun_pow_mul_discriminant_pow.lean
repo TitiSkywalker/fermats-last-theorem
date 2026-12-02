@@ -219,10 +219,6 @@ noncomputable def theta (hm0 : m 0 0 = 0) (hm : ∀ r s : ZMod N, m r (s + r) = 
     rw [Real.norm_of_nonneg (Real.exp_nonneg _), Pi.one_apply, norm_one, mul_one, Real.exp_le_one_iff, neg_mul]
     exact neg_nonpos.2 (mul_nonneg (mul_nonneg (by positivity) hpos) τ.im_pos.le)
 
-theorem theta_apply (hm0 : m 0 0 = 0) (hm : ∀ r s : ZMod N, m r (s + r) = m r s) (t : ℕ)
-    (ht : ∀ β : SL(2, ℤ), 0 ≤ Ord N m ((β 0 0 : ℤ) : ZMod N) ((β 1 0 : ℤ) : ZMod N) + (N : ℤ) * t) (τ : ℍ) :
-    theta N m hm0 hm t ht τ = uFun N m τ * ModularForm.discriminant τ ^ t := rfl
-
 end FORM
 
 open scoped MatrixGroups ModularForm in

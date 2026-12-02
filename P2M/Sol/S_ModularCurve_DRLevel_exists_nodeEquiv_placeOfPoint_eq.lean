@@ -63,11 +63,6 @@ theorem chart_comm (N : ℕ) [NeZero N] (κ : Type) [CommRing κ] [Algebra (DRLe
     AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Algebra.TensorProduct.includeRight_apply,
     Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul]
 
-theorem apply_inv_apply {X Y : Scheme} (e : X ⟶ Y) [IsIso e] (y : Y) : e.base ((inv e).base y) = y := by
-  change (inv e ≫ e).base y = y
-  rw [IsIso.inv_hom_id]
-  rfl
-
 theorem inv_apply_apply {X Y : Scheme} (e : X ⟶ Y) [IsIso e] (x : X) : (inv e).base (e.base x) = x := by
   change (e ≫ inv e).base x = x
   rw [IsIso.hom_inv_id]

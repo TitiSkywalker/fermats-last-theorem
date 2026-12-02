@@ -86,10 +86,6 @@ theorem eq_top_of_length_eq [IsArtinian S D] [IsNoetherian S D] {N : Submodule S
   by_contra hN
   exact (Submodule.length_lt hN).ne h
 
-theorem length_submodule_ne_top [IsArtinian S D] [IsNoetherian S D] (N : Submodule S D) :
-    Module.length S N ≠ ⊤ :=
-  Module.length_ne_top
-
 end Toolkit
 
 section Count

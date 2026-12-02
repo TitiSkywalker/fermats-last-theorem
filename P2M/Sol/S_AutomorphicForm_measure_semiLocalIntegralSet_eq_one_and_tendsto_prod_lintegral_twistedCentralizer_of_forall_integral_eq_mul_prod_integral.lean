@@ -354,9 +354,6 @@ theorem exists_compact_pos_finite (μ : Measure (Ta K L σ δ)) [μ.IsHaarMeasur
 def A (S : Finset (HeightOneSpectrum (𝓞 K))) : Set (T K L σ δ) :=
   {t | ∀ v ∉ S, tensorPlace K L v (t : Gt K L) ∈ semiLocalIntegralSet K L v}
 
-theorem mem_A_iff (S : Finset (HeightOneSpectrum (𝓞 K))) (t : T K L σ δ) :
-    t ∈ A K L σ δ S ↔ ∀ v ∉ S, tensorPlace K L v (t : Gt K L) ∈ semiLocalIntegralSet K L v := Iff.rfl
-
 theorem A_eq_iInter (S : Finset (HeightOneSpectrum (𝓞 K))) :
     A K L σ δ S = ⋂ v : HeightOneSpectrum (𝓞 K), {t | v ∉ S → πv K L σ δ v t ∈ U K L σ δ v} := by
   ext t

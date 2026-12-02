@@ -37,11 +37,6 @@ theorem constantCoeff_E (hq : 0 < q) (j : Fin d) : (E (k := k) T q j).constantCo
 theorem hasSubst_E (hq : 0 < q) : HasSubst (E (k := k) T q) :=
   hasSubst_of_constantCoeff_zero (constantCoeff_E hq)
 
-theorem w_pos (hq : 0 < q) (j : Fin d) : 0 < w T q j := by
-  unfold w; split_ifs
-  · exact one_pos
-  · exact hq
-
 abbrev Box (T : Finset (Fin d)) (q : ℕ) := {j : Fin d // j ∉ T} → Fin q
 
 def toExp (v : Box T q) : Fin d →₀ ℕ :=

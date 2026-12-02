@@ -55,25 +55,6 @@ theorem isRegularSemisimple_of_val_eq {A : Type*} [CommRing A] (g : GL (Fin 2) A
 
 variable (K : Type) [Field K] [NumberField K]
 
-theorem centralScalar_comm (z : (AdeleRing (𝓞 K) K)ˣ) (g : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
-    centralScalar (𝓞 K) K z * g = g * centralScalar (𝓞 K) K z := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [centralScalar, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-
-theorem conj_centralScalar_mul (z : (AdeleRing (𝓞 K) K)ˣ) (g x : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
-    x⁻¹ * (centralScalar (𝓞 K) K z * g) * x = centralScalar (𝓞 K) K z * (x⁻¹ * g * x) := by
-  rw [← mul_assoc x⁻¹, ← centralScalar_comm K z x⁻¹]
-  simp only [mul_assoc]
-
-theorem coe_centralScalar_mul_diagUnits2 (Z U : (AdeleRing (𝓞 K) K)ˣ) :
-    ((centralScalar (𝓞 K) K Z * diagUnits2 U 1 : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
-        Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) =
-      !![(Z : AdeleRing (𝓞 K) K) * (U : AdeleRing (𝓞 K) K), 0; 0, (Z : AdeleRing (𝓞 K) K)] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [centralScalar, Matrix.mul_apply, Fin.sum_univ_two, LanglandsTunnell.CubicInduction.coe_diagUnits2]
-
 theorem coe_glArch_centralScalar_mul_diagUnits2 (Z U : (AdeleRing (𝓞 K) K)ˣ) :
     ((glArch (𝓞 K) K (centralScalar (𝓞 K) K Z * diagUnits2 U 1) : GL (Fin 2) (InfiniteAdeleRing K)) :
         Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing K)) =
@@ -82,59 +63,6 @@ theorem coe_glArch_centralScalar_mul_diagUnits2 (Z U : (AdeleRing (𝓞 K) K)ˣ)
   fin_cases i <;> fin_cases j <;>
     simp [glArch, centralScalar, Matrix.mul_apply, Fin.sum_univ_two,
       LanglandsTunnell.CubicInduction.coe_diagUnits2] <;> rfl
-
-theorem globalPoints_eq_centralScalar_mul_diagUnits2
-    (γ : GL (Fin 2) K)
-    (hγ : (γ : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 ∧ (γ : Matrix (Fin 2) (Fin 2) K) 0 1 = 0 ∧
-      (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 ≠ 1)
-    (uγ dγ : Kˣ)
-    (huγ : (uγ : K) = (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1)
-    (hdγ : (dγ : K) = (γ : Matrix (Fin 2) (Fin 2) K) 1 1) :
-    globalPoints (𝓞 K) K γ =
-      centralScalar (𝓞 K) K (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) dγ) *
-        diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) uγ) 1 := by
-  have hd0 : (γ : Matrix (Fin 2) (Fin 2) K) 1 1 ≠ 0 := by rw [← hdγ]; exact dγ.ne_zero
-  have h00 : (γ : Matrix (Fin 2) (Fin 2) K) 0 0 = (γ : Matrix (Fin 2) (Fin 2) K) 1 1 * (uγ : K) := by
-    rw [huγ]; field_simp
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [globalPoints, centralScalar, Matrix.mul_apply, Fin.sum_univ_two,
-      LanglandsTunnell.CubicInduction.coe_diagUnits2, hγ.1, hγ.2.1, h00, hdγ, map_mul]
-
-theorem eventually_norm_eq_one (a : FiniteAdeleRing (𝓞 K) K) (ha : IsUnit a) :
-    ∀ᶠ v in Filter.cofinite, ‖a v‖ = 1 := by
-  filter_upwards [(FiniteAdeleRing.isUnit_iff.1 ha).2] with v hv
-  rw [NumberField.FinitePlace.norm_def, hv, map_one, NNReal.coe_one]
-
-theorem isOrbitalIntegral_eq_zero {v : HeightOneSpectrum (𝓞 K)} {γ : GL (Fin 2) (v.adicCompletion K)}
-    {τ : @MeasureTheory.Measure (localCentralizer K v γ) (localCentralizerBorel K v γ)}
-    {f : GL (Fin 2) (v.adicCompletion K) → ℂ} {I : ℂ}
-    (h : IsOrbitalIntegral K v γ τ f I) (hf : ∀ x, f (x⁻¹ * γ * x) = 0) : I = 0 := by
-  obtain ⟨w, -, rfl⟩ := h
-  simp only [hf, zero_mul, MeasureTheory.integral_zero]
-
-theorem isWeightedOrbitalIntegral_eq_zero {v : HeightOneSpectrum (𝓞 K)} {γ : GL (Fin 2) (v.adicCompletion K)}
-    {τ : @MeasureTheory.Measure (localCentralizer K v γ) (localCentralizerBorel K v γ)}
-    {f : GL (Fin 2) (v.adicCompletion K) → ℂ} {J : ℂ}
-    (h : IsWeightedOrbitalIntegral K v γ τ f J) (hf : ∀ x, f (x⁻¹ * γ * x) = 0) : J = 0 := by
-  obtain ⟨w, -, rfl⟩ := h
-  simp only [hf, zero_mul, MeasureTheory.integral_zero]
-
-theorem isOrbitalIntegralOn_eq_zero {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-    {μ : @MeasureTheory.Measure (GL (Fin 2) A) (glBorelOf A)} {γ : GL (Fin 2) A}
-    {τ : @MeasureTheory.Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ)}
-    {f : GL (Fin 2) A → ℂ} {I : ℂ}
-    (h : IsOrbitalIntegralOn A μ γ τ f I) (hf : ∀ x, f (x⁻¹ * γ * x) = 0) : I = 0 := by
-  obtain ⟨w, -, rfl⟩ := h
-  simp only [hf, zero_mul, MeasureTheory.integral_zero]
-
-theorem isWeightedOrbitalIntegralOn_eq_zero {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-    {μ : @MeasureTheory.Measure (GL (Fin 2) A) (glBorelOf A)} {wt : GL (Fin 2) A → ℝ} {γ : GL (Fin 2) A}
-    {τ : @MeasureTheory.Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ)}
-    {f : GL (Fin 2) A → ℂ} {J : ℂ}
-    (h : IsWeightedOrbitalIntegralOn A μ wt γ τ f J) (hf : ∀ x, f (x⁻¹ * γ * x) = 0) : J = 0 := by
-  obtain ⟨w, -, rfl⟩ := h
-  simp only [hf, zero_mul, MeasureTheory.integral_zero]
 
 end K56EU
 

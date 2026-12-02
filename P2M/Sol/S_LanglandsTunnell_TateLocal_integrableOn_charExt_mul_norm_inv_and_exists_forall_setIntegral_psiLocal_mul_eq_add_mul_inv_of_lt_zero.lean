@@ -62,10 +62,6 @@ theorem isClosed_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = With
   rw [ball_eq_setOf_le_valued p hvt]
   exact AdelicLevel.isClosed_setOf_valued_le p t ht
 
-theorem isOpen_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsOpen (ball p k) := by
-  rw [ball_eq_setOf_le_valued p hvt]
-  exact AdelicLevel.isOpen_setOf_valued_le p t ht
-
 theorem ball_eq_smul {k : ℤ} (t : Fˣ) (hvt : Valued.v (t : F) = WithZero.exp k) :
     ball p k = t • ((HeightOneSpectrum.adicCompletionIntegers ℚ p : Set F)) := by
   ext y
@@ -186,13 +182,6 @@ theorem integral_comp_units_mul (ν : Measure F) [ν.IsAddHaarMeasure] (u : Fˣ)
     (integral_map_equiv (Homeomorph.mulLeft₀ (u : F) u.ne_zero).toMeasurableEquiv g).symm
   rw [h1, map_mul_left_eq_smul p ν u, integral_smul_measure, ENNReal.toReal_inv, ENNReal.coe_toReal,
     coe_modulus_eq_norm, Complex.real_smul]
-
-theorem integral_eq_norm_mul_integral_comp_units_mul (ν : Measure F) [ν.IsAddHaarMeasure] (u : Fˣ) (g : F → ℂ) :
-    ∫ x, g x ∂ν = ((‖(u : F)‖ : ℝ) : ℂ) * ∫ x, g ((u : F) * x) ∂ν := by
-  rw [integral_comp_units_mul p ν u g, ← mul_assoc]
-  have hu : ((‖(u : F)‖ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (norm_ne_zero_iff.mpr u.ne_zero)
-  rw [show ((‖(u : F)‖ : ℝ) : ℂ) * ((‖(u : F)‖⁻¹ : ℝ) : ℂ) = 1 by
-    rw [Complex.ofReal_inv, mul_inv_cancel₀ hu], one_mul]
 
 theorem integral_comp_units_mul_solve (ν : Measure F) [ν.IsAddHaarMeasure] (u : Fˣ) (g : F → ℂ) :
     ∫ x, g x ∂ν = ((‖(u : F)‖⁻¹ : ℝ) : ℂ) * ∫ x, g ((u : F)⁻¹ * x) ∂ν := by

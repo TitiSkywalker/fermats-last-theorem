@@ -76,11 +76,6 @@ theorem diag_comm {x y : GL (Fin 2) R} (hx : IsDiag x) (hy : IsDiag y) : x * y =
   · simp only [Fin.isValue, Fin.mk_one, val_mul_apply, hx.1, hy.1, hx.2, hy.2, mul_zero, zero_mul, zero_add]
     exact mul_comm _ _
 
-theorem isDiag_mul {x y : GL (Fin 2) R} (hx : IsDiag x) (hy : IsDiag y) : IsDiag (x * y) := by
-  constructor
-  · rw [val_mul_apply, hx.1, hy.1, mul_zero, zero_mul, add_zero]
-  · rw [val_mul_apply, hx.2, hy.2, mul_zero, zero_mul, add_zero]
-
 theorem isUnit_diag_entries {x : GL (Fin 2) R} (hx : IsDiag x) :
     IsUnit ((x : Matrix (Fin 2) (Fin 2) R) 0 0) ∧ IsUnit ((x : Matrix (Fin 2) (Fin 2) R) 1 1) := by
   have hdet : IsUnit (x : Matrix (Fin 2) (Fin 2) R).det := by
@@ -114,10 +109,6 @@ def mkDiag (a b : Rˣ) : GL (Fin 2) R where
     ((mkDiag a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 := rfl
 @[scoped simp] theorem mkDiag_apply11 (a b : Rˣ) :
     ((mkDiag a b : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 1 = b := rfl
-
-theorem coe_mkDiag_inv (a b : Rˣ) :
-    (((mkDiag a b)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = !![((a⁻¹ : Rˣ) : R), 0; 0, ((b⁻¹ : Rˣ) : R)] :=
-  rfl
 
 theorem mkDiag_inv_apply00 (a b : Rˣ) :
     (((mkDiag a b)⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 0 = ((a⁻¹ : Rˣ) : R) := rfl

@@ -111,17 +111,6 @@ theorem cosetConj_injOn {N : ℕ} (hN : N ≠ 0) (ζ : Kˣ) (hζ : IsPrimitiveRo
 end ModularCurve.CosetSepAux
 
 open ModularCurve.CosetSepAux in
-theorem separable_cosetTwoVarPoly_aux (K : Type*) [Field K] (N : ℕ) (hN : N ≠ 0)
-    (ζ : Kˣ) (hζ : IsPrimitiveRoot ζ N) (J : LaurentSeries K)
-    (hJ : J.coeff (-1) ≠ 0) (hJ' : ∀ m : ℤ, m < -1 → J.coeff m = 0) :
-    (ModularCurve.cosetTwoVarPoly ζ N J).Separable := by
-  unfold ModularCurve.cosetTwoVarPoly
-  refine Polynomial.separable_prod' ?_ (fun t _ => Polynomial.separable_X_sub_C)
-  intro t ht t' ht' hne
-  refine Polynomial.isCoprime_X_sub_C_of_isUnit_sub (IsUnit.mk0 _ (sub_ne_zero.mpr ?_))
-  exact fun h => hne (cosetConj_injOn hN ζ hζ J hJ hJ' ht ht' h)
-
-open ModularCurve.CosetSepAux in
 theorem solution (K : Type*) [Field K] (N : ℕ) (hN : N ≠ 0)
     (ζ : Kˣ) (hζ : IsPrimitiveRoot ζ N) (J : LaurentSeries K)
     (hJ : J.coeff (-1) ≠ 0) (hJ' : ∀ m : ℤ, m < -1 → J.coeff m = 0)

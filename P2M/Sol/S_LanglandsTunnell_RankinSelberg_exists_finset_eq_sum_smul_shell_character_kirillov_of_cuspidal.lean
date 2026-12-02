@@ -52,27 +52,6 @@ variable {G : Type*} [Group G]
 abbrev cyc (W₀ : G → ℂ) : Submodule ℂ (G → ℂ) :=
   Submodule.span ℂ (Set.range fun h : G => fun g : G => W₀ (g * h))
 
-theorem translate_mem_cyc (W₀ : G → ℂ) {W : G → ℂ} (hW : W ∈ cyc W₀) (h : G) :
-    (fun g => W (g * h)) ∈ cyc W₀ := by
-  induction hW using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨h', rfl⟩ := hx
-    refine Submodule.subset_span ⟨h * h', ?_⟩
-    funext g
-    simp only [mul_assoc]
-  | zero => exact Submodule.zero_mem _
-  | add x y _ _ ihx ihy =>
-    have : (fun g => (x + y) (g * h)) = (fun g => x (g * h)) + fun g => y (g * h) := rfl
-    rw [this]
-    exact Submodule.add_mem _ ihx ihy
-  | smul a x _ ihx =>
-    have : (fun g => (a • x) (g * h)) = a • fun g => x (g * h) := rfl
-    rw [this]
-    exact Submodule.smul_mem _ a ihx
-
-theorem self_translate_mem_cyc (W₀ : G → ℂ) (h : G) : (fun g => W₀ (g * h)) ∈ cyc W₀ :=
-  Submodule.subset_span ⟨h, rfl⟩
-
 theorem law_of_mem_cyc {X : Type*} (W₀ : G → ℂ) (n : X → G) (ψ : X → ℂ)
     (hlaw : ∀ (x : X) (g : G), W₀ (n x * g) = ψ x * W₀ g) :
     ∀ W ∈ cyc W₀, ∀ (x : X) (g : G), W (n x * g) = ψ x * W g := by
@@ -208,25 +187,6 @@ def varpi : F := algebraMap ℚ F ((natGenerator p : ℕ) : ℚ)
 theorem valued_varpi : Valued.v (varpi p) = WithZero.exp (-1 : ℤ) := by
   rw [varpi, RatIdele.valued_algebraMap_rat, RatIdele.valuation_natGenerator]
 
-theorem varpi_ne_zero : varpi p ≠ 0 := by
-  intro h
-  have := valued_varpi p
-  rw [h, Valuation.map_zero] at this
-  exact WithZero.zero_ne_coe this
-
-theorem valued_varpi_zpow (m : ℤ) : Valued.v (varpi p ^ m) = WithZero.exp (-m) := by
-  rw [map_zpow₀, valued_varpi, ← WithZero.exp_zsmul]
-  congr 1
-  simp
-
-theorem valued_varpi_pow (n : ℕ) : Valued.v (varpi p ^ n) = WithZero.exp (-(n : ℤ)) := by
-  rw [← zpow_natCast, valued_varpi_zpow]
-
-theorem natCast_natGenerator : ((natGenerator p : ℕ) : F) = varpi p := by
-  rw [varpi, map_natCast]
-
-theorem primesEquiv_val : ((primesEquiv p : Nat.Primes) : ℕ) = natGenerator p := rfl
-
 theorem psiLocal_eq_one_iff (s : F) :
     NumberField.StandardAddChar.psiLocal ℚ p s = 1 ↔ Valued.v s ≤ 1 := by
   haveI : Fact (primesEquiv p : Nat.Primes).1.Prime := ⟨(primesEquiv p).2⟩
@@ -304,16 +264,6 @@ theorem exists_ball_subset_of_mem_nhds_units {s : Set Fˣ} (hs : s ∈ 𝓝 (1 :
   rw [Units.val_one] at ht
   obtain ⟨n, hn⟩ := exists_ball_subset_of_mem_nhds p ht
   exact ⟨n, fun u hu => hts (hn u hu)⟩
-
-theorem valued_eq_one_of_valued_sub_one_lt {x : F} (hx : Valued.v (x - 1) < 1) : Valued.v x = 1 := by
-  have := Valuation.map_one_add_of_lt Valued.v hx
-  rwa [show (1 : F) + (x - 1) = x by ring] at this
-
-theorem exp_neg_natCast_lt_one {n : ℕ} (hn : 1 ≤ n) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) < 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-
-theorem exp_neg_natCast_le_one (n : ℕ) : (WithZero.exp (-(n : ℤ)) : WithZero (Multiplicative ℤ)) ≤ 1 := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
 
 end Local
 

@@ -16,20 +16,10 @@ variable {R : Type u} [CommRing R]
 abbrev objOf (D : Type u) [CommRing D] [Algebra R D] : Under (CommRingCat.of R) :=
   Under.mk (CommRingCat.ofHom (algebraMap R D))
 
-abbrev homOf {D D' : Type u} [CommRing D] [Algebra R D] [CommRing D'] [Algebra R D'] (ψ : D →ₐ[R] D') :
-    objOf (R := R) D ⟶ objOf D' :=
-  Under.homMk (CommRingCat.ofHom ψ.toRingHom) (by ext r; exact ψ.commutes r)
-
-lemma homOf_comp {D D' D'' : Type u} [CommRing D] [Algebra R D] [CommRing D'] [Algebra R D'] [CommRing D''] [Algebra R D'']
-    (ψ : D →ₐ[R] D') (ψ' : D' →ₐ[R] D'') : homOf (ψ'.comp ψ) = homOf ψ ≫ homOf ψ' := by
-  apply Under.UnderMorphism.ext; rfl
-
 scoped instance instAlgebraRight (C₁ : Under (CommRingCat.of R)) : Algebra R (C₁.right : Type u) :=
   (show R →+* C₁.right from C₁.hom.hom).toAlgebra
 
 variable (C₁ : Under (CommRingCat.of R))
-
-lemma algebraMap_right_apply (r : R) : algebraMap R (C₁.right : Type u) r = C₁.hom.hom r := rfl
 
 abbrev algOf {D : Type u} [CommRing D] [Algebra R D] (q : C₁ ⟶ objOf (R := R) D) : (C₁.right : Type u) →ₐ[R] D :=
   { toRingHom := (show (C₁.right : Type u) →+* D from q.right.hom),
@@ -38,16 +28,9 @@ abbrev algOf {D : Type u} [CommRing D] [Algebra R D] (q : C₁ ⟶ objOf (R := R
 abbrev homOfC {D : Type u} [CommRing D] [Algebra R D] (g : (C₁.right : Type u) →ₐ[R] D) : C₁ ⟶ objOf (R := R) D :=
   Under.homMk (CommRingCat.ofHom g.toRingHom) (by ext r; exact g.commutes r)
 
-lemma algOf_homOfC {D : Type u} [CommRing D] [Algebra R D] (g : (C₁.right : Type u) →ₐ[R] D) :
-    algOf C₁ (homOfC C₁ g) = g := AlgHom.ext fun _ => rfl
-
 lemma homOfC_algOf {D : Type u} [CommRing D] [Algebra R D] (q : C₁ ⟶ objOf (R := R) D) :
     homOfC C₁ (algOf C₁ q) = q := by
   apply Under.UnderMorphism.ext; ext a; rfl
-
-lemma algOf_comp {D D' : Type u} [CommRing D] [Algebra R D] [CommRing D'] [Algebra R D']
-    (q : C₁ ⟶ objOf (R := R) D) (ψ : D →ₐ[R] D') :
-    algOf C₁ (q ≫ homOf ψ) = ψ.comp (algOf C₁ q) := AlgHom.ext fun _ => rfl
 
 end AffDescBridge
 p2m_reactivate "P2MW.S_CategoryTheory_Functor_nonempty_algEquiv_tensorProduct_right_of_corepresentableBy_of_corepresents_under.AffDescBridge"
@@ -72,26 +55,6 @@ def algToUnder {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R
 
 @[scoped simp] theorem algToUnder_right_hom {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (f : A →ₐ[R] B) (a : A) :
     (algToUnder f).right.hom a = f a := rfl
-
-theorem algToUnder_underToAlg {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B]
-    (k : Under.mk (CommRingCat.ofHom (algebraMap R A)) ⟶ Under.mk (CommRingCat.ofHom (algebraMap R B))) :
-    algToUnder (underToAlg k) = k :=
-  Under.UnderMorphism.ext (CommRingCat.hom_ext (RingHom.ext fun _ => rfl))
-
-theorem underToAlg_algToUnder {A B : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] (f : A →ₐ[R] B) :
-    underToAlg (algToUnder f) = f :=
-  AlgHom.ext fun _ => rfl
-
-theorem algToUnder_comp {A B D : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [CommRing D] [Algebra R D]
-    (f : A →ₐ[R] B) (g : B →ₐ[R] D) :
-    algToUnder (g.comp f) = algToUnder f ≫ algToUnder g :=
-  Under.UnderMorphism.ext (CommRingCat.hom_ext (RingHom.ext fun _ => rfl))
-
-theorem underToAlg_comp {A B D : Type u} [CommRing A] [Algebra R A] [CommRing B] [Algebra R B] [CommRing D] [Algebra R D]
-    (k : Under.mk (CommRingCat.ofHom (algebraMap R A)) ⟶ Under.mk (CommRingCat.ofHom (algebraMap R B)))
-    (g : Under.mk (CommRingCat.ofHom (algebraMap R B)) ⟶ Under.mk (CommRingCat.ofHom (algebraMap R D))) :
-    underToAlg (k ≫ g) = (underToAlg g).comp (underToAlg k) :=
-  AlgHom.ext fun _ => rfl
 
 end AffD
 p2m_reactivate "P2MW.S_CategoryTheory_Functor_nonempty_algEquiv_tensorProduct_right_of_corepresentableBy_of_corepresents_under.AffDescBridge P2MW.S_CategoryTheory_Functor_nonempty_algEquiv_tensorProduct_right_of_corepresentableBy_of_corepresents_under.AffD"

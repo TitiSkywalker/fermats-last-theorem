@@ -146,14 +146,6 @@ private theorem _root_.ValuationSubring.under_int_primeBelow (hp : p.Prime) (hA 
   exact A.natCast_mem_primeBelow L hA
 
 p2m_export "ValuationSubring" "under_int_primeBelow"
-theorem primeBelow_liesOver (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    (A.primeBelow L).LiesOver (Ideal.span {(p : ℤ)}) :=
-  ⟨(A.under_int_primeBelow L hp hA).symm⟩
-
-theorem isMaximal_primeBelow [FiniteDimensional ℚ L] (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    (A.primeBelow L).IsMaximal :=
-  (A.primeBelow_isPrime L).isMaximal (A.primeBelow_ne_bot L hp hA)
-
 end Integers
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois.B6Inertia"
 
@@ -266,34 +258,6 @@ private theorem _root_.ValuationSubring.adicValuation_natCast_eq_exp_neg_ramific
 
 p2m_export "ValuationSubring" "adicValuation_natCast_eq_exp_neg_ramificationIdx"
 
-theorem dvd_ramificationIdx_of_valuation_pow_eq (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (z : L) {m a : ℕ} (hm : 0 < m) (hcop : Nat.Coprime a m)
-    (hval : A.valuation (algebraMap L (AlgebraicClosure ℚ) z) ^ m =
-      A.valuation (p : AlgebraicClosure ℚ) ^ a) :
-    m ∣ Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) := by
-  set e := Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) with he
-  set w := (A.heightOneSpectrumBelow L hp hA).valuation L with hw
-  have hequiv := A.isEquiv_valuation_comap_adicValuation L hp hA
-
-  have hval' : w (z ^ m) = w ((p : L) ^ a) := by
-    refine (hequiv.eq_iff).mp ?_
-    simp only [Valuation.comap_apply, map_pow, map_natCast]
-    exact hval
-  rw [map_pow, map_pow, hw, A.adicValuation_natCast_eq_exp_neg_ramificationIdx L hp hA,
-    ← he, ← WithZero.exp_nsmul] at hval'
-  have hz0 : (A.heightOneSpectrumBelow L hp hA).valuation L z ≠ 0 := by
-    intro h0
-    rw [h0, zero_pow hm.ne'] at hval'
-    exact WithZero.exp_ne_zero hval'.symm
-  rw [← WithZero.exp_log hz0, ← WithZero.exp_nsmul, WithZero.exp_inj, nsmul_eq_mul, nsmul_eq_mul,
-    mul_neg] at hval'
-
-  have hdvd : (m : ℤ) ∣ (a : ℤ) * (e : ℤ) := by
-    rw [← dvd_neg, ← hval']
-    exact dvd_mul_right _ _
-  have hdvd' : m ∣ a * e := by exact_mod_cast hdvd
-  exact hcop.symm.dvd_of_dvd_mul_left hdvd'
-
 end Ramification
 p2m_reactivate "P2MW.S_ValuationSubring_exists_ideal_ringOfIntegers_inertia_eq_map_restrictNormalHom_of_isGalois.B6Inertia"
 
@@ -343,12 +307,6 @@ private theorem _root_.ValuationSubring.mem_center_iff {b : integralClosure ℤ 
 
 p2m_export "ValuationSubring" "mem_center_iff"
 scoped instance center_isPrime : A.center.IsPrime := Ideal.IsPrime.comap _
-
-theorem natCast_mem_center (hA : A.LiesOverPrime p) :
-    (p : integralClosure ℤ (AlgebraicClosure ℚ)) ∈ A.center := by
-  rw [mem_center_iff, ← mem_nonunits_iff]
-  simp at hA ⊢
-  exact hA
 
 private theorem _root_.ValuationSubring.valuation_eq_one_of_notMem_center {s : integralClosure ℤ (AlgebraicClosure ℚ)}
     (hs : s ∉ A.center) : A.valuation s = 1 :=

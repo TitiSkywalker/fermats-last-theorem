@@ -45,15 +45,8 @@ theorem coords_injective {W : WeierstrassCurve L} : Function.Injective (coords (
     obtain ⟨rfl, rfl⟩ := hPQ
     rfl
 
-theorem coords_eq_of_heq {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) {P : W₁.toAffine.Point} {Q : W₂.toAffine.Point}
-    (h : HEq P Q) : coords P = coords Q := by
-  subst e; rw [eq_of_heq h]
-
 def castPt {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) : W₁.toAffine.Point ≃+ W₂.toAffine.Point := by
   subst e; exact AddEquiv.refl _
-
-theorem heq_castPt {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) (P : W₁.toAffine.Point) : HEq P (castPt e P) := by
-  subst e; rfl
 
 theorem castPt_eq_iff_heq {W₁ W₂ : WeierstrassCurve L} (e : W₁ = W₂) (P : W₁.toAffine.Point) (Q : W₂.toAffine.Point) :
     castPt e P = Q ↔ HEq P Q := by

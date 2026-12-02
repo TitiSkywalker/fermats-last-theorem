@@ -100,18 +100,6 @@ theorem isInftySide_frickeInvolutionBar_smul_iff_mc (W : Place (AlgebraicClosure
     geomAut_atkinLehnerInvolutionFull_one_eq_frickeInvolutionBar q
   rwa [hw] at h
 
-theorem isZeroSide_frickeInvolutionBar_smul_iff_mc (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) :
-    P.IsZeroSide (frickeInvolutionBar (1 * q) • W) ↔ P.IsInftySide W := by
-  have h := ProlongationTuple.isZeroSide_atkinLehnerBar_smul_iff P
-    (fun hd => (Fact.out : q.Prime).ne_one (Nat.dvd_one.mp hd)) W
-  rw [isInftySide_tuple_iff_mc, isZeroSide_tuple_iff_mc] at h
-  have hw : ProlongationTuple.atkinLehnerBar 1 q = frickeInvolutionBar (1 * q) :=
-    geomAut_atkinLehnerInvolutionFull_one_eq_frickeInvolutionBar q
-  rwa [hw] at h
-
-theorem isCuspidal_of_isInftySide_mc {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))}
-    (h : P.IsInftySide W) : P.IsCuspidal W := h.1
-
 theorem not_fixed_redFst_of_isStrictTypeTwo_mc {W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))}
     (h : P.IsStrictTypeTwo W) :
     frobOnPlacesGeomLevel k 1 data hKr (frobOnPlacesGeomLevel k 1 data hKr (P.redFst W)) ≠ P.redFst W :=

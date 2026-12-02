@@ -863,9 +863,6 @@ def phi1 : Bint fm →+* LaurentSeries k :=
 def phi2 : Bint fm →+* LaurentSeries k :=
   (coeffRed A.toSubring red).comp (((coeLL fm).comp (Bint fm).subtype).codRestrict _ fun y => y.2)
 
-theorem phi1_apply (y : Bint fm) :
-    phi1 fm y = ((fm.piInf y : modularFunctionFieldC k N) : LaurentSeries k) := rfl
-
 theorem phi2_apply (y : Bint fm) :
     phi2 fm y = coeffRed A.toSubring red ⟨coeLL fm y, y.2⟩ := rfl
 

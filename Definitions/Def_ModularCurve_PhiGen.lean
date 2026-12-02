@@ -129,9 +129,6 @@ theorem evalAtJqN_def : evalAtJqN N = (Polynomial.aeval (R := ℤ) (jqN N)).toRi
 
 theorem evalAtJ_def : evalAtJ = (Polynomial.aeval (R := ℤ) jq).toRingHom := rfl
 
-theorem evalAtJqN_one : evalAtJqN 1 = evalAtJ := by
-  rw [evalAtJqN_def, evalAtJ_def, jqN_one]
-
 end EvalAtJqN
 
 section Symmetry
@@ -264,9 +261,6 @@ theorem phiProd_natDegree (conj : Fin (ℓ + 1) → LaurentSeries K) :
     (phiProd ℓ conj).natDegree = ℓ + 1 := by
   rw [phiProd, natDegree_prod_of_monic _ _ fun i _ => monic_X_sub_C _]
   simp
-
-theorem phiProd_ne_zero (conj : Fin (ℓ + 1) → LaurentSeries K) : phiProd ℓ conj ≠ 0 :=
-  (phiProd_monic ℓ conj).ne_zero
 
 theorem phiProd_eval_conj (conj : Fin (ℓ + 1) → LaurentSeries K) (i : Fin (ℓ + 1)) :
     (phiProd ℓ conj).eval (conj i) = 0 := by

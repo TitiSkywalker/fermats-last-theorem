@@ -53,16 +53,6 @@ namespace E142P3
 
 universe u
 
-theorem exists_opens_smooth_of_iso {X Y S : Scheme.{u}} (w : X ≅ Y) (fX : X ⟶ S) (fY : Y ⟶ S)
-    (hw : w.hom ≫ fY = fX) (z : X) (U : X.Opens) (hzU : z ∈ U) (hU : Smooth (U.ι ≫ fX)) :
-    ∃ V : Y.Opens, w.hom.base z ∈ V ∧ Smooth (V.ι ≫ fY) := by
-  refine ⟨w.hom ''ᵁ U, ⟨z, hzU, rfl⟩, ?_⟩
-  have : (w.hom ''ᵁ U).ι ≫ fY = (w.hom.isoImage U).inv ≫ (U.ι ≫ fX) := by
-    rw [← hw, ← Scheme.Hom.isoImage_inv_ι w.hom U]
-    simp only [Category.assoc]
-  rw [this]
-  exact (MorphismProperty.cancel_left_of_respectsIso @Smooth _ _).mpr hU
-
 theorem exists_point_of_bijective {B B' : CommRingCat.{u}} (e : B ⟶ B')
     (hbij : Function.Bijective e.hom) {Y Z : Scheme.{u}}
     (ι : Spec B ⟶ Z) (ι' : Spec B' ⟶ Y) (v : Y ⟶ Z)

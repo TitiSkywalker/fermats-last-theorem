@@ -137,23 +137,6 @@ theorem two_phi_sub (e : Fin m) (j : Fin (w e - 1)) :
       rw [h1, h2, h3]; ring
   · intro h; exact absurd (Finset.mem_univ j) h
 
-theorem phi_last (e : Fin m) (hmass : ∑ i : Fin (w e - 1), M ⟨e, i⟩ = 0)
-    (hmom : ∑ i : Fin (w e - 1), (((i : ℕ) : ℤ) + 1) * M ⟨e, i⟩ = 0) (j : ℤ) (hj : (w e : ℤ) - 2 ≤ j) :
-    phi w M e j = 0 := by
-  unfold phi
-  rw [neg_eq_zero]
-  have : ∑ i : Fin (w e - 1), max (j - (i : ℕ)) 0 * M ⟨e, i⟩ = ∑ i : Fin (w e - 1), (j - (i : ℕ)) * M ⟨e, i⟩ := by
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have hi := i.2
-    rw [max_eq_left (by omega)]
-  rw [this]
-  have : ∑ i : Fin (w e - 1), (j - (i : ℕ)) * M ⟨e, i⟩ =
-      (j + 1) * ∑ i : Fin (w e - 1), M ⟨e, i⟩ - ∑ i : Fin (w e - 1), (((i : ℕ) : ℤ) + 1) * M ⟨e, i⟩ := by
-    rw [Finset.mul_sum, ← Finset.sum_sub_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    ring
-  rw [this, hmass, hmom]; ring
-
 end Potential
 
 section Evaluate
@@ -180,112 +163,6 @@ theorem ends_snd_of_ne (e : Fin m) (t : Fin (w e)) (h : (t : ℕ) + 1 ≠ w e) :
 @[scoped simp] theorem pot_inl (i : Fin n) : pot n w M (Sum.inl i) = 0 := rfl
 
 @[scoped simp] theorem pot_inr (e : Fin m) (k : Fin (w e - 1)) : pot n w M (Sum.inr ⟨e, k⟩) = phi w M e (k : ℕ) := rfl
-
-theorem lapSum_pot_inl (hmass : ∀ e, ∑ i : Fin (w e - 1), M ⟨e, i⟩ = 0)
-    (hmom : ∀ e, ∑ i : Fin (w e - 1), (((i : ℕ) : ℤ) + 1) * M ⟨e, i⟩ = 0) (i : Fin n) :
-    (∑ u, pot n w M u • lap n w src tgt u) (Sum.inl i) = 0 := by
-  classical
-  rw [lapSum_apply]
-  refine Finset.sum_eq_zero fun ε _ => ?_
-  obtain ⟨e, t⟩ := ε
-  have hA : (if (ends n w src tgt ⟨e, t⟩).1 = Sum.inl i then
-      pot n w M (Sum.inl i) - pot n w M (ends n w src tgt ⟨e, t⟩).2 else 0) = 0 := by
-    by_cases h0 : (t : ℕ) = 0
-    · have h2 : pot n w M (ends n w src tgt ⟨e, t⟩).2 = 0 := by
-        by_cases h1 : (t : ℕ) + 1 = w e
-        · rw [ends_snd_of_eq n w src tgt e t h1]; rfl
-        · rw [ends_snd_of_ne n w src tgt e t h1, pot_inr]
-          simp only [h0, Nat.cast_zero]
-          exact phi_zero w M e
-      rw [h2, pot_inl, sub_self, ite_self]
-    · rw [ends_fst_of_ne_zero n w src tgt e t h0, if_neg (by simp)]
-  have hB : (if (ends n w src tgt ⟨e, t⟩).2 = Sum.inl i then
-      pot n w M (Sum.inl i) - pot n w M (ends n w src tgt ⟨e, t⟩).1 else 0) = 0 := by
-    by_cases h1 : (t : ℕ) + 1 = w e
-    · have h2 : pot n w M (ends n w src tgt ⟨e, t⟩).1 = 0 := by
-        by_cases h0 : (t : ℕ) = 0
-        · rw [ends_fst_of_eq_zero n w src tgt e t h0]; rfl
-        · rw [ends_fst_of_ne_zero n w src tgt e t h0, pot_inr]
-          exact phi_last w M e (hmass e) (hmom e) _ (by push_cast; omega)
-      rw [h2, pot_inl, sub_self, ite_self]
-    · rw [ends_snd_of_ne n w src tgt e t h1, if_neg (by simp)]
-  rw [hA, hB, add_zero]
-
-theorem lapSum_pot_inr (hmass : ∀ e, ∑ i : Fin (w e - 1), M ⟨e, i⟩ = 0)
-    (hmom : ∀ e, ∑ i : Fin (w e - 1), (((i : ℕ) : ℤ) + 1) * M ⟨e, i⟩ = 0)
-    (e : Fin m) (j : Fin (w e - 1)) :
-    (∑ u, pot n w M u • lap n w src tgt u) (Sum.inr ⟨e, j⟩) = M ⟨e, j⟩ := by
-  classical
-  rw [lapSum_apply, Finset.sum_add_distrib]
-  have hj := j.2
-
-  have hT1 : ∑ ε : Σ e : Fin m, Fin (w e),
-      (if (ends n w src tgt ε).1 = Sum.inr ⟨e, j⟩ then
-        pot n w M (Sum.inr ⟨e, j⟩) - pot n w M (ends n w src tgt ε).2 else 0) =
-      phi w M e (j : ℕ) - phi w M e ((j : ℕ) + 1) := by
-    rw [Finset.sum_eq_single (⟨e, ⟨(j : ℕ) + 1, by omega⟩⟩ : Σ e : Fin m, Fin (w e))]
-    · have hne : (((⟨(j : ℕ) + 1, by omega⟩ : Fin (w e)) : ℕ)) ≠ 0 := by simp
-      rw [ends_fst_of_ne_zero n w src tgt e _ hne, if_pos (by simp), pot_inr]
-      congr 1
-      by_cases h1 : (j : ℕ) + 1 + 1 = w e
-      · rw [ends_snd_of_eq n w src tgt e _ (by simpa using h1)]
-        rw [pot_inl]
-        exact (phi_last w M e (hmass e) (hmom e) _ (by push_cast; omega)).symm
-      · rw [ends_snd_of_ne n w src tgt e _ (by simpa using h1), pot_inr]
-        simp
-    · rintro ⟨e', t'⟩ _ hne
-      rw [if_neg]
-      intro h
-      by_cases h0 : (t' : ℕ) = 0
-      · rw [ends_fst_of_eq_zero n w src tgt e' t' h0] at h
-        exact Sum.inl_ne_inr h
-      · rw [ends_fst_of_ne_zero n w src tgt e' t' h0] at h
-        have h' := Sum.inr_injective h
-        have he : e' = e := congrArg Sigma.fst h'
-        subst he
-        have ht : (t' : ℕ) - 1 = (j : ℕ) := by
-          have := congrArg (fun s : (Σ e : Fin m, Fin (w e - 1)) => (s.2 : ℕ)) h'
-          simpa using this
-        apply hne
-        congr 1
-        apply Fin.ext
-        simp only [Fin.val_mk]
-        omega
-    · intro h; exact absurd (Finset.mem_univ _) h
-
-  have hT2 : ∑ ε : Σ e : Fin m, Fin (w e),
-      (if (ends n w src tgt ε).2 = Sum.inr ⟨e, j⟩ then
-        pot n w M (Sum.inr ⟨e, j⟩) - pot n w M (ends n w src tgt ε).1 else 0) =
-      phi w M e (j : ℕ) - phi w M e ((j : ℕ) - 1) := by
-    rw [Finset.sum_eq_single (⟨e, ⟨(j : ℕ), by omega⟩⟩ : Σ e : Fin m, Fin (w e))]
-    · have hne : (((⟨(j : ℕ), by omega⟩ : Fin (w e)) : ℕ)) + 1 ≠ w e := by simp; omega
-      rw [ends_snd_of_ne n w src tgt e _ hne, if_pos (by simp), pot_inr]
-      congr 1
-      by_cases h0 : (j : ℕ) = 0
-      · rw [ends_fst_of_eq_zero n w src tgt e _ (by simpa using h0), pot_inl, h0]
-        simpa using (phi_neg_one w M e).symm
-      · rw [ends_fst_of_ne_zero n w src tgt e _ (by simpa using h0), pot_inr]
-        simp only [Fin.val_mk]
-        rw [Nat.cast_sub (by omega), Nat.cast_one]
-    · rintro ⟨e', t'⟩ _ hne
-      rw [if_neg]
-      intro h
-      by_cases h1 : (t' : ℕ) + 1 = w e'
-      · rw [ends_snd_of_eq n w src tgt e' t' h1] at h
-        exact Sum.inl_ne_inr h
-      · rw [ends_snd_of_ne n w src tgt e' t' h1] at h
-        have h' := Sum.inr_injective h
-        have he : e' = e := congrArg Sigma.fst h'
-        subst he
-        have ht : (t' : ℕ) = (j : ℕ) := by
-          have := congrArg (fun s : (Σ e : Fin m, Fin (w e - 1)) => (s.2 : ℕ)) h'
-          simpa using this
-        apply hne
-        congr 1
-        exact Fin.ext ht
-    · intro h; exact absurd (Finset.mem_univ _) h
-  rw [hT1, hT2, ← two_phi_sub w M e j]
-  ring
 
 end Evaluate
 

@@ -37,8 +37,6 @@ noncomputable def cov : (Spec (CommRingCat.of S)).OpenCover :=
       exact ⟨i, y, hy⟩)
     (fun i => IsOpenImmersion.of_isLocalization (r i))
 
-theorem cov_f (i : Fin k) : (cov r hr B).f i = Spec.map (CommRingCat.ofHom (algebraMap S (B i))) := rfl
-
 variable {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of S))
   {A' : Fin k → Scheme.{u}} (f' : ∀ i, A' i ⟶ Spec (CommRingCat.of (B i))) (g : ∀ i, A' i ⟶ A)
   (hg : ∀ i, IsPullback (g i) (f' i) f (Spec.map (CommRingCat.ofHom (algebraMap S (B i)))))

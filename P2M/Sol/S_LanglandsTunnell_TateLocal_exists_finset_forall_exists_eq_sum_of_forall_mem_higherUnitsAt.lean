@@ -224,9 +224,6 @@ def charHom {Q : Type*} [CommGroup Q] (θ : AddChar (Additive Q) ℂ) : Q →* �
   map_one' := θ.map_zero_eq_one
   map_mul' a c := θ.map_add_eq_mul (Additive.ofMul a) (Additive.ofMul c)
 
-theorem charHom_apply {Q : Type*} [CommGroup Q] (θ : AddChar (Additive Q) ℂ) (q : Q) :
-    charHom θ q = θ (Additive.ofMul q) := rfl
-
 def pullChar (P : Subgroup G) (θ : AddChar (Additive (G ⧸ P)) ℂ) : G →* ℂˣ :=
   (charHom θ).toHomUnits.comp (QuotientGroup.mk' P)
 

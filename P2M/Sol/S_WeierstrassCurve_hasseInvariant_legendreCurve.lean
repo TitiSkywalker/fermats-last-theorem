@@ -36,61 +36,6 @@ theorem eval_map_deuringPolynomial {R : Type*} [CommRing R] (q : ℕ) (t : R) :
       = ∑ i ∈ Finset.range ((q - 1) / 2 + 1), ((((q - 1) / 2).choose i : R)) ^ 2 * t ^ i := by
   simp [deuringPolynomial, Polynomial.map_sum, eval_finsetSum]
 
-theorem natCast_choose_prime_sub_one_eq_zero {R : Type*} [CommRing R] {q : ℕ} [hp : Fact q.Prime]
-    [CharP R q] {k : ℕ} (h1 : q - 1 < k) (h2 : k ≤ 2 * q - 2) :
-    ((k.choose (q - 1) : ℕ) : R) = 0 := by
-  rw [CharP.cast_eq_zero_iff R q]
-  have hq := hp.out.one_lt
-  exact hp.out.dvd_choose (by omega) (by omega) (by omega)
-
-theorem coeff_comp_C_mul_X_sub_C_of_charP {R : Type*} [CommRing R] {q : ℕ} [hp : Fact q.Prime]
-    [CharP R q] (P : R[X]) (hP : P.natDegree ≤ 2 * q - 2) (a r : R) :
-    (P.comp (C a * (X - C r))).coeff (q - 1) = a ^ (q - 1) * P.coeff (q - 1) := by
-  have hq := hp.out.one_lt
-  conv_lhs => rw [P.as_sum_range' (2 * q - 1) (by omega), sum_comp, finsetSum_coeff]
-  have hterm : ∀ i, ((monomial i (P.coeff i)).comp (C a * (X - C r))).coeff (q - 1)
-      = P.coeff i * (a ^ i * ((-r) ^ (i - (q - 1)) * (i.choose (q - 1) : R))) := by
-    intro i
-    rw [← C_mul_X_pow_eq_monomial, mul_comp, C_comp, pow_comp, X_comp, mul_pow, ← C_pow, coeff_C_mul,
-      coeff_C_mul, sub_eq_add_neg, ← C_neg, coeff_X_add_C_pow]
-  simp_rw [hterm]
-  rw [Finset.sum_eq_single (q - 1)]
-  · simp
-    ring
-  · intro i _ hi
-    rcases lt_or_gt_of_ne hi with hlt | hgt
-    · rw [Nat.choose_eq_zero_of_lt hlt]; simp
-    · by_cases hi2 : i ≤ 2 * q - 2
-      · rw [natCast_choose_prime_sub_one_eq_zero (R := R) hgt hi2]; simp
-      · have : P.coeff i = 0 := P.coeff_eq_zero_of_natDegree_lt (by omega)
-        rw [this]; simp
-  · intro h; exact absurd (Finset.mem_range.mpr (by omega)) h
-
-theorem eval_zero_map_deuringPolynomial' {R : Type*} [CommRing R] (q : ℕ) :
-    ((deuringPolynomial q).map (Int.castRingHom R)).eval 0 = 1 := by
-  rw [eval_map_deuringPolynomial, Finset.sum_range_succ']
-  simp
-
-theorem map_deuringPolynomial_ne_zero' {R : Type*} [CommRing R] [Nontrivial R] (q : ℕ) :
-    (deuringPolynomial q).map (Int.castRingHom R) ≠ 0 := fun h => by
-  have := eval_zero_map_deuringPolynomial' (R := R) q
-  rw [h, eval_zero] at this
-  exact zero_ne_one this
-
-theorem eval_one_map_deuringPolynomial_ne_zero' {K : Type*} [Field K] (q : ℕ) [hp : Fact q.Prime]
-    [CharP K q] : ((deuringPolynomial q).map (Int.castRingHom K)).eval 1 ≠ 0 := by
-  rw [eval_map_deuringPolynomial]
-  simp only [one_pow, mul_one, ← Nat.cast_pow, ← Nat.cast_sum, Nat.sum_range_choose_sq, Ne,
-    CharP.cast_eq_zero_iff K q]
-  intro h
-  have hq := hp.out.two_le
-  set m := (q - 1) / 2 with hm
-  have hdvd : (2 * m).choose m ∣ (2 * m).factorial :=
-    ⟨m.factorial * (2 * m - m).factorial, by
-      rw [← mul_assoc]; exact (Nat.choose_mul_factorial_mul_factorial (by omega)).symm⟩
-  have := (hp.out.dvd_factorial).mp (h.trans hdvd)
-  omega
-
 end Polynomial
 
 namespace WeierstrassCurve
@@ -127,38 +72,6 @@ theorem twoTorsionPolynomial_legendreCurve_toPoly :
   ring
 
 end invariants
-
-theorem isElliptic_legendreCurve_iff {K : Type*} [Field K] (t : K) (h2 : (2 : K) ≠ 0) :
-    (legendreCurve t).IsElliptic ↔ t ≠ 0 ∧ t ≠ 1 := by
-  have h16 : (16 : K) ≠ 0 := by
-    have : (16 : K) = 2 ^ 4 := by norm_num
-    rw [this]; exact pow_ne_zero _ h2
-  constructor
-  · intro h
-    have hΔ := (legendreCurve t).isUnit_Δ.ne_zero
-    rw [legendreCurve_Δ] at hΔ
-    refine ⟨?_, ?_⟩
-    · rintro rfl; simp at hΔ
-    · rintro rfl; simp at hΔ
-  · rintro ⟨h0, h1⟩
-    refine ⟨?_⟩
-    rw [legendreCurve_Δ, isUnit_iff_ne_zero]
-    exact mul_ne_zero (mul_ne_zero h16 (pow_ne_zero _ h0)) (pow_ne_zero _ (sub_ne_zero.mpr h1))
-
-theorem isElliptic_legendreCurve {K : Type*} [Field K] (t : K) (h2 : (2 : K) ≠ 0) (h0 : t ≠ 0)
-    (h1 : t ≠ 1) : (legendreCurve t).IsElliptic :=
-  (isElliptic_legendreCurve_iff t h2).mpr ⟨h0, h1⟩
-
-theorem j_legendreCurve {K : Type*} [Field K] (t : K) [(legendreCurve t).IsElliptic] :
-    (legendreCurve t).j = ModularCurve.legendreJ t := by
-  have hΔ := (legendreCurve t).isUnit_Δ.ne_zero
-  rw [legendreCurve_Δ] at hΔ
-  have h16 : (16 : K) ≠ 0 := fun h => hΔ (by simp [h])
-  have h0 : t ≠ 0 := fun h => hΔ (by simp [h])
-  have h1 : t - 1 ≠ 0 := fun h => hΔ (by simp [h])
-  rw [j, Units.val_inv_eq_inv_val, coe_Δ', legendreCurve_Δ, legendreCurve_c₄, ModularCurve.legendreJ]
-  field_simp
-  ring
 
 theorem hasseInvariant_legendreCurve' {R : Type*} [CommRing R] {q : ℕ} (hq : Odd q) (t : R) :
     (legendreCurve t).hasseInvariant q

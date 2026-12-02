@@ -130,38 +130,6 @@ section Assemble
 
 variable {T' T : Type u} [CommRing T'] [CommRing T]
 
-theorem isPullback_prodMap {S S' A A₀ : Scheme.{u}} (s : S ⟶ S') (f : A ⟶ S') (f₀ : A₀ ⟶ S) (g : A₀ ⟶ A)
-    (hg : IsPullback g f₀ f s)
-    (w : (pullback.fst f₀ f₀ ≫ g) ≫ f = (pullback.snd f₀ f₀ ≫ g) ≫ f) :
-    IsPullback (pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g) w)
-      (pullback.fst f₀ f₀ ≫ f₀) (pullback.fst f f ≫ f) s := by
-  refine IsPullback.of_isLimit' ⟨?_⟩ (PullbackCone.IsLimit.mk _ (fun c => ?_) (fun c => ?_) (fun c => ?_)
-    (fun c m h₁ h₂ => ?_))
-  · rw [← Category.assoc, pullback.lift_fst, Category.assoc, hg.w, Category.assoc]
-  · exact pullback.lift
-      (hg.lift (c.fst ≫ pullback.fst f f) c.snd (by rw [Category.assoc]; exact c.condition))
-      (hg.lift (c.fst ≫ pullback.snd f f) c.snd
-        (by rw [Category.assoc, ← pullback.condition]; exact c.condition))
-      (by rw [hg.lift_snd, hg.lift_snd])
-  · apply pullback.hom_ext
-    · rw [Category.assoc, pullback.lift_fst, ← Category.assoc, pullback.lift_fst, hg.lift_fst]
-    · rw [Category.assoc, pullback.lift_snd, ← Category.assoc, pullback.lift_snd, hg.lift_fst]
-  · change _ ≫ pullback.fst f₀ f₀ ≫ f₀ = c.snd
-    rw [← Category.assoc, pullback.lift_fst, hg.lift_snd]
-  · apply pullback.hom_ext
-    · rw [pullback.lift_fst]
-      apply hg.hom_ext
-      · rw [hg.lift_fst, Category.assoc, ← pullback.lift_fst (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g) w,
-          ← Category.assoc, h₁]
-      · rw [hg.lift_snd, Category.assoc]
-        exact h₂
-    · rw [pullback.lift_snd]
-      apply hg.hom_ext
-      · rw [hg.lift_fst, Category.assoc, ← pullback.lift_snd (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g) w,
-          ← Category.assoc, h₁]
-      · rw [hg.lift_snd, Category.assoc, ← pullback.condition]
-        exact h₂
-
 theorem chart_lifts (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
     {P P₀ A : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of T')) (p₀ : P₀ ⟶ Spec (CommRingCat.of T))
     (G : P₀ ⟶ P) (hG : IsPullback G p₀ p (Spec.map (CommRingCat.ofHom π)))
@@ -189,47 +157,6 @@ theorem chart_lifts (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsN
   refine ⟨ι, a, c, hc, fun i => ?_⟩
   obtain ⟨x, hx1, hx2⟩ := hx i
   exact lift_basicOpen π hπ hker p p₀ G hG f μ Q hQ εQ hεQ (a i) x hx1 hx2
-
-theorem cover_lifts (π : T' →+* T) (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    {P P₀ A : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of T')) (p₀ : P₀ ⟶ Spec (CommRingCat.of T))
-    (G : P₀ ⟶ P) (hG : IsPullback G p₀ p (Spec.map (CommRingCat.ofHom π)))
-    (f : A ⟶ Spec (CommRingCat.of T')) [Smooth f] (μ : P₀ ⟶ A)
-    (hμ : μ ≫ f = p₀ ≫ Spec.map (CommRingCat.ofHom π)) [CompactSpace ↥P] :
-    ∃ (𝒲 : P.OrderedAffineCover) (m : ∀ i : 𝒲.ι, (↑(𝒲.U i) : Scheme.{u}) ⟶ A),
-      (∀ i, m i ≫ f = (𝒲.U i).ι ≫ p) ∧ (∀ i, G ∣_ (𝒲.U i) ≫ m i = (G ⁻¹ᵁ (𝒲.U i)).ι ≫ μ) := by
-  classical
-
-  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun U : P.affineOpens => ((U : P.Opens) : Set P))
-    (fun U => (U : P.Opens).isOpen) (by
-      intro x _
-      have hx : x ∈ (⨆ U : P.affineOpens, (U : P.Opens)) := by
-        rw [iSup_affineOpens_eq_top]; trivial
-      obtain ⟨U, hU⟩ := TopologicalSpace.Opens.mem_iSup.mp hx
-      exact Set.mem_iUnion.mpr ⟨U, hU⟩)
-
-  have chart := fun j : ↥t =>
-    chart_lifts π hπ hker p p₀ G hG f μ hμ (j.1 : P.Opens) j.1.2
-  choose ιj a c hc mdata using chart
-  choose m hm1 hm2 using mdata
-
-  let I : Type u := Σ j : ↥t, ↥(c j).support
-  letI : LinearOrder I := LinearOrder.lift' (Fintype.equivFin I) (Fintype.equivFin I).injective
-  have hcov : ⨆ i : I, P.basicOpen (a i.1 i.2.1) = ⊤ := by
-    rw [← top_le_iff]
-    intro x _
-    obtain ⟨j₀, hj₀, hxj⟩ : ∃ j ∈ t, x ∈ ((j : P.Opens) : Set P) := by
-      simpa only [Set.mem_iUnion, exists_prop] using ht (Set.mem_univ x)
-    let j : ↥t := ⟨j₀, hj₀⟩
-    have hS : Ideal.span ((fun k => a j k) '' (↑(c j).support : Set (ιj j))) = ⊤ := by
-      rw [Ideal.eq_top_iff_one, ← hc j, Finsupp.sum]
-      exact Submodule.sum_mem _ fun k hk => Submodule.smul_mem _ _ (Submodule.subset_span ⟨k, hk, rfl⟩)
-    have hQeq := (j₀.2.iSup_basicOpen_eq_self_iff).mpr hS
-    have hxQ : x ∈ ⨆ s : ↥((fun k => a j k) '' (↑(c j).support : Set (ιj j))), P.basicOpen (s : Γ(P, j₀)) := by
-      rw [hQeq]; exact hxj
-    obtain ⟨⟨_, k, hk, rfl⟩, hxk⟩ := TopologicalSpace.Opens.mem_iSup.mp hxQ
-    exact TopologicalSpace.Opens.mem_iSup.mpr ⟨⟨j, ⟨k, hk⟩⟩, hxk⟩
-  exact ⟨Scheme.OrderedAffineCover.mk I (fun i => P.basicOpen (a i.1 i.2.1)) (fun i => i.1.1.2.basicOpen _) hcov,
-    fun i => m i.1 i.2.1, fun i => hm1 i.1 i.2.1, fun i => hm2 i.1 i.2.1⟩
 
 end Assemble
 

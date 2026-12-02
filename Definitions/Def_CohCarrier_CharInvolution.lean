@@ -56,10 +56,6 @@ theorem charInvolution_charInvolution (R : Type*) [Semiring R] [Module R A] (φ 
     (Additive.ofMul (jConjGammaH M H (Additive.toMul γ)))))) = φ γ
   rw [toMul_ofMul, jConjGammaH_jConjGammaH, ofMul_toMul]
 
-theorem charInvolution_comp_charInvolution (R : Type*) [Semiring R] [Module R A] :
-    charInvolution M H A R ∘ₗ charInvolution M H A R = LinearMap.id :=
-  LinearMap.ext (charInvolution_charInvolution M H A R)
-
 end Level
 
 end CohCarrier

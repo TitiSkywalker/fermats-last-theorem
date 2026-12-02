@@ -22,22 +22,6 @@ variable {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime]
 section PS
 variable {σ : Type v}
 
-theorem mem_span_C_iff (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) (f : MvPowerSeries σ 𝓞) :
-    f ∈ Ideal.span {(p : MvPowerSeries σ 𝓞)} ↔ ∀ μ, coeff μ f ∈ Ideal.span {(p : 𝓞)} := by
-  constructor
-  · intro hf μ
-    obtain ⟨g, rfl⟩ := Ideal.mem_span_singleton'.1 hf
-    rw [show (p : MvPowerSeries σ 𝓞) = C (p : 𝓞) from (map_natCast (C (σ := σ) (R := 𝓞)) p).symm,
-      coeff_mul_C]
-    exact Ideal.mem_span_singleton'.2 ⟨coeff μ g, rfl⟩
-  · intro hf
-    choose g hg using fun μ => Ideal.mem_span_singleton'.1 (hf μ)
-    refine Ideal.mem_span_singleton'.2 ⟨(fun μ => g μ : MvPowerSeries σ 𝓞), ?_⟩
-    ext μ
-    rw [show (p : MvPowerSeries σ 𝓞) = C (p : 𝓞) from (map_natCast (C (σ := σ) (R := 𝓞)) p).symm,
-      coeff_mul_C]
-    exact hg μ
-
 theorem mem_span_natCast_pow_iff (s : ℕ) (f : MvPowerSeries σ 𝓞) :
     f ∈ Ideal.span {(p : MvPowerSeries σ 𝓞) ^ s} ↔ ∀ μ, coeff μ f ∈ Ideal.span {(p : 𝓞) ^ s} := by
   have hC : (p : MvPowerSeries σ 𝓞) ^ s = C ((p : 𝓞) ^ s) := by
@@ -62,28 +46,6 @@ theorem natCast_mem_nonZeroDivisors (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) :
   have := congrArg (coeff μ) hf
   rw [coeff_mul_C, coeff_zero] at this
   simpa using (mem_nonZeroDivisors_iff_right.1 hp) _ this
-
-theorem isReduced_quotient (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) [Algebra 𝓞 (ZMod p)]
-    (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)}) :
-    IsReduced (MvPowerSeries σ 𝓞 ⧸ Ideal.span {(p : MvPowerSeries σ 𝓞)}) := by
-  refine ⟨fun x ⟨k, hk⟩ => ?_⟩
-  obtain ⟨f, rfl⟩ := Ideal.Quotient.mk_surjective x
-  rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem] at hk
-  rw [Ideal.Quotient.eq_zero_iff_mem, mem_span_C_iff p hp]
-  intro μ
-
-  have hmap : MvPowerSeries.map (algebraMap 𝓞 (ZMod p)) (f ^ k) = 0 := by
-    ext ν
-    rw [coeff_map, coeff_zero]
-    have := (mem_span_C_iff p hp _).1 hk ν
-    rw [← hker] at this
-    exact this
-  rw [map_pow] at hmap
-  have h0 : MvPowerSeries.map (algebraMap 𝓞 (ZMod p)) f = 0 := IsReduced.eq_zero _ ⟨k, hmap⟩
-  have := congrArg (coeff μ) h0
-  rw [coeff_map, coeff_zero] at this
-  rw [← hker]
-  exact this
 
 theorem exists_le_degree_eq [DecidableEq σ] : ∀ (E : ℕ) (μ : σ →₀ ℕ), E ≤ μ.degree → ∃ ν : σ →₀ ℕ, ν ≤ μ ∧ ν.degree = E
   | 0, μ, _ => ⟨0, by simp, by simp⟩
@@ -196,20 +158,6 @@ theorem mem_span_pow_of_pow_mul_mem (hpR : (p : 𝓞) ∈ nonZeroDivisors 𝓞) 
   have h0 : (p : 𝓞) ^ K * (b * (p : 𝓞) ^ (e - K) - a) = 0 := by
     rw [mul_sub, sub_eq_zero, ← hb, mul_comm ((p : 𝓞) ^ K), mul_assoc, ← pow_add, Nat.sub_add_cancel hKe]
   exact sub_eq_zero.1 ((mem_nonZeroDivisors_iff.1 (pow_mem hpR K)).1 _ h0)
-
-theorem mem_span_pow_of_natCast_mul_mem {u : ℕ} (hu : ¬ p ∣ u) {a : 𝓞} {e : ℕ}
-    (h : (u : 𝓞) * a ∈ Ideal.span {(p : 𝓞) ^ e}) : a ∈ Ideal.span {(p : 𝓞) ^ e} := by
-  have hcop : IsCoprime (u : ℤ) ((p : ℤ) ^ e) :=
-    Nat.isCoprime_iff_coprime.2 (Nat.Coprime.pow_right e ((Nat.Prime.coprime_iff_not_dvd hp.out).2 hu).symm)
-  obtain ⟨x, y, hxy⟩ := hcop
-  have h1 : ((x : 𝓞) * (u : 𝓞) + (y : 𝓞) * (p : 𝓞) ^ e) = 1 := by
-    have := congrArg (Int.castRingHom 𝓞) hxy
-    simpa using this
-  have : a = (x : 𝓞) * ((u : 𝓞) * a) + (p : 𝓞) ^ e * ((y : 𝓞) * a) := by
-    calc a = ((x : 𝓞) * (u : 𝓞) + (y : 𝓞) * (p : 𝓞) ^ e) * a := by rw [h1, one_mul]
-      _ = _ := by ring
-  rw [this]
-  exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ h) (Ideal.mul_mem_right _ _ (Ideal.mem_span_singleton_self _))
 
 omit hp in
 theorem natCast_mul_coeff_mem (φi : MvPowerSeries (Fin d) 𝓞)

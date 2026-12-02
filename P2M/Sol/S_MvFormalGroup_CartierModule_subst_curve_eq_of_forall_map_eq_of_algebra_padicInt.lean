@@ -78,29 +78,11 @@ theorem trunc_map_congr {B : Type*} [CommRing B] (φ : A →+* B) {K : ℕ} {f g
     (h : trunc K f = trunc K g) : trunc K (PowerSeries.map φ f) = trunc K (PowerSeries.map φ g) :=
   trunc_eq_of_coeff_eq fun k hk => by rw [coeff_map, coeff_map, coeff_eq_of_trunc_eq h hk]
 
-theorem trunc_subst_X_pow_congr {n : ℕ} (hn : 0 < n) {K : ℕ} {f g : A⟦X⟧} (h : trunc K f = trunc K g) :
-    trunc K (f.subst (X ^ n : A⟦X⟧)) = trunc K (g.subst (X ^ n : A⟦X⟧)) :=
-  trunc_eq_of_coeff_eq fun k hk => by
-    rw [coeff_subst_X_pow hn.ne', coeff_subst_X_pow hn.ne']
-    split_ifs with hd
-    · rw [coeff_eq_of_trunc_eq h (lt_of_le_of_lt (Nat.div_le_self k n) hk)]
-    · rfl
-
 end Trunc
 
 section Scaled
 
 variable {A : Type*} [CommRing A] [Algebra ℤ_[p] A]
-
-theorem scaled_zero (z : A) : scaled p 0 z = 1 := by
-  ext k
-  rw [coeff_scaled, coeff_one]
-  rcases Nat.eq_zero_or_pos k with rfl | hk
-  · rw [if_pos (dvd_refl 0), if_pos rfl, Nat.zero_div, coeff_zero_eq_constantCoeff_apply,
-      constantCoeff_series, map_one, pow_zero, mul_one]
-  · rw [if_neg, if_neg hk.ne']
-    rintro ⟨c, hc⟩
-    omega
 
 theorem coeff_scaled_self {M : ℕ} (hM : 0 < M) (z : A) : coeff M (scaled p M z) = z := by
   rw [coeff_scaled, if_pos (dvd_refl M), Nat.div_self hM, coeff_one_series, map_one, one_mul, pow_one]
@@ -152,21 +134,6 @@ theorem scaled_mul_left {n : ℕ} (hn : 0 < n) (M : ℕ) (z : A) :
     intro h
     exact hnk (dvd_trans (dvd_mul_right n M) h)
 
-theorem map_scaled' {B : Type*} [CommRing B] [Algebra ℤ_[p] B] (φ : A →+* B)
-    (hφ : ∀ r, φ (algebraMap ℤ_[p] A r) = algebraMap ℤ_[p] B r) (q : ℕ) (z : A) :
-    PowerSeries.map φ (scaled p q z) = scaled p q (φ z) := by
-  ext k
-  rw [coeff_map, coeff_scaled, coeff_scaled]
-  split_ifs
-  · rw [map_mul, map_pow, hφ]
-  · exact map_zero _
-
-theorem map_prodSeries' {B : Type*} [CommRing B] [Algebra ℤ_[p] B] (φ : A →+* B)
-    (hφ : ∀ r, φ (algebraMap ℤ_[p] A r) = algebraMap ℤ_[p] B r) (z : ℕ → A) (N : ℕ) :
-    PowerSeries.map φ (prodSeries p z N) = prodSeries p (fun m => φ (z m)) N := by
-  rw [prodSeries, prodSeries, map_prod]
-  exact Finset.prod_congr rfl fun m _ => map_scaled' p φ hφ _ _
-
 theorem prodSeries_subst_X_pow (z : ℕ → A) (N : ℕ) {n : ℕ} (hn : 0 < n) :
     (prodSeries p z N).subst (X ^ n : A⟦X⟧) = ∏ m ∈ Finset.range N, scaled p (n * p ^ m) (z m) := by
   rw [prodSeries, ← coe_substAlgHom (HasSubst.X_pow hn.ne'), map_prod]
@@ -182,13 +149,7 @@ theorem coeff_prodSeries_of_le (z : ℕ → A) {N N' k : ℕ} (hN : N ≤ N') (h
   rw [← coeff_coe_trunc_of_lt (Nat.lt_succ_self k), ← trunc_mul_trunc, htr, Polynomial.coe_one,
     mul_one, coeff_coe_trunc_of_lt (Nat.lt_succ_self k)]
 
-theorem trunc_prodSeries_of_le (z : ℕ → A) {N N' : ℕ} (hN : N ≤ N') :
-    trunc N (prodSeries p z N') = trunc N (prodSeries p z N) :=
-  trunc_eq_of_coeff_eq fun k hk => coeff_prodSeries_of_le p z hN (lt_trans hk (Nat.lt_pow_self hp.out.one_lt))
-
 def eprod (z : ℕ → A) (K : ℕ) : A⟦X⟧ := ∏ M ∈ Finset.Ico 1 K, scaled p M (z M)
-
-theorem eprod_def (z : ℕ → A) (K : ℕ) : eprod p z K = ∏ M ∈ Finset.Ico 1 K, scaled p M (z M) := rfl
 
 theorem constantCoeff_eprod (z : ℕ → A) (K : ℕ) : constantCoeff (eprod p z K) = 1 := by
   rw [eprod, map_prod]
@@ -197,46 +158,6 @@ theorem constantCoeff_eprod (z : ℕ → A) (K : ℕ) : constantCoeff (eprod p z
 theorem eprod_succ (z : ℕ → A) {K : ℕ} (hK : 1 ≤ K) :
     eprod p z (K + 1) = eprod p z K * scaled p K (z K) := by
   rw [eprod, eprod, Finset.prod_Ico_succ_top hK]
-
-theorem eprod_one (z : ℕ → A) : eprod p z 1 = 1 := by
-  simp [eprod]
-
-theorem coeff_eprod_of_le (z : ℕ → A) {K K' k : ℕ} (hK : K ≤ K') (hk : k < K) :
-    coeff k (eprod p z K') = coeff k (eprod p z K) := by
-  have h1 : 1 ≤ K := by omega
-  rw [eprod, eprod, ← Finset.prod_Ico_consecutive _ h1 hK]
-  have htr : trunc (k + 1) (∏ M ∈ Finset.Ico K K', scaled p M (z M)) = 1 :=
-    trunc_prod_eq_one _ _ k fun M hM => trunc_scaled_eq_one p (z M) (lt_of_lt_of_le hk (Finset.mem_Ico.mp hM).1)
-  rw [← coeff_coe_trunc_of_lt (Nat.lt_succ_self k), ← trunc_mul_trunc, htr, Polynomial.coe_one, mul_one,
-    coeff_coe_trunc_of_lt (Nat.lt_succ_self k)]
-
-theorem trunc_eprod_of_le (z : ℕ → A) {K K' : ℕ} (hK : K ≤ K') :
-    trunc K (eprod p z K') = trunc K (eprod p z K) :=
-  trunc_eq_of_coeff_eq fun k hk => coeff_eprod_of_le p z hK hk
-
-theorem map_eprod {B : Type*} [CommRing B] [Algebra ℤ_[p] B] (φ : A →+* B)
-    (hφ : ∀ r, φ (algebraMap ℤ_[p] A r) = algebraMap ℤ_[p] B r) (z : ℕ → A) (K : ℕ) :
-    PowerSeries.map φ (eprod p z K) = eprod p (fun M => φ (z M)) K := by
-  rw [eprod, eprod, map_prod]
-  exact Finset.prod_congr rfl fun M _ => map_scaled' p φ hφ _ _
-
-theorem eq_of_forall_trunc_eprod_eq (c d : ℕ → A)
-    (h : ∀ K, trunc K (eprod p c K) = trunc K (eprod p d K)) : ∀ M, 0 < M → c M = d M := by
-  suffices H : ∀ N, ∀ M, M < N → 0 < M → c M = d M from fun M hM => H (M + 1) M (Nat.lt_succ_self M) hM
-  intro N
-  induction N with
-  | zero => intro M hM; omega
-  | succ N ih =>
-    intro M hMN hM
-    rcases Nat.lt_succ_iff_lt_or_eq.mp hMN with hlt | rfl
-    · exact ih M hlt hM
-    · have hcd : eprod p c M = eprod p d M :=
-        Finset.prod_congr rfl fun L hL => by
-          rw [ih L (Finset.mem_Ico.mp hL).2 (Finset.mem_Ico.mp hL).1]
-      have hK := coeff_eq_of_trunc_eq (h (M + 1)) (Nat.lt_succ_self M)
-      rw [eprod_succ p c hM, eprod_succ p d hM, coeff_mul_scaled_self p (constantCoeff_eprod p c M) hM,
-        coeff_mul_scaled_self p (constantCoeff_eprod p d M) hM, hcd] at hK
-      exact add_left_cancel hK
 
 end Scaled
 
@@ -316,9 +237,6 @@ theorem OrdGe.zero (n : ℕ) : OrdGe n (0 : A⟦X⟧) := fun d _ => map_zero _
 
 theorem OrdGe.mono {m n : ℕ} (h : m ≤ n) {f : A⟦X⟧} (hf : OrdGe n f) : OrdGe m f :=
   fun d hd => hf d (lt_of_lt_of_le hd h)
-
-theorem OrdGe.add {n : ℕ} {f g : A⟦X⟧} (hf : OrdGe n f) (hg : OrdGe n g) : OrdGe n (f + g) :=
-  fun d hd => by rw [map_add, hf d hd, hg d hd, add_zero]
 
 theorem OrdGe.sub {n : ℕ} {f g : A⟦X⟧} (hf : OrdGe n f) (hg : OrdGe n g) : OrdGe n (f - g) :=
   fun d hd => by rw [map_sub, hf d hd, hg d hd, sub_zero]
@@ -512,9 +430,6 @@ theorem ser_lsum {x y : ℕ → A⟦X⟧} (hx : OrdFam x) (hy : OrdFam y) : ser 
     rw [coeff_succ_ser, BigWittLaw.coeff_succ_mul (constantCoeff_ser x) (constantCoeff_ser y), lsum,
       BigWittLaw.subst_addFam (hasSubst_pairG hx hy)]
     simp only [pairG_zero, pairG_one, coeff_succ_ser]
-
-theorem OrdFam.lsum {x y : ℕ → A⟦X⟧} (hx : OrdFam x) (hy : OrdFam y) : OrdFam (lsum x y) :=
-  ordFam_of_sGraded_ser (by rw [ser_lsum hx hy]; exact hx.sGraded_ser.mul hy.sGraded_ser)
 
 private def _root_.PTypSol.lprod {ι : Type*} (ε : ι → ℕ → A⟦X⟧) (s : Finset ι) (k : ℕ) : A⟦X⟧ := coeff (k + 1) (∏ n ∈ s, ser (ε n))
 

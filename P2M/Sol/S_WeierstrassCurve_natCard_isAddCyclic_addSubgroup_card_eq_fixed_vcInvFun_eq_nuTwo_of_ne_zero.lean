@@ -117,14 +117,6 @@ theorem forall_exists_heq_iff_map_eq (γ : VariableChange L) (W : WeierstrassCur
   · intro hH T hT
     exact ⟨vcHom γ W hW T, by rw [← hH]; exact AddSubgroup.mem_map_of_mem _ hT, heq_vcHom γ W hW T⟩
 
-theorem exists_eq_some_of_xy_eq {W : WeierstrassCurve L} {Q : W.toAffine.Point} {x y : L}
-    (h : xy Q = some (x, y)) : ∃ h', Q = Point.some x y h' := by
-  rcases Q with _ | ⟨x', y', h'⟩
-  · exact absurd h (by simp [xy])
-  · simp only [xy, Option.some.injEq, Prod.mk.injEq] at h
-    obtain ⟨rfl, rfl⟩ := h
-    exact ⟨h', rfl⟩
-
 section Scalar
 
 variable {V : Type*} [AddCommGroup V]

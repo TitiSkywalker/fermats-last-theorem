@@ -125,9 +125,6 @@ noncomputable def c0 (hw : w.under (𝓞 E) ∉ T) :
       Additive.ofMul (g • toIntegerUnit E K hw u)
     rw [toIntegerUnit_ρ]⟩
 
-theorem c0_hom_apply (hw : w.under (𝓞 E) ∉ T) (u : NumberField.SUnits.sUnitsRep E K T) :
-    (c0 E K hw).hom u = Additive.ofMul (toIntegerUnit E K hw u) := rfl
-
 theorem res_j_comp_prG_eq (hw : w.under (𝓞 E) ∉ T)
     [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ]
     (prG : ∀ w : HeightOneSpectrum (𝓞 K),
@@ -210,30 +207,6 @@ theorem NumberField.SUnits.map_prG_map_sUnitsRep_eq_zero_of_under_not_mem_of_ram
 
   rw [OffS.map_subtype_map_id_apply, OffS.res_j_comp_prG_eq E K hw prG hprG j hj, OffS.map_comp_id_apply,
     Subsingleton.elim ((groupCohomology.map _ (OffS.c0 E K hw) 2).hom y) 0, map_zero]
-
-p2m_open_scoped "NumberField NumberField.SUnits" in
-
-theorem NumberField.SUnits.map_prG_above_map_sUnitsRep_eq_zero_of_not_mem_of_ramificationIdx_eq_one
-    (E K : Type) [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K] [IsGalois E K]
-    (T : Finset (HeightOneSpectrum (𝓞 E)))
-    (hunr : ∀ w : HeightOneSpectrum (𝓞 K), w.under (𝓞 E) ∉ T → (w.under (𝓞 E)).asIdeal.ramificationIdx' w.asIdeal = 1)
-
-    [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ]
-    (prG : ∀ w : HeightOneSpectrum (𝓞 K),
-      Rep.res (NumberField.PlaceDecomp.decomp E K w).subtype (Rep.ofMulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ) ⟶
-        Rep.ofMulDistribMulAction (↥(NumberField.PlaceDecomp.decomp E K w)) (w.adicCompletion K)ˣ)
-    (hprG : ∀ (w : HeightOneSpectrum (𝓞 K)) (x : (AdeleRing (𝓞 K) K)ˣ), (prG w).hom (Additive.ofMul x) = Additive.ofMul (finPart w x))
-
-    (j : NumberField.SUnits.sUnitsRep E K T ⟶ Rep.ofMulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ)
-    (hj : ∀ y, Additive.toMul (j.hom y) =
-      Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) (NumberField.SUnits.val E K T y))
-    (y : groupCohomology (NumberField.SUnits.sUnitsRep E K T) 2)
-    (v : HeightOneSpectrum (𝓞 E)) (hv : v ∉ T) :
-    (groupCohomology.map (NumberField.PlaceDecomp.decomp E K (NumberField.PlaceAbove.above E K v)).subtype
-        (prG (NumberField.PlaceAbove.above E K v)) 2).hom
-      ((groupCohomology.map (MonoidHom.id (K ≃ₐ[E] K)) j 2).hom y) = 0 := by
-  exact NumberField.SUnits.map_prG_map_sUnitsRep_eq_zero_of_under_not_mem_of_ramificationIdx_eq_one E K T hunr prG hprG j hj y
-    (NumberField.PlaceAbove.above E K v) (by rwa [NumberField.SUnits.under_above])
 
 end BetaGeneric
 

@@ -55,9 +55,6 @@ theorem one_mem_strictPeriods : (1 : ℝ) ∈ (Γ M H).strictPeriods := by
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem T_mem_GammaH]
   exact AddSubgroup.mem_zmultiples _
 
-theorem isCusp_infty : IsCusp OnePoint.infty (Γ M H) :=
-  Subgroup.isCusp_of_mem_strictPeriods one_pos one_mem_strictPeriods
-
 theorem mem_GammaH_of_unitsMap_eq {R : ℕ} (hR : R ∣ M)
     (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap hR u = 1 → u ∈ H)
     {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma0 M) {u : (ZMod M)ˣ} (hu : u ∈ H)
@@ -88,20 +85,6 @@ theorem unitsMap_gamma0Units {R : ℕ} [NeZero R] (hR : R ∣ M) (σ : Gamma0 M)
   rw [ZMod.unitsMap_val, val_gamma0Units, val_gamma0Units]
   show ((((σ : SL(2, ℤ)) 1 1 : ℤ) : ZMod M).cast : ZMod R) = (((σ : SL(2, ℤ)) 1 1 : ℤ) : ZMod R)
   rw [ZMod.cast_intCast hR]
-
-theorem Gamma1_le_GammaH : Gamma1 M ≤ GammaH M H := by
-  intro A hA
-  rw [Gamma1_mem] at hA
-  obtain ⟨_, h11, h10⟩ := hA
-  rw [mem_GammaH_iff]
-  have h0 : A ∈ Gamma0 M := by rw [Gamma0_mem]; exact h10
-  refine ⟨h0, ?_⟩
-  have : gamma0Units M ⟨A, h0⟩ = 1 := by
-    ext
-    rw [val_gamma0Units]
-    exact h11
-  rw [this]
-  exact one_mem H
 
 end Group
 
@@ -144,18 +127,6 @@ def coef (n : ℕ) : CuspForm (Γ M H) k →ₗ[ℂ] ℂ where
 
 theorem coef_apply (n : ℕ) (f : CuspForm (Γ M H) k) : coef n f = ModularFormClass.qCoeff (⇑f) n := rfl
 
-theorem eq_zero_of_forall_coef_eq_zero (f : CuspForm (Γ M H) k) (h : ∀ n, coef n f = 0) : f = 0 := by
-  have hq : qExpansion 1 (⇑f) = 0 := by
-    ext n
-    rw [map_zero]
-    exact h n
-  have hper : Function.Periodic (⇑f ∘ UpperHalfPlane.ofComplex) 1 :=
-    SlashInvariantFormClass.periodic_comp_ofComplex f one_mem_strictPeriods
-  haveI : Fact (IsCusp OnePoint.infty (Γ M H)) := ⟨isCusp_infty⟩
-  have hzero := (qExpansion_eq_zero_iff one_pos hper (CuspFormClass.holo f)
-    (ModularFormClass.bdd_at_infty f)).mp hq
-  exact DFunLike.coe_injective (hzero.trans CuspForm.coe_zero.symm)
-
 theorem coef_of_coe_eq_slash_heckeDiagMatrix {Θ Φ : CuspForm (Γ M H) k} {d : ℕ} (hd : d ≠ 0)
     (h : ⇑Θ = ⇑Φ ∣[k] ModularForm.heckeDiagMatrix d) (n : ℕ) :
     coef n Θ = (d : ℂ) ^ (k - 1) * (if d ∣ n then coef (n / d) Φ else 0) := by
@@ -171,172 +142,6 @@ theorem coef_of_coe_eq_slash_heckeDiagMatrix {Θ Φ : CuspForm (Γ M H) k} {d : 
     rw [← mul_assoc, mul_inv_cancel₀ hpow, one_mul]
   rw [e, key]
   rfl
-
-theorem coef_heckeULinH [NeZero M] {q : ℕ} (hq : q.Prime) (hqM : q ∣ M) (f : CuspForm (Γ M H) k) (n : ℕ) :
-    coef n (CuspForm.heckeULinH k q f) = coef (n * q) f := by
-  rw [coef_apply, coef_apply, CuspForm.coe_heckeULinH_apply k (CuspForm.stableU M H k hq hqM) f,
-    ModularFormClass.qCoeff_heckeU f one_mem_strictPeriods hq.ne_zero n, ModularForm.coeffHeckeU_apply]
-
-def IsRat (f : CuspForm (Γ M H) k) : Prop := ∀ n : ℕ, ∃ r : ℚ, coef n f = (r : ℂ)
-
-theorem IsRat.zero : IsRat (0 : CuspForm (Γ M H) k) := fun n => ⟨0, by simp⟩
-
-theorem IsRat.add {f g : CuspForm (Γ M H) k} (hf : IsRat f) (hg : IsRat g) : IsRat (f + g) := fun n => by
-  obtain ⟨r, hr⟩ := hf n
-  obtain ⟨s, hs⟩ := hg n
-  exact ⟨r + s, by rw [map_add, hr, hs, Rat.cast_add]⟩
-
-theorem IsRat.sub {f g : CuspForm (Γ M H) k} (hf : IsRat f) (hg : IsRat g) : IsRat (f - g) := fun n => by
-  obtain ⟨r, hr⟩ := hf n
-  obtain ⟨s, hs⟩ := hg n
-  exact ⟨r - s, by rw [map_sub, hr, hs, Rat.cast_sub]⟩
-
-theorem IsRat.ratSmul {f : CuspForm (Γ M H) k} (hf : IsRat f) (q : ℚ) : IsRat (((q : ℚ) : ℂ) • f) := fun n => by
-  obtain ⟨r, hr⟩ := hf n
-  exact ⟨q * r, by rw [map_smul, hr, smul_eq_mul, Rat.cast_mul]⟩
-
-theorem IsRat.sum {ι : Type*} (s : Finset ι) {f : ι → CuspForm (Γ M H) k} (hf : ∀ i ∈ s, IsRat (f i)) :
-    IsRat (∑ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact IsRat.zero
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha]
-    exact (hf a (Finset.mem_insert_self a s)).add (ih fun i hi => hf i (Finset.mem_insert_of_mem hi))
-
-theorem IsRat.of_intCast {f : CuspForm (Γ M H) k} (hf : ∀ n : ℕ, ∃ a : ℤ, coef n f = (a : ℂ)) : IsRat f :=
-  fun n => by obtain ⟨a, ha⟩ := hf n; exact ⟨a, by rw [ha, Rat.cast_intCast]⟩
-
-theorem IsRat.heckeULinH [NeZero M] {q : ℕ} (hq : q.Prime) (hqM : q ∣ M) {f : CuspForm (Γ M H) k}
-    (hf : IsRat f) : IsRat (CuspForm.heckeULinH k q f) := fun n => by
-  obtain ⟨r, hr⟩ := hf (n * q)
-  exact ⟨r, by rw [coef_heckeULinH hq hqM, hr]⟩
-
-def coeL : CuspForm (Γ M H) k →ₗ[ℂ] (ℍ → ℂ) where
-  toFun f := ⇑f
-  map_add' f g := CuspForm.coe_add f g
-  map_smul' c f := FunLike.coe_smul c f
-
-theorem coeL_injective : Function.Injective (coeL : CuspForm (Γ M H) k →ₗ[ℂ] (ℍ → ℂ)) :=
-  fun _ _ h => DFunLike.coe_injective h
-
-theorem exists_rat_coord {ι : Type*} [Fintype ι] (w : ι → CuspForm (Γ M H) k) (hw : LinearIndependent ℂ w)
-    (hwrat : ∀ i, IsRat (w i)) (r : CuspForm (Γ M H) k) (hr : IsRat r)
-    (hmem : r ∈ Submodule.span ℂ (Set.range w)) :
-    ∃ q : ι → ℚ, r = ∑ i, ((q i : ℚ) : ℂ) • w i := by
-  classical
-  set K : IntermediateField ℚ ℂ := ⊥ with hK
-
-  let F : Option ι → ℍ → ℂ := fun o => o.elim (⇑r) fun i => ⇑(w i)
-  have hFsome : (F ∘ ((↑) : ι → Option ι)) = fun i => ⇑(w i) := rfl
-  have hFnone : F none = ⇑r := rfl
-
-  have hyp : ∀ o, MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (F o) ∧ ∃ m : ℕ,
-      Function.Periodic ((F o * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) (1 : ℕ) ∧
-      UpperHalfPlane.IsBoundedAtImInfty (F o * ModularForm.discriminant ^ m) ∧
-      ∀ n : ℕ, (UpperHalfPlane.qExpansion (1 : ℕ) (F o * ModularForm.discriminant ^ m)).coeff n ∈ K := by
-    have key : ∀ g : CuspForm (Γ M H) k, IsRat g → MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (⇑g) ∧ ∃ m : ℕ,
-        Function.Periodic ((⇑g * ModularForm.discriminant ^ m) ∘ UpperHalfPlane.ofComplex) (1 : ℕ) ∧
-        UpperHalfPlane.IsBoundedAtImInfty (⇑g * ModularForm.discriminant ^ m) ∧
-        ∀ n : ℕ, (UpperHalfPlane.qExpansion (1 : ℕ) (⇑g * ModularForm.discriminant ^ m)).coeff n ∈ K := by
-      intro g hg
-      haveI : Fact (IsCusp OnePoint.infty (Γ M H)) := ⟨isCusp_infty⟩
-      refine ⟨g.holo', 0, ?_, ?_, ?_⟩
-      · rw [pow_zero, mul_one, Nat.cast_one]
-        have := SlashInvariantFormClass.periodic_comp_ofComplex g one_mem_strictPeriods
-        simpa using this
-      · rw [pow_zero, mul_one]
-        exact ModularFormClass.bdd_at_infty g
-      · intro n
-        rw [pow_zero, mul_one, Nat.cast_one]
-        obtain ⟨q, hq⟩ := hg n
-        rw [coef_apply] at hq
-        change (qExpansion 1 ⇑g).coeff n = (q : ℂ) at hq
-        rw [hq, hK, IntermediateField.mem_bot]
-        exact ⟨q, rfl⟩
-    intro o
-    cases o with
-    | none => exact key r hr
-    | some i => exact key (w i) (hwrat i)
-
-  have hdep : ¬ LinearIndependent ℂ F := by
-    intro hli
-    have h2 := (linearIndependent_option.mp hli).2
-    apply h2
-    rw [hFnone, hFsome]
-    have : (⇑r : ℍ → ℂ) = coeL r := rfl
-    rw [this]
-    have hmap := Submodule.mem_map_of_mem (f := (coeL : CuspForm (Γ M H) k →ₗ[ℂ] (ℍ → ℂ))) hmem
-    rw [Submodule.map_span, ← Set.range_comp] at hmap
-    exact hmap
-
-  have hdepK : ¬ LinearIndependent K F := fun hli =>
-    hdep (UpperHalfPlane.linearIndependent_complex_of_qExpansion_coeff_mem 1 K F hyp hli)
-
-  have hwK : LinearIndependent K (F ∘ ((↑) : ι → Option ι)) := by
-    rw [hFsome]
-    have hC : LinearIndependent ℂ (fun i => (⇑(w i) : ℍ → ℂ)) := by
-      have := hw.map' (coeL : CuspForm (Γ M H) k →ₗ[ℂ] (ℍ → ℂ))
-        (LinearMap.ker_eq_bot.mpr coeL_injective)
-      exact this
-    exact hC.restrict_scalars' K
-  have hspan : F none ∈ Submodule.span K (Set.range (F ∘ ((↑) : ι → Option ι))) := by
-    by_contra hnot
-    exact hdepK (linearIndependent_option.mpr ⟨hwK, hnot⟩)
-  rw [hFsome, hFnone] at hspan
-  obtain ⟨κ, hκ⟩ := (Submodule.mem_span_range_iff_exists_fun K).mp hspan
-  have hq : ∀ i, ∃ q : ℚ, ((κ i : K) : ℂ) = (q : ℂ) := fun i => by
-    have hmem : ((κ i : K) : ℂ) ∈ (⊥ : IntermediateField ℚ ℂ) := (κ i).2
-    rw [IntermediateField.mem_bot] at hmem
-    obtain ⟨q, hq⟩ := hmem
-    exact ⟨q, hq.symm⟩
-  choose q hq using hq
-  refine ⟨q, ?_⟩
-  apply DFunLike.coe_injective
-  show (⇑r : ℍ → ℂ) = coeL (∑ i, ((q i : ℚ) : ℂ) • w i)
-  rw [map_sum, ← hκ]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_smul, ← hq i]
-  rfl
-
-theorem IsRat.of_eq_sum_ratSmul {ι : Type*} [Fintype ι] {w : ι → CuspForm (Γ M H) k} (hwrat : ∀ i, IsRat (w i))
-    {r : CuspForm (Γ M H) k} (q : ι → ℚ) (h : r = ∑ i, ((q i : ℚ) : ℂ) • w i) : IsRat r := by
-  rw [h]
-  exact IsRat.sum _ fun i _ => (hwrat i).ratSmul (q i)
-
-open Module Submodule in
-
-theorem exists_basis_mem {W : Type*} [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
-    {s : Set W} (hs : span ℂ s = ⊤) :
-    ∃ v : Basis (Fin (finrank ℂ W)) ℂ W, ∀ i, v i ∈ s := by
-  obtain ⟨b, hbs, hspan, hli⟩ := exists_linearIndependent ℂ s
-  rw [hs] at hspan
-  have hfin : b.Finite := hli.setFinite
-  letI : Fintype b := hfin.fintype
-  let B : Basis b ℂ W := Basis.mk hli (by rw [Subtype.range_coe_subtype, Set.setOf_mem_eq, hspan])
-  have hcard : Fintype.card b = finrank ℂ W := (Module.finrank_eq_card_basis B).symm
-  refine ⟨B.reindex (Fintype.equivFinOfCardEq hcard), fun i => ?_⟩
-  rw [Basis.reindex_apply, Basis.mk_apply]
-  exact hbs (Subtype.coe_prop _)
-
-theorem exists_basis_heckeIntegral (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) :
-    ∃ v : Module.Basis (Fin (Module.finrank ℂ (CuspForm (Γ M H) 2))) ℂ (CuspForm (Γ M H) 2),
-      ∀ i, ∀ t ∈ CuspForm.heckeRingH M H 2, ∀ n : ℕ, ∃ a : ℤ, coef n (t (v i)) = (a : ℂ) := by
-  obtain ⟨v, hv⟩ := exists_basis_mem (W := CuspForm (Γ M H) 2)
-    (CuspForm.span_setOf_forall_heckeRingH_qCoeff_intCast_eq_top M H)
-  exact ⟨v, fun i => hv i⟩
-
-theorem isRat_of_mem_heckeRingH [NeZero M] {t : CuspForm (Γ M H) 2 →ₗ[ℂ] CuspForm (Γ M H) 2}
-    (ht : t ∈ CuspForm.heckeRingH M H 2) {f : CuspForm (Γ M H) 2} (hf : IsRat f) : IsRat (t f) := by
-  obtain ⟨v, hv⟩ := exists_basis_heckeIntegral M H
-  have hvrat : ∀ i, IsRat (v i) := fun i => IsRat.of_intCast fun n => by
-    obtain ⟨a, ha⟩ := hv i 1 (Subring.one_mem _) n
-    exact ⟨a, by simpa using ha⟩
-  obtain ⟨q, hq⟩ := exists_rat_coord v v.linearIndependent hvrat f hf (by rw [v.span_eq]; trivial)
-  have htv : ∀ i, IsRat (t (v i)) := fun i => IsRat.of_intCast (hv i t ht)
-  refine IsRat.of_eq_sum_ratSmul htv q ?_
-  rw [hq, map_sum]
-  exact Finset.sum_congr rfl fun i _ => by rw [map_smul]
 
 theorem diamondLinH_diamondLinH [NeZero M] (d e : (ZMod M)ˣ) (f : CuspForm (Γ M H) k) :
     CuspForm.diamondLinH k d (CuspForm.diamondLinH k e f) = CuspForm.diamondLinH k (d * e) f := by
@@ -446,63 +251,6 @@ def scalarGL (hp : 0 < p) : GL (Fin 2) ℝ :=
 @[scoped simp] lemma scalarGL_coe (hp : 0 < p) :
     (scalarGL hp : Matrix (Fin 2) (Fin 2) ℝ) = !![(p : ℝ), 0; 0, (p : ℝ)] := rfl
 
-lemma slash_scalarGL_two (hp : 0 < p) (f : ℍ → ℂ) : f ∣[(2 : ℤ)] scalarGL hp = f := by
-  have hpR : (0 : ℝ) < (p : ℝ) := by exact_mod_cast hp
-  have hpC : (p : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
-  have hdet : ((scalarGL hp).det : ℝ) = (p : ℝ) ^ 2 := by
-    rw [Matrix.GeneralLinearGroup.val_det_apply, scalarGL_coe, Matrix.det_fin_two_of]; ring
-  have hdetpos : 0 < ((scalarGL hp).det : ℝ) := by rw [hdet]; positivity
-  have hsmul : ∀ τ : ℍ, scalarGL hp • τ = τ := by
-    intro τ
-    have hqC : ((p : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hp.ne'
-    apply UpperHalfPlane.ext
-    rw [coe_smul_of_det_pos hdetpos]
-    simp [UpperHalfPlane.num, UpperHalfPlane.denom, scalarGL_coe]
-    field_simp
-  ext τ
-  rw [ModularForm.slash_apply]
-  have hσ : σ (scalarGL hp) (f (scalarGL hp • τ)) = f (scalarGL hp • τ) := by
-    rw [UpperHalfPlane.σ, if_pos hdetpos]; rfl
-  rw [hσ, hsmul, hdet]
-  have hden : denom (scalarGL hp) τ = (p : ℂ) := by
-    simp [UpperHalfPlane.denom, scalarGL_coe]
-  rw [hden, abs_of_pos (by positivity : (0 : ℝ) < (p : ℝ) ^ 2)]
-  have h1 : (((p : ℝ) ^ 2 : ℝ) : ℂ) = (p : ℂ) ^ (2 : ℕ) := by push_cast; ring
-  rw [h1, ← zpow_natCast (p : ℂ) 2, ← zpow_mul, mul_assoc, ← zpow_add₀ hpC]
-  norm_num
-
-lemma map_int_mul_eq (A P : Matrix (Fin 2) (Fin 2) ℤ) :
-    (A * P).map (algebraMap ℤ ℝ) = A.map (algebraMap ℤ ℝ) * P.map (algebraMap ℤ ℝ) := by
-  rw [← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, ← RingHom.mapMatrix_apply, map_mul]
-
-lemma alGL_mul_alGL :
-    W.alGL * W.alGL = scalarGL W.q_pos * Matrix.SpecialLinearGroup.mapGL ℝ W.sqUnitSL := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul]
-  show (W.alGL : Matrix (Fin 2) (Fin 2) ℝ) * (W.alGL : Matrix (Fin 2) (Fin 2) ℝ)
-      = (scalarGL W.q_pos : Matrix (Fin 2) (Fin 2) ℝ) *
-        ((Matrix.SpecialLinearGroup.mapGL ℝ W.sqUnitSL : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
-  rw [ModularForm.AtkinLehnerDatum.alGL_coe, scalarGL_coe, mapGL_coe_eq,
-    ModularForm.AtkinLehnerDatum.sqUnitSL_coe, ← map_int_mul_eq, W.mat_sq]
-  refine Matrix.ext fun i j => ?_
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.natCast_apply]
-
-theorem alSlash_alSlash_two (f : ℍ → ℂ) :
-    ModularForm.alSlash W 2 (ModularForm.alSlash W 2 f)
-      = f ∣[(2 : ℤ)] (Matrix.SpecialLinearGroup.mapGL ℝ W.sqUnitSL : GL (Fin 2) ℝ) := by
-  rw [ModularForm.alSlash_def, ModularForm.alSlash_def, ← SlashAction.slash_mul, alGL_mul_alGL,
-    SlashAction.slash_mul, slash_scalarGL_two]
-
-def sqUnitU : (ZMod M)ˣ := gamma0Units M ⟨W.sqUnitSL, W.sqUnitSL_mem⟩
-
-theorem alLin_alLin_two (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (R_dvd W) u = 1 → u ∈ H)
-    (f : CuspForm (Γ M H) 2) :
-    alLin W hHp 2 (alLin W hHp 2 f) = CuspForm.diamondLinH 2 (sqUnitU W) f := by
-  apply DFunLike.coe_injective
-  rw [coe_alLin, coe_alLin, alSlash_alSlash_two,
-    CuspForm.coe_diamondLinH_eq_slash 2 (CuspForm.stableD M H 2) (sqUnitU W) ⟨W.sqUnitSL, W.sqUnitSL_mem⟩ rfl f]
-
 def gammaW : SL(2, ℤ) :=
   ⟨!![W.a, W.b; (W.R : ℤ), (p : ℤ)], by rw [Matrix.det_fin_two_of]; linear_combination W.bezout⟩
 
@@ -555,16 +303,6 @@ theorem gamma0Units_gammaW : gamma0Units W.R ⟨gammaW W, gammaW_mem W⟩ = pUni
   push_cast
   rfl
 
-omit [NeZero M] in
-
-theorem not_dvd_R (hp : p.Prime) : ¬ p ∣ W.R := by
-  rintro ⟨c, hc⟩
-  have h := W.bezout
-  rw [hc] at h
-  push_cast at h
-  have : (p : ℤ) ∣ 1 := ⟨W.a - c * W.b, by linear_combination -h⟩
-  exact hp.not_dvd_one (by exact_mod_cast this)
-
 end AL
 
 section LevelPair
@@ -594,12 +332,6 @@ p2m_export "AtkinLiRat" "raise"
 
 theorem coef_raise (n : ℕ) (h : CuspForm (Γ W.R (Hlow W H)) k) : coef n (raise W h : CuspForm (Γ M H) k) = coef n h :=
   rfl
-
-theorem raise_injective : Function.Injective (raise W : CuspForm (Γ W.R (Hlow W H)) k →ₗ[ℂ] CuspForm (Γ M H) k) :=
-  fun _ _ h => DFunLike.coe_injective (congrArg (fun g : CuspForm (Γ M H) k => ⇑g) h)
-
-theorem IsRat.raise {h : CuspForm (Γ W.R (Hlow W H)) k} (hh : IsRat h) : IsRat (raise W h : CuspForm (Γ M H) k) :=
-  hh
 
 def lower (φ : CuspForm (Γ M H) k) (hφ : ∀ γ ∈ Γ W.R (Hlow W H), ⇑φ ∣[k] γ = ⇑φ) :
     CuspForm (Γ W.R (Hlow W H)) k where
@@ -673,40 +405,6 @@ p2m_export "AtkinLiRat" "stretch"
 theorem coef_stretch (n : ℕ) (h : CuspForm (Γ W.R (Hlow W H)) k) :
     coef n (stretch W h : CuspForm (Γ M H) k) = (p : ℂ) ^ (k - 1) * (if p ∣ n then coef (n / p) h else 0) :=
   coef_of_coe_eq_slash_heckeDiagMatrix (Θ := stretch W h) (Φ := raise W h) (Fact.out : p.Prime).ne_zero rfl n
-
-theorem IsRat.stretch {h : CuspForm (Γ W.R (Hlow W H)) k} (hh : IsRat h) : IsRat (stretch W h : CuspForm (Γ M H) k) := by
-  intro n
-  rw [coef_stretch]
-  split_ifs with hpn
-  · obtain ⟨r, hr⟩ := hh (n / p)
-    refine ⟨(p : ℚ) ^ (k - 1) * r, ?_⟩
-    rw [hr, Rat.cast_mul, Rat.cast_zpow, Rat.cast_natCast]
-  · exact ⟨0, by simp⟩
-
-theorem stretch_eq_raise {x y : CuspForm (Γ W.R (Hlow W H)) k} (h : stretch W x = (raise W y : CuspForm (Γ M H) k)) :
-    x = 0 ∧ y = 0 := by
-  have hp : p.Prime := Fact.out
-  have hcoe : ⇑x ∣[k] ModularForm.heckeDiagMatrix p = ⇑y := congrArg (fun g : CuspForm (Γ M H) k => ⇑g) h
-  have hle : ((Gamma1 W.R : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) ≤ Γ W.R (Hlow W H) :=
-    Subgroup.map_mono Gamma1_le_GammaH
-  have hx : restrictCusp hle x = 0 := by
-    refine CuspForm.eq_zero_of_slash_heckeDiagMatrix_slash_eq_of_mem_Gamma1 hp (not_dvd_R W hp) k
-      (restrictCusp hle x) fun γ hγ => ?_
-    rw [coe_restrictCusp, hcoe]
-    exact SlashInvariantFormClass.slash_action_eq y γ (hle hγ)
-  have hcoex : (⇑x : ℍ → ℂ) = 0 := by
-    have e := congrArg
-      (fun g : CuspForm ((Gamma1 W.R : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) k => (⇑g : ℍ → ℂ)) hx
-    simpa only [coe_restrictCusp, CuspForm.coe_zero] using e
-  have hx0 : x = 0 := DFunLike.coe_injective (hcoex.trans CuspForm.coe_zero.symm)
-  refine ⟨hx0, ?_⟩
-  apply DFunLike.coe_injective
-  rw [← hcoe, hcoex, CuspForm.coe_zero, SlashAction.zero_slash]
-
-theorem stretch_injective : Function.Injective (stretch W : CuspForm (Γ W.R (Hlow W H)) k →ₗ[ℂ] CuspForm (Γ M H) k) := by
-  intro x x' h
-  have : stretch W (x - x') = (raise W 0 : CuspForm (Γ M H) k) := by rw [map_sub, h, sub_self, map_zero]
-  exact sub_eq_zero.mp (stretch_eq_raise W this).1
 
 theorem alLin_raise (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (R_dvd W) u = 1 → u ∈ H)
     (h : CuspForm (Γ W.R (Hlow W H)) k) :

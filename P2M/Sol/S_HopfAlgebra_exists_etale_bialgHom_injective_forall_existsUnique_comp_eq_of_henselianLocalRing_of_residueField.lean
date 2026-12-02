@@ -73,14 +73,6 @@ lemma t_lTensor (e : A ≃ₐ[R] B) :
 @[reducible] noncomputable def transportBialgebra (e : A ≃ₐ[R] B) : Bialgebra R B :=
   Bialgebra.ofAlgHom (tComul e) (tCounit e) (t_coassoc e) (t_rTensor e) (t_lTensor e)
 
-lemma t_comul_def (e : A ≃ₐ[R] B) :
-    @CoalgebraStruct.comul R B _ _ _ (transportBialgebra e).toCoalgebra.toCoalgebraStruct
-      = (tComul e).toLinearMap := rfl
-
-lemma t_counit_def (e : A ≃ₐ[R] B) :
-    @CoalgebraStruct.counit R B _ _ _ (transportBialgebra e).toCoalgebra.toCoalgebraStruct
-      = (tCounit e).toLinearMap := rfl
-
 noncomputable def transportEquiv (e : A ≃ₐ[R] B) :
     @BialgEquiv R _ A B _ _ _ _ _ (transportBialgebra e).toCoalgebra.toCoalgebraStruct :=
   letI := transportBialgebra e
@@ -93,8 +85,6 @@ noncomputable def transportEquiv (e : A ≃ₐ[R] B) :
       refine AlgHom.ext fun a => ?_
       show Algebra.TensorProduct.map (e : A →ₐ[R] B) (e : A →ₐ[R] B) (comul (R := R) a) = tComul e (e a)
       simp [tComul])
-
-lemma transportEquiv_apply (e : A ≃ₐ[R] B) (a : A) : transportEquiv e a = e a := rfl
 
 lemma transport_isCocomm (e : A ≃ₐ[R] B) [Coalgebra.IsCocomm R A] :
     @Coalgebra.IsCocomm R B _ _ _ (transportBialgebra e).toCoalgebra := by
@@ -195,12 +185,6 @@ theorem map_id_comp {A B C : Type*} [CommRing A] [CommRing B] [CommRing C]
   | zero => simp
   | tmul s a => simp [Bialgebra.TensorProduct.map_tmul]
   | add x y hx hy => simp only [map_add, hx, hy]
-
-theorem map_id_injective {A B : Type*} [CommRing A] [CommRing B] [Bialgebra R A] [Bialgebra R B]
-    (φ : A →ₐc[R] B) (hφ : Function.Injective φ) [Module.Flat R S] :
-    Function.Injective (Bialgebra.TensorProduct.map (BialgHom.id S S) φ) := by
-  rw [coe_map_id_eq_lTensor]
-  exact Module.Flat.lTensor_preserves_injective_linearMap _ hφ
 
 end MapId
 

@@ -23,9 +23,6 @@ theorem P_one (y : ℝ) : P 1 y = (y : ℂ) := by unfold P; rw [Real.rpow_one]
 theorem norm_P {r : ℝ} {y : ℝ} (hy : 0 < y) : ‖P r y‖ = y ^ r := by
   unfold P; rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos (Real.rpow_pos_of_pos hy r)]
 
-theorem P_ne_zero {r : ℝ} {y : ℝ} (hy : 0 < y) : P r y ≠ 0 := by
-  unfold P; exact ofReal_ne_zero.mpr (Real.rpow_pos_of_pos hy r).ne'
-
 theorem P_eq_cpow {r : ℝ} {y : ℝ} (hy : 0 < y) (c : ℂ) (hc : c = (r : ℂ)) : (y : ℂ) ^ c = P r y := by
   unfold P; rw [hc, Complex.ofReal_cpow hy.le]
 

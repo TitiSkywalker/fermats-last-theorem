@@ -137,10 +137,6 @@ def sigΛ : LocΔ R →ₐ[R] Lam R where
       IsLocalization.Away.lift_eq]
     exact (sig0 R).commutes r
 
-theorem sigΛ_algebraMap (p : MvPolynomial (Fin 5) R) :
-    sigΛ R (algebraMap (MvPolynomial (Fin 5) R) (LocΔ R) p) = sig0 R p :=
-  IsLocalization.Away.lift_eq (Du R) (isUnit_sig0_Du R) p
-
 theorem sigΛ_comp :
     ((sigΛ R : LocΔ R →ₐ[R] Lam R) : LocΔ R →+* Lam R).comp
       (algebraMap (MvPolynomial (Fin 5) R) (LocΔ R)) = (sig0 R).toRingHom := by
@@ -223,12 +219,6 @@ noncomputable def evW (W : WeierstrassCurve A) (hW : IsUnit W.Δ) : LocΔ R →�
       IsLocalization.Away.lift_eq]
     exact (MvPolynomial.aeval (cW W)).commutes r
 
-theorem evW_algebraMap (W : WeierstrassCurve A) (hW : IsUnit W.Δ)
-    (p : MvPolynomial (Fin 5) R) :
-    evW W hW (algebraMap (MvPolynomial (Fin 5) R) (LocΔ R) p)
-      = MvPolynomial.aeval (cW W) p :=
-  IsLocalization.Away.lift_eq (Du R) (isUnit_aeval_cW_Du W hW) p
-
 theorem evW_comp (W : WeierstrassCurve A) (hW : IsUnit W.Δ) :
     ((evW W hW : LocΔ R →ₐ[R] A) : LocΔ R →+* A).comp
       (algebraMap (MvPolynomial (Fin 5) R) (LocΔ R))
@@ -258,21 +248,6 @@ theorem toFun_eq_evW {k : ℤ} (φ : KatzModularForm R k) (W : WeierstrassCurve 
     _ = evW W hW (gval R φ) := h
 
 end evW
-
-theorem Du_ne_zero [Nontrivial R] : Du R ≠ 0 := by
-  intro h
-  have hu := (ModularCurve.tateLaurent R).isUnit_Δ
-  rw [← aeval_cW_Du (R := R) (ModularCurve.tateLaurent R), h, map_zero] at hu
-  exact not_isUnit_zero hu
-
-theorem powers_le_nzd {S : Type} [CommRing S] [IsDomain S] {a : S} (ha : a ≠ 0) :
-    Submonoid.powers a ≤ nonZeroDivisors S := by
-  rintro x ⟨n, rfl⟩
-  exact mem_nonZeroDivisors_of_ne_zero (pow_ne_zero n ha)
-
-theorem algebraMap_locΔ_injective [IsDomain R] :
-    Function.Injective (algebraMap (MvPolynomial (Fin 5) R) (LocΔ R)) :=
-  IsLocalization.injective (LocΔ R) (powers_le_nzd (Du_ne_zero R))
 
 abbrev B3 : Type := MvPolynomial (Fin 3) (MvPolynomial (Fin 5) R)
 
@@ -352,10 +327,6 @@ def tauΛ : LocΔ R →ₐ[R] A3 R where
       IsLocalization.Away.lift_eq]
     exact (tau0 R).commutes r
 
-theorem tauΛ_algebraMap (p : MvPolynomial (Fin 5) R) :
-    tauΛ R (algebraMap (MvPolynomial (Fin 5) R) (LocΔ R) p) = tau0 R p :=
-  IsLocalization.Away.lift_eq (Du R) (isUnit_tau0_Du R) p
-
 theorem tauΛ_comp :
     ((tauΛ R : LocΔ R →ₐ[R] A3 R) : LocΔ R →+* A3 R).comp
       (algebraMap (MvPolynomial (Fin 5) R) (LocΔ R)) = (tau0 R).toRingHom := by
@@ -420,13 +391,6 @@ theorem cW_map_ringHom {S T : Type} [CommRing S] [CommRing T] (φ : S →+* T)
     (X : WeierstrassCurve S) (i : Fin 5) : cW (X.map φ) i = φ (cW X i) := by
   fin_cases i <;> rfl
 
-theorem WP_map_eval₂Hom {T : Type} [CommRing T] (f : R →+* T) (x : Fin 5 → T) :
-    (WP R).map (MvPolynomial.eval₂Hom f x) = ⟨x 0, x 1, x 2, x 3, x 4⟩ := by
-  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
-    simp only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃,
-      WeierstrassCurve.map_a₄, WeierstrassCurve.map_a₆, WP_a₁, WP_a₂, WP_a₃, WP_a₄, WP_a₆,
-      MvPolynomial.eval₂Hom_X']
-
 theorem WP_map_map {S : Type} [CommRing S] (f : R →+* S) :
     (WP R).map (MvPolynomial.map f) = WP S := by
   refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_ <;>
@@ -439,23 +403,14 @@ theorem C3_map {T : Type} [CommRing T] (φ : B3 R →+* T) :
   rw [show (C3 R).map φ = ⟨Units.map (φ : B3 R →* T) 1, φ (MvPolynomial.X 0),
       φ (MvPolynomial.X 1), φ (MvPolynomial.X 2)⟩ from rfl, map_one]
 
-theorem W3_map {T : Type} [CommRing T] (φ : B3 R →+* T) :
-    (W3 R).map φ = (WP R).map (φ.comp MvPolynomial.C) := by
-  rw [W3, WeierstrassCurve.map_map]
-
 end SpecLemmas
 
 section BInvariants
 
 def b2L : LocΔ R := (WL R).b₂
 
-def b4L : LocΔ R := (WL R).b₄
-
 theorem b2L_eq : b2L R = algebraMap (MvPolynomial (Fin 5) R) (LocΔ R) (WP R).b₂ := by
   rw [b2L, WL, WeierstrassCurve.map_b₂]
-
-theorem b4L_eq : b4L R = algebraMap (MvPolynomial (Fin 5) R) (LocΔ R) (WP R).b₄ := by
-  rw [b4L, WL, WeierstrassCurve.map_b₄]
 
 theorem sigΛ_b2L : sigΛ R (b2L R) = LaurentPolynomial.T 2 * iotaΛ R (b2L R) := by
   have h1 : sigΛ R (b2L R)
@@ -466,16 +421,6 @@ theorem sigΛ_b2L : sigΛ R (b2L R) = LaurentPolynomial.T 2 * iotaΛ R (b2L R) :
   rw [h1, h2, WL, WeierstrassCurve.map_map, sigΛ_comp, map_sig0_eq, WeierstrassCurve.variableChange_b₂,
     Cee_r, Cee_u, mul_zero, add_zero, Uu_inv_val, LaurentPolynomial.T_pow, mul_one, Nat.cast_ofNat]
 
-theorem sigΛ_b4L : sigΛ R (b4L R) = LaurentPolynomial.T 4 * iotaΛ R (b4L R) := by
-  have h1 : sigΛ R (b4L R)
-      = ((WL R).map ((sigΛ R : LocΔ R →ₐ[R] Lam R) : LocΔ R →+* Lam R)).b₄ := by
-    rw [WeierstrassCurve.map_b₄]; rfl
-  have h2 : iotaΛ R (b4L R) = (WΛ R).b₄ := by
-    rw [WΛ, WeierstrassCurve.map_b₄]; rfl
-  rw [h1, h2, WL, WeierstrassCurve.map_map, sigΛ_comp, map_sig0_eq, WeierstrassCurve.variableChange_b₄,
-    Cee_r, Cee_u, zero_mul, add_zero, zero_pow two_ne_zero, mul_zero, add_zero, Uu_inv_val,
-    LaurentPolynomial.T_pow, mul_one, Nat.cast_ofNat]
-
 theorem tauΛ_b2L : tauΛ R (b2L R) = iota3 R (b2L R) + 12 * MvPolynomial.X 0 := by
   have h1 : tauΛ R (b2L R)
       = ((WL R).map ((tauΛ R : LocΔ R →ₐ[R] A3 R) : LocΔ R →+* A3 R)).b₂ := by
@@ -485,18 +430,6 @@ theorem tauΛ_b2L : tauΛ R (b2L R) = iota3 R (b2L R) + 12 * MvPolynomial.X 0 :=
   rw [h1, h2, map_tauΛ_eq, WeierstrassCurve.variableChange_b₂]
   simp only [C3', inv_one, Units.val_one, one_pow, one_mul]
 
-theorem tauΛ_b4L : tauΛ R (b4L R)
-    = iota3 R (b4L R) + MvPolynomial.X 0 * iota3 R (b2L R) + 6 * MvPolynomial.X 0 ^ 2 := by
-  have h1 : tauΛ R (b4L R)
-      = ((WL R).map ((tauΛ R : LocΔ R →ₐ[R] A3 R) : LocΔ R →+* A3 R)).b₄ := by
-    rw [WeierstrassCurve.map_b₄]; rfl
-  have h2 : iota3 R (b4L R) = (W3' R).b₄ := by
-    rw [W3', WeierstrassCurve.map_b₄]; rfl
-  have h3 : iota3 R (b2L R) = (W3' R).b₂ := by
-    rw [W3', WeierstrassCurve.map_b₂]; rfl
-  rw [h1, h2, h3, map_tauΛ_eq, WeierstrassCurve.variableChange_b₄]
-  simp only [C3', inv_one, Units.val_one, one_pow, one_mul]
-
 variable {R}
 variable {A : Type} [CommRing A] [Algebra R A]
 
@@ -504,12 +437,6 @@ theorem evW_b2L (W : WeierstrassCurve A) (hW : IsUnit W.Δ) : evW W hW (b2L R) =
   have h1 : evW W hW (b2L R)
       = ((WL R).map ((evW W hW : LocΔ R →ₐ[R] A) : LocΔ R →+* A)).b₂ := by
     rw [WeierstrassCurve.map_b₂]; rfl
-  rw [h1, map_evW_eq]
-
-theorem evW_b4L (W : WeierstrassCurve A) (hW : IsUnit W.Δ) : evW W hW (b4L R) = W.b₄ := by
-  have h1 : evW W hW (b4L R)
-      = ((WL R).map ((evW W hW : LocΔ R →ₐ[R] A) : LocΔ R →+* A)).b₄ := by
-    rw [WeierstrassCurve.map_b₄]; rfl
   rw [h1, map_evW_eq]
 
 end BInvariants
@@ -746,13 +673,6 @@ theorem πL_natCast (n : ℕ) : πL h (n : LocΔ (ZMod q)) = (n : LocΔ (ZMod m)
 
 theorem πL_b2L : πL h (b2L (ZMod q)) = b2L (ZMod m) := by
   rw [b2L_eq, b2L_eq, πL_algebraMap, ← WeierstrassCurve.map_b₂, WP_map_πP]
-
-theorem πL_b4L : πL h (b4L (ZMod q)) = b4L (ZMod m) := by
-  rw [b4L_eq, b4L_eq, πL_algebraMap, ← WeierstrassCurve.map_b₄, WP_map_πP]
-
-theorem WL_map_πL : (WL (ZMod q)).map (πL h) = WL (ZMod m) := by
-  rw [WL, WeierstrassCurve.map_map, πL_comp, ← WeierstrassCurve.map_map, WP_map_πP]
-  rfl
 
 theorem mapL_iotaΛ (y : LocΔ (ZMod q)) :
     AddMonoidAlgebra.mapRingHom ℤ (πL h) (iotaΛ (ZMod q) y) = iotaΛ (ZMod m) (πL h y) := by
@@ -1096,10 +1016,6 @@ theorem natCast_locΔ_eq_zero : ((q : ℕ) : LocΔ (ZMod q)) = 0 := by
 
 theorem natCast_zmod_eq_zero_of_dvd {n : ℕ} (h : q ∣ n) : ((n : ℕ) : ZMod q) = 0 :=
   (ZMod.natCast_eq_zero_iff n q).mpr h
-
-theorem natCast_locΔ_eq_zero_of_dvd {n : ℕ} (h : q ∣ n) : ((n : ℕ) : LocΔ (ZMod q)) = 0 := by
-  rw [← map_natCast (algebraMap (ZMod q) (LocΔ (ZMod q))) n, natCast_zmod_eq_zero_of_dvd h,
-    map_zero]
 
 theorem exists_lift {m : ℕ} (h : m ∣ q) (a : ZMod m) : ∃ b : ZMod q, ZMod.castHom h (ZMod m) b = a :=
   ZMod.ringHom_surjective _ a

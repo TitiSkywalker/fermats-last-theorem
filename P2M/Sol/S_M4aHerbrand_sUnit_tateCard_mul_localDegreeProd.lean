@@ -485,112 +485,12 @@ section Gates
 
 open HerbrandPair
 
-noncomputable def intTrivialPair : HerbrandPair ℤ :=
-  ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)
-
-theorem intTrivialPair_norm_apply (a : ℤ) : intTrivialPair.norm a = 2 * a := by
-  show (ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)).norm a = 2 * a
-  rw [ofAddAut_norm_apply]
-  simp [two_mul]
-
-theorem intTrivialPair_derive_apply (a : ℤ) : intTrivialPair.derive a = 0 := by
-  show (ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)).derive a = 0
-  rw [ofAddAut_derive_apply]
-  simp
-
-theorem tateCard₁_intTrivialPair : intTrivialPair.tateCard₁ = 1 := by
-  rw [tateCard₁, Nat.card_eq_one_iff_exists]
-  have hker : ∀ x : intTrivialPair.norm.ker, x = 0 := by
-    rintro ⟨x, hx⟩
-    rw [AddMonoidHom.mem_ker, intTrivialPair_norm_apply] at hx
-    have : x = 0 := by omega
-    exact Subtype.ext this
-  exact ⟨QuotientAddGroup.mk 0, fun y =>
-    QuotientAddGroup.induction_on y fun x => congrArg QuotientAddGroup.mk (hker x)⟩
-
-theorem tateCard₀_intTrivialPair_ne_one : intTrivialPair.tateCard₀ ≠ 1 := by
-  intro h
-  rw [tateCard₀, Nat.card_eq_one_iff_exists] at h
-  obtain ⟨c, hc⟩ := h
-
-  have h0 : (0 : ℤ) ∈ intTrivialPair.derive.ker := zero_mem _
-  have h1 : (1 : ℤ) ∈ intTrivialPair.derive.ker := by
-    rw [AddMonoidHom.mem_ker, intTrivialPair_derive_apply]
-  have heq : (QuotientAddGroup.mk (⟨0, h0⟩ : intTrivialPair.derive.ker) :
-      intTrivialPair.derive.ker ⧸ intTrivialPair.norm.range.addSubgroupOf
-        intTrivialPair.derive.ker) = QuotientAddGroup.mk ⟨1, h1⟩ :=
-    (hc _).trans (hc _).symm
-  have hmem := QuotientAddGroup.eq.mp heq
-  rw [AddSubgroup.mem_addSubgroupOf] at hmem
-  obtain ⟨a, ha⟩ := hmem
-  rw [intTrivialPair_norm_apply] at ha
-  have hval : ((-(⟨0, h0⟩ : intTrivialPair.derive.ker) + ⟨1, h1⟩ :
-      intTrivialPair.derive.ker) : ℤ) = 1 := by
-    simp
-  rw [hval] at ha
-  omega
-
-theorem tateCard₀_ne_tateCard₁_int :
-    intTrivialPair.tateCard₀ ≠ intTrivialPair.tateCard₁ := by
-  rw [tateCard₁_intTrivialPair]
-  exact tateCard₀_intTrivialPair_ne_one
-
-noncomputable def zmodTwoPair : HerbrandPair (ZMod 2) :=
-  ofAddAut (1 : AddAut (ZMod 2)) 2 (one_pow 2)
-
-theorem zmodTwoPair_norm_apply (a : ZMod 2) : zmodTwoPair.norm a = 0 := by
-  show (ofAddAut (1 : AddAut (ZMod 2)) 2 (one_pow 2)).norm a = 0
-  rw [ofAddAut_norm_apply]
-  have h2 : (2 : ZMod 2) = 0 := by decide
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, one_pow, AddAut.one_apply',
-    zero_add]
-  rw [← two_mul, h2, zero_mul]
-
-theorem zmodTwoPair_derive_apply (a : ZMod 2) : zmodTwoPair.derive a = 0 := by
-  show (ofAddAut (1 : AddAut (ZMod 2)) 2 (one_pow 2)).derive a = 0
-  rw [ofAddAut_derive_apply]
-  simp
-
-theorem herbrandPair_zmod_two_fires :
-    zmodTwoPair.tateCard₀ = zmodTwoPair.tateCard₁ ∧ zmodTwoPair.tateCard₁ ≠ 1 := by
-  refine ⟨zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite, ?_⟩
-  intro h
-  rw [tateCard₁, Nat.card_eq_one_iff_exists] at h
-  obtain ⟨c, hc⟩ := h
-
-  have h0 : (0 : ZMod 2) ∈ zmodTwoPair.norm.ker := zero_mem _
-  have h1 : (1 : ZMod 2) ∈ zmodTwoPair.norm.ker := by
-    rw [AddMonoidHom.mem_ker, zmodTwoPair_norm_apply]
-  have heq : (QuotientAddGroup.mk (⟨0, h0⟩ : zmodTwoPair.norm.ker) :
-      zmodTwoPair.norm.ker ⧸ zmodTwoPair.derive.range.addSubgroupOf
-        zmodTwoPair.norm.ker) = QuotientAddGroup.mk ⟨1, h1⟩ :=
-    (hc _).trans (hc _).symm
-  have hmem := QuotientAddGroup.eq.mp heq
-  rw [AddSubgroup.mem_addSubgroupOf] at hmem
-  obtain ⟨a, ha⟩ := hmem
-  rw [zmodTwoPair_derive_apply] at ha
-  have hval : ((-(⟨0, h0⟩ : zmodTwoPair.norm.ker) + ⟨1, h1⟩ :
-      zmodTwoPair.norm.ker) : ZMod 2) = 1 := by
-    simp
-  rw [hval] at ha
-  exact one_ne_zero ha.symm
-
 def negAddAut (B : Type*) [AddCommGroup B] : AddAut B where
   toFun := Neg.neg
   invFun := Neg.neg
   left_inv := neg_neg
   right_inv := neg_neg
   map_add' := neg_add
-
-theorem negAddAut_sq (B : Type*) [AddCommGroup B] : (negAddAut B) ^ 2 = 1 := by
-  ext x
-  show (negAddAut B) ((negAddAut B) x) = x
-  exact neg_neg x
-
-theorem derive_ofAddAut_negAddAut_ne_zero :
-    (ofAddAut (negAddAut (ZMod 4)) 2 (negAddAut_sq _)).derive 1 ≠ 0 := by
-  rw [ofAddAut_derive_apply]
-  decide
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair"
@@ -1086,11 +986,6 @@ p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbran
 
 section Gates
 
-theorem exactCycle_conclusion_refutable :
-    ¬ (Nat.card (ZMod 2) * Nat.card (ZMod 1) * Nat.card (ZMod 1) =
-       Nat.card (ZMod 1) * Nat.card (ZMod 1) * Nat.card (ZMod 1)) := by
-  simp [Nat.card_eq_fintype_card]
-
 open HerbrandPair in
 
 noncomputable def prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
@@ -1119,29 +1014,6 @@ noncomputable def prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
     rw [map_zero]
   derive_π _ := rfl
   norm_π _ := rfl
-
-open HerbrandPair in
-
-theorem tateCard_mul_fires_at_prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
-    (P : HerbrandPair A) (R : HerbrandPair C) :
-    (prodTriple P R).P.tateCard₀ * (prodTriple P R).R.tateCard₀ *
-        (prodTriple P R).Q.tateCard₁ =
-      (prodTriple P R).Q.tateCard₀ * (prodTriple P R).P.tateCard₁ *
-        (prodTriple P R).R.tateCard₁ :=
-  (prodTriple P R).tateCard_mul
-
-open HerbrandPair in
-
-theorem tateCard_mul_prodTriple_disjoint_route {A C : Type*} [AddCommGroup A]
-    [AddCommGroup C] (P : HerbrandPair A) (R : HerbrandPair C) :
-    (prodTriple P R).P.tateCard₀ * (prodTriple P R).R.tateCard₀ *
-        (prodTriple P R).Q.tateCard₁ =
-      (prodTriple P R).Q.tateCard₀ * (prodTriple P R).P.tateCard₁ *
-        (prodTriple P R).R.tateCard₁ := by
-  show P.tateCard₀ * R.tateCard₀ * (P.prod R).tateCard₁ =
-    (P.prod R).tateCard₀ * P.tateCard₁ * R.tateCard₁
-  rw [tateCard₀_prod, tateCard₁_prod]
-  ring
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple"
@@ -1221,101 +1093,9 @@ theorem tateCard₀_intCyclicPair {n : ℕ} (hn : n ≠ 0) :
     (QuotientAddGroup.quotientKerEquivOfSurjective _ (reduceModN_surjective n)).toEquiv]
   exact Nat.card_zmod n
 
-theorem tateCard₀_intCyclicPair_two : (intCyclicPair 2).tateCard₀ = 2 :=
-  tateCard₀_intCyclicPair (by norm_num)
-
-def IsCohTrivial {A : Type*} [AddCommGroup A] (P : HerbrandPair A) : Prop :=
-  P.tateCard₀ = 1 ∧ P.tateCard₁ = 1
-
-theorem IsCohTrivial.tateCard_eq {A : Type*} [AddCommGroup A] {P : HerbrandPair A}
-    (h : IsCohTrivial P) : P.tateCard₀ = P.tateCard₁ ∧ P.tateCard₁ ≠ 0 :=
-  ⟨h.1.trans h.2.symm, h.2 ▸ one_ne_zero⟩
-
-theorem herbrandTrivial_of_finite {A : Type*} [AddCommGroup A] (P : HerbrandPair A)
-    [Finite A] : P.tateCard₀ = P.tateCard₁ ∧ P.tateCard₁ ≠ 0 :=
-  ⟨P.tateCard₀_eq_tateCard₁_of_finite, P.tateCard₁_ne_zero_of_finite⟩
-
-open HerbrandTriple in
-
-theorem tateCard₀_eq_mul_of_unit_sub {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
-    [AddCommGroup C] (T : HerbrandTriple A B C) {n : ℕ}
-    (hR₀ : T.R.tateCard₀ = n) (hR₁ : T.R.tateCard₁ = 1)
-    (hP : T.P.tateCard₀ = T.P.tateCard₁) (hPne : T.P.tateCard₁ ≠ 0) :
-    T.Q.tateCard₀ = n * T.Q.tateCard₁ := by
-  have key := T.tateCard_mul
-  rw [hR₀, hR₁, hP, mul_one] at key
-
-  refine Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hPne) ?_
-  calc T.P.tateCard₁ * T.Q.tateCard₀ = T.Q.tateCard₀ * T.P.tateCard₁ := by ring
-    _ = T.P.tateCard₁ * T.R.tateCard₀ * T.Q.tateCard₁ := by rw [hR₀]; exact key.symm
-    _ = T.P.tateCard₁ * (T.R.tateCard₀ * T.Q.tateCard₁) := by ring
-    _ = T.P.tateCard₁ * (n * T.Q.tateCard₁) := by rw [hR₀]
-
-open HerbrandTriple in
-
-theorem tateCard₀_eq_mul_of_int_quotient {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-    (T : HerbrandTriple A B ℤ) {n : ℕ} (hn : n ≠ 0) (hR : T.R = intCyclicPair n)
-    (hP : T.P.tateCard₀ = T.P.tateCard₁) (hPne : T.P.tateCard₁ ≠ 0) :
-    T.Q.tateCard₀ = n * T.Q.tateCard₁ :=
-  tateCard₀_eq_mul_of_unit_sub T (by rw [hR]; exact tateCard₀_intCyclicPair hn)
-    (by rw [hR]; exact tateCard₁_intCyclicPair hn) hP hPne
-
 section Gates
 
 open HerbrandPair HerbrandTriple
-
-theorem valuationSequence_fires :
-    (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₀
-      = 3 * (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₁ :=
-  tateCard₀_eq_mul_of_unit_sub (prodTriple zmodTwoPair (intCyclicPair 3))
-    (tateCard₀_intCyclicPair (by norm_num)) (tateCard₁_intCyclicPair (by norm_num))
-    zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite
-    zmodTwoPair.tateCard₁_ne_zero_of_finite
-
-theorem valuationSequence_disjoint_route :
-    (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₀
-      = 3 * (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₁ := by
-  show (zmodTwoPair.prod (intCyclicPair 3)).tateCard₀
-      = 3 * (zmodTwoPair.prod (intCyclicPair 3)).tateCard₁
-  rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
-    tateCard₀_intCyclicPair (n := 3) (by norm_num),
-    tateCard₁_intCyclicPair (n := 3) (by norm_num),
-    zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite]
-  ring
-
-theorem valuationSequence_sub_load_bearing :
-    (prodTriple (intCyclicPair 2) (intCyclicPair 3)).Q.tateCard₀
-      ≠ 3 * (prodTriple (intCyclicPair 2) (intCyclicPair 3)).Q.tateCard₁ := by
-  show (HerbrandPair.prod (intCyclicPair 2) (intCyclicPair 3)).tateCard₀
-      ≠ 3 * (HerbrandPair.prod (intCyclicPair 2) (intCyclicPair 3)).tateCard₁
-  rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
-    tateCard₀_intCyclicPair (n := 2) (by norm_num),
-    tateCard₀_intCyclicPair (n := 3) (by norm_num),
-    tateCard₁_intCyclicPair (n := 2) (by norm_num),
-    tateCard₁_intCyclicPair (n := 3) (by norm_num)]
-  decide
-
-theorem tateCard₁_intCyclicPair_zero_ne_one : (intCyclicPair 0).tateCard₁ ≠ 1 := by
-  intro h
-  rw [HerbrandPair.tateCard₁, Nat.card_eq_one_iff_exists] at h
-  obtain ⟨c, hc⟩ := h
-
-  have h0 : (0 : ℤ) ∈ (intCyclicPair 0).norm.ker := zero_mem _
-  have h1 : (1 : ℤ) ∈ (intCyclicPair 0).norm.ker := by
-    rw [AddMonoidHom.mem_ker, intCyclicPair_norm_apply]; simp
-  have heq : (QuotientAddGroup.mk (⟨0, h0⟩ : (intCyclicPair 0).norm.ker) :
-      (intCyclicPair 0).norm.ker ⧸ (intCyclicPair 0).derive.range.addSubgroupOf
-        (intCyclicPair 0).norm.ker) = QuotientAddGroup.mk ⟨1, h1⟩ :=
-    (hc _).trans (hc _).symm
-  have hmem := QuotientAddGroup.eq.mp heq
-  rw [AddSubgroup.mem_addSubgroupOf] at hmem
-  obtain ⟨a, ha⟩ := hmem
-  rw [intCyclicPair_derive_apply] at ha
-  have hval : ((-(⟨0, h0⟩ : (intCyclicPair 0).norm.ker) + ⟨1, h1⟩ :
-      (intCyclicPair 0).norm.ker) : ℤ) = 1 := by
-    simp
-  rw [hval] at ha
-  omega
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple"
@@ -1428,19 +1208,6 @@ private theorem norm_delta (c : M) (i : ZMod n) :
   simp only [zero_add]
   exact sum_delta n M c
 
-theorem tateCard₀_inducedPair : (inducedPair n M).tateCard₀ = 1 := by
-  rw [HerbrandPair.tateCard₀, Nat.card_eq_one_iff_exists]
-  refine ⟨QuotientAddGroup.mk 0, fun y => QuotientAddGroup.induction_on y fun x => ?_⟩
-  refine (QuotientAddGroup.eq.mpr ?_).symm
-  rw [AddSubgroup.mem_addSubgroupOf]
-  refine ⟨delta n M (x.1 0), ?_⟩
-  have hx : ((-(0 : (inducedPair n M).derive.ker) + x :
-      (inducedPair n M).derive.ker) : ZMod n → M) = x.1 := by simp
-  rw [hx]
-  funext i
-  rw [norm_delta n M (x.1 0) i]
-  exact (eq_const_of_derive_eq_zero n M (AddMonoidHom.mem_ker.mp x.2) i).symm
-
 private theorem derive_partialSum (g : ZMod n → M)
     (hg : ∑ k ∈ Finset.range n, g ((k : ℕ) : ZMod n) = 0) (i : ZMod n) :
     (∑ k ∈ Finset.range ((i + 1).val), g ((k : ℕ) : ZMod n))
@@ -1463,49 +1230,6 @@ private theorem derive_partialSum (g : ZMod n → M)
     rw [← hsplit] at hg
     rw [← hg]
     abel
-
-theorem tateCard₁_inducedPair : (inducedPair n M).tateCard₁ = 1 := by
-  rw [HerbrandPair.tateCard₁, Nat.card_eq_one_iff_exists]
-  refine ⟨QuotientAddGroup.mk 0, fun y => QuotientAddGroup.induction_on y fun x => ?_⟩
-  refine (QuotientAddGroup.eq.mpr ?_).symm
-  rw [AddSubgroup.mem_addSubgroupOf]
-  have hker : ∑ k ∈ Finset.range n, x.1 ((k : ℕ) : ZMod n) = 0 := by
-    have h := congrFun (AddMonoidHom.mem_ker.mp x.2) 0
-    rw [inducedPair_norm_apply, Pi.zero_apply] at h
-    simpa using h
-  refine ⟨fun j => ∑ k ∈ Finset.range j.val, x.1 ((k : ℕ) : ZMod n), ?_⟩
-  have hx : ((-(0 : (inducedPair n M).norm.ker) + x :
-      (inducedPair n M).norm.ker) : ZMod n → M) = x.1 := by simp
-  rw [hx]
-  funext i
-  rw [inducedPair_derive_apply]
-  exact derive_partialSum n M x.1 hker i
-
-theorem isCohTrivial_inducedPair : IsCohTrivial (inducedPair n M) :=
-  ⟨tateCard₀_inducedPair n M, tateCard₁_inducedPair n M⟩
-
-theorem isCohTrivial_zmodPower (r : ℕ) : IsCohTrivial (inducedPair n (Fin r → ℤ)) :=
-  isCohTrivial_inducedPair n (Fin r → ℤ)
-
-theorem inducedPair_carrier_infinite : Infinite (ZMod 3 → ℤ) :=
-  Infinite.of_injective (fun (k : ℤ) (_ : ZMod 3) => k) fun _ _ h => congrFun h 0
-
-theorem shiftAut_ne_one : shiftAut 2 ℤ ≠ 1 := by
-  intro h
-  have h0 : (fun (j : ZMod 2) => if j = 0 then (1 : ℤ) else 0) ((0 : ZMod 2) + 1)
-      = (fun (j : ZMod 2) => if j = 0 then (1 : ℤ) else 0) (0 : ZMod 2) :=
-    congrFun (congrArg (fun σ : AddAut (ZMod 2 → ℤ) =>
-      σ (fun j => if j = 0 then (1 : ℤ) else 0)) h) (0 : ZMod 2)
-  exact absurd h0 (by decide)
-
-theorem isCohTrivial_inducedPair_two : IsCohTrivial (inducedPair 2 ℤ) :=
-  isCohTrivial_inducedPair 2 ℤ
-
-theorem isCohTrivial_inducedPair_three : IsCohTrivial (inducedPair 3 ℤ) :=
-  isCohTrivial_inducedPair 3 ℤ
-
-theorem isCohTrivial_zmodPower_two_three : IsCohTrivial (inducedPair 2 (Fin 3 → ℤ)) :=
-  isCohTrivial_zmodPower 2 3
 
 end InducedModule
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule"
@@ -1610,113 +1334,9 @@ theorem tateCard_cross_eq_of_injective (P : HerbrandPair A) (Q : HerbrandPair B)
     P.tateCard₀ * Q.tateCard₁ = Q.tateCard₀ * P.tateCard₁ :=
   (HerbrandTriple.ofInjectiveIntertwining P Q f hf hd hn).tateCard_mul_of_finite_quot
 
-theorem tateCard_cross_eq_of_addEquiv (P : HerbrandPair A) (Q : HerbrandPair B)
-    (e : A ≃+ B)
-    (hd : ∀ a, Q.derive (e a) = e (P.derive a))
-    (hn : ∀ a, Q.norm (e a) = e (P.norm a)) :
-    P.tateCard₀ * Q.tateCard₁ = Q.tateCard₀ * P.tateCard₁ := by
-  haveI : Subsingleton (B ⧸ (e : A →+ B).range) := by
-    refine ⟨fun x y => ?_⟩
-    refine QuotientAddGroup.induction_on x fun b => QuotientAddGroup.induction_on y
-      fun c => ?_
-    rw [QuotientAddGroup.eq]
-    exact ⟨e.symm (-b + c), by simp⟩
-  haveI : Finite (B ⧸ (e : A →+ B).range) := Finite.of_subsingleton
-  exact tateCard_cross_eq_of_injective P Q (e : A →+ B) e.injective hd hn
-
 section Gates
 
 open LocalUnitsCohomology
-
-theorem inl_intertwines {C : Type u} [AddCommGroup C] (P : HerbrandPair A)
-    (R : HerbrandPair C) :
-    (∀ a, (P.prod R).derive (AddMonoidHom.inl A C a) = AddMonoidHom.inl A C (P.derive a))
-      ∧ ∀ a, (P.prod R).norm (AddMonoidHom.inl A C a) = AddMonoidHom.inl A C (P.norm a) :=
-  ⟨fun a => by show (P.derive a, R.derive 0) = (P.derive a, 0); rw [map_zero],
-   fun a => by show (P.norm a, R.norm 0) = (P.norm a, 0); rw [map_zero]⟩
-
-theorem finite_quotient_range_inl {C : Type u} [AddCommGroup C] [Finite C] :
-    Finite ((A × C) ⧸ (AddMonoidHom.inl A C).range) := by
-  have hrk : (AddMonoidHom.inl A C).range = (AddMonoidHom.snd A C).ker := by
-    ext x
-    simp only [AddMonoidHom.mem_range, AddMonoidHom.mem_ker, AddMonoidHom.inl_apply,
-      AddMonoidHom.coe_snd, Prod.ext_iff]
-    constructor
-    · rintro ⟨a, _, hc⟩
-      exact hc.symm
-    · intro h
-      exact ⟨x.1, rfl, h.symm⟩
-  rw [hrk]
-  exact Finite.of_equiv C
-    (QuotientAddGroup.quotientKerEquivOfSurjective (AddMonoidHom.snd A C)
-      (fun c => ⟨(0, c), rfl⟩)).symm.toEquiv
-
-theorem gate_lattice_cross_fires_at_inl :
-    (intCyclicPair 2).tateCard₀ * ((intCyclicPair 2).prod zmodTwoPair).tateCard₁
-      = ((intCyclicPair 2).prod zmodTwoPair).tateCard₀ * (intCyclicPair 2).tateCard₁ := by
-  haveI := finite_quotient_range_inl (A := ℤ) (C := ZMod 2)
-  exact tateCard_cross_eq_of_injective (intCyclicPair 2)
-    ((intCyclicPair 2).prod zmodTwoPair) (AddMonoidHom.inl ℤ (ZMod 2))
-    (fun a b h => by simpa using congrArg Prod.fst h)
-    (inl_intertwines (intCyclicPair 2) zmodTwoPair).1
-    (inl_intertwines (intCyclicPair 2) zmodTwoPair).2
-
-theorem gate_lattice_cross_inl_disjoint_route :
-    (intCyclicPair 2).tateCard₀ * ((intCyclicPair 2).prod zmodTwoPair).tateCard₁
-      = ((intCyclicPair 2).prod zmodTwoPair).tateCard₀ * (intCyclicPair 2).tateCard₁ := by
-  rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
-    zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite]
-  ring
-
-theorem gate_lattice_finite_cokernel_load_bearing :
-    Function.Injective (AddMonoidHom.inl ℤ ℤ)
-      ∧ (∀ a, ((intCyclicPair 2).prod (intCyclicPair 2)).derive (AddMonoidHom.inl ℤ ℤ a)
-          = AddMonoidHom.inl ℤ ℤ ((intCyclicPair 2).derive a))
-      ∧ ¬ ((intCyclicPair 2).tateCard₀
-            * ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₁
-          = ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₀
-            * (intCyclicPair 2).tateCard₁) := by
-  refine ⟨fun a b h => by simpa using congrArg Prod.fst h,
-    (inl_intertwines (intCyclicPair 2) (intCyclicPair 2)).1, ?_⟩
-  rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
-    tateCard₀_intCyclicPair (by norm_num), tateCard₁_intCyclicPair (by norm_num)]
-  omega
-
-theorem gate_lattice_norm_intertwining_load_bearing :
-    Function.Injective (AddMonoidHom.id ℤ)
-      ∧ (∀ a, (intCyclicPair 3).derive (AddMonoidHom.id ℤ a)
-          = AddMonoidHom.id ℤ ((intCyclicPair 2).derive a))
-      ∧ Finite (ℤ ⧸ (AddMonoidHom.id ℤ).range)
-      ∧ ¬ ((intCyclicPair 2).tateCard₀ * (intCyclicPair 3).tateCard₁
-          = (intCyclicPair 3).tateCard₀ * (intCyclicPair 2).tateCard₁) := by
-  refine ⟨fun a b h => h, ?_, ?_, ?_⟩
-  · intro a
-    rw [intCyclicPair_derive_apply, intCyclicPair_derive_apply, map_zero]
-  · haveI : Subsingleton (ℤ ⧸ (AddMonoidHom.id ℤ).range) := by
-      refine ⟨fun x y => ?_⟩
-      refine QuotientAddGroup.induction_on x fun b => QuotientAddGroup.induction_on y
-        fun c => ?_
-      rw [QuotientAddGroup.eq]
-      exact ⟨-b + c, rfl⟩
-    exact Finite.of_subsingleton
-  · rw [tateCard₀_intCyclicPair (by norm_num), tateCard₁_intCyclicPair (by norm_num),
-      tateCard₀_intCyclicPair (by norm_num), tateCard₁_intCyclicPair (by norm_num)]
-    omega
-
-theorem gate_same_rank_insufficient :
-    ¬ ((InducedModule.inducedPair 2 ℤ).tateCard₀
-          * ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₁
-        = ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₀
-          * (InducedModule.inducedPair 2 ℤ).tateCard₁) := by
-  rw [(InducedModule.isCohTrivial_inducedPair 2 ℤ).1,
-    (InducedModule.isCohTrivial_inducedPair 2 ℤ).2,
-    HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
-    tateCard₀_intCyclicPair (by norm_num), tateCard₁_intCyclicPair (by norm_num)]
-  norm_num
-
-theorem gate_lattice_cross_refl (P : HerbrandPair A) :
-    P.tateCard₀ * P.tateCard₁ = P.tateCard₀ * P.tateCard₁ :=
-  tateCard_cross_eq_of_addEquiv P P (AddEquiv.refl A) (fun _ => rfl) (fun _ => rfl)
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule"
@@ -1798,10 +1418,6 @@ noncomputable def clearDenominator : A →+ B where
 theorem ιB_clearDenominator (a : A) :
     ιB (clearDenominator ιA ιB hιB d hmem a) = d • ιA a :=
   (AddMonoidHom.mem_range.mp (hmem a)).choose_spec
-
-theorem clearDenominator_eq_of_ιB_eq {a : A} {b : B} (hb : ιB b = d • ιA a) :
-    clearDenominator ιA ιB hιB d hmem a = b :=
-  hιB (by rw [ιB_clearDenominator, hb])
 
 theorem clearDenominator_injective [Module ℚ V] (hιA : Function.Injective ιA)
     (hd : d ≠ 0) : Function.Injective (clearDenominator ιA ιB hιB d hmem) := by
@@ -1903,87 +1519,6 @@ theorem tateCard_cross_eq_of_rational_equiv [Module ℚ V]
 
 section Gates
 
-noncomputable def intSwapPair : HerbrandPair (ℤ × ℤ) where
-  derive :=
-    { toFun := fun p => (p.2 - p.1, p.1 - p.2)
-      map_zero' := by
-        show ((0 : ℤ) - 0, (0 : ℤ) - 0) = (0, 0)
-        simp
-      map_add' := fun p q => by
-        show (p.2 + q.2 - (p.1 + q.1), p.1 + q.1 - (p.2 + q.2))
-          = (p.2 - p.1 + (q.2 - q.1), p.1 - p.2 + (q.1 - q.2))
-        rw [Prod.mk.injEq]
-        exact ⟨by ring, by ring⟩ }
-  norm :=
-    { toFun := fun p => (p.1 + p.2, p.1 + p.2)
-      map_zero' := by
-        show ((0 : ℤ) + 0, (0 : ℤ) + 0) = (0, 0)
-        simp
-      map_add' := fun p q => by
-        show (p.1 + q.1 + (p.2 + q.2), p.1 + q.1 + (p.2 + q.2))
-          = (p.1 + p.2 + (q.1 + q.2), p.1 + p.2 + (q.1 + q.2))
-        rw [Prod.mk.injEq]
-        exact ⟨by ring, by ring⟩ }
-  derive_norm := fun p => by
-    show ((p.1 + p.2) - (p.1 + p.2), (p.1 + p.2) - (p.1 + p.2)) = (0, 0)
-    simp
-  norm_derive := fun p => by
-    show ((p.2 - p.1) + (p.1 - p.2), (p.2 - p.1) + (p.1 - p.2)) = (0, 0)
-    rw [Prod.mk.injEq]
-    exact ⟨by ring, by ring⟩
-
-noncomputable def intDiagPair : HerbrandPair (ℤ × ℤ) where
-  derive :=
-    { toFun := fun p => (0, -(2 * p.2))
-      map_zero' := by
-        show ((0 : ℤ), -(2 * (0 : ℤ))) = (0, 0)
-        simp
-      map_add' := fun p q => by
-        show ((0 : ℤ), -(2 * (p.2 + q.2))) = ((0 : ℤ) + 0, -(2 * p.2) + -(2 * q.2))
-        rw [Prod.mk.injEq]
-        exact ⟨by ring, by ring⟩ }
-  norm :=
-    { toFun := fun p => (2 * p.1, 0)
-      map_zero' := by
-        show (2 * (0 : ℤ), (0 : ℤ)) = (0, 0)
-        simp
-      map_add' := fun p q => by
-        show (2 * (p.1 + q.1), (0 : ℤ)) = (2 * p.1 + 2 * q.1, (0 : ℤ) + 0)
-        rw [Prod.mk.injEq]
-        exact ⟨by ring, by ring⟩ }
-  derive_norm := fun p => by
-    show ((0 : ℤ), -(2 * (0 : ℤ))) = (0, 0)
-    simp
-  norm_derive := fun p => by
-    show (2 * (0 : ℤ), (0 : ℤ)) = (0, 0)
-    simp
-
-noncomputable def ratDiagPair : HerbrandPair (ℚ × ℚ) where
-  derive :=
-    { toFun := fun p => (0, -(2 * p.2))
-      map_zero' := by
-        show ((0 : ℚ), -(2 * (0 : ℚ))) = (0, 0)
-        simp
-      map_add' := fun p q => by
-        show ((0 : ℚ), -(2 * (p.2 + q.2))) = ((0 : ℚ) + 0, -(2 * p.2) + -(2 * q.2))
-        rw [Prod.mk.injEq]
-        exact ⟨by ring, by ring⟩ }
-  norm :=
-    { toFun := fun p => (2 * p.1, 0)
-      map_zero' := by
-        show (2 * (0 : ℚ), (0 : ℚ)) = (0, 0)
-        simp
-      map_add' := fun p q => by
-        show (2 * (p.1 + q.1), (0 : ℚ)) = (2 * p.1 + 2 * q.1, (0 : ℚ) + 0)
-        rw [Prod.mk.injEq]
-        exact ⟨by ring, by ring⟩ }
-  derive_norm := fun p => by
-    show ((0 : ℚ), -(2 * (0 : ℚ))) = (0, 0)
-    simp
-  norm_derive := fun p => by
-    show (2 * (0 : ℚ), (0 : ℚ)) = (0, 0)
-    simp
-
 noncomputable def eigenbasisHom : ℤ × ℤ →+ ℚ × ℚ where
   toFun p := (((p.1 : ℚ) + (p.2 : ℚ)) / 2, ((p.1 : ℚ) - (p.2 : ℚ)) / 2)
   map_zero' := by
@@ -2014,282 +1549,6 @@ noncomputable def intCastHom₂ : ℤ × ℤ →+ ℚ × ℚ where
 
 @[scoped simp] theorem intCastHom₂_apply (p : ℤ × ℤ) :
     intCastHom₂ p = ((p.1 : ℚ), (p.2 : ℚ)) := rfl
-
-theorem intCastHom₂_injective : Function.Injective intCastHom₂ := by
-  intro p q h
-  have h1 : ((p.1 : ℚ), (p.2 : ℚ)) = ((q.1 : ℚ), (q.2 : ℚ)) := h
-  rw [Prod.mk.injEq] at h1
-  rw [Prod.ext_iff]
-  exact ⟨Int.cast_injective h1.1, Int.cast_injective h1.2⟩
-
-theorem eigenbasisHom_injective : Function.Injective eigenbasisHom := by
-  intro p q h
-  have h1 : (((p.1 : ℚ) + (p.2 : ℚ)) / 2, ((p.1 : ℚ) - (p.2 : ℚ)) / 2)
-      = (((q.1 : ℚ) + (q.2 : ℚ)) / 2, ((q.1 : ℚ) - (q.2 : ℚ)) / 2) := h
-  rw [Prod.mk.injEq] at h1
-  obtain ⟨ha, hb⟩ := h1
-  have hsum : (p.1 : ℚ) + (p.2 : ℚ) = (q.1 : ℚ) + (q.2 : ℚ) := by
-    have := congrArg (fun z => z * 2) ha
-    simpa [div_mul_cancel₀] using this
-  have hdiff : (p.1 : ℚ) - (p.2 : ℚ) = (q.1 : ℚ) - (q.2 : ℚ) := by
-    have := congrArg (fun z => z * 2) hb
-    simpa [div_mul_cancel₀] using this
-  have hp1 : (p.1 : ℚ) = (q.1 : ℚ) := by linarith
-  have hp2 : (p.2 : ℚ) = (q.2 : ℚ) := by linarith
-  rw [Prod.ext_iff]
-  exact ⟨Int.cast_injective hp1, Int.cast_injective hp2⟩
-
-noncomputable def basisFinset : Finset (ℤ × ℤ) := {((1 : ℤ), (0 : ℤ)), ((0 : ℤ), (1 : ℤ))}
-
-theorem closure_basisFinset :
-    AddSubgroup.closure ((basisFinset : Finset (ℤ × ℤ)) : Set (ℤ × ℤ)) = ⊤ := by
-  rw [AddSubgroup.eq_top_iff']
-  intro p
-  set S := AddSubgroup.closure ((basisFinset : Finset (ℤ × ℤ)) : Set (ℤ × ℤ)) with hS
-  have h1 : ((1 : ℤ), (0 : ℤ)) ∈ S :=
-    AddSubgroup.subset_closure (by simp [basisFinset])
-  have h2 : ((0 : ℤ), (1 : ℤ)) ∈ S :=
-    AddSubgroup.subset_closure (by simp [basisFinset])
-
-  have key1 : ∀ n : ℤ, ((n : ℤ), (0 : ℤ)) ∈ S := by
-    intro n
-    induction n using Int.induction_on with
-    | zero => exact zero_mem S
-    | succ k ih =>
-      have he : (((k : ℤ) + 1, (0 : ℤ)) : ℤ × ℤ) = ((k : ℤ), (0 : ℤ)) + ((1 : ℤ), (0 : ℤ)) := by
-        rw [Prod.mk_add_mk, add_zero]
-      rw [he]
-      exact add_mem ih h1
-    | pred k ih =>
-      have he : ((-(k : ℤ) - 1, (0 : ℤ)) : ℤ × ℤ) = (-(k : ℤ), (0 : ℤ)) - ((1 : ℤ), (0 : ℤ)) := by
-        rw [Prod.mk_sub_mk, sub_zero]
-      rw [he]
-      exact sub_mem ih h1
-
-  have key2 : ∀ n : ℤ, ((0 : ℤ), (n : ℤ)) ∈ S := by
-    intro n
-    induction n using Int.induction_on with
-    | zero => exact zero_mem S
-    | succ k ih =>
-      have he : (((0 : ℤ), (k : ℤ) + 1) : ℤ × ℤ) = ((0 : ℤ), (k : ℤ)) + ((0 : ℤ), (1 : ℤ)) := by
-        rw [Prod.mk_add_mk, add_zero]
-      rw [he]
-      exact add_mem ih h2
-    | pred k ih =>
-      have he : (((0 : ℤ), -(k : ℤ) - 1) : ℤ × ℤ) = ((0 : ℤ), -(k : ℤ)) - ((0 : ℤ), (1 : ℤ)) := by
-        rw [Prod.mk_sub_mk, sub_zero]
-      rw [he]
-      exact sub_mem ih h2
-  have hp : p = (p.1, (0 : ℤ)) + ((0 : ℤ), p.2) := by
-    rw [Prod.mk_add_mk, add_zero, zero_add]
-  rw [hp]
-  exact add_mem (key1 p.1) (key2 p.2)
-
-theorem gate_denominator_two_load_bearing :
-    eigenbasisHom ((1 : ℤ), (0 : ℤ)) ∉ intCastHom₂.range := by
-  intro hmem
-  obtain ⟨⟨a, b⟩, hab⟩ := AddMonoidHom.mem_range.mp hmem
-  have h1 : ((a : ℚ), (b : ℚ)) = ((((1 : ℤ) : ℚ) + ((0 : ℤ) : ℚ)) / 2,
-      (((1 : ℤ) : ℚ) - ((0 : ℤ) : ℚ)) / 2) := hab
-  rw [Prod.mk.injEq] at h1
-  have ha : (a : ℚ) = 1 / 2 := by
-    rw [h1.1]
-    norm_num
-  have h2a : ((2 * a : ℤ) : ℚ) = ((1 : ℤ) : ℚ) := by
-    push_cast
-    rw [ha]
-    ring
-  have : (2 * a : ℤ) = 1 := Int.cast_injective h2a
-  omega
-
-theorem eigenbasis_uniform_denominator :
-    ∀ a ∈ basisFinset, ∃ n : ℕ, n ≠ 0 ∧ n • eigenbasisHom a ∈ intCastHom₂.range := by
-  intro a _
-  refine ⟨2, two_ne_zero, ?_⟩
-  refine AddMonoidHom.mem_range.mpr ⟨(a.1 + a.2, a.1 - a.2), ?_⟩
-  rw [two_nsmul]
-  show (((a.1 + a.2 : ℤ) : ℚ), ((a.1 - a.2 : ℤ) : ℚ))
-    = (((a.1 : ℚ) + (a.2 : ℚ)) / 2, ((a.1 : ℚ) - (a.2 : ℚ)) / 2)
-      + (((a.1 : ℚ) + (a.2 : ℚ)) / 2, ((a.1 : ℚ) - (a.2 : ℚ)) / 2)
-  rw [Prod.mk_add_mk, Prod.mk.injEq]
-  push_cast
-  exact ⟨by ring, by ring⟩
-
-theorem eigenbasis_reverse_denominator :
-    ∀ b ∈ basisFinset, ∃ n : ℕ, n ≠ 0 ∧ n • intCastHom₂ b ∈ eigenbasisHom.range := by
-  intro b _
-  refine ⟨1, one_ne_zero, ?_⟩
-  refine AddMonoidHom.mem_range.mpr ⟨(b.1 + b.2, b.1 - b.2), ?_⟩
-  rw [one_nsmul]
-  show ((((b.1 + b.2 : ℤ) : ℚ) + ((b.1 - b.2 : ℤ) : ℚ)) / 2,
-        (((b.1 + b.2 : ℤ) : ℚ) - ((b.1 - b.2 : ℤ) : ℚ)) / 2)
-    = ((b.1 : ℚ), (b.2 : ℚ))
-  rw [Prod.mk.injEq]
-  push_cast
-  exact ⟨by ring, by ring⟩
-
-theorem eigenbasis_intertwines_derive :
-    ∀ a, ratDiagPair.derive (eigenbasisHom a) = eigenbasisHom (intSwapPair.derive a) := by
-  intro p
-  show ((0 : ℚ), -(2 * (((p.1 : ℚ) - (p.2 : ℚ)) / 2)))
-    = ((((p.2 - p.1 : ℤ) : ℚ) + ((p.1 - p.2 : ℤ) : ℚ)) / 2,
-       (((p.2 - p.1 : ℤ) : ℚ) - ((p.1 - p.2 : ℤ) : ℚ)) / 2)
-  rw [Prod.mk.injEq]
-  push_cast
-  exact ⟨by ring, by ring⟩
-
-theorem eigenbasis_intertwines_norm :
-    ∀ a, ratDiagPair.norm (eigenbasisHom a) = eigenbasisHom (intSwapPair.norm a) := by
-  intro p
-  show ((2 * (((p.1 : ℚ) + (p.2 : ℚ)) / 2)), (0 : ℚ))
-    = ((((p.1 + p.2 : ℤ) : ℚ) + ((p.1 + p.2 : ℤ) : ℚ)) / 2,
-       (((p.1 + p.2 : ℤ) : ℚ) - ((p.1 + p.2 : ℤ) : ℚ)) / 2)
-  rw [Prod.mk.injEq]
-  push_cast
-  exact ⟨by ring, by ring⟩
-
-theorem intCast_intertwines_derive :
-    ∀ b, ratDiagPair.derive (intCastHom₂ b) = intCastHom₂ (intDiagPair.derive b) := by
-  intro p
-  show ((0 : ℚ), -(2 * (p.2 : ℚ))) = (((0 : ℤ) : ℚ), ((-(2 * p.2) : ℤ) : ℚ))
-  rw [Prod.mk.injEq]
-  push_cast
-  exact ⟨by ring, by ring⟩
-
-theorem intCast_intertwines_norm :
-    ∀ b, ratDiagPair.norm (intCastHom₂ b) = intCastHom₂ (intDiagPair.norm b) := by
-  intro p
-  show ((2 * (p.1 : ℚ)), (0 : ℚ)) = (((2 * p.1 : ℤ) : ℚ), ((0 : ℤ) : ℚ))
-  rw [Prod.mk.injEq]
-  push_cast
-  exact ⟨by ring, by ring⟩
-
-theorem gate_denominator_clearing_fires :
-    ∃ f : ℤ × ℤ →+ ℤ × ℤ, Function.Injective f
-      ∧ (∀ a, intDiagPair.derive (f a) = f (intSwapPair.derive a))
-      ∧ (∀ a, intDiagPair.norm (f a) = f (intSwapPair.norm a))
-      ∧ Finite ((ℤ × ℤ) ⧸ f.range) :=
-  exists_intertwining_injective_of_rational_equiv intSwapPair intDiagPair ratDiagPair
-    eigenbasisHom intCastHom₂ eigenbasisHom_injective intCastHom₂_injective
-    eigenbasis_intertwines_derive eigenbasis_intertwines_norm
-    intCast_intertwines_derive intCast_intertwines_norm
-    basisFinset closure_basisFinset eigenbasis_uniform_denominator
-    basisFinset closure_basisFinset eigenbasis_reverse_denominator
-
-theorem gate_cleared_map_cokernel_nontrivial
-    (hmem : ∀ a : ℤ × ℤ, (2 : ℕ) • eigenbasisHom a ∈ intCastHom₂.range) :
-    ((1 : ℤ), (0 : ℤ)) ∉ (clearDenominator eigenbasisHom intCastHom₂
-      intCastHom₂_injective 2 hmem).range := by
-  intro hr
-  obtain ⟨⟨x, y⟩, hxy⟩ := AddMonoidHom.mem_range.mp hr
-  have hval : clearDenominator eigenbasisHom intCastHom₂ intCastHom₂_injective 2 hmem (x, y)
-      = (x + y, x - y) := by
-    refine clearDenominator_eq_of_ιB_eq eigenbasisHom intCastHom₂ intCastHom₂_injective
-      2 hmem ?_
-    rw [two_nsmul]
-    show (((x + y : ℤ) : ℚ), ((x - y : ℤ) : ℚ))
-      = ((((x : ℚ) + (y : ℚ)) / 2), (((x : ℚ) - (y : ℚ)) / 2))
-        + ((((x : ℚ) + (y : ℚ)) / 2), (((x : ℚ) - (y : ℚ)) / 2))
-    rw [Prod.mk_add_mk, Prod.mk.injEq]
-    push_cast
-    exact ⟨by ring, by ring⟩
-  rw [hval, Prod.mk.injEq] at hxy
-  omega
-
-theorem gate_reverse_denominator_load_bearing :
-    (∀ n : ℕ, n ≠ 0 →
-        n • intCastHom₂ ((0 : ℤ), (1 : ℤ)) ∉ (intCastHom₂.comp (AddMonoidHom.inl ℤ ℤ)).range)
-      ∧ Infinite ((ℤ × ℤ) ⧸ (AddMonoidHom.inl ℤ ℤ).range) := by
-  constructor
-  · intro n hn hmem
-    obtain ⟨a, ha⟩ := AddMonoidHom.mem_range.mp hmem
-
-    have h2 := congrArg (⇑(AddMonoidHom.snd ℚ ℚ)) ha
-    rw [map_nsmul] at h2
-    have h3 : ((0 : ℤ) : ℚ) = n • ((1 : ℤ) : ℚ) := h2
-    rw [nsmul_eq_mul] at h3
-    push_cast at h3
-    have h4 : n * 1 = 0 := by exact_mod_cast h3.symm
-    omega
-  ·
-    have hker : (AddMonoidHom.inl ℤ ℤ).range = (AddMonoidHom.snd ℤ ℤ).ker := by
-      ext x
-      simp only [AddMonoidHom.mem_range, AddMonoidHom.mem_ker, AddMonoidHom.inl_apply,
-        AddMonoidHom.coe_snd, Prod.ext_iff]
-      constructor
-      · rintro ⟨a, _, hc⟩
-        exact hc.symm
-      · intro h
-        exact ⟨x.1, rfl, h.symm⟩
-    rw [hker]
-    exact Infinite.of_surjective _
-      (QuotientAddGroup.quotientKerEquivOfSurjective (AddMonoidHom.snd ℤ ℤ)
-        (fun c => ⟨(0, c), rfl⟩)).surjective
-
-theorem tateCard₀_intSwapPair : intSwapPair.tateCard₀ = 1 := by
-  have hle : intSwapPair.derive.ker ≤ intSwapPair.norm.range := by
-    rintro ⟨a, b⟩ hx
-    rw [AddMonoidHom.mem_ker] at hx
-    have h1 : ((b - a, a - b) : ℤ × ℤ) = (0, 0) := hx
-    rw [Prod.mk.injEq] at h1
-    refine AddMonoidHom.mem_range.mpr ⟨((a : ℤ), (0 : ℤ)), ?_⟩
-    show ((a + 0 : ℤ), (a + 0 : ℤ)) = ((a : ℤ), (b : ℤ))
-    rw [Prod.mk.injEq]
-    constructor <;> omega
-  rw [HerbrandPair.tateCard₀, Nat.card_eq_one_iff_exists]
-  refine ⟨QuotientAddGroup.mk 0, fun y => QuotientAddGroup.induction_on y fun x => ?_⟩
-  rw [QuotientAddGroup.eq, AddSubgroup.mem_addSubgroupOf]
-  have hcast : ((-x + 0 : intSwapPair.derive.ker) : ℤ × ℤ) = -(x : ℤ × ℤ) := by
-    push_cast
-    rw [add_zero]
-  rw [hcast]
-  exact hle (neg_mem x.2)
-
-theorem tateCard₁_intSwapPair : intSwapPair.tateCard₁ = 1 := by
-  have hle : intSwapPair.norm.ker ≤ intSwapPair.derive.range := by
-    rintro ⟨a, b⟩ hx
-    rw [AddMonoidHom.mem_ker] at hx
-    have h1 : ((a + b, a + b) : ℤ × ℤ) = (0, 0) := hx
-    rw [Prod.mk.injEq] at h1
-    refine AddMonoidHom.mem_range.mpr ⟨((0 : ℤ), (a : ℤ)), ?_⟩
-    show ((a - 0 : ℤ), (0 - a : ℤ)) = ((a : ℤ), (b : ℤ))
-    rw [Prod.mk.injEq]
-    constructor <;> omega
-  rw [HerbrandPair.tateCard₁, Nat.card_eq_one_iff_exists]
-  refine ⟨QuotientAddGroup.mk 0, fun y => QuotientAddGroup.induction_on y fun x => ?_⟩
-  rw [QuotientAddGroup.eq, AddSubgroup.mem_addSubgroupOf]
-  have hcast : ((-x + 0 : intSwapPair.norm.ker) : ℤ × ℤ) = -(x : ℤ × ℤ) := by
-    push_cast
-    rw [add_zero]
-  rw [hcast]
-  exact hle (neg_mem x.2)
-
-theorem gate_eigenbasis_tateCard_cancel :
-    intDiagPair.tateCard₀ = intDiagPair.tateCard₁ := by
-  have hcross : intSwapPair.tateCard₀ * intDiagPair.tateCard₁
-      = intDiagPair.tateCard₀ * intSwapPair.tateCard₁ :=
-    tateCard_cross_eq_of_rational_equiv intSwapPair intDiagPair ratDiagPair
-      eigenbasisHom intCastHom₂ eigenbasisHom_injective intCastHom₂_injective
-      eigenbasis_intertwines_derive eigenbasis_intertwines_norm
-      intCast_intertwines_derive intCast_intertwines_norm
-      basisFinset closure_basisFinset eigenbasis_uniform_denominator
-      basisFinset closure_basisFinset eigenbasis_reverse_denominator
-  rw [tateCard₀_intSwapPair, tateCard₁_intSwapPair, one_mul, mul_one] at hcross
-  exact hcross.symm
-
-theorem gate_denominator_clearing_refl :
-    ∃ f : ℤ × ℤ →+ ℤ × ℤ, Function.Injective f
-      ∧ (∀ a, intDiagPair.derive (f a) = f (intDiagPair.derive a))
-      ∧ (∀ a, intDiagPair.norm (f a) = f (intDiagPair.norm a))
-      ∧ Finite ((ℤ × ℤ) ⧸ f.range) := by
-  have hrefl : ∀ b ∈ basisFinset, ∃ n : ℕ, n ≠ 0 ∧ n • intCastHom₂ b ∈ intCastHom₂.range :=
-    fun b _ => ⟨1, one_ne_zero, AddMonoidHom.mem_range.mpr ⟨b, by rw [one_nsmul]⟩⟩
-  exact exists_intertwining_injective_of_rational_equiv intDiagPair intDiagPair ratDiagPair
-    intCastHom₂ intCastHom₂ intCastHom₂_injective intCastHom₂_injective
-    intCast_intertwines_derive intCast_intertwines_norm
-    intCast_intertwines_derive intCast_intertwines_norm
-    basisFinset closure_basisFinset hrefl
-    basisFinset closure_basisFinset hrefl
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule"
@@ -2438,117 +1697,10 @@ namespace FirstInequality
 
 open HerbrandPair LocalUnitsCohomology
 
-theorem mul_eq_mul_of_hexagon {u₀ u₁ i₀ i₁ c₀ c₁ N n : ℕ}
-    (hhex : u₀ * c₀ * i₁ = i₀ * u₁ * c₁)
-    (hI : i₀ = N * i₁)
-    (hU : u₀ * n = N * u₁) :
-    u₀ * i₁ * c₀ = u₀ * i₁ * (n * c₁) := by
-  calc u₀ * i₁ * c₀ = u₀ * c₀ * i₁ := by ring
-    _ = i₀ * u₁ * c₁ := hhex
-    _ = N * u₁ * (i₁ * c₁) := by rw [hI]; ring
-    _ = u₀ * n * (i₁ * c₁) := by rw [hU]
-    _ = u₀ * i₁ * (n * c₁) := by ring
-
-theorem gate_cancellation_load_bearing :
-    ∃ u₀ i₁ c₀ c₁ n : ℕ,
-      u₀ * i₁ * c₀ = u₀ * i₁ * (n * c₁) ∧ c₀ ≠ n * c₁ := by
-  exact ⟨0, 1, 5, 1, 2, by norm_num, by decide⟩
-
 variable {U I C : Type} [AddCommGroup U] [AddCommGroup I] [AddCommGroup C]
-
-theorem firstInequality_tateCard_mul (T : HerbrandTriple U I C) {N n : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * n = N * T.P.tateCard₁) :
-    T.P.tateCard₀ * T.Q.tateCard₁ * T.R.tateCard₀
-      = T.P.tateCard₀ * T.Q.tateCard₁ * (n * T.R.tateCard₁) :=
-  mul_eq_mul_of_hexagon T.tateCard_mul hI hU
-
-theorem firstInequality_tateCard_eq (T : HerbrandTriple U I C) {N n : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * n = N * T.P.tateCard₁)
-    (hpos : T.P.tateCard₀ * T.Q.tateCard₁ ≠ 0) :
-    T.R.tateCard₀ = n * T.R.tateCard₁ :=
-  Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hpos)
-    (firstInequality_tateCard_mul T hI hU)
-
-theorem firstInequality_dvd (T : HerbrandTriple U I C) {N n : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * n = N * T.P.tateCard₁)
-    (hpos : T.P.tateCard₀ * T.Q.tateCard₁ ≠ 0) :
-    n ∣ T.R.tateCard₀ :=
-  ⟨T.R.tateCard₁, firstInequality_tateCard_eq T hI hU hpos⟩
-
-theorem firstInequality_le (T : HerbrandTriple U I C) {N n : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * n = N * T.P.tateCard₁)
-    (hpos : T.P.tateCard₀ * T.Q.tateCard₁ ≠ 0)
-    (hC : T.R.tateCard₁ ≠ 0) :
-    n ≤ T.R.tateCard₀ := by
-  rw [firstInequality_tateCard_eq T hI hU hpos]
-  exact Nat.le_mul_of_pos_right n (Nat.pos_of_ne_zero hC)
-
-theorem firstInequality_le_or_eq_zero (T : HerbrandTriple U I C) {N n : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * n = N * T.P.tateCard₁)
-    (hpos : T.P.tateCard₀ * T.Q.tateCard₁ ≠ 0) :
-    n ≤ T.R.tateCard₀ ∨ T.R.tateCard₀ = 0 := by
-  rcases Nat.eq_zero_or_pos T.R.tateCard₁ with hC | hC
-  · right
-    rw [firstInequality_tateCard_eq T hI hU hpos, hC, mul_zero]
-  · exact Or.inl (firstInequality_le T hI hU hpos hC.ne')
-
-theorem firstInequality_index_eq_of_le (T : HerbrandTriple U I C) {N n : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * n = N * T.P.tateCard₁)
-    (hpos : T.P.tateCard₀ * T.Q.tateCard₁ ≠ 0)
-    (hC : T.R.tateCard₁ ≠ 0)
-    (hsecond : T.R.tateCard₀ ≤ n) :
-    T.R.tateCard₀ = n :=
-  le_antisymm hsecond (firstInequality_le T hI hU hpos hC)
 
 private noncomputable def quadraticSplitTriple : HerbrandTriple ℤ (ℤ × ℤ) ℤ :=
   prodTriple (intCyclicPair 2) (intCyclicPair 2)
-
-theorem gate_firstInequality_fires_at_quadratic :
-    quadraticSplitTriple.R.tateCard₀ = 2 * quadraticSplitTriple.R.tateCard₁ ∧
-      quadraticSplitTriple.R.tateCard₀ = 2 ∧ (2 : ℕ) ≠ 1 := by
-  have hU₀ : (intCyclicPair 2).tateCard₀ = 2 := tateCard₀_intCyclicPair (by norm_num)
-  have hU₁ : (intCyclicPair 2).tateCard₁ = 1 := tateCard₁_intCyclicPair (by norm_num)
-  have hQ₀ : quadraticSplitTriple.Q.tateCard₀ = 4 := by
-    show ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₀ = 4
-    rw [tateCard₀_prod, hU₀]
-  have hQ₁ : quadraticSplitTriple.Q.tateCard₁ = 1 := by
-    show ((intCyclicPair 2).prod (intCyclicPair 2)).tateCard₁ = 1
-    rw [tateCard₁_prod, hU₁]
-  refine ⟨?_, ?_, by norm_num⟩
-  · refine firstInequality_tateCard_eq quadraticSplitTriple (N := 4) ?_ ?_ ?_
-    · rw [hQ₀, hQ₁]
-    · show (intCyclicPair 2).tateCard₀ * 2 = 4 * (intCyclicPair 2).tateCard₁
-      rw [hU₀, hU₁]
-    · show (intCyclicPair 2).tateCard₀ * _ ≠ 0
-      rw [hU₀, hQ₁]
-      norm_num
-  · exact hU₀
-
-theorem gate_firstInequality_content :
-    (2 : ℕ) ≤ quadraticSplitTriple.R.tateCard₀ ∧
-      1 < quadraticSplitTriple.R.tateCard₀ := by
-  have h := gate_firstInequality_fires_at_quadratic
-  constructor
-  · rw [h.2.1]
-  · rw [h.2.1]; norm_num
-
-theorem gate_le_form_consumes_finiteness :
-    ∃ c₀ c₁ n : ℕ, c₀ = n * c₁ ∧ ¬ n ≤ c₀ := by
-  exact ⟨0, 0, 2, by norm_num, by norm_num⟩
-
-theorem gate_firstInequality_degenerate (T : HerbrandTriple U I C) {N : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * 1 = N * T.P.tateCard₁)
-    (hpos : T.P.tateCard₀ * T.Q.tateCard₁ ≠ 0) :
-    T.R.tateCard₀ = T.R.tateCard₁ := by
-  have h := firstInequality_tateCard_eq T hI hU hpos
-  rwa [one_mul] at h
 
 end FirstInequality
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite"
@@ -2596,18 +1748,6 @@ theorem norm_comm {n : ℕ} (hσ : σ ^ n = 1) (hτ : τ ^ n = 1) (a : A) :
   rw [ofAddAut_norm_apply, ofAddAut_norm_apply, map_sum]
   exact Finset.sum_congr rfl fun i _ => (map_pow_apply σ τ f hf i a).symm
 
-include hf in
-
-theorem range_stable : ∀ b ∈ f.range, τ b ∈ f.range := by
-  rintro _ ⟨a, rfl⟩
-  exact ⟨σ a, hf a⟩
-
-include hf in
-theorem range_stable_symm : ∀ b ∈ f.range, τ.symm b ∈ f.range := by
-  rintro _ ⟨a, rfl⟩
-  refine ⟨σ.symm a, τ.injective ?_⟩
-  rw [τ.apply_symm_apply, ← hf, σ.apply_symm_apply]
-
 end Equivariant
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite"
 
@@ -2651,137 +1791,12 @@ section Hexagon
 
 variable {A B C : Type*} [AddCommGroup A] [AddCommGroup B] [AddCommGroup C]
 
-theorem tateCard₀_quot_ne_zero (S : HerbrandTriple A B C) (hP : S.P.tateCard₁ ≠ 0)
-    (hQ : S.Q.tateCard₀ ≠ 0) : S.R.tateCard₀ ≠ 0 := by
-  haveI : Finite (S.P.norm.ker ⧸ S.P.derive.range.addSubgroupOf S.P.norm.ker) :=
-    Nat.finite_of_card_ne_zero hP
-  haveI : Finite (S.Q.derive.ker ⧸ S.Q.norm.range.addSubgroupOf S.Q.derive.ker) :=
-    Nat.finite_of_card_ne_zero hQ
-  have key := nat_card_eq_card_range_mul_card_ker S.connecting
-  rw [← S.exact_at_quot] at key
-  show Nat.card (S.R.derive.ker ⧸ S.R.norm.range.addSubgroupOf S.R.derive.ker) ≠ 0
-  rw [key]
-  refine mul_ne_zero ?_ ?_
-  · exact Nat.card_ne_zero.mpr ⟨⟨0⟩, inferInstance⟩
-  · exact Nat.card_ne_zero.mpr ⟨⟨0⟩, Finite.of_surjective _ S.inducedπ.rangeRestrict_surjective⟩
-
-theorem tateCard₁_quot_ne_zero (T : HerbrandTriple A B C) (hP : T.P.tateCard₀ ≠ 0)
-    (hQ : T.Q.tateCard₁ ≠ 0) : T.R.tateCard₁ ≠ 0 :=
-  tateCard₀_quot_ne_zero T.swap hP hQ
-
-theorem firstInequality_tateCard_eq' (T : HerbrandTriple A B C) {N n : ℕ}
-    (hI : T.Q.tateCard₀ = N * T.Q.tateCard₁)
-    (hU : T.P.tateCard₀ * n = N * T.P.tateCard₁)
-    (hpos : T.P.tateCard₀ * T.Q.tateCard₁ ≠ 0) :
-    T.R.tateCard₀ = n * T.R.tateCard₁ :=
-  Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hpos) (FirstInequality.mul_eq_mul_of_hexagon T.tateCard_mul hI hU)
-
 end Hexagon
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite"
 
 section Shape
 
 variable {U I C : Type*} [AddCommGroup U] [AddCommGroup I] [AddCommGroup C]
-
-theorem tateCard₀_eq_of_shape (σU : AddAut U) (σI : AddAut I) (σC : AddAut C) {n : ℕ}
-    (hU1 : σU ^ n = 1) (hI1 : σI ^ n = 1) (hC1 : σC ^ n = 1)
-    (κ : U →+ I) (φ : I →+ C)
-    (hκ : Function.Injective κ) (hκσ : ∀ u, κ (σU u) = σI (κ u)) (hφσ : ∀ i, φ (σI i) = σC (φ i))
-    (hex : κ.range = φ.ker) (hfin : Finite (C ⧸ φ.range)) {N : ℕ}
-    (hI : (ofAddAut σI n hI1).tateCard₀ = N * (ofAddAut σI n hI1).tateCard₁)
-    (hU : (ofAddAut σU n hU1).tateCard₀ * n = N * (ofAddAut σU n hU1).tateCard₁)
-    (hpos : (ofAddAut σU n hU1).tateCard₀ * (ofAddAut σI n hI1).tateCard₁ ≠ 0) :
-    (ofAddAut σC n hC1).tateCard₀ = n * (ofAddAut σC n hC1).tateCard₁ := by
-
-  have hs := range_stable σU σI κ hκσ
-  have hs' := range_stable_symm σU σI κ hκσ
-  let σQ : AddAut (I ⧸ κ.range) := quotAut σI κ.range hs hs'
-  have hQ1 : σQ ^ n = 1 := quotAut_pow_eq_one σI κ.range hs hs' hI1
-  have hmkσ : ∀ i, QuotientAddGroup.mk' κ.range (σI i) = σQ (QuotientAddGroup.mk' κ.range i) :=
-    mk'_quotAut σI κ.range hs hs'
-
-  let T₁ : HerbrandTriple U I (I ⧸ κ.range) :=
-    { P := ofAddAut σU n hU1
-      Q := ofAddAut σI n hI1
-      R := ofAddAut σQ n hQ1
-      ι := κ
-      π := QuotientAddGroup.mk' κ.range
-      ι_injective := hκ
-      π_surjective := QuotientAddGroup.mk'_surjective _
-      exact := (QuotientAddGroup.ker_mk' κ.range).symm
-      derive_ι := derive_comm σU σI κ hκσ hU1 hI1
-      norm_ι := norm_comm σU σI κ hκσ hU1 hI1
-      derive_π := derive_comm σI σQ _ hmkσ hI1 hQ1
-      norm_π := norm_comm σI σQ _ hmkσ hI1 hQ1 }
-  have h1 : T₁.R.tateCard₀ = n * T₁.R.tateCard₁ := firstInequality_tateCard_eq' T₁ hI hU hpos
-  have hR1 : T₁.R.tateCard₁ ≠ 0 :=
-    tateCard₁_quot_ne_zero T₁ (left_ne_zero_of_mul hpos) (right_ne_zero_of_mul hpos)
-
-  have hle : κ.range ≤ φ.ker := hex.le
-  let φ' : I ⧸ κ.range →+ C := QuotientAddGroup.lift κ.range φ hle
-  have hφ'mk : ∀ i, φ' (QuotientAddGroup.mk i) = φ i := fun i => QuotientAddGroup.lift_mk' κ.range hle i
-  have hφ'inj : Function.Injective φ' := by
-    rw [injective_iff_map_eq_zero]
-    intro x hx
-    induction x using QuotientAddGroup.induction_on with
-    | H i =>
-      rw [hφ'mk] at hx
-      have hi : i ∈ κ.range := by rw [hex]; exact hx
-      exact (QuotientAddGroup.eq_zero_iff i).mpr hi
-  have hφ'range : φ'.range = φ.range := by
-    ext c
-    constructor
-    · rintro ⟨x, rfl⟩
-      induction x using QuotientAddGroup.induction_on with
-      | H i => exact ⟨i, (hφ'mk i).symm⟩
-    · rintro ⟨i, rfl⟩
-      exact ⟨QuotientAddGroup.mk i, hφ'mk i⟩
-  have hφ'σ : ∀ x, φ' (σQ x) = σC (φ' x) := by
-    intro x
-    induction x using QuotientAddGroup.induction_on with
-    | H i =>
-      show φ' (quotAut σI κ.range hs hs' (QuotientAddGroup.mk i)) = σC (φ' (QuotientAddGroup.mk i))
-      rw [quotAut_mk, hφ'mk, hφ'mk, hφσ]
-
-  have ht := range_stable σI σC φ hφσ
-  have ht' := range_stable_symm σI σC φ hφσ
-  let σR : AddAut (C ⧸ φ.range) := quotAut σC φ.range ht ht'
-  have hRn : σR ^ n = 1 := quotAut_pow_eq_one σC φ.range ht ht' hC1
-  have hmkσ' : ∀ c, QuotientAddGroup.mk' φ.range (σC c) = σR (QuotientAddGroup.mk' φ.range c) :=
-    mk'_quotAut σC φ.range ht ht'
-
-  let T₂ : HerbrandTriple (I ⧸ κ.range) C (C ⧸ φ.range) :=
-    { P := ofAddAut σQ n hQ1
-      Q := ofAddAut σC n hC1
-      R := ofAddAut σR n hRn
-      ι := φ'
-      π := QuotientAddGroup.mk' φ.range
-      ι_injective := hφ'inj
-      π_surjective := QuotientAddGroup.mk'_surjective _
-      exact := by rw [hφ'range]; exact (QuotientAddGroup.ker_mk' φ.range).symm
-      derive_ι := derive_comm σQ σC φ' hφ'σ hQ1 hC1
-      norm_ι := norm_comm σQ σC φ' hφ'σ hQ1 hC1
-      derive_π := derive_comm σC σR _ hmkσ' hC1 hRn
-      norm_π := norm_comm σC σR _ hmkσ' hC1 hRn }
-  haveI := hfin
-  have h2 : T₁.R.tateCard₀ * (ofAddAut σC n hC1).tateCard₁ =
-      (ofAddAut σC n hC1).tateCard₀ * T₁.R.tateCard₁ := T₂.tateCard_mul_of_finite_quot
-  rw [h1] at h2
-  have h3 : (ofAddAut σC n hC1).tateCard₀ * T₁.R.tateCard₁ =
-      n * (ofAddAut σC n hC1).tateCard₁ * T₁.R.tateCard₁ := by
-    rw [← h2]; ring
-  exact Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hR1) h3
-
-theorem dvd_tateCard₀_of_shape (σU : AddAut U) (σI : AddAut I) (σC : AddAut C) {n : ℕ}
-    (hU1 : σU ^ n = 1) (hI1 : σI ^ n = 1) (hC1 : σC ^ n = 1)
-    (κ : U →+ I) (φ : I →+ C)
-    (hκ : Function.Injective κ) (hκσ : ∀ u, κ (σU u) = σI (κ u)) (hφσ : ∀ i, φ (σI i) = σC (φ i))
-    (hex : κ.range = φ.ker) (hfin : Finite (C ⧸ φ.range)) {N : ℕ}
-    (hI : (ofAddAut σI n hI1).tateCard₀ = N * (ofAddAut σI n hI1).tateCard₁)
-    (hU : (ofAddAut σU n hU1).tateCard₀ * n = N * (ofAddAut σU n hU1).tateCard₁)
-    (hpos : (ofAddAut σU n hU1).tateCard₀ * (ofAddAut σI n hI1).tateCard₁ ≠ 0) :
-    n ∣ (ofAddAut σC n hC1).tateCard₀ :=
-  ⟨_, tateCard₀_eq_of_shape σU σI σC hU1 hI1 hC1 κ φ hκ hκσ hφσ hex hfin hI hU hpos⟩
 
 end Shape
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite"
@@ -3215,17 +2230,6 @@ theorem tateCard₁_coinducedPair :
 end DegreeOne
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite"
 
-theorem herbrandQuotient_coinducedPair (hτ : τ ^ m = 1) :
-    (coinducedPair d m τ hτ).tateCard₀ = (HerbrandPair.ofAddAut τ m hτ).tateCard₀
-      ∧ (coinducedPair d m τ hτ).tateCard₁ = (HerbrandPair.ofAddAut τ m hτ).tateCard₁ :=
-  ⟨tateCard₀_coinducedPair d m τ hτ, tateCard₁_coinducedPair d m τ hτ⟩
-
-theorem isCohTrivial_coinducedPair_iff (hτ : τ ^ m = 1) :
-    IsCohTrivial (coinducedPair d m τ hτ)
-      ↔ IsCohTrivial (HerbrandPair.ofAddAut τ m hτ) := by
-  unfold IsCohTrivial
-  rw [tateCard₀_coinducedPair d m τ hτ, tateCard₁_coinducedPair d m τ hτ]
-
 section Gates
 
 private theorem negAddAut_apply (a : ℤ) : negAddAut ℤ a = -a := rfl
@@ -3234,93 +2238,6 @@ theorem tateCard₀_coinducedPair_int (hm : m ≠ 0) :
     (coinducedPair d m (1 : AddAut ℤ) (one_pow m)).tateCard₀ = m := by
   rw [tateCard₀_coinducedPair d m (1 : AddAut ℤ) (one_pow m)]
   exact tateCard₀_intCyclicPair hm
-
-theorem coinducedPair_not_isCohTrivial :
-    ¬ IsCohTrivial (coinducedPair 2 2 (1 : AddAut ℤ) (one_pow 2)) := by
-  intro h
-  have h2 := tateCard₀_coinducedPair_int 2 2 (by omega)
-  rw [h.1] at h2
-  omega
-
-theorem twistedShiftAut_const_ne :
-    twistedShiftAut 2 (negAddAut ℤ) (fun _ => (1 : ℤ)) ≠ (fun _ => (1 : ℤ)) := by
-  intro h
-  have happ := congrFun h 1
-  rw [twistedShiftAut_apply, if_pos (by decide : (1 : ZMod 2) + 1 = 0)] at happ
-  exact absurd (show (-1 : ℤ) = 1 from happ) (by omega)
-
-theorem tateCard₁_negPair :
-    (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).tateCard₁ = 2 := by
-  have hnorm : ∀ a : ℤ,
-      (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).norm a = 0 := by
-    intro a
-    rw [HerbrandPair.ofAddAut_norm_apply]
-    simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero,
-      pow_one, AddAut.one_apply', negAddAut_apply]
-    ring
-  have hderive : ∀ a : ℤ,
-      (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).derive a = -(2 * a) := by
-    intro a
-    rw [HerbrandPair.ofAddAut_derive_apply, negAddAut_apply]
-    ring
-  have hsurj : Function.Surjective ((Int.castAddHom (ZMod 2)).comp
-      (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).norm.ker.subtype) := by
-    intro z
-    obtain ⟨a, ha⟩ := ZMod.intCast_surjective z
-    exact ⟨⟨a, AddMonoidHom.mem_ker.mpr (hnorm a)⟩, ha⟩
-  have hker : ((Int.castAddHom (ZMod 2)).comp
-      (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).norm.ker.subtype).ker
-      = (HerbrandPair.ofAddAut (negAddAut ℤ) 2
-          (negAddAut_sq ℤ)).derive.range.addSubgroupOf
-        (HerbrandPair.ofAddAut (negAddAut ℤ) 2 (negAddAut_sq ℤ)).norm.ker := by
-    ext ⟨x, hx⟩
-    simp only [AddMonoidHom.mem_ker, AddMonoidHom.coe_comp, Function.comp_apply,
-      AddSubgroup.coe_subtype, Int.coe_castAddHom, AddSubgroup.mem_addSubgroupOf,
-      AddMonoidHom.mem_range]
-    rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
-    constructor
-    · rintro ⟨a, ha⟩
-      exact ⟨-a, by rw [hderive]; omega⟩
-    · rintro ⟨a, ha⟩
-      rw [hderive] at ha
-      exact ⟨-a, by omega⟩
-  rw [HerbrandPair.tateCard₁, ← hker]
-  rw [Nat.card_congr (QuotientAddGroup.quotientKerEquivOfSurjective _ hsurj).toEquiv]
-  exact Nat.card_zmod 2
-
-theorem tateCard₁_coinducedPair_neg :
-    (coinducedPair 3 2 (negAddAut ℤ) (negAddAut_sq ℤ)).tateCard₁ = 2 := by
-  rw [tateCard₁_coinducedPair 3 2 (negAddAut ℤ) (negAddAut_sq ℤ)]
-  exact tateCard₁_negPair
-
-theorem isCohTrivial_ofAddAut_one (σ : AddAut M) (hσ : σ ^ 1 = 1) :
-    IsCohTrivial (HerbrandPair.ofAddAut σ 1 hσ) := by
-  have hσ1 : σ = 1 := by rw [← pow_one σ, hσ]
-  have hnorm : ∀ a : M, (HerbrandPair.ofAddAut σ 1 hσ).norm a = a := by
-    intro a
-    rw [HerbrandPair.ofAddAut_norm_apply, Finset.sum_range_one, pow_zero,
-      AddAut.one_apply']
-  constructor
-  ·
-    rw [HerbrandPair.tateCard₀, Nat.card_eq_one_iff_exists]
-    refine ⟨QuotientAddGroup.mk 0, fun y => QuotientAddGroup.induction_on y fun x => ?_⟩
-    refine (QuotientAddGroup.eq.mpr ?_).symm
-    rw [AddSubgroup.mem_addSubgroupOf]
-    exact ⟨((-(0 : (HerbrandPair.ofAddAut σ 1 hσ).derive.ker) + x :
-      (HerbrandPair.ofAddAut σ 1 hσ).derive.ker) : M), hnorm _⟩
-  ·
-    rw [HerbrandPair.tateCard₁, Nat.card_eq_one_iff_exists]
-    have hker : ∀ x : (HerbrandPair.ofAddAut σ 1 hσ).norm.ker, x = 0 := by
-      rintro ⟨x, hx⟩
-      rw [AddMonoidHom.mem_ker, hnorm] at hx
-      exact Subtype.ext hx
-    exact ⟨QuotientAddGroup.mk 0, fun y =>
-      QuotientAddGroup.induction_on y fun x => congrArg QuotientAddGroup.mk (hker x)⟩
-
-theorem isCohTrivial_coinducedPair_one :
-    IsCohTrivial (coinducedPair d 1 (1 : AddAut M) (one_pow 1)) :=
-  (isCohTrivial_coinducedPair_iff d 1 (1 : AddAut M) (one_pow 1)).mpr
-    (isCohTrivial_ofAddAut_one (1 : AddAut M) (one_pow 1))
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite"
@@ -3474,9 +2391,6 @@ theorem cornerProj_val_self (y : Corner e he) : cornerProj e he y.1 = y := by
   calc e 0 * (e 0 * r * e 0) * e 0 = (e 0 * e 0) * r * (e 0 * e 0) := by ring
     _ = e 0 * r * e 0 := by rw [h]
 
-theorem cornerProj_surjective : Function.Surjective (cornerProj e he) :=
-  fun y => ⟨y.1, cornerProj_val_self e he y⟩
-
 theorem val_eq_e_mul (y : Corner e he) : y.1 = e 0 * y.1 := by
   obtain ⟨r, hr⟩ := y.2
   rw [← hr]
@@ -3497,10 +2411,6 @@ def cornerCongr (ρ : C ≃+* C) (hρ : ρ (e 0) = e 0) : Corner e he ≃+* Corn
 
 @[scoped simp] theorem cornerCongr_val (ρ : C ≃+* C) (hρ : ρ (e 0) = e 0) (y : Corner e he) :
     (cornerCongr e he ρ hρ y).1 = ρ y.1 := rfl
-
-theorem cornerProj_congr (ρ : C ≃+* C) (hρ : ρ (e 0) = e 0) (x : C) :
-    cornerProj e he (ρ x) = cornerCongr e he ρ hρ (cornerProj e he x) :=
-  Subtype.ext (by simp only [cornerProj_val, cornerCongr_val, map_mul, hρ])
 
 end Corner
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand"
@@ -3573,33 +2483,6 @@ def cornerAut : Corner e he ≃+* Corner e he :=
 
 @[scoped simp] theorem cornerAut_val (y : Corner e he) : (cornerAut σ e he hσe y).1 = (σ ^ d) y.1 := rfl
 
-def cycShift (ρ : Corner e he ≃+* Corner e he) (f : ZMod d → Corner e he) : ZMod d → Corner e he :=
-  fun i => if i + 1 = 0 then ρ (f (i + 1)) else f (i + 1)
-
-include hσe in
-
-theorem splittingHom_σ (x : C) :
-    splittingHom σ e he (σ x) = cycShift e he (cornerAut σ e he hσe) (splittingHom σ e he x) := by
-  funext i
-  obtain ⟨a, ha, rfl⟩ : ∃ a : ℕ, a < d ∧ ((a : ℕ) : ZMod d) = i := ⟨i.val, ZMod.val_lt i, ZMod.natCast_zmod_val i⟩
-  apply Subtype.ext
-  have hsucc : ((a : ℕ) : ZMod d) + 1 = ((a + 1 : ℕ) : ZMod d) := by push_cast; rfl
-  unfold cycShift
-  by_cases h : a + 1 = d
-  ·
-    have h0 : ((a : ℕ) : ZMod d) + 1 = 0 := by rw [hsucc, h, ZMod.natCast_self]
-    have hd : (σ ^ d) x = (σ ^ a) (σ x) := by rw [← h, pow_succ, RingAut.mul_apply]
-    rw [if_pos h0, cornerAut_val, splittingHom_apply_val, splittingHom_apply_val, h0, ZMod.val_zero, pow_zero,
-      RingAut.one_apply, map_mul, map_mul, pow_d_apply_e σ e hσe, ZMod.val_cast_of_lt ha, hd]
-  · have hlt : a + 1 < d := by omega
-    have h0 : ((a : ℕ) : ZMod d) + 1 ≠ 0 := by
-      rw [hsucc]; intro hz
-      have hv := ZMod.val_cast_of_lt hlt
-      rw [hz, ZMod.val_zero] at hv
-      omega
-    rw [if_neg h0, splittingHom_apply_val, splittingHom_apply_val, hsucc, ZMod.val_cast_of_lt ha,
-      ZMod.val_cast_of_lt hlt, pow_succ, RingAut.mul_apply]
-
 end Equivariance
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand"
 
@@ -3607,85 +2490,6 @@ section Units
 
 variable {C : Type*} [CommRing C] {d : ℕ} [NeZero d]
 variable (σ : C ≃+* C) (e : ZMod d → C) (he : CompleteOrthogonalIdempotents e) (hσe : ∀ i, σ (e i) = e (i + 1))
-
-def unitsAut : AddAut (Additive Cˣ) := MulEquiv.toAdditive (Units.mapEquiv σ.toMulEquiv)
-
-def cornerUnitsAut : AddAut (Additive (Corner e he)ˣ) :=
-  MulEquiv.toAdditive (Units.mapEquiv (cornerAut σ e he hσe).toMulEquiv)
-
-noncomputable def unitsSplitting : Additive Cˣ ≃+ (ZMod d → Additive (Corner e he)ˣ) :=
-  (MulEquiv.toAdditive ((Units.mapEquiv (splitting σ e he hσe).toMulEquiv).trans MulEquiv.piUnits)).trans
-    (AddEquiv.piAdditive _)
-
-theorem unitsAut_toMul_val (a : Additive Cˣ) : ((unitsAut σ a).toMul : C) = σ (a.toMul : C) := rfl
-
-theorem unitsAut_pow_toMul_val (k : ℕ) (a : Additive Cˣ) :
-    (((unitsAut σ ^ k) a).toMul : C) = (σ ^ k) (a.toMul : C) := by
-  induction k generalizing a with
-  | zero => rfl
-  | succ k ih => rw [pow_succ, AddAut.mul_apply', ih, unitsAut_toMul_val, pow_succ, RingAut.mul_apply]
-
-theorem unitsAut_pow_eq_one {n : ℕ} (hσ : σ ^ n = 1) : unitsAut σ ^ n = 1 := by
-  refine AddEquiv.ext fun a => ?_
-  apply Additive.toMul.injective
-  apply Units.ext
-  rw [unitsAut_pow_toMul_val, hσ, AddAut.one_apply', RingAut.one_apply]
-
-theorem cornerUnitsAut_toMul_val (a : Additive (Corner e he)ˣ) :
-    (((cornerUnitsAut σ e he hσe a).toMul : (Corner e he)ˣ) : Corner e he).1 = (σ ^ d) ((a.toMul : Corner e he)).1 := rfl
-
-theorem cornerUnitsAut_pow_toMul_val (k : ℕ) (a : Additive (Corner e he)ˣ) :
-    ((((cornerUnitsAut σ e he hσe ^ k) a).toMul : (Corner e he)ˣ) : Corner e he).1 = (σ ^ (d * k)) ((a.toMul : Corner e he)).1 := by
-  induction k generalizing a with
-  | zero => rfl
-  | succ k ih =>
-      rw [pow_succ, AddAut.mul_apply', ih, cornerUnitsAut_toMul_val, Nat.mul_succ, pow_add, RingAut.mul_apply]
-
-theorem cornerUnitsAut_pow_eq_one {m : ℕ} (hσ : σ ^ (d * m) = 1) : cornerUnitsAut σ e he hσe ^ m = 1 := by
-  refine AddEquiv.ext fun a => ?_
-  apply Additive.toMul.injective
-  apply Units.ext
-  apply Subtype.ext
-  rw [cornerUnitsAut_pow_toMul_val, hσ, AddAut.one_apply', RingAut.one_apply]
-
-theorem unitsSplitting_toMul_val (a : Additive Cˣ) (i : ZMod d) :
-    (((unitsSplitting σ e he hσe a i).toMul : (Corner e he)ˣ) : Corner e he) = splittingHom σ e he (a.toMul : C) i := rfl
-
-theorem unitsSplitting_unitsAut (a : Additive Cˣ) :
-    unitsSplitting σ e he hσe (unitsAut σ a) =
-      twistedShiftAut d (cornerUnitsAut σ e he hσe) (unitsSplitting σ e he hσe a) := by
-  funext i
-  apply Additive.toMul.injective
-  apply Units.ext
-  rw [unitsSplitting_toMul_val, unitsAut_toMul_val, splittingHom_σ σ e he hσe, twistedShiftAut_apply]
-  unfold cycShift
-  by_cases hi : i + 1 = 0
-  · rw [if_pos hi, if_pos hi]
-    apply Subtype.ext
-    rw [cornerUnitsAut_toMul_val, unitsSplitting_toMul_val]
-    rfl
-  · rw [if_neg hi, if_neg hi, unitsSplitting_toMul_val]
-
-noncomputable def unitsPair (n : ℕ) (hσ : σ ^ n = 1) : HerbrandPair (Additive Cˣ) :=
-  ofAddAut (unitsAut σ) n (unitsAut_pow_eq_one σ hσ)
-
-noncomputable def coinducedModel (m : ℕ) (hσ : σ ^ (d * m) = 1) : HerbrandPair (ZMod d → Additive (Corner e he)ˣ) :=
-  @coinducedPair d m (Additive (Corner e he)ˣ) _ (cornerUnitsAut σ e he hσe) _ (cornerUnitsAut_pow_eq_one σ e he hσe hσ)
-
-theorem coinducedModel_eq (m : ℕ) (hσ : σ ^ (d * m) = 1) :
-    coinducedModel σ e he hσe m hσ =
-      ofAddAut (twistedShiftAut d (cornerUnitsAut σ e he hσe)) (d * m)
-        (twistedShiftAut_pow_card d m _ (cornerUnitsAut_pow_eq_one σ e he hσe hσ)) := rfl
-
-theorem tateCard₀_units_eq_coinduced (m : ℕ) (hσ : σ ^ (d * m) = 1) :
-    (unitsPair σ (d * m) hσ).tateCard₀ = (coinducedModel σ e he hσe m hσ).tateCard₀ :=
-  tateCard₀_ofAddAut_congr _ _ (unitsSplitting σ e he hσe) (unitsSplitting_unitsAut σ e he hσe) _ _
-    (twistedShiftAut_pow_card d m _ (cornerUnitsAut_pow_eq_one σ e he hσe hσ))
-
-theorem tateCard₁_units_eq_coinduced (m : ℕ) (hσ : σ ^ (d * m) = 1) :
-    (unitsPair σ (d * m) hσ).tateCard₁ = (coinducedModel σ e he hσe m hσ).tateCard₁ :=
-  tateCard₁_ofAddAut_congr _ _ (unitsSplitting σ e he hσe) (unitsSplitting_unitsAut σ e he hσe) _ _
-    (twistedShiftAut_pow_card d m _ (cornerUnitsAut_pow_eq_one σ e he hσe hσ))
 
 end Units
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand"
@@ -3695,66 +2499,12 @@ section Shapiro
 variable {C : Type*} [CommRing C] {d : ℕ} [NeZero d]
 variable (σ : C ≃+* C) (e : ZMod d → C) (he : CompleteOrthogonalIdempotents e) (hσe : ∀ i, σ (e i) = e (i + 1))
 
-noncomputable def cornerUnitsPair (m : ℕ) (hσ : σ ^ (d * m) = 1) : HerbrandPair (Additive (Corner e he)ˣ) :=
-  ofAddAut (cornerUnitsAut σ e he hσe) m (cornerUnitsAut_pow_eq_one σ e he hσe hσ)
-
-theorem tateCard₀_units_eq_corner (m : ℕ) (hσ : σ ^ (d * m) = 1) :
-    (unitsPair σ (d * m) hσ).tateCard₀ = (cornerUnitsPair σ e he hσe m hσ).tateCard₀ := by
-  rw [tateCard₀_units_eq_coinduced σ e he hσe m hσ]
-  exact tateCard₀_coinducedPair d m _ _
-
-theorem tateCard₁_units_eq_corner (m : ℕ) (hσ : σ ^ (d * m) = 1) :
-    (unitsPair σ (d * m) hσ).tateCard₁ = (cornerUnitsPair σ e he hσe m hσ).tateCard₁ := by
-  rw [tateCard₁_units_eq_coinduced σ e he hσe m hσ]
-  exact tateCard₁_coinducedPair d m _ _
-
-theorem isCohTrivial_units_iff (m : ℕ) (hσ : σ ^ (d * m) = 1) :
-    IsCohTrivial (unitsPair σ (d * m) hσ) ↔ IsCohTrivial (cornerUnitsPair σ e he hσe m hσ) := by
-  unfold IsCohTrivial
-  rw [tateCard₀_units_eq_corner σ e he hσe m hσ, tateCard₁_units_eq_corner σ e he hσe m hσ]
-
 end Shapiro
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand"
 
 section Controls
 
 variable (R : Type*) [CommRing R] (d : ℕ) [NeZero d]
-
-def shiftEquiv : (ZMod d → R) ≃+* (ZMod d → R) where
-  toFun f j := f (j - 1)
-  invFun f j := f (j + 1)
-  left_inv f := funext fun j => by show f (j + 1 - 1) = f j; rw [add_sub_cancel_right]
-  right_inv f := funext fun j => by show f (j - 1 + 1) = f j; rw [sub_add_cancel]
-  map_mul' _ _ := rfl
-  map_add' _ _ := rfl
-
-omit [NeZero d] in
-theorem shiftEquiv_apply (f : ZMod d → R) (j : ZMod d) : shiftEquiv R d f j = f (j - 1) := rfl
-
-omit [NeZero d] in
-theorem shiftEquiv_pow_apply (k : ℕ) (f : ZMod d → R) (j : ZMod d) : (shiftEquiv R d ^ k) f j = f (j - k) := by
-  induction k generalizing f j with
-  | zero => rw [pow_zero, RingAut.one_apply, Nat.cast_zero, sub_zero]
-  | succ k ih => rw [pow_succ, RingAut.mul_apply, ih, shiftEquiv_apply, Nat.cast_succ, sub_sub, add_comm]
-
-omit [NeZero d] in
-theorem shiftEquiv_pow_d : shiftEquiv R d ^ (d * 1) = 1 :=
-  RingEquiv.ext fun f => funext fun j => by rw [mul_one, shiftEquiv_pow_apply, ZMod.natCast_self, sub_zero]; rfl
-
-theorem coordinate_idempotents : CompleteOrthogonalIdempotents (fun i : ZMod d => (Pi.single i 1 : ZMod d → R)) := by
-  classical
-  exact CompleteOrthogonalIdempotents.single (fun _ : ZMod d => R)
-
-omit [NeZero d] in
-theorem shiftEquiv_single (i : ZMod d) :
-    shiftEquiv R d (Pi.single i 1) = Pi.single (i + 1) 1 := by
-  classical
-  funext j
-  rw [shiftEquiv_apply]
-  by_cases h : j = i + 1
-  · subst h; rw [add_sub_cancel_right, Pi.single_eq_same, Pi.single_eq_same]
-  · rw [Pi.single_eq_of_ne h, Pi.single_eq_of_ne]
-    intro h'; apply h; rw [← h', sub_add_cancel]
 
 end Controls
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand"
@@ -3794,8 +2544,6 @@ noncomputable def piPair (P : ∀ i, HerbrandPair (A i)) : HerbrandPair (∀ i, 
   norm_derive f := funext fun i => (P i).norm_derive (f i)
 
 variable (P : ∀ i, HerbrandPair (A i))
-
-theorem piPair_derive_apply (f : ∀ i, A i) (i : ι) : (piPair P).derive f i = (P i).derive (f i) := rfl
 
 theorem piPair_norm_apply (f : ∀ i, A i) (i : ι) : (piPair P).norm f i = (P i).norm (f i) := rfl
 
@@ -3859,18 +2607,6 @@ theorem tateCard₁_piPair [Fintype ι] : (piPair P).tateCard₁ = ∏ i, (P i).
   have h := tateCard₀_piPair (fun i => (P i).swap)
   rw [← piPair_swap, tateCard₀_swap] at h
   simpa only [tateCard₀_swap] using h
-
-theorem tateCard₀_piPair_eq_one (h : ∀ i, (P i).tateCard₀ = 1) : (piPair P).tateCard₀ = 1 := by
-  rw [tateCard₀_piPair_eq_card]
-  have hi : ∀ i, Subsingleton ((P i).derive.ker ⧸ (P i).norm.range.addSubgroupOf (P i).derive.ker) ∧
-      Nonempty ((P i).derive.ker ⧸ (P i).norm.range.addSubgroupOf (P i).derive.ker) :=
-    fun i => Nat.card_eq_one_iff_unique.mp (h i)
-  haveI : ∀ i, Subsingleton ((P i).derive.ker ⧸ (P i).norm.range.addSubgroupOf (P i).derive.ker) := fun i => (hi i).1
-  exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, ⟨fun _ => 0⟩⟩
-
-theorem tateCard₁_piPair_eq_one (h : ∀ i, (P i).tateCard₁ = 1) : (piPair P).tateCard₁ = 1 := by
-  have h' := tateCard₀_piPair_eq_one (fun i => (P i).swap) (fun i => by rw [tateCard₀_swap]; exact h i)
-  rwa [← piPair_swap, tateCard₀_swap] at h'
 
 end Pi
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle"
@@ -3997,10 +2733,6 @@ omit [NumberField K] in
 theorem finSplit_def (v : HeightOneSpectrum (𝓞 K)) :
     finSplit K L v = Nat.card {w : HeightOneSpectrum (𝓞 L) // w.under (𝓞 K) = v} := rfl
 
-omit [NumberField K] in
-theorem infSplit_def (v : InfinitePlace K) :
-    infSplit K L v = Nat.card {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v} := rfl
-
 end M4aHerbrand.LocalDegree
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle"
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle"
@@ -4036,30 +2768,6 @@ section Fibre
 variable {A B : Type*} [CommRing A] [CommRing B] [Algebra A B]
   (G : Type*) [Group G] [Finite G] [MulSemiringAction G B] [IsGaloisGroup G A B]
   (p : Ideal A)
-
-theorem subsingleton_orbitQuotient_primesOver :
-    Subsingleton (orbitRel.Quotient G (primesOver p B)) := by
-  constructor
-  refine Quotient.ind₂ ?_
-  intro a b
-  obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq G b a
-  exact Quotient.sound ⟨σ, hσ⟩
-
-theorem natCard_orbitQuotient_primesOver_eq_one
-    [IsDomain A] [Nontrivial B] [Algebra.IsIntegral A B] [Module.IsTorsionFree A B]
-    [p.IsPrime] :
-    Nat.card (orbitRel.Quotient G (primesOver p B)) = 1 := by
-  haveI := subsingleton_orbitQuotient_primesOver (B := B) G p
-  haveI hne : Nonempty (primesOver p B) := inferInstance
-  haveI : Nonempty (orbitRel.Quotient G (primesOver p B)) :=
-    ⟨Quotient.mk (orbitRel G (primesOver p B)) hne.some⟩
-  exact Nat.card_eq_one_iff_unique.mpr ⟨inferInstance, inferInstance⟩
-
-def primesOverEquivQuotientStabilizer (w₀ : primesOver p B) :
-    (primesOver p B) ≃ G ⧸ MulAction.stabilizer G w₀ :=
-  ((Equiv.Set.univ _).symm.trans
-    (Equiv.setCongr (MulAction.orbit_eq_univ G w₀).symm)).trans
-    (MulAction.orbitEquivQuotientStabilizer G w₀)
 
 end Fibre
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle"
@@ -4194,57 +2902,6 @@ omit [FaithfulSMul A B] [Module.IsTorsionFree A B] [Finite G] in
     ((σ • w : ↥(finitePlacesOver (B := B) S')) : HeightOneSpectrum B) = σ • (w : HeightOneSpectrum B) :=
   rfl
 
-noncomputable def orbitQuotientFinitePlacesOverEquiv (S' : Set (HeightOneSpectrum A)) :
-    orbitRel.Quotient G ↥(finitePlacesOver (B := B) S') ≃ ↥S' := by
-  refine Equiv.ofBijective
-    (Quotient.lift
-      (fun w : ↥(finitePlacesOver (B := B) S') =>
-        (⟨underPlace (A := A) w.1, w.2⟩ : ↥S')) ?_) ⟨?_, ?_⟩
-  · rintro w₁ w₂ h
-    obtain ⟨σ, hσ⟩ := MulAction.mem_orbit_iff.mp (MulAction.orbitRel_apply.mp h)
-    subst hσ
-    exact Subtype.ext (underPlace_smul (A := A) G σ w₂.1)
-  · intro qa qb
-    refine Quotient.inductionOn₂ qa qb ?_
-    intro w₁ w₂ hf
-    have hv : underPlace (A := A) w₁.1 = underPlace (A := A) w₂.1 :=
-      congrArg Subtype.val hf
-    have hQ₁ : w₁.1.asIdeal ∈
-        ((underPlace (A := A) w₂.1).asIdeal.primesOver B : Set (Ideal B)) := by
-      refine ⟨w₁.1.isPrime, ⟨?_⟩⟩
-      rw [← hv]
-      rfl
-    have hQ₂ : w₂.1.asIdeal ∈
-        ((underPlace (A := A) w₂.1).asIdeal.primesOver B : Set (Ideal B)) :=
-      ⟨w₂.1.isPrime, ⟨rfl⟩⟩
-    obtain ⟨σ, hσ⟩ := MulAction.exists_smul_eq G
-      (⟨w₂.1.asIdeal, hQ₂⟩ : (underPlace (A := A) w₂.1).asIdeal.primesOver B)
-      ⟨w₁.1.asIdeal, hQ₁⟩
-    have hσ' : σ • w₂.1.asIdeal = w₁.1.asIdeal := by
-      have h := congrArg Subtype.val hσ
-      rwa [Ideal.coe_smul_primesOver] at h
-    refine Quotient.sound (MulAction.orbitRel_apply.mpr (MulAction.mem_orbit_iff.mpr
-      ⟨σ, ?_⟩))
-    exact Subtype.ext (HeightOneSpectrum.ext hσ')
-  · intro v
-    obtain ⟨Q⟩ :=
-      (inferInstance : Nonempty ((v : HeightOneSpectrum A).asIdeal.primesOver B))
-    have hu : underPlace (A := A)
-        (placeOfPrimesOver (A := A) (v : HeightOneSpectrum A) Q)
-        = (v : HeightOneSpectrum A) :=
-      HeightOneSpectrum.ext (by rw [underPlace_asIdeal]; exact Q.2.2.over.symm)
-    refine ⟨Quotient.mk _
-      ⟨placeOfPrimesOver (A := A) (v : HeightOneSpectrum A) Q, ?_⟩, ?_⟩
-    · show underPlace (A := A)
-        (placeOfPrimesOver (A := A) (v : HeightOneSpectrum A) Q) ∈ S'
-      rw [hu]
-      exact v.2
-    · exact Subtype.ext hu
-
-theorem natCard_orbitQuotient_finitePlacesOver (S' : Set (HeightOneSpectrum A)) :
-    Nat.card (orbitRel.Quotient G ↥(finitePlacesOver (B := B) S')) = Nat.card ↥S' :=
-  Nat.card_congr (orbitQuotientFinitePlacesOverEquiv (A := A) (B := B) G S')
-
 end PlacesAction
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle"
 
@@ -4307,9 +2964,6 @@ theorem permLatticeAut_pow_eq_one {π : Equiv.Perm X} {n : ℕ} (hπ : π ^ n = 
 
 def permLatticePair (π : Equiv.Perm X) (n : ℕ) (hπ : π ^ n = 1) : HerbrandPair (X → ℤ) :=
   HerbrandPair.ofAddAut (permLatticeAut π) n (permLatticeAut_pow_eq_one hπ)
-
-theorem permLatticePair_def (π : Equiv.Perm X) (n : ℕ) (hπ : π ^ n = 1) :
-    permLatticePair π n hπ = HerbrandPair.ofAddAut (permLatticeAut π) n (permLatticeAut_pow_eq_one hπ) := rfl
 
 theorem ofAddAut_exp_congr {A : Type*} [AddCommGroup A] (α : AddAut A) {n n' : ℕ} (h : n = n')
     (hn : α ^ n = 1) (hn' : α ^ n' = 1) : HerbrandPair.ofAddAut α n hn = HerbrandPair.ofAddAut α n' hn' := by
@@ -4530,13 +3184,6 @@ def placePermAut (σ : L ≃ₐ[K] L) (S : Set (HeightOneSpectrum (𝓞 K))) :
     placePermAut K L σ S f w = f ((galPermSL K L S σ).symm w) :=
   rfl
 
-theorem placePermAut_apply_coe (σ : L ≃ₐ[K] L) (S : Set (HeightOneSpectrum (𝓞 K)))
-    (f : ↥{w : HeightOneSpectrum (𝓞 L) | w.under (𝓞 K) ∈ S} → ℤ) (w : ↥{w : HeightOneSpectrum (𝓞 L) | w.under (𝓞 K) ∈ S}) :
-    placePermAut K L σ S f w = f ⟨σ⁻¹ • w.1, by
-      show (σ⁻¹ • w.1).under (𝓞 K) ∈ S
-      rw [place_under_smul]; exact w.2⟩ :=
-  rfl
-
 theorem placePermAut_pow_card (σ : L ≃ₐ[K] L) (S : Set (HeightOneSpectrum (𝓞 K))) :
     placePermAut K L σ S ^ Nat.card (L ≃ₐ[K] L) = 1 :=
   permLatticeAut_pow_eq_one (map_pow_natCard_eq_one (galPermSL K L S) σ)
@@ -4583,10 +3230,6 @@ def fibreEquiv (S : Finset (HeightOneSpectrum (𝓞 K))) (v : ↥S) :
 def placePermPair (σ : L ≃ₐ[K] L) (S : Set (HeightOneSpectrum (𝓞 K))) :
     HerbrandPair (↥{w : HeightOneSpectrum (𝓞 L) | w.under (𝓞 K) ∈ S} → ℤ) :=
   HerbrandPair.ofAddAut (placePermAut K L σ S) (Nat.card (L ≃ₐ[K] L)) (placePermAut_pow_card K L σ S)
-
-theorem placePermPair_eq (σ : L ≃ₐ[K] L) (S : Set (HeightOneSpectrum (𝓞 K))) :
-    placePermPair K L σ S = permLatticePair (galPermSL K L S σ) (Nat.card (L ≃ₐ[K] L))
-      (map_pow_natCard_eq_one (galPermSL K L S) σ) := rfl
 
 theorem tateCard_placePermPair (σ : L ≃ₐ[K] L) (hσ : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
@@ -4639,10 +3282,6 @@ theorem infPermAut_pow_card (σ : L ≃ₐ[K] L) : infPermAut K L σ ^ Nat.card 
 
 def infPermPair (σ : L ≃ₐ[K] L) : HerbrandPair (InfinitePlace L → ℤ) :=
   HerbrandPair.ofAddAut (infPermAut K L σ) (Nat.card (L ≃ₐ[K] L)) (infPermAut_pow_card K L σ)
-
-theorem infPermPair_eq (σ : L ≃ₐ[K] L) :
-    infPermPair K L σ = permLatticePair (MulAction.toPermHom (L ≃ₐ[K] L) (InfinitePlace L) σ) (Nat.card (L ≃ₐ[K] L))
-      (map_pow_natCard_eq_one (MulAction.toPermHom (L ≃ₐ[K] L) (InfinitePlace L)) σ) := rfl
 
 variable [NumberField K] [NumberField L] [IsGalois K L]
 
@@ -4775,9 +3414,6 @@ def hullAut : AddAut A →* AddAut (ℚ ⊗[ℤ] A) where
 theorem hullAut_pow_eq_one {σ : AddAut A} {n : ℕ} (hσ : σ ^ n = 1) : hullAut A σ ^ n = 1 := by
   rw [← map_pow, hσ, map_one]
 
-theorem hullAut_smul (σ : AddAut A) (q : ℚ) (x : ℚ ⊗[ℤ] A) : hullAut A σ (q • x) = q • hullAut A σ x :=
-  (σ.toIntLinearEquiv.baseChange ℤ ℚ A A).map_smul q x
-
 def hullEmbed : A →+ ℚ ⊗[ℤ] A :=
   ((TensorProduct.mk ℤ ℚ A) 1).toAddMonoidHom
 
@@ -4817,9 +3453,6 @@ theorem exists_nsmul_mem_hullEmbed_range (x : ℚ ⊗[ℤ] A) : ∃ m : ℕ, m �
 
 def hullPair (σ : AddAut A) (n : ℕ) (hσ : σ ^ n = 1) : HerbrandPair (ℚ ⊗[ℤ] A) :=
   ofAddAut (hullAut A σ) n (hullAut_pow_eq_one A hσ)
-
-theorem hullPair_def (σ : AddAut A) (n : ℕ) (hσ : σ ^ n = 1) :
-    hullPair A σ n hσ = ofAddAut (hullAut A σ) n (hullAut_pow_eq_one A hσ) := rfl
 
 theorem exists_finset_closure_eq_top [Module.Finite ℤ A] : ∃ s : Finset A, AddSubgroup.closure (s : Set A) = ⊤ := by
   obtain ⟨s, hs⟩ := Module.Finite.fg_top (R := ℤ) (M := A)
@@ -5291,38 +3924,6 @@ noncomputable def restrictToSubgroup (P : HerbrandPair A) (S : AddSubgroup A)
     (((P.restrictToSubgroup S hd hn).norm a : S) : A) = P.norm a :=
   rfl
 
-theorem tateCard₀_of_subsingleton [Subsingleton A] (P : HerbrandPair A) :
-    P.tateCard₀ = 1 := by
-  haveI : Subsingleton (P.derive.ker ⧸ P.norm.range.addSubgroupOf P.derive.ker) := by
-    refine ⟨fun x y => ?_⟩
-    refine QuotientAddGroup.induction_on x fun a => ?_
-    refine QuotientAddGroup.induction_on y fun b => ?_
-    have hab : a = b := Subtype.ext (Subsingleton.elim _ _)
-    rw [hab]
-  haveI : Nonempty (P.derive.ker ⧸ P.norm.range.addSubgroupOf P.derive.ker) := ⟨0⟩
-  rw [tateCard₀]
-  exact Nat.card_unique
-
-theorem tateCard₁_of_subsingleton [Subsingleton A] (P : HerbrandPair A) :
-    P.tateCard₁ = 1 := by
-  haveI : Subsingleton (P.norm.ker ⧸ P.derive.range.addSubgroupOf P.norm.ker) := by
-    refine ⟨fun x y => ?_⟩
-    refine QuotientAddGroup.induction_on x fun a => ?_
-    refine QuotientAddGroup.induction_on y fun b => ?_
-    have hab : a = b := Subtype.ext (Subsingleton.elim _ _)
-    rw [hab]
-  haveI : Nonempty (P.norm.ker ⧸ P.derive.range.addSubgroupOf P.norm.ker) := ⟨0⟩
-  rw [tateCard₁]
-  exact Nat.card_unique
-
-theorem top_stable_derive (P : HerbrandPair A) :
-    ∀ a ∈ (⊤ : AddSubgroup A), P.derive a ∈ (⊤ : AddSubgroup A) :=
-  fun _ _ => AddSubgroup.mem_top _
-
-theorem top_stable_norm (P : HerbrandPair A) :
-    ∀ a ∈ (⊤ : AddSubgroup A), P.norm a ∈ (⊤ : AddSubgroup A) :=
-  fun _ _ => AddSubgroup.mem_top _
-
 end HerbrandPair
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.PermLattice P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.PlacePermLattice P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.RationalData"
 
@@ -5366,214 +3967,9 @@ theorem tateCard_cross_eq_of_finite_stable_subgroup (P : HerbrandPair A) (S : Ad
       = (P.descendToQuotient S hd hn).tateCard₀ * P.tateCard₁ :=
   (HerbrandTriple.ofStableSubgroup P S hd hn).tateCard_mul_of_finite_sub
 
-theorem tateCard_binder_transport_of_finite_stable_subgroup (P : HerbrandPair A)
-    (S : AddSubgroup A) [Finite S]
-    (hd : ∀ a ∈ S, P.derive a ∈ S) (hn : ∀ a ∈ S, P.norm a ∈ S) (p b : ℕ)
-    (hQ : (P.descendToQuotient S hd hn).tateCard₀ * p
-        = p ^ b * (P.descendToQuotient S hd hn).tateCard₁)
-    (hQ₁ : (P.descendToQuotient S hd hn).tateCard₁ ≠ 0) :
-    P.tateCard₀ * p = p ^ b * P.tateCard₁ := by
-  have hcross := tateCard_cross_eq_of_finite_stable_subgroup P S hd hn
-  refine Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hQ₁) ?_
-  calc P.tateCard₀ * p * (P.descendToQuotient S hd hn).tateCard₁
-      = (P.tateCard₀ * (P.descendToQuotient S hd hn).tateCard₁) * p := by ring
-    _ = ((P.descendToQuotient S hd hn).tateCard₀ * P.tateCard₁) * p := by rw [hcross]
-    _ = ((P.descendToQuotient S hd hn).tateCard₀ * p) * P.tateCard₁ := by ring
-    _ = (p ^ b * (P.descendToQuotient S hd hn).tateCard₁) * P.tateCard₁ := by rw [hQ]
-    _ = p ^ b * P.tateCard₁ * (P.descendToQuotient S hd hn).tateCard₁ := by ring
-
 section Gates
 
 open HerbrandPair
-
-theorem prodGate_derive_apply (x : ℤ × ZMod 2) :
-    (intTrivialPair.prod zmodTwoPair).derive x = 0 := by
-  show (intTrivialPair.derive x.1, zmodTwoPair.derive x.2) = 0
-  rw [intTrivialPair_derive_apply, zmodTwoPair_derive_apply]
-  rfl
-
-theorem prodGate_norm_apply (x : ℤ × ZMod 2) :
-    (intTrivialPair.prod zmodTwoPair).norm x = (2 * x.1, 0) := by
-  show (intTrivialPair.norm x.1, zmodTwoPair.norm x.2) = (2 * x.1, 0)
-  rw [intTrivialPair_norm_apply, zmodTwoPair_norm_apply]
-
-theorem gateStable_derive :
-    ∀ x ∈ (AddMonoidHom.inr ℤ (ZMod 2)).range,
-      (intTrivialPair.prod zmodTwoPair).derive x ∈ (AddMonoidHom.inr ℤ (ZMod 2)).range := by
-  intro x _
-  rw [prodGate_derive_apply]
-  exact zero_mem _
-
-theorem gateStable_norm :
-    ∀ x ∈ (AddMonoidHom.inr ℤ (ZMod 2)).range,
-      (intTrivialPair.prod zmodTwoPair).norm x ∈ (AddMonoidHom.inr ℤ (ZMod 2)).range := by
-  rintro x ⟨c, rfl⟩
-  rw [prodGate_norm_apply]
-  have h1 : (AddMonoidHom.inr ℤ (ZMod 2) c).1 = 0 := rfl
-  rw [h1, mul_zero]
-  exact zero_mem _
-
-theorem finite_inr_range : Finite ((AddMonoidHom.inr ℤ (ZMod 2)).range) :=
-  Finite.of_surjective
-    (fun c : ZMod 2 =>
-      (⟨AddMonoidHom.inr ℤ (ZMod 2) c, ⟨c, rfl⟩⟩ : (AddMonoidHom.inr ℤ (ZMod 2)).range))
-    (by rintro ⟨x, c, rfl⟩; exact ⟨c, rfl⟩)
-
-noncomputable def gateDescendedPair :
-    HerbrandPair ((ℤ × ZMod 2) ⧸ (AddMonoidHom.inr ℤ (ZMod 2)).range) :=
-  (intTrivialPair.prod zmodTwoPair).descendToQuotient
-    (AddMonoidHom.inr ℤ (ZMod 2)).range gateStable_derive gateStable_norm
-
-theorem gateDescendedPair_derive_mk (x : ℤ × ZMod 2) :
-    gateDescendedPair.derive (QuotientAddGroup.mk x)
-      = QuotientAddGroup.mk ((intTrivialPair.prod zmodTwoPair).derive x) :=
-  rfl
-
-theorem gateDescendedPair_norm_mk (x : ℤ × ZMod 2) :
-    gateDescendedPair.norm (QuotientAddGroup.mk x)
-      = QuotientAddGroup.mk ((intTrivialPair.prod zmodTwoPair).norm x) :=
-  rfl
-
-theorem gate_torsion_collapse_fires :
-    (intTrivialPair.prod zmodTwoPair).tateCard₀ * gateDescendedPair.tateCard₁
-      = gateDescendedPair.tateCard₀ * (intTrivialPair.prod zmodTwoPair).tateCard₁ := by
-  haveI := finite_inr_range
-  exact tateCard_cross_eq_of_finite_stable_subgroup (intTrivialPair.prod zmodTwoPair) _
-    gateStable_derive gateStable_norm
-
-noncomputable def gateSection :
-    ℤ →+ (ℤ × ZMod 2) ⧸ (AddMonoidHom.inr ℤ (ZMod 2)).range :=
-  (QuotientAddGroup.mk' _).comp (AddMonoidHom.inl ℤ (ZMod 2))
-
-theorem gateSection_apply (a : ℤ) :
-    gateSection a = QuotientAddGroup.mk ((a : ℤ), (0 : ZMod 2)) :=
-  rfl
-
-theorem gateSection_bijective : Function.Bijective gateSection := by
-  constructor
-  · intro a b hab
-    rw [gateSection_apply, gateSection_apply] at hab
-    obtain ⟨c, hc⟩ := QuotientAddGroup.eq.mp hab
-    have h1 : (0 : ℤ) = -a + b := congrArg Prod.fst hc
-    omega
-  · intro x
-    refine QuotientAddGroup.induction_on x fun y => ?_
-    refine ⟨y.1, ?_⟩
-    rw [gateSection_apply, QuotientAddGroup.eq]
-    refine ⟨y.2, ?_⟩
-    show ((0 : ℤ), y.2) = (-y.1 + y.1, -(0 : ZMod 2) + y.2)
-    rw [neg_add_cancel, neg_zero, zero_add]
-
-theorem gateSection_intertwines_derive (a : ℤ) :
-    gateDescendedPair.derive (gateSection a) = gateSection (intTrivialPair.derive a) := by
-  rw [intTrivialPair_derive_apply, map_zero, gateSection_apply, gateDescendedPair_derive_mk,
-    prodGate_derive_apply, QuotientAddGroup.mk_zero]
-
-theorem gateSection_intertwines_norm (a : ℤ) :
-    gateDescendedPair.norm (gateSection a) = gateSection (intTrivialPair.norm a) := by
-  rw [intTrivialPair_norm_apply, gateSection_apply, gateDescendedPair_norm_mk,
-    prodGate_norm_apply, gateSection_apply]
-
-theorem gate_committed_route_cross :
-    intTrivialPair.tateCard₀ * gateDescendedPair.tateCard₁
-      = gateDescendedPair.tateCard₀ * intTrivialPair.tateCard₁ :=
-  tateCard_cross_eq_of_addEquiv intTrivialPair gateDescendedPair
-    (AddEquiv.ofBijective gateSection gateSection_bijective)
-    (fun a => by
-      simp only [AddEquiv.ofBijective_apply]
-      exact gateSection_intertwines_derive a)
-    (fun a => by
-      simp only [AddEquiv.ofBijective_apply]
-      exact gateSection_intertwines_norm a)
-
-theorem gate_two_routes_agree :
-    (intTrivialPair.prod zmodTwoPair).tateCard₀ * gateDescendedPair.tateCard₁
-      = gateDescendedPair.tateCard₀ * (intTrivialPair.prod zmodTwoPair).tateCard₁ := by
-  have h := gate_committed_route_cross
-  rw [tateCard₁_intTrivialPair, mul_one] at h
-  rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod, tateCard₁_intTrivialPair,
-    one_mul, ← zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite, ← h]
-  ring
-
-theorem gate_finiteness_load_bearing :
-    ¬ (intTrivialPair.tateCard₀
-          * (intTrivialPair.descendToQuotient ⊤ intTrivialPair.top_stable_derive
-              intTrivialPair.top_stable_norm).tateCard₁
-        = (intTrivialPair.descendToQuotient ⊤ intTrivialPair.top_stable_derive
-              intTrivialPair.top_stable_norm).tateCard₀
-          * intTrivialPair.tateCard₁) := by
-  haveI : Subsingleton (ℤ ⧸ (⊤ : AddSubgroup ℤ)) :=
-    QuotientAddGroup.subsingleton_quotient_top
-  have hQ₀ : (intTrivialPair.descendToQuotient ⊤ intTrivialPair.top_stable_derive
-      intTrivialPair.top_stable_norm).tateCard₀ = 1 :=
-    HerbrandPair.tateCard₀_of_subsingleton _
-  have hQ₁ : (intTrivialPair.descendToQuotient ⊤ intTrivialPair.top_stable_derive
-      intTrivialPair.top_stable_norm).tateCard₁ = 1 :=
-    HerbrandPair.tateCard₁_of_subsingleton _
-  rw [hQ₀, hQ₁, mul_one, one_mul]
-  exact tateCard₀_ne_tateCard₁_int
-
-def gateSwapAut : AddAut (ZMod 2 × ZMod 2) where
-  toFun := Prod.swap
-  invFun := Prod.swap
-  left_inv := Prod.swap_swap
-  right_inv := Prod.swap_swap
-  map_add' _ _ := rfl
-
-theorem gateSwapAut_sq : gateSwapAut ^ 2 = 1 := by
-  rw [pow_two]
-  ext x <;> rfl
-
-theorem gate_stability_load_bearing :
-    ¬ ∃ d : ((ZMod 2 × ZMod 2) ⧸ (AddMonoidHom.inr (ZMod 2) (ZMod 2)).range) →+
-          ((ZMod 2 × ZMod 2) ⧸ (AddMonoidHom.inr (ZMod 2) (ZMod 2)).range),
-        ∀ x : ZMod 2 × ZMod 2,
-          d (QuotientAddGroup.mk x)
-            = QuotientAddGroup.mk
-                ((HerbrandPair.ofAddAut gateSwapAut 2 gateSwapAut_sq).derive x) := by
-  rintro ⟨d, hd⟩
-
-  have h01 : (QuotientAddGroup.mk ((0 : ZMod 2), (1 : ZMod 2)) :
-      (ZMod 2 × ZMod 2) ⧸ (AddMonoidHom.inr (ZMod 2) (ZMod 2)).range)
-        = QuotientAddGroup.mk ((0 : ZMod 2), (0 : ZMod 2)) := by
-    rw [QuotientAddGroup.eq]
-    refine ⟨1, ?_⟩
-    show ((0 : ZMod 2), (1 : ZMod 2))
-      = -((0 : ZMod 2), (1 : ZMod 2)) + ((0 : ZMod 2), (0 : ZMod 2))
-    decide
-
-  have key : (QuotientAddGroup.mk
-        ((HerbrandPair.ofAddAut gateSwapAut 2 gateSwapAut_sq).derive
-          ((0 : ZMod 2), (1 : ZMod 2))) :
-      (ZMod 2 × ZMod 2) ⧸ (AddMonoidHom.inr (ZMod 2) (ZMod 2)).range)
-        = QuotientAddGroup.mk
-            ((HerbrandPair.ofAddAut gateSwapAut 2 gateSwapAut_sq).derive
-              ((0 : ZMod 2), (0 : ZMod 2))) := by
-    rw [← hd, ← hd, h01]
-  rw [HerbrandPair.ofAddAut_derive_apply, HerbrandPair.ofAddAut_derive_apply] at key
-  obtain ⟨c, hc⟩ := QuotientAddGroup.eq.mp key
-
-  have hzero : (0 : ZMod 2)
-      = -((gateSwapAut ((0 : ZMod 2), (1 : ZMod 2))).1 - 0)
-        + ((gateSwapAut ((0 : ZMod 2), (0 : ZMod 2))).1 - 0) :=
-    congrArg Prod.fst hc
-  exact absurd hzero (by decide)
-
-theorem gate_binder_transport_fires :
-    zmodTwoPair.tateCard₀ * 2 = 2 ^ 1 * zmodTwoPair.tateCard₁ := by
-  haveI : Subsingleton (ZMod 2 ⧸ (⊤ : AddSubgroup (ZMod 2))) :=
-    QuotientAddGroup.subsingleton_quotient_top
-  refine tateCard_binder_transport_of_finite_stable_subgroup zmodTwoPair ⊤
-    zmodTwoPair.top_stable_derive zmodTwoPair.top_stable_norm 2 1 ?_ ?_
-  · rw [HerbrandPair.tateCard₀_of_subsingleton, HerbrandPair.tateCard₁_of_subsingleton]
-    norm_num
-  · rw [HerbrandPair.tateCard₁_of_subsingleton]
-    exact one_ne_zero
-
-theorem gate_binder_transport_disjoint_route :
-    zmodTwoPair.tateCard₀ * 2 = 2 ^ 1 * zmodTwoPair.tateCard₁ := by
-  rw [zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite]
-  ring
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.PermLattice P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.PlacePermLattice P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.RationalData"
@@ -5603,25 +3999,6 @@ section Generic
 
 variable {U W V : Type u} [AddCommGroup U] [AddCommGroup W] [AddCommGroup V] [Module ℚ V]
 
-theorem tateCard_mul_of_rational_data (P : HerbrandPair U) (Q : HerbrandPair W) (R : HerbrandPair V)
-    {n N : ℕ} (hn : n ≠ 0) (hQ₀ : Q.tateCard₀ = N) (hQ₁ : Q.tateCard₁ = 1)
-    (ιA : U × ℤ →+ V) (ιB : W →+ V)
-    (hιA : Function.Injective ιA) (hιB : Function.Injective ιB)
-    (hdA : ∀ x, R.derive (ιA x) = ιA ((P.prod (intCyclicPair n)).derive x))
-    (hnA : ∀ x, R.norm (ιA x) = ιA ((P.prod (intCyclicPair n)).norm x))
-    (hdB : ∀ y, R.derive (ιB y) = ιB (Q.derive y))
-    (hnB : ∀ y, R.norm (ιB y) = ιB (Q.norm y))
-    (s : Finset (U × ℤ)) (hs : AddSubgroup.closure (s : Set (U × ℤ)) = ⊤)
-    (hden : ∀ x ∈ s, ∃ m : ℕ, m ≠ 0 ∧ m • ιA x ∈ ιB.range)
-    (t : Finset W) (ht : AddSubgroup.closure (t : Set W) = ⊤)
-    (hden' : ∀ y ∈ t, ∃ m : ℕ, m ≠ 0 ∧ m • ιB y ∈ ιA.range) :
-    P.tateCard₀ * n = N * P.tateCard₁ := by
-  have key := tateCard_cross_eq_of_rational_equiv (P.prod (intCyclicPair n)) Q R ιA ιB hιA hιB hdA hnA hdB hnB
-    s hs hden t ht hden'
-  rw [tateCard₀_prod, tateCard₁_prod, tateCard₀_intCyclicPair hn, tateCard₁_intCyclicPair hn, hQ₀, hQ₁,
-    mul_one, mul_one] at key
-  exact key
-
 end Generic
 p2m_reactivate "P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.CyclicRational P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.InducedModule P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.FGTateFinite P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aLocalCFT.SemilocalHerbrand P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.IdempotentCycle P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.PermLattice P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.PlacePermLattice P2MW.S_M4aHerbrand_sUnit_tateCard_mul_localDegreeProd.M4aHerbrand.RationalData"
 
@@ -5640,29 +4017,6 @@ theorem tateCard₁_placePermPair_prod_infPermPair (σ : L ≃ₐ[K] L) (hσ : �
     (S : Finset (HeightOneSpectrum (𝓞 K))) :
     ((placePermPair K L σ ↑S).prod (infPermPair K L σ)).tateCard₁ = 1 := by
   rw [tateCard₁_prod, tateCard₁_placePermPair K L σ hσ S, tateCard₁_infPermPair K L σ hσ, mul_one]
-
-theorem hU_of_rational_data (σ : L ≃ₐ[K] L) (hσ : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
-    (S : Finset (HeightOneSpectrum (𝓞 K)))
-    {U V : Type uL} [AddCommGroup U] [AddCommGroup V] [Module ℚ V] (P : HerbrandPair U) (R : HerbrandPair V)
-    (ιA : U × ℤ →+ V)
-    (ιB : (↥{w : HeightOneSpectrum (𝓞 L) | w.under (𝓞 K) ∈ (↑S : Set (HeightOneSpectrum (𝓞 K)))} → ℤ)
-      × (InfinitePlace L → ℤ) →+ V)
-    (hιA : Function.Injective ιA) (hιB : Function.Injective ιB)
-    (hdA : ∀ x, R.derive (ιA x) = ιA ((P.prod (intCyclicPair (Nat.card (L ≃ₐ[K] L)))).derive x))
-    (hnA : ∀ x, R.norm (ιA x) = ιA ((P.prod (intCyclicPair (Nat.card (L ≃ₐ[K] L)))).norm x))
-    (hdB : ∀ y, R.derive (ιB y) = ιB (((placePermPair K L σ ↑S).prod (infPermPair K L σ)).derive y))
-    (hnB : ∀ y, R.norm (ιB y) = ιB (((placePermPair K L σ ↑S).prod (infPermPair K L σ)).norm y))
-    (s : Finset (U × ℤ)) (hs : AddSubgroup.closure (s : Set (U × ℤ)) = ⊤)
-    (hden : ∀ x ∈ s, ∃ m : ℕ, m ≠ 0 ∧ m • ιA x ∈ ιB.range)
-    (t : Finset ((↥{w : HeightOneSpectrum (𝓞 L) | w.under (𝓞 K) ∈ (↑S : Set (HeightOneSpectrum (𝓞 K)))} → ℤ)
-      × (InfinitePlace L → ℤ)))
-    (ht : AddSubgroup.closure (t : Set ((↥{w : HeightOneSpectrum (𝓞 L) | w.under (𝓞 K) ∈ (↑S : Set (HeightOneSpectrum (𝓞 K)))}
-      → ℤ) × (InfinitePlace L → ℤ))) = ⊤)
-    (hden' : ∀ y ∈ t, ∃ m : ℕ, m ≠ 0 ∧ m • ιB y ∈ ιA.range) :
-    P.tateCard₀ * Nat.card (L ≃ₐ[K] L) = localDegreeProd K L S * P.tateCard₁ :=
-  tateCard_mul_of_rational_data P ((placePermPair K L σ ↑S).prod (infPermPair K L σ)) R Nat.card_pos.ne'
-    (tateCard₀_placePermPair_prod_infPermPair K L σ hσ S) (tateCard₁_placePermPair_prod_infPermPair K L σ hσ S)
-    ιA ιB hιA hιB hdA hnA hdB hnB s hs hden t ht hden'
 
 theorem hU_of_fixedRanks (σ : L ≃ₐ[K] L) (hσ : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
     (S : Finset (HeightOneSpectrum (𝓞 K)))

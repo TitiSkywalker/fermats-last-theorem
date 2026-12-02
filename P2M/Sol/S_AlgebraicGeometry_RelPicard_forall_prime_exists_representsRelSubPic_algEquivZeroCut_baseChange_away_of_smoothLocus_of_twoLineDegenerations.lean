@@ -171,27 +171,6 @@ theorem hg_baseChange (g : ℕ)
   rw [← e1.finrank_eq]
   exact hg k (x' ≫ specMap R A) 𝒱
 
-theorem h0_baseChange (n : ℕ)
-    (h0 : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-      (𝒲 : (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).TwoAffineOpenCover),
-      Module.finrank k ↥(𝒲.sectionsOf (fibreAt c (𝟙 _) x)
-        (SheafOfModules.unit (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).ringCatSheaf)).H0 = n) :
-    ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x' : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A))
-      (𝒲 : (pullback (pullback.snd (baseChange R c A) (𝟙 (Spec (CommRingCat.of A)))) x').TwoAffineOpenCover),
-      Module.finrank k ↥(𝒲.sectionsOf (fibreAt (baseChange R c A) (𝟙 _) x')
-        (SheafOfModules.unit (pullback (pullback.snd (baseChange R c A) (𝟙 (Spec (CommRingCat.of A)))) x').ringCatSheaf)).H0 = n := by
-  intro k _ _ x' 𝒲
-  obtain ⟨φ, hφ⟩ := exists_cutFibreIso_baseChange c A x'
-  obtain ⟨𝒱, -, -, ⟨e0⟩, -⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
-    (fibreAt c (𝟙 _) (x' ≫ specMap R A)) (fibreAt (baseChange R c A) (𝟙 _) x') φ hφ 𝒲
-    (𝟙_ _) (𝟙_ _)
-    (Scheme.Modules.pullbackTensorUnitObjIso φ.hom).symm
-  change Module.finrank k ↥(𝒲.sectionsOf (fibreAt (baseChange R c A) (𝟙 _) x') (𝟙_ _)).H0 = n
-  rw [← e0.finrank_eq]
-  exact h0 k (x' ≫ specMap R A) 𝒱
-
 theorem smooth_U_baseChange (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)] :
     SmoothOfRelativeDimension 1 ((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A) := by
 
@@ -604,15 +583,6 @@ theorem hbad_baseChange (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) 
       rw [this]
       haveI := hW₁oi
       infer_instance
-
-theorem hgoodU_of_hUmax [Flat c] [LocallyOfFinitePresentation c] (U : C.Opens)
-    (hUmax : ∀ W : C.Opens, SmoothOfRelativeDimension 1 (W.ι ≫ c) → W ≤ U)
-    {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-    (hsm : SmoothOfRelativeDimension 1 (pullback.snd c x)) :
-    Set.range (pullback.fst c x).base ⊆ (U : Set C) := by
-  intro y hy
-  obtain ⟨W, hyW, hW⟩ := exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd c x hsm y hy
-  exact hUmax W hW hyW
 
 theorem hgoodU_baseChange (U : C.Opens)
     (hgoodU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)),
@@ -1682,100 +1652,3 @@ theorem solution
     (HeadTransport.hbad_baseChange c (Localization.Away f) ε U hbad)
     R' ((2 * g + 1) - g) (2 * g + 1) (by omega) rfl B deg hdeg φ z hz hzU hzdisj hzε (by omega) b hdegb hMlt
 
-theorem head_solution
-    (R : Type u) [CommRing R] [IsNoetherianRing R] [_root_.IsReduced R]
-    {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) [IsProper c] [Flat c]
-    (𝒱 : C.TwoAffineOpenCover)
-    (hH0 : ∀ (A : Type u) [CommRing A] [Algebra R A],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
-      Function.Bijective (algebraMap A Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A), ⊤)))
-
-    (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)]
-    (hUmax : ∀ W : C.Opens, SmoothOfRelativeDimension 1 (W.ι ≫ c) → W ≤ U)
-    (hcov : ∀ (V : (Spec (CommRingCat.of R)).affineOpens) (F : Finset ↥U),
-      (∀ x ∈ F, (U.ι ≫ c).base x ∈ (V : (Spec (CommRingCat.of R)).Opens)) →
-      ∃ W : (U : Scheme.{u}).Opens, IsAffineOpen W ∧
-        W ≤ (U.ι ≫ c) ⁻¹ᵁ (V : (Spec (CommRingCat.of R)).Opens) ∧ ∀ x ∈ F, x ∈ W)
-
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (hε : Set.range ε.1.base ⊆ (U : Set C))
-
-    (hfib : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-      (L : (pullback c x).Modules), Scheme.Modules.IsInvertible L →
-      IsAlgEquivZero (pullback.snd c x) L →
-      ∀ s : 𝟙_ (pullback c x).Modules ⟶ L, s ≠ 0 → Nonempty (L ≅ 𝟙_ (pullback c x).Modules))
-
-    (hgred : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)), IsReduced (pullback c x))
-    (g : ℕ)
-    (hg : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-      (𝒲 : (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).TwoAffineOpenCover),
-      Module.finrank k (𝒲.sectionsOf (fibreAt c (𝟙 _) x)
-        (SheafOfModules.unit (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).ringCatSheaf)).H1 = g)
-
-    (hpool : ∀ (𝔭 : PrimeSpectrum R) (A₀ B₀ n₀ : ℕ), ∃ (f : R) (_ : f ∉ 𝔭.asIdeal) (b M : ℕ) (_ : A₀ * b ^ n₀ + B₀ < M)
-      (R' : Type u) (_ : CommRing R') (_ : Algebra R R')
-      (_ : Algebra (Localization.Away f) R') (_ : IsScalarTower R (Localization.Away f) R')
-      (_ : Module.Finite (Localization.Away f) R') (_ : Algebra.Etale (Localization.Away f) R')
-      (_ : Module.FaithfullyFlat (Localization.Away f) R')
-      (B : Fin M → Type u) (_ : ∀ i, CommRing (B i)) (_ : ∀ i, Algebra (Localization.Away f) (B i))
-      (_ : ∀ i, Module.Finite (Localization.Away f) (B i)) (_ : ∀ i, Algebra.Etale (Localization.Away f) (B i))
-      (deg : Fin M → ℕ) (_ : ∀ i, 1 ≤ deg i) (_ : ∀ i, deg i ≤ b)
-      (φ : ∀ i, TensorProduct (Localization.Away f) R' (B i) ≃ₐ[R'] (Fin (deg i) → R'))
-      (z : ∀ i, Spec (CommRingCat.of (B i)) ⟶ pullback c (specMap R (Localization.Away f)))
-      (_ : ∀ i, IsClosedImmersion (z i)),
-      (∀ i, z i ≫ baseChange R c (Localization.Away f) = specMap (Localization.Away f) (B i)) ∧
-      (∀ i, Set.range (z i).base ⊆
-        ((pullback.fst c (specMap R (Localization.Away f)) ⁻¹ᵁ U : (pullback c (specMap R (Localization.Away f))).Opens) :
-          Set ↥(pullback c (specMap R (Localization.Away f))))) ∧
-      (Pairwise fun i j => Disjoint (Set.range (z i).base) (Set.range (z j).base)) ∧
-      (∀ (k : Type u) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of (Localization.Away f)))
-        (i : Fin M),
-        (pullback.fst (baseChange R c (Localization.Away f)) s).base ⁻¹' Set.range (z i).base ⊆
-          connectedComponentIn
-            (((pullback.fst (baseChange R c (Localization.Away f)) s ≫ pullback.fst c (specMap R (Localization.Away f))) ⁻¹ᵁ U :
-                (pullback (baseChange R c (Localization.Away f)) s).Opens) : Set ↥(pullback (baseChange R c (Localization.Away f)) s))
-            (((sectionFibrePoint (sectionBaseChange (Localization.Away f) ε) s).1).base (IsLocalRing.closedPoint k))))
-
-    (hbad : ∀ (k : Type u) [Field k] [IsAlgClosed k] [DecidableEq (RatFunc k)]
-      (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)), ¬ Smooth (pullback.snd c s) →
-      ∃ (M₁ M₂ : CurveModel k (RatFunc k)) (i₁ : M₁.C ⟶ pullback c s) (i₂ : M₂.C ⟶ pullback c s)
-        (_ : IsClosedImmersion i₁) (_ : IsClosedImmersion i₂)
-        (n : ℕ) (a b : Fin n → kˣ) (𝒲₀ : (pullback c s).TwoAffineOpenCover),
-        i₁ ≫ pullback.snd c s = M₁.toBase ∧ i₂ ≫ pullback.snd c s = M₂.toBase ∧
-        Set.range i₁.base ∪ Set.range i₂.base = Set.univ ∧
-        Function.Injective a ∧
-        (∀ i, i₁.base (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint k (a i : k))).1 =
-          i₂.base (M₂.placeEquiv.symm (RationalFunctionField.placeOfPoint k (b i : k))).1) ∧
-        (∀ (p : M₁.C) (q : M₂.C), i₁.base p = i₂.base q →
-          ∃ i, p = (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint k (a i : k))).1 ∧
-            q = (M₂.placeEquiv.symm (RationalFunctionField.placeOfPoint k (b i : k))).1) ∧
-        IsReduced (pullback i₁ i₂) ∧
-        ((i₁ ⁻¹ᵁ 𝒲₀.U0 : M₁.C.Opens) : Set M₁.C) =
-          {(M₁.placeEquiv.symm (RationalFunctionField.placeInfty k)).1}ᶜ ∧
-        ((i₂ ⁻¹ᵁ 𝒲₀.U0 : M₂.C.Opens) : Set M₂.C) =
-          {(M₂.placeEquiv.symm (RationalFunctionField.placeInfty k)).1}ᶜ ∧
-        ((i₁ ⁻¹ᵁ 𝒲₀.U1 : M₁.C.Opens) : Set M₁.C) =
-          {(M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint k 0)).1}ᶜ ∧
-        ((i₂ ⁻¹ᵁ 𝒲₀.U1 : M₂.C.Opens) : Set M₂.C) =
-          {(M₂.placeEquiv.symm (RationalFunctionField.placeOfPoint k 0)).1}ᶜ ∧
-        i₁.base (M₁.placeEquiv.symm (RationalFunctionField.placeInfty k)).1 = ((sectionFibrePoint ε s).1).base (IsLocalRing.closedPoint k) ∧
-        Set.range i₁.base ∩ ((pullback.fst c s ⁻¹ᵁ U : (pullback c s).Opens) : Set ↥(pullback c s)) =
-          connectedComponentIn ((pullback.fst c s ⁻¹ᵁ U : (pullback c s).Opens) : Set ↥(pullback c s)) (((sectionFibrePoint ε s).1).base (IsLocalRing.closedPoint k)) ∧
-        (∀ i, i₁.base (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint k (a i : k))).1 ∉
-          (pullback.fst c s ⁻¹ᵁ U : (pullback c s).Opens)) ∧
-        (∀ y : ↥(pullback c s),
-          (∀ i, y ≠ i₁.base (M₁.placeEquiv.symm (RationalFunctionField.placeOfPoint k (a i : k))).1) →
-            y ∈ (pullback.fst c s ⁻¹ᵁ U : (pullback c s).Opens)) ∧
-        (∃ W₁ : (pullback c s).Opens, (W₁ : Set ↥(pullback c s)) = (Set.range i₂.base)ᶜ ∧
-          IsOpenImmersion ((i₁ ⁻¹ᵁ W₁).ι ≫ i₁))) :
-    ∃ D : RelativePic0Designation R c,
-      Nonempty (RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) ∧
-        Smooth D.toBase ∧ IsSeparated D.toBase ∧ QuasiCompact D.toBase ∧
-        Surjective D.toBase ∧ GeometricallyConnected D.toBase := by
-  classical
-
-  exact AlgebraicGeometry.RelPicard.exists_representsRelSubPic_algEquivZeroCut_of_forall_prime_exists_localizationAway
-    R c ε hH0 (solution R c 𝒱 hH0 U hUmax hcov ε hε hfib hgred g hg hpool hbad)

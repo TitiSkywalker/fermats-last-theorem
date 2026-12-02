@@ -23,15 +23,8 @@ local notation "Γ₀ℝ(" M ")" => ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup
 theorem one_mem_strictPeriods_gamma0 (N : ℕ) : (1 : ℝ) ∈ (Γ₀ℝ(N)).strictPeriods := by
   simp
 
-theorem one_mem_strictPeriods_gamma1 (N : ℕ) : (1 : ℝ) ∈ (Γ₁ℝ(N)).strictPeriods := by
-  rw [CongruenceSubgroup.strictPeriods_Gamma1]
-  exact AddSubgroup.mem_zmultiples _
-
 theorem qCoeff_zero_gamma0 {N : ℕ} {k : ℤ} (f : CuspForm Γ₀ℝ(N) k) : qCoeff f 0 = 0 :=
   CuspFormClass.qExpansion_coeff_zero f one_pos (one_mem_strictPeriods_gamma0 N)
-
-theorem qCoeff_zero_gamma1 {N : ℕ} {k : ℤ} (f : CuspForm Γ₁ℝ(N) k) : qCoeff f 0 = 0 :=
-  CuspFormClass.qExpansion_coeff_zero f one_pos (one_mem_strictPeriods_gamma1 N)
 
 section FromNormalized
 

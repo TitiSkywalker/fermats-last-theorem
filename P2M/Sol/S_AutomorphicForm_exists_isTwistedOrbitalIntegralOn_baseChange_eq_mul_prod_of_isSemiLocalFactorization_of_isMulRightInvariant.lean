@@ -183,15 +183,6 @@ theorem semiLocalComponent_mem_iff (h : Gfin L) :
   · intro hw
     exact ⟨fun i j w => (hw w).1 i j, fun i j w => (hw w).2 i j⟩
 
-theorem forall_semiLocalComponent_mem_iff (h : Gfin L) :
-    (∀ v : HeightOneSpectrum (𝓞 K), semiLocalComponent K L v h ∈ semiLocalIntegralSet K L v) ↔
-      h ∈ unitFinSet L := by
-  constructor
-  · intro hh w
-    exact (semiLocalComponent_mem_iff (HeightOneSpectrum.under (𝓞 K) w) h).1 (hh _) ⟨w, rfl⟩
-  · intro hh v
-    exact (semiLocalComponent_mem_iff v h).2 fun w => hh w.1
-
 end Dictionary
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 
@@ -383,9 +374,6 @@ theorem glArch_pairGL (x : Garch L × Gfin L) : glArch (𝓞 L) L (pairGL x) = x
   Matrix.GeneralLinearGroup.ext fun _ _ => rfl
 
 theorem glFin_pairGL (x : Garch L × Gfin L) : glFin (𝓞 L) L (pairGL x) = x.2 :=
-  Matrix.GeneralLinearGroup.ext fun _ _ => rfl
-
-theorem pairGL_glArch_glFin (g : Gad L) : pairGL (glArch (𝓞 L) L g, glFin (𝓞 L) L g) = g :=
   Matrix.GeneralLinearGroup.ext fun _ _ => rfl
 
 abbrev bcG : Gt K L ≃ₜ* Gad L := baseChangeGLEquiv K L

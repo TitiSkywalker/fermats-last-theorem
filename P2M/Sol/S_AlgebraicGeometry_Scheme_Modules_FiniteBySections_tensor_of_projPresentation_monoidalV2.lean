@@ -171,12 +171,6 @@ theorem modMap_map (h₁ : V ≤ U) (h₂ : W ≤ V) (s : Γ(M, U)) :
   rw [← CategoryTheory.comp_apply, ← Functor.map_comp]
   rfl
 
-theorem ringMap_map (h₁ : V ≤ U) (h₂ : W ≤ V) (g : Γ(X, U)) :
-    X.presheaf.map (homOfLE h₂).op (X.presheaf.map (homOfLE h₁).op g) =
-      X.presheaf.map (homOfLE (h₂.trans h₁)).op g := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp]
-  rfl
-
 theorem restrict_smul_eq (h₁ : V ≤ U) (h₂ : W ≤ V) {g : Γ(X, V)} {s t : Γ(M, U)}
     (h : g • M.presheaf.map (homOfLE h₁).op s = M.presheaf.map (homOfLE h₁).op t) :
     X.presheaf.map (homOfLE h₂).op g • M.presheaf.map (homOfLE (h₂.trans h₁)).op s =
@@ -293,19 +287,9 @@ theorem chart_segre_le (𝔖 : (L ⊗ M).ProjPresentation f (KK N N')) (hσ : �
 
 variable (𝔓 𝔔)
 
-theorem isSeparated_of_isFinite (hφ : IsFinite 𝔓.toProj) : IsSeparated f := by
-  rw [← 𝔓.toProj_π]
-  infer_instance
-
 theorem isProper_of_isFinite (hφ : IsFinite 𝔓.toProj) : IsProper f := by
   rw [← 𝔓.toProj_π]
   infer_instance
-
-theorem isAffineOpen_inf (hφ : IsFinite 𝔓.toProj) {U V : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V) :
-    IsAffineOpen (U ⊓ V) := by
-  haveI := isSeparated_of_isFinite 𝔓 hφ
-  have hd : IsAffineHom (pullback.diagonal f) := inferInstance
-  exact isAffineHom_diagonal_iff.mp hd ⊤ (isAffineOpen_top _) U le_top V le_top hU hV
 
 theorem isAffineOpen_DD (R : Type u) [CommRing R] (N : ℕ) (i : Fin (N + 1)) : IsAffineOpen (DD R N i) :=
   Proj.isAffineOpen_basicOpen _ (MvPolynomial.X i) (ProjSpace.X_mem_one R N i) one_pos

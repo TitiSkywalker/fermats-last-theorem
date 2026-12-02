@@ -64,30 +64,7 @@ noncomputable section
 
 namespace Ws23FactF
 
-theorem glMap_apply {A B : Type*} [CommRing A] [CommRing B] {n : Type*} [Fintype n] [DecidableEq n]
-    (φ : A →+* B) (g : GL n A) (i j : n) :
-    ((Matrix.GeneralLinearGroup.map φ g : GL n B) : Matrix n n B) i j = φ ((g : Matrix n n A) i j) := rfl
-
-theorem map_iotaGL {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (g : GL (Fin 2) A) :
-    Matrix.GeneralLinearGroup.map φ (iotaGL g) = iotaGL (Matrix.GeneralLinearGroup.map φ g) := by
-  ext i j
-  rw [glMap_apply, coe_iotaGL, coe_iotaGL]
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
-
 abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
-
-theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
-    componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) = iotaGL (finComponent (𝓞 ℚ) ℚ v (glFin (𝓞 ℚ) ℚ g)) := by
-  have h : finComponent (𝓞 ℚ) ℚ v (glFin (𝓞 ℚ) ℚ g) =
-      Matrix.GeneralLinearGroup.map ((finAdeleEval (𝓞 ℚ) ℚ v).comp (adeleFin (𝓞 ℚ) ℚ)) g := by
-    ext i j
-    rfl
-  rw [h]
-  exact map_iotaGL _ g
-
-theorem archComponent3_iota (g : G2) :
-    archComponent3 (𝓞 ℚ) ℚ (iota (𝓞 ℚ) ℚ g) = iotaGL (glArch (𝓞 ℚ) ℚ g) :=
-  map_iotaGL _ g
 
 theorem coe_finFactor (g : G2) :
     (RSCarrier.finFactor g : G2) =

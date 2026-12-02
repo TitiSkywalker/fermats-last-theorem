@@ -106,100 +106,11 @@ theorem isUnit_coeffSubring_iff (red : A →+* k) (K : IntermediateField ℚ Qb)
       rw [this, map_zero]
     exact isUnit_iff_exists_inv.mpr ⟨⟨_, hinvmem⟩, Subtype.ext (mul_inv_cancel₀ hc0)⟩
 
-theorem stepA_dvr (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fact q.Prime] [CharP k q]
-    [FiniteDimensional ℚ K] : IsDiscreteValuationRing ↥(coeffSubring A K) := by
-  rcases ModularCurve.NodeLocalized.coeffSubring_eq_or_isDiscreteValuationRing A K with h | h
-  · exfalso
-    have hqK : ((q : ℕ) : Qb)⁻¹ ∈ coeffSubring A K := by
-      rw [h]; exact (K.inv_mem (natCast_mem K q) : ((q : ℕ) : Qb)⁻¹ ∈ K)
-    have hu : IsUnit (((q : ℕ) : ↥(coeffSubring A K))) :=
-      isUnit_iff_exists_inv.mpr ⟨⟨_, hqK⟩, Subtype.ext (by
-        push_cast
-        exact mul_inv_cancel₀ (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero))⟩
-    have := (isUnit_coeffSubring_iff red K q _).mp hu
-    apply this
-    rw [map_natCast, CharP.cast_eq_zero]
-  · exact h
-
-theorem stepA_uniformizer (red : A →+* k) (K : IntermediateField ℚ Qb) (q : ℕ) [Fact q.Prime] [CharP k q]
-    [FiniteDimensional ℚ K] :
-    ∃ ϖ : ↥(coeffSubring A K), Irreducible ϖ ∧ (∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d) ∧
-      ∃ (e : ℕ) (ε : ↥(coeffSubring A K)), 1 ≤ e ∧ IsUnit ε ∧ ((q : ℕ) : ↥(coeffSubring A K)) = ϖ ^ e * ε := by
-  classical
-  haveI := stepA_dvr red K q
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible ↥(coeffSubring A K)
-  have hker : ∀ c : ↥(coeffSubring A K), redRestrict red K c = 0 ↔ ∃ d, c = ϖ * d := by
-    intro c
-    have h1 : redRestrict red K c = 0 ↔ ¬ IsUnit c := by
-      rw [isUnit_coeffSubring_iff red K q c, not_not]
-    rw [h1, ← mem_nonunits_iff, ← IsLocalRing.mem_maximalIdeal, hϖ.maximalIdeal_eq, Ideal.mem_span_singleton]
-    exact Iff.rfl
-  refine ⟨ϖ, hϖ, hker, ?_⟩
-  have hq0 : ((q : ℕ) : ↥(coeffSubring A K)) ≠ 0 := by
-    intro h
-    have := congrArg (fun z : ↥(coeffSubring A K) => (z : Qb)) h
-    push_cast at this
-    exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-  obtain ⟨n, u, hn⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hq0 hϖ
-  refine ⟨n, u, ?_, u.isUnit, by rw [hn, mul_comm]⟩
-  by_contra hlt
-  have hn0 : n = 0 := by omega
-  rw [hn0, pow_zero, mul_one] at hn
-  have hu : IsUnit ((q : ℕ) : ↥(coeffSubring A K)) := hn ▸ u.isUnit
-  exact ((isUnit_coeffSubring_iff red K q _).mp hu) (by rw [map_natCast, CharP.cast_eq_zero])
-
 end RedLemmas
 
 section FieldFacts
 variable (q : ℕ) [Fact q.Prime] (A : ValuationSubring Qb) {k : Type*} [Field k] (red : A →+* k) (a : k)
   (K : IntermediateField ℚ Qb)
-
-theorem const_mem_fieldOver (c : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) c ∈ fieldOver (1 * q) K :=
-  Subfield.subset_closure (Or.inl ⟨⟨(c : Qb), c.2.2⟩, rfl⟩)
-
-theorem const_mem_lambdaFieldOver (c : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) c ∈ lambdaFieldOver q K :=
-  Subfield.subset_closure (Or.inl ⟨⟨(c : Qb), c.2.2⟩, rfl⟩)
-
-theorem modularEval_mem_fieldOver (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
-    modularEval (1 * q) (coeffSubring A K) p ∈ fieldOver (1 * q) K := by
-  induction p using MvPolynomial.induction_on with
-  | C c =>
-    rw [modularEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
-    exact const_mem_fieldOver q A K c
-  | add p p' hp hp' => rw [map_add]; exact add_mem hp hp'
-  | mul_X p i hp =>
-    rw [map_mul]
-    refine mul_mem hp ?_
-    rw [modularEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X]
-    fin_cases i
-    · exact Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
-    · exact Subfield.subset_closure (Or.inr (Set.mem_insert_of_mem _ (Set.mem_singleton _)))
-
-theorem lambdaEval_mem_lambdaFieldOver (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
-    lambdaEval q (coeffSubring A K) p ∈ lambdaFieldOver q K := by
-  induction p using MvPolynomial.induction_on with
-  | C c =>
-    rw [lambdaEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]
-    exact const_mem_lambdaFieldOver q A K c
-  | add p p' hp hp' => rw [map_add]; exact add_mem hp hp'
-  | mul_X p i hp =>
-    rw [map_mul]
-    refine mul_mem hp ?_
-    rw [lambdaEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_X]
-    fin_cases i
-    · exact lambdaModC_mem_lambdaFieldOver q K
-    · exact lambdaNModC_mem_lambdaFieldOver q K
-
-theorem R₀_le_fieldOver [CharP k q] : R₀ q A red a K ≤ (fieldOver (1 * q) K).toSubring := by
-  rintro f ⟨r, s, hs, hfs⟩
-  have hs0 : modularEval (1 * q) (coeffSubring A K) s ≠ 0 := fun h0 =>
-    hs (ModularCurve.NodeLocalized.pointEval_eq_zero_of_modularEval_eq_zero red a K s h0)
-  have : f = modularEval (1 * q) (coeffSubring A K) r / modularEval (1 * q) (coeffSubring A K) s := by
-    rw [eq_div_iff hs0, hfs]
-  rw [Subfield.mem_toSubring, this]
-  exact div_mem (modularEval_mem_fieldOver q A K r) (modularEval_mem_fieldOver q A K s)
 
 omit [Fact q.Prime] in
 
@@ -260,34 +171,6 @@ theorem ev_C_coe (red : A →+* k) (a : k) (c : ↥(coeffSubring A K)) :
     ((ev q A red a K (MvPolynomial.C c) : ↥(R₀ q A red a K)) : LQ) = algebraMap Qb LQ (c : Qb) := by
   show modularEval (1 * q) (coeffSubring A K) (MvPolynomial.C c) = _
   rw [modularEval, MvPolynomial.coe_eval₂Hom, MvPolynomial.eval₂_C]; rfl
-
-theorem isIntegralElem_sixteen_mul (red : A →+* k) (a : k) (hq : 5 ≤ q)
-    (J : ↥(R₀ q A red a K)) (m : LQ)
-    (hJ : qExpand Qb 2 (J : LQ) * m ^ 2 * (16 * m - 1) ^ 2 = (256 * m ^ 2 - 16 * m + 1) ^ 3) :
-    ((qExpand Qb 2).comp (R₀ q A red a K).subtype).IsIntegralElem (16 * m) := by
-  set f := (qExpand Qb 2).comp (R₀ q A red a K).subtype with hf
-  have h256mem : (256 : Qb)⁻¹ ∈ coeffSubring A K := by
-    have := inv_two_pow_mem q A K red hq 8; norm_num at this; rwa [one_div] at this
-  let c : ↥(R₀ q A red a K) := ev q A red a K (MvPolynomial.C ⟨(256 : Qb)⁻¹, h256mem⟩) * J
-  have hc : f c = algebraMap Qb LQ (256 : Qb)⁻¹ * qExpand Qb 2 (J : LQ) := by
-    rw [hf, RingHom.comp_apply, Subring.subtype_apply, Subring.coe_mul, map_mul, ev_C_coe, qExpand_algebraMap]
-  have h256 : algebraMap Qb LQ (256 : Qb)⁻¹ * 256 = 1 := by
-    rw [← map_ofNat (algebraMap Qb LQ) 256, ← map_mul, inv_mul_cancel₀ (by norm_num), map_one]
-  open Polynomial in
-  refine ⟨(X ^ 2 - X + 1) ^ 3 - C c * (X ^ 2 * (X - 1) ^ 2), by monicity!, ?_⟩
-  simp only [eval₂_sub, eval₂_add, eval₂_mul, eval₂_pow, eval₂_X, eval₂_C, eval₂_one, hc]
-  linear_combination (-1 : LQ) * hJ - (qExpand Qb 2 (J : LQ) * m ^ 2 * (16 * m - 1) ^ 2) * h256
-
-theorem isIntegralElem_of_jRel (red : A →+* k) (a : k) (hq : 5 ≤ q)
-    (J : ↥(R₀ q A red a K)) (m : LQ)
-    (hJ : qExpand Qb 2 (J : LQ) * m ^ 2 * (16 * m - 1) ^ 2 = (256 * m ^ 2 - 16 * m + 1) ^ 3) :
-    ((qExpand Qb 2).comp (R₀ q A red a K).subtype).IsIntegralElem m := by
-  have h16mem : (16 : Qb)⁻¹ ∈ coeffSubring A K := by
-    have := inv_two_pow_mem q A K red hq 4; norm_num at this; rwa [one_div] at this
-  refine RingHom.IsIntegralElem.of_mul_unit _ m 16 (ev q A red a K (MvPolynomial.C ⟨(16 : Qb)⁻¹, h16mem⟩)) ?_ ?_
-  · rw [RingHom.comp_apply, Subring.subtype_apply, ev_C_coe, qExpand_algebraMap,
-      ← map_ofNat (algebraMap Qb LQ) 16, ← map_mul, inv_mul_cancel₀ (by norm_num), map_one]
-  · rw [mul_comm]; exact isIntegralElem_sixteen_mul q A K red a hq J m hJ
 
 end Integral
 

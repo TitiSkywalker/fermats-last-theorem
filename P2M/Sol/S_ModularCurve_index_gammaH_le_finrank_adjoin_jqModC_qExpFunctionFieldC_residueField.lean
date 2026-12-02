@@ -46,14 +46,8 @@ theorem one_mem_strictPeriods_one : (1 : ℝ) ∈ (Γ₁ᴳ(M)).strictPeriods :=
   rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (T_mem_Gamma1 M)]
   exact AddSubgroup.mem_zmultiples 1
 
-theorem one_mem_strictPeriods_H : (1 : ℝ) ∈ (Γᴳ(M, H)).strictPeriods := by
-  rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem (translation_mem_GammaH M H)]
-  exact AddSubgroup.mem_zmultiples 1
-
 scoped instance finiteIndex_GammaH [NeZero M] : (CohCarrier.GammaH M H).FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH M H)
-
-theorem Gamma1_le_H : Γ₁ᴳ(M) ≤ Γᴳ(M, H) := Subgroup.map_mono (Gamma1_le_GammaH M H)
 
 variable {M H}
 

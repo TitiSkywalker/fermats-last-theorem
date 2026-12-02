@@ -120,11 +120,6 @@ variable (p) (κ : Type) [Field κ] [CharP κ p] [IsAlgClosed κ] (Γ : Subgroup
 
 abbrev frob : SemilinearAut κ ↥(qExpFunctionFieldC κ Γ) := qExpArithFrobC p κ Γ
 
-theorem coeff_frob_smul (x : ↥(qExpFunctionFieldC κ Γ)) (n : ℤ) :
-    ((frob p κ Γ • x : ↥(qExpFunctionFieldC κ Γ)) : LaurentSeries κ).coeff n =
-      ((x : LaurentSeries κ).coeff n) ^ p :=
-  coeff_qExpArithFrobC_smul p κ Γ x n
-
 theorem frob_smul_place (y : Place κ ↥(qExpFunctionFieldC κ Γ)) :
     frob p κ Γ • y = qExpFrobeniusPlaceModL κ Γ p y :=
   (ModularCurve.qExpFrobeniusPlaceModL_eq_qExpArithFrobC_smul p κ Γ y).symm

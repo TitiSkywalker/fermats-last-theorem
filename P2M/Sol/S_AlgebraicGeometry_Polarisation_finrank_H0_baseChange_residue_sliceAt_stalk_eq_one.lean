@@ -72,35 +72,6 @@ theorem isLocalRing_quotient {R : Type} [CommRing R] [IsLocalRing R] (J : Ideal 
   haveI : Nontrivial (R ⧸ J) := Ideal.Quotient.nontrivial_iff.mpr hJt
   exact IsLocalRing.of_surjective' (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
 
-theorem subsingleton_primeSpectrum_quotient {R : Type} [CommRing R] [IsLocalRing R] (J : Ideal R)
-    (hJ : J ≤ IsLocalRing.maximalIdeal R) (hJN : ∃ n : ℕ, IsLocalRing.maximalIdeal R ^ n ≤ J) :
-    Subsingleton (PrimeSpectrum (R ⧸ J)) := by
-  obtain ⟨n, hn⟩ := hJN
-
-  have key : ∀ p : PrimeSpectrum (R ⧸ J), p.asIdeal = (IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk J) := by
-    intro p
-    have hle : (IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk J) ≤ p.asIdeal := by
-      rw [Ideal.map_le_iff_le_comap]
-      intro r hr
-      have hrn : (Ideal.Quotient.mk J r) ^ n = 0 := by
-        rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem]
-        exact hn (Ideal.pow_mem_pow hr n)
-      exact p.isPrime.mem_of_pow_mem n (by rw [hrn]; exact zero_mem _)
-    have hmax : ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk J)).IsMaximal := by
-      rcases Ideal.map_eq_top_or_isMaximal_of_surjective (Ideal.Quotient.mk J) Ideal.Quotient.mk_surjective
-          (IsLocalRing.maximalIdeal.isMaximal R) with h | h
-      · exfalso
-        have h2 : Ideal.comap (Ideal.Quotient.mk J) ((IsLocalRing.maximalIdeal R).map (Ideal.Quotient.mk J)) =
-            IsLocalRing.maximalIdeal R := by
-          rw [Ideal.comap_map_of_surjective _ Ideal.Quotient.mk_surjective, ← RingHom.ker_eq_comap_bot,
-            Ideal.mk_ker]
-          exact sup_eq_left.mpr hJ
-        rw [h, Ideal.comap_top] at h2
-        exact (IsLocalRing.maximalIdeal.isMaximal R).ne_top h2.symm
-      · exact h
-    exact (hmax.eq_of_le p.isPrime.ne_top hle).symm
-  exact ⟨fun p q => PrimeSpectrum.ext (by rw [key p, key q])⟩
-
 end SeesawGeo
 
 namespace SeesawMain

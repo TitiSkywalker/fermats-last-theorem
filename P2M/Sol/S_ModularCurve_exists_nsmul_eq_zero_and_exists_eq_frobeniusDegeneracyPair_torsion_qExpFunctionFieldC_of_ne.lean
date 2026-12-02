@@ -154,19 +154,9 @@ theorem mem_T {n : ℕ} {z : M} : z ∈ T (M := M) ℓ n ↔ ((ℓ : ℤ) ^ n) �
   show ((ℓ ^ n : ℕ) : ℤ) • z = 0 ↔ _
   rw [Nat.cast_pow]
 
-theorem T_mono {m n : ℕ} (h : m ≤ n) : T (M := M) ℓ m ≤ T ℓ n := by
-  intro z hz
-  rw [mem_T] at hz ⊢
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le h
-  rw [pow_add, mul_comm, mul_smul, hz, smul_zero]
-
 theorem map_mem_T (f : M →+ M) {n : ℕ} {z : M} (hz : z ∈ T ℓ n) : f z ∈ T (M := M) ℓ n := by
   rw [mem_T] at hz ⊢
   rw [← map_zsmul, hz, map_zero]
-
-theorem pow_smul_mem_T {n k : ℕ} {z : M} (hz : z ∈ T ℓ (n + k)) : ((ℓ : ℤ) ^ k) • z ∈ T (M := M) ℓ n := by
-  rw [mem_T] at hz ⊢
-  rw [smul_smul, ← pow_add, hz]
 
 theorem pow_factorization_smul_eq_zero [Fact ℓ.Prime] {c : ℕ} (hc : c ≠ 0) {N : ℕ} {z : M} (hcz : (c : ℤ) • z = 0)
     (hNz : ((ℓ : ℤ) ^ N) • z = 0) : ((ℓ : ℤ) ^ (c.factorization ℓ)) • z = 0 := by

@@ -46,22 +46,6 @@ theorem analyticAt_modularForm_ofComplex {k : ℤ} {Γ : Subgroup (GL (Fin 2) �
   have hopen : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const Complex.continuous_im
   exact hE.analyticAt (hopen.mem_nhds τ.2)
 omit [NeZero N] in
-theorem analyticAt_cuspForm_ofComplex {k : ℤ} {Γ : Subgroup (GL (Fin 2) ℝ)} (f : CuspForm Γ k) (τ : ℍ) :
-    AnalyticAt ℂ (fun z : ℂ => (f : ℍ → ℂ) (ofComplex z)) (τ : ℂ) := by
-  have hE : DifferentiableOn ℂ ((⇑f : ℍ → ℂ) ∘ ofComplex) {z | 0 < z.im} :=
-    UpperHalfPlane.mdifferentiable_iff.mp (ModularFormClass.holo f)
-  have hopen : IsOpen {z : ℂ | 0 < z.im} := isOpen_lt continuous_const Complex.continuous_im
-  exact hE.analyticAt (hopen.mem_nhds τ.2)
-
-omit [NeZero N] in
-theorem analyticAt_J_ofComplex (τ : ℍ) : AnalyticAt ℂ (fun z : ℂ => Jfun (ofComplex z)) (τ : ℂ) := by
-  have hE := analyticAt_modularForm_ofComplex ModularForm.E₄ τ
-  have hD := analyticAt_cuspForm_ofComplex CuspForm.discriminant τ
-  have hD0 : (CuspForm.discriminant : ℍ → ℂ) (ofComplex (τ : ℂ)) ≠ 0 := by
-    rw [ofComplex_apply]; exact ModularForm.discriminant_ne_zero τ
-  exact (hE.pow 3).div hD hD0
-
-omit [NeZero N] in
 set_option maxHeartbeats 4000000 in
 
 theorem hasSum_int_of_powerSeries {f : ℍ → ℂ} (P : PowerSeries ℂ) (τ : ℍ)

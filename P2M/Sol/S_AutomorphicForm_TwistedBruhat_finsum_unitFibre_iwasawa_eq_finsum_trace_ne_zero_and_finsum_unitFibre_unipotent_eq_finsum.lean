@@ -28,16 +28,6 @@ theorem unipotentGL2_inv' {L : Type} [Field L] [NumberField L] (q : AdeleRing (�
     (AutomorphicForm.unipotentGL2 q : AutomorphicForm.AdelicGL2 (𝓞 L) L)⁻¹ = AutomorphicForm.unipotentGL2 (-q) :=
   Units.ext rfl
 
-theorem centralScalar_mul_comm' {L : Type} [Field L] [NumberField L] (z : (AdeleRing (𝓞 L) L)ˣ)
-    (h : AdelicGL2 (𝓞 L) L) :
-    AutomorphicForm.centralScalar (𝓞 L) L z * h = h * AutomorphicForm.centralScalar (𝓞 L) L z := by
-  have hcoe : ((AutomorphicForm.centralScalar (𝓞 L) L z : AdelicGL2 (𝓞 L) L) :
-      Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
-  ext i j
-  have hc := (Matrix.scalar_commute (z : AdeleRing (𝓞 L) L) (fun r => Commute.all _ r)
-    ((h : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))).eq
-  rw [Units.val_mul, Units.val_mul, hcoe, hc]
-
 theorem globalPoints_unipotentGL2' {L : Type} [Field L] [NumberField L] (k : L) :
     AutomorphicForm.globalPoints (𝓞 L) L (AutomorphicForm.unipotentGL2 k) =
       AutomorphicForm.unipotentGL2 (algebraMap L (AdeleRing (𝓞 L) L) k) := by

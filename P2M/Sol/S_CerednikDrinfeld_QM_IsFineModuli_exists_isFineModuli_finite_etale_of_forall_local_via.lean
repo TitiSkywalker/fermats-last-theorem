@@ -154,10 +154,6 @@ noncomputable def resRing {U V : M₁.affineOpens} (hVU : V ≤ U) : ringOf U �
 noncomputable def toRingOf (π₁ : M₁ ⟶ Spec (CommRingCat.of 𝒪)) (U : M₁.affineOpens) : 𝒪 →+* ringOf U :=
   (Spec.preimage (chartBase π₁ U)).hom
 
-theorem chartBase_eq (π₁ : M₁ ⟶ Spec (CommRingCat.of 𝒪)) (U : M₁.affineOpens) :
-    chartBase π₁ U = Spec.map (CommRingCat.ofHom (toRingOf π₁ U)) := by
-  simp [toRingOf]
-
 theorem spec_resRing_isoSpec {U V : M₁.affineOpens} (hVU : V ≤ U) :
     Spec.map (CommRingCat.ofHom (resRing hVU)) ≫ U.2.isoSpec.inv = V.2.isoSpec.inv ≫ M₁.homOfLE hVU := by
   rw [← cancel_mono U.1.ι, Category.assoc, Category.assoc, IsAffineOpen.isoSpec_inv_ι, Scheme.homOfLE_ι,

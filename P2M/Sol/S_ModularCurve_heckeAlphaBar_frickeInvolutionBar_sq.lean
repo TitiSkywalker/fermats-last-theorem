@@ -41,70 +41,15 @@ section Generic
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem mem_restrictAlong_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F') (f : F) :
-    f ∈ (w.restrictAlong φ hφ).toValuationSubring ↔ φ f ∈ w.toValuationSubring := Iff.rfl
-
-theorem mem_smul_iff (σ : F' ≃ₐ[K] F') (w : Place K F') (x : F') :
-    x ∈ (σ • w).toValuationSubring ↔ σ.symm x ∈ w.toValuationSubring := by
-  rw [Place.smul_toValuationSubring, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem]
-  rfl
-
-theorem deg_restrictAlong_mul_inertiaDegAlong (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F') :
-    (w.restrictAlong φ hφ).deg * w.inertiaDegAlong φ hφ = w.deg := by
-  letI := algebraAlong φ
-  haveI := isScalarTower_along φ
-  haveI := isIntegral_along φ hφ
-  exact w.deg_restrict_mul_inertiaDeg
-
 variable (α β : F →ₐ[K] F') (hα : α.toRingHom.IsIntegral) (hβ : β.toRingHom.IsIntegral)
   (σ : F' ≃ₐ[K] F') (τ : F ≃ₐ[K] F) (h : ∀ x, α (τ x) = σ (β x))
 include h
-
-theorem sq_symm (x : F) : σ.symm (α x) = β (τ.symm x) := by
-  apply σ.injective
-  rw [AlgEquiv.apply_symm_apply, ← h, AlgEquiv.apply_symm_apply]
-
-theorem smul_restrictAlong (W : Place K F') :
-    (σ • W).restrictAlong α hα = τ • (W.restrictAlong β hβ) := by
-  ext f
-  rw [mem_restrictAlong_iff, mem_smul_iff, sq_symm α β σ τ h,
-    show f ∈ (τ • W.restrictAlong β hβ).toValuationSubring ↔ τ.symm f ∈ (W.restrictAlong β hβ).toValuationSubring from by
-      rw [Place.smul_toValuationSubring, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem]; rfl,
-    mem_restrictAlong_iff]
-
-theorem ramificationIndexAlong_smul (W : Place K F') :
-    (σ • W).ramificationIndexAlong α = W.ramificationIndexAlong β := by
-  show sInf {n : ℕ | 0 < n ∧ ∃ f : F, f ≠ 0 ∧ (σ • W).ord (α f) = n}
-    = sInf {n : ℕ | 0 < n ∧ ∃ f : F, f ≠ 0 ∧ W.ord (β f) = n}
-  congr 1
-  ext n
-  refine and_congr_right fun _ => ⟨?_, ?_⟩
-  · rintro ⟨f, hf, hn⟩
-    refine ⟨τ.symm f, by simpa using hf, ?_⟩
-    rw [← hn, ← sq_symm α β σ τ h f, ← Place.ord_smul σ W (σ.symm (α f)), AlgEquiv.apply_symm_apply]
-  · rintro ⟨g, hg, hn⟩
-    refine ⟨τ g, by simpa using hg, ?_⟩
-    rw [← hn, h g, Place.ord_smul]
-
-theorem inertiaDegAlong_smul (W : Place K F') (hdeg : (W.restrictAlong β hβ).deg = 1) :
-    (σ • W).inertiaDegAlong α hα = W.inertiaDegAlong β hβ := by
-  have h1 := deg_restrictAlong_mul_inertiaDegAlong (K := K) α hα (σ • W)
-  have h2 := deg_restrictAlong_mul_inertiaDegAlong (K := K) β hβ W
-  rw [smul_restrictAlong α β hα hβ σ τ h, Place.deg_smul, hdeg, one_mul, Place.deg_smul] at h1
-  rw [hdeg, one_mul] at h2
-  rw [h1, h2]
 
 end Generic
 
 section GenericDeg
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-
-theorem finrankAlong_eq_of_sq (α β : F →ₐ[K] F') (σ : F' ≃ₐ[K] F') (τ : F ≃ₐ[K] F)
-    (h : ∀ x, α (τ x) = σ (β x)) : finrankAlong K β = finrankAlong K α := by
-  unfold finrankAlong
-  exact @Algebra.finrank_eq_of_equiv_equiv F F' _ _ (algebraAlong β) F F' _ _ (algebraAlong α)
-    τ.toRingEquiv σ.toRingEquiv (by ext x; exact h x)
 
 theorem algHom_ext_baseChange {L : Type*} [Field L] [Algebra ℚ L] (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
     {A : Type*} [DivisionRing A] [Algebra L A] {f g : laurentBaseChange L F₀ →ₐ[L] A}
@@ -148,8 +93,6 @@ def betaQRingHom : modularFunctionFieldFull p →+* modularFunctionFieldFull (p 
   map_add' _ _ := Subtype.ext (map_add (qExpand ℚ p) _ _)
 
 def betaQ : modularFunctionFieldFull p →ₐ[ℚ] modularFunctionFieldFull (p * p) := (betaQRingHom p).toRatAlgHom
-
-theorem coe_betaQ (x : modularFunctionFieldFull p) : (betaQ p x : LaurentSeries ℚ) = qExpand ℚ p x := rfl
 
 theorem coe_fricke_sq (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) (x : modularFunctionFieldFull p) :
     ((frickeInvolutionFull p x : modularFunctionFieldFull p) : LaurentSeries ℚ)
@@ -202,52 +145,6 @@ local notation "𝕂" => AlgebraicClosure ℚ
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-theorem bar_le_bar : modularFunctionFieldBar p ≤ modularFunctionFieldBar (p * p) := by
-  show laurentBaseChange 𝕂 (modularFunctionFieldFull p) ≤ laurentBaseChange 𝕂 (modularFunctionFieldFull (p * p))
-  rw [laurentBaseChange, IntermediateField.adjoin_le_iff]
-  rintro _ ⟨y, hy, rfl⟩
-  exact coeffEmb_mem_laurentBaseChange 𝕂 (full_degeneracy_le (dvd_mul_right p p) hy)
-
-theorem adjoin_jbar_le (N : ℕ) [NeZero N] :
-    IntermediateField.adjoin 𝕂 ({coeffEmb 𝕂 jq} : Set (LaurentSeries 𝕂)) ≤ modularFunctionFieldBar N :=
-  IntermediateField.adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr
-    (coeffEmb_mem_laurentBaseChange 𝕂 (jq_mem_full N)))
-
-theorem relfinrank_bar_sq : IntermediateField.relfinrank (modularFunctionFieldBar p) (modularFunctionFieldBar (p * p)) = p := by
-  have htower := IntermediateField.relfinrank_mul_relfinrank (adjoin_jbar_le p) (bar_le_bar p)
-  have h1 : IntermediateField.relfinrank (IntermediateField.adjoin 𝕂 ({coeffEmb 𝕂 jq} : Set (LaurentSeries 𝕂)))
-      (modularFunctionFieldBar p) = p + 1 := by
-    show IntermediateField.relfinrank _ (laurentBaseChange 𝕂 (modularFunctionFieldFull p)) = _
-    rw [relfinrank_laurentBaseChange_modularFunctionFieldFull, relfinrank_modularFunctionFieldFull_prime]
-  have h2 : IntermediateField.relfinrank (IntermediateField.adjoin 𝕂 ({coeffEmb 𝕂 jq} : Set (LaurentSeries 𝕂)))
-      (modularFunctionFieldBar (p * p)) = (p + 1) * p := by
-    show IntermediateField.relfinrank _ (laurentBaseChange 𝕂 (modularFunctionFieldFull (p * p))) = _
-    rw [relfinrank_laurentBaseChange_modularFunctionFieldFull, relfinrank_full_sq, ← sq,
-      dedekindPsi_prime_pow p 2 hp.out two_ne_zero]
-    ring
-  rw [h1, h2] at htower
-  exact Nat.eq_of_mul_eq_mul_left (Nat.succ_pos p) htower
-
-theorem finrankAlong_alpha : finrankAlong 𝕂 (heckeAlphaBar 𝕂 p p) = p := by
-  refine Eq.trans ?_ (relfinrank_bar_sq p)
-  rw [IntermediateField.relfinrank_eq_finrank_of_le (bar_le_bar p)]
-  unfold finrankAlong
-  letI := algebraAlong (heckeAlphaBar 𝕂 p p)
-  let e : modularFunctionFieldBar (p * p) ≃ₗ[modularFunctionFieldBar p]
-      IntermediateField.extendScalars (bar_le_bar p) :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-  exact e.finrank_eq
-
-theorem finrankAlong_beta (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) :
-    finrankAlong 𝕂 (heckeBetaBar 𝕂 p p) = p := by
-  rw [finrankAlong_eq_of_sq (heckeAlphaBar 𝕂 p p) (heckeBetaBar 𝕂 p p) (frickeInvolutionBar (p * p))
-    (frickeInvolutionBar p) (alpha_fricke_eq_fricke_beta p h2), finrankAlong_alpha]
-
 end Degrees
 
 section Cusps
@@ -259,107 +156,6 @@ variable (p : ℕ) [hp : Fact p.Prime]
 abbrev jb (N : ℕ) [NeZero N] : modularFunctionFieldBar N :=
   ⟨coeffEmb 𝕂 jq, coeffEmb_mem_laurentBaseChange 𝕂 (jq_mem_full N)⟩
 
-theorem mem_inf_iff (N : ℕ) [NeZero N] (f : modularFunctionFieldBar N) :
-    f ∈ (cuspInftyBar N).toValuationSubring ↔ 0 ≤ (f : LaurentSeries 𝕂).order := Iff.rfl
-
-theorem inf_restrictAlong_alpha (hα : HeckeAlphaBarIntegral 𝕂 p p) :
-    (cuspInftyBar (p * p)).restrictAlong (heckeAlphaBar 𝕂 p p) hα = cuspInftyBar p := by
-  ext f
-  rw [mem_restrictAlong_iff, mem_inf_iff, mem_inf_iff, coe_heckeAlphaBar]
-
-theorem inf_restrictAlong_beta (hβ : HeckeBetaBarIntegral 𝕂 p p) :
-    (cuspInftyBar (p * p)).restrictAlong (heckeBetaBar 𝕂 p p) hβ = cuspInftyBar p := by
-  ext f
-  rw [mem_restrictAlong_iff, mem_inf_iff, mem_inf_iff, coe_heckeBetaBar, order_qExpand]
-  constructor
-  · intro h
-    rcases lt_or_ge (f : LaurentSeries 𝕂).order 0 with hlt | hge
-    · have : (p : ℤ) * (f : LaurentSeries 𝕂).order < 0 := mul_neg_of_pos_of_neg (by exact_mod_cast hp.out.pos) hlt
-      omega
-    · exact hge
-  · intro h; positivity
-
-theorem alpha_jb : heckeAlphaBar 𝕂 p p (jb p) = jb (p * p) := Subtype.ext (coe_heckeAlphaBar p p (jb p))
-
-theorem beta_jb : heckeBetaBar 𝕂 p p (jb p)
-    = ⟨coeffEmb 𝕂 (qExpand ℚ p jq), coeffEmb_mem_laurentBaseChange 𝕂 (jqd_mem_full (p * p) (Dvd.intro p rfl))⟩ :=
-  Subtype.ext (heckeBetaBar_coeffEmb p p (jq_mem_full p))
-
-theorem e_alpha_inf (hα : HeckeAlphaBarIntegral 𝕂 p p) : (cuspInftyBar (p * p)).ramificationIndexAlong (heckeAlphaBar 𝕂 p p) = 1 := by
-  have h := Place.ord_restrictAlong (heckeAlphaBar 𝕂 p p) hα (cuspInftyBar (p * p)) (jb p)
-  rw [inf_restrictAlong_alpha p hα, alpha_jb, ord_cuspInftyBar_coeffEmb_jq, ord_cuspInftyBar_coeffEmb_jq] at h
-  have : ((cuspInftyBar (p * p)).ramificationIndexAlong (heckeAlphaBar 𝕂 p p) : ℤ) = 1 := by linarith
-  exact_mod_cast this
-
-theorem e_beta_inf (hβ : HeckeBetaBarIntegral 𝕂 p p) : (cuspInftyBar (p * p)).ramificationIndexAlong (heckeBetaBar 𝕂 p p) = p := by
-  have h := Place.ord_restrictAlong (heckeBetaBar 𝕂 p p) hβ (cuspInftyBar (p * p)) (jb p)
-  rw [inf_restrictAlong_beta p hβ, beta_jb, ord_cuspInftyBar_coeffEmb_qExpand (p * p) p (Dvd.intro p rfl),
-    ord_cuspInftyBar_coeffEmb_jq] at h
-  have : ((cuspInftyBar (p * p)).ramificationIndexAlong (heckeBetaBar 𝕂 p p) : ℤ) = p := by linarith
-  exact_mod_cast this
-
-theorem f_alpha_inf (hα : HeckeAlphaBarIntegral 𝕂 p p) : (cuspInftyBar (p * p)).inertiaDegAlong (heckeAlphaBar 𝕂 p p) hα = 1 := by
-  have h := deg_restrictAlong_mul_inertiaDegAlong (K := 𝕂) (heckeAlphaBar 𝕂 p p) hα (cuspInftyBar (p * p))
-  rwa [inf_restrictAlong_alpha p hα, deg_cuspInftyBar, deg_cuspInftyBar, one_mul] at h
-
-theorem f_beta_inf (hβ : HeckeBetaBarIntegral 𝕂 p p) : (cuspInftyBar (p * p)).inertiaDegAlong (heckeBetaBar 𝕂 p p) hβ = 1 := by
-  have h := deg_restrictAlong_mul_inertiaDegAlong (K := 𝕂) (heckeBetaBar 𝕂 p p) hβ (cuspInftyBar (p * p))
-  rwa [inf_restrictAlong_beta p hβ, deg_cuspInftyBar, deg_cuspInftyBar, one_mul] at h
-
-theorem finite_along_beta (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) :
-    letI := algebraAlong (heckeBetaBar 𝕂 p p)
-    FiniteDimensional (modularFunctionFieldBar p) (modularFunctionFieldBar (p * p)) := by
-  letI := algebraAlong (heckeBetaBar 𝕂 p p)
-  have h : 0 < Module.finrank (modularFunctionFieldBar p) (modularFunctionFieldBar (p * p)) := by
-    have := finrankAlong_beta p h2
-    unfold finrankAlong at this
-    rw [this]; exact hp.out.pos
-  exact Module.finite_of_finrank_pos h
-
-theorem finite_along_alpha :
-    letI := algebraAlong (heckeAlphaBar 𝕂 p p)
-    FiniteDimensional (modularFunctionFieldBar p) (modularFunctionFieldBar (p * p)) := by
-  letI := algebraAlong (heckeAlphaBar 𝕂 p p)
-  have h : 0 < Module.finrank (modularFunctionFieldBar p) (modularFunctionFieldBar (p * p)) := by
-    have := finrankAlong_alpha p
-    unfold finrankAlong at this
-    rw [this]; exact hp.out.pos
-  exact Module.finite_of_finrank_pos h
-
-theorem restrictAlong_beta_eq_inf_iff (hβ : HeckeBetaBarIntegral 𝕂 p p) (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p)))
-    (W : Place 𝕂 (modularFunctionFieldBar (p * p))) :
-    W.restrictAlong (heckeBetaBar 𝕂 p p) hβ = cuspInftyBar p ↔ W = cuspInftyBar (p * p) := by
-  classical
-  refine ⟨fun hW => ?_, fun hW => hW ▸ inf_restrictAlong_beta p hβ⟩
-  by_contra hne
-  letI := algebraAlong (heckeBetaBar 𝕂 p p)
-  haveI := isScalarTower_along (heckeBetaBar 𝕂 p p)
-  haveI := isIntegral_along (heckeBetaBar 𝕂 p p) hβ
-  haveI := finite_along_beta p h2
-  haveI : Algebra.IsSeparable (modularFunctionFieldBar p) (modularFunctionFieldBar (p * p)) :=
-    Algebra.IsAlgebraic.isSeparable_of_perfectField
-  have hsum := Place.sum_ramificationIndex_mul_inertiaDeg_le_finrank (F := modularFunctionFieldBar p)
-    (cuspInftyBar p) ({cuspInftyBar (p * p), W} : Finset _) (by
-      intro w hw
-      rcases Finset.mem_insert.mp hw with rfl | hw
-      · exact inf_restrictAlong_beta p hβ
-      · rw [Finset.mem_singleton.mp hw]; exact hW)
-  rw [Finset.sum_pair (Ne.symm hne)] at hsum
-  have hfin : (Module.finrank (modularFunctionFieldBar p) (modularFunctionFieldBar (p * p)) : ℤ) = p := by
-    have := finrankAlong_beta p h2
-    unfold finrankAlong at this
-    exact_mod_cast this
-  have e1 : ((cuspInftyBar (p * p)).ramificationIndex (modularFunctionFieldBar p) : ℤ) = p := by
-    exact_mod_cast e_beta_inf p hβ
-  have f1 : ((cuspInftyBar (p * p)).inertiaDeg (modularFunctionFieldBar p) : ℤ) = 1 := by
-    exact_mod_cast f_beta_inf p hβ
-  have ew : (1 : ℤ) ≤ (W.ramificationIndex (modularFunctionFieldBar p) : ℤ) := by
-    exact_mod_cast W.ramificationIndex_pos
-  have fw : (1 : ℤ) ≤ (W.inertiaDeg (modularFunctionFieldBar p) : ℤ) := by
-    exact_mod_cast Place.inertiaDeg_pos (F := modularFunctionFieldBar p) W
-  rw [hfin, e1, f1] at hsum
-  nlinarith
-
 end Cusps
 
 section Zero
@@ -368,102 +164,6 @@ local notation "𝕂" => AlgebraicClosure ℚ
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-theorem frickeBar_mul_self (N : ℕ) [NeZero N] : frickeInvolutionBar N * frickeInvolutionBar N = 1 := by
-  have h : frickeInvolutionFull N * frickeInvolutionFull N = 1 :=
-    AlgEquiv.ext fun x => frickeInvolutionFull_apply_apply N x
-  rw [frickeInvolutionBar_def, ← map_mul, h, map_one]
-
-theorem frickeBar_smul_smul (N : ℕ) [NeZero N] (P : Place 𝕂 (modularFunctionFieldBar N)) :
-    frickeInvolutionBar N • frickeInvolutionBar N • P = P := by
-  rw [smul_smul, frickeBar_mul_self, one_smul]
-
-theorem sqT (hα : HeckeAlphaBarIntegral 𝕂 p p) (hβ : HeckeBetaBarIntegral 𝕂 p p)
-    (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) (W : Place 𝕂 (modularFunctionFieldBar (p * p))) :
-    (frickeInvolutionBar (p * p) • W).restrictAlong (heckeAlphaBar 𝕂 p p) hα
-      = frickeInvolutionBar p • W.restrictAlong (heckeBetaBar 𝕂 p p) hβ :=
-  smul_restrictAlong _ _ hα hβ _ _ (alpha_fricke_eq_fricke_beta p h2) W
-
-theorem zero_restrictAlong_alpha (hα : HeckeAlphaBarIntegral 𝕂 p p) (hβ : HeckeBetaBarIntegral 𝕂 p p)
-    (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) :
-    (cuspZeroBar (p * p)).restrictAlong (heckeAlphaBar 𝕂 p p) hα = cuspZeroBar p := by
-  rw [cuspZeroBar_def, sqT p hα hβ h2, inf_restrictAlong_beta p hβ, ← cuspZeroBar_def]
-
-theorem zero_restrictAlong_beta (hα : HeckeAlphaBarIntegral 𝕂 p p) (hβ : HeckeBetaBarIntegral 𝕂 p p)
-    (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) :
-    (cuspZeroBar (p * p)).restrictAlong (heckeBetaBar 𝕂 p p) hβ = cuspZeroBar p := by
-  have h := sqT p hα hβ h2 (cuspZeroBar (p * p))
-  rw [cuspZeroBar_def (p * p), frickeBar_smul_smul, inf_restrictAlong_alpha p hα] at h
-  have h' := congrArg (frickeInvolutionBar p • ·) h
-  simp only [frickeBar_smul_smul] at h'
-  rw [cuspZeroBar_def (p * p), ← h', ← cuspZeroBar_def]
-
-theorem e_beta_zero (hα : HeckeAlphaBarIntegral 𝕂 p p)
-    (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) : (cuspZeroBar (p * p)).ramificationIndexAlong (heckeBetaBar 𝕂 p p) = 1 := by
-  have h := ramificationIndexAlong_smul _ _ (frickeInvolutionBar (p * p)) (frickeInvolutionBar p)
-    (alpha_fricke_eq_fricke_beta p h2) (cuspZeroBar (p * p))
-  rw [cuspZeroBar_def (p * p), frickeBar_smul_smul, e_alpha_inf p hα] at h
-  rw [cuspZeroBar_def]; exact h.symm
-
-theorem f_alpha_zero (hα : HeckeAlphaBarIntegral 𝕂 p p) (hβ : HeckeBetaBarIntegral 𝕂 p p)
-    (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) :
-    (cuspZeroBar (p * p)).inertiaDegAlong (heckeAlphaBar 𝕂 p p) hα = 1 := by
-  have h := deg_restrictAlong_mul_inertiaDegAlong (K := 𝕂) (heckeAlphaBar 𝕂 p p) hα (cuspZeroBar (p * p))
-  rwa [zero_restrictAlong_alpha p hα hβ h2, deg_cuspZeroBar, deg_cuspZeroBar, one_mul] at h
-
-theorem isIntegral_jb_over_jbp (data : ModularPolynomialData p) (hsymm : EvalSymm data.Φ) :
-    IsIntegral (Algebra.adjoin 𝕂 {heckeBetaBar 𝕂 p p (jb p)}) (jb (p * p)) := by
-  set x : modularFunctionFieldBar (p * p) := heckeBetaBar 𝕂 p p (jb p) with hx
-  let φ : Polynomial ℤ →+* Algebra.adjoin 𝕂 ({x} : Set (modularFunctionFieldBar (p * p))) :=
-    (Polynomial.aeval (R := ℤ) (⟨x, Algebra.self_mem_adjoin_singleton 𝕂 x⟩ :
-      Algebra.adjoin 𝕂 ({x} : Set (modularFunctionFieldBar (p * p))))).toRingHom
-  refine ⟨data.Φ.map φ, data.monic.map φ, ?_⟩
-  rw [Polynomial.eval₂_map]
-  have hcomp : (algebraMap (Algebra.adjoin 𝕂 ({x} : Set (modularFunctionFieldBar (p * p))))
-      (modularFunctionFieldBar (p * p))).comp φ = (Polynomial.aeval (R := ℤ) x).toRingHom := by
-    refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-    simp [φ]
-  rw [hcomp]
-  apply Subtype.val_injective
-  show ((data.Φ.eval₂ (Polynomial.aeval (R := ℤ) x).toRingHom (jb (p * p)) : modularFunctionFieldBar (p * p)) :
-      LaurentSeries 𝕂) = ((0 : modularFunctionFieldBar (p * p)) : LaurentSeries 𝕂)
-  rw [show (((data.Φ.eval₂ (Polynomial.aeval (R := ℤ) x).toRingHom (jb (p * p))) : modularFunctionFieldBar (p * p)) :
-        LaurentSeries 𝕂) = algebraMap (modularFunctionFieldBar (p * p)) (LaurentSeries 𝕂)
-          (data.Φ.eval₂ (Polynomial.aeval (R := ℤ) x).toRingHom (jb (p * p))) from rfl,
-    Polynomial.hom_eval₂]
-  have hx' : algebraMap (modularFunctionFieldBar (p * p)) (LaurentSeries 𝕂) x = coeffEmb 𝕂 (jqN p) := by
-    show ((heckeBetaBar 𝕂 p p (jb p) : modularFunctionFieldBar (p * p)) : LaurentSeries 𝕂) = _
-    rw [beta_jb]; rfl
-  have hc2 : (algebraMap (modularFunctionFieldBar (p * p)) (LaurentSeries 𝕂)).comp (Polynomial.aeval (R := ℤ) x).toRingHom
-      = (coeffEmb 𝕂).comp (Polynomial.aeval (R := ℤ) (jqN p)).toRingHom := by
-    refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-    simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Polynomial.aeval_X]
-    exact hx'
-  rw [hc2, show algebraMap (modularFunctionFieldBar (p * p)) (LaurentSeries 𝕂) (jb (p * p)) = coeffEmb 𝕂 jq from rfl,
-    ← Polynomial.hom_eval₂, ← hsymm jq (jqN p),
-    show (Polynomial.aeval (R := ℤ) jq).toRingHom = evalAtJ from rfl, data.eval_eq_zero, map_zero]
-  rfl
-
-theorem mid_restrictAlong_beta (hα : HeckeAlphaBarIntegral 𝕂 p p) (hβ : HeckeBetaBarIntegral 𝕂 p p)
-    (h2 : IsFrickeAutFull (p * p) (frickeInvolutionFull (p * p))) (M : Place 𝕂 (modularFunctionFieldBar (p * p)))
-    (hM : M.restrictAlong (heckeAlphaBar 𝕂 p p) hα = cuspInftyBar p) (hne : M ≠ cuspInftyBar (p * p)) :
-    M.restrictAlong (heckeBetaBar 𝕂 p p) hβ = cuspZeroBar p := by
-  obtain ⟨data, hsymm⟩ := exists_modularPolynomialData_evalSymm p
-
-  have hj : jb (p * p) ∉ M.toValuationSubring := by
-    intro hmem
-    have : jb p ∈ (M.restrictAlong (heckeAlphaBar 𝕂 p p) hα).toValuationSubring := by
-      rw [mem_restrictAlong_iff, alpha_jb]; exact hmem
-    rw [hM] at this
-    exact isCusp_cuspInftyBar p this
-
-  have hjp : heckeBetaBar 𝕂 p p (jb p) ∉ M.toValuationSubring := fun hmem =>
-    hj (M.mem_toValuationSubring_of_isIntegral_adjoin hmem (isIntegral_jb_over_jbp p data hsymm))
-  have hc : IsCusp (jb p) (M.restrictAlong (heckeBetaBar 𝕂 p p) hβ) := by
-    rw [isCusp_iff, mem_restrictAlong_iff]; exact hjp
-  rcases eq_cuspInftyBar_or_eq_cuspZeroBar p _ hc with h | h
-  · exact absurd ((restrictAlong_beta_eq_inf_iff p hβ h2 M).mp h) hne
-  · exact h
-
 end Zero
 
 section Discharge
@@ -471,36 +171,6 @@ section Discharge
 local notation "𝕂" => AlgebraicClosure ℚ
 
 variable (p : ℕ) [hp : Fact p.Prime]
-
-open scoped Classical in
-
-def Mid (hα : HeckeAlphaBarIntegral 𝕂 p p) [HasPrincipalDivisors 𝕂 (modularFunctionFieldBar (p * p))] :
-    Finset (Place 𝕂 (modularFunctionFieldBar (p * p))) :=
-  (Place.fiberAlong (heckeAlphaBar 𝕂 p p) hα (cuspInftyBar p)).erase (cuspInftyBar (p * p))
-
-open scoped Classical in
-
-def Smid (hα : HeckeAlphaBarIntegral 𝕂 p p) [HasPrincipalDivisors 𝕂 (modularFunctionFieldBar (p * p))] :
-    Finset (Place 𝕂 (modularFunctionFieldBar (p * p))) :=
-  (Mid p hα).image (frickeInvolutionBar (p * p) • ·)
-
-variable {p} in
-theorem mem_Mid_iff (hα : HeckeAlphaBarIntegral 𝕂 p p) [HasPrincipalDivisors 𝕂 (modularFunctionFieldBar (p * p))]
-    (M : Place 𝕂 (modularFunctionFieldBar (p * p))) :
-    M ∈ Mid p hα ↔ M ≠ cuspInftyBar (p * p) ∧ M.restrictAlong (heckeAlphaBar 𝕂 p p) hα = cuspInftyBar p := by
-  classical
-  rw [Mid, Finset.mem_erase, Place.mem_fiberAlong]
-
-variable {p} in
-theorem mem_Smid_iff (hα : HeckeAlphaBarIntegral 𝕂 p p) [HasPrincipalDivisors 𝕂 (modularFunctionFieldBar (p * p))]
-    (V : Place 𝕂 (modularFunctionFieldBar (p * p))) :
-    V ∈ Smid p hα ↔ ∃ M ∈ Mid p hα, frickeInvolutionBar (p * p) • M = V := by
-  classical
-  rw [Smid, Finset.mem_image]
-
-theorem frickeBar_smul_injective (N : ℕ) [NeZero N] :
-    Function.Injective (frickeInvolutionBar N • · : Place 𝕂 (modularFunctionFieldBar N) → Place 𝕂 (modularFunctionFieldBar N)) :=
-  fun P Q h => by simpa [frickeBar_smul_smul] using congrArg (frickeInvolutionBar N • ·) h
 
 end Discharge
 

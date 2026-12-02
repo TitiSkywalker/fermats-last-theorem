@@ -41,22 +41,9 @@ theorem vecMul_redN_inv_mul (b : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : (b ᵥ* r
 theorem redN_of_mem_Gamma {γ : SL(2, ℤ)} (hγ : γ ∈ Γ(N)) : redN N γ = 1 := by
   rw [redN, Gamma_mem'.mp hγ]; rfl
 
-theorem redN_T_zpow (m : ℤ) : redN N (ModularGroup.T ^ m) = !![1, (m : ZMod N); 0, 1] := by
-  ext i j
-  rw [redN_apply, show ((ModularGroup.T ^ m : SL(2, ℤ)) i j : ℤ) = (!![(1 : ℤ), m; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) i j from by
-    rw [← ModularGroup.coe_T_zpow]]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem redN_neg (γ : SL(2, ℤ)) : redN N (-γ) = -redN N γ := by
-  ext i j; simp [Matrix.SpecialLinearGroup.coe_neg]
-
 theorem vecMul_zero_s (s : ZMod N) (M : Matrix (Fin 2) (Fin 2) (ZMod N)) : ![0, s] ᵥ* M = ![s * M 1 0, s * M 1 1] := by
   funext j
   fin_cases j <;> simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two]
-
-theorem vecMul_zero_s_T_zpow (s : ZMod N) (m : ℤ) : ![0, s] ᵥ* redN N (ModularGroup.T ^ m) = ![0, s] := by
-  rw [redN_T_zpow, vecMul_zero_s]
-  simp
 
 theorem exists_mem_Gamma_of_vecMul_eq (δ : SL(2, ℤ)) (s : ℤ) (hs : s = 1 ∨ s = -1)
     (h : ![0, 1] ᵥ* redN N δ = ![0, (s : ZMod N)]) :
@@ -154,11 +141,6 @@ theorem coe_MF (b : Fin 2 → ZMod N) : ⇑(MF b) = W N b := (card_W b).1.choose
 theorem W_slash (b : Fin 2 → ZMod N) (γ : SL(2, ℤ)) : W N b ∣[(2 : ℤ)] γ = W N (b ᵥ* redN N γ) := (card_W b).2.1 γ
 
 theorem tendsto_W {b : Fin 2 → ZMod N} (hb : b ≠ 0) : Tendsto (W N b) atImInfty (𝓝 (cst N b)) := (card_W b).2.2 hb
-
-omit [NeZero N] in
-theorem W_zero : W N 0 = 0 := by
-  funext τ
-  simp [W, PeriodPair.weierstrassP_zero]
 
 omit [NeZero N] in
 theorem vecMul_ne_zero {b : Fin 2 → ZMod N} (hb : b ≠ 0) (γ : SL(2, ℤ)) : b ᵥ* redN N γ ≠ 0 := by

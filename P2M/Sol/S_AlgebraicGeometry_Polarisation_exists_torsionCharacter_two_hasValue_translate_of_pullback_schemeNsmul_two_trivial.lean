@@ -158,20 +158,6 @@ theorem Tx_over {T : Type} [CommRing T] (σ : Spec (CommRingCat.of T) ⟶ Spec (
     Tx L σ x ≫ pullback.snd f σ = pullback.snd f σ :=
   (L.baseChange σ).translate_over _
 
-theorem nsmul_val_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (e : t₁ = t₂) (n : ℕ)
-    (y₁ : SchemeHomOver t₁ f) (y₂ : SchemeHomOver t₂ f) (hy : y₁.1 = y₂.1) :
-    (L.nsmul t₁ n y₁).1 = (L.nsmul t₂ n y₂).1 := by
-  subst e; rw [Subtype.ext hy]
-
-theorem mul_val_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (e : t₁ = t₂)
-    (y₁ z₁ : SchemeHomOver t₁ f) (y₂ z₂ : SchemeHomOver t₂ f) (hy : y₁.1 = y₂.1) (hz : z₁.1 = z₂.1) :
-    (L.mul t₁ y₁ z₁).1 = (L.mul t₂ y₂ z₂).1 := by
-  subst e; rw [Subtype.ext hy, Subtype.ext hz]
-
-theorem one_val_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (e : t₁ = t₂) :
-    (L.one t₁).1 = (L.one t₂).1 := by
-  subst e; rfl
-
 theorem baseChange_nsmul {T' : Type} [CommRing T'] (σ : Spec (CommRingCat.of T') ⟶ Spec (CommRingCat.of S))
     {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of T')) (n : ℕ) (y : SchemeHomOver t' (baseChangeStr σ f)) :
     (L.baseChange σ).nsmul t' n y = baseChangePointOfBase σ (L.nsmul (t' ≫ σ) n (baseChangePointToBase σ y)) := by

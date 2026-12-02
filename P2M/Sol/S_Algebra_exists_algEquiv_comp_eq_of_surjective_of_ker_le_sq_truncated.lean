@@ -21,9 +21,6 @@ local notation "T" => MvPolynomial (Fin e) k ⧸ (𝔫) ^ (M + 1)
 
 local notation "𝔱" => Ideal.map (Ideal.Quotient.mk ((𝔫) ^ (M + 1))) (𝔫)
 
-theorem mem_ker_constantCoeff_iff (f : MvPolynomial (Fin e) k) : f ∈ (𝔫) ↔ MvPolynomial.constantCoeff f = 0 :=
-  RingHom.mem_ker
-
 theorem X_mem_ker_constantCoeff (j : Fin e) : (MvPolynomial.X j : MvPolynomial (Fin e) k) ∈ (𝔫) := by
   rw [RingHom.mem_ker, MvPolynomial.constantCoeff_X]
 

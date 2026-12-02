@@ -119,36 +119,6 @@ scoped instance isOpenImmersion_cFin : IsOpenImmersion (cFin R F j κ) := by
 scoped instance isOpenImmersion_cInf : IsOpenImmersion (cInf R F j κ) := by
   rw [← (isPullback_cInf R F j κ).isoPullback_hom_fst]; infer_instance
 
-theorem mem_range_cFin_iff (x : ↥(fib R F j κ)) :
-    x ∈ Set.range (cFin R F j κ) ↔ pullback.fst (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ))) x ∈ Set.range (ιFin R F j) := by
-  constructor
-  · rintro ⟨y, rfl⟩
-    rw [← Scheme.Hom.comp_apply, cFin_fst, Scheme.Hom.comp_apply]
-    exact ⟨_, rfl⟩
-  · intro hx
-    have H := isPullback_cFin R F j κ
-    have hx' : x ∈ Set.range (pullback.fst (pullback.fst (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ)))) (ιFin R F j)) := by
-      rw [Scheme.Pullback.range_fst]; exact hx
-    obtain ⟨t, rfl⟩ := hx'
-    exact ⟨H.isoPullback.inv t, by rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst]⟩
-
-theorem mem_range_cInf_iff (x : ↥(fib R F j κ)) :
-    x ∈ Set.range (cInf R F j κ) ↔ pullback.fst (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ))) x ∈ Set.range (ιInf R F j) := by
-  constructor
-  · rintro ⟨y, rfl⟩
-    rw [← Scheme.Hom.comp_apply, cInf_fst, Scheme.Hom.comp_apply]
-    exact ⟨_, rfl⟩
-  · intro hx
-    have H := isPullback_cInf R F j κ
-    have hx' : x ∈ Set.range (pullback.fst (pullback.fst (toBase R F j) (Spec.map (CommRingCat.ofHom (algebraMap R κ)))) (ιInf R F j)) := by
-      rw [Scheme.Pullback.range_fst]; exact hx
-    obtain ⟨t, rfl⟩ := hx'
-    exact ⟨H.isoPullback.inv t, by rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst]⟩
-
-theorem mem_range_cFin_or (x : ↥(fib R F j κ)) : x ∈ Set.range (cFin R F j κ) ∨ x ∈ Set.range (cInf R F j κ) := by
-  rw [mem_range_cFin_iff, mem_range_cInf_iff]
-  exact mem_range_ιFin_or_mem_range_ιInf R F j _
-
 theorem specMap_inclFin_cFin :
     Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id κ κ) (inclFin R F j)).toRingHom) ≫ cFin R F j κ =
       Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id κ κ) (inclInf R F j)).toRingHom) ≫ cInf R F j κ := by
@@ -816,13 +786,6 @@ theorem maximalIdeal_R : IsLocalRing.maximalIdeal ↥(GaloisRep.ratLocalizedAt p
 theorem mem_maximalIdeal_iff_mem_span (a : ↥(GaloisRep.ratLocalizedAt p)) :
     a ∈ IsLocalRing.maximalIdeal ↥(GaloisRep.ratLocalizedAt p) ↔ a ∈ Ideal.span {((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p))} := by rw [maximalIdeal_R]
 
-theorem p_ne_zero_R : ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
-
-theorem irreducible_p : Irreducible ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) :=
-  IsDiscreteValuationRing.irreducible_of_span_eq_maximalIdeal _ (p_ne_zero_R p) (maximalIdeal_R p)
-
-theorem prime_p : Prime ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) := (irreducible_p p).prime
-
 theorem res_eq_zero_iff (r : ↥(GaloisRep.ratLocalizedAt p)) : GaloisRep.ratLocalizedAtResidue p r = 0 ↔ ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) ∣ r := by
   rw [← Ideal.mem_span_singleton, ← maximalIdeal_R]
   constructor
@@ -845,16 +808,6 @@ theorem map_residue_ne_zero_iff (Q : Polynomial ↥(GaloisRep.ratLocalizedAt p))
     simp only [Polynomial.coeff_map, Polynomial.coeff_zero] at hn ⊢
   · exact (residue_eq_zero_iff' p _).mp hn
   · exact (residue_eq_zero_iff' p _).mpr hn
-
-theorem map_ne_zero_iff_not_C_dvd (Q : Polynomial ↥(GaloisRep.ratLocalizedAt p)) :
-    Q.map (GaloisRep.ratLocalizedAtResidue p) ≠ 0 ↔ ¬ (Polynomial.C ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) ∣ Q) := by
-  rw [Polynomial.C_dvd_iff_dvd_coeff]
-  refine not_congr ⟨fun h n => (res_eq_zero_iff p _).mp ?_, fun h => ?_⟩
-  · have hn := congrArg (fun P : Polynomial _ => P.coeff n) h
-    simpa only [Polynomial.coeff_map, Polynomial.coeff_zero] using hn
-  · ext n
-    rw [Polynomial.coeff_map, Polynomial.coeff_zero]
-    exact (res_eq_zero_iff p _).mpr (h n)
 
 scoped instance instIsFractionRing_R : IsFractionRing ↥(GaloisRep.ratLocalizedAt p) ℚ := GaloisRep.isFractionRing_ratLocalizedAt p
 
@@ -904,60 +857,6 @@ theorem transcendental_jAt_IF (Γ : Subgroup SL(2, ℤ)) (hj : jqModC ℚ ∈ qE
 theorem transcendental_jAt (Γ : Subgroup SL(2, ℤ)) (hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ))) :
     Transcendental ↥(GaloisRep.ratLocalizedAt p) (jAt Γ hj) :=
   (transcendental_iff_of_inst p Γ _ _ _).mp (transcendental_jAt_IF p Γ hj)
-
-universe u in
-theorem minimalPrimes_span_natCast_chartAlgFin_gammaH
-    (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
-    (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H)
-    (hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ)))
-    (hFD : FiniteDimensional ↥(IntermediateField.adjoin ℚ ({jAt (CohCarrier.GammaH M H) hj} : Set ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))
-      ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)))
-    (hsep : Algebra.IsSeparable ↥(IntermediateField.adjoin ℚ ({jAt (CohCarrier.GammaH M H) hj} : Set ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))))
-      ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) :
-    ∃ W₀ W₁ : ValuationSubring ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)),
-
-      (∀ i : Fin 2, (∀ a : ↥(GaloisRep.ratLocalizedAt p), algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) a ∈ (![W₀, W₁] i)) ∧
-        ∀ a ∈ Ideal.span {((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p))}, algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) a ∈ (![W₀, W₁] i).nonunits) ∧
-      W₀ ≠ W₁ ∧
-      (∀ i : Fin 2, ∀ x : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)), x ∈ (![W₀, W₁] i).nonunits →
-        x * (algebraMap ↥(GaloisRep.ratLocalizedAt p) _ ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)))⁻¹ ∈ (![W₀, W₁] i)) ∧
-
-      (∀ 𝔭 ∈ (Ideal.span {((p : ℕ) : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj))}).minimalPrimes,
-        (∀ b : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj), b ∈ 𝔭 ↔ (b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ∈ W₀.nonunits) ∨
-        (∀ b : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj), b ∈ 𝔭 ↔ (b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ∈ W₁.nonunits)) ∧
-
-      (∀ i : Fin 2, ∃ 𝔭 ∈ (Ideal.span {((p : ℕ) : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj))}).minimalPrimes,
-        ∀ b : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj), b ∈ 𝔭 ↔ (b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ∈ (![W₀, W₁] i).nonunits) ∧
-
-      (∃ b : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj), (b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ∈ W₀.nonunits ∧
-          (b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ∉ W₁.nonunits) ∧
-      (∃ b : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj), (b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ∈ W₁.nonunits ∧
-          (b : ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H))) ∉ W₀.nonunits) := by
-  obtain ⟨W₀, W₁, h1, h2, h3, h5, h6⟩ := ModularCurve.XHDRLevel.exists_valuationSubring_pair_gammaH p M H hpM hpM2 hHp hj
-
-  have h1' : ∀ i : Fin 2, (∀ a : ↥(GaloisRep.ratLocalizedAt p), algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) a ∈ (![W₀, W₁] i)) ∧
-      ∀ a ∈ IsLocalRing.maximalIdeal ↥(GaloisRep.ratLocalizedAt p), algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) a ∈ (![W₀, W₁] i).nonunits :=
-    fun i => ⟨(h1 i).1, fun a ha => (h1 i).2 a ((mem_maximalIdeal_iff_mem_span p a).mp ha)⟩
-  have h2' : ∀ i : Fin 2, ∀ Q : Polynomial ↥(GaloisRep.ratLocalizedAt p), Q.map (IsLocalRing.residue ↥(GaloisRep.ratLocalizedAt p)) ≠ 0 →
-      Polynomial.aeval (jAt (CohCarrier.GammaH M H) hj) Q ∈ (![W₀, W₁] i) ∧ (Polynomial.aeval (jAt (CohCarrier.GammaH M H) hj) Q)⁻¹ ∈ (![W₀, W₁] i) :=
-    fun i Q hQ => h2 i Q ((map_residue_ne_zero_iff p Q).mp hQ)
-  have h5' : ∀ V : ValuationSubring ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)),
-      (∀ a : ↥(GaloisRep.ratLocalizedAt p), algebraMap ↥(GaloisRep.ratLocalizedAt p) _ a ∈ V) → (∀ a ∈ IsLocalRing.maximalIdeal ↥(GaloisRep.ratLocalizedAt p), algebraMap ↥(GaloisRep.ratLocalizedAt p) _ a ∈ V.nonunits) →
-      (∀ Q : Polynomial ↥(GaloisRep.ratLocalizedAt p), Q.map (IsLocalRing.residue ↥(GaloisRep.ratLocalizedAt p)) ≠ 0 →
-        Polynomial.aeval (jAt (CohCarrier.GammaH M H) hj) Q ∈ V ∧ (Polynomial.aeval (jAt (CohCarrier.GammaH M H) hj) Q)⁻¹ ∈ V) →
-      V = W₀ ∨ V = W₁ :=
-    fun V hV1 hV1' hV2 => h5 V hV1 (fun a ha => hV1' a ((mem_maximalIdeal_iff_mem_span p a).mpr ha))
-      (fun Q hQ => hV2 Q ((map_residue_ne_zero_iff p Q).mpr hQ))
-  haveI := hFD; haveI := hsep
-  haveI := instIsScalarTower p (CohCarrier.GammaH M H)
-  have hϖ : Ideal.span {algebraMap ↥(GaloisRep.ratLocalizedAt p) ↥(chartAlgFin p (CohCarrier.GammaH M H) hj) ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p))} =
-      Ideal.span {((p : ℕ) : ↥(chartAlgFin p (CohCarrier.GammaH M H) hj))} := by rw [map_natCast]
-  obtain ⟨hi, hii, hiii⟩ :=
-    AlgebraicCurve.TwoChartIntegralModel.mem_minimalPrimes_span_iff_of_valuationSubring_pair
-      ↥(GaloisRep.ratLocalizedAt p) ℚ ↥(qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)) (jAt (CohCarrier.GammaH M H) hj)
-      (transcendental_jAt p _ hj) hFD hsep ((p : ℕ) : ↥(GaloisRep.ratLocalizedAt p)) (maximalIdeal_R p) W₀ W₁ h1' h2' h3 h5'
-  rw [hϖ] at hi hii
-  exact ⟨W₀, W₁, h1, h3, h6, hi, hii, hiii⟩
 
 theorem kerMin_of_pair
     (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ)
@@ -1061,17 +960,6 @@ theorem order_pow' {K : Type*} [Field K] (x : LaurentSeries K) (hx : x ≠ 0) (n
   induction n with
   | zero => simp
   | succ n ih => rw [pow_succ, HahnSeries.order_mul (pow_ne_zero _ hx) hx, ih]; push_cast; ring
-
-theorem mem_nonunits_comap_iff {F : Type*} [Field F] (W₀ : ValuationSubring F) (σ : F ≃+* F) (x : F) :
-    x ∈ (W₀.comap σ.toRingHom).nonunits ↔ σ x ∈ W₀.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_comap]
-  constructor
-  · rintro (h | h)
-    · left; rw [h, map_zero]
-    · right; rw [← map_inv₀]; exact h
-  · rintro (h | h)
-    · left; exact (map_eq_zero_iff _ σ.injective).mp h
-    · right; rw [← map_inv₀] at h; exact h
 
 theorem exists_expand_jNum_sub_pow :
     ∃ w : PowerSeries ↥(GaloisRep.ratLocalizedAt p), PowerSeries.expand p (Fact.out : p.Prime).ne_zero (jNum.map (Int.castRingHom ↥(GaloisRep.ratLocalizedAt p))) -

@@ -8,11 +8,6 @@ namespace P2mSplit
 
 variable {D : Type*} [Ring D]
 
-theorem single_zero_add_single_one (a b : D) :
-    (Pi.single (0 : Fin 2) a + Pi.single (1 : Fin 2) b : Fin 2 → D) = ![a, b] := by
-  funext i
-  fin_cases i <;> simp
-
 end P2mSplit
 
 open P2mSplit in

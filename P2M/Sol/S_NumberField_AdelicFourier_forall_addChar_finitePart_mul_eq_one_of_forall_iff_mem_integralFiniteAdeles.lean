@@ -50,9 +50,6 @@ theorem apply_zero_add (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (a b : FiniteAd
 def annih (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) : Set (FiniteAdeleRing (𝓞 F) F) :=
   {w | ∀ z ∈ integralFiniteAdeles (𝓞 F) F, ψ (0, w * z) = 1}
 
-theorem mem_annih {ψ : AddChar (AdeleRing (𝓞 F) F) ℂ} {w : FiniteAdeleRing (𝓞 F) F} :
-    w ∈ annih ψ ↔ ∀ z ∈ integralFiniteAdeles (𝓞 F) F, ψ (0, w * z) = 1 := Iff.rfl
-
 theorem mul_mem_annih {ψ : AddChar (AdeleRing (𝓞 F) F) ℂ} {w z : FiniteAdeleRing (𝓞 F) F}
     (hw : w ∈ annih ψ) (hz : z ∈ integralFiniteAdeles (𝓞 F) F) : w * z ∈ annih ψ :=
   fun z' hz' => by rw [mul_assoc]; exact hw _ (mul_mem_integralFiniteAdeles hz hz')

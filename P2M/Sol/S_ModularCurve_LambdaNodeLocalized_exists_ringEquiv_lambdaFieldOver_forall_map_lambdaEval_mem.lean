@@ -189,9 +189,6 @@ def fixedSubfield (σ : ↥(Λ q K) ≃+* ↥(Λ q K)) : Subfield ↥(Λ q K) wh
     show σ a⁻¹ = a⁻¹
     rw [map_inv₀, show σ a = a from ha]
 
-theorem mem_fixedSubfield (σ : ↥(Λ q K) ≃+* ↥(Λ q K)) (x : ↥(Λ q K)) : x ∈ fixedSubfield q K σ ↔ σ x = x :=
-  Iff.rfl
-
 theorem jq2_mem : qExpand Qb 2 (jqModC Qb) ∈ Λ q K := by
   rw [eq_Rj_of_jRel _ _ jLambda_Qb]
   have h := map_Rj (Λ q K).subtype (⟨lambdaModC Qb, lambdaModC_mem_lambdaFieldOver q K⟩ : ↥(Λ q K))

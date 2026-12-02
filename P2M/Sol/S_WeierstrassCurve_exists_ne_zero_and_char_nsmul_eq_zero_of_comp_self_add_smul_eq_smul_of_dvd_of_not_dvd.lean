@@ -49,26 +49,6 @@ theorem wronskian_expand_pow_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p] {j : �
     (f g : k[X]) : wronskian (expand k (p ^ j) f) (expand k (p ^ j) g) = 0 := by
   simp only [wronskian, derivative_expand_pow_eq_zero p hj, mul_zero, zero_mul, sub_self]
 
-theorem max_natDegree_pos_of_wronskian_ne_zero {u v : k[X]} (hw : wronskian u v ≠ 0) :
-    0 < max u.natDegree v.natDegree := by
-  by_contra h
-  push Not at h
-  have hu : u.natDegree = 0 := by omega
-  have hv : v.natDegree = 0 := by omega
-  apply hw
-  rw [eq_C_of_natDegree_eq_zero hu, eq_C_of_natDegree_eq_zero hv]
-  simp [wronskian]
-
-theorem ne_zero_of_isCoprime_of_pos {u v : k[X]} (huv : IsCoprime u v)
-    (h : 0 < max u.natDegree v.natDegree) : u ≠ 0 ∧ v ≠ 0 := by
-  constructor
-  · rintro rfl
-    have := natDegree_eq_zero_of_isUnit (isCoprime_zero_left.mp huv)
-    simp [this] at h
-  · rintro rfl
-    have := natDegree_eq_zero_of_isUnit (isCoprime_zero_right.mp huv)
-    simp [this] at h
-
 theorem ne_C_mul_of_isCoprime_of_pos {u v : k[X]} (huv : IsCoprime u v)
     (h : 0 < max u.natDegree v.natDegree) (c : k) : u ≠ C c * v := by
   intro huc

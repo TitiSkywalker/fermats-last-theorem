@@ -303,16 +303,8 @@ def conjN (a : Fin 2 → Fˣ) :
       diagonal2 p a * (x : G₂) * (diagonal2 p a)⁻¹ * (diagonal2 p a * (y : G₂) * (diagonal2 p a)⁻¹)
     group
 
-theorem conjN_apply (a : Fin 2 → Fˣ) (x : ↥(unipotentGL2Hom (R := F)).range) :
-    conjN p a x = ⟨diagonal2 p a * (x : G₂) * (diagonal2 p a)⁻¹,
-      (mem_range_unipotentGL2Hom_iff_conj p a (x : G₂)).1 x.2⟩ := rfl
-
 theorem coe_conjN (a : Fin 2 → Fˣ) (x : ↥(unipotentGL2Hom (R := F)).range) :
     ((conjN p a x : ↥(unipotentGL2Hom (R := F)).range) : G₂) = diagonal2 p a * (x : G₂) * (diagonal2 p a)⁻¹ := rfl
-
-theorem coe_conjN_symm (a : Fin 2 → Fˣ) (x : ↥(unipotentGL2Hom (R := F)).range) :
-    (((conjN p a).symm x : ↥(unipotentGL2Hom (R := F)).range) : G₂) =
-      diagonal2 p a⁻¹ * (x : G₂) * (diagonal2 p a⁻¹)⁻¹ := rfl
 
 theorem continuous_conjN (a : Fin 2 → Fˣ) : Continuous (conjN p a) := by
   refine Continuous.subtype_mk ?_ _

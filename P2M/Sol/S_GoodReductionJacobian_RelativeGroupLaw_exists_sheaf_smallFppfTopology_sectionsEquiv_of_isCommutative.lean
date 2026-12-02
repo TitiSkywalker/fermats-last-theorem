@@ -64,11 +64,6 @@ def ptsPresheaf : ((Spec (CommRingCat.of R)).Fppf)ᵒᵖ ⥤ Ab.{u + 1} where
     rw [resAdd_apply, resAdd_apply, resAdd_apply]
     exact congrArg ULift.up (congrArg Additive.ofMul (Subtype.ext (Category.assoc _ _ _)))
 
-theorem ptsPresheaf_map_apply {U V : ((Spec (CommRingCat.of R)).Fppf)ᵒᵖ} (k : U ⟶ V) (x : PtsCarrier (f := f) (unop U)) :
-    (ptsPresheaf G hG).map k x =
-      ⟨Additive.ofMul (schemeHomOverComp k.unop.left (MorphismProperty.Over.w k.unop) (Additive.toMul x.down))⟩ :=
-  rfl
-
 theorem ptsPresheaf_isSheaf : Presheaf.IsSheaf (smallFppfTopology (Spec (CommRingCat.of R))) (ptsPresheaf G hG) := by
   rw [Presheaf.isSheaf_iff_isSheaf_forget (smallFppfTopology (Spec (CommRingCat.of R))) _ (forget Ab.{u + 1}),
     isSheaf_iff_isSheaf_of_type]

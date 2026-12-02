@@ -68,25 +68,6 @@ theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
 
 theorem gauss_one : gauss (1 : K[X]) = 1 := by rw [← C_1, gauss_C, map_one]
 
-theorem gauss_add_le (P Q : K[X]) : gauss (P + Q) ≤ max (gauss P) (gauss Q) :=
-  gauss_le fun i => by
-    rw [coeff_add]
-    exact (Valuation.map_add _ _ _).trans (max_le_max (v_coeff_le_gauss P i) (v_coeff_le_gauss Q i))
-
-theorem gauss_neg (P : K[X]) : gauss (-P) = gauss P := by
-  simp only [gauss, support_neg, coeff_neg, Valuation.map_neg]
-
-theorem gauss_sub_le (P Q : K[X]) : gauss (P - Q) ≤ max (gauss P) (gauss Q) := by
-  rw [sub_eq_add_neg, ← gauss_neg Q]; exact gauss_add_le P (-Q)
-
-theorem gauss_add_eq_of_lt {P Q : K[X]} (h : gauss Q < gauss P) : gauss (P + Q) = gauss P := by
-  apply le_antisymm ((gauss_add_le P Q).trans (max_le le_rfl h.le))
-  have hP : P ≠ 0 := by rintro rfl; rw [gauss_zero] at h; exact not_lt_of_ge zero_le' h
-  obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-  have hlt : v (Q.coeff i) < v (P.coeff i) := (v_coeff_le_gauss Q i).trans_lt (hi ▸ h)
-  calc gauss P = v ((P + Q).coeff i) := by rw [coeff_add, Valuation.map_add_eq_of_lt_left _ hlt, hi]
-    _ ≤ gauss (P + Q) := v_coeff_le_gauss _ _
-
 theorem v_eval_le_gauss (P : K[X]) {y : K} (hy : v y ≤ 1) : v (P.eval y) ≤ gauss P := by
   rw [eval_eq_sum_range]
   refine Valuation.map_sum_le _ fun i _ => ?_
@@ -279,8 +260,6 @@ theorem constantCoeff_coe_ne_zero {Q : K[X]} (h : Q.coeff 0 ≠ 0) :
 theorem T_mul_coe (P Q : K[X]) (h : Q.coeff 0 ≠ 0) : T P Q * (Q : PowerSeries K) = P := by
   rw [T, mul_assoc, PowerSeries.inv_mul_cancel _ (constantCoeff_coe_ne_zero h), mul_one]
 
-theorem T_zero (Q : K[X]) : T 0 Q = 0 := by rw [T, Polynomial.coe_zero, zero_mul]
-
 theorem T_sub (P₁ Q₁ P₂ Q₂ : K[X]) (h₁ : Q₁.coeff 0 ≠ 0) (h₂ : Q₂.coeff 0 ≠ 0) :
     T (P₁ * Q₂ - P₂ * Q₁) (Q₁ * Q₂) = T P₁ Q₁ - T P₂ Q₂ := by
   have hQ : ((Q₁ * Q₂ : K[X]) : PowerSeries K) ≠ 0 := by
@@ -315,18 +294,6 @@ theorem v_coeff_T_le (P Q : K[X]) (h0 : Q.coeff 0 ≠ 0) (hQ : ∀ i, v (Q.coeff
   rw [Valuation.map_mul, Polynomial.coeff_coe]
   exact mul_le_mul' (v_coeff_le_gauss P _) (v_coeff_inv_le Q h0 hQ _)
 
-theorem gauss_lt_of_coeff_T_lt (P Q : K[X]) (h0 : Q.coeff 0 ≠ 0) (hQ0 : Q ≠ 0) {γ : Γ₀} (hγ : γ ≠ 0)
-    (h : ∀ m, v (PowerSeries.coeff m (T P Q)) < γ) : gauss P < γ * gauss Q := by
-  refine gauss_lt (mul_ne_zero hγ (gauss_ne_zero hQ0)) fun i => ?_
-  have hi : P.coeff i = PowerSeries.coeff i (T P Q * (Q : PowerSeries K)) := by
-    rw [T_mul_coe _ _ h0, Polynomial.coeff_coe]
-  rw [hi, PowerSeries.coeff_mul]
-  refine Valuation.map_sum_lt _ (mul_ne_zero hγ (gauss_ne_zero hQ0)) fun x _ => ?_
-  rw [Valuation.map_mul, Polynomial.coeff_coe]
-  calc v (PowerSeries.coeff x.1 (T P Q)) * v (Q.coeff x.2) ≤ v (PowerSeries.coeff x.1 (T P Q)) * gauss Q :=
-        mul_le_mul' le_rfl (v_coeff_le_gauss Q _)
-    _ < γ * gauss Q := mul_lt_mul_of_pos_right (h _) (gauss_pos hQ0)
-
 theorem coe_comp_C_mul_X (P : K[X]) (δ : K) : ((P.comp (C δ * X) : K[X]) : PowerSeries K) = PowerSeries.rescale δ P := by
   ext n
   rw [Polynomial.coeff_coe, comp_C_mul_X_coeff, PowerSeries.coeff_rescale, Polynomial.coeff_coe, mul_comm]
@@ -358,66 +325,6 @@ namespace IdDisc
 variable {K : Type} [Field K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
 
 local notation "v" => (Valued.v (R := K) (Γ₀ := Γ₀))
-
-theorem prod_X_sub_C_coeff_of_lt_one (s : Multiset K) (hs : ∀ α ∈ s, v α < 1) :
-    (∀ i, v (((s.map fun α => X - C α).prod).coeff i) ≤ 1) ∧
-      ∀ i < Multiset.card s, v (((s.map fun α => X - C α).prod).coeff i) < 1 := by
-  induction s using Multiset.induction_on with
-  | empty =>
-    refine ⟨fun i => ?_, fun i hi => absurd hi (by simp)⟩
-    simp only [Multiset.map_zero, Multiset.prod_zero, coeff_one]
-    split_ifs
-    · rw [map_one]
-    · rw [map_zero]; exact zero_le'
-  | cons α s ih =>
-    have hα : v α < 1 := hs α (Multiset.mem_cons_self _ _)
-    obtain ⟨ih1, ih2⟩ := ih fun β hβ => hs β (Multiset.mem_cons_of_mem hβ)
-    set M := (s.map fun α => X - C α).prod with hM
-    have hprod : ((α ::ₘ s).map fun α => X - C α).prod = M * (X - C α) := by
-      rw [Multiset.map_cons, Multiset.prod_cons, mul_comm]
-    have hc0 : (M * (X - C α)).coeff 0 = -(M.coeff 0 * α) := by
-      rw [mul_sub, coeff_sub, coeff_mul_X_zero, coeff_mul_C, zero_sub]
-    have hcs : ∀ a : ℕ, (M * (X - C α)).coeff (a + 1) = M.coeff a - M.coeff (a + 1) * α := fun a =>
-      coeff_mul_X_sub_C
-    have hbound : ∀ a, v (M.coeff a * α) < 1 := fun a => by
-      rw [map_mul]
-      exact (mul_le_mul' (ih1 a) le_rfl).trans_lt (by rwa [one_mul])
-    rw [hprod, Multiset.card_cons]
-    refine ⟨fun i => ?_, fun i hi => ?_⟩
-    · rcases i with _ | a
-      · rw [hc0, Valuation.map_neg]; exact (hbound 0).le
-      · rw [hcs]; exact (Valuation.map_sub _ _ _).trans (max_le (ih1 a) (hbound _).le)
-    · rcases i with _ | a
-      · rw [hc0, Valuation.map_neg]; exact hbound 0
-      · rw [hcs]
-        exact (Valuation.map_sub _ _ _).trans_lt (max_lt (ih2 a (by omega)) (hbound _))
-
-theorem prod_X_sub_C_coeff_of_le_one (s : Multiset K) (hs : ∀ α ∈ s, v α ≤ 1) :
-    ∀ i, v (((s.map fun α => X - C α).prod).coeff i) ≤ 1 := by
-  induction s using Multiset.induction_on with
-  | empty =>
-    intro i
-    simp only [Multiset.map_zero, Multiset.prod_zero, coeff_one]
-    split_ifs
-    · rw [map_one]
-    · rw [map_zero]; exact zero_le'
-  | cons α s ih =>
-    have hα : v α ≤ 1 := hs α (Multiset.mem_cons_self _ _)
-    have ih1 := ih fun β hβ => hs β (Multiset.mem_cons_of_mem hβ)
-    set M := (s.map fun α => X - C α).prod with hM
-    have hprod : ((α ::ₘ s).map fun α => X - C α).prod = M * (X - C α) := by
-      rw [Multiset.map_cons, Multiset.prod_cons, mul_comm]
-    have hc0 : (M * (X - C α)).coeff 0 = -(M.coeff 0 * α) := by
-      rw [mul_sub, coeff_sub, coeff_mul_X_zero, coeff_mul_C, zero_sub]
-    have hcs : ∀ a : ℕ, (M * (X - C α)).coeff (a + 1) = M.coeff a - M.coeff (a + 1) * α := fun a =>
-      coeff_mul_X_sub_C
-    have hbound : ∀ a, v (M.coeff a * α) ≤ 1 := fun a => by
-      rw [map_mul]; exact mul_le_one' (ih1 a) hα
-    rw [hprod]
-    intro i
-    rcases i with _ | a
-    · rw [hc0, Valuation.map_neg]; exact hbound 0
-    · rw [hcs]; exact (Valuation.map_sub _ _ _).trans (max_le (ih1 a) (hbound _))
 
 theorem prod_X_sub_C_coeff_of_one_lt (s : Multiset K) (hs : ∀ α ∈ s, 1 < v α) :
     ((s.map fun α => X - C α).prod).coeff 0 ≠ 0 ∧
@@ -460,28 +367,11 @@ section AlgClosed
 
 variable [IsAlgClosed K]
 
-theorem natDegree_eq_card_roots' (Q : K[X]) : Q.natDegree = Multiset.card Q.roots :=
-  (IsAlgClosed.splits Q).natDegree_eq_card_roots
-
 theorem gauss_eq_lc_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, v α ≤ 1) : gauss Q = v Q.leadingCoeff := by
   rw [gauss_eq_prod_roots]
   have : (Q.roots.map fun α => max 1 (v α)) = Q.roots.map fun _ => (1 : Γ₀) :=
     Multiset.map_congr rfl fun α hα => max_eq_left (h α hα)
   rw [this, Multiset.map_const', Multiset.prod_replicate, one_pow, mul_one]
-
-theorem coeff_lt_lc_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, v α < 1) :
-    ∀ j < Q.natDegree, v (Q.coeff j) < v Q.leadingCoeff := fun j hj => by
-  have hQ : Q ≠ 0 := by rintro rfl; simp at hj
-  conv_lhs => rw [eq_C_mul_prod Q, coeff_C_mul]
-  rw [map_mul]
-  have h2 := (prod_X_sub_C_coeff_of_lt_one Q.roots h).2 j (natDegree_eq_card_roots' Q ▸ hj)
-  calc v Q.leadingCoeff * v (((Q.roots.map fun α => X - C α).prod).coeff j) < v Q.leadingCoeff * 1 :=
-        mul_lt_mul_of_pos_left h2 ((Valuation.pos_iff _).2 (leadingCoeff_ne_zero.2 hQ))
-    _ = _ := mul_one _
-
-theorem coeff_le_lc_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, v α ≤ 1) :
-    ∀ j, v (Q.coeff j) ≤ v Q.leadingCoeff := fun j =>
-  (v_coeff_le_gauss Q j).trans (gauss_eq_lc_of_roots Q h).le
 
 theorem coeff_lt_coeff_zero_of_roots (Q : K[X]) (hQ : Q ≠ 0) (h : ∀ α ∈ Q.roots, 1 < v α) :
     ∀ j, 0 < j → v (Q.coeff j) < v (Q.coeff 0) := fun j hj => by

@@ -86,9 +86,6 @@ theorem ord_eq_zero_of_evalAt_ne_zero (Q : Place K F) (hQ : Q.IsRational) {f : F
   have := Q.ord_coe_unit u
   rwa [hu] at this
 
-theorem ne_zero_of_evalAt_ne_zero (Q : Place K F) {f : F} (h : Q.evalAt f ≠ 0) : f ≠ 0 := by
-  rintro rfl; exact h (evalAt_zero Q)
-
 theorem evalAt_eq_zero_of_ord_pos (Q : Place K F) (hQ : Q.IsRational) {f : F}
     (hf : f ∈ Q.toValuationSubring) (h : 0 < Q.ord f) : Q.evalAt f = 0 := by
   by_contra hne
@@ -128,17 +125,6 @@ theorem evalAt_smul_of_mem (Q : Place K F) (hQ : Q.IsRational) (a : K) {f : F}
     (hf : f ∈ Q.toValuationSubring) : Q.evalAt (a • f) = a * Q.evalAt f := by
   rw [Algebra.smul_def, Q.evalAt_mul_of_mem hQ (Q.algebraMap_mem' a) hf, Q.evalAt_algebraMap_eq]
 
-theorem evalAt_sum_smul_of_mem {ι : Type*} (S : Finset ι) (Q : Place K F) (hQ : Q.IsRational)
-    (c : ι → K) {f : ι → F} (hf : ∀ i, f i ∈ Q.toValuationSubring) :
-    Q.evalAt (∑ i ∈ S, c i • f i) = ∑ i ∈ S, c i * Q.evalAt (f i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact evalAt_zero Q
-  | insert a S ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha,
-      evalAt_add_of_mem Q hQ (smul_mem_of_mem Q _ (hf a)) (sum_mem fun i _ => smul_mem_of_mem Q _ (hf i)),
-      evalAt_smul_of_mem Q hQ _ (hf a), ih]
-
 theorem inv_mem_of_ord_eq_zero (Q : Place K F) {f : F} (hf0 : f ≠ 0) (h : Q.ord f = 0) :
     f⁻¹ ∈ Q.toValuationSubring :=
   Q.mem_toValuationSubring_of_ord_nonneg_alt (inv_ne_zero hf0) (by rw [Q.ord_inv, h, neg_zero])
@@ -147,10 +133,6 @@ theorem evalAt_mul_evalAt_inv (Q : Place K F) (hQ : Q.IsRational) {f : F} (hf0 :
     Q.evalAt f * Q.evalAt f⁻¹ = 1 := by
   rw [← Q.evalAt_mul_of_mem hQ (Q.mem_toValuationSubring_of_ord_nonneg_alt hf0 h.ge) (inv_mem_of_ord_eq_zero Q hf0 h),
     mul_inv_cancel₀ hf0, Q.evalAt_one]
-
-theorem exists_ord_eq_one (Q : Place K F) : ∃ t : F, Q.ord t = 1 := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible Q.toValuationSubring
-  exact ⟨(π : F), Q.ord_coe_irreducible hπ⟩
 
 end Eval
 
@@ -200,9 +182,6 @@ def der (t f : F) : F := Place.diffCoeff t (D K F f)
 theorem der_smul_D {t : F} (hDt : D K F t ≠ 0) (f : F) : der K t f • D K F t = D K F f :=
   diffCoeff_smul_D' hDt _
 
-theorem der_add {t : F} (hDt : D K F t ≠ 0) (f g : F) : der K t (f + g) = der K t f + der K t g := by
-  unfold der; rw [map_add, diffCoeff_add' hDt]
-
 theorem der_sub {t : F} (hDt : D K F t ≠ 0) (f g : F) : der K t (f - g) = der K t f - der K t g := by
   unfold der; rw [map_sub, diffCoeff_sub' hDt]
 
@@ -213,9 +192,6 @@ theorem der_mul {t : F} (hDt : D K F t ≠ 0) (f g : F) :
 theorem der_algebraMap {t : F} (hDt : D K F t ≠ 0) (c : K) : der K t (algebraMap K F c) = 0 := by
   unfold der; rw [Derivation.map_algebraMap, diffCoeff_zero' hDt]
 
-theorem der_one {t : F} (hDt : D K F t ≠ 0) : der K t (1 : F) = 0 := by
-  rw [← map_one (algebraMap K F), der_algebraMap hDt]
-
 theorem der_self {t : F} (hDt : D K F t ≠ 0) : der K t t = 1 := diffCoeff_D_self hDt
 
 theorem der_zero {t : F} (hDt : D K F t ≠ 0) : der K t (0 : F) = 0 := by
@@ -223,16 +199,6 @@ theorem der_zero {t : F} (hDt : D K F t ≠ 0) : der K t (0 : F) = 0 := by
 
 theorem der_smul {t : F} (hDt : D K F t ≠ 0) (c : K) (f : F) : der K t (c • f) = c • der K t f := by
   rw [Algebra.smul_def, der_mul hDt, der_algebraMap hDt, mul_zero, add_zero, Algebra.smul_def]
-
-theorem der_sum_smul {t : F} (hDt : D K F t ≠ 0) {ι : Type*} (S : Finset ι) (c : ι → K) (f : ι → F) :
-    der K t (∑ i ∈ S, c i • f i) = ∑ i ∈ S, c i • der K t (f i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact der_zero hDt
-  | insert a S ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, der_add hDt, der_smul hDt, ih]
-
-theorem der_pow_two {t : F} (hDt : D K F t ≠ 0) (f : F) : der K t (f ^ 2) = 2 * f * der K t f := by
-  rw [pow_two, der_mul hDt]; ring
 
 theorem der_chain {t t' : F} (hDt : D K F t ≠ 0) (hDt' : D K F t' ≠ 0) (f : F) :
     der K t f = der K t' f * der K t t' :=
@@ -259,12 +225,6 @@ theorem wr_mul_mul {t : F} (hDt : D K F t ≠ 0) (p f g : F) :
 theorem wr_chain {t t' : F} (hDt : D K F t ≠ 0) (hDt' : D K F t' ≠ 0) (f g : F) :
     wr K t f g = wr K t' f g * der K t t' := by
   unfold wr; rw [der_chain hDt hDt' f, der_chain hDt hDt' g]; ring
-
-theorem wr_one_left {t : F} (hDt : D K F t ≠ 0) (g : F) : wr K t 1 g = der K t g := by
-  unfold wr; rw [der_one hDt]; ring
-
-omit [IsCurveOver K F] in
-theorem wr_self (t f : F) : wr K t f f = 0 := by unfold wr; ring
 
 theorem der_smul_sub_smul {t : F} (hDt : D K F t ≠ 0) (a b : K) (f g : F) :
     der K t (a • g - b • f) = a • der K t g - b • der K t f := by
@@ -328,16 +288,6 @@ theorem evalAt_mul_inv_eq_evalAt_der (w : Place K F) (hw : w.IsRational) {t f : 
   have hcmem : der K t g ∈ w.toValuationSubring := der_mem x w ht hgmem
   rw [hDf, evalAt_add_of_mem w hw (mul_mem htmem hcmem) hgmem, w.evalAt_mul_of_mem hw htmem hcmem,
     evalAt_eq_zero_of_ord_pos w hw htmem (by rw [ht]; norm_num), zero_mul, zero_add]
-
-include x in
-
-theorem evalAt_der_ne_zero_of_ord_eq_one (w : Place K F) (hw : w.IsRational) {t f : F} (ht : w.ord t = 1)
-    (hf : w.ord f = 1) : w.evalAt (der K t f) ≠ 0 := by
-  have hf0 : f ≠ 0 := fun h => by rw [h, w.ord_zero] at hf; exact zero_ne_one hf
-  have ht0 : t ≠ 0 := fun h => by rw [h, w.ord_zero] at ht; exact zero_ne_one ht
-  rw [← evalAt_mul_inv_eq_evalAt_der x w hw ht hf0 hf.ge]
-  refine w.evalAt_ne_zero_of_ord_eq_zero hw (mul_ne_zero hf0 (inv_ne_zero ht0)) ?_
-  rw [w.ord_mul hf0 (inv_ne_zero ht0), w.ord_inv, ht, hf]; norm_num
 
 end Local
 
@@ -523,30 +473,6 @@ theorem diffCoeff_mul_der_eq (w : Place K F) {t : F} (ht : w.ord t = 1) {x : F} 
   have hDt := D_ne_zero_of_ord_eq_one x' w ht
   rw [← wr_eq_diffCoeff hx, ← wr_chain hDt hx, ← wr_mul_mul hDt]
   congr 1 <;> field_simp
-
-include x' in
-
-theorem diffCoeff_wr_zero_or_le (w : Place K F) {t : F} (ht : w.ord t = 1) {x : F} (hx : D K F x ≠ 0)
-    {si sj sp : F} (hsp : sp ≠ 0) {d : ℤ} (hord : -d ≤ w.ord sp)
-    (hi : si * sp⁻¹ ∈ w.toValuationSubring) (hj : sj * sp⁻¹ ∈ w.toValuationSubring) :
-    Place.diffCoeff x (si • D K F sj - sj • D K F si) = 0 ∨
-      -(2 * d + canonicalDivisorOf hx w) ≤ w.ord (Place.diffCoeff x (si • D K F sj - sj • D K F si)) := by
-  set W := Place.diffCoeff x (si • D K F sj - sj • D K F si) with hW
-  rcases eq_or_ne W 0 with h0 | h0
-  · exact Or.inl h0
-  · right
-    have hDt := D_ne_zero_of_ord_eq_one x' w ht
-    have hdx0 : der K t x ≠ 0 := der_ne_zero_of_chain hDt hx
-    have key := diffCoeff_mul_der_eq x' w ht hx si sj sp hsp
-    rw [← hW] at key
-    have hwr0 : wr K t (si * sp⁻¹) (sj * sp⁻¹) ≠ 0 := by
-      intro h; rw [h, mul_zero] at key; exact (mul_ne_zero h0 hdx0) key
-    have hwrmem := wr_mem x' w ht hi hj
-    have h1 : w.ord W + w.ord (der K t x) = 2 * w.ord sp + w.ord (wr K t (si * sp⁻¹) (sj * sp⁻¹)) := by
-      rw [← w.ord_mul h0 hdx0, key, w.ord_mul (pow_ne_zero 2 hsp) hwr0, pow_two, w.ord_mul hsp hsp]; ring
-    rw [ord_der_eq_canonical x' w ht hx] at h1
-    have h2 := ord_nonneg_of_mem w hwr0 hwrmem
-    linarith
 
 end WrLocal
 

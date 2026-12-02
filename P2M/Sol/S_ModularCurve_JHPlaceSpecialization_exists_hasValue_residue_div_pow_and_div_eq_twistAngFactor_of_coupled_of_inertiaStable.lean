@@ -44,18 +44,6 @@ theorem hasValue_evalAt {v : Place K F} (hv : v.IsRational) {g : F} (hg : g ∈ 
     v.HasValue g (v.evalAt g) :=
   ⟨hg, (v.algebraMap_evalAt hv hg).symm⟩
 
-theorem hasValue_pow {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (n : ℕ) :
-    v.HasValue (g ^ n) (a ^ n) := by
-  induction n with
-  | zero => simpa using v.hasValue_one
-  | succ n ih => rw [pow_succ, pow_succ]; exact ih.mul h
-
-theorem hasValue_zpow {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (ha : a ≠ 0) (n : ℤ) :
-    v.HasValue (g ^ n) (a ^ n) := by
-  cases n with
-  | ofNat n => simp only [Int.ofNat_eq_natCast, zpow_natCast]; exact hasValue_pow h n
-  | negSucc n => rw [zpow_negSucc, zpow_negSucc]; exact (hasValue_pow h (n + 1)).inv (pow_ne_zero _ ha)
-
 theorem ord_algebraMap' (v : Place K F) (c : K) : v.ord (algebraMap K F c) = 0 := by
   rcases eq_or_ne c 0 with rfl | hc
   · simp
@@ -211,17 +199,6 @@ theorem red_eq_of_eq_zpow_mul (ϖ' : ↥A) (hϖm : ϖ' ∈ IsLocalRing.maximalId
     rw [IsLocalRing.residue_eq_zero_iff, hX']
     exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_of_mem _ hϖm _ (by omega))
 
-theorem zpow_val_eq_one_iff {x : L} (hx0 : x ≠ 0) (hx1 : A.valuation x < 1) (k : ℤ) :
-    A.valuation x ^ k = 1 ↔ k = 0 := by
-  refine ⟨fun h => ?_, fun h => by rw [h, zpow_zero]⟩
-  have hpos : 0 < A.valuation x := (Valuation.pos_iff _).mpr hx0
-  rcases lt_trichotomy k 0 with hk | hk | hk
-  · exfalso
-    have h1 : A.valuation x ^ (-k) < 1 := zpow_lt_one₀ hpos hx1 (by omega)
-    rw [zpow_neg, h, inv_one] at h1
-    exact lt_irrefl _ h1
-  · exact hk
-  · exact absurd h (zpow_lt_one₀ hpos hx1 hk).ne
 end Constants
 
 section ValArith
@@ -414,9 +391,6 @@ theorem evalAt_param_mem_maximalIdeal {P : Place L F} (hP : P ∈ An.dom) :
 theorem evalAt_param_ne_zero {P : Place L F} (hP : P ∈ An.dom) : P.evalAt An.param ≠ 0 := by
   obtain ⟨-, -, -, h, -⟩ := An.mem_dom P hP; exact h
 
-theorem val_evalAt_param_lt_one {P : Place L F} (hP : P ∈ An.dom) : A.valuation (P.evalAt An.param) < 1 :=
-  (A.valuation_lt_one_iff _).mp (evalAt_param_mem_maximalIdeal An hP)
-
 theorem modulus_div_evalAt_mem {P : Place L F} (hP : P ∈ An.dom) :
     ∃ h : (An.modulus : L) * (P.evalAt An.param)⁻¹ ∈ A, (⟨_, h⟩ : ↥A) ∈ maximalIdeal ↥A := by
   obtain ⟨-, -, -, hz0, m, hm, hπ⟩ := An.mem_dom P hP
@@ -439,10 +413,6 @@ theorem ord_param_sub_evalAt_of_ne {P V : Place L F} (hP : P ∈ An.dom) (hV : V
 
 theorem ord_param_eq_zero {P : Place L F} (hP : P ∈ An.dom) : P.ord An.param = 0 :=
   (hasValue_param An hP).ord_eq_zero (evalAt_param_ne_zero An hP)
-
-theorem param_ne_zero (hne : ∃ P, P ∈ An.dom) : An.param ≠ 0 := by
-  obtain ⟨P, hP⟩ := hne
-  exact (hasValue_param An hP).ne_zero (evalAt_param_ne_zero An hP)
 
 theorem param_sub_ne_zero {V : Place L F} (hV : V ∈ An.dom) : An.param - algebraMap L F (V.evalAt An.param) ≠ 0 := by
   intro h

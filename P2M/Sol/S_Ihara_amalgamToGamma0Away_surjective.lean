@@ -147,18 +147,6 @@ theorem IsClearedBy.of_map_mul {g : SL(2, ZAway q)} {n : ℕ}
       = algebraMap ℤ (ZAway q) (A.1 i k * B k j)
   rw [mul_assoc, h k j, map_mul]
 
-theorem IsClearedBy.unique (hq0 : q ≠ 0) {M : Matrix (Fin 2) (Fin 2) (ZAway q)} {n : ℕ}
-    {B B' : Matrix (Fin 2) (Fin 2) ℤ} (h : IsClearedBy q M n B)
-    (h' : IsClearedBy q M n B') : B = B' := by
-  ext i j
-  exact algebraMap_ZAway_injective hq0 ((h i j).symm.trans (h' i j))
-
-theorem IsClearedBy.succ {M : Matrix (Fin 2) (Fin 2) (ZAway q)} {n : ℕ}
-    {B : Matrix (Fin 2) (Fin 2) ℤ} (h : IsClearedBy q M n B) :
-    IsClearedBy q M (n + 1) (((q : ℕ) : ℤ) • B) := by
-  intro i j
-  rw [Matrix.smul_apply, smul_eq_mul, pow_succ, ← mul_assoc, h i j, map_mul, mul_comm]
-
 end ClearedWitness
 
 section RowExtraction
@@ -297,11 +285,6 @@ def colReducerGamma0 (p' : ℤ) (hp' : (N : ℤ) ∣ p' - 1) : Gamma0 N :=
     show (((colReducerMat p') 1 0 : ℤ) : ZMod N) = 0
     rw [colReducerMat_apply_one_zero]
     exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ N).mpr hp'⟩
-
-theorem colReducerGamma0_coe (p' : ℤ) (hp' : (N : ℤ) ∣ p' - 1) :
-    (((colReducerGamma0 N p' hp' : Gamma0 N) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      colReducerMat p' :=
-  rfl
 
 theorem exists_colReducer_scalar (hNq : Nat.Coprime N q) (κ : ℤ) :
     ∃ p' : ℤ, (N : ℤ) ∣ p' - 1 ∧ ((q : ℕ) : ℤ) ∣ p' + κ := by

@@ -34,8 +34,6 @@ abbrev algRE : Algebra ℝ (EK K L) :=
 
 attribute [local instance] algRE
 
-theorem algebraMap_RE (r : ℝ) : algebraMap ℝ (EK K L) r = (1 : L) ⊗ₜ[K] algebraMap ℝ (F K) r := rfl
-
 theorem smul_EK (r : ℝ) (z : EK K L) : r • z = ((1 : L) ⊗ₜ[K] algebraMap ℝ (F K) r) * z :=
   Algebra.smul_def r z
 
@@ -57,8 +55,6 @@ def ΦL : Matrix (Fin 2) (Fin 2) (EK K L) ≃ₗ[ℝ] Matrix (Fin 2) (Fin 2) (EP
     simp only [Matrix.map_apply, Matrix.smul_apply, RingHom.id_apply, hΞr]
   left_inv X := by ext a b; simp
   right_inv Y := by ext a b; simp
-
-theorem ΦL_apply (X : Matrix (Fin 2) (Fin 2) (EK K L)) : ΦL K L Ξ hΞr X = X.map Ξ := rfl
 
 include hΞr in
 theorem linearIndependent_map {n : ℕ} (e : Fin n → Matrix (Fin 2) (Fin 2) (EK K L)) (h : LinearIndependent ℝ e) :

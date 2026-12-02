@@ -128,35 +128,6 @@ theorem restrict_gal (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
   haveI : IsGalois ℚ L := IsCyclotomicExtension.isGalois ({p} : Set ℕ) ℚ L
   exact ⟨σ.restrictNormal L, fun l => (AlgEquiv.restrictNormal_commutes σ L l).symm⟩
 
-omit [Algebra L (AlgebraicClosure ℚ)] in
-include hζ in
-
-theorem gal_eq_one_of_apply_zeta (s : L ≃ₐ[ℚ] L) (hs : s ζ = ζ) : s = 1 := by
-  haveI : NeZero (p : L) := NeZero.charZero
-  apply AlgEquiv.coe_algHom_injective
-  refine (hζ.powerBasis ℚ).algHom_ext ?_
-  simpa [IsPrimitiveRoot.powerBasis_gen] using hs
-
-omit [IsCyclotomicExtension {p} ℚ L] in
-include hζ in
-
-theorem pow_of_forall_rootsOfUnity (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (s : L ≃ₐ[ℚ] L)
-    (hs : ∀ l : L, σ (algebraMap L (AlgebraicClosure ℚ) l) = algebraMap L (AlgebraicClosure ℚ) (s l))
-    (u : ℕ) (hu : ∀ ζ' : AlgebraicClosure ℚ, ζ' ^ p = 1 → σ ζ' = ζ' ^ u) :
-    s ζ = ζ ^ u ∧ ¬ p ∣ u := by
-  have hinj : Function.Injective (algebraMap L (AlgebraicClosure ℚ)) := (algebraMap L (AlgebraicClosure ℚ)).injective
-  have hζp : (algebraMap L (AlgebraicClosure ℚ) ζ) ^ p = 1 := by rw [← map_pow, hζ.pow_eq_one, map_one]
-  have key : algebraMap L (AlgebraicClosure ℚ) (s ζ) = algebraMap L (AlgebraicClosure ℚ) (ζ ^ u) := by
-    rw [← hs, hu _ hζp, map_pow]
-  refine ⟨hinj key, fun hpu => ?_⟩
-
-  have h1 : s ζ = 1 := by
-    rw [hinj key]; obtain ⟨c, rfl⟩ := hpu; rw [pow_mul, hζ.pow_eq_one, one_pow]
-  have hζ1 : ζ = 1 := by
-    have := congrArg s.symm h1
-    simpa using this
-  exact hζ.ne_one (Fact.out : p.Prime).one_lt hζ1
-
 end Cyclotomic
 
 section Places

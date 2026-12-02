@@ -20,9 +20,6 @@ def lambdaModC (L : Type*) [CommRing L] : LaurentSeries L :=
 def lambdaNModC (L : Type*) [CommRing L] (N : ℕ) [NeZero N] : LaurentSeries L :=
   qExpand L N (lambdaModC L)
 
-theorem lambdaNModC_one (L : Type*) [CommRing L] : lambdaNModC L 1 = lambdaModC L :=
-  qExpand_one_apply _
-
 def evalAtLambdaInt : Polynomial ℤ →+* LaurentSeries ℤ :=
   Polynomial.eval₂RingHom (Int.castRingHom (LaurentSeries ℤ)) lambdaInt
 

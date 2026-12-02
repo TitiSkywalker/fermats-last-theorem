@@ -54,8 +54,6 @@ variable {x pt V f₀ q₁ q₂ hZ}
 
 @[ext] theorem ext {w w' : RelTangentPoints x pt V f₀ q₁ q₂ hZ} (h : w.1 = w'.1) : w = w' := Subtype.ext h
 
-theorem comp_base (w : RelTangentPoints x pt V f₀ q₁ q₂ hZ) : w.1 ≫ x = q₂ ≫ SquareZero.toBase k V := w.2.1
-
 theorem zeroSection_comp (w : RelTangentPoints x pt V f₀ q₁ q₂ hZ) :
     SquareZero.zeroSection V f₀ q₁ q₂ hZ ≫ w.1 = f₀ ≫ pt := w.2.2
 

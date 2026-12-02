@@ -158,50 +158,6 @@ variable {r : ℕ} {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {Onr : Type} [CommR
   {A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π})}
   {B : Type} [CommRing B] [Algebra 𝒪 B] {ψ' : Onr →ₐ[𝒪] B}
 
-theorem compat_comapExtraLevel {E E' : FakeEllipticCurve Λ N B} (i : E.A ≅ E'.A) (hi : i.hom ≫ E'.f = E.f) (hvia : IsoVia E E' i hi)
-    (ϱ'' : FakeEllipticCurve.Rigidification r π A₀ ψ' E) (ϱ' : FakeEllipticCurve.Rigidification r π A₀ ψ' E')
-    (ib : ϱ''.Eb.A ⟶ ϱ'.Eb.A) (hib : ib ≫ ϱ'.gb = ϱ''.gb ≫ i.hom) (hibf : ib ≫ ϱ'.Eb.f = ϱ''.Eb.f)
-    (uA : ϱ'.Ab.A ⟶ ϱ''.Ab.A) (huA : uA ≫ ϱ''.gA = ϱ'.gA) (hφ : ib ≫ ϱ'.φ ≫ uA = ϱ''.φ)
-    {ℓ : ℕ} (K₀ : A₀.ExtraLevel ℓ) (C' : E'.ExtraLevel ℓ)
-    (hC' : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B ⧸ Ideal.span {algebraMap 𝒪 B π}))) (R : SchemeHomOver t' ϱ'.Eb.f),
-      (∃ R₀ : T ⟶ C'.K, R₀ ≫ C'.levK = R.1 ≫ ϱ'.gb) → ∃ Q₀ : T ⟶ K₀.K, Q₀ ≫ K₀.levK = (R.1 ≫ ϱ'.φ) ≫ ϱ'.gA) :
-    ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B ⧸ Ideal.span {algebraMap 𝒪 B π}))) (R : SchemeHomOver t' ϱ''.Eb.f),
-      (∃ R₀ : T ⟶ (comapExtraLevel i hi hvia C').K, R₀ ≫ (comapExtraLevel i hi hvia C').levK = R.1 ≫ ϱ''.gb) →
-        ∃ Q₀ : T ⟶ K₀.K, Q₀ ≫ K₀.levK = (R.1 ≫ ϱ''.φ) ≫ ϱ''.gA := by
-  intro T t' R ⟨R₀, hR₀⟩
-  have hR₀' : R₀ ≫ C'.levK = (R.1 ≫ ib) ≫ ϱ'.gb := by
-    change R₀ ≫ C'.levK ≫ i.inv = R.1 ≫ ϱ''.gb at hR₀
-    rw [Category.assoc, hib, ← Category.assoc, ← hR₀, Category.assoc, Category.assoc, i.inv_hom_id, Category.comp_id]
-  obtain ⟨Q₀, hQ₀⟩ := hC' t' ⟨R.1 ≫ ib, by rw [Category.assoc, hibf]; exact R.2⟩ ⟨R₀, hR₀'⟩
-  refine ⟨Q₀, ?_⟩
-  rw [hQ₀]
-  simp only [Category.assoc]
-  rw [← huA, ← hφ]
-  simp only [Category.assoc]
-
-theorem factorsThrough_iff_mapPt_of_forall_extraLevel {E E' : FakeEllipticCurve Λ N B} (i : E.A ≅ E'.A) (hi : i.hom ≫ E'.f = E.f) (hvia : IsoVia E E' i hi)
-    {ψ : Onr →ₐ[𝒪] B} (ϱ : FakeEllipticCurve.Rigidification r π A₀ ψ E)
-    (ϱ'' : FakeEllipticCurve.Rigidification r π A₀ ψ' E) (ϱ' : FakeEllipticCurve.Rigidification r π A₀ ψ' E')
-    (ib : ϱ''.Eb.A ⟶ ϱ'.Eb.A) (hib : ib ≫ ϱ'.gb = ϱ''.gb ≫ i.hom) (hibf : ib ≫ ϱ'.Eb.f = ϱ''.Eb.f)
-    (uA : ϱ'.Ab.A ⟶ ϱ''.Ab.A) (huA : uA ≫ ϱ''.gA = ϱ'.gA) (hφ : ib ≫ ϱ'.φ ≫ uA = ϱ''.φ)
-    {ℓ : ℕ} (K₀ : A₀.ExtraLevel ℓ)
-    (hell : ∀ (C C'' : E.ExtraLevel ℓ),
-      (∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B ⧸ Ideal.span {algebraMap 𝒪 B π}))) (R : SchemeHomOver t' ϱ.Eb.f),
-        (∃ R₀ : T ⟶ C.K, R₀ ≫ C.levK = R.1 ≫ ϱ.gb) → ∃ Q₀ : T ⟶ K₀.K, Q₀ ≫ K₀.levK = (R.1 ≫ ϱ.φ) ≫ ϱ.gA) →
-      (∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B ⧸ Ideal.span {algebraMap 𝒪 B π}))) (R : SchemeHomOver t' ϱ''.Eb.f),
-        (∃ R₀ : T ⟶ C''.K, R₀ ≫ C''.levK = R.1 ≫ ϱ''.gb) → ∃ Q₀ : T ⟶ K₀.K, Q₀ ≫ K₀.levK = (R.1 ≫ ϱ''.φ) ≫ ϱ''.gA) →
-      ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B)) (R : SchemeHomOver t E.f), FactorsThrough C.levK R ↔ FactorsThrough C''.levK R)
-    (C : E.ExtraLevel ℓ) (C' : E'.ExtraLevel ℓ)
-    (hC : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B ⧸ Ideal.span {algebraMap 𝒪 B π}))) (R : SchemeHomOver t' ϱ.Eb.f),
-        (∃ R₀ : T ⟶ C.K, R₀ ≫ C.levK = R.1 ≫ ϱ.gb) → ∃ Q₀ : T ⟶ K₀.K, Q₀ ≫ K₀.levK = (R.1 ≫ ϱ.φ) ≫ ϱ.gA)
-    (hC' : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of (B ⧸ Ideal.span {algebraMap 𝒪 B π}))) (R : SchemeHomOver t' ϱ'.Eb.f),
-      (∃ R₀ : T ⟶ C'.K, R₀ ≫ C'.levK = R.1 ≫ ϱ'.gb) → ∃ Q₀ : T ⟶ K₀.K, Q₀ ≫ K₀.levK = (R.1 ≫ ϱ'.φ) ≫ ϱ'.gA) :
-    ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of B)) (R : SchemeHomOver t E.f),
-      FactorsThrough C.levK R ↔ FactorsThrough C'.levK (mapPt i.hom hi R) := by
-  intro T t R
-  rw [← factorsThrough_comapExtraLevel_iff i hi hvia C' R]
-  exact hell C (comapExtraLevel i hi hvia C') hC (compat_comapExtraLevel i hi hvia ϱ'' ϱ' ib hib hibf uA huA hφ K₀ C' hC') t R
-
 end transfer
 section homs
 variable {S S' : Type} [CommRing S] [CommRing S']

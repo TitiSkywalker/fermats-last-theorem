@@ -1214,18 +1214,6 @@ theorem isoVia_symm' {S : Type} [CommRing S] (E E' : FakeEllipticCurve Λ N S)
     ∃ hi' : i.inv ≫ E.f = E'.f, FakeEllipticCurve.IsoVia E' E i.symm hi' :=
   ⟨by rw [Iso.inv_comp_eq, hi], isoVia_symm E E' i hi h _⟩
 
-theorem isPullbackVia_id_of_isoVia_withFullLevel {S : Type} [CommRing S] {n : ℕ}
-    (u u' : FakeEllipticCurve.WithFullLevel Λ N n S)
-    (i : u.1.A ≅ u'.1.A) (hi : i.hom ≫ u'.1.f = u.1.f) (h : FakeEllipticCurve.WithFullLevel.IsoVia u u' i hi) :
-    FakeEllipticCurve.IsPullbackVia (RingHom.id S) u'.1 u.1 i.hom ∧
-      (u.2.P).1 ≫ i.hom = Spec.map (CommRingCat.ofHom (RingHom.id S)) ≫ (u'.2.P).1 := by
-  obtain ⟨hmul, hact, hlev, hP⟩ := h
-  refine ⟨isPullbackVia_id_of_isoVia u.1 u'.1 i hi ⟨hmul, hact, hlev⟩, ?_⟩
-  have hP1 := congrArg Subtype.val hP
-  rw [mapPt_coe] at hP1
-  rw [specMap_ofHom_id, Category.id_comp]
-  exact hP1
-
 theorem iso_of_isPullbackVia_id {S : Type} [CommRing S] (E E' : FakeEllipticCurve Λ N S)
     (g : E'.A ⟶ E.A) (h : FakeEllipticCurve.IsPullbackVia (RingHom.id S) E E' g) :
     ∃ (i : E'.A ≅ E.A) (hi : i.hom ≫ E.f = E'.f), i.hom = g ∧ FakeEllipticCurve.IsoVia E' E i hi := by

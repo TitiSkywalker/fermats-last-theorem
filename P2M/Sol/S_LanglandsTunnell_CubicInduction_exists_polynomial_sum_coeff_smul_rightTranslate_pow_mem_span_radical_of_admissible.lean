@@ -318,10 +318,6 @@ theorem v_pow (n : ℕ) : Valued.v (π ^ n) = WithZero.exp (-(n : ℤ)) := by
   congr 1
   simp
 
-omit hπv in
-theorem π_ne_zero (hπv : Valued.v π = WithZero.exp (-1 : ℤ)) : π ≠ 0 := fun h => by
-  rw [h, map_zero] at hπv; exact WithZero.exp_ne_zero hπv.symm
-
 theorem v_pow_le_one (n : ℕ) : Valued.v (π ^ n) ≤ 1 := by
   rw [v_pow v hπv, ← WithZero.exp_zero, WithZero.exp_le_exp]; omega
 

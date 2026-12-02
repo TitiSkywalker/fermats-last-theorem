@@ -53,7 +53,6 @@ end HeckeLocal
 namespace CosetFin
 
 theorem fa_mul_apply (x y : FiniteAdeleRing (𝓞 ℚ) ℚ) (v : HeightOneSpectrum (𝓞 ℚ)) : (x * y) v = x v * y v := rfl
-theorem fa_add_apply (x y : FiniteAdeleRing (𝓞 ℚ) ℚ) (v : HeightOneSpectrum (𝓞 ℚ)) : (x + y) v = x v + y v := rfl
 theorem fa_sub_apply (x y : FiniteAdeleRing (𝓞 ℚ) ℚ) (v : HeightOneSpectrum (𝓞 ℚ)) : (x - y) v = x v - y v := rfl
 
 theorem exists_int_cast_eq_of_forall_coe_mem (x : ℚ)

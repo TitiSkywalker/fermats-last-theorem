@@ -30,8 +30,6 @@ def post (i : V →ₗ[K] V') : (Γ → V) →ₗ[K] (Γ → V') where
 
 @[scoped simp] theorem post_apply (i : V →ₗ[K] V') (z : Γ → V) (g : Γ) : post (Γ := Γ) i z g = i (z g) := rfl
 
-theorem coe_post (i : V →ₗ[K] V') (z : Γ → V) : (post (Γ := Γ) i z : Γ → V') = i ∘ z := rfl
-
 include hi in
 theorem hi_apply (g : Γ) (v : V) : i (ρ g v) = ρ' g (i v) := by
   have := LinearMap.congr_fun (hi g) v

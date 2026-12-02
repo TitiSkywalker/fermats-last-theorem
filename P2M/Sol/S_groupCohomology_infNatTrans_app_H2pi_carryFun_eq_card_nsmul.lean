@@ -32,10 +32,6 @@ theorem cyclicLog_eq_of_pow_eq (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s
   · show s ^ cyclicLog s hs hfin g = s ^ i
     rw [pow_cyclicLog, h]
 
-theorem cyclicLog_pow (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s) (m : ℕ) :
-    cyclicLog s hs hfin (s ^ m) = m % orderOf s :=
-  cyclicLog_eq_of_pow_eq s hs hfin (Nat.mod_lt _ (orderOf_pos_iff.mpr hfin)) (pow_mod_orderOf s m)
-
 theorem carryFun_apply (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
     {A : Rep ℤ G} (a : A) (g h : G) :
     carryFun s hs hfin a (g, h) = if orderOf s ≤ cyclicLog s hs hfin g + cyclicLog s hs hfin h then a else 0 := rfl
@@ -56,32 +52,6 @@ theorem cyclicInv_dOne (s : G) {A : Rep ℤ G} (β : G → A) :
     exact sum_range_orderOf_shift s β
   rw [h1]
   abel
-
-theorem cyclicInv_carryFun (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    {A : Rep ℤ G} (a : A) (hn : orderOf s ≠ 1) :
-    cyclicInv s (carryFun s hs hfin a) = a := by
-  have hpos : 0 < orderOf s := orderOf_pos_iff.mpr hfin
-  have h2 : 2 ≤ orderOf s := by omega
-  have hlog1 : cyclicLog s hs hfin s = 1 := cyclicLog_eq_of_pow_eq s hs hfin (i := 1) (by omega) (pow_one s)
-  unfold cyclicInv
-  rw [Finset.sum_eq_single (orderOf s - 1)]
-  · rw [carryFun_apply, cyclicLog_pow, hlog1, Nat.mod_eq_of_lt (by omega : orderOf s - 1 < orderOf s)]
-    rw [if_pos (by omega)]
-  · intro i hi hne
-    rw [Finset.mem_range] at hi
-    rw [carryFun_apply, cyclicLog_pow, hlog1, Nat.mod_eq_of_lt hi]
-    rw [if_neg (by omega)]
-  · intro h
-    exact absurd (Finset.mem_range.mpr (by omega)) h
-
-theorem cyclicInv_add (s : G) {A : Rep ℤ G} (c c' : G × G → A) :
-    cyclicInv s (c + c') = cyclicInv s c + cyclicInv s c' := by
-  unfold cyclicInv
-  simp only [Pi.add_apply, Finset.sum_add_distrib]
-
-theorem cyclicInv_zero (s : G) {A : Rep ℤ G} : cyclicInv s (0 : G × G → A) = 0 := by
-  unfold cyclicInv
-  simp only [Pi.zero_apply, Finset.sum_const_zero]
 
 theorem natCard_eq_orderOf (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) : Nat.card G = orderOf s := by
   rw [← Nat.card_zpowers s, (Subgroup.eq_top_iff' _).mpr hs, Subgroup.card_top]

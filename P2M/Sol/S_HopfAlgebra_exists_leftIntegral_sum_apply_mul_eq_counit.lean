@@ -464,9 +464,6 @@ theorem dconv_counit_left (m : Module.Dual R B) : dconv (Coalgebra.counit) m = m
 
 attribute [local instance] dualSMul
 
-theorem dual_smul_def (b : B) (m : Module.Dual R B) :
-    b • m = m ∘ₗ LinearMap.mulRight R (antipode R b) := rfl
-
 @[scoped simp] theorem dual_smul_apply (b : B) (m : Module.Dual R B) (x : B) :
     (b • m) x = m (x * antipode R b) := rfl
 

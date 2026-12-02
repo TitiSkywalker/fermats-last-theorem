@@ -39,39 +39,9 @@ namespace FamiliesH
 section Generic
 variable {κ F : Type*} [Field κ] [Field F] [Algebra κ F]
 
-theorem ne_zero_of_ord_pos (v : Place κ F) {f : F} (h : 0 < v.ord f) : f ≠ 0 := by
-  rintro rfl
-  rw [Place.ord_zero] at h
-  exact lt_irrefl 0 h
-
-theorem sep_ord_pos (v : Place κ F) (g : F) {c₁ c₂ : κ}
-    (h₁ : 0 < v.ord (g - algebraMap κ F c₁)) (h₂ : 0 < v.ord (g - algebraMap κ F c₂)) : c₁ = c₂ := by
-  by_contra hne
-  have hsub : (g - algebraMap κ F c₂) - (g - algebraMap κ F c₁) = algebraMap κ F (c₁ - c₂) := by
-    rw [map_sub]; ring
-  have hv₁ : v.adicValuation (g - algebraMap κ F c₁) < 1 := by
-    rw [v.adicValuation_eq_exp_neg_ord (ne_zero_of_ord_pos v h₁), ← WithZero.exp_zero]
-    exact WithZero.exp_lt_exp.mpr (by omega)
-  have hv₂ : v.adicValuation (g - algebraMap κ F c₂) < 1 := by
-    rw [v.adicValuation_eq_exp_neg_ord (ne_zero_of_ord_pos v h₂), ← WithZero.exp_zero]
-    exact WithZero.exp_lt_exp.mpr (by omega)
-  have hval : v.adicValuation (algebraMap κ F (c₁ - c₂)) < 1 := by
-    rw [← hsub]
-    exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt hv₂ hv₁)
-  have hord0 : v.ord (algebraMap κ F (c₁ - c₂)) = 0 := ConstantReduction.ord_algebraMap v (sub_ne_zero.mpr hne)
-  rw [v.adicValuation_eq_exp_neg_ord ((map_ne_zero _).mpr (sub_ne_zero.mpr hne)), hord0] at hval
-  simp at hval
-
 open Classical in
 noncomputable def valOf (g : F) (t : Place κ F) : κ :=
   if h : ∃ c, 0 < t.ord (g - algebraMap κ F c) then h.choose else 0
-
-theorem valOf_eq {g : F} {t : Place κ F} {c : κ} (h : 0 < t.ord (g - algebraMap κ F c)) : valOf g t = c := by
-  classical
-  have hex : ∃ c', 0 < t.ord (g - algebraMap κ F c') := ⟨c, h⟩
-  unfold valOf
-  rw [dif_pos hex]
-  exact sep_ord_pos t g hex.choose_spec h
 
 theorem ord_sub_pos_of_hasValue' (v : Place κ F) {g : F} {a : κ} (h : v.HasValue g a) (hne : g - algebraMap κ F a ≠ 0) :
     0 < v.ord (g - algebraMap κ F a) := by
@@ -95,18 +65,6 @@ theorem ord_sub_pos_of_hasValue' (v : Place κ F) {g : F} {a : κ} (h : v.HasVal
     rw [this]; exact Units.isUnit u
 
 end Generic
-
-theorem exists_injective_of_infinite {α : Type*} {S : Set α} (hS : S.Infinite) (B : Finset α) (m : ℕ) :
-    ∃ e : Fin m → α, Function.Injective e ∧ ∀ i, e i ∈ S ∧ e i ∉ B := by
-  classical
-  have hS' : (S \ (↑B : Set α)).Infinite := hS.diff B.finite_toSet
-  obtain ⟨t, ht, hcard⟩ := hS'.exists_subset_card_eq m
-  have e0 : Fin m ≃ ↥t := (Fintype.equivFinOfCardEq (by rw [Fintype.card_coe, hcard])).symm
-  refine ⟨fun i => (e0 i : α), ?_, fun i => ?_⟩
-  · intro i j h
-    exact e0.injective (Subtype.ext h)
-  · have hmem : ((e0 i : α)) ∈ S \ (↑B : Set α) := ht (e0 i).2
-    exact ⟨hmem.1, fun hb => hmem.2 (Finset.mem_coe.mpr hb)⟩
 
 end FamiliesH
 

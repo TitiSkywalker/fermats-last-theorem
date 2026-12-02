@@ -21,9 +21,6 @@ open scoped MatrixGroups
 theorem S_mul_S : S * S = -1 := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
 
-theorem U_cube : S * T * (S * T) * (S * T) = -1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> rfl
-
 theorem S_mul_U : S * (S * T) = -T := by
   rw [← mul_assoc, S_mul_S, neg_one_mul]
 
@@ -225,10 +222,6 @@ theorem neg_one_smul (q : SL(2, ℤ) ⧸ Γ) : (-1 : SL(2, ℤ)) • q = q := by
   | H g =>
     rw [Quotient.smul_mk, QuotientGroup.eq]
     simpa using hneg
-
-include hneg in
-theorem S_inv_smul (q : SL(2, ℤ) ⧸ Γ) : S⁻¹ • q = S • q := by
-  rw [ModularGroup.S_inv, show -S = S * (-1) by simp, mul_smul, neg_one_smul Γ hneg]
 
 structure Potentials where
   a : SL(2, ℤ) → ℤ

@@ -19,28 +19,6 @@ open scoped MatrixGroups
 
 namespace NonmemPen14
 
-open CongruenceSubgroup in
-
-theorem gammaH_bot_le_of_dvd {M M' : ℕ} [NeZero M] [NeZero M'] (h : M ∣ M') :
-    CohCarrier.GammaH M' ⊥ ≤ CohCarrier.GammaH M ⊥ := by
-  intro A hA
-  obtain ⟨hA0, h1⟩ := CohCarrier.mem_GammaH_iff.mp hA
-  rw [Subgroup.mem_bot] at h1
-  have h11 : (((A : SL(2, ℤ)) 1 1 : ℤ) : ZMod M') = 1 := by
-    have := congrArg (fun u : (ZMod M')ˣ => (u : ZMod M')) h1
-    first | exact this | simpa [Gamma0Map] using this | (simp [Gamma0Map] at this; exact this)
-  have h10 : (((A : SL(2, ℤ)) 1 0 : ℤ) : ZMod M') = 0 := Gamma0_mem.mp hA0
-  have hA0' : A ∈ Gamma0 M := by
-    rw [Gamma0_mem]
-    have := congrArg (ZMod.castHom h (ZMod M)) h10
-    rwa [map_intCast, map_zero] at this
-  refine CohCarrier.mem_GammaH_iff.mpr ⟨hA0', ?_⟩
-  rw [Subgroup.mem_bot]
-  ext
-  have := congrArg (ZMod.castHom h (ZMod M)) h11
-  rw [map_intCast, map_one] at this
-  first | exact this | simpa [Gamma0Map] using this
-
 theorem gammaH_mono {M : ℕ} {H H' : Subgroup (ZMod M)ˣ} (h : H ≤ H') :
     CohCarrier.GammaH M H ≤ CohCarrier.GammaH M H' :=
   Subgroup.map_mono (Subgroup.comap_mono h)

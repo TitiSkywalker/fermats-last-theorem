@@ -43,17 +43,6 @@ namespace FreyPackage.ModMCarrier
 
 section WitnessResidueField
 
-abbrev WitnessResidueField (𝔪 : Ideal (integralClosure ℤ ℂ)) : Type :=
-  (integralClosure ℤ ℂ) ⧸ 𝔪
-
-abbrev witnessResidueMap (𝔪 : Ideal (integralClosure ℤ ℂ)) :
-    integralClosure ℤ ℂ →+* WitnessResidueField 𝔪 :=
-  Ideal.Quotient.mk 𝔪
-
-lemma witnessResidueMap_mem (𝔪 : Ideal (integralClosure ℤ ℂ)) :
-    ∀ x ∈ 𝔪, witnessResidueMap 𝔪 x = 0 :=
-  fun _ hx => Ideal.Quotient.eq_zero_iff_mem.mpr hx
-
 end WitnessResidueField
 
 section OldSublattice
@@ -62,32 +51,8 @@ variable {M q' : ℕ} [NeZero M] (W : ModularForm.AtkinLehnerDatum M q')
 local instance instNeZeroR : NeZero W.R :=
   ⟨fun h => NeZero.ne M (W.hM.trans (by rw [h, mul_zero]))⟩
 
-def oldformSublattice : Submodule ℤ (CuspForm (Gamma0 M) 2) :=
-  (CuspForm.intLattice W.R 2).map ((levelInclusionLin W.R_dvd 2).restrictScalars ℤ) ⊔
-  (CuspForm.intLattice W.R 2).map ((rescaleLin W.q_mul_R_dvd 2).restrictScalars ℤ)
-
-lemma levelInclusionLin_mem_oldformSublattice :
-    ∀ x ∈ CuspForm.intLattice W.R 2,
-      levelInclusionLin W.R_dvd 2 x ∈ oldformSublattice W :=
-  fun _ hx => Submodule.mem_sup_left (Submodule.mem_map_of_mem hx)
-
-lemma rescaleLin_mem_oldformSublattice :
-    ∀ x ∈ CuspForm.intLattice W.R 2,
-      rescaleLin W.q_mul_R_dvd 2 x ∈ oldformSublattice W :=
-  fun _ hx => Submodule.mem_sup_right (Submodule.mem_map_of_mem hx)
-
 section ReducedMaps
 variable (k : Type*) [Field k]
-
-def f₀red {f : CuspForm (Gamma0 W.R) 2} (hf : f ∈ CuspForm.intLattice W.R 2) :
-    latticeRed k (CuspForm.intLattice W.R 2) :=
-  latticeRed.mk k _ ⟨f, hf⟩
-
-def ι₀red : latticeRed k (CuspForm.intLattice W.R 2) →ₗ[k] latticeRed k (oldformSublattice W) :=
-  latticeRed.mapOf k _ _ (levelInclusionLin W.R_dvd 2) (levelInclusionLin_mem_oldformSublattice W)
-
-def ι₁red : latticeRed k (CuspForm.intLattice W.R 2) →ₗ[k] latticeRed k (oldformSublattice W) :=
-  latticeRed.mapOf k _ _ (rescaleLin W.q_mul_R_dvd 2) (rescaleLin_mem_oldformSublattice W)
 
 end ReducedMaps
 end OldSublattice

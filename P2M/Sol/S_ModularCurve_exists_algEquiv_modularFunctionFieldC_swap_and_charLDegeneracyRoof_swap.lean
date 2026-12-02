@@ -220,8 +220,6 @@ theorem jqNModC_congr (κ : Type*) [Field κ] {a b : ℕ} [NeZero a] [NeZero b] 
     jqNModC κ a = jqNModC κ b := by
   subst h; rfl
 
-theorem qExpand_jqModC (κ : Type*) [Field κ] (m : ℕ) [NeZero m] : qExpand κ m (jqModC κ) = jqNModC κ m := rfl
-
 theorem eval₂_mk_eq_zero_iff' (κ : Type*) [Field κ] (F : IntermediateField κ (LaurentSeries κ))
     (Φ : Polynomial (Polynomial ℤ)) (x y : LaurentSeries κ) (hx : x ∈ F) (hy : y ∈ F) :
     Φ.eval₂ (Polynomial.aeval (R := ℤ) (⟨x, hx⟩ : ↥F)).toRingHom ⟨y, hy⟩ = 0 ↔
@@ -435,8 +433,6 @@ local notation "α" => heckeAlphaC κ N ℓ
 set_option quotPrecheck false
 local notation "β" => heckeBetaC κ N ℓ
 
-theorem coe_alpha_j : ((α ⟨jqModC κ, jqModC_mem κ N⟩ : Rf) : LaurentSeries κ) = jqModC κ := coe_heckeAlphaC κ N ℓ _
-theorem coe_alpha_jN : ((α ⟨jqNModC κ N, jqNModC_mem κ N⟩ : Rf) : LaurentSeries κ) = jqNModC κ N := coe_heckeAlphaC κ N ℓ _
 theorem coe_beta_j : ((β ⟨jqModC κ, jqModC_mem κ N⟩ : Rf) : LaurentSeries κ) = jqNModC κ ℓ := by
   rw [coe_heckeBetaC]; rfl
 theorem coe_beta_jN : ((β ⟨jqNModC κ N, jqNModC_mem κ N⟩ : Rf) : LaurentSeries κ) = jqNModC κ (ℓ * N) := by

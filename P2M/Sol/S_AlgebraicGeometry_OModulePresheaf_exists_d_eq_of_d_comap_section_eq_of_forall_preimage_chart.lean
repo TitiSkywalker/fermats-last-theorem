@@ -34,12 +34,6 @@ theorem res_res_self {U V : P.Opens} (h₁ : U ≤ V) (h₂ : V ≤ U) (x : Γ(P
     (P.presheaf.map (homOfLE h₁).op).hom ((P.presheaf.map (homOfLE h₂).op).hom x) = x := by
   rw [res_res, res_self]
 
-theorem res_app {X : Scheme.{u}} (s : X ⟶ P) {U V : P.Opens} (h : V ≤ U) (x : Γ(P, U)) :
-    (s.app V).hom ((P.presheaf.map (homOfLE h).op).hom x)
-      = (X.presheaf.map (homOfLE (s.preimage_mono h)).op).hom ((s.app U).hom x) := by
-  have := congrArg (fun φ => φ.hom x) (s.naturality (homOfLE h).op)
-  simpa using this
-
 theorem res_appLE {X : Scheme.{u}} (p : P ⟶ X) {U : X.Opens} {V W : P.Opens} (e : V ≤ p ⁻¹ᵁ U)
     (h : W ≤ V) (y : Γ(X, U)) :
     (P.presheaf.map (homOfLE h).op).hom ((p.appLE U V e).hom y) = (p.appLE U W (h.trans e)).hom y := by
@@ -109,11 +103,6 @@ theorem pull_sum {a b : ℕ} (σ : (𝒲.comap s).Idx a) (τ : (𝒲.comap s).Id
     (f : ι → Γ(P, biOpen p (𝒲.comap s) 𝒲 a b σ τ)) (n : ι → ℤ) :
     pull p s 𝒲 σ τ (∑ j ∈ t, n j • f j) = ∑ j ∈ t, n j • pull p s 𝒲 σ τ (f j) := by
   unfold pull; simp only [map_sum, map_zsmul]
-
-theorem pull_sub {a b : ℕ} (σ : (𝒲.comap s).Idx a) (τ : (𝒲.comap s).Idx b)
-    (x y : Γ(P, biOpen p (𝒲.comap s) 𝒲 a b σ τ)) :
-    pull p s 𝒲 σ τ (x - y) = pull p s 𝒲 σ τ x - pull p s 𝒲 σ τ y := by
-  unfold pull; simp only [map_sub]
 
 theorem pull_appLE (hs : s ≫ p = 𝟙 X) {a b : ℕ} (σ : (𝒲.comap s).Idx a) (τ : (𝒲.comap s).Idx b)
     (y : Γ(X, (𝒲.comap s).inter σ)) (h : XO p s 𝒲 σ τ ≤ (𝒲.comap s).inter σ) :

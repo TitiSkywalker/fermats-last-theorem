@@ -88,25 +88,6 @@ theorem chart_le_and_unit {A K : Type} [CommRing A] [Field K] [Algebra A K]
   rw [h1]
   exact P.add_mem (P.mul_mem_left _ hcP) (hyP e he)
 
-theorem comap_eq_of_loc {C T S Loc : Type*} [CommRing C] [CommRing T] [CommRing S] [CommRing Loc]
-    [Algebra C Loc] (M : Submonoid C) [IsLocalization M Loc]
-    (g : C →+* T) (eh : T →+* Loc) (ei : Loc →+* T)
-    (hinv : ∀ x, ei (eh x) = x) (hg : ∀ c, eh (g c) = algebraMap C Loc c)
-    (Φ : T →+* S) (P P' : Ideal S) (hkey : ∀ c, Φ (g c) ∈ P ↔ Φ (g c) ∈ P') :
-    Ideal.comap Φ P = Ideal.comap Φ P' := by
-  have aux : ∀ Q Q' : Ideal T, (∀ c, g c ∈ Q ↔ g c ∈ Q') → Q = Q' := by
-    intro Q Q' h
-    have h1 : (Ideal.comap ei Q).under C = (Ideal.comap ei Q').under C := by
-      ext c
-      rw [Ideal.mem_under, Ideal.mem_comap, Ideal.mem_under, Ideal.mem_comap, ← hg, hinv]
-      exact h c
-    have h2 : Ideal.comap ei Q = Ideal.comap ei Q' := by
-      rw [← IsLocalization.map_under M Loc (Ideal.comap ei Q), h1, IsLocalization.map_under M Loc]
-    have h3 : ∀ Q : Ideal T, Ideal.comap eh (Ideal.comap ei Q) = Q := by
-      intro Q; ext x; rw [Ideal.mem_comap, Ideal.mem_comap, hinv]
-    rw [← h3 Q, ← h3 Q', h2]
-  exact aux _ _ (fun c => by rw [Ideal.mem_comap, Ideal.mem_comap]; exact hkey c)
-
 end WallAsm
 
 namespace T5Aux

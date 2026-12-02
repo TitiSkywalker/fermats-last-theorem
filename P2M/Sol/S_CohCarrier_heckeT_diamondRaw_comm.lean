@@ -24,22 +24,6 @@ theorem cls_rep_mul (x δ : Γ) : cls S (rep S (cls S x) * δ) = cls S (x * δ) 
   rw [QuotientGroup.rightRel_apply] at h ⊢
   simpa [mul_assoc] using h
 
-noncomputable def mulRight (γ : Γ) :
-    Quotient (QuotientGroup.rightRel S) ≃ Quotient (QuotientGroup.rightRel S) where
-  toFun := Quotient.map' (· * γ) fun x y h => by
-    rw [QuotientGroup.rightRel_apply] at h ⊢; simpa [mul_assoc] using h
-  invFun := Quotient.map' (· * γ⁻¹) fun x y h => by
-    rw [QuotientGroup.rightRel_apply] at h ⊢; simpa [mul_assoc] using h
-  left_inv q := Quotient.inductionOn' q fun x => by simp [Quotient.map'_mk'', mul_assoc]
-  right_inv q := Quotient.inductionOn' q fun x => by simp [Quotient.map'_mk'', mul_assoc]
-
-theorem mulRight_eq_cls_rep_mul (γ : Γ) (x : Quotient (QuotientGroup.rightRel S)) :
-    mulRight S γ x = cls S (rep S x * γ) := by
-  induction x using Quotient.inductionOn' with
-  | h y =>
-    show cls S (y * γ) = cls S (rep S (cls S y) * γ)
-    exact (cls_rep_mul S y γ).symm
-
 def toRight : Γ ⧸ S ≃ Quotient (QuotientGroup.rightRel S) :=
   (QuotientGroup.quotientRightRelEquivQuotientLeftRel S).symm
 
@@ -152,14 +136,6 @@ noncomputable def T (F : Additive Γ →+ A) : Additive Γ →+ A where
 
 theorem T_apply (F : Additive Γ →+ A) (g : Additive Γ) :
     D.T A F g = ∑ k : D.K, F (Additive.ofMul (D.η k g.toMul)) := rfl
-
-theorem T_add (F F' : Additive Γ →+ A) : D.T A (F + F') = D.T A F + D.T A F' :=
-  AddMonoidHom.ext fun g => by
-    simp only [T_apply, AddMonoidHom.add_apply, Finset.sum_add_distrib]
-
-theorem T_zero : D.T A 0 = 0 :=
-  AddMonoidHom.ext fun g => by
-    simp only [T_apply, AddMonoidHom.zero_apply, Finset.sum_const_zero]
 
 end Operator
 
@@ -443,98 +419,7 @@ def αZ (n : ℕ) : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, (n : ℤ)]
 @[scoped simp] theorem αZ_10 (n : ℕ) : αZ n 1 0 = 0 := rfl
 @[scoped simp] theorem αZ_11 (n : ℕ) : αZ n 1 1 = (n : ℤ) := rfl
 
-theorem alpha_val (n : ℕ) [NeZero n] :
-    ((alpha n : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) = (αZ n).map (Int.castRingHom ℚ) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [αZ]
-
-theorem ιΓ_val (M : ℕ) (H : Subgroup (ZMod M)ˣ) (γ : ↥(CohCarrier.GammaH M H)) :
-    ((ιΓ M H γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ) =
-      ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom ℚ) := rfl
-
-theorem comp_famT_distinct (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ ℓ' : ℕ) [NeZero ℓ] [NeZero ℓ']
-    (hcop : Nat.Coprime ℓ ℓ') : ((famT M H ℓ').comp (famT M H ℓ)).Distinct := by
-  rintro ⟨k, j⟩ ⟨k₂, j₂⟩ ⟨γ₀, hγ₀⟩
-  change ιΓ M H γ₀ = (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j) *
-      (alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k))) *
-    (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j₂) *
-      (alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k₂)))⁻¹ at hγ₀
-  generalize hA : CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j = A at hγ₀
-  generalize hB : CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j₂ = B at hγ₀
-  generalize hT₁ : CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k = T₁ at hγ₀
-  generalize hT₂ : CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k₂ = T₂ at hγ₀
-
-  have E : ιΓ M H γ₀ * (alpha ℓ * (ιΓ M H B * (alpha ℓ' * ιΓ M H T₂))) =
-      alpha ℓ * (ιΓ M H A * (alpha ℓ' * ιΓ M H T₁)) := by
-    have h := eq_mul_inv_iff_mul_eq.mp hγ₀
-    simpa only [mul_assoc] using h
-  have E'' : ιΓ M H γ₀ * (alpha ℓ * (ιΓ M H B * alpha ℓ')) =
-      alpha ℓ * (ιΓ M H A * (alpha ℓ' * ιΓ M H (T₁ * T₂⁻¹))) := by
-    refine mul_right_cancel (b := ιΓ M H T₂) ?_
-    simpa only [map_mul, map_inv, mul_assoc, inv_mul_cancel, mul_one] using E
-  generalize hG : T₁ * T₂⁻¹ = G at E''
-
-  have EZ : ((γ₀ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * (αZ ℓ * (((B : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * αZ ℓ')) =
-      αZ ℓ * (((A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * (αZ ℓ' * ((G : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ))) := by
-    apply Matrix.map_injective (f := ⇑(Int.castRingHom ℚ)) Int.cast_injective
-    simp only [Matrix.map_mul, ← ιΓ_val, ← alpha_val, ← Units.val_mul]
-    exact congrArg Units.val E''
-  have e01 := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℤ => N 0 1) EZ
-  have e11 := congrArg (fun N : Matrix (Fin 2) (Fin 2) ℤ => N 1 1) EZ
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, αZ_00, αZ_01, αZ_10, αZ_11, mul_zero, one_mul, zero_mul,
-    add_zero, zero_add] at e01 e11
-
-  have hd0 : (ℓ' : ℤ) ∣ (A : SL(2, ℤ)) 0 0 * (G : SL(2, ℤ)) 0 1 :=
-    ⟨(γ₀ : SL(2, ℤ)) 0 0 * (B : SL(2, ℤ)) 0 1 + (ℓ : ℤ) * (γ₀ : SL(2, ℤ)) 0 1 * (B : SL(2, ℤ)) 1 1 -
-      (A : SL(2, ℤ)) 0 1 * (G : SL(2, ℤ)) 1 1, by linear_combination (-1 : ℤ) * e01⟩
-  have hd1 : (ℓ' : ℤ) ∣ (ℓ : ℤ) * ((A : SL(2, ℤ)) 1 0 * (G : SL(2, ℤ)) 0 1) :=
-    ⟨(γ₀ : SL(2, ℤ)) 1 0 * (B : SL(2, ℤ)) 0 1 + (ℓ : ℤ) * (γ₀ : SL(2, ℤ)) 1 1 * (B : SL(2, ℤ)) 1 1 -
-      (ℓ : ℤ) * (A : SL(2, ℤ)) 1 1 * (G : SL(2, ℤ)) 1 1, by linear_combination (-1 : ℤ) * e11⟩
-  have hcopZ : IsCoprime (ℓ' : ℤ) (ℓ : ℤ) := (Nat.isCoprime_iff_coprime.mpr hcop).symm
-  have hd1' : (ℓ' : ℤ) ∣ (A : SL(2, ℤ)) 1 0 * (G : SL(2, ℤ)) 0 1 := hcopZ.dvd_of_dvd_mul_left hd1
-  have hdet : (A : SL(2, ℤ)) 0 0 * (A : SL(2, ℤ)) 1 1 - (A : SL(2, ℤ)) 0 1 * (A : SL(2, ℤ)) 1 0 = 1 := by
-    have h := (A : SL(2, ℤ)).det_coe
-    rwa [Matrix.det_fin_two] at h
-  have hG01 : (ℓ' : ℤ) ∣ (G : SL(2, ℤ)) 0 1 := by
-    have hre : (G : SL(2, ℤ)) 0 1 = (A : SL(2, ℤ)) 1 1 * ((A : SL(2, ℤ)) 0 0 * (G : SL(2, ℤ)) 0 1) -
-        (A : SL(2, ℤ)) 0 1 * ((A : SL(2, ℤ)) 1 0 * (G : SL(2, ℤ)) 0 1) := by
-      linear_combination (-((G : SL(2, ℤ)) 0 1)) * hdet
-    rw [hre]
-    exact dvd_sub (dvd_mul_of_dvd_right hd0 _) (dvd_mul_of_dvd_right hd1' _)
-
-  have hmem : T₁ * T₂⁻¹ ∈ CohCarrier.GammaHUpper M H ℓ' := by
-    rw [Subgroup.mem_subgroupOf, CohCarrier.mem_Gamma0Upper, hG]
-    exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ ℓ').mpr hG01
-  have hk : k = k₂ :=
-    eq_of_rep_mul_inv_mem M H (CohCarrier.GammaHUpper M H ℓ') k k₂ (by rw [hT₁, hT₂]; exact hmem)
-  subst hk
-  have hT : T₂ = T₁ := hT₂.symm.trans hT₁
-  subst hT
-
-  subst hG
-  have E3 : ιΓ M H γ₀ * (alpha ℓ * ιΓ M H B) = alpha ℓ * ιΓ M H A := by
-    refine mul_right_cancel (b := alpha ℓ') ?_
-    simpa only [mul_inv_cancel, map_one, mul_one, mul_assoc] using E''
-  have hj : j = j₂ :=
-    alpha_rep_distinct M H ℓ j j₂ ⟨γ₀, by rw [hA, hB, eq_mul_inv_iff_mul_eq]; exact E3⟩
-  subst hj
-  rfl
-
-def SameCosetsComm (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ ℓ' : ℕ) [NeZero ℓ] [NeZero ℓ'] : Prop :=
-  ((famT M H ℓ').comp (famT M H ℓ)).Distinct ∧
-    ∃ (π : ((famT M H ℓ).comp (famT M H ℓ')).K ≃ ((famT M H ℓ').comp (famT M H ℓ)).K)
-      (ε : ((famT M H ℓ).comp (famT M H ℓ')).K → ↥(CohCarrier.GammaH M H)),
-      ∀ p, ((famT M H ℓ').comp (famT M H ℓ)).δ (π p) = ιΓ M H (ε p) * ((famT M H ℓ).comp (famT M H ℓ')).δ p
-
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ ℓ' : ℕ) [NeZero ℓ] [NeZero ℓ']
-
-theorem heckeT_comm_of_sameCosetsComm (h : SameCosetsComm M H ℓ ℓ') (V : Type) [AddCommGroup V]
-    (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.heckeT M H ℓ V (CohCarrier.heckeT M H ℓ' V F) =
-      CohCarrier.heckeT M H ℓ' V (CohCarrier.heckeT M H ℓ V F) := by
-  obtain ⟨hdist, π, ε, hε⟩ := h
-  simp only [heckeT_eq_famT]
-  exact HeckeFamily.T_comm_of_sameCosets (ιΓ_injective M H) (famT M H ℓ) (famT M H ℓ') hdist π ε hε V F
 
 end CC3
 p2m_reactivate "P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm.HeckeFamily P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm"
@@ -584,21 +469,6 @@ theorem diamondRaw_eq_famD (σ : Gamma0 M) (V : Type) [AddCommGroup V] (F : Addi
   show _ = ∑ _k : Unit, F (Additive.ofMul (CohCarrier.conjHom M H σ g.toMul))
   rw [Fintype.sum_unique]
   rfl
-
-theorem diamondRaw_congr (σ σ' : Gamma0 M) (h : (σ' : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹ ∈ CohCarrier.GammaH M H)
-    (V : Type) [AddCommGroup V] (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.diamondRaw M H V σ' F = CohCarrier.diamondRaw M H V σ F := by
-  refine AddMonoidHom.ext fun g => ?_
-  have key : CohCarrier.conjHom M H σ' g.toMul =
-      (⟨_, h⟩ : ↥(CohCarrier.GammaH M H)) * CohCarrier.conjHom M H σ g.toMul * (⟨_, h⟩ : ↥(CohCarrier.GammaH M H))⁻¹ := by
-    apply Subtype.ext
-    show (σ' : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * (σ' : SL(2, ℤ))⁻¹ =
-      (σ' : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹ * ((σ : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹) *
-        ((σ' : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹)⁻¹
-    group
-  show F (Additive.ofMul (CohCarrier.conjHom M H σ' g.toMul)) = F (Additive.ofMul (CohCarrier.conjHom M H σ g.toMul))
-  rw [key, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg]
-  abel
 
 variable (ℓ : ℕ) [NeZero ℓ]
 
@@ -748,69 +618,7 @@ section CC3b
 
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ ℓ' : ℕ) [NeZero ℓ] [NeZero ℓ']
 
-def TwoSidedReduction : Prop :=
-  ∀ g : ↥(CohCarrier.GammaH M H), ∃ γ₁ γ₂ γ₃ : ↥(CohCarrier.GammaH M H),
-    alpha ℓ' * ιΓ M H g * alpha ℓ = ιΓ M H γ₁ * alpha ℓ * ιΓ M H γ₂ * alpha ℓ' * ιΓ M H γ₃
-
 attribute [local instance] Subgroup.fintypeQuotientOfFiniteIndex
-
-theorem sameCosetsComm_of_twoSided (hcop : Nat.Coprime ℓ ℓ') (hX : TwoSidedReduction M H ℓ ℓ') :
-    SameCosetsComm M H ℓ ℓ' := by
-  refine ⟨comp_famT_distinct M H ℓ ℓ' hcop, ?_⟩
-  choose γ₁ γ₂ γ₃ hγ using hX
-  have h₂ : ((famT M H ℓ).comp (famT M H ℓ')).Distinct := comp_famT_distinct M H ℓ' ℓ hcop.symm
-  have hcard : Fintype.card ((famT M H ℓ).comp (famT M H ℓ')).K = Fintype.card ((famT M H ℓ').comp (famT M H ℓ)).K :=
-    Fintype.card_congr (Equiv.prodComm _ _)
-  obtain ⟨π, ε, hε⟩ := HeckeFamily.sameCosets_of_exhibit ((famT M H ℓ').comp (famT M H ℓ)) ((famT M H ℓ).comp (famT M H ℓ'))
-    h₂ hcard
-    (fun p => ((CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') p.2) * (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) p.1))), (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') p.2) * (CohCarrier.conjL M H ℓ' (sfac M H (CohCarrier.GammaHUpper M H ℓ') (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') p.2) * (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) p.1))) : ↥(CohCarrier.GammaH M H))))))
-    (fun p => (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') p.2) * (CohCarrier.conjL M H ℓ (sfac M H (CohCarrier.GammaHUpper M H ℓ) (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') p.2) * (CohCarrier.conjL M H ℓ' (sfac M H (CohCarrier.GammaHUpper M H ℓ') (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') p.2) * (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) p.1))) : ↥(CohCarrier.GammaH M H)))) : ↥(CohCarrier.GammaH M H)))⁻¹)
-    (by
-      rintro ⟨j, k⟩
-      change alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.conjL M H ℓ' (sfac M H (CohCarrier.GammaHUpper M H ℓ') (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j))) : ↥(CohCarrier.GammaH M H))))) * (alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j))))) =
-        ιΓ M H ((γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.conjL M H ℓ (sfac M H (CohCarrier.GammaHUpper M H ℓ) (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.conjL M H ℓ' (sfac M H (CohCarrier.GammaHUpper M H ℓ') (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j))) : ↥(CohCarrier.GammaH M H)))) : ↥(CohCarrier.GammaH M H)))⁻¹) *
-          (alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j)))
-      have e1 := hγ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)
-      generalize hg3 : γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j) = g₃
-      have hs3 := sfac_spec M H (CohCarrier.GammaHUpper M H ℓ') g₃
-      generalize hs3d : sfac M H (CohCarrier.GammaHUpper M H ℓ') g₃ = s₃ at hs3 ⊢
-      have hιg3 : ιΓ M H g₃ = ιΓ M H (s₃ : ↥(CohCarrier.GammaH M H)) * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)) := by
-        rw [← map_mul, hs3]
-      generalize hg2 : γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.conjL M H ℓ' s₃ : ↥(CohCarrier.GammaH M H)) = g₂
-      have hs2 := sfac_spec M H (CohCarrier.GammaHUpper M H ℓ) g₂
-      generalize hs2d : sfac M H (CohCarrier.GammaHUpper M H ℓ) g₂ = s₂ at hs2 ⊢
-      have hιg2 : ιΓ M H g₂ = ιΓ M H (s₂ : ↥(CohCarrier.GammaH M H)) * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) g₂)) := by
-        rw [← map_mul, hs2]
-      have chain : alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j)) =
-          ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.conjL M H ℓ s₂ : ↥(CohCarrier.GammaH M H))) *
-            (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) g₂)) *
-              (alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)))) := by
-        calc alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j))
-            = alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j) := by simp only [mul_assoc]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * alpha ℓ * ιΓ M H (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * alpha ℓ' * ιΓ M H (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) j) := by rw [e1]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * alpha ℓ * ιΓ M H (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * alpha ℓ' * ιΓ M H g₃ := by
-                rw [mul_assoc _ (ιΓ M H (γ₃ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k))) _, ← map_mul, hg3]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * alpha ℓ * ιΓ M H (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) *
-                (alpha ℓ' * ιΓ M H (s₃ : ↥(CohCarrier.GammaH M H))) *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)) := by rw [hιg3]; simp only [mul_assoc]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * alpha ℓ * ιΓ M H (γ₂ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) *
-                (ιΓ M H (CohCarrier.conjL M H ℓ' s₃ : ↥(CohCarrier.GammaH M H)) * alpha ℓ') *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)) := by rw [alpha_mul_ιΓ]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * alpha ℓ * ιΓ M H g₂ * alpha ℓ' *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)) := by rw [← hg2, map_mul]; simp only [mul_assoc]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * (alpha ℓ * ιΓ M H (s₂ : ↥(CohCarrier.GammaH M H))) *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) g₂)) * alpha ℓ' *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)) := by rw [hιg2]; simp only [mul_assoc]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k)) * (ιΓ M H (CohCarrier.conjL M H ℓ s₂ : ↥(CohCarrier.GammaH M H)) * alpha ℓ) *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) g₂)) * alpha ℓ' *
-                ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)) := by rw [alpha_mul_ιΓ]
-          _ = ιΓ M H (γ₁ (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') k) * (CohCarrier.conjL M H ℓ s₂ : ↥(CohCarrier.GammaH M H))) *
-                (alpha ℓ * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ) (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ) g₂)) *
-                  (alpha ℓ' * ιΓ M H (CohCarrier.rep (CohCarrier.GammaHUpper M H ℓ') (CohCarrier.cls (CohCarrier.GammaHUpper M H ℓ') g₃)))) := by
-                rw [map_mul]; simp only [mul_assoc]
-      rw [map_inv, chain, inv_mul_cancel_left])
-  exact ⟨π, ε, hε⟩
 
 end CC3b
 p2m_reactivate "P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm.HeckeFamily P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm"
@@ -827,23 +635,6 @@ def pMat (x w : ℤ) : SL(2, ℤ) :=
 @[scoped simp] theorem pMat_10 (x w : ℤ) : (pMat x w : SL(2, ℤ)) 1 0 = w := rfl
 @[scoped simp] theorem pMat_11 (x w : ℤ) : (pMat x w : SL(2, ℤ)) 1 1 = w * x + 1 := rfl
 
-omit [NeZero ℓ] [NeZero ℓ'] in
-theorem pMat_mem (x w : ℤ) (hw : (M : ℤ) ∣ w) : pMat x w ∈ CohCarrier.GammaH M H := by
-  have hw0 : (w : ZMod M) = 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd w M).mpr hw
-  have h0 : pMat x w ∈ Gamma0 M := by
-    rw [Gamma0_mem]
-    show ((w : ℤ) : ZMod M) = 0
-    exact hw0
-  refine CohCarrier.mem_GammaH_iff.mpr ⟨h0, ?_⟩
-  have e : CohCarrier.gamma0Units M ⟨pMat x w, h0⟩ = 1 := by
-    apply Units.ext
-    rw [CohCarrier.val_gamma0Units, Units.val_one]
-    show ((w * x + 1 : ℤ) : ZMod M) = 1
-    push_cast
-    rw [hw0, zero_mul, zero_add]
-  rw [e]
-  exact H.one_mem
-
 def zMat (A B e f : ℤ) (l : ℤ) (h : A * f - l * B * e = 1) : SL(2, ℤ) :=
   ⟨!![A, l * B; e, f], by rw [Matrix.det_fin_two_of]; exact h⟩
 
@@ -852,136 +643,12 @@ def zMat (A B e f : ℤ) (l : ℤ) (h : A * f - l * B * e = 1) : SL(2, ℤ) :=
 @[scoped simp] theorem zMat_10 (A B e f l : ℤ) (h) : (zMat A B e f l h : SL(2, ℤ)) 1 0 = e := rfl
 @[scoped simp] theorem zMat_11 (A B e f l : ℤ) (h) : (zMat A B e f l h : SL(2, ℤ)) 1 1 = f := rfl
 
-omit [NeZero ℓ] [NeZero ℓ'] in
-
-theorem mem_GammaH_of_entries (g : ↥(CohCarrier.GammaH M H)) (Z : SL(2, ℤ)) (h10 : (M : ℤ) ∣ Z 1 0)
-    (h11 : ((Z 1 1 : ℤ) : ZMod M) = (((g : SL(2, ℤ)) 1 1 : ℤ) : ZMod M)) : Z ∈ CohCarrier.GammaH M H := by
-  obtain ⟨hg0, hgH⟩ := CohCarrier.mem_GammaH_iff.mp g.2
-  have h0 : Z ∈ Gamma0 M := by
-    rw [Gamma0_mem]
-    exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ M).mpr h10
-  refine CohCarrier.mem_GammaH_iff.mpr ⟨h0, ?_⟩
-  have e : CohCarrier.gamma0Units M ⟨Z, h0⟩ = CohCarrier.gamma0Units M ⟨(g : SL(2, ℤ)), hg0⟩ := by
-    apply Units.ext
-    rw [CohCarrier.val_gamma0Units, CohCarrier.val_gamma0Units]
-    exact h11
-  rw [e]
-  exact hgH
-
-omit [NeZero ℓ] [NeZero ℓ'] in
-theorem isCoprime_of_prime_not_dvd (hℓ : ℓ.Prime) {A : ℤ} (h : ¬ (ℓ : ℤ) ∣ A) : IsCoprime A (ℓ : ℤ) := by
-  have h1 : Nat.Coprime ℓ A.natAbs := (Nat.Prime.coprime_iff_not_dvd hℓ).mpr (fun h' => h (Int.natCast_dvd.mpr h'))
-  have h2 : IsCoprime (ℓ : ℤ) (A.natAbs : ℤ) := Nat.isCoprime_iff_coprime.mpr h1
-  rcases Int.natAbs_eq A with hA | hA
-  · rw [← hA] at h2
-    exact h2.symm
-  · have h3 := h2.neg_right
-    rw [← hA] at h3
-    exact h3.symm
-
-theorem twoSidedReduction_of_prime (hℓ : ℓ.Prime) (hcop : Nat.Coprime ℓ ℓ') : TwoSidedReduction M H ℓ ℓ' := by
-  intro g
-  have hdet : (g : SL(2, ℤ)) 0 0 * (g : SL(2, ℤ)) 1 1 - (g : SL(2, ℤ)) 0 1 * (g : SL(2, ℤ)) 1 0 = 1 := by
-    have h := Matrix.SpecialLinearGroup.det_coe (g : SL(2, ℤ))
-    rwa [Matrix.det_fin_two] at h
-  obtain ⟨hg0, -⟩ := CohCarrier.mem_GammaH_iff.mp g.2
-  obtain ⟨c', hc'⟩ : (M : ℤ) ∣ (g : SL(2, ℤ)) 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ M).mp (Gamma0_mem.mp hg0)
-  have hℓZ : _root_.Prime (ℓ : ℤ) := Nat.prime_iff_prime_int.mp hℓ
-  obtain ⟨x, hx⟩ : ∃ x : ℤ, ¬ (ℓ : ℤ) ∣ ((g : SL(2, ℤ)) 0 0 + x * ℓ' * (g : SL(2, ℤ)) 1 0) := by
-    by_cases ha : (ℓ : ℤ) ∣ (g : SL(2, ℤ)) 0 0
-    · refine ⟨1, fun h1 => ?_⟩
-      have h2 : (ℓ : ℤ) ∣ (ℓ' : ℤ) * (g : SL(2, ℤ)) 1 0 := by
-        have h3 := dvd_sub h1 ha
-        rwa [one_mul, add_sub_cancel_left] at h3
-      rcases hℓZ.dvd_or_dvd h2 with h3 | h3
-      · exact (Nat.Prime.coprime_iff_not_dvd hℓ).mp hcop (Int.natCast_dvd_natCast.mp h3)
-      · have h4 : (ℓ : ℤ) ∣ 1 := by
-          rw [← hdet]
-          exact dvd_sub (dvd_mul_of_dvd_left ha _) (dvd_mul_of_dvd_right h3 _)
-        exact hℓZ.not_unit (isUnit_of_dvd_one h4)
-    · exact ⟨0, by rwa [zero_mul, zero_mul, add_zero]⟩
-  obtain ⟨m, n, hmn⟩ := isCoprime_of_prime_not_dvd ℓ hℓ hx
-
-  have hZ : ((g : SL(2, ℤ)) 0 0 + x * ℓ' * (g : SL(2, ℤ)) 1 0) *
-        (M * -(c' * m) * ((g : SL(2, ℤ)) 0 1 + x * ℓ' * (g : SL(2, ℤ)) 1 1) + (g : SL(2, ℤ)) 1 1) -
-      ℓ * ((g : SL(2, ℤ)) 0 1 + x * ℓ' * (g : SL(2, ℤ)) 1 1) * (M * (c' * n)) = 1 := by
-    linear_combination hdet + ((g : SL(2, ℤ)) 0 1 + x * ℓ' * (g : SL(2, ℤ)) 1 1) * hc' -
-      M * c' * ((g : SL(2, ℤ)) 0 1 + x * ℓ' * (g : SL(2, ℤ)) 1 1) * hmn
-  have hw : (M : ℤ) ∣ M * ℓ' * -(c' * m) := ⟨ℓ' * -(c' * m), by ring⟩
-  refine ⟨(⟨pMat x (M * ℓ' * -(c' * m)), pMat_mem M H x _ hw⟩ : ↥(CohCarrier.GammaH M H))⁻¹, 1,
-    ⟨zMat _ _ (M * (c' * n)) _ ℓ hZ, mem_GammaH_of_entries M H g _ ⟨c' * n, rfl⟩ (by
-      show ((M * -(c' * m) * ((g : SL(2, ℤ)) 0 1 + x * ℓ' * (g : SL(2, ℤ)) 1 1) + (g : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) = _
-      push_cast
-      rw [ZMod.natCast_self, zero_mul, zero_mul, zero_add])⟩, ?_⟩
-
-  have hcQ : ((((g : SL(2, ℤ)) 1 0 : ℤ)) : ℚ) = (M : ℚ) * (c' : ℚ) := by exact_mod_cast hc'
-  have hmnQ : (m : ℚ) * ((((g : SL(2, ℤ)) 0 0 : ℤ) : ℚ) + (x : ℚ) * (ℓ' : ℚ) * ((((g : SL(2, ℤ)) 1 0 : ℤ)) : ℚ)) +
-      (n : ℚ) * (ℓ : ℚ) = 1 := by exact_mod_cast hmn
-  have H2 : (ℓ' : ℚ) * ((((g : SL(2, ℤ)) 1 0 : ℤ)) : ℚ) = (ℓ' : ℚ) * ((M : ℚ) * (c' : ℚ)) := by rw [hcQ]
-  have H3 : (M : ℚ) * c' * ℓ' * ((m : ℚ) * ((((g : SL(2, ℤ)) 0 0 : ℤ) : ℚ) + (x : ℚ) * (ℓ' : ℚ) *
-      ((((g : SL(2, ℤ)) 1 0 : ℤ)) : ℚ)) + (n : ℚ) * (ℓ : ℚ)) = (M : ℚ) * c' * ℓ' := by rw [hmnQ, mul_one]
-  have key : ιQ (pMat x (M * ℓ' * -(c' * m))) * (alpha ℓ' * ιΓ M H g * alpha ℓ) =
-      alpha ℓ * alpha ℓ' * ιQ (zMat _ _ (M * (c' * n)) _ ℓ hZ) := by
-    apply Matrix.GeneralLinearGroup.ext
-    intro i j
-    simp only [Matrix.GeneralLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two, alpha_coe, ιQ_coe_apply, ιΓ_coe_apply]
-    fin_cases i <;> fin_cases j
-    · simp
-      ring
-    · simp
-      ring
-    · simp
-      linarith [H2, H3]
-    · simp
-      ring
-  have key' : (ιQ (pMat x (M * ℓ' * -(c' * m))))⁻¹ * alpha ℓ * alpha ℓ' * ιQ (zMat _ _ (M * (c' * n)) _ ℓ hZ) =
-      alpha ℓ' * ιΓ M H g * alpha ℓ := by
-    rw [mul_assoc (ιQ (pMat x (M * ℓ' * -(c' * m))))⁻¹, mul_assoc (ιQ (pMat x (M * ℓ' * -(c' * m))))⁻¹, ← key,
-      inv_mul_cancel_left]
-  rw [map_one, mul_one, map_inv]
-  exact key'.symm
-
-theorem commPrime_impl (hℓ : ℓ.Prime) (hcop : Nat.Coprime ℓ ℓ') (V : Type) [AddCommGroup V]
-    (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.heckeT M H ℓ V (CohCarrier.heckeT M H ℓ' V F) =
-      CohCarrier.heckeT M H ℓ' V (CohCarrier.heckeT M H ℓ V F) :=
-  heckeT_comm_of_sameCosetsComm M H ℓ ℓ'
-    (sameCosetsComm_of_twoSided M H ℓ ℓ' hcop (twoSidedReduction_of_prime M H ℓ ℓ' hℓ hcop)) V F
-
 end CC3bPrime
 p2m_reactivate "P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm.HeckeFamily P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm"
 
 section DiamondDiamond
 
 variable (M : ℕ) (H : Subgroup (ZMod M)ˣ)
-
-theorem diamondRaw_diamondRaw (σ σ' : Gamma0 M) (V : Type) [AddCommGroup V]
-    (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.diamondRaw M H V σ (CohCarrier.diamondRaw M H V σ' F) = CohCarrier.diamondRaw M H V (σ' * σ) F := by
-  refine AddMonoidHom.ext fun g => ?_
-  show F (Additive.ofMul (CohCarrier.conjHom M H σ' (CohCarrier.conjHom M H σ g.toMul))) =
-    F (Additive.ofMul (CohCarrier.conjHom M H (σ' * σ) g.toMul))
-  congr 2
-  apply Subtype.ext
-  show (σ' : SL(2, ℤ)) * ((σ : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * (σ : SL(2, ℤ))⁻¹) * (σ' : SL(2, ℤ))⁻¹ =
-    ((σ' * σ : Gamma0 M) : SL(2, ℤ)) * (g.toMul : SL(2, ℤ)) * ((σ' * σ : Gamma0 M) : SL(2, ℤ))⁻¹
-  rw [Subgroup.coe_mul]
-  group
-
-theorem commutator_mem_GammaH (σ σ' : Gamma0 M) :
-    ((σ * σ' : Gamma0 M) : SL(2, ℤ)) * ((σ' * σ : Gamma0 M) : SL(2, ℤ))⁻¹ ∈ CohCarrier.GammaH M H := by
-  refine CohCarrier.mem_GammaH_iff.mpr ⟨(σ * σ' * (σ' * σ)⁻¹).2, ?_⟩
-  have e : CohCarrier.gamma0Units M ⟨((σ * σ' : Gamma0 M) : SL(2, ℤ)) * ((σ' * σ : Gamma0 M) : SL(2, ℤ))⁻¹,
-      (σ * σ' * (σ' * σ)⁻¹).2⟩ = CohCarrier.gamma0Units M (σ * σ' * (σ' * σ)⁻¹) := rfl
-  rw [e, map_mul, map_inv, map_mul, map_mul, mul_comm (CohCarrier.gamma0Units M σ') (CohCarrier.gamma0Units M σ),
-    mul_inv_cancel]
-  exact H.one_mem
-
-theorem twoDiamonds_impl (σ σ' : Gamma0 M) (V : Type) [AddCommGroup V] (F : Additive ↥(CohCarrier.GammaH M H) →+ V) :
-    CohCarrier.diamondRaw M H V σ (CohCarrier.diamondRaw M H V σ' F) =
-      CohCarrier.diamondRaw M H V σ' (CohCarrier.diamondRaw M H V σ F) := by
-  rw [diamondRaw_diamondRaw, diamondRaw_diamondRaw]
-  exact diamondRaw_congr M H (σ * σ') (σ' * σ) (commutator_mem_GammaH M H σ' σ) V F
 
 end DiamondDiamond
 p2m_reactivate "P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm.HeckeFamily P2MW.S_CohCarrier_heckeT_diamondRaw_comm.IharaSolComm"

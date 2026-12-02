@@ -54,14 +54,6 @@ theorem comp_f_eq_zero (hN : x ∈ Module.annihilator R N) (n : ℕ) (e : Ext N 
   simp at this
   exact this
 
-theorem gL_injective (hx : IsSMulRegular M x) (hN : x ∈ Module.annihilator R N) (n : ℕ) :
-    Function.Injective (gL N M x n) := by
-  rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
-  intro e he
-  have he' : e.comp (Ext.mk₀ (M.smulShortComplex x).g) (add_zero n) = 0 := he
-  obtain ⟨e₁, rfl⟩ := Ext.covariant_sequence_exact₂ N hx.smulShortComplex_shortExact e he'
-  exact comp_f_eq_zero N M x hN n e₁
-
 theorem dL_surjective (hx : IsSMulRegular M x) (hN : x ∈ Module.annihilator R N) (n : ℕ) :
     Function.Surjective (dL N M x hx n) := by
   intro e

@@ -133,32 +133,6 @@ private theorem comp1_genericPoint_notMem_range_comp0 [IsIntegral (fibre (Γ := 
   haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
   not_surjective_of_crossing 𝔛 A hA ρ hρ _ (surjective_snd_of_mem_range _ _ h)
 
-theorem eq_of_specializes_comp0_genericPoint [IsIntegral (fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))]
-    (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))
-    (hz : z ⤳ (𝔛.comp A hA ρ hρ 0).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))) :
-    z = (𝔛.comp A hA ρ hρ 0).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 1
-  rcases 𝔛.comp_jointly_surjective A hA ρ hρ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · have hc : c ⤳ genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)) :=
-      (𝔛.comp A hA ρ hρ 0).isClosedEmbedding.isInducing.specializes_iff.mp hz
-    rw [(hc.antisymm (genericPoint_specializes c)).eq]
-  · exact absurd (hz.mem_closed (𝔛.comp A hA ρ hρ 1).isClosedEmbedding.isClosed_range ⟨c, rfl⟩)
-      (comp0_genericPoint_notMem_range_comp1 𝔛 A hA ρ hρ)
-
-theorem eq_of_specializes_comp1_genericPoint [IsIntegral (fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))]
-    (z : ↥(fibre (Γ := ΓM M H) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))
-    (hz : z ⤳ (𝔛.comp A hA ρ hρ 1).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)))) :
-    z = (𝔛.comp A hA ρ hρ 1).base (genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ))) := by
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 0
-  haveI := 𝔛.comp_isClosedImmersion A hA ρ hρ 1
-  rcases 𝔛.comp_jointly_surjective A hA ρ hρ z with ⟨c, rfl⟩ | ⟨c, rfl⟩
-  · exact absurd (hz.mem_closed (𝔛.comp A hA ρ hρ 0).isClosedEmbedding.isClosed_range ⟨c, rfl⟩)
-      (comp1_genericPoint_notMem_range_comp0 𝔛 A hA ρ hρ)
-  · have hc : c ⤳ genericPoint ↥(fibre (Γ := ΓN p M H hpM) (hj := hj) ((IsLocalRing.residue ↥A).comp ρ)) :=
-      (𝔛.comp A hA ρ hρ 1).isClosedEmbedding.isInducing.specializes_iff.mp hz
-    rw [(hc.antisymm (genericPoint_specializes c)).eq]
-
 end Engine
 
 section Local
@@ -233,12 +207,6 @@ theorem flat_fibreMapOfComp {A B : Type} [Field A] [Field B] (τA : R p →+* A)
     convert (inferInstance : Module.Flat A B)
   exact MorphismProperty.of_isPullback (isPullback_fibreMapOfComp Γ hj τA τB φ h).flip inferInstance
 
-theorem surjective_fibreMapOfComp {A B : Type} [Field A] [Field B] (τA : R p →+* A)
-    (τB : R p →+* B) (φ : A →+* B) (h : φ.comp τA = τB) :
-    Surjective (fibreMapOfComp Γ hj τA τB φ h) := by
-  haveI : Surjective (Spec.map (CommRingCat.ofHom φ)) := ⟨fun x => ⟨default, Subsingleton.elim _ _⟩⟩
-  exact MorphismProperty.of_isPullback (isPullback_fibreMapOfComp Γ hj τA τB φ h).flip inferInstance
-
 variable {O : Type} [CommRing O] [IsLocalRing O] (ρO : R p →+* O)
   (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
   {κ : Type} [Field κ] [CharP κ p] (toκ : O →+* κ) {toκ' : R p →+* κ} (hto : toκ.comp ρO = toκ')
@@ -264,31 +232,6 @@ theorem bcMap_eq_comp [Fact p.Prime] :
   subst hto
   rw [bcMap_eq_fibreMapOfComp, bcMap_eq_fibreMapOfComp,
     fibreMapOfComp_comp (χ := toκ) (hχ := rfl) (e := RingHom.ext fun _ => rfl)]
-
-include hϖ in
-
-theorem exists_bcMap_residue_eq (y : ↥(XO Γ hj ρO))
-    (hy : y ∉ (XO.toBase Γ hj ρO) ⁻¹ᵁ (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens)) :
-    ∃ y₀, (bcMap Γ hj ρO (IsLocalRing.residue O) rfl).base y₀ = y := by
-  set s := (XO.toBase Γ hj ρO).base y with hs
-  have hps : ((p : ℕ) : O) ∈ s.asIdeal := by
-    by_contra h
-    exact hy h
-  have hsm : s = IsLocalRing.closedPoint O := by
-    apply PrimeSpectrum.ext
-    have hle : IsLocalRing.maximalIdeal O ≤ s.asIdeal := by
-      rw [hϖ, Ideal.span_singleton_le_iff_mem]
-      exact hps
-    exact ((IsLocalRing.maximalIdeal.isMaximal O).eq_of_le s.isPrime.ne_top hle).symm
-  have hpt : (Spec.map (CommRingCat.ofHom (IsLocalRing.residue O))).base
-      (IsLocalRing.closedPoint (IsLocalRing.ResidueField O)) = s := by
-    rw [hsm]
-    exact IsLocalRing.comap_closedPoint (IsLocalRing.residue O)
-  rw [bcMap_eq_fibreMapOfComp]
-  obtain ⟨y₀, hy₀, -⟩ := Scheme.exists_preimage_of_isPullback
-    (isPullback_fibreMapOfComp Γ hj ρO ((IsLocalRing.residue O).comp ρO) (IsLocalRing.residue O) rfl) y
-    (IsLocalRing.closedPoint _) (by rw [hpt])
-  exact ⟨y₀, hy₀⟩
 
 end Local
 

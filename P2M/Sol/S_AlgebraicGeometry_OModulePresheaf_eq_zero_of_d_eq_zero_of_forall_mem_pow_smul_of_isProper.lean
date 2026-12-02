@@ -65,10 +65,6 @@ lemma inter_face_inf_le (σ : K.Idx 1) :
   · refine inf_le_left.trans ((K.inter_le (K.face σ 0) 0).trans (le_of_eq ?_))
     simp [Scheme.OrderedAffineCover.face_val]
 
-lemma res_congr_idx {s₁ s₂ : K.Idx 0} (e : s₁ = s₂) {W : P.Opens} (h₁ : W ≤ K.inter s₁)
-    (h₂ : W ≤ K.inter s₂) (z : F.cochain K 0) : F.res h₁ (z s₁) = F.res h₂ (z s₂) := by
-  subst e; rfl
-
 lemma res_face_eq_of_d_eq_zero (z : F.cochain K 0) (hz : F.d K 0 z = 0) (σ : K.Idx 1) :
     F.res (K.inter_le_inter_face σ 0) (z (K.face σ 0)) =
       F.res (K.inter_le_inter_face σ 1) (z (K.face σ 1)) := by

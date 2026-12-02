@@ -59,13 +59,6 @@ private theorem _root_.TorusBridgeAux.scalar_commute {n : Type*} [DecidableEq n]
 p2m_export "TorusBridgeAux" "scalar_commute"
 end TorusBridgeAux
 
-theorem TorusBridgeAux.exists_continuousMulEquiv_centralizer_of_eq {G : Type*} [Group G] [TopologicalSpace G]
-    [IsTopologicalGroup G] {g g' : G} (h : g = g') :
-    ∃ C : Subgroup.centralizer ({g} : Set G) ≃ₜ* Subgroup.centralizer ({g'} : Set G),
-      ∀ x, ((C x : Subgroup.centralizer ({g'} : Set G)) : G) = (x : G) := by
-  subst h
-  exact ⟨ContinuousMulEquiv.refl _, fun _ => rfl⟩
-
 namespace TorusBridge
 
 open AutomorphicForm NumberField.AdelicLevel
@@ -87,12 +80,6 @@ def φ : (AutomorphicForm.AdelicGL2 (𝓞 L) L) ≃* (GL (Fin 2) (L ⊗[K] Adele
 
 theorem φ_apply (g : (AutomorphicForm.AdelicGL2 (𝓞 L) L)) :
     φ K L g = Matrix.GeneralLinearGroup.map (AutomorphicForm.baseChangeEquiv K L).symm.toRingHom g := rfl
-
-theorem φ_symm_apply (g : (GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K))) :
-    (φ K L).symm g = Matrix.GeneralLinearGroup.map (AutomorphicForm.baseChangeEquiv K L).toRingHom g := rfl
-
-theorem bc_eq : AutomorphicForm.baseChangeGL K L =
-    Matrix.GeneralLinearGroup.map (AutomorphicForm.baseChangeEquiv K L).toRingHom := rfl
 
 theorem continuous_φ : Continuous (φ K L) := by
   haveI := AutomorphicForm.isTopologicalRing_tensor K L (AdeleRing (𝓞 K) K)
@@ -122,11 +109,6 @@ theorem φ_globalPoints (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (δ : 
   calc (φ K L).symm (φ K L (AutomorphicForm.globalPoints (𝓞 L) L δ))
       = AutomorphicForm.globalPoints (𝓞 L) L δ := (φ K L).symm_apply_apply _
     _ = _ := h.symm
-
-theorem φ_symm_toTensorGL (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (g : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
-    (φ K L).symm (AutomorphicForm.toTensorGL K L (AdeleRing (𝓞 K) K) g) =
-      Matrix.GeneralLinearGroup.map (M4aHerbrand.GenuineDescent.genuineBaseChange K L).β g := by
-  exact (AutomorphicForm.map_genuineRingEquiv_sigmaGL_and_toTensorGL_and_includeLeft K L D).2.1 g
 
 theorem normString_eq_sigmaNormPow (A : Type) [CommRing A] [Algebra K A] [FiniteDimensional K L] (τ : L ≃ₐ[K] L)
     (δ : GL (Fin 2) (L ⊗[K] A)) :

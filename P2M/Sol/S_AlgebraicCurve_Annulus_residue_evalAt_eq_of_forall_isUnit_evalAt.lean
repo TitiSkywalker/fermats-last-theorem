@@ -69,20 +69,6 @@ theorem ord_prod_zpow (P : Place L F) {ι : Type*} (t : Finset ι) (u : ι → F
     refine ⟨by rw [Finset.prod_insert hit]; exact mul_ne_zero hi0 hne, ?_⟩
     rw [Finset.prod_insert hit, Finset.sum_insert hit, P.ord_mul hi0 hne, hord, P.ord_zpow]
 
-theorem ord_eq_zero_of_evalAt_ne_zero (P : Place L F) {f : F} (hf : f ∈ P.toValuationSubring)
-    (h : P.evalAt f ≠ 0) : f ≠ 0 ∧ P.ord f = 0 := by
-  have hf0 : f ≠ 0 := by
-    rintro rfl
-    apply h
-    rw [P.evalAt_of_mem (zero_mem _)]
-    rw [show (⟨(0 : F), zero_mem _⟩ : P.toValuationSubring) = 0 from Subtype.ext rfl, map_zero,
-      ← map_zero (algebraMap L P.ResidueField), P.residueInv_algebraMap]
-  refine ⟨hf0, ?_⟩
-  have hnn := ord_nonneg_of_mem_gen P hf hf0
-  rcases hnn.lt_or_eq with hpos | h0
-  · exact absurd (evalAt_eq_zero_of_ord_pos P hf0 hpos) h
-  · exact h0.symm
-
 theorem prod_zpow_eq_zpow_sum {Γ : Type*} [CommGroupWithZero Γ] {x : Γ} (hx : x ≠ 0) {ι : Type*}
     (t : Finset ι) (e : ι → ℤ) : ∏ i ∈ t, x ^ e i = x ^ ∑ i ∈ t, e i := by
   induction t using Finset.induction_on with
@@ -94,11 +80,6 @@ end Generic
 section AnnulusHelpers
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-
-theorem param_ne_zero_and_ord (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) :
-    An.param ≠ 0 ∧ P.ord An.param = 0 := by
-  obtain ⟨-, hz, -, hz0, -⟩ := An.mem_dom P hP
-  exact ord_eq_zero_of_evalAt_ne_zero P hz hz0
 
 theorem param_sub_ne_zero (An : Annulus A F) {Q : Place L F} (hQ : Q ∈ An.dom) :
     An.param - algebraMap L F (Q.evalAt An.param) ≠ 0 := by

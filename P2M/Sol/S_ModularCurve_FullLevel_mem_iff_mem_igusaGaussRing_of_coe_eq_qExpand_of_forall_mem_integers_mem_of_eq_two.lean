@@ -57,17 +57,6 @@ theorem coeffMap_subtype_ne_zero {x : LaurentSeries A}
   have hx0 : x = 0 := coeffMap_subtype_injective A (by rw [h, map_zero])
   rw [hx0, map_zero]
 
-theorem ne_zero_of_residue_ne_zero {x : LaurentSeries A}
-    (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) : x ≠ 0 := by
-  rintro rfl
-  exact hx (map_zero _)
-
-theorem residue_mul_ne_zero {x y : LaurentSeries A}
-    (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) (hy : coeffMap (IsLocalRing.residue A) y ≠ 0) :
-    coeffMap (IsLocalRing.residue A) (x * y) ≠ 0 := by
-  rw [map_mul]
-  exact mul_ne_zero hx hy
-
 theorem coeffMap_C {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (r : R) :
     coeffMap f (HahnSeries.C r) = HahnSeries.C (f r) :=
   HahnSeries.map_C r f
@@ -91,11 +80,6 @@ end Coeff
 section ConstantAction
 
 variable (L : Type*) [Field L]
-
-theorem coe_smul_eq_C_mul (F : IntermediateField L (LaurentSeries L)) (c : L) (x : F) :
-    ((c • x : F) : LaurentSeries L) = HahnSeries.C c * (x : LaurentSeries L) := by
-  rw [@Algebra.smul_def L F _ _ (SubalgebraClass.toAlgebra F), MulMemClass.coe_mul,
-    SubalgebraClass.coe_algebraMap, algebraMap_eq_C]
 
 theorem coe_algebraMap_eq_C (F : IntermediateField L (LaurentSeries L)) (c : L) :
     ((algebraMap L F c : F) : LaurentSeries L) = HahnSeries.C c := by

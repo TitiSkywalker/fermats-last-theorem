@@ -38,8 +38,6 @@ abbrev A : Type := AdeleRing (𝓞 ℚ) ℚ
 def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v => (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = ofReal r := rfl
-
 def liftR : GL (Fin 3) ℝ →* GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Units.map (ofRealHom.mapMatrix (m := Fin 3)).toMonoidHom
 

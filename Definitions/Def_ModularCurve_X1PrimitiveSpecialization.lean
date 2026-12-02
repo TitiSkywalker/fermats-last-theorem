@@ -17,11 +17,6 @@ def primitiveReps (M₀ q c : ℕ) : Finset ℕ :=
   (Finset.range (M₀ * q ^ c)).filter
     (fun d => Nat.Coprime d (M₀ * q ^ c) ∧ d ≡ 1 [MOD M₀ * q ^ (c - 1)])
 
-theorem mem_primitiveReps {M₀ q c d : ℕ} :
-    d ∈ primitiveReps M₀ q c ↔
-      d < M₀ * q ^ c ∧ Nat.Coprime d (M₀ * q ^ c) ∧ d ≡ 1 [MOD M₀ * q ^ (c - 1)] := by
-  rw [primitiveReps, Finset.mem_filter, Finset.mem_range]
-
 variable (M : ℕ)
 
 def normFreeEnd (S : Finset ℕ) : JOne M →+ JOne M where
@@ -39,14 +34,6 @@ theorem normFreeEnd_apply (S : Finset ℕ) (x : JOne M) :
 
 def primitivePart (M₀ q c : ℕ) : AddSubgroup (JOne (M₀ * q ^ c)) :=
   (normFreeEnd (M₀ * q ^ c) (primitiveReps M₀ q c)).range
-
-theorem mem_primitivePart {M₀ q c : ℕ} {y : JOne (M₀ * q ^ c)} :
-    y ∈ primitivePart M₀ q c ↔ ∃ x, normFreeEnd (M₀ * q ^ c) (primitiveReps M₀ q c) x = y :=
-  AddMonoidHom.mem_range
-
-theorem normFreeEnd_mem_primitivePart {M₀ q c : ℕ} (x : JOne (M₀ * q ^ c)) :
-    normFreeEnd (M₀ * q ^ c) (primitiveReps M₀ q c) x ∈ primitivePart M₀ q c :=
-  ⟨x, rfl⟩
 
 end NormFree
 

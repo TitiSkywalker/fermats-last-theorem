@@ -30,12 +30,6 @@ theorem redFst_frickeInvolutionBar_smul' (P : PlaceSpecialization A q 1 data hKr
   show P.sp _ = P.sp _
   rw [ModularCurve.restrictAlong_heckeAlphaBar_frickeInvolutionBar_smul]
 
-theorem redSnd_frickeInvolutionBar_smul' (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) :
-    P.redSnd (frickeInvolutionBar (1 * q) • W) = P.redFst W := by
-  show P.sp _ = P.sp _
-  rw [ModularCurve.restrictAlong_heckeBetaBar_frickeInvolutionBar_smul]
-
 end ModularCurve.PlaceSpecialization
 
 open _root_.ModularCurve.PlaceSpecialization _root_.P2MW.S_ModularCurve_PlaceSpecialization_redFst_frickeInvolutionBar_smul.ModularCurve.PlaceSpecialization in

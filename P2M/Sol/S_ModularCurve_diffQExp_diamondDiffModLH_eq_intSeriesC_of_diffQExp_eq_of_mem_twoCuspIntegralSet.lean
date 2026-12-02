@@ -160,11 +160,6 @@ theorem thetaL_coeff (f : LaurentSeries K) (n : ℤ) : (thetaL K f).coeff n = (n
     LaurentSeries.hasseDeriv_coeff, show n - 1 + ((1 : ℕ) : ℤ) = n by push_cast; ring,
     Ring.choose_one_right, zsmul_eq_mul]
 
-theorem thetaL_map {R S : Type*} [Field R] [Field S] (g : R →+* S) (f : LaurentSeries R) :
-    (thetaL R f).map g = thetaL S (f.map g) := by
-  ext n
-  simp only [HahnSeries.map_coeff, thetaL_coeff, map_mul, map_intCast]
-
 theorem qEuler_eq_thetaL (f : LaurentSeries K) : qEuler K f = thetaL K f := by
   ext n
   rw [qEuler_coeff, thetaL_coeff]

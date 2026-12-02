@@ -36,14 +36,6 @@ theorem witt_map_frobenius {R : Type u} {S : Type v} [CommRing R] [CommRing S] (
     funext (WittVector.map_coeff g _)]
   rw [RingHom.ext_int ((g : R →+* S).comp (algebraMap ℤ R)) (algebraMap ℤ S), MvPolynomial.aeval_eq_eval₂Hom]
 
-theorem ghostComponent_eq_of_coeff_eq {R : Type u} [CommRing R] (n : ℕ) (x y : WittVector p R)
-    (h : ∀ i ≤ n, x.coeff i = y.coeff i) :
-    WittVector.ghostComponent n x = WittVector.ghostComponent n y := by
-  rw [WittVector.ghostComponent_apply, WittVector.ghostComponent_apply, aeval_wittPolynomial,
-    aeval_wittPolynomial]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  rw [h i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))]
-
 theorem eq_of_forall_ghostComponent_eq {R : Type u} [CommRing R] (hpnz : (p : R) ∈ nonZeroDivisors R)
     (x y : WittVector p R) (h : ∀ k, WittVector.ghostComponent k x = WittVector.ghostComponent k y) :
     x = y := by
@@ -165,30 +157,6 @@ def linMap (Φ : MvFormalGroup d R) [Φ.IsComm] (m : ℕ) :
 
 def XPt (Φ : MvFormalGroup d R) : SeriesPoint Φ (Fin d) := ⟨fun i => X i, fun i => constantCoeff_X i⟩
 
-def inlPt (Φ : MvFormalGroup d R) : SeriesPoint Φ (Fin d ⊕ Fin d) :=
-  ⟨fun l => X (Sum.inl l), fun _ => constantCoeff_X _⟩
-
-def inrPt (Φ : MvFormalGroup d R) : SeriesPoint Φ (Fin d ⊕ Fin d) :=
-  ⟨fun l => X (Sum.inr l), fun _ => constantCoeff_X _⟩
-
-theorem val_inlPt_add_inrPt : (inlPt Φ + inrPt Φ).val = Φ.toPowerSeries := by
-  rw [SeriesPoint.val_add]
-  funext j
-  have hX : Sum.elim (inlPt Φ).val (inrPt Φ).val =
-      fun s => (X s : MvPowerSeries (Fin d ⊕ Fin d) R) := by
-    funext s
-    rcases s with l | l <;> rfl
-  rw [hX]
-  exact congrFun subst_self _
-
-theorem prod_X_pow_eq_monomial {σ : Type*} (e : σ →₀ ℕ) :
-    (e.prod fun s k => (X s : MvPowerSeries σ R) ^ k) = monomial e 1 := by
-  have h := monomial_eq e (fun _ : σ => (1 : R))
-  have h1 : (e.prod fun _ n => (1 : R) ^ n) = 1 := by simp [Finsupp.prod]
-  rw [h1] at h
-  rw [h]
-  exact Finsupp.prod_congr fun s _ => by rw [one_smul]
-
 end Generic
 
 section Section
@@ -256,17 +224,6 @@ theorem presPi_wX : presPi f (wX (p := p) hu0) = XPt Φ := by
   refine SeriesPoint.ext (funext fun i => ?_)
   exact hu i
 
-def wOf {τ : Type v} (a : SeriesPoint Φ τ) : Fin d → WittLaw.seriesPoint p R τ := fun l =>
-  WittLaw.substPt a.hasSubst_val a.constantCoeff_eq_zero (wX (p := p) hu0 l)
-
-include hu in
-
-theorem presPi_wOf {τ : Type v} (a : SeriesPoint Φ τ) : presPi f (wOf (p := p) hu0 a) = a := by
-  unfold wOf
-  rw [presPi_substPt, presPi_wX f hu0 hu]
-  refine SeriesPoint.ext (funext fun i => ?_)
-  exact subst_X a.hasSubst_val i
-
 end Section
 
 section HomEq
@@ -310,35 +267,6 @@ section Cartier
 
 variable (p : ℕ) [hp : Fact p.Prime] {B : Type u} [CommRing B]
   {Φ : MvFormalGroup 2 B} [Φ.IsComm] {Ψ : MvFormalGroup 2 B} [Ψ.IsComm]
-
-theorem iterate_verschiebungInt_map (ψ : Φ.Hom Ψ) (m : ℕ) (x : CartierModule p Φ) :
-    (⇑(verschiebungInt (p := p) (Φ := Ψ)))^[m] (map ψ x) =
-      map ψ ((⇑(verschiebungInt (p := p) (Φ := Φ)))^[m] x) := by
-  induction m generalizing x with
-  | zero => rfl
-  | succ m ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, map_verschiebungInt]
-
-theorem expansion_map (ψ : Φ.Hom Ψ)
-    (f : Fin 2 → CartierModule p Φ) (c : ℕ → Fin 2 → Fin 2 → B) (h : ℕ → Fin 2 → CartierModule p Φ)
-    (hexp : ∀ (N : ℕ) (i : Fin 2), frobenius (f i) =
-      (∑ m ∈ Finset.range N, (⇑(verschiebungInt (p := p) (Φ := Φ)))^[m]
-          (∑ l : Fin 2, homothety (c m i l) (f l))) +
-        (⇑(verschiebungInt (p := p) (Φ := Φ)))^[N] (h N i)) :
-    ∀ (i : Fin 2) (N : ℕ), ∃ h' : CartierModule p Ψ,
-      frobenius (map ψ (f i)) =
-        (∑ m : Fin N, (⇑(verschiebungInt (p := p) (Φ := Ψ)))^[(m : ℕ)]
-          (∑ k : Fin 2, homothety (c m i k) (map ψ (f k)))) +
-        (⇑(verschiebungInt (p := p) (Φ := Ψ)))^[N] h' := by
-  intro i N
-  refine ⟨map ψ (h N i), ?_⟩
-  rw [← CartierModule.map_frobenius, hexp N i, map_add, map_sum, ← iterate_verschiebungInt_map,
-    ← Finset.sum_range (fun m => (⇑(verschiebungInt (p := p) (Φ := Ψ)))^[m]
-      (∑ k : Fin 2, homothety (c m i k) (map ψ (f k))))]
-  congr 1
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [← iterate_verschiebungInt_map, map_sum]
-  refine congrArg _ (Finset.sum_congr rfl fun k _ => ?_)
-  rw [map_homothety]
 
 variable [Algebra (PadicInt p) B]
 

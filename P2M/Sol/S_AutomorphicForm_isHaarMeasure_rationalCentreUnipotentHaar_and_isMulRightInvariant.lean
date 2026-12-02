@@ -45,9 +45,6 @@ theorem ratCentralHom_comm (a : Kˣ) (g : AdelicGL2 (𝓞 K) K) : ratCentralHom 
     (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) * Matrix.scalar (Fin 2) _
   exact (Matrix.scalar_commute _ (fun _ => Commute.all _ _) _).eq
 
-theorem mem_of (a : Kˣ) (y : AdeleRing (𝓞 K) K) : ratCentralHom K a * unipotentGL2 y ∈ rationalCentreUnipotent K :=
-  Subgroup.mul_mem_sup ⟨a, rfl⟩ ⟨Multiplicative.ofAdd y, rfl⟩
-
 theorem exists_eq (h : AdelicGL2 (𝓞 K) K) (hh : h ∈ rationalCentreUnipotent K) :
     ∃ (a : Kˣ) (y : AdeleRing (𝓞 K) K), h = ratCentralHom K a * unipotentGL2 y := by
   rw [rationalCentreUnipotent, Subgroup.sup_eq_closure] at hh
@@ -96,9 +93,6 @@ theorem continuous_toAdelicUnipotent : Continuous (toAdelicUnipotent K) :=
 def sheet (a : Kˣ) (n : adelicUnipotent K) : rationalCentreUnipotent K :=
   ⟨globalPoints (𝓞 K) K (Units.map (Matrix.scalar (Fin 2) : K →+* Matrix (Fin 2) (Fin 2) K).toMonoidHom a) *
     (n : AdelicGL2 (𝓞 K) K), Subgroup.mul_mem_sup ⟨a, rfl⟩ n.2⟩
-
-theorem sheet_coe (a : Kˣ) (n : adelicUnipotent K) :
-    ((sheet K a n : rationalCentreUnipotent K) : AdelicGL2 (𝓞 K) K) = ratCentralHom K a * (n : AdelicGL2 (𝓞 K) K) := rfl
 
 theorem continuous_sheet (a : Kˣ) : Continuous (sheet K a) :=
   (continuous_const.mul continuous_subtype_val).subtype_mk _
@@ -183,9 +177,6 @@ theorem sheet_entries (a : Kˣ) (y : AdeleRing (𝓞 K) K) :
     simp
 
 def chart (a : Kˣ) (y : AdeleRing (𝓞 K) K) : rationalCentreUnipotent K := sheet K a (toAdelicUnipotent K y)
-
-theorem chart_coe (a : Kˣ) (y : AdeleRing (𝓞 K) K) :
-    ((chart K a y : rationalCentreUnipotent K) : AdelicGL2 (𝓞 K) K) = ratCentralHom K a * unipotentGL2 y := rfl
 
 theorem continuous_chart (a : Kˣ) : Continuous (chart K a) :=
   (continuous_sheet K a).comp (continuous_toAdelicUnipotent K)

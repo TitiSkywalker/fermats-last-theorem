@@ -62,16 +62,6 @@ theorem mul_comm_of_mem_centralizer {γ : GL (Fin 2) A} (hγ : AutomorphicForm.I
       (q * g 1 0) * a3
   · linear_combination (Y 0 1) * a2 + (p * g 1 0) * b1 - (X 0 1) * b2 - (q * g 1 0) * a1
 
-theorem isRegularSemisimple_map {B : Type*} [CommRing B] (f : A →+* B) {γ : GL (Fin 2) A}
-    (hγ : AutomorphicForm.IsRegularSemisimple γ) :
-    AutomorphicForm.IsRegularSemisimple (Matrix.GeneralLinearGroup.map (n := Fin 2) f γ) := by
-  unfold AutomorphicForm.IsRegularSemisimple at hγ ⊢
-  have hval : ((Matrix.GeneralLinearGroup.map (n := Fin 2) f γ : GL (Fin 2) B) :
-      Matrix (Fin 2) (Fin 2) B) = f.mapMatrix (γ : Matrix (Fin 2) (Fin 2) A) := rfl
-  rw [hval, ← RingHom.map_det, RingHom.mapMatrix_apply, ← AddMonoidHom.map_trace]
-  have h := hγ.map f
-  rwa [map_sub, map_pow, map_mul, map_ofNat] at h
-
 end Algebra
 
 section Twist
@@ -556,9 +546,6 @@ theorem avg_mul [τ.IsMulRightInvariant] (ψ : G → ℝ) (t₀ : T) (x : G) :
     funext t
     simp only [Subgroup.coe_mul, mul_assoc]
   rw [this, integral_mul_right_eq_self (fun s : T => ψ ((s : G) * x)) t₀]
-
-theorem avg_nonneg {ψ : G → ℝ} (hψ : ∀ x, 0 ≤ ψ x) (x : G) : 0 ≤ avg T τ ψ x :=
-  integral_nonneg fun _ => hψ _
 
 theorem avg_pos [LocallyCompactSpace G] (hT : IsClosed (T : Set G)) [τ.IsOpenPosMeasure]
     [IsFiniteMeasureOnCompacts τ] {ψ : G → ℝ} (hψc : Continuous ψ)

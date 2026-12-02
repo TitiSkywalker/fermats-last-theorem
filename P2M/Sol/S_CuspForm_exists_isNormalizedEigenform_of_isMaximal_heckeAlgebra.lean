@@ -82,13 +82,6 @@ theorem apply_eq_eigenCharC_smul (S : Set ℕ) {f : S2 M} (hf : f.IsNormalizedEi
     (t : CuspForm.heckeAlgebra M 2 S) : (t : Module.End ℂ (S2 M)) f = eigenCharC S hf t • f :=
   apply_eq_eigenScalar_smul S hf t
 
-theorem eigenCharC_T (S : Set ℕ) {f : S2 M} (hf : f.IsNormalizedEigenform)
-    {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓM : ¬ ℓ ∣ M) (hℓS : ℓ ∉ S) :
-    eigenCharC S hf (CuspForm.heckeAlgebra.T hℓ hℓM hℓS) = ModularFormClass.qCoeff f ℓ := by
-  apply eigenScalar_eq_of_apply_eq_smul S hf
-  rw [CuspForm.heckeAlgebra.coe_T]
-  exact (((CuspForm.isNormalizedEigenform_iff_heckeTLin f).mp hf).2 ℓ hℓ).1 hℓM
-
 theorem isIntegral_eigenCharC' (S : Set ℕ) {f : S2 M} (hf : f.IsNormalizedEigenform)
     (t : CuspForm.heckeAlgebra M 2 S) : IsIntegral ℤ (eigenCharC S hf t) := by
   haveI := CuspForm.moduleFinite_heckeAlgebra_two M S

@@ -47,9 +47,6 @@ def affineHomeo (c : (AdeleRing (𝓞 F) F)ˣ) (u₀ : AdeleRing (𝓞 F) F) :
     show Continuous fun v => ((c⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) * (v + -u₀)
     exact continuous_const.mul (continuous_id.add continuous_const)
 
-theorem affineHomeo_apply (c : (AdeleRing (𝓞 F) F)ˣ) (u₀ u : AdeleRing (𝓞 F) F) :
-    affineHomeo F c u₀ u = (c : AdeleRing (𝓞 F) F) * u + u₀ := rfl
-
 theorem measurePreserving_mul_principal (a : Fˣ) :
     MeasurePreserving (fun u : AdeleRing (𝓞 F) F =>
       ((Units.map (algebraMap F (AdeleRing (𝓞 F) F)).toMonoidHom a : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) * u)

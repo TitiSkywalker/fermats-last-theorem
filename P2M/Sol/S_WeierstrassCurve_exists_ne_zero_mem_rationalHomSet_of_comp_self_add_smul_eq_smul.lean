@@ -292,9 +292,6 @@ noncomputable def T (L : PeriodPair) (hL : L.DiscriminantNeZero) :
 theorem T_apply (L : PeriodPair) (hL : L.DiscriminantNeZero) (z : ℂ) : T L hL z = L.toPoint hL z :=
   rfl
 
-theorem T_surjective (L : PeriodPair) (hL : L.DiscriminantNeZero) : Function.Surjective (T L hL) :=
-  (PeriodPair.isUniformization_toPoint L hL).2.1
-
 theorem T_eq_zero_iff (L : PeriodPair) (hL : L.DiscriminantNeZero) {z : ℂ} :
     T L hL z = 0 ↔ z ∈ L.lattice :=
   ⟨(PeriodPair.isUniformization_toPoint L hL).2.2 z, fun h => L.toPoint_of_mem hL h⟩

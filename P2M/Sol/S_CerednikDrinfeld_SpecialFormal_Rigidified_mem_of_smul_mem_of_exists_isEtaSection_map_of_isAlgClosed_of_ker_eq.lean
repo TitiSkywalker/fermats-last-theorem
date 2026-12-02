@@ -60,13 +60,6 @@ theorem natL_of_eq {B B' : Type} [CommRing B] [CommRing B'] (j : Zp2 p →+* B) 
   subst hj
   exact CerednikDrinfeld.GradedCartierModuleData.IsCanonicalLMap.comp_eq_nMap_comp_of_isNilpotent p j φ hB hB' D hD D' hD' f hf L hL L' hL'
 
-theorem isHausdorff_of_isNilpotent {S : Type} [CommRing S] (hS : IsNilpotent ((p : ℕ) : S)) :
-    IsHausdorff (Ideal.span {((p : ℕ) : S)}) S := by
-  obtain ⟨N, hN⟩ := hS
-  refine ⟨fun x hx => ?_⟩
-  have := hx N
-  rwa [Ideal.span_singleton_pow, hN, Ideal.span_singleton_eq_bot.mpr rfl, Submodule.bot_smul, SModEq.bot] at this
-
 end PDivAsm
 
 open PDivAsm CerednikDrinfeld.GradedCartierModuleData MvFormalGroup MvFormalGroup.CartierModule in

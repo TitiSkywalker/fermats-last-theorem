@@ -31,13 +31,6 @@ theorem colOrth_iff (o : Matrix (Fin 3) (Fin 3) ℝ) : ColOrth o ↔ o.transpose
     have := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M i j) h
     simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using this
 
-theorem det_ne_zero_of_colOrth (o : Matrix (Fin 3) (Fin 3) ℝ) (h : ColOrth o) : o.det ≠ 0 := by
-  have h1 := congrArg Matrix.det ((colOrth_iff o).mp h)
-  rw [Matrix.det_mul, Matrix.det_transpose, Matrix.det_one] at h1
-  intro h0
-  rw [h0, mul_zero] at h1
-  exact zero_ne_one h1
-
 theorem colOrth_mul (o H : Matrix (Fin 3) (Fin 3) ℝ) (ho : ColOrth o) (hH : ColOrth H) : ColOrth (o * H) := by
   rw [colOrth_iff] at ho hH ⊢
   calc (o * H).transpose * (o * H) = H.transpose * (o.transpose * o) * H := by
@@ -109,14 +102,9 @@ theorem HH_col (j : Fin 3) (w : Fin 3 → ℝ) (hw : (∑ t : Fin 3, w t ^ 2) = 
       field_simp
       ring
 
-theorem HH_det_ne_zero (j : Fin 3) (w : Fin 3 → ℝ) (hw : (∑ t : Fin 3, w t ^ 2) = 1) : (HH j w).det ≠ 0 :=
-  det_ne_zero_of_colOrth _ (HH_colOrth j w hw)
-
 abbrev R3 := MvPolynomial (Fin 3) ℂ
 
 def Lsub (o : Fin 3 → Fin 3 → ℝ) : Fin 3 → R3 := fun i => ∑ c : Fin 3, C ((o i c : ℝ) : ℂ) * X c
-
-def qo (o : Fin 3 → Fin 3 → ℝ) (p : R3) : R3 := aeval (Lsub o) p
 
 theorem pderiv_Lsub (o : Fin 3 → Fin 3 → ℝ) (b i : Fin 3) : pderiv b (Lsub o i) = C ((o i b : ℝ) : ℂ) := by
   unfold Lsub
@@ -536,16 +524,6 @@ theorem min02 : min (0 : Fin 3) 2 = 0 := by decide
 theorem min20 : min (2 : Fin 3) 0 = 0 := by decide
 theorem min12 : min (1 : Fin 3) 2 = 1 := by decide
 theorem min21 : min (2 : Fin 3) 1 = 1 := by decide
-theorem lt01 : (0 : Fin 3) < 1 := by decide
-theorem lt02 : (0 : Fin 3) < 2 := by decide
-theorem lt12 : (1 : Fin 3) < 2 := by decide
-theorem nlt10 : ¬ (1 : Fin 3) < 0 := by decide
-theorem nlt20 : ¬ (2 : Fin 3) < 0 := by decide
-theorem nlt21 : ¬ (2 : Fin 3) < 1 := by decide
-theorem nlt00 : ¬ (0 : Fin 3) < 0 := by decide
-theorem nlt11 : ¬ (1 : Fin 3) < 1 := by decide
-theorem nlt22 : ¬ (2 : Fin 3) < 2 := by decide
-
 theorem rho0 : (![1, 0, -1] : Fin 3 → ℂ) 0 = 1 := rfl
 theorem rho1 : (![1, 0, -1] : Fin 3 → ℂ) 1 = 0 := rfl
 theorem rho2 : (![1, 0, -1] : Fin 3 → ℂ) 2 = -1 := rfl
@@ -571,21 +549,6 @@ def act (ν : Fin 3 → ℂ) (c d : Fin 3) (p : R9) : R9 :=
         else if i < m then -(MvPolynomial.X (m, c) * MvPolynomial.X (i, d))
         else (0 : MvPolynomial (Fin 3 × Fin 3) ℂ)) * MvPolynomial.X (m, j)) *
       MvPolynomial.pderiv (i, j) p
-
-def Mlt (ν : Fin 3 → ℂ) (c d : Fin 3) : R9 :=
-  ∑ a : Fin 3, MvPolynomial.C (ν a + (![1, 0, -1] : Fin 3 → ℂ) a) *
-      (MvPolynomial.X (a, c) * MvPolynomial.X (a, d))
-
-def Vf (c d i j : Fin 3) : R9 :=
-  ∑ m : Fin 3,
-    (if m < i then MvPolynomial.X (i, c) * MvPolynomial.X (m, d)
-      else if i < m then -(MvPolynomial.X (m, c) * MvPolynomial.X (i, d))
-      else (0 : MvPolynomial (Fin 3 × Fin 3) ℂ)) * MvPolynomial.X (m, j)
-
-def Dop (c d : Fin 3) (p : R9) : R9 :=
-  ∑ i : Fin 3, ∑ j : Fin 3, Vf c d i j * MvPolynomial.pderiv (i, j) p
-
-theorem act_eq (ν : Fin 3 → ℂ) (c d : Fin 3) (p : R9) : act ν c d p = Mlt ν c d * p + Dop c d p := rfl
 
 theorem Xi_diag (ν : Fin 3 → ℂ) (p : R3) (c : Fin 3) :
     Xi ν p c c = C (2 * (ν c + (![1, 0, -1] : Fin 3 → ℂ) c)) * p := by

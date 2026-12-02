@@ -98,11 +98,6 @@ theorem epi_of_fpqc {X Y : Scheme.{u}} {g : X ⟶ Y} (hg : Fpqc g) : Epi g := by
   obtain ⟨⟨h₁, h₂⟩, _⟩ := hg
   exact Flat.epi_of_flat_of_surjective g
 
-theorem epi_of_isPullback_specMap_of_field {κ : Type u} [Field κ] {K : Type u} [CommRing K] [Nontrivial K]
-    (r : κ →+* K) {X X₀ : Scheme.{u}} {fX : X ⟶ Spec (CommRingCat.of K)} {f₀ : X₀ ⟶ Spec (CommRingCat.of κ)}
-    {g : X ⟶ X₀} (hg : CategoryTheory.IsPullback g fX f₀ (Spec.map (CommRingCat.ofHom r))) : Epi g :=
-  epi_of_fpqc (fpqc_of_isPullback_specMap_of_field r hg)
-
 end Faithful
 
 section Descent

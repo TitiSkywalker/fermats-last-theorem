@@ -101,11 +101,6 @@ noncomputable def precomp : ((Modules.pullback p).obj M).ProjPresentation (p ≫
     rw [hc]
     exact key
 
-lemma precomp_σ (i : Fin (N + 1)) :
-    (precomp p 𝔓).σ i = ((pullbackPushforwardAdjunction p).unit.app M).app ⊤ (𝔓.σ i) := rfl
-
-lemma precomp_toProj : (precomp p 𝔓).toProj = p ≫ 𝔓.toProj := rfl
-
 end PresPre
 
 end AlgebraicGeometry.Scheme.Modules

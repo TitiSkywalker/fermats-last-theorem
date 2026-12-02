@@ -96,11 +96,6 @@ theorem sum_range_iterate_eq_algebraMap_trace (hgen : ∀ τ : L ≃ₐ[F] L, τ
 
 omit [FiniteDimensional F L] [IsGalois F L] in
 
-theorem ringHom_apply_algebraMap (x : F) : (σ : L →+* L) (algebraMap F L x) = algebraMap F L x :=
-  σ.commutes x
-
-omit [FiniteDimensional F L] [IsGalois F L] in
-
 theorem map_map_algebraMap (γ : GL (Fin 2) F) :
     Matrix.GeneralLinearGroup.map (σ : L →+* L) (Matrix.GeneralLinearGroup.map (algebraMap F L) γ) =
       Matrix.GeneralLinearGroup.map (algebraMap F L) γ := by

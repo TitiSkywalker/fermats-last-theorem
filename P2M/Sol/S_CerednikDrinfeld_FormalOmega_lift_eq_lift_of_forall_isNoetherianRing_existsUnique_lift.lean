@@ -66,11 +66,6 @@ def Src (ψ : Onr →ₐ[𝒪] B) (s : Finset B) : Subalgebra 𝒪 B := Algebra.
 theorem Src_mono (ψ : Onr →ₐ[𝒪] B) {s t : Finset B} (h : s ⊆ t) : Src ψ s ≤ Src ψ t :=
   Algebra.adjoin_mono (Set.union_subset_union_right _ (Finset.coe_subset.2 h))
 
-theorem map_Src [DecidableEq B] {B' : Type} [CommRing B'] [Algebra 𝒪 B'] [DecidableEq B'] (φ : B →ₐ[𝒪] B') (ψ : Onr →ₐ[𝒪] B) (s : Finset B) :
-    (Src ψ s).map φ = Src (φ.comp ψ) (s.image φ) := by
-  rw [Src, Src, AlgHom.map_adjoin, Set.image_union, ← Set.range_comp, Finset.coe_image]
-  rfl
-
 theorem restrictScalars_adjoin_range (ψ : Onr →ₐ[𝒪] B) (t : Finset B) :
     (Algebra.adjoin (↥ψ.range) (↑t : Set B)).restrictScalars 𝒪 = Src ψ t := by
   rw [Algebra.restrictScalars_adjoin, AlgHom.coe_range]

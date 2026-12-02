@@ -483,14 +483,6 @@ def unitsAway : Subgroup (Gt K L) where
     rw [map_inv]
     exact inv_mem_semiLocalIntegralSet v (hg v hv)
 
-theorem mem_unitsAway_iff (x : Gt K L) :
-    x ∈ unitsAway K L S ↔ ∀ v ∉ S, tensorPlace K L v x ∈ semiLocalIntegralSet K L v :=
-  Iff.rfl
-
-theorem fromLoc_mem_unitsAway (x : LocProd K L S) : fromLoc S x ∈ unitsAway K L S := fun v hv => by
-  rw [tensorPlace_fromLoc_of_not_mem S x hv]
-  exact one_mem_semiLocalIntegralSet K L v
-
 theorem isOpen_unitsAway : IsOpen (unitsAway K L S : Set (Gt K L)) := by
   refine Subgroup.isOpen_of_mem_nhds (unitsAway K L S) (g := 1) ?_
   have h1 : (fun x : Gt K L => glFin (𝓞 L) L (bcG x)) ⁻¹' unitFinSet L ⊆ (unitsAway K L S : Set (Gt K L)) := by
@@ -554,12 +546,6 @@ theorem isCompact_kerSet : IsCompact (kerSet K L S) := by
 end OpenKernel
 
 section More
-
-theorem mul_mem_semiLocalIntegralSet_iff_right (v : HeightOneSpectrum (𝓞 K)) {g h : Gsl K L v}
-    (hh : h ∈ semiLocalIntegralSet K L v) : g * h ∈ semiLocalIntegralSet K L v ↔ g ∈ semiLocalIntegralSet K L v := by
-  refine ⟨fun hgh => ?_, fun hg => mul_mem_semiLocalIntegralSet v hg hh⟩
-  have := mul_mem_semiLocalIntegralSet v hgh (inv_mem_semiLocalIntegralSet v hh)
-  rwa [mul_inv_cancel_right] at this
 
 theorem eventually_finComponent_mem (h : Gfin L) :
     ∀ᶠ w in cofinite, finComponent (𝓞 L) L w h ∈ localIntegralSet L w := by
@@ -661,14 +647,6 @@ theorem tensorPlace_tconj (v : HeightOneSpectrum (𝓞 K)) (x : Gt K L) :
       (tensorPlace K L v x)⁻¹ * tensorPlace K L v δ *
         sigmaGL K L (v.adicCompletion K) σ (tensorPlace K L v x) := by
   rw [tconj, map_mul, map_mul, map_inv, tensorPlace_sigmaGL]
-
-theorem tensorPlace_mem_Tv (t : Tad σ δ) (v : HeightOneSpectrum (𝓞 K)) : tensorPlace K L v (t : Gt K L) ∈ Tv σ δ v := by
-  have ht := (AutomorphicForm.mem_sigmaCentralizer_iff).1 t.2
-  rw [AutomorphicForm.mem_sigmaCentralizer_iff, ← tensorPlace_sigmaGL, ← map_inv, ← map_mul, ← map_mul, ht]
-
-theorem tensorArch_mem_Tarch (t : Tad σ δ) : tensorArch K L (t : Gt K L) ∈ Tarch σ δ := by
-  have ht := (AutomorphicForm.mem_sigmaCentralizer_iff).1 t.2
-  rw [AutomorphicForm.mem_sigmaCentralizer_iff, ← tensorArch_sigmaGL, ← map_inv, ← map_mul, ← map_mul, ht]
 
 theorem tensorArch_normString (σ : L ≃ₐ[K] L) (δ : Gt K L) :
     tensorArch K L (normString K L (AdeleRing (𝓞 K) K) σ δ) =

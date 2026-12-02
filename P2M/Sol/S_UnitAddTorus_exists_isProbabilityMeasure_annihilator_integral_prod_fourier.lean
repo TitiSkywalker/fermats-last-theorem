@@ -54,9 +54,6 @@ lemma chr_add {d : ℕ} (n : Fin d → ℤ) (θ θ' : Tor d) : chr n (θ + θ') 
   rw [chr_eq_toCircle, chr_eq_toCircle, chr_eq_toCircle, map_add, AddCircle.toCircle_add,
     Circle.coe_mul]
 
-lemma norm_chr {d : ℕ} (n : Fin d → ℤ) (θ : Tor d) : ‖chr n θ‖ = 1 := by
-  rw [chr_eq_toCircle]; simp
-
 lemma lin_single {d : ℕ} (n : Fin d → ℤ) (ψ : (Fin d → ℤ) →+ AddCircle (1 : ℝ)) :
     lin n (fun i => ψ (Pi.single i 1)) = ψ n := by
   classical

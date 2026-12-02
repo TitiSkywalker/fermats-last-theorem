@@ -141,27 +141,6 @@ open Polynomial Matrix
 
 variable {F : Type*} [Field F]
 
-theorem diag_ne_zero (γ : GL (Fin 2) F) (h10 : (γ : Matrix (Fin 2) (Fin 2) F) 1 0 = 0) :
-    (γ : Matrix (Fin 2) (Fin 2) F) 0 0 ≠ 0 ∧ (γ : Matrix (Fin 2) (Fin 2) F) 1 1 ≠ 0 := by
-  have hdet : (γ : Matrix (Fin 2) (Fin 2) F).det ≠ 0 := by
-    rw [← Matrix.GeneralLinearGroup.val_det_apply]
-    exact (Matrix.GeneralLinearGroup.det γ).ne_zero
-  rw [Matrix.det_fin_two, h10, mul_zero, sub_zero] at hdet
-  exact ⟨left_ne_zero_of_mul hdet, right_ne_zero_of_mul hdet⟩
-
-theorem charpoly_upper (γ : GL (Fin 2) F) (h10 : (γ : Matrix (Fin 2) (Fin 2) F) 1 0 = 0) :
-    (γ : Matrix (Fin 2) (Fin 2) F).charpoly =
-      (X - C ((γ : Matrix (Fin 2) (Fin 2) F) 0 0)) * (X - C ((γ : Matrix (Fin 2) (Fin 2) F) 1 1)) := by
-  rw [Matrix.charpoly_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two, h10, mul_zero, sub_zero, map_add,
-    map_mul]
-  ring
-
-theorem eq_of_mul_eq_sq {a b e : F} (h : (X - C a) * (X - C b) = (X - C e) * (X - C e)) : a = e ∧ b = e := by
-  have ha := congrArg (Polynomial.eval a) h
-  have hb := congrArg (Polynomial.eval b) h
-  simp only [eval_mul, eval_sub, eval_X, eval_C, sub_self, zero_mul, mul_zero] at ha hb
-  exact ⟨sub_eq_zero.mp (mul_self_eq_zero.mp ha.symm), sub_eq_zero.mp (mul_self_eq_zero.mp hb.symm)⟩
-
 theorem trace_det_of_charpoly_eq (M : Matrix (Fin 2) (Fin 2) F) (r₁ r₂ : F)
     (h : M.charpoly = (X - C r₁) * (X - C r₂)) : M.trace = r₁ + r₂ ∧ M.det = r₁ * r₂ := by
   have key : (X ^ 2 - C M.trace * X + C M.det : F[X]) = X ^ 2 - C (r₁ + r₂) * X + C (r₁ * r₂) := by
@@ -190,16 +169,6 @@ theorem coe_mul_scalar (γ : GL (Fin 2) F) (a : Fˣ) :
   rw [Units.val_mul]
   change (γ : Matrix (Fin 2) (Fin 2) F) * Matrix.scalar (Fin 2) (a : F) = _
   rw [Matrix.scalar_apply, ← smul_one_eq_diagonal, Matrix.mul_smul, Matrix.mul_one]
-
-theorem isCentralType_smul_iff {M : Matrix (Fin 2) (Fin 2) F} {a : F} (ha : a ≠ 0) :
-    IsCentralType (a • M) ↔ IsCentralType M := by
-  constructor
-  · rintro ⟨c, hc⟩
-    refine ⟨a⁻¹ * c, ?_⟩
-    have : M = a⁻¹ • (a • M) := by rw [smul_smul, inv_mul_cancel₀ ha, one_smul]
-    rw [this, hc, smul_smul]
-  · rintro ⟨c, hc⟩
-    exact ⟨a * c, by rw [hc, smul_smul]⟩
 
 theorem mul_scalar_mem_hyperbolicCell (γ : GL (Fin 2) F) (hγ : γ ∈ hyperbolicCell F) (a : Fˣ) :
     γ * Matrix.GeneralLinearGroup.scalar (Fin 2) a ∈ hyperbolicCell F := by

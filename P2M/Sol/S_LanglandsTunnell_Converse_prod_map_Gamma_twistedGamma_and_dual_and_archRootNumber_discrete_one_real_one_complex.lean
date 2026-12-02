@@ -70,9 +70,6 @@ theorem neg_one_pow_val_natCast_add_one (n : ℕ) :
   have h : ((n : ZMod 2) + 1) = ((n + 1 : ℕ) : ZMod 2) := by push_cast; rfl
   rw [h, ZMod.val_natCast, ← neg_one_pow_eq_pow_mod_two]
 
-theorem natAbs_neg_add_neg (a b : ℤ) : (-a + -b).natAbs = (a + b).natAbs := by
-  rw [← neg_add, Int.natAbs_neg]
-
 theorem natAbs_add_neg (a b : ℤ) : (a + -b).natAbs = (-a + b).natAbs := by
   rw [← Int.natAbs_neg, neg_add, neg_neg]
 

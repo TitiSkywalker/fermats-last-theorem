@@ -97,13 +97,6 @@ section ConjugationRingOfIntegers
 
 variable (E F : Type*) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F]
 
-theorem continuous_conjAct_of_continuous_numberField
-    [Algebra (AdeleRing (𝓞 E) E) (AdeleRing (𝓞 F) F)]
-    (hβ : Continuous (algebraMap (AdeleRing (𝓞 E) E) (AdeleRing (𝓞 F) F)))
-    (te : ((AdeleRing (𝓞 E) E) ⊗[E] F) ≃ₐ[AdeleRing (𝓞 E) E] AdeleRing (𝓞 F) F) (σ : F ≃ₐ[E] F) :
-    Continuous (conjAct (𝓞 E) E (𝓞 F) F te σ) :=
-  continuous_conjAct_of_continuous_of_free (𝓞 E) E (𝓞 F) F hβ te σ
-
 end ConjugationRingOfIntegers
 
 end M4aHerbrand.Bridge

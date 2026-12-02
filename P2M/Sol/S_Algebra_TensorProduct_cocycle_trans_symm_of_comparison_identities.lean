@@ -39,12 +39,6 @@ noncomputable def outL {B : Type u} [CommRing B] [Algebra S B] (g : B →ₐ[S] 
     ((IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''').comp (includeLeft : S' →ₐ[S] S' ⊗[S] (S' ⊗[S] S')))
     g fun _ _ => Commute.all _ _
 
-variable (S') in
-
-noncomputable def outR {B : Type u} [CommRing B] [Algebra S B] (g : B →ₐ[S] R''')
-    (w : S' →ₐ[S] S' ⊗[S] (S' ⊗[S] S')) : (B ⊗[S] S') →ₐ[S] R''' :=
-  Algebra.TensorProduct.lift g ((IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''').comp w) fun _ _ => Commute.all _ _
-
 lemma bT_tmul (ρ : R' →ₐ[S] R''') (w : S' →ₐ[S] S' ⊗[S] (S' ⊗[S] S'))
     (r : R') (t : S') :
     bT S' ρ w (r ⊗ₜ t) = ρ r * (IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''') (w t) := by
@@ -59,11 +53,6 @@ lemma outL_tmul {B : Type u} [CommRing B] [Algebra S B] (g : B →ₐ[S] R''')
     (s : S') (y : B) :
     outL S' g (s ⊗ₜ y) = (IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''') (s ⊗ₜ (1 : S' ⊗[S] S')) * g y := by
   simp [outL]
-
-lemma outR_tmul {B : Type u} [CommRing B] [Algebra S B] (g : B →ₐ[S] R''')
-    (w : S' →ₐ[S] S' ⊗[S] (S' ⊗[S] S')) (y : B) (u : S') :
-    outR S' g w (y ⊗ₜ u) = g y * (IsScalarTower.toAlgHom S (S' ⊗[S] (S' ⊗[S] S')) R''') (w u) := by
-  simp [outR]
 
 lemma outL_map_assoc (D : (S' ⊗[S] R') →ₐ[S] R''') (ψ : (R' ⊗[S] S') →ₐ[S] S' ⊗[S] R') :
     (outL S' D).comp ((Algebra.TensorProduct.map (AlgHom.id S S') ψ).comp

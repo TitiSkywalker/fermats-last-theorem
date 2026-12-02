@@ -60,26 +60,6 @@ theorem comm_apply_epsE (β : Module.End (ZMod N) V) (hβ : β ∈ Subalgebra.ce
   show (β * α a) (epsE α v₀ hv₀ 1) = (α a * β) (epsE α v₀ hv₀ 1)
   rw [hcomm]
 
-theorem cOf_mul (β₁ β₂ : Module.End (ZMod N) V) (h₁ : β₁ ∈ Subalgebra.centralizer (ZMod N) (Set.range α))
-    (h₂ : β₂ ∈ Subalgebra.centralizer (ZMod N) (Set.range α)) :
-    cOf α v₀ hv₀ (β₁ * β₂) = cOf α v₀ hv₀ β₂ * cOf α v₀ hv₀ β₁ := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, Module.End.mul_apply, ← epsE_cOf α v₀ hv₀ β₂, comm_apply_epsE α v₀ hv₀ β₁ h₁]
-
-theorem cOf_one : cOf α v₀ hv₀ 1 = 1 := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, epsE_one]; rfl
-
-theorem cOf_add (β₁ β₂ : Module.End (ZMod N) V) :
-    cOf α v₀ hv₀ (β₁ + β₂) = cOf α v₀ hv₀ β₁ + cOf α v₀ hv₀ β₂ := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, map_add, epsE_cOf, epsE_cOf]; rfl
-
-theorem cOf_smul (r : (ZMod N)) (β : Module.End (ZMod N) V) :
-    cOf α v₀ hv₀ (r • β) = r • cOf α v₀ hv₀ β := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, map_smul, epsE_cOf]; rfl
-
 noncomputable def βOf (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : Module.End (ZMod N) V :=
   (epsE α v₀ hv₀).toLinearMap ∘ₗ (LinearMap.mulRight (ZMod N) c) ∘ₗ (epsE α v₀ hv₀).symm.toLinearMap
 
@@ -195,18 +175,6 @@ include hμ_add in
 theorem μ'_add (h₁ h₂ : ℍ[ℚ, c, d]) (hh₁ : h₁ ∈ O) (hh₂ : h₂ ∈ O) :
     μ' O μ (h₁ + h₂) = μ' O μ h₁ + μ' O μ h₂ := by
   rw [μ'_of_mem O μ _ (O.add_mem hh₁ hh₂), μ'_of_mem O μ _ hh₁, μ'_of_mem O μ _ hh₂, ← hμ_add]; rfl
-
-include hμ_add in
-theorem μ'_sum {ι : Type} (s : Finset ι) (f : ι → ℍ[ℚ, c, d]) (hf : ∀ i ∈ s, f i ∈ O) :
-    μ' O μ (∑ i ∈ s, f i) = ∑ i ∈ s, μ' O μ (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [μ'_zero O μ hμ_add]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha,
-      μ'_add O μ hμ_add _ _ (hf a (Finset.mem_insert_self a s))
-        (O.sum_mem fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
 include hO hμ_mul in
 theorem μ'_mul (h₁ h₂ : ℍ[ℚ, c, d]) (hh₁ : h₁ ∈ O) (hh₂ : h₂ ∈ O) :

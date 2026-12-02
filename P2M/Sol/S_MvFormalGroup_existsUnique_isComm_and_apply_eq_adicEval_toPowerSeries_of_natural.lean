@@ -522,12 +522,6 @@ variable (R) in
 
 abbrev tX (N : ℕ) (s : σ) : TruncAlg σ R N := Ideal.Quotient.mk _ (MvPolynomial.X s)
 
-theorem mk_eq_mk_iff {N : ℕ} {f g : MvPolynomial σ R} :
-    Ideal.Quotient.mk (truncIdeal σ R N) f = Ideal.Quotient.mk _ g ↔
-      ∀ m : σ →₀ ℕ, m.degree < N → MvPolynomial.coeff m f = MvPolynomial.coeff m g := by
-  rw [Ideal.Quotient.eq, mem_truncIdeal]
-  simp only [MvPolynomial.coeff_sub, sub_eq_zero]
-
 theorem monomial_mem_truncIdeal {N : ℕ} {m : σ →₀ ℕ} (hm : N ≤ m.degree) (r : R) :
     MvPolynomial.monomial m r ∈ truncIdeal σ R N := fun n hn => by
   classical

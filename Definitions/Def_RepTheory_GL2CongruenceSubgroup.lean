@@ -291,12 +291,6 @@ theorem isOpen_coe_gl2CongruenceSubgroup (n : ℕ) :
     exact (IsUltrametricDist.isOpen_closedBall _ hradius).preimage
       (Units.continuous_coe_inv.matrix_elem i j)
 
-theorem isClopen_coe_gl2CongruenceSubgroup (n : ℕ) :
-    IsClopen ((gl2CongruenceSubgroup p n : Subgroup (GL (Fin 2) ℚ_[p])) :
-      Set (GL (Fin 2) ℚ_[p])) :=
-  ⟨Subgroup.isClosed_of_isOpen _ (isOpen_coe_gl2CongruenceSubgroup p n),
-    isOpen_coe_gl2CongruenceSubgroup p n⟩
-
 private theorem conj_entry_bound {ε : ℝ} {k a : GL (Fin 2) ℚ_[p]}
     (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) ℚ_[p]) i j‖ ≤ 1)
     (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) i j‖ ≤ 1)
@@ -338,17 +332,6 @@ theorem conj_mem_gl2CongruenceSubgroup {n : ℕ} {k g : GL (Fin 2) ℚ_[p]}
       rw [mul_inv_rev, mul_inv_rev, inv_inv, mul_assoc]
     rw [hrw]
     exact conj_entry_bound p hkentry hkinventry hg2 i j
-
-theorem normal_subgroupOf_gl2CongruenceSubgroup (n : ℕ) :
-    ((gl2CongruenceSubgroup p n).subgroupOf (gl2CongruenceSubgroup p 0)).Normal := by
-  constructor
-  intro h hh k
-  rw [Subgroup.mem_subgroupOf] at hh ⊢
-  have hcoe : ((k * h * k⁻¹ : gl2CongruenceSubgroup p 0) : GL (Fin 2) ℚ_[p])
-      = (k : GL (Fin 2) ℚ_[p]) * (h : GL (Fin 2) ℚ_[p]) * ((k : GL (Fin 2) ℚ_[p]))⁻¹ := by
-    rw [Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv]
-  rw [hcoe]
-  exact conj_mem_gl2CongruenceSubgroup p k.2 hh
 
 noncomputable def gl2UnipotentPadic (x : ℚ_[p]) : GL (Fin 2) ℚ_[p] :=
   ⟨!![1, x; 0, 1], !![1, -x; 0, 1], by
@@ -401,44 +384,6 @@ theorem gl2UnipotentPadic_mem_gl2CongruenceSubgroup {x : ℚ_[p]} {n : ℕ}
     · simpa using hx
     · simp
     · simp
-
-theorem gl2UnipotentPadic_ne_one {x : ℚ_[p]} (hx : x ≠ 0) : gl2UnipotentPadic p x ≠ 1 := by
-  intro h
-  have hcoe : ((gl2UnipotentPadic p x : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 1
-      = ((1 : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 1 := by rw [h]
-  rw [coe_gl2UnipotentPadic, Units.val_one] at hcoe
-  apply hx
-  calc x = (!![1, x; 0, 1] : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 1 := by simp
-    _ = (1 : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 1 := hcoe
-    _ = 0 := by rw [Matrix.one_apply_ne (by decide)]
-
-theorem gl2CongruenceSubgroup_ne_bot (n : ℕ) : gl2CongruenceSubgroup p n ≠ ⊥ := by
-  intro hbot
-  have hp0 : (p : ℚ_[p]) ≠ 0 :=
-    (Nat.cast_ne_zero (R := ℚ_[p])).mpr (Fact.out : p.Prime).ne_zero
-  have hxne : ((p : ℚ_[p]) ^ n) ≠ 0 := pow_ne_zero n hp0
-  have hnormeq : ‖(p : ℚ_[p]) ^ n‖ = (p : ℝ) ^ (-(n : ℤ)) := by
-    rw [norm_pow, Padic.norm_p, zpow_neg, zpow_natCast, inv_pow]
-  have hmem := gl2UnipotentPadic_mem_gl2CongruenceSubgroup p (n := n) (le_of_eq hnormeq)
-  rw [hbot, Subgroup.mem_bot] at hmem
-  exact gl2UnipotentPadic_ne_one p hxne hmem
-
-theorem gl2CongruenceSubgroup_one_lt_zero :
-    gl2CongruenceSubgroup p 1 < gl2CongruenceSubgroup p 0 := by
-  rw [SetLike.lt_iff_le_and_exists]
-  refine ⟨gl2CongruenceSubgroup_antitone p (Nat.zero_le 1), gl2UnipotentPadic p 1, ?_, ?_⟩
-  · refine gl2UnipotentPadic_mem_gl2CongruenceSubgroup p ?_
-    rw [norm_one]
-    norm_num
-  · intro hmem
-    rw [mem_gl2CongruenceSubgroup_iff] at hmem
-    have h1 := hmem.1 0 1
-    rw [coe_gl2UnipotentPadic] at h1
-    have heval : ((!![1, (1 : ℚ_[p]); 0, 1] : Matrix (Fin 2) (Fin 2) ℚ_[p]) - 1) 0 1 = 1 := by
-      simp [Matrix.sub_apply]
-    rw [heval, norm_one] at h1
-    have hlt : (p : ℝ) ^ (-((1 : ℕ) : ℤ)) < 1 := radius_lt_one p le_rfl
-    exact absurd h1 (not_le.mpr hlt)
 
 end CongruenceSubgroup
 
@@ -506,19 +451,6 @@ theorem exists_gl2CongruenceSubgroup_subset_of_mem_nhds_one
   apply hprod
   rw [Units.embedProduct_apply]
   exact Set.mk_mem_prod (hn _ hg.1).1 (hn _ hg.2).2
-
-theorem hasBasis_nhds_one_gl2CongruenceSubgroup :
-    (𝓝 (1 : GL (Fin 2) ℚ_[p])).HasBasis (fun _ : ℕ => True)
-      (fun n => (gl2CongruenceSubgroup p n : Set (GL (Fin 2) ℚ_[p]))) := by
-  constructor
-  intro t
-  constructor
-  · intro ht
-    obtain ⟨n, hn⟩ := exists_gl2CongruenceSubgroup_subset_of_mem_nhds_one p ht
-    exact ⟨n, trivial, hn⟩
-  · rintro ⟨n, -, hsub⟩
-    refine Filter.mem_of_superset ?_ hsub
-    exact (isOpen_coe_gl2CongruenceSubgroup p n).mem_nhds (Subgroup.one_mem _)
 
 instance nonarchimedeanGroup_gl2Padic : NonarchimedeanGroup (GL (Fin 2) ℚ_[p]) where
   is_nonarchimedean := by

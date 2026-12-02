@@ -319,9 +319,6 @@ theorem frobSet_subset (g : F ≃ₐ[ℚ] F) (p : ℕ) : frobSet F g p ⊆ overS
 theorem overSet_finite {p : ℕ} (hp : p.Prime) : (overSet F p).Finite :=
   finite_setOf_isMaximal_natCast_mem F hp
 
-theorem frobSet_finite (g : F ≃ₐ[ℚ] F) {p : ℕ} (hp : p.Prime) : (frobSet F g p).Finite :=
-  (overSet_finite F hp).subset (frobSet_subset F g p)
-
 theorem overSet_subset_orbit {p : ℕ} (hp : p.Prime) {P₀ : Ideal (𝓞 F)} (hP₀ : P₀ ∈ overSet F p) :
     overSet F p ⊆ MulAction.orbit (F ≃ₐ[ℚ] F) P₀ := by
   intro P hP

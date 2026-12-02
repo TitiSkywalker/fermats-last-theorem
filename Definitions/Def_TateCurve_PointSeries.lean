@@ -19,12 +19,6 @@ theorem nnnorm_one_sub_of_one_lt {x : K} (hx : 1 < ‖x‖₊) : ‖1 - x‖₊ 
   rw [sub_eq_add_neg, nnnorm_add_eq_max_of_nnnorm_ne_nnnorm h, nnnorm_neg, nnnorm_one]
   exact max_eq_right hx.le
 
-theorem one_sub_ne_zero_of_one_lt {x : K} (hx : 1 < ‖x‖₊) : (1 : K) - x ≠ 0 := by
-  intro h
-  rw [sub_eq_zero] at h
-  rw [← h, nnnorm_one] at hx
-  exact lt_irrefl 1 hx
-
 end Ultrametric
 
 section RationalFunctions
@@ -181,9 +175,6 @@ noncomputable def pointX : K := (∑' n : ℤ, xTerm q u n) - 2 * s₁ q
 noncomputable def pointY : K := (∑' n : ℤ, yTerm q u n) + s₁ q
 
 variable {q u}
-
-theorem nnnorm_s₁_le (hq : ‖q‖₊ < 1) : ‖s₁ q‖₊ ≤ ‖q‖₊ :=
-  nnnorm_coeffSum_le _ hq
 
 end PointSeries
 

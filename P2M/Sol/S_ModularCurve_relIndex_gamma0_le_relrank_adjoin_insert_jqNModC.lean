@@ -100,15 +100,6 @@ theorem jqModC_eq_jC : jqModC ℂ = jC := by
   rw [intSeriesC_eq_qC isIntegralQExp_DF]
   exact XD_ne_zero
 
-theorem XA_ne_zero : XA ≠ 0 := by
-  intro h
-  have : jqModC ℂ = 0 := by rw [jqModC_eq_jC, jC, h, zero_div]
-  have h1 := ModularCurve.coeff_jqModC_neg_one ℂ
-  rw [this, HahnSeries.coeff_zero] at h1
-  exact zero_ne_one h1
-
-theorem jC_ne_zero : jC ≠ 0 := div_ne_zero XA_ne_zero XD_ne_zero
-
 theorem jC_coeff_neg_one : jC.coeff (-1) = 1 := by
   rw [← jqModC_eq_jC]; exact ModularCurve.coeff_jqModC_neg_one ℂ
 
@@ -182,11 +173,6 @@ theorem nD_ne_zero (γ : SL(2, ℤ)) : nD N γ ≠ 0 := by
   intro h; have := nD_cast N γ; rw [h] at this; have := hD_pos N γ; omega
 theorem nB_lt_nD (γ : SL(2, ℤ)) : nB N γ < nD N γ := by
   have h1 := nB_cast N γ; have h2 := nD_cast N γ; have := hB_lt N γ; omega
-theorem nA_mul_nD (γ : SL(2, ℤ)) : nA N γ * nD N γ = N := by
-  have h1 := nA_cast N γ; have h2 := nD_cast N γ; have := hA_mul_hD N γ
-  have : ((nA N γ * nD N γ : ℕ) : ℤ) = N := by push_cast; rw [h1, h2, this]
-  exact_mod_cast this
-
 theorem mul_inv_mem_Gamma0_of_hermite_eq {γ₁ γ₂ : SL(2, ℤ)} (ha : hA N γ₁ = hA N γ₂)
     (hb : hB N γ₁ = hB N γ₂) (hd : hD N γ₁ = hD N γ₂) : γ₂ * γ₁⁻¹ ∈ Gamma0 N := by
 
@@ -380,9 +366,6 @@ theorem twist_apply (x : ℝ) (F : ModularForm Γg k) (τ : ℍ) : twist x F τ 
     simp [UpperHalfPlane.denom]
   rw [hσ, hdet, hden]
   simp
-
-theorem coe_twist (x : ℝ) (F : ModularForm Γg k) : ⇑(twist x F) = fun τ => F (Ux x • τ) :=
-  funext (twist_apply x F)
 
 theorem one_mem_strictPeriods_twist (hΓ : (1 : ℝ) ∈ Γg.strictPeriods) (x : ℝ) :
     (1 : ℝ) ∈ (ConjAct.toConjAct (Ux x)⁻¹ • Γg).strictPeriods := by
@@ -1025,10 +1008,6 @@ theorem qC_add {k : ℤ} (f g : ModularForm (GamGL Γ) k) : qC (⇑(f + g)) = qC
   show qC (⇑f + ⇑g) = _
   rw [qC, ModularForm.qExpansion_add one_pos (hΓ1 hT) f g, map_add]; rfl
 
-theorem qC_neg {k : ℤ} (f : ModularForm (GamGL Γ) k) : qC (⇑(-f)) = -qC f := by
-  show qC (-⇑f) = _
-  rw [qC, ModularForm.qExpansion_neg one_pos (hΓ1 hT) f, map_neg]; rfl
-
 theorem mul_mem_S {a b : LaurentSeries ℂ} (ha : a ∈ S Γ) (hb : b ∈ S Γ) : a * b ∈ S Γ := by
   rw [mem_S_iff] at ha hb ⊢
   obtain ⟨k₁, f₁, g₁, hg₁, rfl⟩ := ha
@@ -1044,11 +1023,6 @@ theorem add_mem_S {a b : LaurentSeries ℂ} (ha : a ∈ S Γ) (hb : b ∈ S Γ) 
   refine ⟨k₁ + k₂, f₁.mul g₂ + g₁.mul f₂, g₁.mul g₂, ?_, ?_⟩
   · rw [qC_mul hT]; exact mul_ne_zero hg₁ hg₂
   · rw [qC_add hT, qC_mul hT, qC_mul hT, qC_mul hT, div_add_div _ _ hg₁ hg₂]
-
-theorem neg_mem_S {a : LaurentSeries ℂ} (ha : a ∈ S Γ) : -a ∈ S Γ := by
-  rw [mem_S_iff] at ha ⊢
-  obtain ⟨k, f, g, hg, rfl⟩ := ha
-  exact ⟨k, -f, g, hg, by rw [qC_neg hT]; ring⟩
 
 omit hT in
 theorem inv_mem_S {a : LaurentSeries ℂ} (ha : a ∈ S Γ) : a⁻¹ ∈ S Γ := by

@@ -88,9 +88,6 @@ def splitEquiv : AdeleRing (𝓞 F) F ≃+ mixedEmbedding.mixedSpace F × Finite
   AddEquiv.prodCongr (InfiniteAdeleRing.ringEquiv_mixedSpace F).toAddEquiv
     (AddEquiv.refl (FiniteAdeleRing (𝓞 F) F))
 
-theorem splitEquiv_apply (x : AdeleRing (𝓞 F) F) :
-    splitEquiv F x = (InfiniteAdeleRing.ringEquiv_mixedSpace F x.1, x.2) := rfl
-
 theorem splitEquiv_symm_apply (p : mixedEmbedding.mixedSpace F × FiniteAdeleRing (𝓞 F) F) :
     (splitEquiv F).symm p = ((InfiniteAdeleRing.ringEquiv_mixedSpace F).symm p.1, p.2) := rfl
 

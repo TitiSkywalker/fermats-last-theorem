@@ -171,33 +171,6 @@ theorem apply_eq_zero_iff {e : H} (he : IsIdempotentElem e) (ψ : H →ₐ[R] Ω
   · simp [h]
   · simp [h]
 
-theorem convMul_apply_eq_right {e : H} (hsub : Coalgebra.comul (R := R) e * (e ⊗ₜ[R] 1) = e ⊗ₜ[R] e)
-    (ψ φ : H →ₐ[R] Ω) (hψ : ψ e = 1) : (toConv ψ * toConv φ) e = φ e := by
-  have h := congrArg (Algebra.TensorProduct.lift ψ φ (fun _ _ => Commute.all _ _)) hsub
-  rw [map_mul, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lift_tmul, map_one, mul_one, hψ,
-    mul_one, one_mul, ← ofConv_toConv ψ, ← ofConv_toConv φ, ← AlgHom.convMul_apply] at h
-  simpa using h
-
-theorem convMul_apply_eq_left {e : H} (hsub : Coalgebra.comul (R := R) e * (1 ⊗ₜ[R] e) = e ⊗ₜ[R] e)
-    (φ ψ : H →ₐ[R] Ω) (hψ : ψ e = 1) : (toConv φ * toConv ψ) e = φ e := by
-  have h := congrArg (Algebra.TensorProduct.lift φ ψ (fun _ _ => Commute.all _ _)) hsub
-  rw [map_mul, Algebra.TensorProduct.lift_tmul, Algebra.TensorProduct.lift_tmul, map_one, one_mul, hψ,
-    mul_one, mul_one, ← ofConv_toConv φ, ← ofConv_toConv ψ, ← AlgHom.convMul_apply] at h
-  simpa using h
-
-theorem convOne_apply_eq_one {e : H} (hcou : Coalgebra.counit (R := R) e = 1) :
-    (1 : WithConv (H →ₐ[R] Ω)) e = 1 := by
-  rw [AlgHom.convOne_apply, hcou, map_one]
-
-theorem inv_apply_eq_one {e : H} (hsub : Coalgebra.comul (R := R) e * (1 ⊗ₜ[R] e) = e ⊗ₜ[R] e)
-    (hcou : Coalgebra.counit (R := R) e = 1) (u : (WithConv (H →ₐ[R] Ω))ˣ) (hu : (u : WithConv (H →ₐ[R] Ω)) e = 1) :
-    ((u⁻¹ : (WithConv (H →ₐ[R] Ω))ˣ) : WithConv (H →ₐ[R] Ω)) e = 1 := by
-  have h := convMul_apply_eq_left (Ω := Ω) hsub ((u⁻¹ : (WithConv (H →ₐ[R] Ω))ˣ) : WithConv (H →ₐ[R] Ω)).ofConv
-    (u : WithConv (H →ₐ[R] Ω)).ofConv hu
-  rw [toConv_ofConv, toConv_ofConv, ← Units.val_mul, inv_mul_cancel, Units.val_one,
-    convOne_apply_eq_one hcou] at h
-  exact h.symm
-
 end HopfAlgebra.OrbitIdempotent
 
 namespace HopfAlgebra

@@ -106,12 +106,6 @@ noncomputable def sigma : A →+* K where
     rw [hid]
     exact lt_of_le_of_lt (Valuation.map_add _ _ _) (max_lt ha hb)
 
-theorem sigma_apply (a : A) : sigma A hKA hArat a = sigmaFun A hArat a := rfl
-
-theorem sigma_spec (a : A) :
-    A.valuation ((a : E) - algebraMap K E (sigma A hKA hArat a)) < 1 :=
-  sigmaFun_spec A hArat a
-
 theorem sigma_eq_iff (a : A) (k : K) :
     sigma A hKA hArat a = k ↔ A.valuation ((a : E) - algebraMap K E k) < 1 :=
   sigmaFun_eq_iff A hKA hArat a k
@@ -123,9 +117,6 @@ theorem ker_sigma : RingHom.ker (sigma A hKA hArat) = IsLocalRing.maximalIdeal A
 theorem sigma_algebraMap (k : K) : sigma A hKA hArat ⟨algebraMap K E k, hKA k⟩ = k := by
   rw [sigma_eq_iff]
   simp
-
-theorem sigma_surjective : Function.Surjective (sigma A hKA hArat) :=
-  fun k => ⟨⟨algebraMap K E k, hKA k⟩, sigma_algebraMap A hKA hArat k⟩
 
 end RationalPlace
 

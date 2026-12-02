@@ -56,11 +56,6 @@ theorem unipotentBall3_inv_mem {c : ℤ} {p : v.adicCompletion ℚ × v.adicComp
   rw [Valuation.map_mul, two_mul, WithZero.exp_add]
   exact mul_le_mul' hp.1 hp.2.1
 
-theorem zero_mem_unipotentBall3 (c : ℤ) :
-    ((0 : v.adicCompletion ℚ), (0 : v.adicCompletion ℚ), (0 : v.adicCompletion ℚ)) ∈ unipotentBall3 v c := by
-  simp only [mem_unipotentBall3_iff, Valuation.map_zero]
-  exact ⟨zero_le', zero_le', zero_le'⟩
-
 def jacquetHaar3 :
     @Measure (v.adicCompletion ℚ × v.adicCompletion ℚ × v.adicCompletion ℚ)
       (@Prod.instMeasurableSpace _ _ (localBorel ℚ v)
@@ -170,27 +165,6 @@ theorem cellSectionOf_diagonal3_mul (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ �
     ring
   · rw [cellSectionOf_apply_of_notMem v χ Φ (fun h => hg ((diagonal3_mul_mem_bigCell3_iff v a g).mp h)),
       cellSectionOf_apply_of_notMem v χ Φ hg, mul_zero]
-
-theorem cellSectionOf_indicator_one (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) :
-    cellSectionOf v χ (Set.indicator {r : Fin 3 → v.adicCompletion ℚ | ∀ i, Valued.v (r i) ≤ 1} 1) =
-      cellSection v χ := by
-  funext g
-  by_cases hg : g ∈ bigCell3 v
-  · rw [cellSectionOf_apply_of_mem v χ _ hg]
-    by_cases hr : ∀ i, Valued.v (cellRatio v g i) ≤ 1
-    · have hc : g ∈ cellCutoff v := by
-        have hg' := (mem_bigCell3_iff v g).mp hg
-        simp only [cellCutoff, Set.mem_setOf_eq]
-        exact ⟨hg'.1, hg'.2, hr⟩
-      rw [cellSection, Set.indicator_of_mem hc,
-        Set.indicator_of_mem (show cellRatio v g ∈ {r : Fin 3 → v.adicCompletion ℚ | ∀ i, Valued.v (r i) ≤ 1}
-          from hr), Pi.one_apply, mul_one]
-    · have hc : g ∉ cellCutoff v := fun h => hr (by simp only [cellCutoff, Set.mem_setOf_eq] at h; exact h.2.2)
-      rw [cellSection, Set.indicator_of_notMem hc,
-        Set.indicator_of_notMem (show cellRatio v g ∉ {r : Fin 3 → v.adicCompletion ℚ | ∀ i, Valued.v (r i) ≤ 1}
-          from hr), mul_zero]
-  · have hc : g ∉ cellCutoff v := fun h => hg (cellCutoff_subset_bigCell3 v h)
-    rw [cellSectionOf_apply_of_notMem v χ _ hg, cellSection, Set.indicator_of_notMem hc]
 
 def jacquetWhittaker3 (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (Φ : (Fin 3 → v.adicCompletion ℚ) → ℂ) :
     LocalGL3 v → ℂ :=

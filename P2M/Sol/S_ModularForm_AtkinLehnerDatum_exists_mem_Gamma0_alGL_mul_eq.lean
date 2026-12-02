@@ -64,48 +64,11 @@ private theorem _root_.ModularForm.AtkinLehnerDatum.mat_mul_normalizes (α β c 
 
 p2m_export "ModularForm.AtkinLehnerDatum" "mat_mul_normalizes"
 
-theorem nonempty_of_prime_of_dvd_of_not_sq_dvd' (hq : q.Prime) (hqM : q ∣ M)
-    (hsq : ¬ q ^ 2 ∣ M) : Nonempty (AtkinLehnerDatum M q) := by
-  obtain ⟨R, hR⟩ := hqM
-
-  have hqR : ¬ q ∣ R := by
-    rintro ⟨t, rfl⟩
-    exact hsq ⟨t, by rw [hR]; ring⟩
-
-  have hqR' : ¬ (q : ℤ) ∣ (R : ℤ) := by exact_mod_cast hqR
-  have hcop : IsCoprime (q : ℤ) (R : ℤ) :=
-    (Nat.prime_iff_prime_int.mp hq).coprime_iff_not_dvd.mpr hqR'
-  obtain ⟨u, v, huv⟩ := hcop
-  exact ⟨⟨R, hR, u, -v, by linear_combination huv⟩⟩
-
-theorem isEmpty_four_two : IsEmpty (AtkinLehnerDatum 4 2) := by
-  constructor
-  rintro ⟨R, hM, a, b, hbez⟩
-
-  have hR : R = 2 := by omega
-  subst hR
-
-  omega
-
 end AtkinLehnerDatum
 
 p2m_open "ModularForm.AtkinLehnerDatum P2MW.S_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq.ModularForm.AtkinLehnerDatum OnePoint"
 
 variable {M q : ℕ} (W : AtkinLehnerDatum M q)
-
-lemma isCusp_smul_of_rat' {c : OnePoint ℝ} (hc : IsCusp c 𝒮ℒ) {g : GL (Fin 2) ℝ}
-    (gQ : GL (Fin 2) ℚ) (hg : gQ.map (Rat.castHom ℝ) = g) : IsCusp (g • c) 𝒮ℒ := by
-  subst hg
-  rw [isCusp_SL2Z_iff] at hc ⊢
-  obtain ⟨c₀, rfl⟩ := hc
-  refine ⟨gQ • c₀, ?_⟩
-  rw [← Rat.coe_castHom, OnePoint.map_smul]
-
-lemma isCusp_alGL_smul [NeZero M] {c : OnePoint ℝ}
-    (hc : IsCusp c ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))) :
-    IsCusp (W.alGL • c) ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) := by
-  rw [Subgroup.IsArithmetic.isCusp_iff_isCusp_SL2Z] at hc ⊢
-  exact isCusp_smul_of_rat' hc W.alGLQ W.alGLQ_map_castHom
 
 private lemma mapGL_coe_eq (s : SL(2, ℤ)) :
     ((Matrix.SpecialLinearGroup.mapGL ℝ s : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
@@ -161,44 +124,6 @@ lemma exists_cocycle_al [NeZero M] {g : SL(2, ℤ)} (hg : g ∈ Gamma0 M) :
     congr 1
     rw [hgmat]
     exact hmat
-
-theorem alSlash_slash {k : ℤ} [NeZero M] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)), f ∣[k] γ = f)
-    {γ : GL (Fin 2) ℝ}
-    (hγ : γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))) :
-    (alSlash W k f) ∣[k] γ = alSlash W k f := by
-  obtain ⟨g, hg, rfl⟩ := Subgroup.mem_map.mp hγ
-  obtain ⟨δ, hδ, hcocycle⟩ := exists_cocycle_al W hg
-  calc (f ∣[k] W.alGL) ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ g)
-      = f ∣[k] (W.alGL * Matrix.SpecialLinearGroup.mapGL ℝ g) := by
-        rw [SlashAction.slash_mul]
-    _ = f ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ δ * W.alGL) := by rw [hcocycle]
-    _ = (f ∣[k] Matrix.SpecialLinearGroup.mapGL ℝ δ) ∣[k] W.alGL := by
-        rw [SlashAction.slash_mul]
-    _ = f ∣[k] W.alGL := by
-        rw [hf (Matrix.SpecialLinearGroup.mapGL ℝ δ) (Subgroup.mem_map.mpr ⟨δ, hδ, rfl⟩)]
-
-lemma alSlash_mdiff {k : ℤ} [NeZero M] {f : ℍ → ℂ} (hf : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) f) :
-    MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (alSlash W k f) :=
-  hf.slash k (W.alGL)
-
-lemma alSlash_isBoundedAt {k : ℤ} [NeZero M] {f : ℍ → ℂ}
-    (hf : ∀ c' : OnePoint ℝ,
-      IsCusp c' ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) →
-      IsBoundedAt c' f k)
-    {c : OnePoint ℝ}
-    (hc : IsCusp c ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))) :
-    IsBoundedAt c (alSlash W k f) k :=
-  IsBoundedAt.smul_iff.mp (hf _ (isCusp_alGL_smul W hc))
-
-lemma alSlash_isZeroAt {k : ℤ} [NeZero M] {f : ℍ → ℂ}
-    (hf : ∀ c' : OnePoint ℝ,
-      IsCusp c' ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) →
-      IsZeroAt c' f k)
-    {c : OnePoint ℝ}
-    (hc : IsCusp c ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))) :
-    IsZeroAt c (alSlash W k f) k :=
-  IsZeroAt.smul_iff.mp (hf _ (isCusp_alGL_smul W hc))
 
 variable (q) in
 
@@ -264,34 +189,6 @@ private lemma alGL_mul_alGL [NeZero M] :
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.map_apply, Matrix.natCast_apply]
-
-theorem alSlash_alSlash (k : ℤ) [NeZero M] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)), f ∣[k] γ = f) :
-    alSlash W k (alSlash W k f) = ((q : ℂ) ^ (k - 2)) • f := by
-
-  have hfu : f ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ W.sqUnitSL) = f :=
-    hf _ (Subgroup.mem_map.mpr ⟨W.sqUnitSL, W.sqUnitSL_mem, rfl⟩)
-  calc alSlash W k (alSlash W k f)
-      = f ∣[k] (W.alGL * W.alGL) := by
-        rw [alSlash, alSlash, SlashAction.slash_mul]
-    _ = (f ∣[k] scalarGL q W.q_pos) ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ W.sqUnitSL) := by
-        rw [alGL_mul_alGL, SlashAction.slash_mul]
-    _ = (((q : ℂ) ^ (k - 2)) • f) ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ W.sqUnitSL) := by
-        rw [slash_scalarGL]
-    _ = ((q : ℂ) ^ (k - 2)) • (f ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ W.sqUnitSL)) := by
-        rw [ModularForm.smul_slash]
-        congr 1
-        rw [UpperHalfPlane.σ, if_pos]
-        · rfl
-        · simp
-    _ = ((q : ℂ) ^ (k - 2)) • f := by rw [hfu]
-
-theorem alSlash_alSlash_two [NeZero M] {f : ℍ → ℂ}
-    (hf : ∀ γ ∈ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)),
-      f ∣[(2 : ℤ)] γ = f) :
-    alSlash W 2 (alSlash W 2 f) = f := by
-  rw [alSlash_alSlash W 2 hf]
-  norm_num
 
 end ModularForm
 p2m_reactivate "P2MW.S_ModularForm_AtkinLehnerDatum_exists_mem_Gamma0_alGL_mul_eq.ModularForm"

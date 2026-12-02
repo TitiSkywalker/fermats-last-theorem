@@ -252,39 +252,6 @@ theorem exists_nsmul_mem_range_lap_of_deg_eq_zero
   have := congrFun hcast v
   exact_mod_cast this
 
-theorem finite_range_bd_quotient
-    (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.single v 1 ∈ (bd ends).range) :
-    Finite (↥(bd ends).range ⧸ (((bd ends).comp (cobd ends)).range).addSubgroupOf (bd ends).range) := by
-  classical
-
-  haveI : AddGroup.FG (Seg → ℤ) := Module.Finite.iff_addGroup_fg.1 inferInstance
-  haveI : AddGroup.FG ↥(bd ends).range := AddGroup.fg_of_surjective (AddMonoidHom.rangeRestrict_surjective (bd ends))
-  haveI : AddGroup.FG (↥(bd ends).range ⧸ (((bd ends).comp (cobd ends)).range).addSubgroupOf (bd ends).range) :=
-    QuotientAddGroup.fg _
-
-  apply AddCommGroup.finite_of_fg_torsion
-  intro g
-  obtain ⟨⟨x, hx⟩, rfl⟩ := QuotientAddGroup.mk_surjective g
-  have hdeg : deg (V := V) x = 0 := by
-    obtain ⟨y, rfl⟩ := hx; exact deg_bd ends y
-  obtain ⟨d, hd, hmem⟩ := exists_nsmul_mem_range_lap_of_deg_eq_zero ends hconn x hdeg
-  rw [isOfFinAddOrder_iff_nsmul_eq_zero]
-  refine ⟨d, hd, ?_⟩
-  rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
-  simpa [natCast_zsmul] using hmem
-
-theorem exists_nsmul_mem_range_of_mem_ker_deg [Nonempty V]
-    (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.single v 1 ∈ (bd ends).range) :
-    ∃ d : ℕ, 0 < d ∧ ∀ h : V → ℤ, h ∈ (deg (V := V)).ker → (d : ℤ) • h ∈ ((bd ends).comp (cobd ends)).range := by
-  classical
-  haveI := finite_range_bd_quotient ends hconn
-  set J := ↥(bd ends).range ⧸ (((bd ends).comp (cobd ends)).range).addSubgroupOf (bd ends).range
-  refine ⟨Nat.card J, Nat.card_pos, fun h hh => ?_⟩
-  have hh' : h ∈ (bd ends).range := by rw [range_bd_eq_ker_deg ends hconn]; exact hh
-  have hz : (Nat.card J) • (QuotientAddGroup.mk ⟨h, hh'⟩ : J) = 0 := card_nsmul_eq_zero'
-  rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf] at hz
-  simpa [natCast_zsmul] using hz
-
 end L4
 
 theorem deg_eq_zero_of_nsmul_mem (N : ℕ) (hN : 0 < N) (x : V → ℤ)

@@ -46,10 +46,6 @@ theorem mem_of_ord_nonneg {f : L} (hf : f ≠ 0) (h : 0 ≤ w.ord f) : f ∈ w.t
     zpow_natCast]
   exact mul_mem (u : w.toValuationSubring).2 (pow_mem (π : w.toValuationSubring).2 _)
 
-theorem ord_eq_zero_of_isUnit {f : L} (hf : f ∈ w.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : w.toValuationSubring)) : w.ord f = 0 :=
-  w.ord_coe_unit hu.unit
-
 theorem isUnit_of_ord_eq_zero {f : L} (hf0 : f ≠ 0) (hf : f ∈ w.toValuationSubring) (h : w.ord f = 0) :
     IsUnit (⟨f, hf⟩ : w.toValuationSubring) := by
   have hinv : f⁻¹ ∈ w.toValuationSubring :=

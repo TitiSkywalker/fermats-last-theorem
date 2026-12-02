@@ -197,10 +197,6 @@ theorem eq_zero_of_forall_mulVec_eq_zero (A : Matrix (Fin 2) (Fin 2) R) (h : ∀
   have : Matrix.toLin' A = 0 := LinearMap.ext fun v => by simpa [Matrix.toLin'_apply] using h v
   exact (LinearEquiv.map_eq_zero_iff Matrix.toLin').mp this
 
-theorem map_mulVec_apply (f : R →+* S) (A : Matrix (Fin 2) (Fin 2) R) (v : Fin 2 → R) (i : Fin 2) :
-    f ((A *ᵥ v) i) = (A.map f *ᵥ (f ∘ v)) i :=
-  RingHom.map_mulVec f A v i
-
 theorem funext_fin_two {X : Type} {f g : Fin 2 → X} (h0 : f 0 = g 0) (h1 : f 1 = g 1) : f = g := by
   funext i
   exact (Fin.forall_fin_two (p := fun i => f i = g i)).mpr ⟨h0, h1⟩ i

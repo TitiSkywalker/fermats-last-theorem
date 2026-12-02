@@ -610,190 +610,17 @@ private lemma hasSum_regBetaTerm_tail_EP (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k�
       = ∑' k : ℕ, if 1 ≤ k then c (T + k) k * w⁻¹ ^ k else 0 from rfl]
   exact h2.mul_right (q ^ T)
 
-theorem hasSum_masterShape_of_hasSum_shifted (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
-    (hq0 : q ≠ 0) (hw : 1 < ‖w‖) (hqw : ‖q‖ * ‖w‖ < 1) {S : K}
-    (h : HasSum (fun M =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * ((q * w) ^ k + (q * w)⁻¹ ^ k - 2)) * q ^ M) S) :
-    HasSum (fun M => (specAlpha c w M + specTail c w M + specGamma c M) * q ^ M) S := by
-  have hq1 : ‖q‖ < 1 := norm_q_lt_one_of_qshift hw hqw
-
-  have hsummA : Summable (regAlphaTerm_EP c q w) := summable_regAlphaTerm_EP hB hc hq1 hqw
-  set Sα : K := ∑' p : ℕ × ℕ, regAlphaTerm_EP c q w p with hSα
-  have hA : HasSum (regAlphaTerm_EP c q w) Sα := hsummA.hasSum
-  have hA1 : HasSum (fun M => (∑ k ∈ Finset.Icc 1 M, c M k * (q * w) ^ k) * q ^ M) Sα :=
-    hA.prod_fiberwise (fun M => hasSum_regAlphaTerm_row_EP M)
-  have hAcomp : HasSum (fun p : ℕ × ℕ => regAlphaTermT_EP c q w (shiftPair_EP p)) Sα := by
-    have hfun : (fun p : ℕ × ℕ => regAlphaTermT_EP c q w (shiftPair_EP p)) = regAlphaTerm_EP c q w := by
-      funext p
-      exact regAlphaTermT_shiftPair_EP p
-    rwa [hfun]
-  have hAvan : ∀ p ∉ Set.range shiftPair_EP, regAlphaTermT_EP c q w p = 0 := by
-    intro p hp
-    rw [regAlphaTermT_EP, if_neg]
-    intro hcon
-    exact hp (mem_range_shiftPair_EP (by omega))
-  have hAT : HasSum (regAlphaTermT_EP c q w) Sα :=
-    (shiftPair_injective_EP.hasSum_iff hAvan).mp hAcomp
-  have hA2 : HasSum (fun T => specAlpha c w T * q ^ T) Sα :=
-    hAT.prod_fiberwise (fun T => hasSum_regAlphaTermT_fiber_EP T)
-
-  have hsummBc : Summable (fun p : ℕ × ℕ => regBetaTerm_EP c q w (shiftPair_EP p)) :=
-    summable_regBetaTerm_comp_EP hB hc hq1 hw
-  set Sβ : K := ∑' p : ℕ × ℕ, regBetaTerm_EP c q w (shiftPair_EP p) with hSβ
-  have hBe : HasSum (fun p : ℕ × ℕ => regBetaTerm_EP c q w (shiftPair_EP p)) Sβ := hsummBc.hasSum
-  have hBvan : ∀ p ∉ Set.range shiftPair_EP, regBetaTerm_EP c q w p = 0 := by
-    intro p hp
-    rw [regBetaTerm_EP, if_neg]
-    intro hcon
-    exact hp (mem_range_shiftPair_EP hcon.2)
-  have hB' : HasSum (regBetaTerm_EP c q w) Sβ := (shiftPair_injective_EP.hasSum_iff hBvan).mp hBe
-  have hB1 : HasSum (fun M => (∑ k ∈ Finset.Icc 1 M, c M k * (q * w)⁻¹ ^ k) * q ^ M) Sβ :=
-    hB'.prod_fiberwise (fun M => hasSum_regBetaTerm_row_EP hq0 M)
-  have hB2 : HasSum (fun T => specTail c w T * q ^ T) Sβ :=
-    hBe.prod_fiberwise (fun T => hasSum_regBetaTerm_tail_EP hB hc hw T)
-
-  have hsplit : (fun M =>
-      (∑ k ∈ Finset.Icc 1 M, c M k * ((q * w) ^ k + (q * w)⁻¹ ^ k - 2)) * q ^ M)
-      = fun M => ((∑ k ∈ Finset.Icc 1 M, c M k * (q * w) ^ k) * q ^ M)
-          + ((∑ k ∈ Finset.Icc 1 M, c M k * (q * w)⁻¹ ^ k) * q ^ M)
-          + ((∑ k ∈ Finset.Icc 1 M, c M k * (-2 : K)) * q ^ M) := by
-    funext M
-    rw [show (∑ k ∈ Finset.Icc 1 M, c M k * ((q * w) ^ k + (q * w)⁻¹ ^ k - 2))
-        = (∑ k ∈ Finset.Icc 1 M, c M k * (q * w) ^ k)
-          + (∑ k ∈ Finset.Icc 1 M, c M k * (q * w)⁻¹ ^ k)
-          + (∑ k ∈ Finset.Icc 1 M, c M k * (-2 : K)) by
-      rw [← Finset.sum_add_distrib, ← Finset.sum_add_distrib]
-      exact Finset.sum_congr rfl fun k _ => by ring]
-    ring
-  rw [hsplit] at h
-
-  have hG : HasSum (fun M => (∑ k ∈ Finset.Icc 1 M, c M k * (-2 : K)) * q ^ M)
-      (S - Sα - Sβ) := by
-    have h1 := (h.sub hA1).sub hB1
-    have h2 : (fun M =>
-        (((∑ k ∈ Finset.Icc 1 M, c M k * (q * w) ^ k) * q ^ M)
-          + ((∑ k ∈ Finset.Icc 1 M, c M k * (q * w)⁻¹ ^ k) * q ^ M)
-          + ((∑ k ∈ Finset.Icc 1 M, c M k * (-2 : K)) * q ^ M)
-          - (∑ k ∈ Finset.Icc 1 M, c M k * (q * w) ^ k) * q ^ M)
-          - (∑ k ∈ Finset.Icc 1 M, c M k * (q * w)⁻¹ ^ k) * q ^ M)
-        = fun M => (∑ k ∈ Finset.Icc 1 M, c M k * (-2 : K)) * q ^ M := by
-      funext M
-      ring
-    rwa [h2] at h1
-
-  have hG' : HasSum (fun M => specGamma c M * q ^ M) (S - Sα - Sβ) := by
-    have h2 : (fun M => (∑ k ∈ Finset.Icc 1 M, c M k * (-2 : K)) * q ^ M)
-        = fun M => specGamma c M * q ^ M := by
-      funext M
-      congr 1
-      rw [show specGamma c M = ∑ k ∈ Finset.Icc 1 M, (-2 : K) * c M k from rfl]
-      exact Finset.sum_congr rfl fun k _ => by ring
-    rwa [h2] at hG
-
-  have hfinal := (hA2.add hB2).add hG'
-  have hval : Sα + Sβ + (S - Sα - Sβ) = S := by ring
-  rw [hval] at hfinal
-  have hfun : (fun M => (specAlpha c w M * q ^ M + specTail c w M * q ^ M)
-      + specGamma c M * q ^ M)
-      = fun M => (specAlpha c w M + specTail c w M + specGamma c M) * q ^ M := by
-    funext M
-    ring
-  rwa [hfun] at hfinal
-
 end Regrouping
 
 section MasterFromRepresentation
 
 variable {B : ℝ} {c : ℕ → ℕ → K} {w : K}
 
-theorem master_of_qshift_representation (hB : 0 ≤ B) (hc : ∀ N k, ‖c N k‖ ≤ B)
-    {D : K → K} (hw : 1 < ‖w‖)
-    (hrepr : ∀ q' : K, q' ≠ 0 → ‖q'‖ * ‖w‖ < 1 →
-      HasSum (fun M =>
-        (∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)) * q' ^ M) (D q')
-      ∧ HasSum (fun M =>
-        (∑ k ∈ Finset.Icc 1 M, c M k * ((q' * w) ^ k + (q' * w)⁻¹ ^ k - 2)) * q' ^ M) (D q')) :
-    ∀ M : ℕ, ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)
-      = specAlpha c w M + specTail c w M + specGamma c M := by
-  have hw0 : (0 : ℝ) < ‖w‖ := lt_trans one_pos hw
-  have hε : (0 : ℝ) < ‖w‖⁻¹ := by positivity
-  refine coeff_eq_of_hasSum_eq hε (fun q' hq'0 hq'lt => ?_)
-  have hq'w : ‖q'‖ * ‖w‖ < 1 := by
-    calc ‖q'‖ * ‖w‖ < ‖w‖⁻¹ * ‖w‖ := mul_lt_mul_of_pos_right hq'lt hw0
-      _ = 1 := inv_mul_cancel₀ (ne_of_gt hw0)
-  obtain ⟨h1, h2⟩ := hrepr q' hq'0 hq'w
-  exact ⟨D q', h1, hasSum_masterShape_of_hasSum_shifted hB hc hq'0 hw hq'w h2⟩
-
 end MasterFromRepresentation
 
 section ProductDefect
 
 variable {q u v : K}
-
-theorem symAdd_prod_of_qExpansion (hq0 : q ≠ 0) (hq1 : ‖q‖ < 1)
-    {B : ℝ} (hB : 0 ≤ B) {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K}
-    (ha : ∀ M k j, ‖a M k j‖ ≤ B)
-    (hrepr : ∀ q' u' v' : K, q' ≠ 0 → ‖q'‖ < 1 → AddParams q' u' v' →
-      ‖q'‖ < ‖u'‖ → ‖u'‖ < ‖q'‖⁻¹ → ‖q'‖ < ‖v'‖ → ‖v'‖ < ‖q'‖⁻¹ →
-      ‖q'‖ < ‖u' * v'‖ → ‖u' * v'‖ < ‖q'‖⁻¹ → ‖q'‖ < ‖u' * v'⁻¹‖ → ‖u' * v'⁻¹‖ < ‖q'‖⁻¹ →
-      HasSum (fun M => (∑ k ∈ Finset.Icc 1 M,
-          (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)) * q' ^ M)
-        (addDefectProd q' u' v'))
-    (hP : AddParams q u v)
-    (hu_lo : ‖q‖ < ‖u‖) (hu_hi : ‖u‖ < ‖q‖⁻¹) (hv_lo : ‖q‖ < ‖v‖) (hv_hi : ‖v‖ < ‖q‖⁻¹)
-    (huv_lo : ‖q‖ < ‖u * v‖) (huv_hi : ‖u * v‖ < ‖q‖⁻¹)
-    (huvi_lo : ‖q‖ < ‖u * v⁻¹‖) (huvi_hi : ‖u * v⁻¹‖ < ‖q‖⁻¹) :
-    pointX q (u * v) * pointX q (u * v⁻¹) * (pointX q u - pointX q v) ^ 2 =
-      symProdNum q (pointX q u) (pointX q v) := by
-  refine symAdd_prod_of_laurentRows hq0 hq1 hB ha ?_ hP.v_ne_zero
-    (hrepr q u v hq0 hq1 hP hu_lo hu_hi hv_lo hv_hi huv_lo huv_hi huvi_lo huvi_hi)
-
-  intro n M w hw
-  have hvS1 : ‖unitSpectator q n‖ = 1 := norm_unitSpectator hq0 hq1 n
-  have hvSne1 : unitSpectator q n ≠ 1 := unitSpectator_ne_one hq0 n
-  refine (master_of_qshift_representation
-    (D := fun q' => addDefectProd q' w (unitSpectator q n)) hB
-    (fun N k => norm_spectatorRows_le hB ha hvS1 N k) hw ?_) M
-  intro q' hq'0 hq'w
-  have hq'1 : ‖q'‖ < 1 := norm_q_lt_one_of_qshift hw hq'w
-  have hq'pos : (0 : ℝ) < ‖q'‖ := norm_pos_iff.mpr hq'0
-  have hq'inv1 : 1 < ‖q'‖⁻¹ := one_lt_inv_iff₀.mpr ⟨hq'pos, hq'1⟩
-
-  have hPn : AddParams q' w (unitSpectator q n) :=
-    addParams_of_norm_one_spectator hq'0 hw hq'w hvS1 hvSne1
-  have hwv : ‖w * unitSpectator q n‖ = ‖w‖ := norm_mul_eq_of_norm_eq_one hvS1 w
-  have hwvi : ‖w * (unitSpectator q n)⁻¹‖ = ‖w‖ := norm_mul_inv_eq_of_norm_eq_one hvS1 w
-  have hw_lo : ‖q'‖ < ‖w‖ := lt_trans hq'1 hw
-  have hw_hi : ‖w‖ < ‖q'‖⁻¹ := by
-    rw [← one_div, lt_div_iff₀ hq'pos]
-    calc ‖w‖ * ‖q'‖ = ‖q'‖ * ‖w‖ := mul_comm _ _
-      _ < 1 := hq'w
-  constructor
-  ·
-    have h1 := hrepr q' w (unitSpectator q n) hq'0 hq'1 hPn hw_lo hw_hi
-      (by rw [hvS1]; exact hq'1) (by rw [hvS1]; exact hq'inv1)
-      (by rw [hwv]; exact hw_lo) (by rw [hwv]; exact hw_hi)
-      (by rw [hwvi]; exact hw_lo) (by rw [hwvi]; exact hw_hi)
-    simpa only [spectatorRows] using h1
-  ·
-    have hP2 : AddParams q' (q' * w) (unitSpectator q n) := hPn.q_mul_left
-    have hq'wnorm : ‖q' * w‖ = ‖q'‖ * ‖w‖ := norm_mul _ _
-    have h2lo : ‖q'‖ < ‖q' * w‖ := by
-      rw [hq'wnorm]
-      exact (lt_mul_iff_one_lt_right hq'pos).mpr hw
-    have h2hi : ‖q' * w‖ < ‖q'‖⁻¹ := by
-      rw [hq'wnorm]
-      exact lt_trans hq'w hq'inv1
-    have h2uv : ‖q' * w * unitSpectator q n‖ = ‖q' * w‖ :=
-      norm_mul_eq_of_norm_eq_one hvS1 _
-    have h2uvi : ‖q' * w * (unitSpectator q n)⁻¹‖ = ‖q' * w‖ :=
-      norm_mul_inv_eq_of_norm_eq_one hvS1 _
-    have h2 := hrepr q' (q' * w) (unitSpectator q n) hq'0 hq'1 hP2 h2lo h2hi
-      (by rw [hvS1]; exact hq'1) (by rw [hvS1]; exact hq'inv1)
-      (by rw [h2uv]; exact h2lo) (by rw [h2uv]; exact h2hi)
-      (by rw [h2uvi]; exact h2lo) (by rw [h2uvi]; exact h2hi)
-    rw [addDefectProd_q_mul_left hq'0] at h2
-    simpa only [spectatorRows] using h2
 
 end ProductDefect
 
@@ -1292,105 +1119,6 @@ end SpecBounds
 
 section AbstractMaster
 
-set_option maxHeartbeats 4000000 in
-
-theorem master_of_hasSum_qshift {B : ℝ} (hB : 0 ≤ B) (c : ℕ → ℕ → K)
-    (hc : ∀ N k, ‖c N k‖ ≤ B) {g : K → K → K}
-    (hinv : ∀ q w : K, q ≠ 0 → 1 < ‖w‖ → ‖q‖ * ‖w‖ < 1 → g q (q * w) = g q w)
-    (hrepr : ∀ q w : K, q ≠ 0 → ‖q‖ < ‖w‖ → ‖q‖ * ‖w‖ < 1 → ‖w‖ ≠ 1 →
-      HasSum (fun M : ℕ =>
-        (∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)) * q ^ M) (g q w)) :
-    ∀ M : ℕ, ∀ w : K, 1 < ‖w‖ →
-      ∑ k ∈ Finset.Icc 1 M, c M k * (w ^ k + w⁻¹ ^ k - 2)
-        = specAlpha c w M + specTail c w M + specGamma c M := by
-  intro M w hw
-  have hw0 : w ≠ 0 := ne_zero_of_one_lt_norm hw
-  have hwpos : (0 : ℝ) < ‖w‖ := lt_trans one_pos hw
-  have hwne1 : ‖w‖ ≠ 1 := ne_of_gt hw
-
-  have hq₀0 : w⁻¹ * w⁻¹ ≠ 0 := mul_ne_zero (inv_ne_zero hw0) (inv_ne_zero hw0)
-  have hwinv_lt : ‖w⁻¹‖ < 1 := norm_inv_lt_one_of_one_lt_norm hw
-  have hwinv_pos : (0 : ℝ) < ‖w⁻¹‖ := norm_pos_iff.mpr (inv_ne_zero hw0)
-  have hq₀norm : ‖w⁻¹ * w⁻¹‖ = ‖w⁻¹‖ * ‖w⁻¹‖ := norm_mul _ _
-  have hq₀1 : ‖w⁻¹ * w⁻¹‖ < 1 := by
-    rw [hq₀norm]
-    nlinarith
-
-  have hregion : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ → ‖q‖ * ‖w‖ < 1 := by
-    intro q hq hqle
-    have h1 : ‖w⁻¹‖ * ‖w‖ = 1 := by
-      rw [norm_inv]
-      field_simp
-    have h2 : ‖q‖ ≤ ‖w⁻¹‖ * ‖w⁻¹‖ := by rwa [hq₀norm] at hqle
-    nlinarith
-  have hqlt_of : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ → ‖q‖ < ‖w‖ := by
-    intro q hq hqle
-    have h1 : ‖q‖ < 1 := lt_of_le_of_lt hqle hq₀1
-    linarith
-
-  have ha : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ →
-      Summable fun N => (∑ k ∈ Finset.Icc 1 N, c N k * (w ^ k + w⁻¹ ^ k - 2)) * q ^ N := by
-    intro q hq hqle
-    exact (hrepr q w hq (hqlt_of q hq hqle) (hregion q hq hqle) hwne1).summable
-  have hb : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ →
-      Summable fun N => (specAlpha c w N + specTail c w N + specGamma c N) * q ^ N := by
-    intro q hq hqle
-    exact summable_spec_series_ES hB hc hw (hregion q hq hqle)
-  have heq : ∀ q : K, q ≠ 0 → ‖q‖ ≤ ‖w⁻¹ * w⁻¹‖ →
-      ∑' N, (∑ k ∈ Finset.Icc 1 N, c N k * (w ^ k + w⁻¹ ^ k - 2)) * q ^ N
-        = ∑' N, (specAlpha c w N + specTail c w N + specGamma c N) * q ^ N := by
-    intro q hq hqle
-    have hqw : ‖q‖ * ‖w‖ < 1 := hregion q hq hqle
-    have hq1 : ‖q‖ < 1 := lt_of_le_of_lt hqle hq₀1
-    have hqlt : ‖q‖ < ‖w‖ := hqlt_of q hq hqle
-    have hqpos : (0 : ℝ) < ‖q‖ := norm_pos_iff.mpr hq
-
-    have hqw_norm : ‖q * w‖ = ‖q‖ * ‖w‖ := norm_mul q w
-    have hqw_lt1 : ‖q * w‖ < 1 := by rw [hqw_norm]; exact hqw
-    have hqw_gt : ‖q‖ < ‖q * w‖ := by
-      rw [hqw_norm]
-      nlinarith [mul_pos hqpos (sub_pos.mpr hw)]
-    have hq_qw : ‖q‖ * ‖q * w‖ < 1 := by
-      rw [hqw_norm]
-      have h := mul_lt_mul_of_pos_left hqw hqpos
-      rw [mul_one] at h
-      linarith
-    have hqw_ne1 : ‖q * w‖ ≠ 1 := ne_of_lt hqw_lt1
-
-    have hX := hrepr q w hq hqlt hqw hwne1
-    have hXq := hrepr q (q * w) hq hqw_gt hq_qw hqw_ne1
-
-    have hSα := summable_specAlpha_mul_pow_ES hB hc hw hqw
-    have hSτ := summable_specTail_mul_pow_ES hB hc hw hqw
-    have hSγ := summable_specGamma_mul_pow_ES hB hc hw hqw
-
-    calc ∑' N, (∑ k ∈ Finset.Icc 1 N, c N k * (w ^ k + w⁻¹ ^ k - 2)) * q ^ N
-        = g q w := hX.tsum_eq
-      _ = g q (q * w) := (hinv q w hq hw hqw).symm
-      _ = ∑' N, (∑ k ∈ Finset.Icc 1 N, c N k * ((q * w) ^ k + (q * w)⁻¹ ^ k - 2)) * q ^ N :=
-          hXq.tsum_eq.symm
-      _ = ∑' p : ℕ × ℕ, hubT_ES c w q p := (tsum_hubT_ES hB hc hq hw hqw).symm
-      _ = ∑' p : ℕ × ℕ, (alphaT_ES c w q p + betaT_ES c w q p + gammaT_ES c q p) :=
-          tsum_congr fun p => hubT_eq_ES hq hw0 p
-      _ = (∑' p : ℕ × ℕ, (alphaT_ES c w q p + betaT_ES c w q p)) + ∑' p : ℕ × ℕ, gammaT_ES c q p :=
-          ((summable_alphaT_ES hB hc hw hqw).add (summable_betaT_ES hB hc hw hqw)).tsum_add
-            (summable_gammaT_ES hB hc hw hqw)
-      _ = ((∑' p : ℕ × ℕ, alphaT_ES c w q p) + ∑' p : ℕ × ℕ, betaT_ES c w q p)
-            + ∑' p : ℕ × ℕ, gammaT_ES c q p := by
-          rw [(summable_alphaT_ES hB hc hw hqw).tsum_add (summable_betaT_ES hB hc hw hqw)]
-      _ = ((∑' M, specAlpha c w M * q ^ M) + ∑' M, specTail c w M * q ^ M)
-            + ∑' M, specGamma c M * q ^ M := by
-          rw [tsum_alphaT_ES hB hc hw hqw, tsum_betaT_ES hB hc hw hqw, tsum_gammaT_ES hB hc hw hqw]
-      _ = (∑' M, (specAlpha c w M * q ^ M + specTail c w M * q ^ M))
-            + ∑' M, specGamma c M * q ^ M := by
-          rw [hSα.tsum_add hSτ]
-      _ = ∑' M, ((specAlpha c w M * q ^ M + specTail c w M * q ^ M)
-            + specGamma c M * q ^ M) := by
-          rw [(hSα.add hSτ).tsum_add hSγ]
-      _ = ∑' N, (specAlpha c w N + specTail c w N + specGamma c N) * q ^ N :=
-          tsum_congr fun N => by ring
-  exact rowCoeff_eq_of_forall_tsum_eq_ES hq₀0 hq₀1 ha hb heq M
-
 end AbstractMaster
 
 section Region
@@ -1468,34 +1196,6 @@ end Region
 section SumReduction
 
 variable {q u v : K}
-
-set_option maxHeartbeats 4000000 in
-
-theorem symAdd_sum_of_rowExpansion {B : ℝ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K} (ha : ∀ M k j, ‖a M k j‖ ≤ B)
-    (hexp : ∀ q' u' v' : K, ExpansionRegion q' u' v' →
-      HasSum (fun M : ℕ =>
-        (∑ k ∈ Finset.Icc 1 M,
-            (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2)) * q' ^ M)
-        (addDefectSum q' u' v'))
-    (hreg : ExpansionRegion q u v) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) := by
-  have hq0 : q ≠ 0 := hreg.params.q_ne_zero
-  have hq1 : ‖q‖ < 1 := hreg.norm_q_lt_one
-  have hv0 : v ≠ 0 := hreg.params.v_ne_zero
-  refine symAdd_sum_of_laurentRows hq0 hq1 hB ha ?_ hv0 (hexp q u v hreg)
-
-  intro n
-  have hsp_norm : ‖unitSpectator q n‖ = 1 := norm_unitSpectator hq0 hq1 n
-  have hsp_ne1 : unitSpectator q n ≠ 1 := unitSpectator_ne_one hq0 n
-  refine master_of_hasSum_qshift hB (spectatorRows s a (unitSpectator q n))
-    (fun N k => norm_spectatorRows_le hB ha hsp_norm N k)
-    (g := fun q' u' => addDefectSum q' u' (unitSpectator q n))
-    (fun q' w' hq'0 _hw' _hq'w' => addDefectSum_q_mul_left hq'0) ?_
-  intro q' w' hq'0 hlo hhi hwne
-  exact hexp q' w' (unitSpectator q n)
-    (expansionRegion_of_spectator hq'0 hlo hhi hwne hsp_norm hsp_ne1)
 
 end SumReduction
 
@@ -1677,16 +1377,6 @@ theorem rowExpansion_of_coeff_eq {s : ℕ → ℕ → Finset ℤ} {a : ℕ → �
   refine hasSum_congr_fun_ES2 (addDefectSum_qExpansion hreg') fun M => ?_
   rw [hrow q' u' v' hreg' M]
 
-theorem symAdd_sum_of_coeff_eq {B : ℝ} (hB : 0 ≤ B)
-    {s : ℕ → ℕ → Finset ℤ} {a : ℕ → ℕ → ℤ → K} (ha : ∀ M k j, ‖a M k j‖ ≤ B)
-    (hrow : ∀ q' u' v' : K, ExpansionRegion q' u' v' → ∀ M : ℕ,
-      addDefectSumCoeff u' v' M
-        = ∑ k ∈ Finset.Icc 1 M, (∑ j ∈ s M k, a M k j * v' ^ j) * (u' ^ k + u'⁻¹ ^ k - 2))
-    (hreg : ExpansionRegion q u v) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) :=
-  symAdd_sum_of_rowExpansion hB ha (rowExpansion_of_coeff_eq hrow) hreg
-
 end Bridge
 
 end TateCurve
@@ -1706,131 +1396,14 @@ variable {q u v : K}
 
 section Eval
 
-theorem xCoeff_one (w : K) : xCoeff w 1 = w + w⁻¹ - 2 := by
-  rw [xCoeff, Nat.divisors_one, Finset.sum_singleton, xDivTerm]
-  push_cast
-  ring
-
-theorem xCoeff_two (w : K) : xCoeff w 2 = (w + w⁻¹ - 2) + 2 * (w ^ 2 + w⁻¹ ^ 2 - 2) := by
-  have h2 : (2 : ℕ).divisors = {1, 2} := by decide
-  have h12 : (1 : ℕ) ∉ ({2} : Finset ℕ) := by decide
-  rw [xCoeff, h2, Finset.sum_insert h12, Finset.sum_singleton, xDivTerm, xDivTerm]
-  push_cast
-  ring
-
-theorem xCoeffFull_one (w : K) : xCoeffFull w 1 = w + w⁻¹ - 2 := by
-  have h : xCoeffFull w 1 = xCoeff w 1 := xCoeffFull_succ w 0
-  rw [h, xCoeff_one]
-
-theorem xCoeffFull_two (w : K) :
-    xCoeffFull w 2 = (w + w⁻¹ - 2) + 2 * (w ^ 2 + w⁻¹ ^ 2 - 2) := by
-  have h : xCoeffFull w 2 = xCoeff w 2 := xCoeffFull_succ w 1
-  rw [h, xCoeff_two]
-
-theorem a₄Coeff_one : a₄Coeff (K := K) 1 = -5 := by
-  have h : a₄Coeff (K := K) 1 = -(∑ d ∈ (1 : ℕ).divisors, ((5 * d ^ 3 : ℕ) : K)) :=
-    a₄Coeff_succ 0
-  rw [h, Nat.divisors_one, Finset.sum_singleton]
-  norm_num
-
-theorem a₆Coeff_one : a₆Coeff (K := K) 1 = -1 := by
-  have h : a₆Coeff (K := K) 1 = -(∑ d ∈ (1 : ℕ).divisors, ((b d : ℕ) : K)) := a₆Coeff_succ 0
-  rw [h, Nat.divisors_one, Finset.sum_singleton]
-  norm_num [b]
-
-theorem a₄Coeff_two : a₄Coeff (K := K) 2 = -45 := by
-  have h : a₄Coeff (K := K) 2 = -(∑ d ∈ (2 : ℕ).divisors, ((5 * d ^ 3 : ℕ) : K)) :=
-    a₄Coeff_succ 1
-  have h2 : (2 : ℕ).divisors = {1, 2} := by decide
-  have h12 : (1 : ℕ) ∉ ({2} : Finset ℕ) := by decide
-  rw [h, h2, Finset.sum_insert h12, Finset.sum_singleton]
-  norm_num
-
-theorem a₆Coeff_two : a₆Coeff (K := K) 2 = -23 := by
-  have h : a₆Coeff (K := K) 2 = -(∑ d ∈ (2 : ℕ).divisors, ((b d : ℕ) : K)) := a₆Coeff_succ 1
-  have h2 : (2 : ℕ).divisors = {1, 2} := by decide
-  have h12 : (1 : ℕ) ∉ ({2} : Finset ℕ) := by decide
-  rw [h, h2, Finset.sum_insert h12, Finset.sum_singleton]
-  norm_num [b]
-
-theorem xfun_mul_lin {w : K} (hw0 : w ≠ 0) (hw1 : w ≠ 1) : xfun w * (w + w⁻¹ - 2) = 1 := by
-  have h1w : (1 : K) - w ≠ 0 := sub_ne_zero.mpr (Ne.symm hw1)
-  rw [xfun]
-  field_simp
-  ring
-
 end Eval
 
 section NeOne
 
 namespace AddParams p2m_export "TateCurve.AddParams" "swap inv_left inv_right q_mul_left q_mul_right v_ne_zero u_ne_zero offLattice_v q_ne_zero mk offLattice_div offLattice_u offLattice_mul" end AddParams
-p2m_open_scoped "TateCurve.AddParams" in
-
-lemma AddParams.u_ne_one (h : AddParams q u v) : u ≠ 1 := by
-  have h0 := h.offLattice_u 0
-  simpa using h0
-
-p2m_open_scoped "TateCurve.AddParams" in
-
-lemma AddParams.v_ne_one (h : AddParams q u v) : v ≠ 1 := by
-  have h0 := h.offLattice_v 0
-  simpa using h0
-
-p2m_open_scoped "TateCurve.AddParams" in
-
-lemma AddParams.mul_ne_one (h : AddParams q u v) : u * v ≠ 1 := by
-  have h0 := h.offLattice_mul 0
-  simpa using h0
-
-p2m_open_scoped "TateCurve.AddParams" in
-
-lemma AddParams.div_ne_one (h : AddParams q u v) : u * v⁻¹ ≠ 1 := by
-  have h0 := h.offLattice_div 0
-  simpa using h0
-
 end NeOne
 
 section Warmups
-
-set_option maxHeartbeats 6400000 in
-
-theorem addDefectSumCoeff_one_eq_zero (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1) :
-    addDefectSumCoeff u v 1 = 0 := by
-  have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
-  have h1v : (1 : K) - v ≠ 0 := sub_ne_zero.mpr (Ne.symm hv1)
-  have h1uv : (1 : K) - u * v ≠ 0 := sub_ne_zero.mpr (Ne.symm huv)
-  have h1uv' : (1 : K) - u * v⁻¹ ≠ 0 := sub_ne_zero.mpr (Ne.symm huv')
-  have huv0 : u * v ≠ 0 := mul_ne_zero hu0 hv0
-  have huv'0 : u * v⁻¹ ≠ 0 := mul_ne_zero hu0 (inv_ne_zero hv0)
-  have hune : u ≠ v := fun h => huv' (by rw [h, mul_inv_cancel₀ hv0])
-  have hsub : u - v ≠ 0 := sub_ne_zero.mpr hune
-  have hsub' : v - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hune)
-  simp only [addDefectSumCoeff, cauchyMul_one, cauchyMul_zero, xCoeffFull_zero, xCoeffFull_one,
-    a₄Coeff_zero, a₆Coeff_zero, a₄Coeff_one, a₆Coeff_one, xfun, zero_mul, mul_zero, zero_add,
-    add_zero]
-  field_simp
-  ring
-
-set_option maxHeartbeats 12800000 in
-
-theorem addDefectSumCoeff_two_eq_zero (hu0 : u ≠ 0) (hv0 : v ≠ 0) (hu1 : u ≠ 1) (hv1 : v ≠ 1)
-    (huv : u * v ≠ 1) (huv' : u * v⁻¹ ≠ 1) :
-    addDefectSumCoeff u v 2 = 0 := by
-  have h1u : (1 : K) - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hu1)
-  have h1v : (1 : K) - v ≠ 0 := sub_ne_zero.mpr (Ne.symm hv1)
-  have h1uv : (1 : K) - u * v ≠ 0 := sub_ne_zero.mpr (Ne.symm huv)
-  have h1uv' : (1 : K) - u * v⁻¹ ≠ 0 := sub_ne_zero.mpr (Ne.symm huv')
-  have huv0 : u * v ≠ 0 := mul_ne_zero hu0 hv0
-  have huv'0 : u * v⁻¹ ≠ 0 := mul_ne_zero hu0 (inv_ne_zero hv0)
-  have hune : u ≠ v := fun h => huv' (by rw [h, mul_inv_cancel₀ hv0])
-  have hsub : u - v ≠ 0 := sub_ne_zero.mpr hune
-  have hsub' : v - u ≠ 0 := sub_ne_zero.mpr (Ne.symm hune)
-  simp only [addDefectSumCoeff, cauchyMul_two, cauchyMul_one, cauchyMul_zero, xCoeffFull_zero,
-    xCoeffFull_one, xCoeffFull_two, a₄Coeff_zero, a₆Coeff_zero, a₄Coeff_one, a₆Coeff_one,
-    a₄Coeff_two, a₆Coeff_two, xfun, zero_mul, mul_zero, zero_add, add_zero]
-  field_simp
-  ring
 
 end Warmups
 
@@ -1838,19 +1411,7 @@ section ZeroRow
 
 variable (K)
 
-def SumDefectCoeffVanishing : Prop :=
-  ∀ q u v : K, ExpansionRegion q u v → ∀ M : ℕ, addDefectSumCoeff u v M = 0
-
 variable {K}
-
-theorem symAdd_sum_of_vanishing (hvan : SumDefectCoeffVanishing K)
-    (hreg : ExpansionRegion q u v) :
-    (pointX q (u * v) + pointX q (u * v⁻¹)) * (pointX q u - pointX q v) ^ 2 =
-      symSumNum q (pointX q u) (pointX q v) := by
-  refine symAdd_sum_of_coeff_eq (B := 0) (s := fun _ _ => (∅ : Finset ℤ))
-    (a := fun _ _ _ => (0 : K)) le_rfl (fun M k j => by simp) (fun q' u' v' hreg' M => ?_) hreg
-  rw [hvan q' u' v' hreg' M]
-  simp
 
 end ZeroRow
 
@@ -1878,17 +1439,6 @@ lemma pointPsiTwo_def : pointPsiTwo q w = 2 * pointY q w + pointX q w := rfl
 lemma pointPsiTwo_q_mul (hq0 : q ≠ 0) : pointPsiTwo q (q * w) = pointPsiTwo q w := by
   unfold pointPsiTwo
   rw [pointX_q_mul hq0, pointY_q_mul hq0]
-
-lemma pointPsiTwo_zpow_mul (hq0 : q ≠ 0) (n : ℤ) :
-    pointPsiTwo q (q ^ n * w) = pointPsiTwo q w := by
-  unfold pointPsiTwo
-  rw [pointX_zpow_mul hq0, pointY_zpow_mul hq0]
-
-lemma pointPsiTwo_inv (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hw0 : w ≠ 0) (hw : OffLattice q w) :
-    pointPsiTwo q w⁻¹ = -pointPsiTwo q w := by
-  unfold pointPsiTwo
-  rw [pointX_inv hq0 hw0 hw, pointY_inv hq0 hq hw0 hw]
-  ring
 
 lemma sub_negY_curve (q x y : K) : y - (curve q).toAffine.negY x y = 2 * y + x := by
   rw [negY]
@@ -1939,37 +1489,6 @@ theorem addDefectDiff_q_mul_left (hq0 : q ≠ 0) :
   unfold addDefectDiff
   rw [mul_assoc q u v, mul_assoc q u v⁻¹, pointX_q_mul hq0, pointX_q_mul hq0,
     pointX_q_mul hq0, pointPsiTwo_q_mul hq0]
-
-theorem addDefectDiff_q_mul_right (hq0 : q ≠ 0) :
-    addDefectDiff q u (q * v) = addDefectDiff q u v := by
-  unfold addDefectDiff
-  rw [show u * (q * v) = q * (u * v) by ring,
-    show u * (q * v)⁻¹ = q⁻¹ * (u * v⁻¹) by rw [mul_inv_rev]; ring,
-    pointX_q_mul hq0, pointX_q_inv_mul hq0, pointX_q_mul hq0, pointPsiTwo_q_mul hq0]
-
-theorem addDefectDiff_swap (hq0 : q ≠ 0) (hu0 : u ≠ 0) (hv0 : v ≠ 0)
-    (hdiv : OffLattice q (u * v⁻¹)) :
-    addDefectDiff q v u = addDefectDiff q u v := by
-  unfold addDefectDiff
-  rw [mul_comm v u, show v * u⁻¹ = (u * v⁻¹)⁻¹ by rw [mul_inv_rev, inv_inv],
-    pointX_inv hq0 (mul_ne_zero hu0 (inv_ne_zero hv0)) hdiv]
-  ring
-
-theorem addDefectDiff_inv_left (hq : ‖q‖₊ < 1) (h : AddParams q u v) :
-    addDefectDiff q u⁻¹ v = -addDefectDiff q u v := by
-  unfold addDefectDiff
-  rw [pointX_inv_mul h.q_ne_zero h.u_ne_zero h.v_ne_zero h.offLattice_div,
-    pointX_inv_mul_inv h.q_ne_zero h.u_ne_zero h.v_ne_zero h.offLattice_mul,
-    pointX_inv h.q_ne_zero h.u_ne_zero h.offLattice_u,
-    pointPsiTwo_inv h.q_ne_zero hq h.u_ne_zero h.offLattice_u]
-  ring
-
-theorem addDefectDiff_inv_right (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) (hv0 : v ≠ 0)
-    (hv : OffLattice q v) :
-    addDefectDiff q u v⁻¹ = -addDefectDiff q u v := by
-  unfold addDefectDiff
-  rw [inv_inv, pointX_inv hq0 hv0 hv, pointPsiTwo_inv hq0 hq hv0 hv]
-  ring
 
 end Defect
 

@@ -167,12 +167,6 @@ noncomputable def archUnit (t : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) 
       = (1 : AdeleRing (𝓞 K) K).1
     exact congrArg Prod.fst t.inv_mul
 
-theorem archUnit_val_fst (t : (AdeleRing (𝓞 K) K)ˣ) :
-    ((archUnit K t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = (t : AdeleRing (𝓞 K) K).1 := rfl
-
-theorem archUnit_val_snd (t : (AdeleRing (𝓞 K) K)ˣ) :
-    ((archUnit K t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = 1 := rfl
-
 theorem nzd_entries (ν : AdeleRing (𝓞 K) K) (z b : (AdeleRing (𝓞 K) K)ˣ) :
     ((unipotentGL2 ν * centralScalar (𝓞 K) K z * diagOne b : AdelicGL2 (𝓞 K) K) :
         Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) 0 0 = (z : AdeleRing (𝓞 K) K) * b ∧

@@ -101,14 +101,8 @@ theorem ρc_ρc (m : M) : ρc M (ρc M m) = m := by
 theorem Nm_Np (m : M) : Nm M (Np M m) = 0 := by
   simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.id_apply, map_add, ρc_ρc]; abel
 
-theorem Np_Nm (m : M) : Np M (Nm M m) = 0 := by
-  simp only [LinearMap.sub_apply, LinearMap.add_apply, LinearMap.id_apply, map_sub, ρc_ρc]; abel
-
 theorem range_Np_le_ker_Nm : LinearMap.range (Np M) ≤ LinearMap.ker (Nm M) := by
   rintro _ ⟨m, rfl⟩; exact Nm_Np M m
-
-theorem range_Nm_le_ker_Np : LinearMap.range (Nm M) ≤ LinearMap.ker (Np M) := by
-  rintro _ ⟨m, rfl⟩; exact Np_Nm M m
 
 theorem res_ρ_one (m : M) : (Rep.res archimedeanLoc M).ρ (1 : Gc) m = m := by rw [map_one]; rfl
 theorem res_ρ_gen (m : M) : (Rep.res archimedeanLoc M).ρ (archimedeanGen : Gc) m = ρc M m := rfl

@@ -31,51 +31,6 @@ theorem sq_eq_trace_smul_sub_one (γ : SL(2, ℤ)) :
     smul_eq_mul]
   fin_cases i <;> fin_cases j <;> simp [Matrix.one_apply] <;> nlinarith [hdet]
 
-theorem pow_twelve_eq_one_of_trace_sq_lt_four (γ : SL(2, ℤ))
-    (h : (γ : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 < 4) : γ ^ 12 = 1 := by
-  set t := (γ : Matrix (Fin 2) (Fin 2) ℤ).trace with ht
-  have hsq := sq_eq_trace_smul_sub_one γ
-  rw [← ht] at hsq
-  have ht' : t = 0 ∨ t = 1 ∨ t = -1 := by
-    have : t ^ 2 < 4 := h
-    have h1 : -2 < t := by nlinarith
-    have h2 : t < 2 := by nlinarith
-    omega
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_pow, Matrix.SpecialLinearGroup.coe_one]
-  set A := (γ : Matrix (Fin 2) (Fin 2) ℤ) with hA
-  have hA2 : A ^ 2 = t • A - 1 := by rw [sq]; exact hsq
-  rcases ht' with h0 | h1 | h1
-  ·
-    have h4 : A ^ 4 = 1 := by
-      rw [show (4 : ℕ) = 2 * 2 from rfl, pow_mul, hA2, h0, zero_smul, zero_sub]; simp
-    rw [show (12 : ℕ) = 4 * 3 from rfl, pow_mul, h4, one_pow]
-  ·
-    have h3 : A ^ 3 = -1 := by
-      rw [pow_succ, hA2, h1, one_smul, sub_mul, one_mul, ← sq, hA2, h1, one_smul]; abel
-    rw [show (12 : ℕ) = 3 * 4 from rfl, pow_mul, h3]; norm_num
-  ·
-    have h3 : A ^ 3 = 1 := by
-      rw [pow_succ, hA2, h1, neg_one_smul, sub_mul, neg_mul, one_mul, ← sq, hA2, h1, neg_one_smul]; abel
-    rw [show (12 : ℕ) = 3 * 4 from rfl, pow_mul, h3, one_pow]
-
-theorem apply_eq_zero_of_isOfFinOrder {Γ : Subgroup SL(2, ℤ)} {A : Type*} [AddCommGroup A]
-    (h12 : ∀ a : A, 12 • a = 0 → a = 0)
-    (ψ : Additive Γ →+ A) (hψ : IsParabolicHom Γ ψ) (γ : Γ) (hγ : IsOfFinOrder γ) :
-    ψ (Additive.ofMul γ) = 0 := by
-  have hγ' : IsOfFinOrder (γ : SL(2, ℤ)) := by
-    obtain ⟨n, hn, hγn⟩ := hγ.exists_pow_eq_one
-    exact isOfFinOrder_iff_pow_eq_one.mpr ⟨n, hn, by rw [← Subgroup.coe_pow, hγn, Subgroup.coe_one]⟩
-  have hle := Matrix.SpecialLinearGroup.trace_sq_le_four_of_isOfFinOrder (γ : SL(2, ℤ)) hγ'
-  rcases hle.lt_or_eq with hlt | heq
-  · have h12γ : γ ^ 12 = 1 := by
-      apply Subtype.ext
-      rw [Subgroup.coe_pow, Subgroup.coe_one]
-      exact pow_twelve_eq_one_of_trace_sq_lt_four _ hlt
-    apply h12
-    rw [← map_nsmul, ← ofMul_pow, h12γ, ofMul_one, map_zero]
-  · exact hψ γ heq
-
 end Ws23.LiftLatticeBot
 
 namespace Ws23

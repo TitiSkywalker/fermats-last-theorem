@@ -35,13 +35,6 @@ theorem wronskian_expand_pow_eq_zero (p : ℕ) [Fact p.Prime] [CharP k p] {j : �
     (f g : k[X]) : wronskian (expand k (p ^ j) f) (expand k (p ^ j) g) = 0 := by
   simp only [wronskian, derivative_expand_pow_eq_zero p hj, mul_zero, zero_mul, sub_self]
 
-theorem ne_C_mul_of_wronskian_ne_zero {u v : k[X]} (hw : wronskian u v ≠ 0) (c : k) :
-    u ≠ C c * v := by
-  rintro rfl
-  apply hw
-  simp only [wronskian, derivative_mul, derivative_C, zero_mul, zero_add]
-  ring
-
 theorem max_natDegree_pos_of_wronskian_ne_zero {u v : k[X]} (hw : wronskian u v ≠ 0) :
     0 < max u.natDegree v.natDegree := by
   by_contra h
@@ -220,9 +213,6 @@ variable (p : ℕ) [Fact p.Prime] [CharP k p]
 theorem eval_pow_eq_eval_map_iterateFrobenius (u : k[X]) (y : k) (j : ℕ) :
     (u.eval y) ^ (p ^ j) = (u.map (iterateFrobenius k p j)).eval (y ^ (p ^ j)) := by
   rw [eval_map, ← iterateFrobenius_def, ← iterateFrobenius_def p j y, eval₂_at_apply]
-
-theorem isCoprime_map_iff {u v : k[X]} (f : k →+* k) : IsCoprime (u.map f) (v.map f) ↔ IsCoprime u v :=
-  isCoprime_map f
 
 theorem natDegree_map' (u : k[X]) (f : k →+* k) : (u.map f).natDegree = u.natDegree :=
   natDegree_map_eq_of_injective f.injective u

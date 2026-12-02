@@ -230,26 +230,6 @@ theorem lambda_nMap {B' : Type} [CommRing B'] {j' : Zp2 p →+* B'} (D' : Graded
   obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
   rw [nMap_nMk, lambda_nMk, lambda_nMk, map_add, hPi, hV]
 
-theorem nMap_nu {B' : Type} [CommRing B'] {j' : Zp2 p →+* B'} (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x)) (z : D.NMod) :
-    D.nMap D' f hV hPi (nu D z) = nu D' (D.nMap D' f hV hPi z) := by
-  obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
-  rw [nu_nMk, nMap_nMk, nMap_nMk, nu_nMk, hV, hV]
-
-theorem nMap_nVarpi {B' : Type} [CommRing B'] {j' : Zp2 p →+* B'} (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x)) (z : D.NMod) :
-    D.nMap D' f hV hPi (D.nVarpi z) = D'.nVarpi (D.nMap D' f hV hPi z) := by
-  obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
-  rw [nVarpi_nMk, nMap_nMk, nMap_nMk, nVarpi_nMk, hPi, hPi]
-
-theorem nMap_nsmul' {B' : Type} [CommRing B'] {j' : Zp2 p →+* B'} (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x)) (n : ℕ) (z : D.NMod) :
-    D.nMap D' f hV hPi (n • z) = n • D.nMap D' f hV hPi z :=
-  map_nsmul _ n z
-
 theorem varpi_lambda_eq_of_mem_eta (hVF : ∀ x : D.M, D.verschiebung (D.frobenius x) = (p : ℕ) • x)
     (L : D.M →+ D.NMod) (hL : D.IsCartierLMap L) (z : D.NMod)
     (hz : z ∈ D.eta L hL.map_verschiebung) :

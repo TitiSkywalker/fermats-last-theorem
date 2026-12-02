@@ -34,17 +34,6 @@ theorem secondCountableTopology_units (M : Type*) [Monoid M] [TopologicalSpace M
     (MulOpposite.opHomeomorph (M := M)).symm.isEmbedding.secondCountableTopology
   exact Units.isEmbedding_embedProduct.secondCountableTopology
 
-theorem indicator_forall_eq_prod {ι X : Type*} [Fintype ι] (S : Set X) (c : ι → X) (P : Prop) [Decidable P]
-    (hP : P ↔ ∀ j, c j ∈ S) :
-    (if P then (1 : ℂ) else 0) = ∏ j, S.indicator (fun _ => (1 : ℂ)) (c j) := by
-  classical
-  by_cases h : P
-  · rw [if_pos h]
-    exact (Finset.prod_eq_one fun j _ => by rw [Set.indicator_of_mem ((hP.1 h) j)]).symm
-  · rw [if_neg h]
-    obtain ⟨j, hj⟩ := not_forall.1 (mt hP.2 h)
-    exact (Finset.prod_eq_zero (Finset.mem_univ j) (by rw [Set.indicator_of_notMem hj])).symm
-
 theorem isRegularSemisimple_diagUnits2 {F : Type*} [Field F] (a b : Fˣ) (hab : a ≠ b) :
     AutomorphicForm.IsRegularSemisimple (diagUnits2 a b) := by
   unfold AutomorphicForm.IsRegularSemisimple
@@ -100,11 +89,6 @@ open AutomorphicForm
 theorem mem_integers_iff_norm (y : v.adicCompletion K) :
     y ∈ v.adicCompletionIntegers K ↔ ‖y‖ ≤ 1 := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
-
-theorem coe_integers_eq_closedBall :
-    (v.adicCompletionIntegers K : Set (v.adicCompletion K)) = Metric.closedBall (0 : v.adicCompletion K) 1 := by
-  ext y
-  rw [SetLike.mem_coe, mem_integers_iff_norm, Metric.mem_closedBall, dist_zero_right]
 
 theorem norm_entry_le_one_of_mem {g : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v)
     (i j : Fin 2) : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j‖ ≤ 1 :=

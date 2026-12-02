@@ -46,10 +46,6 @@ variable (K : Type*) [Field K] [IsAlgClosed K]
       rw [toMul_zsmul, toMul_ofMul, zpow_neg, zpow_natCast, ← inv_inv a.toMul]
       exact congrArg (·⁻¹) (Units.ext (by rw [Units.val_pow_eq_pow_val, Units.val_mk0, hy]))
 
-theorem injective_additiveUnits : Module.Injective ℤ (Additive Kˣ) :=
-  letI := divisibleByIntAdditiveUnits K
-  (Module.Baer.of_divisible (Additive Kˣ)).injective
-
 variable {K}
 
 theorem exists_char_apply_eq (q : ℚ) (hq : q ≠ 0) (u : Kˣ) :
@@ -203,17 +199,6 @@ theorem coeff_zero_single_mul_ofPowerSeries {q : ℚ} (hq : 0 < q) (f : PowerSer
   HahnSeries.coeff_eq_zero_of_lt_orderTop
     (lt_of_lt_of_le (WithTop.coe_pos.mpr hq) (orderTop_single_mul_ofPowerSeries q f))
 
-theorem specialFibre_map_ofPowerSeries (W : WeierstrassCurve (PowerSeries Qbar)) :
-    specialFibre (W.map ι) = W.map PowerSeries.constantCoeff := by
-  simp only [specialFibre, WeierstrassCurve.map, coeff_zero_ofPowerSeries]
-
-theorem integralCoeffs_map_ofPowerSeries (W : WeierstrassCurve (PowerSeries Qbar)) :
-    IntegralCoeffs (W.map ι) := by
-  unfold IntegralCoeffs
-  exact ⟨orderTop_ofPowerSeries_nonneg _, orderTop_ofPowerSeries_nonneg _,
-    orderTop_ofPowerSeries_nonneg _, orderTop_ofPowerSeries_nonneg _,
-    orderTop_ofPowerSeries_nonneg _⟩
-
 theorem orderTop_pow_eq_nsmul (x : H) (n : ℕ) : (x ^ n).orderTop = n • x.orderTop := by
   induction n with
   | zero => rw [pow_zero, HahnSeries.orderTop_one, zero_nsmul]
@@ -248,20 +233,6 @@ theorem orderTop_jNear_of_ne {j₀ : Qbar} (h : j₀ ≠ 0) : (jNear j₀).order
 theorem orderTop_jNear_zero : (jNear 0).orderTop = (1 : ℚ) := by
   rw [jNear_zero, HahnSeries.orderTop_single one_ne_zero]
 
-theorem nearCurve_eq_map (j₀ : Qbar) :
-    nearCurve j₀ =
-      (WeierstrassCurve.ofJNe0Or1728 (PowerSeries.C j₀ + PowerSeries.X)).map ι := by
-  rw [map_ofJNe0Or1728, map_add, HahnSeries.ofPowerSeries_C, HahnSeries.ofPowerSeries_X,
-    nearCurve_eq_ofJNe0Or1728, jNear]
-
-theorem integralCoeffs_nearCurve (j₀ : Qbar) : IntegralCoeffs (nearCurve j₀) := by
-  rw [nearCurve_eq_map]; exact integralCoeffs_map_ofPowerSeries _
-
-theorem specialFibre_nearCurve (j₀ : Qbar) :
-    specialFibre (nearCurve j₀) = WeierstrassCurve.ofJNe0Or1728 j₀ := by
-  rw [nearCurve_eq_map, specialFibre_map_ofPowerSeries, map_ofJNe0Or1728, map_add,
-    PowerSeries.constantCoeff_C, PowerSeries.constantCoeff_X, add_zero]
-
 theorem nearCurve_Δ (j₀ : Qbar) :
     (nearCurve j₀).Δ = jNear j₀ ^ 2 * jNear (j₀ - 1728) ^ 9 := by
   rw [nearCurve_eq_ofJNe0Or1728, WeierstrassCurve.ofJNe0Or1728_Δ, jNear_sub_ofNat]
@@ -284,10 +255,6 @@ private theorem nearCurve_delta_orderTop_1728 : (nearCurve 1728).Δ.orderTop = (
     orderTop_jNear_of_ne (by norm_num : (1728 : Qbar) ≠ 0), sub_self, orderTop_jNear_zero,
     nsmul_zero, zero_add, ← WithTop.coe_nsmul]
   norm_num
-
-theorem specialFibre_nearCurve_generic (j₀ : Qbar) (h0 : j₀ ≠ 0) (h1728 : j₀ ≠ 1728) :
-    specialFibre (nearCurve j₀) = WeierstrassCurve.ofJ j₀ := by
-  rw [specialFibre_nearCurve, WeierstrassCurve.ofJ_ne_0_ne_1728 j₀ h0 h1728]
 
 theorem goodModel_1728_eq : goodModel 1728 =
     ⟨HahnSeries.single (1 / 4 : ℚ) 1, 0, 0, HahnSeries.C (-36),
@@ -372,21 +339,6 @@ theorem eval_ΨSq_eq_zero_of_nsmul_some_eq_zero {F : Type*} [Field F] [Decidable
   rw [natCast_zsmul, htor] at heq
   exact (WeierstrassCurve.Affine.Point.some_ne_zero h') heq.symm
 
-open WeierstrassCurve in
-
-theorem eval_preΨ'_eq_zero_or_eval_Ψ₂Sq_eq_zero_of_nsmul_some_eq_zero
-    {F : Type*} [Field F] [DecidableEq F]
-    (W : WeierstrassCurve F) {x y : F} (h : W.toAffine.Nonsingular x y)
-    {d : ℕ} (htor : d • (Affine.Point.some x y h : W.toAffine.Point) = 0) :
-    (W.preΨ' d).eval x = 0 ∨ W.Ψ₂Sq.eval x = 0 := by
-  have := eval_ΨSq_eq_zero_of_nsmul_some_eq_zero W h htor
-  rw [WeierstrassCurve.ΨSq_ofNat, Polynomial.eval_mul, Polynomial.eval_pow,
-    mul_eq_zero, pow_eq_zero_iff two_ne_zero] at this
-  refine this.imp_right (fun h => ?_)
-  split_ifs at h with heven
-  · simpa using h
-  · simp at h
-
 theorem orderTop_intCast {n : ℤ} (hn : n ≠ 0) : (n : H).orderTop = 0 := by
   rw [← HahnSeries.single_zero_intCast]
   exact HahnSeries.orderTop_single (Int.cast_ne_zero.mpr hn)
@@ -406,10 +358,6 @@ def liftToIntegralO (W : WeierstrassCurve H) (hW : IntegralCoeffs W) :
 
 theorem map_liftToIntegralO (W : WeierstrassCurve H) (hW : IntegralCoeffs W) :
     (liftToIntegralO W hW).map integralO.subtype = W := by
-  rfl
-
-theorem map_liftToIntegralO_resO (W : WeierstrassCurve H) (hW : IntegralCoeffs W) :
-    (liftToIntegralO W hW).map resO = specialFibre W := by
   rfl
 
 theorem orderTop_coeff_ΨSq_nonneg (W : WeierstrassCurve H) (hW : IntegralCoeffs W) (n : ℤ)
@@ -471,64 +419,6 @@ theorem orderTop_mul_nonneg {u v : H} (hu : 0 ≤ u.orderTop) (hv : 0 ≤ v.orde
     0 ≤ (u * v).orderTop := by
   rw [HahnSeries.orderTop_mul]; exact add_nonneg hu hv
 
-theorem orderTop_add_nonneg {u v : H} (hu : 0 ≤ u.orderTop) (hv : 0 ≤ v.orderTop) :
-    0 ≤ (u + v).orderTop :=
-  le_trans (le_min hu hv) HahnSeries.min_orderTop_le_orderTop_add
-
-theorem orderTop_neg_nonneg {u : H} (hu : 0 ≤ u.orderTop) : 0 ≤ (-u).orderTop := by
-  rw [HahnSeries.orderTop_neg]; exact hu
-
-theorem orderTop_sub_nonneg {u v : H} (hu : 0 ≤ u.orderTop) (hv : 0 ≤ v.orderTop) :
-    0 ≤ (u - v).orderTop := by
-  rw [sub_eq_add_neg]; exact orderTop_add_nonneg hu (orderTop_neg_nonneg hv)
-
-theorem order_div (u v : H) (hu : u ≠ 0) (hv : v ≠ 0) :
-    (u / v).order = u.order - v.order := by
-  have huv : u / v ≠ 0 := div_ne_zero hu hv
-  have h := HahnSeries.order_mul_of_ne_zero (x := u / v) (y := v)
-    (mul_ne_zero (HahnSeries.leadingCoeff_ne_zero.mpr huv)
-      (HahnSeries.leadingCoeff_ne_zero.mpr hv))
-  rw [div_mul_cancel₀ u hv] at h
-  linarith [h]
-
-theorem order_pos_of_coeff_zero_eq_zero {u : H} (hu : u ≠ 0) (hint : 0 ≤ u.orderTop)
-    (h0 : u.coeff 0 = 0) : 0 < u.order := by
-  have hne : u.order ≠ 0 := fun h =>
-    hu (HahnSeries.coeff_order_eq_zero.mp (by rw [h]; exact h0))
-  have hge : 0 ≤ u.order := by
-    rw [← HahnSeries.order_eq_orderTop_of_ne_zero hu] at hint
-    exact_mod_cast hint
-  exact lt_of_le_of_ne hge (Ne.symm hne)
-
-theorem order_eq_zero_of_coeff_zero_ne_zero {u : H} (hint : 0 ≤ u.orderTop)
-    (h0 : u.coeff 0 ≠ 0) : u.order = 0 ∧ u ≠ 0 := by
-  have hu : u ≠ 0 := fun h => h0 (by rw [h]; exact HahnSeries.coeff_zero)
-  refine ⟨?_, hu⟩
-  have hle : u.orderTop ≤ ((0 : ℚ) : WithTop ℚ) := HahnSeries.orderTop_le_of_coeff_ne_zero h0
-  have heq : u.orderTop = 0 := le_antisymm (by exact_mod_cast hle) hint
-  have := (HahnSeries.order_eq_orderTop_of_ne_zero hu).trans heq
-  exact_mod_cast this
-
-theorem coeff_zero_div_of_unit {u v : H} (hu : 0 ≤ u.orderTop) (hv : 0 ≤ v.orderTop)
-    (hv0 : v.coeff 0 ≠ 0) :
-    0 ≤ (u / v).orderTop ∧ (u / v).coeff 0 = u.coeff 0 / v.coeff 0 := by
-  obtain ⟨hvord, hvne⟩ := order_eq_zero_of_coeff_zero_ne_zero hv hv0
-  rcases eq_or_ne u 0 with rfl | hu0
-  · simp [zero_div, HahnSeries.orderTop_zero, HahnSeries.coeff_zero]
-  · have hdiv0 : u / v ≠ 0 := div_ne_zero hu0 hvne
-    have hordu : 0 ≤ u.order := by
-      rw [← HahnSeries.order_eq_orderTop_of_ne_zero hu0] at hu
-      exact_mod_cast hu
-    have hint : 0 ≤ (u / v).orderTop := by
-      rw [← HahnSeries.order_eq_orderTop_of_ne_zero hdiv0]
-      have : (u / v).order = u.order := by rw [order_div u v hu0 hvne, hvord, sub_zero]
-      rw [this]
-      exact_mod_cast hordu
-    refine ⟨hint, ?_⟩
-    have hmul := coeff_zero_mul_of_integral hint hv
-    rw [div_mul_cancel₀ u hvne] at hmul
-    rw [hmul, mul_div_cancel_right₀ _ hv0]
-
 theorem specialFibre_Δ (W : WeierstrassCurve H) (hW : IntegralCoeffs W) :
     (specialFibre W).Δ = W.Δ.coeff 0 := by
   obtain ⟨h₁, h₂, h₃, h₄, h₆⟩ := hW
@@ -543,417 +433,10 @@ theorem specialFibre_Δ (W : WeierstrassCurve H) (hW : IntegralCoeffs W) :
     rfl
   rw [e₁, resO_apply, e₂]
 
-theorem redPoint_some_ne_zero (W : WeierstrassCurve H) (hW : IntegralCoeffs W)
-    (hΔ : W.Δ.orderTop = 0) {x y : H} (hx : 0 ≤ x.orderTop) (hy : 0 ≤ y.orderTop)
-    (h : W.toAffine.Nonsingular x y) :
-    redPoint W hW hΔ (WeierstrassCurve.Affine.Point.some x y h) ≠ 0 := by
-  rw [redPoint_some W hW hΔ hx hy h]
-  exact WeierstrassCurve.Affine.Point.some_ne_zero _
-
-theorem redPoint_neg (W : WeierstrassCurve H) (hW : IntegralCoeffs W)
-    (hΔ : W.Δ.orderTop = 0) {x y : H} (hx : 0 ≤ x.orderTop) (hy : 0 ≤ y.orderTop)
-    (h : W.toAffine.Nonsingular x y) :
-    redPoint W hW hΔ (-WeierstrassCurve.Affine.Point.some x y h) =
-      -redPoint W hW hΔ (WeierstrassCurve.Affine.Point.some x y h) := by
-  have hnegY : 0 ≤ (W.toAffine.negY x y).orderTop :=
-    orderTop_sub_nonneg (orderTop_sub_nonneg (orderTop_neg_nonneg hy)
-      (orderTop_mul_nonneg hW.1 hx)) hW.2.2.1
-  have hcoeff : (W.toAffine.negY x y).coeff 0 =
-      (specialFibre W).toAffine.negY (x.coeff 0) (y.coeff 0) := by
-    show (-y - W.a₁ * x - W.a₃).coeff 0 =
-      -(y.coeff 0) - W.a₁.coeff 0 * x.coeff 0 - W.a₃.coeff 0
-    rw [HahnSeries.coeff_sub, HahnSeries.coeff_sub, HahnSeries.coeff_neg,
-      coeff_zero_mul_of_integral hW.1 hx]
-  rw [WeierstrassCurve.Affine.Point.neg_some, redPoint_some W hW hΔ hx hnegY,
-    redPoint_some W hW hΔ hx hy, WeierstrassCurve.Affine.Point.neg_some]
-  congr 1
-
-theorem orderTop_addX_neg (W : WeierstrassCurve H) (hW : IntegralCoeffs W)
-    {x₁ x₂ ℓ : H} (hx₁ : 0 ≤ x₁.orderTop) (hx₂ : 0 ≤ x₂.orderTop) (hℓ : ℓ.orderTop < 0) :
-    (W.toAffine.addX x₁ x₂ ℓ).orderTop < 0 := by
-  have hℓ0 : ℓ ≠ 0 := HahnSeries.orderTop_ne_top.mp (ne_of_lt (lt_of_lt_of_le hℓ le_top))
-  set q : ℚ := ℓ.order with hqdef
-  have hcoe : ℓ.orderTop = ((q : ℚ) : WithTop ℚ) :=
-    (HahnSeries.order_eq_orderTop_of_ne_zero hℓ0).symm
-  have hqneg : q < 0 := by rw [hcoe] at hℓ; exact_mod_cast hℓ
-  have hsq : (ℓ ^ 2).orderTop = ((q + q : ℚ) : WithTop ℚ) := by
-    rw [pow_two, HahnSeries.orderTop_mul, hcoe]
-    norm_cast
-  have hqq : ((q + q : ℚ) : WithTop ℚ) < ((q : ℚ) : WithTop ℚ) := by
-    exact_mod_cast (by linarith : q + q < q)
-  have hq0 : ((q : ℚ) : WithTop ℚ) < 0 := by exact_mod_cast hqneg
-
-  have hba : ((q : ℚ) : WithTop ℚ) ≤ (W.a₁ * ℓ).orderTop := by
-    rw [HahnSeries.orderTop_mul, hcoe]
-    calc ((q : ℚ) : WithTop ℚ) = 0 + ((q : ℚ) : WithTop ℚ) := (zero_add _).symm
-      _ ≤ W.a₁.orderTop + ((q : ℚ) : WithTop ℚ) := add_le_add hW.1 le_rfl
-  have step₁ : (ℓ ^ 2 + W.a₁ * ℓ).orderTop = ((q + q : ℚ) : WithTop ℚ) := by
-    rw [HahnSeries.orderTop_add_eq_left (by rw [hsq]; exact lt_of_lt_of_le hqq hba), hsq]
-  have hstep : ∀ (u v : H), u.orderTop = ((q + q : ℚ) : WithTop ℚ) → 0 ≤ v.orderTop →
-      (u - v).orderTop = ((q + q : ℚ) : WithTop ℚ) := by
-    intro u v hu hv
-    rw [sub_eq_add_neg, HahnSeries.orderTop_add_eq_left
-      (by rw [hu, HahnSeries.orderTop_neg]
-          exact lt_of_lt_of_le (lt_of_lt_of_le hqq (le_of_lt hq0)) hv), hu]
-  have step₂ := hstep _ W.a₂ step₁ hW.2.1
-  have step₃ := hstep _ x₁ step₂ hx₁
-  have step₄ := hstep _ x₂ step₃ hx₂
-  show (ℓ ^ 2 + W.a₁ * ℓ - W.a₂ - x₁ - x₂).orderTop < 0
-  rw [step₄]
-  exact lt_trans hqq hq0
-
-theorem orderTop_negY_nonneg (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {x y : H}
-    (hx : 0 ≤ x.orderTop) (hy : 0 ≤ y.orderTop) : 0 ≤ (W.toAffine.negY x y).orderTop :=
-  orderTop_sub_nonneg (orderTop_sub_nonneg (orderTop_neg_nonneg hy)
-    (orderTop_mul_nonneg hW.1 hx)) hW.2.2.1
-
-theorem coeff_zero_negY (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {x y : H}
-    (hx : 0 ≤ x.orderTop) :
-    (W.toAffine.negY x y).coeff 0 =
-      (specialFibre W).toAffine.negY (x.coeff 0) (y.coeff 0) := by
-  show (-y - W.a₁ * x - W.a₃).coeff 0 =
-    -(y.coeff 0) - W.a₁.coeff 0 * x.coeff 0 - W.a₃.coeff 0
-  rw [HahnSeries.coeff_sub, HahnSeries.coeff_sub, HahnSeries.coeff_neg,
-    coeff_zero_mul_of_integral hW.1 hx]
-
-theorem chord_cross_identity (W : WeierstrassCurve H) {x₁ y₁ x₂ y₂ : H}
-    (e₁ : W.toAffine.Equation x₁ y₁) (e₂ : W.toAffine.Equation x₂ y₂) :
-    (y₁ - y₂) * (y₁ + y₂ + W.a₁ * x₁ + W.a₃) =
-      (x₁ - x₂) * (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂) := by
-  rw [WeierstrassCurve.Affine.equation_iff] at e₁ e₂
-  linear_combination e₁ - e₂
-
-theorem lift_tangentNum (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {x y : H}
-    (hx : 0 ≤ x.orderTop) (hy : 0 ≤ y.orderTop) :
-    0 ≤ (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y).orderTop ∧
-      (3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y).coeff 0 =
-        3 * (x.coeff 0) ^ 2 + 2 * W.a₂.coeff 0 * x.coeff 0 + W.a₄.coeff 0
-          - W.a₁.coeff 0 * y.coeff 0 := by
-  obtain ⟨h₁, h₂, h₃, h₄, h₆⟩ := hW
-  have hval : 3 * x ^ 2 + 2 * W.a₂ * x + W.a₄ - W.a₁ * y =
-      ((3 * ⟨x, hx⟩ ^ 2 + 2 * ⟨W.a₂, h₂⟩ * ⟨x, hx⟩ + ⟨W.a₄, h₄⟩
-        - ⟨W.a₁, h₁⟩ * ⟨y, hy⟩ : integralO) : H) := by
-    push_cast
-    rfl
-  constructor
-  · rw [hval]
-    exact mem_integralO.mp (SetLike.coe_mem _)
-  · rw [hval, ← resO_apply]
-    simp only [map_sub, map_add, map_mul, map_pow, map_ofNat, resO_apply]
-
-theorem lift_chordNum (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {x₁ x₂ y₂ : H}
-    (hx₁ : 0 ≤ x₁.orderTop) (hx₂ : 0 ≤ x₂.orderTop) (hy₂ : 0 ≤ y₂.orderTop) :
-    0 ≤ (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂).orderTop ∧
-      (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂).coeff 0 =
-        (x₁.coeff 0) ^ 2 + x₁.coeff 0 * x₂.coeff 0 + (x₂.coeff 0) ^ 2
-          + W.a₂.coeff 0 * (x₁.coeff 0 + x₂.coeff 0) + W.a₄.coeff 0
-          - W.a₁.coeff 0 * y₂.coeff 0 := by
-  obtain ⟨h₁, h₂, h₃, h₄, h₆⟩ := hW
-  have hval : x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂ =
-      ((⟨x₁, hx₁⟩ ^ 2 + ⟨x₁, hx₁⟩ * ⟨x₂, hx₂⟩ + ⟨x₂, hx₂⟩ ^ 2
-        + ⟨W.a₂, h₂⟩ * (⟨x₁, hx₁⟩ + ⟨x₂, hx₂⟩) + ⟨W.a₄, h₄⟩
-        - ⟨W.a₁, h₁⟩ * ⟨y₂, hy₂⟩ : integralO) : H) := by
-    push_cast
-    rfl
-  constructor
-  · rw [hval]
-    exact mem_integralO.mp (SetLike.coe_mem _)
-  · rw [hval, ← resO_apply]
-    simp only [map_sub, map_add, map_mul, map_pow, resO_apply]
-
-theorem lift_chordDen (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {x₁ y₁ y₂ : H}
-    (hx₁ : 0 ≤ x₁.orderTop) (hy₁ : 0 ≤ y₁.orderTop) (hy₂ : 0 ≤ y₂.orderTop) :
-    0 ≤ (y₁ + y₂ + W.a₁ * x₁ + W.a₃).orderTop ∧
-      (y₁ + y₂ + W.a₁ * x₁ + W.a₃).coeff 0 =
-        y₁.coeff 0 + y₂.coeff 0 + W.a₁.coeff 0 * x₁.coeff 0 + W.a₃.coeff 0 := by
-  obtain ⟨h₁, h₂, h₃, h₄, h₆⟩ := hW
-  have hval : y₁ + y₂ + W.a₁ * x₁ + W.a₃ =
-      ((⟨y₁, hy₁⟩ + ⟨y₂, hy₂⟩ + ⟨W.a₁, h₁⟩ * ⟨x₁, hx₁⟩ + ⟨W.a₃, h₃⟩ : integralO) : H) := by
-    push_cast
-    rfl
-  constructor
-  · rw [hval]
-    exact mem_integralO.mp (SetLike.coe_mem _)
-  · rw [hval, ← resO_apply]
-    simp only [map_add, map_mul, resO_apply]
-
-theorem lift_addX (W : WeierstrassCurve H) (hW : IntegralCoeffs W) {x₁ x₂ ℓ : H}
-    (hx₁ : 0 ≤ x₁.orderTop) (hx₂ : 0 ≤ x₂.orderTop) (hℓ : 0 ≤ ℓ.orderTop) :
-    0 ≤ (W.toAffine.addX x₁ x₂ ℓ).orderTop ∧
-      (W.toAffine.addX x₁ x₂ ℓ).coeff 0 =
-        (specialFibre W).toAffine.addX (x₁.coeff 0) (x₂.coeff 0) (ℓ.coeff 0) := by
-  obtain ⟨h₁, h₂, h₃, h₄, h₆⟩ := hW
-  have hval : W.toAffine.addX x₁ x₂ ℓ =
-      ((⟨ℓ, hℓ⟩ ^ 2 + ⟨W.a₁, h₁⟩ * ⟨ℓ, hℓ⟩ - ⟨W.a₂, h₂⟩ - ⟨x₁, hx₁⟩
-        - ⟨x₂, hx₂⟩ : integralO) : H) := by
-    show ℓ ^ 2 + W.a₁ * ℓ - W.a₂ - x₁ - x₂ = _
-    push_cast
-    rfl
-  constructor
-  · rw [hval]
-    exact mem_integralO.mp (SetLike.coe_mem _)
-  · rw [hval, ← resO_apply]
-    show _ = (ℓ.coeff 0) ^ 2 + W.a₁.coeff 0 * (ℓ.coeff 0) - W.a₂.coeff 0
-      - x₁.coeff 0 - x₂.coeff 0
-    simp only [map_sub, map_add, map_mul, map_pow, resO_apply]
-
-theorem orderTop_slope_neg_of_bar_vertical (W : WeierstrassCurve H) (hW : IntegralCoeffs W)
-    (hΔ : W.Δ.orderTop = 0) {x₁ y₁ x₂ y₂ : H}
-    (h₁ : W.toAffine.Nonsingular x₁ y₁) (h₂ : W.toAffine.Nonsingular x₂ y₂)
-    (hx₁ : 0 ≤ x₁.orderTop) (hy₁ : 0 ≤ y₁.orderTop)
-    (hx₂ : 0 ≤ x₂.orderTop) (hy₂ : 0 ≤ y₂.orderTop)
-    (hv : ¬(x₁ = x₂ ∧ y₁ = W.toAffine.negY x₂ y₂))
-    (hvbx : x₁.coeff 0 = x₂.coeff 0)
-    (hvby : y₁.coeff 0 = (specialFibre W).toAffine.negY (x₂.coeff 0) (y₂.coeff 0)) :
-    (W.toAffine.slope x₁ x₂ y₁ y₂).orderTop < 0 := by
-  have hb1 := nonsingular_specialFibre W hW hΔ hx₁ hy₁ h₁
-  have hvby' : y₁.coeff 0 = -(y₂.coeff 0) - W.a₁.coeff 0 * x₂.coeff 0 - W.a₃.coeff 0 := hvby
-  by_cases hx12 : x₁ = x₂
-  ·
-    have hy12 : y₁ ≠ W.toAffine.negY x₂ y₂ := fun h => hv ⟨hx12, h⟩
-    have hy21 : y₁ = y₂ := WeierstrassCurve.Affine.Y_eq_of_Y_ne h₁.1 h₂.1 hx12 hy12
-    have hy21c : y₁.coeff 0 = y₂.coeff 0 := by rw [hy21]
-    rw [WeierstrassCurve.Affine.slope_of_Y_ne hx12 hy12]
-    have hdead : 2 * y₁.coeff 0 + W.a₁.coeff 0 * x₁.coeff 0 + W.a₃.coeff 0 = 0 := by
-      linear_combination hvby' + hy21c + W.a₁.coeff 0 * hvbx
-    obtain ⟨hNint, hNcoeff⟩ := lift_tangentNum W hW hx₁ hy₁
-    have hNbar : (3 * x₁ ^ 2 + 2 * W.a₂ * x₁ + W.a₄ - W.a₁ * y₁).coeff 0 ≠ 0 := by
-      obtain ⟨-, hdisj⟩ := (WeierstrassCurve.Affine.nonsingular_iff' _ _).mp hb1
-      rcases hdisj with hA | hB
-      · have hA' : W.a₁.coeff 0 * y₁.coeff 0
-            - (3 * (x₁.coeff 0) ^ 2 + 2 * W.a₂.coeff 0 * x₁.coeff 0 + W.a₄.coeff 0) ≠ 0 := hA
-        rw [hNcoeff]
-        intro h0
-        exact hA' (by linear_combination -h0)
-      · have hB' : 2 * y₁.coeff 0 + W.a₁.coeff 0 * x₁.coeff 0 + W.a₃.coeff 0 ≠ 0 := hB
-        exact absurd hdead hB'
-    have hNne : 3 * x₁ ^ 2 + 2 * W.a₂ * x₁ + W.a₄ - W.a₁ * y₁ ≠ 0 :=
-      fun h => hNbar (by rw [h]; exact HahnSeries.coeff_zero)
-    obtain ⟨hNord, -⟩ := order_eq_zero_of_coeff_zero_ne_zero hNint hNbar
-    have hdne : y₁ - W.toAffine.negY x₁ y₁ ≠ 0 :=
-      sub_ne_zero.mpr fun h => hy12 (by rw [← hx12, ← hy21]; exact h)
-    have hdint : 0 ≤ (y₁ - W.toAffine.negY x₁ y₁).orderTop :=
-      orderTop_sub_nonneg hy₁ (orderTop_negY_nonneg W hW hx₁ hy₁)
-    have hdbar : (y₁ - W.toAffine.negY x₁ y₁).coeff 0 = 0 := by
-      rw [HahnSeries.coeff_sub, coeff_zero_negY W hW hx₁]
-      show y₁.coeff 0 - (-(y₁.coeff 0) - W.a₁.coeff 0 * x₁.coeff 0 - W.a₃.coeff 0) = 0
-      linear_combination hdead
-    have hdpos : 0 < (y₁ - W.toAffine.negY x₁ y₁).order :=
-      order_pos_of_coeff_zero_eq_zero hdne hdint hdbar
-    have hQne : (3 * x₁ ^ 2 + 2 * W.a₂ * x₁ + W.a₄ - W.a₁ * y₁)
-        / (y₁ - W.toAffine.negY x₁ y₁) ≠ 0 := div_ne_zero hNne hdne
-    rw [← HahnSeries.order_eq_orderTop_of_ne_zero hQne,
-      order_div _ _ hNne hdne, hNord]
-    exact_mod_cast (by linarith : (0 : ℚ) - (y₁ - W.toAffine.negY x₁ y₁).order < 0)
-  ·
-    rw [WeierstrassCurve.Affine.slope_of_X_ne hx12]
-    have hsubne : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx12
-    have hsubint : 0 ≤ (x₁ - x₂).orderTop := orderTop_sub_nonneg hx₁ hx₂
-    have hsubbar : (x₁ - x₂).coeff 0 = 0 := by
-      rw [HahnSeries.coeff_sub, sub_eq_zero]; exact hvbx
-    have hsubpos : 0 < (x₁ - x₂).order :=
-      order_pos_of_coeff_zero_eq_zero hsubne hsubint hsubbar
-    by_cases hyb : y₁.coeff 0 = y₂.coeff 0
-    ·
-      obtain ⟨hDint, hDcoeff⟩ := lift_chordDen W hW hx₁ hy₁ hy₂
-      obtain ⟨hNint, hNcoeff⟩ := lift_chordNum W hW hx₁ hx₂ hy₂
-      have hdead : 2 * y₁.coeff 0 + W.a₁.coeff 0 * x₁.coeff 0 + W.a₃.coeff 0 = 0 := by
-        linear_combination hvby' + hyb + W.a₁.coeff 0 * hvbx
-      have hNbar : (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄
-          - W.a₁ * y₂).coeff 0 ≠ 0 := by
-        obtain ⟨-, hdisj⟩ := (WeierstrassCurve.Affine.nonsingular_iff' _ _).mp hb1
-        rcases hdisj with hA | hB
-        · have hA' : W.a₁.coeff 0 * y₁.coeff 0
-              - (3 * (x₁.coeff 0) ^ 2 + 2 * W.a₂.coeff 0 * x₁.coeff 0 + W.a₄.coeff 0) ≠ 0 := hA
-          rw [hNcoeff]
-          intro h0
-          exact hA' (by linear_combination -h0 + W.a₁.coeff 0 * hyb
-            - (2 * x₁.coeff 0 + x₂.coeff 0 + W.a₂.coeff 0) * hvbx)
-        · have hB' : 2 * y₁.coeff 0 + W.a₁.coeff 0 * x₁.coeff 0 + W.a₃.coeff 0 ≠ 0 := hB
-          exact absurd hdead hB'
-      have hNne : x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂ ≠ 0 :=
-        fun h => hNbar (by rw [h]; exact HahnSeries.coeff_zero)
-      obtain ⟨hNord, -⟩ := order_eq_zero_of_coeff_zero_ne_zero hNint hNbar
-      have hDbar : (y₁ + y₂ + W.a₁ * x₁ + W.a₃).coeff 0 = 0 := by
-        rw [hDcoeff]
-        linear_combination hdead - hyb
-      have hDne : y₁ + y₂ + W.a₁ * x₁ + W.a₃ ≠ 0 := by
-        intro h0
-        have hKEY := chord_cross_identity W h₁.1 h₂.1
-        rw [h0, mul_zero] at hKEY
-        exact hNne ((mul_eq_zero.mp hKEY.symm).resolve_left hsubne)
-      have hDpos : 0 < (y₁ + y₂ + W.a₁ * x₁ + W.a₃).order :=
-        order_pos_of_coeff_zero_eq_zero hDne hDint hDbar
-      have hℓeq : (y₁ - y₂) / (x₁ - x₂) =
-          (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂)
-            / (y₁ + y₂ + W.a₁ * x₁ + W.a₃) := by
-        rw [div_eq_div_iff hsubne hDne]
-        linear_combination chord_cross_identity W h₁.1 h₂.1
-      rw [hℓeq]
-      have hQne : (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂)
-          / (y₁ + y₂ + W.a₁ * x₁ + W.a₃) ≠ 0 := div_ne_zero hNne hDne
-      rw [← HahnSeries.order_eq_orderTop_of_ne_zero hQne,
-        order_div _ _ hNne hDne, hNord]
-      exact_mod_cast (by linarith : (0 : ℚ) - (y₁ + y₂ + W.a₁ * x₁ + W.a₃).order < 0)
-    ·
-      have hnbar : (y₁ - y₂).coeff 0 ≠ 0 := by
-        rw [HahnSeries.coeff_sub]; exact sub_ne_zero.mpr hyb
-      have hnne : y₁ - y₂ ≠ 0 := fun h => hnbar (by rw [h]; exact HahnSeries.coeff_zero)
-      obtain ⟨hnord, -⟩ :=
-        order_eq_zero_of_coeff_zero_ne_zero (orderTop_sub_nonneg hy₁ hy₂) hnbar
-      have hQne : (y₁ - y₂) / (x₁ - x₂) ≠ 0 := div_ne_zero hnne hsubne
-      rw [← HahnSeries.order_eq_orderTop_of_ne_zero hQne,
-        order_div _ _ hnne hsubne, hnord]
-      exact_mod_cast (by linarith : (0 : ℚ) - (x₁ - x₂).order < 0)
-
-theorem slope_lift (W : WeierstrassCurve H) (hW : IntegralCoeffs W) (hΔ : W.Δ.orderTop = 0)
-    {x₁ y₁ x₂ y₂ : H}
-    (h₁ : W.toAffine.Nonsingular x₁ y₁) (h₂ : W.toAffine.Nonsingular x₂ y₂)
-    (hx₁ : 0 ≤ x₁.orderTop) (hy₁ : 0 ≤ y₁.orderTop)
-    (hx₂ : 0 ≤ x₂.orderTop) (hy₂ : 0 ≤ y₂.orderTop)
-    (hvb : ¬(x₁.coeff 0 = x₂.coeff 0 ∧
-      y₁.coeff 0 = (specialFibre W).toAffine.negY (x₂.coeff 0) (y₂.coeff 0))) :
-    0 ≤ (W.toAffine.slope x₁ x₂ y₁ y₂).orderTop ∧
-      (W.toAffine.slope x₁ x₂ y₁ y₂).coeff 0 =
-        (specialFibre W).toAffine.slope (x₁.coeff 0) (x₂.coeff 0)
-          (y₁.coeff 0) (y₂.coeff 0) := by
-  have hb1 := nonsingular_specialFibre W hW hΔ hx₁ hy₁ h₁
-  have hb2 := nonsingular_specialFibre W hW hΔ hx₂ hy₂ h₂
-  by_cases hxb : x₁.coeff 0 = x₂.coeff 0
-  ·
-    have hyb : y₁.coeff 0 ≠ (specialFibre W).toAffine.negY (x₂.coeff 0) (y₂.coeff 0) :=
-      fun h => hvb ⟨hxb, h⟩
-    have hfs := WeierstrassCurve.Affine.slope_of_Y_ne hxb hyb
-    have hy21c : y₁.coeff 0 = y₂.coeff 0 :=
-      WeierstrassCurve.Affine.Y_eq_of_Y_ne hb1.1 hb2.1 hxb hyb
-    have hdbarne : y₁.coeff 0
-        - (specialFibre W).toAffine.negY (x₁.coeff 0) (y₁.coeff 0) ≠ 0 :=
-      sub_ne_zero.mpr fun h => hyb (by rw [← hxb, ← hy21c]; exact h)
-    by_cases hx12 : x₁ = x₂
-    ·
-      have hyne : y₁ ≠ W.toAffine.negY x₂ y₂ := by
-        intro h
-        exact hyb (by rw [h, coeff_zero_negY W hW hx₂])
-      rw [WeierstrassCurve.Affine.slope_of_Y_ne hx12 hyne, hfs]
-      obtain ⟨hNint, hNcoeff⟩ := lift_tangentNum W hW hx₁ hy₁
-      have hdint : 0 ≤ (y₁ - W.toAffine.negY x₁ y₁).orderTop :=
-        orderTop_sub_nonneg hy₁ (orderTop_negY_nonneg W hW hx₁ hy₁)
-      have hdbar : (y₁ - W.toAffine.negY x₁ y₁).coeff 0 =
-          y₁.coeff 0 - (specialFibre W).toAffine.negY (x₁.coeff 0) (y₁.coeff 0) := by
-        rw [HahnSeries.coeff_sub, coeff_zero_negY W hW hx₁]
-      obtain ⟨hint, hcoeff⟩ := coeff_zero_div_of_unit hNint hdint (by rw [hdbar]; exact hdbarne)
-      refine ⟨hint, ?_⟩
-      rw [hcoeff, hNcoeff, hdbar]
-      rfl
-    ·
-      obtain ⟨hDint, hDcoeff⟩ := lift_chordDen W hW hx₁ hy₁ hy₂
-      obtain ⟨hNint, hNcoeff⟩ := lift_chordNum W hW hx₁ hx₂ hy₂
-      have hsubne : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx12
-      have hDbarne : (y₁ + y₂ + W.a₁ * x₁ + W.a₃).coeff 0 ≠ 0 := by
-        rw [hDcoeff]
-        intro h0
-        apply hyb
-        show y₁.coeff 0 = -(y₂.coeff 0) - W.a₁.coeff 0 * x₂.coeff 0 - W.a₃.coeff 0
-        linear_combination h0 - W.a₁.coeff 0 * hxb
-      have hDne : y₁ + y₂ + W.a₁ * x₁ + W.a₃ ≠ 0 :=
-        fun h => hDbarne (by rw [h]; exact HahnSeries.coeff_zero)
-      have hℓeq : W.toAffine.slope x₁ x₂ y₁ y₂ =
-          (x₁ ^ 2 + x₁ * x₂ + x₂ ^ 2 + W.a₂ * (x₁ + x₂) + W.a₄ - W.a₁ * y₂)
-            / (y₁ + y₂ + W.a₁ * x₁ + W.a₃) := by
-        rw [WeierstrassCurve.Affine.slope_of_X_ne hx12, div_eq_div_iff hsubne hDne]
-        linear_combination chord_cross_identity W h₁.1 h₂.1
-      rw [hℓeq, hfs]
-      obtain ⟨hint, hcoeff⟩ := coeff_zero_div_of_unit hNint hDint hDbarne
-      refine ⟨hint, ?_⟩
-      rw [hcoeff, hNcoeff, hDcoeff]
-      show _ = (3 * (x₁.coeff 0) ^ 2 + 2 * W.a₂.coeff 0 * (x₁.coeff 0) + W.a₄.coeff 0
-          - W.a₁.coeff 0 * (y₁.coeff 0)) /
-        (y₁.coeff 0 - (-(y₁.coeff 0) - W.a₁.coeff 0 * (x₁.coeff 0) - W.a₃.coeff 0))
-      congr 1
-      · linear_combination (-(2 * x₁.coeff 0 + x₂.coeff 0 + W.a₂.coeff 0)) * hxb
-          + W.a₁.coeff 0 * hy21c
-      · linear_combination hy21c.symm
-  ·
-    have hx12 : x₁ ≠ x₂ := fun h => hxb (by rw [h])
-    rw [WeierstrassCurve.Affine.slope_of_X_ne hx12,
-      WeierstrassCurve.Affine.slope_of_X_ne hxb]
-    have hsubbar : (x₁ - x₂).coeff 0 ≠ 0 := by
-      rw [HahnSeries.coeff_sub]; exact sub_ne_zero.mpr hxb
-    obtain ⟨hint, hcoeff⟩ := coeff_zero_div_of_unit (orderTop_sub_nonneg hy₁ hy₂)
-      (orderTop_sub_nonneg hx₁ hx₂) hsubbar
-    refine ⟨hint, ?_⟩
-    rw [hcoeff, HahnSeries.coeff_sub, HahnSeries.coeff_sub]
-
 theorem some_point_ext {V : WeierstrassCurve.Affine Qbar} {x y x' y' : Qbar}
     {h : V.Nonsingular x y} {h' : V.Nonsingular x' y'} (hx : x = x') (hy : y = y') :
     WeierstrassCurve.Affine.Point.some x y h = WeierstrassCurve.Affine.Point.some x' y' h' := by
   subst hx; subst hy; rfl
-
-theorem redPoint_add (W : WeierstrassCurve H) [W.IsElliptic] (hW : IntegralCoeffs W)
-    (hΔ : W.Δ.orderTop = 0) {n : ℕ} (hn : n ≠ 0) {P Q : W.toAffine.Point}
-    (hP : n • P = 0) (hQ : n • Q = 0) :
-    redPoint W hW hΔ (P + Q) = redPoint W hW hΔ P + redPoint W hW hΔ Q := by
-  cases P with
-  | zero =>
-    show redPoint W hW hΔ (0 + Q) = redPoint W hW hΔ 0 + redPoint W hW hΔ Q
-    rw [zero_add, redPoint_zero, zero_add]
-  | some x₁ y₁ h₁ =>
-    cases Q with
-    | zero =>
-      show redPoint W hW hΔ (WeierstrassCurve.Affine.Point.some x₁ y₁ h₁ + 0) =
-        redPoint W hW hΔ (WeierstrassCurve.Affine.Point.some x₁ y₁ h₁) + redPoint W hW hΔ 0
-      rw [add_zero, redPoint_zero, add_zero]
-    | some x₂ y₂ h₂ =>
-      obtain ⟨hx₁, hy₁⟩ := torsion_coords_integral W hW hΔ h₁ hn hP
-      obtain ⟨hx₂, hy₂⟩ := torsion_coords_integral W hW hΔ h₂ hn hQ
-      by_cases hv : x₁ = x₂ ∧ y₁ = W.toAffine.negY x₂ y₂
-      · rw [WeierstrassCurve.Affine.Point.add_of_Y_eq hv.1 hv.2, redPoint_zero,
-          redPoint_some W hW hΔ hx₁ hy₁ h₁, redPoint_some W hW hΔ hx₂ hy₂ h₂]
-        exact (WeierstrassCurve.Affine.Point.add_of_Y_eq (by rw [hv.1])
-          (by rw [hv.2, coeff_zero_negY W hW hx₂])).symm
-      · have htor₃ : n • (WeierstrassCurve.Affine.Point.some x₁ y₁ h₁
-            + WeierstrassCurve.Affine.Point.some x₂ y₂ h₂) = 0 := by
-          rw [nsmul_add, hP, hQ, add_zero]
-        rw [WeierstrassCurve.Affine.Point.add_some hv] at htor₃ ⊢
-        by_cases hvb : x₁.coeff 0 = x₂.coeff 0 ∧
-            y₁.coeff 0 = (specialFibre W).toAffine.negY (x₂.coeff 0) (y₂.coeff 0)
-        · exact absurd (torsion_coords_integral W hW hΔ _ hn htor₃).1
-            (not_le.mpr (orderTop_addX_neg W hW hx₁ hx₂
-              (orderTop_slope_neg_of_bar_vertical W hW hΔ h₁ h₂ hx₁ hy₁ hx₂ hy₂
-                hv hvb.1 hvb.2)))
-        · obtain ⟨hsint, hscoeff⟩ := slope_lift W hW hΔ h₁ h₂ hx₁ hy₁ hx₂ hy₂ hvb
-          obtain ⟨hXint, hXcoeff⟩ := lift_addX W hW hx₁ hx₂ hsint
-          have hnAYint : 0 ≤ (W.toAffine.negAddY x₁ x₂ y₁
-              (W.toAffine.slope x₁ x₂ y₁ y₂)).orderTop := by
-            show 0 ≤ (W.toAffine.slope x₁ x₂ y₁ y₂
-              * (W.toAffine.addX x₁ x₂ (W.toAffine.slope x₁ x₂ y₁ y₂) - x₁) + y₁).orderTop
-            exact orderTop_add_nonneg
-              (orderTop_mul_nonneg hsint (orderTop_sub_nonneg hXint hx₁)) hy₁
-          have hnAYcoeff : (W.toAffine.negAddY x₁ x₂ y₁
-              (W.toAffine.slope x₁ x₂ y₁ y₂)).coeff 0 =
-              (specialFibre W).toAffine.negAddY (x₁.coeff 0) (x₂.coeff 0) (y₁.coeff 0)
-                ((W.toAffine.slope x₁ x₂ y₁ y₂).coeff 0) := by
-            show (W.toAffine.slope x₁ x₂ y₁ y₂
-              * (W.toAffine.addX x₁ x₂ (W.toAffine.slope x₁ x₂ y₁ y₂) - x₁) + y₁).coeff 0 = _
-            rw [HahnSeries.coeff_add,
-              coeff_zero_mul_of_integral hsint (orderTop_sub_nonneg hXint hx₁),
-              HahnSeries.coeff_sub, hXcoeff]
-            rfl
-          have hYint : 0 ≤ (W.toAffine.addY x₁ x₂ y₁
-              (W.toAffine.slope x₁ x₂ y₁ y₂)).orderTop :=
-            orderTop_negY_nonneg W hW hXint hnAYint
-          have hYcoeff : (W.toAffine.addY x₁ x₂ y₁
-              (W.toAffine.slope x₁ x₂ y₁ y₂)).coeff 0 =
-              (specialFibre W).toAffine.addY (x₁.coeff 0) (x₂.coeff 0) (y₁.coeff 0)
-                ((W.toAffine.slope x₁ x₂ y₁ y₂).coeff 0) := by
-            show (W.toAffine.negY (W.toAffine.addX x₁ x₂ (W.toAffine.slope x₁ x₂ y₁ y₂))
-              (W.toAffine.negAddY x₁ x₂ y₁ (W.toAffine.slope x₁ x₂ y₁ y₂))).coeff 0 = _
-            rw [coeff_zero_negY W hW hXint, hXcoeff, hnAYcoeff]
-            rfl
-          rw [redPoint_some W hW hΔ hXint hYint _,
-            redPoint_some W hW hΔ hx₁ hy₁ h₁, redPoint_some W hW hΔ hx₂ hy₂ h₂,
-            WeierstrassCurve.Affine.Point.add_some hvb]
-          exact some_point_ext (by rw [hXcoeff, hscoeff]) (by rw [hYcoeff, hscoeff])
 
 end E3
 
@@ -1033,21 +516,6 @@ theorem negVC_smul (W : WeierstrassCurve K) : negVC W • W = W := by
   · simp only [variableChange_a₃, val_inv_negVC_u, negVC_r, negVC_t]; ring
   · simp only [variableChange_a₄, val_inv_negVC_u, negVC_r, negVC_s, negVC_t]; ring
   · simp only [variableChange_a₆, val_inv_negVC_u, negVC_r, negVC_t]; ring
-
-theorem negVC_mul_negVC (W : WeierstrassCurve K) : negVC W * negVC W = 1 := by
-  refine VariableChange.ext ?_ ?_ ?_ ?_
-  · simp [VariableChange.mul_def, VariableChange.one_def]
-  · simp only [VariableChange.mul_def, VariableChange.one_def, negVC, Units.val_neg,
-      Units.val_one]; ring
-  · simp only [VariableChange.mul_def, VariableChange.one_def, negVC, Units.val_neg,
-      Units.val_one]; ring
-  · simp only [VariableChange.mul_def, VariableChange.one_def, negVC, Units.val_neg,
-      Units.val_one]; ring
-
-theorem negVC_ne_one [CharZero K] (W : WeierstrassCurve K) : negVC W ≠ 1 := fun h => by
-  have h1 : ((negVC W).u : K) = ((1 : VariableChange K).u : K) := by rw [h]
-  simp only [negVC_u, VariableChange.one_def, Units.val_neg, Units.val_one] at h1
-  norm_num at h1
 
 theorem ofJNe0Or1728_c₆ (j : K) :
     (WeierstrassCurve.ofJNe0Or1728 j).c₆ = -j * (j - 1728) ^ 5 := by
@@ -1190,11 +658,6 @@ def vcEquivOfSMulEq [DecidableEq K] {F E : WeierstrassCurve K} (φ : VariableCha
     F.toAffine.Point ≃+ E.toAffine.Point :=
   (vcAddEquiv φ F).trans (pointAddEquivOfEq hφ)
 
-theorem heq_pointAddEquivOfEq [DecidableEq K] {W V : WeierstrassCurve K} (h : W = V)
-    (P : W.toAffine.Point) :
-    HEq (pointAddEquivOfEq h P) P := by
-  subst h; rfl
-
 theorem heq_vcEquivOfSMulEq [DecidableEq K] {F E : WeierstrassCurve K} (φ : VariableChange K)
     (hφ : φ • F = E) (P : F.toAffine.Point) :
     HEq (vcEquivOfSMulEq φ hφ P) (WeierstrassCurve.Affine.Point.vcInvFun φ F.toAffine P) := by
@@ -1242,12 +705,6 @@ theorem vcEquivOfSMulEq_congr [DecidableEq K] {F E : WeierstrassCurve K} {φ φ'
     vcEquivOfSMulEq φ hφ = vcEquivOfSMulEq φ' hφ' := by
   subst e; rfl
 
-theorem eq_conj_of_heq_vcInvFun [DecidableEq K] {F E : WeierstrassCurve K} {φ γ : VariableChange K}
-    (hφ : φ • F = E) (hγ : γ • E = E) (P : F.toAffine.Point) {Q' : E.toAffine.Point}
-    (h : HEq Q' (WeierstrassCurve.Affine.Point.vcInvFun γ E.toAffine (vcEquivOfSMulEq φ hφ P))) :
-    Q' = vcEquivOfSMulEq φ hφ (vcEquivOfSMulEq (φ⁻¹ * γ * φ) (conj_smul_eq hφ hγ) P) := by
-  rw [(heq_vcInvFun_iff_eq γ hγ _ Q').mp h, vcEquivOfSMulEq_conj hφ hγ P]
-
 end Points
 
 theorem sameOrbit_iff (E₀ : WeierstrassCurve Qbar) (H H' : AddSubgroup E₀.toAffine.Point) :
@@ -1260,21 +717,6 @@ theorem sameOrbit_iff (E₀ : WeierstrassCurve Qbar) (H H' : AddSubgroup E₀.to
 theorem sameOrbit_refl (E₀ : WeierstrassCurve Qbar) (g : E₀.toAffine.Point) :
     SameOrbit E₀ (AddSubgroup.zmultiples g) (AddSubgroup.zmultiples g) :=
   ⟨1, one_smul _ _, g, g, rfl, rfl, (heq_vcInvFun_one E₀ g).symm⟩
-
-theorem sameOrbit_symm {E₀ : WeierstrassCurve Qbar} {H H' : AddSubgroup E₀.toAffine.Point}
-    (h : SameOrbit E₀ H H') : SameOrbit E₀ H' H := by
-  obtain ⟨γ, hγ, g, g', hH, hH', hg⟩ := h
-  refine ⟨γ⁻¹, inv_smul_eq_iff.mpr hγ.symm, g', g, hH', hH, ?_⟩
-
-  have h₁ : HEq (WeierstrassCurve.Affine.Point.vcInvFun γ⁻¹ E₀.toAffine g')
-      (WeierstrassCurve.Affine.Point.vcInvFun γ⁻¹ (γ • E₀).toAffine
-        (WeierstrassCurve.Affine.Point.vcInvFun γ E₀.toAffine g)) :=
-    heq_vcInvFun_congr γ⁻¹ (congrArg WeierstrassCurve.toAffine hγ.symm) hg
-  have h₂ := (heq_vcInvFun_mul γ⁻¹ γ E₀ g).symm
-  have h₃ : HEq (WeierstrassCurve.Affine.Point.vcInvFun (γ⁻¹ * γ) E₀.toAffine g)
-      (WeierstrassCurve.Affine.Point.vcInvFun (1 : VariableChange Qbar) E₀.toAffine g) := by
-    rw [inv_mul_cancel]
-  exact (((h₁.trans h₂).trans h₃).trans (heq_vcInvFun_one E₀ g)).symm
 
 theorem sameOrbit_ofJ_iff_of_ne (j₀ : Qbar) (h0 : j₀ ≠ 0) (h1728 : j₀ ≠ 1728)
     (H H' : AddSubgroup (WeierstrassCurve.ofJ j₀).toAffine.Point) :
@@ -1509,44 +951,6 @@ theorem m_a6_1728 (m : H ≃ₐ[Qbar] H) (hm : m ∈ HahnSeries.monodromy Qbar) 
     HahnSeries.C ζ ^ 2 * -HahnSeries.single (1 / 2 : ℚ) 1
   rw [map_neg, m_single_half_1728 hm hζs]
   ring
-
-theorem map_goodModel_zero (m : H ≃ₐ[Qbar] H) (hm : m ∈ HahnSeries.monodromy Qbar) (ζ : Qbar)
-    (hζs : m (HahnSeries.single (1 / 6 : ℚ) 1) = HahnSeries.single (1 / 6 : ℚ) ζ) :
-    (goodModel 0).map (m : H →+* H) =
-      ⟨0, 0, 0, HahnSeries.C ζ ^ 2 * (goodModel 0).a₄, (goodModel 0).a₆⟩ := by
-  have ha1 : (goodModel 0).a₁ = 0 := by rw [goodModel_zero_eq]
-  have ha2 : (goodModel 0).a₂ = 0 := by rw [goodModel_zero_eq]
-  have ha3 : (goodModel 0).a₃ = 0 := by rw [goodModel_zero_eq]
-  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · show m (goodModel 0).a₁ = 0
-    rw [ha1, map_zero]
-  · show m (goodModel 0).a₂ = 0
-    rw [ha2, map_zero]
-  · show m (goodModel 0).a₃ = 0
-    rw [ha3, map_zero]
-  · show m (goodModel 0).a₄ = HahnSeries.C ζ ^ 2 * (goodModel 0).a₄
-    exact m_a4_zero m hm ζ hζs
-  · show m (goodModel 0).a₆ = (goodModel 0).a₆
-    exact m_a6_zero m hm
-
-theorem map_goodModel_1728 (m : H ≃ₐ[Qbar] H) (hm : m ∈ HahnSeries.monodromy Qbar) (ζ : Qbar)
-    (hζs : m (HahnSeries.single (3 / 4 : ℚ) 1) = HahnSeries.single (3 / 4 : ℚ) ζ) :
-    (goodModel 1728).map (m : H →+* H) =
-      ⟨HahnSeries.C ζ ^ 3 * (goodModel 1728).a₁, 0, 0, (goodModel 1728).a₄,
-        HahnSeries.C ζ ^ 2 * (goodModel 1728).a₆⟩ := by
-  have ha2 : (goodModel 1728).a₂ = 0 := by rw [goodModel_1728_eq]
-  have ha3 : (goodModel 1728).a₃ = 0 := by rw [goodModel_1728_eq]
-  refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-  · show m (goodModel 1728).a₁ = HahnSeries.C ζ ^ 3 * (goodModel 1728).a₁
-    exact m_a1_1728 m hm ζ hζs
-  · show m (goodModel 1728).a₂ = 0
-    rw [ha2, map_zero]
-  · show m (goodModel 1728).a₃ = 0
-    rw [ha3, map_zero]
-  · show m (goodModel 1728).a₄ = (goodModel 1728).a₄
-    exact m_a4_1728 m
-  · show m (goodModel 1728).a₆ = HahnSeries.C ζ ^ 2 * (goodModel 1728).a₆
-    exact m_a6_1728 m hm ζ hζs
 
 theorem nonsingular_fibreTwist_zero {ζ : Qbar} (hζ6 : ζ ^ 6 = 1) {x₀ y₀ : Qbar}
     (h₀ : (specialFibre (goodModel 0)).toAffine.Nonsingular x₀ y₀) :
@@ -1806,12 +1210,6 @@ theorem fixedTransport_conj_1728 (m : H ≃ₐ[Qbar] H) (hm : m ∈ HahnSeries.m
     linear_combination (HahnSeries.C ζ ^ 3 * m y) *
       (((((scaleVC 1728).u⁻¹ : Hˣ) : H) * (((scaleVC 1728).u : Hˣ) : H)) ^ 2 +
         (((scaleVC 1728).u⁻¹ : Hˣ) : H) * (((scaleVC 1728).u : Hˣ) : H) + 1) * huu
-
-theorem cocycle_zero_point (j₀ : Qbar) (m : H ≃ₐ[Qbar] H)
-    (hE : (nearCurve j₀).map (m : H →+* H) = nearCurve j₀) :
-    scaleAddEquiv j₀ (WeierstrassCurve.Affine.Point.fixedTransport m (nearCurve j₀) hE
-      ((scaleAddEquiv j₀).symm 0)) = 0 := by
-  simp only [map_zero]
 
 theorem redPoint_monodromy_cocycle_zero (m : H ≃ₐ[Qbar] H)
     (hm : m ∈ HahnSeries.monodromy Qbar) (ζ : Qbar)

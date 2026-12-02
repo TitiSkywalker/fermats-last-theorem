@@ -31,9 +31,6 @@ variable {X}
 theorem mem_testSpace {f : X → ℂ} : f ∈ testSpace X ↔ IsSchwartzBruhat f :=
   Iff.rfl
 
-theorem mem_testSpace_iff {f : X → ℂ} : f ∈ testSpace X ↔ IsLocallyConstant f ∧ HasCompactSupport f :=
-  Iff.rfl
-
 theorem isLocallyConstant_of_mem {f : X → ℂ} (hf : f ∈ testSpace X) : IsLocallyConstant f :=
   hf.1
 
@@ -47,10 +44,6 @@ theorem mem_testSpace_of {f : X → ℂ} (h₁ : IsLocallyConstant f) (h₂ : Ha
 theorem indicator_mem_testSpace {U : Set X} (hU : IsClopen U) (hUc : IsCompact U) (c : ℂ) :
     (U.indicator fun _ => c) ∈ testSpace X :=
   IsSchwartzBruhat.indicator_const hU hUc c
-
-theorem mul_mem_testSpace {e f : X → ℂ} (he : IsLocallyConstant e) (hf : f ∈ testSpace X) :
-    e * f ∈ testSpace X :=
-  ⟨he.mul hf.1, hf.2.mul_left⟩
 
 theorem isClopen_support_of_mem {f : X → ℂ} (hf : f ∈ testSpace X) : IsClopen (Function.support f) := by
   have h : Function.support f = {x | f x = 0}ᶜ := by

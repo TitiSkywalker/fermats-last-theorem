@@ -200,16 +200,6 @@ theorem toricPts_eq_rangeSubgroup {m : ℕ} (hm : 0 < m) : O.toricPts m = rangeS
     rw [JHNeronObjectAtP.toricPts, dif_pos hm]
     exact AddSubgroup.subset_closure hx
 
-theorem natCard_toricPts_le {m : ℕ} (hm : 0 < m) : Nat.card ↥(O.toricPts m) ≤ m ^ O.toricRank := by
-  haveI : NeZero m := ⟨hm.ne'⟩
-  haveI := finite_algHom (↥A) (AlgebraicClosure ℚ) O.toricRank m
-  rw [toricPts_eq_rangeSubgroup O hm]
-  calc Nat.card ↥(rangeSubgroup O hm)
-      = Nat.card (Set.range (O.toricPoint m hm)) := rfl
-    _ ≤ Nat.card (muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ) :=
-        Nat.card_le_card_of_surjective _ Set.rangeFactorization_surjective
-    _ ≤ m ^ O.toricRank := natCard_algHom_le (↥A) (AlgebraicClosure ℚ) O.toricRank m
-
 end Range
 
 end E2H4le
@@ -247,8 +237,6 @@ noncomputable def chi (a : Fin t → ZMod m) : Multiplicative (Fin t → ZMod m)
   map_mul' v w := by
     show ζ ^ (dot a (Multiplicative.toAdd v + Multiplicative.toAdd w)).val = _
     rw [dot_add, pow_val_add hζ]
-
-theorem chi_apply (a v : Fin t → ZMod m) : chi hζ a (Multiplicative.ofAdd v) = ζ ^ (dot a v).val := rfl
 
 noncomputable def character (a : Fin t → ZMod m) : AddMonoidAlgebra S (Fin t → ZMod m) →ₐ[S] L :=
   AddMonoidAlgebra.lift S L (Fin t → ZMod m) (chi hζ a)

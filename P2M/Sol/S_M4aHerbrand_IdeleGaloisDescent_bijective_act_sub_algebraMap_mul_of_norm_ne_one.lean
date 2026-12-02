@@ -66,15 +66,9 @@ def θ : 𝔸 → 𝔸 := fun s => (D.act σ : RingAut 𝔸) s
 
 def ι : F →+* 𝔸 := algebraMap F 𝔸
 
-theorem θ_apply (s : 𝔸) : θ D σ s = (D.act σ : RingAut 𝔸) s := rfl
-
-theorem θ_add (s t : 𝔸) : θ D σ (s + t) = θ D σ s + θ D σ t := map_add _ s t
-
 theorem θ_sub (s t : 𝔸) : θ D σ (s - t) = θ D σ s - θ D σ t := map_sub _ s t
 
 theorem θ_mul (s t : 𝔸) : θ D σ (s * t) = θ D σ s * θ D σ t := map_mul _ s t
-
-theorem θ_zero : θ D σ 0 = 0 := map_zero _
 
 theorem θ_sum {ι' : Type*} (s : Finset ι') (f : ι' → 𝔸) :
     θ D σ (∑ i ∈ s, f i) = ∑ i ∈ s, θ D σ (f i) := map_sum _ f s
@@ -96,14 +90,6 @@ theorem act_pow_apply (k : ℕ) (s : 𝔸) : (D.act (σ ^ k) : RingAut 𝔸) s =
 
       exact (Function.iterate_succ_apply' (θ D σ) k s ▸ Function.iterate_succ_apply (θ D σ) k s ▸ rfl)
 
-theorem iterate_θ_ι_mul (x : F) (s : 𝔸) (k : ℕ) :
-    (θ D σ)^[k] (ι x * s) = ι ((⇑σ)^[k] x) * (θ D σ)^[k] s := by
-  induction k with
-  | zero => simp
-  | succ k ih =>
-      rw [Function.iterate_succ_apply', ih, θ_ι_mul, Function.iterate_succ_apply',
-        Function.iterate_succ_apply']
-
 variable [FiniteDimensional E F] [IsGalois E F]
 
 theorem iterate_θ_finrank {σ : F ≃ₐ[E] F} (hgen : ∀ τ : F ≃ₐ[E] F, τ ∈ Subgroup.zpowers σ) (s : 𝔸) :
@@ -124,9 +110,6 @@ local notation "𝔸" => AdeleRing R F
 def T (σ : F ≃ₐ[E] F) (c : F) (s : 𝔸) : 𝔸 := θ D σ s - ι c * s
 
 theorem T_apply (σ : F ≃ₐ[E] F) (c : F) (s : 𝔸) : T D σ c s = θ D σ s - ι c * s := rfl
-
-theorem T_add (σ : F ≃ₐ[E] F) (c : F) (s t : 𝔸) : T D σ c (s + t) = T D σ c s + T D σ c t := by
-  simp only [T_apply, θ_add, mul_add]; abel
 
 theorem T_sub (σ : F ≃ₐ[E] F) (c : F) (s t : 𝔸) : T D σ c (s - t) = T D σ c s - T D σ c t := by
   simp only [T_apply, θ_sub, mul_sub]; abel

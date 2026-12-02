@@ -79,17 +79,6 @@ theorem evalAt_algebraMap_D {K F : Type*} [Field K] [Field F] [Algebra K F]
   rw [h, ← IsLocalRing.ResidueField.algebraMap_eq, ← IsScalarTower.algebraMap_apply,
     v.residueInv_algebraMap]
 
-theorem chart_isUnit_of_residue_ne_zero_D
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0) :
-    IsUnit (⟨f, hf⟩ : C.integers) := by
-  by_contra hnu
-  apply hres
-  have : (⟨f, hf⟩ : C.integers) ∈ RingHom.ker C.residue := by
-    rw [C.ker_residue]; exact (IsLocalRing.mem_maximalIdeal _).2 hnu
-  exact this
-
 theorem vs_inv_mem_of_isUnit_D {F : Type*} [Field F] {O : ValuationSubring F} {x : F}
     (hx : x ∈ O) (hu : IsUnit (⟨x, hx⟩ : O)) : x⁻¹ ∈ O := by
   obtain ⟨u, hu⟩ := hu
@@ -103,21 +92,6 @@ theorem vs_inv_mem_of_isUnit_D {F : Type*} [Field F] {O : ValuationSubring F} {x
     rw [hu] at h1
     exact (eq_inv_of_mul_eq_one_right h1)
   exact hval ▸ ((u⁻¹ : Oˣ) : O).2
-
-theorem chart_residue_inv_D
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0)
-    (hfi : f⁻¹ ∈ C.integers) : C.residue ⟨f⁻¹, hfi⟩ = (C.residue ⟨f, hf⟩)⁻¹ := by
-  have hf0 : f ≠ 0 := by
-    rintro rfl; apply hres
-    have : (⟨(0 : F), hf⟩ : C.integers) = 0 := rfl
-    rw [this, map_zero]
-  have h1 : C.residue ⟨f⁻¹, hfi⟩ * C.residue ⟨f, hf⟩ = 1 := by
-    rw [← map_mul]
-    have : (⟨f⁻¹, hfi⟩ : C.integers) * ⟨f, hf⟩ = 1 := Subtype.ext (inv_mul_cancel₀ hf0)
-    rw [this, map_one]
-  exact eq_inv_of_mul_eq_one_left h1
 
 theorem ord_eq_zero_of_evalAt_ne_zero_D {K F : Type*} [Field K] [Field F] [Algebra K F]
     (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) (h : v.evalAt f ≠ 0) :
@@ -159,21 +133,6 @@ theorem isRational_of_deg_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F]
   have hx : x ∈ (⊥ : Subalgebra K v.ResidueField) := by rw [htop]; exact Algebra.mem_top
   exact Algebra.mem_bot.mp hx
 
-theorem isRational_modularFunctionFieldBar {p : ℕ} [Fact p.Prime] (v : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) :
-    v.IsRational :=
-  isRational_of_deg_eq_one v (ModularCurve.deg_eq_one_modularFunctionFieldBar (1 * p) v)
-
-theorem minor_mulVec_D {K : Type*} [Field K] {r : ℕ} (M : Matrix (Fin r) (Fin r) K)
-    (x y : Fin r → K) (i j : Fin r) :
-    M.mulVec x i * M.mulVec y j - M.mulVec x j * M.mulVec y i
-      = ∑ p : Fin r × Fin r, M i p.1 * M j p.2 * (x p.1 * y p.2 - x p.2 * y p.1) := by
-  have hswap : ∑ p : Fin r × Fin r, M j p.1 * x p.1 * (M i p.2 * y p.2)
-      = ∑ p : Fin r × Fin r, M j p.2 * x p.2 * (M i p.1 * y p.1) := by
-    rw [← Finset.univ_product_univ, Finset.sum_product, Finset.sum_product, Finset.sum_comm]
-  simp only [Matrix.mulVec, dotProduct, Finset.sum_mul_sum, ← Finset.sum_product', Finset.univ_product_univ]
-  rw [hswap, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun p _ => by ring
-
 end GenericHelpers
 
 section MoreHelpers
@@ -186,67 +145,10 @@ theorem evalAt_sub_D {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place 
     v.algebraMap_evalAt hv hg, ← map_sub]
   rfl
 
-theorem evalAt_add_D {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [v.algebraMap_evalAt hv (add_mem hf hg), map_add, v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_add]
-  rfl
-
-theorem mem_maximalIdeal_of_abv_lt_one_D {A : ValuationSubring (AlgebraicClosure ℚ)}
-    (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμA : ∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1)
-    {x : AlgebraicClosure ℚ} (hx : x ∈ A) (h : μ x < 1) : (⟨x, hx⟩ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  obtain ⟨u, hu⟩ := hu
-  have hx0 : x ≠ 0 := by
-    intro h0
-    have : (u : ↥A) = 0 := by rw [hu]; exact Subtype.ext h0
-    exact u.ne_zero this
-  have hinv : ((u⁻¹ : (↥A)ˣ) : ↥A).1 = x⁻¹ := by
-    have h1 := congrArg (fun t : ↥A => (t : AlgebraicClosure ℚ)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
-    rw [hu] at h1
-    exact eq_inv_of_mul_eq_one_right h1
-  have hxinv : μ x⁻¹ ≤ 1 := (hμA _).1 (hinv ▸ ((u⁻¹ : (↥A)ˣ) : ↥A).2)
-  rw [map_inv₀] at hxinv
-  have : 1 < (μ x)⁻¹ := (one_lt_inv₀ (μ.pos hx0)).2 h
-  linarith
-
-theorem chart_residue_algebraMap_eq_zero_D
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) (a : A) (ha : a ∈ IsLocalRing.maximalIdeal A)
-    (h : algebraMap L F a ∈ C.integers) : C.residue ⟨algebraMap L F a, h⟩ = 0 := by
-  have e1 : (⟨algebraMap L F a, h⟩ : C.integers) = ⟨algebraMap L F a, (C.algebraMap_mem_iff a).mpr a.2⟩ := rfl
-  rw [e1, C.residue_algebraMap a, (IsLocalRing.residue_eq_zero_iff _).2 ha, map_zero]
-
 end MoreHelpers
 
 section FamilyFacts
 variable {p : ℕ} [Fact p.Prime] {r : ℕ} (Φ : FamCtx p r)
-
-theorem goodFamily_ne_zero' (i : Fin r) : goodFamily Φ i ≠ 0 := Φ.t_basis.1.ne_zero i
-
-theorem goodFamily_mem_riemannRochSpace' (i : Fin r) : goodFamily Φ i ∈ riemannRochSpace (embDivisor (1 * p)) := by
-  rw [← Φ.t_basis.2]; exact Submodule.subset_span ⟨i, rfl⟩
-
-theorem goodFamilyZero_eq_inv_mul' (l : Fin r) :
-    goodFamilyZero Φ.toFamData l
-      = (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p))
-          ((p : AlgebraicClosure ℚ) ^ hasseExp Φ.toFamData l))⁻¹ * goodFamily Φ l := rfl
-
-theorem goodFamily_mem_of_ne_cuspInftyBar'
-    (w : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) (hw : w ≠ cuspInftyBar (1 * p)) (i : Fin r) :
-    0 ≤ w.ord (goodFamily Φ i) ∧ goodFamily Φ i ∈ w.toValuationSubring := by
-  have h0 : goodFamily Φ i ≠ 0 := goodFamily_ne_zero' Φ i
-  have hmem := (mem_riemannRochSpace_iff.mp (goodFamily_mem_riemannRochSpace' Φ i)) w
-  have hD : (embDivisor (1 * p)) w = 0 := by simp [embDivisor, hw]
-  rcases hmem with h' | h'
-  · exact absurd h' h0
-  · rw [hD, neg_zero] at h'
-    exact ⟨h', w.mem_of_ord_nonneg h0 h'⟩
 
 end FamilyFacts
 
@@ -315,25 +217,6 @@ open AlgebraicCurve IsLocalRing
 
 section P2Helpers
 
-theorem abv_sub_eq_max_of_ne_D {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
-    {a b : K} (h : μ a ≠ μ b) : μ (a - b) = max (μ a) (μ b) := by
-  have hsub : ∀ u v : K, μ (u - v) ≤ max (μ u) (μ v) := by
-    intro u v; rw [sub_eq_add_neg, ← AbsoluteValue.map_neg μ v]; exact hμ _ _
-  refine le_antisymm (hsub a b) ?_
-  rcases lt_or_gt_of_ne h with hlt | hlt
-  · rw [max_eq_right hlt.le]
-    have h1 := hμ (b - a) a
-    rw [sub_add_cancel] at h1
-    rcases le_max_iff.1 h1 with h2 | h2
-    · rw [← neg_sub, AbsoluteValue.map_neg] at h2; exact h2
-    · exact absurd h2 (not_le.2 hlt)
-  · rw [max_eq_left hlt.le]
-    have h1 := hμ (a - b) b
-    rw [sub_add_cancel] at h1
-    rcases le_max_iff.1 h1 with h2 | h2
-    · exact h2
-    · exact absurd h2 (not_le.2 hlt)
-
 theorem abv_sub_le_max_D {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
     (a b : K) : μ (a - b) ≤ max (μ a) (μ b) := by
   rw [sub_eq_add_neg, ← AbsoluteValue.map_neg μ b]; exact hμ _ _
@@ -350,18 +233,6 @@ theorem abv_eq_one_of_isUnit_D {A : ValuationSubring (AlgebraicClosure ℚ)}
   have h1 : μ x⁻¹ ≤ 1 := (hμA _).1 hinv
   rw [map_inv₀] at h1
   exact (inv_le_one₀ (μ.pos hx0)).1 h1
-
-theorem isUnit_of_abv_eq_one_D {A : ValuationSubring (AlgebraicClosure ℚ)}
-    (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμA : ∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1)
-    {x : AlgebraicClosure ℚ} (hx : x ∈ A) (h : μ x = 1) : IsUnit (⟨x, hx⟩ : ↥A) := by
-  have hx0 : x ≠ 0 := fun h0 => by rw [h0, map_zero] at h; exact zero_ne_one h
-  have hinv : x⁻¹ ∈ A := (hμA _).2 (by rw [map_inv₀, h, inv_one])
-  exact isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
-
-theorem abv_lt_one_of_residue_eq_zero_D {A : ValuationSubring (AlgebraicClosure ℚ)}
-    (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμA : ∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1)
-    {x : AlgebraicClosure ℚ} (hx : x ∈ A) (h : IsLocalRing.residue ↥A ⟨x, hx⟩ = 0) : μ x < 1 :=
-  abv_lt_one_of_mem_maximalIdeal_D μ hμA ((IsLocalRing.residue_eq_zero_iff _).1 h)
 
 theorem evalAt_eq_zero_of_ord_ne_zero_D {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
     {f : F} (hf : f ∈ v.toValuationSubring) (h : v.ord f ≠ 0) : v.evalAt f = 0 := by

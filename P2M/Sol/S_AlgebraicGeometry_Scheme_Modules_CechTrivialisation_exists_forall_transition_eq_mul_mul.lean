@@ -34,9 +34,6 @@ noncomputable def secOf (W : Y.Opens) (r : Γ(Y, W)) :
       rw [← CommRingCat.comp_apply, ← Functor.map_comp]
       rfl)
 
-theorem secOf_val (W : Y.Opens) (r : Γ(Y, W)) (V : ((W : Scheme.{u}).Opens)ᵒᵖ) :
-    (secOf W r).val V = (W : Scheme.{u}).presheaf.map (homOfLE (le_top (a := V.unop))).op (W.topIso.inv r) := rfl
-
 noncomputable def mulHom (W : Y.Opens) (r : Γ(Y, W)) :
     SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf ⟶ SheafOfModules.unit (W : Scheme.{u}).ringCatSheaf :=
   (SheafOfModules.unit ((W : Scheme.{u}).ringCatSheaf)).unitHomEquiv.symm (secOf W r)

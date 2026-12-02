@@ -34,18 +34,6 @@ theorem map_subst_rename {σ₁ σ₂ : Type} [Fintype σ₁] (wR : σ₁ → Mv
   congr 1
   funext s; exact hw s
 
-theorem map_famL (s : (Fin d ⊕ Fin d)) :
-    MvPowerSeries.map π ((Sum.elim (fun q => MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) R)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inl l)))) (G.toPowerSeries q)) (fun q => (MvPowerSeries.X (Sum.inr (Sum.inr q)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) R))) s) = (Sum.elim (fun q => MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inl l) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) S)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inl l)))) ((G.map π).toPowerSeries q)) (fun q => (MvPowerSeries.X (Sum.inr (Sum.inr q)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) S))) s := by
-  rcases s with j | j
-  · exact map_subst_rename π _ _ (by rintro (l | l) <;> exact MvPowerSeries.map_X _ _) (by rintro (l | l) <;> exact MvPowerSeries.constantCoeff_X _) _
-  · exact MvPowerSeries.map_X _ _
-
-theorem map_famR (s : (Fin d ⊕ Fin d)) :
-    MvPowerSeries.map π ((Sum.elim (fun q => (MvPowerSeries.X (Sum.inl q) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) R)) (fun q => MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) R)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inr l)))) (G.toPowerSeries q))) s) = (Sum.elim (fun q => (MvPowerSeries.X (Sum.inl q) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) S)) (fun q => MvPowerSeries.subst (Sum.elim (fun l => (MvPowerSeries.X (Sum.inr (Sum.inl l)) : MvPowerSeries (Fin d ⊕ (Fin d ⊕ Fin d)) S)) (fun l => MvPowerSeries.X (Sum.inr (Sum.inr l)))) ((G.map π).toPowerSeries q))) s := by
-  rcases s with j | j
-  · exact MvPowerSeries.map_X _ _
-  · exact map_subst_rename π _ _ (by rintro (l | l) <;> exact MvPowerSeries.map_X _ _) (by rintro (l | l) <;> exact MvPowerSeries.constantCoeff_X _) _
-
 theorem isComm_map [G.IsComm] : (G.map π).IsComm := by
   constructor
   intro i
@@ -69,15 +57,6 @@ theorem smul_eq_of_map_eq {σ : Type} (i : Fin n) (T T' : MvPowerSeries σ B)
     rw [← Ideal.Quotient.eq, ← MvPowerSeries.coeff_map, ← MvPowerSeries.coeff_map]
     exact congrArg (MvPowerSeries.coeff m) h
 
-include hjm in
-theorem smul_eq_zero_of_map_eq_zero {σ : Type} (i : Fin n) (T : MvPowerSeries σ B)
-    (h : MvPowerSeries.map (residue B) T = 0) : j i • T = 0 := by
-  rw [smul_eq_of_map_eq j hjm i T 0 (by rw [h, map_zero]), smul_zero]
-
-include hjm in
-theorem mul_eq_zero_of_residue_eq_zero (i : Fin n) (m : B) (hm : residue B m = 0) : j i * m = 0 := by
-  rw [mul_comm]; exact hjm i m ((IsLocalRing.residue_eq_zero_iff m).mp hm)
-
 end Pert
 
 section PertAssoc
@@ -86,37 +65,6 @@ variable {B : Type} [CommRing B] [IsLocalRing B] {d n : ℕ} (G : MvFormalGroup 
   (j : Fin n → B) (hj2 : ∀ i i', j i * j i' = 0) (hjm : ∀ i, ∀ m ∈ maximalIdeal B, m * j i = 0)
   (Z : Fin n → Fin d → MvPowerSeries (Fin d ⊕ Fin d) B) (z : Fin n → Fin d → MvPowerSeries (Fin d ⊕ Fin d) (IsLocalRing.ResidueField B))
   (hZ : ∀ i l, MvPowerSeries.map (residue B) (Z i l) = z i l)
-
-include hj2 in
-
-theorem isNilpotent_sum_mul (c : Fin n → B) : IsNilpotent (∑ i, j i * c i) :=
-  ⟨2, by
-    rw [pow_two, Finset.sum_mul_sum]
-    exact Finset.sum_eq_zero fun i _ => Finset.sum_eq_zero fun i' _ => by
-      rw [mul_mul_mul_comm, hj2, zero_mul]⟩
-
-include hj2 in
-theorem hasSubst_pert_fam {σ τ : Type} [Fintype σ] (fam : σ → MvPowerSeries τ B) (Bf : σ → Fin n → MvPowerSeries τ B)
-    (hfam : ∀ s, MvPowerSeries.constantCoeff (fam s) = 0) :
-    MvPowerSeries.HasSubst (fun s => fam s + ∑ i, j i • Bf s i) :=
-  MvPowerSeries.hasSubst_of_constantCoeff_nilpotent fun s => by
-    rw [map_add, hfam, zero_add, map_sum]
-    simp only [← MvPowerSeries.coeff_zero_eq_constantCoeff_apply, MvPowerSeries.coeff_smul]
-    exact isNilpotent_sum_mul j hj2 _
-
-include hj2 in
-
-theorem subst_pert_pert {σ τ : Type} [Fintype σ] [Fintype τ] (fam : σ → MvPowerSeries τ B) (Bf : σ → Fin n → MvPowerSeries τ B)
-    (hfam : ∀ s, MvPowerSeries.constantCoeff (fam s) = 0) (g : MvPowerSeries σ B) (Zg : Fin n → MvPowerSeries σ B) :
-    MvPowerSeries.subst (fun s => fam s + ∑ i, j i • Bf s i) (g + ∑ i, j i • Zg i) =
-      MvPowerSeries.subst fam g + ∑ i, j i • (∑ s, Bf s i * MvPowerSeries.subst fam (MvPowerSeries.pderivLin s g) + MvPowerSeries.subst fam (Zg i)) := by
-  have hS := hasSubst_pert_fam j hj2 fam Bf hfam
-  rw [← MvPowerSeries.coe_substAlgHom hS, map_add, map_sum]
-  simp only [map_smul, MvPowerSeries.coe_substAlgHom]
-  rw [MvPowerSeries.subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv j hj2 g fam hfam Bf]
-  simp only [MvPowerSeries.subst_add_sum_smul_eq_add_sum_smul_mul_subst_pderiv j hj2 _ fam hfam Bf, smul_add, Finset.smul_sum,
-    smul_smul, hj2, zero_smul, Finset.sum_const_zero, add_zero, Finset.sum_add_distrib]
-  abel
 
 end PertAssoc
 
@@ -127,14 +75,6 @@ def bf (η : Fin d → MvPowerSeries (Fin d) k) (l : Fin d) : MvPowerSeries (Fin
   ∑ i, MvPowerSeries.subst (fun m => (MvPowerSeries.X (Sum.inl m) : MvPowerSeries (Fin d ⊕ Fin d) k)) (η i) * MvPowerSeries.pderivLin (Sum.inl i) (G₀.toPowerSeries l)
     + ∑ i, MvPowerSeries.subst (fun m => (MvPowerSeries.X (Sum.inr m) : MvPowerSeries (Fin d ⊕ Fin d) k)) (η i) * MvPowerSeries.pderivLin (Sum.inr i) (G₀.toPowerSeries l)
     - MvPowerSeries.subst G₀.toPowerSeries (η l)
-
-theorem hasSubst_Xl : MvPowerSeries.HasSubst (fun m => (MvPowerSeries.X (Sum.inl m) : MvPowerSeries (Fin d ⊕ Fin d) k)) := MvPowerSeries.hasSubst_of_constantCoeff_zero (fun _ => MvPowerSeries.constantCoeff_X _)
-theorem hasSubst_Xr : MvPowerSeries.HasSubst (fun m => (MvPowerSeries.X (Sum.inr m) : MvPowerSeries (Fin d ⊕ Fin d) k)) := MvPowerSeries.hasSubst_of_constantCoeff_zero (fun _ => MvPowerSeries.constantCoeff_X _)
-
-theorem bf_neg (η : Fin d → MvPowerSeries (Fin d) k) (l : Fin d) : bf G₀ (-η) l = -bf G₀ η l := by
-  simp only [bf, Pi.neg_apply, ← MvPowerSeries.coe_substAlgHom (hasSubst_Xl (k := k) (d := d)), ← MvPowerSeries.coe_substAlgHom (hasSubst_Xr (k := k) (d := d)),
-    ← MvPowerSeries.coe_substAlgHom G₀.hasSubst_toPowerSeries, map_neg, neg_mul, Finset.sum_neg_distrib]
-  abel
 
 end Bf
 

@@ -20,12 +20,6 @@ theorem fourierIntegral_def (ψ : AddChar A ℂ) (μ : Measure A) (f : A → ℂ
     fourierIntegral ψ μ f w = ∫ v, ψ (-(v * w)) * f v ∂μ :=
   rfl
 
-theorem fourierIntegral_compAddChar (e : AddChar A Circle) (μ : Measure A) (f : A → ℂ) :
-    fourierIntegral (Circle.coeHom.compAddChar e) μ f = Fourier.fourierIntegral e μ f := by
-  funext w
-  simp only [fourierIntegral, Fourier.fourierIntegral_def, Circle.smul_def, smul_eq_mul]
-  rfl
-
 theorem fourierIntegral_zero (ψ : AddChar A ℂ) (μ : Measure A) :
     fourierIntegral ψ μ 0 = 0 := by
   funext w
@@ -44,10 +38,6 @@ theorem fourierIntegral_add (ψ : AddChar A ℂ) (μ : Measure A) {f g : A → �
     fourierIntegral ψ μ (f + g) w = fourierIntegral ψ μ f w + fourierIntegral ψ μ g w := by
   simp only [fourierIntegral, Pi.add_apply, mul_add]
   exact integral_add hf hg
-
-theorem norm_fourierIntegral_le_integral_norm (ψ : AddChar A ℂ) (μ : Measure A) (f : A → ℂ)
-    (w : A) : ‖fourierIntegral ψ μ f w‖ ≤ ∫ v, ‖ψ (-(v * w)) * f v‖ ∂μ :=
-  norm_integral_le_integral_norm _
 
 theorem fourierIntegral_comp_add_right [MeasurableAdd A] (ψ : AddChar A ℂ) (μ : Measure A)
     [μ.IsAddRightInvariant] (f : A → ℂ) (v₀ : A) :
@@ -92,9 +82,6 @@ theorem tensor_mem_pureTensorSet (g : 𝓢(mixedEmbedding.mixedSpace F, ℂ))
 theorem mem_schwartzBruhat_of_mem_pureTensorSet {f : AdeleRing (𝓞 F) F → ℂ}
     (hf : f ∈ pureTensorSet F) : f ∈ schwartzBruhat F :=
   Submodule.subset_span hf
-
-theorem zero_mem_pureTensorSet : (0 : AdeleRing (𝓞 F) F → ℂ) ∈ pureTensorSet F :=
-  ⟨0, 0, IsLocallyConstant.const 0, HasCompactSupport.zero, by funext x; simp⟩
 
 theorem zero_mem_schwartzBruhat : (0 : AdeleRing (𝓞 F) F → ℂ) ∈ schwartzBruhat F :=
   Submodule.zero_mem _

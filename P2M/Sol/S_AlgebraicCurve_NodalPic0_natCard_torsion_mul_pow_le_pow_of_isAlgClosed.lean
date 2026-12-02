@@ -652,11 +652,6 @@ theorem mk_ratio_eq_of_sub_isNodalPrincipal {E E' : NodalData K Fbar} {g g' : �
   rw [eq_inv_of_mul_eq_one_right hκ.symm, mul_inv_rev, inv_inv]
   exact mul_comm _ _
 
-theorem rep_mem (c : NodalPic0 K Fbar src tgt xs xt) :
-    ((rep src tgt xs xt c : ↥(NodalData.admissible (K := K) (Fbar := Fbar) src tgt xs xt)) : NodalData K Fbar) ∈
-      NodalData.admissible (K := K) (Fbar := Fbar) src tgt xs xt :=
-  (rep src tgt xs xt c).2
-
 theorem Psi_pow_eq_one (N : ℕ) (c : ↥(redHom src tgt xs xt).ker)
     (hc : ((N : ℕ) : ℤ) • (c : NodalPic0 K Fbar src tgt xs xt) = 0) : Psi src tgt xs xt c ^ N = 1 := by
   set E := rep src tgt xs xt (c : NodalPic0 K Fbar src tgt xs xt) with hEdef

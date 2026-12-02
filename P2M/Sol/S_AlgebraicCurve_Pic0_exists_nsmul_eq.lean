@@ -41,10 +41,6 @@ def nMulModPrincipal (K F : Type*) [Field K] [Field F] [Algebra K F] (n : ℕ) :
     simp only [smul_neg]
     abel
 
-theorem mem_nMulModPrincipal {n : ℕ} {D : Divisor K F} :
-    D ∈ nMulModPrincipal K F n ↔ ∃ E : Divisor K F, D - n • E ∈ Divisor.principal (K := K) (F := F) :=
-  Iff.rfl
-
 theorem degree_eq_zero_of_mem_principal [HasPrincipalDivisors K F] {D : Divisor K F}
     (hD : D ∈ Divisor.principal (K := K) (F := F)) : Divisor.degree D = 0 := by
   obtain ⟨f, hf, hDf⟩ := hD

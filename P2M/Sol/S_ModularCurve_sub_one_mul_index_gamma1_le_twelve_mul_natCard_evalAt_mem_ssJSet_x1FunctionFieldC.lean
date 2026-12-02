@@ -55,24 +55,6 @@ theorem ord_algebraMap {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 := 
       Subtype.ext (by simp [hc]), Subtype.ext (by simp [hc])⟩
   exact v.ord_coe_unit u
 
-theorem ord_neg (f : F) : v.ord (-f) = v.ord f := by
-  simp only [Place.ord, Valuation.map_neg]
-
-theorem min_ord_le_ord_add {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (hfg : f + g ≠ 0) :
-    min (v.ord f) (v.ord g) ≤ v.ord (f + g) := by
-  simp only [Place.ord]
-  have h := v.adicValuation.map_add f g
-  have hf' := v.adicValuation_ne_zero hf
-  have hg' := v.adicValuation_ne_zero hg
-  have hfg' := v.adicValuation_ne_zero hfg
-  rcases le_max_iff.mp h with h1 | h1
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation f) :=
-      (WithZero.log_le_log hfg' hf').mpr h1
-    omega
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation g) :=
-      (WithZero.log_le_log hfg' hg').mpr h1
-    omega
-
 theorem ord_add_eq_of_lt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f < v.ord g) :
     v.ord (f + g) = v.ord f := by
   simp only [Place.ord] at h ⊢
@@ -83,24 +65,11 @@ theorem ord_add_eq_of_lt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f < 
     omega
   rw [Valuation.map_add_eq_of_lt_left _ hlt]
 
-theorem ord_multiset_prod (s : Multiset F) (hs : ∀ f ∈ s, f ≠ 0) :
-    v.ord s.prod = (s.map v.ord).sum := by
-  induction s using Multiset.induction with
-  | empty => simp
-  | cons a s ih =>
-    have ha : a ≠ 0 := hs a (Multiset.mem_cons_self a s)
-    have hs' : ∀ f ∈ s, f ≠ 0 := fun f hf => hs f (Multiset.mem_cons_of_mem hf)
-    have hprod : s.prod ≠ 0 := Multiset.prod_ne_zero fun h0 => hs' 0 h0 rfl
-    rw [Multiset.prod_cons, Multiset.map_cons, Multiset.sum_cons, v.ord_mul ha hprod, ih hs']
-
 end Ord
 
 section OrdPoly
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-theorem ord_pow' (f : F) (n : ℕ) : v.ord (f ^ n) = (n : ℤ) * v.ord f := by
-  rw [← zpow_natCast]; exact v.ord_zpow f n
 
 theorem ord_sub_algebraMap_eq_zero {J : F} (hJc : ∀ r : K, J - algebraMap K F r ≠ 0)
     {j₀ : K} (hj₀ : 1 ≤ v.ord (J - algebraMap K F j₀)) {r : K} (hr : r ≠ j₀) :
@@ -111,31 +80,6 @@ theorem ord_sub_algebraMap_eq_zero {J : F} (hJc : ∀ r : K, J - algebraMap K F 
   have hc0 : v.ord (algebraMap K F (j₀ - r)) = 0 := ord_algebraMap v (sub_ne_zero.mpr hr.symm)
   have hlt : v.ord (algebraMap K F (j₀ - r)) < v.ord (J - algebraMap K F j₀) := by rw [hc0]; omega
   rw [hsplit, ord_add_eq_of_lt v hne (hJc j₀) hlt, hc0]
-
-theorem ord_aeval_eq_zero [IsAlgClosed K] {J : F} (hJc : ∀ r : K, J - algebraMap K F r ≠ 0)
-    {j₀ : K} (hj₀ : 1 ≤ v.ord (J - algebraMap K F j₀)) {Q : K[X]} (hQ : Q.Monic)
-    (hev : Q.eval j₀ ≠ 0) : v.ord (aeval J Q) = 0 := by
-  classical
-  have hQroots : Q = (Q.roots.map fun r => X - C r).prod := by
-    conv_lhs => rw [Splits.eq_prod_roots (IsAlgClosed.splits Q), hQ.leadingCoeff, map_one, one_mul]
-  have haeval : aeval J Q = (Q.roots.map fun r => J - algebraMap K F r).prod := by
-    conv_lhs => rw [hQroots]
-    rw [map_multiset_prod, Multiset.map_map]
-    congr 1
-    apply Multiset.map_congr rfl
-    intro r _
-    simp [Function.comp]
-  have hfac_ne : ∀ g ∈ (Q.roots.map fun r => J - algebraMap K F r), g ≠ 0 := by
-    intro g hg
-    obtain ⟨r, -, rfl⟩ := Multiset.mem_map.mp hg
-    exact hJc r
-  rw [haeval, ord_multiset_prod v _ hfac_ne, Multiset.map_map]
-  refine Multiset.sum_eq_zero fun z hz => ?_
-  obtain ⟨r, hr, rfl⟩ := Multiset.mem_map.mp hz
-  have hrj : r ≠ j₀ := by
-    rintro rfl
-    exact hev (Polynomial.IsRoot.def.mp ((mem_roots hQ.ne_zero).mp hr))
-  exact ord_sub_algebraMap_eq_zero v hJc hj₀ hrj
 
 end OrdPoly
 

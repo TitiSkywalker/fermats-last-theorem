@@ -32,11 +32,6 @@ theorem red_surjective : Function.Surjective (red π hπ E hE) := by
   obtain ⟨w, rfl⟩ := Ideal.Quotient.mk_surjective x
   exact ⟨Ideal.Quotient.mk _ w, rfl⟩
 
-include hπ in
-theorem red_pi : red π hπ E hE (Ideal.Quotient.mk _ π) = 0 := by
-  rw [red_mk, residue_eq_zero_iff, hπ]
-  exact Ideal.mem_span_singleton_self π
-
 structure Reading where
   ρ : UVCrossingModel W (π ^ E) →+* PowerSeries (ResidueField W)
   Z : UVCrossingModel W (π ^ E)

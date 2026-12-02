@@ -170,10 +170,6 @@ theorem roof_eq_fullC (hN : (N : K) ≠ 0) (hℓK : (ℓ : K) ≠ 0) :
 def betaField : IntermediateField K (LaurentSeries K) :=
   (modularFunctionFieldC K N).map (qExpandAlgHomC K ℓ)
 
-theorem coe_heckeBetaC_mem (f : modularFunctionFieldC K N) :
-    ((heckeBetaC K N ℓ f : charLDegeneracyRoof K N ℓ) : LaurentSeries K) ∈ betaField K N ℓ :=
-  ⟨f, f.2, rfl⟩
-
 theorem betaField_le_roof : betaField K N ℓ ≤ charLDegeneracyRoof K N ℓ := by
   rintro x ⟨y, hy, rfl⟩
   exact (heckeBetaC K N ℓ ⟨y, hy⟩).2
@@ -254,10 +250,6 @@ def embTwist (u : Kˣ) (hu : u ^ ℓ = 1) :
       rw [algebraMap_FE]
       show ιE K N ℓ (qTwist u ((heckeBetaC K N ℓ f : charLDegeneracyRoof K N ℓ) : LaurentSeries K)) = _
       rw [coe_heckeBetaC, qTwist_qExpand_of_pow_eq_one ℓ hu] }
-
-theorem embTwist_apply (u : Kˣ) (hu : u ^ ℓ = 1) (x : charLDegeneracyRoof K N ℓ) :
-    embTwist K N ℓ u hu x = ιE K N ℓ (qTwist u (x : LaurentSeries K)) :=
-  rfl
 
 def emb (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) ℓ) (b : Fin ℓ) :
     letI := algebraAlong (heckeBetaC K N ℓ)

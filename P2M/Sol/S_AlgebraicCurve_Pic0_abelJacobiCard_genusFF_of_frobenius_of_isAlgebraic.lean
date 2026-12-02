@@ -188,10 +188,6 @@ def twistSL (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime] [Ch
 theorem twistSL_smul (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime] [CharP F p]
     [CharP K p] (hq : Nat.card k = p ^ r) (x : F) : twistSL φ h hq • x = rootTwist φ h hq x := rfl
 
-theorem twistSL_inv_smul (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime] [CharP F p]
-    [CharP K p] (hq : Nat.card k = p ^ r) (x : F) :
-    (twistSL φ h hq)⁻¹ • x = (rootTwistEquiv φ h hq).symm x := rfl
-
 theorem restrictAlong_twist_smul (h : IsFrobeniusEndo (Nat.card k) φ) {p r : ℕ} [Fact p.Prime]
     [CharP F p] [CharP K p] (hq : Nat.card k = p ^ r) (v : Place K F) :
     (twistSL φ h hq • v).restrictAlong φ hφi = v := by
@@ -267,9 +263,6 @@ def frPic0 : Pic0 K F →+ Pic0 K F :=
     rintro ⟨D, hD0⟩ hD
     simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
     exact isPrincipal_pushforwardAlong hgen φ hφi hφ hD)
-
-theorem frPic0_mk (D : Divisor.degZero (K := K) (F := F)) :
-    frPic0 hgen φ hφi hφ (Pic0.mk D) = Pic0.mk (frDegZero (K := K) φ hφi D) := rfl
 
 end Frobenius
 

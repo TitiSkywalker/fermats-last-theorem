@@ -37,9 +37,6 @@ theorem coeff_single_one_mul_derivative (f : LaurentSeries R) (n : ℤ) :
 theorem coeff_thetaR (f : LaurentSeries R) (n : ℤ) : (thetaR f).coeff n = (n : R) * f.coeff n :=
   coeff_single_one_mul_derivative f n
 
-theorem thetaR_add (f g : LaurentSeries R) : thetaR (f + g) = thetaR f + thetaR g := by
-  ext n; simp [coeff_thetaR, mul_add]
-
 theorem thetaR_sub (f g : LaurentSeries R) : thetaR (f - g) = thetaR f - thetaR g := by
   ext n; simp [coeff_thetaR, mul_sub]
 

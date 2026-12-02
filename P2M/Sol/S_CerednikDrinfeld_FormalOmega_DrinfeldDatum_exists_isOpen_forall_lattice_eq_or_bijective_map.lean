@@ -143,18 +143,6 @@ theorem bijective_map_of_not_range_le [Module.Invertible R P] [Module.Invertible
   rw [IsLocalRing.eq_maximalIdeal h𝔪]
   exact mk_not_mem_maximalIdeal_smul_top y (f p) hp
 
-theorem mem_smul_top_of_map_mem {A : Type} [CommRing A] {V W : Type} [AddCommGroup V] [Module A V] [AddCommGroup W]
-    [Module A W] (g : V →ₗ[A] W) (hg : Function.Bijective g) (I : Ideal A) (m : V)
-    (hm : g m ∈ (I • ⊤ : Submodule A W)) : m ∈ (I • ⊤ : Submodule A V) := by
-  let e : V ≃ₗ[A] W := LinearEquiv.ofBijective g hg
-  have h1 : (I • ⊤ : Submodule A W) = (I • ⊤ : Submodule A V).map e.toLinearMap := by
-    rw [Submodule.map_smul'', Submodule.map_top, LinearEquiv.range]
-  have h2 : g m = e m := rfl
-  rw [h1, h2] at hm
-  obtain ⟨m', hm', he⟩ := hm
-  rw [LinearEquiv.coe_coe, e.injective.eq_iff] at he
-  rwa [← he]
-
 end Stalk
 
 section Cover

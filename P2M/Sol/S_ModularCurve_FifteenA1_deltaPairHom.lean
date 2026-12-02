@@ -27,12 +27,6 @@ theorem isSqClass_symm {d a : ℚ} (_hd : d ≠ 0) (h : IsSqClass d a) : IsSqCla
   refine ⟨c⁻¹, inv_ne_zero hc, ?_⟩
   rw [mul_assoc, ← mul_pow, mul_inv_cancel₀ hc, one_pow, mul_one]
 
-theorem isSqClass_trans {d a b : ℚ} (hab : IsSqClass d a) (hbc : IsSqClass a b) :
-    IsSqClass d b := by
-  obtain ⟨c₁, hc₁, rfl⟩ := hab
-  obtain ⟨c₂, hc₂, rfl⟩ := hbc
-  exact ⟨c₁ * c₂, mul_ne_zero hc₁ hc₂, by ring⟩
-
 theorem isSqClass_one_mul_self {a : ℚ} (ha : a ≠ 0) : IsSqClass 1 (a * a) :=
   ⟨a, ha, by ring⟩
 

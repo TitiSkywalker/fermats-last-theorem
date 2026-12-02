@@ -42,9 +42,6 @@ theorem E₆_smul (γ : SL(2, ℤ)) (τ : ℍ) :
 theorem S_smul_I : ModularGroup.S • UpperHalfPlane.I = UpperHalfPlane.I :=
   ModularGroup.stabilizer_I.mpr (by simp)
 
-theorem ST_smul_ρ : (ModularGroup.S * ModularGroup.T) • ρ = ρ :=
-  ModularGroup.stabilizer_ρ.mpr (by simp)
-
 theorem TinvS_smul_ρ : (ModularGroup.T⁻¹ * ModularGroup.S) • ρ = ρ :=
   ModularGroup.stabilizer_ρ.mpr (by simp)
 
@@ -179,11 +176,6 @@ theorem analyticOrderAt_jsub (τ₀ : ℍ) :
   | coe m =>
     simp only [ENat.map_coe, WithTop.coe_eq_coe, Nat.cast_inj] at hmero
     exact_mod_cast hmero
-
-theorem coe_algebraMap_ring (c : ℂ) :
-    ((algebraMap ℂ (LevelN.ring M) c : LevelN.ring M) : ℍ → ℂ) = fun _ => c := by
-  funext τ
-  simp [Algebra.algebraMap_eq_smul_one]
 
 theorem jsub_mem (c : ℂ) : (fun τ : ℍ => LevelN.jAnalytic τ - c) ∈ LevelN.ring M := by
   have : (fun τ : ℍ => LevelN.jAnalytic τ - c) =

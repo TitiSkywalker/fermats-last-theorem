@@ -26,39 +26,6 @@ p2m_export "ModularCurve" "qExpand qExpand_one_apply qExpand_congr jq modularFun
 namespace WUniqLevelP
 p2m_open "ModularCurve"
 
-def Statement (n : ℕ) [NeZero n] (p : ℕ) [Fact p.Prime] : Prop :=
-    ∃ (jp : ↥(TwoChartIntegralModel.chartAlgFin ℤ ↥(modularFunctionFieldFull n) (IgusaScheme.jFull n)))
-      (W₀ W₁ : ValuationSubring ↥(modularFunctionFieldFull n)),
-      ((jp : ↥(modularFunctionFieldFull n)) : LaurentSeries ℚ) = qExpand ℚ p jq ∧
-      ((p : ℕ) : ↥(modularFunctionFieldFull n)) ∈ W₀.nonunits ∧
-      ((p : ℕ) : ↥(modularFunctionFieldFull n)) ∈ W₁.nonunits ∧
-      W₀ ≠ W₁ ∧
-      (∀ i : Fin 2, ∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
-        Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (IgusaScheme.jFull n : ↥(modularFunctionFieldFull n)) P
-            ∈ (![W₀, W₁] i) ∧
-        (Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (IgusaScheme.jFull n : ↥(modularFunctionFieldFull n)) P)⁻¹
-            ∈ (![W₀, W₁] i)) ∧
-      (∀ V : ValuationSubring ↥(modularFunctionFieldFull n),
-        ((p : ℕ) : ↥(modularFunctionFieldFull n)) ∈ V.nonunits →
-        (∀ P : Polynomial ℤ, P.map (Int.castRingHom (ZMod p)) ≠ 0 →
-          Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (IgusaScheme.jFull n : ↥(modularFunctionFieldFull n)) P ∈ V ∧
-          (Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (IgusaScheme.jFull n : ↥(modularFunctionFieldFull n)) P)⁻¹ ∈ V) →
-        V = W₀ ∨ V = W₁) ∧
-      ((jp : ↥(modularFunctionFieldFull n)) - (IgusaScheme.jFull n : ↥(modularFunctionFieldFull n)) ^ p) ∈ W₀.nonunits ∧
-      (∀ x : ↥(modularFunctionFieldFull n), x ∈ W₀ → ∃ P Q : Polynomial ℤ, Q.map (Int.castRingHom (ZMod p)) ≠ 0 ∧
-        x * Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (IgusaScheme.jFull n : ↥(modularFunctionFieldFull n)) Q
-          - Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (IgusaScheme.jFull n : ↥(modularFunctionFieldFull n)) P
-            ∈ W₀.nonunits) ∧
-      (∀ x : ↥(modularFunctionFieldFull n), x ∈ W₁ → ∃ P Q : Polynomial ℤ, Q.map (Int.castRingHom (ZMod p)) ≠ 0 ∧
-        x * Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (jp : ↥(modularFunctionFieldFull n)) Q
-          - Polynomial.eval₂ (algebraMap ℤ ↥(modularFunctionFieldFull n)) (jp : ↥(modularFunctionFieldFull n)) P
-            ∈ W₁.nonunits)
-
-theorem transport {n : ℕ} [NeZero n] (p : ℕ) [Fact p.Prime] [NeZero p] (h : n = p)
-    (H : Statement n p) : Statement p p := by
-  subst h
-  exact H
-
 section ValHelpers
 
 variable {K : Type*} [Field K]
@@ -99,9 +66,6 @@ theorem mem_nonunits_iff' (A : ValuationSubring K) (a : K) :
         rw [this] at hu; exact not_isUnit_zero hu
       exact hinv ((isUnit_iff_inv_mem A ha ha0).mp hu)
 
-theorem mem_of_mem_nonunits (A : ValuationSubring K) {a : K} (h : a ∈ A.nonunits) : a ∈ A :=
-  ((mem_nonunits_iff' A a).mp h).1
-
 theorem not_mem_nonunits_of_inv_mem (A : ValuationSubring K) {a : K} (ha0 : a ≠ 0)
     (h : a⁻¹ ∈ A) : a ∉ A.nonunits := fun hn =>
   ((mem_nonunits_iff' A a).mp hn).2.elim ha0 (fun h' => h' h)
@@ -135,19 +99,6 @@ theorem w_jF : atkinLehnerInvolutionFull 1 p (jF p) = jpF p := by
   rw [hjF, hjpF]
   exact h1
 
-theorem jpF_mem_chartAlgFin :
-    jpF p ∈ TwoChartIntegralModel.chartAlgFin ℤ (Fld p) (jF p) := by
-  rw [TwoChartIntegralModel.mem_chartAlg_iff]
-  have hx : IsIntegral (Algebra.adjoin ℤ ({(jF p : (Fld p))} : Set (Fld p))) (jF p) := by
-    have : (jF p : (Fld p)) = algebraMap (Algebra.adjoin ℤ ({(jF p : (Fld p))} : Set (Fld p))) (Fld p)
-        ⟨jF p, Algebra.self_mem_adjoin_singleton ℤ _⟩ := rfl
-    rw [this]
-    exact isIntegral_algebraMap
-  have h := ModularCurve.isIntegral_adjoin_jq_atkinLehnerInvolutionFull 1 p (not_dvd_one p) ℤ (jF p) hx
-  rwa [w_jF] at h
-
-def jpChart : ↥(TwoChartIntegralModel.chartAlgFin ℤ (Fld p) (jF p)) := ⟨jpF p, jpF_mem_chartAlgFin p⟩
-
 abbrev ιQ : LaurentSeries ℤ →+* LaurentSeries ℚ := coeffMap (Int.castRingHom ℚ)
 abbrev ϖ : LaurentSeries ℤ →+* LaurentSeries (ZMod p) := coeffMap (Int.castRingHom (ZMod p))
 
@@ -158,38 +109,11 @@ theorem ιQ_injective : Function.Injective (ιQ) := by
   simp only [coeffMap_coeff, eq_intCast, Int.cast_inj] at h1
   exact h1
 
-def tZ : LaurentSeries ℤ := qExpand ℤ p (jqModC ℤ) - (jqModC ℤ) ^ p
-
 theorem coe_jF : ((jF p : (Fld p)) : LaurentSeries ℚ) = ιQ (jqModC ℤ) := by
   change jq = _; rw [coeffMap_jqModC, jqModC_rat]
 
 theorem coe_jpF : ((jpF p : (Fld p)) : LaurentSeries ℚ) = ιQ (qExpand ℤ p (jqModC ℤ)) := by
   change qExpand ℚ p jq = _; rw [coeffMap_qExpand, coeffMap_jqModC, jqModC_rat]
-
-theorem coe_t : (((jpF p : (Fld p)) - (jF p) ^ p : (Fld p)) : LaurentSeries ℚ) = ιQ (tZ p) := by
-  rw [tZ, map_sub, map_pow, ← coe_jpF p, ← coe_jF p]
-  rfl
-
-theorem ϖ_tZ : ϖ p (tZ p) = 0 := by
-  rw [tZ, map_sub, map_pow, coeffMap_qExpand, coeffMap_jqModC,
-    qExpand_jqModC_eq_pow_unconditional (ZMod p), sub_self]
-
-theorem t_mem_nonunits (W₀ : ValuationSubring (Fld p))
-    (hW₀ : ∀ f : (Fld p), f ∈ W₀ ↔ ∃ x y : LaurentSeries ℤ, ϖ p y ≠ 0 ∧ (f : LaurentSeries ℚ) * ιQ y = ιQ x) :
-    ((jpF p : (Fld p)) - (jF p) ^ p) ∈ W₀.nonunits := by
-  have h1 : ϖ p 1 ≠ 0 := by rw [map_one]; exact one_ne_zero
-  rw [mem_nonunits_iff']
-  refine ⟨(hW₀ _).mpr ⟨tZ p, 1, h1, by rw [map_one, mul_one, coe_t]⟩, ?_⟩
-  by_cases h0 : ((jpF p : (Fld p)) - (jF p) ^ p) = 0
-  · exact Or.inl h0
-  · right
-    rintro hinv
-    obtain ⟨x, y, hy, hxy⟩ := (hW₀ _).mp hinv
-    apply hy
-    have ht0 : (((jpF p : (Fld p)) - (jF p) ^ p : (Fld p)) : LaurentSeries ℚ) ≠ 0 := fun e => h0 (Subtype.ext e)
-    have : ιQ y = ιQ (tZ p * x) := by
-      rw [map_mul, ← hxy, ← coe_t p, IntermediateField.coe_inv, ← mul_assoc, mul_inv_cancel₀ ht0, one_mul]
-    rw [ιQ_injective this, map_mul, ϖ_tZ, zero_mul]
 
 theorem w_jpF : atkinLehnerInvolutionFull 1 p (jpF p) = jF p := by
   obtain ⟨-, h2⟩ := isAL p 1 inferInstance (one_dvd 1)

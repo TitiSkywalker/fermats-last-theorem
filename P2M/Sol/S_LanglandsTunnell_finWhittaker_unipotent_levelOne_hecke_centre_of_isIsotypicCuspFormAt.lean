@@ -135,13 +135,6 @@ theorem left_invariant_of_iso {D : Set G2} {ξ : (pinsQ D).Z →* ℂˣ} {N : Id
   letI := (pinsQ D).mS
   exact ((lsXiMemberAt_iff (𝓞 ℚ) ℚ (pinsQ D).μ (pinsQ D).Z ξ (pinsQ D).D φ).1 hiso.smoothCusp.1.1).1.left_invariant γ g
 
-theorem central_of_iso {D : Set G2} {ξ : (pinsQ D).Z →* ℂˣ} {N : Ideal (𝓞 ℚ)}
-    {S : Finset (HeightOneSpectrum (𝓞 ℚ))} {Φ : HeckeEigensystem ℚ ℂ} {φ : G2 → ℂ}
-    (hiso : IsIsotypicCuspFormAt ℚ (pinsQ D) ξ N S Φ φ) (z : (pinsQ D).Z) (g : G2) :
-    φ (centralScalar (𝓞 ℚ) ℚ (z : (𝔸)ˣ) * g) = ((ξ z : ℂˣ) : ℂ) * φ g := by
-  letI := (pinsQ D).mS
-  exact ((lsXiMemberAt_iff (𝓞 ℚ) ℚ (pinsQ D).μ (pinsQ D).Z ξ (pinsQ D).D φ).1 hiso.smoothCusp.1.1).1.central_transform z g
-
 theorem Wφ_unipotentGL2_mul {D : Set G2} {φ : G2 → ℂ}
     (hφ : ∀ (γ : GL (Fin 2) ℚ) (g : G2), φ (globalPoints (𝓞 ℚ) ℚ γ * g) = φ g) (b : 𝔸) (g : G2) :
     Wφ D φ (unipotentGL2 b * g) = NumberField.StandardAddChar.psiQ b * Wφ D φ g := by
@@ -414,22 +407,6 @@ theorem scalar_mem_localLevelOne_top {u : (Kp p)ˣ} (hu : Valued.v (u : Kp p) = 
     · exact h2
     · exact zero_mem (p.adicCompletionIntegers ℚ)
 
-theorem diagOne_mem_localLevelOne_top {u : (Kp p)ˣ} (hu : Valued.v (u : Kp p) = 1) :
-    diagOne u ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ := by
-  obtain ⟨h1, h2⟩ := valued_le_one_of_eq_one hu
-  have key : ∀ w : (Kp p)ˣ, (w : Kp p) ∈ p.adicCompletionIntegers ℚ →
-      ∀ i j, ((diagOne w : GL (Fin 2) (Kp p)) : Matrix (Fin 2) (Fin 2) (Kp p)) i j ∈ p.adicCompletionIntegers ℚ := by
-    intro w hw i j
-    rw [diagOne_coe_apply]
-    fin_cases i <;> fin_cases j
-    · exact hw
-    · exact zero_mem (p.adicCompletionIntegers ℚ)
-    · exact zero_mem (p.adicCompletionIntegers ℚ)
-    · exact one_mem (p.adicCompletionIntegers ℚ)
-  refine mem_localLevelOne_top_of_entries (key u h1) (fun i j => ?_)
-  rw [← map_inv]
-  exact key u⁻¹ h2 i j
-
 end PlaceTwo
 
 section Reps
@@ -442,12 +419,6 @@ abbrev bq (p : HeightOneSpectrum (𝓞 ℚ)) (i : 𝓞 ℚ ⧸ p.asIdeal) : Op p
 def reps' (p : HeightOneSpectrum (𝓞 ℚ)) (ϖ : Op p) (hπ : algebraMap (Op p) (Kp p) ϖ ≠ 0)
     (o : Option (𝓞 ℚ ⧸ p.asIdeal)) : G2 :=
   o.elim (placeEmbed ℚ p (LocalGL2.localRepInf ϖ hπ)) (fun i => placeEmbed ℚ p (LocalGL2.localRepSome ϖ hπ (bq p i)))
-
-theorem reps'_mem_fin (ϖ : Op p) (hπ : algebraMap (Op p) (Kp p) ϖ ≠ 0) (o : Option (𝓞 ℚ ⧸ p.asIdeal)) :
-    reps' p ϖ hπ o ∈ finiteAdelicGL2Subgroup ℚ := by
-  cases o with
-  | none => exact placeEmbed_mem_fin p _
-  | some i => exact placeEmbed_mem_fin p _
 
 theorem valued_ϖ_lt_one {ϖ : Op p} (hϖ : Valued.v (algebraMap (Op p) (Kp p) ϖ) = WithZero.exp (-1 : ℤ)) :
     Valued.v (algebraMap (Op p) (Kp p) ϖ) < 1 := by

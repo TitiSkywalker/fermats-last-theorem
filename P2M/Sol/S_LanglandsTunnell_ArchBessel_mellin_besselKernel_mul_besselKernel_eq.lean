@@ -24,19 +24,6 @@ theorem integrable_of_integral_ne_zero {α : Type*} [MeasurableSpace α] {μ : M
   by_contra hf
   exact h (integral_undef hf)
 
-theorem integrableOn_cpow_mul_exp_neg_mul {a : ℂ} {r : ℝ} (ha : 0 < a.re) (hr : 0 < r) :
-    IntegrableOn (fun t : ℝ => (t : ℂ) ^ (a - 1) * Complex.exp (-((r : ℂ) * (t : ℂ)))) (Ioi 0) := by
-  apply integrable_of_integral_ne_zero
-  rw [Complex.integral_cpow_mul_exp_neg_mul_Ioi ha hr]
-  exact mul_ne_zero (Complex.cpow_ne_zero_iff.mpr (Or.inl (by
-    rw [one_div]; exact inv_ne_zero (Complex.ofReal_ne_zero.mpr hr.ne')))) (Complex.Gamma_ne_zero_of_re_pos ha)
-
-theorem integrableOn_rpow_mul_exp_neg_mul {a r : ℝ} (ha : 0 < a) (hr : 0 < r) :
-    IntegrableOn (fun t : ℝ => t ^ (a - 1) * Real.exp (-(r * t))) (Ioi 0) := by
-  apply integrable_of_integral_ne_zero
-  rw [Real.integral_rpow_mul_exp_neg_mul_Ioi ha hr]
-  exact mul_ne_zero (by positivity) (Real.Gamma_pos_of_pos ha).ne'
-
 theorem integral_cpow_mul_exp_neg_mul_sq {a : ℂ} {y : ℝ} (ha : 0 < a.re) (hy : 0 < y) :
     ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (2 * a - 1) * Complex.exp (-((y : ℂ) * (t : ℂ) ^ 2)) =
       (1 / 2 : ℂ) * ((1 / (y : ℂ)) ^ a * Complex.Gamma a) := by
@@ -99,39 +86,6 @@ theorem integrableOn_rpow_mul_exp_neg_mul_sq {a y : ℝ} (ha : 0 < a) (hy : 0 < 
   apply integrable_of_integral_ne_zero
   rw [integral_rpow_mul_exp_neg_mul_sq ha hy]
   exact mul_ne_zero (by norm_num) (mul_ne_zero (by positivity) (Real.Gamma_pos_of_pos ha).ne')
-
-theorem integrableOn_rpow_mul_one_add_sq_rpow_neg {p σ : ℝ} (hp : -1 < p) (hσ : 0 < σ) (hpσ : p - 2 * σ < -1) :
-    IntegrableOn (fun t : ℝ => t ^ p * (1 + t ^ 2) ^ (-σ)) (Ioi 0) := by
-  have hmeas : Measurable (fun t : ℝ => t ^ p * (1 + t ^ 2) ^ (-σ)) :=
-    (measurable_id.pow_const p).mul ((measurable_const.add (measurable_id.pow_const 2)).pow_const _)
-  have hnn : ∀ t : ℝ, 0 < t → 0 ≤ t ^ p * (1 + t ^ 2) ^ (-σ) := fun t ht =>
-    mul_nonneg (Real.rpow_nonneg ht.le _) (Real.rpow_nonneg (by positivity) _)
-  rw [← Ioc_union_Ioi_eq_Ioi zero_le_one, integrableOn_union]
-  constructor
-  ·
-    have h1 : IntegrableOn (fun t : ℝ => t ^ p) (Ioc 0 1) := (intervalIntegral.intervalIntegrable_rpow' hp).1
-    refine h1.mono' hmeas.aestronglyMeasurable ?_
-    refine (ae_restrict_mem measurableSet_Ioc).mono (fun t ht => ?_)
-    rw [Real.norm_eq_abs, abs_of_nonneg (hnn t ht.1)]
-    have : (1 + t ^ 2) ^ (-σ) ≤ 1 :=
-      Real.rpow_le_one_of_one_le_of_nonpos (by nlinarith) (by linarith)
-    calc t ^ p * (1 + t ^ 2) ^ (-σ) ≤ t ^ p * 1 :=
-          mul_le_mul_of_nonneg_left this (Real.rpow_nonneg ht.1.le _)
-      _ = t ^ p := mul_one _
-  ·
-    have h1 : IntegrableOn (fun t : ℝ => t ^ (p - 2 * σ)) (Ioi 1) := integrableOn_Ioi_rpow_of_lt hpσ one_pos
-    refine h1.mono' hmeas.aestronglyMeasurable ?_
-    refine (ae_restrict_mem measurableSet_Ioi).mono (fun t ht => ?_)
-    have ht : 1 < t := ht
-    have ht0 : 0 < t := by linarith
-    rw [Real.norm_eq_abs, abs_of_nonneg (hnn t ht0)]
-    have hle : (1 + t ^ 2) ^ (-σ) ≤ (t ^ 2) ^ (-σ) :=
-      Real.rpow_le_rpow_of_nonpos (by positivity) (by linarith) (by linarith)
-    have e : (t ^ 2) ^ (-σ) = t ^ (-(2 * σ)) := by
-      rw [← Real.rpow_natCast t 2, ← Real.rpow_mul ht0.le]; push_cast; ring_nf
-    calc t ^ p * (1 + t ^ 2) ^ (-σ) ≤ t ^ p * (t ^ 2) ^ (-σ) :=
-          mul_le_mul_of_nonneg_left hle (Real.rpow_nonneg ht0.le _)
-      _ = t ^ (p - 2 * σ) := by rw [e, ← Real.rpow_add ht0]; ring_nf
 
 def crate (p : ℝ × ℝ) : ℝ := (p.1 + p.2) / (4 * (p.1 * p.2))
 

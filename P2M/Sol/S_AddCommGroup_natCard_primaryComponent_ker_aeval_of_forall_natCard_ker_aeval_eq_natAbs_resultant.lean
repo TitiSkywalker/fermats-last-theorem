@@ -98,9 +98,6 @@ def torsN (H : Type*) [AddCommGroup H] (N : ℕ) : AddSubgroup H where
     simp only [Set.mem_setOf_eq] at ha ⊢
     rw [smul_neg, ha, neg_zero]
 
-omit [Finite H] hℓ in
-theorem mem_torsN {N : ℕ} {x : H} : x ∈ torsN H N ↔ N • x = 0 := Iff.rfl
-
 abbrev torsionPow (H : Type*) [AddCommGroup H] (ℓ m : ℕ) : AddSubgroup H := torsN H (ℓ ^ m)
 
 omit [Finite H] hℓ in

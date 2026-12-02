@@ -51,11 +51,6 @@ theorem norm_Φ (p q A : ℂ) {lam : ℝ} (hlam : 0 < lam) {t r : ℝ} (ht : 0 <
     Complex.norm_real, Complex.norm_real, Complex.norm_real, Real.norm_eq_abs, Real.norm_eq_abs, Real.norm_eq_abs,
     abs_of_nonneg (Real.exp_nonneg _), abs_of_nonneg (Real.exp_nonneg _), abs_of_pos hr]
 
-theorem ae_pos_prod : ∀ᵐ w : ℝ × ℝ ∂((μ0).prod (μ0)), 0 < w.1 ∧ 0 < w.2 := by
-  rw [Measure.prod_restrict]
-  filter_upwards [ae_restrict_mem (measurableSet_Ioi.prod measurableSet_Ioi)] with q hq
-  exact ⟨hq.1, hq.2⟩
-
 theorem integral_rpow_mul_exp_neg_mul_sq {B q : ℝ} (hB : 0 < B) (hq : -1 < q) :
     ∫ x in Ioi (0:ℝ), x ^ q * rexp (-B * x ^ 2) = B ^ (-(q + 1) / 2) * (1 / 2) * Real.Gamma ((q + 1) / 2) := by
   have h := integral_rpow_mul_exp_neg_mul_rpow (p := 2) (q := q) (b := B) two_pos hq hB
@@ -245,40 +240,6 @@ end Profile
 theorem signShift_re_nonneg (e : ZMod 2) : 0 ≤ (signShift e).re := by
   unfold signShift; split_ifs <;> simp
 
-theorem norm_psi (x : ℝ) : ‖ArchR.psi x‖ = 1 := by
-  rw [ArchR.psi, Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (x : ℂ)).re = 0 := by simp [Complex.mul_re, Complex.mul_im]
-  rw [this, Real.exp_zero]
-
-theorem continuous_psi : Continuous ArchR.psi := by
-  unfold ArchR.psi; fun_prop
-
-theorem integrable_X {y₁ : ℝ} (hy₁ : y₁ ≠ 0) (c₀ c₁ : ℂ) :
-    Integrable (fun x : ℝ => ((Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (c₀ + c₁ * Complex.I * (x : ℂ)))) := by
-  have hb : 0 < Real.pi / y₁ ^ 2 := by positivity
-  have hG : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℝ) = Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := by
-    intro x; congr 1; ring
-  refine Integrable.mono' (((integrable_exp_neg_mul_sq hb).const_mul ‖c₀‖).add
-    ((integrable_mul_exp_neg_mul_sq hb).norm.const_mul ‖c₁‖)) ?_ (ae_of_all _ fun x => ?_)
-  · exact ((Complex.continuous_ofReal.comp (by fun_prop)).mul (by fun_prop)).aestronglyMeasurable
-  · simp only [Pi.add_apply]
-    rw [norm_mul, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _), hG, Real.norm_eq_abs, abs_mul,
-      abs_of_nonneg (Real.exp_nonneg _)]
-    have h1x : ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ≤ ‖c₀‖ + ‖c₁‖ * |x| := by
-      calc ‖c₀ + c₁ * Complex.I * (x : ℂ)‖ ≤ ‖c₀‖ + ‖c₁ * Complex.I * (x : ℂ)‖ := norm_add_le _ _
-        _ = ‖c₀‖ + ‖c₁‖ * |x| := by rw [norm_mul, norm_mul, Complex.norm_I, mul_one, Complex.norm_real, Real.norm_eq_abs]
-    have hE : 0 ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := Real.exp_nonneg _
-    calc Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * ‖c₀ + c₁ * Complex.I * (x : ℂ)‖
-        ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * (‖c₀‖ + ‖c₁‖ * |x|) := mul_le_mul_of_nonneg_left h1x hE
-      _ = ‖c₀‖ * Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) + ‖c₁‖ * (|x| * Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2)) := by ring
-
-theorem integrableOn_Iic_of_comp_neg (F : ℝ → ℂ) (hF : IntegrableOn (fun t => F (-t)) (Ioi 0)) : IntegrableOn F (Iic 0) := by
-  have h' : IntegrableOn F (Iio 0) := by
-    rw [← (Measure.measurePreserving_neg (volume : Measure ℝ)).integrableOn_comp_preimage
-      (Homeomorph.neg ℝ).measurableEmbedding]
-    simpa only [Function.comp_def, neg_preimage, neg_Iio, neg_zero] using hF
-  exact h'.congr_set_ae Iio_ae_eq_Iic.symm
-
 end K7RA5b
 
 namespace K7RA5c
@@ -328,32 +289,7 @@ theorem integrable_T (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (hWc : Contin
     show ‖((t : ℝ) : ℂ) ^ (A : ℂ) * W (-t)‖ = |(-t)| ^ A * ‖W (-t)‖
     rw [abs_neg]; exact e t ht _
 
-theorem integrableOn_Z {g : ℝ} (hg : g < -1) :
-    IntegrableOn (fun y : ℝ => y ^ g * rexp (-(π / y ^ 2))) (Ioi 0) := by
-  have hm : -1 < -g - 2 := by linarith
-  have h0 : IntegrableOn (fun x : ℝ => x ^ (-g - 2) * rexp (-π * x ^ 2)) (Ioi 0) :=
-    integrableOn_rpow_mul_exp_neg_mul_sq Real.pi_pos hm
-  have h1 := (integrableOn_Ioi_comp_rpow_iff' (fun x : ℝ => x ^ (-g - 2) * rexp (-π * x ^ 2))
-    (show (-1 : ℝ) ≠ 0 by norm_num)).2 h0
-  refine h1.congr_fun (fun y hy => ?_) measurableSet_Ioi
-  have hy' : (0 : ℝ) < y := hy
-  simp only [smul_eq_mul]
-  rw [← Real.rpow_mul hy'.le, ← mul_assoc, ← Real.rpow_add hy', Real.rpow_neg_one, inv_pow]
-  rw [show (-1 - 1 + -1 * (-g - 2) : ℝ) = g by ring, neg_mul, div_eq_mul_inv]
-
-theorem integrable_Y {b : ℝ} (hb : b < -1) :
-    Integrable (fun y : ℝ => |y| ^ b * rexp (-(π / y ^ 2))) := by
-  refine integrable_of_Ioi_of_comp_neg _ ?_ ?_
-  · exact (integrableOn_Z hb).congr_fun (fun y (hy : (0:ℝ) < y) => by rw [abs_of_pos hy]) measurableSet_Ioi
-  · exact (integrableOn_Z hb).congr_fun (fun y (hy : (0:ℝ) < y) => by
-      simp only [abs_neg, neg_sq, abs_of_pos hy]) measurableSet_Ioi
-
 local notation "μ3" => Measure.prod (volume : Measure ℝ) (Measure.prod (volume : Measure ℝ) (Measure.restrict (volume : Measure ℝ) (Ioi (0:ℝ))))
-
-theorem integrable_triple {φ : ℝ → ℝ} (hφ : Integrable φ) {b g : ℝ} (hb : b < -1) (hg : g < -1) :
-    Integrable (fun q : ℝ × ℝ × ℝ =>
-      φ q.1 * ((|q.2.1| ^ b * rexp (-(π / q.2.1 ^ 2))) * (q.2.2 ^ g * rexp (-(π / q.2.2 ^ 2))))) μ3 :=
-  hφ.mul_prod ((integrable_Y hb).mul_prod (integrableOn_Z hg))
 
 theorem ae_good : ∀ᵐ q : ℝ × ℝ × ℝ ∂μ3, q.1 ≠ 0 ∧ q.2.1 ≠ 0 ∧ 0 < q.2.2 := by
   have h0 : ∀ᵐ x : ℝ ∂(volume : Measure ℝ), x ≠ 0 := by
@@ -368,95 +304,6 @@ theorem ae_good : ∀ᵐ q : ℝ × ℝ × ℝ ∂μ3, q.1 ≠ 0 ∧ q.2.1 ≠ 0
 def M (W F : ℝ → ℂ) (a α β γ : ℝ) (q : ℝ × ℝ × ℝ) : ℝ :=
   (|q.1| ^ α * ‖W q.1‖ * ‖F (a * q.1 * q.2.1 / q.2.2)‖ * rexp (-(π * ((a * q.1) ^ 2 * q.2.1 ^ 2)))) *
     ((|q.2.1| ^ β * rexp (-(π / q.2.1 ^ 2))) * (q.2.2 ^ γ * rexp (-(π / q.2.2 ^ 2))))
-
-theorem measurable_M {W F : ℝ → ℂ} (hmW : Measurable W) (hmF : Measurable F) (a α β γ : ℝ) :
-    Measurable (M W F a α β γ) := by
-  unfold M
-  have h1 : Measurable fun q : ℝ × ℝ × ℝ => ‖W q.1‖ := (hmW.comp measurable_fst).norm
-  have h2 : Measurable fun q : ℝ × ℝ × ℝ => ‖F (a * q.1 * q.2.1 / q.2.2)‖ :=
-    (hmF.comp (((measurable_fst.const_mul a).mul (measurable_fst.comp measurable_snd)).div
-      (measurable_snd.comp measurable_snd))).norm
-  have h3 : Measurable fun q : ℝ × ℝ × ℝ => |q.1| ^ α := (measurable_fst.abs).pow_const _
-  have h4 : Measurable fun q : ℝ × ℝ × ℝ => rexp (-(π * ((a * q.1) ^ 2 * q.2.1 ^ 2))) := by fun_prop
-  have h5 : Measurable fun q : ℝ × ℝ × ℝ => |q.2.1| ^ β := ((measurable_fst.comp measurable_snd).abs).pow_const _
-  have h6 : Measurable fun q : ℝ × ℝ × ℝ => rexp (-(π / q.2.1 ^ 2)) := by fun_prop
-  have h7 : Measurable fun q : ℝ × ℝ × ℝ => q.2.2 ^ γ := (measurable_snd.comp measurable_snd).pow_const _
-  have h8 : Measurable fun q : ℝ × ℝ × ℝ => rexp (-(π / q.2.2 ^ 2)) := by fun_prop
-  exact (((h3.mul h1).mul h2).mul h4).mul ((h5.mul h6).mul (h7.mul h8))
-
-theorem integrable_M (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (hWc : ContinuousOn W {t : ℝ | t ≠ 0})
-    (hW : ∀ b : ZMod 2, ∀ t : ℝ, 0 < t →
-      W t + (-1 : ℂ) ^ b.val * W (-t) =
-        (t : ℂ) * ((4 : ℂ) * ∫ r in Set.Ioi (0 : ℝ),
-            ((r : ℂ) ^ (P b).1 * (Real.exp (-(Real.pi * r ^ 2)) : ℂ)) *
-              ((((t) / r : ℝ) : ℂ) ^ (P b).2 * (Real.exp (-(Real.pi * ((t) / r) ^ 2)) : ℂ)) / (r : ℂ)))
-    (F : ℝ → ℂ) (hmF : Measurable F) (CF σF : ℝ) (hCF : 0 ≤ CF) (hσF : 0 ≤ σF)
-    (hF : ∀ τ : ℝ, τ ≠ 0 → ‖F τ‖ ≤ CF * (1 + |τ| ^ (-σF)))
-    {a : ℝ} (ha : a ≠ 0) (α β γ : ℝ) (k : ℕ)
-    (hβ : β - 2 * k < -1) (hγ : γ + σF < -1)
-    (hα : ∀ b : ZMod 2, -1 < (α - 2 * k - σF) + 1 + ((P b).1).re ∧ -1 < (α - 2 * k - σF) + 1 + ((P b).2).re) :
-    Integrable (M W F a α β γ) μ3 := by
-  have hmW : Measurable W := measurable_of_continuousOn_ne_zero hWc
-  set K : ℝ := (k.factorial : ℝ) * ((π * a ^ 2) ^ k)⁻¹ with hK
-  have hK0 : 0 ≤ K := by positivity
-  have hα0 : ∀ b : ZMod 2, -1 < (α - 2 * k) + 1 + ((P b).1).re ∧ -1 < (α - 2 * k) + 1 + ((P b).2).re := by
-    intro b; have := hα b; constructor <;> linarith [this.1, this.2]
-  have I1 := integrable_triple (integrable_T P W hWc hW (α - 2 * k) hα0) hβ (by linarith : γ < -1)
-  have I2 := integrable_triple (integrable_T P W hWc hW (α - 2 * k - σF) hα)
-    (by linarith : β - 2 * k - σF < -1) hγ
-  refine Integrable.mono' ((I1.const_mul (CF * K)).add (I2.const_mul (CF * K * |a| ^ (-σF))))
-    (measurable_M hmW hmF a α β γ).aestronglyMeasurable ?_
-  filter_upwards [ae_good] with q hq
-  obtain ⟨t, y₁, y₂⟩ := q
-  obtain ⟨ht, hy₁, hy₂⟩ := hq
-  simp only at ht hy₁ hy₂
-  simp only [Pi.add_apply]
-
-  have hX : 0 < |t| := abs_pos.2 ht
-  have hY : 0 < |y₁| := abs_pos.2 hy₁
-  set X : ℝ := |t| with hXd
-  set Y : ℝ := |y₁| with hYd
-  have hw : 0 ≤ ‖W t‖ := norm_nonneg _
-  have he₁ : 0 ≤ rexp (-(π / y₁ ^ 2)) := (Real.exp_pos _).le
-  have he₂ : 0 ≤ rexp (-(π / y₂ ^ 2)) := (Real.exp_pos _).le
-
-  have hE3 : rexp (-(π * ((a * t) ^ 2 * y₁ ^ 2))) ≤ K * (X ^ (-(2 * (k:ℝ))) * Y ^ (-(2 * (k:ℝ)))) := by
-    have hx : 0 < π * ((a * t) ^ 2 * y₁ ^ 2) := by positivity
-    refine (exp_neg_le_factorial_mul_inv_pow k hx).trans (le_of_eq ?_)
-    have e1 : π * ((a * t) ^ 2 * y₁ ^ 2) = (π * a ^ 2) * (X * Y) ^ 2 := by
-      rw [hXd, hYd, mul_pow, mul_pow, sq_abs, sq_abs]; ring
-    rw [e1, mul_pow, ← pow_mul, mul_inv, hK, mul_assoc]
-    congr 1
-    rw [← Real.rpow_natCast (X * Y) (2 * k), ← Real.rpow_neg (mul_pos hX hY).le, Real.mul_rpow hX.le hY.le]
-    push_cast; ring_nf
-
-  have hnF : ‖F (a * t * y₁ / y₂)‖ ≤ CF + CF * |a| ^ (-σF) * (X ^ (-σF) * Y ^ (-σF) * y₂ ^ σF) := by
-    have hτ : a * t * y₁ / y₂ ≠ 0 := div_ne_zero (mul_ne_zero (mul_ne_zero ha ht) hy₁) hy₂.ne'
-    refine (hF _ hτ).trans (le_of_eq ?_)
-    rw [abs_div, abs_mul, abs_mul, abs_of_pos hy₂, Real.div_rpow (by positivity) hy₂.le,
-      Real.mul_rpow (by positivity) hY.le, Real.mul_rpow (abs_nonneg a) hX.le, Real.rpow_neg hy₂.le,
-      div_inv_eq_mul]
-    ring
-
-  have hL : M W F a α β γ (t, y₁, y₂) =
-      (X ^ α * ‖W t‖ * (Y ^ β * rexp (-(π / y₁ ^ 2))) * (y₂ ^ γ * rexp (-(π / y₂ ^ 2)))) *
-        rexp (-(π * ((a * t) ^ 2 * y₁ ^ 2))) * ‖F (a * t * y₁ / y₂)‖ := by
-    simp only [M, hXd, hYd]; ring
-  have hbase : 0 ≤ X ^ α * ‖W t‖ * (Y ^ β * rexp (-(π / y₁ ^ 2))) * (y₂ ^ γ * rexp (-(π / y₂ ^ 2))) := by
-    positivity
-  rw [Real.norm_eq_abs, abs_of_nonneg (by rw [hL]; positivity), hL]
-  have step := mul_le_mul (mul_le_mul_of_nonneg_left hE3 hbase) hnF (norm_nonneg _) (by positivity)
-  refine step.trans (le_of_eq ?_)
-  have eX1 : X ^ (α - 2 * k) = X ^ α * X ^ (-(2 * (k:ℝ))) := by rw [sub_eq_add_neg, Real.rpow_add hX]
-  have eX2 : X ^ (α - 2 * k - σF) = X ^ α * X ^ (-(2 * (k:ℝ))) * X ^ (-σF) := by
-    rw [sub_eq_add_neg, sub_eq_add_neg, Real.rpow_add hX, Real.rpow_add hX]
-  have eY1 : Y ^ (β - 2 * k) = Y ^ β * Y ^ (-(2 * (k:ℝ))) := by rw [sub_eq_add_neg, Real.rpow_add hY]
-  have eY2 : Y ^ (β - 2 * k - σF) = Y ^ β * Y ^ (-(2 * (k:ℝ))) * Y ^ (-σF) := by
-    rw [sub_eq_add_neg, sub_eq_add_neg, Real.rpow_add hY, Real.rpow_add hY]
-  have eZ2 : y₂ ^ (γ + σF) = y₂ ^ γ * y₂ ^ σF := Real.rpow_add hy₂ _ _
-  simp only [hXd, hYd] at eX1 eX2 eY1 eY2 ⊢
-  rw [eX1, eX2, eY1, eY2, eZ2]
-  ring
 
 theorem norm_quasiChar (u : ℂ) (e : ZMod 2) {y : ℝ} (hy : y ≠ 0) : ‖ArchR.quasiChar u e y‖ = |y| ^ u.re := by
   unfold ArchR.quasiChar
@@ -619,11 +466,6 @@ theorem integrable_M' (P : ZMod 2 → ℂ × ℂ) (W : ℝ → ℂ) (hWc : Conti
 
 theorem norm_quasiChar_zero (e : ZMod 2) {y : ℝ} (hy : y ≠ 0) : ‖ArchR.quasiChar 0 e y‖ = 1 := by
   rw [norm_quasiChar 0 e hy, Complex.zero_re, Real.rpow_zero]
-
-theorem ae_good4 : ∀ᵐ r : ℝ × ℝ × ℝ × ℝ ∂((Measure.restrict (volume : Measure ℝ) (Ioi (0:ℝ))).prod μ3),
-    0 < r.1 ∧ (r.2.1 ≠ 0 ∧ r.2.2.1 ≠ 0 ∧ 0 < r.2.2.2) := by
-  have h2 : ∀ᵐ y : ℝ ∂((volume : Measure ℝ).restrict (Ioi 0)), 0 < y := ae_restrict_mem measurableSet_Ioi
-  exact ((Measure.quasiMeasurePreserving_fst).ae h2).and ((Measure.quasiMeasurePreserving_snd).ae ae_good)
 
 end K7RB3b
 namespace K7RB3bRed

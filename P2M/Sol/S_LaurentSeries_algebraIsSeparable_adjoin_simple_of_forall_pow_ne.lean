@@ -311,11 +311,6 @@ noncomputable def toDerivation {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω
     change D (a * b) = a * D b + b * D a
     exact hD a b
 
-theorem toDerivation_apply {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω]
-    (p : ℕ) [Fact p.Prime] [CharP Ω p] [CharP k p] [PerfectRing k p]
-    (D : Ω →+ Ω) (hD : ∀ a b : Ω, D (a * b) = a * D b + b * D a) (a : Ω) :
-    toDerivation (k := k) p D hD a = D a := rfl
-
 theorem exists_eq_div_pow {k Ω : Type*} [Field k] [Field Ω] [Algebra k Ω] (p : ℕ) [Fact p.Prime]
     (E : IntermediateField k Ω) (t : E) (c : E)
     (hc : c ∈ IntermediateField.adjoin k {t}) :

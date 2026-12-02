@@ -59,15 +59,6 @@ theorem glueNF_coefHom_unique {T T' : Type} [CommRing T] [CommRing T'] (W : Weie
   have key' := Ideal.Quotient.ringHom_ext key
   exact GradedRingHom.ext fun x => congrArg (fun g : ProjModelRingCR W →+* _ => g x) key'
 
-theorem glueNF_nsmul_natural_aux {B : Type} [CommRing B] {V : WeierstrassCurve.Projective B}
-    (G : WeierstrassProjModel.RelativeGroupLaw B (projModelStrCR V))
-    {Tsch Tsch' : Scheme} (t : Tsch ⟶ Spec (CommRingCat.of B)) (t' : Tsch' ⟶ Spec (CommRingCat.of B))
-    (ψm : Tsch' ⟶ Tsch) (hψm : ψm ≫ t = t') (x : SchemeHomOver t (projModelStrCR V)) (n : ℕ) :
-    schemeHomOverComp ψm hψm (G.nsmul t n x) = G.nsmul t' n (schemeHomOverComp ψm hψm x) := by
-  induction n with
-  | zero => exact G.one_natural t t' ψm hψm
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, RelativeGroupLaw.nsmul_succ, G.mul_natural, ih]
-
 theorem glueNF_projMap_comp {B T K : Type} [CommRing B] [CommRing T] [CommRing K] (V : WeierstrassCurve.Projective B)
     (f : B →+* T) (g : T →+* K)
     (φ₁ : projModelGradingCR V →+*ᵍ projModelGradingCR (V.map f))

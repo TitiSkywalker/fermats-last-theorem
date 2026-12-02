@@ -26,9 +26,6 @@ scoped instance : IsFiniteMeasure (circleParamMeasure) := by
 scoped instance : IsFiniteMeasure (torusMeasure n) := by
   unfold torusMeasure; infer_instance
 
-theorem circleParamMeasure_univ : circleParamMeasure Set.univ = ENNReal.ofReal (2 * π) := by
-  simp [Real.volume_Ioc]
-
 theorem torusMeasure_univ : torusMeasure n Set.univ = ENNReal.ofReal (2 * π) ^ n := by
   rw [torusMeasure, Measure.pi_univ]
   simp
@@ -74,10 +71,6 @@ theorem measurePreserving_torusSplit (n : ℕ) :
     MeasurePreserving (torusSplit n) (torusMeasure (n + 1))
       (circleParamMeasure.prod (torusMeasure n)) :=
   measurePreserving_piFinSuccAbove (fun _ : Fin (n + 1) ↦ circleParamMeasure) 0
-
-theorem finSuccEquiv_ne_zero {P : MvPolynomial (Fin (n + 1)) ℂ} (hP : P ≠ 0) :
-    finSuccEquiv ℂ n P ≠ 0 := by
-  simpa using (finSuccEquiv ℂ n).injective.ne hP
 
 theorem ae_eval_circleMap_ne_zero {P : MvPolynomial (Fin n) ℂ} (hP : P ≠ 0) :
     ∀ᵐ θ ∂(torusMeasure n), eval (fun i ↦ circleMap 0 1 (θ i)) P ≠ 0 := by

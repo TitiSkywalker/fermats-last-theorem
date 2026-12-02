@@ -24,21 +24,6 @@ scoped instance : IsFiniteMeasure (circleParamMeasure) := by
 scoped instance : IsFiniteMeasure (torusMeasure n) := by
   unfold torusMeasure; infer_instance
 
-theorem circleParamMeasure_univ : circleParamMeasure Set.univ = ENNReal.ofReal (2 * π) := by
-  simp [Real.volume_Ioc]
-
-theorem torusMeasure_univ : torusMeasure n Set.univ = ENNReal.ofReal (2 * π) ^ n := by
-  rw [torusMeasure, Measure.pi_univ]
-  simp
-
-theorem torusMeasure_real_univ : (torusMeasure n).real Set.univ = (2 * π) ^ n := by
-  simp [Measure.real, torusMeasure_univ, ENNReal.toReal_pow, ENNReal.toReal_ofReal Real.pi_pos.le]
-
-theorem logMahlerMeasure_eq_mul_integral_torusMeasure (P : MvPolynomial (Fin n) ℂ) :
-    P.logMahlerMeasure =
-      ((2 * π)⁻¹) ^ n * ∫ θ, Real.log ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖ ∂(torusMeasure n) := by
-  rw [logMahlerMeasure, volume_restrict_torusBox]
-
 noncomputable def torusFiber (P : MvPolynomial (Fin (n + 1)) ℂ) (θ' : Fin n → ℝ) : Polynomial ℂ :=
   Polynomial.map (eval (fun i ↦ circleMap 0 1 (θ' i))) (finSuccEquiv ℂ n P)
 

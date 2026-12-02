@@ -264,14 +264,6 @@ variable {D : Type} [CommRing D] [Algebra 𝒪 D] [Algebra C D] [IsScalarTower �
 
 include hπ hres hg₁ in
 
-theorem exists_chartEqs (hD : IsNilpotent (algebraMap 𝒪 D π)) (x : Rch π r C →ₐ[C] D) :
-    ∃ d : DeligneDatum (K := K₀) π D, ChartEqs π K₀ r g₁ C D x d := by
-  obtain ⟨d, h₀, h₁, hE⟩ :=
-    CerednikDrinfeld.FormalOmega.exists_deligneDatum_line_eq_inEdgeChart_of_isNilpotent (K := K₀) π hπ r hres g₁ hg₁ D hD (toOChart x)
-  exact ⟨d, by rw [h₀, toOChart_ξ], by rw [h₁, toOChart_η], hE⟩
-
-include hπ hres hg₁ in
-
 theorem exists_chartEqs_of_inEdgeChart (hD : IsNilpotent (algebraMap 𝒪 D π)) (Q : DeligneDatum (K := K₀) π D)
     (hQ : Q.InEdgeChart π (FullLattice.act g₁ (stdFullLattice K₀)) (stdFullLattice K₀)) :
     ∃ x : Rch π r C →ₐ[C] D, ChartEqs π K₀ r g₁ C D x Q := by

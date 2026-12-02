@@ -82,18 +82,11 @@ scoped instance isIso_SpecMap_ofHom_ringEquiv (σ : K ≃+* K) :
 
 variable (M : CurveModel K L) (g : SemilinearAut K L)
 
-theorem twist_C : (twist M g).C = M.C := rfl
-
 theorem twist_toBase :
     (twist M g).toBase = M.toBase ≫ Spec.map (CommRingCat.ofHom (SemilinearAut.baseAut g : K →+* K)) := rfl
 
-theorem twist_ffEquiv : (twist M g).ffEquiv = (SemilinearAut.toRingAut g).trans M.ffEquiv := rfl
-
 theorem twist_ffEquiv_symm_apply (t : M.C.functionField) :
     (twist M g).ffEquiv.symm t = g⁻¹ • M.ffEquiv.symm t := rfl
-
-theorem twist_placeOfPoint (x : closedPoints M.C) :
-    (twist M g).placeOfPoint x = g⁻¹ • M.placeOfPoint x := rfl
 
 theorem twist_pointEquivPlace [IsAlgClosed K]
     (p : {p : Spec (CommRingCat.of K) ⟶ (twist M g).C // p ≫ (twist M g).toBase = 𝟙 _}) :

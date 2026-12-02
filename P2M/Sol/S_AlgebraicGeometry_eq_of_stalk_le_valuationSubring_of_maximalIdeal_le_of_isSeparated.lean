@@ -14,9 +14,6 @@ noncomputable def locMap (x : X) (h : ∀ g : X.presheaf.stalk x, algebraMap (X.
     X.presheaf.stalk x →+* 𝒪v :=
   (algebraMap (X.presheaf.stalk x) X.functionField).codRestrict 𝒪v h
 
-theorem locMap_coe (x : X) (h : ∀ g : X.presheaf.stalk x, algebraMap (X.presheaf.stalk x) X.functionField g ∈ 𝒪v)
-    (g : X.presheaf.stalk x) : (locMap 𝒪v x h g : X.functionField) = algebraMap (X.presheaf.stalk x) X.functionField g := rfl
-
 theorem algebraMap_comp_locMap (x : X) (h : ∀ g : X.presheaf.stalk x, algebraMap (X.presheaf.stalk x) X.functionField g ∈ 𝒪v) :
     (algebraMap 𝒪v X.functionField).comp (locMap 𝒪v x h) = algebraMap (X.presheaf.stalk x) X.functionField :=
   RingHom.ext fun _ => rfl

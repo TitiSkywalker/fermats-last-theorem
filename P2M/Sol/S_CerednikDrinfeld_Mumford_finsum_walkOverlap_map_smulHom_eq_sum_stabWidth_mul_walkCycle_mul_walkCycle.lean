@@ -22,8 +22,6 @@ variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) 
 def orbitColour : QuotEdge G 𝒯 → ZMod 2 :=
   Quotient.lift (fun d : 𝒯.Dart => τ d.fst) (by rintro _ d ⟨g, rfl⟩; exact hτ g d.fst)
 
-theorem orbitColour_mk (d : 𝒯.Dart) : orbitColour 𝒯 τ hτ (Quotient.mk (orbitRel G 𝒯.Dart) d) = τ d.fst := rfl
-
 theorem orbitColour_eq_out (o : QuotEdge G 𝒯) : orbitColour 𝒯 τ hτ o = τ o.out.fst := by
   conv_lhs => rw [← Quotient.out_eq o]
   rfl

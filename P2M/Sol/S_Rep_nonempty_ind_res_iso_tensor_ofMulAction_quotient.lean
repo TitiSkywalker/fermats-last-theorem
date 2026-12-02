@@ -53,11 +53,6 @@ lemma fwd_mk_single_tmul (g : G) (r : k) (m : M) :
       r • (M.ρ g⁻¹ m ⊗ₜ Finsupp.single ((g⁻¹ : G) : G ⧸ D) (1 : k)) := by
   simp [fwd]
 
-lemma fwd_indVMk (g : G) (m : M) :
-    fwd D M (IndV.mk D.subtype (ρD D M) g m) =
-      M.ρ g⁻¹ m ⊗ₜ Finsupp.single ((g⁻¹ : G) : G ⧸ D) (1 : k) := by
-  simp [IndV.mk]
-
 noncomputable def bwdFun (q : G ⧸ D) : M →ₗ[k] IndV D.subtype (ρD D M) :=
   Quotient.liftOn' q (fun g : G => IndV.mk D.subtype (ρD D M) g⁻¹ ∘ₗ M.ρ g⁻¹) fun a b hab => by
     rw [QuotientGroup.leftRel_apply] at hab

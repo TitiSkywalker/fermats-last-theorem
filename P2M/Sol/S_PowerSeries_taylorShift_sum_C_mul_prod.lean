@@ -25,17 +25,6 @@ theorem c1s_bdd_one (ρ : ℝ) (n : ℕ) :
     ‖PowerSeries.coeff n (1 : PowerSeries L)‖ * ρ ^ n ≤ 1 := by
   simpa using c1s_bdd_C (ρ := ρ) (1 : L) n
 
-theorem c1s_bdd_add [IsUltrametricDist L] (F G : PowerSeries L) {ρ M M' : ℝ} (hρ : 0 ≤ ρ)
-    (hF : ∀ n, ‖PowerSeries.coeff n F‖ * ρ ^ n ≤ M) (hG : ∀ n, ‖PowerSeries.coeff n G‖ * ρ ^ n ≤ M')
-    (n : ℕ) : ‖PowerSeries.coeff n (F + G)‖ * ρ ^ n ≤ max M M' := by
-  rw [map_add]
-  calc ‖PowerSeries.coeff n F + PowerSeries.coeff n G‖ * ρ ^ n
-        ≤ max ‖PowerSeries.coeff n F‖ ‖PowerSeries.coeff n G‖ * ρ ^ n :=
-          mul_le_mul_of_nonneg_right (IsUltrametricDist.norm_add_le_max _ _) (pow_nonneg hρ n)
-    _ = max (‖PowerSeries.coeff n F‖ * ρ ^ n) (‖PowerSeries.coeff n G‖ * ρ ^ n) :=
-          max_mul_of_nonneg _ _ (pow_nonneg hρ n)
-    _ ≤ max M M' := max_le_max (hF n) (hG n)
-
 theorem c1s_bdd_prod [CompleteSpace L] [IsUltrametricDist L] {κ : Type*} (u : Finset κ)
     (G : κ → PowerSeries L) {ρ : ℝ} (hρ : 0 ≤ ρ)
     (hG : ∀ j ∈ u, ∀ n, ‖PowerSeries.coeff n (G j)‖ * ρ ^ n ≤ 1) (n : ℕ) :

@@ -781,9 +781,6 @@ theorem valued_ne_zero_of_unit (y : (𝔸f)ˣ) (v : HOS) : Valued.v ((y : 𝔸f)
   rw [fa_mul_apply, map_mul, h, zero_mul] at h1
   exact zero_ne_one h1
 
-theorem apply_ne_zero_of_unit (y : (𝔸f)ˣ) (v : HOS) : (y : 𝔸f) v ≠ 0 := fun h =>
-  valued_ne_zero_of_unit F y v (by rw [h, map_zero])
-
 theorem mem_dilate_iff (y : (𝔸f)ˣ) (t : 𝔸f) : t ∈ dilate F y ↔ ∀ v, Valued.v (t v) ≤ Valued.v ((y : 𝔸f) v) := by
   rw [← SetLike.mem_coe, coe_dilate, Set.mem_smul_set]
   constructor
@@ -845,8 +842,6 @@ def unifIdele (k : HOS →₀ ℕ) : (𝔸f)ˣ where
       by_contra h; exact hv (by rw [unifFun_of_notMem F k h, inv_one]; exact one_mem _)))
   val_inv := Subtype.ext (funext fun v => mul_inv_cancel₀ (zpow_ne_zero _ (unif_coe_ne_zero F v)))
   inv_val := Subtype.ext (funext fun v => inv_mul_cancel₀ (zpow_ne_zero _ (unif_coe_ne_zero F v)))
-
-theorem unifIdele_apply (k : HOS →₀ ℕ) (v : HOS) : ((unifIdele F k : (𝔸f)ˣ) : 𝔸f) v = unifFun F k v := rfl
 
 theorem valued_unifIdele (k : HOS →₀ ℕ) (v : HOS) : Valued.v (((unifIdele F k : (𝔸f)ˣ) : 𝔸f) v) = exp (k v : ℤ) :=
   valued_unifFun F k v
@@ -1038,11 +1033,6 @@ theorem normProd_single_add {a : HOS} {b : ℕ} {f : HOS →₀ ℕ} (ha : a ∉
   rw [hsupp, Finset.prod_insert ha, Finsupp.add_apply, Finsupp.single_eq_same, Finsupp.notMem_support_iff.mp ha, add_zero]
   congr 1
   exact Finset.prod_congr rfl fun v hv => by rw [hva v hv]
-
-theorem one_le_normProd (k : HOS →₀ ℕ) : 1 ≤ normProd F k := by
-  rw [normProd, Finsupp.prod]
-  exact Finset.one_le_prod' fun v _ => Nat.one_le_pow _ _ (Nat.pos_of_ne_zero (by
-    rw [Ne, Ideal.absNorm_eq_zero_iff]; exact v.ne_bot))
 
 theorem normProd_le_relIndex (k : HOS →₀ ℕ) : normProd F k ≤ (intLattice F).relIndex (latt F k) := by
   induction k using Finsupp.induction with

@@ -108,80 +108,11 @@ theorem ιInf_mem_range_ιFin_iff (xi : ModularCurve.IgusaScheme.XInf N ℓ) :
   · rintro ⟨w, rfl⟩
     exact ⟨(ModularCurve.IgusaScheme.fFin N ℓ).base w, (ιFin_eq_ιInf_iff _ _).mpr ⟨w, rfl, rfl⟩⟩
 
-theorem exists_eq_comp_of_closedPoint_mem {X U : Scheme.{0}} {R : Type} [CommRing R] [IsLocalRing R]
-    (ι : U ⟶ X) [IsOpenImmersion ι] (f : Spec (CommRingCat.of R) ⟶ X)
-    (h : f.base (IsLocalRing.closedPoint R) ∈ Set.range ι.base) :
-    ∃ g : Spec (CommRingCat.of R) ⟶ U, g ≫ ι = f := by
-  have hrange : Set.range f.base ⊆ Set.range ι.base := by
-    rintro _ ⟨q, rfl⟩
-    have hs : f.base q ⤳ f.base (IsLocalRing.closedPoint R) :=
-      (IsLocalRing.specializes_closedPoint q).map f.base.hom.continuous
-    exact hs.mem_open ι.isOpenEmbedding.isOpen_range h
-  exact ⟨IsOpenImmersion.lift ι f hrange, IsOpenImmersion.lift_fac ι f hrange⟩
-
-theorem exists_eq_SpecMap_comp_of_closedPoint_mem {X : Scheme.{0}} {R B : Type} [CommRing R] [IsLocalRing R]
-    [CommRing B] (ι : Spec (CommRingCat.of B) ⟶ X) [IsOpenImmersion ι] (f : Spec (CommRingCat.of R) ⟶ X)
-    (h : f.base (IsLocalRing.closedPoint R) ∈ Set.range ι.base) :
-    ∃ χ : B →+* R, Spec.map (CommRingCat.ofHom χ) ≫ ι = f := by
-  obtain ⟨g, hg⟩ := exists_eq_comp_of_closedPoint_mem ι f h
-  exact ⟨(Spec.preimage g).hom, by rw [CommRingCat.ofHom_hom, Spec.map_preimage, hg]⟩
-
 theorem ringHom_eq_of_SpecMap_comp_eq {A B : Type} [CommRing A] [CommRing B] {X : Scheme.{0}}
     (ι : Spec (CommRingCat.of A) ⟶ X) [Mono ι] (ψ ψ' : A →+* B)
     (h : Spec.map (CommRingCat.ofHom ψ') ≫ ι = Spec.map (CommRingCat.ofHom ψ) ≫ ι) : ψ' = ψ := by
   have h1 : Spec.map (CommRingCat.ofHom ψ') = Spec.map (CommRingCat.ofHom ψ) := (cancel_mono ι).mp h
   exact congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-
-theorem comp_algebraMap_eq_of_ιFin {R : Type} [CommRing R] (ρ : ↥(GaloisRep.ratLocalizedAt ℓ) →+* R)
-    (χ : ↥(chartAlgFin N ℓ) →+* R)
-    (h : (Spec.map (CommRingCat.ofHom χ) ≫ ModularCurve.IgusaScheme.ιFin N ℓ) ≫ igusaTo N ℓ =
-      Spec.map (CommRingCat.ofHom ρ)) :
-    χ.comp (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ↥(chartAlgFin N ℓ)) = ρ := by
-  rw [Category.assoc, ModularCurve.IgusaScheme.ιFin_igusaTo, ← Spec.map_comp, ← CommRingCat.ofHom_comp] at h
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective h)
-
-theorem comp_algebraMap_eq_of_ιInf {R : Type} [CommRing R] (ρ : ↥(GaloisRep.ratLocalizedAt ℓ) →+* R)
-    (χ : ↥(chartAlgInf N ℓ) →+* R)
-    (h : (Spec.map (CommRingCat.ofHom χ) ≫ ModularCurve.IgusaScheme.ιInf N ℓ) ≫ igusaTo N ℓ =
-      Spec.map (CommRingCat.ofHom ρ)) :
-    χ.comp (algebraMap ↥(GaloisRep.ratLocalizedAt ℓ) ↥(chartAlgInf N ℓ)) = ρ := by
-  rw [Category.assoc, ModularCurve.IgusaScheme.ιInf_igusaTo, ← Spec.map_comp, ← CommRingCat.ofHom_comp] at h
-  exact congrArg CommRingCat.Hom.hom (Spec.map_injective h)
-
-theorem exists_mid_of_SpecMap_ιFin_eq_SpecMap_ιInf {F' : Type} [Field F']
-    (α : ↥(chartAlgFin N ℓ) →+* F') (β : ↥(chartAlgInf N ℓ) →+* F')
-    (h : Spec.map (CommRingCat.ofHom α) ≫ ModularCurve.IgusaScheme.ιFin N ℓ =
-      Spec.map (CommRingCat.ofHom β) ≫ ModularCurve.IgusaScheme.ιInf N ℓ) :
-    ∃ w : ↥(chartAlgMid N ℓ) →+* F',
-      w.comp (ModularCurve.IgusaScheme.inclFin N ℓ).toRingHom = α ∧
-      w.comp (ModularCurve.IgusaScheme.inclInf N ℓ).toRingHom = β := by
-
-  have hpt : (ModularCurve.IgusaScheme.ιFin N ℓ).base ((Spec.map (CommRingCat.ofHom α)).base (IsLocalRing.closedPoint F')) =
-      (ModularCurve.IgusaScheme.ιInf N ℓ).base ((Spec.map (CommRingCat.ofHom β)).base (IsLocalRing.closedPoint F')) := by
-    have := congrArg (fun f : Spec (CommRingCat.of F') ⟶ ModularCurve.IgusaScheme N ℓ =>
-      f.base (IsLocalRing.closedPoint F')) h
-    exact this
-  obtain ⟨w0, hw0, -⟩ := (ιFin_eq_ιInf_iff _ _).mp hpt
-  haveI : IsOpenImmersion (ModularCurve.IgusaScheme.fFin N ℓ ≫ ModularCurve.IgusaScheme.ιFin N ℓ) := inferInstance
-  have hmem : (Spec.map (CommRingCat.ofHom α) ≫ ModularCurve.IgusaScheme.ιFin N ℓ).base (IsLocalRing.closedPoint F') ∈
-      Set.range (ModularCurve.IgusaScheme.fFin N ℓ ≫ ModularCurve.IgusaScheme.ιFin N ℓ).base :=
-    ⟨w0, by
-      show (ModularCurve.IgusaScheme.ιFin N ℓ).base ((ModularCurve.IgusaScheme.fFin N ℓ).base w0) =
-        (ModularCurve.IgusaScheme.ιFin N ℓ).base ((Spec.map (CommRingCat.ofHom α)).base (IsLocalRing.closedPoint F'))
-      rw [hw0]⟩
-  obtain ⟨w, hw⟩ := exists_eq_SpecMap_comp_of_closedPoint_mem
-    (ModularCurve.IgusaScheme.fFin N ℓ ≫ ModularCurve.IgusaScheme.ιFin N ℓ)
-    (Spec.map (CommRingCat.ofHom α) ≫ ModularCurve.IgusaScheme.ιFin N ℓ) hmem
-  refine ⟨w, ?_, ?_⟩
-  · apply ringHom_eq_of_SpecMap_comp_eq (ModularCurve.IgusaScheme.ιFin N ℓ)
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
-    show Spec.map (CommRingCat.ofHom w) ≫ ModularCurve.IgusaScheme.fFin N ℓ ≫ ModularCurve.IgusaScheme.ιFin N ℓ = _
-    exact hw
-  · apply ringHom_eq_of_SpecMap_comp_eq (ModularCurve.IgusaScheme.ιInf N ℓ)
-    rw [CommRingCat.ofHom_comp, Spec.map_comp, Category.assoc]
-    show Spec.map (CommRingCat.ofHom w) ≫ ModularCurve.IgusaScheme.fInf N ℓ ≫ ModularCurve.IgusaScheme.ιInf N ℓ = _
-    rw [← ModularCurve.IgusaScheme.glue_condition]
-    exact hw.trans h
 
 end IgusaSide
 

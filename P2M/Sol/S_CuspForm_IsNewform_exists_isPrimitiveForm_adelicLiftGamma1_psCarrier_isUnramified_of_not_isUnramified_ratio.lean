@@ -46,10 +46,6 @@ def natUnit {n : ℕ} (hn : ¬ q ∣ n) : ℤ_[q]ˣ := PadicInt.mkUnits (norm_na
 theorem coe_natUnit {n : ℕ} (hn : ¬ q ∣ n) : ((natUnit q hn : ℤ_[q]) : ℚ_[q]) = n := by
   rw [natUnit, PadicInt.mkUnits_eq]
 
-theorem val_natUnit {n : ℕ} (hn : ¬ q ∣ n) : (natUnit q hn : ℤ_[q]) = n := by
-  apply Subtype.ext
-  rw [coe_natUnit, PadicInt.coe_natCast]
-
 theorem red_eq_of_coe_eq_natCast {b n : ℕ} (u : ℤ_[q]ˣ) (hu : ((u : ℤ_[q]) : ℚ_[q]) = n) :
     ((red q b u : (ZMod (q ^ b))ˣ) : ZMod (q ^ b)) = n := by
   have hun : (u : ℤ_[q]) = n := Subtype.ext (by rw [hu, PadicInt.coe_natCast])
@@ -62,10 +58,6 @@ theorem ne_of_coe_eq_natCast {n : ℕ} (u : ℤ_[q]ˣ) (hu : ((u : ℤ_[q]) : �
   have h1 : ‖((u : ℤ_[q]) : ℚ_[q])‖ = 1 := PadicInt.isUnit_iff.mp u.isUnit
   rw [hu] at h1
   exact (Padic.norm_natCast_lt_one_iff.mpr hqn).ne h1
-
-theorem red_eq_red_natUnit {b n : ℕ} (u : ℤ_[q]ˣ) (hu : ((u : ℤ_[q]) : ℚ_[q]) = n) :
-    red q b u = red q b (natUnit q (ne_of_coe_eq_natCast q u hu)) :=
-  Units.ext (by rw [red_eq_of_coe_eq_natCast q u hu, red_eq_of_coe_eq_natCast q _ (coe_natUnit q _)])
 
 section Chi
 
@@ -190,8 +182,6 @@ variable {q}
 variable {φ ψ : AutomorphicForm.AdelicGL2 (𝓞 ℚ) ℚ → ℂ} (hspan : AdelicSpanSubmodule φ = AdelicSpanSubmodule ψ)
 
 def spanEquiv : AdelicSpan φ ≃ₗ[ℂ] AdelicSpan ψ := LinearEquiv.ofEq _ _ hspan
-
-theorem toFn_spanEquiv (v : AdelicSpan φ) : AdelicSpan.toFn ψ (spanEquiv hspan v) = AdelicSpan.toFn φ v := rfl
 
 theorem spanEquiv_smul (x : GL (Fin 2) ℚ_[q]) (v : AdelicSpan φ) :
     spanEquiv hspan (x • v) = x • spanEquiv hspan v :=

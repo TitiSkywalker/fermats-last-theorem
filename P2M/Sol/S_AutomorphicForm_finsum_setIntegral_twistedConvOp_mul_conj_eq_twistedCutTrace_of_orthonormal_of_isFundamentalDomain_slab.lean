@@ -222,18 +222,6 @@ theorem twistedConvOp_centralScalar_mul (σ : L ≃ₐ[K] L)
   simp only
   rw [hu.central_transform ⟨_, Subgroup.mem_top _⟩, mul_assoc]
 
-theorem twistedConvOp_globalPoints_mul (σ : L ≃ₐ[K] L)
-    {ξL : (⊤ : Subgroup (AdeleRing (𝓞 L) L)ˣ) →* ℂˣ} (φ u : AdelicGL2 (𝓞 L) L → ℂ)
-    (hu : IsLsXiFunction (𝓞 L) L ⊤ ξL u) (γ : GL (Fin 2) L) (x : AdelicGL2 (𝓞 L) L) :
-    twistedConvOp K L D σ φ u (globalPoints (𝓞 L) L γ * x) = twistedConvOp K L D σ φ u x := by
-  rw [twistedConvOp_apply, rightConv_apply, rightConv_apply]
-  simp only [sigmaSectionActOn, Function.comp_apply, map_mul, mul_assoc]
-  refine integral_congr_ae (Filter.Eventually.of_forall fun y => ?_)
-  simp only
-  rw [show sigmaAdelicAct K L D σ (globalPoints (𝓞 L) L γ) =
-      globalPoints (𝓞 L) L (Matrix.GeneralLinearGroup.map (σ : L →+* L) γ) from
-    sigmaAdelicAct_globalPoints K L D σ γ, hu.left_invariant]
-
 end Twist
 
 end R4CuspSigma

@@ -32,25 +32,6 @@ namespace Anh1
 local notation "Qb" => AlgebraicClosure ℚ
 local notation "LQ" => LaurentSeries (AlgebraicClosure ℚ)
 
-theorem eval₂_Ψ_eq_zero {q : ℕ} [Fact q.Prime] (data : LambdaModularPolynomialData q)
-    {L : Type*} [Field L] [Algebra ℚ L] :
-    data.Ψ.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom _) (lambdaModC L)) (lambdaNModC L q) = 0 := by
-  set θ : Polynomial ℤ →+* LaurentSeries L := Polynomial.eval₂RingHom (Int.castRingHom _) (lambdaModC L) with hθ
-  set E : LaurentSeries ℚ →+* LaurentSeries L := laurentMap (algebraMap ℚ L) with hE
-  have hZ : (algebraMap ℚ L).comp (Int.castRingHom ℚ) = Int.castRingHom L := RingHom.ext_int _ _
-  have hE1 : E (lambdaNModC ℚ q) = lambdaNModC L q := by
-    rw [hE, lambdaNModC, laurentMap_qExpand, lambdaNModC, lambdaModC, lambdaModC, laurentMap_laurentMap, hZ]
-  have hEθ : E.comp ((laurentMap (Int.castRingHom ℚ)).comp evalAtLambdaInt) = θ := by
-    apply Polynomial.ringHom_ext
-    · intro n
-      simp only [RingHom.coe_comp, Function.comp_apply, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_C,
-        map_intCast, eq_intCast, evalAtLambdaInt]
-    · rw [RingHom.coe_comp, Function.comp_apply, RingHom.coe_comp, Function.comp_apply, evalAtLambdaInt_X, hE,
-        laurentMap_laurentMap, hZ, hθ, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X, lambdaModC]
-  have h := congrArg E data.eval_eq_zero
-  rw [map_zero, Polynomial.hom_eval₂, hEθ, hE1] at h
-  exact h
-
 theorem hroot {q : ℕ} [Fact q.Prime] (hq2 : q ≠ 2) (data : LambdaModularPolynomialData q) :
     data.Ψ.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom LQ) (16⁻¹ - lambdaModC Qb))
       (16⁻¹ - lambdaNModC Qb q) = 0 := by

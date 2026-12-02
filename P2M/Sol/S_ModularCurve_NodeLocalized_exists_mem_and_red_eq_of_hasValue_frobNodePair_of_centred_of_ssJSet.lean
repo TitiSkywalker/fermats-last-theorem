@@ -128,16 +128,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 theorem evalAt_eq_of_hasValue' {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) : v.evalAt g = a := by
   rw [v.evalAt_of_mem h.mem, h.residue_eq, v.residueInv_algebraMap]
 
-theorem hasValue_pow {v : Place K F} {g : F} {a : K} (h : v.HasValue g a) (n : ℕ) :
-    v.HasValue (g ^ n) (a ^ n) := by
-  induction n with
-  | zero =>
-      rw [pow_zero, pow_zero]
-      exact v.hasValue_one
-  | succ n ih =>
-      rw [pow_succ, pow_succ]
-      exact ih.mul h
-
 end PlaceLemmas2
 
 section JLine
@@ -170,10 +160,6 @@ theorem hasValue_charLGeomPlaceOfPoint_aeval (a : K) (p : K[X]) :
     (hasValue_placeOfPoint a p)
   rw [← ratFuncEquivCharLOneC_polynomial]
   exact h
-
-theorem hasValue_charLGeomPlaceOfPoint_jC1 (a : K) :
-    (charLGeomPlaceOfPoint K a).HasValue (jC1 K) a := by
-  simpa using hasValue_charLGeomPlaceOfPoint_aeval K a X
 
 end JLine
 

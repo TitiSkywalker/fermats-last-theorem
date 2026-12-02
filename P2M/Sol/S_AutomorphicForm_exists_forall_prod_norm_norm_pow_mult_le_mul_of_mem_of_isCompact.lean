@@ -25,84 +25,11 @@ section GLmaps
 
 variable {A B : Type} [CommRing A] [CommRing B] (f : A →+* B)
 
-theorem map_scalar (u : Aˣ) :
-    Matrix.GeneralLinearGroup.map (n := Fin 2) f (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (f : A →* B) u) := by
-  apply Units.ext
-  ext i j
-  change f ((Matrix.scalar (Fin 2) (u : A)) i j) = Matrix.scalar (Fin 2) (f (u : A)) i j
-  rw [Matrix.scalar_apply, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
-  split_ifs
-  · rfl
-  · exact map_zero f
-
-theorem map_diagUnits2 (a b : Aˣ) :
-    Matrix.GeneralLinearGroup.map (n := Fin 2) f (diagUnits2 a b) =
-      diagUnits2 (Units.map (f : A →* B) a) (Units.map (f : A →* B) b) := by
-  apply Units.ext
-  ext i j
-  change f ((diagUnits2 a b : GL (Fin 2) A) i j) = (diagUnits2 (Units.map (f : A →* B) a) (Units.map (f : A →* B) b) : GL (Fin 2) B) i j
-  fin_cases i <;> fin_cases j <;>
-    simp [LanglandsTunnell.CubicInduction.coe_diagUnits2]
-
-theorem map_unipotentGL2 (x : A) :
-    Matrix.GeneralLinearGroup.map (n := Fin 2) f (AutomorphicForm.unipotentGL2 x) =
-      AutomorphicForm.unipotentGL2 (f x) := by
-  apply Units.ext
-  ext i j
-  change f ((AutomorphicForm.unipotentGL2 x : GL (Fin 2) A) i j) = (AutomorphicForm.unipotentGL2 (f x) : GL (Fin 2) B) i j
-  fin_cases i <;> fin_cases j <;> simp [AutomorphicForm.unipotentGL2_coe]
-
-omit f in
-theorem scalar_mul_diagUnits2 (u t : Aˣ) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) u * diagUnits2 t 1 = diagUnits2 (u * t) u := by
-  apply Units.ext
-  ext i j
-  change (Matrix.scalar (Fin 2) (u : A) * (diagUnits2 t 1 : GL (Fin 2) A)) i j =
-    (diagUnits2 (u * t) u : GL (Fin 2) A) i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Matrix.scalar_apply, Matrix.diagonal_apply,
-      LanglandsTunnell.CubicInduction.coe_diagUnits2]
-
 end GLmaps
 
 section Cont
 
 variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-
-theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 p.2 := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j
-    · simpa [Function.comp_def] using Units.continuous_val.comp continuous_fst
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa [Function.comp_def] using Units.continuous_val.comp continuous_snd
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j
-    · simpa [diagUnits2, Function.comp_def] using Units.continuous_coe_inv.comp continuous_fst
-    · simpa [diagUnits2] using continuous_const
-    · simpa [diagUnits2] using continuous_const
-    · simpa [diagUnits2, Function.comp_def] using Units.continuous_coe_inv.comp continuous_snd
-
-theorem continuous_unipotentGL2 : Continuous (AutomorphicForm.unipotentGL2 : A → GL (Fin 2) A) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j
-    · simpa using continuous_const
-    · simpa using continuous_id'
-    · simpa using continuous_const
-    · simpa using continuous_const
-  · have h : (fun x : A => (((AutomorphicForm.unipotentGL2 x)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)) =
-        fun x => !![(1 : A), -x; 0, 1] := by
-      funext x; rfl
-    rw [h]
-    refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j
-    · simpa using continuous_const
-    · simpa using continuous_neg
-    · simpa using continuous_const
-    · simpa using continuous_const
 
 end Cont
 
@@ -154,26 +81,6 @@ scoped instance sc_GE : SecondCountableTopology (GL (Fin 2) (L ⊗[K] InfiniteAd
 scoped instance borelKcE : BorelSpace ↥(KcE K L) := ⟨rfl⟩
 scoped instance sc_KcE : SecondCountableTopology ↥(KcE K L) := TopologicalSpace.Subtype.secondCountableTopology _
 
-def sigmaLinear (σ : L ≃ₐ[K] L) : (L ⊗[K] InfiniteAdeleRing K) →ₗ[InfiniteAdeleRing K] (L ⊗[K] InfiniteAdeleRing K) :=
-  { toFun := AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ
-    map_add' := map_add _
-    map_smul' := fun a z => by
-      simp only [RingHom.id_apply]
-      rw [AutomorphicForm.rightActions_smul_eq K L (InfiniteAdeleRing K) a z,
-        AutomorphicForm.rightActions_smul_eq K L (InfiniteAdeleRing K) a, map_mul]
-      congr 1
-      change Algebra.TensorProduct.map σ.toAlgHom (AlgHom.id K (InfiniteAdeleRing K)) ((1 : L) ⊗ₜ[K] a) =
-        (1 : L) ⊗ₜ[K] a
-      rw [Algebra.TensorProduct.map_tmul, map_one, AlgHom.id_apply] }
-
-theorem continuous_sigmaTensor (σ : L ≃ₐ[K] L) :
-    Continuous (AutomorphicForm.sigmaTensor K L (InfiniteAdeleRing K) σ) :=
-  IsModuleTopology.continuous_of_linearMap (sigmaLinear K L σ)
-
-theorem continuous_sigmaGL (σ : L ≃ₐ[K] L) :
-    Continuous (AutomorphicForm.sigmaGL K L (InfiniteAdeleRing K) σ) :=
-  AutomorphicForm.continuous_glMap _ (continuous_sigmaTensor K L σ)
-
 def sigmaAlgEquiv (σ : L ≃ₐ[K] L) : (L ⊗[K] InfiniteAdeleRing K) ≃ₐ[InfiniteAdeleRing K] (L ⊗[K] InfiniteAdeleRing K) :=
   AlgEquiv.ofRingEquiv
     (f := (Algebra.TensorProduct.congr σ (AlgEquiv.refl : InfiniteAdeleRing K ≃ₐ[K] InfiniteAdeleRing K)).toRingEquiv)
@@ -218,9 +125,6 @@ def eK : ↥(KcE K L) ≃ₜ* ↥(KcL L) :=
       exact map_mul _ _ _)
     continuous_toFun := ((AutomorphicForm.archIdentGLEquiv K L).continuous.comp continuous_subtype_val).subtype_mk _
     continuous_invFun := ((AutomorphicForm.archIdentGLEquiv K L).symm.continuous.comp continuous_subtype_val).subtype_mk _ }
-
-theorem eK_apply (k : ↥(KcE K L)) :
-    ((eK K L k : ↥(KcL L)) : (GL (Fin 2) (InfiniteAdeleRing L))) = AutomorphicForm.archIdentGLEquiv K L (k : (GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K))) := rfl
 
 scoped instance compactKcE : CompactSpace ↥(KcE K L) := (eK K L).toHomeomorph.symm.compactSpace
 

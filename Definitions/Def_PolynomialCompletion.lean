@@ -174,71 +174,9 @@ namespace MvPolynomial
 
 variable {σ : Type*} {k : Type*} [Field k]
 
-theorem idealOfVars_eq_ker_constantCoeff :
-    idealOfVars σ k = RingHom.ker (constantCoeff : MvPolynomial σ k →+* k) := by
-  apply le_antisymm
-  · rw [idealOfVars, Ideal.span_le]
-    rintro _ ⟨i, rfl⟩
-    exact constantCoeff_X k i
-  · intro p hp
-    rw [idealOfVars, ← Set.image_univ, mem_ideal_span_X_image]
-    intro m hm
-    by_contra! h
-    have : m = 0 := Finsupp.ext fun i => h i (Set.mem_univ i)
-    subst this
-    exact (mem_support_iff.mp hm) hp
-
-theorem idealOfVars_isMaximal : (idealOfVars σ k).IsMaximal := by
-  rw [idealOfVars_eq_ker_constantCoeff]
-  exact RingHom.ker_isMaximal_of_surjective _ fun a => ⟨C a, constantCoeff_C σ a⟩
-
-theorem eq_idealOfVars_of_X_mem (q : Ideal (MvPolynomial σ k)) [hq : q.IsMaximal] (hX : ∀ i, X i ∈ q) :
-    q = idealOfVars σ k := by
-  refine ((idealOfVars_isMaximal (σ := σ) (k := k)).eq_of_le hq.ne_top ?_).symm
-  rw [idealOfVars, Ideal.span_le]
-  rintro _ ⟨i, rfl⟩
-  exact hX i
-
 variable [Finite σ] (q : Ideal (MvPolynomial σ k)) [hq : q.IsMaximal] (hX : ∀ i, X i ∈ q)
 
 open IsLocalRing
-
-noncomputable def adicCompletionRingEquivMvPowerSeries :
-    AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
-      ≃+* MvPowerSeries σ k := by
-  have h := eq_idealOfVars_of_X_mem q hX
-  subst h
-  exact (AdicCompletion.localizationEquiv (idealOfVars σ k)).symm.trans
-    (MvPowerSeries.toAdicCompletionAlgEquiv σ k).toRingEquiv.symm
-
-theorem adicCompletionRingEquivMvPowerSeries_of (p : MvPolynomial σ k) :
-    adicCompletionRingEquivMvPowerSeries q hX
-      (AdicCompletion.of _ _ (algebraMap _ (Localization.AtPrime q) p)) = (p : MvPowerSeries σ k) := by
-  have h := eq_idealOfVars_of_X_mem q hX
-  subst h
-  simp only [adicCompletionRingEquivMvPowerSeries, RingEquiv.trans_apply]
-  rw [← AdicCompletion.localizationEquiv_of, RingEquiv.symm_apply_apply, RingEquiv.symm_apply_eq,
-    AlgEquiv.coe_ringEquiv, MvPowerSeries.toAdicCompletionAlgEquiv_apply,
-    MvPowerSeries.toAdicCompletion_coe]
-
-noncomputable def adicCompletionAlgEquivMvPowerSeries :
-    AdicCompletion (maximalIdeal (Localization.AtPrime q)) (Localization.AtPrime q)
-      ≃ₐ[k] MvPowerSeries σ k :=
-  AlgEquiv.ofRingEquiv (f := adicCompletionRingEquivMvPowerSeries q hX) fun x => by
-    rw [AdicCompletion.algebraMap_apply, IsScalarTower.algebraMap_apply k (MvPolynomial σ k)
-      (Localization.AtPrime q), adicCompletionRingEquivMvPowerSeries_of, algebraMap_eq, coe_C]
-    rfl
-
-theorem adicCompletionAlgEquivMvPowerSeries_of (p : MvPolynomial σ k) :
-    adicCompletionAlgEquivMvPowerSeries q hX
-      (AdicCompletion.of _ _ (algebraMap _ (Localization.AtPrime q) p)) = (p : MvPowerSeries σ k) :=
-  adicCompletionRingEquivMvPowerSeries_of q hX p
-
-theorem adicCompletionAlgEquivMvPowerSeries_X (i : σ) :
-    adicCompletionAlgEquivMvPowerSeries q hX
-      (AdicCompletion.of _ _ (algebraMap _ (Localization.AtPrime q) (X i : MvPolynomial σ k)))
-        = MvPowerSeries.X i := by
-  rw [adicCompletionAlgEquivMvPowerSeries_of, coe_X]
 
 end MvPolynomial
 

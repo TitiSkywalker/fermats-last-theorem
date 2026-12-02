@@ -125,11 +125,6 @@ theorem heckeTL_mem_parabolicHoms (𝒪 : Type) [CommRing 𝒪] (ℓ : ℕ) [NeZ
   rw [hx, trace_conjUpperMat]
   exact hk
 
-theorem heckeT_mem_parabolicHoms (𝒪 : Type) [CommRing 𝒪] (ℓ : ℕ) [NeZero ℓ] (φ : H1 M Hs 𝒪)
-    (hφ : φ ∈ ModularCurve.Period.parabolicHoms 𝒪 (GammaH M Hs) 𝒪) :
-    heckeT M Hs ℓ 𝒪 φ ∈ ModularCurve.Period.parabolicHoms 𝒪 (GammaH M Hs) 𝒪 :=
-  heckeTL_mem_parabolicHoms 𝒪 ℓ φ hφ
-
 variable {M' : ℕ} {Hs' : Subgroup (ZMod M')ˣ} {d : ℕ} [NeZero d]
 
 theorem iDegL_mem_parabolicHoms (𝒪 : Type) [CommRing 𝒪] (h : LevelLE M M' Hs Hs' d) (φ : H1 M Hs 𝒪)
@@ -162,11 +157,6 @@ theorem jDegL_mem_parabolicHoms (𝒪 : Type) [CommRing 𝒪] [NeZero M'] (h : L
     exact trace_conjLowerMat d _ (h.dvd_entry γ')
   rw [← htr]
   exact hk
-
-theorem jDeg_mem_parabolicHoms (𝒪 : Type) [CommRing 𝒪] [NeZero M'] (h : LevelLE M M' Hs Hs' d)
-    (ψ : H1 M' Hs' 𝒪) (hψ : ψ ∈ ModularCurve.Period.parabolicHoms 𝒪 (GammaH M' Hs') 𝒪) :
-    jDeg M M' Hs Hs' d 𝒪 h ψ ∈ ModularCurve.Period.parabolicHoms 𝒪 (GammaH M Hs) 𝒪 :=
-  jDegL_mem_parabolicHoms 𝒪 h ψ hψ
 
 theorem diamondL_top_eq_one (𝒪 : Type) [CommRing 𝒪] [NeZero M] (u : (ZMod M)ˣ) :
     diamondL M ⊤ 𝒪 u = 1 := by

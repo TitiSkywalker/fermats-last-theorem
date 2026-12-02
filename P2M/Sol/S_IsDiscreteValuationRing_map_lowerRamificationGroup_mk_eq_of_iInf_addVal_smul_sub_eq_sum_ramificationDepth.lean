@@ -16,11 +16,6 @@ variable {R : Type*} [CommRing R]
 variable {G : Type*} [Group G] [MulSemiringAction G R]
 variable {H : Subgroup G} [H.Normal]
 
-theorem coe_quotientMk_smul_sub_subring (g : G) (x : FixedPoints.subring R H) :
-    (((QuotientGroup.mk g : G ⧸ H) • x - x : FixedPoints.subring R H) : R) =
-      g • (x : R) - (x : R) :=
-  rfl
-
 end FixedPoints
 
 namespace IsLocalRing
@@ -220,19 +215,6 @@ theorem fixedSubringRamificationDepth_def (H : Subgroup G) [H.Normal] (σ : G �
       ⨅ x : FixedPoints.subring R H, addVal R ((σ • x - x : FixedPoints.subring R H) : R) :=
   rfl
 
-theorem fixedSubringRamificationDepth_one (H : Subgroup G) [H.Normal] :
-    fixedSubringRamificationDepth R G H 1 = ⊤ := by
-  rw [fixedSubringRamificationDepth_def]
-  simp only [one_smul, sub_self, ZeroMemClass.coe_zero, addVal_zero, iInf_top]
-
-theorem ramificationDepth_le_fixedSubringRamificationDepth (H : Subgroup G) [H.Normal]
-    (τ : G) :
-    ramificationDepth R G τ ≤ fixedSubringRamificationDepth R G H (QuotientGroup.mk τ) := by
-  rw [fixedSubringRamificationDepth_def]
-  refine le_iInf fun x => ?_
-  rw [FixedPoints.coe_quotientMk_smul_sub_subring]
-  exact ramificationDepth_le_addVal_smul_sub τ (x : R)
-
 variable (R G) in
 
 noncomputable def cosetRamificationDepthSum (H : Subgroup G) [Fintype H] (τ₀ : G) : ℕ∞ :=
@@ -246,15 +228,6 @@ theorem cosetRamificationDepthSum_def (H : Subgroup G) [Fintype H] (τ₀ : G) :
 theorem ramificationDepth_subgroup_coe {H : Subgroup G} (h : H) :
     ramificationDepth R H h = ramificationDepth R G (h : G) :=
   ramificationDepth_eq_of_forall_smul_eq H.subtype (fun _ _ => rfl) h
-
-theorem cosetRamificationDepthSum_eq_top_of_mem {H : Subgroup G} [Fintype H] {τ₀ : G}
-    (h : τ₀ ∈ H) :
-    cosetRamificationDepthSum R G H τ₀ = ⊤ := by
-  rw [cosetRamificationDepthSum_def, ENat.sum_eq_top]
-  refine ⟨⟨τ₀⁻¹, H.inv_mem h⟩, Finset.mem_univ _, ?_⟩
-  show ramificationDepth R G (τ₀ * τ₀⁻¹) = ⊤
-  rw [mul_inv_cancel]
-  exact ramificationDepth_one
 
 theorem cosetRamificationDepthSum_ne_top {H : Subgroup G} [H.Normal] [Fintype H]
     [FaithfulSMul G R] {τ₀ : G} (h : (QuotientGroup.mk τ₀ : G ⧸ H) ≠ 1) :
@@ -352,15 +325,6 @@ theorem fixedSubringRamificationDepth_ne_top {H : Subgroup G} [H.Normal] [Fintyp
     fixedSubringRamificationDepth R G H (QuotientGroup.mk τ₀) ≠ ⊤ := by
   rw [hc τ₀]
   exact cosetRamificationDepthSum_ne_top h
-
-theorem toNat_fixedSubringRamificationDepth_eq {H : Subgroup G} [H.Normal] [Fintype H]
-    (hc : RamificationDepthCosetLemma R G H) {τ₀ : G} {n : ℕ}
-    (hτ₀ : ramificationDepth R G τ₀ = (n : ℕ∞) + 1)
-    (hmax : ∀ h : H, ramificationDepth R G (τ₀ * (h : G)) ≤ ramificationDepth R G τ₀) :
-    ((fixedSubringRamificationDepth R G H (QuotientGroup.mk τ₀)).toNat : ℚ) =
-      (lowerRamificationCard R H 0 : ℚ) * (herbrandPhi R H (n : ℚ) + 1) := by
-  rw [hc τ₀]
-  exact cosetRamificationDepthSum_toNat_eq hτ₀ hmax
 
 end RamificationDepthCosetLemma
 

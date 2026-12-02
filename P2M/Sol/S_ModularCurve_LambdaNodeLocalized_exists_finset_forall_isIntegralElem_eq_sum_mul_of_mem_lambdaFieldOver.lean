@@ -81,10 +81,6 @@ theorem exists_div_eq_of_mem_l2f (x : AlgebraicClosure ℚ) (hx : x ∈ K) :
     · simpa using hx0
     · simp
 
-theorem constSeries_coeffSubring_apply_l2f (a : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) a
-      = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (a : AlgebraicClosure ℚ) := rfl
-
 theorem algebraMap_mem_fieldOver_l2f (N : ℕ) [NeZero N] {x : AlgebraicClosure ℚ} (hx : x ∈ K) :
     algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) x ∈ fieldOver N K := by
   refine Subfield.subset_closure (Or.inl ⟨⟨x, hx⟩, rfl⟩)
@@ -349,8 +345,6 @@ def K₁ : Subfield LQ := (fieldOver (1 * q) K).map (qExpand Qb 2)
 
 scoped instance charZero_K₁ : CharZero ↥(K₁ q K) := RingHom.charZero (K₁ q K).subtype
 
-theorem mem_K₁_iff {x : LQ} : x ∈ K₁ q K ↔ ∃ y ∈ fieldOver (1 * q) K, qExpand Qb 2 y = x := Subfield.mem_map
-
 theorem K₁_le : K₁ q K ≤ lambdaFieldOver q K := by
   rintro x ⟨y, hy, rfl⟩
   exact qExpand_two_mem_lambdaFieldOver_of_mem_fieldOver q K hy
@@ -406,8 +400,6 @@ theorem isIntegral_lambdaNModC_of_mem (hJq : qExpand Qb 2 (jqNModC Qb (1 * q)) �
 def LOver (hFL : F ≤ lambdaFieldOver q K) : IntermediateField (↥F) LQ :=
   (lambdaFieldOver q K).toIntermediateField fun x => hFL x.2
 
-theorem mem_LOver_iff (hFL : F ≤ lambdaFieldOver q K) {x : LQ} : x ∈ LOver q K F hFL ↔ x ∈ lambdaFieldOver q K := Iff.rfl
-
 theorem LOver_eq_adjoin (hFL : F ≤ lambdaFieldOver q K)
     (hconst : ∀ c : ↥K.toSubalgebra.toSubring, CharPReduction.constSeries _ c ∈ F) :
     LOver q K F hFL = IntermediateField.adjoin (↥F) {lambdaModC Qb, lambdaNModC Qb q} := by
@@ -436,36 +428,9 @@ theorem finiteDimensional_LOver (hFL : F ≤ lambdaFieldOver q K)
     · exact isIntegral_lambdaModC_of_mem F hJ
     · exact isIntegral_lambdaNModC_of_mem q F hJq
 
-theorem finiteDimensional_lambdaFieldOver_of_le (hFL : F ≤ lambdaFieldOver q K)
-    (hconst : ∀ c : ↥K.toSubalgebra.toSubring, CharPReduction.constSeries _ c ∈ F)
-    (hJ : qExpand Qb 2 (jqModC Qb) ∈ F) (hJq : qExpand Qb 2 (jqNModC Qb (1 * q)) ∈ F) :
-    letI := (Subfield.inclusion hFL).toAlgebra
-    FiniteDimensional (↥F) (↥(lambdaFieldOver q K)) := by
-  letI := (Subfield.inclusion hFL).toAlgebra
-  haveI := finiteDimensional_LOver q K F hFL hconst hJ hJq
-  let e : (↥(LOver q K F hFL)) ≃ₗ[↥F] (↥(lambdaFieldOver q K)) :=
-    { toFun := fun x => ⟨x.1, x.2⟩
-      invFun := fun x => ⟨x.1, x.2⟩
-      map_add' := fun _ _ => rfl
-      map_smul' := fun _ _ => rfl
-      left_inv := fun _ => rfl
-      right_inv := fun _ => rfl }
-  exact LinearEquiv.finiteDimensional e
-
 end General
 
 def L' : IntermediateField (↥(K₁ q K)) LQ := LOver q K (K₁ q K) (K₁_le q K)
-
-theorem mem_L'_iff {x : LQ} : x ∈ L' q K ↔ x ∈ lambdaFieldOver q K := Iff.rfl
-
-theorem isIntegral_lambdaModC : IsIntegral (↥(K₁ q K)) (lambdaModC Qb) :=
-  isIntegral_lambdaModC_of_mem _ (qExpand_jqModC_mem_K₁ q K)
-
-theorem isIntegral_lambdaNModC : IsIntegral (↥(K₁ q K)) (lambdaNModC Qb q) :=
-  isIntegral_lambdaNModC_of_mem q _ (qExpand_jqNModC_mem_K₁ q K)
-
-theorem L'_eq_adjoin : L' q K = IntermediateField.adjoin (↥(K₁ q K)) {lambdaModC Qb, lambdaNModC Qb q} :=
-  LOver_eq_adjoin q K _ _ (constSeries_mem_K₁ q K)
 
 scoped instance finiteDimensional_L' : FiniteDimensional (↥(K₁ q K)) (↥(L' q K)) :=
   finiteDimensional_LOver q K _ _ (constSeries_mem_K₁ q K) (qExpand_jqModC_mem_K₁ q K) (qExpand_jqNModC_mem_K₁ q K)
@@ -474,129 +439,11 @@ scoped instance isSeparable_L' : Algebra.IsSeparable (↥(K₁ q K)) (↥(L' q K
 
 @[reducible] def algebraK₁L : Algebra (↥(K₁ q K)) (↥(lambdaFieldOver q K)) := (Subfield.inclusion (K₁_le q K)).toAlgebra
 
-theorem finiteDimensional_lambdaFieldOver :
-    letI := algebraK₁L q K
-    FiniteDimensional (↥(K₁ q K)) (↥(lambdaFieldOver q K)) :=
-  finiteDimensional_lambdaFieldOver_of_le q K _ (K₁_le q K) (constSeries_mem_K₁ q K)
-    (qExpand_jqModC_mem_K₁ q K) (qExpand_jqNModC_mem_K₁ q K)
-
-theorem isScalarTower_K₁_L : letI := algebraK₁L q K; IsScalarTower (↥(K₁ q K)) (↥(lambdaFieldOver q K)) LQ := by
-  letI := algebraK₁L q K
-  exact IsScalarTower.of_algebraMap_eq fun _ => rfl
-
 section SpanForm
 
 variable (A : ValuationSubring Qb)
 
 def F₀ : Subfield LQ := Subfield.closure (Set.range ((qExpand Qb 2).comp (jRing A K).subtype))
-
-theorem qExpand_mem_F₀ {y : LQ} (hy : y ∈ jRing A K) : qExpand Qb 2 y ∈ F₀ K A :=
-  Subfield.subset_closure ⟨⟨y, hy⟩, rfl⟩
-
-theorem jqModC_mem_jRing : jqModC Qb ∈ jRing A K := Subring.subset_closure (Or.inr rfl)
-
-theorem constSeries_mem_jRing (a : ↥(coeffSubring A K)) : CharPReduction.constSeries (coeffSubring A K) a ∈ jRing A K :=
-  Subring.subset_closure (Or.inl ⟨a, rfl⟩)
-
-theorem algebraMap_mem_fieldOver' (N : ℕ) [NeZero N] {x : Qb} (hx : x ∈ K) : algebraMap Qb LQ x ∈ fieldOver N K :=
-  Subfield.subset_closure (Or.inl ⟨⟨x, hx⟩, rfl⟩)
-
-theorem jRing_le_fieldOver (N : ℕ) [NeZero N] : jRing A K ≤ (fieldOver N K).toSubring := by
-  rw [jRing, Subring.closure_le]
-  rintro x (⟨a, rfl⟩ | rfl)
-  · exact algebraMap_mem_fieldOver' K N (Subring.mem_inf.mp a.2).2
-  · exact Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
-
-theorem F₀_le : F₀ K A ≤ lambdaFieldOver q K := by
-  rw [F₀, Subfield.closure_le]
-  rintro x ⟨y, rfl⟩
-  exact qExpand_two_mem_lambdaFieldOver_of_mem_fieldOver q K (jRing_le_fieldOver K A (1 * q) y.2)
-
-theorem qExpand_jqModC_mem_F₀ : qExpand Qb 2 (jqModC Qb) ∈ F₀ K A := qExpand_mem_F₀ K A (jqModC_mem_jRing K A)
-
-theorem exists_div_eq_of_mem (x : Qb) (hx : x ∈ K) :
-    ∃ a b : ↥(coeffSubring A K), (b : Qb) ≠ 0 ∧ x = a / b := by
-  rcases A.mem_or_inv_mem x with h | h
-  · exact ⟨⟨x, Subring.mem_inf.mpr ⟨h, hx⟩⟩, ⟨1, one_mem _⟩, by simp, by simp⟩
-  · by_cases hx0 : x = 0
-    · exact ⟨⟨0, zero_mem _⟩, ⟨1, one_mem _⟩, by simp, by simp [hx0]⟩
-    refine ⟨⟨1, one_mem _⟩, ⟨x⁻¹, Subring.mem_inf.mpr ⟨h, IntermediateField.inv_mem K hx⟩⟩, ?_, ?_⟩
-    · simpa using hx0
-    · simp
-
-theorem constSeries_mem_F₀ (c : ↥K.toSubalgebra.toSubring) : CharPReduction.constSeries _ c ∈ F₀ K A := by
-  obtain ⟨a, b, hb, hab⟩ := exists_div_eq_of_mem K A (c : Qb) c.2
-  have : CharPReduction.constSeries K.toSubalgebra.toSubring c = algebraMap Qb LQ (a : Qb) / algebraMap Qb LQ (b : Qb) := by
-    show algebraMap Qb LQ (c : Qb) = _
-    rw [hab, map_div₀]
-  rw [this]
-  refine div_mem ?_ ?_
-  · rw [← qExpand_algebraMap 2]; exact qExpand_mem_F₀ K A (constSeries_mem_jRing K A a)
-  · rw [← qExpand_algebraMap 2]; exact qExpand_mem_F₀ K A (constSeries_mem_jRing K A b)
-
-theorem isIntegral_jRing_jqNModC (N : ℕ) [NeZero N] (data : ModularPolynomialData N) :
-    IsIntegral ↥(jRing A K) (jqNModC Qb N) := by
-  let jR : ↥(jRing A K) := ⟨jqModC Qb, jqModC_mem_jRing K A⟩
-  refine ⟨data.Φ.map (Polynomial.eval₂RingHom (Int.castRingHom ↥(jRing A K)) jR), data.monic.map _, ?_⟩
-  let F := IntermediateField.adjoin Qb ({jqModC Qb} : Set LQ)
-  let jF : ↥F := ⟨jqModC Qb, IntermediateField.mem_adjoin_simple_self _ _⟩
-  have h0 : Polynomial.aeval (jqNModC Qb N) (minpoly ↥F (jqNModC Qb N)) = 0 := minpoly.aeval ↥F _
-  rw [ModularCurve.minpoly_jqNModC_eq Qb N data, Polynomial.aeval_def, Polynomial.eval₂_map] at h0
-  rw [Polynomial.eval₂_map]
-  convert h0 using 2 <;> try rfl
-  refine Polynomial.ringHom_ext' ?_ ?_
-  · exact RingHom.ext_int _ _
-  · simp [jR]
-    rfl
-
-def toF₀ : ↥(jRing A K) →+* ↥(F₀ K A) :=
-  ((qExpand Qb 2).comp (jRing A K).subtype).codRestrict (F₀ K A) fun r => qExpand_mem_F₀ K A r.2
-
-theorem isIntegral_F₀_qExpand_jqNModC : IsIntegral ↥(F₀ K A) (qExpand Qb 2 (jqNModC Qb (1 * q))) := by
-  obtain ⟨data, -⟩ := ModularCurve.exists_phiIrreducible (1 * q)
-  obtain ⟨p, hp, hpy⟩ := isIntegral_jRing_jqNModC K A (1 * q) data
-  refine ⟨p.map (toF₀ K A), hp.map _, ?_⟩
-  rw [Polynomial.eval₂_map]
-  have h1 : (algebraMap (↥(F₀ K A)) LQ).comp (toF₀ K A) = (qExpand Qb 2).comp (algebraMap ↥(jRing A K) LQ) := by
-    ext r; rfl
-  rw [h1, ← Polynomial.hom_eval₂, hpy, map_zero]
-
-theorem exists_finset_span_lambdaFieldOver [FiniteDimensional ℚ K] :
-    ∃ u : Finset (LaurentSeries (AlgebraicClosure ℚ)), ∀ x ∈ lambdaFieldOver q K,
-      x ∈ Submodule.span ↥(Subfield.closure (Set.range ((qExpand (AlgebraicClosure ℚ) 2).comp (jRing A K).subtype)))
-        (↑u : Set (LaurentSeries (AlgebraicClosure ℚ))) := by
-  classical
-
-  show ∃ u : Finset LQ, ∀ x ∈ lambdaFieldOver q K, x ∈ Submodule.span ↥(F₀ K A) (↑u : Set LQ)
-  have hF₀L := F₀_le q K A
-  let Li : IntermediateField (↥(F₀ K A)) LQ := LOver q K (F₀ K A) hF₀L
-
-  have hμ : IsIntegral (↥(F₀ K A)) (lambdaModC Qb) := isIntegral_lambdaModC_of_mem _ (qExpand_jqModC_mem_F₀ K A)
-  have hJq := isIntegral_F₀_qExpand_jqNModC q K A
-  let F₁ : IntermediateField (↥(F₀ K A)) LQ := IntermediateField.adjoin (↥(F₀ K A)) {qExpand Qb 2 (jqNModC Qb (1 * q))}
-  haveI : FiniteDimensional (↥(F₀ K A)) ↥F₁ := IntermediateField.adjoin.finiteDimensional hJq
-  haveI : Algebra.IsIntegral (↥(F₀ K A)) ↥F₁ := Algebra.IsIntegral.of_finite _ _
-  have hμq₁ : IsIntegral (↥F₁) (lambdaNModC Qb q) := by
-    have hJq₁ : qExpand Qb 2 (jqNModC Qb (1 * q)) ∈ F₁ := IntermediateField.mem_adjoin_simple_self _ _
-    refine IsAlgebraic.isIntegral ⟨jLambdaPoly (⟨_, hJq₁⟩ : ↥F₁), jLambdaPoly_ne_zero _, ?_⟩
-    rw [aeval_jLambdaPoly, sub_eq_zero]
-    exact (jLambda_Qb_q q).symm
-  have hμq : IsIntegral (↥(F₀ K A)) (lambdaNModC Qb q) := isIntegral_trans _ hμq₁
-
-  haveI hfin : FiniteDimensional (↥(F₀ K A)) ↥Li := by
-    show FiniteDimensional (↥(F₀ K A)) ↥(LOver q K (F₀ K A) hF₀L)
-    rw [LOver_eq_adjoin q K (F₀ K A) hF₀L (constSeries_mem_F₀ K A)]
-    exact IntermediateField.finiteDimensional_adjoin fun x hx => by
-      rcases hx with rfl | rfl
-      · exact hμ
-      · exact hμq
-
-  obtain ⟨s, hs⟩ := Module.finite_def.mp hfin
-  refine ⟨s.image (fun z : ↥Li => (z : LQ)), fun x hx => ?_⟩
-  have hx' : (⟨x, hx⟩ : ↥Li) ∈ Submodule.span (↥(F₀ K A)) (↑s : Set ↥Li) := by rw [hs]; exact Submodule.mem_top
-  have hmap := Submodule.mem_map_of_mem (f := (Li.val : ↥Li →ₐ[↥(F₀ K A)] LQ).toLinearMap) hx'
-  rw [Submodule.map_span] at hmap
-  convert hmap using 2 <;> first | rfl | (ext y; simp)
 
 end SpanForm
 

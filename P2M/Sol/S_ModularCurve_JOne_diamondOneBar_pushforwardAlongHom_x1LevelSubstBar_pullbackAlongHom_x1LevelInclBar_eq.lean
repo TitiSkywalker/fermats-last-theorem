@@ -42,9 +42,6 @@ namespace JHTrio
 
 open ModularCurve AlgebraicCurve
 
-theorem coe_equivOfEq_apply {F E : Type*} [Field F] [Field E] [Algebra F E] {S T : IntermediateField F E}
-    (h : S = T) (x : S) : ((IntermediateField.equivOfEq h x : T) : E) = (x : E) := rfl
-
 theorem finrankAlong_algEquiv {K A B : Type*} [Field K] [Field A] [Field B] [Algebra K A] [Algebra K B] (e : A ≃ₐ[K] B) :
     finrankAlong K e.toAlgHom = 1 := by
   have h := finrankAlong_comp e.toAlgHom e.symm.toAlgHom
@@ -58,15 +55,6 @@ theorem finiteAlong_of_finrankAlong_pos {K F F' : Type*} [Field K] [Field F] [Fi
   have h' : 0 < Module.finrank F F' := h
   have hfin : FiniteDimensional F F' := FiniteDimensional.of_finrank_pos h'
   exact hfin
-
-theorem isIntegral_of_finiteAlong {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-    (φ : F →ₐ[K] F') (h : FiniteAlong K φ) : φ.toRingHom.IsIntegral := by
-  letI alg : Algebra F F' := algebraAlong φ
-  letI mdl : Module F F' := alg.toModule
-  haveI : Module.Finite F F' := h
-  haveI : Algebra.IsIntegral F F' := Algebra.IsIntegral.of_finite F F'
-  intro x
-  exact Algebra.IsIntegral.isIntegral (R := F) x
 
 theorem pushforwardAlong_pullbackAlong_algEquiv {K R F : Type*} [Field K] [Field R] [Field F] [Algebra K R] [Algebra K F]
     [CharZero R] [HasPrincipalDivisors K F] (σ : R ≃ₐ[K] F) (hσ : σ.toAlgHom.toRingHom.IsIntegral) (D : Divisor K R) :
@@ -85,17 +73,6 @@ theorem pushforwardAlong_pullbackAlong_algEquiv {K R F : Type*} [Field K] [Field
   rw [h1, Nat.cast_one, one_smul] at h
   exact h
 
-theorem pushforwardAlong_comp_pullbackAlong_comp {K E R F : Type*} [Field K] [Field E] [Field R] [Field F]
-    [Algebra K E] [Algebra K R] [Algebra K F] [CharZero R] [HasPrincipalDivisors K R] [HasPrincipalDivisors K F]
-    (σ : R ≃ₐ[K] F) (hσ : σ.toAlgHom.toRingHom.IsIntegral)
-    (a b : E →ₐ[K] R) (ha : a.toRingHom.IsIntegral) (hb : b.toRingHom.IsIntegral)
-    (hσa : (σ.toAlgHom.comp a).toRingHom.IsIntegral) (hσb : (σ.toAlgHom.comp b).toRingHom.IsIntegral) (D : Divisor K E) :
-    Divisor.pushforwardAlong (σ.toAlgHom.comp a) hσa (Divisor.pullbackAlong (σ.toAlgHom.comp b) hσb D) =
-      Divisor.pushforwardAlong a ha (Divisor.pullbackAlong b hb D) := by
-  rw [← Divisor.pullbackAlong_pullbackAlong b σ.toAlgHom hb hσ hσb D,
-    ← Divisor.pushforwardAlong_pushforwardAlong a σ.toAlgHom ha hσ hσa,
-    pushforwardAlong_pullbackAlong_algEquiv σ hσ]
-
 theorem pullbackAlong_congr {K E F : Type*} [Field K] [Field E] [Field F] [Algebra K E] [Algebra K F]
     [HasPrincipalDivisors K F] {φ ψ : E →ₐ[K] F} (h : φ = ψ) (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
     (D : Divisor K E) : Divisor.pullbackAlong φ hφ D = Divisor.pullbackAlong ψ hψ D := by
@@ -105,27 +82,6 @@ theorem pushforwardAlong_congr {K E F : Type*} [Field K] [Field E] [Field F] [Al
     {φ ψ : E →ₐ[K] F} (h : φ = ψ) (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
     (D : Divisor K F) : Divisor.pushforwardAlong φ hφ D = Divisor.pushforwardAlong ψ hψ D := by
   subst h; rfl
-
-theorem pushforwardAlong_pullbackAlong_of_exchange {K E F : Type*} [Field K] [Field E] [Field F] [Algebra K E] [Algebra K F]
-    [CharZero F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]
-    (a b : E →ₐ[K] F) (ha : a.toRingHom.IsIntegral) (hb : b.toRingHom.IsIntegral)
-    (τ : F ≃ₐ[K] F) (hτ : τ.toAlgHom.toRingHom.IsIntegral) (δ : E ≃ₐ[K] E) (hδ : δ.symm.toAlgHom.toRingHom.IsIntegral)
-    (h₁ : τ.toAlgHom.comp a = b) (h₂ : τ.toAlgHom.comp b = a.comp δ.toAlgHom) (D : Divisor K E) :
-    Divisor.pushforwardAlong b hb (Divisor.pullbackAlong a ha D) =
-      Divisor.pushforwardAlong a ha (Divisor.pullbackAlong b hb (Divisor.pullbackAlong δ.symm.toAlgHom hδ D)) := by
-  subst h₁
-  have ha' : a = (τ.toAlgHom.comp (τ.toAlgHom.comp a)).comp δ.symm.toAlgHom := by
-    rw [h₂]; ext x; simp
-  have hττa : (τ.toAlgHom.comp (τ.toAlgHom.comp a)).toRingHom.IsIntegral :=
-    RingHom.IsIntegral.trans _ _ (RingHom.IsIntegral.trans _ _ ha hτ) hτ
-  have hall : ((τ.toAlgHom.comp (τ.toAlgHom.comp a)).comp δ.symm.toAlgHom).toRingHom.IsIntegral :=
-    RingHom.IsIntegral.trans _ _ hδ hττa
-  rw [pullbackAlong_congr ha' ha hall D,
-    ← Divisor.pullbackAlong_pullbackAlong δ.symm.toAlgHom (τ.toAlgHom.comp (τ.toAlgHom.comp a)) hδ hττa hall,
-    ← Divisor.pullbackAlong_pullbackAlong (τ.toAlgHom.comp a) τ.toAlgHom hb hτ hττa,
-    ← Divisor.pushforwardAlong_pushforwardAlong a τ.toAlgHom ha hτ hb,
-    pushforwardAlong_pullbackAlong_algEquiv τ hτ,
-    ← Divisor.pullbackAlong_pullbackAlong a τ.toAlgHom ha hτ hb]
 
 theorem pushforwardAlong_pullbackAlong_of_exchange' {K E F : Type*} [Field K] [Field E] [Field F] [Algebra K E] [Algebra K F]
     [CharZero F] [HasPrincipalDivisors K E] [HasPrincipalDivisors K F]

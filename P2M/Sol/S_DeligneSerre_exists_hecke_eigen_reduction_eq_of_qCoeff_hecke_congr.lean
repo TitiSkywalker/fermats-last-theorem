@@ -132,9 +132,6 @@ noncomputable def nebSubmodule (N : ℕ) (k : ℤ) (ε : DirichletCharacter ℂ 
     intro γ hγ
     rw [CuspForm.IsGLPos.coe_smul, SL_smul_slash', hf γ hγ, smul_comm]
 
-theorem mem_nebSubmodule {ε : DirichletCharacter ℂ N} {f : CuspForm (Gamma1 N) k} :
-    f ∈ nebSubmodule N k ε ↔ CuspForm.HasNebentypus ε f := Iff.rfl
-
 theorem hasNebentypus_heckeTLinOne {ε : DirichletCharacter ℂ N} {f : CuspForm (Gamma1 N) k}
     (hf : CuspForm.HasNebentypus ε f) {p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N) :
     CuspForm.HasNebentypus ε (CuspForm.heckeTLinOne k hp hpN f) := by
@@ -155,12 +152,6 @@ theorem hasNebentypus_heckeTLinOne {ε : DirichletCharacter ℂ N} {f : CuspForm
 noncomputable def heckeTNeb (ε : DirichletCharacter ℂ N) (k : ℤ) {p : ℕ} (hp : p.Prime)
     (hpN : ¬ p ∣ N) : nebSubmodule N k ε →ₗ[ℂ] nebSubmodule N k ε :=
   (CuspForm.heckeTLinOne k hp hpN).restrict fun _ hf => hasNebentypus_heckeTLinOne hf hp hpN
-
-theorem coe_heckeTNeb_apply (ε : DirichletCharacter ℂ N) {p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N)
-    (f : nebSubmodule N k ε) :
-    ((heckeTNeb ε k hp hpN f : nebSubmodule N k ε) : CuspForm (Gamma1 N) k)
-      = CuspForm.heckeTLinOne k hp hpN f :=
-  rfl
 
 theorem qCoeff_heckeT_of_hasNebentypus {ε : DirichletCharacter ℂ N} {f : CuspForm (Gamma1 N) k}
     (hf : CuspForm.HasNebentypus ε f) {p : ℕ} (hp : p.Prime) (hpN : ¬ p ∣ N) (n : ℕ) :
@@ -383,10 +374,6 @@ noncomputable def admissible (R : Subalgebra ℤ ℂ) (φ : R →+* κ) (h : neb
 section char
 
 variable {R : Subalgebra ℤ ℂ} {φ : R →+* κ} {h : nebSubmodule N w ε}
-
-theorem mem_admissible {hh : IsInt R h} {t : Module.End ℂ (nebSubmodule N w ε)} :
-    t ∈ admissible R φ h hh ↔ PresInt R t ∧ PresNull R φ t ∧ ∃ r : R, IsResEigen R φ h t r :=
-  Iff.rfl
 
 theorem IsResEigen.unique (hne : ∃ n, red R φ (qc ε h n) ≠ 0)
     {t : Module.End ℂ (nebSubmodule N w ε)} {r r' : R} (hr : IsResEigen R φ h t r)

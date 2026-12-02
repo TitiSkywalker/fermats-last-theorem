@@ -142,53 +142,6 @@ theorem psi_surjective : Function.Surjective (psi π a hI) := by
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [map_smul, map_smul, IsScalarTower.algebraMap_smul, ← smul_cotangent_eq]
 
-theorem exists_syzygy_of_psi_eq_zero (w : Fin n → 𝒪) (hw : psi π a hI w = 0) :
-    ∃ c : Fin n → R, (∀ i, c i ∈ RingHom.ker π) ∧
-      ∑ i, (algebraMap 𝒪 R (w i) - c i) * a i = 0 := by
-  classical
-  rw [psi_apply, Ideal.toCotangent_eq_zero] at hw
-  have h2 : (RingHom.ker π) ^ 2 = (RingHom.ker π) • Ideal.span (Set.range a) := by
-    rw [sq, hI]; rfl
-  rw [h2] at hw
-  have hw' : (∑ i, algebraMap 𝒪 R (w i) * a i) ∈ (RingHom.ker π) • Submodule.span R (Set.range a) := by
-    convert hw using 1
-    simp [Algebra.smul_def]
-  obtain ⟨cf, hcf, hsum⟩ := (Submodule.mem_ideal_smul_span_iff_exists_sum _ _ _).mp hw'
-  refine ⟨fun i => cf i, hcf, ?_⟩
-  rw [Finsupp.sum_fintype _ _ (by simp)] at hsum
-  simp only [sub_mul, Finset.sum_sub_distrib, sub_eq_zero]
-  rw [← hsum]
-  simp [smul_eq_mul]
-
-theorem det_mem_eta (v : Fin n → (Fin n → 𝒪)) (hv : ∀ j, psi π a hI (v j) = 0) :
-    (Matrix.of fun i j => v j i).det ∈ (RingHom.ker π).annihilator.map π := by
-  classical
-  choose C hC hCsum using fun j => exists_syzygy_of_psi_eq_zero π a hI (v j) (hv j)
-  let V : Matrix (Fin n) (Fin n) R := Matrix.of fun j i => algebraMap 𝒪 R (v j i) - C j i
-  have hVa : V *ᵥ a = 0 := by
-    ext j
-    simp only [V, Matrix.mulVec, dotProduct, Matrix.of_apply, Pi.zero_apply]
-    exact hCsum j
-  have hdet : ∀ i, V.det * a i = 0 := by
-    intro i
-    have h := congrArg (fun u => (V.adjugate *ᵥ u) i) hVa
-    simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.mulVec_zero, Pi.zero_apply] at h
-    rw [Matrix.smul_mulVec, Matrix.one_mulVec] at h
-    simpa using h
-  have hann : V.det ∈ (RingHom.ker π).annihilator := by
-    rw [← hI, show Ideal.span (Set.range a) = Submodule.span R (Set.range a) from rfl,
-      Submodule.mem_annihilator_span]
-    rintro ⟨_, ⟨i, rfl⟩⟩
-    exact hdet i
-  have hmap : π V.det = (Matrix.of fun i j => v j i).det := by
-    rw [AlgHom.map_det, ← Matrix.det_transpose]
-    congr 1
-    ext i j
-    have : π (C j i) = 0 := hC j i
-    simp [V, Matrix.transpose_apply, AlgHom.mapMatrix_apply, this]
-  rw [← hmap]
-  exact Ideal.mem_map_of_mem _ hann
-
 end Cotangent
 
 section DVR
@@ -475,11 +428,6 @@ noncomputable def ccAlg (n : ℕ) : MvPowerSeries (Fin n) 𝒪 →ₐ[𝒪] 𝒪
     commutes' := fun c => by
       change MvPowerSeries.constantCoeff (algebraMap 𝒪 (MvPowerSeries (Fin n) 𝒪) c) = c
       rw [← C_eq_algebraMap, MvPowerSeries.constantCoeff_C] }
-
-omit [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsAdicComplete (maximalIdeal 𝒪) 𝒪] in
-theorem ccAlg_toRingHom (n : ℕ) :
-    ((ccAlg n : MvPowerSeries (Fin n) 𝒪 →ₐ[𝒪] 𝒪) : MvPowerSeries (Fin n) 𝒪 →+* 𝒪) = MvPowerSeries.constantCoeff :=
-  rfl
 
 omit [IsLocalRing T] in
 

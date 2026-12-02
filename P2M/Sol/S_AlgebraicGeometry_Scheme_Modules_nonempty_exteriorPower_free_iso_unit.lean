@@ -106,10 +106,6 @@ lemma topEquiv_mapₗ {X Y : Cᵒᵖ} (f : X ⟶ Y) (x : ⋀[R.obj X]^n (Fin n �
     exteriorPower.topEquiv_topForm, exteriorPower.topEquiv_topForm, smul_eq_mul, smul_eq_mul, mul_one,
     mul_one]
 
-lemma unit_map_apply {X Y : Cᵒᵖ} (f : X ⟶ Y) (a : R.obj X) :
-    ((unit (R ⋙ forget₂ CommRingCat RingCat)).map f
-      (show (unit (R ⋙ forget₂ CommRingCat RingCat)).obj X from a) : R.obj Y) = R.map f a := rfl
-
 noncomputable def piPowTopHomAb :
     ExteriorPower.presheafAb n (piPow R n) ⟶ (unit (R ⋙ forget₂ CommRingCat RingCat)).presheaf where
   app X := AddCommGrpCat.ofHom (X := ⋀[R.obj X]^n (Fin n → R.obj X)) (Y := R.obj X)
@@ -230,9 +226,6 @@ noncomputable def piPowπ (i : Fin n) : piPow X n ⟶ SheafOfModules.unit X.ring
       naturality := fun V W g => by ext v; rfl }
     (fun V r v => rfl)⟩
 
-lemma piPowπ_apply (i : Fin n) (V : X.Opensᵒᵖ) (v : Fin n → (X.presheaf.obj V : Type u)) :
-    ((piPowπ X n i).val.app V (show (piPow X n).val.obj V from v) : X.presheaf.obj V) = v i := rfl
-
 noncomputable def piPowι (i : Fin n) : SheafOfModules.unit X.ringCatSheaf ⟶ piPow X n :=
   ⟨PresheafOfModules.homMk (M₁ := PresheafOfModules.unit _)
     { app := fun V => AddCommGrpCat.ofHom (X := (X.presheaf.obj V : Type u))
@@ -251,10 +244,6 @@ noncomputable def piPowι (i : Fin n) : SheafOfModules.unit X.ringCatSheaf ⟶ p
         r * (Pi.single i a : Fin n → X.presheaf.obj V) k
       simp only [Pi.single_apply]
       split_ifs <;> simp)⟩
-
-lemma piPowι_apply (i : Fin n) (V : X.Opensᵒᵖ) (a : (X.presheaf.obj V : Type u)) :
-    ((piPowι X n i).val.app V (show (SheafOfModules.unit X.ringCatSheaf).val.obj V from a) :
-      Fin n → X.presheaf.obj V) = Pi.single i a := rfl
 
 noncomputable def piPowBicone :
     Bicone (fun _ : ULift.{u} (Fin n) => SheafOfModules.unit X.ringCatSheaf) where

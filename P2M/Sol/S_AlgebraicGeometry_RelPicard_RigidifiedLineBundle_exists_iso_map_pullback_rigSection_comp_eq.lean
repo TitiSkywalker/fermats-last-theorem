@@ -149,11 +149,6 @@ lemma pullback_map_smulHom (f : X ⟶ Y) (s : Γ(Y, ⊤)) (M : Y.Modules) :
   erw [← h1, pushforward_map_smulHom]
   exact smulHom_comp _ _
 
-lemma pullback_mapIso_smulIso (f : X ⟶ Y) (s : Γ(Y, ⊤)ˣ) (M : Y.Modules) :
-    (pullback f).mapIso (smulIso s M) = smulIso (Units.map (f.appTop).hom.toMonoidHom s) ((pullback f).obj M) := by
-  ext : 1
-  exact pullback_map_smulHom f s M
-
 lemma appTop_appTop_of_comp_eq_id {T P : Scheme.{u}} (e : T ⟶ P) (p : P ⟶ T) (h : e ≫ p = 𝟙 T) (d : Γ(T, ⊤)) :
     e.appTop (p.appTop d) = d := by
   rw [← CommRingCat.comp_apply, ← Scheme.Hom.comp_appTop]

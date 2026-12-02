@@ -85,8 +85,6 @@ variable {A : Type u} [Ring A] {n : Type} [Fintype n] [DecidableEq n]
 
 noncomputable abbrev up : Matrix n n ℤ_[p] →+* Matrix n n ℚ_[p] := (algebraMap ℤ_[p] ℚ_[p]).mapMatrix
 
-theorem up_apply (M : Matrix n n ℤ_[p]) : up M = M.map ((↑) : ℤ_[p] → ℚ_[p]) := rfl
-
 theorem up_injective : Function.Injective (up : Matrix n n ℤ_[p] → Matrix n n ℚ_[p]) := fun M N h => by
   ext i j
   have := congrFun (congrFun h i) j

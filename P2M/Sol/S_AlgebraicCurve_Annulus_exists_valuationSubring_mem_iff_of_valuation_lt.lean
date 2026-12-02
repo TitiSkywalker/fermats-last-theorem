@@ -88,10 +88,6 @@ def Good (An : Annulus A F) (c : L) (t : Finset (IsLocalRing.ResidueField A)) (f
 
 variable (An : Annulus A F) (c : L)
 
-theorem Good.mono {t t' : Finset (IsLocalRing.ResidueField A)} (htt' : t ⊆ t') {f : F} (hf : Good An c t f) :
-    Good An c t' f :=
-  fun P hP h hv hnot => hf P hP h hv (fun hm => hnot (htt' hm))
-
 theorem good_zero (t : Finset (IsLocalRing.ResidueField A)) : Good An c t (0 : F) := by
   intro P hP h hv hnot
   exact ⟨zero_mem _, by rw [evalAt_zero' P (An.mem_dom P hP).1]; exact zero_mem _⟩
@@ -380,10 +376,6 @@ noncomputable def circleRing (An : Annulus A F)
     rintro f ⟨t, ht⟩
     exact ⟨t, Good.neg An c ht⟩
   mem_or_inv_mem' := good_or_good_inv An hfin c hc0
-
-theorem mem_circleRing_iff (An : Annulus A F)
-    (hfin : ∀ f : F, f ≠ 0 → {P : Place L F | P ∈ An.dom ∧ P.ord f ≠ 0}.Finite)
-    (c : L) (hc0 : c ≠ 0) (f : F) : f ∈ circleRing An hfin c hc0 ↔ ∃ t, Good An c t f := Iff.rfl
 
 end AlgebraicCurve.Annulus.CircleRing
 

@@ -104,9 +104,6 @@ theorem mul_mem_nonunits_of_mem {a x : F} (ha : a ∈ W) (hx : x ∈ W.nonunits)
   exact ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr
     ⟨mul_mem ha hxW, Ideal.mul_mem_left _ ⟨a, ha⟩ hx'⟩
 
-theorem mem_of_mem_nonunits {x : F} (hx : x ∈ W.nonunits) : x ∈ W :=
-  (ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hx).1
-
 theorem not_mem_nonunits_of_inv_mem {x : F} (hx0 : x ≠ 0) (hinv : x⁻¹ ∈ W) : x ∉ W.nonunits := by
   intro hx
   rw [ValuationSubring.mem_nonunits_iff] at hx
@@ -629,11 +626,6 @@ theorem coeff_zero_coe_powerSeries (F : PowerSeries ℚ) :
   rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply,
     show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, LaurentSeries.coeff_coe_powerSeries]
 
-theorem C_mem_𝒪 (c : ℚ) : (HahnSeries.C c : LaurentSeries ℚ) ∈ 𝒪 := by
-  rw [mem_𝒪_iff]
-  intro n hn
-  rw [HahnSeries.C_apply, HahnSeries.coeff_single_of_ne hn.ne]
-
 def ρ : ↥𝒪 →+* ℚ where
   toFun f := (f : LaurentSeries ℚ).coeff 0
   map_one' := by simp
@@ -650,10 +642,6 @@ def ρ : ↥𝒪 →+* ℚ where
   map_add' f g := by simp
 
 @[scoped simp] theorem ρ_apply (f : ↥𝒪) : ρ f = (f : LaurentSeries ℚ).coeff 0 := rfl
-
-theorem ρ_C (c : ℚ) : ρ ⟨HahnSeries.C c, C_mem_𝒪 c⟩ = c := by
-  change (HahnSeries.C c : LaurentSeries ℚ).coeff 0 = c
-  rw [HahnSeries.C_apply, HahnSeries.coeff_single_same]
 
 theorem coeff_zero_single_mul_of_mem_𝒪 {f : LaurentSeries ℚ} (hf : f ∈ 𝒪) {m : ℤ} (hm : 0 < m) :
     (HahnSeries.single m (1 : ℚ) * f).coeff 0 = 0 := by

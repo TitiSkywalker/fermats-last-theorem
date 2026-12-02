@@ -59,9 +59,6 @@ theorem π_ι (hφ : φ.comp φ = φ) (q : D.Q) : D.π (D.ι q) = q := by
   apply D.ι_injective
   rw [D.ι_π, D.ι_π, ← BialgHom.comp_apply, hφ]
 
-theorem π_comp_ι (hφ : φ.comp φ = φ) : D.π.comp D.ι = BialgHom.id R D.Q :=
-  BialgHom.ext (D.π_ι hφ)
-
 theorem isCocomm [Coalgebra.IsCocomm R A] : Coalgebra.IsCocomm R D.Q := by
   refine ⟨LinearMap.ext fun q => ?_⟩
   obtain ⟨a, rfl⟩ := D.π_surjective q

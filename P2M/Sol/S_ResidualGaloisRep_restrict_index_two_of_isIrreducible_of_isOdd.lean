@@ -239,17 +239,6 @@ p2m_open "ResidualGaloisRep"
 
 variable {k : Type} [Field k]
 
-theorem baseChange_isIrreducible_of_isIrreducible_of_isOdd (K : Type) [Field K] [Algebra k K]
-    (h2 : (2 : k) ≠ 0) (ρ : ResidualGaloisRep k) (hirr : ρ.IsIrreducible) (hodd : ρ.IsOdd) :
-    (ρ.baseChange K).IsIrreducible := by
-  obtain ⟨c, hc, hc1⟩ := AlgebraicClosure.exists_complexConjugation
-  exact baseChange_isIrreducible_of_isIrreducible_of_det_eq_neg_one K h2 ρ hirr hc (hodd c hc hc1)
-
-theorem isAbsolutelyIrreducible_of_isIrreducible_of_isOdd (h2 : (2 : k) ≠ 0)
-    (ρ : ResidualGaloisRep k) (hirr : ρ.IsIrreducible) (hodd : ρ.IsOdd) :
-    ρ.IsAbsolutelyIrreducible :=
-  baseChange_isIrreducible_of_isIrreducible_of_isOdd (AlgebraicClosure k) h2 ρ hirr hodd
-
 end ResidualGaloisRep
 p2m_reactivate "P2MW.S_ResidualGaloisRep_restrict_index_two_of_isIrreducible_of_isOdd.AlgebraicClosure"
 

@@ -46,15 +46,6 @@ theorem placesOf_sup (U V : C.Opens) :
     · exact placesOf_mono c le_sup_left h
     · exact placesOf_mono c le_sup_right h
 
-theorem placesOf_bot :
-    letI := (baseToFunctionField c).toAlgebra
-    placesOf c (⊥ : C.Opens) = ∅ := by
-  letI := (baseToFunctionField c).toAlgebra
-  ext v
-  simp only [Set.mem_empty_iff_false, iff_false]
-  rintro ⟨x, hx, -, -⟩
-  exact hx
-
 end AlgebraicCurve
 
 end

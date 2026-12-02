@@ -162,9 +162,6 @@ theorem v_hat (c : K) {R : K} (hR : R ≠ 0) (z : K) : v ((z - c) / R) = v (z - 
 theorem v_hat_eq_one (c : K) {R : K} (hR : R ≠ 0) {z : K} (hz : v (z - c) = v R) : v ((z - c) / R) = 1 := by
   rw [v_hat c hR, hz, div_self ((Valuation.ne_zero_iff _).2 hR)]
 
-theorem hat_sub_hat (c : K) {R : K} (hR : R ≠ 0) (z w : K) : (z - c) / R - (w - c) / R = (z - w) / R := by
-  field_simp; ring
-
 theorem eq_one_of_prod_eq_one {s : Multiset Γ₀} (hle : ∀ x ∈ s, x ≤ 1) (hprod : s.prod = 1) :
     ∀ x ∈ s, x = 1 := by
   induction s using Multiset.induction with

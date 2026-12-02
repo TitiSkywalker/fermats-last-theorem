@@ -43,18 +43,6 @@ theorem isSeparable_of_le {E₁ E₂ : IntermediateField k L} (h : E₁ ≤ E₂
     rw [hcomp, ← aeval_def, minpoly.aeval]
   exact hmap.of_dvd (minpoly.dvd E₂ y hroot)
 
-theorem transcendental_of_le {R A : Type*} [CommRing R] [CommRing A] [Algebra R A]
-    {S₁ S₂ : Subalgebra R A} (h : S₁ ≤ S₂) {t : A} (ht : Transcendental S₂ t) :
-    Transcendental S₁ t := by
-  rintro ⟨p, hp0, hp⟩
-  apply ht
-  refine ⟨p.map (Subalgebra.inclusion h).toRingHom, ?_, ?_⟩
-  · exact (Polynomial.map_ne_zero_iff (Subalgebra.inclusion_injective h)).mpr hp0
-  · rw [aeval_def, eval₂_map]
-    have hcomp : (algebraMap S₂ A).comp (Subalgebra.inclusion h).toRingHom = algebraMap S₁ A := by
-      ext r; rfl
-    rw [hcomp, ← aeval_def, hp]
-
 theorem transcendental_of_le' {E₁ E₂ : IntermediateField k L} (h : E₁ ≤ E₂) {t : L}
     (ht : Transcendental E₂ t) : Transcendental E₁ t := by
   rintro ⟨p, hp0, hp⟩

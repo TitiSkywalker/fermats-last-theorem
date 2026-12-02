@@ -33,30 +33,7 @@ private noncomputable def _root_.ResidualGaloisRep.Equiv.baseChange' (k' : Type)
 
 end Equiv
 p2m_export "ResidualGaloisRep" "Equiv.baseChange'"
-theorem IsIrreducible.of_equiv' {ρ₁ ρ₂ : ResidualGaloisRep k} (e : Equiv ρ₁ ρ₂)
-    (h : ρ₁.IsIrreducible) : ρ₂.IsIrreducible := by
-  intro W hW
-  have hW' : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
-      ∀ x ∈ W.comap e.toLinearEquiv.toLinearMap,
-        ρ₁.ρ σ x ∈ W.comap e.toLinearEquiv.toLinearMap := by
-    intro σ x hx
-    simp only [Submodule.mem_comap, LinearEquiv.coe_coe] at hx ⊢
-    rw [e.map_apply]
-    exact hW σ _ hx
-  have hWeq : W = (W.comap e.toLinearEquiv.toLinearMap).map e.toLinearEquiv.toLinearMap :=
-    (Submodule.map_comap_eq_of_surjective e.toLinearEquiv.surjective W).symm
-  rcases h _ hW' with h0 | h1
-  · left
-    rw [hWeq, h0, Submodule.map_bot]
-  · right
-    rw [hWeq, h1, Submodule.map_top, LinearEquiv.range]
-
 namespace IsAbsolutelyIrreducible p2m_export "ResidualGaloisRep.IsAbsolutelyIrreducible" "baseChangeAlong" end IsAbsolutelyIrreducible
-p2m_open_scoped "ResidualGaloisRep.IsAbsolutelyIrreducible" in
-theorem IsAbsolutelyIrreducible.of_isEquiv' {ρ₁ ρ₂ : ResidualGaloisRep k} (he : ρ₁.IsEquiv ρ₂)
-    (h : ρ₁.IsAbsolutelyIrreducible) : ρ₂.IsAbsolutelyIrreducible :=
-  IsIrreducible.of_equiv' (he.some.baseChange' (AlgebraicClosure k)) h
-
 end ResidualGaloisRep
 
 namespace GaloisRepAdic

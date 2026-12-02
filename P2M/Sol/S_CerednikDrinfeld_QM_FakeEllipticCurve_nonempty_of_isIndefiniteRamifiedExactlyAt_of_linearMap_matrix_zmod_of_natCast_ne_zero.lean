@@ -105,10 +105,6 @@ theorem ρ_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]) �
   apply Subtype.ext
   simp only [mapPt_coe, E.act_mul x y h, Category.assoc]
 
-theorem ρ_congr {x y : ↥Λ} (h : (x : ℍ[ℚ, a, b]) = (y : ℍ[ℚ, a, b])) (P : Pt E t) : ρ x P = ρ y P := by
-  have : x = y := Subtype.ext h
-  rw [this]
-
 theorem eq_nsmul_of_coe_eq_smul {n : ℕ} {x y : ↥Λ} (h : (x : ℍ[ℚ, a, b]) = (n : ℚ) • (y : ℍ[ℚ, a, b])) :
     x = n • y :=
   Subtype.ext (by rw [h, Submodule.coe_smul_of_tower, Nat.cast_smul_eq_nsmul])
@@ -201,9 +197,6 @@ variable (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f)
 
 def W (i : ZMod N × ZMod N) : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f :=
   (ρ (lift φ hφ_surj i) (⟨P⟩ : Pt E (𝟙 _))).val
-
-theorem W_eq (i : ZMod N × ZMod N) :
-    W φ hφ_surj P i = pushPt (E.act (lift φ hφ_surj i)) (E.act_over _) P := rfl
 
 include hφ_ker in
 

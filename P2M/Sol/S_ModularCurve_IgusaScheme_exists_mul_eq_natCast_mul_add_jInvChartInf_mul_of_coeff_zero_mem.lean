@@ -74,10 +74,6 @@ theorem coeff_zero_mul {f g : Λ} (hf : f ∈ 𝒪) (hg : g ∈ 𝒪) :
   have := map_mul ρ ⟨f, hf⟩ ⟨g, hg⟩
   simpa using this
 
-theorem coeff_zero_pow {f : Λ} (hf : f ∈ 𝒪) (n : ℕ) : (f ^ n).coeff 0 = f.coeff 0 ^ n := by
-  have := map_pow ρ ⟨f, hf⟩ n
-  simpa using this
-
 theorem inv_mem_𝒪_and_coeff {f : Λ} (hf : f ∈ 𝒪) (h0 : f.coeff 0 ≠ 0) :
     f⁻¹ ∈ 𝒪 ∧ f⁻¹.coeff 0 = (f.coeff 0)⁻¹ := by
   obtain ⟨Φ, hΦ⟩ := exists_powerSeries_of_mem_𝒪 hf
@@ -254,10 +250,6 @@ variable (p : ℕ) [hp : Fact p.Prime]
 
 def uΛ : Λ := jq⁻¹
 
-theorem uΛ_ne_zero : uΛ ≠ 0 := inv_ne_zero jq_ne_zero
-
-theorem uΛ_mul_jq : uΛ * jq = 1 := inv_mul_cancel₀ jq_ne_zero
-
 abbrev A0 : Subalgebra (Zp p) Λ := Algebra.adjoin (Zp p) {uΛ}
 
 def IsIntB (x : Λ) : Prop := IsIntegral ↥(A0 p) x
@@ -288,10 +280,6 @@ theorem aeval_uΛ_mem_A0 (f : (Zp p)[X]) : aeval uΛ f ∈ A0 p :=
   Polynomial.aeval_mem_adjoin_singleton _ _
 
 theorem isIntB_aeval_uΛ (f : (Zp p)[X]) : IsIntB p (aeval uΛ f) := isIntB_of_mem_A0 p (aeval_uΛ_mem_A0 p f)
-
-theorem intCast_ne_zero_Λ {D : ℤ} (hD : D ≠ 0) : (D : Λ) ≠ 0 := by
-  rw [show (D : Λ) = algebraMap ℚ Λ (D : ℚ) by rw [map_intCast]]
-  exact (_root_.map_ne_zero _).mpr (by exact_mod_cast hD)
 
 theorem coe_ratHom_eq (K : IntermediateField ℚ Λ) (f : ℚ →+* ↥K) (q : ℚ) :
     ((f q : ↥K) : Λ) = algebraMap ℚ Λ q := by
@@ -522,13 +510,6 @@ end GoodDef
 section Typed
 
 variable (p : ℕ) [hp : Fact p.Prime] (K : IntermediateField ℚ Λ)
-
-theorem coe_algebraMap_ZpK (r : Zp p) :
-    ((algebraMap (Zp p) ↥K r : ↥K) : Λ) = algebraMap (Zp p) Λ r := by
-  first
-    | (change ((algebraMap ℚ ↥K (r : ℚ) : ↥K) : Λ) = algebraMap ℚ Λ (r : ℚ); exact coe_ratHom_eq K _ _)
-    | exact (IsScalarTower.algebraMap_apply (Zp p) ↥K Λ r).symm
-    | (rw [algebraMap_Zp_eq, IsScalarTower.algebraMap_apply (Zp p) ℚ ↥K r]; exact coe_ratHom_eq K _ _)
 
 def BK : Subalgebra (Zp p) Λ where
   carrier := {x | x ∈ K ∧ IsIntB p x}

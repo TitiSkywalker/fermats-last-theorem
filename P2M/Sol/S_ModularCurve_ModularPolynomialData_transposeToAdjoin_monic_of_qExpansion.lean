@@ -586,21 +586,6 @@ private theorem toAdjoin_eq_map_evalAtJAdj {N : ℕ} [NeZero N]
     data.toAdjoin = (data.Φ.map evalAtJAdj).map (algebraMap adjoinJq ℚ⟮jq⟯) := by
   rw [ModularPolynomialData.toAdjoin, Polynomial.map_map, algebraMap_comp_evalAtJAdj]
 
-theorem phiIrreducible_of_splits
-    (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) (hζ : IsPrimitiveRoot (ζ : K) ℓ)
-    (data : ModularPolynomialData ℓ)
-    (hsplit : data.Φ.map (((coeffEmb K).comp (qExpand ℚ ℓ)).comp evalAtJ)
-      = phiProd ℓ (conj ℓ ζ)) : PhiIrreducible data := by
-  rw [coeffEmb_comp_qExpand_comp_evalAtJ K ℓ] at hsplit
-  have hsplit' : (data.Φ.map evalAtJAdj).map (adjoinEmbedT K ℓ)
-      = phiProd ℓ (conj ℓ ζ) := by
-    rw [Polynomial.map_map, adjoinEmbedT_comp_evalAtJAdj]
-    exact hsplit
-  show Irreducible data.toAdjoin
-  rw [toAdjoin_eq_map_evalAtJAdj]
-  exact ((data.monic.map evalAtJAdj).irreducible_iff_irreducible_map_fraction_map).mp
-    (irreducible_map_evalAtJAdj_of_splits ℓ ζ hpos hζ data hsplit')
-
 end Irreducibility
 
 end PhiGen
@@ -838,41 +823,6 @@ p2m_open "ModularCurve.PhiGen"
 section Swap
 
 variable {K : Type*} [Field K] [Algebra ℚ K] (ℓ : ℕ) [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ)
-
-theorem eval_swap_eq_zero_of_splits (data : ModularPolynomialData ℓ)
-    (hsplit : data.Φ.map (((coeffEmb K).comp (qExpand ℚ ℓ)).comp evalAtJ)
-      = phiProd ℓ (conj ℓ ζ)) :
-    data.Φ.eval₂ (evalAtJqN ℓ) jq = 0 := by
-  rw [coeffEmb_comp_qExpand_comp_evalAtJ K ℓ] at hsplit
-  have h1 : data.Φ.eval₂ ((qEmbedT K ℓ).comp evalAtJ) (coeffEmb K jq) = 0 := by
-    rw [← Polynomial.eval_map, hsplit, ← conj_succ_zero K ℓ ζ, phiProd,
-      Polynomial.eval_prod]
-    exact Finset.prod_eq_zero (Finset.mem_univ ((0 : Fin ℓ).succ)) (by simp)
-  have h2 : data.Φ.eval₂ ((qExpand K ℓ).comp ((qEmbedT K ℓ).comp evalAtJ))
-      (qExpand K ℓ (coeffEmb K jq)) = 0 := by
-    have h := congrArg (qExpand K ℓ) h1
-    rwa [Polynomial.hom_eval₂, map_zero] at h
-  apply qEmbedT_injective K ℓ
-  rw [map_zero, Polynomial.hom_eval₂, qEmbedT_jq]
-  have hhom : (qEmbedT K ℓ).comp (evalAtJqN ℓ)
-      = (qExpand K ℓ).comp ((qEmbedT K ℓ).comp evalAtJ) := by
-    refine Polynomial.ringHom_ext' (Subsingleton.elim _ _) ?_
-    show qEmbedT K ℓ (evalAtJqN ℓ Polynomial.X)
-      = qExpand K ℓ (qEmbedT K ℓ (evalAtJ Polynomial.X))
-    rw [evalAtJqN_X, evalAtJ_X, qEmbedT_jq, qEmbedT_jqN K ℓ ζ, conj_zero, qExpand_qExpand]
-  rw [hhom]
-  exact h2
-
-theorem evalSymm_of_splits
-    (hpos : ∀ n : ℕ, (1 : ℚ) ≤ jq.coeff (n : ℤ)) (hζ : IsPrimitiveRoot (ζ : K) ℓ)
-    (data : ModularPolynomialData ℓ)
-    (hsplit : data.Φ.map (((coeffEmb K).comp (qExpand ℚ ℓ)).comp evalAtJ)
-      = phiProd ℓ (conj ℓ ζ))
-    (hTmonic : ((swapBivar data.Φ).map evalAtJGen).Monic)
-    (hTdeg : ((swapBivar data.Φ).map evalAtJGen).natDegree ≤ dedekindPsi ℓ) :
-    EvalSymm data.Φ :=
-  data.evalSymm_of_irreducible (phiIrreducible_of_splits ℓ ζ hpos hζ data hsplit)
-    (eval_swap_eq_zero_of_splits ℓ ζ data hsplit) hTmonic hTdeg
 
 end Swap
 

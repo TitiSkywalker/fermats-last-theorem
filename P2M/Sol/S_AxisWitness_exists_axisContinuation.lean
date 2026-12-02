@@ -37,12 +37,6 @@ section Unipotent
 
 variable {A : Type*} [CommRing A]
 
-theorem unipotentGL2_inv (x : A) : (unipotentGL2 x)⁻¹ = unipotentGL2 (-x) :=
-  inv_eq_of_mul_eq_one_right (by rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero])
-
-theorem borel_entry (b : GL (Fin 2) A) (hb : b ∈ borelSubgroup A) :
-    (b : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 := hb
-
 end Unipotent
 
 section Bruhat
@@ -294,10 +288,6 @@ section Intertwining
 
 variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
   [IsFractionRing R K]
-
-theorem unipotentGL2_inv {A : Type*} [CommRing A] (x : A) :
-    (unipotentGL2 x)⁻¹ = unipotentGL2 (-x) :=
-  inv_eq_of_mul_eq_one_right (by rw [← unipotentGL2_add, add_neg_cancel, unipotentGL2_zero])
 
 theorem gl2Weyl_mul_gl2Weyl {A : Type*} [Field A] : (gl2Weyl : GL (Fin 2) A) * gl2Weyl = 1 := by
   conv_lhs => rw [← gl2Weyl_inv (K := A)]

@@ -45,22 +45,6 @@ theorem measurable_density [IsTopologicalGroup G] [SecondCountableTopology G] [B
   unfold HaarQuotient.density
   exact hw.div h2.lintegral_prod_right'
 
-theorem integrable_withDensity_of_lintegral_lt_top [IsTopologicalGroup G] [SecondCountableTopology G]
-    [BorelSpace G] {E : Type*} [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
-    [SecondCountableTopology E]
-    (μ : Measure G) (H : Subgroup G) (μH : Measure H) [SFinite μH]
-    (Φ : G → E) (hΦ : Measurable Φ)
-    (hfin : ∫⁻ g, (‖Φ g‖ₑ) * HaarQuotient.density H μH g ∂μ < ∞) :
-    Integrable Φ (μ.withDensity (HaarQuotient.density H μH)) := by
-  have hD := measurable_density H μH
-  refine ⟨(hΦ.aestronglyMeasurable).mono_ac (withDensity_absolutelyContinuous μ _), ?_⟩
-  rw [HasFiniteIntegral, lintegral_withDensity_eq_lintegral_mul₀ hD.aemeasurable hΦ.enorm.aemeasurable]
-  calc ∫⁻ g, (HaarQuotient.density H μH * fun g => ‖Φ g‖ₑ) g ∂μ
-      = ∫⁻ g, ‖Φ g‖ₑ * HaarQuotient.density H μH g ∂μ := by
-        refine lintegral_congr fun g => ?_
-        rw [Pi.mul_apply, mul_comm]
-    _ < ∞ := hfin
-
 end Density
 
 section LocalField
@@ -319,21 +303,6 @@ theorem shellRep_eq_diagU (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) 
       diagU v (piUnit hπ ^ (dn.2 + dn.1)) (piUnit hπ ^ dn.2) := by
   rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, zpow_add, mul_one]
 
-theorem shellRep_eq_diagZ_mul (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 =
-      diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 := by
-  rw [scalarPi_eq_diagU hπ, diagZ_eq_diagU hπ, diagU_zpow, diagU_mul, diagU_mul, mul_one, one_mul, mul_comm]
-
-theorem scalarPi_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ) := by
-  refine Units.ext ?_
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [scalarPi, piUnit, Matrix.GeneralLinearGroup.scalar, Matrix.diagonal]
-
-theorem scalarPi_zpow_eq_scalar (hπ : algebraMap (O) (F) ϖ ≠ 0) (n : ℤ) :
-    scalarPi (algebraMap (O) (F) ϖ) hπ ^ n = Matrix.GeneralLinearGroup.scalar (Fin 2) (piUnit hπ ^ n) := by
-  rw [scalarPi_eq_scalar hπ, map_zpow]
-
 theorem shell_mul_apply_one (hπ : algebraMap (O) (F) ϖ ≠ 0) (dn : ℤ × ℤ) (k : G) (j : Fin 2) :
     ((scalarPi (algebraMap (O) (F) ϖ) hπ ^ dn.2 * diagZ (algebraMap (O) (F) ϖ) hπ dn.1 * k : G) : Mat) 1 j =
       (algebraMap (O) (F) ϖ) ^ dn.2 * (k : Mat) 1 j := by
@@ -440,11 +409,6 @@ theorem isClosed_unip : IsClosed ((unip v : Subgroup G) : Set G) := by
     (Units.continuous_val).matrix_elem i j
   exact ((isClosed_singleton.preimage (hc 0 0)).inter
     ((isClosed_singleton.preimage (hc 1 0)).inter (isClosed_singleton.preimage (hc 1 1))))
-
-theorem unipotent_eq_unipotentGL2 (x : F) : UnramifiedWhittaker.unipotent x = (unipotentGL2 x : G) := by
-  refine Units.ext ?_
-  rw [unipotentGL2_coe]
-  simp [UnramifiedWhittaker.unipotent]
 
 theorem det_unipotentGL2 (x : F) : Matrix.GeneralLinearGroup.det (unipotentGL2 x : G) = 1 := by
   refine Units.ext ?_
@@ -576,17 +540,6 @@ theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
       simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
       first | exact continuous_const | exact hci _ _
 
-theorem continuous_of_rightInvariant {H : Type*} [Group H] [TopologicalSpace H] [ContinuousMul H]
-    {α : Type*} [TopologicalSpace α]
-    {f : H → α} {U : Subgroup H} (hU : IsOpen (U : Set H)) (hf : ∀ k ∈ U, ∀ g : H, f (g * k) = f g) :
-    Continuous f := by
-  refine (IsLocallyConstant.iff_exists_open f).mpr (fun x => ?_) |>.continuous
-  refine ⟨(fun h => x⁻¹ * h) ⁻¹' (U : Set H), hU.preimage (continuous_const.mul continuous_id), ?_, ?_⟩
-  · simp
-  · intro y hy
-    have := hf (x⁻¹ * y) hy x
-    rwa [mul_inv_cancel_left] at this
-
 end Topology
 
 section Integrand
@@ -637,8 +590,6 @@ end Integrand
 section RealBounds
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
-
-theorem qR_eq_natCast : qR v = (Ideal.absNorm v.asIdeal : ℝ) := NNReal.coe_natCast _
 
 theorem one_le_qR : 1 ≤ qR v := (one_lt_qR v).le
 
@@ -778,13 +729,6 @@ theorem shellMajorant_of_le (t : ℕ) (A' σ ρ : ℝ) {m₀ : ℤ} {dn : ℤ ×
 def shellPointwise (v : HeightOneSpectrum (𝓞 ℚ)) (t : ℕ) (C Cβ A' σ ρ : ℝ) (m₀ : ℤ) (dn : ℤ × ℤ) : ℝ :=
   |C| * Cβ * (qR v ^ ((t : ℤ) * (dn.1 + dn.2)) * (ρ ^ dn.2 * qR v ^ (A' * ((dn.1 : ℝ) - m₀))) *
     qR v ^ ((-(2 * (dn.2 : ℝ) + dn.1)) * (σ - 1 / 2)))
-
-theorem shellPointwise_nonneg (t : ℕ) (C : ℝ) {Cβ : ℝ} (hCβ : 0 ≤ Cβ) (A' σ : ℝ) {ρ : ℝ} (hρ : 0 < ρ) (m₀ : ℤ)
-    (dn : ℤ × ℤ) : 0 ≤ shellPointwise v t C Cβ A' σ ρ m₀ dn := by
-  have hq := (qR_pos v).le
-  unfold shellPointwise
-  exact mul_nonneg (mul_nonneg (abs_nonneg C) hCβ) (mul_nonneg (mul_nonneg (zpow_nonneg hq _)
-    (mul_nonneg (zpow_nonneg hρ.le _) (Real.rpow_nonneg hq _))) (Real.rpow_nonneg hq _))
 
 theorem shell_algebra (t : ℕ) (A' σ ρ : ℝ) (m₀ : ℤ) (dn : ℤ × ℤ) :
     qR v ^ dn.1 * (qR v ^ ((t : ℤ) * (dn.1 + dn.2)) *

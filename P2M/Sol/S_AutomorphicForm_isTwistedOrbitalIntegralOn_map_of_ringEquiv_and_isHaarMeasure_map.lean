@@ -99,17 +99,6 @@ def matEquiv (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm) :
 def glEquiv (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm) : GL (Fin 2) R ≃ₜ* GL (Fin 2) S :=
   Units.mapContinuousMulEquiv (matEquiv e he he')
 
-omit [IsTopologicalRing R] [IsTopologicalRing S] in
-theorem glEquiv_apply (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm) (g : GL (Fin 2) R) :
-    glEquiv e he he' g = Matrix.GeneralLinearGroup.map e.toRingHom g := by
-  ext i j
-  rfl
-
-omit [IsTopologicalRing R] [IsTopologicalRing S] in
-theorem coe_glEquiv (e : R ≃+* S) (he : Continuous e) (he' : Continuous e.symm) :
-    (⇑(glEquiv e he he') : GL (Fin 2) R → GL (Fin 2) S) = Matrix.GeneralLinearGroup.map e.toRingHom :=
-  funext (glEquiv_apply e he he')
-
 omit [TopologicalSpace R] [IsTopologicalRing R] [TopologicalSpace S] [IsTopologicalRing S] in
 theorem map_symm_map (e : R ≃+* S) (g : GL (Fin 2) R) :
     Matrix.GeneralLinearGroup.map e.symm.toRingHom (Matrix.GeneralLinearGroup.map e.toRingHom g) = g := by

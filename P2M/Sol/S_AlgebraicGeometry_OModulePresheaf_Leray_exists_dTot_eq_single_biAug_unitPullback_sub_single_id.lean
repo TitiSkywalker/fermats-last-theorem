@@ -94,11 +94,6 @@ theorem oface_cat_last {a : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx 0) (hm : a + 0
   rw [oface_apply, Fin.succAbove_last, cat_apply_lt _ _ _ _ _ _ _ _ (by simp only [Fin.val_castSucc]; omega)]
   rfl
 
-theorem cat_castSucc {a : ℕ} (σ : 𝔓.Idx a) (τ : 𝒲.Idx 0) (hm : a + 0 + 2 = a + 2) (k : Fin (a + 1)) :
-    cat 𝔓 𝒲 lam σ τ (a + 2) hm (Fin.castSucc k) = σ.1 k := by
-  rw [cat_apply_lt _ _ _ _ _ _ _ _ (by simp only [Fin.val_castSucc]; omega)]
-  rfl
-
 end KDCat
 
 open AlgebraicGeometry.OModulePresheaf AlgebraicGeometry.OModulePresheaf.Leray AlgebraicGeometry.Scheme.OrderedAffineCover KDCat

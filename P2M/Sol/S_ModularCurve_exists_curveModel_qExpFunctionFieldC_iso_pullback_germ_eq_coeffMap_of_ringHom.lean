@@ -71,8 +71,6 @@ def R : Subalgebra k K' where
     refine Submodule.smul_mem _ c (Submodule.subset_span ⟨1, ?_⟩)
     rw [map_one]
 
-theorem mem_R_iff (a : K') : a ∈ R k Ψ ↔ a ∈ Submodule.span k (Set.range Ψ) := Iff.rfl
-
 theorem apply_mem_R (y : E₀) : Ψ y ∈ R k Ψ := Submodule.subset_span ⟨y, rfl⟩
 
 theorem adjoin_le_R : Algebra.adjoin k (Set.range Ψ) ≤ R k Ψ :=
@@ -205,8 +203,6 @@ def Tequiv : R k Ψ ≃ₗ[k] R k Ψ' :=
 def TA : R k Ψ ≃ₐ[k] R k Ψ' :=
   AlgEquiv.ofLinearEquiv (Tequiv k ι Ψ hΨ b hli Ψ' hΨ' hli') (T_one k ι Ψ hΨ b hli Ψ' hΨ')
     (T_mul k ι Ψ hΨ b hli Ψ' hΨ')
-
-theorem TA_apply (r : R k Ψ) : TA k ι Ψ hΨ b hli Ψ' hΨ' hli' r = T k ι Ψ hΨ b hli Ψ' r := rfl
 
 theorem TA_ΨR (y : E₀) : TA k ι Ψ hΨ b hli Ψ' hΨ' hli' (ΨR k Ψ y) = ΨR k Ψ' y :=
   T_ΨR k ι Ψ hΨ b hli Ψ' hΨ' y

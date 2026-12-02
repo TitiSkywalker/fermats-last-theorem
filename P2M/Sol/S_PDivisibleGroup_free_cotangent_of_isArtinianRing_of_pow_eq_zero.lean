@@ -66,8 +66,6 @@ theorem Iinf_le_pow (j : ℕ) : Iinf ε ≤ RingHom.ker ε ^ j := iInf_le _ j
 theorem Iinf_le_ker : Iinf ε ≤ RingHom.ker ε := by
   simpa only [pow_one] using Iinf_le_pow ε 1
 
-theorem ε_surjective : Surjective ε := fun r => ⟨algebraMap R A r, ε.commutes r⟩
-
 abbrev Q : Type _ := A ⧸ Iinf ε
 
 def εQ : Q ε →ₐ[R] R :=
@@ -231,8 +229,6 @@ variable {R : Type} [CommRing R] [IsArtinianRing R] [IsLocalRing R] {p h : ℕ}
   (G : PDivisibleGroup R p h)
 
 abbrev εA (w : ℕ) : G.level w →ₐ[R] R := counitAlgHom R (G.level w)
-
-theorem ker_εA (w : ℕ) : RingHom.ker (εA G w) = G.augIdeal w := rfl
 
 abbrev QG (w : ℕ) : Type := Q (εA G w)
 

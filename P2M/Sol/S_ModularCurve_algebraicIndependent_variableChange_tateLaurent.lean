@@ -141,10 +141,6 @@ theorem isUnit_JJV : IsUnit (xv κ 0) ∧ IsUnit (xv κ 0 - 1728) ∧ IsUnit (xv
   rw [map_mul, map_mul, map_sub, map_ofNat, IsUnit.mul_iff, IsUnit.mul_iff] at h
   exact ⟨h.1.1, h.1.2, h.2⟩
 
-theorem isUnit_J : IsUnit (xv κ 0) := (isUnit_JJV κ).1
-
-theorem isUnit_J_sub : IsUnit (xv κ 0 - 1728) := (isUnit_JJV κ).2.1
-
 theorem isUnit_V : IsUnit (xv κ 1) := (isUnit_JJV κ).2.2
 
 def Cfam : VariableChange (Λ₅ κ) := ⟨(isUnit_V κ).unit, xv κ 2, xv κ 3, xv κ 4⟩

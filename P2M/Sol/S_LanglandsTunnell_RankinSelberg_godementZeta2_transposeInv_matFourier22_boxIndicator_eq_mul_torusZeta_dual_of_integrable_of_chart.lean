@@ -91,14 +91,6 @@ theorem v_eq_one_of_v_sub_one_le {a : F} {M : ℤ} (hM : 1 ≤ M) (h : Valued.v 
   have := Valuation.map_one_add_of_lt (Valued.v : Valuation F _) hlt
   rwa [add_sub_cancel] at this
 
-theorem exp_neg_le_one {M : ℤ} (hM : 0 ≤ M) : WithZero.exp (-M) ≤ (1 : WithZero (Multiplicative ℤ)) := by
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]; omega
-
-theorem mem_integers_of_v_le {x : F} {M : ℤ} (hM : 0 ≤ M) (h : Valued.v x ≤ WithZero.exp (-M)) : x ∈ (O) :=
-  (HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 (le_trans h (exp_neg_le_one hM))
-
-theorem unipotentGL2_eq_unipotent (x : F) : (unipotentGL2 x : G) = unipotent x := Units.ext rfl
-
 theorem coe_chart (x : F) (a₁ a₂ : Fˣ) (y : F) :
     ((unipotentGL2 x * diagUnits2 a₁ a₂ * lowerUnipotentGL2 y : G) : M2) =
       !![(a₁ : F) + x * (a₂ : F) * y, x * (a₂ : F); (a₂ : F) * y, (a₂ : F)] := by
@@ -116,14 +108,6 @@ theorem diagOne_coe (a : Fˣ) : ((diagOne a : G) : M2) = !![(a : F), 0; 0, 1] :=
   ext i j
   rw [AdelicLevel.diagOne_coe_apply]
   fin_cases i <;> fin_cases j <;> simp
-
-theorem chart_eq (x : F) (a₁ a₂ : Fˣ) (y : F) :
-    (unipotentGL2 x * diagUnits2 a₁ a₂ * lowerUnipotentGL2 y : G) = unipotent x * (diagOne a₁ * (diagUnits2 1 a₂ * lowerUnipotentGL2 y)) := by
-  have hd : (diagUnits2 a₁ a₂ : G) = diagOne a₁ * diagUnits2 1 a₂ := by
-    apply Units.ext
-    rw [Units.val_mul, coe_diagUnits2, coe_diagUnits2, diagOne_coe, Units.val_one]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  rw [unipotentGL2_eq_unipotent, hd]; simp only [mul_assoc]
 
 theorem coe_unipotent (x : F) : ((unipotent x : G) : M2) = !![(1 : F), x; 0, 1] := rfl
 
@@ -188,8 +172,6 @@ scoped instance : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (HeightOneSpec
 scoped instance secondCountableTopology_GL : SecondCountableTopology G :=
   Units.isEmbedding_embedProduct.isInducing.secondCountableTopology
 
-theorem measurable_unitsVal : Measurable (Units.val : Fˣ → F) := comap_measurable Units.val
-
 scoped instance borelSpace_units : BorelSpace (HeightOneSpectrum.adicCompletion ℚ p)ˣ :=
   ⟨by
     rw [(Units.isEmbedding_val₀ (G₀ := HeightOneSpectrum.adicCompletion ℚ p)).isInducing.eq_induced, borel_comap,
@@ -252,14 +234,6 @@ theorem isClosed_vball (γ : WithZero (Multiplicative ℤ)) : IsClosed {x : F | 
 theorem measurableSet_vball (γ : WithZero (Multiplicative ℤ)) : MeasurableSet {x : F | Valued.v x ≤ γ} :=
   (isClosed_vball p γ).measurableSet
 
-theorem isCompact_integers : IsCompact ((HeightOneSpectrum.adicCompletionIntegers ℚ p : Set F)) := by
-  rw [← LanglandsTunnell.TateLocal.coe_integersPositiveCompacts]
-  exact (LanglandsTunnell.TateLocal.integersPositiveCompacts ℚ p).isCompact
-
-theorem vball_lt_top {M : ℤ} (hM : 0 ≤ M) : (selfDualHaarAt ℚ p) {x : F | Valued.v x ≤ WithZero.exp (-M)} < ⊤ := by
-  refine lt_of_le_of_lt (measure_mono ?_) (isCompact_integers p).measure_lt_top
-  intro x hx; exact mem_integers_of_v_le p hM hx
-
 theorem vball_pos (M : ℤ) : 0 < (selfDualHaarAt ℚ p) {x : F | Valued.v x ≤ WithZero.exp (-M)} :=
   (isOpen_vball p _).measure_pos _ ⟨0, by simp⟩
 
@@ -268,41 +242,6 @@ theorem isOpen_prinUnits (M : ℤ) : IsOpen {a : Fˣ | Valued.v ((a : F) - 1) �
 
 theorem measurableSet_prinUnits (M : ℤ) : MeasurableSet {a : Fˣ | Valued.v ((a : F) - 1) ≤ WithZero.exp (-M)} :=
   (isOpen_prinUnits p M).measurableSet
-
-theorem isCompact_units_sphere : IsCompact {u : Fˣ | Valued.v (u : F) = 1} := by
-  have hS : IsCompact {x : F | Valued.v x = 1} := by
-    refine (isCompact_integers p).of_isClosed_subset ?_ (fun x hx => by
-      rw [SetLike.mem_coe, HeightOneSpectrum.mem_adicCompletionIntegers]; exact le_of_eq hx)
-    have : {x : F | Valued.v x = 1} = {x : F | Valued.v x ≤ 1} ∩ {x : F | Valued.v x ≤ WithZero.exp (-1 : ℤ)}ᶜ := by
-      ext x
-      simp only [Set.mem_inter_iff, Set.mem_setOf_eq, Set.mem_compl_iff, not_le]
-      constructor
-      · intro h; rw [h]; refine ⟨le_rfl, ?_⟩
-        rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-      · rintro ⟨h1, h2⟩
-        by_cases hx : (Valued.v x : WithZero (Multiplicative ℤ)) = 0
-        · rw [hx] at h2; exact absurd h2 (not_lt.2 zero_le')
-        · rw [← WithZero.exp_log hx] at h1 h2 ⊢
-          rw [← WithZero.exp_zero, WithZero.exp_le_exp] at h1
-          rw [WithZero.exp_lt_exp] at h2
-          rw [← WithZero.exp_zero]; congr 1; omega
-    rw [this]
-    exact (isClosed_vball p 1).inter (isOpen_vball p _).isClosed_compl
-  have himage : Units.val '' {u : Fˣ | Valued.v (u : F) = 1} = {x : F | Valued.v x = 1} := by
-    ext x
-    constructor
-    · rintro ⟨u, hu, rfl⟩; exact hu
-    · intro hx
-      have hx' : Valued.v x = 1 := hx
-      have hx0 : x ≠ 0 := by intro h; rw [h, Valuation.map_zero] at hx'; exact zero_ne_one hx'
-      exact ⟨Units.mk0 x hx0, hx, rfl⟩
-  rw [(Units.isEmbedding_val₀ (G₀ := HeightOneSpectrum.adicCompletion ℚ p)).isCompact_iff, himage]
-  exact hS
-
-theorem prinUnits_lt_top {M : ℤ} (hM : 1 ≤ M) :
-    (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) : Measure Fˣ) {a : Fˣ | Valued.v ((a : F) - 1) ≤ WithZero.exp (-M)} < ⊤ := by
-  refine lt_of_le_of_lt (measure_mono ?_) (isCompact_units_sphere p).measure_lt_top
-  intro a ha; exact v_eq_one_of_v_sub_one_le p hM ha
 
 theorem prinUnits_pos (M : ℤ) :
     0 < (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) : Measure Fˣ) {a : Fˣ | Valued.v ((a : F) - 1) ≤ WithZero.exp (-M)} :=
@@ -322,12 +261,6 @@ theorem continuous_of_open_stabilizer (f : G → ℂ) (U : Subgroup G) (hUo : Is
     show f (g * k) ∈ s
     rw [hU k hk g]; exact hg
   · exact (Homeomorph.mulLeft g).isOpenMap _ hUo
-
-theorem continuous_modulusR_det : Continuous fun g : G => ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ)) := by
-  have : (fun g : G => ((modulus ((Matrix.GeneralLinearGroup.det g : Fˣ) : F) : ℝ))) = fun g : G => ‖((g : G) : M2).det‖ := by
-    funext g; rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
-  rw [this]
-  exact continuous_norm.comp Units.continuous_val.matrix_det
 
 theorem measurable_dens : Measurable fun q : F × Fˣ × Fˣ × F => modulus (((q.2.1 * (q.2.2.1)⁻¹ : Fˣ)) : F) := by
   have : (fun q : F × Fˣ × Fˣ × F => modulus (((q.2.1 * (q.2.2.1)⁻¹ : Fˣ)) : F)) =
@@ -372,17 +305,6 @@ theorem continuous_diagOne : Continuous fun a : Fˣ => (diagOne a : G) := by
     fin_cases i <;> fin_cases j
     · simpa using (Units.continuous_coe_inv : Continuous fun a : Fˣ => ((a⁻¹ : Fˣ) : F))
     all_goals (simp; exact continuous_const)
-
-theorem continuous_transposeInvN : Continuous (fun g : G => transposeInvN (Fin 2) g) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · have : (Units.val ∘ fun g : G => transposeInvN (Fin 2) g) = fun g : G => Matrix.transpose (((g⁻¹ : G) : M2)) :=
-      funext fun g => coe_transposeInvN (Fin 2) g
-    rw [this]
-    exact Units.continuous_coe_inv.matrix_transpose
-  · have : (fun g : G => (((transposeInvN (Fin 2) g)⁻¹ : G) : M2)) = fun g : G => Matrix.transpose (((g : G) : M2)) :=
-      funext fun g => coe_inv_transposeInvN (Fin 2) g
-    rw [this]
-    exact Units.continuous_val.matrix_transpose
 
 end Factors
 
@@ -530,9 +452,6 @@ theorem psi_level_zero :
     (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rw [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
   exact h
-
-theorem psi_eq_one_of_v_le_one {x : F} (hx : Valued.v x ≤ 1) : ψp x = 1 :=
-  LanglandsTunnell.TateLocal.psiLocal_eq_one_of_mem_integers ℚ p x ((HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).2 hx)
 
 theorem tateFourier_indBall (m : ℤ) (y : F) :
     tateFourier ψp νa (indBall p m) y = ((Va p m : ℝ) : ℂ) * indBall p (-m) y := by

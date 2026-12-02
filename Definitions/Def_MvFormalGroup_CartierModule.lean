@@ -1030,10 +1030,6 @@ theorem verschiebung_frobenius [Φ.IsComm] [CharP R p] (f : CartierModule p Φ) 
   funext k
   exact (WittLaw.nsmulFam_self k).symm
 
-theorem frobenius_verschiebung_eq_nsmul [Φ.IsComm] [CharP R p] (f : CartierModule p Φ) :
-    frobenius (verschiebung f) = (p : ℕ) • f := by
-  rw [frobenius_verschiebung, verschiebung_frobenius]
-
 def tangent [Φ.IsComm] : CartierModule p Φ →+ (Fin d → R) where
   toFun f := fun j => coeff (Finsupp.single 0 1) (f.toPowerSeries j)
   map_zero' := by
@@ -1099,29 +1095,6 @@ theorem constantCoeff_curve (f : CartierModule p Φ) (j : Fin d) :
 theorem curve_add [Φ.IsComm] (f g : CartierModule p Φ) (j : Fin d) :
     curve (f + g) j = subst (Sum.elim (curve f) (curve g)) (Φ.toPowerSeries j) :=
   subst_subst_elim Φ f.constantCoeff_eq_zero g.constantCoeff_eq_zero hasSubst_curveFam j
-
-theorem curve_verschiebung [Φ.IsComm] [CharP R p] (f : CartierModule p Φ) (j : Fin d) :
-    curve (verschiebung f) j = PowerSeries.expand p hp.out.ne_zero (curve f j) := by
-  show subst (curveFam R) (subst (WittLaw.frobFam p R) (f.toPowerSeries j)) =
-    MvPowerSeries.expand p hp.out.ne_zero (subst (curveFam R) (f.toPowerSeries j))
-  rw [MvPowerSeries.expand, substAlgHom_apply,
-    subst_comp_subst_apply WittLaw.hasSubst_frobFam hasSubst_curveFam,
-    subst_comp_subst_apply hasSubst_curveFam (HasSubst.X_pow hp.out.ne_zero)]
-  congr 1
-  funext n
-  cases n with
-  | zero =>
-    show subst (curveFam R) (X 0 ^ p : MvPowerSeries ℕ R) =
-      subst (fun s : Unit => (X s : MvPowerSeries Unit R) ^ p) PowerSeries.X
-    rw [subst_pow hasSubst_curveFam, subst_X hasSubst_curveFam, PowerSeries.X,
-      subst_X (HasSubst.X_pow hp.out.ne_zero)]
-    rfl
-  | succ m =>
-    show subst (curveFam R) (X (m + 1) ^ p : MvPowerSeries ℕ R) =
-      subst (fun s : Unit => (X s : MvPowerSeries Unit R) ^ p) (0 : PowerSeries R)
-    rw [subst_pow hasSubst_curveFam, subst_X hasSubst_curveFam,
-      ← coe_substAlgHom (HasSubst.X_pow hp.out.ne_zero), map_zero]
-    exact zero_pow hp.out.ne_zero
 
 theorem coeff_one_curve [Φ.IsComm] (f : CartierModule p Φ) (j : Fin d) :
     PowerSeries.coeff 1 (curve f j) = tangent f j := by
@@ -1193,22 +1166,6 @@ def addLinear (p : ℕ) [Fact p.Prime] {d : ℕ} {R : Type u} [CommRing R] (v : 
 
 @[simp] theorem toPowerSeries_addLinear (v : Fin d → R) (i : Fin d) :
     (addLinear p v).toPowerSeries i = v i • (X 0 : MvPowerSeries ℕ R) := rfl
-
-theorem tangent_addLinear (v : Fin d → R) : tangent (addLinear p v) = v := by
-  classical
-  funext i
-  rw [tangent_apply, toPowerSeries_addLinear, map_smul, coeff_X, if_pos rfl, smul_eq_mul, mul_one]
-
-theorem tangent_surjective_addMv :
-    Function.Surjective (tangent : CartierModule p (addMv d R) → Fin d → R) :=
-  fun v => ⟨addLinear p v, tangent_addLinear v⟩
-
-theorem addLinear_ne_zero [Nontrivial R] {v : Fin d → R} (hv : v ≠ 0) : addLinear p v ≠ 0 := by
-  intro h
-  apply hv
-  have := tangent_addLinear (p := p) v
-  rw [h, map_zero] at this
-  exact this.symm
 
 end Examples
 

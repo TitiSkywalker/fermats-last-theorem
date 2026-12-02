@@ -38,8 +38,6 @@ local notation "k" => (ZMod p)
 
 def conj (g : Γ) (s : ↥Sg) : ↥Sg := ⟨g⁻¹ * s * g, Subgroup.Normal.conj_mem' inferInstance (s : Γ) s.2 g⟩
 
-lemma coe_conj (g : Γ) (s : ↥Sg) : ((conj Sg g s : ↥Sg) : Γ) = g⁻¹ * s * g := rfl
-
 noncomputable def Φ : (C ⊗ N : Rep.{0} k Γ) →ₗ[k] (↥Sg → N) :=
   TensorProduct.lift
     (LinearMap.mk₂ k (fun (x : C) (n : N) => fun s : ↥Sg => (e x : ↥Sg → k) s • n)

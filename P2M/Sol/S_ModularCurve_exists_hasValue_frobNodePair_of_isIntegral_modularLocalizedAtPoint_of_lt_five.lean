@@ -57,18 +57,6 @@ abbrev ev (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : ↥(R₀ q A red a 
   ⟨modularEval (1 * q) (coeffSubring A K) p,
     modularEval_mem_modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) p⟩
 
-def evHom : MvPolynomial (Fin 2) ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
-  (modularEval (1 * q) (coeffSubring A K)).codRestrict (R₀ q A red a K)
-    (modularEval_mem_modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q))
-
-theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A red a K p = ev q A red a K p := rfl
-
-def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
-  (evHom q A red a K).comp MvPolynomial.C
-
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
-
 end Defs
 
 section RedLemmas
@@ -196,10 +184,6 @@ def fracField (S : Subring LQ) : Subfield LQ where
     · refine ⟨z, y, hz, hy, ?_, ?_⟩
       · rw [← hxz]; exact mul_ne_zero hx hz0
       · rw [← hxz, ← mul_assoc, inv_mul_cancel₀ hx, one_mul]
-
-omit [Fact q.Prime] in
-theorem mem_fracField_iff (S : Subring LQ) (x : LQ) :
-    x ∈ fracField S ↔ ∃ y z : LQ, y ∈ S ∧ z ∈ S ∧ z ≠ 0 ∧ x * z = y := Iff.rfl
 
 theorem stepH_fieldOver_le : fieldOver (1 * q) K ≤ fracField (R₀ q A red a K) := by
   unfold fieldOver
@@ -624,57 +608,6 @@ noncomputable def modularEvalF (A : Subring Qb) : MvPolynomial (Fin 2) A →+* m
 
 @[scoped simp] theorem coe_modularEvalF (A : Subring Qb) (p : MvPolynomial (Fin 2) A) :
     ((modularEvalF q A p : modularFunctionFieldBar (1 * q)) : LaurentSeries Qb) = modularEval (1 * q) A p := rfl
-
-theorem modularEvalF_X0 (A : Subring Qb) : modularEvalF q A (MvPolynomial.X 0) = genJ q :=
-  Subtype.ext (by rw [coe_modularEvalF, modularEval, MvPolynomial.eval₂Hom_X', coe_genJ]; rfl)
-theorem modularEvalF_X1 (A : Subring Qb) : modularEvalF q A (MvPolynomial.X 1) = genJq q :=
-  Subtype.ext (by rw [coe_modularEvalF, modularEval, MvPolynomial.eval₂Hom_X', coe_genJq]; rfl)
-theorem modularEvalF_C (A : Subring Qb) (c : A) :
-    modularEvalF q A (MvPolynomial.C c) = algebraMap Qb (modularFunctionFieldBar (1 * q)) (c : Qb) :=
-  Subtype.ext (by rw [coe_modularEvalF, modularEval, MvPolynomial.eval₂Hom_C]; rfl)
-
-theorem frickeInvolutionBar_genJ :
-    frickeInvolutionBar (1 * q) (genJ q) = genJq q ∧ frickeInvolutionBar (1 * q) (genJq q) = genJ q := by
-  haveI : Fact (Nat.Prime (1 * q)) := ⟨by rw [one_mul]; exact Fact.out⟩
-  have hσ : IsFrickeAutFull (1 * q) (frickeInvolutionFull (1 * q)) :=
-    isFrickeAutFull_frickeInvolutionFull (1 * q) (exists_isFrickeAutFull (1 * q))
-  have h1q := hσ 1 q rfl inferInstance inferInstance
-  have hq1 := hσ q 1 (by ring) inferInstance inferInstance
-  have e1 : ∀ (h : qExpand ℚ 1 jq ∈ modularFunctionFieldFull (1 * q)) (h' : jq ∈ modularFunctionFieldFull (1 * q)),
-      (⟨qExpand ℚ 1 jq, h⟩ : modularFunctionFieldFull (1 * q)) = ⟨jq, h'⟩ :=
-    fun h h' => Subtype.ext (qExpand_one_apply _)
-  have eq : ∀ (h : qExpand ℚ q jq ∈ modularFunctionFieldFull (1 * q)) (h' : qExpand ℚ (1 * q) jq ∈ modularFunctionFieldFull (1 * q)),
-      (⟨qExpand ℚ q jq, h⟩ : modularFunctionFieldFull (1 * q)) = ⟨qExpand ℚ (1 * q) jq, h'⟩ :=
-    fun h h' => Subtype.ext (qExpand_congr (one_mul q).symm _)
-  have hjq : jq ∈ modularFunctionFieldFull (1 * q) := modularFunctionField_le_full (1 * q) (jq_mem (1 * q))
-  have hjQ : qExpand ℚ (1 * q) jq ∈ modularFunctionFieldFull (1 * q) := jqd_mem_full (1 * q) (dvd_refl (1 * q))
-  constructor
-  · apply Subtype.ext
-    refine (coe_geomAut_coeffEmb Qb (modularFunctionFieldFull (1 * q)) (frickeInvolutionFull (1 * q)) ⟨jq, hjq⟩).trans ?_
-    show coeffEmb Qb ((frickeInvolutionFull (1 * q) ⟨jq, hjq⟩ : modularFunctionFieldFull (1 * q)) : LaurentSeries ℚ)
-      = coeffEmb Qb (qExpand ℚ (1 * q) jq)
-    rw [← e1 (jqd_mem_full (1 * q) (Dvd.intro q rfl)) hjq, h1q, qExpand_congr (one_mul q) jq]
-  · apply Subtype.ext
-    refine (coe_geomAut_coeffEmb Qb (modularFunctionFieldFull (1 * q)) (frickeInvolutionFull (1 * q)) ⟨_, hjQ⟩).trans ?_
-    show coeffEmb Qb ((frickeInvolutionFull (1 * q) ⟨qExpand ℚ (1 * q) jq, hjQ⟩ : modularFunctionFieldFull (1 * q)) : LaurentSeries ℚ)
-      = coeffEmb Qb jq
-    rw [← eq (jqd_mem_full (1 * q) (Dvd.intro _ (by ring : q * 1 = 1 * q))) hjQ, hq1,
-      e1 _ hjq]
-
-theorem frickeInvolutionBar_modularEvalF (A : Subring Qb) (p : MvPolynomial (Fin 2) A) :
-    frickeInvolutionBar (1 * q) (modularEvalF q A p) = modularEvalF q A (MvPolynomial.rename (Equiv.swap 0 1) p) := by
-  have key : (frickeInvolutionBar (1 * q)).toAlgHom.toRingHom.comp (modularEvalF q A)
-      = (modularEvalF q A).comp (MvPolynomial.rename (Equiv.swap (0 : Fin 2) 1)).toRingHom := by
-    refine MvPolynomial.ringHom_ext (fun c => ?_) (fun i => ?_)
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgEquiv.coe_algHom, MvPolynomial.rename_C]
-      rw [modularEvalF_C, AlgEquiv.commutes]
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgEquiv.coe_algHom, MvPolynomial.rename_X]
-      fin_cases i
-      · show frickeInvolutionBar (1 * q) (modularEvalF q A (MvPolynomial.X 0)) = modularEvalF q A (MvPolynomial.X (Equiv.swap 0 1 0))
-        rw [Equiv.swap_apply_left, modularEvalF_X0, modularEvalF_X1]; exact (frickeInvolutionBar_genJ q).1
-      · show frickeInvolutionBar (1 * q) (modularEvalF q A (MvPolynomial.X 1)) = modularEvalF q A (MvPolynomial.X (Equiv.swap 0 1 1))
-        rw [Equiv.swap_apply_right, modularEvalF_X0, modularEvalF_X1]; exact (frickeInvolutionBar_genJ q).2
-  exact RingHom.congr_fun key p
 
 end LevelQ
 p2m_reactivate "P2MW.S_ModularCurve_exists_hasValue_frobNodePair_of_isIntegral_modularLocalizedAtPoint_of_lt_five.ModularCurve.NodeLocalized P2MW.S_ModularCurve_exists_hasValue_frobNodePair_of_isIntegral_modularLocalizedAtPoint_of_lt_five.ModularCurve"

@@ -212,14 +212,6 @@ lemma tc_nsmul (P : W.toAffine.Point) (n : ℕ) :
   | zero => rw [zero_smul, tc_zero, pow_zero]
   | succ n ih => rw [succ_nsmul, tc_add hd, ih, pow_succ]
 
-theorem eq_zero_of_prime_smul_eq_zero (hαβ : α ≠ -W.a₁ - α) {p : ℕ} [Fact p.Prime] [CharP K p]
-    (P : W.toAffine.Point) (hP : p • P = 0) : P = 0 := by
-  apply eq_zero_of_tc_eq_one hd hαβ
-  have h : tc W x₀ y₀ α P ^ p = 1 := by rw [← tc_nsmul hd, hP, tc_zero]
-
-  have : (tc W x₀ y₀ α P - 1) ^ p = 0 := by rw [sub_pow_char, h, one_pow, sub_self]
-  exact sub_eq_zero.mp (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.mp this)
-
 theorem finite_and_ncard_torsion_le (hαβ : α ≠ -W.a₁ - α) {n : ℕ} (hn : 0 < n) :
     {P : W.toAffine.Point | n • P = 0}.Finite ∧ {P : W.toAffine.Point | n • P = 0}.ncard ≤ n := by
   set S : Set W.toAffine.Point := {P | n • P = 0} with hS

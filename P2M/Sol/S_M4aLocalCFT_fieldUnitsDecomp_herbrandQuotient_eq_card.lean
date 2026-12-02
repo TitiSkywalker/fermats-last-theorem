@@ -76,10 +76,6 @@ def swap : MPair A where
   derive_norm := P.norm_derive
   norm_derive := P.derive_norm
 
-theorem tateCard₀_swap : P.swap.tateCard₀ = P.tateCard₁ := rfl
-
-theorem tateCard₁_swap : P.swap.tateCard₁ = P.tateCard₀ := rfl
-
 end MPair
 
 theorem tateQuot_mk_eq_mk {α : Type*} [CommGroup α] {K S : Subgroup α} (x y : K) :
@@ -468,9 +464,6 @@ theorem coe_unitsAct (s : A.decompositionSubgroup K) (u : Aˣ) :
 
 theorem coe_fieldUnitsAct (s : A.decompositionSubgroup K) (x : Lˣ) :
     ((fieldUnitsAct A s x : Lˣ) : L) = (s : L ≃ₐ[K] L) x := rfl
-
-theorem coe_decomp_smul (s : A.decompositionSubgroup K) (a : A) :
-    ((s • a : A) : L) = (s : L ≃ₐ[K] L) a := rfl
 
 theorem unitsAct_mul_apply (s t : A.decompositionSubgroup K) (u : Aˣ) :
     unitsAct A (s * t) u = unitsAct A s (unitsAct A t u) :=

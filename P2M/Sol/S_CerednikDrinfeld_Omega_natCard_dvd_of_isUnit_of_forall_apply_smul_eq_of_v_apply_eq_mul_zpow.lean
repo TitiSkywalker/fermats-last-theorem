@@ -28,8 +28,6 @@ def InV (r : Γ₀) : Prop := Valued.v (ι ϖ.ϖ) < r ∧ r < 1
 
 def InA (z : K) : Prop := InV ϖ (Valued.v z)
 
-theorem inA_iff (z : K) : InA ϖ z ↔ Valued.v (ι ϖ.ϖ) < Valued.v z ∧ Valued.v z < 1 := Iff.rfl
-
 theorem inA_of_mem {z : K} (hz : z ∈ stdEdgeTube ϖ) : InA ϖ z := ⟨hz.2.1, hz.2.2⟩
 
 theorem not_inV_algebraMap (hunif : IsUnif ϖ) (t : K₀) : ¬ InV ϖ (Valued.v (ι t)) := by
@@ -286,25 +284,6 @@ theorem pmoebius_mk_of_inA (hunif : IsUnif ϖ) (g : GL (Fin 2) K₀) {z : K} (hz
 
 end Dichotomy
 
-theorem v_pmoebius_eq_or_mul_eq
-    (K₀ : Type) [Field K₀] (K : Type) [Field K] [Algebra K₀ K] [DecidableEq K]
-    {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [IsAlgClosed K]
-    (ϖ : PseudoUniformizer K₀ K)
-    (hunif : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ Valued.v (algebraMap K₀ K ϖ.ϖ) ∨ 1 ≤ Valued.v (algebraMap K₀ K a))
-    (h : PGL(2, K₀)) (hh : ∀ z : K, z ∈ stdEdgeTube ϖ → pmoebius K₀ h z ∈ stdEdgeTube ϖ) :
-    (∀ z : K, z ∈ stdEdgeTube ϖ → Valued.v (pmoebius K₀ h z) = Valued.v z) ∨
-    (∀ z : K, z ∈ stdEdgeTube ϖ →
-      Valued.v (pmoebius K₀ h z) * Valued.v z = Valued.v (algebraMap K₀ K ϖ.ϖ)) := by
-  induction h using Matrix.ProjGenLinGroup.induction_on with
-  | _ g =>
-    have hg : ∀ z : K, InA ϖ z → InA ϖ (moebius K₀ K g z) := fun z hz => by
-      rw [← pmoebius_mk_of_inA ϖ hunif g hz]; exact inA_of_mem ϖ (hh z (mem_of_inA ϖ hunif hz))
-    rcases direct_or_swap ϖ hunif g hg with hd | hs
-    · left; intro z hz
-      rw [pmoebius_mk_of_inA ϖ hunif g (inA_of_mem ϖ hz)]; exact v_moebius_of_direct ϖ hd (inA_of_mem ϖ hz)
-    · right; intro z hz
-      rw [pmoebius_mk_of_inA ϖ hunif g (inA_of_mem ϖ hz)]; exact v_moebius_mul_of_swap ϖ hs (inA_of_mem ϖ hz)
-
 section DirectAnalysis
 
 variable {K₀ : Type} [Field K₀] {K : Type} [Field K] [Algebra K₀ K]
@@ -371,10 +350,6 @@ theorem v_ratio_sub_ratio_lt {g : GL (Fin 2) K₀} (hd : Direct ϖ g) {z w : K} 
       (moebius K₀ K g z / z - ι (g 0 0) / ι (g 1 1)) - (moebius K₀ K g w / w - ι (g 0 0) / ι (g 1 1)) := by ring
   rw [this]
   exact lt_of_le_of_lt (Valuation.map_sub _ _ _) (max_lt (v_ratio_sub_lt ϖ hd hz) (v_ratio_sub_lt ϖ hd hw))
-
-theorem v_ratio_eq_one {g : GL (Fin 2) K₀} (hd : Direct ϖ g) {z : K} (hz : InA ϖ z) :
-    Valued.v (moebius K₀ K g z / z) = 1 := by
-  rw [map_div₀, v_moebius_of_direct ϖ hd hz, div_self (hz.v_ne_zero ϖ)]
 
 theorem disp_sub_disp_eq (g : GL (Fin 2) K₀) {u w : K}
     (hDu : ι (g 1 0) * u + ι (g 1 1) ≠ 0) (hDw : ι (g 1 0) * w + ι (g 1 1) ≠ 0) :
@@ -1084,10 +1059,6 @@ theorem sum_range_shift {M : Type} [AddCommMonoid M] (n : ℕ) (hn : 0 < n) (g :
 theorem pow_mod_of_pow_eq_one {μ : K} {n : ℕ} (hμ : μ ^ n = 1) (a : ℕ) : μ ^ (a % n) = μ ^ a := by
   conv_rhs => rw [← Nat.mod_add_div a n, pow_add, pow_mul, hμ, one_pow, mul_one]
 
-theorem rotProd_ne_zero {μ : K} (hμ0 : μ ≠ 0) (n : ℕ) {Q : K[X]} (hQ : Q ≠ 0) : rotProd μ n Q ≠ 0 := by
-  unfold rotProd
-  exact prod_ne_zero_iff.2 fun j _ => comp_CX_ne_zero (pow_ne_zero _ hμ0) hQ
-
 theorem eval_rotProd (μ : K) (n : ℕ) (Q : K[X]) (w : K) :
     (rotProd μ n Q).eval w = ∏ j ∈ Finset.range n, Q.eval (μ ^ j * w) := by
   unfold rotProd; rw [eval_prod]; simp only [eval_comp_CX]
@@ -1196,9 +1167,6 @@ theorem exists_expand_of_isPrimitiveRoot {μ : K} {n : ℕ} (hn : 0 < n) (hμ : 
       rw [prod_eq_zero hi (by rw [hQ, zero_comp]), mul_zero]
   obtain ⟨P₁, hP₁⟩ := eq_expand_of_comp_eq hn hμ _ (rotSum_comp μ hn hμn hμ0 P Q hQ)
   exact ⟨P₁, Q₁, hP₁, hQ₁⟩
-
-theorem expand_ne_zero_iff {n : ℕ} (hn : 0 < n) (R₁ : K[X]) : Polynomial.expand K n R₁ ≠ 0 ↔ R₁ ≠ 0 := by
-  exact (Polynomial.expand_injective hn).ne_iff' (map_zero _)
 
 end TubeStab
 

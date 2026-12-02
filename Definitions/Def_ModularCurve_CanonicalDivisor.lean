@@ -81,10 +81,6 @@ theorem differentialCoeff_smul [v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
 
 def ordDifferential (ω : Ω[F⁄K]) : ℤ := v.ord (v.differentialCoeff ω)
 
-theorem gate_ordDifferential_dCoord [v.DCoordGenerates] [Nontrivial Ω[F⁄K]] :
-    v.ordDifferential v.dCoord = 0 := by
-  rw [ordDifferential, v.differentialCoeff_dCoord, v.ord_one]
-
 theorem ordDifferential_smul [v.DCoordGenerates] [Nontrivial Ω[F⁄K]]
     {c : F} (hc : c ≠ 0) {ω : Ω[F⁄K]} (hω : v.differentialCoeff ω ≠ 0) :
     v.ordDifferential (c • ω) = v.ord c + v.ordDifferential ω := by

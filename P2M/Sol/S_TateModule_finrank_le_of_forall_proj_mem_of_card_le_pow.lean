@@ -17,17 +17,6 @@ theorem proj_natCast_smul (c : ℕ) (x : TateModule p M) (n : ℕ) :
     TateModule.proj p M n ((c : ℤ_[p]) • x) = (c : ℤ) • TateModule.proj p M n x :=
   TateModule.natCast_padicInt_smul_apply c x n
 
-theorem proj_intCast_smul (d : ℤ) (x : TateModule p M) (n : ℕ) :
-    TateModule.proj p M n ((d : ℤ_[p]) • x) = d • TateModule.proj p M n x := by
-  obtain ⟨c, rfl | rfl⟩ := Int.eq_nat_or_neg d
-  · rw [Int.cast_natCast, proj_natCast_smul]
-  · rw [Int.cast_neg, Int.cast_natCast, neg_smul, map_neg, proj_natCast_smul, neg_smul]
-
-theorem proj_sum_intCast_smul {ι : Type} (s : Finset ι) (d : ι → ℤ) (x : ι → TateModule p M) (n : ℕ) :
-    TateModule.proj p M n (∑ i ∈ s, (d i : ℤ_[p]) • x i) = ∑ i ∈ s, d i • TateModule.proj p M n (x i) := by
-  rw [map_sum]
-  exact Finset.sum_congr rfl fun i _ => proj_intCast_smul (d i) (x i) n
-
 omit [Fact p.Prime] in
 theorem apply_eq_zero_of_pow_smul_apply_eq_zero (x : TateModule p M) {v k j : ℕ} (hj : j + v ≤ k)
     (h : ((p ^ v : ℕ) : ℤ) • (x : ℕ → M) k = 0) : (x : ℕ → M) j = 0 := by

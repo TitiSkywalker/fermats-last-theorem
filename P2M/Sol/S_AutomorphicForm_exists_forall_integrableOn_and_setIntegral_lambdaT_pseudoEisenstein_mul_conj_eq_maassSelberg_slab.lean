@@ -80,21 +80,6 @@ theorem continuousOn_integral_mul_conj {K : Type*} [TopologicalSpace K] [Compact
   simp only [Measure.restrict_univ] at h
   exact h
 
-theorem continuousOn_integral_mul_conj' {K : Type*} [TopologicalSpace K] [CompactSpace K]
-    [MeasurableSpace K] [BorelSpace K] (mK : Measure K) [IsFiniteMeasure mK]
-    {O : Set ℂ} (hO : IsOpen O) (Φ : ℂ → K → ℂ)
-    (hΦ : ContinuousOn (fun p : ℂ × K => Φ p.1 p.2) (O ×ˢ Set.univ)) (X : K → ℂ) (hX : Continuous X) :
-    ContinuousOn (fun z => ∫ k, X k * conj (Φ z k) ∂mK) O := by
-  haveI : LocallyCompactSpace O := hO.locallyCompactSpace
-  have h1 : Continuous fun p : O × K => Φ (p.1 : ℂ) p.2 :=
-    hΦ.comp_continuous (continuous_subtype_val.prodMap continuous_id) (fun p => ⟨p.1.2, Set.mem_univ _⟩)
-  have hc : Continuous (Function.uncurry fun (z : O) (k : K) => X k * conj (Φ (z : ℂ) k)) :=
-    (hX.comp continuous_snd).mul (Complex.continuous_conj.comp h1)
-  have h := continuous_parametric_integral_of_continuous (μ := mK) hc isCompact_univ
-  rw [continuousOn_iff_continuous_restrict]
-  simp only [Measure.restrict_univ] at h
-  exact h
-
 theorem eq_of_tendsto_of_eventuallyEq {ι : Type*} {l : Filter ι} [l.NeBot] {u v : ι → ℂ} {a b : ℂ}
     (hu : Tendsto u l (𝓝 a)) (hv : Tendsto v l (𝓝 b)) (h : ∀ᶠ i in l, u i = v i) : a = b :=
   tendsto_nhds_unique (hu.congr' h) hv
@@ -129,10 +114,6 @@ noncomputable def br4 (R : ℝ) (s s' : ℂ) (φ ψ : AdelicGL2 (𝓞 F) F → �
   + Pr F φ (Mn F ψ) * Complex.exp ((R : ℂ) * (s - conj s')) / (s - conj s')
   - Pr F (Mn F φ) ψ * Complex.exp (-((R : ℂ) * (s - conj s'))) / (s - conj s')
 
-noncomputable def br2 (R : ℝ) (s s' : ℂ) (φ ψ : AdelicGL2 (𝓞 F) F → ℂ) : ℂ :=
-  Pr F φ ψ * Complex.exp ((R : ℂ) * (s + conj s')) / (s + conj s')
-  - Pr F (Mn F φ) (Mn F ψ) * Complex.exp (-((R : ℂ) * (s + conj s'))) / (s + conj s')
-
 variable {F}
 
 theorem conj_Pr (a b : AdelicGL2 (𝓞 F) F → ℂ) : conj (Pr F a b) = Pr F b a := by
@@ -148,12 +129,6 @@ theorem conj_br4 (R : ℝ) (s s' : ℂ) (φ ψ : AdelicGL2 (𝓞 F) F → ℂ) :
   simp only [br4, map_sub, map_add, map_mul, map_div₀, conj_Pr, ← Complex.exp_conj, map_neg,
     Complex.conj_ofReal, Complex.conj_conj, h1, h2, mul_neg, neg_neg, div_neg]
   ring
-
-theorem conj_br2 (R : ℝ) (s s' : ℂ) (φ ψ : AdelicGL2 (𝓞 F) F → ℂ) :
-    conj (br2 F R s' s ψ φ) = br2 F R s s' φ ψ := by
-  have h1 : conj s' + s = s + conj s' := add_comm _ _
-  simp only [br2, map_sub, map_add, map_mul, map_div₀, conj_Pr, ← Complex.exp_conj, map_neg,
-    Complex.conj_ofReal, Complex.conj_conj, h1]
 
 end Carriers
 

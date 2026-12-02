@@ -154,17 +154,6 @@ theorem frobTwist_zero {B : Type} [CommRing B] [Algebra 𝒪 B] (ψ : Onr →ₐ
   intro x
   simp [frobTwist]
 
-theorem frobTwist_comm {B : Type} [CommRing B] [Algebra 𝒪 B] (a b : ℤ) (ψ : Onr →ₐ[𝒪] B) :
-    frobTwist Onr Fr a (frobTwist Onr Fr b ψ) = frobTwist Onr Fr b (frobTwist Onr Fr a ψ) := by
-  rw [frobTwist_frobTwist, frobTwist_frobTwist, add_comm]
-
-theorem frobTwist_comp {B B' : Type} [CommRing B] [Algebra 𝒪 B] [CommRing B'] [Algebra 𝒪 B'] (φ : B →ₐ[𝒪] B')
-    (a : ℤ) (ψ : Onr →ₐ[𝒪] B) :
-    frobTwist Onr Fr a (φ.comp ψ) = φ.comp (frobTwist Onr Fr a ψ) := by
-  apply AlgHom.ext
-  intro x
-  simp [frobTwist]
-
 end F530
 
 open F530 in

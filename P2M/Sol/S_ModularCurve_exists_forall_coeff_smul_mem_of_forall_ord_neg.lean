@@ -117,8 +117,6 @@ theorem coeffEmb_jq_mul_genL_none (N : ℕ) : coeffEmb L jq * genL L N none = 1 
       _ = 1 := by rw [HahnSeries.single_mul_single, ← map_mul, h1, map_one]; simp
 theorem coeffEmb_jq_inv (N : ℕ) : (coeffEmb L jq)⁻¹ = genL L N none :=
   inv_eq_of_mul_eq_one_right (coeffEmb_jq_mul_genL_none L N)
-theorem coeffEmb_jq_ne_zero : coeffEmb L jq ≠ 0 :=
-  left_ne_zero_of_mul_eq_one (coeffEmb_jq_mul_genL_none L 1)
 theorem coeffEmb_qExpand_mul (N : ℕ) (d : {d : ℕ // d ∈ N.divisors}) :
     coeffEmb L (qExpand ℚ d.1 jq) * (genL L N none) ^ d.1 = genL L N (some d) := by
   rw [coeffEmb_qExpand_jq, genL, genL, genPS, genPS, genZ, genZ]
@@ -257,9 +255,6 @@ theorem small_zero_iff {ρ C : ℝ} {P : L⟦X⟧} : Small ρ C 0 P ↔ Bdd C P 
 theorem Small.bdd {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hC : 0 ≤ C)
     (h : Small ρ C m P) : Bdd C P := fun k =>
   (h k).trans (mul_le_of_le_one_right hC (pow_le_one₀ hρ0 hρ1))
-theorem Small.anti {ρ C : ℝ} {m m' : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hC : 0 ≤ C)
-    (hm : m' ≤ m) (h : Small ρ C m P) : Small ρ C m' P := fun k =>
-  (h k).trans (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hρ0 hρ1 (by omega)) hC)
 theorem small_of_coeff_eq_zero {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hC : 0 ≤ C)
     (hb : Bdd C P) (hz : ∀ k < m, coeff k P = 0) : Small ρ C m P := by
   intro k
@@ -269,9 +264,6 @@ theorem small_of_coeff_eq_zero {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 �
     simpa [this] using hb k
 theorem Small.neg {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hP : Small ρ C m P) : Small ρ C m (-P) := fun k => by
   simpa using hP k
-theorem Small.mono_C {ρ C C' : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hCC' : C ≤ C')
-    (hP : Small ρ C m P) : Small ρ C' m P := fun k =>
-  (hP k).trans (mul_le_mul_of_nonneg_right hCC' (pow_nonneg hρ0 _))
 variable (r : L)
 def tcoeff (P : L⟦X⟧) (n : ℕ) : L := ∑' k : ℕ, coeff (n + k) P * ((n + k).choose n : L) * r ^ k
 private def _root_.CuspDisc.T (P : L⟦X⟧) : L⟦X⟧ := PowerSeries.mk (tcoeff r P)
@@ -279,10 +271,6 @@ p2m_export "CuspDisc" "T"
 @[scoped simp] theorem coeff_T (P : L⟦X⟧) (n : ℕ) : coeff n (T r P) = tcoeff r P n := by
   simp [T]
 variable {r}
-theorem T_neg (P : L⟦X⟧) : T r (-P) = -T r P := by
-  ext n
-  simp only [coeff_T, map_neg, tcoeff]
-  rw [← tsum_neg]; congr 1; ext k; ring
 @[scoped simp] theorem T_zero' : T r (0 : L⟦X⟧) = 0 := by
   ext n; simp [tcoeff]
 theorem T_coe (p : L[X]) : T r (p : L⟦X⟧) = ((taylor r p : L[X]) : L⟦X⟧) := by
@@ -306,9 +294,6 @@ theorem T_C (a : L) : T r (PowerSeries.C a : L⟦X⟧) = PowerSeries.C a := by
   simpa [taylor_C] using this
 @[scoped simp] theorem T_one : T r (1 : L⟦X⟧) = 1 := by
   simpa using T_C (r := r) (1 : L)
-theorem constantCoeff_T (P : L⟦X⟧) : constantCoeff (T r P) = ∑' k : ℕ, coeff k P * r ^ k := by
-  rw [← coeff_zero_eq_constantCoeff_apply, coeff_T, tcoeff]
-  congr 1; ext k; simp
 end Defs
 p2m_reactivate "P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.CuspDisc"
 section Ultra
@@ -404,9 +389,6 @@ theorem T_add {ρ C C' : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1)
   simp only [coeff_T, map_add, tcoeff]
   rw [← (summable_term hρ0 hρ1 hC hr hP n).tsum_add (summable_term hρ0 hρ1 hC' hr hQ n)]
   congr 1; ext k; ring
-theorem T_sub {ρ C C' : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C) (hC' : 0 ≤ C')
-    (hr : ‖r‖ ≤ ρ) (hP : Bdd C P) (hQ : Bdd C' Q) : T r (P - Q) = T r P - T r Q := by
-  rw [sub_eq_add_neg, T_add hρ0 hρ1 hC hC' hr hP (by simpa [Bdd] using hQ), T_neg, sub_eq_add_neg]
 theorem T_mul {ρ C C' : ℝ} {P Q : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ < 1) (hC : 0 ≤ C) (hC' : 0 ≤ C')
     (hr : ‖r‖ ≤ ρ) (hP : Bdd C P) (hQ : Bdd C' Q) : T r (P * Q) = T r P * T r Q := by
   rw [← sub_eq_zero]
@@ -502,30 +484,6 @@ theorem T_eq_zero_iff {ρ C : ℝ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ <
     (hr : ‖r‖ ≤ ρ) (hP : Bdd C P) : T r P = 0 ↔ P = 0 := by
   refine ⟨fun h => T_injective hρ0 hρ1 hC hr hP (fun k => by simpa using hC) ?_, fun h => by simp [h]⟩
   rw [h, T_zero']
-theorem constantCoeff_T_ne_zero {u : L⟦X⟧} (hu : Bdd 1 u) (hu0 : ‖constantCoeff u‖ = 1)
-    (hr : ‖r‖ < 1) : constantCoeff (T r u) ≠ 0 := by
-  intro h0
-  rw [constantCoeff_T] at h0
-  have hsum : Summable fun k : ℕ => coeff k u * r ^ k := by
-    refine Summable.of_norm_bounded (summable_geometric_of_lt_one (norm_nonneg _) hr) fun k => ?_
-    rw [norm_mul, norm_pow]
-    exact mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hu k)
-  have hsplit := hsum.tsum_eq_zero_add
-  rw [h0] at hsplit
-  simp only [pow_zero, mul_one, coeff_zero_eq_constantCoeff] at hsplit
-  have htail : ‖∑' k : ℕ, coeff (k + 1) u * r ^ (k + 1)‖ ≤ ‖r‖ := by
-    refine IsUltrametricDist.norm_tsum_le_of_forall_le fun k => ?_
-    rw [norm_mul, norm_pow]
-    calc ‖coeff (k + 1) u‖ * ‖r‖ ^ (k + 1) ≤ 1 * ‖r‖ ^ (k + 1) :=
-          mul_le_mul_of_nonneg_right (hu _) (pow_nonneg (norm_nonneg _) _)
-      _ ≤ ‖r‖ := by
-          rw [one_mul, pow_succ]
-          exact mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hr.le)
-  have : ‖constantCoeff u‖ ≤ ‖r‖ := by
-    have h' : constantCoeff u = -∑' k : ℕ, coeff (k + 1) u * r ^ (k + 1) := by
-      linear_combination -hsplit
-    rw [h', norm_neg]; exact htail
-  linarith
 end Complete
 p2m_reactivate "P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.CuspDisc"
 end CuspDisc
@@ -626,8 +584,6 @@ def fracSubring : Subring F where
     · rw [map_mul, map_mul, div_mul_div_comm]
     · rw [map_mul, map_mul, PowerSeries.order_mul, PowerSeries.order_mul]
       exact add_le_add hab hcd
-omit hker in
-theorem mem_fracSubring_iff {x : F} : x ∈ fracSubring ev φ ↔ FracMem ev φ x := Iff.rfl
 omit hker in
 theorem ev_mem_fracSubring (a : R) : ev a ∈ fracSubring ev φ :=
   ⟨a, 1, by simp, by simp, by
@@ -963,8 +919,6 @@ theorem isUnit_Ov_iff_norm_eq_one (x : Ov K v) : IsUnit x ↔ ‖(x : Kv K v)‖
 theorem norm_lt_one_of_mem_maximalIdeal {x : Ov K v} (hx : x ∈ maximalIdeal (Ov K v)) :
     ‖(x : Kv K v)‖ < 1 :=
   lt_of_le_of_ne (norm_coe_Ov_le_one K v x) fun h => hx ((isUnit_Ov_iff_norm_eq_one K v x).mpr h)
-theorem norm_eq_one_of_isUnit {x : Ov K v} (hx : IsUnit x) : ‖(x : Kv K v)‖ = 1 :=
-  (isUnit_Ov_iff_norm_eq_one K v x).mp hx
 theorem dvd_of_norm_le {a b : Ov K v} (ha : a ≠ 0) (h : ‖(b : Kv K v)‖ ≤ ‖(a : Kv K v)‖) : a ∣ b := by
   have ha' : (a : Kv K v) ≠ 0 := by simpa using ha
   have hq : (b : Kv K v) / a ∈ Ov K v := by
@@ -1036,8 +990,6 @@ scoped instance : NormedAlgebra (Kv K v) (Lv K v) := inferInstance
 scoped instance : IsUltrametricDist (Lv K v) := IsUltrametricDist.of_normedAlgebra (Kv K v)
 theorem norm_algebraMap_Kv_Lv (x : Kv K v) : ‖algebraMap (Kv K v) (Lv K v) x‖ = ‖x‖ :=
   norm_algebraMap' _ _
-theorem norm_coe_Ωv_Lv (x : Ωv K v) : ‖((x : Ωv K v) : Lv K v)‖ = ‖x‖ :=
-  UniformSpace.Completion.norm_coe x
 end Adic
 p2m_reactivate "P2MW.S_ModularCurve_exists_forall_coeff_smul_mem_of_forall_ord_neg.CuspDisc"
 end CuspDisc

@@ -39,12 +39,6 @@ variable (p : HeightOneSpectrum (𝓞 ℚ))
 
 local notation "F" => (HeightOneSpectrum.adicCompletion ℚ p)
 
-theorem coe_modulus_eq_norm (x : F) : ((modulus x : ℝ≥0) : ℝ) = ‖x‖ := by
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ p x, coe_nnnorm]
-
-theorem norm_units_pos (u : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : 0 < ‖(u : F)‖ :=
-  norm_pos_iff.mpr u.ne_zero
-
 scoped instance secondCountable_units : SecondCountableTopology (HeightOneSpectrum.adicCompletion ℚ p)ˣ :=
   Units.isEmbedding_val₀.secondCountableTopology
 
@@ -94,9 +88,6 @@ scoped instance locallyCompactSpace_localGL' : LocallyCompactSpace G := locallyC
 theorem continuous_entry (i j : Fin 2) : Continuous fun g : G => (g : Mat) i j :=
   (Units.continuous_val).matrix_elem i j
 
-theorem continuous_row (i : Fin 2) : Continuous fun g : G => (g : Mat) i :=
-  continuous_pi fun j => continuous_entry p i j
-
 abbrev unip : Subgroup G := (unipotentGL2Hom (R := HeightOneSpectrum.adicCompletion ℚ p)).range
 
 theorem coe_unip_eq :
@@ -130,15 +121,6 @@ theorem unip_comm (m n : unip p) : m * n = n * m := by
   change (m : G) * (n : G) = (n : G) * (m : G)
   rw [unip_eq_unipotentGL2 p m, unip_eq_unipotentGL2 p n, ← unipotentGL2_add, ← unipotentGL2_add, add_comm]
 
-theorem det_unipotentGL2 (x : F) : Matrix.GeneralLinearGroup.det (unipotentGL2 x : G) = 1 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
-  simp
-
-theorem row_unipotentGL2_mul (x : F) (g : G) : (((unipotentGL2 x * g : G)) : Mat) 1 = (g : Mat) 1 := by
-  funext j
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, unipotentGL2_coe]
-
 theorem continuous_unipotentGL2 : Continuous fun y : F => (unipotentGL2 y : G) := by
   rw [Units.continuous_iff]
   constructor
@@ -165,16 +147,6 @@ theorem unipHomeo_apply_coe (y : F) : ((unipHomeo p y : unip p) : G) = unipotent
 
 theorem unipHomeo_add (y y' : F) : unipHomeo p (y + y') = unipHomeo p y * unipHomeo p y' :=
   Subtype.ext (by simp [unipHomeo_apply_coe, unipotentGL2_add])
-
-theorem continuous_modulus_det :
-    Continuous fun g : G =>
-      ((modulus ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) : ℝ) : ℂ) := by
-  have : (fun g : G => ((modulus ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) :
-      ℝ) : ℂ)) = fun g : G => ((‖(g : Mat).det‖ : ℝ) : ℂ) := by
-    funext g
-    rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
-  rw [this]
-  exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
 
 end GL2
 
@@ -226,11 +198,6 @@ scoped instance isHaarMeasure_unipMeasure (ν : Measure F) [ν.IsAddHaarMeasure]
     unfold unipMeasure
     rw [Measure.map_apply (measurable_unipHomeo p) hU.measurableSet]
     exact (hU.preimage (unipHomeo p).continuous).measure_ne_zero ν (hne.preimage (unipHomeo p).surjective)
-
-theorem exists_eq_smul_unipMeasure (ν : Measure F) [ν.IsAddHaarMeasure] (μN : Measure (unip p)) [μN.IsHaarMeasure] :
-    ∃ c : ℝ≥0, 0 < c ∧ μN = c • unipMeasure p ν :=
-  ⟨μN.haarScalarFactor (unipMeasure p ν), Measure.haarScalarFactor_pos_of_isHaarMeasure _ _,
-    Measure.isMulLeftInvariant_eq_smul _ _⟩
 
 theorem integral_unip_eq (ν : Measure F) [ν.IsAddHaarMeasure] (μN : Measure (unip p)) [μN.IsHaarMeasure]
     {c : ℝ≥0} (hc : μN = c • unipMeasure p ν) (h : unip p → ℂ) :
@@ -408,11 +375,6 @@ theorem transposeInvN_unipotent_mul_w2 (w₂ : G) (hw₂ : ((w₂ : G) : Mat) = 
   rw [this, unipotentGL2_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem det_unipotentGL2' (a : F) : Matrix.GeneralLinearGroup.det (unipotentGL2 a : G) = 1 := by
-  apply Units.ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
-  simp
 
 theorem det_w2 (w₂ : G) (hw₂ : ((w₂ : G) : Mat) = !![0, 1; 1, 0]) :
     ((Matrix.GeneralLinearGroup.det w₂ : Fˣ) : F) = -1 := by

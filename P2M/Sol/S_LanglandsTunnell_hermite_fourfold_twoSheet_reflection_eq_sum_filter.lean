@@ -37,25 +37,6 @@ theorem add_add_pow (x y z : ℂ) (n : ℕ) :
     rw [← h1c, ← h2c]; ring
   rw [← hcoef]; ring
 
-theorem bracket_eq (m j l : ℕ) (a₃ c ē : ZMod 2) :
-    ((-1 : ℂ) ^ (j + l) + (-1 : ℂ) ^ a₃.val * (-1 : ℂ) ^ c.val * (-1 : ℂ) ^ (m + l) +
-      (-1 : ℂ) ^ ē.val * (-1 : ℂ) ^ c.val * (-1 : ℂ) ^ j + (-1 : ℂ) ^ ē.val * (-1 : ℂ) ^ a₃.val * (-1 : ℂ) ^ m) =
-    if ((j : ZMod 2) = a₃ + c + (m : ZMod 2)) ∧ ((l : ZMod 2) = ē + c) then
-      4 * (-1 : ℂ) ^ ((a₃ + (m : ZMod 2) + ē).val) else 0 := by
-  have key : ∀ n : ℕ, (-1 : ℂ) ^ n = (-1 : ℂ) ^ ((n : ZMod 2).val) := fun n => by
-    rw [ZMod.val_natCast]; exact neg_one_pow_eq_pow_mod_two (R := ℂ) n
-  have hv : ∀ x y : ZMod 2, (-1 : ℂ) ^ ((x + y).val) = (-1 : ℂ) ^ x.val * (-1 : ℂ) ^ y.val := fun x y => by
-    rw [← pow_add, ZMod.val_add]; exact (neg_one_pow_eq_pow_mod_two (R := ℂ) _).symm
-  have h0 : ((0 : ZMod 2)).val = 0 := rfl
-  have h1 : ((1 : ZMod 2)).val = 1 := rfl
-  rw [pow_add, pow_add, key j, key l, key m, hv, hv]
-  have h2 : ∀ x : ZMod 2, x = 0 ∨ x = 1 := by decide
-  have h11 : (1 : ZMod 2) + 1 = 0 := by decide
-  generalize (j : ZMod 2) = xj, (l : ZMod 2) = xl, (m : ZMod 2) = xm
-  rcases h2 xj with rfl | rfl <;> rcases h2 xl with rfl | rfl <;> rcases h2 xm with rfl | rfl <;>
-    rcases h2 a₃ with rfl | rfl <;> rcases h2 c with rfl | rfl <;> rcases h2 ē with rfl | rfl <;>
-    simp [h0, h1, h11] <;> norm_num
-
 theorem add_add_pow_cube (x y z : ℂ) (n N : ℕ) (hN : n < N) :
     (x + y + z) ^ n = ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, ∑ l ∈ Finset.range N,
       if i + j + l = n then ((n.factorial : ℂ) / ((i.factorial : ℂ) * (j.factorial : ℂ) * (l.factorial : ℂ))) *

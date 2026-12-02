@@ -337,12 +337,6 @@ theorem full_degeneracy_map_le (ℓ : ℕ) [NeZero ℓ] :
   rw [qExpandₐ_apply, qExpand_qExpand]
   exact jqd_mem_full (N * ℓ) ((mul_dvd_mul_left ℓ hdvd).trans (dvd_of_eq (mul_comm ℓ N)))
 
-theorem qExpandₐ_comp (ℓ ℓ' : ℕ) [NeZero ℓ] [NeZero ℓ'] :
-    (qExpandₐ ℓ).comp (qExpandₐ ℓ') = qExpandₐ (ℓ * ℓ') := by
-  refine AlgHom.ext fun f => ?_
-  simp only [AlgHom.comp_apply, qExpandₐ_apply]
-  exact qExpand_qExpand ℓ' ℓ f
-
 end AllDivisors
 
 end ModularCurve

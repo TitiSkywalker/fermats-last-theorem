@@ -258,9 +258,6 @@ attribute [local instance] embAction
 
 variable {K k Ω A}
 
-theorem emb_smul_def (σ : Ω ≃ₐ[k] Ω) (ψ : A →ₐ[K] Ω) :
-    σ • ψ = ((σ : Ω →ₐ[k] Ω).restrictScalars K).comp ψ := rfl
-
 theorem emb_smul_apply (σ : Ω ≃ₐ[k] Ω) (ψ : A →ₐ[K] Ω) (a : A) : (σ • ψ) a = σ (ψ a) := rfl
 
 end EmbAction
@@ -417,12 +414,6 @@ theorem tateLaurent_a₂ (K : Type*) [CommRing K] : (tateLaurent K).a₂ = 0 := 
 theorem tateLaurent_a₃ (K : Type*) [CommRing K] : (tateLaurent K).a₃ = 0 := by
   simp [tateLaurent]
 
-theorem tateLaurent_b₂ (K : Type*) [CommRing K] : (tateLaurent K).b₂ = 1 := by
-  simp [WeierstrassCurve.b₂, tateLaurent_a₁, tateLaurent_a₂]
-
-theorem tateLaurent_b₄ (K : Type*) [CommRing K] : (tateLaurent K).b₄ = 2 * (tateLaurent K).a₄ := by
-  simp [WeierstrassCurve.b₄, tateLaurent_a₁, tateLaurent_a₃]
-
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ CongruenceSubgroup.Gamma1 M := by
   rw [CongruenceSubgroup.Gamma1_mem]
   simp [ModularGroup.T]
@@ -505,9 +496,6 @@ variable
     exact map_add _ P Q
 
 attribute [local instance] ptAction
-
-theorem pt_smul_def (σ : Ω ≃ₐ[k] Ω) (P : (E.baseChange Ω).toAffine.Point) :
-    σ • P = Point.map (σ : Ω →ₐ[k] Ω) P := rfl
 
 include hM hx hE hgen in
 theorem main :

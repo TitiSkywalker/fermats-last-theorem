@@ -30,16 +30,6 @@ noncomputable section
 
 namespace P2DM4Kit
 
-theorem isPullback_of_lift {C : Type*} [Category C] {A A' B B' T T₁ : C} {f : A ⟶ B} {f' : A' ⟶ B'} {gA : A' ⟶ A}
-    {b : B' ⟶ B} (hg : IsPullback gA f' f b) (ι'' : T ⟶ B') (ι₁ : T₁ ⟶ B) (j : T ⟶ T₁) (hbase : ι'' ≫ b = j ≫ ι₁)
-    [HasPullback f' ι''] [HasPullback f ι₁]
-    (u₁ : pullback f' ι'' ⟶ pullback f ι₁) (h1 : u₁ ≫ pullback.fst f ι₁ = pullback.fst f' ι'' ≫ gA)
-    (h2 : u₁ ≫ pullback.snd f ι₁ = pullback.snd f' ι'' ≫ j) :
-    IsPullback u₁ (pullback.snd f' ι'') (pullback.snd f ι₁) j := by
-  have big := (IsPullback.of_hasPullback f' ι'').paste_horiz hg
-  rw [← h1, hbase] at big
-  exact IsPullback.of_right big h2 (IsPullback.of_hasPullback f ι₁)
-
 variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)}
 
 theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t')
@@ -51,28 +41,9 @@ theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ 
   subst hP; subst hQ
   rfl
 
-theorem inv_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of S)} (hs : s = s')
-    (P : SchemeHomOver s f) (Q : SchemeHomOver s' f) (hPQ : P.1 = Q.1) : (L.inv s P).1 = (L.inv s' Q).1 := by
-  subst hs; cases Subtype.ext hPQ; rfl
-
 theorem locIsoOnBase_of_iso {R : Type u} [CommRing R] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of R))
     {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' :=
   fun _ => ⟨⊤, trivial, ⟨(Scheme.Modules.pullback (g ⁻¹ᵁ ⊤).ι).mapIso e⟩⟩
-
-def transitionHom (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') :
-    letI := G.pointGroup t; letI := G.pointGroup t''; SchemeHomOver t f →* SchemeHomOver t'' f :=
-  letI := G.pointGroup t; letI := G.pointGroup t''
-  { toFun := GoodReductionJacobian.schemeHomOverComp ψ hψ
-    map_one' := G.one_natural t t'' ψ hψ
-    map_mul' := fun x y => G.mul_natural t t'' ψ hψ x y }
-
-theorem inv_natural (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) =
-      G.inv t'' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t; letI := G.pointGroup t''
-  exact map_inv (transitionHom G t t'' ψ hψ) x
 
 variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of S')}
 
@@ -103,11 +74,6 @@ def pushHom {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
   MonoidHom.mk' (fun P => pushAlong ψ u hu t' P) (fun P Q => Subtype.ext (hom T t' P Q))
 
 include hom in
-theorem pushAlong_mul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.mul t' P Q) = L.mul (t' ≫ ψ) (pushAlong ψ u hu t' P) (pushAlong ψ u hu t' Q) :=
-  Subtype.ext (hom T t' P Q)
-
-include hom in
 theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     pushAlong ψ u hu t' (L'.one t') = L.one (t' ≫ ψ) := by
   letI := L'.pointGroup t'
@@ -115,29 +81,10 @@ theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
   exact map_one (pushHom L L' ψ u hu hom t')
 
 include hom in
-theorem pushAlong_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.inv t' P) = L.inv (t' ≫ ψ) (pushAlong ψ u hu t' P) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  exact map_inv (pushHom L L' ψ u hu hom t') P
-
-include hom in
 
 theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 :=
   congrArg Subtype.val (pushAlong_one L L' ψ u hu hom t')
-
-include hom in
-
-theorem negMor_comp : negMor f' L' ≫ u = u ≫ negMor f L := by
-  have h1 : negMor f' L' ≫ u = (L.inv _ (pushAlong ψ u hu f' (idPt f'))).1 := by
-    change (pushAlong ψ u hu f' (L'.inv f' (idPt f'))).1 = _
-    rw [pushAlong_inv L L' ψ u hu hom]
-  have h2 : u ≫ negMor f L = (L.inv (u ≫ f) (GoodReductionJacobian.schemeHomOverComp u rfl (idPt f))).1 := by
-    change (GoodReductionJacobian.schemeHomOverComp u rfl (L.inv f (idPt f))).1 = _
-    rw [inv_natural]
-  rw [h1, h2]
-  exact inv_val_congr L hu.symm _ _ (by simp [idPt])
 
 include hom in
 
@@ -245,45 +192,6 @@ theorem locIso_sliceAt_iff (hP : IsPullback u f' f ψ) (𝓛 : A.Modules) (hinv 
       (g := pullback.snd f (t' ≫ ψ)) (pullback.snd f' t') s (𝟙 _) hs H
     exact (AlgebraicGeometry.Polarisation.LocIsoOnBase.equivalence _).trans (locIsoOnBase_of_iso _ I2s.symm)
       ((AlgebraicGeometry.Polarisation.LocIsoOnBase.equivalence _).trans Hs (locIsoOnBase_of_iso _ I1s))
-
-include hom in
-
-theorem mul_self_eq_one_iff (hP : IsPullback u f' f ψ) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S'))
-    (x' : SchemeHomOver t' f') :
-    L'.mul t' x' x' = L'.one t' ↔
-      L.mul (t' ≫ ψ) (pushAlong ψ u hu t' x') (pushAlong ψ u hu t' x') = L.one (t' ≫ ψ) := by
-  constructor
-  · intro h
-    rw [← pushAlong_mul L L' ψ u hu hom, h, pushAlong_one L L' ψ u hu hom]
-  · intro h
-    apply Subtype.ext
-    apply hP.hom_ext
-    · rw [one_val_comp L L' ψ u hu hom t']
-      exact (hom T t' x' x').trans (congrArg Subtype.val h)
-    · rw [(L'.mul t' x' x').2, (L'.one t').2]
-
-include hom in
-
-theorem kernelTrivial_of_isPullback (hP : IsPullback u f' f ψ)
-    (𝓛 : A.Modules) (hinv : Scheme.Modules.IsInvertible 𝓛) (hker : KernelTrivial f L 𝓛) :
-    KernelTrivial f' L' ((Scheme.Modules.pullback u).obj 𝓛) := by
-  intro R _ t' x' H'
-  have hx : pushAlong ψ u hu t' x' = L.one (t' ≫ ψ) :=
-    hker R (t' ≫ ψ) (pushAlong ψ u hu t' x') ((locIso_sliceAt_iff L L' ψ u hu hom hP 𝓛 hinv t' x').1 H')
-  apply Subtype.ext
-  apply hP.hom_ext
-  · rw [one_val_comp L L' ψ u hu hom t']
-    exact congrArg Subtype.val hx
-  · rw [x'.2, (L'.one t').2]
-
-include hom in
-
-theorem kernelIsTwoTorsion_of_isPullback (hP : IsPullback u f' f ψ)
-    (𝓛 : A.Modules) (hinv : Scheme.Modules.IsInvertible 𝓛) (hK : KernelIsTwoTorsion f L 𝓛) :
-    KernelIsTwoTorsion f' L' ((Scheme.Modules.pullback u).obj 𝓛) := by
-  intro R _ t' x'
-  rw [locIso_sliceAt_iff L L' ψ u hu hom hP 𝓛 hinv t' x', hK R (t' ≫ ψ) (pushAlong ψ u hu t' x'),
-    mul_self_eq_one_iff L L' ψ u hu hom hP t' x']
 
 end Hom
 

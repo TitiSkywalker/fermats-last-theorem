@@ -591,8 +591,6 @@ variable (K : Type) [Field K] [NumberField K]
 
 theorem re_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).re = σ := by simp
 
-theorem im_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).im = t := by simp
-
 theorem disc_bounds {σ u r : ℝ} {z : ℂ} (hz : z ∈ Metric.closedBall ((σ : ℂ) + u * I) r) :
     |z.re - σ| ≤ r ∧ |z.im - u| ≤ r := by
   rw [Metric.mem_closedBall, dist_eq_norm] at hz

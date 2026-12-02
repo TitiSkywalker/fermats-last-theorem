@@ -102,13 +102,6 @@ theorem heckeDiagMatrix_smul_heckeMatrix_smul {q : ℕ} (hq : q ≠ 0) (τ : ℍ
   have hqC : (q : ℂ) ≠ 0 := by exact_mod_cast hq
   push_cast; field_simp; ring
 
-theorem heckeMatrix_smul_heckeDiagMatrix_smul {q : ℕ} (hq : q ≠ 0) (τ : ℍ) :
-    heckeMatrix q 0 • (heckeDiagMatrix q • τ) = τ := by
-  apply UpperHalfPlane.ext
-  rw [coe_heckeMatrix_smul hq, coe_heckeDiagMatrix_smul hq]
-  have hqC : (q : ℂ) ≠ 0 := by exact_mod_cast hq
-  push_cast; field_simp; ring
-
 theorem heckeDiagMatrix_one_smul (τ : ℍ) : heckeDiagMatrix 1 • τ = τ := by
   apply UpperHalfPlane.ext
   rw [coe_heckeDiagMatrix_smul one_ne_zero]

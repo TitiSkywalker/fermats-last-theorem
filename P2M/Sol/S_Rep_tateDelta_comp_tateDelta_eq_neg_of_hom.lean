@@ -69,13 +69,6 @@ theorem exists_preimage {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (v 
   obtain ⟨u, hu⟩ := hv'
   exact ⟨u, hu⟩
 
-theorem exchange {A A' B B' : Rep.{u} k G} (f : A ⟶ A') (g : B ⟶ B') (t : (A ⊗ B : Rep.{u} k G)) :
-    (A' ◁ g).hom ((f ▷ B).hom t) = (f ▷ B').hom ((A ◁ g).hom t) := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul a b => rfl
-  | add t t' ht ht' => simp only [map_add, ht, ht']
-
 theorem sq_f {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (t : S.X₁) : τ.τ₂.hom (S.f.hom t) = T.f.hom (τ.τ₁.hom t) := by
   have := congrArg (fun φ => φ.hom t) τ.comm₁₂
   simpa [Rep.comp_apply] using this.symm
@@ -278,16 +271,6 @@ theorem exists_preimage {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (n 
       ← Finsupp.ker_mapRange]
     exact ht
   exact this
-
-theorem mR_exchange {A A' B B' : Rep.{u} k G} (f : A ⟶ A') (g : B ⟶ B') (n : ℕ)
-    (t : (Fin n → G) →₀ (A ⊗ B : Rep.{u} k G)) :
-    mR (A' ◁ g) n (mR (f ▷ B) n t) = mR (f ▷ B') n (mR (A ◁ g) n t) := by
-  refine Finsupp.ext fun a => ?_
-  rw [mR_apply, mR_apply, mR_apply, mR_apply]
-  induction t a using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul a b => rfl
-  | add t t' ht ht' => simp only [map_add, ht, ht']
 
 theorem d_mR {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) (t : (Fin (n + 1) → G) →₀ A) :
     (inhomogeneousChains.d B n).hom (mR φ (n + 1) t) = mR φ n ((inhomogeneousChains.d A n).hom t) := by
@@ -515,13 +498,6 @@ theorem exists_preimage {S : ShortComplex (Rep.{u} k G)} (hS : S.ShortExact) (v 
     exact hv
   obtain ⟨u, hu⟩ := hv'
   exact ⟨u, hu⟩
-
-theorem exchange {A A' B B' : Rep.{u} k G} (f : A ⟶ A') (g : B ⟶ B') (t : (A ⊗ B : Rep.{u} k G)) :
-    (A' ◁ g).hom ((f ▷ B).hom t) = (f ▷ B').hom ((A ◁ g).hom t) := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul a b => rfl
-  | add t t' ht ht' => simp only [map_add, ht, ht']
 
 theorem sq_f {S T : ShortComplex (Rep.{u} k G)} (τ : S ⟶ T) (t : S.X₁) : τ.τ₂.hom (S.f.hom t) = T.f.hom (τ.τ₁.hom t) := by
   have := congrArg (fun φ => φ.hom t) τ.comm₁₂

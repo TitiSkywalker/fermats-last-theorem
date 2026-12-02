@@ -55,14 +55,6 @@ theorem prod_X_sub_C_image_castHom (q : ℕ) [hq : Fact q.Prime] (κ : Type) [Fi
   refine Finset.prod_congr rfl fun a _ => ?_
   rw [Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C]
 
-theorem cross_eq_zero_of_parallel {κ : Type} [Field κ] (A B x₁ y₁ x₂ y₂ : κ) (hAB : A ≠ 0 ∨ B ≠ 0)
-    (h₁ : A * y₁ - x₁ * B = 0) (h₂ : A * y₂ - x₂ * B = 0) : x₁ * y₂ - x₂ * y₁ = 0 := by
-  rcases hAB with hA | hB
-  · have : (x₁ * y₂ - x₂ * y₁) * A = 0 := by linear_combination x₁ * h₂ - x₂ * h₁
-    exact (mul_eq_zero.mp this).resolve_right hA
-  · have : (x₁ * y₂ - x₂ * y₁) * B = 0 := by linear_combination y₁ * h₂ - y₂ * h₁
-    exact (mul_eq_zero.mp this).resolve_right hB
-
 end ChartBranchesGC7
 
 namespace B2_node13

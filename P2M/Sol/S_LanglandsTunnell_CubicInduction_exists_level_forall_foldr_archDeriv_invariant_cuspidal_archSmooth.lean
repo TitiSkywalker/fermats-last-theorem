@@ -8179,8 +8179,6 @@ section Arch
 def ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
   RingHom.pi fun v => (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 theorem realCoord_ofReal (r : ℝ) : StandardKernel.realCoord (StandardKernel.ofReal r) = r := by
   show (InfinitePlace.Completion.ringEquivRealOfIsReal Rat.isReal_infinitePlace)
     ((InfinitePlace.Completion.ringEquivRealOfIsReal _).symm r) = r
@@ -8190,9 +8188,6 @@ def rho : Matrix (Fin 3) (Fin 3) ℝ →+* Matrix (Fin 3) (Fin 3) (InfiniteAdele
 
 def psi : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ) →+* Matrix (Fin 3) (Fin 3) ℝ :=
   (StandardKernel.realCoord.comp (AdelicLevel.adeleArch (𝓞 ℚ) ℚ)).mapMatrix
-
-theorem archRealMat3_eq (e : Matrix (Fin 3) (Fin 3) ℝ) :
-    WhittakerBlock.archRealMat3 e = archMatrixInclN (Fin 3) ℚ (rho e) := rfl
 
 theorem psi_archRealMat3 (e : Matrix (Fin 3) (Fin 3) ℝ) : psi (WhittakerBlock.archRealMat3 e) = e := by
   ext i j
@@ -8544,25 +8539,6 @@ variable (u : AdeleRing (𝓞 ℚ) ℚ → AdeleRing (𝓞 ℚ) ℚ → AdelicGL
 
 include hu
 
-theorem integral_integral_sum_translate (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hc : Continuous f)
-    (n : ℕ) (c : Fin n → ℂ) (t : Fin n → AdelicGL 3 (𝓞 ℚ) ℚ) (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
-    ∫ x, ∫ y, (∑ i, c i * f (u x y * g * t i)) ∂ν0 ∂ν0 = ∑ i, c i * ∫ x, ∫ y, f (u x y * (g * t i)) ∂ν0 ∂ν0 := by
-  obtain ⟨C, hC, hνC⟩ := exists_compact_ae
-  have hjc : ∀ i, Continuous fun q : AdeleRing (𝓞 ℚ) ℚ × AdeleRing (𝓞 ℚ) ℚ => f (u q.1 q.2 * (g * t i)) :=
-    fun i => hc.comp (hu.mul continuous_const)
-  have hin : ∀ i x, Integrable (fun y => f (u x y * (g * t i))) ν0 := fun i x =>
-    integrable_of_continuous ν0 hC hνC _ (hc.comp ((hu.comp (Continuous.prodMk_right x)).mul continuous_const))
-  have hout : ∀ i, Integrable (fun x => ∫ y, f (u x y * (g * t i)) ∂ν0) ν0 := fun i =>
-    integrable_of_continuous ν0 hC hνC _ (continuous_integral_of_continuous ν0 hC hνC _ (hjc i))
-  have hinner : ∀ x, ∫ y, (∑ i, c i * f (u x y * g * t i)) ∂ν0 = ∑ i, c i * ∫ y, f (u x y * (g * t i)) ∂ν0 := by
-    intro x
-    simp_rw [mul_assoc]
-    rw [integral_finsetSum _ fun i _ => (hin i x).const_mul (c i)]
-    exact Finset.sum_congr rfl fun i _ => integral_const_mul _ _
-  simp_rw [hinner]
-  rw [integral_finsetSum _ fun i _ => (hout i).const_mul (c i)]
-  exact Finset.sum_congr rfl fun i _ => integral_const_mul _ _
-
 theorem integral_integral_archDeriv_eq_zero {Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ} (hΦc : Continuous Φ)
     (hΦs : WhittakerBlock.IsArchSmooth3 Φ) (i j : Fin 3)
     (hΦ'c : Continuous (WhittakerBlock.archDeriv i j Φ))
@@ -8636,20 +8612,6 @@ end Cusp
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_level_forall_foldr_archDeriv_invariant_cuspidal_archSmooth.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_level_forall_foldr_archDeriv_invariant_cuspidal_archSmooth.LanglandsTunnell.CubicInduction P2MW.S_LanglandsTunnell_CubicInduction_exists_level_forall_foldr_archDeriv_invariant_cuspidal_archSmooth.LanglandsTunnell.CubicInduction.AdelicCountability"
 
 section Words
-
-theorem isArchSmooth3_sum_translate (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hsa : WhittakerBlock.IsArchSmooth3 f)
-    (n : ℕ) (c : Fin n → ℂ) (t : Fin n → AdelicGL 3 (𝓞 ℚ) ℚ) (ht : ∀ i, archComponent3 (𝓞 ℚ) ℚ (t i) = 1) :
-    WhittakerBlock.IsArchSmooth3 (fun x => ∑ i, c i * f (x * t i)) := by
-  intro g
-  have heq : (fun e : Fin 3 → Fin 3 → ℝ => ∑ i, c i * f (g * WhittakerBlock.archRealLift3 e * t i)) =
-      fun e => ∑ i, c i * f (g * t i * WhittakerBlock.archRealLift3 e) := by
-    funext e
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have hcomm : t i * WhittakerBlock.archRealLift3 e = WhittakerBlock.archRealLift3 e * t i :=
-      commute_archRealLift3 (t i) (ht i) (Matrix.of e)
-    rw [mul_assoc, ← hcomm, ← mul_assoc]
-  rw [heq]
-  exact ContDiffOn.sum fun i _ => contDiffOn_const.mul (hsa (g * t i))
 
 theorem isArchSmooth3_foldr (v : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (hv : WhittakerBlock.IsArchSmooth3 v)
     (w : List (Fin 3 × Fin 3)) :

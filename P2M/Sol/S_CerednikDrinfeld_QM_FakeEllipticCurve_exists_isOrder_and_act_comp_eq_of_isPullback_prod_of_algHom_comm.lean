@@ -74,8 +74,6 @@ def preimageOrder : Submodule ℤ ℍ[ℚ, a₁, b₁] where
     rw [map_zsmul τ n x, Matrix.smul_apply]
     exact O.smul_mem n (hx i l)
 
-theorem mem_preimageOrder (x : ℍ[ℚ, a₁, b₁]) : x ∈ preimageOrder O τ ↔ ∀ i l : Fin 2, τ x i l ∈ O := Iff.rfl
-
 include hO in
 private theorem _root_.P2mQuatCentraliserOrder.one_mem : (1 : ℍ[ℚ, a₁, b₁]) ∈ preimageOrder O τ := by
   intro i l

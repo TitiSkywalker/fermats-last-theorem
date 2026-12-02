@@ -20,27 +20,6 @@ namespace Ws23Sqrt
 
 variable {R : Type u} [CommRing R]
 
-def IsPtHom {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f) : Prop :=
-  ∀ (T : Scheme.{u}) (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-    (L.mul t x y).1 ≫ φ = (L'.mul t (mapPt φ hφ x) (mapPt φ hφ y)).1
-
-theorem IsPtHom.inv {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {L : RelativeGroupLaw R f} {L' : RelativeGroupLaw R f'} (e : A ≅ A') {he : e.hom ≫ f' = f}
-    (h : IsPtHom L L' e.hom he) (hei : e.inv ≫ f = f') : IsPtHom L' L e.inv hei := by
-  intro T t x y
-  have h1 := h T t (mapPt e.inv hei x) (mapPt e.inv hei y)
-  have ex : mapPt e.hom he (mapPt e.inv hei x) = x := Subtype.ext (by simp [mapPt_coe])
-  have ey : mapPt e.hom he (mapPt e.inv hei y) = y := Subtype.ext (by simp [mapPt_coe])
-  rw [ex, ey] at h1
-  rw [← cancel_mono e.hom, Category.assoc, Iso.inv_hom_id, Category.comp_id]
-  exact h1.symm
-
-theorem mul_val_congr {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P P' Q Q' : SchemeHomOver t f)
-    (hP : P.1 = P'.1) (hQ : Q.1 = Q'.1) : (L.mul t P Q).1 = (L.mul t P' Q').1 := by
-  cases Subtype.ext hP; cases Subtype.ext hQ; rfl
-
 theorem schemeHomOverComp_inv {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :

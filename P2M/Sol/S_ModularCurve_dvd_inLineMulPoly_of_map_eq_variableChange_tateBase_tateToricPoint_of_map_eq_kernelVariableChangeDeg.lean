@@ -57,12 +57,6 @@ theorem coeffMap_ofPowerSeries (φ : PowerSeries R) :
   · exact map_zero f
   · exact (PowerSeries.coeff_map _ _ _).symm
 
-theorem coeffMap_injective (hf : Function.Injective f) : Function.Injective (coeffMap f) := by
-  intro x y hxy
-  ext k
-  apply hf
-  rw [← coeffMap_coeff, ← coeffMap_coeff, hxy]
-
 theorem coeffMap_laurentOfInt (φ : PowerSeries ℤ) : coeffMap f (laurentOfInt R φ) = laurentOfInt S φ := by
   rw [laurentOfInt, laurentOfInt, RingHom.comp_apply, RingHom.comp_apply, coeffMap_ofPowerSeries]
   congr 1

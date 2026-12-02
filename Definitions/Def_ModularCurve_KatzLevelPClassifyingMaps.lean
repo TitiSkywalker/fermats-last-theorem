@@ -260,10 +260,6 @@ def UnivBasisRing.classify (W : WeierstrassCurve T) (hW : IsUnit ((p : T) * W.Δ
     (hD : IsLevelPStructure W p D) : UnivBasisRing p →+* T :=
   BasisRing.lift (univCurve p) p (UnivBase.lift p W hW) D (isLevelPStructure_map_univBaseLift p W hW D hD)
 
-theorem UnivBasisRing.classify_comp_ofBase :
-    (UnivBasisRing.classify p W hW D hD).comp (UnivBasisRing.ofBase p) = UnivBase.lift p W hW :=
-  BasisRing.lift_comp_ofBase _ p _ _ _
-
 theorem univCurveT_map_classify : (univCurveT p).map (UnivBasisRing.classify p W hW D hD) = W := by
   rw [UnivBasisRing.classify, univCurveT, basisCurve_map_lift, univCurve_map_lift]
 
@@ -318,8 +314,6 @@ instance : IsScalarTower (UnivBasisRing p) (VCPoly p) (VCRing p) :=
   inferInstanceAs (IsScalarTower (UnivBasisRing p) (VCPoly p) (Localization.Away (MvPolynomial.X 0 : VCPoly p)))
 
 def VCRing.ofUniv : UnivBasisRing p →+* VCRing p := algebraMap (UnivBasisRing p) (VCRing p)
-
-theorem VCRing.algebraMap_eq : algebraMap (UnivBasisRing p) (VCRing p) = VCRing.ofUniv p := rfl
 
 theorem VCRing.ofUniv_eq_comp :
     VCRing.ofUniv p = (algebraMap (VCPoly p) (VCRing p)).comp MvPolynomial.C := by
@@ -495,8 +489,6 @@ instance : IsScalarTower (UnivBasisRing p) (BorelPRing p a) (BorelRing p a) :=
 
 def BorelRing.ofUniv : UnivBasisRing p →+* BorelRing p a := algebraMap (UnivBasisRing p) (BorelRing p a)
 
-theorem BorelRing.algebraMap_eq : algebraMap (UnivBasisRing p) (BorelRing p a) = BorelRing.ofUniv p a := rfl
-
 theorem BorelRing.ofUniv_eq_comp : BorelRing.ofUniv p a =
     (algebraMap (BorelPRing p a) (BorelRing p a)).comp (BorelPRing.ofUniv p a) := by
   rw [BorelRing.ofUniv, IsScalarTower.algebraMap_eq (UnivBasisRing p) (BorelPRing p a) (BorelRing p a),
@@ -513,10 +505,6 @@ def borelData : LevelPData (BorelRing p a) := (univData p).map (BorelRing.ofUniv
 def borelData' : LevelPData (BorelRing p a) :=
   ⟨algebraMap _ _ (BorelPRing.xP p a), algebraMap _ _ (BorelPRing.yP p a),
     algebraMap _ _ (BorelPRing.xQ p a), algebraMap _ _ (BorelPRing.yQ p a)⟩
-
-theorem borelData'_eq_map : borelData' p a =
-    (⟨BorelPRing.xP p a, BorelPRing.yP p a, BorelPRing.xQ p a, BorelPRing.yQ p a⟩ : LevelPData _).map
-      (algebraMap (BorelPRing p a) (BorelRing p a)) := rfl
 
 theorem borelData'_xQ : (borelData' p a).xQ = BorelRing.ofUniv p a (borelX p a) := by
   rw [BorelRing.ofUniv_eq_comp]; rfl
@@ -617,10 +605,6 @@ theorem BorelRing.lift_comp_ofUniv : (BorelRing.lift p a φ D' hD' hxQ).comp (Bo
 theorem borelCurve_map_lift :
     (borelCurve p a).map (BorelRing.lift p a φ D' hD' hxQ) = (univCurveT p).map φ := by
   rw [borelCurve, WeierstrassCurve.map_map, BorelRing.lift_comp_ofUniv]
-
-theorem borelData_map_lift :
-    (borelData p a).map (BorelRing.lift p a φ D' hD' hxQ) = (univData p).map φ := by
-  rw [borelData, LevelPData.map_map, BorelRing.lift_comp_ofUniv]
 
 theorem borelData'_map_lift : (borelData' p a).map (BorelRing.lift p a φ D' hD' hxQ) = D' := by
   refine LevelPData.ext ?_ ?_ ?_ ?_

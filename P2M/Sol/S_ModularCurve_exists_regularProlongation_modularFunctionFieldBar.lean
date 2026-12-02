@@ -293,10 +293,6 @@ theorem ϖ_qExpand_jqModC (d : ℕ) [NeZero d] :
     ϖ A (qExpand A d (jqModC A)) = qExpand kk d (jqModC kk) := by
   rw [coeffMap_qExpand, coeffMap_jqModC]
 
-theorem qExpand_jqModC_ne_zero (K : Type*) [Field K] (d : ℕ) [NeZero d] :
-    qExpand K d (jqModC K) ≠ 0 := fun h =>
-  jqModC_ne_zero_of_nontrivial K (qExpand_injective (R := K) (N := d) (by rw [h, map_zero]))
-
 theorem exists_frac_form (f : FF) (hf : f ≠ 0) :
     ∃ c : L, c ≠ 0 ∧ ∃ x₀ y₀ : LaurentSeries A, ϖ A x₀ ≠ 0 ∧ ϖ A y₀ ≠ 0 ∧
       (f : LaurentSeries L) * ι A y₀ = algebraMap L (LaurentSeries L) c * ι A x₀ := by
@@ -582,9 +578,6 @@ def jF : FF := ⟨coeffEmb L jq, coeffEmb_mem_laurentBaseChange L (modularFuncti
 
 theorem coe_jF : ((jF N : FF) : LaurentSeries L) = jqModC L := coeffMap_jqModC _
 
-theorem coe_jF' : ((jF N : FF) : LaurentSeries L) = ι A (jqModC A) := by
-  rw [coe_jF, coeffMap_jqModC]
-
 def jbar (K : Type*) [Field K] : modularFunctionFieldFullC K N := ⟨jqModC K, jqModC_mem_full K N⟩
 
 theorem exists_resHom_eq {z : LaurentSeries kk} (hz : z ∈ modularFunctionFieldFullC kk N) :
@@ -861,22 +854,6 @@ theorem exists_smul_mem_resF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ mod
     ∃ c : L, ∃ h : c • f ∈ gaussRing A N, resF A N hmem ⟨c • f, h⟩ ≠ 0 := by
   obtain ⟨c, h, hne⟩ := exists_smul_mem_gaussRing A N f hf
   exact ⟨c, h, (resF_ne_zero_iff A N hmem _).mpr hne⟩
-
-theorem jF_mem_gaussRing : (jF N : FF) ∈ gaussRing A N :=
-  (mem_gaussRing_iff A N _).mpr ⟨jqModC A, 1, by rw [map_one]; exact one_ne_zero,
-    by rw [map_one, mul_one, coe_jF']⟩
-
-theorem resHom_jF : resHom A N ⟨jF N, jF_mem_gaussRing A N⟩ = jqModC kk := by
-  rw [resHom_eq A N (f := ⟨jF N, jF_mem_gaussRing A N⟩) (x := jqModC A) (y := 1)
-    (by rw [map_one]; exact one_ne_zero) (by rw [map_one, mul_one]; exact coe_jF' A N),
-    map_one, div_one, coeffMap_jqModC]
-
-theorem resF_jF (hmem : ∀ f : gaussRing A N, resHom A N f ∈ modularFunctionFieldFullC kk N) : resF A N hmem ⟨jF N, jF_mem_gaussRing A N⟩ = jbar N kk :=
-  Subtype.ext (resHom_jF A N)
-
-theorem transcendental_jbar (K : Type*) [Field K] : Transcendental K (jbar N K : modularFunctionFieldFullC K N) :=
-  fun h => transcendental_jqModC K
-    ((isAlgebraic_algHom_iff (modularFunctionFieldFullC K N).val Subtype.val_injective).mpr h)
 
 theorem finrank_adjoin_transport {E E' : IntermediateField L (LaurentSeries L)} (h : E = E')
     {x : LaurentSeries L} (hx : x ∈ E) (hx' : x ∈ E') :

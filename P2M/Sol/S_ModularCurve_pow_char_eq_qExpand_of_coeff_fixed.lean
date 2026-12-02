@@ -33,8 +33,6 @@ def laurentMap (f : R →+* S) : LaurentSeries R →+* LaurentSeries S where
     rw [HahnSeries.coeff_add, HahnSeries.coeff_add, map_add]
     rfl
 
-theorem laurentMap_apply (f : R →+* S) (x : LaurentSeries R) : laurentMap f x = x.map f := rfl
-
 @[scoped simp]
 theorem laurentMap_coeff (f : R →+* S) (x : LaurentSeries R) (k : ℤ) :
     (laurentMap f x).coeff k = f (x.coeff k) := rfl
@@ -56,15 +54,6 @@ theorem laurentMap_ofPowerSeries (f : R →+* S) (p : PowerSeries R) :
     rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff,
       PowerSeries.coeff_map]
   · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
-
-theorem laurentMap_qExpand (f : R →+* S) (N : ℕ) [NeZero N] (x : LaurentSeries R) :
-    laurentMap f (qExpand R N x) = qExpand S N (laurentMap f x) := by
-  ext k
-  rw [laurentMap_coeff]
-  by_cases hk : (N : ℤ) ∣ k
-  · obtain ⟨m, rfl⟩ := hk
-    rw [qExpand_coeff_mul, qExpand_coeff_mul, laurentMap_coeff]
-  · rw [qExpand_coeff_of_not_dvd N x hk, qExpand_coeff_of_not_dvd N _ hk, map_zero]
 
 end LaurentMap
 
@@ -142,21 +131,6 @@ end KeyLemma
 section IntCastImage
 
 variable {K : Type*} [CommRing K] (ℓ : ℕ) [Fact ℓ.Prime] [CharP K ℓ]
-
-theorem intCast_pow_char_eq (n : ℤ) : ((n : K) : K) ^ ℓ = (n : K) := by
-  haveI : ExpChar K ℓ := ExpChar.prime (Fact.out : ℓ.Prime)
-  have h : (frobenius K ℓ).comp (Int.castRingHom K) = Int.castRingHom K :=
-    RingHom.ext_int _ _
-  calc ((n : K) : K) ^ ℓ = frobenius K ℓ (Int.castRingHom K n) := rfl
-    _ = ((frobenius K ℓ).comp (Int.castRingHom K)) n := rfl
-    _ = Int.castRingHom K n := by rw [h]
-    _ = (n : K) := rfl
-
-theorem pow_char_laurentMap_intCast_eq_qExpand (sInt : LaurentSeries ℤ) :
-    (laurentMap (Int.castRingHom K) sInt) ^ ℓ
-      = qExpand K ℓ (laurentMap (Int.castRingHom K) sInt) :=
-  pow_char_eq_qExpand_of_coeff_fixed ℓ (laurentMap (Int.castRingHom K) sInt)
-    fun k => by rw [laurentMap_coeff]; exact intCast_pow_char_eq ℓ (sInt.coeff k)
 
 end IntCastImage
 

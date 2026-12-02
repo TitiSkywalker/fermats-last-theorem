@@ -202,9 +202,6 @@ variable {a b : ℚ}
 
 open QuaternionAlgebra
 
-theorem qmPeriodMap_eq_Phi (ι : ℍ[ℚ, a, b] →ₐ[ℚ] M2) (τ : UpperHalfPlane) (x : ℍ[ℚ, a, b]) :
-    qmPeriodMap ι τ x = Phi (τ : ℂ) (ι x) := rfl
-
 theorem span_fourVec (ha : a ≠ 0) (hb : b ≠ 0) (ι : ℍ[ℚ, a, b] →ₐ[ℚ] M2) :
     Submodule.span ℝ (Set.range (fourVec ι)) = ⊤ :=
   (linearIndependent_fourVec ha hb ι).span_eq_top_of_card_eq_finrank (by simp [finrank_M2])

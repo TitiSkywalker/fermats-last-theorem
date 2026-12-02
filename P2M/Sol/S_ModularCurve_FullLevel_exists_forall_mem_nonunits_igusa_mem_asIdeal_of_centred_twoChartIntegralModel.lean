@@ -67,60 +67,6 @@ theorem exists_comap_eq_of_ιFin_eq_ιInf (y : XFin R F j) (y' : XInf R F j)
   obtain ⟨z, h1, h2⟩ := exists_mid_of_ιFin_eq_ιInf R F j y y' h
   exact ⟨z, by rw [← h1]; rfl, by rw [← h2]; rfl⟩
 
-theorem jInvChartInf_mem_of_not_mem_range (y' : XInf R F j)
-    (hx : (ιInf R F j).base y' ∉ Set.range (ιFin R F j).base) :
-    jInvChartInf R F j ∈ y'.asIdeal := by
-  by_contra hj
-  letI : Algebra (chartAlgInf R F j) (chartAlgMid R F j) := (inclInf R F j).toRingHom.toAlgebra
-  haveI : IsLocalization.Away (jInvChartInf R F j) (chartAlgMid R F j) :=
-    isLocalization_away_inclInf R F j
-  have hdisj : Disjoint (↑(Submonoid.powers (jInvChartInf R F j)) : Set (chartAlgInf R F j))
-      (↑y'.asIdeal : Set (chartAlgInf R F j)) := by
-    rw [Set.disjoint_left]
-    rintro _ ⟨n, rfl⟩ hn
-    exact hj (y'.isPrime.mem_of_pow_mem n hn)
-  have hmem : y' ∈ Set.range (PrimeSpectrum.comap
-      (algebraMap (chartAlgInf R F j) (chartAlgMid R F j))) := by
-    rw [PrimeSpectrum.localization_comap_range (chartAlgMid R F j)
-      (Submonoid.powers (jInvChartInf R F j))]
-    exact hdisj
-  obtain ⟨z, hz⟩ := hmem
-  apply hx
-  have hglue : (ιFin R F j).base ((fFin R F j).base z) = (ιInf R F j).base ((fInf R F j).base z) :=
-    congrArg (fun f => f.base z) (glue_condition R F j)
-  refine ⟨(fFin R F j).base z, hglue.trans ?_⟩
-  show (ιInf R F j).base (PrimeSpectrum.comap (inclInf R F j).toRingHom z) = _
-  rw [← hz]
-  rfl
-
-theorem exists_inf_witness (z : XMid R F j) (b : chartAlgFin R F j) :
-    ∃ (n : ℕ) (g : chartAlgInf R F j),
-      (b : F) * ((jInvChartInf R F j ^ n : chartAlgInf R F j) : F) = (g : F) ∧
-      jInvChartInf R F j ^ n ∉ Ideal.comap (inclInf R F j).toRingHom z.asIdeal ∧
-      (b ∈ Ideal.comap (inclFin R F j).toRingHom z.asIdeal ↔
-        g ∈ Ideal.comap (inclInf R F j).toRingHom z.asIdeal) := by
-  have hj0 : j ≠ 0 := Fact.out
-  have hb : (b : F) ∈ chartAlg R F (insert j⁻¹⁻¹ {j⁻¹}) := by
-    rw [inv_inv]
-    exact chartAlg_mono R F (Set.singleton_subset_iff.2 (Set.mem_insert j _)) b.2
-  obtain ⟨n, hn⟩ := exists_pow_mul_mem_chartAlg (Set.mem_singleton j⁻¹) (inv_ne_zero hj0) hb
-  have hu : IsUnit (inclInf R F j (jInvChartInf R F j) ^ n) := (isUnit_inclInf_jInvChartInf R F j).pow n
-  have e1 : ∀ x, (inclInf R F j).toRingHom x = inclInf R F j x := fun _ => rfl
-  have e2 : ∀ x, (inclFin R F j).toRingHom x = inclFin R F j x := fun _ => rfl
-  refine ⟨n, ⟨j⁻¹ ^ n * b, hn⟩, ?_, ?_, ?_⟩
-  · rw [Subalgebra.coe_pow, coe_jInvChartInf]
-    ring
-  · intro hmem
-    rw [Ideal.mem_comap, e1, map_pow] at hmem
-    exact z.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
-  · rw [Ideal.mem_comap, Ideal.mem_comap, e1, e2]
-    have hprod : inclInf R F j ⟨j⁻¹ ^ n * b, hn⟩ =
-        inclInf R F j (jInvChartInf R F j) ^ n * inclFin R F j b := by
-      apply Subtype.ext
-      rw [Subalgebra.coe_mul, Subalgebra.coe_pow, coe_chartIncl, coe_chartIncl, coe_chartIncl,
-        coe_jInvChartInf]
-    rw [hprod, Ideal.unit_mul_mem_iff_mem _ hu]
-
 end Overlap
 
 section FinWitness

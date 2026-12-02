@@ -58,10 +58,6 @@ theorem v_eq_one_of_norm_eq_one {x : u.adicCompletion F} (h : ‖x‖ = 1) :
   have := v_eq_exp_of_norm_eq_zpow F u (k := 0) (by rw [h, zpow_zero])
   rwa [WithZero.exp_zero] at this
 
-theorem v_le_one_of_norm_le_one {x : u.adicCompletion F} (h : ‖x‖ ≤ 1) :
-    (Valued.v x : WithZero (Multiplicative ℤ)) ≤ 1 :=
-  Valued.toNormedField.norm_le_one_iff.1 h
-
 theorem mem_integers_iff_v (x : u.adicCompletion F) :
     x ∈ u.adicCompletionIntegers F ↔ (Valued.v x : WithZero (Multiplicative ℤ)) ≤ 1 :=
   HeightOneSpectrum.mem_adicCompletionIntegers _ _ _
@@ -82,10 +78,6 @@ theorem algebraMap_int_coe (x : v.adicCompletionIntegers K) :
         w.1.adicCompletionIntegers L) : w.1.adicCompletion L) =
       algebraMap (v.adicCompletion K) (w.1.adicCompletion L) (x : v.adicCompletion K) := rfl
 
-theorem algebraMap_int_field (x : v.adicCompletionIntegers K) :
-    algebraMap (v.adicCompletionIntegers K) (w.1.adicCompletion L) x =
-      algebraMap (v.adicCompletion K) (w.1.adicCompletion L) (x : v.adicCompletion K) := rfl
-
 variable (hw : Ideal.ramificationIdx' (HeightOneSpectrum.under (𝓞 K) w.1).asIdeal w.1.asIdeal = 1)
 include hw
 
@@ -94,11 +86,6 @@ theorem v_algebraMap (x : v.adicCompletion K) :
       Valued.v x := by
   change Valued.v (w.adicCompletionSemialgHom K L x) = _
   rw [HeightOneSpectrum.Extension.valued_adicCompletionSemialgHom K L w x, hw, pow_one]
-
-theorem algebraMap_mem_integers_iff (x : v.adicCompletion K) :
-    algebraMap (v.adicCompletion K) (w.1.adicCompletion L) x ∈ w.1.adicCompletionIntegers L ↔
-      x ∈ v.adicCompletionIntegers K := by
-  rw [mem_integers_iff_v, mem_integers_iff_v, v_algebraMap K L v w hw]
 
 theorem exists_eq_algebraMap_mul_unit {y : w.1.adicCompletion L} (hy : y ≠ 0) :
     ∃ x : v.adicCompletion K, x ≠ 0 ∧
@@ -244,32 +231,9 @@ theorem le_exp_neg_one_of_lt_one {x : WithZero (Multiplicative ℤ)} (hx : x < 1
     rw [WithZero.exp_le_exp]
     omega
 
-theorem exp_neg_one_pow (m : ℕ) : (WithZero.exp (-1 : ℤ)) ^ m = WithZero.exp (-(m : ℤ)) := by
-  rw [← WithZero.exp_nsmul, smul_neg, nsmul_one]
-
 theorem isUnit_int_iff (x : v.adicCompletionIntegers K) :
     IsUnit x ↔ (Valued.v (x : v.adicCompletion K) : WithZero (Multiplicative ℤ)) = 1 :=
   Valuation.Integers.isUnit_iff_valuation_eq_one (Valuation.integer.integers _)
-
-theorem associated_of_v_eq {x y : v.adicCompletionIntegers K} (hy : y ≠ 0)
-    (h : (Valued.v (x : v.adicCompletion K) : WithZero (Multiplicative ℤ)) = Valued.v (y : v.adicCompletion K)) :
-    Associated x y := by
-  have hy' : (y : v.adicCompletion K) ≠ 0 := fun h' => hy (Subtype.ext h')
-  have hvy : (Valued.v (y : v.adicCompletion K) : WithZero (Multiplicative ℤ)) ≠ 0 := (Valuation.ne_zero_iff _).2 hy'
-  have hx' : (x : v.adicCompletion K) ≠ 0 := by
-    intro h'
-    rw [h', map_zero] at h
-    exact hvy h.symm
-  set t : v.adicCompletion K := (y : v.adicCompletion K) * (x : v.adicCompletion K)⁻¹ with ht
-  have hvt : (Valued.v t : WithZero (Multiplicative ℤ)) = 1 := by
-    rw [ht, map_mul, map_inv₀, h, mul_inv_cancel₀ hvy]
-  have htO : t ∈ v.adicCompletionIntegers K := (mem_integers_iff_v K v t).2 hvt.le
-  obtain ⟨u, hu⟩ := (isUnit_int_iff K v ⟨t, htO⟩).2 hvt
-  refine ⟨u, Subtype.ext ?_⟩
-  change (x : v.adicCompletion K) * ((u : v.adicCompletionIntegers K) : v.adicCompletion K) = y
-  rw [hu]
-  change (x : v.adicCompletion K) * t = y
-  rw [ht, mul_comm, inv_mul_cancel_right₀ hx']
 
 variable (ϖ : v.adicCompletion K) (hϖ : ‖ϖ‖ = (Ideal.absNorm v.asIdeal : ℝ)⁻¹)
 include hϖ
@@ -316,11 +280,6 @@ theorem irreducible_piO : Irreducible (piO K v ϖ hϖ) := by
       rw [mul_one, hv] at hlt'
       exact lt_irrefl _ hlt'
 
-theorem v_piO_pow (m : ℕ) :
-    (Valued.v (((piO K v ϖ hϖ) ^ m : v.adicCompletionIntegers K) : v.adicCompletion K) : WithZero (Multiplicative ℤ)) =
-      WithZero.exp (-(m : ℤ)) := by
-  rw [SubmonoidClass.coe_pow, map_pow, coe_piO, v_pi K v ϖ hϖ, exp_neg_one_pow]
-
 end Uniformizer
 
 section Rank
@@ -366,8 +325,6 @@ include hϖ in
 theorem pis_ne_zero : pis K L v w ϖ s ≠ 0 :=
   (map_ne_zero _).2 (pow_ne_zero _ (pi_ne_zero K v ϖ hϖ))
 
-theorem theta_pis : θ (pis K L v w ϖ s) = pis K L v w ϖ s := θ.commutes _
-
 include hϖ in
 theorem mulLeft_pis_injective : Function.Injective (AddMonoidHom.mulLeft (pis K L v w ϖ s)) := by
   intro x y hxy
@@ -379,27 +336,6 @@ abbrev iota : w.1.adicCompletionIntegers L →+ w.1.adicCompletion L :=
 theorem iota_apply (y : w.1.adicCompletionIntegers L) : iota K L v w y = (y : w.1.adicCompletion L) := rfl
 
 theorem iota_injective : Function.Injective (iota K L v w) := fun _ _ h => Subtype.ext h
-
-theorem map_iota_smul_top :
-    ((Ideal.span {(piO K v ϖ hϖ) ^ s} • ⊤ :
-        Submodule (v.adicCompletionIntegers K) (w.1.adicCompletionIntegers L)).toAddSubgroup).map (iota K L v w) =
-    (w.1.adicCompletionIntegers L).toAddSubgroup.map (AddMonoidHom.mulLeft (pis K L v w ϖ s)) := by
-  ext x
-  rw [AddSubgroup.mem_map, AddSubgroup.mem_map]
-  constructor
-  · rintro ⟨y, hy, rfl⟩
-    rw [Submodule.mem_toAddSubgroup, Submodule.ideal_span_singleton_smul,
-      Submodule.mem_smul_pointwise_iff_exists] at hy
-    obtain ⟨z, -, rfl⟩ := hy
-    refine ⟨(z : w.1.adicCompletion L), z.2, ?_⟩
-    rw [AddMonoidHom.coe_mulLeft, iota_apply, pis_eq K L v w ϖ hϖ s]
-    rfl
-  · rintro ⟨t, ht, rfl⟩
-    refine ⟨(piO K v ϖ hϖ ^ s) • (⟨t, ht⟩ : w.1.adicCompletionIntegers L), ?_, ?_⟩
-    · rw [Submodule.mem_toAddSubgroup, Submodule.ideal_span_singleton_smul, Submodule.mem_smul_pointwise_iff_exists]
-      exact ⟨⟨t, ht⟩, Submodule.mem_top, rfl⟩
-    · rw [AddMonoidHom.coe_mulLeft, iota_apply, pis_eq K L v w ϖ hϖ s]
-      rfl
 
 end Transport
 
@@ -419,27 +355,6 @@ theorem mulLeft_algebraMap_surjective (t : v.adicCompletion K) (ht : t ≠ 0) :
   intro y
   refine ⟨algebraMap (v.adicCompletion K) (w.1.adicCompletion L) t⁻¹ * y, ?_⟩
   rw [AddMonoidHom.coe_mulLeft, ← mul_assoc, ← map_mul, mul_inv_cancel₀ ht, map_one, one_mul]
-
-theorem P_comp_mulLeft (θ : (w.1.adicCompletion L) ≃ₐ[v.adicCompletion K] (w.1.adicCompletion L))
-    (c : w.1.adicCompletion L) (t : v.adicCompletion K) :
-    (θ.toAlgHom.toRingHom.toAddMonoidHom - AddMonoidHom.mulLeft c).comp
-        (AddMonoidHom.mulLeft (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) t)) =
-      (AddMonoidHom.mulLeft (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) t)).comp
-        (θ.toAlgHom.toRingHom.toAddMonoidHom - AddMonoidHom.mulLeft c) := by
-  ext y
-  show θ.toAlgHom.toRingHom (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) t * y) -
-      c * (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) t * y) =
-    algebraMap (v.adicCompletion K) (w.1.adicCompletion L) t * (θ.toAlgHom.toRingHom y - c * y)
-  rw [map_mul, mul_sub, mul_left_comm]
-  congr 1
-  show θ (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) t) * θ y = _
-  rw [AlgEquiv.commutes]
-  rfl
-
-theorem mulLeft_comp_mulLeft (a b : w.1.adicCompletion L) :
-    (AddMonoidHom.mulLeft a).comp (AddMonoidHom.mulLeft b) = AddMonoidHom.mulLeft (a * b) := by
-  ext y
-  simp only [AddMonoidHom.coe_comp, Function.comp_apply, AddMonoidHom.coe_mulLeft, mul_assoc]
 
 include hϖ in
 
@@ -611,9 +526,6 @@ theorem v_algebraMap (x : Kv) :
   change Valued.v (w.adicCompletionSemialgHom K L x) = _
   rw [HeightOneSpectrum.Extension.valued_adicCompletionSemialgHom K L w x, hw, pow_one]
 
-theorem norm_algebraMap_eq_one_iff (x : Kv) : ‖algebraMap Kv Lw x‖ = 1 ↔ ‖x‖ = 1 := by
-  rw [norm_eq_one_iff_v, norm_eq_one_iff_v, v_algebraMap K L v w hw]
-
 theorem norm_algebraMap_uniformizer {ϖ : Kv} (hϖ : ‖ϖ‖ = (qv K v)⁻¹) :
     ‖algebraMap Kv Lw ϖ‖ = (qv L w.1)⁻¹ := by
   have h1 := v_eq_exp_of_norm_eq_zpow K v (k := -1) (by rw [hϖ, zpow_neg, zpow_one])
@@ -752,9 +664,6 @@ theorem algebraMap_pow_mem (t : ℕ) : algebraMap (v.adicCompletion K) (w.1.adic
   dsimp only [pis] at h
   rw [h]
   exact SetLike.coe_mem _
-
-include hϖ in
-theorem algebraMap_pow_ne_zero (t : ℕ) : algebraMap (v.adicCompletion K) (w.1.adicCompletion L) (ϖ ^ t) ≠ 0 := pis_ne_zero K L v w ϖ hϖ t
 
 include hϖ in
 

@@ -330,10 +330,6 @@ theorem IntertwinesAlong.inv {ι : F →+* F'} {g : SemilinearAut K F} {g' : Sem
   rw [smul_inv_smul] at hx
   rw [← hx, inv_smul_smul]
 
-theorem IntertwinesAlong.one (ι : F →+* F') :
-    IntertwinesAlong ι (1 : SemilinearAut K F) (1 : SemilinearAut K F') := fun x => by
-  rw [one_smul, one_smul]
-
 theorem IntertwinesAlong.mul {ι : F →+* F'} {g₁ g₂ : SemilinearAut K F}
     {g₁' g₂' : SemilinearAut K F'} (h₁ : IntertwinesAlong ι g₁ g₁')
     (h₂ : IntertwinesAlong ι g₂ g₂') : IntertwinesAlong ι (g₁ * g₂) (g₁' * g₂') := fun x => by

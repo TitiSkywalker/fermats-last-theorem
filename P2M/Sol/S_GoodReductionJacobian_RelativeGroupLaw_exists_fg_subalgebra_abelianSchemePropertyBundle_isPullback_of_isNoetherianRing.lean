@@ -152,9 +152,6 @@ section Stages
 
 variable {A₀ : Type u} [CommRing A₀] {A : Type u} [CommRing A] [Algebra A₀ A]
 
-abbrev bT (T : Subalgebra A₀ A) : (Spec (CommRingCat.of ↥T) : Scheme.{u}) ⟶ Spec (CommRingCat.of A₀) :=
-  Spec.map (CommRingCat.ofHom (algebraMap A₀ ↥T))
-
 abbrev uA (T : Subalgebra A₀ A) : (Spec (CommRingCat.of A) : Scheme.{u}) ⟶ Spec (CommRingCat.of ↥T) :=
   Spec.map (CommRingCat.ofHom (algebraMap ↥T A))
 

@@ -35,13 +35,6 @@ theorem coeffMap_qExpand {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     rw [coeffMap_coeff, qExpand_coeff_mul, qExpand_coeff_mul, coeffMap_coeff]
   · rw [coeffMap_coeff, qExpand_coeff_of_not_dvd N _ hk, qExpand_coeff_of_not_dvd N _ hk, map_zero]
 
-theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (hf : Function.Injective f) :
-    Function.Injective (coeffMap f : LaurentSeries R → LaurentSeries S) := by
-  intro x y h
-  ext k
-  apply hf
-  rw [← coeffMap_coeff, ← coeffMap_coeff, h]
-
 section Core
 
 noncomputable abbrev Rram (L : Type*) [Field L] (ζ : Lˣ) (c : ℕ) : LaurentSeries L := qTwist (ζ ^ c) (jqModC L)

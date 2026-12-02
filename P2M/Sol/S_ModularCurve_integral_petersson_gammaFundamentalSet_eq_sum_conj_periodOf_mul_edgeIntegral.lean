@@ -69,15 +69,9 @@ theorem hasDerivAt_mob (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
   field_simp
   ring
 
-theorem continuousOn_mob (γ : SL(2, ℤ)) : ContinuousOn (mob γ) {z : ℂ | 0 < z.im} :=
-  fun z hz => (hasDerivAt_mob γ hz).continuousAt.continuousWithinAt
-
 theorem coe_smul_ofComplex (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
     ((γ • ofComplex z : ℍ) : ℂ) = mob γ z := by
   rw [coe_smul, ofComplex_apply_of_im_pos hz]
-
-theorem im_mob_pos (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) : 0 < (mob γ z).im := by
-  rw [← coe_smul_ofComplex γ hz]; exact (γ • ofComplex z).im_pos
 
 def slashC (φ : ℍ → ℂ) (σ : SL(2, ℤ)) (z : ℂ) : ℂ :=
   φ (σ • ofComplex z) / denom (σ : GL (Fin 2) ℝ) (ofComplex z) ^ 2

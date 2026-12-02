@@ -36,11 +36,6 @@ lemma baseFun_apply (V : B.Opens) (r : R) :
     baseFun q V r = B.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op (q.appTop ((Scheme.ΓSpecIso (.of R)).inv r)) :=
   rfl
 
-lemma map_baseFun {V W : B.Opens} (h : W ≤ V) (r : R) :
-    B.presheaf.map (homOfLE h).op (baseFun q V r) = baseFun q W r := by
-  rw [baseFun_apply, baseFun_apply, ← CategoryTheory.comp_apply, ← Functor.map_comp]
-  rfl
-
 lemma app_baseFun {B' : Scheme.{u}} (p : B' ⟶ B) (V : B.Opens) (r : R) :
     p.app V (baseFun q V r) = baseFun (p ≫ q) (p ⁻¹ᵁ V) r := by
   rw [baseFun_apply, baseFun_apply, Scheme.Hom.comp_appTop, CategoryTheory.comp_apply]
@@ -88,14 +83,6 @@ lemma sbc_surj (V : B.Opens) (hV : IsAffineOpen V) (x : Γ(BC T q, pr T q ⁻¹�
   refine ⟨y, ⟨m, hm⟩, ?_⟩
   rw [← app_baseFun]
   exact h
-
-lemma sbc_exists_of_eq (V : B.Opens) (hV : IsAffineOpen V) (y y' : Γ(B, V))
-    (h : (pr T q).app V y = (pr T q).app V y') :
-    ∃ m : M, baseFun q V m * y = baseFun q V m * y' := by
-  letI := ((pr T q).app V).hom.toAlgebra
-  haveI := isLocalization_sections M T q V hV
-  obtain ⟨⟨_, ⟨m, hm, rfl⟩⟩, hc⟩ := (IsLocalization.eq_iff_exists (M.map (baseFun q V : R →* Γ(B, V))) _).1 h
-  exact ⟨⟨m, hm⟩, hc⟩
 
 end SBC
 

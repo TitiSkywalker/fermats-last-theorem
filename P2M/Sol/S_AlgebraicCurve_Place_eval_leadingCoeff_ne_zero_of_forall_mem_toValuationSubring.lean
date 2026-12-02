@@ -118,13 +118,6 @@ private theorem _root_.AlgebraicCurve.Place.g2p_sub_mem_maximalIdeal (hv : v.IsR
 
 p2m_export "AlgebraicCurve.Place" "g2p_sub_mem_maximalIdeal"
 
-theorem g2p_isUnit_add_of_mem_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R] {a b : R}
-    (ha : IsUnit a) (hb : b ∈ maximalIdeal R) : IsUnit (a + b) := by
-  by_contra h
-  have hab : a + b ∈ maximalIdeal R := (IsLocalRing.mem_maximalIdeal _).mpr h
-  have ha' : a ∈ maximalIdeal R := by simpa using sub_mem hab hb
-  exact (IsLocalRing.mem_maximalIdeal _).mp ha' ha
-
 end AlgebraicCurve.Place
 
 set_option autoImplicit false
@@ -179,23 +172,6 @@ end absolute
 section tower
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F'] [Algebra F F']
   [IsScalarTower K F F']
-
-theorem rfg_ramificationIndex_eq_one_of_ord_eq_one [Algebra.IsIntegral F F'] (w : Place K F')
-    {t : F} (ht : w.ord (algebraMap F F' t) = 1) : w.ramificationIndex F = 1 := by
-  have ht0 : t ≠ 0 := by
-    intro h
-    rw [h, map_zero, ord_zero] at ht
-    exact zero_ne_one ht
-  have h1 := w.ramificationIndex_le_ord (F := F) ht0 (by rw [ht]; exact one_pos)
-  have h2 := w.ramificationIndex_pos (F := F)
-  rw [ht] at h1
-  omega
-
-theorem rfg_inertiaDeg_eq_one_of_isRational [Algebra.IsIntegral F F'] (w : Place K F')
-    (hw : w.IsRational) : w.inertiaDeg F = 1 := by
-  have h := w.deg_restrict_mul_inertiaDeg (F := F)
-  rw [deg_eq_one_of_isRational hw] at h
-  exact Nat.eq_one_of_mul_eq_one_left h
 
 end tower
 

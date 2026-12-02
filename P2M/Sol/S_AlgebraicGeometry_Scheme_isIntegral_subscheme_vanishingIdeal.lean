@@ -42,10 +42,6 @@ theorem isReduced_vanishingIdeal (Z : Closeds V) :
     (X := (IdealSheafData.vanishingIdeal Z).subscheme)
     (IdealSheafData.vanishingIdeal Z).subschemeCover.openCover
 
-theorem support_vanishingIdeal (Z : Closeds V) :
-    (IdealSheafData.vanishingIdeal Z).support = Z := by
-  exact SetLike.coe_injective (IdealSheafData.coe_support_vanishingIdeal Z)
-
 theorem irreducible_vanishingIdeal (Z : Closeds V)
     (hZ : IsIrreducible (Z : Set V)) :
     IrreducibleSpace (IdealSheafData.vanishingIdeal Z).subscheme := by

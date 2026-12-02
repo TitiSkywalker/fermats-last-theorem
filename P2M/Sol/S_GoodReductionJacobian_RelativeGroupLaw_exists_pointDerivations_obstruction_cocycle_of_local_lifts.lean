@@ -93,15 +93,6 @@ theorem specMap_restrict_isoSpec_inv_homOfLE {n : ℕ} (t : 𝒲.Idx (n + 1)) (j
 
 variable (m : ∀ i : 𝒲.ι, (↑(𝒲.U i) : Scheme.{u}) ⟶ A)
 
-theorem chart_comp_eq (hmf : ∀ i, m i ≫ f = (𝒲.U i).ι ≫ pullback.fst f f ≫ f) {n : ℕ} (s : 𝒲.Idx n) (j : Fin (n + 1)) :
-    letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-    ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-        (pullback f f).homOfLE (𝒲.inter_le s j) ≫ m (s.1 j)) ≫ f
-      = Spec.map (CommRingCat.ofHom (algebraMap T' Γ(pullback f f, 𝒲.inter s))) := by
-  rw [Category.assoc, Category.assoc, hmf, Scheme.homOfLE_ι_assoc,
-    ← fromSpec_comp_eq (pullback.fst f f ≫ f) (Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s),
-    IsAffineOpen.isoSpec_inv_ι_assoc]
-
 variable {T : Type u} [CommRing T] (π : T' →+* T)
   {A₀ : Scheme.{u}} (f₀ : A₀ ⟶ Spec (CommRingCat.of T)) (L₀ : RelativeGroupLaw T f₀) (g : A₀ ⟶ A)
 
@@ -124,48 +115,6 @@ theorem isPullback_productLift (hg : IsPullback g f₀ f (Spec.map (CommRingCat.
     rw [pullback.lift_snd]
     exact hO
   exact IsPullback.paste_vert hA hg
-
-theorem chart_comp_eq_mod (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom π)))
-    (hmμ : ∀ i, morphismRestrict (pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) (𝒲.U i) ≫ m i
-        = ((pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-              (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition])) ⁻¹ᵁ (𝒲.U i)).ι ≫
-          (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g)
-    {n : ℕ} (s : 𝒲.Idx n) (j j' : Fin (n + 1)) :
-    letI := algebraOfHom (pullback.fst f f ≫ f) (𝒲.inter s)
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(pullback f f, 𝒲.inter s))))) ≫
-        ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-          (pullback f f).homOfLE (𝒲.inter_le s j) ≫ m (s.1 j))
-      = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(pullback f f, 𝒲.inter s))))) ≫
-        ((Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s).isoSpec.inv ≫
-          (pullback f f).homOfLE (𝒲.inter_le s j') ≫ m (s.1 j')) := by
-  set μ := pullback.lift (pullback.fst f₀ f₀ ≫ g) (pullback.snd f₀ f₀ ≫ g)
-    (by rw [Category.assoc, Category.assoc, hg.w, ← Category.assoc, ← Category.assoc, pullback.condition]) with hμdef
-
-  have key : ∀ j : Fin (n + 1), (μ ∣_ 𝒲.inter s) ≫ (pullback f f).homOfLE (𝒲.inter_le s j) ≫ m (s.1 j)
-      = (μ ⁻¹ᵁ 𝒲.inter s).ι ≫
-        (L₀.mul (pullback.fst f₀ f₀ ≫ f₀) ⟨pullback.fst f₀ f₀, rfl⟩ ⟨pullback.snd f₀ f₀, pullback.condition.symm⟩).1 ≫ g := by
-    intro j
-    have hres : (μ ∣_ 𝒲.inter s) ≫ (pullback f f).homOfLE (𝒲.inter_le s j)
-        = (pullback f₀ f₀).homOfLE (μ.preimage_mono (𝒲.inter_le s j)) ≫ (μ ∣_ 𝒲.U (s.1 j)) := by
-      rw [← cancel_mono (𝒲.U (s.1 j)).ι, Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, Category.assoc,
-        morphismRestrict_ι, Scheme.homOfLE_ι_assoc]
-    rw [← Category.assoc, hres, Category.assoc, hmμ (s.1 j), Scheme.homOfLE_ι_assoc]
-  exact specMap_mk_comp_isoSpec_inv_comp_eq π hπ hker (pullback.fst f f ≫ f) (pullback.fst f₀ f₀ ≫ f₀) μ
-    (isPullback_productLift f π f₀ g hg) (Scheme.OrderedAffineCover.isAffineOpen_inter (pullback.fst f f ≫ f) 𝒲 s)
-    _ _ ((key j).trans (key j').symm)
-
-omit [IsSeparated (pullback.fst f f ≫ f)] in
-
-theorem isPullback_specialFibre [IsLocalRing T'] (hg : IsPullback g f₀ f (Spec.map (CommRingCat.ofHom π)))
-    (ρ : T →+* ResidueField T') (hρ : ρ.comp π = residue T')
-    {Ak : Scheme.{u}} (fk : Ak ⟶ Spec (CommRingCat.of (ResidueField T'))) (i₀ : Ak ⟶ A₀)
-    (hi₀ : IsPullback i₀ fk f₀ (Spec.map (CommRingCat.ofHom ρ))) :
-    IsPullback (i₀ ≫ g) fk f (Spec.map (CommRingCat.ofHom (residue T'))) := by
-  have h := IsPullback.paste_horiz hi₀ hg
-  rwa [← Spec.map_comp, show CommRingCat.ofHom π ≫ CommRingCat.ofHom ρ = CommRingCat.ofHom (residue T') from by
-    rw [← CommRingCat.ofHom_comp, hρ]] at h
 
 end Charts
 section Sigma

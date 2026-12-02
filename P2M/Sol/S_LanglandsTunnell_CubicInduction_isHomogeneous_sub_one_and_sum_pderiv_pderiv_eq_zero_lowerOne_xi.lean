@@ -26,10 +26,6 @@ theorem pderiv_comm (i j : Fin 3) (p : R3) :
   have h3 : pderiv i (pderiv j p) - pderiv j (pderiv i p) = 0 := by simpa using h2
   exact sub_eq_zero.mp h3
 
-theorem sort10 (q : R3) : pderiv 0 (pderiv 1 q) = pderiv 1 (pderiv 0 q) := pderiv_comm 0 1 q
-theorem sort20 (q : R3) : pderiv 0 (pderiv 2 q) = pderiv 2 (pderiv 0 q) := pderiv_comm 0 2 q
-theorem sort21 (q : R3) : pderiv 1 (pderiv 2 q) = pderiv 2 (pderiv 1 q) := pderiv_comm 1 2 q
-
 theorem ne01 : (0 : Fin 3) ≠ 1 := by decide
 theorem ne10 : (1 : Fin 3) ≠ 0 := by decide
 theorem ne02 : (0 : Fin 3) ≠ 2 := by decide

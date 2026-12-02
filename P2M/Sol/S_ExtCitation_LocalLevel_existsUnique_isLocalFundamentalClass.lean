@@ -90,9 +90,6 @@ def backAdd : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL →
     show Additive.ofMul (backUnit hcompat d (v + w)) = Additive.ofMul (backUnit hcompat d v) + Additive.ofMul (backUnit hcompat d w)
     rw [backUnit_add]; rfl
 
-theorem backAdd_apply (v : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL) :
-    backAdd hcompat d v = Additive.ofMul (backUnit hcompat d v) := rfl
-
 theorem backUnit_smul (g : G) (v : (Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL) :
     backUnit hcompat d (((Rep.ofMulDistribMulAction H (↥M)ˣ).quotientToInvariants NL).ρ (e g) v) = g • backUnit hcompat d v := by
   obtain ⟨h, hh⟩ := QuotientGroup.mk_surjective (e g)
@@ -253,8 +250,6 @@ def fwd : Rep.res (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (Rep.ofMulDis
         rw [d.coe_smul_eq g h hh]
         rfl }
 
-theorem fwd_hom_apply (v : (↥L)ˣ) : (fwd hcompat d).hom (Additive.ofMul v) = Additive.ofMul (fwdUnit (hLM := hLM) v) := rfl
-
 theorem fwd_char (v : (↥L)ˣ) : (((Additive.toMul ((fwd hcompat d).hom (Additive.ofMul v)) : (↥M)ˣ) : M) : PadicAlgCl q) = ((v : L) : PadicAlgCl q) := rfl
 
 theorem backUnit_fwd (v : (↥L)ˣ) (hv : (fwd hcompat d).hom (Additive.ofMul v) ∈ Representation.invariants ((Rep.ofMulDistribMulAction H (↥M)ˣ).ρ.comp NL.subtype)) :
@@ -286,8 +281,6 @@ def fwd' : Rep.res e.symm.toMonoidHom (Rep.ofMulDistribMulAction G (↥L)ˣ) ⟶
           intro v
           apply Subtype.ext
           exact congrArg (fun ψ : _ →ₗ[ℤ] _ => ψ v) ((fwd hcompat d).hom.isIntertwining' h) }
-
-theorem fwd'_val (v : Additive (↥L)ˣ) : (((fwd' hcompat d).hom v).1 : Additive (↥M)ˣ) = (fwd hcompat d).hom v := rfl
 
 theorem map_fwd_eq_inf_map (c : cocycles₂ (Rep.ofMulDistribMulAction G (↥L)ˣ)) :
     (groupCohomology.map (e.symm.toMonoidHom.comp (QuotientGroup.mk' NL)) (fwd hcompat d) 2).hom ((H2π (Rep.ofMulDistribMulAction G (↥L)ˣ)).hom c) =

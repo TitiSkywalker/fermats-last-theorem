@@ -745,12 +745,6 @@ theorem surj_quotMap_heckeConj_subgroupOf (hq' : q'.Prime) (hq'N : ¬ q' ∣ N)
       rw [hentry, hc₀]
       exact ⟨c₀ * v, by push_cast; linear_combination (-(N : ℤ) * c₀) * huv⟩
 
-theorem iotaChar_eq_pullback_equiv (φ : Additive (Gamma0 (N * q')) →+ ℤ) :
-    iotaChar N q' φ = pullbackHom
-      ((Subgroup.subgroupOfEquivOfLe (Ihara.Gamma0_mul_le N q')).toMonoidHom) φ := by
-  ext j
-  rfl
-
 theorem meet_subgroups_eq (hq' : q'.Prime) (hq'N : ¬ q' ∣ N) (hℓq' : ¬ q' ∣ ℓ)
     [NeZero ℓ] :
     (((Gamma0 (N * q')).subgroupOf (Gamma0 N)).comap (heckeConj N ℓ)).map

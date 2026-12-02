@@ -176,10 +176,6 @@ def shearHomeomorph (c₀ : P → ℝ) (φ : P → (V →L[ℝ] ℝ)) (hc₀ : C
   continuous_toFun := (contDiff_shear c₀ φ hc₀ hc₀0 hφ).continuous
   continuous_invFun := (contDiff_unshear c₀ φ hc₀ hφ).continuous
 
-theorem coe_shearHomeomorph (c₀ : P → ℝ) (φ : P → (V →L[ℝ] ℝ)) (hc₀ : ContDiff ℝ (⊤ : ℕ∞) c₀)
-    (hc₀0 : ∀ p, c₀ p ≠ 0) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) :
-    ⇑(shearHomeomorph c₀ φ hc₀ hc₀0 hφ) = shear c₀ φ := rfl
-
 end Shear
 
 end ParamLogPot

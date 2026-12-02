@@ -24,9 +24,6 @@ namespace CoeffFlowAux
 
 def fl (c d : Fin 3) (s : ℝ) : Fin 3 → Fin 3 → ℝ := fun a b => (if a = b then (1 : ℝ) else 0) + if a = c ∧ b = d then s else 0
 
-theorem fl_apply (c d : Fin 3) (s : ℝ) :
-    fl c d s = fun a b => (if a = b then (1 : ℝ) else 0) + if a = c ∧ b = d then s else 0 := rfl
-
 theorem continuous_fl (c d : Fin 3) : Continuous (fl c d) :=
   continuous_pi fun a => continuous_pi fun b => by
     unfold fl

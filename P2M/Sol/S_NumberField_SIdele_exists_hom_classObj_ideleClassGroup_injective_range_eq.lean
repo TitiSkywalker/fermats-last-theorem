@@ -78,9 +78,6 @@ noncomputable def ψ (Φ : NumberField.SIdele.obj E K S →+ Additive (AdeleRing
 theorem toMul_ψ_apply (Φ : NumberField.SIdele.obj E K S →+ Additive (AdeleRing (𝓞 K) K)ˣ) (x : NumberField.SIdele.obj E K S) :
     Additive.toMul (ψ Φ x) = ((Additive.toMul (Φ x) : (AdeleRing (𝓞 K) K)ˣ) : C K) := rfl
 
-theorem ψ_apply (Φ : NumberField.SIdele.obj E K S →+ Additive (AdeleRing (𝓞 K) K)ˣ) (x : NumberField.SIdele.obj E K S) :
-    ψ Φ x = Additive.ofMul (QuotientGroup.mk (Additive.toMul (Φ x)) : C K) := rfl
-
 section
 variable (D : M4aHerbrand.IdeleGaloisDescent (𝓞 K) E K)
 

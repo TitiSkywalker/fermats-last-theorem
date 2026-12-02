@@ -665,9 +665,6 @@ def convOp (g : AdelicGL2 (𝓞 K) K → ℂ) (hg : Continuous g) (hgc : HasComp
     change rightConv K (c • fn φ) g = c • rightConv K (fn φ) g
     exact rightConv_smul_left c (fn φ) g)
 
-theorem fn_convOp (g : AdelicGL2 (𝓞 K) K → ℂ) (hg : Continuous g) (hgc : HasCompactSupport g)
-    (φ : Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ) : fn (convOp g hg hgc φ) = rightConv K (fn φ) g := rfl
-
 def convOpFlat (g : AdelicGL2 (𝓞 K) K → ℂ) (hg : Continuous g) (hgc : HasCompactSupport g) :
     Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ →ₗ[ℂ] Ven α β Φ₀ ξ hα hαβ hΦ₀ hFD σ hσ :=
   convOp (fun y : AdelicGL2 (𝓞 K) K => conj (g y⁻¹) * ((ideleNorm K (Matrix.GeneralLinearGroup.det y) ^ (-σ) : ℝ) : ℂ))
@@ -784,31 +781,6 @@ open AutomorphicForm NumberField.TateGlobal
 variable {E : Type} [Field E] [NumberField E]
 
 variable {F : Type} [Field F] [Algebra F E]
-
-theorem map_scalar {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (a : Rˣ) :
-    Matrix.GeneralLinearGroup.map (n := Fin 2) f (Matrix.GeneralLinearGroup.scalar (Fin 2) a) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (f : R →* S) a) := by
-  refine Units.ext ?_
-  change ((Matrix.scalar (Fin 2) (a : R)).map f : Matrix (Fin 2) (Fin 2) S) =
-    Matrix.scalar (Fin 2) (f (a : R))
-  rw [Matrix.scalar_apply, Matrix.scalar_apply, Matrix.diagonal_map (map_zero f)]
-
-theorem sigmaAdelicAct_centralScalar (D : M4aHerbrand.IdeleGaloisDescent (𝓞 E) F E)
-    (τ : E ≃ₐ[F] E) (z : (AdeleRing (𝓞 E) E)ˣ) :
-    sigmaAdelicAct F E D τ (centralScalar (𝓞 E) E z) =
-      centralScalar (𝓞 E) E
-        (Units.map ((D.act τ : RingAut (AdeleRing (𝓞 E) E)).toRingHom :
-          AdeleRing (𝓞 E) E →* AdeleRing (𝓞 E) E) z) :=
-  map_scalar (D.act τ : RingAut (AdeleRing (𝓞 E) E)).toRingHom z
-
-theorem ideleNorm_unitsMap (D : M4aHerbrand.IdeleGaloisDescent (𝓞 E) F E) (σ : E ≃ₐ[F] E)
-    (z : (AdeleRing (𝓞 E) E)ˣ) :
-    ideleNorm E (Units.map ((D.act σ : RingAut (AdeleRing (𝓞 E) E)).toRingHom :
-        AdeleRing (𝓞 E) E →* AdeleRing (𝓞 E) E) z) = ideleNorm E z := by
-  have h := AutomorphicForm.ideleNorm_det_sigmaAdelicAct F E D σ (centralScalar (𝓞 E) E z)
-  rw [sigmaAdelicAct_centralScalar, Venue.det_centralScalar', Venue.det_centralScalar', pow_two, pow_two,
-    ideleNorm_mul, ideleNorm_mul, ← pow_two, ← pow_two] at h
-  exact (pow_left_inj₀ (ideleNorm_pos _).le (ideleNorm_pos _).le two_ne_zero).1 h
 
 end Transport
 p2m_reactivate "P2MW.S_AutomorphicForm_integrableOn_convOp_mul_conj_and_summable_setIntegral_norm_finsum_convOp_mul_conj_of_orthonormal_principalLevel_of_isFundamentalDomain_slab.R4TCSigma.Venue P2MW.S_AutomorphicForm_integrableOn_convOp_mul_conj_and_summable_setIntegral_norm_finsum_convOp_mul_conj_of_orthonormal_principalLevel_of_isFundamentalDomain_slab.R4TCSigma.ConvolutionAssociativity"

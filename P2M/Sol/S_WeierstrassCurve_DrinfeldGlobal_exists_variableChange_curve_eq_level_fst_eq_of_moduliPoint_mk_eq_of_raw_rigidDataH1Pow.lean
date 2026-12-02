@@ -29,11 +29,6 @@ def xco {W : WeierstrassCurve.Affine K} : W.Point → K
 @[scoped simp] theorem xco_some {W : WeierstrassCurve.Affine K} (x y : K) (h : W.Nonsingular x y) :
     xco (Point.some x y h) = x := rfl
 
-theorem xco_neg {W : WeierstrassCurve.Affine K} (P : W.Point) : xco (-P) = xco P := by
-  rcases P with _ | ⟨x, y, h⟩
-  · rfl
-  · rw [Point.neg_some]; rfl
-
 theorem eq_or_eq_neg_of_xco_eq {W : WeierstrassCurve.Affine K} {P Q : W.Point} (hP : P ≠ 0) (hQ : Q ≠ 0)
     (h : xco P = xco Q) : Q = P ∨ Q = -P := by
   rcases P with _ | ⟨x₁, y₁, h₁⟩

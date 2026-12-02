@@ -61,18 +61,6 @@ open scoped MatrixGroups
 
 namespace ChartIsModuliAux
 
-theorem isUnit_natCast_of_coprime {A : Type} [CommRing A] [IsLocalRing A] (n q : ℕ) (hcop : Nat.Coprime n q)
-    (hq : (q : A) ∈ IsLocalRing.maximalIdeal A) : IsUnit ((n : ℕ) : A) := by
-  have hc : IsCoprime ((n : ℤ) : A) ((q : ℤ) : A) :=
-    (Nat.isCoprime_iff_coprime.mpr hcop).map (Int.castRingHom A)
-  simp only [Int.cast_natCast] at hc
-  obtain ⟨u, v, huv⟩ := hc
-  by_contra hn
-  have hn' : (n : A) ∈ IsLocalRing.maximalIdeal A := (IsLocalRing.mem_maximalIdeal _).mpr hn
-  have h1 : (1 : A) ∈ IsLocalRing.maximalIdeal A := by
-    rw [← huv]; exact Ideal.add_mem _ (Ideal.mul_mem_left _ _ hn') (Ideal.mul_mem_left _ _ hq)
-  exact (IsLocalRing.maximalIdeal.isMaximal A).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
-
 theorem isIntegral_of_le {A K : Type} [CommRing A] [Field K] [Algebra A K] {S₁ S₂ : Subalgebra A K}
     (h : S₁ ≤ S₂) {x : K} (hx : IsIntegral ↥S₁ x) : IsIntegral ↥S₂ x :=
   hx.map_of_comp_eq (Subalgebra.inclusion h).toRingHom (RingHom.id K) (by ext; rfl)

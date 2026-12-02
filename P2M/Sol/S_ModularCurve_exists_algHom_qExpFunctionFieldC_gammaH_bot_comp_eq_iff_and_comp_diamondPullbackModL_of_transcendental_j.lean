@@ -259,9 +259,6 @@ attribute [local instance] embAction
 
 variable {K k Ω A}
 
-theorem emb_smul_def (σ : Ω ≃ₐ[k] Ω) (ψ : A →ₐ[K] Ω) :
-    σ • ψ = ((σ : Ω →ₐ[k] Ω).restrictScalars K).comp ψ := rfl
-
 theorem emb_smul_apply (σ : Ω ≃ₐ[k] Ω) (ψ : A →ₐ[K] Ω) (a : A) : (σ • ψ) a = σ (ψ a) := rfl
 
 end EmbAction

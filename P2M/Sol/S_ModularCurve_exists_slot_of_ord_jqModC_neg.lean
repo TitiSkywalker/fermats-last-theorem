@@ -102,24 +102,6 @@ theorem card_slotFibre (N : ℕ) [NeZero N] {α : Type*} [DecidableEq α] (P : (
     · cases s with
       | mk a b => simp only at ha ⊢; subst ha; rfl
 
-def labels (N : ℕ) : Finset (Σ _ : ℕ, ℕ) :=
-  N.divisors.sigma fun a => {b ∈ Finset.range (Nat.gcd a (N / a)) | (Nat.gcd a (N / a)).Coprime b}
-
-theorem mem_labels {N : ℕ} [NeZero N] (s : Σ _ : ℕ, ℕ) :
-    s ∈ labels N ↔ s.1 ∣ N ∧ s.2 < Nat.gcd s.1 (N / s.1) ∧ (Nat.gcd s.1 (N / s.1)).Coprime s.2 := by
-  cases s with
-  | mk a b =>
-    simp only [labels, Finset.mem_sigma, Nat.mem_divisors, Finset.mem_filter, Finset.mem_range]
-    exact ⟨fun ⟨⟨h1, _⟩, h2, h3⟩ => ⟨h1, h2, h3⟩, fun ⟨h1, h2, h3⟩ => ⟨⟨h1, NeZero.ne N⟩, h2, h3⟩⟩
-
-theorem card_labels (N : ℕ) : (labels N).card = cuspCount N := by
-  rw [labels, Finset.card_sigma, cuspCount]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  rw [Nat.totient_eq_card_coprime]
-
-theorem gcd_gcd_swap (a b c : ℕ) : Nat.gcd (Nat.gcd a b) c = Nat.gcd (Nat.gcd a c) b := by
-  rw [Nat.gcd_assoc, Nat.gcd_comm b c, ← Nat.gcd_assoc]
-
 end Numerics
 
 section Laurent
@@ -894,100 +876,6 @@ theorem main_exhaustion (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N)
   haveI : NeZero a := ⟨(hapos _ hs).ne'⟩
   exact ⟨a, b, hmem.1, hmem.2.1, hmem.2.2,
     ⟨‹NeZero a›, ι ⟨a, b⟩ hs, hι₁ ⟨a, b⟩ hs, hι₂ ⟨a, b⟩ hs, hword ⟨a, b⟩ hs⟩⟩
-
-def SlotAt (ζ : Kˣ) (a b : ℕ) (w : Place K (modularFunctionFieldFullC K N)) : Prop :=
-  ∃ (_ : NeZero a) (ι : modularFunctionFieldFullC K N →ₐ[K] LaurentSeries K) (γ : ℤ),
-    0 < γ ∧
-    ι (jF K N) = qExpand K N (jqModC K) ∧
-    ι (jNF K N) = qExpand K (a * a) (qTwist (ζ ^ (b * a)) (jqModC K)) ∧
-    ∀ x, w.ord x * γ = (ι x).order
-
-omit [NeZero (N : K)] in
-theorem div_pos_of_dvd {a : ℕ} (ha : a ∣ N) : 0 < N / a :=
-  Nat.div_pos (Nat.le_of_dvd (NeZero.pos N) ha)
-    (Nat.pos_of_ne_zero fun h => NeZero.ne N (Nat.eq_zero_of_zero_dvd (h ▸ ha)))
-
-omit [NeZero (N : K)] in
-theorem gcd_pos_of_dvd {a : ℕ} (ha : a ∣ N) : 0 < Nat.gcd a (N / a) :=
-  Nat.gcd_pos_of_pos_left _ (Nat.pos_of_ne_zero fun h => NeZero.ne N (Nat.eq_zero_of_zero_dvd (h ▸ ha)))
-
-theorem exists_slotAt (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) {a b : ℕ} (ha : a ∣ N)
-    (hb : b < Nat.gcd a (N / a)) (hcop : Nat.Coprime (Nat.gcd a (N / a)) b) :
-    ∃ w, SlotAt K N ζ a b w := by
-  haveI : NeZero a := ⟨fun h => NeZero.ne N (Nat.eq_zero_of_zero_dvd (h ▸ ha))⟩
-  have hb' : b < N / a :=
-    lt_of_lt_of_le hb (Nat.le_of_dvd (div_pos_of_dvd N ha) (Nat.gcd_dvd_right _ _))
-  have hg : Nat.gcd (Nat.gcd a b) (N / a) = 1 := by
-    rw [gcd_gcd_swap]
-    exact Nat.coprime_iff_gcd_eq_one.mp hcop
-  obtain ⟨ι, h1, h2⟩ := slotEmbedding K N ζ hζ a b ha hb' hg
-  have hne : ∃ x, (ι x).order ≠ 0 :=
-    ⟨jF K N, by rw [h1, order_qExpand_jq]; simp [NeZero.ne N]⟩
-  obtain ⟨w, γ, hγ, hw⟩ := Place.exists_ord_mul_eq_order_of_algHom_laurentSeries K ι hne
-  exact ⟨w, ‹NeZero a›, ι, γ, by exact_mod_cast hγ, h1, h2, hw⟩
-
-theorem ord_neg_of_slotAt (ζ : Kˣ) {a b : ℕ} (ha : a ∣ N)
-    {w : Place K (modularFunctionFieldFullC K N)} (h : SlotAt K N ζ a b w) :
-    w.ord (jF K N) < 0 := by
-  obtain ⟨_, ι, γ, hγ, h1, h2, hw⟩ := h
-  obtain ⟨-, hj, -⟩ := slotWidth K N ζ a b ha ι h1 h2 w γ hγ hw
-  rw [hj]
-  have hpos : 0 < N / a / Nat.gcd a (N / a) :=
-    Nat.div_pos (Nat.le_of_dvd (div_pos_of_dvd N ha) (Nat.gcd_dvd_right _ _)) (gcd_pos_of_dvd N ha)
-  omega
-
-theorem slotAt_eq_iff (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N) {a b a' b' : ℕ}
-    (ha : a ∣ N) (ha' : a' ∣ N) {w w' : Place K (modularFunctionFieldFullC K N)}
-    (h : SlotAt K N ζ a b w) (h' : SlotAt K N ζ a' b' w') :
-    w = w' ↔ a = a' ∧ b ≡ b' [MOD Nat.gcd a (N / a)] := by
-  obtain ⟨_, ι, γ, hγ, h1, h2, hw⟩ := h
-  obtain ⟨_, ι', γ', hγ', h1', h2', hw'⟩ := h'
-  exact slotOrbit K N ζ hζ a b ha a' b' ha' ι ι' h1 h2 h1' h2' w w' γ γ' hγ hγ' hw hw'
-
-theorem exists_slotAt_of_ord_neg (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N)
-    {v : Place K (modularFunctionFieldFullC K N)} (hv : v.ord (jF K N) < 0) :
-    ∃ a b : ℕ, a ∣ N ∧ Nat.Coprime (Nat.gcd a (N / a)) b ∧ SlotAt K N ζ a b v := by
-  obtain ⟨a, b, ha, -, hg, hne, ι, h1, h2, hw⟩ := main_exhaustion K N ζ hζ v hv
-  refine ⟨a, b, ha, ?_, hne, ι, ((a * Nat.gcd a (N / a) : ℕ) : ℤ), ?_, h1, h2, hw⟩
-  · rw [gcd_gcd_swap] at hg
-    exact Nat.coprime_iff_gcd_eq_one.mpr hg
-  · haveI := hne
-    exact_mod_cast Nat.mul_pos (NeZero.pos a) (gcd_pos_of_dvd N ha)
-
-theorem card_poles_eq_cuspCount (ζ : Kˣ) (hζ : IsPrimitiveRoot (ζ : K) N)
-    (T : Finset (Place K (modularFunctionFieldFullC K N)))
-    (hT : ∀ P, P ∈ T ↔ P.ord (jF K N) < 0) : T.card = cuspCount N := by
-  classical
-  have hex : ∀ p ∈ labels N, ∃ w, SlotAt K N ζ p.1 p.2 w := fun p hp => by
-    obtain ⟨h1, h2, h3⟩ := (mem_labels p).mp hp
-    exact exists_slotAt K N ζ hζ h1 h2 h3
-  rw [← card_labels N]
-  symm
-  refine Finset.card_bij (fun p hp => (hex p hp).choose) ?_ ?_ ?_
-  · intro p hp
-    exact (hT _).mpr (ord_neg_of_slotAt K N ζ ((mem_labels p).mp hp).1 (hex p hp).choose_spec)
-  · intro p hp p' hp' heq
-    obtain ⟨ha, hb, -⟩ := (mem_labels p).mp hp
-    obtain ⟨ha', hb', -⟩ := (mem_labels p').mp hp'
-    obtain ⟨hpa, hmod⟩ :=
-      (slotAt_eq_iff K N ζ hζ ha ha' (hex p hp).choose_spec (hex p' hp').choose_spec).mp heq
-    obtain ⟨a, b⟩ := p
-    obtain ⟨a', b'⟩ := p'
-    dsimp only at hpa hmod ha hb ha' hb'
-    subst hpa
-    obtain rfl : b = b' := Nat.ModEq.eq_of_lt_of_lt hmod hb hb'
-    rfl
-  · intro v hv
-    obtain ⟨a, b, ha, hcop, hslot⟩ := exists_slotAt_of_ord_neg K N ζ hζ ((hT v).mp hv)
-    have hg : 0 < Nat.gcd a (N / a) := gcd_pos_of_dvd N ha
-    have hmem : (⟨a, b % Nat.gcd a (N / a)⟩ : Σ _ : ℕ, ℕ) ∈ labels N := by
-      refine (mem_labels _).mpr ⟨ha, Nat.mod_lt _ hg, ?_⟩
-      show Nat.Coprime (Nat.gcd a (N / a)) (b % Nat.gcd a (N / a))
-      rw [Nat.coprime_iff_gcd_eq_one, Nat.gcd_comm (Nat.gcd a (N / a)) (b % Nat.gcd a (N / a)),
-        ← Nat.gcd_rec]
-      exact Nat.coprime_iff_gcd_eq_one.mp hcop
-    refine ⟨⟨a, b % Nat.gcd a (N / a)⟩, hmem, ?_⟩
-    exact (slotAt_eq_iff K N ζ hζ ha ha (hex _ hmem).choose_spec hslot).mpr ⟨rfl, Nat.mod_modEq _ _⟩
 
 end WithChar
 

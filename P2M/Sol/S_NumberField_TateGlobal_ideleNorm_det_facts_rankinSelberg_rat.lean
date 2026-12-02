@@ -41,11 +41,6 @@ open LanglandsTunnell LanglandsTunnell.RankinSelberg RSCarrier UnramifiedWhittak
 
 namespace IFH
 
-theorem ideleNorm_one : TateGlobal.ideleNorm ℚ (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ) = 1 := by
-  have h := TateGlobal.ideleNorm_mul (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ) 1
-  rw [mul_one] at h
-  exact (mul_eq_left₀ (TateGlobal.ideleNorm_pos (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ)).ne').mp h.symm
-
 theorem ideleNorm_principal (u : ℚˣ) :
     TateGlobal.ideleNorm ℚ (Units.map (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) : ℚ →* AdeleRing (𝓞 ℚ) ℚ) u) = 1 := by
   unfold TateGlobal.ideleNorm

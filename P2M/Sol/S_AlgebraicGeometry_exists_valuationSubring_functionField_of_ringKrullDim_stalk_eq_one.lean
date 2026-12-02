@@ -27,10 +27,6 @@ noncomputable def stalkValuationSubring (V : Scheme.{u}) [IsIntegral V] (z : V) 
     · exact Or.inl h
     · exact Or.inr h
 
-theorem mem_stalkValuationSubring_iff (V : Scheme.{u}) [IsIntegral V] (z : V) [ValuationRing (V.presheaf.stalk z)]
-    (x : V.functionField) :
-    x ∈ stalkValuationSubring V z ↔ ∃ r : V.presheaf.stalk z, algebraMap _ V.functionField r = x := Iff.rfl
-
 theorem valuationRing_of_ringKrullDim_eq_one {R : Type u} [CommRing R] [IsDomain R] [IsLocalRing R]
     [IsNoetherianRing R] (h1 : ringKrullDim R = 1) (hn : IsIntegrallyClosed R) : ValuationRing R := by
   have hnf : ¬ IsField R := by
@@ -97,13 +93,6 @@ theorem c_eq_algebraMap_germ {Y : Scheme.{u}} [IsIntegral Y] (fY : Y ⟶ Spec (.
   rw [TopCat.Presheaf.germ_stalkSpecializes_apply]
   rfl
 
-theorem germ_genericPoint_eq_algebraMap_germ {Y : Scheme.{u}} [IsIntegral Y] (fY : Y ⟶ Spec (.of k))
-    (y : Y) (x : k) :
-    (Y.presheaf.germ ⊤ (genericPoint Y) trivial).hom (fY.appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom x)) =
-      algebraMap (Y.presheaf.stalk y) Y.functionField
-        ((Y.presheaf.germ ⊤ y trivial).hom (fY.appTop.hom ((Scheme.ΓSpecIso (.of k)).inv.hom x))) :=
-  c_eq_algebraMap_germ fY y x
-
 theorem ffHom_c {V Y : Scheme.{u}} [IsIntegral V] [IsIntegral Y] (fV : V ⟶ Spec (.of k))
     (fY : Y ⟶ Spec (.of k)) (α : V ⟶ Y) (hα : α ≫ fY = fV) (hdom : DenseRange α.base) (x : k) :
     (VRwork.ffHom α hdom).hom (c fY x) = c fV x := by
@@ -114,11 +103,6 @@ theorem ffHom_c {V Y : Scheme.{u}} [IsIntegral V] [IsIntegral Y] (fV : V ⟶ Spe
   rw [CommRingCat.hom_comp, RingHom.comp_apply, TopCat.Presheaf.germ_stalkSpecializes_apply,
     Scheme.Hom.germ_stalkMap_apply, ← hα, Scheme.Hom.comp_appTop]
   rfl
-
-theorem ffHom_comp_c {V Y : Scheme.{u}} [IsIntegral V] [IsIntegral Y] (fV : V ⟶ Spec (.of k))
-    (fY : Y ⟶ Spec (.of k)) (α : V ⟶ Y) (hα : α ≫ fY = fV) (hdom : DenseRange α.base) :
-    (VRwork.ffHom α hdom).hom.comp (c fY) = c fV :=
-  RingHom.ext (ffHom_c fV fY α hα hdom)
 
 end VRglue
 

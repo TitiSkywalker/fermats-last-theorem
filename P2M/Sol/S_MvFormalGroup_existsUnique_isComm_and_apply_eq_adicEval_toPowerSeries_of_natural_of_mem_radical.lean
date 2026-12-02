@@ -184,10 +184,6 @@ variable (σ R) in
 def coord [Finite σ] (N : ℕ) : TruncAlg σ R N ≃ₗ[R] (DegLT σ N → R) :=
   (coordAux₃ (σ := σ) (R := R) N) ≪≫ₗ (coordAux₂₁ N)
 
-theorem coord_mk [Finite σ] (N : ℕ) (f : MvPolynomial σ R) (m : DegLT σ N) :
-    coord σ R N (Ideal.Quotient.mk (truncIdeal σ R N) f) m = MvPolynomial.coeff m.1 f :=
-  rfl
-
 scoped instance instFree [Finite σ] (N : ℕ) : Module.Free R (TruncAlg σ R N) :=
   Module.Free.of_equiv (coord σ R N).symm
 
@@ -198,12 +194,6 @@ variable (R) in
 
 abbrev tX (N : ℕ) (s : σ) : TruncAlg σ R N := Ideal.Quotient.mk _ (MvPolynomial.X s)
 
-theorem mk_eq_mk_iff {N : ℕ} {f g : MvPolynomial σ R} :
-    Ideal.Quotient.mk (truncIdeal σ R N) f = Ideal.Quotient.mk _ g ↔
-      ∀ m : σ →₀ ℕ, m.degree < N → MvPolynomial.coeff m f = MvPolynomial.coeff m g := by
-  rw [Ideal.Quotient.eq, mem_truncIdeal]
-  simp only [MvPolynomial.coeff_sub, sub_eq_zero]
-
 theorem monomial_mem_truncIdeal {N : ℕ} {m : σ →₀ ℕ} (hm : N ≤ m.degree) (r : R) :
     MvPolynomial.monomial m r ∈ truncIdeal σ R N := fun n hn => by
   classical
@@ -211,26 +201,10 @@ theorem monomial_mem_truncIdeal {N : ℕ} {m : σ →₀ ℕ} (hm : N ≤ m.degr
   rintro rfl
   exact absurd hm (not_le.2 hn)
 
-theorem prod_tX_pow_eq_zero {N : ℕ} {m : σ →₀ ℕ} (hm : N ≤ m.degree) :
-    m.prod (fun s e => (tX R N s) ^ e) = 0 := by
-  have h : m.prod (fun s e => (tX R N s) ^ e) =
-      Ideal.Quotient.mk _ (m.prod fun s e => (MvPolynomial.X s : MvPolynomial σ R) ^ e) := by
-    rw [map_finsuppProd]
-    simp only [map_pow]
-  rw [h, Finsupp.prod, MvPolynomial.prod_X_pow_eq_monomial, Ideal.Quotient.eq_zero_iff_mem]
-  exact monomial_mem_truncIdeal hm 1
-
 theorem isNilpotent_tX (N : ℕ) (s : σ) : IsNilpotent (tX R N s) := by
   refine ⟨N, ?_⟩
   rw [← map_pow, Ideal.Quotient.eq_zero_iff_mem, MvPolynomial.X_pow_eq_monomial]
   exact monomial_mem_truncIdeal (le_of_eq (Finsupp.degree_single _ _).symm) 1
-
-theorem aeval_tX (N : ℕ) (f : MvPolynomial σ R) :
-    MvPolynomial.aeval (tX R N) f = Ideal.Quotient.mk (truncIdeal σ R N) f := by
-  have h := MvPolynomial.comp_aeval (MvPolynomial.X (R := R) (σ := σ))
-    (Ideal.Quotient.mkₐ R (truncIdeal σ R N))
-  rw [MvPolynomial.aeval_X_left, AlgHom.comp_id] at h
-  exact (DFunLike.congr_fun h f).symm
 
 variable {S : Type*} [CommRing S] [Algebra R S]
 

@@ -266,22 +266,6 @@ theorem ArchProfile.eq_zero_of_le_dist {ρ : ℝ} (P : ArchProfile F ρ) {m : E 
   by_contra hne
   exact absurd (P.dist_lt_of_ne_zero m hne) (not_lt.2 h)
 
-def bumpAt (ρ : ℝ) (hρ : 0 < ρ) : ContDiffBump (cE F) where
-  rIn := ρ / 2
-  rOut := ρ
-  rIn_pos := half_pos hρ
-  rIn_lt_rOut := half_lt_self hρ
-
-def ArchProfile.ofBump (ρ : ℝ) (hρ : 0 < ρ) : ArchProfile F ρ where
-  b := (bumpAt F ρ hρ).toFun
-  smooth := (bumpAt F ρ hρ).contDiff
-  nonneg := fun _ => (bumpAt F ρ hρ).nonneg
-  apply_cE := (bumpAt F ρ hρ).one_of_mem_closedBall (mem_closedBall_self (bumpAt F ρ hρ).rIn_pos.le)
-  dist_lt_of_ne_zero := fun m hm => by
-    by_contra h
-    rw [not_lt] at h
-    exact hm ((bumpAt F ρ hρ).zero_of_le_dist h)
-
 variable {ρ : ℝ}
 
 def Φ₂ (P : ArchProfile F ρ) (p : E F × E F) : ℂ :=
@@ -538,25 +522,6 @@ end Ws1.H2K.Scaffold
 
 end
 
-open Ws1.H2K.Scaffold in
-
-theorem Ws1.H2K.sanity_3ea48e3c
-    (K : Type) [Field K] [NumberField K]
-    (N : Ideal (𝓞 K)) (hN : N ≠ ⊥)
-    (φ : AdelicGL2 (𝓞 K) K → ℂ) (hcont : Continuous φ) (hne : ∃ g, φ g ≠ 0)
-    (hlev : ∀ g : AdelicGL2 (𝓞 K) K, ∀ k ∈ levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K,
-      φ (g * k) = φ g) :
-    ∃ f : AdelicGL2 (𝓞 K) K → ℂ,
-      IsFactorizableTestFn K f ∧
-      (∀ k ∈ levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K, ∀ x, f (k * x) = f x) ∧
-      (∀ x, f x ≠ 0 → ∃ a k : AdelicGL2 (𝓞 K) K,
-        glFin (𝓞 K) K a = 1 ∧ k ∈ levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K ∧ x = a * k) ∧
-      ∃ g, rightConv K φ f g ≠ 0 := by
-  obtain ⟨g₀, hg₀⟩ := hne
-  obtain ⟨ρ, hρ, hρε, hV⟩ := exists_radius_of_continuous K φ hcont g₀ hg₀
-  obtain ⟨h1, h2, h3, h4⟩ := testFn_spec K hN φ hcont g₀ hg₀ hlev hρε hV (ArchProfile.ofBump K ρ hρ)
-  exact ⟨_, h1, h2, h3, g₀, h4⟩
-
 set_option autoImplicit false
 
 p2m_open "NumberField NumberField.InfinitePlace.NumberField NumberField.AdelicLevel NumberField.InfinitePlace NumberField.InfinitePlace.NumberField.InfinitePlace NumberField.InfinitePlace.Completion"
@@ -576,16 +541,6 @@ def cE : E F := archEntries F 1
 
 theorem cE_fst (i j : Fin 2) (v : {w : InfinitePlace F // w.IsReal}) :
     (cE F i j).1 v = (1 : Matrix (Fin 2) (Fin 2) ℝ) i j := by
-  simp only [cE, archEntries_apply, Units.val_one, ringEquiv_mixedSpace_apply]
-  by_cases h : i = j
-  · subst h
-    rw [Matrix.one_apply_eq, Matrix.one_apply_eq]
-    exact map_one _
-  · rw [Matrix.one_apply_ne h, Matrix.one_apply_ne h]
-    exact map_zero _
-
-theorem cE_snd (i j : Fin 2) (v : {w : InfinitePlace F // w.IsComplex}) :
-    (cE F i j).2 v = (1 : Matrix (Fin 2) (Fin 2) ℂ) i j := by
   simp only [cE, archEntries_apply, Units.val_one, ringEquiv_mixedSpace_apply]
   by_cases h : i = j
   · subst h
@@ -911,14 +866,6 @@ section TypeKeep
 
 variable {F}
 variable {w : InfinitePlace F} (hw : w.IsReal)
-
-theorem glArch_adelicArchGLInclAt (k : GL (Fin 2) w.Completion) :
-    glArch (𝓞 F) F (adelicArchGLInclAt F w k) = archGLIncl F w k :=
-  glArch_adelicArchGLIncl F _
-
-theorem glFin_adelicArchGLInclAt (k : GL (Fin 2) w.Completion) :
-    glFin (𝓞 F) F (adelicArchGLInclAt F w k) = 1 :=
-  glFin_adelicArchGLIncl F _
 
 theorem hasArchCharacterAt₀_rightConv_of_conj_invariant (χ : rowIsometrySubgroup₀ w.Completion →* ℂˣ)
     {φ f : AdelicGL2 (𝓞 F) F → ℂ} (hφ : HasArchCharacterAt₀ F w χ φ)

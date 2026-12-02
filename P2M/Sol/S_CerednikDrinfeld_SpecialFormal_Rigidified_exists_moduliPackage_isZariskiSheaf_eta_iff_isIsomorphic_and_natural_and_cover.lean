@@ -151,17 +151,6 @@ theorem restr_iso_of_eq (G : P.Germ B ψ hB) (i : Fin G.n) {Q : Type u} [CommRin
   subst e
   exact P.iso_refl _ (G.good_restr _ _ _ _ _)
 
-theorem restr_self (G : P.Germ B ψ hB) (i : Fin G.n) :
-    G.restr i (nilp_loc hB (G.f i)) (algebraMap B (Localization.Away (G.f i))) rfl
-      (IsLocalization.Away.algebraMap_isUnit (G.f i)) = G.t i := by
-  unfold restr
-  have e : (IsLocalization.Away.lift (G.f i)
-      (IsLocalization.Away.algebraMap_isUnit (S := Localization.Away (G.f i)) (G.f i)) :
-        Localization.Away (G.f i) →+* Localization.Away (G.f i)) = RingHom.id _ := by
-    apply IsLocalization.ringHom_ext (Submonoid.powers (G.f i))
-    rw [IsLocalization.Away.lift_comp, RingHom.id_comp]
-  rw [P.map_congr _ _ e _ (RingHom.id_comp _), P.map_id]
-
 theorem map_restr' (G : P.Germ B ψ hB) (i : Fin G.n) {Q R : Type u} [CommRing Q] [CommRing R]
     {ψQ : O →+* Q} {ψR : O →+* R} (hQ : IsNilpotent (p : Q)) (hR : IsNilpotent (p : R))
     (g : B →+* Q) (hg : g.comp ψ = ψQ) (hu : IsUnit (g (G.f i))) (h : Q →+* R)
@@ -380,12 +369,6 @@ namespace Germ
 
 variable {P}
 variable {B : Type u} [CommRing B] {ψ : O →+* B} {hB : IsNilpotent (p : B)}
-
-theorem restr_congr_idx (G : P.Germ B ψ hB) {i i' : Fin G.n} (e : i = i') {Q : Type u} [CommRing Q]
-    {ψQ : O →+* Q} (hQ : IsNilpotent (p : Q)) (g : B →+* Q) (hg : g.comp ψ = ψQ)
-    (hu : IsUnit (g (G.f i))) (hu' : IsUnit (g (G.f i'))) :
-    G.restr i hQ g hg hu = G.restr i' hQ g hg hu' := by
-  subst e; rfl
 
 def single (x : P.obj B ψ hB) (hx : P.Good x) : P.Germ B ψ hB where
   n := 1
@@ -648,10 +631,6 @@ def glue (hf : Ideal.span (Set.range f) = ⊤)
   compat := fun k₁ k₂ Q _ g h₁ h₂ => by
     rw [glueT_map G k₁ (nilp_of g hB) g rfl h₁, glueT_map G k₂ (nilp_of g hB) g rfl h₂]
     exact hX _ _ Q g _ _ _ _ _ _
-
-theorem glue_n (hf : Ideal.span (Set.range f) = ⊤)
-    (G : ∀ k, P.Germ (L k) ((algebraMap B (L k)).comp ψ) (hL k)) (hX : CrossIso hB f G) :
-    (glue hB f hf G hX).n = ∑ k, (G k).n := rfl
 
 theorem glue_restr (hf : Ideal.span (Set.range f) = ⊤)
     (G : ∀ k, P.Germ (L k) ((algebraMap B (L k)).comp ψ) (hL k)) (hX : CrossIso hB f G)

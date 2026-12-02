@@ -63,9 +63,6 @@ theorem two_le_qv (v : HeightOneSpectrum (𝓞 K)) : (2 : ℝ) ≤ qv v := by
   unfold qv
   exact_mod_cast h2
 
-theorem qv_pos (v : HeightOneSpectrum (𝓞 K)) : 0 < qv v :=
-  lt_of_lt_of_le (by norm_num) (two_le_qv v)
-
 theorem one_lt_qv (v : HeightOneSpectrum (𝓞 K)) : 1 < qv v :=
   lt_of_lt_of_le (by norm_num) (two_le_qv v)
 

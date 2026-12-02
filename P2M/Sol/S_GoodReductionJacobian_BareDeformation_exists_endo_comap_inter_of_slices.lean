@@ -35,13 +35,6 @@ theorem toSpecΓ_ringMap {X : Scheme.{u}} (U : X.Opens) (θ : (U : Scheme.{u}) �
   rw [Scheme.Opens.toSpecΓ, ← Category.assoc, Scheme.toSpecΓ_naturality, Category.assoc, Category.assoc, ← Spec.map_comp,
     ← Spec.map_comp, ringMap, Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id]
 
-theorem ringMap_comp {X : Scheme.{u}} (U : X.Opens) (θ θ' : (U : Scheme.{u}) ⟶ U) :
-    ringMap U (θ ≫ θ') = ringMap U θ' ≫ ringMap U θ := by
-  simp only [ringMap, Scheme.Hom.comp_appTop, Category.assoc, Iso.hom_inv_id_assoc]
-
-theorem ringMap_id {X : Scheme.{u}} (U : X.Opens) : ringMap U (𝟙 _) = 𝟙 _ := by
-  rw [ringMap, show Scheme.Hom.appTop (𝟙 (U : Scheme.{u})) = 𝟙 _ from rfl, Category.id_comp, Iso.inv_hom_id]
-
 theorem isoSpec_ringMap {X : Scheme.{u}} {U : X.Opens} (hU : IsAffineOpen U) (θ : (U : Scheme.{u}) ⟶ U) :
     θ ≫ hU.isoSpec.hom = hU.isoSpec.hom ≫ Spec.map (ringMap U θ) := by
   rw [IsAffineOpen.isoSpec_hom]; exact toSpecΓ_ringMap U θ

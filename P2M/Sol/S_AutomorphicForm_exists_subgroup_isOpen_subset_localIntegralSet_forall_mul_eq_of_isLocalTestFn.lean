@@ -160,10 +160,6 @@ def integralUnitsSubgroup (R : S) : Subgroup (GL (Fin 2) A) where
   one_mem' := AutomorphicForm.one_mem_integralUnitsSet (zero_mem R) (one_mem R)
   inv_mem' := fun {g} hg => ⟨hg.2, by rw [inv_inv]; exact hg.1⟩
 
-theorem coe_integralUnitsSubgroup (R : S) :
-    (integralUnitsSubgroup R : Set (GL (Fin 2) A)) = AutomorphicForm.integralUnitsSet (R : Set A) :=
-  rfl
-
 end IntegralSubgroup
 
 section Local

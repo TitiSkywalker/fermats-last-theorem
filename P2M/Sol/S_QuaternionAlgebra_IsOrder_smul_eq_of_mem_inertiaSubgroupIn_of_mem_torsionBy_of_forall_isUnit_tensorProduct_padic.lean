@@ -210,10 +210,6 @@ p2m_export "P2mKcInertiaQM.Gal" "lift"
     (φ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hφ : ∀ x ∈ K, φ x = x) (x : AlgebraicClosure ℚ) :
     lift K φ hφ x = φ x := rfl
 
-theorem res_lift (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (φ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hφ : ∀ x ∈ K, φ x = x) :
-    res K (lift K φ hφ) = φ := AlgEquiv.ext fun _ => rfl
-
 theorem smul_eq_of_mem_inertiaSubgroupIn {F L : Type*} [Field F] [Field L] [Algebra F L]
     (A : ValuationSubring L) {σ : L ≃ₐ[F] L} (hσ : σ ∈ A.inertiaSubgroupIn F) : σ • A = A := by
   obtain ⟨d, -, rfl⟩ := Subgroup.mem_map.mp hσ
@@ -324,9 +320,6 @@ def subring (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder
   add_mem' hx hy := Λ.add_mem hx hy
   zero_mem' := Λ.zero_mem
   neg_mem' hx := Λ.neg_mem hx
-
-theorem mem_subring {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) {x : ℍ[ℚ, a, b]} :
-    x ∈ subring Λ hΛ ↔ x ∈ Λ := Iff.rfl
 
 private def _root_.P2mKcInertiaQM.Ord.val (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder Λ) : ↥(subring Λ hΛ) →ₗ[ℤ] ℍ[ℚ, a, b] :=
   (subring Λ hΛ).subtype.toIntLinearMap

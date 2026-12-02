@@ -82,15 +82,6 @@ abbrev Wz : WeierstrassCurve T₀ := Wu.map (algebraMap Au T₀)
 theorem isUnit_Wz_Δ : IsUnit Wz.Δ := by
   rw [WeierstrassCurve.map_Δ]; exact isUnit_Wu_Δ.map _
 
-def castOver {R : Type} [CommRing R] {X Y : Scheme.{0}} {p : X ⟶ Spec (CommRingCat.of R)}
-    {t₁ t₂ : Y ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) (x : SchemeHomOver t₁ p) : SchemeHomOver t₂ p :=
-  ⟨x.1, x.2.trans h⟩
-
-theorem mul_castOver {R : Type} [CommRing R] {X Y : Scheme.{0}} {p : X ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R p) {t₁ t₂ : Y ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) (x y : SchemeHomOver t₁ p) :
-    G.mul t₂ (castOver h x) (castOver h y) = castOver h (G.mul t₁ x y) := by
-  subst h; rfl
-
 theorem reducesToOrigin_mono {T : Type} [CommRing T] {W : WeierstrassCurve.Projective T} {P : Section W}
     {χ : OriginChartRing W →+* T} {I J : Ideal T} (h : ReducesToOrigin P χ I) (hIJ : I ≤ J) :
     ReducesToOrigin P χ J :=

@@ -183,10 +183,6 @@ theorem nodeResidue₁_x_mul_y :
     R.nodeResidue₁ w (⟨c.x, c.x.2.1⟩ * ⟨c.y, c.y.2.1⟩) = 0 := by
   rw [map_mul, c.x_fst, zero_mul]
 
-theorem nodeResidue₂_x_mul_y :
-    R.nodeResidue₂ w (⟨c.x, c.x.2.1⟩ * ⟨c.y, c.y.2.1⟩) = 0 := by
-  rw [map_mul, c.y_snd, mul_zero]
-
 theorem nodeResidue₂_x_ne_zero : R.nodeResidue₂ w ⟨c.x, c.x.2.1⟩ ≠ 0 := by
   intro h
   have h1 := c.x_snd

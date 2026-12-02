@@ -50,17 +50,6 @@ noncomputable def rowIsometrySubgroup₀Map (e : K ≃+* L)
   map_one' := by ext; simp [glEquivOfRingEquiv]
   map_mul' k k' := by ext; simp [glEquivOfRingEquiv]
 
-theorem rowIsometrySubgroup₀Map_weyl (e : K ≃+* L) (he : ∀ x : K, ‖e x‖ = ‖x‖) :
-    rowIsometrySubgroup₀Map e he ⟨_, weyl_mem_rowIsometrySubgroup₀ K⟩
-      = ⟨_, weyl_mem_rowIsometrySubgroup₀ L⟩ := by
-  apply Subtype.ext
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [rowIsometrySubgroup₀Map, glEquivOfRingEquiv_apply_entry,
-      Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.empty_val', Matrix.cons_val_fin_one, map_zero, map_one, map_neg]
-
 end Furniture
 
 section RealPlace
@@ -82,20 +71,6 @@ noncomputable def archWeightCharAt {w : InfinitePlace F} (hw : w.IsReal) (n : �
     rowIsometrySubgroup₀ w.Completion →* ℂˣ :=
   (zpowGroupHom n).comp (archWeightOneAt hw)
 
-omit [NumberField F] in
-
-theorem archWeightOneAt_weyl_ne_one {w : InfinitePlace F} (hw : w.IsReal) :
-    archWeightOneAt hw ⟨_, weyl_mem_rowIsometrySubgroup₀ w.Completion⟩ ≠ 1 := by
-  unfold archWeightOneAt
-  rw [MonoidHom.comp_apply, rowIsometrySubgroup₀Map_weyl]
-  exact archWeightOneℝ_ne_one
-
-omit [NumberField F] in
-
-theorem archWeightOneAt_ne_one {w : InfinitePlace F} (hw : w.IsReal) :
-    archWeightOneAt hw ≠ 1 := fun h =>
-  archWeightOneAt_weyl_ne_one hw (h ▸ rfl)
-
 end RealPlace
 
 section Family
@@ -111,20 +86,6 @@ noncomputable def archWeightCharFamily (n : ℤ) :
 omit [NumberField F] in
 theorem archWeightCharFamily_apply_of_isReal (n : ℤ) {w : InfinitePlace F} (hw : w.IsReal) :
     archWeightCharFamily F n w = archWeightCharAt hw n := dif_pos hw
-
-omit [NumberField F] in
-theorem archWeightCharFamily_apply_of_isComplex (n : ℤ) {w : InfinitePlace F}
-    (hw : w.IsComplex) : archWeightCharFamily F n w = 1 :=
-  dif_neg (by rwa [← not_isReal_iff_isComplex] at hw)
-
-theorem archWeightCharFamily_rat_one_ne_one :
-    archWeightCharFamily ℚ 1 Rat.infinitePlace ≠ 1 := by
-  rw [archWeightCharFamily_apply_of_isReal ℚ 1 Rat.isReal_infinitePlace]
-  intro h
-  have := DFunLike.congr_fun h ⟨_, weyl_mem_rowIsometrySubgroup₀ _⟩
-  simp only [archWeightCharAt, MonoidHom.comp_apply, zpowGroupHom_apply, zpow_one,
-    MonoidHom.one_apply] at this
-  exact archWeightOneAt_weyl_ne_one Rat.isReal_infinitePlace this
 
 end Family
 

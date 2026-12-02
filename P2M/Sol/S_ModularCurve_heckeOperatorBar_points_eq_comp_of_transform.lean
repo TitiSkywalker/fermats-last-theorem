@@ -775,11 +775,6 @@ noncomputable def liftPts (ℓ : ℕ) [Fact ℓ.Prime] {X : Scheme.{0}} {c : X �
     SchemeHomOver (specMap ℚ ℚ̄) (D.baseChange ℚ).toBase :=
   liftPt D ℚ (specMap ℚ ℚ̄) (castBase (specMap_rat ℓ).symm a)
 
-theorem liftPts_fst (ℓ : ℕ) [Fact ℓ.Prime] {X : Scheme.{0}} {c : X ⟶ Spec (CommRingCat.of ↥(GaloisRep.ratLocalizedAt ℓ))}
-    (D : RelativePic0Designation ↥(GaloisRep.ratLocalizedAt ℓ) c) (a : SchemeHomOver (specMap ↥(GaloisRep.ratLocalizedAt ℓ) ℚ̄) D.toBase) :
-    (liftPts ℓ D a).1 ≫ pullback.fst D.toBase (specMap ↥(GaloisRep.ratLocalizedAt ℓ) ℚ) = a.1 :=
-  liftPt_fst D ℚ _ _
-
 theorem eq_liftPts (ℓ : ℕ) [Fact ℓ.Prime] {X : Scheme.{0}} {c : X ⟶ Spec (CommRingCat.of ↥(GaloisRep.ratLocalizedAt ℓ))}
     (D : RelativePic0Designation ↥(GaloisRep.ratLocalizedAt ℓ) c) (z : SchemeHomOver (specMap ℚ ℚ̄) (D.baseChange ℚ).toBase)
     (a : SchemeHomOver (specMap ↥(GaloisRep.ratLocalizedAt ℓ) ℚ̄) D.toBase)

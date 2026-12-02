@@ -25,9 +25,6 @@ theorem summable_inv_norm_pow_supLattice {k : ℕ} (hk : Fintype.card W < k) :
     Summable fun x : supLattice W => ‖x‖⁻¹ ^ k :=
   ZLattice.summable_norm_pow_inv _ k (by rwa [finrank_supLattice])
 
-theorem latticeConst_nonneg (k : ℕ) : 0 ≤ latticeConst W k :=
-  tsum_nonneg fun _ => by positivity
-
 theorem intCast_mem_supLattice (z : W → ℤ) : (fun w => (z w : ℝ)) ∈ supLattice W := by
   rw [Basis.mem_span_iff_repr_mem]
   intro w

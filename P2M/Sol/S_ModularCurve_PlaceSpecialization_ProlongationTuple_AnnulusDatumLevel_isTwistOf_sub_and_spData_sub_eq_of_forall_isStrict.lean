@@ -18,18 +18,6 @@ namespace SubStrictLevel
 section Degrees
 variable {K F K' F' : Type*} [Field K] [Field F] [Algebra K F] [Field K'] [Field F'] [Algebra K' F']
 
-theorem degree_mapDomain_of_deg_eq_one (r : Place K F → Place K' F')
-    (h1 : ∀ w : Place K F, w.deg = 1) (h1' : ∀ v : Place K' F', v.deg = 1) (D : Divisor K F) :
-    Divisor.degree (Finsupp.mapDomain r D) = Divisor.degree D := by
-  classical
-  simp only [Divisor.degree, Finsupp.liftAddHom_apply]
-  rw [Finsupp.sum_mapDomain_index]
-  · refine Finsupp.sum_congr fun w _ => ?_
-    show D w * ((r w).deg : ℤ) = D w * (w.deg : ℤ)
-    rw [h1, h1']
-  · intro v; exact zero_mul _
-  · intro v m n; exact add_mul _ _ _
-
 end Degrees
 
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {N : ℕ} [NeZero N]
@@ -71,15 +59,6 @@ theorem filter_sub_eq_of_strict (X : Divisor (AlgebraicClosure ℚ) ↥(modularF
   · rintro ⟨h0, hV⟩
     exact ⟨by rwa [sub_apply_of_strict X hDt hV], hV⟩
 
-open Classical in
-theorem filter_eq_empty_of_strict {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (hDt : ∀ V ∈ Dt.support, P.IsStrictFst V ∨ P.IsStrictSnd V) (w : Place k (modularFunctionFieldC k N)) :
-    Dt.support.filter (fun V => P.reduceFst V = w ∧ ¬ P.IsStrictFst V ∧ ¬ P.IsStrictSnd V) = ∅ := by
-  ext V
-  simp only [Finset.mem_filter, Finsupp.mem_support_iff, Finset.notMem_empty, iff_false, not_and]
-  intro h0 h1 h2 h3
-  exact h0 (apply_eq_zero_of_strict hDt ⟨h1, h2, h3⟩)
-
 variable (dat : R.AnnulusDatumLevel W)
 
 open Classical in
@@ -90,13 +69,6 @@ theorem circleDeg_sub_of_strict (X : Divisor (AlgebraicClosure ℚ) ↥(modularF
   rw [filter_sub_eq_of_strict X hDt w]
   refine Finset.sum_congr rfl fun V hV => ?_
   rw [sub_apply_of_strict X hDt (Finset.mem_filter.mp hV).2]
-
-open Classical in
-theorem circleDeg_eq_zero_of_strict {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (hDt : ∀ V ∈ Dt.support, P.IsStrictFst V ∨ P.IsStrictSnd V) (w : Place k (modularFunctionFieldC k N)) (d : ℕ) :
-    dat.circleDeg Dt w d = 0 := by
-  unfold ProlongationTuple.AnnulusDatumLevel.circleDeg
-  rw [filter_eq_empty_of_strict hDt w, Finset.sum_empty]
 
 open Classical in
 theorem depthMoment_sub_of_strict (X : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
@@ -131,22 +103,6 @@ theorem endShareSnd_sub_of_strict (X : Divisor (AlgebraicClosure ℚ) ↥(modula
   rw [circleDeg_sub_of_strict dat X hDt w]
 
 open Classical in
-theorem endShareFst_eq_zero_of_strict {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (hDt : ∀ V ∈ Dt.support, P.IsStrictFst V ∨ P.IsStrictSnd V) (w : Place k (modularFunctionFieldC k N)) :
-    dat.endShareFst Dt w = 0 := by
-  unfold ProlongationTuple.AnnulusDatumLevel.endShareFst
-  rw [circleDeg_eq_zero_of_strict dat hDt w 0]
-  simp
-
-open Classical in
-theorem endShareSnd_eq_zero_of_strict {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (hDt : ∀ V ∈ Dt.support, P.IsStrictFst V ∨ P.IsStrictSnd V) (w : Place k (modularFunctionFieldC k N)) :
-    dat.endShareSnd Dt w = 0 := by
-  unfold ProlongationTuple.AnnulusDatumLevel.endShareSnd
-  rw [circleDeg_eq_zero_of_strict dat hDt w]
-  simp
-
-open Classical in
 theorem endOrderFst_sub_of_strict (a : ProlongationTuple.TwistVectorLevel (k := k) (N := N) W) (X : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
     (hDt : ∀ V ∈ Dt.support, P.IsStrictFst V ∨ P.IsStrictSnd V) (w : Place k (modularFunctionFieldC k N)) :
     dat.endOrderFst a (X - Dt) w = dat.endOrderFst a X w := by
@@ -159,27 +115,6 @@ theorem endOrderSnd_sub_of_strict (a : ProlongationTuple.TwistVectorLevel (k := 
     dat.endOrderSnd a (X - Dt) w = dat.endOrderSnd a X w := by
   unfold ProlongationTuple.AnnulusDatumLevel.endOrderSnd
   rw [endShareSnd_sub_of_strict dat X hDt w]
-
-theorem chainVal_zero (w : Place k (modularFunctionFieldC k N)) (d : ℕ) :
-    dat.chainVal ⟨0, 0, fun _ _ => 0⟩ w d = 0 := by
-  unfold ProlongationTuple.AnnulusDatumLevel.chainVal
-  split_ifs <;> rfl
-
-open Classical in
-theorem endOrderFst_zero_of_strict {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (hDt : ∀ V ∈ Dt.support, P.IsStrictFst V ∨ P.IsStrictSnd V) (w : Place k (modularFunctionFieldC k N)) :
-    dat.endOrderFst ⟨0, 0, fun _ _ => 0⟩ Dt w = 0 := by
-  unfold ProlongationTuple.AnnulusDatumLevel.endOrderFst ProlongationTuple.AnnulusDatumLevel.endSlopeFst
-  rw [chainVal_zero, chainVal_zero, endShareFst_eq_zero_of_strict dat hDt w]
-  simp
-
-open Classical in
-theorem endOrderSnd_zero_of_strict {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}
-    (hDt : ∀ V ∈ Dt.support, P.IsStrictFst V ∨ P.IsStrictSnd V) (w : Place k (modularFunctionFieldC k N)) :
-    dat.endOrderSnd ⟨0, 0, fun _ _ => 0⟩ Dt w = 0 := by
-  unfold ProlongationTuple.AnnulusDatumLevel.endOrderSnd ProlongationTuple.AnnulusDatumLevel.endSlopeSnd
-  rw [chainVal_zero, chainVal_zero, endShareSnd_eq_zero_of_strict dat hDt w]
-  simp
 
 open Classical in
 theorem angFactor_sub_of_strict (X : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) {Dt : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))}

@@ -40,33 +40,12 @@ theorem zmod2_cases (x : ZMod 2) : x = 0 ∨ x = 1 := by
   · left; rfl
   · right; rfl
 
-theorem neg_one_pow_val_mul_self (c : ZMod 2) : (-1 : ℂ) ^ c.val * (-1 : ℂ) ^ c.val = 1 := by
-  rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
-
-theorem neg_one_pow_val_succ_mul (c : ZMod 2) : (-1 : ℂ) ^ (c + 1).val * (-1 : ℂ) ^ c.val = -1 := by
-  rcases zmod2_cases c with rfl | rfl
-  · have h1 : ((0 : ZMod 2) + 1).val = 1 := by decide
-    have h2 : (0 : ZMod 2).val = 0 := by decide
-    rw [h1, h2]; norm_num
-  · have h1 : ((1 : ZMod 2) + 1).val = 0 := by decide
-    have h2 : (1 : ZMod 2).val = 1 := by decide
-    rw [h1, h2]; norm_num
-
 theorem eq_add_one_of_ne {b c : ZMod 2} (h : b ≠ c) : b = c + 1 := by
   rcases zmod2_cases b with rfl | rfl <;> rcases zmod2_cases c with rfl | rfl
   · exact absurd rfl h
   · decide
   · decide
   · exact absurd rfl h
-
-theorem continuousOn_sqrt_cpow (e : ℂ) :
-    ContinuousOn (fun t : ℝ => ((Real.sqrt t : ℝ) : ℂ) ^ e) (Set.Ioi 0) := by
-  intro t ht
-  apply ContinuousAt.continuousWithinAt
-  apply ContinuousAt.cpow
-  · exact (Complex.continuous_ofReal.comp Real.continuous_sqrt).continuousAt
-  · exact continuousAt_const
-  · rw [Complex.ofReal_mem_slitPlane]; exact Real.sqrt_pos.2 ht
 
 theorem lowering_elem (y : ℝ) (hy : 0 < y) :
     2 * (y : ℂ) * deriv (fun y : ℝ => (((y ^ (1 / 2 : ℝ) * (2 * y ^ (((0 : ℕ) : ℝ) / 2) * Real.exp (-(2 * Real.pi * y)))) : ℝ) : ℂ)) y

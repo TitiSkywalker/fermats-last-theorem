@@ -70,41 +70,6 @@ theorem ramificationDepth_eq_addVal_of_adjoin_singleton_eq_top {σ : G}
   · rw [ramificationDepth_def]
     exact le_iInf fun r => addVal_smul_sub_le_of_adjoin_singleton_eq_top hfix hx r
 
-theorem mem_lowerRamificationGroup_iff_le_addVal_of_adjoin_singleton_eq_top {i : ℕ} {σ : G}
-    (hfix : ∀ a : A, σ • algebraMap A R a = algebraMap A R a)
-    {x : R} (hx : Algebra.adjoin A {x} = ⊤) :
-    σ ∈ IsLocalRing.lowerRamificationGroup R G i ↔
-      (i : ℕ∞) + 1 ≤ addVal R (σ • x - x) := by
-  rw [mem_lowerRamificationGroup_iff_le_ramificationDepth,
-    ramificationDepth_eq_addVal_of_adjoin_singleton_eq_top hfix hx]
-
-theorem mem_lowerRamificationGroup_iff_smul_sub_mem_pow_of_adjoin_singleton_eq_top {i : ℕ}
-    {σ : G} (hfix : ∀ a : A, σ • algebraMap A R a = algebraMap A R a)
-    {x : R} (hx : Algebra.adjoin A {x} = ⊤) :
-    σ ∈ IsLocalRing.lowerRamificationGroup R G i ↔
-      σ • x - x ∈ (IsLocalRing.maximalIdeal R) ^ (i + 1) := by
-  rw [mem_lowerRamificationGroup_iff_le_addVal_of_adjoin_singleton_eq_top hfix hx,
-    mem_maximalIdeal_pow_iff_le_addVal, Nat.cast_add_one]
-
-theorem addVal_smul_sub_eq_of_adjoin_singleton_eq_top {σ : G}
-    (hfix : ∀ a : A, σ • algebraMap A R a = algebraMap A R a) {x y : R}
-    (hx : Algebra.adjoin A {x} = ⊤) (hy : Algebra.adjoin A {y} = ⊤) :
-    addVal R (σ • x - x) = addVal R (σ • y - y) :=
-  (ramificationDepth_eq_addVal_of_adjoin_singleton_eq_top hfix hx).symm.trans
-    (ramificationDepth_eq_addVal_of_adjoin_singleton_eq_top hfix hy)
-
-theorem ramificationDepth_eq_addVal_of_smulCommClass [SMulCommClass G A R] (σ : G)
-    {x : R} (hx : Algebra.adjoin A {x} = ⊤) :
-    ramificationDepth R G σ = addVal R (σ • x - x) :=
-  ramificationDepth_eq_addVal_of_adjoin_singleton_eq_top (fun a => smul_algebraMap σ a) hx
-
-theorem mem_lowerRamificationGroup_iff_le_addVal_of_smulCommClass [SMulCommClass G A R]
-    {i : ℕ} {σ : G} {x : R} (hx : Algebra.adjoin A {x} = ⊤) :
-    σ ∈ IsLocalRing.lowerRamificationGroup R G i ↔
-      (i : ℕ∞) + 1 ≤ addVal R (σ • x - x) :=
-  mem_lowerRamificationGroup_iff_le_addVal_of_adjoin_singleton_eq_top
-    (fun a => smul_algebraMap σ a) hx
-
 end IsDiscreteValuationRing
 
 namespace ValuationSubring
@@ -112,21 +77,6 @@ namespace ValuationSubring
 variable {K : Type*} {L : Type*} [Field K] [Field L] [Algebra K L]
 variable {A : ValuationSubring L} [IsDiscreteValuationRing A]
 variable {O : Type*} [CommSemiring O] [Algebra O A]
-
-theorem ramificationDepth_eq_addVal_of_adjoin_singleton_eq_top {σ : A.decompositionSubgroup K}
-    (hfix : ∀ a : O, σ • algebraMap O A a = algebraMap O A a)
-    {x : A} (hx : Algebra.adjoin O {x} = ⊤) :
-    A.ramificationDepth K σ = IsDiscreteValuationRing.addVal A (σ • x - x) :=
-  IsDiscreteValuationRing.ramificationDepth_eq_addVal_of_adjoin_singleton_eq_top hfix hx
-
-theorem mem_lowerRamificationGroup_iff_le_addVal_of_adjoin_singleton_eq_top {i : ℕ}
-    {σ : A.decompositionSubgroup K}
-    (hfix : ∀ a : O, σ • algebraMap O A a = algebraMap O A a)
-    {x : A} (hx : Algebra.adjoin O {x} = ⊤) :
-    σ ∈ A.lowerRamificationGroup K i ↔
-      (i : ℕ∞) + 1 ≤ IsDiscreteValuationRing.addVal A (σ • x - x) :=
-  IsDiscreteValuationRing.mem_lowerRamificationGroup_iff_le_addVal_of_adjoin_singleton_eq_top
-    hfix hx
 
 end ValuationSubring
 

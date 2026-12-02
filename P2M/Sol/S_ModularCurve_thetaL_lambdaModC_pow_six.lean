@@ -45,9 +45,6 @@ theorem coeff_single_one_mul_derivative (f : LaurentSeries R) (n : ℤ) :
 theorem coeff_thetaR (f : LaurentSeries R) (n : ℤ) : (thetaR f).coeff n = (n : R) * f.coeff n :=
   coeff_single_one_mul_derivative f n
 
-theorem thetaR_add (f g : LaurentSeries R) : thetaR (f + g) = thetaR f + thetaR g := by
-  ext n; simp [coeff_thetaR, mul_add]
-
 theorem thetaR_sub (f g : LaurentSeries R) : thetaR (f - g) = thetaR f - thetaR g := by
   ext n; simp [coeff_thetaR, mul_sub]
 
@@ -97,12 +94,6 @@ theorem thetaR_qExpand (N : ℕ) [NeZero N] (f : LaurentSeries R) :
     ring
   · rw [qExpand_coeff_of_not_dvd N _ hn, qExpand_coeff_of_not_dvd N _ hn, mul_zero, mul_zero]
 
-theorem laurentMap_thetaR {k : Type*} [Field k] (φ : R →+* k) (f : LaurentSeries R) :
-    laurentMap φ (thetaR f) = thetaL k (laurentMap φ f) := by
-  ext n
-  rw [thetaL_apply, coeff_single_one_mul_derivative, laurentMap_coeff, coeff_thetaR, map_mul,
-    map_intCast, laurentMap_coeff]
-
 end ThetaR
 
 section OverField
@@ -125,16 +116,6 @@ theorem thetaR_pow' (f : LaurentSeries k) (n : ℕ) :
     rw [pow_zero, Nat.cast_zero, zero_mul, ← HahnSeries.C_one]
     exact thetaR_C' 1
   | succ m => rw [thetaR_pow, Nat.add_sub_cancel]
-
-theorem thetaL_aeval (J : LaurentSeries k) (P : Polynomial k) :
-    thetaL k (aeval J P) = aeval J (derivative P) * thetaL k J := by
-  induction P using Polynomial.induction_on' with
-  | add p q hp hq => simp only [map_add, add_mul, hp, hq]
-  | monomial n a =>
-    rw [derivative_monomial, aeval_monomial, aeval_monomial, LaurentSeries.algebraMap_apply,
-      LaurentSeries.algebraMap_apply, thetaL_eq_thetaR, thetaL_eq_thetaR, thetaR_mul, thetaR_C', zero_mul,
-      zero_add, thetaR_pow', map_mul, map_natCast]
-    ring
 
 end OverField
 
@@ -179,9 +160,6 @@ theorem NonNeg.C (a : R) : NonNeg (HahnSeries.C a : LaurentSeries R) := fun n hn
 
 theorem NonNeg.add {x y : LaurentSeries R} (hx : NonNeg x) (hy : NonNeg y) : NonNeg (x + y) := fun n hn => by
   rw [HahnSeries.coeff_add, hx n hn, hy n hn, add_zero]
-
-theorem NonNeg.sub {x y : LaurentSeries R} (hx : NonNeg x) (hy : NonNeg y) : NonNeg (x - y) := fun n hn => by
-  rw [HahnSeries.coeff_sub, hx n hn, hy n hn, sub_zero]
 
 end Supp
 
@@ -260,14 +238,6 @@ theorem isOneUnit_lambdaInt_tail : IsOneUnit
     refine IsOneUnit.ofPowerSeries _ ?_
     rw [dedekindEtaUnitInv, PowerSeries.constantCoeff_invOfUnit, inv_one, Units.val_one]
   exact ((hE.pow 8).mul ((hE.pow 16).qExpand 4)).mul (hD.qExpand 2)
-
-theorem coeff_lambdaInt_one : lambdaInt.coeff 1 = 1 := by
-  have h := HahnSeries.coeff_single_mul_add (r := (1 : ℤ))
-    (x := HahnSeries.ofPowerSeries ℤ ℤ etaProd ^ 8 * ModularCurve.qExpand ℤ 4 (HahnSeries.ofPowerSeries ℤ ℤ etaProd ^ 16) *
-      ModularCurve.qExpand ℤ 2 (HahnSeries.ofPowerSeries ℤ ℤ dedekindEtaUnitInv)) (a := 0) (b := (1 : ℤ))
-  rw [zero_add, one_mul] at h
-  rw [lambdaInt_eq, h]
-  exact isOneUnit_lambdaInt_tail.1
 
 theorem coeff_lambdaInt_of_lt {n : ℤ} (hn : n < 1) : lambdaInt.coeff n = 0 := by
   have h := HahnSeries.coeff_single_mul_add (r := (1 : ℤ))

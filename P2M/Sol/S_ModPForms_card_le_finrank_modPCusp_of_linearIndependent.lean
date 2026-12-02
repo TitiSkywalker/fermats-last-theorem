@@ -119,13 +119,6 @@ theorem ic_zsmul {W : Submodule ℂ MF} (z : ℤ) (v : latt W) (n : ℕ) : ic (z
   ic_eq_of_qCoeff_eq _ _ _ (by
     rw [Submodule.coe_smul, ← Int.cast_smul_eq_zsmul ℂ, qCoeff_smul, ic_spec, Int.cast_mul])
 
-theorem ic_sum {W : Submodule ℂ MF} {J : Type*} (s : Finset J) (g : J → latt W) (n : ℕ) :
-    ic (∑ j ∈ s, g j) n = ∑ j ∈ s, ic (g j) n := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => exact ic_eq_of_qCoeff_eq _ _ _ (by rw [Finset.sum_empty, Submodule.coe_zero, qCoeff_zero, Finset.sum_empty, Int.cast_zero])
-  | insert j s hj ih => rw [Finset.sum_insert hj, Finset.sum_insert hj, ic_add, ih]
-
 noncomputable def icL (W : Submodule ℂ MF) : latt W →ₗ[ℤ] (ℕ → ℤ) where
   toFun v n := ic v n
   map_add' v w := funext fun n => ic_add v w n

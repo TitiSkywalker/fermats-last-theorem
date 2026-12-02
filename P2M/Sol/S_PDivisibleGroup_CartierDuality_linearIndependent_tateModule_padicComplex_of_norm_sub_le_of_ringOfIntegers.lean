@@ -78,9 +78,6 @@ noncomputable abbrev projS (v : ℕ) :
 noncomputable def evalS (τ : G.tangentSpace R) : OR p R ⊗[R] G.cotangentModule →ₗ[R] OR p R :=
   (TensorProduct.rid R (OR p R)).toLinearMap ∘ₗ τ.lTensor (OR p R)
 
-theorem evalS_apply (τ : G.tangentSpace R) (z : OR p R ⊗[R] G.cotangentModule) :
-    evalS p G τ z = TensorProduct.rid R (OR p R) (τ.lTensor (OR p R) z) := rfl
-
 theorem evalS_tmul (τ : G.tangentSpace R) (s : OR p R) (w : G.cotangentModule) :
     evalS p G τ (s ⊗ₜ[R] w) = τ w • s := by
   simp [evalS]

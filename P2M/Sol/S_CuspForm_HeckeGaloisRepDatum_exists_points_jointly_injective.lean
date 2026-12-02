@@ -368,50 +368,6 @@ theorem exists_embedding_into_dvrs_finite_of_local
     Ideal.zero_eq_bot] at hsinf
   exact (Ideal.mem_bot).mp hsinf
 
-theorem exists_embedding_into_dvrs_of_local
-    (hloc : ∀ (D : Type) [CommRing D] [IsDomain D] [Algebra 𝒪 D] [Module.Finite 𝒪 D],
-      IsLocalRing D) :
-    ∃ (n : ℕ) (R : Fin n → Type) (_ : ∀ j, CommRing (R j)) (_ : ∀ j, IsDomain (R j))
-      (_ : ∀ j, IsDiscreteValuationRing (R j))
-      (_ : ∀ j, IsAdicComplete (IsLocalRing.maximalIdeal (R j)) (R j))
-      (_ : ∀ j, Finite (IsLocalRing.ResidueField (R j))) (_ : ∀ j, CharZero (R j))
-      (_ : ∀ j, Algebra 𝒪 (R j)) (_ : ∀ j, IsLocalHom (algebraMap 𝒪 (R j)))
-      (ι : T →ₐ[𝒪] ((j : Fin n) → R j)),
-      Function.Injective ι := by
-  obtain ⟨n, R, h1, h2, h3, h4, h5, h6, h7, _, h9, ι, hι⟩ :=
-    exists_embedding_into_dvrs_finite_of_local (T := T) hloc
-  exact ⟨n, R, h1, h2, h3, h4, h5, h6, h7, h9, ι, hι⟩
-
-theorem exists_embedding_into_dvrs_of_local' [Nontrivial T]
-    (hloc : ∀ (D : Type) [CommRing D] [IsDomain D] [Algebra 𝒪 D] [Module.Finite 𝒪 D],
-      IsLocalRing D) :
-    ∃ (n : ℕ) (_ : NeZero n) (R : Fin n → Type) (_ : ∀ j, CommRing (R j))
-      (_ : ∀ j, IsDomain (R j)) (_ : ∀ j, IsDiscreteValuationRing (R j))
-      (_ : ∀ j, IsAdicComplete (IsLocalRing.maximalIdeal (R j)) (R j))
-      (_ : ∀ j, Finite (IsLocalRing.ResidueField (R j))) (_ : ∀ j, CharZero (R j))
-      (_ : ∀ j, Algebra 𝒪 (R j)) (_ : ∀ j, Module.Finite 𝒪 (R j))
-      (_ : ∀ j, IsLocalHom (algebraMap 𝒪 (R j)))
-      (ι : T →ₐ[𝒪] ((j : Fin n) → R j)),
-      Function.Injective ι := by
-  obtain ⟨n, R, h1, h2, h3, h4, h5, h6, h7, h8, h9, ι, hι⟩ :=
-    exists_embedding_into_dvrs_finite_of_local (T := T) hloc
-  have hn : n ≠ 0 := by
-    rintro rfl
-    have h10 : ι 1 = ι 0 := funext fun j => j.elim0
-    exact one_ne_zero (hι h10)
-  exact ⟨n, ⟨hn⟩, R, h1, h2, h3, h4, h5, h6, h7, h8, h9, ι, hι⟩
-
-theorem exists_embedding_into_dvrs :
-    ∃ (n : ℕ) (R : Fin n → Type) (_ : ∀ j, CommRing (R j)) (_ : ∀ j, IsDomain (R j))
-      (_ : ∀ j, IsDiscreteValuationRing (R j))
-      (_ : ∀ j, IsAdicComplete (IsLocalRing.maximalIdeal (R j)) (R j))
-      (_ : ∀ j, Finite (IsLocalRing.ResidueField (R j))) (_ : ∀ j, CharZero (R j))
-      (_ : ∀ j, Algebra 𝒪 (R j)) (_ : ∀ j, IsLocalHom (algebraMap 𝒪 (R j)))
-      (ι : T →ₐ[𝒪] ((j : Fin n) → R j)),
-      Function.Injective ι :=
-  exists_embedding_into_dvrs_of_local
-    (fun D _ _ _ _ => IsLocalRing.of_isDomain_of_moduleFinite_of_isAdicComplete 𝒪 D)
-
 end R3
 
 section LocalHom

@@ -36,96 +36,6 @@ p2m_open "ModularCurve"
 
 variable {K : Type*} [Field K]
 
-def TS (K : Type*) [Field K] (e : ℕ) [NeZero e] (u : Kˣ) : LaurentSeries K :=
-  qExpand K e (qTwist u (jqModC K))
-
-theorem TS_coeff_mul (e : ℕ) [NeZero e] (u : Kˣ) (n : ℤ) :
-    (TS K e u).coeff ((e : ℤ) * n) = ((u ^ n : Kˣ) : K) * (jqModC K).coeff n := by
-  rw [TS, qExpand_coeff_mul, qTwist_coeff]
-
-theorem TS_coeff_of_not_dvd (e : ℕ) [NeZero e] (u : Kˣ) {k : ℤ} (hk : ¬ (e : ℤ) ∣ k) :
-    (TS K e u).coeff k = 0 := by
-  exact qExpand_coeff_of_not_dvd (R := K) (N := e) _ hk
-
-theorem coeff_jqModC_of_lt {n : ℤ} (hn : n < -1) : (jqModC K).coeff n = 0 := by
-  apply HahnSeries.coeff_eq_zero_of_lt_order
-  rw [ModularCurve.order_jqModC]
-  exact hn
-
-theorem TS_coeff_neg (e : ℕ) [NeZero e] (u : Kˣ) : (TS K e u).coeff (-(e : ℤ)) = ((u⁻¹ : Kˣ) : K) := by
-  have h := TS_coeff_mul (K := K) e u (-1)
-  rw [mul_neg_one] at h
-  rw [h, ModularCurve.coeff_jqModC_neg_one, mul_one, zpow_neg_one]
-
-theorem TS_coeff_of_lt (e : ℕ) [NeZero e] (u : Kˣ) {k : ℤ} (hk : k < -(e : ℤ)) : (TS K e u).coeff k = 0 := by
-  by_cases hd : (e : ℤ) ∣ k
-  · obtain ⟨n, rfl⟩ := hd
-    have he : (0 : ℤ) < e := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne e)
-    have hn : n < -1 := by
-      by_contra hcon
-      push Not at hcon
-      have : -(e : ℤ) ≤ (e : ℤ) * n := by nlinarith
-      exact absurd hk (not_lt.mpr this)
-    rw [TS_coeff_mul, coeff_jqModC_of_lt hn, mul_zero]
-  · exact TS_coeff_of_not_dvd e u hd
-
-theorem TS_ne_zero (e : ℕ) [NeZero e] (u : Kˣ) : TS K e u ≠ 0 := by
-  intro h
-  have := TS_coeff_neg (K := K) e u
-  rw [h, HahnSeries.coeff_zero] at this
-  exact (u⁻¹).ne_zero this.symm
-
-theorem TS_injective {e e' : ℕ} [NeZero e] [NeZero e'] {u u' : Kˣ} (h : TS K e u = TS K e' u') :
-    e = e' ∧ u = u' := by
-  have key : ∀ {a a' : ℕ} [NeZero a] [NeZero a'] {v v' : Kˣ}, TS K a v = TS K a' v' → a ≤ a' := by
-    intro a a' _ _ v v' hh
-    by_contra hlt
-    push Not at hlt
-    have h1 := TS_coeff_neg (K := K) a v
-    have hlt' : (-(a : ℤ)) < -(a' : ℤ) := by
-      have : (a' : ℤ) < a := by exact_mod_cast hlt
-      omega
-    have h2 : (TS K a' v').coeff (-(a : ℤ)) = 0 := TS_coeff_of_lt a' v' hlt'
-    rw [← hh, h1] at h2
-    exact (v⁻¹).ne_zero h2
-  have hee : e = e' := le_antisymm (key h) (key h.symm)
-  subst hee
-  refine ⟨rfl, ?_⟩
-  have h1 := TS_coeff_neg (K := K) e u
-  rw [h, TS_coeff_neg] at h1
-  exact (inv_injective (Units.val_injective h1)).symm
-
-theorem qTwist_TS (v : Kˣ) (e : ℕ) [NeZero e] (u : Kˣ) : qTwist v (TS K e u) = TS K e (v ^ (e : ℤ) * u) := by
-  rw [TS, qTwist_qExpand, qTwist_qTwist]; rfl
-
-theorem qExpand_TS (m e : ℕ) [NeZero m] [NeZero e] (u : Kˣ) : qExpand K m (TS K e u) = TS K (m * e) u := by
-  rw [TS, qExpand_qExpand]; rfl
-
-theorem TS_congr {e e' : ℕ} [NeZero e] [NeZero e'] (h : e = e') (u : Kˣ) : TS K e u = TS K e' u := by
-  subst h; rfl
-
-theorem qExpand_qTwist_TS (e : ℕ) [NeZero e] (u : Kˣ) (m : ℕ) [NeZero m] (w : Kˣ) :
-    qExpand K e (qTwist u (TS K m w)) = TS K (e * m) (u ^ (m : ℤ) * w) := by
-  rw [qTwist_TS, qExpand_TS]
-
-theorem jqModC_eq_TS : jqModC K = TS K 1 1 := by
-  rw [TS, qTwist_one_apply, qExpand_one_apply]
-
-theorem jqNModC_eq_TS (d : ℕ) [NeZero d] : jqNModC K d = TS K d 1 := by
-  rw [jqNModC, TS, qTwist_one_apply]
-
-theorem qExpand_jqNModC (A d : ℕ) [NeZero A] [NeZero d] : qExpand K A (jqNModC K d) = TS K (A * d) 1 := by
-  rw [jqNModC_eq_TS, qExpand_TS]
-
-theorem qExpand_jqModC_eq_TS (A : ℕ) [NeZero A] : qExpand K A (jqModC K) = TS K A 1 := by
-  rw [TS, qTwist_one_apply]
-
-theorem qTwist_qExpand_of_pow_eq_one (A : ℕ) [NeZero A] (v : Kˣ) (hv : v ^ A = 1) (x : LaurentSeries K) :
-    qTwist v (qExpand K A x) = qExpand K A x := by
-  rw [qTwist_qExpand]
-  have : v ^ (A : ℤ) = 1 := by exact_mod_cast hv
-  rw [this, qTwist_one_apply]
-
 end ModularCurve.W1
 
 namespace ModularCurve
@@ -137,22 +47,9 @@ section transport
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-theorem coeffMap_qTwist (σ : R →+* S) (u : Rˣ) (f : LaurentSeries R) :
-    coeffMap σ (qTwist u f) = qTwist (Units.map σ.toMonoidHom u) (coeffMap σ f) := by
-  ext k
-  simp only [coeffMap_coeff, qTwist_coeff, map_mul]
-  congr 1
-  rw [← map_zpow, Units.coe_map]
-  rfl
-
 end transport
 
 variable {K : Type*} [Field K]
-
-theorem coeffMap_TS {L : Type*} [Field L] (σ : L →+* K) (e : ℕ) [NeZero e] (u : Lˣ) :
-    coeffMap σ (TS L e u) = TS K e (Units.map σ.toMonoidHom u) := by
-  rw [TS, TS, coeffMap_qExpand, coeffMap_qTwist]
-  exact congrArg (fun z => qExpand K e (qTwist (Units.map σ.toMonoidHom u) z)) (map_jqModC σ)
 
 def qTwistEquiv (u : Kˣ) : LaurentSeries K ≃+* LaurentSeries K where
   toFun := qTwist u
@@ -167,33 +64,6 @@ def qTwistEquiv (u : Kˣ) : LaurentSeries K ≃+* LaurentSeries K where
   map_add' := map_add _
 
 @[scoped simp] theorem qTwistEquiv_apply (u : Kˣ) (f : LaurentSeries K) : qTwistEquiv u f = qTwist u f := rfl
-
-theorem coe_qTwistEquiv (u : Kˣ) :
-    ((qTwistEquiv u : LaurentSeries K ≃+* LaurentSeries K) : LaurentSeries K →+* LaurentSeries K) = qTwist u :=
-  RingHom.ext fun _ => rfl
-
-theorem qTwist_TS_one_cycle (ζ : Kˣ) {p : ℕ} (hζp : ζ ^ p = 1) (b : ℕ) :
-    qTwist ζ (TS K 1 (ζ ^ b)) = TS K 1 (ζ ^ ((b + 1) % p)) := by
-  rw [qTwist_TS]
-  congr 1
-  have : ζ ^ ((1 : ℕ) : ℤ) * ζ ^ b = ζ ^ (b + 1) := by rw [zpow_natCast, pow_one, pow_succ']
-  rw [this]
-  conv_lhs => rw [← Nat.mod_add_div (b + 1) p, pow_add, pow_mul, hζp, one_pow, mul_one]
-
-theorem isPrimitiveRoot_pow_div {N : ℕ} [NeZero N] {ζ : Kˣ} (hζ : IsPrimitiveRoot (ζ : K) N)
-    {p : ℕ} (hpN : p ∣ N) : IsPrimitiveRoot ((ζ ^ (N / p) : Kˣ) : K) p := by
-  have hN : N ≠ 0 := NeZero.ne N
-  have hd0 : N / p ≠ 0 := by
-    intro h0
-    have hc := Nat.div_mul_cancel hpN
-    rw [h0, zero_mul] at hc
-    exact hN hc.symm
-  have h := hζ.pow_of_dvd hd0 (Nat.div_dvd_of_dvd hpN)
-  rw [Nat.div_div_self hpN hN] at h
-  rwa [← Units.val_pow_eq_pow_val] at h
-
-theorem units_pow_eq_one_of_isPrimitiveRoot {N : ℕ} {ζ : Kˣ} (hζ : IsPrimitiveRoot (ζ : K) N) : ζ ^ N = 1 :=
-  Units.ext (by rw [Units.val_pow_eq_pow_val, hζ.pow_eq_one, Units.val_one])
 
 end ModularCurve.W1
 p2m_reactivate "P2MW.S_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_charZero.ModularCurve P2MW.S_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_charZero.ModularCurve.W1"
@@ -225,37 +95,12 @@ theorem phiAtSeed_natDegree {R : Type*} [CommRing R] [Nontrivial R] {n : ℕ} [N
     (data : ModularPolynomialData n) (x : R) : (phiAtSeed data x).natDegree = dedekindPsi n := by
   rw [phiAtSeed, data.monic.natDegree_map, data.natDegree_eq]
 
-theorem phiAtSeed_eval_map {R S : Type*} [CommRing R] [CommRing S] {n : ℕ} [NeZero n]
-    (data : ModularPolynomialData n) (x y : R) (f : R →+* S) (h : (phiAtSeed data x).eval y = 0) :
-    (phiAtSeed data (f x)).eval (f y) = 0 := by
-  rw [← phiAtSeed_map, Polynomial.eval_map, Polynomial.eval₂_hom, h, map_zero]
-
 theorem phiAtSeed_jqNModC_eval {R : Type*} [CommRing R] (n : ℕ) [NeZero n] (data : ModularPolynomialData n)
     (d : ℕ) [NeZero d] : (phiAtSeed data (jqNModC R d)).eval (jqNModC R (d * n)) = 0 := by
   have h := data.eval_jqNModC_mul_eq_zero R d
   rw [phiAtSeed, Polynomial.eval_map]
   convert h using 2 <;> try rfl
   exact Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp)
-
-theorem phiAtSeed_jqNModC_eval_symm {R : Type*} [CommRing R] (n : ℕ) [NeZero n] (data : ModularPolynomialData n)
-    (hsymm : EvalSymm data.Φ) (d : ℕ) [NeZero d] :
-    (phiAtSeed data (jqNModC R (d * n))).eval (jqNModC R d) = 0 := by
-  have h := data.eval_jqNModC_of_mul_eq_zero hsymm R d
-  rw [phiAtSeed, Polynomial.eval_map]
-  convert h using 2 <;> try rfl
-  exact Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by simp)
-
-theorem phiAtSeed_TS_eval {K : Type*} [Field K] (A : ℕ) [NeZero A] (n : ℕ) [NeZero n]
-    (data : ModularPolynomialData n) (d : ℕ) [NeZero d] :
-    (phiAtSeed data (TS K (A * d) 1)).eval (TS K (A * (d * n)) 1) = 0 := by
-  have h := phiAtSeed_eval_map data _ _ (qExpand K A) (phiAtSeed_jqNModC_eval (R := K) n data d)
-  rwa [qExpand_jqNModC, qExpand_jqNModC] at h
-
-theorem phiAtSeed_TS_eval_symm {K : Type*} [Field K] (A : ℕ) [NeZero A] (n : ℕ) [NeZero n]
-    (data : ModularPolynomialData n) (hsymm : EvalSymm data.Φ) (d : ℕ) [NeZero d] :
-    (phiAtSeed data (TS K (A * (d * n)) 1)).eval (TS K (A * d) 1) = 0 := by
-  have h := phiAtSeed_eval_map data _ _ (qExpand K A) (phiAtSeed_jqNModC_eval_symm (R := K) n data hsymm d)
-  rwa [qExpand_jqNModC, qExpand_jqNModC] at h
 
 end ModularCurve.W1
 p2m_reactivate "P2MW.S_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_charZero.ModularCurve P2MW.S_ModularCurve_finrank_adjoin_jqNModC_eq_dedekindPsi_of_charZero.ModularCurve.W1"

@@ -210,13 +210,6 @@ theorem natCast_mem_nonZeroDivisors_tensor [Module.Flat 𝓞 ℛ] {p : ℕ}
   change (p : 𝓞) • x = (p : 𝓞) • (0 : ℛ ⊗[𝓞] ℛ)
   rw [smul_zero, Algebra.smul_def, map_natCast, mul_comm, hx]
 
-theorem natCast_mem_nonZeroDivisors [Module.Flat 𝓞 ℛ] {p : ℕ}
-    (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) : (p : ℛ) ∈ nonZeroDivisors ℛ := by
-  have hreg : IsSMulRegular ℛ (p : 𝓞) := Module.Flat.isSMulRegular_of_nonZeroDivisors hp
-  refine mem_nonZeroDivisors_iff_right.2 fun x hx => hreg ?_
-  change (p : 𝓞) • x = (p : 𝓞) • (0 : ℛ)
-  rw [smul_zero, Algebra.smul_def, map_natCast, mul_comm, hx]
-
 end TwoVariables
 
 section Comul

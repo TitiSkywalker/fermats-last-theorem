@@ -618,35 +618,6 @@ theorem mem_maximalIdeal_iff_resHom (c : W) (hc : c ∈ IsLocalRing.maximalIdeal
     a ∈ IsLocalRing.maximalIdeal (UVCrossingModel W c) ↔ resHom c hc a = 0 := by
   rw [← ker_resHom c hc, RingHom.mem_ker]
 
-theorem isUnit_iff_resHom (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    [IsLocalRing (UVCrossingModel W c)] (a : UVCrossingModel W c) :
-    IsUnit a ↔ resHom c hc a ≠ 0 := by
-  rw [Ne, ← mem_maximalIdeal_iff_resHom c hc, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff,
-    not_not]
-
-theorem isUnit_mk_iff (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    [IsLocalRing (UVCrossingModel W c)] (f : MvPowerSeries (Fin 2) W) :
-    IsUnit (UVCrossingModel.mk c f) ↔ IsUnit (MvPowerSeries.constantCoeff f) := by
-  rw [isUnit_iff_resHom c hc, resHom_mk, Ne, IsLocalRing.residue_eq_zero_iff,
-    IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not]
-
-theorem isUnit_const_iff (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    [IsLocalRing (UVCrossingModel W c)] (w : W) :
-    IsUnit (const c w) ↔ IsUnit w := by
-  change IsUnit (UVCrossingModel.mk c (MvPowerSeries.C w)) ↔ _
-  rw [isUnit_mk_iff c hc, MvPowerSeries.constantCoeff_C]
-
-theorem exists_const_mul_sub_one_mem (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W)
-    [IsLocalRing (UVCrossingModel W c)] (u : (UVCrossingModel W c)ˣ) :
-    ∃ u₀ : Wˣ, (u : UVCrossingModel W c) * const c (↑u₀⁻¹ : W) - 1 ∈
-      IsLocalRing.maximalIdeal (UVCrossingModel W c) := by
-  obtain ⟨f, hf⟩ := UVCrossingModel.mk_surjective c (u : UVCrossingModel W c)
-  have hu : IsUnit (MvPowerSeries.constantCoeff f) := by
-    rw [← isUnit_mk_iff c hc, hf]; exact u.isUnit
-  refine ⟨hu.unit, ?_⟩
-  rw [mem_maximalIdeal_iff_resHom c hc, map_sub, map_one, map_mul, ← hf, resHom_mk, resHom_const,
-    ← map_mul, IsUnit.mul_val_inv, map_one, sub_self]
-
 end Residue
 
 theorem maximalIdeal_uvCrossingModel_eq_span {W : Type*} [CommRing W] [IsLocalRing W]

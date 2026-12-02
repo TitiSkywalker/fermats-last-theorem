@@ -256,14 +256,6 @@ theorem mem_maximalIdeal_comap_iff {K L : Type*} [Field K] [Field L] (e : K ≃+
   exact ⟨fun h => by simpa using h.map (comapEquiv e V).toRingHom,
     fun h => by simpa using h.map (comapEquiv e V).symm.toRingHom⟩
 
-theorem apply_aeval_map {A K : Type*} [CommRing A] [Field K] (f : A →+* K) (σ : K ≃+* K)
-    (hσ : ∀ a, σ (f a) = f a) (x : K) (p : Polynomial A) :
-    σ (Polynomial.aeval x (p.map f)) = Polynomial.aeval (σ x) (p.map f) := by
-  rw [Polynomial.coe_aeval_eq_eval, Polynomial.coe_aeval_eq_eval, Polynomial.eval_map, Polynomial.eval_map,
-    show (σ : K → K) = (σ : K →+* K) from rfl, Polynomial.hom_eval₂]
-  congr 1
-  exact RingHom.ext hσ
-
 theorem isIntegral_of_le {A K : Type*} [CommRing A] [Field K] [Algebra A K] (B : Subalgebra A K) (V : ValuationSubring K)
     (hle : ∀ x : K, x ∈ B → x ∈ V) (y : K) (hy : IsIntegral ↥B y) : y ∈ V := by
   let f : ↥B →+* ↥V :=
@@ -276,12 +268,6 @@ theorem isIntegral_of_le {A K : Type*} [CommRing A] [Field K] [Algebra A K] (B :
     hy.map_of_comp_eq f (RingHom.id K) (by ext; rfl)
   obtain ⟨z, hz⟩ := (IsIntegrallyClosed.isIntegral_iff (R := ↥V) (K := K)).mp hy'
   rw [← hz]; exact z.2
-
-theorem hom_aeval_map {A K L : Type*} [CommRing A] [Field K] [Field L] (f : A →+* K) (ι : K →+* L)
-    (x : K) (p : Polynomial A) :
-    ι (Polynomial.aeval x (p.map f)) = Polynomial.aeval (ι x) (p.map (ι.comp f)) := by
-  rw [Polynomial.coe_aeval_eq_eval, Polynomial.coe_aeval_eq_eval, Polynomial.eval_map, Polynomial.eval_map,
-    Polynomial.hom_eval₂]
 
 theorem exists_isPrimitiveRoot_mul_of_henselian (q : ℕ) [Fact q.Prime] (ℓ : ℕ) (hℓp : ℓ.Prime) (hℓq : ℓ ≠ q)
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)

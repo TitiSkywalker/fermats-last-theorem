@@ -88,19 +88,9 @@ end Frame
 
 section Generic
 
-theorem specMap_ofHom_preimage {R S : Type} [CommRing R] [CommRing S]
-    (w : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of R)) :
-    Spec.map (CommRingCat.ofHom (Spec.preimage w).hom) = w := by
-  rw [CommRingCat.ofHom_hom, Spec.map_preimage]
-
 theorem fold {R S T : Type} [CommRing R] [CommRing S] [CommRing T] (a : S →+* T) (b : R →+* S) :
     Spec.map (CommRingCat.ofHom a) ≫ Spec.map (CommRingCat.ofHom b) = Spec.map (CommRingCat.ofHom (a.comp b)) := by
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-
-theorem ringHom_eq_of_specMap_eq {R S : Type} [CommRing R] [CommRing S] (a b : R →+* S)
-    (h : Spec.map (CommRingCat.ofHom a) = Spec.map (CommRingCat.ofHom b)) : a = b := by
-  have := Spec.map_injective h
-  exact congrArg CommRingCat.Hom.hom this
 
 end Generic
 

@@ -134,27 +134,6 @@ theorem hg_baseChange (g : ℕ)
   rw [← e1.finrank_eq]
   exact hg k (x' ≫ specMap R A) 𝒱
 
-theorem h0_baseChange (n : ℕ)
-    (h0 : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-      (𝒲 : (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).TwoAffineOpenCover),
-      Module.finrank k ↥(𝒲.sectionsOf (fibreAt c (𝟙 _) x)
-        (SheafOfModules.unit (pullback (pullback.snd c (𝟙 (Spec (CommRingCat.of R)))) x).ringCatSheaf)).H0 = n) :
-    ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x' : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A))
-      (𝒲 : (pullback (pullback.snd (baseChange R c A) (𝟙 (Spec (CommRingCat.of A)))) x').TwoAffineOpenCover),
-      Module.finrank k ↥(𝒲.sectionsOf (fibreAt (baseChange R c A) (𝟙 _) x')
-        (SheafOfModules.unit (pullback (pullback.snd (baseChange R c A) (𝟙 (Spec (CommRingCat.of A)))) x').ringCatSheaf)).H0 = n := by
-  intro k _ _ x' 𝒲
-  obtain ⟨φ, hφ⟩ := exists_cutFibreIso_baseChange c A x'
-  obtain ⟨𝒱, -, -, ⟨e0⟩, -⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso
-    (fibreAt c (𝟙 _) (x' ≫ specMap R A)) (fibreAt (baseChange R c A) (𝟙 _) x') φ hφ 𝒲
-    (𝟙_ _) (𝟙_ _)
-    (Scheme.Modules.pullbackTensorUnitObjIso φ.hom).symm
-  change Module.finrank k ↥(𝒲.sectionsOf (fibreAt (baseChange R c A) (𝟙 _) x') (𝟙_ _)).H0 = n
-  rw [← e0.finrank_eq]
-  exact h0 k (x' ≫ specMap R A) 𝒱
-
 theorem smooth_U_baseChange (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)] :
     SmoothOfRelativeDimension 1 ((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A) := by
 
@@ -216,131 +195,6 @@ theorem hH0_baseChange
   have : (i2.algebraMap : A' → _) = (ψ.hom.appTop).hom ∘ i1.algebraMap := funext key
   rw [this]
   exact hiso.comp (hH0 A')
-
-theorem isAlgEquivZero_of_iso {k : Type u} [Field k] {A₁ A₂ : Scheme.{u}}
-    (a₁ : A₁ ⟶ Spec (CommRingCat.of k)) (a₂ : A₂ ⟶ Spec (CommRingCat.of k)) (ψ : A₁ ≅ A₂) (hψ : ψ.hom ≫ a₂ = a₁)
-    (L : A₂.Modules) (hL : IsAlgEquivZero a₂ L) :
-    IsAlgEquivZero a₁ ((Scheme.Modules.pullback ψ.hom).obj L) := by
-  obtain ⟨T', h, hlft, hgi, M, hM, t₀, t₁, ⟨e₀⟩, ⟨e₁⟩⟩ := hL
-
-  let Ψ : pullback a₁ h ⟶ pullback a₂ h :=
-    pullback.map a₁ h a₂ h ψ.hom (𝟙 T') (𝟙 _) (by rw [Category.comp_id, hψ]) (by simp)
-  let Ψ₀ : pullback a₁ (𝟙 (Spec (CommRingCat.of k))) ⟶ pullback a₂ (𝟙 (Spec (CommRingCat.of k))) :=
-    pullback.map a₁ (𝟙 _) a₂ (𝟙 _) ψ.hom (𝟙 _) (𝟙 _) (by rw [Category.comp_id, hψ]) (by simp)
-  have hcomm : ∀ t : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) h,
-      baseChangeSnd a₁ t ≫ Ψ = Ψ₀ ≫ baseChangeSnd a₂ t := by
-    intro t
-    apply pullback.hom_ext <;>
-      simp only [Ψ, Ψ₀, baseChangeSnd, Category.assoc, pullback.lift_fst, pullback.lift_snd, pullback.lift_fst_assoc,
-        pullback.lift_snd_assoc, Category.comp_id, Category.id_comp]
-  have hfst : Ψ₀ ≫ pullback.fst a₂ (𝟙 _) = pullback.fst a₁ (𝟙 _) ≫ ψ.hom := by
-    simp only [Ψ₀, pullback.lift_fst]
-  refine ⟨T', h, hlft, hgi, (Scheme.Modules.pullback Ψ).obj M, hM.pullback Ψ, t₀, t₁, ⟨?_⟩, ⟨?_⟩⟩
-  ·
-    exact (Scheme.Modules.pullbackComp (baseChangeSnd a₁ t₀) Ψ).app M ≪≫
-      (Scheme.Modules.pullbackCongr (hcomm t₀)).app M ≪≫
-      ((Scheme.Modules.pullbackComp Ψ₀ (baseChangeSnd a₂ t₀)).app M).symm ≪≫
-      (Scheme.Modules.pullback Ψ₀).mapIso e₀ ≪≫ Scheme.Modules.pullbackTensorUnitObjIso Ψ₀
-  ·
-    exact (Scheme.Modules.pullbackComp (baseChangeSnd a₁ t₁) Ψ).app M ≪≫
-      (Scheme.Modules.pullbackCongr (hcomm t₁)).app M ≪≫
-      ((Scheme.Modules.pullbackComp Ψ₀ (baseChangeSnd a₂ t₁)).app M).symm ≪≫
-      (Scheme.Modules.pullback Ψ₀).mapIso e₁ ≪≫
-      (Scheme.Modules.pullbackComp Ψ₀ (pullback.fst a₂ (𝟙 _))).app L ≪≫
-      (Scheme.Modules.pullbackCongr hfst).app L ≪≫
-      ((Scheme.Modules.pullbackComp (pullback.fst a₁ (𝟙 _)) ψ.hom).app L).symm
-
-theorem hfib_baseChange
-    (hfib : ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-      (L : (pullback c x).Modules), Scheme.Modules.IsInvertible L →
-      IsAlgEquivZero (pullback.snd c x) L →
-      ∀ s : 𝟙_ (pullback c x).Modules ⟶ L, s ≠ 0 → Nonempty (L ≅ 𝟙_ (pullback c x).Modules)) :
-    ∀ (k : Type u) [Field k] [IsAlgClosed k]
-      (x' : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A))
-      (L : (pullback (baseChange R c A) x').Modules), Scheme.Modules.IsInvertible L →
-      IsAlgEquivZero (pullback.snd (baseChange R c A) x') L →
-      ∀ s : 𝟙_ (pullback (baseChange R c A) x').Modules ⟶ L, s ≠ 0 →
-        Nonempty (L ≅ 𝟙_ (pullback (baseChange R c A) x').Modules) := by
-  intro k _ _ x' L hL hAE s hs
-  obtain ⟨φ, hφ, -⟩ := exists_fibreIso_baseChange c A x'
-
-  let L₀ : (pullback c (x' ≫ specMap R A)).Modules := (Scheme.Modules.pullback φ.inv).obj L
-  have hL₀ : Scheme.Modules.IsInvertible L₀ := hL.pullback φ.inv
-  have hφ' : φ.inv ≫ pullback.snd (baseChange R c A) x' = pullback.snd c (x' ≫ specMap R A) := by
-    rw [← hφ, Iso.inv_hom_id_assoc]
-  have hAE₀ : IsAlgEquivZero (pullback.snd c (x' ≫ specMap R A)) L₀ :=
-    isAlgEquivZero_of_iso _ _ φ.symm hφ' L hAE
-
-  let u : 𝟙_ _ ≅ (Scheme.Modules.pullback φ.inv).obj (𝟙_ (pullback (baseChange R c A) x').Modules) :=
-    (Scheme.Modules.pullbackTensorUnitObjIso φ.inv).symm
-  let s₀ : 𝟙_ _ ⟶ L₀ := u.hom ≫ (Scheme.Modules.pullback φ.inv).map s
-  have hs₀ : s₀ ≠ 0 := by
-    intro h0
-    apply hs
-    have h1 : (Scheme.Modules.pullback φ.inv).map s = 0 := by
-      rw [← Category.id_comp ((Scheme.Modules.pullback φ.inv).map s), ← u.inv_hom_id, Category.assoc]
-      change u.inv ≫ s₀ = 0
-      rw [h0, Limits.comp_zero]
-
-    have e : (Scheme.Modules.pullback φ.inv ⋙ Scheme.Modules.pullback φ.hom) ≅ 𝟭 _ :=
-      Scheme.Modules.pullbackComp φ.hom φ.inv ≪≫ Scheme.Modules.pullbackCongr φ.hom_inv_id ≪≫ Scheme.Modules.pullbackId _
-    haveI : (Scheme.Modules.pullback φ.inv).Faithful := Functor.Faithful.of_comp_iso e
-    exact (Scheme.Modules.pullback φ.inv).map_injective (h1.trans ((Scheme.Modules.pullback φ.inv).map_zero _ _).symm)
-  obtain ⟨e₀⟩ := hfib k (x' ≫ specMap R A) L₀ hL₀ hAE₀ s₀ hs₀
-
-  refine ⟨?_⟩
-  exact ((Scheme.Modules.pullbackId _).app L).symm ≪≫ (Scheme.Modules.pullbackCongr φ.hom_inv_id.symm).app L ≪≫
-    ((Scheme.Modules.pullbackComp φ.hom φ.inv).app L).symm ≪≫
-    (Scheme.Modules.pullback φ.hom).mapIso e₀ ≪≫ Scheme.Modules.pullbackTensorUnitObjIso φ.hom
-
-theorem hcov_baseChange (U : C.Opens)
-    (hcov : ∀ (V : (Spec (CommRingCat.of R)).affineOpens) (F : Finset ↥U),
-      (∀ x ∈ F, (U.ι ≫ c).base x ∈ (V : (Spec (CommRingCat.of R)).Opens)) →
-      ∃ W : (U : Scheme.{u}).Opens, IsAffineOpen W ∧
-        W ≤ (U.ι ≫ c) ⁻¹ᵁ (V : (Spec (CommRingCat.of R)).Opens) ∧ ∀ x ∈ F, x ∈ W) :
-    ∀ (V : (Spec (CommRingCat.of A)).affineOpens) (F : Finset ↥(pullback.fst c (specMap R A) ⁻¹ᵁ U)),
-      (∀ x ∈ F, ((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A).base x ∈
-        (V : (Spec (CommRingCat.of A)).Opens)) →
-      ∃ W : ((pullback.fst c (specMap R A) ⁻¹ᵁ U : (pullback c (specMap R A)).Opens) : Scheme.{u}).Opens,
-        IsAffineOpen W ∧
-          W ≤ ((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A) ⁻¹ᵁ
-            (V : (Spec (CommRingCat.of A)).Opens) ∧ ∀ x ∈ F, x ∈ W := by
-  classical
-  intro V F hF
-
-  let g : ((pullback.fst c (specMap R A) ⁻¹ᵁ U) : Scheme.{u}) ⟶ (U : Scheme.{u}) := (pullback.fst c (specMap R A)) ∣_ U
-  have hsq : IsPullback g (pullback.fst c (specMap R A) ⁻¹ᵁ U).ι U.ι (pullback.fst c (specMap R A)) := isPullback_morphismRestrict _ _
-  have hbig : IsPullback g ((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A) (U.ι ≫ c) (specMap R A) :=
-    hsq.paste_vert (IsPullback.of_hasPullback c (specMap R A))
-  haveI : IsAffineHom g :=
-    MorphismProperty.of_isPullback (P := @IsAffineHom) hbig.flip inferInstance
-
-  obtain ⟨W, hWaff, -, hFW⟩ := hcov ⟨⊤, isAffineOpen_top _⟩ (F.image fun x => g.base x)
-    (fun _ _ => trivial)
-
-  let W₁ : ((pullback.fst c (specMap R A) ⁻¹ᵁ U) : Scheme.{u}).Opens := g ⁻¹ᵁ W
-  have hW₁aff : IsAffineOpen W₁ := hWaff.preimage g
-  have hFW₁ : ∀ x ∈ F, x ∈ W₁ := fun x hx => hFW _ (Finset.mem_image_of_mem _ hx)
-
-  haveI : IsAffine (W₁ : Scheme.{u}) := hW₁aff
-  let q : (W₁ : Scheme.{u}) ⟶ Spec (CommRingCat.of A) := W₁.ι ≫ (pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A
-  have hW₂aff' : IsAffineOpen (q ⁻¹ᵁ (V : (Spec (CommRingCat.of A)).Opens)) := V.2.preimage q
-  refine ⟨W₁.ι ''ᵁ (q ⁻¹ᵁ (V : (Spec (CommRingCat.of A)).Opens)), hW₂aff'.image_of_isOpenImmersion _, ?_, ?_⟩
-  ·
-    rintro x ⟨y, hy, rfl⟩
-    show (((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A).base (W₁.ι.base y)) ∈ (V : (Spec (CommRingCat.of A)).Opens)
-    rw [← Scheme.Hom.comp_apply]
-    exact hy
-  ·
-    intro x hx
-    refine ⟨⟨x, hFW₁ x hx⟩, ?_, rfl⟩
-    show (q.base ⟨x, hFW₁ x hx⟩) ∈ (V : (Spec (CommRingCat.of A)).Opens)
-    have : q.base ⟨x, hFW₁ x hx⟩ = ((pullback.fst c (specMap R A) ⁻¹ᵁ U).ι ≫ baseChange R c A).base x := by
-      simp only [q, Scheme.Hom.comp_base, TopCat.coe_comp, Function.comp_apply]
-      rfl
-    rw [this]
-    exact hF x hx
 
 set_option maxHeartbeats 6400000 in
 theorem hbad_baseChange (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (U : C.Opens)
@@ -527,15 +381,6 @@ theorem hbad_baseChange (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) 
       haveI := hW₂oi
       infer_instance
 
-theorem hgoodU_of_hUmax [Flat c] [LocallyOfFinitePresentation c] (U : C.Opens)
-    (hUmax : ∀ W : C.Opens, SmoothOfRelativeDimension 1 (W.ι ≫ c) → W ≤ U)
-    {k : Type u} [Field k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R))
-    (hsm : SmoothOfRelativeDimension 1 (pullback.snd c x)) :
-    Set.range (pullback.fst c x).base ⊆ (U : Set C) := by
-  intro y hy
-  obtain ⟨W, hyW, hW⟩ := exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd c x hsm y hy
-  exact hUmax W hW hyW
-
 theorem hgoodU_baseChange (U : C.Opens)
     (hgoodU : ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)),
       Smooth (pullback.snd c x) → Set.range (pullback.fst c x).base ⊆ (U : Set C)) :
@@ -587,46 +432,6 @@ theorem geometricallyIrreducible_snd_of_smooth_of_hH0
     show GeometricallyIrreducible (baseChange R c k) from inferInstance
   rw [← hhom]
   infer_instance
-
-theorem range_fst_subset_of_smooth_of_hUmax [IsNoetherianRing R] [IsProper c] [Flat c]
-    (U : C.Opens) [SmoothOfRelativeDimension 1 (U.ι ≫ c)]
-    (hUmax : ∀ W : C.Opens, SmoothOfRelativeDimension 1 (W.ι ≫ c) → W ≤ U)
-    (hH0 : ∀ (A' : Type u) [CommRing A'] [Algebra R A'],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A')) ⊤
-      Function.Bijective (algebraMap A' Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A'), ⊤)))
-    (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c) (hε : Set.range ε.1.base ⊆ (U : Set C)) :
-    ∀ (k : Type u) [Field k] [IsAlgClosed k] (x : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of R)),
-      Smooth (pullback.snd c x) → Set.range (pullback.fst c x).base ⊆ (U : Set C) := by
-  intro k _ _ x hsm
-  haveI := hsm
-  haveI : LocallyOfFinitePresentation c := locallyOfFinitePresentation_of_isNoetherianRing c
-
-  haveI : GeometricallyIrreducible (pullback.snd c x) := geometricallyIrreducible_snd_of_smooth_of_hH0 c hH0 x
-  haveI : IrreducibleSpace ↥(pullback c x) :=
-    GeometricallyIrreducible.irreducibleSpace_of_subsingleton (f := pullback.snd c x)
-
-  let V : (pullback c x).Opens := pullback.fst c x ⁻¹ᵁ U
-  have hVne : (V : Set ↥(pullback c x)).Nonempty := by
-    refine ⟨((sectionFibrePoint ε x).1).base (IsLocalRing.closedPoint k), ?_⟩
-    show (pullback.fst c x).base (((sectionFibrePoint ε x).1).base (IsLocalRing.closedPoint k)) ∈ U
-    rw [← Scheme.Hom.comp_apply]
-    have : (sectionFibrePoint ε x).1 ≫ pullback.fst c x = x ≫ ε.1 := pullback.lift_fst _ _ _
-    rw [this, Scheme.Hom.comp_apply]
-    exact hε ⟨_, rfl⟩
-  haveI : SmoothOfRelativeDimension 1 (V.ι ≫ pullback.snd c x) := by
-    have hsq : IsPullback ((pullback.fst c x) ∣_ U) V.ι U.ι (pullback.fst c x) := isPullback_morphismRestrict _ _
-    have hbig : IsPullback ((pullback.fst c x) ∣_ U) (V.ι ≫ pullback.snd c x) (U.ι ≫ c) x :=
-      hsq.paste_vert (IsPullback.of_hasPullback c x)
-    exact (smoothOfRelativeDimension_isStableUnderBaseChange (n := 1)).of_isPullback hbig inferInstance
-  have hdim : SmoothOfRelativeDimension 1 (pullback.snd c x) :=
-    AlgebraicGeometry.smoothOfRelativeDimension_of_irreducibleSpace 1 (pullback.snd c x) V hVne
-
-  rintro _ ⟨y', rfl⟩
-  obtain ⟨W, hyW, hW⟩ :=
-    AlgebraicGeometry.exists_mem_and_smoothOfRelativeDimension_one_of_smoothOfRelativeDimension_pullback_snd c x hdim
-      ((pullback.fst c x).base y') ⟨y', rfl⟩
-  exact hUmax W hW hyW
 
 end AlgebraicGeometry.RelPicard.HeadTransport
 

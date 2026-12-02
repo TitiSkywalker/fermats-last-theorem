@@ -130,10 +130,6 @@ theorem algebraMap_QXB_injective : Function.Injective (algebraMap ℚ[X] (Bq p))
   apply algebraMap_QXF_injective p
   rw [IsScalarTower.algebraMap_apply ℚ[X] (Bq p) (FF p), h, ← IsScalarTower.algebraMap_apply]
 
-theorem algebraMap_QXK_injective : Function.Injective (algebraMap ℚ[X] ↥(Kj p)) := fun f g h => by
-  apply algebraMap_QXF_injective p
-  rw [IsScalarTower.algebraMap_apply ℚ[X] ↥(Kj p) (FF p), h, ← IsScalarTower.algebraMap_apply]
-
 scoped instance : Module.IsTorsionFree ℚ[X] (FF p) where
   isSMulRegular r hr := by
     intro x y hxy

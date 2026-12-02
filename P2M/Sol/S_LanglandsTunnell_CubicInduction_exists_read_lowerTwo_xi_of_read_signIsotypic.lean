@@ -55,17 +55,6 @@ theorem ne02 : (0 : Fin 3) ≠ 2 := by decide
 theorem ne20 : (2 : Fin 3) ≠ 0 := by decide
 theorem ne12 : (1 : Fin 3) ≠ 2 := by decide
 theorem ne21 : (2 : Fin 3) ≠ 1 := by decide
-theorem lt01 : (0 : Fin 3) < 1 := by decide
-theorem lt02 : (0 : Fin 3) < 2 := by decide
-theorem lt12 : (1 : Fin 3) < 2 := by decide
-theorem nlt10 : ¬ (1 : Fin 3) < 0 := by decide
-theorem nlt20 : ¬ (2 : Fin 3) < 0 := by decide
-theorem nlt21 : ¬ (2 : Fin 3) < 1 := by decide
-theorem nlt00 : ¬ (0 : Fin 3) < 0 := by decide
-theorem nlt11 : ¬ (1 : Fin 3) < 1 := by decide
-theorem nlt22 : ¬ (2 : Fin 3) < 2 := by decide
-theorem fin3_cases (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> decide
-
 theorem rho0 : (![1, 0, -1] : Fin 3 → ℂ) 0 = 1 := rfl
 theorem rho1 : (![1, 0, -1] : Fin 3 → ℂ) 1 = 0 := rfl
 theorem rho2 : (![1, 0, -1] : Fin 3 → ℂ) 2 = -1 := rfl
@@ -92,21 +81,6 @@ def act (ν : Fin 3 → ℂ) (c d : Fin 3) (p : R9) : R9 :=
         else (0 : MvPolynomial (Fin 3 × Fin 3) ℂ)) * MvPolynomial.X (m, j)) *
       MvPolynomial.pderiv (i, j) p
 
-def Mlt (ν : Fin 3 → ℂ) (c d : Fin 3) : R9 :=
-  ∑ a : Fin 3, MvPolynomial.C (ν a + (![1, 0, -1] : Fin 3 → ℂ) a) *
-      (MvPolynomial.X (a, c) * MvPolynomial.X (a, d))
-
-def Vf (c d i j : Fin 3) : R9 :=
-  ∑ m : Fin 3,
-    (if m < i then MvPolynomial.X (i, c) * MvPolynomial.X (m, d)
-      else if i < m then -(MvPolynomial.X (m, c) * MvPolynomial.X (i, d))
-      else (0 : MvPolynomial (Fin 3 × Fin 3) ℂ)) * MvPolynomial.X (m, j)
-
-def Dop (c d : Fin 3) (p : R9) : R9 :=
-  ∑ i : Fin 3, ∑ j : Fin 3, Vf c d i j * MvPolynomial.pderiv (i, j) p
-
-theorem act_eq (ν : Fin 3 → ℂ) (c d : Fin 3) (p : R9) : act ν c d p = Mlt ν c d * p + Dop c d p := rfl
-
 theorem Xi_diag (ν : Fin 3 → ℂ) (p : R3) (c : Fin 3) :
     Xi ν p c c = C (2 * (ν c + (![1, 0, -1] : Fin 3 → ℂ) c)) * p := by
   simp [Xi]
@@ -132,165 +106,7 @@ theorem lower2_Xi (ν : Fin 3 → ℂ) (p : R3) :
   simp only [rho0, rho1, rho2, map_mul, map_add, map_sub, map_neg, map_ofNat, map_one, add_zero]
   ring
 
-theorem realise_eq (j : Fin 3) (q : R3) : realise j q = rename (fun a : Fin 3 => (a, j)) q := by
-  rw [MvPolynomial.rename_eq_aeval]; rfl
-
-theorem eval_realise (k : Fin 3 × Fin 3 → ℂ) (j : Fin 3) (q : R3) :
-    eval k (realise j q) = eval (fun a => k (a, j)) q := by
-  rw [realise_eq, eval_rename]; rfl
-
-theorem pderiv_realise_self (i j : Fin 3) (q : R3) :
-    pderiv (i, j) (realise j q) = realise j (pderiv i q) := by
-  rw [realise_eq, realise_eq]
-  exact pderiv_rename (f := fun a : Fin 3 => (a, j)) (fun a b h => congrArg Prod.fst h) i q
-
-theorem pderiv_realise_ne (i j j' : Fin 3) (h : j' ≠ j) (q : R3) :
-    pderiv (i, j') (realise j q) = 0 := by
-  classical
-  rw [realise_eq]
-  apply pderiv_eq_zero_of_notMem_vars
-  intro hm
-  obtain ⟨a, -, ha⟩ := Finset.mem_image.mp (vars_rename _ _ hm)
-  exact h (congrArg Prod.snd ha).symm
-
-theorem Dop_mul (c d : Fin 3) (P Q : R9) : Dop c d (P * Q) = Dop c d P * Q + P * Dop c d Q := by
-  simp only [Dop, pderiv_mul, Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl (fun i _ => Finset.sum_congr rfl (fun j _ => ?_))
-  ring
-
-theorem Dop_X (c d i j : Fin 3) : Dop c d (X (i, j)) = Vf c d i j := by
-  unfold Dop
-  rw [Fintype.sum_eq_single i (fun i' hi' => ?_)]
-  · rw [Fintype.sum_eq_single j (fun j' hj' => ?_)]
-    · rw [pderiv_X_self, mul_one]
-    · rw [pderiv_X_of_ne (fun h => hj' (congrArg Prod.snd h).symm), mul_zero]
-  · refine Finset.sum_eq_zero (fun j' _ => ?_)
-    rw [pderiv_X_of_ne (fun h => hi' (congrArg Prod.fst h).symm), mul_zero]
-
-theorem Dop_realise (c d j : Fin 3) (q : R3) :
-    Dop c d (realise j q) = ∑ i : Fin 3, Vf c d i j * realise j (pderiv i q) := by
-  unfold Dop
-  refine Finset.sum_congr rfl (fun i _ => ?_)
-  rw [Fintype.sum_eq_single j (fun j' hj' => ?_)]
-  · rw [pderiv_realise_self]
-  · rw [pderiv_realise_ne i j j' hj', mul_zero]
-
-theorem eval_Mlt (ν : Fin 3 → ℂ) (k : Fin 3 × Fin 3 → ℂ) (c d : Fin 3) :
-    eval k (Mlt ν c d) = ∑ e : Fin 3, (ν e + (![1, 0, -1] : Fin 3 → ℂ) e) * (k (e, c) * k (e, d)) := by
-  simp only [Mlt, map_sum, map_mul, eval_C, eval_X]
-
-theorem eval_Vf (k : Fin 3 × Fin 3 → ℂ) (c d i j : Fin 3) :
-    eval k (Vf c d i j) = ∑ m : Fin 3,
-      (if m < i then k (i, c) * k (m, d) else if i < m then -(k (m, c) * k (i, d)) else 0) * k (m, j) := by
-  simp only [Vf, map_sum, map_mul, eval_X, apply_ite (eval k), map_neg, map_zero]
-
-theorem eval_act (ν : Fin 3 → ℂ) (k : Fin 3 × Fin 3 → ℂ) (c d i c' i' d' j : Fin 3) (q : R3) :
-    eval k (act ν c d (X (i, c') * X (i', d') * realise j q)) =
-      eval k (Mlt ν c d) * (k (i, c') * k (i', d') * eval (fun a => k (a, j)) q)
-      + eval k (Vf c d i c') * k (i', d') * eval (fun a => k (a, j)) q
-      + k (i, c') * eval k (Vf c d i' d') * eval (fun a => k (a, j)) q
-      + k (i, c') * k (i', d') *
-          ∑ l : Fin 3, eval k (Vf c d l j) * eval (fun a => k (a, j)) (pderiv l q) := by
-  rw [act_eq, Dop_mul, Dop_mul, Dop_X, Dop_X, Dop_realise]
-  simp only [map_add, map_mul, eval_X, eval_realise, map_sum, Finset.mul_sum]
-  ring
-
 def G (k : Fin 3 × Fin 3 → ℂ) (r s : Fin 3) : ℂ := ∑ a : Fin 3, k (r, a) * k (s, a)
-
-set_option maxHeartbeats 16000000 in
-
-theorem contr_AB (ν : Fin 3 → ℂ) (k : Fin 3 × Fin 3 → ℂ) (i i' j : Fin 3) (q : R3) :
-    (∑ a : Fin 3, ∑ b : Fin 3, eval k (act ν a b (X (i, a) * X (i', b) * realise j q))) =
-      (∑ e : Fin 3, (ν e + (![1, 0, -1] : Fin 3 → ℂ) e) * (G k e i * G k e i')) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i then G k i m * G k m i' else if i < m then -(G k m m * G k i i') else 0)) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i' then G k i' i * G k m m else if i' < m then -(G k m i * G k i' m) else 0)) *
-          eval (fun a => k (a, j)) q
-      + ∑ l : Fin 3, (∑ m : Fin 3, (if m < l then G k l i * G k m i'
-          else if l < m then -(G k m i * G k l i') else 0) * k (m, j)) *
-          eval (fun a => k (a, j)) (pderiv l q) := by
-  simp only [eval_act, eval_Mlt, eval_Vf, G]
-  rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases i' with rfl | rfl | rfl <;>
-    (simp only [Fin.sum_univ_three, lt01, lt02, lt12,
-        nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false]; ring)
-
-set_option maxHeartbeats 16000000 in
-
-theorem contr_BA (ν : Fin 3 → ℂ) (k : Fin 3 × Fin 3 → ℂ) (i i' j : Fin 3) (q : R3) :
-    (∑ a : Fin 3, ∑ b : Fin 3, eval k (act ν b a (X (i, a) * X (i', b) * realise j q))) =
-      (∑ e : Fin 3, (ν e + (![1, 0, -1] : Fin 3 → ℂ) e) * (G k e i * G k e i')) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i then G k m m * G k i i' else if i < m then -(G k i m * G k m i') else 0)) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i' then G k m i * G k i' m else if i' < m then -(G k i' i * G k m m) else 0)) *
-          eval (fun a => k (a, j)) q
-      + ∑ l : Fin 3, (∑ m : Fin 3, (if m < l then G k m i * G k l i'
-          else if l < m then -(G k l i * G k m i') else 0) * k (m, j)) *
-          eval (fun a => k (a, j)) (pderiv l q) := by
-  simp only [eval_act, eval_Mlt, eval_Vf, G]
-  rcases fin3_cases i with rfl | rfl | rfl <;> rcases fin3_cases i' with rfl | rfl | rfl <;>
-    (simp only [Fin.sum_univ_three, lt01, lt02, lt12,
-        nlt10, nlt20, nlt21, lt_self_iff_false, if_true, if_false]; ring)
-
-theorem sum4_comm (g : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℂ) :
-    (∑ a : Fin 3, ∑ b : Fin 3, ∑ i : Fin 3, ∑ i' : Fin 3, g a b i i') =
-      ∑ i : Fin 3, ∑ i' : Fin 3, ∑ a : Fin 3, ∑ b : Fin 3, g a b i i' := by
-  simp only [Fin.sum_univ_three]; ring
-
-theorem Dop_add (c d : Fin 3) (P Q : R9) : Dop c d (P + Q) = Dop c d P + Dop c d Q := by
-  simp only [Dop, map_add, mul_add, Finset.sum_add_distrib]
-
-theorem Dop_C (c d : Fin 3) (r : ℂ) : Dop c d (C r) = 0 := by
-  simp only [Dop, pderiv_C, mul_zero, Finset.sum_const_zero]
-
-theorem act_symtwist (ν : Fin 3 → ℂ) (c d : Fin 3) (r : ℂ) (A B R : R9) :
-    act ν c d (C r * (A + B) * R) = C r * act ν c d (A * R) + C r * act ν c d (B * R) := by
-  rw [act_eq, act_eq, act_eq, Dop_mul, Dop_mul, Dop_add, Dop_mul, Dop_mul, Dop_C]
-  ring
-
-theorem contr_AB' (ν : Fin 3 → ℂ) (k : Fin 3 × Fin 3 → ℂ) (i i' j : Fin 3) (q : R3) :
-    (∑ a : Fin 3, ∑ b : Fin 3, eval k (act ν a b (X (i, b) * X (i', a) * realise j q))) =
-      (∑ e : Fin 3, (ν e + (![1, 0, -1] : Fin 3 → ℂ) e) * (G k e i * G k e i')) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i then G k m m * G k i i' else if i < m then -(G k i m * G k m i') else 0)) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i' then G k m i * G k i' m else if i' < m then -(G k i' i * G k m m) else 0)) *
-          eval (fun a => k (a, j)) q
-      + ∑ l : Fin 3, (∑ m : Fin 3, (if m < l then G k m i * G k l i'
-          else if l < m then -(G k l i * G k m i') else 0) * k (m, j)) *
-          eval (fun a => k (a, j)) (pderiv l q) := by
-  rw [Finset.sum_comm]; exact contr_BA ν k i i' j q
-
-theorem contr_BA' (ν : Fin 3 → ℂ) (k : Fin 3 × Fin 3 → ℂ) (i i' j : Fin 3) (q : R3) :
-    (∑ a : Fin 3, ∑ b : Fin 3, eval k (act ν b a (X (i, b) * X (i', a) * realise j q))) =
-      (∑ e : Fin 3, (ν e + (![1, 0, -1] : Fin 3 → ℂ) e) * (G k e i * G k e i')) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i then G k i m * G k m i' else if i < m then -(G k m m * G k i i') else 0)) *
-          eval (fun a => k (a, j)) q
-      + (∑ m : Fin 3, (if m < i' then G k i' i * G k m m else if i' < m then -(G k m i * G k i' m) else 0)) *
-          eval (fun a => k (a, j)) q
-      + ∑ l : Fin 3, (∑ m : Fin 3, (if m < l then G k l i * G k m i'
-          else if l < m then -(G k m i * G k l i') else 0) * k (m, j)) *
-          eval (fun a => k (a, j)) (pderiv l q) := by
-  rw [Finset.sum_comm]; exact contr_AB ν k i i' j q
-
-def rot (a : Fin 3) (q : R3) : R3 :=
-  ∑ c : Fin 3, ∑ d : Fin 3,
-    MvPolynomial.C ((((a : ℕ) : ℂ) - ((c : ℕ) : ℂ)) * (((c : ℕ) : ℂ) - ((d : ℕ) : ℂ)) *
-      (((d : ℕ) : ℂ) - ((a : ℕ) : ℂ)) / 2) * (MvPolynomial.X c * MvPolynomial.pderiv d q)
-
-def lower1 (M : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℂ)) : MvPolynomial (Fin 3) ℂ :=
-  ∑ a : Fin 3, ∑ b : Fin 3, ∑ c : Fin 3, ∑ d : Fin 3,
-    MvPolynomial.C ((((a : ℕ) : ℂ) - ((c : ℕ) : ℂ)) * (((c : ℕ) : ℂ) - ((d : ℕ) : ℂ)) *
-      (((d : ℕ) : ℂ) - ((a : ℕ) : ℂ)) / 2) *
-      (MvPolynomial.X c * MvPolynomial.pderiv b (MvPolynomial.pderiv d (M a b)))
-
-def same2 (M : Matrix (Fin 3) (Fin 3) (MvPolynomial (Fin 3) ℂ)) : MvPolynomial (Fin 3) ℂ :=
-  MvPolynomial.C (6 : ℂ) * (∑ c : Fin 3, ∑ d : Fin 3, MvPolynomial.X c * MvPolynomial.pderiv d (M c d)) -
-    (∑ i : Fin 3, MvPolynomial.X i ^ 2) *
-      (∑ i : Fin 3, MvPolynomial.pderiv i (MvPolynomial.pderiv i
-        (∑ c : Fin 3, ∑ d : Fin 3, MvPolynomial.X c * MvPolynomial.pderiv d (M c d))))
 
 end
 

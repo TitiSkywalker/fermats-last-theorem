@@ -118,13 +118,6 @@ theorem evalAt_add (w : Place K F) (hw : w.IsRational) {f g : F}
 theorem dCoordFn_mem (v : Place K F) : v.dCoordFn ∈ v.toValuationSubring :=
   mem_of_ord_nonneg v (by rw [v.ord_dCoordFn]; exact zero_le_one)
 
-theorem differentialCoeff_mem [Nontrivial (Ω[F⁄K])] {η : Ω[F⁄K]}
-    (hη : η ∈ regularDifferentials K F) (v : Place K F) [v.DCoordGenerates] :
-    v.differentialCoeff η ∈ v.toValuationSubring := by
-  obtain ⟨f, hf, hfeq⟩ := hη v
-  rw [v.differentialCoeff_unique hfeq]
-  exact hf
-
 end Algebra
 
 section Surface

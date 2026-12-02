@@ -29,14 +29,6 @@ variable {B : Type*} [CommRing B]
 
 p2m_open "Ideal AlgebraicGeometry.Ideal"
 
-theorem eq_span_singleton_mul_colon (K : Ideal B) (t : B) (h : K ≤ span {t}) :
-    K = span {t} * K.colon {t} := by
-  refine le_antisymm (fun x hx => ?_) (span_singleton_mul_le_iff.mpr fun z hz => ?_)
-  · obtain ⟨a, rfl⟩ := mem_span_singleton'.mp (h hx)
-    exact mem_span_singleton_mul.mpr ⟨a, Submodule.mem_colon_singleton.mpr hx, mul_comm t a⟩
-  · have := Submodule.mem_colon_singleton.mp hz
-    rwa [smul_eq_mul, mul_comm] at this
-
 theorem colon_span_singleton_mul {t : B} (ht : t ∈ nonZeroDivisors B) (J : Ideal B) :
     (span {t} * J).colon {t} = J := by
   refine le_antisymm (fun x hx => ?_) fun x hx => ?_
@@ -88,21 +80,6 @@ noncomputable def quotEquivMapSpanOfMul {t : B} (ht : t ∈ nonZeroDivisors B) (
     ((quotEquivMapSpanOfMul ht J (Ideal.Quotient.mk J x) : ↥(Submodule.map (span {t} * J).mkQ
       (Ideal.span {t}))) : B ⧸ span {t} * J) = Ideal.Quotient.mk (span {t} * J) (x * t) := by
   rfl
-
-theorem map_mkQ_eq_ker_factor {K I : Ideal B} (h : K ≤ I) :
-    Submodule.map K.mkQ I =
-      (RingHom.ker (Ideal.Quotient.factor h)).restrictScalars B := by
-  ext x
-  obtain ⟨x, rfl⟩ := Ideal.Quotient.mk_surjective x
-  simp only [Submodule.restrictScalars_mem, RingHom.mem_ker, Ideal.Quotient.factor_mk,
-    Ideal.Quotient.eq_zero_iff_mem]
-  constructor
-  · rintro ⟨y, hy, e⟩
-    have : Ideal.Quotient.mk K y = Ideal.Quotient.mk K x := e
-    rw [Ideal.Quotient.eq] at this
-    simpa using I.sub_mem hy (h this)
-  · intro hx
-    exact ⟨x, hx, rfl⟩
 
 end colon
 
@@ -159,11 +136,6 @@ theorem rankAtStalk_eq_ker_add [Module.Projective R P] [Module.Finite R M] [Modu
 end split
 
 section projective
-
-theorem projective_of_finitePresentation_of_flat {R : Type*} [CommRing R] (P : Type*)
-    [AddCommGroup P] [Module R P] [Module.Flat R P] [Module.FinitePresentation R P] :
-    Module.Projective R P :=
-  Module.Flat.projective_of_finitePresentation
 
 end projective
 

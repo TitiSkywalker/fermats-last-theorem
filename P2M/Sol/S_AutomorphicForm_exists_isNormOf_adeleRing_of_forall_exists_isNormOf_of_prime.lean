@@ -44,14 +44,6 @@ def compArch : L ⊗[K] AdeleRing (𝓞 K) K →ₐ[K] L ⊗[K] InfiniteAdeleRin
 @[scoped simp] theorem compArch_tmul (l : L) (a : AdeleRing (𝓞 K) K) :
     compArch K L (l ⊗ₜ a) = l ⊗ₜ a.1 := rfl
 
-theorem compFin_includeRight (v : HeightOneSpectrum (𝓞 K)) (a : AdeleRing (𝓞 K) K) :
-    compFin K L v (Algebra.TensorProduct.includeRight a) =
-      Algebra.TensorProduct.includeRight (a.2 v) := rfl
-
-theorem compArch_includeRight (a : AdeleRing (𝓞 K) K) :
-    compArch K L (Algebra.TensorProduct.includeRight a) =
-      Algebra.TensorProduct.includeRight a.1 := rfl
-
 theorem compFin_sigmaTensor (σ : L ≃ₐ[K] L) (v : HeightOneSpectrum (𝓞 K))
     (z : L ⊗[K] AdeleRing (𝓞 K) K) :
     compFin K L v (sigmaTensor K L (AdeleRing (𝓞 K) K) σ z) =
@@ -101,22 +93,6 @@ theorem glmap_compArch_toTensorGL (γ : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
       toTensorGL K L (InfiniteAdeleRing K) (AdelicLevel.glArch (𝓞 K) K γ) := by
   ext i j
   rfl
-
-theorem glmap_compFin_sigmaGL (v : HeightOneSpectrum (𝓞 K)) (g : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
-    Matrix.GeneralLinearGroup.map (compFin K L v).toRingHom (sigmaGL K L (AdeleRing (𝓞 K) K) σ g) =
-      sigmaGL K L (v.adicCompletion K) σ
-        (Matrix.GeneralLinearGroup.map (compFin K L v).toRingHom g) := by
-  ext i j
-  simp only [sigmaGL, Matrix.GeneralLinearGroup.map_apply]
-  exact compFin_sigmaTensor K L σ v _
-
-theorem glmap_compArch_sigmaGL (g : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
-    Matrix.GeneralLinearGroup.map (compArch K L).toRingHom (sigmaGL K L (AdeleRing (𝓞 K) K) σ g) =
-      sigmaGL K L (InfiniteAdeleRing K) σ
-        (Matrix.GeneralLinearGroup.map (compArch K L).toRingHom g) := by
-  ext i j
-  simp only [sigmaGL, Matrix.GeneralLinearGroup.map_apply]
-  exact compArch_sigmaTensor K L σ _
 
 theorem glmap_compFin_normString (v : HeightOneSpectrum (𝓞 K)) (δ : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
     Matrix.GeneralLinearGroup.map (compFin K L v).toRingHom (normString K L (AdeleRing (𝓞 K) K) σ δ) =

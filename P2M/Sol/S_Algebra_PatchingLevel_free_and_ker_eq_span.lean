@@ -76,17 +76,6 @@ theorem nontrivial_R (_L : Level) : Nontrivial R := Module.nontrivial R M
 theorem nontrivial_N (L : Level) : Nontrivial L.N :=
   L.π_surjective.nontrivial
 
-theorem d_pos (L : Level) : 0 < L.d := by
-  rcases Nat.eq_zero_or_pos L.d with h | h
-  · exfalso
-    haveI := nontrivial_N L
-    obtain ⟨x, hx⟩ := exists_ne (0 : L.N)
-    obtain ⟨c, rfl⟩ := (theta_bijective L).2 x
-    apply hx
-    rw [theta_apply]
-    exact Finset.sum_eq_zero fun i _ => absurd i.2 (by omega)
-  · exact h
-
 theorem not_isUnit_of_ψ_eq_zero (L : Level) {f : B} (hf : L.ψ f = 0) : ¬IsUnit f := by
   haveI : Nontrivial R := nontrivial_R L
   rintro ⟨u, rfl⟩
@@ -101,9 +90,6 @@ theorem phi_X_mem_maximalIdeal [IsLocalRing 𝒪] (L : Level) (i : Fin r) : L.φ
 end Nontrivial
 
 noncomputable def s (L : Level) (ϖ : 𝒪) : List B := C ϖ :: List.ofFn fun i : Fin r => L.φ (X i)
-
-theorem length_s (L : Level) (ϖ : 𝒪) : (s L ϖ).length = r + 1 := by
-  simp [s]
 
 omit [Algebra 𝒪 R] in
 

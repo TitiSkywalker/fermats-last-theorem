@@ -309,10 +309,6 @@ def Wsub (I : Ideal 𝒪) (F F' : Matrix (Fin 2) (Fin 2) 𝒪) (q : ℕ) :
     rw [Matrix.mul_smul, Matrix.smul_mul, h2]
     exact smul_comm c q X
 
-theorem mem_Wsub_iff (I : Ideal 𝒪) (F F' : Matrix (Fin 2) (Fin 2) 𝒪) (q : ℕ) (X : Matrix (Fin 2) (Fin 2) (𝒪 ⧸ I)) :
-    X ∈ Wsub I F F' q ↔ Matrix.trace X = 0 ∧
-      F.map (Ideal.Quotient.mk I) * X * F'.map (Ideal.Quotient.mk I) = q • X := Iff.rfl
-
 theorem length_Wsub_le (I : Ideal 𝒪) (F F' : Matrix (Fin 2) (Fin 2) 𝒪) (hFF' : F * F' = 1) (q : ℕ)
     (hdet : F.det = (q : 𝒪)) (T : Matrix (Fin 3) (Fin 3) 𝒪)
     (hT : ∀ s t u : 𝒪, F * sl2M s t u * F.adjugate =

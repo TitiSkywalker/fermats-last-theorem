@@ -167,8 +167,6 @@ variable {G : Type*} [Group G] (H : Subgroup G) (χ : H →* ℂˣ)
 
 noncomputable def chiZ (σ : G) : ℂ := if hσ : σ ∈ H then ((χ ⟨σ, hσ⟩ : ℂˣ) : ℂ) else 0
 
-theorem chiZ_def (σ : G) : chiZ H χ σ = if hσ : σ ∈ H then ((χ ⟨σ, hσ⟩ : ℂˣ) : ℂ) else 0 := rfl
-
 theorem chiZ_conj (h : G) (hh : h ∈ H) (σ : G) : chiZ H χ (h⁻¹ * σ * h) = chiZ H χ σ := by
   unfold chiZ
   have key : h⁻¹ * σ * h ∈ H ↔ σ ∈ H :=
@@ -236,15 +234,6 @@ theorem card_stabilizer_smul {R : Type*} [CommRing R] {G : Type*} [Group G] [Fin
   Fintype.card_congr (Equiv.ofBijective (fun τ : ↥(stabilizer G (g • P)) => (⟨g⁻¹ * τ * g, (mem_stabilizer_smul_iff g τ P).1 τ.2⟩ : ↥(stabilizer G P)))
     ⟨fun a b hab => Subtype.ext (by simpa [mul_assoc] using congrArg (fun s : ↥(stabilizer G P) => g * (s : G) * g⁻¹) hab),
      fun s => ⟨⟨g * s * g⁻¹, (mem_stabilizer_smul_iff g _ P).2 (by simpa [mul_assoc] using s.2)⟩, Subtype.ext (by simp [mul_assoc])⟩⟩)
-
-theorem card_inf_stabilizer_smul {R : Type*} [CommRing R] {G : Type*} [Group G] [Fintype G] [DecidableEq G] [MulSemiringAction G R]
-    (H : Subgroup G) (h : G) (hh : h ∈ H) (P : Ideal R) :
-    Fintype.card ↥(H ⊓ stabilizer G (h • P)) = Fintype.card ↥(H ⊓ stabilizer G P) :=
-  Fintype.card_congr (Equiv.ofBijective
-    (fun τ : ↥(H ⊓ stabilizer G (h • P)) => (⟨h⁻¹ * τ * h, H.mul_mem (H.mul_mem (H.inv_mem hh) τ.2.1) hh, (mem_stabilizer_smul_iff h τ P).1 τ.2.2⟩ : ↥(H ⊓ stabilizer G P)))
-    ⟨fun a b hab => Subtype.ext (by simpa [mul_assoc] using congrArg (fun s : ↥(H ⊓ stabilizer G P) => h * (s : G) * h⁻¹) hab),
-     fun s => ⟨⟨h * s * h⁻¹, H.mul_mem (H.mul_mem hh s.2.1) (H.inv_mem hh), (mem_stabilizer_smul_iff h _ P).2 (by simpa [mul_assoc] using s.2.2)⟩,
-       Subtype.ext (by simp [mul_assoc])⟩⟩)
 
 section main
 variable (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField F] [IsGalois ℚ F] (H : Subgroup (F ≃ₐ[ℚ] F)) (χ : H →* ℂˣ)

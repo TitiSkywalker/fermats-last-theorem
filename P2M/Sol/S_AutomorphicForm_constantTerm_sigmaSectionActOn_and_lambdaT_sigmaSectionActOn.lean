@@ -50,10 +50,6 @@ def actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K]
   continuous_toFun := D.continuous_act τ
   continuous_invFun := D.continuous_act τ⁻¹
 
-omit [NumberField K] in
-theorem coe_actHomeo (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (τ : L ≃ₐ[K] L) :
-    (actHomeo D τ : AdeleRing (𝓞 L) L → AdeleRing (𝓞 L) L) = (D.act τ : RingAut (AdeleRing (𝓞 L) L)) := rfl
-
 theorem regular_adelicAddHaar : (adelicAddHaar (𝓞 L) L).Regular := by
   dsimp only [adelicAddHaar, Measure.addHaar]
   infer_instance

@@ -99,11 +99,6 @@ theorem hom_nsmulPt (φ : E.A ⟶ E.A) (hφ : φ ≫ E.f = E.f)
     show mapPt φ hφ (E.L.mul t (nsmulPt E.L t n P) P) = E.L.mul t (nsmulPt E.L t n (mapPt φ hφ P)) (mapPt φ hφ P)
     rw [hφ_hom, ih]
 
-theorem mapPt_comp' (φ : E.A ⟶ E.A) (hφ : φ ≫ E.f = E.f) (ψ : E.A ⟶ E.A) (hψ : ψ ≫ E.f = E.f)
-    (hφψ : (φ ≫ ψ) ≫ E.f = E.f) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f) :
-    mapPt (φ ≫ ψ) hφψ P = mapPt ψ hψ (mapPt φ hφ P) :=
-  Subtype.ext (by simp [mapPt_coe, Category.assoc])
-
 theorem pushPt_act_zero (h0 : (0 : ℍ[ℚ, a, b]) ∈ Λ) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f) :
     pushPt (E.act ⟨0, h0⟩) (E.act_over _) P = E.L.one t := by
   letI := E.L.pointGroup t

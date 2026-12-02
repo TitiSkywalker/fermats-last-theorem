@@ -64,10 +64,6 @@ theorem snd_atkinLehnerBar_apply_apply (hqN : ¬ q ∣ N) (f : modularFunctionFi
     ProlongationTuple.atkinLehnerBar N q (ProlongationTuple.atkinLehnerBar N q f) = f := by
   rw [← AlgEquiv.mul_apply, snd_atkinLehnerBar_mul_self hqN, AlgEquiv.one_apply]
 
-theorem snd_atkinLehnerBar_inv (hqN : ¬ q ∣ N) :
-    (ProlongationTuple.atkinLehnerBar N q)⁻¹ = ProlongationTuple.atkinLehnerBar N q :=
-  inv_eq_of_mul_eq_one_right (snd_atkinLehnerBar_mul_self hqN)
-
 variable {P : PlaceSpecialization A q N data hKr k red hα hβ} (R : ProlongationTuple P)
 
 theorem snd_residueFst_congr {x y : modularFunctionFieldBar (N * q)} (hx : x ∈ R.R₁.integers)

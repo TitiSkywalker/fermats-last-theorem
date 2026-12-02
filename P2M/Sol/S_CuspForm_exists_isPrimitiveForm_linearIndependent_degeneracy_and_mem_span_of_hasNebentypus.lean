@@ -74,8 +74,6 @@ theorem lift_spec (p : PF M k ε) {d : ℕ} (hd : d ∣ M / p.L) :
   have := hs.2.2 p.chr p.hprim.isEigenformWith.hasNebentypus
   rwa [show DirichletCharacter.changeLevel (dvd_of_mul_right_dvd h) p.chr = ε from p.hch] at this
 
-theorem one_dvd_div (p : PF M k ε) : 1 ∣ M / p.L := one_dvd _
-
 theorem sep (p q : PF M k ε) (hpq : p ≠ q) :
     ∃ r : ℕ, r.Prime ∧ ¬ r ∣ M ∧ qCoeff p.g r ≠ qCoeff q.g r := by
   classical

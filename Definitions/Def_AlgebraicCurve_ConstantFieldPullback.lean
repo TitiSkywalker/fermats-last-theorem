@@ -27,11 +27,6 @@ theorem forgetConstants_toValuationSubring (w : Place K' F') :
     (forgetConstants (K := K) w).toValuationSubring = w.toValuationSubring :=
   rfl
 
-theorem forgetConstants_injective :
-    Function.Injective (forgetConstants (K := K) (K' := K') (F' := F')) := by
-  intro v w h
-  exact Place.ext (congrArg (fun p : Place K F' => p.toValuationSubring) h)
-
 @[simp]
 theorem ord_forgetConstants (w : Place K' F') (f : F') :
     (forgetConstants (K := K) w).ord f = w.ord f :=

@@ -65,10 +65,6 @@ theorem B_eq {x y : Pic0 K F} (hx : n • x = 0) (hy : n • y = 0) :
     B e w x y = e.pair (tor x hx) (w • tor y hy) := by
   simp only [B, dif_pos (And.intro hx hy)]
 
-theorem B_coe (X Y : Pic0.torsion K F n) :
-    B e w X Y = e.pair X (w • Y) := by
-  rw [B_eq e w (nsmul_coe_eq_zero X) (nsmul_coe_eq_zero Y), tor_coe, tor_coe]
-
 omit [NeZero n] [HasPrincipalDivisors K F] in
 theorem add_tors {x x' : Pic0 K F} (hx : n • x = 0) (hx' : n • x' = 0) : n • (x + x') = 0 := by
   rw [nsmul_add, hx, hx', add_zero]
@@ -102,9 +98,6 @@ theorem B_zero_right {x : Pic0 K F} (hx : n • x = 0) : B e w x 0 = 1 := by
     rw [h0, smul_zero]
   rw [this]
   exact e.pair_zero_right _
-
-theorem B_ne_zero {x y : Pic0 K F} (hx : n • x = 0) (hy : n • y = 0) : B e w x y ≠ 0 := by
-  rw [B_eq e w hx hy]; exact e.pair_ne_zero _ _
 
 theorem B_neg_left {x y : Pic0 K F} (hx : n • x = 0) (hy : n • y = 0) :
     B e w (-x) y = (B e w x y)⁻¹ := by

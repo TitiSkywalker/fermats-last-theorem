@@ -28,8 +28,6 @@ noncomputable abbrev eH (H : Subgroup (F ≃ₐ[E] F)) : ↥H ≃* (F ≃ₐ[↥
   (MulEquiv.subgroupCongr (IntermediateField.fixingSubgroup_fixedField H)).symm.trans
     (IntermediateField.fixingSubgroupEquiv (IntermediateField.fixedField H))
 
-theorem eH_apply_apply (H : Subgroup (F ≃ₐ[E] F)) (h : H) (x : F) : (eH H h) x = (h : F ≃ₐ[E] F) x := rfl
-
 theorem restrictScalars_eH (H : Subgroup (F ≃ₐ[E] F)) (h : H) : (eH H h).restrictScalars E = (h : F ≃ₐ[E] F) :=
   AlgEquiv.ext fun _ => rfl
 
@@ -69,9 +67,6 @@ noncomputable def κ (H : Subgroup (F ≃ₐ[E] F)) (w : HeightOneSpectrum (𝓞
     show eH H ⟨(p * q : ↥(H ⊓ PlaceDecomp.decomp E F w)), _⟩ = eH H ⟨p, p.2.1⟩ * eH H ⟨q, q.2.1⟩
     rw [← map_mul]
     rfl
-
-theorem κ_apply_apply (H : Subgroup (F ≃ₐ[E] F)) (w : HeightOneSpectrum (𝓞 F)) (p : ↥(H ⊓ PlaceDecomp.decomp E F w))
-    (x : F) : ((κ H w p).1 : F ≃ₐ[↥(IntermediateField.fixedField H)] F) x = (p.1 : F ≃ₐ[E] F) x := rfl
 
 noncomputable def κinf (H : Subgroup (F ≃ₐ[E] F)) (v : InfinitePlace F) :
     ↥(H ⊓ InfPlaceDecomp.decomp E F v) ≃* ↥(InfPlaceDecomp.decomp ↥(IntermediateField.fixedField H) F v) where
@@ -139,12 +134,6 @@ noncomputable def prTransport (H : Subgroup (F ≃ₐ[E] F))
         Additive.ofMul (q • @Additive.toMul ((w.adicCompletion F)ˣ) (prH.hom x))
       rw [local_smul_eq, hq]⟩
 
-theorem prTransport_hom_apply (H : Subgroup (F ≃ₐ[E] F))
-    [MulDistribMulAction (F ≃ₐ[E] F) (AdeleRing (𝓞 F) F)ˣ]
-    [MulDistribMulAction (F ≃ₐ[↥(IntermediateField.fixedField H)] F) (AdeleRing (𝓞 F) F)ˣ]
-    (hkey : ∀ (s : H) (x : (AdeleRing (𝓞 F) F)ˣ), (s : F ≃ₐ[E] F) • x = (eH H s) • x)
-    (w : HeightOneSpectrum (𝓞 F)) (prH) (x) : (prTransport H hkey w prH).hom x = prH.hom x := rfl
-
 end ShapiroTransport
 
 namespace ShapiroTransport
@@ -181,12 +170,6 @@ noncomputable def prInfTransport (H : Subgroup (F ≃ₐ[E] F))
           ((κinf H v).symm q)) • @Additive.toMul ((v.Completion)ˣ) (prH.hom x)) =
         Additive.ofMul (q • @Additive.toMul ((v.Completion)ˣ) (prH.hom x))
       rw [local_smul_eq_inf, hq]⟩
-
-theorem prInfTransport_hom_apply (H : Subgroup (F ≃ₐ[E] F))
-    [MulDistribMulAction (F ≃ₐ[E] F) (AdeleRing (𝓞 F) F)ˣ]
-    [MulDistribMulAction (F ≃ₐ[↥(IntermediateField.fixedField H)] F) (AdeleRing (𝓞 F) F)ˣ]
-    (hkey : ∀ (s : H) (x : (AdeleRing (𝓞 F) F)ˣ), (s : F ≃ₐ[E] F) • x = (eH H s) • x)
-    (v : InfinitePlace F) (prH) (x) : (prInfTransport H hkey v prH).hom x = prH.hom x := rfl
 
 end ShapiroTransport
 

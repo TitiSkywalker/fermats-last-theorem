@@ -41,14 +41,6 @@ theorem resHom_const (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) (w : W) :
   change resHom c hc (UVCrossingModel.mk c (MvPowerSeries.C w)) = _
   rw [resHom_mk, MvPowerSeries.constantCoeff_C]
 
-theorem resHom_U (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) : resHom c hc (U c) = 0 := by
-  change resHom c hc (UVCrossingModel.mk c (MvPowerSeries.X 0)) = _
-  rw [resHom_mk, MvPowerSeries.constantCoeff_X, map_zero]
-
-theorem resHom_V (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) : resHom c hc (V c) = 0 := by
-  change resHom c hc (UVCrossingModel.mk c (MvPowerSeries.X 1)) = _
-  rw [resHom_mk, MvPowerSeries.constantCoeff_X, map_zero]
-
 theorem resHom_surjective (c : W) (hc : c ∈ IsLocalRing.maximalIdeal W) :
     Function.Surjective (resHom c hc) := by
   intro x

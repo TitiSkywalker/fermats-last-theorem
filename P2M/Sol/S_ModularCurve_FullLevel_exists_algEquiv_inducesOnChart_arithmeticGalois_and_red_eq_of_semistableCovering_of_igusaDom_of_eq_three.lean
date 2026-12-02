@@ -19,43 +19,6 @@ open scoped TensorProduct
 attribute [local instance] ModularCurve.instDecidableEqResidueFieldSemistable
   ModularCurve.instAlgebraResidueFieldModularFunctionFieldCSemistable
 
-theorem RedNat.ofAlgAut_smul_place {K F : Type} [Field K] [Field F] [Algebra K F]
-    (σ : F ≃ₐ[K] F) (P : AlgebraicCurve.Place K F) :
-    AlgebraicCurve.SemilinearAut.ofAlgAut σ • P = σ • P := by
-  ext1
-  ext x
-  rw [AlgebraicCurve.SemilinearAut.smul_toValuationSubring, AlgebraicCurve.Place.smul_toValuationSubring,
-    ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem,
-    ← map_inv]
-  rfl
-
-set_option maxHeartbeats 16000000 in
-theorem RedNat.stab_level
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M') (lam : ℕ) [Fact lam.Prime]
-    (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime q)
-    (π : AlgebraicClosure ℚ) (hπ : π ^ (q ^ 2 - 1) = (q : AlgebraicClosure ℚ))
-    (γ : Matrix.SpecialLinearGroup (Fin 2) ℤ) (hγ : γ ∈ CongruenceSubgroup.Gamma0 M') (ζ : ModularCurve.FullLevel.Idx q)
-    (w : ModularCurve.RationalTateModule lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))) (hw : w ∈ (⨅ s ∈ {s : SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M') |
-          ∃ τ ∈ P.inertiaSubgroupIn ℚ, P.tameCharacter π τ = 1 ∧
-            s = ModularCurve.arithmeticGalois
-              (ModularCurve.xHFunctionField (q ^ 2 * M') (ModularCurve.FullLevel.levelH q M')) τ},
-        LinearMap.ker (ModularCurve.rationalGaloisRep lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))
-          (SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M')) s - 1))) :
-    ModularCurve.rationalGaloisRep lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M')) (SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))
-          (SemilinearAut.ofAlgAut (ModularCurve.FullLevel.levelAutBar q M' ζ γ⁻¹)) w ∈
-      (⨅ s ∈ {s : SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M') |
-          ∃ τ ∈ P.inertiaSubgroupIn ℚ, P.tameCharacter π τ = 1 ∧
-            s = ModularCurve.arithmeticGalois
-              (ModularCurve.xHFunctionField (q ^ 2 * M') (ModularCurve.FullLevel.levelH q M')) τ},
-        LinearMap.ker (ModularCurve.rationalGaloisRep lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))
-          (SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M')) s - 1)) := by
-  simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at hw ⊢
-  intro s hs
-  obtain ⟨τ, hτ, hτπ, rfl⟩ := hs
-  have hcomm := ModularCurve.FullLevel.arithmeticGalois_mul_ofAlgAut_levelAutBar_of_tameCharacter_eq_one
-    q M' hqM' P hP π hπ hτ hτπ ζ γ⁻¹ (inv_mem hγ)
-  rw [← Module.End.mul_apply, ← map_mul, hcomm, map_mul, Module.End.mul_apply, hw _ ⟨τ, hτ, hτπ, rfl⟩]
-
 set_option maxHeartbeats 16000000 in
 theorem RedNat.stab_inert
     (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (lam : ℕ) [Fact lam.Prime]

@@ -226,12 +226,6 @@ theorem natCard_cyclicSubgroups_of_isAlgClosed {k M : Type*} [Field k] [Field M]
   obtain ⟨e⟩ := E.nonempty_torsionBy_addEquiv_zmod_prod_of_isAlgClosed (K := M) hN
   exact AddCommGroup.natCard_isAddCyclic_addSubgroup_eq_dedekindPsi_of_addEquiv_torsionBy N e
 
-theorem nsmul_eq_zero_of_mem {A : Type*} [AddCommGroup A] {H : AddSubgroup A} {N : ℕ}
-    (hH : Nat.card H = N) {P : A} (hP : P ∈ H) : N • P = 0 := by
-  have := card_nsmul_eq_zero' (G := H) (x := ⟨P, hP⟩)
-  rw [hH] at this
-  exact congrArg Subtype.val this
-
 theorem exists_generator {A : Type*} [AddCommGroup A] {N : ℕ} (H : AddSubgroup A)
     (hH : IsAddCyclic H ∧ Nat.card H = N) :
     ∃ Q : A, H = AddSubgroup.zmultiples Q ∧ addOrderOf Q = N := by

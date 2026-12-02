@@ -32,11 +32,6 @@ variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
         pullback.lift (P.1 ≫ k) (Q.1 ≫ k)
           (by simp only [Category.assoc]; rw [hk.w, ← Category.assoc, P.2, ← Category.assoc, Q.2]) ≫ m)
 
-theorem mul_coe_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of B₁)} (ht : t₁ = t₂)
-    {P₁ Q₁ : SchemeHomOver t₁ E₁.f} {P₂ Q₂ : SchemeHomOver t₂ E₁.f} (hP : P₁.1 = P₂.1) (hQ : Q₁.1 = Q₂.1) :
-    (E₁.L.mul t₁ P₁ Q₁).1 = (E₁.L.mul t₂ P₂ Q₂).1 := by
-  subst ht; rw [Subtype.ext hP, Subtype.ext hQ]
-
 include hmul₁ in
 
 theorem mul_comp_eq {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of B₁)) (P Q : SchemeHomOver t' E₁.f)

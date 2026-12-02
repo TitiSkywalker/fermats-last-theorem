@@ -72,9 +72,6 @@ theorem mem_transport_iff (e : F ≃ₐ[K] G) (v : Place K F) (y : G) :
 theorem transport_injective (e : F ≃ₐ[K] G) : Function.Injective (transport e) :=
   (Place.congrEquiv e.toRingEquiv (algebraMap_comm e)).injective
 
-theorem transport_bijective (e : F ≃ₐ[K] G) : Function.Bijective (transport e) :=
-  (Place.congrEquiv e.toRingEquiv (algebraMap_comm e)).bijective
-
 theorem ord_transport (e : F ≃ₐ[K] G) (v : Place K F) (f : F) :
     (transport e v).ord (e f) = v.ord f :=
   Place.ord_congrRingEquiv e.toRingEquiv (algebraMap_comm e) v f
@@ -84,11 +81,6 @@ theorem transport_transport_symm (e : F ≃ₐ[K] G) (P : Place K G) :
   ext1
   refine SetLike.ext fun y => ?_
   rw [mem_transport_iff, mem_transport_iff, AlgEquiv.symm_symm, AlgEquiv.apply_symm_apply]
-
-theorem transport_symm_transport (e : F ≃ₐ[K] G) (P : Place K F) :
-    transport e.symm (transport e P) = P := by
-  have h := transport_transport_symm e.symm P
-  rwa [AlgEquiv.symm_symm] at h
 
 theorem ord_transport_symm (e : F ≃ₐ[K] G) (P : Place K G) (f : F) :
     (transport e.symm P).ord f = P.ord (e f) := by
@@ -105,24 +97,6 @@ theorem restrictAlong_transport (e₁ : F ≃ₐ[K] G) (e₂ : F' ≃ₐ[K] G')
   have hy : φ y = e₂ (φ' (e₁.symm y)) := by
     rw [← hcomm, AlgEquiv.apply_symm_apply]
   rw [hy, AlgEquiv.symm_apply_apply]
-
-theorem ramificationIndexAlong_transport (e₁ : F ≃ₐ[K] G) (e₂ : F' ≃ₐ[K] G')
-    (φ : G →ₐ[K] G') (φ' : F →ₐ[K] F') (hcomm : ∀ x, φ (e₁ x) = e₂ (φ' x)) (v : Place K F') :
-    (transport e₂ v).ramificationIndexAlong φ = v.ramificationIndexAlong φ' := by
-  show sInf {n : ℕ | 0 < n ∧ ∃ f : G, f ≠ 0 ∧ (transport e₂ v).ord (φ f) = n} =
-    sInf {n : ℕ | 0 < n ∧ ∃ f : F, f ≠ 0 ∧ v.ord (φ' f) = n}
-  congr 1
-  ext n
-  simp only [Set.mem_setOf_eq]
-  refine and_congr_right fun _ => ⟨?_, ?_⟩
-  · rintro ⟨f, hf, hn⟩
-    refine ⟨e₁.symm f, by simpa using hf, ?_⟩
-    rw [← ord_transport e₂, ← hcomm, AlgEquiv.apply_symm_apply]
-    exact hn
-  · rintro ⟨f, hf, hn⟩
-    refine ⟨e₁ f, by simpa using hf, ?_⟩
-    rw [hcomm, ord_transport]
-    exact hn
 
 theorem isIntegral_of_comm (e₁ : F ≃ₐ[K] G) (e₂ : F' ≃ₐ[K] G')
     (φ : G →ₐ[K] G') (φ' : F →ₐ[K] F') (hcomm : ∀ x, φ (e₁ x) = e₂ (φ' x))
@@ -170,10 +144,6 @@ theorem ramificationIndexAlong_autPlace (σ : Z ≃ₐ[K] Z) {φ ψ : F →ₐ[K
   simp only [Set.mem_setOf_eq]
   refine and_congr_right fun _ => exists_congr fun f => and_congr_right fun _ => ?_
   rw [← h f, ord_autPlace]
-
-theorem ord_along (φ : F →ₐ[K] Z) (hφ : φ.toRingHom.IsIntegral) (W : Place K Z) (t : F) :
-    W.ord (φ t) = W.ramificationIndexAlong φ * (W.restrictAlong φ hφ).ord t := by
-  rw [← Place.ord_restrictAlong]
 
 theorem ramificationIndexAlong_pos (φ : F →ₐ[K] Z) (hφ : φ.toRingHom.IsIntegral) (W : Place K Z) :
     0 < W.ramificationIndexAlong φ := by
@@ -271,17 +241,9 @@ variable {K M s} (hMs : ((M * s : ℕ) : K) ≠ 0)
     ((eC hMs x : modularFunctionFieldC K M) : LaurentSeries K) = x :=
   coe_equivOfEq K (fieldC_eq hMs).symm x
 
-theorem coe_eC_symm (x : modularFunctionFieldC K M) :
-    (((eC hMs).symm x : modularFunctionFieldFullC K M) : LaurentSeries K) = x := by
-  rw [← coe_eC hMs ((eC hMs).symm x), AlgEquiv.apply_symm_apply]
-
 @[scoped simp] theorem coe_eR (x : modularFunctionFieldFullC K (M * s)) :
     ((eR hMs x : charLDegeneracyRoof K M s) : LaurentSeries K) = x :=
   coe_equivOfEq K (roof_eq hMs).symm x
-
-theorem coe_eR_symm (x : charLDegeneracyRoof K M s) :
-    (((eR hMs).symm x : modularFunctionFieldFullC K (M * s)) : LaurentSeries K) = x := by
-  rw [← coe_eR hMs ((eR hMs).symm x), AlgEquiv.apply_symm_apply]
 
 theorem eC_jF : eC hMs (jF K M) = jGeomGen K M :=
   Subtype.ext (coe_eC hMs (jF K M))
@@ -577,9 +539,6 @@ def vcMap {E E' : WeierstrassCurve κ} {γ : VariableChange κ} (h : γ • E = 
     E.toAffine.Point ≃+ E'.toAffine.Point :=
   AddEquiv.mk' (Point.equivOfVariableChangeEq (W := E.toAffine) (V := E'.toAffine) h).symm
     (equivOfVariableChangeEq_symm_add γ E.toAffine h)
-
-theorem vcMap_apply {E E' : WeierstrassCurve κ} {γ : VariableChange κ} (h : γ • E = E') (T : E.toAffine.Point) :
-    vcMap h T = (Point.equivOfVariableChangeEq (W := E.toAffine) (V := E'.toAffine) h).symm T := rfl
 
 theorem heq_vcMap {E E' : WeierstrassCurve κ} {γ : VariableChange κ} (h : γ • E = E') (T : E.toAffine.Point) :
     HEq (vcMap h T) (Point.vcInvFun γ E.toAffine T) :=
@@ -909,8 +868,6 @@ theorem coprime_of (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N) : N.Coprime ℓ :=
 def ellPart (C : CycSub E_x (N * ℓ)) : CycSub E_x N :=
   ⟨C.1.map (ℓ • AddMonoidHom.id _), cyclic_map_nsmul_ell (NeZero.ne ℓ) C.1 C.2⟩
 
-theorem ellPart_val (C : CycSub E_x (N * ℓ)) : (ellPart E_x C).1 = C.1.map (ℓ • AddMonoidHom.id _) := rfl
-
 def mx : ℕ := Nat.card {C' : CycSub E_x N // gPl hNℓ E_x C'.1 = gPl hNℓ E_x C_x}
 
 include hCx in
@@ -924,10 +881,6 @@ theorem mx_pos : 0 < mx hNℓ E_x C_x := by
   have h' := ord_x_eq hNℓ E_x C_x hCx
   simp only at h
   omega
-
-include hCx in
-theorem finite_fibre_x : Finite {C' : CycSub E_x N // gPl hNℓ E_x C'.1 = gPl hNℓ E_x C_x} :=
-  Nat.finite_of_card_ne_zero (mx_pos hNℓ E_x C_x hCx).ne'
 
 theorem restrictAlong_alpha (C : CycSub E_x (N * ℓ)) :
     (fPl hNℓ E_x C.1).restrictAlong (heckeAlphaC κ N ℓ) hα = gPl hNℓ E_x (ellPart E_x C).1 :=

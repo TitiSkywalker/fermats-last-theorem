@@ -26,8 +26,6 @@ def qOf : ℕ := (Rat.HeightOneSpectrum.primesEquiv (vQ K w) : Nat.Primes)
 scoped instance qOf_prime : Fact (qOf K w).Prime := ⟨(Rat.HeightOneSpectrum.primesEquiv (vQ K w)).2⟩
 
 def WExt : (vQ K w).Extension (𝓞 K) := ⟨w, rfl⟩
-theorem WExt_val : (WExt K w).1 = w := rfl
-
 scoped instance algQv : Algebra ((vQ K w).adicCompletion ℚ) (w.adicCompletion K) :=
   (inferInstance : Algebra ((vQ K w).adicCompletion ℚ) ((WExt K w).1.adicCompletion K))
 

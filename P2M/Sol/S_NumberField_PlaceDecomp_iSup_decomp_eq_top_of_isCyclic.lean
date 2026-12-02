@@ -55,10 +55,6 @@ theorem stabilizer_le_decomp :
     MulAction.stabilizer (F ≃ₐ[E] F) w.asIdeal ≤ NumberField.PlaceDecomp.decomp E F w :=
   fun σ hσ => mem_decomp_of_smul_asIdeal_eq E F w σ hσ
 
-theorem inertia_le_decomp :
-    w.asIdeal.inertia (F ≃ₐ[E] F) ≤ NumberField.PlaceDecomp.decomp E F w :=
-  (Ideal.inertia_le_stabilizer w.asIdeal).trans (stabilizer_le_decomp E F w)
-
 theorem mem_decomp_of_isArithFrobAt [NumberField E] [IsGalois E F] {φ : F ≃ₐ[E] F} (hφ : IsArithFrobAt (𝓞 E) φ w.asIdeal) :
     φ ∈ NumberField.PlaceDecomp.decomp E F w :=
   stabilizer_le_decomp E F w (hφ.mem_stabilizer)

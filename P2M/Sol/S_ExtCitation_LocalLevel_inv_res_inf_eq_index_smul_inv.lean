@@ -104,9 +104,6 @@ noncomputable def theta (N : Subgroup G) [N.Normal] (S : Subgroup G) : Rep.res (
         induction g using QuotientGroup.induction_on with
         | H s => rfl }
 
-theorem theta_apply_val (N : Subgroup G) [N.Normal] (S : Subgroup G) (v : UAN M N) :
-    ((theta M N S).hom v).1 = v.1 := rfl
-
 theorem res_inf_carry (N : Subgroup G) [N.Normal] (S : Subgroup G)
     (φ : G) (hφN : ∀ g : G ⧸ N, g ∈ Subgroup.zpowers (QuotientGroup.mk' N φ)) (hfinN : IsOfFinOrder (QuotientGroup.mk' N φ))
     (ψ : S) (hψN : ∀ g : S ⧸ N.subgroupOf S, g ∈ Subgroup.zpowers (QuotientGroup.mk' (N.subgroupOf S) ψ))

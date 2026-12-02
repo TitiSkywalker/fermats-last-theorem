@@ -34,16 +34,6 @@ theorem eq_one_of_mul_self (a : SchemeHomOver t f) (h : L.mul t a a = a) : a = L
     _ = L.one t := by rw [h, L.inv_mul_cancel]
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem one_castOver {ι ι' : T ⟶ Spec (CommRingCat.of R)} (h : ι = ι') :
-    L.one ι' = castOver h (L.one ι) := by
-  subst h; rfl
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem nsmul_castOver {ι ι' : T ⟶ Spec (CommRingCat.of R)} (h : ι = ι') (n : ℕ) (u : SchemeHomOver ι f) :
-    L.nsmul ι' n (castOver h u) = castOver h (L.nsmul ι n u) := by
-  subst h; rfl
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem inv_unique (a b : SchemeHomOver t f) (h : L.mul t b a = L.one t) : b = L.inv t a := by
   calc b = L.mul t b (L.one t) := (L.mul_one t b).symm
     _ = L.mul t b (L.mul t a (L.inv t a)) := by rw [L.mul_inv_cancel]
@@ -56,10 +46,6 @@ theorem eq_of_mul_inv_eq_one (a b : SchemeHomOver t f) (h : L.mul t a (L.inv t b
     _ = L.mul t a (L.mul t (L.inv t b) b) := by rw [L.inv_mul_cancel]
     _ = L.mul t (L.mul t a (L.inv t b)) b := by rw [L.mul_assoc]
     _ = b := by rw [h, L.one_mul]
-
-omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
-theorem inv_one : L.inv t (L.one t) = L.one t :=
-  (inv_unique L t _ _ (L.mul_one t _)).symm
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem nsmul_mul_of_comm (hc : L.IsCommutative) (n : ℕ) (a b : SchemeHomOver t f) :
@@ -123,20 +109,6 @@ theorem pts_nsmul (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (n : ℕ) (x :
   induction n with
   | zero => rw [zero_nsmul, pts_zero, RelativeGroupLaw.nsmul_zero]
   | succ n ih => rw [succ_nsmul, O.pts_add, ih, RelativeGroupLaw.nsmul_succ]
-
-theorem nsmul_eq_one_of_ext (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) {m : ℕ} (x : JZero (N₀ * p)) (hx : m • x = 0)
-    (s : SchemeHomOver Λ.σA O.g) (hs : (O.pts x).1 = barPt A ≫ s.1) :
-    O.L.nsmul Λ.σA m s = O.L.one Λ.σA := by
-  apply ext_unique O
-  have h1 := congrArg Subtype.val (O.L.nsmul_natural Λ.σA (barPt A ≫ Λ.σA) (barPt A) rfl m s)
-  have h2 := congrArg Subtype.val (O.L.one_natural Λ.σA (barPt A ≫ Λ.σA) (barPt A) rfl)
-  simp only [GoodReductionJacobian.schemeHomOverComp_coe] at h1 h2
-  rw [h1, h2]
-  have hx' : O.pts x = castOver Λ.hσA (GoodReductionJacobian.schemeHomOverComp (barPt A) rfl s) := Subtype.ext hs
-  have h3 := pts_nsmul O m x
-  rw [hx, pts_zero, hx', nsmul_castOver, one_castOver O.L Λ.hσA] at h3
-  have h4 := congrArg Subtype.val h3
-  exact h4.symm
 
 omit [NeZero N₀] [Fact (Nat.Prime p)] [NeZero p] in
 theorem isUnit_natCast_of_coprime (hA : A.LiesOverPrime p) {m : ℕ} (hmp : m.Coprime p) : IsUnit ((m : ℕ) : ↥A) := by
@@ -216,49 +188,6 @@ theorem resPt_actSpec (hτ : τ ∈ A.inertiaSubgroup ℚ) : resPt A ≫ actSpec
   rw [← Spec.map_comp, ← CommRingCat.ofHom_comp, residue_comp_actA τ hτ]
 
 end inertia
-
-theorem smul_eq_self_of_ext (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) {m : ℕ} (hmp : m.Coprime p)
-    (x : JZero (N₀ * p)) (hxm : m • x = 0) (s : SchemeHomOver Λ.σA O.g) (hs : (O.pts x).1 = barPt A ≫ s.1)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : σ ∈ A.inertiaSubgroupIn ℚ) : σ • x = x := by
-  obtain ⟨τ, hτ, rfl⟩ := Subgroup.mem_map.mp hσ
-
-  let s' : SchemeHomOver Λ.σA O.g := GoodReductionJacobian.schemeHomOverComp (actSpec τ) (actSpec_σA τ Λ) s
-  have hs' : (O.pts (((A.decompositionSubgroup ℚ).subtype τ) • x)).1 = barPt A ≫ s'.1 := by
-    rw [O.pts_galois, hs, GoodReductionJacobian.schemeHomOverComp_coe, ← Category.assoc, ← Category.assoc, barPt_actSpec]
-    rfl
-
-  have hs_tors : O.L.nsmul Λ.σA m s = O.L.one Λ.σA := nsmul_eq_one_of_ext O x hxm s hs
-  have hs'_tors : O.L.nsmul Λ.σA m s' = O.L.one Λ.σA := by
-    show O.L.nsmul Λ.σA m (GoodReductionJacobian.schemeHomOverComp (actSpec τ) (actSpec_σA τ Λ) s) = _
-    rw [← O.L.nsmul_natural Λ.σA Λ.σA (actSpec τ) (actSpec_σA τ Λ) m s, hs_tors, O.L.one_natural]
-
-  have hred : GoodReductionJacobian.schemeHomOverComp (resPt A) rfl s' =
-      GoodReductionJacobian.schemeHomOverComp (resPt A) rfl s := by
-    apply Subtype.ext
-    simp only [GoodReductionJacobian.schemeHomOverComp_coe]
-    show resPt A ≫ actSpec τ ≫ s.1 = resPt A ≫ s.1
-    rw [← Category.assoc, resPt_actSpec τ hτ]
-
-  have heq : s' = s := by
-    haveI : LocallyOfFiniteType O.g := O.locallyOfFiniteType
-    apply eq_of_mul_inv_eq_one O.L
-    refine GoodReductionJacobian.RelativeGroupLaw.eq_one_of_isTorsionPoint_of_comp_residue_eq O.L O.comm Λ.σA m
-      (isUnit_natCast_of_coprime hA hmp) _ ?_ ?_
-    · show O.L.nsmul Λ.σA m _ = O.L.one Λ.σA
-      rw [nsmul_mul_of_comm O.L _ O.comm, nsmul_inv_of_comm O.L _ O.comm, hs_tors, hs'_tors, inv_one, O.L.one_mul]
-    · rw [O.L.mul_natural, inv_natural, hred, O.L.mul_inv_cancel, O.L.one_natural]
-  apply O.pts.injective
-  apply Subtype.ext
-  rw [hs', heq, hs]
-
-theorem finPts_le (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) {m : ℕ} (hmp : m.Coprime p) :
-    O.finPts m ≤ inertiaInvariantTorsion (N₀ * p) A m := by
-  refine (AddSubgroup.closure_le _).mpr ?_
-  rintro x ⟨hxt, s, hs⟩
-  have hxm : m • x = 0 := by
-    have h2 := (Submodule.mem_torsionBy_iff _ _).mp hxt
-    rwa [natCast_zsmul] at h2
-  exact ⟨hxt, fun σ hσ => smul_eq_self_of_ext O hmp x hxm s hs σ hσ⟩
 
 end FINUNRAM
 

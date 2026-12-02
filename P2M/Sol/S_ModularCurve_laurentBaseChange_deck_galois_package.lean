@@ -221,12 +221,6 @@ theorem finiteAlong_inclusionBar : FiniteAlong L (inclusionBar L h) := by
   rw [Nat.card_eq_fintype_card]
   exact Fintype.card_pos
 
-theorem isIntegral_inclusionBar : (inclusionBar L h).toRingHom.IsIntegral := by
-  letI := algebraAlong (inclusionBar L h)
-  haveI : Module.Finite (laurentBaseChange L F₀) (laurentBaseChange L F₁) :=
-    finiteAlong_inclusionBar L h δ hfix hgal
-  exact fun x => Algebra.IsIntegral.isIntegral x
-
 end Package
 
 end ModularCurve.DeckBaseChange

@@ -45,14 +45,6 @@ theorem chartAlgFin_le_chartAlgMid_of_mem (hfin : j' ∈ chartAlgFin R F j) :
     chartAlgFin R F j' ≤ chartAlgMid R F j :=
   (chartAlgFin_le_of_mem R F j j' hfin).trans (chartAlg_mono R F (sFin_subset F j))
 
-theorem span_jInv_s_eq_top (s a : chartAlgInf R F j) (hs : s = 1 + jInvChartInf R F j * a) :
-    Ideal.span ({jInvChartInf R F j, s} : Set (chartAlgInf R F j)) = ⊤ := by
-  rw [Ideal.eq_top_iff_one]
-  have : (1 : chartAlgInf R F j) = s * 1 + jInvChartInf R F j * (-a) := by rw [hs]; ring
-  rw [this]
-  exact Ideal.add_mem _ (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
-    (Ideal.mul_mem_right _ _ (Ideal.subset_span (by simp)))
-
 theorem exists_algHom_localization_away (s : chartAlgInf R F j) (hs0 : (s : F) ≠ 0)
     (hvis : ∀ y ∈ chartAlgInf R F j', ∃ n : ℕ, (s : F) ^ n * y ∈ chartAlgInf R F j) :
     ∃ (ψ : chartAlgInf R F j' →ₐ[R] Localization.Away s)

@@ -52,8 +52,6 @@ theorem cc_map {φ : Series A} (hφ : ∀ i, constantCoeff (φ i) = 0) (f : A �
   show constantCoeff (MvPowerSeries.map f (φ i)) = 0
   rw [MvPowerSeries.constantCoeff_map, hφ i, map_zero]
 
-theorem cc_id (i : Fin 2) : constantCoeff (Series.id A i) = 0 := constantCoeff_X _
-
 variable {X Y Z : FormalODModule q A}
 
 theorem hom_cc (f : X.Hom Y) (i : Fin 2) : constantCoeff (f.toSeries i) = 0 :=
@@ -92,21 +90,6 @@ def castHomT {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A} (
 @[scoped simp] theorem castHomT_toSeries {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
     (w : X.Hom Y) : (castHomT h w).toSeries = w.toSeries := rfl
 
-theorem castHomT_isIso {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHomT h w).IsIso := by
-  subst h
-  have : castHomT rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
-
-theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
-    (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
-    (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
-  calc g₁ = g₁.comp (Series.id A) := (Series.comp_id _).symm
-    _ = g₁.comp (s.comp g₂) := by rw [h₂]
-    _ = (g₁.comp s).comp g₂ := (Series.comp_assoc _ _ _ hs hg₂).symm
-    _ = g₂ := by rw [h₁, Series.id_comp _ hg₂]
-
 theorem isIso_comp {g : Y.Hom Z} {f : X.Hom Y} (hg : g.IsIso) (hf : f.IsIso) : (g.comp f).IsIso := by
   obtain ⟨g', hg'₁, hg'₂⟩ := hg
   obtain ⟨f', hf'₁, hf'₂⟩ := hf
@@ -133,14 +116,6 @@ theorem isIso_map (r : A →+* A') {f : X.Hom Y} (hf : f.IsIso) : (f.map r).IsIs
     rw [← Series.map_comp r _ _ (hom_cc f), e3, Series.map_id]
   · show (f.toSeries.map r).comp (f'.toSeries.map r) = Series.id A'
     rw [← Series.map_comp r _ _ (hom_cc f'), e4, Series.map_id]
-
-theorem exists_inv {f : X.Hom Y} (hf : f.IsIso) :
-    ∃ g : Y.Hom X, g.toSeries.comp f.toSeries = Series.id A ∧ f.toSeries.comp g.toSeries = Series.id A := by
-  obtain ⟨g, hg₁, hg₂⟩ := hf
-  have e1 := congrArg FormalODModule.Hom.toSeries hg₁
-  have e2 := congrArg FormalODModule.Hom.toSeries hg₂
-  simp only [comp_toSeries, id_toSeries] at e1 e2
-  exact ⟨g, e1, e2⟩
 
 end homs
 
@@ -170,14 +145,6 @@ theorem dualMap_comp_dualMap {k'' : Type} [CommRing k''] (g : k' →+* k'') (f :
 
 theorem dualMap_id : dualMap (RingHom.id k) = RingHom.id (DualNumber k) :=
   RingHom.ext fun _ => rfl
-
-theorem fstHom_comp_dualMap (f : k →+* k') :
-    (TrivSqZeroExt.fstHom k' k' k').toRingHom.comp (dualMap f) = f.comp (TrivSqZeroExt.fstHom k k k).toRingHom :=
-  RingHom.ext fun _ => rfl
-
-theorem dualMap_comp_inl (f : k →+* k') :
-    (dualMap f).comp (algebraMap k (DualNumber k)) = (algebraMap k' (DualNumber k')).comp f :=
-  RingHom.ext fun a => TrivSqZeroExt.ext rfl (by show f 0 = 0; exact map_zero f)
 
 end dualmap
 
@@ -282,37 +249,6 @@ def σP : PP k →ₐ[k] DualNumber k := TrivSqZeroExt.map (LinearMap.fst k k k 
 
 variable {k}
 
-def toPP {B : Type} [CommRing B] (p₁ p₂ : B →+* DualNumber k)
-    (h : ∀ b, TrivSqZeroExt.fst (p₂ b) = TrivSqZeroExt.fst (p₁ b)) : B →+* PP k where
-  toFun b := ((TrivSqZeroExt.fst (p₁ b), (TrivSqZeroExt.snd (p₁ b), TrivSqZeroExt.snd (p₂ b))) : PP k)
-  map_one' := by ext <;> simp
-  map_zero' := by ext <;> simp
-  map_add' a b := by ext <;> simp
-  map_mul' a b := by
-    ext
-    · simp [TrivSqZeroExt.fst_mul]
-    · simp only [map_mul, TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_mul]
-      simp [smul_eq_mul]
-    · simp only [map_mul, TrivSqZeroExt.snd_mul, TrivSqZeroExt.fst_mul]
-      simp [smul_eq_mul, h]
-
-theorem π₁_comp_toPP {B : Type} [CommRing B] (p₁ p₂ : B →+* DualNumber k)
-    (h : ∀ b, TrivSqZeroExt.fst (p₂ b) = TrivSqZeroExt.fst (p₁ b)) :
-    (π₁ k).toRingHom.comp (toPP p₁ p₂ h) = p₁ :=
-  RingHom.ext fun b => TrivSqZeroExt.ext (by simp [toPP, π₁]) (by simp [toPP, π₁])
-
-theorem π₂_comp_toPP {B : Type} [CommRing B] (p₁ p₂ : B →+* DualNumber k)
-    (h : ∀ b, TrivSqZeroExt.fst (p₂ b) = TrivSqZeroExt.fst (p₁ b)) :
-    (π₂ k).toRingHom.comp (toPP p₁ p₂ h) = p₂ :=
-  RingHom.ext fun b => TrivSqZeroExt.ext (by simp [toPP, π₂, h]) (by simp [toPP, π₂])
-
-theorem σP_comp_toPP {B : Type} [CommRing B] (p₁ p₂ σ : B →+* DualNumber k)
-    (h : ∀ b, TrivSqZeroExt.fst (p₂ b) = TrivSqZeroExt.fst (p₁ b))
-    (hσ₁ : ∀ b, TrivSqZeroExt.fst (σ b) = TrivSqZeroExt.fst (p₁ b))
-    (hσ₂ : ∀ b, TrivSqZeroExt.snd (σ b) = TrivSqZeroExt.snd (p₁ b) + TrivSqZeroExt.snd (p₂ b)) :
-    (σP k).toRingHom.comp (toPP p₁ p₂ h) = σ :=
-  RingHom.ext fun b => TrivSqZeroExt.ext (by simp [toPP, σP, hσ₁]) (by simp [toPP, σP, hσ₂])
-
 end testalg
 
 section hull
@@ -353,10 +289,6 @@ def wO (A : Type) [CommRing A] (resk : A →+* k) (X : FormalODModule q A)
     (X.map (resO e A resk)).Hom (X₀' X₀ e hι).toFormalODModule :=
   castHom (FormalODModule.map_map resk (e.symm : k →+* IsLocalRing.ResidueField Onr) X)
     (w.map (e.symm : k →+* IsLocalRing.ResidueField Onr))
-
-theorem wO_toSeries (A : Type) [CommRing A] (resk : A →+* k) (X : FormalODModule q A)
-    (w : (X.map resk).Hom X₀.toFormalODModule) :
-    (wO X₀ e hι A resk X w).toSeries = w.toSeries.map (e.symm : k →+* IsLocalRing.ResidueField Onr) := rfl
 
 theorem wO_isIso (A : Type) [CommRing A] (resk : A →+* k) (X : FormalODModule q A)
     (w : (X.map resk).Hom X₀.toFormalODModule) (hw : w.IsIso) : (wO X₀ e hι A resk X w).IsIso :=

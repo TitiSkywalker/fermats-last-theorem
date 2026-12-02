@@ -28,15 +28,6 @@ theorem psi3_bezout {R : Type*} [CommRing R] (W : WeierstrassCurve R) :
     WeierstrassCurve.b₈, map_add, map_sub, map_mul, map_neg, map_pow, map_ofNat]
   ring
 
-theorem separable_psi3 {K : Type*} [Field K] (W : WeierstrassCurve K) (hΔ : W.Δ ≠ 0)
-    (h3 : (3 : K) ≠ 0) : W.Ψ₃.Separable := by
-  rw [separable_def']
-  have h : (-3 * W.Δ) ≠ 0 := mul_ne_zero (neg_ne_zero.mpr h3) hΔ
-  have hk : C (-3 * W.Δ)⁻¹ * C (-3 * W.Δ) = 1 := by rw [← C_mul, inv_mul_cancel₀ h, C_1]
-  exact ⟨C (-3 * W.Δ)⁻¹ * (-144 * X ^ 2 - 24 * C W.b₂ * X + 3 * C (W.b₂ ^ 2 - 32 * W.b₄)),
-    C (-3 * W.Δ)⁻¹ * (36 * X ^ 3 + 9 * C W.b₂ * X ^ 2 + C (42 * W.b₄ - W.b₂ ^ 2) * X +
-      C (27 * W.b₆ - W.b₂ * W.b₄)), by linear_combination (C (-3 * W.Δ)⁻¹) * psi3_bezout W + hk⟩
-
 end M4cP1D1
 
 open Polynomial in

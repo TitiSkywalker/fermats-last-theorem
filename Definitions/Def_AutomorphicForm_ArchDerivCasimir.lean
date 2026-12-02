@@ -411,12 +411,6 @@ theorem archRealProjAt_archRealGLAt {w : InfinitePlace F} (hw : w.IsReal) (m : G
   rw [glEquivOfRingEquiv_apply_entry, glEquivOfRingEquiv_apply_entry]
   exact (ringEquivRealOfIsReal hw).apply_symm_apply _
 
-theorem IsArchSmoothAt.archCasimirAt {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ}
-    (hφ : IsArchSmoothAt hw φ) : IsArchSmoothAt hw (archCasimirAt hw φ) := by
-  unfold AutomorphicForm.archCasimirAt
-  exact (((((hφ.archDerivAt .H).archDerivAt .H).smul _).sub ((hφ.archDerivAt .H).smul _)).add
-    ((hφ.archDerivAt .Fm).archDerivAt .E)).neg
-
 theorem IsArchSmoothAt.comp_mul_left {w : InfinitePlace F} {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ}
     (hφ : IsArchSmoothAt hw φ) (h : AdelicGL2 (𝓞 F) F) : IsArchSmoothAt hw fun g => φ (h * g) := by
   intro g

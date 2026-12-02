@@ -35,19 +35,6 @@ theorem map_germ_ideal_eq (I : X.IdealSheafData) {x : X} (V W : X.affineOpens)
   rw [hfg]
   exact X.basicOpen_le g
 
-theorem ideal_le_primeIdealOf_of_mem_support (U : X.affineOpens) (a : (U : X.Opens)) (K : X.IdealSheafData)
-    (ha : (a : X) ∈ (K.support : Set X)) : K.ideal U ≤ (U.2.primeIdealOf a).asIdeal := by
-  have hU : IsAffineOpen (U : X.Opens) := U.2
-  haveI := hU.isLocalization_stalk a
-  intro f hf
-  have hz : (a : X) ∈ X.zeroLocus (K.ideal U : Set Γ(X, U)) :=
-    (Scheme.IdealSheafData.mem_support_iff_of_mem (U := U) a.2).mp ha
-  have hnb : (a : X) ∉ X.basicOpen f := (X.mem_zeroLocus_iff _ _).mp hz f hf
-  rw [← IsLocalization.AtPrime.to_map_mem_maximal_iff (X.presheaf.stalk (a : X)) (hU.primeIdealOf a).asIdeal f,
-    IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  exact hnb ((X.mem_basicOpen (U := U) f a a.2).mpr hu)
-
 theorem map_germ_ideal_eq_top_of_not_mem_support (U : X.affineOpens) (a : (U : X.Opens)) (K : X.IdealSheafData)
     (ha : (a : X) ∉ (K.support : Set X)) :
     Ideal.map (algebraMap Γ(X, U) (X.presheaf.stalk (a : X))) (K.ideal U) = ⊤ := by

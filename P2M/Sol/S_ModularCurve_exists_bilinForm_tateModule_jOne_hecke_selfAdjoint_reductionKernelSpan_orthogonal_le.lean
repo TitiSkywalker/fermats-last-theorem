@@ -278,12 +278,6 @@ def pairing : LinearMap.BilinForm ℤ_[p] T :=
 
 @[scoped simp] theorem pairing_apply (x y : T) : E.pairing x y = E.pair x y := rfl
 
-theorem pair_eq_of_forall {x y x' y' : T}
-    (h : ∀ k, E.e k ((x' : ℕ → J) k) ((y' : ℕ → J) k) = E.e k ((x : ℕ → J) k) ((y : ℕ → J) k)) :
-    E.pair x' y' = E.pair x y := by
-  refine PadicInt.ext_of_toZModPow.1 fun k => ?_
-  rw [toZModPow_pair, toZModPow_pair, h k]
-
 theorem pair_eq_cyc_mul [∀ i : ℕ, HasEnoughRootsOfUnity K (p ^ i)] (τ : K ≃+* K) {x y x' y' : T}
     (h : ∀ k, E.e k ((x' : ℕ → J) k) ((y' : ℕ → J) k) = τ (E.e k ((x : ℕ → J) k) ((y : ℕ → J) k))) :
     E.pair x' y' = ((cyclotomicCharacter K p τ : ℤ_[p]ˣ) : ℤ_[p]) * E.pair x y := by

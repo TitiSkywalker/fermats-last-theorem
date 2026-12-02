@@ -132,12 +132,6 @@ theorem castPt_mul (L : RelativeGroupLaw R f) {T : Scheme.{u}} {t t' : T ⟶ Spe
     castPt h (L.mul t P Q) = L.mul t' (castPt h P) (castPt h Q) := by
   subst h; rfl
 
-theorem castPt_injective {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
-    Function.Injective (castPt (f := f) h) := by
-  intro P Q hPQ; apply Subtype.ext
-  have := congrArg Subtype.val hPQ
-  simpa only [castPt_coe] using this
-
 theorem mapPt_nsmulPt {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
     (hhom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),

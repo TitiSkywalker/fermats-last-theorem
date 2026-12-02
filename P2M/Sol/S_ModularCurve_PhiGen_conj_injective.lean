@@ -39,12 +39,6 @@ theorem conj_zero_coeff_neg_one {K : Type*} [Field K] [Algebra ℚ K] (ℓ : ℕ
   have h4 : 2 ≤ ℓ := hℓ.out.two_le
   nlinarith
 
-theorem conj_zero_coeff_neg_sq {K : Type*} [Field K] [Algebra ℚ K] (ℓ : ℕ)
-    [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ) :
-    (conj ℓ ζ (0 : Fin (ℓ + 1))).coeff (-(ℓ * ℓ : ℕ) : ℤ) = 1 := by
-  rw [conj_zero, show (-(ℓ * ℓ : ℕ) : ℤ) = ((ℓ * ℓ : ℕ) : ℤ) * (-1 : ℤ) by ring,
-    qExpand_coeff_mul, coeff_coeffEmb_jq_neg_one]
-
 theorem conj_succ_coeff_neg_one {K : Type*} [Field K] [Algebra ℚ K] (ℓ : ℕ)
     [hℓ : Fact (Nat.Prime ℓ)] (ζ : Kˣ) (b : Fin ℓ) :
     (conj ℓ ζ b.succ).coeff (-1 : ℤ) = (((ζ ^ (b : ℕ))⁻¹ : Kˣ) : K) := by

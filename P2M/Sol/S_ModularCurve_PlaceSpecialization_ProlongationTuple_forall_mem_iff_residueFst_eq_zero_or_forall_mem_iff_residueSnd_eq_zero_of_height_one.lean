@@ -109,10 +109,6 @@ theorem jIntegralClosure_le_fieldOver : jIntegralClosure (N * q) A K ≤ (fieldO
 
 attribute [local instance] algCF
 
-theorem algebraMap_CF_apply (c : ↥(jIntegralClosure (N * q) A K)) :
-    ((algebraMap ↥(jIntegralClosure (N * q) A K) ↥(fieldOver (N * q) K) c : ↥(fieldOver (N * q) K)) :
-      LaurentSeries (AlgebraicClosure ℚ)) = c := rfl
-
 variable [FiniteDimensional ℚ K]
 
 theorem isFractionRing_CF : IsFractionRing ↥(jIntegralClosure (N * q) A K) ↥(fieldOver (N * q) K) := by
@@ -252,26 +248,6 @@ theorem c1b_of_W_eq (hqN : ¬ q ∣ N)
       rw [residue₂_apply] at h0
       exact (map_eq_zero_iff _ R.ι.injective).mp h0
 
-theorem c1b_of_vert (hqN : ¬ q ∣ N)
-    (𝔭 : Ideal ↥(jIntegralClosure (N * q) A K)) [𝔭.IsPrime]
-    (W : ValuationSubring ↥(fieldOver (N * q) K))
-    (hWmem : ∀ x : ↥(fieldOver (N * q) K), x ∈ W ↔ ∃ r s : ↥(jIntegralClosure (N * q) A K), s ∉ 𝔭 ∧
-        x * algebraMap _ ↥(fieldOver (N * q) K) s = algebraMap _ ↥(fieldOver (N * q) K) r)
-    {O : Type*} [CommRing O] [IsLocalRing O] [Algebra O ↥(fieldOver (N * q) K)]
-    (hVERT : ∀ V' : ValuationSubring ↥(fieldOver (N * q) K), V' ≠ ⊤ →
-      (∀ x : O, algebraMap O ↥(fieldOver (N * q) K) x ∈ V') →
-      (∀ x ∈ maximalIdeal O, algebraMap O ↥(fieldOver (N * q) K) x ∈ V'.nonunits) →
-      V' = V₁ R K ∨ V' = V₂ R K)
-    (hWtop : W ≠ ⊤) (hOW : ∀ x : O, algebraMap O ↥(fieldOver (N * q) K) x ∈ W)
-    (hdomW : ∀ x ∈ maximalIdeal O, algebraMap O ↥(fieldOver (N * q) K) x ∈ W.nonunits) :
-    (∀ (t : ↥(modularFunctionFieldBar (N * q))) (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K),
-        (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K)) ∈ 𝔭 ↔
-          ∃ h₁ : t ∈ R.R₁.integers, R.residue₁ ⟨t, h₁⟩ = 0) ∨
-    (∀ (t : ↥(modularFunctionFieldBar (N * q))) (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K),
-        (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K)) ∈ 𝔭 ↔
-          ∃ h₂ : t ∈ R.R₂.integers, R.residue₂ ⟨t, h₂⟩ = 0) :=
-  c1b_of_W_eq R K hqN 𝔭 W hWmem (hVERT W hWtop hOW hdomW)
-
 end C1bGlue
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_forall_mem_iff_residueFst_eq_zero_or_forall_mem_iff_residueSnd_eq_zero_of_height_one.C1bGlue"
 
@@ -321,9 +297,6 @@ variable (M : ℕ) [NeZero M]
 noncomputable abbrev τ (σ : Lb ≃ₐ[ℚ] Lb) : ↥(modularFunctionFieldBar M) ≃+* ↥(modularFunctionFieldBar M) :=
   arithmeticRingAut (modularFunctionFieldFull M) σ
 
-theorem coe_τ (σ : Lb ≃ₐ[ℚ] Lb) (x : ↥(modularFunctionFieldBar M)) :
-    ((τ M σ x : ↥(modularFunctionFieldBar M)) : LaurentSeries Lb) = coeffMap (σ : Lb →+* Lb) (x : LaurentSeries Lb) := rfl
-
 theorem τ_algebraMap (σ : Lb ≃ₐ[ℚ] Lb) (a : Lb) :
     τ M σ (algebraMap Lb ↥(modularFunctionFieldBar M) a) = algebraMap Lb ↥(modularFunctionFieldBar M) (σ a) :=
   arithmeticRingAut_algebraMap (modularFunctionFieldFull M) σ a
@@ -344,9 +317,6 @@ noncomputable def fixedSubfield (σ : Lb ≃ₐ[ℚ] Lb) : Subfield (LaurentSeri
   inv_mem' a ha := by
     show coeffMap (σ : Lb →+* Lb) a⁻¹ = a⁻¹
     rw [map_inv₀, show coeffMap (σ : Lb →+* Lb) a = a from ha]
-
-theorem mem_fixedSubfield_iff (σ : Lb ≃ₐ[ℚ] Lb) (x : LaurentSeries Lb) :
-    x ∈ fixedSubfield σ ↔ coeffMap (σ : Lb →+* Lb) x = x := Iff.rfl
 
 theorem fieldOver_le_fixedSubfield (K : IntermediateField ℚ Lb) (σ : Lb ≃ₐ[ℚ] Lb) (hσ : ∀ c : ↥K, σ c = c) :
     fieldOver M K ≤ fixedSubfield σ := by
@@ -597,15 +567,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
   {P : PlaceSpecialization A q N data hKr k red hα hβ}
 
 variable (R : ProlongationTuple P) (hqN : ¬ q ∣ N)
-
-def IntExp (f : ↥(modularFunctionFieldBar (N * q))) : Prop :=
-  ∃ x y : LaurentSeries ↥A, coeffMap (IsLocalRing.residue ↥A) y ≠ 0 ∧
-    (f : LaurentSeries Lb) * coeffMap A.subtype y = coeffMap A.subtype x
-
-def IntExpAL (f : ↥(modularFunctionFieldBar (N * q))) : Prop :=
-  ∃ x y : LaurentSeries ↥A, coeffMap (IsLocalRing.residue ↥A) y ≠ 0 ∧
-    ((atkinLehnerBar N q f : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries Lb) * coeffMap A.subtype y
-      = coeffMap A.subtype x
 
 include hqN in
 theorem residue₁_const (a : ↥A) :

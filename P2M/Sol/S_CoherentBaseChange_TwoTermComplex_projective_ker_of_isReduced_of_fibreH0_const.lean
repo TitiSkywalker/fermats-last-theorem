@@ -98,15 +98,6 @@ theorem projective_ker_of_surjective_of_projective
   exact Module.Projective.of_split (LinearMap.ker d).subtype (kerRetraction d hs)
     (kerRetraction_comp_subtype d hs)
 
-theorem finite_ker_of_surjective_of_projective
-    [Module.Finite R M] [Module.Projective R N]
-    (d : M →ₗ[R] N) (hd : Function.Surjective d) :
-    Module.Finite R (LinearMap.ker d) := by
-  obtain ⟨s, hs⟩ := d.exists_rightInverse_of_surjective (LinearMap.range_eq_top.mpr hd)
-  exact Module.Finite.of_surjective (kerRetraction d hs)
-    (Function.LeftInverse.surjective
-      (congrFun <| congrArg DFunLike.coe <| kerRetraction_comp_subtype d hs))
-
 end SplitKer
 
 section FittingFree
@@ -293,13 +284,6 @@ theorem free_localizedModule_of_isReduced [IsReduced R] [Module.Finite R M] {e :
     rw [Algebra.smul_def] at this
     exact (hs_unit.mul_right_eq_zero).mp this
   exact Module.Free.of_basis (Module.Basis.mk hli (by rw [hspan]))
-
-theorem projective_of_isReduced_of_finrank_const [IsReduced R] [Module.FinitePresentation R M]
-    {e : ℕ} (hconst : ∀ 𝔮 : PrimeSpectrum R, Module.finrank (κ 𝔮) (κ 𝔮 ⊗[R] M) = e) :
-    Module.Projective R M := by
-  refine Module.projective_of_localization_maximal (fun I hI => ?_)
-  haveI := free_localizedModule_of_isReduced hconst ⟨I, hI.isPrime⟩
-  exact Module.Projective.of_free
 
 end FittingFree
 

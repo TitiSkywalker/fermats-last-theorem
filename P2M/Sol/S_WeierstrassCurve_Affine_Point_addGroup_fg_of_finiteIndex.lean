@@ -136,11 +136,6 @@ p2m_export "WeierstrassCurve.Affine" "Point.weilHeight_nonneg"
 scoped instance instNorthcottWeilHeight : Northcott (Point.weilHeight (W := W)) :=
   ⟨fun b => Northcott.finite_le (h := logHeight₁ ∘ W.xCoord) b⟩
 
-p2m_open_scoped "WeierstrassCurve.Affine.Point" in
-
-theorem Point.finite_setOf_weilHeight_le (b : ℝ) : {P : W.Point | P.weilHeight ≤ b}.Finite :=
-  Northcott.finite_le b
-
 end Rat
 
 end WeierstrassCurve.Affine
@@ -170,18 +165,6 @@ theorem logHeight_eval_le_of_natDegree_le {n : ℕ} {d : ℕ} (p : Fin n → K[X
     simp
   simp only [heval] at key
   rwa [← logHeight₁_eq_logHeight] at key
-
-theorem logHeight₁_eval_div_le {d : ℕ} (p q : K[X]) (hp : p.natDegree ≤ d)
-    (hq : q.natDegree ≤ d) :
-    ∃ C : ℝ, ∀ x : K, logHeight₁ (p.eval x / q.eval x) ≤ C + (d : ℝ) * logHeight₁ x := by
-  obtain ⟨C, hC⟩ := logHeight_eval_le_of_natDegree_le ![p, q] fun j => by fin_cases j <;> simpa
-  refine ⟨C, fun x => ?_⟩
-  rw [logHeight₁_div_eq_logHeight]
-  have := hC x
-  refine le_trans (le_of_eq ?_) this
-  congr 1
-  funext j
-  fin_cases j <;> simp
 
 theorem exists_logHeight₁_add_logHeight₁_le_logHeight_sym2 (K : Type*) [Field K]
     [AdmissibleAbsValues K] :

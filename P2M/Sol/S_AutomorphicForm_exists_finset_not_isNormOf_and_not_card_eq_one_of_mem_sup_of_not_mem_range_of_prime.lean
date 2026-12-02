@@ -118,10 +118,6 @@ theorem mem_normSet_inv {A : Type*} [CommRing A] [Algebra K A] (u : Aˣ)
   show Algebra.norm A ((t⁻¹ : (L ⊗[K] A)ˣ) : L ⊗[K] A) * Algebra.norm A (t : L ⊗[K] A) = 1
   rw [← map_mul, Units.inv_mul, map_one]
 
-theorem mem_normSet_one {A : Type*} [CommRing A] [Algebra K A] :
-    (1 : A) ∈ Set.range (fun t : (L ⊗[K] A)ˣ => Algebra.norm A (t : L ⊗[K] A)) :=
-  ⟨1, by simp⟩
-
 theorem algebraMap_norm_mem_normSet [FiniteDimensional K L] {A : Type*} [CommRing A] [Algebra K A]
     (l : L) (hl : l ≠ 0) :
     algebraMap K A (Algebra.norm K l) ∈
@@ -130,15 +126,6 @@ theorem algebraMap_norm_mem_normSet [FiniteDimensional K L] {A : Type*} [CommRin
     (isUnit_iff_ne_zero.mpr hl).map (Algebra.TensorProduct.includeLeftRingHom : L →+* L ⊗[K] A)
   obtain ⟨t, ht⟩ := hu
   exact ⟨t, by rw [← norm_tmul_one, ← ht]⟩
-
-theorem map_mem_normSet [FiniteDimensional K L] {E F : Type*} [CommRing E] [Algebra K E]
-    [CommRing F] [Algebra K F] (ι : E →ₐ[K] F) {a : E}
-    (ha : a ∈ Set.range (fun t : (L ⊗[K] E)ˣ => Algebra.norm E (t : L ⊗[K] E))) :
-    ι a ∈ Set.range (fun t : (L ⊗[K] F)ˣ => Algebra.norm F (t : L ⊗[K] F)) := by
-  obtain ⟨t, rfl⟩ := ha
-  refine ⟨Units.map (Algebra.TensorProduct.map (AlgHom.id K L) ι : L ⊗[K] E →* L ⊗[K] F) t, ?_⟩
-  show Algebra.norm F (Algebra.TensorProduct.map (AlgHom.id K L) ι (t : L ⊗[K] E)) = ι (Algebra.norm E (t : L ⊗[K] E))
-  rw [map_norm_eq_norm_map]
 
 theorem exists_norm_eq_of_mem_normSet [FiniteDimensional K L] {A : Type*} [CommRing A] [Algebra K A] {a : A}
     (ha : a ∈ Set.range (fun t : (L ⊗[K] A)ˣ => Algebra.norm A (t : L ⊗[K] A))) :

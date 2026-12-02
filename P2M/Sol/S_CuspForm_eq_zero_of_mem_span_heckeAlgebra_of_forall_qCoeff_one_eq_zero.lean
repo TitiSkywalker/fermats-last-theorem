@@ -160,16 +160,6 @@ def a1Pairing (N : ℕ) [NeZero N] : fullC N →ₗ[ℂ] S2 N →ₗ[ℂ] ℂ :=
 @[scoped simp] theorem a1Pairing_apply (T : fullC N) (f : S2 N) :
     a1Pairing N T f = qCoeff (⇑((T : Module.End ℂ (S2 N)) f)) 1 := rfl
 
-def a1PairingDual (N : ℕ) [NeZero N] : S2 N →ₗ[ℂ] Module.Dual ℂ (fullC N) := (a1Pairing N).flip
-
-theorem a1PairingDual_injective : Function.Injective (a1PairingDual N) := by
-  rw [injective_iff_map_eq_zero]
-  intro f hf
-  apply eq_zero_of_mem_formKer
-  intro T hT
-  have := congrArg (fun ψ : Module.Dual ℂ (fullC N) => ψ ⟨T, hT⟩) hf
-  simpa [a1PairingDual] using this
-
 theorem eq_zero_of_mem_fullC_of_forall_qCoeff_one_eq_zero {T : Module.End ℂ (S2 N)} (hT : T ∈ fullC N)
     (h : ∀ f : S2 N, qCoeff (⇑(T f)) 1 = 0) : T = 0 := by
   refine LinearMap.ext fun f => ?_
@@ -183,36 +173,6 @@ theorem eq_zero_of_mem_fullC_of_forall_qCoeff_one_eq_zero {T : Module.End ℂ (S
     rw [hcomm]
   rw [this]
   exact h (S f)
-
-theorem a1Pairing_injective : Function.Injective (a1Pairing N) := by
-  rw [injective_iff_map_eq_zero]
-  intro T hT
-  apply Subtype.ext
-  refine eq_zero_of_mem_fullC_of_forall_qCoeff_one_eq_zero T.2 fun f => ?_
-  have := congrArg (fun ψ : S2 N →ₗ[ℂ] ℂ => ψ f) hT
-  simpa using this
-
-theorem finrank_fullC_eq_finrank_cuspForm :
-    Module.finrank ℂ (fullC N) = Module.finrank ℂ (S2 N) := by
-  haveI := CuspForm.finiteDimensional_Gamma0 N 2
-  refine le_antisymm ?_ ?_
-  · have h1 : Module.finrank ℂ (fullC N) ≤ Module.finrank ℂ (Module.Dual ℂ (S2 N)) :=
-      LinearMap.finrank_le_finrank_of_injective a1Pairing_injective
-    rwa [Subspace.dual_finrank_eq] at h1
-  · have h2 : Module.finrank ℂ (S2 N) ≤ Module.finrank ℂ (Module.Dual ℂ (fullC N)) :=
-      LinearMap.finrank_le_finrank_of_injective a1PairingDual_injective
-    rwa [Subspace.dual_finrank_eq] at h2
-
-theorem a1PairingDual_surjective : Function.Surjective (a1PairingDual N) := by
-  haveI := CuspForm.finiteDimensional_Gamma0 N 2
-  have hdim : Module.finrank ℂ (S2 N) = Module.finrank ℂ (Module.Dual ℂ (fullC N)) := by
-    rw [Subspace.dual_finrank_eq, finrank_fullC_eq_finrank_cuspForm]
-  exact (LinearMap.injective_iff_surjective_of_finrank_eq_finrank hdim).mp a1PairingDual_injective
-
-theorem exists_realizing_form_of_dual (ψ : Module.Dual ℂ (fullC N)) :
-    ∃ f : S2 N, ∀ (T : Module.End ℂ (S2 N)) (hT : T ∈ fullC N), ψ ⟨T, hT⟩ = qCoeff (⇑(T f)) 1 := by
-  obtain ⟨f, hf⟩ := a1PairingDual_surjective ψ
-  exact ⟨f, fun T hT => by rw [← hf]; rfl⟩
 
 end P2mS17A1
 p2m_reactivate "P2MW.S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero.P2mS17A1.fullC P2MW.S_CuspForm_eq_zero_of_mem_span_heckeAlgebra_of_forall_qCoeff_one_eq_zero.P2mS17A1"

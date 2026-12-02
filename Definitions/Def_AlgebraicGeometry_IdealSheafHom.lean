@@ -16,12 +16,6 @@ def sres {U V : X.affineOpens} (h : V ≤ U) : Γ(X, U) →+* Γ(X, V) :=
 def sresTop (U : X.affineOpens) : Γ(X, ⊤) →+* Γ(X, U) :=
   (X.presheaf.map (homOfLE (le_top : (U : X.Opens) ≤ ⊤)).op).hom
 
-lemma sres_apply {U V : X.affineOpens} (h : V ≤ U) (s : Γ(X, U)) :
-    sres h s = (X.presheaf.map (homOfLE (show (V : X.Opens) ≤ U from h)).op).hom s := rfl
-
-lemma sresTop_apply (U : X.affineOpens) (s : Γ(X, ⊤)) :
-    sresTop U s = (X.presheaf.map (homOfLE (le_top : (U : X.Opens) ≤ ⊤)).op).hom s := rfl
-
 @[simp] lemma sres_sresTop {U V : X.affineOpens} (h : V ≤ U) (s : Γ(X, ⊤)) :
     sres h (sresTop U s) = sresTop V s := by
   show (X.presheaf.map _ ≫ X.presheaf.map _).hom s = _
@@ -178,9 +172,6 @@ def range (φ : IdealHom I J) : X.IdealSheafData where
 
 @[simp] lemma ideal_range (φ : IdealHom I J) (U : X.affineOpens) :
     φ.range.ideal U = LinearMap.range ((J.ideal U).subtype ∘ₗ φ.app U) := rfl
-
-lemma range_le (φ : IdealHom I J) : φ.range ≤ J := fun U => by
-  rintro _ ⟨x, rfl⟩; exact (φ.app U x).2
 
 end IdealHom
 

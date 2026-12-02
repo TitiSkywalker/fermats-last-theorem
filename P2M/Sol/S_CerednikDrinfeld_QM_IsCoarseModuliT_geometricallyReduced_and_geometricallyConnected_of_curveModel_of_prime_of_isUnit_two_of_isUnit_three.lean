@@ -50,9 +50,6 @@ namespace GenFibreTSol
 
 section Generic
 
-theorem irreducibleSpace_of_iso {X Y : Scheme.{0}} (e : X ≅ Y) [IrreducibleSpace ↑Y] : IrreducibleSpace ↑X :=
-  (Scheme.homeoOfIso e).irreducibleSpace_iff.2 ‹_›
-
 end Generic
 
 section Main

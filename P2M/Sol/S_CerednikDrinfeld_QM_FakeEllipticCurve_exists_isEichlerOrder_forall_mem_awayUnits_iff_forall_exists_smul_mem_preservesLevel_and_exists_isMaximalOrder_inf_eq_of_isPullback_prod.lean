@@ -55,88 +55,12 @@ noncomputable def epsE : (Matrix (Fin 2) (Fin 2) (ZMod N)) ≃ₗ[(ZMod N)] V :=
 
 @[scoped simp] theorem epsE_apply (a : (Matrix (Fin 2) (Fin 2) (ZMod N))) : epsE α v₀ hv₀ a = α a v₀ := rfl
 
-theorem epsE_mul (b a : (Matrix (Fin 2) (Fin 2) (ZMod N))) : epsE α v₀ hv₀ (b * a) = α b (epsE α v₀ hv₀ a) := by
-  simp [map_mul]
-
-theorem epsE_one : epsE α v₀ hv₀ 1 = v₀ := by simp
-
-noncomputable def cOf (β : Module.End (ZMod N) V) : (Matrix (Fin 2) (Fin 2) (ZMod N)) := (epsE α v₀ hv₀).symm (β v₀)
-
-theorem epsE_cOf (β : Module.End (ZMod N) V) : epsE α v₀ hv₀ (cOf α v₀ hv₀ β) = β v₀ := by
-  simp [cOf]
-
-theorem comm_apply_epsE (β : Module.End (ZMod N) V) (hβ : β ∈ Subalgebra.centralizer (ZMod N) (Set.range α)) (a : (Matrix (Fin 2) (Fin 2) (ZMod N))) :
-    β (epsE α v₀ hv₀ a) = epsE α v₀ hv₀ (a * cOf α v₀ hv₀ β) := by
-  have hcomm : α a * β = β * α a := (Subalgebra.mem_centralizer_iff (ZMod N)).mp hβ _ ⟨a, rfl⟩
-  rw [epsE_mul, epsE_cOf, epsE_apply, ← epsE_one α v₀ hv₀]
-  show (β * α a) (epsE α v₀ hv₀ 1) = (α a * β) (epsE α v₀ hv₀ 1)
-  rw [hcomm]
-
-theorem cOf_mul (β₁ β₂ : Module.End (ZMod N) V) (h₁ : β₁ ∈ Subalgebra.centralizer (ZMod N) (Set.range α))
-    (h₂ : β₂ ∈ Subalgebra.centralizer (ZMod N) (Set.range α)) :
-    cOf α v₀ hv₀ (β₁ * β₂) = cOf α v₀ hv₀ β₂ * cOf α v₀ hv₀ β₁ := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, Module.End.mul_apply, ← epsE_cOf α v₀ hv₀ β₂, comm_apply_epsE α v₀ hv₀ β₁ h₁]
-
-theorem cOf_one : cOf α v₀ hv₀ 1 = 1 := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, epsE_one]; rfl
-
-theorem cOf_add (β₁ β₂ : Module.End (ZMod N) V) :
-    cOf α v₀ hv₀ (β₁ + β₂) = cOf α v₀ hv₀ β₁ + cOf α v₀ hv₀ β₂ := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, map_add, epsE_cOf, epsE_cOf]; rfl
-
-theorem cOf_smul (r : (ZMod N)) (β : Module.End (ZMod N) V) :
-    cOf α v₀ hv₀ (r • β) = r • cOf α v₀ hv₀ β := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf, map_smul, epsE_cOf]; rfl
-
-noncomputable def βOf (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : Module.End (ZMod N) V :=
-  (epsE α v₀ hv₀).toLinearMap ∘ₗ (LinearMap.mulRight (ZMod N) c) ∘ₗ (epsE α v₀ hv₀).symm.toLinearMap
-
-theorem βOf_mem (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : βOf α v₀ hv₀ c ∈ Subalgebra.centralizer (ZMod N) (Set.range α) := by
-  rw [Subalgebra.mem_centralizer_iff]
-  rintro _ ⟨b, rfl⟩
-  apply LinearMap.ext; intro w
-  obtain ⟨a, rfl⟩ := (epsE α v₀ hv₀).surjective w
-  show α b (βOf α v₀ hv₀ c (epsE α v₀ hv₀ a)) = βOf α v₀ hv₀ c (α b (epsE α v₀ hv₀ a))
-  simp only [βOf, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap, LinearEquiv.symm_apply_apply,
-    LinearMap.mulRight_apply, ← epsE_mul, LinearEquiv.symm_apply_apply, mul_assoc]
-
-theorem cOf_βOf (c : (Matrix (Fin 2) (Fin 2) (ZMod N))) : cOf α v₀ hv₀ (βOf α v₀ hv₀ c) = c := by
-  apply (epsE α v₀ hv₀).injective
-  rw [epsE_cOf]
-  have h1 : (epsE α v₀ hv₀).symm v₀ = 1 := by rw [LinearEquiv.symm_apply_eq, epsE_one]
-  show epsE α v₀ hv₀ (LinearMap.mulRight (ZMod N) c ((epsE α v₀ hv₀).symm v₀)) = epsE α v₀ hv₀ c
-  rw [h1, LinearMap.mulRight_apply, one_mul]
-
-theorem cOf_injective (β₁ β₂ : Module.End (ZMod N) V) (h₁ : β₁ ∈ Subalgebra.centralizer (ZMod N) (Set.range α))
-    (h₂ : β₂ ∈ Subalgebra.centralizer (ZMod N) (Set.range α)) (h : cOf α v₀ hv₀ β₁ = cOf α v₀ hv₀ β₂) :
-    β₁ = β₂ := by
-  apply LinearMap.ext; intro w
-  obtain ⟨a, rfl⟩ := (epsE α v₀ hv₀).surjective w
-  rw [comm_apply_epsE α v₀ hv₀ β₁ h₁, comm_apply_epsE α v₀ hv₀ β₂ h₂, h]
-
 end Morita
 
 section MoritaCount
 
 variable {V : Type} [AddCommGroup V] [Module (ZMod N) V]
   (α : (Matrix (Fin 2) (Fin 2) (ZMod N)) →+* Module.End (ZMod N) V) (v₀ : V) (hv₀ : ∀ w : V, ∃! a : (Matrix (Fin 2) (Fin 2) (ZMod N)), w = α a v₀)
-
-include v₀ hv₀ in
-
-theorem card_centralizer :
-    Nat.card ↥(Subalgebra.centralizer (ZMod N) (Set.range α)) = N ^ 4 := by
-  classical
-  have hbij : Function.Bijective (fun β : ↥(Subalgebra.centralizer (ZMod N) (Set.range α)) => cOf α v₀ hv₀ β.1) := by
-    constructor
-    · intro β₁ β₂ h; exact Subtype.ext (cOf_injective α v₀ hv₀ _ _ β₁.2 β₂.2 h)
-    · intro c; exact ⟨⟨βOf α v₀ hv₀ c, βOf_mem α v₀ hv₀ c⟩, cOf_βOf α v₀ hv₀ c⟩
-  rw [Nat.card_congr (Equiv.ofBijective _ hbij), Nat.card_eq_fintype_card]
-  show Fintype.card (Fin 2 → Fin 2 → ZMod N) = N ^ 4
-  rw [Fintype.card_pi, Fin.prod_univ_two, Fintype.card_pi, Fin.prod_univ_two, ZMod.card]; ring
 
 end MoritaCount
 
@@ -208,18 +132,6 @@ theorem μ'_add (h₁ h₂ : ℍ[ℚ, c, d]) (hh₁ : h₁ ∈ O) (hh₂ : h₂ 
     μ' O μ (h₁ + h₂) = μ' O μ h₁ + μ' O μ h₂ := by
   rw [μ'_of_mem O μ _ (O.add_mem hh₁ hh₂), μ'_of_mem O μ _ hh₁, μ'_of_mem O μ _ hh₂, ← hμ_add]; rfl
 
-include hμ_add in
-theorem μ'_sum {ι : Type} (s : Finset ι) (f : ι → ℍ[ℚ, c, d]) (hf : ∀ i ∈ s, f i ∈ O) :
-    μ' O μ (∑ i ∈ s, f i) = ∑ i ∈ s, μ' O μ (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [μ'_zero O μ hμ_add]
-  | insert a s ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha,
-      μ'_add O μ hμ_add _ _ (hf a (Finset.mem_insert_self a s))
-        (O.sum_mem fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
 include hO hμ_mul in
 theorem μ'_mul (h₁ h₂ : ℍ[ℚ, c, d]) (hh₁ : h₁ ∈ O) (hh₂ : h₂ ∈ O) :
     μ' O μ (h₁ * h₂) = μ' O μ h₁ * μ' O μ h₂ := by
@@ -268,19 +180,6 @@ theorem blk_congr_zero (y : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) (h : ∀ i l,
     blk O μ y = 0 := by
   apply LinearMap.ext; intro w; funext i
   rw [blk_apply]; simp [h]
-
-theorem blk_eq_zero_iff (y : Matrix (Fin 2) (Fin 2) ℍ[ℚ, c, d]) :
-    blk O μ y = 0 ↔ ∀ i l, μ' O μ (y i l) = 0 := by
-  constructor
-  · intro h i l
-    ext p q
-
-    have := congrFun (congrFun (LinearMap.congr_fun h (fun l' q' => if l' = l ∧ q' = q then 1 else 0)) i) p
-    rw [blk_apply] at this
-    simp only [LinearMap.zero_apply, Pi.zero_apply, Fin.sum_univ_two, Matrix.mulVec, dotProduct,
-      Pi.add_apply] at this
-    fin_cases l <;> fin_cases q <;> simpa [Fin.sum_univ_two] using this
-  · exact blk_congr_zero O μ y
 
 end Blk2
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_exists_isEichlerOrder_forall_mem_awayUnits_iff_forall_exists_smul_mem_preservesLevel_and_exists_isMaximalOrder_inf_eq_of_isPullback_prod.LStabAsm"

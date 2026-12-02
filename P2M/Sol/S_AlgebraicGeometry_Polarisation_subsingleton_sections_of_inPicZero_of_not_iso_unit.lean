@@ -46,24 +46,6 @@ theorem exists_unit_hom_ne_zero_of_section {X : Scheme.{0}} (M : X.Modules) (s :
   rw [Scheme.Modules.Hom.zero_app]
   rfl
 
-theorem app_top_one_ne_zero {X : Scheme.{0}} {M : X.Modules} (φ : 𝟙_ X.Modules ⟶ M) (hφ : φ ≠ 0) :
-    (φ.app ⊤) (1 : Γ(X, ⊤)) ≠ 0 := by
-  intro h
-  apply hφ
-  apply M.unitHomEquiv.injective
-  apply PresheafOfModules.sections_ext
-  intro U
-  rw [SheafOfModules.unitHomEquiv_apply_coe, SheafOfModules.unitHomEquiv_apply_coe]
-  have hU : (1 : X.ringCatSheaf.val.obj U) =
-      (SheafOfModules.unit X.ringCatSheaf).val.map (homOfLE (le_top (a := U.unop))).op (1 : X.ringCatSheaf.val.obj (op ⊤)) :=
-    (PresheafOfModules.unit_map_one _ (homOfLE (le_top (a := U.unop))).op).symm
-  have h' : (φ.val.app (op ⊤)) (1 : X.ringCatSheaf.val.obj (op ⊤)) = 0 := h
-  have h'' : ((0 : 𝟙_ X.Modules ⟶ M).val.app (op ⊤)) (1 : X.ringCatSheaf.val.obj (op ⊤)) = 0 := by
-    show ((0 : 𝟙_ X.Modules ⟶ M).app ⊤) _ = 0
-    rw [Scheme.Modules.Hom.zero_app]; rfl
-  rw [hU, PresheafOfModules.naturality_apply, PresheafOfModules.naturality_apply]
-  exact congrArg (fun y => (M.val.map (homOfLE (le_top (a := U.unop))).op) y) (h'.trans h''.symm)
-
 theorem negMor_comp_negMor {k : Type} [Field k] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.of k)) (L : RelativeGroupLaw k f) :
     negMor f L ≫ negMor f L = 𝟙 A := by
   letI := L.pointGroup f

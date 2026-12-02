@@ -78,15 +78,6 @@ noncomputable def glTransport :
     exact (transportEquiv K L).symm_apply_apply (g.val i j)
   map_mul' := map_mul _
 
-theorem glTransport_apply (g : GL (Fin 2) (AdeleRing (𝓞 L) L)) :
-    glTransport K L g = Matrix.GeneralLinearGroup.map (transportEquiv K L).symm.toRingHom g := rfl
-
-theorem coe_glTransport :
-    ⇑(glTransport K L) = ⇑(Matrix.GeneralLinearGroup.map (transportEquiv K L).symm.toRingHom) := rfl
-
-theorem glTransport_symm_apply (g : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
-    (glTransport K L).symm g = Matrix.GeneralLinearGroup.map (transportEquiv K L).toRingHom g := rfl
-
 theorem continuous_generalLinearGroup_map {A B : Type*} [CommRing A] [CommRing B]
     [TopologicalSpace A] [TopologicalSpace B] (f : A →+* B) (hf : Continuous f) :
     Continuous (Matrix.GeneralLinearGroup.map (n := Fin 2) f) := by

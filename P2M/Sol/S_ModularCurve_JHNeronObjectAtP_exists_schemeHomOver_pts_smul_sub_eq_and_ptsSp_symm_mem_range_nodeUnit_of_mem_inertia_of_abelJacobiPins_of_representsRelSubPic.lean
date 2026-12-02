@@ -652,11 +652,6 @@ theorem toFibrePt_mul (a b : SchemeHomOver ι f) :
   rw [RelativeGroupLaw.baseChangePointToBase_ofBase, RelativeGroupLaw.baseChangePointToBase_ofBase,
     overId_eq_comp, overId_eq_comp, overId_eq_comp, L.mul_natural]
 
-theorem toFibrePt_one : toFibrePt (L.one ι) = (L.baseChange ι).one (𝟙 _) := by
-  rw [RelativeGroupLaw.baseChange_one]
-  change RelativeGroupLaw.baseChangePointOfBase ι (overId (L.one ι)) = _
-  rw [overId_eq_comp, L.one_natural]
-
 end generic
 
 variable {p M H hpM hpM2 hHp hj 𝔛 A hA ρ hρ Λ}
@@ -730,9 +725,6 @@ theorem good_neg {d : JH M H} (h : d ∈ good O) : -d ∈ good O := by
     rw [GoodReductionJacobian.schemeHomOverComp_coe, comp_barPt_eq_pts O hs] at h
     rw [pts_neg O, ← h]
   · rw [inv_natural, e, ptsSp_neg O]
-
-theorem good_sub {d₁ d₂ : JH M H} (h₁ : d₁ ∈ good O) (h₂ : d₂ ∈ good O) : d₁ - d₂ ∈ good O := by
-  rw [sub_eq_add_neg]; exact good_add O h₁ (good_neg O h₂)
 
 def goodSubgroup : AddSubgroup (JH M H) where
   carrier := good O

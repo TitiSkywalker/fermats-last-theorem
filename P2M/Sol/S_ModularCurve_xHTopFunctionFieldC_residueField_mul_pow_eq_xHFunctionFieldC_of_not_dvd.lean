@@ -43,9 +43,6 @@ abbrev Gam' : Subgroup SL(2, ℤ) := CohCarrier.GammaH M H ⊓ Gamma0 (M * t)
 
 abbrev Hpm : Subgroup (ZMod M)ˣ := H ⊔ Subgroup.zpowers (-1)
 
-omit [NeZero M] in
-theorem Gam'_le : Gam' M H t ≤ Gam M H := inf_le_left
-
 scoped instance : (Gam M H).FiniteIndex := Subgroup.finiteIndex_of_le (Gamma1_le_GammaH M H)
 
 scoped instance [NeZero t] : (Gam' M H t).FiniteIndex := by
@@ -420,12 +417,6 @@ theorem charP_residueField (q : ℕ) [Fact q.Prime] (A : ValuationSubring ℚ̄)
   exact hq
 
 variable (L : Type*) [Field L] [Algebra ℚ L]
-
-theorem laurentBaseChange_mono {F₀ F₁ : IntermediateField ℚ (LaurentSeries ℚ)} (h : F₀ ≤ F₁) :
-    laurentBaseChange L F₀ ≤ laurentBaseChange L F₁ := by
-  rw [laurentBaseChange, IntermediateField.adjoin_le_iff]
-  rintro _ ⟨y, hy, rfl⟩
-  exact coeffEmb_mem_laurentBaseChange L (h hy)
 
 theorem jqModC_mem_laurentBaseChange (Γ : Subgroup SL(2, ℤ)) :
     jqModC L ∈ laurentBaseChange L (qExpFunctionFieldC ℚ Γ) := by

@@ -41,62 +41,9 @@ p2m_open_scoped "Polynomial.Bivariate P2MW.S_WeierstrassCurve_Affine_algHom_ext_
 
 variable {F : Type*} [Field F] {W : Affine F}
 
-theorem S13_ofHeightOneSpectrum_injective {R : Type*} [CommRing R] [IsDedekindDomain R]
-    [Algebra R W.FunctionField] [IsFractionRing R W.FunctionField] [Algebra F R]
-    [IsScalarTower F R W.FunctionField] :
-    Function.Injective (AlgebraicCurve.Place.ofHeightOneSpectrum (K := F) (R := R) (F := W.FunctionField)) := by
-  intro w₁ w₂ h
-  refine HeightOneSpectrum.eq_of_valuation_isEquiv_valuation (K := W.FunctionField) ?_
-  rw [Valuation.isEquiv_iff_valuationSubring]
-  exact congrArg AlgebraicCurve.Place.toValuationSubring h
-
 namespace CoordinateRing
 p2m_export "WeierstrassCurve.Affine.CoordinateRing" "XYIdeal quotientXYIdealEquiv YClass mk map XClass isDedekindDomain exists_eq_XYIdeal XYIdeal_isMaximal XYIdeal_ne_bot"
 p2m_open "WeierstrassCurve.Affine.CoordinateRing~evalAt"
-
-theorem algebraMap_eq_mk_C_C (a : F) :
-    algebraMap F W.CoordinateRing a = CoordinateRing.mk W (C (C a)) := by
-  rw [AdjoinRoot.algebraMap_eq', RingHom.comp_apply, Polynomial.algebraMap_apply,
-    Algebra.algebraMap_self_apply]
-  rfl
-
-theorem eq_of_XYIdeal_eq {x₁ y₁ x₂ y₂ : F} (h₂ : W.Equation x₂ y₂)
-    (h : XYIdeal W x₁ (C y₁) = XYIdeal W x₂ (C y₂)) : x₁ = x₂ ∧ y₁ = y₂ := by
-  have hne : XYIdeal W x₂ (C y₂) ≠ ⊤ := (XYIdeal_isMaximal h₂).ne_top
-  have hX₁ : XClass W x₁ ∈ XYIdeal W x₂ (C y₂) :=
-    h ▸ Ideal.subset_span (Set.mem_insert _ _)
-  have hX₂ : XClass W x₂ ∈ XYIdeal W x₂ (C y₂) := Ideal.subset_span (Set.mem_insert _ _)
-  have hY₁ : YClass W (C y₁) ∈ XYIdeal W x₂ (C y₂) :=
-    h ▸ Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
-  have hY₂ : YClass W (C y₂) ∈ XYIdeal W x₂ (C y₂) :=
-    Ideal.subset_span (Set.mem_insert_of_mem _ rfl)
-  constructor
-  · by_contra hx
-    apply hne
-    have hsub : XClass W x₁ - XClass W x₂ = algebraMap F W.CoordinateRing (x₂ - x₁) := by
-      rw [XClass, XClass, ← map_sub, algebraMap_eq_mk_C_C]
-      congr 1
-      rw [← map_sub]
-      congr 1
-      rw [map_sub]
-      ring
-    have hmem := (XYIdeal W x₂ (C y₂)).sub_mem hX₁ hX₂
-    rw [hsub] at hmem
-    exact Ideal.eq_top_of_isUnit_mem _ hmem
-      ((isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr fun hxy => hx hxy.symm)).map
-        (algebraMap F W.CoordinateRing))
-  · by_contra hy
-    apply hne
-    have hsub : YClass W (C y₁) - YClass W (C y₂) = algebraMap F W.CoordinateRing (y₂ - y₁) := by
-      rw [YClass, YClass, ← map_sub, algebraMap_eq_mk_C_C]
-      congr 1
-      simp only [map_sub]
-      ring
-    have hmem := (XYIdeal W x₂ (C y₂)).sub_mem hY₁ hY₂
-    rw [hsub] at hmem
-    exact Ideal.eq_top_of_isUnit_mem _ hmem
-      ((isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr fun hxy => hy hxy.symm)).map
-        (algebraMap F W.CoordinateRing))
 
 def heightOneSpectrumOfEquation {x y : F} (h : W.Equation x y) :
     HeightOneSpectrum W.CoordinateRing where
@@ -107,15 +54,6 @@ def heightOneSpectrumOfEquation {x y : F} (h : W.Equation x y) :
 @[scoped simp]
 theorem heightOneSpectrumOfEquation_asIdeal {x y : F} (h : W.Equation x y) :
     (heightOneSpectrumOfEquation h).asIdeal = XYIdeal W x (C y) := rfl
-
-theorem exists_sub_algebraMap_mem {x y : F} (h : W.Equation x y) (r : W.CoordinateRing) :
-    ∃ c : F, r - algebraMap F W.CoordinateRing c ∈ XYIdeal W x (C y) := by
-  set e := quotientXYIdealEquiv (W' := W) (x := x) (y := C y) h
-  refine ⟨e (Ideal.Quotient.mk _ r), ?_⟩
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, sub_eq_zero]
-  apply e.injective
-  rw [← Ideal.Quotient.algebraMap_eq, ← IsScalarTower.algebraMap_apply, AlgEquiv.commutes,
-    Algebra.algebraMap_self_apply]
 
 end CoordinateRing
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.CoordinateRing"
@@ -148,103 +86,11 @@ theorem IsFinitePlace.centre_isPrime {v : AlgebraicCurve.Place F W.FunctionField
     (hv : IsFinitePlace v) : hv.centre.IsPrime :=
   Ideal.IsPrime.comap _
 
-theorem IsFinitePlace.inv_mem {v : AlgebraicCurve.Place F W.FunctionField}
-    (hv : IsFinitePlace v) {r : W.CoordinateRing} (hr : r ∉ hv.centre) :
-    (algebraMap W.CoordinateRing W.FunctionField r)⁻¹ ∈ v.toValuationSubring := by
-  have hunit : IsUnit (hv.ringHom r) := by
-    rw [IsFinitePlace.centre, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal,
-      mem_nonunits_iff, not_not] at hr
-    exact hr
-  obtain ⟨t, ht⟩ := hunit.exists_right_inv
-  have ht' : algebraMap W.CoordinateRing W.FunctionField r * (t : W.FunctionField) = 1 := by
-    have := congrArg (fun a : v.toValuationSubring => (a : W.FunctionField)) ht
-    simpa using this
-  rw [inv_eq_of_mul_eq_one_right ht']
-  exact t.2
-
-theorem IsFinitePlace.centre_ne_bot {v : AlgebraicCurve.Place F W.FunctionField}
-    (hv : IsFinitePlace v) : hv.centre ≠ ⊥ := by
-  intro hbot
-  apply v.ne_top'
-  rw [eq_top_iff]
-  rintro z -
-  obtain ⟨r, s, hs, hz⟩ := IsFractionRing.div_surjective (A := W.CoordinateRing) z
-  have hs0 : s ∉ hv.centre := by
-    rw [hbot, Ideal.mem_bot]
-    exact fun h => nonZeroDivisors.ne_zero hs h
-  rw [← hz, div_eq_mul_inv]
-  exact mul_mem (hv r) (hv.inv_mem hs0)
-
 variable [IsDedekindDomain W.CoordinateRing]
 
 def placeOfEquation {x y : F} (h : W.Equation x y) :
     AlgebraicCurve.Place F W.FunctionField :=
   AlgebraicCurve.Place.ofHeightOneSpectrum (heightOneSpectrumOfEquation h)
-
-theorem placeOfEquation_injective {x₁ y₁ x₂ y₂ : F} (h₁ : W.Equation x₁ y₁)
-    (h₂ : W.Equation x₂ y₂) (h : placeOfEquation h₁ = placeOfEquation h₂) :
-    x₁ = x₂ ∧ y₁ = y₂ :=
-  eq_of_XYIdeal_eq h₂
-    (congrArg HeightOneSpectrum.asIdeal (S13_ofHeightOneSpectrum_injective h))
-
-theorem isFinitePlace_placeOfEquation {x y : F} (h : W.Equation x y) :
-    IsFinitePlace (placeOfEquation h) := fun r =>
-  (heightOneSpectrumOfEquation h).valuation_le_one r
-
-theorem isFinitePlace_iff_exists_placeOfEquation [IsAlgClosed F]
-    (v : AlgebraicCurve.Place F W.FunctionField) :
-    IsFinitePlace v ↔ ∃ (x y : F) (h : W.Equation x y), v = placeOfEquation h := by
-  constructor
-  · intro hv
-
-    haveI := hv.centre_isPrime
-    have hmax : hv.centre.IsMaximal := Ideal.IsPrime.isMaximal hv.centre_isPrime hv.centre_ne_bot
-    obtain ⟨x, y, hxy, hXY⟩ :=
-      CoordinateRing.exists_eq_XYIdeal (W := W) (P := hv.centre) hv.centre_ne_bot
-    refine ⟨x, y, hxy, ?_⟩
-
-    set w : HeightOneSpectrum W.CoordinateRing := heightOneSpectrumOfEquation hxy with hw
-    set A : ValuationSubring W.FunctionField :=
-      HeightOneSpectrum.valuationSubringAtPrime W.FunctionField w with hA
-    haveI hAded : IsDedekindDomain A := by rw [hA]; infer_instance
-    have hle : A ≤ v.toValuationSubring := by
-      intro z hz
-      rw [hA] at hz
-      obtain ⟨r, s, hs, rfl⟩ := hz
-      have hs' : s ∉ hv.centre := by
-        intro hmem
-        rw [hXY] at hmem
-        exact hs hmem
-      exact mul_mem (hv r) (hv.inv_mem hs')
-
-    have hSP : A.ofPrime (A.idealOfLE v.toValuationSubring hle) = v.toValuationSubring :=
-      ValuationSubring.ofPrime_idealOfLE A v.toValuationSubring hle
-    rcases eq_or_ne (A.idealOfLE v.toValuationSubring hle) ⊥ with hP | hP
-    ·
-      exfalso
-      apply v.ne_top'
-      have h2 : A.ofPrime ⊥ ≤ A.ofPrime (A.idealOfLE v.toValuationSubring hle) :=
-        ValuationSubring.ofPrime_le_of_le (h := hP.le)
-      rw [ValuationSubring.ofPrime_bot] at h2
-      exact top_le_iff.mp (le_trans h2 hSP.le)
-    ·
-      have hPmax : (A.idealOfLE v.toValuationSubring hle).IsMaximal :=
-        Ideal.IsPrime.isMaximal inferInstance hP
-      have hPeq : A.idealOfLE v.toValuationSubring hle = IsLocalRing.maximalIdeal A :=
-        IsLocalRing.eq_maximalIdeal hPmax
-      have h3 : A.ofPrime (A.idealOfLE v.toValuationSubring hle)
-          = A.ofPrime (IsLocalRing.maximalIdeal A) :=
-        le_antisymm (ValuationSubring.ofPrime_le_of_le (h := hPeq.ge))
-          (ValuationSubring.ofPrime_le_of_le (h := hPeq.le))
-      rw [ValuationSubring.ofPrime_top] at h3
-      have hAv : A = v.toValuationSubring := h3.symm.trans hSP
-      refine (AlgebraicCurve.Place.ext ?_).symm
-      show (AlgebraicCurve.Place.ofHeightOneSpectrum w).toValuationSubring = v.toValuationSubring
-      rw [AlgebraicCurve.Place.ofHeightOneSpectrum_toValuationSubring,
-        ← HeightOneSpectrum.valuationSubringAtPrime_eq_valuationSubring]
-      exact hAv
-  · rintro ⟨x, y, h, rfl⟩
-    exact isFinitePlace_placeOfEquation h
 
 scoped instance S13_instIsDedekindDomainCoordinateRing [IsAlgClosed F] [W.IsElliptic] :
     IsDedekindDomain W.CoordinateRing :=
@@ -263,39 +109,14 @@ namespace InfinitePlace
 
 def place : AlgebraicCurve.Place F W.FunctionField := placeOfPoint (0 : W.Point)
 
-theorem deg_eq_one : (place : AlgebraicCurve.Place F W.FunctionField).deg = 1 :=
-  deg_placeOfPoint (W := W) 0
-
-theorem not_isFinitePlace [IsAlgClosed F] [W.IsElliptic] :
-    ¬ IsFinitePlace (place : AlgebraicCurve.Place F W.FunctionField) := fun h =>
-  algebraMap_mk_C_X_notMem_toValuationSubring_placeOfPoint_zero (W := W) (h _)
-
-theorem eq_of_not_isFinitePlace [IsDedekindDomain W.CoordinateRing]
-    (v : AlgebraicCurve.Place F W.FunctionField) (hv : ¬ IsFinitePlace v) :
-    v = place := by
-  obtain ⟨P, rfl⟩ : ∃ P : W.Point, placeOfPoint P = v :=
-    ⟨(pointEquivPlace (W := W)).symm v, (pointEquivPlace (W := W)).apply_symm_apply v⟩
-  cases P with
-  | zero => rfl
-  | some x y h =>
-      exact absurd (placeOfPoint_some (W := W) h ▸ isFinitePlace_placeOfEquation h.left) hv
-
 end InfinitePlace
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.IsFinitePlace"
 
 @[scoped simp]
 theorem placeOfPoint_zero : placeOfPoint (.zero : W.Point) = InfinitePlace.place := rfl
 
-theorem placeOfPoint_zero' : placeOfPoint (0 : W.Point) = InfinitePlace.place := rfl
-
 theorem placeOfPoint_injective : Function.Injective (placeOfPoint (W := W)) :=
   (pointEquivPlace (W := W)).injective
-
-theorem placeOfPoint_surjective (_hΔ : W.Δ ≠ 0) : Function.Surjective (placeOfPoint (W := W)) :=
-  (pointEquivPlace (W := W)).surjective
-
-theorem placeOfPoint_surjective' : Function.Surjective (placeOfPoint (W := W)) :=
-  (pointEquivPlace (W := W)).surjective
 
 end CentredGate
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.IsFinitePlace"
@@ -351,19 +172,6 @@ p2m_export "WeierstrassCurve.Affine.IsogenyEndDatum" "normFormulaAlong_auto"
 private def _root_.WeierstrassCurve.Affine.IsogenyEndDatum.pointEnd' (D : IsogenyEndDatum W) : AddMonoid.End W.Point := D.pointEnd D.normFormulaAlong_auto
 
 p2m_export "WeierstrassCurve.Affine.IsogenyEndDatum" "pointEnd'"
-theorem pointEnd_eq_pointEnd' (D : IsogenyEndDatum W) (hN : NormFormulaAlong F D.ι D.hfin) :
-    D.pointEnd hN = D.pointEnd' := rfl
-
-theorem pointEnd'_apply (D : IsogenyEndDatum W) (P : W.Point) :
-    D.pointEnd' P = genusOnePic0Equiv W
-      (Pic0.pushforwardAlongHom D.ι D.hι D.hfin D.normFormulaAlong_auto (pointClass P)) :=
-  pointEnd_apply D _ P
-
-theorem pointEnd'_eq_of_seam (D : IsogenyEndDatum W) (g : W.Point → W.Point) (hg0 : g 0 = 0)
-    (hg : ∀ P, (placeOfPoint P).restrictAlong D.ι D.hι = placeOfPoint (g P)) (P : W.Point) :
-    D.pointEnd' P = g P :=
-  pointEnd_eq_of_seam D _ g hg0 hg P
-
 end IsogenyEndDatum
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine"
 
@@ -532,29 +340,6 @@ p2m_open "AlgebraicCurve.Place~ord_nonneg_of_mem~mem_of_ord_nonneg"
 section SinglePlace
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
-
-theorem mem_of_ord_nonneg {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) :
-    f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
 
 end SinglePlace
 p2m_reactivate "P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.CoordinateRing P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine.IsFinitePlace P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_Affine_algHom_ext_of_forall_restrictAlong_placeOfPoint_eq.WeierstrassCurve.Affine"

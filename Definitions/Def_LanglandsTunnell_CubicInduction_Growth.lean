@@ -62,9 +62,6 @@ variable (F : Type) [Field F] [NumberField F]
 def IsModerateGrowth3 (Φ : AdelicGL 3 (𝓞 F) F → ℂ) : Prop :=
   AutomorphicForm.IsSlowlyIncreasingOn Set.univ (gauge3 F) Φ
 
-theorem isModerateGrowth3_zero : IsModerateGrowth3 F (fun _ => (0 : ℂ)) :=
-  AutomorphicForm.isSlowlyIncreasingOn_of_bounded (C := 0) fun _ _ => by simp
-
 theorem isModerateGrowth3_of_bounded {Φ : AdelicGL 3 (𝓞 F) F → ℂ} {C : ℝ} (hC : ∀ g, ‖Φ g‖ ≤ C) :
     IsModerateGrowth3 F Φ :=
   AutomorphicForm.isSlowlyIncreasingOn_of_bounded fun g _ => hC g

@@ -74,11 +74,6 @@ def gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) : Idx N → ℍ → ℂ 
 
 def ds (s : ℕ) (v : Fin 2 → ZMod N) : Fin 2 → ZMod N := ![v 0, (s : ZMod N) * v 1]
 
-theorem gen_id_eq : gen N id = fun o : Idx N => o.elim jf fun v => fricke N v.1 := rfl
-
-theorem gen_ds_eq (s : ℕ) :
-    gen N (ds N s) = fun o : Idx N => o.elim jf fun v => fricke N ![v.1 0, (s : ZMod N) * v.1 1] := rfl
-
 section Cyclo
 
 variable [NeZero N]
@@ -511,10 +506,6 @@ def ev (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ψ : kN N →+* ℂ) (R 
   MvPolynomial.aeval (gen N t) (MvPolynomial.map ψ R)
 
 abbrev ev₀ (R : MvPolynomial (Idx N) (kN N)) : ℍ → ℂ := ev id (algebraMap (kN N) ℂ) R
-
-theorem ev_mul (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ψ : kN N →+* ℂ) (R S : MvPolynomial (Idx N) (kN N)) :
-    ev t ψ (R * S) = ev t ψ R * ev t ψ S := by
-  simp [ev]
 
 theorem mdifferentiable_gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ht : ∀ v, v ≠ 0 → t v ≠ 0)
     (o : Idx N) : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (gen N t o) := by

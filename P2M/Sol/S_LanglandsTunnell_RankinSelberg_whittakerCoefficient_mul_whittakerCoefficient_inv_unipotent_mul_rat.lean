@@ -61,10 +61,6 @@ def boxMeasure : Measure (AdeleRing (𝓞 ℚ) ℚ) :=
 scoped instance isProbabilityMeasure_boxMeasure : IsProbabilityMeasure boxMeasure :=
   isProbabilityMeasure_cond_adelicBox ℚ
 
-theorem productionPinsOf_ν_eq_boxMeasure (D : Set (AdelicGL2 (𝓞 ℚ) ℚ))
-    (U : Ideal (𝓞 ℚ) → Subgroup (AdelicGL2 (𝓞 ℚ) ℚ)) (gen : HeightOneSpectrum (𝓞 ℚ) → AdelicGL2 (𝓞 ℚ) ℚ) :
-    (productionPinsOf ℚ D U gen (adelicBox ℚ)).ν = boxMeasure := rfl
-
 scoped instance countable_principalSubgroup : Countable (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ) := by
   have : (AdeleRing.principalSubgroup (𝓞 ℚ) ℚ : Set (AdeleRing (𝓞 ℚ) ℚ))
       = Set.range (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)) := by
@@ -79,10 +75,6 @@ theorem integral_boxMeasure_eq_smul {E : Type*} [NormedAddCommGroup E] [NormedSp
       = ((NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ (adelicBox ℚ))⁻¹).toReal •
           ∫ u in adelicBox ℚ, f u ∂(NumberField.AdelicHaar.adelicAddHaar (𝓞 ℚ) ℚ) := by
   rw [boxMeasure, ProbabilityTheory.cond, integral_smul_measure]
-
-theorem ae_mem_adelicBox_boxMeasure : ∀ᵐ u ∂boxMeasure, u ∈ adelicBox ℚ := by
-  rw [boxMeasure, ProbabilityTheory.cond]
-  exact Measure.ae_smul_measure (ae_restrict_mem (measurableSet_adelicBox ℚ)) _
 
 theorem integral_boxMeasure_comp_add {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (H : AdeleRing (𝓞 ℚ) ℚ → E)

@@ -26,10 +26,6 @@ noncomputable def N (U : P.Opens) : Submodule A (G.obj U) where
     rw [Set.mem_setOf_eq] at hx
     rw [map_smul]; exact Submodule.smul_mem _ a (hx W hW)
 
-theorem mem_N {U : P.Opens} {x : G.obj U} :
-    x ∈ N h U ↔ ∀ (W : P.affineOpens) (hW : W.1 ≤ U), G.res hW x ∈ LinearMap.range (h.app W) :=
-  Iff.rfl
-
 theorem range_smul_mem (W : P.affineOpens) (a : Γ(P, W.1)) {y : G.obj W.1}
     (hy : y ∈ LinearMap.range (h.app W)) : a • y ∈ LinearMap.range (h.app W) := by
   obtain ⟨s, rfl⟩ := hy
@@ -77,22 +73,10 @@ noncomputable def Q : OModulePresheaf q where
   res_comp {U U' U''} hle hle' := LinearMap.ext fun z => z.inductionOn' fun x =>
     congrArg Submodule.Quotient.mk (LinearMap.congr_fun (G.res_comp hle hle') x)
 
-theorem Q_obj (U : P.Opens) : (Q h).obj U = (G.obj U ⧸ N h U) := rfl
-
-theorem Q_res_mk {U U' : P.Opens} (hle : U ≤ U') (x : G.obj U') :
-    (Q h).res hle (Submodule.Quotient.mk x) = Submodule.Quotient.mk (G.res hle x) := rfl
-
-theorem Q_smul_mk (U : P.Opens) (a : Γ(P, U)) (x : G.obj U) :
-    (a • (show (Q h).obj U from Submodule.Quotient.mk x))
-      = (show (Q h).obj U from Submodule.Quotient.mk (a • x)) := rfl
-
 noncomputable def ρ : AffHom G (Q h) where
   app U := (N h U.1).mkQ
   app_smul _ _ _ := rfl
   naturality _ := rfl
-
-theorem ρ_app (U : P.affineOpens) (x : G.obj U.1) :
-    (ρ h).app U x = (show (Q h).obj U.1 from Submodule.Quotient.mk x) := rfl
 
 theorem ρ_surjective (U : P.affineOpens) : Function.Surjective ((ρ h).app U) :=
   Submodule.mkQ_surjective _

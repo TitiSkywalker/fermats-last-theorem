@@ -39,55 +39,16 @@ private def _root_.AlgebraicGeometry.OModulePresheaf.rest {i : ℕ} (c : F.cocha
   F.res h (c t)
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "rest"
-omit F in
-theorem urest_congr {i : ℕ} (α : (unit π).cochain K i) {t t' : K.Idx i} (e : t = t') {U : V.Opens}
-    (h : U ≤ K.inter t) (h' : U ≤ K.inter t') : urest K α t h = urest K α t' h' := by
-  subst e; rfl
-
-theorem rest_congr {i : ℕ} (c : F.cochain K i) {t t' : K.Idx i} (e : t = t') {U : V.Opens}
-    (h : U ≤ K.inter t) (h' : U ≤ K.inter t') : F.rest K c t h = F.rest K c t' h' := by
-  subst e; rfl
-
-omit F in
-theorem urest_self {i : ℕ} (α : (unit π).cochain K i) (t : K.Idx i) (h : K.inter t ≤ K.inter t) :
-    urest K α t h = α t :=
-  (unit π).res_refl_apply (K.inter t) (α t)
-
-theorem rest_self {i : ℕ} (c : F.cochain K i) (t : K.Idx i) (h : K.inter t ≤ K.inter t) :
-    F.rest K c t h = c t :=
-  F.res_refl_apply (K.inter t) (c t)
-
-omit F in
-theorem map_urest {i : ℕ} (α : (unit π).cochain K i) (t : K.Idx i) {U U' : V.Opens} (h : U' ≤ K.inter t)
-    (h' : U ≤ U') : (V.presheaf.map (homOfLE h').op).hom (urest K α t h) = urest K α t (h'.trans h) :=
-  (unit π).res_res h' h (α t)
-
 private theorem _root_.AlgebraicGeometry.OModulePresheaf.res_rest {i : ℕ} (c : F.cochain K i) (t : K.Idx i) {U U' : V.Opens} (h : U' ≤ K.inter t)
     (h' : U ≤ U') : F.res h' (F.rest K c t h) = F.rest K c t (h'.trans h) :=
   F.res_res h' h (c t)
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "res_rest"
-omit F in
-theorem unit_rest_eq_urest {i : ℕ} (α : (unit π).cochain K i) (t : K.Idx i) {U : V.Opens} (h : U ≤ K.inter t) :
-    (unit π).rest K α t h = urest K α t h := rfl
-
-theorem res_urest_smul {U U' : V.Opens} (h' : U ≤ U') (x : Γ(V, U')) (m : F.obj U') :
-    F.res h' (x • m) = (V.presheaf.map (homOfLE h').op).hom x • F.res h' m :=
-  F.res_smul h' x m
-
 theorem cup_apply_rest (a b n : ℕ) (h : a + b = n) (α : (unit π).cochain K a) (β : F.cochain K b)
     (s : K.Idx n) :
     F.cup K a b n h α β s
       = urest K α (K.frontFace a b n h s) (K.inter_le_inter_frontFace a b n h s)
           • F.rest K β (K.backFace a b n h s) (K.inter_le_inter_backFace a b n h s) := rfl
-
-theorem rest_cup (a b n : ℕ) (h : a + b = n) (α : (unit π).cochain K a) (β : F.cochain K b)
-    (t : K.Idx n) {U : V.Opens} (h' : U ≤ K.inter t) :
-    F.rest K (F.cup K a b n h α β) t h'
-      = urest K α (K.frontFace a b n h t) (h'.trans (K.inter_le_inter_frontFace a b n h t))
-          • F.rest K β (K.backFace a b n h t) (h'.trans (K.inter_le_inter_backFace a b n h t)) := by
-  show F.res h' (F.cup K a b n h α β t) = _
-  rw [cup_apply_rest, res_urest_smul, map_urest, res_rest]
 
 private theorem _root_.AlgebraicGeometry.OModulePresheaf.rest_d {i : ℕ} (c : F.cochain K i) (t : K.Idx (i + 1)) {U : V.Opens} (h' : U ≤ K.inter t) :
     F.rest K (F.d K i c) t h'
@@ -98,12 +59,6 @@ private theorem _root_.AlgebraicGeometry.OModulePresheaf.rest_d {i : ℕ} (c : F
   rw [map_zsmul]; exact congrArg _ (F.res_rest K c _ _ h')
 
 p2m_export "AlgebraicGeometry.OModulePresheaf" "rest_d"
-omit F in
-theorem urest_d {i : ℕ} (α : (unit π).cochain K i) (t : K.Idx (i + 1)) {U : V.Opens} (h' : U ≤ K.inter t) :
-    urest K ((unit π).d K i α) t h'
-      = ∑ j : Fin (i + 2), ((-1 : ℤ) ^ (j : ℕ)) • urest K α (K.face t j) (h'.trans (K.inter_le_inter_face t j)) :=
-  (unit π).rest_d K α t h'
-
 omit F in
 theorem urest_one (t : K.Idx 0) {U : V.Opens} (h : U ≤ K.inter t) :
     urest (π := π) K (fun s => (1 : Γ(V, K.inter s))) t h = 1 :=
@@ -172,10 +127,6 @@ theorem cup_zero_left (β : F.cochain K b) : F.cup K a b n h 0 β = 0 := by
 theorem cup_zero_right (α : (unit π).cochain K a) : F.cup K a b n h α 0 = 0 := by
   rw [← cupₗ_apply, map_zero]
 
-theorem cup_zsmul_left (z : ℤ) (α : (unit π).cochain K a) (β : F.cochain K b) :
-    F.cup K a b n h (z • α) β = z • F.cup K a b n h α β := by
-  simp only [← cupₗ_apply, map_zsmul, LinearMap.smul_apply]
-
 end Bilinear
 
 end OModulePresheaf
@@ -186,11 +137,6 @@ p2m_open "AlgebraicGeometry.OModulePresheaf"
 
 variable {R : Type u} [CommRing R] {V : Scheme.{u}} {π : V ⟶ Spec (.of R)}
 variable (F : OModulePresheaf π) (K : V.OrderedAffineCover)
-
-omit F in
-theorem unit_res_one {U U' : V.Opens} (h : U ≤ U') :
-    (unit π).res h (show (unit π).obj U' from (1 : Γ(V, U'))) = (show (unit π).obj U from (1 : Γ(V, U))) :=
-  map_one (V.presheaf.map (homOfLE h).op).hom
 
 omit F in
 theorem d_unitOne : (unit π).d K 0 (fun s => (1 : Γ(V, K.inter s))) = 0 := by
@@ -241,9 +187,6 @@ def cupZ (a b n : ℕ) (h : a + b = n) : Z π K a →ₗ[R] Z π K b →ₗ[R] Z
     (fun r α β => Subtype.ext ((unit π).cup_smul_left K a b n h r α.1 β.1))
     (fun α β β' => Subtype.ext ((unit π).cup_add_right K a b n h α.1 β.1 β'.1))
     (fun r α β => Subtype.ext ((unit π).cup_smul_right K a b n h r α.1 β.1))
-
-theorem cupZ_apply_coe (a b n : ℕ) (h : a + b = n) (α : Z π K a) (β : Z π K b) :
-    (cupZ π K a b n h α β : (unit π).cochain K n) = (unit π).cup K a b n h α.1 β.1 := rfl
 
 theorem cupZ_mem_B_right (a b n : ℕ) (h : a + b = n) (α : Z π K a) (β : Z π K b) (hβ : β ∈ B π K b) :
     cupZ π K a b n h α β ∈ B π K n := by

@@ -20,10 +20,6 @@ universe u v w
 
 variable {K : Type u} {F : Type v} {F' : Type w} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem mem_restrictAlong_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F') (f : F) :
-    f ∈ (w.restrictAlong φ hφ).toValuationSubring ↔ φ f ∈ w.toValuationSubring :=
-  Iff.rfl
-
 theorem ramificationIndexAlong_eq_one_of_surjective (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
     (hsurj : Function.Surjective φ) (w : Place K F') :
     Place.ramificationIndexAlong φ w = 1 := by

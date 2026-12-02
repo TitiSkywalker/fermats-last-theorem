@@ -105,9 +105,6 @@ def desc {A : Type*} [CommGroup A] (f : Gamma0 N →* A) (hf : ∀ γ ∈ Ell N,
     rintro _ ⟨γ, hγ, rfl⟩
     rw [SetLike.mem_coe, MonoidHom.mem_ker, Abelianization.lift_apply_of, hf γ hγ]))
 
-theorem desc_piM {A : Type*} [CommGroup A] (f : Gamma0 N →* A) (hf : ∀ γ ∈ Ell N, f γ = 1)
-    (γ : Gamma0 N) : desc f hf (piM N γ) = f γ := rfl
-
 variable {N} in
 
 def descA {A : Type*} [AddCommGroup A] (φ : Additive (Gamma0 N) →+ A)

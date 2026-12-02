@@ -78,11 +78,6 @@ def qexp {p : ℕ} (M : AlgebraicCurve.CurveModel ℚ ↥(ModularCurve.modularFu
   ((SubringClass.subtype (ModularCurve.modularFunctionFieldFull p)).comp M.ffEquiv.symm.toRingHom).comp
     (algebraMap (M.C.presheaf.stalk x.1) M.C.functionField)
 
-theorem qexp_apply {p : ℕ} (M : AlgebraicCurve.CurveModel ℚ ↥(ModularCurve.modularFunctionFieldFull p))
-    (x : closedPoints M.C) (g : M.C.presheaf.stalk x.1) :
-    qexp M x g = ((M.ffEquiv.symm (algebraMap (M.C.presheaf.stalk x.1) M.C.functionField g) :
-      ↥(ModularCurve.modularFunctionFieldFull p)) : LaurentSeries ℚ) := rfl
-
 theorem main
     {R R' : Type*} [CommRing R] [CommRing R'] [Algebra R ℚ]
     (p : ℕ) [NeZero p]

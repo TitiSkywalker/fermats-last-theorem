@@ -39,9 +39,6 @@ def algHomOfSpec {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R
 @[scoped simp] theorem algHomOfSpec_toRingHom {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
     (ψ : A →+* B) (h) : (algHomOfSpec (R := R) ψ h).toRingHom = ψ := rfl
 
-theorem algHomOfSpec_apply {A B : Type} [CommRing A] [CommRing B] [Algebra R A] [Algebra R B]
-    (ψ : A →+* B) (h) (x : A) : algHomOfSpec (R := R) ψ h x = ψ x := rfl
-
 end Generalities
 
 section Setting
@@ -156,10 +153,6 @@ theorem isAffineOpen_Da (A : Type) [CommRing A] (a : A) : IsAffineOpen (Da A a) 
 
 noncomputable def θ' (A : Type) [CommRing A] (a : A) : CommRingCat.of A ⟶ Γ(Spec (CommRingCat.of A), Da A a) :=
   (Scheme.ΓSpecIso (CommRingCat.of A)).inv ≫ (Spec (CommRingCat.of A)).presheaf.map (homOfLE le_top).op
-
-theorem θ'_apply (A : Type) [CommRing A] (a : A) (x : A) :
-    (θ' A a).hom x = ((Spec (CommRingCat.of A)).presheaf.map (homOfLE le_top).op).hom
-      ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom x) := rfl
 
 @[reducible] noncomputable def algL (A : Type) [CommRing A] [Algebra R A] (a : A) :
     Algebra R Γ(Spec (CommRingCat.of A), Da A a) :=

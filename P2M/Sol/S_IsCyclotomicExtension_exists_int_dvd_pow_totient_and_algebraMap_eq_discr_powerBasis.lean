@@ -130,19 +130,6 @@ theorem exists_int_dvd_pow_totient_and_algebraMap_eq_discr
   · exact (IsUnit.mul_left_dvd (isUnit_one.neg.pow _)).mpr hdvd
   · rw [hdisc, map_mul, map_pow, map_neg, map_one]
 
-theorem exists_unit_algebraMap_eq_discr_powerBasis
-    (R : Type*) [CommRing R] {K : Type u} {L : Type v} [Field K] [CharZero K] [Field L] [Algebra K L] [Algebra R K]
-    {n : ℕ} [NeZero n] (hnu : IsUnit ((n : ℕ) : R))
-    [IsCyclotomicExtension {n} K L] {ζ : L} (hζ : IsPrimitiveRoot ζ n) (hirr : Irreducible (cyclotomic n K)) :
-    ∃ d : Rˣ, algebraMap R K (d : R) = Algebra.discr K (fun i : Fin (hζ.powerBasis K).dim => (hζ.powerBasis K).gen ^ (i : ℕ)) := by
-  obtain ⟨D, hdvd, hD⟩ := exists_int_dvd_pow_totient_and_algebraMap_eq_discr hζ hirr
-  have hu : IsUnit ((D : ℤ) : R) := by
-    obtain ⟨c, hc⟩ := hdvd
-    have : ((n : ℕ) : R) ^ n.totient = (D : R) * (c : R) := by exact_mod_cast congrArg (Int.cast : ℤ → R) hc
-    exact isUnit_of_mul_isUnit_left (this ▸ hnu.pow _)
-  refine ⟨hu.unit, ?_⟩
-  rw [IsUnit.unit_spec, map_intCast, ← hD, eq_intCast]
-
 end C2
 
 theorem solution

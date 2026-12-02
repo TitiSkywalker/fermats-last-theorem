@@ -63,11 +63,6 @@ theorem coeffMap_subtype_ne_zero {x : LaurentSeries A}
   have hx0 : x = 0 := coeffMap_subtype_injective A (by rw [h, map_zero])
   rw [hx0, map_zero]
 
-theorem ne_zero_of_residue_ne_zero {x : LaurentSeries A}
-    (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) : x ≠ 0 := by
-  rintro rfl
-  exact hx (map_zero _)
-
 theorem residue_mul_ne_zero {x y : LaurentSeries A}
     (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) (hy : coeffMap (IsLocalRing.residue A) y ≠ 0) :
     coeffMap (IsLocalRing.residue A) (x * y) ≠ 0 := by
@@ -301,43 +296,6 @@ theorem mem_iff_const_mem (V : ValuationSubring F₀)
       rw [← hfXY, mul_inv_cancel_right₀ hY0]
     rw [h]
     exact mul_mem (mul_mem hcV hXV) hYinv
-
-theorem gauss_iff_const_mem (f : LaurentSeries L) {c : L} (hc : c ≠ 0) {x y : LaurentSeries A}
-    (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) (hy : coeffMap (IsLocalRing.residue A) y ≠ 0)
-    (hf : f * coeffMap A.subtype y = HahnSeries.C c * coeffMap A.subtype x) :
-    (∃ x' y' : LaurentSeries A, coeffMap (IsLocalRing.residue A) y' ≠ 0 ∧
-        f * coeffMap A.subtype y' = coeffMap A.subtype x') ↔ c ∈ A := by
-  constructor
-  · rintro ⟨x', y', hy', hf'⟩
-    by_contra hcA
-
-    have hnu : c⁻¹ ∈ A.nonunits := (ValuationSubring.inv_mem_nonunits_iff A).mpr (Or.inr hcA)
-    obtain ⟨hcinv, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hnu
-    have hres : IsLocalRing.residue A ⟨c⁻¹, hcinv⟩ = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hmax
-
-    have hkey : coeffMap A.subtype (x * y') = coeffMap A.subtype (HahnSeries.C ⟨c⁻¹, hcinv⟩ * x' * y) := by
-      rw [map_mul, map_mul, map_mul, coeffMap_subtype_C]
-      have h1 : HahnSeries.C c * (coeffMap A.subtype x * coeffMap A.subtype y') =
-          coeffMap A.subtype x' * coeffMap A.subtype y := by
-        calc HahnSeries.C c * (coeffMap A.subtype x * coeffMap A.subtype y')
-            = (HahnSeries.C c * coeffMap A.subtype x) * coeffMap A.subtype y' := by ring
-          _ = f * coeffMap A.subtype y * coeffMap A.subtype y' := by rw [hf]
-          _ = (f * coeffMap A.subtype y') * coeffMap A.subtype y := by ring
-          _ = coeffMap A.subtype x' * coeffMap A.subtype y := by rw [hf']
-      calc coeffMap A.subtype x * coeffMap A.subtype y'
-          = HahnSeries.C (c⁻¹ * c) * (coeffMap A.subtype x * coeffMap A.subtype y') := by
-            rw [inv_mul_cancel₀ hc, map_one, one_mul]
-        _ = HahnSeries.C (c⁻¹ : L) * (HahnSeries.C c * (coeffMap A.subtype x * coeffMap A.subtype y')) := by
-            rw [map_mul, mul_assoc]
-        _ = HahnSeries.C (c⁻¹ : L) * coeffMap A.subtype x' * coeffMap A.subtype y := by
-            rw [h1, mul_assoc]
-    have hkey' := congrArg (coeffMap (IsLocalRing.residue A)) (coeffMap_subtype_injective A hkey)
-    rw [map_mul, map_mul, map_mul, coeffMap_C, hres, map_zero, zero_mul, zero_mul] at hkey'
-    exact mul_ne_zero hx hy' hkey'
-  · intro hcA
-    refine ⟨HahnSeries.C ⟨c, hcA⟩ * x, y, hy, ?_⟩
-    rw [map_mul, coeffMap_subtype_C]
-    exact hf
 
 end Read
 

@@ -425,105 +425,6 @@ theorem θ_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) (a : k) (b : ↥B) :
   haveI : IsScalarTower A k ↥(igusaFunctionFieldX1C k M D.w) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact Algebra.TensorProduct.lift_tmul _ _ _ a b
 
-theorem coe_θ_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) (a : k) (b : ↥B) :
-    ((D.θ B hB (a ⊗ₜ[A] b) : ↥(igusaFunctionFieldX1C k M D.w)) : LaurentSeries k) =
-      algebraMap k (LaurentSeries k) a * D.gaussRedK ⟨b, hB b b.2⟩ := by
-  rw [D.θ_tmul B hB a b]
-  rfl
-
-theorem coe_θ_one_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) {b : ↥B} {x y : PowerSeries A} (h : Pres L ((b : ↥K) : LaurentSeries L) x y) :
-    ((D.θ B hB ((1 : k) ⊗ₜ[A] b) : ↥(igusaFunctionFieldX1C k M D.w)) : LaurentSeries k) =
-      ofPowerSeries ℤ k (x.map (algebraMap A k)) / ofPowerSeries ℤ k (y.map (algebraMap A k)) := by
-  rw [D.coe_θ_tmul B hB, map_one, one_mul]
-  exact D.gaussRedK_spec h
-
-theorem coeff_coe_ρ (hB : ∀ b ∈ B, b ∈ D.W₀) (b : ↥B) (m : ℤ) :
-    ((D.ρ B hB b : ↥(igusaFunctionFieldX1C k M D.w)) : LaurentSeries k).coeff m =
-      residueToK k D.hp0 D.hAp ((D.gaussRed (D.inclW₀ B hB b)).coeff m) := rfl
-
-theorem ρ_eq_zero_of_gaussRed_eq_zero (hB : ∀ b ∈ B, b ∈ D.W₀) {b : ↥B} (h : D.gaussRed (D.inclW₀ B hB b) = 0) :
-    D.ρ B hB b = 0 := by
-  apply Subtype.ext
-  change D.gaussRedK (D.inclW₀ B hB b) = 0
-  rw [gaussRedK, RingHom.comp_apply, h, map_zero]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
-
-theorem ker_θ (hB : ∀ b ∈ B, b ∈ D.W₀) :
-    RingHom.ker (D.θ B hB).toRingHom = Ideal.span {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θ B hB z = 0} := by
-  classical
-  refine le_antisymm ?_ (Ideal.span_le.mpr ?_)
-  swap
-  · rintro _ ⟨b, rfl, h⟩
-    exact h
-  intro z hz
-  rw [RingHom.mem_ker] at hz
-  change D.θ B hB z = 0 at hz
-
-  letI : Algebra (ResidueField A) k := (residueToK k D.hp0 D.hAp).toAlgebra
-  have hsmul : ∀ (c : ResidueField A) (a : k), c • a = residueToK k D.hp0 D.hAp c * a := fun c a => Algebra.smul_def c a
-  let bk := Module.Basis.ofVectorSpace (ResidueField A) k
-
-  let Φ : (Module.Basis.ofVectorSpaceIndex (ResidueField A) k →₀ ↥B) →ₗ[A] k ⊗[A] ↥B :=
-    Finsupp.lsum ℕ (fun j => TensorProduct.mk A k ↥B (bk j))
-  have hΦ : ∀ f, Φ f = f.sum (fun j b => bk j ⊗ₜ[A] b) := fun f => Finsupp.lsum_apply _ _ _
-
-  let lift : ResidueField A → A := fun c => (Ideal.Quotient.mk_surjective c).choose
-  have hlift : ∀ c, residue A (lift c) = c := fun c => (Ideal.Quotient.mk_surjective c).choose_spec
-
-  have hsurj : ∀ z : k ⊗[A] ↥B, ∃ f, Φ f = z := by
-    intro z
-    induction z using TensorProduct.induction_on with
-    | zero => exact ⟨0, map_zero Φ⟩
-    | tmul a b =>
-      refine ⟨(bk.repr a).sum (fun j c => Finsupp.single j (lift c • b)), ?_⟩
-      rw [map_finsuppSum]
-      simp only [Φ, Finsupp.lsum_single, TensorProduct.mk_apply]
-      conv_rhs => rw [← bk.linearCombination_repr a]
-      rw [Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.sum, TensorProduct.sum_tmul]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [← TensorProduct.smul_tmul, Algebra.smul_def, hsmul, ← hlift ((bk.repr a) j), residueToK_residue, hlift]
-    | add x y hx hy =>
-      obtain ⟨f, rfl⟩ := hx
-      obtain ⟨g, rfl⟩ := hy
-      exact ⟨f + g, map_add Φ f g⟩
-  obtain ⟨f, rfl⟩ := hsurj z
-
-  have hρ : ∀ j ∈ f.support, D.ρ B hB (f j) = 0 := by
-
-    have hθ : D.θ B hB (Φ f) = f.sum (fun j b => algebraMap k _ (bk j) * D.ρ B hB b) := by
-      rw [hΦ, map_finsuppSum]
-      exact Finsupp.sum_congr fun j _ => D.θ_tmul B hB _ _
-    rw [hθ] at hz
-
-    have hcoeff : ∀ m : ℤ, ∀ j ∈ f.support, (D.gaussRed (D.inclW₀ B hB (f j))).coeff m = 0 := by
-      intro m
-      have h0 := congrArg (fun u : ↥(igusaFunctionFieldX1C k M D.w) => (u : LaurentSeries k).coeff m) hz
-      simp only [Finsupp.sum, ZeroMemClass.coe_zero] at h0
-      rw [AddSubmonoidClass.coe_finsetSum, ← HahnSeries.coeff.addMonoidHom_apply, map_sum] at h0
-      simp only [HahnSeries.coeff.addMonoidHom_apply, HahnSeries.coeff_zero] at h0
-      have h1 : ∑ j ∈ f.support, (D.gaussRed (D.inclW₀ B hB (f j))).coeff m • bk j = 0 := by
-        rw [← h0]
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [hsmul, MulMemClass.coe_mul, ← coeff_coe_ρ, mul_comm]
-        change _ = (algebraMap k (LaurentSeries k) (bk j) * _).coeff m
-        rw [algebraMap_laurentSeries_eq_single, ← HahnSeries.C_apply, HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul,
-          smul_eq_mul]
-      exact linearIndependent_iff'.mp bk.linearIndependent f.support _ h1
-    intro j hj
-    apply D.ρ_eq_zero_of_gaussRed_eq_zero B hB
-    ext m
-    rw [hcoeff m j hj, HahnSeries.coeff_zero]
-
-  rw [hΦ, Finsupp.sum]
-  refine Ideal.sum_mem _ fun j hj => ?_
-  have e : bk j ⊗ₜ[A] (f j) = (bk j ⊗ₜ[A] (1 : ↥B)) * ((1 : k) ⊗ₜ[A] f j) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  rw [e]
-  refine Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨f j, rfl, ?_⟩)
-  rw [D.θ_tmul, map_one, one_mul, hρ j hj]
-
 set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 6400000 in
 
@@ -604,27 +505,6 @@ def θChart (hB : ∀ b ∈ B, b ∈ D.W₀) {S : Set ↥K} (hSB : S ⊆ B) (hBS
       (D.θ B hB ((1 : k) ⊗ₜ[A] (⟨s, hSB hs⟩ : ↥B)))) (z : k ⊗[A] ↥B) :
     (D.θChart B hB hSB hBS u hSu z : ↥(igusaFunctionFieldX1C k M D.w)) = D.θ B hB z := rfl
 
-theorem ker_θChart (hB : ∀ b ∈ B, b ∈ D.W₀) {S : Set ↥K} (hSB : S ⊆ B) (hBS : ∀ b ∈ B, IsIntegral (Algebra.adjoin A S) b)
-    (u : ↥(igusaFunctionFieldX1C k M D.w))
-    (hSu : ∀ (s : ↥K) (hs : s ∈ S), IsIntegral (Algebra.adjoin k ({u} : Set ↥(igusaFunctionFieldX1C k M D.w)))
-      (D.θ B hB ((1 : k) ⊗ₜ[A] (⟨s, hSB hs⟩ : ↥B)))) :
-    RingHom.ker (D.θChart B hB hSB hBS u hSu).toRingHom =
-      Ideal.span {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θChart B hB hSB hBS u hSu z = 0} := by
-  have hk : RingHom.ker (D.θChart B hB hSB hBS u hSu).toRingHom = RingHom.ker (D.θ B hB).toRingHom := by
-    ext z
-    simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
-    rw [← Subtype.coe_inj, coe_θChart]
-    rfl
-  have hs : {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θChart B hB hSB hBS u hSu z = 0} =
-      {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θ B hB z = 0} := by
-    ext z
-    simp only [Set.mem_setOf_eq]
-    refine exists_congr fun b => and_congr_right fun _ => ?_
-    rw [← Subtype.coe_inj, coe_θChart]
-    rfl
-  rw [hk, hs]
-  exact D.ker_θ B hB
-
 end Setup
 p2m_reactivate "P2MW.S_ModularCurve_XOneP_coe_mem_adjoin_gaussReductions_chartAlg_igusaFunctionFieldX1C_x1_mul.ModularCurve.GaussRedCore.Setup"
 
@@ -648,29 +528,6 @@ p2m_open "ModularCurve~coeffMap_ofPowerSeries"
 section Generic
 
 variable {k : Type} [Field k] {Ω : Type} [Field Ω] [Algebra k Ω]
-
-open scoped IntermediateField.algebraAdjoinAdjoin in
-
-theorem mem_adjoin_of_isIntegral_of_dvr (S : Set Ω) [IsNoetherianRing ↥(Algebra.adjoin k S)]
-    [Ring.DimensionLEOne ↥(Algebra.adjoin k S)]
-    (hdvr : ∀ (𝔪 : Ideal ↥(Algebra.adjoin k S)) [𝔪.IsMaximal], IsDiscreteValuationRing (Localization.AtPrime 𝔪))
-    {z : Ω} (hzF : z ∈ IntermediateField.adjoin k S) (hz : IsIntegral ↥(Algebra.adjoin k S) z) :
-    z ∈ Algebra.adjoin k S := by
-  haveI : IsDedekindDomainDvr ↥(Algebra.adjoin k S) :=
-    { is_dvr_at_nonzero_prime := fun P hP hPp => by
-        haveI := hPp
-        haveI : P.IsMaximal := hPp.isMaximal hP
-        exact hdvr P }
-  have hz' : IsIntegral ↥(Algebra.adjoin k S) (⟨z, hzF⟩ : ↥(IntermediateField.adjoin k S)) := by
-    refine (isIntegral_algHom_iff
-      (IsScalarTower.toAlgHom ↥(Algebra.adjoin k S) ↥(IntermediateField.adjoin k S) Ω) ?_).mp hz
-    exact Subtype.val_injective
-  obtain ⟨r, hr⟩ := IsIntegrallyClosed.algebraMap_eq_of_integral hz'
-  have := congrArg Subtype.val hr
-  rw [IntermediateField.algebraAdjoinAdjoin.coe_algebraMap] at this
-  change (r : Ω) = z at this
-  rw [← this]
-  exact r.2
 
 end Generic
 p2m_reactivate "P2MW.S_ModularCurve_XOneP_coe_mem_adjoin_gaussReductions_chartAlg_igusaFunctionFieldX1C_x1_mul.ModularCurve.GaussRedCore.Setup P2MW.S_ModularCurve_XOneP_coe_mem_adjoin_gaussReductions_chartAlg_igusaFunctionFieldX1C_x1_mul.ModularCurve P2MW.S_ModularCurve_XOneP_coe_mem_adjoin_gaussReductions_chartAlg_igusaFunctionFieldX1C_x1_mul.ModularCurve.GaussRedCore"
@@ -750,116 +607,6 @@ abbrev Red : Set (LaurentSeries k) := {r : LaurentSeries k | ∃ (b : ↥(B)) (x
             r = HahnSeries.ofPowerSeries ℤ k (x.map (algebraMap A k)) /
                   HahnSeries.ofPowerSeries ℤ k (y.map (algebraMap A k))}
 
-abbrev ρK (hB : ∀ b ∈ B, b ∈ D.W₀) : ↥B →+* LaurentSeries k := D.gaussRedK.comp (D.inclW₀ B hB)
-
-theorem red_eq_range_ρK (hB : ∀ b ∈ B, b ∈ D.W₀) :
-    Red (A := A) (L := L) (K := K) (k := k) B = Set.range (ρK D B hB) := by
-  ext r
-  constructor
-  · rintro ⟨b, x, y, hy, hxy, rfl⟩
-    exact ⟨b, D.gaussRedK_spec (f := ⟨b, hB b b.2⟩) ⟨hy, hxy⟩⟩
-  · rintro ⟨b, rfl⟩
-    obtain ⟨x, y, h⟩ := (D.mem_W₀_iff (b : ↥K)).mp (hB b b.2)
-    exact ⟨b, x, y, h.1, h.2, D.gaussRedK_spec (f := ⟨b, hB b b.2⟩) h⟩
-
-theorem ρK_algebraMap (hB : ∀ b ∈ B, b ∈ D.W₀) (a : A) :
-    ρK D B hB (algebraMap A ↥B a) = algebraMap k (LaurentSeries k) (algebraMap A k a) :=
-  D.gaussRedK_algebraMap a
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
-
-theorem isNoetherianRing_and_dimensionLEOne_adjoin_red (hB : ∀ b ∈ B, b ∈ D.W₀) (s : ↥B)
-    (hfin : letI := (Polynomial.aeval (R := A) s).toRingHom.toAlgebra; Module.Finite (Polynomial A) ↥B)
-    (htr : Transcendental k (ρK D B hB s)) :
-    IsNoetherianRing ↥(Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B)) ∧
-      Ring.DimensionLEOne ↥(Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B)) := by
-  classical
-  rw [red_eq_range_ρK D B hB]
-
-  have hρdef : ∀ b, ρK D B hB b = D.gaussRedK ⟨b, hB b b.2⟩ := fun _ => rfl
-  let R : Subalgebra k (LaurentSeries k) := Algebra.adjoin k (Set.range (ρK D B hB))
-
-  letI algAX : Algebra (Polynomial A) ↥B := (Polynomial.aeval (R := A) s).toRingHom.toAlgebra
-  have hsmul : ∀ (P : Polynomial A) (b : ↥B), P • b = Polynomial.aeval s P * b := fun P b => Algebra.smul_def P b
-  obtain ⟨G, hG⟩ := Module.Finite.fg_top (R := Polynomial A) (M := ↥B)
-
-  have hρP : ∀ P : Polynomial A, ρK D B hB (Polynomial.aeval s P) = Polynomial.aeval (ρK D B hB s) (P.map (algebraMap A k)) := by
-    intro P
-    rw [Polynomial.aeval_def, Polynomial.aeval_def, Polynomial.eval₂_map, Polynomial.hom_eval₂]
-    congr 1
-    exact RingHom.ext fun a => ρK_algebraMap D B hB a
-  let T : Subalgebra k (LaurentSeries k) := Algebra.adjoin k (insert (ρK D B hB s) ((ρK D B hB : ↥B → LaurentSeries k) '' (G : Set ↥B)))
-  have hTR : T = R := by
-    apply le_antisymm
-    · apply Algebra.adjoin_le
-      rintro _ (rfl | ⟨g, -, rfl⟩)
-      · exact Algebra.subset_adjoin ⟨s, rfl⟩
-      · exact Algebra.subset_adjoin ⟨g, rfl⟩
-    · apply Algebra.adjoin_le
-      rintro _ ⟨b, rfl⟩
-      have hb : b ∈ Submodule.span (Polynomial A) (G : Set ↥B) := by rw [hG]; exact Submodule.mem_top
-      induction hb using Submodule.span_induction with
-      | mem g hg => exact Algebra.subset_adjoin (Set.mem_insert_of_mem _ ⟨g, hg, rfl⟩)
-      | zero => rw [map_zero]; exact Subalgebra.zero_mem _
-      | add x y _ _ hx hy => rw [map_add]; exact Subalgebra.add_mem _ hx hy
-      | smul P x _ hx =>
-        rw [hsmul, map_mul, hρP]
-        refine Subalgebra.mul_mem _ ?_ hx
-        exact Algebra.adjoin_mono (Set.singleton_subset_iff.mpr (Set.mem_insert (ρK D B hB s) _))
-          (Polynomial.aeval_mem_adjoin_singleton k (ρK D B hB s))
-
-  have hNoeth : IsNoetherianRing ↥R := by
-    rw [← hTR]
-    haveI : Algebra.FiniteType k ↥T :=
-      Algebra.FiniteType.adjoin_of_finite (Set.toFinite _)
-    exact Algebra.FiniteType.isNoetherianRing k ↥T
-  refine ⟨hNoeth, ?_⟩
-
-  let ku : Subalgebra k (LaurentSeries k) := Algebra.adjoin k {ρK D B hB s}
-  have hkuR : ku ≤ R := Algebra.adjoin_mono (Set.singleton_subset_iff.mpr ⟨s, rfl⟩)
-  letI algKuR : Algebra ↥ku ↥R := (Subalgebra.inclusion hkuR).toRingHom.toAlgebra
-  haveI : IsScalarTower k ↥ku ↥R := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-
-  have hinj : Function.Injective (Polynomial.aeval (R := k) (ρK D B hB s)) := transcendental_iff_injective.mp htr
-  let e : Polynomial k ≃ₐ[k] ↥ku :=
-    (AlgEquiv.ofInjective (Polynomial.aeval (ρK D B hB s)) hinj).trans
-      (Subalgebra.equivOfEq _ _ (Algebra.adjoin_singleton_eq_range_aeval k (ρK D B hB s)).symm)
-  haveI : IsPrincipalIdealRing ↥ku := IsPrincipalIdealRing.of_surjective e.toRingHom e.surjective
-
-  haveI : IsScalarTower ↥ku ↥R (LaurentSeries k) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  let u' : ↥ku := ⟨ρK D B hB s, Algebra.self_mem_adjoin_singleton k (ρK D B hB s)⟩
-  let φ : Polynomial A →+* ↥ku := (Polynomial.aeval u').toRingHom.comp (Polynomial.mapRingHom (algebraMap A k))
-  have hφ : (algebraMap ↥ku (LaurentSeries k)).comp φ = (ρK D B hB).comp (algebraMap (Polynomial A) ↥B) := by
-    apply Polynomial.ringHom_ext
-    · intro a
-      change ((Polynomial.aeval u' ((Polynomial.C a).map (algebraMap A k)) : ↥ku) : LaurentSeries k) =
-        ρK D B hB (Polynomial.aeval s (Polynomial.C a))
-      rw [Polynomial.map_C, Polynomial.aeval_C, Polynomial.aeval_C, ρK_algebraMap]
-      rfl
-    · change ((Polynomial.aeval u' ((Polynomial.X : Polynomial A).map (algebraMap A k)) : ↥ku) : LaurentSeries k) =
-        ρK D B hB (Polynomial.aeval s (Polynomial.X : Polynomial A))
-      rw [Polynomial.map_X, Polynomial.aeval_X, Polynomial.aeval_X]
-  haveI : Algebra.IsIntegral (Polynomial A) ↥B := Algebra.IsIntegral.of_finite _ _
-  have hgen : ∀ b : ↥B, IsIntegral ↥ku (ρK D B hB b) := fun b =>
-    (Algebra.IsIntegral.isIntegral (R := Polynomial A) b).map_of_comp_eq φ (ρK D B hB) hφ
-  have hRint : ∀ x ∈ R, IsIntegral ↥ku x := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx =>
-      obtain ⟨b, rfl⟩ := hx
-      exact hgen b
-    | algebraMap c => exact isIntegral_algebraMap (A := LaurentSeries k) (x := algebraMap k ↥ku c)
-    | add x y _ _ ihx ihy => exact ihx.add ihy
-    | mul x y _ _ ihx ihy => exact ihx.mul ihy
-  haveI hint : Algebra.IsIntegral ↥ku ↥R :=
-    ⟨fun r => (isIntegral_algHom_iff (IsScalarTower.toAlgHom ↥ku ↥R (LaurentSeries k))
-      Subtype.val_injective).mp (hRint r r.2)⟩
-  refine ⟨fun {P} hP hPp => ?_⟩
-  have hq : (P.comap (algebraMap ↥ku ↥R)) ≠ ⊥ := fun h => hP (Ideal.eq_bot_of_comap_eq_bot h)
-  haveI : (P.comap (algebraMap ↥ku ↥R)).IsMaximal := Ideal.IsPrime.isMaximal inferInstance hq
-  exact Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := ↥ku) P inferInstance
-
 theorem coe_mem_adjoinField_red (hB : ∀ b ∈ B, b ∈ D.W₀)
     (h6c : ∀ r₀ : LaurentSeries (ResidueField A),
       r₀ ∈ igusaFunctionFieldX1C (ResidueField A) M (overResidueField k D.hp0 D.hAp D.w) →
@@ -919,51 +666,6 @@ theorem coe_mem_adjoinField_red (hB : ∀ b ∈ B, b ∈ D.W₀)
       rw [IntegralWeightOneForm.hasseRootFn, map_inv₀, coeffMap_residueToK_intSeriesC] at this
       exact this
   exact hle z.2
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
-
-theorem coe_mem_adjoin_red_of_mem_chartRing (hB : ∀ b ∈ B, b ∈ D.W₀)
-    (h6c : ∀ r₀ : LaurentSeries (ResidueField A),
-      r₀ ∈ igusaFunctionFieldX1C (ResidueField A) M (overResidueField k D.hp0 D.hAp D.w) →
-      ∃ (f : ↥K) (x y : PowerSeries A), y.map (residue A) ≠ 0 ∧
-        (f : LaurentSeries L) * ofPowerSeries ℤ L (y.map (algebraMap A L)) = ofPowerSeries ℤ L (x.map (algebraMap A L)) ∧
-        toκ x / toκ y = r₀)
-    (hfrac : ∀ f : ↥D.W₀, ∃ a b : ↥B, D.gaussRed ⟨b, hB b b.2⟩ ≠ 0 ∧ ((f : ↥K) : ↥K) * (b : ↥K) = (a : ↥K))
-    (s : ↥B) (hfin : letI := (Polynomial.aeval (R := A) s).toRingHom.toAlgebra; Module.Finite (Polynomial A) ↥B)
-    (htr : Transcendental k (ρK D B hB s))
-    (hdvr : ∀ (𝔪 : Ideal ↥(Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B))) [𝔪.IsMaximal],
-      IsDiscreteValuationRing (Localization.AtPrime 𝔪))
-    (u : ↥(igusaFunctionFieldX1C k M D.w)) (hu : (u : LaurentSeries k) ∈ Red (A := A) (L := L) (K := K) (k := k) B)
-    (z : ↥(igusaFunctionFieldX1C k M D.w))
-    (hz : z ∈ AlgebraicCurve.CurveModel.chartRing k ({u} : Set ↥(igusaFunctionFieldX1C k M D.w))) :
-    (z : LaurentSeries k) ∈ Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B) := by
-  obtain ⟨hN, hD⟩ := isNoetherianRing_and_dimensionLEOne_adjoin_red D B hB s hfin htr
-  haveI := hN
-  haveI := hD
-  set R := Algebra.adjoin k (Red (A := A) (L := L) (K := K) (k := k) B) with hR
-
-  rw [AlgebraicCurve.CurveModel.mem_chartRing_iff] at hz
-  have hle : ∀ x ∈ Algebra.adjoin k ({u} : Set ↥(igusaFunctionFieldX1C k M D.w)), (x : LaurentSeries k) ∈ R := by
-    intro x hx
-    induction hx using Algebra.adjoin_induction with
-    | mem x hx =>
-      rw [Set.mem_singleton_iff] at hx
-      subst hx
-      exact Algebra.subset_adjoin hu
-    | algebraMap c => exact Subalgebra.algebraMap_mem R c
-    | add x y _ _ hx hy => rw [AddMemClass.coe_add]; exact Subalgebra.add_mem R hx hy
-    | mul x y _ _ hx hy => rw [MulMemClass.coe_mul]; exact Subalgebra.mul_mem R hx hy
-  let φ : ↥(Algebra.adjoin k ({u} : Set ↥(igusaFunctionFieldX1C k M D.w))) →+* ↥R :=
-    { toFun := fun x => ⟨((x : ↥(igusaFunctionFieldX1C k M D.w)) : LaurentSeries k), hle x x.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
-  have hz' : IsIntegral ↥R (z : LaurentSeries k) :=
-    hz.map_of_comp_eq φ ((igusaFunctionFieldX1C k M D.w).val : ↥(igusaFunctionFieldX1C k M D.w) →+* LaurentSeries k)
-      (by ext x; rfl)
-  exact mem_adjoin_of_isIntegral_of_dvr _ hdvr (coe_mem_adjoinField_red D B hB h6c hfrac z) hz'
 
 end Chart
 p2m_reactivate "P2MW.S_ModularCurve_XOneP_coe_mem_adjoin_gaussReductions_chartAlg_igusaFunctionFieldX1C_x1_mul.ModularCurve.GaussRedCore.Setup P2MW.S_ModularCurve_XOneP_coe_mem_adjoin_gaussReductions_chartAlg_igusaFunctionFieldX1C_x1_mul.ModularCurve P2MW.S_ModularCurve_XOneP_coe_mem_adjoin_gaussReductions_chartAlg_igusaFunctionFieldX1C_x1_mul.ModularCurve.GaussRedCore"

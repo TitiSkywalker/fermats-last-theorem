@@ -296,9 +296,6 @@ section Main
 
 variable {R : Type u} [CommRing R] [IsLocalRing R] [IsNoetherianRing R]
 
-def SpMax {P : Scheme.{u}} (p : P ⟶ Spec (CommRingCat.of R)) (x : P) : Prop :=
-  p.base x = IsLocalRing.closedPoint R ∧ ∀ y : P, y ⤳ x → p.base y = IsLocalRing.closedPoint R → y = x
-
 theorem main {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R)) [LocallyOfFiniteType f] [QuasiCompact f]
     (Z : (pullback f f).Opens)
     (hZ : ∀ p : ↑(pullback f f), (pullback.fst f f ≫ f).base p = IsLocalRing.closedPoint R →

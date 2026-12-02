@@ -201,10 +201,6 @@ noncomputable def actCAE (τ : L ≃ₐ[K] L) : (𝔸L) ≃A[ℤ] (𝔸L) :=
       exact (genuineDescentDatum K L).continuous_act τ⁻¹ }
 
 omit [FiniteDimensional K L] [IsGalois K L] in
-theorem actCAE_apply (τ : L ≃ₐ[K] L) (x : 𝔸L) : actCAE K L τ x = (genuineDescentDatum K L).act τ x :=
-  rfl
-
-omit [FiniteDimensional K L] [IsGalois K L] in
 
 theorem ringHaarChar_unitsAct (τ : L ≃ₐ[K] L) (u : (𝔸L)ˣ) :
     ringHaarChar ((genuineDescentDatum K L).unitsAct τ u) = ringHaarChar u := by

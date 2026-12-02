@@ -74,18 +74,6 @@ theorem frobenius_frobenius (x : CerednikDrinfeld.Zp2 q) :
   have := FiniteField.pow_card (x.coeff n)
   rwa [hc, pow_two] at this
 
-theorem exists_eq_natCast_add_mul_of_frobenius_eq (x : CerednikDrinfeld.Zp2 q) (hx : frobenius x = x) :
-    ∃ (m : ℕ) (c : CerednikDrinfeld.Zp2 q), x = m + (q : CerednikDrinfeld.Zp2 q) * c := by
-  have h0 : (x.coeff 0) ^ q = x.coeff 0 := by
-    have := congrArg (fun y => WittVector.coeff y 0) hx
-    simpa only [coeff_frobenius_charP] using this
-  obtain ⟨m, hm⟩ := exists_natCast_of_pow_eq q (x.coeff 0) h0
-  have hy : (x - m) ∈ Ideal.span {(q : CerednikDrinfeld.Zp2 q)} := by
-    rw [mem_span_p_iff_coeff_zero_eq_zero, ← constantCoeff_apply, map_sub, map_natCast, constantCoeff_apply,
-      ← hm, sub_self]
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hy
-  exact ⟨m, c, by rw [mul_comm, hc]; ring⟩
-
 theorem exists_pow_ne : ∃ ζ : GaloisField q 2, ζ ^ q ≠ ζ := by
   classical
   by_contra h

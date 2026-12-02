@@ -48,14 +48,6 @@ theorem isIso_of_isIso_moduleSpecΓFunctor_map {A : Type u} [CommRing A]
   infer_instance
 
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "mapPresheaf app" end Hom
-p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.Hom" in
-
-lemma Hom.app_presheaf_map {X : Scheme.{u}} {F G : X.Modules} (η : F ⟶ G) {U V : X.Opens} (i : V ⟶ U) (s : Γ(F, U)) :
-    (η.app V).hom (F.presheaf.map i.op s) = G.presheaf.map i.op ((η.app U).hom s) := by
-  have h := η.mapPresheaf.naturality i.op
-  simp only [Scheme.Modules.mapPresheaf_app] at h
-  simpa [CategoryTheory.comp_apply] using ConcreteCategory.congr_hom h s
-
 section resM
 variable {X : Scheme.{u}} (M : X.Modules)
 
@@ -67,20 +59,10 @@ variable {M}
 lemma map_eq_resM {W W' : X.Opens} (i : W' ⟶ W) (s : Γ(M, W)) : M.presheaf.map i.op s = resM M i.le s := by
   rw [Subsingleton.elim i (homOfLE i.le)]
 
-lemma resM_resM {W W' W'' : X.Opens} (h : W' ≤ W) (h' : W'' ≤ W') (s : Γ(M, W)) :
-    resM M h' (resM M h s) = resM M (h'.trans h) s := by
-  change (M.presheaf.map (homOfLE h).op ≫ M.presheaf.map (homOfLE h').op) s = _
-  rw [← Functor.map_comp, ← op_comp]
-  rfl
-
 lemma resM_refl {W : X.Opens} (h : W ≤ W) (s : Γ(M, W)) : resM M h s = s := by
   change M.presheaf.map (homOfLE h).op s = s
   rw [Subsingleton.elim (homOfLE h) (𝟙 W), op_id, CategoryTheory.Functor.map_id]
   rfl
-
-lemma presheaf_map_map_eq (M : X.Modules) {U V W : X.Opens} (a : V ⟶ U) (b : W ⟶ V) (c : W ⟶ U)
-    (s : Γ(M, U)) : M.presheaf.map b.op (M.presheaf.map a.op s) = M.presheaf.map c.op s := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp, ← op_comp, Subsingleton.elim (b ≫ a) c]
 
 end resM
 
@@ -168,8 +150,6 @@ variable (A' : Type u) [CommRing A'] [Algebra A A']
 
 noncomputable abbrev φA : CommRingCat.of A ⟶ CommRingCat.of A' := CommRingCat.ofHom (algebraMap A A')
 
-lemma specMap_eq : Scheme.TwoAffineOpenCover.specMap A A' = Spec.map (φA (A := A) A') := rfl
-
 theorem exists_linearEquiv_tensor_ΓMod_pullback (N : (Spec (CommRingCat.of A)).Modules)
     (hN : IsIso (Scheme.Modules.fromTildeΓ (R := .of A) N)) :
     ∃ σ : A' ⊗[A] (ΓMod N) ≃ₗ[A']
@@ -182,106 +162,6 @@ theorem exists_linearEquiv_tensor_ΓMod_pullback (N : (Spec (CommRingCat.of A)).
   rw [LinearEquiv.trans_apply, extendScalarsAlgebraMapEquiv_tmul]
   refine Eq.trans (ModuleCat.extendRestrictScalarsAdj_homEquiv_apply τ.hom m).symm ?_
   simp only [τ, asIso_hom, Equiv.apply_symm_apply]
-  rfl
-
-theorem exists_linearEquiv_ker_baseChange_cechDiff (𝒱 : X.TwoAffineOpenCover) (F : X.Modules)
-    (htriv : ∀ x : X, ∃ (V : X.Opens), x ∈ V ∧
-      Nonempty ((Scheme.Modules.pullback V.ι).obj F ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)) :
-    (Function.Surjective ((𝒱.pullback π A').sectionsOf
-          (Limits.pullback.snd π (Scheme.TwoAffineOpenCover.specMap A A'))
-          ((Scheme.Modules.pullback (Limits.pullback.fst π (Scheme.TwoAffineOpenCover.specMap A A'))).obj F)).cechDiff →
-      Function.Surjective ((𝒱.sectionsOf π F).cechDiff.baseChange A')) ∧
-    ∃ κ : LinearMap.ker ((𝒱.sectionsOf π F).cechDiff.baseChange A') ≃ₗ[A']
-        LinearMap.ker ((𝒱.pullback π A').sectionsOf
-          (Limits.pullback.snd π (Scheme.TwoAffineOpenCover.specMap A A'))
-          ((Scheme.Modules.pullback (Limits.pullback.fst π (Scheme.TwoAffineOpenCover.specMap A A'))).obj F)).cechDiff,
-      ∀ (x : (𝒱.sectionsOf π F).M0 × (𝒱.sectionsOf π F).M1)
-        (hx : (1 : A') ⊗ₜ[A] x ∈ LinearMap.ker ((𝒱.sectionsOf π F).cechDiff.baseChange A')),
-        (κ ⟨(1 : A') ⊗ₜ[A] x, hx⟩).1 =
-          ((((Scheme.Modules.pullbackPushforwardAdjunction
-              (Limits.pullback.fst π (Scheme.TwoAffineOpenCover.specMap A A'))).unit.app F).app 𝒱.U0).hom x.1,
-           (((Scheme.Modules.pullbackPushforwardAdjunction
-              (Limits.pullback.fst π (Scheme.TwoAffineOpenCover.specMap A A'))).unit.app F).app 𝒱.U1).hom x.2) := by
-  classical
-  set S := 𝒱.sectionsOf π F with hS
-  set fK := Limits.pullback.fst π (specMap A A') with hfK
-  set FK : (Limits.pullback π (specMap A A')).Modules := (Scheme.Modules.pullback fK).obj F with hFK
-  set SK := (𝒱.pullback π A').sectionsOf (Limits.pullback.snd π (specMap A A')) FK with hSK
-  let η := (Scheme.Modules.pullbackPushforwardAdjunction fK).unit.app F
-  letI := moduleSectionsOfHom π F 𝒱.U0
-  letI := moduleSectionsOfHom π F 𝒱.U1
-  letI := moduleSectionsOfHom π F (𝒱.U0 ⊓ 𝒱.U1)
-  letI := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ 𝒱.U0)
-  letI := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ 𝒱.U1)
-  letI := moduleSectionsOfHom (Limits.pullback.snd π (specMap A A')) FK (fK ⁻¹ᵁ (𝒱.U0 ⊓ 𝒱.U1))
-  obtain ⟨ε0, hε0⟩ := exists_linearEquiv_sections_baseChange_of_locallyTrivial π F htriv 𝒱.U0
-    𝒱.isAffineOpen_U0 A'
-  obtain ⟨ε1, hε1⟩ := exists_linearEquiv_sections_baseChange_of_locallyTrivial π F htriv 𝒱.U1
-    𝒱.isAffineOpen_U1 A'
-  obtain ⟨ε01, hε01⟩ := exists_linearEquiv_sections_baseChange_of_locallyTrivial π F htriv (𝒱.U0 ⊓ 𝒱.U1)
-    𝒱.isAffineOpen_inf A'
-  let e0 : A' ⊗[A] (S.M0 × S.M1) ≃ₗ[A'] (SK.M0 × SK.M1) :=
-    (TensorProduct.prodRight A A' A' S.M0 S.M1).trans (ε0.prodCongr ε1)
-  let e1 : A' ⊗[A] S.M01 ≃ₗ[A'] SK.M01 := ε01
-  have hr0 : ∀ s : S.M0, SK.r0 (ε0 ((1 : A') ⊗ₜ[A] s)) = ε01 ((1 : A') ⊗ₜ[A] (S.r0 s)) := by
-    intro s
-    rw [hε0, hε01]
-    exact (Hom.app_presheaf_map η (homOfLE inf_le_left) s).symm
-  have hr1 : ∀ s : S.M1, SK.r1 (ε1 ((1 : A') ⊗ₜ[A] s)) = ε01 ((1 : A') ⊗ₜ[A] (S.r1 s)) := by
-    intro s
-    rw [hε1, hε01]
-    exact (Hom.app_presheaf_map η (homOfLE inf_le_right) s).symm
-  have he0 : ∀ (s0 : S.M0) (s1 : S.M1),
-      e0 ((1 : A') ⊗ₜ[A] (s0, s1)) = (ε0 ((1 : A') ⊗ₜ[A] s0), ε1 ((1 : A') ⊗ₜ[A] s1)) := by
-    intro s0 s1
-    simp only [e0, LinearEquiv.trans_apply, TensorProduct.prodRight_tmul]
-    rfl
-  have hcomm : SK.cechDiff ∘ₗ e0.toLinearMap = e1.toLinearMap ∘ₗ S.cechDiff.baseChange A' := by
-    refine LinearMap.ext fun x => ?_
-    induction x using TensorProduct.induction_on with
-    | zero => simp
-    | add x y hx hy => simp only [map_add] at hx hy ⊢; rw [hx, hy]
-    | tmul k x => ?_
-    obtain ⟨s0, s1⟩ := x
-    have hk : ∀ {N : Type u} [AddCommGroup N] [Module A N] (y : N),
-        (k ⊗ₜ[A] y : A' ⊗[A] N) = k • ((1 : A') ⊗ₜ[A] y) := fun y => by
-      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    simp only [LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply]
-    rw [hk, _root_.map_smul, _root_.map_smul, _root_.map_smul, _root_.map_smul]
-    congr 1
-    have he1 : ∀ y, e1 y = ε01 y := fun _ => rfl
-    rw [he0, he1, LinearMap.baseChange_tmul, TwoChartCech.Sections.cechDiff_apply,
-      TwoChartCech.Sections.cechDiff_apply]
-    dsimp only
-    rw [TensorProduct.tmul_sub, hr0, hr1]
-    exact (map_sub ε01 _ _).symm
-
-  have hmem : ∀ y, y ∈ LinearMap.ker (S.cechDiff.baseChange A') ↔ e0 y ∈ LinearMap.ker SK.cechDiff := by
-    intro y
-    rw [LinearMap.mem_ker, LinearMap.mem_ker]
-    have h1 : SK.cechDiff (e0 y) = e1 (S.cechDiff.baseChange A' y) :=
-      congrArg (fun φ : _ →ₗ[A'] _ => φ y) hcomm
-    rw [h1]
-    exact ⟨fun h => by rw [h, map_zero], fun h => e1.injective (by rw [h, map_zero])⟩
-  let κ₀ : LinearMap.ker (S.cechDiff.baseChange A') →ₗ[A'] LinearMap.ker SK.cechDiff :=
-    (e0.toLinearMap ∘ₗ (LinearMap.ker (S.cechDiff.baseChange A')).subtype).codRestrict _
-      (fun y => (hmem y.1).mp y.2)
-  have hκ₀ : Function.Bijective κ₀ := by
-    refine ⟨fun y z h => Subtype.ext (e0.injective (congrArg Subtype.val h)), fun z => ?_⟩
-    refine ⟨⟨e0.symm z.1, (hmem _).mpr (by rw [LinearEquiv.apply_symm_apply]; exact z.2)⟩, ?_⟩
-    exact Subtype.ext (e0.apply_symm_apply z.1)
-  refine ⟨fun hs => ?_, LinearEquiv.ofBijective κ₀ hκ₀, fun x hx => ?_⟩
-  · have hd : ∀ y, S.cechDiff.baseChange A' y = e1.symm (SK.cechDiff (e0 y)) := fun y => by
-      have h1 : SK.cechDiff (e0 y) = e1 (S.cechDiff.baseChange A' y) :=
-        congrArg (fun φ : _ →ₗ[A'] _ => φ y) hcomm
-      rw [h1, LinearEquiv.symm_apply_apply]
-    intro z
-    obtain ⟨w, hw⟩ := hs (e1 z)
-    exact ⟨e0.symm w, by rw [hd, LinearEquiv.apply_symm_apply, hw, LinearEquiv.symm_apply_apply]⟩
-  obtain ⟨s0, s1⟩ := x
-  rw [LinearEquiv.ofBijective_apply]
-  change e0 ((1 : A') ⊗ₜ[A] (s0, s1)) = _
-  rw [he0, hε0, hε1]
   rfl
 
 set_option maxHeartbeats 3200000 in

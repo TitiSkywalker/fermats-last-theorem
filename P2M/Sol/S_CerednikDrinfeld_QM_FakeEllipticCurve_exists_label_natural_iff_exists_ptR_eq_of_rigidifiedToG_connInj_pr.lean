@@ -117,24 +117,6 @@ theorem not_mem_comap_iff {S' : Type} [CommRing S'] [Algebra C S'] (g : S →ₐ
     c ∉ (PrimeSpectrum.comap g.toRingHom 𝔮).asIdeal ↔ g c ∉ 𝔮.asIdeal :=
   Iff.rfl
 
-theorem not_mem_comap_iff' {S' : Type} [CommRing S'] [Algebra C S'] (g : S →ₐ[C] S') (c : S)
-    (𝔮 : PrimeSpectrum S') :
-    c ∉ Ideal.comap g.toRingHom 𝔮.asIdeal ↔ g c ∉ 𝔮.asIdeal :=
-  Iff.rfl
-
-theorem isLocalRing_atPrime (𝔭 : PrimeSpectrum S) : IsLocalRing (Localization.AtPrime 𝔭.asIdeal) :=
-  inferInstance
-
-theorem nontrivial_atPrime (𝔭 : PrimeSpectrum S) : Nontrivial (Localization.AtPrime 𝔭.asIdeal) :=
-  inferInstance
-
-theorem isNoetherianRing_atPrime [IsNoetherianRing S] (𝔭 : PrimeSpectrum S) :
-    IsNoetherianRing (Localization.AtPrime 𝔭.asIdeal) :=
-  inferInstance
-
-theorem isNoetherianRing_away [IsNoetherianRing S] (c : S) : IsNoetherianRing (Localization.Away c) :=
-  inferInstance
-
 theorem isIdempotentElem_atPrime (𝔭 : PrimeSpectrum S) (e : Localization.AtPrime 𝔭.asIdeal)
     (he : IsIdempotentElem e) : e = 0 ∨ e = 1 :=
   isIdempotentElem_local e he

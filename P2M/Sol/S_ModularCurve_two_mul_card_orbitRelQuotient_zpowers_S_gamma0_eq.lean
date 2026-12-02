@@ -275,16 +275,8 @@ def lineEquiv : SL(2, ℤ) ⧸ Gamma0 N ≃ {L : AddSubgroup (V N) // IsAddCycli
     apply Subtype.ext
     exact (exists_lineOf_eq N L.1 L.2.1 L.2.2).choose_spec
 
-theorem lineEquiv_mk (g : SL(2, ℤ)) : ((lineEquiv N (g : SL(2, ℤ) ⧸ Gamma0 N)) : AddSubgroup (V N)) = lineOf N g :=
-  rfl
-
 def τS : V N →+ V N where
   toFun v := (-v.2, v.1)
-  map_zero' := by simp
-  map_add' v w := by ext <;> simp <;> try ring
-
-def τST : V N →+ V N where
-  toFun v := (-v.2, v.1 + v.2)
   map_zero' := by simp
   map_add' v w := by ext <;> simp <;> try ring
 
@@ -300,27 +292,8 @@ theorem col_S_mul (g : SL(2, ℤ)) : col N (ModularGroup.S * g) = τS N (col N g
     rw [hm, Matrix.SpecialLinearGroup.coe_mul]
     simp [Matrix.mul_apply, Fin.sum_univ_two, hS, ModularGroup.S]
 
-theorem col_ST_mul (g : SL(2, ℤ)) : col N (ModularGroup.S * ModularGroup.T * g) = τST N (col N g) := by
-  have hm : red N (ModularGroup.S * ModularGroup.T * g) = red N (ModularGroup.S * ModularGroup.T) * red N g :=
-    map_mul _ _ g
-  have hST : ModularGroup.S * ModularGroup.T = ⟨!![0, -1; 1, 1], by decide⟩ := by decide
-  have hS : ∀ i j, red N (ModularGroup.S * ModularGroup.T) i j
-      = (((ModularGroup.S * ModularGroup.T) i j : ℤ) : ZMod N) := red_apply N _
-  unfold col τST
-  ext
-  · show red N (ModularGroup.S * ModularGroup.T * g) 0 0 = -red N g 1 0
-    rw [hm, Matrix.SpecialLinearGroup.coe_mul]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hS, hST]
-  · show red N (ModularGroup.S * ModularGroup.T * g) 1 0 = red N g 0 0 + red N g 1 0
-    rw [hm, Matrix.SpecialLinearGroup.coe_mul]
-    simp [Matrix.mul_apply, Fin.sum_univ_two, hS, hST]
-
 theorem lineOf_S_mul (g : SL(2, ℤ)) : lineOf N (ModularGroup.S * g) = (lineOf N g).map (τS N) := by
   rw [lineOf, lineOf, col_S_mul, AddMonoidHom.map_zmultiples]
-
-theorem lineOf_ST_mul (g : SL(2, ℤ)) :
-    lineOf N (ModularGroup.S * ModularGroup.T * g) = (lineOf N g).map (τST N) := by
-  rw [lineOf, lineOf, col_ST_mul, AddMonoidHom.map_zmultiples]
 
 def fixedEquiv (A : SL(2, ℤ)) (τ : V N →+ V N) (hτ : ∀ g, lineOf N (A * g) = (lineOf N g).map τ) :
     fixedBy (SL(2, ℤ) ⧸ Gamma0 N) A
@@ -372,18 +345,6 @@ theorem fixedBy_mul_of_trivial (A B : SL(2, ℤ)) (hB : ∀ x : X N, B • x = x
   ext x
   simp only [MulAction.mem_fixedBy, mul_smul, hB]
 
-theorem fixedBy_sq_of_cube (A : SL(2, ℤ)) (hA : ∀ x : X N, A ^ 3 • x = x) :
-    fixedBy (X N) (A ^ 2) = fixedBy (X N) A := by
-  ext x
-  simp only [MulAction.mem_fixedBy]
-  constructor
-  · intro h
-    have h3 := hA x
-    rw [pow_succ', mul_smul, h] at h3
-    exact h3
-  · intro h
-    rw [sq, mul_smul, h, h]
-
 theorem natCard_fixedBy_one : Nat.card (fixedBy (X N) (1 : SL(2, ℤ))) = Nat.card (X N) := by
   rw [MulAction.fixedBy_one_eq_univ]
   exact Nat.card_congr (Equiv.Set.univ _)
@@ -418,16 +379,8 @@ theorem orderOf_S : orderOf ModularGroup.S = 4 := by
   refine ⟨by decide, fun m hm hm0 => ?_⟩
   interval_cases m <;> decide
 
-theorem orderOf_ST : orderOf (ModularGroup.S * ModularGroup.T) = 6 := by
-  rw [orderOf_eq_iff (by norm_num)]
-  refine ⟨by decide, fun m hm hm0 => ?_⟩
-  interval_cases m <;> decide
-
 theorem S_sq_smul (x : X N) : ModularGroup.S ^ 2 • x = x := by
   rw [show ModularGroup.S ^ 2 = -1 by decide]; exact neg_one_smul N x
-
-theorem ST_cube_smul (x : X N) : (ModularGroup.S * ModularGroup.T) ^ 3 • x = x := by
-  rw [show (ModularGroup.S * ModularGroup.T) ^ 3 = -1 by decide]; exact neg_one_smul N x
 
 theorem two_mul_card_orbits_S :
     2 * Nat.card (orbitRel.Quotient (Subgroup.zpowers ModularGroup.S) (X N))
@@ -441,23 +394,6 @@ theorem two_mul_card_orbits_S :
     rw [show ModularGroup.S * (ModularGroup.S * ModularGroup.S) = ModularGroup.S * ModularGroup.S ^ 2 by rw [sq]]
     exact fixedBy_mul_of_trivial N _ _ (S_sq_smul N)
   rw [h2, h3, natCard_fixedBy_one] at hB
-  omega
-
-theorem three_mul_card_orbits_ST :
-    3 * Nat.card (orbitRel.Quotient (Subgroup.zpowers (ModularGroup.S * ModularGroup.T)) (X N))
-      = Nat.card (X N) + 2 * Nat.card (fixedBy (X N) (ModularGroup.S * ModularGroup.T)) := by
-  have hB := burnside N (ModularGroup.S * ModularGroup.T) 6 (by norm_num) orderOf_ST
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, pow_zero, pow_one] at hB
-  have h2 : fixedBy (X N) ((ModularGroup.S * ModularGroup.T) ^ 2) = fixedBy (X N) (ModularGroup.S * ModularGroup.T) := fixedBy_sq_of_cube N (ModularGroup.S * ModularGroup.T) (ST_cube_smul N)
-  have h3 : fixedBy (X N) ((ModularGroup.S * ModularGroup.T) ^ 3) = fixedBy (X N) (1 : SL(2, ℤ)) := by
-    ext x; simp only [MulAction.mem_fixedBy, ST_cube_smul, one_smul]
-  have h4 : fixedBy (X N) ((ModularGroup.S * ModularGroup.T) ^ 4) = fixedBy (X N) (ModularGroup.S * ModularGroup.T) := by
-    rw [show (ModularGroup.S * ModularGroup.T) ^ 4 = (ModularGroup.S * ModularGroup.T) * (ModularGroup.S * ModularGroup.T) ^ 3 by rw [pow_succ']]
-    exact fixedBy_mul_of_trivial N _ _ (ST_cube_smul N)
-  have h5 : fixedBy (X N) ((ModularGroup.S * ModularGroup.T) ^ 5) = fixedBy (X N) (ModularGroup.S * ModularGroup.T) := by
-    rw [show (ModularGroup.S * ModularGroup.T) ^ 5 = (ModularGroup.S * ModularGroup.T) ^ 2 * (ModularGroup.S * ModularGroup.T) ^ 3 by rw [← pow_add]]
-    rw [fixedBy_mul_of_trivial N _ _ (ST_cube_smul N), h2]
-  rw [h2, h3, h4, h5, natCard_fixedBy_one] at hB
   omega
 
 theorem natCast_M_ne_zero {p M : ℕ} (hp : p.Prime) (hM : N = p * M) (hMpos : 0 < M) : (M : ZMod N) ≠ 0 := by
@@ -484,33 +420,6 @@ theorem natCard_fixedBy_S : Nat.card (fixedBy (X N) ModularGroup.S) = ModularCur
     refine ⟨((M : ZMod N), 0), addOrderOf_test N hM hMpos, fun k hk => ?_⟩
     have := congrArg Prod.snd hk
     simp [τS] at this
-    exact natCast_M_ne_zero N hp hM hMpos this
-
-theorem map_neg_eq (τ : V N →+ V N) (L : AddSubgroup (V N)) : L.map (-τ) = L.map τ := by
-  ext w
-  simp only [AddSubgroup.mem_map, AddMonoidHom.neg_apply]
-  constructor
-  · rintro ⟨v, hv, rfl⟩
-    exact ⟨-v, L.neg_mem hv, by rw [map_neg]⟩
-  · rintro ⟨v, hv, rfl⟩
-    exact ⟨-v, L.neg_mem hv, by rw [map_neg, neg_neg]⟩
-
-theorem natCard_fixedBy_ST :
-    Nat.card (fixedBy (X N) (ModularGroup.S * ModularGroup.T)) = ModularCurve.nuThree N := by
-  rw [Nat.card_congr (fixedEquiv N (ModularGroup.S * ModularGroup.T) (τST N) (lineOf_ST_mul N))]
-  have e : {L : AddSubgroup (V N) // IsAddCyclic L ∧ Nat.card L = N ∧ L.map (τST N) = L}
-      ≃ {L : AddSubgroup (V N) // IsAddCyclic L ∧ Nat.card L = N ∧ L.map (-τST N) = L} :=
-    Equiv.subtypeEquivRight fun L => by rw [map_neg_eq]
-  rw [Nat.card_congr e]
-  refine ZMod.natCard_isAddCyclic_addSubgroup_prod_map_eq_nuThree N (-τST N) (fun v => ?_) ?_
-  · obtain ⟨x, y⟩ := v
-    ext <;> simp [τST] <;> try ring
-  · intro p hp hpN
-    obtain ⟨M, hM⟩ := hpN
-    have hMpos : 0 < M := Nat.pos_of_ne_zero (by rintro rfl; exact NeZero.ne N (by simpa using hM))
-    refine ⟨((M : ZMod N), 0), addOrderOf_test N hM hMpos, fun k hk => ?_⟩
-    have := congrArg Prod.snd hk
-    simp [τST] at this
     exact natCast_M_ne_zero N hp hM hMpos this
 
 end EllipticCount

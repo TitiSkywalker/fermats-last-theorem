@@ -28,11 +28,6 @@ def τB {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
       show algebraMap B C b • τ t = b • τ t
       exact algebraMap_smul C b (τ t) }
 
-theorem τB_apply {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
-    {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (T : Type) [AddCommGroup T] [Module B T] [Module.Invertible B T]
-    (T' : Type) [AddCommGroup T'] [Module C T'] [Module.Invertible C T'] [Module B T'] [IsScalarTower B C T']
-    (τ : T →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B C : B →ₐ[𝒪] C) : B →+* C)] T') (t : T) : τB T T' τ t = τ t := rfl
-
 theorem isBaseChange_τB {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
     {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (T : Type) [AddCommGroup T] [Module B T] [Module.Invertible B T]
     (T' : Type) [AddCommGroup T'] [Module C T'] [Module.Invertible C T'] [Module B T'] [IsScalarTower B C T']
@@ -79,28 +74,6 @@ end B24D
 
 namespace B24D
 
-theorem iso_γ_mk {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
-    {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (S : Submonoid B) [IsLocalization S C] (T : Type) [AddCommGroup T] [Module B T] [Module.Invertible B T]
-    (T' : Type) [AddCommGroup T'] [Module C T'] [Module.Invertible C T'] [Module B T'] [IsScalarTower B C T']
-    (τ : T →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B C : B →ₐ[𝒪] C) : B →+* C)] T')
-    (hτ : Submodule.span C (Set.range τ) = ⊤) (y : PrimeSpectrum C) (t : T) (s : B)
-    (hs : s ∈ (PrimeSpectrum.comap (algebraMap B C) y).asIdeal.primeCompl) :
-    haveI := isLocalizedModule_γ S T T' τ hτ y
-    IsLocalizedModule.iso (PrimeSpectrum.comap (algebraMap B C) y).asIdeal.primeCompl (γ T T' τ y)
-        (LocalizedModule.mk t ⟨s, hs⟩) =
-      LocalizedModule.mk (τ t) (⟨algebraMap B C s, hs⟩ : y.asIdeal.primeCompl) := by
-  haveI := isLocalizedModule_γ S T T' τ hτ y
-  apply ((Module.End.isUnit_iff _).mp
-    (IsLocalizedModule.map_units (γ T T' τ y) ⟨s, hs⟩)).1
-  rw [Module.algebraMap_end_apply, Module.algebraMap_end_apply, ← map_smul, LocalizedModule.smul'_mk,
-    ← algebraMap_smul C s (LocalizedModule.mk (τ t) (⟨algebraMap B C s, hs⟩ : y.asIdeal.primeCompl)),
-    LocalizedModule.smul'_mk]
-  have h1 : LocalizedModule.mk (s • t) (⟨s, hs⟩ : (PrimeSpectrum.comap (algebraMap B C) y).asIdeal.primeCompl) =
-      LocalizedModule.mk t 1 := LocalizedModule.mk_cancel ⟨s, hs⟩ t
-  have h2 : LocalizedModule.mk (algebraMap B C s • τ t) (⟨algebraMap B C s, hs⟩ : y.asIdeal.primeCompl) =
-      LocalizedModule.mk (τ t) 1 := LocalizedModule.mk_cancel (⟨algebraMap B C s, hs⟩ : y.asIdeal.primeCompl) (τ t)
-  rw [h1, h2, IsLocalizedModule.iso_mk_one, γ_apply]
-
 end B24D
 
 namespace B24D
@@ -119,9 +92,6 @@ noncomputable def ιB (A : Type) [CommRing A] [Algebra 𝒪 A] [Algebra B A] [Is
       rw [rTensor_smul_left (IsScalarTower.toAlgHom 𝒪 B A) N b p, IsScalarTower.toAlgHom_apply, algebraMap_smul]
       rfl }
 
-theorem ιB_apply (N : FullLattice 𝒪 K) (p : latticeBaseChange 𝒪 K B N) :
-    ιB A N p = LinearMap.rTensor (↥N.1) (IsScalarTower.toAlgHom 𝒪 B A).toLinearMap p := rfl
-
 theorem ιB_one_tmul (N : FullLattice 𝒪 K) (v : ↥N.1) : ιB A N ((1 : B) ⊗ₜ[𝒪] v) = (1 : A) ⊗ₜ[𝒪] v :=
   rTensor_one_tmul _ N v
 
@@ -130,26 +100,6 @@ theorem isLocalizedModule_ιB (S : Submonoid B) [IsLocalization S A] (N : FullLa
   (isLocalizedModule_iff_isBaseChange S A _).mpr
     (IsBaseChange.of_equiv (TensorProduct.AlgebraTensorModule.cancelBaseChange 𝒪 B A A (↥N.1))
       (fun p => cancelBaseChange_one_tmul (IsScalarTower.toAlgHom 𝒪 B A) (fun _ => rfl) N p))
-
-theorem ιB_mem_lineBaseChange_iff (S : Submonoid B) [IsLocalization S A] (N : FullLattice 𝒪 K)
-    (D : Submodule B (latticeBaseChange 𝒪 K B N)) (p : latticeBaseChange 𝒪 K B N) :
-    ιB A N p ∈ lineBaseChange (IsScalarTower.toAlgHom 𝒪 B A) N D ↔ ∃ s ∈ S, s • p ∈ D := by
-  haveI := isLocalizedModule_ιB (𝒪 := 𝒪) (A := A) S N
-  have hspan : lineBaseChange (IsScalarTower.toAlgHom 𝒪 B A) N D = D.localized' A S (ιB A N) := by
-    rw [Submodule.localized'_eq_span]; rfl
-  rw [hspan, Submodule.mem_localized']
-  constructor
-  · rintro ⟨m, hm, s, hms⟩
-    rw [IsLocalizedModule.mk'_eq_iff, Submonoid.smul_def, ← map_smul] at hms
-    obtain ⟨c, hc⟩ := (IsLocalizedModule.eq_iff_exists S (ιB A N)).mp hms
-    refine ⟨c * s, mul_mem c.2 s.2, ?_⟩
-    rw [mul_smul]
-    have hc' : (c : B) • ((s : B) • p) = (c : B) • m := by
-      rw [← Submonoid.smul_def, ← Submonoid.smul_def c m, hc]
-    rw [hc']
-    exact D.smul_mem _ hm
-  · rintro ⟨s, hs, hsp⟩
-    exact ⟨s • p, hsp, ⟨s, hs⟩, by rw [IsLocalizedModule.mk'_eq_iff, Submonoid.smul_def, map_smul]⟩
 
 end Loc
 
@@ -161,30 +111,6 @@ theorem map_mk {R : Type} [CommRing R] (S : Submonoid R) {M N : Type} [AddCommGr
     [AddCommGroup N] [Module R N] (g : M →ₗ[R] N) (m : M) (s : S) :
     LocalizedModule.map S g (LocalizedModule.mk m s) = LocalizedModule.mk (g m) s :=
   IsLocalizedModule.map_LocalizedModules S g m s
-
-theorem iso_γ_natural {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
-    {C : Type} [CommRing C] [Algebra 𝒪 C] [Algebra B C] [IsScalarTower 𝒪 B C] (S : Submonoid B) [IsLocalization S C]
-    (T₀ : Type) [AddCommGroup T₀] [Module B T₀] [Module.Invertible B T₀]
-    (T₀' : Type) [AddCommGroup T₀'] [Module C T₀'] [Module.Invertible C T₀'] [Module B T₀'] [IsScalarTower B C T₀']
-    (τ₀ : T₀ →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B C : B →ₐ[𝒪] C) : B →+* C)] T₀')
-    (hτ₀ : Submodule.span C (Set.range τ₀) = ⊤)
-    (T₁ : Type) [AddCommGroup T₁] [Module B T₁] [Module.Invertible B T₁]
-    (T₁' : Type) [AddCommGroup T₁'] [Module C T₁'] [Module.Invertible C T₁'] [Module B T₁'] [IsScalarTower B C T₁']
-    (τ₁ : T₁ →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B C : B →ₐ[𝒪] C) : B →+* C)] T₁')
-    (hτ₁ : Submodule.span C (Set.range τ₁) = ⊤)
-    (y : PrimeSpectrum C) (P : T₀ →ₗ[B] T₁) (P' : T₀' →ₗ[C] T₁') (hP : ∀ t, τ₁ (P t) = P' (τ₀ t))
-    (m : stalk B (PrimeSpectrum.comap (algebraMap B C) y) T₀) :
-    haveI := isLocalizedModule_γ S T₀ T₀' τ₀ hτ₀ y
-    haveI := isLocalizedModule_γ S T₁ T₁' τ₁ hτ₁ y
-    IsLocalizedModule.iso (PrimeSpectrum.comap (algebraMap B C) y).asIdeal.primeCompl (γ T₁ T₁' τ₁ y)
-        (LocalizedModule.map (PrimeSpectrum.comap (algebraMap B C) y).asIdeal.primeCompl P m) =
-      LocalizedModule.map y.asIdeal.primeCompl P'
-        (IsLocalizedModule.iso (PrimeSpectrum.comap (algebraMap B C) y).asIdeal.primeCompl (γ T₀ T₀' τ₀ y) m) := by
-  haveI := isLocalizedModule_γ S T₀ T₀' τ₀ hτ₀ y
-  haveI := isLocalizedModule_γ S T₁ T₁' τ₁ hτ₁ y
-  induction m using LocalizedModule.induction_on with
-  | h t s =>
-    rw [map_mk, iso_γ_mk S T₁ T₁' τ₁ hτ₁ y (P t) s s.2, iso_γ_mk S T₀ T₀' τ₀ hτ₀ y t s s.2, map_mk, hP]
 
 end B24D
 
@@ -394,9 +320,6 @@ def compσ (σ : T' →ₛₗ[((IsScalarTower.toAlgHom 𝒪 A C : A →ₐ[𝒪]
       rw [LinearMap.map_smulₛₗ, LinearMap.map_smulₛₗ]
       show (IsScalarTower.toAlgHom 𝒪 A C) ((IsScalarTower.toAlgHom 𝒪 B A) b) • σ (τ t) = algebraMap B C b • σ (τ t)
       rw [IsScalarTower.toAlgHom_apply, IsScalarTower.toAlgHom_apply, ← IsScalarTower.algebraMap_apply] }
-
-theorem compσ_apply (σ : T' →ₛₗ[((IsScalarTower.toAlgHom 𝒪 A C : A →ₐ[𝒪] C) : A →+* C)] T'')
-    (τ : T →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B A : B →ₐ[𝒪] A) : B →+* A)] T') (t : T) : compσ σ τ t = σ (τ t) := rfl
 
 theorem span_range_compσ (σ : T' →ₛₗ[((IsScalarTower.toAlgHom 𝒪 A C : A →ₐ[𝒪] C) : A →+* C)] T'')
     (τ : T →ₛₗ[((IsScalarTower.toAlgHom 𝒪 B A : B →ₐ[𝒪] A) : B →+* A)] T')

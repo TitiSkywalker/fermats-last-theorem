@@ -40,21 +40,6 @@ theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
     simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
 
-open scoped WeierstrassCurve.Projective in
-
-theorem pointClass_eq_pointAtInfinity {F : Type*} [Field F]
-    {V : WeierstrassCurve.Projective F} {P : Fin 3 → F}
-    (hP : eval P V.polynomial = 0) (hPz : P 2 = 0) (hP0 : P ≠ 0) :
-    (⟦P⟧ : WeierstrassCurve.Projective.PointClass F) = ⟦![0, 1, 0]⟧ := by
-  have hx : P 0 = 0 := WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero (W' := V) hP hPz
-  have hy : P 1 ≠ 0 := by
-    intro hy
-    exact hP0 (by funext i; fin_cases i <;> assumption)
-  refine Quotient.sound ⟨Units.mk0 (P 1) hy, ?_⟩
-  funext i
-  fin_cases i <;>
-    simp [hx, hPz, Units.smul_def, Pi.smul_apply, smul_eq_mul]
-
 end PointDictionary
 
 end ProjWeierstrassDehomog

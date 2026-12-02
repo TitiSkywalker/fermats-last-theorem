@@ -44,15 +44,6 @@ theorem isIntegralQExp_intCast_smul_one (a : ℤ) :
   ext n
   simp [PowerSeries.coeff_C, Algebra.smul_def]
 
-theorem intSeriesC_ne_zero_iff (p : PowerSeries ℤ) : intSeriesC ℚ p ≠ 0 ↔ p ≠ 0 := by
-  rw [intSeriesC, Ne, Ne, not_iff_not]
-  constructor
-  · intro h
-    apply PowerSeries.map_injective (Int.castRingHom ℚ) Int.cast_injective
-    rw [map_zero]
-    exact HahnSeries.ofPowerSeries_injective (h.trans (map_zero _).symm)
-  · rintro rfl; simp
-
 theorem intSeriesC_add (K : Type*) [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
   simp [intSeriesC]

@@ -75,13 +75,6 @@ def castHomT {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A} (
 @[scoped simp] theorem castHomT_toSeries {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
     (w : X.Hom Y) : (castHomT h w).toSeries = w.toSeries := rfl
 
-theorem castHomT_isIso {Y Y' : FormalODModule q A} (h : Y = Y') {X : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) : (castHomT h w).IsIso := by
-  subst h
-  have : castHomT rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
-
 theorem inverse_unique {s g₁ g₂ : Series A} (hs : ∀ i, constantCoeff (s i) = 0)
     (hg₂ : ∀ i, constantCoeff (g₂ i) = 0)
     (h₁ : g₁.comp s = Series.id A) (h₂ : s.comp g₂ = Series.id A) : g₁ = g₂ := by
@@ -152,8 +145,6 @@ theorem ker_resD_sq : RingHom.ker (resD k) ^ (1 + 1) = ⊥ := by
     rw [TrivSqZeroExt.fst_mul, hr, zero_mul]
   · change TrivSqZeroExt.snd (r * s) = 0
     rw [DualNumber.snd_mul, hr, hs, zero_mul, mul_zero, add_zero]
-
-theorem resD_comp_inl : (resD k).comp (TrivSqZeroExt.inlHom k k) = RingHom.id k := RingHom.ext fun _ => rfl
 
 variable {k}
 
@@ -238,8 +229,6 @@ def Zc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
   zero_mem' := MvFormalGroup.IsSymmTwoCocycle.zero F₀
   smul_mem' a _ h := isSymmTwoCocycle_smul a h
 
-theorem mem_Zc {Γ : MvPowerSeries (Fin n ⊕ Fin n) k} : Γ ∈ Zc F₀ ↔ F₀.IsSymmTwoCocycle Γ := Iff.rfl
-
 def Bc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
   carrier := {Γ | ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ = F₀.addCoboundary g}
   add_mem' := by
@@ -249,9 +238,6 @@ def Bc : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
   smul_mem' := by
     rintro a _ ⟨g, hg, rfl⟩
     exact ⟨a • g, by rw [MvPowerSeries.constantCoeff_smul, hg, smul_zero], (addCoboundary_smul F₀ a g).symm⟩
-
-theorem mem_Bc {Γ : MvPowerSeries (Fin n ⊕ Fin n) k} :
-    Γ ∈ Bc F₀ ↔ ∃ g : MvPowerSeries (Fin n) k, g.constantCoeff = 0 ∧ Γ = F₀.addCoboundary g := Iff.rfl
 
 abbrev BinZ : Submodule k (Zc F₀) := (Bc F₀).comap (Zc F₀).subtype
 

@@ -29,9 +29,6 @@ def locSub (B : Subalgebra A F) (𝔭 : Ideal ↥B) [𝔭.IsPrime] : Subalgebra 
   algebraMap_mem' := fun a =>
     ⟨algebraMap A ↥B a, 1, fun h1 => ‹𝔭.IsPrime›.ne_top ((Ideal.eq_top_iff_one 𝔭).mpr h1), by simp⟩
 
-theorem mem_locSub_iff (B : Subalgebra A F) (𝔭 : Ideal ↥B) [𝔭.IsPrime] (f : F) :
-    f ∈ locSub B 𝔭 ↔ ∃ b c : ↥B, c ∉ 𝔭 ∧ f * (c : F) = (b : F) := Iff.rfl
-
 theorem le_locSub (B : Subalgebra A F) (𝔭 : Ideal ↥B) [𝔭.IsPrime] : B ≤ locSub B 𝔭 :=
   fun f hf => ⟨⟨f, hf⟩, 1, fun h1 => ‹𝔭.IsPrime›.ne_top ((Ideal.eq_top_iff_one 𝔭).mpr h1), by simp⟩
 

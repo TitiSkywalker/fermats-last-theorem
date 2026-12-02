@@ -135,12 +135,6 @@ theorem lineUIdeal_le_originIdeal : lineUIdeal t 𝔭 ht ≤ originIdeal t 𝔭 
   simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at this
   rw [← this, hc, map_zero]
 
-theorem lineVIdeal_ne_lineUIdeal [𝔭.IsPrime] : lineVIdeal t 𝔭 ht ≠ lineUIdeal t 𝔭 ht := fun h =>
-  U_notMem_lineVIdeal t 𝔭 ht (h ▸ U_mem_lineUIdeal t 𝔭 ht)
-
-theorem originIdeal_ne_lineVIdeal [𝔭.IsPrime] : originIdeal t 𝔭 ht ≠ lineVIdeal t 𝔭 ht := fun h =>
-  U_notMem_lineVIdeal t 𝔭 ht (h ▸ U_mem_originIdeal t 𝔭 ht)
-
 theorem originIdeal_ne_lineUIdeal [𝔭.IsPrime] : originIdeal t 𝔭 ht ≠ lineUIdeal t 𝔭 ht := fun h =>
   V_notMem_lineUIdeal t 𝔭 ht (h ▸ V_mem_originIdeal t 𝔭 ht)
 
@@ -237,21 +231,6 @@ theorem comap_resolutionChart_originIdeal (i : Fin e) :
   · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_V, map_mul,
       originHom_V, mul_zero]
 
-theorem comap_resolutionChart_lineVIdeal_of_pos (i : Fin e) (hi : 1 ≤ (i : ℕ)) :
-    (lineVIdeal t 𝔭 ht).comap (resolutionChart t e i).toRingHom = vertexIdeal t 𝔭 ht e (one_le e i) := by
-  rw [lineVIdeal, RingHom.comap_ker, vertexIdeal, originIdeal]
-  have key : (lineVHom t 𝔭 ht).toRingHom.comp (resolutionChart t e i).toRingHom =
-      (Polynomial.C : W ⧸ 𝔭 →+* (W ⧸ 𝔭)[X]).comp (originHom (t ^ e) 𝔭 (t_pow_mem t 𝔭 ht e (one_le e i))).toRingHom := by
-    refine ringHom_ext' (t ^ e) (fun w => ?_) ?_ ?_
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgHom.commutes]
-      rw [IsScalarTower.algebraMap_apply W (W ⧸ 𝔭) (W ⧸ 𝔭)[X], Polynomial.algebraMap_eq]
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_U, map_mul,
-        lineVHom_U, originHom_U, map_zero, AlgHom.commutes]
-      rw [algebraMap_poly_eq_zero_of_mem 𝔭 (t_pow_mem t 𝔭 ht _ hi), zero_mul]
-    · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, resolutionChart_V, map_mul,
-        lineVHom_V, originHom_V, map_zero, mul_zero]
-  rw [key, FibrePointsAux.ker_comp_of_injective _ Polynomial.C_injective]
-
 theorem comap_resolutionChart_lineUIdeal_of_lt (i : Fin e) (hi : (i : ℕ) + 1 < e) :
     (lineUIdeal t 𝔭 ht).comap (resolutionChart t e i).toRingHom = vertexIdeal t 𝔭 ht e (one_le e i) := by
   rw [lineUIdeal, RingHom.comap_ker, vertexIdeal, originIdeal]
@@ -325,9 +304,6 @@ def quotBase (I : Ideal (CrossingQuotient W t)) (hI : algebraMap W (CrossingQuot
     rw [map_mul]
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (I.mul_mem_left _ hI))
 
-theorem quotBase_mk (I : Ideal (CrossingQuotient W t)) (hI) (w : W) :
-    quotBase t I hI (Ideal.Quotient.mk _ w) = Ideal.Quotient.mk I (algebraMap W _ w) := rfl
-
 def quotSpanUEquiv_fwd : (CrossingQuotient W t ⧸ Ideal.span {U t}) →ₐ[W] (W ⧸ Ideal.span ({t} : Set W))[X] :=
   Ideal.Quotient.liftₐ (Ideal.span {U t}) (lineUHom t (Ideal.span {t}) (mem_span_t t)) (by
     intro a ha
@@ -342,10 +318,6 @@ def quotSpanUEquiv_bwd : (W ⧸ Ideal.span ({t} : Set W))[X] →ₐ[W] (Crossing
 
 theorem quotSpanUEquiv_bwd_X : quotSpanUEquiv_bwd t Polynomial.X = Ideal.Quotient.mk _ (V t) :=
   Polynomial.aevalTower_X _ _
-
-theorem quotSpanUEquiv_bwd_C (w : W) :
-    quotSpanUEquiv_bwd t (Polynomial.C (Ideal.Quotient.mk _ w)) = Ideal.Quotient.mk _ (algebraMap W _ w) := by
-  rw [quotSpanUEquiv_bwd, Polynomial.aevalTower_C, quotBase_mk]
 
 theorem quotSpanUEquiv_fwd_bwd : (quotSpanUEquiv_fwd t).comp (quotSpanUEquiv_bwd t) = AlgHom.id W _ := by
   refine Polynomial.algHom_ext' (Ideal.Quotient.algHom_ext W (FibrePointsAux.algHom_base_ext _ _)) ?_
@@ -370,12 +342,6 @@ theorem quotSpanUEquiv_bwd_fwd : (quotSpanUEquiv_bwd t).comp (quotSpanUEquiv_fwd
 def quotSpanUEquiv : (CrossingQuotient W t ⧸ Ideal.span {U t}) ≃ₐ[W] (W ⧸ Ideal.span ({t} : Set W))[X] :=
   AlgEquiv.ofAlgHom (quotSpanUEquiv_fwd t) (quotSpanUEquiv_bwd t) (quotSpanUEquiv_fwd_bwd t) (quotSpanUEquiv_bwd_fwd t)
 
-theorem quotSpanUEquiv_mk (c : CrossingQuotient W t) :
-    quotSpanUEquiv t (Ideal.Quotient.mk _ c) = lineUHom t (Ideal.span {t}) (mem_span_t t) c := rfl
-
-theorem quotSpanUEquiv_mk_V : quotSpanUEquiv t (Ideal.Quotient.mk _ (V t)) = Polynomial.X := by
-  rw [quotSpanUEquiv_mk, lineUHom_V]
-
 def quotSpanVEquiv_fwd : (CrossingQuotient W t ⧸ Ideal.span {V t}) →ₐ[W] (W ⧸ Ideal.span ({t} : Set W))[X] :=
   Ideal.Quotient.liftₐ (Ideal.span {V t}) (lineVHom t (Ideal.span {t}) (mem_span_t t)) (by
     intro a ha
@@ -390,10 +356,6 @@ def quotSpanVEquiv_bwd : (W ⧸ Ideal.span ({t} : Set W))[X] →ₐ[W] (Crossing
 
 theorem quotSpanVEquiv_bwd_X : quotSpanVEquiv_bwd t Polynomial.X = Ideal.Quotient.mk _ (U t) :=
   Polynomial.aevalTower_X _ _
-
-theorem quotSpanVEquiv_bwd_C (w : W) :
-    quotSpanVEquiv_bwd t (Polynomial.C (Ideal.Quotient.mk _ w)) = Ideal.Quotient.mk _ (algebraMap W _ w) := by
-  rw [quotSpanVEquiv_bwd, Polynomial.aevalTower_C, quotBase_mk]
 
 theorem quotSpanVEquiv_fwd_bwd : (quotSpanVEquiv_fwd t).comp (quotSpanVEquiv_bwd t) = AlgHom.id W _ := by
   refine Polynomial.algHom_ext' (Ideal.Quotient.algHom_ext W (FibrePointsAux.algHom_base_ext _ _)) ?_
@@ -417,12 +379,6 @@ theorem quotSpanVEquiv_bwd_fwd : (quotSpanVEquiv_bwd t).comp (quotSpanVEquiv_fwd
 
 def quotSpanVEquiv : (CrossingQuotient W t ⧸ Ideal.span {V t}) ≃ₐ[W] (W ⧸ Ideal.span ({t} : Set W))[X] :=
   AlgEquiv.ofAlgHom (quotSpanVEquiv_fwd t) (quotSpanVEquiv_bwd t) (quotSpanVEquiv_fwd_bwd t) (quotSpanVEquiv_bwd_fwd t)
-
-theorem quotSpanVEquiv_mk (c : CrossingQuotient W t) :
-    quotSpanVEquiv t (Ideal.Quotient.mk _ c) = lineVHom t (Ideal.span {t}) (mem_span_t t) c := rfl
-
-theorem quotSpanVEquiv_mk_U : quotSpanVEquiv t (Ideal.Quotient.mk _ (U t)) = Polynomial.X := by
-  rw [quotSpanVEquiv_mk, lineVHom_U]
 
 theorem lineUIdeal_span_eq : lineUIdeal t (Ideal.span {t}) (mem_span_t t) = Ideal.span {U t} := by
   have h : (lineUHom t (Ideal.span {t}) (mem_span_t t)).toRingHom =
@@ -480,53 +436,6 @@ namespace MvPolynomial.CrossingQuotient
 universe u
 
 variable {W : Type u} [CommRing W] (t : W) (e : ℕ)
-
-theorem span_pow_le (he : 1 ≤ e) : Ideal.span ({t ^ e} : Set W) ≤ Ideal.span {t} :=
-  (Ideal.span_singleton_le_iff_mem _).mpr (t_pow_mem t _ (mem_span_t t) e he)
-
-theorem factor_comp_originHom (he : 1 ≤ e) :
-    (Ideal.Quotient.factor (span_pow_le t e he)).comp
-        (originHom (t ^ e) (Ideal.span {t ^ e}) (mem_span_t (t ^ e))).toRingHom =
-      (originHom (t ^ e) (Ideal.span {t}) (t_pow_mem t _ (mem_span_t t) e he)).toRingHom := by
-  refine ringHom_ext' (t ^ e) (fun w => ?_) ?_ ?_
-  · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, AlgHom.commutes]
-    rfl
-  · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, originHom_U, map_zero]
-  · simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, originHom_V, map_zero]
-
-theorem vertexIdeal_span_eq (he : 1 ≤ e) :
-    vertexIdeal t (Ideal.span {t}) (mem_span_t t) e he =
-      Ideal.span {U (t ^ e), V (t ^ e), algebraMap W (CrossingQuotient W (t ^ e)) t} := by
-  apply le_antisymm
-  · intro c hc
-    change c ∈ originIdeal (t ^ e) (Ideal.span {t}) _ at hc
-    rw [mem_originIdeal_iff] at hc
-
-    have h1 : Ideal.Quotient.factor (span_pow_le t e he)
-        (originHom (t ^ e) (Ideal.span {t ^ e}) (mem_span_t (t ^ e)) c) = 0 := by
-      have := congrArg (fun f => f c) (factor_comp_originHom t e he)
-      simp only [RingHom.comp_apply, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom] at this
-      rw [this, hc]
-    obtain ⟨z, hz⟩ := Ideal.Quotient.mk_surjective (originHom (t ^ e) (Ideal.span {t ^ e}) (mem_span_t (t ^ e)) c)
-    rw [← hz, Ideal.Quotient.factor_mk, Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton'] at h1
-    obtain ⟨w, hw⟩ := h1
-
-    have hmem : c - algebraMap W _ (w * t) ∈ originIdeal (t ^ e) (Ideal.span {t ^ e}) (mem_span_t (t ^ e)) := by
-      rw [mem_originIdeal_iff, map_sub, AlgHom.commutes, ← hz, ← hw, sub_eq_zero]; rfl
-    rw [originIdeal_span_eq] at hmem
-    have : c = (c - algebraMap W _ (w * t)) + algebraMap W _ w * algebraMap W _ t := by rw [map_mul]; ring
-    rw [this]
-    refine Ideal.add_mem _ (Ideal.span_mono ?_ hmem) (Ideal.mul_mem_left _ _ (Ideal.subset_span ?_))
-    · intro a ha
-      rcases ha with rfl | rfl
-      · exact Set.mem_insert _ _
-      · exact Set.mem_insert_of_mem _ (Set.mem_insert _ _)
-    · exact Set.mem_insert_of_mem _ (Set.mem_insert_of_mem _ rfl)
-  · rw [Ideal.span_le]
-    rintro a (rfl | rfl | rfl)
-    · exact U_mem_originIdeal _ _ _
-    · exact V_mem_originIdeal _ _ _
-    · exact algebraMap_mem_originIdeal _ _ _ (mem_span_t t)
 
 end MvPolynomial.CrossingQuotient
 
@@ -599,11 +508,6 @@ theorem eq_vertexIdeal_of_mem [𝔭.IsMaximal] (he : 1 ≤ e) {P : Ideal (Crossi
     (h𝔭 : ∀ w ∈ 𝔭, algebraMap W (CrossingQuotient W (t ^ e)) w ∈ P) : P = vertexIdeal t 𝔭 ht e he :=
   eq_originIdeal_of_mem (t ^ e) 𝔭 _ hP hU hV h𝔭
 
-theorem vertexIdeal_eq_span_sup_map (he : 1 ≤ e) :
-    vertexIdeal t 𝔭 ht e he =
-      Ideal.span {U (t ^ e), V (t ^ e)} ⊔ 𝔭.map (algebraMap W (CrossingQuotient W (t ^ e))) :=
-  originIdeal_eq_span_sup_map (t ^ e) 𝔭 _
-
 end MvPolynomial.CrossingQuotient
 
 end
@@ -636,9 +540,6 @@ def quotBaseP (I : Ideal (CrossingQuotient W t)) (hI : 𝔭.map (algebraMap W (C
     intro a ha
     change Ideal.Quotient.mk I (algebraMap W (CrossingQuotient W t) a) = 0
     exact Ideal.Quotient.eq_zero_iff_mem.mpr (hI (Ideal.mem_map_of_mem _ ha)))
-
-theorem quotBaseP_mk (I : Ideal (CrossingQuotient W t)) (hI) (w : W) :
-    quotBaseP t 𝔭 I hI (Ideal.Quotient.mk _ w) = Ideal.Quotient.mk I (algebraMap W _ w) := rfl
 
 section lineU
 
@@ -863,21 +764,9 @@ theorem origin_injective : Function.Injective (origin t e 𝔭 ht) := fun i j h 
   by_contra hij
   exact ι_apply_ne_of_V_mem t e hij (V_mem_originIdeal t 𝔭 ht) (V_mem_originIdeal t 𝔭 ht) h
 
-theorem lineGen_injective : Function.Injective (lineGen t e 𝔭 ht) := fun i j h => by
-  by_contra hij
-  exact ι_apply_ne_of_V_mem t e hij (V_mem_lineVIdeal t 𝔭 ht) (V_mem_lineVIdeal t 𝔭 ht) h
-
 theorem lineUGen_injective : Function.Injective (lineUGen t e 𝔭 ht) := fun i j h => by
   by_contra hij
   exact ι_apply_ne_of_U_mem t e hij (U_mem_lineUIdeal t 𝔭 ht) (U_mem_lineUIdeal t 𝔭 ht) h
-
-theorem origin_ne_lineGen (i j : Fin e) : origin t e 𝔭 ht i ≠ lineGen t e 𝔭 ht j := by
-  by_cases hij : i = j
-  · subst hij
-    intro h
-    have := congrArg PrimeSpectrum.asIdeal (ι_apply_injective t e i h)
-    exact originIdeal_ne_lineVIdeal t 𝔭 ht this
-  · exact ι_apply_ne_of_V_mem t e hij (V_mem_originIdeal t 𝔭 ht) (V_mem_lineVIdeal t 𝔭 ht)
 
 theorem origin_ne_lineUGen (i j : Fin e) : origin t e 𝔭 ht i ≠ lineUGen t e 𝔭 ht j := by
   by_cases hij : i = j
@@ -886,32 +775,6 @@ theorem origin_ne_lineUGen (i j : Fin e) : origin t e 𝔭 ht i ≠ lineUGen t e
     have := congrArg PrimeSpectrum.asIdeal (ι_apply_injective t e i h)
     exact originIdeal_ne_lineUIdeal t 𝔭 ht this
   · exact ι_apply_ne_of_U_mem t e hij (U_mem_originIdeal t 𝔭 ht) (U_mem_lineUIdeal t 𝔭 ht)
-
-theorem lineUGen_last_ne_lineGen (i : Fin e) (hi : (i : ℕ) + 1 = e) (j : Fin e) :
-    lineUGen t e 𝔭 ht i ≠ lineGen t e 𝔭 ht j := by
-  intro h
-  rw [lineUGen_def, lineGen_def] at h
-  obtain ⟨a, hai, haj, z, hzi, hzj⟩ := (ι_apply_eq_iff t e _ _).mp h
-  cases a with
-  | chart k =>
-    simp only [chart_le_chart] at hai haj
-    subst hai; subst haj
-    rw [glueMap_chart_chart] at hzi hzj
-    have := congrArg PrimeSpectrum.asIdeal (hzi.symm.trans hzj)
-    exact lineVIdeal_ne_lineUIdeal t 𝔭 ht this.symm
-  | overlap k hk =>
-    have hai' := hai
-    simp only [overlap_le_chart] at hai'
-    have hik : (i : ℕ) ≠ k := by
-      intro h2
-      rcases hai' with h1 | h1
-      · have := congrArg Fin.val h1; omega
-      · omega
-    rw [glueMap_overlap_chart_of_ne t e hk hai hik] at hzi
-    exact U_notMem_of_mem_range_overlapToChartRight t ⟨z, hzi⟩ (U_mem_lineUIdeal t 𝔭 ht)
-  | torus h0 =>
-    rw [glueMap_torus_chart] at hzi
-    exact (U_notMem_and_V_notMem_of_mem_range_torusToChart t i ⟨z, hzi⟩).1 (U_mem_lineUIdeal t 𝔭 ht)
 
 theorem specializes_of_le (i : Fin e) {P Q : Ideal (CrossingQuotient W t)} [P.IsPrime] [Q.IsPrime] (h : P ≤ Q) :
     chartPt t e i P ⤳ chartPt t e i Q :=
@@ -963,10 +826,6 @@ theorem toCrossing_chartPt (i : Fin e) (P : Ideal (CrossingQuotient W t)) [P.IsP
 theorem toCrossing_origin (i : Fin e) : toCrossing t e (origin t e 𝔭 ht i) = vertexPt t e 𝔭 ht (one_le e i) := by
   rw [origin, toCrossing_chartPt]; exact PrimeSpectrum.ext (comap_resolutionChart_originIdeal t 𝔭 ht e i)
 
-theorem toCrossing_lineGen_of_pos (i : Fin e) (hi : 1 ≤ (i : ℕ)) :
-    toCrossing t e (lineGen t e 𝔭 ht i) = vertexPt t e 𝔭 ht (one_le e i) := by
-  rw [lineGen, toCrossing_chartPt]; exact PrimeSpectrum.ext (comap_resolutionChart_lineVIdeal_of_pos t 𝔭 ht e i hi)
-
 theorem toCrossing_lineUGen_of_lt (i : Fin e) (hi : (i : ℕ) + 1 < e) :
     toCrossing t e (lineUGen t e 𝔭 ht i) = vertexPt t e 𝔭 ht (one_le e i) := by
   rw [lineUGen, toCrossing_chartPt]; exact PrimeSpectrum.ext (comap_resolutionChart_lineUIdeal_of_lt t 𝔭 ht e i hi)
@@ -1006,12 +865,6 @@ theorem closure_singleton_inter_range_eq_empty {X Y : Type*} [TopologicalSpace X
     (hf : IsOpenEmbedding f) {η : Y} (hη : η ∉ Set.range f) : closure {η} ∩ Set.range f = ∅ := by
   by_contra h
   exact hη (mem_of_closure_singleton_inter_nonempty hf.isOpen_range (Set.nonempty_iff_ne_empty.mpr h))
-
-theorem PrimeSpectrum.closure_singleton_eq {R : Type*} [CommRing R] (P : PrimeSpectrum R) :
-    closure ({P} : Set (PrimeSpectrum R)) = {Q | P.asIdeal ≤ Q.asIdeal} := by
-  ext Q
-  rw [Set.mem_setOf_eq, ← PrimeSpectrum.le_iff_mem_closure]
-  rfl
 
 end V3Glue.Aux
 
@@ -1292,34 +1145,6 @@ theorem closure_lineGen_inter_closure_lineGen_of_two_le (k k' : Fin e) (hk : (k 
     exact this.2 ((lineVIdeal_le_iff t 𝔭 ht).mp hQ').1
   · have := U_notMem_and_V_notMem_of_ι_apply_eq_of_two_le t e h' (Or.inr (by omega))
     exact this.1 ((lineUIdeal_le_iff t 𝔭 ht).mp hQ').1
-
-theorem closure_lineGen_inter_closure_lineUGen_last (i : Fin e) (hi : (i : ℕ) + 1 = e) :
-    closure {lineGen t e 𝔭 ht i} ∩ closure {lineUGen t e 𝔭 ht i} = {origin t e 𝔭 ht i} := by
-  apply Set.eq_singleton_iff_unique_mem.mpr
-  refine ⟨⟨origin_mem_closure_lineGen t e 𝔭 ht i, origin_mem_closure_lineUGen t e 𝔭 ht i⟩, ?_⟩
-  rintro z ⟨hz1, hz2⟩
-  obtain ⟨Q', hQ', rfl⟩ := (mem_closure_lineUGen_last_iff t e 𝔭 ht i hi z).mp hz2
-  rcases (mem_closure_lineGen_iff t e 𝔭 ht i _).mp hz1 with ⟨Q, hQ, h⟩ | ⟨j, Q, hj, hQ, h⟩
-  · have hQQ : Q = Q' := ι_apply_injective t e i h
-    subst hQQ
-    rw [eq_originPt_of_lineU_le_of_lineV_le t 𝔭 ht hQ' hQ]; rfl
-  · exfalso
-    have hne : j ≠ i := fun h' => by have := congrArg Fin.val h'; omega
-    exact ι_apply_ne_of_U_mem t e hne ((lineUIdeal_le_iff t 𝔭 ht).mp hQ).1
-      ((lineUIdeal_le_iff t 𝔭 ht).mp hQ').1 h
-
-theorem closure_lineGen_zero_inter_closure_lineUGen_last (k i : Fin e) (hk : (k : ℕ) = 0) (hi : (i : ℕ) + 1 = e)
-    (he : 2 ≤ e) : closure {lineGen t e 𝔭 ht k} ∩ closure {lineUGen t e 𝔭 ht i} = ∅ := by
-  rw [Set.eq_empty_iff_forall_notMem]
-  rintro z ⟨hz1, hz2⟩
-  obtain ⟨Q', hQ', rfl⟩ := (mem_closure_lineUGen_last_iff t e 𝔭 ht i hi z).mp hz2
-  rcases (mem_closure_lineGen_iff t e 𝔭 ht k _).mp hz1 with ⟨Q, hQ, h⟩ | ⟨j, Q, hj, hQ, h⟩
-  · by_cases h1 : (i : ℕ) = k + 1
-    · have := V_notMem_and_U_notMem_of_ι_apply_eq_succ t e h h1
-      exact this.1 ((lineVIdeal_le_iff t 𝔭 ht).mp hQ).1
-    · have := U_notMem_and_V_notMem_of_ι_apply_eq_of_two_le t e h (Or.inl (by omega))
-      exact this.2 ((lineVIdeal_le_iff t 𝔭 ht).mp hQ).1
-  · omega
 
 omit [𝔭.IsMaximal] in
 theorem toCrossing_ι_apply (i : Fin e) (P : chartScheme t) :

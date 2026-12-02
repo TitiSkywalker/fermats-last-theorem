@@ -85,15 +85,9 @@ def ModAlgEquivZero (c : C ⟶ Spec (CommRingCat.of R)) {T : Scheme.{u}} (t : T 
   ∀ (k : Type u) [Field k] [IsAlgClosed k] (s : Spec (CommRingCat.of k) ⟶ T),
     IsAlgEquivZero (fibreAt c t s) ((Scheme.Modules.pullback (pullback.fst (pullback.snd c t) s)).obj L)
 
-theorem fibrewiseAlgEquivZero_iff_mod {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (M : RigidifiedLineBundle c ε t) : FibrewiseAlgEquivZero M ↔ ModAlgEquivZero c t M.L := Iff.rfl
-
 namespace ModAlgEquivZero
 
 variable {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-
-theorem of_iso {L L' : (Limits.pullback c t).Modules} (e : L ≅ L') (hL : ModAlgEquivZero c t L) :
-    ModAlgEquivZero c t L' := fun k _ _ s => (hL k s).of_iso ((Scheme.Modules.pullback _).mapIso e)
 
 theorem curveChange (f : C' ⟶ C) (hf : f ≫ c = c') {L : (Limits.pullback c t).Modules}
     (hL : ModAlgEquivZero c t L) :
@@ -145,10 +139,6 @@ namespace transportRigidify
 
 variable (f : C' ⟶ C) (hf : f ≫ c = c') {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
   {t' : T' ⟶ Spec (CommRingCat.of R)}
-
-theorem L_eq (M : RigidifiedLineBundle c ε t) :
-    (transportRigidify f hf ε ε' t M).L = Scheme.Modules.rigidify (rigSection c' t ε') (pullback.snd c' t)
-      ((Scheme.Modules.pullback (curveChange f hf t)).obj M.L) := rfl
 
 theorem congr (M M' : RigidifiedLineBundle c ε t) (h : Nonempty (M.L ≅ M'.L)) :
     Nonempty ((transportRigidify f hf ε ε' t M).L ≅ (transportRigidify f hf ε ε' t M').L) :=

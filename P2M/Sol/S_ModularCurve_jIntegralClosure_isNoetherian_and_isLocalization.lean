@@ -165,17 +165,6 @@ def polynomialEquivJRing : Polynomial (coeffSubring A K) ≃+* jRing A K :=
         (jEval A K).rangeRestrict_surjective⟩).trans
     (RingEquiv.subringCongr (range_jEval A K))
 
-theorem coe_polynomialEquivJRing (p : Polynomial (coeffSubring A K)) :
-    ((polynomialEquivJRing A K p : jRing A K) : LaurentSeries (AlgebraicClosure ℚ))
-      = p.eval₂ (CharPReduction.constSeries (coeffSubring A K)) (jqModC (AlgebraicClosure ℚ)) :=
-  rfl
-
-theorem exists_polynomial_equiv_jRing :
-    ∃ e : Polynomial ↥(coeffSubring A K) ≃+* ↥(jRing A K),
-      ∀ p, ((e p : ↥(jRing A K)) : LaurentSeries (AlgebraicClosure ℚ))
-        = p.eval₂ (CharPReduction.constSeries (coeffSubring A K)) (jqModC (AlgebraicClosure ℚ)) :=
-  ⟨polynomialEquivJRing A K, coe_polynomialEquivJRing A K⟩
-
 end
 
 end NodeLocalized
@@ -205,10 +194,6 @@ theorem exists_div_eq_of_mem' (x : AlgebraicClosure ℚ) (hx : x ∈ K) :
     refine ⟨⟨1, one_mem _⟩, ⟨x⁻¹, (mem_coeffSubring_iff A K).mpr ⟨h, IntermediateField.inv_mem K hx⟩⟩, ?_, ?_⟩
     · simpa using hx0
     · simp
-
-theorem constSeries_coeffSubring_apply (a : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) a
-      = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (a : AlgebraicClosure ℚ) := rfl
 
 theorem algebraMap_mem_fieldOver (N : ℕ) [NeZero N] {x : AlgebraicClosure ℚ} (hx : x ∈ K) :
     algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) x ∈ fieldOver N K := by
@@ -312,11 +297,6 @@ def nodeUnits : Submonoid (modularRange N A₀) where
     rw [map_mul, ← hm, ← hm']
     rfl
 
-theorem mem_nodeUnits_iff {m : modularRange N A₀} :
-    m ∈ nodeUnits N A₀ red a b ↔ ∃ s : MvPolynomial (Fin 2) A₀, pointEval A₀ red a b s ≠ 0 ∧
-      (m : LaurentSeries L) = modularEval N A₀ s :=
-  Iff.rfl
-
 def nodeUnitOf (s : MvPolynomial (Fin 2) A₀) (hs : pointEval A₀ red a b s ≠ 0) :
     nodeUnits N A₀ red a b :=
   ⟨⟨modularEval N A₀ s, modularEval_mem_modularRange N A₀ s⟩, s, hs, rfl⟩
@@ -325,11 +305,6 @@ def nodeUnitOf (s : MvPolynomial (Fin 2) A₀) (hs : pointEval A₀ red a b s �
   (Subring.inclusion (modularRange_le_modularLocalizedAtPoint N A₀ red a b)).toAlgebra
 
 attribute [local instance] modularRangeAlgebra
-
-theorem algebraMap_modularRange_apply (x : modularRange N A₀) :
-    ((algebraMap (modularRange N A₀) (modularLocalizedAtPoint N A₀ red a b) x :
-      modularLocalizedAtPoint N A₀ red a b) : LaurentSeries L) = x :=
-  rfl
 
 theorem isScalarTower_modularRange :
     IsScalarTower (modularRange N A₀) (modularLocalizedAtPoint N A₀ red a b) (LaurentSeries L) :=

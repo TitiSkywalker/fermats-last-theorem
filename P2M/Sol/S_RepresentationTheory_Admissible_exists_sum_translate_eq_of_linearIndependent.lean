@@ -32,9 +32,6 @@ def rightRep (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (f
     show (W : G → ℂ) (g * (h₁ * h₂)) = (W : G → ℂ) (g * h₁ * h₂)
     rw [mul_assoc]
 
-theorem rightRep_apply (V : Submodule ℂ (G → ℂ)) (hstab : ∀ W ∈ V, ∀ h : G, (fun g => W (g * h)) ∈ V)
-    (h : G) (W : V) (g : G) : ((rightRep V hstab h W : V) : G → ℂ) g = (W : G → ℂ) (g * h) := rfl
-
 end GamDens
 
 open GamDens FLT.SmoothAdmissibleSchurCommutant in

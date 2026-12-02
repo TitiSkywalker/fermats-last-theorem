@@ -162,15 +162,6 @@ theorem comp_mul_unipotentGL2_mul_mem_pureTensorSet_impl (F : Type) [Field F] [N
   rw [hprod, map_mul, map_mul, map_mul, map_mul, glArch_unipotentGL2, glFin_unipotentGL2,
     archFactorSchwartz_apply, RingEquiv.symm_apply_apply]
 
-theorem gate_unipotentGL2_one_ne_one : (unipotentGL2 (1 : F) : GL (Fin 2) F) ≠ 1 := by
-  intro h
-  have h01 := congrArg (fun M : GL (Fin 2) F => (M : Matrix (Fin 2) (Fin 2) F) 0 1) h
-  simp [unipotentGL2_coe] at h01
-
-theorem gate_zero (g₁ g₂ : GL (Fin 2) 𝔸) :
-    (fun s : 𝔸 => (fun _ : GL (Fin 2) 𝔸 => (0 : ℂ)) (g₁ * unipotentGL2 s * g₂)) ∈ pureTensorSet F :=
-  zero_mem_pureTensorSet
-
 end M4aP3B.Rows.SliceTensor
 
 end

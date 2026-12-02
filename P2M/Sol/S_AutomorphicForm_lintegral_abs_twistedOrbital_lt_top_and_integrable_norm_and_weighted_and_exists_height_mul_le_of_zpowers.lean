@@ -310,11 +310,6 @@ def diagUnit11 (h : AdelicGL2 (𝓞 L) L)
     (h10 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0) : (AdeleRing (𝓞 L) L)ˣ :=
   borelDiagSnd (⟨h, h10⟩ : ↥(adelicBorel (𝓞 L) L))
 
-include δ₀ in
-omit [MeasurableSpace (AdeleRing (𝓞 L) L)ˣ] [BorelSpace (AdeleRing (𝓞 L) L)ˣ] in
-theorem coe_diagUnit11 (h : AdelicGL2 (𝓞 L) L) (h10 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0) :
-    ((diagUnit11 h h10 : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 1 := rfl
-
 variable (hδ₀u : (δ₀ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) (hδ₀l : (δ₀ : Matrix (Fin 2) (Fin 2) L) 0 1 = 0)
 
 include hδ₀u hδ₀l in

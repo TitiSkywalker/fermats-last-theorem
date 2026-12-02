@@ -63,10 +63,6 @@ theorem isUnit_one_sub_units_pow [Fact p.Prime] (hp : IsUnit (p : R)) (ζ : Rˣ)
 theorem val_pos_of_ne_zero [NeZero p] {a : ZMod p} (ha : a ≠ 0) : 0 < a.val :=
   Nat.pos_of_ne_zero fun h => ha ((ZMod.val_eq_zero _).mp h)
 
-theorem fst_ne_zero_of_toric {v w : Fin 2 → ZMod p} (hv : v 1 = 0) (hvw : v 0 * w 1 - v 1 * w 0 ≠ 0) :
-    v 0 ≠ 0 := by
-  intro h0; apply hvw; rw [hv, h0]; ring
-
 end ModularCurve.CuspAux
 
 open ModularCurve.CuspAux in

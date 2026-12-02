@@ -91,11 +91,6 @@ def Phi {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : RigidifiedLine
   RigidifiedLineBundle.ofInvertible (ε := ε)
     (Scheme.Modules.normModule (curveChange π hπ t) d M.L) (hinv π hπ d hd t M)
 
-theorem Phi_L {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M : RigidifiedLineBundle c' ε' t) :
-    (Phi (ε := ε) π hπ d hd t M).L =
-      (RigidifiedLineBundle.ofInvertible (ε := ε)
-        (Scheme.Modules.normModule (curveChange π hπ t) d M.L) (hinv π hπ d hd t M)).L := rfl
-
 theorem hcongr {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (M M' : RigidifiedLineBundle c' ε' t)
     (h : Nonempty (M.L ≅ M'.L)) :
     Nonempty ((Phi (ε := ε) π hπ d hd t M).L ≅ (Phi (ε := ε) π hπ d hd t M').L) :=

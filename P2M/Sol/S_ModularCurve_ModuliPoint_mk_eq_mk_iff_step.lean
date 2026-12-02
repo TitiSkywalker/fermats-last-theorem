@@ -63,14 +63,6 @@ theorem Point.heq_vcInvFun (γ : VariableChange K) {V V' : WeierstrassCurve.Affi
 noncomputable def vcInvHom (γ : VariableChange K) (W : WeierstrassCurve.Affine K) : W.Point →+ (γ • W).toAffine.Point :=
   AddMonoidHom.mk' (Point.vcInvFun γ W) (WeierstrassCurve.Affine.Point.vcInvFun_add γ W)
 
-theorem vcInvFun_injective (γ : VariableChange K) (W : WeierstrassCurve.Affine K) :
-    Function.Injective (Point.vcInvFun γ W) :=
-  (Point.vcFun_rightInverse (C := γ) (W := W)).injective
-
-theorem addOrderOf_vcInvFun (γ : VariableChange K) (W : WeierstrassCurve.Affine K) (P : W.Point) :
-    addOrderOf (Point.vcInvFun γ W P) = addOrderOf P :=
-  addOrderOf_injective (vcInvHom γ W) (vcInvFun_injective γ W) P
-
 theorem vcInvFun_nsmul (γ : VariableChange K) (W : WeierstrassCurve.Affine K) (k : ℕ) (P : W.Point) :
     Point.vcInvFun γ W (k • P) = k • Point.vcInvFun γ W P :=
   map_nsmul (vcInvHom γ W) k P

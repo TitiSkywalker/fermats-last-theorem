@@ -36,10 +36,6 @@ def kummerCocycle (α : Lˣ) (σ : L ≃ₐ[K] L) : Lˣ :=
 lemma kummerCocycle_apply (α : Lˣ) (σ : L ≃ₐ[K] L) :
     kummerCocycle α σ = σ • α / α := rfl
 
-lemma isMulCoboundary₁_kummerCocycle (α : Lˣ) :
-    IsMulCoboundary₁ (kummerCocycle (K := K) α) :=
-  ⟨α, fun _ => rfl⟩
-
 theorem isMulCocycle₁_kummerCocycle (α : Lˣ) :
     IsMulCocycle₁ (kummerCocycle (K := K) α) := by
   intro σ τ
@@ -87,10 +83,6 @@ lemma coe_smul_rootsOfUnity {p : ℕ} (σ : L ≃ₐ[K] L) (ζ : rootsOfUnity p 
     ((σ • ζ : rootsOfUnity p L) : Lˣ) = σ • (ζ : Lˣ) :=
   rfl
 
-lemma coe_div_rootsOfUnity {p : ℕ} (ζ η : rootsOfUnity p L) :
-    ((ζ / η : rootsOfUnity p L) : Lˣ) = (ζ : Lˣ) / (η : Lˣ) :=
-  rfl
-
 end Unbundled
 
 section RepLevel
@@ -119,10 +111,6 @@ theorem isMulCocycle₁_kummerCocycleRoots (hα : algebraMap K L (a : K) = (α :
 noncomputable def kummerCocycles (hα : algebraMap K L (a : K) = (α : L) ^ p) :
     cocycles₁ (kummerRep K L p) :=
   cocyclesOfIsMulCocycle₁ (isMulCocycle₁_kummerCocycleRoots hα)
-
-lemma coe_kummerCocycles (hα : algebraMap K L (a : K) = (α : L) ^ p) :
-    ⇑(kummerCocycles hα) = Additive.ofMul ∘ kummerCocycleRoots hα :=
-  rfl
 
 noncomputable def kummerClass (hα : algebraMap K L (a : K) = (α : L) ^ p) :
     H1 (kummerRep K L p) :=

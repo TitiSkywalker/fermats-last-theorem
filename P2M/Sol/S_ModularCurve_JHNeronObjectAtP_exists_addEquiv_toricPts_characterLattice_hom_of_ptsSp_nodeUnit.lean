@@ -442,11 +442,6 @@ def Φ (hinj1 : Function.Injective (O.toricPoint m hm))
       ∀ x, (χA x : AlgebraicClosure ℚ) = χ x) : WithConv (AChar O m) ≃* Multiplicative ↥(O.toricPts m) :=
   MulEquiv.ofBijective (g₁ O hm hmul1 hmem1) ⟨g₁_injective O hm hmul1 hmem1 hinj1, g₁_surjective O hm hmul1 hmem1 hAval⟩
 
-theorem Φ_apply (hinj1 : Function.Injective (O.toricPoint m hm))
-    (hAval : ∀ χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ, ∃ χA : AChar O m,
-      ∀ x, (χA x : AlgebraicClosure ℚ) = χ x) (c : WithConv (AChar O m)) :
-    Φ O hm hmul1 hmem1 hinj1 hAval c = g₁ O hm hmul1 hmem1 c := rfl
-
 theorem exists_eq_g₁ (hinj1 : Function.Injective (O.toricPoint m hm))
     (hAval : ∀ χ : muCoord ↥A O.toricRank m →ₐ[↥A] AlgebraicClosure ℚ, ∃ χA : AChar O m,
       ∀ x, (χA x : AlgebraicClosure ℚ) = χ x) (x : ↥(O.toricPts m)) :

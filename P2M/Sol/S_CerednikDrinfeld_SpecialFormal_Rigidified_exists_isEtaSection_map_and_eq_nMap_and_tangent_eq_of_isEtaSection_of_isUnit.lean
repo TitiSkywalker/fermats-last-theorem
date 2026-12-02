@@ -69,29 +69,12 @@ theorem mkQ_eq_toLieQuot_nMap {B B' : Type} [CommRing B] [CommRing B'] {j : Zp2 
   obtain ⟨y, hy⟩ := (D.mem_vRange_iff _).mp hm
   exact (D'.mem_vRange_iff _).mpr ⟨f y, by rw [← hV, hy, map_sub]⟩
 
-theorem tangent_eq_of_mkQ_eq {S : Type} [CommRing S] (X : FormalODModule p S) (jS : Zp2 p →+* S)
-    (hc : IsCompl (X.gradedPiece jS 0) (X.gradedPiece jS 1)) (m m' : CartierModule p X.F)
-    (h : (X.toGradedCartierModuleData jS hc).vRange.mkQ m = (X.toGradedCartierModuleData jS hc).vRange.mkQ m') :
-    tangent m = tangent m' := by
-  rw [Submodule.mkQ_apply, Submodule.mkQ_apply, Submodule.Quotient.eq] at h
-  obtain ⟨y, hy⟩ := ((X.toGradedCartierModuleData jS hc).mem_vRange_iff _).mp h
-  have hy' : verschiebungInt y = m - m' := hy
-  have : tangent (m - m') = 0 := by
-    rw [← hy']
-    exact tangent_verschiebungInt y
-  rwa [map_sub, sub_eq_zero] at this
-
 theorem isHausdorff_of_isNilpotent {S : Type} [CommRing S] (hS : IsNilpotent ((p : ℕ) : S)) :
     IsHausdorff (Ideal.span {((p : ℕ) : S)}) S := by
   obtain ⟨N, hN⟩ := hS
   refine ⟨fun x hx => ?_⟩
   have := hx N
   rwa [Ideal.span_singleton_pow, hN, Ideal.span_singleton_eq_bot.mpr rfl, Submodule.bot_smul, SModEq.bot] at this
-
-theorem awayToLoc_comp_awayHom {B : Type} [CommRing B] (x : PrimeSpectrum B) (f : B) (hf : f ∉ x.asIdeal) :
-    (Rigidified.awayToLoc x f hf).comp (Rigidified.awayHom f) = Rigidified.locHom x := by
-  unfold Rigidified.awayToLoc
-  exact IsLocalization.Away.lift_comp (x := f) _
 
 end FibreTransportKit
 

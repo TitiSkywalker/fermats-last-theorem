@@ -33,21 +33,6 @@ theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{0}} (a₁
   rw [pullbackComp_hom_app_pullbackLocalSection] at h2
   exact h2
 
-theorem pullbackId_hom_app_app_pullbackLocalSection {X : Scheme.{0}} (M : X.Modules) (U : X.Opens) (s : Γ(M, U)) :
-    ((pullbackId X).hom.app M).app ((𝟙 X) ⁻¹ᵁ U) (pullbackLocalSection (𝟙 X) s) = s := by
-  have h := unit_conjugateEquiv (CategoryTheory.Adjunction.id (C := X.Modules)) (pullbackPushforwardAdjunction (𝟙 X))
-    (pullbackId X).hom M
-  rw [conjugateEquiv_pullbackId_hom] at h
-  have h2 : (CategoryTheory.Adjunction.id.unit.app M ≫ (pushforwardId X).inv.app ((𝟭 X.Modules).obj M)).app U s =
-      ((pullbackPushforwardAdjunction (𝟙 X)).unit.app M ≫ (pushforward (𝟙 X)).map ((pullbackId X).hom.app M)).app U s := by
-    rw [h]
-  rw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app] at h2
-  change ((pushforwardId X).inv.app ((𝟭 X.Modules).obj M)).app U ((CategoryTheory.Adjunction.id.unit.app M).app U s) =
-    ((pushforward (𝟙 X)).map ((pullbackId X).hom.app M)).app U
-      (((pullbackPushforwardAdjunction (𝟙 X)).unit.app M).app U s) at h2
-  rw [pushforward_map_app, pushforwardId_inv_app_app, ← pullbackLocalSection_def] at h2
-  exact h2.symm
-
 theorem pullbackCongr_hom_app_top_pullbackLocalSection {X Y : Scheme.{0}} {a b : X ⟶ Y} (h : a = b)
     (M : Y.Modules) (s : Γ(M, ⊤)) :
     ((pullbackCongr h).hom.app M).app ⊤ (pullbackLocalSection a s : Γ((Scheme.Modules.pullback a).obj M, ⊤)) =
@@ -90,12 +75,6 @@ theorem Iso.inv_app_hom_app_apply {X : Scheme.{0}} {M N : X.Modules} (c : M ≅ 
     c.inv.app U (c.hom.app U x) = x := by
   have h : c.hom.app U ≫ c.inv.app U = 𝟙 _ := by
     rw [← Scheme.Modules.Hom.comp_app, Iso.hom_inv_id, Scheme.Modules.Hom.id_app]
-  exact ConcreteCategory.congr_hom h x
-
-theorem Iso.hom_app_inv_app_apply {X : Scheme.{0}} {M N : X.Modules} (c : M ≅ N) (U : X.Opens) (x : Γ(N, U)) :
-    c.hom.app U (c.inv.app U x) = x := by
-  have h : c.inv.app U ≫ c.hom.app U = 𝟙 _ := by
-    rw [← Scheme.Modules.Hom.comp_app, Iso.inv_hom_id, Scheme.Modules.Hom.id_app]
   exact ConcreteCategory.congr_hom h x
 
 namespace fibration

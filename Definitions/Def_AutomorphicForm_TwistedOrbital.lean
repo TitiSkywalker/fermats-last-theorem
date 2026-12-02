@@ -208,9 +208,6 @@ def normString (δ : GL (Fin 2) (L ⊗[K] A)) : GL (Fin 2) (L ⊗[K] A) :=
 def IsSigmaConjugate (δ δ' : GL (Fin 2) (L ⊗[K] A)) : Prop :=
   ∃ x : GL (Fin 2) (L ⊗[K] A), δ' = x⁻¹ * δ * sigmaGL K L A σ x
 
-theorem isSigmaConjugate_self (δ : GL (Fin 2) (L ⊗[K] A)) : IsSigmaConjugate K L A σ δ δ :=
-  ⟨1, by simp⟩
-
 def IsNormConjugator (γ : GL (Fin 2) A) (δ y : GL (Fin 2) (L ⊗[K] A)) : Prop :=
   toTensorGL K L A γ = y⁻¹ * normString K L A σ δ * y
 
@@ -251,23 +248,6 @@ def IsOrbitalIntegralOn (μ : @Measure (GL (Fin 2) A) (glBorelOf A)) (γ : GL (F
   letI := glBorelOf A
   ∃ w : GL (Fin 2) A → ℝ, IsSectionFnOn A γ τ f w ∧ I = ∫ x, f (x⁻¹ * γ * x) * (w x : ℂ) ∂μ
 
-theorem isSectionFnOn_zero (γ : GL (Fin 2) A)
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ)) :
-    IsSectionFnOn A γ τ (fun _ => 0) (fun _ => 0) :=
-  ⟨fun _ => le_rfl, measurable_const, HasCompactSupport.zero, fun _ h => absurd rfl h⟩
-
-theorem isOrbitalIntegralOn_zero (μ : @Measure (GL (Fin 2) A) (glBorelOf A)) (γ : GL (Fin 2) A)
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ)) :
-    IsOrbitalIntegralOn A μ γ τ (fun _ => 0) 0 :=
-  ⟨fun _ => 0, isSectionFnOn_zero A γ τ, by simp⟩
-
-theorem not_isOrbitalIntegralOn_zero_one (μ : @Measure (GL (Fin 2) A) (glBorelOf A))
-    (γ : GL (Fin 2) A)
-    (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ)) :
-    ¬ IsOrbitalIntegralOn A μ γ τ (fun _ => 0) 1 := by
-  rintro ⟨w, -, h⟩
-  simp at h
-
 end Untwisted
 
 section Twisted
@@ -302,13 +282,6 @@ theorem isTwistedOrbitalIntegralOn_zero (μ : @Measure (GL (Fin 2) (L ⊗[K] A))
     (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ)) :
     IsTwistedOrbitalIntegralOn K L A σ μ δ τ' (fun _ => 0) 0 :=
   ⟨fun _ => 0, isTwistedSectionFnOn_zero K L A σ δ τ', by simp⟩
-
-theorem not_isTwistedOrbitalIntegralOn_zero_one
-    (μ : @Measure (GL (Fin 2) (L ⊗[K] A)) (glBorelOf (L ⊗[K] A))) (δ : GL (Fin 2) (L ⊗[K] A))
-    (τ' : @Measure (twistedCentralizer K L A σ δ) (twistedCentralizerBorel K L A σ δ)) :
-    ¬ IsTwistedOrbitalIntegralOn K L A σ μ δ τ' (fun _ => 0) 1 := by
-  rintro ⟨w, -, h⟩
-  simp at h
 
 def Coupled (γ : GL (Fin 2) A) (δ y : GL (Fin 2) (L ⊗[K] A))
     (τ : @Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) (centralizerBorel A γ))
@@ -375,13 +348,6 @@ theorem isTwistedOrbitalIntegral_zero (δ : GL (Fin 2) (L ⊗[K] v.adicCompletio
     IsTwistedOrbitalIntegral K L v σ δ τ' (fun _ => 0) 0 := by
   unfold IsTwistedOrbitalIntegral
   exact isTwistedOrbitalIntegralOn_zero K L _ σ _ δ τ'
-
-theorem not_isTwistedOrbitalIntegral_zero_one (δ : GL (Fin 2) (L ⊗[K] v.adicCompletion K))
-    (τ' : @Measure (twistedCentralizer K L (v.adicCompletion K) σ δ)
-      (twistedCentralizerBorel K L (v.adicCompletion K) σ δ)) :
-    ¬ IsTwistedOrbitalIntegral K L v σ δ τ' (fun _ => 0) 1 := by
-  unfold IsTwistedOrbitalIntegral
-  exact not_isTwistedOrbitalIntegralOn_zero_one K L _ σ _ δ τ'
 
 def AreMatchingLocal (φv : GL (Fin 2) (L ⊗[K] v.adicCompletion K) → ℂ)
     (fv : GL (Fin 2) (v.adicCompletion K) → ℂ) : Prop :=
@@ -463,20 +429,12 @@ def IsSemiLocalFactorization (φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ)
 def IsUnitFactorizableAbove (φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ) : Prop :=
   IsBiInvariantUnder L U φ ∧ ∃ φa φf φS, IsSemiLocalFactorization K L S φ φa φf φS
 
-theorem IsUnitFactorizableAbove.mono {U V : Subgroup (GL (Fin 2) (AdeleRing (𝓞 L) L))} (hUV : U ≤ V)
-    {φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ} (hφ : IsUnitFactorizableAbove K L V S φ) :
-    IsUnitFactorizableAbove K L U S φ :=
-  ⟨hφ.1.mono L hUV, hφ.2⟩
-
 theorem isSemiLocalFactorization_zero (hS : S.Nonempty) :
     IsSemiLocalFactorization K L S (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ _ => 0) := by
   obtain ⟨v₀, hv₀⟩ := hS
   refine ⟨isArchTestFactor_zero L, isFinTestFactor_zero L, fun v _ => isSemiLocalTestFn_zero K L v,
     fun h _ => ?_, fun _ _ => rfl, fun _ => by simp⟩
   exact (Finset.prod_eq_zero hv₀ rfl).symm
-
-theorem isUnitFactorizableAbove_zero (hS : S.Nonempty) : IsUnitFactorizableAbove K L U S (fun _ => 0) :=
-  ⟨fun _ _ _ => ⟨rfl, rfl⟩, _, _, _, isSemiLocalFactorization_zero K L S hS⟩
 
 end AboveTier
 
@@ -491,31 +449,12 @@ def IsUnitFactorizableAboveOfType (φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → �
 
 variable {K L tys U S}
 
-theorem IsUnitFactorizableAboveOfType.isUnitFactorizableAbove
-    {φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ} (hφ : IsUnitFactorizableAboveOfType K L tys U S φ) :
-    IsUnitFactorizableAbove K L U S φ :=
-  hφ.1
-
 theorem IsUnitFactorizableAboveOfType.isArchBiFinite
     {φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ} (hφ : IsUnitFactorizableAboveOfType K L tys U S φ) :
     IsArchBiFinite L tys φ :=
   hφ.2
 
-theorem IsUnitFactorizableAboveOfType.mono {V : Subgroup (GL (Fin 2) (AdeleRing (𝓞 L) L))}
-    (hUV : U ≤ V) {φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ}
-    (hφ : IsUnitFactorizableAboveOfType K L tys V S φ) : IsUnitFactorizableAboveOfType K L tys U S φ :=
-  ⟨hφ.1.mono K L S hUV, hφ.2⟩
-
-theorem IsUnitFactorizableAboveOfType.mono_type {tys' : ArchTypeFamily L} (h : tys.IsContainedIn L tys')
-    {φ : GL (Fin 2) (AdeleRing (𝓞 L) L) → ℂ} (hφ : IsUnitFactorizableAboveOfType K L tys U S φ) :
-    IsUnitFactorizableAboveOfType K L tys' U S φ :=
-  ⟨hφ.1, hφ.2.mono L h⟩
-
 variable (K L tys U S)
-
-theorem isUnitFactorizableAboveOfType_zero (hS : S.Nonempty) :
-    IsUnitFactorizableAboveOfType K L tys U S (fun _ => 0) :=
-  ⟨isUnitFactorizableAbove_zero K L U S hS, isArchBiFinite_zero L tys⟩
 
 end AboveTierRefined
 

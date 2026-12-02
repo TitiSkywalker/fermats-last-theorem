@@ -201,11 +201,6 @@ theorem hom_ext₃ {T : Scheme.{u}} {k k' : T ⟶ Q₃ f b} (h₁ : k ≫ q₁�
 
 variable (f b)
 
-theorem triple_universal :
-    triple (q₁₂ f b ≫ p₁ f b) (q₁₂ f b ≫ p₂ f b) (q₃ f b) (by rw [q₁₂_p₁_fb, q₁₂_p₂_fb]) (by rw [q₁₂_p₁_fb, q₃_fb]) = 𝟙 _ :=
-  hom_ext₃ (by rw [triple_q₁₂, Category.id_comp]; exact hom_ext₂ (by rw [pair_p₁]) (by rw [pair_p₂]))
-    (by rw [triple_q₃, Category.id_comp])
-
 variable {f b}
 
 @[reassoc] theorem comp_triple {T T' : Scheme.{u}} (k : T' ⟶ T) (x y z : T ⟶ Yb f b) (hxy : x ≫ fb f b = y ≫ fb f b)
@@ -255,15 +250,6 @@ theorem pair_tW {T : Scheme.{u}} (x y : T ⟶ Yb f b₂) (h : x ≫ fb f b₂ = 
     pair (x ≫ tW f b₁ b₂ u hu) (y ≫ tW f b₁ b₂ u hu) (by rw [Category.assoc, Category.assoc, tW_fb, reassoc_of% h]) =
       pair x y h ≫ tW (w₂ f) b₁ b₂ u hu :=
   hom_ext₂ (by rw [pair_p₁, Category.assoc, tW_p₁, pair_p₁_assoc]) (by rw [pair_p₂, Category.assoc, tW_p₂, pair_p₂_assoc])
-
-theorem triple_tW {T : Scheme.{u}} (x y z : T ⟶ Yb f b₂) (hxy : x ≫ fb f b₂ = y ≫ fb f b₂)
-    (hxz : x ≫ fb f b₂ = z ≫ fb f b₂) :
-    triple (x ≫ tW f b₁ b₂ u hu) (y ≫ tW f b₁ b₂ u hu) (z ≫ tW f b₁ b₂ u hu)
-        (by rw [Category.assoc, Category.assoc, tW_fb, reassoc_of% hxy])
-        (by rw [Category.assoc, Category.assoc, tW_fb, reassoc_of% hxz]) =
-      triple x y z hxy hxz ≫ tW (w₃ f) b₁ b₂ u hu :=
-  hom_ext₃ (by rw [triple_q₁₂, pair_tW, Category.assoc, tW_q₁₂, triple_q₁₂_assoc])
-    (by rw [triple_q₃, Category.assoc, tW_q₃, triple_q₃_assoc])
 
 end Trans
 
@@ -425,21 +411,6 @@ theorem m_tW : (D.res b₂ u hu).m ≫ tW f b b₂ u hu = tW (w₂ f) b b₂ u h
 theorem eq_of_tW {T : Scheme.{u}} {k k' : T ⟶ Yb f b₂} (h₁ : k ≫ tW f b b₂ u hu = k' ≫ tW f b b₂ u hu)
     (h₂ : k ≫ fb f b₂ = k' ≫ fb f b₂) : k = k' :=
   eq_of_comp_tW_eq f b b₂ u hu h₁ h₂
-
-theorem assoc_res (h : D.assocL = D.assocR) : (D.res b₂ u hu).assocL = (D.res b₂ u hu).assocR :=
-  eq_of_tW b₂ u hu (by rw [assocL_tW, assocR_tW, h]) (by rw [assocL_fb, assocR_fb])
-
-theorem one_mul_res (h : D.oneMulL = 𝟙 _) : (D.res b₂ u hu).oneMulL = 𝟙 _ :=
-  eq_of_tW b₂ u hu (by rw [oneMulL_tW, h, Category.id_comp, Category.comp_id]) (by rw [oneMulL_fb, Category.id_comp])
-
-theorem inv_mul_res (h : D.invMulL = D.unitC) : (D.res b₂ u hu).invMulL = (D.res b₂ u hu).unitC :=
-  eq_of_tW b₂ u hu (by rw [invMulL_tW, unitC_tW, h]) (by rw [invMulL_fb, unitC_fb])
-
-theorem Laws.res (hD : D.Laws) : (D.res b₂ u hu).Laws :=
-  ⟨D.assoc_res b₂ u hu hD.assoc, D.one_mul_res b₂ u hu hD.one_mul, D.inv_mul_res b₂ u hu hD.inv_mul⟩
-
-theorem comm_res (hD : D.commL = D.m) : (D.res b₂ u hu).commL = (D.res b₂ u hu).m :=
-  eq_of_tW b₂ u hu (by rw [commL_tW, m_tW, hD]) (by rw [commL_fb, (D.res b₂ u hu).hm])
 
 end Dat
 
@@ -790,8 +761,6 @@ theorem flat_fg (hT : T.FG) (hT' : T'.FG) : (flat T T').FG := by
   haveI := hT'
   haveI : Algebra.FiniteType A₀ ↥T' := Algebra.FiniteType.trans (S := ↥T) inferInstance inferInstance
   exact this
-
-theorem subset_flat {s : Set A} (h : s ⊆ T') : s ⊆ flat T T' := h
 
 theorem flat_mono {T'' : Subalgebra ↥T A} (h : T' ≤ T'') : flat T T' ≤ flat T T'' := fun _ hx => h hx
 

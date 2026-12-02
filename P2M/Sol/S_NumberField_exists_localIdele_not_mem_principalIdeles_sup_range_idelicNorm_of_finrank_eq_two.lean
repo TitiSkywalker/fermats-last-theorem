@@ -103,14 +103,6 @@ abbrev principalIdele (a : Kˣ) : (AdeleRing (𝓞 K) K)ˣ :=
 
 theorem principalIdele_mem (a : Kˣ) : principalIdele K a ∈ principalIdeles (𝓞 K) K := ⟨a, rfl⟩
 
-theorem finCompHom_principal (v : HeightOneSpectrum (𝓞 K)) (a : Kˣ) :
-    finCompHom K v (principalIdele K a) =
-      Units.map (algebraMap K (v.adicCompletion K) : K →* v.adicCompletion K) a := by
-  refine Units.ext ?_
-  rw [val_finCompHom, Units.coe_map, Units.coe_map]
-  show evF K v (algebraMap K (AdeleRing (𝓞 K) K) (a : K)) = _
-  exact (evF K v).commutes (a : K)
-
 theorem infCompHom_principal (w : InfinitePlace K) (a : Kˣ) :
     infCompHom K w (principalIdele K a) = Units.map (algebraMap K w.Completion : K →* w.Completion) a := by
   refine Units.ext ?_
@@ -134,18 +126,6 @@ theorem finCompHom_localIdele_self (v : HeightOneSpectrum (𝓞 K)) (t : (v.adic
   rw [val_finCompHom]
   exact localUnit_apply_self (𝓞 K) K v t
 
-theorem finCompHom_localIdele_of_ne (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ)
-    {v' : HeightOneSpectrum (𝓞 K)} (h : v' ≠ v) : finCompHom K v' (localIdele K v t) = 1 := by
-  refine Units.ext ?_
-  rw [val_finCompHom, Units.val_one]
-  exact localUnit_apply_of_ne (𝓞 K) K v t h
-
-theorem infCompHom_localIdele (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ) (w : InfinitePlace K) :
-    infCompHom K w (localIdele K v t) = 1 := by
-  refine Units.ext ?_
-  rw [val_infCompHom, Units.val_one]
-  rfl
-
 open scoped Classical in
 theorem infCompHom_archCentralUnit_self (w : InfinitePlace K) (a : (w.Completion)ˣ) :
     infCompHom K w (archCentralUnit K w a) = a := by
@@ -167,8 +147,6 @@ theorem finCompHom_archCentralUnit (w : InfinitePlace K) (a : (w.Completion)ˣ) 
 
 abbrev finDiag (a : Kˣ) : (AdeleRing (𝓞 K) K)ˣ :=
   Units.map (finIncl (𝓞 K) K) (Units.map (algebraMap K (FiniteAdeleRing (𝓞 K) K) : K →* FiniteAdeleRing (𝓞 K) K) a)
-
-theorem finDiag_fst (a : Kˣ) : ((finDiag K a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = 1 := rfl
 
 theorem finDiag_snd_apply (a : Kˣ) (v : HeightOneSpectrum (𝓞 K)) :
     ((finDiag K a : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 v = ((a : K) : v.adicCompletion K) := rfl
@@ -273,8 +251,6 @@ def extAbove (v : HeightOneSpectrum (𝓞 K)) : v.Extension (𝓞 L) :=
   ⟨⟨primeAbove K L v, inferInstance, primeAbove_ne_bot K L v⟩, by
     ext1
     simp [under_primeAbove K L v]⟩
-
-theorem extAbove_asIdeal (v : HeightOneSpectrum (𝓞 K)) : (extAbove K L v).1.asIdeal = primeAbove K L v := rfl
 
 theorem mem_range_idelicNorm_of (u : (AdeleRing (𝓞 K) K)ˣ)
     (hfin : ∀ v : HeightOneSpectrum (𝓞 K), ∃ (w : v.Extension (𝓞 L)) (y : w.1.adicCompletion L),

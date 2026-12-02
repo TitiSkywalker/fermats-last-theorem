@@ -95,9 +95,6 @@ theorem range_ζ : Set.range (ζ I).base =
   change Set.range (PrimeSpectrum.comap (R := ↥(ModularCurve.TwoChart.chartAlgFin A Kf j)) (S := ↥(ModularCurve.TwoChart.chartAlgFin A Kf j) ⧸ I) (Ideal.Quotient.mk I)) = _
   rw [range_comap_of_surjective _ _ Ideal.Quotient.mk_surjective, Ideal.mk_ker]
 
-theorem range_ζ_subset_range_ιFin : Set.range (ζ I).base ⊆ Set.range (ModularCurve.TwoChart.ιFin A Kf j).base := by
-  rw [range_ζ]; exact Set.image_subset_range _ _
-
 theorem exists_eq_ιFin_of_mem_range_ζ {x : ↥(ModularCurve.TwoChartModel A Kf j)} (hx : x ∈ Set.range (ζ I).base) :
     ∃ 𝔮 : PrimeSpectrum ↥(ModularCurve.TwoChart.chartAlgFin A Kf j), I ≤ 𝔮.asIdeal ∧ x = (ModularCurve.TwoChart.ιFin A Kf j).base 𝔮 := by
   rw [range_ζ] at hx

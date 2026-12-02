@@ -37,16 +37,6 @@ theorem level_zero :
     (NumberField.StandardAddChar.psiLocal ℚ p) hk (LanglandsTunnell.TateLocal.psiLocal_ne_one ℚ p)
   rwa [LanglandsTunnell.TateLocal.addCharLevel_psiLocal_rat p] at h
 
-theorem level_zero_inv :
-    (∀ x : Qp, Valued.v x ≤ WithZero.exp (0 : ℤ) → (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x = 1) ∧
-      ∃ x : Qp, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ x ≠ 1 := by
-  obtain ⟨h0, h1⟩ := level_zero p
-  refine ⟨fun x hx => ?_, ?_⟩
-  · rw [AddChar.inv_apply]; exact h0 (-x) (by rwa [Valuation.map_neg])
-  · obtain ⟨x, hx, hne⟩ := h1
-    refine ⟨-x, by rwa [Valuation.map_neg], ?_⟩
-    rwa [AddChar.inv_apply, neg_neg]
-
 theorem selfDualHaarAt_eq :
     selfDualHaarAt ℚ p = @Measure.addHaarMeasure (p.adicCompletion ℚ) _ _ _ (localBorel ℚ p)
       (borelSpace_localBorel ℚ p) (integersPositiveCompacts ℚ p) := by
@@ -63,21 +53,6 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
   rw [selfDualHaarAt_eq p]
   infer_instance
-
-theorem isSchwartzBruhat_tateFourier_psiLocal_inv (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    IsSchwartzBruhat (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := isAddHaarMeasure_selfDualHaarAt p
-  obtain ⟨h0, h1⟩ := level_zero_inv p
-  exact LanglandsTunnell.TateLocal.isSchwartzBruhat_tateFourier ℚ p (selfDualHaarAt ℚ p)
-    ((NumberField.StandardAddChar.psiLocal ℚ p)⁻¹) 0 h0 h1 φ hφ
-
-theorem continuous_tateFourier_of_isSchwartzBruhat (φ : Qp → ℂ) (hφ : IsSchwartzBruhat φ) :
-    letI := localBorel ℚ p
-    Continuous (tateFourier (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ) :=
-  (isSchwartzBruhat_tateFourier_psiLocal_inv p φ hφ).1.continuous
 
 end E3ReduceSupplyF
 
@@ -212,40 +187,6 @@ theorem transform_tensor (g₁ g₂ : F → ℂ) (y : F × F) :
   push_cast
   ring
 
-theorem isSchwartzBruhat_tensor {X₁ X₂ : Type*} [TopologicalSpace X₁] [TopologicalSpace X₂]
-    (g₁ : X₁ → ℂ) (g₂ : X₂ → ℂ) (h₁ : IsSchwartzBruhat g₁) (h₂ : IsSchwartzBruhat g₂) :
-    IsSchwartzBruhat (fun y : X₁ × X₂ => g₁ y.1 * g₂ y.2) := by
-  refine ⟨(h₁.1.comp_continuous continuous_fst).mul (h₂.1.comp_continuous continuous_snd), ?_⟩
-  refine HasCompactSupport.intro' (h₁.2.prod h₂.2) ((isClosed_tsupport _).prod (isClosed_tsupport _)) ?_
-  intro y hy
-  rw [Set.mem_prod, not_and_or] at hy
-  rcases hy with hy | hy
-  · rw [image_eq_zero_of_notMem_tsupport hy, zero_mul]
-  · rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
-
-theorem isSchwartzBruhat_const_mul {Y : Type*} [TopologicalSpace Y] (c : ℂ) (g : Y → ℂ) (hg : IsSchwartzBruhat g) :
-    IsSchwartzBruhat (fun y => c * g y) :=
-  ⟨(IsLocallyConstant.const c).mul hg.1, hg.2.mul_left⟩
-
-theorem isSchwartzBruhat_zero' {Y : Type*} [TopologicalSpace Y] : IsSchwartzBruhat (fun _ : Y => (0 : ℂ)) :=
-  IsSchwartzBruhat.zero
-
-theorem isSchwartzBruhat_add {Y : Type*} [TopologicalSpace Y] (g h : Y → ℂ) (hg : IsSchwartzBruhat g)
-    (hh : IsSchwartzBruhat h) : IsSchwartzBruhat (fun y => g y + h y) :=
-  ⟨hg.1.add hh.1, hg.2.add hh.2⟩
-
-theorem isSchwartzBruhat_finset_sum {Y : Type*} [TopologicalSpace Y] {ι : Type*} (s : Finset ι) (g : ι → Y → ℂ)
-    (hg : ∀ i ∈ s, IsSchwartzBruhat (g i)) : IsSchwartzBruhat (fun y => ∑ i ∈ s, g i y) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using (isSchwartzBruhat_zero' (Y := Y))
-  | insert a s ha ih =>
-    have : (fun y => ∑ i ∈ insert a s, g i y) = fun y => g a y + ∑ i ∈ s, g i y := by
-      funext y; rw [Finset.sum_insert ha]
-    rw [this]
-    exact isSchwartzBruhat_add _ _ (hg a (Finset.mem_insert_self a s))
-      (ih fun i hi => hg i (Finset.mem_insert_of_mem hi))
-
 theorem integrable_tensor_kernel (g₁ g₂ : F → ℂ) (h₁ : IsSchwartzBruhat g₁) (h₂ : IsSchwartzBruhat g₂) (y : F × F) :
     letI := localBorel ℚ p
     Integrable (fun x : F × F => (g₁ x.1 * g₂ x.2) * psiLocal ℚ p (x.1 * y.1 + x.2 * y.2))
@@ -334,14 +275,6 @@ theorem isNegInvariant_selfDualHaarAt :
   haveI : BorelSpace F := borelSpace_localBorel ℚ p
   rw [E3ReduceSupplyF.selfDualHaarAt_eq p]
   exact Measure.IsAddHaarMeasure.isNegInvariant_of_regular _
-
-theorem tateFourier_eq_of_apply_eq (χ : AddChar F ℂ) (c : F) (hχ : ∀ w, χ w = psiLocal ℚ p (c * w))
-    (g : F → ℂ) (y : F) :
-    letI := localBorel ℚ p
-    tateFourier χ (selfDualHaarAt ℚ p) g y = tateFourier (psiLocal ℚ p) (selfDualHaarAt ℚ p) g (c * y) := by
-  letI := localBorel ℚ p
-  simp only [tateFourier, hχ]
-  congr 1; funext x; congr 1; congr 1; ring
 
 theorem isSchwartzBruhat_comp_mul (g : F → ℂ) (hg : IsSchwartzBruhat g) (c : F) (hc : c ≠ 0) :
     IsSchwartzBruhat (fun x => g (c * x)) := by

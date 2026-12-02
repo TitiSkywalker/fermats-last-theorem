@@ -224,13 +224,6 @@ theorem eq_formalW_of_constantCoeff_eq_zero {w : R⟦X⟧} (hw : constantCoeff w
   have h2 := h n (Nat.lt_succ_self n)
   rwa [map_sub, sub_eq_zero] at h2
 
-theorem existsUnique_formalW :
-    ∃! w : R⟦X⟧, constantCoeff w = 0 ∧
-      w = X ^ 3 + C W.a₁ * X * w + C W.a₂ * X ^ 2 * w + C W.a₃ * w ^ 2
-        + C W.a₄ * X * w ^ 2 + C W.a₆ * w ^ 3 :=
-  ⟨W.formalW, ⟨W.constantCoeff_formalW, W.formalW_eq⟩,
-    fun _ hw => W.eq_formalW_of_constantCoeff_eq_zero hw.1 hw.2⟩
-
 def wUnitFactor : R⟦X⟧ :=
   1 - (C W.a₁ * X + C W.a₂ * X ^ 2 + C W.a₃ * W.formalW + C W.a₄ * (X * W.formalW)
     + C W.a₆ * W.formalW ^ 2)
@@ -242,9 +235,6 @@ theorem formalW_mul_wUnitFactor : W.formalW * W.wUnitFactor = X ^ 3 := by
 theorem constantCoeff_wUnitFactor : constantCoeff W.wUnitFactor = 1 := by
   unfold wUnitFactor
   simp [W.constantCoeff_formalW, constantCoeff_X, constantCoeff_C]
-
-theorem isUnit_wUnitFactor : IsUnit W.wUnitFactor :=
-  isUnit_iff_constantCoeff.mpr (by rw [W.constantCoeff_wUnitFactor]; exact isUnit_one)
 
 private theorem X_pow_six_dvd_formalW_sq : (X : R⟦X⟧) ^ 6 ∣ W.formalW ^ 2 := by
   have h := pow_dvd_pow_of_dvd W.X_pow_three_dvd_formalW 2
@@ -311,70 +301,17 @@ theorem coeff_formalW_four : coeff 4 W.formalW = W.a₁ := by
   rw [h, e0, e1, e2, e3, e4, e5]
   ring
 
-theorem coeff_formalW_five : coeff 5 W.formalW = W.a₁ ^ 2 + W.a₂ := by
-  have h := W.coeff_formalW_step 5
-  have e0 : coeff 5 ((X : R⟦X⟧) ^ 3) = (0 : R) := by rw [coeff_X_pow]; norm_num
-  have e1 : coeff 5 ((X : R⟦X⟧) * W.formalW) = W.a₁ := by
-    rw [coeff_X_mul_formalW']
-    norm_num [W.coeff_formalW_four]
-  have e2 : coeff 5 ((X : R⟦X⟧) ^ 2 * W.formalW) = 1 := by
-    rw [coeff_X_pow_mul']
-    norm_num [W.coeff_formalW_three]
-  have e3 : coeff 5 (W.formalW ^ 2) = 0 := W.coeff_formalW_sq_of_lt (by norm_num)
-  have e4 : coeff 5 ((X : R⟦X⟧) * W.formalW ^ 2) = 0 := by
-    rw [coeff_X_mul_formalW']
-    norm_num [W.coeff_formalW_sq_of_lt (show (4 : ℕ) < 6 by norm_num)]
-  have e5 : coeff 5 (W.formalW ^ 3) = 0 := W.coeff_formalW_cube_of_lt (by norm_num)
-  rw [h, e0, e1, e2, e3, e4, e5]
-  ring
-
 private theorem coeff_formalW_sq_six : coeff 6 (W.formalW ^ 2) = (1 : R) := by
   have h := PowerSeries.coeff_add_mul_of_X_pow_dvd W.X_pow_three_dvd_formalW
     W.X_pow_three_dvd_formalW
   norm_num [W.coeff_formalW_three] at h
   rw [pow_two, h]
 
-theorem coeff_formalW_six : coeff 6 W.formalW = W.a₁ ^ 3 + 2 * W.a₁ * W.a₂ + W.a₃ := by
-  have h := W.coeff_formalW_step 6
-  have e0 : coeff 6 ((X : R⟦X⟧) ^ 3) = (0 : R) := by rw [coeff_X_pow]; norm_num
-  have e1 : coeff 6 ((X : R⟦X⟧) * W.formalW) = W.a₁ ^ 2 + W.a₂ := by
-    rw [coeff_X_mul_formalW']
-    norm_num [W.coeff_formalW_five]
-  have e2 : coeff 6 ((X : R⟦X⟧) ^ 2 * W.formalW) = W.a₁ := by
-    rw [coeff_X_pow_mul']
-    norm_num [W.coeff_formalW_four]
-  have e3 : coeff 6 (W.formalW ^ 2) = 1 := W.coeff_formalW_sq_six
-  have e4 : coeff 6 ((X : R⟦X⟧) * W.formalW ^ 2) = 0 := by
-    rw [coeff_X_mul_formalW']
-    norm_num [W.coeff_formalW_sq_of_lt (show (5 : ℕ) < 6 by norm_num)]
-  have e5 : coeff 6 (W.formalW ^ 3) = 0 := W.coeff_formalW_cube_of_lt (by norm_num)
-  rw [h, e0, e1, e2, e3, e4, e5]
-  ring
-
 private theorem coeff_formalW_sq_seven : coeff 7 (W.formalW ^ 2) = 2 * W.a₁ := by
   have h := PowerSeries.coeff_add_succ_mul_of_X_pow_dvd W.X_pow_three_dvd_formalW
     W.X_pow_three_dvd_formalW
   norm_num [W.coeff_formalW_three, W.coeff_formalW_four] at h
   rw [pow_two, h]
-  ring
-
-theorem coeff_formalW_seven :
-    coeff 7 W.formalW
-      = W.a₁ ^ 4 + 3 * W.a₁ ^ 2 * W.a₂ + 3 * W.a₁ * W.a₃ + W.a₂ ^ 2 + W.a₄ := by
-  have h := W.coeff_formalW_step 7
-  have e0 : coeff 7 ((X : R⟦X⟧) ^ 3) = (0 : R) := by rw [coeff_X_pow]; norm_num
-  have e1 : coeff 7 ((X : R⟦X⟧) * W.formalW) = W.a₁ ^ 3 + 2 * W.a₁ * W.a₂ + W.a₃ := by
-    rw [coeff_X_mul_formalW']
-    norm_num [W.coeff_formalW_six]
-  have e2 : coeff 7 ((X : R⟦X⟧) ^ 2 * W.formalW) = W.a₁ ^ 2 + W.a₂ := by
-    rw [coeff_X_pow_mul']
-    norm_num [W.coeff_formalW_five]
-  have e3 : coeff 7 (W.formalW ^ 2) = 2 * W.a₁ := W.coeff_formalW_sq_seven
-  have e4 : coeff 7 ((X : R⟦X⟧) * W.formalW ^ 2) = 1 := by
-    rw [coeff_X_mul_formalW']
-    norm_num [W.coeff_formalW_sq_six]
-  have e5 : coeff 7 (W.formalW ^ 3) = 0 := W.coeff_formalW_cube_of_lt (by norm_num)
-  rw [h, e0, e1, e2, e3, e4, e5]
   ring
 
 theorem exists_eq_X_pow_three_mul :
@@ -386,12 +323,6 @@ theorem exists_eq_X_pow_three_mul :
     simp
   rw [← h3, ← hu]
   exact W.coeff_formalW_three
-
-theorem order_formalW [Nontrivial R] : (W.formalW).order = (3 : ℕ) := by
-  rw [PowerSeries.order_eq_nat]
-  refine ⟨?_, fun i hi => X_pow_dvd_iff.mp W.X_pow_three_dvd_formalW i hi⟩
-  rw [W.coeff_formalW_three]
-  exact one_ne_zero
 
 end WeierstrassCurve
 
@@ -426,18 +357,11 @@ noncomputable def fgZ3Num : MvPowerSeries (Fin 2) R :=
     - MvPowerSeries.C (2 * W.a₄) * (W.fgSlope * W.fgNu)
     - MvPowerSeries.C (3 * W.a₆) * (W.fgSlope ^ 2 * W.fgNu)
 
-noncomputable def fgZ3 : MvPowerSeries (Fin 2) R :=
-  - MvPowerSeries.X (0 : Fin 2) - MvPowerSeries.X (1 : Fin 2)
-    + W.fgZ3Num * MvPowerSeries.invOfUnit W.fgZ3Denom (1 : Rˣ)
-
 noncomputable def fgInvDenom : R⟦X⟧ :=
   1 - PowerSeries.C W.a₁ * PowerSeries.X - PowerSeries.C W.a₃ * W.formalW
 
 noncomputable def fgInv : R⟦X⟧ :=
   - PowerSeries.X * PowerSeries.invOfUnit W.fgInvDenom (1 : Rˣ)
-
-noncomputable def formalGroupLaw : MvPowerSeries (Fin 2) R :=
-  PowerSeries.subst W.fgZ3 W.fgInv
 
 theorem coeff_fgSlope (d : Fin 2 →₀ ℕ) :
     MvPowerSeries.coeff d W.fgSlope = PowerSeries.coeff (d 0 + d 1 + 1) W.formalW :=
@@ -471,18 +395,6 @@ theorem constantCoeff_fgNu : MvPowerSeries.constantCoeff (σ := Fin 2) W.fgNu = 
       PowerSeries.constantCoeff_subst_eq_zero
         (by simp [MvPowerSeries.constantCoeff_X]) W.formalW W.constantCoeff_formalW,
       MvPowerSeries.constantCoeff_X, mul_zero, sub_zero]
-
-theorem constantCoeff_fgZ3Num : MvPowerSeries.constantCoeff (σ := Fin 2) W.fgZ3Num = 0 := by
-  unfold fgZ3Num
-  simp [map_add, map_sub, map_mul, MvPowerSeries.constantCoeff_C, W.constantCoeff_fgSlope,
-        W.constantCoeff_fgNu]
-
-theorem constantCoeff_fgZ3 : MvPowerSeries.constantCoeff (σ := Fin 2) W.fgZ3 = 0 := by
-  unfold fgZ3
-  simp [map_add, map_sub, map_neg, map_mul, MvPowerSeries.constantCoeff_X, W.constantCoeff_fgZ3Num]
-
-theorem hasSubst_fgZ3 : PowerSeries.HasSubst W.fgZ3 :=
-  PowerSeries.HasSubst.of_constantCoeff_zero W.constantCoeff_fgZ3
 
 theorem hasSubst_X0 :
     PowerSeries.HasSubst (MvPowerSeries.X (0 : Fin 2) : MvPowerSeries (Fin 2) R) :=
@@ -547,70 +459,6 @@ theorem two_le_order_fgNu : (2 : ℕ∞) ≤ W.fgNu.order := by
       MvPowerSeries.coeff_of_lt_order
         (lt_of_lt_of_le hd (two_le_order_mul_left W.two_le_order_fgSlope)),
       sub_zero]
-
-theorem two_le_order_fgZ3Num : (2 : ℕ∞) ≤ W.fgZ3Num.order := by
-  apply MvPowerSeries.le_order
-  intro d hd
-  have oS := W.two_le_order_fgSlope
-  have oN := W.two_le_order_fgNu
-  have oS2 : (2 : ℕ∞) ≤ (W.fgSlope ^ 2).order := by rw [pow_two]; exact two_le_order_mul_left oS
-  have e : ∀ P : MvPowerSeries (Fin 2) R, (2 : ℕ∞) ≤ P.order → MvPowerSeries.coeff d P = 0 :=
-    fun P hP => MvPowerSeries.coeff_of_lt_order (lt_of_lt_of_le hd hP)
-  unfold fgZ3Num
-  simp only [map_add, map_sub, MvPowerSeries.coeff_C_mul,
-    e _ oS, e _ oS2, e _ oN, e _ (two_le_order_mul_left oS), e _ (two_le_order_mul_left oS2),
-    mul_zero, add_zero, sub_zero]
-
-theorem coeff_single_fgZ3 (i : Fin 2) :
-    MvPowerSeries.coeff (Finsupp.single i 1) W.fgZ3 = -1 := by
-  unfold fgZ3
-  have hprod : MvPowerSeries.coeff (Finsupp.single i 1)
-      (W.fgZ3Num * MvPowerSeries.invOfUnit W.fgZ3Denom 1) = 0 := by
-    apply MvPowerSeries.coeff_of_lt_order
-    calc ((Finsupp.degree (Finsupp.single i 1) : ℕ) : ℕ∞)
-          = (1 : ℕ∞) := by simp [Finsupp.degree_single]
-      _ < (2 : ℕ∞) := by norm_num
-      _ ≤ _ := two_le_order_mul_left W.two_le_order_fgZ3Num
-  rw [map_add, map_sub, map_neg, hprod, add_zero]
-  fin_cases i <;> simp [MvPowerSeries.coeff_X, Finsupp.single_eq_single_iff]
-
-theorem coeff_fgZ3_pow_eq_zero (d : Fin 2 →₀ ℕ) (hd : Finsupp.degree d ≤ 1) {n : ℕ} (hn : 2 ≤ n) :
-    MvPowerSeries.coeff d (W.fgZ3 ^ n) = 0 := by
-  apply MvPowerSeries.coeff_of_lt_order
-  calc ((Finsupp.degree d : ℕ) : ℕ∞) ≤ (1 : ℕ∞) := by exact_mod_cast hd
-    _ < (n : ℕ∞) := by exact_mod_cast hn
-    _ ≤ (W.fgZ3 ^ n).order :=
-        MvPowerSeries.le_order_pow_of_constantCoeff_eq_zero n W.constantCoeff_fgZ3
-
-theorem constantCoeff_formalGroupLaw :
-    MvPowerSeries.constantCoeff (σ := Fin 2) W.formalGroupLaw = 0 := by
-  unfold formalGroupLaw
-  rw [PowerSeries.constantCoeff_subst W.hasSubst_fgZ3]
-  rw [finsum_eq_single _ 0 (fun d hd => by
-    rw [map_pow, W.constantCoeff_fgZ3, zero_pow hd, smul_zero])]
-  rw [map_pow, pow_zero]
-  simp [W.constantCoeff_fgInv]
-
-theorem coeff_single_formalGroupLaw (i : Fin 2) :
-    MvPowerSeries.coeff (Finsupp.single i 1) W.formalGroupLaw = 1 := by
-  unfold formalGroupLaw
-  rw [PowerSeries.coeff_subst W.hasSubst_fgZ3]
-  rw [finsum_eq_single _ 1 (fun d hd => by
-    rcases Nat.lt_or_ge d 2 with h2 | h2
-    · interval_cases d
-      · simp [pow_zero, MvPowerSeries.coeff_one, Finsupp.single_eq_zero]
-      · exact absurd rfl hd
-    · rw [W.coeff_fgZ3_pow_eq_zero _ (by simp [Finsupp.degree_single]) h2, smul_zero])]
-  rw [pow_one, W.coeff_one_fgInv, W.coeff_single_fgZ3]
-  simp
-
-theorem coeff_zero_formalGroupLaw :
-    MvPowerSeries.coeff (Finsupp.single 0 1) W.formalGroupLaw = 1 :=
-  W.coeff_single_formalGroupLaw 0
-
-theorem coeff_one_formalGroupLaw :
-    MvPowerSeries.coeff (Finsupp.single 1 1) W.formalGroupLaw = 1 :=
-  W.coeff_single_formalGroupLaw 1
 
 end WeierstrassCurve
 

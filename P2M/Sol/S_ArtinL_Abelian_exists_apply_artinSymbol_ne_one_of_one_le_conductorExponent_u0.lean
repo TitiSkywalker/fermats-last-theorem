@@ -37,64 +37,9 @@ p2m_open "IsDedekindDomain NumberField NumberField.InfinitePlace.NumberField Hec
 
 variable (K : Type*) [Field K] [NumberField K]
 
-theorem snd_algebraMap_apply (a : K) (w : HeightOneSpectrum (𝓞 K)) :
-    Valued.v (((algebraMap K (AdeleRing (𝓞 K) K) a).2 : FiniteAdeleRing (𝓞 K) K) w) = w.valuation K a := by
-  change Valued.v ((algebraMap K (FiniteAdeleRing (𝓞 K) K) a) w) = _
-  rw [FiniteAdeleRing.algebraMap_apply, HeightOneSpectrum.valuedAdicCompletion_eq_valuation']
-
-theorem archRealProjTau_algebraMap (τ : K →+* ℝ) (a : Kˣ) :
-    archRealProjTau K τ (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) a) = τ a := by
-  unfold archRealProjTau
-  change InfinitePlace.Completion.ringEquivRealOfIsReal (isReal_placeOf K τ)
-      ((a : K) : (placeOf K τ).Completion) = τ a
-  have h1 : InfinitePlace.Completion.ringEquivRealOfIsReal (isReal_placeOf K τ) ((a : K) : (placeOf K τ).Completion) =
-      InfinitePlace.Completion.extensionEmbeddingOfIsReal (isReal_placeOf K τ) ((a : K) : (placeOf K τ).Completion) := rfl
-  rw [h1, InfinitePlace.Completion.extensionEmbeddingOfIsReal_coe]
-  apply Complex.ofReal_injective
-  rw [InfinitePlace.embedding_of_isReal_apply]
-  change (InfinitePlace.mk (Complex.ofRealHom.comp τ)).embedding (a : K) = _
-  rw [InfinitePlace.embedding_mk_eq_of_isReal (isReal_compOfRealHom K τ)]
-  rfl
-
-theorem archSign_algebraMap_iff (τ : K →+* ℝ) (a : Kˣ) :
-    archSign K τ (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) a) ↔ 0 < τ a := by
-  unfold archSign
-  rw [archRealProjTau_algebraMap]
-
-theorem placeOrd_projFin (x : (AdeleRing (𝓞 K) K)ˣ) (w : HeightOneSpectrum (𝓞 K)) :
-    placeOrd K (projFin K x) w = -WithZero.log (Valued.v (((x : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w)) := rfl
-
-theorem dvd_span_of_forall_pow_count_dvd {R : Type*} [CommRing R] [IsDedekindDomain R] {I : Ideal R} (hI : I ≠ ⊥) {r : R}
-    (h : ∀ w : HeightOneSpectrum R, w.asIdeal ^ (Associates.mk w.asIdeal).count (Associates.mk I).factors ∣ Ideal.span {r}) :
-    I ∣ Ideal.span {r} := by
-  classical
-  rw [← Ideal.finprod_heightOneSpectrum_factorization hI]
-
-  rw [finprod_eq_prod _ (Ideal.finite_mulSupport hI)]
-  refine Finset.prod_dvd_of_coprime ?_ fun w _ => h w
-  intro w _ w' _ hne
-  exact (Ideal.isCoprime_iff_sup_eq.2 ((w.isMaximal.coprime_of_ne w'.isMaximal
-    (fun heq => hne (HeightOneSpectrum.ext heq))))).pow
-
 theorem v_algebraMap (w : HeightOneSpectrum (𝓞 K)) (k : K) :
     Valued.v (algebraMap K (w.adicCompletion K) k) = w.valuation K k :=
   HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w k
-
-theorem snd_inv_apply (x : (AdeleRing (𝓞 K) K)ˣ) (w : HeightOneSpectrum (𝓞 K)) :
-    (((x⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w =
-      ((((x : AdeleRing (𝓞 K) K)).2 : FiniteAdeleRing (𝓞 K) K) w)⁻¹ := by
-  refine eq_inv_of_mul_eq_one_right ?_
-  have h : (((x * x⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).2 =
-      ((x : AdeleRing (𝓞 K) K)).2 * (((x⁻¹ : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).2 := Prod.snd_mul _ _
-  rw [← fad_mul_apply, ← h, mul_inv_cancel, Units.val_one]
-  exact fad_one_apply K w
-
-theorem snd_mul_apply (x y : (AdeleRing (𝓞 K) K)ˣ) (w : HeightOneSpectrum (𝓞 K)) :
-    (((x * y : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w =
-      (((x : AdeleRing (𝓞 K) K)).2 : FiniteAdeleRing (𝓞 K) K) w * (((y : AdeleRing (𝓞 K) K)).2 : FiniteAdeleRing (𝓞 K) K) w := by
-  have h : (((x * y : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K)).2 =
-      ((x : AdeleRing (𝓞 K) K)).2 * ((y : AdeleRing (𝓞 K) K)).2 := Prod.snd_mul _ _
-  rw [h, fad_mul_apply]
 
 theorem algebraMap_fad_apply (k : K) (w : HeightOneSpectrum (𝓞 K)) :
     (algebraMap K (FiniteAdeleRing (𝓞 K) K) k) w = algebraMap K (w.adicCompletion K) k := by

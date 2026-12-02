@@ -240,50 +240,6 @@ theorem stabilizer_le_decompositionSubgroup :
   rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, Valuation.mem_valuationSubring_iff, Valuation.mem_valuationSubring_iff,
     AlgEquiv.smul_def, valuation_smul_of_mem_stabilizer (inv_mem hσ)]
 
-theorem stabilizer_eq_decompositionSubgroup :
-    MulAction.stabilizer (M ≃ₐ[K] M) w.asIdeal = ((w.valuation M).valuationSubring).decompositionSubgroup K := by
-  refine le_antisymm (stabilizer_le_decompositionSubgroup K M w) fun σ hσ => ?_
-  rw [ValuationSubring.decompositionSubgroup, MulAction.mem_stabilizer_iff] at hσ
-
-  have hA : ∀ x : M, w.valuation M (σ⁻¹ x) ≤ 1 ↔ w.valuation M x ≤ 1 := fun x => by
-    rw [← Valuation.mem_valuationSubring_iff, ← Valuation.mem_valuationSubring_iff, ← AlgEquiv.smul_def,
-      ← ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, hσ]
-  have hA' : ∀ x : M, w.valuation M (σ x) ≤ 1 ↔ w.valuation M x ≤ 1 := fun x => by
-    have := hA (σ x)
-    rw [show σ⁻¹ (σ x) = x from σ.symm_apply_apply x] at this
-    exact this.symm
-  have hlt : ∀ x : M, w.valuation M (σ x) < 1 ↔ w.valuation M x < 1 := by
-
-    have key : ∀ y : M, w.valuation M y < 1 ↔ (w.valuation M y ≤ 1 ∧ (y = 0 ∨ ¬ w.valuation M y⁻¹ ≤ 1)) := by
-      intro y
-      by_cases hy : y = 0
-      · simp [hy]
-      · rw [map_inv₀, inv_le_one₀ ((Valuation.pos_iff _).2 hy)]
-        constructor
-        · intro h; exact ⟨h.le, Or.inr (not_le.2 h)⟩
-        · rintro ⟨h1, (h2 | h2)⟩
-          · exact absurd h2 hy
-          · exact not_le.1 h2
-    intro x
-    rw [key, key, hA', ← map_inv₀, hA', map_inv₀]
-    simp [EmbeddingLike.map_eq_zero_iff]
-  rw [MulAction.mem_stabilizer_iff]
-  apply le_antisymm
-  · intro r hr
-    rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem] at hr
-    rw [← HeightOneSpectrum.valuation_lt_one_iff_mem (K := M)] at hr ⊢
-    have := (hlt (algebraMap (𝓞 M) M (σ⁻¹ • r))).2
-    rw [show σ (algebraMap (𝓞 M) M (σ⁻¹ • r)) = algebraMap (𝓞 M) M r from by
-      change algebraMap (𝓞 M) M (σ • (σ⁻¹ • r)) = _; rw [smul_inv_smul]] at this
-    exact this hr
-  · intro r hr
-    rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem]
-    rw [← HeightOneSpectrum.valuation_lt_one_iff_mem (K := M)] at hr ⊢
-    have := (hlt (algebraMap (𝓞 M) M (σ⁻¹ • r))).1
-    rw [show σ (algebraMap (𝓞 M) M (σ⁻¹ • r)) = algebraMap (𝓞 M) M r from by
-      change algebraMap (𝓞 M) M (σ • (σ⁻¹ • r)) = _; rw [smul_inv_smul]] at this
-    exact this hr
-
 end valuationStab
 p2m_reactivate "P2MW.S_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_of_conductorExponent_le.ArtinL P2MW.S_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_of_conductorExponent_le.ArtinL.Abelian P2MW.S_ArtinL_Abelian_forall_mem_upperRamificationGroup_apply_eq_one_of_conductorExponent_le.ArtinL.Abelian.ValBridge"
 end ArtinL.Abelian.SwanInfl

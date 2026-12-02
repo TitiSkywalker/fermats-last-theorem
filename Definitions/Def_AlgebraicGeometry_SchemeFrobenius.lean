@@ -22,19 +22,6 @@ def powCharRingHom (R : Type*) [CommRing R] (p n : ℕ) (hp : p.Prime) (h : (p :
 theorem powCharRingHom_apply {R : Type*} [CommRing R] (p n : ℕ) (hp : p.Prime) (h : (p : R) = 0)
     (x : R) : powCharRingHom R p n hp h x = x ^ p ^ n := rfl
 
-theorem RingHom.map_powCharRingHom {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
-    (p n : ℕ) (hp : p.Prime) (hR : (p : R) = 0) (hS : (p : S) = 0) (x : R) :
-    f (powCharRingHom R p n hp hR x) = powCharRingHom S p n hp hS (f x) := by
-  simp [map_pow]
-
-theorem bijective_powCharRingHom_of_perfectRing {R : Type*} [CommRing R] (p n : ℕ)
-    [hp : Fact p.Prime] [CharP R p] [PerfectRing R p] :
-    Function.Bijective (powCharRingHom R p n hp.out (CharP.cast_eq_zero R p)) := by
-  have : ⇑(powCharRingHom R p n hp.out (CharP.cast_eq_zero R p)) = ⇑(iterateFrobenius R p n) := by
-    ext x; simp [iterateFrobenius_def]
-  rw [this]
-  exact bijective_iterateFrobenius R p n
-
 namespace Scheme
 
 variable (X : Scheme.{u}) (p n : ℕ) (hp : p.Prime) (hX : (p : Γ(X, ⊤)) = 0)
@@ -42,11 +29,6 @@ variable (X : Scheme.{u}) (p n : ℕ) (hp : p.Prime) (hX : (p : Γ(X, ⊤)) = 0)
 theorem natCast_eq_zero_sections {X : Scheme.{u}} {p : ℕ} (hX : (p : Γ(X, ⊤)) = 0)
     (U : X.Opens) : (p : Γ(X, U)) = 0 := by
   have := congrArg (X.presheaf.map (homOfLE (le_top : U ≤ ⊤)).op) hX
-  simpa using this
-
-theorem natCast_eq_zero_stalk {X : Scheme.{u}} {p : ℕ} (hX : (p : Γ(X, ⊤)) = 0)
-    (x : X) : (p : X.presheaf.stalk x) = 0 := by
-  have := congrArg (X.presheaf.germ ⊤ x trivial) hX
   simpa using this
 
 def frobeniusSheafHom : X.presheaf ⟶ X.presheaf where
@@ -77,8 +59,6 @@ def frobenius : X ⟶ X where
 
 @[simp]
 theorem frobenius_base : (X.frobenius p n hp hX).base = 𝟙 _ := rfl
-
-theorem frobenius_apply (x : X) : (X.frobenius p n hp hX) x = x := rfl
 
 @[simp]
 theorem frobenius_preimage (U : X.Opens) : (X.frobenius p n hp hX) ⁻¹ᵁ U = U := rfl
@@ -114,16 +94,6 @@ theorem frobenius_comp {X Y : Scheme.{u}} (f : X ⟶ Y) (p n : ℕ) (hp : p.Prim
   rw [frobenius_app_apply, frobenius_app_apply]
   change f.app U s ^ p ^ n = f.app U (s ^ p ^ n)
   rw [map_pow]
-
-theorem frobenius_zero : X.frobenius p 0 hp hX = 𝟙 X := by
-  refine Scheme.Hom.ext rfl (fun U => ?_)
-  ext s
-  simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply]
-  rw [presheaf_map_eqToHom_op_apply]
-  refine (cast_eq _ _).trans ?_
-  change (X.frobenius p 0 hp hX).app U s = (𝟙 X : X ⟶ X).app U s
-  rw [frobenius_app_apply, pow_zero, pow_one]
-  rfl
 
 @[reassoc]
 theorem frobenius_comp_frobenius (m : ℕ) :
@@ -169,12 +139,6 @@ theorem isIso_frobenius_Spec_of_bijective {R : Type u} [CommRing R] (p n : ℕ) 
     (ConcreteCategory.isIso_iff_bijective (CommRingCat.ofHom (powCharRingHom R p n hp hR))).2 hbij
   infer_instance
 
-theorem isIso_frobenius_Spec_of_perfectRing {R : Type u} [CommRing R] (p n : ℕ)
-    [hp : Fact p.Prime] [CharP R p] [PerfectRing R p] (h : (p : Γ(Spec (.of R), ⊤)) = 0) :
-    IsIso ((Spec (.of R)).frobenius p n hp.out h) :=
-  isIso_frobenius_Spec_of_bijective p n hp.out (CharP.cast_eq_zero R p)
-    (bijective_powCharRingHom_of_perfectRing p n)
-
 section Relative
 
 variable {X} {S : Scheme.{u}} (f : X ⟶ S) (hS : (p : Γ(S, ⊤)) = 0)
@@ -193,14 +157,6 @@ theorem relFrobenius_fst :
 @[reassoc (attr := simp)]
 theorem relFrobenius_snd : relFrobenius p n hp hX f hS ≫ Limits.pullback.snd _ _ = f :=
   Limits.pullback.lift_snd _ _ _
-
-theorem isIso_fst_frobeniusTwist [IsIso (S.frobenius p n hp hS)] :
-    IsIso (Limits.pullback.fst f (S.frobenius p n hp hS)) := inferInstance
-
-theorem relFrobenius_eq_frobenius_comp_inv [IsIso (S.frobenius p n hp hS)] :
-    relFrobenius p n hp hX f hS =
-      X.frobenius p n hp hX ≫ inv (Limits.pullback.fst f (S.frobenius p n hp hS)) := by
-  rw [← relFrobenius_fst p n hp hX f hS, Category.assoc, IsIso.hom_inv_id, Category.comp_id]
 
 end Relative
 

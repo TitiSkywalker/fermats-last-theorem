@@ -139,13 +139,6 @@ def fibreUnitIso :
       (Scheme.Modules.pullback (fibreIso c'' t₀ y x hx).hom).obj (𝟙_ (pullback c'' x).Modules) :=
   (Scheme.Modules.pullbackTensorUnitObjIso (fibreIso c'' t₀ y x hx).hom).symm
 
-def fibreModuleTensorIso (M N : (pullback c'' t₀).Modules) :
-    fibreModule c'' t₀ y (M ⊗ N) ≅ (Scheme.Modules.pullback (fibreIso c'' t₀ y x hx).hom).obj
-      (((Scheme.Modules.pullback (baseChangeSnd c'' (⟨y, hx⟩ : SchemeHomOver x t₀))).obj M) ⊗
-        ((Scheme.Modules.pullback (baseChangeSnd c'' (⟨y, hx⟩ : SchemeHomOver x t₀))).obj N)) :=
-  fibreModuleIso c'' t₀ y x hx (M ⊗ N) ≪≫
-    (Scheme.Modules.pullback (fibreIso c'' t₀ y x hx).hom).mapIso (Scheme.Modules.pullbackTensorObjIso _ M N)
-
 theorem forall_subsingleton_H1_fibre_of_iso {Z : Scheme.{u}} (Φ : pullback (pullback.snd c'' t₀) y ≅ Z)
     (z : Z ⟶ Spec (CommRingCat.of Ω)) (hΦ : Φ.hom ≫ z = fibreAt c'' t₀ y)
     (F : (pullback c'' t₀).Modules) (F' : Z.Modules)

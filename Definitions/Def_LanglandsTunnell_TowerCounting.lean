@@ -7,8 +7,6 @@ namespace LanglandsTunnell
 
 open NumberField Ideal FrobeniusDensity
 
-def oddJ : Finset ℕ := {1, 3, 5, 7}
-
 variable {L : Type*} [Field L] [NumberField L] [IsGalois ℚ L]
 
 open scoped Classical in
@@ -27,10 +25,6 @@ noncomputable def labelledCount (σ : L ≃ₐ[ℚ] L) (S₀ : Finset ℕ) (m : 
           finite_quotient_of_ne_bot (ne_bot_of_liesOver_ratPrimeIdeal hℓ)
         arithFrobAt ℤ (L ≃ₐ[ℚ] L) Q = σ ^ (m : ℕ)}.ncard
   else 0
-
-theorem labelledCount_of_mem_S₀ (σ : L ≃ₐ[ℚ] L) (S₀ : Finset ℕ) (m : Fin 8) {ℓ : ℕ}
-    (h : ℓ ∈ S₀) : labelledCount σ S₀ m ℓ = 0 := by
-  simp [labelledCount, h]
 
 open scoped Classical in
 

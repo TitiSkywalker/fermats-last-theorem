@@ -39,10 +39,6 @@ theorem det_diagZ (hπ : algebraMap O F ϖ ≠ 0) (m : ℤ) :
   apply Units.ext
   simp [Matrix.GeneralLinearGroup.val_det_apply, diagZ, Matrix.det_fin_two_of, Units.val_zpow_eq_zpow_val]
 
-theorem det_diagUnitGL2 (x : Fˣ) : Matrix.GeneralLinearGroup.det (diagUnitGL2 x : G2) = x := by
-  apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_fin_two_of]
-
 theorem diagZ_eq_diagUnitGL2 (hπ : algebraMap O F ϖ ≠ 0) (m : ℤ) :
     diagZ (algebraMap O F ϖ) hπ m = diagUnitGL2 (Units.mk0 (algebraMap O F ϖ) hπ ^ m * 1) := by
   apply Units.ext
@@ -319,10 +315,6 @@ abbrev Profile (p : HeightOneSpectrum (𝓞 ℚ)) {ϖ : p.adicCompletionIntegers
 
 variable (p : HeightOneSpectrum (𝓞 ℚ)) {ϖ : p.adicCompletionIntegers ℚ}
   (hπ : algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ ≠ 0)
-
-theorem det_scalarPi : Matrix.GeneralLinearGroup.det (scalarPi (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) hπ) = Units.mk0 (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) hπ ^ 2 := by
-  apply Units.ext
-  simp [Matrix.GeneralLinearGroup.val_det_apply, scalarPi, Matrix.det_fin_two_of, pow_two]
 
 theorem det_diagUnitGL2 (x : (p.adicCompletion ℚ)ˣ) : Matrix.GeneralLinearGroup.det (diagUnitGL2 x : (GL (Fin 2) (p.adicCompletion ℚ))) = x := by
   apply Units.ext

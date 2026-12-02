@@ -63,8 +63,6 @@ noncomputable def imageEmb : ImageField φ →+* κ := RingHom.kerLift φ
 
 theorem imageEmb_injective : Function.Injective (imageEmb φ) := RingHom.kerLift_injective φ
 
-theorem imageEmb_mk (z : integralClosure ℤ ℂ) : imageEmb φ (imageMk φ z) = φ z := rfl
-
 scoped instance isAlgClosed_imageField : IsAlgClosed (ImageField φ) := by
   refine IsAlgClosed.of_exists_root _ fun q hqm hqi => ?_
 

@@ -22,8 +22,6 @@ namespace AnnulusSlope
 
 def tent (x : ℚ) (d : ℕ) : ℚ := max 0 (1 - |x - d|)
 
-theorem tent_nonneg (x : ℚ) (d : ℕ) : 0 ≤ tent x d := le_max_left _ _
-
 theorem tent_eq_zero_of_ge (x : ℚ) (d : ℕ) (h : (d : ℚ) + 1 ≤ x) : tent x d = 0 := by
   unfold tent; rw [max_eq_left]; rw [abs_of_nonneg (by linarith)]; linarith
 
@@ -317,12 +315,6 @@ theorem pow_left_inj_val {x y : A.ValueGroup} {n : ℕ} (hn : n ≠ 0) (h : x ^ 
   · exact heq
   · exact absurd h (pow_lt_pow_left₀ hgt zero_le' hn).ne'
 
-theorem HasLogVal.ne_zero {b x : L} {q : ℚ} (hb0 : b ≠ 0) (h : HasLogVal A b x q) : x ≠ 0 := by
-  obtain ⟨n, m, hn, -, h⟩ := h
-  rintro rfl
-  rw [map_zero, zero_pow (Nat.pos_iff_ne_zero.mp hn)] at h
-  exact zpow_ne_zero m (val_ne_zero_of_ne_zero hb0) h.symm
-
 theorem HasLogVal.unique {b x : L} {q q' : ℚ} (hb0 : b ≠ 0) (hb1 : A.valuation b < 1)
     (h : HasLogVal A b x q) (h' : HasLogVal A b x q') : q = q' := by
   obtain ⟨n, m, hn, rfl, h⟩ := h
@@ -520,23 +512,6 @@ theorem admissible_of_val_eq {f : F} {c c' : L}
   intro h0
   rw [IsLocalRing.residue_eq_zero_iff] at h0
   exact (IsLocalRing.mem_maximalIdeal _).mp h0 huunit
-
-theorem exists_residue_eq_algebraMap_mul {f : F} {c c' : L}
-    (hc : c • f ∈ R.integers) (hr : R.residue ⟨c • f, hc⟩ ≠ 0)
-    (hc' : c' • f ∈ R.integers) (hr' : R.residue ⟨c' • f, hc'⟩ ≠ 0) :
-    ∃ u : ResidueField A, u ≠ 0 ∧
-      R.residue ⟨c' • f, hc'⟩ = algebraMap (ResidueField A) Fb u * R.residue ⟨c • f, hc⟩ := by
-  have hc0 : c ≠ 0 := R.smul_const_ne_zero hc hr
-  have huA : c' / c ∈ A := div_mem_of_admissible R hc hr hc'
-  have hmemu : algebraMap L F (c' / c) ∈ R.integers := (R.algebraMap_mem_iff _).mpr huA
-  have hkey : c' • f = algebraMap L F (c' / c) * (c • f) := by
-    rw [Algebra.smul_def, Algebra.smul_def, ← mul_assoc, ← map_mul, div_mul_cancel₀ c' hc0]
-  have hsub : (⟨c' • f, hc'⟩ : R.integers) = ⟨algebraMap L F (c' / c), hmemu⟩ * ⟨c • f, hc⟩ := Subtype.ext hkey
-  refine ⟨IsLocalRing.residue A ⟨c' / c, huA⟩, ?_, ?_⟩
-  · intro h0
-    apply hr'
-    rw [hsub, map_mul, R.residue_algebraMap ⟨c' / c, huA⟩, h0, map_zero, zero_mul]
-  · rw [hsub, map_mul, R.residue_algebraMap ⟨c' / c, huA⟩]
 
 end Prolong
 

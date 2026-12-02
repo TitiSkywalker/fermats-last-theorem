@@ -216,10 +216,6 @@ def ec : SchemeHomOver (pullback.snd (fc K M hM c) (specGenericFibreInclusion R 
 
 def yc : ↥(Yc K M hM c) := ⟨c.2.1, mem_V K M hM c⟩
 
-theorem yc_val : ((V K M hM c).ι).base (yc K M hM c) = c.2.1 := rfl
-
-theorem fc_base (y' : ↥(Yc K M hM c)) : (fc K M hM c).base y' = (fp K M hM c).base y'.1 := rfl
-
 theorem hy_c : (fc K M hM c).base (yc K M hM c) = IsLocalRing.closedPoint R := c.2.2.1
 
 theorem hmax_c (y' : ↥(Yc K M hM c)) (h : y' ⤳ yc K M hM c)
@@ -289,32 +285,11 @@ scoped instance : IsIso (ec K M hM c).1 := by
 @[reducible] def Tc : ComponentReading R K gK d ω :=
   mkReading K hω (fc K M hM c) (ec K M hM c) (yc K M hM c) (hy_c K M hM c) (hmax_c K M hM c)
 
-theorem Tc_Y : (Tc K M hM hω c).Y = Yc K M hM c := rfl
-theorem Tc_f : (Tc K M hM hω c).f = fc K M hM c := rfl
-theorem Tc_e : (Tc K M hM hω c).e = ec K M hM c := rfl
-theorem Tc_y : (Tc K M hM hω c).y = yc K M hM c := rfl
-
 end Members2
 
 section Reach
 
 variable (hpts : M.CatchesIndexOnePoints)
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] [Smooth gK] [IsSeparated gK]
-  [LocallyOfFiniteType gK] [QuasiCompact gK] in
-
-theorem gFR_incl_comp {Y : Scheme.{u}} (f : Y ⟶ Spec (CommRingCat.of R)) (U : Y.Opens) {W' : Scheme.{u}}
-    (k : W' ⟶ ↑U) :
-    (genericFibreRestrict R K (U.ι ≫ f) ((k ≫ U.ι) ≫ f) ⟨k, (Category.assoc _ _ _).symm⟩).1 ≫
-      pullback.map (U.ι ≫ f) (specGenericFibreInclusion R K) f (specGenericFibreInclusion R K) U.ι (𝟙 _) (𝟙 _)
-        (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) =
-    pullback.map ((k ≫ U.ι) ≫ f) (specGenericFibreInclusion R K) f (specGenericFibreInclusion R K) (k ≫ U.ι)
-        (𝟙 _) (𝟙 _) (Category.comp_id _) ((Category.comp_id _).trans (Category.id_comp _).symm) := by
-  apply pullback.hom_ext
-  · simp only [genericFibreRestrict, Category.assoc, pullback.map, pullback.lift_fst, pullback.lift_fst_assoc,
-      Category.comp_id]
-  · simp only [genericFibreRestrict, Category.assoc, pullback.map, pullback.lift_snd, pullback.lift_snd_assoc,
-      Category.comp_id]
 
 include hpts in
 theorem reach (T : ComponentReading R K gK d ω) :

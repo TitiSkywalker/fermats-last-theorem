@@ -198,11 +198,6 @@ theorem comp_zero (w : v.Extension (𝓞 L)) : comp K L v w (0 : L ⊗[K] v.adic
   have h := (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v).toLinearEquiv.map_zero
   exact congrFun h w
 
-theorem comp_sub (w : v.Extension (𝓞 L)) (x y : L ⊗[K] v.adicCompletion K) :
-    comp K L v w (x - y) = comp K L v w x - comp K L v w y := by
-  have h := (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v).toLinearEquiv.map_sub x y
-  exact congrFun h w
-
 theorem comp_finset_sum (w : v.Extension (𝓞 L)) {ι' : Type*} (s : Finset ι') (f : ι' → L ⊗[K] v.adicCompletion K) :
     comp K L v w (∑ i ∈ s, f i) = ∑ i ∈ s, comp K L v w (f i) := by
   classical

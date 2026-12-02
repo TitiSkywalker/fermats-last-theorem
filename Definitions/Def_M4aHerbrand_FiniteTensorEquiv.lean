@@ -356,26 +356,6 @@ theorem finiteBaseChangeRingEquiv_one_tmul (l : L) :
     (IsUnit.mk0 _ hy0).map (algebraMap L (FiniteAdeleRing B L))
   exact hu.mul_right_cancel (happ.trans hr.symm)
 
-def finiteTensorEquiv :
-    letI := (finiteConorm A K L B).toAlgebra
-    ((FiniteAdeleRing A K) ⊗[K] L) ≃ₐ[FiniteAdeleRing A K] (FiniteAdeleRing B L) :=
-  letI := (finiteConorm A K L B).toAlgebra
-  AlgEquiv.ofRingEquiv (f := finiteBaseChangeRingEquiv A K L B) (fun x => by
-    rw [show algebraMap (FiniteAdeleRing A K) ((FiniteAdeleRing A K) ⊗[K] L) x = x ⊗ₜ 1 from rfl]
-    rw [finiteBaseChangeRingEquiv_tmul_one]
-    rfl)
-
-theorem finiteTensorEquiv_apply (z : (FiniteAdeleRing A K) ⊗[K] L) :
-    finiteTensorEquiv A K L B z = finiteBaseChangeRingEquiv A K L B z := rfl
-
-theorem finiteTensorEquiv_one_tmul (l : L) :
-    finiteTensorEquiv A K L B ((1 : FiniteAdeleRing A K) ⊗ₜ l) = algebraMap L (FiniteAdeleRing B L) l :=
-  finiteBaseChangeRingEquiv_one_tmul A K L B l
-
-theorem finiteTensorEquiv_tmul_one (x : FiniteAdeleRing A K) :
-    finiteTensorEquiv A K L B (x ⊗ₜ (1 : L)) = finiteConorm A K L B x :=
-  finiteBaseChangeRingEquiv_tmul_one A K L B x
-
 end AKLB
 
 end M4aHerbrand.Bridge

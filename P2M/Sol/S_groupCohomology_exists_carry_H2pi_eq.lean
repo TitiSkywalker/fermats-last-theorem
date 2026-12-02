@@ -54,28 +54,6 @@ theorem cyclicLog_mul (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin :
   · have h1 : cyclicLog s hs hfin (g * h) = i + k := cyclicLog_eq_of_pow_eq s hs hfin (by omega) hgh
     rw [h1]; push_cast; ring
 
-theorem rho_eq_self_of_generator (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) {A : Rep ℤ G} {a : A}
-    (ha : A.ρ s a = a) (g : G) : A.ρ g a = a := by
-  obtain ⟨m, rfl⟩ := (Subgroup.mem_zpowers_iff).mp (hs g)
-  have hpow : ∀ k : ℕ, A.ρ (s ^ k) a = a := by
-    intro k
-    induction k with
-    | zero => rw [pow_zero, MonoidHom.map_one]; rfl
-    | succ k ih =>
-      rw [pow_succ, MonoidHom.map_mul]
-      show A.ρ (s ^ k) (A.ρ s a) = a
-      rw [ha, ih]
-  cases m with
-  | ofNat k => show A.ρ (s ^ (k : ℤ)) a = a; rw [zpow_natCast]; exact hpow k
-  | negSucc k =>
-    rw [zpow_negSucc]
-    have h1 := hpow (k + 1)
-    have : A.ρ (s ^ (k + 1))⁻¹ (A.ρ (s ^ (k + 1)) a) = a := by
-      rw [show A.ρ (s ^ (k + 1))⁻¹ (A.ρ (s ^ (k + 1)) a) = (A.ρ (s ^ (k + 1))⁻¹ * A.ρ (s ^ (k + 1))) a from rfl,
-        ← MonoidHom.map_mul, inv_mul_cancel, MonoidHom.map_one]; rfl
-    rw [h1] at this
-    exact this
-
 theorem carryFun_apply (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
     {A : Rep ℤ G} (a : A) (g h : G) :
     carryFun s hs hfin a (g, h) = (if orderOf s ≤ cyclicLog s hs hfin g + cyclicLog s hs hfin h then (1 : ℤ) else 0) • a := by
@@ -210,122 +188,10 @@ end Ws26HL2
 namespace Ws26HL2
 variable {G : Type} [Group G]
 
-noncomputable def rpsum (s : G) {A : Rep ℤ G} (b : A) (m : ℕ) : A := ∑ k ∈ Finset.range m, A.ρ (s ^ k) b
-
-theorem rpsum_add (s : G) {A : Rep ℤ G} (b : A) (i j : ℕ) :
-    rpsum s b (i + j) = rpsum s b i + A.ρ (s ^ i) (rpsum s b j) := by
-  simp only [rpsum, Finset.sum_range_add, map_sum]
-  congr 1
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [pow_add, MonoidHom.map_mul]; rfl
-
-theorem rpsum_orderOf_add (s : G) {A : Rep ℤ G} (b : A) (r : ℕ) :
-    rpsum s b (orderOf s + r) = rpsum s b (orderOf s) + rpsum s b r := by
-  rw [rpsum_add, pow_orderOf_eq_one, MonoidHom.map_one]; rfl
-
-theorem sum_range_orderOf_shift (s : G) {A : Rep ℤ G} (γ : G → A) :
-    (∑ i ∈ Finset.range (orderOf s), γ (s ^ (i + 1))) = ∑ i ∈ Finset.range (orderOf s), γ (s ^ i) := by
-  have := Finset.sum_range_succ' (fun k => γ (s ^ k)) (orderOf s)
-  rw [Finset.sum_range_succ, pow_orderOf_eq_one, pow_zero] at this
-  exact (add_right_cancel this).symm
-
 end Ws26HL2
 
 namespace Ws26HL2
 variable {G : Type} [Group G]
-
-theorem cyclicLog_pow (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s) (m : ℕ) :
-    cyclicLog s hs hfin (s ^ m) = m % orderOf s :=
-  cyclicLog_eq_of_pow_eq s hs hfin (Nat.mod_lt _ (orderOf_pos_iff.mpr hfin)) (pow_mod_orderOf s m)
-
-theorem carryFun_zsmul (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    {A : Rep ℤ G} (k : ℤ) (a : A) : carryFun s hs hfin (k • a) = k • carryFun s hs hfin a := by
-  funext p
-  obtain ⟨g, h⟩ := p
-  rw [Pi.smul_apply, carryFun_apply, carryFun_apply, smul_comm]
-
-theorem H2pi_carry_zsmul (s : G) (hs : ∀ g : G, g ∈ Subgroup.zpowers s) (hfin : IsOfFinOrder s)
-    {A : Rep ℤ G} (k : ℤ) (a : A) (ha : carryFun s hs hfin a ∈ cocycles₂ A)
-    (hka : carryFun s hs hfin (k • a) ∈ cocycles₂ A) :
-    (H2π A).hom ⟨carryFun s hs hfin (k • a), hka⟩ = k • (H2π A).hom ⟨carryFun s hs hfin a, ha⟩ := by
-  rw [← map_zsmul]
-  congr 1
-  apply Subtype.ext
-  show carryFun s hs hfin (k • a) = k • carryFun s hs hfin a
-  exact carryFun_zsmul s hs hfin k a
-
-theorem card_carries (n f : ℕ) (hn : 0 < n) :
-    ((Finset.range (n / Nat.gcd n f)).filter (fun b => n ≤ f * b % n + f % n)).card = f % n / Nat.gcd n f := by
-  set g := Nat.gcd n f with hg
-  have hgpos : 0 < g := Nat.gcd_pos_of_pos_left f hn
-  obtain ⟨n', hn'⟩ : g ∣ n := Nat.gcd_dvd_left n f
-  obtain ⟨f', hf'⟩ : g ∣ f := Nat.gcd_dvd_right n f
-  have hn'pos : 0 < n' := Nat.pos_of_ne_zero fun h => by rw [h, mul_zero] at hn'; omega
-  have hndiv : n / g = n' := by rw [hn', Nat.mul_div_cancel_left _ hgpos]
-  have hcop : Nat.Coprime n' f' := by
-    have := Nat.coprime_div_gcd_div_gcd (m := n) (n := f) hgpos
-    rw [← hg] at this
-    conv at this => rw [hn', hf']; rw [Nat.mul_div_cancel_left _ hgpos, Nat.mul_div_cancel_left _ hgpos]
-    exact this
-  have hmod : ∀ b, f * b % n = g * (f' * b % n') := by
-    intro b; rw [hf', hn', mul_assoc, Nat.mul_mod_mul_left]
-  have hfmod : f % n = g * (f' % n') := by rw [hf', hn', Nat.mul_mod_mul_left]
-  set r' := f' % n' with hr'
-  have hr'lt : r' < n' := Nat.mod_lt _ hn'pos
-  have hcond : ∀ b, (n ≤ f * b % n + f % n ↔ n' ≤ f' * b % n' + r') := by
-    intro b
-    rw [hmod, hfmod, ← mul_add]
-    conv_lhs => rw [hn']
-    exact Nat.mul_le_mul_left_iff hgpos
-  rw [Finset.filter_congr (fun b _ => hcond b), hndiv, hfmod, Nat.mul_div_cancel_left _ hgpos]
-
-  set hmap : ℕ → ℕ := fun b => f' * b % n' with hhmap
-  have hinj : Set.InjOn hmap (Finset.range n' : Set ℕ) := by
-    intro b₁ hb₁ b₂ hb₂ heq
-    rw [Finset.coe_range, Set.mem_Iio] at hb₁ hb₂
-    have h1 : f' * b₁ ≡ f' * b₂ [MOD n'] := heq
-    have h2 : b₁ ≡ b₂ [MOD n'] := Nat.ModEq.cancel_left_of_coprime hcop h1
-    exact Nat.ModEq.eq_of_lt_of_lt h2 hb₁ hb₂
-  have himage : (Finset.range n').image hmap = Finset.range n' := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro k hk
-      rw [Finset.mem_image] at hk
-      obtain ⟨b, -, rfl⟩ := hk
-      exact Finset.mem_range.mpr (Nat.mod_lt _ hn'pos)
-    · rw [Finset.card_image_of_injOn hinj]
-  have hfi : (Finset.range n').filter (fun b => n' ≤ f' * b % n' + r')
-      = (Finset.range n').filter (fun b => n' ≤ hmap b + r') := rfl
-  rw [hfi, ← Finset.card_image_of_injOn (hinj.mono (by intro x hx; exact Finset.mem_of_mem_filter x hx))]
-  have hswap : (Finset.filter (fun b => n' ≤ hmap b + r') (Finset.range n')).image hmap
-      = (Finset.image hmap (Finset.range n')).filter (fun k => n' ≤ k + r') := by
-    ext k
-    simp only [Finset.mem_image, Finset.mem_filter, Finset.mem_range]
-    constructor
-    · rintro ⟨b, ⟨hb, hc⟩, rfl⟩; exact ⟨⟨b, hb, rfl⟩, hc⟩
-    · rintro ⟨⟨b, hb, rfl⟩, hc⟩; exact ⟨b, ⟨hb, hc⟩, rfl⟩
-  rw [hswap, himage]
-  have : (Finset.range n').filter (fun k => n' ≤ k + r') = Finset.Ico (n' - r') n' := by
-    ext k
-    simp only [Finset.mem_filter, Finset.mem_range, Finset.mem_Ico]
-    omega
-  rw [this, Nat.card_Ico]
-  omega
-
-theorem div_gcd_eq (n f : ℕ) (hn : 0 < n) :
-    f / Nat.gcd n f = (n / Nat.gcd n f) * (f / n) + f % n / Nat.gcd n f := by
-  set g := Nat.gcd n f with hg
-  have hgpos : 0 < g := Nat.gcd_pos_of_pos_left f hn
-  obtain ⟨n', hn'⟩ : g ∣ n := Nat.gcd_dvd_left n f
-  obtain ⟨f', hf'⟩ : g ∣ f := Nat.gcd_dvd_right n f
-  have hmodf : f % n = g * (f' % n') := by rw [hf', hn', Nat.mul_mod_mul_left]
-  have hdivf : f / n = f' / n' := by
-    rw [hf', hn']
-    exact Nat.mul_div_mul_left _ _ hgpos
-  rw [hmodf, hdivf]
-  conv_lhs => rw [hf']
-  conv_rhs => rw [hn']
-  rw [Nat.mul_div_cancel_left _ hgpos, Nat.mul_div_cancel_left _ hgpos, Nat.mul_div_cancel_left _ hgpos]
-  exact (Nat.div_add_mod f' n').symm
 
 end Ws26HL2
 

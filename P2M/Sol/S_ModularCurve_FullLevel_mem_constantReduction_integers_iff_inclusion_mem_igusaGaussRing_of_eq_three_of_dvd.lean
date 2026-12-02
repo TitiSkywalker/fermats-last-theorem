@@ -40,11 +40,6 @@ theorem coeffMap_subtype_ne_zero {x : LaurentSeries A}
   have hx0 : x = 0 := coeffMap_subtype_injective A (by rw [h, map_zero])
   rw [hx0, map_zero]
 
-theorem ne_zero_of_residue_ne_zero {x : LaurentSeries A}
-    (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) : x ≠ 0 := by
-  rintro rfl
-  exact hx (map_zero _)
-
 theorem residue_mul_ne_zero {x y : LaurentSeries A}
     (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) (hy : coeffMap (IsLocalRing.residue A) y ≠ 0) :
     coeffMap (IsLocalRing.residue A) (x * y) ≠ 0 := by

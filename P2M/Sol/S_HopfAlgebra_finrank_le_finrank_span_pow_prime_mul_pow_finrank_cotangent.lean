@@ -186,9 +186,6 @@ theorem transl_comp_transl (x y : H →ₐ[K] K) :
   rw [AlgHom.comp_convMul_distrib, ofConv_toConv, ofConv_toConv, AlgHom.comp_id, comp_hat, transl,
     toConv_ofConv, mul_assoc, hat_convMul]
 
-theorem transl_convOne : transl ((1 : WithConv (H →ₐ[K] K)).ofConv) = AlgHom.id K H := by
-  rw [transl, hat_convOne, toConv_ofConv, mul_one, ofConv_toConv]
-
 theorem transl_invPt_comp (x : H →ₐ[K] K) : (transl (invPt x)).comp (transl x) = AlgHom.id K H := by
   rw [transl_comp_transl, invPt_mul, hat_convOne, toConv_ofConv, mul_one, ofConv_toConv]
 
@@ -197,8 +194,6 @@ theorem transl_comp_invPt (x : H →ₐ[K] K) : (transl x).comp (transl (invPt x
 
 noncomputable def translEquiv (x : H →ₐ[K] K) : H ≃ₐ[K] H :=
   AlgEquiv.ofAlgHom (transl x) (transl (invPt x)) (transl_comp_invPt x) (transl_invPt_comp x)
-
-theorem translEquiv_apply (x : H →ₐ[K] K) (h : H) : translEquiv x h = transl x h := rfl
 
 theorem counit_comp_transl (x : H →ₐ[K] K) : (Bialgebra.counitAlgHom K H).comp (transl x) = x := by
   rw [transl, AlgHom.comp_convMul_distrib, ofConv_toConv, ofConv_toConv, AlgHom.comp_id]

@@ -89,16 +89,6 @@ theorem eq_of_le {v w : Place K F} (h : v.toValuationSubring ≤ w.toValuationSu
     rw [eq_inv_mul_inv_pow O hf0 hfinv u' n hu']
     exact mul_mem (h ((u'⁻¹ : (↥O)ˣ) : O).2) (pow_mem hinvw n)
 
-theorem forall_mem_iff_of_forall_mem_imp
-    {F' : Type*} [Field F'] [Algebra K F'] [Algebra F F'] [IsScalarTower K F F'] [Algebra.IsIntegral F F']
-    (v w : Place K F')
-    (himp : ∀ f : F, algebraMap F F' f ∈ v.toValuationSubring → algebraMap F F' f ∈ w.toValuationSubring) :
-    ∀ f : F, algebraMap F F' f ∈ v.toValuationSubring ↔ algebraMap F F' f ∈ w.toValuationSubring := by
-  have hle : (v.restrict F).toValuationSubring ≤ (w.restrict F).toValuationSubring := fun f hf => himp f hf
-  have heq : v.restrict F = w.restrict F := eq_of_le hle
-  intro f
-  rw [← Place.mem_restrict_iff (w := v), ← Place.mem_restrict_iff (w := w), heq]
-
 end R1M3B.PlaceAux
 
 theorem solution

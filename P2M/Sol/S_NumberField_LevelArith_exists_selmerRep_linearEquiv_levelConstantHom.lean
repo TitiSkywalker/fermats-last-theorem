@@ -59,9 +59,6 @@ def ι' (σ : ↥L.fixingSubgroup) : ↥(L.fixingSubgroup.subgroupOf K.fixingSub
     Subgroup.mem_subgroupOf.mpr σ.2⟩
 
 omit [Fact p.Prime] in
-lemma ι_ι' (σ : ↥L.fixingSubgroup) : ι K L (ι' K L hKL σ) = σ := rfl
-
-omit [Fact p.Prime] in
 lemma ι_mul (s t : ↥(L.fixingSubgroup.subgroupOf K.fixingSubgroup)) : ι K L (s * t) = ι K L s * ι K L t := rfl
 
 def eO : 𝓞 ↥L ≃+* 𝓞 ↥(levelField K L hKL) := NumberField.RingOfIntegers.mapRingEquiv (levelFieldEquiv K L hKL)
@@ -215,12 +212,6 @@ def κ : unitsModPow (↥(levelField K L hKL)) p →* Multiplicative (↥(L.fixi
 
 lemma κ_mk (u : (↥(levelField K L hKL))ˣ) :
     κ K L hKL ζ hζ hζL (unitsModPow.mk (↥(levelField K L hKL)) p u) = Multiplicative.ofAdd (κfun K L hKL ζ hζ u) := rfl
-
-lemma κ_add (q : unitsModPow (↥(levelField K L hKL)) p) (s t : ↥(L.fixingSubgroup.subgroupOf K.fixingSubgroup)) :
-    Multiplicative.toAdd (κ K L hKL ζ hζ hζL q) (s * t) =
-      Multiplicative.toAdd (κ K L hKL ζ hζ hζL q) s + Multiplicative.toAdd (κ K L hKL ζ hζ hζL q) t := by
-  obtain ⟨u, rfl⟩ := unitsModPow.mk_surjective (↥(levelField K L hKL)) p q
-  exact κfun_add K L hKL ζ hζ hζL u s t
 
 lemma isLevelConstant_κfun_iff (S : Finset Nat.Primes) (u : (↥(levelField K L hKL))ˣ) :
     IsLevelConstantSr₁ (K.fixingSubgroup.subtype.comp (L.fixingSubgroup.subgroupOf K.fixingSubgroup).subtype) S (κfun K L hKL ζ hζ u) ↔

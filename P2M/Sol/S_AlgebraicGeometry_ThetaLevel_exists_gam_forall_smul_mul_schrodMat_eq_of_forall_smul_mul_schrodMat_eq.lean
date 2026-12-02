@@ -277,14 +277,6 @@ theorem smul_conj_of_hw (T Ti : Matrix (Fin n) (Fin n) S) (hTTi : T * Ti = 1) (�
 def wnorm (hA : Prop) [Decidable hA] (w : Heis δ d → Heis δ d) (z : Heis δ d) : Heis δ d :=
   if hA ∧ par d (w z).a ≠ par d z.a then ⟨(w z).a + (d : ZMod (2 * d)), (w z).h, (w z).k⟩ else w z
 
-theorem wnorm_h (hA : Prop) [Decidable hA] (w : Heis δ d → Heis δ d) (z : Heis δ d) :
-    (wnorm δ d hA w z).h = (w z).h := by
-  unfold wnorm; split_ifs <;> rfl
-
-theorem wnorm_k (hA : Prop) [Decidable hA] (w : Heis δ d → Heis δ d) (z : Heis δ d) :
-    (wnorm δ d hA w z).k = (w z).k := by
-  unfold wnorm; split_ifs <;> rfl
-
 theorem par_wnorm (hA : Prop) [Decidable hA] (hAtrue : hA) (hd : ¬ 2 ∣ d) (w : Heis δ d → Heis δ d) (z : Heis δ d) :
     par d (wnorm δ d hA w z).a = par d z.a := by
   unfold wnorm

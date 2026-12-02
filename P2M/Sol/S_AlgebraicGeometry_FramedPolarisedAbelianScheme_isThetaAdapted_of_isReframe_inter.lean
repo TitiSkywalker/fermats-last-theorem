@@ -27,28 +27,17 @@ variable {S : Type} [CommRing S] {A : Scheme.{0}} (f : A ⟶ Spec (CommRingCat.o
 
 abbrev Sec : Type := Γ((Scheme.Modules.pullback (pullback.fst f t)).obj 𝓛, ⊤)
 
-theorem baseScalar_add (r r' : R) : baseScalar f t (r + r') = baseScalar f t r + baseScalar f t r' :=
-  map_add (baseScalarHom f t) r r'
 theorem baseScalar_mul (r r' : R) : baseScalar f t (r * r') = baseScalar f t r * baseScalar f t r' :=
   map_mul (baseScalarHom f t) r r'
 theorem baseScalar_zero : baseScalar f t 0 = 0 := map_zero (baseScalarHom f t)
 theorem baseScalar_one : baseScalar f t 1 = 1 := map_one (baseScalarHom f t)
 theorem baseScalar_sum {ι : Type} (s : Finset ι) (r : ι → R) :
     baseScalar f t (∑ i ∈ s, r i) = ∑ i ∈ s, baseScalar f t (r i) := map_sum (baseScalarHom f t) r s
-theorem baseScalar_pow (r : R) (m : ℕ) : baseScalar f t (r ^ m) = baseScalar f t r ^ m := map_pow (baseScalarHom f t) r m
-
 def mulFam {m : ℕ} (M : Matrix (Fin m) (Fin m) R) (τ : Fin m → Sec f 𝓛 t) : Fin m → Sec f 𝓛 t :=
   fun j => ∑ i, baseScalar f t (M i j) • τ i
 
 theorem mulFam_apply {m : ℕ} (M : Matrix (Fin m) (Fin m) R) (τ : Fin m → Sec f 𝓛 t) (j : Fin m) :
     mulFam f 𝓛 t M τ j = ∑ i, baseScalar f t (M i j) • τ i := rfl
-
-theorem mulFam_one {m : ℕ} (τ : Fin m → Sec f 𝓛 t) : mulFam f 𝓛 t 1 τ = τ := by
-  funext j
-  rw [mulFam_apply, Finset.sum_eq_single j]
-  · rw [Matrix.one_apply_eq, baseScalar_one, one_smul]
-  · intro i _ hij; rw [Matrix.one_apply_ne hij, baseScalar_zero, zero_smul]
-  · intro h; exact absurd (Finset.mem_univ _) h
 
 theorem mulFam_mul {m : ℕ} (M M' : Matrix (Fin m) (Fin m) R) (τ : Fin m → Sec f 𝓛 t) :
     mulFam f 𝓛 t (M * M') τ = mulFam f 𝓛 t M' (mulFam f 𝓛 t M τ) := by
@@ -217,11 +206,6 @@ variable {g N n : ℕ} {S : Type} [CommRing S] (X : FramedPolarisedAbelianScheme
 
 def fsharp (r : S) : Γ(X.A, ⊤) := (X.f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom r)
 
-theorem fsharp_def (r : S) : fsharp X r = (X.f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom r) := rfl
-
-theorem fsharp_one : fsharp X 1 = 1 := by simp [fsharp]
-theorem fsharp_zero : fsharp X 0 = 0 := by simp [fsharp]
-
 theorem appLE_top_eq_appTop : X.f.appLE ⊤ ⊤ le_top = X.f.appTop := (Scheme.Hom.app_eq_appLE X.f).symm
 
 def plsTop (s : Γ(X.pol, ⊤)) : Sec X.f X.pol (𝟙 (Spec (CommRingCat.of S))) :=
@@ -247,9 +231,6 @@ theorem plsTop_smul (r : S) (s : Γ(X.pol, ⊤)) :
     Scheme.Modules.pullbackLocalSection_smul _ _ _
   rw [h, fst_app_fsharp]
   rfl
-
-theorem plsTop_add (s s' : Γ(X.pol, ⊤)) : plsTop X (s + s') = plsTop X s + plsTop X s' :=
-  Scheme.Modules.pullbackLocalSection_add _ _ _
 
 theorem plsTop_sum {m : ℕ} (s : Fin m → Γ(X.pol, ⊤)) : plsTop X (∑ j, s j) = ∑ j, plsTop X (s j) :=
   Scheme.Modules.pullbackLocalSection_sum _ _ _

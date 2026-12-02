@@ -171,10 +171,6 @@ def IsModular (k : ℤ) (z : LaurentSeries L) : Prop :=
 
 variable {ι N M'}
 
-theorem IsModular.of_form {k : ℤ} (f : ModularForm (Γgl N M') k) (P : PowerSeries L)
-    (h : qExpansion 1 (⇑f) = P.map ι) : IsModular ι N M' k (ofPowerSeries ℤ L P) :=
-  ⟨f, P, rfl, h⟩
-
 theorem IsModular.add {k : ℤ} {z w : LaurentSeries L} (hz : IsModular ι N M' k z)
     (hw : IsModular ι N M' k w) : IsModular ι N M' k (z + w) := by
   obtain ⟨f, P, rfl, hf⟩ := hz
@@ -215,9 +211,6 @@ theorem IsModular.const (a : L) : IsModular ι N M' 0 (HahnSeries.C a) := by
     rw [map_one]
     exact ModularForm.qExpansion_one
   simpa using h1.smul a
-
-theorem IsModular.natCast (n : ℕ) : IsModular ι N M' 0 (n : LaurentSeries L) := by
-  simpa using IsModular.const (ι := ι) (N := N) (M' := M') (n : L)
 
 theorem IsModular.pow {k : ℤ} {z : LaurentSeries L} (hz : IsModular ι N M' k z) (n : ℕ) :
     IsModular ι N M' (n * k) (z ^ n) := by
@@ -271,10 +264,6 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 
 scoped instance instCharZeroLaurent (L : Type*) [Field L] [CharZero L] : CharZero (LaurentSeries L) :=
   charZero_of_injective_ringHom (f := HahnSeries.C) HahnSeries.C_injective
-
-theorem C_inv_natCast (L : Type*) [Field L] (n : ℕ) :
-    HahnSeries.C ((n : L)⁻¹) = ((n : LaurentSeries L))⁻¹ := by
-  rw [map_inv₀, map_natCast]
 
 variable (R) in
 

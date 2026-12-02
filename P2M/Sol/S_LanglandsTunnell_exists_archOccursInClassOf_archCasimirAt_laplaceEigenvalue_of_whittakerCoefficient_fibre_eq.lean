@@ -748,10 +748,6 @@ theorem glFin_archFlowAt {w : InfinitePlace K} (hw : w.IsReal) (d : ArchDir) (t 
     glFin (𝓞 K) K (archFlowAt hw d t) = 1 :=
   glFin_adelicArchGLIncl K _
 
-theorem glFin_archRealGLAt {w : InfinitePlace K} (hw : w.IsReal) (m : GL (Fin 2) ℝ) :
-    glFin (𝓞 K) K (archRealGLAt hw m) = 1 :=
-  glFin_adelicArchGLIncl K _
-
 theorem glArch_eq_one_of_mem_inf {N : Ideal (𝓞 K)} {k : AdelicGL2 (𝓞 K) K}
     (hk : k ∈ levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) : glArch (𝓞 K) K k = 1 :=
   (Subgroup.mem_inf.1 hk).2

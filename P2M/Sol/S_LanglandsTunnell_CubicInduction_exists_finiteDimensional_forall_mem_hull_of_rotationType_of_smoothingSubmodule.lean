@@ -32,8 +32,6 @@ abbrev G3 : Type := AdelicGL 3 (𝓞 ℚ) ℚ
 
 def RM (k : G3) : Matrix (Fin 3) (Fin 3) ℝ := AutomorphicForm.StandardKernel.realMat (archComponent3 (𝓞 ℚ) ℚ k)
 
-def one33 : E33 := fun a b => if a = b then 1 else 0
-
 theorem archDeriv_translate (φ : G3 → ℂ) (hφ : WhittakerBlock.IsArchSmooth3 φ) (k : G3) (i j : Fin 3) (g : G3) :
     WhittakerBlock.archDeriv i j (fun x => φ (x * k)) g =
       ∑ a : Fin 3, ∑ b : Fin 3, ((RM k)⁻¹ a i * RM k j b : ℝ) • WhittakerBlock.archDeriv a b φ (g * k) := by
@@ -66,13 +64,6 @@ theorem RM_col (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) (a c : 
 
 theorem RM_inv (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) : (RM k)⁻¹ = (RM k).transpose :=
   Matrix.inv_eq_left_inv (AutomorphicForm.StandardKernel.realMat_orth hk)
-
-theorem RM_row (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) (a c : Fin 3) :
-    (∑ i : Fin 3, RM k a i * RM k c i) = if a = c then 1 else 0 := by
-  have h1 : (RM k).transpose * RM k = 1 := AutomorphicForm.StandardKernel.realMat_orth hk
-  have h : RM k * (RM k).transpose = 1 := mul_eq_one_comm.mp h1
-  have := congrArg (fun M : Matrix (Fin 3) (Fin 3) ℝ => M a c) h
-  simpa [Matrix.mul_apply, Matrix.transpose_apply, Matrix.one_apply] using this
 
 theorem archDerivₗ_Rsm (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) (i j : Fin 3) (φ : WhittakerBlock.smoothFunctions3) :
     WhittakerBlock.archDerivₗ i j (Rsm k φ) =
@@ -150,13 +141,6 @@ theorem Lr_Rsm (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) (i j : 
   congr 1
   rw [Finset.sum_comm]
   simp only [mul_comm (RM k j _) (RM k i _)]
-
-theorem Rsm_Lr (k : G3) (hk : archComponent3 (𝓞 ℚ) ℚ k ∈ orth3) (a b : Fin 3) (φ : WhittakerBlock.smoothFunctions3) :
-    Rsm k (Lr a b φ) = ∑ i : Fin 3, ∑ j : Fin 3, ((RM k i a * RM k j b : ℝ) : ℂ) • Lr i j (Rsm k φ) := by
-  simp only [Lr_apply, map_sub, Rsm_archDerivₗ k hk, smul_sub, Finset.sum_sub_distrib]
-  congr 1
-  rw [Finset.sum_comm]
-  simp only [mul_comm (RM k _ b) (RM k _ a)]
 
 theorem sum_pair_collapse₂ {W : Type*} [AddCommMonoid W] [Module ℂ W] (R : Matrix (Fin 3) (Fin 3) ℝ)
     (hcol : ∀ a c : Fin 3, (∑ i : Fin 3, R i a * R i c) = if a = c then 1 else 0)
@@ -271,10 +255,6 @@ theorem coe_Rsm' (k : G3) (φ : WhittakerBlock.smoothFunctions3) :
 theorem translate_mem_orthSpan (f : G3 → ℂ) {k : G3} (hk : IsK k) : Rf k f ∈ WhittakerBlock.orthSpan f :=
   Submodule.subset_span ⟨k, hk.1, hk.2, rfl⟩
 
-theorem self_mem_orthSpan (f : G3 → ℂ) : f ∈ WhittakerBlock.orthSpan f := by
-  have := translate_mem_orthSpan f isK_one
-  rwa [Rf_one] at this
-
 theorem orthSpan_le {f : G3 → ℂ} {M : Submodule ℂ (G3 → ℂ)} (hf : f ∈ M)
     (h4 : ∀ w ∈ M, ∀ k : G3, IsK k → Rf k w ∈ M) : WhittakerBlock.orthSpan f ≤ M := by
   refine Submodule.span_le.mpr ?_
@@ -337,9 +317,6 @@ def Msm (M : Submodule ℂ (G3 → ℂ)) (h5 : ∀ w ∈ M, ∀ i j : Fin 3, Whi
     intro u φ hφ
     show ((WhittakerBlock.envelopingHom3 u φ : WhittakerBlock.smoothFunctions3) : G3 → ℂ) ∈ M
     exact envelopingHom3_coe_mem M h5 u φ hφ
-
-theorem mem_Msm {M : Submodule ℂ (G3 → ℂ)} {h5 : ∀ w ∈ M, ∀ i j : Fin 3, WhittakerBlock.archDeriv i j w ∈ M}
-    {φ : WhittakerBlock.smoothFunctions3} : φ ∈ Msm M h5 ↔ (φ : G3 → ℂ) ∈ M := Iff.rfl
 
 theorem gKSpan_le_Msm {f : G3 → ℂ} {M : Submodule ℂ (G3 → ℂ)} (hf : f ∈ M)
     (h4 : ∀ w ∈ M, ∀ k : G3, IsK k → Rf k w ∈ M)
@@ -413,28 +390,6 @@ theorem det_ne_zero_of_colOrth' (r : E33)
 
 theorem isK_lift_rot (c₁ c₂ : Fin 3) (h : c₁ ≠ c₂) (s : ℝ) : IsK (WhittakerBlock.archRealLift3 (rot c₁ c₂ s)) :=
   isK_lift (det_ne_zero_of_colOrth' _ (rot_colOrth c₁ c₂ h s)) (rot_colOrth c₁ c₂ h s)
-
-theorem rot_zero (c₁ c₂ : Fin 3) : rot c₁ c₂ 0 = one33 := by
-  funext a b
-  simp only [rot, one33, Real.cos_zero, Real.sin_zero, neg_zero]
-  by_cases h1 : a = c₁ ∧ b = c₁
-  · rw [if_pos h1, if_pos (h1.1.trans h1.2.symm)]
-  rw [if_neg h1]
-  by_cases h2 : a = c₂ ∧ b = c₂
-  · rw [if_pos h2, if_pos (h2.1.trans h2.2.symm)]
-  rw [if_neg h2]
-  by_cases h3 : a = c₁ ∧ b = c₂
-  · rw [if_pos h3]
-    by_cases hab : a = b
-    · exact absurd ⟨h3.1, hab.symm.trans h3.1⟩ h1
-    · rw [if_neg hab]
-  rw [if_neg h3]
-  by_cases h4 : a = c₂ ∧ b = c₁
-  · rw [if_pos h4]
-    by_cases hab : a = b
-    · exact absurd ⟨h4.1, hab.symm.trans h4.1⟩ h2
-    · rw [if_neg hab]
-  rw [if_neg h4]
 
 theorem finiteDimensional_orthSpan (f : G3 → ℂ) (hfin : WhittakerBlock.IsOrthFinite f) :
     FiniteDimensional ℂ (WhittakerBlock.orthSpan f) := by
@@ -552,9 +507,6 @@ def Hull (f : G3 → ℂ) : Submodule ℂ (G3 → ℂ) where
     intro c u hu k hk
     obtain ⟨φ, hφ, hφu⟩ := hu k hk
     exact ⟨c • φ, smul_mem_gKSpan hφ c, by rw [Submodule.coe_smul, hφu, map_smul]⟩
-
-theorem mem_Hull {f : G3 → ℂ} {u : G3 → ℂ} :
-    u ∈ Hull f ↔ ∀ k : G3, IsK k → ∃ φ ∈ WhittakerBlock.gKSpan f, (φ : G3 → ℂ) = Rf k u := Iff.rfl
 
 theorem self_mem_Hull {f : G3 → ℂ} (hfs : WhittakerBlock.IsArchSmooth3 f) : f ∈ Hull f := by
   intro k hk

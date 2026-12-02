@@ -79,13 +79,6 @@ theorem internalHom_ext_of_apply_eq (hFq : F.IsQuasicoherent) (hGq : G.IsQuasico
   change ψ.1 (Dbelow U (f j)) (F.res (hfW j) x) = G.res (hfW j) (ψ.1 W x) at hψ
   rw [← hφ, ← hψ, apply_basicOpen_eq hFq U φ ψ h (f j), sub_self, map_zero]
 
-theorem internalHom_eval_unique (hFq : F.IsQuasicoherent) (hGq : G.IsQuasicoherent) (U : V.affineOpens)
-    (f : F.obj U.1 →ₗ[Γ(V, U.1)] G.obj U.1)
-    (φ ψ : (OModulePresheaf.internalHom F G).obj U.1)
-    (hφ : ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = f x) (hψ : ∀ x : F.obj U.1, ψ.1 ⟨U, le_rfl⟩ x = f x) :
-    φ = ψ :=
-  internalHom_ext_of_apply_eq hFq hGq U φ ψ fun x => (hφ x).trans (hψ x).symm
-
 end HomCohAux
 
 end

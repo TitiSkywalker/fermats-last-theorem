@@ -31,10 +31,6 @@ variable {S O V : Type*} [CommRing S] [CommRing O] [AddCommGroup V] [Module O V]
 def Φ (c : ι → S) : V := ∑ i, bs (c i) • σ i
 
 omit [DecidableEq ι] in
-theorem Φ_add (a b : ι → S) : Φ bs σ (a + b) = Φ bs σ a + Φ bs σ b := by
-  simp only [Φ, Pi.add_apply, map_add, add_smul, Finset.sum_add_distrib]
-
-omit [DecidableEq ι] in
 theorem Φ_smul (r : S) (a : ι → S) : Φ bs σ (r • a) = bs r • Φ bs σ a := by
   simp only [Φ, Pi.smul_apply, smul_eq_mul, map_mul, Finset.smul_sum, smul_smul]
 
@@ -62,20 +58,6 @@ theorem map_Φ (U : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (
   rw [← Finset.sum_smul, ← map_sum]
   congr 2
   simp only [Matrix.mulVec, dotProduct, mul_comm]
-
-omit [Fintype ι] [DecidableEq ι] in
-
-theorem map_lincomb (U : V → V) (hUa : ∀ v w, U (v + w) = U v + U w) (hUs : ∀ (r : S) (v : V), U (bs r • v) = bs r • U v)
-    {κ : Type*} (s : Finset κ) (a : κ → S) (v : κ → V) :
-    U (∑ i ∈ s, bs (a i) • v i) = ∑ i ∈ s, bs (a i) • U (v i) := by
-  have hU0 : U 0 = 0 := by
-    have h := hUa 0 0
-    rw [add_zero] at h
-    simpa using h
-  let Uh : V →+ V := { toFun := U, map_zero' := hU0, map_add' := hUa }
-  have : U (∑ i ∈ s, bs (a i) • v i) = ∑ i ∈ s, U (bs (a i) • v i) := map_sum Uh _ _
-  rw [this]
-  exact Finset.sum_congr rfl fun i _ => hUs _ _
 
 variable (hσ : Function.Bijective (Φ bs σ))
 

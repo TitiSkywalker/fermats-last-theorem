@@ -110,17 +110,11 @@ variable {k G : Type u} [CommRing k] [Group G] [Fintype G]
 theorem F0_pos (A B : Rep.{u} k G) (m n : ℕ) (h) :
     F0 A B (Int.ofNat (m + 1)) (Int.ofNat (n + 1)) (Int.ofNat (m + 1 + (n + 1))) h = gcup A B (m + 1) (n + 1) := rfl
 
-theorem F_succ_pos (j : ℕ) (A B : Rep.{u} k G) (m : ℕ) (q r : ℤ) (h) :
-    F (j + 1) A B (Int.ofNat (m + 1)) q r h = F j A B (Int.ofNat (m + 1)) q r h := rfl
-
 theorem F_pos (j : ℕ) (A B : Rep.{u} k G) (m : ℕ) (q r : ℤ) (h) :
     F j A B (Int.ofNat (m + 1)) q r h = F0 A B (Int.ofNat (m + 1)) q r h := by
   induction j with
   | zero => rfl
   | succ j ih => exact ih
-
-theorem H_succ_pos (j : ℕ) (A B : Rep.{u} k G) (p : ℤ) (n : ℕ) (r : ℤ) (h) :
-    H (j + 1) A B p (Int.ofNat (n + 1)) r h = H j A B p (Int.ofNat (n + 1)) r h := rfl
 
 theorem H_pos (j : ℕ) (A B : Rep.{u} k G) (p : ℤ) (n : ℕ) (r : ℤ) (h) :
     H j A B p (Int.ofNat (n + 1)) r h = Flim A B p (Int.ofNat (n + 1)) r h := by
@@ -174,15 +168,6 @@ theorem shift2_apply (Hj : Rep.TateCupFamily k G) (A B : Rep.{u} k G) (p q r : �
     (x : A.tateCohomology p) (y : B.tateCohomology q) :
     shift2 Hj A B p q r h x y
       = ((p.negOnePow : ℤ) : k) • (Ψ A B r).symm (Hj A B.dimShiftDownObj p (q + 1) (r + 1) (by omega) x (σ B q y)) := rfl
-
-theorem σ_apply (A : Rep.{u} k G) (p : ℤ) (x : A.tateCohomology p) :
-    σ A p x = (Rep.tateδ (Rep.dimShiftDown_shortExact A) p).hom x := rfl
-
-theorem Φ_apply (A B : Rep.{u} k G) (r : ℤ) (z : (A ⊗ B).tateCohomology r) :
-    Φ A B r z = (Rep.tateδ (Rep.shortExact_dimShiftDown_map_tensorRight A B) r).hom z := rfl
-
-theorem Ψ_apply (A B : Rep.{u} k G) (r : ℤ) (z : (A ⊗ B).tateCohomology r) :
-    Ψ A B r z = (Rep.tateδ (Rep.shortExact_dimShiftDown_map_tensorLeft A B) r).hom z := rfl
 
 theorem shift1_congr {Fj Fj' : Rep.TateCupFamily k G} (A B : Rep.{u} k G) (p q r : ℤ) (h : p + q = r)
     (e : ∀ h', Fj A.dimShiftDownObj B (p + 1) q (r + 1) h' = Fj' A.dimShiftDownObj B (p + 1) q (r + 1) h') :
@@ -509,19 +494,6 @@ theorem Ψ_tcup (A B : Rep.{u} k G) (p q r : ℤ) (h : p + q = r) (x : A.tateCoh
   · obtain ⟨n, hn⟩ : ∃ n : ℕ, q = ((n + 1 : ℕ) : ℤ) := ⟨(q - 1).toNat, by omega⟩
     subst hn
     exact Ψ_tcup_pos B n _ p rfl A r h x y
-
-theorem delta_cup_dimShiftDown (A B : Rep.{u} k G) (hX : A.dimShiftDown.ShortExact)
-    (hXB : (A.dimShiftDown.map (MonoidalCategory.tensorRight B)).ShortExact) (p q r : ℤ) (h : p + q = r)
-    (x : A.tateCohomology p) (y : B.tateCohomology q) :
-    (Rep.tateδ hXB r).hom (tcup A B p q r h x y) = tcup A.dimShiftDownObj B (p + 1) q (r + 1) (by omega) ((Rep.tateδ hX p).hom x) y :=
-  Φ_tcup A p _ q rfl B r h x y
-
-theorem cup_delta_dimShiftDown (A B : Rep.{u} k G) (hX : B.dimShiftDown.ShortExact)
-    (hAX : (B.dimShiftDown.map (MonoidalCategory.tensorLeft A)).ShortExact) (p q r : ℤ) (h : p + q = r)
-    (x : A.tateCohomology p) (y : B.tateCohomology q) :
-    (Rep.tateδ hAX r).hom (tcup A B p q r h x y)
-      = ((p.negOnePow : ℤ) : k) • tcup A B.dimShiftDownObj p (q + 1) (r + 1) (by omega) x ((Rep.tateδ hX q).hom y) :=
-  Ψ_tcup A B p q r h x y
 
 end P2mS26E
 

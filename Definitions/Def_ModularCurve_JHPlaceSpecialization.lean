@@ -27,8 +27,6 @@ def inertiaInvariants : AddSubgroup (JH M H) where
     intro x hx σ hσ
     rw [smul_neg, hx σ hσ]
 
-def PrimeToTorsion (x : JH M H) : Prop := ∃ m : ℕ, 0 < m ∧ m.Coprime p ∧ m • x = 0
-
 end JHPlaceSpecialization
 
 variable [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)]

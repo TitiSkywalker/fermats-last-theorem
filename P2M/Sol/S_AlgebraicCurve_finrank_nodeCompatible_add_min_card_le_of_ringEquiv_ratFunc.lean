@@ -56,11 +56,6 @@ private theorem _root_.AlgebraicCurve.Place.HasValue.neg {g : F} {a : K} (h : v.
 
 end HasValue
 p2m_export "AlgebraicCurve.Place" "HasValue.neg"
-p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
-theorem HasValue.sub {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g - g') (a - a') := by
-  simpa [sub_eq_add_neg] using h.add h'.neg
-
 namespace HasValue
 p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
 private theorem _root_.AlgebraicCurve.Place.HasValue.smul {g : F} {a : K} (c : K) (h : v.HasValue g a) : v.HasValue (c • g) (c * a) := by
@@ -69,22 +64,6 @@ private theorem _root_.AlgebraicCurve.Place.HasValue.smul {g : F} {a : K} (c : K
 
 end HasValue
 p2m_export "AlgebraicCurve.Place" "HasValue.smul"
-
-theorem mem_toValuationSubring_of_mem_riemannRochSpace {D : Divisor K F} {f : F}
-    (hf : f ∈ riemannRochSpace D) (hv : D v ≤ 0) : f ∈ v.toValuationSubring := by
-  rw [v.mem_iff_adicValuation_le_one]
-  refine (hf v).trans ?_
-  rw [← WithZero.exp_zero, WithZero.exp_le_exp]
-  exact hv
-
-p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
-
-theorem HasValue.ord_pos_of_eq_zero {g : F} (h : v.HasValue g 0) (hg : g ≠ 0) : 0 < v.ord g := by
-  obtain ⟨hm, hr⟩ := h
-  rw [map_zero, IsLocalRing.residue_eq_zero_iff, v.mem_maximalIdeal_iff_adicValuation_lt_one] at hr
-  have h1 : v.adicValuation g = WithZero.exp (-v.ord g) := v.adicValuation_eq_exp_neg_ord hg
-  rw [h1, ← WithZero.exp_zero, WithZero.exp_lt_exp] at hr
-  omega
 
 end Place
 
@@ -381,12 +360,6 @@ theorem exists_eq_div_divisorPolynomial_of_mem {E : Divisor k (RatFunc k)} (hE :
   rw [degree_eq_natDegree_add hE]
   linarith
 
-theorem mem_riemannRochSpace_iff_exists_polynomial {E : Divisor k (RatFunc k)} (hE : 0 ≤ E) {f : RatFunc k} :
-    f ∈ riemannRochSpace E ↔ ∃ P : k[X], (P.natDegree : ℤ) ≤ E.degree ∧
-      f = algebraMap k[X] (RatFunc k) P / algebraMap k[X] (RatFunc k) (divisorPolynomial k E) :=
-  ⟨exists_eq_div_divisorPolynomial_of_mem hE,
-    fun ⟨_, hP, hf⟩ => hf ▸ div_divisorPolynomial_mem_riemannRochSpace hE hP⟩
-
 omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
 
 def divDivisorPolynomial (E : Divisor k (RatFunc k)) : k[X] →ₗ[k] RatFunc k :=
@@ -443,14 +416,6 @@ theorem riemannRochSpaceEquiv_apply {E : Divisor k (RatFunc k)} (hE : 0 ≤ E)
 omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
 theorem finrank_degreeLT (n : ℕ) : Module.finrank k (degreeLT k n) = n := by
   rw [LinearEquiv.finrank_eq (degreeLTEquiv k n), Module.finrank_fin_fun]
-
-theorem finrank_riemannRochSpace {E : Divisor k (RatFunc k)} (hE : 0 ≤ E) :
-    Module.finrank k (riemannRochSpace E) = E.degree.toNat + 1 := by
-  rw [← (riemannRochSpaceEquiv hE).finrank_eq, finrank_degreeLT]
-
-theorem finiteDimensional_riemannRochSpace {E : Divisor k (RatFunc k)} (hE : 0 ≤ E) :
-    FiniteDimensional k (riemannRochSpace E) :=
-  LinearEquiv.finiteDimensional (riemannRochSpaceEquiv hE)
 
 end RiemannRoch
 p2m_reactivate "P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve"
@@ -510,15 +475,6 @@ theorem hasValue_placeOfPoint_div_divisorPolynomial {E : Divisor k (RatFunc k)} 
       (algebraMap k[X] (RatFunc k) P / algebraMap k[X] (RatFunc k) (divisorPolynomial k E))
       (P.eval b / (divisorPolynomial k E).eval b) :=
   hasValue_placeOfPoint_div b P (eval_divisorPolynomial_ne_zero hb)
-
-theorem algebraMap_residueField_placeOfPoint_surjective (b : k) :
-    Function.Surjective (algebraMap k (placeOfPoint k b).ResidueField) := by
-  intro x
-  obtain ⟨P, hP⟩ := surjective_residueOfHeightOneSpectrum k
-    (heightOneSpectrumOfIrreducible k (irreducible_X_sub_C b)) x
-  refine ⟨P.eval b, ?_⟩
-  rw [← hP, ← (hasValue_placeOfPoint_algebraMap b P).residue_eq, residueOfHeightOneSpectrum_apply]
-  rfl
 
 end Values
 p2m_reactivate "P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve"
@@ -825,44 +781,11 @@ section Model
 
 variable {k F : Type*} [Field k] [IsAlgClosed k] [DecidableEq (RatFunc k)] [Field F] [Algebra k F]
 
-theorem finrank_riemannRochSpace_of_ringEquiv
-    (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
-    {E : Divisor k F} (hE : 0 ≤ E) :
-    Module.finrank k (riemannRochSpace E) = E.degree.toNat + 1 := by
-  set E₀ : Divisor k (RatFunc k) := Finsupp.mapDomain (Place.congrEquiv e he).symm E with hE₀
-  have hE₀' : 0 ≤ E₀ := fun v => by
-    rw [hE₀, Place.mapDomain_symm_apply]
-    exact hE _
-  have hEE : E = Finsupp.mapDomain (Place.congrEquiv e he) E₀ :=
-    (Place.mapDomain_congrEquiv_mapDomain_symm e he E).symm
-  have hmap : riemannRochSpace E
-      = Submodule.map ((AlgEquiv.ofRingEquiv (f := e) he).toLinearEquiv : RatFunc k →ₗ[k] F)
-          (riemannRochSpace E₀) := by
-    ext f'
-    obtain ⟨f, rfl⟩ := e.surjective f'
-    rw [hEE, Place.mem_riemannRochSpace_mapDomain_congrEquiv_iff]
-    constructor
-    · intro h
-      exact ⟨f, h, rfl⟩
-    · rintro ⟨g, hg, hge⟩
-      simp only [LinearEquiv.coe_coe, AlgEquiv.toLinearEquiv_apply, AlgEquiv.ofRingEquiv_apply,
-        EmbeddingLike.apply_eq_iff_eq] at hge
-      subst hge
-      exact hg
-  rw [hmap, LinearEquiv.finrank_map_eq, finrank_riemannRochSpace hE₀', hEE, Place.degree_mapDomain_congrEquiv]
-
 theorem degree_nonneg_of_ringEquiv
     (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
     {E : Divisor k F} (hE : 0 ≤ E) : 0 ≤ E.degree := by
   rw [← Place.mapDomain_congrEquiv_mapDomain_symm e he E, Place.degree_mapDomain_congrEquiv]
   exact degree_nonneg (fun v => by rw [Place.mapDomain_symm_apply]; exact hE _)
-
-theorem finiteDimensional_riemannRochSpace_of_ringEquiv
-    (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
-    {E : Divisor k F} (hE : 0 ≤ E) :
-    FiniteDimensional k (riemannRochSpace E) := by
-  have h := finrank_riemannRochSpace_of_ringEquiv e he hE
-  exact Module.finite_of_finrank_eq_succ h
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
@@ -895,36 +818,6 @@ theorem finrank_nodeCompatiblePairs_add_min_le_of_ringEquiv
     Place.degree_mapDomain_congrEquiv]
   exact key
 
-theorem finrank_nodeCompatiblePairs_add_card_of_ringEquiv
-    (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
-    {E₁ E₂ : Divisor k F} (hE₁ : 0 ≤ E₁) (hE₂ : 0 ≤ E₂)
-    (a b : ι → k) (ha : Function.Injective a) (hb : Function.Injective b)
-    (haE : ∀ i, E₁ (Place.congrEquiv e he (placeOfPoint k (a i))) = 0)
-    (hbE : ∀ i, E₂ (Place.congrEquiv e he (placeOfPoint k (b i))) = 0)
-    (hcard : Fintype.card ι ≤ max E₁.degree.toNat E₂.degree.toNat + 1) :
-    Module.finrank k (nodeCompatiblePairs E₁ E₂
-        (fun i => Place.congrEquiv e he (placeOfPoint k (a i)))
-        (fun i => Place.congrEquiv e he (placeOfPoint k (b i))))
-      + Fintype.card ι = (E₁.degree.toNat + 1) + (E₂.degree.toNat + 1) := by
-  set E₁₀ : Divisor k (RatFunc k) := Finsupp.mapDomain (Place.congrEquiv e he).symm E₁ with hE₁₀
-  set E₂₀ : Divisor k (RatFunc k) := Finsupp.mapDomain (Place.congrEquiv e he).symm E₂ with hE₂₀
-  have h1 : E₁ = Finsupp.mapDomain (Place.congrEquiv e he) E₁₀ :=
-    (Place.mapDomain_congrEquiv_mapDomain_symm e he E₁).symm
-  have h2 : E₂ = Finsupp.mapDomain (Place.congrEquiv e he) E₂₀ :=
-    (Place.mapDomain_congrEquiv_mapDomain_symm e he E₂).symm
-  have hd1 : E₁₀.degree = E₁.degree := by rw [h1, Place.degree_mapDomain_congrEquiv]
-  have hd2 : E₂₀.degree = E₂.degree := by rw [h2, Place.degree_mapDomain_congrEquiv]
-  have key := finrank_nodeCompatiblePairs_add_card (k := k) (E₁ := E₁₀) (E₂ := E₂₀)
-    (fun v => by rw [hE₁₀, Place.mapDomain_symm_apply]; exact hE₁ _)
-    (fun v => by rw [hE₂₀, Place.mapDomain_symm_apply]; exact hE₂ _)
-    a b ha hb
-    (fun i => by rw [hE₁₀, Place.mapDomain_symm_apply]; exact haE i)
-    (fun i => by rw [hE₂₀, Place.mapDomain_symm_apply]; exact hbE i)
-    (by rw [hd1, hd2]; exact hcard)
-  rw [h1, h2, finrank_nodeCompatiblePairs_mapDomain_congrEquiv, Place.degree_mapDomain_congrEquiv,
-    Place.degree_mapDomain_congrEquiv]
-  exact key
-
 end Model
 p2m_reactivate "P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve"
 
@@ -936,14 +829,6 @@ p2m_reactivate "P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_
 
 section Cards
 p2m_open "AlgebraicCurve P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_finrank_nodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField"
-
-theorem FltWs24.P1.cardA
-    {k : Type*} [Field k] [IsAlgClosed k] (E : Divisor k (RatFunc k)) (hE : 0 ≤ E) :
-    (Module.finrank k (riemannRochSpace E) : ℤ) = E.degree + 1 := by
-  classical
-  rw [finrank_riemannRochSpace hE]
-  have := degree_nonneg hE
-  omega
 
 theorem FltWs24.P1.cardB
     {k F : Type*} [Field k] [IsAlgClosed k] [Field F] [Algebra k F]
@@ -968,41 +853,6 @@ theorem FltWs24.P1.cardB
   rw [← hTe] at key
   have h1 := Int.toNat_of_nonneg (degree_nonneg_of_ringEquiv e he hE₁)
   have h2 := Int.toNat_of_nonneg (degree_nonneg_of_ringEquiv e he hE₂)
-  omega
-
-theorem FltWs24.P1.cardC
-    {k F : Type*} [Field k] [IsAlgClosed k] [Field F] [Algebra k F]
-    (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
-    {ι : Type*} [Fintype ι]
-    (E₁ E₂ : Divisor k F) (hE₁ : 0 ≤ E₁) (hE₂ : 0 ≤ E₂)
-    (a b : ι → k) (ha : Function.Injective a) (hb : Function.Injective b)
-    (haE : ∀ i, E₁ (Place.congrEquiv e he (RationalFunctionField.placeOfPoint k (a i))) = 0)
-    (hbE : ∀ i, E₂ (Place.congrEquiv e he (RationalFunctionField.placeOfPoint k (b i))) = 0)
-    (hcard : (Fintype.card ι : ℤ) ≤ max E₁.degree E₂.degree + 1)
-    (T : Submodule k (F × F))
-    (hT : ∀ p, p ∈ T ↔ p.1 ∈ riemannRochSpace E₁ ∧ p.2 ∈ riemannRochSpace E₂ ∧
-      ∀ i, ∃ c : k, (Place.congrEquiv e he (RationalFunctionField.placeOfPoint k (a i))).HasValue p.1 c ∧
-        (Place.congrEquiv e he (RationalFunctionField.placeOfPoint k (b i))).HasValue p.2 c) :
-    (Module.finrank k T : ℤ) + Fintype.card ι = (E₁.degree + 1) + (E₂.degree + 1) := by
-  classical
-  have hTe : T = nodeCompatiblePairs E₁ E₂ (fun i => Place.congrEquiv e he (placeOfPoint k (a i)))
-      (fun i => Place.congrEquiv e he (placeOfPoint k (b i))) := by
-    ext p
-    rw [hT, mem_nodeCompatiblePairs_iff]
-  have h1 := Int.toNat_of_nonneg (degree_nonneg_of_ringEquiv e he hE₁)
-  have h2 := Int.toNat_of_nonneg (degree_nonneg_of_ringEquiv e he hE₂)
-  have key := finrank_nodeCompatiblePairs_add_card_of_ringEquiv e he hE₁ hE₂ a b ha hb haE hbE (by omega)
-  rw [← hTe] at key
-  omega
-
-theorem FltWs24.P1.cardD
-    {k F : Type*} [Field k] [IsAlgClosed k] [Field F] [Algebra k F]
-    (e : RatFunc k ≃+* F) (he : ∀ c : k, e (algebraMap k (RatFunc k) c) = algebraMap k F c)
-    (E : Divisor k F) (hE : 0 ≤ E) :
-    (Module.finrank k (riemannRochSpace E) : ℤ) = E.degree + 1 := by
-  classical
-  rw [AlgebraicCurve.RationalFunctionField.finrank_riemannRochSpace_of_ringEquiv e he hE]
-  have := AlgebraicCurve.RationalFunctionField.degree_nonneg_of_ringEquiv e he hE
   omega
 
 end Cards

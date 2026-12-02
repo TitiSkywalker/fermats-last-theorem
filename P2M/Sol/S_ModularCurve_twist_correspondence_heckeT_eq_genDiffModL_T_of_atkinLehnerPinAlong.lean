@@ -194,11 +194,6 @@ def qExpLin (M : ℕ) (H : Subgroup (ZMod M)ˣ) : CuspForm (Γ M H) 2 →ₗ[ℂ
 
 @[scoped simp] theorem qExpLin_apply (f : CuspForm (Γ M H) 2) : qExpLin M H f = UpperHalfPlane.qExpansion 1 ⇑f := rfl
 
-theorem qExpansion_natCast_smul_coe (D : ℕ) (f : CuspForm (Γ M H) 2) :
-    UpperHalfPlane.qExpansion 1 ((D : ℂ) • (⇑f : UpperHalfPlane → ℂ)) = (D : ℂ) • UpperHalfPlane.qExpansion 1 ⇑f :=
-  UpperHalfPlane.qExpansion_smul
-    (ModularFormClass.analyticAt_cuspFunction_zero f one_pos (one_mem_strictPeriods M H)) _
-
 theorem qCoeff_eq_coeff (f : CuspForm (Γ M H) 2) (n : ℕ) :
     ModularFormClass.qCoeff (⇑f) n = PowerSeries.coeff n (qExpLin M H f) := rfl
 

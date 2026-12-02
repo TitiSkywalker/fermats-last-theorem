@@ -259,11 +259,6 @@ theorem hypSec_eq_zero_iff (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modular
     Za w = 0 ↔ ∑ i, evalVec s w i * a i ≠ 0 :=
   (hypSec_facts N s hs a ha Za hZa w).2
 
-theorem hypSec_nonneg (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
-    (hs : IsEmbBasis N s) (a : Fin r → AlgebraicClosure ℚ) (ha : linSec s a ≠ 0) (Za : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-    (hZa : ∀ w, Za w = w.ord (linSec s a) + embDivisor N w) (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) : 0 ≤ Za w :=
-  (hypSec_facts N s hs a ha Za hZa w).1
-
 theorem secVal_ne_zero_iff (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N)
     (hs : IsEmbBasis N s) (k : ℕ) (u : modularFunctionFieldBar N) (hu : u ≠ 0)
     (huL : u ∈ riemannRochSpace ((k : ℤ) • embDivisor N)) (B : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))

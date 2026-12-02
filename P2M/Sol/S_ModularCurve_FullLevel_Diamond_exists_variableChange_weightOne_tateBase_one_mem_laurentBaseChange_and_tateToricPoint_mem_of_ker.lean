@@ -198,10 +198,6 @@ def IsModular (k : ℤ) (z : LaurentSeries L) : Prop :=
 
 variable {ι N₀ H}
 
-theorem IsModular.of_form {k : ℤ} (f : ModularForm (Γgl N₀ H) k) (P : PowerSeries L)
-    (h : qExpansion 1 (⇑f) = P.map ι) : IsModular ι N₀ H k (ofPowerSeries ℤ L P) :=
-  ⟨f, P, rfl, h⟩
-
 theorem IsModular.add {k : ℤ} {z w : LaurentSeries L} (hz : IsModular ι N₀ H k z)
     (hw : IsModular ι N₀ H k w) : IsModular ι N₀ H k (z + w) := by
   obtain ⟨f, P, rfl, hf⟩ := hz
@@ -242,9 +238,6 @@ theorem IsModular.const (a : L) : IsModular ι N₀ H 0 (HahnSeries.C a) := by
     rw [map_one]
     exact ModularForm.qExpansion_one
   simpa using h1.smul a
-
-theorem IsModular.natCast (n : ℕ) : IsModular ι N₀ H 0 (n : LaurentSeries L) := by
-  simpa using IsModular.const (ι := ι) (N₀ := N₀) (H := H) (n : L)
 
 theorem IsModular.pow {k : ℤ} {z : LaurentSeries L} (hz : IsModular ι N₀ H k z) (n : ℕ) :
     IsModular ι N₀ H (n * k) (z ^ n) := by
@@ -299,10 +292,6 @@ variable {R S : Type*} [CommRing R] [CommRing S]
 scoped instance instCharZeroLaurent (L : Type*) [Field L] [CharZero L] : CharZero (LaurentSeries L) :=
   charZero_of_injective_ringHom (f := HahnSeries.C) HahnSeries.C_injective
 
-theorem C_inv_natCast (L : Type*) [Field L] (n : ℕ) :
-    HahnSeries.C ((n : L)⁻¹) = ((n : LaurentSeries L))⁻¹ := by
-  rw [map_inv₀, map_natCast]
-
 variable (R) in
 
 def toricX (p : ℕ) (c : Rˣ) : PowerSeries R :=
@@ -337,15 +326,6 @@ theorem toricX_map {F K : Type*} [Field F] [Field K] (f : F →+* K) (p : ℕ) (
   · simp only [hm, ↓reduceIte, Ring.inverse_eq_inv', map_mul, map_pow, map_inv₀, map_sub, map_one]
   · simp only [hm, ↓reduceIte, map_sub, map_sum, map_mul, map_natCast, map_add, map_pow, map_ofNat,
       apply_ite f, map_zero]
-
-theorem slotSubst_tateUnivX_map {F K : Type*} [Field F] [Field K] (f : F →+* K) (p : ℕ) (c : Fˣ)
-    (j : ℕ) (hj : 0 < j) (hjp : j < p) :
-    (slotSubst F p c j tateUnivX).map f = slotSubst K p (Units.map (f : F →* K) c) j tateUnivX := by
-  ext n
-  rw [PowerSeries.coeff_map, ModularCurve.coeff_slotSubst_tateUnivX p c j hj hjp n,
-    ModularCurve.coeff_slotSubst_tateUnivX p _ j hj hjp n]
-  simp only [map_add, map_sum, map_mul, map_natCast, map_pow, map_sub, apply_ite f, map_zero, map_ofNat,
-    Units.coe_map, MonoidHom.coe_coe, Units.coe_map_inv]
 
 end Series
 
@@ -391,22 +371,6 @@ theorem isModular_XT (c : Lˣ) (hc : c ^ n = 1) (hc1 : (c : L) ≠ 1) :
   refine IsModular.of_form_le hle F _ ?_
   ext m
   rw [hF m, map_add, map_add, toricX_map, ← hcC, tateToricPoint_fst', ofPowerSeries_coeff_natCast,
-    PowerSeries.coeff_map, coeff_C_ι, h12, add_comm]
-
-include hpn hle in
-
-theorem isModular_XN (c : Lˣ) (hc : c ^ n = 1) (b : ℕ) (hb0 : 0 < b) (hbp : b < p) :
-    IsModular ι N₀ H 2 (Xc (nonToricPoint L p c b).1) := by
-  have h12 : ι (12 : L)⁻¹ = 1 / 12 := by rw [map_inv₀, map_ofNat, one_div]
-  set cC : ℂˣ := Units.map (ι : L →* ℂ) c with hcC
-  have hcn : cC ^ n = 1 := units_map_pow_eq_one ι hc
-  obtain ⟨F, hF⟩ :=
-    ModularCurve.exists_modularForm_gamma1_inf_gamma0_mul_qExpansion_coeff_eq_coeff_slotSubst_tateUnivX
-      p n hpn cC hcn b hb0 hbp
-  rw [Xc_def, nonToricPoint_fst, ← ofPowerSeries_C, ← map_add]
-  refine IsModular.of_form_le hle F _ ?_
-  ext m
-  rw [hF m, map_add, map_add, slotSubst_tateUnivX_map ι p c b hb0 hbp, ← hcC,
     PowerSeries.coeff_map, coeff_C_ι, h12, add_comm]
 
 end Abscissa

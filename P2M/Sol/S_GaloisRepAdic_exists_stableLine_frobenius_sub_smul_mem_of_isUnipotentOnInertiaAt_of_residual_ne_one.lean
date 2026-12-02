@@ -79,12 +79,6 @@ theorem mem_span_iff_repr_one_eq_zero (b : Module.Basis (Fin 2) A V) (x : V) :
     rw [repr_expand b x, h, zero_smul, add_zero]
     exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
 
-omit [IsLocalRing A] in
-theorem repr_of_eq (b : Module.Basis (Fin 2) A V) {x : V} {c₀ c₁ : A}
-    (h : x = c₀ • b 0 + c₁ • b 1) : b.repr x 0 = c₀ ∧ b.repr x 1 = c₁ := by
-  subst h
-  simp
-
 end Coord
 
 section Place

@@ -47,9 +47,6 @@ def loc (hP : P.IsPrime) : Subring K where
 
 variable {B P}
 
-theorem mem_loc_iff (hP : P.IsPrime) (f : K) :
-    f ∈ loc B P hP ↔ ∃ g h : ↥B, h ∉ P ∧ f * (h : K) = (g : K) := Iff.rfl
-
 theorem one_not_mem (hP : P.IsPrime) : (1 : ↥B) ∉ P := fun h => hP.ne_top ((Ideal.eq_top_iff_one _).mpr h)
 
 theorem le_loc (hP : P.IsPrime) : B ≤ loc B P hP := fun f hf =>
@@ -65,9 +62,6 @@ theorem inv_mem_loc (hP : P.IsPrime) {h : ↥B} (hh : h ∉ P) : (h : K)⁻¹ �
   ⟨1, h, hh, by rw [inv_mul_cancel₀ (coe_ne_zero_of_not_mem hP hh)]; simp⟩
 
 @[reducible] def locAlgebra (hP : P.IsPrime) : Algebra ↥B ↥(loc B P hP) := (Subring.inclusion (le_loc hP)).toAlgebra
-
-theorem locAlgebra_coe (hP : P.IsPrime) (b : ↥B) :
-    ((@algebraMap ↥B ↥(loc B P hP) _ _ (locAlgebra hP) b : ↥(loc B P hP)) : K) = (b : K) := rfl
 
 theorem isLocalization_loc (hP : P.IsPrime) :
     @IsLocalization _ _ P.primeCompl ↥(loc B P hP) _ (locAlgebra hP) := by

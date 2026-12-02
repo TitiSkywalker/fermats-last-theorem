@@ -108,9 +108,6 @@ def ringEquivOfFun (f : B → B') (h1 : f 1 = 1) (hmul : ∀ x y, f (x * y) = f 
     (h0 : f 0 = 0) (hadd : ∀ x y, f (x + y) = f x + f y) (hbij : Function.Bijective f) (x : B) :
     ringEquivOfFun f h1 hmul h0 hadd hbij x = f x := rfl
 
-theorem mapEquiv_e (S : IdempotentSplitting B) (f : B ≃+* B') (i : Fin S.n) :
-    (mapEquiv S f).e i = f (S.e i) := rfl
-
 end MapEquiv
 
 section Corner
@@ -223,10 +220,6 @@ def actEquiv (hfaith : ∀ t : 𝕋, (∀ v : H, t • v = 0) → t = 0)
     (T : Subalgebra 𝒪 (Module.End 𝒪 H)) (hT : (act (𝒪 := 𝒪) (H := H) (𝕋 := 𝕋)).range = T) :
     𝕋 ≃ₐ[𝒪] ↥T :=
   (AlgEquiv.ofInjective _ (act_injective hfaith)).trans (Subalgebra.equivOfEq _ _ hT)
-
-theorem coe_actEquiv (hfaith : ∀ t : 𝕋, (∀ v : H, t • v = 0) → t = 0)
-    (T : Subalgebra 𝒪 (Module.End 𝒪 H)) (hT : (act (𝒪 := 𝒪) (H := H) (𝕋 := 𝕋)).range = T) (t : 𝕋) :
-    ((actEquiv hfaith T hT t : ↥T) : Module.End 𝒪 H) = act (𝒪 := 𝒪) t := rfl
 
 end Faithful
 

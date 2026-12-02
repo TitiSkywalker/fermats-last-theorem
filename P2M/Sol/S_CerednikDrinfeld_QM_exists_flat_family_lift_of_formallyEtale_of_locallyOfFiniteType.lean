@@ -192,16 +192,6 @@ theorem Xpt_fst_snd (x : Rch π r C →ₐ[C] D) :
     (Xpt π K₀ Onr r G C ψ dR g h x).1.2 = (Omega.action K₀ π).act D h (dR.map π (x.restrictScalars 𝒪)) :=
   (Omega.action K₀ π).act_map (x.restrictScalars 𝒪) h dR
 
-theorem Xpt_snd (x : Rch π r C →ₐ[C] D) : (Xpt π K₀ Onr r G C ψ dR g h x).2 = g := rfl
-
-theorem Xpt_comp {D' : Type} [CommRing D'] [Algebra 𝒪 D'] [Algebra C D'] [IsScalarTower 𝒪 C D']
-    (x : Rch π r C →ₐ[C] D) (p : D →ₐ[C] D') :
-    Xpt π K₀ Onr r G C ψ dR g h (p.comp x) =
-      (AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.corep Onr) (Omega K₀ π)) (AlgFunctor.const G)).map (p.restrictScalars 𝒪)
-        (Xpt π K₀ Onr r G C ψ dR g h x) := by
-  rw [Xpt, Xpt, ← AlgFunctor.map_comp]
-  rfl
-
 variable {N : Scheme.{0}} (p₁ : N ⟶ M) (p₂ : N ⟶ Spec (CommRingCat.of C))
 variable (θ : Spec (CommRingCat.of (Rch π r C)) ⟶ N)
 variable (hθ₁ : θ ≫ p₁ = (Θf (Rch π r C) hR (XR π K₀ Onr r G C ψ dR g h)).1)
@@ -457,22 +447,6 @@ theorem exists_flat_family [LocallyOfFiniteType fM] (y : (Scheme.nilpPoints fM).
 end EtaleLocal
 
 section Frame
-
-theorem isUnit_natCast_of_not_dvd {r : ℕ} [hr : Fact r.Prime]
-    (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] (hdvr : IsDiscreteValuationRing 𝒪)
-    (π : 𝒪) (hπ : Irreducible π) (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π})
-    (m : ℕ) (hm : ¬ r ∣ m) : IsUnit ((m : ℕ) : 𝒪) := by
-  by_contra hmu
-  have hmax : IsLocalRing.maximalIdeal 𝒪 = Ideal.span {π} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ
-  have hm_mem : ((m : ℕ) : 𝒪) ∈ Ideal.span {π} := hmax ▸ (mem_nonunits_iff.mpr hmu)
-  have hr_mem : ((r : ℕ) : 𝒪) ∈ Ideal.span {π} := hunr ▸ Ideal.mem_span_singleton_self _
-  have hcop : IsCoprime ((r : ℤ) : 𝒪) ((m : ℤ) : 𝒪) :=
-    (Nat.isCoprime_iff_coprime.mpr ((Nat.Prime.coprime_iff_not_dvd hr.out).mpr hm)).map (Int.castRingHom 𝒪)
-  simp only [Int.cast_natCast] at hcop
-  obtain ⟨u, w, huw⟩ := hcop
-  have h1 : (1 : 𝒪) ∈ Ideal.span {π} := huw ▸ Ideal.add_mem _ (Ideal.mul_mem_left _ _ hr_mem) (Ideal.mul_mem_left _ _ hm_mem)
-  exact hπ.not_isUnit (Ideal.span_singleton_eq_top.mp ((Ideal.eq_top_iff_one _).mpr h1))
 
 theorem injective_algebraMap_Onr {r : ℕ} [Fact r.Prime]
     (𝒪 : Type) [CommRing 𝒪] [IsDomain 𝒪] (hdvr : IsDiscreteValuationRing 𝒪)

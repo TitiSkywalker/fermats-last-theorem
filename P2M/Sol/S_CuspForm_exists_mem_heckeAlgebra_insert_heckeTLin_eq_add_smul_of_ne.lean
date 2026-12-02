@@ -186,9 +186,6 @@ def IsSmall (d : ℕ) (u : Module.End ℤ_[p] T) : Prop := ∀ x, u x ∈ deep p
 theorem IsSmall.add {d : ℕ} {u v : Module.End ℤ_[p] T} (hu : IsSmall d u) (hv : IsSmall d v) :
     IsSmall d (u + v) := fun x => Submodule.add_mem _ (hu x) (hv x)
 
-theorem IsSmall.sub {d : ℕ} {u v : Module.End ℤ_[p] T} (hu : IsSmall d u) (hv : IsSmall d v) :
-    IsSmall d (u - v) := fun x => Submodule.sub_mem _ (hu x) (hv x)
-
 theorem IsSmall.neg {d : ℕ} {u : Module.End ℤ_[p] T} (hu : IsSmall d u) : IsSmall d (-u) :=
   fun x => Submodule.neg_mem _ (hu x)
 

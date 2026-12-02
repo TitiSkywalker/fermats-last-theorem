@@ -79,9 +79,6 @@ def IsBaseChangeAt (π : HeckeEigensystem E R) (Φ : HeckeEigensystem L R)
 def IsBaseChangeOf (π : HeckeEigensystem E R) (Φ : HeckeEigensystem L R) : Prop :=
   ∃ S : Finset (HeightOneSpectrum (𝓞 L)), ∀ 𝔓 ∉ S, IsBaseChangeAt π Φ 𝔓
 
-def IsDescentOf (Φ : HeckeEigensystem L R) (π : HeckeEigensystem E R) : Prop :=
-  IsBaseChangeOf π Φ
-
 end Transfer
 
 structure CuspidalityNotion (R : Type*) [CommRing R] where

@@ -39,9 +39,6 @@ theorem iterV_neg (K : ℕ) (x : CartierModule p Φ) : V^[K] (-x) = -(V^[K] x) :
   | zero => rfl
   | succ K ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, map_neg]
 
-theorem iterV_sub (K : ℕ) (x y : CartierModule p Φ) : V^[K] (x - y) = V^[K] x - V^[K] y := by
-  rw [sub_eq_add_neg, iterV_add, iterV_neg, ← sub_eq_add_neg]
-
 theorem iterV_sum {ι : Type} (s : Finset ι) (K : ℕ) (F : ι → CartierModule p Φ) :
     V^[K] (∑ i ∈ s, F i) = ∑ i ∈ s, V^[K] (F i) := by
   classical
@@ -98,8 +95,6 @@ theorem ModV.add {K : ℕ} {x y x' y' : CartierModule p Φ} (h₁ : ModV K x y) 
 theorem ModV.nsmul {K : ℕ} (n : ℕ) {x y : CartierModule p Φ} (h : ModV K x y) : ModV K (n • x) (n • y) := by
   obtain ⟨t, ht⟩ := h
   exact ⟨n • t, by rw [ht, smul_add, iterV_nsmul]⟩
-
-theorem ModV.iterV_zero' (K : ℕ) (t : CartierModule p Φ) : ModV K (V^[K] t) 0 := ⟨t, by rw [zero_add]⟩
 
 theorem ModV.sum {ι : Type} (s : Finset ι) {K : ℕ} {F G : ι → CartierModule p Φ}
     (h : ∀ i ∈ s, ModV K (F i) (G i)) : ModV K (∑ i ∈ s, F i) (∑ i ∈ s, G i) := by

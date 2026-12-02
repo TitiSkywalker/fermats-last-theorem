@@ -40,24 +40,6 @@ theorem comm_comp_includeRight :
   show Algebra.TensorProduct.comm R O κ ((1 : O) ⊗ₜ[R] a) = a ⊗ₜ[R] (1 : O)
   exact Algebra.TensorProduct.comm_tmul R (1 : O) a
 
-theorem map_id_comp_includeRight (ι : O' →ₐ[R] O) :
-    (Algebra.TensorProduct.map (AlgHom.id R κ) ι).toRingHom.comp
-        (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := O')).toRingHom =
-      (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := O)).toRingHom.comp ι.toRingHom := by
-  refine RingHom.ext fun b => ?_
-  show Algebra.TensorProduct.map (AlgHom.id R κ) ι ((1 : κ) ⊗ₜ[R] b) = (1 : κ) ⊗ₜ[R] (ι b)
-  rw [Algebra.TensorProduct.map_tmul]
-  rfl
-
-theorem map_id_comp_includeLeftRingHom (ι : O' →ₐ[R] O) :
-    (Algebra.TensorProduct.map (AlgHom.id R κ) ι).toRingHom.comp
-        (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := κ) (B := O')) =
-      Algebra.TensorProduct.includeLeftRingHom (R := R) (A := κ) (B := O) := by
-  refine RingHom.ext fun a => ?_
-  show Algebra.TensorProduct.map (AlgHom.id R κ) ι (a ⊗ₜ[R] (1 : O')) = a ⊗ₜ[R] (1 : O)
-  rw [Algebra.TensorProduct.map_tmul, map_one]
-  rfl
-
 end Rings
 
 section Chart
@@ -126,25 +108,6 @@ theorem chartInf_baseChange :
     rw [Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs3, Set.image_univ, hgq,
       Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp, Set.range_eq_univ.mpr hs2, Set.image_univ, hrange]
 
-theorem isOpenImmersion_and_range_of_comp_eq
-    (c' : Spec (CommRingCat.of (κ ⊗[R p] ↥(chartAlgInf p Γ hj))) ⟶ fibre (Γ := Γ) (hj := hj) (algebraMap (R p) κ))
-    (hc'fst : c' ≫ pullback.fst _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
-        (R := R p) (A := κ) (B := ↥(chartAlgInf p Γ hj))).toRingHom) ≫ ιInf p Γ hj)
-    (hc'snd : c' ≫ pullback.snd _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
-        (R := R p) (A := κ) (B := ↥(chartAlgInf p Γ hj))))) :
-    IsOpenImmersion c' ∧
-      Set.range c'.base = ((pullback.fst (toBase p Γ hj) (Spec.map (CommRingCat.ofHom (algebraMap (R p) κ)))) ⁻¹ᵁ
-        ((ιInf p Γ hj) ''ᵁ ⊤) : Set ↥(fibre (Γ := Γ) (hj := hj) (algebraMap (R p) κ))) := by
-  obtain ⟨g, hg, hgfst, hgsnd, hrange⟩ := chartInf_baseChange p Γ hj κ
-  have heq : c' = g := by
-    apply pullback.hom_ext
-    · rw [hc'fst, hgfst]
-    · rw [hc'snd, hgsnd]
-  subst heq
-  exact ⟨hg, hrange⟩
-
 end Chart
 
 section Twist
@@ -154,8 +117,6 @@ variable {R κ O : Type*} [CommRing R] [CommRing κ] [CommRing O] [Algebra R κ]
 
 def ψR : κ →ₐ[R] κ :=
   { ψ.toRingHom with commutes' := fun r => DFunLike.congr_fun hψ r }
-
-theorem ψR_apply (a : κ) : ψR ψ hψ a = ψ a := rfl
 
 abbrev twistAlg : κ ⊗[R] O →ₐ[R] κ ⊗[R] O := Algebra.TensorProduct.map (ψR ψ hψ) (AlgHom.id R O)
 

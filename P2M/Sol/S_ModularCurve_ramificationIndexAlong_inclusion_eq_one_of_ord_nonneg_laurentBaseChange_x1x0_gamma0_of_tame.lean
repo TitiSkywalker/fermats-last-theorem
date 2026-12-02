@@ -124,10 +124,6 @@ def liftRingHom : ↥(laurentBaseChange L F₀) →+* ↥(laurentBaseChange Ω F
   ((coeffMap τ.toRingHom).comp (laurentBaseChange L F₀).toSubring.subtype).codRestrict
     (laurentBaseChange Ω F₀).toSubring (fun x => coeffMap_mem_laurentBaseChange' τ F₀ x.2)
 
-theorem coe_liftRingHom (x : ↥(laurentBaseChange L F₀)) :
-    ((liftRingHom τ F₀ x : ↥(laurentBaseChange Ω F₀)) : LaurentSeries Ω) = coeffMap τ.toRingHom x :=
-  rfl
-
 def liftHom : letI := algebraOfLift τ F₀; ↥(laurentBaseChange L F₀) →ₐ[L] ↥(laurentBaseChange Ω F₀) :=
   letI := algebraOfLift τ F₀
   { liftRingHom τ F₀ with
@@ -221,10 +217,6 @@ end PlaceAlong
 section AlongEq
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-
-theorem ramificationIndexAlong_eq (φ : F →ₐ[K] F') (w : Place K F') :
-    Place.ramificationIndexAlong φ w = (letI := φ.toRingHom.toAlgebra; w.ramificationIndex F) :=
-  rfl
 
 end AlongEq
 

@@ -151,9 +151,6 @@ theorem coeffEmb_jq_mul_genL_none (N : ℕ) : coeffEmb L jq * genL L N none = 1 
 theorem coeffEmb_jq_inv (N : ℕ) : (coeffEmb L jq)⁻¹ = genL L N none :=
   inv_eq_of_mul_eq_one_right (coeffEmb_jq_mul_genL_none L N)
 
-theorem coeffEmb_jq_ne_zero : coeffEmb L jq ≠ 0 :=
-  left_ne_zero_of_mul_eq_one (coeffEmb_jq_mul_genL_none L 1)
-
 theorem coeffEmb_qExpand_mul (N : ℕ) (d : {d : ℕ // d ∈ N.divisors}) :
     coeffEmb L (qExpand ℚ d.1 jq) * (genL L N none) ^ d.1 = genL L N (some d) := by
   rw [coeffEmb_qExpand_jq, genL, genL, genPS, genPS, genZ, genZ]
@@ -323,10 +320,6 @@ theorem Small.bdd {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 
     (h : Small ρ C m P) : Bdd C P := fun k =>
   (h k).trans (mul_le_of_le_one_right hC (pow_le_one₀ hρ0 hρ1))
 
-theorem Small.anti {ρ C : ℝ} {m m' : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (hC : 0 ≤ C)
-    (hm : m' ≤ m) (h : Small ρ C m P) : Small ρ C m' P := fun k =>
-  (h k).trans (mul_le_mul_of_nonneg_left (pow_le_pow_of_le_one hρ0 hρ1 (by omega)) hC)
-
 theorem small_of_coeff_eq_zero {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hC : 0 ≤ C)
     (hb : Bdd C P) (hz : ∀ k < m, coeff k P = 0) : Small ρ C m P := by
   intro k
@@ -337,10 +330,6 @@ theorem small_of_coeff_eq_zero {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 �
 
 theorem Small.neg {ρ C : ℝ} {m : ℕ} {P : L⟦X⟧} (hP : Small ρ C m P) : Small ρ C m (-P) := fun k => by
   simpa using hP k
-
-theorem Small.mono_C {ρ C C' : ℝ} {m : ℕ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hCC' : C ≤ C')
-    (hP : Small ρ C m P) : Small ρ C' m P := fun k =>
-  (hP k).trans (mul_le_mul_of_nonneg_right hCC' (pow_nonneg hρ0 _))
 
 variable (r : L)
 
@@ -611,31 +600,6 @@ theorem T_eq_zero_iff {ρ C : ℝ} {P : L⟦X⟧} (hρ0 : 0 ≤ ρ) (hρ1 : ρ <
   refine ⟨fun h => T_injective hρ0 hρ1 hC hr hP (fun k => by simpa using hC) ?_, fun h => by simp [h]⟩
   rw [h, T_zero']
 
-theorem constantCoeff_T_ne_zero {u : L⟦X⟧} (hu : Bdd 1 u) (hu0 : ‖constantCoeff u‖ = 1)
-    (hr : ‖r‖ < 1) : constantCoeff (T r u) ≠ 0 := by
-  intro h0
-  rw [constantCoeff_T] at h0
-  have hsum : Summable fun k : ℕ => coeff k u * r ^ k := by
-    refine Summable.of_norm_bounded (summable_geometric_of_lt_one (norm_nonneg _) hr) fun k => ?_
-    rw [norm_mul, norm_pow]
-    exact mul_le_of_le_one_left (pow_nonneg (norm_nonneg _) _) (hu k)
-  have hsplit := hsum.tsum_eq_zero_add
-  rw [h0] at hsplit
-  simp only [pow_zero, mul_one, coeff_zero_eq_constantCoeff] at hsplit
-  have htail : ‖∑' k : ℕ, coeff (k + 1) u * r ^ (k + 1)‖ ≤ ‖r‖ := by
-    refine IsUltrametricDist.norm_tsum_le_of_forall_le fun k => ?_
-    rw [norm_mul, norm_pow]
-    calc ‖coeff (k + 1) u‖ * ‖r‖ ^ (k + 1) ≤ 1 * ‖r‖ ^ (k + 1) :=
-          mul_le_mul_of_nonneg_right (hu _) (pow_nonneg (norm_nonneg _) _)
-      _ ≤ ‖r‖ := by
-          rw [one_mul, pow_succ]
-          exact mul_le_of_le_one_left (norm_nonneg _) (pow_le_one₀ (norm_nonneg _) hr.le)
-  have : ‖constantCoeff u‖ ≤ ‖r‖ := by
-    have h' : constantCoeff u = -∑' k : ℕ, coeff (k + 1) u * r ^ (k + 1) := by
-      linear_combination -hsplit
-    rw [h', norm_neg]; exact htail
-  linarith
-
 end Complete
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_exists_sum_ord_isInftySide_eq_order_sub_order.CuspDisc"
 
@@ -828,9 +792,6 @@ theorem norm_lt_one_of_mem_maximalIdeal {x : Ov K v} (hx : x ∈ maximalIdeal (O
     ‖(x : Kv K v)‖ < 1 :=
   lt_of_le_of_ne (norm_coe_Ov_le_one K v x) fun h => hx ((isUnit_Ov_iff_norm_eq_one K v x).mpr h)
 
-theorem norm_eq_one_of_isUnit {x : Ov K v} (hx : IsUnit x) : ‖(x : Kv K v)‖ = 1 :=
-  (isUnit_Ov_iff_norm_eq_one K v x).mp hx
-
 theorem dvd_of_norm_le {a b : Ov K v} (ha : a ≠ 0) (h : ‖(b : Kv K v)‖ ≤ ‖(a : Kv K v)‖) : a ∣ b := by
   have ha' : (a : Kv K v) ≠ 0 := by simpa using ha
   have hq : (b : Kv K v) / a ∈ Ov K v := by
@@ -914,9 +875,6 @@ scoped instance : IsUltrametricDist (Lv K v) := IsUltrametricDist.of_normedAlgeb
 theorem norm_algebraMap_Kv_Lv (x : Kv K v) : ‖algebraMap (Kv K v) (Lv K v) x‖ = ‖x‖ :=
   norm_algebraMap' _ _
 
-theorem norm_coe_Ωv_Lv (x : Ωv K v) : ‖((x : Ωv K v) : Lv K v)‖ = ‖x‖ :=
-  UniformSpace.Completion.norm_coe x
-
 end Adic
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_exists_sum_ord_isInftySide_eq_order_sub_order.CuspDisc"
 
@@ -979,12 +937,6 @@ theorem liftOv_map_ιL (P : PowerSeries K) (h) :
     (liftOv K v P h).map (ιL K v) = P.map (jKL K v) := by
   ext n
   rw [PowerSeries.coeff_map, PowerSeries.coeff_map, ιL_apply, coeff_liftOv, jKL_apply]
-
-theorem liftOv_map_subtype (P : PowerSeries K) (h) :
-    (liftOv K v P h).map (Ov K v).subtype = P.map (algebraMap K (Kv K v)) := by
-  ext n : 1
-  rw [PowerSeries.coeff_map, PowerSeries.coeff_map]
-  exact coeff_liftOv K v P h n
 
 theorem exists_primitive_scaling (P : PowerSeries K) (hP : P ≠ 0) (b : ℤ)
     (hb : ∀ n, PowerSeries.coeff n P ≠ 0 → WithZero.log (v.valuation K (PowerSeries.coeff n P)) ≤ b) :
@@ -1206,18 +1158,6 @@ theorem thetaRing_ne_top {f : F} (hf : θ f ≠ 0) (hpos : 0 < (θ f).order) : t
 theorem algebraMap_mem_thetaRing {σ : K₀ →+* L} (hθ : ∀ a : K₀, θ (algebraMap K₀ F a) = HahnSeries.C (σ a))
     (a : K₀) : algebraMap K₀ F a ∈ thetaRing θ := by
   rw [mem_thetaRing_iff, hθ, HahnSeries.order_C]
-
-theorem order_pos_of_mem_nonunits {f : F} (hf : f ≠ 0) (hmem : f ∈ thetaRing θ)
-    (hnu : (⟨f, hmem⟩ : thetaRing θ) ∈ nonunits (thetaRing θ)) : 0 < (θ f).order := by
-  have h0 := (mem_thetaRing_iff θ f).mp hmem
-  rcases h0.lt_or_eq with hlt | heq
-  · exact hlt
-  · exfalso
-    apply hnu
-    have hθf : θ f ≠ 0 := (map_ne_zero θ).mpr hf
-    have hinv : f⁻¹ ∈ thetaRing θ := by
-      rw [mem_thetaRing_iff, map_inv₀, order_inv' hθf, ← heq, neg_zero]
-    exact ⟨⟨⟨f, hmem⟩, ⟨f⁻¹, hinv⟩, Subtype.ext (mul_inv_cancel₀ hf), Subtype.ext (inv_mul_cancel₀ hf)⟩, rfl⟩
 
 end ThetaPlace
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_exists_sum_ord_isInftySide_eq_order_sub_order.CuspDisc"
@@ -1458,20 +1398,6 @@ section Helpers
 p2m_open "AlgebraicCurve ModularCurve~coeffEmb_jq MvPolynomial IsLocalRing"
 
 local notation "ℚbar" => AlgebraicClosure ℚ
-
-theorem order_coeffMap_eq {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (hf : Function.Injective f)
-    (z : LaurentSeries R) : (coeffMap f z).order = z.order := by
-  by_cases hz : z = 0
-  · subst hz; simp
-  have h1 : (coeffMap f z).coeff z.order ≠ 0 := by
-    rw [coeffMap_coeff]
-    exact (map_ne_zero_iff f hf).mpr (mt HahnSeries.coeff_order_eq_zero.mp hz)
-  have hne : coeffMap f z ≠ 0 := fun h0 => h1 (by rw [h0, HahnSeries.coeff_zero])
-  refine le_antisymm (HahnSeries.order_le_of_coeff_ne_zero h1) ?_
-  by_contra! h
-  have h2 := mt HahnSeries.coeff_order_eq_zero.mp hne
-  rw [coeffMap_coeff, HahnSeries.coeff_eq_zero_of_lt_order h, map_zero] at h2
-  exact h2 rfl
 
 theorem order_ofPowerSeries_eq {R : Type*} [CommRing R] {P : R⟦X⟧} (hP : P ≠ 0) :
     (HahnSeries.ofPowerSeries ℤ R P).order = ((P.order).toNat : ℤ) := by

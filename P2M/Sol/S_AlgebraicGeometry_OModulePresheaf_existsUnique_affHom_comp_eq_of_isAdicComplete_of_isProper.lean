@@ -170,12 +170,6 @@ theorem hψ_app (n : ℕ) (U : X.affineOpens) (x : S.F.obj U.1) :
     (S.τ n).app U ((S.ψ (n + 1)).app U x) = (S.ψ n).app U x := by
   rw [← AffHom.comp_app, S.hψ n]
 
-theorem smul_Gn_eq_zero (n : ℕ) (U : X.affineOpens) (i : R) (hi : i ∈ I ^ (n + 1)) (y : (S.Gn n).obj U.1) :
-    i • y = 0 := by
-  obtain ⟨g, rfl⟩ := S.hρs n U y
-  rw [← map_smul, ← LinearMap.mem_ker, S.hρk n U]
-  exact Submodule.smul_mem_smul hi Submodule.mem_top
-
 theorem sections_smul_mem (M : OModulePresheaf f) (U : X.Opens) (J : Ideal R) (a : Γ(X, U)) {y : M.obj U}
     (hy : y ∈ J • (⊤ : Submodule R (M.obj U))) : a • y ∈ J • (⊤ : Submodule R (M.obj U)) := by
   induction hy using Submodule.smul_induction_on' with
@@ -448,14 +442,8 @@ def pushFam (n : ℕ) {U : X.Opens} (h : S.H.obj U) : (internalHom S.F (S.Gn n))
       change (S.ρ n).app W.1 (h.1 W (S.F.res hW x)) = (S.Gn n).res hW ((S.ρ n).app W'.1 (h.1 W' x))
       rw [h.2.2 W W' hW x, (S.ρ n).naturality_apply (U := W.1) (U' := W'.1) hW]⟩⟩
 
-theorem pushFam_apply (n : ℕ) {U : X.Opens} (h : S.H.obj U) (W : AffBelow U) (x : S.F.obj W.1.1) :
-    (S.pushFam n h).1 W x = (S.ρ n).app W.1 (h.1 W x) := rfl
-
 def psiFam (n : ℕ) (U : X.Opens) : (internalHom S.F (S.Gn n)).obj U :=
   (internalHom S.F (S.Gn n)).res (le_top : U ≤ ⊤) (internalHom.ofAffHom S.F (S.Gn n) (S.ψ n))
-
-theorem psiFam_apply (n : ℕ) (U : X.Opens) (W : AffBelow U) (x : S.F.obj W.1.1) :
-    (S.psiFam n U).1 W x = (S.ψ n).app W.1 x := rfl
 
 theorem alpha_below (n : ℕ) (U : X.affineOpens) (h : S.H.obj U.1)
     (halpha : ∀ x : S.F.obj U.1, (S.ρ n).app U (h.1 ⟨U, le_rfl⟩ x) = (S.ψ n).app U x)

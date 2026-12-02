@@ -167,12 +167,6 @@ theorem restrictScalars_eq_of_isConj {φ : F →+* ℂ} {σ : F ≃ₐ[ℚ] F}
     rfl
   exact h1.ext (hσ.comp y)
 
-omit [IsGalois ℚ F] in
-theorem mem_of_restrictScalars (τ : F ≃ₐ[fixK H] F) : τ.restrictScalars ℚ ∈ H := by
-  rw [mem_iff_forall_apply]
-  intro k
-  exact τ.commutes k
-
 theorem isPlusAt_iff {φ : F →+* ℂ} {σ : F ≃ₐ[ℚ] F} (hσ : ComplexEmbedding.IsConj φ σ)
     (x : F ≃ₐ[ℚ] F) (hx : x⁻¹ * σ * x ∈ H) :
     ArtinL.Abelian.IsPlusAt (ψχ H χ) (mk (emb H φ x)) ↔ χ ⟨x⁻¹ * σ * x, hx⟩ = 1 := by

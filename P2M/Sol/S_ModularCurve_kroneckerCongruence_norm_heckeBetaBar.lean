@@ -292,11 +292,6 @@ def sigmaTwist (w : modularFunctionFieldBar (N * ℓ) ≃ₐ[Qb] modularFunction
         LaurentSeries Qb)
     rw [AL_alpha hw, coe_heckeBetaBar, twist_qExpand_of_pow_eq_one c ℓ hc]
 
-theorem sigmaTwist_apply (w : modularFunctionFieldBar (N * ℓ) ≃ₐ[Qb] modularFunctionFieldBar (N * ℓ))
-    (hw : ALSpec N ℓ w) (c : Qbˣ) (hc : c ^ ℓ = 1) (v : modularFunctionFieldBar (N * ℓ)) :
-    sigmaTwist w hw c hc v
-      = ιE ℓ (twist c ((w v : modularFunctionFieldBar (N * ℓ)) : LaurentSeries Qb)) := rfl
-
 def sigmaLast : modularFunctionFieldBar (N * ℓ) →ₐ[modularFunctionFieldBar N] EE ℓ where
   toRingHom := (ιE ℓ).comp ((qExpand Qb ℓ).comp
     (algebraMap (modularFunctionFieldBar (N * ℓ)) (LaurentSeries Qb)))
@@ -436,9 +431,6 @@ def zetaUnit {ζ : Qb} (hζ : IsPrimitiveRoot ζ ℓ) : Aˣ :=
     (Subtype.ext (by
       simp only [SubmonoidClass.coe_pow, OneMemClass.coe_one]
       exact hζ.pow_eq_one)) (NeZero.ne ℓ)
-
-theorem coe_zetaUnit {ζ : Qb} (hζ : IsPrimitiveRoot ζ ℓ) :
-    ((zetaUnit A hζ : A) : Qb) = ζ := rfl
 
 theorem map_subtype_zetaUnit {ζ : Qb} (hζ : IsPrimitiveRoot ζ ℓ) :
     Units.map (A.subtype : A →* Qb) (zetaUnit A hζ) = zu hζ :=

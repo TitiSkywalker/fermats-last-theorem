@@ -50,13 +50,6 @@ def e0 : Fin 4 → ℤ := ![1, 0, 0, 0]
 theorem mulV_comm (D c : ℤ) (v w : Fin 4 → ℤ) : mulV D c v w = mulV D c w v := by
   ext i; fin_cases i <;> simp [mulV] <;> ring
 
-theorem mulV_e0 (D c : ℤ) (v : Fin 4 → ℤ) : mulV D c v e0 = v := by
-  ext i; fin_cases i <;> simp [mulV, e0]
-
-theorem mulV_add_smul_e0_left (D c : ℤ) (v w : Fin 4 → ℤ) (t : ℤ) :
-    mulV D c (v + t • e0) w = mulV D c v w + t • w := by
-  ext i; fin_cases i <;> simp [mulV, e0] <;> ring
-
 def adjV (D c : ℤ) (v : Fin 4 → ℤ) : Fin 4 → ℤ :=
   mulV D c (mulV D c ![v 0, -v 1, v 2, -v 3] ![v 0, v 1, -v 2, -v 3]) ![v 0, -v 1, -v 2, v 3]
 
@@ -87,12 +80,6 @@ noncomputable def normPoly (D c : ℤ) : MvPolynomial (Fin 4) ℚ :=
       MvPolynomial.C ((D * c : ℤ) : ℚ) * MvPolynomial.X 3 ^ 2) ^ 2 -
     MvPolynomial.C (D : ℚ) * (MvPolynomial.C 2 * (MvPolynomial.X 0 * MvPolynomial.X 1 -
       MvPolynomial.C (c : ℚ) * (MvPolynomial.X 2 * MvPolynomial.X 3))) ^ 2
-
-theorem aeval_normPoly {S : Type*} [CommRing S] [Algebra ℚ S] (D c : ℤ) (x : Fin 4 → S) :
-    MvPolynomial.aeval x (normPoly D c) =
-      (x 0 ^ 2 + (D : S) * x 1 ^ 2 - (c : S) * x 2 ^ 2 - (D : S) * (c : S) * x 3 ^ 2) ^ 2 -
-        (D : S) * (2 * (x 0 * x 1 - (c : S) * (x 2 * x 3))) ^ 2 := by
-  simp [normPoly, map_sub, map_add, map_mul, map_pow, map_ofNat]
 
 theorem eval_normPoly_intCast (D c : ℤ) (v : Fin 4 → ℤ) :
     MvPolynomial.eval (fun i => (v i : ℚ)) (normPoly D c) = (normV D c v : ℚ) := by
@@ -188,9 +175,6 @@ def uHom (σ τ : G →* G) (v : Fin 4 → ℤ) : G →* G :=
 
 theorem uHom_apply (σ τ : G →* G) (v : Fin 4 → ℤ) (P : G) :
     uHom σ τ v P = P ^ v 0 * σ P ^ v 1 * τ P ^ v 2 * σ (τ P) ^ v 3 := rfl
-
-theorem uHom_e0 (σ τ : G →* G) (P : G) : uHom σ τ e0 P = P := by
-  simp [uHom_apply, e0]
 
 theorem uHom_smul_e0 (σ τ : G →* G) (m : ℤ) (P : G) : uHom σ τ (m • e0) P = P ^ m := by
   simp [uHom_apply, e0]
@@ -300,11 +284,6 @@ theorem mapPt_mul_pt (L : RelativeGroupLaw K f) {T : Scheme.{u}} {s : T ⟶ Spec
     (P : SchemeHomOver s f) (β γ : SchemeHomOver f f) :
     mapPt (L.mul f β γ).1 (L.mul f β γ).2 P = L.mul s (mapPt β.1 β.2 P) (mapPt γ.1 γ.2 P) :=
   L.mul_natural f s P.1 P.2 β γ
-
-theorem mapPt_one_pt (L : RelativeGroupLaw K f) {T : Scheme.{u}} {s : T ⟶ Spec (CommRingCat.of K)}
-    (P : SchemeHomOver s f) :
-    mapPt (L.one f).1 (L.one f).2 P = L.one s :=
-  L.one_natural f s P.1 P.2
 
 theorem mapPt_idPoint (β : SchemeHomOver f f) :
     mapPt β.1 β.2 (RelativeGroupLaw.idPoint : SchemeHomOver f f) = β := by

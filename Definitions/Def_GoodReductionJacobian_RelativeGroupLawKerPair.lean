@@ -51,16 +51,6 @@ theorem inv {ψ : SchemeHomOver f f'} (h : IsHom G G' ψ) {T : Scheme.{u}}
     rw [← h t, G.inv_mul_cancel, h.one]
   exact eq_inv_of_mul_eq_one_left h2
 
-theorem id (G : RelativeGroupLaw R f) : IsHom G G (NeronModelInfra.schemeHomOverId f) := by
-  intro T t x y
-  simp only [NeronModelInfra.schemeHomOverComp_id_right]
-
-theorem comp {ψ : SchemeHomOver f f'} {χ : SchemeHomOver f' f''} (hψ : IsHom G G' ψ) (hχ : IsHom G' G'' χ) :
-    IsHom G G'' (NeronModelInfra.schemeHomOverComp ψ χ) := by
-  intro T t x y
-  rw [← NeronModelInfra.schemeHomOverComp_assoc, hψ t, hχ t, NeronModelInfra.schemeHomOverComp_assoc,
-    NeronModelInfra.schemeHomOverComp_assoc]
-
 end IsHom
 
 theorem IsHom.fibreRestrictAlong {R' : Type u} [CommRing R'] (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))

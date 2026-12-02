@@ -196,28 +196,6 @@ open AlgebraicCurve ModularCurve KaehlerDifferential
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem ramificationIndexAlong_pos (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
-    (w' : Place K F') : 0 < Place.ramificationIndexAlong φ w' := by
-  letI := algebraAlong φ
-  haveI := isScalarTower_along φ
-  haveI := isIntegral_along φ hφ
-  exact w'.ramificationIndex_pos (F := F)
-
-theorem e_eq_one_and_ord_eq_one (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
-    (y : Place K F') {f : F} (h1 : y.ord (φ f) = 1) :
-    Place.ramificationIndexAlong φ y = 1 ∧ (y.restrictAlong φ hφ).ord f = 1 := by
-  rw [Place.ord_restrictAlong φ hφ y f] at h1
-  have hpos := ramificationIndexAlong_pos φ hφ y
-  set e := Place.ramificationIndexAlong φ y with he
-  set t := (y.restrictAlong φ hφ).ord f with ht
-  have he1 : (e : ℤ) = 1 := by
-    have h2 : (e : ℤ) ∣ 1 := ⟨t, h1.symm⟩
-    have h3 : (e : ℤ) ≤ 1 := Int.le_of_dvd one_pos h2
-    omega
-  refine ⟨by exact_mod_cast he1, ?_⟩
-  rw [he1, one_mul] at h1
-  exact h1
-
 end FltWs24.OrdAffine
 
 namespace FltWs24

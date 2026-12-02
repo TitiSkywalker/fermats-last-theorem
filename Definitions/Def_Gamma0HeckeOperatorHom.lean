@@ -293,12 +293,6 @@ theorem heckeOperatorHom_apply (φ : Additive (Gamma0 N) →+ A) (g : Gamma0 N) 
         φ (Additive.ofMul ((heckeConj N ℓ (transferAux (heckeUpper N ℓ) g q) : Gamma0 N))) :=
   rfl
 
-noncomputable abbrev uOperatorHom (q : ℕ) [NeZero q] :
-    (Additive (Gamma0 N) →+ A) →+ (Additive (Gamma0 N) →+ A) :=
-  heckeOperatorHom N q A
-
-def HeckeIndexEq : Prop := (heckeUpper N ℓ).index = ℓ + 1
-
 end HeckeOperator
 
 end HeckeEis

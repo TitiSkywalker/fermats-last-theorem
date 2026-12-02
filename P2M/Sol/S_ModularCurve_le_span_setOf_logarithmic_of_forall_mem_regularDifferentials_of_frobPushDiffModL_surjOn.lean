@@ -129,14 +129,6 @@ theorem qDecimate_eq_coeffMap_frobenius {z w : LaurentSeries k}
   ext m
   rw [coeff_qDecimate, coeffMap_coeff, frobenius_def, mul_comm, h]
 
-theorem coeffMap_frobenius_injective :
-    Function.Injective (coeffMap (frobenius k p) : LaurentSeries k → LaurentSeries k) := by
-  intro x y h
-  ext n
-  have := congrArg (fun s : LaurentSeries k => s.coeff n) h
-  simp only [coeffMap_coeff] at this
-  exact frobenius_inj k p this
-
 end Laurent
 
 section Sep
@@ -393,10 +385,6 @@ def liftAlongLinear (T : LaurentSeries K →ₗ[K] LaurentSeries K)
       rw [apply_liftAlong, Θ.map_smul c ω, Θ.map_smul c, apply_liftAlong]
       show T (c • Θ ω) = c • T (Θ ω)
       exact T.map_smul c (Θ ω)) }
-
-theorem liftAlongLinear_apply (T : LaurentSeries K →ₗ[K] LaurentSeries K)
-    (h : ∀ ω : Ω[F⁄K], ∃ ω' : Ω[F⁄K], Θ ω' = T (Θ ω)) (ω : Ω[F⁄K]) :
-    liftAlongLinear Θ hinj T h ω = liftAlong Θ hinj T.toAddMonoidHom h ω := rfl
 
 end Lift
 
@@ -706,9 +694,6 @@ open scoped MatrixGroups
 
 variable (K : Type*) [Field K] [IsAlgClosed K] (p : ℕ) [hp : Fact p.Prime] [CharP K p]
   (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
-
-theorem val_apply (x : qExpFunctionFieldC K Γ) :
-    (qExpFunctionFieldC K Γ).val x = (x : LaurentSeries K) := rfl
 
 theorem le_span_logarithmic (hT : ModularGroup.T ∈ Γ)
     (W : Submodule K Ω[qExpFunctionFieldC K Γ⁄K])

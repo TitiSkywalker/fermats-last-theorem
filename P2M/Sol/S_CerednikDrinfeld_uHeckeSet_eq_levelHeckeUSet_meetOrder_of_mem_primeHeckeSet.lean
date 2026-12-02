@@ -300,16 +300,6 @@ theorem inv_mem_intMat_of_valued_det {M Mi : M₂} (hM : M ∈ intMat v) (h1 : M
   rw [eq_smul_adjugate v h1 h2]
   exact smul_mem_intMat v (inv_mem_integers_of_valued_eq_one v hdet) (adjugate_mem_intMat v hM)
 
-theorem inv_apply_one_zero {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
-    Mi 1 0 = -(M.det⁻¹ * M 1 0) := by
-  rw [eq_smul_adjugate v h1 h2, Matrix.adjugate_fin_two]
-  simp
-
-theorem inv_apply_zero_zero {M Mi : M₂} (h1 : M * Mi = 1) (h2 : Mi * M = 1) :
-    Mi 0 0 = M.det⁻¹ * M 1 1 := by
-  rw [eq_smul_adjugate v h1 h2, Matrix.adjugate_fin_two]
-  simp
-
 theorem exists_scalar_of_conj_intMat {X Xi : M₂} (h1 : X * Xi = 1)
     (hX : ∀ W ∈ intMat v, X * W * Xi ∈ intMat v) :
     ∃ c : 𝕂, c ≠ 0 ∧ c⁻¹ • X ∈ intMat v ∧ c • Xi ∈ intMat v := by
@@ -334,8 +324,6 @@ def tbM : M₂ := !![ϖ, 0; 0, 1]
 
 def tbMi : M₂ := !![ϖ⁻¹, 0; 0, 1]
 
-def wM : M₂ := !![0, 1; 1, 0]
-
 theorem tM_mul_tMi : tM v * tMi v = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, mul_inv_cancel₀ (pr_ne_zero' v)]
@@ -354,12 +342,6 @@ theorem smul_tMi : ϖ • tMi v = tbM v := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [tMi, tbM, mul_inv_cancel₀ (pr_ne_zero' v)]
 theorem smul_tbMi : ϖ • tbMi v = tM v := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [tbMi, tM, mul_inv_cancel₀ (pr_ne_zero' v)]
-theorem wM_mul_wM : wM v * wM v = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [wM, Matrix.mul_apply, Fin.sum_univ_two]
-theorem tM_mul_wM : tM v * wM v = wM v * tbM v := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [wM, tM, tbM, Matrix.mul_apply, Fin.sum_univ_two]
-theorem wM_mul_tMi : wM v * tMi v = tbMi v * wM v := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [wM, tMi, tbMi, Matrix.mul_apply, Fin.sum_univ_two]
 theorem det_tM : (tM v).det = ϖ := by simp [tM, Matrix.det_fin_two_of]
 
 theorem det_tbM : (tbM v).det = ϖ := by simp [tbM, Matrix.det_fin_two_of]
@@ -369,12 +351,6 @@ theorem tM_mem : tM v ∈ intMat v := by
 
 theorem tbM_mem : tbM v ∈ intMat v := by
   intro i j; fin_cases i <;> fin_cases j <;> simp [tbM, one_mem, zero_mem, pr_mem_integers v]
-
-theorem wM_mem : wM v ∈ intMat v := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [wM, one_mem, zero_mem]
-
-theorem wM_apply_one_one (k : M₂) : (k * wM v) 1 1 = k 1 0 := by
-  simp [wM, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem tMi_mul_mul_tM (Y : M₂) : tMi v * Y * tM v = !![Y 0 0, ϖ * Y 0 1; ϖ⁻¹ * Y 1 0, Y 1 1] := by
   ext i j
@@ -389,13 +365,6 @@ theorem tMi_mul_mul_tbM (Y : M₂) : tMi v * Y * tbM v = !![ϖ * Y 0 0, Y 0 1; Y
     Fin.sum_univ_two]
   have hp := pr_ne_zero' v
   fin_cases i <;> fin_cases j <;> simp [tbM, tMi] <;> field_simp
-
-theorem tbMi_mul_mul_tM (Y : M₂) : tbMi v * Y * tM v = !![ϖ⁻¹ * Y 0 0, Y 0 1; Y 1 0, ϖ * Y 1 1] := by
-  ext i j
-  rw [Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
-    Fin.sum_univ_two]
-  have hp := pr_ne_zero' v
-  fin_cases i <;> fin_cases j <;> simp [tM, tbMi] <;> field_simp
 
 theorem tMi_mul_mul_tM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
     tMi v * Y * tM v ∈ intMat v ↔ Valued.v (Y 1 0) < 1 := by
@@ -420,18 +389,6 @@ theorem tMi_mul_mul_tbM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
     · simpa using hY 0 1
     · simpa using hY 1 0
     · simpa using h
-
-theorem tbMi_mul_mul_tM_mem_iff {Y : M₂} (hY : Y ∈ intMat v) :
-    tbMi v * Y * tM v ∈ intMat v ↔ Valued.v (Y 0 0) < 1 := by
-  rw [← pr_inv_mul_mem_integers_iff v (hY 0 0), tbMi_mul_mul_tM, mem_intMat_iff]
-  constructor
-  · intro h; simpa using h 0 0
-  · intro h i j
-    fin_cases i <;> fin_cases j
-    · simpa using h
-    · simpa using hY 0 1
-    · simpa using hY 1 0
-    · simpa using mul_mem (pr_mem_integers v) (hY 1 1)
 
 theorem exists_exp_valued_det {Y : M₂} (hY : Y ∈ intMat v) (hdet : Y.det ≠ 0) :
     ∃ m : ℤ, m ≤ 0 ∧ Valued.v Y.det = WithZero.exp m := by
@@ -459,13 +416,6 @@ theorem valued_det_bounds {Y Yi : M₂} (h1 : Y * Yi = 1) (hY : Y ∈ intMat v) 
     WithZero.exp_le_exp] at h2
   simp only [smul_eq_mul, nsmul_eq_mul, Nat.cast_ofNat] at h2
   omega
-
-theorem exists_eq_mul_tM_mul {Y Yi : M₂} (h1 : Y * Yi = 1) (h2 : Yi * Y = 1) (hY : Y ∈ intMat v)
-    (hpYi : ϖ • Yi ∈ intMat v) (hYi : Yi ∉ intMat v) (hpY : ϖ⁻¹ • Y ∉ intMat v) :
-    ∃ K1 K1i K2 K2i : M₂, K1 ∈ intMat v ∧ K1i ∈ intMat v ∧ K2 ∈ intMat v ∧ K2i ∈ intMat v ∧
-      K1 * K1i = 1 ∧ K1i * K1 = 1 ∧ K2 * K2i = 1 ∧ K2i * K2 = 1 ∧ Y = K1 * tM v * K2 :=
-  Matrix.exists_eq_mul_diagonal_mul_of_forall_mem_adicCompletionIntegers (pr v) (pr_prime v) v
-    (pr_mem_asIdeal v) Y Yi h1 h2 hY hpYi hYi hpY
 
 end LocalMatrix
 
@@ -526,13 +476,6 @@ theorem box_mono {Λ Λ' : Submodule ℤ ℍ[ℚ, a, b]} (h : Λ ≤ Λ') :
 theorem mem_box_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (x : 𝔹) :
     x ∈ Submodule.finiteAdeleBox Λ ↔ ∀ w, ev w x ∈ Submodule.localBox Λ w :=
   Submodule.mem_finiteAdeleBox_iff_forall_finiteAdeleEvalAt_mem_localBox Λ hΛ.fg hΛ.spanTop x
-
-theorem mem_stab_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (u : (𝔹)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ ↔ ∀ w, ev w (u : 𝔹) ∈ Submodule.localBox Λ w ∧
-      ev w ((u⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox Λ w := by
-  rw [QuaternionAlgebra.IsOrder.mem_finiteIdeleStabilizer_iff_forall_map_finiteAdeleEvalAt_mem_localBoxUnits
-    Λ hΛ u]
-  exact forall_congr' fun w => Iff.rfl
 
 theorem ev_tmul_one (w : HeightOneSpectrum (𝓞 ℚ)) (z : ℍ[ℚ, a, b]) :
     ev w (z ⊗ₜ[ℚ] (1 : 𝔸f)) = z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) := by
@@ -634,14 +577,6 @@ theorem exists_adele_at {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (
   obtain ⟨x, hx⟩ := Submodule.exists_forall_finiteAdeleEvalAt_eq Λ hΛ.fg hΛ.spanTop X hev
   exact ⟨x, by rw [hx, hXv], fun w hw => by rw [hx, hXw w hw]⟩
 
-theorem exists_unit_patch {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) (v : HeightOneSpectrum (𝓞 ℚ))
-    (y yi : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) (hy : y * yi = 1) (hy' : yi * y = 1) (g : (𝔹)ˣ)
-    (hg : ∀ w, w ≠ v → ev w (g : 𝔹) ∈ Submodule.localBox Λ w ∧
-      ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox Λ w) :
-    ∃ h : (𝔹)ˣ, ev v (h : 𝔹) = y ∧ ev v ((h⁻¹ : (𝔹)ˣ) : 𝔹) = yi ∧
-      ∀ w, w ≠ v → ev w (h : 𝔹) = ev w (g : 𝔹) ∧ ev w ((h⁻¹ : (𝔹)ˣ) : 𝔹) = ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) :=
-  Submodule.exists_units_finiteAdeleEvalAt_eq_of_forall_ne Λ hΛ.fg hΛ.spanTop v y yi hy hy' g hg
-
 theorem units_conj_mem_localBox_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
     (w : HeightOneSpectrum (𝓞 ℚ)) {u ui y : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ}
     (hu : u ∈ Submodule.localBox Λ w) (hui : ui ∈ Submodule.localBox Λ w) (h1 : u * ui = 1) (h2 : ui * u = 1) :
@@ -699,42 +634,6 @@ theorem one_tmul_natCast_inv_mul_cancel (w : HeightOneSpectrum (𝓞 ℚ)) (hw :
     inv_mul_cancel₀ (natCast_ne_zero_of_notMem w (pr_notMem_asIdeal_of_ne v w hw))]
   change (1 : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) * x = x
   rw [one_mul]
-
-include hRo hφ1 hφR in
-
-theorem local_of_mem_primeHeckeSet {g : (𝔹)ˣ} (hg : g ∈ primeHeckeSet R (pr v)) :
-    (∀ w, w ≠ v → ev w (g : 𝔹) ∈ Submodule.localBox R w ∧
-      ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox R w) ∧
-    φ (ev v (g : 𝔹)) ∈ intMat v ∧ ϖ • φ (ev v ((g⁻¹ : (𝔹)ˣ) : 𝔹)) ∈ intMat v ∧
-    φ (ev v ((g⁻¹ : (𝔹)ˣ) : 𝔹)) ∉ intMat v ∧ ϖ⁻¹ • φ (ev v (g : 𝔹)) ∉ intMat v := by
-  obtain ⟨h1, h2, h3, h4⟩ := hg
-  have hw1 : ∀ w, ev w (g : 𝔹) ∈ Submodule.localBox R w := (mem_box_iff hRo _).1 h1
-  have hw2' : ∀ w, ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] ((pr v : ℕ) : w.adicCompletion ℚ)) *
-      ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox R w := by
-    intro w
-    have := (mem_box_iff hRo _).1 h2 w
-    rwa [ev_ratCast_smul, map_natCast] at this
-  have hw2 : ∀ w, w ≠ v → ev w ((g⁻¹ : (𝔹)ˣ) : 𝔹) ∈ Submodule.localBox R w := fun w hw => by
-    have := one_tmul_mul_mem_localBox R w (hw2' w)
-      (natCast_inv_mem_integers w (pr_notMem_asIdeal_of_ne v w hw))
-    rwa [one_tmul_natCast_inv_mul_cancel v w hw] at this
-  refine ⟨fun w hw => ⟨hw1 w, hw2 w hw⟩, (hφR _).1 (hw1 v), ?_, ?_, ?_⟩
-  · rw [← map_one_tmul_mul v φ hφ1]; exact (hφR _).1 (hw2' v)
-  · intro H
-    apply h3
-    rw [mem_box_iff hRo]
-    intro w
-    by_cases hw : w = v
-    · obtain rfl : v = w := (‹w = v›).symm; exact (hφR _).2 H
-    · exact hw2 w hw
-  · intro H
-    apply h4
-    rw [mem_box_iff hRo]
-    intro w
-    rw [ev_ratCast_smul, map_inv₀, map_natCast]
-    by_cases hw : w = v
-    · obtain rfl : v = w := (‹w = v›).symm; rw [hφR, map_one_tmul_mul _ φ hφ1]; exact H
-    · exact one_tmul_mul_mem_localBox R w (hw1 w) (natCast_inv_mem_integers w (pr_notMem_asIdeal_of_ne v w hw))
 
 variable (n : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (k₀ k₀i : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ))
   (hk₀ : k₀ ∈ intMat v) (hk₀i : k₀i ∈ intMat v) (hkk : k₀ * k₀i = 1) (hkk' : k₀i * k₀ = 1)
@@ -1155,11 +1054,6 @@ theorem mem_uHeckeSet_of_shape {h : (𝔹)ˣ}
       exact smul_mem_intMat v (mem_integers_of_valued_le_one v hc1.le) hcX
     rw [hX, hHeq, ← Matrix.mul_assoc, tMi_mul_mul_tbM_mem_iff v hk'int, hunit] at hXint
     exact lt_irrefl _ hXint
-
-omit φ n in
-theorem tbMi_mul_tbM : tbMi v * tbM v = 1 := by
-  have hp0 := pr_ne_zero' v
-  ext i j; fin_cases i <;> fin_cases j <;> simp [tbMi, tbM, Matrix.mul_apply, Fin.sum_univ_two, hp0]
 
 omit φ n in
 

@@ -39,48 +39,9 @@ theorem integrand_eq (F G : ℍ → ℂ) :
   rw [finsum_eq_sum_of_fintype]
   exact Finset.sum_congr rfl fun q _ => UpperHalfPlane.petersson_slash_SL k F G _ x
 
-theorem petersson_add_right (F G H : ℍ → ℂ) (x : ℍ) :
-    UpperHalfPlane.petersson k F (G + H) x
-      = UpperHalfPlane.petersson k F G x + UpperHalfPlane.petersson k F H x := by
-  simp only [UpperHalfPlane.petersson, Pi.add_apply]; ring
-
-theorem petersson_smul_right (F G : ℍ → ℂ) (c : ℂ) (x : ℍ) :
-    UpperHalfPlane.petersson k F (c • G) x = c * UpperHalfPlane.petersson k F G x := by
-  simp only [UpperHalfPlane.petersson, Pi.smul_apply, smul_eq_mul]; ring
-
-theorem cosum_add (Φ Ψ : ℍ → ℂ) : cosum (Γ := Γ) (Φ + Ψ) = cosum (Γ := Γ) Φ + cosum (Γ := Γ) Ψ := by
-  funext x; simp [cosum, Finset.sum_add_distrib]
-
-theorem cosum_const_mul (c : ℂ) (Φ : ℍ → ℂ) :
-    cosum (Γ := Γ) (fun x => c * Φ x) = fun x => c * cosum (Γ := Γ) Φ x := by
-  funext x; simp [cosum, Finset.mul_sum]
-
-theorem measurable_smul_SL (γ : SL(2, ℤ)) : Measurable (fun x : ℍ => γ • x) :=
-  (continuous_const_smul γ).measurable
-
-theorem continuous_cosum {Φ : ℍ → ℂ} (hΦ : Continuous Φ) : Continuous (cosum (Γ := Γ) Φ) :=
-  continuous_finsetSum _ fun _ _ => hΦ.comp (continuous_const_smul _)
-
-theorem integrable_cosum {Φ : ℍ → ℂ} (hΦ : Continuous Φ) (hbd : ∃ C, ∀ x, ‖Φ x‖ ≤ C) :
-    Integrable (cosum (Γ := Γ) Φ) (volume.restrict (𝒟 : Set ℍ)) := by
-  obtain ⟨C, hC⟩ := hbd
-  refine Measure.integrableOn_of_bounded (M := ∑ _q : SL(2, ℤ) ⧸ Γ, C)
-    FLT.FundamentalDomainVolume.volume_fd_lt_top.ne (continuous_cosum hΦ).aestronglyMeasurable ?_
-  refine Filter.Eventually.of_forall fun x => ?_
-  exact (norm_sum_le _ _).trans (Finset.sum_le_sum fun q _ => hC _)
-
 theorem petersson_bounded (f g : CuspForm Γᴳᴸ k) :
     ∃ C, ∀ x, ‖UpperHalfPlane.petersson k ⇑f ⇑g x‖ ≤ C :=
   CuspFormClass.petersson_bounded_left k Γᴳᴸ f g
-
-omit [Γ.FiniteIndex] in
-theorem petersson_continuous' (f g : CuspForm Γᴳᴸ k) : Continuous (UpperHalfPlane.petersson k ⇑f ⇑g) :=
-  UpperHalfPlane.petersson_continuous k (CuspFormClass.holo f).continuous (CuspFormClass.holo g).continuous
-
-theorem integrable_integrand (f g : CuspForm Γᴳᴸ k) :
-    Integrable (CuspForm.peterssonOnIntegrand Γ k ⇑f ⇑g) (volume.restrict (𝒟 : Set ℍ)) := by
-  rw [integrand_eq]
-  exact integrable_cosum (petersson_continuous' f g) (petersson_bounded f g)
 
 def dens (f : CuspForm Γᴳᴸ k) (x : ℍ) : ℝ := ‖f x‖ ^ 2 * x.im ^ k
 

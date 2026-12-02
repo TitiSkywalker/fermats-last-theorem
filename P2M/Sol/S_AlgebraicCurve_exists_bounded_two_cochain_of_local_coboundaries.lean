@@ -84,11 +84,6 @@ theorem cst_add_right (γ : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R) (
   funext m
   simp only [cst, Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
 
-theorem cst_smul_left (γ : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R) (z : R)
-    (a b : Fin (N + 1) → R) : cst γ (z • a) b = z • cst γ a b := by
-  funext m
-  simp only [cst, Pi.smul_apply, smul_eq_mul, Finset.mul_sum, mul_assoc]
-
 theorem cst_zero_left (γ : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R) (b : Fin (N + 1) → R) :
     cst γ 0 b = 0 := by
   funext m; simp [cst]
@@ -251,16 +246,6 @@ theorem sum3_single (f : Fin (N + 1) → Fin (N + 1) → Fin (N + 1) → R) (i j
   · simp
   · intro t _ ht; simp [Pi.single_eq_of_ne ht]
   · intro h; exact absurd (Finset.mem_univ l) h
-  · intro q _ hq; simp [Pi.single_eq_of_ne hq]
-  · intro h; exact absurd (Finset.mem_univ j) h
-  · intro k _ hk; simp [Pi.single_eq_of_ne hk]
-  · intro h; exact absurd (Finset.mem_univ i) h
-
-theorem sum2_single (f : Fin (N + 1) → Fin (N + 1) → R) (i j : Fin (N + 1)) :
-    ∑ k, ∑ q, (Pi.single i 1 : Fin (N + 1) → R) k * (Pi.single j 1 : Fin (N + 1) → R) q * f k q =
-      f i j := by
-  rw [Finset.sum_eq_single i, Finset.sum_eq_single j]
-  · simp
   · intro q _ hq; simp [Pi.single_eq_of_ne hq]
   · intro h; exact absurd (Finset.mem_univ j) h
   · intro k _ hk; simp [Pi.single_eq_of_ne hk]

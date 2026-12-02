@@ -52,93 +52,9 @@ namespace Ws48
 namespace Axis
 open Filter
 
-theorem integral_mul_conj_of_orthonormal {X : Type*} [MeasurableSpace X] (μ : Measure X) {n : ℕ}
-    (e : Fin n → X → ℂ) (hint : ∀ i j, Integrable (fun x => e i x * conj (e j x)) μ)
-    (hon : ∀ i j, ∫ x, e i x * conj (e j x) ∂μ = if i = j then 1 else 0)
-    (c : Fin n → ℂ) (w : X → ℂ) (hw : ∀ x, w x = ∑ j, c j * e j x) :
-    (∀ j, ∫ x, w x * conj (e j x) ∂μ = c j) ∧
-    ∫ x, w x * conj (w x) ∂μ = ∑ j, (∫ x, w x * conj (e j x) ∂μ) * conj (∫ x, w x * conj (e j x) ∂μ) := by
-  have hwj : ∀ j, (fun x => w x * conj (e j x)) = fun x => ∑ i, c i * (e i x * conj (e j x)) := by
-    intro j; funext x
-    rw [hw x, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun i _ => by ring
-  have hintj : ∀ j, Integrable (fun x => w x * conj (e j x)) μ := by
-    intro j; rw [hwj j]
-    exact integrable_finsetSum _ fun i _ => (hint i j).const_mul (c i)
-  have hcoef : ∀ j, ∫ x, w x * conj (e j x) ∂μ = c j := by
-    intro j
-    rw [hwj j, integral_finsetSum _ (fun i _ => (hint i j).const_mul (c i))]
-    simp_rw [integral_const_mul, hon]
-    simp
-  refine ⟨hcoef, ?_⟩
-  have hww : (fun x => w x * conj (w x)) = fun x => ∑ j, conj (c j) * (w x * conj (e j x)) := by
-    funext x
-    have : conj (w x) = ∑ j, conj (c j) * conj (e j x) := by
-      rw [hw x, map_sum]
-      exact Finset.sum_congr rfl fun j _ => by rw [map_mul]
-    rw [this, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
-  rw [hww, integral_finsetSum _ (fun j _ => (hintj j).const_mul (conj (c j)))]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [integral_const_mul, hcoef j, mul_comm]
-
 section Eta
 open AutomorphicForm NumberField.TateGlobal
 variable (K : Type) [Field K] [NumberField K]
-
-theorem cpowChar_mul_cpowChar (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a b : ℂ) :
-    cpowChar α hα a * cpowChar α hα b = cpowChar α hα (a + b) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.mul_apply, Units.val_mul, cpowChar_apply_val, cpowChar_apply_val, cpowChar_apply_val,
-    ← Complex.cpow_add _ _ (Complex.ofReal_ne_zero.mpr (hα x).ne')]
-
-theorem cpowChar_inv (α : (AdeleRing (𝓞 K) K)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ)) (a : ℂ) :
-    (cpowChar α hα a)⁻¹ = cpowChar α hα (-a) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, cpowChar_apply_val, cpowChar_apply_val, Complex.cpow_neg]
-
-theorem normPowChar_eq_cpowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ))) (τ : ℝ) :
-    normPowChar K τ = cpowChar (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα (Complex.I * τ) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  rw [coe_normPowChar_apply, cpowChar_apply_val]
-  rfl
-
-theorem etaFst_mul_normPowChar (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ)))
-    (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (τ : ℝ) (s : ℂ) :
-    etaFst (μ * normPowChar K τ) (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα s =
-    etaFst μ (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα (s + (τ : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  simp only [etaFst_apply, MonoidHom.mul_apply, Units.val_mul, coe_normPowChar_apply, cpowChar_apply_val]
-  have hx : ((((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ) : ℂ)) ≠ 0 :=
-    Complex.ofReal_ne_zero.mpr (hα x).ne'
-  have hI : ((ideleNorm K x : ℝ) : ℂ) = (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ) : ℂ) := rfl
-  rw [hI, mul_assoc, ← Complex.cpow_add _ _ hx]
-  congr 2; ring
-
-theorem etaSnd_mul_normPowChar_inv (hα : ∀ x, 0 < (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ)))
-    (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (τ : ℝ) (s : ℂ) :
-    etaSnd (ν * (normPowChar K τ)⁻¹) (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα s =
-    etaSnd ν (((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits) hα (s + (τ : ℂ) * Complex.I) := by
-  refine MonoidHom.ext fun x => Units.ext ?_
-  simp only [etaSnd_apply, MonoidHom.mul_apply, MonoidHom.inv_apply, Units.val_mul, Units.val_inv_eq_inv_val,
-    coe_normPowChar_apply, cpowChar_apply_val]
-  have hx : ((((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ) : ℂ)) ≠ 0 :=
-    Complex.ofReal_ne_zero.mpr (hα x).ne'
-  have hI : ((ideleNorm K x : ℝ) : ℂ) = (((((NNReal.toRealHom : ℝ≥0 →+* ℝ).toMonoidHom.comp
-        (MeasureTheory.distribHaarChar (AdeleRing (𝓞 K) K))).toHomUnits x : ℝˣ) : ℝ) : ℂ) := rfl
-  rw [hI, ← Complex.cpow_neg, mul_assoc, ← Complex.cpow_add _ _ hx]
-  congr 2; ring
 
 end Eta
 
@@ -166,25 +82,6 @@ theorem normPowChar_neg (K : Type) [Field K] [NumberField K] (a : ℝ) :
   push_cast
   ring
 
-theorem key_alg {J J' : Type} [Fintype J] [Fintype J'] {A TE' : J' → ℂ} {C TE : J → ℂ} {B : J' → J → ℂ}
-    (hΘ : ∀ j', TE' j' = ∑ j, conj (B j' j) * TE j) (hC : ∀ j, ∑ j', A j' * B j' j = C j) :
-    ∑ j', conj (A j') * TE' j' = ∑ j, conj (C j) * TE j := by
-  have h1 : ∑ j', conj (A j') * TE' j' = ∑ j', ∑ j, conj (A j') * conj (B j' j) * TE j := by
-    refine Finset.sum_congr rfl fun j' _ => ?_
-    rw [hΘ j', Finset.mul_sum]
-    exact Finset.sum_congr rfl fun j _ => by ring
-  have h2 : ∑ j, conj (C j) * TE j = ∑ j, ∑ j', conj (A j') * conj (B j' j) * TE j := by
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [← hC j, map_sum, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun j' _ => by rw [map_mul]
-  rw [h1, h2, Finset.sum_comm]
-
-theorem assembly {ι : Type} [Fintype ι] (r : ι → ι) (hr : Function.Involutive r) {L R : ι → ℝ → ℂ}
-    (h : ∀ i t, R (r i) (-t) = L i t) : ∑ i, ∫ t, L i t = ∑ i, ∫ t, R i t := by
-  calc ∑ i, ∫ t, L i t = ∑ i, ∫ t, R (r i) (-t) := by simp_rw [h]
-    _ = ∑ i, ∫ t, R (r i) t := Finset.sum_congr rfl fun i _ => integral_neg_eq_self (R (r i)) volume
-    _ = ∑ i, ∫ t, R i t := Equiv.sum_comp (Function.Involutive.toPerm r hr) (fun i => ∫ t, R i t)
-
 end Ws48.FE2
 
 end
@@ -192,54 +89,6 @@ end
 namespace Ws48
 namespace WFU
 open MeasureTheory
-
-theorem one_add_abs_add_le (t τ : ℝ) : 1 + |t + τ| ≤ (1 + |t|) * (1 + |τ|) := by
-  nlinarith [abs_add_le t τ, abs_nonneg t, abs_nonneg τ]
-
-theorem integrable_conj_mul_shift {c Θ : ℝ → ℂ} (hc : Continuous c) (hΘ : Continuous Θ)
-    {m : ℝ → ℝ} (hm : Integrable m) {k : ℕ} {A D : ℝ} (τ : ℝ)
-    (hcb : ∀ t, (1 + |t|) ^ k * ‖c t‖ ≤ D * m t) (hΘb : ∀ t, ‖Θ t‖ ≤ A * (1 + |t|) ^ k) :
-    Integrable (fun t => (starRingEnd ℂ) (c t) * Θ (t + τ)) := by
-  refine Integrable.mono' ((hm.const_mul D).const_mul (|A| * (1 + |τ|) ^ k)) ?_ ?_
-  · exact ((Complex.continuous_conj.comp hc).mul (hΘ.comp (continuous_add_right τ))).aestronglyMeasurable
-  · refine Filter.Eventually.of_forall fun t => ?_
-    have h1 : ‖Θ (t + τ)‖ ≤ |A| * ((1 + |t|) * (1 + |τ|)) ^ k := by
-      calc ‖Θ (t + τ)‖ ≤ A * (1 + |t + τ|) ^ k := hΘb _
-        _ ≤ |A| * (1 + |t + τ|) ^ k := by gcongr; exact le_abs_self A
-        _ ≤ |A| * ((1 + |t|) * (1 + |τ|)) ^ k := by
-            have h0 : 0 ≤ 1 + |t + τ| := by positivity
-            exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ h0 (one_add_abs_add_le t τ) k) (abs_nonneg A)
-    have h2 : 0 ≤ D * m t := le_trans (by positivity) (hcb t)
-    rw [norm_mul, RCLike.norm_conj]
-    calc ‖c t‖ * ‖Θ (t + τ)‖ ≤ ‖c t‖ * (|A| * ((1 + |t|) * (1 + |τ|)) ^ k) := by gcongr
-      _ = |A| * (1 + |τ|) ^ k * ((1 + |t|) ^ k * ‖c t‖) := by rw [mul_pow]; ring
-      _ ≤ |A| * (1 + |τ|) ^ k * (D * m t) := mul_le_mul_of_nonneg_left (hcb t) (by positivity)
-
-theorem norm_integral_mul_conj_le {X : Type*} [MeasurableSpace X] (ν : Measure X) {a b : X → ℂ}
-    (ha : MemLp a 2 ν) (hb : MemLp b 2 ν) :
-    ‖∫ x, a x * (starRingEnd ℂ) (b x) ∂ν‖ ≤ (eLpNorm a 2 ν).toReal * (eLpNorm b 2 ν).toReal := by
-  have h : ∫ x, a x * (starRingEnd ℂ) (b x) ∂ν = inner ℂ (hb.toLp b) (ha.toLp a) := by
-    rw [L2.inner_def]
-    apply integral_congr_ae
-    filter_upwards [ha.coeFn_toLp, hb.coeFn_toLp] with x hxa hxb
-    rw [hxa, hxb, RCLike.inner_apply, mul_comm]
-  rw [h, mul_comm]
-  refine (norm_inner_le_norm _ _).trans ?_
-  rw [Lp.norm_toLp, Lp.norm_toLp]
-
-theorem toReal_eLpNorm_eq_one_of_integral_mul_conj_eq_one {X : Type*} [MeasurableSpace X] (ν : Measure X) {b : X → ℂ}
-    (hb : MemLp b 2 ν) (h : ∫ x, b x * (starRingEnd ℂ) (b x) ∂ν = 1) : (eLpNorm b 2 ν).toReal = 1 := by
-  have h1 : ∫ x, b x * (starRingEnd ℂ) (b x) ∂ν = inner ℂ (hb.toLp b) (hb.toLp b) := by
-    rw [L2.inner_def]
-    apply integral_congr_ae
-    filter_upwards [hb.coeFn_toLp] with x hx
-    rw [hx, RCLike.inner_apply, mul_comm]
-  have h2 : (‖hb.toLp b‖ : ℝ) ^ 2 = 1 := by
-    have := inner_self_eq_norm_sq (𝕜 := ℂ) (hb.toLp b)
-    rw [← h1, h] at this
-    rw [← this]; simp
-  rw [← Lp.norm_toLp (f := b) (hf := hb)]
-  nlinarith [norm_nonneg (hb.toLp b)]
 
 end Ws48.WFU
 

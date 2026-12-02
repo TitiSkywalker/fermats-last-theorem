@@ -47,12 +47,6 @@ theorem det_ne_zero_of_colOrth (o : Matrix (Fin 3) (Fin 3) ℝ) (h : ColOrth o) 
   rw [h0, mul_zero] at h1
   exact zero_ne_one h1
 
-theorem colOrth_mul (o H : Matrix (Fin 3) (Fin 3) ℝ) (ho : ColOrth o) (hH : ColOrth H) : ColOrth (o * H) := by
-  rw [colOrth_iff] at ho hH ⊢
-  calc (o * H).transpose * (o * H) = H.transpose * (o.transpose * o) * H := by
-          rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
-    _ = 1 := by rw [ho, Matrix.mul_one, hH]
-
 def ej (j : Fin 3) : Fin 3 → ℝ := fun t => if t = j then 1 else 0
 
 def refl (v : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
@@ -117,9 +111,6 @@ theorem HH_col (j : Fin 3) (w : Fin 3 → ℝ) (hw : (∑ t : Fin 3, w t ^ 2) = 
       rw [this]
       field_simp
       ring
-
-theorem HH_det_ne_zero (j : Fin 3) (w : Fin 3 → ℝ) (hw : (∑ t : Fin 3, w t ^ 2) = 1) : (HH j w).det ≠ 0 :=
-  det_ne_zero_of_colOrth _ (HH_colOrth j w hw)
 
 theorem mem_O3_iff (m : Matrix (Fin 3) (Fin 3) ℝ) : m ∈ Matrix.orthogonalGroup (Fin 3) ℝ ↔ ColOrth m := by
   rw [Matrix.mem_orthogonalGroup_iff', colOrth_iff]

@@ -87,9 +87,6 @@ theorem mem_nonunits_iff_eq_zero_or_inv_notMem (W : ValuationSubring N) (x : N) 
     rw [inv_le_one₀ h0, not_le]
     simp [hx]
 
-theorem coe_smul_mem (W : ValuationSubring N) (σ : W.decompositionSubgroup K) (w : W) :
-    ((σ • w : W) : N) = (σ : N ≃ₐ[K] N) w := rfl
-
 theorem smul_residue (W : ValuationSubring N) (σ : W.decompositionSubgroup K) (w : W) :
     σ • residue W w = residue W (σ • w) := rfl
 

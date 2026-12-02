@@ -99,9 +99,6 @@ def castR (A : U.toScheme.Opens) (m : Γ(M, U.ι ''ᵁ A)) : Γ(M.restrict U.ι,
 theorem castM_add (A : U.toScheme.Opens) (a b : Γ(M.restrict U.ι, A)) : castM U M A (a + b) = castM U M A a + castM U M A b := rfl
 theorem castR_add (A : U.toScheme.Opens) (a b : Γ(M, U.ι ''ᵁ A)) : castR U M A (a + b) = castR U M A a + castR U M A b := rfl
 
-theorem castM_smul (A : U.toScheme.Opens) (s : Γ(U.toScheme, A)) (m : Γ(M.restrict U.ι, A)) :
-    castM U M A (s • m) = (U.ι.appIso A).inv s • castM U M A m := rfl
-
 variable (φ : M.restrict U.ι ⟶ N.restrict U.ι)
 
 theorem cast_app_map {A B : U.toScheme.Opens} (k : A ⟶ B) (m : Γ(M, U.ι ''ᵁ B)) :

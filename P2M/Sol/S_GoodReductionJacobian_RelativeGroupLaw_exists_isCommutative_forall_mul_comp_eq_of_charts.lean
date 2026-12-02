@@ -20,16 +20,6 @@ theorem mul_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h
     (x y : SchemeHomOver t f) :
     (G.mul t x y).1 = (G.mul t' ⟨x.1, x.2.trans h⟩ ⟨y.1, y.2.trans h⟩).1 := by subst h; rfl
 
-theorem one_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
-    (G.one t).1 = (G.one t').1 := by subst h; rfl
-
-theorem inv_val_congr {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t')
-    (x : SchemeHomOver t f) : (G.inv t x).1 = (G.inv t' ⟨x.1, x.2.trans h⟩).1 := by subst h; rfl
-
-theorem mul_congr_pts {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {x x' y y' : SchemeHomOver t f}
-    (hx : x.1 = x'.1) (hy : y.1 = y'.1) : (G.mul t x y).1 = (G.mul t x' y').1 := by
-  rw [Subtype.ext hx, Subtype.ext hy]
-
 noncomputable def compHom {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') :
     letI := G.pointGroup t; letI := G.pointGroup t'

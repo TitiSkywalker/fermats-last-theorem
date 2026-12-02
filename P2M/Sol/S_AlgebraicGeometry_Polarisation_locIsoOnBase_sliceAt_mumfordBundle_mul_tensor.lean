@@ -73,9 +73,6 @@ theorem Spt_mul_Spt (x y : SchemeHomOver t f) :
   rw [L.overHomToSchemeHomOver_mul, Spt, Spt, Spt, overHomToSchemeHomOver_schemeHomOverToOverHom,
     overHomToSchemeHomOver_schemeHomOverToOverHom, overHomToSchemeHomOver_schemeHomOverToOverHom, sndPoint_mul]
 
-theorem left_Spt (x : SchemeHomOver t f) : (Spt L t x).left = pullback.snd f t ≫ x.1 := rfl
-theorem left_Fpt : (Fpt L t).left = pullback.fst f t := rfl
-
 theorem cube [IsAlgClosed k] (hc : L.IsCommutative) (hA : AbelianSchemePropertyBundle k f)
     (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛) (x y : SchemeHomOver t f) :
     letI := L.grpObjOverMk

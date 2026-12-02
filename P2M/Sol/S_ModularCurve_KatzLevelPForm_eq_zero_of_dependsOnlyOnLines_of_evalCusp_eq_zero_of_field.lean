@@ -343,11 +343,6 @@ scoped instance towerKLΩ : IsScalarTower K (LaurentSeries K) (Ω K p) :=
     simp only [Algebra.smul_def, algebraMap_L_eq, algebraMap_K_eq]
     rw [← HahnSeries.C_mul_eq_smul, map_mul, ι₁_C, mul_assoc]⟩
 
-theorem towerKLΩ' :
-    @IsScalarTower K (LaurentSeries K) (Ω K p) Algebra.toSMul (algL K p).toSMul (algK K p).toSMul :=
-  IsScalarTower.of_algebraMap_eq (R := K) (S := LaurentSeries K) (A := Ω K p) fun r => by
-    rw [algebraMap_K_eq, algebraMap_L_eq, algebraMap_K_laurent, ι₁_C]
-
 theorem algebraicIndependent_Cgen :
     AlgebraicIndependent (LaurentSeries K)
       ![((Cgen K p).u : Ω K p), (Cgen K p).r, (Cgen K p).s, (Cgen K p).t] := by
@@ -899,10 +894,6 @@ def galTor (γ : CC ≃ₐ[LL] CC) : Tor K p →+ Tor K p where
   map_add' a b := Subtype.ext (map_add _ _ _)
 
 omit hp2 hprime in
-theorem coe_galTor (γ : CC ≃ₐ[LL] CC) (t : Tor K p) :
-    (galTor K p γ t : Pt K) = Point.map (γ : CC →ₐ[LL] CC) (t : Pt K) := rfl
-
-omit hp2 hprime in
 theorem galTor_one (t : Tor K p) : galTor K p 1 t = t := by
   apply Subtype.ext
   obtain ⟨P, hP⟩ := t
@@ -924,9 +915,6 @@ def ρ (γ : CC ≃ₐ[LL] CC) : Tor K p ≃ₗ[ZMod p] Tor K p :=
     right_inv := fun t => by
       show galTor K p γ (galTor K p γ⁻¹ t) = t
       rw [← galTor_mul, mul_inv_cancel, galTor_one] }
-
-omit hp2 in
-theorem ρ_apply (γ : CC ≃ₐ[LL] CC) (t : Tor K p) : ρ K p γ t = galTor K p γ t := rfl
 
 def ρHom : (CC ≃ₐ[LL] CC) →* (Tor K p ≃ₗ[ZMod p] Tor K p) where
   toFun := ρ K p

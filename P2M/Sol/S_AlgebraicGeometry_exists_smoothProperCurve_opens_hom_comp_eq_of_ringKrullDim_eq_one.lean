@@ -50,46 +50,6 @@ theorem ofHom_algebraMap_stalk_functionField [IrreducibleSpace X] (x : X) :
   simp_rw [RingHom.algebraMap_toAlgebra]
   exact CommRingCat.ofHom_hom _
 
-theorem mem_domain_of_valuationRing (sX : X ⟶ S) (sY : Y ⟶ S) [IsIntegral X]
-    [LocallyOfFiniteType sY] (hY : ValuativeCriterion.Existence sY) (f : X.PartialMap Y)
-    (hf : f.hom ≫ sY = f.domain.ι ≫ sX) (x : X) (hx : ValuationRing (X.presheaf.stalk x)) :
-    x ∈ f.toRationalMap.domain := by
-  haveI := hx
-  have hcomm : f.fromFunctionField ≫ sY =
-      Spec.map (CommRingCat.ofHom (algebraMap (X.presheaf.stalk x) X.functionField)) ≫
-        (X.fromSpecStalk x ≫ sX) := by
-    rw [ofHom_algebraMap_stalk_functionField]
-    change (f.domain.fromSpecStalkOfMem (genericPoint X) _ ≫ f.hom) ≫ sY = _
-    rw [Category.assoc, hf, ← Category.assoc, Scheme.Opens.fromSpecStalkOfMem_ι,
-      Scheme.SpecMap_stalkSpecializes_fromSpecStalk_assoc]
-  obtain ⟨l, hl₁, hl₂⟩ := (hY
-    { R := X.presheaf.stalk x
-      commRing := inferInstance
-      domain := (inferInstance : IsDomain (X.presheaf.stalk x))
-      valuationRing := hx
-      K := X.functionField
-      field := inferInstance
-      algebra := (inferInstance : Algebra (X.presheaf.stalk x) X.functionField)
-      isFractionRing := (inferInstance : IsFractionRing (X.presheaf.stalk x) X.functionField)
-      i₁ := f.fromFunctionField
-      i₂ := X.fromSpecStalk x ≫ sX
-      commSq := ⟨hcomm⟩ }).exists_lift
-  have hl₂' : l ≫ sY = X.fromSpecStalk x ≫ sX := hl₂
-  have hl₁' : Spec.map (X.presheaf.stalkSpecializes
-      ((genericPoint_spec X).specializes trivial)) ≫ l = f.fromFunctionField := by
-    rw [← ofHom_algebraMap_stalk_functionField]
-    exact hl₁
-  refine Scheme.RationalMap.mem_domain.mpr
-    ⟨Scheme.PartialMap.ofFromSpecStalk sX sY l hl₂',
-     Scheme.PartialMap.mem_domain_ofFromSpecStalk sX sY l hl₂', ?_⟩
-  apply Scheme.RationalMap.eq_of_fromFunctionField_eq
-  rw [Scheme.RationalMap.fromFunctionField_toRationalMap,
-    Scheme.RationalMap.fromFunctionField_toRationalMap,
-    partialMap_fromFunctionField_eq_of_mem _
-      (Scheme.PartialMap.mem_domain_ofFromSpecStalk sX sY l hl₂'),
-    Scheme.PartialMap.fromSpecStalkOfMem_ofFromSpecStalk sX sY l hl₂']
-  exact hl₁'
-
 end Spread
 
 section LocalRings
@@ -163,29 +123,6 @@ end LocalRings
 section Extend
 
 variable {K : Type u} [Field K]
-
-theorem fromSpecStalk_genericPoint_comp_eq {C : Scheme.{u}} [IsIntegral C]
-    (c : C ⟶ Spec (CommRingCat.of K)) :
-    C.fromSpecStalk (genericPoint C) ≫ c =
-      Spec.map (CommRingCat.ofHom (baseToFunctionField c)) := by
-  refine ext_of_isAffine ?_
-  have h1 : (Spec.map (CommRingCat.ofHom (baseToFunctionField c))).appTop =
-      (Scheme.ΓSpecIso (CommRingCat.of K)).hom ≫ CommRingCat.ofHom (baseToFunctionField c) ≫
-        (Scheme.ΓSpecIso (C.presheaf.stalk (genericPoint C))).inv := by
-    rw [← Iso.inv_comp_eq]
-    exact (Scheme.ΓSpecIso_inv_naturality _).symm
-  have h2 : CommRingCat.ofHom (baseToFunctionField c) =
-      (Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ c.appTop ≫
-        C.presheaf.germ ⊤ (genericPoint C) trivial := by
-    ext a
-    rfl
-  have h3 : (Spec (C.presheaf.stalk (genericPoint C))).presheaf.map
-      (homOfLE (le_top : (⊤ : (Spec (C.presheaf.stalk (genericPoint C))).Opens) ≤ ⊤)).op =
-        𝟙 _ := by
-    rw [show (homOfLE _).op = 𝟙 (Opposite.op ⊤) from Subsingleton.elim _ _]
-    exact CategoryTheory.Functor.map_id _ _
-  rw [Scheme.Hom.comp_appTop, Scheme.fromSpecStalk_appTop, h3, Category.comp_id, h1, h2]
-  simp only [Category.assoc, Iso.hom_inv_id_assoc]
 
 theorem isSeparated_of_over {Y : Scheme.{u}} (g : Y ⟶ Spec (CommRingCat.of K))
     [IsSeparated g] : Y.IsSeparated :=

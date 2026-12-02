@@ -275,11 +275,6 @@ theorem DM_le_ker :
   MulSemiringAction.compHom M
     (QuotientGroup.lift (DM q K M) (@MulSemiringAction.toRingAut (Gw q K) M _ _ (actM q K M hst)) (DM_le_ker q K M hst))
 
-theorem actH_mk [(DM q K M).Normal] (σ : Gw q K) (m : M) :
-    ((@HSMul.hSMul _ _ _ (@instHSMul _ _ (actH q K M hst).toSMul) (QuotientGroup.mk σ : Gw q K ⧸ DM q K M) m : M) : PadicAlgCl q) =
-      (σ : GG q) (m : PadicAlgCl q) := by
-  rfl
-
 end Ambient
 
 end

@@ -25,8 +25,6 @@ universe u
 variable {k : Type} [CommRing k] {H : Type} [Group H] {D : Type} [Group D] (π : H →* D)
 
 def homAdd {V W : Rep.{0} k D} (χ : V ⟶ W) : V →+ W := χ.hom.toLinearMap.toAddMonoidHom
-lemma homAdd_apply {V W : Rep.{0} k D} (χ : V ⟶ W) (v : V) : homAdd χ v = χ.hom v := rfl
-
 lemma ρ_one_apply {V : Rep.{0} k H} (v : V) : V.ρ 1 v = v := by rw [map_one, Module.End.one_apply]
 
 lemma hom_inv_apply {V W : Rep.{0} k D} (e : V ≅ W) (v : V) : e.inv.hom (e.hom.hom v) = v := by
@@ -47,7 +45,6 @@ section ihom
 variable {P P₀ : Rep.{0} k D} {A : Rep.{0} k H}
 
 def ev (ψ : (ihom (Rep.res π P)).obj A) : P →+ A := LinearMap.toAddMonoidHom (show P →ₗ[k] A from ψ)
-lemma ev_add (ψ ψ' : (ihom (Rep.res π P)).obj A) (x : P) : ev π (ψ + ψ') x = ev π ψ x + ev π ψ' x := rfl
 lemma ev_ext {s t : (ihom (Rep.res π P)).obj A} (hst : ∀ x : P, ev π s x = ev π t x) : s = t := LinearMap.ext hst
 lemma ev_ρ (h : H) (t : (ihom (Rep.res π P)).obj A) (x : P) :
     ev π (((ihom (Rep.res π P)).obj A).ρ h t) x = A.ρ h (ev π t (P.ρ (π h⁻¹) x)) := rfl

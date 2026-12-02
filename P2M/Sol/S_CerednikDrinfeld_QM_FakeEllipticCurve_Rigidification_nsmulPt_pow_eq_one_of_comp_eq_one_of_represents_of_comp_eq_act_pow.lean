@@ -41,24 +41,6 @@ def IsHom {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ S
   ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
     mapPt Φ hΦ (L.mul t P Q) = L'.mul t (mapPt Φ hΦ P) (mapPt Φ hΦ Q)
 
-theorem IsHom.comp {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {f'' : A'' ⟶ Spec (CommRingCat.of R)}
-    {L : RelativeGroupLaw R f} {L' : RelativeGroupLaw R f'} {L'' : RelativeGroupLaw R f''}
-    {Φ : A ⟶ A'} {hΦ : Φ ≫ f' = f} {Ψ : A' ⟶ A''} {hΨ : Ψ ≫ f'' = f'}
-    (h1 : IsHom L L' Φ hΦ) (h2 : IsHom L' L'' Ψ hΨ) (hc : (Φ ≫ Ψ) ≫ f'' = f) :
-    IsHom L L'' (Φ ≫ Ψ) hc := by
-  intro T t P Q
-  have e : ∀ X : SchemeHomOver t f, mapPt (Φ ≫ Ψ) hc X = mapPt Ψ hΨ (mapPt Φ hΦ X) := fun X =>
-    Subtype.ext (by simp only [mapPt_coe, Category.assoc])
-  rw [e, e, e, h1, h2]
-
-theorem IsHom.val {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {L : RelativeGroupLaw R f} {L' : RelativeGroupLaw R f'} {Φ : A ⟶ A'} {hΦ : Φ ≫ f' = f} (h : IsHom L L' Φ hΦ) :
-    ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      (L.mul t P Q).1 ≫ Φ =
-        (L'.mul t ⟨P.1 ≫ Φ, by rw [Category.assoc, hΦ]; exact P.2⟩ ⟨Q.1 ≫ Φ, by rw [Category.assoc, hΦ]; exact Q.2⟩).1 :=
-  fun t P Q => congrArg Subtype.val (h t P Q)
-
 theorem eq_one_of_mul_self {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) (h : L.mul t x x = x) :
     x = L.one t := by
@@ -140,27 +122,9 @@ theorem nilMul_zero {g : ℕ} {S C : Type} [CommRing S] [CommRing C] [Algebra S 
   rw [this]
   exact nilEval_zero m _ (F.constantCoeff_eq_zero i)
 
-theorem act_comm_natCast {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} (E : FakeEllipticCurve Λ N R) (x : ↥Λ) (n : ℕ)
-    (hn : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) :
-    E.act x ≫ E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ = E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ ≫ E.act x := by
-  have hnx : ((n : ℚ) : ℍ[ℚ, a, b]) * (x : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [QuaternionAlgebra.coe_natCast, ← nsmul_eq_mul]; exact nsmul_mem x.2 n
-  have hxn : (x : ℍ[ℚ, a, b]) * ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [QuaternionAlgebra.coe_natCast, ← nsmul_eq_mul']; exact nsmul_mem x.2 n
-  have h1 := E.act_mul ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ x hnx
-  have h2 := E.act_mul x ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩ hxn
-  have h3 : (⟨((n : ℚ) : ℍ[ℚ, a, b]) * (x : ℍ[ℚ, a, b]), hnx⟩ : ↥Λ) = ⟨(x : ℍ[ℚ, a, b]) * ((n : ℚ) : ℍ[ℚ, a, b]), hxn⟩ :=
-    Subtype.ext (QuaternionAlgebra.coe_commutes _ _)
-  rw [← h1, h3, h2]
-
 theorem rpow_mem {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (r k : ℕ) :
     (((r ^ k : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
   have := hΛℤ ((r ^ k : ℕ) : ℤ); rwa [Int.cast_natCast] at this
-
-theorem act_natq_eq {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-    (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (E : FakeEllipticCurve Λ N S) (r k : ℕ) :
-    E.act ⟨(((r ^ k : ℕ) : ℚ) : ℍ[ℚ, a, b]), rpow_mem hΛℤ r k⟩ = E.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-  congr 1
 
 theorem act_pow_eq {p : ℕ} [Fact p.Prime] {B : Type} [CommRing B] (X : FormalODModule p B) (d : ℕ) :
     X.act ((p : Zp2 p) ^ d) = (((p ^ d : ℕ) : MvFormalGroup.End X.F)).toPowerSeries := by

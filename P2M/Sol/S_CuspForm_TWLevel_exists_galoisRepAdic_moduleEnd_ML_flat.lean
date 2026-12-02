@@ -110,9 +110,6 @@ noncomputable def halfPow (p n : ℕ) (hp : Odd p) :
       show (x ^ 2) ^ ((p ^ n + 1) / 2) = x
       rw [← pow_mul, pow_two_mul_half p n hp])
 
-theorem halfPow_apply (p n : ℕ) (hp : Odd p) (x : Multiplicative (ZMod (p ^ n))) :
-    halfPow p n hp x = x ^ ((p ^ n + 1) / 2) := rfl
-
 theorem inv_mul_eq_of_mul_self {G : Type*} [Group G] {g d : G} (h : g * g = d) : g⁻¹ * d = g := by
   rw [← h, inv_mul_cancel_left]
 

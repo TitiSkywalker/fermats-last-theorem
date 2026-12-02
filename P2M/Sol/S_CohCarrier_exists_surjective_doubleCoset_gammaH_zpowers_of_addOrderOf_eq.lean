@@ -37,11 +37,6 @@ theorem col_mul (a b : SL(2, ℤ)) : col (M := M) (a * b) = (red M a).1.mulVec (
   rw [col, col, Matrix.mulVec_mulVec, map_mul]
   rfl
 
-theorem col_one : col (M := M) 1 = e₁ M := by
-  rw [col, map_one]
-  show (1 : Matrix (Fin 2) (Fin 2) (ZMod M)).mulVec (e₁ M) = e₁ M
-  rw [Matrix.one_mulVec]
-
 theorem torsion_vec (v : Fin 2 → ZMod M) : M • v = 0 := by
   ext i
   simp

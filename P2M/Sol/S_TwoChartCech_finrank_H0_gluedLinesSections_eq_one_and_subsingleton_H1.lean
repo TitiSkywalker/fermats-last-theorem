@@ -123,8 +123,6 @@ noncomputable def lpos (f : k[T;T⁻¹]) : k[T;T⁻¹] := Polynomial.toLaurent (
 
 noncomputable def lneg (f : k[T;T⁻¹]) : k[T;T⁻¹] := f - lpos f
 
-theorem lpos_add_lneg (f : k[T;T⁻¹]) : lpos f + lneg f = f := add_sub_cancel (lpos f) f
-
 theorem lpos_mem_polyPart (f : k[T;T⁻¹]) : lpos f ∈ polyPart k := toLaurent_mem_polyPart _
 
 theorem lneg_mul_T_mem_invPolyPart (f : k[T;T⁻¹]) {j : ℤ} (hj : j ≤ 1) : lneg f * T j ∈ invPolyPart k := by

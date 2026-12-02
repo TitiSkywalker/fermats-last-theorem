@@ -22,11 +22,6 @@ lemma det_smul_one_add (x y : K) (g : 𝕄) :
   rw [Matrix.det_fin_two, Matrix.det_fin_two]
   simp [tr]; ring
 
-lemma sq_eq (g : 𝕄) : g * g = tr g • g - g.det • (1 : 𝕄) := by
-  rw [Matrix.det_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [tr, Matrix.mul_apply, Fin.sum_univ_two] <;> ring
-
 lemma tr_mul_comm (a b : 𝕄) : tr (a * b) = tr (b * a) := by
   simp [tr, Matrix.mul_apply, Fin.sum_univ_two]; ring
 
@@ -168,11 +163,6 @@ abbrev mat (h : H) : 𝕄 := ((ρ h : SL(2, K)) : 𝕄)
 
 lemma mat_mul (a b : H) : mat ρ (a * b) = mat ρ a * mat ρ b := by
   simp [mat, map_mul]
-
-lemma mat_one : mat ρ (1 : H) = 1 := by simp [mat]
-
-lemma mat_conj_mul (x u : H) : mat ρ (x * u * x⁻¹) * mat ρ x = mat ρ x * mat ρ u := by
-  rw [← mat_mul, ← mat_mul, show x * u * x⁻¹ * x = x * u by group]
 
 def Zsub : Subgroup H where
   carrier := {h | mat ρ h = 1 ∨ mat ρ h = -1}
@@ -341,9 +331,6 @@ section Tori2
 
 variable {H : Type} [Group H] {ρ : H →* SL(2, K)} (hρ : Function.Injective ρ)
 
-lemma mat_inv_mul (y : H) : mat ρ y⁻¹ * mat ρ y = 1 := by rw [← mat_mul, inv_mul_cancel, mat_one]
-lemma mat_mul_inv (y : H) : mat ρ y * mat ρ y⁻¹ = 1 := by rw [← mat_mul, mul_inv_cancel, mat_one]
-
 include hρ in
 
 lemma comm_of_mem_Zsub {ζ : H} (hζ : ζ ∈ Zsub ρ) (h : H) : ζ * h = h * ζ := by
@@ -378,85 +365,14 @@ def IsConjSub (M M' : Subgroup H) : Prop := ∃ s : H, ∀ g : H, g ∈ M' ↔ s
 
 lemma IsConjSub.refl (M : Subgroup H) : IsConjSub M M := ⟨1, fun g => by simp⟩
 
-lemma IsConjSub.symm {M M' : Subgroup H} (h : IsConjSub M M') : IsConjSub M' M := by
-  obtain ⟨s, hs⟩ := h
-  refine ⟨s⁻¹, fun g => ?_⟩
-  rw [hs, inv_inv, show s⁻¹ * (s * g * s⁻¹) * s = g by group]
-
-lemma IsConjSub.trans {M M' M'' : Subgroup H} (h : IsConjSub M M') (h' : IsConjSub M' M'') :
-    IsConjSub M M'' := by
-  obtain ⟨s, hs⟩ := h
-  obtain ⟨t, ht⟩ := h'
-  refine ⟨t * s, fun g => ?_⟩
-  rw [ht, hs, show s⁻¹ * (t⁻¹ * g * t) * s = (t * s)⁻¹ * g * (t * s) by group]
-
 lemma isConjSub_torus_conj (h s : H) : IsConjSub (torus h) (torus (s * h * s⁻¹)) :=
   ⟨s, fun g => mem_torus_conj_iff s h g⟩
-
-lemma IsConjSub.card_eq {M M' : Subgroup H} (h : IsConjSub M M') : Nat.card M = Nat.card M' := by
-  obtain ⟨s, hs⟩ := h
-  refine Nat.card_congr
-    { toFun := fun m => ⟨s * m * s⁻¹, (hs _).mpr (by rw [show s⁻¹ * (s * m * s⁻¹) * s = m by group]; exact m.2)⟩
-      invFun := fun m' => ⟨s⁻¹ * m' * s, (hs _).mp m'.2⟩
-      left_inv := fun m => Subtype.ext (by simp only; group)
-      right_inv := fun m' => Subtype.ext (by simp only; group) }
-
-lemma IsConjSub.normalizer {M M' : Subgroup H} (h : IsConjSub M M') :
-    IsConjSub (Subgroup.normalizer (M : Set H)) (Subgroup.normalizer (M' : Set H)) := by
-  obtain ⟨s, hs⟩ := h
-  refine ⟨s, fun n => ?_⟩
-  rw [Subgroup.mem_normalizer_iff, Subgroup.mem_normalizer_iff]
-  constructor
-  · intro hn g
-    have := hn (s * g * s⁻¹)
-    rw [hs, hs, show s⁻¹ * (s * g * s⁻¹) * s = g by group] at this
-    rw [this, show s⁻¹ * (n * (s * g * s⁻¹) * n⁻¹) * s = s⁻¹ * n * s * g * (s⁻¹ * n * s)⁻¹ by group]
-  · intro hn g
-    rw [hs, hs, hn (s⁻¹ * g * s),
-      show s⁻¹ * n * s * (s⁻¹ * g * s) * (s⁻¹ * n * s)⁻¹ = s⁻¹ * (n * g * n⁻¹) * s by group]
 
 variable (ρ)
 
 def classSet (M : Subgroup H) : Set H := {x | x ∉ Zsub ρ ∧ IsConjSub M (torus x)}
 
 variable {ρ}
-
-lemma mem_classSet_iff (M : Subgroup H) (x : H) :
-    x ∈ classSet ρ M ↔ x ∉ Zsub ρ ∧ IsConjSub M (torus x) := Iff.rfl
-
-lemma classSet_eq_of_mem {M M' : Subgroup H} {x : H} (hx : x ∈ classSet ρ M)
-    (hx' : x ∈ classSet ρ M') : classSet ρ M = classSet ρ M' := by
-  have hMM' : IsConjSub M M' := hx.2.trans hx'.2.symm
-  ext y
-  rw [mem_classSet_iff, mem_classSet_iff]
-  exact ⟨fun h => ⟨h.1, hMM'.symm.trans h.2⟩, fun h => ⟨h.1, hMM'.trans h.2⟩⟩
-
-include hρ in
-lemma not_mem_Zsub_of_isSS {x : H} (hx : IsSS ρ x) : x ∉ Zsub ρ := by
-  intro h
-  apply hx
-  rcases h with e | e <;> rw [e]
-  · rw [tr_one]; norm_num
-  · rw [tr_neg, tr_one]; norm_num
-
-include hρ in
-lemma self_mem_classSet {x : H} (hx : IsSS ρ x) : x ∈ classSet ρ (torus x) :=
-  ⟨not_mem_Zsub_of_isSS hρ hx, IsConjSub.refl _⟩
-
-include hρ in
-
-lemma isSS_of_mem_classSet {h : H} (hh : IsSS ρ h) {x : H} (hx : x ∈ classSet ρ (torus h)) :
-    IsSS ρ x := by
-  obtain ⟨hxZ, s, hs⟩ := hx
-
-  have h1 : s * h * s⁻¹ ∈ torus x := (hs _).mpr (by
-    rw [show s⁻¹ * (s * h * s⁻¹) * s = h by group]; exact self_mem_torus h)
-  have hss : IsSS ρ (s * h * s⁻¹) := by
-    change (tr (mat ρ (s * h * s⁻¹))) ^ 2 ≠ 4
-    rw [mat_mul, mat_mul, tr_conj (mat_inv_mul s)]; exact hh
-  have h2 : x ∈ torus (s * h * s⁻¹) := by
-    rw [mem_torus_iff]; exact ((mem_torus_iff x _).mp h1).symm
-  exact isSS_of_mem_torus hρ hss h2 hxZ
 
 include hρ in
 

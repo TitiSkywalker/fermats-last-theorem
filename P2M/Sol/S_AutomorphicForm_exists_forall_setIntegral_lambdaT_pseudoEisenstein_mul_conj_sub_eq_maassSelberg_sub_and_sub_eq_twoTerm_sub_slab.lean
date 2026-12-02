@@ -79,10 +79,6 @@ theorem secondCountableTopology_ideles : SecondCountableTopology (𝔸)ˣ := by
 theorem measurable_ideleNorm : Measurable (ideleNorm F) :=
   (NumberField.TateGlobal.continuous_ideleNorm F).measurable
 
-theorem principalIdeles_eq :
-    M4aHerbrand.principalIdeles (𝓞 F) F
-      = (Units.map (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F)).range := rfl
-
 theorem continuous_diagOne : Continuous (NumberField.AdelicLevel.diagOne : (𝔸)ˣ → AdelicGL2 (𝓞 F) F) := by
   have hvec : ∀ (f : (𝔸)ˣ → 𝔸), Continuous f → Continuous fun a : (𝔸)ˣ => (![f a, 1] : Fin 2 → 𝔸) := by
     intro f hf
@@ -254,19 +250,6 @@ theorem measurable_radial (R R' : ℝ) (W : ℂ) : Measurable (radial R R' W) :=
   unfold radial
   refine Measurable.mul (measurable_const.indicator measurableSet_Ioc) ?_
   exact (Complex.measurable_ofReal).pow_const W
-
-theorem norm_radial_le (R R' : ℝ) (W : ℂ) (r : ℝ) :
-    ‖radial R R' W r‖ ≤ (Set.Ioc (Real.exp R) (Real.exp R')).indicator (fun _ => (1 : ℝ)) r
-      * max (Real.exp R ^ W.re) (Real.exp R' ^ W.re) := by
-  unfold radial
-  by_cases hr : r ∈ Set.Ioc (Real.exp R) (Real.exp R')
-  · rw [Set.indicator_of_mem hr, Set.indicator_of_mem hr, one_mul, one_mul]
-    have hr0 : 0 < r := (Real.exp_pos R).trans hr.1
-    rw [Complex.norm_cpow_eq_rpow_re_of_pos hr0]
-    rcases le_total 0 W.re with hW | hW
-    · exact le_max_of_le_right (Real.rpow_le_rpow hr0.le hr.2 hW)
-    · exact le_max_of_le_left (Real.rpow_le_rpow_of_nonpos (Real.exp_pos R) hr.1.le hW)
-  · rw [Set.indicator_of_notMem hr, Set.indicator_of_notMem hr, zero_mul, zero_mul, norm_zero]
 
 theorem integral_radial (R R' : ℝ) (hRR' : R ≤ R') (W : ℂ) (hW : W ≠ 0) :
     ∫ r in Set.Ioi (0 : ℝ), ((r : ℝ) : ℂ)⁻¹ * radial R R' W r

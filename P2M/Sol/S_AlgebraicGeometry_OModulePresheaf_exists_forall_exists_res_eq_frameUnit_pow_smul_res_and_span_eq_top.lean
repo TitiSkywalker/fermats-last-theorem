@@ -118,15 +118,6 @@ theorem exists_numer (hq : F.IsQuasicoherent) (j i : Fin (N + 1)) (x : F.obj (pu
   rw [F.res_res, res_smul', res_res_eq_self F e.ge e.le x, restrictFun_restrictFun, map_pow] at h2
   exact h2
 
-theorem exists_torsion (hq : F.IsQuasicoherent) (j i : Fin (N + 1)) (y : F.obj (pullbackChart φ j))
-    (hy : F.res (pullbackOverlap_le_left φ j i) y = 0) :
-    ∃ n : ℕ, frameUnit φ j i ^ n • y = 0 := by
-  have e := basicOpen_frameUnit φ j i
-  refine (hq (Uaff φ j) (frameUnit φ j i)).2 y ?_
-  have : F.res (X.basicOpen_le (frameUnit φ j i)) y = F.res e.le (F.res (pullbackOverlap_le_left φ j i) y) := by
-    rw [F.res_res]
-  rw [this, hy, map_zero]
-
 omit [IsAffineHom φ] in
 
 theorem inf_le_O (j j' i : Fin (N + 1)) : pullbackOverlap φ j j' ⊓ pullbackOverlap φ j i ≤ pullbackOverlap φ j j' :=

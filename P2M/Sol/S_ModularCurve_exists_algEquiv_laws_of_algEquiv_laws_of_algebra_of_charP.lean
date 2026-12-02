@@ -44,8 +44,6 @@ noncomputable def constAlgHom : K →ₐ[κ] LaurentSeries K :=
       show HahnSeries.C (algebraMap κ K c) = algebraMap κ (LaurentSeries K) c
       rw [algebraMap_laurent] }
 
-theorem constAlgHom_apply (b : K) : constAlgHom κ K b = HahnSeries.C b := rfl
-
 theorem linearDisjoint_range : (ι κ K).range.LinearDisjoint (constAlgHom κ K).range := by
   classical
   let b := Module.Basis.ofVectorSpace κ K

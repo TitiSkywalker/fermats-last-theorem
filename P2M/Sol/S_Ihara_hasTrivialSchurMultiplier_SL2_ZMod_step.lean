@@ -218,14 +218,6 @@ theorem pow_eq_one_of_stem (π : E →* G) (hπ : Function.Surjective π)
   intro w hw
   exact (hT (comap_le_commutator_of_stem π hπ hcomm K hK hQ hw)).2
 
-theorem ker_pow_eq_one_of_stem (π : E →* G) (hπ : Function.Surjective π)
-    (hcen : π.ker ≤ center E) (hcomm : π.ker ≤ commutator E) (K : Subgroup G) [K.Normal]
-    (hK : K ≤ commutator G) (hQ : HasTrivialSchurMultiplier (G ⧸ K))
-    (hKab : ∀ x ∈ K, ∀ y ∈ K, x * y = y * x) {q : ℕ} (hq : Odd q) (hKq : ∀ k ∈ K, k ^ q = 1) :
-    ∀ c ∈ π.ker, c ^ q = 1 := fun c hc =>
-  pow_eq_one_of_stem π hπ hcen hcomm K hK hQ hKab hq hKq c
-    (by rw [mem_comap, MonoidHom.mem_ker.mp hc]; exact one_mem K)
-
 theorem ker_eq_bot_of_stem_of_layer (π : E →* G) (hπ : Function.Surjective π)
     (hcen : π.ker ≤ center E) (hcomm : π.ker ≤ commutator E) (K L : Subgroup G) [K.Normal]
     [L.Normal] (hK : K ≤ commutator G) (hQ : HasTrivialSchurMultiplier (G ⧸ K)) {q : ℕ}
@@ -354,55 +346,7 @@ section UnitOfOrder
 
 variable (q : ℕ) (n : ℕ)
 
-theorem exists_units_orderOf_eq_sub_one (hq : q.Prime) (hq2 : q ≠ 2) (hn : n ≠ 0) :
-    ∃ ζ : (ZMod (q ^ n))ˣ, orderOf ζ = q - 1 := by
-  haveI : Fact q.Prime := ⟨hq⟩
-  haveI : IsCyclic (ZMod (q ^ n))ˣ := ZMod.isCyclic_units_of_prime_pow q hq hq2 n
-  obtain ⟨g, hg⟩ := IsCyclic.exists_generator (α := (ZMod (q ^ n))ˣ)
-  have hcard : Nat.card (ZMod (q ^ n))ˣ = q ^ (n - 1) * (q - 1) := by
-    rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient,
-      Nat.totient_prime_pow hq (Nat.pos_of_ne_zero hn)]
-  have hgord : orderOf g = q ^ (n - 1) * (q - 1) := by
-    rw [orderOf_eq_card_of_forall_mem_zpowers hg, hcard]
-  refine ⟨g ^ q ^ (n - 1), ?_⟩
-  rw [orderOf_pow, hgord, Nat.gcd_eq_right ⟨q - 1, rfl⟩,
-    Nat.mul_div_cancel_left _ (pow_pos hq.pos _)]
-
 variable {q n}
-
-def diagTorusGen (ζ : (ZMod (q ^ n))ˣ) : SL(2, ZMod (q ^ n)) :=
-  ⟨!![(ζ : ZMod (q ^ n)), 0; 0, ((ζ⁻¹ : (ZMod (q ^ n))ˣ) : ZMod (q ^ n))], by
-    rw [Matrix.det_fin_two_of]
-    simp⟩
-
-theorem diagTorusGen_pow_coe (ζ : (ZMod (q ^ n))ˣ) (k : ℕ) :
-    ((diagTorusGen ζ ^ k : SL(2, ZMod (q ^ n))) : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n)))
-      = !![((ζ ^ k : (ZMod (q ^ n))ˣ) : ZMod (q ^ n)), 0;
-           0, (((ζ ^ k)⁻¹ : (ZMod (q ^ n))ˣ) : ZMod (q ^ n))] := by
-  induction k with
-  | zero => simp [Matrix.one_fin_two]
-  | succ m ih =>
-    rw [pow_succ, sl2coeT_mul, ih, diagTorusGen, Matrix.mul_fin_two]
-    push_cast [pow_succ, _root_.mul_inv_rev]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [mul_comm]
-
-theorem orderOf_diagTorusGen (ζ : (ZMod (q ^ n))ˣ) :
-    orderOf (diagTorusGen ζ) = orderOf ζ := by
-  apply orderOf_eq_orderOf_iff.mpr
-  intro k
-  constructor
-  · intro hk
-    have := congrArg (fun M : SL(2, ZMod (q ^ n)) =>
-      (M : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n))) 0 0) hk
-    simp only [diagTorusGen_pow_coe] at this
-    have h00 : ((ζ ^ k : (ZMod (q ^ n))ˣ) : ZMod (q ^ n)) = 1 := by
-      simpa [Matrix.one_fin_two] using this
-    exact Units.ext h00
-  · intro hk
-    apply Subtype.ext
-    rw [diagTorusGen_pow_coe, hk]
-    simp [Matrix.one_fin_two]
 
 end UnitOfOrder
 
@@ -423,87 +367,11 @@ theorem one_add_smul_pow (m : ℕ) (x : R) (A : Matrix (Fin 2) (Fin 2) R) :
       mul_smul_comm, smul_add, smul_smul]
     module
 
-theorem pow_prime_level_succ {q n : ℕ} {m : ℕ} (hm : m ≠ 0)
-    (A : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n))) :
-    ∃ B : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n)),
-      (1 + ((q : ZMod (q ^ n)) ^ m) • A) ^ q = 1 + ((q : ZMod (q ^ n)) ^ (m + 1)) • B := by
-  obtain ⟨B, hB⟩ := one_add_smul_pow q ((q : ZMod (q ^ n)) ^ m) A
-  refine ⟨A + ((q : ZMod (q ^ n)) ^ (m - 1)) • B, ?_⟩
-  rw [hB]
-  obtain ⟨l, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hm
-  have h1 : ((q : ℕ) : ZMod (q ^ n)) * (q : ZMod (q ^ n)) ^ (l + 1)
-      = (q : ZMod (q ^ n)) ^ (l + 1 + 1) := by
-    ring
-  have h2 : ((q : ZMod (q ^ n)) ^ (l + 1)) ^ 2
-      = (q : ZMod (q ^ n)) ^ (l + 1 + 1) * (q : ZMod (q ^ n)) ^ l := by
-    rw [← pow_mul, ← pow_add]
-    congr 1
-    omega
-  rw [h1, h2, add_assoc, mul_smul, ← smul_add, Nat.succ_sub_one]
-
-theorem congKernel_pow_card_eq_one {q n : ℕ} (hn : n ≠ 0)
-    (M : SL(2, ZMod (q ^ n))) (A : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n)))
-    (hM : (M : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n))) = 1 + (q : ZMod (q ^ n)) • A) :
-    M ^ q ^ (n - 1) = 1 := by
-
-  suffices h : ∀ e : ℕ, ∃ B : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n)),
-      ((M ^ q ^ e : SL(2, ZMod (q ^ n))) : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n)))
-        = 1 + ((q : ZMod (q ^ n)) ^ (e + 1)) • B by
-    obtain ⟨B, hB⟩ := h (n - 1)
-    have hlevel : (q : ZMod (q ^ n)) ^ (n - 1 + 1) = 0 := by
-      rw [Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hn)]
-      rw [← Nat.cast_pow, ZMod.natCast_self]
-    apply Subtype.ext
-    rw [hB, hlevel, zero_smul, add_zero, sl2coeT_one]
-  intro e
-  induction e with
-  | zero =>
-    exact ⟨A, by rw [pow_zero, pow_one, hM, pow_one]⟩
-  | succ f ih =>
-    obtain ⟨B, hB⟩ := ih
-    obtain ⟨B', hB'⟩ := pow_prime_level_succ (n := n) (q := q) (Nat.succ_ne_zero f) B
-    refine ⟨B', ?_⟩
-    rw [pow_succ, pow_mul, sl2coeT_pow, hB, hB']
-
 end CongruenceKernelExponent
 
 section LiftAndPower
 
 variable {q n : ℕ}
-
-def slReduceToBase (q n : ℕ) (hn : n ≠ 0) :
-    SL(2, ZMod (q ^ n)) →* SL(2, ZMod q) :=
-  SpecialLinearGroup.map (ZMod.castHom (dvd_pow_self q hn) (ZMod q))
-
-theorem orderOf_pow_card_eq_of_reduction (hq : q.Prime) (hn : n ≠ 0)
-    (M : SL(2, ZMod (q ^ n)))
-    (hred : orderOf (slReduceToBase q n hn M) = q + 1)
-    (hker : ∀ P : SL(2, ZMod (q ^ n)), slReduceToBase q n hn P = 1 →
-      ∃ A, (P : Matrix (Fin 2) (Fin 2) (ZMod (q ^ n))) = 1 + (q : ZMod (q ^ n)) • A) :
-    orderOf (M ^ q ^ (n - 1)) = q + 1 := by
-  haveI : NeZero q := ⟨hq.ne_zero⟩
-
-  have hNpow : (M ^ q ^ (n - 1)) ^ (q + 1) = 1 := by
-    rw [← pow_mul, mul_comm, pow_mul]
-    have hMk : slReduceToBase q n hn (M ^ (q + 1)) = 1 := by
-      rw [map_pow, ← hred, pow_orderOf_eq_one]
-    obtain ⟨A, hA⟩ := hker _ hMk
-    exact congKernel_pow_card_eq_one hn _ A hA
-
-  have hdvd1 : orderOf (M ^ q ^ (n - 1)) ∣ q + 1 := orderOf_dvd_of_pow_eq_one hNpow
-  have hdvd2 : (q + 1) ∣ orderOf (M ^ q ^ (n - 1)) := by
-    have hmap : orderOf (slReduceToBase q n hn (M ^ q ^ (n - 1)))
-        ∣ orderOf (M ^ q ^ (n - 1)) := orderOf_map_dvd (slReduceToBase q n hn) (M ^ q ^ (n - 1))
-    have hredN : orderOf (slReduceToBase q n hn (M ^ q ^ (n - 1))) = q + 1 := by
-      rw [map_pow, orderOf_pow, hred]
-      have hgcd : (q + 1).gcd (q ^ (n - 1)) = 1 := by
-        have : (q + 1).Coprime q := by
-          rw [add_comm]
-          exact Nat.coprime_add_self_left.mpr (Nat.gcd_one_left q)
-        exact Nat.Coprime.pow_right _ this
-      rw [hgcd, Nat.div_one]
-    rwa [hredN] at hmap
-  exact Nat.dvd_antisymm hdvd1 hdvd2
 
 end LiftAndPower
 
@@ -950,16 +818,6 @@ theorem congFilt_commutator_le (a b : ℕ) :
   rw [Subgroup.commutator_le]
   intro g hg h hh
   exact commutator_mem_congFilt_add q m hg hh
-
-theorem congFilt_commutative {a : ℕ} (ha : m ≤ a + a) :
-    ∀ g ∈ congFilt q m a, ∀ h ∈ congFilt q m a, g * h = h * g := by
-  intro g hg h hh
-  have hc : g * h * g⁻¹ * h⁻¹ ∈ congFilt q m (a + a) :=
-    commutator_mem_congFilt_add q m hg hh
-  have h1 : g * h * g⁻¹ * h⁻¹ = 1 :=
-    Subgroup.mem_bot.mp ((congFilt_of_self_le q m ha).symm ▸ hc)
-  have h2 : g * h = g * h * g⁻¹ * h⁻¹ * (h * g) := by group
-  rw [h2, h1, one_mul]
 
 theorem pow_q_of_one_add_smul_sub_two (hq : q.Prime) (hq2 : q ≠ 2) (hm : 3 ≤ m)
     (A : Matrix (Fin 2) (Fin 2) (ZMod (q ^ m))) :

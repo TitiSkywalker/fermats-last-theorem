@@ -72,10 +72,6 @@ private def _root_.AlgebraicGeometry.Scheme.Hom.complRange {C X : Scheme.{u}} (i
 
 end Scheme.Hom
 p2m_export "AlgebraicGeometry" "Scheme.Hom.complRange"
-p2m_open_scoped "AlgebraicGeometry.Scheme AlgebraicGeometry.Scheme.Hom" in
-lemma Scheme.Hom.mem_complRange_iff {C X : Scheme.{u}} (i : C ⟶ X) [IsClosedImmersion i] (z : X) :
-    z ∈ i.complRange ↔ z ∉ Set.range i.base := Iff.rfl
-
 section TwoGlued
 
 variable {k : Type u} [Field k] {X C₁ C₂ : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k))

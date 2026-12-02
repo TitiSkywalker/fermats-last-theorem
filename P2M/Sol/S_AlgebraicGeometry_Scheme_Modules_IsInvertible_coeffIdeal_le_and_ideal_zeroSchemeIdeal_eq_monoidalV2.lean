@@ -24,8 +24,6 @@ variable {X : Scheme.{u}} {M : X.Modules} (s : 𝟙_ X.Modules ⟶ M) (U : X.Ope
 def sAt (V : (U : Scheme.{u}).Opens) : Γ(M, U.ι ''ᵁ V) :=
   s.app (U.ι ''ᵁ V) (toUnitSection (U.ι ''ᵁ V) 1)
 
-lemma sAt_top : sAt s U ⊤ = restrictSection s U := rfl
-
 lemma unit_map_one {W W' : X.Opens} (i : W' ⟶ W) :
     (𝟙_ X.Modules).presheaf.map i.op (toUnitSection W 1) = toUnitSection W' 1 :=
   ofUnitSection_injective W' (by rw [ofUnitSection_map]; exact map_one _)
@@ -117,15 +115,6 @@ lemma coord_smul_gen (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules) (
   change τ.inv.app V (τ.hom.app V m) = m at h3
   rw [h3] at h2
   exact h2.symm
-
-variable {U} in
-
-lemma cf_eq_mul (τ : M.restrict U.ι ≅ 𝟙_ (U : Scheme.{u}).Modules)
-    (φ : M.restrict U.ι ⟶ 𝟙_ (U : Scheme.{u}).Modules) (V : (U : Scheme.{u}).Opens) :
-    cf s φ V = cf s τ.hom V * coord φ V (gen τ V) := by
-  unfold cf
-  conv_lhs => rw [← coord_smul_gen τ V (sAt s U V)]
-  exact coord_smul φ V _ _
 
 variable {U}
 

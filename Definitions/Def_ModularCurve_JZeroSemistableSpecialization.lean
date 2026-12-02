@@ -50,10 +50,6 @@ def smulInvariants {G : Type*} [Group G] (I : Subgroup G) (M : Type*) [AddCommGr
   add_mem' := fun {x y} hx hy σ hσ => by rw [smul_add, hx σ hσ, hy σ hσ]
   neg_mem' := fun {x} hx σ hσ => by rw [smul_neg, hx σ hσ]
 
-theorem mem_smulInvariants {G : Type*} [Group G] {I : Subgroup G} {M : Type*} [AddCommGroup M]
-    [DistribMulAction G M] {x : M} : x ∈ smulInvariants I M ↔ ∀ σ ∈ I, σ • x = x :=
-  Iff.rfl
-
 end Generic
 
 section Inertia

@@ -87,10 +87,6 @@ p2m_export "P2MMultO" "not_isUnit_of_valuation_lt_one"
 variable (ℓ : ℕ) [Fact ℓ.Prime] (hA : ((ℓ : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits)
 include hA
 
-omit hA in
-theorem natCast_fixed (n : ℕ) : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, σ ∈ A.decompositionSubgroup ℚ →
-    σ ((n : ℕ) : AlgebraicClosure ℚ) = n := fun σ _ => map_natCast σ n
-
 omit [Fact ℓ.Prime] in
 theorem not_isUnit_ell : ¬ IsUnit ((ℓ : ℕ) : decDVR A) := by
   apply not_isUnit_of_valuation_lt_one
@@ -232,12 +228,7 @@ def mkO (x : ℚ̄) (hxA : x ∈ A) (hfix : ∀ σ : Gal, σ ∈ A.decomposition
 @[scoped simp] theorem coe_mkO (x : ℚ̄) (hxA : x ∈ A) (hfix : ∀ σ : Gal, σ ∈ A.decompositionSubgroup ℚ → σ x = x) :
     ((mkO x hxA hfix : decRing A) : ℚ̄) = x := rfl
 
-theorem coe_memA (x : decRing A) : (x : ℚ̄) ∈ A := (mem_decRing_iff.mp x.2).1
-
 theorem coe_mem_decField (x : decRing A) : (x : ℚ̄) ∈ decField A := (mem_decRing_iff.mp x.2).2
-
-theorem coe_fixed (x : decRing A) (σ : Gal) (hσ : σ ∈ A.decompositionSubgroup ℚ) : σ (x : ℚ̄) = x :=
-  mem_decField_iff.mp (coe_mem_decField A x) σ hσ
 
 private theorem _root_.P2MMultOR.mem_or_inv_mem {x : ℚ̄} (hx : x ∈ decField A) : x ∈ decRing A ∨ x⁻¹ ∈ decRing A := by
   rcases A.mem_or_inv_mem x with h | h
@@ -291,8 +282,6 @@ scoped instance instAlgebraField : Algebra (decRing A) (decField A) :=
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl } : decRing A →+* decField A)).toAlgebra
-
-theorem algebraMap_field_coe (x : decRing A) : ((algebraMap (decRing A) (decField A) x : decField A) : ℚ̄) = x := rfl
 
 scoped instance instTowerField : IsScalarTower (decRing A) (decField A) ℚ̄ :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl

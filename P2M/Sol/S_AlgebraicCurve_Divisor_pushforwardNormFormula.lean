@@ -92,53 +92,6 @@ private theorem _root_.AlgebraicCurve.Place.aeval_mem {Q : Polynomial F} {x : F'
 
 p2m_export "AlgebraicCurve.Place" "aeval_mem"
 
-theorem exists_coeff_ord_ne_zero {f : F'} (hf : f ≠ 0) (hford : w.ord f ≠ 0) :
-    ∃ i < (minpoly F f).natDegree, (minpoly F f).coeff i ≠ 0 ∧
-      w.ord (algebraMap F F' ((minpoly F f).coeff i)) ≠ 0 := by
-  by_contra hcon
-  push Not at hcon
-  set P := minpoly F f with hPdef
-  have hint : IsIntegral F f := Algebra.IsIntegral.isIntegral f
-  have hmonic : P.Monic := minpoly.monic hint
-  have hdeg : 0 < P.natDegree := minpoly.natDegree_pos hint
-  have hc0 : P.coeff 0 ≠ 0 := minpoly.coeff_zero_ne_zero hint hf
-
-  have hcoeff : ∀ i, algebraMap F F' (P.coeff i) ∈ w.toValuationSubring := by
-    intro i
-    rcases lt_trichotomy i P.natDegree with hi | hi | hi
-    · rcases eq_or_ne (P.coeff i) 0 with h0 | h0
-      · simp [h0]
-      · exact w.mem_of_ord_nonneg (by simpa using h0) (by have := hcon i hi h0; omega)
-    · subst hi
-      simp [hmonic.coeff_natDegree]
-    · simp [Polynomial.coeff_eq_zero_of_natDegree_lt hi]
-
-  have hfmem : f ∈ w.toValuationSubring := by
-    refine w.mem_of_eval_monic_eq_zero (P := P.map (algebraMap F F')) (hmonic.map _)
-      (fun i => by simpa using hcoeff i) ?_
-    rw [Polynomial.eval_map, ← Polynomial.aeval_def, hPdef, minpoly.aeval]
-
-  have hfpos : 0 < w.ord f := lt_of_le_of_ne (w.ord_nonneg_of_mem hfmem) (Ne.symm hford)
-
-  have hkey : algebraMap F F' (P.coeff 0) = -(f * Polynomial.aeval f P.divX) := by
-    have hsplit : Polynomial.aeval f (Polynomial.X * P.divX + Polynomial.C (P.coeff 0))
-        = (0 : F') := by rw [P.X_mul_divX_add]; exact minpoly.aeval F f
-    rw [map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C] at hsplit
-    linear_combination hsplit
-  have hcof_mem : Polynomial.aeval f P.divX ∈ w.toValuationSubring :=
-    w.aeval_mem (fun i => by rw [Polynomial.coeff_divX]; exact hcoeff (i + 1)) hfmem
-  have hcof_ne : Polynomial.aeval f P.divX ≠ 0 := by
-    intro h
-    rw [h, mul_zero, neg_zero] at hkey
-    exact hc0 (by simpa using hkey)
-
-  have hpos0 : 0 < w.ord (algebraMap F F' (P.coeff 0)) := by
-    rw [hkey, w.ord_neg, w.ord_mul hf hcof_ne]
-    have := w.ord_nonneg_of_mem hcof_mem
-    omega
-  have := hcon 0 hdeg hc0
-  omega
-
 end SupportTransfer
 
 section Chart
@@ -239,81 +192,12 @@ theorem toValuationSubring_eq_of_forall_mem
   (ValuationSubring.eq_of_le_of_ne_top _
     (valuationSubringAtPrime_centerHeightOneSpectrum_le w hw) w.ne_top').symm
 
-theorem finite_setOf_forall_mem_and_ord_pos {r₀ : R} (hr₀ : r₀ ≠ 0) :
-    {w : Place K F | (∀ r : R, algebraMap R F r ∈ w.toValuationSubring) ∧
-      0 < w.ord (algebraMap R F r₀)}.Finite := by
-  have hfin : {p : HeightOneSpectrum R | p.asIdeal ∣ Ideal.span {r₀}}.Finite :=
-    Ideal.finite_factors (by simpa [Ideal.span_singleton_eq_bot] using hr₀)
-  rw [← Set.finite_coe_iff]
-  haveI := hfin.to_subtype
-  refine Finite.of_injective
-    (fun w => (⟨centerHeightOneSpectrum R w.1 w.2.1, ?_⟩ :
-      {p : HeightOneSpectrum R | p.asIdeal ∣ Ideal.span {r₀}})) ?_
-  · rw [Set.mem_setOf_eq, centerHeightOneSpectrum_asIdeal, Ideal.dvd_span_singleton]
-    exact (mem_center_iff_ord_pos w.1 w.2.1 hr₀).mpr w.2.2
-  · intro w w' h
-    have hcenter : centerHeightOneSpectrum R w.1 w.2.1
-        = centerHeightOneSpectrum R w'.1 w'.2.1 := congrArg Subtype.val h
-    refine Subtype.ext (Place.ext ?_)
-    rw [toValuationSubring_eq_of_forall_mem w.1 w.2.1,
-      toValuationSubring_eq_of_forall_mem w'.1 w'.2.1, hcenter]
-
 end Chart
 
 section FiberFiniteness
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
   [Algebra F F'] [IsScalarTower K F F'] [FiniteDimensional F F'] [Algebra.IsSeparable F F']
-
-theorem finite_setOf_restrict_eq (v : Place K F) :
-    {w : Place K F' | w.restrict F = v}.Finite := by
-  classical
-
-  letI : Algebra v.toValuationSubring F' :=
-    ((algebraMap F F').comp (algebraMap v.toValuationSubring F)).toAlgebra
-  haveI : IsScalarTower v.toValuationSubring F F' :=
-    IsScalarTower.of_algebraMap_eq fun _ => rfl
-  haveI : IsDedekindDomain (integralClosure v.toValuationSubring F') :=
-    integralClosure.isDedekindDomain v.toValuationSubring F F'
-  haveI : IsFractionRing (integralClosure v.toValuationSubring F') F' :=
-    integralClosure.isFractionRing_of_finite_extension (A := v.toValuationSubring) F F'
-
-  obtain ⟨π, hπ0, hπpos⟩ := v.exists_ord_pos
-  have hπmem : π ∈ v.toValuationSubring := v.mem_of_ord_nonneg hπ0 hπpos.le
-  set C := integralClosure v.toValuationSubring F' with hC
-  set π' : C := algebraMap v.toValuationSubring C ⟨π, hπmem⟩ with hπ'
-  have hπ'F : algebraMap C F' π' = algebraMap F F' π := by
-    rw [hπ', ← IsScalarTower.algebraMap_apply, IsScalarTower.algebraMap_apply
-      v.toValuationSubring F F']
-    rfl
-  have hπ'0 : π' ≠ 0 := by
-    intro h
-    apply hπ0
-    have : algebraMap C F' π' = 0 := by rw [h, map_zero]
-    rw [hπ'F] at this
-    simpa using this
-
-  refine Set.Finite.subset (finite_setOf_forall_mem_and_ord_pos (R := C) hπ'0) ?_
-  rintro w (hw : w.restrict F = v)
-
-  have hOv : ∀ g : F, g ∈ v.toValuationSubring → algebraMap F F' g ∈ w.toValuationSubring := by
-    intro g hg
-    rw [← hw] at hg
-    exact hg
-  refine ⟨?_, ?_⟩
-  ·
-    intro c
-    obtain ⟨Q, hQmonic, hQeval⟩ := c.2
-    have : algebraMap C F' c = (c : F') := rfl
-    rw [this]
-    refine w.mem_of_eval_monic_eq_zero (P := Q.map (algebraMap v.toValuationSubring F'))
-      (hQmonic.map _) (fun i => ?_) (by rw [Polynomial.eval_map]; exact hQeval)
-    rw [Polynomial.coeff_map, IsScalarTower.algebraMap_apply v.toValuationSubring F F']
-    exact hOv _ (Q.coeff i).2
-  ·
-    rw [hπ'F, w.ord_restrict π, hw]
-    have hepos : 0 < w.ramificationIndex F := w.ramificationIndex_pos
-    positivity
 
 end FiberFiniteness
 
@@ -770,15 +654,6 @@ def residueFieldEquivQuotientCenter (hw : w.restrict F = v) :
   (Ideal.quotEquivOfEq (ker_residueOfCenter hw).symm).trans
     ((residueOfCenter hw).quotientKerEquivOfSurjective (surjective_residueOfCenter hw))
 
-theorem residueFieldEquivQuotientCenter_mk (hw : w.restrict F = v)
-    (c : integralClosureAt F' v) :
-    residueFieldEquivQuotientCenter hw (Ideal.Quotient.mk _ c) = residueOfCenter hw c := by
-  show ((residueOfCenter hw).quotientKerEquivOfSurjective (surjective_residueOfCenter hw))
-    ((Ideal.quotEquivOfEq (ker_residueOfCenter hw).symm) (Ideal.Quotient.mk _ c))
-      = residueOfCenter hw c
-  rw [Ideal.quotEquivOfEq_mk]
-  exact RingHom.quotientKerEquivOfSurjective_apply_mk _ c
-
 def placeCongrEquiv {u u' : Place K F} (h : u = u') :
     u.toValuationSubring ≃+* u'.toValuationSubring where
   toFun x := ⟨x.1, h ▸ x.2⟩
@@ -795,14 +670,6 @@ theorem coe_placeCongrEquiv {u u' : Place K F} (h : u = u') (x : u.toValuationSu
 def restrictResidueFieldEquiv (hw : w.restrict F = v) :
     (w.restrict F).ResidueField ≃+* IsLocalRing.ResidueField v.toValuationSubring :=
   IsLocalRing.ResidueField.mapEquiv (placeCongrEquiv hw)
-
-omit [FiniteDimensional F F'] in
-theorem restrictResidueFieldEquiv_residue (hw : w.restrict F = v)
-    (a : (w.restrict F).toValuationSubring) :
-    restrictResidueFieldEquiv hw (IsLocalRing.residue _ a)
-      = IsLocalRing.residue _ (placeCongrEquiv hw a) := by
-  simp only [restrictResidueFieldEquiv, IsLocalRing.ResidueField.mapEquiv_apply,
-    IsLocalRing.ResidueField.map_residue, RingEquiv.coe_toRingHom]
 
 theorem inertiaDeg_eq_inertiaDeg_fiberCenter (hw : w.restrict F = v) :
     w.inertiaDeg F =
@@ -1223,20 +1090,6 @@ theorem pushforwardNormFormula_infra [HasPrincipalDivisors K F'] :
     _ = ∑ w ∈ v.fiber F', (w.inertiaDeg F : ℤ) * w.ord f := by
           refine Finset.sum_congr rfl fun w hw => ?_
           rw [if_pos (Place.mem_fiber.mp hw), hD w, mul_comm]
-
-variable (F) in
-
-theorem pushforward_div [HasPrincipalDivisors K F'] {f : F'} (hf : f ≠ 0)
-    {D : Divisor K F'} (hD : ∀ w, D w = w.ord f)
-    {E : Divisor K F} (hE : ∀ v, E v = v.ord (Algebra.norm F f)) :
-    pushforward F D = E :=
-  pushforward_eq_of_normFormula pushforwardNormFormula_infra hf hD hE
-
-variable (F) in
-
-theorem isPrincipal_pushforward_infra [HasPrincipalDivisors K F'] {D : Divisor K F'}
-    (hD : IsPrincipal D) : IsPrincipal (pushforward F D) :=
-  isPrincipal_pushforward_of_normFormula pushforwardNormFormula_infra hD
 
 end Divisor
 p2m_reactivate "P2MW.S_AlgebraicCurve_Divisor_pushforwardNormFormula.AlgebraicCurve.Place P2MW.S_AlgebraicCurve_Divisor_pushforwardNormFormula.AlgebraicCurve"

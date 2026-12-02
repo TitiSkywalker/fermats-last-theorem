@@ -13,14 +13,6 @@ namespace Exhaust
 
 variable {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
 
-noncomputable def compHom {T T' : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (t' : T' ⟶ Spec (CommRingCat.of S))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') :
-    letI := L.pointGroup t; letI := L.pointGroup t'; SchemeHomOver t f →* SchemeHomOver t' f :=
-  letI := L.pointGroup t; letI := L.pointGroup t'
-  { toFun := schemeHomOverComp ψ hψ
-    map_one' := L.one_natural t t' ψ hψ
-    map_mul' := fun x y => L.mul_natural t t' ψ hψ x y }
-
 theorem nsmul_eq_pow {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ) (x : SchemeHomOver t f) :
     L.nsmul t n x = (letI := L.pointGroup t; x ^ n) := by
   letI := L.pointGroup t

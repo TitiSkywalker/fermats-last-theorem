@@ -64,11 +64,6 @@ abbrev HeckeAlgebra := heckeSubmodule U R₀
 
 variable {U R₀}
 
-theorem mem_heckeSubmodule_iff {f : G → R₀} :
-    f ∈ heckeSubmodule U R₀ ↔ IsHeckeFun (U := U) f := Iff.rfl
-
-theorem isHeckeFun (f : HeckeAlgebra U R₀) : IsHeckeFun (U := U) (f : G → R₀) := f.2
-
 theorem apply_left_mul (f : HeckeAlgebra U R₀) {u : G} (hu : u ∈ U) (x : G) :
     (f : G → R₀) (u * x) = (f : G → R₀) x := f.2.left_inv u hu x
 

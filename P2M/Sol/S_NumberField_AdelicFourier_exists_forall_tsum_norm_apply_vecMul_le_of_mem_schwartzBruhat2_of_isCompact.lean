@@ -59,8 +59,6 @@ def sndHom (F : Type) [Field F] [NumberField F] :
     AdeleRing (𝓞 F) F →+* FiniteAdeleRing (𝓞 F) F :=
   RingHom.snd (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F)
 
-theorem fstHom_apply (x : AdeleRing (𝓞 F) F) : fstHom F x = x.1 := rfl
-
 theorem sndHom_apply (x : AdeleRing (𝓞 F) F) : sndHom F x = x.2 := rfl
 
 def archHom (F : Type) [Field F] [NumberField F] : AdeleRing (𝓞 F) F →+* mixedSpace F :=
@@ -102,9 +100,6 @@ theorem archRow_zero (X A B : mixedSpace F) (ξ : Fin 2 → F) :
 omit [NumberField F] in
 theorem archRow_one (X A B : mixedSpace F) (ξ : Fin 2 → F) :
     archRow X A B ξ 1 = B * (mixedEmbedding F (ξ 0) * X + mixedEmbedding F (ξ 1)) := rfl
-
-theorem finRow_zero (xf : FiniteAdeleRing (𝓞 F) F) (ξ : Fin 2 → F) :
-    finRow xf ξ 0 = algebraMap F (FiniteAdeleRing (𝓞 F) F) (ξ 0) := rfl
 
 theorem finRow_one (xf : FiniteAdeleRing (𝓞 F) F) (ξ : Fin 2 → F) :
     finRow xf ξ 1 = algebraMap F (FiniteAdeleRing (𝓞 F) F) (ξ 0) * xf
@@ -160,10 +155,6 @@ theorem norm_vecMul_le (u : Fin 2 → mixedSpace F) (M : Matrix (Fin 2) (Fin 2) 
 def entryBound (m : AdelicGL2 (𝓞 F) F) : ℝ :=
   ∑ i, ∑ j, ∑ w : InfinitePlace F,
     ‖(((m⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).1 w‖
-
-theorem entryBound_nonneg (m : AdelicGL2 (𝓞 F) F) : 0 ≤ entryBound m := by
-  unfold entryBound
-  positivity
 
 theorem continuous_entryBound : Continuous (entryBound (F := F)) := by
   unfold entryBound
@@ -331,12 +322,6 @@ theorem finite_confinement (hf : (Fin 2 → FiniteAdeleRing (𝓞 F) F) → ℂ)
 
 def rhsN (N : ℕ) (α β : ℝ) : ℝ :=
   (1 + α⁻¹ ^ 2) * (1 + β⁻¹ ^ 2) * (min 1 (α⁻¹ ^ N) + min 1 (β⁻¹ ^ N))
-
-theorem rhsN_nonneg (N : ℕ) {α β : ℝ} (hα : 0 < α) (hβ : 0 < β) : 0 ≤ rhsN N α β := by
-  unfold rhsN
-  have h1 : 0 ≤ min 1 (α⁻¹ ^ N) := le_min zero_le_one (by positivity)
-  have h2 : 0 ≤ min 1 (β⁻¹ ^ N) := le_min zero_le_one (by positivity)
-  positivity
 
 theorem tensor_apply_rowVec (g : SchwartzMap (Fin 2 → mixedSpace F) ℂ)
     (hf : (Fin 2 → FiniteAdeleRing (𝓞 F) F) → ℂ) (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F))

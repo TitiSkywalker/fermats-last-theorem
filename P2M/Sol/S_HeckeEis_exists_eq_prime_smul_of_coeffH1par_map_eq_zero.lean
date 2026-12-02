@@ -24,10 +24,6 @@ open scoped MatrixGroups
 
 variable {R R' : Type*} [CommRing R] [CommRing R']
 
-theorem binarySubst_eq_bind₁ (S : Type*) [CommRing S] (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial (Fin 2) S) :
-    binarySubst S M P = bind₁ (fun j => ∑ i : Fin 2, C ((M i j : ℤ) : S) * X i) P := by
-  rw [binarySubst, aeval_eq_bind₁]
-
 theorem map_binarySubst_int (φ : ℤ →+* R) (M : Matrix (Fin 2) (Fin 2) ℤ) (P : MvPolynomial (Fin 2) ℤ) :
     MvPolynomial.map φ (binarySubst ℤ M P) = binarySubst R M (MvPolynomial.map φ P) := by
   have key : (MvPolynomial.map φ).comp (binarySubst ℤ M : MvPolynomial (Fin 2) ℤ →ₐ[ℤ] MvPolynomial (Fin 2) ℤ).toRingHom
@@ -147,17 +143,6 @@ theorem pushForm_comp_mem_coeffParabolicCocycles {z : Γ → ↥(BinaryForm R n)
     (fun g => pushForm f n (z g)) ∈ coeffParabolicCocycles ((binaryFormRepSL R' n).comp Γ.subtype) :=
   ⟨pushForm_comp_mem_coeffCocycles f n hz.1, isParabolicCocycle_pushForm_comp f n hz.2⟩
 
-theorem pushForm_comp_mem_coeffCoboundaries {z : Γ → ↥(BinaryForm R n)}
-    (hz : z ∈ coeffCoboundaries ((binaryFormRepSL R n).comp Γ.subtype)) :
-    (fun g => pushForm f n (z g)) ∈ coeffCoboundaries ((binaryFormRepSL R' n).comp Γ.subtype) := by
-  obtain ⟨v, hv⟩ := (mem_coeffCoboundaries_iff _ _).mp hz
-  rw [mem_coeffCoboundaries_iff]
-  refine ⟨pushForm f n v, funext fun g => ?_⟩
-  have h := congrFun hv g
-  change binaryFormRepSL R n (g : SL(2, ℤ)) v - v = z g at h
-  show binaryFormRepSL R' n (g : SL(2, ℤ)) (pushForm f n v) - pushForm f n v = pushForm f n (z g)
-  rw [← h, pushForm_sub, pushForm_binaryFormRepSL]
-
 def pushPar : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))
     →+ ↥(coeffParabolicCocycles ((binaryFormRepSL R' n).comp Γ.subtype)) where
   toFun z := ⟨fun g => pushForm f n (z.1 g), pushForm_comp_mem_coeffParabolicCocycles f n z.2⟩
@@ -173,48 +158,11 @@ def pushPar : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype)
 @[scoped simp] theorem pushPar_apply_coe (z : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))) (g : Γ) :
     (((pushPar f n z).1 g : ↥(BinaryForm R' n)) : MvPolynomial (Fin 2) R') = pushCoeff f (z.1 g) := rfl
 
-theorem pushPar_apply_val (z : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))) (g : Γ) :
-    (pushPar f n z).1 g = pushForm f n (z.1 g) := rfl
-
 theorem mk_eq_mk_iff {S : Type*} [CommRing S] (a b : ↥(coeffParabolicCocycles ((binaryFormRepSL S n).comp Γ.subtype))) :
     coeffH1parMk _ a = coeffH1parMk _ b ↔
       ((a - b : ↥(coeffParabolicCocycles ((binaryFormRepSL S n).comp Γ.subtype))).1
         ∈ coeffCoboundaries ((binaryFormRepSL S n).comp Γ.subtype)) := by
   rw [← sub_eq_zero, ← map_sub, coeffH1parMk_eq_zero_iff]
-
-theorem pushPar_sub (a b : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))) :
-    pushPar f n (a - b) = pushPar f n a - pushPar f n b :=
-  map_sub (pushPar f n) a b
-
-theorem mk_pushPar_congr {a b : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))}
-    (h : coeffH1parMk _ a = coeffH1parMk _ b) :
-    coeffH1parMk _ (pushPar f n a) = coeffH1parMk _ (pushPar f n b) := by
-  rw [mk_eq_mk_iff] at h ⊢
-  rw [← pushPar_sub]
-  exact pushForm_comp_mem_coeffCoboundaries f n h
-
-def pushH1par : coeffH1par ((binaryFormRepSL R n).comp Γ.subtype) →+ coeffH1par ((binaryFormRepSL R' n).comp Γ.subtype) where
-  toFun x := coeffH1parMk _ (pushPar f n (Function.surjInv (coeffH1parMk_surjective _) x))
-  map_zero' := by
-    have h0 : coeffH1parMk _ (Function.surjInv (coeffH1parMk_surjective ((binaryFormRepSL R n).comp Γ.subtype)) 0)
-        = coeffH1parMk _ (0 : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))) := by
-      rw [Function.surjInv_eq (coeffH1parMk_surjective _), map_zero]
-    show coeffH1parMk _ (pushPar f n (Function.surjInv (coeffH1parMk_surjective _) 0)) = 0
-    rw [mk_pushPar_congr f n h0, map_zero, map_zero]
-  map_add' x y := by
-    have hxy : coeffH1parMk _ (Function.surjInv (coeffH1parMk_surjective ((binaryFormRepSL R n).comp Γ.subtype)) (x + y))
-        = coeffH1parMk _ (Function.surjInv (coeffH1parMk_surjective ((binaryFormRepSL R n).comp Γ.subtype)) x
-            + Function.surjInv (coeffH1parMk_surjective ((binaryFormRepSL R n).comp Γ.subtype)) y) := by
-      rw [map_add, Function.surjInv_eq (coeffH1parMk_surjective _), Function.surjInv_eq (coeffH1parMk_surjective _),
-        Function.surjInv_eq (coeffH1parMk_surjective _)]
-    show coeffH1parMk _ (pushPar f n (Function.surjInv (coeffH1parMk_surjective _) (x + y))) = _
-    rw [mk_pushPar_congr f n hxy, map_add, map_add]
-
-theorem pushH1par_mk (z : ↥(coeffParabolicCocycles ((binaryFormRepSL R n).comp Γ.subtype))) :
-    pushH1par f n (coeffH1parMk _ z) = coeffH1parMk _ (pushPar f n z) := by
-  show coeffH1parMk _ (pushPar f n (Function.surjInv (coeffH1parMk_surjective _) (coeffH1parMk _ z))) = _
-  apply mk_pushPar_congr
-  exact Function.surjInv_eq (coeffH1parMk_surjective _) _
 
 end Cocycles
 
@@ -247,39 +195,6 @@ theorem coeffCocycles_apply_inv {ρ : Representation K G V} {z : G → V} (hz : 
   rw [inv_mul_cancel, coeffCocycles_apply_one hz] at h
 
   exact eq_neg_of_add_eq_zero_left h.symm
-
-theorem mem_of_mem_coeffCocycles_of_closure_eq_top {ρ : Representation K G V} {z : G → V} (hz : z ∈ coeffCocycles ρ)
-    (M : AddSubgroup V) (hM : ∀ (g : G) (v : V), v ∈ M → ρ g v ∈ M) {s : Set G} (hs : Subgroup.closure s = ⊤)
-    (h : ∀ g ∈ s, z g ∈ M) (g : G) : z g ∈ M := by
-  let H : Subgroup G :=
-    { carrier := {g | z g ∈ M}
-      one_mem' := by
-        show z 1 ∈ M
-        rw [coeffCocycles_apply_one hz]; exact M.zero_mem
-      mul_mem' := by
-        intro a b ha hb
-        show z (a * b) ∈ M
-        rw [hz a b]
-        exact M.add_mem ha (hM a _ hb)
-      inv_mem' := by
-        intro a ha
-        show z a⁻¹ ∈ M
-        rw [coeffCocycles_apply_inv hz]
-        exact M.neg_mem (hM _ _ ha) }
-  have hle : (⊤ : Subgroup G) ≤ H := by
-    rw [← hs, Subgroup.closure_le]
-    exact h
-  exact hle (Subgroup.mem_top g)
-
-theorem coeffCocycles_eq_of_eqOn {ρ : Representation K G V} {z z' : G → V} (hz : z ∈ coeffCocycles ρ) (hz' : z' ∈ coeffCocycles ρ)
-    {s : Set G} (hs : Subgroup.closure s = ⊤) (h : ∀ g ∈ s, z g = z' g) : z = z' := by
-  have hd : z - z' ∈ coeffCocycles ρ := Submodule.sub_mem _ hz hz'
-  funext g
-  have := mem_of_mem_coeffCocycles_of_closure_eq_top hd ⊥ (fun g v hv => by
-    rw [AddSubgroup.mem_bot] at hv ⊢; rw [hv, map_zero]) hs (fun g hg => by
-    rw [AddSubgroup.mem_bot, Pi.sub_apply, h g hg, sub_self]) g
-  rw [AddSubgroup.mem_bot, Pi.sub_apply] at this
-  exact sub_eq_zero.mp this
 
 end HeckeEis.GenAux
 p2m_reactivate "P2MW.S_HeckeEis_exists_eq_prime_smul_of_coeffH1par_map_eq_zero.HeckeEis P2MW.S_HeckeEis_exists_eq_prime_smul_of_coeffH1par_map_eq_zero.HeckeEis.CoeffMapAux"
@@ -316,9 +231,6 @@ scoped instance instGroupFG_Gamma0 (N : ℕ) [NeZero N] : Group.FG (Gamma0 N) :=
   haveI : (Gamma0 N).FiniteIndex := Subgroup.finiteIndex_of_le (Gamma_le_Gamma0 N)
   haveI : Group.FG SL(2, ℤ) := ⟨⟨{ModularGroup.S, ModularGroup.T}, by simpa using SpecialLinearGroup.SL2Z_generators⟩⟩
   exact Subgroup.fg_of_index_ne_zero _
-
-theorem conj_T_zpow_eq (δ : SL(2, ℤ)) (h : ℤ) : δ * ModularGroup.T ^ h * δ⁻¹ = MulAut.conj δ (ModularGroup.T ^ h) := by
-  rw [MulAut.conj_apply]
 
 theorem conj_T_zpow_add (δ : SL(2, ℤ)) (x y : ℤ) :
     δ * ModularGroup.T ^ (x + y) * δ⁻¹ = (δ * ModularGroup.T ^ x * δ⁻¹) * (δ * ModularGroup.T ^ y * δ⁻¹) := by
@@ -524,9 +436,6 @@ theorem aux_cocycle {V : Type*} [AddCommGroup V] (f : V →+ V) (p : ℤ) (hinj 
   have : p • (a - (b + f c)) = 0 := by
     rw [zsmul_sub, zsmul_add, ← map_zsmul, ← ha, ← hb, ← hc, h, sub_self]
   exact sub_eq_zero.mp (hinj _ this)
-
-theorem aux_range {V : Type*} [AddCommGroup V] (f : V →+ V) (p : ℤ) (x w A : V) (hA : A = p • x) (hw : f w - w = A) :
-    p • x = f w - w := by rw [hw, hA]
 
 theorem mem_range_conj_iff {K : Type*} [CommRing K] {V : Type*} [AddCommGroup V] [Module K V]
     (ρ : Representation K SL(2, ℤ) V) (δ u : SL(2, ℤ)) (x : V) :

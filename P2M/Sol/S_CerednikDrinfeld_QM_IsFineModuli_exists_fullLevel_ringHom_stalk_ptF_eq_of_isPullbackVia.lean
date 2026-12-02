@@ -16,28 +16,6 @@ open CategoryTheory AlgebraicGeometry NeronModelInfra GoodReductionJacobian Quat
 
 namespace P2mWs2Ta
 
-theorem ringHom_padicInt_ext_of_isNilpotent {q : ℕ} [Fact q.Prime] {A : Type} [CommRing A]
-    (hq : IsNilpotent ((q : ℕ) : A)) (φ ψ : ℤ_[q] →+* A) : φ = ψ := by
-  have key : ∀ (n : ℕ) (x : ℤ_[q]), φ x - ψ x ∈ (Ideal.span {((q : ℕ) : A)}) ^ n := by
-    intro n
-    induction n with
-    | zero => intro x; rw [pow_zero, Ideal.one_eq_top]; trivial
-    | succ n ih =>
-      intro x
-      have hx : x - (PadicInt.zmodRepr x : ℤ_[q]) ∈ Ideal.span {(q : ℤ_[q])} := by
-        rw [← PadicInt.maximalIdeal_eq_span_p]; exact PadicInt.sub_zmodRepr_mem x
-      obtain ⟨r, hr⟩ := Ideal.mem_span_singleton'.mp hx
-      have hx' : x = (PadicInt.zmodRepr x : ℤ_[q]) + r * (q : ℤ_[q]) := by rw [hr]; ring
-      have h1 : φ x - ψ x = ((q : ℕ) : A) * (φ r - ψ r) := by
-        rw [hx', map_add, map_add, map_mul, map_mul, map_natCast, map_natCast, map_natCast, map_natCast]; ring
-      rw [h1, pow_succ']
-      exact Ideal.mul_mem_mul (Ideal.subset_span rfl) (ih r)
-  obtain ⟨N, hN⟩ := hq
-  ext x
-  have := key N x
-  rw [Ideal.span_singleton_pow, hN, Ideal.span_singleton_eq_bot.mpr rfl, Ideal.mem_bot] at this
-  exact sub_eq_zero.mp this
-
 end P2mWs2Ta
 
 theorem solution

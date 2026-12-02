@@ -33,11 +33,6 @@ theorem nrd_mul (x y : ℍ[ℚ, a, b]) : nrd (x * y) = nrd x * nrd y := by
   simp only [QuaternionAlgebra.nrd_mk, QuaternionAlgebra.mk_mul_mk]
   ring
 
-theorem nrd_smul (c : ℚ) (x : ℍ[ℚ, a, b]) : nrd (c • x) = c ^ 2 * nrd x := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp only [QuaternionAlgebra.nrd_mk, QuaternionAlgebra.smul_mk, smul_eq_mul]
-  ring
-
 theorem pow_smul_pow_smul (r : ℕ) (m n : ℕ) (x : ℍ[ℚ, a, b]) :
     ((r ^ m : ℕ) : ℚ) • (((r ^ n : ℕ) : ℚ) • x) = ((r ^ (m + n) : ℕ) : ℚ) • x := by
   rw [smul_smul]; congr 1; push_cast; ring

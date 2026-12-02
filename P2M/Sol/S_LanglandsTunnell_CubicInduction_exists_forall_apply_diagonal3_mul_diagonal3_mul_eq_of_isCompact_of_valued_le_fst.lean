@@ -267,30 +267,6 @@ section Topology
 
 variable {F : Type*} [Field F] [TopologicalSpace F] [IsTopologicalRing F]
 
-theorem continuous_transvection (i j : Fin 3) : Continuous fun c : F => Matrix.transvection i j c := by
-  refine continuous_matrix fun a b => ?_
-  simp only [Matrix.transvection, Matrix.add_apply, Matrix.single_apply]
-  split_ifs
-  · exact continuous_const.add continuous_id
-  · exact continuous_const.add continuous_const
-
-theorem continuous_tv (i j : Fin 3) (h : i ≠ j) : Continuous fun c : F => tv i j h c :=
-  Units.continuous_iff.mpr
-    ⟨continuous_transvection i j, (continuous_transvection i j).comp continuous_neg⟩
-
-theorem continuous_word : Continuous fun p : Fin 6 → F => word p := by
-  unfold word
-  refine Continuous.mul (Continuous.mul (Continuous.mul (Continuous.mul (Continuous.mul ?_ ?_) ?_) ?_) ?_) ?_
-  · exact (continuous_tv 0 2 (by decide)).comp (continuous_apply 0)
-  · exact (continuous_tv 1 2 (by decide)).comp (continuous_apply 1)
-  · exact (continuous_tv 2 0 (by decide)).comp (continuous_apply 2)
-  · exact (continuous_tv 2 1 (by decide)).comp (continuous_apply 3)
-  · exact (continuous_tv 0 1 (by decide)).comp (continuous_apply 4)
-  · exact (continuous_tv 1 0 (by decide)).comp (continuous_apply 5)
-
-theorem continuous_word_inv : Continuous fun p : Fin 6 → F => (word p)⁻¹ :=
-  continuous_word.inv
-
 end Topology
 
 end IwasawaGL3

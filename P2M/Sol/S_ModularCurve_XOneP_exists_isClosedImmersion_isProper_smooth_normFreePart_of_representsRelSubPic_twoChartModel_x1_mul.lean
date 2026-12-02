@@ -1087,25 +1087,6 @@ theorem inter_closedPoints_nonempty_of_isConstructible {X : Type*} [TopologicalS
     · exact (ihx h).mono (Set.inter_subset_inter_left _ Set.subset_union_left)
     · exact (ihy h).mono (Set.inter_subset_inter_left _ Set.subset_union_right)
 
-theorem surjective_of_closedPoints_subset_range {X Y : Scheme} (f : X ⟶ Y)
-    [LocallyOfFinitePresentation f] [QuasiCompact f] [JacobsonSpace ↥Y]
-    (h : closedPoints ↥Y ⊆ Set.range ⇑f) : Function.Surjective ⇑f := by
-  have himg : IsLocallyConstructible (Set.range ⇑f) := by
-    rw [← Set.image_univ]
-    exact f.isLocallyConstructible_image IsLocallyConstructible.univ
-  intro y
-  by_contra hy
-  obtain ⟨U, hyU, hUopen, hUc⟩ := himg y
-
-  haveI : JacobsonSpace ↥U := JacobsonSpace.of_isOpenEmbedding hUopen.isOpenEmbedding_subtypeVal
-  have hc : IsConstructible ((Subtype.val : ↥U → ↥Y) ⁻¹' Set.range ⇑f)ᶜ := hUc.compl
-  have hne : (((Subtype.val : ↥U → ↥Y) ⁻¹' Set.range ⇑f)ᶜ).Nonempty := ⟨⟨y, mem_of_mem_nhds hyU⟩, fun hh => hy hh⟩
-  obtain ⟨z, hz1, hz2⟩ := inter_closedPoints_nonempty_of_isConstructible hc hne
-  have hz3 : (z : ↥Y) ∈ closedPoints ↥Y := by
-    rw [← hUopen.isOpenEmbedding_subtypeVal.preimage_closedPoints] at hz2
-    exact hz2
-  exact hz1 (h hz3)
-
 theorem iUnion_range_eq_univ_of_closedPoints_subset {ι : Type*} [Finite ι] {Y : Scheme} [JacobsonSpace ↥Y]
     (X : ι → Scheme) (f : ∀ i, X i ⟶ Y) [∀ i, LocallyOfFinitePresentation (f i)] [∀ i, QuasiCompact (f i)]
     (h : closedPoints ↥Y ⊆ ⋃ i, Set.range ⇑(f i)) : (⋃ i, Set.range ⇑(f i)) = Set.univ := by
@@ -1924,17 +1905,6 @@ theorem F8e_isProper_openSubgroup_of_schemeNsmul_factors
   exact hP
 
 section
-
-theorem isProper_of_isProper_pullback_snd_of_field
-    {κ : Type u} [Field κ] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of κ))
-    (K : Type u) [Field K] [Algebra κ K]
-    [IsProper (pullback.snd f (Spec.map (CommRingCat.ofHom (algebraMap κ K))))] :
-    IsProper f := by
-  haveI := AlgebraicGeometry.IsProper.descendsAlong_surjective_inf_flat_inf_quasiCompact.{u}
-  exact MorphismProperty.of_pullback_snd_of_descendsAlong (P := @IsProper)
-    (Q := @Surjective ⊓ @Flat ⊓ @QuasiCompact)
-    (g := Spec.map (CommRingCat.ofHom (algebraMap κ K)))
-    ⟨⟨inferInstance, inferInstance⟩, inferInstance⟩ inferInstance
 
 theorem isProper_of_isPullback_of_field
     {κ : Type u} [Field κ] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of κ))

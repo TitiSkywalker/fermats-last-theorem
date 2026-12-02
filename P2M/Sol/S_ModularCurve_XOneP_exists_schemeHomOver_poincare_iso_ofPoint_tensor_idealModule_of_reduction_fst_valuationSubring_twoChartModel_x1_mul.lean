@@ -86,20 +86,6 @@ noncomputable section
 
 namespace L0aSKit
 
-theorem mul_val_congr {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (ht : t₁ = t₂)
-    (x₁ y₁ : SchemeHomOver t₁ f) (x₂ y₂ : SchemeHomOver t₂ f) (hx : x₁.1 = x₂.1) (hy : y₁.1 = y₂.1) :
-    (L.mul t₁ x₁ y₁).1 = (L.mul t₂ x₂ y₂).1 := by
-  subst ht
-  obtain rfl : x₁ = x₂ := Subtype.ext hx
-  obtain rfl : y₁ = y₂ := Subtype.ext hy
-  rfl
-
-def monoidalCancel {C : Type*} [Category C] [MonoidalCategory C] {M M' N N' : C}
-    (eN : N ⊗ N' ≅ 𝟙_ C) (e : M ⊗ N ≅ M' ⊗ N) : M ≅ M' :=
-  (ρ_ M).symm ≪≫ (whiskerLeftIso M eN.symm) ≪≫ (α_ M N N').symm ≪≫ (whiskerRightIso e N') ≪≫ α_ M' N N' ≪≫
-    whiskerLeftIso M' eN ≪≫ ρ_ M'
-
 section foldr
 variable {X : Scheme.{u}} {ι : Type*}
 

@@ -85,9 +85,6 @@ def eisSet : Set V := {x | ∃ (g : GL2 q) (w : V), x = ρ g (uniSum ρ w)}
 
 def eis : Submodule K V := Submodule.span K (eisSet ρ)
 
-theorem uniSum_mem_eis (w : V) : uniSum ρ w ∈ eis ρ :=
-  Submodule.subset_span ⟨1, w, by simp⟩
-
 theorem rho_uniSum_mem_eis (g : GL2 q) (w : V) : ρ g (uniSum ρ w) ∈ eis ρ :=
   Submodule.subset_span ⟨g, w, rfl⟩
 

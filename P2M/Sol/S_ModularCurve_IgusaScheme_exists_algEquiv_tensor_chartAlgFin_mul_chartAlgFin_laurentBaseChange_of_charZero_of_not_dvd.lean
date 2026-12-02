@@ -44,9 +44,6 @@ noncomputable abbrev genericChart (M p : ℕ) [NeZero M] :
   AlgebraicCurve.TwoChartIntegralModel.chartAlg ↥(GaloisRep.ratLocalizedAt p) ↥(ModularCurve.modularFunctionFieldFull M)
     ({ModularCurve.IgusaScheme.jFull M} : Set ↥(ModularCurve.modularFunctionFieldFull M))
 
-theorem mem_genericChart_iff (M p : ℕ) [NeZero M] [Fact p.Prime] (f : ↥(ModularCurve.modularFunctionFieldFull M)) :
-    f ∈ genericChart M p ↔ f ∈ ModularCurve.IgusaScheme.chartAlgFin M p := Iff.rfl
-
 noncomputable def bridge (M p : ℕ) [NeZero M] [Fact p.Prime] :
     ↥(ModularCurve.IgusaScheme.chartAlgFin M p) ≃ₐ[↥(GaloisRep.ratLocalizedAt p)] ↥(genericChart M p) where
   toFun b := ⟨b.1, b.2⟩
@@ -56,9 +53,6 @@ noncomputable def bridge (M p : ℕ) [NeZero M] [Fact p.Prime] :
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
   commutes' _ := rfl
-
-theorem coe_bridge (M p : ℕ) [NeZero M] [Fact p.Prime] (b : ↥(ModularCurve.IgusaScheme.chartAlgFin M p)) :
-    ((bridge M p b : ↥(genericChart M p)) : ↥(ModularCurve.modularFunctionFieldFull M)) = b := rfl
 
 end ModularCurve.IgusaGenericBridge
 

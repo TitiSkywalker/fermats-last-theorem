@@ -240,8 +240,6 @@ def contrA (ψ : L →ₗ[K] K) : L ⊗[K] A →ₗ[A] A where
           Algebra.smul_def, Algebra.smul_def, mul_left_comm]
     | add x y hx hy => rw [smul_add, map_add, map_add, hx, hy, smul_add]
 
-theorem contrA_apply (ψ : L →ₗ[K] K) (t : L ⊗[K] A) : contrA K L A ψ t = contrK K L A ψ t := rfl
-
 def GA (G : (V) →ₗ[K] (ι → K)) (Y : MA) : ι → A :=
   fun i => ∑ j : Fin 2, ∑ k : Fin 2,
     contrK K L A ((LinearMap.proj i) ∘ₗ G ∘ₗ (Matrix.singleLinearMap K j k)) (Y j k)

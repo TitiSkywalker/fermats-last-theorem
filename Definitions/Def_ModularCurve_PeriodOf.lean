@@ -85,22 +85,6 @@ theorem periodMapOf_def (f : CuspForm Γ 2) {F : ℍ → ℂ} (hF : HasEquivaria
   have h : ∃ F : ℍ → ℂ, HasEquivariantPrimitiveOf Γ f F := ⟨F, hF⟩
   exact ⟨h.choose, h.choose_spec, dif_pos h⟩
 
-theorem periodAlongOf_gamma0 (N : ℕ) (τ₀ τ₁ : ℍ) :
-    periodAlongOf (CongruenceSubgroup.Gamma0 N) τ₀ τ₁ = periodAlong N τ₀ τ₁ := rfl
-
-theorem periodOf_gamma0 (N : ℕ) (γ : CongruenceSubgroup.Gamma0 N) :
-    periodOf (CongruenceSubgroup.Gamma0 N) γ = period N γ := rfl
-
-theorem periodLatticeOf_gamma0 (N : ℕ) :
-    periodLatticeOf (CongruenceSubgroup.Gamma0 N) = periodLattice N := rfl
-
-theorem hasEquivariantPrimitiveOf_gamma0_iff (N : ℕ) (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2)
-    (F : ℍ → ℂ) : HasEquivariantPrimitiveOf (CongruenceSubgroup.Gamma0 N) f F ↔
-      HasEquivariantPrimitive N f F := Iff.rfl
-
-theorem periodMapOf_gamma0 (N : ℕ) (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2) :
-    periodMapOf (CongruenceSubgroup.Gamma0 N) f = periodMap N f := rfl
-
 end Period
 
 end ModularCurve
@@ -108,24 +92,6 @@ end ModularCurve
 namespace CuspForm
 
 variable (Γ : Subgroup SL(2, ℤ)) {k : ℤ}
-
-def peterssonIntegrandOf (f g : CuspForm Γ k) (τ : UpperHalfPlane) : ℂ :=
-  ∑ᶠ q : SL(2, ℤ) ⧸ Γ,
-    UpperHalfPlane.petersson k (⇑f ∣[k] (q.out⁻¹ : SL(2, ℤ))) (⇑g ∣[k] (q.out⁻¹ : SL(2, ℤ))) τ
-
-def peterssonOf (f g : CuspForm Γ k) : ℂ :=
-  MeasureTheory.integral (MeasureTheory.volume.restrict ModularGroup.fd) (peterssonIntegrandOf Γ f g)
-
-theorem peterssonOf_def (f g : CuspForm Γ k) :
-    peterssonOf Γ f g =
-      MeasureTheory.integral (MeasureTheory.volume.restrict ModularGroup.fd)
-        (peterssonIntegrandOf Γ f g) := rfl
-
-theorem peterssonIntegrandOf_gamma0 {N : ℕ} (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
-    peterssonIntegrandOf (CongruenceSubgroup.Gamma0 N) f g = peterssonIntegrand f g := rfl
-
-theorem peterssonOf_gamma0 {N : ℕ} (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
-    peterssonOf (CongruenceSubgroup.Gamma0 N) f g = petersson f g := rfl
 
 end CuspForm
 

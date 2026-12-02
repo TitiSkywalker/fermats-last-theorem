@@ -99,10 +99,6 @@ lemma d_toCochain (x : (OModulePresheaf.unit q).obj ⊤) :
   rw [Fin.sum_univ_two]
   simp
 
-lemma range_toCochain_le : LinearMap.range (toCochain q K) ≤ (OModulePresheaf.unit q).H0 K := by
-  rintro _ ⟨x, rfl⟩
-  exact d_toCochain q K x
-
 lemma toCochain_injective : Function.Injective (toCochain q K) := by
   intro x y hxy
   refine P.sheaf.eq_of_locally_eq' (fun i => K.inter (vtx K i)) ⊤ (fun i => homOfLE le_top)

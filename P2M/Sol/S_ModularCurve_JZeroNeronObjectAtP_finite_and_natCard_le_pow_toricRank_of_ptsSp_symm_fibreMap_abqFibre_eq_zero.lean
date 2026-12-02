@@ -264,59 +264,6 @@ theorem Q_out_nsmul {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (a : T 
 
 end Q
 
-theorem main
-    {R R' R'' : Type u} [CommRing R] [CommRing R'] [CommRing R'']
-    (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)) (ι' : Spec (CommRingCat.of R'') ⟶ Spec (CommRingCat.of R'))
-    {X X' : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)} {f' : X' ⟶ Spec (CommRingCat.of R)}
-    (G : RelativeGroupLaw R f) (G' : RelativeGroupLaw R f') (φ : Fin 2 → SchemeHomOver f f')
-    (hφ : ∀ i, RelativeGroupLaw.IsHom G G' (φ i)) (m : ℕ) :
-    letI L' := RelativeGroupLaw.kerPairLaw (G.baseChange ι) (G'.baseChange ι)
-      (fun i => NeronSpecialFibreInfra.fibreRestrictAlong ι f' f (φ i))
-      (fun i => RelativeGroupLaw.IsHom.fibreRestrictAlong ι (hφ i))
-    letI L'' := RelativeGroupLaw.kerPairLaw (G.baseChange (ι' ≫ ι)) (G'.baseChange (ι' ≫ ι))
-      (fun i => NeronSpecialFibreInfra.fibreRestrictAlong (ι' ≫ ι) f' f (φ i))
-      (fun i => RelativeGroupLaw.IsHom.fibreRestrictAlong (ι' ≫ ι) (hφ i))
-    ∃ π : L''.schemeKer m ⟶ L'.schemeKer m, IsPullback π (L''.schemeKerStr m) (L'.schemeKerStr m) ι' := by
-
-  have e0 : (𝟙 _ ≫ (Lbc G G' φ hφ (ι' ≫ ι)).schemeKerStr m) ≫ ι' ≫ ι =
-      ((Lbc G G' φ hφ (ι' ≫ ι)).schemeKerStr m ≫ ι') ≫ ι := by simp only [Category.id_comp, Category.assoc]
-  let x0 := reb e0 (Q_out G G' φ hφ (ι' ≫ ι) m _ (𝟙 _) rfl)
-  have hx01 : ∀ i, NeronModelInfra.schemeHomOverComp x0 (φ i) = G'.one _ := fun i => by
-    rw [comp_reb, Q_out_comp, reb_one]
-  have hx02 : G.nsmul _ m x0 = G.one _ := by
-    rw [nsmul_reb, Q_out_nsmul, reb_one]
-  let π := Q_mk G G' φ hφ ι m ((Lbc G G' φ hφ (ι' ≫ ι)).schemeKerStr m ≫ ι') x0 hx01 hx02
-  have hπX : π ≫ pullback.fst _ _ ≫ kerPairι _ _ ≫ pullback.fst f ι =
-      pullback.fst _ _ ≫ kerPairι _ _ ≫ pullback.fst f (ι' ≫ ι) := by
-    rw [Q_mk_X, reb_coe, Q_out_coe, Category.id_comp]
-  have comm : π ≫ (Lbc G G' φ hφ ι).schemeKerStr m = (Lbc G G' φ hφ (ι' ≫ ι)).schemeKerStr m ≫ ι' :=
-    Q_mk_str _ _ _ _ _ _ _ _ _ _
-
-  have hl : ∀ s : PullbackCone ((Lbc G G' φ hφ ι).schemeKerStr m) ι',
-      (s.fst ≫ (Lbc G G' φ hφ ι).schemeKerStr m) ≫ ι = s.snd ≫ ι' ≫ ι := fun s => by
-    rw [s.condition, Category.assoc]
-  let xl := fun s : PullbackCone ((Lbc G G' φ hφ ι).schemeKerStr m) ι' =>
-    reb (hl s) (Q_out G G' φ hφ ι m _ s.fst rfl)
-  have hxl1 : ∀ s i, NeronModelInfra.schemeHomOverComp (xl s) (φ i) = G'.one _ := fun s i => by
-    simp only [xl]; rw [comp_reb, Q_out_comp, reb_one]
-  have hxl2 : ∀ s, G.nsmul _ m (xl s) = G.one _ := fun s => by
-    simp only [xl]; rw [nsmul_reb, Q_out_nsmul, reb_one]
-  let lift := fun s : PullbackCone ((Lbc G G' φ hφ ι).schemeKerStr m) ι' =>
-    Q_mk G G' φ hφ (ι' ≫ ι) m s.snd (xl s) (hxl1 s) (hxl2 s)
-  have hliftX : ∀ s, lift s ≫ pullback.fst _ _ ≫ kerPairι _ _ ≫ pullback.fst f (ι' ≫ ι) =
-      s.fst ≫ pullback.fst _ _ ≫ kerPairι _ _ ≫ pullback.fst f ι := fun s => by
-    simp only [lift]; rw [Q_mk_X, reb_coe, Q_out_coe]
-  have hliftS : ∀ s, lift s ≫ (Lbc G G' φ hφ (ι' ≫ ι)).schemeKerStr m = s.snd := fun s =>
-    Q_mk_str _ _ _ _ _ _ _ _ _ _
-  refine ⟨π, IsPullback.of_isLimit (c := PullbackCone.mk π _ comm)
-    (PullbackCone.IsLimit.mk comm lift (fun s => ?_) hliftS (fun s k hk1 hk2 => ?_))⟩
-  · apply Q_hom_ext
-    · rw [Category.assoc (lift s) π, hπX, hliftX]
-    · rw [Category.assoc (lift s) π, comm, ← Category.assoc (lift s), hliftS, s.condition]
-  · apply Q_hom_ext
-    · rw [hliftX, ← hk1, Category.assoc k π, hπX]
-    · rw [hliftS, hk2]
-
 theorem main'
     {R R' R'' : Type u} [CommRing R] [CommRing R'] [CommRing R'']
     (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)) (ι' : Spec (CommRingCat.of R'') ⟶ Spec (CommRingCat.of R'))
@@ -437,9 +384,6 @@ noncomputable abbrev degA (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (i : F
 theorem degA_isHom (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (i : Fin 2) :
     RelativeGroupLaw.IsHom (O.L.baseChange Λ.σA) (Λ.L.baseChange Λ.σA) (degA O i) :=
   RelativeGroupLaw.IsHom.fibreRestrictAlong Λ.σA (fun t x y => O.degeneracyHom_mul i t x y)
-
-noncomputable abbrev kerA (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : Scheme.{0} :=
-  RelativeGroupLaw.kerPair (Λ.L.baseChange Λ.σA) (degA O)
 
 noncomputable abbrev kerALaw (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) :
     RelativeGroupLaw ↥A (RelativeGroupLaw.kerPairStr (Λ.L.baseChange Λ.σA) (degA O)) :=
@@ -767,13 +711,6 @@ theorem ofFibrePt_injective' {R R' : Type} [CommRing R] [CommRing R'] {X : Schem
   have h1 : (RelativeGroupLaw.baseChangePointToBase ι y).1 = (RelativeGroupLaw.baseChangePointToBase ι y').1 :=
     congrArg Subtype.val h
   exact (RelativeGroupLaw.baseChangePointEquiv ι (𝟙 _)).injective (Subtype.ext h1)
-
-theorem toFibrePt_ofFibrePt' {R R' : Type} [CommRing R] [CommRing R'] {X : Scheme.{0}}
-    {ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} {f : X ⟶ Spec (CommRingCat.of R)}
-    (y : SchemeHomOver (𝟙 _) (RelativeGroupLaw.baseChangeStr ι f)) : toFibrePt (ofFibrePt y) = y := by
-  change RelativeGroupLaw.baseChangePointOfBase ι _ = y
-  have h : overId (ofFibrePt y) = RelativeGroupLaw.baseChangePointToBase ι y := Subtype.ext rfl
-  rw [h, RelativeGroupLaw.baseChangePointOfBase_toBase]
 
 theorem exists_torusPt_of_ptsSp_symm_eq_zero (hΛ : Λ.IsJacobian) (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ)
     (y : SchemeHomOver (resPt A ≫ Λ.σA) O.g)

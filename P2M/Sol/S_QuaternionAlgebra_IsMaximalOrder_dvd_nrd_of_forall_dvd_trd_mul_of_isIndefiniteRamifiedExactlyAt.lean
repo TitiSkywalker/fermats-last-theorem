@@ -45,15 +45,6 @@ theorem trd_mul_comm' (x y : ℍ[ℚ, a, b]) : trd (x * y) = trd (y * x) := by
   simp only [QuaternionAlgebra.mk_mul_mk, trd_mk]
   ring
 
-theorem trd_coe_mul' (c : ℚ) (x : ℍ[ℚ, a, b]) : trd ((c : ℍ[ℚ, a, b]) * x) = c * trd x := by
-  rw [QuaternionAlgebra.coe_mul_eq_smul, trd_smul']
-
-theorem nrd_mul' (x y : ℍ[ℚ, a, b]) : nrd (x * y) = nrd x * nrd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk]
-  ring
-
 end B16R
 
 theorem solution

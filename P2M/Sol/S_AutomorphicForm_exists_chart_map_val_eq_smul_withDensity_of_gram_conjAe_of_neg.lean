@@ -20,87 +20,9 @@ abbrev Mcx : Type := Matrix (Fin 2) (Fin 2) Ecx
 
 abbrev MR : Type := Matrix (Fin 2) (Fin 2) ℝ
 
-abbrev Ent : Type := Fin 2 → Fin 2 → ℝ
-
-def ridE : Ecx ≃+* ℂ :=
-  @AlgEquiv.toRingEquiv ℝ (ℂ ⊗[ℝ] ℝ) ℂ _ _ _ Algebra.TensorProduct.leftAlgebra _
-    (Algebra.TensorProduct.rid ℝ ℝ ℂ)
-
-theorem ridE_tmul (l : ℂ) (a : ℝ) : ridE (l ⊗ₜ[ℝ] a) = a • l := rfl
-
-theorem ridE_comm_symm (w : ℝ ⊗[ℝ] ℂ) :
-    ridE ((TensorProduct.comm ℝ ℂ ℝ).symm w) = TensorProduct.lid ℝ ℂ w := by
-  induction w using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, map_zero]
-  | tmul r z => rw [TensorProduct.comm_symm_tmul, ridE_tmul, TensorProduct.lid_tmul]
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add]
-
-theorem ridE_smul (r : ℝ) (x : Ecx) : ridE (r • x) = r • ridE x := by
-  rw [TensorProduct.RightActions.smul_def, ridE_comm_symm, LinearEquiv.map_smul, ← ridE_comm_symm,
-    LinearEquiv.symm_apply_apply]
-
-def ridL : Ecx ≃ₗ[ℝ] ℂ :=
-  { ridE.toAddEquiv with map_smul' := fun r x => ridE_smul r x }
-
-theorem finrank_Ecx : Module.finrank ℝ Ecx = 2 := by
-  rw [ridL.finrank_eq, Complex.finrank_real_complex]
-
 def iotaE (a : ℝ) : Ecx := (1 : ℂ) ⊗ₜ[ℝ] a
 
-theorem iotaE_eq_algebraMap (a : ℝ) : iotaE a = algebraMap ℝ Ecx a := rfl
-
-theorem ridE_iotaE (a : ℝ) : ridE (iotaE a) = (a : ℂ) := by
-  rw [iotaE, ridE_tmul, Complex.real_smul, mul_one]
-
-theorem iotaE_injective : Function.Injective iotaE := by
-  intro a b h
-  have := congrArg ridE h
-  rw [ridE_iotaE, ridE_iotaE] at this
-  exact_mod_cast this
-
-theorem trace_iotaE (a : ℝ) : Algebra.trace ℝ Ecx (iotaE a) = 2 * a := by
-  rw [iotaE_eq_algebraMap, Algebra.trace_algebraMap, finrank_Ecx, nsmul_eq_mul, Nat.cast_ofNat]
-
-theorem norm_iotaE (a : ℝ) : Algebra.norm ℝ (iotaE a) = a ^ 2 := by
-  rw [iotaE_eq_algebraMap, Algebra.norm_algebraMap, finrank_Ecx]
-
 theorem real_smul_eq (r : ℝ) (e : Ecx) : r • e = iotaE r * e := Algebra.smul_def r e
-
-def iotaM (Y : MR) : Mcx := Y.map fun x : ℝ => ((1 : ℂ) ⊗ₜ[ℝ] x : ℂ ⊗[ℝ] ℝ)
-
-theorem iotaM_apply (Y : MR) (i j : Fin 2) : iotaM Y i j = iotaE (Y i j) := rfl
-
-theorem iotaM_eq_mapMatrix (Y : MR) : iotaM Y = (algebraMap ℝ Ecx).mapMatrix Y := rfl
-
-theorem iotaM_mul (X Y : MR) : iotaM (X * Y) = iotaM X * iotaM Y := by
-  rw [iotaM_eq_mapMatrix, iotaM_eq_mapMatrix, iotaM_eq_mapMatrix, map_mul]
-
-theorem iotaM_add (X Y : MR) : iotaM (X + Y) = iotaM X + iotaM Y := by
-  rw [iotaM_eq_mapMatrix, iotaM_eq_mapMatrix, iotaM_eq_mapMatrix, map_add]
-
-theorem iotaM_smul (r : ℝ) (Y : MR) : iotaM (r • Y) = r • iotaM Y := by
-  ext i j
-  rw [iotaM_apply, Matrix.smul_apply, Matrix.smul_apply, iotaM_apply, smul_eq_mul, real_smul_eq,
-    iotaE_eq_algebraMap, iotaE_eq_algebraMap, iotaE_eq_algebraMap, map_mul]
-
-theorem det_iotaM (Y : MR) : (iotaM Y).det = iotaE Y.det := by
-  rw [iotaM_eq_mapMatrix, ← RingHom.map_det]; rfl
-
-theorem trace_iotaM (Y : MR) : (iotaM Y).trace = iotaE Y.trace := by
-  rw [Matrix.trace_fin_two, Matrix.trace_fin_two, iotaM_apply, iotaM_apply, iotaE_eq_algebraMap,
-    iotaE_eq_algebraMap, iotaE_eq_algebraMap, map_add]
-
-theorem iotaM_injective : Function.Injective iotaM := by
-  intro X Y h
-  ext i j
-  exact iotaE_injective (by rw [← iotaM_apply, ← iotaM_apply, h])
-
-def iotaML : MR →ₗ[ℝ] Mcx where
-  toFun := iotaM
-  map_add' := iotaM_add
-  map_smul' := iotaM_smul
-
-theorem iotaML_apply (Y : MR) : iotaML Y = iotaM Y := rfl
 
 scoped instance instIsTopologicalRingEcx : IsTopologicalRing Ecx := isTopologicalRing_tensor ℝ ℂ ℝ
 scoped instance instT2Ecx : T2Space Ecx := t2Space_tensor ℝ ℂ ℝ
@@ -115,35 +37,6 @@ scoped instance instMeasCent (γ : GL (Fin 2) ℝ) :
     MeasurableSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) ℝ))) := centralizerBorel ℝ γ
 scoped instance instBorelCent (γ : GL (Fin 2) ℝ) :
     BorelSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) ℝ))) := ⟨rfl⟩
-
-theorem polishSpace_GR : PolishSpace (GL (Fin 2) ℝ) := by
-  haveI : PolishSpace (Matrix (Fin 2) (Fin 2) ℝ) := inferInstanceAs (PolishSpace (Fin 2 → Fin 2 → ℝ))
-  haveI : PolishSpace (Matrix (Fin 2) (Fin 2) ℝ)ᵐᵒᵖ := MulOpposite.opHomeomorph.symm.isClosedEmbedding.polishSpace
-  exact Units.isClosedEmbedding_embedProduct.polishSpace
-
-theorem polishSpace_Cent (γ : GL (Fin 2) ℝ) : PolishSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) ℝ))) := by
-  haveI := polishSpace_GR
-  have hcl : IsClosed ((Subgroup.centralizer ({γ} : Set (GL (Fin 2) ℝ))) : Set (GL (Fin 2) ℝ)) := by
-    change IsClosed (({γ} : Set (GL (Fin 2) ℝ)).centralizer)
-    exact Set.isClosed_centralizer _
-  exact hcl.polishSpace
-
-theorem continuous_iotaE : Continuous iotaE := by
-  have : (iotaE : ℝ → Ecx) = algebraMap ℝ Ecx := rfl
-  rw [this]
-  exact continuous_algebraMap ℝ Ecx
-
-theorem continuous_iotaM : Continuous iotaM := continuous_id.matrix_map continuous_iotaE
-
-theorem continuous_algebraNorm : Continuous (Algebra.norm ℝ : Ecx → ℝ) := by
-  classical
-  set b := Module.finBasis ℝ Ecx
-  have h : (Algebra.norm ℝ : Ecx → ℝ) = fun x => (Algebra.leftMulMatrix b x).det := by
-    funext x; exact Algebra.norm_eq_matrix_det b x
-  rw [h]
-  have hc : Continuous fun x : Ecx => Algebra.leftMulMatrix b x :=
-    (Algebra.leftMulMatrix b).toLinearMap.continuous_of_finiteDimensional
-  exact hc.matrix_det
 
 section Gram
 
@@ -247,24 +140,6 @@ theorem card_eq_of_span_eq {n n' : ℕ} (e : Fin n → V) (e' : Fin n' → V) (h
   rw [hspan, h1, Fintype.card_fin, Fintype.card_fin] at h2
   exact h2.symm
 
-theorem map_withDensity_comp {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {f : α → β}
-    (hf : Measurable f) (μ : Measure α) {ρ : β → ℝ≥0∞} (hρ : Measurable ρ) :
-    Measure.map f (μ.withDensity (ρ ∘ f)) = (Measure.map f μ).withDensity ρ := by
-  ext s hs
-  rw [Measure.map_apply hf hs, withDensity_apply _ (hf hs), withDensity_apply _ hs,
-    setLIntegral_map hs hρ hf]
-  rfl
-
-theorem map_injective_of_measurableEmbedding {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
-    {f : α → β} (hf : MeasurableEmbedding f) {μ ν : Measure α}
-    (h : Measure.map f μ = Measure.map f ν) : μ = ν := by
-  ext s hs
-  have h1 : μ s = Measure.map f μ (f '' s) := by
-    rw [hf.map_apply, hf.injective.preimage_image]
-  have h2 : ν s = Measure.map f ν (f '' s) := by
-    rw [hf.map_apply, hf.injective.preimage_image]
-  rw [h1, h2, h]
-
 end Gram
 
 theorem smul_mul_M (r : ℝ) (X Y : Mcx) : (r • X) * Y = r • (X * Y) := by
@@ -289,20 +164,7 @@ def Bcx : Mcx →ₗ[ℝ] Mcx →ₗ[ℝ] ℝ :=
       show Algebra.trace ℝ Ecx (Matrix.trace (X * (r • Y))) = r • Algebra.trace ℝ Ecx (Matrix.trace (X * Y))
       rw [mul_smul_M, trace_smul_M, map_smul])
 
-theorem Bcx_apply (X Y : Mcx) : Bcx X Y = Algebra.trace ℝ Ecx (Matrix.trace (X * Y)) := rfl
-
-theorem Bcx_iotaM (X Y : MR) : Bcx (iotaM X) (iotaM Y) = 2 * Matrix.trace (X * Y) := by
-  rw [Bcx_apply, ← iotaM_mul, trace_iotaM, trace_iotaE]
-
 def rho (X : Mcx) : ℝ≥0∞ := (ENNReal.ofReal |Algebra.norm ℝ (Matrix.det X)|)⁻¹
-
-theorem measurable_rho : Measurable rho := by
-  have hc : Continuous fun X : Mcx => |Algebra.norm ℝ (Matrix.det X)| :=
-    continuous_abs.comp (continuous_algebraNorm.comp (continuous_id.matrix_det))
-  exact (ENNReal.continuous_ofReal.comp hc).measurable.inv
-
-theorem rho_iotaM (Y : MR) : rho (iotaM Y) = (ENNReal.ofReal (Y.det ^ 2))⁻¹ := by
-  rw [rho, det_iotaM, norm_iotaE, abs_of_nonneg (sq_nonneg _)]
 
 end P2mGramH
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg.P2mGramH"
@@ -321,34 +183,6 @@ theorem ι_val (m : GL (Fin 2) ℝ) : ((ι m : GL (Fin 2) ℂ) : M2) = (m : Matr
 
 theorem cjGL_val (y : GL (Fin 2) ℂ) : ((cjGL y : GL (Fin 2) ℂ) : M2) = (y : M2).map (starRingEnd ℂ) := rfl
 
-theorem cjGL_ι (m : GL (Fin 2) ℝ) : cjGL (ι m) = ι m := by
-  refine Units.ext ?_
-  rw [cjGL_val, ι_val, Matrix.map_map]
-  congr 1
-  funext r
-  simp
-
-theorem cjGL_cjGL (y : GL (Fin 2) ℂ) : cjGL (cjGL y) = y := by
-  refine Units.ext ?_
-  rw [cjGL_val, cjGL_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (y : M2)]
-  congr 1
-  funext z
-  simp
-
-theorem continuous_GL_map {R S : Type*} [CommRing R] [CommRing S] [TopologicalSpace R] [TopologicalSpace S]
-    [IsTopologicalRing R] [IsTopologicalRing S] (f : R →+* S) (hf : Continuous f) :
-    Continuous (Matrix.GeneralLinearGroup.map (n := Fin 2) f) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact (Units.continuous_val.matrix_map hf).congr fun _ => rfl
-  · exact (Units.continuous_coe_inv.matrix_map hf).congr fun x => by
-      show ((x⁻¹ : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).map f = _
-      rfl
-
-theorem continuous_ι : Continuous ι := continuous_GL_map _ Complex.continuous_ofReal
-
-theorem continuous_cjGL : Continuous cjGL := continuous_GL_map _ Complex.continuous_conj
-
 theorem ι_scalar_comm (d : ℝˣ) (y : GL (Fin 2) ℂ) :
     ι (Matrix.GeneralLinearGroup.scalar (Fin 2) d) * y = y * ι (Matrix.GeneralLinearGroup.scalar (Fin 2) d) := by
   refine Units.ext ?_
@@ -357,31 +191,6 @@ theorem ι_scalar_comm (d : ℝˣ) (y : GL (Fin 2) ℂ) :
     ext i j
     fin_cases i <;> fin_cases j <;> simp
   rw [e, Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
-
-theorem trace_ι (t : GL (Fin 2) ℝ) :
-    Matrix.trace ((ι t : GL (Fin 2) ℂ) : M2) = ((Matrix.trace (t : Matrix (Fin 2) (Fin 2) ℝ) : ℝ) : ℂ) := by
-  rw [ι_val, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp
-
-theorem exists_ι_eq_of_map_star_eq (m : GL (Fin 2) ℂ) (hm : (m : M2).map (starRingEnd ℂ) = m) :
-    ∃ m₀ : GL (Fin 2) ℝ, ι m₀ = m := by
-  set mr : Matrix (Fin 2) (Fin 2) ℝ := fun i j => ((m : M2) i j).re with hmr
-  have hre : mr.map Complex.ofRealHom = (m : M2) := by
-    ext i j
-    have h := congrFun (congrFun hm i) j
-    simp only [Matrix.map_apply, starRingEnd_apply] at h
-    simp only [Matrix.map_apply, hmr, Complex.ofRealHom_eq_coe]
-    exact (Complex.conj_eq_iff_re.1 h)
-  have hdet : Matrix.det mr ≠ 0 := by
-    intro h0
-    have h1 : Matrix.det (m : M2) = 0 := by
-      have hmd := RingHom.map_det Complex.ofRealHom mr
-      rw [RingHom.mapMatrix_apply, hre] at hmd
-      rw [← hmd, h0, map_zero]
-    exact ((Matrix.isUnit_iff_isUnit_det _).1 m.isUnit).ne_zero h1
-  refine ⟨Matrix.GeneralLinearGroup.mkOfDetNeZero mr hdet, Units.ext ?_⟩
-  rw [ι_val]
-  exact hre
 
 end ProperUnifCore
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg.P2mGramH"
@@ -396,82 +205,9 @@ def D0 (c : ℝ) (hc : c ≠ 0) : GL (Fin 2) ℂ :=
 
 theorem D0_val (c : ℝ) (hc : c ≠ 0) : ((D0 c hc : GL (Fin 2) ℂ) : M2) = !![0, (c : ℂ); 1, 0] := rfl
 
-def rs (e : ℝ) (he : e ≠ 0) : GL (Fin 2) ℂ := ι (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.mk0 e he))
-
-theorem rs_val (e : ℝ) (he : e ≠ 0) : ((rs e he : GL (Fin 2) ℂ) : M2) = ((e : ℝ) : ℂ) • (1 : M2) := by
-  rw [rs, ι_val, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
-def TwRel (D t : GL (Fin 2) ℂ) : Prop := t * D * (cjGL t)⁻¹ = D
-
-theorem twRel_iff (D t : GL (Fin 2) ℂ) : TwRel D t ↔ t * D = D * cjGL t := by
-  unfold TwRel
-  rw [mul_inv_eq_iff_eq_mul]
-
-theorem cjGL_apply (t : GL (Fin 2) ℂ) (i j : Fin 2) :
-    ((cjGL t : GL (Fin 2) ℂ) : M2) i j = (starRingEnd ℂ) (((t : GL (Fin 2) ℂ) : M2) i j) := rfl
-
-theorem entries_of_twRel_D0 (c : ℝ) (hc : c ≠ 0) (t : GL (Fin 2) ℂ) (ht : TwRel (D0 c hc) t) :
-    ((t : GL (Fin 2) ℂ) : M2) 0 1 = (c : ℂ) * (starRingEnd ℂ) (((t : GL (Fin 2) ℂ) : M2) 1 0) ∧
-      ((t : GL (Fin 2) ℂ) : M2) 1 1 = (starRingEnd ℂ) (((t : GL (Fin 2) ℂ) : M2) 0 0) := by
-  rw [twRel_iff] at ht
-  have hm := congrArg (fun u : GL (Fin 2) ℂ => (u : M2)) ht
-  simp only [Units.val_mul, D0_val] at hm
-  have h00 := congrFun (congrFun hm 0) 0
-  have h10 := congrFun (congrFun hm 1) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two, cjGL_apply] at h00 h10
-  simp [Matrix.of_apply] at h00 h10
-  exact ⟨by rw [h00], by rw [h10]⟩
-
-theorem det_of_twRel_D0 (c : ℝ) (hc : c ≠ 0) (t : GL (Fin 2) ℂ) (ht : TwRel (D0 c hc) t) :
-    Matrix.det ((t : GL (Fin 2) ℂ) : M2) =
-      ((‖((t : GL (Fin 2) ℂ) : M2) 0 0‖ ^ 2 - c * ‖((t : GL (Fin 2) ℂ) : M2) 1 0‖ ^ 2 : ℝ) : ℂ) := by
-  obtain ⟨h01, h11⟩ := entries_of_twRel_D0 c hc t ht
-  rw [Matrix.det_fin_two, h01, h11, Complex.sq_norm, Complex.sq_norm]
-  push_cast
-  rw [← Complex.mul_conj, ← Complex.mul_conj]
-  ring
-
-theorem det_pos_of_twRel_D0 (c : ℝ) (hc : c < 0) (t : GL (Fin 2) ℂ) (ht : TwRel (D0 c hc.ne) t) :
-    0 < ‖((t : GL (Fin 2) ℂ) : M2) 0 0‖ ^ 2 - c * ‖((t : GL (Fin 2) ℂ) : M2) 1 0‖ ^ 2 := by
-  have hdet : Matrix.det ((t : GL (Fin 2) ℂ) : M2) ≠ 0 := ((Matrix.isUnit_iff_isUnit_det _).1 t.isUnit).ne_zero
-  rw [det_of_twRel_D0 c hc.ne t ht, Complex.ofReal_ne_zero] at hdet
-  have h1 : 0 ≤ ‖((t : GL (Fin 2) ℂ) : M2) 0 0‖ ^ 2 := by positivity
-  have h2 : 0 ≤ -c * ‖((t : GL (Fin 2) ℂ) : M2) 1 0‖ ^ 2 := by
-    have : 0 ≤ -c := by linarith
-    positivity
-  rcases (show 0 ≤ ‖((t : GL (Fin 2) ℂ) : M2) 0 0‖ ^ 2 - c * ‖((t : GL (Fin 2) ℂ) : M2) 1 0‖ ^ 2 by linarith).lt_or_eq with h | h
-  · exact h
-  · exact absurd h.symm hdet
-
 def S (c : ℝ) : Set (ℂ × ℂ) := {p | ‖p.1‖ ^ 2 - c * ‖p.2‖ ^ 2 = 1}
 
-theorem isCompact_S (c : ℝ) (hc : c < 0) : IsCompact (S c) := by
-  haveI : ProperSpace (ℂ × ℂ) := inferInstance
-  refine Metric.isCompact_of_isClosed_isBounded ?_ ?_
-  · exact isClosed_eq (by fun_prop) continuous_const
-  · refine (Metric.isBounded_closedBall (x := (0 : ℂ × ℂ)) (r := max 1 (Real.sqrt (1 / -c)))).subset ?_
-    intro p hp
-    simp only [S, Set.mem_setOf_eq] at hp
-    rw [Metric.mem_closedBall, dist_zero_right, Prod.norm_def, max_le_iff]
-    have hc' : 0 < -c := by linarith
-    have ha : ‖p.1‖ ^ 2 ≤ 1 := by nlinarith [norm_nonneg p.2, sq_nonneg ‖p.2‖]
-    have he : ‖p.2‖ ^ 2 ≤ 1 / -c := by
-      rw [div_eq_mul_inv, le_mul_inv_iff₀ hc']
-      nlinarith [sq_nonneg ‖p.1‖]
-    constructor
-    · exact le_trans (by nlinarith [norm_nonneg p.1]) (le_max_left _ _)
-    · refine le_trans ?_ (le_max_right _ _)
-      rw [← Real.sqrt_sq (norm_nonneg p.2)]
-      exact Real.sqrt_le_sqrt he
-
 def qM (c : ℝ) (p : ℂ × ℂ) : M2 := !![p.1, (c : ℂ) * (starRingEnd ℂ) p.2; p.2, (starRingEnd ℂ) p.1]
-
-theorem continuous_qM (c : ℝ) : Continuous (qM c) := by
-  unfold qM
-  refine continuous_pi fun i => continuous_pi fun j => ?_
-  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 theorem det_qM (c : ℝ) (p : ℂ × ℂ) :
     Matrix.det (qM c p) = ((‖p.1‖ ^ 2 - c * ‖p.2‖ ^ 2 : ℝ) : ℂ) := by
@@ -479,36 +215,6 @@ theorem det_qM (c : ℝ) (p : ℂ × ℂ) :
   push_cast
   rw [← Complex.mul_conj, ← Complex.mul_conj]
   ring
-
-def qU (c : ℝ) (p : S c) : GL (Fin 2) ℂ :=
-  Matrix.GeneralLinearGroup.mkOfDetNeZero (qM c p.1) (by
-    rw [det_qM]
-    have hp : ‖(p.1).1‖ ^ 2 - c * ‖(p.1).2‖ ^ 2 = 1 := p.2
-    rw [hp]; simp)
-
-theorem qU_val (c : ℝ) (p : S c) : ((qU c p : GL (Fin 2) ℂ) : M2) = qM c p.1 := rfl
-
-theorem det_qU (c : ℝ) (p : S c) : Matrix.det ((qU c p : GL (Fin 2) ℂ) : M2) = 1 := by
-  rw [qU_val, det_qM]
-  have hp : ‖(p.1).1‖ ^ 2 - c * ‖(p.1).2‖ ^ 2 = 1 := p.2
-  rw [hp]; simp
-
-theorem continuous_qU (c : ℝ) : Continuous (qU c) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact ((continuous_qM c).comp continuous_subtype_val).congr fun p => rfl
-  · have e : (fun p : S c => (((qU c p)⁻¹ : GL (Fin 2) ℂ) : M2)) = fun p => (qM c p.1).adjugate := by
-      funext p
-      rw [Matrix.coe_units_inv, qU_val, Matrix.inv_def, ← qU_val, det_qU]
-      simp
-    rw [e]
-    exact (continuous_qM c).matrix_adjugate.comp continuous_subtype_val
-
-theorem twRel_qU (c : ℝ) (hc : c ≠ 0) (p : S c) : TwRel (D0 c hc) (qU c p) := by
-  rw [twRel_iff]
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, qU_val, D0_val, cjGL_val, qU_val, qM]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> ring
 
 section NormalForm
 
@@ -558,89 +264,8 @@ theorem conj_eq : D * cjGL (xD c hc D hD) = xD c hc D hD * D0 c hc.ne := by
   · exact h00
   · exact h10
 
-include hc hD in
-theorem twRel_iff_conj (t : GL (Fin 2) ℂ) :
-    TwRel D t ↔ TwRel (D0 c hc.ne) ((xD c hc D hD)⁻¹ * t * xD c hc D hD) := by
-  have key := conj_eq c hc D hD
-
-  have hDeq : D = xD c hc D hD * D0 c hc.ne * (cjGL (xD c hc D hD))⁻¹ := by
-    rw [← key]; group
-  rw [twRel_iff, twRel_iff, map_mul, map_mul, map_inv]
-  constructor
-  · intro h
-
-    have := congrArg (fun u => (xD c hc D hD)⁻¹ * u * cjGL (xD c hc D hD)) h
-    beta_reduce at this
-    rw [show (xD c hc D hD)⁻¹ * (t * D) * cjGL (xD c hc D hD) =
-        (xD c hc D hD)⁻¹ * t * xD c hc D hD * ((xD c hc D hD)⁻¹ * (D * cjGL (xD c hc D hD))) by group, key,
-      show (xD c hc D hD)⁻¹ * (D * cjGL t) * cjGL (xD c hc D hD) =
-        ((xD c hc D hD)⁻¹ * (D * cjGL (xD c hc D hD))) * ((cjGL (xD c hc D hD))⁻¹ * cjGL t * cjGL (xD c hc D hD)) by group,
-      key] at this
-    rw [show (xD c hc D hD)⁻¹ * t * xD c hc D hD * ((xD c hc D hD)⁻¹ * (xD c hc D hD * D0 c hc.ne)) =
-        (xD c hc D hD)⁻¹ * t * xD c hc D hD * D0 c hc.ne by group,
-      show (xD c hc D hD)⁻¹ * (xD c hc D hD * D0 c hc.ne) * ((cjGL (xD c hc D hD))⁻¹ * cjGL t * cjGL (xD c hc D hD)) =
-        D0 c hc.ne * ((cjGL (xD c hc D hD))⁻¹ * cjGL t * cjGL (xD c hc D hD)) by group] at this
-    exact this
-  · intro h
-    rw [hDeq]
-    have := congrArg (fun u => xD c hc D hD * u * (cjGL (xD c hc D hD))⁻¹) h
-    beta_reduce at this
-    calc t * (xD c hc D hD * D0 c hc.ne * (cjGL (xD c hc D hD))⁻¹)
-        = xD c hc D hD * ((xD c hc D hD)⁻¹ * t * xD c hc D hD * D0 c hc.ne) * (cjGL (xD c hc D hD))⁻¹ := by group
-      _ = xD c hc D hD * (D0 c hc.ne * ((cjGL (xD c hc D hD))⁻¹ * cjGL t * cjGL (xD c hc D hD))) *
-            (cjGL (xD c hc D hD))⁻¹ := by rw [h]
-      _ = xD c hc D hD * D0 c hc.ne * (cjGL (xD c hc D hD))⁻¹ * cjGL t := by group
-
 end NormalForm
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg.P2mGramH"
-
-theorem core (c : ℝ) (hc : c < 0) (D : GL (Fin 2) ℂ)
-    (hD : ((D * cjGL D : GL (Fin 2) ℂ) : M2) = (c : ℂ) • (1 : M2)) :
-    ∃ C : Set (GL (Fin 2) ℂ), IsCompact C ∧ (∀ k ∈ C, TwRel D k) ∧
-      ∀ t : GL (Fin 2) ℂ, TwRel D t → ∃ (e : ℝ) (he : e ≠ 0), ∃ k ∈ C, t = rs e he * k := by
-  set x := xD c hc D hD with hx
-  set F : S c → GL (Fin 2) ℂ := fun p => x * qU c p * x⁻¹ with hF
-  have hSc : IsCompact (S c) := isCompact_S c hc
-  haveI : CompactSpace (S c) := isCompact_iff_compactSpace.1 hSc
-  have hFc : Continuous F := (continuous_const.mul (continuous_qU c)).mul continuous_const
-  refine ⟨Set.range F, isCompact_range hFc, ?_, ?_⟩
-  · rintro k ⟨p, rfl⟩
-    rw [twRel_iff_conj c hc D hD]
-    have : (xD c hc D hD)⁻¹ * (x * qU c p * x⁻¹) * xD c hc D hD = qU c p := by rw [hx]; group
-    rw [this]
-    exact twRel_qU c hc.ne p
-  · intro t ht
-    set s := x⁻¹ * t * x with hs
-    have hs' : TwRel (D0 c hc.ne) s := (twRel_iff_conj c hc D hD t).1 ht
-    obtain ⟨h01, h11⟩ := entries_of_twRel_D0 c hc.ne s hs'
-    set r : ℝ := ‖((s : GL (Fin 2) ℂ) : M2) 0 0‖ ^ 2 - c * ‖((s : GL (Fin 2) ℂ) : M2) 1 0‖ ^ 2 with hr
-    have hrpos : 0 < r := det_pos_of_twRel_D0 c hc s hs'
-    set e : ℝ := Real.sqrt r with he
-    have hepos : 0 < e := Real.sqrt_pos.2 hrpos
-    have hesq : e ^ 2 = r := Real.sq_sqrt hrpos.le
-
-    set a : ℂ := (e : ℂ)⁻¹ * ((s : GL (Fin 2) ℂ) : M2) 0 0 with ha
-    set f : ℂ := (e : ℂ)⁻¹ * ((s : GL (Fin 2) ℂ) : M2) 1 0 with hf
-    have hp : ‖a‖ ^ 2 - c * ‖f‖ ^ 2 = 1 := by
-      rw [ha, hf, norm_mul, norm_mul, norm_inv, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hepos]
-      field_simp
-      rw [hesq, hr]
-    refine ⟨e, hepos.ne', F ⟨(a, f), hp⟩, ⟨_, rfl⟩, ?_⟩
-
-    have hsval : ((s : GL (Fin 2) ℂ) : M2) = (e : ℂ) • qM c (a, f) := by
-      rw [Matrix.eta_fin_two ((s : GL (Fin 2) ℂ) : M2), h01, h11, qM]
-      have hene : (e : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hepos.ne'
-      ext i j
-      fin_cases i <;> fin_cases j <;> simp [ha, hf, Matrix.smul_apply] <;> field_simp
-    have hsu : s = rs e hepos.ne' * qU c ⟨(a, f), hp⟩ := by
-      refine Units.ext ?_
-      show ((s : GL (Fin 2) ℂ) : M2) = _
-      rw [hsval, Units.val_mul, rs_val, qU_val, Matrix.smul_mul, Matrix.one_mul]
-    have hrs : ∀ z : GL (Fin 2) ℂ, rs e hepos.ne' * z = z * rs e hepos.ne' := fun z =>
-      ι_scalar_comm (Units.mk0 e hepos.ne') z
-    calc t = x * s * x⁻¹ := by rw [hs]; group
-      _ = x * (rs e hepos.ne' * qU c ⟨(a, f), hp⟩) * x⁻¹ := by rw [hsu]
-      _ = rs e hepos.ne' * (x * qU c ⟨(a, f), hp⟩ * x⁻¹) := by rw [← mul_assoc, ← hrs x]; group
 
 end QuatCore
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg.P2mGramH"
@@ -657,9 +282,6 @@ def ρr : TT ≃+* ℂ :=
 
 theorem ρr_tmul (z : ℂ) (s : ℝ) : ρr (z ⊗ₜ s) = (s : ℂ) * z := by
   simp [ρr, Algebra.TensorProduct.rid_tmul, Algebra.smul_def]
-
-theorem ρr_symm_apply (z : ℂ) : ρr.symm z = z ⊗ₜ 1 := by
-  simp [ρr]
 
 def ρrLin : TT →ₗ[ℝ] ℂ where
   toFun := ρr
@@ -678,52 +300,9 @@ def ρrLin : TT →ₗ[ℝ] ℂ where
         rw [TensorProduct.RightActions.smul_def, map_add, smul_add, map_add, map_add,
           ← TensorProduct.RightActions.smul_def, ← TensorProduct.RightActions.smul_def, hx, hy, map_add, smul_add]
 
-def ρrSymmLin : ℂ →ₗ[ℝ] TT where
-  toFun := ρr.symm
-  map_add' := map_add ρr.symm
-  map_smul' := by
-    intro r z
-    rw [ρr_symm_apply, ρr_symm_apply, RingHom.id_apply, TensorProduct.RightActions.smul_def]
-    simp only [TensorProduct.comm_tmul, TensorProduct.smul_tmul', smul_eq_mul, mul_one,
-      TensorProduct.comm_symm_tmul]
-    rw [TensorProduct.smul_tmul, smul_eq_mul, mul_one]
-
-theorem continuous_ρr : Continuous ρr := by
-  haveI := AutomorphicForm.t2Space_tensor ℝ ℂ ℝ
-  exact LinearMap.continuous_of_finiteDimensional ρrLin
-
-theorem continuous_ρr_symm : Continuous ρr.symm :=
-  LinearMap.continuous_of_finiteDimensional ρrSymmLin
-
 def ρ : GL (Fin 2) TT →* GL (Fin 2) ℂ := Matrix.GeneralLinearGroup.map ρr.toRingHom
 
-def ρi : GL (Fin 2) ℂ →* GL (Fin 2) TT := Matrix.GeneralLinearGroup.map ρr.symm.toRingHom
-
 theorem ρ_val (x : GL (Fin 2) TT) : ((ρ x : GL (Fin 2) ℂ) : M2) = (x : Matrix (Fin 2) (Fin 2) TT).map ρr := rfl
-
-theorem ρi_val (y : GL (Fin 2) ℂ) :
-    ((ρi y : GL (Fin 2) TT) : Matrix (Fin 2) (Fin 2) TT) = (y : M2).map ρr.symm := rfl
-
-theorem ρi_ρ (x : GL (Fin 2) TT) : ρi (ρ x) = x := by
-  refine Units.ext ?_
-  rw [ρi_val, ρ_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (x : Matrix (Fin 2) (Fin 2) TT)]
-  congr 1
-  funext e
-  simp
-
-theorem ρ_ρi (y : GL (Fin 2) ℂ) : ρ (ρi y) = y := by
-  refine Units.ext ?_
-  rw [ρ_val, ρi_val, Matrix.map_map]
-  conv_rhs => rw [← Matrix.map_id (y : M2)]
-  congr 1
-  funext e
-  simp
-
-theorem continuous_ρi : Continuous ρi := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor ℝ ℂ ℝ
-  refine Continuous.units_map _ ?_
-  exact continuous_id.matrix_map continuous_ρr_symm
 
 theorem toTensorGL_apply (m : GL (Fin 2) ℝ) (i j : Fin 2) :
     ((AutomorphicForm.toTensorGL ℝ ℂ ℝ m : GL (Fin 2) TT) : Matrix (Fin 2) (Fin 2) TT) i j =
@@ -734,9 +313,6 @@ theorem ρ_toTensorGL (m : GL (Fin 2) ℝ) : ρ (AutomorphicForm.toTensorGL ℝ 
   ext i j
   rw [ρ_val, ι_val, Matrix.map_apply, Matrix.map_apply, toTensorGL_apply, ρr_tmul, mul_one]
   rfl
-
-theorem toTensorGL_eq_ρi_ι (m : GL (Fin 2) ℝ) : AutomorphicForm.toTensorGL ℝ ℂ ℝ m = ρi (ι m) := by
-  rw [← ρ_toTensorGL, ρi_ρ]
 
 theorem ρr_sigma (e : TT) :
     ρr (AutomorphicForm.sigmaTensor ℝ ℂ ℝ Complex.conjAe e) = (starRingEnd ℂ) (ρr e) := by
@@ -771,8 +347,6 @@ def ρM : Mcx ≃+* M2 := ρr.mapMatrix
 
 theorem ρM_apply (X : Mcx) : ρM X = X.map ρr := rfl
 
-theorem ρM_symm_apply (Y : M2) : ρM.symm Y = Y.map ρr.symm := rfl
-
 theorem ρM_val (g : GL (Fin 2) TT) : ρM ((g : GL (Fin 2) TT) : Mcx) = ((ρ g : GL (Fin 2) ℂ) : M2) := rfl
 
 theorem ρM_smul (r : ℝ) (X : Mcx) : ρM (r • X) = (r : ℂ) • ρM X := by
@@ -793,8 +367,6 @@ theorem ρM_sigma (X : Mcx) : ρM (X.map (AutomorphicForm.sigmaTensor ℝ ℂ �
   exact ρr_sigma _
 
 theorem cjM_mul (A B : M2) : cjM (A * B) = cjM A * cjM B := Matrix.map_mul
-
-theorem cjM_val (g : GL (Fin 2) ℂ) : cjM ((g : GL (Fin 2) ℂ) : M2) = ((cjGL g : GL (Fin 2) ℂ) : M2) := rfl
 
 def bp : Fin 4 → ℂ × ℂ := ![(1, 0), (Complex.I, 0), (0, 1), (0, Complex.I)]
 
@@ -1094,9 +666,6 @@ theorem sqrt_abs_det_gram_chart (c : ℝˣ) (hc : (c : ℝ) < 0) (δ y : GL (Fin
   simp only [Fin.prod_univ_four, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   rw [show (4 : ℝ) * -4 * (4 * (c : ℝ)) * (4 * (c : ℝ)) = -(16 * |(c : ℝ)|) ^ 2 by rw [mul_pow, sq_abs]; ring,
     abs_neg, abs_pow, Real.sqrt_sq (abs_nonneg _), abs_mul, abs_abs, abs_of_pos (by norm_num : (0 : ℝ) < 16)]
-
-def qbF (c : ℝˣ) (hc : (c : ℝ) < 0) (δ y : GL (Fin 2) (ℂ ⊗[ℝ] ℝ))
-    (hδ : AutomorphicForm.IsNormConjugator ℝ ℂ ℝ Complex.conjAe (Matrix.GeneralLinearGroup.scalar (Fin 2) c) δ y) : Fin 4 → Mcx := fun k => chart c hc δ y hδ (Pi.single k 1)
 
 end QuatChart
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_chart_map_val_eq_smul_withDensity_of_gram_conjAe_of_neg.P2mGramH"

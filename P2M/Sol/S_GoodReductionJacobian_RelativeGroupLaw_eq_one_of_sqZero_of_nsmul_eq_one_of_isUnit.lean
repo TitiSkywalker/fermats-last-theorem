@@ -23,20 +23,6 @@ p2m_open "GoodReductionJacobian.RelativeGroupLaw"
 variable {R : Type u} [CommRing R]
 variable {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-theorem schemeHomOverComp_idPoint {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (x : SchemeHomOver t f) :
-    schemeHomOverComp x.1 x.2 (idPoint (f := f)) = x :=
-  Subtype.ext (Category.comp_id x.1)
-
-theorem nsmul_coe_eq_comp_schemeNsmul (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of R)} (n : ℕ) (x : SchemeHomOver t f) :
-    (G.nsmul t n x).1 = x.1 ≫ G.schemeNsmul n := by
-  have h : schemeHomOverComp x.1 x.2 (G.nsmul f n idPoint)
-      = G.nsmul t n (schemeHomOverComp x.1 x.2 idPoint) :=
-    G.nsmul_natural f t x.1 x.2 n idPoint
-  rw [schemeHomOverComp_idPoint] at h
-  exact (congrArg Subtype.val h).symm
-
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.one_coe_eq_comp_one (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) :
     (G.one t).1 = t ≫ (G.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
@@ -45,21 +31,6 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.one_coe_eq_comp_on
   exact (congrArg Subtype.val h).symm
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "one_coe_eq_comp_one"
-theorem kw_rglnfu_pow_eq_nsmul (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
-    (letI := G.pointGroup t; x ^ n) = G.nsmul t n x := by
-  letI := G.pointGroup t
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [pow_succ, ih, G.nsmul_succ]; rfl
-
-abbrev KwCommRelGroupLawSqZeroKerNTorsionFree (G : RelativeGroupLaw R f) : Prop :=
-  ∀ (R' S' : CommRingCat.{u}) (φ : R' ⟶ S'), Function.Surjective φ →
-    RingHom.ker φ.hom ^ 2 = ⊥ →
-    ∀ (t : Spec R' ⟶ Spec (CommRingCat.of R)) (k : SchemeHomOver t f),
-      schemeHomOverComp (Spec.map φ) rfl k = G.one (Spec.map φ ≫ t) →
-      ∀ n : ℕ, 0 < n → G.nsmul t n k = G.one t → k = G.one t
-
 abbrev KwCommRelGroupLawSqZeroKerNTorsionFreeAt (G : RelativeGroupLaw R f) (n : ℕ) : Prop :=
   ∀ (R' S' : CommRingCat.{u}) (φ : R' ⟶ S'), Function.Surjective φ →
     RingHom.ker φ.hom ^ 2 = ⊥ →
@@ -166,15 +137,6 @@ theorem kw_rglcktf_sub_algebraMap_mem_augIdeal (x : B) :
   have _ := kw_rglcktf_axiomAnchor
   simp [RingHom.mem_ker, map_sub, AlgHom.commutes]
 
-theorem kw_rglcktf_eq_trivLift_of_forall_augIdeal_eq_zero (kR : B →ₐ[R] R')
-    (h0 : ∀ a ∈ RingHom.ker ε₀, kR a = 0) : kR = kwTrivLift ε₀ := by
-  have _ := kw_rglcktf_axiomAnchor
-  ext x
-  have key : kR (x - algebraMap R B (ε₀ x)) = 0 :=
-    h0 _ (kw_rglcktf_sub_algebraMap_mem_augIdeal ε₀ x)
-  rw [map_sub, AlgHom.commutes, sub_eq_zero] at key
-  rw [key, kw_rglcktf_trivLift_apply]
-
 end RingTheory
 
 open CategoryTheory.Limits
@@ -192,32 +154,6 @@ private def _root_.GoodReductionJacobian.RelativeGroupLaw.kwSchemeMul (G : Relat
   (G.mul kwPairingMap kwPrFst kwPrSnd).1
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "kwSchemeMul"
-
-theorem kwSchemeMul_over (G : RelativeGroupLaw R f) :
-    G.kwSchemeMul ≫ f = kwPairingMap (f := f) :=
-  (G.mul kwPairingMap kwPrFst kwPrSnd).2
-
-theorem kw_rglcktf_mul_coe_eq_lift_comp_schemeMul (G : RelativeGroupLaw R f)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (x y : SchemeHomOver t f) :
-    (G.mul t x y).1 = Limits.pullback.lift x.1 y.1 (x.2.trans y.2.symm) ≫ G.kwSchemeMul := by
-  let ψ := Limits.pullback.lift x.1 y.1 (x.2.trans y.2.symm)
-  have hψ : ψ ≫ kwPairingMap (f := f) = t := by
-    simp only [kwPairingMap, ψ, ← Category.assoc, Limits.pullback.lift_fst]; exact x.2
-  have h := G.mul_natural kwPairingMap t ψ hψ kwPrFst kwPrSnd
-  have hfst : schemeHomOverComp ψ hψ kwPrFst = x :=
-    Subtype.ext (by rw [schemeHomOverComp_coe]; exact Limits.pullback.lift_fst _ _ _)
-  have hsnd : schemeHomOverComp ψ hψ kwPrSnd = y :=
-    Subtype.ext (by rw [schemeHomOverComp_coe]; exact Limits.pullback.lift_snd _ _ _)
-  rw [hfst, hsnd] at h
-  exact (congrArg Subtype.val h).symm
-
-theorem kw_rglcktf_schemeMul_unitPair (G : RelativeGroupLaw R f) :
-    Limits.pullback.lift G.kwUnitSection G.kwUnitSection rfl ≫ G.kwSchemeMul
-      = G.kwUnitSection := by
-  have h := kw_rglcktf_mul_coe_eq_lift_comp_schemeMul G
-    (G.one (𝟙 _)) (G.one (𝟙 _))
-  rw [G.one_mul] at h
-  exact h.symm
 
 end RelativeGroupLaw
 

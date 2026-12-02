@@ -246,14 +246,6 @@ theorem Spec_map_ρ {R₀ : Type} [CommRing R₀] (s : Spec (CommRingCat.of R₀
     Spec.map (CommRingCat.ofHom (ρ πE s)) = s ≫ πE := by
   rw [ρ, CommRingCat.ofHom_hom, Spec.map_preimage]
 
-theorem ρ_comp {R₀ R₁ : Type} [CommRing R₀] [CommRing R₁] (ψ : R₀ →+* R₁) (s : Spec (CommRingCat.of R₀) ⟶ E) :
-    ρ πE (Spec.map (CommRingCat.ofHom ψ) ≫ s) = ψ.comp (ρ πE s) := by
-  have h1 : Spec.map (CommRingCat.ofHom (ρ πE (Spec.map (CommRingCat.ofHom ψ) ≫ s))) =
-      Spec.map (CommRingCat.ofHom (ψ.comp (ρ πE s))) := by
-    rw [Spec_map_ρ, CommRingCat.ofHom_comp, Spec.map_comp, Spec_map_ρ, Category.assoc]
-  have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  simpa only [CommRingCat.hom_ofHom] using h2
-
 def actOf (hE : RepresentsLatticeActions Λ X.L E πE cl) {R₀ : Type} [CommRing R₀] (s : Spec (CommRingCat.of R₀) ⟶ E) :
     Can X Λ (ρ πE s) :=
   (hE.cl_surjective R₀ (ρ πE s) _ _ (isGroupPullback_baseChange X.L (ρ πE s)) ⟨s, (Spec_map_ρ s).symm⟩).choose
@@ -298,11 +290,6 @@ theorem exists_int_trd_nrd {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ 
     rw [mul_add, QuaternionAlgebra.mul_star_eq_coe_nrd, ← hn]
   rw [hst, ← QuaternionAlgebra.coe_commutes] at h1
   rw [h1, add_sub_cancel_right]
-
-theorem int_eq_of_add_star_eq {a b : ℚ} (x : ℍ[ℚ, a, b]) (t n : ℤ)
-    (ht : x + star x = ((t : ℚ) : ℍ[ℚ, a, b])) (hn : x + star x = ((n : ℚ) : ℍ[ℚ, a, b])) : n = t := by
-  have h := ht.symm.trans hn
-  exact_mod_cast (QuaternionAlgebra.coe_injective h).symm
 
 theorem theta_sq {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {k : Type*} [Field k] {V : Type*} [AddCommGroup V] [Module k V]
     (θ : ↥Λ → Module.End k V)

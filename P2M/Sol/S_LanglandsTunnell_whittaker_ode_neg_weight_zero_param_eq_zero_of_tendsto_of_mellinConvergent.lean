@@ -118,18 +118,6 @@ theorem false_of_mellinConvergent_of_le_norm (f : ℝ → ℂ) (s₁ : ℝ) (hs�
   rw [integrableOn_Ioi_rpow_iff hy₀] at h3
   linarith
 
-theorem hasDerivAt_re_comp {f : ℝ → ℂ} {y : ℝ} (hf : DifferentiableAt ℝ f y) :
-    HasDerivAt (fun t => (f t).re) (deriv f y).re y := by
-  have := Complex.reCLM.hasFDerivAt.comp_hasDerivAt y hf.hasDerivAt
-  simp at this
-  exact this
-
-theorem hasDerivAt_im_comp {f : ℝ → ℂ} {y : ℝ} (hf : DifferentiableAt ℝ f y) :
-    HasDerivAt (fun t => (f t).im) (deriv f y).im y := by
-  have := Complex.imCLM.hasFDerivAt.comp_hasDerivAt y hf.hasDerivAt
-  simp at this
-  exact this
-
 end LanglandsTunnell.RecVanish0
 
 open LanglandsTunnell.RecVanish0 in

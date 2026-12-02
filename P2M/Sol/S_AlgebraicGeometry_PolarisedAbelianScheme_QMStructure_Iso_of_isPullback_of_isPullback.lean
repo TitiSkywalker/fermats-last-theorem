@@ -22,12 +22,6 @@ theorem mul_fst_congr' {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec 
   subst ht
   rw [Subtype.ext hx, Subtype.ext hy]
 
-theorem specMap_ofHom_comp {S S' S'' : Type} [CommRing S] [CommRing S'] [CommRing S'']
-    (φ : S →+* S') (ψ : S' →+* S'') :
-    Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φ) := by
-  rw [CommRingCat.ofHom_comp, Spec.map_comp]
-
 open _root_.AlgebraicGeometry.Scheme.Modules in
 
 noncomputable def transportIso {X Y Z : Scheme.{0}} (a : X ⟶ Z) (b : Y ⟶ Z) (ε : X ⟶ Y) (h : ε ≫ b = a)

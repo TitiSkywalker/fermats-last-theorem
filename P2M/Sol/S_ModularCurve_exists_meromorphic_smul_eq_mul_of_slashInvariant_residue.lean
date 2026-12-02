@@ -20,8 +20,6 @@ theorem mC_of_im_pos (m : ℍ → ℤ) {z : ℂ} (hz : 0 < z.im) : mC m z = m �
 theorem mC_coe (m : ℍ → ℤ) (τ : ℍ) : mC m τ = m τ := by
   rw [mC_of_im_pos m τ.im_pos]
 
-theorem coe_mk_UpperHalfPlane {z : ℂ} (hz : 0 < z.im) : ((⟨z, hz⟩ : ℍ) : ℂ) = z := rfl
-
 theorem coe_ofComplex_of_im_pos {z : ℂ} (hz : 0 < z.im) : ((ofComplex z : ℍ) : ℂ) = z := by
   rw [ofComplex_apply_of_im_pos hz]
 

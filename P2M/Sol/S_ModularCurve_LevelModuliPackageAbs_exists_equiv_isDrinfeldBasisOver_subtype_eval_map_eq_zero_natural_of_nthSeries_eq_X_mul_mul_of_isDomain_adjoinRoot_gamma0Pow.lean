@@ -291,15 +291,6 @@ noncomputable def rootEquiv : PartnerSet W G q Q ≃ RootSet g where
     rw [param_eq W _ _ _ hred]
     exact (h₂ π.1 π.2).choose_spec.choose_spec.2
 
-theorem rootEquiv_apply (P : PartnerSet W G q Q)
-    (χ : OriginChartRing W →+* T) (hχ : ReducesToOrigin P.1 χ (maximalIdeal T)) :
-    (rootEquiv W G q Q g h₁ h₂ P).1 = originParam χ := by
-  show param W P.1 P.2.1 = originParam χ
-  exact param_eq W P.1 P.2.1 χ hχ
-
-theorem rootEquiv_symm_apply_val (π : RootSet g) :
-    ((rootEquiv W G q Q g h₁ h₂).symm π).1 = (h₂ π.1 π.2).choose := rfl
-
 end RootEquiv
 
 section Misc

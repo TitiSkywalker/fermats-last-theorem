@@ -125,24 +125,6 @@ theorem ker_brHom_eq_span (π : W) (hker : ∀ a : W, ρ a = 0 ↔ π ∣ a) :
     · rw [SetLike.mem_coe, RingHom.mem_ker, brHom_C, (hker π).mpr (dvd_refl π), map_zero]
     · rw [SetLike.mem_coe, RingHom.mem_ker, brHom_X_zero]
 
-theorem exists_ringHom_killU (W : Type) [CommRing W] :
-    ∃ Ψ : MvPowerSeries (Fin 2) W →+* PowerSeries W,
-      Ψ (MvPowerSeries.X 0) = 0 ∧ Ψ (MvPowerSeries.X 1) = PowerSeries.X ∧
-      (∀ a : W, Ψ (MvPowerSeries.C a) = PowerSeries.C a) ∧
-      (∀ F : MvPowerSeries (Fin 2) W, Ψ F = 0 ↔ MvPowerSeries.X (0 : Fin 2) ∣ F) ∧
-      Function.Surjective Ψ := by
-  classical
-  refine ⟨brHom (RingHom.id W), brHom_X_zero _, brHom_X_one _, fun a => brHom_C _ a, fun F => ?_,
-    brHom_surjective _ Function.surjective_id⟩
-  rw [mem_ker_brHom_iff, MvPowerSeries.X_dvd_iff]
-  constructor
-  · intro h m hm
-    have : m = Finsupp.single (1 : Fin 2) (m 1) := by
-      ext i; fin_cases i <;> simp [hm]
-    rw [this]; exact h (m 1)
-  · intro h n
-    exact h _ (by simp)
-
 end General
 
 section Crossing
@@ -200,12 +182,6 @@ theorem ker_brQuot : RingHom.ker (brQuot π hπ w hw) = Ideal.span {const (π ^ 
       exact hf
   rw [h1, ker_brHom_eq_span _ π hker, Ideal.map_span, Set.image_insert_eq, Set.image_singleton]
   rfl
-
-include hπ hw in
-
-theorem isPrime_span_const_U : (Ideal.span {const (π ^ w) π, U (π ^ w)} : Ideal (UVCrossingModel W (π ^ w))).IsPrime := by
-  rw [← ker_brQuot π hπ w hw]
-  exact RingHom.ker_isPrime _
 
 include hπ hw in
 
@@ -343,18 +319,6 @@ theorem map_crossingSwap_span_triple :
   show Ideal.span {crossingSwap (π ^ w) (const (π ^ w) π), crossingSwap (π ^ w) (U (π ^ w)),
     crossingSwap (π ^ w) (V (π ^ w))} = _
   rw [crossingSwap_const, crossingSwap_U, crossingSwap_V, Set.pair_comm]
-
-include hπ hw in
-theorem isPrime_span_const_V : (Ideal.span {const (π ^ w) π, V (π ^ w)} : Ideal (UVCrossingModel W (π ^ w))).IsPrime := by
-  let σ := (crossingSwap (π ^ w)).toRingHom
-  have hσbij : Function.Bijective σ := (crossingSwap (π ^ w)).bijective
-  have h := isPrime_span_const_U π hπ w hw
-  rw [← map_crossingSwap_span_V π w] at h
-  have : (Ideal.span {const (π ^ w) π, V (π ^ w)} : Ideal (UVCrossingModel W (π ^ w))) =
-      ((Ideal.span {const (π ^ w) π, V (π ^ w)}).map σ).comap σ :=
-    (Ideal.comap_map_of_bijective σ hσbij).symm
-  rw [this]
-  exact Ideal.comap_isPrime σ _
 
 include hπ hw in
 theorem eq_span_triple_of_lt_V {𝔓 : Ideal (UVCrossingModel W (π ^ w))} [𝔓.IsPrime]

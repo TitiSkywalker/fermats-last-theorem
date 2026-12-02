@@ -92,19 +92,11 @@ def baseChange : S ⊗[R] ℍ[R,c₁,c₂,c₃] ≃ₐ[S] ℍ[S,d₁,d₂,d₃] 
     ⟨Function.LeftInverse.injective (g := baseChangeInv) (baseChangeInv_baseChangeHom h₁ h₂ h₃),
       Function.RightInverse.surjective (g := baseChangeInv) (baseChangeHom_baseChangeInv h₁ h₂ h₃)⟩
 
-theorem baseChange_apply (x : S ⊗[R] ℍ[R,c₁,c₂,c₃]) :
-    baseChange h₁ h₂ h₃ x = baseChangeHom h₁ h₂ h₃ x := rfl
-
 @[simp] theorem baseChange_tmul (s : S) (x : ℍ[R,c₁,c₂,c₃]) :
     baseChange h₁ h₂ h₃ (s ⊗ₜ[R] x) =
       ⟨s * algebraMap R S x.re, s * algebraMap R S x.imI, s * algebraMap R S x.imJ,
         s * algebraMap R S x.imK⟩ :=
   baseChangeHom_tmul h₁ h₂ h₃ s x
-
-theorem baseChange_symm_apply (q : ℍ[S,d₁,d₂,d₃]) :
-    (baseChange h₁ h₂ h₃).symm q = baseChangeInv q :=
-  (baseChange h₁ h₂ h₃).injective (by
-    rw [AlgEquiv.apply_symm_apply, baseChange_apply, baseChangeHom_baseChangeInv])
 
 def baseChangeRight : ℍ[R,c₁,c₂,c₃] ⊗[R] S ≃ₐ[R] ℍ[S,d₁,d₂,d₃] :=
   (Algebra.TensorProduct.comm R ℍ[R,c₁,c₂,c₃] S).trans ((baseChange h₁ h₂ h₃).restrictScalars R)
@@ -119,21 +111,6 @@ def baseChangeRight : ℍ[R,c₁,c₂,c₃] ⊗[R] S ≃ₐ[R] ℍ[S,d₁,d₂,d
 theorem baseChangeRight_one_tmul (s : S) :
     baseChangeRight h₁ h₂ h₃ ((1 : ℍ[R,c₁,c₂,c₃]) ⊗ₜ[R] s) = algebraMap S ℍ[S,d₁,d₂,d₃] s := by
   rw [baseChangeRight_tmul, Algebra.algebraMap_eq_smul_one]
-  ext <;> simp
-
-theorem baseChangeRight_tmul_one (x : ℍ[R,c₁,c₂,c₃]) :
-    baseChangeRight h₁ h₂ h₃ (x ⊗ₜ[R] (1 : S)) =
-      ⟨algebraMap R S x.re, algebraMap R S x.imI, algebraMap R S x.imJ, algebraMap R S x.imK⟩ := by
-  rw [baseChangeRight_tmul]
-  ext <;> simp
-
-theorem baseChangeRight_symm_apply (q : ℍ[S,d₁,d₂,d₃]) :
-    (baseChangeRight h₁ h₂ h₃).symm q =
-      (1 : ℍ[R,c₁,c₂,c₃]) ⊗ₜ[R] q.re + (⟨0, 1, 0, 0⟩ : ℍ[R,c₁,c₂,c₃]) ⊗ₜ[R] q.imI +
-        (⟨0, 0, 1, 0⟩ : ℍ[R,c₁,c₂,c₃]) ⊗ₜ[R] q.imJ + (⟨0, 0, 0, 1⟩ : ℍ[R,c₁,c₂,c₃]) ⊗ₜ[R] q.imK := by
-  apply (baseChangeRight h₁ h₂ h₃).injective
-  rw [AlgEquiv.apply_symm_apply]
-  simp only [map_add, baseChangeRight_tmul]
   ext <;> simp
 
 end QuaternionAlgebra

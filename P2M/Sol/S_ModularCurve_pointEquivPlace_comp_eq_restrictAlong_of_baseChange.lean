@@ -159,10 +159,6 @@ theorem vanishesAt_zero (w : Place K L) : VanishesAt w (0 : L) :=
     rw [h0]
     exact zero_mem _⟩
 
-theorem vanishesAt_of_mem_maximalIdeal {w : Place K L} {a : w.toValuationSubring}
-    (ha : a ∈ maximalIdeal w.toValuationSubring) : VanishesAt w (a : L) :=
-  ⟨a.2, by simpa using ha⟩
-
 theorem vanishesAt_of_ord_pos {w : Place K L} {z : L} (hz : 0 < w.ord z) : VanishesAt w z := by
   rcases eq_or_ne z 0 with rfl | hz0
   · exact vanishesAt_zero w
@@ -182,17 +178,6 @@ theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K L] {g : L} (hg : g ≠ 
   refine Set.Finite.subset D.support.finite_toSet fun w hw => ?_
   simp only [Finset.mem_coe, Finsupp.mem_support_iff, hD w]
   exact hw
-
-theorem exists_sub_algebraMap_mem_maximalIdeal [IsAlgClosed K] (v : Place K L)
-    [Module.Finite K v.ResidueField] (a : v.toValuationSubring) :
-    ∃ c : K, a - algebraMap K v.toValuationSubring c ∈ maximalIdeal v.toValuationSubring := by
-  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
-  have hbij : Function.Bijective (algebraMap K v.ResidueField) :=
-    IsAlgClosed.algebraMap_bijective_of_isIntegral
-  obtain ⟨c, hc⟩ := hbij.2 (residue v.toValuationSubring a)
-  refine ⟨c, ?_⟩
-  rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero, ← hc]
-  exact IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField c
 
 theorem exists_ord_pos_of_ord_neg [IsAlgClosed K] [IsCurveOver K L] {g : L} (hg : g ≠ 0)
     {w₀ : Place K L} (hneg : w₀.ord g < 0) : ∃ w : Place K L, 0 < w.ord g := by
@@ -215,63 +200,6 @@ theorem exists_ord_pos_of_ord_neg [IsAlgClosed K] [IsCurveOver K L] {g : L} (hg 
       Finset.sum_nonpos fun v _ => by rw [hD]; exact hcon v
     omega
   omega
-
-theorem infinite_place [IsAlgClosed K] [IsCurveOver K L] (w₀ : Place K L) : Infinite (Place K L) := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible w₀.toValuationSubring
-  set t : L := ((ϖ : L))⁻¹ with ht_def
-  have ht : w₀.ord t = -1 := by rw [ht_def, Place.ord_inv, w₀.ord_coe_irreducible hϖ]
-  have ht_not_mem : t ∉ w₀.toValuationSubring := fun h => by
-    have := ord_nonneg_of_mem w₀ h
-    omega
-  have hne : ∀ c : K, t - algebraMap K L c ≠ 0 := fun c h0 =>
-    ht_not_mem (by rw [sub_eq_zero.mp h0]; exact w₀.algebraMap_mem' c)
-  have hneg : ∀ c : K, w₀.ord (t - algebraMap K L c) < 0 := by
-    intro c
-    by_contra h
-    push_neg at h
-    have hmem : t - algebraMap K L c ∈ w₀.toValuationSubring := mem_of_ord_nonneg w₀ (hne c) h
-    exact ht_not_mem (by simpa using add_mem hmem (w₀.algebraMap_mem' c))
-  choose wc hwc using fun c => exists_ord_pos_of_ord_neg (hne c) (hneg c)
-  haveI : Infinite K := inferInstance
-  refine Infinite.of_injective wc fun c c' h => ?_
-  by_contra hcc
-  have h1 : 0 < (wc c).ord (t - algebraMap K L c) := hwc c
-  have h2 : 0 < (wc c).ord (t - algebraMap K L c') := by rw [h]; exact hwc c'
-  have hd := (vanishesAt_of_ord_pos h2).sub (vanishesAt_of_ord_pos h1)
-  have hval : t - algebraMap K L c' - (t - algebraMap K L c) = algebraMap K L (c - c') := by
-    rw [map_sub]; ring
-  rw [hval] at hd
-  rcases hd.eq_zero_or_ord_pos with h0 | hpos
-  · exact hcc (sub_eq_zero.mp ((map_eq_zero _).mp h0)).symm.symm
-  ·
-    have hu : IsUnit (algebraMap K (wc c).toValuationSubring (c - c')) :=
-      (IsUnit.mk0 _ (sub_ne_zero.2 (fun e => hcc e))).map _
-    have hz : ((algebraMap K (wc c).toValuationSubring (c - c') : (wc c).toValuationSubring) : L) ≠ 0 := by
-      rw [Place.coe_algebraMap]; exact (map_ne_zero _).2 (sub_ne_zero.2 fun e => hcc e)
-    have := (ord_coe_eq_zero_iff_isUnit (wc c) _ hz).2 hu
-    rw [Place.coe_algebraMap] at this
-    omega
-
-theorem eq_zero_of_vanishesAt_off_finite [IsAlgClosed K] [IsCurveOver K L] [Nonempty (Place K L)]
-    {g : L} (S : Set (Place K L)) (hS : S.Finite) (h : ∀ w, w ∉ S → VanishesAt w g) : g = 0 := by
-  by_contra hg
-  haveI := infinite_place (K := K) (Classical.arbitrary (Place K L))
-  have hT := finite_setOf_ord_ne_zero (K := K) hg
-  have hsub : (Set.univ : Set (Place K L)) ⊆ S ∪ {w | w.ord g ≠ 0} := fun w _ => by
-    by_cases hw : w ∈ S
-    · exact Or.inl hw
-    · rcases (h w hw).eq_zero_or_ord_pos with h0 | hpos
-      · exact absurd h0 hg
-      · exact Or.inr hpos.ne'
-  exact Set.infinite_univ ((hS.union hT).subset hsub)
-
-theorem mem_maximalIdeal_iff_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
-    [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) (x : R) :
-    x ∈ maximalIdeal R ↔ e x ∈ maximalIdeal S := by
-  simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  constructor
-  · intro hx hu; exact hx (by simpa using hu.map e.symm)
-  · intro hx hu; exact hx (hu.map e)
 
 end FieldSide
 
@@ -817,9 +745,6 @@ noncomputable def fieldMapEquiv (e : X ⟶ Y) [IsIso e] : Y.functionField ≃+* 
           congr 1 <;> simp
         rw [this, fieldMap_id])
 
-theorem fieldMapEquiv_apply (e : X ⟶ Y) [IsIso e] (t : Y.functionField) :
-    fieldMapEquiv e t = fieldMap e (apply_genericPoint_eq e) t := rfl
-
 end MoreFieldMap
 p2m_reactivate "P2MW.S_ModularCurve_pointEquivPlace_comp_eq_restrictAlong_of_baseChange.HG1b"
 
@@ -917,9 +842,6 @@ theorem isClosed_image_point (x : {q : Spec (CommRingCat.of Qb) ⟶ Mη.C // q �
 
 noncomputable def under (x : {q : Spec (CommRingCat.of Qb) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _}) : closedPoints M₀.C :=
   ⟨(x.1 ≫ eη ≫ pullback.fst M₀.toBase bQ).base (IsLocalRing.closedPoint Qb), isClosed_image_point F₀ M₀ Mη eη x⟩
-
-theorem under_coe (x : {q : Spec (CommRingCat.of Qb) ⟶ Mη.C // q ≫ Mη.toBase = 𝟙 _}) :
-    (under F₀ M₀ Mη eη x).1 = (x.1 ≫ eη ≫ pullback.fst M₀.toBase bQ).base (IsLocalRing.closedPoint Qb) := rfl
 
 theorem toFF_injective {X : Scheme} [IsIntegral X] (p : X) :
     Function.Injective (algebraMap (X.presheaf.stalk p) X.functionField) :=

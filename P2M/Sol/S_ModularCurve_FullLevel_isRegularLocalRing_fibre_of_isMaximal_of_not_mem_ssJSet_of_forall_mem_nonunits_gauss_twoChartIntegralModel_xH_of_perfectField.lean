@@ -78,8 +78,6 @@ noncomputable def inclA : ↥K₀ →ₐ[A] ↥K where
     rw [IsScalarTower.algebraMap_apply A L ↥K₀, IsScalarTower.algebraMap_apply A L ↥K]
     rfl
 
-theorem coe_inclA_apply (x : ↥K₀) : ((inclA L A K K₀ hle₀ x : ↥K) : LaurentSeries L) = (x : LaurentSeries L) := rfl
-
 variable (j : ↥K) (j₀ : ↥K₀) (hjj : (j₀ : LaurentSeries L) = (j : LaurentSeries L))
 
 include hjj in
@@ -106,9 +104,6 @@ theorem inclA_mem_chartAlgFin (b : ↥(chartAlgFin A ↥K₀ j₀)) : inclA L A 
 noncomputable def iota : ↥(chartAlgFin A ↥K₀ j₀) →+* ↥(chartAlgFin A ↥K j) :=
   ((inclA L A K K₀ hle₀).toRingHom.comp (chartAlgFin A ↥K₀ j₀).val.toRingHom).codRestrict (chartAlgFin A ↥K j)
     (fun b => inclA_mem_chartAlgFin L A K K₀ hle₀ j j₀ hjj b)
-
-theorem coe_iota_apply (b : ↥(chartAlgFin A ↥K₀ j₀)) :
-    ((iota L A K K₀ hle₀ j j₀ hjj b : ↥(chartAlgFin A ↥K j)) : ↥K) = IntermediateField.inclusion hle₀ (b : ↥K₀) := rfl
 
 end Incl
 

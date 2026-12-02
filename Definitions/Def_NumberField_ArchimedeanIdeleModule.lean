@@ -90,11 +90,6 @@ theorem actRingEquiv_mul (σ τ : decomp E K w) : actRingEquiv (σ * τ) = (actR
     UniformSpace.Completion.map_coe (uniformContinuous_congr_of_mem (σ : K ≃ₐ[E] K) σ.2)]
   rfl
 
-noncomputable def actHom : decomp E K w →* (w.Completion ≃+* w.Completion) where
-  toFun := actRingEquiv
-  map_one' := actRingEquiv_one
-  map_mul' σ τ := actRingEquiv_mul σ τ
-
 theorem smul_withAbs_def (σ : decomp E K w) (y : WithAbs w.1) : σ • y = WithAbs.toAbs w.1 ((σ : K ≃ₐ[E] K) y.ofAbs) := rfl
 
 noncomputable scoped instance instMulActionWithAbs : MulAction (decomp E K w) (WithAbs w.1) where

@@ -145,21 +145,6 @@ private lemma cupRight_H1π (f : cocycles₁ A) (g : cocycles₁ B) :
     cupRight φ hφ f (H1π B g) = H2π N (cup φ hφ f g) :=
   H1desc_H1π _ _ g
 
-noncomputable def cupH1 : H1 A →ₗ[k] H1 B →ₗ[k] H2 N :=
-  H1desc
-    { toFun := cupRight φ hφ
-      map_add' := fun f f' => H1_hom_ext fun g =>
-        ((cupRight_H1π φ hφ (f + f') g).trans (by
-            rw [map_add, LinearMap.add_apply, map_add])).trans
-          (congrArg₂ (· + ·) (cupRight_H1π φ hφ f g) (cupRight_H1π φ hφ f' g)).symm
-      map_smul' := fun c f => H1_hom_ext fun g =>
-        ((cupRight_H1π φ hφ (c • f) g).trans (by
-            rw [map_smul, LinearMap.smul_apply, map_smul])).trans
-          (congrArg (c • ·) (cupRight_H1π φ hφ f g)).symm }
-    (fun f hf => H1_hom_ext fun g =>
-      (cupRight_H1π φ hφ f g).trans
-        ((H2π_eq_zero_iff _).2 (cup_mem_coboundaries₂_left φ hφ hf g)))
-
 def IsCupProductPairing (inv : H2 N →ₗ[k] k) (P : H1 A →ₗ[k] H1 B →ₗ[k] k) : Prop :=
   ∀ (f : cocycles₁ A) (g : cocycles₁ B),
     P (H1π A f) (H1π B g) = inv (H2π N (cup φ hφ f g))
@@ -185,12 +170,6 @@ variable {Γ : Type u} [Group Γ]
 variable {ι : Type u} {Γv : ι → Type u} [∀ v, Group (Γv v)]
 variable (loc : ∀ v, Γv v →* Γ) (M M' : Rep k Γ)
 variable (pairing : ∀ v, H1 (Rep.res (loc v) M) →ₗ[k] H1 (Rep.res (loc v) M') →ₗ[k] k)
-
-def IsLocalTatePairingFamily : Prop :=
-  ∀ v : ι, ∃ (Nv : Rep k (Γv v))
-    (φv : Rep.res (loc v) M →ₗ[k] Rep.res (loc v) M' →ₗ[k] Nv)
-    (hφv : Rep.IsEquivariantBilinear _ _ _ φv) (invv : H2 Nv →ₗ[k] k),
-      IsLocalTateDatum φv hφv invv (pairing v)
 
 end Arithmetic
 
@@ -219,12 +198,6 @@ variable {Γ : Type u} [Group Γ]
 variable {ι : Type u} [Fintype ι] {Γv : ι → Type u} [∀ v, Group (Γv v)]
 variable (loc : ∀ v, Γv v →* Γ) (M M' : Rep k Γ)
 variable (pairing : ∀ v, H1 (Rep.res (loc v) M) →ₗ[k] H1 (Rep.res (loc v) M') →ₗ[k] k)
-
-def IsLocalTateDualityFamily : Prop :=
-  ∀ v : ι, ∃ (Nv : Rep k (Γv v))
-    (φv : Rep.res (loc v) M →ₗ[k] Rep.res (loc v) M' →ₗ[k] Nv)
-    (hφv : Rep.IsEquivariantBilinear _ _ _ φv) (invv : H2 Nv →ₗ[k] k),
-      IsLocalTateDuality φv hφv invv (pairing v)
 
 end Family
 

@@ -44,12 +44,6 @@ theorem hasSum_of_coeff {α : Type*} (f : α → LaurentSeries F) (S : LaurentSe
     hT ((hfin D).mem_toFinset.mpr ⟨n, hn, ha⟩)
   rw [HahnSeries.coeff_sub, HahnSeries.coeff_sum, hcoeff n, finsum_eq_sum_of_support_subset _ hsupp, sub_self]
 
-theorem tsum_eq_of_coeff {α : Type*} (f : α → LaurentSeries F) (S : LaurentSeries F)
-    (hfin : ∀ D : ℤ, Set.Finite {a : α | ∃ n < D, (f a).coeff n ≠ 0})
-    (hcoeff : ∀ n : ℤ, S.coeff n = ∑ᶠ a, (f a).coeff n) :
-    ∑' a, f a = S :=
-  (hasSum_of_coeff f S hfin hcoeff).tsum_eq
-
 end ModularCurve.BridgeX
 
 end
@@ -72,8 +66,6 @@ def expand (N : ℕ) (hN : 0 < N) : LaurentSeries F →+* LaurentSeries F :=
   HahnSeries.embDomainRingHom (AddMonoidHom.mulLeft (N : ℤ))
     (mul_right_injective₀ (by exact_mod_cast hN.ne'))
     (fun _ _ => mul_le_mul_iff_of_pos_left (by exact_mod_cast hN))
-
-theorem expand_eq_qExpand (N : ℕ) [NeZero N] (hN : 0 < N) : expand F N hN = qExpand F N := rfl
 
 theorem expand_coeff_mul (N : ℕ) (hN : 0 < N) (f : LaurentSeries F) (k : ℤ) :
     (expand F N hN f).coeff ((N : ℤ) * k) = f.coeff k :=
@@ -104,10 +96,6 @@ theorem X_pow_eq_single (N : ℕ) :
 theorem expand_X (N : ℕ) (hN : 0 < N) :
     expand F N hN (single 1 1) = (single (1 : ℤ) (1 : F) : LaurentSeries F) ^ N := by
   rw [expand_single, mul_one, X_pow_eq_single]
-
-theorem expand_X_pow (N : ℕ) (hN : 0 < N) (k : ℕ) :
-    expand F N hN ((single (1 : ℤ) (1 : F)) ^ k) = (single (1 : ℤ) (1 : F) : LaurentSeries F) ^ (N * k) := by
-  rw [map_pow, expand_X, ← pow_mul]
 
 theorem expand_ofPowerSeries_coeff (N : ℕ) (hN : 0 < N) (g : PowerSeries F) (i : ℤ) :
     (expand F N hN (ofPowerSeries ℤ F g)).coeff i
@@ -291,47 +279,6 @@ theorem coeffSum_X_pow (p : ℕ) (hp : 0 < p) (c : ℕ → ℕ) :
     exact (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hM0) hnM)
       (Nat.pos_of_dvd_of_pos hnM (Nat.pos_of_ne_zero hM0))).ne'
   rw [TateCurve.coeffSum, h.tsum_eq, hmk]
-
-theorem laurentOfInt_mk (f : ℕ → ℤ) :
-    laurentOfInt F (PowerSeries.mk f) = ofPowerSeries ℤ F (PowerSeries.mk fun n => (f n : F)) := by
-  rw [laurentOfInt_apply]
-  congr 1
-
-theorem a₄_X_pow (p : ℕ) [NeZero p] :
-    TateCurve.a₄ ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) = (tateBase F p).a₄ := by
-  have hp : 0 < p := Nat.pos_of_ne_zero (NeZero.ne p)
-  rw [TateCurve.a₄, coeffSum_X_pow p hp, tateBase, WeierstrassCurve.map_a₄, tateLaurent_a₄, tateA4,
-    laurentOfInt_mk, ← expand_eq_qExpand p hp, ← map_neg, ← map_neg]
-  congr 2
-  ext M
-  simp only [map_neg, PowerSeries.coeff_mk, Int.cast_neg, Int.cast_sum, Int.cast_mul, Int.cast_pow,
-    Int.cast_ofNat, Int.cast_natCast, Nat.cast_mul, Nat.cast_pow, Nat.cast_ofNat]
-
-theorem a₆_X_pow (p : ℕ) [NeZero p] :
-    TateCurve.a₆ ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) = (tateBase F p).a₆ := by
-  have hp : 0 < p := Nat.pos_of_ne_zero (NeZero.ne p)
-  have hb : ∀ n : ℕ, ((TateCurve.b n : ℕ) : ℤ) = tateB n := by
-    intro n
-    rw [TateCurve.b, tateB, Int.natCast_div]
-    push_cast
-    ring_nf
-  rw [TateCurve.a₆, coeffSum_X_pow p hp, tateBase, WeierstrassCurve.map_a₆, tateLaurent_a₆, tateA6,
-    laurentOfInt_mk, ← expand_eq_qExpand p hp, ← map_neg, ← map_neg]
-  congr 2
-  ext M
-  simp only [map_neg, PowerSeries.coeff_mk, Int.cast_neg, Int.cast_sum, ← hb, Int.cast_natCast]
-
-theorem curve_X_pow_eq_tateBase (p : ℕ) [NeZero p] :
-    TateCurve.curve ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) = tateBase F p := by
-  ext
-  · rw [TateCurve.curve_a₁, tateBase, WeierstrassCurve.map_a₁]
-    simp [tateLaurent, tatePowerSeries, WeierstrassCurve.map]
-  · rw [TateCurve.curve_a₂, tateBase, WeierstrassCurve.map_a₂]
-    simp [tateLaurent, tatePowerSeries, WeierstrassCurve.map]
-  · rw [TateCurve.curve_a₃, tateBase, WeierstrassCurve.map_a₃]
-    simp [tateLaurent, tatePowerSeries, WeierstrassCurve.map]
-  · rw [TateCurve.curve_a₄, a₄_X_pow]
-  · rw [TateCurve.curve_a₆, a₆_X_pow]
 
 end ModularCurve.BridgeX
 
@@ -583,166 +530,6 @@ namespace BridgeX
 p2m_open "ModularCurve"
 
 variable {F : Type*} [Field F]
-
-theorem ySeries_identity (a : F) :
-    (1 - PowerSeries.C a * PowerSeries.X) ^ 3 * (PowerSeries.mk fun k => ((k.choose 2 : ℕ) : F) * a ^ k)
-      = (PowerSeries.C a * PowerSeries.X) ^ 2 := by
-
-  have h1 : (1 - PowerSeries.C a * PowerSeries.X) * (PowerSeries.mk fun k => ((k.choose 2 : ℕ) : F) * a ^ k)
-      = PowerSeries.mk fun k => ((k - 1 : ℕ) : F) * a ^ k := by
-    ext k
-    simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk]
-    rcases k with _ | k
-    · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, pow_succ, Nat.choose_succ_succ', Nat.choose_one_right,
-        Nat.cast_add]
-      ring
-
-  have h2 : (1 - PowerSeries.C a * PowerSeries.X) * (PowerSeries.mk fun k => ((k - 1 : ℕ) : F) * a ^ k)
-      = PowerSeries.mk fun k => if k ≤ 1 then 0 else a ^ k := by
-    ext k
-    simp only [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk]
-    rcases k with _ | k
-    · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, pow_succ]
-      rcases k with _ | k
-      · simp
-      · rw [if_neg (by omega), Nat.add_sub_cancel]
-        push_cast
-        ring
-
-  have h3 : (1 - PowerSeries.C a * PowerSeries.X) * (PowerSeries.mk fun k => if k ≤ 1 then (0 : F) else a ^ k)
-      = (PowerSeries.C a * PowerSeries.X) ^ 2 := by
-    ext k
-    rw [coeff_one_sub_C_mul_X_mul, PowerSeries.coeff_mk, mul_pow, ← map_pow, PowerSeries.coeff_C_mul_X_pow]
-    rcases k with _ | k
-    · simp
-    · simp only [Nat.succ_ne_zero, if_false, Nat.add_sub_cancel, PowerSeries.coeff_mk]
-      rcases k with _ | k
-      · simp
-      · rw [if_neg (by omega)]
-        rcases k with _ | k
-        · simp [pow_succ]
-        · rw [if_neg (by omega), if_neg (by omega), pow_succ]
-          ring
-  rw [pow_succ, mul_assoc, h1, sq, mul_assoc, h2, h3]
-
-theorem yfun_X_pow_mul_C (p : ℕ) (n : ℕ) (hpn : 0 < p * n) (a : F) :
-    TateCurve.yfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ n * HahnSeries.C a)
-      = expand F (p * n) hpn (ofPowerSeries ℤ F (PowerSeries.mk fun k => ((k.choose 2 : ℕ) : F) * a ^ k)) := by
-  set φ : PowerSeries F →+* LaurentSeries F := (expand F (p * n) hpn).comp (ofPowerSeries ℤ F) with hφ
-  have hX : φ PowerSeries.X = ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ n := by
-    rw [hφ, RingHom.comp_apply, HahnSeries.ofPowerSeries_X, expand_X, pow_mul]
-  have hC : φ (PowerSeries.C a) = HahnSeries.C a := by
-    rw [hφ, RingHom.comp_apply, HahnSeries.ofPowerSeries_C, expand_C]
-  have h1 : (1 : LaurentSeries F) - ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ n * HahnSeries.C a ≠ 0 := by
-    rw [X_pow_pow_mul_C]; exact one_sub_single_ne_zero hpn a
-  have key := congrArg φ (ySeries_identity a)
-  simp only [map_mul, map_pow, map_sub, map_one, hX, hC] at key
-  rw [TateCurve.yfun, eq_comm, eq_div_iff (pow_ne_zero 3 h1)]
-  show φ _ * _ = _
-  linear_combination key
-
-theorem yTerm_natCast (q u : LaurentSeries F) (n : ℕ) :
-    TateCurve.yTerm q u (n : ℤ) = TateCurve.yfun (q ^ n * u) := by
-  rw [TateCurve.yTerm, zpow_natCast]
-
-theorem yTerm_neg_succ (p : ℕ) (hp : 0 < p) (c : F) (hc : c ≠ 0) (n : ℕ) :
-    TateCurve.yTerm ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) (HahnSeries.C c) (-((n : ℤ) + 1))
-      = -TateCurve.yfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ (n + 1) * HahnSeries.C c⁻¹)
-        - TateCurve.xfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ (n + 1) * HahnSeries.C c⁻¹) := by
-  have hw : ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ (n + 1) * HahnSeries.C c⁻¹ ≠ 0 := by
-    rw [X_pow_pow_mul_C]; exact HahnSeries.single_ne_zero (inv_ne_zero hc)
-  have hw1 : ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ (n + 1) * HahnSeries.C c⁻¹ ≠ 1 := by
-    intro h
-    apply one_sub_single_ne_zero (F := F) (Nat.mul_pos hp (Nat.succ_pos n)) c⁻¹
-    rw [← X_pow_pow_mul_C, h, sub_self]
-  have hz : (-((n : ℤ) + 1)) = -(((n + 1 : ℕ) : ℤ)) := by push_cast; ring
-  rw [TateCurve.yTerm, hz, zpow_neg, zpow_natCast, ← TateCurve.yfun_inv hw hw1, mul_inv, map_inv₀, inv_inv]
-
-variable (F) in
-
-def yPos (p : ℕ) (hp : 0 < p) (a : F) : LaurentSeries F :=
-  expand F p hp (ofPowerSeries ℤ F
-    (PowerSeries.mk fun M => ∑ n ∈ M.divisors, (((M / n).choose 2 : ℕ) : F) * a ^ (M / n)))
-
-theorem hasSum_yfun_pos (p : ℕ) (hp : 0 < p) (a : F) :
-    HasSum (fun n : ℕ => if n = 0 then 0 else
-      TateCurve.yfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ n * HahnSeries.C a)) (yPos F p hp a) := by
-  have h := hasSum_expand p hp (fun _ => PowerSeries.mk fun k => ((k.choose 2 : ℕ) : F) * a ^ k)
-    (fun n => by simp)
-    (fun n : ℕ => if n = 0 then 0 else
-      TateCurve.yfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ n * HahnSeries.C a))
-    (if_pos rfl)
-    (fun n hn hpn => by simp only [hn.ne', if_false]; exact yfun_X_pow_mul_C p n hpn a)
-  simpa only [yPos, PowerSeries.coeff_mk] using h
-
-theorem hasSum_yTerm_toric (p : ℕ) (hp : 0 < p) (c : F) (hc : c ≠ 0) :
-    HasSum (fun n : ℤ => TateCurve.yTerm ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) (HahnSeries.C c) n)
-      ((TateCurve.yfun (HahnSeries.C c : LaurentSeries F) + yPos F p hp c)
-        + (-yPos F p hp c⁻¹ - xPos F p hp c⁻¹)) := by
-  have hpos : HasSum (fun n : ℕ => TateCurve.yTerm ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p)
-      (HahnSeries.C c) (n : ℤ)) (TateCurve.yfun (HahnSeries.C c : LaurentSeries F) + yPos F p hp c) := by
-    have hfun : (fun n : ℕ => TateCurve.yTerm ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p)
-        (HahnSeries.C c) (n : ℤ)) = fun n => (if n = 0 then TateCurve.yfun (HahnSeries.C c : LaurentSeries F) else 0)
-          + (if n = 0 then 0 else TateCurve.yfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ n * HahnSeries.C c)) := by
-      funext n
-      rcases n with _ | n
-      · simp
-      · rw [yTerm_natCast, if_neg (Nat.succ_ne_zero n), if_neg (Nat.succ_ne_zero n), zero_add]
-    rw [hfun]
-    exact (hasSum_ite_eq 0 _).add (hasSum_yfun_pos p hp c)
-  have hneg : HasSum (fun n : ℕ => TateCurve.yTerm ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p)
-      (HahnSeries.C c) (-((n : ℤ) + 1))) (-yPos F p hp c⁻¹ - xPos F p hp c⁻¹) := by
-    have hy := (hasSum_nat_add_iff' 1).mpr (hasSum_yfun_pos p hp c⁻¹)
-    have hx := (hasSum_nat_add_iff' 1).mpr (hasSum_xfun_pos p hp c⁻¹)
-    rw [Finset.sum_range_one] at hy hx
-    simp only [if_true, sub_zero, Nat.succ_ne_zero, if_false] at hy hx
-    have hfun : (fun n : ℕ => TateCurve.yTerm ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p)
-        (HahnSeries.C c) (-((n : ℤ) + 1)))
-        = fun n => -TateCurve.yfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ (n + 1) * HahnSeries.C c⁻¹)
-            - TateCurve.xfun (((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) ^ (n + 1) * HahnSeries.C c⁻¹) := by
-      funext n; exact yTerm_neg_succ p hp c hc n
-    rw [hfun]
-    exact hy.neg.sub hx
-  exact HasSum.of_nat_of_neg_add_one hpos hneg
-
-theorem yfun_C (c : F) : TateCurve.yfun (HahnSeries.C c : LaurentSeries F) = HahnSeries.C (c ^ 2 / (1 - c) ^ 3) := by
-  rw [TateCurve.yfun, map_div₀, map_pow, map_pow, map_sub, map_one]
-
-set_option maxHeartbeats 3200000 in
-
-theorem pointY_toric (p : ℕ) [NeZero p] (c : Fˣ) (hc : (c : F) ≠ 1) :
-    TateCurve.pointY ((single (1 : ℤ) (1 : F) : LaurentSeries F) ^ p) (HahnSeries.C (c : F))
-      = (tateToricPoint F p c).2 := by
-  have hp : 0 < p := Nat.pos_of_ne_zero (NeZero.ne p)
-  have hc0 : (c : F) ≠ 0 := c.ne_zero
-  rw [tateToricPoint_snd, ofPowerSeries_eq_expand p hp _ ?side]
-  case side =>
-    intro m hpm
-    have hm0 : m ≠ 0 := fun h => hpm (h ▸ dvd_zero p)
-    rw [PowerSeries.coeff_mk, if_neg hm0, if_neg hpm, add_zero]
-    refine Finset.sum_eq_zero fun d hd => ?_
-    rw [if_neg]
-    exact fun hpd => hpm (hpd.trans (Nat.dvd_of_mem_divisors hd))
-  rw [TateCurve.pointY, (hasSum_yTerm_toric p hp (c : F) hc0).tsum_eq, s₁_X_pow p hp, yfun_C,
-    C_eq_expand_ofPowerSeries_C p hp]
-  set ψ : PowerSeries F →+* LaurentSeries F := (expand F p hp).comp (ofPowerSeries ℤ F) with hψ
-  simp only [xPos, yPos]
-  show ψ _ + ψ _ + (-ψ _ - ψ _) + ψ _ = ψ _
-  rw [← map_neg, ← map_sub, ← map_add, ← map_add, ← map_add]
-  congr 1
-  ext M
-  simp only [map_add, map_sub, map_neg, PowerSeries.coeff_mk, PowerSeries.coeff_C]
-  rcases Nat.eq_zero_or_pos M with rfl | hM
-  · simp [Ring.inverse_eq_inv, div_eq_mul_inv]
-  · have hpM : p * M ≠ 0 := Nat.mul_ne_zero hp.ne' hM.ne'
-    rw [if_neg hM.ne', if_neg hpM, if_pos (Dvd.intro M rfl), Nat.mul_div_cancel_left _ hp,
-      sum_divisors_mul_ite p hp M
-        (fun k => (((k.choose 2 : ℕ) : F) * (c : F) ^ k - (((k + 1).choose 2 : ℕ) : F) * ((c⁻¹ : Fˣ) : F) ^ k))]
-    simp only [Units.val_inv_eq_inv_val, Finset.sum_sub_distrib, zero_add, Nat.choose_succ_succ', Nat.choose_one_right,
-      Nat.cast_add, add_mul, Finset.sum_add_distrib]
-    ring
 
 end ModularCurve.BridgeX
 

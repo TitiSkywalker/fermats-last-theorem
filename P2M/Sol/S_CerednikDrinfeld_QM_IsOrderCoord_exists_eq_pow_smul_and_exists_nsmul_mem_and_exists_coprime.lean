@@ -25,13 +25,6 @@ theorem eq_zero_of_zsmul_eq_zero {z : ℤ} (hz : z ≠ 0) {m : ↥Λ} (h : z •
   · exact absurd (Int.cast_eq_zero.1 h1) hz
   · exact Subtype.ext h1
 
-theorem zsmul_right_injective {z : ℤ} (hz : z ≠ 0) : Function.Injective (fun m : ↥Λ => z • m) := by
-  intro m m' h
-  have : z • (m - m') = 0 := by
-    have h' : z • m = z • m' := h
-    rw [smul_sub, h', sub_self]
-  exact sub_eq_zero.1 (eq_zero_of_zsmul_eq_zero hz this)
-
 variable (q) in
 
 theorem isUnit_natCast_Zp2 {n : ℕ} (hn : n.Coprime q) : IsUnit (n : Zp2 q) := by
@@ -100,15 +93,6 @@ theorem coord_zsmul (z : ℤ) (m : ↥Λ) : coord (z • m) = z • coord m := b
   cases z with
   | ofNat n => rw [Int.ofNat_eq_natCast, natCast_zsmul, natCast_zsmul, coord_nsmul hcoord]
   | negSucc n => rw [negSucc_zsmul, negSucc_zsmul, coord_neg hcoord, coord_nsmul hcoord]
-
-theorem coord_sub (m m' : ↥Λ) : coord (m - m') = coord m - coord m' := by
-  rw [sub_eq_add_neg, hcoord.map_add, coord_neg hcoord, sub_eq_add_neg]
-
-theorem coord_sum {ι : Type} (s : Finset ι) (f : ι → ↥Λ) : coord (∑ i ∈ s, f i) = ∑ i ∈ s, coord (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, coord_zero hcoord]
-  | insert i s hi ih => rw [Finset.sum_insert hi, Finset.sum_insert hi, hcoord.map_add, ih]
 
 theorem red_add (m m' : ↥Λ) : red coord (m + m') = red coord m + red coord m' := by
   simp only [red, hcoord.map_add, Prod.fst_add, Prod.snd_add, map_add, Prod.mk_add_mk]

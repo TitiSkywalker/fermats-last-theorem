@@ -26,11 +26,6 @@ namespace L2Reduce
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem archWeightCharAt_eq {w : InfinitePlace F} (hw : w.IsReal) (n : ℤ) :
-    archWeightCharAt hw n =
-      (archWeightCharℝ n).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal hw) (norm_ringEquivRealOfIsReal hw)) :=
-  rfl
-
 theorem archWeightCharℝ_one_comp {w : InfinitePlace F} (hw : w.IsReal) :
     (archWeightCharℝ 1).comp (rowIsometrySubgroup₀Map (ringEquivRealOfIsReal hw) (norm_ringEquivRealOfIsReal hw)) =
       archWeightOneAt hw := by

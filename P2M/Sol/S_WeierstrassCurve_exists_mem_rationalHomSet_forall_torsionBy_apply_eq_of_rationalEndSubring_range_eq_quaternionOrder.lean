@@ -245,8 +245,6 @@ def homGrp (W X₀ : WeierstrassCurve κ) [W.IsElliptic] [X₀.IsElliptic] : Add
 
 variable {W X₀ : WeierstrassCurve κ} [W.IsElliptic] [X₀.IsElliptic]
 
-theorem mem_homGrp {ρ : Pt κ W →+ Pt κ X₀} : ρ ∈ homGrp W X₀ ↔ ρ ∈ rationalHomSet κ W X₀ := Iff.rfl
-
 variable {ℓ : ℕ}
 
 theorem natCard_addMonoidHom_tors [Fact ℓ.Prime] (hℓκ : (ℓ : κ) ≠ 0) :

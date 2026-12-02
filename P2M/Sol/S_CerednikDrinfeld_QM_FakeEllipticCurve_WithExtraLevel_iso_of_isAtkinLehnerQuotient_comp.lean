@@ -51,10 +51,6 @@ theorem aP_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]) �
   apply Subtype.ext
   simp only [aP_coe, Category.assoc, E.act_mul x y h]
 
-theorem aP_congr {x y : ↥Λ} (h : (x : ℍ[ℚ, a, b]) = (y : ℍ[ℚ, a, b])) (P : SchemeHomOver t E.f) :
-    aP E x P = aP E y P := by
-  obtain rfl : x = y := Subtype.ext h; rfl
-
 theorem aP_add (x y : ↥Λ) (P : SchemeHomOver t E.f) :
     aP E (x + y) P = E.L.mul t (aP E x P) (aP E y P) := E.act_add x y t P
 
@@ -94,23 +90,6 @@ theorem natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : (((n : ℚ)) : ℍ[ℚ, a, b]
 def PCond (r : ℕ) (m : ℍ[ℚ, a, b]) : Prop :=
   ∃ n : ℤ, m * star m = ((((r : ℤ) * n : ℚ)) : ℍ[ℚ, a, b])
 
-theorem pcond_natCast (r : ℕ) : PCond (a := a) (b := b) r ((r : ℚ) : ℍ[ℚ, a, b]) :=
-  ⟨r, by rw [star_coe, ← coe_mul]; exact congrArg (fun x : ℚ => (x : ℍ[ℚ, a, b])) (by norm_cast)⟩
-
-theorem pcond_intCast_mul (r : ℕ) (z : ℤ) : PCond (a := a) (b := b) r (((z * r : ℤ) : ℚ) : ℍ[ℚ, a, b]) :=
-  ⟨z * z * r, by rw [star_coe, ← coe_mul]; congr 1; push_cast; ring⟩
-
-theorem pcond_mul (hΛ : IsOrder Λ) (r : ℕ) {m m' : ℍ[ℚ, a, b]} (hm : PCond r m) (hm' : m' ∈ Λ) :
-    PCond r (m * m') := by
-  obtain ⟨n, hn⟩ := hm
-  obtain ⟨⟨k, hk⟩, -⟩ := QuaternionAlgebra.IsOrder.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hΛ hm'
-  refine ⟨n * k, ?_⟩
-  calc m * m' * star (m * m') = m * (m' * star m') * star m := by rw [star_mul]; simp only [mul_assoc]
-    _ = m * ((nrd m' : ℚ) : ℍ[ℚ, a, b]) * star m := by rw [mul_star_eq_coe_nrd, mul_assoc]
-    _ = ((k : ℚ) : ℍ[ℚ, a, b]) * (m * star m) := by rw [← hk, ← coe_commutes, mul_assoc]
-    _ = (((((r : ℤ) : ℚ) * ((n * k : ℤ) : ℚ) : ℚ)) : ℍ[ℚ, a, b]) := by
-        rw [hn, ← coe_mul]; exact congrArg (fun x : ℚ => (x : ℍ[ℚ, a, b])) (by push_cast; ring)
-
 end Arithmetic
 
 section Kernel
@@ -124,61 +103,6 @@ def Kill (r : ℕ) (P : SchemeHomOver t E.f) : Prop :=
 theorem kill_iff (r : ℕ) (P : SchemeHomOver t E.f) :
     Kill E r P ↔ ∀ m : ↥Λ, PCond r (m : ℍ[ℚ, a, b]) → aP E m P = E.L.one t :=
   ⟨fun h m ⟨n, hn⟩ => h m n hn, fun h m n hn => h m ⟨n, hn⟩⟩
-
-theorem swap (hΛ : IsOrder Λ) (q q' : ℕ) (hqq' : Nat.Coprime q q') (P : SchemeHomOver t E.f)
-    (A1 : ∀ m : ↥Λ, PCond q' (m : ℍ[ℚ, a, b]) → Kill E q (aP E m P)) :
-    ∀ m' : ↥Λ, PCond q (m' : ℍ[ℚ, a, b]) → Kill E q' (aP E m' P) := by
-  classical
-
-  obtain ⟨A, B, hAB⟩ := hqq'.isCoprime
-
-  let e₁ : ↥Λ := ⟨(((A * q : ℤ) : ℚ) : ℍ[ℚ, a, b]), intCast_mem hΛ _⟩
-  let e₂ : ↥Λ := ⟨(((B * q' : ℤ) : ℚ) : ℍ[ℚ, a, b]), intCast_mem hΛ _⟩
-  have he : e₁ + e₂ = ⟨1, hΛ.one_mem⟩ := by
-    apply Subtype.ext
-    show (((A * q : ℤ) : ℚ) : ℍ[ℚ, a, b]) + (((B * q' : ℤ) : ℚ) : ℍ[ℚ, a, b]) = 1
-    rw [← coe_add, ← coe_one]; congr 1; exact_mod_cast hAB
-  let cq : ↥Λ := ⟨((q : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ q⟩
-  let cA : ↥Λ := ⟨((A : ℚ) : ℍ[ℚ, a, b]), intCast_mem hΛ A⟩
-
-  have hP₁ : Kill E q' (aP E e₁ P) := by
-    rw [kill_iff]
-    intro m hm
-
-    have h1 : aP E cq (aP E m P) = E.L.one t := by
-      have := A1 m hm; rw [kill_iff] at this
-      exact this cq (pcond_natCast q)
-    have hmem : ((q : ℚ) : ℍ[ℚ, a, b]) * (m : ℍ[ℚ, a, b]) ∈ Λ := hΛ.mul_mem cq.2 m.2
-    rw [aP_mul E cq m hmem] at h1
-    have hmem2 : ((A : ℚ) : ℍ[ℚ, a, b]) * (((q : ℚ) : ℍ[ℚ, a, b]) * (m : ℍ[ℚ, a, b])) ∈ Λ := hΛ.mul_mem cA.2 hmem
-    have h2 : aP E ⟨_, hmem2⟩ P = E.L.one t := by
-      rw [← aP_mul E cA ⟨_, hmem⟩ hmem2, h1, aP_one]
-    rw [aP_mul E m e₁ (hΛ.mul_mem m.2 e₁.2), ← h2]
-    apply aP_congr
-    show (m : ℍ[ℚ, a, b]) * (((A * q : ℤ) : ℚ) : ℍ[ℚ, a, b]) = ((A : ℚ) : ℍ[ℚ, a, b]) * (((q : ℚ) : ℍ[ℚ, a, b]) * (m : ℍ[ℚ, a, b]))
-    simp only [mul_coe_eq_smul, coe_mul_eq_smul, smul_smul]
-    congr 1
-    push_cast
-    ring
-
-  have hP₂ : ∀ m' : ↥Λ, PCond q (m' : ℍ[ℚ, a, b]) → aP E m' (aP E e₂ P) = E.L.one t := by
-    intro m' hm'
-    have := A1 e₂ (pcond_intCast_mul (a := a) (b := b) q' B); rw [kill_iff] at this
-    exact this m' hm'
-
-  intro m' hm'
-  rw [kill_iff]
-  intro m hm
-  have hsplit : P = E.L.mul t (aP E e₁ P) (aP E e₂ P) := by
-    rw [← aP_add, he, aP_unit]
-  rw [hsplit, aP_hom, hP₂ m' hm', E.L.mul_one, aP_mul E m m' (hΛ.mul_mem m.2 m'.2)]
-  rw [kill_iff] at hP₁
-  exact hP₁ _ (pcond_mul hΛ q' hm m'.2)
-
-theorem swap_iff (hΛ : IsOrder Λ) (q q' : ℕ) (hqq' : Nat.Coprime q q') (P : SchemeHomOver t E.f) :
-    (∀ m : ↥Λ, PCond q' (m : ℍ[ℚ, a, b]) → Kill E q (aP E m P)) ↔
-      (∀ m' : ↥Λ, PCond q (m' : ℍ[ℚ, a, b]) → Kill E q' (aP E m' P)) :=
-  ⟨swap E hΛ q q' hqq' P, swap E hΛ q' q hqq'.symm P⟩
 
 end Kernel
 

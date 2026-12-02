@@ -739,11 +739,6 @@ def φ : R₀ →+* Tq Mℤ :=
 
 @[scoped simp] theorem coe_φ (t : R₀) : (φ Mℤ t : Matrix (Fin n) (Fin n) ℚ) = MK Mℤ ℚ t := rfl
 
-theorem adjoin_range_φ : Algebra.adjoin ℚ (Set.range (φ Mℤ)) = ⊤ := by
-  apply Subalgebra.map_injective (f := (Tq Mℤ).val) Subtype.val_injective
-  rw [AlgHom.map_adjoin, Algebra.map_top, Subalgebra.range_val, ← Set.range_comp]
-  rfl
-
 theorem toSubmodule_Tq_le : Subalgebra.toSubmodule (Tq Mℤ) ≤
     Submodule.span ℚ (Set.range (cK Mℤ ℚ)) := by
   rw [Tq, Algebra.adjoin_eq_span]
@@ -786,11 +781,6 @@ def ψ : (Fin 2 → Tq Mℤ) →ₗ[ℚ] (Fin n → ℚ) where
 theorem ψ_apply (s : Fin 2 → Tq Mℤ) :
     ψ Mℤ vq s = ∑ a, ((s a : Tq Mℤ) : Matrix (Fin n) (Fin n) ℚ) *ᵥ vp vq a := rfl
 
-theorem ψ_equivariant (t : R₀) (s : Fin 2 → Tq Mℤ) :
-    ψ Mℤ vq (φ Mℤ t • s) = MK Mℤ ℚ t *ᵥ ψ Mℤ vq s := by
-  simp only [ψ_apply, Pi.smul_apply, smul_eq_mul, Subalgebra.coe_mul, coe_φ, Matrix.mulVec_sum,
-    Matrix.mulVec_mulVec]
-
 theorem ψ_surjective (hv : IsUnit (Φ Mℤ hn ℚ vq)) : Function.Surjective (ψ Mℤ vq) := by
   rw [← LinearMap.range_eq_top, eq_top_iff]
   have hvp : IsUnit (Φ Mℤ hn ℚ (vp vq)) := hv
@@ -818,18 +808,6 @@ theorem ψ_bijective (hv : IsUnit (Φ Mℤ hn ℚ vq)) : Function.Bijective (ψ 
   have hker : finrank ℚ (LinearMap.ker (ψ Mℤ vq)) = 0 := by omega
   rw [← LinearMap.ker_eq_bot]
   exact Submodule.finrank_eq_zero.mp hker
-
-theorem exists_equiv (hv : IsUnit (Φ Mℤ hn ℚ vq)) :
-    ∃ e : (Fin n → ℚ) ≃ₗ[ℚ] (Fin 2 → Tq Mℤ),
-      ∀ (t : R₀) (v : Fin n → ℚ), e (MK Mℤ ℚ t *ᵥ v) = φ Mℤ t • e v := by
-  let e := (LinearEquiv.ofBijective (ψ Mℤ vq) (ψ_bijective Mℤ hn vq hv)).symm
-  refine ⟨e, fun t v => ?_⟩
-  apply e.symm.injective
-  rw [LinearEquiv.symm_apply_apply]
-  change MK Mℤ ℚ t *ᵥ v = ψ Mℤ vq (φ Mℤ t • e v)
-  rw [ψ_equivariant]
-  congr 1
-  exact (LinearEquiv.ofBijective (ψ Mℤ vq) (ψ_bijective Mℤ hn vq hv)).apply_symm_apply v |>.symm
 
 theorem toSubmodule_Tq_eq_span : Subalgebra.toSubmodule (Tq Mℤ) =
     Submodule.span ℚ (Set.range (MK Mℤ ℚ)) := by
@@ -898,9 +876,6 @@ theorem castc_zero : castc b (0 : Λ) = 0 := by
   funext j; simp [castc]
 
 theorem castc_nsmul (k : ℕ) (x : Λ) : castc b (k • x) = (k : ℚ) • castc b x := by
-  funext j; simp [castc]
-
-theorem castc_zsmul (k : ℤ) (x : Λ) : castc b (k • x) = (k : ℚ) • castc b x := by
   funext j; simp [castc]
 
 theorem castc_ρ (t : R₀) (x : Λ) : castc b (ρ t x) = W1D.MK (M ρ b) ℚ t *ᵥ castc b x := by

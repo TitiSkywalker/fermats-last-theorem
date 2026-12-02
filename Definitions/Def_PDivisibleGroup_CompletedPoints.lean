@@ -71,9 +71,6 @@ def CPoints : AddSubgroup (∀ i : ℕ, G.Points (S ⧸ Ideal.span {(p : S) ^ i}
   zero_mem' i := by rw [Pi.zero_apply, Pi.zero_apply, map_zero]
   neg_mem' {x} hx i := by rw [Pi.neg_apply, Pi.neg_apply, map_neg, hx i]
 
-theorem mem_cpoints_iff (x : ∀ i : ℕ, G.Points (S ⧸ Ideal.span {(p : S) ^ i})) :
-    x ∈ G.CPoints S ↔ ∀ i, G.pointsMap (reduceModPow R p S i) (x (i + 1)) = x i := Iff.rfl
-
 theorem CPoints.pointsMap_reduceModPow_succ (x : G.CPoints S) (i : ℕ) :
     G.pointsMap (reduceModPow R p S i) ((x : ∀ i, G.Points (S ⧸ Ideal.span {(p : S) ^ i})) (i + 1)) =
       (x : ∀ i, G.Points (S ⧸ Ideal.span {(p : S) ^ i})) i :=
@@ -88,9 +85,6 @@ def cpointsProj (i : ℕ) : G.CPoints S →+ G.Points (S ⧸ Ideal.span {(p : S)
   toFun x := (x : ∀ i, G.Points (S ⧸ Ideal.span {(p : S) ^ i})) i
   map_zero' := rfl
   map_add' _ _ := rfl
-
-theorem cpointsProj_apply (i : ℕ) (x : G.CPoints S) :
-    G.cpointsProj S i x = (x : ∀ i, G.Points (S ⧸ Ideal.span {(p : S) ^ i})) i := rfl
 
 @[simp] theorem pointsMap_reduceModPow_cpointsProj_succ (i : ℕ) (x : G.CPoints S) :
     G.pointsMap (reduceModPow R p S i) (G.cpointsProj S (i + 1) x) = G.cpointsProj S i x :=
@@ -151,13 +145,6 @@ theorem cpointsMap_comp (φ : S →ₐ[R] S') (ψ : S' →ₐ[R] S'') :
   rw [cpointsProj_cpointsMap, mapModPow_comp, pointsMap_comp]
   rfl
 
-theorem cpointsMap_toCPoints (φ : S →ₐ[R] S') (z : G.Points S) :
-    G.cpointsMap φ (G.toCPoints S z) = G.toCPoints S' (G.pointsMap φ z) := by
-  refine cpointsProj_ext G S' fun i => ?_
-  rw [cpointsProj_cpointsMap, cpointsProj_toCPoints, cpointsProj_toCPoints, ← AddMonoidHom.comp_apply,
-    ← AddMonoidHom.comp_apply, ← pointsMap_comp, ← pointsMap_comp]
-  rfl
-
 end Map
 
 instance CPoints.instDistribMulAction : DistribMulAction (S ≃ₐ[R] S) (G.CPoints S) where
@@ -177,10 +164,6 @@ instance CPoints.instDistribMulAction : DistribMulAction (S ≃ₐ[R] S) (G.CPoi
 
 theorem CPoints.smul_def (σ : S ≃ₐ[R] S) (x : G.CPoints S) :
     σ • x = G.cpointsMap (σ : S →ₐ[R] S) x := rfl
-
-theorem CPoints.smul_toCPoints (σ : S ≃ₐ[R] S) (z : G.Points S) :
-    σ • G.toCPoints S z = G.toCPoints S (σ • z) := by
-  rw [CPoints.smul_def, cpointsMap_toCPoints, Points.smul_def]
 
 end PDivisibleGroup
 

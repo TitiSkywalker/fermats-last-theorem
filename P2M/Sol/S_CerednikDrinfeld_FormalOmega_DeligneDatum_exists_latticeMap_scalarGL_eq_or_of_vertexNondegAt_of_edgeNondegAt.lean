@@ -58,14 +58,6 @@ theorem mem_sup_smul_top_of_mkQ_mem {V : Type} [AddCommGroup V] [Module R V] (N 
     rw [Submodule.mem_comap, Submodule.map_smul'', Submodule.map_top, Submodule.range_mkQ]; exact hx
   rwa [Submodule.comap_map_mkQ] at this
 
-theorem mkQ_mem_of_mem_sup_smul_top {V : Type} [AddCommGroup V] [Module R V] (N : Submodule R V) (I : Ideal R)
-    (x : V) (hx : x ∈ N ⊔ (I • ⊤ : Submodule R V)) : N.mkQ x ∈ (I • ⊤ : Submodule R (V ⧸ N)) := by
-  obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp hx
-  have hy0 : N.mkQ y = 0 := by rw [Submodule.mkQ_apply]; exact (Submodule.Quotient.mk_eq_zero N).mpr hy
-  rw [map_add, hy0, zero_add]
-  have : N.mkQ z ∈ (I • ⊤ : Submodule R V).map N.mkQ := Submodule.mem_map_of_mem hz
-  rwa [Submodule.map_smul'', Submodule.map_top, Submodule.range_mkQ] at this
-
 end Generation
 
 section Transitions

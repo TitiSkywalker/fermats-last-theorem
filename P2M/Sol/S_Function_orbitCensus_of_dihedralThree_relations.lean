@@ -16,11 +16,6 @@ theorem b_injective : Function.Injective b := fun x y h => by
   have := congrArg (fun z => b (b z)) h
   simpa [hb] using this
 
-include ha in
-theorem a_injective : Function.Injective a := fun x y h => by
-  have := congrArg a h
-  simpa [ha] using this
-
 include hb hab in
 
 theorem abb (x : X) : a (b (b x)) = b (a x) := by

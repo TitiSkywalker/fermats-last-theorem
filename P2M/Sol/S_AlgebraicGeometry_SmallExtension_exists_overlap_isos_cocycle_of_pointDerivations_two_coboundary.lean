@@ -96,16 +96,6 @@ theorem specMap_rmap_isoSpec_inv {X Y : Scheme.{u}} {U : X.Opens} {V : Y.Opens} 
     Spec.map (rmap U V θ) ≫ hV.isoSpec.inv = hU.isoSpec.inv ≫ θ := by
   rw [Iso.comp_inv_eq, Category.assoc, isoSpec_rmap hU hV, Iso.inv_hom_id_assoc]
 
-theorem flat_sections {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [hf : Flat f] {U : X.Opens}
-    (hU : IsAffineOpen U) :
-    letI := algebraOfHom f U
-    Module.Flat R Γ(X, U) := by
-  have h := HasRingHomProperty.appLE @Flat f hf ⟨⊤, isAffineOpen_top _⟩ ⟨U, hU⟩ (by simp)
-  have h' : RingHom.Flat ((Scheme.ΓSpecIso (.of R)).inv ≫ f.appLE ⊤ U le_top).hom := by
-    rw [CommRingCat.hom_comp]
-    exact RingHom.Flat.comp (RingHom.Flat.of_bijective (Scheme.ΓSpecIso (.of R)).symm.commRingCatIsoToRingEquiv.bijective) h
-  exact h'
-
 theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) {U : X.Opens}
     (hU : IsAffineOpen U) :
     letI := algebraOfHom f U

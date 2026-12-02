@@ -55,11 +55,6 @@ noncomputable def resL {X : Scheme.{u}} (M : X.Modules) {R : Type*} [CommRing R]
       show M.presheaf.map i.op (φ r • s) = φ' r • M.presheaf.map i.op s
       rw [Scheme.Modules.map_smul, hφ] }
 
-theorem resL_apply {X : Scheme.{u}} (M : X.Modules) {R : Type*} [CommRing R] {W W' : X.Opens} (i : W' ⟶ W)
-    (φ : R →+* Γ(X, W)) (φ' : R →+* Γ(X, W')) (hφ : ∀ r, X.presheaf.map i.op (φ r) = φ' r) (s : Γ(M, W)) :
-    resL M i φ φ' hφ s = M.presheaf.map i.op s :=
-  rfl
-
 theorem one_smul_tmul {R : Type*} [CommSemiring R] {R' : Type*} [CommSemiring R'] [Algebra R R']
     {P : Type*} [AddCommMonoid P] [Module R P] (s : R') (p : P) :
     s ⊗ₜ[R] p = s • ((1 : R') ⊗ₜ[R] p) := by

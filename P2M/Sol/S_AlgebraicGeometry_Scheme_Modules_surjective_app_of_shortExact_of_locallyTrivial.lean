@@ -223,8 +223,6 @@ def cover : (U : Scheme.{u}).OrderedAffineCover where
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcov hy)
     exact Opens.mem_iSup.mpr ⟨⟨i⟩, hi⟩
 
-theorem cover_U (i : ULift.{u} (Fin n)) : (cover U hU f hcov).U i = U.ι ⁻¹ᵁ D U f i.down := rfl
-
 abbrev F : OModulePresheaf (U : Scheme.{u}).toSpecΓ :=
   OModulePresheaf.ofModules (U : Scheme.{u}).toSpecΓ ((Scheme.Modules.pullback U.ι).obj S.X₁)
 
@@ -272,9 +270,6 @@ theorem res_u'_eq (τ : (cover U hU f hcov).Idx 2) (j : Fin 3) (a b : Fin n)
   subst e0; subst e1
   rw [F_res_apply, u', ← map_pull]
   simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
-
-theorem face_val (τ : (cover U hU f hcov).Idx 2) (j : Fin 3) (k : Fin 2) :
-    ((cover U hU f hcov).face τ j).1 k = τ.1 (j.succAbove k) := rfl
 
 theorem d_u' (hcoc : ∀ i j k : Fin n,
       S.X₁.presheaf.map (homOfLE (le_inf (D3_le_mid U f i j k) (D3_le_right U f i j k))).op (u j k)

@@ -72,11 +72,6 @@ theorem im_pos_of_im_mob_pos (γ : SL(2, ℤ)) {z : ℂ} (h : 0 < (mob γ z).im)
     div_nonpos_of_nonpos_of_nonneg hz (Complex.normSq_nonneg _)
   linarith
 
-theorem mob_inv_mob (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) : mob γ⁻¹ (mob γ z) = z := by
-  have := mob_mob γ⁻¹ γ ⟨z, hz⟩
-  rw [inv_mul_cancel, mob_one_apply] at this
-  exact this
-
 theorem finite_moving (K L : Set ℍ) (hK : IsCompact K) (hL : IsCompact L) :
     {γ : SL(2, ℤ) | ((fun τ : ℍ => γ • τ) '' K ∩ L).Nonempty}.Finite := by
   have h := ProperlyDiscontinuousSMul.finite_disjoint_inter_image (Γ := 𝒮ℒ) (T := ℍ) hK hL
@@ -318,8 +313,6 @@ def cosetEquiv : (G ⧸ Γ) × Γ ≃ G where
   right_inv g := by
     simp only
     rw [mul_inv_cancel_left]
-
-theorem cosetEquiv_apply (p : (G ⧸ Γ) × Γ) : cosetEquiv Γ p = p.1.out * p.2 := rfl
 
 theorem finsum_sum_coset [Fintype (G ⧸ Γ)] {M : Type*} [AddCommMonoid M] (f : G → M)
     (hf : Function.HasFiniteSupport f) :

@@ -489,23 +489,6 @@ theorem inv_mem_of_isUnit_G {F : Type*} [Field F] {O : ValuationSubring F} {x : 
     exact (eq_inv_of_mul_eq_one_right h1)
   exact hval ▸ ((u⁻¹ : Oˣ) : O).2
 
-p2m_open_scoped "AlgebraicCurve.ComponentChart" in
-
-theorem ComponentChart.residue_inv_G
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0)
-    (hfi : f⁻¹ ∈ C.integers) : C.residue ⟨f⁻¹, hfi⟩ = (C.residue ⟨f, hf⟩)⁻¹ := by
-  have hf0 : f ≠ 0 := by
-    rintro rfl; apply hres
-    have : (⟨(0 : F), hf⟩ : C.integers) = 0 := rfl
-    rw [this, map_zero]
-  have h1 : C.residue ⟨f⁻¹, hfi⟩ * C.residue ⟨f, hf⟩ = 1 := by
-    rw [← map_mul]
-    have : (⟨f⁻¹, hfi⟩ : C.integers) * ⟨f, hf⟩ = 1 := Subtype.ext (inv_mul_cancel₀ hf0)
-    rw [this, map_one]
-  exact eq_inv_of_mul_eq_one_left h1
-
 namespace ComponentChart
 p2m_open_scoped "AlgebraicCurve.ComponentChart" in
 
@@ -549,23 +532,6 @@ theorem mem_maximalIdeal_of_abv_lt_one_G {L : Type*} [Field L] {A : ValuationSub
   rw [map_inv₀] at hxinv
   have : 1 < (μ x)⁻¹ := (one_lt_inv₀ (μ.pos hx0)).2 h
   linarith
-
-theorem residue_ne_zero_of_abv_eq_one_G {L : Type*} [Field L] {A : ValuationSubring L}
-    (μ : AbsoluteValue L ℝ) (hμA : ∀ a : L, a ∈ A ↔ μ a ≤ 1)
-    {x : L} (hx : x ∈ A) (h : μ x = 1) : IsLocalRing.residue ↥A ⟨x, hx⟩ ≠ 0 := by
-  rw [IsLocalRing.residue_ne_zero_iff_isUnit]
-  have hx0 : x ≠ 0 := fun h0 => by rw [h0, map_zero] at h; exact zero_ne_one h
-  have hinv : x⁻¹ ∈ A := (hμA _).2 (by rw [map_inv₀, h, inv_one])
-  exact isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hx0)⟩
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-theorem Place.evalAt_add_G {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [v.algebraMap_evalAt hv (add_mem hf hg), map_add, v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_add]
-  rfl
 
 namespace Annulus p2m_export "AlgebraicCurve.Annulus" "IsAttached existsUnique_evalAt_eq modulus modulus_mem dom mem_dom param ord_param_sub sum_ord_mul_log_abv_param_eq_of_isAttached_both_ends abv_evalAt_le_max_of_isAttached_both_ends abv_evalAt_sub_eq_abv_param_sub_of_ord_residue_eq_one_of_abv_le exists_abv_evalAt_sub_mul_eq_of_ord_residue_eq_one_of_abv_lt" end Annulus
 p2m_open_scoped "AlgebraicCurve.Annulus" in

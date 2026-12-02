@@ -78,12 +78,6 @@ theorem isAffineGeomPlace_sp_of_ord_pos (P : PlaceSpecialization A q N data hKr 
 theorem heckeAlphaBar_jBarN : heckeAlphaBar 𝕂 N q (jBarN N) = jFun N q :=
   Subtype.ext (coe_heckeAlphaBar N q _)
 
-theorem heckeBetaBar_jBarN : heckeBetaBar 𝕂 N q (jBarN N) = jQFun N q := by
-  apply Subtype.ext
-  rw [coe_heckeBetaBar]
-  show qExpand 𝕂 q (coeffEmb 𝕂 jq) = coeffEmb 𝕂 (qExpand ℚ q jq)
-  rw [coeffEmb, ModularCurve.coeffMap_qExpand]
-
 theorem isCuspidal_of_not_isAffineGeomPlace_reduceFst' (P : PlaceSpecialization A q N data hKr k red hα hβ)
     (V : Place 𝕂 (modularFunctionFieldBar (N * q))) (hV : ¬ IsAffineGeomPlace k N (P.reduceFst V)) :
     IsCuspidal P V := by
@@ -96,19 +90,6 @@ theorem isCuspidal_of_not_isAffineGeomPlace_reduceFst' (P : PlaceSpecialization 
       = heckeAlphaBar 𝕂 N q (jBarN N - algebraMap 𝕂 (modularFunctionFieldBar N) (a : 𝕂)) := by
     rw [map_sub, heckeAlphaBar_jBarN, AlgHom.commutes]
   rw [e, Place.ord_restrictAlong (heckeAlphaBar 𝕂 N q) hα] at h
-  exact isAffineGeomPlace_sp_of_ord_pos P _ a (pos_of_mul_pos_right h (by exact_mod_cast Nat.zero_le _))
-
-theorem isCuspidal'_of_not_isAffineGeomPlace_reduceSnd' (P : PlaceSpecialization A q N data hKr k red hα hβ)
-    (V : Place 𝕂 (modularFunctionFieldBar (N * q))) (hV : ¬ IsAffineGeomPlace k N (P.reduceSnd V)) :
-    IsCuspidal' P V := by
-  intro a
-  by_contra h
-  push Not at h
-  apply hV
-  have e : jQFun N q - algebraMap 𝕂 (modularFunctionFieldBar (N * q)) (a : 𝕂)
-      = heckeBetaBar 𝕂 N q (jBarN N - algebraMap 𝕂 (modularFunctionFieldBar N) (a : 𝕂)) := by
-    rw [map_sub, heckeBetaBar_jBarN, AlgHom.commutes]
-  rw [e, Place.ord_restrictAlong (heckeBetaBar 𝕂 N q) hβ] at h
   exact isAffineGeomPlace_sp_of_ord_pos P _ a (pos_of_mul_pos_right h (by exact_mod_cast Nat.zero_le _))
 
 end Packet

@@ -98,8 +98,6 @@ def cA : (Auniv p)ˣ :=
 
 @[scoped simp] theorem val_cA : (cA p : Auniv p) = ρ p := rfl
 
-theorem cA_pow : cA p ^ p = 1 := Units.ext (by rw [Units.val_pow_eq_pow_val, val_cA, ρ_pow, Units.val_one])
-
 def toRing (K : Type*) [CommRing K] (c : K) (hc : c ^ p = 1) : Auniv p →+* K :=
   AdjoinRoot.lift (Int.castRingHom K) c (by rw [eval₂_sub, eval₂_X_pow, eval₂_one, hc, sub_self])
 

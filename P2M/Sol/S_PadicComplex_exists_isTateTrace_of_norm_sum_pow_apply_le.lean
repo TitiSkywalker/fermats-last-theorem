@@ -134,12 +134,6 @@ variable (hfin : ∀ m, FiniteDimensional ℚ_[p] (Km m))
 lemma index_eq (n : ℕ) : (Km n).fixingSubgroup.index = Module.finrank ℚ_[p] (Km n) :=
   (IntermediateField.finrank_eq_fixingSubgroup_index _ (Km n)).symm
 
-include hfin in
-lemma index_ne_zero (n : ℕ) : (Km n).fixingSubgroup.index ≠ 0 := by
-  haveI := hfin n
-  rw [index_eq p]
-  exact Module.finrank_pos.ne'
-
 include hfin hdeg hmono in
 lemma relIndex_eq (n : ℕ) :
     (Km (n + 1)).fixingSubgroup.relIndex (Km n).fixingSubgroup = p := by
@@ -799,8 +793,6 @@ def fSc (m : ℕ) : towerSubmodule p H →L[ℚ_[p]] ℂ_[p] :=
 def incl : towerSubmodule p H →L[ℚ_[p]] (towerSubmodule p H).topologicalClosure :=
   { Submodule.inclusion (Submodule.le_topologicalClosure _) with
     cont := continuous_inclusion (Submodule.le_topologicalClosure _) }
-
-lemma incl_apply (z : towerSubmodule p H) : (incl p H z : ℂ_[p]) = z := rfl
 
 lemma denseRange_incl : DenseRange (incl p H) := by
   have : DenseRange (Set.inclusion

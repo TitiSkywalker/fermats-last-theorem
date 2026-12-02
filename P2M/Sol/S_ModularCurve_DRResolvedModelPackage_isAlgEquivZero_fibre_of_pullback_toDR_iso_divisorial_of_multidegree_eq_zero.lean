@@ -109,10 +109,6 @@ theorem isAlgEquivZero_fibre_of_closedPoint
   exact ((Scheme.Modules.pullbackComp e.inv _).app _) ≪≫ ((Scheme.Modules.pullbackComp _ _).app M) ≪≫
     (Scheme.Modules.pullbackCongr (by rw [Category.assoc, ← he2, Iso.inv_hom_id_assoc])).app M
 
-noncomputable def pullbackUnitIso' {X Y : Scheme.{u}} (f : X ⟶ Y) :
-    (Scheme.Modules.pullback f).obj (SheafOfModules.unit Y.ringCatSheaf) ≅ SheafOfModules.unit X.ringCatSheaf :=
-  Scheme.Modules.pullbackUnitIso f
-
 theorem nonempty_pullback_iso_pullback_unit_of_iso_comp
     {A B X P : Scheme.{u}} (i : A ⟶ X) (j : B ⟶ X) (e₁ : A ≅ B) (he₁ : e₁.hom ≫ j = i) (g : X ⟶ P) (q : B ⟶ P) (hq : j ≫ g = q)
     (M : P.Modules) (h : Nonempty ((Scheme.Modules.pullback q).obj M ≅ SheafOfModules.unit B.ringCatSheaf)) :

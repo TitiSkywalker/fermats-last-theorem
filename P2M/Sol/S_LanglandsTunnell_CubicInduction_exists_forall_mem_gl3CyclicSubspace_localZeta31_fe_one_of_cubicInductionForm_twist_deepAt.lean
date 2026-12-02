@@ -274,37 +274,6 @@ theorem eq_comp_idelicNorm_of_forall_apply_uniformizerIdele_eq
       rw [MonoidHom.mul_apply, MonoidHom.inv_apply, h1, mul_inv_cancel]
   exact mul_inv_eq_one.mp hθ1
 
-theorem exists_finset_badPlaces (K : Type) [Field K] [NumberField K]
-    [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
-    (SQ : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hSQ : ∀ 𝔓 : HeightOneSpectrum (𝓞 K), 𝔓.under (𝓞 ℚ) ∉ SQ →
-        Ideal.ramificationIdx' (𝔓.under (𝓞 ℚ)).asIdeal 𝔓.asIdeal = 1)
-    (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (hν : Continuous ν) :
-    ∃ T : Finset (HeightOneSpectrum (𝓞 ℚ)), ∀ v, IsBadPlace K ν v → v ∈ T := by
-  classical
-  obtain ⟨Sν, hSν⟩ := NumberField.TateGlobal.exists_finset_forall_isUnramifiedCharAt_of_continuous K ν hν
-  refine ⟨SQ ∪ Sν.image (fun 𝔓 => 𝔓.under (𝓞 ℚ)), fun v hv => ?_⟩
-  rcases hv with ⟨𝔓, h𝔓, hne⟩ | ⟨𝔓, h𝔓, hram⟩
-  · rw [mem_primeFibre] at h𝔓
-    by_contra hv
-    apply hne
-    have := hSQ 𝔓 (fun h => hv (Finset.mem_union_left _ (h𝔓 ▸ h)))
-    rwa [h𝔓] at this
-  · rw [mem_primeFibre] at h𝔓
-    exact Finset.mem_union_right _ (Finset.mem_image.mpr ⟨𝔓, by_contra fun h => hram (hSν 𝔓 h), h𝔓⟩)
-
-theorem not_isRamifiedIn_of_not_mem (K : Type) [Field K] [NumberField K]
-    [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
-    (SQ : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (hSQ : ∀ 𝔓 : HeightOneSpectrum (𝓞 K), 𝔓.under (𝓞 ℚ) ∉ SQ →
-        Ideal.ramificationIdx' (𝔓.under (𝓞 ℚ)).asIdeal 𝔓.asIdeal = 1)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hv : v ∉ SQ) : ¬ IsRamifiedIn K v := by
-  rintro ⟨𝔓, h𝔓, hne⟩
-  rw [mem_primeFibre] at h𝔓
-  apply hne
-  have := hSQ 𝔓 (h𝔓 ▸ hv)
-  rwa [h𝔓] at this
-
 theorem continuous_centralChar (K : Type) [Field K] [NumberField K]
     [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
     (ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ) (μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ)
@@ -469,15 +438,6 @@ theorem isArchCompAt_of_mul_of_zero_zero (K : Type) [Field K] [NumberField K]
   have e : archLocalChar (ν * χ) w x = archLocalChar ν w x * archLocalChar χ w x := rfl
   rw [e, Units.val_mul, h2, mul_one] at h1
   exact h1
-
-theorem isArchCompAt_inv_zero_zero (K : Type) [Field K] [NumberField K]
-    (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (w : InfinitePlace K) (hχ : IsArchCompAt K χ w 0 0) :
-    IsArchCompAt K χ⁻¹ w 0 0 := by
-  intro x
-  have h := hχ x
-  simp only [mul_zero, Complex.cpow_zero, zpow_zero, mul_one] at h ⊢
-  have : archLocalChar χ⁻¹ w x = (archLocalChar χ w x)⁻¹ := rfl
-  rw [this, Units.val_inv_eq_inv_val, h, inv_one]
 
 theorem heckeDatum_archFactor_eq (F : Type) [Field F] [NumberField F] (χ χ' : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
     (uR : ∀ w : InfinitePlace F, w.IsReal → ℂ) (aR : ∀ w : InfinitePlace F, w.IsReal → ZMod 2)

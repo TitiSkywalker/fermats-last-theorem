@@ -39,9 +39,6 @@ def s1_Zhat : Subring 𝔸f where
     have : (-a) v = -(a v) := rfl
     rw [this]; exact neg_mem (ha v)
 
-theorem s1_mem_Zhat_iff (a : 𝔸f) : a ∈ s1_Zhat ↔ ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ :=
-  Iff.rfl
-
 theorem s1_valued_algebraMap_apply (q : ℚ) (v : HOS) :
     Valued.v ((algebraMap ℚ 𝔸f q) v) = v.valuation ℚ q := by
   have h : (algebraMap ℚ 𝔸f q) v = ((WithVal.equiv (v.valuation ℚ)).symm q : v.adicCompletion ℚ) := rfl
@@ -56,10 +53,6 @@ theorem s1_valuation_intCast_le_one (v : HOS) (m : ℤ) : v.valuation ℚ (m : �
   have h : v.valuation ℚ (algebraMap (𝓞 ℚ) ℚ (m : 𝓞 ℚ)) ≤ 1 :=
     IsDedekindDomain.HeightOneSpectrum.valuation_le_one (K := ℚ) v (m : 𝓞 ℚ)
   rwa [map_intCast] at h
-
-theorem s1_valuation_natCast_le_one (v : HOS) (n : ℕ) : v.valuation ℚ (n : ℚ) ≤ 1 := by
-  have h := s1_valuation_intCast_le_one v (n : ℤ)
-  rwa [Int.cast_natCast] at h
 
 theorem s1_algebraMap_intCast_mem_Zhat (m : ℤ) : algebraMap ℚ 𝔸f (m : ℚ) ∈ s1_Zhat := fun v =>
   (s1_algebraMap_apply_mem_integers_iff _ v).mpr (s1_valuation_intCast_le_one v m)
@@ -382,12 +375,6 @@ theorem stabilizer_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (hS : QuaternionAlg
   exact mem_stabilizer_of_coe_mem_of_coe_inv_mem hR (box_mono h (coe_mem_box_of_mem_stabilizer hS hu))
     (box_mono h (coe_inv_mem_box_of_mem_stabilizer hS hu))
 
-theorem mem_stabilizer_iff {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : QuaternionAlgebra.IsOrder Λ) (u : (ℍ𝔸)ˣ) :
-    u ∈ Submodule.finiteIdeleStabilizer Λ ↔
-      (u : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ ∧ ((u⁻¹ : (ℍ𝔸)ˣ) : ℍ𝔸) ∈ Submodule.finiteAdeleBox Λ :=
-  ⟨fun hu => ⟨coe_mem_box_of_mem_stabilizer hΛ hu, coe_inv_mem_box_of_mem_stabilizer hΛ hu⟩,
-   fun h => mem_stabilizer_of_coe_mem_of_coe_inv_mem hΛ h.1 h.2⟩
-
 end HeckeLocal
 
 noncomputable section
@@ -452,12 +439,6 @@ theorem conj_unit {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : QuaternionAlgebra.IsO
   rw [← one_mul u, Submodule.conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer X hX.one_mem
     (fun x y hx hy => hX.mul_mem hx hy) 1 u hu, conj_one hX]
 
-theorem conj_mono {X Y : Submodule ℤ ℍ[ℚ, a, b]} (h : X ≤ Y) (g : (ℍ𝔸)ˣ) :
-    Submodule.conjByFiniteIdele X g ≤ Submodule.conjByFiniteIdele Y g := by
-  intro z hz
-  rw [q15_mem_conj_iff_conj_mem] at hz ⊢
-  exact HeckeLocal.box_mono h hz
-
 theorem isOrder_meetOrder {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : QuaternionAlgebra.IsOrder R) (n : (ℍ𝔸)ˣ) :
     QuaternionAlgebra.IsOrder (CerednikDrinfeld.meetOrder R n) := by
   have hRn := QuaternionAlgebra.IsOrder.conjByFiniteIdele R hR n
@@ -504,32 +485,6 @@ theorem stabU (R : Submodule ℤ ℍ[ℚ, a, b]) (hR : QuaternionAlgebra.IsOrder
       h u huRn, hA]
   · rw [Submodule.conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer _ hR.one_mem (fun x y hx hy => hR.mul_mem hx hy)
       h u huR]
-    exact hB
-
-theorem stabL (Λ O : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder Λ) (hO : QuaternionAlgebra.IsOrder O)
-    (hOΛ : O ≤ Λ) (ℓ : ℕ) {u h : (ℍ𝔸)ˣ} (hu : u ∈ Submodule.finiteIdeleStabilizer O)
-    (hh : h ∈ CerednikDrinfeld.levelHeckeUSet Λ O ℓ) :
-    u * h ∈ CerednikDrinfeld.levelHeckeUSet Λ O ℓ ∧ h * u ∈ CerednikDrinfeld.levelHeckeUSet Λ O ℓ := by
-  have huΛ : u ∈ Submodule.finiteIdeleStabilizer Λ := HeckeLocal.stabilizer_mono hO hΛ hOΛ hu
-  obtain ⟨hp, hA, hB⟩ := hh
-  refine ⟨⟨HeckeLocal.mul_mem_primeHeckeSet_of_mem_stabilizer hO ℓ hu hp, ?_, ?_⟩,
-    ⟨HeckeLocal.mul_mem_primeHeckeSet_of_mem_stabilizer' hO ℓ hu hp, ?_, ?_⟩⟩
-  · intro heq
-    apply hA
-    calc Submodule.conjByFiniteIdele O h
-        = Submodule.conjByFiniteIdele O (u⁻¹ * (u * h)) := by rw [inv_mul_cancel_left]
-      _ = Submodule.conjByFiniteIdele (Submodule.conjByFiniteIdele O (u * h)) u⁻¹ := conj_mul hO u⁻¹ (u * h)
-      _ = O := by rw [heq, conj_unit hO (inv_mem hu)]
-  · intro hle
-    apply hB
-    have h1 := conj_mono hle u⁻¹
-    rw [conj_unit hO (inv_mem hu), ← conj_mul hΛ u⁻¹ (u * h), inv_mul_cancel_left] at h1
-    exact h1
-  · rw [Submodule.conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer _ hO.one_mem (fun x y hx hy => hO.mul_mem hx hy)
-      h u hu]
-    exact hA
-  · rw [Submodule.conjByFiniteIdele_mul_eq_of_mem_finiteIdeleStabilizer _ hΛ.one_mem (fun x y hx hy => hΛ.mul_mem hx hy)
-      h u huΛ]
     exact hB
 
 end STAB

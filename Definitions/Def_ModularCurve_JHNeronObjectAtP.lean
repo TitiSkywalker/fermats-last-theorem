@@ -230,9 +230,6 @@ def Pts (O : JHNeronObjectAtP p M H hpM A hA Λ) : Type := SchemeHomOver (genPt 
 
 instance (O : JHNeronObjectAtP p M H hpM A hA Λ) : AddCommGroup O.Pts := O.pts.symm.addCommGroup
 
-def ptsAddEquiv (O : JHNeronObjectAtP p M H hpM A hA Λ) : JH M H ≃+ O.Pts :=
-  ((show O.Pts ≃ JH M H from O.pts.symm).addEquiv).symm
-
 end JHNeronObjectAtP
 
 end ModularCurve

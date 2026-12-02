@@ -88,9 +88,6 @@ variable (R : LevelOneProlongationPair P)
 
 @[scoped simp] theorem toProlongationTuple_R₁ : R.toProlongationTuple.R₁ = R.R₁ := rfl
 @[scoped simp] theorem toProlongationTuple_R₂ : R.toProlongationTuple.R₂ = R.R₂ := rfl
-theorem toProlongationTuple_residue₁ : R.toProlongationTuple.residue₁ = R.residue₁ := rfl
-theorem toProlongationTuple_residue₂ : R.toProlongationTuple.residue₂ = R.residue₂ := rfl
-
 theorem jFun_tuple_eq_lvl1 : ProlongationTuple.jFun 1 q = PlaceSpecialization.jFun (q := q) := rfl
 
 theorem jQFun_tuple_eq_lvl1 : ProlongationTuple.jQFun 1 q = PlaceSpecialization.jqFun (q := q) := by
@@ -181,12 +178,6 @@ theorem isAffineGeomPlace_iff_ne_redFst_cuspInftyBar_lvl1 (v : Place k ↥(modul
     IsAffineGeomPlace k 1 v ↔ v ≠ P.redFst (cuspInftyBar (1 * q)) := by
   classical
   rw [P.redFst_cuspInftyBar, isAffineGeomPlace_iff_ne_placeInfty_lvl1]
-
-theorem not_mem_ssPlaces_iff_lvl1 [DecidableEq k] (v : Place k ↥(modularFunctionFieldC k 1)) :
-    v ∉ ssPlaces q 1 k ↔ ∀ a ∈ ssJSet q k, v ≠ charLGeomPlaceOfPoint k a := by
-  rw [mem_ssPlaces_one_iff_exists_charLGeomPlaceOfPoint_eq]
-  push Not
-  exact ⟨fun h a ha hv => h a ha hv.symm, fun h a ha hv => h a ha hv.symm⟩
 
 private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair.divisorLawFst_toProlongationTuple_lvl1 (hR : R.IsModel) : R.toProlongationTuple.DivisorLawFst :=
   fun f h₁ h₂ hr₁ hr₂ D hD v hv => hR.1 f h₁ h₂ hr₁ hr₂ D hD v hv

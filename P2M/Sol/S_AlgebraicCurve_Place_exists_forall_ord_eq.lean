@@ -78,10 +78,6 @@ private theorem _root_.AlgebraicCurve.Place.one_lt_adicValuation_iff_ord_neg {x 
   rw [v.adicValuation_eq_exp_neg_ord hx, ← WithZero.exp_zero, WithZero.exp_lt_exp, neg_pos]
 
 p2m_export "AlgebraicCurve.Place" "one_lt_adicValuation_iff_ord_neg"
-theorem adicValuation_le_exp_neg_iff_le_ord {x : F} (hx : x ≠ 0) (N : ℤ) :
-    v.adicValuation x ≤ WithZero.exp (-N) ↔ N ≤ v.ord x := by
-  rw [v.adicValuation_eq_exp_neg_ord hx, WithZero.exp_le_exp, neg_le_neg_iff]
-
 theorem ord_coe_unit_eq_zero_of_le {v w : Place K F}
     (h : v.toValuationSubring ≤ w.toValuationSubring) (u : v.toValuationSubringˣ) :
     w.ord ((u : v.toValuationSubring) : F) = 0 := by

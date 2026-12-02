@@ -115,12 +115,6 @@ def nilIdealRight (a : ℚ) : Submodule ℚ ℍ[ℚ, a, 0] where
     rintro c x ⟨hx1, hx2⟩
     exact ⟨by simp [hx1], by simp [hx2]⟩
 
-theorem mem_nilIdealLeft {b : ℚ} {x : ℍ[ℚ, 0, b]} : x ∈ nilIdealLeft b ↔ x.re = 0 ∧ x.imJ = 0 :=
-  Iff.rfl
-
-theorem mem_nilIdealRight {a : ℚ} {x : ℍ[ℚ, a, 0]} : x ∈ nilIdealRight a ↔ x.re = 0 ∧ x.imI = 0 :=
-  Iff.rfl
-
 theorem not_isMaximalOrder_left {b : ℚ} (Λ : Submodule ℤ ℍ[ℚ, 0, b]) : ¬ IsMaximalOrder Λ := by
   refine not_isMaximalOrder_of_ideal_mul_self_eq_zero (nilIdealLeft b) ?_ ?_ ?_ ?_ Λ
   · rintro x ⟨hx1, hx2⟩ y

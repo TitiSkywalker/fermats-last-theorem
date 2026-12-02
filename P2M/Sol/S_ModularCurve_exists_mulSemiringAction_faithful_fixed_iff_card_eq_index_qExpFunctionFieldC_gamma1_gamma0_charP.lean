@@ -55,25 +55,6 @@ theorem relfinrank_lift_eq_finrank {K E : Type*} [Field K] [Field E] [Algebra K 
   ext a
   rfl
 
-theorem natCast_ne_zero_residueField {ℓ : ℕ} [Fact ℓ.Prime] {M : ℕ} (hℓM : ¬ ℓ ∣ M)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime ℓ) :
-    (M : IsLocalRing.ResidueField A) ≠ 0 := by
-  intro hM
-  have hv : A.valuation ((ℓ : A) : AlgebraicClosure ℚ) < 1 := by
-    have := (A.mem_nonunits_iff).mp hA
-    simpa using this
-  have hℓA : ((ℓ : A)) ∈ IsLocalRing.maximalIdeal A :=
-    (ValuationSubring.valuation_lt_one_iff A _).mpr hv
-  have hℓk : (ℓ : IsLocalRing.ResidueField A) = 0 := by
-    have : IsLocalRing.residue A (ℓ : A) = 0 := Ideal.Quotient.eq_zero_iff_mem.mpr hℓA
-    simpa using this
-  have h1 : ringChar (IsLocalRing.ResidueField A) ∣ ℓ := (ringChar.spec _ ℓ).mp hℓk
-  have h2 : ringChar (IsLocalRing.ResidueField A) ∣ M := (ringChar.spec _ M).mp hM
-  have hne : ringChar (IsLocalRing.ResidueField A) ≠ 1 := CharP.ringChar_ne_one
-  rcases (Nat.dvd_prime (Fact.out : ℓ.Prime)).mp h1 with h | h
-  · exact hne h
-  · exact hℓM (h ▸ h2)
-
 end ModularCurve.IgusaGammaH
 
 namespace CohCarrier

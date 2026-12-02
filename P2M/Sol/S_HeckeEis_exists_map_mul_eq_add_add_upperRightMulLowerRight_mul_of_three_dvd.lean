@@ -227,8 +227,6 @@ p2m_export "CupThree" "S"
 def R : SL(2, ℤ) := ModularGroup.S * ModularGroup.T
 
 theorem S_def : S = ModularGroup.S := rfl
-theorem R_def : R = ModularGroup.S * ModularGroup.T := rfl
-
 theorem S_mul_S : S * S = (-1 : SL(2, ℤ)) := by
   ext i j
   fin_cases i <;> fin_cases j <;> simp [S, Matrix.mul_apply, Fin.sum_univ_two, ModularGroup.coe_S]

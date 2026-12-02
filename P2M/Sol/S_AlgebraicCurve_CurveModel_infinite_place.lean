@@ -83,10 +83,6 @@ theorem vanishesAt_zero (w : Place K L) : VanishesAt w (0 : L) :=
     rw [h0]
     exact zero_mem _⟩
 
-theorem vanishesAt_of_mem_maximalIdeal {w : Place K L} {a : w.toValuationSubring}
-    (ha : a ∈ maximalIdeal w.toValuationSubring) : VanishesAt w (a : L) :=
-  ⟨a.2, by simpa using ha⟩
-
 theorem vanishesAt_of_ord_pos {w : Place K L} {z : L} (hz : 0 < w.ord z) : VanishesAt w z := by
   rcases eq_or_ne z 0 with rfl | hz0
   · exact vanishesAt_zero w
@@ -99,24 +95,6 @@ theorem VanishesAt.eq_zero_or_ord_pos {w : Place K L} {z : L} (h : VanishesAt w 
   · exact Or.inl rfl
   · obtain ⟨h1, h2⟩ := h
     exact Or.inr ((mem_maximalIdeal_iff_ord_pos w ⟨z, h1⟩ hz0).1 h2)
-
-theorem finite_setOf_ord_ne_zero [HasPrincipalDivisors K L] {g : L} (hg : g ≠ 0) :
-    {w : Place K L | w.ord g ≠ 0}.Finite := by
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := K) g hg
-  refine Set.Finite.subset D.support.finite_toSet fun w hw => ?_
-  simp only [Finset.mem_coe, Finsupp.mem_support_iff, hD w]
-  exact hw
-
-theorem exists_sub_algebraMap_mem_maximalIdeal [IsAlgClosed K] (v : Place K L)
-    [Module.Finite K v.ResidueField] (a : v.toValuationSubring) :
-    ∃ c : K, a - algebraMap K v.toValuationSubring c ∈ maximalIdeal v.toValuationSubring := by
-  have : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
-  have hbij : Function.Bijective (algebraMap K v.ResidueField) :=
-    IsAlgClosed.algebraMap_bijective_of_isIntegral
-  obtain ⟨c, hc⟩ := hbij.2 (residue v.toValuationSubring a)
-  refine ⟨c, ?_⟩
-  rw [← IsLocalRing.residue_eq_zero_iff, map_sub, sub_eq_zero, ← hc]
-  exact IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField c
 
 theorem exists_ord_pos_of_ord_neg [IsAlgClosed K] [IsCurveOver K L] {g : L} (hg : g ≠ 0)
     {w₀ : Place K L} (hneg : w₀.ord g < 0) : ∃ w : Place K L, 0 < w.ord g := by
@@ -175,27 +153,6 @@ theorem infinite_place [IsAlgClosed K] [IsCurveOver K L] (w₀ : Place K L) : In
     have := (ord_coe_eq_zero_iff_isUnit (wc c) _ hz).2 hu
     rw [Place.coe_algebraMap] at this
     omega
-
-theorem eq_zero_of_vanishesAt_off_finite [IsAlgClosed K] [IsCurveOver K L] [Nonempty (Place K L)]
-    {g : L} (S : Set (Place K L)) (hS : S.Finite) (h : ∀ w, w ∉ S → VanishesAt w g) : g = 0 := by
-  by_contra hg
-  haveI := infinite_place (K := K) (Classical.arbitrary (Place K L))
-  have hT := finite_setOf_ord_ne_zero (K := K) hg
-  have hsub : (Set.univ : Set (Place K L)) ⊆ S ∪ {w | w.ord g ≠ 0} := fun w _ => by
-    by_cases hw : w ∈ S
-    · exact Or.inl hw
-    · rcases (h w hw).eq_zero_or_ord_pos with h0 | hpos
-      · exact absurd h0 hg
-      · exact Or.inr hpos.ne'
-  exact Set.infinite_univ ((hS.union hT).subset hsub)
-
-theorem mem_maximalIdeal_iff_of_ringEquiv {R S : Type*} [CommRing R] [CommRing S]
-    [IsLocalRing R] [IsLocalRing S] (e : R ≃+* S) (x : R) :
-    x ∈ maximalIdeal R ↔ e x ∈ maximalIdeal S := by
-  simp only [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  constructor
-  · intro hx hu; exact hx (by simpa using hu.map e.symm)
-  · intro hx hu; exact hx (hu.map e)
 
 end FieldSide
 

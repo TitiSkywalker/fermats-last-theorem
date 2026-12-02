@@ -104,9 +104,6 @@ def trSum (t : Finset (AdelicGL2 (𝓞 F) F)) (l : AdelicGL2 (𝓞 F) F → ℂ)
 
 variable (t : Finset (AdelicGL2 (𝓞 F) F)) (l : AdelicGL2 (𝓞 F) F → ℂ)
 
-theorem trSum_apply (φ : AdelicGL2 (𝓞 F) F → ℂ) (y : AdelicGL2 (𝓞 F) F) :
-    trSum t l φ y = ∑ h ∈ t, l h * φ (y * h) := rfl
-
 theorem continuous_trSum {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : Continuous φ) :
     Continuous (trSum t l φ) :=
   continuous_finsetSum _ fun h _ =>

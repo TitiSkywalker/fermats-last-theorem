@@ -42,16 +42,6 @@ theorem ord_neg (v : Place K F) (f : F) : v.ord (-f) = v.ord f := by
   have h1 : algebraMap K F (-1) ≠ 0 := by rw [map_neg, map_one]; exact neg_ne_zero.mpr one_ne_zero
   rw [this, v.ord_mul h1 hf, Place.ord_algebraMap, zero_add]
 
-theorem not_ord_pos_and_ord_sub_one_pos (v : Place K F) (x : F) (h0 : 0 < v.ord x) (h1 : 0 < v.ord (x - 1)) : False := by
-  have hx0 : x ≠ 0 := by rintro rfl; simp at h0
-  have hx1 : x - 1 ≠ 0 := by rintro h; rw [h] at h1; simp at h1
-  have hneg : -(x - 1) ≠ 0 := neg_ne_zero.mpr hx1
-  have hsum : x + -(x - 1) = 1 := by ring
-  have h := Place.min_ord_le_ord_add v hx0 hneg (by rw [hsum]; exact one_ne_zero)
-  rw [hsum, Place.ord_one, ord_neg] at h
-  have : 0 < min (v.ord x) (v.ord (x - 1)) := lt_min h0 h1
-  omega
-
 theorem max_neg_ord_sub_algebraMap (v : Place K F) (x : F) (c : K) :
     max (-v.ord (x - algebraMap K F c)) 0 = max (-v.ord x) 0 := by
   rcases eq_or_ne c 0 with rfl | hc
@@ -75,35 +65,6 @@ theorem max_neg_ord_sub_algebraMap (v : Place K F) (x : F) (c : K) :
       rw [← sub_eq_add_neg, ord_neg, Place.ord_algebraMap] at h
       have : 0 ≤ min (v.ord x) 0 := le_min hlt le_rfl
       omega
-
-theorem divisor_eq_of_forall {D D' : Divisor K F} (h : ∀ v, D v = D' v) : D = D' := Finsupp.ext h
-
-def total {α : Type*} (D : α →₀ ℤ) : ℤ := D.sum fun _ n => n
-
-theorem total_mapDomain {α β : Type*} (f : α → β) (D : α →₀ ℤ) : total (Finsupp.mapDomain f D) = total D := by
-  unfold total
-  exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-
-theorem total_add {α : Type*} (D D' : α →₀ ℤ) : total (D + D') = total D + total D' := by
-  unfold total
-  exact Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl)
-
-theorem total_eq_sum_of_support_subset {α : Type*} (D : α →₀ ℤ) (S : Finset α) (hS : D.support ⊆ S) :
-    total D = ∑ a ∈ S, D a := by
-  classical
-  unfold total
-  exact Finsupp.sum_of_support_subset D hS _ (fun _ _ => rfl)
-
-theorem eq_zero_of_nonneg_of_total_nonpos {α : Type*} (E : α →₀ ℤ) (hnn : ∀ a, 0 ≤ E a) (htot : total E ≤ 0) : E = 0 := by
-  classical
-  have hsum : ∑ a ∈ E.support, E a ≤ 0 := by rwa [← total_eq_sum_of_support_subset E E.support (subset_refl _)]
-  have hall : ∀ a ∈ E.support, E a = 0 := by
-    have := (Finset.sum_eq_zero_iff_of_nonneg (fun a _ => hnn a)).mp (le_antisymm hsum (Finset.sum_nonneg fun a _ => hnn a))
-    exact this
-  ext a
-  by_cases ha : a ∈ E.support
-  · exact hall a ha
-  · exact Finsupp.notMem_support_iff.mp ha
 
 end Generic
 

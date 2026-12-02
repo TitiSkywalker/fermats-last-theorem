@@ -33,62 +33,6 @@ theorem coe_jBar : ((jBar M : FB) : LaurentSeries Qb) = jqModC Qb := by
   show coeffMap (algebraMap ℚ Qb) (jqModC ℚ) = jqModC Qb
   exact map_jqModC _
 
-theorem coe_mem_integralCoeffs_of_mem {c : FB} (hc : c ∈ affineBaseFin M A) :
-    (c : LaurentSeries Qb) ∈ integralCoeffs A.toSubring := by
-  unfold affineBaseFin at hc
-  induction hc using Subring.closure_induction with
-  | mem x hx =>
-    rcases hx with ⟨a, rfl⟩ | rfl
-    · rw [coe_constantsHom]; exact constSeries_mem_integralCoeffs A.toSubring ⟨a, a.2⟩
-    · rw [coe_jBar]; exact jqModC_mem_integralCoeffs A.toSubring
-  | zero => simpa using zero_mem _
-  | one => simpa using one_mem _
-  | add x y _ _ hx hy => simpa using add_mem hx hy
-  | neg x _ hx => simpa using neg_mem hx
-  | mul x y _ _ hx hy => simpa using mul_mem hx hy
-
-theorem affineBaseFin_le (W : Place Qb FB) (hj : (jBar M : FB) ∈ W.toValuationSubring) :
-    affineBaseFin M A ≤ W.toValuationSubring.toSubring := by
-  rw [affineBaseFin, Subring.closure_le]
-  rintro x (⟨a, rfl⟩ | rfl)
-  · exact W.algebraMap_mem' (a : Qb)
-  · exact hj
-
-theorem exists_mul_pow_mem {c : FB} (hc : c ∈ affineBaseFin M A) :
-    ∃ D : ℕ, ∀ (W : Place Qb FB), (jBar M : FB) ∉ W.toValuationSubring →
-      ∀ D' : ℕ, D ≤ D' → c * (jBar M : FB)⁻¹ ^ D' ∈ W.toValuationSubring := by
-  unfold affineBaseFin at hc
-  induction hc using Subring.closure_induction with
-  | mem x hx =>
-    rcases hx with ⟨a, rfl⟩ | rfl
-    · exact ⟨0, fun W hj D' _ => mul_mem (W.algebraMap_mem' (a : Qb))
-        (pow_mem ((W.toValuationSubring.mem_or_inv_mem _).resolve_left hj) _)⟩
-    · refine ⟨1, fun W hj D' hD' => ?_⟩
-      have hj0 : (jBar M : FB) ≠ 0 := fun h => hj (h ▸ zero_mem _)
-      obtain ⟨D'', rfl⟩ := Nat.exists_eq_add_of_le hD'
-      rw [pow_add, pow_one, ← mul_assoc, mul_inv_cancel₀ hj0, one_mul]
-      exact pow_mem ((W.toValuationSubring.mem_or_inv_mem _).resolve_left hj) _
-  | zero => exact ⟨0, fun W _ D' _ => by rw [zero_mul]; exact zero_mem _⟩
-  | one => exact ⟨0, fun W hj D' _ => by
-      rw [one_mul]; exact pow_mem ((W.toValuationSubring.mem_or_inv_mem _).resolve_left hj) _⟩
-  | add x y _ _ hx hy =>
-    obtain ⟨D₁, h₁⟩ := hx
-    obtain ⟨D₂, h₂⟩ := hy
-    exact ⟨max D₁ D₂, fun W hj D' hD' => by
-      rw [add_mul]
-      exact add_mem (h₁ W hj D' ((le_max_left _ _).trans hD')) (h₂ W hj D' ((le_max_right _ _).trans hD'))⟩
-  | neg x _ hx =>
-    obtain ⟨D, h⟩ := hx
-    exact ⟨D, fun W hj D' hD' => by rw [neg_mul]; exact neg_mem (h W hj D' hD')⟩
-  | mul x y _ _ hx hy =>
-    obtain ⟨D₁, h₁⟩ := hx
-    obtain ⟨D₂, h₂⟩ := hy
-    refine ⟨D₁ + D₂, fun W hj D' hD' => ?_⟩
-    have : x * y * (jBar M : FB)⁻¹ ^ D' = (x * (jBar M : FB)⁻¹ ^ D₁) * (y * (jBar M : FB)⁻¹ ^ (D' - D₁)) := by
-      rw [mul_mul_mul_comm, ← pow_add, Nat.add_sub_cancel' (le_of_add_le_left hD')]
-    rw [this]
-    exact mul_mem (h₁ W hj D₁ le_rfl) (h₂ W hj (D' - D₁) (by omega))
-
 theorem mem_of_monic_root (W : Place Qb FB) (P : Polynomial FB) (hP : P.Monic)
     (hcoef : ∀ i, P.coeff i ∈ W.toValuationSubring) (x : FB) (hx : P.eval x = 0) :
     x ∈ W.toValuationSubring := by
@@ -141,17 +85,6 @@ theorem jqModC_ne_zero' (L : Type*) [Field L] : jqModC L ≠ 0 := fun h =>
 private theorem redT_mk_eq {x : Qb} (hx : x ∈ A.toSubring) (y : A.toSubring) (h : x = (y : Qb)) :
     redT A ⟨x, hx⟩ = redT A y := by
   subst h; rfl
-
-theorem coeffRed_jqModC' :
-    coeffRed A.toSubring (redT A) ⟨jqModC Qb, jqModC_mem_integralCoeffs A.toSubring⟩
-      = jqModC (IsLocalRing.ResidueField A) := by
-  ext n
-  rw [coeffRed_coeff]
-  rw [redT_mk_eq A _ (((jqModC ℤ).coeff n : ℤ) : A.toSubring) (by
-      show (jqModC Qb).coeff n = (((((jqModC ℤ).coeff n : ℤ) : A.toSubring)) : Qb)
-      rw [jqModC_eq_map_intCast (K := Qb), HahnSeries.map_coeff]; simp)]
-  rw [map_intCast, jqModC_eq_map_intCast (K := IsLocalRing.ResidueField A), HahnSeries.map_coeff]
-  simp
 
 theorem jqModC_mul_invSeries :
     jqModC Qb * (HahnSeries.single (1 : ℤ) (1 : Qb) *

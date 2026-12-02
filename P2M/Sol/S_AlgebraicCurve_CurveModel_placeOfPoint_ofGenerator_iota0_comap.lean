@@ -116,24 +116,6 @@ theorem gluedPlaceOfPoint_ι₀_comap
   rw [gluedPlaceOfPoint_ι₀, gluedPlaceOfPoint_ι₀]
   exact Place.toSubring_ofHeightOneSpectrum_comap φ ψ hφψ _ _ h
 
-theorem gluedPlaceOfPoint_ιInf_comap
-    (K₀ : Type u) [Field K₀] {L₀ : Type u} [Field L₀] [Algebra K₀ L₀] (t₀ : L₀)
-    (K : Type u) [Field K] {L : Type u} [Field L] [Algebra K L] (t : L)
-    [CharZero K₀] [Fact (t₀ ≠ 0)] [FiniteDimensional K₀⟮t₀⟯ L₀] [FiniteDimensional K₀⟮t₀⁻¹⟯ L₀]
-    [CharZero K] [Fact (t ≠ 0)] [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹⟯ L]
-    (ht₀ : Transcendental K₀ t₀) (ht : Transcendental K t)
-    (φ : L₀ →+* L) (ψ : chartRing K₀ ({t₀⁻¹} : Set L₀) →+* chartRing K ({t⁻¹} : Set L))
-    (hφψ : ∀ a : chartRing K₀ ({t₀⁻¹} : Set L₀), φ (a : L₀) = (ψ a : L))
-    (x : closedPoints (glued K t)) (hx : x.1 ∉ Set.range (ι₀ K t).base)
-    (xb : XInf K t) (hxb : (ιInf K t).base xb = x.1)
-    (y : closedPoints (glued K₀ t₀)) (hy : y.1 ∉ Set.range (ι₀ K₀ t₀).base)
-    (yb : XInf K₀ t₀) (hyb : (ιInf K₀ t₀).base yb = y.1)
-    (h : yb.asIdeal = xb.asIdeal.comap ψ) :
-    (gluedPlaceOfPoint K t ht x).toValuationSubring.toSubring.comap φ =
-      (gluedPlaceOfPoint K₀ t₀ ht₀ y).toValuationSubring.toSubring := by
-  rw [gluedPlaceOfPoint_of_not_mem K t ht x hx xb hxb, gluedPlaceOfPoint_of_not_mem K₀ t₀ ht₀ y hy yb hyb]
-  exact Place.toSubring_ofHeightOneSpectrum_comap φ ψ hφψ _ _ h
-
 theorem placeOfPoint_ofGenerator_iota0_comap'
     (K₀ : Type u) [Field K₀] {L₀ : Type u} [Field L₀] [Algebra K₀ L₀] (t₀ : L₀)
     (K : Type u) [Field K] {L : Type u} [Field L] [Algebra K L] (t : L)
@@ -148,23 +130,6 @@ theorem placeOfPoint_ofGenerator_iota0_comap'
     ((CurveModel.ofGenerator K t ht).placeOfPoint ⟨(ι₀ K t).base xb, hxb⟩).toValuationSubring.toSubring.comap φ =
       ((CurveModel.ofGenerator K₀ t₀ ht₀).placeOfPoint ⟨(ι₀ K₀ t₀).base yb, hyb⟩).toValuationSubring.toSubring :=
   gluedPlaceOfPoint_ι₀_comap K₀ t₀ K t ht₀ ht φ ψ hφψ xb hxb yb hyb h
-
-theorem placeOfPoint_ofGenerator_iotaInf_comap
-    (K₀ : Type u) [Field K₀] {L₀ : Type u} [Field L₀] [Algebra K₀ L₀] (t₀ : L₀)
-    (K : Type u) [Field K] {L : Type u} [Field L] [Algebra K L] (t : L)
-    [CharZero K₀] [Fact (t₀ ≠ 0)] [FiniteDimensional K₀⟮t₀⟯ L₀] [FiniteDimensional K₀⟮t₀⁻¹⟯ L₀]
-    [CharZero K] [Fact (t ≠ 0)] [FiniteDimensional K⟮t⟯ L] [FiniteDimensional K⟮t⁻¹⟯ L]
-    (ht₀ : Transcendental K₀ t₀) (ht : Transcendental K t)
-    (φ : L₀ →+* L) (ψ : chartRing K₀ ({t₀⁻¹} : Set L₀) →+* chartRing K ({t⁻¹} : Set L))
-    (hφψ : ∀ a : chartRing K₀ ({t₀⁻¹} : Set L₀), φ (a : L₀) = (ψ a : L))
-    (x : closedPoints (CurveModel.ofGenerator K t ht).C) (hx : x.1 ∉ Set.range (ι₀ K t).base)
-    (xb : XInf K t) (hxb : (ιInf K t).base xb = x.1)
-    (y : closedPoints (CurveModel.ofGenerator K₀ t₀ ht₀).C) (hy : y.1 ∉ Set.range (ι₀ K₀ t₀).base)
-    (yb : XInf K₀ t₀) (hyb : (ιInf K₀ t₀).base yb = y.1)
-    (h : yb.asIdeal = xb.asIdeal.comap ψ) :
-    ((CurveModel.ofGenerator K t ht).placeOfPoint x).toValuationSubring.toSubring.comap φ =
-      ((CurveModel.ofGenerator K₀ t₀ ht₀).placeOfPoint y).toValuationSubring.toSubring :=
-  gluedPlaceOfPoint_ιInf_comap K₀ t₀ K t ht₀ ht φ ψ hφψ x hx xb hxb y hy yb hyb h
 
 end AlgebraicCurve.CurveModel
 

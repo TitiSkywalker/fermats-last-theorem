@@ -170,10 +170,6 @@ theorem nonempty_bridgeFC (E F : Type) [Field E] [NumberField E] [Field F] [Numb
   obtain ⟨u, hu⟩ := (ExtCitation.LocalLevel.existsUnique_isLocalFundamentalClass q L (↥(NumberField.PlaceDecomp.decomp E F w)) h1 h2 hsolv K₀ base).exists
   exact ⟨{ q := q, L := L, Φ := Φ, h1 := h1, h2 := h2, h3 := h3, hqw := hqw, K₀ := K₀, base := base, θ := θ, hθ := hθ, u := u, hu := hu }⟩
 
-noncomputable def chosen (E F : Type) [Field E] [NumberField E] [Field F] [NumberField F] [Algebra E F] [IsGalois E F]
-    (w : HeightOneSpectrum (𝓞 F)) : BridgeFC E F w :=
-  Classical.choice (nonempty_bridgeFC E F w)
-
 end NumberField.PlaceDecomp.FCFamily
 
 namespace NumberField

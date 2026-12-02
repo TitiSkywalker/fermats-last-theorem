@@ -106,10 +106,6 @@ theorem constantCoeff_comp_φ (σ : ZM →+* k) : (WittVector.constantCoeff : Wi
   rw [RingHom.comp_assoc, φ_comp_algebraMap]
   apply RingHom.ext_int
 
-omit [CharP k ℓ] in
-theorem constantCoeff_surjective' : Function.Surjective (WittVector.constantCoeff : WittVector ℓ k →+* k) :=
-  WittVector.constantCoeff_surjective ℓ
-
 theorem ker_constantCoeff_eq_maximalIdeal [PerfectRing k ℓ] :
     RingHom.ker (WittVector.constantCoeff : WittVector ℓ k →+* k) = IsLocalRing.maximalIdeal (WittVector ℓ k) :=
   IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _ (WittVector.constantCoeff_surjective ℓ))

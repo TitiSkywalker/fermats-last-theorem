@@ -30,9 +30,6 @@ def powPair (A : Type u) [CommRing A] (q : ℕ) : Series A :=
 theorem constantCoeff_powPair {q : ℕ} (hq : q ≠ 0) (i : Fin 2) : constantCoeff (powPair A q i) = 0 := by
   rw [powPair, map_pow, MvPowerSeries.constantCoeff_X, zero_pow hq]
 
-theorem hasSubst_powPair {q : ℕ} (hq : q ≠ 0) : HasSubst (powPair A q) :=
-  hasSubst_of_constantCoeff_zero (constantCoeff_powPair hq)
-
 theorem powPair_comp (q : ℕ) (φ : Series A) (hφ : ∀ i, constantCoeff (φ i) = 0) :
     (powPair A q).comp φ = fun i => φ i ^ q := by
   funext i
@@ -45,44 +42,6 @@ theorem powPair_comp_powPair {q q' : ℕ} (hq' : q' ≠ 0) :
   rw [powPair_comp q _ (constantCoeff_powPair hq')]
   funext i
   rw [powPair, powPair, pow_mul]
-
-theorem prod_powPair_pow (q : ℕ) (d : Fin 2 →₀ ℕ) :
-    (d.prod fun s n => powPair A q s ^ n) = MvPowerSeries.monomial (q • d) (1 : A) := by
-  rw [Finsupp.prod_fintype _ _ (fun i => pow_zero _)]
-  have h : ∀ i : Fin 2, powPair A q i ^ d i = MvPowerSeries.monomial (Finsupp.single i ((q • d) i)) (1 : A) := by
-    intro i
-    rw [powPair, ← pow_mul, MvPowerSeries.X_pow_eq, Finsupp.smul_apply, smul_eq_mul]
-  simp_rw [h]
-  rw [MvPowerSeries.prod_monomial, Finset.prod_const_one, Finsupp.univ_sum_single]
-
-theorem smul_finsupp_injective {q : ℕ} (hq : q ≠ 0) {d d' : Fin 2 →₀ ℕ} (h : q • d = q • d') : d = d' := by
-  ext i
-  have := DFunLike.congr_fun h i
-  simp only [Finsupp.smul_apply, smul_eq_mul] at this
-  exact Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hq) this
-
-theorem coeff_smul_subst_powPair {q : ℕ} (hq : q ≠ 0) (f : MvPowerSeries (Fin 2) A) (m : Fin 2 →₀ ℕ) :
-    coeff (q • m) (subst (powPair A q) f) = coeff m f := by
-  classical
-  rw [MvPowerSeries.coeff_subst (hasSubst_powPair hq)]
-  have h : ∀ d : Fin 2 →₀ ℕ,
-      coeff d f • coeff (q • m) (d.prod fun s n => powPair A q s ^ n) = if d = m then coeff m f else 0 := by
-    intro d
-    rw [prod_powPair_pow, MvPowerSeries.coeff_monomial]
-    by_cases hd : d = m
-    · subst hd; simp
-    · have hne : q • m ≠ q • d := fun h' => hd (smul_finsupp_injective hq h').symm
-      rw [if_neg hne, if_neg hd, smul_zero]
-  simp_rw [h]
-  rw [finsum_eq_single _ m (fun d hd => if_neg hd), if_pos rfl]
-
-theorem comp_powPair_injective {q : ℕ} (hq : q ≠ 0) {φ ψ : Series A}
-    (h : φ.comp (powPair A q) = ψ.comp (powPair A q)) : φ = ψ := by
-  funext i
-  ext m
-  have hi := congrFun h i
-  change subst (powPair A q) (φ i) = subst (powPair A q) (ψ i) at hi
-  rw [← coeff_smul_subst_powPair hq (φ i) m, ← coeff_smul_subst_powPair hq (ψ i) m, hi]
 
 variable {p : ℕ} [Fact p.Prime]
 
@@ -100,14 +59,6 @@ theorem frobSeries_comp_frobSeries (a b : ℕ) :
   rw [frobSeries_eq_powPair, frobSeries_eq_powPair, frobSeries_eq_powPair,
     powPair_comp_powPair (ppow_ne_zero b), ← pow_add, add_comm]
 
-theorem comp_frobSeries_injective (j : ℕ) {φ ψ : Series A}
-    (h : φ.comp (Rigidified.frobSeries (p := p) A j) = ψ.comp (Rigidified.frobSeries (p := p) A j)) : φ = ψ :=
-  comp_powPair_injective (ppow_ne_zero j) h
-
-theorem frobSeries_zero : Rigidified.frobSeries (p := p) A 0 = Series.id A := by
-  funext i
-  simp only [Rigidified.frobSeries, pow_zero, pow_one, Series.id]
-
 end SeriesAlgebra
 
 section ActAlgebra
@@ -118,31 +69,13 @@ def sm (i : ℕ) (φ : Series A) : Series A := (Y.act ((p : Zp2 p) ^ i)).comp φ
 
 theorem constantCoeff_act (a : Zp2 p) (i : Fin 2) : constantCoeff (Y.act a i) = 0 := (Y.isLawHom_act a).1 i
 
-theorem constantCoeff_sm (i : ℕ) (φ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0) (l : Fin 2) :
-    constantCoeff (sm Y i φ l) = 0 :=
-  Series.constantCoeff_comp (constantCoeff_act Y _) hφ l
-
 theorem sm_sm (i j : ℕ) (φ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0) :
     sm Y i (sm Y j φ) = sm Y (i + j) φ := by
   rw [sm, sm, sm, ← Series.comp_assoc _ _ _ (constantCoeff_act Y _) hφ, ← FormalODModule.act_pow_add]
 
-theorem sm_comm (i j : ℕ) (φ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0) :
-    sm Y i (sm Y j φ) = sm Y j (sm Y i φ) := by
-  rw [sm_sm Y i j φ hφ, sm_sm Y j i φ hφ, add_comm]
-
 theorem sm_comp (i : ℕ) (φ ψ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0) (hψ : ∀ l, constantCoeff (ψ l) = 0) :
     (sm Y i φ).comp ψ = sm Y i (φ.comp ψ) :=
   Series.comp_assoc _ _ _ hφ hψ
-
-theorem sm_zero (φ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0) : sm Y 0 φ = φ := by
-  rw [sm, pow_zero, Y.act_one, Series.id_comp _ hφ]
-
-theorem sm_comp_frob_cancel (i i' : ℕ) (φ ψ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0)
-    (hψ : ∀ l, constantCoeff (ψ l) = 0) (j : ℕ)
-    (h : sm Y i (φ.comp (Rigidified.frobSeries (p := p) A j)) = sm Y i' (ψ.comp (Rigidified.frobSeries (p := p) A j))) :
-    sm Y i φ = sm Y i' ψ := by
-  rw [← sm_comp Y i φ _ hφ (constantCoeff_frobSeries j), ← sm_comp Y i' ψ _ hψ (constantCoeff_frobSeries j)] at h
-  exact comp_frobSeries_injective j h
 
 end ActAlgebra
 
@@ -265,8 +198,6 @@ open CerednikDrinfeld CerednikDrinfeld.SpecialFormal
 
 variable {p : ℕ} [Fact p.Prime] {A : Type u} [CommRing A]
 
-theorem frobSeries_eq_xpow (j : ℕ) : Rigidified.frobSeries (p := p) A j = xpow (Fin 2) A (p ^ j) := rfl
-
 theorem isODHom_frobSeries (hpA : (p : A) = 0) (τ : A →+* A) (j : ℕ) (hτ : ∀ a, τ a = a ^ p ^ j)
     (Y : FormalODModule p A) :
     FormalODModule.IsODHom Y (Y.map τ) (Rigidified.frobSeries (p := p) A j) := by
@@ -346,13 +277,6 @@ theorem comp_frPow_comp_pow (Fr : (WittVector r k) ≃ₐ[ℤ_[r]] (WittVector r
   refine RingHom.ext fun x => ?_
   show (Fr ^ z) ((Fr ^ (j : ℤ)) x) = (Fr ^ (z + j)) x
   rw [zpow_add, AlgEquiv.mul_apply]
-
-theorem comp_pow_add {L : Type} [CommRing L] (χ : (WittVector r k) →+* L) (a b : ℕ) :
-    χ.comp (Frob ^ (a + b)) = (χ.comp (Frob ^ a)).comp (Frob ^ b) := by
-  rw [pow_add, RingHom.comp_assoc]; rfl
-
-theorem comp_pow_zero {L : Type} [CommRing L] (χ : (WittVector r k) →+* L) : χ.comp (Frob ^ 0) = χ := by
-  rw [pow_zero]; rfl
 
 end Frame
 

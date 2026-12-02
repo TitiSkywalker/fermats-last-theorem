@@ -57,9 +57,6 @@ def EntryLE (M : Matrix (Fin 2) (Fin 2) F) (δ : ℝ) : Prop := ∀ i j, ‖M i 
 theorem EntryLE.mono {M : Matrix (Fin 2) (Fin 2) F} {δ δ' : ℝ} (h : EntryLE M δ) (hδ : δ ≤ δ') :
     EntryLE M δ' := fun i j => (h i j).trans hδ
 
-theorem entryLE_zero (δ : ℝ) (hδ : 0 ≤ δ) : EntryLE (0 : Matrix (Fin 2) (Fin 2) F) δ :=
-  fun i j => by simp [hδ]
-
 theorem EntryLE.neg {M : Matrix (Fin 2) (Fin 2) F} {δ : ℝ} (h : EntryLE M δ) : EntryLE (-M) δ :=
   fun i j => by rw [Matrix.neg_apply, norm_neg]; exact h i j
 
@@ -363,21 +360,6 @@ theorem ne_zero_of_norm_le {r r' : F} (hr' : r' ≠ 0) (h : ‖r'‖ ≤ ‖r‖
   rintro rfl
   rw [norm_zero] at h
   exact hr' (norm_eq_zero.1 (le_antisymm h (norm_nonneg _)))
-
-theorem norm_lt_of_chart_bound (hϖ : Parity ϖ) {r : F} (hr : r ≠ 0) {δ B : ℝ} (hδ : 0 < δ) (hB : 1 ≤ B)
-    (h2 : ‖ϖ * r ^ 2‖ * B ≤ δ ^ 3) {a : F} {b : Fˣ} (hb : ‖(b : F)‖ < ‖ϖ * r ^ 2‖ / δ)
-    (hc : ‖(ϖ * r ^ 2 - a ^ 2) / (b : F)‖ ≤ B) : ‖a‖ < δ := by
-  have hB0 : 0 < B := one_pos.trans_le hB
-  have hbpos : 0 < ‖(b : F)‖ := norm_pos_iff.2 b.ne_zero
-  rw [norm_div, div_le_iff₀ hbpos] at hc
-  have h3 : ‖a‖ ^ 2 < δ ^ 2 := by
-    calc ‖a‖ ^ 2 ≤ ‖ϖ * r ^ 2 - a ^ 2‖ := sq_le_norm_lam_sub_sq hϖ hr a
-      _ ≤ B * ‖(b : F)‖ := hc
-      _ < B * (‖ϖ * r ^ 2‖ / δ) := mul_lt_mul_of_pos_left hb hB0
-      _ = ‖ϖ * r ^ 2‖ * B / δ := by ring
-      _ ≤ δ ^ 3 / δ := div_le_div_of_nonneg_right h2 hδ.le
-      _ = δ ^ 2 := by field_simp
-  exact lt_of_pow_lt_pow_left₀ 2 hδ.le h3
 
 variable [ProperSpace F] [MeasurableSpace F] [BorelSpace F] [MeasurableSpace Fˣ] [BorelSpace Fˣ]
   (μ : Measure F) [μ.IsAddHaarMeasure] (ν : Measure Fˣ) [ν.IsHaarMeasure]
@@ -784,23 +766,6 @@ attribute [local instance] secondCountableTopology_units
 theorem measurable_chartFn_of_continuous {Φ : Matrix (Fin 2) (Fin 2) F → ℂ} (hΦ : Continuous Φ) (lam : F) :
     Measurable (chartFn Φ lam) :=
   (hΦ.comp (continuous_chart lam)).measurable
-
-theorem continuous_one_add_E10 : Continuous fun x : F => (1 : Matrix (Fin 2) (Fin 2) F) + E10 x := by
-  refine continuous_const.add (continuous_matrix fun i j => ?_)
-  fin_cases i <;> fin_cases j
-  · exact continuous_const
-  · exact continuous_const
-  · exact continuous_id
-  · exact continuous_const
-
-theorem chi_one_add_E10 {δ : ℝ} (hδ : 0 ≤ δ) (x : F) :
-    chi δ (1 + E10 x) = {x : F | ‖x‖ ≤ δ}.indicator (fun _ => (1 : ℂ)) x := by
-  by_cases hx : ‖x‖ ≤ δ
-  · rw [Set.indicator_of_mem (by exact hx), chi_one_add _ (entryLE_E10 hδ hx)]
-  · rw [Set.indicator_of_notMem (by exact hx), chi_of_not_mem]
-    rw [add_sub_cancel_left]
-    intro h
-    exact hx (by simpa [E10] using h 1 0)
 
 theorem exists_norm_le_ne_zero {δ : ℝ} (hδ : 0 < δ) : ∃ d : F, d ≠ 0 ∧ ‖d‖ ≤ δ := by
   obtain ⟨x, hx0, hx1⟩ := NormedField.exists_norm_lt_one F

@@ -173,12 +173,6 @@ theorem exists_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       Nat.sub_add_cancel (by omega), hrec]
     ring
 
-theorem inU_sub (a a' : PowerSeries W) : inU (a - a') = inU a - inU a' := by
-  ext d; simp only [coeff_inU, map_sub]; split_ifs <;> simp
-
-theorem inV_sub (b b' : PowerSeries W) : inV (b - b') = inV b - inV b' := by
-  ext d; simp only [coeff_inV, map_sub]; split_ifs <;> simp
-
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
     (a b a' b' : PowerSeries W) (hb : PowerSeries.constantCoeff b = 0) (hb' : PowerSeries.constantCoeff b' = 0)
     (h : mk (ϖ ^ e) (inU a + inV b) = mk (ϖ ^ e) (inU a' + inV b')) : a = a' ∧ b = b' := by

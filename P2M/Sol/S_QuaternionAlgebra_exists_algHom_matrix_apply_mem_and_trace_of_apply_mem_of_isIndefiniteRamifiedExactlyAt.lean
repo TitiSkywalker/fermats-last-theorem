@@ -44,9 +44,6 @@ def conjAlgHom {R : Type*} [CommSemiring R] [Algebra R A] (γ γ' : A) (h : γ *
   commutes' r := by
     rw [Algebra.algebraMap_eq_smul_one, mul_smul_comm, smul_mul_assoc, mul_one, h']
 
-theorem conjAlgHom_apply {R : Type*} [CommSemiring R] [Algebra R A] (γ γ' : A) (h : γ * γ' = 1)
-    (h' : γ' * γ = 1) (x : A) : conjAlgHom (R := R) γ γ' h h' x = γ' * x * γ := rfl
-
 theorem mul_mul_apply_eq_mulVec (γ' X γ : Matrix (Fin 2) (Fin 2) A) (i l : Fin 2) :
     (γ' * X * γ) i l = (γ'.mulVec (X.mulVec (γ.mulVec (Pi.single l 1)))) i := by
   rw [Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, Matrix.mulVec_single_one]
@@ -128,9 +125,6 @@ def toAddMonoidHom (h : IsChar O χ) : ↥O →+ F := AddMonoidHom.mk' χ h.add
 
 theorem map_zero (h : IsChar O χ) : χ 0 = 0 := by
   rw [← h.toAddMonoidHom_apply, _root_.map_zero]
-
-theorem map_neg (h : IsChar O χ) (x : ↥O) : χ (-x) = -χ x := by
-  rw [← h.toAddMonoidHom_apply, _root_.map_neg, h.toAddMonoidHom_apply]
 
 theorem map_sub (h : IsChar O χ) (x y : ↥O) : χ (x - y) = χ x - χ y := by
   rw [← h.toAddMonoidHom_apply, _root_.map_sub, h.toAddMonoidHom_apply, h.toAddMonoidHom_apply]
@@ -226,10 +220,6 @@ include hχ in
 
 def rhoHom : ↥Λ →+ Matrix (Fin 2) (Fin 2) F := AddMonoidHom.mk' (rho j Λ O hj χ) (rho_add j hj hχ)
 
-include hχ in
-theorem rho_zsmul (n : ℤ) (m : ↥Λ) : rho j Λ O hj χ (n ⋇ m) = n ⋇ rho j Λ O hj χ m :=
-  map_zsmul (rhoHom j hj hχ) n m
-
 def IsScalarShape (M : Matrix (Fin 2) (Fin 2) F) : Prop := M 0 1 = 0 ∧ M 1 0 = 0 ∧ M 0 0 = M 1 1
 
 theorem isScalarShape_smul_one (s : F) : IsScalarShape (s ⋇ (1 : Matrix (Fin 2) (Fin 2) F)) := by
@@ -242,11 +232,6 @@ theorem isScalarShape_add_iff {M N : Matrix (Fin 2) (Fin 2) F} (hN : IsScalarSha
   constructor
   · rintro ⟨e1, e2, e3⟩; exact ⟨e1, e2, add_right_cancel e3⟩
   · rintro ⟨e1, e2, e3⟩; exact ⟨e1, e2, by rw [e3]⟩
-
-theorem trace_eq_of_isScalarShape {M : Matrix (Fin 2) (Fin 2) F} (h : IsScalarShape M) :
-    M = M 0 0 ⋇ (1 : Matrix (Fin 2) (Fin 2) F) := by
-  obtain ⟨h1, h2, h3⟩ := h
-  ext i l; fin_cases i <;> fin_cases l <;> simp [h1, h2, h3]
 
 include hΛ hO hχ in
 
@@ -404,8 +389,6 @@ def kerSub (O : Submodule ℤ ℍ[ℚ, c, d]) (χ : ↥O → F) (hχ : IsChar O 
     rw [hx0, smul_zero] at this
     exact this
 
-theorem mem_kerSub_iff {x : ℍ[ℚ, c, d]} : x ∈ kerSub O χ hχ ↔ ∃ hx : x ∈ O, χ ⟨x, hx⟩ = 0 := Iff.rfl
-
 theorem kerSub_le : kerSub O χ hχ ≤ O := fun _ ⟨hx, _⟩ => hx
 
 include hH hO in
@@ -437,12 +420,6 @@ theorem zsmul_mem_kerSub (hO1 : IsOrder O) {o : ℍ[ℚ, c, d]} (ho : o ∈ O) :
   have := hχ.map_zsmul (q : ℤ) ⟨o, ho⟩
   rw [zsmul_eq_mul, Int.cast_natCast, CharP.cast_eq_zero F q, zero_mul] at this
   exact this
-
-theorem intCast_mem_kerSub (hO1 : IsOrder O) (k : ℤ) : (((q * k : ℤ) : ℚ) : ℍ[ℚ, c, d]) ∈ kerSub O χ hχ := by
-  have : (((q * k : ℤ) : ℚ) : ℍ[ℚ, c, d]) = (q : ℤ) ⋇ (((k : ℤ) : ℚ) : ℍ[ℚ, c, d]) := by
-    rw [zsmul_eq_mul, Int.cast_mul, QuaternionAlgebra.coe_mul]
-    norm_cast
-  rw [this]; exact zsmul_mem_kerSub q O hχ hO1 (intCast_mem hO1 k)
 
 theorem sub_mem_kerSub_of_apply_eq {x y : ℍ[ℚ, c, d]} (hx : x ∈ O) (hy : y ∈ O) (h : χ ⟨x, hx⟩ = χ ⟨y, hy⟩) :
     x - y ∈ kerSub O χ hχ :=

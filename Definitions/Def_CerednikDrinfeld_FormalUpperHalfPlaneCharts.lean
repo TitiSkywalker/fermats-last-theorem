@@ -39,12 +39,6 @@ def NatTrans.comp {F G H : AlgFunctor 𝒪} (η : NatTrans F G) (θ : NatTrans G
   app := fun B _ _ x => θ.app B (η.app B x)
   naturality f x := by rw [η.naturality, θ.naturality]
 
-def NatTrans.IsIsoOnNilp (π : 𝒪) {F G : AlgFunctor 𝒪} (η : NatTrans F G) : Prop :=
-  ∀ (B : Type) [CommRing B] [Algebra 𝒪 B], IsNilpotent (algebraMap 𝒪 B π) → Function.Bijective (η.app B)
-
-def NatTrans.IsMonoOnNilp (π : 𝒪) {F G : AlgFunctor 𝒪} (η : NatTrans F G) : Prop :=
-  ∀ (B : Type) [CommRing B] [Algebra 𝒪 B], IsNilpotent (algebraMap 𝒪 B π) → Function.Injective (η.app B)
-
 def prod (F G : AlgFunctor 𝒪) : AlgFunctor 𝒪 where
   obj B := F.obj B × G.obj B
   map f x := (F.map f x.1, G.map f x.2)
@@ -103,10 +97,6 @@ def chartVUnit (q : ℕ) : AlgFunctor 𝒪 where
   map_id _ := Subtype.ext rfl
   map_comp _ _ _ := Subtype.ext rfl
 
-def chartVUnitIncl (q : ℕ) : AlgFunctor.NatTrans (chartVUnit 𝒪 q) (chartV 𝒪 q) where
-  app := fun _ _ _ x => ⟨x.1, x.2.1⟩
-  naturality _ _ := Subtype.ext rfl
-
 variable {𝒪}
 
 theorem isUnit_pow_pred_sub_one_of_isUnit_pow_sub {B : Type} [CommRing B] {q : ℕ} (hq : 1 ≤ q) {ζ : B}
@@ -139,35 +129,11 @@ noncomputable def vertexToEdge (π : 𝒪) {q : ℕ} (hq : 2 ≤ q) (B : Type) [
       rw [hn]
       exact isUnit_pow_succ_sub_one_of_isNilpotent hB _ n⟩
 
-theorem vertexToEdge_natural (π : 𝒪) {q : ℕ} (hq : 2 ≤ q) {B : Type} [CommRing B] [Algebra 𝒪 B] {B' : Type} [CommRing B']
-    [Algebra 𝒪 B'] (hB : IsNilpotent (algebraMap 𝒪 B π)) (hB' : IsNilpotent (algebraMap 𝒪 B' π)) (f : B →ₐ[𝒪] B')
-    (x : (chartVUnit 𝒪 q).obj B) :
-    (chartE 𝒪 π q).map f (vertexToEdge π hq B hB x) = vertexToEdge π hq B' hB' ((chartVUnit 𝒪 q).map f x) := by
-  apply Subtype.ext
-
-  refine Prod.ext rfl ?_
-  show f (algebraMap 𝒪 B π * ↑(x.2.2.unit⁻¹)) = algebraMap 𝒪 B' π * ↑(((chartVUnit 𝒪 q).map f x).2.2.unit⁻¹)
-  rw [map_mul, AlgHom.commutes]
-  congr 1
-  have h1 : f x.1 * f ↑(x.2.2.unit⁻¹) = 1 := by
-    rw [← map_mul, IsUnit.mul_val_inv, map_one]
-  have h2 : f x.1 * ↑(((chartVUnit 𝒪 q).map f x).2.2.unit⁻¹) = 1 := by
-    exact IsUnit.mul_val_inv _
-  exact (IsUnit.mul_right_injective (x.2.2.map f)) (h1.trans h2.symm)
-
 end Charts
 
 section PadicInstance
 
 variable (r : ℕ) [Fact r.Prime]
-
-noncomputable abbrev padicChartV : AlgFunctor ℤ_[r] := chartV ℤ_[r] r
-
-noncomputable abbrev padicChartE : AlgFunctor ℤ_[r] := chartE ℤ_[r] (r : ℤ_[r]) r
-
-def SpecialFibreVertexChartShape : Prop :=
-  ∀ (𝔽 : Type) [Field 𝔽] [Algebra ℤ_[r] 𝔽] [CharP 𝔽 r] (ζ : 𝔽),
-    IsUnit (ζ ^ r - ζ) ↔ ∀ a : ZMod r, (ζ : 𝔽) ≠ (a.cast : 𝔽)
 
 end PadicInstance
 

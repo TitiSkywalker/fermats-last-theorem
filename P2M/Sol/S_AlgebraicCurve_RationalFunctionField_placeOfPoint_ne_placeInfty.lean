@@ -9,6 +9,3 @@ attribute [-simp] AlgebraicCurve.RationalFunctionField.placeEquivOption_placeInf
 
 open IsDedekindDomain AlgebraicCurve AlgebraicCurve.RationalFunctionField
 
-theorem solution (K : Type*) [Field K] [DecidableEq (RatFunc K)] (a : K) : placeOfPoint K a ≠ placeInfty K := by
-  rw [placeOfPoint_eq_ofHeightOneSpectrum]
-  exact fun h => AlgebraicCurve.RationalFunctionField.placeInfty_ne_ofHeightOneSpectrum K _ h.symm

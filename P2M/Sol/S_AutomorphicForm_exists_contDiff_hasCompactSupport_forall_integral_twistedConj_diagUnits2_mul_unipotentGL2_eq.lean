@@ -155,8 +155,6 @@ def iotaHomeo : Kinf ≃ₜ MS := by
     ((InfiniteAdeleRing.ringEquiv_mixedSpace K).toAddMonoidHom.isOpenMap_of_sigmaCompact
       (InfiniteAdeleRing.ringEquiv_mixedSpace K).surjective (AdelicBox.continuous_ringEquiv_mixedSpace K))
 
-theorem iotaHomeo_apply (x : Kinf) : iotaHomeo K x = InfiniteAdeleRing.ringEquiv_mixedSpace K x := rfl
-
 theorem continuous_iota_symm : Continuous (InfiniteAdeleRing.ringEquiv_mixedSpace K).symm := by
   have h : ⇑(InfiniteAdeleRing.ringEquiv_mixedSpace K).symm = ⇑(iotaHomeo K).symm := by
     funext y
@@ -176,14 +174,6 @@ theorem isOpen_setOf_isUnit : IsOpen {y : Kinf | IsUnit y} := by
     ext y; simp [isUnit_iff_forall_ne_zero]
   rw [h]
   exact isOpen_iInter_of_finite fun w => isOpen_ne_fun (continuous_apply w) continuous_const
-
-def Uunits : Set (Fin 2 → MS) :=
-  {p | IsUnit ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (p 0)) ∧
-    IsUnit ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm (p 1))}
-
-theorem isOpen_Uunits : IsOpen (Uunits K) :=
-  ((isOpen_setOf_isUnit K).preimage ((continuous_iota_symm K).comp (continuous_apply 0))).inter
-    ((isOpen_setOf_isUnit K).preimage ((continuous_iota_symm K).comp (continuous_apply 1)))
 
 end Topology
 

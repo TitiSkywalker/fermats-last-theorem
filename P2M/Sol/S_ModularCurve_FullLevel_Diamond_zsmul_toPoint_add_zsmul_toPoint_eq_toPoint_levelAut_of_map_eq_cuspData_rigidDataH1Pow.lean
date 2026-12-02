@@ -50,16 +50,6 @@ noncomputable def pmap {K F : Type} [Field K] [Field F] [Algebra K F] (W : Weier
 theorem pmap_zero {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) :
     pmap (F := F) W 0 = 0 := map_zero _
 
-theorem pmap_some {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) {x y : K}
-    (h : W.toAffine.Nonsingular x y) :
-    pmap (F := F) W (WeierstrassCurve.Affine.Point.some x y h) =
-      WeierstrassCurve.Affine.Point.some (algebraMap K F x) (algebraMap K F y)
-        ((WeierstrassCurve.Affine.map_nonsingular W (algebraMap K F).injective x y).mpr h) := rfl
-
-theorem pmap_injective {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) :
-    Function.Injective (pmap (F := F) W) :=
-  WeierstrassCurve.Affine.Point.map_injective (W' := W) (Algebra.ofId K F)
-
 theorem toPoint_baseChange {K F : Type} [Field K] [Field F] [Algebra K F] (W : WeierstrassCurve K) (x y : K) :
     toPoint (W.map (algebraMap K F)) (algebraMap K F x) (algebraMap K F y) = pmap W (toPoint W x y) := by
   by_cases h : W.toAffine.Nonsingular x y

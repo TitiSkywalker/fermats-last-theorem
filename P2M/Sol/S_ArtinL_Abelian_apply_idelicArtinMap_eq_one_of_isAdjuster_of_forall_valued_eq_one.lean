@@ -25,11 +25,6 @@ p2m_open "IsDedekindDomain NumberField NumberField.InfinitePlace.NumberField Hec
 
 variable (K : Type u) [Field K] [NumberField K]
 
-theorem snd_algebraMap_apply (a : K) (w : HeightOneSpectrum (𝓞 K)) :
-    Valued.v (((algebraMap K (AdeleRing (𝓞 K) K) a).2 : FiniteAdeleRing (𝓞 K) K) w) = w.valuation K a := by
-  change Valued.v ((algebraMap K (FiniteAdeleRing (𝓞 K) K) a) w) = _
-  rw [FiniteAdeleRing.algebraMap_apply, HeightOneSpectrum.valuedAdicCompletion_eq_valuation']
-
 theorem archRealProjTau_algebraMap (τ : K →+* ℝ) (a : Kˣ) :
     archRealProjTau K τ (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) a) = τ a := by
   unfold archRealProjTau

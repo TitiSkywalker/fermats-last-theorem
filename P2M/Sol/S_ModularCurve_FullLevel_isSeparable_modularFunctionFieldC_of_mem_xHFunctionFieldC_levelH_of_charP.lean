@@ -130,9 +130,6 @@ def liftAlgHom : letI := baseAlgebra φ N; LaurentSeries K →ₐ[↥(modularFun
   letI := baseAlgebra φ N
   { coeffMap φ with commutes' := fun _ => rfl }
 
-theorem liftAlgHom_apply (x : LaurentSeries K) :
-    letI := baseAlgebra φ N; liftAlgHom φ N x = coeffMap φ x := rfl
-
 theorem liftAlgHom_injective : letI := baseAlgebra φ N; Function.Injective (liftAlgHom φ N) :=
   fun _ _ h => coeffMap_injective φ h
 

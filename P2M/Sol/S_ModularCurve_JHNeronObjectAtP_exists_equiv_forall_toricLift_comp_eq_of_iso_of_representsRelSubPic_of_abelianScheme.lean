@@ -562,17 +562,6 @@ theorem law_transfer_baseChange {R' : Type} [CommRing R'] (ι ι' : Spec (CommRi
   · simp only [NeronModelInfra.schemeHomOverComp_coe, RelativeGroupLaw.baseChangePointToBase_coe, Category.assoc, hΨ]
   · simp only [NeronModelInfra.schemeHomOverComp_coe, RelativeGroupLaw.baseChangePointToBase_coe, Category.assoc, hΨ]
 
-include hD hD' hψmul in
-
-theorem law_transfer_A :
-    ∀ x y : SchemeHomOver (𝟙 (Spec (CommRingCat.of ↥A))) (RelativeGroupLaw.baseChangeStr Λ.σA O.g),
-      NeronModelInfra.schemeHomOverComp ((O.L.baseChange Λ.σA).mul _ x y) (psiA p M H hpM A hA Λ O Λ' O' ψ) =
-        (O'.L.baseChange Λ'.σA).mul _
-          (NeronModelInfra.schemeHomOverComp x (psiA p M H hpM A hA Λ O Λ' O' ψ))
-          (NeronModelInfra.schemeHomOverComp y (psiA p M H hpM A hA Λ O Λ' O' ψ)) :=
-  fun x y => law_transfer_baseChange p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' ψ hψmul Λ.σA Λ'.σA
-    (sigmaA_eq p M H hpM A Λ Λ') (psiA p M H hpM A hA Λ O Λ' O' ψ) (psiA_fst p M H hpM A hA Λ O Λ' O' ψ) (𝟙 _) x y
-
 def xT : SchemeHomOver (torusStr (ResidueField ↥A) O.toricRank) (RelativeGroupLaw.baseChangeStr (resPt A ≫ Λ'.σA) O'.g) :=
   NeronModelInfra.schemeHomOverComp O.torusFibre (psiκ p M H hpM A hA Λ O Λ' O' ψ)
 
@@ -799,37 +788,6 @@ theorem torus_transport_bijective :
     O'.torusFibre_mul (xT_mul p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' ψ hψmul) (range_xT_eq p M H hpM A hA Λ O Λ' O' ψ ψinv hψ₁ hψ₂ y hy)
   refine ⟨M₀, hbij, ?_⟩
   rw [← Category.assoc, ← hM₀, xT_val, Category.assoc, psiκ_fst]
-
-include hΛ' hψ₁ hψ₂ in
-include hΛ' hψ₁ hψ₂ in
-include hj 𝔛 hD hD' hψmul in
-
-theorem torus_transport_fst :
-    ∃ M₀ : (Fin O'.toricRank → ℤ) →+ (Fin O.toricRank → ℤ),
-      Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom (ResidueField ↥A) M₀)) ≫ O'.torusFibre.1 ≫
-          pullback.fst O'.g (resPt A ≫ Λ'.σA) =
-        O.torusFibre.1 ≫ pullback.fst O.g (resPt A ≫ Λ.σA) ≫ ψ.1 := by
-  obtain ⟨M₀, -, h⟩ := torus_transport_bijective p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' hΛ' ψ ψinv hψ₁ hψ₂ hψmul
-  exact ⟨M₀, h⟩
-
-include hj 𝔛 hD hD' hψmul in
-include hΛ' hψ₁ hψ₂ in
-
-theorem torus_transport :
-    ∃ Mx : (Fin O'.toricRank → ℤ) ≃+ (Fin O.toricRank → ℤ),
-      O.torusFibre.1 ≫ (psiκ p M H hpM A hA Λ O Λ' O' ψ).1 =
-        Spec.map (CommRingCat.ofHom (AddMonoidAlgebra.mapDomainRingHom (ResidueField ↥A)
-          (Mx : (Fin O'.toricRank → ℤ) →+ (Fin O.toricRank → ℤ)))) ≫ O'.torusFibre.1 := by
-  haveI : IsSeparated (RelativeGroupLaw.baseChangeStr (resPt A ≫ Λ'.σA) O'.g) := by
-    haveI := O'.separated; dsimp only [RelativeGroupLaw.baseChangeStr]; infer_instance
-  obtain ⟨y, hy⟩ := exists_y p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' hΛ' ψ hψmul
-  obtain ⟨M₀, hbij, hM₀⟩ := transport_core (RelativeGroupLaw.baseChangeStr (resPt A ≫ Λ'.σA) O'.g) (O'.L.baseChange (resPt A ≫ Λ'.σA))
-    O.toricRank O'.toricRank (toricRank_eq p M H hpM A hA Λ O Λ' O') O'.torusFibre (xT p M H hpM A hA Λ O Λ' O' ψ)
-    O'.torusFibre_isClosedImmersion (isClosedImmersion_xT p M H hpM A hA Λ O Λ' O' ψ ψinv hψ₁ hψ₂)
-    O'.torusFibre_mul (xT_mul p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' ψ hψmul) (range_xT_eq p M H hpM A hA Λ O Λ' O' ψ ψinv hψ₁ hψ₂ y hy)
-  refine ⟨AddEquiv.ofBijective M₀ hbij, ?_⟩
-  rw [← xT_val, hM₀]
-  rfl
 
 include hpM2 hj 𝔛 hD hpts_law hD' hΛ' hpts_law' ψinv hψ₁ hψ₂ hψmul in
 

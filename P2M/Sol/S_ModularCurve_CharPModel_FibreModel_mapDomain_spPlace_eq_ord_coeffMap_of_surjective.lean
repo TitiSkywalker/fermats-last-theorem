@@ -113,10 +113,6 @@ theorem Psi_jqN :
     Psi N e ⟨jqNModC k N, jqNModC_mem k N⟩ = ⟨jqNModC K' N, jqNModC_mem K' N⟩ :=
   Subtype.ext (coeffSemilinearAut.coeffMap_jqNModC (e : k →+* K') N)
 
-theorem Psi_symm_jq :
-    (Psi N e).symm ⟨jqModC K', jqModC_mem K' N⟩ = ⟨jqModC k, jqModC_mem k N⟩ := by
-  rw [RingEquiv.symm_apply_eq, Psi_jq]
-
 end Psi
 
 section PlaceTransport

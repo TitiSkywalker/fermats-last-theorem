@@ -207,37 +207,6 @@ theorem not_strict_of_reduceFst_mem (P : PlaceSpecialization A q 1 data hKr k re
     have h4 : P.reduceSnd V = arithFrobC q k 1 • w := hinj (by simp only; rw [h3, hfix2 w hw])
     rw [h3, h4]
 
-theorem divf_eq_neg_over (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    {W : Finset (Place k ↥(modularFunctionFieldC k 1))} (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q 1 k)
-    {d₁ d₂ : ℕ} (Q₁ : Fin d₁ → Place Qb ↥(modularFunctionFieldBar (1 * q))) (Q₂ : Fin d₂ → Place Qb ↥(modularFunctionFieldBar (1 * q)))
-    (hQ₁ : ∀ i, P.IsStrictFst (Q₁ i)) (hQ₂ : ∀ j, P.IsStrictSnd (Q₂ j))
-    (E D : Divisor Qb ↥(modularFunctionFieldBar (1 * q))) {w : Place k ↥(modularFunctionFieldC k 1)} (hw : w ∈ W)
-    (hEw : ∀ V : Place Qb ↥(modularFunctionFieldBar (1 * q)), P.reduceFst V = w → E V = 0)
-    (V : Place Qb ↥(modularFunctionFieldBar (1 * q))) (hV : P.reduceFst V = w) :
-    (E - (∑ i, Finsupp.single (Q₁ i) (1 : ℤ) + ∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) - D) V = -(D V) := by
-  have hns := not_strict_of_reduceFst_mem P hW V hw hV
-  have h1 : (∑ i, Finsupp.single (Q₁ i) (1 : ℤ)) V = 0 := by
-    rw [Finsupp.finset_sum_apply]
-    refine Finset.sum_eq_zero fun i _ => ?_
-    rw [Finsupp.single_apply, if_neg]
-    rintro rfl; exact hns.1 (hQ₁ i)
-  have h2 : (∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) V = 0 := by
-    rw [Finsupp.finset_sum_apply]
-    refine Finset.sum_eq_zero fun j _ => ?_
-    rw [Finsupp.single_apply, if_neg]
-    rintro rfl; exact hns.2 (hQ₂ j)
-  rw [Finsupp.sub_apply, Finsupp.sub_apply, Finsupp.add_apply, h1, h2, hEw V hV]
-  ring
-
-theorem sum_second_diff (a : ℕ → ℤ) (n : ℕ) :
-    ∑ d ∈ Finset.Ico 1 (n + 1), (a (d - 1) - 2 * a d + a (d + 1)) = a 0 - a 1 - a n + a (n + 1) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_Ico_succ_top (by omega), ih]
-      simp only [Nat.add_sub_cancel]
-      ring
-
 end ChartOkNT
 
 namespace ChartBlockAlg
@@ -600,11 +569,6 @@ theorem surjective_residue_comp_of_section
   intro hu
   have h0 : τ.hom (c.hom o - a) = 0 := by rw [map_sub, hτ, sub_self]
   exact (hu.map τ.hom).ne_zero h0
-
-theorem baseChangeMap_snd (p : ℕ) [Fact p.Prime] {O κ : Type} [CommRing O] [CommRing κ] (r : O →+* κ) :
-    DRModel.baseChangeMap (p := p) r ≫ pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ O))) =
-      pullback.snd (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ))) ≫ Spec.map (CommRingCat.ofHom r) := by
-  simp only [DRModel.baseChangeMap, pullback.map, pullback.lift_snd]
 
 end HratBridge
 

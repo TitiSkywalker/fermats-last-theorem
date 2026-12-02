@@ -15,12 +15,6 @@ variable {n : ℕ}
 
 def torusBox (n : ℕ) : Set (Fin n → ℝ) := Set.pi Set.univ fun _ : Fin n ↦ Set.Ioc 0 (2 * π)
 
-theorem torusBox_def (n : ℕ) :
-    torusBox n = Set.pi Set.univ fun _ : Fin n ↦ Set.Ioc 0 (2 * π) := rfl
-
-theorem mem_torusBox {θ : Fin n → ℝ} : θ ∈ torusBox n ↔ ∀ i, θ i ∈ Set.Ioc 0 (2 * π) := by
-  simp [torusBox]
-
 theorem measurableSet_torusBox : MeasurableSet (torusBox n) :=
   MeasurableSet.univ_pi fun _ ↦ measurableSet_Ioc
 
@@ -48,42 +42,9 @@ theorem volume_torusBox_ne_zero : volume (torusBox n) ≠ 0 := by
   rw [volume_torusBox]
   exact pow_ne_zero _ (by simp [pi_pos])
 
-theorem torusBox_subset_Icc : torusBox n ⊆ Set.Icc 0 (fun _ ↦ 2 * π) := fun _ hθ ↦
-  ⟨fun i ↦ ((mem_torusBox.1 hθ) i).1.le, fun i ↦ ((mem_torusBox.1 hθ) i).2⟩
-
 theorem torusBox_ae_eq_Icc : torusBox n =ᵐ[volume] Set.Icc (0 : Fin n → ℝ) (fun _ ↦ 2 * π) := by
   rw [volume_pi]
   exact Measure.univ_pi_Ioc_ae_eq_Icc
-
-theorem setIntegral_torusBox_eq_setIntegral_Icc {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
-    (f : (Fin n → ℝ) → E) :
-    ∫ θ in torusBox n, f θ = ∫ θ in Set.Icc (0 : Fin n → ℝ) (fun _ ↦ 2 * π), f θ :=
-  setIntegral_congr_set torusBox_ae_eq_Icc
-
-theorem integrableOn_torusBox_iff_integrableOn_Icc {E : Type*} [NormedAddCommGroup E]
-    {f : (Fin n → ℝ) → E} :
-    IntegrableOn f (torusBox n) ↔ IntegrableOn f (Set.Icc (0 : Fin n → ℝ) (fun _ ↦ 2 * π)) :=
-  ⟨fun h ↦ h.congr_set_ae torusBox_ae_eq_Icc.symm, fun h ↦ h.congr_set_ae torusBox_ae_eq_Icc⟩
-
-theorem cons_mem_torusBox_iff {x : ℝ} {θ : Fin n → ℝ} :
-    (Fin.cons x θ : Fin (n + 1) → ℝ) ∈ torusBox (n + 1) ↔ x ∈ Set.Ioc 0 (2 * π) ∧ θ ∈ torusBox n := by
-  simp [mem_torusBox, Fin.forall_fin_succ]
-
-theorem insertNth_mem_torusBox_iff (i : Fin (n + 1)) {x : ℝ} {θ : Fin n → ℝ} :
-    i.insertNth x θ ∈ torusBox (n + 1) ↔ x ∈ Set.Ioc 0 (2 * π) ∧ θ ∈ torusBox n := by
-  simp [mem_torusBox, i.forall_iff_succAbove]
-
-theorem piFinSuccAbove_symm_preimage_torusBox (i : Fin (n + 1)) :
-    (MeasurableEquiv.piFinSuccAbove (fun _ ↦ ℝ) i).symm ⁻¹' torusBox (n + 1) =
-      Set.Ioc 0 (2 * π) ×ˢ torusBox n := by
-  ext ⟨x, θ⟩
-  simp only [Set.mem_preimage, MeasurableEquiv.piFinSuccAbove_symm_apply, Fin.insertNthEquiv,
-    Equiv.coe_fn_mk, insertNth_mem_torusBox_iff, Set.mem_prod]
-
-theorem piFinSuccAbove_image_torusBox (i : Fin (n + 1)) :
-    MeasurableEquiv.piFinSuccAbove (fun _ ↦ ℝ) i '' torusBox (n + 1) =
-      Set.Ioc 0 (2 * π) ×ˢ torusBox n := by
-  rw [MeasurableEquiv.image_eq_preimage_symm, piFinSuccAbove_symm_preimage_torusBox]
 
 theorem inv_two_pi_pow_mul_setIntegral_torusBox_const (a : ℝ) :
     ((2 * π)⁻¹) ^ n * ∫ _ in torusBox n, a = a := by
@@ -97,10 +58,6 @@ theorem logMahlerMeasure_def (P : MvPolynomial (Fin n) ℂ) :
     P.logMahlerMeasure =
       ((2 * π)⁻¹) ^ n * ∫ θ in torusBox n, Real.log ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖ :=
   rfl
-
-theorem circleMap_eq_torusMap (θ : Fin n → ℝ) :
-    (fun i ↦ circleMap 0 1 (θ i)) = torusMap 0 1 θ := by
-  ext i; simp [torusMap, circleMap]
 
 @[simp]
 theorem norm_circleMap_zero_one (t : ℝ) : ‖circleMap 0 1 t‖ = 1 := by
@@ -116,11 +73,6 @@ theorem continuous_eval_circleMap (P : MvPolynomial (Fin n) ℂ) :
 theorem measurable_log_norm_eval_circleMap (P : MvPolynomial (Fin n) ℂ) :
     Measurable fun θ : Fin n → ℝ ↦ Real.log ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖ :=
   measurable_log.comp (continuous_eval_circleMap P).norm.measurable
-
-theorem aestronglyMeasurable_log_norm_eval_circleMap (P : MvPolynomial (Fin n) ℂ)
-    (μ : Measure (Fin n → ℝ)) :
-    AEStronglyMeasurable (fun θ : Fin n → ℝ ↦ Real.log ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖) μ :=
-  (measurable_log_norm_eval_circleMap P).aestronglyMeasurable
 
 theorem norm_eval_circleMap_le_sum_norm_coeff (P : MvPolynomial (Fin n) ℂ) (θ : Fin n → ℝ) :
     ‖eval (fun i ↦ circleMap 0 1 (θ i)) P‖ ≤ ∑ m ∈ P.support, ‖coeff m P‖ := by
@@ -151,10 +103,6 @@ theorem logMahlerMeasure_monomial (m : Fin n →₀ ℕ) (c : ℂ) :
 @[simp]
 theorem logMahlerMeasure_X (i : Fin n) : (X i : MvPolynomial (Fin n) ℂ).logMahlerMeasure = 0 := by
   rw [X, logMahlerMeasure_monomial, norm_one, log_one]
-
-theorem logMahlerMeasure_eq_log_norm_constantCoeff (P : MvPolynomial (Fin 0) ℂ) :
-    P.logMahlerMeasure = log ‖constantCoeff P‖ := by
-  rw [P.eq_C_of_isEmpty, logMahlerMeasure_C, constantCoeff_C]
 
 end MvPolynomial
 

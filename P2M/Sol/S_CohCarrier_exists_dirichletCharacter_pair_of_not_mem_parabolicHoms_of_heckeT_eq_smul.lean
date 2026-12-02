@@ -231,11 +231,6 @@ def uOf (δ : SL(2, ℤ)) : ↥(GammaH N H) :=
 
 def B (φ : H1 N H A) (δ : SL(2, ℤ)) : A := φ (Additive.ofMul (uOf N H δ))
 
-theorem B_add (φ ψ : H1 N H A) (δ : SL(2, ℤ)) : B (φ + ψ) δ = B φ δ + B ψ δ := rfl
-
-theorem B_smul {R : Type*} [Semiring R] [Module R A] (c : R) (φ : H1 N H A) (δ : SL(2, ℤ)) :
-    B (c • φ) δ = c • B φ δ := rfl
-
 theorem B_mul_left (φ : H1 N H A) (γ : ↥(GammaH N H)) (δ : SL(2, ℤ)) :
     B φ ((γ : SL(2, ℤ)) * δ) = B φ δ := by
   have : uOf N H ((γ : SL(2, ℤ)) * δ) = γ * uOf N H δ * γ⁻¹ := by

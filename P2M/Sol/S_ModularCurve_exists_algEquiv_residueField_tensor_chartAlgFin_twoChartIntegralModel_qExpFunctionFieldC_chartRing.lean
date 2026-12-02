@@ -706,41 +706,6 @@ p2m_export "ModularCurve" "qExpFunctionFieldC jNum constantCoeff_jNum jq coeffMa
 namespace IgusaFiso
 p2m_open "ModularCurve"
 
-theorem span_natCast_isPrime (p : ℕ) [Fact p.Prime] : (Ideal.span {(p : ℤ)}).IsPrime :=
-  (Ideal.span_singleton_prime (by exact_mod_cast (Fact.out : p.Prime).ne_zero)).mpr
-    (Nat.prime_iff_prime_int.mp Fact.out)
-
-theorem ringHom_ext_ratLocalizedAt (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S]
-    (f g : ↥(GaloisRep.ratLocalizedAt p) →+* S) : f = g := by
-  haveI := span_natCast_isPrime p
-  haveI := GaloisRep.isLocalization_ratLocalizedAt (p := p) Fact.out
-  exact IsLocalization.ringHom_ext (Ideal.span {(p : ℤ)}).primeCompl (Subsingleton.elim _ _)
-
-theorem exists_ringHom_valuationSubring (p : ℕ) [Fact p.Prime]
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p) :
-    ∃ ρ : ↥(GaloisRep.ratLocalizedAt p) →+* ↥A,
-      A.subtype.comp ρ = algebraMap ↥(GaloisRep.ratLocalizedAt p) (AlgebraicClosure ℚ) := by
-  haveI := span_natCast_isPrime p
-  haveI := GaloisRep.isLocalization_ratLocalizedAt (p := p) Fact.out
-
-  have hunit : ∀ y : (Ideal.span {(p : ℤ)}).primeCompl, IsUnit (algebraMap ℤ ↥A y) := by
-    rintro ⟨n, hn⟩
-    have hn' : ¬ (p : ℤ) ∣ n := fun h => hn (Ideal.mem_span_singleton.mpr h)
-    obtain ⟨a, b, hab⟩ := (Prime.coprime_iff_not_dvd (Nat.prime_iff_prime_int.mp Fact.out)).mpr hn'
-    by_contra hnu
-    have hnM : (algebraMap ℤ ↥A n) ∈ maximalIdeal ↥A := (IsLocalRing.mem_maximalIdeal _).mpr hnu
-    have hpM : (algebraMap ℤ ↥A (p : ℤ)) ∈ maximalIdeal ↥A := by
-      rw [← ValuationSubring.coe_mem_nonunits_iff]
-      have : ((algebraMap ℤ ↥A (p : ℤ) : ↥A) : AlgebraicClosure ℚ) = ((p : ℕ) : AlgebraicClosure ℚ) := by simp
-      rw [this]; exact hA
-    have h1 : (1 : ↥A) ∈ maximalIdeal ↥A := by
-      have := Ideal.add_mem _ (Ideal.mul_mem_left _ (algebraMap ℤ ↥A a) hpM)
-        (Ideal.mul_mem_left _ (algebraMap ℤ ↥A b) hnM)
-      rwa [← map_mul, ← map_mul, ← map_add, hab, map_one] at this
-    exact (IsLocalRing.maximalIdeal.isMaximal ↥A).ne_top (Ideal.eq_top_of_isUnit_mem _ h1 isUnit_one)
-  refine ⟨IsLocalization.lift (M := (Ideal.span {(p : ℤ)}).primeCompl) hunit, ?_⟩
-  apply ringHom_ext_ratLocalizedAt p
-
 theorem coeffEmb_rat (y : LaurentSeries ℚ) : coeffEmb ℚ y = y := by
   change coeffMap (algebraMap ℚ ℚ) y = y
   rw [coeffMap_congr (RingHom.ext fun _ => rfl : algebraMap ℚ ℚ = RingHom.id ℚ) y, coeffMap_id]
@@ -802,28 +767,6 @@ p2m_reactivate "P2MW.S_ModularCurve_exists_algEquiv_residueField_tensor_chartAlg
 namespace FisoShared
 
 p2m_open "ModularCurve P2MW.S_ModularCurve_exists_algEquiv_residueField_tensor_chartAlgFin_twoChartIntegralModel_qExpFunctionFieldC_chartRing.ModularCurve"
-
-theorem isUnit_jqModC (A : Type*) [CommRing A] : IsUnit (jqModC A) := by
-  rw [jqModC]
-  refine IsUnit.mul ?_ ?_
-  · refine IsUnit.of_mul_eq_one (HahnSeries.single (1 : ℤ) (1 : A)) ?_
-    rw [HahnSeries.single_mul_single, one_mul, show (-1 : ℤ) + 1 = 0 by norm_num, HahnSeries.single_zero_one]
-  · have hc : PowerSeries.constantCoeff (jNum.map (Int.castRingHom A)) = 1 := by
-      rw [← PowerSeries.coeff_zero_eq_constantCoeff, PowerSeries.coeff_map,
-        PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_jNum, map_one]
-    have hu : IsUnit (jNum.map (Int.castRingHom A)) :=
-      IsUnit.of_mul_eq_one _ (PowerSeries.mul_invOfUnit _ 1 (by rw [hc, Units.val_one]))
-    exact hu.map (HahnSeries.ofPowerSeries ℤ A)
-
-theorem exists_mul_jqModC_eq_one (A : Type*) [CommRing A] : ∃ y : LaurentSeries A, y * jqModC A = 1 :=
-  (isUnit_jqModC A).exists_left_inv
-
-theorem coeffMap_eq_jqModC_inv {A K : Type*} [CommRing A] [Field K] (f : A →+* K)
-    {y : LaurentSeries A} (hy : y * jqModC A = 1) : coeffMap f y = (jqModC K)⁻¹ := by
-  apply eq_inv_of_mul_eq_one_left
-  rw [← map_jqModC f]
-  change coeffMap f y * coeffMap f (jqModC A) = 1
-  rw [← map_mul, hy, map_one]
 
 end FisoShared
 p2m_reactivate "P2MW.S_ModularCurve_exists_algEquiv_residueField_tensor_chartAlgFin_twoChartIntegralModel_qExpFunctionFieldC_chartRing.ModularCurve P2MW.S_ModularCurve_exists_algEquiv_residueField_tensor_chartAlgFin_twoChartIntegralModel_qExpFunctionFieldC_chartRing.ModularCurve.FisoK"

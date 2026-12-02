@@ -60,15 +60,6 @@ theorem pushPt_one (g : A ⟶ A) (hg : g ≫ f = f)
   rw [L.one_mul] at h
   exact h.symm
 
-theorem pushPt_comp (g g' : A ⟶ A) (hg : g ≫ f = f) (hg' : g' ≫ f = f) (h : (g' ≫ g) ≫ f = f)
-    {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    pushPt (g' ≫ g) h P = pushPt g hg (pushPt g' hg' P) :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc])
-
-theorem pushPt_id (h : 𝟙 A ≫ f = f) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    pushPt (𝟙 A) h P = P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.comp_id])
-
 theorem pushPt_resPt (g : A ⟶ A) (hg : g ≫ f = f) {T T' : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)}
     {t' : T' ⟶ Spec (CommRingCat.of S)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (P : SchemeHomOver t f) :
     pushPt g hg (resPt ψ hψ P) = resPt ψ hψ (pushPt g hg P) :=
@@ -79,11 +70,6 @@ variable (k : Type) [Field k] (sk : S →+* k)
 theorem resPt_one {T T' : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} {t' : T' ⟶ Spec (CommRingCat.of S)}
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') : resPt ψ hψ (L.one t) = L.one t' :=
   L.one_natural t t' ψ hψ
-
-theorem resPt_mul {T T' : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} {t' : T' ⟶ Spec (CommRingCat.of S)}
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (P Q : SchemeHomOver t f) :
-    resPt ψ hψ (L.mul t P Q) = L.mul t' (resPt ψ hψ P) (resPt ψ hψ Q) :=
-  L.mul_natural t t' ψ hψ P Q
 
 theorem isTangentVector_iff (P : SchemeHomOver (tangentBase k sk) f) :
     IsTangentVector L k sk P ↔

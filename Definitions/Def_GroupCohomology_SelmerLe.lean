@@ -22,11 +22,6 @@ def greenbergWilesLe (L : ∀ v, Submodule k (H1 (Rep.res (loc v) M))) : Prop :=
       + finrank k M.ρ.invariants
       + ∑ v, finrank k (L v)
 
-theorem greenbergWilesLe_of_greenbergWilesEq
-    {L : ∀ v, Submodule k (H1 (Rep.res (loc v) M))}
-    (h : greenbergWilesEq loc M M' pairing L) : greenbergWilesLe loc M M' pairing L :=
-  le_of_eq h
-
 structure IsGreenbergWilesLeDatum (L : ∀ v, Submodule k (H1 (Rep.res (loc v) M))) :
     Prop where
 
@@ -38,25 +33,5 @@ structure IsGreenbergWilesLeDatum (L : ∀ v, Submodule k (H1 (Rep.res (loc v) M
   finite_local : ∀ v, FiniteDimensional k (L v)
 
   le : greenbergWilesLe loc M M' pairing L
-
-theorem IsGreenbergWilesDatum.toLe {L : ∀ v, Submodule k (H1 (Rep.res (loc v) M))}
-    (h : IsGreenbergWilesDatum loc M M' pairing L) :
-    IsGreenbergWilesLeDatum loc M M' pairing L where
-  finite_selmer := h.finite_selmer
-  finite_dualSelmer := h.finite_dualSelmer
-  finite_local := h.finite_local
-  le := greenbergWilesLe_of_greenbergWilesEq loc M M' pairing h.formula
-
-def selmerComparisonStep (L L' : ∀ v, Submodule k (H1 (Rep.res (loc v) M))) : Prop :=
-  (∀ v, L v ≤ L' v) →
-    finrank k (selmer loc M L')
-        + finrank k (selmer loc M' (dualConditions loc M M' pairing L))
-        + ∑ v, finrank k (L v)
-      ≤ finrank k (selmer loc M L)
-          + finrank k (selmer loc M' (dualConditions loc M M' pairing L'))
-          + ∑ v, finrank k (L' v)
-
-theorem selmerComparisonStep_refl (L : ∀ v, Submodule k (H1 (Rep.res (loc v) M))) :
-    selmerComparisonStep loc M M' pairing L L := fun _ => le_refl _
 
 end groupCohomology

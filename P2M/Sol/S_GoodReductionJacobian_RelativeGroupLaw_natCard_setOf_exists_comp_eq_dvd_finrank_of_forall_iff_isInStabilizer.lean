@@ -149,11 +149,6 @@ noncomputable def ΓAlgEquiv {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)
       ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom c
     rw [Category.assoc, ← Scheme.Hom.comp_appTop, hτ])
 
-theorem ΓAlgEquiv_apply {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) (τ : C ≅ C) (hτ : τ.hom ≫ z = z)
-    (b : Γ(C, ⊤)) :
-    letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra
-    ΓAlgEquiv z τ hτ b = τ.hom.appTop.hom b := rfl
-
 theorem secAlgHom_comp {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) (τ : C ≅ C) (hτ : τ.hom ≫ z = z)
     (y : {x : Spec (CommRingCat.of k) ⟶ C // x ≫ z = 𝟙 _}) :
     letI : Algebra k Γ(C, ⊤) := ((Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop).hom.toAlgebra

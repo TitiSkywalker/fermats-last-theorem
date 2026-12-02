@@ -158,8 +158,6 @@ def lvl (n : ℕ) : ℤᵐ⁰ := WithZero.exp (-((n : ℤ) + 1))
 
 theorem lvl_le_one (n : ℕ) : lvl n ≤ 1 := exp_neg_succ_le_one n
 
-theorem lvl_lt_one (n : ℕ) : lvl n < 1 := exp_neg_succ_lt_one n
-
 theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
 
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
@@ -185,20 +183,6 @@ theorem IsCong.integral {n : ℕ} {m : Mat} (h : IsCong n m) (i j : Fin 2) : Val
   · exact h.h01.trans (lvl_le_one n)
   · exact h.h10.trans (lvl_le_one n)
   · exact h.v11.le
-
-theorem IsCong.sub_one {n : ℕ} {m : Mat} (h : IsCong n m) (i j : Fin 2) : Valued.v ((m - 1) i j) ≤ lvl n := by
-  fin_cases i <;> fin_cases j
-  · simpa [Matrix.sub_apply] using h.h00
-  · simpa [Matrix.sub_apply] using h.h01
-  · simpa [Matrix.sub_apply] using h.h10
-  · simpa [Matrix.sub_apply] using h.h11
-
-theorem isCong_of_sub_one {n : ℕ} {m : Mat} (h : ∀ i j, Valued.v ((m - 1) i j) ≤ lvl n) : IsCong n m := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · simpa [Matrix.sub_apply] using h 0 0
-  · simpa [Matrix.sub_apply] using h 0 1
-  · simpa [Matrix.sub_apply] using h 1 0
-  · simpa [Matrix.sub_apply] using h 1 1
 
 theorem isCong_one (n : ℕ) : IsCong n (1 : Mat) := by
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
@@ -262,23 +246,6 @@ theorem IsCong.inv {n : ℕ} {g : G} (h : IsCong n (g : Mat)) : IsCong n ((g⁻�
       field_simp; ring
     rw [this, hvdiv]
     exact v_sub_le h.h00 h.v_det_sub_one
-
-theorem IsCong.conj {n : ℕ} {m k kinv : Mat} (hm : IsCong n m)
-    (hk : ∀ i j, Valued.v (k i j) ≤ 1) (hkinv : ∀ i j, Valued.v (kinv i j) ≤ 1) (hkk : kinv * k = 1) :
-    IsCong n (kinv * m * k) := by
-  apply isCong_of_sub_one
-  have hE : kinv * m * k - 1 = kinv * (m - 1) * k := by
-    rw [Matrix.mul_sub, Matrix.sub_mul, Matrix.mul_one, hkk]
-  intro i j
-  rw [hE, Matrix.mul_apply, Fin.sum_univ_two, Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two,
-    Fin.sum_univ_two]
-  have t : ∀ a b : Fin 2, Valued.v (kinv i a * (m - 1) a b * k b j) ≤ lvl n := fun a b =>
-    v_mul_le_lvl_left (v_mul_le_lvl_right (hkinv i a) (hm.sub_one a b)) (hk b j)
-  have t' : ∀ b : Fin 2, Valued.v ((kinv i 0 * (m - 1) 0 b + kinv i 1 * (m - 1) 1 b) * k b j) ≤ lvl n := by
-    intro b
-    rw [add_mul]
-    exact v_add_le (t 0 b) (t 1 b)
-  exact v_add_le (t' 0) (t' 1)
 
 variable (K v) in
 
@@ -363,15 +330,6 @@ theorem exists_congr_subset {U : Set G} (hU : IsOpen U) (h1 : (1 : G) ∈ U) :
   subst this
   exact hU.mem_nhds h1
 
-theorem conj_mem_congr {n : ℕ} {N : Ideal (𝓞 K)} {u k : G} (hu : u ∈ congr K v n)
-    (hk : k ∈ AdelicDock.localLevelOne (𝓞 K) K v N) : k⁻¹ * u * k ∈ congr K v n := by
-  rw [AdelicDock.mem_localLevelOne_iff] at hk
-  rw [mem_congr, Matrix.GeneralLinearGroup.coe_mul, Matrix.GeneralLinearGroup.coe_mul]
-  refine (mem_congr.mp hu).conj (fun i j => ?_) (fun i j => ?_) ?_
-  · exact (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 K) K v).mp (hk.1.integral i j)
-  · exact (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 K) K v).mp (hk.2.integral i j)
-  · rw [← Matrix.GeneralLinearGroup.coe_mul, inv_mul_cancel]; rfl
-
 end GLtwo
 
 end KBblock
@@ -401,12 +359,6 @@ variable (p : HeightOneSpectrum (𝓞 ℚ))
 local notation "F" => p.adicCompletion ℚ
 
 noncomputable def qR : ℝ := ((Ideal.absNorm p.asIdeal : NNReal) : ℝ)
-
-theorem one_lt_qR : 1 < qR p := by
-  have := NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal p
-  unfold qR; exact_mod_cast this
-
-theorem qR_pos : 0 < qR p := lt_trans one_pos (one_lt_qR p)
 
 theorem norm_eq_qR_zpow (y : F) (j : ℤ) (hy : Valued.v y = WithZero.exp (-j)) : ‖y‖ = qR p ^ (-j) := by
   rw [NumberField.FinitePlace.norm_def, hy, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, NNReal.coe_zpow]
@@ -839,17 +791,6 @@ theorem exists_nhds_one_forall_apply_eq (act : G × M2 → M2) (hact : Continuou
   obtain ⟨X₀, hX₀T, hXV₀⟩ := Set.mem_iUnion₂.mp (hT hX)
   have hk₀ : k ∈ U X₀ := Set.mem_iInter₂.mp hk X₀ hX₀T
   rw [hWc X₀ _ (hUV X₀ k hk₀ X hXV₀), hWc X₀ X (hVW X₀ hXV₀)]
-
-theorem congr_le_localLevelOne_top (n : ℕ) :
-    KCSA.congr ℚ p n ≤ AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤ := by
-  intro k hk
-  have key : ∀ m : M2, KCSA.IsCong n m → AdelicDock.IsLocalLevelOne (𝓞 ℚ) ℚ p ⊤ m := by
-    intro m hm
-    refine ⟨fun i j => (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ p).mpr (hm.integral i j), ?_, ?_⟩
-    · rw [NumberField.AdelicLevel.idealBound_top]; exact hm.h10.trans (KCSA.lvl_le_one n)
-    · rw [NumberField.AdelicLevel.idealBound_top]; exact hm.h11.trans (KCSA.lvl_le_one n)
-  rw [AdelicDock.mem_localLevelOne_iff]
-  exact ⟨key _ hk, key _ ((KCSA.congr ℚ p n).inv_mem hk)⟩
 
 theorem modulus_det_eq_one_of_mem_congr {n : ℕ} {k : G} (hk : k ∈ KCSA.congr ℚ p n) :
     modulus ((Matrix.GeneralLinearGroup.det k : Fˣ) : F) = 1 := by

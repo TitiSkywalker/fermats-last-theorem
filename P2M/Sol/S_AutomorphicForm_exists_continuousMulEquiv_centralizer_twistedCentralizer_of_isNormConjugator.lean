@@ -508,11 +508,6 @@ def psiIso [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A] :
       rw [this]
       exact (continuous_const.mul continuous_subtype_val).mul continuous_const }
 
-theorem coe_psiIso_apply [FiniteDimensional K L] [TopologicalSpace A] [IsTopologicalRing A]
-    (s : Subgroup.centralizer ({γ} : Set (GL (Fin 2) A))) :
-    ((psiIso hper hfix hγ hy s : twistedCentralizer K L A σ δ) : GL (Fin 2) (L ⊗[K] A)) =
-      y * toTensorGL K L A (s : GL (Fin 2) A) * y⁻¹ := rfl
-
 end Core
 
 end AutomorphicForm.NormConjugatorIso

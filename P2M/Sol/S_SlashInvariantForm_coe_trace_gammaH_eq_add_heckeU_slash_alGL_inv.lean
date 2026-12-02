@@ -352,13 +352,6 @@ lemma repGL_cocycle_of_int (hp : p ≠ 0) {g δ : SL(2, ℤ)} {i i' : Option (Fi
   rw [repGL_coe W hp, repGL_coe W hp, mapGL_coe_eq, mapGL_coe_eq, ← map_int_mul_eq,
     ← map_int_mul_eq, hint]
 
-lemma sum_slash_repGL (f : UpperHalfPlane → ℂ) :
-    ∑ i : Option (Fin p), f ∣[(2 : ℤ)] repGL W i
-      = ModularForm.alSlash W 2 f + ModularForm.heckeU 2 p f := by
-  rw [Fintype.sum_option, repGL_none, ModularForm.alSlash_def, ModularForm.heckeU_def,
-    Finset.sum_range (fun j => f ∣[(2 : ℤ)] ModularForm.heckeMatrix p j)]
-  rfl
-
 end GLtransfer
 
 lemma mem_GammaH_of_congr (H : Subgroup (ZMod M)ˣ)

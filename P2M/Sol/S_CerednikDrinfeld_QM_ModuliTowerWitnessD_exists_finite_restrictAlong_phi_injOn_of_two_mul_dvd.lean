@@ -208,12 +208,6 @@ theorem mapPt_id {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (h : 𝟙 
     mapPt (𝟙 A) h P = P :=
   Subtype.ext (by simp only [mapPt_coe, Category.comp_id])
 
-theorem mapPt_comp {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} {f' : A' ⟶ Spec (CommRingCat.of S)}
-    {f'' : A'' ⟶ Spec (CommRingCat.of S)} (α : A ⟶ A') (hα : α ≫ f' = f) (β : A' ⟶ A'') (hβ : β ≫ f'' = f')
-    (hαβ : (α ≫ β) ≫ f'' = f) {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    mapPt (α ≫ β) hαβ P = mapPt β hβ (mapPt α hα P) :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc])
-
 theorem WithExtraLevel.iso_symm {ℓ : ℕ} {u u' : FakeEllipticCurve.WithExtraLevel Λ N ℓ S}
     (h : FakeEllipticCurve.WithExtraLevel.Iso u u') : FakeEllipticCurve.WithExtraLevel.Iso u' u := by
   obtain ⟨e, he, hmul, hact, hlev, hlevK⟩ := h

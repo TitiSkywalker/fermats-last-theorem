@@ -43,9 +43,6 @@ def Sh1 : Set (AutomorphicForm.twistedCentralizer K L (v.adicCompletion K) σ δ
           Units.map (Algebra.TensorProduct.includeRight :
             v.adicCompletion K →ₐ[K] L ⊗[K] v.adicCompletion K).toRingHom.toMonoidHom s}
 
-theorem Sh_zero : Sh K L σ v δ 0 = Sh1 K L σ v δ := by
-  simp only [Sh, Sh1, neg_zero, WithZero.exp_zero]
-
 private theorem _root_.Ws46.E4.includeRight_injective :
     Function.Injective (Algebra.TensorProduct.includeRight : v.adicCompletion K →ₐ[K] L ⊗[K] v.adicCompletion K) :=
   Algebra.TensorProduct.includeRight_injective (algebraMap K L).injective

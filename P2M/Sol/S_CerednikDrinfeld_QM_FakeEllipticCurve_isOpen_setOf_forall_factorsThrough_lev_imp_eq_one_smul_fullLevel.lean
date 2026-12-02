@@ -41,33 +41,6 @@ theorem comp_one (L : RelativeGroupLaw R f)
       _ = L.one t' := L.inv_mul_cancel t' _
   exact congrArg Subtype.val this
 
-theorem nsmulPt_eq_nsmul (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (P : SchemeHomOver t f) : nsmulPt L t n P = L.nsmul t n P := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ← ih]; rfl
-
-theorem comp_nsmulPt (L : RelativeGroupLaw R f)
-    {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T)
-    (hψ : ψ ≫ t = t') (n : ℕ) (P : SchemeHomOver t f) :
-    ψ ≫ (nsmulPt L t n P).1 = (nsmulPt L t' n (schemeHomOverComp ψ hψ P)).1 := by
-  induction n with
-  | zero => exact comp_one L t t' ψ hψ
-  | succ n ih =>
-    simp only [nsmulPt]
-    have := congrArg Subtype.val (L.mul_natural t t' ψ hψ (nsmulPt L t n P) P)
-    rw [schemeHomOverComp_coe] at this
-    rw [this]
-    congr 2
-    exact Subtype.ext (by rw [schemeHomOverComp_coe, ih])
-
-theorem nsmulPt_coe (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (P : SchemeHomOver t f) : (nsmulPt L t n P).1 = P.1 ≫ L.schemeNsmul n := by
-  have h := comp_nsmulPt L f t P.1 P.2 n RelativeGroupLaw.idPoint
-  have hid : schemeHomOverComp P.1 P.2 (RelativeGroupLaw.idPoint (f := f)) = P := Subtype.ext (by simp)
-  rw [hid] at h
-  rw [← h, RelativeGroupLaw.schemeNsmul, nsmulPt_eq_nsmul]
-
 end PointAlgebra
 
 section FEC
@@ -103,37 +76,6 @@ noncomputable def Q₀ : SchemeHomOver (E.L.schemeKerStr m) E.f :=
   ⟨pullback.fst (E.L.schemeNsmul m) (E.L.one (𝟙 _)).1, (schemeKerStr_eq E m).symm⟩
 
 @[scoped simp] theorem Q₀_coe : (Q₀ E m).1 = pullback.fst (E.L.schemeNsmul m) (E.L.one (𝟙 _)).1 := rfl
-
-theorem coe_comp_schemeNsmul_of_nsmulPt_eq_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
-    (P : SchemeHomOver t E.f) (hP : nsmulPt E.L t m P = E.L.one t) :
-    P.1 ≫ E.L.schemeNsmul m = t ≫ (E.L.one (𝟙 _)).1 := by
-  rw [← nsmulPt_coe, hP]
-  exact (comp_one E.L (𝟙 _) t t (Category.comp_id _)).symm
-
-theorem Q₀_torsion : nsmulPt E.L (E.L.schemeKerStr m) m (Q₀ E m) = E.L.one (E.L.schemeKerStr m) := by
-  apply Subtype.ext
-  rw [nsmulPt_coe, Q₀_coe, pullback.condition]
-  exact comp_one E.L (𝟙 _) _ _ (Category.comp_id _)
-
-theorem xQ₀_torsion (x : ↥Λ) :
-    nsmulPt E.L (E.L.schemeKerStr m) m (pushPt (E.act x) (E.act_over x) (Q₀ E m)) = E.L.one (E.L.schemeKerStr m) := by
-  rw [← pushPt_nsmulPt, Q₀_torsion, pushPt_one]
-
-noncomputable def sx (x : ↥Λ) : E.L.schemeKer m ⟶ E.L.schemeKer m :=
-  pullback.lift (pushPt (E.act x) (E.act_over x) (Q₀ E m)).1 (E.L.schemeKerStr m)
-    (coe_comp_schemeNsmul_of_nsmulPt_eq_one E m _ _ (xQ₀_torsion E m x))
-
-noncomputable def s1 : E.L.schemeKer m ⟶ E.L.schemeKer m :=
-  pullback.lift (E.L.one (E.L.schemeKerStr m)).1 (E.L.schemeKerStr m)
-    (coe_comp_schemeNsmul_of_nsmulPt_eq_one E m _ _ (by
-      rw [nsmulPt_eq_nsmul]; exact RelativeGroupLaw.nsmul_unit _ _ _))
-
-theorem sx_snd (x : ↥Λ) : sx E m x ≫ E.L.schemeKerStr m = E.L.schemeKerStr m := pullback.lift_snd _ _ _
-theorem s1_snd : s1 E m ≫ E.L.schemeKerStr m = E.L.schemeKerStr m := pullback.lift_snd _ _ _
-theorem sx_fst (x : ↥Λ) : sx E m x ≫ pullback.fst (E.L.schemeNsmul m) (E.L.one (𝟙 _)).1 =
-    (pushPt (E.act x) (E.act_over x) (Q₀ E m)).1 := pullback.lift_fst _ _ _
-theorem s1_fst : s1 E m ≫ pullback.fst (E.L.schemeNsmul m) (E.L.one (𝟙 _)).1 =
-    (E.L.one (E.L.schemeKerStr m)).1 := pullback.lift_fst _ _ _
 
 end Locus
 
@@ -220,28 +162,6 @@ namespace GenLocus10
 section Lattice
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]}
 
-theorem mem_span_smul_iff (m : ℕ) (x : ℍ[ℚ, a, b]) :
-    x ∈ Submodule.span ℤ ((fun y : ℍ[ℚ, a, b] => (m : ℤ) • y) '' (Λ : Set ℍ[ℚ, a, b])) ↔
-      ∃ y : ↥Λ, x = (m : ℚ) • (y : ℍ[ℚ, a, b]) := by
-  have hsmul : ∀ y : ℍ[ℚ, a, b], (m : ℤ) • y = (m : ℚ) • y := fun y => by
-    rw [natCast_zsmul, Nat.cast_smul_eq_nsmul]
-  constructor
-  · intro hx
-    induction hx using Submodule.span_induction with
-    | mem x hx =>
-      obtain ⟨y, hy, rfl⟩ := hx
-      exact ⟨⟨y, hy⟩, hsmul y⟩
-    | zero => exact ⟨0, by simp⟩
-    | add x y _ _ hx hy =>
-      obtain ⟨u, rfl⟩ := hx; obtain ⟨v, rfl⟩ := hy
-      exact ⟨u + v, by simp [smul_add]⟩
-    | smul c x _ hx =>
-      obtain ⟨u, rfl⟩ := hx
-      exact ⟨c • u, by rw [Submodule.coe_smul, smul_comm]⟩
-  · rintro ⟨y, rfl⟩
-    rw [← hsmul]
-    exact Submodule.subset_span ⟨y, y.2, rfl⟩
-
 end Lattice
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isOpen_setOf_forall_factorsThrough_lev_imp_eq_one_smul_fullLevel.GenLocus10"
 
@@ -259,46 +179,6 @@ theorem eq_one_of_mul_self {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} 
   rw [← L.mul_assoc, L.inv_mul_cancel, L.one_mul] at this
   exact this
 
-theorem map_one_of_hom {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
-    (hhom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      mapPt φ hφ (L.mul t P Q) = L'.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    mapPt φ hφ (L.one t) = L'.one t := by
-  apply eq_one_of_mul_self
-  rw [← hhom, L.one_mul]
-
-theorem map_nsmulPt_of_hom {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
-    (hhom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      mapPt φ hφ (L.mul t P Q) = L'.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f) :
-    mapPt φ hφ (nsmulPt L t n P) = nsmulPt L' t n (mapPt φ hφ P) := by
-  induction n with
-  | zero => exact map_one_of_hom L L' φ hφ hhom t
-  | succ n ih => simp only [nsmulPt]; rw [hhom, ih]
-
-theorem mapPt_mapPt {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
-    mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) (by rw [Category.assoc, hψ, hφ]) P := by
-  apply Subtype.ext; simp [mapPt, Category.assoc]
-
-theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {φ φ' : A ⟶ A'} (h : φ = φ') (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
-    mapPt φ hφ P = mapPt φ' hφ' P := by
-  subst h; rfl
-
-theorem mapPt_injective_of_isIso {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (φ : A ⟶ A') (hφ : φ ≫ f' = f) [IsIso φ]
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {P Q : SchemeHomOver t f} (h : mapPt φ hφ P = mapPt φ hφ Q) :
-    P = Q := by
-  apply Subtype.ext
-  have := congrArg Subtype.val h
-  simp only [mapPt] at this
-  exact (cancel_mono φ).1 this
-
 end GLUEaux
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isOpen_setOf_forall_factorsThrough_lev_imp_eq_one_smul_fullLevel.GenLocus10"
 
@@ -312,40 +192,6 @@ private theorem _root_.GLUEact.natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : ((n : 
   rw [this]; exact Λ.smul_mem _ hΛ.one_mem
 
 p2m_export "GLUEact" "natCast_mem"
-theorem act_zero_apply (E : FakeEllipticCurve Λ N S) (h0 : (0 : ℍ[ℚ, a, b]) ∈ Λ)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f) :
-    pushPt (E.act ⟨0, h0⟩) (E.act_over _) P = E.L.one t := by
-  apply GLUEaux.eq_one_of_mul_self
-  have := E.act_add ⟨0, h0⟩ ⟨0, h0⟩ t P
-  have e : (⟨0, h0⟩ + ⟨0, h0⟩ : ↥Λ) = ⟨0, h0⟩ := by apply Subtype.ext; simp
-  rw [e] at this
-  exact this.symm
-
-theorem act_natCast_apply (E : FakeEllipticCurve Λ N S) (hΛ : IsOrder Λ) (n : ℕ)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f) :
-    pushPt (E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ n⟩) (E.act_over _) P = nsmulPt E.L t n P := by
-  induction n with
-  | zero =>
-    have e : (⟨((0 : ℕ) : ℚ), natCast_mem hΛ 0⟩ : ↥Λ) = ⟨0, by simpa using natCast_mem hΛ 0⟩ := by
-      apply Subtype.ext; simp
-    rw [show pushPt (E.act ⟨(((0 : ℕ) : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ 0⟩) (E.act_over _) P =
-        pushPt (E.act ⟨0, by simpa using natCast_mem hΛ 0⟩) (E.act_over _) P from by
-          simp only [pushPt]; exact GLUEaux.mapPt_congr (by rw [e]) _ _ P]
-    exact act_zero_apply E _ t P
-  | succ n ih =>
-    have e : (⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ (n + 1)⟩ : ↥Λ) =
-        ⟨((n : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ n⟩ + ⟨1, hΛ.one_mem⟩ := by
-      apply Subtype.ext; push_cast; rfl
-    rw [show pushPt (E.act ⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ (n + 1)⟩) (E.act_over _) P =
-        pushPt (E.act (⟨((n : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ n⟩ + ⟨1, hΛ.one_mem⟩)) (E.act_over _) P from by
-          simp only [pushPt]; exact GLUEaux.mapPt_congr (by rw [e]) _ _ P]
-    rw [E.act_add, ih]
-    simp only [nsmulPt]
-    congr 1
-    simp only [pushPt]
-    rw [GLUEaux.mapPt_congr (E.act_one hΛ.one_mem) _ (by simp) P]
-    apply Subtype.ext; simp [mapPt]
-
 end GLUEact
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isOpen_setOf_forall_factorsThrough_lev_imp_eq_one_smul_fullLevel.GenLocus10"
 
@@ -354,55 +200,17 @@ namespace GLUEgrp
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
 
-theorem inv_inv (x : SchemeHomOver t f) : L.inv t (L.inv t x) = x := by
-  calc L.inv t (L.inv t x) = L.mul t (L.inv t (L.inv t x)) (L.one t) := (L.mul_one t _).symm
-    _ = L.mul t (L.inv t (L.inv t x)) (L.mul t (L.inv t x) x) := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.mul t (L.inv t (L.inv t x)) (L.inv t x)) x := by rw [L.mul_assoc]
-    _ = x := by rw [L.inv_mul_cancel, L.one_mul]
-
-theorem mul_inv_cancel (x : SchemeHomOver t f) : L.mul t x (L.inv t x) = L.one t := by
-  have := L.inv_mul_cancel t (L.inv t x)
-  rwa [inv_inv] at this
-
-theorem eq_of_mul_inv_eq_one {x y : SchemeHomOver t f} (h : L.mul t x (L.inv t y) = L.one t) : x = y := by
-  have := congrArg (fun z => L.mul t z y) h
-  rw [L.mul_assoc, L.inv_mul_cancel, L.mul_one, L.one_mul] at this
-  exact this
-
 theorem nsmulPt_add (n m : ℕ) (P : SchemeHomOver t f) :
     nsmulPt L t (n + m) P = L.mul t (nsmulPt L t n P) (nsmulPt L t m P) := by
   induction m with
   | zero => simp [nsmulPt, L.mul_one]
   | succ m ih => rw [Nat.add_succ]; simp only [nsmulPt]; rw [ih, L.mul_assoc]
 
-theorem nsmulPt_one_pt (n : ℕ) : nsmulPt L t n (L.one t) = L.one t := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [nsmulPt]; rw [ih, L.one_mul]
-
 theorem nsmulPt_mul (n m : ℕ) (P : SchemeHomOver t f) :
     nsmulPt L t (n * m) P = nsmulPt L t n (nsmulPt L t m P) := by
   induction n with
   | zero => simp [nsmulPt]
   | succ n ih => rw [Nat.succ_mul, nsmulPt_add, ih]; simp only [nsmulPt]
-
-theorem nsmulPt_mod_eq_one {n m : ℕ} (P : SchemeHomOver t f)
-    (hn : nsmulPt L t n P = L.one t) (hm : nsmulPt L t m P = L.one t) : nsmulPt L t (n % m) P = L.one t := by
-  have e : n = n / m * m + n % m := (Nat.div_add_mod' n m).symm
-  have := hn
-  rw [e, nsmulPt_add, nsmulPt_mul, hm, nsmulPt_one_pt, L.one_mul] at this
-  exact this
-
-theorem eq_one_of_nsmulPt_eq_one_of_coprime {r N : ℕ} (hc : Nat.Coprime r N) (P : SchemeHomOver t f)
-    (hr : nsmulPt L t r P = L.one t) (hN : nsmulPt L t N P = L.one t) : P = L.one t := by
-  have key : ∀ a b : ℕ, nsmulPt L t a P = L.one t → nsmulPt L t b P = L.one t → nsmulPt L t (Nat.gcd a b) P = L.one t := by
-    intro a b
-    refine Nat.gcd.induction a b (fun n _ hn => by simpa using hn) (fun m n _ ih hm hn => ?_)
-    rw [Nat.gcd_rec]
-    exact ih (nsmulPt_mod_eq_one L t P hn hm) hm
-  have := key r N hr hN
-  rw [hc] at this
-  simpa [nsmulPt, L.one_mul] using this
 
 end GLUEgrp
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isOpen_setOf_forall_factorsThrough_lev_imp_eq_one_smul_fullLevel.GenLocus10"
@@ -412,58 +220,6 @@ namespace T4Aux
 section GroupLaw
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-theorem nsmulPt_eq_nsmul (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (n : ℕ) (P : SchemeHomOver t f) : nsmulPt L t n P = L.nsmul t n P := by
-  induction n with
-  | zero => rfl
-  | succ n ih => rw [RelativeGroupLaw.nsmul_succ, ← ih]; rfl
-
-theorem nsmulPt_natural (L : RelativeGroupLaw R f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) (P : SchemeHomOver t f) :
-    schemeHomOverComp ψ hψ (nsmulPt L t n P) = nsmulPt L t' n (schemeHomOverComp ψ hψ P) := by
-  rw [nsmulPt_eq_nsmul, nsmulPt_eq_nsmul]; exact L.nsmul_natural t t' ψ hψ n P
-
-theorem one_coe_eq (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    (L.one t).1 = t ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-  have := L.one_natural (𝟙 (Spec (CommRingCat.of R))) t t (Category.comp_id t)
-  rw [← this]; rfl
-
-theorem coe_comp_schemeNsmul (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (n : ℕ) (P : SchemeHomOver t f) : P.1 ≫ L.schemeNsmul n = (nsmulPt L t n P).1 := by
-  have hP : schemeHomOverComp P.1 P.2 (RelativeGroupLaw.idPoint (f := f)) = P := by
-    apply Subtype.ext; simp [RelativeGroupLaw.idPoint]
-  have := L.nsmul_natural f t P.1 P.2 n RelativeGroupLaw.idPoint
-  rw [hP] at this
-  rw [nsmulPt_eq_nsmul, ← this]; rfl
-
-theorem exists_comp_fst_eq_iff_nsmulPt_eq_one (L : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f) :
-    (∃ κ : T ⟶ L.schemeKer n,
-        κ ≫ pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 = P.1) ↔
-      nsmulPt L t n P = L.one t := by
-  have he : (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f = 𝟙 _ := (L.one (𝟙 _)).2
-  constructor
-  · rintro ⟨κ, hκ⟩
-    apply Subtype.ext
-    have hsnd : κ ≫ pullback.snd (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 = t := by
-      have h1 : pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f =
-          pullback.snd (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 := by
-        calc pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of R)))).1 ≫ f
-            = pullback.fst _ _ ≫ (L.schemeNsmul n ≫ f) := by rw [L.schemeNsmul_over]
-          _ = (pullback.fst _ _ ≫ L.schemeNsmul n) ≫ f := (Category.assoc _ _ _).symm
-          _ = (pullback.snd _ _ ≫ (L.one (𝟙 (Spec (CommRingCat.of R)))).1) ≫ f := by rw [pullback.condition]
-          _ = pullback.snd _ _ := by rw [Category.assoc, he, Category.comp_id]
-      rw [← P.2, ← hκ, Category.assoc, h1]
-    rw [← coe_comp_schemeNsmul, one_coe_eq, ← hκ, Category.assoc, pullback.condition, ← Category.assoc, hsnd]
-  · intro h
-    refine ⟨pullback.lift P.1 t ?_, pullback.lift_fst _ _ _⟩
-    rw [coe_comp_schemeNsmul, h, one_coe_eq]
-
-theorem nsmulPt_eq_one_comp (L : RelativeGroupLaw R f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (n : ℕ) (P : SchemeHomOver t f)
-    (h : nsmulPt L t n P = L.one t) : nsmulPt L t' n (schemeHomOverComp ψ hψ P) = L.one t' := by
-  rw [← nsmulPt_natural, h]; exact L.one_natural t t' ψ hψ
-
 theorem nsmulPt_eq_pow (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (n : ℕ) (P : SchemeHomOver t f) :
     letI := L.pointGroup t; nsmulPt L t n P = P ^ n := by
@@ -471,12 +227,6 @@ theorem nsmulPt_eq_pow (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Sp
   induction n with
   | zero => rfl
   | succ n ih => rw [pow_succ, ← ih]; rfl
-
-theorem nsmulPt_one' (L : RelativeGroupLaw R f) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) :
-    nsmulPt L t n (L.one t) = L.one t := by
-  letI := L.pointGroup t
-  have := nsmulPt_eq_pow L t n (L.one t)
-  rw [this]; exact one_pow n
 
 private theorem _root_.T4Aux.nsmulPt_mul (L : RelativeGroupLaw R f) (hc : L.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P Q : SchemeHomOver t f) :
@@ -488,14 +238,6 @@ private theorem _root_.T4Aux.nsmulPt_mul (L : RelativeGroupLaw R f) (hc : L.IsCo
   rw [h1, h2, h3]; exact mul_pow P Q n
 
 p2m_export "T4Aux" "nsmulPt_mul"
-theorem nsmulPt_inv (L : RelativeGroupLaw R f) (hc : L.IsCommutative) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f) :
-    nsmulPt L t n (L.inv t P) = L.inv t (nsmulPt L t n P) := by
-  letI : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := hc t }
-  have h1 := nsmulPt_eq_pow L t n (L.inv t P)
-  have h2 := nsmulPt_eq_pow L t n P
-  rw [h1, h2]; exact inv_pow P n
-
 private theorem _root_.T4Aux.pushPt_nsmulPt (L : RelativeGroupLaw R f) (φ : A ⟶ A) (hφ : φ ≫ f = f)
     (hhom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
       pushPt φ hφ (L.mul t P Q) = L.mul t (pushPt φ hφ P) (pushPt φ hφ Q))
@@ -520,34 +262,6 @@ def castPt {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') 
 @[scoped simp] theorem castPt_coe {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t')
     (P : SchemeHomOver t f) : (castPt h P).1 = P.1 := rfl
 
-theorem castPt_mul (L : RelativeGroupLaw R f) {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)}
-    (h : t = t') (P Q : SchemeHomOver t f) :
-    castPt h (L.mul t P Q) = L.mul t' (castPt h P) (castPt h Q) := by
-  subst h; rfl
-
-theorem castPt_injective {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') :
-    Function.Injective (castPt (f := f) h) := by
-  intro P Q hPQ; apply Subtype.ext
-  have := congrArg Subtype.val hPQ
-  simpa only [castPt_coe] using this
-
-theorem mapPt_nsmulPt {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
-    (hhom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      mapPt φ hφ (L.mul t P Q) = L'.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f) :
-    mapPt φ hφ (nsmulPt L t n P) = nsmulPt L' t n (mapPt φ hφ P) := by
-  have hone : mapPt φ hφ (L.one t) = L'.one t := by
-    letI := L'.pointGroup t
-    have h := hhom t (L.one t) (L.one t)
-    rw [L.one_mul] at h
-    have : mapPt φ hφ (L.one t) * mapPt φ hφ (L.one t) = mapPt φ hφ (L.one t) * 1 := by
-      rw [mul_one]; exact h.symm
-    exact mul_left_cancel this
-  induction n with
-  | zero => exact hone
-  | succ n ih => show mapPt φ hφ (L.mul t _ _) = L'.mul t _ _; rw [hhom, ih]
-
 end GroupLaw
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isOpen_setOf_forall_factorsThrough_lev_imp_eq_one_smul_fullLevel.GenLocus10"
 
@@ -567,33 +281,6 @@ def gPt {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of B₀)} (P : SchemeHomOv
 
 variable (hmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of B₀)) (P Q : SchemeHomOver t f₀),
     gPt φ g hgw (L₀.mul t P Q) = L.mul _ (gPt φ g hgw P) (gPt φ g hgw Q))
-
-include hmul in
-theorem gPt_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of B₀)) :
-    gPt φ g hgw (L₀.one t) = L.one _ := by
-  letI := L.pointGroup (t ≫ Spec.map (CommRingCat.ofHom φ))
-  have h := hmul t (L₀.one t) (L₀.one t)
-  rw [L₀.one_mul] at h
-
-  have : gPt φ g hgw (L₀.one t) * gPt φ g hgw (L₀.one t) = gPt φ g hgw (L₀.one t) * 1 := by
-    rw [mul_one]; exact h.symm
-  exact mul_left_cancel this
-
-include hmul in
-theorem gPt_nsmulPt {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of B₀)) (n : ℕ) (P : SchemeHomOver t f₀) :
-    gPt φ g hgw (nsmulPt L₀ t n P) = nsmulPt L _ n (gPt φ g hgw P) := by
-  induction n with
-  | zero => exact gPt_one φ L L₀ g hgw hmul t
-  | succ n ih => show gPt φ g hgw (L₀.mul t _ _) = L.mul _ _ _; rw [hmul, ih]
-
-include hmul in
-theorem gPt_inv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of B₀)) (P : SchemeHomOver t f₀) :
-    gPt φ g hgw (L₀.inv t P) = L.inv _ (gPt φ g hgw P) := by
-  letI := L.pointGroup (t ≫ Spec.map (CommRingCat.ofHom φ))
-  have h := hmul t (L₀.inv t P) P
-  rw [L₀.inv_mul_cancel, gPt_one φ L L₀ g hgw hmul] at h
-
-  exact (eq_inv_of_mul_eq_one_left h.symm)
 
 end Hom
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_isOpen_setOf_forall_factorsThrough_lev_imp_eq_one_smul_fullLevel.GenLocus10"

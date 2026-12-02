@@ -45,12 +45,6 @@ theorem isIntegrallyClosed_chartAlg_impl (S : Set F) : IsIntegrallyClosed (chart
     exact ⟨⟨x, hx'⟩, rfl⟩
   exact IsIntegrallyClosed.of_isIntegrallyClosedIn_of_faithfulSMul A F
 
-theorem isIntegrallyClosed_chartAlgFin : IsIntegrallyClosed (chartAlgFin R F j) :=
-  isIntegrallyClosed_chartAlg_impl R F _
-
-theorem isIntegrallyClosed_chartAlgInf : IsIntegrallyClosed (chartAlgInf R F j) :=
-  isIntegrallyClosed_chartAlg_impl R F _
-
 end AlgebraicCurve.TwoChartIntegralModel
 
 end

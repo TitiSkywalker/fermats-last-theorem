@@ -48,9 +48,6 @@ theorem isScalarTower_integers : IsScalarTower 𝒪v 𝒪w Mw :=
 
 attribute [local instance] isTorsionFree_integers isScalarTower_integers
 
-theorem algebraMap_integers_adicCompletion_apply (x : 𝒪v) :
-    algebraMap 𝒪v Mw x = w.adicCompletionSemialgHom E M x.1 := rfl
-
 theorem valued_algebraMap_integers (x : 𝒪v) :
     Valued.v ((algebraMap 𝒪v 𝒪w x).1) = Valued.v x.1 ^ (w.1.under (𝓞 E)).asIdeal.ramificationIdx' w.1.asIdeal := by
   rw [Extension.integer_algebraMap_apply, Extension.valued_adicCompletionSemialgHom]

@@ -27,33 +27,6 @@ section Generic
 
 variable {k L L' : Type*} [Field k] [Field L] [Field L'] [Algebra k L] [Algebra k L']
 
-theorem algebraMap_comp_inclusion_of_le {F E : IntermediateField k L} (h : F ≤ E) :
-    (algebraMap E L).comp (IntermediateField.inclusion h).toRingHom = algebraMap F L :=
-  RingHom.ext fun _ => rfl
-
-theorem isIntegral_of_intermediateField_le {F E : IntermediateField k L} (h : F ≤ E) {x : L} (hx : IsIntegral F x) :
-    IsIntegral E x := by
-  obtain ⟨p, hp, hpx⟩ := hx
-  refine ⟨p.map (IntermediateField.inclusion h).toRingHom, hp.map _, ?_⟩
-  rw [Polynomial.eval₂_map, algebraMap_comp_inclusion_of_le h]
-  exact hpx
-
-theorem isSeparable_of_intermediateField_le {F E : IntermediateField k L} (h : F ≤ E) {x : L} (hx : IsSeparable F x) :
-    IsSeparable E x := by
-  have h0 : Polynomial.aeval x ((minpoly F x).map (IntermediateField.inclusion h).toRingHom) = 0 := by
-    rw [Polynomial.aeval_def, Polynomial.eval₂_map, algebraMap_comp_inclusion_of_le h]
-    exact minpoly.aeval F x
-  exact Polynomial.Separable.of_dvd (Polynomial.Separable.map hx) (minpoly.dvd E x h0)
-
-theorem isSeparable_map_algHom (σ : L →ₐ[k] L') (F : IntermediateField k L) {x : L}
-    (hx : IsSeparable F x) : IsSeparable (F.map σ) (σ x) := by
-  have hc : (algebraMap (F.map σ) L').comp (F.equivMap σ).toAlgHom.toRingHom
-      = σ.toRingHom.comp (algebraMap F L) :=
-    RingHom.ext fun _ => rfl
-  have h0 := Polynomial.map_aeval_eq_aeval_map hc (minpoly F x) x
-  rw [minpoly.aeval, map_zero] at h0
-  exact Polynomial.Separable.of_dvd (Polynomial.Separable.map hx) (minpoly.dvd _ _ h0.symm)
-
 end Generic
 
 section RoofHPD

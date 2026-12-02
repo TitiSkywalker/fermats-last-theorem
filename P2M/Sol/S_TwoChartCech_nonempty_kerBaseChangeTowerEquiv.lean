@@ -21,27 +21,6 @@ namespace TwoChartCech
 p2m_export "TwoChartCech" "kerBaseChangeHom kerBaseChangeHom_apply_coe"
 p2m_open "TwoChartCech"
 
-theorem kerBaseChangeHom_bijective_of_flat {R : Type u} [CommRing R] {C0 C1 : Type u} [AddCommGroup C0]
-    [Module R C0] [AddCommGroup C1] [Module R C1] (d : C0 →ₗ[R] C1) (A : Type u) [CommRing A] [Algebra R A]
-    [Module.Flat R A] : Function.Bijective (kerBaseChangeHom d A) := by
-  constructor
-  ·
-    intro x y h
-    have h' := congrArg Subtype.val h
-    rw [kerBaseChangeHom_apply_coe, kerBaseChangeHom_apply_coe] at h'
-    have hinj : Function.Injective ((LinearMap.ker d).subtype.baseChange A) := by
-      rw [LinearMap.baseChange_eq_ltensor]
-      exact Module.Flat.lTensor_preserves_injective_linearMap _ (LinearMap.ker d).subtype_injective
-    exact hinj h'
-  ·
-    rintro ⟨y, hy⟩
-    have hex := Module.Flat.lTensor_exact A (LinearMap.exact_subtype_ker_map d)
-    have hy' : (d.lTensor A) y = 0 := by rw [← LinearMap.baseChange_eq_ltensor]; exact hy
-    obtain ⟨x, hx⟩ := (hex y).mp hy'
-    refine ⟨x, Subtype.ext ?_⟩
-    rw [kerBaseChangeHom_apply_coe, LinearMap.baseChange_eq_ltensor]
-    exact hx
-
 section ChangeField
 
 variable {R : Type u} [CommRing R] {C0 C1 : Type u} [AddCommGroup C0] [Module R C0] [AddCommGroup C1]

@@ -61,9 +61,6 @@ theorem continuous_setCoord (d : ℕ) (p : Fin d) (a : AddCircle (1 : ℝ)) : Co
 noncomputable def preSet (d : ℕ) (p : Fin d) (a : AddCircle (1 : ℝ)) (g : C((Fin d → AddCircle (1 : ℝ)), ℂ)) :
     C((Fin d → AddCircle (1 : ℝ)), ℂ) := g.comp ⟨setCoord d p a, continuous_setCoord d p a⟩
 
-theorem preSet_apply (d : ℕ) (p : Fin d) (a : AddCircle (1 : ℝ)) (g : C((Fin d → AddCircle (1 : ℝ)), ℂ))
-    (θ : Fin d → AddCircle (1 : ℝ)) : preSet d p a g θ = g (setCoord d p a θ) := rfl
-
 theorem integrable_comp_setCoord (d : ℕ) (p : Fin d) (a : AddCircle (1 : ℝ))
     (g : C((Fin d → AddCircle (1 : ℝ)), ℂ)) : Integrable (fun θ => g (setCoord d p a θ)) (P d) :=
   integrable_continuousMap d (preSet d p a g)

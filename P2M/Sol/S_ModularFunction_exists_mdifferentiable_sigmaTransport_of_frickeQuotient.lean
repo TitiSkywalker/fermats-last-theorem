@@ -21,26 +21,6 @@ local notation "Δ" => ModularForm.discriminant
 
 section Analytic
 
-theorem differentiableAt_comp_ofComplex {u : ℍ → ℂ} (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u) (τ : ℍ) :
-    DifferentiableAt ℂ (u ∘ ofComplex) (τ : ℂ) :=
-  UpperHalfPlane.mdifferentiableAt_iff.1 (hu τ)
-
-theorem eq_zero_of_mul_eq_zero {u v : ℍ → ℂ} (hu : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) u)
-    (hv : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) v) (huv : ∀ τ : ℍ, u τ * v τ = 0) {τ₀ : ℍ} (hv0 : v τ₀ ≠ 0) :
-    u = 0 := by
-  have hvc : ContinuousAt (v ∘ ofComplex) (τ₀ : ℂ) := (differentiableAt_comp_ofComplex hv τ₀).continuousAt
-  have hv0' : (v ∘ ofComplex) (τ₀ : ℂ) ≠ 0 := by simpa [Function.comp, ofComplex_apply] using hv0
-  have hu0 : (u ∘ ofComplex) =ᶠ[𝓝 (τ₀ : ℂ)] 0 := by
-    filter_upwards [hvc.eventually_ne hv0'] with z hz
-    have := huv (ofComplex z)
-    simp only [Function.comp_apply, Pi.zero_apply] at hz ⊢
-    exact (mul_eq_zero.1 this).resolve_right hz
-  have hEq := ((UpperHalfPlane.mdifferentiable_iff.1 hu).analyticOnNhd
-    isOpen_upperHalfPlaneSet).eqOn_zero_of_preconnected_of_eventuallyEq_zero
-    (convex_halfSpace_im_gt 0).isPreconnected τ₀.im_pos hu0
-  funext τ
-  simpa [Function.comp, ofComplex_apply] using hEq τ.im_pos
-
 theorem mdifferentiable_disc : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) (Δ : ℍ → ℂ) := by
   rw [← CuspForm.coe_discriminant]; exact CuspForm.discriminant.holo'
 
@@ -94,8 +74,6 @@ abbrev Idx (N : ℕ) : Type := Option {v : Fin 2 → ZMod N // v ≠ 0}
 def gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) : Idx N → ℍ → ℂ :=
   fun o => o.elim jf fun v => fricke (t v.1)
 
-def genSet : Set (ℍ → ℂ) := insert jf {g : ℍ → ℂ | ∃ v : Fin 2 → ZMod N, v ≠ 0 ∧ g = fricke v}
-
 def ev (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ψ : K →+* ℂ) (R : MvPolynomial (Idx N) K) : ℍ → ℂ :=
   MvPolynomial.aeval (gen fricke jf t) (MvPolynomial.map ψ R)
 
@@ -109,14 +87,6 @@ theorem ds_ne_zero {s : ℕ} (hs : s.Coprime N) {v : Fin 2 → ZMod N} (hv : v �
   have hu : IsUnit (s : ZMod N) := (ZMod.unitOfCoprime s hs).isUnit
   have h1' : v 1 = 0 := by simpa using hu.mul_left_cancel (h1.trans (mul_zero _).symm)
   funext i; fin_cases i <;> simp [h0, h1']
-
-theorem ev_id_eq (ψ : K →+* ℂ) (R : MvPolynomial (Idx N) K) :
-    ev fricke jf K id ψ R = MvPolynomial.aeval (fun o : Idx N => o.elim jf fun v => fricke v.1)
-      (MvPolynomial.map ψ R) := rfl
-
-theorem ev_ds_eq (ψ : K →+* ℂ) (R : MvPolynomial (Idx N) K) :
-    ev fricke jf K (ds s) ψ R = MvPolynomial.aeval (fun o : Idx N =>
-      o.elim jf fun v => fricke ![v.1 0, (s : ZMod N) * v.1 1]) (MvPolynomial.map ψ R) := rfl
 
 theorem ev_mul (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ψ : K →+* ℂ) (R S : MvPolynomial (Idx N) K) :
     ev fricke jf K t ψ (R * S) = ev fricke jf K t ψ R * ev fricke jf K t ψ S := by
@@ -196,23 +166,6 @@ theorem mdifferentiable_ev (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ht :
   | mul_X p o hp =>
       rw [map_mul, MvPolynomial.aeval_X]
       exact hp.mul (mdifferentiable_gen L hL W hW fricke hfricke jf hjf t ht o)
-
-theorem gen_mem_genSet (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ht : ∀ v, v ≠ 0 → t v ≠ 0) (o : Idx N) :
-    gen fricke jf t o ∈ genSet (N := N) fricke jf := by
-  cases o with
-  | none => exact Set.mem_insert _ _
-  | some v => exact Set.mem_insert_of_mem _ ⟨t v.1, ht v.1 v.2, rfl⟩
-
-theorem ev_mem_adjoin (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (ht : ∀ v, v ≠ 0 → t v ≠ 0)
-    (ψ : K →+* ℂ) (R : MvPolynomial (Idx N) K) :
-    ev fricke jf K t ψ R ∈ Algebra.adjoin ℂ (genSet (N := N) fricke jf) := by
-  rw [ev]
-  induction (MvPolynomial.map ψ R) using MvPolynomial.induction_on with
-  | C c => rw [MvPolynomial.aeval_C]; exact Subalgebra.algebraMap_mem _ c
-  | add p q hp hq => rw [map_add]; exact add_mem hp hq
-  | mul_X p o hp =>
-      rw [map_mul, MvPolynomial.aeval_X]
-      exact mul_mem hp (Algebra.subset_adjoin (gen_mem_genSet fricke jf t ht o))
 
 include hK hφ in
 

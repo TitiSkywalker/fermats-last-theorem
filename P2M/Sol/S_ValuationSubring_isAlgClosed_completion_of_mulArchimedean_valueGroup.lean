@@ -35,11 +35,6 @@ theorem isNontrivial_valuation (hA : A ≠ ⊤) : A.valuation.IsNontrivial := by
   · intro h1
     exact hx ((A.valuation_le_one_iff x).mp h1.le)
 
-theorem isNontrivial_withVal (hA : A ≠ ⊤) :
-    (Valued.v (R := WithVal A.valuation)).IsNontrivial := by
-  obtain ⟨x, h0, h1⟩ := isNontrivial_valuation A hA
-  exact ⟨WithVal.toVal A.valuation x, h0, h1⟩
-
 theorem isNontrivial_completion (hA : A ≠ ⊤) :
     (Valued.v (R := A.valuation.Completion)).IsNontrivial := by
   obtain ⟨x, h0, h1⟩ := isNontrivial_valuation A hA

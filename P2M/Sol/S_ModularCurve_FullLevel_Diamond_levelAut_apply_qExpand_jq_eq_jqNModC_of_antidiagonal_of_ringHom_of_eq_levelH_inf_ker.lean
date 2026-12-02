@@ -25,7 +25,6 @@ namespace LRH1
 
 variable (m : ℕ) [NeZero m]
 
-theorem mpos : 0 < m := Nat.pos_of_ne_zero (NeZero.ne m)
 theorem mne : (m : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne m
 theorem mneZ : (m : ℤ) ≠ 0 := by exact_mod_cast NeZero.ne m
 
@@ -162,12 +161,6 @@ theorem σ_Dr_apply (n : ℕ) [NeZero n] (z : ℂ) : UpperHalfPlane.σ (Dr n) z 
 theorem inv_apply_00 (γ : SL(2, ℤ)) : (γ⁻¹ : SL(2, ℤ)) 0 0 = γ 1 1 := by
   simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
 
-theorem inv_apply_11 (γ : SL(2, ℤ)) : (γ⁻¹ : SL(2, ℤ)) 1 1 = γ 0 0 := by
-  simp [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]
-
-theorem coeSL_apply (σ : SL(2, ℤ)) (i j : Fin 2) :
-    ((σ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = ((σ i j : ℤ) : ℝ) := rfl
-
 def sigma₂ (d : ℕ) (δ : SL(2, ℤ)) (c₁ : ℤ) (hc : δ 1 0 = d * c₁) : SL(2, ℤ) :=
   ⟨!![δ 0 0, (d : ℤ) * δ 0 1; c₁, δ 1 1], by
     have hdet := Matrix.SpecialLinearGroup.det_coe δ
@@ -181,20 +174,6 @@ def sigma₁ (q d : ℕ) (δ : SL(2, ℤ)) (a₁ c₁ : ℤ) (ha : δ 0 0 = q * 
     rw [Matrix.det_fin_two] at hdet
     rw [Matrix.det_fin_two_of, ha, hc] at *
     linear_combination hdet⟩
-
-theorem sigma₂_00 (d : ℕ) (δ : SL(2, ℤ)) (c₁ : ℤ) (hc : δ 1 0 = d * c₁) : (sigma₂ d δ c₁ hc) 0 0 = δ 0 0 := rfl
-theorem sigma₂_01 (d : ℕ) (δ : SL(2, ℤ)) (c₁ : ℤ) (hc : δ 1 0 = d * c₁) :
-    (sigma₂ d δ c₁ hc) 0 1 = (d : ℤ) * δ 0 1 := rfl
-theorem sigma₂_10 (d : ℕ) (δ : SL(2, ℤ)) (c₁ : ℤ) (hc : δ 1 0 = d * c₁) : (sigma₂ d δ c₁ hc) 1 0 = c₁ := rfl
-theorem sigma₂_11 (d : ℕ) (δ : SL(2, ℤ)) (c₁ : ℤ) (hc : δ 1 0 = d * c₁) : (sigma₂ d δ c₁ hc) 1 1 = δ 1 1 := rfl
-theorem sigma₁_00 (q d : ℕ) (δ : SL(2, ℤ)) (a₁ c₁ : ℤ) (ha : δ 0 0 = q * a₁) (hc : δ 1 0 = d * c₁) :
-    (sigma₁ q d δ a₁ c₁ ha hc) 0 0 = a₁ := rfl
-theorem sigma₁_01 (q d : ℕ) (δ : SL(2, ℤ)) (a₁ c₁ : ℤ) (ha : δ 0 0 = q * a₁) (hc : δ 1 0 = d * c₁) :
-    (sigma₁ q d δ a₁ c₁ ha hc) 0 1 = (d : ℤ) * δ 0 1 := rfl
-theorem sigma₁_10 (q d : ℕ) (δ : SL(2, ℤ)) (a₁ c₁ : ℤ) (ha : δ 0 0 = q * a₁) (hc : δ 1 0 = d * c₁) :
-    (sigma₁ q d δ a₁ c₁ ha hc) 1 0 = c₁ := rfl
-theorem sigma₁_11 (q d : ℕ) (δ : SL(2, ℤ)) (a₁ c₁ : ℤ) (ha : δ 0 0 = q * a₁) (hc : δ 1 0 = d * c₁) :
-    (sigma₁ q d δ a₁ c₁ ha hc) 1 1 = (q : ℤ) * δ 1 1 := rfl
 
 theorem sigma₂_coeGL (d : ℕ) (δ : SL(2, ℤ)) (c₁ : ℤ) (hc : δ 1 0 = d * c₁) :
     (((sigma₂ d δ c₁ hc : SL(2, ℤ)) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
@@ -356,9 +335,6 @@ theorem ιB_coeffEmb (x : LaurentSeries ℚ) : ιB ι₀ (coeffEmb L x) = ιC x 
   rw [coeffEmb, coeffMap_coeffMap]
   exact coeffMap_congr (Subsingleton.elim _ _) x
 
-theorem C_eq_algebraMap (c : L) : (HahnSeries.C c : LaurentSeries L) = algebraMap L (LaurentSeries L) c := by
-  rw [algebraMap_laurentSeries_eq_single, HahnSeries.C_apply]
-
 theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
     ιC (intSeriesC ℚ p) = qC F := by
   rw [qC, ← h]
@@ -367,8 +343,6 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   split_ifs
   · exact map_zero _
   · simp [PowerSeries.coeff_map]
-
-abbrev eq (m : ℕ) : ℂ := Complex.exp (2 * Real.pi * Complex.I / m)
 
 end Emb
 

@@ -68,25 +68,6 @@ theorem mem_of_eq_zero_or_ord_nonneg (Q : Place K F) {f : F} (h : f = 0 ∨ 0 �
   · exact zero_mem _
   · exact Q.mem_toValuationSubring_of_ord_nonneg_alt hf0 (h.resolve_left hf0)
 
-theorem ord_eq_zero_of_evalAt_ne_zero (Q : Place K F) (hQ : Q.IsRational) {f : F}
-    (hf : f ∈ Q.toValuationSubring) (h : Q.evalAt f ≠ 0) : Q.ord f = 0 := by
-  have hres : IsLocalRing.residue Q.toValuationSubring ⟨f, hf⟩ ≠ 0 := by
-    intro h0; apply h
-    apply Q.algebraMap_residueField_injective
-    rw [Q.algebraMap_evalAt hQ hf, h0, map_zero]
-  obtain ⟨u, hu⟩ := (IsLocalRing.residue_ne_zero_iff_isUnit _).mp hres
-  have := Q.ord_coe_unit u
-  rwa [hu] at this
-
-theorem ne_zero_of_evalAt_ne_zero (Q : Place K F) {f : F} (h : Q.evalAt f ≠ 0) : f ≠ 0 := by
-  rintro rfl; exact h (evalAt_zero Q)
-
-theorem evalAt_eq_zero_of_ord_pos (Q : Place K F) (hQ : Q.IsRational) {f : F}
-    (hf : f ∈ Q.toValuationSubring) (h : 0 < Q.ord f) : Q.evalAt f = 0 := by
-  by_contra hne
-  have := ord_eq_zero_of_evalAt_ne_zero Q hQ hf hne
-  omega
-
 theorem ord_pos_of_evalAt_eq_zero (Q : Place K F) (hQ : Q.IsRational) {f : F} (hf0 : f ≠ 0)
     (hf : f ∈ Q.toValuationSubring) (h : Q.evalAt f = 0) : 0 < Q.ord f := by
   rcases (ord_nonneg_of_mem Q hf0 hf).lt_or_eq with hlt | heq
@@ -131,19 +112,6 @@ theorem evalAt_sum_smul_of_mem {ι : Type*} (S : Finset ι) (Q : Place K F) (hQ 
       evalAt_add_of_mem Q hQ (smul_mem_of_mem Q _ (hf a)) (sum_mem fun i _ => smul_mem_of_mem Q _ (hf i)),
       evalAt_smul_of_mem Q hQ _ (hf a), ih]
 
-theorem inv_mem_of_ord_eq_zero (Q : Place K F) {f : F} (hf0 : f ≠ 0) (h : Q.ord f = 0) :
-    f⁻¹ ∈ Q.toValuationSubring :=
-  Q.mem_toValuationSubring_of_ord_nonneg_alt (inv_ne_zero hf0) (by rw [Q.ord_inv, h, neg_zero])
-
-theorem evalAt_mul_evalAt_inv (Q : Place K F) (hQ : Q.IsRational) {f : F} (hf0 : f ≠ 0) (h : Q.ord f = 0) :
-    Q.evalAt f * Q.evalAt f⁻¹ = 1 := by
-  rw [← Q.evalAt_mul_of_mem hQ (Q.mem_toValuationSubring_of_ord_nonneg_alt hf0 h.ge) (inv_mem_of_ord_eq_zero Q hf0 h),
-    mul_inv_cancel₀ hf0, Q.evalAt_one]
-
-theorem exists_ord_eq_one (Q : Place K F) : ∃ t : F, Q.ord t = 1 := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible Q.toValuationSubring
-  exact ⟨(π : F), Q.ord_coe_irreducible hπ⟩
-
 end Eval
 
 end P2MW
@@ -161,38 +129,6 @@ noncomputable section
 namespace P2MJB
 
 section Prox
-
-theorem abv_sub_le_max {K : Type*} [Field K] (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
-    (a b : K) : μ (a - b) ≤ max (μ a) (μ b) := by
-  have h := hμ a (-b)
-  rw [← sub_eq_add_neg, μ.map_neg] at h
-  exact h
-
-theorem prox_eq_zero_of_coord_eq_zero {K : Type*} [Field K] {r : ℕ} (μ : AbsoluteValue K ℝ)
-    (hμ : IsNonarchimedean μ) (x y : Fin r → K) (i : Fin r) (hyi : y i = 0)
-    (hxi : ∀ j, μ (x j) ≤ μ (x i)) (hx0 : 0 < μ (x i))
-    (b : Fin r) (hyb : ∀ j, μ (y j) ≤ μ (y b)) (hy0 : 0 < μ (y b)) : prox μ x y = 0 := by
-  haveI : Nonempty (Fin r) := ⟨i⟩
-  have hX : (⨆ j, μ (x j)) = μ (x i) :=
-    le_antisymm (ciSup_le hxi) (le_ciSup (f := fun j => μ (x j)) (Set.finite_range _).bddAbove i)
-  have hY : (⨆ j, μ (y j)) = μ (y b) :=
-    le_antisymm (ciSup_le hyb) (le_ciSup (f := fun j => μ (y j)) (Set.finite_range _).bddAbove b)
-  have hW : (⨆ q : Fin r × Fin r, μ (x q.1 * y q.2 - x q.2 * y q.1)) = μ (x i) * μ (y b) := by
-    refine le_antisymm (ciSup_le fun q => ?_) ?_
-    · refine (abv_sub_le_max μ hμ _ _).trans (max_le ?_ ?_)
-      · rw [map_mul]
-        exact mul_le_mul (hxi q.1) (hyb q.2) (apply_nonneg _ _) hx0.le
-      · rw [map_mul]
-        exact mul_le_mul (hxi q.2) (hyb q.1) (apply_nonneg _ _) hx0.le
-    · have h := le_ciSup (f := fun q : Fin r × Fin r => μ (x q.1 * y q.2 - x q.2 * y q.1))
-        (Set.finite_range _).bddAbove (i, b)
-      have hib : μ (x i * y b - x b * y i) = μ (x i) * μ (y b) := by
-        rw [hyi, mul_zero, sub_zero, map_mul]
-      rw [hib] at h
-      exact h
-  unfold prox
-  rw [hX, hY, hW, Real.log_mul hx0.ne' hy0.ne']
-  ring
 
 theorem prox_coe {r : ℕ} {L : IntermediateField ℚ (AlgebraicClosure ℚ)} [NumberField ↥L]
     (ν : NumberField.FinitePlace ↥L) (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ)
@@ -243,11 +179,6 @@ theorem evalVec_apply {r : ℕ} (hr : 0 < r) (s : Fin r → modularFunctionField
     evalVec s v i = v.evalAt (s i * (s (pivotIndex s v hr))⁻¹) := by
   rw [evalVec]; simp only [dif_pos hr]
 
-theorem secVal_apply {r : ℕ} (hr : 0 < r) (s : Fin r → modularFunctionFieldBar N)
-    (v : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (k : ℕ) (u : modularFunctionFieldBar N) :
-    secVal s v k u = v.evalAt (u * ((s (pivotIndex s v hr))⁻¹) ^ k) := by
-  rw [secVal]; simp only [dif_pos hr]
-
 theorem regVal_apply {r : ℕ} (hr : 0 < r) (s : Fin r → modularFunctionFieldBar N)
     (o : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (t : modularFunctionFieldBar N) (k e : ℕ)
     (u : modularFunctionFieldBar N) :
@@ -291,19 +222,6 @@ end
 namespace P2MJB
 
 open AlgebraicCurve ModularCurve
-
-theorem apply_le_mass {N : ℕ} [NeZero N] (B : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar N))
-    (hB : ∀ w, 0 ≤ B w) (P : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) :
-    (B P : ℝ) ≤ B.sum (fun _ n => (n : ℝ)) := by
-  classical
-  have h := Finsupp.add_sum_erase' B P (fun _ n => (n : ℝ)) (fun w => by simp)
-  have hnn : 0 ≤ (B.erase P).sum (fun _ n => (n : ℝ)) := by
-    rw [Finsupp.sum]
-    refine Finset.sum_nonneg fun w _ => ?_
-    by_cases hw : w = P
-    · rw [hw, Finsupp.erase_same]; simp
-    · rw [Finsupp.erase_ne hw]; exact_mod_cast hB w
-  linarith
 
 section Monomial
 
@@ -435,11 +353,6 @@ theorem ratio_mem_of_forall_ord_le (w : Place K F) {r : ℕ} (s : Fin r → F) (
     (hi : ∀ l, w.ord (s i) ≤ w.ord (s l)) (l : Fin r) : s l * (s i)⁻¹ ∈ w.toValuationSubring :=
   w.mem_toValuationSubring_of_ord_nonneg_alt (mul_ne_zero (hs0 l) (inv_ne_zero (hs0 i)))
     (by rw [Place.ord_mul _ (hs0 l) (inv_ne_zero (hs0 i)), Place.ord_inv]; linarith [hi l])
-
-theorem prod_ratio_mem (w : Place K F) {r : ℕ} (s : Fin r → F) (hs0 : ∀ l, s l ≠ 0) (i : Fin r)
-    (hi : ∀ l, w.ord (s i) ≤ w.ord (s l)) {k : ℕ} (φ : Fin k → Fin r) :
-    (∏ l, (s (φ l) * (s i)⁻¹)) ∈ w.toValuationSubring :=
-  prod_mem fun l _ => ratio_mem_of_forall_ord_le w s hs0 i hi (φ l)
 
 theorem taylorCoeff_centre (v : Place K F) (hv : v.IsRational) {t : F} (ht : v.ord t = 1) {f : F}
     (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) {e : ℕ} (he : v.ord f = e) :

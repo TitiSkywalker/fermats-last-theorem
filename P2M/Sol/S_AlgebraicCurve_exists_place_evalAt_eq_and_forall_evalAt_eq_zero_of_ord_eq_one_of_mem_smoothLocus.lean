@@ -18,59 +18,6 @@ open CategoryTheory AlgebraicGeometry IsLocalRing AlgebraicCurve
 
 namespace M3aGlue
 
-theorem eq_bot_or_eq_maximalIdeal {L : Type} [Field L] (A : ValuationSubring L)
-    (hrk : ∀ a b : ↥A, a ∈ maximalIdeal ↥A → b ≠ 0 → ∃ n : ℕ, b ∣ a ^ n)
-    (𝔭 : Ideal ↥A) [𝔭.IsPrime] : 𝔭 = ⊥ ∨ 𝔭 = maximalIdeal ↥A := by
-  classical
-  by_cases h : 𝔭 = ⊥
-  · exact Or.inl h
-  · right
-    obtain ⟨b, hb𝔭, hb0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot h
-    refine le_antisymm (IsLocalRing.le_maximalIdeal (Ideal.IsPrime.ne_top ‹_›)) ?_
-    intro a ha
-    obtain ⟨n, c, hc⟩ := hrk a b ha hb0
-    have : a ^ n ∈ 𝔭 := by rw [hc]; exact Ideal.mul_mem_right _ _ hb𝔭
-    exact Ideal.IsPrime.mem_of_pow_mem ‹_› n this
-
-theorem eq_top_or_eq_of_le {L : Type} [Field L] (A : ValuationSubring L)
-    (hrk : ∀ a b : ↥A, a ∈ maximalIdeal ↥A → b ≠ 0 → ∃ n : ℕ, b ∣ a ^ n)
-    (W : ValuationSubring L) (hW : A ≤ W) : W = ⊤ ∨ W = A := by
-  classical
-  by_cases h : W = A
-  · exact Or.inr h
-  · left
-    have hnle : ¬ (W ≤ A) := fun hle => h (le_antisymm hle hW)
-    obtain ⟨w, hwW, hwA⟩ := Set.not_subset.mp hnle
-    have hw0 : w ≠ 0 := fun h0 => hwA (h0 ▸ A.zero_mem)
-    have hwinv : w⁻¹ ∈ A := (A.mem_or_inv_mem w).resolve_left hwA
-
-    have hwinv𝔪 : (⟨w⁻¹, hwinv⟩ : ↥A) ∈ maximalIdeal ↥A := by
-      rw [ValuationSubring.valuation_lt_one_iff]
-      have h1 : ¬ A.valuation w ≤ 1 := fun hle => hwA ((A.valuation_le_one_iff w).mp hle)
-      show A.valuation w⁻¹ < 1
-      rw [map_inv₀, inv_lt_one₀ (lt_of_le_of_ne zero_le' ((map_ne_zero A.valuation).mpr hw0).symm)]
-      exact lt_of_not_ge h1
-
-    refine eq_top_iff.mpr fun l _ => ?_
-    by_cases hlA : l ∈ A
-    · exact hW hlA
-    · have hl0 : l ≠ 0 := fun h0 => hlA (h0 ▸ A.zero_mem)
-      have hlinv : l⁻¹ ∈ A := (A.mem_or_inv_mem l).resolve_left hlA
-      have hlinv0 : (⟨l⁻¹, hlinv⟩ : ↥A) ≠ 0 := fun h0 => by
-        apply inv_ne_zero hl0; exact congrArg Subtype.val h0
-      obtain ⟨n, c, hc⟩ := hrk ⟨w⁻¹, hwinv⟩ ⟨l⁻¹, hlinv⟩ hwinv𝔪 hlinv0
-
-      have hcL : (w⁻¹) ^ n = l⁻¹ * (c : L) := by
-        have := congrArg (fun z : ↥A => (z : L)) hc
-        simpa using this
-      have hl : l = (c : L) * w ^ n := by
-        have hwn : w ^ n ≠ 0 := pow_ne_zero _ hw0
-        have h1 : l * (w⁻¹) ^ n = (c : L) := by rw [hcL, ← mul_assoc, mul_inv_cancel₀ hl0, one_mul]
-        calc l = l * (w⁻¹) ^ n * w ^ n := by rw [inv_pow, mul_assoc, inv_mul_cancel₀ hwn, mul_one]
-          _ = (c : L) * w ^ n := by rw [h1]
-      rw [hl]
-      exact mul_mem (hW c.2) (pow_mem hwW n)
-
 theorem algebraMap_germ_appTop {R : Type} [CommRing R] {X : Scheme.{0}} [IsIntegral X]
     (f : X ⟶ Spec (CommRingCat.of R)) (y : X) (a : R) :
     algebraMap (X.presheaf.stalk y) X.functionField

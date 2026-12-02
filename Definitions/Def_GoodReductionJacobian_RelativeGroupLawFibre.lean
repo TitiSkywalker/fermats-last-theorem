@@ -32,11 +32,6 @@ abbrev fibreStr (f : A ⟶ Spec (CommRingCat.of R)) (s : (Spec (CommRingCat.of R
 
 variable (s : (Spec (CommRingCat.of R) : Scheme.{u}))
 
-theorem fibreScheme_eq_fiber : fibreScheme f s = f.fiber s := rfl
-
-theorem fibreStr_eq_fiberToSpecResidueField :
-    fibreStr f s = f.fiberToSpecResidueField s := rfl
-
 def fibrePointToBase {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of (baseResidueField s))}
     (x : SchemeHomOver t' (fibreStr f s)) : SchemeHomOver (t' ≫ basePointInclusion s) f :=
   ⟨x.1 ≫ pullback.fst f (basePointInclusion s), by

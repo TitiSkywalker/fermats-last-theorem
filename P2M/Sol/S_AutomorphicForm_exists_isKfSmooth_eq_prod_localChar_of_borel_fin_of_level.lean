@@ -42,33 +42,6 @@ private theorem _root_.P6B.JE2aFlat.coe_mul (γ g : GL (Fin 2) K) :
 
 p2m_export "P6B.JE2aFlat" "coe_mul"
 
-theorem upper_mul_apply_one {s : GL (Fin 2) K} (h10 : (s : Matrix (Fin 2) (Fin 2) K) 1 0 = 0)
-    (g : GL (Fin 2) K) (j : Fin 2) :
-    ((s * g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 j
-      = (s : Matrix (Fin 2) (Fin 2) K) 1 1 * (g : Matrix (Fin 2) (Fin 2) K) 1 j := by
-  rw [coe_mul, Matrix.mul_apply, Fin.sum_univ_two, h10, zero_mul, zero_add]
-
-theorem rowMaxNorm_upper_mul {s : GL (Fin 2) K} (h10 : (s : Matrix (Fin 2) (Fin 2) K) 1 0 = 0)
-    (g : GL (Fin 2) K) :
-    rowMaxNorm ((s * g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)
-      = ‖(s : Matrix (Fin 2) (Fin 2) K) 1 1‖ * rowMaxNorm (g : Matrix (Fin 2) (Fin 2) K) := by
-  unfold rowMaxNorm
-  rw [upper_mul_apply_one h10 g 0, upper_mul_apply_one h10 g 1, norm_mul, norm_mul,
-    mul_max_of_nonneg _ _ (norm_nonneg _)]
-
-theorem finLocalHeight_upper_entries_mul {s : GL (Fin 2) K} {a t : K} (ht : t ≠ 0)
-    (h00 : (s : Matrix (Fin 2) (Fin 2) K) 0 0 = a)
-    (h10 : (s : Matrix (Fin 2) (Fin 2) K) 1 0 = 0)
-    (h11 : (s : Matrix (Fin 2) (Fin 2) K) 1 1 = t)
-    (g : GL (Fin 2) K) :
-    finLocalHeight (s * g) = ‖a‖ / ‖t‖ * finLocalHeight g := by
-  have ht0 : (0 : ℝ) < ‖t‖ := norm_pos_iff.2 ht
-  have hr0 : (0 : ℝ) < rowMaxNorm (g : Matrix (Fin 2) (Fin 2) K) := rowMaxNorm_pos g
-  unfold finLocalHeight
-  rw [AutomorphicForm.SiegelCoordinates.det_upper_entries_mul h00 h10 h11 g,
-    rowMaxNorm_upper_mul h10 g, h11, norm_mul, norm_mul, mul_pow]
-  field_simp
-
 variable [IsUltrametricDist K]
 
 theorem rowMaxNorm_mul_le (g k : GL (Fin 2) K)
@@ -143,148 +116,7 @@ namespace JE2aFlat
 
 variable (F : Type) [Field F] [NumberField F]
 
-def placeModulus (x : (AdeleRing (𝓞 F) F)ˣ) : ℝ :=
-  (∏ w : InfinitePlace F, ‖(x : AdeleRing (𝓞 F) F).1 w‖ ^ w.mult)
-    * ∏ᶠ v : HeightOneSpectrum (𝓞 F), ‖(x : AdeleRing (𝓞 F) F).2 v‖
-
 variable {F}
-
-theorem finComp_mul_finComp_inv (x : (AdeleRing (𝓞 F) F)ˣ) (v : HeightOneSpectrum (𝓞 F)) :
-    (x : AdeleRing (𝓞 F) F).2 v * ((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v = 1 := by
-  have h : ((x : AdeleRing (𝓞 F) F) * ((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)).2 v = 1 := by
-    rw [x.mul_inv]; rfl
-  exact h
-
-theorem finComp_ne_zero (x : (AdeleRing (𝓞 F) F)ˣ) (v : HeightOneSpectrum (𝓞 F)) :
-    (x : AdeleRing (𝓞 F) F).2 v ≠ 0 := by
-  intro h0
-  have h := finComp_mul_finComp_inv x v
-  rw [h0, zero_mul] at h
-  exact zero_ne_one h
-
-theorem archComp_ne_zero (x : (AdeleRing (𝓞 F) F)ˣ) (w : InfinitePlace F) :
-    (x : AdeleRing (𝓞 F) F).1 w ≠ 0 := by
-  intro h0
-  have h : ((x : AdeleRing (𝓞 F) F) * ((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)).1 w = 1 := by
-    rw [x.mul_inv]; rfl
-  rw [show ((x : AdeleRing (𝓞 F) F) * ((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)).1 w
-      = (x : AdeleRing (𝓞 F) F).1 w * ((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 w
-      from rfl, h0, zero_mul] at h
-  exact zero_ne_one h
-
-theorem norm_finComp_eventually_eq_one (x : (AdeleRing (𝓞 F) F)ˣ) :
-    ∀ᶠ v : HeightOneSpectrum (𝓞 F) in Filter.cofinite, ‖(x : AdeleRing (𝓞 F) F).2 v‖ = 1 := by
-  have hx := ((x : AdeleRing (𝓞 F) F).2).2
-  have hx' := (((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2).2
-  filter_upwards [hx, hx'] with v hv hv'
-  have h1 : ‖(x : AdeleRing (𝓞 F) F).2 v‖ ≤ 1 := norm_le_one_of_mem_adicCompletionIntegers hv
-  have h2 : ‖((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v‖ ≤ 1 :=
-    norm_le_one_of_mem_adicCompletionIntegers hv'
-  have hprod : ‖(x : AdeleRing (𝓞 F) F).2 v‖
-      * ‖((x⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v‖ = 1 := by
-    rw [← norm_mul, finComp_mul_finComp_inv, norm_one]
-  refine le_antisymm h1 ?_
-  by_contra hlt
-  push Not at hlt
-  have := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hlt h2
-  rw [hprod] at this
-  exact lt_irrefl _ this
-
-theorem hasFiniteMulSupport_norm_finComp (x : (AdeleRing (𝓞 F) F)ˣ) :
-    (fun v : HeightOneSpectrum (𝓞 F) => ‖(x : AdeleRing (𝓞 F) F).2 v‖).HasFiniteMulSupport :=
-  Filter.eventually_cofinite.mp (norm_finComp_eventually_eq_one x)
-
-theorem placeModulus_pos (x : (AdeleRing (𝓞 F) F)ˣ) : 0 < placeModulus F x := by
-  unfold placeModulus
-  refine mul_pos (Finset.prod_pos fun w _ => pow_pos (norm_pos_iff.mpr (archComp_ne_zero x w)) _) ?_
-  exact finprod_induction (fun r : ℝ => 0 < r) one_pos (fun _ _ => mul_pos)
-    fun v => norm_pos_iff.mpr (finComp_ne_zero x v)
-
-theorem finHeight_upper_mul (s g : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))
-    (h10 : (s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 0 = 0)
-    (ht : ∀ v : HeightOneSpectrum (𝓞 F),
-      (s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1 v ≠ 0) :
-    finHeight F (s * g)
-      = (∏ᶠ v : HeightOneSpectrum (𝓞 F),
-          ‖(s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 0 v‖
-            / ‖(s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1 v‖)
-        * finHeight F g := by
-
-  have hloc : ∀ v : HeightOneSpectrum (𝓞 F),
-      finLocalHeight (finComponent (𝓞 F) F v (s * g))
-        = ‖(s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 0 v‖
-            / ‖(s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1 v‖
-          * finLocalHeight (finComponent (𝓞 F) F v g) := by
-    intro v
-    rw [map_mul]
-    exact finLocalHeight_upper_entries_mul (ht v) (finComponent_apply _ _ v s 0 0)
-      (by rw [finComponent_apply, h10]; rfl) (finComponent_apply _ _ v s 1 1) _
-  have hg := hasFiniteMulSupport_finLocalHeight g
-  have hsg := hasFiniteMulSupport_finLocalHeight (s * g)
-
-  have hc : (fun v : HeightOneSpectrum (𝓞 F) =>
-      ‖(s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 0 0 v‖
-        / ‖(s : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) 1 1 v‖).HasFiniteMulSupport := by
-    refine (hsg.union hg).subset fun v hv => ?_
-    by_contra hv'
-    simp only [Set.mem_union, Function.mem_mulSupport, not_or, not_not] at hv'
-    have := hloc v
-    rw [hv'.1, hv'.2, mul_one] at this
-    exact hv this.symm
-  unfold finHeight
-  rw [← finprod_mul_distrib hc hg]
-  exact finprod_congr hloc
-
-theorem archHeight_upper_mul (s g : GL (Fin 2) (InfiniteAdeleRing F))
-    (h10 : (s : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 1 0 = 0)
-    (ht : ∀ w : InfinitePlace F, (s : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 1 1 w ≠ 0) :
-    archHeight F (s * g)
-      = (∏ w : InfinitePlace F,
-          (‖(s : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 0 0 w‖
-            / ‖(s : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) 1 1 w‖) ^ w.mult)
-        * archHeight F g := by
-  unfold archHeight
-  rw [← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun w _ => ?_
-  rw [map_mul, localHeight_upper_entries_mul (ht w) (archComponent_apply F w s 0 0)
-    (by rw [archComponent_apply, h10]; rfl) (archComponent_apply F w s 1 1) _, mul_pow]
-
-theorem adelicHeight_borel_mul (b : AdelicGL2 (𝓞 F) F) (hb : b ∈ adelicBorel (𝓞 F) F)
-    (g : AdelicGL2 (𝓞 F) F) :
-    adelicHeight F (b * g)
-      = placeModulus F (borelDiagFst ⟨b, hb⟩) / placeModulus F (borelDiagSnd ⟨b, hb⟩)
-        * adelicHeight F g := by
-  have h10 : ((b : GL (Fin 2) (AdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 0
-      = 0 := hb
-
-  set x : (AdeleRing (𝓞 F) F)ˣ := borelDiagFst ⟨b, hb⟩ with hx
-  set y : (AdeleRing (𝓞 F) F)ˣ := borelDiagSnd ⟨b, hb⟩ with hy
-  have hx0 : (x : AdeleRing (𝓞 F) F)
-      = ((b : GL (Fin 2) (AdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 0 0 := rfl
-  have hy0 : (y : AdeleRing (𝓞 F) F)
-      = ((b : GL (Fin 2) (AdeleRing (𝓞 F) F)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) 1 1 := rfl
-
-  have hfin := finHeight_upper_mul (glFin (𝓞 F) F b) (glFin (𝓞 F) F g)
-    (by rw [glFin_apply, h10]; rfl) (fun v => by rw [glFin_apply, ← hy0]; exact finComp_ne_zero y v)
-
-  have harch := archHeight_upper_mul (glArch (𝓞 F) F b) (glArch (𝓞 F) F g)
-    (by rw [glArch_apply, h10]; rfl) (fun w => by rw [glArch_apply, ← hy0]; exact archComp_ne_zero y w)
-  unfold adelicHeight
-  rw [map_mul, map_mul, hfin, harch]
-  simp only [glFin_apply, glArch_apply, ← hx0, ← hy0]
-  have hy1 : ∀ w : InfinitePlace F, ‖(y : AdeleRing (𝓞 F) F).1 w‖ ≠ 0 :=
-    fun w => norm_ne_zero_iff.mpr (archComp_ne_zero y w)
-  have hy2 : (∏ᶠ v : HeightOneSpectrum (𝓞 F), ‖(y : AdeleRing (𝓞 F) F).2 v‖) ≠ 0 :=
-    (finprod_induction (fun r : ℝ => 0 < r) one_pos (fun _ _ => mul_pos)
-      fun v => norm_pos_iff.mpr (finComp_ne_zero y v)).ne'
-  unfold placeModulus
-  rw [finprod_div_distrib (hasFiniteMulSupport_norm_finComp x) (hasFiniteMulSupport_norm_finComp y),
-    ]
-  simp only [div_pow]
-  rw [Finset.prod_div_distrib]
-  have hA : (∏ w : InfinitePlace F, ‖(y : AdeleRing (𝓞 F) F).1 w‖ ^ w.mult) ≠ 0 :=
-    Finset.prod_ne_zero_iff.mpr fun w _ => pow_ne_zero _ (hy1 w)
-  field_simp
 
 theorem finHeight_mul_integral (g k : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))
     (hk : ∀ (v : HeightOneSpectrum (𝓞 F)) (i j : Fin 2),
@@ -352,94 +184,7 @@ theorem adelicHeight_one : adelicHeight F 1 = 1 := by
   unfold adelicHeight
   rw [map_one, map_one, archHeight_one, finHeight_one, mul_one]
 
-def flatOne (s : ℂ) (g : AdelicGL2 (𝓞 F) F) : ℂ :=
-  ((adelicHeight F g : ℝ) : ℂ) ^ (s + 1 / 2)
-
-theorem flatOne_apply_one (s : ℂ) : flatOne F s 1 = 1 := by
-  unfold flatOne
-  rw [adelicHeight_one, Complex.ofReal_one, Complex.one_cpow]
-
 variable {F}
-
-theorem flatOne_ne_zero (s : ℂ) (g : AdelicGL2 (𝓞 F) F) : flatOne F s g ≠ 0 :=
-  Complex.cpow_ne_zero_iff.mpr (Or.inl (Complex.ofReal_ne_zero.mpr (adelicHeight_pos g).ne'))
-
-theorem flatOne_eq_exp (s : ℂ) (g : AdelicGL2 (𝓞 F) F) :
-    flatOne F s g = Complex.exp ((Real.log (adelicHeight F g) : ℂ) * (s + 1 / 2)) := by
-  unfold flatOne
-  rw [Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr (adelicHeight_pos g).ne'),
-    Complex.ofReal_log (adelicHeight_pos g).le]
-
-theorem differentiable_flatOne (g : AdelicGL2 (𝓞 F) F) : Differentiable ℂ fun s => flatOne F s g := by
-  have h : (fun s => flatOne F s g)
-      = fun s => Complex.exp ((Real.log (adelicHeight F g) : ℂ) * (s + 1 / 2)) :=
-    funext fun s => flatOne_eq_exp s g
-  rw [h]
-  fun_prop
-
-theorem continuous_flatOne_uncurry (hH : Continuous (adelicHeight F)) :
-    Continuous fun p : ℂ × AdelicGL2 (𝓞 F) F => flatOne F p.1 p.2 := by
-  have h : (fun p : ℂ × AdelicGL2 (𝓞 F) F => flatOne F p.1 p.2)
-      = fun p => Complex.exp ((Real.log (adelicHeight F p.2) : ℂ) * (p.1 + 1 / 2)) :=
-    funext fun p => flatOne_eq_exp p.1 p.2
-  rw [h]
-  have hlog : Continuous fun p : ℂ × AdelicGL2 (𝓞 F) F => Real.log (adelicHeight F p.2) :=
-    (hH.comp continuous_snd).log fun p => (adelicHeight_pos p.2).ne'
-  fun_prop
-
-theorem continuous_flatOne (hH : Continuous (adelicHeight F)) (s : ℂ) : Continuous (flatOne F s) := by
-  have h : flatOne F s = fun g => Complex.exp ((Real.log (adelicHeight F g) : ℂ) * (s + 1 / 2)) :=
-    funext fun g => flatOne_eq_exp s g
-  rw [h]
-  have hlog : Continuous fun g : AdelicGL2 (𝓞 F) F => Real.log (adelicHeight F g) :=
-    hH.log fun g => (adelicHeight_pos g).ne'
-  fun_prop
-
-theorem adelicHeight_mul_adelicArchGLInclAt (w : InfinitePlace F)
-    (k : rowIsometrySubgroup w.Completion) (g : AdelicGL2 (𝓞 F) F) :
-    adelicHeight F (g * adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion)) = adelicHeight F g := by
-  unfold adelicHeight
-  rw [map_mul, map_mul, show adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion)
-      = adelicArchGLIncl F (archGLIncl F w (k : GL (Fin 2) w.Completion)) from rfl,
-    glArch_adelicArchGLIncl, glFin_adelicArchGLIncl, mul_one,
-    archHeight_mul_rowIsometry F _ (fun v => ?_)]
-  by_cases hvw : v = w
-  · subst hvw
-    rw [archComponent_archGLIncl_self]
-    exact k.2
-  · rw [archComponent_archGLIncl_of_ne F hvw]
-    exact isRowIsometry_one
-
-theorem flatOne_mul_adelicArchGLInclAt (s : ℂ) (w : InfinitePlace F)
-    (k : rowIsometrySubgroup w.Completion) (g : AdelicGL2 (𝓞 F) F) :
-    flatOne F s (g * adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion)) = flatOne F s g := by
-  unfold flatOne
-  rw [adelicHeight_mul_adelicArchGLInclAt]
-
-theorem hasArchType_flatOne (s : ℂ) : HasArchType F (fun _ => 1) (flatOne F s) := by
-  intro w k g
-  rw [flatOne_mul_adelicArchGLInclAt, MonoidHom.one_apply, Units.val_one, one_mul]
-
-theorem isArchKFinite_flatOne (s : ℂ) : IsArchKFinite F (flatOne F s) :=
-  isArchKFinite_of_hasArchType F _ _ (hasArchType_flatOne s)
-
-theorem ofReal_div_mul_cpow {a c h : ℝ} (ha : 0 < a) (hc : 0 < c) (hh : 0 < h) (z : ℂ) :
-    (((a / c * h : ℝ)) : ℂ) ^ z = ((a : ℂ) ^ z) * ((c : ℂ) ^ (-z)) * ((h : ℂ) ^ z) := by
-  rw [div_eq_mul_inv, Complex.ofReal_mul,
-    Complex.mul_cpow_ofReal_nonneg (mul_nonneg ha.le (inv_nonneg.mpr hc.le)) hh.le, Complex.ofReal_mul,
-    Complex.mul_cpow_ofReal_nonneg ha.le (inv_nonneg.mpr hc.le), Complex.ofReal_inv,
-    Complex.inv_cpow _ _ ?_, Complex.cpow_neg]
-  rw [Complex.arg_ofReal_of_nonneg hc.le]
-  exact Real.pi_ne_zero.symm
-
-theorem isInducedSection_flatOne (α : (AdeleRing (𝓞 F) F)ˣ →* ℝˣ) (hα : ∀ x, 0 < ((α x : ℝˣ) : ℝ))
-    (hαmod : ∀ x, ((α x : ℝˣ) : ℝ) = placeModulus F x) (s : ℂ) :
-    IsInducedSection (𝓞 F) F (etaFst 1 α hα s) (etaSnd 1 α hα s) (flatOne F s) := by
-  intro b hb g
-  unfold flatOne
-  rw [adelicHeight_borel_mul b hb g,
-    ofReal_div_mul_cpow (placeModulus_pos _) (placeModulus_pos _) (adelicHeight_pos g)]
-  simp only [etaFst, etaSnd, MonoidHom.mul_apply, MonoidHom.one_apply, one_mul, cpowChar_apply_val, hαmod]
 
 end P6B.JE2aFlat
 
@@ -460,16 +205,11 @@ variable {K : Type} [Field K] [NumberField K]
 def πv (v : HeightOneSpectrum (𝓞 K)) : AdeleRing (𝓞 K) K →+* v.adicCompletion K :=
   (finAdeleEval (𝓞 K) K v).comp (adeleFin (𝓞 K) K)
 
-theorem πv_apply (v : HeightOneSpectrum (𝓞 K)) (x : AdeleRing (𝓞 K) K) : πv v x = x.2 v := rfl
-
 theorem continuous_πv (v : HeightOneSpectrum (𝓞 K)) : Continuous (πv (K := K) v) :=
   (continuous_finAdeleEval (𝓞 K) K v).comp (continuous_adeleFin (𝓞 K) K)
 
 def ent (g : AdelicGL2 (𝓞 K) K) (i j : Fin 2) (v : HeightOneSpectrum (𝓞 K)) : v.adicCompletion K :=
   πv v ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j)
-
-theorem ent_eq (g : AdelicGL2 (𝓞 K) K) (i j : Fin 2) (v : HeightOneSpectrum (𝓞 K)) :
-    ent g i j v = ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j).2 v := rfl
 
 theorem continuous_ent (i j : Fin 2) (v : HeightOneSpectrum (𝓞 K)) :
     Continuous fun g : AdelicGL2 (𝓞 K) K => ent g i j v :=
@@ -499,9 +239,6 @@ theorem ent_one_ne_zero (g : AdelicGL2 (𝓞 K) K) (v : HeightOneSpectrum (𝓞 
 
 def eps (n : HeightOneSpectrum (𝓞 K) → ℕ) (v : HeightOneSpectrum (𝓞 K)) : WithZero (Multiplicative ℤ) :=
   ((Multiplicative.ofAdd (-(n v : ℤ)) : Multiplicative ℤ) : WithZero (Multiplicative ℤ))
-
-theorem eps_ne_zero (n : HeightOneSpectrum (𝓞 K) → ℕ) (v : HeightOneSpectrum (𝓞 K)) : eps n v ≠ 0 :=
-  WithZero.coe_ne_zero
 
 theorem eps_le_one (n : HeightOneSpectrum (𝓞 K) → ℕ) (v : HeightOneSpectrum (𝓞 K)) : eps n v ≤ 1 := by
   rw [eps, ← WithZero.coe_one, WithZero.coe_le_coe, ← ofAdd_zero, Multiplicative.ofAdd_le]
@@ -635,126 +372,6 @@ theorem condAt_mul_of_ent_eq_one {n : HeightOneSpectrum (𝓞 K) → ℕ} {v : H
   rw [ent_mul, ent_mul, hk, hk, hk, hk]
   simp [Matrix.one_apply]
 
-theorem isOpen_setOf_condAt {n : HeightOneSpectrum (𝓞 K) → ℕ} {v : HeightOneSpectrum (𝓞 K)} (hn : 0 < n v) :
-    IsOpen {g : AdelicGL2 (𝓞 K) K | CondAt n v g} := by
-  obtain ⟨t, ht0, ht⟩ := exists_valued_eq_eps n v
-  obtain ⟨ϖ, hϖ0, hϖ⟩ := exists_valued_eq_exp_neg (K := K) v 1
-  have hϖ1 : Valued.v ϖ < 1 := by
-    rw [hϖ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
-  rw [isOpen_iff_forall_mem_open]
-  intro g hg
-  change CondAt n v g at hg
-  set c := ent g 1 0 v with hc
-  set d := ent g 1 1 v with hd
-
-  have hd0 : d ≠ 0 := by
-    intro h0
-    rcases ent_one_ne_zero g v with h1 | h1
-    · apply h1
-      unfold CondAt at hg
-      rw [← hd, h0, Valuation.map_zero, zero_mul] at hg
-      exact (Valuation.zero_iff Valued.v).mp (le_antisymm hg zero_le')
-    · exact h1 h0
-  have hvd : Valued.v d ≠ 0 := (Valuation.ne_zero_iff Valued.v).mpr hd0
-
-  refine ⟨{g' | Valued.v (ent g' 1 1 v - d) ≤ Valued.v (d * ϖ)} ∩ {g' | Valued.v (ent g' 1 0 v - c) ≤ Valued.v (d * t * ϖ)},
-    ?_, ?_, ?_⟩
-  · rintro g' ⟨h1, h2⟩
-    change Valued.v (ent g' 1 1 v - d) ≤ Valued.v (d * ϖ) at h1
-    change Valued.v (ent g' 1 0 v - c) ≤ Valued.v (d * t * ϖ) at h2
-    change CondAt n v g'
-    unfold CondAt at hg ⊢
-    have hd' : Valued.v (ent g' 1 1 v) = Valued.v d := by
-      refine Valuation.map_eq_of_sub_lt Valued.v (lt_of_le_of_lt h1 ?_)
-      rw [map_mul]
-      calc Valued.v d * Valued.v ϖ < Valued.v d * 1 := mul_lt_mul_of_pos_left hϖ1 (zero_lt_iff.mpr hvd)
-        _ = Valued.v d := mul_one _
-    rw [hd']
-    have hsplit : ent g' 1 0 v = c + (ent g' 1 0 v - c) := by ring
-    rw [hsplit]
-    calc Valued.v (c + (ent g' 1 0 v - c)) ≤ max (Valued.v c) (Valued.v (ent g' 1 0 v - c)) := Valuation.map_add Valued.v _ _
-      _ ≤ Valued.v d * eps n v := by
-          apply max_le hg
-          calc Valued.v (ent g' 1 0 v - c) ≤ Valued.v (d * t * ϖ) := h2
-            _ = Valued.v d * eps n v * Valued.v ϖ := by rw [map_mul, map_mul, ht]
-            _ ≤ Valued.v d * eps n v * 1 := mul_le_mul_right hϖ1.le _
-            _ = Valued.v d * eps n v := mul_one _
-  · apply IsOpen.inter
-    · exact (isOpen_setOf_valued_le v (d * ϖ) (mul_ne_zero hd0 hϖ0)).preimage
-        ((continuous_ent 1 1 v).sub continuous_const)
-    · exact (isOpen_setOf_valued_le v (d * t * ϖ) (mul_ne_zero (mul_ne_zero hd0 ht0) hϖ0)).preimage
-        ((continuous_ent 1 0 v).sub continuous_const)
-  · constructor
-    · show Valued.v (ent g 1 1 v - d) ≤ Valued.v (d * ϖ)
-      rw [← hd, sub_self, Valuation.map_zero]; exact zero_le'
-    · show Valued.v (ent g 1 0 v - c) ≤ Valued.v (d * t * ϖ)
-      rw [← hc, sub_self, Valuation.map_zero]; exact zero_le'
-
-theorem isOpen_setOf_not_condAt {n : HeightOneSpectrum (𝓞 K) → ℕ} {v : HeightOneSpectrum (𝓞 K)} (hn : 0 < n v) :
-    IsOpen {g : AdelicGL2 (𝓞 K) K | ¬ CondAt n v g} := by
-  obtain ⟨t, ht0, ht⟩ := exists_valued_eq_eps n v
-  obtain ⟨ϖ, hϖ0, hϖ⟩ := exists_valued_eq_exp_neg (K := K) v 1
-  have hϖ1 : Valued.v ϖ < 1 := by
-    rw [hϖ, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
-  have hε1 : eps n v < 1 := eps_lt_one hn
-  rw [isOpen_iff_forall_mem_open]
-  intro g hg
-  change ¬ CondAt n v g at hg
-  set c := ent g 1 0 v with hc
-  set d := ent g 1 1 v with hd
-  unfold CondAt at hg
-  push Not at hg
-
-  have hc0 : c ≠ 0 := by
-    intro h0; rw [← hc, h0, Valuation.map_zero] at hg; exact (not_lt.mpr zero_le') hg
-  have hvc : Valued.v c ≠ 0 := (Valuation.ne_zero_iff Valued.v).mpr hc0
-  refine ⟨{g' | Valued.v (ent g' 1 0 v - c) ≤ Valued.v (c * ϖ)} ∩ {g' | Valued.v (ent g' 1 1 v - d) ≤ Valued.v c},
-    ?_, ?_, ?_⟩
-  · rintro g' ⟨h1, h2⟩
-    change Valued.v (ent g' 1 0 v - c) ≤ Valued.v (c * ϖ) at h1
-    change Valued.v (ent g' 1 1 v - d) ≤ Valued.v c at h2
-    change ¬ CondAt n v g'
-    unfold CondAt
-    push Not
-    have hc' : Valued.v (ent g' 1 0 v) = Valued.v c := by
-      refine Valuation.map_eq_of_sub_lt Valued.v (lt_of_le_of_lt h1 ?_)
-      rw [map_mul]
-      calc Valued.v c * Valued.v ϖ < Valued.v c * 1 := mul_lt_mul_of_pos_left hϖ1 (zero_lt_iff.mpr hvc)
-        _ = Valued.v c := mul_one _
-    rw [hc']
-    have hsplit : ent g' 1 1 v = d + (ent g' 1 1 v - d) := by ring
-    rw [hsplit]
-    calc Valued.v (d + (ent g' 1 1 v - d)) * eps n v
-        ≤ max (Valued.v d) (Valued.v (ent g' 1 1 v - d)) * eps n v :=
-          mul_le_mul_left (Valuation.map_add Valued.v _ _) _
-      _ < Valued.v c := by
-          rcases le_total (Valued.v d) (Valued.v (ent g' 1 1 v - d)) with hle | hle
-          · rw [max_eq_right hle]
-            calc Valued.v (ent g' 1 1 v - d) * eps n v ≤ Valued.v c * eps n v := mul_le_mul_left h2 _
-              _ < Valued.v c * 1 := mul_lt_mul_of_pos_left hε1 (zero_lt_iff.mpr hvc)
-              _ = Valued.v c := mul_one _
-          · rw [max_eq_left hle]; exact hg
-  · apply IsOpen.inter
-    · exact (isOpen_setOf_valued_le v (c * ϖ) (mul_ne_zero hc0 hϖ0)).preimage
-        ((continuous_ent 1 0 v).sub continuous_const)
-    · exact (isOpen_setOf_valued_le v c hc0).preimage ((continuous_ent 1 1 v).sub continuous_const)
-  · constructor
-    · show Valued.v (ent g 1 0 v - c) ≤ Valued.v (c * ϖ)
-      rw [← hc, sub_self, Valuation.map_zero]; exact zero_le'
-    · show Valued.v (ent g 1 1 v - d) ≤ Valued.v c
-      rw [← hd, sub_self, Valuation.map_zero]; exact zero_le'
-
-theorem isClopen_setOf_cond (S : Finset (HeightOneSpectrum (𝓞 K))) {n : HeightOneSpectrum (𝓞 K) → ℕ}
-    (hn : ∀ v ∈ S, 0 < n v) : IsClopen {g : AdelicGL2 (𝓞 K) K | ∀ v ∈ S, CondAt n v g} := by
-  have h : {g : AdelicGL2 (𝓞 K) K | ∀ v ∈ S, CondAt n v g} = ⋂ v ∈ S, {g | CondAt n v g} := by
-    ext g; simp
-  rw [h]
-  refine ⟨?_, ?_⟩
-  · refine isClosed_biInter fun v hv => ?_
-    rw [← isOpen_compl_iff]
-    exact isOpen_setOf_not_condAt (hn v hv)
-  · exact S.finite_toSet.isOpen_biInter fun v hv => isOpen_setOf_condAt (hn v hv)
-
 end RS11SC
 
 end
@@ -778,16 +395,8 @@ theorem ent_eq_one_of_finComponent_eq_one {g : AdelicGL2 (𝓞 K) K} {v : Height
     ent g i j v = (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j := by
   rw [ent_eq_finComponent, h, Matrix.GeneralLinearGroup.coe_one]
 
-theorem ent_eq_one_of_glFin_eq_one {g : AdelicGL2 (𝓞 K) K} (h : glFin (𝓞 K) K g = 1) (v : HeightOneSpectrum (𝓞 K))
-    (i j : Fin 2) : ent g i j v = (1 : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j :=
-  ent_eq_one_of_finComponent_eq_one (by rw [h, map_one]) i j
-
 theorem placeEmbed_apply (v : HeightOneSpectrum (𝓞 K)) (k : GL (Fin 2) (v.adicCompletion K)) :
     UnramifiedWhittaker.placeEmbed K v k = finEmbed (𝓞 K) K (localEmbed (𝓞 K) K v k) := rfl
-
-theorem glArch_placeEmbed (v : HeightOneSpectrum (𝓞 K)) (k : GL (Fin 2) (v.adicCompletion K)) :
-    glArch (𝓞 K) K (UnramifiedWhittaker.placeEmbed K v k) = 1 := by
-  rw [placeEmbed_apply, glArch_finEmbed]
 
 theorem finComponent_placeEmbed_self (v : HeightOneSpectrum (𝓞 K)) (k : GL (Fin 2) (v.adicCompletion K)) :
     finComponent (𝓞 K) K v (glFin (𝓞 K) K (UnramifiedWhittaker.placeEmbed K v k)) = k := by
@@ -961,9 +570,6 @@ open NumberField.TateGlobal NumberField.AdeleRing
 def iota (v : HeightOneSpectrum (𝓞 K)) : (v.adicCompletion K)ˣ →* (AdeleRing (𝓞 K) K)ˣ :=
   (Units.map (finIncl (𝓞 K) K : FiniteAdeleRing (𝓞 K) K →* AdeleRing (𝓞 K) K)).comp (localUnit (𝓞 K) K v)
 
-theorem localChar_eq (ν : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ) :
-    localChar ν v t = ν (iota v t) := rfl
-
 theorem iota_fst (v : HeightOneSpectrum (𝓞 K)) (t : (v.adicCompletion K)ˣ) :
     ((iota v t : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 = 1 := rfl
 
@@ -1090,9 +696,6 @@ theorem finP_eq_self_of_glArch_eq_one {b : AdelicGL2 (𝓞 K) K} (hba : glArch (
 theorem finP_eq_of_glFin_eq {g g' : AdelicGL2 (𝓞 K) K} (h : glFin (𝓞 K) K g = glFin (𝓞 K) K g') : finP g = finP g' := by
   unfold finP; simp only [MonoidHom.comp_apply, h]
 
-theorem ent_finP (g : AdelicGL2 (𝓞 K) K) (i j : Fin 2) (v : HeightOneSpectrum (𝓞 K)) : ent (finP g) i j v = ent g i j v := by
-  rw [ent_eq_finComponent, ent_eq_finComponent, glFin_finP]
-
 theorem condAt_iff_of_glFin_eq {n : HeightOneSpectrum (𝓞 K) → ℕ} {v : HeightOneSpectrum (𝓞 K)} {g g' : AdelicGL2 (𝓞 K) K}
     (h : glFin (𝓞 K) K g = glFin (𝓞 K) K g') : CondAt n v g ↔ CondAt n v g' := by
   have he : ∀ i j, ent g i j v = ent g' i j v := fun i j => by rw [ent_eq_finComponent, ent_eq_finComponent, h]
@@ -1210,11 +813,6 @@ theorem twist_eq_of {g g' : AdelicGL2 (𝓞 K) K} (h : ν (yIdele g' * (yIdele g
   unfold twist
   have : yIdele g' = (yIdele g' * (yIdele g)⁻¹) * yIdele g := by rw [inv_mul_cancel_right]
   rw [this, map_mul, h, one_mul]
-
-theorem localChar_mk0_eq_one_of {v : HeightOneSpectrum (𝓞 K)} {t : v.adicCompletion K} (ht : t ≠ 0)
-    (hνS : ∀ u : (v.adicCompletion K)ˣ, Valued.v ((u : v.adicCompletion K) - 1) ≤ eps n v → localChar ν v u = 1)
-    (h : Valued.v (t - 1) ≤ eps n v) : localChar ν v (Units.mk0 t ht) = 1 :=
-  hνS _ h
 
 theorem psi_mul_of_cong' (hn : ∀ v ∈ S, 0 < n v)
     (hνc : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((ν z : ℂˣ) : ℂ))

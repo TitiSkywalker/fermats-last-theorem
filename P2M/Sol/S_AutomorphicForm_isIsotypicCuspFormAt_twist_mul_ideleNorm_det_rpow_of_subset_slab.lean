@@ -106,10 +106,6 @@ theorem mult_eq_one_of (s : ℝ) {u : AdelicGL2 (𝓞 K) K}
     (hu : NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det u) = 1) : mult K s u = 1 := by
   simp only [mult, hu, Real.one_rpow, Complex.ofReal_one]
 
-theorem mult_ne_zero (s : ℝ) (g : AdelicGL2 (𝓞 K) K) : mult K s g ≠ 0 := by
-  simp only [mult, ne_eq, Complex.ofReal_eq_zero]
-  exact (Real.rpow_pos_of_pos (NumberField.TateGlobal.ideleNorm_pos _) _).ne'
-
 theorem continuous_mult (s : ℝ) : Continuous (mult K s) := by
   unfold mult
   refine Complex.continuous_ofReal.comp ?_

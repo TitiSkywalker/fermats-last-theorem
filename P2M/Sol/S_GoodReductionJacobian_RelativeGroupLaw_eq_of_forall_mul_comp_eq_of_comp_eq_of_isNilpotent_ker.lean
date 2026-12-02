@@ -17,17 +17,6 @@ noncomputable section
 
 namespace P2mWs30HomUnram
 
-theorem map_one_of_map_mul {R₁ R₂ : Type} [CommRing R₁] [CommRing R₂] {A₁ A₂ T₁ T₂ : Scheme.{0}}
-    {f₁ : A₁ ⟶ Spec (CommRingCat.of R₁)} {f₂ : A₂ ⟶ Spec (CommRingCat.of R₂)}
-    (G₁ : RelativeGroupLaw R₁ f₁) (G₂ : RelativeGroupLaw R₂ f₂)
-    {t₁ : T₁ ⟶ Spec (CommRingCat.of R₁)} {t₂ : T₂ ⟶ Spec (CommRingCat.of R₂)}
-    (φ : SchemeHomOver t₁ f₁ → SchemeHomOver t₂ f₂)
-    (hφ : ∀ x y, φ (G₁.mul t₁ x y) = G₂.mul t₂ (φ x) (φ y)) :
-    φ (G₁.one t₁) = G₂.one t₂ := by
-  letI := G₁.pointGroup t₁
-  letI := G₂.pointGroup t₂
-  exact map_one (MonoidHom.mk' φ hφ)
-
 theorem map_inv_of_map_mul {R₁ R₂ : Type} [CommRing R₁] [CommRing R₂] {A₁ A₂ T₁ T₂ : Scheme.{0}}
     {f₁ : A₁ ⟶ Spec (CommRingCat.of R₁)} {f₂ : A₂ ⟶ Spec (CommRingCat.of R₂)}
     (G₁ : RelativeGroupLaw R₁ f₁) (G₂ : RelativeGroupLaw R₂ f₂)

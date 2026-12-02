@@ -60,28 +60,6 @@ theorem hasValue_of_ord_sub_pos (v : Place K F) (g : F) (b : K)
     simp
   rw [hsplit, map_add, hres0, zero_add, Place.residue_algebraMap]
 
-theorem ord_sub_pos_of_hasValue (v : Place K F) {g : F} {b : K} (h : v.HasValue g b)
-    (hne : g ≠ algebraMap K F b) : 0 < v.ord (g - algebraMap K F b) := by
-  obtain ⟨hg, hres⟩ := h
-  have hmem : g - algebraMap K F b ∈ v.toValuationSubring := sub_mem hg (v.algebraMap_mem' b)
-  have hres0 : IsLocalRing.residue v.toValuationSubring ⟨g - algebraMap K F b, hmem⟩ = 0 := by
-    have hsplit : (⟨g - algebraMap K F b, hmem⟩ : v.toValuationSubring) =
-        ⟨g, hg⟩ - algebraMap K v.toValuationSubring b := by
-      ext
-      simp
-    rw [hsplit, map_sub, hres, Place.residue_algebraMap, sub_self]
-  have hmax : (⟨g - algebraMap K F b, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal _ :=
-    (IsLocalRing.residue_eq_zero_iff _).mp hres0
-  have hnu : ¬ IsUnit (⟨g - algebraMap K F b, hmem⟩ : v.toValuationSubring) :=
-    (IsLocalRing.mem_maximalIdeal _).mp hmax
-  have hne' : g - algebraMap K F b ≠ 0 := sub_ne_zero.mpr hne
-  have hnn : 0 ≤ v.ord (g - algebraMap K F b) := v.ord_nonneg_of_mem hmem
-  rcases hnn.lt_or_eq with hlt | heq
-  · exact hlt
-  · exfalso
-    obtain ⟨hm, hu⟩ := v.exists_isUnit_of_ord_eq_zero hne' heq.symm
-    exact hnu hu
-
 theorem not_mem_iff_ord_neg (v : Place K F) {f : F} (hf : f ≠ 0) :
     f ∉ v.toValuationSubring ↔ v.ord f < 0 := by
   constructor

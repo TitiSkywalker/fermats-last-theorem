@@ -26,10 +26,6 @@ p2m_open "NumberField.AdelicFourier NumberField"
 
 variable {F : Type} [Field F] [NumberField F]
 
-theorem add_mem_integralFiniteAdeles {y z : FiniteAdeleRing (𝓞 F) F}
-    (hy : y ∈ integralFiniteAdeles (𝓞 F) F) (hz : z ∈ integralFiniteAdeles (𝓞 F) F) :
-    y + z ∈ integralFiniteAdeles (𝓞 F) F := fun v => add_mem (hy v) (hz v)
-
 theorem sub_mem_integralFiniteAdeles {y z : FiniteAdeleRing (𝓞 F) F}
     (hy : y ∈ integralFiniteAdeles (𝓞 F) F) (hz : z ∈ integralFiniteAdeles (𝓞 F) F) :
     y - z ∈ integralFiniteAdeles (𝓞 F) F := fun v => sub_mem (hy v) (hz v)

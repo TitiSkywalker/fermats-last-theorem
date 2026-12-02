@@ -45,9 +45,6 @@ theorem map_le_map_iff {I J : Ideal (𝓞 K)} :
   have h' := Ideal.map_mono (f := (intEquiv e).symm) h
   rwa [map_symm_map, map_symm_map] at h'
 
-theorem map_injective : Function.Injective (Ideal.map (intEquiv e) : Ideal (𝓞 K) → Ideal (𝓞 L)) :=
-  fun I J h => le_antisymm ((map_le_map_iff e).mp h.le) ((map_le_map_iff e).mp h.ge)
-
 theorem map_dvd_map_iff {I J : Ideal (𝓞 K)} :
     I.map (intEquiv e) ∣ J.map (intEquiv e) ↔ I ∣ J := by
   rw [Ideal.dvd_iff_le, Ideal.dvd_iff_le, map_le_map_iff]
@@ -191,10 +188,6 @@ def unitEquiv : (FractionalIdeal (𝓞 K)⁰ K)ˣ ≃* (FractionalIdeal (𝓞 L)
     rw [FractionalIdeal.count_mul L w (fracMap_ne_zero e _) (fracMap_ne_zero e _),
       count_fracMap, count_fracMap, count_fracMap, Units.val_mul,
       FractionalIdeal.count_mul K _ u.ne_zero u'.ne_zero]
-
-theorem unitEquiv_val (u : (FractionalIdeal (𝓞 K)⁰ K)ˣ) :
-    ((unitEquiv e u : (FractionalIdeal (𝓞 L)⁰ L)ˣ) : FractionalIdeal (𝓞 L)⁰ L) = fracMap e u :=
-  rfl
 
 theorem count_unitEquiv (u : (FractionalIdeal (𝓞 K)⁰ K)ˣ) (w : HeightOneSpectrum (𝓞 L)) :
     FractionalIdeal.count L w ((unitEquiv e u : (FractionalIdeal (𝓞 L)⁰ L)ˣ) :

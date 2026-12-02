@@ -76,50 +76,6 @@ theorem zlinComb_eq_zpow_mul_zpow (P Q : Section W) (a b : ℤ) :
   rw [zsmulSection_eq_zpow, zsmulSection_eq_zpow]
   rfl
 
-theorem zlinComb_one_zero (P Q : Section W) : zlinComb G P Q 1 0 = P := by
-  letI := G.pointGroup (𝟙 _)
-  rw [zlinComb_eq_zpow_mul_zpow, zpow_one, zpow_zero, mul_one]
-
-theorem zlinComb_zero_one (P Q : Section W) : zlinComb G P Q 0 1 = Q := by
-  letI := G.pointGroup (𝟙 _)
-  rw [zlinComb_eq_zpow_mul_zpow, zpow_zero, zpow_one, one_mul]
-
-theorem zlinComb_zlinComb (hcomm : ∀ x y : Section W, G.mul (𝟙 _) x y = G.mul (𝟙 _) y x)
-    (P Q : Section W) (g : Matrix (Fin 2) (Fin 2) ℤ) (c d : ℤ) :
-    zlinComb G (zlinComb G P Q (g 0 0) (g 1 0)) (zlinComb G P Q (g 0 1) (g 1 1)) c d =
-      zlinComb G P Q (g 0 0 * c + g 0 1 * d) (g 1 0 * c + g 1 1 * d) := by
-  letI : CommGroup (Section W) := { G.pointGroup (𝟙 _) with mul_comm := fun x y => hcomm x y }
-  have hz : ∀ (P Q : Section W) (a b : ℤ), zlinComb G P Q a b = P ^ a * Q ^ b :=
-    fun P Q a b => zlinComb_eq_zpow_mul_zpow G P Q a b
-  rw [hz, hz, hz, hz, mul_zpow, mul_zpow, ← zpow_mul, ← zpow_mul, ← zpow_mul, ← zpow_mul, zpow_add, zpow_add]
-  ac_rfl
-
-theorem zlinComb_zlinComb_mul (hcomm : ∀ x y : Section W, G.mul (𝟙 _) x y = G.mul (𝟙 _) y x)
-    (P Q : Section W) (g h : Matrix (Fin 2) (Fin 2) ℤ) :
-    zlinComb G (zlinComb G P Q (g 0 0) (g 1 0)) (zlinComb G P Q (g 0 1) (g 1 1)) (h 0 0) (h 1 0) =
-        zlinComb G P Q ((g * h) 0 0) ((g * h) 1 0) ∧
-      zlinComb G (zlinComb G P Q (g 0 0) (g 1 0)) (zlinComb G P Q (g 0 1) (g 1 1)) (h 0 1) (h 1 1) =
-        zlinComb G P Q ((g * h) 0 1) ((g * h) 1 1) := by
-  constructor
-  · rw [zlinComb_zlinComb G hcomm]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
-  · rw [zlinComb_zlinComb G hcomm]
-    simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem zlinComb_eq_of_nsmul_eq_one (P Q : Section W) (ℓ : ℕ)
-    (hP : G.nsmul (𝟙 _) ℓ P = G.one (𝟙 _)) (hQ : G.nsmul (𝟙 _) ℓ Q = G.one (𝟙 _))
-    (a b a' b' : ℤ) (ha : (ℓ : ℤ) ∣ a - a') (hb : (ℓ : ℤ) ∣ b - b') :
-    zlinComb G P Q a b = zlinComb G P Q a' b' := by
-  letI := G.pointGroup (𝟙 _)
-  have hPℓ : P ^ (ℓ : ℤ) = 1 := by rw [zpow_natCast, ← nsmul_eq_pow]; exact hP
-  have hQℓ : Q ^ (ℓ : ℤ) = 1 := by rw [zpow_natCast, ← nsmul_eq_pow]; exact hQ
-  obtain ⟨k, hk⟩ := ha
-  obtain ⟨m, hm⟩ := hb
-  have ea : a = a' + (ℓ : ℤ) * k := by omega
-  have eb : b = b' + (ℓ : ℤ) * m := by omega
-  rw [zlinComb_eq_zpow_mul_zpow, zlinComb_eq_zpow_mul_zpow, ea, eb, zpow_add, zpow_add, zpow_mul, zpow_mul, hPℓ, hQℓ,
-    one_zpow, one_zpow, mul_one, mul_one]
-
 end ModularCurve.LevelRelabelling.DiamAlg
 
 namespace ModularCurve

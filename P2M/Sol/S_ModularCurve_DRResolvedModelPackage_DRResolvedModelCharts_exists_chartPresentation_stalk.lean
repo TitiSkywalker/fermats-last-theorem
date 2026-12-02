@@ -472,12 +472,6 @@ theorem comap_map_eq_of_flat_of_isLocalHom {R A : Type*} [CommRing R] [CommRing 
   haveI : Module.FaithfullyFlat R A := Module.FaithfullyFlat.of_flat_of_isLocalHom
   exact Ideal.comap_map_eq_self_of_faithfullyFlat I
 
-theorem isNoetherianRing_of_essFiniteType {R A : Type*} [CommRing R] [CommRing A] (φ : R →+* A) (hφ : φ.EssFiniteType)
-    [IsNoetherianRing R] : IsNoetherianRing A := by
-  letI := φ.toAlgebra
-  haveI : Algebra.EssFiniteType R A := hφ
-  exact Algebra.EssFiniteType.isNoetherianRing R A
-
 section Crossing
 
 variable {O : Type u} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O]

@@ -67,11 +67,6 @@ def D : ∀ i, Cone K C i →ₗ[S] Cone K C (i + 1)
   | i + 1 => LinearMap.prod (δ (i + 1) ∘ₗ LinearMap.fst S (K (i + 1)) (C i))
       (φ (i + 1) ∘ₗ LinearMap.fst S (K (i + 1)) (C i) - d i ∘ₗ LinearMap.snd S (K (i + 1)) (C i))
 
-theorem D_zero_apply (x : K 0) : (D K C δ d φ 0 x : K 1 × C 0) = (δ 0 x, φ 0 x) := rfl
-
-theorem D_succ_apply (i : ℕ) (z : K (i + 1) × C i) :
-    (D K C δ d φ (i + 1) z : K (i + 2) × C (i + 1)) = (δ (i + 1) z.1, φ (i + 1) z.1 - d i z.2) := rfl
-
 theorem D_comp_D (hδδ : ∀ i, δ (i + 1) ∘ₗ δ i = 0) (hdd : ∀ i, d (i + 1) ∘ₗ d i = 0)
     (hφ : ∀ i, d i ∘ₗ φ i = φ (i + 1) ∘ₗ δ i) : ∀ i, D K C δ d φ (i + 1) ∘ₗ D K C δ d φ i = 0
   | 0 => by

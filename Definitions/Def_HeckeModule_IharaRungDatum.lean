@@ -37,9 +37,6 @@ def IharaClauseAt (D : RungDatum T T' M M' P P')
   Submodule.map D.i ((Submodule.torsionBySet T M ↑(RingHom.ker πT)).restrictScalars 𝒪) =
     (Submodule.torsionBySet T' M' ↑(RingHom.ker πT')).restrictScalars 𝒪
 
-def EtaClauseAt (D : RungDatum T T' M M' P P') (πT : T →ₐ[𝒪] 𝒪) (c : 𝒪) : Prop :=
-  Ideal.span {πT D.Δ} = Ideal.span {c}
-
 end Clauses
 
 namespace RungAssembly

@@ -70,37 +70,7 @@ theorem nilEval_mem {B : Type} [CommRing B] {σ : Type} [Fintype σ] [DecidableE
     refine Ideal.mul_mem_right _ _ ?_
     exact Ideal.pow_mem_of_mem J (hs i) _ (Nat.pos_of_ne_zero hi)
 
-theorem exists_pow_succ_eq_bot {C : Type*} [CommRing C] {J : Ideal C} (hJ : IsNilpotent J) :
-    ∃ n : ℕ, J ^ (n + 1) = ⊥ := by
-  obtain ⟨k, hk⟩ := hJ
-  refine ⟨k, ?_⟩
-  rw [pow_succ, hk]
-  simp
-
-theorem pow_succ_eq_bot_of_le {C : Type*} [CommRing C] {J : Ideal C} {n M : ℕ} (hn : J ^ (n + 1) = ⊥) (h : n ≤ M) :
-    J ^ (M + 1) = ⊥ :=
-  eq_bot_iff.mpr ((Ideal.pow_le_pow_right (show n + 1 ≤ M + 1 by omega)).trans hn.le)
-
 section NilEval
-
-theorem nilEval_natural {R : Type} [CommRing R] {C C' : Type} [CommRing C] [Algebra R C] [CommRing C'] [Algebra R C']
-    (φ : C →ₐ[R] C') (n : ℕ) (f : MvPowerSeries (Fin 2) R) (x : Fin 2 → C) :
-    φ (MvFormalGroup.nilEval n f x) = MvFormalGroup.nilEval n f (φ ∘ x) := by
-  unfold MvFormalGroup.nilEval
-  rw [MvPolynomial.comp_aeval_apply]
-  rfl
-
-theorem nilEval_level {R : Type} [CommRing R] {C : Type} [CommRing C] [Algebra R C] (J : Ideal C) {n m : ℕ}
-    (hn : J ^ (n + 1) = ⊥) (hm : J ^ (m + 1) = ⊥) (f : MvPowerSeries (Fin 2) R) (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) :
-    MvFormalGroup.nilEval n f x = MvFormalGroup.nilEval m f x := by
-  rw [MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hn f x hx,
-    MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J m hm f x hx]
-
-theorem nilEval_map_algebraMap {B R C : Type} [CommRing B] [CommRing R] [CommRing C] [Algebra B R] [Algebra B C]
-    [Algebra R C] [IsScalarTower B R C] (n : ℕ) (f : MvPowerSeries (Fin 2) B) (x : Fin 2 → C) :
-    MvFormalGroup.nilEval n (MvPowerSeries.map (algebraMap B R) f) x = MvFormalGroup.nilEval n f x := by
-  unfold MvFormalGroup.nilEval
-  rw [MvPowerSeries.trunc'_map, MvPolynomial.aeval_map_algebraMap]
 
 theorem nilEval_subst {R : Type} [CommRing R] {C : Type} [CommRing C] [Algebra R C] (J : Ideal C) (n : ℕ)
     (hJ : J ^ (n + 1) = ⊥) (g : Fin 2 → MvPowerSeries (Fin 2) R) (hg : ∀ j, MvPowerSeries.constantCoeff (g j) = 0)
@@ -116,122 +86,11 @@ theorem nilEval_subst {R : Type} [CommRing R] {C : Type} [CommRing C] [Algebra R
   funext j
   exact (MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ (g j) x hx).symm
 
-theorem nilEval_seriesComp {R : Type} [CommRing R] {C : Type} [CommRing C] [Algebra R C] (J : Ideal C) (n : ℕ)
-    (hJ : J ^ (n + 1) = ⊥) (ψ φ : Series R) (hφ : ∀ j, MvPowerSeries.constantCoeff (φ j) = 0)
-    (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) (i : Fin 2) :
-    MvFormalGroup.nilEval n ((ψ.comp φ) i) x =
-      MvFormalGroup.nilEval n (ψ i) (fun j => MvFormalGroup.nilEval n (φ j) x) :=
-  nilEval_subst J n hJ φ hφ (ψ i) x hx
-
 end NilEval
-
-theorem eq_of_forall_nilEval_eq {R : Type} [CommRing R] (G H : MvPowerSeries (Fin 2) R)
-    (h : ∀ (C : Type) [CommRing C] [Algebra R C] (J : Ideal C) (n : ℕ), J ^ (n + 1) = ⊥ →
-      ∀ x : Fin 2 → C, (∀ i, x i ∈ J) → MvFormalGroup.nilEval n G x = MvFormalGroup.nilEval n H x) :
-    G = H := by
-  classical
-  have P := MvPowerSeries.existsUnique_apply_eq_adicEval_of_natural_of_isNilpotent (R := R) (σ := Fin 2)
-    (fun C _ _ J x => MvFormalGroup.adicEval J x G) (by
-      intro C C' _ _ _ _ J J' hJ hJ' φ hφ x hx
-      obtain ⟨n, hn⟩ := exists_pow_succ_eq_bot hJ
-      obtain ⟨n', hn'⟩ := exists_pow_succ_eq_bot hJ'
-      have hM : J ^ (n + n' + 1) = ⊥ := pow_succ_eq_bot_of_le hn (Nat.le_add_right n n')
-      have hM' : J' ^ (n + n' + 1) = ⊥ := pow_succ_eq_bot_of_le hn' (Nat.le_add_left n' n)
-      have hφx : ∀ i, (φ ∘ x) i ∈ J' := fun i => hφ _ (hx i)
-      show MvFormalGroup.adicEval J' (φ ∘ x) G = φ (MvFormalGroup.adicEval J x G)
-      rw [← MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J (n + n') hM G x hx,
-        ← MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J' (n + n') hM' G (φ ∘ x) hφx]
-      exact (nilEval_natural φ (n + n') G x).symm)
-  refine P.unique ?_ ?_
-  · intro C _ _ J _ x _
-    rfl
-  · intro C _ _ J hJ x hx
-    obtain ⟨n, hn⟩ := exists_pow_succ_eq_bot hJ
-    show MvFormalGroup.adicEval J x G = MvFormalGroup.adicEval J x H
-    rw [← MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hn G x hx,
-      ← MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hn H x hx]
-    exact h C J n hn x hx
 
 section Coordinates
 
 variable {B : Type} [CommRing B] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of B)}
-
-theorem theta_zero (L : RelativeGroupLaw B f) {g : ℕ} (F : MvFormalGroup g B)
-    (θ : RelativeGroupLaw.FormalCoordinates f g) (hθ : L.IsFormalCoordinates F θ)
-    (B' : Type) [CommRing B'] [Algebra B B'] :
-    θ B' (fun _ => (0 : B')) = L.one (Scheme.specOver (𝒪 := B) B') := by
-  classical
-  have h4 := hθ.2 B' (⊥ : Ideal B') 0 (by rw [zero_add, pow_one])
-  have hz : ∀ i : Fin g, (fun _ : Fin g => (0 : B')) i ∈ (⊥ : Ideal B') := fun _ => Submodule.zero_mem _
-  have key := h4.2.2.2 (fun _ => 0) (fun _ => 0) hz hz
-  have hnil : F.nilMul 0 (fun _ : Fin g => (0 : B')) (fun _ => 0) = fun _ => 0 := by
-    funext i
-    have hmem := nilEval_mem (⊥ : Ideal B') 0 (F.toPowerSeries i) (F.constantCoeff_eq_zero i)
-      (Sum.elim (fun _ : Fin g => (0 : B')) fun _ => 0) (by rintro (j | j) <;> exact Submodule.zero_mem _)
-    rw [Ideal.mem_bot] at hmem
-    exact hmem
-  rw [hnil] at key
-  letI := L.pointGroup (Scheme.specOver (𝒪 := B) B')
-  exact mul_eq_left.mp key.symm
-
-theorem theta_nilEval_natCast (L : RelativeGroupLaw B f) {g : ℕ} (F : MvFormalGroup g B) [F.IsComm]
-    (θ : RelativeGroupLaw.FormalCoordinates f g) (hθ : L.IsFormalCoordinates F θ)
-    (B' : Type) [CommRing B'] [Algebra B B'] (J : Ideal B') (n : ℕ) (hJ : J ^ (n + 1) = ⊥)
-    (s : Fin g → B') (hs : ∀ i, s i ∈ J) (k : ℕ) :
-    θ B' (fun i => MvFormalGroup.nilEval n (MvFormalGroup.Hom.toPowerSeries ((k : MvFormalGroup.End F)) i) s) =
-      nsmulPt L (Scheme.specOver (𝒪 := B) B') k (θ B' s) := by
-  classical
-  induction k with
-  | zero =>
-    have h0 : (fun i => MvFormalGroup.nilEval n (MvFormalGroup.Hom.toPowerSeries (((0 : ℕ) : MvFormalGroup.End F)) i) s) =
-        fun _ => (0 : B') := by
-      funext i
-      rw [Nat.cast_zero, MvFormalGroup.End.toPowerSeries_zero]
-      simp [MvFormalGroup.nilEval]
-    rw [h0]
-    exact theta_zero L F θ hθ B'
-  | succ k ih =>
-    haveI : IsAdicComplete J B' := isAdicComplete_of_pow_eq_bot J hJ
-    have hsrad : ∀ j, s j ∈ J.radical := fun j => Ideal.le_radical (hs j)
-    set t₁ : Fin g → B' := fun j => MvFormalGroup.nilEval n
-      (MvFormalGroup.Hom.toPowerSeries ((k : MvFormalGroup.End F)) j) s with ht₁
-    set t₂ : Fin g → B' := fun j => MvFormalGroup.nilEval n
-      (MvFormalGroup.Hom.toPowerSeries ((1 : MvFormalGroup.End F)) j) s with ht₂
-    have h₁c : ∀ j, MvPowerSeries.constantCoeff (MvFormalGroup.Hom.toPowerSeries ((k : MvFormalGroup.End F)) j) = 0 :=
-      fun j => MvFormalGroup.Hom.constantCoeff_eq_zero _ j
-    have h₂c : ∀ j, MvPowerSeries.constantCoeff (MvFormalGroup.Hom.toPowerSeries ((1 : MvFormalGroup.End F)) j) = 0 :=
-      fun j => MvFormalGroup.Hom.constantCoeff_eq_zero _ j
-    have ht₁mem : ∀ j, t₁ j ∈ J := fun j => nilEval_mem J n _ (h₁c j) s hs
-    have ht₂mem : ∀ j, t₂ j ∈ J := fun j => nilEval_mem J n _ (h₂c j) s hs
-    have htmem : ∀ c, Sum.elim t₁ t₂ c ∈ J := by
-      rintro (j | j)
-      · exact ht₁mem j
-      · exact ht₂mem j
-    have hval : (fun i => MvFormalGroup.nilEval n
-        (MvFormalGroup.Hom.toPowerSeries ((((k + 1 : ℕ)) : MvFormalGroup.End F)) i) s) = F.nilMul n t₁ t₂ := by
-      funext i
-      rw [Nat.cast_succ, MvFormalGroup.End.toPowerSeries_add]
-      show MvFormalGroup.nilEval n (subst (Sum.elim (MvFormalGroup.Hom.toPowerSeries ((k : MvFormalGroup.End F)))
-          (MvFormalGroup.Hom.toPowerSeries ((1 : MvFormalGroup.End F)))) (F.toPowerSeries i)) s =
-        MvFormalGroup.nilEval n (F.toPowerSeries i) (Sum.elim t₁ t₂)
-      rw [MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ _ s hs,
-        MvFormalGroup.adicEval_subst_elim F J hsrad h₁c h₂c i,
-        MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ _ (Sum.elim t₁ t₂) htmem]
-      congr 1
-      funext c
-      rcases c with j | j
-      · show MvFormalGroup.adicEval J s _ = MvFormalGroup.nilEval n _ s
-        rw [MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ _ s hs]
-      · show MvFormalGroup.adicEval J s _ = MvFormalGroup.nilEval n _ s
-        rw [MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ _ s hs]
-    have ht₂eq : t₂ = s := by
-      funext j
-      show MvFormalGroup.nilEval n (MvFormalGroup.Hom.toPowerSeries ((1 : MvFormalGroup.End F)) j) s = s j
-      rw [MvFormalGroup.End.toPowerSeries_one, MvFormalGroup.nilEval_eq_adicEval_of_pow_succ_eq_bot J n hJ _ s hs]
-      exact MvFormalGroup.adicEval_X J s j
-    rw [hval, (hθ.2 B' J n hJ).2.2.2 t₁ t₂ ht₁mem ht₂mem, ht₂eq]
-    show L.mul _ (θ B' t₁) (θ B' s) = L.mul _ (nsmulPt L _ k (θ B' s)) (θ B' s)
-    rw [← ih]
 
 end Coordinates
 
@@ -240,51 +99,12 @@ section Points
 variable {B : Type} [CommRing B] {A A' A'' : Scheme.{0}}
   {f : A ⟶ Spec (CommRingCat.of B)} {f' : A' ⟶ Spec (CommRingCat.of B)} {f'' : A'' ⟶ Spec (CommRingCat.of B)}
 
-theorem mapPt_mapPt (h : A ⟶ A') (hh : h ≫ f' = f) (h' : A' ⟶ A'') (hh' : h' ≫ f'' = f')
-    (hhh' : (h ≫ h') ≫ f'' = f) {T : Scheme.{0}} {tT : T ⟶ Spec (CommRingCat.of B)} (P : SchemeHomOver tT f) :
-    mapPt h' hh' (mapPt h hh P) = mapPt (h ≫ h') hhh' P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc])
-
-theorem mapPt_id {T : Scheme.{0}} {tT : T ⟶ Spec (CommRingCat.of B)} (P : SchemeHomOver tT f) :
-    mapPt (𝟙 A) (Category.id_comp f) P = P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.comp_id])
-
-theorem isFormalCompletionAlong_congr {g g' : ℕ}
-    (θ : RelativeGroupLaw.FormalCoordinates f g) (θ' : RelativeGroupLaw.FormalCoordinates f' g')
-    {h₁ h₂ : A ⟶ A'} (heq : h₁ = h₂) (hh₁ : h₁ ≫ f' = f) (hh₂ : h₂ ≫ f' = f)
-    (φ : Fin g' → MvPowerSeries (Fin g) B) (H : IsFormalCompletionAlong θ θ' h₁ hh₁ φ) :
-    IsFormalCompletionAlong θ θ' h₂ hh₂ φ := by
-  subst heq
-  exact H
-
 end Points
 
 section IsoCalculus
 
 variable {B : Type} [CommRing B] {A A' : Scheme.{0}}
   {f : A ⟶ Spec (CommRingCat.of B)} {f' : A' ⟶ Spec (CommRingCat.of B)}
-
-theorem inv_over (u : A ≅ A') (hu : u.hom ≫ f' = f) : u.inv ≫ f = f' := by
-  rw [Iso.inv_comp_eq]
-  exact hu.symm
-
-theorem mapPt_hom_inv (u : A ≅ A') (hu : u.hom ≫ f' = f) {T : Scheme.{0}} {tT : T ⟶ Spec (CommRingCat.of B)}
-    (P : SchemeHomOver tT f) : mapPt u.inv (inv_over u hu) (mapPt u.hom hu P) = P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc, Iso.hom_inv_id, Category.comp_id])
-
-theorem mapPt_inv_hom (u : A ≅ A') (hu : u.hom ≫ f' = f) {T : Scheme.{0}} {tT : T ⟶ Spec (CommRingCat.of B)}
-    (P : SchemeHomOver tT f') : mapPt u.hom hu (mapPt u.inv (inv_over u hu) P) = P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc, Iso.inv_hom_id, Category.comp_id])
-
-theorem inv_hom_of_hom (L : RelativeGroupLaw B f) (L' : RelativeGroupLaw B f') (u : A ≅ A') (hu : u.hom ≫ f' = f)
-    (huhom : ∀ {T : Scheme.{0}} (tT : T ⟶ Spec (CommRingCat.of B)) (P Q : SchemeHomOver tT f),
-      mapPt u.hom hu (L.mul tT P Q) = L'.mul tT (mapPt u.hom hu P) (mapPt u.hom hu Q))
-    {T : Scheme.{0}} (tT : T ⟶ Spec (CommRingCat.of B)) (P Q : SchemeHomOver tT f') :
-    mapPt u.inv (inv_over u hu) (L'.mul tT P Q) =
-      L.mul tT (mapPt u.inv (inv_over u hu) P) (mapPt u.inv (inv_over u hu) Q) := by
-  have key := huhom tT (mapPt u.inv (inv_over u hu) P) (mapPt u.inv (inv_over u hu) Q)
-  rw [mapPt_inv_hom, mapPt_inv_hom] at key
-  rw [← key, mapPt_hom_inv]
 
 end IsoCalculus
 

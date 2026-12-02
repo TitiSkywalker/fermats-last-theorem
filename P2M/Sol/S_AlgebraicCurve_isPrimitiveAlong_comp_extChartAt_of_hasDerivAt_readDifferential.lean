@@ -118,13 +118,6 @@ theorem evalAt_add (w : Place K F) (hw : w.IsRational) {f g : F}
 theorem dCoordFn_mem (v : Place K F) : v.dCoordFn ∈ v.toValuationSubring :=
   mem_of_ord_nonneg v (by rw [v.ord_dCoordFn]; exact zero_le_one)
 
-theorem differentialCoeff_mem [Nontrivial (Ω[F⁄K])] {η : Ω[F⁄K]}
-    (hη : η ∈ regularDifferentials K F) (v : Place K F) [v.DCoordGenerates] :
-    v.differentialCoeff η ∈ v.toValuationSubring := by
-  obtain ⟨f, hf, hfeq⟩ := hη v
-  rw [v.differentialCoeff_unique hfeq]
-  exact hf
-
 end Algebra
 
 section Surface
@@ -165,11 +158,6 @@ theorem isOpen_setOf_mem (f : F) : IsOpen {w : Place ℂ F | f ∈ w.toValuation
   convert h using 1
   ext w
   simp
-
-omit [ChartedSpace ℂ (Place ℂ F)] in
-theorem eventually_mem_nhds {f : F} {u : Place ℂ F} (hf : f ∈ u.toValuationSubring) :
-    ∀ᶠ w in 𝓝 u, f ∈ w.toValuationSubring :=
-  (isOpen_setOf_mem f).mem_nhds hf
 
 theorem eventually_mem_punctured (f : F) (w : Place ℂ F) :
     ∀ᶠ z in 𝓝[≠] (ctr w), f ∈ ((φ w).symm z).toValuationSubring := by
@@ -266,18 +254,6 @@ theorem analyticAt_chartRead' (hF : ChartCompatible F) (w : Place ℂ F) {z : �
 end Surface
 
 section Uniqueness
-
-theorem eventually_sub_eq_of_hasDerivAt {Φ₁ Φ₂ h : ℂ → ℂ} {z₀ : ℂ}
-    (h₁ : ∀ᶠ z in 𝓝 z₀, HasDerivAt Φ₁ (h z) z) (h₂ : ∀ᶠ z in 𝓝 z₀, HasDerivAt Φ₂ (h z) z) :
-    ∀ᶠ z in 𝓝 z₀, Φ₁ z - Φ₂ z = Φ₁ z₀ - Φ₂ z₀ := by
-  obtain ⟨r, hr, hball⟩ := Metric.mem_nhds_iff.1 (h₁.and h₂)
-  filter_upwards [Metric.ball_mem_nhds z₀ hr] with z hz
-  have key := (convex_ball z₀ r).norm_image_sub_le_of_norm_hasDerivWithin_le
-    (f := fun z => Φ₁ z - Φ₂ z) (f' := fun _ => (0 : ℂ)) (C := 0)
-    (fun x hx => ((hball hx).1.sub (hball hx).2).hasDerivWithinAt.congr_deriv (sub_self _))
-    (fun x _ => by simp) (Metric.mem_ball_self hr) hz
-  rw [zero_mul, norm_le_zero_iff, sub_eq_zero] at key
-  exact key
 
 theorem eventuallyEq_nhds_of_punctured {f g : ℂ → ℂ} {c : ℂ} (h : f =ᶠ[𝓝[≠] c] g)
     (hf : ContinuousAt f c) (hg : ContinuousAt g c) : f =ᶠ[𝓝 c] g := by

@@ -77,13 +77,6 @@ theorem isSeparable_adjoin_of_le (hsep : Algebra.IsSeparable K⟮IntermediateFie
   haveI := isSeparable_adjoin_along (IntermediateField.inclusion h) x hsep
   exact Algebra.IsSeparable.of_algHom K⟮x⟯ S' (IsScalarTower.toAlgHom K⟮x⟯ S S')
 
-theorem finite_adjoin_of_le (hfin : FiniteDimensional K⟮IntermediateField.inclusion h x⟯ S') :
-    FiniteDimensional K⟮x⟯ S := by
-  letI : Algebra S S' := AlgebraicCurve.algebraAlong (IntermediateField.inclusion h)
-  haveI := finite_adjoin_along (IntermediateField.inclusion h) x hfin
-  exact Module.Finite.of_injective (IsScalarTower.toAlgHom K⟮x⟯ S S').toLinearMap
-    (IntermediateField.inclusion h).injective
-
 end Generic
 
 section Modular

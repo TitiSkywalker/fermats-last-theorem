@@ -32,16 +32,6 @@ noncomputable def piPow : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat Rin
       funext i
       exact map_mul (R.map f).hom (show R.obj X from r) (v i))
 
-lemma piPow_map_apply {X Y : Cᵒᵖ} (f : X ⟶ Y) (v : Fin n → R.obj X) (i : Fin n) :
-    ((piPow R n).map f (show (piPow R n).obj X from v) : Fin n → R.obj Y) i = R.map f (v i) := rfl
-
-lemma piPow_map_basisFun {X Y : Cᵒᵖ} (f : X ⟶ Y) (j : Fin n) :
-    ((piPow R n).map f (show (piPow R n).obj X from Pi.basisFun (R.obj X) (Fin n) j) :
-      Fin n → R.obj Y) = Pi.basisFun (R.obj Y) (Fin n) j := by
-  funext i
-  rw [piPow_map_apply, Pi.basisFun_apply, Pi.basisFun_apply, Pi.single_apply, Pi.single_apply]
-  split_ifs <;> simp
-
 end PresheafOfModules
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_Modules_IsLocallyFreeOfRank_exists_basis.PresheafOfModules"
 
@@ -127,9 +117,6 @@ noncomputable def piPowπ (i : Fin n) : piPow X n ⟶ SheafOfModules.unit X.ring
       naturality := fun V W g => by ext v; rfl }
     (fun V r v => rfl)⟩
 
-lemma piPowπ_apply (i : Fin n) (V : X.Opensᵒᵖ) (v : Fin n → (X.presheaf.obj V : Type u)) :
-    ((piPowπ X n i).val.app V (show (piPow X n).val.obj V from v) : X.presheaf.obj V) = v i := rfl
-
 noncomputable def piPowι (i : Fin n) : SheafOfModules.unit X.ringCatSheaf ⟶ piPow X n :=
   ⟨PresheafOfModules.homMk (M₁ := PresheafOfModules.unit _)
     { app := fun V => AddCommGrpCat.ofHom (X := (X.presheaf.obj V : Type u))
@@ -148,10 +135,6 @@ noncomputable def piPowι (i : Fin n) : SheafOfModules.unit X.ringCatSheaf ⟶ p
         r * (Pi.single i a : Fin n → X.presheaf.obj V) k
       simp only [Pi.single_apply]
       split_ifs <;> simp)⟩
-
-lemma piPowι_apply (i : Fin n) (V : X.Opensᵒᵖ) (a : (X.presheaf.obj V : Type u)) :
-    ((piPowι X n i).val.app V (show (SheafOfModules.unit X.ringCatSheaf).val.obj V from a) :
-      Fin n → X.presheaf.obj V) = Pi.single i a := rfl
 
 noncomputable def piPowBicone :
     Bicone (fun _ : ULift.{u} (Fin n) => SheafOfModules.unit X.ringCatSheaf) where

@@ -34,15 +34,6 @@ theorem fiberMap_fiberToSpecResidueField :
       (pullback.fst f ρ).fiberToSpecResidueField x ≫ Spec.map (f.residueFieldMap x) :=
   (isPullback_fiberMap f ρ x).w
 
-theorem preimage_snd_preimage_eq_preimage_fst_singleton (hiii : ∀ y : U, f y = f x ↔ y = x) :
-    (pullback.snd f ρ) ⁻¹' (ρ ⁻¹' {f x}) = (pullback.fst f ρ) ⁻¹' ({x} : Set U) := by
-  ext z
-  simp only [Set.mem_preimage, Set.mem_singleton_iff]
-  have hz : f (pullback.fst f ρ z) = ρ (pullback.snd f ρ z) := by
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, pullback.condition]
-  rw [← hz]
-  exact hiii _
-
 theorem existsUnique_snd_eq_of_apply_eq [IsIso (f.residueFieldMap x)] (hiii : ∀ y : U, f y = f x ↔ y = x)
     (o : C) (ho : ρ o = f x) :
     ∃! y : ↥(pullback f ρ), pullback.snd f ρ y = o := by
@@ -108,13 +99,6 @@ theorem isIso_pullback_fst_of_over_point
     s.of_right (pullback.lift_snd _ _ _) (IsPullback.of_hasPullback f (S.fromSpecResidueField (f x)))
   exact hsq.isIso_snd_of_isIso hfib
 
-theorem fst_apply_eq_of_snd_mem_range (hiii : ∀ y : U, f y = f x ↔ y = x)
-    {F : Scheme.{u}} (i : F ⟶ C) (hF : ∀ z : F, ρ (i z) = f x) (y : ↥(pullback f ρ))
-    (hy : pullback.snd f ρ y ∈ Set.range i) : pullback.fst f ρ y = x := by
-  obtain ⟨z, hz⟩ := hy
-  apply (hiii _).mp
-  rw [← Scheme.Hom.comp_apply, pullback.condition, Scheme.Hom.comp_apply, ← hz, hF]
-
 theorem exists_homeomorph_preimage_singleton [IsIso (f.residueFieldMap x)] :
     ∃ h : ↥((pullback.fst f ρ) ⁻¹' ({x} : Set U)) ≃ₜ ↥(ρ ⁻¹' ({f x} : Set S)),
       ∀ y, ((h y : ↥(ρ ⁻¹' ({f x} : Set S))) : C) = pullback.snd f ρ (y : ↥(pullback f ρ)) := by
@@ -161,18 +145,6 @@ theorem f_apply_eq_iff (n : N) (y : ↥(C.U n)) : C.f n y = C.f n (C.xU n) ↔ y
     exact Subtype.ext (not_not.mp hy)
   · rintro rfl; rfl
 
-theorem f_xU_not_mem_Vc (n : N) : (C.f n).base (C.xU n) ∉ C.Vc n :=
-  fun hm => ((C.f_mem_Vc_iff n (C.xU n)).mp hm) rfl
-
-theorem setOf_q_eq_preimage_xU (n : N) :
-    {y : C.Y n | ((C.q n).base y).1 = C.x n} = (C.q n).base ⁻¹' {C.xU n} := by
-  ext y
-  simp only [Set.mem_setOf_eq, Set.mem_preimage]
-  exact ⟨fun h => Subtype.ext h, fun h => congrArg Subtype.val h⟩
-
-theorem f_apply_eq_vertex_iff (n : N) (y : ↥(C.U n)) : C.f n y = C.vertex n ↔ y = C.xU n :=
-  C.f_apply_eq_iff n y
-
 section fibre
 
 variable (n : N) (hRF : IsIso ((C.f n).residueFieldMap (C.xU n)))
@@ -187,8 +159,6 @@ theorem eq_of_g_eq (y y' : C.Y n) (h : C.g n y = C.g n y') (hv : C.ρ n (C.g n y
 def ε : (C.q n).fiber (C.xU n) ≅ (C.ρ n).fiber (C.vertex n) :=
   haveI := hRF
   W6.fiberIso (C.f n) (C.ρ n) (C.xU n)
-
-theorem ε_hom : (C.ε n hRF).hom = W6.fiberMap (C.f n) (C.ρ n) (C.xU n) := rfl
 
 @[reassoc]
 theorem ε_hom_fiberι :
@@ -205,69 +175,6 @@ theorem ε_hom_fiberToSpecResidueField :
     (C.ε n hRF).hom ≫ (C.ρ n).fiberToSpecResidueField (C.vertex n) =
       (C.q n).fiberToSpecResidueField (C.xU n) ≫ Spec.map ((C.f n).residueFieldMap (C.xU n)) :=
   W6.fiberMap_fiberToSpecResidueField (C.f n) (C.ρ n) (C.xU n)
-
-theorem isPullback_ε :
-    IsPullback (C.ε n hRF).hom ((C.q n).fiberToSpecResidueField (C.xU n))
-      ((C.ρ n).fiberToSpecResidueField (C.vertex n)) (Spec.map ((C.f n).residueFieldMap (C.xU n))) :=
-  W6.isPullback_fiberMap (C.f n) (C.ρ n) (C.xU n)
-
-omit hRF in
-
-theorem ρ_fiberι_apply (z : ↥((C.ρ n).fiber (C.vertex n))) :
-    C.ρ n ((C.ρ n).fiberι (C.vertex n) z) = C.vertex n := by
-  have h : (C.ρ n).fiberι (C.vertex n) z ∈ (C.ρ n) ⁻¹' {C.vertex n} := by
-    rw [← Scheme.Hom.range_fiberι]; exact Set.mem_range_self z
-  simpa using h
-
-theorem fiberι_ε_inv_apply (z : ↥((C.ρ n).fiber (C.vertex n))) :
-    (C.q n).fiberι (C.xU n) ((C.ε n hRF).inv z) =
-      haveI := hRF
-      W6.liftPt (C.f n) (C.ρ n) (C.xU n) (C.f_apply_eq_iff n) ((C.ρ n).fiberι (C.vertex n) z)
-        (C.ρ_fiberι_apply n z) := by
-  haveI := hRF
-  have hρ := C.ρ_fiberι_apply n z
-  obtain ⟨y, hy, huniq⟩ := W6.existsUnique_snd_eq_of_apply_eq (C.f n) (C.ρ n) (C.xU n) (C.f_apply_eq_iff n) _ hρ
-  have h1 : pullback.snd (C.f n) (C.ρ n) ((C.q n).fiberι (C.xU n) ((C.ε n hRF).inv z)) =
-      (C.ρ n).fiberι (C.vertex n) z := by
-    change (C.g n) _ = _
-    rw [← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, C.ε_inv_fiberι n hRF]
-  have h2 := W6.snd_liftPt (C.f n) (C.ρ n) (C.xU n) (C.f_apply_eq_iff n) _ hρ
-  exact (huniq _ h1).trans (huniq _ h2).symm
-
-theorem preimage_g_preimage_ρ_eq :
-    (C.g n).base ⁻¹' ((C.ρ n).base ⁻¹' {C.vertex n}) = (C.q n).base ⁻¹' {C.xU n} :=
-  W6.preimage_snd_preimage_eq_preimage_fst_singleton (C.f n) (C.ρ n) (C.xU n) (C.f_apply_eq_iff n)
-
-include hRF in
-
-theorem exists_homeomorph_exc :
-    ∃ h : ↥((C.q n).base ⁻¹' ({C.xU n} : Set ↥(C.U n))) ≃ₜ ↥((C.ρ n).base ⁻¹' ({C.vertex n} : Set (C.S n))),
-      ∀ y, ((h y : ↥((C.ρ n).base ⁻¹' ({C.vertex n} : Set (C.S n)))) : C.Res n) = C.g n (y : C.Y n) :=
-  haveI := hRF
-  W6.exists_homeomorph_preimage_singleton (C.f n) (C.ρ n) (C.xU n)
-
-include hRF in
-
-theorem range_fiberι_g :
-    Set.range ((C.q n).fiberι (C.xU n) ≫ C.g n).base = (C.ρ n).base ⁻¹' {C.vertex n} := by
-  rw [← C.ε_hom_fiberι n hRF, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Set.range_eq_univ.mpr (C.ε n hRF).hom.surjective, Set.image_univ]
-  exact (C.ρ n).range_fiberι _
-
-omit hRF in
-
-theorem isClosedImmersion_fiberι_q (hx : IsClosed ({C.x n} : Set X)) :
-    IsClosedImmersion ((C.q n).fiberι (C.xU n)) := by
-  have hx' : IsClosed ({C.xU n} : Set ((C.U n : X.Opens) : Scheme.{0})) := by
-    have : ({C.xU n} : Set ((C.U n : X.Opens) : Scheme.{0})) = (C.U n).ι.base ⁻¹' {C.x n} := by
-      ext y
-      change y = C.xU n ↔ (C.U n).ι y ∈ ({C.x n} : Set X)
-      rw [Scheme.Opens.ι_apply, Set.mem_singleton_iff]
-      exact ⟨fun h => h ▸ rfl, fun h => Subtype.ext h⟩
-    rw [this]; exact hx.preimage (C.U n).ι.continuous
-  haveI := (isClosed_singleton_iff_isClosedImmersion (X := ((C.U n : X.Opens) : Scheme.{0})) (x := C.xU n)).mp hx'
-  delta Scheme.Hom.fiberι Scheme.Hom.fiber
-  infer_instance
 
 end fibre
 
@@ -320,11 +227,6 @@ theorem eq_liftY_of_g_eq (o : C.Res n) (ho : C.ρ n o = C.vertex n) (y : C.Y n) 
     y = C.liftY n hRF o ho :=
   C.eq_of_g_eq n hRF y _ (hy.trans (C.g_liftY n hRF o ho).symm) (by rw [hy]; exact ho)
 
-theorem liftY_fiberι_eq_ε_inv (z : ↥((C.ρ n).fiber (C.vertex n))) :
-    C.liftY n hRF ((C.ρ n).fiberι (C.vertex n) z) (C.ρ_fiberι_apply n z) =
-      (C.q n).fiberι (C.xU n) ((C.ε n hRF).inv z) :=
-  (C.fiberι_ε_inv_apply n hRF z).symm
-
 def exPt (o : C.Res n) (ho : C.ρ n o = C.vertex n) : C.toGlueInput.glued :=
   C.toGlueInput.ιY n (C.liftY n hRF o ho)
 
@@ -337,9 +239,6 @@ theorem toDR_exPt (o : C.Res n) (ho : C.ρ n o = C.vertex n) :
   change ((C.U n).ι) (C.q n (C.liftY n hRF o ho)) = C.x n
   rw [q_liftY]
   rfl
-
-theorem exPt_mem_range_ιY (o : C.Res n) (ho : C.ρ n o = C.vertex n) :
-    C.exPt n hRF o ho ∈ Set.range (C.toGlueInput.ιY n) := ⟨_, rfl⟩
 
 theorem exPt_injective {ι : Type*} (o : ι → C.Res n) (ho : ∀ i, C.ρ n (o i) = C.vertex n)
     (hinj : Function.Injective o) : Function.Injective (fun i => C.exPt n hRF (o i) (ho i)) := by
@@ -385,9 +284,6 @@ theorem edgePt'_injective (hinj : ∀ n, Function.Injective (oRes n)) :
     subst this
     rfl
   · exact absurd h (C.exPt_ne_of_ne hnm (hRF n) (hRF m) _ _ _ _)
-
-theorem edgePt'_mem_range_ιY (n : N) (d : Fin (C.thick n)) : C.edgePt' hRF oRes hoRes n d ∈ Set.range (C.toGlueInput.ιY n) :=
-  ⟨_, rfl⟩
 
 end edge
 
@@ -445,14 +341,6 @@ theorem exPt_mem_closure_exPt (o o' : C.Res n)
     ⟨_, C.liftY_mem_closure_liftY n hRF o o' ho ho' hcl, rfl⟩
   rwa [Set.image_singleton] at h4
 
-theorem exPt_mem_support_of_support_eq_closure (o o' : C.Res n)
-    (ho : C.ρ n o = C.vertex n) (ho' : C.ρ n o' = C.vertex n)
-    (hcl : o' ∈ closure ({o} : Set (C.Res n)))
-    (I : C.toGlueInput.glued.IdealSheafData)
-    (hI : (I.support : Set C.toGlueInput.glued) = closure {C.exPt n hRF o ho}) :
-    C.exPt n hRF o' ho' ∈ (I.support : Set C.toGlueInput.glued) := by
-  rw [hI]; exact C.exPt_mem_closure_exPt n hRF o o' ho ho' hcl
-
 end closure
 
 end V3Glue.ChartInput
@@ -460,11 +348,6 @@ end V3Glue.ChartInput
 namespace V3Glue.Aux
 
 open IsLocalRing
-
-theorem Ideal.map_sup_eq_maximalIdeal_of_map_maximalIdeal_eq {A B : Type*} [CommRing A] [CommRing B]
-    [IsLocalRing A] [IsLocalRing B] (φ : A →+* B) (h : (maximalIdeal A).map φ = maximalIdeal B)
-    {I J : Ideal A} (hIJ : I ⊔ J = maximalIdeal A) : I.map φ ⊔ J.map φ = maximalIdeal B := by
-  rw [← Ideal.map_sup, hIJ, h]
 
 theorem Etale.map_stalkMap_maximalIdeal {X Y : Scheme.{u}} (g : Y ⟶ X) [Etale g] (y : Y) :
     (maximalIdeal (X.presheaf.stalk (g.base y))).map (g.stalkMap y).hom = maximalIdeal (Y.presheaf.stalk y) := by
@@ -476,28 +359,6 @@ theorem Etale.map_stalkMap_maximalIdeal {X Y : Scheme.{u}} (g : Y ⟶ X) [Etale 
   haveI : IsLocalHom (algebraMap (X.presheaf.stalk (g.base y)) (Y.presheaf.stalk y)) :=
     inferInstanceAs (IsLocalHom (g.stalkMap y).hom)
   exact Algebra.FormallyUnramified.map_maximalIdeal
-
-theorem Etale.map_stalkMap_sup_eq_maximalIdeal {X Y : Scheme.{u}} (g : Y ⟶ X) [Etale g] (y : Y)
-    {I J : Ideal (X.presheaf.stalk (g.base y))} (hIJ : I ⊔ J = maximalIdeal (X.presheaf.stalk (g.base y))) :
-    I.map (g.stalkMap y).hom ⊔ J.map (g.stalkMap y).hom = maximalIdeal (Y.presheaf.stalk y) :=
-  Ideal.map_sup_eq_maximalIdeal_of_map_maximalIdeal_eq _ (Etale.map_stalkMap_maximalIdeal g y) hIJ
-
-theorem map_stalkMap_sup_eq_maximalIdeal_of_map_maximalIdeal_eq {X Y : Scheme.{u}} (g : Y ⟶ X) (y : Y)
-    (hmax : (maximalIdeal (X.presheaf.stalk (g.base y))).map (g.stalkMap y).hom = maximalIdeal (Y.presheaf.stalk y))
-    {I J : Ideal (X.presheaf.stalk (g.base y))} (hIJ : I ⊔ J = maximalIdeal (X.presheaf.stalk (g.base y))) :
-    I.map (g.stalkMap y).hom ⊔ J.map (g.stalkMap y).hom = maximalIdeal (Y.presheaf.stalk y) :=
-  Ideal.map_sup_eq_maximalIdeal_of_map_maximalIdeal_eq _ hmax hIJ
-
-theorem Etale.span_germ_app_eq_maximalIdeal {X Y : Scheme.{u}} (g : Y ⟶ X) [Etale g] (y : Y)
-    (V : X.Opens) (hV : g.base y ∈ V) (a b : Γ(X, V))
-    (hab : Ideal.span {(X.presheaf.germ V (g.base y) hV).hom a, (X.presheaf.germ V (g.base y) hV).hom b} =
-      maximalIdeal (X.presheaf.stalk (g.base y))) :
-    Ideal.span {(Y.presheaf.germ (g ⁻¹ᵁ V) y hV).hom ((g.app V).hom a), (Y.presheaf.germ (g ⁻¹ᵁ V) y hV).hom ((g.app V).hom b)} =
-      maximalIdeal (Y.presheaf.stalk y) := by
-  have key : ∀ c : Γ(X, V), (Y.presheaf.germ (g ⁻¹ᵁ V) y hV).hom ((g.app V).hom c) =
-      (g.stalkMap y).hom ((X.presheaf.germ V (g.base y) hV).hom c) := fun c => by
-    rw [← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Scheme.Hom.germ_stalkMap]
-  rw [key, key, ← Etale.map_stalkMap_maximalIdeal g y, ← hab, Ideal.map_span, Set.image_pair]
 
 end V3Glue.Aux
 

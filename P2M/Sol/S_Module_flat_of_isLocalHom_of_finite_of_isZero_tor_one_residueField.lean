@@ -89,18 +89,6 @@ theorem torLES_torMap_comp_eq_zero (S : ShortComplex (ModuleCat.{u} R)) (n : ℕ
   slice_lhs 2 3 => rw [hz]
   simp
 
-theorem torLES_torMap_comp_torDelta_eq_zero (S : ShortComplex (ModuleCat.{u} R))
-    (hS : S.ShortExact) (n : ℕ) :
-    ((Tor (ModuleCat.{u} R) (n + 1)).map S.g).app Y ≫ torLES_torDelta P S hS n = 0 := by
-  have hz := (torLES_resolutionTensorSES_shortExact S hS P).comp_δ (n + 1) n (by simp)
-  simp only [torLES_resolutionTensorSES_X₁, torLES_resolutionTensorSES_X₂,
-    torLES_resolutionTensorSES_X₃] at hz
-  dsimp only [torLES_torDelta]
-  rw [torLES_torMap_app_eq P S.g (n + 1)]
-  simp only [Category.assoc, Iso.inv_hom_id_assoc]
-  slice_lhs 2 3 => rw [hz]
-  simp
-
 theorem torLES_torDelta_comp_eq_zero (S : ShortComplex (ModuleCat.{u} R))
     (hS : S.ShortExact) (n : ℕ) :
     torLES_torDelta P S hS n ≫ ((Tor (ModuleCat.{u} R) n).map S.f).app Y = 0 := by
@@ -127,21 +115,6 @@ theorem torLES_tor_exact₂ (S : ShortComplex (ModuleCat.{u} R)) (hS : S.ShortEx
     simp
   · dsimp only
     rw [torLES_torMap_app_eq P S.g n]
-    simp
-
-theorem torLES_tor_exact₃ (S : ShortComplex (ModuleCat.{u} R)) (hS : S.ShortExact)
-    (n : ℕ) :
-    (ShortComplex.mk (((Tor (ModuleCat.{u} R) (n + 1)).map S.g).app Y)
-      (torLES_torDelta P S hS n)
-      (torLES_torMap_comp_torDelta_eq_zero P S hS n)).Exact := by
-  refine ShortComplex.exact_of_iso
-    (ShortComplex.isoMk (torLES_torIso P S.X₂ (n + 1)).symm
-      (torLES_torIso P S.X₃ (n + 1)).symm (torLES_torIso P S.X₁ n).symm ?_ ?_)
-    ((torLES_resolutionTensorSES_shortExact S hS P).homology_exact₃ (n + 1) n (by simp))
-  · dsimp only
-    rw [torLES_torMap_app_eq P S.g (n + 1)]
-    simp
-  · dsimp only [torLES_torDelta]
     simp
 
 theorem torLES_tor_exact₁ (S : ShortComplex (ModuleCat.{u} R)) (hS : S.ShortExact)
@@ -172,31 +145,6 @@ end TorLES
 
 section TorFV
 variable {R : Type u} [CommRing R]
-
-theorem torFV_resolutionTensor_exactAt (M : ModuleCat.{u} R) [Module.Flat R M]
-    {Y : ModuleCat.{u} R} (P : ProjectiveResolution Y) (n : ℕ) :
-    ((((curriedTensor (ModuleCat.{u} R)).obj M).mapHomologicalComplex
-      (ComplexShape.down ℕ)).obj P.complex).ExactAt (n + 1) :=
-  Module.Flat.lTensor_shortComplex_exact M (P.complex.sc (n + 1))
-    (P.complex_exactAt_succ n)
-
-theorem torFV_tor_succ_isZero_of_flat_res (M : ModuleCat.{u} R) [Module.Flat R M]
-    {Y : ModuleCat.{u} R} (P : ProjectiveResolution Y) (n : ℕ) :
-    IsZero (((Tor (ModuleCat.{u} R) (n + 1)).obj M).obj Y) := by
-  refine IsZero.of_iso ?_ (torLES_torIso P M (n + 1))
-  rw [← HomologicalComplex.exactAt_iff_isZero_homology]
-  exact torFV_resolutionTensor_exactAt M P n
-
-theorem torFV_tor_succ_isZero_of_flat (M : ModuleCat.{u} R) [Module.Flat R M]
-    (Y : ModuleCat.{u} R) (n : ℕ) :
-    IsZero (((Tor (ModuleCat.{u} R) (n + 1)).obj M).obj Y) := by
-  obtain ⟨P⟩ : Nonempty (ProjectiveResolution Y) := HasProjectiveResolution.out
-  exact torFV_tor_succ_isZero_of_flat_res M P n
-
-theorem torFV_tor_one_isZero_of_flat (M : ModuleCat.{u} R) [Module.Flat R M]
-    (Y : ModuleCat.{u} R) :
-    IsZero (((Tor (ModuleCat.{u} R) 1).obj M).obj Y) :=
-  torFV_tor_succ_isZero_of_flat M Y 0
 
 theorem torFV_tor_succ_isZero_of_isZero (X : ModuleCat.{u} R) (hX : IsZero X)
     (Y : ModuleCat.{u} R) (n : ℕ) :

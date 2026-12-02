@@ -166,49 +166,16 @@ theorem coe_mem_modularRing_of_mem_affineBaseFin {x : FF N} (hx : x ∈ affineBa
 
 def BFin : Subring (FF N) := (integralClosure (affineBaseFin N A) (FF N)).toSubring
 
-def BInf : Subring (FF N) := (integralClosure (affineBaseInf N A) (FF N)).toSubring
-
 theorem mem_BFin_iff {x : FF N} :
     x ∈ BFin N A ↔ ∃ p : Polynomial (affineBaseFin N A), p.Monic ∧
       Polynomial.eval₂ (affineBaseFin N A).subtype x p = 0 :=
   Iff.rfl
 
-theorem mem_BInf_iff {x : FF N} :
-    x ∈ BInf N A ↔ ∃ p : Polynomial (affineBaseInf N A), p.Monic ∧
-      Polynomial.eval₂ (affineBaseInf N A).subtype x p = 0 :=
-  Iff.rfl
-
 theorem affineBaseFin_le_BFin : affineBaseFin N A ≤ BFin N A := fun x hx =>
   (mem_BFin_iff N A).2 ⟨X - C ⟨x, hx⟩, monic_X_sub_C _, by simp⟩
 
-theorem affineBaseInf_le_BInf : affineBaseInf N A ≤ BInf N A := fun x hx =>
-  (mem_BInf_iff N A).2 ⟨X - C ⟨x, hx⟩, monic_X_sub_C _, by simp⟩
-
-theorem constFin_mem (a : A) : constantsHom N A a ∈ BFin N A :=
-  affineBaseFin_le_BFin N A (Subring.subset_closure (Or.inl ⟨a, rfl⟩))
-
-theorem constInf_mem (a : A) : constantsHom N A a ∈ BInf N A :=
-  affineBaseInf_le_BInf N A (Subring.subset_closure (Or.inl ⟨a, rfl⟩))
-
 theorem jBar_mem_affineBaseFin : jBar N ∈ affineBaseFin N A :=
   Subring.subset_closure (Or.inr rfl)
-
-theorem jBar_mem : jBar N ∈ BFin N A :=
-  affineBaseFin_le_BFin N A (jBar_mem_affineBaseFin N A)
-
-theorem jInvBar_mem_affineBaseInf : (jBar N)⁻¹ ∈ affineBaseInf N A :=
-  Subring.subset_closure (Or.inr rfl)
-
-theorem jInvBar_mem : (jBar N)⁻¹ ∈ BInf N A :=
-  affineBaseInf_le_BInf N A (jInvBar_mem_affineBaseInf N A)
-
-theorem integralFin (b : BFin N A) : ∃ p : Polynomial (affineBaseFin N A),
-    p.Monic ∧ Polynomial.eval₂ (affineBaseFin N A).subtype (b : FF N) p = 0 :=
-  b.2
-
-theorem integralInf (b : BInf N A) : ∃ p : Polynomial (affineBaseInf N A),
-    p.Monic ∧ Polynomial.eval₂ (affineBaseInf N A).subtype (b : FF N) p = 0 :=
-  b.2
 
 theorem eval₂_Phi_jqModC (data : ModularPolynomialData N) :
     data.Φ.eval₂ (eval₂RingHom (Int.castRingHom (LaurentSeries (AlgebraicClosure ℚ)))
@@ -311,22 +278,6 @@ theorem coeffRed_jqNModC :
     exact red_eq_zero_of_coe_eq A' red'
       (show (jqNModC L N).coeff n = 0 from qExpand_coeff_of_not_dvd _ _ hn)
 
-theorem jqModC_coeff_neg_one (K : Type*) [CommRing K] : (jqModC K).coeff (-1) = 1 := by
-  have h : (jqModC K).coeff (-1) = (((jqModC ℤ).coeff (-1) : ℤ) : K) := by
-    rw [jqModC_eq_map_intCast (K := K), HahnSeries.map_coeff]
-    rfl
-  have hQ : (jqModC ℚ).coeff (-1) = (((jqModC ℤ).coeff (-1) : ℤ) : ℚ) := by
-    rw [jqModC_eq_map_intCast (K := ℚ), HahnSeries.map_coeff]
-    rfl
-  have hZ : (jqModC ℤ).coeff (-1) = 1 := by
-    have := coeff_jq_neg_one
-    rw [← jqModC_rat, hQ] at this
-    exact_mod_cast this
-  rw [h, hZ, Int.cast_one]
-
-theorem jqModC_ne_zero (K : Type*) [CommRing K] [Nontrivial K] : jqModC K ≠ 0 := fun h => by
-  simpa [h] using jqModC_coeff_neg_one K
-
 end Generic
 
 variable {k : Type*} [Field k] (red : A →+* k)
@@ -365,30 +316,6 @@ theorem pi0_jqModC (hO : jqModC (AlgebraicClosure ℚ) ∈ O N A red) :
     π₀ N A red ⟨jqModC (AlgebraicClosure ℚ), hO⟩ = jqModC k := by
   rw [pi0_of_mem_modularRing N A red (jqModC_mem_modularRing N A.toSubring), coeffRed_jqModC]
 
-theorem pi0_jqNModC (hO : jqNModC (AlgebraicClosure ℚ) N ∈ O N A red) :
-    π₀ N A red ⟨jqNModC (AlgebraicClosure ℚ) N, hO⟩ = jqNModC k N := by
-  rw [pi0_of_mem_modularRing N A red (jqNModC_mem_modularRing N A.toSubring), coeffRed_jqNModC]
-
-theorem jqModC_inv_mem_O : (jqModC (AlgebraicClosure ℚ))⁻¹ ∈ O N A red := by
-  refine (mem_localizedAtKer _ _ _ _).2
-    ⟨1, ⟨jqModC _, jqModC_mem_modularRing N A.toSubring⟩, ?_, ?_⟩
-  · rw [notMem_redKer_iff, redRes_apply]
-    show coeffRed A.toSubring (redS A red) ⟨jqModC _, _⟩ ≠ 0
-    rw [coeffRed_jqModC]
-    exact jqModC_ne_zero k
-  · show (jqModC (AlgebraicClosure ℚ))⁻¹ * jqModC (AlgebraicClosure ℚ) = ((1 : modularRing N A.toSubring) : LaurentSeries _)
-    rw [inv_mul_cancel₀ (jqModC_ne_zero _), OneMemClass.coe_one]
-
-theorem pi0_jqModC_inv :
-    π₀ N A red ⟨(jqModC (AlgebraicClosure ℚ))⁻¹, jqModC_inv_mem_O N A red⟩ = (jqModC k)⁻¹ := by
-  apply eq_inv_of_mul_eq_one_left
-  rw [← pi0_jqModC N A red (mem_O_of_mem_modularRing N A red (jqModC_mem_modularRing N A.toSubring)),
-    ← map_mul]
-  convert (π₀ N A red).map_one
-  apply Subtype.ext
-  show (jqModC (AlgebraicClosure ℚ))⁻¹ * jqModC (AlgebraicClosure ℚ) = 1
-  exact inv_mul_cancel₀ (jqModC_ne_zero _)
-
 variable (B : Subring (FF N))
 
 def toSeries : B →+* LaurentSeries (AlgebraicClosure ℚ) :=
@@ -410,46 +337,6 @@ theorem coe_piChart_apply (b : B) :
     ((piChart N A red B hBO b : modularFunctionFieldC k N) : LaurentSeries k)
       = π₀ N A red ⟨toSeries N B b, hBO b⟩ := rfl
 
-theorem piChart_constantsHom (hc : ∀ a : A, constantsHom N A a ∈ B) (a : A) :
-    piChart N A red B hBO ⟨constantsHom N A a, hc a⟩
-      = algebraMap k (modularFunctionFieldC k N) (red a) := by
-  apply Subtype.ext
-  rw [coe_piChart_apply]
-  exact pi0_constSeries N A red a _
-
-theorem piChart_constantsHom_eq_zero (hc : ∀ a : A, constantsHom N A a ∈ B) {a : A}
-    (ha : red a = 0) : piChart N A red B hBO ⟨constantsHom N A a, hc a⟩ = 0 := by
-  rw [piChart_constantsHom, ha, map_zero]
-
-theorem piChart_jBar (hj : jBar N ∈ B) :
-    piChart N A red B hBO ⟨jBar N, hj⟩ = ⟨jqModC k, jqModC_mem k N⟩ := by
-  apply Subtype.ext
-  rw [coe_piChart_apply, pi0_congr N A red (hBO ⟨jBar N, hj⟩)
-    (mem_O_of_mem_modularRing N A red (jqModC_mem_modularRing N A.toSubring))
-    (show toSeries N B ⟨jBar N, hj⟩ = jqModC (AlgebraicClosure ℚ) from coe_jBar N)]
-  exact pi0_jqModC N A red _
-
-theorem piChart_jNBar (hjN : jNBar N ∈ B) :
-    piChart N A red B hBO ⟨jNBar N, hjN⟩ = ⟨jqNModC k N, jqNModC_mem k N⟩ := by
-  apply Subtype.ext
-  rw [coe_piChart_apply, pi0_congr N A red (hBO ⟨jNBar N, hjN⟩)
-    (mem_O_of_mem_modularRing N A red (jqNModC_mem_modularRing N A.toSubring))
-    (show toSeries N B ⟨jNBar N, hjN⟩ = jqNModC (AlgebraicClosure ℚ) N from coe_jNBar N)]
-  exact pi0_jqNModC N A red _
-
-theorem coe_jBar_inv : (((jBar N)⁻¹ : FF N) : LaurentSeries (AlgebraicClosure ℚ))
-    = (jqModC (AlgebraicClosure ℚ))⁻¹ := by
-  rw [IntermediateField.coe_inv, coe_jBar]
-
-theorem piChart_jBar_inv (hj : (jBar N)⁻¹ ∈ B) :
-    piChart N A red B hBO ⟨(jBar N)⁻¹, hj⟩
-      = (⟨jqModC k, jqModC_mem k N⟩ : modularFunctionFieldC k N)⁻¹ := by
-  apply Subtype.ext
-  rw [coe_piChart_apply, pi0_congr N A red (hBO ⟨(jBar N)⁻¹, hj⟩) (jqModC_inv_mem_O N A red)
-    (show toSeries N B ⟨(jBar N)⁻¹, hj⟩ = (jqModC (AlgebraicClosure ℚ))⁻¹ from coe_jBar_inv N),
-    IntermediateField.coe_inv]
-  exact pi0_jqModC_inv N A red
-
 section WithData
 
 variable (data : ModularPolynomialData N)
@@ -459,24 +346,6 @@ variable (hdeg : (IntermediateField.adjoin k {(jqModC k : LaurentSeries k)}).rel
 def finToO : affineBaseFin N A →+* O N A red :=
   (toSeries N (affineBaseFin N A)).codRestrict (O N A red) fun x =>
     mem_O_of_mem_modularRing N A red (coe_mem_modularRing_of_mem_affineBaseFin N A x.2)
-
-theorem coe_mem_O_of_mem_affineBaseInf {x : FF N} (hx : x ∈ affineBaseInf N A) :
-    (x : LaurentSeries (AlgebraicClosure ℚ)) ∈ O N A red := by
-  have : affineBaseInf N A ≤ (O N A red).comap
-      (algebraMap (FF N) (LaurentSeries (AlgebraicClosure ℚ))) := by
-    rw [affineBaseInf, Subring.closure_le]
-    rintro y (⟨a, rfl⟩ | rfl) <;> rw [SetLike.mem_coe, Subring.mem_comap]
-    · show ((constantsHom N A a : FF N) : LaurentSeries (AlgebraicClosure ℚ)) ∈ O N A red
-      rw [coe_constantsHom]
-      exact mem_O_of_mem_modularRing N A red (constSeries_mem_modularRing N A.toSubring _)
-    · show (((jBar N)⁻¹ : FF N) : LaurentSeries (AlgebraicClosure ℚ)) ∈ O N A red
-      rw [coe_jBar_inv]
-      exact jqModC_inv_mem_O N A red
-  exact this hx
-
-def infToO : affineBaseInf N A →+* O N A red :=
-  (toSeries N (affineBaseInf N A)).codRestrict (O N A red) fun x =>
-    coe_mem_O_of_mem_affineBaseInf N A red x.2
 
 include data hdeg in
 
@@ -493,26 +362,8 @@ theorem hBO_Fin (b : BFin N A) : toSeries N (BFin N A) b ∈ O N A red := by
       = algebraMap (FF N) (LaurentSeries (AlgebraicClosure ℚ)) (b : FF N) from rfl,
     ← hom_eval₂, hev', map_zero]
 
-include data hdeg in
-
-theorem hBO_Inf (b : BInf N A) : toSeries N (BInf N A) b ∈ O N A red := by
-  obtain ⟨p, hp, hev⟩ := b.2
-  refine mem_modularLocalized_of_eval2_monic A (redS A red) N data hdeg
-    (coe_mem_modularFunctionFieldC N (b : FF N)) (hp.map (infToO N A red)) ?_
-  rw [eval₂_map]
-  have : (O N A red).subtype.comp (infToO N A red)
-      = (algebraMap (FF N) (LaurentSeries (AlgebraicClosure ℚ))).comp (affineBaseInf N A).subtype :=
-    RingHom.ext fun _ => rfl
-  have hev' : eval₂ (affineBaseInf N A).subtype ((b : BInf N A) : FF N) p = 0 := hev
-  rw [this, toSeries_apply, show (((b : BInf N A) : FF N) : LaurentSeries (AlgebraicClosure ℚ))
-      = algebraMap (FF N) (LaurentSeries (AlgebraicClosure ℚ)) (b : FF N) from rfl,
-    ← hom_eval₂, hev', map_zero]
-
 abbrev piFin : BFin N A →+* modularFunctionFieldC k N :=
   piChart N A red (BFin N A) (hBO_Fin N A red data hdeg)
-
-abbrev piInf : BInf N A →+* modularFunctionFieldC k N :=
-  piChart N A red (BInf N A) (hBO_Inf N A red data hdeg)
 
 end WithData
 
@@ -751,9 +602,6 @@ end ModularSite
 section KerChart
 
 theorem const_mem_affineBaseFin (a : A) : constantsHom N A a ∈ affineBaseFin N A :=
-  Subring.subset_closure (Or.inl ⟨a, rfl⟩)
-
-theorem const_mem_affineBaseInf (a : A) : constantsHom N A a ∈ affineBaseInf N A :=
   Subring.subset_closure (Or.inl ⟨a, rfl⟩)
 
 def constO : A →+* O N A red :=

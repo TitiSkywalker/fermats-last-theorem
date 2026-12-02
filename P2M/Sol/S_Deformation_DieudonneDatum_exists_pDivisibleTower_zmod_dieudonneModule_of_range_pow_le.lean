@@ -209,11 +209,6 @@ theorem P_succ_le (m : ℕ) : P 𝓞 p r (m + 1) ≤ P 𝓞 p r m := by
   obtain ⟨y, rfl⟩ := mem_P.1 hx
   exact mem_P.2 ⟨(p : 𝓞) • y, by rw [pow_succ, mul_smul]⟩
 
-theorem P_le_of_le {m n : ℕ} (h : m ≤ n) : P 𝓞 p r n ≤ P 𝓞 p r m := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih => exact (P_succ_le _).trans ih
-
 theorem eq_zero_of_pow_smul_eq_zero (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) (m : ℕ)
     {z : Fin r → 𝓞} (hz : (p : 𝓞) ^ m • z = 0) : z = 0 := by
   have hpm : (p : 𝓞) ^ m ∈ nonZeroDivisors 𝓞 := pow_mem hp m
@@ -614,8 +609,6 @@ def next (v : ℕ) (S : Stage p r D₁ v) : Next p r D₁ v S :=
 def tower : ∀ v : ℕ, Stage p r D₁ v := fun v =>
   Nat.rec (motive := fun v => Stage p r D₁ v) (Classical.choice (nonempty_stage_zero hker))
     (fun v S => (next hp hker hV v S).T) v
-
-theorem tower_succ (v : ℕ) : tower hp hker hV (v + 1) = (next hp hker hV v (tower hp hker hV v)).T := rfl
 
 end Tower
 

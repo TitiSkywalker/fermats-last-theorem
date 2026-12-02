@@ -36,9 +36,6 @@ section VC
 variable {K : Type*} [Field K] [DecidableEq K] (C : VariableChange K)
   (W : WeierstrassCurve.Affine K)
 
-theorem vcFun_injective : Function.Injective (vcFun C W) :=
-  (vcFun_leftInverse (C := C) (W := W)).injective
-
 theorem vcFun_add' (P Q : (C • W).toAffine.Point) :
     vcFun C W (P + Q) = vcFun C W P + vcFun C W Q := by
   have hP := vcFun_leftInverse (C := C) (W := W) P
@@ -68,11 +65,6 @@ theorem vcInvFun_some' {x y : K} (h : W.Nonsingular x y) :
     vcInvFun C W (.some x y h) = .some (vcXInv C x) (vcYInv C x y)
       ((nonsingular_variableChange_iff (vcXInv C x) (vcYInv C x y)).mpr
         (by rwa [vcX_vcXInv, vcY_vcYInv])) := rfl
-
-omit [DecidableEq K] in
-theorem vcFun_some' {x y : K} (h : (C • W).toAffine.Nonsingular x y) :
-    vcFun C W (.some x y h) = .some (vcX C x) (vcY C x y)
-      ((nonsingular_variableChange_iff x y).mp h) := rfl
 
 theorem equivOfVariableChangeEq_symm_some {V : WeierstrassCurve.Affine K} (h : C • W = V)
     {x y : K} (hxy : W.Nonsingular x y) :
@@ -219,12 +211,6 @@ theorem theta_theta' {X₂ : WeierstrassCurve K} (h : C • X = X₂) (Q : X₂.
   simp [theta, theta']
   exact vcFun_leftInverse (C := C) (W := X) Q
 
-theorem theta'_theta {X₂ : WeierstrassCurve K} (h : C • X = X₂) (P : X.toAffine.Point) :
-    theta' C h (theta C h P) = P := by
-  subst h
-  simp [theta, theta']
-  exact vcFun_rightInverse (C := C) (W := X) P
-
 theorem theta_some {X₂ : WeierstrassCurve K} (h : C • X = X₂) {x y : K}
     (hxy : X.toAffine.Nonsingular x y) :
     ∃ h', theta C h (.some x y hxy) = .some (vcXInv C x) (vcYInv C x y) h' := by
@@ -351,8 +337,6 @@ variable {L : Type*} [Field L] (ι : Qbar →+* L) (B : ValuationSubring L)
 
 def placeOf : ValuationSubring Qbar := B.comap ι
 
-theorem mem_placeOf {x : Qbar} : x ∈ placeOf ι B ↔ ι x ∈ B := Iff.rfl
-
 def toB : placeOf ι B →+* B :=
   ι.restrict (placeOf ι B) B (fun _ hx => hx)
 
@@ -408,9 +392,6 @@ def resEquiv (h : Function.Surjective (resMap ι B)) :
 
 @[scoped simp] theorem resEquiv_apply (h : Function.Surjective (resMap ι B)) (x : ResidueField (placeOf ι B)) :
     resEquiv ι B h x = resMap ι B x := rfl
-
-theorem resEquiv_toRingHom (h : Function.Surjective (resMap ι B)) :
-    (resEquiv ι B h).toRingHom = resMap ι B := rfl
 
 end Places
 

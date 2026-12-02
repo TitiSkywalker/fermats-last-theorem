@@ -50,82 +50,7 @@ p2m_open "CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification CerednikDrinfeld.
 
 universe u
 
-theorem finrank_morphismRestrict {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] [Flat f] (U : Y.Opens) (y : ↥U) :
-    (f ∣_ U).finrank y = f.finrank y.1 := by
-  rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ (isPullback_morphismRestrict f U).flip y]
-  rfl
-
-theorem finrank_comp_of_finrank_eq_on {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z)
-    [IsFinite f] [Flat f] [IsFinite g] [Flat g]
-    (W : Z.Opens) (m : ℕ) (hf : ∀ y : ↥Y, g.base y ∈ W → f.finrank y = m) (z : ↥Z) (hz : z ∈ W) :
-    (f ≫ g).finrank z = m * g.finrank z := by
-  have sq : CategoryTheory.IsPullback (f ⁻¹ᵁ (g ⁻¹ᵁ W)).ι (f ∣_ (g ⁻¹ᵁ W) ≫ g ∣_ W) (f ≫ g) W.ι :=
-    (isPullback_morphismRestrict f (g ⁻¹ᵁ W)).flip.paste_vert (isPullback_morphismRestrict g W).flip
-  have h3 : ∀ v : ↥(g ⁻¹ᵁ W), (f ∣_ (g ⁻¹ᵁ W)).finrank v = m := fun v =>
-    (finrank_morphismRestrict f _ v).trans (hf _ v.2)
-  have key := Scheme.Hom.finrank_comp_of_finrank_eq_const (f ∣_ (g ⁻¹ᵁ W)) (g ∣_ W) m h3 ⟨z, hz⟩
-  rw [Scheme.Hom.finrank_of_isPullback _ _ _ _ sq, finrank_morphismRestrict] at key
-  exact key
-
-theorem isIso_of_isPullback_of_isIso {P X Y Z : Scheme.{u}} (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)
-    (h : CategoryTheory.IsPullback fst snd f g) [IsIso g] : IsIso fst := by
-  refine ⟨⟨h.lift (𝟙 X) (f ≫ inv g) (by simp), ?_, by simp⟩⟩
-  apply h.hom_ext
-  · simp
-  · simp only [Category.assoc, IsPullback.lift_snd, Category.id_comp]
-    rw [← cancel_mono g, Category.assoc, Category.assoc, IsIso.inv_hom_id, Category.comp_id, h.w]
-
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type} [CommRing S]
-
-theorem act_rpow_zero (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r : ℕ) :
-    A.act ⟨(((r ^ 0 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = 𝟙 A.A := by
-  have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by exact_mod_cast hΛℤ 1
-  rw [← A.act_one h1]
-  congr 1 <;> first | rfl | exact Subtype.ext (by push_cast; norm_num)
-
-theorem act_rpow_succ (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r k : ℕ) :
-    A.act ⟨(((r ^ (k + 1) : ℕ) : ℤ) : ℚ), hΛℤ _⟩ =
-      A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ A.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ := by
-  have hmem : ((((r ^ 1 : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [← coe_mul]; exact_mod_cast hΛℤ ((r ^ 1 : ℕ) * (r ^ k : ℕ) : ℕ)
-  rw [← A.act_mul ⟨_, hΛℤ _⟩ ⟨_, hΛℤ _⟩ hmem]
-  congr 1
-  apply Subtype.ext
-  show ((((r ^ (k + 1) : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) = (((r ^ 1 : ℕ) : ℤ) : ℚ) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b])
-  rw [← coe_mul]
-  congr 1
-  push_cast
-  ring
-
-theorem act_comm_act_rpow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r k : ℕ) (x : ↥Λ) :
-    A.act x ≫ A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ = A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ A.act x := by
-  have hmem : ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) * (x : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [coe_mul_eq_smul, Int.cast_smul_eq_zsmul]
-    exact Λ.smul_mem _ x.2
-  have hmem' : (x : ℍ[ℚ, a, b]) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [← coe_commutes]; exact hmem
-  rw [← A.act_mul _ _ hmem, ← A.act_mul _ _ hmem']
-  congr 1
-  exact Subtype.ext (coe_commutes _ _)
-
-theorem isIsogenyPair_act_rpow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ) (A : FakeEllipticCurve Λ N S) (r k : ℕ) :
-    FakeEllipticCurve.IsIsogenyPair (r ^ (2 * k)) A A
-      (A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) (A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) := by
-  refine ⟨A.act_over _, A.act_over _, fun t P Q => A.act_hom _ t P Q, fun t P Q => A.act_hom _ t P Q,
-    fun x => act_comm_act_rpow hΛℤ A r k x, fun x => act_comm_act_rpow hΛℤ A r k x, fun hd => ?_⟩
-  have hmem : ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [← coe_mul]; exact_mod_cast hΛℤ ((r ^ k : ℕ) * (r ^ k : ℕ) : ℕ)
-  have heq : A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ A.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ =
-      A.act ⟨((r ^ (2 * k) : ℕ) : ℚ), hd⟩ := by
-    rw [← A.act_mul _ _ hmem]
-    congr 1
-    apply Subtype.ext
-    show (((r ^ k : ℕ) : ℤ) : ℚ) * ((((r ^ k : ℕ) : ℤ) : ℚ) : ℍ[ℚ, a, b]) = (((r ^ (2 * k) : ℕ) : ℚ) : ℍ[ℚ, a, b])
-    rw [← coe_mul]
-    congr 1
-    push_cast
-    ring
-  exact ⟨heq, heq⟩
 
 end CerednikDrinfeld.QM.FakeEllipticCurve.Rigidification.W7Aux
 
@@ -196,50 +121,6 @@ end FEC
 section Unit
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
 
-theorem one_comp_eq_specMap_comp_one {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')
-    (A : FakeEllipticCurve Λ N S) (A' : FakeEllipticCurve Λ N S') (g : A'.A ⟶ A.A)
-    (hA : FakeEllipticCurve.IsPullbackVia φ A A' g) :
-    (A'.L.one (𝟙 (Spec (CommRingCat.of S')))).1 ≫ g =
-      Spec.map (CommRingCat.ofHom φ) ≫ (A.L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
-  obtain ⟨hg, hmul, -, -⟩ := hA
-  set o' := A'.L.one (𝟙 (Spec (CommRingCat.of S'))) with ho'
-
-  let Q : SchemeHomOver (𝟙 (Spec (CommRingCat.of S')) ≫ Spec.map (CommRingCat.ofHom φ)) A.f :=
-    ⟨o'.1 ≫ g, by rw [Category.assoc, hg.w, ← Category.assoc, o'.2]⟩
-  have hQQ : A.L.mul _ Q Q = Q := by
-    apply Subtype.ext
-    have h := hmul (𝟙 _) o' o'
-    rw [A'.L.one_mul] at h
-    exact h.symm
-
-  have hQ1 : Q = A.L.one _ := by
-    calc Q = A.L.mul _ (A.L.one _) Q := (A.L.one_mul _ _).symm
-      _ = A.L.mul _ (A.L.mul _ (A.L.inv _ Q) Q) Q := by rw [A.L.inv_mul_cancel]
-      _ = A.L.mul _ (A.L.inv _ Q) (A.L.mul _ Q Q) := by rw [A.L.mul_assoc]
-      _ = A.L.mul _ (A.L.inv _ Q) Q := by rw [hQQ]
-      _ = A.L.one _ := A.L.inv_mul_cancel _ _
-
-  have hnat := A.L.one_natural (𝟙 (Spec (CommRingCat.of S)))
-    (𝟙 (Spec (CommRingCat.of S')) ≫ Spec.map (CommRingCat.ofHom φ)) (Spec.map (CommRingCat.ofHom φ))
-    (by rw [Category.comp_id, Category.id_comp])
-  have := congrArg Subtype.val (hQ1.trans hnat.symm)
-  simpa only [GoodReductionJacobian.schemeHomOverComp_coe] using this
-
-theorem finrank_one_eq_of_isPullbackVia {S S' : Type} [CommRing S] [CommRing S'] (φ : S →+* S')
-    (E : FakeEllipticCurve Λ N S) (E' : FakeEllipticCurve Λ N S') (gE : E'.A ⟶ E.A)
-    (hE : FakeEllipticCurve.IsPullbackVia φ E E' gE)
-    (A : FakeEllipticCurve Λ N S) (A' : FakeEllipticCurve Λ N S') (gA : A'.A ⟶ A.A)
-    (hA : FakeEllipticCurve.IsPullbackVia φ A A' gA)
-    (ψ : E.A ⟶ A.A) (hψ : ψ ≫ A.f = E.f) (ψ' : E'.A ⟶ A'.A) (hψ' : ψ' ≫ A'.f = E'.f)
-    (comm : gE ≫ ψ = ψ' ≫ gA) [IsFinite ψ] [Flat ψ] (s' : ↥(Spec (CommRingCat.of S'))) :
-    ψ'.finrank ((A'.L.one (𝟙 (Spec (CommRingCat.of S')))).1.base s') =
-      ψ.finrank ((A.L.one (𝟙 (Spec (CommRingCat.of S)))).1.base ((Spec.map (CommRingCat.ofHom φ)).base s')) := by
-  rw [finrank_eq_of_isPullbackVia φ E E' gE hE A A' gA hA ψ hψ ψ' hψ' comm]
-  congr 1
-  have h := one_comp_eq_specMap_comp_one φ A A' gA hA
-  have := congrArg (fun k : Spec (CommRingCat.of S') ⟶ A.A => k.base s') h
-  simpa only [Scheme.Hom.comp_base, TopCat.comp_app] using this
-
 end Unit
 
 section Rig
@@ -261,22 +142,6 @@ theorem isFinite_flat_φ' (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E)
     IsFinite ρ.φ' ∧ Flat ρ.φ' ∧ LocallyOfFinitePresentation ρ.φ' ∧ Surjective ρ.φ' :=
   FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r ρ.d _ ρ.Ab ρ.Eb ρ.φ' ρ.φ
     (isIsogenyPair_symm _ _ _ _ _ ρ.isIsogenyPair)
-
-include hΛℤ in
-
-theorem Rigidification.exists_finrank_eq_of_isPullbackVia {B' : Type} [CommRing B'] [Algebra 𝒪 B'] (f : B →ₐ[𝒪] B')
-    {E' : FakeEllipticCurve Λ N B'} (g : E'.A ⟶ E.A) (hE' : FakeEllipticCurve.IsPullbackVia (f : B →+* B') E E' g)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψ E) (ρ' : FakeEllipticCurve.Rigidification r π A₀ (f.comp ψ) E')
-    (h : FakeEllipticCurve.Rigidification.IsPullbackVia f g hE' ρ ρ') :
-    ∃ (ub : ρ'.Eb.A ⟶ ρ.Eb.A) (uA : ρ'.Ab.A ⟶ ρ.Ab.A),
-      ub ≫ ρ.gb = ρ'.gb ≫ g ∧ uA ≫ ρ.gA = ρ'.gA ∧ ρ'.d = ρ.d ∧ ub ≫ ρ.φ = ρ'.φ ≫ uA ∧
-      IsPullback ub ρ'.φ ρ.φ uA ∧
-      (∀ y' : ↥ρ'.Ab.A, ρ'.φ.finrank y' = ρ.φ.finrank (uA.base y')) := by
-  obtain ⟨ub, uA, hEb, hgb, hAb, hgA, hd, hcomm⟩ := h
-  have sq := isPullback_of_isPullbackVia _ ρ.Eb ρ'.Eb ub hEb ρ.Ab ρ'.Ab uA hAb ρ.φ ρ.φ_over ρ'.φ ρ'.φ_over hcomm
-  haveI : IsFinite ρ.φ := (isFinite_flat_φ hΛℤ ρ).1
-  haveI : Flat ρ.φ := (isFinite_flat_φ hΛℤ ρ).2.1
-  exact ⟨ub, uA, hgb, hgA, hd, hcomm, sq, fun y' => Scheme.Hom.finrank_of_isPullback ub ρ'.φ ρ.φ uA sq y'⟩
 
 end Rig
 
@@ -336,13 +201,6 @@ theorem isIdempotentElem_quotient_of_eq_zero {T : Type} [CommRing T] (t : T) (ht
   · exact Or.inl (by simp [h0])
   · exact Or.inr (by simp [h1])
 
-theorem primeSpectrum_quotient_subsingleton {R : Type} [CommRing R] (m : Ideal R) (hm : m.IsMaximal)
-    (p q : PrimeSpectrum (R ⧸ m)) : p = q := by
-  have hbot : (⊥ : Ideal (R ⧸ m)).IsMaximal := (Ideal.bot_quotient_isMaximal_iff m).mpr hm
-  have hp : p.asIdeal = ⊥ := (hbot.eq_of_le p.isPrime.ne_top bot_le).symm
-  have hq : q.asIdeal = ⊥ := (hbot.eq_of_le q.isPrime.ne_top bot_le).symm
-  exact PrimeSpectrum.ext (hp.trans hq.symm)
-
 end More
 
 end DEG44
@@ -352,168 +210,12 @@ namespace DEG
 variable {r N : ℕ} [Fact r.Prime] {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {Onr : Type} [CommRing Onr] [Algebra 𝒪 Onr]
   {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]}
 
-noncomputable def cdeg (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π})) : ℕ :=
-  by
-    classical
-    exact if h : Nonempty ↥A₀.A then (A₀.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank (Classical.choice h) else 2
-
-noncomputable def degφ (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) : ℕ :=
-  by
-    classical
-    exact if h : Nonempty ↥ρ.Ab.A then ρ.φ.finrank (Classical.choice h) else 0
-
-noncomputable def degφ' (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) : ℕ :=
-  by
-    classical
-    exact if h : Nonempty ↥ρ.Eb.A then ρ.φ'.finrank (Classical.choice h) else 0
-
-theorem one_lt_cdeg (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π})) : 1 < cdeg (r := r) hΛℤ A₀ := by
-  classical
-  unfold cdeg
-  split_ifs with h
-  · obtain ⟨hfin, hfl, -, -⟩ := FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r 1 _ A₀ A₀ _ _
-      (DEG44.isIsogenyPair_act_id hΛℤ A₀ (r ^ 1))
-    exact FakeEllipticCurve.one_lt_finrank_act_pow_of_isFinite_of_flat hΛℤ r _ A₀ 1 Nat.one_pos hfin hfl _
-  · exact Nat.one_lt_two
-
-theorem finrank_act_Ab_eq_cdeg (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (hOnr_max : (Ideal.span {algebraMap 𝒪 Onr π}).IsMaximal)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (y : ↥ρ.Ab.A) :
-    (ρ.Ab.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y = cdeg (r := r) hΛℤ A₀ := by
-  classical
-  obtain ⟨hfin, hfl, hlfp, -⟩ := FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r 1 _ A₀ A₀ _ _
-    (DEG44.isIsogenyPair_act_id hΛℤ A₀ (r ^ 1))
-  haveI := hfin; haveI := hfl; haveI := hlfp
-  have h1 := DEG44.finrank_act_eq_of_isPullbackVia _ A₀ ρ.Ab ρ.gA ρ.isPullback_Ab ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ y
-  have hne : Nonempty ↥A₀.A := ⟨ρ.gA.base y⟩
-  unfold cdeg
-  rw [dif_pos hne, h1]
-  obtain ⟨hc1, -⟩ := FakeEllipticCurve.isLocallyConstant_finrank_one _ A₀ A₀
-    (A₀.act ⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩) (A₀.act_over _)
-  rw [hc1 (ρ.gA.base y), hc1 (Classical.choice hne)]
-  have hpt : A₀.f.base (ρ.gA.base y) = A₀.f.base (Classical.choice hne) :=
-    DEG44.primeSpectrum_quotient_subsingleton _ hOnr_max _ _
-  rw [hpt]
-
-theorem finrank_φ_eq (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [IsNoetherianRing T] [Algebra 𝒪 T] (hTc : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1)
-    (h0 : algebraMap 𝒪 T π = 0)
-    (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (y y' : ↥ρ.Ab.A) :
-    ρ.φ.finrank y = ρ.φ.finrank y' := by
-  obtain ⟨hfin, hfl, hlfp, -⟩ := DEG44.isFinite_flat_φ hΛℤ ρ
-  haveI := hfin; haveI := hfl; haveI := hlfp
-  obtain ⟨h1, h2⟩ := FakeEllipticCurve.isLocallyConstant_finrank_one _ ρ.Eb ρ.Ab ρ.φ ρ.φ_over
-  rw [h1 y, h1 y']
-  haveI : PreconnectedSpace ↥(Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π}))) :=
-    DEG44.preconnectedSpace_primeSpectrum_of_isIdempotentElem (DEG44.isIdempotentElem_quotient_of_eq_zero _ h0 hTc)
-  exact h2.apply_eq_of_preconnectedSpace _ _
-
-theorem finrank_φ'_eq (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [IsNoetherianRing T] [Algebra 𝒪 T] (hTc : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1)
-    (h0 : algebraMap 𝒪 T π = 0)
-    (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (y y' : ↥ρ.Eb.A) :
-    ρ.φ'.finrank y = ρ.φ'.finrank y' := by
-  obtain ⟨hfin, hfl, hlfp, -⟩ := DEG44.isFinite_flat_φ' hΛℤ ρ
-  haveI := hfin; haveI := hfl; haveI := hlfp
-  obtain ⟨_, hψ, -⟩ := ρ.isIsogenyPair
-  obtain ⟨h1, h2⟩ := FakeEllipticCurve.isLocallyConstant_finrank_one _ ρ.Ab ρ.Eb ρ.φ' hψ
-  rw [h1 y, h1 y']
-  haveI : PreconnectedSpace ↥(Spec (CommRingCat.of (T ⧸ Ideal.span {algebraMap 𝒪 T π}))) :=
-    DEG44.preconnectedSpace_primeSpectrum_of_isIdempotentElem (DEG44.isIdempotentElem_quotient_of_eq_zero _ h0 hTc)
-  exact h2.apply_eq_of_preconnectedSpace _ _
-
 theorem isFinite_flat_act (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
     {S : Type} [CommRing S] (E : FakeEllipticCurve Λ N S) (k : ℕ) :
     IsFinite (E.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) ∧ Flat (E.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) ∧
       LocallyOfFinitePresentation (E.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) ∧
       Surjective (E.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩) :=
   FakeEllipticCurve.isFinite_flat_surjective_of_isIsogenyPair hΛℤ r k _ E E _ _ (DEG44.isIsogenyPair_act_id hΛℤ E (r ^ k))
-
-theorem finrank_act_pow_eq_cdeg_pow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (hOnr_max : (Ideal.span {algebraMap 𝒪 Onr π}).IsMaximal)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (k : ℕ) (y : ↥ρ.Ab.A) :
-    (ρ.Ab.act ⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y = cdeg (r := r) hΛℤ A₀ ^ k := by
-  induction k generalizing y with
-  | zero =>
-    have h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ := by exact_mod_cast hΛℤ 1
-    have he : (⟨(((r ^ 0 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ : ↥Λ) = ⟨1, h1⟩ := Subtype.ext (by push_cast; simp)
-    rw [he, ρ.Ab.act_one h1, pow_zero]
-    exact DEG44.finrank_eq_one_of_isIso _ y
-  | succ k ih =>
-    have hmul : ((⟨(((r ^ k : ℕ) : ℤ) : ℚ), hΛℤ _⟩ : ↥Λ) : ℍ[ℚ, a, b]) * ((⟨(((r ^ 1 : ℕ) : ℤ) : ℚ), hΛℤ _⟩ : ↥Λ) : ℍ[ℚ, a, b]) ∈ Λ := by
-      have := hΛℤ ((r ^ k : ℕ) * (r ^ 1 : ℕ) : ℤ)
-      push_cast at this ⊢
-      exact this
-    have he : (⟨(((r ^ (k + 1) : ℕ) : ℤ) : ℚ), hΛℤ _⟩ : ↥Λ) = ⟨_, hmul⟩ :=
-      Subtype.ext (by push_cast; simp only [pow_add, pow_one]; try exact (pow_mul_comm' _ _).symm)
-    rw [he, ρ.Ab.act_mul _ _ hmul]
-    obtain ⟨hf1, hf2, -, -⟩ := isFinite_flat_act (r := r) hΛℤ ρ.Ab 1
-    obtain ⟨hg1, hg2, -, -⟩ := isFinite_flat_act (r := r) hΛℤ ρ.Ab k
-    haveI := hf1; haveI := hf2; haveI := hg1; haveI := hg2
-    rw [AlgebraicGeometry.Scheme.Hom.finrank_comp_of_finrank_eq_const _ _ (cdeg (r := r) hΛℤ A₀)
-      (fun y' => finrank_act_Ab_eq_cdeg hΛℤ hOnr_max A₀ T ψT E ρ y') y, ih y, pow_succ']
-
-theorem finrank_φ'_mul_finrank_φ_eq_cdeg_pow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (hOnr_max : (Ideal.span {algebraMap 𝒪 Onr π}).IsMaximal)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [IsNoetherianRing T] [Algebra 𝒪 T] (hTc : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1)
-    (h0 : algebraMap 𝒪 T π = 0)
-    (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (z : ↥ρ.Eb.A) (y : ↥ρ.Ab.A) :
-    ρ.φ'.finrank z * ρ.φ.finrank y = cdeg (r := r) hΛℤ A₀ ^ ρ.d := by
-  obtain ⟨hf1, hf2, -, -⟩ := DEG44.isFinite_flat_φ' hΛℤ ρ
-  obtain ⟨hg1, hg2, -, -⟩ := DEG44.isFinite_flat_φ hΛℤ ρ
-  haveI := hf1; haveI := hf2; haveI := hg1; haveI := hg2
-  have hcomp := AlgebraicGeometry.Scheme.Hom.finrank_comp_of_finrank_eq_const ρ.φ' ρ.φ (ρ.φ'.finrank z)
-    (fun z' => finrank_φ'_eq hΛℤ A₀ T hTc h0 ψT E ρ z' z) y
-  rw [← hcomp]
-  obtain ⟨_, _, -, -, -, -, hdeg⟩ := ρ.isIsogenyPair
-  have hd : (((r ^ ρ.d : ℕ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by exact_mod_cast hΛℤ (r ^ ρ.d : ℕ)
-  have he : (⟨(((r ^ ρ.d : ℕ) : ℚ) : ℍ[ℚ, a, b]), hd⟩ : ↥Λ) = ⟨(((r ^ ρ.d : ℕ) : ℤ) : ℚ), hΛℤ _⟩ :=
-    Subtype.ext (by push_cast; rfl)
-  rw [(hdeg hd).2, he]
-  exact finrank_act_pow_eq_cdeg_pow hΛℤ hOnr_max A₀ T ψT E ρ ρ.d y
-
-theorem finrank_φ_comp_act_pow (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (hOnr_max : (Ideal.span {algebraMap 𝒪 Onr π}).IsMaximal)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [IsNoetherianRing T] [Algebra 𝒪 T]
-    (hTc : ∀ e : T, IsIdempotentElem e → e = 0 ∨ e = 1) (h0 : algebraMap 𝒪 T π = 0)
-    (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (i : ℕ) (y : ↥ρ.Ab.A) :
-    (ρ.φ ≫ ρ.Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩).finrank y = cdeg (r := r) hΛℤ A₀ ^ i * ρ.φ.finrank y := by
-  obtain ⟨hf1, hf2, -, -⟩ := DEG44.isFinite_flat_φ hΛℤ ρ
-  obtain ⟨ha1, ha2, -, -⟩ := isFinite_flat_act (r := r) hΛℤ ρ.Ab i
-  haveI := hf1; haveI := hf2; haveI := ha1; haveI := ha2
-  rw [AlgebraicGeometry.Scheme.Hom.finrank_comp_of_finrank_eq_const ρ.φ _ (ρ.φ.finrank y)
-      (fun y' => finrank_φ_eq hΛℤ A₀ T hTc h0 ψT E ρ y' y) y,
-    finrank_act_pow_eq_cdeg_pow hΛℤ hOnr_max A₀ T ψT E ρ i y, mul_comm]
-
-theorem finrank_act_pow_comp_φ' (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
-    (hOnr_max : (Ideal.span {algebraMap 𝒪 Onr π}).IsMaximal)
-    (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))
-    (T : Type) [CommRing T] [Algebra 𝒪 T] (ψT : Onr →ₐ[𝒪] T) (E : FakeEllipticCurve Λ N T)
-    (ρ : FakeEllipticCurve.Rigidification r π A₀ ψT E) (i : ℕ) (z : ↥ρ.Eb.A) :
-    (ρ.Ab.act ⟨(((r ^ i : ℕ) : ℤ) : ℚ), hΛℤ _⟩ ≫ ρ.φ').finrank z = cdeg (r := r) hΛℤ A₀ ^ i * ρ.φ'.finrank z := by
-  obtain ⟨hg1, hg2, -, -⟩ := DEG44.isFinite_flat_φ' hΛℤ ρ
-  obtain ⟨ha1, ha2, -, -⟩ := isFinite_flat_act (r := r) hΛℤ ρ.Ab i
-  haveI := hg1; haveI := hg2; haveI := ha1; haveI := ha2
-  exact AlgebraicGeometry.Scheme.Hom.finrank_comp_of_finrank_eq_const _ ρ.φ' (cdeg (r := r) hΛℤ A₀ ^ i)
-    (fun y' => finrank_act_pow_eq_cdeg_pow hΛℤ hOnr_max A₀ T ψT E ρ i y') z
 
 theorem finrank_φ_pos (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
     (A₀ : FakeEllipticCurve Λ N (Onr ⧸ Ideal.span {algebraMap 𝒪 Onr π}))

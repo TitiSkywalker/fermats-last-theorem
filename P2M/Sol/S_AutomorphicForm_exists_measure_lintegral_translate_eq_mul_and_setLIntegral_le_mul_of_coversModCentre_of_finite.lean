@@ -191,9 +191,6 @@ theorem absXi_ne_zero (z : 𝔸ˣ) : absXi ξ z ≠ 0 := (absXi_pos ξ z).ne'
 
 def ω (g : 𝔾) : ℝ≥0 := absXi ξ (Matrix.GeneralLinearGroup.det g)
 
-theorem ω_apply (g : 𝔾) : ω ξ g = ‖((ξ (toTop (Matrix.GeneralLinearGroup.det g)) : ℂˣ) : ℂ)‖₊ :=
-  rfl
-
 theorem ω_pos (g : 𝔾) : 0 < ω ξ g := absXi_pos ξ _
 
 theorem ω_ne_zero (g : 𝔾) : ω ξ g ≠ 0 := (ω_pos ξ g).ne'
@@ -239,10 +236,6 @@ theorem ω_globalPoints_mul {φ₀ : 𝔾 → ℂ} {g₀ : 𝔾} (h : Good ξ φ
   rw [ω_mul]
   unfold ω
   rw [det_globalPoints, absXi_principal h, one_mul]
-
-theorem ω_range_mul {φ₀ : 𝔾 → ℂ} {g₀ : 𝔾} (h : Good ξ φ₀ g₀) (γ : Γp) (g : 𝔾) : ω ξ ((γ : 𝔾) * g) = ω ξ g := by
-  obtain ⟨δ, hδ⟩ := exists_eq_globalPoints γ
-  rw [← hδ, ω_globalPoints_mul h]
 
 theorem ω_eq_quot {φ₀ : 𝔾 → ℂ} {g₀ : 𝔾} (h : Good ξ φ₀ g₀) (g : 𝔾) :
     (ω ξ g : ℝ) = ‖φ₀ (centralScalar (𝓞 F) F (Matrix.GeneralLinearGroup.det g) * g₀)‖ / ‖φ₀ g₀‖ := by
@@ -635,8 +628,6 @@ theorem setLIntegral_rt_centralScalar {A : Set 𝔾} (hA : MeasurableSet A) (z :
 
 def K0 : Set 𝔾 :=
   {k | k ∈ finiteAdelicGL2Subgroup F ∧ glFin (𝓞 F) F k ∈ finiteIntegralGL2 (𝓞 F) F}
-
-theorem glArch_eq_one_of_K0 {k : 𝔾} (hk : k ∈ K0) : glArch (𝓞 F) F k = 1 := hk.1
 
 theorem inv_mem_K0 {k : 𝔾} (hk : k ∈ K0) : k⁻¹ ∈ K0 :=
   ⟨Subgroup.inv_mem _ hk.1, by rw [map_inv]; exact Subgroup.inv_mem _ hk.2⟩

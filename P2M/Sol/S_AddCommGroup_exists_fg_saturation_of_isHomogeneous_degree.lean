@@ -21,12 +21,6 @@ theorem eval_smul_of_isHomogeneous {σ : Type*} [Fintype σ] {P : MvPolynomial �
     Finset.prod_pow_eq_pow_sum, hdeg]
   ring
 
-theorem eval_zero_of_isHomogeneous {σ : Type*} [Fintype σ] {P : MvPolynomial σ ℚ} {D : ℕ}
-    (hP : P.IsHomogeneous D) (hD : D ≠ 0) : eval (0 : σ → ℚ) P = 0 := by
-  have h := eval_smul_of_isHomogeneous hP 0 0
-  rw [zero_smul, zero_pow hD, zero_mul] at h
-  exact h
-
 section Setting
 
 variable {R : Type*} [AddCommGroup R] (deg : R → ℤ) (D : ℕ)
@@ -90,8 +84,6 @@ def sat (M : AddSubgroup R) : AddSubgroup R where
 
 theorem mem_sat {M : AddSubgroup R} {x : R} : x ∈ sat M ↔ ∃ k : ℤ, k ≠ 0 ∧ k • x ∈ M :=
   Iff.rfl
-
-theorem le_sat (M : AddSubgroup R) : M ≤ sat M := fun x hx => ⟨1, one_ne_zero, by simpa using hx⟩
 
 end Saturation
 

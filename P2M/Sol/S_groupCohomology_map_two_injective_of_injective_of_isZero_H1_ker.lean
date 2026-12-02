@@ -18,9 +18,6 @@ variable {G G' : Type} [Group G] [Group G'] (π : G' →* G)
 lemma j_comm (a : G') (c : C) : j.hom (C.ρ (π a) c) = C'.ρ a (j.hom c) :=
   Rep.hom_comm_apply j a c
 
-lemma mapCocycles₂_apply (f : cocycles₂ C) (a b : G') :
-    ((mapCocycles₂ π j).hom f) (a, b) = j.hom (f (π a, π b)) := rfl
-
 end groupCohomology.H2InflInj
 
 open CategoryTheory _root_.groupCohomology _root_.P2MW.S_groupCohomology_map_two_injective_of_injective_of_isZero_H1_ker.groupCohomology groupCohomology.H2InflInj in

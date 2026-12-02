@@ -60,22 +60,6 @@ theorem mul_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T
   obtain rfl : Q₁ = Q₂ := Subtype.ext hQ
   rfl
 
-theorem one_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) : (G.one t₁).1 = (G.one t₂).1 := by
-  subst h; rfl
-
-theorem inv_coe_congr (G : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)}
-    (h : t₁ = t₂) (P₁ : SchemeHomOver t₁ f) (P₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) :
-    (G.inv t₁ P₁).1 = (G.inv t₂ P₂).1 := by
-  subst h
-  obtain rfl : P₁ = P₂ := Subtype.ext hP
-  rfl
-
-theorem toBase_injective {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) :
-    Function.Injective
-      (baseChangePointToBase ι : SchemeHomOver t' (baseChangeStr ι f) → SchemeHomOver (t' ≫ ι) f) :=
-  (baseChangePointEquiv ι t').injective
-
 section Endo
 
 variable (φ : A ⟶ A) (hφ : φ ≫ f = f)
@@ -90,26 +74,6 @@ theorem bcEndo_fst : bcEndo ι φ hφ ≫ pullback.fst f ι = pullback.fst f ι 
 @[reassoc (attr := simp)]
 theorem bcEndo_snd : bcEndo ι φ hφ ≫ pullback.snd f ι = pullback.snd f ι :=
   pullback.lift_snd _ _ _
-
-theorem bcEndo_over : bcEndo ι φ hφ ≫ baseChangeStr ι f = baseChangeStr ι f :=
-  pullback.lift_snd _ _ _
-
-theorem bcEndo_congr {φ ψ : A ⟶ A} (h : φ = ψ) (hφ : φ ≫ f = f) (hψ : ψ ≫ f = f) :
-    bcEndo ι φ hφ = bcEndo ι ψ hψ := by
-  subst h; rfl
-
-theorem bcEndo_eq_id {φ : A ⟶ A} (h : φ = 𝟙 A) (hφ : φ ≫ f = f) : bcEndo ι φ hφ = 𝟙 _ := by
-  subst h
-  apply pullback.hom_ext
-  · rw [bcEndo_fst, Category.id_comp, Category.comp_id]
-  · rw [bcEndo_snd, Category.id_comp]
-
-theorem bcEndo_eq_comp {χ ψ φ : A ⟶ A} (h : χ = ψ ≫ φ) (hχ : χ ≫ f = f) (hψ : ψ ≫ f = f) (hφ : φ ≫ f = f) :
-    bcEndo ι χ hχ = bcEndo ι ψ hψ ≫ bcEndo ι φ hφ := by
-  subst h
-  apply pullback.hom_ext
-  · simp only [bcEndo_fst, Category.assoc, bcEndo_fst_assoc]
-  · simp only [bcEndo_snd, Category.assoc]
 
 end Endo
 
@@ -147,14 +111,6 @@ theorem isPullback_bcComparison :
   refine IsPullback.of_right ?_ (bcComparison_snd ι p j j' hj g hg) (IsPullback.of_hasPullback f ι)
   rw [bcComparison_fst, hj]
   exact hg
-
-theorem comp_bcComparison_eq_bcComparison_comp_bcEndo (φ : A ⟶ A) (hφ : φ ≫ f = f)
-    (actX : X ⟶ X) (hactX : actX ≫ p = p) (H : actX ≫ g = g ≫ φ) :
-    actX ≫ bcComparison ι p j j' hj g hg = bcComparison ι p j j' hj g hg ≫ bcEndo ι φ hφ := by
-  apply pullback.hom_ext
-  · simp only [Category.assoc, bcComparison_fst, bcEndo_fst, bcComparison_fst_assoc, H]
-  · simp only [Category.assoc, bcComparison_snd, bcEndo_snd]
-    rw [← Category.assoc, hactX]
 
 theorem mul_coe_comp_bcComparison (GX : RelativeGroupLaw S p) (G : RelativeGroupLaw R f)
     (H : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t p),
@@ -396,10 +352,6 @@ theorem unitHom_ext {s₁ s₂ : 𝟙_ X.Modules ⟶ M}
     s₂.app U (Scheme.Modules.toUnitSection U (Scheme.Modules.ofUnitSection U m))
   rw [unitHom_app s₁, unitHom_app s₂, h]
 
-theorem homOfSection_app_one_eq (s : 𝟙_ X.Modules ⟶ M) :
-    homOfSection (s.app ⊤ (Scheme.Modules.toUnitSection ⊤ 1)) = s :=
-  unitHom_ext (homOfSection_app_one _)
-
 theorem homOfSection_comp {N : X.Modules} (τ : Γ(M, ⊤)) (φ : M ⟶ N) :
     homOfSection τ ≫ φ = homOfSection (φ.app ⊤ τ) := by
   apply unitHom_ext
@@ -407,9 +359,6 @@ theorem homOfSection_comp {N : X.Modules} (τ : Γ(M, ⊤)) (φ : M ⟶ N) :
 
 def nv (τ : Γ(M, ⊤)) : X.Opens :=
   (Scheme.Modules.zeroSchemeIdeal (homOfSection τ)).support.compl
-
-theorem mem_nv_iff (τ : Γ(M, ⊤)) (x : X) :
-    x ∈ nv τ ↔ x ∉ (Scheme.Modules.zeroSchemeIdeal (homOfSection τ)).support := Iff.rfl
 
 theorem disjoint_nv (τ : Γ(M, ⊤)) :
     Disjoint (nv τ : Set X) (Scheme.Modules.zeroSchemeIdeal (homOfSection τ)).support :=
@@ -471,12 +420,6 @@ variable {X' : Scheme.{u}}
 
 def pbg (F : X' ⟶ X) (τ : Γ(M, ⊤)) : Γ((Scheme.Modules.pullback F).obj M, ⊤) :=
   Scheme.Modules.pullbackLocalSection F τ
-
-theorem pbg_def (F : X' ⟶ X) (τ : Γ(M, ⊤)) :
-    pbg F τ = ((Scheme.Modules.pullbackPushforwardAdjunction F).unit.app M).app ⊤ τ := rfl
-
-theorem pbg_eq_pullbackLocalSection (F : X' ⟶ X) (τ : Γ(M, ⊤)) :
-    pbg F τ = Scheme.Modules.pullbackLocalSection F τ := rfl
 
 theorem pullbackUnitIso_inv_app_one (F : X' ⟶ X) :
     (Scheme.Modules.pullbackUnitIso F).inv.app (F ⁻¹ᵁ ⊤) (Scheme.Modules.toUnitSection (F ⁻¹ᵁ ⊤) 1) =
@@ -553,10 +496,6 @@ theorem iSup_nv_app_pbg_eq_top (hM : Scheme.Modules.IsInvertible M) (r : X' ⟶ 
     (⨆ k, nv (θ.hom.app ⊤ (pbg r (t k)))) = ⊤ := by
   simp only [nv_app_pbg hM]
   exact hcov
-
-theorem isInvertible_of_pullback_iso (hM : Scheme.Modules.IsInvertible M) (r : X' ⟶ X) {M'' : X'.Modules}
-    (θ : (Scheme.Modules.pullback r).obj M ≅ M'') : Scheme.Modules.IsInvertible M'' :=
-  IsInvertible.of_iso (hM.pullback r) θ
 
 theorem isClosedImmersion_of_comm_of_isPullback_toProj
     {T : Type u} [CommRing T] {k : Type u} [CommRing k] [Algebra T k] {N : ℕ}

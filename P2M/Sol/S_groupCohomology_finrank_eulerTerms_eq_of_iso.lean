@@ -17,31 +17,7 @@ section generic
 
 variable {S : Finset Nat.Primes}
 
-lemma lcS₁_sub {X : Type*} [AddGroup X] {f f' : Γ → X} (hf : IsLevelConstantS₁ S f) (hf' : IsLevelConstantS₁ S f') :
-    IsLevelConstantS₁ S (f - f') := by
-  obtain ⟨F, hF, h⟩ := hf
-  obtain ⟨F', hF', h'⟩ := hf'
-  refine ⟨F ⊔ F', hF.sup hF', fun g s hs => ?_⟩
-  simp only [Pi.sub_apply]
-  rw [h g s (IntermediateField.fixingSubgroup_antitone le_sup_left hs),
-    h' g s (IntermediateField.fixingSubgroup_antitone le_sup_right hs)]
-
-lemma lcS₂_sub {X : Type*} [AddGroup X] {f f' : Γ × Γ → X} (hf : IsLevelConstantS₂ S f) (hf' : IsLevelConstantS₂ S f') :
-    IsLevelConstantS₂ S (f - f') := by
-  obtain ⟨F, hF, h⟩ := hf
-  obtain ⟨F', hF', h'⟩ := hf'
-  refine ⟨F ⊔ F', hF.sup hF', fun g g' s s' hs hs' => ?_⟩
-  simp only [Pi.sub_apply]
-  rw [h g g' s s' (IntermediateField.fixingSubgroup_antitone le_sup_left hs)
-      (IntermediateField.fixingSubgroup_antitone le_sup_left hs'),
-    h' g g' s s' (IntermediateField.fixingSubgroup_antitone le_sup_right hs)
-      (IntermediateField.fixingSubgroup_antitone le_sup_right hs')]
-
 variable {k : Type} [CommRing k] {A B : Rep.{0} k Γ} (φ : A ⟶ B)
-
-lemma d₀₁_comp (m : A) : (d₀₁ B).hom (φ.hom m) = φ.hom ∘ (d₀₁ A).hom m := by
-  funext g
-  simp only [d₀₁_hom_apply, Function.comp_apply, map_sub, Rep.hom_comm_apply]
 
 lemma d₁₂_comp (e : Γ → A) : (d₁₂ B).hom (φ.hom ∘ e) = φ.hom ∘ (d₁₂ A).hom e := by
   funext ⟨g, h⟩
@@ -51,29 +27,12 @@ lemma d₂₃_comp (e : Γ × Γ → A) : (d₂₃ B).hom (φ.hom ∘ e) = φ.ho
   funext ⟨g, h, j⟩
   simp only [d₂₃_hom_apply, Function.comp_apply, map_add, map_sub, Rep.hom_comm_apply]
 
-lemma d₁₂_d₀₁ (m : B) : (d₁₂ B).hom ((d₀₁ B).hom m) = 0 :=
-  LinearMap.mem_ker.1 (coboundaries₁_le_cocycles₁ B ⟨m, rfl⟩)
-
-lemma d₂₃_d₁₂ (y : Γ → B) : (d₂₃ B).hom ((d₁₂ B).hom y) = 0 :=
-  LinearMap.mem_ker.1 (coboundaries₂_le_cocycles₂ B ⟨y, rfl⟩)
-
-lemma d₁₂_cocycles₁ (b : cocycles₁ B) : (d₁₂ B).hom b = 0 := LinearMap.mem_ker.1 b.2
-
 lemma d₂₃_of_mem_cocycles₂ {b : Γ × Γ → B} (hb : b ∈ cocycles₂ B) : (d₂₃ B).hom b = 0 := LinearMap.mem_ker.1 hb
 
-lemma comp_injective (hφ : Function.Injective φ.hom) {ι : Type*} {x y : ι → A}
-    (h : φ.hom ∘ x = φ.hom ∘ y) : x = y :=
-  funext fun i => hφ (congrFun h i)
 end generic
 
 section H1api
 variable {k : Type} [CommRing k] {A B : Rep.{0} k Γ}
-
-lemma H1π_hom_eq_zero_iff (x : cocycles₁ A) : (H1π A).hom x = 0 ↔ (x : Γ → A) ∈ coboundaries₁ A :=
-  H1π_eq_zero_iff x
-
-lemma H1π_hom_eq_iff (x y : cocycles₁ A) : (H1π A).hom x = (H1π A).hom y ↔ (x : Γ → A) - y ∈ coboundaries₁ A :=
-  H1π_eq_iff x y
 
 lemma map_hom_H1π_hom (φ : A ⟶ B) (x : cocycles₁ A) :
     (map (MonoidHom.id Γ) φ 1).hom ((H1π A).hom x) = (H1π B).hom (mapCocycles₁ (MonoidHom.id Γ) φ x) :=
@@ -96,9 +55,6 @@ noncomputable def mapH1S : continuousH1S S A →ₗ[k] continuousH1S S B :=
 
 lemma coe_mapH1S (x : continuousH1S S A) : (mapH1S S φ x : H1 B) = (map (MonoidHom.id Γ) φ 1).hom x := rfl
 
-lemma exists_repS (x : continuousH1S S A) : ∃ c : cocycles₁ A, IsLevelConstantS₁ S c ∧ (H1π A).hom c = x :=
-  (mem_continuousH1S_iff S A _).1 x.2
-
 noncomputable def mapZ2S : levelCocyclesS₂ S A →ₗ[k] levelCocyclesS₂ S B :=
   (φ.hom.toLinearMap.compLeft (Γ × Γ)).restrict fun z hz => by
     refine ⟨?_, hz.2.comp φ.hom⟩
@@ -118,23 +74,6 @@ noncomputable def mapH2S : continuousH2S S A →ₗ[k] continuousH2S S B :=
 lemma mapH2S_π (z : levelCocyclesS₂ S A) : mapH2S S φ (continuousH2Sπ S A z) = continuousH2Sπ S B (mapZ2S S φ z) :=
   rfl
 
-lemma mapH2S_pin (z : levelCocyclesS₂ S A) (z' : levelCocyclesS₂ S B)
-    (h : ∀ st, (z' : Γ × Γ → B) st = φ.hom ((z : Γ × Γ → A) st)) :
-    mapH2S S φ (continuousH2Sπ S A z) = continuousH2Sπ S B z' := by
-  rw [mapH2S_π]
-  congr 1
-  exact Subtype.ext (funext fun st => (h st).symm)
-
-noncomputable def πS (M : Rep.{0} k Γ) : levelCocyclesS₁ S M →ₗ[k] continuousH1S S M :=
-  ((H1π M).hom ∘ₗ (levelCocyclesS₁ S M).subtype).codRestrict _ fun c => Submodule.mem_map_of_mem c.2
-
-lemma πS_surjective (M : Rep.{0} k Γ) : Function.Surjective (πS S M) := by
-  rintro ⟨x, hx⟩
-  obtain ⟨c, hc, rfl⟩ := (Submodule.mem_map).1 hx
-  exact ⟨⟨c, hc⟩, rfl⟩
-
-lemma coe_πS {M : Rep.{0} k Γ} (c : levelCocyclesS₁ S M) : (πS S M c : H1 M) = (H1π M).hom (c : cocycles₁ M) := rfl
-
 end functorial
 
 section inv
@@ -144,8 +83,6 @@ def invMap {A B : Rep.{0} k H} (φ : A ⟶ B) : A.ρ.invariants →ₗ[k] B.ρ.i
   toFun x := ⟨φ.hom x, fun g => by rw [← Rep.hom_comm_apply, x.2 g]⟩
   map_add' _ _ := Subtype.ext (map_add _ _ _)
   map_smul' _ _ := Subtype.ext (map_smul _ _ _)
-
-lemma coe_invMap {A B : Rep.{0} k H} (φ : A ⟶ B) (x : A.ρ.invariants) : (invMap φ x : B) = φ.hom x := rfl
 
 noncomputable def invEquiv {A B : Rep.{0} k H} (e : A ≅ B) : A.ρ.invariants ≃ₗ[k] B.ρ.invariants :=
   { invMap e.hom with

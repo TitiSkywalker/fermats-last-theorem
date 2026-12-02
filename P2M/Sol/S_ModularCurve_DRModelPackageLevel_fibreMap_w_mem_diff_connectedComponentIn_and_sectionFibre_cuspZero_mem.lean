@@ -71,16 +71,6 @@ theorem preimage_fibreMap_w_traceU :
       pullback.fst (toBase N₀ q) (Spec.map (CommRingCat.ofHom toκ)) ⁻¹ᵁ 𝔓.smoothLocus := by
   rw [← Scheme.Hom.comp_preimage, fibreMap_fst, Scheme.Hom.comp_preimage, preimage_w_smoothLocus]
 
-theorem sectionFibre_εinf_comp_fibreMap_w :
-    sectionFibre 𝔓.εinf toκ ≫ fibreMap 𝔓.w.hom 𝔓.w_over toκ = sectionFibre 𝔓.εzero toκ := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, fibreMap_fst]
-    unfold sectionFibre
-    rw [pullback.lift_fst_assoc, pullback.lift_fst, Category.assoc, 𝔓.w_sections]
-  · rw [Category.assoc, fibreMap_snd]
-    unfold sectionFibre
-    rw [pullback.lift_snd, pullback.lift_snd]
-
 theorem sectionFibre_mem_traceU (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of (R q)))) (toBase N₀ q))
     (hε : Set.range ε.1.base ⊆ (𝔓.smoothLocus : Set (X N₀ q))) :
     (sectionFibre ε toκ).base (IsLocalRing.closedPoint κ) ∈

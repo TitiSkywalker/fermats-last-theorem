@@ -116,14 +116,6 @@ section Modular
 
 open ValuationSubring
 
-theorem degree_eq_zero_of_mem_principal {K F : Type*} [Field K] [Field F] [Algebra K F]
-    [HasPrincipalDivisors K F] {D : Divisor K F}
-    (hD : D ∈ Divisor.principal (K := K) (F := F)) : Divisor.degree D = 0 := by
-  obtain ⟨f, hf, hDf⟩ := hD
-  obtain ⟨D', hD', hdeg⟩ := HasPrincipalDivisors.exists_divisor (K := K) f hf
-  have : D = D' := Finsupp.ext fun v => by rw [hDf v, hD' v]
-  rw [this, hdeg]
-
 theorem main (N : ℕ) [NeZero N]
     (A : ValuationSubring (AlgebraicClosure ℚ)) (h : ModularCurve.ReductionInputsModL A N)
     (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hτ : τ ∈ A.inertiaSubgroupIn ℚ)

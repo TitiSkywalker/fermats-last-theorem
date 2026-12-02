@@ -410,8 +410,6 @@ def Lι : IntermediateField K (Ω L) := IntermediateField.map (ιL K L) ⊤
 def eL : L ≃ₐ[K] Lι K L :=
   IntermediateField.topEquiv.symm.trans (IntermediateField.equivMap ⊤ (ιL K L))
 
-theorem coe_eL (x : L) : ((eL K L x : Lι K L) : Ω L) = algebraMap L (Ω L) x := rfl
-
 scoped instance isGalois_Lι [IsGalois K L] : IsGalois K (Lι K L) := IsGalois.of_algEquiv (eL K L)
 
 scoped instance finiteDimensional_Lι : FiniteDimensional K (Lι K L) :=
@@ -498,9 +496,6 @@ scoped instance algebra_Lι_NN : Algebra (Lι K L) (NN K L) :=
 scoped instance isScalarTower_Lι_NN : IsScalarTower K (Lι K L) (NN K L) :=
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
-theorem algebraMap_Lι_NN (y : Lι K L) :
-    algebraMap (Lι K L) (NN K L) y = ⟨(y : Ω L), Lι_le_NN K L y.2⟩ := rfl
-
 theorem isMulCommutative_Lι [IsMulCommutative (L ≃ₐ[K] L)] :
     IsMulCommutative ((Lι K L) ≃ₐ[K] (Lι K L)) := by
   refine ⟨⟨fun a b => ?_⟩⟩
@@ -559,8 +554,6 @@ theorem PhiΩ_algebraMap (τ : K →+* ℝ) (x : K) : PhiΩ K L τ (algebraMap K
 
 def Phi (τ : K →+* ℝ) : NN K L →+* ℂ := (PhiΩ K L τ).comp (algebraMap (NN K L) (Ω L))
 
-theorem Phi_apply (τ : K →+* ℝ) (x : NN K L) : Phi K L τ x = PhiΩ K L τ (x : Ω L) := rfl
-
 theorem Phi_algebraMap (τ : K →+* ℝ) (x : K) : Phi K L τ (algebraMap K (NN K L) x) = τ x :=
   PhiΩ_algebraMap K L τ x
 
@@ -580,15 +573,6 @@ theorem isConj_cN (τ : K →+* ℝ) : ComplexEmbedding.IsConj (Phi K L τ) (cN 
 
 theorem cN_mul_cN (τ : K →+* ℝ) : cN K L τ * cN K L τ = 1 :=
   AlgEquiv.ext fun x => ComplexEmbedding.isConj_apply_apply (isConj_cN K L τ) x
-
-theorem cN_iN (τ : K →+* ℝ) : cN K L τ (iN K L) = -iN K L := by
-  have hI : (Phi K L τ (iN K L)) ^ 2 = -1 := by
-    rw [← map_pow, iN_sq, map_neg, map_one]
-  have hz : Phi K L τ (iN K L) = Complex.I ∨ Phi K L τ (iN K L) = -Complex.I := by
-    rw [← sq_eq_sq_iff_eq_or_eq_neg, Complex.I_sq]; exact hI
-  apply (Phi K L τ).injective
-  rw [(isConj_cN K L τ).eq, map_neg]
-  rcases hz with h | h <;> rw [h] <;> simp
 
 def Lp (τ : K →+* ℝ) : IntermediateField K (NN K L) :=
   IntermediateField.fixedField (Subgroup.zpowers (cN K L τ))
@@ -630,21 +614,6 @@ theorem psi0_comp (τ : K →+* ℝ) : (psi0 K L τ).comp (algebraMap K (Lp K L 
   apply Complex.ofReal_injective
   rw [RingHom.comp_apply, psi0_apply]
   exact Phi_algebraMap K L τ x
-
-theorem realEmb_eq_psi0_comp (τ : K →+* ℝ) (ψ : Lp K L τ →+* ℝ)
-    (hψ : ψ.comp (algebraMap K (Lp K L τ)) = τ) :
-    ∃ σ : (Lp K L τ) ≃ₐ[K] (Lp K L τ), ψ = (psi0 K L τ).comp (σ : Lp K L τ →+* Lp K L τ) := by
-  obtain ⟨σ, hσ⟩ := ComplexEmbedding.exists_comp_symm_eq_of_comp_eq (k := K)
-    (Complex.ofRealHom.comp (psi0 K L τ)) (Complex.ofRealHom.comp ψ) (by
-      ext x
-      simp only [RingHom.coe_comp, Function.comp_apply]
-      rw [← RingHom.comp_apply (psi0 K L τ), psi0_comp, ← RingHom.comp_apply ψ, hψ])
-  refine ⟨σ.symm, ?_⟩
-  ext y
-  have := congr($hσ y)
-  simp only [RingHom.coe_comp, Function.comp_apply] at this
-  rw [RingHom.comp_apply]
-  exact (Complex.ofReal_injective this).symm
 
 end Compositum
 

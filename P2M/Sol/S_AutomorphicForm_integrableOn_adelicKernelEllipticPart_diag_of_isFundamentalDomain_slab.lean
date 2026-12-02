@@ -78,12 +78,6 @@ private theorem _root_.R1EllDiag.continuous_ideleNorm_det :
   NumberField.TateGlobal.continuous_ideleNorm_det K
 
 p2m_export "R1EllDiag" "continuous_ideleNorm_det"
-theorem globalPoints_injective : Function.Injective (globalPoints (𝓞 K) K) := by
-  intro a b h
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  have := congrArg (fun g : AdelicGL2 (𝓞 K) K => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K)) i j) h
-  exact NumberField.AdeleRing.algebraMap_injective (𝓞 K) K this
-
 def slab (K : Type) [Field K] [NumberField K] (α β : ℝ) : Set (AdelicGL2 (𝓞 K) K) :=
   {g | ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β}
 
@@ -149,9 +143,6 @@ theorem not_mem_ellipticCell_of_apply_one_zero_eq_zero {δ : GL (Fin 2) K}
 def cellSum (𝒞 : Set (GL (Fin 2) K)) {E : Type*} [AddCommMonoid E] (h : AdelicGL2 (𝓞 K) K → E)
     (x y : AdelicGL2 (𝓞 K) K) : E :=
   ∑ᶠ γ ∈ 𝒞, h (x⁻¹ * globalPoints (𝓞 K) K γ * y)
-
-theorem adelicKernelEllipticPart_eq_cellSum {E : Type*} [AddCommMonoid E] (h : AdelicGL2 (𝓞 K) K → E)
-    (x y : AdelicGL2 (𝓞 K) K) : adelicKernelEllipticPart K h x y = cellSum (ellipticCell K) h x y := rfl
 
 theorem finite_conj_mem {C : Set (AdelicGL2 (𝓞 K) K)} (hC : IsCompact C) (x y : AdelicGL2 (𝓞 K) K) :
     {γ : GL (Fin 2) K | x⁻¹ * globalPoints (𝓞 K) K γ * y ∈ C}.Finite :=
@@ -255,10 +246,6 @@ theorem norm_cellSum_le (𝒞 : Set (GL (Fin 2) K)) {f : AdelicGL2 (𝓞 K) K �
   · intro γ hγ hne
     rw [hTdef, Finset.mem_filter, Set.Finite.mem_toFinset]
     exact ⟨subset_tsupport _ hne, hγ⟩
-
-theorem cellSum_norm_nonneg (𝒞 : Set (GL (Fin 2) K)) (f : AdelicGL2 (𝓞 K) K → ℂ) (x : AdelicGL2 (𝓞 K) K) :
-    0 ≤ cellSum 𝒞 (fun g => ‖f g‖) x x :=
-  finsum_nonneg fun _ => finsum_nonneg fun _ => norm_nonneg _
 
 theorem localHeight_le_of_archHeight_le {c T₀ : ℝ} (hc : 0 < c) (g : GL (Fin 2) (InfiniteAdeleRing K))
     (hfloor : ∀ w : InfinitePlace K, c ≤ localHeight (archComponent K w g))

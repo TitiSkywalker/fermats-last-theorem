@@ -154,14 +154,6 @@ theorem norm_absNorm_cpow_neg_lt_one {s : ℂ} (hs : 0 < s.re) (Q : Primes K) :
   have h1 : (1 : ℝ) < (Ideal.absNorm Q.1 : ℕ) := by exact_mod_cast h2
   exact Real.rpow_lt_one_of_one_lt_of_neg h1 (by linarith)
 
-theorem one_sub_absNorm_cpow_ne_zero {s : ℂ} (hs : 0 < s.re) (Q : Primes K) :
-    (1 : ℂ) - ((Ideal.absNorm Q.1 : ℕ) : ℂ) ^ (-s) ≠ 0 := by
-  intro h
-  have hlt := norm_absNorm_cpow_neg_lt_one K hs Q
-  rw [sub_eq_zero] at h
-  rw [← h, norm_one] at hlt
-  exact lt_irrefl _ hlt
-
 theorem cpow_pow_natCast (m k : ℕ) (v : ℂ) :
     ((m ^ k : ℕ) : ℂ) ^ v = (((m : ℕ) : ℂ) ^ v) ^ k := by
   induction k with

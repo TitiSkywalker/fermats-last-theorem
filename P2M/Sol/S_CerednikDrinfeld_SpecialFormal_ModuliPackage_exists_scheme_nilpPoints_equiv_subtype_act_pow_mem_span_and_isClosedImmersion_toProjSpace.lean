@@ -263,15 +263,6 @@ open MvPowerSeries
 section H1
 variable {R' : Type} [CommRing R']
 
-theorem subst_mem_span_comp (ρ h : Series R') (hh : ∀ i, constantCoeff (h i) = 0)
-    {G : MvPowerSeries (Fin 2) R'} (hG : G ∈ Ideal.span (Set.range ρ)) :
-    subst h G ∈ Ideal.span (Set.range (ρ.comp h)) := by
-  have ha := hasSubst_of_constantCoeff_zero hh
-  have := Ideal.mem_map_of_mem (substAlgHom ha).toRingHom hG
-  rw [ideal_map_span_range] at this
-  simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom] at this
-  exact this
-
 theorem subst_mem_of_constantCoeff_eq_zero (I : Ideal (MvPowerSeries (Fin 2) R')) (h : Series R')
     (hh : ∀ i, constantCoeff (h i) = 0) (hI : ∀ i, h i ∈ I)
     {G : MvPowerSeries (Fin 2) R'} (hG : constantCoeff G = 0) : subst h G ∈ I := by
@@ -369,10 +360,6 @@ theorem algebraMap_quot_eq_residueMap (S : Type) [CommRing S] [Algebra K₀ S] :
   ext w
   rfl
 
-theorem map_algebraMap_quot_eq_Φbar {Φ : FormalODModule p K₀} (S : Type) [CommRing S] [Algebra K₀ S] (t : Rigidified p Φ S) :
-    Φ.map (algebraMap K₀ (S ⧸ pIdeal p S)) = t.Φbar (ψof S) := by
-  rw [algebraMap_quot_eq_residueMap]
-
 theorem PZ_quot_of_isAdmissible {Φ : FormalODModule p K₀} (hΦ4 : Φ.HasHeight 4) {L : Type} [CommRing L] [IsNoetherianRing L]
     [Algebra K₀ L] (ι : Zp2 p →+* WittVector p k) (t : Rigidified p Φ L) (ht : t.IsAdmissible ι (ψof L)) (n m : ℕ)
     (hn : t.n = n) (hcont : ∀ j, (t.Φbar (ψof L)).act ((p : Zp2 p) ^ (n + m)) j ∈ Ideal.span (Set.range t.ρ)) :
@@ -399,9 +386,6 @@ local notation "K₀" => (WittVector p k ⧸ pIdeal p (WittVector p k))
 
 noncomputable def quotAlgEquiv (L : Type) [CommRing L] [Algebra K₀ L] : L ≃ₐ[K₀] (L ⧸ pIdeal p L) :=
   AlgEquiv.ofRingEquiv (f := quotEquiv (k := k) L) (fun r => rfl)
-
-theorem quotAlgEquiv_apply (L : Type) [CommRing L] [Algebra K₀ L] (x : L) :
-    quotAlgEquiv (k := k) L x = Ideal.Quotient.mk (pIdeal p L) x := rfl
 
 theorem quotAlgEquiv_symm_mk (L : Type) [CommRing L] [Algebra K₀ L] (x : L) :
     (quotAlgEquiv (k := k) L).symm (Ideal.Quotient.mk (pIdeal p L) x) = x :=
@@ -544,10 +528,6 @@ noncomputable def awayRightAlg {S : Type} [CommRing S] [Algebra K₀ S] (f g : S
       show IsLocalization.Away.awayToAwayRight f g (algebraMap K₀ (Localization.Away f) r) = algebraMap K₀ P r
       rw [IsScalarTower.algebraMap_apply K₀ S (Localization.Away f) r, IsLocalization.Away.awayToAwayRight_eq,
         ← IsScalarTower.algebraMap_apply K₀ S P r] }
-
-theorem awayRightAlg_coe {S : Type} [CommRing S] [Algebra K₀ S] (f g : S) (P : Type) [CommRing P] [Algebra S P]
-    [Algebra K₀ P] [IsScalarTower K₀ S P] [IsLocalization.Away (f * g) P] :
-    (awayRightAlg (p := p) (k := k) f g P : Localization.Away f →+* P) = IsLocalization.Away.awayToAwayRight f g := rfl
 
 theorem awayRightAlg_comp_algebraMap {S : Type} [CommRing S] [Algebra K₀ S] (f g : S) (P : Type) [CommRing P] [Algebra S P]
     [Algebra K₀ P] [IsScalarTower K₀ S P] [IsLocalization.Away (f * g) P] :
@@ -1160,10 +1140,6 @@ noncomputable def liftAlg {S : Type} [CommRing S] [Algebra K₀ S] (g : S) (P : 
       show IsLocalization.Away.lift g hg (algebraMap K₀ (Localization.Away g) r) = algebraMap K₀ P r
       rw [IsScalarTower.algebraMap_apply K₀ S (Localization.Away g) r, IsLocalization.Away.lift_eq,
         ← IsScalarTower.algebraMap_apply K₀ S P r] }
-
-theorem liftAlg_coe {S : Type} [CommRing S] [Algebra K₀ S] (g : S) (P : Type) [CommRing P] [Algebra S P]
-    [Algebra K₀ P] [IsScalarTower K₀ S P] (hg : IsUnit (algebraMap S P g)) :
-    (liftAlg (p := p) (k := k) g P hg : Localization.Away g →+* P) = IsLocalization.Away.lift g hg := rfl
 
 theorem liftAlg_comp_algebraMap {S : Type} [CommRing S] [Algebra K₀ S] (g : S) (P : Type) [CommRing P] [Algebra S P]
     [Algebra K₀ P] [IsScalarTower K₀ S P] (hg : IsUnit (algebraMap S P g)) :
@@ -1826,18 +1802,6 @@ open MvPowerSeries
 variable {p : ℕ} [Fact p.Prime] {k : Type} [Field k] [CharP k p] [PerfectRing k p]
 
 local notation "K₀" => (WittVector p k ⧸ pIdeal p (WittVector p k))
-
-noncomputable def liftAwayAlg {S T : Type} [CommRing S] [Algebra K₀ S] [CommRing T] [Algebra K₀ T] (f : S) (g : S →ₐ[K₀] T)
-    (hu : IsUnit (g f)) : Localization.Away f →ₐ[K₀] T :=
-  { toRingHom := IsLocalization.Away.lift f (g := (g : S →+* T)) hu
-    commutes' := fun c => by
-      show IsLocalization.Away.lift f (g := (g : S →+* T)) hu (algebraMap K₀ (Localization.Away f) c) = algebraMap K₀ T c
-      rw [IsScalarTower.algebraMap_apply K₀ S (Localization.Away f) c, IsLocalization.Away.lift_eq]
-      exact g.commutes c }
-
-theorem liftAwayAlg_comp {S T : Type} [CommRing S] [Algebra K₀ S] [CommRing T] [Algebra K₀ T] (f : S) (g : S →ₐ[K₀] T)
-    (hu : IsUnit (g f)) : (liftAwayAlg f g hu : Localization.Away f →+* T).comp (algebraMap S (Localization.Away f)) = (g : S →+* T) :=
-  IsLocalization.Away.lift_comp f hu
 
 private theorem _root_.D4.hcont_map_ringHom {Φ : FormalODModule p K₀} {L L' : Type} [CommRing L] [CommRing L'] (ψ : WittVector p k →+* L)
     (c : L →+* L') (t : Rigidified p Φ L) (e : ℕ)

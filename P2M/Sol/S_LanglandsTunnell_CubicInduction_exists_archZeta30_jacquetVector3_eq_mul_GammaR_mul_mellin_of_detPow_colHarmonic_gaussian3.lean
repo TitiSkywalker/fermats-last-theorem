@@ -237,12 +237,6 @@ theorem integrableOn_Lf_Iic (s : ℂ) (e : ZMod 2) (hs : q₀ P u₃ < s.re) :
     simpa only [Function.comp_def, neg_preimage, neg_Iio, neg_zero] using h
   exact h'.congr_set_ae Iio_ae_eq_Iic.symm
 
-include ha hpsiInf hS in
-theorem integrable_Lf (s : ℂ) (e : ZMod 2) (hs : q₀ P u₃ < s.re) : Integrable (Lf a psiInf D u₃ a₃ S s e) := by
-  have h := (integrableOn_Lf_Iic a ha psiInf hpsiInf D u₃ a₃ S hS s e hs).union
-    (integrableOn_Lf_Ioi a ha psiInf hpsiInf D u₃ a₃ S hS s e hs)
-  rwa [Iic_union_Ioi, integrableOn_univ] at h
-
 theorem quasiChar_zero_neg' {e : ZMod 2} {t : ℝ} (ht : 0 < t) : quasiChar 0 e (-t) = (-1 : ℂ) ^ e.val := by
   unfold quasiChar
   rw [Complex.cpow_zero, one_mul]
@@ -492,8 +486,6 @@ def Tg (g : ℝ → ℂ) (p q : ℂ) (y : ℝ) (w : ℝ × ℝ) : ℂ :=
 variable {a P₂}
 
 theorem e₁_neg (y y₁ : ℝ) : e₁ a (-y) y₁ = e₁ a y y₁ := by simp [e₁, neg_sq]
-theorem e₁_neg' (y y₁ : ℝ) : e₁ a y (-y₁) = e₁ a y y₁ := by simp [e₁, neg_sq]
-
 theorem exp_split (y y₁ y₂ : ℝ) :
     (rexp (-(π * ((y₁ ^ 2)⁻¹ + (y₂ ^ 2)⁻¹ + (a : ℝ) ^ 2 * y₂ ^ 2 + (a : ℝ) ^ 2 * y ^ 2 * y₁ ^ 2))) : ℂ) =
       e₁ a y y₁ * E₂ a y₂ := by

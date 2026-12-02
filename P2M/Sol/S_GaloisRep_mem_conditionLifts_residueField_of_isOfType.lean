@@ -67,39 +67,6 @@ theorem isEquiv_symm {B : Type} [CommRing B] [IsLocalRing B] {ρ ρ' : GaloisRep
     ρ'.IsEquiv ρ := ⟨h.some.symm⟩
 theorem isEquiv_trans {B : Type} [CommRing B] [IsLocalRing B] {ρ ρ' ρ'' : GaloisRepAdic B}
     (h : ρ.IsEquiv ρ') (h' : ρ'.IsEquiv ρ'') : ρ.IsEquiv ρ'' := ⟨h.some.trans h'.some⟩
-theorem isEquiv_baseChangeAlong_congr {A B : Type} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
-    {φ ψ : A →+* B} (h : φ = ψ) (hφ : IsLocalHom φ) (hψ : IsLocalHom ψ) (ρ : GaloisRepAdic A) :
-    (ρ.baseChangeAlong φ hφ).IsEquiv (ρ.baseChangeAlong ψ hψ) := by
-  subst h; exact ⟨GaloisRepAdic.Equiv.refl _⟩
-
-theorem exists_conj_of_isEquiv_mkStd (Y : ProartinianCat 𝒪) (τ₁ τ₂ : Γℚ →ₜ* GL (Fin 2) Y)
-    (hc₁ : StdCont Y τ₁) (hc₂ : StdCont Y τ₂) (h : (mkStd Y τ₁ hc₁).IsEquiv (mkStd Y τ₂ hc₂)) :
-    ∃ g : GL (Fin 2) Y, ∀ σ, g * τ₁ σ * g⁻¹ = τ₂ σ := by
-  obtain ⟨e⟩ := h
-  let L : (Fin 2 → Y) ≃ₗ[Y] (Fin 2 → Y) := e.toLinearEquiv
-  have h1 : LinearMap.toMatrix' L.toLinearMap * LinearMap.toMatrix' L.symm.toLinearMap = 1 := by
-    rw [← LinearMap.toMatrix'_comp, ← LinearMap.toMatrix'_id]
-    exact congrArg _ (LinearMap.ext fun v => L.apply_symm_apply v)
-  have h2 : LinearMap.toMatrix' L.symm.toLinearMap * LinearMap.toMatrix' L.toLinearMap = 1 := by
-    rw [← LinearMap.toMatrix'_comp, ← LinearMap.toMatrix'_id]
-    exact congrArg _ (LinearMap.ext fun v => L.symm_apply_apply v)
-  let g : GL (Fin 2) Y := ⟨LinearMap.toMatrix' L.toLinearMap, LinearMap.toMatrix' L.symm.toLinearMap, h1, h2⟩
-  have hg : ∀ w, (g : Matrix (Fin 2) (Fin 2) Y).mulVec w = L w := fun w => LinearMap.toMatrix'_mulVec _ _
-  refine ⟨g, fun σ => ?_⟩
-  have key : (g : Matrix (Fin 2) (Fin 2) Y) * ((τ₁ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) =
-      ((τ₂ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) * (g : Matrix (Fin 2) (Fin 2) Y) := by
-    apply Matrix.toLin'.injective
-    rw [Matrix.toLin'_mul, Matrix.toLin'_mul]
-    apply LinearMap.ext
-    intro v
-    simp only [LinearMap.comp_apply, Matrix.toLin'_apply]
-    rw [hg, hg]
-    have := e.map_apply σ v
-    rw [mkStd_ρ_apply, mkStd_ρ_apply] at this
-    exact this
-  rw [mul_inv_eq_iff_eq_mul]
-  exact Units.ext key
-
 open Deformation Deformation.ProartinianCat TensorProduct
 
 theorem discreteTopology_of_isArtinianRing (B : ProartinianCat 𝒪) [IsArtinianRing B] :
@@ -141,33 +108,6 @@ theorem isArtinianTestAlgebra_obj (B : ProartinianCat 𝒪) [IsArtinianRing B] :
     have h := IsResidueAlgebra.algebraMap_surjective 𝒪 (B : Type)
     rwa [IsScalarTower.algebraMap_eq 𝒪 B (ResidueField B), ResidueField.algebraMap_eq, RingHom.coe_comp] at h
   isArtinian := inferInstance
-
-theorem isEquiv_baseChangeAlong_baseChangeAlong {A B C : Type} [CommRing A] [IsLocalRing A]
-    [CommRing B] [IsLocalRing B] [CommRing C] [IsLocalRing C]
-    (φ : A →+* B) (hφ : IsLocalHom φ) (ψ : B →+* C) (hψ : IsLocalHom ψ) (ρ : GaloisRepAdic A) :
-    ((ρ.baseChangeAlong φ hφ).baseChangeAlong ψ hψ).IsEquiv
-      (ρ.baseChangeAlong (ψ.comp φ) (RingHom.isLocalHom_comp ψ φ)) := by
-  letI : Algebra A B := φ.toAlgebra
-  letI : Algebra B C := ψ.toAlgebra
-  letI : Algebra A C := (ψ.comp φ).toAlgebra
-  haveI : IsScalarTower A B C := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  refine ⟨{ toLinearEquiv := TensorProduct.AlgebraTensorModule.cancelBaseChange A B C C ρ.V,
-            map_apply := fun σ => ?_ }⟩
-  change ∀ x : C ⊗[B] (B ⊗[A] ρ.V),
-    (TensorProduct.AlgebraTensorModule.cancelBaseChange A B C C ρ.V) (((ρ.ρ σ).baseChange B).baseChange C x) =
-      (ρ.ρ σ).baseChange C ((TensorProduct.AlgebraTensorModule.cancelBaseChange A B C C ρ.V) x)
-  intro x
-  induction x using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, map_zero]
-  | add x y hx hy => rw [map_add, map_add, hx, hy, map_add, map_add]
-  | tmul c y =>
-    induction y using TensorProduct.induction_on with
-    | zero => rw [tmul_zero, map_zero, map_zero, map_zero]
-    | add y₁ y₂ h₁ h₂ => rw [tmul_add, map_add, map_add, h₁, h₂, map_add, map_add]
-    | tmul b v =>
-      rw [LinearMap.baseChange_tmul, LinearMap.baseChange_tmul,
-        TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul,
-        TensorProduct.AlgebraTensorModule.cancelBaseChange_tmul, LinearMap.baseChange_tmul]
 
 theorem finite_of_isArtinianRing' [Finite (ResidueField 𝒪)] (B : ProartinianCat 𝒪) [IsArtinianRing B] :
     Finite B := by
@@ -226,61 +166,6 @@ theorem stdCont_of_isArtinianRing (B : ProartinianCat 𝒪) [IsArtinianRing B] (
   rw [hact, h1, Matrix.one_mulVec, sub_self]
   exact Submodule.zero_mem _
 
-theorem isEquiv_mkStd_of_conj (Y : ProartinianCat 𝒪) (τ₁ τ₂ : Γℚ →ₜ* GL (Fin 2) Y)
-    (hc₁ : StdCont Y τ₁) (hc₂ : StdCont Y τ₂) (g : GL (Fin 2) Y) (hg : ∀ σ, g * τ₁ σ * g⁻¹ = τ₂ σ) :
-    (mkStd Y τ₁ hc₁).IsEquiv (mkStd Y τ₂ hc₂) := by
-  let L : (Fin 2 → Y) ≃ₗ[Y] (Fin 2 → Y) :=
-    (LinearMap.GeneralLinearGroup.generalLinearEquiv Y (Fin 2 → Y)) (Matrix.GeneralLinearGroup.toLin g)
-  have hgv : ∀ w : Fin 2 → Y, L w = (g : Matrix (Fin 2) (Fin 2) Y).mulVec w := by
-    intro w
-    show ((Matrix.GeneralLinearGroup.toLin g : LinearMap.GeneralLinearGroup Y (Fin 2 → Y)) :
-      (Fin 2 → Y) →ₗ[Y] (Fin 2 → Y)) w = _
-    rw [Matrix.GeneralLinearGroup.coe_toLin]; rfl
-  refine ⟨{ toLinearEquiv := L, map_apply := fun σ => ?_ }⟩
-  change ∀ v : Fin 2 → Y, L ((mkStd Y τ₁ hc₁).ρ σ v) = (mkStd Y τ₂ hc₂).ρ σ (L v)
-  intro v
-  have hmat : (g : Matrix (Fin 2) (Fin 2) Y) * ((τ₁ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) =
-      ((τ₂ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) * (g : Matrix (Fin 2) (Fin 2) Y) := by
-    have h1 : g * τ₁ σ = τ₂ σ * g := by rw [← hg σ, inv_mul_cancel_right]
-    have := congrArg (Units.val) h1
-    rwa [Units.val_mul, Units.val_mul] at this
-  rw [hgv, hgv, mkStd_ρ_apply, mkStd_ρ_apply, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec, hmat]
-
-theorem exists_basis_tmul_eq {A : Type} [CommRing A] [IsLocalRing A] {V : Type} [AddCommGroup V] [Module A V]
-    [Module.Free A V] [Module.Finite A V] (hrank : Module.finrank A V = 2)
-    (bbar : Module.Basis (Fin 2) (ResidueField A) (TensorProduct A (ResidueField A) V)) :
-    ∃ B : Module.Basis (Fin 2) A V, ∀ i, (1 : ResidueField A) ⊗ₜ[A] B i = bbar i := by
-  classical
-  have hsurj : Function.Surjective (TensorProduct.mk A (ResidueField A) V 1) :=
-    TensorProduct.mk_surjective A V (ResidueField A) residue_surjective
-  choose f hf using fun i => hsurj (bbar i)
-  have hspan : Submodule.span A (Set.range f) = ⊤ := IsLocalRing.span_eq_top_of_tmul_eq_basis f bbar hf
-  let e : V ≃ₗ[A] (Fin 2 → A) := (Module.finBasisOfFinrankEq A V hrank).equivFun
-  have hTsurj : Function.Surjective (Fintype.linearCombination A f) := by
-    rw [← LinearMap.range_eq_top, Fintype.range_linearCombination, hspan]
-  have hinj : Function.Injective (Fintype.linearCombination A f) := by
-    have h := OrzechProperty.injective_of_surjective_endomorphism (e.toLinearMap ∘ₗ Fintype.linearCombination A f)
-      (e.surjective.comp hTsurj)
-    intro x y hxy
-    exact h (by simp only [LinearMap.comp_apply, hxy])
-  have hli : LinearIndependent A f := linearIndependent_iff_injective_fintypeLinearCombination.mpr hinj
-  refine ⟨Module.Basis.mk hli (by rw [hspan]), fun i => ?_⟩
-  rw [Module.Basis.mk_apply]
-  exact hf i
-
-theorem toMatrix_map_map {R : Type} [CommRing R] {V W : Type} [AddCommGroup V] [Module R V] [AddCommGroup W] [Module R W]
-    (b : Module.Basis (Fin 2) R V) (e : V ≃ₗ[R] W) (T : Module.End R W) :
-    LinearMap.toMatrix (b.map e) (b.map e) T = LinearMap.toMatrix b b (e.symm.toLinearMap ∘ₗ T ∘ₗ e.toLinearMap) := by
-  ext i j
-  simp [LinearMap.toMatrix_apply, Module.Basis.map_apply]
-
-theorem toMatrix_mkStd (Y : ProartinianCat 𝒪) (τ : Γℚ →ₜ* GL (Fin 2) Y) (hc : StdCont Y τ) (σ : Γℚ) :
-    LinearMap.toMatrix (Pi.basisFun Y (Fin 2)) (Pi.basisFun Y (Fin 2)) ((mkStd Y τ hc).ρ σ) =
-      ((τ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) := by
-  have h : (mkStd Y τ hc).ρ σ = Matrix.toLin' ((τ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y) := by
-    apply LinearMap.ext; intro v; rw [mkStd_ρ_apply]; exact (Matrix.toLin'_apply _ _).symm
-  rw [h, LinearMap.toMatrix_eq_toMatrix', LinearMap.toMatrix'_toLin']
-
 theorem isEquiv_mkStd_of_toMatrix (Y : ProartinianCat 𝒪) (τ : Γℚ →ₜ* GL (Fin 2) Y) (hc : StdCont Y τ)
     (ρY : GaloisRepAdic Y) (bY : Module.Basis (Fin 2) Y ρY.V)
     (hb : ∀ σ, LinearMap.toMatrix bY bY (ρY.ρ σ) = ((τ σ : GL (Fin 2) Y) : Matrix (Fin 2) (Fin 2) Y)) :
@@ -292,11 +177,6 @@ theorem isEquiv_mkStd_of_toMatrix (Y : ProartinianCat 𝒪) (τ : Γℚ →ₜ* 
   simp only [Module.Basis.equivFun_apply]
   rw [← LinearMap.toMatrix_mulVec_repr bY bY (ρY.ρ σ) x]
   rfl
-
-theorem isArtinianTestAlgebra_aux_residue (B : ProartinianCat 𝒪) :
-    Function.Surjective (IsLocalRing.residue B ∘ algebraMap 𝒪 B) := by
-  have h := IsResidueAlgebra.algebraMap_surjective 𝒪 (B : Type)
-  rwa [IsScalarTower.algebraMap_eq 𝒪 B (ResidueField B), ResidueField.algebraMap_eq, RingHom.coe_comp] at h
 
 end GaloisRep.SolAuxRow
 

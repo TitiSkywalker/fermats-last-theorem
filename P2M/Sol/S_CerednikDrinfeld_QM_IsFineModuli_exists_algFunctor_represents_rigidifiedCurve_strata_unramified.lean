@@ -443,17 +443,6 @@ theorem specMap_id (R : Type) [CommRing R] :
     Spec.map (CommRingCat.ofHom (RingHom.id R)) = 𝟙 (Spec (CommRingCat.of R)) := by
   rw [CommRingCat.ofHom_id]; exact Spec.map_id _
 
-theorem exists_eq_specMap {R S : Type} [CommRing R] [CommRing S]
-    (z : Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of R)) :
-    ∃ ψ : R →+* S, Spec.map (CommRingCat.ofHom ψ) = z := by
-  obtain ⟨φ, rfl⟩ := Spec.map_surjective z
-  exact ⟨φ.hom, by rw [CommRingCat.ofHom_hom]⟩
-
-theorem ringHom_eq_of_specMap_eq {R S : Type} [CommRing R] [CommRing S] (φ ψ : R →+* S)
-    (h : Spec.map (CommRingCat.ofHom φ) = Spec.map (CommRingCat.ofHom ψ)) : φ = ψ := by
-  have := congrArg CommRingCat.Hom.hom (Spec.map_injective h)
-  rwa [CommRingCat.hom_ofHom, CommRingCat.hom_ofHom] at this
-
 theorem mk_comp_quotTrivial {T : Type} [CommRing T] {I : Ideal T} (h : I = ⊥) :
     (Ideal.Quotient.mk I).comp ((Ideal.quotEquivOfEq h).trans (RingEquiv.quotientBot T)).toRingHom = RingHom.id _ := by
   apply Ideal.Quotient.ringHom_ext

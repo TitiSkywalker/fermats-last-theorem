@@ -108,10 +108,6 @@ theorem maximalIdeal_mvPowerSeries_fin_two {W : Type u} [CommRing W] [IsLocalRin
 
 variable {W : Type u} [CommRing W]
 
-theorem const_pow (π : W) (w : W) (n : ℕ) : const π (w ^ n) = const π w ^ n := by
-  show mk π (MvPowerSeries.C (w ^ n)) = mk π (MvPowerSeries.C w) ^ n
-  rw [map_pow, map_pow]
-
 theorem maximalIdeal_eq_span [IsLocalRing W] {ϖ : W} (hW : maximalIdeal W = Ideal.span {ϖ})
     (π : W) [IsLocalRing (UVCrossingModel W π)] :
     maximalIdeal (UVCrossingModel W π) = Ideal.span {U π, V π, const π ϖ} := by
@@ -120,14 +116,6 @@ theorem maximalIdeal_eq_span [IsLocalRing W] {ϖ : W} (hW : maximalIdeal W = Ide
   congr 1
   rw [Set.image_insert_eq, Set.image_insert_eq, Set.image_singleton]
   rfl
-
-theorem U_mem_maximalIdeal [IsLocalRing W] (π : W) [IsLocalRing (UVCrossingModel W π)] :
-    U π ∈ maximalIdeal (UVCrossingModel W π) := by
-  rw [← map_maximalIdeal_of_surjective (mk π) (mk_surjective π)]
-  refine Ideal.mem_map_of_mem _ ?_
-  rw [mem_maximalIdeal, mem_nonunits_iff, MvPowerSeries.isUnit_iff_constantCoeff,
-    MvPowerSeries.constantCoeff_X]
-  exact not_isUnit_zero
 
 end PortB3
 

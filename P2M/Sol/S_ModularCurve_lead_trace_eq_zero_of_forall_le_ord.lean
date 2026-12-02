@@ -34,12 +34,6 @@ p2m_export "ModularCurve" "modularFunctionFieldC jWidth charLDegeneracyRoof heck
 namespace LiftIndep
 p2m_open "ModularCurve"
 
-theorem jWidth_le_three {K : Type*} [Field K] [DecidableEq K] (j : K) : jWidth j ≤ 3 := by
-  unfold jWidth; split_ifs <;> omega
-
-theorem one_le_jWidth {K : Type*} [Field K] [DecidableEq K] (j : K) : 1 ≤ jWidth j := by
-  unfold jWidth; split_ifs <;> omega
-
 theorem evalAt_eq_zero_of_pos {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
     {f : F} (hf0 : f ≠ 0) (hpos : 0 < v.ord f) : v.evalAt f = 0 := by
   have hmem : f ∈ v.toValuationSubring := Place.mem_of_ord_nonneg v hf0 hpos.le

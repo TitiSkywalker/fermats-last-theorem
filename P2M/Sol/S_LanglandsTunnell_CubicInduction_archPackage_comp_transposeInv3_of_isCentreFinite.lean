@@ -47,10 +47,6 @@ theorem transposeInv3_one : transposeInv3 (1 : GL (Fin 3) A) = 1 := by
   apply Units.ext
   simp [coe_transposeInv3]
 
-theorem transposeInv3_inv (g : GL (Fin 3) A) : transposeInv3 g⁻¹ = (transposeInv3 g)⁻¹ := by
-  apply Units.ext
-  rw [coe_transposeInv3, inv_inv, coe_inv_transposeInv3]
-
 def iotaHom : GL (Fin 3) A →* GL (Fin 3) A where
   toFun := transposeInv3
   map_one' := transposeInv3_one
@@ -242,9 +238,6 @@ def rho : Matrix (Fin 3) (Fin 3) ℝ →+* Matrix (Fin 3) (Fin 3) (InfiniteAdele
 
 def psi : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ) →+* Matrix (Fin 3) (Fin 3) ℝ :=
   (StandardKernel.realCoord.comp (AdelicLevel.adeleArch (𝓞 ℚ) ℚ)).mapMatrix
-
-theorem archRealMat3_eq (e : Matrix (Fin 3) (Fin 3) ℝ) :
-    WhittakerBlock.archRealMat3 e = archMatrixInclN (Fin 3) ℚ (rho e) := rfl
 
 theorem psi_archRealMat3 (e : Matrix (Fin 3) (Fin 3) ℝ) : psi (WhittakerBlock.archRealMat3 e) = e := by
   ext i j

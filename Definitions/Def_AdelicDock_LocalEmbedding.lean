@@ -164,9 +164,6 @@ theorem glArch_finEmbed (g : GL (Fin 2) (FiniteAdeleRing R K)) : AdelicLevel.glA
   rw [AdelicLevel.glArch_apply, coe_finEmbed, Units.val_one]
   rfl
 
-theorem finEmbed_injective : Function.Injective (finEmbed R K) := fun g h hgh => by
-  rw [← glFin_finEmbed R K g, ← glFin_finEmbed R K h, hgh]
-
 theorem finEmbed_mem_levelOne_iff {N : Ideal R} (g : GL (Fin 2) (FiniteAdeleRing R K)) :
     finEmbed R K g ∈ AdelicLevel.levelOne R K N ↔ g ∈ AdelicLevel.finiteLevelOne R K N := by
   rw [AdelicLevel.mem_levelOne_iff, glFin_finEmbed]
@@ -275,9 +272,6 @@ theorem glFin_padicToAdelic (k : GL (Fin 2) ℚ_[p]) :
 theorem glArch_padicToAdelic (k : GL (Fin 2) ℚ_[p]) : AdelicLevel.glArch (𝓞 ℚ) ℚ (padicToAdelic p k) = 1 :=
   glArch_finEmbed _ _ _
 
-theorem padicToAdelic_injective : Function.Injective (padicToAdelic p) :=
-  (finEmbed_injective _ _).comp ((localEmbed_injective _ _ _).comp (padicGL_injective p))
-
 theorem padicRingEquiv_coe_mem (x : ℤ_[p]) :
     padicRingEquiv p (x : ℚ_[p]) ∈ (padicPlace p).adicCompletionIntegers ℚ := by
   rw [padicRingEquiv_apply, ← PadicInt.coe_adicCompletionIntegersEquiv_apply]
@@ -305,9 +299,6 @@ def ratLevel (N : ℕ) : Ideal (𝓞 ℚ) := Ideal.span {(N : 𝓞 ℚ)}
 theorem ratLevel_ne_bot {N : ℕ} (hN : N ≠ 0) : ratLevel N ≠ ⊥ := by
   rw [ratLevel, Ne, Ideal.span_singleton_eq_bot]
   exact_mod_cast hN
-
-theorem ratLevel_one : ratLevel 1 = ⊤ := by
-  rw [ratLevel, Nat.cast_one, Ideal.span_singleton_one]
 
 theorem idealBound_ratLevel {N : ℕ} (hN : N ≠ 0) :
     AdelicLevel.idealBound (𝓞 ℚ) (ratLevel N) (padicPlace p) = Valued.v (padicRingEquiv p (N : ℚ_[p])) := by
@@ -359,11 +350,6 @@ theorem padicToAdelic_mem_levelOne {N : ℕ} (hN : N ≠ 0) {n : ℕ} (hn : N.fa
     padicToAdelic p k ∈ AdelicLevel.levelOne (𝓞 ℚ) ℚ (ratLevel N) := by
   rw [padicToAdelic_apply, finEmbed_mem_levelOne_iff, padicToFinAdelic_apply, localEmbed_mem_finiteLevelOne_iff]
   exact padicGL_mem_localLevelOne p hN hn hk
-
-theorem map_padicK1_le_levelOne {N : ℕ} (hN : N ≠ 0) {n : ℕ} (hn : N.factorization p ≤ n) :
-    (LocalNewvector.padicK1 p n).map (padicToAdelic p) ≤ AdelicLevel.levelOne (𝓞 ℚ) ℚ (ratLevel N) := by
-  rintro _ ⟨k, hk, rfl⟩
-  exact padicToAdelic_mem_levelOne p hN hn hk
 
 end Rat
 

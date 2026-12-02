@@ -17,28 +17,6 @@ noncomputable section
 local notation "𝔸f" => FiniteAdeleRing (𝓞 ℚ) ℚ
 local notation "HOS" => HeightOneSpectrum (𝓞 ℚ)
 
-def la_Zhat : Subring 𝔸f where
-  carrier := {a | ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ}
-  mul_mem' := fun {a b} ha hb v => by
-    show (a * b) v ∈ _
-    have : (a * b) v = a v * b v := rfl
-    rw [this]; exact mul_mem (ha v) (hb v)
-  one_mem' := fun v => by
-    have : (1 : 𝔸f) v = 1 := rfl
-    rw [this]; exact one_mem _
-  add_mem' := fun {a b} ha hb v => by
-    have : (a + b) v = a v + b v := rfl
-    rw [this]; exact add_mem (ha v) (hb v)
-  zero_mem' := fun v => by
-    have : (0 : 𝔸f) v = 0 := rfl
-    rw [this]; exact zero_mem _
-  neg_mem' := fun {a} ha v => by
-    have : (-a) v = -(a v) := rfl
-    rw [this]; exact neg_mem (ha v)
-
-theorem la_mem_Zhat_iff (a : 𝔸f) : a ∈ la_Zhat ↔ ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ :=
-  Iff.rfl
-
 section Coord
 
 variable {K : Type*} [Ring K] [Algebra ℚ K]
@@ -120,21 +98,10 @@ section Boxes
 
 variable {K : Type*} [Ring K] [Algebra ℚ K]
 
-theorem la_finiteAdeleBox_eq_closure (Λ : Submodule ℤ K) :
-    Submodule.finiteAdeleBox Λ = AddSubgroup.closure
-      {x : K ⊗[ℚ] 𝔸f | ∃ z ∈ Λ, ∃ s : 𝔸f, s ∈ la_Zhat ∧ x = z ⊗ₜ[ℚ] s} := rfl
-
 theorem la_localBox_eq_closure (Λ : Submodule ℤ K) (v : HOS) :
     Submodule.localBox Λ v = AddSubgroup.closure
       {x : K ⊗[ℚ] v.adicCompletion ℚ | ∃ z ∈ Λ, ∃ s : v.adicCompletion ℚ,
         s ∈ (v.adicCompletionIntegers ℚ).toSubring ∧ x = z ⊗ₜ[ℚ] s} := rfl
-
-theorem la_mem_finiteAdeleBox_iff_coord {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ K)
-    (t : K ⊗[ℚ] 𝔸f) :
-    t ∈ Submodule.finiteAdeleBox (Submodule.span ℤ (Set.range b)) ↔
-      ∀ i, la_coord 𝔸f b i t ∈ la_Zhat := by
-  rw [la_finiteAdeleBox_eq_closure]
-  exact la_mem_closure_iff_coord 𝔸f b la_Zhat t
 
 theorem la_mem_localBox_iff_coord {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ K) (v : HOS)
     (t : K ⊗[ℚ] v.adicCompletion ℚ) :
@@ -142,19 +109,6 @@ theorem la_mem_localBox_iff_coord {ι : Type*} [Fintype ι] (b : Module.Basis ι
       ∀ i, la_coord (v.adicCompletion ℚ) b i t ∈ v.adicCompletionIntegers ℚ := by
   rw [la_localBox_eq_closure]
   exact la_mem_closure_iff_coord (v.adicCompletion ℚ) b (v.adicCompletionIntegers ℚ).toSubring t
-
-theorem la_coord_finiteAdeleEvalAt {ι : Type*} (b : Module.Basis ι ℚ K) (i : ι) (v : HOS)
-    (t : K ⊗[ℚ] 𝔸f) :
-    la_coord (v.adicCompletion ℚ) b i (Submodule.finiteAdeleEvalAt K v t) = (la_coord 𝔸f b i t) v := by
-  induction t using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, map_zero]; rfl
-  | tmul z a =>
-      rw [Submodule.finiteAdeleEvalAt_tmul, la_coord_tmul, la_coord_tmul, Algebra.smul_def,
-        Algebra.smul_def]
-      rfl
-  | add x y hx hy =>
-      rw [map_add, map_add, map_add, hx, hy]
-      rfl
 
 end Boxes
 
@@ -199,11 +153,6 @@ end LaL1c
 section LocalBoxRing
 variable {D : Type*} [Ring D] [Algebra ℚ D]
 
-theorem mq_one_mem_localBox (Λ : Submodule ℤ D) (h1 : (1 : D) ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ)) :
-    (1 : D ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v := by
-  rw [Algebra.TensorProduct.one_def]
-  exact AddSubgroup.subset_closure ⟨1, h1, 1, (v.adicCompletionIntegers ℚ).one_mem, rfl⟩
-
 theorem mq_gen_mul_mem_localBox (Λ : Submodule ℤ D)
     (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ) (v : HeightOneSpectrum (𝓞 ℚ))
     {z : D} (hz : z ∈ Λ) {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
@@ -246,20 +195,6 @@ end LocalBoxRing
 section PhiLin
 
 variable {a b : ℚ} {F : Type*} [Field F] [Algebra ℚ F]
-
-theorem mq_phi_tmul (φ : ℍ[ℚ, a, b] ⊗[ℚ] F ≃+* Matrix (Fin 2) (Fin 2) F)
-    (hφ : ∀ r : F, φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) = r • (1 : Matrix (Fin 2) (Fin 2) F))
-    (x : ℍ[ℚ, a, b]) (r : F) :
-    φ (x ⊗ₜ[ℚ] r) = r • φ (x ⊗ₜ[ℚ] (1 : F)) := by
-  have : x ⊗ₜ[ℚ] r = (x ⊗ₜ[ℚ] (1 : F)) * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  rw [this, map_mul, hφ, Matrix.mul_smul, Matrix.mul_one]
-
-theorem mq_phi_smul_tmul_one (φ : ℍ[ℚ, a, b] ⊗[ℚ] F ≃+* Matrix (Fin 2) (Fin 2) F)
-    (hφ : ∀ r : F, φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) = r • (1 : Matrix (Fin 2) (Fin 2) F))
-    (q : ℚ) (x : ℍ[ℚ, a, b]) :
-    φ ((q • x) ⊗ₜ[ℚ] (1 : F)) = algebraMap ℚ F q • φ (x ⊗ₜ[ℚ] (1 : F)) := by
-  rw [TensorProduct.smul_tmul, Algebra.smul_def, mul_one, mq_phi_tmul φ hφ]
 
 end PhiLin
 
@@ -485,14 +420,6 @@ set_option synthInstance.maxHeartbeats 800000
 
 variable {a b : ℚ}
 
-theorem w_rat_smul_eq_one_tmul_mul {S : Type*} [CommRing S] [Algebra ℚ S] (q : ℚ) (x : ℍ[ℚ, a, b] ⊗[ℚ] S) :
-    q • x = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] (algebraMap ℚ S q)) * x := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [smul_zero, mul_zero]
-  | tmul z s =>
-    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul, ← Algebra.smul_def, TensorProduct.smul_tmul', TensorProduct.smul_tmul]
-  | add x y hx hy => rw [smul_add, mul_add, hx, hy]
-
 theorem w_coord_one_tmul_mul {S : Type*} [CommRing S] [Algebra ℚ S] {ι : Type*} (bM : Module.Basis ι ℚ ℍ[ℚ, a, b])
     (i : ι) (s : S) (x : ℍ[ℚ, a, b] ⊗[ℚ] S) :
     la_coord S bM i (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] s) * x) = s * la_coord S bM i x := by
@@ -514,10 +441,6 @@ def cj (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) : Matrix (Fin 2) (Fin 
 theorem cj_apply (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
     cj v φ h x = ((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) * φ x *
       (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) := rfl
-
-theorem h_mul_hinv : (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) *
-    ((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = 1 :=
-  Units.mul_inv h
 
 theorem hinv_mul_h : ((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) *
     (h : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) = 1 :=
@@ -561,9 +484,6 @@ def Osub : Subring (ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) where
   zero_mem' := fun i j => by rw [cj_zero, Matrix.zero_apply]; exact zero_mem _
   neg_mem' := fun {x} hx i j => by rw [cj_neg, Matrix.neg_apply]; exact neg_mem (hx i j)
 
-theorem mem_Osub_iff (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
-    x ∈ Osub v φ h ↔ ∀ i j, cj v φ h x i j ∈ v.adicCompletionIntegers ℚ := Iff.rfl
-
 include hφ in
 theorem Osub_smul_mem {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ)
     {x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ} (hx : x ∈ Osub v φ h) :
@@ -580,10 +500,6 @@ def LambdaPrime (Λ : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a, 
     fun w hw => by rw [TensorProduct.add_tmul]; exact add_mem (hx.2 w hw) (hy.2 w hw)⟩
   smul_mem' := fun n x hx => ⟨by rw [← TensorProduct.smul_tmul']; exact zsmul_mem hx.1 n,
     fun w hw => by rw [← TensorProduct.smul_tmul']; exact AddSubgroup.zsmul_mem _ (hx.2 w hw) n⟩
-
-theorem mem_LambdaPrime_iff (Λ : Submodule ℤ ℍ[ℚ, a, b]) (z : ℍ[ℚ, a, b]) :
-    z ∈ LambdaPrime v φ h Λ ↔ z ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ) ∈ Osub v φ h ∧
-      ∀ w : HOS, w ≠ v → z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w := Iff.rfl
 
 theorem tmul_one_mem_localBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ, a, b]} (hz : z ∈ Λ) (w : HOS) :
     z ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ) ∈ Submodule.localBox Λ w :=

@@ -47,23 +47,6 @@ open AlgebraicCurve
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra F F'] [Module.Finite F F']
 
-theorem ord_norm_sub_eq (v : Place K F) (Q : Polynomial v.toValuationSubring) {x : F'}
-    (hQ : Q.map (algebraMap v.toValuationSubring F) = minpoly F x)
-    (hdeg : (minpoly F x).natDegree = Module.finrank F F') (b : v.toValuationSubring) :
-    v.ord (Algebra.norm F (x - algebraMap F F' (b : F))) = v.ord ((Q.eval b : v.toValuationSubring) : F) := by
-  have h1 : x - algebraMap F F' (b : F) = -(algebraMap F F' (b : F) - x) := (neg_sub _ _).symm
-  have h2 : Algebra.norm F (-(algebraMap F F' (b : F) - x))
-      = (-1) ^ Module.finrank F F' * Algebra.norm F (algebraMap F F' (b : F) - x) := by
-    have hneg1 : (-1 : F') = algebraMap F F' (-1) := by simp
-    rw [neg_eq_neg_one_mul, map_mul, hneg1, Algebra.norm_algebraMap]
-  have h3 : ((Q.eval b : v.toValuationSubring) : F) = (minpoly F x).eval (b : F) := by
-    rw [← hQ, eval_map]
-    exact (eval₂_at_apply (algebraMap v.toValuationSubring F) b).symm
-  rw [h1, h2, norm_algebraMap_sub x hdeg, h3]
-  rcases neg_one_pow_eq_or F (Module.finrank F F') with h | h
-  · rw [h, one_mul]
-  · rw [h, neg_one_mul, Place.ord_neg]
-
 end Ord
 
 end S09NR

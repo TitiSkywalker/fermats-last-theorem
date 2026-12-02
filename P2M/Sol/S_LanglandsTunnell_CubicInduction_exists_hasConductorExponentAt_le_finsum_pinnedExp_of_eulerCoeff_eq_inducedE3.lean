@@ -55,17 +55,6 @@ section LocalTriv
 
 variable (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
 
-theorem valued_coe_units_ne_zero (x : (v.adicCompletion F)ˣ) : Valued.v (x : v.adicCompletion F) ≠ 0 :=
-  Valuation.ne_zero_of_unit Valued.v x
-
-theorem mem_integers_and_inv_mem_of_valued_eq_one (u : (v.adicCompletion F)ˣ)
-    (hu : Valued.v (u : v.adicCompletion F) = 1) :
-    (u : v.adicCompletion F) ∈ v.adicCompletionIntegers F ∧
-      ((u⁻¹ : (v.adicCompletion F)ˣ) : v.adicCompletion F) ∈ v.adicCompletionIntegers F := by
-  refine ⟨?_, ?_⟩
-  · rw [HeightOneSpectrum.mem_adicCompletionIntegers, hu]
-  · rw [HeightOneSpectrum.mem_adicCompletionIntegers, Units.val_inv_eq_inv_val, map_inv₀, hu, inv_one]
-
 theorem valued_eq_one_of_mem_integers_of_inv_mem (u : (v.adicCompletion F)ˣ)
     (h₁ : (u : v.adicCompletion F) ∈ v.adicCompletionIntegers F)
     (h₂ : ((u⁻¹ : (v.adicCompletion F)ˣ) : v.adicCompletion F) ∈ v.adicCompletionIntegers F) :

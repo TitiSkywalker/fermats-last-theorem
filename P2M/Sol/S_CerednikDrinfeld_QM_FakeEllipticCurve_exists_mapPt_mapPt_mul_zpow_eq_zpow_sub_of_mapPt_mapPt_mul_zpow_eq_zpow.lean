@@ -14,22 +14,6 @@ noncomputable section
 
 namespace U1_8
 
-theorem exists_shift (t n : ℤ) (htn : t ^ 2 < 4 * n) :
-    ∃ k : ℤ, 0 < k * k - t * k + n ∧ ¬ IsSquare (k * k - t * k + n) ∧ (t - 2 * k) ^ 2 < 4 * (k * k - t * k + n) := by
-  set D : ℤ := 4 * n - t ^ 2 with hD
-  have hD0 : 0 < D := by omega
-  refine ⟨D + |t|, ?_, ?_, ?_⟩
-  · nlinarith [abs_nonneg t, sq_abs t, sq_nonneg (2 * (D + |t|) - t)]
-  · rintro ⟨s, hs⟩
-    set m : ℤ := 2 * (D + |t|) - t with hm
-    have hmD : D < m := by
-      have := abs_nonneg t; have := le_abs_self t; have := neg_abs_le t; omega
-    have h4 : 4 * (s * s) = m * m + D := by rw [← hs, hm, hD]; ring
-    rcases le_or_gt (2 * |s|) m with h | h
-    · nlinarith [sq_abs s, abs_nonneg s]
-    · nlinarith [sq_abs s, abs_nonneg s]
-  · nlinarith [abs_nonneg t, sq_abs t]
-
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
 
 def idPt (f : A ⟶ Spec (CommRingCat.of R)) : SchemeHomOver f f := ⟨𝟙 A, Category.id_comp f⟩
@@ -65,10 +49,6 @@ def ptHom (L : RelativeGroupLaw R f) (hc : L.IsCommutative) (φ : A ⟶ A) (hφ 
     SchemeHomOver s f →* SchemeHomOver s f :=
   letI := L.pointCommGroup hc s
   MonoidHom.mk' (mapPt φ hφ) (fun P Q => hadd s P Q)
-
-theorem norm2 {G : Type u} [CommGroup G] (X Y : G) (a b c d : ℤ) :
-    (X ^ a * Y ^ b) * (X ^ c * Y ^ d) = X ^ (a + c) * Y ^ (b + d) := by
-  rw [mul_mul_mul_comm, ← zpow_add, ← zpow_add]
 
 theorem mul_zpow_nf {G : Type u} [CommGroup G] (X Y : G) (b m : ℤ) :
     (X * Y ^ b) ^ m = X ^ m * Y ^ (b * m) := by

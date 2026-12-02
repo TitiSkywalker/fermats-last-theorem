@@ -180,17 +180,6 @@ theorem det_unipotentGL2 (x : p.adicCompletion ℚ) :
   rw [Matrix.GeneralLinearGroup.val_det_apply, unipotentGL2_coe, Matrix.det_fin_two_of]
   simp
 
-theorem continuous_modulus_det :
-    Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-      ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ) := by
-  have : (fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-      ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ) : ℂ)) =
-      fun g : GL (Fin 2) (p.adicCompletion ℚ) => (((‖(g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)).det‖ : ℝ)) : ℂ) := by
-    funext g
-    rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
-  rw [this]
-  exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
-
 theorem continuous_modulus_det_real :
     Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
       ((modulus ((Matrix.GeneralLinearGroup.det g : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ) : ℝ)) := by

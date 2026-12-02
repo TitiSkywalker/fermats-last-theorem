@@ -52,10 +52,6 @@ theorem eq_of_pl_eq {w w' : HeightOneSpectrum (𝓞 ℚ)} (h : pl w = pl w') : w
 theorem exists_pl_eq (p : ℕ) (hp : p.Prime) : ∃ w : HeightOneSpectrum (𝓞 ℚ), pl w = p :=
   ⟨(Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨p, hp⟩, by rw [pl, Equiv.apply_symm_apply]⟩
 
-theorem natCast_notMem_of_prime_mem {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
-    (hqw : (q : 𝓞 ℚ) ∈ w.asIdeal) : (p : 𝓞 ℚ) ∉ w.asIdeal := fun hpw =>
-  hpq ((pl_eq_of_prime_mem w hp hpw).symm.trans (pl_eq_of_prime_mem w hq hqw))
-
 theorem valued_algebraMap (q : ℚ) : Valued.v (algebraMap ℚ (Kv w) q) = w.valuation ℚ q := by
   rw [HeightOneSpectrum.algebraMap_adicCompletion]
   exact HeightOneSpectrum.valuedAdicCompletion_eq_valuation' w q

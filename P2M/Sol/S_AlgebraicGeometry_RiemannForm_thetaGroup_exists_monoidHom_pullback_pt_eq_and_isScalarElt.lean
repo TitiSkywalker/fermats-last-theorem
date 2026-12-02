@@ -231,9 +231,6 @@ def plAut (e : A ≅ A) (a : Aut (modulePair (A := B) M)) (h : e.hom ≫ φ = φ
     · exact e.inv_hom_id
     · simp only [Category.assoc, pl_sq, pl_sq_assoc, Iso.inv_hom_id, Category.comp_id, Category.id_comp]
 
-theorem plAut_hom (e : A ≅ A) (a : Aut (modulePair (A := B) M)) (h : e.hom ≫ φ = φ ≫ a.hom.base)
-    (h' : e.inv ≫ φ = φ ≫ a.inv.base) : (plAut φ M e a h h').hom = pl φ M e.hom a.hom h := rfl
-
 def rd {X : Scheme.{0}} (N : X.Modules) (u : modulePair (A := X) N ⟶ modulePair (A := X) N) (h : u.base = 𝟙 X) :
     N ⟶ N :=
   u.fiber ≫ (Scheme.Modules.pullbackCongr h).hom.app N ≫ (Scheme.Modules.pullbackId X).hom.app N
@@ -314,11 +311,6 @@ def psi (p : H f g L hc LB hcB φpt M) : thetaGroup f L hc ((Scheme.Modules.pull
       (base_intertwine f g L hc LB hcB φ hφ hφhom φpt hφpt M p.1.1 p.1.2 p.2)
       (base_intertwine_inv f g L hc LB hcB φ hφ hφhom φpt hφpt M p.1.1 p.1.2 p.2),
     p.1.2), rfl⟩
-
-theorem psi_hom (p : H f g L hc LB hcB φpt M) :
-    (psi f g L hc LB hcB φ hφ hφhom φpt hφpt M p).1.1.hom =
-      pl φ M (translation f L (RelativeGroupLaw.AlgPoints.toPoint (Multiplicative.toAdd p.1.2))) p.1.1.1.1.hom
-        (base_intertwine f g L hc LB hcB φ hφ hφhom φpt hφpt M p.1.1 p.1.2 p.2) := rfl
 
 theorem psi_mul (p q : H f g L hc LB hcB φpt M) :
     psi f g L hc LB hcB φ hφ hφhom φpt hφpt M (p * q) =

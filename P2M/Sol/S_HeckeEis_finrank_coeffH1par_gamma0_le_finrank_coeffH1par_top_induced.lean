@@ -85,10 +85,6 @@ theorem tr_mul (g h : SL(2, ℤ)) (x : X0 N) : tr (g * h) x = tr g x * tr h (g�
 theorem out_mul_tr (g : SL(2, ℤ)) (x : X0 N) : x.out * ((tr g x : ↥(Γ0 N)) : SL(2, ℤ)) = g * (g⁻¹ • x).out := by
   rw [coe_tr, mul_inv_cancel_left]
 
-theorem tr_one (x : X0 N) : tr 1 x = 1 := by
-  apply Subtype.ext
-  simp
-
 end Cosets
 
 section Shapiro

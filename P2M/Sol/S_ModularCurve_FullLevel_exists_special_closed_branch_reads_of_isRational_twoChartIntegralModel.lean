@@ -40,14 +40,6 @@ theorem inv_mem_of_isUnit {O : ValuationSubring F} {f : F} (hf : f ∈ O) (hu : 
   have h2 : ((u⁻¹ : (↥O)ˣ) : ↥O).1 = f⁻¹ := eq_inv_of_mul_eq_one_left h1
   exact h2 ▸ ((u⁻¹ : (↥O)ˣ) : ↥O).2
 
-theorem mem_maximalIdeal_inv_of_not_mem {O : ValuationSubring F} {f : F} (hf : f ∉ O) :
-    ∃ hfi : f⁻¹ ∈ O, (⟨f⁻¹, hfi⟩ : ↥O) ∈ maximalIdeal ↥O := by
-  have hfi : f⁻¹ ∈ O := (O.mem_or_inv_mem f).resolve_left hf
-  refine ⟨hfi, ?_⟩
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  exact hf (inv_inv f ▸ inv_mem_of_isUnit hfi hu)
-
 theorem ne_zero_of_isUnit_mk {O : ValuationSubring F} {f : F} (hf : f ∈ O) (hu : IsUnit (⟨f, hf⟩ : ↥O)) : f ≠ 0 := by
   rintro rfl
   exact not_isUnit_zero ((show (⟨(0 : F), hf⟩ : ↥O) = 0 from rfl) ▸ hu)
@@ -79,18 +71,6 @@ theorem ev_eq_zero_iff (P : Place K F) (hP : P.IsRational) (f : ↥P.toValuation
   change (resEquiv P hP).symm _ = 0 ↔ _
   rw [map_eq_zero_iff _ (resEquiv P hP).symm.injective]
 
-theorem evalAt_mul (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f * g) = P.evalAt f * P.evalAt g := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f * g) (mul_mem hf hg), ← map_mul]; rfl
-
-theorem evalAt_add (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
-    P.evalAt (f + g) = P.evalAt f + P.evalAt g := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f + g) (add_mem hf hg), ← map_add]; rfl
-
-theorem evalAt_neg (P : Place K F) (hP : P.IsRational) {f : F} (hf : f ∈ P.toValuationSubring) :
-    P.evalAt (-f) = -P.evalAt f := by
-  rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP (-f) (neg_mem hf), ← map_neg]; rfl
-
 theorem evalAt_sub (P : Place K F) (hP : P.IsRational) {f g : F} (hf : f ∈ P.toValuationSubring) (hg : g ∈ P.toValuationSubring) :
     P.evalAt (f - g) = P.evalAt f - P.evalAt g := by
   rw [← ev_eq_evalAt P hP f hf, ← ev_eq_evalAt P hP g hg, ← ev_eq_evalAt P hP (f - g) (sub_mem hf hg), ← map_sub]; rfl
@@ -100,90 +80,6 @@ theorem evalAt_eq_zero_iff (P : Place K F) (hP : P.IsRational) {f : F} (hf : f �
   rw [← ev_eq_evalAt P hP f hf, ev_eq_zero_iff]
 
 variable (P : Place K F) (hP : P.IsRational) (A : ValuationSubring K)
-
-noncomputable def compVal : ValuationSubring F where
-  carrier := {f | f ∈ P.toValuationSubring ∧ P.evalAt f ∈ A}
-  mul_mem' := by
-    rintro f g ⟨hf, hfA⟩ ⟨hg, hgA⟩
-    exact ⟨mul_mem hf hg, by rw [evalAt_mul P hP hf hg]; exact mul_mem hfA hgA⟩
-  one_mem' := ⟨one_mem _, by rw [Place.evalAt_one]; exact one_mem _⟩
-  add_mem' := by
-    rintro f g ⟨hf, hfA⟩ ⟨hg, hgA⟩
-    exact ⟨add_mem hf hg, by rw [evalAt_add P hP hf hg]; exact add_mem hfA hgA⟩
-  zero_mem' := ⟨zero_mem _, by
-    have : P.evalAt (0 : F) = 0 := by
-      rw [← ev_eq_evalAt P hP 0 (zero_mem _)]
-      exact (ev_eq_zero_iff P hP _).mpr (by
-        have : (⟨(0 : F), zero_mem _⟩ : ↥P.toValuationSubring) = 0 := rfl
-        rw [this]; exact (maximalIdeal ↥P.toValuationSubring).zero_mem)
-    rw [this]; exact zero_mem _⟩
-  neg_mem' := by
-    rintro f ⟨hf, hfA⟩
-    exact ⟨neg_mem hf, by rw [evalAt_neg P hP hf]; exact neg_mem hfA⟩
-  mem_or_inv_mem' := by
-    intro f
-    by_cases hf : f ∈ P.toValuationSubring
-    · by_cases hfm : (⟨f, hf⟩ : ↥P.toValuationSubring) ∈ maximalIdeal ↥P.toValuationSubring
-      · left
-        exact ⟨hf, by rw [(evalAt_eq_zero_iff P hP hf).mpr hfm]; exact zero_mem _⟩
-      · have hfu : IsUnit (⟨f, hf⟩ : ↥P.toValuationSubring) := by
-          rwa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at hfm
-        have hfi : f⁻¹ ∈ P.toValuationSubring := inv_mem_of_isUnit hf hfu
-        have hf0 : f ≠ 0 := ne_zero_of_isUnit_mk hf hfu
-        have hprod : P.evalAt f * P.evalAt f⁻¹ = 1 := by
-          rw [← evalAt_mul P hP hf hfi, mul_inv_cancel₀ hf0, Place.evalAt_one]
-        rcases A.mem_or_inv_mem (P.evalAt f) with hA | hA
-        · left; exact ⟨hf, hA⟩
-        · right
-          refine ⟨hfi, ?_⟩
-          rw [eq_inv_of_mul_eq_one_right hprod]
-          exact hA
-    · right
-      obtain ⟨hfi, hm⟩ := mem_maximalIdeal_inv_of_not_mem hf
-      exact ⟨hfi, by rw [(evalAt_eq_zero_iff P hP hfi).mpr hm]; exact zero_mem _⟩
-
-theorem mem_compVal_iff {f : F} : f ∈ compVal P hP A ↔ f ∈ P.toValuationSubring ∧ P.evalAt f ∈ A :=
-  ⟨fun h => h, fun h => h⟩
-
-theorem algebraMap_mem_compVal {a : K} (ha : a ∈ A) : algebraMap K F a ∈ compVal P hP A :=
-  ⟨P.algebraMap_mem' a, by rw [evalAt_algebraMap P hP]; exact ha⟩
-
-theorem isUnit_compVal_iff (f : F) (hf : f ∈ compVal P hP A) :
-    IsUnit (⟨f, hf⟩ : ↥(compVal P hP A)) ↔ IsUnit (⟨P.evalAt f, hf.2⟩ : ↥A) := by
-  constructor
-  · intro hu
-    have hfi : f⁻¹ ∈ compVal P hP A := inv_mem_of_isUnit hf hu
-    have hf0 : f ≠ 0 := ne_zero_of_isUnit_mk hf hu
-    have hprod : P.evalAt f * P.evalAt f⁻¹ = 1 := by
-      rw [← evalAt_mul P hP hf.1 hfi.1, mul_inv_cancel₀ hf0, Place.evalAt_one]
-    exact isUnit_iff_exists_inv.mpr ⟨⟨P.evalAt f⁻¹, hfi.2⟩, Subtype.ext hprod⟩
-  · intro hu
-    have hne : P.evalAt f ≠ 0 := ne_zero_of_isUnit_mk hf.2 hu
-    have hfm : (⟨f, hf.1⟩ : ↥P.toValuationSubring) ∉ maximalIdeal ↥P.toValuationSubring :=
-      fun h => hne ((evalAt_eq_zero_iff P hP hf.1).mpr h)
-    have hfu : IsUnit (⟨f, hf.1⟩ : ↥P.toValuationSubring) := by
-      rwa [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, not_not] at hfm
-    have hfiP : f⁻¹ ∈ P.toValuationSubring := inv_mem_of_isUnit hf.1 hfu
-    have hf0 : f ≠ 0 := ne_zero_of_isUnit_mk hf.1 hfu
-    have hprod : P.evalAt f * P.evalAt f⁻¹ = 1 := by
-      rw [← evalAt_mul P hP hf.1 hfiP, mul_inv_cancel₀ hf0, Place.evalAt_one]
-    have hfiA : P.evalAt f⁻¹ ∈ A := by
-      rw [eq_inv_of_mul_eq_one_right hprod]
-      exact inv_mem_of_isUnit _ hu
-    exact isUnit_iff_exists_inv.mpr ⟨⟨f⁻¹, hfiP, hfiA⟩, Subtype.ext (mul_inv_cancel₀ hf0)⟩
-
-theorem coe_mem_nonunits_compVal_iff (f : F) (hf : f ∈ compVal P hP A) :
-    f ∈ (compVal P hP A).nonunits ↔ P.evalAt f ∈ A.nonunits := by
-  have h1 : f ∈ (compVal P hP A).nonunits ↔ (⟨f, hf⟩ : ↥(compVal P hP A)) ∈ maximalIdeal _ :=
-    ValuationSubring.coe_mem_nonunits_iff (a := (⟨f, hf⟩ : ↥(compVal P hP A)))
-  have h2 : P.evalAt f ∈ A.nonunits ↔ (⟨P.evalAt f, hf.2⟩ : ↥A) ∈ maximalIdeal _ :=
-    ValuationSubring.coe_mem_nonunits_iff (a := (⟨P.evalAt f, hf.2⟩ : ↥A))
-  rw [h1, h2, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff, isUnit_compVal_iff, ← mem_nonunits_iff,
-    ← IsLocalRing.mem_maximalIdeal]
-
-theorem valuation_evalAt_lt_one_iff (f : F) (hf : f ∈ compVal P hP A) :
-    A.valuation (P.evalAt f) < 1 ↔ f ∈ (compVal P hP A).nonunits := by
-  rw [coe_mem_nonunits_compVal_iff P hP A f hf, ValuationSubring.mem_nonunits_iff]
 
 end CompositeValuation
 

@@ -429,10 +429,6 @@ noncomputable def equivW (hgen : ∀ P : Point A n h, P.I = Ideal.span {p | p �
     apply Subtype.ext
     exact grOf_eq_of_I_eq h A _ _ (hpers N.1 N.2).choose_spec
 
-theorem equivW_apply (hgen : ∀ P : Point A n h, P.I = Ideal.span {p | p ∈ P.I ∧ p.IsHomogeneous m})
-    (hpers : ∀ N : FG R₀ n m h A, W h A N → ∃ P : Point A n h, P.I = idealOf A N.toSubmodule) (P : Point A n h) :
-    (equivW R₀ m h A hgen hpers P).1 = grOf R₀ m h A P := rfl
-
 end Points
 
 end HilbRepGotz

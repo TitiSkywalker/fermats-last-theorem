@@ -35,44 +35,10 @@ theorem zsmul_right_cancel {n : ℤ} (hn : n ≠ 0) {x y : ℍ[ℚ, a, b]} (h : 
   rw [zsmul_eq_ratCast_smul, zsmul_eq_ratCast_smul] at h
   exact smul_right_injective ℍ[ℚ, a, b] (Int.cast_ne_zero.mpr hn) h
 
-def nsub (n : ℕ) (X : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, a, b] :=
-  X.map ((n : ℤ) • (LinearMap.id : ℍ[ℚ, a, b] →ₗ[ℤ] ℍ[ℚ, a, b]))
-
-theorem mem_nsub {n : ℕ} {X : Submodule ℤ ℍ[ℚ, a, b]} {x : ℍ[ℚ, a, b]} :
-    x ∈ nsub n X ↔ ∃ y ∈ X, (n : ℤ) • y = x := by
-  simp [nsub, Submodule.mem_map]
-
-theorem nsub_mono {n : ℕ} {X Y : Submodule ℤ ℍ[ℚ, a, b]} (h : X ≤ Y) : nsub n X ≤ nsub n Y :=
-  Submodule.map_mono h
-
-theorem span_image_eq_nsub (n : ℕ) (X : Submodule ℤ ℍ[ℚ, a, b]) :
-    Submodule.span ℤ ((fun y : ℍ[ℚ, a, b] => (n : ℤ) • y) '' (X : Set ℍ[ℚ, a, b])) = nsub n X := by
-  have : (fun y : ℍ[ℚ, a, b] => (n : ℤ) • y) = ⇑((n : ℤ) • (LinearMap.id : ℍ[ℚ, a, b] →ₗ[ℤ] ℍ[ℚ, a, b])) := by
-    funext y; simp
-  rw [this, ← Submodule.map_span, Submodule.span_eq]; rfl
-
-theorem relIndex_nsub_self {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : IsOrder X) (n : ℕ) (hn : 0 < n) :
-    (nsub n X).toAddSubgroup.relIndex X.toAddSubgroup = n ^ 4 := by
-  rw [← span_image_eq_nsub]; exact hX.relIndex_span_smul_eq_pow_four n hn
-
-theorem relIndex_nsub_nsub {n : ℕ} (hn : n ≠ 0) (X Y : Submodule ℤ ℍ[ℚ, a, b]) :
-    (nsub n X).toAddSubgroup.relIndex (nsub n Y).toAddSubgroup = X.toAddSubgroup.relIndex Y.toAddSubgroup := by
-  simp only [nsub, Submodule.map_toAddSubgroup]
-  refine AddSubgroup.relIndex_map_map_of_injective _ _ ?_
-  intro x y hxy
-  have : (n : ℤ) • x = (n : ℤ) • y := by simpa using hxy
-  exact zsmul_right_cancel (Int.natCast_ne_zero.mpr hn) this
-
 theorem not_dvd_of_squarefree {N p m : ℕ} (hN : Squarefree N) (hp : p.Prime) (h : N = p * m) : ¬ p ∣ m := by
   rintro ⟨k, rfl⟩
   have : p * p ∣ N := ⟨k, by rw [h]; ring⟩
   exact hp.not_isUnit (hN p this)
-
-theorem nrd_mul' (x y : ℍ[ℚ, a, b]) : nrd (x * y) = nrd x * nrd y := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  obtain ⟨y₀, y₁, y₂, y₃⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, nrd_mk]
-  ring
 
 theorem intCast_eq_zsmul_one (t : ℤ) : (((t : ℤ) : ℚ) : ℍ[ℚ, a, b]) = t • (1 : ℍ[ℚ, a, b]) := by
   rw [← Int.cast_smul_eq_zsmul ℚ, ← coe_mul_eq_smul, mul_one]

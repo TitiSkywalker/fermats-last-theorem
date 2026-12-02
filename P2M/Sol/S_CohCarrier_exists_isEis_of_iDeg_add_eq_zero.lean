@@ -329,9 +329,6 @@ def IsUnitsChar (M : ℕ) {K : Subgroup ↥(Gamma0 N)} (φ : Additive ↥K →+ 
     ((((γ : ↥(Gamma0 N)) : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) = ((((δ : ↥(Gamma0 N)) : SL(2, ℤ)) 1 1 : ℤ) : ZMod M) →
     φ (Additive.ofMul γ) = φ (Additive.ofMul δ)
 
-def IsUnitsChar0 (φ : Additive ↥(Gamma0 N) →+ A) : Prop :=
-  ∀ γ δ : ↥(Gamma0 N), Gamma0Map N γ = Gamma0Map N δ → φ (Additive.ofMul γ) = φ (Additive.ofMul δ)
-
 def InvariantCharExtends : Prop :=
   ∀ u : Additive ↥(GPrin N q) →+ A,
     (∀ (g : ↥(Gamma0 N)) (k : ↥(GPrin N q)),
@@ -856,22 +853,6 @@ theorem invariantCharExtends_of_SL2 (N q : ℕ) (hq : q.Prime) (hqN : ¬ q ∣ N
     (IharaSolH25.SchurBridge.isPerfectGroup_of_mulEquiv e hperf)
     (IharaSolH25.SchurBridge.stemExtensionsTrivial_of_mulEquiv e hstem) u hu
 
-theorem glue_mod_unitsChar_of_SL2 (N q : ℕ) (hq : q.Prime) (hqN : ¬ q ∣ N) (A : Type) [AddCommGroup A]
-    (hA : ∀ a : A, q • a = 0 → a = 0)
-    (hperf : IharaSolH25.SchurBridge.IsPerfectGroup (Matrix.SpecialLinearGroup (Fin 2) (ZMod q)))
-    (hstem : Ihara.HasTrivialSchurMultiplier (Matrix.SpecialLinearGroup (Fin 2) (ZMod q)))
-    (x : Additive ↥(GLow N q) →+ A) (y : Additive ↥(GUp N q) →+ A)
-    (hagree : ∀ k : ↥(GPrin N q),
-      x (Additive.ofMul (Subgroup.inclusion
-        (GPrin_le_GLow N q ((Nat.Prime.coprime_iff_not_dvd hq).mpr hqN).symm) k)) =
-        y (Additive.ofMul (Subgroup.inclusion (GPrin_le_GUp N q) k))) :
-    ∃ x' : Additive ↥(Gamma0 N) →+ A,
-      IsUnitsChar N A (N * q) (x - x'.comp (GLow N q).subtype.toAdditive) ∧
-      (∀ k : ↥(GPrin N q),
-        (y - x'.comp (GUp N q).subtype.toAdditive)
-          (Additive.ofMul (Subgroup.inclusion (GPrin_le_GUp N q) k)) = 0) :=
-  glue_mod_unitsChar N q A hq hqN hA (invariantCharExtends_of_SL2 N q hq hqN A hperf hstem) x y hagree
-
 end IharaSolH25.Q2Step
 p2m_reactivate "P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero.IharaSolH25 P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero.IharaSolH25.Q2Step"
 p2m_reactivate "P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero.IharaSolH25 P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero.IharaSolH25.Q2Step"
@@ -1027,34 +1008,8 @@ theorem Gamma0_mul_le : Gamma0 (N * q) ≤ Gamma0 N := by
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hA ⊢
   exact dvd_trans (Int.natCast_dvd_natCast.mpr (dvd_mul_right N q)) hA
 
-noncomputable def gLowEquiv : ↥(GLow N q) ≃* ↥(Gamma0 (N * q)) :=
-  Subgroup.subgroupOfEquivOfLe (Gamma0_mul_le N q)
-
-theorem gLowEquiv_coe (γ : ↥(GLow N q)) :
-    ((gLowEquiv N q γ : ↥(Gamma0 (N * q))) : SL(2, ℤ)) = ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) := rfl
-
 def gamma0EquivGammaHTop (M : ℕ) : ↥(Gamma0 M) ≃* ↥(CohCarrier.GammaH M ⊤) :=
   MulEquiv.subgroupCongr (CohCarrier.GammaH_top (M := M)).symm
-
-theorem gamma0EquivGammaHTop_coe (M : ℕ) (γ : ↥(Gamma0 M)) :
-    ((gamma0EquivGammaHTop M γ : ↥(CohCarrier.GammaH M ⊤)) : SL(2, ℤ)) = (γ : SL(2, ℤ)) := rfl
-
-theorem mem_Gamma0Upper_iff (A : SL(2, ℤ)) :
-    A ∈ IharaSolH25.Q2Step.Gamma0Upper q ↔ A ∈ CohCarrier.Gamma0Upper q := by
-  rw [CohCarrier.mem_Gamma0Upper]; rfl
-
-def gUpEquiv : ↥(GUp N q) ≃* ↥(CohCarrier.GammaHUpper N ⊤ q) where
-  toFun δ := ⟨gamma0EquivGammaHTop N (δ : ↥(Gamma0 N)),
-    Subgroup.mem_subgroupOf.mpr ((mem_Gamma0Upper_iff q _).mp (Subgroup.mem_subgroupOf.mp δ.2))⟩
-  invFun γ := ⟨(gamma0EquivGammaHTop N).symm (γ : ↥(CohCarrier.GammaH N ⊤)),
-    Subgroup.mem_subgroupOf.mpr ((mem_Gamma0Upper_iff q _).mpr (Subgroup.mem_subgroupOf.mp γ.2))⟩
-  left_inv δ := by apply Subtype.ext; apply Subtype.ext; rfl
-  right_inv γ := by apply Subtype.ext; apply Subtype.ext; rfl
-  map_mul' a b := by apply Subtype.ext; apply Subtype.ext; rfl
-
-theorem gUpEquiv_coe (δ : ↥(GUp N q)) :
-    (((gUpEquiv N q δ : ↥(CohCarrier.GammaHUpper N ⊤ q)) : ↥(CohCarrier.GammaH N ⊤)) : SL(2, ℤ)) =
-      ((δ : ↥(Gamma0 N)) : SL(2, ℤ)) := rfl
 
 theorem dvd_c_of_GLow (γ : ↥(GLow N q)) : (q : ℤ) ∣ ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) 1 0 := by
   have h : ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) ∈ Gamma0 (N * q) := Subgroup.mem_subgroupOf.mp γ.2
@@ -1082,12 +1037,6 @@ theorem upMat_mem_GUp (γ : ↥(GLow N q)) :
   show (((upMat N q γ) 0 1 : ℤ) : ZMod q) = 0
   rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
   exact Dvd.intro_left _ rfl
-
-theorem upMat_apply_01 (γ : ↥(GLow N q)) :
-    (upMat N q γ) 0 1 = ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) 0 1 * q := rfl
-
-theorem upMat_apply_10 (γ : ↥(GLow N q)) :
-    (upMat N q γ) 1 0 = ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) 1 0 / q := rfl
 
 theorem conjLowerMat_cqMat (hq : 0 < q) (δ : ↥(GUp N q)) (h : (q : ℤ) ∣ (cqMat N q δ) 1 0) :
     CohCarrier.conjLowerMat q (cqMat N q δ) h = ((δ : ↥(Gamma0 N)) : SL(2, ℤ)) := by
@@ -1138,28 +1087,6 @@ theorem conjLowerMat_one (A : SL(2, ℤ)) (h : ((1 : ℕ) : ℤ) ∣ A 1 0) :
   apply Matrix.SpecialLinearGroup.ext
   intro i j
   fin_cases i <;> fin_cases j <;> simp [CohCarrier.conjLowerMat, Matrix.of_apply]
-
-theorem coe_iotaDeg_one {M M' : ℕ} {H : Subgroup (ZMod M)ˣ} {H' : Subgroup (ZMod M')ˣ}
-    (h : CohCarrier.LevelLE M M' H H' 1) (γ : ↥(CohCarrier.GammaH M' H')) :
-    ((CohCarrier.iotaDeg M M' H H' 1 h γ : ↥(CohCarrier.GammaH M H)) : SL(2, ℤ)) = (γ : SL(2, ℤ)) :=
-  conjLowerMat_one _ (h.dvd_entry γ)
-
-theorem coe_iotaDeg_eq {M M' : ℕ} {H : Subgroup (ZMod M)ˣ} {H' : Subgroup (ZMod M')ˣ} (q : ℕ)
-    [NeZero q] (h : CohCarrier.LevelLE M M' H H' q) (γ : ↥(CohCarrier.GammaH M' H')) :
-    ((CohCarrier.iotaDeg M M' H H' q h γ : ↥(CohCarrier.GammaH M H)) : SL(2, ℤ)) =
-      CohCarrier.conjLowerMat q (γ : SL(2, ℤ)) (h.dvd_entry γ) := rfl
-
-theorem coe_j1Hom (N q : ℕ) (hq0 : (q : ℤ) ≠ 0) (γ : ↥(GLow2 N q)) :
-    (((j1Hom N q hq0 γ : ↥(GLow N q)) : ↥(Gamma0 N)) : SL(2, ℤ)) =
-      CohCarrier.conjLowerMat q ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) (q_dvd_c_of_GLow2 N q γ) := rfl
-
-theorem coe_cqHom_eq_conjL (N q : ℕ) (δ : ↥(GUp N q)) :
-    (((cqHom N q δ : ↥(GLow N q)) : ↥(Gamma0 N)) : SL(2, ℤ)) =
-      ((CohCarrier.conjL N ⊤ q (gUpEquiv N q δ) : ↥(CohCarrier.GammaH N ⊤)) : SL(2, ℤ)) := rfl
-
-theorem coe_gUpEquiv_subtype (N q : ℕ) (δ : ↥(GUp N q)) :
-    (((gUpEquiv N q δ : ↥(CohCarrier.GammaHUpper N ⊤ q)) : ↥(CohCarrier.GammaH N ⊤)) : SL(2, ℤ)) =
-      ((δ : ↥(Gamma0 N)) : SL(2, ℤ)) := rfl
 
 end IharaSolH25.Dock
 p2m_reactivate "P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero.IharaSolH25 P2MW.S_CohCarrier_exists_isEis_of_iDeg_add_eq_zero.IharaSolH25.Q2Step"
@@ -1315,9 +1242,6 @@ def lowTop : ↥(GLow N q) →* ↥(GammaH (N * q) ⊤) where
   toFun γ := toTop (N * q) ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) (Subgroup.mem_subgroupOf.mp γ.2)
   map_one' := Subtype.ext rfl
   map_mul' _ _ := Subtype.ext rfl
-
-theorem coe_lowTop (γ : ↥(GLow N q)) :
-    ((lowTop N q γ : ↥(GammaH (N * q) ⊤)) : SL(2, ℤ)) = ((γ : ↥(Gamma0 N)) : SL(2, ℤ)) := rfl
 
 theorem lowTop_surjective : Function.Surjective (lowTop N q) := by
   intro δ

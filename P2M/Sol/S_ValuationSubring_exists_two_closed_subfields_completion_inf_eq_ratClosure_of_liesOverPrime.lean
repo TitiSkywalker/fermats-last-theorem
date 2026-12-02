@@ -61,33 +61,6 @@ theorem vA_natCast_eq_one_of_coprime (hA : A.LiesOverPrime r) {d : ℕ} (hd : d.
   rw [h1, map_one] at hv
   exact lt_irrefl _ hv
 
-theorem den_coprime_of_vA_le_one (hr : r.Prime) (hA : A.LiesOverPrime r) {q : ℚ}
-    (hq : A.valuation (q : AlgebraicClosure ℚ) ≤ 1) : (q.den).Coprime r := by
-  rw [Nat.Coprime, Nat.gcd_comm, ← Nat.Coprime, hr.coprime_iff_not_dvd]
-  intro hdvd
-  have hAr : A.valuation (r : AlgebraicClosure ℚ) < 1 := A.mem_nonunits_iff.mp hA
-  obtain ⟨k, hk⟩ := hdvd
-  have hden : A.valuation (q.den : AlgebraicClosure ℚ) < 1 := by
-    rw [hk, Nat.cast_mul, map_mul]
-    exact mul_lt_one_of_nonneg_of_lt_one_left zero_le' hAr (vA_natCast_le_one A k)
-
-  have hnum : (q.num.natAbs).Coprime r :=
-    Nat.Coprime.coprime_dvd_right ⟨k, hk⟩ q.reduced
-  have hvnum : A.valuation (q.num : AlgebraicClosure ℚ) = 1 := by
-    have h := vA_natCast_eq_one_of_coprime A hA hnum
-    have hcast : ((q.num.natAbs : ℕ) : AlgebraicClosure ℚ) = ((q.num.natAbs : ℤ) : AlgebraicClosure ℚ) := (Int.cast_natCast _).symm
-    rcases Int.natAbs_eq q.num with hn | hn
-    · rw [hn, ← hcast]; exact h
-    · rw [hn, Int.cast_neg, Valuation.map_neg, ← hcast]; exact h
-  have hden0 : A.valuation (q.den : AlgebraicClosure ℚ) ≠ 0 :=
-    (map_ne_zero _).mpr (by exact_mod_cast q.den_nz)
-  have hq' : A.valuation (q : AlgebraicClosure ℚ) = (A.valuation (q.den : AlgebraicClosure ℚ))⁻¹ := by
-    rw [Rat.cast_def, map_div₀, hvnum, one_div]
-  rw [hq'] at hq
-  have : 1 ≤ A.valuation (q.den : AlgebraicClosure ℚ) := by
-    rwa [inv_le_one₀ (zero_lt_iff.mpr hden0)] at hq
-  exact absurd hden (not_lt.mpr this)
-
 end B
 
 section L
@@ -146,25 +119,6 @@ theorem v_eq_zpow_of_mem_ratClosure (hr : r.Prime) (hA : A.LiesOverPrime r) {x :
     exact hx0 ((map_eq_zero _).mp hq.symm)
   obtain ⟨n, hn⟩ := vA_ratCast_eq_zpow A hr hA hq0
   exact ⟨n, by rw [← hq, v_ratCast, hn, v_natCast]⟩
-
-theorem v_le_v_natCast_of_lt_one (hr : r.Prime) (hA : A.LiesOverPrime r) {x : A.valuation.Completion}
-    (hx : x ∈ ratClosure A) (hx1 : Valued.v x < 1) :
-    Valued.v x ≤ Valued.v ((r : A.valuation.Completion)) := by
-  rcases eq_or_ne x 0 with rfl | hx0
-  · rw [map_zero]; exact zero_le'
-  obtain ⟨n, hn⟩ := v_eq_zpow_of_mem_ratClosure A hr hA hx hx0
-  have hvr : Valued.v ((r : A.valuation.Completion)) = A.valuation (r : AlgebraicClosure ℚ) := v_natCast A r
-  have hvr1 : Valued.v ((r : A.valuation.Completion)) < 1 := by rw [hvr]; exact A.mem_nonunits_iff.mp hA
-  have hvr0 : 0 < Valued.v ((r : A.valuation.Completion)) := by
-    rw [hvr]; exact zero_lt_iff.mpr ((map_ne_zero _).mpr (by exact_mod_cast hr.ne_zero))
-  rw [hn] at hx1 ⊢
-  have hn1 : 1 ≤ n := by
-    by_contra h
-    have h' : n ≤ 0 := by omega
-    exact absurd hx1 (not_lt.mpr ((one_le_zpow_iff_right_of_lt_one₀ hvr0 hvr1).mpr h'))
-  calc Valued.v ((r : A.valuation.Completion)) ^ n ≤ Valued.v ((r : A.valuation.Completion)) ^ (1 : ℤ) :=
-        zpow_le_zpow_right_of_le_one₀ hvr0 hvr1.le hn1
-    _ = _ := zpow_one _
 
 end L
 

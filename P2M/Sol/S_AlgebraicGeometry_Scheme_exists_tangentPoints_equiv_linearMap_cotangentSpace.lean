@@ -254,9 +254,6 @@ theorem pointOf_surjective : Function.Surjective (pointOf halg hπ (V := V)) := 
 def pointEquiv : ((RingHom.ker (πₐ hπ)).Cotangent →ₗ[K] V) ≃ TangentPoints x pt V :=
   Equiv.ofBijective (pointOf halg hπ) ⟨pointOf_injective halg hπ, pointOf_surjective halg hπ⟩
 
-theorem pointEquiv_apply (f : (RingHom.ker (πₐ hπ)).Cotangent →ₗ[K] V) :
-    pointEquiv halg hπ f = pointOf halg hπ f := rfl
-
 end Tangent
 
 end

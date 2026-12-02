@@ -154,30 +154,6 @@ namespace OSW
 
 variable (p : HeightOneSpectrum (𝓞 ℚ))
 
-theorem exists_uniformizer : ∃ ϖ : p.adicCompletionIntegers ℚ,
-    algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ ≠ 0 ∧
-      Valued.v (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ) := by
-  obtain ⟨π, hπ⟩ := p.intValuation_exists_uniformizer
-  have hv : Valued.v ((π : 𝓞 ℚ) : p.adicCompletion ℚ) = WithZero.exp (-1 : ℤ) := by
-    have h1 := HeightOneSpectrum.valuedAdicCompletion_eq_valuation (K := ℚ) p π
-    have h2 : p.valuation ℚ (π : ℚ) = WithZero.exp (-1 : ℤ) := by
-      rw [show (π : ℚ) = algebraMap (𝓞 ℚ) ℚ π from rfl, HeightOneSpectrum.valuation_of_algebraMap]; exact hπ
-    first
-      | (rw [h1]; exact h2)
-      | (simp only [HeightOneSpectrum.valuedAdicCompletion_eq_valuation', HeightOneSpectrum.valuedAdicCompletion_eq_valuation,
-           Valued.valuedCompletion_apply, HeightOneSpectrum.adicValued_apply] at h1 ⊢
-         first | exact h2 | (rw [h1]; exact h2) | simpa using h2)
-  have hmem : ((π : 𝓞 ℚ) : p.adicCompletion ℚ) ∈ p.adicCompletionIntegers ℚ := by
-    rw [HeightOneSpectrum.mem_adicCompletionIntegers, hv, ← WithZero.exp_zero]
-    exact WithZero.exp_le_exp.2 (by norm_num)
-  refine ⟨⟨_, hmem⟩, ?_, ?_⟩
-  · intro h0
-    have : Valued.v ((π : 𝓞 ℚ) : p.adicCompletion ℚ) = 0 := by
-      rw [show ((π : 𝓞 ℚ) : p.adicCompletion ℚ) = 0 from h0, map_zero]
-    rw [hv] at this
-    exact WithZero.coe_ne_zero this
-  · exact hv
-
 end OSW
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_forall_apply_diagOne_mul_weylJ_eq_of_apply_diagOne_eq_shell_character.E3cH"
 

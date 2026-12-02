@@ -12,8 +12,3 @@ set_option maxHeartbeats 800000
 
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.PlaceSpecialization ModularCurve.MultCovering
 
-theorem ModularCurve.MultCovering.infChart_residue_ne_zero_iff_exists_quotient {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (f : ↥(modularFunctionFieldBar (1 * p))) :
-    (∃ h : f ∈ (infChart Γ).integers, (infChart Γ).residue ⟨f, h⟩ ≠ 0) ↔
-      ∃ x y : LaurentSeries ↥A, coeffMap (IsLocalRing.residue ↥A) x ≠ 0 ∧ coeffMap (IsLocalRing.residue ↥A) y ≠ 0 ∧
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x := by p2m_exact_reverting @_root_.P2MW.S_ModularCurve_MultCovering_infChart_residue_ne_zero_iff_exists_quotient.solution

@@ -166,8 +166,6 @@ def splitAt : GL (Fin 2) (p.adicCompletion ℚ) × ↥(awayFrom p) ≃* ↥(fini
 @[scoped simp] theorem splitAt_apply (q : GL (Fin 2) (p.adicCompletion ℚ) × ↥(awayFrom p)) :
     splitAt p q = embAt p q.1 * (q.2 : finiteAdelicGL2Subgroup ℚ) := rfl
 
-theorem splitAt_symm_apply_fst (g : finiteAdelicGL2Subgroup ℚ) : ((splitAt p).symm g).1 = projAt p g := rfl
-
 theorem coe_splitAt_symm_apply_snd (g : finiteAdelicGL2Subgroup ℚ) :
     (((splitAt p).symm g).2 : finiteAdelicGL2Subgroup ℚ) = (embAt p (projAt p g))⁻¹ * g := rfl
 
@@ -408,27 +406,6 @@ theorem measurable_density {G : Type*} [Group G] [TopologicalSpace G] [IsTopolog
     hw.comp ((continuous_subtype_val.comp continuous_snd).mul continuous_fst).measurable
   unfold HaarQuotient.density
   exact hw.div h2.lintegral_prod_right'
-
-theorem integral_withDensity_eq_of_admissible {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
-    [LocallyCompactSpace G] [SecondCountableTopology G] [MeasurableSpace G] [BorelSpace G]
-    (μ : Measure G) [μ.IsMulLeftInvariant] [SFinite μ]
-    (H : Subgroup G) (hH : IsClosed (H : Set G))
-    (μH : Measure H) [μH.IsHaarMeasure] [μH.IsMulRightInvariant]
-    (ρ : G → ℝ≥0∞) (hρ : Measurable ρ) (hρc : ∀ g : G, ∫⁻ x : H, ρ ((x : G) * g) ∂μH = 1)
-    (Φ : G → ℂ) (hΦ : Measurable Φ) (hinv : ∀ (x : H) (g : G), Φ ((x : G) * g) = Φ g) :
-    ∫ g, Φ g ∂(μ.withDensity (HaarQuotient.density H μH)) = ∫ g, Φ g ∂(μ.withDensity ρ) := by
-  have hmk : Measure.map (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G) (μ.withDensity ρ) =
-      Measure.map (Quotient.mk'' : G → MulAction.orbitRel.Quotient H G)
-        (μ.withDensity (HaarQuotient.density H μH)) := by
-    rw [HaarQuotient.map_mk_withDensity_eq_smul_measure μ H hH μH ρ hρ 1 hρc, one_smul]
-    rfl
-  set Ψ : MulAction.orbitRel.Quotient H G → ℂ := fun q => Φ q.out with hΨ
-  have hΨm : Measurable Ψ := measurable_comp_out hΦ hinv
-  have hΦΨ : Φ = fun g => Ψ (Quotient.mk'' g) := funext fun g => (apply_out_mk hinv g).symm
-  rw [hΦΨ]
-  change ∫ g, Ψ (Quotient.mk'' g) ∂_ = ∫ g, Ψ (Quotient.mk'' g) ∂_
-  rw [← integral_map measurable_quotient_mk''.aemeasurable hΨm.stronglyMeasurable.aestronglyMeasurable,
-    ← integral_map measurable_quotient_mk''.aemeasurable hΨm.stronglyMeasurable.aestronglyMeasurable, hmk]
 
 end Helpers
 

@@ -95,15 +95,6 @@ def idealPow (I : V.IdealSheafData) (F : OModulePresheaf π) (k : ℕ) :
   res_comp {U U' U''} h h' := LinearMap.ext fun x =>
     Subtype.ext (LinearMap.congr_fun (F.res_comp h h') x.1)
 
-theorem mem_idealPowSub_iff_of_affine (I : V.IdealSheafData) (F : OModulePresheaf π)
-    (k : ℕ) (U : V.affineOpens) (x : F.obj U.1) :
-    (⟨x, Submodule.mem_top⟩ : (⊤ : Submodule R (F.obj U.1))).1 ∈
-        idealPowSub π I F k U.1
-      ↔ x ∈ (I.ideal U ^ k • (⊤ : Submodule Γ(V, U.1) (F.obj U.1))) := by
-  letI := (Scheme.TwoAffineOpenCover.algebraOfHom π U.1).toModule; haveI := F.isScalarTower U.1
-  rw [idealPowSub, Submodule.restrictScalars_mem,
-    idealSections_eq_ideal]
-
 end IdealSmulInfra
 
 section QuotPMod

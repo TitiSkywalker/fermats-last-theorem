@@ -66,10 +66,6 @@ section Algebra
 
 variable (L : Type) [Field L] [NumberField L]
 
-theorem coe_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
-    ((centralScalar (𝓞 L) L z : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) =
-      Matrix.scalar (Fin 2) (z : AdeleRing (𝓞 L) L) := rfl
-
 theorem continuous_centralScalar :
     Continuous (centralScalar (𝓞 L) L : (AdeleRing (𝓞 L) L)ˣ → AdelicGL2 (𝓞 L) L) := by
   have hsc : Continuous (Matrix.scalar (Fin 2) : AdeleRing (𝓞 L) L → Matrix (Fin 2) (Fin 2) _) := by
@@ -78,12 +74,6 @@ theorem continuous_centralScalar :
     · subst hij; (simp [Matrix.scalar_apply]; exact continuous_id)
     · simpa [Matrix.scalar_apply, hij] using continuous_const
   exact Continuous.units_map _ hsc
-
-theorem centralScalar_comm (z : (AdeleRing (𝓞 L) L)ˣ) (g : AdelicGL2 (𝓞 L) L) :
-    centralScalar (𝓞 L) L z * g = g * centralScalar (𝓞 L) L z := by
-  refine Units.ext ?_
-  rw [Units.val_mul, Units.val_mul, coe_centralScalar]
-  exact (Matrix.scalar_commute (n := Fin 2) (z : AdeleRing (𝓞 L) L) (fun r' => Commute.all _ r') _).eq
 
 theorem det_centralScalar (z : (AdeleRing (𝓞 L) L)ˣ) :
     Matrix.GeneralLinearGroup.det (centralScalar (𝓞 L) L z) = z ^ 2 := by

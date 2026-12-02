@@ -529,43 +529,6 @@ section Main
 
 variable [DistribMulAction Gal J]
 
-theorem main [Module.Finite ℤ_[p] (TateModule p J)] (N : ℕ)
-    (hcomm : CommHyp p J)
-    (hi : RationalRankTwoCyclotomicOf (K := ℚ) (L := AlgebraicClosure ℚ) N p J)
-    (hiii : ∀ (ℓ : ℕ) (hℓ : ℓ.Prime), ¬ ℓ ∣ N * p →
-      ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-        ∀ σ : Gal, A.IsFrobeniusAt σ ℓ → ∀ x : TateModule p J,
-          TateModule.rep p J Gal σ (TateModule.rep p J Gal σ x)
-            - TateModule.rep p J HeckeAlg (heckeGen ⟨ℓ, hℓ⟩) (TateModule.rep p J Gal σ x)
-            + ℓ • x = 0)
-    (hv : ∀ (ℓ : ℕ), ℓ.Prime → ¬ ℓ ∣ N * p →
-      ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-        ∀ σ ∈ A.inertiaSubgroupIn ℚ, ∀ x : TateModule p J, TateModule.rep p J Gal σ x = x)
-    (hcont : ContHyp p J)
-    (O : Type) [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] [Algebra ℤ_[p] O]
-    (K : Type) [Field K] [Algebra O K] [IsFractionRing O K]
-    (θ : HeckeAlg →+* O) (Λ : rationalHeckeAlgebra p J →+* K)
-    (hc : Compat p J Λ O)
-    (hθ : ∀ t : HeckeAlg, Λ ⟨rationalHeckeRep p J t, rationalHeckeRep_mem_rationalHeckeAlgebra p J t⟩
-      = algebraMap O K (θ t))
-    (hpm : (p : O) ∈ IsLocalRing.maximalIdeal O) :
-    ∃ ρ : GaloisRepAdic O,
-      (∀ ℓ : Nat.Primes, ¬ (ℓ : ℕ) ∣ N * p →
-        ∀ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime ℓ →
-          ∀ σ : Gal, A.IsFrobeniusAt σ ℓ →
-            ρ.ρ σ * ρ.ρ σ - θ (heckeGen ℓ) • ρ.ρ σ + ((ℓ : ℕ) : Module.End O ρ.V) = 0 ∧
-            LinearMap.det (ρ.ρ σ) = ((ℓ : ℕ) : O)) ∧
-      (∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ N * p → ρ.IsUnramifiedAt ℓ) := by
-  obtain ⟨b, hb⟩ := hi
-  refine ⟨adicRep p J b Λ O hc hcomm hcont hpm, ?_, ?_⟩
-  · rintro ⟨ℓ, hℓ⟩ hℓNp A hA σ hσ
-    refine ⟨?_, ?_⟩
-    · exact rhoL_quadratic p J b Λ O hcomm hℓ σ (hiii ℓ hℓ hℓNp A hA σ hσ) _ (hθ _)
-    · refine det_rhoL p J b Λ O hc hcomm σ _ ?_
-      rw [det_rhoK, hb ℓ hℓ hℓNp A hA σ hσ, map_natCast, map_natCast]
-  · intro ℓ hℓ hℓNp A hA σ hσ
-    exact rhoL_eq_one p J b Λ O hcomm σ (hv ℓ hℓ hℓNp A hA σ hσ)
-
 end Main
 
 section TraceId

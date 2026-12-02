@@ -233,32 +233,9 @@ theorem separable_deuringPolynomial_map_of_ne_two [Fact q.Prime] [CharP F q] (hq
   obtain ⟨h1, h2⟩ := (one_lt_rootMultiplicity_iff_isRoot hne).1 (not_le.mp h)
   exact not_isRoot_derivative_deuringPolynomial_map q (F := K) hq2 h1 h2
 
-theorem card_roots_toFinset_deuringPolynomial_map_of_ne_two [Fact q.Prime] [CharP F q]
-    [IsAlgClosed F] [DecidableEq F] (hq2 : q ≠ 2) :
-    ((deuringPolynomial q).map (Int.castRingHom F)).roots.toFinset.card = (q - 1) / 2 := by
-  rw [Multiset.toFinset_card_of_nodup (nodup_roots (separable_deuringPolynomial_map_of_ne_two q hq2)),
-    ← natDegree_deuringPolynomial_map q (F := F)]
-  exact splits_iff_card_roots.1 (IsAlgClosed.splits _)
-
-theorem zero_not_mem_roots_deuringPolynomial_map :
-    (0 : F) ∉ ((deuringPolynomial q).map (Int.castRingHom F)).roots := by
-  rw [mem_roots (deuringPolynomial_map_ne_zero q), IsRoot, eval_zero_deuringPolynomial_map]
-  exact one_ne_zero
-
-theorem one_not_mem_roots_deuringPolynomial_map_of_ne_two [Fact q.Prime] [CharP F q] (hq2 : q ≠ 2) :
-    (1 : F) ∉ ((deuringPolynomial q).map (Int.castRingHom F)).roots := by
-  rw [mem_roots (deuringPolynomial_map_ne_zero q), IsRoot, eval_one_deuringPolynomial_map_of_ne_two q hq2]
-  exact pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)
-
 end field
 
 section exported
-
-theorem eval_one_deuringPolynomial_map {F : Type*} [Field F] (q : ℕ) [Fact q.Prime] [CharP F q] :
-    ((deuringPolynomial q).map (Int.castRingHom F)).eval 1 = (-1) ^ ((q - 1) / 2) := by
-  rcases eq_or_ne q 2 with rfl | hq2
-  · simp [deuringPolynomial_eq_one]
-  · exact eval_one_deuringPolynomial_map_of_ne_two q hq2
 
 theorem separable_deuringPolynomial_map {F : Type*} [Field F] (q : ℕ) [Fact q.Prime] [CharP F q] :
     ((deuringPolynomial q).map (Int.castRingHom F)).Separable := by
@@ -272,18 +249,6 @@ theorem card_roots_toFinset_deuringPolynomial_map' {F : Type*} [Field F] (q : �
   rw [Multiset.toFinset_card_of_nodup (nodup_roots (separable_deuringPolynomial_map q)),
     ← natDegree_deuringPolynomial_map q (F := F)]
   exact splits_iff_card_roots.1 (IsAlgClosed.splits _)
-
-theorem one_not_mem_roots_deuringPolynomial_map {F : Type*} [Field F] (q : ℕ) [Fact q.Prime]
-    [CharP F q] : (1 : F) ∉ ((deuringPolynomial q).map (Int.castRingHom F)).roots := by
-  rw [mem_roots (deuringPolynomial_map_ne_zero q), IsRoot, eval_one_deuringPolynomial_map q]
-  exact pow_ne_zero _ (neg_ne_zero.2 one_ne_zero)
-
-theorem picardFuchs_deuringPolynomial_map {F : Type*} [Field F] (q : ℕ) [Fact q.Prime]
-    [CharP F q] (hq : q ≠ 2) :
-    4 * (X * (1 - X)) * derivative (derivative ((deuringPolynomial q).map (Int.castRingHom F)))
-      + 4 * (1 - 2 * X) * derivative ((deuringPolynomial q).map (Int.castRingHom F))
-      - ((deuringPolynomial q).map (Int.castRingHom F)) = 0 := by
-  simpa [deuringOp] using deuringOp_zero_deuringPolynomial_map q (F := F) hq
 
 end exported
 

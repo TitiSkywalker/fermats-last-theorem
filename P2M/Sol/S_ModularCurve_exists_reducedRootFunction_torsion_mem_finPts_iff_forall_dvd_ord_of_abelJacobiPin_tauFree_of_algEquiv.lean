@@ -148,14 +148,6 @@ theorem exists_ord_mul_eq_ord_mul_pow (n : ℕ) (w : SemilinearAut K F)
     SemilinearAut.divisor_smul_apply, SemilinearAut.divisor_smul_apply]
   ring
 
-theorem ord_algebraMap (v : Place K F) (c : K) : v.ord (algebraMap K F c) = 0 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp
-  have hu : IsUnit (⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring) :=
-    ⟨⟨⟨algebraMap K F c, v.algebraMap_mem' c⟩, ⟨algebraMap K F c⁻¹, v.algebraMap_mem' c⁻¹⟩,
-      Subtype.ext (by simp [hc]), Subtype.ext (by simp [hc])⟩, rfl⟩
-  simpa using v.ord_coe_unit hu.unit
-
 end Mult
 
 section Residue

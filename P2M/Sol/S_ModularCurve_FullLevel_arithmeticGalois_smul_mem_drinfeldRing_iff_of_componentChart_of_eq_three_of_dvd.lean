@@ -157,36 +157,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F] (A : ValuationSubring K
 
 theorem smul_eq_toRingAut (f : F) : g • f = SemilinearAut.toRingAut g f := rfl
 
-theorem pinA (hgA : ∀ x : K, SemilinearAut.baseAut g x ∈ A ↔ x ∈ A)
-    (hO : ∀ x : K, algebraMap K F x ∈ O ↔ x ∈ A) :
-    ∀ x : K, algebraMap K F x ∈ O.comap (SemilinearAut.toRingAut g).toRingHom ↔ x ∈ A := by
-  intro x
-  rw [mem_comap_equiv_iff, ← smul_eq_toRingAut, SemilinearAut.smul_algebraMap, hO]
-  exact hgA x
-
-theorem pinII (hgA : ∀ x : K, SemilinearAut.baseAut g x ∈ A ↔ x ∈ A)
-    (hO : ∃ t : F, t ∈ O ∧ ∀ a : A, ∃ h : t - algebraMap K F (a : K) ∈ O, IsUnit (⟨_, h⟩ : O)) :
-    ∃ t : F, t ∈ O.comap (SemilinearAut.toRingAut g).toRingHom ∧
-      ∀ a : A, ∃ h : t - algebraMap K F (a : K) ∈ O.comap (SemilinearAut.toRingAut g).toRingHom,
-        IsUnit (⟨_, h⟩ : ↥(O.comap (SemilinearAut.toRingAut g).toRingHom)) := by
-  obtain ⟨t, ht, htu⟩ := hO
-  let e : F ≃+* F := SemilinearAut.toRingAut g
-  refine ⟨e.symm t, ?_, ?_⟩
-  · rw [mem_comap_equiv_iff, RingEquiv.apply_symm_apply]
-    exact ht
-  · intro a
-    obtain ⟨h1, h2⟩ := htu ⟨SemilinearAut.baseAut g (a : K), (hgA a).mpr a.2⟩
-    have hval : e (e.symm t - algebraMap K F (a : K)) = t - algebraMap K F (SemilinearAut.baseAut g (a : K)) := by
-      rw [map_sub, RingEquiv.apply_symm_apply, ← smul_eq_toRingAut, SemilinearAut.smul_algebraMap]
-    have hm : e.symm t - algebraMap K F (a : K) ∈ O.comap e.toRingHom := by
-      rw [mem_comap_equiv_iff, hval]
-      exact h1
-    refine ⟨hm, ?_⟩
-    rw [isUnit_comap_iff]
-    have hx : comapEquiv e O ⟨_, hm⟩ = ⟨_, h1⟩ := Subtype.ext hval
-    rw [hx]
-    exact h2
-
 theorem ord_nonneg_smul_of_fixed (j f : F) (hj : g • j = j)
     (h : ∀ P : Place K F, 0 ≤ P.ord j → 0 ≤ P.ord f) :
     ∀ P : Place K F, 0 ≤ P.ord j → 0 ≤ P.ord (g • f) := by

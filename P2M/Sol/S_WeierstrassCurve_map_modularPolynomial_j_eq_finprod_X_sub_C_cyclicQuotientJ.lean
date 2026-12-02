@@ -423,14 +423,6 @@ section Main
 
 variable {L : Type u} [Field L] [DecidableEq L] [IsAlgClosed L]
 
-theorem reduceHom_some {K : Type u} [Field K] [DecidableEq K] {A : ValuationSubring K}
-    [DecidableEq (ResidueField A)] {W : WeierstrassCurve A} (hΔ : (W.map (residue A)).Δ ≠ 0) {x y : K}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y) (hx : x ∈ A) :
-    reduceHom hΔ (.some x y h) =
-      .some (residue A ⟨x, hx⟩) (residue A ⟨y, Affine.Y_mem_of_X_mem W h.1 hx⟩)
-        (Affine.nonsingular_residue W hΔ h.1) :=
-  reducePoint_some_of_mem hΔ h hx
-
 theorem split_residue (N : ℕ) [NeZero N] (data : ModularPolynomialData N) (hN : (N : L) ≠ 0)
     (E : WeierstrassCurve L) [E.IsElliptic]
     [DecidableEq (HahnSeries ℚ L)] [DecidableEq (ResidueField (hahnO L))] :

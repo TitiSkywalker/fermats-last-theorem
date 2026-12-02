@@ -20,38 +20,10 @@ namespace S17SheafHom
 
 variable {C : Type u} [Category.{v} C] {J : GrothendieckTopology C}
 
-noncomputable def ofSections {F G : Sheaf J Ab.{w}} (φ : ∀ U : Cᵒᵖ, F.obj.obj U →+ G.obj.obj U)
-    (hφ : ∀ {U V : Cᵒᵖ} (g : U ⟶ V) (x : F.obj.obj U), φ V (F.obj.map g x) = G.obj.map g (φ U x)) : F ⟶ G :=
-  (sheafToPresheaf J Ab.{w}).preimage
-    { app := fun U => AddCommGrpCat.ofHom (φ U)
-      naturality := by
-        intro U V g
-        ext x
-        exact hφ g x }
-
-theorem ofSections_app {F G : Sheaf J Ab.{w}} (φ : ∀ U : Cᵒᵖ, F.obj.obj U →+ G.obj.obj U)
-    (hφ : ∀ {U V : Cᵒᵖ} (g : U ⟶ V) (x : F.obj.obj U), φ V (F.obj.map g x) = G.obj.map g (φ U x))
-    (U : Cᵒᵖ) (x : F.obj.obj U) : (ofSections φ hφ).hom.app U x = φ U x := by
-  have h : (ofSections φ hφ).hom = { app := fun U => AddCommGrpCat.ofHom (φ U), naturality := _ } :=
-    (sheafToPresheaf J Ab.{w}).map_preimage _
-  rw [h]
-  rfl
-
-theorem hom_ext_apply {F G : Sheaf J Ab.{w}} (α β : F ⟶ G)
-    (h : ∀ (U : Cᵒᵖ) (x : F.obj.obj U), α.hom.app U x = β.hom.app U x) : α = β := by
-  apply (sheafToPresheaf J Ab.{w}).map_injective
-  ext U x
-  exact h U x
-
 theorem comp_app_apply {F G H : Sheaf J Ab.{w}} (α : F ⟶ G) (β : G ⟶ H) (U : Cᵒᵖ) (x : F.obj.obj U) :
     (α ≫ β).hom.app U x = β.hom.app U (α.hom.app U x) := by
   change ((sheafToPresheaf J Ab.{w}).map (α ≫ β)).app U x = _
   rw [CategoryTheory.Functor.map_comp, NatTrans.comp_app]
-  rfl
-
-theorem id_app_apply {F : Sheaf J Ab.{w}} (U : Cᵒᵖ) (x : F.obj.obj U) : (𝟙 F : F ⟶ F).hom.app U x = x := by
-  change ((sheafToPresheaf J Ab.{w}).map (𝟙 F)).app U x = x
-  rw [CategoryTheory.Functor.map_id]
   rfl
 
 end S17SheafHom

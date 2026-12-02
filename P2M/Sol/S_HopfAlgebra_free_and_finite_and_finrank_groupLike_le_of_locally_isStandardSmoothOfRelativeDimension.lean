@@ -245,10 +245,6 @@ variable {k H}
 theorem isGroupLikeElem_gl (m : CharLat k H) : IsGroupLikeElem k (gl m) :=
   (Additive.toMul m : GroupLike k H).2
 
-theorem gl_add (m n : CharLat k H) : gl (m + n) = gl m * gl n := rfl
-
-theorem gl_zero : gl (0 : CharLat k H) = 1 := rfl
-
 theorem gl_neg (m : CharLat k H) : gl (-m) = HopfAlgebra.antipode k (gl m) := rfl
 
 theorem φ_single (m : CharLat k H) (c : k) :

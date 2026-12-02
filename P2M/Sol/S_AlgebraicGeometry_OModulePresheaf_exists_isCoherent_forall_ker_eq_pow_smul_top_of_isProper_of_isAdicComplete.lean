@@ -88,11 +88,6 @@ theorem noetherianSpace_of_isProper {A : Type u} [CommRing A] [IsNoetherianRing 
 
 theorem isProper_subschemeι {X : Scheme.{u}} (I : X.IdealSheafData) : IsProper I.subschemeι := inferInstance
 
-theorem isProper_comp {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) [IsProper f] [IsProper g] : IsProper (f ≫ g) :=
-  inferInstance
-
-theorem isSeparated_of_isProper {X Y : Scheme.{u}} (f : X ⟶ Y) [IsProper f] : IsSeparated f := inferInstance
-
 theorem idealAnnihilates_ker_subschemeι {A : Type u} [CommRing A] {P : Scheme.{u}} (q : P ⟶ Spec (CommRingCat.of A))
     (J : P.IdealSheafData) (F : ℕ → OModulePresheaf q)
     (hS : ∀ (k : ℕ) (U : P.affineOpens), ∀ a ∈ J.ideal U ^ 1, ∀ x : (F k).obj U.1, a • x = 0) :

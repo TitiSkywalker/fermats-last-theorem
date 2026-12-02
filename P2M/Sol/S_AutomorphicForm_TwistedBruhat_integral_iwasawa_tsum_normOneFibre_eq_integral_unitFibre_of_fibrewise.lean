@@ -291,14 +291,6 @@ def Eid (a : N1 K L) : (AdeleRing (𝓞 L) L)ˣ :=
 
 def Hof (a : N1 K L) : AdelicGL2 (𝓞 L) L := globalPoints (𝓞 L) L (diagOne (eOf K L σ hgen a))
 
-theorem Hof_eq (a : N1 K L) : Hof K L σ hgen a = diagOne (Eid K L σ hgen a) := map_diagOne _ _
-
-theorem Hof_inv_mul_word (a : N1 K L) (x : AdeleRing (𝓞 L) L) (t : (AdeleRing (𝓞 L) L)ˣ) (k : adelicMaximalCompact L) :
-    (Hof K L σ hgen a)⁻¹ * (unipotentGL2 x * diagOne t * (k : AdelicGL2 (𝓞 L) L)) =
-      unipotentGL2 (((Eid K L σ hgen a)⁻¹ : (AdeleRing (𝓞 L) L)ˣ) * x) * diagOne ((Eid K L σ hgen a)⁻¹ * t) *
-        (k : AdelicGL2 (𝓞 L) L) := by
-  rw [Hof_eq, ← mul_assoc, ← mul_assoc, diagOne_inv_mul_unipotentGL2, mul_assoc (unipotentGL2 _), ← map_inv, ← map_mul]
-
 theorem Wa_eq_W1 (R : ℝ) (φ : AdelicGL2 (𝓞 L) L → ℂ) (a : N1 K L) (ζ : (AdeleRing (𝓞 L) L)ˣ) (g : AdelicGL2 (𝓞 L) L) :
     Wa K L D σ hgen R φ a ζ g = W1 K L D σ hgen R φ ζ ((Hof K L σ hgen a)⁻¹ * g) := by
   obtain ⟨hK, hT⟩ := (finsum_fibre_eq_unitFibre_diagOne_inv_mul_and_unitFibre_unipotent_mul_eq K L D σ hgen φ R).1
@@ -572,8 +564,6 @@ include hgen in
 
 def Rrep (a : N1 K L) : ΓL L := ⟨Eid K L σ hgen a, ⟨eOf K L σ hgen a, rfl⟩⟩
 
-theorem Rrep_coe (a : N1 K L) : ((Rrep K L σ hgen a : ΓL L) : (AdeleRing (𝓞 L) L)ˣ) = Eid K L σ hgen a := rfl
-
 theorem coe_a_eq (a : N1 K L) : ((a : Lˣ) : L) = (eOf K L σ hgen a : L) * (σ (eOf K L σ hgen a : L))⁻¹ := by
   have hσe : σ (eOf K L σ hgen a : L) ≠ 0 := by rw [ne_eq, map_eq_zero]; exact (eOf K L σ hgen a).ne_zero
   exact (eq_mul_inv_iff_mul_eq₀ hσe).mpr (eOf_spec K L σ hgen a)
@@ -692,9 +682,6 @@ theorem torus_word (e : Lˣ) (x : AdeleRing (𝓞 L) L) (t : (AdeleRing (𝓞 L)
 theorem unipotent_word (l : L) (x : AdeleRing (𝓞 L) L) (t : (AdeleRing (𝓞 L) L)ˣ) (k : adelicMaximalCompact L) :
     globalPoints (𝓞 L) L (unipotentGL2 l) * word L x t k = word L (algebraMap L (AdeleRing (𝓞 L) L) l + x) t k :=
   unipotent_mul_word L l x t k
-
-theorem continuous_word' : Continuous fun r : ((AdeleRing (𝓞 L) L) × (AdeleRing (𝓞 L) L)ˣ) × adelicMaximalCompact L =>
-    word L r.1.1 r.1.2 r.2 := continuous_word L
 
 theorem measurable_wt : Measurable (wt L) :=
   ENNReal.measurable_ofReal.comp (NumberField.TateGlobal.continuous_ideleNorm L).measurable.inv

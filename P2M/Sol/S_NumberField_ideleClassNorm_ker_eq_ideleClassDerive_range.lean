@@ -131,11 +131,6 @@ noncomputable def te : ((AdeleRing (𝓞 K) K) ⊗[K] L) ≃ₐ[AdeleRing (𝓞 
 theorem te_tmul_one (x : 𝔸K) : te K L (x ⊗ₜ[K] (1 : L)) = genuineβ K L x :=
   genuineTensorEquiv_tmul_one K L x
 
-theorem te_one_tmul (l : L) : te K L ((1 : 𝔸K) ⊗ₜ[K] l) = algebraMap L (𝔸L) l :=
-  genuineTensorEquiv_one_tmul K L l
-
-theorem algebraMap_eq_β (x : 𝔸K) : algebraMap (𝔸K) (𝔸L) x = genuineβ K L x := rfl
-
 theorem act_apply (τ : L ≃ₐ[K] L) (x : 𝔸L) :
     (genuineDescentDatum K L).act τ x = te K L (R3HC1.conj (𝔸K) τ ((te K L).symm x)) := rfl
 
@@ -268,24 +263,6 @@ theorem prod_unitsAct_eq (u : (𝔸L)ˣ) :
   change genuineβ K L (Algebra.norm (𝔸K) ((te K L).symm (u : 𝔸L))) =
     genuineβ K L (Algebra.norm (𝔸K) (u : 𝔸L))
   rw [Algebra.norm_eq_of_algEquiv]
-
-omit [IsGalois K L] in
-
-theorem idelicNorm_unitsAct (τ : L ≃ₐ[K] L) (u : (𝔸L)ˣ) :
-    (genuineBaseChange K L).idelicNorm ((genuineDescentDatum K L).unitsAct τ u) =
-      (genuineBaseChange K L).idelicNorm u := by
-  refine Units.ext ?_
-  change Algebra.norm (𝔸K) ((genuineDescentDatum K L).act τ (u : 𝔸L)) = Algebra.norm (𝔸K) (u : 𝔸L)
-  rw [act_apply, Algebra.norm_eq_of_algEquiv, Algebra.norm_eq_of_algEquiv, Algebra.norm_eq_of_algEquiv]
-
-omit [IsGalois K L] in
-
-theorem idelicNorm_principal
-    (hN : ∀ m : L, (genuineBaseChange K L).adelicNorm (algebraMap L (𝔸L) m) =
-      algebraMap K (𝔸K) (Algebra.norm K m)) (b : Lˣ) :
-    (((genuineBaseChange K L).idelicNorm (Units.map (algebraMap L (𝔸L) : L →* 𝔸L) b) : (𝔸K)ˣ) : 𝔸K)
-      = algebraMap K (𝔸K) (Algebra.norm K (b : L)) :=
-  hN b
 
 end R3Gen
 

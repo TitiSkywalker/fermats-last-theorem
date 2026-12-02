@@ -80,15 +80,6 @@ namespace CountTools
 
 variable {R : Type} [CommRing R] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f)
 
-theorem pow_eq_nsmul {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (x : SchemeHomOver t f) (n : ℕ) :
-    (letI := G.pointGroup t; x ^ n) = G.nsmul t n x := by
-  letI := G.pointGroup t
-  induction n with
-  | zero => rfl
-  | succ n ih =>
-      rw [pow_succ, RelativeGroupLaw.nsmul_succ, ← ih]
-      rfl
-
 def castBase {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (x : SchemeHomOver t f) :
     SchemeHomOver t' f :=
   ⟨x.1, x.2.trans h⟩

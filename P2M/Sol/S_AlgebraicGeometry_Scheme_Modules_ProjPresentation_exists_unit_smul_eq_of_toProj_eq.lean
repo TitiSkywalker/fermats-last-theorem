@@ -42,13 +42,6 @@ theorem bijective_smul_a (i : Fin (N + 1)) (W : X.Opens) (hW : W ≤ U 𝔓 i) :
     Function.Bijective fun g : Γ(X, W) => g • a 𝔓 i W :=
   𝔓.frame i W hW
 
-theorem isFrameOn_a (i : Fin (N + 1)) (W : X.Opens) : Scheme.Modules.IsFrameOn (a 𝔓 i W) (U 𝔓 i) := by
-  intro W' hW'W hW'U
-  have hb := bijective_smul_a 𝔓 i W' hW'U
-  have heq : (fun g : Γ(X, W') => g • M.presheaf.map (homOfLE hW'W).op (a 𝔓 i W)) = fun g => g • a 𝔓 i W' := by
-    funext g; rw [map_a]
-  rw [heq]; exact hb
-
 noncomputable def uu (i j : Fin (N + 1)) (W : X.Opens) (hW : W ≤ U 𝔓 i) : Γ(X, W) :=
   X.presheaf.map (homOfLE hW).op (r 𝔓 i j)
 
@@ -89,53 +82,12 @@ noncomputable def coeff (i : Fin (N + 1)) (W : X.Opens) (hW : W ≤ U 𝔓 i) :
     Γ(M, W) →ₗ[Γ(X, W)] Γ(X, W) :=
   (LinearEquiv.ofBijective (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔓 i W)) (bijective_smul_a 𝔓 i W hW)).symm.toLinearMap
 
-theorem coeff_smul (i : Fin (N + 1)) (W : X.Opens) (hW : W ≤ U 𝔓 i) (g : Γ(X, W)) :
-    coeff 𝔓 i W hW (g • a 𝔓 i W) = g := by
-  unfold coeff
-  apply (bijective_smul_a 𝔓 i W hW).1
-  change (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔓 i W))
-    ((LinearEquiv.ofBijective (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔓 i W)) (bijective_smul_a 𝔓 i W hW)).symm
-      (g • a 𝔓 i W)) = g • a 𝔓 i W
-  rw [← LinearEquiv.ofBijective_apply (hf := bijective_smul_a 𝔓 i W hW), LinearEquiv.apply_symm_apply]
-
 variable {M' : X.Modules} (𝔔 : Scheme.Modules.ProjPresentation M' f N) (h : 𝔓.toProj = 𝔔.toProj)
 
 include h in
 theorem U_eq (i : Fin (N + 1)) : U 𝔓 i = U 𝔔 i := by
   change 𝔓.toProj ⁻¹ᵁ D R N i = 𝔔.toProj ⁻¹ᵁ D R N i
   rw [h]
-
-noncomputable def floc (W : X.Opens) (hW : ∃ i, W ≤ U 𝔓 i) : Γ(M, W) →ₗ[Γ(X, W)] Γ(M', W) :=
-  (LinearMap.toSpanSingleton Γ(X, W) _ (a 𝔔 hW.choose W)).comp (coeff 𝔓 hW.choose W hW.choose_spec)
-
-include h in
-
-theorem floc_smul_a (W : X.Opens) (hW : ∃ i, W ≤ U 𝔓 i) (j : Fin (N + 1)) (hj : W ≤ U 𝔓 j) (g : Γ(X, W)) :
-    floc 𝔓 𝔔 W hW (g • a 𝔓 j W) = g • a 𝔔 j W := by
-  set i := hW.choose with hi
-  have hiW : W ≤ U 𝔓 i := hW.choose_spec
-  have hiWQ : W ≤ U 𝔔 i := (U_eq 𝔓 𝔔 h i) ▸ hiW
-  unfold floc
-  rw [LinearMap.comp_apply, LinearMap.toSpanSingleton_apply]
-  rw [a_eq_uu_smul 𝔓 i j W hiW, smul_smul, coeff_smul 𝔓, a_eq_uu_smul 𝔔 i j W hiWQ, smul_smul,
-    uu_eq 𝔓 𝔔 h i j W hiW hiWQ]
-
-include h in
-theorem floc_a (W : X.Opens) (hW : ∃ i, W ≤ U 𝔓 i) (j : Fin (N + 1)) (hj : W ≤ U 𝔓 j) :
-    floc 𝔓 𝔔 W hW (a 𝔓 j W) = a 𝔔 j W := by
-  have := floc_smul_a 𝔓 𝔔 h W hW j hj 1
-  rwa [one_smul, one_smul] at this
-
-include h in
-
-theorem map_floc (W W' : X.Opens) (hW : ∃ i, W ≤ U 𝔓 i) (hle : W' ≤ W) (x : Γ(M, W)) :
-    M'.presheaf.map (homOfLE hle).op (floc 𝔓 𝔔 W hW x) =
-      floc 𝔓 𝔔 W' (hW.imp fun _ hi => hle.trans hi) (M.presheaf.map (homOfLE hle).op x) := by
-  obtain ⟨i, hi⟩ := hW
-  obtain ⟨g, rfl⟩ := (bijective_smul_a 𝔓 i W hi).2 x
-  simp only []
-  rw [floc_smul_a 𝔓 𝔔 h W ⟨i, hi⟩ i hi g, Scheme.Modules.map_smul, Scheme.Modules.map_smul, map_a 𝔓, map_a 𝔔,
-    floc_smul_a 𝔓 𝔔 h W' _ i (hle.trans hi)]
 
 end TwoPresSol
 

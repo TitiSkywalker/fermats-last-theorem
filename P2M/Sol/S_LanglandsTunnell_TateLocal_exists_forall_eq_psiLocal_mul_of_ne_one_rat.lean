@@ -163,13 +163,6 @@ theorem v_le_of_forall_psi_mul_eq_one {t : Fv v} {j : ℤ}
   rw [mul_comm, inv_mul_cancel_right₀ ht0'] at this
   exact hxψ this
 
-theorem psi_mul_eq_one_of_v_le {t : Fv v} {j : ℤ} (ht : Valued.v t ≤ WithZero.exp (-j))
-    {y : Fv v} (hy : y ∈ ball v j) : psiLocal ℚ v (t * y) = 1 := by
-  apply psi_eq_one v
-  rw [map_mul]
-  calc Valued.v t * Valued.v y ≤ WithZero.exp (-j) * WithZero.exp j := mul_le_mul' ht hy
-    _ = 1 := by rw [← WithZero.exp_add, neg_add_cancel, WithZero.exp_zero]
-
 section Measure
 
 variable [MeasurableSpace (Fv v)] [BorelSpace (Fv v)]

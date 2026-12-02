@@ -28,35 +28,10 @@ section Points
 
 variable (L : RelativeGroupLaw K f)
 
-theorem pull_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
-    {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t f) (β : SchemeHomOver f f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (x ⊚ β) =
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) ⊚ β :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
 theorem one_coe {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
     (L.one t).1 = t ≫ (L.one (𝟙 (Spec (CommRingCat.of K)))).1 := by
   have h := L.one_natural (𝟙 (Spec (CommRingCat.of K))) t t (Category.comp_id t)
   exact (congrArg Subtype.val h).symm
-
-theorem pull_one {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
-    {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.one t) = L.one t' :=
-  L.one_natural t t' ψ hψ
-
-theorem pull_inv {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
-    {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x) =
-      L.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := L.pointGroup t'
-  have h1 : L.mul t' (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x))
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = L.one t' := by
-    rw [← L.mul_natural t t' ψ hψ, L.inv_mul_cancel, pull_one]
-  change (GoodReductionJacobian.schemeHomOverComp ψ hψ (L.inv t x)) *
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) = 1 at h1
-  exact eq_inv_of_mul_eq_one_left h1
 
 variable {L}
 variable {β : SchemeHomOver f f} (hβ : IsHom L β)

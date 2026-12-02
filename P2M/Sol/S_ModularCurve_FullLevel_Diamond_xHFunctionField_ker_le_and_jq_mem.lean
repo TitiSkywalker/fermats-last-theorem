@@ -12,11 +12,6 @@ namespace InclH1Aux
 open CongruenceSubgroup ModularCurve ModularCurve.FullLevel
 open scoped MatrixGroups
 
-theorem intCast_zmod_eq_one_of_dvd {m n : ℕ} (h : n ∣ m) (d : ℤ) (hd : ((d : ZMod m)) = 1) :
-    ((d : ZMod n)) = 1 := by
-  have h1 := congrArg (ZMod.castHom h (ZMod n)) hd
-  rwa [map_intCast, map_one] at h1
-
 theorem intCast_zmod_eq_zero_of_dvd {m n : ℕ} (h : n ∣ m) (c : ℤ) (hc : ((c : ZMod m)) = 0) :
     ((c : ZMod n)) = 0 := by
   have h1 := congrArg (ZMod.castHom h (ZMod n)) hc

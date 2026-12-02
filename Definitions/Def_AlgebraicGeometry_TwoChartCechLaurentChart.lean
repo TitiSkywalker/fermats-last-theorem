@@ -84,19 +84,10 @@ theorem residue_ofPowerSeries_mul_derivative_ofPowerSeries (p q : PowerSeries R)
     residue R (HahnSeries.ofPowerSeries ℤ R p * derivative R (HahnSeries.ofPowerSeries ℤ R q)) = 0 := by
   rw [derivative_ofPowerSeries, ← map_mul, residue_ofPowerSeries]
 
-theorem residue_single_neg_one_mul_derivative_single_one :
-    residue R (HahnSeries.single (-1) (1 : R) * derivative R (HahnSeries.single 1 (1 : R))) = 1 := by
-  rw [residue_apply, HahnSeries.coeff_single_mul, one_mul, derivative_coeff, HahnSeries.coeff_single]
-  norm_num
-
 theorem map_derivative {S : Type*} [CommRing S] (τ : R →+* S) (x : LaurentSeries R) :
     (derivative R x).map τ = derivative S (x.map τ) := by
   ext n
   rw [HahnSeries.map_coeff, derivative_coeff, derivative_coeff, HahnSeries.map_coeff, map_zsmul]
-
-theorem residue_map {S : Type*} [CommRing S] (τ : R →+* S) (x : LaurentSeries R) :
-    residue S (x.map τ) = τ (residue R x) := by
-  rw [residue_apply, residue_apply, HahnSeries.map_coeff]
 
 end LaurentSeries
 
@@ -143,10 +134,6 @@ def expandDerivation :
       Λ.expand f * LaurentSeries.derivative R (Λ.expand g) + Λ.expand g * LaurentSeries.derivative R (Λ.expand f)
     rw [map_mul, LaurentSeries.derivative_mul_def, mul_comm (LaurentSeries.derivative R (Λ.expand f))]
 
-theorem expandDerivation_apply (f : 𝒰.A01) :
-    letI := Λ.expandModule
-    Λ.expandDerivation f = LaurentSeries.derivative R (Λ.expand f) := rfl
-
 def expandKaehler :
     letI := Λ.expandModule
     Ω[𝒰.A01⁄R] →ₗ[𝒰.A01] LaurentSeries R :=
@@ -162,13 +149,6 @@ theorem expandKaehler_smul_D (f g : 𝒰.A01) :
   change Λ.expandDerivation.liftKaehlerDifferential (f • KaehlerDifferential.D R 𝒰.A01 g) = _
   rw [LinearMap.map_smul, Derivation.liftKaehlerDifferential_comp_D]
   rfl
-
-theorem expandKaehler_D (g : 𝒰.A01) :
-    letI := Λ.expandModule
-    Λ.expandKaehler (KaehlerDifferential.D R 𝒰.A01 g) = LaurentSeries.derivative R (Λ.expand g) := by
-  letI := Λ.expandModule
-  haveI := Λ.isScalarTower_expandModule
-  exact Λ.expandDerivation.liftKaehlerDifferential_comp_D g
 
 def residue : Ω[𝒰.A01⁄R] →ₗ[R] R where
   toFun ω := letI := Λ.expandModule; LaurentSeries.residue R (Λ.expandKaehler ω)
@@ -195,53 +175,13 @@ theorem residue_smul_D (f g : 𝒰.A01) :
       (Λ.expand f * LaurentSeries.derivative R (Λ.expand g)).coeff (-1) := by
   rw [residue_apply, expandKaehler_smul_D]
 
-theorem residue_D (g : 𝒰.A01) :
-    Λ.residue (KaehlerDifferential.D R 𝒰.A01 g) = (LaurentSeries.derivative R (Λ.expand g)).coeff (-1) := by
-  rw [residue_apply, expandKaehler_D]
-
 def IsRegular {B : Type*} [CommRing B] [Algebra R B] (ρ : B →ₐ[R] 𝒰.A01) : Prop :=
   ∀ b : B, Λ.expand (ρ b) ∈ (HahnSeries.ofPowerSeries ℤ R).range
-
-theorem IsRegular.exists_eq_ofPowerSeries {B : Type*} [CommRing B] [Algebra R B] {ρ : B →ₐ[R] 𝒰.A01}
-    (h : Λ.IsRegular ρ) (b : B) : ∃ p : PowerSeries R, HahnSeries.ofPowerSeries ℤ R p = Λ.expand (ρ b) :=
-  h b
 
 def HasParameter {B : Type*} [CommRing B] [Algebra R B] (ρ : B →ₐ[R] 𝒰.A01) : Prop :=
   ∃ b : B, Λ.expand (ρ b) = HahnSeries.single 1 1
 
 end LaurentChart
-
-def formalDisc (R : Type u) [CommRing R] : Cover.{u, u} R :=
-  letI : Algebra R (LaurentSeries R) := (HahnSeries.C : R →+* LaurentSeries R).toAlgebra
-  letI : Algebra R (PowerSeries R) := inferInstance
-  { A0 := LaurentSeries R
-    A1 := PowerSeries R
-    A01 := LaurentSeries R
-    ρ0 := AlgHom.id R _
-    ρ1 := { (HahnSeries.ofPowerSeries ℤ R) with
-      commutes' := fun r => by
-        change HahnSeries.ofPowerSeries ℤ R (algebraMap R (PowerSeries R) r) = HahnSeries.C r
-        rw [PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C] } }
-
-def formalDiscChart (R : Type u) [CommRing R] : (formalDisc R).LaurentChart where
-  expand := RingHom.id _
-  expand_algebraMap _ := rfl
-
-theorem formalDiscChart_isRegular (R : Type u) [CommRing R] : (formalDiscChart R).IsRegular (formalDisc R).ρ1 :=
-  fun a => ⟨a, rfl⟩
-
-theorem formalDiscChart_hasParameter (R : Type u) [CommRing R] :
-    (formalDiscChart R).HasParameter (formalDisc R).ρ1 :=
-  ⟨PowerSeries.X, by
-    change HahnSeries.ofPowerSeries ℤ R PowerSeries.X = HahnSeries.single 1 1
-    exact HahnSeries.ofPowerSeries_X⟩
-
-theorem formalDiscChart_residue_tinv_dt (R : Type u) [CommRing R] (f g : (formalDisc R).A01)
-    (hf : f = HahnSeries.single (-1) (1 : R)) (hg : g = HahnSeries.single 1 (1 : R)) :
-    (formalDiscChart R).residue (f • KaehlerDifferential.D R (formalDisc R).A01 g) = 1 := by
-  rw [LaurentChart.residue_smul_D]
-  subst hf hg
-  exact LaurentSeries.residue_single_neg_one_mul_derivative_single_one R
 
 end TwoChartCech.Cover
 
@@ -262,31 +202,7 @@ structure IsCompletionAlong (Λ : 𝒰.LaurentChart) {B : Type*} [CommRing B] [A
 
 end TwoChartCech.Cover.LaurentChart
 
-theorem PowerSeries.forall_coeff_eq_zero_iff_mem_ker_constantCoeff_pow (R : Type*) [CommRing R] (n : ℕ)
-    (a : PowerSeries R) :
-    (∀ k : ℕ, k < n → PowerSeries.coeff k a = 0) ↔ a ∈ RingHom.ker (PowerSeries.constantCoeff (R := R)) ^ n := by
-  have hker : RingHom.ker (PowerSeries.constantCoeff (R := R)) = Ideal.span {PowerSeries.X} := by
-    ext φ
-    rw [RingHom.mem_ker, Ideal.mem_span_singleton, PowerSeries.X_dvd_iff]
-  rw [hker, Ideal.span_singleton_pow, Ideal.mem_span_singleton, PowerSeries.X_pow_dvd_iff]
-
 namespace TwoChartCech.Cover
-
-def formalDiscPoint (R : Type u) [CommRing R] : (formalDisc R).A1 →ₐ[R] R :=
-  { (PowerSeries.constantCoeff : PowerSeries R →+* R) with
-    commutes' := fun r => by
-      change PowerSeries.constantCoeff (algebraMap R (PowerSeries R) r) = r
-      rw [PowerSeries.algebraMap_eq]
-      exact PowerSeries.constantCoeff_C r }
-
-theorem formalDiscChart_isCompletionAlong (R : Type u) [CommRing R] :
-    (formalDiscChart R).IsCompletionAlong (formalDisc R).ρ1 (formalDiscPoint R) where
-  isRegular := formalDiscChart_isRegular R
-  exists_coeff_eq n p := ⟨p, fun k _ => HahnSeries.ofPowerSeries_apply_coeff p k⟩
-  forall_coeff_eq_zero_iff n a := by
-    refine Iff.trans ?_ (PowerSeries.forall_coeff_eq_zero_iff_mem_ker_constantCoeff_pow R n a)
-    simp only [show ∀ b, (formalDiscChart R).expand ((formalDisc R).ρ1 b) = HahnSeries.ofPowerSeries ℤ R b from
-      fun _ => rfl, HahnSeries.ofPowerSeries_apply_coeff]
 
 end TwoChartCech.Cover
 

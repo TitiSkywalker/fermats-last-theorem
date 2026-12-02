@@ -116,17 +116,6 @@ theorem serR_pow (R : Type*) [CommRing R] (p : PowerSeries ℤ) (n : ℕ) : serR
   | zero => rw [pow_zero, pow_zero, serR_one]
   | succ n ih => rw [pow_succ, serR_mul, ih, pow_succ]
 
-theorem coeffMap_serR {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (p : PowerSeries ℤ) :
-    coeffMap f (serR R p) = serR S p := by
-  ext n
-  rw [coeffMap_coeff]
-  simp only [serR]
-  rcases le_or_gt 0 n with hn | hn
-  · lift n to ℕ using hn
-    rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
-      PowerSeries.coeff_map, eq_intCast, eq_intCast, map_intCast]
-  · rw [ModularCurve.ofPowerSeries_coeff_of_neg _ hn, ModularCurve.ofPowerSeries_coeff_of_neg _ hn, map_zero]
-
 def invDelta (R : Type*) [CommRing R] : LaurentSeries R :=
   HahnSeries.single (-1 : ℤ) (1 : R) * serR R dedekindEtaUnitInv
 
@@ -140,10 +129,6 @@ theorem serR_delta_mul_invDelta (R : Type*) [CommRing R] :
   show HahnSeries.single ((1 : ℤ) + -1) (1 : R) = 1
   rw [add_neg_cancel]
   rfl
-
-theorem coeffMap_invDelta {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
-    coeffMap f (invDelta R) = invDelta S := by
-  rw [invDelta, invDelta, map_mul, coeffMap_serR, coeffMap_single, map_one]
 
 theorem gammaH_levelH_le_Gamma1 (q M' : ℕ) :
     CohCarrier.GammaH (q ^ 2 * M') (levelH q M') ≤ CongruenceSubgroup.Gamma1 q := by
@@ -645,9 +630,6 @@ theorem coe_sum_mul_pow {n : ℕ} (x : Fin n → R.integers) (y : R.integers) :
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
 
-theorem residue_sub_eq_zero_iff (x y : R.integers) : R.residue (x - y) = 0 ↔ R.residue x = R.residue y := by
-  rw [map_sub, sub_eq_zero]
-
 theorem residue_sum_mul_pow {n : ℕ} (x : Fin n → R.integers) (y : R.integers) :
     R.residue (∑ m, x m * y ^ (m : ℕ)) = ∑ m, R.residue (x m) * R.residue y ^ (m : ℕ) := by
   rw [map_sum]
@@ -663,55 +645,6 @@ theorem coe_residue_sum_mul_pow {n : ℕ}
   rw [AddSubmonoidClass.coe_finsetSum]
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [MulMemClass.coe_mul, SubmonoidClass.coe_pow]
-
-theorem liftIndep_pow_j (hA : A.LiesOverPrime q)
-    (hR : ∀ f : fieldBar q M', f ∈ R.integers ↔
-      ∃ x y : LaurentSeries A, coeffMap (IsLocalRing.residue A) y ≠ 0 ∧
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x)
-    (hpin : ∀ (y : LaurentSeries A) (hy : coeffMap A.subtype y ∈ fieldBar q M'),
-        ∃ hOy : (⟨coeffMap A.subtype y, hy⟩ : fieldBar q M') ∈ R.integers,
-          ((R.residue ⟨_, hOy⟩ : qExpFunctionFieldC (ResidueField A)
-              (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))) : LaurentSeries (ResidueField A)) =
-            coeffMap (IsLocalRing.residue A) y)
-    (hres : ∀ (f : fieldBar q M') (hf : f ∈ R.integers) (x y : LaurentSeries A),
-      coeffMap (IsLocalRing.residue A) y ≠ 0 →
-        (f : LaurentSeries (AlgebraicClosure ℚ)) * coeffMap A.subtype y = coeffMap A.subtype x →
-          ((R.residue ⟨f, hf⟩ : qExpFunctionFieldC (ResidueField A)
-              (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))) : LaurentSeries (ResidueField A)) *
-            coeffMap (IsLocalRing.residue A) y = coeffMap (IsLocalRing.residue A) x)
-    (j : fieldBar q M') (hj : j ∈ R.integers)
-    (hjc : ((R.residue ⟨j, hj⟩ : qExpFunctionFieldC (ResidueField A)
-          (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))) : LaurentSeries (ResidueField A)).coeff (-1) ≠ 0)
-    (c : Fin q → KB q M') (hc : ∀ m, algebraMap (KB q M') (fieldBar q M') (c m) ∈ R.integers)
-    (hlt : R.integers.valuation (∑ m, algebraMap (KB q M') (fieldBar q M') (c m) * j ^ (m : ℕ)) < 1) :
-    ∀ m, R.integers.valuation (algebraMap (KB q M') (fieldBar q M') (c m)) < 1 := by
-  classical
-  haveI : CharP (ResidueField A) q := ValuationSubring.charP_residueField_of_liesOverPrime_def Fact.out hA
-
-  have hres := fun m => residue_algebraMap_KB_eq_qExpand q M' A R hA hR hpin hres (c m) (hc m)
-  choose e heE0 he using hres
-
-  let cO : Fin q → R.integers := fun m => ⟨algebraMap (KB q M') (fieldBar q M') (c m), hc m⟩
-  let jO : R.integers := ⟨j, hj⟩
-  have hsum0 : R.residue (∑ m, cO m * jO ^ (m : ℕ)) = 0 := by
-    rw [← valuation_lt_one_iff_residue_eq_zero q M' A R, coe_sum_mul_pow q M' A R]
-    exact hlt
-  rw [residue_sum_mul_pow q M' A R] at hsum0
-
-  have hser : ∑ m, qExpand (ResidueField A) q (e m) *
-      ((R.residue jO : qExpFunctionFieldC (ResidueField A) (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))) :
-        LaurentSeries (ResidueField A)) ^ (m : ℕ) = 0 := by
-    have h := congrArg Subtype.val hsum0
-    rw [ZeroMemClass.coe_zero, coe_residue_sum_mul_pow q M' A] at h
-    rw [← h]
-    refine Finset.sum_congr rfl fun m _ => ?_
-    rw [← he m]
-  have hzero := qExpand_linearIndependent_pow q (ResidueField A) _ hjc e hser
-  intro m
-  have hm : R.residue (cO m) = 0 := by
-    apply Subtype.ext
-    rw [he m, hzero m, map_zero, ZeroMemClass.coe_zero]
-  exact (valuation_lt_one_iff_residue_eq_zero q M' A R (cO m)).mpr hm
 
 omit [Fact (Nat.Prime q)] [NeZero M'] hqM in
 theorem linearIndependent_of_liftIndep {K L : Type*} [Field K] [Field L] [Algebra K L]

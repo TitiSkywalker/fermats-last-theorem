@@ -92,21 +92,6 @@ theorem translation_comp_eq_comp_translation (x : Pt f) :
 
 end Hom
 
-theorem translation_comp_schemeNsmul (L : RelativeGroupLaw k f) (hc : L.IsCommutative)
-    (P : L.AlgPoints hc k) (n : ℕ) (hP : n • P = 0) :
-    translation f L (RelativeGroupLaw.AlgPoints.toPoint P) ≫ L.schemeNsmul n = L.schemeNsmul n :=
-  AlgebraicGeometry.RiemannForm.translation_comp_schemeNsmul_of_nsmul_eq_zero k f L hc P n hP
-
-theorem translation_toPoint_comp_eq_comp_translation (L : RelativeGroupLaw k f) (LB : RelativeGroupLaw k g)
-    (φ : A ⟶ B) (hφ : φ ≫ g = f)
-    (hφhom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t f),
-      CerednikDrinfeld.QM.mapPt φ hφ (L.mul t P Q) =
-        LB.mul t (CerednikDrinfeld.QM.mapPt φ hφ P) (CerednikDrinfeld.QM.mapPt φ hφ Q))
-    (hc : L.IsCommutative) (P : L.AlgPoints hc k) :
-    translation f L (RelativeGroupLaw.AlgPoints.toPoint P) ≫ φ =
-      φ ≫ translation g LB (CerednikDrinfeld.QM.mapPt φ hφ (RelativeGroupLaw.AlgPoints.toPoint P)) :=
-  translation_comp_eq_comp_translation L LB φ hφ hφhom _
-
 section CardFrame
 
 variable (L : RelativeGroupLaw k f) (hc : L.IsCommutative) (LB : RelativeGroupLaw k g) (φ : A ⟶ B) (hφ : φ ≫ g = f)

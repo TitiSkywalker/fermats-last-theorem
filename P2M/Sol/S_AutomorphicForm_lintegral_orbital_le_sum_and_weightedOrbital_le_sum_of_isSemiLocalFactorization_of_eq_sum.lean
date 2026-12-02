@@ -126,12 +126,6 @@ variable {L : Type} [Field L] [NumberField L]
 theorem secondCountable_adele : SecondCountableTopology (AdeleRing (𝓞 L) L) :=
   NumberField.AdeleRing.secondCountableTopology L
 
-theorem secondCountable_idele : SecondCountableTopology (AdeleRing (𝓞 L) L)ˣ := by
-  haveI := secondCountable_adele (L := L)
-  haveI : SecondCountableTopology (AdeleRing (𝓞 L) L)ᵐᵒᵖ :=
-    MulOpposite.opHomeomorph.symm.secondCountableTopology
-  exact Units.isEmbedding_embedProduct.secondCountableTopology
-
 theorem secondCountable_gl : SecondCountableTopology (AdelicGL2 (𝓞 L) L) := by
   haveI := secondCountable_adele (L := L)
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) :=

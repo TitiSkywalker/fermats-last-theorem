@@ -154,33 +154,12 @@ variable {k}
 @[scoped simp] theorem red_tmul (x : X →ₐ[𝓞] Y) (c : k) (r : X) : red k x (c ⊗ₜ[𝓞] r) = c ⊗ₜ[𝓞] x r := by
   rw [red, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
 
-theorem red_comp {Z : Type*} [CommRing Z] [Algebra 𝓞 Z] (x : X →ₐ[𝓞] Y) (y : Y →ₐ[𝓞] Z) :
-    red k (y.comp x) = (red k y).comp (red k x) := by
-  refine Algebra.TensorProduct.ext' fun c r => ?_
-  simp [red_tmul]
-
 theorem sub_mem_span_of_red_eq (hk : Surjective (algebraMap 𝓞 k)) {p : ℕ}
     (hker : RingHom.ker (algebraMap 𝓞 k) = Ideal.span {(p : 𝓞)})
     {x x' : X →ₐ[𝓞] Y} (h : red k x = red k x') (r : X) :
     x r - x' r ∈ Ideal.span {(p : Y)} := by
   rw [← Deformation.SpecialFibre.ker_reduction_eq_span (ℛ := Y) hk hker, RingHom.mem_ker,
     Deformation.SpecialFibre.reduction_apply, TensorProduct.tmul_sub, ← red_tmul, ← red_tmul, h, sub_self]
-
-theorem red_eq_of_forall_sub_mem_span (hk : Surjective (algebraMap 𝓞 k)) {p : ℕ}
-    (hker : RingHom.ker (algebraMap 𝓞 k) = Ideal.span {(p : 𝓞)})
-    {x x' : X →ₐ[𝓞] Y} (h : ∀ r : X, x r - x' r ∈ Ideal.span {(p : Y)}) :
-    red k x = red k x' := by
-  refine Algebra.TensorProduct.ext' fun c r => ?_
-  rw [red_tmul, red_tmul]
-  have h1 : (1 : k) ⊗ₜ[𝓞] (x r - x' r) = 0 := by
-    have := h r
-    rw [← Deformation.SpecialFibre.ker_reduction_eq_span (ℛ := Y) hk hker, RingHom.mem_ker] at this
-    exact this
-  rw [TensorProduct.tmul_sub, sub_eq_zero] at h1
-  calc c ⊗ₜ[𝓞] x r = c • ((1 : k) ⊗ₜ[𝓞] x r) := by
-        rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    _ = c • ((1 : k) ⊗ₜ[𝓞] x' r) := by rw [h1]
-    _ = c ⊗ₜ[𝓞] x' r := by rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
 
 end Reduction
 

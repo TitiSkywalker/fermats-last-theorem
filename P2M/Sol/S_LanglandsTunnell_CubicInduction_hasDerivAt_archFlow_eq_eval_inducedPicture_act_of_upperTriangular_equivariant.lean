@@ -273,8 +273,6 @@ namespace IP
 
 open MvPolynomial
 
-theorem fin3 (i : Fin 3) : i = 0 ∨ i = 1 ∨ i = 2 := by fin_cases i <;> decide
-
 theorem det_ne_zero_of_colOrth (o : E33)
     (ho : ∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0) : (Matrix.of o).det ≠ 0 := by
   have h1 := congrArg Matrix.det ((colOrth_iff o).mp ho)

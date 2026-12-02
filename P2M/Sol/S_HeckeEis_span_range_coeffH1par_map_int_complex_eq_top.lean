@@ -12,20 +12,6 @@ p2m_export "HeckeEis" "BinaryForm binaryFormRepSL coeffParabolicCocycles coeffH1
 namespace C2Cor
 p2m_open "HeckeEis"
 
-theorem injective_of_bases {A B : Type*} [AddCommGroup A] [AddCommGroup B] [Module ℂ B] {t : ℕ}
-    (b : Module.Basis (Fin t) ℤ A) (c : Module.Basis (Fin t) ℂ B) (Φ : A →+ B) (h : ∀ i, c i = Φ (b i)) :
-    Function.Injective Φ := by
-  classical
-  refine (injective_iff_map_eq_zero Φ).mpr fun x hx => ?_
-  rw [← b.sum_repr x, map_sum] at hx
-  simp only [map_zsmul, ← h] at hx
-  have hx' : ∑ i, ((b.repr x i : ℤ) : ℂ) • c i = 0 := by simpa only [Int.cast_smul_eq_zsmul] using hx
-  have hc := (linearIndependent_iff'.mp c.linearIndependent) Finset.univ _ hx'
-  rw [← b.sum_repr x]
-  refine Finset.sum_eq_zero fun i _ => ?_
-  have : b.repr x i = 0 := by exact_mod_cast hc i (Finset.mem_univ i)
-  rw [this, zero_smul]
-
 theorem span_eq_top_of_bases {A B : Type*} [AddCommGroup A] [AddCommGroup B] [Module ℂ B] {t : ℕ}
     (b : Module.Basis (Fin t) ℤ A) (c : Module.Basis (Fin t) ℂ B) (Φ : A →+ B) (h : ∀ i, c i = Φ (b i)) :
     Submodule.span ℂ (Set.range Φ) = ⊤ := by

@@ -33,9 +33,6 @@ theorem degree_ex {i : ℕ} (hi : i ≤ n) : (ex n i).degree = n := by
   rw [ex, (map_add Finsupp.degree), Finsupp.degree_single, Finsupp.degree_single]
   omega
 
-theorem ex_sub_sub {i : ℕ} (hi : i ≤ n) : ex n (n - (n - i)) = ex n i := by
-  rw [Nat.sub_sub_self hi]
-
 theorem eq_ex_of_degree {d : Fin 2 →₀ ℕ} (hd : d.degree = n) : d = ex n (d 0) ∧ d 0 ≤ n := by
   have hsum : d 0 + d 1 = n := by
     rw [← hd, Finsupp.degree_eq_sum, Fin.sum_univ_two]

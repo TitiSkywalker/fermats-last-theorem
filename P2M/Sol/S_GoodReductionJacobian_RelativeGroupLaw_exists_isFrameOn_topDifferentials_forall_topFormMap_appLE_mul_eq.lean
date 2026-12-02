@@ -114,11 +114,6 @@ lemma comp_hom_app_pls_top (f : X ⟶ Y) (g : Y ⟶ Z) (M : Z.Modules) (s : Γ(M
       pullbackLocalSection (f ≫ g) s :=
   comp_hom_app_pls f g M ⊤ s
 
-lemma map_app_pls_top (f : X ⟶ Y) {M N : Y.Modules} (θ : M ⟶ N) (s : Γ(M, ⊤)) :
-    ((Scheme.Modules.pullback f).map θ).app ⊤ (pullbackLocalSection f s) =
-      pullbackLocalSection f (θ.app ⊤ s) :=
-  map_app_pls f θ ⊤ s
-
 lemma app_smul_top {M N : X.Modules} (φ : M ⟶ N) (r : Γ(X, ⊤)) (x : Γ(M, ⊤)) :
     φ.app ⊤ (r • topSec M x) = r • topSec N (φ.app ⊤ x) :=
   Scheme.Modules.Hom.app_smul φ r x
@@ -257,28 +252,10 @@ lemma σV_φ₂ : σV g LG V ≫ φ₂ g V = (LG.one (V.ι ≫ g)).1 := by
 
 abbrev eV : (↑V : Scheme.{u}) ⟶ G := (LG.one (V.ι ≫ g)).1
 
-def trivV : (Scheme.Modules.pullback V.ι).obj (g.topDifferentials d) ≅
-    (Scheme.Modules.pullback (eV g LG V)).obj (g.topDifferentials d) :=
-  ((Scheme.Modules.pullbackCongr (σV_φm g LG V)).app (g.topDifferentials d)).symm ≪≫
-    ((Scheme.Modules.pullbackComp (σV g LG V) (φm g LG V)).app (g.topDifferentials d)).symm ≪≫
-    (Scheme.Modules.pullback (σV g LG V)).mapIso (Ψ g LG d V hV) ≪≫
-    (Scheme.Modules.pullbackComp (σV g LG V) (φ₂ g V)).app (g.topDifferentials d) ≪≫
-    (Scheme.Modules.pullbackCongr (σV_φ₂ g LG V)).app (g.topDifferentials d)
-
 abbrev e₀ : Spec (CommRingCat.of K) ⟶ G := (LG.one (𝟙 _)).1
 
 lemma eV_eq : eV g LG V = (V.ι ≫ g) ≫ e₀ g LG :=
   (congrArg Subtype.val (LG.one_natural (𝟙 _) (V.ι ≫ g) (V.ι ≫ g) (Category.comp_id _))).symm
-
-lemma eV_preimage_eq_top {U : G.Opens} (hU : ∀ p : Spec (CommRingCat.of K), (e₀ g LG).base p ∈ U) :
-    (eV g LG V) ⁻¹ᵁ U = ⊤ := by
-  ext v
-  constructor
-  · intro; trivial
-  · intro _
-    change (eV g LG V).base v ∈ U
-    rw [eV_eq, Scheme.Hom.comp_apply]
-    exact hU _
 
 section smooth
 variable [Smooth g] [SmoothOfRelativeDimension d g]
@@ -293,22 +270,6 @@ lemma exists_frame_nhds_unit : ∃ (U : G.Opens) (s : Γ(g.topDifferentials d, U
   refine ⟨U, s, fun p => ?_, hs⟩
   have : p = IsLocalRing.closedPoint K := Subsingleton.elim _ _
   rw [this]; exact hU
-
-lemma exists_frame_eV : ∃ t : Γ((Scheme.Modules.pullback (eV g LG V)).obj (g.topDifferentials d), ⊤),
-    Scheme.Modules.IsFrameOn t ⊤ := by
-  obtain ⟨U, s, hU, hs⟩ := exists_frame_nhds_unit g LG d
-  have htop : (eV g LG V) ⁻¹ᵁ U = ⊤ := eV_preimage_eq_top g LG V hU
-  refine ⟨((Scheme.Modules.pullback (eV g LG V)).obj (g.topDifferentials d)).presheaf.map (eqToHom htop.symm).op
-    (Scheme.Modules.pullbackLocalSection (eV g LG V) s), ?_⟩
-  have h := (hs.pullbackLocalSection (eV g LG V))
-  exact (h.map (eqToHom htop.symm)).mono htop.ge
-
-include LG hV in
-
-lemma exists_frame_pullback_ι : ∃ t : Γ((Scheme.Modules.pullback V.ι).obj (g.topDifferentials d), ⊤),
-    Scheme.Modules.IsFrameOn t ⊤ := by
-  obtain ⟨t, ht⟩ := exists_frame_eV g LG d V
-  exact ⟨(trivV g LG d V hV).inv.app ⊤ t, ht.map_iso (trivV g LG d V hV).symm⟩
 
 def U₀ : G.Opens := (exists_frame_nhds_unit g LG d).choose
 def s₀ : Γ(g.topDifferentials d, U₀ g LG d) := (exists_frame_nhds_unit g LG d).choose_spec.choose
@@ -944,13 +905,6 @@ theorem topToSections_smul' {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X �
     f.topToSections d U (c • η) = c • f.topToSections d U η :=
   topToSections_smul f d U c η
 
-theorem topToSections_add {A : Type u} [CommRing A] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of A))
-    (d : ℕ) (U : X.Opens) (η η' : ⋀[Γ(X, U)]^d (f.kaehlerPresheaf.obj (op U))) :
-    f.topToSections d U (η + η') = f.topToSections d U η + f.topToSections d U η' := by
-  unfold Scheme.Hom.topToSections
-  rw [map_add]
-  exact map_add _ _ _
-
 section chart
 
 variable {A B : Type u} [CommRing A] [CommRing B] [Algebra A B]
@@ -1058,16 +1012,6 @@ namespace KeyLeftSkel
 
 variable {K : Type u} [Field K] {G : Scheme.{u}} (g : G ⟶ Spec (CommRingCat.of K)) (LG : RelativeGroupLaw K g)
 
-theorem comp_mulMap {Z : Scheme.{u}} (ψ : Z ⟶ pullback g g) :
-    ψ ≫ mulMap g LG =
-      (LG.mul (ψ ≫ pullback.fst g g ≫ g) ⟨ψ ≫ pullback.fst g g, rfl⟩
-        ⟨ψ ≫ pullback.snd g g, by rw [Category.assoc, ← pullback.condition]⟩).1 := by
-  have hψ : ψ ≫ (pullback.fst g g ≫ g) = ψ ≫ pullback.fst g g ≫ g := rfl
-  have key := congrArg Subtype.val (LG.mul_natural (pullback.fst g g ≫ g) (ψ ≫ pullback.fst g g ≫ g) ψ hψ
-    ⟨pullback.fst g g, rfl⟩ ⟨pullback.snd g g, pullback.condition.symm⟩)
-  rw [schemeHomOverComp_coe] at key
-  exact key
-
 abbrev GGG : Scheme.{u} := pullback (pullback.fst g g ≫ g) g
 abbrev p12 : GGG g ⟶ pullback g g := pullback.fst (pullback.fst g g ≫ g) g
 abbrev p3 : GGG g ⟶ G := pullback.snd (pullback.fst g g ≫ g) g
@@ -1128,9 +1072,6 @@ theorem k3_mulMap : k3 g LG ≫ mulMap g LG = (Paby g LG).1 := by
   rw [comp_mulMap_eq g LG (tGGG g) (k3 g LG) (Pab g LG) (Py g) (k3_fst g LG) (k3_snd g LG)]
   exact congrArg Subtype.val (Pab_y_eq_Paby g LG)
 
-theorem k2_mulMap_eq_k1_snd : k2 g ≫ mulMap g LG = k1 g LG ≫ pullback.snd g g := by
-  rw [k2_mulMap, k1_snd]
-
 end KeyLeftSkel
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_isFrameOn_topDifferentials_forall_topFormMap_appLE_mul_eq.KeyLeftSkel"
 
@@ -1187,10 +1128,6 @@ def θ3 [SmoothOfRelativeDimension d g] : letI := (gGG g).sectionsAlgebra T
   (exists_θ3 g d T hT).choose
 
 scoped instance [SmoothOfRelativeDimension d g] : IsIso (θ3 g d T hT) := (exists_θ3 g d T hT).choose_spec.1
-
-lemma θ3_formula [SmoothOfRelativeDimension d g] : letI := (gGG g).sectionsAlgebra T
-    DkChart.ChartFormula g (gXT g T hT) (φ3 g T) d (θ3 g d T hT) :=
-  (exists_θ3 g d T hT).choose_spec.2
 
 section kappa
 

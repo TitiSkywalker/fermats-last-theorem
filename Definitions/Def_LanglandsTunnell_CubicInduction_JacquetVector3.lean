@@ -16,9 +16,6 @@ def polyGauss3 : Set (Matrix (Fin 2) (Fin 3) ℝ → ℂ) :=
   {S | ∃ p : MvPolynomial (Fin 2 × Fin 3) ℂ,
     S = fun M => MvPolynomial.eval (fun v : Fin 2 × Fin 3 => ((M v.1 v.2 : ℝ) : ℂ)) p * gaussian3 M}
 
-theorem gaussian3_mem_polyGauss3 : gaussian3 ∈ polyGauss3 :=
-  ⟨MvPolynomial.C 1, by funext M; simp⟩
-
 def godementInner3 (ψ : AddChar (InfiniteAdeleRing ℚ) ℂ) (S : Matrix (Fin 2) (Fin 3) ℝ → ℂ)
     (h : Matrix (Fin 2) (Fin 2) ℝ) (m : Matrix (Fin 3) (Fin 3) ℝ) : ℂ :=
   ∫ v : Fin 2 → ℝ,

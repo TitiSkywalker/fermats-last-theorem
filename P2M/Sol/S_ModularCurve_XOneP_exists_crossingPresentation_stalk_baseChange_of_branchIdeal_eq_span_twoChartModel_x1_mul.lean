@@ -190,14 +190,6 @@ theorem maximalIdeal_localization_tensor_eq [Finite (ResidueField R)]
 
 end Core
 
-theorem maximalIdeal_eq_map_symm {S L : Type*} [CommRing S] [CommRing L] [IsLocalRing S]
-    [IsLocalRing L] (e : S ≃+* L) :
-    maximalIdeal S = (maximalIdeal L).map e.symm := by
-  ext s
-  rw [Ideal.map_symm, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, IsLocalRing.mem_maximalIdeal,
-    mem_nonunits_iff, mem_nonunits_iff]
-  exact (isUnit_map_iff e s).symm.not
-
 section SchemeSide
 
 open CategoryTheory CategoryTheory.Limits AlgebraicGeometry

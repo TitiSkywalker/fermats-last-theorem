@@ -49,9 +49,6 @@ theorem IsKf.mul {g h : AdelicGL2 (𝓞 F) F} (hg : IsKf g) (hh : IsKf h) : IsKf
 theorem IsKf.inv {g : AdelicGL2 (𝓞 F) F} (hg : IsKf g) : IsKf g⁻¹ :=
   ⟨(adelicMaximalCompact F).inv_mem hg.1, by rw [map_inv, hg.2, inv_one]⟩
 
-theorem isKf_one : IsKf (1 : AdelicGL2 (𝓞 F) F) :=
-  ⟨(adelicMaximalCompact F).one_mem, map_one _⟩
-
 theorem IsKf.valued_le_one {g : AdelicGL2 (𝓞 F) F} (hg : IsKf g) (v : HeightOneSpectrum (𝓞 F)) (i j : Fin 2) :
     Valued.v (L v g i j) ≤ 1 ∧ Valued.v (L v g⁻¹ i j) ≤ 1 :=
   valued_finComponent_apply_le_one hg.1 v i j
@@ -129,10 +126,6 @@ theorem IsLevel.conj {T : Finset (HeightOneSpectrum (𝓞 F))} {e : ℕ} {m k : 
   have hinv : (k⁻¹ * m * k)⁻¹ = k⁻¹ * m⁻¹ * k := by group
   rw [hinv]
   exact key m⁻¹ (fun a b => (hm v hv a b).2) i j
-
-theorem IsLevel.one (T : Finset (HeightOneSpectrum (𝓞 F))) (e : ℕ) : IsLevel T e (1 : AdelicGL2 (𝓞 F) F) := by
-  intro v _ i j
-  simp [L_one, inv_one]
 
 section Upper
 
@@ -264,12 +257,6 @@ theorem isKf_bU (α δ : (AdeleRing (𝓞 F) F)ˣ) (β : AdeleRing (𝓞 F) F)
     · exact hβ
     · rfl
     · exact hδ1
-
-theorem finIdele_fst (A : (FiniteAdeleRing (𝓞 F) F)ˣ) : ((finIdele A : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 = 1 :=
-  rfl
-
-theorem finIdele_snd (A : (FiniteAdeleRing (𝓞 F) F)ˣ) :
-    ((finIdele A : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 = (A : FiniteAdeleRing (𝓞 F) F) := rfl
 
 theorem finIdele_inv (A : (FiniteAdeleRing (𝓞 F) F)ˣ) : (finIdele A)⁻¹ = finIdele A⁻¹ := (map_inv _ _).symm
 
@@ -596,9 +583,6 @@ def Rel (v : HeightOneSpectrum (𝓞 F)) (x y : AdelicGL2 (𝓞 F) F) : Prop :=
   ∃ u : (v.adicCompletion F)ˣ, Valued.v (u : v.adicCompletion F) = 1 ∧
     ∀ j : Fin 2, Valued.v ((u : v.adicCompletion F) * L v x 1 j - L v y 1 j) ≤ rad C.e
 
-theorem rel_refl (v : HeightOneSpectrum (𝓞 F)) (x : AdelicGL2 (𝓞 F) F) : C.Rel v x x :=
-  ⟨1, by simp, fun j => by rw [Units.val_one, one_mul, sub_self, map_zero]; exact zero_le'⟩
-
 theorem rel_symm {v : HeightOneSpectrum (𝓞 F)} {x y : AdelicGL2 (𝓞 F) F} (h : C.Rel v x y) : C.Rel v y x := by
   obtain ⟨u, hu, hj⟩ := h
   refine ⟨u⁻¹, by rw [Units.val_inv_eq_inv_val, map_inv₀, hu, inv_one], fun j => ?_⟩
@@ -623,7 +607,6 @@ theorem rel_trans {v : HeightOneSpectrum (𝓞 F)} {x y w : AdelicGL2 (𝓞 F) F
 
 def RelT (x y : AdelicGL2 (𝓞 F) F) : Prop := ∀ v ∈ C.T, C.Rel v x y
 
-theorem relT_refl (x : AdelicGL2 (𝓞 F) F) : C.RelT x x := fun v _ => C.rel_refl v x
 theorem relT_symm {x y : AdelicGL2 (𝓞 F) F} (h : C.RelT x y) : C.RelT y x := fun v hv => C.rel_symm (h v hv)
 theorem relT_trans {x y w : AdelicGL2 (𝓞 F) F} (h1 : C.RelT x y) (h2 : C.RelT y w) : C.RelT x w :=
   fun v hv => C.rel_trans (h1 v hv) (h2 v hv)

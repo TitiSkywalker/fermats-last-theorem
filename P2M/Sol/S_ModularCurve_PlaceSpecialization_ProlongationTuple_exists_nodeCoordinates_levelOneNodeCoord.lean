@@ -95,34 +95,6 @@ open Finset
 
 variable {B : Type*} [CommRing B]
 
-theorem le_add_of_newton {e a i s : ℕ} (hae : a ≤ e) (hie : i ≤ e) (h : (e - i) * a ≤ e * s) :
-    a ≤ i + s := by
-  rcases Nat.eq_zero_or_pos e with rfl | he
-  · omega
-  · have h1 : e * a ≤ e * (i + s) := by
-      have h2 : (e - i) * a + i * a = e * a := by
-        rw [← Nat.add_mul, Nat.sub_add_cancel hie]
-      have h3 : i * a ≤ i * e := Nat.mul_le_mul_left i hae
-      nlinarith
-    exact Nat.le_of_mul_le_mul_left h1 he
-
-theorem sum_pow_mul_eq_pow_mul_T (G H ϖ : B) (U : Bˣ) (hGH : G * H = ϖ * U)
-    (e a : ℕ) (hae : a ≤ e) (s : Fin (e + 1) → ℕ) (w : Fin (e + 1) → B)
-    (hNP : ∀ i : Fin (e + 1), (e - i) * a ≤ e * s i) :
-    ∑ i : Fin (e + 1), ϖ ^ s i * w i * G ^ (i : ℕ)
-      = G ^ a * ∑ i : Fin (e + 1), w i * G ^ ((i : ℕ) + s i - a) * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i := by
-  have hϖ : ϖ = G * H * ((U⁻¹ : Bˣ) : B) := by
-    rw [hGH, mul_assoc, Units.mul_inv, mul_one]
-  rw [Finset.mul_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  have hi : a ≤ (i : ℕ) + s i := le_add_of_newton hae (Nat.lt_succ_iff.mp i.2) (hNP i)
-  rw [hϖ, mul_pow, mul_pow]
-  have : G ^ (i : ℕ) * G ^ s i = G ^ a * G ^ ((i : ℕ) + s i - a) := by
-    rw [← pow_add, ← pow_add, Nat.add_sub_cancel' hi]
-  calc G ^ s i * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i * w i * G ^ (i : ℕ)
-      = w i * (G ^ (i : ℕ) * G ^ s i) * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i := by ring
-    _ = G ^ a * (w i * G ^ ((i : ℕ) + s i - a) * H ^ s i * ((U⁻¹ : Bˣ) : B) ^ s i) := by rw [this]; ring
-
 end OC
 
 section L

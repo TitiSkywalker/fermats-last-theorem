@@ -65,11 +65,6 @@ theorem ck_comm (N : ℕ) {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠
   · exact ModularForm.coeffHeckeT_coeffHeckeU_comm 2 hco a
   · exact ModularForm.coeffHeckeT_comm 2 hco a
 
-theorem ck_smul (N p : ℕ) (c : ℂ) (a : ℕ → ℂ) : ck N p (c • a) = c • ck N p a := by
-  unfold ck; split_ifs
-  · exact ModularForm.coeffHeckeU_smul p c a
-  · exact ModularForm.coeffHeckeT_smul 2 p c a
-
 theorem qCoeff_smul (c : ℂ) (f : S2 N) (n : ℕ) :
     ModularFormClass.qCoeff ⇑(c • f) n = c * ModularFormClass.qCoeff ⇑f n := by
   have han := ModularFormClass.analyticAt_cuspFunction_zero f one_pos (hΓ N)

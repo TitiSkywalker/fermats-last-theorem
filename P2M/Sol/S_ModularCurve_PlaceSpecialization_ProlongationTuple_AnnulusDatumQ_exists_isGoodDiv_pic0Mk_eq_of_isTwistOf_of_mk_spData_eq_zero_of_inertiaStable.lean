@@ -403,114 +403,9 @@ p2m_open "AlgebraicCurve P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTup
 
 namespace ChainMP
 
-theorem slope_antitone (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (d d' : ℕ) (hd : 1 ≤ d) (hdd' : d ≤ d') (hd' : d' ≤ e) :
-    y d' - y (d' - 1) ≤ y d - y (d - 1) := by
-  induction d', hdd' using Nat.le_induction with
-  | base => exact le_rfl
-  | succ n hdn ih =>
-    have h1 := hconc n (le_trans hd hdn) hd'
-    have h2 := ih (by omega)
-    rw [Nat.add_sub_cancel]
-    linarith
-
-theorem sub_le_mul_first_slope (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (d : ℕ) (hd : d ≤ e) : y d - y 0 ≤ (d : ℤ) * (y 1 - y 0) := by
-  induction d with
-  | zero => simp
-  | succ n ih =>
-    have h1 := slope_antitone e y hconc 1 (n + 1) le_rfl (by omega) hd
-    simp only [Nat.add_sub_cancel, Nat.sub_self] at h1
-    have h2 := ih (by omega)
-    push_cast
-    linarith
-
-theorem mul_last_slope_le_sub (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1)) :
-    ∀ d : ℕ, d ≤ e → (d : ℤ) * (y e - y (e - 1)) ≤ y d - y 0 := by
-  intro d
-  induction d with
-  | zero => intro _; simp
-  | succ n ih =>
-    intro hn
-    have h1 := slope_antitone e y hconc (n + 1) e (by omega) hn le_rfl
-    rw [Nat.add_sub_cancel] at h1
-    have h2 := ih (by omega)
-    push_cast
-    linarith
-
-theorem chain_const_of_concave_of_ends_eq (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (hends : y e = y 0) (hlast : 0 ≤ y e - y (e - 1)) :
-    ∀ d : ℕ, d ≤ e → y d = y 0 := by
-
-  have hslope : ∀ d : ℕ, 1 ≤ d → d ≤ e → 0 ≤ y d - y (d - 1) := fun d hd hde =>
-    hlast.trans (slope_antitone e y hconc d e hd hde le_rfl)
-  have hmono : ∀ d d' : ℕ, d ≤ d' → d' ≤ e → y d ≤ y d' := by
-    intro d d' hdd' hd'
-    induction d', hdd' using Nat.le_induction with
-    | base => exact le_rfl
-    | succ n hdn ih =>
-      have h1 := hslope (n + 1) (by omega) hd'
-      rw [Nat.add_sub_cancel] at h1
-      have h2 := ih (by omega)
-      linarith
-  intro d hd
-  have h1 := hmono 0 d (Nat.zero_le _) hd
-  have h2 := hmono d e hd le_rfl
-  rw [hends] at h2
-  exact le_antisymm h2 h1
-
-theorem one_le_first_slope_of_lt (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (hlt : y 0 < y e) : 1 ≤ y 1 - y 0 := by
-  have h := sub_le_mul_first_slope e y hconc e le_rfl
-  by_contra hc
-  push Not at hc
-  have : (e : ℤ) * (y 1 - y 0) ≤ 0 := mul_nonpos_of_nonneg_of_nonpos (by positivity) (by omega)
-  linarith
-
-theorem one_le_neg_last_slope_of_lt (e : ℕ) (y : ℕ → ℤ)
-    (hconc : ∀ d : ℕ, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1))
-    (hlt : y e < y 0) : 1 ≤ y (e - 1) - y e := by
-  have h := mul_last_slope_le_sub e y hconc e le_rfl
-  by_contra hc
-  push Not at hc
-  have : 0 ≤ (e : ℤ) * (y e - y (e - 1)) := mul_nonneg (by positivity) (by omega)
-  linarith
-
 end ChainMP
 
 namespace ChartOkA2
-
-def D2 (f : ℕ → ℤ) (d : ℕ) : ℤ := f (d - 1) - 2 * f d + f (d + 1)
-
-theorem D2_add (f g : ℕ → ℤ) (d : ℕ) : D2 (fun i => f i + g i) d = D2 f d + D2 g d := by
-  unfold D2; ring
-
-theorem D2_profile_add_twist_eq_neg (γ a : ℕ → ℤ) (Ecirc Dcirc : ℕ → ℤ) (d : ℕ)
-    (hslope : D2 γ d = -(Ecirc d - Dcirc d)) (htwist : Dcirc d = -(D2 a d)) :
-    D2 (fun i => γ i + a i) d = -Ecirc d := by
-  rw [D2_add, hslope, htwist]; ring
-
-theorem hconc_of_D2_nonpos (y : ℕ → ℤ) (e : ℕ)
-    (h : ∀ d, 1 ≤ d → d + 1 ≤ e → D2 y d ≤ 0) :
-    ∀ d, 1 ≤ d → d + 1 ≤ e → y (d + 1) - y d ≤ y d - y (d - 1) := by
-  intro d hd hde
-  have := h d hd hde
-  unfold D2 at this
-  linarith
-
-theorem concave_profile_add_twist (γ a : ℕ → ℤ) (Ecirc Dcirc : ℕ → ℤ) (e : ℕ)
-    (hslope : ∀ d, 1 ≤ d → d + 1 ≤ e → D2 γ d = -(Ecirc d - Dcirc d))
-    (htwist : ∀ d, 1 ≤ d → d + 1 ≤ e → Dcirc d = -(D2 a d))
-    (hE : ∀ d, 0 ≤ Ecirc d) :
-    ∀ d, 1 ≤ d → d + 1 ≤ e → (γ (d + 1) + a (d + 1)) - (γ d + a d) ≤ (γ d + a d) - (γ (d - 1) + a (d - 1)) := by
-  refine hconc_of_D2_nonpos (fun i => γ i + a i) e fun d hd hde => ?_
-  rw [D2_profile_add_twist_eq_neg γ a Ecirc Dcirc d (hslope d hd hde) (htwist d hd hde)]
-  linarith [hE d]
 
 variable {k F : Type*} [Field k] [Field F] [Algebra k F]
 
@@ -769,8 +664,6 @@ set_option autoImplicit false
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_zpow' (v : Place K F) (f : F) (n : ℤ) : v.ord (f ^ n) = n * v.ord f := v.ord_zpow f n
-
 theorem ord_prod_zpow {ι : Type*} (v : Place K F) (s : Finset ι) (f : ι → F) (n : ι → ℤ)
     (hf : ∀ i ∈ s, f i ≠ 0) :
     v.ord (∏ i ∈ s, f i ^ n i) = ∑ i ∈ s, n i * v.ord (f i) := by
@@ -881,16 +774,6 @@ theorem mapDomain_reduceSnd_sndDiv_apply_eq_zero_of_fixed
   rw [Finsupp.support_filter, Finset.mem_filter] at hmem
   exact hmem.2.2 (by rw [hVw]; exact hw)
 
-theorem ord_eq_zero_of_div_eq_mapDomain_sub_smul_single
-    (Dbar : (Place k ↥(modularFunctionFieldC k N)) →₀ ℤ) (m : ℤ)
-    (cusp w : Place k ↥(modularFunctionFieldC k N)) (g : ↥(modularFunctionFieldC k N))
-    (hdiv : ∀ v : Place k ↥(modularFunctionFieldC k N),
-      (Dbar - m • Finsupp.single cusp 1 : (Place k ↥(modularFunctionFieldC k N)) →₀ ℤ) v = v.ord g)
-    (hDbar : Dbar w = 0) (hwc : w ≠ cusp) :
-    w.ord g = 0 := by
-  rw [← hdiv w, Finsupp.sub_apply, Finsupp.smul_apply, Finsupp.single_apply, if_neg hwc.symm, hDbar]
-  simp
-
 end ChartOkO4
 
 namespace ChartOkO4
@@ -910,54 +793,10 @@ theorem prod_zpow_ne_zero (W : Finset (Place K F)) (f : Place K F → F) (n : Pl
     (hf : ∀ w ∈ W, f w ≠ 0) : ∏ w ∈ W, f w ^ n w ≠ 0 :=
   Finset.prod_ne_zero_iff.mpr fun w hw => zpow_ne_zero _ (hf w hw)
 
-theorem unifFst_facts (W : Finset (Place K F)) (cusp : Place K F) (hcusp : cusp ∉ W)
-    (π : Place K F → F)
-    (hunif : ∀ w' ∈ W, ∀ v : Place K F,
-      v.ord (π w') = (Finsupp.single w' 1 - Finsupp.single cusp 1 : Place K F →₀ ℤ) v) :
-    (∀ w' ∈ W, π w' ≠ 0) ∧
-    (∀ w ∈ W, ∀ w' ∈ W, w.ord (π w') = if w' = w then 1 else 0) := by
-  refine ⟨fun w' hw' => ne_zero_of_ord_ne_zero (v := w') ?_, fun w hw w' hw' => ?_⟩
-  · rw [hunif w' hw' w', Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_pos rfl,
-      if_neg (fun h : cusp = w' => hcusp (by rw [h]; exact hw'))]
-    norm_num
-  · rw [hunif w' hw' w, Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply,
-      if_neg (fun h : cusp = w => hcusp (by rw [h]; exact hw))]
-    simp
-
-theorem unifSnd_facts (W : Finset (Place K F)) (cusp : Place K F) (hcusp : cusp ∉ W)
-    (φ : Place K F → Place K F) (hφ : Function.Injective φ) (hφcusp : φ cusp = cusp)
-    (π' : Place K F → F)
-    (hunif : ∀ w' ∈ W, ∀ v : Place K F,
-      v.ord (π' w') = (Finsupp.single (φ w') 1 - Finsupp.single cusp 1 : Place K F →₀ ℤ) v) :
-    (∀ w' ∈ W, π' w' ≠ 0) ∧
-    (∀ w ∈ W, ∀ w' ∈ W, (φ w).ord (π' w') = if w' = w then 1 else 0) := by
-  have hne : ∀ w ∈ W, cusp ≠ φ w := by
-    intro w hw h
-    have : φ cusp = φ w := by rw [hφcusp]; exact h
-    exact hcusp (hφ this ▸ hw)
-  refine ⟨fun w' hw' => ne_zero_of_ord_ne_zero (v := φ w') ?_, fun w hw w' hw' => ?_⟩
-  · rw [hunif w' hw' (φ w'), Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_pos rfl,
-      if_neg (hne w' hw')]
-    norm_num
-  · rw [hunif w' hw' (φ w), Finsupp.sub_apply, Finsupp.single_apply, Finsupp.single_apply, if_neg (hne w hw)]
-    by_cases h : w' = w
-    · subst h; simp
-    · rw [if_neg (fun h' => h (hφ h')), if_neg h]; simp
-
 end Unif
 
 section Effective
 variable {α β : Type*}
-
-theorem mapDomain_apply_nonneg (E : α →₀ ℤ) (r : α → β) (hE : ∀ a, 0 ≤ E a) (b : β) :
-    0 ≤ Finsupp.mapDomain r E b := by
-  rw [Finsupp.mapDomain, Finsupp.sum_apply, Finsupp.sum]
-  exact Finset.sum_nonneg fun a _ => by
-    rw [Finsupp.single_apply]; split_ifs <;> [exact hE a; exact le_rfl]
-
-theorem filter_apply_nonneg (E : α →₀ ℤ) (p : α → Prop) [DecidablePred p] (hE : ∀ a, 0 ≤ E a) (a : α) :
-    0 ≤ (E.filter p) a := by
-  rw [Finsupp.filter_apply]; split_ifs <;> [exact hE a; exact le_rfl]
 
 end Effective
 
@@ -966,18 +805,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
   {hKr : KroneckerCongruence q data}
   {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q}
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
-
-theorem mapDomain_fstDiv_nonneg (P : PlaceSpecialization A q N data hKr k red hα hβ)
-    (E : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) (hE : 0 ≤ E)
-    (v : Place k ↥(modularFunctionFieldC k N)) :
-    0 ≤ Finsupp.mapDomain P.reduceFst (P.fstDiv E) v :=
-  mapDomain_apply_nonneg _ _ (fun V => filter_apply_nonneg E _ (fun W => by simpa using Finsupp.le_def.mp hE W) V) v
-
-theorem mapDomain_sndDiv_nonneg (P : PlaceSpecialization A q N data hKr k red hα hβ)
-    (E : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q))) (hE : 0 ≤ E)
-    (v : Place k ↥(modularFunctionFieldC k N)) :
-    0 ≤ Finsupp.mapDomain P.reduceSnd (P.sndDiv E) v :=
-  mapDomain_apply_nonneg _ _ (fun V => filter_apply_nonneg E _ (fun W => by simpa using Finsupp.le_def.mp hE W) V) v
 
 end ChartOkO4
 
@@ -1031,31 +858,6 @@ open Classical
 
 set_option autoImplicit false
 
-theorem mapDomain_sum_single_apply {ι α β : Type*} [Fintype ι] (Q : ι → α) (r : α → β)
-    (hinj : Function.Injective fun i => r (Q i)) (v : β) :
-    Finsupp.mapDomain r (∑ i, Finsupp.single (Q i) (1 : ℤ)) v = if (∃ i, r (Q i) = v) then 1 else 0 := by
-  rw [Finsupp.mapDomain_finset_sum]
-  simp only [Finsupp.mapDomain_single, Finsupp.finset_sum_apply, Finsupp.single_apply]
-  split_ifs with h
-  · obtain ⟨i, hi⟩ := h
-    rw [Finset.sum_eq_single i]
-    · rw [if_pos hi]
-    · intro j _ hji
-      rw [if_neg]
-      intro hj
-      exact hji (hinj (hj.trans hi.symm))
-    · intro hi'; exact absurd (Finset.mem_univ i) hi'
-  · push Not at h
-    exact Finset.sum_eq_zero fun i _ => if_neg (h i)
-
-theorem mapDomain_sum_single_eq_indicator {ι α β : Type*} [Fintype ι] (Q : ι → α) (r : α → β)
-    (hinj : Function.Injective fun i => r (Q i)) (T : Finset β) (hT : ∀ v, v ∈ T ↔ ∃ i, r (Q i) = v) (v : β) :
-    Finsupp.mapDomain r (∑ i, Finsupp.single (Q i) (1 : ℤ)) v = if v ∈ T then 1 else 0 := by
-  rw [mapDomain_sum_single_apply Q r hinj v]
-  by_cases h : v ∈ T
-  · rw [if_pos ((hT v).mp h), if_pos h]
-  · rw [if_neg (fun h' => h ((hT v).mpr h')), if_neg h]
-
 end ChartOkO4
 
 namespace ChartOkO4
@@ -1073,58 +875,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {P : PlaceSpecialization A q 1 data hKr k red hα hβ} {R : ProlongationTuple P}
   {W : Finset (Place k ↥(modularFunctionFieldC k 1))}
 
-theorem chainVal_mk_eq (dat : R.AnnulusDatumQ W) (γ : Place k ↥(modularFunctionFieldC k 1) → ℕ → ℤ) (oZ oZ' : ℤ)
-    (w : Place k ↥(modularFunctionFieldC k 1))
-    (h0 : γ w 0 = oZ) (h1 : ∀ d : ℕ, dat.width w ≤ d → γ w d = oZ') (d : ℕ) :
-    dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w d = γ w d := by
-  unfold AnnulusDatumQ.chainVal
-  split_ifs with hd hwd
-  · rw [hd, h0]
-  · rw [h1 d hwd]
-  · rfl
-
-theorem O4O5_of_profile (dat : R.AnnulusDatumQ W)
-    (φ : Place k ↥(modularFunctionFieldC k 1) → Place k ↥(modularFunctionFieldC k 1))
-    (a : TwistVector (k := k) W)
-    (u₁ u₂ ρ₁ ρ₂ g₁ g₂ : ↥(modularFunctionFieldC k 1))
-    (hu₁ : u₁ = ρ₁ * g₁ * ∏ w ∈ W, dat.unifFst w ^ dat.endSlopeFst a w)
-    (hu₂ : u₂ = ρ₂ * g₂ * ∏ w ∈ W, dat.unifSnd w ^ dat.endSlopeSnd a w)
-    (hρ₁ : ρ₁ ≠ 0) (hρ₂ : ρ₂ ≠ 0) (hg₁ : g₁ ≠ 0) (hg₂ : g₂ ≠ 0)
-    (hπ₁ : ∀ w ∈ W, dat.unifFst w ≠ 0) (hπ₂ : ∀ w ∈ W, dat.unifSnd w ≠ 0)
-    (hgw₁ : ∀ w ∈ W, w.ord g₁ = 0) (hgw₂ : ∀ w ∈ W, (φ w).ord g₂ = 0)
-    (hunif₁ : ∀ w ∈ W, ∀ w' ∈ W, w.ord (dat.unifFst w') = if w' = w then 1 else 0)
-    (hunif₂ : ∀ w ∈ W, ∀ w' ∈ W, (φ w).ord (dat.unifSnd w') = if w' = w then 1 else 0)
-    (γ : Place k ↥(modularFunctionFieldC k 1) → ℕ → ℤ) (oZ oZ' : ℤ)
-    (hends0 : ∀ w ∈ W, γ w 0 = oZ) (hends1 : ∀ w ∈ W, ∀ d : ℕ, dat.width w ≤ d → γ w d = oZ')
-    (hconcγ : ∀ w ∈ W, ∀ d : ℕ, 1 ≤ d → d + 1 ≤ dat.width w →
-      γ w (d + 1) + dat.chainVal a w (d + 1) - (γ w d + dat.chainVal a w d) ≤
-        (γ w d + dat.chainVal a w d) - (γ w (d - 1) + dat.chainVal a w (d - 1)))
-    (hEND₁ : ∀ w ∈ W, w.ord ρ₁ = γ w 1 - γ w 0)
-    (hEND₂ : ∀ w ∈ W, (φ w).ord ρ₂ = γ w (dat.width w - 1) - γ w (dat.width w)) :
-    ∃ o : TwistVector (k := k) W,
-      (∀ w ∈ W, ∀ d : ℕ, 1 ≤ d → d + 1 ≤ dat.width w →
-        dat.chainVal o w (d + 1) + dat.chainVal a w (d + 1) - (dat.chainVal o w d + dat.chainVal a w d) ≤
-          (dat.chainVal o w d + dat.chainVal a w d) - (dat.chainVal o w (d - 1) + dat.chainVal a w (d - 1))) ∧
-      (∀ w ∈ W, w.ord u₁ = (dat.chainVal o w 1 + dat.chainVal a w 1) - (dat.chainVal o w 0 + dat.chainVal a w 0)) ∧
-      (∀ w ∈ W, (φ w).ord u₂ = (dat.chainVal o w (dat.width w - 1) + dat.chainVal a w (dat.width w - 1))
-        - (dat.chainVal o w (dat.width w) + dat.chainVal a w (dat.width w))) := by
-  refine ⟨⟨oZ, oZ', γ⟩, ?_, ?_, ?_⟩
-  · intro w hw d hd hde
-    simp only [chainVal_mk_eq dat γ oZ oZ' w (hends0 w hw) (hends1 w hw)]
-    exact hconcγ w hw d hd hde
-  · intro w hw
-    simp only [chainVal_mk_eq dat γ oZ oZ' w (hends0 w hw) (hends1 w hw)]
-    rw [hu₁, ord_corrected_eq' W ρ₁ g₁ hρ₁ hg₁ dat.unifFst (dat.endSlopeFst a) hπ₁ w w hw (hgw₁ w hw) (hunif₁ w hw)
-      _ (hEND₁ w hw)]
-    unfold AnnulusDatumQ.endSlopeFst
-    ring
-  · intro w hw
-    simp only [chainVal_mk_eq dat γ oZ oZ' w (hends0 w hw) (hends1 w hw)]
-    rw [hu₂, ord_corrected_eq' W ρ₂ g₂ hρ₂ hg₂ dat.unifSnd (dat.endSlopeSnd a) hπ₂ (φ w) w hw (hgw₂ w hw) (hunif₂ w hw)
-      _ (hEND₂ w hw)]
-    unfold AnnulusDatumQ.endSlopeSnd
-    ring
-
 end ChartOkO4
 
 namespace ChartOkO4
@@ -1141,52 +891,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 q}
   {P : PlaceSpecialization A q 1 data hKr k red hα hβ} {R : ProlongationTuple P}
   {W : Finset (Place k ↥(modularFunctionFieldC k 1))}
-
-theorem O4O5_of_profile' (dat : R.AnnulusDatumQ W)
-    (φ : Place k ↥(modularFunctionFieldC k 1) → Place k ↥(modularFunctionFieldC k 1))
-    (a : TwistVector (k := k) W)
-    (u₁ u₂ ρ₁ ρ₂ g₁ g₂ : ↥(modularFunctionFieldC k 1))
-    (hu₁ : u₁ = ρ₁ * g₁ * ∏ w ∈ W, dat.unifFst w ^ dat.endSlopeFst a w)
-    (hu₂ : u₂ = ρ₂ * g₂ * ∏ w ∈ W, dat.unifSnd w ^ dat.endSlopeSnd a w)
-    (hρ₁ : ρ₁ ≠ 0) (hρ₂ : ρ₂ ≠ 0) (hg₁ : g₁ ≠ 0) (hg₂ : g₂ ≠ 0)
-    (hπ₁ : ∀ w ∈ W, dat.unifFst w ≠ 0) (hπ₂ : ∀ w ∈ W, dat.unifSnd w ≠ 0)
-    (hgw₁ : ∀ w ∈ W, w.ord g₁ = 0) (hgw₂ : ∀ w ∈ W, (φ w).ord g₂ = 0)
-    (hunif₁ : ∀ w ∈ W, ∀ w' ∈ W, w.ord (dat.unifFst w') = if w' = w then 1 else 0)
-    (hunif₂ : ∀ w ∈ W, ∀ w' ∈ W, (φ w).ord (dat.unifSnd w') = if w' = w then 1 else 0)
-    (γ : Place k ↥(modularFunctionFieldC k 1) → ℕ → ℤ) (oZ oZ' : ℤ)
-    (hends0 : ∀ w ∈ W, γ w 0 = oZ) (hends1 : ∀ w ∈ W, ∀ d : ℕ, dat.width w ≤ d → γ w d = oZ')
-    (hconcγ : ∀ w ∈ W, ∀ d : ℕ, 1 ≤ d → d + 1 ≤ dat.width w →
-      γ w (d + 1) + dat.chainVal a w (d + 1) - (γ w d + dat.chainVal a w d) ≤
-        (γ w d + dat.chainVal a w d) - (γ w (d - 1) + dat.chainVal a w (d - 1)))
-    (hEND₁ : ∀ w ∈ W, w.ord ρ₁ = γ w 1 - γ w 0)
-    (hEND₂ : ∀ w ∈ W, (φ w).ord ρ₂ = γ w (dat.width w - 1) - γ w (dat.width w)) :
-    (∀ w ∈ W, ∀ d : ℕ, dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w d = γ w d) ∧
-    (∀ w ∈ W, ∀ d : ℕ, 1 ≤ d → d + 1 ≤ dat.width w →
-      dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w (d + 1) + dat.chainVal a w (d + 1)
-        - (dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w d + dat.chainVal a w d) ≤
-        (dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w d + dat.chainVal a w d)
-        - (dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w (d - 1) + dat.chainVal a w (d - 1))) ∧
-    (∀ w ∈ W, w.ord u₁ = (dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w 1 + dat.chainVal a w 1)
-      - (dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w 0 + dat.chainVal a w 0)) ∧
-    (∀ w ∈ W, (φ w).ord u₂ = (dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w (dat.width w - 1)
-        + dat.chainVal a w (dat.width w - 1))
-      - (dat.chainVal (⟨oZ, oZ', γ⟩ : TwistVector (k := k) W) w (dat.width w) + dat.chainVal a w (dat.width w))) := by
-  refine ⟨fun w hw d => chainVal_mk_eq dat γ oZ oZ' w (hends0 w hw) (hends1 w hw) d, ?_, ?_, ?_⟩
-  · intro w hw d hd hde
-    simp only [chainVal_mk_eq dat γ oZ oZ' w (hends0 w hw) (hends1 w hw)]
-    exact hconcγ w hw d hd hde
-  · intro w hw
-    simp only [chainVal_mk_eq dat γ oZ oZ' w (hends0 w hw) (hends1 w hw)]
-    rw [hu₁, ord_corrected_eq' W ρ₁ g₁ hρ₁ hg₁ dat.unifFst (dat.endSlopeFst a) hπ₁ w w hw (hgw₁ w hw) (hunif₁ w hw)
-      _ (hEND₁ w hw)]
-    unfold AnnulusDatumQ.endSlopeFst
-    ring
-  · intro w hw
-    simp only [chainVal_mk_eq dat γ oZ oZ' w (hends0 w hw) (hends1 w hw)]
-    rw [hu₂, ord_corrected_eq' W ρ₂ g₂ hρ₂ hg₂ dat.unifSnd (dat.endSlopeSnd a) hπ₂ (φ w) w hw (hgw₂ w hw) (hunif₂ w hw)
-      _ (hEND₂ w hw)]
-    unfold AnnulusDatumQ.endSlopeSnd
-    ring
 
 end ChartOkO4
 
@@ -1809,128 +1513,6 @@ theorem sum_single_apply_eq_zero' {α ι : Type*} [Fintype ι] (Q : ι → α) (
     (∑ i, Finsupp.single (Q i) (1 : ℤ)) V = 0 := by
   rw [Finsupp.finsetSum_apply]
   exact Finset.sum_eq_zero fun i _ => Finsupp.single_eq_of_ne (h i).symm
-
-theorem exists_divisor_degree_eq_zero {f : ↥(modularFunctionFieldBar (1 * q))} (hf : f ≠ 0) :
-    ∃ Df : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)),
-      (∀ V, Df V = V.ord f) ∧ Df.degree = 0 := by
-  haveI : NeZero (1 * q) := ⟨by rw [one_mul]; exact (Fact.out : q.Prime).ne_zero⟩
-  haveI := ModularCurve.isCurveOver_modularFunctionFieldBar (1 * q)
-  exact HasPrincipalDivisors.exists_divisor (K := AlgebraicClosure ℚ) f hf
-
-theorem exists_isGoodDiv_glueData_mk_eq_zero_of_polydiscRep
-    (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (S : Finset (Place k ↥(modularFunctionFieldC k 1) × Place k ↥(modularFunctionFieldC k 1)))
-    (D : ↥(Divisor.degZero (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar (1 * q)))))
-    {d₁ d₂ : ℕ}
-    (Q₁ Q₁' : Fin d₁ → Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
-    (Q₂ Q₂' : Fin d₂ → Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
-    (hQ₁ : ∀ i, P.IsStrictFst (Q₁ i)) (hQ₁' : ∀ i, P.IsStrictFst (Q₁' i))
-    (hQ₂ : ∀ j, P.IsStrictSnd (Q₂ j)) (hQ₂' : ∀ j, P.IsStrictSnd (Q₂' j))
-    (hred₁ : ∀ i, P.reduceFst (Q₁' i) = P.reduceFst (Q₁ i))
-    (hred₂ : ∀ j, P.reduceSnd (Q₂' j) = P.reduceSnd (Q₂ j))
-    (f : ↥(modularFunctionFieldBar (1 * q))) (hf : f ≠ 0)
-    (hdiv : ∀ V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)),
-      V.ord f =
-        ((∑ i, Finsupp.single (Q₁' i) (1 : ℤ) + ∑ j, Finsupp.single (Q₂' j) (1 : ℤ) :
-            Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) V)
-        - ((∑ i, Finsupp.single (Q₁ i) (1 : ℤ) + ∑ j, Finsupp.single (Q₂ j) (1 : ℤ) :
-            Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) V)
-        - (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) V) :
-    ∃ (E : ↥(Divisor.degZero (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar (1 * q)))))
-      (hadm : P.glueData S (E : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
-        ∈ GluingData.admissible S),
-      P.IsGoodDiv (E : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) ∧
-      GluedPic0.mk S ⟨P.glueData S (E : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))), hadm⟩
-        = 0 ∧
-      Pic0.mk E = Pic0.mk D := by
-  classical
-
-  set E₁ : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) :=
-    ∑ i, (Finsupp.single (Q₁' i) (1 : ℤ) - Finsupp.single (Q₁ i) (1 : ℤ)) with hE₁
-  set E₂ : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) :=
-    ∑ j, (Finsupp.single (Q₂' j) (1 : ℤ) - Finsupp.single (Q₂ j) (1 : ℤ)) with hE₂
-  set E : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)) := E₁ + E₂ with hE
-  have hE₁apply : ∀ V, E₁ V =
-      (∑ i, Finsupp.single (Q₁' i) (1 : ℤ)) V - (∑ i, Finsupp.single (Q₁ i) (1 : ℤ)) V := by
-    intro V
-    simp only [hE₁, Finsupp.finsetSum_apply, Finsupp.sub_apply, Finset.sum_sub_distrib]
-  have hE₂apply : ∀ V, E₂ V =
-      (∑ j, Finsupp.single (Q₂' j) (1 : ℤ)) V - (∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) V := by
-    intro V
-    simp only [hE₂, Finsupp.finsetSum_apply, Finsupp.sub_apply, Finset.sum_sub_distrib]
-
-  obtain ⟨Df, hDf, hDfdeg⟩ := exists_divisor_degree_eq_zero hf
-  have hEeq : E = (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) + Df := by
-    ext V
-    rw [Finsupp.add_apply (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) Df V, hDf V,
-      hdiv V, hE, Finsupp.add_apply E₁ E₂ V, hE₁apply, hE₂apply,
-      Finsupp.add_apply (∑ i, Finsupp.single (Q₁' i) (1 : ℤ)) (∑ j, Finsupp.single (Q₂' j) (1 : ℤ)) V,
-      Finsupp.add_apply (∑ i, Finsupp.single (Q₁ i) (1 : ℤ)) (∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) V]
-    ring
-  have hEdeg : E ∈ Divisor.degZero (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar (1 * q))) := by
-    rw [hEeq]; exact add_mem D.2 ((Divisor.mem_degZero).mpr hDfdeg)
-
-  have hE₁zero : ∀ V, ¬ P.IsStrictFst V → E₁ V = 0 := by
-    intro V hV
-    rw [hE₁apply, sum_single_apply_eq_zero' Q₁' V (fun i h => hV (h ▸ hQ₁' i)),
-      sum_single_apply_eq_zero' Q₁ V (fun i h => hV (h ▸ hQ₁ i)), sub_zero]
-  have hE₂zero : ∀ V, ¬ P.IsStrictSnd V → E₂ V = 0 := by
-    intro V hV
-    rw [hE₂apply, sum_single_apply_eq_zero' Q₂' V (fun j h => hV (h ▸ hQ₂' j)),
-      sum_single_apply_eq_zero' Q₂ V (fun j h => hV (h ▸ hQ₂ j)), sub_zero]
-  have hfst : P.fstDiv E = E₁ := by
-    ext V
-    unfold PlaceSpecialization.fstDiv
-    rw [Finsupp.filter_apply]
-    split_ifs with h
-    · rw [hE, Finsupp.add_apply, hE₂zero V (fun h2 => not_isStrictFst_and_isStrictSnd P V ⟨h, h2⟩), add_zero]
-    · exact (hE₁zero V h).symm
-  have hsnd : P.sndDiv E = E₂ := by
-    ext V
-    unfold PlaceSpecialization.sndDiv
-    rw [Finsupp.filter_apply]
-    split_ifs with h
-    · rw [hE, Finsupp.add_apply, hE₁zero V (fun h1 => not_isStrictFst_and_isStrictSnd P V ⟨h1, h⟩), zero_add]
-    · exact (hE₂zero V h).symm
-
-  have hmap₁ : Finsupp.mapDomain P.reduceFst E₁ = 0 := by
-    change Finsupp.mapDomain.addMonoidHom P.reduceFst E₁ = 0
-    rw [hE₁, map_sum]
-    refine Finset.sum_eq_zero fun i _ => ?_
-    rw [map_sub, Finsupp.mapDomain.addMonoidHom_apply, Finsupp.mapDomain.addMonoidHom_apply,
-      Finsupp.mapDomain_single, Finsupp.mapDomain_single, hred₁ i, sub_self]
-  have hmap₂ : Finsupp.mapDomain P.reduceSnd E₂ = 0 := by
-    change Finsupp.mapDomain.addMonoidHom P.reduceSnd E₂ = 0
-    rw [hE₂, map_sum]
-    refine Finset.sum_eq_zero fun j _ => ?_
-    rw [map_sub, Finsupp.mapDomain.addMonoidHom_apply, Finsupp.mapDomain.addMonoidHom_apply,
-      Finsupp.mapDomain_single, Finsupp.mapDomain_single, hred₂ j, sub_self]
-  have hglue : P.glueData S E = 0 := by
-    unfold PlaceSpecialization.glueData
-    rw [hfst, hsnd, hmap₁, hmap₂]
-    rfl
-  have hadm : P.glueData S E ∈ GluingData.admissible S := by
-    rw [hglue]; exact zero_mem _
-
-  refine ⟨⟨E, hEdeg⟩, hadm, ?_, ?_, ?_⟩
-  ·
-    intro V hV
-    by_contra hbad
-    rcases not_or.mp hbad with ⟨h1, h2⟩
-    apply Finsupp.mem_support_iff.mp hV
-    show E V = 0
-    rw [hE, Finsupp.add_apply, hE₁zero V h1, hE₂zero V h2, add_zero]
-  · have h0 : (⟨P.glueData S E, hadm⟩ : ↥(GluingData.admissible S)) = 0 := Subtype.ext hglue
-    rw [h0, map_zero]
-  · show (QuotientAddGroup.mk _ : Pic0 _ _) = QuotientAddGroup.mk _
-    rw [QuotientAddGroup.eq, AddSubgroup.mem_addSubgroupOf]
-    have hcoe : ((-(⟨E, hEdeg⟩ : ↥(Divisor.degZero (K := AlgebraicClosure ℚ)
-        (F := ↥(modularFunctionFieldBar (1 * q))))) + D :
-          ↥(Divisor.degZero (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar (1 * q))))) :
-        Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) =
-          -E + (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) := rfl
-    rw [hcoe, hEeq, neg_add_rev, add_assoc, neg_add_cancel, add_zero]
-    exact neg_mem ⟨f, hf, hDf⟩
 
 end CHARTOKB
 

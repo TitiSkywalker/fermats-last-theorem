@@ -57,30 +57,6 @@ variable (p : ℕ) [Fact p.Prime]
 
 scoped instance neZero_of_fact_prime_a1 : NeZero p := ⟨(Fact.out : p.Prime).ne_zero⟩
 
-theorem galois_smul_hecke_smul (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (t : HeckeAlg)
-    (x : JZero p) : (letI := heckeModuleBar p; σ • (t • x) = t • (σ • x)) := by
-  letI := heckeModuleBar p
-  induction t using MvPolynomial.induction_on generalizing x with
-  | C a =>
-    rw [heckeModuleBar_C_smul, heckeModuleBar_C_smul]
-    exact map_zsmul (DistribSMul.toAddMonoidHom (JZero p) σ) a x
-  | add f g hf hg => rw [add_smul, add_smul, smul_add, hf, hg]
-  | mul_X f ℓ hf =>
-    rw [mul_smul, mul_smul, hf]
-    congr 1
-    exact (heckeGen_smul_galois_smul p σ ℓ x).symm
-
-theorem smul_mem_torsionBySet (S : Set HeckeAlg) (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    {x : JZero p} (hx : letI := heckeModuleBar p; x ∈ Submodule.torsionBySet HeckeAlg (JZero p) S) :
-    (letI := heckeModuleBar p; σ • x ∈ Submodule.torsionBySet HeckeAlg (JZero p) S) := by
-  letI := heckeModuleBar p
-  rw [Submodule.mem_torsionBySet_iff]
-  rintro ⟨a, ha⟩
-  have hax : a • x = 0 := (Submodule.mem_torsionBySet_iff _ _).mp hx ⟨a, ha⟩
-  show a • σ • x = 0
-  rw [← galois_smul_hecke_smul, hax]
-  exact map_zero (DistribSMul.toAddMonoidHom (JZero p) σ)
-
 theorem torsionBySet_pow_le_torsionBy (q m : ℕ) {x : JZero p}
     (hx : letI := heckeModuleBar p; x ∈ Submodule.torsionBySet HeckeAlg (JZero p)
       (↑((eisensteinMaximalIdeal p q) ^ m) : Set HeckeAlg)) :

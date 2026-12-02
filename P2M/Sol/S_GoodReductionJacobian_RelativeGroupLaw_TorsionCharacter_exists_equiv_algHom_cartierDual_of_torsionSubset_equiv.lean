@@ -172,9 +172,6 @@ noncomputable def grouplikeEquiv : {u : R' ⊗[R] H // IsGrouplike R H R' u} ≃
     show Φ R H R' ((Φ R H R').symm ψ.toLinearMap) = ψ.toLinearMap
     exact (Φ R H R').apply_symm_apply _
 
-theorem grouplikeEquiv_apply (u : {u : R' ⊗[R] H // IsGrouplike R H R' u}) (δ : CartierDual R H) :
-    grouplikeEquiv R H R' u δ = Φ R H R' u.1 δ := rfl
-
 theorem Φ_map {R'' : Type u} [CommRing R''] [Algebra R R''] (g : R' →ₐ[R] R'') (u : R' ⊗[R] H) (δ : CartierDual R H) :
     Φ R H R'' (Algebra.TensorProduct.map g (AlgHom.id R H) u) δ = g (Φ R H R' u δ) := by
   induction u using TensorProduct.induction_on with
@@ -304,9 +301,6 @@ def castPt {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t') 
 
 @[scoped simp] theorem castPt_val {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t') (x : SchemeHomOver t f) :
     (castPt h x).1 = x.1 := rfl
-
-theorem castPt_eq_rec {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t') (x : SchemeHomOver t f) :
-    castPt h x = h ▸ x := by cases h; rfl
 
 theorem isTorsionPoint_castPt (L : RelativeGroupLaw S f) (n : ℕ) {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)}
     (h : t = t') (x : SchemeHomOver t f) : L.IsTorsionPoint t' n (castPt h x) ↔ L.IsTorsionPoint t n x := by
@@ -700,15 +694,6 @@ noncomputable def charOf (u : R' ⊗[R] H) (hu : CharYonedaAux.IsGrouplike R H R
     rw [hpt_map L n ι H e R' he_nat T T' κ (kappa_eq_of_preimage R' T κ) κ' (kappa_eq_of_preimage R' T' κ') g x hx x' hx'
       hxx', liftPt_comp H R' T T' g hg]
     rfl
-
-theorem hpt_pt (T : Type u) [CommRing T] [Algebra R T] [Algebra R' T] [IsScalarTower R R' T] (φ : H →ₐ[R] T) :
-    hpt L n ι H e R' T (Spec.map (CommRingCat.ofHom (algebraMap R' T))) rfl (pt L n ι H e R' T φ)
-      (pt_tors L n ι H e R' T φ) = φ := by
-  apply WithConv.toConv_injective
-  apply (e T).injective
-  apply Subtype.ext
-  apply Subtype.ext
-  rw [e_hpt, pt_fst]
 
 omit [Module.Finite R H] [Module.Free R H] [Coalgebra.IsCocomm R H] in
 theorem liftPt_includeRight : liftPt H R' (R' ⊗[R] H) Algebra.TensorProduct.includeRight = AlgHom.id R _ := by

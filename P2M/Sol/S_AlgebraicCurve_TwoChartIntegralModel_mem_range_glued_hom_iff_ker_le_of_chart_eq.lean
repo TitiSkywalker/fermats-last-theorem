@@ -48,24 +48,6 @@ theorem tc_ιFin_eq_ιInf_iff (x₀ : XFin R F j) (xi : TwoChartIntegralModel.XI
       (TwoChartIntegralModel.fInf R F j ≫ TwoChartIntegralModel.ιInf R F j).base w
     rw [TwoChartIntegralModel.glue_condition]
 
-theorem tc_range_fInf : Set.range (TwoChartIntegralModel.fInf R F j).base =
-    ((PrimeSpectrum.basicOpen (jInvChartInf R F j) :
-        TopologicalSpace.Opens (PrimeSpectrum ↥(chartAlgInf R F j))) : Set (PrimeSpectrum ↥(chartAlgInf R F j))) := by
-  letI := (TwoChartIntegralModel.inclInf R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclInf R F j
-  exact PrimeSpectrum.localization_away_comap_range ↥(chartAlgMid R F j) (jInvChartInf R F j)
-
-theorem tc_ιInf_mem_range_ιFin_iff (xi : TwoChartIntegralModel.XInf R F j) :
-    (TwoChartIntegralModel.ιInf R F j).base xi ∈ Set.range (ιFin R F j).base ↔
-      jInvChartInf R F j ∉ xi.asIdeal := by
-  rw [← PrimeSpectrum.mem_basicOpen, ← SetLike.mem_coe, ← tc_range_fInf, Set.mem_range]
-  constructor
-  · rintro ⟨x₀, h⟩
-    obtain ⟨w, -, hw⟩ := (tc_ιFin_eq_ιInf_iff R F j x₀ xi).mp h
-    exact ⟨w, hw⟩
-  · rintro ⟨w, rfl⟩
-    exact ⟨(fFin R F j).base w, (tc_ιFin_eq_ιInf_iff R F j _ _).mpr ⟨w, rfl, rfl⟩⟩
-
 theorem tc_range_fFin : Set.range (fFin R F j).base =
     ((PrimeSpectrum.basicOpen (jChartFin R F j) :
         TopologicalSpace.Opens (PrimeSpectrum ↥(chartAlgFin R F j))) : Set (PrimeSpectrum ↥(chartAlgFin R F j))) := by

@@ -340,12 +340,6 @@ theorem levelOne_smul {k' : ℤ} (E : ModularForm 𝒮ℒ k') (α : SL(2, ℤ)) 
   exact this
 
 omit [NeZero M] [NeZero ℓ] in
-theorem periodic_disc_natCast : Periodic ((Δ : ℍ → ℂ) ∘ ofComplex) (ℓ : ℂ) := by
-  have := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant one_mem_strictPeriods_SL
-  rw [CuspForm.coe_discriminant] at this
-  simpa using this.nat_mul ℓ
-
-omit [NeZero M] [NeZero ℓ] in
 theorem periodic_levelOne_natCast {k' : ℤ} (E : ModularForm 𝒮ℒ k') : Periodic ((⇑E : ℍ → ℂ) ∘ ofComplex) (ℓ : ℂ) := by
   have := SlashInvariantFormClass.periodic_comp_ofComplex E one_mem_strictPeriods_SL
   simpa using this.nat_mul ℓ

@@ -216,10 +216,6 @@ noncomputable def liftAlgHom : B →ₐ[𝒪] tsze 𝒪 M where
 @[scoped simp] theorem snd_liftAlgHom (r : B) :
     (liftAlgHom x φ r).snd = φ ((RingHom.ker (x : B →+* 𝒪)).toCotangent (δ x r)) := rfl
 
-theorem fstHom_comp_liftAlgHom :
-    (fstHom 𝒪 𝒪 M).comp (liftAlgHom x φ) = x := by
-  ext r; rfl
-
 end LiftAlgHom
 
 section ModuleFinite
@@ -254,11 +250,6 @@ noncomputable def cotOfEntry : B →ₗ[𝒪] (RingHom.ker (x : B →+* 𝒪)).C
 
 theorem cotOfEntry_apply (r : B) :
     cotOfEntry x r = (RingHom.ker (x : B →+* 𝒪)).toCotangent (δ x r) := rfl
-
-theorem snd_liftAlgHom_eq_cotOfEntry {M : Type*} [AddCommGroup M] [Module 𝒪 M]
-    [Module 𝒪ᵐᵒᵖ M] [IsCentralScalar 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) (r : B) :
-    (liftAlgHom x φ r).snd = φ (cotOfEntry x r) := rfl
 
 variable {V : Type} [AddCommGroup V] [Module B V] (b : Module.Basis (Fin 2) B V)
   (G : Type) (ρ : G → V →ₗ[B] V)
@@ -300,52 +291,9 @@ theorem Λₗ_map_mul' [Mul G] {M : Type} [CommRing M] [Algebra 𝒪 M]
   rw [Finset.sum_add_distrib]
   refine congrArg₂ _ ?_ ?_ <;> exact Finset.sum_congr rfl (fun k _ => by ring)
 
-theorem Λₗ_map_one [One G] {M : Type} [AddCommGroup M] [Module 𝒪 M] (hρ1 : ρ 1 = LinearMap.id)
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M) :
-    Λₗ x b G ρ φ 1 = 0 := by
-  ext i j
-  simp only [Λₗ_apply, hρ1, LinearMap.toMatrix_id, Matrix.zero_apply]
-  rcases eq_or_ne i j with rfl | hij
-  · simp only [Matrix.one_apply_eq, cotOfEntry_apply, δ_one, map_zero]
-  · simp only [Matrix.one_apply_ne hij, map_zero]
-
 section MonoidHom
 
 variable [Group G] (ρhom : G →* (V →ₗ[B] V))
-
-theorem Λₗ_hadd' {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (τ₁ τ₂ : G) (h1 : Fbar x b G ρhom M τ₁ = 1) (h2 : Fbar x b G ρhom M τ₂ = 1) :
-    Λₗ x b G ρhom φ (τ₁ * τ₂) = Λₗ x b G ρhom φ τ₁ + Λₗ x b G ρhom φ τ₂ := by
-  rw [Λₗ_map_mul' x b G ρhom (fun _ _ => ρhom.map_mul _ _) φ, h1, h2, one_mul, mul_one, add_comm]
-
-theorem Λₗ_conj_of_fbar_eq_one {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (g τ : G) (hτ : Fbar x b G ρhom M τ = 1) :
-    Λₗ x b G ρhom φ (g * τ * g⁻¹) =
-      Fbar x b G ρhom M g * Λₗ x b G ρhom φ τ * Fbar x b G ρhom M g⁻¹ := by
-  have hρmul : ∀ g₁ g₂, (ρhom : G → V →ₗ[B] V) (g₁ * g₂) = ρhom g₁ ∘ₗ ρhom g₂ :=
-    fun _ _ => ρhom.map_mul _ _
-  have hcancel : Fbar x b G ρhom M g * Λₗ x b G ρhom φ g⁻¹ +
-      Λₗ x b G ρhom φ g * Fbar x b G ρhom M g⁻¹ = 0 := by
-    rw [← Λₗ_map_mul' x b G ρhom hρmul φ g g⁻¹, mul_inv_cancel,
-      Λₗ_map_one x b G ρhom ρhom.map_one φ]
-  have hFτg : Fbar x b G ρhom M (τ * g⁻¹) = Fbar x b G ρhom M g⁻¹ := by
-    show ((algebraMap 𝒪 M).comp (x : B →+* 𝒪)).mapMatrix
-        (LinearMap.toMatrix b b ((ρhom : G → V →ₗ[B] V) (τ * g⁻¹))) = _
-    rw [show (ρhom : G → V →ₗ[B] V) (τ * g⁻¹) = ρhom τ ∘ₗ ρhom g⁻¹ from ρhom.map_mul _ _,
-      LinearMap.toMatrix_comp b b b, map_mul]
-    show Fbar x b G (⇑ρhom) M τ * Fbar x b G (⇑ρhom) M g⁻¹ = Fbar x b G (⇑ρhom) M g⁻¹
-    rw [hτ, one_mul]
-  rw [mul_assoc g τ g⁻¹, Λₗ_map_mul' x b G ρhom hρmul φ g (τ * g⁻¹),
-    Λₗ_map_mul' x b G ρhom hρmul φ τ g⁻¹, hτ, one_mul, hFτg, mul_add, add_right_comm, hcancel,
-    zero_add, mul_assoc]
-
-theorem Λₗ_conj_eq_zero {M : Type} [CommRing M] [Algebra 𝒪 M]
-    (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
-    (g τ : G) (hτ : Fbar x b G ρhom M τ = 1) (h0 : Λₗ x b G ρhom φ τ = 0) :
-    Λₗ x b G ρhom φ (g * τ * g⁻¹) = 0 := by
-  rw [Λₗ_conj_of_fbar_eq_one x b G ρhom φ g τ hτ, h0, mul_zero, zero_mul]
 
 theorem trace_Λₗ_eq_of_fbar_eq_one {M : Type} [CommRing M] [Algebra 𝒪 M]
     (φ : (RingHom.ker (x : B →+* 𝒪)).Cotangent →ₗ[𝒪] M)
@@ -424,11 +372,6 @@ noncomputable def Λₗspec (m : ℕ) :
     (Φ' D₀ D' θ x₀ →ₗ[𝒪] Rm 𝒪 m) →ₗ[𝒪] ((G_ℚ) → Matrix (Fin 2) (Fin 2) (Rm 𝒪 m)) :=
   WCOTTameD.Λₗ (xPrime D₀ D' θ x₀) (bD D') (G_ℚ) (fun g => D'.ρ.ρ g)
 
-noncomputable def Ksub (m : ℕ) : Submodule 𝒪 (Φ' D₀ D' θ x₀ →ₗ[𝒪] Rm 𝒪 m) :=
-  LinearMap.range (LinearMap.lcomp 𝒪 (Rm 𝒪 m)
-    (((Ideal.mapCotangent (RingHom.ker (xPrime D₀ D' θ x₀ : D'.R →ₐ[𝒪] 𝒪)) (RingHom.ker x₀) θ
-      (fun _ hr => hr)).restrictScalars 𝒪)))
-
 end hK
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_length_level_quotient_le_of_isUnipotentOnInertiaAt.WCOTTameD"
 
@@ -464,34 +407,8 @@ theorem charpoly_baseChangeAlong_eq {A B' : Type} [CommRing A] [IsLocalRing A]
   rw [← LinearMap.charpoly_toMatrix ((ρ.baseChangeAlong f hf).ρ τ) (b.baseChange B')]
   exact congrArg Matrix.charpoly (toMatrix_baseChangeAlong_eq_map f hf ρ b τ)
 
-theorem charpoly_baseChangeAlong_conj {A B' : Type} [CommRing A] [IsLocalRing A]
-    [CommRing B'] [IsLocalRing B'] (f : A →+* B') (hf : IsLocalHom f)
-    (ρ : GaloisRepAdic A) (b : Module.Basis (Fin 2) A ρ.V) (g τ) :
-    LinearMap.charpoly ((ρ.baseChangeAlong f hf).ρ (g * τ * g⁻¹)) =
-      LinearMap.charpoly ((ρ.baseChangeAlong f hf).ρ τ) := by
-  rw [charpoly_baseChangeAlong_eq f hf ρ b, charpoly_baseChangeAlong_eq f hf ρ b]
-
-  let F : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* Matrix (Fin 2) (Fin 2) B' :=
-    (RingHom.mapMatrix (m := Fin 2) f).toMonoidHom.comp
-      (((LinearMap.toMatrixAlgEquiv b).toRingEquiv.toRingHom : Module.End A ρ.V →+*
-          Matrix (Fin 2) (Fin 2) A).toMonoidHom.comp ρ.ρ)
-  have hF : ∀ h, (LinearMap.toMatrix b b (ρ.ρ h)).map f = F h := fun _ => rfl
-  rw [hF, hF, map_mul, map_mul, Matrix.charpoly_mul_comm, ← mul_assoc, ← map_mul,
-    inv_mul_cancel, map_one, one_mul]
-
 end BHelpers
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_length_level_quotient_le_of_isUnipotentOnInertiaAt.WCOTTameD"
-
-theorem trace_eq_two_of_charpoly_eq_sq {R : Type} [CommRing R] [Nontrivial R]
-    (M : Matrix (Fin 2) (Fin 2) R)
-    (h : M.charpoly = (Polynomial.X - 1) ^ 2) : M.trace = 2 := by
-  rw [Matrix.charpoly_fin_two] at h
-  have hc := congrArg (·.coeff 1) h
-  simp only [Polynomial.coeff_add, Polynomial.coeff_sub, Polynomial.coeff_X_pow,
-    Polynomial.coeff_C, if_pos trivial, if_neg (by decide : ¬ (1 : ℕ) = 2),
-    if_neg (by decide : ¬ (1 : ℕ) = 0), mul_one, sub_sq, one_pow, Polynomial.coeff_one,
-    Polynomial.coeff_ofNat_mul, Polynomial.coeff_mul_X, Polynomial.coeff_X] at hc
-  linear_combination -hc
 
 section AdjTrace
 
@@ -555,9 +472,6 @@ namespace WCOTConjFam
 
 variable {𝒪 : Type} [CommRing 𝒪] {R : Type} [CommRing R] [Algebra 𝒪 R] {G : Type}
   {H : Type} [AddCommGroup H] [Module 𝒪 H]
-
-theorem conj_two_sided (U U' : Matrix (Fin 2) (Fin 2) R) (h : U * U' = 1) : U' * U = 1 :=
-  mul_eq_one_comm.mp h
 
 def conjFam (U U' : Matrix (Fin 2) (Fin 2) R) (Λ : H →ₗ[𝒪] (G → Matrix (Fin 2) (Fin 2) R)) :
     H →ₗ[𝒪] (G → Matrix (Fin 2) (Fin 2) R) where
@@ -674,13 +588,6 @@ theorem shape_map {S : Type} [CommRing S] (f : R →+* S)
   fin_cases i <;> fin_cases j <;>
     simp [sl2M, Matrix.map_apply]
 
-theorem isUnit_det_map {S : Type} [CommRing S] (f : R →+* S)
-    (P : Matrix (Fin 2) (Fin 2) R) (hP : IsUnit P.det) : IsUnit (P.map f).det := by
-  have h := f.map_det P
-  rw [show (f.mapMatrix P) = P.map f from rfl] at h
-  rw [← h]
-  exact hP.map f
-
 end WCOTAdapt
 p2m_reactivate "P2MW.S_GaloisRep_DeformationRingData_length_level_quotient_le_of_isUnipotentOnInertiaAt.WCOTTameD"
 
@@ -753,26 +660,6 @@ variable {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 
   {𝒟₀ 𝒟' : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A], GaloisRepAdic A → Prop}
   (D₀ : DeformationRingData 𝒪 ρbar 𝒟₀) (D' : DeformationRingData 𝒪 ρbar 𝒟')
   (θ : D'.R →ₐ[𝒪] D₀.R) (x₀ : D₀.R →ₐ[𝒪] 𝒪)
-
-set_option maxSynthPendingDepth 3 in
-
-theorem ksub_le_ker_lcomp (m : ℕ) :
-    Ksub D₀ D' θ x₀ m ≤ LinearMap.ker (LinearMap.lcomp 𝒪 (Rm 𝒪 m)
-      (COT1.cotangentRelaxKer D₀ D' θ x₀).subtype) := by
-  rintro φ ⟨φ₀, rfl⟩
-  have h : LinearMap.lcomp 𝒪 (Rm 𝒪 m) (COT1.cotangentRelaxKer D₀ D' θ x₀).subtype
-      ((LinearMap.lcomp 𝒪 (Rm 𝒪 m)
-        (((RingHom.ker (xPrime D₀ D' θ x₀ : D'.R →ₐ[𝒪] 𝒪)).mapCotangent (RingHom.ker x₀) θ
-          (fun _ hr => hr)).restrictScalars 𝒪)) φ₀) = 0 := by
-    ext k
-    have hk0 : ((RingHom.ker (xPrime D₀ D' θ x₀ : D'.R →ₐ[𝒪] 𝒪)).mapCotangent (RingHom.ker x₀) θ
-        (fun _ hr => hr)) k.1 = 0 := LinearMap.mem_ker.mp k.2
-    show φ₀ (((RingHom.ker (xPrime D₀ D' θ x₀ : D'.R →ₐ[𝒪] 𝒪)).mapCotangent (RingHom.ker x₀) θ
-      (fun _ hr => hr)) k.1) = 0
-    rw [hk0]
-    exact map_zero φ₀
-  exact (LinearMap.mem_ker (f := LinearMap.lcomp 𝒪 (Rm 𝒪 m)
-    (COT1.cotangentRelaxKer D₀ D' θ x₀).subtype)).mpr h
 
 theorem one_add_pow_of_sq_eq_zero {R : Type} [CommRing R] (N : Matrix (Fin 2) (Fin 2) R)
     (hN : N * N = 0) (k : ℕ) : (1 + N) ^ k = 1 + (k : R) • N := by

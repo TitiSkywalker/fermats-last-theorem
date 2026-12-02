@@ -61,27 +61,6 @@ p2m_export "ModularCurve.DRModelPackage" "isProper pFibre_reduced comp_jointly_s
 namespace C16
 p2m_open "ModularCurve.DRModelPackage ModularCurve"
 
-theorem isOpenImmersion_of_isClosedImmersion_of_isOpen_range {Y Z : Scheme.{u}} (f : Y ⟶ Z) [IsClosedImmersion f]
-    [IsReduced Z] (hf : IsOpen (Set.range f.base)) : IsOpenImmersion f := by
-  let U : Z.Opens := ⟨Set.range f.base, hf⟩
-  have hU : Set.range f.base ⊆ Set.range U.ι.base := by
-    rw [Scheme.Opens.range_ι]; exact subset_rfl
-  let f' : Y ⟶ U := IsOpenImmersion.lift U.ι f hU
-  have hf' : f' ≫ U.ι = f := IsOpenImmersion.lift_fac U.ι f hU
-  haveI : IsClosedImmersion (f' ≫ U.ι) := by rw [hf']; infer_instance
-  haveI : IsClosedImmersion f' := IsClosedImmersion.of_comp f' U.ι
-  haveI : Surjective f' := ⟨fun u => by
-    obtain ⟨y, hy⟩ : U.ι.base u ∈ Set.range f.base := by
-      rw [show Set.range f.base = Set.range U.ι.base from (Scheme.Opens.range_ι U).symm]
-      exact ⟨u, rfl⟩
-    refine ⟨y, U.ι.isOpenEmbedding.injective ?_⟩
-    rw [← hy]
-    show (f' ≫ U.ι).base y = f.base y
-    rw [hf']⟩
-  haveI : IsIso f' := isIso_of_isClosedImmersion_of_surjective f'
-  rw [← hf']
-  infer_instance
-
 end ModularCurve.DRModelPackage.C16
 
 open ModularCurve.DRModelPackage.C16 in

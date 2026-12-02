@@ -89,12 +89,6 @@ theorem ModularCurve.nodePairsOfPlaces_isRational {K F : Type*} [Field K] [Field
 
 namespace LWAux
 
-theorem mk_sub {G : Type*} [AddGroup G] (H : AddSubgroup G) {a b : G} (ha : a ∈ H) (hb : b ∈ H) :
-    (⟨a - b, H.sub_mem ha hb⟩ : ↥H) = ⟨a, ha⟩ - ⟨b, hb⟩ := rfl
-
-theorem mk_nsmul {G : Type*} [AddGroup G] (H : AddSubgroup G) {a : G} (ha : a ∈ H) (n : ℕ) :
-    (⟨n • a, H.nsmul_mem ha n⟩ : ↥H) = n • ⟨a, ha⟩ := rfl
-
 section inputs
 p2m_open "AlgebraicCurve AlgebraicCurve.SemilinearAut ModularCurve~toricPoint P2MW.S_ModularCurve_jZeroNeronObjectAtP_smul_mem_toricPts_and_heckeGen_smul_eq_and_smul_heckeGen_eq_of_isFrobeniusAt_of_ne.ModularCurve"
 
@@ -116,16 +110,6 @@ theorem nodePerm_nodePerm_ssPlaces (q N : ℕ) [NeZero N] (K : Type) [Field K] [
   haveI : PerfectField K := IsAlgClosed.perfectField K
   ModularCurve.nodePerm_arithFrobC_nodePerm_of_forall_smul_smul_eq W
     (fun w hw => ModularCurve.arithFrobC_smul_arithFrobC_smul_of_mem_ssPlaces q N K w ((hW w).mp hw)) hstab s
-
-theorem nodePerm_symm_symm_ssPlaces (q N : ℕ) [NeZero N] (K : Type) [Field K] [DecidableEq K] [Fact q.Prime] [CharP K q] [IsAlgClosed K]
-    (W : Finset (Place K (modularFunctionFieldC K N))) (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q N K)
-    (hstab : IsNodeStable (nodePairsOfPlaces (arithFrobC q K N) W) (arithFrobC q K N))
-    (t : ↥(nodePairsOfPlaces (arithFrobC q K N) W)) :
-    (nodePerm (nodePairsOfPlaces (arithFrobC q K N) W) (arithFrobC q K N) hstab).symm
-        ((nodePerm (nodePairsOfPlaces (arithFrobC q K N) W) (arithFrobC q K N) hstab).symm t) = t := by
-  apply (nodePerm (nodePairsOfPlaces (arithFrobC q K N) W) (arithFrobC q K N) hstab).injective
-  apply (nodePerm (nodePairsOfPlaces (arithFrobC q K N) W) (arithFrobC q K N) hstab).injective
-  rw [Equiv.apply_symm_apply, nodePerm_nodePerm_ssPlaces q N K W hW hstab, Equiv.apply_symm_apply]
 
 theorem glueMap_arithFrobC_nodeUnit {q : ℕ} {K : Type*} [Field K] [Fact q.Prime] [CharP K q] [PerfectField K] {N : ℕ} [NeZero N]
     (S : Finset (Place K (modularFunctionFieldC K N) × Place K (modularFunctionFieldC K N)))

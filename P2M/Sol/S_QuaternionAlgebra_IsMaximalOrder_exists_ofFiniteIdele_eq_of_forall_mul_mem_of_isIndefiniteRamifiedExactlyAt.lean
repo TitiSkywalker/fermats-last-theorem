@@ -224,21 +224,6 @@ theorem tmul_mem_localBox (Λ : Submodule ℤ D) {z : D} (hz : z ∈ Λ) {c : v.
 theorem one_mem_localBox {Λ : Submodule ℤ D} (h1 : (1 : D) ∈ Λ) : (1 : D ⊗[ℚ] v.adicCompletion ℚ) ∈ Submodule.localBox Λ v :=
   tmul_mem_localBox v Λ h1 (one_mem _)
 
-theorem one_tmul_mul_mem_localBox (Λ : Submodule ℤ D) {x : D ⊗[ℚ] v.adicCompletion ℚ}
-    (hx : x ∈ Submodule.localBox Λ v) {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ) :
-    ((1 : D) ⊗ₜ[ℚ] c) * x ∈ Submodule.localBox Λ v := by
-  induction hx using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hy
-    rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-    exact tmul_mem_localBox v Λ hz (mul_mem hc hc')
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
-  | neg x _ hx =>
-    have e : ((1 : D) ⊗ₜ[ℚ] c) * (-x) = -(((1 : D) ⊗ₜ[ℚ] c) * x) :=
-      eq_neg_of_add_eq_zero_left (by rw [← mul_add, neg_add_cancel, mul_zero])
-    rw [e]; exact neg_mem hx
-
 theorem localBox_mono {Λ Λ' : Submodule ℤ D} (h : Λ ≤ Λ') :
     Submodule.localBox Λ v ≤ Submodule.localBox Λ' v :=
   AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, hx⟩ => ⟨z, h hz, c, hc, hx⟩
@@ -324,10 +309,6 @@ theorem mem_range_algebraMap_integers_iff (v : HeightOneSpectrum (𝓞 ℚ)) (x 
     x ∈ (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ)).range ↔
       x ∈ v.adicCompletionIntegers ℚ :=
   ⟨fun ⟨r, hr⟩ => hr ▸ r.2, fun hx => ⟨⟨x, hx⟩, rfl⟩⟩
-
-theorem isEichlerOrder_one_of_isMaximalOrder {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsMaximalOrder Λ) :
-    IsEichlerOrder Λ 1 :=
-  ⟨Λ, Λ, hΛ, hΛ, (inf_idem Λ).symm, AddSubgroup.relIndex_self _⟩
 
 theorem exists_units_forall_mem_localBox_iff_of_notMem
     {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime] (hB : IsIndefiniteRamifiedExactlyAt a b q q')

@@ -151,78 +151,6 @@ section
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_section_base_closedPoint_eq_crossing_of_reduceFst_mem.AlgebraicGeometry IsLocalRing"
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Spec.map_comp Spec.map_preimage IsProper Scheme.toSpecΓ_naturality_assoc Spec.preimage_map Scheme.Hom Scheme.Pullback.range_map IsProper.eq_valuativeCriterion Scheme.SpecMap_stalkSpecializes_fromSpecStalk StructureSheaf.stalkAlgebra ValuativeCommSq Scheme.fromSpecStalk_toSpecΓ Spec IsIntegral Scheme.Opens.toScheme Spec.map Scheme.ΓSpecIso_inv_naturality Scheme Scheme.mem_basicOpen'' Scheme.stalkClosedPointTo Scheme.Hom.comp_appTop Spec.map_injective Spec.preimage Scheme.Spec_stalkClosedPointTo_fromSpecStalk Spec.structureSheaf toSpecΓ_SpecMap_ΓSpecIso_inv StructureSheaf.IsLocalization.to_stalk Scheme.Opens ValuativeCriterion.Existence ValuativeCriterion Scheme.Hom.comp_preimage Scheme.ΓSpecIso" end AlgebraicGeometry
-p2m_open_scoped "AlgebraicGeometry" in
-
-theorem AlgebraicGeometry.exists_forall_algebraMap_functionField_mem_of_isProper
-    {O : Type} [CommRing O] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of O)) [IsProper f] [IsIntegral X]
-    (B : ValuationSubring X.functionField)
-    (hB : ∀ a : O, (Spec.preimage (X.fromSpecStalk (genericPoint X) ≫ f)).hom a ∈ B) :
-    ∃ x : X, (∀ g : X.presheaf.stalk x, algebraMap (X.presheaf.stalk x) X.functionField g ∈ B) ∧
-      (∀ g : X.presheaf.stalk x, g ∈ maximalIdeal (X.presheaf.stalk x) →
-        algebraMap (X.presheaf.stalk x) X.functionField g ∈ B.nonunits) := by
-  classical
-
-  set ξ := genericPoint X with hξ
-  let i₁ : Spec X.functionField ⟶ X := X.fromSpecStalk ξ
-  let ψ : O →+* X.functionField := (Spec.preimage (i₁ ≫ f)).hom
-  let ψ' : O →+* B := ψ.codRestrict B.toSubring hB
-  have hw : i₁ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap B X.functionField)) ≫ Spec.map (CommRingCat.ofHom ψ') := by
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    have : (algebraMap (↥B) ↑X.functionField).comp ψ' = ψ := RingHom.ext fun _ => rfl
-    rw [this]
-    show i₁ ≫ f = Spec.map (CommRingCat.ofHom (Spec.preimage (i₁ ≫ f)).hom)
-    rw [CommRingCat.ofHom_hom, Spec.map_preimage]
-  have hsq : CommSq i₁ (Spec.map (CommRingCat.ofHom (algebraMap B X.functionField))) f
-      (Spec.map (CommRingCat.ofHom ψ')) := ⟨hw⟩
-  have hex : ValuativeCriterion.Existence f :=
-    (IsProper.eq_valuativeCriterion ▸ (inferInstance : IsProper f)).1.1.1.existence
-  let S : ValuativeCommSq f :=
-    { R := B, K := X.functionField, i₁ := i₁, i₂ := Spec.map (CommRingCat.ofHom ψ'), commSq := hsq }
-  haveI : S.commSq.HasLift := hex S
-  let ℓ := S.commSq.lift
-  have hℓ : Spec.map (CommRingCat.ofHom (algebraMap B X.functionField)) ≫ ℓ = i₁ := S.commSq.fac_left
-
-  let x : X := ℓ.base (closedPoint B)
-  let θ := Scheme.stalkClosedPointTo ℓ
-  have hθℓ : Spec.map θ ≫ X.fromSpecStalk x = ℓ := Scheme.Spec_stalkClosedPointTo_fromSpecStalk ℓ
-
-  have hspec : ξ ⤳ x := (genericPoint_spec X).specializes trivial
-  have key : θ ≫ CommRingCat.ofHom (algebraMap B X.functionField) = X.presheaf.stalkSpecializes hspec := by
-    have h1 : Spec.map (θ ≫ CommRingCat.ofHom (algebraMap B X.functionField)) ≫ X.fromSpecStalk x =
-        Spec.map (X.presheaf.stalkSpecializes hspec) ≫ X.fromSpecStalk x := by
-      rw [Spec.map_comp, Category.assoc, hθℓ, hℓ, Scheme.SpecMap_stalkSpecializes_fromSpecStalk]
-    exact Spec.map_injective ((cancel_mono (X.fromSpecStalk x)).mp h1)
-  have key' : ∀ g : X.presheaf.stalk x, algebraMap (X.presheaf.stalk x) X.functionField g = (θ.hom g : X.functionField) := by
-    intro g
-    have := congrArg (fun φ => φ.hom g) key
-    simp only [CommRingCat.hom_comp, RingHom.coe_comp, Function.comp_apply, CommRingCat.hom_ofHom] at this
-    change (X.presheaf.stalkSpecializes hspec).hom g = ((θ.hom g : B) : X.functionField)
-    rw [← this]
-    rfl
-  refine ⟨x, fun g => ?_, fun g hg => ?_⟩
-  · rw [key']; exact (θ.hom g).2
-  · rw [key', ValuationSubring.coe_mem_nonunits_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-    rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at hg
-    exact fun hu => hg (isUnit_of_map_unit θ.hom g hu)
-
-p2m_open_scoped "AlgebraicGeometry" in
-
-theorem AlgebraicGeometry.Spec_preimage_fromSpecStalk_comp_apply
-    {O : Type} [CommRing O] {X : Scheme.{0}} (f : X ⟶ Spec (CommRingCat.of O)) [IsIntegral X] (x : X) (a : O) :
-    (Spec.preimage (X.fromSpecStalk (genericPoint X) ≫ f)).hom a =
-      algebraMap (X.presheaf.stalk x) X.functionField
-        ((X.presheaf.germ ⊤ x trivial).hom (f.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of O)).inv.hom a))) := by
-  have h : X.fromSpecStalk (genericPoint X) ≫ f =
-      Spec.map ((Scheme.ΓSpecIso (CommRingCat.of O)).inv ≫ f.appTop ≫ X.presheaf.germ ⊤ (genericPoint X) trivial) := by
-    rw [Spec.map_comp, Spec.map_comp, ← Scheme.fromSpecStalk_toSpecΓ]
-    simp only [Category.assoc]
-    rw [← Scheme.toSpecΓ_naturality_assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
-  rw [h, Spec.preimage_map]
-  have e : X.presheaf.germ ⊤ x trivial ≫ X.presheaf.stalkSpecializes ((genericPoint_spec X).specializes (Set.mem_univ x)) =
-      X.presheaf.germ ⊤ (genericPoint X) trivial := X.presheaf.germ_stalkSpecializes _ _
-  rw [← e]
-  rfl
-
 end
 
 p2m_open "CategoryTheory CategoryTheory.Limits AlgebraicGeometry P2MW.S_ModularCurve_DRModelPackage_section_base_closedPoint_eq_crossing_of_reduceFst_mem.AlgebraicGeometry AlgebraicCurve"
@@ -232,50 +160,6 @@ namespace RmConv
 universe u
 variable (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
   (S : Type u) [CommRing S] [Algebra R S]
-
-open _root_.AlgebraicCurve.TwoChartIntegralModel in
-
-theorem mem_chartFinOpenBC_and_not_isUnit_germ_of_not_mem_jNeLocus (c : S) (y : ↥(baseChange R F j S))
-    (hy : y ∉ jNeLocus R F j S c) :
-    ∃ hyF : y ∈ chartFinOpenBC R F j S,
-      ¬ IsUnit ((baseChange R F j S).presheaf.germ (chartFinOpenBC R F j S) y hyF
-        (jCoordBC R F j S - ((baseChange R F j S).presheaf.map (homOfLE (le_top : chartFinOpenBC R F j S ≤ ⊤)).op).hom
-          (constSection R F j S c))) := by
-  classical
-  have hy' := hy
-  rw [jNeLocus] at hy'
-  simp only [TopologicalSpace.Opens.mem_sup, not_or] at hy'
-  obtain ⟨hy₁, hy₂⟩ := hy'
-
-  have hcov : y ∈ chartFinOpenBC R F j S ⊔ chartInfOpenBC R F j S := by
-    rw [chartFinOpenBC_sup_chartInfOpenBC]; trivial
-  rw [TopologicalSpace.Opens.mem_sup] at hcov
-  have hyF : y ∈ chartFinOpenBC R F j S := by
-    by_contra hnot
-    have hyI : y ∈ chartInfOpenBC R F j S := hcov.resolve_left hnot
-
-    apply hy₂
-    rw [Scheme.mem_basicOpen'']
-    refine ⟨hyI, ?_⟩
-    have hninv : ¬ IsUnit ((baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI (jInvCoordBC R F j S)) := by
-      intro hu
-      apply hnot
-      have : y ∈ (baseChange R F j S).basicOpen (jInvCoordBC R F j S) := (Scheme.mem_basicOpen'' _ _ _).mpr ⟨hyI, hu⟩
-      rw [← chartFinOpenBC_inf_chartInfOpenBC_eq_basicOpen_jInvCoordBC] at this
-      exact this.1
-    haveI : IsLocalRing ((baseChange R F j S).presheaf.stalk y) := inferInstance
-    have hmem : (baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI (jInvCoordBC R F j S) ∈
-        IsLocalRing.maximalIdeal _ := (IsLocalRing.mem_maximalIdeal _).mpr hninv
-    rw [map_sub, map_one, map_mul]
-
-    have hm : (baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI
-        (((baseChange R F j S).presheaf.map (homOfLE (le_top : chartInfOpenBC R F j S ≤ ⊤)).op).hom (constSection R F j S c)) *
-        (baseChange R F j S).presheaf.germ (chartInfOpenBC R F j S) y hyI (jInvCoordBC R F j S) ∈ IsLocalRing.maximalIdeal _ :=
-      Ideal.mul_mem_left _ _ hmem
-    exact IsLocalRing.isUnit_one_sub_self_of_mem_nonunits _ ((IsLocalRing.mem_maximalIdeal _).mp hm)
-  refine ⟨hyF, ?_⟩
-  intro hu
-  exact hy₁ ((Scheme.mem_basicOpen'' _ _ _).mpr ⟨hyF, hu⟩)
 
 open _root_.AlgebraicCurve.TwoChartIntegralModel in
 

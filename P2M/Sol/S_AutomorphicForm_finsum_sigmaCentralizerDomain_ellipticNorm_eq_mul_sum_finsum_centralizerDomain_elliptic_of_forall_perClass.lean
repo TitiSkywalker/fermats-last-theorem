@@ -187,82 +187,6 @@ variable {F L : Type*} [Field F] [Field L] [Algebra F L] [FiniteDimensional F L]
 
 local notation "sc" => Matrix.GeneralLinearGroup.scalar (Fin 2)
 
-omit [FiniteDimensional F L] [IsGalois F L] in
-theorem map_scalar (u : Lˣ) :
-    Matrix.GeneralLinearGroup.map (σ : L →+* L) (sc u) = sc (Units.map ((σ : L →+* L) : L →* L) u) := by
-  ext i j
-  rw [Matrix.GeneralLinearGroup.map_apply, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply,
-    Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  by_cases hij : i = j
-  · subst hij; simp
-  · simp [hij]
-
-omit [FiniteDimensional F L] [IsGalois F L] in
-theorem sigmaPartialNorm_scalar_mul (u : Lˣ) (δ : GL (Fin 2) L) (r : ℕ) :
-    sigmaPartialNorm (Matrix.GeneralLinearGroup.map (σ : L →+* L)) (sc u * δ) r =
-      sc (sigmaPartialNorm (Units.map ((σ : L →+* L) : L →* L)) u r) *
-        sigmaPartialNorm (Matrix.GeneralLinearGroup.map (σ : L →+* L)) δ r := by
-  induction r with
-  | zero => simp
-  | succ r ih =>
-      rw [sigmaPartialNorm_succ', sigmaPartialNorm_succ', sigmaPartialNorm_succ', ih, map_mul, map_scalar,
-        map_mul]
-      rw [← mul_assoc, mul_assoc (sc u) δ, ← scalar_mul_comm, ← mul_assoc, ← map_mul, mul_assoc]
-
-theorem map_algebraMap_scalar_norm (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ) (u : Lˣ) :
-    Matrix.GeneralLinearGroup.map (algebraMap F L) (sc (Units.map (Algebra.norm F : L →* F) u)) =
-      sc (sigmaNormPow (Units.map ((σ : L →+* L) : L →* L)) (Module.finrank F L) u) := by
-  ext i j
-  rw [Matrix.GeneralLinearGroup.map_apply, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply,
-    Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  by_cases hij : i = j
-  · subst hij
-    simp only [Matrix.diagonal_apply_eq, Units.coe_map]
-    rw [coe_sigmaNormPow_units_eq_algebraMap_norm hgen u]
-  · simp [hij]
-
-theorem isNormRep_scalar_mul (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    {γ : GL (Fin 2) F} {δ : GL (Fin 2) L} (h : IsNormRep σ γ δ) (u : Lˣ) :
-    IsNormRep σ (sc (Units.map (Algebra.norm F : L →* F) u) * γ) (sc u * δ) := by
-  obtain ⟨P, hP⟩ := h
-  refine ⟨P, ?_⟩
-  rw [sigmaNormPow_def, sigmaPartialNorm_scalar_mul, ← sigmaNormPow_def, ← sigmaNormPow_def, map_mul,
-    map_algebraMap_scalar_norm hgen, ← hP, ← conj_scalar_mul]
-
-theorem isNormRep_of_normClassMap_eq (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    {δ : GL (Fin 2) L} {γ : GL (Fin 2) F}
-    (h : normClassMap hgen (SigmaConjClasses.mk σ δ) = ConjClasses.mk γ) : IsNormRep σ γ δ := by
-  rw [normClassMap_mk, ConjClasses.mk_eq_mk_iff_isConj, isConj_iff] at h
-  obtain ⟨c, hc⟩ := h
-  obtain ⟨P, hP⟩ := isNormRep_normRep hgen δ
-  refine ⟨P * Matrix.GeneralLinearGroup.map (algebraMap F L) c⁻¹, ?_⟩
-  rw [← hc, map_mul, map_mul, map_inv, ← hP]
-  group
-
-theorem normClassMap_scalar_mul (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    {δ : GL (Fin 2) L} {γ : GL (Fin 2) F}
-    (h : normClassMap hgen (SigmaConjClasses.mk σ δ) = ConjClasses.mk γ) (u : Lˣ) :
-    normClassMap hgen (SigmaConjClasses.mk σ (sc u * δ)) =
-      ConjClasses.mk (sc (Units.map (Algebra.norm F : L →* F) u) * γ) :=
-  normClassMap_mk_eq_of_isNormRep hgen (isNormRep_scalar_mul hgen (isNormRep_of_normClassMap_eq hgen h) u)
-
-theorem normClassMap_mk_sigmaConj (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    (δ h : GL (Fin 2) L) :
-    normClassMap hgen (SigmaConjClasses.mk σ (h⁻¹ * δ * Matrix.GeneralLinearGroup.map (σ : L →+* L) h)) =
-      normClassMap hgen (SigmaConjClasses.mk σ δ) := by
-  congr 1
-  exact (SigmaConjClasses.mk_eq_mk_iff_exists_eq_inv_mul_mul_map.mpr ⟨h, rfl⟩).symm
-
-theorem normClassMap_family (hgen : ∀ τ : L ≃ₐ[F] L, τ ∈ Subgroup.zpowers σ)
-    {δ : GL (Fin 2) L} {γ : GL (Fin 2) F}
-    (h : normClassMap hgen (SigmaConjClasses.mk σ δ) = ConjClasses.mk γ) (k : GL (Fin 2) L) (u : Lˣ) :
-    normClassMap hgen (SigmaConjClasses.mk σ
-        (sc u * (k⁻¹ * δ * Matrix.GeneralLinearGroup.map (σ : L →+* L) k))) =
-      ConjClasses.mk (sc (Units.map (Algebra.norm F : L →* F) u) * γ) := by
-  apply normClassMap_scalar_mul hgen
-  rw [normClassMap_mk_sigmaConj]
-  exact h
-
 end NormScalar
 
 section KSide
@@ -275,11 +199,6 @@ def slabO (γ₀ : GL (Fin 2) K) (Ψ : Set (AutomorphicForm.AdelicGL2 (𝓞 K) K
     (f : AutomorphicForm.AdelicGL2 (𝓞 K) K → ℂ) (z : (AdeleRing (𝓞 K) K)ˣ) : ℂ :=
   ∫ x in Ψ, f (x⁻¹ * AutomorphicForm.globalPoints (𝓞 K) K γ₀ *
     (AutomorphicForm.centralScalar (𝓞 K) K z * x)) ∂(adelicGLHaar (Fin 2) (𝓞 K) K)
-
-theorem slabO_apply (γ₀ : GL (Fin 2) K) (Ψ : Set (AutomorphicForm.AdelicGL2 (𝓞 K) K))
-    (f : AutomorphicForm.AdelicGL2 (𝓞 K) K → ℂ) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    slabO K γ₀ Ψ f z = ∫ x in Ψ, f (x⁻¹ * AutomorphicForm.globalPoints (𝓞 K) K γ₀ *
-      (AutomorphicForm.centralScalar (𝓞 K) K z * x)) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) := rfl
 
 theorem setIntegral_subgroup_mul_left {G : Type*} [Group G] [MeasurableSpace G] [MeasurableMul G]
     (μ : Measure G) [μ.IsMulLeftInvariant] (H : Subgroup G) (hH : MeasurableSet (H : Set G))

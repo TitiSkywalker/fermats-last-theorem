@@ -241,10 +241,6 @@ omit hp5 in
 
 def hasseFn : ↥(modularFunctionFieldC K N) := algebraMap K _ (sgn p K N) * (R p K N)⁻¹
 
-omit hp5 in
-theorem hasseFn_ne_zero : hasseFn p K N ≠ 0 :=
-  mul_ne_zero ((map_ne_zero _).2 (sgn_ne_zero p K N)) (inv_ne_zero (R_ne_zero p K N))
-
 theorem coe_hasseFn : ((hasseFn p K N : ↥(modularFunctionFieldC K N)) : LaurentSeries K)
     = thetaL K (jqModC K) ^ (-(((p : ℤ) - 1) / 2)) := by
   have hz : (-(((p : ℤ) - 1) / 2)) = -(((p - 1) / 2 : ℕ) : ℤ) := by

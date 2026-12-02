@@ -38,16 +38,6 @@ noncomputable def smulPresentation {R : Type u} [CommRing R] {X : Scheme.{u}} {M
   app_ratio_smul := fun i j => by
     rw [Scheme.Modules.map_smul, Scheme.Modules.map_smul, smul_comm, P.app_ratio_smul i j]
 
-theorem smulPresentation_σ {R : Type u} [CommRing R] {X : Scheme.{u}} {M : X.Modules}
-    {f : X ⟶ Spec (CommRingCat.of R)} {N : ℕ}
-    (P : M.ProjPresentation f N) (c : Γ(X, ⊤)) (hc : IsUnit c) (i : Fin (N + 1)) :
-    (smulPresentation P c hc).σ i = c • P.σ i := rfl
-
-theorem smulPresentation_toProj {R : Type u} [CommRing R] {X : Scheme.{u}} {M : X.Modules}
-    {f : X ⟶ Spec (CommRingCat.of R)} {N : ℕ}
-    (P : M.ProjPresentation f N) (c : Γ(X, ⊤)) (hc : IsUnit c) :
-    (smulPresentation P c hc).toProj = P.toProj := rfl
-
 end K79Engine
 
 namespace K79CL3
@@ -76,9 +66,6 @@ theorem iso_mk_mk_of_toProj_eq {g N n : ℕ} {S : Type} [CommRing S] (X : Framed
 
 noncomputable def ψ {g N n : ℕ} {S : Type} [CommRing S] (X : FramedPolarisedAbelianScheme g N n S) : S →+* Γ(X.A, ⊤) :=
   (X.f.appLE ⊤ ⊤ le_top).hom.comp (Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom
-
-theorem ψ_apply {g N n : ℕ} {S : Type} [CommRing S] (X : FramedPolarisedAbelianScheme g N n S) (s : S) :
-    ψ X s = (X.f.appLE ⊤ ⊤ le_top).hom ((Scheme.ΓSpecIso (CommRingCat.of S)).inv.hom s) := rfl
 
 theorem sum_smul_sum_smul {g N n : ℕ} {S : Type} [CommRing S] (X : FramedPolarisedAbelianScheme g N n S)
     (A C : Matrix (Fin (N + 1)) (Fin (N + 1)) S) (σ : Fin (N + 1) → Γ(X.pol, ⊤)) (i : Fin (N + 1)) :

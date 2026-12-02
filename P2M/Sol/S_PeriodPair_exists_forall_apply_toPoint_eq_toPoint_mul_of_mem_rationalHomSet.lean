@@ -33,9 +33,6 @@ theorem T_surjective : Function.Surjective (T L hL) :=
 theorem T_eq_zero_iff {z : ℂ} : T L hL z = 0 ↔ z ∈ L.lattice :=
   ⟨(PeriodPair.isUniformization_toPoint L hL).2.2 z, fun h => L.toPoint_of_mem hL h⟩
 
-theorem T_natCast_mul (n : ℕ) (z : ℂ) : T L hL (n * z) = n • T L hL z := by
-  rw [← nsmul_eq_mul, map_nsmul]
-
 end Param
 
 theorem addMonoidHom_eq_zero_of_ball {A : Type*} [AddCommGroup A] (φ : ℂ →+ A) {c : ℂ} {r : ℝ}

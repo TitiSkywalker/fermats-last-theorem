@@ -136,12 +136,6 @@ theorem exists_powerSeries_of_mem_chartAlgInf (x : FN) (hx : x ∈ chartAlgInf N
   rw [← hc]
   exact c.2
 
-theorem coeff_eq_zero_of_neg (x : FN) (hx : x ∈ chartAlgInf N ℓ) {k : ℤ} (hk : k < 0) :
-    (x : LaurentSeries ℚ).coeff k = 0 := by
-  obtain ⟨y, hy, -⟩ := exists_powerSeries_of_mem_chartAlgInf N ℓ x hx
-  rw [← hy]
-  exact ofPowerSeries_coeff_of_neg y hk
-
 theorem coeff_zero_mem (x : FN) (hx : x ∈ chartAlgInf N ℓ) :
     (x : LaurentSeries ℚ).coeff 0 ∈ GaloisRep.ratLocalizedAt ℓ := by
   obtain ⟨y, hy, hy0⟩ := exists_powerSeries_of_mem_chartAlgInf N ℓ x hx

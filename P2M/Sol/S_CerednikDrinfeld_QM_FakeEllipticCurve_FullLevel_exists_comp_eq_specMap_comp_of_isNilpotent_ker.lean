@@ -35,11 +35,6 @@ theorem castPt_castPt_symm {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶
     castPt h (castPt h.symm P) = P :=
   Subtype.ext rfl
 
-theorem mul_castPt {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') (P Q : SchemeHomOver s f) :
-    L.mul s' (castPt h P) (castPt h Q) = castPt h (L.mul s P Q) := by
-  subst h; rfl
-
 theorem one_castPt {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
     {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') :
     L.one s' = castPt h (L.one s) := by
@@ -49,17 +44,6 @@ theorem nsmulPt_castPt {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spe
     {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') (n : ℕ) (P : SchemeHomOver s f) :
     nsmulPt L s' n (castPt h P) = castPt h (nsmulPt L s n P) := by
   subst h; rfl
-
-theorem nsmulPt_natural {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T)
-    (hψ : ψ ≫ t = t') (n : ℕ) (x : SchemeHomOver t f) :
-    schemeHomOverComp ψ hψ (nsmulPt L t n x) = nsmulPt L t' n (schemeHomOverComp ψ hψ x) := by
-  induction n with
-  | zero => exact L.one_natural t t' ψ hψ
-  | succ n ih =>
-    show schemeHomOverComp ψ hψ (L.mul t (nsmulPt L t n x) x) =
-      L.mul t' (nsmulPt L t' n (schemeHomOverComp ψ hψ x)) (schemeHomOverComp ψ hψ x)
-    rw [L.mul_natural t t' ψ hψ, ih]
 
 section Square
 
@@ -117,13 +101,6 @@ theorem gPt_nsmul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (n : �
   | succ n ih =>
     show gPt hg (E'.L.mul t' (nsmulPt E'.L t' n P) P) = E.L.mul _ (nsmulPt E.L _ n (gPt hg P)) (gPt hg P)
     rw [gPt_mul hg hmul, ih]
-
-omit hmul in
-theorem gPt_pushPt (hact : ∀ x : ↥Λ, E'.act x ≫ g = g ≫ E.act x)
-    {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} (x : ↥Λ) (P : SchemeHomOver t' E'.f) :
-    gPt hg (pushPt (E'.act x) (E'.act_over x) P) = pushPt (E.act x) (E.act_over x) (gPt hg P) := by
-  apply Subtype.ext
-  simp only [gPt_coe, mapPt_coe, Category.assoc, hact x]
 
 end Square
 

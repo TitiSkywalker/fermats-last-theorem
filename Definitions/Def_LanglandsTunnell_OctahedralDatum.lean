@@ -26,12 +26,6 @@ structure OctahedralGaloisDatum (F : Type) [Field F] [NumberField F]
 
 attribute [instance] OctahedralGaloisDatum.grp OctahedralGaloisDatum.fin
 
-def TunnellOctahedralGlobal {R : Type*} [CommRing R] (notion : CuspidalityNotion R) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F],
-    ∀ D : OctahedralGaloisDatum F R,
-      ∃ π : HeckeEigensystem F R,
-        notion.IsCusp F π ∧ HeckeEigensystem.AgreesAwayFromFinite π D.attached
-
 end FLT.TunnellOctahedralGlobalCarrier
 
 namespace FLT.Qepw139bOctahedralDatumLinkedRecarve
@@ -55,12 +49,5 @@ structure OctahedralGaloisDatumLinked (F : Type) [Field F] [NumberField F]
 
   attached_b : ∀ v ∉ ramified,
     attached.b v = ((rep (frob v) : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R).det
-
-def TunnellOctahedralGlobalLinked {R : Type*} [CommRing R]
-    (notion : CuspidalityNotion R) : Prop :=
-  ∀ (F : Type) [Field F] [NumberField F],
-    ∀ D : OctahedralGaloisDatumLinked F R,
-      ∃ π : HeckeEigensystem F R,
-        notion.IsCusp F π ∧ HeckeEigensystem.AgreesAwayFromFinite π D.attached
 
 end FLT.Qepw139bOctahedralDatumLinkedRecarve

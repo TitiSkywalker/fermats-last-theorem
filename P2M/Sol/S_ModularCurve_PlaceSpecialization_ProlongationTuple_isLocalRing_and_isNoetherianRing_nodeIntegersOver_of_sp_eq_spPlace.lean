@@ -119,11 +119,6 @@ noncomputable def P₂ : Ideal ↥(jIntegralClosure (N * q) A K) := RingHom.ker 
 scoped instance isPrime_P₁ : (P₁ R hqN K w hw).IsPrime := RingHom.ker_isPrime _
 scoped instance isPrime_P₂ : (P₂ R hqN K w hw).IsPrime := RingHom.ker_isPrime _
 
-theorem mem_P₁_iff (c : ↥(jIntegralClosure (N * q) A K)) :
-    c ∈ P₁ R hqN K w hw ↔ R.residue₁ (toFst R hqN K w hw c) = 0 := RingHom.mem_ker
-theorem mem_P₂_iff (c : ↥(jIntegralClosure (N * q) A K)) :
-    c ∈ P₂ R hqN K w hw ↔ R.residue₂ (toSnd R hqN K w hw c) = 0 := RingHom.mem_ker
-
 noncomputable def resFstAt : ↥(jIntegralClosure (N * q) A K) →+* ↥(w.toValuationSubring) where
   toFun c := ⟨R.residue₁ (toFst R hqN K w hw c),
     (R.mem_nodeIntegers_and_residue_mem_of_mem_jIntegralClosure hqN K w hw (emb K c) c.2).2.1 _⟩
@@ -147,15 +142,6 @@ theorem mem_𝔫₁_iff (c : ↥(jIntegralClosure (N * q) A K)) :
   · rintro ⟨hmem, hres⟩
     rw [map_zero] at hres
     exact hres
-
-theorem P₁_le_𝔫₁ : P₁ R hqN K w hw ≤ 𝔫₁ R hqN K w hw := by
-  intro c hc
-  rw [mem_P₁_iff] at hc
-  rw [𝔫₁, RingHom.mem_ker, RingHom.comp_apply]
-  have : resFstAt R hqN K w hw c = 0 := Subtype.ext (by
-    change R.residue₁ (toFst R hqN K w hw c) = ((0 : ↥(w.toValuationSubring)) : ↥(modularFunctionFieldC k N))
-    rw [hc]; rfl)
-  rw [this, map_zero]
 
 noncomputable def embS : ↥(jIntegralClosure (N * q) A K) →+* ↥(R.nodeIntegersOver K w) where
   toFun c := ⟨emb K c, emb_mem_nodeIntegers R hqN K w hw c, c.2.1⟩

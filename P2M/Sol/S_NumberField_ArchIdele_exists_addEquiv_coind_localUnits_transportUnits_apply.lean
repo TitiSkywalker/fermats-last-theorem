@@ -64,8 +64,6 @@ variable (v : InfinitePlace E)
 
 noncomputable def fval (f : Cv E K v) (x : K ≃ₐ[E] K) : ((ArchIdele.above E K v).Completion)ˣ := Additive.toMul (f.1 x)
 
-theorem fval_ρ (g : K ≃ₐ[E] K) (f : Cv E K v) (x : K ≃ₐ[E] K) : fval v ((Cv E K v).ρ g f) x = fval v f (x * g) := rfl
-
 theorem fval_add (f₁ f₂ : Cv E K v) (x : K ≃ₐ[E] K) : fval v (f₁ + f₂) x = fval v f₁ x * fval v f₂ x := rfl
 
 theorem coind_mem (f : Cv E K v) (d : InfPlaceDecomp.decomp E K (ArchIdele.above E K v)) (x : K ≃ₐ[E] K) :
@@ -149,14 +147,6 @@ theorem fwd_eq (f : Cv E K v) (w : Idx E K v) (y : K ≃ₐ[E] K) (hy : y • w.
 theorem fwd_add (f₁ f₂ : Cv E K v) (w : Idx E K v) : fwd v (f₁ + f₂) w = fwd v f₁ w * fwd v f₂ w := by
   change transportUnits _ _ (fval v (f₁ + f₂) (sel v w)) = _
   rw [fval_add, map_mul]
-  rfl
-
-theorem fwd_ρ (g : K ≃ₐ[E] K) (f : Cv E K v) (w w' : Idx E K v) (h : g • w'.1 = w.1) :
-    fwd v ((Cv E K v).ρ g f) w = transportUnits g h (fwd v f w') := by
-  have hy : (sel v w * g) • w'.1 = ArchIdele.above E K v := by rw [mul_smul, h, sel_smul]
-  rw [fwd_eq v f w' (sel v w * g) hy, transportUnits_trans g (sel v w * g)⁻¹ (inv_smul_eq_of_smul_eq hy) h
-      (by rw [mul_inv_rev, mul_inv_cancel_left]; exact inv_sel_smul v w),
-    transportUnits_congr (show g * (sel v w * g)⁻¹ = (sel v w)⁻¹ by rw [mul_inv_rev, mul_inv_cancel_left]) _ (inv_sel_smul v w)]
   rfl
 
 theorem fwd_bwd (u : Π w : Idx E K v, (w.1.Completion)ˣ) (w : Idx E K v) : fwd v (bwd v u) w = u w := by

@@ -32,15 +32,6 @@ lemma castPt_rfl {V : Affine R} (P : V.Point) : castPt rfl P = P := by
 lemma heq_castPt {V₁ V₂ : Affine R} (h : V₁ = V₂) (P : V₁.Point) : HEq P (castPt h P) := by
   subst h; rw [castPt_rfl]
 
-lemma castPt_eq_zero_iff {V₁ V₂ : Affine R} (h : V₁ = V₂) (P : V₁.Point) :
-    castPt h P = 0 ↔ P = 0 := by
-  subst h; rw [castPt_rfl]
-
-lemma some_congr {V : Affine R} {x₁ x₂ y₁ y₂ : R} (hx : x₁ = x₂) (hy : y₁ = y₂)
-    (h₁ : V.Nonsingular x₁ y₁) (h₂ : V.Nonsingular x₂ y₂) :
-    Point.some x₁ y₁ h₁ = Point.some x₂ y₂ h₂ := by
-  subst hx; subst hy; rfl
-
 lemma heq_some_of_eq {V₁ V₂ : Affine R} (hV : V₁ = V₂) {x₁ x₂ y₁ y₂ : R} (hx : x₁ = x₂)
     (hy : y₁ = y₂) (h₁ : V₁.Nonsingular x₁ y₁) (h₂ : V₂.Nonsingular x₂ y₂) :
     HEq (Point.some x₁ y₁ h₁) (Point.some x₂ y₂ h₂) := by

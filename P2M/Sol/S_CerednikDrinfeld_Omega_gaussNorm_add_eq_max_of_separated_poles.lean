@@ -40,23 +40,6 @@ theorem gauss_pos {P : K[X]} (hP : P ≠ 0) : 0 < gauss P := by
 
 theorem gauss_ne_zero {P : K[X]} (hP : P ≠ 0) : gauss P ≠ 0 := (gauss_pos hP).ne'
 
-theorem gauss_lt {P : K[X]} {γ : Γ₀} (hγ : γ ≠ 0) (h : ∀ i, v (P.coeff i) < γ) : gauss P < γ := by
-  by_cases hP : P = 0
-  · rw [hP, gauss_zero]; exact zero_lt_iff.2 hγ
-  · obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-    rw [← hi]; exact h i
-
-theorem gauss_C_mul (a : K) (P : K[X]) : gauss (C a * P) = v a * gauss P := by
-  apply le_antisymm
-  · exact gauss_le fun i => by rw [coeff_C_mul, map_mul]; exact mul_le_mul' le_rfl (v_coeff_le_gauss P i)
-  · by_cases ha : a = 0
-    · rw [ha, map_zero, zero_mul]; exact zero_le'
-    by_cases hP : P = 0
-    · rw [hP, gauss_zero, mul_zero]; exact zero_le'
-    obtain ⟨i, -, hi⟩ := exists_eq_gauss hP
-    calc v a * gauss P = v ((C a * P).coeff i) := by rw [coeff_C_mul, map_mul, hi]
-      _ ≤ gauss (C a * P) := v_coeff_le_gauss _ _
-
 theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
   apply le_antisymm
   · exact gauss_le fun i => by
@@ -65,18 +48,10 @@ theorem gauss_C (a : K) : gauss (C a : K[X]) = v a := by
       · rw [map_zero]; exact zero_le'
   · simpa using v_coeff_le_gauss (C a) 0
 
-theorem gauss_one : gauss (1 : K[X]) = 1 := by rw [← C_1, gauss_C, map_one]
-
 theorem gauss_add_le (P Q : K[X]) : gauss (P + Q) ≤ max (gauss P) (gauss Q) :=
   gauss_le fun i => by
     rw [coeff_add]
     exact (Valuation.map_add _ _ _).trans (max_le_max (v_coeff_le_gauss P i) (v_coeff_le_gauss Q i))
-
-theorem gauss_neg (P : K[X]) : gauss (-P) = gauss P := by
-  simp only [gauss, support_neg, coeff_neg, Valuation.map_neg]
-
-theorem gauss_sub_le (P Q : K[X]) : gauss (P - Q) ≤ max (gauss P) (gauss Q) := by
-  rw [sub_eq_add_neg, ← gauss_neg Q]; exact gauss_add_le P (-Q)
 
 theorem gauss_add_eq_of_lt {P Q : K[X]} (h : gauss Q < gauss P) : gauss (P + Q) = gauss P := by
   apply le_antisymm ((gauss_add_le P Q).trans (max_le le_rfl h.le))
@@ -85,12 +60,6 @@ theorem gauss_add_eq_of_lt {P Q : K[X]} (h : gauss Q < gauss P) : gauss (P + Q) 
   have hlt : v (Q.coeff i) < v (P.coeff i) := (v_coeff_le_gauss Q i).trans_lt (hi ▸ h)
   calc gauss P = v ((P + Q).coeff i) := by rw [coeff_add, Valuation.map_add_eq_of_lt_left _ hlt, hi]
     _ ≤ gauss (P + Q) := v_coeff_le_gauss _ _
-
-theorem v_eval_le_gauss (P : K[X]) {y : K} (hy : v y ≤ 1) : v (P.eval y) ≤ gauss P := by
-  rw [eval_eq_sum_range]
-  refine Valuation.map_sum_le _ fun i _ => ?_
-  rw [map_mul, map_pow]
-  exact (mul_le_mul' le_rfl (pow_le_one₀ zero_le' hy)).trans (by rw [mul_one]; exact v_coeff_le_gauss P i)
 
 theorem gauss_mul_X_sub_C (P : K[X]) (α : K) : gauss (P * (X - C α)) = gauss P * max 1 (v α) := by
   by_cases hP : P = 0
@@ -181,20 +150,6 @@ theorem gauss_mul (P Q : K[X]) : gauss (P * Q) = gauss P * gauss Q := by
     roots_mul (mul_ne_zero hP hQ), Multiset.map_add, Multiset.prod_add]
   exact mul_mul_mul_comm _ _ _ _
 
-theorem v_eval_eq_gauss (P : K[X]) {y : K} (hy : v y ≤ 1)
-    (hgen : ∀ α ∈ P.roots, v α ≤ 1 → 1 ≤ v (y - α)) : v (P.eval y) = gauss P := by
-  conv_lhs => rw [eq_C_mul_prod P]
-  rw [eval_mul, eval_C, eval_multiset_prod, Multiset.map_map, map_mul, map_multiset_prod, Multiset.map_map,
-    gauss_eq_prod_roots]
-  congr 1
-  refine congrArg Multiset.prod (Multiset.map_congr rfl fun α hα => ?_)
-  simp only [Function.comp_apply, eval_sub, eval_X, eval_C]
-  rcases le_or_gt (v α) 1 with h | h
-  · rw [max_eq_left h]
-    exact le_antisymm ((Valuation.map_sub _ _ _).trans (max_le hy h)) (hgen α hα h)
-  · rw [max_eq_right h.le]
-    exact Valuation.map_sub_eq_of_lt_right _ (hy.trans_lt h)
-
 theorem gauss_eq_coeff_zero_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, 1 ≤ v α) : gauss Q = v (Q.coeff 0) := by
   rw [(IsAlgClosed.splits Q).coeff_zero_eq_leadingCoeff_mul_prod_roots, map_mul, map_mul, map_pow,
     Valuation.map_neg, map_one, one_pow, one_mul, gauss_eq_prod_roots, map_multiset_prod]
@@ -243,33 +198,6 @@ theorem prod_X_sub_C_coeff_of_lt_one (s : Multiset K) (hs : ∀ α ∈ s, v α <
       · rw [hc0, Valuation.map_neg]; exact hbound 0
       · rw [hcs]
         exact (Valuation.map_sub _ _ _).trans_lt (max_lt (ih2 a (by omega)) (hbound _))
-
-theorem prod_X_sub_C_coeff_of_le_one (s : Multiset K) (hs : ∀ α ∈ s, v α ≤ 1) :
-    ∀ i, v (((s.map fun α => X - C α).prod).coeff i) ≤ 1 := by
-  induction s using Multiset.induction_on with
-  | empty =>
-    intro i
-    simp only [Multiset.map_zero, Multiset.prod_zero, coeff_one]
-    split_ifs
-    · rw [map_one]
-    · rw [map_zero]; exact zero_le'
-  | cons α s ih =>
-    have hα : v α ≤ 1 := hs α (Multiset.mem_cons_self _ _)
-    have ih1 := ih fun β hβ => hs β (Multiset.mem_cons_of_mem hβ)
-    set M := (s.map fun α => X - C α).prod with hM
-    have hprod : ((α ::ₘ s).map fun α => X - C α).prod = M * (X - C α) := by
-      rw [Multiset.map_cons, Multiset.prod_cons, mul_comm]
-    have hc0 : (M * (X - C α)).coeff 0 = -(M.coeff 0 * α) := by
-      rw [mul_sub, coeff_sub, coeff_mul_X_zero, coeff_mul_C, zero_sub]
-    have hcs : ∀ a : ℕ, (M * (X - C α)).coeff (a + 1) = M.coeff a - M.coeff (a + 1) * α := fun a =>
-      coeff_mul_X_sub_C
-    have hbound : ∀ a, v (M.coeff a * α) ≤ 1 := fun a => by
-      rw [map_mul]; exact mul_le_one' (ih1 a) hα
-    rw [hprod]
-    intro i
-    rcases i with _ | a
-    · rw [hc0, Valuation.map_neg]; exact hbound 0
-    · rw [hcs]; exact (Valuation.map_sub _ _ _).trans (max_le (ih1 a) (hbound _))
 
 theorem prod_X_sub_C_coeff_of_one_lt (s : Multiset K) (hs : ∀ α ∈ s, 1 < v α) :
     ((s.map fun α => X - C α).prod).coeff 0 ≠ 0 ∧
@@ -330,10 +258,6 @@ theorem coeff_lt_lc_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, v α < 1) :
   calc v Q.leadingCoeff * v (((Q.roots.map fun α => X - C α).prod).coeff j) < v Q.leadingCoeff * 1 :=
         mul_lt_mul_of_pos_left h2 ((Valuation.pos_iff _).2 (leadingCoeff_ne_zero.2 hQ))
     _ = _ := mul_one _
-
-theorem coeff_le_lc_of_roots (Q : K[X]) (h : ∀ α ∈ Q.roots, v α ≤ 1) :
-    ∀ j, v (Q.coeff j) ≤ v Q.leadingCoeff := fun j =>
-  (v_coeff_le_gauss Q j).trans (gauss_eq_lc_of_roots Q h).le
 
 theorem coeff_lt_coeff_zero_of_roots (Q : K[X]) (hQ : Q ≠ 0) (h : ∀ α ∈ Q.roots, 1 < v α) :
     ∀ j, 0 < j → v (Q.coeff j) < v (Q.coeff 0) := fun j hj => by

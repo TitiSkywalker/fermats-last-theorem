@@ -40,9 +40,6 @@ theorem natCast_mem_iff (v : HeightOneSpectrum (𝓞 K)) (p : ℕ) (hp : p.Prime
   · rintro rfl
     exact dvd_rfl
 
-theorem charOf_mem (v : HeightOneSpectrum (𝓞 K)) : ((charOf K v : ℕ) : 𝓞 K) ∈ v.asIdeal :=
-  (natCast_mem_iff K v _ (charOf_prime K v)).2 rfl
-
 private noncomputable def _root_.ArtinL.Abelian.C5.under (v : HeightOneSpectrum (𝓞 K)) : Nat.Primes := ⟨charOf K v, charOf_prime K v⟩
 
 p2m_export "ArtinL.Abelian.C5" "under"

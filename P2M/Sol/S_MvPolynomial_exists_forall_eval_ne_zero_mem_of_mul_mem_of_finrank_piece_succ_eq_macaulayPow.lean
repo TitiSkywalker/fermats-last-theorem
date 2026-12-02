@@ -48,19 +48,6 @@ theorem lt_choose_of_top_lt (d a : ℕ) {k : ℕ} (hk : top d a < k) : a < k.cho
 theorem lt_choose_top_succ (d a : ℕ) : a < (top d a + 1).choose (d + 1) :=
   lt_choose_of_top_lt d a (Nat.lt_succ_self _)
 
-theorem top_eq_of (d a k : ℕ) (h₁ : k.choose (d + 1) ≤ a) (h₂ : a < (k + 1).choose (d + 1)) :
-    top d a = k := by
-  apply le_antisymm
-  · by_contra h
-    push Not at h
-    have : (k + 1).choose (d + 1) ≤ (top d a).choose (d + 1) := Nat.choose_le_choose _ h
-    have := choose_top_le d a
-    omega
-  · by_contra h
-    push Not at h
-    have := lt_choose_of_top_lt d a h
-    omega
-
 theorem le_top_of_choose_le (d a k : ℕ) (h : k.choose (d + 1) ≤ a) : k ≤ top d a := by
   by_contra h'
   push Not at h'
@@ -73,20 +60,6 @@ theorem top_lt_of_lt_choose (d a k : ℕ) (h : a < k.choose (d + 1)) : top d a <
   have : k.choose (d + 1) ≤ (top d a).choose (d + 1) := Nat.choose_le_choose _ h'
   have := choose_top_le d a
   omega
-
-theorem d_le_top (d a : ℕ) : d ≤ top d a := le_top_of_choose_le d a d (by simp)
-
-theorem top_zero_right (d : ℕ) : top d 0 = d := top_eq_of d 0 d (by simp) (by simp)
-
-theorem d_lt_top_of_pos (d a : ℕ) (ha : 0 < a) : d < top d a := by
-  have := le_top_of_choose_le d a (d + 1) (by simp; omega)
-  omega
-
-theorem top_zero_left (a : ℕ) : top 0 a = a := top_eq_of 0 a a (by simp) (by simp)
-
-theorem rem_zero_left (a : ℕ) : rem 0 a = 0 := by simp [rem, top_zero_left]
-
-theorem rem_zero_right (d : ℕ) : rem d 0 = 0 := by simp [rem]
 
 theorem rem_add_choose (d a : ℕ) : rem d a + (top d a).choose (d + 1) = a := by
   unfold rem; have := choose_top_le d a; omega
@@ -129,12 +102,6 @@ theorem macaulayPow_mono : ∀ (d : ℕ) {a b : ℕ}, a ≤ b → Nat.macaulayPo
         have h3 : (top d b + 1).choose (d + 1 + 1) ≤ Nat.macaulayPow (d + 1) b := by
           rw [macaulayPow_succ]; exact Nat.le_add_right _ _
         omega
-
-theorem macaulayPow_zero_right : ∀ d : ℕ, Nat.macaulayPow d 0 = 0
-  | 0 => macaulayPow_zero 0
-  | d + 1 => by
-      rw [macaulayPow_succ, top_zero_right, rem_zero_right, macaulayPow_zero_right d,
-        Nat.choose_eq_zero_of_lt (by omega)]
 
 theorem lt_of_macaulayPow_add_le {d t s : ℕ} (h : Nat.macaulayPow d t + s ≤ Nat.macaulayPow d s) (hs : 0 < s) :
     t < s := by
@@ -285,11 +252,6 @@ theorem span_of_basis {q : ℕ} {ι : Type} (b : Module.Basis ι L ↥(homogeneo
 
 variable {m : ℕ} (J : Ideal (MvPolynomial (Fin (n + 1)) L))
   (hJ : ∃ s : Set (MvPolynomial (Fin (n + 1)) L), (∀ p ∈ s, p.IsHomogeneous m) ∧ J = Ideal.span s)
-
-include hJ in
-theorem homogeneous_of_gen : ∀ p ∈ J, ∀ i : ℕ, homogeneousComponent i p ∈ J := by
-  obtain ⟨s, hs, rfl⟩ := hJ
-  exact span_homogeneous s fun p hp => ⟨m, hs p hp⟩
 
 include hJ in
 

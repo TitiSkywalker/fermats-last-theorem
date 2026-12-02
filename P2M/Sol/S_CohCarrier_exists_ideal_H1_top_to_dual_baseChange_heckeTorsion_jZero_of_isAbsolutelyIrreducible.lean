@@ -186,15 +186,6 @@ theorem toDual_comp_tP (f : ↥(Submodule.torsionBy ℤ (JZero N) (p : ℤ)) →
   show heckeOperatorBar N ℓ (x : JZero N) = ((heckeGen ℓ • x : ↥(heckeTorsion (JZero N) (Ideal.span {((p : ℕ) : HeckeAlg)}))) : JZero N)
   rw [Submodule.coe_smul, heckeModuleBar_heckeGen_smul (ModularCurve.heckeOperatorsCommuteBar N)]
 
-theorem finite_baseChange_heckeTorsion :
-    letI := heckeModuleBar N
-    Module.Finite k (k ⊗[ℤ] ↥(heckeTorsion (JZero N) (Ideal.span {((p : ℕ) : HeckeAlg)}))) := by
-  letI := heckeModuleBar N
-  haveI : Finite ↥(heckeTorsion (JZero N) (Ideal.span {((p : ℕ) : HeckeAlg)})) :=
-    ModularCurve.heckeTorsion_jZero_finite_of_natCast_mem N _ p (Fact.out : p.Prime).pos (Ideal.mem_span_singleton_self _)
-  haveI : Module.Finite ℤ ↥(heckeTorsion (JZero N) (Ideal.span {((p : ℕ) : HeckeAlg)})) := Module.Finite.of_finite
-  infer_instance
-
 theorem toDual_smul {𝒪 : Type} [CommRing 𝒪] [Algebra 𝒪 k] (r : 𝒪)
     (f : ↥(Submodule.torsionBy ℤ (JZero N) (p : ℤ)) →+ k) :
     letI := heckeModuleBar N
@@ -212,39 +203,6 @@ p2m_reactivate "P2MW.S_CohCarrier_exists_ideal_H1_top_to_dual_baseChange_heckeTo
 set_option autoImplicit false
 
 namespace A2Aux
-
-theorem exists_mem_ne_zero_forall_smul_eq_zero {R N : Type*} [CommRing R] [AddCommGroup N] [Module R N]
-    (I : Ideal R) (n : ℕ) (P : Submodule R N)
-    (h : ∀ s : Fin n → R, (∀ i, s i ∈ I) → ∀ w ∈ P, (∏ i, s i) • w = 0)
-    (hP : ∃ w ∈ P, w ≠ 0) :
-    ∃ w ∈ P, w ≠ 0 ∧ ∀ r ∈ I, r • w = 0 := by
-  classical
-  induction n generalizing P with
-  | zero =>
-    obtain ⟨w, hwP, hw0⟩ := hP
-    exfalso
-    apply hw0
-    have := h (fun i => Fin.elim0 i) (fun i => Fin.elim0 i) w hwP
-    simpa using this
-  | succ n ih =>
-    by_cases hex : ∃ w ∈ P, w ≠ 0 ∧ ∀ r ∈ I, r • w = 0
-    · exact hex
-    · push Not at hex
-      obtain ⟨w₀, hw₀P, hw₀0⟩ := hP
-      obtain ⟨r₀, hr₀I, hr₀⟩ := hex w₀ hw₀P hw₀0
-
-      have hP₁ : ∃ w ∈ I • P, w ≠ 0 := ⟨r₀ • w₀, Submodule.smul_mem_smul hr₀I hw₀P, hr₀⟩
-      have h₁ : ∀ s : Fin n → R, (∀ i, s i ∈ I) → ∀ w ∈ I • P, (∏ i, s i) • w = 0 := by
-        intro s hs w hw
-        refine Submodule.smul_induction_on hw ?_ ?_
-        · intro r hr w' hw'
-          rw [smul_smul, mul_comm]
-          have := h (Fin.cons r s) (fun i => Fin.cases (by simpa using hr) (fun j => by simpa using hs j) i) w' hw'
-          rwa [Fin.prod_univ_succ, Fin.cons_zero] at this
-        · intro x y hx hy
-          rw [smul_add, hx, hy, add_zero]
-      obtain ⟨w, hw, hw0, hwI⟩ := ih (I • P) h₁ hP₁
-      exact ⟨w, Submodule.smul_le_right hw, hw0, hwI⟩
 
 theorem exists_pow_maximalIdeal_le_map {𝒪 R : Type*} [CommRing 𝒪] [IsLocalRing 𝒪] [CommRing R]
     [IsLocalRing R] [Algebra 𝒪 R] [Module.Finite 𝒪 R]
@@ -557,15 +515,6 @@ theorem moduleFinite_opSubalgebra : Module.Finite 𝒪 ↥(DD).opSubalgebra := b
   haveI : IsNoetherian 𝒪 (Module.End 𝒪 V) := isNoetherian_of_isNoetherianRing_of_finite 𝒪 _
   change Module.Finite 𝒪 ↥(Subalgebra.toSubmodule (DD).opSubalgebra)
   infer_instance
-
-theorem moduleFinite_cornerRing : Module.Finite 𝒪 (S'.CornerRing i₀') := by
-  haveI : Module.Finite 𝒪 ↥(DD).opSubalgebra := moduleFinite_opSubalgebra M' S hcomm θbar
-  exact moduleFinite_cornerRing_of S' i₀'
-
-theorem map_maximalIdeal_ne_top (hk : Function.Surjective (algebraMap 𝒪 k)) :
-    (IsLocalRing.maximalIdeal 𝒪).map (algebraMap 𝒪 (S'.CornerRing i₀')) ≠ ⊤ := by
-  haveI : Module.Finite 𝒪 ↥(DD).opSubalgebra := moduleFinite_opSubalgebra M' S hcomm θbar
-  exact map_maximalIdeal_cornerRing_ne_top_of S' i₀'
 
 theorem exists_prod_smul_mem_maximalIdeal_smul (hk : Function.Surjective (algebraMap 𝒪 k)) (hπk : ∀ g : CohCarrier.Gen M' ↑S, πk (S'.toCornerRing i₀'
       ⟨(CohCarrier.hdata M' ⊤ ↑S 𝒪 k hcomm θbar).op g,
@@ -911,10 +860,6 @@ noncomputable def hatHom (hΦ : IsModP p M' Φ) : ↥(DD).opSubalgebra →+* Mod
   map_mul' := hat_mul p M' S hcomm θbar hΦ
   map_zero' := hat_zero p M' S hcomm θbar hΦ
   map_add' := hat_add p M' S hcomm θbar hΦ
-
-set_option maxHeartbeats 6400000 in
-theorem hatHom_apply (hΦ : IsModP p M' Φ) (t : ↥(DD).opSubalgebra) :
-    hatHom p M' S hcomm θbar hΦ t = hat p M' S hcomm θbar hΦ t := rfl
 
 set_option maxHeartbeats 6400000 in
 

@@ -50,8 +50,6 @@ noncomputable def kw : IntermediateField (ZMod q) (kbar q) where
     rw [inv_eq_of_mul_eq_one_right hw']
     exact w.2
 
-theorem mem_kw_iff {z : kbar q} : z ∈ kw q Kw ↔ z ∈ Set.range (resHom q Kw) := Iff.rfl
-
 theorem resw_mem_kw (x : Rw q Kw) : resw q Kw x ∈ kw q Kw := ⟨x, rfl⟩
 
 scoped instance finite_kw : Finite (kw q Kw) := (finite_range_resHom q Kw).to_subtype

@@ -222,13 +222,6 @@ section Stable
 variable {R κ O' L : Type*} [CommRing R] [CommRing κ] [Algebra R κ] [CommRing O'] [Algebra R O']
   [CommRing L] [IsDomain L] [Algebra κ L]
 
-theorem map_comp_includeRight' (τ : O' →ₐ[R] O') :
-    (Algebra.TensorProduct.map (AlgHom.id R κ) τ).comp
-        (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := O')) =
-      (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := O')).comp τ := by
-  ext b
-  simp
-
 theorem map_ker_le_of_forall (red : O' →+* L)
     (hcompat : ∀ r : R, red (algebraMap R O' r) = algebraMap κ L (algebraMap R κ r)) (τ : O' →ₐ[R] O')
     (H1 : ∀ z : PrimeSpectrum (κ ⊗[R] O'),
@@ -414,13 +407,6 @@ theorem inv_j_mem : (j⁻¹ : FG Γ) ∈ W₀ := by
 
 include hj hW₀ in
 
-theorem j_mem : (j : FG Γ) ∈ W₀ := by
-  rw [hW₀]
-  refine ⟨jNum.map (Int.castRingHom (Rp p)), PowerSeries.X, by rw [PowerSeries.map_X]; exact PowerSeries.X_ne_zero, ?_⟩
-  rw [psQ_jNum, psQ_X, ← single_one_mul_jqModC, ← hj, mul_comm]
-
-include hj hW₀ in
-
 theorem adjoin_subset (x : FG Γ) (hx : x ∈ Algebra.adjoin (Rp p) ({j⁻¹} : Set (FG Γ))) : x ∈ W₀ := by
   induction hx using Algebra.adjoin_induction with
   | mem x hx =>
@@ -450,76 +436,9 @@ def toW₀ : OO Γ p j →+* ↥W₀ :=
 
 def centre : Ideal (OO Γ p j) := Ideal.comap (toW₀ Γ p j hj W₀ hW₀) (IsLocalRing.maximalIdeal ↥W₀)
 
-theorem mem_centre_iff (b : OO Γ p j) : b ∈ centre Γ p j hj W₀ hW₀ ↔ (b : FG Γ) ∈ W₀.nonunits := by
-  rw [centre, Ideal.mem_comap, ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal]
-  constructor
-  · intro h; exact ⟨coe_mem Γ p j hj W₀ hW₀ b, h⟩
-  · rintro ⟨_, h⟩; exact h
-
-theorem mem_centre_iff_not_isUnit (b : OO Γ p j) :
-    b ∈ centre Γ p j hj W₀ hW₀ ↔ ¬ IsUnit (toW₀ Γ p j hj W₀ hW₀ b) := by
-  rw [centre, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-
 theorem centre_isPrime : (centre Γ p j hj W₀ hW₀).IsPrime := by
   unfold centre
   exact Ideal.comap_isPrime _ _
-
-include hW₀ in
-
-theorem inv_natCast_not_mem : ((p : FG Γ))⁻¹ ∉ W₀ := by
-  rw [hW₀]
-  rintro ⟨a, a', ha', h⟩
-  apply ha'
-  have hp0 : (p : FG Γ) ≠ 0 := Nat.cast_ne_zero.mpr hp.out.ne_zero
-  have h3 : ((p : FG Γ) : LaurentSeries ℚ) * psQ p a = psQ p ((p : PowerSeries (Rp p)) * a) := by
-    rw [psQ, psQ, map_mul, map_natCast, map_mul, map_natCast]
-    push_cast
-    rfl
-  have h2 : psQ p a' = psQ p ((p : PowerSeries (Rp p)) * a) := by
-    rw [← h3, ← h, ← mul_assoc]
-    have hpp : ((p : FG Γ) : LaurentSeries ℚ) * ((((p : FG Γ))⁻¹ : FG Γ) : LaurentSeries ℚ) = 1 := by
-      rw [← show (((p : FG Γ) * (p : FG Γ)⁻¹ : FG Γ) : LaurentSeries ℚ) =
-          ((p : FG Γ) : LaurentSeries ℚ) * ((((p : FG Γ))⁻¹ : FG Γ) : LaurentSeries ℚ) from by push_cast; rfl,
-        mul_inv_cancel₀ hp0]
-      rfl
-    rw [hpp, one_mul]
-  rw [psQ_injective p h2, map_mul, map_natCast, ← map_natCast (PowerSeries.C (R := ZMod p)) p, ZMod.natCast_self,
-    map_zero, zero_mul]
-
-theorem natCast_mem_centre : (p : OO Γ p j) ∈ centre Γ p j hj W₀ hW₀ := by
-  rw [mem_centre_iff_not_isUnit]
-  intro hu
-  obtain ⟨u, hu⟩ := hu
-  apply inv_natCast_not_mem Γ p W₀ hW₀
-  have hcoe : ((toW₀ Γ p j hj W₀ hW₀ (p : OO Γ p j) : ↥W₀) : FG Γ) = (p : FG Γ) := by
-    rw [map_natCast]; norm_cast
-  have h1 : ((u⁻¹ : (↥W₀)ˣ) : ↥W₀) * (u : ↥W₀) = 1 := Units.inv_mul u
-  rw [hu] at h1
-  have h2 := congrArg (fun z : ↥W₀ => (z : FG Γ)) h1
-  first
-    | (simp only [Subring.coe_mul, hcoe] at h2)
-    | (simp only [MulMemClass.coe_mul, OneMemClass.coe_one, Subring.coe_one, hcoe] at h2)
-    | (push_cast [hcoe] at h2)
-  have hp0 : (p : FG Γ) ≠ 0 := by exact_mod_cast hp.out.ne_zero
-  have : (((u⁻¹ : (↥W₀)ˣ) : ↥W₀) : FG Γ) = (p : FG Γ)⁻¹ := eq_inv_of_mul_eq_one_left h2
-  rw [← this]
-  exact ((u⁻¹ : (↥W₀)ˣ) : ↥W₀).2
-
-include hj hW₀ in
-
-theorem jInv_not_mem_centre : TwoChartIntegralModel.jInvChartInf (Rp p) (FG Γ) j ∉ centre Γ p j hj W₀ hW₀ := by
-  rw [mem_centre_iff_not_isUnit, not_not]
-  refine IsUnit.of_mul_eq_one ⟨(j : FG Γ), j_mem Γ p j hj W₀ hW₀⟩ (Subtype.ext ?_)
-  show ((j⁻¹ : FG Γ)) * (j : FG Γ) = 1
-  exact inv_mul_cancel₀ (Fact.out : j ≠ 0)
-
-include hj in
-omit hp in
-theorem coeff_zero_jInv :
-    (((TwoChartIntegralModel.jInvChartInf (Rp p) (FG Γ) j : FG Γ)) : LaurentSeries ℚ).coeff 0 = 0 := by
-  rw [TwoChartIntegralModel.coe_jInvChartInf]
-  rw [show ((j⁻¹ : FG Γ) : LaurentSeries ℚ) = ((j : FG Γ) : LaurentSeries ℚ)⁻¹ from by push_cast; rfl, hj]
-  exact coeff_zero_inv_jqModC
 
 omit hp in
 

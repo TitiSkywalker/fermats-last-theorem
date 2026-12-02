@@ -24,23 +24,8 @@ local notation "G" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 attribute [local instance] LanglandsTunnell.TateLocal.localBorel
 attribute [local instance] LanglandsTunnell.TateLocal.borelSpace_localBorel
 
-def qR : ℝ := ((Ideal.absNorm p.asIdeal : ℕ) : ℝ)
-
-theorem one_lt_qR : (1 : ℝ) < qR p := by
-  unfold qR
-  exact_mod_cast HeightOneSpectrum.one_lt_absNorm p
-
-theorem qR_pos : (0 : ℝ) < qR p := lt_trans one_pos (one_lt_qR p)
-
 private theorem toAdd_unzero_exp (n : ℤ) (h : (WithZero.exp n : WithZero (Multiplicative ℤ)) ≠ 0) :
     Multiplicative.toAdd (WithZero.unzero h) = n :=
-  rfl
-
-theorem norm_eq_zpow_of_valued {y : F} {k : ℤ} (h : Valued.v y = WithZero.exp k) : ‖y‖ = qR p ^ k := by
-  rw [NumberField.FinitePlace.norm_def, h, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero,
-    toAdd_unzero_exp]
-  unfold qR
-  push_cast
   rfl
 
 def ball (k : ℤ) : Set F := {y | Valued.v y ≤ WithZero.exp k}
@@ -57,10 +42,6 @@ theorem valued_zpow (ϖ : Fˣ) (hϖ : Valued.v (ϖ : F) = WithZero.exp (-1 : ℤ
 theorem ball_eq_setOf_le_valued {k : ℤ} {t : F} (hvt : Valued.v t = WithZero.exp k) :
     ball p k = {y : F | Valued.v y ≤ Valued.v t} := by
   rw [hvt]; rfl
-
-theorem isClosed_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsClosed (ball p k) := by
-  rw [ball_eq_setOf_le_valued p hvt]
-  exact AdelicLevel.isClosed_setOf_valued_le p t ht
 
 theorem isOpen_ball' {k : ℤ} {t : F} (ht : t ≠ 0) (hvt : Valued.v t = WithZero.exp k) : IsOpen (ball p k) := by
   rw [ball_eq_setOf_le_valued p hvt]
@@ -98,26 +79,6 @@ def lowerUnip (y : F) : G where
 
 @[scoped simp] theorem lowerUnip_coe (y : F) : ((lowerUnip p y : G) : Matrix (Fin 2) (Fin 2) F) = !![1, 0; y, 1] := rfl
 
-theorem lowerUnip_zero : lowerUnip p 0 = 1 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem continuous_lowerUnip : Continuous (lowerUnip p) := by
-  rw [Units.continuous_iff]
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [lowerUnip] <;> fun_prop
-
-theorem continuous_upperUnipotent2 : Continuous (upperUnipotent2 p) := by
-  rw [Units.continuous_iff]
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [upperUnipotent2] <;> fun_prop
-
 theorem diagonal2_coe' (a : Fin 2 → Fˣ) :
     ((diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F) = !![(a 0 : F), 0; 0, (a 1 : F)] := by
   rw [diagonal2_coe]
@@ -132,51 +93,13 @@ theorem eq_antidiagonal2 (w₀ : G) (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) F) =
   apply Units.ext
   rw [hw₀, antidiagonal2_coe]
 
-theorem coe_upper_diag (x : F) (a : Fin 2 → Fˣ) :
-    ((upperUnipotent2 p x * diagonal2 p a : G) : Matrix (Fin 2) (Fin 2) F)
-      = !![(a 0 : F), x * (a 1 : F); 0, (a 1 : F)] := by
-  rw [Units.val_mul, upperUnipotent2_coe, diagonal2_coe', Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem coe_weyl_upper (y : F) :
     ((antidiagonal2 p * upperUnipotent2 p y : G) : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, y] := by
   rw [Units.val_mul, upperUnipotent2_coe, antidiagonal2_coe, Matrix.mul_fin_two]
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-theorem weyl_upper_eq (y : F) (hy : y ≠ 0) :
-    antidiagonal2 p * upperUnipotent2 p y
-      = upperUnipotent2 p y⁻¹ * diagonal2 p ![Units.mk0 (-y⁻¹) (neg_ne_zero.mpr (inv_ne_zero hy)),
-          Units.mk0 y hy] * lowerUnip p y⁻¹ := by
-  apply Units.ext
-  rw [coe_weyl_upper, Units.val_mul, coe_upper_diag, lowerUnip_coe, Matrix.mul_fin_two]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp <;> field_simp <;> ring
-
 variable (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ))
-
-theorem law {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) (x : F) (a : Fin 2 → Fˣ) (g : G) :
-    f (upperUnipotent2 p x * (diagonal2 p a * g)) = torusChar2 p χ a * halfModulus2 p a * f g := by
-  obtain ⟨-, hn, ht⟩ := mem_principalSeries2_iff.mp hf
-  rw [hn, ht]
-
-theorem halfModulus2_boundary (y : F) (hy : y ≠ 0) :
-    halfModulus2 p ![Units.mk0 (-y⁻¹) (neg_ne_zero.mpr (inv_ne_zero hy)), Units.mk0 y hy] = ((‖y‖⁻¹ : ℝ) : ℂ) := by
-  unfold halfModulus2
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Units.val_mk0, norm_neg, norm_inv]
-  congr 1
-  rw [div_eq_mul_inv, Real.sqrt_mul_self (inv_nonneg.mpr (norm_nonneg _))]
-
-theorem apply_weyl_upper {f : G → ℂ} (hf : f ∈ principalSeries2 p χ) (y : F) (hy : y ≠ 0) (g : G) :
-    f (antidiagonal2 p * upperUnipotent2 p y * g) =
-      ((χ 0 (Units.mk0 (-y⁻¹) (neg_ne_zero.mpr (inv_ne_zero hy))) : ℂˣ) : ℂ) * ((χ 1 (Units.mk0 y hy) : ℂˣ) : ℂ) *
-        ((‖y‖⁻¹ : ℝ) : ℂ) * f (lowerUnip p y⁻¹ * g) := by
-  rw [weyl_upper_eq p y hy]
-  simp only [mul_assoc]
-  rw [law p χ hf, halfModulus2_boundary p y hy]
-  simp only [torusChar2, Fin.prod_univ_two, Matrix.cons_val_zero, Matrix.cons_val_one]
-  ring
 
 theorem weyl_upper_mul_diagonal2 (y : F) (t : Fˣ) :
     antidiagonal2 p * upperUnipotent2 p y * diagonal2 p ![1, t]

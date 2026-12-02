@@ -54,10 +54,6 @@ universe u
 
 namespace GaussAtCusp
 
-theorem surjective_specMap_of_fields {F Ω : Type u} [Field F] [Field Ω] (φ : F →+* Ω) :
-    Surjective (Spec.map (CommRingCat.ofHom φ)) :=
-  ⟨fun _ => ⟨default, Subsingleton.elim _ _⟩⟩
-
 theorem flat_specMap_of_moduleFlat {R S : Type u} [CommRing R] [CommRing S] [Algebra R S]
     [Module.Flat R S] : Flat (Spec.map (CommRingCat.ofHom (algebraMap R S))) := by
   rw [Flat.SpecMap_iff, CommRingCat.hom_ofHom]

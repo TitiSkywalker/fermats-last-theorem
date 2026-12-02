@@ -195,20 +195,6 @@ theorem finite_psiZ : ψ.Finite :=
     (RingHom.FiniteType.of_comp_finiteType (f := zStr (W.map (frobenius T q)).toProjective)
       (by rw [psiZ_comp_zStr q T W Φ hΦ ψ hcomp]; exact zStr_finiteType W.toProjective))
 
-include hΦ hcomp in
-
-theorem finitePresentation_psiZ : ψ.FinitePresentation :=
-  RingHom.FinitePresentation.of_comp_finiteType (zStr (W.map (frobenius T q)).toProjective)
-    (by rw [psiZ_comp_zStr q T W Φ hΦ ψ hcomp]; exact zStr_finitePresentation W.toProjective)
-    (zStr_finiteType (W.map (frobenius T q)).toProjective)
-
-include hΦ hx hy hcomp in
-
-theorem isNilpotent_of_psiZ_eq_zero (b' : ZChartRing (W.map (frobenius T q)).toProjective) (h : ψ b' = 0) :
-    IsNilpotent b' := by
-  obtain ⟨a, -, h2⟩ := psiZ_frobenius q T W Φ hΦ ψ hx hy hcomp
-  exact ⟨q, by rw [← h2 b', h, map_zero]⟩
-
 end zalg
 
 end RelFrob
@@ -216,25 +202,6 @@ end RelFrob
 noncomputable section
 
 namespace RelFrobAlg
-
-theorem surjective_comap_of_isIntegral_of_ker_le_nilradical {A B : Type u} [CommRing A] [CommRing B]
-    (ψ : A →+* B) (hint : ψ.IsIntegral) (hker : ∀ a, ψ a = 0 → IsNilpotent a) :
-    Function.Surjective (PrimeSpectrum.comap ψ) := by
-  intro p
-  letI : Algebra A B := ψ.toAlgebra
-  haveI : Algebra.IsIntegral A B := ⟨hint⟩
-  have hle : RingHom.ker (algebraMap A B) ≤ p.asIdeal := by
-    intro a ha
-    obtain ⟨n, hn⟩ := hker a ha
-    exact p.isPrime.mem_of_pow_mem n (by rw [hn]; exact p.asIdeal.zero_mem)
-  obtain ⟨Q, -, hQ, hQp⟩ := Ideal.exists_ideal_over_prime_of_isIntegral p.asIdeal (⊥ : Ideal B)
-    (by intro a ha; exact hle (by simpa [RingHom.mem_ker, Ideal.mem_comap] using ha))
-  exact ⟨⟨Q, hQ⟩, PrimeSpectrum.ext hQp⟩
-
-theorem surjective_specMap_base_of_isIntegral_of_ker_le_nilradical {A B : Type u} [CommRing A] [CommRing B]
-    (ψ : A →+* B) (hint : ψ.IsIntegral) (hker : ∀ a, ψ a = 0 → IsNilpotent a) :
-    Function.Surjective (Spec.map (CommRingCat.ofHom ψ)).base :=
-  surjective_comap_of_isIntegral_of_ker_le_nilradical ψ hint hker
 
 theorem isIntegral_of_pow_mem_range {A B : Type u} [CommRing A] [CommRing B] (ψ : A →+* B) (q : ℕ) (hq : 0 < q)
     (hpow : ∀ b : B, ∃ a, ψ a = b ^ q) : ψ.IsIntegral := by
@@ -248,73 +215,9 @@ section originext
 noncomputable def originStr {T : Type} [CommRing T] (V : WeierstrassCurve.Projective T) : T →+* OriginChartRing V :=
   (fromZeroRingHom (projModelGradingCR V) _).comp (algebraMap T (projModelGradingCR V 0))
 
-theorem originChart_ringHom_ext {T : Type} [CommRing T] (V : WeierstrassCurve.Projective T) {B : Type} [CommRing B]
-    (g₁ g₂ : OriginChartRing V →+* B) (h0 : g₁.comp (originStr V) = g₂.comp (originStr V))
-    (hx : g₁ (xOverY V) = g₂ (xOverY V)) (hz : g₁ (zOverY V) = g₂ (zOverY V)) : g₁ = g₂ := by
-  classical
-  obtain ⟨f, hbij, hcomp, hmk⟩ := WeierstrassProjModel.exists_yChartAway_equiv_coordinateRing V
-  let e := RingEquiv.ofBijective f hbij
-  have h0' : e.symm (Ideal.Quotient.mk _ (MvPolynomial.X 0)) = xOverY V := by
-    apply e.injective
-    rw [RingEquiv.apply_symm_apply]
-    have := hmk 1 (MvPolynomial.X 0)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 0))
-    simp only [MvPolynomial.aeval_X, Matrix.cons_val_zero] at this
-    exact this.symm
-  have h1' : e.symm (Ideal.Quotient.mk _ (MvPolynomial.X 1)) = zOverY V := by
-    apply e.injective
-    rw [RingEquiv.apply_symm_apply]
-    have := hmk 1 (MvPolynomial.X 2)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 2))
-    simp only [MvPolynomial.aeval_X, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons] at this
-    exact this.symm
-  have hr : ∀ r : T, e.symm (Ideal.Quotient.mk _ (MvPolynomial.C r)) = originStr V r := by
-    intro r
-    apply e.injective
-    rw [RingEquiv.apply_symm_apply]
-    exact (RingHom.congr_fun hcomp r).symm
-
-  suffices h : (g₁.comp e.symm.toRingHom).comp (Ideal.Quotient.mk _) =
-      (g₂.comp e.symm.toRingHom).comp (Ideal.Quotient.mk _) by
-    have h' : g₁.comp e.symm.toRingHom = g₂.comp e.symm.toRingHom := Ideal.Quotient.ringHom_ext h
-    ext x
-    have := RingHom.congr_fun h' (e x)
-    rwa [RingHom.comp_apply, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
-      RingEquiv.symm_apply_apply] at this
-  apply MvPolynomial.ringHom_ext
-  · intro r
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hr]
-    exact RingHom.congr_fun h0 r
-  · have hv : ∀ i : Fin 2, g₁ (e.symm (Ideal.Quotient.mk _ (MvPolynomial.X i))) =
-        g₂ (e.symm (Ideal.Quotient.mk _ (MvPolynomial.X i))) := by
-      rw [Fin.forall_fin_two, h0', h1']
-      exact ⟨hx, hz⟩
-    intro i
-    (first | exact hv i | simpa [RingHom.comp_apply] using hv i | (have h__ := hv i; simp [RingHom.comp_apply] at h__; exact h__))
-
-theorem kwYChartEval_mk_one {T : Type} [CommRing T] (W : WeierstrassCurve T) (i : Fin 3) (hi : i ≠ 1)
-    (h : coord W.toProjective i ∈ projModelGradingCR W.toProjective (1 • 1)) :
-    kwYChartEval T W (Away.mk (projModelGradingCR W.toProjective) (coord_mem W.toProjective 1) 1 (coord W.toProjective i) h) = 0 := by
-  simp only [kwYChartEval, RingHom.comp_apply, HomogeneousLocalization.algebraMap_apply, Away.val_mk,
-    Localization.mk_eq_mk']
-  rw [IsLocalization.Away.lift, IsLocalization.lift_mk'_spec, mul_zero]
-  show (MvPolynomial.eval ![(0 : T), 1, 0]) (MvPolynomial.X i) = 0
-  fin_cases i <;> simp at hi ⊢
-
-theorem kwYChartEval_xOverY {T : Type} [CommRing T] (W : WeierstrassCurve T) :
-    kwYChartEval T W (xOverY W.toProjective) = 0 :=
-  kwYChartEval_mk_one W 0 (by decide) _
-
-theorem kwYChartEval_zOverY {T : Type} [CommRing T] (W : WeierstrassCurve T) :
-    kwYChartEval T W (zOverY W.toProjective) = 0 :=
-  kwYChartEval_mk_one W 2 (by decide) _
-
 theorem kwYChartEval_comp_originStr {T : Type} [CommRing T] (W : WeierstrassCurve T) :
     (kwYChartEval T W).comp (originStr W.toProjective) = RingHom.id T :=
   kwYChartEval_section T W
-
-theorem kwZeroSect_eq {T : Type} [CommRing T] (W : WeierstrassCurve T) :
-    (kwZeroSect T W).1 = Spec.map (CommRingCat.ofHom (kwYChartEval T W)) ≫ originChartι W.toProjective := rfl
 
 theorem originChartι_comp_projModelStrCR {T : Type} [CommRing T] (V : WeierstrassCurve.Projective T) :
     originChartι V ≫ projModelStrCR V = Spec.map (CommRingCat.ofHom (originStr V)) := by
@@ -438,56 +341,6 @@ theorem pow_mem_range_psiY (b : OriginChartRing W.toProjective) : ∃ a, ψ a = 
   obtain ⟨a, ha⟩ := (Subring.mem_comap.mp (hS P))
   exact ⟨a, by rw [ha, frobenius_def]⟩
 
-include hΦ hx hz hcomp in
-
-theorem isNilpotent_of_psiY_eq_zero (a : OriginChartRing (W.map (frobenius T q)).toProjective) (ha : ψ a = 0) :
-    IsNilpotent a := by
-  haveI hB := charP_originChartRing q (W.map (frobenius T q))
-  have hlin := psiY_comp_originStr q T W Φ hΦ ψ hcomp
-
-  have hrel : zOverY (W.map (frobenius T q)).toProjective +
-      originStr (W.map (frobenius T q)).toProjective ((W.map (frobenius T q)).a₁) * xOverY (W.map (frobenius T q)).toProjective *
-        zOverY (W.map (frobenius T q)).toProjective +
-      originStr (W.map (frobenius T q)).toProjective ((W.map (frobenius T q)).a₃) * zOverY (W.map (frobenius T q)).toProjective ^ 2 =
-      xOverY (W.map (frobenius T q)).toProjective ^ 3 +
-      originStr (W.map (frobenius T q)).toProjective ((W.map (frobenius T q)).a₂) * xOverY (W.map (frobenius T q)).toProjective ^ 2 *
-        zOverY (W.map (frobenius T q)).toProjective +
-      originStr (W.map (frobenius T q)).toProjective ((W.map (frobenius T q)).a₄) * xOverY (W.map (frobenius T q)).toProjective *
-        zOverY (W.map (frobenius T q)).toProjective ^ 2 +
-      originStr (W.map (frobenius T q)).toProjective ((W.map (frobenius T q)).a₆) * zOverY (W.map (frobenius T q)).toProjective ^ 3 := by
-    letI : Algebra T (OriginChartRing (W.map (frobenius T q)).toProjective) :=
-      (originStr (W.map (frobenius T q)).toProjective).toAlgebra
-    have := WeierstrassCurve.DrinfeldGlobal.originChart_rel (W.map (frobenius T q)) (RingHom.id _) (fun t => rfl)
-    (first | exact this | simpa only [RingHom.id_apply] using this | (have h__ := this; simp only [RingHom.id_apply] at h__; exact h__))
-
-  obtain ⟨γ, hγs, hγx, hγz⟩ : ∃ γ : OriginChartRing W.toProjective →+* OriginChartRing (W.map (frobenius T q)).toProjective,
-      (∀ t : T, γ (originStr W.toProjective t) = originStr (W.map (frobenius T q)).toProjective (t ^ q)) ∧
-      γ (xOverY W.toProjective) = xOverY (W.map (frobenius T q)).toProjective ∧
-      γ (zOverY W.toProjective) = zOverY (W.map (frobenius T q)).toProjective := by
-    letI : Algebra T (OriginChartRing (W.map (frobenius T q)).toProjective) :=
-      ((originStr (W.map (frobenius T q)).toProjective).comp (frobenius T q)).toAlgebra
-    obtain ⟨γ, hγs, hγx, hγz⟩ := WeierstrassCurve.DrinfeldGlobal.exists_ringHom_originChartRing_eq W
-      (xOverY (W.map (frobenius T q)).toProjective) (zOverY (W.map (frobenius T q)).toProjective) (by
-        simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, frobenius_def]
-        simpa only [WeierstrassCurve.map_a₁, WeierstrassCurve.map_a₂, WeierstrassCurve.map_a₃, WeierstrassCurve.map_a₄,
-          WeierstrassCurve.map_a₆, frobenius_def] using hrel)
-    refine ⟨γ, fun t => ?_, hγx, hγz⟩
-    have := hγs t
-    simp only [RingHom.algebraMap_toAlgebra, RingHom.comp_apply, frobenius_def] at this
-    exact this
-
-  have hγψ : γ.comp ψ = frobenius (OriginChartRing (W.map (frobenius T q)).toProjective) q := by
-    apply originChart_ringHom_ext
-    · ext t
-      simp only [RingHom.comp_apply, frobenius_def]
-      rw [← map_pow, ← RingHom.comp_apply ψ, hlin, hγs]
-    · rw [RingHom.comp_apply, hx, map_pow, hγx, frobenius_def]
-    · rw [RingHom.comp_apply, hz, map_pow, hγz, frobenius_def]
-  refine ⟨q, ?_⟩
-  have := RingHom.congr_fun hγψ a
-  rw [RingHom.comp_apply, ha, map_zero, frobenius_def] at this
-  exact this.symm
-
 include hΦ hcomp in
 theorem finitePresentation_psiY : ψ.FinitePresentation := by
   have hlin := psiY_comp_originStr q T W Φ hΦ ψ hcomp
@@ -500,12 +353,6 @@ theorem finite_psiY : ψ.Finite :=
   RingHom.IsIntegral.to_finite
     (isIntegral_of_pow_mem_range ψ q (Fact.out : q.Prime).pos (pow_mem_range_psiY q T W Φ hΦ ψ hx hz hcomp))
     (RingHom.FiniteType.of_finitePresentation (finitePresentation_psiY q T W Φ hΦ ψ hcomp))
-
-include hΦ hx hz hcomp in
-theorem surjective_specMap_psiY : Function.Surjective (Spec.map (CommRingCat.ofHom ψ)).base :=
-  surjective_specMap_base_of_isIntegral_of_ker_le_nilradical ψ
-    (isIntegral_of_pow_mem_range ψ q (Fact.out : q.Prime).pos (pow_mem_range_psiY q T W Φ hΦ ψ hx hz hcomp))
-    (isNilpotent_of_psiY_eq_zero q T W Φ hΦ ψ hx hz hcomp)
 
 end psiY
 

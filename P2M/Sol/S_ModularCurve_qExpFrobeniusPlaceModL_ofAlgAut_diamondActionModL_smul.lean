@@ -154,51 +154,7 @@ scoped instance perfectRing_of_isAlgClosed : PerfectRing K ℓ :=
   haveI := IsAlgClosed.perfectField K
   PerfectField.toPerfectRing ℓ
 
-theorem deg_eq_one (w : Place K (FF K Γ)) : w.deg = 1 := IsCurveOver.deg_eq_one_of_isAlgClosed w
-
-theorem inertiaDegAlong_frobenius (w : Place K (FF K Γ)) :
-    Place.inertiaDegAlong (qExpFrobeniusModL K Γ ℓ) (qExpFrobeniusModL_isIntegral K Γ ℓ) w = 1 := by
-  letI := algebraAlong (qExpFrobeniusModL K Γ ℓ)
-  haveI := isScalarTower_along (qExpFrobeniusModL K Γ ℓ)
-  haveI := isIntegral_along (qExpFrobeniusModL K Γ ℓ) (qExpFrobeniusModL_isIntegral K Γ ℓ)
-  have h := Place.deg_restrict_mul_inertiaDeg (F := FF K Γ) w
-  rw [deg_eq_one, deg_eq_one, one_mul] at h
-  exact h
-
-theorem divPushforward_eq_smul (D : Divisor K (FF K Γ)) :
-    qExpFrobeniusDivPushforwardModL K Γ ℓ D = sigmaSL K Γ ℓ • D := by
-  induction D using Finsupp.induction with
-  | zero => rw [map_zero, smul_zero]
-  | single_add v n D _ _ ih =>
-    rw [map_add, smul_add, ih, qExpFrobeniusDivPushforwardModL_single, inertiaDegAlong_frobenius,
-      Nat.cast_one, mul_one, frobeniusPlace_eq_smul, SemilinearAut.smul_single]
-
 end Divisors
-
-theorem main (K : Type*) [Field K] [IsAlgClosed K] {ℓ : ℕ} [Fact ℓ.Prime] [CharP K ℓ]
-    (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ))
-    (hF : ∃ x : qExpFunctionFieldC K Γ, Transcendental K x ∧
-      FiniteDimensional (IntermediateField.adjoin K ({x} : Set (qExpFunctionFieldC K Γ))) (qExpFunctionFieldC K Γ)) :
-    Function.Bijective (qExpFrobeniusPushforwardModL K Γ ℓ) := by
-  haveI := IsAlgClosed.perfectField K
-
-  obtain ⟨⟨hP, hfin, hFI, hN⟩, -⟩ := qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental K Γ hF
-  obtain ⟨x, htr, hfd⟩ := hF
-  haveI : IsCurveOver K (FF K Γ) := AlgebraicCurve.isCurveOver_of_transcendental_of_perfectField htr hfd
-  haveI := hP
-
-  have key : ∀ y : Pic0 K (FF K Γ), qExpFrobeniusPushforwardModL K Γ ℓ y = sigmaSL K Γ ℓ • y := by
-    intro y
-    obtain ⟨D, rfl⟩ := Pic0.mk_surjective y
-    rw [qExpFrobeniusPushforwardModL_mk hfin hFI hN, SemilinearAut.pic0_smul_mk]
-    congr 1
-    apply Subtype.ext
-    rw [coe_qExpFrobeniusDegZeroPushforwardModL, SemilinearAut.coe_degZeroSMulHom]
-    exact divPushforward_eq_smul K Γ ℓ D
-  have hfun : (qExpFrobeniusPushforwardModL K Γ ℓ : Pic0 K (FF K Γ) → Pic0 K (FF K Γ)) =
-      fun y => sigmaSL K Γ ℓ • y := funext key
-  rw [hfun]
-  exact MulAction.bijective (sigmaSL K Γ ℓ)
 
 section Comm
 
@@ -281,58 +237,6 @@ theorem sigmaSL_mul_ofAlgAut (hN : (N : K) ≠ 0) (γ : CongruenceSubgroup.Gamma
   · apply RingEquiv.ext
     intro a
     rfl
-
-theorem exists_transcendental_finiteDimensional (hN : (N : K) ≠ 0) :
-    ∃ x : FF K (CohCarrier.GammaH N H'), Transcendental K x ∧
-      FiniteDimensional (IntermediateField.adjoin K ({x} : Set (FF K (CohCarrier.GammaH N H')))) (FF K (CohCarrier.GammaH N H')) := by
-  have hj : jqModC K ∈ qExpFunctionFieldC K (CohCarrier.GammaH N H') :=
-    intFormRatiosC_subset K _ (jqModC_mem_intFormRatiosC K _)
-  let x : FF K (CohCarrier.GammaH N H') := ⟨jqModC K, hj⟩
-  haveI : (CongruenceSubgroup.Gamma1 N).FiniteIndex := (CongruenceSubgroup.Gamma1_is_congruence N).finiteIndex
-  haveI : (CohCarrier.GammaH N H').FiniteIndex := Subgroup.finiteIndex_of_le (ModularCurve.Gamma1_le_GammaH N H')
-  have hT : ModularGroup.T ∈ CohCarrier.GammaH N H' := ModularCurve.Gamma1_le_GammaH N H' (by
-    rw [CongruenceSubgroup.Gamma1_mem]; simp [ModularGroup.T])
-  obtain ⟨hfin, -⟩ := finiteDimensional_and_finrank_adjoin_jqModC_qExpFunctionFieldC_le_index K
-    (CohCarrier.GammaH N H') hT (CohCarrier.GammaH N H') le_rfl (fun γ hγ => Or.inl hγ) x rfl
-  refine ⟨x, ?_, hfin⟩
-
-  intro halg
-  have hint : IsIntegral K x := halg.isIntegral
-  have hdeg : (minpoly K x).degree = 1 := IsAlgClosed.degree_eq_one_of_irreducible K (minpoly.irreducible hint)
-  have hx : x = algebraMap K _ (-(minpoly K x).coeff 0) := by
-    have h0 := minpoly.aeval K x
-    rw [Polynomial.eq_X_add_C_of_degree_eq_one hdeg] at h0
-    rw [(minpoly.monic hint).leadingCoeff] at h0
-    simp only [map_one, one_mul, map_add, map_mul, Polynomial.aeval_X, Polynomial.aeval_C] at h0
-    rw [map_neg, eq_neg_iff_add_eq_zero]; exact h0
-  have hcoe := congrArg (fun y : FF K (CohCarrier.GammaH N H') => (y : LaurentSeries K).coeff (-1)) hx
-  beta_reduce at hcoe
-  change (jqModC K).coeff (-1) = (algebraMap K (LaurentSeries K) _).coeff (-1) at hcoe
-  rw [coeff_jqModC_neg_one, algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_of_ne (by norm_num)] at hcoe
-  exact one_ne_zero hcoe
-
-theorem qExpFrobeniusPushforwardModL_eq_sigmaSL_smul (hN : (N : K) ≠ 0) (y : Pic0 K (FF K (CohCarrier.GammaH N H'))) :
-    qExpFrobeniusPushforwardModL K (CohCarrier.GammaH N H') p y = sigmaSL K (CohCarrier.GammaH N H') p • y := by
-  haveI := IsAlgClosed.perfectField K
-  have hF := exists_transcendental_finiteDimensional K N H' hN
-  obtain ⟨⟨hP, hfin, hFI, hNf⟩, -⟩ := qExpFrobeniusInputsModL_and_finrankAlong_of_transcendental K (CohCarrier.GammaH N H') hF
-  obtain ⟨x, htr, hfd⟩ := hF
-  haveI : IsCurveOver K (FF K (CohCarrier.GammaH N H')) := AlgebraicCurve.isCurveOver_of_transcendental_of_perfectField htr hfd
-  haveI := hP
-  obtain ⟨D, rfl⟩ := Pic0.mk_surjective y
-  rw [qExpFrobeniusPushforwardModL_mk hfin hFI hNf, SemilinearAut.pic0_smul_mk]
-  congr 1
-  apply Subtype.ext
-  rw [coe_qExpFrobeniusDegZeroPushforwardModL, SemilinearAut.coe_degZeroSMulHom]
-  exact divPushforward_eq_smul K (CohCarrier.GammaH N H') p D
-
-theorem comm (hpN : ¬ p ∣ N) (γ : CongruenceSubgroup.Gamma0 N) (z : Pic0 K (FF K (CohCarrier.GammaH N H'))) :
-    qExpFrobeniusPushforwardModL K (CohCarrier.GammaH N H') p (SemilinearAut.ofAlgAut (diamondActionModL K N H' γ) • z) =
-      SemilinearAut.ofAlgAut (diamondActionModL K N H' γ) • qExpFrobeniusPushforwardModL K (CohCarrier.GammaH N H') p z := by
-  have hN : (N : K) ≠ 0 := by
-    intro h; exact hpN ((CharP.cast_eq_zero_iff K p N).mp h)
-  rw [qExpFrobeniusPushforwardModL_eq_sigmaSL_smul K p N H' hN, qExpFrobeniusPushforwardModL_eq_sigmaSL_smul K p N H' hN,
-    ← mul_smul, sigmaSL_mul_ofAlgAut K p N H' hN γ, mul_smul]
 
 end Comm
 

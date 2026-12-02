@@ -180,9 +180,6 @@ def u (n : ℕ) : AffHom (unit f) (S.B n) :=
         (S.B n).res hU (show (S.B n).obj U'.1 from S.bapp n U'.1 a)
       rw [B_res, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE, Scheme.Hom.appLE_map])
 
-theorem u_app (n : ℕ) (U : X.affineOpens) (a : A U) :
-    ((S.u n).app U (show (unit f).obj U.1 from a) : S.BΓ n U.1) = S.bapp n U.1 a := rfl
-
 theorem ynapp_bapp (n : ℕ) (U : X.Opens) (a : Γ(X, U)) : S.ynapp n U (S.bapp (n + 1) U a) = S.bapp n U a := by
   change ((S.h (n + 1)).appLE U _ le_rfl ≫ (S.yn n).appLE _ _ (S.pre_le n U)).hom a = _
   rw [Scheme.Hom.appLE_comp_appLE]

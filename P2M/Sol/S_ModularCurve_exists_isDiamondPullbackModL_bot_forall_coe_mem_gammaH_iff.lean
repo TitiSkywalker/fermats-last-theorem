@@ -56,12 +56,7 @@ theorem one_mem_strictPeriods_H : (1 : ℝ) ∈ (Γᴳ(M, H)).strictPeriods := b
 scoped instance finiteIndex_GammaH [NeZero M] : (CohCarrier.GammaH M H).FiniteIndex :=
   Subgroup.finiteIndex_of_le (Gamma1_le_GammaH M H)
 
-theorem Gamma1_le_H : Γ₁ᴳ(M) ≤ Γᴳ(M, H) := Subgroup.map_mono (Gamma1_le_GammaH M H)
-
 theorem bot_le_H : Γᴳ(M, ⊥) ≤ Γᴳ(M, H) := Subgroup.map_mono (GammaH_mono bot_le)
-
-theorem le_Gamma0 : Γᴳ(M, H) ≤ ((Gamma0 M : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) :=
-  Subgroup.map_mono (GammaH_le_Gamma0 H)
 
 variable {M H}
 
@@ -423,8 +418,6 @@ variable (M H) in
 
 def Wb (a : (ZMod M)ˣ) : ModularForm Γᴳ(M, ⊥) ((4 : ℕ) : ℤ) := restrictForm (bot_le_H M H) (W M H a)
 
-theorem coe_Wb (a : (ZMod M)ˣ) : (⇑(Wb M H a) : ℍ → ℂ) = ⇑(W M H a) := rfl
-
 end Cosets
 
 section Fields
@@ -435,8 +428,6 @@ abbrev Fb : IntermediateField K (LaurentSeries K) := qExpFunctionFieldC K (Gamma
 
 scoped instance instFieldFb : Field (Fb K M) := inferInstance
 scoped instance instAlgebraFb : Algebra K (Fb K M) := inferInstance
-
-theorem Fb_eq : Fb K M = qExpFunctionFieldC K (GammaH M ⊥) := rfl
 
 abbrev FH (H : Subgroup (ZMod M)ˣ) : IntermediateField K (LaurentSeries K) := qExpFunctionFieldC K (GammaH M H)
 

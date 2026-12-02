@@ -28,74 +28,9 @@ theorem linearPart_comp (ψ φ : Series B) (hφ : ∀ i, constantCoeff (φ i) = 
     MvFormalGroup.linearPart (ψ.comp φ) = MvFormalGroup.linearPart ψ * MvFormalGroup.linearPart φ :=
   MvFormalGroup.linearPart_subst hφ ψ
 
-theorem linearPart_map (f : B →+* B') (φ : Series B) :
-    MvFormalGroup.linearPart (φ.map f) = (MvFormalGroup.linearPart φ).map f := by
-  ext i j
-  simp [MvFormalGroup.linearPart, Series.map, MvPowerSeries.coeff_map]
-
 theorem linearPart_id : MvFormalGroup.linearPart (Series.id B) = 1 := by
   unfold Series.id
   exact MvFormalGroup.linearPart_X
-
-theorem mem_lieZero_iff (j : Zp2 q →+* B) (X : FormalODModule q B) (m : X.Lie) :
-    m ∈ X.lieZero j ↔ ∀ a, MvFormalGroup.linearPart (X.act a) *ᵥ m = j a • m := by
-  simp only [FormalODModule.lieZero, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply,
-    LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero, FormalODModule.lieAct, Matrix.mulVecLin_apply]
-
-theorem mem_lieOne_iff (j : Zp2 q →+* B) (X : FormalODModule q B) (m : X.Lie) :
-    m ∈ X.lieOne j ↔
-      ∀ a, MvFormalGroup.linearPart (X.act a) *ᵥ m = j (WittVector.frobenius a) • m := by
-  simp only [FormalODModule.lieOne, Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply,
-    LinearMap.smul_apply, LinearMap.id_apply, sub_eq_zero, FormalODModule.lieAct, Matrix.mulVecLin_apply]
-
-theorem frob_frob (a : Zp2 q) : WittVector.frobenius (WittVector.frobenius a) = a := by
-  letI : Fintype (GaloisField q 2) := Fintype.ofFinite _
-  ext n
-  simp only [WittVector.coeff_frobenius_charP]
-  rw [← pow_mul, ← pow_two, ← GaloisField.card q 2 two_ne_zero, Nat.card_eq_fintype_card,
-    FiniteField.pow_card]
-
-theorem linearPart_varpi_mul_self (X : FormalODModule q B) :
-    MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart X.varpi =
-      ((q : ℕ) : B) • (1 : Matrix (Fin 2) (Fin 2) B) := by
-  have h := congrArg MvFormalGroup.linearPart X.varpi_comp_varpi
-  rw [linearPart_comp _ _ X.isLawHom_varpi.1, FormalODModule.act_natCast, MvFormalGroup.linearPart_nthSeries] at h
-  rw [h]
-  ext i i'
-  simp [Matrix.smul_apply, nsmul_eq_mul]
-
-theorem linearPart_varpi_mul_act (X : FormalODModule q B) (a : Zp2 q) :
-    MvFormalGroup.linearPart X.varpi * MvFormalGroup.linearPart (X.act a) =
-      MvFormalGroup.linearPart (X.act (WittVector.frobenius a)) * MvFormalGroup.linearPart X.varpi := by
-  have h := congrArg MvFormalGroup.linearPart (X.varpi_comp_act a)
-  rwa [linearPart_comp _ _ (X.isLawHom_act a).1, linearPart_comp _ _ X.isLawHom_varpi.1] at h
-
-theorem Hom.linearPart_mul_act {X Y : FormalODModule q B} (w : X.Hom Y) (a : Zp2 q) :
-    MvFormalGroup.linearPart w.toSeries * MvFormalGroup.linearPart (X.act a) =
-      MvFormalGroup.linearPart (Y.act a) * MvFormalGroup.linearPart w.toSeries := by
-  have h := congrArg MvFormalGroup.linearPart (w.isODHom.2.1 a)
-  rwa [linearPart_comp _ _ (X.isLawHom_act a).1, linearPart_comp _ _ w.isODHom.1.1] at h
-
-theorem Hom.linearPart_mul_varpi {X Y : FormalODModule q B} (w : X.Hom Y) :
-    MvFormalGroup.linearPart w.toSeries * MvFormalGroup.linearPart X.varpi =
-      MvFormalGroup.linearPart Y.varpi * MvFormalGroup.linearPart w.toSeries := by
-  have h := congrArg MvFormalGroup.linearPart w.isODHom.2.2
-  rwa [linearPart_comp _ _ X.isLawHom_varpi.1, linearPart_comp _ _ w.isODHom.1.1] at h
-
-theorem Hom.exists_mul_linearPart_eq_one {X Y : FormalODModule q B} (w : X.Hom Y) (hw : w.IsIso) :
-    ∃ W' : Matrix (Fin 2) (Fin 2) B, W' * MvFormalGroup.linearPart w.toSeries = 1 := by
-  obtain ⟨g, hg, -⟩ := hw
-  refine ⟨MvFormalGroup.linearPart g.toSeries, ?_⟩
-  have h := congrArg (fun f : X.Hom X => MvFormalGroup.linearPart f.toSeries) hg
-  simp only [FormalODModule.Hom.comp] at h
-  rw [linearPart_comp _ _ w.isODHom.1.1] at h
-  rw [h]
-  exact linearPart_id
-
-theorem Hom.isIso_cast {X X' Y : FormalODModule q B} (h : X = X') (w : X.Hom Y) (hw : w.IsIso) :
-    (h ▸ w : X'.Hom Y).IsIso := by
-  subst h
-  exact hw
 
 end Generic
 

@@ -122,10 +122,6 @@ def sigmaEquiv : (L ⊗[K] v.adicCompletion K) ≃+* (L ⊗[K] v.adicCompletion 
   (Algebra.TensorProduct.congr σ (AlgEquiv.refl : v.adicCompletion K ≃ₐ[K] v.adicCompletion K)).toRingEquiv
 
 open scoped TensorProduct.RightActions in
-theorem sigmaEquiv_apply (x : L ⊗[K] v.adicCompletion K) :
-    sigmaEquiv K L v σ x = AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ x := rfl
-
-open scoped TensorProduct.RightActions in
 theorem sigmaTensor_tmul (l : L) (x : v.adicCompletion K) :
     AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ (l ⊗ₜ x) = σ l ⊗ₜ x := rfl
 

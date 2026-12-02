@@ -52,8 +52,6 @@ theorem galoisCharIsAdicContinuous_of_finiteLevel
 variable (ρ : GaloisRepAdic A) (χ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) →* Aˣ)
   (hχ : GaloisCharIsAdicContinuous A χ)
 
-theorem twist_V : (ρ.twist χ hχ).V = ρ.V := rfl
-
 theorem twist_ρ_apply (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
     (ρ.twist χ hχ).ρ σ = ((χ σ : Aˣ) : A) • ρ.ρ σ := rfl
 
@@ -82,12 +80,6 @@ noncomputable def residualTwistEquiv
     rw [LinearMap.baseChange_smul, LinearMap.smul_apply,
       ← algebraMap_smul (IsLocalRing.ResidueField A) ((χ σ : Aˣ) : A),
       IsLocalRing.ResidueField.algebraMap_eq, h1 σ, one_smul]
-
-theorem residual_twist_isEquiv
-    (h1 : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
-      IsLocalRing.residue A ((χ σ : Aˣ) : A) = 1) :
-    (ρ.twist χ hχ).residual.IsEquiv ρ.residual :=
-  ⟨residualTwistEquiv ρ χ hχ h1⟩
 
 theorem isUnramifiedAt_twist {q : ℕ}
     (hq : ∀ P : ValuationSubring (AlgebraicClosure ℚ), P.LiesOverPrime q →

@@ -382,12 +382,6 @@ theorem tracePairing_injective (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2) :
   apply (LinearMap.toMatrix b b).injective
   rw [← hA, hA0, map_zero]
 
-theorem tracePairing_surjective (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2) :
-    Function.Surjective (tracePairing k V) :=
-  (LinearMap.injective_iff_surjective_of_finrank_eq_finrank
-    (Subspace.dual_finrank_eq (K := k) (V := LinearMap.ker (LinearMap.trace k V))).symm).mp
-    (tracePairing_injective h2 hV)
-
 lemma finrank_ker_trace (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2) :
     finrank k (LinearMap.ker (LinearMap.trace k V)) = 3 := by
   have hE : finrank k (Module.End k V) = 4 := by
@@ -424,12 +418,6 @@ lemma coe_conjS (g : H) (x : LinearMap.ker (LinearMap.trace k V)) :
       ρ g * (x : Module.End k V) * ρ g⁻¹ := by
   change ρ g * ((x : Module.End k V) * ρ g⁻¹) = _
   rw [mul_assoc]
-
-lemma conjS_inv_conjS (g : H) (x : LinearMap.ker (LinearMap.trace k V)) :
-    conjS ρ g⁻¹ (conjS ρ g x) = x := by
-  apply Subtype.ext
-  simp only [coe_conjS, inv_inv]
-  rw [← mul_assoc, ← mul_assoc, rho_inv_mul, one_mul, mul_assoc, rho_inv_mul, mul_one]
 
 set_option maxHeartbeats 6400000 in
 theorem main (h2 : (2 : k) ≠ 0) (hV : finrank k V = 2)

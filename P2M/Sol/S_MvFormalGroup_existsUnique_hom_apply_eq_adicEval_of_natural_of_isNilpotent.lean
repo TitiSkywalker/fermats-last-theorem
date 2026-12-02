@@ -93,20 +93,6 @@ theorem le_degree_of_not_mem_Iic [Fintype σ] [DecidableEq σ] (N : ℕ) (d : σ
         · exact Finset.single_le_sum (fun i _ => Nat.zero_le _) hs0
         · rw [Finsupp.notMem_support_iff.mp hs0]; exact Nat.zero_le _
 
-theorem adicEval_eq_adicEval [Finite σ] (J J' : Ideal C) (hJ : IsNilpotent J) (hJ' : IsNilpotent J')
-    {x : σ → C} (hx : ∀ s, x s ∈ J) (hx' : ∀ s, x s ∈ J') (f : MvPowerSeries σ R) :
-    adicEval J x f = adicEval J' x f := by
-  classical
-  haveI := Fintype.ofFinite σ
-  obtain ⟨N, hN⟩ := hJ
-  obtain ⟨N', hN'⟩ := hJ'
-  have hM : J ^ max N N' = ⊥ := by
-    rw [show max N N' = N + (max N N' - N) by omega, pow_add, hN, zero_mul]; rfl
-  have hM' : J' ^ max N N' = ⊥ := by
-    rw [show max N N' = N' + (max N N' - N') by omega, pow_add, hN', zero_mul]; rfl
-  rw [adicEval_eq_sum J hM hx f _ (le_degree_of_not_mem_Iic (max N N')),
-    adicEval_eq_sum J' hM' hx' f _ (le_degree_of_not_mem_Iic (max N N'))]
-
 theorem adicEval_mem [Finite σ] (J : Ideal C) (hJ : IsNilpotent J) {x : σ → C} (hx : ∀ s, x s ∈ J)
     {f : MvPowerSeries σ R} (hf : f.constantCoeff = 0) : adicEval J x f ∈ J := by
   classical
@@ -141,22 +127,6 @@ theorem adicEval_eq_zero_of_forall_coeff [Finite σ] (J : Ideal C) {N : ℕ} (hN
   by_cases hd : d.degree < N
   · rw [hf d hd, map_zero, zero_mul]
   · rw [prod_pow_eq_zero_of_le_degree J hN hx d (not_lt.mp hd), mul_zero]
-
-theorem map_adicEval [Finite σ] {C' : Type z} [CommRing C'] [Algebra R C'] (J : Ideal C) (J' : Ideal C')
-    (hJ : IsNilpotent J) (hJ' : IsNilpotent J') (φ : C →ₐ[R] C') {x : σ → C} (hx : ∀ s, x s ∈ J)
-    (hx' : ∀ s, φ (x s) ∈ J') (f : MvPowerSeries σ R) :
-    φ (adicEval J x f) = adicEval J' (fun s => φ (x s)) f := by
-  classical
-  haveI := Fintype.ofFinite σ
-  obtain ⟨N, hN⟩ := hJ
-  obtain ⟨N', hN'⟩ := hJ'
-  have hM : J ^ max N N' = ⊥ := by
-    rw [show max N N' = N + (max N N' - N) by omega, pow_add, hN, zero_mul]; rfl
-  have hM' : J' ^ max N N' = ⊥ := by
-    rw [show max N N' = N' + (max N N' - N') by omega, pow_add, hN', zero_mul]; rfl
-  rw [adicEval_eq_sum J hM hx f _ (le_degree_of_not_mem_Iic (max N N')),
-    adicEval_eq_sum J' hM' hx' f _ (le_degree_of_not_mem_Iic (max N N'))]
-  simp only [map_sum, map_mul, AlgHom.commutes, Finsupp.prod, map_prod, map_pow]
 
 theorem adicEval_eq_aeval_of_forall_coeff [Finite σ] (J : Ideal C) {N : ℕ} (hN : J ^ N = ⊥) {x : σ → C}
     (hx : ∀ s, x s ∈ J) (f : MvPowerSeries σ R) (p : MvPolynomial σ R)
@@ -293,10 +263,6 @@ def lowVanish (R : Type u) [CommRing R] (σ : Type) [DecidableEq σ] (N : ℕ) :
     have hdeg : ab.2.degree ≤ d.degree := by
       rw [← hab', map_add]; exact Nat.le_add_left _ _
     rw [hp ab.2 (lt_of_le_of_lt hdeg hd), mul_zero]
-
-omit [Fintype σ] in
-theorem mem_lowVanish {N : ℕ} {p : MvPolynomial σ R} :
-    p ∈ lowVanish R σ N ↔ ∀ d : σ →₀ ℕ, d.degree < N → MvPolynomial.coeff d p = 0 := Iff.rfl
 
 theorem varIdeal_pow_le_lowVanish (N : ℕ) : varIdeal R σ ^ N ≤ lowVanish R σ N := by
   induction N with

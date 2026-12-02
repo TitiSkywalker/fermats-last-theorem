@@ -33,11 +33,6 @@ theorem Matrix.irreducible_charpoly_of_not_isSquare_trace_sq_sub_four_mul_det
       Polynomial.eval_X, Polynomial.eval_mul, Polynomial.eval_C] at hr
     linear_combination (-4 : F) * hr
 
-theorem Matrix.natDegree_charpoly_fin_two (F : Type) [CommRing F] [Nontrivial F]
-    (γ : Matrix (Fin 2) (Fin 2) F) :
-    (Matrix.charpoly γ).natDegree = 2 := by
-  rw [Matrix.charpoly_natDegree_eq_dim, Fintype.card_fin]
-
 theorem AdjoinRoot.norm_root_charpoly_eq_det (F : Type) [Field F]
     (γ : Matrix (Fin 2) (Fin 2) F) :
     Algebra.norm F (AdjoinRoot.root (Matrix.charpoly γ)) = Matrix.det γ := by
@@ -48,25 +43,6 @@ theorem AdjoinRoot.norm_root_charpoly_eq_det (F : Type) [Field F]
   rw [AdjoinRoot.powerBasis_gen, AdjoinRoot.powerBasis_dim, Matrix.charpoly_natDegree_eq_dim,
     Fintype.card_fin] at h
   rw [h, Matrix.det_eq_sign_charpoly_coeff, Fintype.card_fin]
-
-theorem Matrix.eval₂_ofId_self_charpoly (F : Type) [CommRing F]
-    (γ : Matrix (Fin 2) (Fin 2) F) :
-    (Matrix.charpoly γ).eval₂ (Algebra.ofId F (Matrix (Fin 2) (Fin 2) F)) γ = 0 := by
-  have h := Matrix.aeval_self_charpoly γ
-  rwa [Polynomial.aeval_def] at h
-
-theorem AdjoinRoot.exists_algHom_charpoly_root_eq (F : Type) [CommRing F]
-    (γ : Matrix (Fin 2) (Fin 2) F) :
-    ∃ ι : AdjoinRoot (Matrix.charpoly γ) →ₐ[F] Matrix (Fin 2) (Fin 2) F,
-      ι (AdjoinRoot.root (Matrix.charpoly γ)) = γ := by
-  refine ⟨Ideal.Quotient.liftₐ (Ideal.span {Matrix.charpoly γ}) (Polynomial.aeval γ) ?_, ?_⟩
-  · intro a ha
-    obtain ⟨q, rfl⟩ := Ideal.mem_span_singleton'.mp ha
-    rw [map_mul, Matrix.aeval_self_charpoly, mul_zero]
-  · change Ideal.Quotient.liftₐ (Ideal.span {Matrix.charpoly γ}) (Polynomial.aeval γ) _
-        (Ideal.Quotient.mk _ Polynomial.X) = γ
-    rw [Ideal.Quotient.liftₐ_apply, Ideal.Quotient.lift_mk]
-    exact Polynomial.aeval_X γ
 
 namespace TorusTransport
 
@@ -785,30 +761,6 @@ section Local
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
   (v : HeightOneSpectrum (𝓞 K)) (w : v.Extension (𝓞 L))
-
-theorem valued_algebraMap_adicCompletion (x : v.adicCompletion K) :
-    Valued.v (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) x) =
-      Valued.v x ^ Ideal.ramificationIdx' (HeightOneSpectrum.under (𝓞 K) w.1).asIdeal w.1.asIdeal :=
-  HeightOneSpectrum.Extension.valued_adicCompletionSemialgHom K L w x
-
-theorem exists_valued_eq_ofAdd (k : ℤ) : ∃ b : v.adicCompletion K,
-    Valued.v b = ((Multiplicative.ofAdd k : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := by
-  obtain ⟨π, hπ⟩ := HeightOneSpectrum.adicCompletion.exists_uniformizer K v
-  have hπ0 : (π : v.adicCompletion K) ≠ 0 := by
-    intro h
-    rw [h, map_zero] at hπ
-    exact WithZero.zero_ne_coe hπ
-  refine ⟨(π : v.adicCompletion K) ^ (-k), ?_⟩
-  rw [map_zpow₀, hπ, ← WithZero.coe_zpow, ← ofAdd_zsmul]
-  congr 2
-  ring
-
-theorem hunr (hv : Ideal.ramificationIdx' (HeightOneSpectrum.under (𝓞 K) w.1).asIdeal w.1.asIdeal = 1)
-    (k : ℤ) : ∃ b : v.adicCompletion K,
-    Valued.v (algebraMap (v.adicCompletion K) (w.1.adicCompletion L) b) =
-      ((Multiplicative.ofAdd k : Multiplicative ℤ) : WithZero (Multiplicative ℤ)) := by
-  obtain ⟨b, hb⟩ := exists_valued_eq_ofAdd K v k
-  exact ⟨b, by rw [valued_algebraMap_adicCompletion, hv, pow_one, hb]⟩
 
 theorem nonempty_extension (K' : Type) [Field K'] [NumberField K'] [Algebra K K'] :
     Nonempty (v.Extension (𝓞 K')) := by

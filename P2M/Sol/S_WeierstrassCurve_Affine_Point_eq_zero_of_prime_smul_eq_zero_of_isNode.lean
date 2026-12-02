@@ -77,12 +77,6 @@ lemma factors_ne_zero {x y : K} (h : W.toAffine.Nonsingular x y) :
     subst hx; subst hy
     exact not_nonsingular_centre hd h
 
-lemma tc_ne_zero (P : W.toAffine.Point) : tc W x₀ y₀ α P ≠ 0 := by
-  rcases P with _ | ⟨x, y, h⟩
-  · exact one_ne_zero
-  · obtain ⟨h1, h2⟩ := factors_ne_zero hd h
-    exact div_ne_zero h1 h2
-
 lemma eq_zero_of_tc_eq_one (hαβ : α ≠ -W.a₁ - α) (P : W.toAffine.Point)
     (hP : tc W x₀ y₀ α P = 1) : P = 0 := by
   rcases P with _ | ⟨x, y, h⟩
@@ -104,17 +98,6 @@ lemma eq_zero_of_tc_eq_one (hαβ : α ≠ -W.a₁ - α) (P : W.toAffine.Point)
 section Group
 
 variable [DecidableEq K]
-
-lemma tc_neg (P : W.toAffine.Point) : tc W x₀ y₀ α (-P) = (tc W x₀ y₀ α P)⁻¹ := by
-  rcases P with _ | ⟨x, y, h⟩
-  · rw [← zero_def, _root_.neg_zero, tc_zero, inv_one]
-  · rw [neg_some, tc_some, tc_some, negY, e₁, e₃, inv_div]
-    obtain ⟨h1, h2⟩ := factors_ne_zero hd h
-    have eA : -y - W.a₁ * x - W.a₃ - y₀ - α * (x - x₀) = -(y - y₀ - (-W.a₁ - α) * (x - x₀)) := by
-      linear_combination -hd.hFY
-    have eB : -y - W.a₁ * x - W.a₃ - y₀ - (-W.a₁ - α) * (x - x₀) = -(y - y₀ - α * (x - x₀)) := by
-      linear_combination -hd.hFY
-    rw [eA, eB, neg_div_neg_eq]
 
 lemma tc_add (P Q : W.toAffine.Point) :
     tc W x₀ y₀ α (P + Q) = tc W x₀ y₀ α P * tc W x₀ y₀ α Q := by
@@ -219,30 +202,6 @@ theorem eq_zero_of_prime_smul_eq_zero (hαβ : α ≠ -W.a₁ - α) {p : ℕ} [F
 
   have : (tc W x₀ y₀ α P - 1) ^ p = 0 := by rw [sub_pow_char, h, one_pow, sub_self]
   exact sub_eq_zero.mp (pow_eq_zero_iff (Fact.out : p.Prime).ne_zero |>.mp this)
-
-theorem finite_and_ncard_torsion_le (hαβ : α ≠ -W.a₁ - α) {n : ℕ} (hn : 0 < n) :
-    {P : W.toAffine.Point | n • P = 0}.Finite ∧ {P : W.toAffine.Point | n • P = 0}.ncard ≤ n := by
-  set S : Set W.toAffine.Point := {P | n • P = 0} with hS
-
-  have hinj : Set.InjOn (tc W x₀ y₀ α) S := by
-    intro P _ Q _ hPQ
-    have h1 : tc W x₀ y₀ α (P - Q) = 1 := by
-      rw [sub_eq_add_neg, tc_add hd, tc_neg hd, hPQ, mul_inv_cancel₀ (tc_ne_zero hd Q)]
-    exact sub_eq_zero.mp (eq_zero_of_tc_eq_one hd hαβ _ h1)
-  set T : Finset K := (Polynomial.nthRoots n (1 : K)).toFinset with hT
-  have himage : tc W x₀ y₀ α '' S ⊆ ↑T := by
-    rintro _ ⟨P, hP, rfl⟩
-    rw [hT, Finset.mem_coe, Multiset.mem_toFinset, Polynomial.mem_nthRoots hn, ← tc_nsmul hd]
-    rw [hS, Set.mem_setOf_eq] at hP
-    rw [hP, tc_zero]
-  have hTfin : (↑T : Set K).Finite := T.finite_toSet
-  have hfin : S.Finite := Set.Finite.of_finite_image (hTfin.subset himage) hinj
-  refine ⟨hfin, ?_⟩
-  calc S.ncard = (tc W x₀ y₀ α '' S).ncard := (hinj.ncard_image).symm
-    _ ≤ (↑T : Set K).ncard := Set.ncard_le_ncard himage hTfin
-    _ = T.card := Set.ncard_coe_finset T
-    _ ≤ Multiset.card (Polynomial.nthRoots n (1 : K)) := Multiset.toFinset_card_le _
-    _ ≤ n := Polynomial.card_nthRoots n 1
 
 end Group
 

@@ -22,21 +22,6 @@ variable (F : OModulePresheaf π) (K : V.OrderedAffineCover)
 abbrev rO {U W : V.Opens} (hle : W ≤ U) (x : Γ(V, U)) : Γ(V, W) := (V.presheaf.map (homOfLE hle).op).hom x
 
 omit [CommRing R] in
-theorem rO_rO {U U' W : V.Opens} (h₁ : W ≤ U') (h₂ : U' ≤ U) (x : Γ(V, U)) :
-    rO (V := V) h₁ (rO h₂ x) = rO (h₁.trans h₂) x := by
-  simp only [rO]
-  rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]
-  rfl
-
-theorem unit_res_eq {U W : V.Opens} (hle : W ≤ U) (x : Γ(V, U)) :
-    (OModulePresheaf.unit π).res hle x = rO hle x :=
-  rfl
-
-theorem res_congr {b : ℕ} (β : F.ocochain K b) {w w' : K.OIdx b} (e : w = w') {W : V.Opens}
-    (hw : W ≤ K.ointer w) (hw' : W ≤ K.ointer w') : F.res hw (β w) = F.res hw' (β w') := by
-  subst e; rfl
-
-omit [CommRing R] in
 theorem val_succAbove {m : ℕ} (p : Fin (m + 1)) (i : Fin m) :
     (p.succAbove i).1 = if i.1 < p.1 then i.1 else i.1 + 1 := by
   by_cases hi : Fin.castSucc i < p

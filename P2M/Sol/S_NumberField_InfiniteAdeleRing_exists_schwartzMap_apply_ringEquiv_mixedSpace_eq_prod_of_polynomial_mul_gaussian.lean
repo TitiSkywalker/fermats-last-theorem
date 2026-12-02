@@ -147,8 +147,6 @@ def gaussSchwartz : 𝓢(H, ℝ) where
   smooth' := contDiff_gauss
   decay' k n := ⟨_, fun z => decay_gauss k n z⟩
 
-theorem gaussSchwartz_apply (z : H) : gaussSchwartz H z = Real.exp (-Real.pi * ‖z‖ ^ 2) := rfl
-
 end Gauss
 
 section Coord
@@ -237,11 +235,6 @@ theorem cCLM_ringEquiv (w : InfinitePlace F) (i : Fin 2) (y : Fin 2 → Infinite
     exact Completion.extensionEmbeddingOfIsReal_apply hw _
   · rw [cCLM_apply_of_isComplex F (not_isReal_iff_isComplex.mp hw)]
     simp only [InfiniteAdeleRing.ringEquiv_mixedSpace_apply]
-
-theorem norm_cCLM_ringEquiv (w : InfinitePlace F) (i : Fin 2) (y : Fin 2 → InfiniteAdeleRing F) :
-    ‖cCLM F w i (fun i => InfiniteAdeleRing.ringEquiv_mixedSpace F (y i))‖ = ‖y i w‖ := by
-  rw [cCLM_ringEquiv]
-  exact (Completion.isometry_extensionEmbedding w).norm_map_of_map_zero (map_zero _) _
 
 theorem norm_coordEquiv_ringEquiv_sq (y : Fin 2 → InfiniteAdeleRing F) :
     ‖coordEquiv F (fun i => InfiniteAdeleRing.ringEquiv_mixedSpace F (y i))‖ ^ 2

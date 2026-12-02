@@ -22,8 +22,6 @@ private def _root_.WsE.FNT.ofRealHom : ℝ →+* InfiniteAdeleRing ℚ :=
     (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm.toRingHom
 
 p2m_export "WsE.FNT" "ofRealHom"
-theorem ofRealHom_apply (r : ℝ) : ofRealHom r = StandardKernel.ofReal r := rfl
-
 def realM (e : Matrix (Fin 3) (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ) := e.map ofRealHom
 
 theorem archRealMat3_eq (e : Fin 3 → Fin 3 → ℝ) :
@@ -50,10 +48,6 @@ theorem val_lift (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
 
 def unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) : GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Matrix.GeneralLinearGroup.map ofRealHom (e.nonsingInvUnit (isUnit_iff_ne_zero.mpr h))
-
-theorem val_unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) :
-    ((unitInf e h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) = realM e :=
-  rfl
 
 theorem lift_eq_archInclN (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
     WhittakerBlock.archRealLift3 e = archInclN (Fin 3) ℚ (unitInf (Matrix.of e) h) := by
@@ -141,12 +135,6 @@ theorem det_ne_zero_of_colOrth (o : Matrix (Fin 3) (Fin 3) ℝ) (h : ColOrth o) 
   rw [h0, mul_zero] at h1
   exact zero_ne_one h1
 
-theorem colOrth_mul (o H : Matrix (Fin 3) (Fin 3) ℝ) (ho : ColOrth o) (hH : ColOrth H) : ColOrth (o * H) := by
-  rw [colOrth_iff] at ho hH ⊢
-  calc (o * H).transpose * (o * H) = H.transpose * (o.transpose * o) * H := by
-          rw [Matrix.transpose_mul]; simp only [Matrix.mul_assoc]
-    _ = 1 := by rw [ho, Matrix.mul_one, hH]
-
 def ej (j : Fin 3) : Fin 3 → ℝ := fun t => if t = j then 1 else 0
 
 def refl (v : Fin 3 → ℝ) : Matrix (Fin 3) (Fin 3) ℝ :=
@@ -211,9 +199,6 @@ theorem HH_col (j : Fin 3) (w : Fin 3 → ℝ) (hw : (∑ t : Fin 3, w t ^ 2) = 
       rw [this]
       field_simp
       ring
-
-theorem HH_det_ne_zero (j : Fin 3) (w : Fin 3 → ℝ) (hw : (∑ t : Fin 3, w t ^ 2) = 1) : (HH j w).det ≠ 0 :=
-  det_ne_zero_of_colOrth _ (HH_colOrth j w hw)
 
 end
 
@@ -530,12 +515,6 @@ theorem archDeriv_sub {φ ψ : Fn} (hφ : WhittakerBlock.IsArchSmooth3 φ) (hψ 
 
 theorem rotD_eq (a b : Fin 3) (G : Fn) :
     rotD a b G = WhittakerBlock.archDeriv b a G - WhittakerBlock.archDeriv a b G := rfl
-
-theorem isArchSmooth3_rotD {G : Fn} (hG : WhittakerBlock.IsArchSmooth3 G) (a b : Fin 3) :
-    WhittakerBlock.IsArchSmooth3 (rotD a b G) := by
-  have hA := WhittakerBlock.isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate
-  intro g
-  exact ((hA.1 G hG b a) g).sub ((hA.1 G hG a b) g)
 
 theorem rotD_add {G G' : Fn} (hG : WhittakerBlock.IsArchSmooth3 G) (hG' : WhittakerBlock.IsArchSmooth3 G')
     (a b : Fin 3) : rotD a b (G + G') = rotD a b G + rotD a b G' := by

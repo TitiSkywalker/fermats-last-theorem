@@ -33,10 +33,6 @@ def rightMultiplier (J : Submodule ℤ ℍ[ℚ, a, b]) : Submodule ℤ ℍ[ℚ, 
     rw [mul_smul_comm]
     exact J.smul_mem n (hz y hy)
 
-theorem mem_rightMultiplier (J : Submodule ℤ ℍ[ℚ, a, b]) (z : ℍ[ℚ, a, b]) :
-    z ∈ rightMultiplier J ↔ ∀ y ∈ J, y * z ∈ J :=
-  Iff.rfl
-
 theorem isOrder_rightMultiplier (J : Submodule ℤ ℍ[ℚ, a, b]) (hJ1 : (1 : ℍ[ℚ, a, b]) ∈ J) (hJfg : J.FG)
     {Λ' : Submodule ℤ ℍ[ℚ, a, b]} (hΛ' : IsOrder Λ') (hle : Λ' ≤ rightMultiplier J) :
     IsOrder (rightMultiplier J) where

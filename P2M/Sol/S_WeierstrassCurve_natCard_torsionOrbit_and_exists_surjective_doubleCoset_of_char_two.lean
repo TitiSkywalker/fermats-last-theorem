@@ -149,9 +149,6 @@ variable (E : (Fin 2 → ZMod M) ≃+ Submodule.torsionBy ℤ A M)
 
 def pt (v : Fin 2 → ZMod M) : A := (E v : A)
 
-theorem pt_add (v v' : Fin 2 → ZMod M) : pt E (v + v') = pt E v + pt E v' := by
-  simp [pt]
-
 theorem pt_nsmul (n : ℕ) (v : Fin 2 → ZMod M) : pt E (n • v) = n • pt E v := by
   show ((E (n • v) : Submodule.torsionBy ℤ A M) : A) = n • (E v : A)
   rw [map_nsmul]
@@ -202,12 +199,6 @@ theorem mv_mul (a b : SL(2, ℤ)) (v : Fin 2 → ZMod M) : mv (a * b) v = mv a (
 
 theorem mv_one (v : Fin 2 → ZMod M) : mv 1 v = v := by
   rw [mv, map_one, Matrix.SpecialLinearGroup.coe_one, Matrix.one_mulVec]
-
-theorem mv_smul (γ : SL(2, ℤ)) (c : ZMod M) (v : Fin 2 → ZMod M) : mv γ (c • v) = c • mv γ v := by
-  rw [mv, mv, Matrix.mulVec_smul]
-
-theorem mv_add (γ : SL(2, ℤ)) (v v' : Fin 2 → ZMod M) : mv γ (v + v') = mv γ v + mv γ v' := by
-  rw [mv, mv, mv, Matrix.mulVec_add]
 
 theorem mv_apply (γ : SL(2, ℤ)) (v : Fin 2 → ZMod M) (i : Fin 2) :
     mv γ v i = ((γ.1 i 0 : ℤ) : ZMod M) * v 0 + ((γ.1 i 1 : ℤ) : ZMod M) * v 1 := by

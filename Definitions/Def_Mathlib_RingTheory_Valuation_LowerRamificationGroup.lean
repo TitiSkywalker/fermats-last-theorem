@@ -151,10 +151,6 @@ theorem lowerRamificationGroup_zero :
     A.lowerRamificationGroup K 0 = A.inertiaSubgroup K :=
   IsLocalRing.lowerRamificationGroup_zero_eq_ker
 
-theorem lowerRamificationGroup_le_inertiaSubgroup (i : ℕ) :
-    A.lowerRamificationGroup K i ≤ A.inertiaSubgroup K :=
-  lowerRamificationGroup_zero (K := K) (A := A) ▸ IsLocalRing.lowerRamificationGroup_le_zero i
-
 end ValuationSubring
 
 section Gates

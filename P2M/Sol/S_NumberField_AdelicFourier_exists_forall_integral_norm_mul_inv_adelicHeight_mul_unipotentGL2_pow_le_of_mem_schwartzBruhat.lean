@@ -48,13 +48,6 @@ theorem fst_apply_ne_zero (a : (AdeleRing (𝓞 F) F)ˣ) (w : InfinitePlace F) :
   rw [h0, zero_mul] at this
   exact zero_ne_one this
 
-theorem snd_apply_ne_zero (a : (AdeleRing (𝓞 F) F)ˣ) (v : HeightOneSpectrum (𝓞 F)) : (a : AdeleRing (𝓞 F) F).2 v ≠ 0 := by
-  intro h0
-  have := congrArg (fun x : AdeleRing (𝓞 F) F => x.2 v) a.mul_inv
-  change (a : AdeleRing (𝓞 F) F).2 v * ((a⁻¹ : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 v = 1 at this
-  rw [h0, zero_mul] at this
-  exact zero_ne_one this
-
 theorem continuous_entry_fst (i j : Fin 2) (w : InfinitePlace F) :
     Continuous fun g : AdelicGL2 (𝓞 F) F => ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).1 w :=
   (continuous_apply w).comp (continuous_fst.comp ((Units.continuous_val.matrix_elem i j)))

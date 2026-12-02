@@ -42,18 +42,6 @@ section Integral
 
 variable {R : Type u} [CommRing R] [IsDomain R] [IsNoetherianRing R] {X : Scheme.{u}}
 
-theorem isIntegral_of_smooth_of_geometricallyIntegral (q : X ⟶ Spec (CommRingCat.of R))
-    [Smooth q] [GeometricallyIntegral q] : IsIntegral X :=
-  GeometricallyIntegral.isIntegral_of_isLocallyNoetherian q
-
-theorem isIntegral_pullback₂ (q : X ⟶ Spec (CommRingCat.of R))
-    [Smooth q] [GeometricallyIntegral q] : IsIntegral ↑(pullback q q) := by
-  haveI : IsIntegral X := isIntegral_of_smooth_of_geometricallyIntegral q
-  haveI : IsLocallyNoetherian X := LocallyOfFiniteType.isLocallyNoetherian q
-  haveI : GeometricallyIntegral (pullback.fst q q) :=
-    MorphismProperty.pullback_fst _ _ ‹GeometricallyIntegral q›
-  exact GeometricallyIntegral.isIntegral_of_isLocallyNoetherian (pullback.fst q q)
-
 end Integral
 
 section GenericPoint
@@ -152,12 +140,6 @@ variable {R : Type u} [CommRing R] (W : WeierstrassCurve R)
 set_option quotPrecheck false in
 local notation "E" => projModelCR W.toProjective
 
-theorem kw_lrOuter_toE_apply (hcov : KwLRSixUCoverage W)
-    (hcompat : KwLRPerChartCompat W) (i j : Fin 3) :
-    kw_lrOuter_toE W hcov hcompat (i, j)
-      = (kwProjPullbackChartIsoCR R W.toProjective i j).hom
-          ≫ kw_lrPerChart_toE W hcov hcompat i j := rfl
-
 end WeierstrassProjModel
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel.Density"
 
@@ -241,60 +223,14 @@ section RingHelpers
 
 variable (i j k : Fin 3)
 
-theorem kw_lrSixU_cover_openCover_f
-    (h : Ideal.span (Set.range (kw_lrSixU W i j)) = ⊤) (l : Fin 3 ⊕ Fin 3) :
-    (kw_lrSixU_cover W i j h).openCover.f l = kw_lrSixU_locMap W i j l := rfl
-
 theorem kw_lrAddMorphismOver_coverL_f_comp :
     (projModelAffineOpenCoverCR R W.toProjective).openCover.f i
         ≫ projModelStrCR W.toProjective
       = Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) :=
   kw_pbac_awayι_comp_projModelStrCR R W.toProjective i
 
-theorem kw_lrAddMorphismOver_chartIso_hom_base :
-    (kwProjPullbackChartIsoCR R W.toProjective i j).hom
-        ≫ Spec.map (CommRingCat.ofHom (algebraMap R ((𝒜 i) ⊗[R] (𝒜 j))))
-      = pullback.fst ((projModelAffineOpenCoverCR R W.toProjective).openCover.f i
-            ≫ projModelStrCR W.toProjective)
-          ((projModelAffineOpenCoverCR R W.toProjective).openCover.f j
-            ≫ projModelStrCR W.toProjective)
-        ≫ Spec.map (CommRingCat.ofHom (algebraMap R (𝒜 i))) := by
-  refine .trans (Category.assoc
-      (pullback.congrHom (kw_pbac_awayι_comp_projModelStrCR R W.toProjective i)
-        (kw_pbac_awayι_comp_projModelStrCR R W.toProjective j)).hom
-      (pullbackSpecIso R (𝒜 i) (𝒜 j)).hom _) ?_
-  rw [pullbackSpecIso_hom_base, pullback.congrHom_hom,
-    pullback.lift_fst_assoc, Category.comp_id]
-  rfl
-
 end RingHelpers
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel.Density"
-
-theorem kw_lrPerChart_toE_over (hcov : KwLRSixUCoverage W)
-    (hcompat : KwLRPerChartCompat W) (i j : Fin 3) :
-    kw_lrPerChart_toE W hcov hcompat i j ≫ projModelStrCR W.toProjective
-      = Spec.map (CommRingCat.ofHom (algebraMap R ((𝒜 i) ⊗[R] (𝒜 j)))) := by
-  apply (kw_lrSixU_cover W i j (hcov i j)).openCover.hom_ext
-  intro l
-  rw [kw_lrPerChart_toE, Scheme.Cover.ι_glueMorphisms_assoc,
-    kw_lrSixU_cover_openCover_f]
-  exact kw_lrSixU_toE_over W i j l
-
-theorem kw_lrOuter_toE_over (hcov : KwLRSixUCoverage W)
-    (hcompat : KwLRPerChartCompat W) (ij : Fin 3 × Fin 3) :
-    kw_lrOuter_toE W hcov hcompat ij ≫ projModelStrCR W.toProjective
-      = (kwProjPullbackOpenCoverCR R W.toProjective).f ij
-          ≫ pullback.fst (projModelStrCR W.toProjective) (projModelStrCR W.toProjective)
-          ≫ projModelStrCR W.toProjective := by
-  obtain ⟨i, j⟩ := ij
-  refine .trans (.trans (Category.assoc _ _ _)
-      (.trans (congrArg ((kwProjPullbackChartIsoCR R W.toProjective i j).hom ≫ ·)
-          (kw_lrPerChart_toE_over W hcov hcompat i j))
-        (kw_lrAddMorphismOver_chartIso_hom_base W i j))) ?_
-  simp only [kwProjPullbackOpenCoverCR, Scheme.Pullback.openCoverOfLeftRight_f]
-  erw [pullback.lift_fst_assoc]
-  exact ((Category.assoc _ _ _).trans
-    (congrArg (pullback.fst _ _ ≫ ·) (kw_lrAddMorphismOver_coverL_f_comp W i))).symm
 
 end WeierstrassProjModel
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel.Density"
@@ -747,18 +683,6 @@ theorem kw_lrDcp_liftToE_over (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) �
 end LiftOver
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel.Density"
 
-def KwLRSixUClassEqAddMap : Prop :=
-  ∀ (K : Type u) [Field K] [Algebra R K] (_hΔK : algebraMap R K W.Δ ≠ 0) (i j : Fin 3)
-    (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (l : Fin 3 ⊕ Fin 3)
-    (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrSixU W i j l))),
-    kw_lrApt_toPointClass W K
-        ⟨Spec.map (CommRingCat.ofHom
-            (IsLocalization.Away.lift (kw_lrSixU W i j l)
-              (g := (Algebra.TensorProduct.productMap ψᵢ ψⱼ).toRingHom) hu))
-          ≫ kw_lrSixU_toE W i j l,
-         kw_lrDcp_liftToE_over W K i j ψᵢ ψⱼ l hu⟩
-      = (kw_lrApt_WF W K).addMap ⟦kw_lrApt_chartEval W K i ψᵢ⟧ ⟦kw_lrApt_chartEval W K j ψⱼ⟧
-
 section Compat
 
 variable [IsDomain R] [IsNoetherianRing R]
@@ -894,23 +818,6 @@ theorem kw_lrApt_chartIso_inv_snd :
 end P2Helpers
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel.Density"
 
-include hcov in
-
-theorem kw_lrApt_exists_sixU_ne_zero (i j : Fin 3)
-    (ψᵢ : (𝒜 i) →ₐ[R] F) (ψⱼ : (𝒜 j) →ₐ[R] F) :
-    ∃ l, (Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrSixU W i j l) ≠ 0 := by
-  by_contra hall
-  simp only [not_exists, not_not] at hall
-  have hker : Set.range (kw_lrSixU W i j)
-      ⊆ RingHom.ker (Algebra.TensorProduct.productMap ψᵢ ψⱼ).toRingHom := by
-    rintro _ ⟨l, rfl⟩; exact hall l
-  have htop : (⊤ : Ideal ((𝒜 i) ⊗[R] (𝒜 j)))
-      ≤ RingHom.ker (Algebra.TensorProduct.productMap ψᵢ ψⱼ).toRingHom :=
-    hcov i j ▸ Ideal.span_le.mpr hker
-  have h1 : (Algebra.TensorProduct.productMap ψᵢ ψⱼ) 1 = 0 := htop Submodule.mem_top
-  rw [map_one] at h1
-  exact one_ne_zero h1
-
 end MapMulRaw
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel.Density"
 
@@ -1032,126 +939,11 @@ variable (K : Type u) [Field K] [Algebra R K] (i j : Fin 3)
 set_option quotPrecheck false in
 local notation "t_K" => kw_lrAptb_tF (R := R) K
 
-theorem kw_lrDoc_perChart_factor
-    (ψᵢ : (𝒜 i) →ₐ[R] K) (ψⱼ : (𝒜 j) →ₐ[R] K) (l : Fin 3 ⊕ Fin 3)
-    (hu : IsUnit ((Algebra.TensorProduct.productMap ψᵢ ψⱼ) (kw_lrSixU W i j l))) :
-    Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.productMap ψᵢ ψⱼ).toRingHom)
-        ≫ kw_lrPerChart_toE W hcov hcompat i j
-      = Spec.map (CommRingCat.ofHom
-          (IsLocalization.Away.lift (kw_lrSixU W i j l)
-            (g := (Algebra.TensorProduct.productMap ψᵢ ψⱼ).toRingHom) hu))
-          ≫ kw_lrSixU_toE W i j l := by
-  have hfact : Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.productMap ψᵢ ψⱼ).toRingHom)
-      = Spec.map (CommRingCat.ofHom
-          (IsLocalization.Away.lift (kw_lrSixU W i j l)
-            (g := (Algebra.TensorProduct.productMap ψᵢ ψⱼ).toRingHom) hu))
-          ≫ (kw_lrSixU_cover W i j (hcov i j)).openCover.f l := by
-    rw [kw_lrSixU_cover_openCover_f, kw_lrSixU_locMap, ← Spec.map_comp,
-      ← CommRingCat.ofHom_comp, IsLocalization.Away.lift_comp]
-  have hgl : (kw_lrSixU_cover W i j (hcov i j)).openCover.f l
-        ≫ kw_lrPerChart_toE W hcov hcompat i j
-      = kw_lrSixU_toE W i j l :=
-    (kw_lrSixU_cover W i j (hcov i j)).openCover.ι_glueMorphisms
-      (kw_lrSixU_toE W i j) (hcompat i j) l
-  exact (congrArg (· ≫ kw_lrPerChart_toE W hcov hcompat i j) hfact).trans
-    ((Category.assoc _ _ _).trans (congrArg (_ ≫ ·) hgl))
-
 theorem kw_lrDoc_pr₂_over (a : Spec (CommRingCat.of K) ⟶ (C9).X (i, j))
     (ha : (a ≫ (C9).f (i, j) ≫ pullback.fst π π) ≫ π = t_K) :
     (a ≫ (C9).f (i, j) ≫ pullback.snd π π) ≫ π = t_K := by
   rw [← ha]
   simp only [Category.assoc, pullback.condition (f := π) (g := π)]
-
-theorem kw_lrDoc_outer_over (a : Spec (CommRingCat.of K) ⟶ (C9).X (i, j))
-    (ha : (a ≫ (C9).f (i, j) ≫ pullback.fst π π) ≫ π = t_K) :
-    (a ≫ kw_lrOuter_toE W hcov hcompat (i, j)) ≫ π = t_K := by
-  rw [← ha]
-  simp only [Category.assoc, kw_lrOuter_toE_over]
-
-theorem kw_lrDoc_eval (hΔK : algebraMap R K W.Δ ≠ 0) (hclass : KwLRSixUClassEqAddMap W)
-    (a : Spec (CommRingCat.of K) ⟶ (C9).X (i, j))
-    (ha : (a ≫ (C9).f (i, j) ≫ pullback.fst π π) ≫ π = t_K) :
-    kw_lrApt_toPointClass W K ⟨_, kw_lrDoc_outer_over W hcov hcompat K i j a ha⟩
-      = (kw_lrApt_WF W K).addMap
-          (kw_lrApt_toPointClass W K ⟨_, ha⟩)
-          (kw_lrApt_toPointClass W K ⟨_, kw_lrDoc_pr₂_over W K i j a ha⟩) := by
-  obtain ⟨ρ, hρ⟩ : ∃ ρ : ((𝒜 i) ⊗[R] (𝒜 j)) →+* K,
-      a ≫ (kwProjPullbackChartIsoCR R W.toProjective i j).hom = Spec.map (CommRingCat.ofHom ρ) :=
-    ⟨(Spec.preimage (a ≫ (kwProjPullbackChartIsoCR R W.toProjective i j).hom)).hom,
-      by rw [CommRingCat.ofHom_hom, Spec.map_preimage]⟩
-  have ha' : a = Spec.map (CommRingCat.ofHom ρ)
-      ≫ (kwProjPullbackChartIsoCR R W.toProjective i j).inv := by
-    rw [← hρ, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have hx : a ≫ (C9).f (i, j) ≫ pullback.fst π π
-      = Spec.map (CommRingCat.ofHom (ρ.comp
-          (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := 𝒜 i) (B := 𝒜 j))))
-        ≫ (coverE).f i := by
-    rw [kw_lrDoc_coverf_fst, ha', CommRingCat.ofHom_comp, Spec.map_comp]
-    exact (Category.assoc _ _ _).trans ((congrArg (Spec.map (CommRingCat.ofHom ρ) ≫ ·)
-      ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ (coverE).f i)
-        (kw_lrApt_chartIso_inv_fst W i j)))).trans (Category.assoc _ _ _).symm)
-  have hy : a ≫ (C9).f (i, j) ≫ pullback.snd π π
-      = Spec.map (CommRingCat.ofHom (ρ.comp
-          (Algebra.TensorProduct.includeRight (R := R) (A := 𝒜 i) (B := 𝒜 j)).toRingHom))
-        ≫ (coverE).f j := by
-    rw [kw_lrDoc_coverf_snd, ha', CommRingCat.ofHom_comp, Spec.map_comp]
-    exact (Category.assoc _ _ _).trans ((congrArg (Spec.map (CommRingCat.ofHom ρ) ≫ ·)
-      ((Category.assoc _ _ _).symm.trans (congrArg (· ≫ (coverE).f j)
-        (kw_lrApt_chartIso_inv_snd W i j)))).trans (Category.assoc _ _ _).symm)
-  have hρalg : ρ.comp (algebraMap R ((𝒜 i) ⊗[R] (𝒜 j))) = algebraMap R K := by
-    have h1 : Spec.map (CommRingCat.ofHom (ρ.comp (algebraMap R ((𝒜 i) ⊗[R] (𝒜 j)))))
-        = t_K := by
-      have e1 : ρ.comp (algebraMap R ((𝒜 i) ⊗[R] (𝒜 j)))
-          = (ρ.comp (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := 𝒜 i) (B := 𝒜 j))).comp
-              (algebraMap R (𝒜 i)) := by
-        rw [RingHom.comp_assoc]
-        exact congrArg ρ.comp
-          (Algebra.TensorProduct.includeLeft (R := R) (S := R) (A := 𝒜 i) (B := 𝒜 j)).comp_algebraMap.symm
-      rw [e1, CommRingCat.ofHom_comp, Spec.map_comp, ← ha, hx, Category.assoc]
-      exact congrArg (Spec.map _ ≫ ·) (kw_lrAddMorphismOver_coverL_f_comp W i).symm
-    simpa using congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  let ψ : ((𝒜 i) ⊗[R] (𝒜 j)) →ₐ[R] K := { ρ with commutes' := fun r => RingHom.congr_fun hρalg r }
-  have hψρ : ψ.toRingHom = ρ := rfl
-  have hψi : (ψ.comp Algebra.TensorProduct.includeLeft).toRingHom
-      = ρ.comp (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := 𝒜 i) (B := 𝒜 j)) := rfl
-  have hψj : ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight).toRingHom
-      = ρ.comp (Algebra.TensorProduct.includeRight (R := R) (A := 𝒜 i) (B := 𝒜 j)).toRingHom :=
-    rfl
-  have hprod : Algebra.TensorProduct.productMap (ψ.comp Algebra.TensorProduct.includeLeft)
-      ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight) = ψ := by
-    refine Algebra.TensorProduct.ext' fun x y => ?_
-    rw [Algebra.TensorProduct.productMap_apply_tmul]
-    show ψ (x ⊗ₜ 1) * ψ (1 ⊗ₜ y) = ψ (x ⊗ₜ y)
-    rw [← map_mul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  obtain ⟨l, hl⟩ := kw_lrApt_exists_sixU_ne_zero W K hcov i j
-    (ψ.comp Algebra.TensorProduct.includeLeft)
-    ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight)
-  have hu : IsUnit ((Algebra.TensorProduct.productMap (ψ.comp Algebra.TensorProduct.includeLeft)
-      ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight)) (kw_lrSixU W i j l)) :=
-    isUnit_iff_ne_zero.mpr hl
-  have hfac := kw_lrDoc_perChart_factor W hcov hcompat K i j
-    (ψ.comp Algebra.TensorProduct.includeLeft)
-    ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight) l hu
-  have hpr : (Algebra.TensorProduct.productMap (ψ.comp Algebra.TensorProduct.includeLeft)
-      ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight)).toRingHom = ρ := by
-    rw [hprod]
-  have hout : a ≫ kw_lrOuter_toE W hcov hcompat (i, j)
-      = Spec.map (CommRingCat.ofHom
-          (IsLocalization.Away.lift (kw_lrSixU W i j l)
-            (g := (Algebra.TensorProduct.productMap (ψ.comp Algebra.TensorProduct.includeLeft)
-              ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight)).toRingHom) hu))
-        ≫ kw_lrSixU_toE W i j l := by
-    rw [kw_lrOuter_toE_apply, ← Category.assoc, hρ]
-    exact (congrArg (fun r => Spec.map (CommRingCat.ofHom r)
-      ≫ kw_lrPerChart_toE W hcov hcompat i j) hpr).symm.trans hfac
-  have hL : kw_lrApt_toPointClass W K ⟨_, kw_lrDoc_outer_over W hcov hcompat K i j a ha⟩
-      = kw_lrApt_toPointClass W K ⟨_, kw_lrDcp_liftToE_over W K i j _ _ l hu⟩ :=
-    congrArg (kw_lrApt_toPointClass W K) (Subtype.ext hout)
-  rw [hL, hclass K hΔK i j _ _ l hu,
-    kw_lrApt_toPointClass_eq_of_fac W K ⟨_, ha⟩ i (ψ.comp Algebra.TensorProduct.includeLeft)
-      (by rw [hψi]; exact hx),
-    kw_lrApt_toPointClass_eq_of_fac W K ⟨_, kw_lrDoc_pr₂_over W K i j a ha⟩ j
-      ((ψ.restrictScalars R).comp Algebra.TensorProduct.includeRight) (by rw [hψj]; exact hy)]
 
 end Eval
 p2m_reactivate "P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel P2MW.S_WeierstrassProjModel_kw_pcmpin_outerCompat_genericPoint_agree.WeierstrassProjModel.Density"

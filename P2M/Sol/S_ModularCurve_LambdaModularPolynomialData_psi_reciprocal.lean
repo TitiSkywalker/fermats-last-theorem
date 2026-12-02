@@ -45,15 +45,6 @@ theorem map_ev' {R S F : Type*} [CommRing R] [CommRing S] [FunLike F R S] [RingH
     (Ψ : Polynomial (Polynomial ℤ)) (x y : R) : g (ev Ψ x y) = ev Ψ (g x) (g y) :=
   map_ev (g : R →+* S) Ψ x y
 
-theorem ev_data {q : ℕ} [NeZero q] (data : LambdaModularPolynomialData q) :
-    ev data.Ψ (lambdaModC ℚ) (lambdaNModC ℚ q) = 0 := by
-  have h : (laurentMap (Int.castRingHom ℚ)).comp evalAtLambdaInt = evX (lambdaModC ℚ) :=
-    Polynomial.ringHom_ext' (RingHom.ext_int _ _) (by
-      rw [RingHom.comp_apply, evalAtLambdaInt_X]
-      simp [evX, lambdaModC])
-  have := data.eval_eq_zero
-  rwa [h] at this
-
 section Ev2
 variable {R : Type*} [CommRing R]
 
@@ -77,14 +68,6 @@ theorem PsiQ_monic (data : LambdaModularPolynomialData q) : (PsiQ q data).Monic 
 
 theorem PsiQ_natDegree (data : LambdaModularPolynomialData q) : (PsiQ q data).natDegree = q + 1 := by
   rw [PsiQ, data.monic.natDegree_map, data.natDegree_eq]
-
-theorem ev2_PsiQ (data : LambdaModularPolynomialData q) (x y : L) :
-    ev2 (PsiQ q data) x y = ev data.Ψ x y := by
-  rw [ev2, PsiQ, eval₂_map]
-  show data.Ψ.eval₂ _ y = data.Ψ.eval₂ _ y
-  congr 1
-  refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-  simp [evX]
 
 abbrev Fμ : IntermediateField ℚ L := IntermediateField.adjoin ℚ ({lambdaModC ℚ} : Set L)
 

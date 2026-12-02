@@ -112,18 +112,9 @@ variable (p : ℕ) [Fact p.Prime]
 set_option quotPrecheck false in
 local notation "ℤp" => (↥(GaloisRep.ratLocalizedAt p) : Type)
 
-theorem residue_surjective : Function.Surjective (GaloisRep.ratLocalizedAtResidue p) := by
-  intro x
-  refine ⟨((x.val : ℕ) : ℤp), ?_⟩
-  rw [map_natCast, ZMod.natCast_zmod_val]
-
 scoped instance isLocalRing_Zp : IsLocalRing ℤp :=
   haveI := GaloisRep.isDiscreteValuationRing_ratLocalizedAt p Fact.out
   inferInstance
-
-theorem ker_residue_eq_maximalIdeal :
-    RingHom.ker (GaloisRep.ratLocalizedAtResidue p) = IsLocalRing.maximalIdeal ℤp :=
-  IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective _ (residue_surjective p))
 
 theorem maximalIdeal_eq_span : IsLocalRing.maximalIdeal ℤp = Ideal.span {((p : ℕ) : ℤp)} := by
   haveI := GaloisRep.isLocalization_ratLocalizedAt (p := p) Fact.out
@@ -134,13 +125,6 @@ theorem maximalIdeal_eq_span : IsLocalRing.maximalIdeal ℤp = Ideal.span {((p :
 
 theorem span_p_isMaximal : (Ideal.span {((p : ℕ) : ℤp)}).IsMaximal := by
   rw [← maximalIdeal_eq_span]; exact IsLocalRing.maximalIdeal.isMaximal ℤp
-
-theorem ker_residue_eq_span : RingHom.ker (GaloisRep.ratLocalizedAtResidue p) = Ideal.span {((p : ℕ) : ℤp)} := by
-  rw [ker_residue_eq_maximalIdeal, maximalIdeal_eq_span]
-
-def quotEquiv : (ℤp ⧸ Ideal.span {((p : ℕ) : ℤp)}) ≃ₐ[ℤp] ZMod p :=
-  (Ideal.quotientEquivAlgOfEq ℤp (ker_residue_eq_span p).symm).trans
-    (Ideal.quotientKerAlgEquivOfSurjective (f := Algebra.ofId ℤp (ZMod p)) (residue_surjective p))
 
 private theorem _root_.CrossB.ringHom_ext {S : Type*} [Semiring S] (f g : ℤp →+* S) : f = g := by
   haveI := GaloisRep.isLocalization_ratLocalizedAt (p := p) Fact.out

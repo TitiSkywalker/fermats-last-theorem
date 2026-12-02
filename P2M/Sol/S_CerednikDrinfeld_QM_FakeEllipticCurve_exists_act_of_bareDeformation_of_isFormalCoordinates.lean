@@ -140,17 +140,6 @@ def ap (n : ℕ) (ψ : Series B) (x : Fin 2 → C) : Fin 2 → C := fun i => MvF
 
 variable (J : Ideal C) (n : ℕ)
 
-theorem ap_mem (ψ : Series B) (hψ : ∀ i, constantCoeff (ψ i) = 0) (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) (i : Fin 2) :
-    ap n ψ x i ∈ J :=
-  nilEval_mem J n _ (hψ i) x hx
-
-theorem ap_id (hJ : J ^ (n + 1) = ⊥) (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) : ap n (Series.id B) x = x :=
-  funext fun i => nilEval_X J n hJ x hx i
-
-theorem ap_comp (hJ : J ^ (n + 1) = ⊥) (ψ φ : Series B) (hφ : ∀ i, constantCoeff (φ i) = 0)
-    (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) : ap n (ψ.comp φ) x = ap n ψ (ap n φ x) :=
-  funext fun i => nilEval_subst J n hJ φ hφ (ψ i) x hx
-
 theorem ap_addVia (hJ : J ^ (n + 1) = ⊥) (F : MvFormalGroup 2 B) (φ ψ : Series B)
     (hφ : ∀ i, constantCoeff (φ i) = 0) (hψ : ∀ i, constantCoeff (ψ i) = 0)
     (x : Fin 2 → C) (hx : ∀ i, x i ∈ J) : ap n (Series.addVia F φ ψ) x = F.nilMul n (ap n φ x) (ap n ψ x) := by
@@ -172,9 +161,6 @@ section Rho
 variable {B : Type} [CommRing B] {q : ℕ} [Fact q.Prime] (X : FormalODModule q B)
 
 def rho (c : Zp2 q × Zp2 q) : MvFormalGroup.End X.F := X.actRingHom c.1 + X.actRingHom c.2 * X.varpiEnd
-
-theorem toPowerSeries_rho (c : Zp2 q × Zp2 q) :
-    MvFormalGroup.Hom.toPowerSeries (rho X c) = Series.addVia X.F (X.act c.1) ((X.act c.2).comp X.varpi) := rfl
 
 theorem constantCoeff_rho (c : Zp2 q × Zp2 q) (i : Fin 2) :
     constantCoeff (MvFormalGroup.Hom.toPowerSeries (rho X c) i) = 0 :=

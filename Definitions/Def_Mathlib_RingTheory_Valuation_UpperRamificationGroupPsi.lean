@@ -110,78 +110,9 @@ theorem herbrandPhi_surjective [Finite G] : Function.Surjective (herbrandPhi R G
       exact hvn
     exact ⟨_, herbrandPhi_segment_solve m hmlt.le hvle⟩
 
-theorem herbrandPhi_bijective [Finite G] : Function.Bijective (herbrandPhi R G) :=
-  ⟨herbrandPhi_injective, herbrandPhi_surjective⟩
-
 theorem herbrandPhi_herbrandPsi [Finite G] (v : ℚ) :
     herbrandPhi R G (herbrandPsi R G v) = v :=
   Function.rightInverse_invFun (herbrandPhi_surjective (R := R) (G := G)) v
-
-theorem herbrandPsi_rightInverse [Finite G] :
-    Function.RightInverse (herbrandPsi R G) (herbrandPhi R G) :=
-  herbrandPhi_herbrandPsi (R := R) (G := G)
-
-theorem herbrandPsi_leftInverse [Finite G] :
-    Function.LeftInverse (herbrandPsi R G) (herbrandPhi R G) :=
-  herbrandPsi_herbrandPhi (R := R) (G := G)
-
-theorem herbrandPsi_strictMono [Finite G] : StrictMono (herbrandPsi R G) := by
-  intro v w hvw
-  have h1 : herbrandPhi R G (herbrandPsi R G v) < herbrandPhi R G (herbrandPsi R G w) := by
-    rwa [herbrandPhi_herbrandPsi, herbrandPhi_herbrandPsi]
-  exact (herbrandPhi_strictMono (R := R) (G := G)).lt_iff_lt.mp h1
-
-theorem herbrandPsi_monotone [Finite G] : Monotone (herbrandPsi R G) :=
-  (herbrandPsi_strictMono (R := R) (G := G)).monotone
-
-theorem herbrandPsi_injective [Finite G] : Function.Injective (herbrandPsi R G) :=
-  (herbrandPsi_strictMono (R := R) (G := G)).injective
-
-theorem herbrandPsi_surjective [Finite G] : Function.Surjective (herbrandPsi R G) :=
-  fun u => ⟨herbrandPhi R G u, herbrandPsi_herbrandPhi u⟩
-
-theorem herbrandPsi_bijective [Finite G] : Function.Bijective (herbrandPsi R G) :=
-  ⟨herbrandPsi_injective, herbrandPsi_surjective⟩
-
-theorem herbrandPsi_le_iff [Finite G] {v u : ℚ} :
-    herbrandPsi R G v ≤ u ↔ v ≤ herbrandPhi R G u := by
-  constructor
-  · intro h
-    have h2 := herbrandPhi_monotone (R := R) (G := G) h
-    rwa [herbrandPhi_herbrandPsi] at h2
-  · intro h
-    have h2 := herbrandPsi_monotone (R := R) (G := G) h
-    rwa [herbrandPsi_herbrandPhi] at h2
-
-theorem le_herbrandPsi_iff [Finite G] {v u : ℚ} :
-    u ≤ herbrandPsi R G v ↔ herbrandPhi R G u ≤ v := by
-  constructor
-  · intro h
-    have h2 := herbrandPhi_monotone (R := R) (G := G) h
-    rwa [herbrandPhi_herbrandPsi] at h2
-  · intro h
-    have h2 := herbrandPsi_monotone (R := R) (G := G) h
-    rwa [herbrandPsi_herbrandPhi] at h2
-
-theorem herbrandPsi_lt_iff [Finite G] {v u : ℚ} :
-    herbrandPsi R G v < u ↔ v < herbrandPhi R G u := by
-  rw [← not_le, ← not_le, le_herbrandPsi_iff]
-
-theorem lt_herbrandPsi_iff [Finite G] {v u : ℚ} :
-    u < herbrandPsi R G v ↔ herbrandPhi R G u < v := by
-  rw [← not_le, ← not_le, herbrandPsi_le_iff]
-
-theorem herbrandPsi_of_nonpos [Finite G] {v : ℚ} (h : v ≤ 0) : herbrandPsi R G v = v := by
-  have h1 := herbrandPsi_herbrandPhi (R := R) (G := G) v
-  rwa [herbrandPhi_of_nonpos h] at h1
-
-theorem herbrandPsi_nonneg [Finite G] {v : ℚ} (h : 0 ≤ v) : 0 ≤ herbrandPsi R G v := by
-  have h1 := herbrandPsi_monotone (R := R) (G := G) h
-  rwa [herbrandPsi_zero] at h1
-
-theorem herbrandPsi_pos [Finite G] {v : ℚ} (h : 0 < v) : 0 < herbrandPsi R G v := by
-  have h1 := herbrandPsi_strictMono (R := R) (G := G) h
-  rwa [herbrandPsi_zero] at h1
 
 theorem herbrandPsi_segment [Finite G] (m : ℕ) {v : ℚ}
     (h1 : herbrandPhi R G m ≤ v) (h2 : v ≤ herbrandPhi R G ((m : ℚ) + 1)) :
@@ -233,99 +164,11 @@ theorem upperRamificationIndex_eq_succ_iff [Finite G] {v : ℚ} {m : ℕ} :
       linarith
     omega
 
-theorem upperRamificationIndex_eq_iff [Finite G] {v : ℚ} {n : ℕ} :
-    upperRamificationIndex R G v = n ↔
-      (n = 0 ∧ v ≤ herbrandPhi R G 0) ∨
-        (herbrandPhi R G ((n - 1 : ℕ) : ℚ) < v ∧ v ≤ herbrandPhi R G ((n : ℕ) : ℚ)) := by
-  rcases n with _ | m
-  · rw [upperRamificationIndex_eq_zero_iff]
-    constructor
-    · intro h
-      exact Or.inl ⟨rfl, by simpa using h⟩
-    · rintro (⟨_, h⟩ | ⟨h1, h2⟩)
-      · simpa using h
-      ·
-        simp only [Nat.zero_sub, Nat.cast_zero] at h1 h2
-        linarith
-  · rw [upperRamificationIndex_eq_succ_iff]
-    constructor
-    · rintro ⟨h1, h2⟩
-      refine Or.inr ⟨?_, ?_⟩
-      · simpa using h1
-      · push_cast
-        exact h2
-    · rintro (⟨h0, _⟩ | ⟨h1, h2⟩)
-      · exact absurd h0 (by omega)
-      · constructor
-        · simpa using h1
-        · push_cast at h2
-          exact h2
-
-theorem upperRamificationGroup_of_lt_of_le [Finite G] {v : ℚ} {m : ℕ}
-    (h1 : herbrandPhi R G m < v) (h2 : v ≤ herbrandPhi R G ((m : ℚ) + 1)) :
-    upperRamificationGroup R G v = lowerRamificationGroup R G (m + 1) :=
-  congrArg (lowerRamificationGroup R G)
-    ((upperRamificationIndex_eq_succ_iff (R := R) (G := G)).mpr ⟨h1, h2⟩)
-
-theorem upperRamificationGroup_eq_of_segment [Finite G] {v w : ℚ} {m : ℕ}
-    (hv1 : herbrandPhi R G m < v) (hv2 : v ≤ herbrandPhi R G ((m : ℚ) + 1))
-    (hw1 : herbrandPhi R G m < w) (hw2 : w ≤ herbrandPhi R G ((m : ℚ) + 1)) :
-    upperRamificationGroup R G v = upperRamificationGroup R G w := by
-  rw [upperRamificationGroup_of_lt_of_le hv1 hv2, upperRamificationGroup_of_lt_of_le hw1 hw2]
-
-theorem upperRamificationIndex_eq_ceil_herbrandPsi [Finite G] (v : ℚ) :
-    upperRamificationIndex R G v = ⌈herbrandPsi R G v⌉₊ := by
-  rcases le_or_gt v 0 with hv | hv
-  · rw [upperRamificationIndex_of_nonpos hv, herbrandPsi_of_nonpos hv]
-    exact (Nat.ceil_eq_zero.mpr hv).symm
-  · obtain ⟨m, hm⟩ : ∃ m, upperRamificationIndex R G v = m + 1 := by
-      have h0 : upperRamificationIndex R G v ≠ 0 := by
-        rw [Ne, upperRamificationIndex_eq_zero_iff]
-        exact not_le.mpr hv
-      exact ⟨upperRamificationIndex R G v - 1, by omega⟩
-    obtain ⟨h1, h2⟩ := (upperRamificationIndex_eq_succ_iff (R := R) (G := G)).mp hm
-    have hpsi1 : (m : ℚ) < herbrandPsi R G v :=
-      (lt_herbrandPsi_iff (R := R) (G := G)).mpr h1
-    have hpsi2 : herbrandPsi R G v ≤ (m : ℚ) + 1 :=
-      (herbrandPsi_le_iff (R := R) (G := G)).mpr h2
-    rw [hm]
-    refine ((Nat.ceil_eq_iff (by omega : m + 1 ≠ 0)).mpr ?_).symm
-    constructor
-    · simpa using hpsi1
-    · push_cast
-      exact hpsi2
-
-theorem upperRamificationGroup_eq_ceil_herbrandPsi [Finite G] (v : ℚ) :
-    upperRamificationGroup R G v = lowerRamificationGroup R G ⌈herbrandPsi R G v⌉₊ :=
-  congrArg (lowerRamificationGroup R G) (upperRamificationIndex_eq_ceil_herbrandPsi v)
-
 end IsLocalRing
 
 namespace ValuationSubring
 
 variable {K : Type*} {L : Type*} [Field K] [Field L] [Algebra K L] {A : ValuationSubring L}
-
-theorem herbrandPhi_surjective [Finite (A.decompositionSubgroup K)] :
-    Function.Surjective (A.herbrandPhi K) :=
-  IsLocalRing.herbrandPhi_surjective (R := A) (G := A.decompositionSubgroup K)
-
-theorem herbrandPhi_herbrandPsi [Finite (A.decompositionSubgroup K)] (v : ℚ) :
-    A.herbrandPhi K (A.herbrandPsi K v) = v :=
-  IsLocalRing.herbrandPhi_herbrandPsi (R := A) (G := A.decompositionSubgroup K) v
-
-theorem herbrandPsi_strictMono [Finite (A.decompositionSubgroup K)] :
-    StrictMono (A.herbrandPsi K) :=
-  IsLocalRing.herbrandPsi_strictMono (R := A) (G := A.decompositionSubgroup K)
-
-theorem herbrandPsi_monotone [Finite (A.decompositionSubgroup K)] :
-    Monotone (A.herbrandPsi K) :=
-  IsLocalRing.herbrandPsi_monotone (R := A) (G := A.decompositionSubgroup K)
-
-theorem upperRamificationGroup_of_lt_of_le [Finite (A.decompositionSubgroup K)] {v : ℚ} {m : ℕ}
-    (h1 : A.herbrandPhi K m < v) (h2 : v ≤ A.herbrandPhi K ((m : ℚ) + 1)) :
-    A.upperRamificationGroup K v = A.lowerRamificationGroup K (m + 1) :=
-  IsLocalRing.upperRamificationGroup_of_lt_of_le
-    (R := A) (G := A.decompositionSubgroup K) h1 h2
 
 end ValuationSubring
 

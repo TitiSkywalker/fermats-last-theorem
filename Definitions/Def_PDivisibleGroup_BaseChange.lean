@@ -42,13 +42,6 @@ theorem nsmulAlgHom_baseChange_tmul (n : ℕ) (s : S) (a : A) :
       s ⊗ₜ[R] (nsmulAlgHom R A n (f i) * g i)
     rw [ih, Algebra.TensorProduct.tmul_mul_tmul, one_mul]
 
-theorem nsmulAlgHom_baseChange (n : ℕ) :
-    nsmulAlgHom S (S ⊗[R] A) n =
-      Algebra.TensorProduct.map (AlgHom.id S S) (nsmulAlgHom R A n) := by
-  ext a
-  change nsmulAlgHom S (S ⊗[R] A) n ((1 : S) ⊗ₜ[R] a) = (1 : S) ⊗ₜ[R] nsmulAlgHom R A n a
-  exact nsmulAlgHom_baseChange_tmul R S A n 1 a
-
 theorem counit_baseChange_eq (x : S ⊗[R] A) :
     counit (R := S) x =
       Algebra.TensorProduct.rid R S S
@@ -138,18 +131,8 @@ def baseChange : PDivisibleGroup S p h where
 
 @[simp] theorem baseChange_level (v : ℕ) : (G.baseChange S).level v = (S ⊗[R] G.level v) := rfl
 
-theorem baseChange_transition (v : ℕ) :
-    (G.baseChange S).transition v = Bialgebra.TensorProduct.map (BialgHom.id S S) (G.transition v) :=
-  rfl
-
 @[simp] theorem baseChange_transition_tmul (v : ℕ) (s : S) (a : G.level (v + 1)) :
     (G.baseChange S).transition v (s ⊗ₜ[R] a) = s ⊗ₜ[R] G.transition v a := rfl
-
-theorem augIdeal_baseChange (v : ℕ) :
-    Hopf.augIdeal S ((G.baseChange S).level v) =
-      (Hopf.augIdeal R (G.level v)).map
-        (Algebra.TensorProduct.includeRight : G.level v →ₐ[R] S ⊗[R] G.level v) :=
-  Hopf.augIdeal_baseChange R S (G.level v)
 
 omit [Nontrivial S] in
 theorem augIdeal_le_comap_includeRight (v : ℕ) :
@@ -157,9 +140,6 @@ theorem augIdeal_le_comap_includeRight (v : ℕ) :
       (Algebra.TensorProduct.includeRight : G.level v →ₐ[R] S ⊗[R] G.level v) := by
   rw [Hopf.augIdeal_baseChange R S (G.level v)]
   exact Ideal.le_comap_map
-
-theorem baseChange_cotangent_eq (v : ℕ) :
-    (G.baseChange S).Cotangent v = (Hopf.augIdeal S (S ⊗[R] G.level v)).Cotangent := rfl
 
 omit [Nontrivial S] in
 

@@ -39,8 +39,6 @@ abbrev R {w : InfinitePlace K} (hw : w.IsReal) (x : ArchDir) : Dir K := Sum.inl 
 
 abbrev place (d : Dir K) : InfinitePlace K := Sum.elim (fun e => e.1) (fun e => e.1) d
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem Wd_append (l l' : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (l ++ l') b = Wd l (Wd l' b) :=
@@ -83,11 +81,6 @@ theorem D1_smul (d : Dir K) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) : D1 d
   rcases d with ⟨w, hw, x⟩ | ⟨w, hw, x⟩
   · exact archDerivAt_smul hw x c φ
   · exact (AutomorphicForm.isArchSmoothAtComplex_archDerivAtComplex_and_add_and_smul_and_comm K w hw).2.2.1 c φ x
-
-theorem Wd_smul (l : List (Dir K)) (c : ℂ) (φ : AdelicGL2 (𝓞 K) K → ℂ) : Wd l (c • φ) = c • Wd l φ := by
-  induction l with
-  | nil => rfl
-  | cons d l ih => rw [Wd_cons, Wd_cons, ih, D1_smul]
 
 theorem D1_lin2 (d : Dir K) {f₁ f₂ : AdelicGL2 (𝓞 K) K → ℂ} (h₁ : SmoothFor d f₁) (h₂ : SmoothFor d f₂) (a b : ℂ) :
     D1 d (a • f₁ + b • f₂) = a • D1 d f₁ + b • D1 d f₂ := by
@@ -292,12 +285,6 @@ theorem Reg3.swap {m : ℕ} {b : AdelicGL2 (𝓞 K) K → ℂ} (h : Reg3 m b) (l
 section Cplx
 
 variable {w : InfinitePlace K} (hw : w.IsComplex)
-
-theorem Dc_sub {u v : AdelicGL2 (𝓞 K) K → ℂ} (hu : IsArchSmoothAtComplex hw u) (hv : IsArchSmoothAtComplex hw v)
-    (X : ArchDirComplex) :
-    archDerivAtComplex hw X (u - v) = archDerivAtComplex hw X u - archDerivAtComplex hw X v := by
-  rw [sub_eq_add_neg, ← neg_one_smul ℂ v, archDerivAtComplex_add hu (hv.smul _), AutomorphicForm.archDerivAtComplex_smul,
-    neg_one_smul, ← sub_eq_add_neg]
 
 theorem del_eq_lin2 (e : ArchDir) (v : AdelicGL2 (𝓞 K) K → ℂ) :
     archDelAt hw e v = (1 / 2 : ℂ) • archDerivAtComplex hw e.toComplex v +

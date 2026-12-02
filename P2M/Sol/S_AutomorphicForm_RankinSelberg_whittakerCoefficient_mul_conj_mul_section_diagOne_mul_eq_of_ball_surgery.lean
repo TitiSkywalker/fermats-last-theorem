@@ -64,20 +64,6 @@ theorem whittakerCoefficient_mul_central (φ : AdelicGL2 (𝓞 F) F → ℂ) (α
   rw [← mul_assoc, hcomm (unipotentGL2 u * g), hc]
   ring
 
-theorem sum_whittakerCoefficient_mul_right_eq {ι : Type*} [Fintype ι] (φ : AdelicGL2 (𝓞 F) F → ℂ) (α : F)
-    (g : AdelicGL2 (𝓞 F) F) (r : ι → AdelicGL2 (𝓞 F) F) (a : ℂ)
-    (hsum : ∀ h : AdelicGL2 (𝓞 F) F, (∑ j, φ (h * r j)) = a * φ h)
-    (hint : ∀ j, WhittakerCoefficientIntegrable F pins ψ (fun y => φ (y * r j)) α g) :
-    (∑ j, whittakerCoefficient F pins ψ φ α (g * r j)) = a * whittakerCoefficient F pins ψ φ α g := by
-  letI := pins.nS
-  simp only [whittakerCoefficient_mul_right]
-  simp only [whittakerCoefficient]
-  rw [← integral_finset_sum _ (fun j _ => hint j), ← integral_const_mul]
-  congr 1
-  funext u
-  rw [← Finset.sum_mul, hsum]
-  ring
-
 end RS12W
 
 namespace RS37P4
@@ -128,19 +114,6 @@ theorem gl_ext {g h : AdelicGL2 (𝓞 K) K} (h₁ : glArch (𝓞 K) K g = glArch
     have := congrFun (congrFun (congrArg (fun m : GL (Fin 2) (u.adicCompletion K) => (m : Matrix (Fin 2) (Fin 2) (u.adicCompletion K))) (h₂ u)) i) j
     rwa [finComponent_apply, finComponent_apply, glFin_apply, glFin_apply] at this
 
-theorem commute_placeEmbed_of_finComponent_eq_one {κ : AdelicGL2 (𝓞 K) K} (hκa : glArch (𝓞 K) K κ = 1)
-    {v : HeightOneSpectrum (𝓞 K)} (hκv : finComponent (𝓞 K) K v (glFin (𝓞 K) K κ) = 1)
-    (xv : GL (Fin 2) (v.adicCompletion K)) :
-    κ * UnramifiedWhittaker.placeEmbed K v xv = UnramifiedWhittaker.placeEmbed K v xv * κ := by
-  have hP : UnramifiedWhittaker.placeEmbed K v xv = AdelicDock.finEmbed (𝓞 K) K (AdelicDock.localEmbed (𝓞 K) K v xv) := rfl
-  refine gl_ext K ?_ fun u => ?_
-  · rw [map_mul, map_mul, hP, AdelicDock.glArch_finEmbed, hκa]
-  · rw [map_mul, map_mul, map_mul, map_mul]
-    by_cases hu : u = v
-    · subst hu
-      rw [hκv, one_mul, mul_one]
-    · rw [hP, AdelicDock.glFin_finEmbed, AdelicDock.finComponent_localEmbed_of_ne _ _ _ _ hu, mul_one, one_mul]
-
 noncomputable def evalAt (v : HeightOneSpectrum (𝓞 K)) : AdeleRing (𝓞 K) K →+* v.adicCompletion K :=
   (finAdeleEval (𝓞 K) K v).comp (adeleFin (𝓞 K) K)
 
@@ -150,19 +123,6 @@ theorem mul_comm_of_glArch_eq_one_of_glFin_eq_one {a b : AdelicGL2 (𝓞 K) K} (
     (hb : glFin (𝓞 K) K b = 1) : a * b = b * a :=
   gl_ext K (by rw [map_mul, map_mul, ha, one_mul, mul_one])
     (fun u => by rw [map_mul, map_mul, map_mul, map_mul, hb, map_one, mul_one, one_mul])
-
-theorem glFin_diagOne_of_snd_eq_one (ε : (AdeleRing (𝓞 K) K)ˣ) (hε : ((ε : AdeleRing (𝓞 K) K)).2 = 1) :
-    glFin (𝓞 K) K (diagOne ε) = 1 := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [glFin_apply, diagOne_coe_apply, Units.val_one]
-  fin_cases i <;> fin_cases j <;> (try simp [Matrix.diagonal, Matrix.one_apply, hε]) <;> rfl
-
-theorem det_centralScalar (z : (AdeleRing (𝓞 K) K)ˣ) :
-    Matrix.GeneralLinearGroup.det (centralScalar (𝓞 K) K z) = z * z := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, Units.val_mul]
-  change (Matrix.scalar (Fin 2) ((z : AdeleRing (𝓞 K) K))).det = _
-  rw [Matrix.scalar_apply, Matrix.det_diagonal, Fin.prod_univ_two]
 
 end RS27
 
@@ -340,15 +300,9 @@ private noncomputable def _root_.RS27T2.evalAt (v : HeightOneSpectrum (𝓞 F)) 
   (finAdeleEval (𝓞 F) F v).comp (adeleFin (𝓞 F) F)
 
 p2m_export "RS27T2" "evalAt"
-theorem evalAt_eq (v : HeightOneSpectrum (𝓞 F)) (x : AdeleRing (𝓞 F) F) : x.2 v = evalAt F v x := rfl
-
 noncomputable def finAdeleOf (x : ∀ v : HeightOneSpectrum (𝓞 F), v.adicCompletion F)
     (hx : ∀ v, x v ∈ v.adicCompletionIntegers F) : FiniteAdeleRing (𝓞 F) F :=
   ⟨x, Filter.Eventually.of_forall hx⟩
-
-theorem finAdeleOf_apply (x : ∀ v : HeightOneSpectrum (𝓞 F), v.adicCompletion F)
-    (hx : ∀ v, x v ∈ v.adicCompletionIntegers F) (v : HeightOneSpectrum (𝓞 F)) :
-    finAdeleOf F x hx v = x v := rfl
 
 theorem diagOne_coe_eq (t : (AdeleRing (𝓞 F) F)ˣ) :
     ((diagOne t : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) = !![(t : AdeleRing (𝓞 F) F), 0; 0, 1] := by

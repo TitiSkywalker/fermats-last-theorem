@@ -241,18 +241,6 @@ def entryAdele (i j : Fin 2) (t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1
     (fun w : HeightOneSpectrum (𝓞 L) => (w.adicCompletionIntegers L : Set (w.adicCompletion L)))
     (cofinite_le_principal_compl S) (entryPrincipal S i j t)
 
-open scoped Classical in
-theorem continuous_entryAdele (i j : Fin 2) : Continuous (entryAdele (K := K) (L := L) S i j) := by
-  refine (RestrictedProduct.continuous_inclusion _).comp ?_
-  refine RestrictedProduct.continuous_rng_of_principal_iff_forall.mpr fun w => ?_
-  show Continuous fun t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1) => entryFun S i j t w
-  by_cases hw : HeightOneSpectrum.under (𝓞 K) w ∈ S
-  · simp only [entryFun, dif_pos hw]
-    exact (continuous_apply _).comp
-      ((semiLocalHomeomorph K L (HeightOneSpectrum.under (𝓞 K) w)).continuous.comp
-        ((continuous_apply _).matrix_elem i j))
-  · simp only [entryFun, dif_neg hw]; exact continuous_const
-
 def sMat (t : (v : S) → Matrix (Fin 2) (Fin 2) (SL K L v.1)) :
     Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 L) L) :=
   Matrix.of fun i j => entryAdele S i j t
@@ -339,19 +327,6 @@ theorem semiLocalComponent_sEmbedFin_of_not_mem (t : SProd K L S) {v : HeightOne
   rw [semiLocalComponent_apply, coe_sEmbedFin, Units.val_one]
   exact h
 
-theorem continuous_sEmbedFin : Continuous (sEmbedFin (K := K) (L := L) S) := by
-  have hval : Continuous fun t : SProd K L S => (sEmbedFin S t).val := by
-    refine continuous_matrix fun i j => ?_
-    show Continuous fun t : SProd K L S => entryAdele S i j (fun v => (t v).val)
-    refine (continuous_entryAdele S i j).comp (continuous_pi fun v => ?_)
-    exact Units.continuous_val.comp (continuous_apply v)
-  refine Units.continuous_iff.mpr ⟨hval, ?_⟩
-  have h : (fun t : SProd K L S => ((sEmbedFin S t)⁻¹).val) =
-      (fun t : SProd K L S => (sEmbedFin S t).val) ∘ fun t => t⁻¹ := by
-    funext t; simp only [Function.comp_apply, map_inv]
-  rw [h]
-  exact hval.comp continuous_inv
-
 theorem matrix_eq_of_arch_fin_eq {M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)}
     (h₁ : (adeleArch (𝓞 L) L).mapMatrix M = (adeleArch (𝓞 L) L).mapMatrix N)
     (h₂ : (adeleFin (𝓞 L) L).mapMatrix M = (adeleFin (𝓞 L) L).mapMatrix N) : M = N := by
@@ -403,24 +378,6 @@ theorem glArch_pairGL (x : Garch L × Gfin L) : glArch (𝓞 L) L (pairGL x) = x
 theorem glFin_pairGL (x : Garch L × Gfin L) : glFin (𝓞 L) L (pairGL x) = x.2 :=
   Matrix.GeneralLinearGroup.ext fun _ _ => rfl
 
-theorem pairGL_glArch_glFin (g : Gad L) : pairGL (glArch (𝓞 L) L g, glFin (𝓞 L) L g) = g :=
-  Matrix.GeneralLinearGroup.ext fun _ _ => rfl
-
-theorem continuous_pairGL : Continuous (pairGL (L := L)) := by
-  have hval : ∀ (φ : Garch L × Gfin L → Garch L × Gfin L), Continuous φ →
-      Continuous fun x => (pairGL (φ x)).val := by
-    intro φ hφ
-    refine continuous_matrix fun i j => ?_
-    show Continuous fun x => (((φ x).1.val i j, (φ x).2.val i j) : AdeleRing (𝓞 L) L)
-    exact ((Units.continuous_val.comp (continuous_fst.comp hφ)).matrix_elem i j).prodMk
-      ((Units.continuous_val.comp (continuous_snd.comp hφ)).matrix_elem i j)
-  refine Units.continuous_iff.mpr ⟨hval id continuous_id, ?_⟩
-  have h : (fun x : Garch L × Gfin L => ((pairGL x)⁻¹).val) =
-      fun x => (pairGL (x⁻¹)).val := by
-    funext x; simp only [map_inv]
-  rw [h]
-  exact hval _ continuous_inv
-
 abbrev bcG : Gt K L ≃ₜ* Gad L := baseChangeGLEquiv K L
 
 abbrev bcH : Ht K L ≃ₜ* Garch L := archIdentGLEquiv K L
@@ -467,26 +424,6 @@ theorem tensorPlace_fromLoc_of_not_mem (x : LocProd K L S) {v : HeightOneSpectru
     tensorPlace K L v (fromLoc S x) = 1 := by
   rw [tensorPlace_eq, bcG_fromLoc, glFin_fromLocL, semiLocalComponent_sEmbedFin_of_not_mem S _ hv]
 
-theorem continuous_fromLoc : Continuous (fromLoc (K := K) (L := L) S) := by
-  have h1 : Continuous (fromLocL (K := K) (L := L) S) :=
-    continuous_pairGL.comp ((bcH (K := K) (L := L)).continuous.prodMap (continuous_sEmbedFin S))
-  exact (bcG (K := K) (L := L)).symm.continuous.comp h1
-
-def toLoc : Gt K L →* LocProd K L S :=
-  MonoidHom.prod (tensorArch K L) (MonoidHom.pi fun v : S => tensorPlace K L v.1)
-
-theorem toLoc_apply_fst (x : Gt K L) : (toLoc S x).1 = tensorArch K L x := rfl
-
-theorem toLoc_apply_snd (x : Gt K L) (v : S) : (toLoc S x).2 v = tensorPlace K L v.1 x := rfl
-
-theorem toLoc_fromLoc (x : LocProd K L S) : toLoc S (fromLoc S x) = x := by
-  refine Prod.ext ?_ (funext fun v => ?_)
-  · rw [toLoc_apply_fst, tensorArch_fromLoc]
-  · rw [toLoc_apply_snd, tensorPlace_fromLoc_of_mem S x v.2]
-
-theorem continuous_toLoc : Continuous (toLoc (K := K) (L := L) S) :=
-  (continuous_tensorArch K L).prodMk (continuous_pi fun v => continuous_tensorPlace K L v.1)
-
 end Embedding
 
 section OpenKernel
@@ -503,14 +440,6 @@ def unitsAway : Subgroup (Gt K L) where
     rw [map_inv]
     exact inv_mem_semiLocalIntegralSet v (hg v hv)
 
-theorem mem_unitsAway_iff (x : Gt K L) :
-    x ∈ unitsAway K L S ↔ ∀ v ∉ S, tensorPlace K L v x ∈ semiLocalIntegralSet K L v :=
-  Iff.rfl
-
-theorem fromLoc_mem_unitsAway (x : LocProd K L S) : fromLoc S x ∈ unitsAway K L S := fun v hv => by
-  rw [tensorPlace_fromLoc_of_not_mem S x hv]
-  exact one_mem_semiLocalIntegralSet K L v
-
 theorem isOpen_unitsAway : IsOpen (unitsAway K L S : Set (Gt K L)) := by
   refine Subgroup.isOpen_of_mem_nhds (unitsAway K L S) (g := 1) ?_
   have h1 : (fun x : Gt K L => glFin (𝓞 L) L (bcG x)) ⁻¹' unitFinSet L ⊆ (unitsAway K L S : Set (Gt K L)) := by
@@ -523,56 +452,6 @@ theorem isOpen_unitsAway : IsOpen (unitsAway K L S : Set (Gt K L)) := by
   show glFin (𝓞 L) L (bcG (K := K) (L := L) 1) ∈ unitFinSet L
   rw [map_one, map_one]
   exact one_mem_unitFinSet L
-
-theorem measurableSet_unitsAway : MeasurableSet (unitsAway K L S : Set (Gt K L)) :=
-  (isOpen_unitsAway S).measurableSet
-
-variable (K L) in
-
-def kerSet : Set (Gt K L) :=
-  {k | tensorArch K L k = 1 ∧ (∀ v ∈ S, tensorPlace K L v k = 1) ∧
-    ∀ v, tensorPlace K L v k ∈ semiLocalIntegralSet K L v}
-
-theorem kerSet_subset_preimage :
-    kerSet K L S ⊆ (bcG (K := K) (L := L)) ⁻¹' (pairGL '' (({1} : Set (Garch L)) ×ˢ unitFinSet L)) := by
-  intro k hk
-  obtain ⟨h1, -, h3⟩ := hk
-  refine ⟨(glArch (𝓞 L) L (bcG k), glFin (𝓞 L) L (bcG k)), ⟨?_, ?_⟩, pairGL_glArch_glFin _⟩
-  · show glArch (𝓞 L) L (bcG k) ∈ ({1} : Set (Garch L))
-    rw [glArch_bcG, h1, map_one]
-    exact Set.mem_singleton 1
-  · show glFin (𝓞 L) L (bcG k) ∈ unitFinSet L
-    refine (forall_semiLocalComponent_mem_iff (K := K) _).1 fun v => ?_
-    rw [← tensorPlace_eq]
-    exact h3 v
-
-theorem isClosed_kerSet : IsClosed (kerSet K L S) := by
-  have h1 : IsClosed {k : Gt K L | tensorArch K L k = 1} :=
-    isClosed_eq (continuous_tensorArch K L) continuous_const
-  have h2 : IsClosed {k : Gt K L | ∀ v ∈ S, tensorPlace K L v k = 1} := by
-    have : {k : Gt K L | ∀ v ∈ S, tensorPlace K L v k = 1} = ⋂ v ∈ S, {k | tensorPlace K L v k = 1} := by
-      ext k; simp only [Set.mem_setOf_eq, Set.mem_iInter]
-    rw [this]
-    exact isClosed_biInter fun v _ => isClosed_eq (continuous_tensorPlace K L v) continuous_const
-  have h3 : IsClosed {k : Gt K L | ∀ v, tensorPlace K L v k ∈ semiLocalIntegralSet K L v} := by
-    have : {k : Gt K L | ∀ v, tensorPlace K L v k ∈ semiLocalIntegralSet K L v} =
-        ⋂ v, tensorPlace K L v ⁻¹' semiLocalIntegralSet K L v := by
-      ext k; simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
-    rw [this]
-    exact isClosed_iInter fun v =>
-      (isCompact_semiLocalIntegralSet K L v).isClosed.preimage (continuous_tensorPlace K L v)
-  have hK : kerSet K L S =
-      ({k : Gt K L | tensorArch K L k = 1} ∩ {k : Gt K L | ∀ v ∈ S, tensorPlace K L v k = 1}) ∩
-      {k : Gt K L | ∀ v, tensorPlace K L v k ∈ semiLocalIntegralSet K L v} := by
-    ext k; simp only [kerSet, Set.mem_inter_iff, Set.mem_setOf_eq, and_assoc]
-  rw [hK]
-  exact (h1.inter h2).inter h3
-
-theorem isCompact_kerSet : IsCompact (kerSet K L S) := by
-  have hc : IsCompact (pairGL '' (({1} : Set (Garch L)) ×ˢ unitFinSet L)) :=
-    (isCompact_singleton.prod (isCompact_unitFinSet L)).image continuous_pairGL
-  exact ((bcG (K := K) (L := L)).toHomeomorph.isCompact_preimage.2 hc).of_isClosed_subset
-    (isClosed_kerSet S) (kerSet_subset_preimage S)
 
 end OpenKernel
 

@@ -83,29 +83,6 @@ private theorem card_eq_card_range_mul_card_ker (f : A →+ A) :
 
 end Lagrange
 
-theorem tateCard₀_eq_tateCard₁_of_finite [Finite A] : P.tateCard₀ = P.tateCard₁ := by
-  haveI : Nonempty P.derive.range := ⟨0⟩
-  haveI : Nonempty P.norm.range := ⟨0⟩
-  have hDr : 0 < Nat.card P.derive.range := Nat.card_pos
-  have hNr : 0 < Nat.card P.norm.range := Nat.card_pos
-
-  have key : Nat.card P.derive.range * Nat.card P.norm.range * P.tateCard₀ =
-      Nat.card P.derive.range * Nat.card P.norm.range * P.tateCard₁ := by
-    calc Nat.card P.derive.range * Nat.card P.norm.range * P.tateCard₀
-        = Nat.card P.derive.range * (P.tateCard₀ * Nat.card P.norm.range) := by ring
-      _ = Nat.card P.derive.range * Nat.card P.derive.ker := by rw [← P.card_ker_derive_eq]
-      _ = Nat.card A := (card_eq_card_range_mul_card_ker P.derive).symm
-      _ = Nat.card P.norm.range * Nat.card P.norm.ker :=
-          card_eq_card_range_mul_card_ker P.norm
-      _ = Nat.card P.norm.range * (P.tateCard₁ * Nat.card P.derive.range) := by
-          rw [← P.card_ker_norm_eq]
-      _ = Nat.card P.derive.range * Nat.card P.norm.range * P.tateCard₁ := by ring
-  exact Nat.eq_of_mul_eq_mul_left (Nat.mul_pos hDr hNr) key
-
-theorem tateCard₁_ne_zero_of_finite [Finite A] : P.tateCard₁ ≠ 0 := by
-  rw [tateCard₁]
-  exact Nat.card_ne_zero.mpr ⟨⟨QuotientAddGroup.mk 0⟩, inferInstance⟩
-
 section Cyclic
 
 variable (σ : AddAut A) (n : ℕ)
@@ -157,113 +134,6 @@ section Gates
 
 open HerbrandPair
 
-noncomputable def intTrivialPair : HerbrandPair ℤ :=
-  ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)
-
-theorem intTrivialPair_norm_apply (a : ℤ) : intTrivialPair.norm a = 2 * a := by
-  show (ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)).norm a = 2 * a
-  rw [ofAddAut_norm_apply]
-  simp [two_mul]
-
-theorem intTrivialPair_derive_apply (a : ℤ) : intTrivialPair.derive a = 0 := by
-  show (ofAddAut (1 : AddAut ℤ) 2 (one_pow 2)).derive a = 0
-  rw [ofAddAut_derive_apply]
-  simp
-
-theorem tateCard₁_intTrivialPair : intTrivialPair.tateCard₁ = 1 := by
-  rw [tateCard₁, Nat.card_eq_one_iff_exists]
-  have hker : ∀ x : intTrivialPair.norm.ker, x = 0 := by
-    rintro ⟨x, hx⟩
-    rw [AddMonoidHom.mem_ker, intTrivialPair_norm_apply] at hx
-    have : x = 0 := by omega
-    exact Subtype.ext this
-  exact ⟨QuotientAddGroup.mk 0, fun y =>
-    QuotientAddGroup.induction_on y fun x => congrArg QuotientAddGroup.mk (hker x)⟩
-
-theorem tateCard₀_intTrivialPair_ne_one : intTrivialPair.tateCard₀ ≠ 1 := by
-  intro h
-  rw [tateCard₀, Nat.card_eq_one_iff_exists] at h
-  obtain ⟨c, hc⟩ := h
-
-  have h0 : (0 : ℤ) ∈ intTrivialPair.derive.ker := zero_mem _
-  have h1 : (1 : ℤ) ∈ intTrivialPair.derive.ker := by
-    rw [AddMonoidHom.mem_ker, intTrivialPair_derive_apply]
-  have heq : (QuotientAddGroup.mk (⟨0, h0⟩ : intTrivialPair.derive.ker) :
-      intTrivialPair.derive.ker ⧸ intTrivialPair.norm.range.addSubgroupOf
-        intTrivialPair.derive.ker) = QuotientAddGroup.mk ⟨1, h1⟩ :=
-    (hc _).trans (hc _).symm
-  have hmem := QuotientAddGroup.eq.mp heq
-  rw [AddSubgroup.mem_addSubgroupOf] at hmem
-  obtain ⟨a, ha⟩ := hmem
-  rw [intTrivialPair_norm_apply] at ha
-  have hval : ((-(⟨0, h0⟩ : intTrivialPair.derive.ker) + ⟨1, h1⟩ :
-      intTrivialPair.derive.ker) : ℤ) = 1 := by
-    simp
-  rw [hval] at ha
-  omega
-
-theorem tateCard₀_ne_tateCard₁_int :
-    intTrivialPair.tateCard₀ ≠ intTrivialPair.tateCard₁ := by
-  rw [tateCard₁_intTrivialPair]
-  exact tateCard₀_intTrivialPair_ne_one
-
-noncomputable def zmodTwoPair : HerbrandPair (ZMod 2) :=
-  ofAddAut (1 : AddAut (ZMod 2)) 2 (one_pow 2)
-
-theorem zmodTwoPair_norm_apply (a : ZMod 2) : zmodTwoPair.norm a = 0 := by
-  show (ofAddAut (1 : AddAut (ZMod 2)) 2 (one_pow 2)).norm a = 0
-  rw [ofAddAut_norm_apply]
-  have h2 : (2 : ZMod 2) = 0 := by decide
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, one_pow, AddAut.one_apply',
-    zero_add]
-  rw [← two_mul, h2, zero_mul]
-
-theorem zmodTwoPair_derive_apply (a : ZMod 2) : zmodTwoPair.derive a = 0 := by
-  show (ofAddAut (1 : AddAut (ZMod 2)) 2 (one_pow 2)).derive a = 0
-  rw [ofAddAut_derive_apply]
-  simp
-
-theorem herbrandPair_zmod_two_fires :
-    zmodTwoPair.tateCard₀ = zmodTwoPair.tateCard₁ ∧ zmodTwoPair.tateCard₁ ≠ 1 := by
-  refine ⟨zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite, ?_⟩
-  intro h
-  rw [tateCard₁, Nat.card_eq_one_iff_exists] at h
-  obtain ⟨c, hc⟩ := h
-
-  have h0 : (0 : ZMod 2) ∈ zmodTwoPair.norm.ker := zero_mem _
-  have h1 : (1 : ZMod 2) ∈ zmodTwoPair.norm.ker := by
-    rw [AddMonoidHom.mem_ker, zmodTwoPair_norm_apply]
-  have heq : (QuotientAddGroup.mk (⟨0, h0⟩ : zmodTwoPair.norm.ker) :
-      zmodTwoPair.norm.ker ⧸ zmodTwoPair.derive.range.addSubgroupOf
-        zmodTwoPair.norm.ker) = QuotientAddGroup.mk ⟨1, h1⟩ :=
-    (hc _).trans (hc _).symm
-  have hmem := QuotientAddGroup.eq.mp heq
-  rw [AddSubgroup.mem_addSubgroupOf] at hmem
-  obtain ⟨a, ha⟩ := hmem
-  rw [zmodTwoPair_derive_apply] at ha
-  have hval : ((-(⟨0, h0⟩ : zmodTwoPair.norm.ker) + ⟨1, h1⟩ :
-      zmodTwoPair.norm.ker) : ZMod 2) = 1 := by
-    simp
-  rw [hval] at ha
-  exact one_ne_zero ha.symm
-
-def negAddAut (B : Type*) [AddCommGroup B] : AddAut B where
-  toFun := Neg.neg
-  invFun := Neg.neg
-  left_inv := neg_neg
-  right_inv := neg_neg
-  map_add' := neg_add
-
-theorem negAddAut_sq (B : Type*) [AddCommGroup B] : (negAddAut B) ^ 2 = 1 := by
-  ext x
-  show (negAddAut B) ((negAddAut B) x) = x
-  exact neg_neg x
-
-theorem derive_ofAddAut_negAddAut_ne_zero :
-    (ofAddAut (negAddAut (ZMod 4)) 2 (negAddAut_sq _)).derive 1 ≠ 0 := by
-  rw [ofAddAut_derive_apply]
-  decide
-
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair"
 
@@ -283,37 +153,9 @@ p2m_open "M4aLocalCFT"
 
 section ExactCycle
 
-theorem nat_card_eq_card_range_mul_card_ker {G H : Type*} [AddCommGroup G] [AddCommGroup H]
-    (f : G →+ H) : Nat.card G = Nat.card f.range * Nat.card f.ker := by
-  rw [AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup f.ker]
-  congr 1
-  exact Nat.card_congr (QuotientAddGroup.quotientKerEquivRange f).toEquiv
-
 variable {G₀ G₁ G₂ G₃ G₄ G₅ : Type*}
   [AddCommGroup G₀] [AddCommGroup G₁] [AddCommGroup G₂]
   [AddCommGroup G₃] [AddCommGroup G₄] [AddCommGroup G₅]
-
-theorem card_mul_eq_of_exactCycle
-    (f₀ : G₀ →+ G₁) (f₁ : G₁ →+ G₂) (f₂ : G₂ →+ G₃)
-    (f₃ : G₃ →+ G₄) (f₄ : G₄ →+ G₅) (f₅ : G₅ →+ G₀)
-    (h₀ : f₀.range = f₁.ker) (h₁ : f₁.range = f₂.ker) (h₂ : f₂.range = f₃.ker)
-    (h₃ : f₃.range = f₄.ker) (h₄ : f₄.range = f₅.ker) (h₅ : f₅.range = f₀.ker) :
-    Nat.card G₀ * Nat.card G₂ * Nat.card G₄ =
-      Nat.card G₁ * Nat.card G₃ * Nat.card G₅ := by
-  have e₀ : Nat.card G₀ = Nat.card f₀.range * Nat.card f₅.range := by
-    rw [nat_card_eq_card_range_mul_card_ker f₀, ← h₅]
-  have e₁ : Nat.card G₁ = Nat.card f₁.range * Nat.card f₀.range := by
-    rw [nat_card_eq_card_range_mul_card_ker f₁, ← h₀]
-  have e₂ : Nat.card G₂ = Nat.card f₂.range * Nat.card f₁.range := by
-    rw [nat_card_eq_card_range_mul_card_ker f₂, ← h₁]
-  have e₃ : Nat.card G₃ = Nat.card f₃.range * Nat.card f₂.range := by
-    rw [nat_card_eq_card_range_mul_card_ker f₃, ← h₂]
-  have e₄ : Nat.card G₄ = Nat.card f₄.range * Nat.card f₃.range := by
-    rw [nat_card_eq_card_range_mul_card_ker f₄, ← h₃]
-  have e₅ : Nat.card G₅ = Nat.card f₅.range * Nat.card f₄.range := by
-    rw [nat_card_eq_card_range_mul_card_ker f₅, ← h₄]
-  rw [e₀, e₁, e₂, e₃, e₄, e₅]
-  ring
 
 end ExactCycle
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT"
@@ -393,12 +235,6 @@ private theorem ker_prodTateCompare :
     · exact ⟨a, ha⟩
     · exact ⟨b, hb⟩
 
-theorem tateCard₀_prod : (P.prod Q).tateCard₀ = P.tateCard₀ * Q.tateCard₀ := by
-  rw [tateCard₀, tateCard₀, tateCard₀, ← Nat.card_prod, ← ker_prodTateCompare]
-  exact Nat.card_congr
-    (QuotientAddGroup.quotientKerEquivOfSurjective _
-      (prodTateCompare_surjective P Q)).symm.toEquiv |>.symm
-
 @[simps derive norm]
 noncomputable def swap (P : HerbrandPair A) : HerbrandPair A where
   derive := P.norm
@@ -411,12 +247,6 @@ noncomputable def swap (P : HerbrandPair A) : HerbrandPair A where
 @[scoped simp] theorem tateCard₁_swap : P.swap.tateCard₁ = P.tateCard₀ := rfl
 
 @[scoped simp] theorem swap_swap : P.swap.swap = P := rfl
-
-theorem swap_prod : (P.prod Q).swap = P.swap.prod Q.swap := rfl
-
-theorem tateCard₁_prod : (P.prod Q).tateCard₁ = P.tateCard₁ * Q.tateCard₁ := by
-  have := tateCard₀_prod P.swap Q.swap
-  rwa [← swap_prod, tateCard₀_swap, tateCard₀_swap, tateCard₀_swap] at this
 
 end HerbrandPair
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT"
@@ -620,17 +450,6 @@ noncomputable def connecting :
       QuotientAddGroup.mk ⟨T.connectingAux c, T.connectingAux_mem c⟩ :=
   rfl
 
-theorem connecting_mk_eq_of_rel {c : T.R.derive.ker} {a : A} (ha : a ∈ T.P.norm.ker)
-    (hrel : T.ConnectingRel c.1 a) :
-    T.connecting (QuotientAddGroup.mk c) = QuotientAddGroup.mk ⟨a, ha⟩ := by
-  rw [connecting_mk, tate₁_mk_eq_mk]
-  exact T.connectingRel_sub_mem (T.connectingAux_rel c) hrel
-
-theorem π_ι (a : A) : T.π (T.ι a) = 0 := by
-  have h : T.ι a ∈ T.ι.range := ⟨a, rfl⟩
-  rw [T.exact] at h
-  exact h
-
 private theorem tateQuot_mk_eq_mk {α : Type*} [AddCommGroup α] {K S : AddSubgroup α}
     (x y : K) :
     (QuotientAddGroup.mk x : K ⧸ S.addSubgroupOf K) = QuotientAddGroup.mk y ↔
@@ -649,173 +468,10 @@ private theorem tateQuot_mk_eq_zero {α : Type*} [AddCommGroup α] {K S : AddSub
     (QuotientAddGroup.mk x : K ⧸ S.addSubgroupOf K) = 0 ↔ (x : α) ∈ S := by
   rw [QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
 
-theorem exact_at_middle : T.inducedι.range = T.inducedπ.ker := by
-  refine le_antisymm ?_ ?_
-  · rintro x ⟨y, rfl⟩
-    refine QuotientAddGroup.induction_on y fun a => ?_
-    rw [AddMonoidHom.mem_ker, inducedι_mk, inducedπ_mk, tateQuot_mk_eq_zero]
-    show T.π (T.ι a.1) ∈ T.R.norm.range
-    rw [T.π_ι]
-    exact zero_mem _
-  · intro x hx
-    revert hx
-    refine QuotientAddGroup.induction_on x fun b => ?_
-    intro hb
-    rw [AddMonoidHom.mem_ker, inducedπ_mk, tateQuot_mk_eq_zero] at hb
-    obtain ⟨c, hc⟩ := hb
-    obtain ⟨b', rfl⟩ := T.π_surjective c
-    have hsub : T.π (b.1 - T.Q.norm b') = 0 := by
-      rw [map_sub, ← T.norm_π, hc]
-      show T.π b.1 - (T.πKer b).1 = 0
-      rw [πKer_coe, sub_self]
-    obtain ⟨a, ha⟩ := T.exists_of_π_eq_zero hsub
-    have haker : a ∈ T.P.derive.ker := by
-      rw [AddMonoidHom.mem_ker]
-      apply T.ι_injective
-      rw [← T.derive_ι, ha, map_zero, map_sub, T.Q.derive_norm,
-        AddMonoidHom.mem_ker.mp b.2, sub_zero]
-    refine ⟨QuotientAddGroup.mk ⟨a, haker⟩, ?_⟩
-    rw [inducedι_mk, tateQuot_mk_eq_mk]
-    show T.ι a - b.1 ∈ T.Q.norm.range
-    rw [ha]
-    refine ⟨-b', ?_⟩
-    rw [map_neg]
-    abel
-
-theorem exact_at_quot : T.inducedπ.range = T.connecting.ker := by
-  refine le_antisymm ?_ ?_
-  · rintro x ⟨y, rfl⟩
-    refine QuotientAddGroup.induction_on y fun b => ?_
-    rw [AddMonoidHom.mem_ker, inducedπ_mk]
-    have hrel : T.ConnectingRel (T.πKer b).1 0 :=
-      ⟨b.1, rfl, by rw [map_zero, AddMonoidHom.mem_ker.mp b.2]⟩
-    rw [T.connecting_mk_eq_of_rel T.P.norm.ker.zero_mem hrel]
-    exact (tateQuot_mk_eq_zero _).mpr (zero_mem _)
-  · intro x hx
-    revert hx
-    refine QuotientAddGroup.induction_on x fun c => ?_
-    intro hc
-    rw [AddMonoidHom.mem_ker, connecting_mk, tateQuot_mk_eq_zero] at hc
-    obtain ⟨x', hx'⟩ := hc
-    replace hx' : T.P.derive x' = T.connectingAux c := hx'
-    obtain ⟨b, hb, hab⟩ := T.connectingAux_rel c
-    have hbker : b - T.ι x' ∈ T.Q.derive.ker := by
-      rw [AddMonoidHom.mem_ker, map_sub, ← hab, T.derive_ι, hx', sub_self]
-    refine ⟨QuotientAddGroup.mk ⟨b - T.ι x', hbker⟩, ?_⟩
-    rw [inducedπ_mk, tateQuot_mk_eq_mk]
-    show T.π (b - T.ι x') - c.1 ∈ T.R.norm.range
-    rw [map_sub, T.π_ι, sub_zero, hb, sub_self]
-    exact zero_mem _
-
-theorem exact_at_sub : T.connecting.range = T.swap.inducedι.ker := by
-  refine le_antisymm ?_ ?_
-  · rintro x ⟨y, rfl⟩
-    refine QuotientAddGroup.induction_on y fun c => ?_
-    obtain ⟨b, hb, hab⟩ := T.connectingAux_rel c
-    show T.swap.inducedι (T.connecting (QuotientAddGroup.mk c)) = 0
-    rw [connecting_mk]
-    show (QuotientAddGroup.mk (T.swap.ιKer ⟨T.connectingAux c, T.connectingAux_mem c⟩) :
-      T.swap.Q.derive.ker ⧸ T.swap.Q.norm.range.addSubgroupOf T.swap.Q.derive.ker) = 0
-    rw [tateQuot_mk_eq_zero]
-    show T.ι (T.connectingAux c) ∈ T.Q.derive.range
-    exact ⟨b, hab.symm⟩
-  · intro x hx
-    revert hx
-    refine QuotientAddGroup.induction_on x fun a => ?_
-    intro ha
-    have ha' : T.ι a.1 ∈ T.Q.derive.range := by
-      have h1 : (QuotientAddGroup.mk (T.swap.ιKer a) :
-          T.swap.Q.derive.ker ⧸ T.swap.Q.norm.range.addSubgroupOf T.swap.Q.derive.ker) = 0 :=
-        ha
-      rw [tateQuot_mk_eq_zero] at h1
-      exact h1
-    obtain ⟨b, hb⟩ := ha'
-    have hπb : T.π b ∈ T.R.derive.ker := by
-      rw [AddMonoidHom.mem_ker, T.derive_π, hb]
-      show T.π (T.ι a.1) = 0
-      exact T.π_ι a.1
-    refine ⟨QuotientAddGroup.mk ⟨T.π b, hπb⟩, ?_⟩
-    exact T.connecting_mk_eq_of_rel a.2 ⟨b, rfl, hb.symm⟩
-
-theorem tateCard_mul :
-    T.P.tateCard₀ * T.R.tateCard₀ * T.Q.tateCard₁ =
-      T.Q.tateCard₀ * T.P.tateCard₁ * T.R.tateCard₁ :=
-  card_mul_eq_of_exactCycle
-    T.inducedι T.inducedπ T.connecting T.swap.inducedι T.swap.inducedπ T.swap.connecting
-    T.exact_at_middle T.exact_at_quot T.exact_at_sub
-    T.swap.exact_at_middle T.swap.exact_at_quot T.swap.exact_at_sub
-
-theorem tateCard_mul_of_finite_quot [Finite C] :
-    T.P.tateCard₀ * T.Q.tateCard₁ = T.Q.tateCard₀ * T.P.tateCard₁ := by
-  have key := T.tateCard_mul
-  rw [T.R.tateCard₀_eq_tateCard₁_of_finite] at key
-  have hR : T.R.tateCard₁ ≠ 0 := T.R.tateCard₁_ne_zero_of_finite
-  refine Nat.eq_of_mul_eq_mul_right (Nat.pos_of_ne_zero hR) ?_
-  calc T.P.tateCard₀ * T.Q.tateCard₁ * T.R.tateCard₁
-      = T.P.tateCard₀ * T.R.tateCard₁ * T.Q.tateCard₁ := by ring
-    _ = T.Q.tateCard₀ * T.P.tateCard₁ * T.R.tateCard₁ := key
-
 end HerbrandTriple
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple"
 
 section Gates
-
-theorem exactCycle_conclusion_refutable :
-    ¬ (Nat.card (ZMod 2) * Nat.card (ZMod 1) * Nat.card (ZMod 1) =
-       Nat.card (ZMod 1) * Nat.card (ZMod 1) * Nat.card (ZMod 1)) := by
-  simp [Nat.card_eq_fintype_card]
-
-open HerbrandPair in
-
-noncomputable def prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
-    (P : HerbrandPair A) (R : HerbrandPair C) : HerbrandTriple A (A × C) C where
-  P := P
-  Q := P.prod R
-  R := R
-  ι := AddMonoidHom.inl A C
-  π := AddMonoidHom.snd A C
-  ι_injective a b h := by simpa using congrArg Prod.fst h
-  π_surjective c := ⟨(0, c), rfl⟩
-  exact := by
-    ext x
-    simp only [AddMonoidHom.mem_range, AddMonoidHom.mem_ker, AddMonoidHom.inl_apply,
-      AddMonoidHom.coe_snd, Prod.ext_iff]
-    constructor
-    · rintro ⟨a, _, hc⟩
-      exact hc.symm
-    · intro h
-      exact ⟨x.1, rfl, h.symm⟩
-  derive_ι a := by
-    show (P.derive a, R.derive 0) = (P.derive a, 0)
-    rw [map_zero]
-  norm_ι a := by
-    show (P.norm a, R.norm 0) = (P.norm a, 0)
-    rw [map_zero]
-  derive_π _ := rfl
-  norm_π _ := rfl
-
-open HerbrandPair in
-
-theorem tateCard_mul_fires_at_prodTriple {A C : Type*} [AddCommGroup A] [AddCommGroup C]
-    (P : HerbrandPair A) (R : HerbrandPair C) :
-    (prodTriple P R).P.tateCard₀ * (prodTriple P R).R.tateCard₀ *
-        (prodTriple P R).Q.tateCard₁ =
-      (prodTriple P R).Q.tateCard₀ * (prodTriple P R).P.tateCard₁ *
-        (prodTriple P R).R.tateCard₁ :=
-  (prodTriple P R).tateCard_mul
-
-open HerbrandPair in
-
-theorem tateCard_mul_prodTriple_disjoint_route {A C : Type*} [AddCommGroup A]
-    [AddCommGroup C] (P : HerbrandPair A) (R : HerbrandPair C) :
-    (prodTriple P R).P.tateCard₀ * (prodTriple P R).R.tateCard₀ *
-        (prodTriple P R).Q.tateCard₁ =
-      (prodTriple P R).Q.tateCard₀ * (prodTriple P R).P.tateCard₁ *
-        (prodTriple P R).R.tateCard₁ := by
-  show P.tateCard₀ * R.tateCard₀ * (P.prod R).tateCard₁ =
-    (P.prod R).tateCard₀ * P.tateCard₁ * R.tateCard₁
-  rw [tateCard₀_prod, tateCard₁_prod]
-  ring
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple"
@@ -850,20 +506,6 @@ theorem intCyclicPair_norm_apply (n : ℕ) (a : ℤ) :
   rw [HerbrandPair.ofAddAut_norm_apply]
   simp [Finset.sum_const, Finset.card_range]
 
-theorem tateCard₁_intCyclicPair {n : ℕ} (hn : n ≠ 0) :
-    (intCyclicPair n).tateCard₁ = 1 := by
-  rw [HerbrandPair.tateCard₁, Nat.card_eq_one_iff_exists]
-  have hker : ∀ x : (intCyclicPair n).norm.ker, x = 0 := by
-    rintro ⟨x, hx⟩
-    rw [AddMonoidHom.mem_ker, intCyclicPair_norm_apply] at hx
-    have hnz : (n : ℤ) ≠ 0 := Int.natCast_ne_zero.mpr hn
-    exact Subtype.ext (by
-      rcases mul_eq_zero.mp hx with h | h
-      · exact absurd h hnz
-      · exact h)
-  exact ⟨QuotientAddGroup.mk 0, fun y =>
-    QuotientAddGroup.induction_on y fun x => congrArg QuotientAddGroup.mk (hker x)⟩
-
 private noncomputable def reduceModN (n : ℕ) :
     (intCyclicPair n).derive.ker →+ ZMod n :=
   (Int.castAddHom (ZMod n)).comp (intCyclicPair n).derive.ker.subtype
@@ -890,108 +532,9 @@ private theorem reduceModN_ker (n : ℕ) (_hn : n ≠ 0) :
     rw [intCyclicPair_norm_apply] at ha
     exact ⟨a, ha.symm⟩
 
-theorem tateCard₀_intCyclicPair {n : ℕ} (hn : n ≠ 0) :
-    (intCyclicPair n).tateCard₀ = n := by
-  rw [HerbrandPair.tateCard₀, ← reduceModN_ker n hn]
-  rw [Nat.card_congr
-    (QuotientAddGroup.quotientKerEquivOfSurjective _ (reduceModN_surjective n)).toEquiv]
-  exact Nat.card_zmod n
-
-theorem tateCard₀_intCyclicPair_two : (intCyclicPair 2).tateCard₀ = 2 :=
-  tateCard₀_intCyclicPair (by norm_num)
-
-def IsCohTrivial {A : Type*} [AddCommGroup A] (P : HerbrandPair A) : Prop :=
-  P.tateCard₀ = 1 ∧ P.tateCard₁ = 1
-
-theorem IsCohTrivial.tateCard_eq {A : Type*} [AddCommGroup A] {P : HerbrandPair A}
-    (h : IsCohTrivial P) : P.tateCard₀ = P.tateCard₁ ∧ P.tateCard₁ ≠ 0 :=
-  ⟨h.1.trans h.2.symm, h.2 ▸ one_ne_zero⟩
-
-theorem herbrandTrivial_of_finite {A : Type*} [AddCommGroup A] (P : HerbrandPair A)
-    [Finite A] : P.tateCard₀ = P.tateCard₁ ∧ P.tateCard₁ ≠ 0 :=
-  ⟨P.tateCard₀_eq_tateCard₁_of_finite, P.tateCard₁_ne_zero_of_finite⟩
-
-open HerbrandTriple in
-
-theorem tateCard₀_eq_mul_of_unit_sub {A B C : Type*} [AddCommGroup A] [AddCommGroup B]
-    [AddCommGroup C] (T : HerbrandTriple A B C) {n : ℕ}
-    (hR₀ : T.R.tateCard₀ = n) (hR₁ : T.R.tateCard₁ = 1)
-    (hP : T.P.tateCard₀ = T.P.tateCard₁) (hPne : T.P.tateCard₁ ≠ 0) :
-    T.Q.tateCard₀ = n * T.Q.tateCard₁ := by
-  have key := T.tateCard_mul
-  rw [hR₀, hR₁, hP, mul_one] at key
-
-  refine Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hPne) ?_
-  calc T.P.tateCard₁ * T.Q.tateCard₀ = T.Q.tateCard₀ * T.P.tateCard₁ := by ring
-    _ = T.P.tateCard₁ * T.R.tateCard₀ * T.Q.tateCard₁ := by rw [hR₀]; exact key.symm
-    _ = T.P.tateCard₁ * (T.R.tateCard₀ * T.Q.tateCard₁) := by ring
-    _ = T.P.tateCard₁ * (n * T.Q.tateCard₁) := by rw [hR₀]
-
-open HerbrandTriple in
-
-theorem tateCard₀_eq_mul_of_int_quotient {A B : Type*} [AddCommGroup A] [AddCommGroup B]
-    (T : HerbrandTriple A B ℤ) {n : ℕ} (hn : n ≠ 0) (hR : T.R = intCyclicPair n)
-    (hP : T.P.tateCard₀ = T.P.tateCard₁) (hPne : T.P.tateCard₁ ≠ 0) :
-    T.Q.tateCard₀ = n * T.Q.tateCard₁ :=
-  tateCard₀_eq_mul_of_unit_sub T (by rw [hR]; exact tateCard₀_intCyclicPair hn)
-    (by rw [hR]; exact tateCard₁_intCyclicPair hn) hP hPne
-
 section Gates
 
 open HerbrandPair HerbrandTriple
-
-theorem valuationSequence_fires :
-    (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₀
-      = 3 * (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₁ :=
-  tateCard₀_eq_mul_of_unit_sub (prodTriple zmodTwoPair (intCyclicPair 3))
-    (tateCard₀_intCyclicPair (by norm_num)) (tateCard₁_intCyclicPair (by norm_num))
-    zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite
-    zmodTwoPair.tateCard₁_ne_zero_of_finite
-
-theorem valuationSequence_disjoint_route :
-    (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₀
-      = 3 * (prodTriple zmodTwoPair (intCyclicPair 3)).Q.tateCard₁ := by
-  show (zmodTwoPair.prod (intCyclicPair 3)).tateCard₀
-      = 3 * (zmodTwoPair.prod (intCyclicPair 3)).tateCard₁
-  rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
-    tateCard₀_intCyclicPair (n := 3) (by norm_num),
-    tateCard₁_intCyclicPair (n := 3) (by norm_num),
-    zmodTwoPair.tateCard₀_eq_tateCard₁_of_finite]
-  ring
-
-theorem valuationSequence_sub_load_bearing :
-    (prodTriple (intCyclicPair 2) (intCyclicPair 3)).Q.tateCard₀
-      ≠ 3 * (prodTriple (intCyclicPair 2) (intCyclicPair 3)).Q.tateCard₁ := by
-  show (HerbrandPair.prod (intCyclicPair 2) (intCyclicPair 3)).tateCard₀
-      ≠ 3 * (HerbrandPair.prod (intCyclicPair 2) (intCyclicPair 3)).tateCard₁
-  rw [HerbrandPair.tateCard₀_prod, HerbrandPair.tateCard₁_prod,
-    tateCard₀_intCyclicPair (n := 2) (by norm_num),
-    tateCard₀_intCyclicPair (n := 3) (by norm_num),
-    tateCard₁_intCyclicPair (n := 2) (by norm_num),
-    tateCard₁_intCyclicPair (n := 3) (by norm_num)]
-  decide
-
-theorem tateCard₁_intCyclicPair_zero_ne_one : (intCyclicPair 0).tateCard₁ ≠ 1 := by
-  intro h
-  rw [HerbrandPair.tateCard₁, Nat.card_eq_one_iff_exists] at h
-  obtain ⟨c, hc⟩ := h
-
-  have h0 : (0 : ℤ) ∈ (intCyclicPair 0).norm.ker := zero_mem _
-  have h1 : (1 : ℤ) ∈ (intCyclicPair 0).norm.ker := by
-    rw [AddMonoidHom.mem_ker, intCyclicPair_norm_apply]; simp
-  have heq : (QuotientAddGroup.mk (⟨0, h0⟩ : (intCyclicPair 0).norm.ker) :
-      (intCyclicPair 0).norm.ker ⧸ (intCyclicPair 0).derive.range.addSubgroupOf
-        (intCyclicPair 0).norm.ker) = QuotientAddGroup.mk ⟨1, h1⟩ :=
-    (hc _).trans (hc _).symm
-  have hmem := QuotientAddGroup.eq.mp heq
-  rw [AddSubgroup.mem_addSubgroupOf] at hmem
-  obtain ⟨a, ha⟩ := hmem
-  rw [intCyclicPair_derive_apply] at ha
-  have hval : ((-(⟨0, h0⟩ : (intCyclicPair 0).norm.ker) + ⟨1, h1⟩ :
-      (intCyclicPair 0).norm.ker) : ℤ) = 1 := by
-    simp
-  rw [hval] at ha
-  omega
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple"
@@ -1092,53 +635,9 @@ noncomputable def valuationTriple (hord : ∀ b, ord (σ b) = ord b)
     (hsurj : Function.Surjective ord) :
     (valuationTriple σ n ord hσ hord hsurj).P = unitsPair σ n ord hσ hord := rfl
 
-theorem mem_unitsKer_iff (b : B) : b ∈ ord.ker ↔ ord b = 0 :=
-  AddMonoidHom.mem_ker
-
-theorem tateCard₀_valuationTriple (hord : ∀ b, ord (σ b) = ord b)
-    (hsurj : Function.Surjective ord) (hn : n ≠ 0)
-    (hP : (unitsPair σ n ord hσ hord).tateCard₀ = (unitsPair σ n ord hσ hord).tateCard₁)
-    (hPne : (unitsPair σ n ord hσ hord).tateCard₁ ≠ 0) :
-    (ofAddAut σ n hσ).tateCard₀ = n * (ofAddAut σ n hσ).tateCard₁ :=
-  tateCard₀_eq_mul_of_int_quotient (valuationTriple σ n ord hσ hord hsurj) hn rfl hP hPne
-
 section Gates
 
-def gateAut : AddAut (ZMod 4 × ℤ) where
-  toFun p := (-p.1, p.2)
-  invFun p := (-p.1, p.2)
-  left_inv p := by
-    show (- -p.1, p.2) = p
-    rw [neg_neg]
-  right_inv p := by
-    show (- -p.1, p.2) = p
-    rw [neg_neg]
-  map_add' p q := by
-    show (-(p.1 + q.1), p.2 + q.2) = (-p.1 + -q.1, p.2 + q.2)
-    rw [neg_add]
-
-theorem gateAut_apply (p : ZMod 4 × ℤ) : gateAut p = (-p.1, p.2) := rfl
-
-theorem gateAut_sq : gateAut ^ 2 = 1 := by
-  rw [sq]
-  refine AddEquiv.ext fun p => ?_
-  rw [AddAut.mul_apply', AddAut.one_apply']
-  simp only [gateAut_apply, neg_neg]
-
 def gateOrd : ZMod 4 × ℤ →+ ℤ := AddMonoidHom.snd (ZMod 4) ℤ
-
-theorem gateOrd_gateAut (p : ZMod 4 × ℤ) : gateOrd (gateAut p) = gateOrd p := rfl
-
-theorem gateOrd_surjective : Function.Surjective gateOrd := fun z => ⟨(0, z), rfl⟩
-
-theorem gateAut_ne_one : gateAut ≠ 1 := by
-  intro h
-  have h1 : (-(1 : ZMod 4), (0 : ℤ)) = ((1 : ZMod 4), (0 : ℤ)) := by
-    calc (-(1 : ZMod 4), (0 : ℤ)) = gateAut (1, 0) := rfl
-      _ = (1 : AddAut (ZMod 4 × ℤ)) (1, 0) := by rw [h]
-      _ = ((1 : ZMod 4), (0 : ℤ)) := rfl
-  have h2 : -(1 : ZMod 4) = 1 := congrArg Prod.fst h1
-  exact absurd h2 (by decide)
 
 scoped instance : Finite ↥gateOrd.ker := by
   refine Finite.of_injective (fun a : ↥gateOrd.ker => a.1.1) ?_
@@ -1146,60 +645,6 @@ scoped instance : Finite ↥gateOrd.ker := by
   refine Subtype.ext (Prod.ext h ?_)
   rw [AddMonoidHom.mem_ker] at ha hb
   exact ha.trans hb.symm
-
-theorem gate_unitsKer_nontrivial : ∃ a : ↥gateOrd.ker, a ≠ 0 := by
-  refine ⟨⟨((1 : ZMod 4), 0), rfl⟩, fun h => ?_⟩
-  have : (1 : ZMod 4) = 0 := congrArg (fun a : ↥gateOrd.ker => a.1.1) h
-  exact absurd this (by decide)
-
-theorem valuationTriple_fires :
-    (ofAddAut gateAut 2 gateAut_sq).tateCard₀
-      = 2 * (ofAddAut gateAut 2 gateAut_sq).tateCard₁ := by
-  have hfin := herbrandTrivial_of_finite
-    (unitsPair gateAut 2 gateOrd gateAut_sq gateOrd_gateAut)
-  exact tateCard₀_valuationTriple gateAut 2 gateOrd gateAut_sq gateOrd_gateAut
-    gateOrd_surjective (by decide) hfin.1 hfin.2
-
-def swapAut : AddAut (ℤ × ℤ) := AddEquiv.prodComm
-
-theorem swapAut_not_equivariant :
-    ¬ ∀ b : ℤ × ℤ, AddMonoidHom.fst ℤ ℤ (swapAut b) = AddMonoidHom.fst ℤ ℤ b := by
-  intro h
-  have h10 : (0 : ℤ) = 1 := h (1, 0)
-  exact zero_ne_one h10
-
-theorem swapAut_not_preserves_ker :
-    ¬ ∀ b ∈ (AddMonoidHom.fst ℤ ℤ).ker, swapAut b ∈ (AddMonoidHom.fst ℤ ℤ).ker := by
-  intro h
-  have h01 : ((0 : ℤ), (1 : ℤ)) ∈ (AddMonoidHom.fst ℤ ℤ).ker := rfl
-  have h10 : (1 : ℤ) = 0 := h _ h01
-  exact one_ne_zero h10
-
-theorem tateCard₀_intCyclicPair_zero : (intCyclicPair 0).tateCard₀ = 0 := by
-  rw [HerbrandPair.tateCard₀, Nat.card_eq_zero]
-  right
-  have hker : ∀ a : ℤ, a ∈ (intCyclicPair 0).derive.ker := fun a => by
-    rw [AddMonoidHom.mem_ker, intCyclicPair_derive_apply]
-  have hrange : ∀ b : (intCyclicPair 0).derive.ker,
-      b ∈ (intCyclicPair 0).norm.range.addSubgroupOf (intCyclicPair 0).derive.ker
-        → b = 0 := by
-    rintro ⟨b, hb⟩ hmem
-    rw [AddSubgroup.mem_addSubgroupOf] at hmem
-    obtain ⟨a, ha⟩ := hmem
-    rw [intCyclicPair_norm_apply] at ha
-    simp only [Nat.cast_zero, zero_mul] at ha
-    exact Subtype.ext ha.symm
-  refine Infinite.of_injective
-    (fun a : ℤ => (QuotientAddGroup.mk ⟨a, hker a⟩ :
-      (intCyclicPair 0).derive.ker
-        ⧸ (intCyclicPair 0).norm.range.addSubgroupOf (intCyclicPair 0).derive.ker))
-    ?_
-  intro a b hab
-  rw [QuotientAddGroup.eq] at hab
-  have hz := hrange _ hab
-  have hz' : (-a + b : ℤ) = 0 := congrArg Subtype.val hz
-  have : b - a = 0 := by rw [sub_eq_add_neg, add_comm]; exact hz'
-  exact (sub_eq_zero.mp this).symm
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology"
@@ -1276,32 +721,7 @@ private theorem ordModN_ker (hσ : σ ^ n = 1) (hord : ∀ b, ord (σ b) = ord b
     rintro ⟨c, rfl⟩
     exact ⟨ord c, by rw [ord_norm_apply σ n ord hσ hord]⟩
 
-theorem tateCard₀_ofAddAut_of_unitNormSurjective (hσ : σ ^ n = 1)
-    (hord : ∀ b, ord (σ b) = ord b)
-    (hK : FixedValuationSurjective σ n ord hσ)
-    (hU : UnitNormSurjective σ n ord hσ) :
-    (ofAddAut σ n hσ).tateCard₀ = n := by
-  rw [HerbrandPair.tateCard₀, ← ordModN_ker (ord := ord) hσ hord hK hU]
-  rw [Nat.card_congr
-    (QuotientAddGroup.quotientKerEquivOfSurjective _
-      (ordModN_surjective (ord := ord) hσ hK)).toEquiv]
-  exact Nat.card_zmod n
-
-theorem residue_unitsMap_norm_surjective (K K' : Type*) [Field K] [Field K']
-    [Algebra K K'] [Finite K'] :
-    Function.Surjective (Units.map (Algebra.norm K (S := K'))) :=
-  FiniteField.unitsMap_norm_surjective K K'
-
 private scoped instance fact_prime_five_locidx : Fact (Nat.Prime 5) := ⟨by decide⟩
-
-theorem gate_residue_norm_surjective_five_cubed :
-    Function.Surjective
-      (Units.map (Algebra.norm (ZMod 5) (S := GaloisField 5 3))) :=
-  residue_unitsMap_norm_surjective (ZMod 5) (GaloisField 5 3)
-
-theorem gate_residue_finrank_five_cubed :
-    Module.finrank (ZMod 5) (GaloisField 5 3) = 3 :=
-  GaloisField.finrank 5 (by norm_num)
 
 section Gates
 
@@ -1335,50 +755,11 @@ private theorem gate_unitNormSurjective :
   revert x
   decide +kernel
 
-theorem gate_tateCard₀_eq_two :
-    (ofAddAut (1 : AddAut (ℤ × ZMod 3)) 2 gateAut_sq).tateCard₀ = 2 :=
-  tateCard₀_ofAddAut_of_unitNormSurjective gateAut_sq gateOrd_equivariant
-    gate_fixedValuationSurjective gate_unitNormSurjective
-
 private theorem gateAut4_sq : (1 : AddAut (ℤ × ZMod 4)) ^ 2 = 1 := one_pow 2
 
 private abbrev gateOrd4 : ℤ × ZMod 4 →+ ℤ := AddMonoidHom.fst ℤ (ZMod 4)
 
-theorem gate_unitNormSurjective_fails :
-    ¬ UnitNormSurjective (1 : AddAut (ℤ × ZMod 4)) 2 gateOrd4 gateAut4_sq := by
-  intro h
-
-  have hmem : ((0 : ℤ), (1 : ZMod 4))
-      ∈ (ofAddAut (1 : AddAut (ℤ × ZMod 4)) 2 gateAut4_sq).derive.ker := by
-    rw [AddMonoidHom.mem_ker, ofAddAut_derive_apply]
-    simp
-  obtain ⟨⟨c₁, c₂⟩, hc⟩ := h _ hmem rfl
-
-  rw [ofAddAut_norm_apply] at hc
-  rw [Finset.sum_congr rfl fun i _ => by rw [one_pow]] at hc
-  rw [Finset.sum_const, Finset.card_range] at hc
-  have h2 : (2 : ℕ) • c₂ = 1 := congrArg Prod.snd hc
-  clear hc
-  revert h2
-  revert c₂
-  decide +kernel
-
 private theorem trivAut_pow (n : ℕ) : (1 : AddAut ℤ) ^ n = 1 := one_pow n
-
-theorem gate_no_orphan_locidx (n : ℕ) :
-    (ofAddAut (1 : AddAut ℤ) n (trivAut_pow n)).tateCard₀ = n := by
-  refine tateCard₀_ofAddAut_of_unitNormSurjective (ord := AddMonoidHom.id ℤ)
-    (trivAut_pow n) (fun b => rfl) (fun k => ⟨k, ?_, rfl⟩) ?_
-  · rw [AddMonoidHom.mem_ker, ofAddAut_derive_apply]
-    simp
-  · rintro b - hb
-
-    have hb0 : b = 0 := hb
-    exact ⟨0, by rw [hb0, map_zero]⟩
-
-theorem gate_degenerate_zero_locidx :
-    (ofAddAut (1 : AddAut ℤ) 0 (trivAut_pow 0)).tateCard₀ = 0 :=
-  gate_no_orphan_locidx 0
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier"
@@ -1417,17 +798,6 @@ theorem telescope_sub_mem {filt : ℕ → AddSubgroup B} (hanti : Antitone filt)
     have h2 := (filt k).add_mem h1 ih
     rwa [sub_add_sub_cancel] at h2
 
-theorem filtrationComplete_of_eventually_bot {filt : ℕ → AddSubgroup B}
-    (hanti : Antitone filt) {M : ℕ} (hM : filt M = ⊥) : FiltrationComplete filt := by
-  intro a ha
-  refine ⟨a M, fun k => ?_⟩
-  rcases le_total k M with hkM | hMk
-  · exact telescope_sub_mem hanti ha hkM
-  · have h0 : a k - a M ∈ filt M := telescope_sub_mem hanti ha hMk
-    rw [hM, AddSubgroup.mem_bot, sub_eq_zero] at h0
-    rw [h0, sub_self]
-    exact (filt k).zero_mem
-
 variable {N : B →+ B}
 
 structure NormApproximationData (N : B →+ B) where
@@ -1449,8 +819,6 @@ namespace NormApproximationData
 variable (D : NormApproximationData N)
 
 theorem src_antitone : Antitone D.src := antitone_nat_of_succ_le D.src_antitone'
-
-theorem tgt_antitone : Antitone D.tgt := antitone_nat_of_succ_le D.tgt_antitone'
 
 theorem src_le_zero (k : ℕ) : D.src k ≤ D.src 0 := D.src_antitone (Nat.zero_le k)
 
@@ -1522,149 +890,9 @@ def ofSingle (filt : ℕ → AddSubgroup B) (hanti : ∀ k, filt (k + 1) ≤ fil
 end NormApproximationData
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormIndex P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation.NormApproximationData"
 
-theorem trace_surjective_of_finite (K K' : Type*) [Field K] [Field K'] [Finite K]
-    [Algebra K K'] [FiniteDimensional K K'] :
-    Function.Surjective (Algebra.trace K K') :=
-  Algebra.trace_surjective K K'
-
 scoped instance fact_prime_five_normApprox : Fact (Nat.Prime 5) := ⟨by decide⟩
 
-theorem gate_trace_surjective_five_cubed :
-    Function.Surjective (Algebra.trace (ZMod 5) (GaloisField 5 3)) :=
-  trace_surjective_of_finite (ZMod 5) (GaloisField 5 3)
-
-theorem gate_finrank_five_cubed : Module.finrank (ZMod 5) (GaloisField 5 3) = 3 :=
-  GaloisField.finrank 5 (by norm_num)
-
 section Gates
-
-def piFilt (k : ℕ) : AddSubgroup (ℕ → ZMod 3) where
-  carrier := {f | ∀ j < k, f j = 0}
-  zero_mem' := fun _ _ => rfl
-  add_mem' := fun {f g} hf hg j hj => by
-    simp only [Pi.add_apply, hf j hj, hg j hj, add_zero]
-  neg_mem' := fun {f} hf j hj => by
-    simp only [Pi.neg_apply, hf j hj, neg_zero]
-
-theorem mem_piFilt {k : ℕ} {f : ℕ → ZMod 3} : f ∈ piFilt k ↔ ∀ j < k, f j = 0 := Iff.rfl
-
-theorem piFilt_antitone' (k : ℕ) : piFilt (k + 1) ≤ piFilt k :=
-  fun _ hf j hj => hf j (hj.trans (Nat.lt_succ_self k))
-
-theorem mem_piFilt_zero (f : ℕ → ZMod 3) : f ∈ piFilt 0 :=
-  fun j hj => absurd hj (Nat.not_lt_zero j)
-
-def piDouble : (ℕ → ZMod 3) →+ (ℕ → ZMod 3) where
-  toFun f := f + f
-  map_zero' := by simp
-  map_add' f g := by ext j; simp only [Pi.add_apply]; abel
-
-theorem piDouble_apply (f : ℕ → ZMod 3) (j : ℕ) : piDouble f j = f j + f j := rfl
-
-theorem piDouble_stable (k : ℕ) : ∀ f ∈ piFilt k, piDouble f ∈ piFilt k :=
-  fun f hf j hj => by rw [piDouble_apply, hf j hj, add_zero]
-
-theorem piDouble_approx (k : ℕ) :
-    ∀ u ∈ piFilt k, ∃ v ∈ piFilt k, u - piDouble v ∈ piFilt (k + 1) := by
-  intro u hu
-  refine ⟨Pi.single k (u k + u k), fun j hj => Pi.single_eq_of_ne (Nat.ne_of_lt hj) _,
-    fun j hj => ?_⟩
-  rcases Nat.lt_succ_iff_lt_or_eq.mp hj with hj' | rfl
-  · simp only [Pi.sub_apply, piDouble_apply, Pi.single_eq_of_ne (Nat.ne_of_lt hj'),
-      hu j hj', add_zero, sub_zero]
-  · have key : ∀ x : ZMod 3, x - (x + x + (x + x)) = 0 := by decide
-    simp only [Pi.sub_apply, piDouble_apply, Pi.single_eq_same]
-    exact key (u j)
-
-theorem piFilt_separated : FiltrationSeparated piFilt := by
-  intro f hf
-  funext j
-  exact hf (j + 1) j (Nat.lt_succ_self j)
-
-theorem piFilt_complete : FiltrationComplete piFilt := by
-  intro a ha
-  refine ⟨fun j => a (j + 1) j, fun k j hj => ?_⟩
-  have hanti : Antitone piFilt := antitone_nat_of_succ_le piFilt_antitone'
-  show a (j + 1) j - a k j = 0
-  rw [sub_eq_zero]
-  rcases le_total (j + 1) k with h | h
-  · exact (sub_eq_zero.mp (telescope_sub_mem hanti ha h j (Nat.lt_succ_self j))).symm
-  · exact sub_eq_zero.mp (telescope_sub_mem hanti ha h j hj)
-
-theorem gate_piDouble_surjective : Function.Surjective piDouble := by
-  intro u
-  obtain ⟨v, -, hv⟩ := (NormApproximationData.ofSingle piFilt piFilt_antitone'
-    piDouble_stable piDouble_approx).normApproximation_surjective
-    piFilt_complete piFilt_separated (mem_piFilt_zero u)
-  exact ⟨v, hv⟩
-
-theorem gate_piDouble_not_identity :
-    piDouble (Pi.single 0 1) 0 = 2 ∧ (2 : ZMod 3) ≠ 1 ∧ (2 : ZMod 3) ≠ 0 := by
-  refine ⟨?_, by decide, by decide⟩
-  rw [piDouble_apply, Pi.single_eq_same]
-  decide
-
-def intFilt (k : ℕ) : AddSubgroup ℤ := AddSubgroup.zmultiples ((3 : ℤ) ^ k)
-
-theorem mem_intFilt {k : ℕ} {b : ℤ} : b ∈ intFilt k ↔ (3 : ℤ) ^ k ∣ b :=
-  Int.mem_zmultiples_iff
-
-theorem intFilt_antitone' (k : ℕ) : intFilt (k + 1) ≤ intFilt k := fun b hb => by
-  rw [mem_intFilt] at hb ⊢
-  exact dvd_trans (pow_dvd_pow 3 (Nat.le_succ k)) hb
-
-def intMinusTwo : ℤ →+ ℤ where
-  toFun x := -(2 * x)
-  map_zero' := by ring
-  map_add' x y := by ring
-
-theorem intMinusTwo_apply (x : ℤ) : intMinusTwo x = -(2 * x) := rfl
-
-theorem intMinusTwo_stable (k : ℕ) : ∀ x ∈ intFilt k, intMinusTwo x ∈ intFilt k := by
-  intro x hx
-  rw [mem_intFilt] at hx ⊢
-  exact dvd_neg.mpr (hx.mul_left 2)
-
-theorem intMinusTwo_approx (k : ℕ) :
-    ∀ u ∈ intFilt k, ∃ v ∈ intFilt k, u - intMinusTwo v ∈ intFilt (k + 1) := by
-  intro u hu
-  refine ⟨u, hu, ?_⟩
-  rw [mem_intFilt] at hu ⊢
-  have h : u - intMinusTwo u = 3 * u := by rw [intMinusTwo_apply]; ring
-  rw [h, pow_succ']
-  exact mul_dvd_mul_left 3 hu
-
-theorem intFilt_separated : FiltrationSeparated intFilt := by
-  intro b hb
-  by_contra hb0
-  have hpos : 0 < b.natAbs := Int.natAbs_pos.mpr hb0
-  have hdvd : (3 : ℕ) ^ b.natAbs ∣ b.natAbs := by
-    have h1 := mem_intFilt.mp (hb b.natAbs)
-    have h2 := Int.natAbs_dvd_natAbs.mpr h1
-    simpa [Int.natAbs_pow] using h2
-  have hle : (3 : ℕ) ^ b.natAbs ≤ b.natAbs := Nat.le_of_dvd hpos hdvd
-  exact absurd hle (not_le.mpr (Nat.lt_pow_self (by norm_num)))
-
-theorem not_exists_intMinusTwo_eq_one : ¬ ∃ v : ℤ, intMinusTwo v = 1 := by
-  rintro ⟨v, hv⟩
-  rw [intMinusTwo_apply] at hv
-  omega
-
-theorem not_filtrationComplete_int_three : ¬ FiltrationComplete intFilt := by
-  intro hcomp
-  obtain ⟨v, -, hv⟩ := (NormApproximationData.ofSingle intFilt intFilt_antitone'
-    intMinusTwo_stable intMinusTwo_approx).normApproximation_surjective hcomp
-    intFilt_separated (u := 1) (show (1 : ℤ) ∈ intFilt 0 from mem_intFilt.mpr (by norm_num))
-  exact not_exists_intMinusTwo_eq_one ⟨v, hv⟩
-
-theorem gate_approx_load_bearing :
-    ¬ ∀ k, ∀ u ∈ piFilt k, ∃ v ∈ piFilt k,
-      u - (0 : (ℕ → ZMod 3) →+ (ℕ → ZMod 3)) v ∈ piFilt (k + 1) := by
-  intro h
-  obtain ⟨v, -, hv⟩ := h 0 (Pi.single 0 1) (mem_piFilt_zero _)
-  have h1 := hv 0 Nat.zero_lt_one
-  simp only [AddMonoidHom.zero_apply, sub_zero, Pi.single_eq_same] at h1
-  exact absurd h1 (by decide)
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormIndex P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation.NormApproximationData"
@@ -1690,240 +918,16 @@ open HerbrandPair HerbrandTriple LocalUnitsCohomology LocalUnitsCarrier
 
 variable (L : Type*) [Field L] [Valued L ℤᵐ⁰]
 
-theorem val_units_ne_zero (x : Lˣ) : (Valued.v (x : L) : ℤᵐ⁰) ≠ 0 :=
-  Valued.v.ne_zero_of_unit x
-
-noncomputable def unitsOrd : Additive Lˣ →+ ℤ where
-  toFun x := -(WithZero.unzero (val_units_ne_zero L x.toMul)).toAdd
-  map_zero' := by
-    have h1 : (WithZero.unzero (val_units_ne_zero L (0 : Additive Lˣ).toMul))
-        = (1 : Multiplicative ℤ) := by
-      rw [← WithZero.coe_inj, WithZero.coe_unzero, WithZero.coe_one]
-      show (Valued.v ((1 : Lˣ) : L) : ℤᵐ⁰) = 1
-      rw [Units.val_one, map_one]
-    rw [h1, toAdd_one, neg_zero]
-  map_add' x y := by
-    have key : WithZero.unzero (val_units_ne_zero L (x + y).toMul)
-        = WithZero.unzero (val_units_ne_zero L x.toMul)
-          * WithZero.unzero (val_units_ne_zero L y.toMul) := by
-      rw [← WithZero.coe_inj, WithZero.coe_mul, WithZero.coe_unzero, WithZero.coe_unzero,
-        WithZero.coe_unzero]
-      show (Valued.v ((x.toMul * y.toMul : Lˣ) : L) : ℤᵐ⁰) = _
-      rw [Units.val_mul, map_mul]
-    show -(WithZero.unzero (val_units_ne_zero L (x + y).toMul)).toAdd = _
-    rw [key, toAdd_mul, neg_add]
-
-theorem unitsOrd_apply (x : Additive Lˣ) :
-    unitsOrd L x = -(WithZero.unzero (val_units_ne_zero L x.toMul)).toAdd := rfl
-
-theorem val_eq_ofAdd_neg_unitsOrd (x : Additive Lˣ) :
-    (Valued.v (x.toMul : L) : ℤᵐ⁰)
-      = ((Multiplicative.ofAdd (-(unitsOrd L x)) : Multiplicative ℤ) : ℤᵐ⁰) := by
-  rw [unitsOrd_apply, neg_neg]
-  exact (WithZero.coe_unzero (val_units_ne_zero L x.toMul)).symm
-
-theorem mem_ker_unitsOrd_iff (x : Additive Lˣ) :
-    x ∈ (unitsOrd L).ker ↔ (Valued.v (x.toMul : L) : ℤᵐ⁰) = 1 := by
-  rw [AddMonoidHom.mem_ker, unitsOrd_apply, neg_eq_zero]
-  constructor
-  · intro h
-    rw [← WithZero.coe_unzero (val_units_ne_zero L x.toMul), ← WithZero.coe_one,
-      WithZero.coe_inj]
-    exact toAdd_eq_zero.mp h
-  · intro h
-    have h1 : WithZero.unzero (val_units_ne_zero L x.toMul) = (1 : Multiplicative ℤ) := by
-      rw [← WithZero.coe_inj, WithZero.coe_unzero, WithZero.coe_one]
-      exact h
-    rw [h1, toAdd_one]
-
-theorem unitsOrd_surjective (hsurj : Function.Surjective (Valued.v : L → ℤᵐ⁰)) :
-    Function.Surjective (unitsOrd L) := by
-  intro m
-  obtain ⟨x, hx⟩ := hsurj ((Multiplicative.ofAdd (-m) : Multiplicative ℤ) : ℤᵐ⁰)
-  have hx0 : x ≠ 0 := by
-    intro h
-    rw [h, map_zero] at hx
-    exact (WithZero.coe_ne_zero (a := (Multiplicative.ofAdd (-m)))) hx.symm
-  refine ⟨Additive.ofMul (Units.mk0 x hx0), ?_⟩
-  have hval : (Valued.v ((Additive.ofMul (Units.mk0 x hx0)).toMul : L) : ℤᵐ⁰)
-      = ((Multiplicative.ofAdd (-m) : Multiplicative ℤ) : ℤᵐ⁰) := hx
-  have h1 : WithZero.unzero (val_units_ne_zero L (Additive.ofMul (Units.mk0 x hx0)).toMul)
-      = Multiplicative.ofAdd (-m) := by
-    rw [← WithZero.coe_inj, WithZero.coe_unzero]
-    exact hval
-  rw [unitsOrd_apply, h1]
-  show -(-m) = m
-  exact neg_neg m
-
 variable {L}
 
-def unitsAut (σL : L ≃+* L) : AddAut (Additive Lˣ) where
-  toFun x := Additive.ofMul (Units.map (σL : L →* L) x.toMul)
-  invFun x := Additive.ofMul (Units.map (σL.symm : L →* L) x.toMul)
-  left_inv x := by
-    show Additive.ofMul (Units.map (σL.symm : L →* L) (Units.map (σL : L →* L) x.toMul))
-        = x
-    refine congrArg Additive.ofMul (Units.ext ?_)
-    show σL.symm (σL (x.toMul : L)) = (x.toMul : L)
-    exact σL.symm_apply_apply _
-  right_inv x := by
-    show Additive.ofMul (Units.map (σL : L →* L) (Units.map (σL.symm : L →* L) x.toMul))
-        = x
-    refine congrArg Additive.ofMul (Units.ext ?_)
-    show σL (σL.symm (x.toMul : L)) = (x.toMul : L)
-    exact σL.apply_symm_apply _
-  map_add' x y := by
-    show Additive.ofMul (Units.map (σL : L →* L) ((x + y).toMul)) = _
-    have h : (x + y).toMul = x.toMul * y.toMul := rfl
-    rw [h, map_mul]
-    rfl
-
-omit [Valued L ℤᵐ⁰] in
-theorem unitsAut_apply (σL : L ≃+* L) (x : Additive Lˣ) :
-    unitsAut σL x = Additive.ofMul (Units.map (σL : L →* L) x.toMul) := rfl
-
-omit [Valued L ℤᵐ⁰] in
-theorem unitsAut_apply_coe (σL : L ≃+* L) (x : Additive Lˣ) :
-    (((unitsAut σL x).toMul : Lˣ) : L) = σL ((x.toMul : Lˣ) : L) := rfl
-
-def unitsAutHom : (L ≃+* L) →* AddAut (Additive Lˣ) where
-  toFun := unitsAut
-  map_one' := by
-    refine AddEquiv.ext fun x => ?_
-    show Additive.ofMul (Units.map ((1 : L ≃+* L) : L →* L) x.toMul) = x
-    refine congrArg Additive.ofMul (Units.ext ?_)
-    rfl
-  map_mul' σ τ := by
-    refine AddEquiv.ext fun x => ?_
-    show Additive.ofMul (Units.map ((σ * τ : L ≃+* L) : L →* L) x.toMul) = _
-    refine congrArg Additive.ofMul (Units.ext ?_)
-    rfl
-
-omit [Valued L ℤᵐ⁰] in
-theorem unitsAutHom_apply (σL : L ≃+* L) : unitsAutHom σL = unitsAut σL := rfl
-
-omit [Valued L ℤᵐ⁰] in
-
-theorem unitsAut_pow_eq_one {σL : L ≃+* L} {n : ℕ} (hσn : σL ^ n = 1) :
-    (unitsAut σL) ^ n = 1 := by
-  have h : (unitsAut σL) ^ n = unitsAutHom (σL ^ n) := (map_pow unitsAutHom σL n).symm
-  rw [h, hσn, map_one]
-
 variable (L)
-
-theorem unitsOrd_unitsAut (σL : L ≃+* L)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y) (x : Additive Lˣ) :
-    unitsOrd L (unitsAut σL x) = unitsOrd L x := by
-  rw [unitsOrd_apply, unitsOrd_apply, neg_inj]
-  have key : WithZero.unzero (val_units_ne_zero L (unitsAut σL x).toMul)
-      = WithZero.unzero (val_units_ne_zero L x.toMul) := by
-    rw [← WithZero.coe_inj, WithZero.coe_unzero, WithZero.coe_unzero]
-    show (Valued.v (((unitsAut σL x).toMul : Lˣ) : L) : ℤᵐ⁰) = _
-    rw [unitsAut_apply_coe]
-    exact hval _
-  rw [key]
-
-noncomputable def adicValuationTriple (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y)
-    (hsurj : Function.Surjective (Valued.v : L → ℤᵐ⁰)) :
-    HerbrandTriple ↥(unitsOrd L).ker (Additive Lˣ) ℤ :=
-  valuationTriple (unitsAut σL) n (unitsOrd L) (unitsAut_pow_eq_one hσn)
-    (unitsOrd_unitsAut L σL hval) (unitsOrd_surjective L hsurj)
-
-theorem tateCard₀_units_eq_mul (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y)
-    (hsurj : Function.Surjective (Valued.v : L → ℤᵐ⁰)) (hn : n ≠ 0)
-    (hP : (unitsPair (unitsAut σL) n (unitsOrd L) (unitsAut_pow_eq_one hσn)
-        (unitsOrd_unitsAut L σL hval)).tateCard₀
-      = (unitsPair (unitsAut σL) n (unitsOrd L) (unitsAut_pow_eq_one hσn)
-        (unitsOrd_unitsAut L σL hval)).tateCard₁)
-    (hPne : (unitsPair (unitsAut σL) n (unitsOrd L) (unitsAut_pow_eq_one hσn)
-        (unitsOrd_unitsAut L σL hval)).tateCard₁ ≠ 0) :
-    (ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).tateCard₀
-      = n * (ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).tateCard₁ :=
-  tateCard₀_valuationTriple (unitsAut σL) n (unitsOrd L) (unitsAut_pow_eq_one hσn)
-    (unitsOrd_unitsAut L σL hval) (unitsOrd_surjective L hsurj) hn hP hPne
 
 open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 
 variable {R : Type*} [CommRing R] [IsDedekindDomain R] (K : Type*) [Field K]
   [Algebra R K] [IsFractionRing R K] (v : HeightOneSpectrum R)
 
-theorem unitsOrd_adicCompletion_surjective :
-    Function.Surjective (unitsOrd (v.adicCompletion K)) :=
-  unitsOrd_surjective _ (valuedAdicCompletion_surjective K v)
-
-noncomputable def adicCompletionValuationTriple :
-    HerbrandTriple ↥(unitsOrd (v.adicCompletion K)).ker
-      (Additive (v.adicCompletion K)ˣ) ℤ :=
-  adicValuationTriple (v.adicCompletion K) (RingEquiv.refl _) 1 (pow_one _)
-    (fun _ => rfl) (valuedAdicCompletion_surjective K v)
-
-theorem tateCard₀_adicCompletion_eq_mul
-    (hP : (unitsPair (unitsAut (RingEquiv.refl (v.adicCompletion K))) 1
-        (unitsOrd (v.adicCompletion K)) (unitsAut_pow_eq_one (pow_one _))
-        (unitsOrd_unitsAut _ _ (fun _ => rfl))).tateCard₀
-      = (unitsPair (unitsAut (RingEquiv.refl (v.adicCompletion K))) 1
-        (unitsOrd (v.adicCompletion K)) (unitsAut_pow_eq_one (pow_one _))
-        (unitsOrd_unitsAut _ _ (fun _ => rfl))).tateCard₁)
-    (hPne : (unitsPair (unitsAut (RingEquiv.refl (v.adicCompletion K))) 1
-        (unitsOrd (v.adicCompletion K)) (unitsAut_pow_eq_one (pow_one _))
-        (unitsOrd_unitsAut _ _ (fun _ => rfl))).tateCard₁ ≠ 0) :
-    (ofAddAut (unitsAut (RingEquiv.refl (v.adicCompletion K))) 1
-        (unitsAut_pow_eq_one (pow_one _))).tateCard₀
-      = 1 * (ofAddAut (unitsAut (RingEquiv.refl (v.adicCompletion K))) 1
-        (unitsAut_pow_eq_one (pow_one _))).tateCard₁ :=
-  tateCard₀_units_eq_mul (v.adicCompletion K) (RingEquiv.refl _) 1 (pow_one _)
-    (fun _ => rfl) (valuedAdicCompletion_surjective K v) one_ne_zero hP hPne
-
 section Gates
-
-def gatePrime : HeightOneSpectrum ℤ where
-  asIdeal := Ideal.span {(2 : ℤ)}
-  isPrime := (Ideal.span_singleton_prime (by norm_num)).mpr Int.prime_two
-  ne_bot := by
-    rw [ne_eq, Ideal.span_singleton_eq_bot]
-    norm_num
-
-theorem gate_unitsOrd_surjective :
-    Function.Surjective (unitsOrd (gatePrime.adicCompletion ℚ)) :=
-  unitsOrd_adicCompletion_surjective ℚ gatePrime
-
-noncomputable def gateTriple :
-    HerbrandTriple ↥(unitsOrd (gatePrime.adicCompletion ℚ)).ker
-      (Additive (gatePrime.adicCompletion ℚ)ˣ) ℤ :=
-  adicCompletionValuationTriple ℚ gatePrime
-
-theorem unitsOrd_eq_one_of_val_eq_ofAdd_neg_one (x : Additive Lˣ)
-    (hx : (Valued.v (x.toMul : L) : ℤᵐ⁰)
-      = ((Multiplicative.ofAdd (-1 : ℤ) : Multiplicative ℤ) : ℤᵐ⁰)) :
-    unitsOrd L x = 1 := by
-  have h1 : WithZero.unzero (val_units_ne_zero L x.toMul)
-      = Multiplicative.ofAdd (-1 : ℤ) := by
-    rw [← WithZero.coe_inj, WithZero.coe_unzero]
-    exact hx
-  rw [unitsOrd_apply, h1]
-  show -(-1 : ℤ) = 1
-  norm_num
-
-theorem mem_ker_unitsOrd_iff_le_one (x : Additive Lˣ) :
-    x ∈ (unitsOrd L).ker
-      ↔ (Valued.v (x.toMul : L) : ℤᵐ⁰) ≤ 1 ∧ (Valued.v ((x.toMul⁻¹ : Lˣ) : L) : ℤᵐ⁰) ≤ 1 := by
-  have hinv : (Valued.v ((x.toMul⁻¹ : Lˣ) : L) : ℤᵐ⁰) * Valued.v ((x.toMul : Lˣ) : L) = 1 := by
-    rw [← map_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, map_one]
-  rw [mem_ker_unitsOrd_iff]
-  constructor
-  · intro h
-    refine ⟨le_of_eq h, ?_⟩
-    have h2 := hinv
-    rw [h, mul_one] at h2
-    exact le_of_eq h2
-  · rintro ⟨h1, h2⟩
-    refine le_antisymm h1 ?_
-    calc (1 : ℤᵐ⁰) = Valued.v ((x.toMul⁻¹ : Lˣ) : L) * Valued.v ((x.toMul : Lˣ) : L) :=
-          hinv.symm
-      _ ≤ 1 * Valued.v ((x.toMul : Lˣ) : L) := by gcongr
-      _ = Valued.v ((x.toMul : Lˣ) : L) := one_mul _
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormIndex P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation.NormApproximationData P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation"
@@ -1952,9 +956,6 @@ def expI (k : ℤ) : ℤᵐ⁰ := ((Multiplicative.ofAdd k : Multiplicative ℤ)
 @[scoped simp] theorem expI_zero : expI 0 = 1 := rfl
 
 theorem expI_ne_zero (k : ℤ) : expI k ≠ 0 := WithZero.coe_ne_zero
-
-theorem zero_lt_expI (k : ℤ) : (0 : ℤᵐ⁰) < expI k :=
-  lt_of_le_of_ne zero_le (expI_ne_zero k).symm
 
 @[scoped simp] theorem expI_le_expI {a b : ℤ} : expI a ≤ expI b ↔ a ≤ b := by
   rw [expI, expI, WithZero.coe_le_coe, Multiplicative.ofAdd_le]
@@ -1988,11 +989,6 @@ def IsInIdeal (m : ℕ) (x : L) : Prop := Valued.v x ≤ expI (-(m : ℤ))
 theorem isInIdeal_def {m : ℕ} {x : L} :
     IsInIdeal m x ↔ Valued.v x ≤ expI (-(m : ℤ)) := Iff.rfl
 
-theorem IsInIdeal.le_one {m : ℕ} {x : L} (hx : IsInIdeal m x) : Valued.v x ≤ 1 := by
-  refine hx.trans ?_
-  rw [show (1 : ℤᵐ⁰) = expI 0 from rfl, expI_le_expI]
-  omega
-
 theorem isInIdeal_zero (m : ℕ) : IsInIdeal m (0 : L) := by
   rw [isInIdeal_def, Valuation.map_zero]
   exact zero_le
@@ -2003,10 +999,6 @@ theorem IsInIdeal.add {m : ℕ} {x y : L} (hx : IsInIdeal m x) (hy : IsInIdeal m
 
 theorem IsInIdeal.neg {m : ℕ} {x : L} (hx : IsInIdeal m x) : IsInIdeal m (-x) := by
   rwa [isInIdeal_def, Valuation.map_neg]
-
-theorem IsInIdeal.sub {m : ℕ} {x y : L} (hx : IsInIdeal m x) (hy : IsInIdeal m y) :
-    IsInIdeal m (x - y) := by
-  rw [sub_eq_add_neg]; exact hx.add hy.neg
 
 theorem val_mul_le_expI {a b : ℤ} {x y : L} (hx : Valued.v x ≤ expI a)
     (hy : Valued.v y ≤ expI b) : Valued.v (x * y) ≤ expI (a + b) := by
@@ -2054,13 +1046,6 @@ theorem isInIdeal_one_mul {k : ℕ} {a b : L} (ha : (Valued.v a : ℤᵐ⁰) = 1
   rwa [isInIdeal_def, val_one_mul L ha]
 
 variable {L}
-
-theorem isInIdeal_zero_sub_one {a : L} (ha : (Valued.v a : ℤᵐ⁰) = 1) :
-    IsInIdeal 0 (a - 1) := by
-  rw [isInIdeal_def]
-  refine (Valuation.map_sub _ a 1).trans ?_
-  rw [ha, Valuation.map_one, max_self]
-  rw [show (-(((0 : ℕ) : ℤ))) = (0 : ℤ) by norm_num, expI_zero]
 
 variable (L)
 
@@ -2118,11 +1103,6 @@ theorem higherUnits_antitone' (k : ℕ) : higherUnits L (k + 1) ≤ higherUnits 
 theorem higherUnits_antitone : Antitone (higherUnits L) :=
   antitone_nat_of_succ_le (higherUnits_antitone' L)
 
-theorem higherUnits_zero_eq_ker : higherUnits L 0 = (unitsOrd L).ker := by
-  ext x
-  rw [mem_higherUnits_iff, mem_ker_unitsOrd_iff]
-  exact ⟨fun h => h.1, fun h => ⟨h, isInIdeal_zero_sub_one h⟩⟩
-
 namespace FiltrationSeparated
 private theorem _root_.M4aLocalCFT.LocalUnitsNormHensel.FiltrationSeparated.mono {B : Type*} [AddCommGroup B]
     {filt filt' : ℕ → AddSubgroup B} (hle : ∀ k, filt' k ≤ filt k)
@@ -2156,215 +1136,9 @@ theorem higherUnits_separated : FiltrationSeparated (higherUnits L) := by
 
 variable {L}
 
-theorem val_pow_apply (σL : L ≃+* L)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y) (i : ℕ) :
-    ∀ y : L, (Valued.v ((σL ^ i) y) : ℤᵐ⁰) = Valued.v y := by
-  induction i with
-  | zero => intro y; rfl
-  | succ i ih =>
-    intro y
-    have h : (σL ^ (i + 1)) y = (σL ^ i) (σL y) := by rw [pow_succ]; rfl
-    rw [h, ih (σL y), hval y]
-
-theorem unitsAut_mem_higherUnits (σL : L ≃+* L)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y) {k : ℕ} {x : Additive Lˣ}
-    (hx : x ∈ higherUnits L k) : unitsAut σL x ∈ higherUnits L k := by
-  obtain ⟨hx1, hx2⟩ := hx
-  have hcoe : (((unitsAut σL x).toMul : Lˣ) : L) = σL ((x.toMul : Lˣ) : L) :=
-    unitsAut_apply_coe σL x
-  refine ⟨by rw [hcoe, hval, hx1], ?_⟩
-  rw [hcoe]
-  have hsub : σL ((x.toMul : Lˣ) : L) - 1 = σL (((x.toMul : Lˣ) : L) - 1) := by
-    rw [map_sub, map_one]
-  rw [hsub, isInIdeal_def, hval]
-  exact hx2
-
-theorem unitsAut_pow_mem_higherUnits (σL : L ≃+* L)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y) (i : ℕ) {k : ℕ}
-    {x : Additive Lˣ} (hx : x ∈ higherUnits L k) :
-    ((unitsAut σL) ^ i) x ∈ higherUnits L k := by
-  have hpow : (unitsAut σL) ^ i = unitsAut (σL ^ i) := by
-    rw [show unitsAut σL = unitsAutHom σL from rfl, ← map_pow]
-    rfl
-  rw [hpow]
-  exact unitsAut_mem_higherUnits (σL ^ i) (val_pow_apply σL hval i) hx
-
 variable (L)
 
-noncomputable def higherUnitsFixed (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1) (k : ℕ) :
-    AddSubgroup (Additive Lˣ) :=
-  higherUnits L k ⊓ (ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).derive.ker
-
-theorem higherUnitsFixed_antitone' (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1) (k : ℕ) :
-    higherUnitsFixed L σL n hσn (k + 1) ≤ higherUnitsFixed L σL n hσn k :=
-  inf_le_inf_right _ (higherUnits_antitone' L k)
-
-theorem norm_mem_higherUnitsFixed (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y) (k : ℕ) (x : Additive Lˣ)
-    (hx : x ∈ higherUnits L k) :
-    (ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).norm x
-      ∈ higherUnitsFixed L σL n hσn k := by
-  constructor
-  ·
-    rw [ofAddAut_norm_apply]
-    exact sum_mem fun i _ => unitsAut_pow_mem_higherUnits σL hval i hx
-  ·
-    exact AddMonoidHom.mem_ker.mpr
-      ((ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).derive_norm x)
-
-def HigherUnitsApprox (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1) : Prop :=
-  ∀ k, ∀ u ∈ higherUnitsFixed L σL n hσn k, ∃ w ∈ higherUnits L k,
-    u - (ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).norm w
-      ∈ higherUnitsFixed L σL n hσn (k + 1)
-
-noncomputable def higherUnitsData (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y)
-    (happrox : HigherUnitsApprox L σL n hσn) :
-    NormApproximationData
-      ((ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).norm) where
-  src := higherUnits L
-  tgt := higherUnitsFixed L σL n hσn
-  src_antitone' := higherUnits_antitone' L
-  tgt_antitone' := higherUnitsFixed_antitone' L σL n hσn
-  map_mem := norm_mem_higherUnitsFixed L σL n hσn hval
-  approx := happrox
-
-theorem unitNormSurjective_of_data {B : Type*} [AddCommGroup B] {σ : AddAut B} {n : ℕ}
-    {ord : B →+ ℤ} {hσ : σ ^ n = 1} (D : NormApproximationData (ofAddAut σ n hσ).norm)
-    (htgt : ∀ b ∈ (ofAddAut σ n hσ).derive.ker, ord b = 0 → b ∈ D.tgt 0)
-    (hcomp : FiltrationComplete D.src) (hsep : FiltrationSeparated D.tgt) :
-    UnitNormSurjective σ n ord hσ := by
-  intro b hb hb0
-  obtain ⟨v, -, hv⟩ := D.normApproximation_surjective hcomp hsep (htgt b hb hb0)
-  exact ⟨v, hv⟩
-
-theorem unitNormSurjective_of_higherUnits (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y)
-    (happrox : HigherUnitsApprox L σL n hσn)
-    (hcomp : FiltrationComplete (higherUnits L)) :
-    UnitNormSurjective (unitsAut σL) n (unitsOrd L) (unitsAut_pow_eq_one hσn) := by
-  refine unitNormSurjective_of_data (higherUnitsData L σL n hσn hval happrox) ?_
-    hcomp ?_
-  ·
-    intro b hb hb0
-    refine ⟨?_, hb⟩
-    show b ∈ higherUnits L 0
-    rw [higherUnits_zero_eq_ker]
-    exact AddMonoidHom.mem_ker.mpr hb0
-  ·
-    exact FiltrationSeparated.mono (fun k => inf_le_left) (higherUnits_separated L)
-
-theorem tateCard₀_of_higherUnits (σL : L ≃+* L) (n : ℕ) (hσn : σL ^ n = 1)
-    (hval : ∀ y : L, (Valued.v (σL y) : ℤᵐ⁰) = Valued.v y)
-    (hK : FixedValuationSurjective (unitsAut σL) n (unitsOrd L)
-      (unitsAut_pow_eq_one hσn))
-    (happrox : HigherUnitsApprox L σL n hσn)
-    (hcomp : FiltrationComplete (higherUnits L)) :
-    (ofAddAut (unitsAut σL) n (unitsAut_pow_eq_one hσn)).tateCard₀ = n :=
-  tateCard₀_ofAddAut_of_unitNormSurjective (unitsAut_pow_eq_one hσn)
-    (unitsOrd_unitsAut L σL hval) hK
-    (unitNormSurjective_of_higherUnits L σL n hσn hval happrox hcomp)
-
 section Gates
-
-theorem gate_higherUnits_zero_ne_top
-    (hsurj : Function.Surjective (Valued.v : L → ℤᵐ⁰)) : higherUnits L 0 ≠ ⊤ := by
-  intro htop
-
-  obtain ⟨x, hx⟩ := unitsOrd_surjective L hsurj 1
-
-  have hmem : x ∈ higherUnits L 0 := by rw [htop]; exact AddSubgroup.mem_top x
-  have h2 : x ∈ (unitsOrd L).ker := (mem_ker_unitsOrd_iff L x).mpr hmem.1
-
-  rw [AddMonoidHom.mem_ker, hx] at h2
-  exact one_ne_zero h2
-
-theorem gate_separation_load_bearing :
-    ¬ FiltrationSeparated (fun _ : ℕ => (⊤ : AddSubgroup (ZMod 3))) := by
-  intro h
-  have h1 := h 1 (fun _ => AddSubgroup.mem_top 1)
-  exact absurd h1 (by decide)
-
-theorem norm_one_apply {B : Type*} [AddCommGroup B] (σ : AddAut B) (hσ : σ ^ 1 = 1)
-    (x : B) : (ofAddAut σ 1 hσ).norm x = x := by
-  rw [ofAddAut_norm_apply]
-  simp
-
-def topBotFilt (B : Type*) [AddCommGroup B] (k : ℕ) : AddSubgroup B :=
-  if k = 0 then ⊤ else ⊥
-
-theorem topBotFilt_zero (B : Type*) [AddCommGroup B] : topBotFilt B 0 = ⊤ := rfl
-
-theorem topBotFilt_succ (B : Type*) [AddCommGroup B] (k : ℕ) :
-    topBotFilt B (k + 1) = ⊥ := rfl
-
-theorem topBotFilt_antitone' (B : Type*) [AddCommGroup B] (k : ℕ) :
-    topBotFilt B (k + 1) ≤ topBotFilt B k := by
-  rw [topBotFilt_succ]
-  exact bot_le
-
-noncomputable def trivialData {B : Type*} [AddCommGroup B] (σ : AddAut B)
-    (hσ : σ ^ 1 = 1) : NormApproximationData (ofAddAut σ 1 hσ).norm where
-  src := topBotFilt B
-  tgt := topBotFilt B
-  src_antitone' := topBotFilt_antitone' B
-  tgt_antitone' := topBotFilt_antitone' B
-  map_mem k x hx := by
-    rcases k with - | k
-    · exact AddSubgroup.mem_top _
-    · rw [topBotFilt_succ] at hx ⊢
-      rw [AddSubgroup.mem_bot] at hx ⊢
-      rw [hx, map_zero]
-  approx k u _ := by
-    refine ⟨u, ?_, ?_⟩
-    · rcases k with - | k
-      · exact AddSubgroup.mem_top _
-      · rwa [topBotFilt_succ] at *
-    · rw [norm_one_apply, sub_self, topBotFilt_succ]
-      exact AddSubgroup.zero_mem _
-
-theorem topBotFilt_complete (B : Type*) [AddCommGroup B] :
-    FiltrationComplete (topBotFilt B) :=
-  filtrationComplete_of_eventually_bot
-    (antitone_nat_of_succ_le (topBotFilt_antitone' B)) (topBotFilt_succ B 0)
-
-theorem topBotFilt_separated (B : Type*) [AddCommGroup B] :
-    FiltrationSeparated (topBotFilt B) := by
-  intro b hb
-  have h1 := hb 1
-  rwa [topBotFilt_succ, AddSubgroup.mem_bot] at h1
-
-open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum in
-theorem gate_tateCard₀_adicCompletion_one :
-    (ofAddAut (unitsAut (RingEquiv.refl (gatePrime.adicCompletion ℚ))) 1
-      (unitsAut_pow_eq_one (pow_one _))).tateCard₀ = 1 := by
-  set L₂ := gatePrime.adicCompletion ℚ
-
-  have hfix : ∀ b : Additive L₂ˣ,
-      b ∈ (ofAddAut (unitsAut (RingEquiv.refl L₂)) 1
-        (unitsAut_pow_eq_one (pow_one _))).derive.ker := by
-    intro b
-    rw [AddMonoidHom.mem_ker, ofAddAut_derive_apply, sub_eq_zero]
-    exact congrArg Additive.ofMul (Units.ext rfl)
-  refine tateCard₀_ofAddAut_of_unitNormSurjective (ord := unitsOrd L₂)
-    (unitsAut_pow_eq_one (pow_one _)) (unitsOrd_unitsAut L₂ _ (fun _ => rfl)) ?_ ?_
-  ·
-
-    intro k
-    obtain ⟨x, hx⟩ := gate_unitsOrd_surjective k
-    exact ⟨x, hfix x, hx⟩
-  ·
-    refine unitNormSurjective_of_data (trivialData _ (pow_one _)) ?_
-      (topBotFilt_complete _) (topBotFilt_separated _)
-    intro b _ _
-    exact AddSubgroup.mem_top b
-
-theorem higherUnitsApprox_one (σL : L ≃+* L) (hσn : σL ^ 1 = 1) :
-    HigherUnitsApprox L σL 1 hσn := by
-  intro k u hu
-  refine ⟨u, hu.1, ?_⟩
-  rw [norm_one_apply, sub_self]
-  exact AddSubgroup.zero_mem _
 
 end Gates
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormIndex P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation.NormApproximationData P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation"
@@ -3043,9 +1817,6 @@ noncomputable def galW (τ : L ≃ₐ[K] L) : WithVal (w.1.valuation L) ≃+* Wi
 
 theorem galW_apply (τ : L ≃ₐ[K] L) (x : WithVal (w.1.valuation L)) :
     galW (w := w) τ x = WithVal.toVal (w.1.valuation L) (τ x.ofVal) := rfl
-
-theorem galW_symm_apply (τ : L ≃ₐ[K] L) (x : WithVal (w.1.valuation L)) :
-    (galW (w := w) τ).symm x = WithVal.toVal (w.1.valuation L) (τ.symm x.ofVal) := rfl
 
 theorem v_galW {τ : L ≃ₐ[K] L} (hτ : τ ∈ Dec K L v w) (x : WithVal (w.1.valuation L)) :
     Valued.v (galW (w := w) τ x) = Valued.v x := by
@@ -3812,24 +2583,6 @@ theorem idelicNorm_range_eq_std (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) :
 theorem idelicNorm_range_eq (B B' : AdeleBaseChange (𝓞 K) K (𝓞 L) L) :
     B.idelicNorm.range = B'.idelicNorm.range :=
   (idelicNorm_range_eq_std B).trans (idelicNorm_range_eq_std B').symm
-
-theorem adelicNorm_β (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) (x : AdeleRing (𝓞 K) K) :
-    B.adelicNorm (B.β x) = x ^ Module.finrank K L := by
-  letI := B.β.toAlgebra
-  rw [adelicNorm_eq_norm_symm B]
-  have hx : B.tensorEquiv.symm (B.β x) = algebraMap (AdeleRing (𝓞 K) K) ((AdeleRing (𝓞 K) K) ⊗[K] L) x := by
-    apply B.tensorEquiv.injective
-    rw [AlgEquiv.apply_symm_apply, AlgEquiv.commutes]
-    rfl
-  rw [hx, Algebra.norm_algebraMap_of_basis
-      (Algebra.TensorProduct.basis (AdeleRing (𝓞 K) K) (Module.Free.chooseBasis K L)),
-    Module.finrank_eq_card_chooseBasisIndex]
-
-theorem idelicNorm_β (B : AdeleBaseChange (𝓞 K) K (𝓞 L) L) (u : (AdeleRing (𝓞 K) K)ˣ) :
-    B.idelicNorm (Units.map (B.β : AdeleRing (𝓞 K) K →* AdeleRing (𝓞 L) L) u) = u ^ Module.finrank K L :=
-  Units.ext (by
-    rw [Units.val_pow_eq_pow_val]
-    exact adelicNorm_β B (u : AdeleRing (𝓞 K) K))
 
 end R0
 p2m_reactivate "P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandPair P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.HerbrandTriple P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCohomology P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsCarrier P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormIndex P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation.NormApproximationData P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aLocalCFT.LocalUnitsNormApproximation P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aHerbrand P2MW.S_M4aHerbrand_unitIdele_mem_idelicNorm_range.M4aHerbrand.A3L2"

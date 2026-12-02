@@ -75,13 +75,6 @@ def scalarGL : GL (Fin 2) ℝ :=
 
 @[scoped simp] lemma scalarGL_coe : (scalarGL q : Matrix (Fin 2) (Fin 2) ℝ) = !![(q : ℝ), 0; 0, (q : ℝ)] := rfl
 
-lemma scalarGL_mul_comm (y : GL (Fin 2) ℝ) : scalarGL q * y = y * scalarGL q := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, scalarGL_coe]
-  have : (!![(q : ℝ), 0; 0, (q : ℝ)] : Matrix (Fin 2) (Fin 2) ℝ) = (q : ℝ) • (1 : Matrix (Fin 2) (Fin 2) ℝ) := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp
-  rw [this, Matrix.smul_mul, Matrix.mul_smul, one_mul, mul_one]
-
 lemma val_det_scalarGL : ((Matrix.GeneralLinearGroup.det (scalarGL q) : ℝˣ) : ℝ) = (q : ℝ) ^ 2 := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, scalarGL_coe, Matrix.det_fin_two_of]; ring
 
@@ -368,10 +361,6 @@ def eps : ModularForm (Γ M H) (wt p) := Eform (p := p) H - (p : ℂ) • EWform
 def epsW : ModularForm (Γ M H) (wt p) :=
   ((p : ℂ) ^ (((wt p : ℕ) : ℤ) - 2))⁻¹ • EWform hpM hpM2 H - (p : ℂ) • Eform (p := p) H
 
-theorem coe_eps : ⇑(eps hpM hpM2 H) =
-    (⇑(E (p := p)) : ℍ → ℂ) - (p : ℂ) • ((⇑(E (p := p)) : ℍ → ℂ) ∣[((wt p : ℕ) : ℤ)] ModularForm.heckeDiagMatrix p) := by
-  rw [eps, ModularForm.coe_sub, ModularForm.IsGLPos.coe_smul, coe_Eform, coe_EWform, E_slash_W]
-
 theorem coe_epsW : ⇑(epsW hpM hpM2 H) =
     ((p : ℂ) ^ (((wt p : ℕ) : ℤ) - 2))⁻¹ • ((⇑(E (p := p)) : ℍ → ℂ) ∣[((wt p : ℕ) : ℤ)] ModularForm.heckeDiagMatrix p)
       - (p : ℂ) • (⇑(E (p := p)) : ℍ → ℂ) := by
@@ -607,10 +596,6 @@ theorem heckeV_C {R : Type*} [CommRing R] (N : ℕ) (hN : N ≠ 0) (c : R) :
     · rw [if_neg (by rw [Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hN)]; exact hc'),
         if_neg (mul_ne_zero hN hc')]
   · rw [if_neg h, if_neg]; rintro rfl; exact h (dvd_zero N)
-
-theorem map_heckeV {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (N : ℕ) (P : PowerSeries R) :
-    (PowerSeries.heckeV N P).map f = PowerSeries.heckeV N (P.map f) := by
-  ext n; simp only [PowerSeries.coeff_map, PowerSeries.coeff_heckeV]; split_ifs <;> simp
 
 theorem heckeV_PE (N : ℕ) (hN : N ≠ 0) : PowerSeries.heckeV N (PE (p := p)) =
     PowerSeries.C (sE (p := p) : ℤ) + PowerSeries.C (xE (p := p)) * PowerSeries.heckeV N (Psig (p := p)) := by

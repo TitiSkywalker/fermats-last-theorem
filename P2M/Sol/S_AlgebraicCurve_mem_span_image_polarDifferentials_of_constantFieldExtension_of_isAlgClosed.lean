@@ -36,19 +36,6 @@ section Basic
 
 variable {k L : Type*} [Field k] [Field L] [Algebra k L] (w : Place k L)
 
-theorem ord_nonneg_of_mem {f : L} (hf : f ∈ w.toValuationSubring) : 0 ≤ w.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : w.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hf' : f = ((u : w.toValuationSubring) : L) * ((π : L) ^ (n : ℤ)) := by
-    have := congrArg (fun z : w.toValuationSubring => (z : L)) hu
-    simpa [zpow_natCast] using this
-  rw [hf', w.ord_unit_smul_zpow u hπ]
-  exact Int.natCast_nonneg n
-
 theorem mem_of_ord_nonneg {f : L} (hf : f ≠ 0) (h : 0 ≤ w.ord f) : f ∈ w.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible w.toValuationSubring
   obtain ⟨u, hu⟩ := w.exists_unit_mul_zpow hf hπ
@@ -150,8 +137,6 @@ noncomputable def kerD (K' F' : Type*) [Field K'] [Field F'] [Algebra K' F'] : I
       rw [mul_inv_cancel₀ hy0]; exact Derivation.map_one_eq_zero _
     rw [Derivation.leibniz, hy, smul_zero, add_zero] at h1
     exact (smul_eq_zero.mp h1).resolve_left hy0
-
-theorem mem_kerD_iff (y : F') : y ∈ kerD K' F' ↔ D K' F' y = 0 := Iff.rfl
 
 omit [SMulCommClass K' F F'] in
 

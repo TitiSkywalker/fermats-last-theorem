@@ -100,14 +100,6 @@ theorem map_shiftLE (f : R →+* S) (h : n ≤ m) (x : TruncatedWittVector p n R
     · rfl
     · exact map_zero f
 
-theorem frobeniusFun_shiftLE (h : n ≤ m) (x : TruncatedWittVector p n R) :
-    frobeniusFun (shiftLE h x) = shiftLE h (frobeniusFun x) :=
-  TruncatedWittVector.ext fun i => by
-    simp only [coeff_frobeniusFun, coeff_shiftLE]
-    split_ifs
-    · rfl
-    · exact zero_pow hp.out.ne_zero
-
 theorem verschiebung_shiftLE (h : n ≤ m) (x : TruncatedWittVector p n R) :
     verschiebung (shiftLE h x) = shiftLE h (verschiebung x) := by
   obtain ⟨x, rfl⟩ := WittVector.truncate_surjective p n R x
@@ -186,16 +178,6 @@ theorem wittHomShiftLE_succ (x : wittHom R p n A) :
 
 theorem wittHomShiftLE_injective (h : n ≤ m) : Injective (wittHomShiftLE R p A h) :=
   fun _ _ hxy => Subtype.ext (shiftLE_injective h (congrArg Subtype.val hxy))
-
-theorem wittHomShiftLE_verschiebung (h : n ≤ m) (x : wittHom R p n A) :
-    wittHomShiftLE R p A h (wittHomVerschiebung R p n A x) =
-      wittHomVerschiebung R p m A (wittHomShiftLE R p A h x) :=
-  Subtype.ext (verschiebung_shiftLE h _).symm
-
-theorem wittHomShiftLE_frobenius [CharP R p] (h : n ≤ m) (x : wittHom R p n A) :
-    wittHomShiftLE R p A h (wittHomFrobenius R p n A x) =
-      wittHomFrobenius R p m A (wittHomShiftLE R p A h x) :=
-  Subtype.ext (frobeniusFun_shiftLE h _).symm
 
 theorem wittHomMap_shiftLE {B : Type w} [CommRing B] [Bialgebra R B] (φ : A →ₐc[R] B)
     (h : n ≤ m) (x : wittHom R p n A) :
@@ -365,10 +347,6 @@ noncomputable def dieudonneDatum : DieudonneDatum (p : ℤ) (DieudonneModule R p
 theorem pow_nsmul_of (x : wittHom R p n A) : p ^ n • of R p A n x = 0 := by
   rw [← map_nsmul, pow_nsmul_wittHom_eq_zero, map_zero]
 
-theorem exists_pow_nsmul_eq_zero (z : DieudonneModule R p A) : ∃ n : ℕ, p ^ n • z = 0 := by
-  obtain ⟨n, x, rfl⟩ := exists_of z
-  exact ⟨n, pow_nsmul_of x⟩
-
 end CharP
 
 section Map
@@ -429,43 +407,12 @@ namespace DieudonneModule.Examples
 
 variable (R : Type u) [CommRing R] (p : ℕ) [hp : Fact p.Prime]
 
-abbrev Ga : Type u := SymmetricAlgebra R R
-
-noncomputable def coordinate : Ga R := SymmetricAlgebra.ι R R 1
-
-theorem coordinate_ne_zero [Nontrivial R] : coordinate R ≠ 0 := by
-  intro h
-  have := congrArg (SymmetricAlgebra.lift (LinearMap.id : R →ₗ[R] R)) h
-  rw [coordinate, SymmetricAlgebra.lift_ι_apply, map_zero, LinearMap.id_apply] at this
-  exact one_ne_zero this
-
 theorem coeff_zero_add_of_length_one {S : Type v} [CommRing S] (x y : TruncatedWittVector p 1 S) :
     (x + y).coeff 0 = x.coeff 0 + y.coeff 0 := by
   obtain ⟨x, rfl⟩ := WittVector.truncate_surjective p 1 S x
   obtain ⟨y, rfl⟩ := WittVector.truncate_surjective p 1 S y
   rw [← map_add, WittVector.coeff_truncate, WittVector.coeff_truncate, WittVector.coeff_truncate]
   exact WittVector.add_coeff_zero x y
-
-theorem coordinate_mem_wittHom :
-    TruncatedWittVector.mk p (fun _ : Fin 1 => coordinate R) ∈ wittHom R p 1 (Ga R) := by
-  rw [mem_wittHom_iff]
-  refine TruncatedWittVector.ext fun i => ?_
-  obtain rfl : i = 0 := Subsingleton.elim _ _
-  rw [coeff_zero_add_of_length_one, TruncWitt.coeff_map, TruncWitt.coeff_map,
-    TruncWitt.coeff_map, TruncatedWittVector.coeff_mk]
-  change Coalgebra.comul (R := R) (coordinate R) = _
-  rw [coordinate, SymmetricAlgebra.comul_ι]
-  rfl
-
-theorem of_coordinate_ne_zero [Nontrivial R] :
-    DieudonneModule.of R p (Ga R) 1
-      ⟨TruncatedWittVector.mk p (fun _ : Fin 1 => coordinate R), coordinate_mem_wittHom R p⟩ ≠ 0 := by
-  intro h
-  have h1 := DieudonneModule.of_injective 1 (h.trans (map_zero _).symm)
-  have h2 := congrArg (fun x : wittHom R p 1 (Ga R) => (x : TruncatedWittVector p 1 (Ga R)).coeff 0) h1
-  simp only [TruncatedWittVector.coeff_mk, AddSubgroup.coe_zero,
-    TruncatedWittVector.coeff_zero] at h2
-  exact coordinate_ne_zero R h2
 
 end DieudonneModule.Examples
 

@@ -156,37 +156,8 @@ theorem finiteType_chartAlgFin (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgro
   (ModularCurve.finiteType_chartAlgFin_and_chartAlgInf_twoChartIntegralModel_qExpFunctionFieldC p (ΓM M H)
     (ModularCurve.translation_mem_GammaH M H) (jAt (ΓM M H) hj) (coe_jAt (ΓM M H) hj)).1
 
-theorem flat_chartAlgFin (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ)
-    (hj : jqModC ℚ ∈ qExpFunctionFieldC ℚ (⊤ : Subgroup SL(2, ℤ))) :
-    Module.Flat (R p) ↥(chartAlgFin p (ΓM M H) hj) := by
-  haveI := GaloisRep.isPrincipalIdealRing_ratLocalizedAt p
-  haveI := IsPrincipalIdealRing.isDedekindDomain (R p)
-  have hinjF : Function.Injective (algebraMap (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H))) := by
-    intro a b h
-    have : (algebraMap ℚ ↥(qExpFunctionFieldC ℚ (ΓM M H)) (a : ℚ)) = algebraMap ℚ _ (b : ℚ) := h
-    exact Subtype.ext ((algebraMap ℚ ↥(qExpFunctionFieldC ℚ (ΓM M H))).injective this)
-  haveI : Module.IsTorsionFree (R p) ↥(qExpFunctionFieldC ℚ (ΓM M H)) :=
-    Module.isTorsionFree_iff_algebraMap_injective.mpr hinjF
-  rw [IsDedekindDomain.flat_iff_torsion_eq_bot, ← Submodule.isTorsionFree_iff_torsion_eq_bot]
-  infer_instance
-
 section ord
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
-
-theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨n, u, hu⟩ :=
-    IsDiscreteValuationRing.eq_unit_mul_pow_irreducible
-      (x := (⟨f, hf⟩ : v.toValuationSubring)) (by simpa [Subtype.ext_iff] using hf0) hπ
-  have hcoe : f = ((u : v.toValuationSubring) : F) * ((π : F) ^ (n : ℤ)) := by
-    have h := congrArg (Subtype.val) hu
-    push_cast at h
-    rw [zpow_natCast]
-    exact h
-  rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
-  exact Int.natCast_nonneg n
 
 theorem mem_of_ord_nonneg (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) : f ∈ v.toValuationSubring := by
   obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring

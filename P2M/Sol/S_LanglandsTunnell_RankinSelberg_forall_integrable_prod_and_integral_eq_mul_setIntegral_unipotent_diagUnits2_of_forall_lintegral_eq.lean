@@ -61,50 +61,6 @@ theorem secondCountableTopology_localGL : SecondCountableTopology (GL (Fin 2) (p
 theorem secondCountableTopology_units : SecondCountableTopology (p.adicCompletion ℚ)ˣ :=
   (Units.isEmbedding_val₀ (G₀ := p.adicCompletion ℚ)).secondCountableTopology
 
-theorem coe_unip_eq :
-    (((unipotentGL2Hom (R := p.adicCompletion ℚ)).range : Subgroup (GL (Fin 2) (p.adicCompletion ℚ))) :
-      Set (GL (Fin 2) (p.adicCompletion ℚ))) =
-      {g : GL (Fin 2) (p.adicCompletion ℚ) | (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 0 = 1 ∧
-        (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 0 = 0 ∧
-        (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 1 1 = 1} := by
-  ext g
-  simp only [SetLike.mem_coe, MonoidHom.mem_range, Set.mem_setOf_eq]
-  constructor
-  · rintro ⟨x, rfl⟩
-    simp [unipotentGL2Hom, unipotentGL2_coe]
-  · rintro ⟨h00, h10, h11⟩
-    refine ⟨Multiplicative.ofAdd ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1), Units.ext ?_⟩
-    change ((unipotentGL2 ((g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) 0 1) : GL (Fin 2) (p.adicCompletion ℚ)) :
-      Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) = (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))
-    rw [unipotentGL2_coe]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [h00, h10, h11]
-
-theorem isClosed_unip :
-    IsClosed (((unipotentGL2Hom (R := p.adicCompletion ℚ)).range : Subgroup (GL (Fin 2) (p.adicCompletion ℚ))) :
-      Set (GL (Fin 2) (p.adicCompletion ℚ))) := by
-  rw [coe_unip_eq]
-  have hc : ∀ i j : Fin 2, Continuous fun g : GL (Fin 2) (p.adicCompletion ℚ) =>
-      (g : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i j := fun i j => (Units.continuous_val).matrix_elem i j
-  exact ((isClosed_singleton.preimage (hc 0 0)).inter
-    ((isClosed_singleton.preimage (hc 1 0)).inter (isClosed_singleton.preimage (hc 1 1))))
-
-theorem unip_comm (a b : (unipotentGL2Hom (R := p.adicCompletion ℚ)).range) : a * b = b * a := by
-  obtain ⟨x, hx⟩ := a.2
-  obtain ⟨y, hy⟩ := b.2
-  refine Subtype.ext ?_
-  change (a : GL (Fin 2) (p.adicCompletion ℚ)) * b = b * a
-  rw [← hx, ← hy, ← map_mul, ← map_mul, mul_comm]
-
-theorem isMulRightInvariant_unip [MeasurableSpace (GL (Fin 2) (p.adicCompletion ℚ))]
-    (μN : Measure (unipotentGL2Hom (R := p.adicCompletion ℚ)).range) [μN.IsMulLeftInvariant] :
-    μN.IsMulRightInvariant := by
-  constructor
-  intro g
-  have : (fun x : (unipotentGL2Hom (R := p.adicCompletion ℚ)).range => x * g) = fun x => g * x :=
-    funext fun x => unip_comm p x g
-  rw [this]
-  exact map_mul_left_eq_self μN g
-
 theorem borelSpace_units [MeasurableSpace (p.adicCompletion ℚ)] [BorelSpace (p.adicCompletion ℚ)] :
     BorelSpace (p.adicCompletion ℚ)ˣ :=
   ⟨by
@@ -153,11 +109,6 @@ theorem continuous_diagUnits2 :
     funext q; rfl
   rw [this]
   exact hval.comp ((continuous_inv.comp continuous_fst).prodMk (continuous_inv.comp continuous_snd))
-
-theorem continuous_chart :
-    Continuous fun q : GL (Fin 2) (p.adicCompletion ℚ) × ((p.adicCompletion ℚ)ˣ × (p.adicCompletion ℚ)ˣ) =>
-      diagUnits2 q.2.1 q.2.2 * q.1 :=
-  ((continuous_diagUnits2 p).comp continuous_snd).mul continuous_fst
 
 end Local
 

@@ -76,18 +76,6 @@ theorem frobenius_frobenius (x : CerednikDrinfeld.Zp2 q) :
   have := FiniteField.pow_card (x.coeff n)
   rwa [hc, pow_two] at this
 
-theorem exists_eq_natCast_add_mul_of_frobenius_eq (x : CerednikDrinfeld.Zp2 q) (hx : frobenius x = x) :
-    ∃ (m : ℕ) (c : CerednikDrinfeld.Zp2 q), x = m + (q : CerednikDrinfeld.Zp2 q) * c := by
-  have h0 : (x.coeff 0) ^ q = x.coeff 0 := by
-    have := congrArg (fun y => WittVector.coeff y 0) hx
-    simpa only [coeff_frobenius_charP] using this
-  obtain ⟨m, hm⟩ := exists_natCast_of_pow_eq q (x.coeff 0) h0
-  have hy : (x - m) ∈ Ideal.span {(q : CerednikDrinfeld.Zp2 q)} := by
-    rw [mem_span_p_iff_coeff_zero_eq_zero, ← constantCoeff_apply, map_sub, map_natCast, constantCoeff_apply,
-      ← hm, sub_self]
-  obtain ⟨c, hc⟩ := Ideal.mem_span_singleton'.mp hy
-  exact ⟨m, c, by rw [mul_comm, hc]; ring⟩
-
 theorem exists_pow_ne : ∃ ζ : GaloisField q 2, ζ ^ q ≠ ζ := by
   classical
   by_contra h
@@ -230,56 +218,7 @@ theorem commQ_act (a : Zp2 q) : CommQ X₀ (X₀.act a) := by
   rw [mul_comm, h2, FormalODModule.act_natCast] at h1
   exact (congrFun h1 i).symm
 
-theorem commQ_varpi : CommQ X₀ X₀.varpi := by
-  refine ⟨constantCoeff_varpi X₀, fun i => ?_⟩
-  have h := X₀.varpi_comp_act (q : Zp2 q)
-  rw [map_natCast, FormalODModule.act_natCast] at h
-  exact (congrFun h i).symm
-
-theorem CommQ.comp {u v : Series k} (hu : CommQ X₀ u) (hv : CommQ X₀ v) : CommQ X₀ (u.comp v) := by
-  have hsv := hasSubst_of_constantCoeff_zero hv.1
-  have hsu := hasSubst_of_constantCoeff_zero hu.1
-  refine ⟨fun i => constantCoeff_subst_eq_zero hsv hv.1 (hu.1 i), fun i => ?_⟩
-  show subst (fun j => subst v (u j)) (X₀.F.nthSeries q i) = subst (X₀.F.nthSeries q) (subst v (u i))
-  rw [← subst_comp_subst_apply hsu hsv, hu.2 i, subst_comp_subst_apply (hasSubst_of_constantCoeff_zero (constantCoeff_nth X₀)) hsv,
-    show (fun j => subst v (X₀.F.nthSeries q j)) = fun j => subst (X₀.F.nthSeries q) (v j) from funext hv.2,
-    ← subst_comp_subst_apply hsv (hasSubst_of_constantCoeff_zero (constantCoeff_nth X₀))]
-
 def Prim (h : MvPowerSeries (Fin 2) k) : Prop := constantCoeff h = 0 ∧ X₀.F.addCoboundary h ∈ I₂ X₀
-
-theorem subst_addVia_sub_mem {h : MvPowerSeries (Fin 2) k} (hh : Prim X₀ h) {u v : Series k}
-    (hu : CommQ X₀ u) (hv : CommQ X₀ v) :
-    subst (Series.addVia X₀.F u v) h - (subst u h + subst v h) ∈ I X₀ := by
-  have hsu := hasSubst_of_constantCoeff_zero hu.1
-  have hsv := hasSubst_of_constantCoeff_zero hv.1
-  have huv0 : ∀ s, constantCoeff (Sum.elim u v s) = 0 := by rintro (j | j); exacts [hu.1 j, hv.1 j]
-  have hsuv : HasSubst (Sum.elim u v) := hasSubst_of_constantCoeff_zero huv0
-
-  have e1 : subst (Series.addVia X₀.F u v) h = subst (Sum.elim u v) (subst X₀.F.toPowerSeries h) := by
-    rw [subst_comp_subst_apply X₀.F.hasSubst_toPowerSeries hsuv]; rfl
-  have e2 : subst X₀.F.toPowerSeries h = X₀.F.addCoboundary h + subst (XL (k := k)) h + subst (XR (k := k)) h := by
-    rw [MvFormalGroup.addCoboundary]; ring
-  have eL : subst (Sum.elim u v) (subst (XL (k := k)) h) = subst u h := by
-    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _) hsuv]
-    congr 1; funext t; exact subst_X hsuv _
-  have eR : subst (Sum.elim u v) (subst (XR (k := k)) h) = subst v h := by
-    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _) hsuv]
-    congr 1; funext t; exact subst_X hsuv _
-  have e3 : subst (Sum.elim u v) (X₀.F.addCoboundary h + subst (XL (k := k)) h + subst (XR (k := k)) h) =
-      subst (Sum.elim u v) (X₀.F.addCoboundary h) + subst u h + subst v h := by
-    rw [← coe_substAlgHom hsuv, map_add, map_add, coe_substAlgHom hsuv, eL, eR]
-  rw [e1, e2, e3, show ∀ a b c : MvPowerSeries (Fin 2) k, a + b + c - (b + c) = a from fun a b c => by ring]
-
-  refine subst_mem_of_mem_span _ hsuv _ _ (fun s => ?_) hh.2
-  rcases s with l | l
-  · show subst (Sum.elim u v) (subst XL (X₀.F.nthSeries q l)) ∈ I X₀
-    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _) hsuv,
-      show (fun t => subst (Sum.elim u v) (XL (k := k) t)) = u from funext fun t => subst_X hsuv _, hu.2 l]
-    exact subst_mem_span _ (constantCoeff_nth X₀) _ (hu.1 l)
-  · show subst (Sum.elim u v) (subst XR (X₀.F.nthSeries q l)) ∈ I X₀
-    rw [subst_comp_subst_apply (hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _) hsuv,
-      show (fun t => subst (Sum.elim u v) (XR (k := k) t)) = v from funext fun t => subst_X hsuv _, hv.2 l]
-    exact subst_mem_span _ (constantCoeff_nth X₀) _ (hv.1 l)
 
 end Main
 
@@ -291,14 +230,6 @@ variable {q : ℕ} [hq : Fact q.Prime] {k : Type u} [Field k] [CharP k q] [IsAlg
 def HasType (χ : Zp2 q → k) (g : MvPowerSeries (Fin 2) k) : Prop :=
   ∀ a, subst (X₀.act a) g - χ a • g ∈ I X₀
 
-theorem subst_XL_mem_I₂ {f : MvPowerSeries (Fin 2) k} (hf : f ∈ I X₀) : subst (XL (k := k)) f ∈ I₂ X₀ :=
-  subst_mem_of_mem_span _ (hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _) (X₀.F.nthSeries q) (I₂ X₀)
-    (fun i => Ideal.subset_span ⟨Sum.inl i, rfl⟩) hf
-
-theorem subst_XR_mem_I₂ {f : MvPowerSeries (Fin 2) k} (hf : f ∈ I X₀) : subst (XR (k := k)) f ∈ I₂ X₀ :=
-  subst_mem_of_mem_span _ (hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _) (X₀.F.nthSeries q) (I₂ X₀)
-    (fun i => Ideal.subset_span ⟨Sum.inr i, rfl⟩) hf
-
 abbrev vv : Fin 2 ⊕ Fin 2 → MvPowerSeries (Fin 2 ⊕ Fin 2) k :=
   Sum.elim (fun j => subst (XL (k := k)) (X₀.varpi j)) (fun j => subst (XR (k := k)) (X₀.varpi j))
 
@@ -308,61 +239,6 @@ theorem vv_const (s : Fin 2 ⊕ Fin 2) : constantCoeff (vv X₀ s) = 0 := by
       (fun t => constantCoeff_X _) (constantCoeff_varpi X₀ j)
   · exact constantCoeff_subst_eq_zero (hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _)
       (fun t => constantCoeff_X _) (constantCoeff_varpi X₀ j)
-
-theorem prim_subst_varpi {g : MvPowerSeries (Fin 2) k} (hg : Prim X₀ g) : Prim X₀ (subst X₀.varpi g) := by
-  have hsϖ := hasSubst_of_constantCoeff_zero (constantCoeff_varpi X₀)
-  have hsvv : HasSubst (vv X₀) := hasSubst_of_constantCoeff_zero (vv_const X₀)
-  have hXL : HasSubst (XL (k := k)) := hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _
-  have hXR : HasSubst (XR (k := k)) := hasSubst_of_constantCoeff_zero fun t => constantCoeff_X _
-  refine ⟨constantCoeff_subst_eq_zero hsϖ (constantCoeff_varpi X₀) hg.1, ?_⟩
-  have hF : subst X₀.F.toPowerSeries (subst X₀.varpi g) = subst (vv X₀) (subst X₀.F.toPowerSeries g) := by
-    rw [subst_comp_subst_apply hsϖ X₀.F.hasSubst_toPowerSeries, subst_comp_subst_apply X₀.F.hasSubst_toPowerSeries hsvv]
-    congr 1; funext j
-    exact X₀.isLawHom_varpi.2 j
-  have hL : subst (XL (k := k)) (subst X₀.varpi g) = subst (vv X₀) (subst (XL (k := k)) g) := by
-    rw [subst_comp_subst_apply hsϖ hXL, subst_comp_subst_apply hXL hsvv]
-    congr 1; funext j; exact (subst_X hsvv (Sum.inl j)).symm
-  have hR : subst (XR (k := k)) (subst X₀.varpi g) = subst (vv X₀) (subst (XR (k := k)) g) := by
-    rw [subst_comp_subst_apply hsϖ hXR, subst_comp_subst_apply hXR hsvv]
-    congr 1; funext j; exact (subst_X hsvv (Sum.inr j)).symm
-  have e : X₀.F.addCoboundary (subst X₀.varpi g) = subst (vv X₀) (X₀.F.addCoboundary g) := by
-    rw [MvFormalGroup.addCoboundary, MvFormalGroup.addCoboundary, hF, hL, hR, ← coe_substAlgHom hsvv, map_sub, map_sub]
-  rw [e]
-  refine subst_mem_of_mem_span _ hsvv _ _ (fun s => ?_) hg.2
-  rcases s with l | l
-  · show subst (vv X₀) (subst XL (X₀.F.nthSeries q l)) ∈ I₂ X₀
-    rw [subst_comp_subst_apply hXL hsvv, show (fun t => subst (vv X₀) (XL (k := k) t)) = fun j => subst XL (X₀.varpi j)
-      from funext fun t => subst_X hsvv (Sum.inl t), ← subst_comp_subst_apply hsϖ hXL, (commQ_varpi X₀).2 l]
-    exact subst_XL_mem_I₂ X₀ (subst_mem_span _ (constantCoeff_nth X₀) _ (constantCoeff_varpi X₀ l))
-  · show subst (vv X₀) (subst XR (X₀.F.nthSeries q l)) ∈ I₂ X₀
-    rw [subst_comp_subst_apply hXR hsvv, show (fun t => subst (vv X₀) (XR (k := k) t)) = fun j => subst XR (X₀.varpi j)
-      from funext fun t => subst_X hsvv (Sum.inr t), ← subst_comp_subst_apply hsϖ hXR, (commQ_varpi X₀).2 l]
-    exact subst_XR_mem_I₂ X₀ (subst_mem_span _ (constantCoeff_nth X₀) _ (constantCoeff_varpi X₀ l))
-
-theorem hasType_subst_varpi {g : MvPowerSeries (Fin 2) k} {χ : Zp2 q → k} (hχ : HasType X₀ χ g) :
-    HasType X₀ (fun a => χ (WittVector.frobenius a)) (subst X₀.varpi g) := by
-  intro a
-  have hsϖ := hasSubst_of_constantCoeff_zero (constantCoeff_varpi X₀)
-  have hsa := hasSubst_of_constantCoeff_zero (constantCoeff_act X₀ a)
-  have hsa' := hasSubst_of_constantCoeff_zero (constantCoeff_act X₀ (WittVector.frobenius a))
-  have e : subst (X₀.act a) (subst X₀.varpi g) = subst X₀.varpi (subst (X₀.act (WittVector.frobenius a)) g) := by
-    rw [subst_comp_subst_apply hsϖ hsa, subst_comp_subst_apply hsa' hsϖ]
-    congr 1
-    exact X₀.varpi_comp_act a
-  have e2 : subst (X₀.act a) (subst X₀.varpi g) - χ (WittVector.frobenius a) • subst X₀.varpi g =
-      subst X₀.varpi (subst (X₀.act (WittVector.frobenius a)) g - χ (WittVector.frobenius a) • g) := by
-    rw [subst_sub hsϖ, subst_smul hsϖ, e]
-  rw [e2]
-  exact CommQ.subst_mem X₀ (commQ_varpi X₀) (hχ _)
-
-theorem subst_act_comp_varpi_sub_mem {g : MvPowerSeries (Fin 2) k} {χ : Zp2 q → k} (hχ : HasType X₀ χ g) (β : Zp2 q) :
-    subst ((X₀.act β).comp X₀.varpi) g - χ β • subst X₀.varpi g ∈ I X₀ := by
-  have hsϖ := hasSubst_of_constantCoeff_zero (constantCoeff_varpi X₀)
-  have hsb := hasSubst_of_constantCoeff_zero (constantCoeff_act X₀ β)
-  have e : subst ((X₀.act β).comp X₀.varpi) g = subst X₀.varpi (subst (X₀.act β) g) := by
-    rw [subst_comp_subst_apply hsb hsϖ]; rfl
-  rw [e, ← subst_smul hsϖ, ← subst_sub hsϖ]
-  exact CommQ.subst_mem X₀ (commQ_varpi X₀) (hχ β)
 
 theorem smul_mem_I (c : k) {f : MvPowerSeries (Fin 2) k} (hf : f ∈ I X₀) : c • f ∈ I X₀ := smul_mem_ideal' _ c hf
 
@@ -555,21 +431,6 @@ theorem primJ_sub {h h'} (hh : PrimJ X₀ h) (hh' : PrimJ X₀ h') : PrimJ X₀ 
       subst_sub (hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _)]
     ring
   rw [this]; exact Ideal.sub_mem _ hh.2 hh'.2
-
-theorem prim_smul (c : k) {h} (hh : Prim X₀ h) : Prim X₀ (c • h) := by
-  refine ⟨by rw [smul_eq_C_mul, map_mul, hh.1, mul_zero], ?_⟩
-  have : X₀.F.addCoboundary (c • h) = c • X₀.F.addCoboundary h := by
-    simp only [MvFormalGroup.addCoboundary, subst_smul X₀.F.hasSubst_toPowerSeries,
-      subst_smul (hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _), smul_sub]
-  rw [this]; exact smul_mem_ideal' _ c hh.2
-
-theorem prim_add {h h'} (hh : Prim X₀ h) (hh' : Prim X₀ h') : Prim X₀ (h + h') := by
-  refine ⟨by rw [map_add, hh.1, hh'.1, add_zero], ?_⟩
-  have : X₀.F.addCoboundary (h + h') = X₀.F.addCoboundary h + X₀.F.addCoboundary h' := by
-    simp only [MvFormalGroup.addCoboundary, subst_add X₀.F.hasSubst_toPowerSeries,
-      subst_add (hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _)]
-    ring
-  rw [this]; exact Ideal.add_mem _ hh.2 hh'.2
 
 theorem hasType_smul {χ : Zp2 q → k} (c : k) {g} (hg : HasType X₀ χ g) : HasType X₀ χ (c • g) := fun a => by
   have hsa := hasSubst_of_constantCoeff_zero (constantCoeff_act X₀ a)

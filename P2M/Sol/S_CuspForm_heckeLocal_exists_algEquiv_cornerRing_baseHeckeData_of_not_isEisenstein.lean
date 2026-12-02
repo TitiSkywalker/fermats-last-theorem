@@ -453,9 +453,6 @@ noncomputable def eBC : (𝒪 ⊗[ℤ] ↥(heckeAlgebra N 2 S)) ≃ₐ[𝒪] hec
     ⟨latticeBaseChange_injective N S 𝒪 hint, latticeBaseChange_surjective N S 𝒪⟩)
     fun a => latticeBaseChange_algebraMap N S 𝒪 a
 
-theorem eBC_apply (z : 𝒪 ⊗[ℤ] ↥(heckeAlgebra N 2 S)) :
-    eBC N S 𝒪 hint z = latticeBaseChange N S 𝒪 z := rfl
-
 noncomputable def Λ : heckeBaseAlgebra N S 𝒪 →ₐ[𝒪]
     Module.End 𝒪 ↥(ModularCurve.Period.parabolicHoms 𝒪 (GammaH N ⊤) 𝒪) :=
   (Λ₀ N S 𝒪 bZ bO ρ).comp (eBC N S 𝒪 hint).symm

@@ -75,10 +75,6 @@ def sectionsPresheaf : (X.Opens)ᵒᵖ ⥤ Ab.{u} where
 scoped instance (U : (X.Opens)ᵒᵖ) : Module ((X.ringCatSheaf.obj).obj U) ((sectionsPresheaf I).obj U) :=
   inferInstanceAs (Module Γ(X, U.unop) (I.sectionsIdeal U.unop))
 
-lemma sectionsPresheaf_map_apply_coe {U V : (X.Opens)ᵒᵖ} (i : U ⟶ V)
-    (s : (sectionsPresheaf I).obj U) :
-    ((sectionsPresheaf I).map i s).1 = X.presheaf.map i s.1 := rfl
-
 def toPresheafOfModules : X.PresheafOfModules :=
   PresheafOfModules.ofPresheaf (sectionsPresheaf I) (by
     intro U V i r s
@@ -148,9 +144,6 @@ private def _root_.AlgebraicGeometry.Scheme.IdealSheafData.toModule : X.Modules 
 
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "toModule"
 
-lemma toModule_sections (U : X.Opens) :
-    ((toModule I).val.obj (op U) : Type u) = I.sectionsIdeal U := rfl
-
 private def _root_.AlgebraicGeometry.Scheme.IdealSheafData.toModuleι : toModule I ⟶ SheafOfModules.unit X.ringCatSheaf :=
   ⟨{ app := fun U => ModuleCat.ofHom
       { toFun := fun s => s.1
@@ -160,9 +153,6 @@ private def _root_.AlgebraicGeometry.Scheme.IdealSheafData.toModuleι : toModule
 
 p2m_export "AlgebraicGeometry.Scheme.IdealSheafData" "toModuleι"
 example : (SheafOfModules.unit X.ringCatSheaf : X.Modules) = 𝟙_ X.Modules := rfl
-
-lemma toModuleι_app_apply (U : (X.Opens)ᵒᵖ) (s : (toModule I).val.obj U) :
-    (toModuleι I).val.app U s = s.1 := rfl
 
 scoped instance (U : (X.Opens)ᵒᵖ) : Mono ((toModuleι I).val.app U) :=
   (ModuleCat.mono_iff_injective _).2 (fun s t h => by apply Subtype.ext; exact h)
@@ -269,12 +259,6 @@ def mulMap : (toModule I).val ⊗ (toModule J).val ⟶ (toModule (I * J)).val wh
       ((toModule I).val) (G := (toModule J).val) i s t]
     erw [mulApp_tmul, mulApp_tmul]
     exact (map_mul (X.presheaf.map i).hom s.1 t.1).symm)
-
-lemma mulMap_app_tmul (U : (X.Opens)ᵒᵖ) (s : (toModule I).val.obj U) (t : (toModule J).val.obj U) :
-    (DFunLike.coe (α := (((toModule I).val ⊗ (toModule J).val).obj U :))
-      (β := fun _ => (toModule (I * J)).val.obj U)
-      ((mulMap I J).app U).hom (s ⊗ₜ[Γ(X, U.unop)] t)).1 = s.1 * t.1 :=
-  mulApp_tmul I J U s t
 
 section good
 

@@ -120,24 +120,9 @@ structure JZeroNeronDataPrime (p : ℕ) [Fact p.Prime]
 attribute [instance] JZeroNeronDataPrime.instAddCommGroupΦ JZeroNeronDataPrime.instFiniteΦ
   JZeroNeronDataPrime.instModuleΦ
 
-def HasJZeroNeronDataPrime (p : ℕ) [Fact p.Prime] : Prop :=
-  ∀ (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p), Nonempty (JZeroNeronDataPrime p A hA)
-
 section RationalPoints
 
 variable (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-
-theorem fixedPoints_le_inertiaInvariantPoints :
-    FixedPoints.addSubgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (JZero p) ≤ inertiaInvariantPoints p A :=
-  fun _ hx σ _ => hx σ
-
-def JZeroNeronDataPrime.redComponentRat (D : JZeroNeronDataPrime p A hA) :
-    ↥(FixedPoints.addSubgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (JZero p)) →+ D.Φ :=
-  D.redComponent.comp (AddSubgroup.inclusion (fixedPoints_le_inertiaInvariantPoints p A))
-
-def JZeroNeronDataPrime.M0 (D : JZeroNeronDataPrime p A hA) :
-    AddSubgroup ↥(FixedPoints.addSubgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (JZero p)) :=
-  (D.redComponentRat p A hA).ker
 
 end RationalPoints
 

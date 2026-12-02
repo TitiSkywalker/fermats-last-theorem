@@ -129,11 +129,6 @@ theorem aeval_ne_zero_of_order_ne_zero {x : LaurentSeries k} (hx : x.order ≠ 0
   rw [haeval]
   exact ⟨hne, i, Polynomial.mem_support_iff.mpr hi, by rw [hord, hterm i hi]⟩
 
-theorem transcendental_of_order_ne_zero {x : LaurentSeries k} (hx : x.order ≠ 0) :
-    Transcendental k x := by
-  rintro ⟨p, hp, h0⟩
-  exact (aeval_ne_zero_of_order_ne_zero hx hp).1 h0
-
 theorem transcendental_of_order_coe_ne_zero {E : IntermediateField k (LaurentSeries k)} {z : E}
     (hz : (z : LaurentSeries k).order ≠ 0) : Transcendental k z := by
   rintro ⟨p, hp, h0⟩
@@ -229,12 +224,6 @@ theorem linearIndependent_pow_of_order {E : IntermediateField k (LaurentSeries k
     exact Fin.ext (by omega)
   have hall := eq_zero_of_sum_eq_zero_of_order_injOn s G hinj hsumL
   exact (hG0 i).mp (hall i hi)
-
-theorem le_rank_adjoin_simple_of_order {E : IntermediateField k (LaurentSeries k)} {x y : E}
-    {m : ℕ} (hm : 0 < m) (hx : (x : LaurentSeries k).order = -(m : ℤ))
-    (hy : (y : LaurentSeries k).order = -1) :
-    (m : Cardinal) ≤ Module.rank (IntermediateField.adjoin k ({x} : Set E)) E := by
-  simpa using (linearIndependent_pow_of_order hm hx hy).cardinal_lift_le_rank
 
 theorem le_finrank_adjoin_simple_of_order {E : IntermediateField k (LaurentSeries k)} {x y : E}
     {m : ℕ} (hm : 0 < m) (hx : (x : LaurentSeries k).order = -(m : ℤ))

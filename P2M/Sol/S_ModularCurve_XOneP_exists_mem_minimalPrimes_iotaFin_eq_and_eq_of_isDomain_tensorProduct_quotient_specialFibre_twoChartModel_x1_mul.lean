@@ -84,12 +84,6 @@ theorem chartMap_fst :
     chartMap c ι hι T ≫ pullback.fst _ _ = Spec.map (CommRingCat.ofHom Algebra.TensorProduct.includeLeftRingHom) ≫ ι := by
   rw [chartMap, Category.assoc, pullback.lift_fst, ← Category.assoc, pullbackSpecIso_inv_fst]
 
-theorem chartMap_snd :
-    chartMap c ι hι T ≫ pullback.snd _ _ =
-      Spec.map (CommRingCat.ofHom (R := T) (S := B ⊗[A] T) (Algebra.TensorProduct.includeRight.toRingHom)) := by
-  rw [chartMap, Category.assoc, pullback.lift_snd, Category.comp_id, pullbackSpecIso_inv_snd]
-  rfl
-
 scoped instance isOpenImmersion_chartMap : IsOpenImmersion (chartMap c ι hι T) := by
   unfold chartMap
   haveI := MorphismProperty.pullbackMap (P := @IsOpenImmersion)

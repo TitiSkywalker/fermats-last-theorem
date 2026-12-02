@@ -171,21 +171,6 @@ theorem mul_mem_higherUnitsAt {n : ℕ} {x y : (u.adicCompletion K)ˣ}
   refine le_trans (Valuation.map_add _ _ _) (max_le ?_ hxle)
   rw [map_mul, hx.1, one_mul]; exact hyle
 
-theorem inv_mem_higherUnitsAt {n : ℕ} {x : (u.adicCompletion K)ˣ}
-    (hx : x ∈ higherUnitsAt K u n) : x⁻¹ ∈ higherUnitsAt K u n := by
-  rw [mem_higherUnitsAt_iff] at hx ⊢
-  have hinv : Valued.v ((x⁻¹ : (u.adicCompletion K)ˣ) : u.adicCompletion K) = 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, hx.1, inv_one]
-  refine ⟨hinv, ?_⟩
-  rcases hx.2 with h0 | hxle
-  · exact Or.inl h0
-  right
-  have hexp : ((x⁻¹ : (u.adicCompletion K)ˣ) : u.adicCompletion K) - 1 =
-      -(((x⁻¹ : (u.adicCompletion K)ˣ) : u.adicCompletion K) * ((x : u.adicCompletion K) - 1)) := by
-    rw [mul_sub, mul_one, Units.inv_mul, neg_sub]
-  rw [hexp, Valuation.map_neg, map_mul, hinv, one_mul]
-  exact hxle
-
 theorem prod_mem_higherUnitsAt {n : ℕ} (s : Finset ℕ) (f : ℕ → (u.adicCompletion K)ˣ)
     (hf : ∀ i ∈ s, f i ∈ higherUnitsAt K u n) : ∏ i ∈ s, f i ∈ higherUnitsAt K u n := by
   classical
@@ -254,8 +239,6 @@ theorem U_mem (k : ℕ) : U E M v w m hstep t ht k ∈ higherUnitsAt M w.1 (m + 
 
 theorem T_succ (k : ℕ) : ((T E M v w m hstep t ht (k + 1)).1 : (v.adicCompletion E)ˣ) =
     (T E M v w m hstep t ht k).1 * (Units.map (Algebra.norm (v.adicCompletion E)) (U E M v w m hstep t ht k))⁻¹ := rfl
-
-theorem T_zero : ((T E M v w m hstep t ht 0).1 : (v.adicCompletion E)ˣ) = t := rfl
 
 noncomputable def P (k : ℕ) : (w.1.adicCompletion M)ˣ := ∏ j ∈ Finset.range k, U E M v w m hstep t ht j
 

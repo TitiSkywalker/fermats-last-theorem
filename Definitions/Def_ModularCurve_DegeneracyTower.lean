@@ -34,12 +34,6 @@ theorem coe_towerInclBar (h : N ∣ M) (x : laurentBaseChange L (modularFunction
     (towerInclBar L h x : LaurentSeries L) = (x : LaurentSeries L) :=
   IntermediateField.coe_inclusion _ x
 
-theorem towerInclBar_eq_inclusion (h : N ∣ M)
-    (h' : laurentBaseChange L (modularFunctionFieldFull N) ≤
-      laurentBaseChange L (modularFunctionFieldFull M)) :
-    towerInclBar L h = IntermediateField.inclusion h' :=
-  rfl
-
 theorem towerInclBar_comp_towerInclBar {M' : ℕ} [NeZero M'] (h₁ : N ∣ M') (h₂ : M' ∣ M)
     (h : N ∣ M) : (towerInclBar L h₂).comp (towerInclBar L h₁) = towerInclBar L h := by
   refine AlgHom.ext fun x => Subtype.ext ?_

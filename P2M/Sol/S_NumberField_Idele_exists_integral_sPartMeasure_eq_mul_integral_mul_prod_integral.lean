@@ -68,9 +68,6 @@ def sEmbed : SUnits (F := F) S →* (AdeleRing (𝓞 F) F)ˣ where
 def fromLoc : LocProd (F := F) S →* (AdeleRing (𝓞 F) F)ˣ :=
   (archEmbed (F := F)).coprod (sEmbed S)
 
-theorem fromLoc_apply (x : LocProd (F := F) S) : fromLoc S x = archEmbed x.1 * ∏ w : S, locEmbed w.1 (x.2 w) :=
-  rfl
-
 def toLoc : (AdeleRing (𝓞 F) F)ˣ →* LocProd (F := F) S :=
   MonoidHom.prod M4aHerbrand.infPart (MonoidHom.pi fun w : S => M4aHerbrand.finPart (R := 𝓞 F) (F := F) w.1)
 

@@ -30,9 +30,6 @@ namespace A2iPrime
 
 universe u
 
-theorem fstHom_toRingHom_eq (S A : Type*) [CommRing S] [CommRing A] [Algebra S A] :
-    (TrivSqZeroExt.fstHom S A A).toRingHom = (TrivSqZeroExt.fstHom A A A).toRingHom := rfl
-
 section Lattice
 
 variable {S : Type*} [AddCommGroup S] [Module.Free ℤ S]

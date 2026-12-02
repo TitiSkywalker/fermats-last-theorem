@@ -62,16 +62,6 @@ theorem isRationallyRepresented_map_of_pow (W : WeierstrassCurve F) (σ : k →�
   rintro a b rfl rfl
   exact ⟨_, Affine.Point.map_some σ h⟩
 
-theorem map_mem_rationalEndSubring_of_pow (W : WeierstrassCurve F) (σ : k →ₐ[F] k) (q : ℕ)
-    (hσ : ∀ x, σ x = x ^ q) :
-    (Affine.Point.map (W' := W) σ : AddMonoid.End (W.baseChange k).toAffine.Point) ∈
-      rationalEndSubring k W :=
-  Subring.subset_closure (Or.inr (isRationallyRepresented_map_of_pow k W σ q hσ))
-
-theorem one_mem_rationalEndSubring (W : WeierstrassCurve F) :
-    (1 : AddMonoid.End (W.baseChange k).toAffine.Point) ∈ rationalEndSubring k W :=
-  Subring.one_mem _
-
 theorem id_mem_rationalHomSet (W : WeierstrassCurve F) :
     (AddMonoidHom.id _ : (W.baseChange k).toAffine.Point →+ (W.baseChange k).toAffine.Point) ∈
       rationalHomSet k W W :=

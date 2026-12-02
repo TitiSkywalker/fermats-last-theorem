@@ -5764,12 +5764,6 @@ section Reindex
 
 variable (F : Type) [Field F] [NumberField F]
 
-noncomputable def principalMulEquiv :
-    Fˣ ≃* ↥(M4aHerbrand.principalIdeles (𝓞 F) F) :=
-  MonoidHom.ofInjective
-    (Units.map_injective (f := (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F))
-      (algebraMap F (AdeleRing (𝓞 F) F)).injective)
-
 end Reindex
 p2m_reactivate "P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.NumberField P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.NumberField.TateGlobal P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.M4aLocalCFT.LocalZetaUnramified P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.M4aLocalCFT P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.NumberField.AdelicCountability P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.M4aLocalCFT.NNRealUnitsBorel P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.NumberField.AdelicFourier P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.M4aLocalCFT.WeilDomain P2MW.S_NumberField_TateGlobal_zetaIntegral_meromorphic_continuation_fe.M4aD2Glue"
 

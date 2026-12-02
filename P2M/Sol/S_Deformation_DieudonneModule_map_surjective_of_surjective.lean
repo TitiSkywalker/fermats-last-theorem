@@ -72,29 +72,6 @@ theorem wittHomShift_surjective_of_le {n m : ℕ} (h : Surjective (wittHomShift 
   obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hnm
   exact wittHomShift_surjective_add h d
 
-theorem of_surjective_of_wittHomShift_surjective {n : ℕ} (h : Surjective (wittHomShift R p n A)) :
-    Surjective (DieudonneModule.of R p A n) := by
-
-  have key : ∀ d : ℕ, Surjective (wittHomShiftLE R p A (Nat.le_add_right n d)) := by
-    intro d
-    induction d with
-    | zero =>
-      intro y
-      exact ⟨y, by simp⟩
-    | succ d ih =>
-      intro y
-      obtain ⟨y₁, rfl⟩ := wittHomShift_surjective_add h d y
-      obtain ⟨y₀, rfl⟩ := ih y₁
-      refine ⟨y₀, ?_⟩
-      rw [← wittHomShiftLE_succ, wittHomShiftLE_shiftLE]
-  intro z
-  obtain ⟨m, y, rfl⟩ := DieudonneModule.exists_of z
-  rcases Nat.lt_or_ge n m with hnm | hmn
-  · obtain ⟨d, rfl⟩ := Nat.exists_eq_add_of_le hnm.le
-    obtain ⟨x, rfl⟩ := key d y
-    exact ⟨x, (DieudonneModule.of_shiftLE _ x).symm⟩
-  · exact ⟨wittHomShiftLE R p A hmn y, DieudonneModule.of_shiftLE hmn y⟩
-
 end DieudonneRightExact
 
 end Deformation

@@ -56,8 +56,6 @@ def N1 : k[X] := D Xs ^ 3 - ∑ ξ ∈ Xs, M1 Xs t u ξ
 
 def N0 : k[X] := -∑ ξ ∈ Xs, M0 Xs t u A a₁ a₃ ξ
 
-theorem monic_E (ξ : k) : (E Xs ξ).Monic := monic_prod_of_monic _ _ fun ξ _ => monic_X_sub_C ξ
-
 theorem natDegree_E {ξ : k} (hξ : ξ ∈ Xs) : (E Xs ξ).natDegree = Xs.card - 1 := by
   rw [E, natDegree_prod_of_monic _ _ fun ξ _ => monic_X_sub_C ξ]
   simp [Finset.card_erase_of_mem hξ]

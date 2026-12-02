@@ -115,28 +115,6 @@ def ModelFamily.trivial : ModelFamily R K (𝟙 (Spec (CommRingCat.of K))) where
   chart := fun _ => ⟨pullback.snd (𝟙 _) (specGenericFibreInclusion R K), Category.comp_id _⟩
   isOpenImmersion_chart := fun _ => inferInstance
 
-theorem gate_catchesIndexOnePoints_trivial : (ModelFamily.trivial R K).CatchesIndexOnePoints := by
-  intro R' _ _ _ _ _ K' _ _ _ _ _ _ _ _ a
-  refine ⟨PUnit.unit, ⟨Spec.map (CommRingCat.ofHom (algebraMap R R')), Category.comp_id _⟩, ?_⟩
-  exact (subsingleton_schemeHomOver_of_isIso (Spec.map (CommRingCat.ofHom (algebraMap K K')))
-    (𝟙 (Spec (CommRingCat.of K)))).allEq _ _
-
-def ModelFamily.empty {AK : Scheme.{u}} (gK : AK ⟶ Spec (CommRingCat.of K)) : ModelFamily R K gK where
-  ι := PEmpty
-  X := fun i => i.elim
-  str := fun i => i.elim
-  chart := fun i => i.elim
-  isOpenImmersion_chart := fun i => i.elim
-
-theorem gate_not_catchesIndexOnePoints_empty [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K]
-    {AK : Scheme.{u}} (gK : AK ⟶ Spec (CommRingCat.of K)) (a : SchemeHomOver (𝟙 (Spec (CommRingCat.of K))) gK) :
-    ¬ (ModelFamily.empty R K gK).CatchesIndexOnePoints := by
-  intro h
-  have ha : Spec.map (CommRingCat.ofHom (algebraMap K K)) = 𝟙 (Spec (CommRingCat.of K)) := by
-    rw [Algebra.algebraMap_self, CommRingCat.ofHom_id]; exact Spec.map_id _
-  obtain ⟨i, -, -⟩ := h R K (IsIndexOneExtension.refl R) ⟨a.1, by rw [ha]; exact a.2⟩
-  exact i.elim
-
 end Gates
 
 end NeronModelInfra

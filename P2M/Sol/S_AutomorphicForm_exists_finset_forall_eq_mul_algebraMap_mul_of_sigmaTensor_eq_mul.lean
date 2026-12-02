@@ -105,12 +105,6 @@ theorem mem_range_of_fixed (x : L) (hx : σ x = x) : x ∈ (algebraMap K L).rang
   obtain ⟨k, hk⟩ := this
   exact ⟨k, hk⟩
 
-include hgen in
-theorem pow_injective_fin {i j : ℕ} (hi : i < Module.finrank K L) (hj : j < Module.finrank K L)
-    (h : σ ^ i = σ ^ j) : i = j := by
-  have hord := orderOf_eq_finrank K L σ hgen
-  exact pow_injOn_Iio_orderOf (by rw [hord]; exact hi) (by rw [hord]; exact hj) h
-
 end Galois
 
 end K45VolB3
@@ -124,16 +118,6 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 
 local notation "Kv" => HeightOneSpectrum.adicCompletion K v
 local notation "σE" => AutomorphicForm.sigmaTensor K L (HeightOneSpectrum.adicCompletion K v) σ
-
-include hgen in
-
-theorem prod_iterate_eq_one_of_norm_eq_one (x : L ⊗[K] Kv) (hx : Algebra.norm Kv x = 1) :
-    ∏ i ∈ Finset.range (Module.finrank K L), (⇑σE)^[i] x = 1 := by
-  have h := Algebra.TensorProduct.algebraMap_norm_eq_prod_congr_apply_of_isGalois K L Kv x
-  rw [hx, map_one] at h
-  rw [h, ← prod_range_pow_eq_prod_univ K L σ hgen]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  rw [← sigmaTensor_pow, congr_apply_eq_sigmaTensor]
 
 def d (x : L ⊗[K] Kv) (i : ℕ) : L ⊗[K] Kv := ∏ j ∈ Finset.range i, (⇑σE)^[j] x
 
@@ -166,14 +150,6 @@ theorem mul_sigma_S (x θ : L ⊗[K] Kv) (hx : ∏ i ∈ Finset.range (Module.fi
   obtain ⟨m, hm⟩ : ∃ m, n = m + 1 := ⟨_, (Nat.succ_pred_eq_of_pos (hndef ▸ Module.finrank_pos)).symm⟩
   rw [hm] at hn ⊢
   rw [Finset.sum_range_succ, hn, Finset.sum_range_succ' (fun i => d K L σ v x i * (⇑σE)^[i] θ)]
-
-include hgen in
-theorem isUnit_of_prod_eq_one (x : L ⊗[K] Kv) (hx : ∏ i ∈ Finset.range (Module.finrank K L), (⇑σE)^[i] x = 1) :
-    IsUnit x := by
-  have hpos : 0 < Module.finrank K L := Module.finrank_pos
-  obtain ⟨n, hn⟩ : ∃ n, Module.finrank K L = n + 1 := ⟨_, (Nat.succ_pred_eq_of_pos hpos).symm⟩
-  rw [hn, Finset.prod_range_succ', Function.iterate_zero, id] at hx
-  exact IsUnit.of_mul_eq_one_right _ hx
 
 end Main
 

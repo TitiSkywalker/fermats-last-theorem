@@ -80,27 +80,7 @@ theorem gamma0L2Const_ne_zero (N : ℕ) [NeZero N] : gamma0L2Const N ≠ 0 := by
 instance nontrivial_gamma0L2 (N : ℕ) [NeZero N] : Nontrivial (Gamma0L2 N) :=
   ⟨gamma0L2Const N, 0, gamma0L2Const_ne_zero N⟩
 
-theorem gate_const_not_memLp_unrestricted :
-    ¬ MemLp (fun _ : ℍ => (1 : ℂ)) 2 (volume : Measure ℍ) :=
-  gate_const_not_memLp_of_infinite FLT.HyperbolicMeasure.volume_univ_eq_top
-
 example : volume (gammaFundamentalSet (Gamma0 11)) < ⊤ := volume_gamma0_lt_top 11
-
-theorem gate_level_one_volume :
-    volume (gammaFundamentalSet (Gamma0 1)) ≤ volume 𝒟 := by
-
-  have hsub : ∀ q : SL(2, ℤ) ⧸ Gamma0 1,
-      q = QuotientGroup.mk (1 : SL(2, ℤ)) := fun q => by
-    induction q using QuotientGroup.induction_on with
-    | _ a => exact (QuotientGroup.eq).mpr (Gamma0_mem.mpr (Subsingleton.elim _ _))
-  have hcover : gammaFundamentalSet (Gamma0 1) ⊆
-      (Quotient.out (QuotientGroup.mk (1 : SL(2, ℤ)) : SL(2, ℤ) ⧸ Gamma0 1))⁻¹ • 𝒟 := by
-    refine Set.iUnion_subset fun q => ?_
-    rw [hsub q]
-  calc volume (gammaFundamentalSet (Gamma0 1))
-      ≤ volume ((Quotient.out (QuotientGroup.mk (1 : SL(2, ℤ)) :
-          SL(2, ℤ) ⧸ Gamma0 1))⁻¹ • 𝒟) := measure_mono hcover
-    _ = volume 𝒟 := FLT.HyperbolicMeasure.volume_smul_sl2z _ _
 
 end FLT.L2ProductionInstance
 

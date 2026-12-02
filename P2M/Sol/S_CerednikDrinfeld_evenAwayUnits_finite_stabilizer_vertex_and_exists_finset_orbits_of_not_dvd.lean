@@ -28,11 +28,6 @@ set_option maxHeartbeats 4000000
 
 namespace TreeFeedAbs
 
-theorem set_finite_stabilizer_of_subset {P X : Type*} [Group P] [MulAction P X] {Δ Δ' : Set P} (hle : Δ' ⊆ Δ)
-    (x : X) (hfin : Set.Finite {g : P | g ∈ Δ ∧ g • x = x}) :
-    Set.Finite {g : P | g ∈ Δ' ∧ g • x = x} :=
-  hfin.subset fun g hg => ⟨hle hg.1, hg.2⟩
-
 theorem exists_finset_forall_exists_smul_mem_of_finiteIndex {G X : Type*} [Group G] [MulAction G X]
     (Γ Γ' : Subgroup G) (hfin : (Γ'.subgroupOf Γ).FiniteIndex)
     (hquot : Finite (MulAction.orbitRel.Quotient ↥Γ X)) :

@@ -74,8 +74,6 @@ theorem isClosedImmersion_of_section {k : Type u} [Field k] {X : Scheme.{u}} (x 
     (p : Spec (CommRingCat.of k) ⟶ X) (hp : p ≫ x = 𝟙 _) : IsClosedImmersion p :=
   isClosedImmersion_of_comp_eq_id x p hp
 
-theorem top_eq_one {X : Scheme.{u}} : (⊤ : X.IdealSheafData) = 1 := rfl
-
 theorem prod_top {X : Scheme.{u}} {ι : Type*} (s : Finset ι) : (∏ _i ∈ s, (⊤ : X.IdealSheafData)) = ⊤ :=
   Finset.prod_eq_one fun _ _ => rfl
 

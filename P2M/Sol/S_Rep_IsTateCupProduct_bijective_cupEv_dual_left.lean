@@ -43,9 +43,6 @@ def toD (M W : Rep.{u} k G) (f : (M : Type u) →ₗ[k] W) : (ihom M).obj W := f
 @[scoped simp] theorem ofD_toD (M W : Rep.{u} k G) (f : (M : Type u) →ₗ[k] W) : ofD M W (toD M W f) = f := rfl
 @[scoped simp] theorem toD_ofD (M W : Rep.{u} k G) (f : (ihom M).obj W) : toD M W (ofD M W f) = f := rfl
 
-theorem ihom_map_hom_apply (M : Rep.{u} k G) {X Y : Rep.{u} k G} (φ : X ⟶ Y) (f : (ihom M).obj X) :
-    ((ihom M).map φ).hom f = toD M Y (φ.hom.toLinearMap ∘ₗ ofD M X f) := rfl
-
 noncomputable def ihomSC (M : Rep.{u} k G) (X : ShortComplex (Rep.{u} k G)) : ShortComplex (Rep.{u} k G) where
   X₁ := (ihom M).obj X.X₁
   X₂ := (ihom M).obj X.X₂
@@ -86,25 +83,6 @@ theorem ev_cup_tateDelta {cup : Rep.TateCupFamily k G} (hcup : Rep.IsTateCupProd
           (cup M ((ihom M).obj X.X₁) p (q + 1) (r + 1) (by omega) x ((Rep.tateδ hE q).hom a)) := map_smul _ _ _
   exact (h3.symm.trans h2.symm).trans (hnat' _)
 
-theorem bijective_card_nsmul_ihom (M W : Rep.{u} k G)
-    (hW : Function.Bijective (fun w : W => Fintype.card G • w)) :
-    Function.Bijective (fun a : ((ihom M).obj W) => Fintype.card G • a) := by
-  let L : (W : Type u) →ₗ[k] W := Fintype.card G • LinearMap.id
-  let E : (W : Type u) ≃ₗ[k] W := LinearEquiv.ofBijective L hW
-  constructor
-  · intro a b hab
-    apply_fun ofD M W at hab
-    change ofD M W a = ofD M W b
-    refine LinearMap.ext fun m => hW.1 ?_
-    have := LinearMap.congr_fun hab m
-    exact this
-  · intro b
-    refine ⟨toD M W (E.symm.toLinearMap ∘ₗ ofD M W b), ?_⟩
-    change ofD M W (Fintype.card G • toD M W (E.symm.toLinearMap ∘ₗ ofD M W b)) = ofD M W b
-    refine LinearMap.ext fun m => ?_
-    change E (E.symm (ofD M W b m)) = ofD M W b m
-    exact E.apply_symm_apply _
-
 end generic
 
 section integral
@@ -136,8 +114,6 @@ noncomputable def Zsc : ShortComplex (Rep ℤ G) where
     exact (AddCircle.coe_eq_zero_iff (1 : ℚ)).2 ⟨n, by simp⟩))
 
 theorem Zsc_f_apply (n : ℤ) : (Zsc G).f.hom n = (n : ℚ) := rfl
-theorem Zsc_g_apply (x : ℚ) : (Zsc G).g.hom x = (x : QZ) := rfl
-
 theorem Zsc_shortExact : (Zsc G).ShortExact := by
   refine shortExact_of_hom ?_ ?_ ?_
   · intro a b hab
@@ -220,18 +196,8 @@ theorem isZero_tateCohomology_rat (n : ℤ) :
     CategoryTheory.Limits.IsZero ((Rep.trivial ℤ G ℚ).tateCohomology n) :=
   Rep.isZero_tateCohomology_of_bijective_card_nsmul _ bijective_card_nsmul_rat n
 
-theorem isZero_tateCohomology_ihom_rat (M : Rep ℤ G) (n : ℤ) :
-    CategoryTheory.Limits.IsZero (((ihom M).obj (Rep.trivial ℤ G ℚ)).tateCohomology n) :=
-  Rep.isZero_tateCohomology_of_bijective_card_nsmul _
-    (bijective_card_nsmul_ihom M (Rep.trivial ℤ G ℚ) bijective_card_nsmul_rat) n
-
 theorem bijective_tateDelta_Z (n : ℤ) : Function.Bijective (Rep.tateδ (Zsc_shortExact (G := G)) n).hom :=
   Rep.bijective_tateDelta_of_isZero _ n (isZero_tateCohomology_rat n) (isZero_tateCohomology_rat (n + 1))
-
-theorem bijective_tateDelta_E (V : Type) [AddCommGroup V] [Module.Free ℤ V] (ρ : Representation ℤ G V) (n : ℤ) :
-    Function.Bijective (Rep.tateδ (ihomSC_Z_shortExact (G := G) V ρ) n).hom :=
-  Rep.bijective_tateDelta_of_isZero _ n (isZero_tateCohomology_ihom_rat (Rep.of ρ) n)
-    (isZero_tateCohomology_ihom_rat (Rep.of ρ) (n + 1))
 
 end integral
 

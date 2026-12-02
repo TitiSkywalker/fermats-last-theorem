@@ -57,20 +57,8 @@ theorem qCoeff_smul (c : ℂ) (F : CuspForm (Γ₁ℝ M) k) (n : ℕ) :
   rw [qCoeff, qCoeff, CuspForm.IsGLPos.coe_smul, qExpansion_smul (analyticAt_cuspFunction F) c, map_smul,
     smul_eq_mul]
 
-theorem qCoeff_add (F G : CuspForm (Γ₁ℝ M) k) (n : ℕ) :
-    qCoeff (⇑(F + G)) n = qCoeff (⇑F) n + qCoeff (⇑G) n := by
-  rw [qCoeff, qCoeff, qCoeff, CuspForm.coe_add,
-    qExpansion_add (analyticAt_cuspFunction F) (analyticAt_cuspFunction G), map_add]
-
 theorem qCoeff_zero' (n : ℕ) : qCoeff (⇑(0 : CuspForm (Γ₁ℝ M) k)) n = 0 := by
   rw [qCoeff, CuspForm.coe_zero, UpperHalfPlane.qExpansion_zero, map_zero]
-
-theorem qCoeff_sum {ι : Type} (s : Finset ι) (F : ι → CuspForm (Γ₁ℝ M) k) (n : ℕ) :
-    qCoeff (⇑(∑ i ∈ s, F i)) n = ∑ i ∈ s, qCoeff (⇑(F i)) n := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, qCoeff_zero']
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, qCoeff_add, ih]
 
 theorem ne_zero_of_qCoeff_one (F : CuspForm (Γ₁ℝ M) k) (h1 : qCoeff (⇑F) 1 = 1) : F ≠ 0 := by
   rintro rfl
@@ -85,31 +73,6 @@ open CongruenceSubgroup ModularForm ModularFormClass
 open scoped MatrixGroups ModularForm ComplexConjugate
 
 variable {M : ℕ} [NeZero M]
-
-omit [NeZero M] in
-
-theorem dirichlet_pow_totient (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
-    χ (ℓ : ZMod M) ^ Nat.totient M = 1 := by
-  rw [← ZMod.coe_unitOfCoprime ℓ hℓ, ← map_pow, ← Units.val_pow_eq_pow_val, ZMod.pow_totient,
-    Units.val_one, map_one]
-
-theorem totient_ne_zero : Nat.totient M ≠ 0 := (Nat.totient_pos.2 (NeZero.pos M)).ne'
-
-theorem dirichlet_ne_zero (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
-    χ (ℓ : ZMod M) ≠ 0 := fun h0 => by
-  have h := dirichlet_pow_totient χ hℓ
-  rw [h0, zero_pow totient_ne_zero] at h
-  exact zero_ne_one h
-
-theorem conj_dirichlet (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
-    conj (χ (ℓ : ZMod M)) = (χ (ℓ : ZMod M))⁻¹ :=
-  (Complex.inv_eq_conj (Complex.norm_eq_one_of_pow_eq_one (dirichlet_pow_totient χ hℓ)
-    totient_ne_zero)).symm
-
-omit [NeZero M] in
-theorem inv_apply_dirichlet (χ : DirichletCharacter ℂ M) (ℓ : ℕ) :
-    χ⁻¹ (ℓ : ZMod M) = (χ (ℓ : ZMod M))⁻¹ :=
-  MulChar.inv_apply_eq_inv' χ _
 
 theorem dirichlet_ext {χ₁ χ₂ : DirichletCharacter ℂ M} (S : Finset ℕ)
     (h : ∀ ℓ : ℕ, ℓ.Prime → ¬ ℓ ∣ M → ℓ ∉ S → χ₁ (ℓ : ZMod M) = χ₂ (ℓ : ZMod M)) : χ₁ = χ₂ := by

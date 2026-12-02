@@ -122,9 +122,6 @@ theorem cycUnit_spec (N : ℕ) [NeZero N] :
   rw [cycUnit, IsUnit.unit_spec]
   exact (exists_isPrimitiveRoot_cyclotomicField N).choose_spec
 
-theorem cycUnit_pow (N : ℕ) [NeZero N] : cycUnit N ^ N = 1 :=
-  Units.ext (by rw [Units.val_pow_eq_pow_val, (cycUnit_spec N).pow_eq_one, Units.val_one])
-
 abbrev Kc : Type := CyclotomicField q ℚ
 
 def lconj {K : Type*} [Field K] (ζ : Kˣ) : Fin (q + 1) → LaurentSeries K :=

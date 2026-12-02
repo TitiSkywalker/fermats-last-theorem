@@ -31,19 +31,6 @@ theorem evalPt_mk {x y : F} (h : W.toAffine.Equation x y) (f : F[X][Y]) :
     evalPt W h (Affine.CoordinateRing.mk W f) = f.evalEval x y := by
   rw [evalPt, Affine.CoordinateRing.mk, AdjoinRoot.lift_mk, eval₂_evalRingHom]
 
-theorem evalEval_ψ_sq {x y : F} (h : W.toAffine.Equation x y) (n : ℤ) :
-    (W.ψ n).evalEval x y ^ 2 = (W.ΨSq n).eval x := by
-  have e := congrArg (evalPt W h) ((Affine.CoordinateRing.mk_ψ (W := W) n).trans rfl)
-  have e2 := congrArg (evalPt W h) (Affine.CoordinateRing.mk_Ψ_sq (W := W) n)
-  rw [map_pow, evalPt_mk, evalPt_mk, evalEval_C] at e2
-  rw [evalPt_mk, evalPt_mk] at e
-  rw [e, e2]
-
-theorem evalEval_φ {x y : F} (h : W.toAffine.Equation x y) (n : ℤ) :
-    (W.φ n).evalEval x y = (W.Φ n).eval x := by
-  have e := congrArg (evalPt W h) (Affine.CoordinateRing.mk_φ (W := W) n)
-  rwa [evalPt_mk, evalPt_mk, evalEval_C] at e
-
 theorem exists_equation [IsAlgClosed F] (x : F) : ∃ y, W.toAffine.Equation x y := by
   let q : F[X] := X ^ 2 + C (W.a₁ * x + W.a₃) * X - C (x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆)
   have hq : q.degree = 2 := by

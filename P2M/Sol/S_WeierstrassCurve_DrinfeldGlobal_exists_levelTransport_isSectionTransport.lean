@@ -111,14 +111,6 @@ theorem isPullback_πf : IsPullback (πf W f) (projModelStrCR (W.map f)) (projMo
 theorem πf_comp : πf W f ≫ projModelStrCR W = projModelStrCR (W.map f) ≫ Spec.map (CommRingCat.ofHom f) :=
   (isPullback_πf W f).w
 
-theorem projMap_eq_πf (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (W.map f))
-    (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (W.map f)) ≤
-      (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ)
-    (h : IsCoefficientHom W f φ) : Proj.map φ hφ = πf W f := by
-  have := projMap_eq_of_gens W (fun a ↦ MvPolynomial.C (f a)) (fun i ↦ X i) rfl φ (cφ W f) hφ (chφ W f)
-    h.1 h.2 (cφ_isCoefficientHom W f).1 (cφ_isCoefficientHom W f).2
-  first | exact this | simpa [πf] using this
-
 noncomputable def mapSec (P : Section W) : Section (W.map f) :=
   ⟨(isPullback_πf W f).lift (Spec.map (CommRingCat.ofHom f) ≫ P.1) (𝟙 _)
       (by rw [Category.assoc, P.2, Category.comp_id, Category.id_comp]),
@@ -149,14 +141,6 @@ noncomputable def πC : projModelCR (C • W) ⟶ projModelCR W := Proj.map (vφ
 scoped instance isIso_πC : IsIso (πC W C) := (vφ_spec W C).2.1
 
 theorem πC_comp : πC W C ≫ projModelStrCR W = projModelStrCR (C • W) := (vφ_spec W C).2.2
-
-theorem projMap_eq_πC (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (C • W))
-    (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (C • W)) ≤
-      (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ)
-    (h : IsVariableChangeHom W C φ) : Proj.map φ hφ = πC W C := by
-  have := projMap_eq_of_gens W (fun a ↦ MvPolynomial.C a) (vcGens C) rfl φ (vφ W C) hφ (vhφ W C)
-    h.1 (isVariableChangeHom_gens h) (vφ_spec W C).1.1 (isVariableChangeHom_gens (vφ_spec W C).1)
-  first | exact this | simpa [πC] using this
 
 noncomputable def actSec (P : Section W) : Section (C • W) :=
   ⟨P.1 ≫ inv (πC W C), by rw [Category.assoc, ← πC_comp, IsIso.inv_hom_id_assoc, P.2]⟩

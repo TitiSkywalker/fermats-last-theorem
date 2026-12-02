@@ -574,14 +574,6 @@ theorem natCast_le_ordDiff_D_of_natCast_eq_zero (x : F)
     v.ord_mul hte0 hc0, ← zpow_natCast, v.ord_zpow, ht, mul_one]
   linarith
 
-open KaehlerDifferential in
-
-theorem ord_sub_one_le_ordDiff_D (x : F)
-    [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F]
-    (v : Place K F) {f : F} (hD : D K F f ≠ 0) :
-    v.ord f - 1 ≤ v.ordDiff (D K F f) :=
-  Place.ord_sub_one_le_ordDiff_D_of_perfectField (K := K) x v hD
-
 end WildDedekind
 
 section ModularField

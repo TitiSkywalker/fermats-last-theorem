@@ -200,56 +200,6 @@ open Topology
 variable {E X I : Type*} [TopologicalSpace E] [TopologicalSpace X] [TopologicalSpace I]
 variable [DiscreteTopology I] {f : E → X} {U : Set X} {Ω : Set E}
 
-open scoped Classical in
-
-noncomputable def subtypeSheet (H : Ω ≃ₜ U × I)
-    {V : Set X} (hV : IsOpen V) (hVU : V ⊆ U) (i : I) [Nonempty Ω] :
-    OpenPartialHomeomorph Ω X where
-  toFun := fun e => ((H e).1 : X)
-  invFun := fun z => if hz : z ∈ V then H.symm (⟨z, hVU hz⟩, i) else Classical.arbitrary _
-  source := ⇑H ⁻¹' ((Subtype.val ⁻¹' V) ×ˢ ({i} : Set I))
-  target := V
-  map_source' := by
-    rintro e ⟨h1, -⟩
-    exact h1
-  map_target' := by
-    intro z hz
-    simp only [Set.mem_preimage, dif_pos hz, Homeomorph.apply_symm_apply]
-    exact Set.mem_prod.mpr ⟨hz, rfl⟩
-  left_inv' := by
-    rintro e ⟨h1, h2⟩
-    have hz : ((H e).1 : X) ∈ V := h1
-    rw [dif_pos hz]
-    have hpair : (⟨((H e).1 : X), hVU hz⟩, i) = H e := by
-      refine Prod.ext ?_ ?_
-      · exact Subtype.ext rfl
-      · exact (Set.mem_singleton_iff.mp h2).symm
-    rw [hpair, Homeomorph.symm_apply_apply]
-  right_inv' := by
-    intro z hz
-    rw [dif_pos hz, Homeomorph.apply_symm_apply]
-  open_source := by
-    refine H.continuous.isOpen_preimage _ ?_
-    exact IsOpen.prod (hV.preimage continuous_subtype_val) (isOpen_discrete _)
-  open_target := hV
-  continuousOn_toFun :=
-    ((continuous_subtype_val.comp (continuous_fst.comp H.continuous))).continuousOn
-  continuousOn_invFun := by
-    rw [continuousOn_iff_continuous_restrict]
-    have hres : V.domRestrict (fun z => if hz : z ∈ V then H.symm (⟨z, hVU hz⟩, i)
-        else Classical.arbitrary _) = fun zv : V => H.symm (⟨zv.1, hVU zv.2⟩, i) := by
-      funext zv
-      exact dif_pos zv.2
-    rw [hres]
-    exact H.symm.continuous.comp
-      (Continuous.prodMk (Continuous.subtype_mk continuous_subtype_val _) continuous_const)
-
-noncomputable def sheet (hpre : IsOpen Ω) (H : Ω ≃ₜ U × I)
-    {V : Set X} (hV : IsOpen V) (hVU : V ⊆ U) (i : I) [Nonempty Ω] :
-    OpenPartialHomeomorph E X :=
-  (hpre.isOpenEmbedding_subtypeVal.toOpenPartialHomeomorph Subtype.val).symm.trans
-    (subtypeSheet H hV hVU i)
-
 theorem sheet_decomposition (hpre : IsOpen Ω) (H : Ω ≃ₜ U × I)
     (hH : ∀ x, ((H x).1 : X) = f x)
     {V : Set X} (hV : IsOpen V) (hVU : V ⊆ U) [Nonempty Ω] :

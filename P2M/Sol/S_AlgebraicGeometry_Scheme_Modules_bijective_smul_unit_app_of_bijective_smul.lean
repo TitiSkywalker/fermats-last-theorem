@@ -51,13 +51,6 @@ lemma res_smul (N : Z.Modules) {W' W : Z.Opens} (h : W' ≤ W) (r : Γ(Z, W)) (x
     res N h (r • x) = Z.presheaf.map (homOfLE h).op r • res N h x :=
   Modules.map_smul N (homOfLE h) r x
 
-lemma app_res {N N' : Z.Modules} (φ : N ⟶ N') {W' W : Z.Opens} (h : W' ≤ W) (s : Γ(N, W)) :
-    φ.app W' (res N h s) = res N' h (φ.app W s) := by
-  have hnat := φ.mapPresheaf.naturality (homOfLE h).op
-  have hx := ConcreteCategory.congr_hom hnat s
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
-  exact hx
-
 noncomputable def smulHom (N : Z.Modules) (s : Γ(N, ⊤)) : unitMod Z ⟶ N :=
   ⟨PresheafOfModules.homMk
     { app := fun W => AddCommGrpCat.ofHom (X := Γ(Z, W.unop)) (Y := Γ(N, W.unop))
@@ -74,10 +67,6 @@ noncomputable def smulHom (N : Z.Modules) (s : Γ(N, ⊤)) : unitMod Z ⟶ N :=
     (fun W (r : Γ(Z, W.unop)) (g : Γ(Z, W.unop)) => by
       change (r * g) • resTop N W.unop s = r • (g • resTop N W.unop s)
       exact mul_smul r g _)⟩
-
-lemma smulHom_app_apply (N : Z.Modules) (s : Γ(N, ⊤)) (W : Z.Opens) (g : Γ(Z, W)) :
-    (smulHom N s).app W (show Γ(unitMod Z, W) from g) = g • resTop N W s :=
-  rfl
 
 lemma isIso_restrict_smulHom (N : Z.Modules) (s : Γ(N, ⊤)) {V : Z.Opens}
     (hs : ∀ W : Z.Opens, W ≤ V → Function.Bijective fun g : Γ(Z, W) => g • resTop N W s) :
@@ -129,8 +118,6 @@ lemma isIso_pullback_pullback_smulHom (s : Γ(M, ⊤)) {V : X.Opens}
 noncomputable def unitIso : (Modules.pullback p).obj (unitMod X) ≅ unitMod X' := by
   haveI h : IsIso (SheafOfModules.pullbackObjUnitToUnit p.toRingCatSheafHom) := inferInstance
   exact @asIso _ _ _ _ (SheafOfModules.pullbackObjUnitToUnit p.toRingCatSheafHom) h
-
-lemma unitIso_hom : (unitIso p).hom = SheafOfModules.pullbackObjUnitToUnit p.toRingCatSheafHom := rfl
 
 lemma unitIso_hom_comp_smulHom (s : Γ(M, ⊤)) :
     (unitIso p).hom ≫ smulHom (F p M) (eta p M ⊤ s) = (Modules.pullback p).map (smulHom M s) := by

@@ -242,10 +242,6 @@ abbrev W₁ : Type := midML N r S 𝒪 θ (midOpComm N S r 𝒪)
 
 def f₁ : H1 (N * r) ⊤ 𝒪 →ₗ[R] W₁ N S r 𝒪 θ := (midHeckeData N r S 𝒪 θ (midOpComm N S r 𝒪)).toML
 
-omit [NeZero r] in
-theorem f₁_apply (v : H1 (N * r) ⊤ 𝒪) :
-    f₁ N S r 𝒪 θ v = (midHeckeData N r S 𝒪 θ (midOpComm N S r 𝒪)).toML v := rfl
-
 @[reducible] def instIsLocW₁ : IsLocalizedModule 𝔖 (f₁ N S r 𝒪 θ) :=
   inferInstanceAs (IsLocalizedModule 𝔖 (LocalizedModule.mkLinearMap 𝔖 (H1 (N * r) ⊤ 𝒪)))
 

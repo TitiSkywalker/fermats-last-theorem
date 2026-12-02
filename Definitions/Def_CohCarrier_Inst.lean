@@ -102,12 +102,6 @@ def hdata [NeZero M]
   comm := hcomm
   θbar := θbar
 
-abbrev MLAt [NeZero M]
-    (hcomm : ∀ g h : Gen M S, opFamily M H S 𝒪 g * opFamily M H S 𝒪 h =
-      opFamily M H S 𝒪 h * opFamily M H S 𝒪 g)
-    (θbar : Gen M S → k) : Type :=
-  (hdata M H S 𝒪 k hcomm θbar).ML
-
 end Inst
 
 end CohCarrier

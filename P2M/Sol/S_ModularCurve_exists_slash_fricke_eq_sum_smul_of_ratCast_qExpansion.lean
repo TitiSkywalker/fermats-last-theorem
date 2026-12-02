@@ -40,12 +40,6 @@ def frickeGL [NeZero M] : GL (Fin 2) ℝ :=
 theorem val_frickeGL [NeZero M] :
     ((frickeGL M : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0] := rfl
 
-theorem det_frickeGL [NeZero M] : ((frickeGL M).det : ℝ) = M := by
-  rw [Matrix.GeneralLinearGroup.val_det_apply, val_frickeGL, Matrix.det_fin_two_of]; ring
-
-theorem det_frickeGL_pos [NeZero M] : 0 < ((frickeGL M).det : ℝ) := by
-  rw [det_frickeGL]; exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne M)
-
 theorem eq_frickeGL [NeZero M] {W : GL (Fin 2) ℝ}
     (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0]) : W = frickeGL M :=
   Units.ext (by rw [hW]; rfl)
@@ -126,11 +120,6 @@ theorem exists_isPrimitiveRoot : ∃ ζ : Qb, IsPrimitiveRoot ζ M := by
 
 variable {M}
 
-omit [NeZero M] in
-
-theorem pow_eq_pow_mod {ζ : Qb} (hζ : ζ ^ M = 1) (n : ℕ) : ζ ^ n = ζ ^ (n % M) := by
-  conv_lhs => rw [← Nat.div_add_mod n M, _root_.pow_add, _root_.pow_mul, hζ, one_pow, one_mul]
-
 variable (M) in
 
 theorem exists_coprime_forall_pow (σ : Qb ≃ₐ[ℚ] Qb) :
@@ -178,25 +167,6 @@ def res1 {k : ℤ} (f : ModularForm (ΓGL (CohCarrier.GammaH M H)) k) :
 omit [NeZero M] in
 @[scoped simp] theorem coe_res1 {k : ℤ} (f : ModularForm (ΓGL (CohCarrier.GammaH M H)) k) :
     ⇑(res1 f) = ⇑f := rfl
-
-def qExpSubmodule (M : ℕ) (H : Subgroup (ZMod M)ˣ) (k : ℤ) : Submodule ℂ (PowerSeries ℂ) where
-  carrier := {P | ∃ f : ModularForm (ΓGL (CohCarrier.GammaH M H)) k, qExpansion 1 ⇑f = P}
-  add_mem' := by
-    rintro _ _ ⟨f, rfl⟩ ⟨g, rfl⟩
-    refine ⟨f + g, ?_⟩
-    rw [ModularForm.coe_add, ModularForm.qExpansion_add one_pos
-      (one_mem_strictPeriods_of_T_mem (translation_mem_GammaH M H))]
-  zero_mem' := ⟨0, by rw [ModularForm.coe_zero, qExpansion_zero]⟩
-  smul_mem' := by
-    rintro c _ ⟨f, rfl⟩
-    refine ⟨c • f, ?_⟩
-    rw [coe_smul_form, ModularForm.qExpansion_smul one_pos
-      (one_mem_strictPeriods_of_T_mem (translation_mem_GammaH M H))]
-
-omit [NeZero M] in
-theorem mem_qExpSubmodule_iff {k : ℤ} {P : PowerSeries ℂ} :
-    P ∈ qExpSubmodule M H k ↔ ∃ f : ModularForm (ΓGL (CohCarrier.GammaH M H)) k, qExpansion 1 ⇑f = P :=
-  Iff.rfl
 
 theorem exists_gamma0_lowerRight (d : (ZMod M)ˣ) :
     ∃ γ : SL(2, ℤ), ∃ _ : γ ∈ Gamma0 M, ((γ 1 1 : ℤ) : ZMod M) = d := by

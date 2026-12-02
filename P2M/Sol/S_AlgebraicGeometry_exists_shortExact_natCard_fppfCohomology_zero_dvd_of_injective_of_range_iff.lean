@@ -356,8 +356,6 @@ def openObj (U : specInt.Fppf) (W : U.left.Opens) : specInt.Fppf :=
 def openHom (U : specInt.Fppf) (W : U.left.Opens) : openObj U W ⟶ U :=
   MorphismProperty.Over.homMk W.ι rfl trivial
 
-theorem openHom_left (U : specInt.Fppf) (W : U.left.Opens) : (openHom U W).left = W.ι := rfl
-
 scoped instance (U : specInt.Fppf) (W : U.left.affineOpens) : IsAffine (openObj U W.1).left := W.2
 
 theorem generate_openHom_mem (U : specInt.Fppf) {K : Type} (W : K → U.left.Opens)

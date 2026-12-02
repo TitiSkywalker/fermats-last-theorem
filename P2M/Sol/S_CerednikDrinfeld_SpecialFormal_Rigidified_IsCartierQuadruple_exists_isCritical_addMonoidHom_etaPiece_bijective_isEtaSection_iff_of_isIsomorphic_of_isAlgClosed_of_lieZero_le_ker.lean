@@ -79,23 +79,6 @@ theorem isEtaSection_add {O : Type} [CommRing O] (ι : Zp2 p →+* O)
   rw [map_add, map_add, smul_add]
   exact h
 
-theorem isEtaSection_zero {O : Type} [CommRing O] (ι : Zp2 p →+* O)
-    {Φ : FormalODModule p (O ⧸ pIdeal p O)}
-    (hcΦ : IsCompl (Φ.gradedPiece (Rigidified.jbar ι) 0) (Φ.gradedPiece (Rigidified.jbar ι) 1))
-    (rΦ : (Fin 2 → ℤ_[p]) →+ (Φ.toGradedCartierModuleData (Rigidified.jbar ι) hcΦ).NMod)
-    {B : Type} [CommRing B] (ψ : O →+* B)
-    (t : Rigidified p Φ B) (hOD : FormalODModule.IsODHom (t.Φbar ψ) t.Xbar t.ρ)
-    {S : Type} [CommRing S] (g : B →+* S)
-    (hc : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g) (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).M →+
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).IsCanonicalLMap L)
-    (i : Fin 2) :
-    t.IsEtaSection ι hcΦ rΦ ψ hOD g hc hcb hcΦg L hL i 0 0 := by
-  refine ⟨zero_mem _, 0, 0, 0, ?_, ?_⟩
-  · funext j; simp
-  · simp only [map_zero, smul_zero, nsmul_zero]
-
 theorem crit_of_pi_eq_zero
     (p : ℕ) [Fact p.Prime] (k : Type) [Field k] [CharP k p] [IsAlgClosed k]
     (ι : Zp2 p →+* WittVector p k)

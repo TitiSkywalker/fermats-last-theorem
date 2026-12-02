@@ -30,12 +30,6 @@ lemma isQuotientMap_proj : IsQuotientMap (proj : (d → ℝ) → UnitAddTorus d)
   rw [proj_eq_piMap]
   exact (IsOpenQuotientMap.piMap fun _ => QuotientAddGroup.isOpenQuotientMap_mk).isQuotientMap
 
-lemma proj_add_ιZ (y : d → ℝ) (n : d → ℤ) : proj (y + ιZ n) = proj y := by
-  funext i
-  show (((y i + (n i : ℝ)) : ℝ) : UnitAddCircle) = ((y i : ℝ) : UnitAddCircle)
-  rw [QuotientAddGroup.eq_iff_sub_mem, AddSubgroup.mem_zmultiples_iff]
-  exact ⟨n i, by simp⟩
-
 def ech (m : d → ℤ) (y : d → ℝ) : ℂ := Complex.exp (2 * Real.pi * Complex.I * ((∑ i, (m i : ℝ) * y i : ℝ) : ℂ))
 
 def echN (m : d → ℤ) (y : d → ℝ) : ℂ := Complex.exp (-(2 * Real.pi * Complex.I * ((∑ i, (m i : ℝ) * y i : ℝ) : ℂ)))
@@ -111,9 +105,6 @@ lemma iUnion_cubeI : (⋃ n : d → ℤ, cubeI n) = Set.univ := by
 lemma volume_cubeI (n : d → ℤ) : volume (cubeI n) = 1 := by
   rw [cubeI_eq_pi, volume_pi, Measure.pi_pi]
   simp [Real.volume_Ioc]
-
-lemma cubeI_zero : cubeI (0 : d → ℤ) = {y : d → ℝ | ∀ i, y i ∈ Ioc ((0 : d → ℝ) i) ((0 : d → ℝ) i + 1)} := by
-  ext y; simp [cubeI]
 
 lemma preimage_cubeI (n : d → ℤ) : (fun y : d → ℝ => y + ιZ n) ⁻¹' cubeI n = cubeI 0 := by
   ext y

@@ -49,10 +49,6 @@ theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ 
   subst hP; subst hQ
   rfl
 
-theorem one_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t') :
-    (L.one t).1 = (L.one t').1 := by
-  subst h; rfl
-
 theorem one_val_eq_comp (L : RelativeGroupLaw S f) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S)) :
     (L.one t').1 = t' ≫ (L.one (𝟙 (Spec (CommRingCat.of S)))).1 := by
   have h := congrArg Subtype.val (L.one_natural (𝟙 (Spec (CommRingCat.of S))) t' t' (Category.comp_id t'))

@@ -102,44 +102,6 @@ theorem eq1 (E : ∀ n : ℕ, FakeEllipticCurve Λ 1 (R ⧸ IsLocalRing.maximalI
     pullback.condition
   rw [← (hZ2 n).lift_fst _ _ hX, Category.assoc, Category.assoc, hj n]
 
-theorem j2_cond (E : ∀ n : ℕ, FakeEllipticCurve Λ 1 (R ⧸ IsLocalRing.maximalIdeal R ^ (n + 1)))
-    {r : ℕ} (Z : Scheme.{0}) (G : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) R))
-    (jz : ∀ n : ℕ, (E n).A ⟶ Z)
-    (hZ2 : ∀ n, IsPullback (jz n) (E n).f (G ≫ ProjSpace.π R r) (sRm R n)) (n : ℕ) :
-    (pullback.fst (E n).f (E n).f ≫ jz n) ≫ (G ≫ ProjSpace.π R r) = (pullback.snd (E n).f (E n).f ≫ jz n) ≫ (G ≫ ProjSpace.π R r) := by
-  rw [Category.assoc, Category.assoc, (hZ2 n).w, ← Category.assoc, ← Category.assoc, pullback.condition]
-
-theorem eq2 (E : ∀ n : ℕ, FakeEllipticCurve Λ 1 (R ⧸ IsLocalRing.maximalIdeal R ^ (n + 1)))
-    {r : ℕ} (Z : Scheme.{0}) (G : Z ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (r + 1)) R)) [IsFinite G]
-    (jz : ∀ n : ℕ, (E n).A ⟶ Z)
-    (hZ2 : ∀ n, IsPullback (jz n) (E n).f (G ≫ ProjSpace.π R r) (sRm R n))
-    (φ₁ φ₂ : pullback (G ≫ ProjSpace.π R r) (G ≫ ProjSpace.π R r) ⟶ Z)
-    (h₁ : φ₁ ≫ (G ≫ ProjSpace.π R r) = pullback.fst (G ≫ ProjSpace.π R r) (G ≫ ProjSpace.π R r) ≫ (G ≫ ProjSpace.π R r))
-    (h₂ : φ₂ ≫ (G ≫ ProjSpace.π R r) = pullback.fst (G ≫ ProjSpace.π R r) (G ≫ ProjSpace.π R r) ≫ (G ≫ ProjSpace.π R r))
-    (hj : ∀ n, pullback.lift (pullback.fst (E n).f (E n).f ≫ jz n) (pullback.snd (E n).f (E n).f ≫ jz n) (j2_cond E Z G jz hZ2 n) ≫ φ₁ =
-      pullback.lift (pullback.fst (E n).f (E n).f ≫ jz n) (pullback.snd (E n).f (E n).f ≫ jz n) (j2_cond E Z G jz hZ2 n) ≫ φ₂) :
-    φ₁ = φ₂ := by
-  obtain ⟨K, GP, hGPfin, hGP⟩ :=
-    AlgebraicGeometry.exists_isFinite_projSpace_pullback_of_isFinite_projSpace
-      (G ≫ ProjSpace.π R r) (G ≫ ProjSpace.π R r) r G rfl r G rfl
-  haveI := hGPfin
-  refine IdentEngine.eq_of_forall_pullback_fst_truncation_comp_eq R (IsLocalRing.maximalIdeal R) (sRm R) (sRm_eq R)
-    (pullback.fst (G ≫ ProjSpace.π R r) (G ≫ ProjSpace.π R r) ≫ (G ≫ ProjSpace.π R r)) K GP hGP
-    (G ≫ ProjSpace.π R r) r G rfl φ₁ φ₂ h₁ h₂ fun n => ?_
-  set F := pullback.fst (pullback.fst (G ≫ ProjSpace.π R r) (G ≫ ProjSpace.π R r) ≫ (G ≫ ProjSpace.π R r)) (sRm R n) with hF
-  set τ := pullback.snd (pullback.fst (G ≫ ProjSpace.π R r) (G ≫ ProjSpace.π R r) ≫ (G ≫ ProjSpace.π R r)) (sRm R n) with hτ
-  have hX : (F ≫ pullback.fst _ _) ≫ (G ≫ ProjSpace.π R r) = τ ≫ sRm R n := by
-    rw [Category.assoc]; exact pullback.condition
-  have hY : (F ≫ pullback.snd _ _) ≫ (G ≫ ProjSpace.π R r) = τ ≫ sRm R n := by
-    rw [Category.assoc, ← pullback.condition]; exact pullback.condition
-  have hκ : F = pullback.lift ((hZ2 n).lift _ _ hX) ((hZ2 n).lift _ _ hY)
-        (by rw [(hZ2 n).lift_snd, (hZ2 n).lift_snd]) ≫
-      pullback.lift (pullback.fst (E n).f (E n).f ≫ jz n) (pullback.snd (E n).f (E n).f ≫ jz n) (j2_cond E Z G jz hZ2 n) := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, (hZ2 n).lift_fst]
-    · rw [Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, (hZ2 n).lift_fst]
-  rw [hκ, Category.assoc, Category.assoc, hj n]
-
 end IdentKit
 
 namespace IdentKit

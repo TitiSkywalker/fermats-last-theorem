@@ -27,10 +27,6 @@ def restrictA (A : Type) {L : Type} [CommRing A] [Field L] [Algebra A L] {E E' :
       change f (algebraMap A E a) = algebraMap A E' a
       rw [IsScalarTower.algebraMap_apply A L E, IsScalarTower.algebraMap_apply A L E', AlgHom.commutes] }
 
-theorem restrictA_apply {A L : Type} [CommRing A] [Field L] [Algebra A L] {E E' : Type} [Field E] [Field E']
-    [Algebra L E] [Algebra L E'] [Algebra A E] [Algebra A E'] [IsScalarTower A L E] [IsScalarTower A L E']
-    (f : E →ₐ[L] E') (x : E) : restrictA A f x = f x := rfl
-
 theorem chartData
     (N : ℕ) [NeZero N] (L : Type) [Field L] [CharZero L]
     (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A L] [IsFractionRing A L]

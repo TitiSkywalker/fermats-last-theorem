@@ -128,11 +128,6 @@ noncomputable def te : ((AdeleRing (𝓞 K) K) ⊗[K] L) ≃ₐ[AdeleRing (𝓞 
 theorem te_tmul_one (x : 𝔸K) : te K L (x ⊗ₜ[K] (1 : L)) = genuineβ K L x :=
   genuineTensorEquiv_tmul_one K L x
 
-theorem te_one_tmul (l : L) : te K L ((1 : 𝔸K) ⊗ₜ[K] l) = algebraMap L (𝔸L) l :=
-  genuineTensorEquiv_one_tmul K L l
-
-theorem algebraMap_eq_β (x : 𝔸K) : algebraMap (𝔸K) (𝔸L) x = genuineβ K L x := rfl
-
 theorem act_apply (τ : L ≃ₐ[K] L) (x : 𝔸L) :
     (genuineDescentDatum K L).act τ x = te K L (R3HC1.conj (𝔸K) τ ((te K L).symm x)) := rfl
 

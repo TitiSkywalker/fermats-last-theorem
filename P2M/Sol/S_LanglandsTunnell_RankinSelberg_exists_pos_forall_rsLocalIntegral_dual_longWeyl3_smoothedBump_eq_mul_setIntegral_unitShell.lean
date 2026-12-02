@@ -81,9 +81,6 @@ theorem continuous_psiInv : Continuous fun x : F => (psiLocal ℚ p)⁻¹ x := b
   rw [h]
   exact (continuous_psiLocal ℚ p).comp continuous_neg
 
-theorem psiInv_add (a b : F) : (psiLocal ℚ p)⁻¹ (a + b) = (psiLocal ℚ p)⁻¹ a * (psiLocal ℚ p)⁻¹ b :=
-  AddChar.map_add_eq_mul _ _ _
-
 theorem continuous_of_rightInvariant {Γ : Type*} [Group Γ] [TopologicalSpace Γ] [IsTopologicalGroup Γ]
     (f : Γ → ℂ) (U : Subgroup Γ) (hU : IsOpen (U : Set Γ)) (hf : ∀ k ∈ U, ∀ g : Γ, f (g * k) = f g) :
     Continuous f := by
@@ -95,46 +92,6 @@ theorem continuous_of_rightInvariant {Γ : Type*} [Group Γ] [TopologicalSpace �
     obtain ⟨k, hk, rfl⟩ := hh
     exact (hf k hk g).symm
   exact continuousAt_const.congr hev
-
-theorem continuous_transposeInvN : Continuous fun g : G => transposeInvN (Fin 2) g := by
-  rw [Units.continuous_iff]
-  exact ⟨Units.continuous_coe_inv.matrix_transpose, Units.continuous_val.matrix_transpose⟩
-
-theorem continuous_transposeInv3 : Continuous fun g : G₃ => transposeInv3 g := by
-  rw [Units.continuous_iff]
-  exact ⟨Units.continuous_coe_inv.matrix_transpose, Units.continuous_val.matrix_transpose⟩
-
-theorem continuous_entry (i j : Fin 2) : Continuous fun g : G => (g : Mat) i j :=
-  (Units.continuous_val).matrix_elem i j
-
-theorem continuous_iotaGL : Continuous fun g : G => (iotaGL g : G₃) := by
-  rw [Units.continuous_iff]
-  have hc : ∀ i j : Fin 2, Continuous fun g : G => (g : Mat) i j := continuous_entry p
-  have hci : ∀ i j : Fin 2, Continuous fun g : G => ((g⁻¹ : G) : Mat) i j := fun i j =>
-    (Units.continuous_coe_inv).matrix_elem i j
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;>
-      simp only [Function.comp_apply, coe_iotaGL, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val',
-        Matrix.cons_val_fin_one] <;>
-      first | exact continuous_const | exact hc _ _
-  · have h : ∀ g : G, ((((iotaGL g : G₃)⁻¹ : G₃)) : Matrix (Fin 3) (Fin 3) F) = embedMat2 ((g⁻¹ : G) : Mat) :=
-      fun g => by rw [← map_inv, coe_iotaGL]
-    simp_rw [h]
-    refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;>
-      simp only [embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.empty_val', Matrix.cons_val_fin_one] <;>
-      first | exact continuous_const | exact hci _ _
-
-theorem continuous_modulus_det :
-    Continuous fun g : G =>
-      ((modulus ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) : ℝ) : ℂ) := by
-  have : (fun g : G => ((modulus ((Matrix.GeneralLinearGroup.det g : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) :
-      ℝ) : ℂ)) = fun g : G => ((‖(g : Mat).det‖ : ℝ) : ℂ) := by
-    funext g
-    rw [coe_modulus_eq_norm, Matrix.GeneralLinearGroup.val_det_apply]
-  rw [this]
-  exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
 
 def phiHat (φ : F → ℂ) : F → ℂ := tateFourier (psiLocal ℚ p)⁻¹ (selfDualHaarAt ℚ p) φ
 
@@ -239,24 +196,6 @@ theorem v_det_eq_one_of_mem_K2 {k : G} (hk : k ∈ K₂) :
 theorem modulus_det_eq_one_of_mem_K2 {k : G} (hk : k ∈ K₂) :
     modulus ((Matrix.GeneralLinearGroup.det k : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) = 1 :=
   modulus_eq_one_of_v_eq_one p (v_det_eq_one_of_mem_K2 p hk)
-
-theorem diagUnits2_mem_K2 {x y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ}
-    (hx : Valued.v (x : F) = 1) (hy : Valued.v (y : F) = 1) : (diagUnits2 x y : G) ∈ K₂ := by
-  rw [mem_K2_iff]
-  have hxi : Valued.v (((x⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ)) : F) = 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, hx, inv_one]
-  have hyi : Valued.v (((y⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ)) : F) = 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, hy, inv_one]
-  have hval : ((diagUnits2 x y : G) : Mat) = !![(x : F), 0; 0, (y : F)] := rfl
-  have hinv : (((diagUnits2 x y : G)⁻¹ : G) : Mat) =
-      !![(((x⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ)) : F), 0; 0, (((y⁻¹ : (HeightOneSpectrum.adicCompletion ℚ p)ˣ)) : F)] := rfl
-  constructor
-  · intro i j
-    rw [hval]
-    fin_cases i <;> fin_cases j <;> simp [hx, hy]
-  · intro i j
-    rw [hinv]
-    fin_cases i <;> fin_cases j <;> simp [hx, hy, hxi, hyi]
 
 end KTwo
 
@@ -368,8 +307,6 @@ theorem isCompact_sphereOne : IsCompact {y : F | Valued.v y = 1} :=
   (isCompact_integers p).of_isClosed_subset (isClosed_sphereOne p) fun y hy => le_of_eq hy
 
 def unitSet : Set Fˣ := {t : Fˣ | Valued.v (t : F) = 1}
-
-theorem unitSet_eq_preimage : unitSet p = Units.val ⁻¹' {y : F | Valued.v y = 1} := rfl
 
 theorem isClosed_unitSet : IsClosed (unitSet p) :=
   (isClosed_sphereOne p).preimage Units.continuous_val
@@ -502,8 +439,6 @@ theorem continuous_scalar3 : Continuous fun t : Fˣ => (Matrix.GeneralLinearGrou
 abbrev Coord : Type := F × Fˣ × Fˣ × F
 
 def chart (q : Coord p) : G := unipotentGL2 q.1 * diagUnits2 q.2.2.1 q.2.1 * lowerUnipotentGL2 q.2.2.2
-
-theorem chart_eq : (chart p : Coord p → G) = fun q => unipotentGL2 q.1 * diagUnits2 q.2.2.1 q.2.1 * lowerUnipotentGL2 q.2.2.2 := rfl
 
 theorem continuous_chart : Continuous (chart p) := by
   unfold chart

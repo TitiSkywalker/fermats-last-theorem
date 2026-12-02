@@ -171,13 +171,6 @@ noncomputable def algHomOfFac {B : Type u} [CommRing B] [Algebra k B] (t : Spec 
     Away 𝒜 (MvPolynomial.X i) →ₐ[k] B :=
   { φ.hom with commutes' := apply_algebraMap_of_fac 𝔓 t htf i φ hφ }
 
-theorem algHomOfFac_apply {B : Type u} [CommRing B] [Algebra k B] (t : Spec (CommRingCat.of B) ⟶ X)
-    (htf : t ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k B))) (i : Fin (N + 1))
-    (φ : CommRingCat.of (Away 𝒜 (MvPolynomial.X i)) ⟶ CommRingCat.of B)
-    (hφ : t ≫ 𝔓.toProj = Spec.map φ ≫ Proj.awayι 𝒜 (MvPolynomial.X i) (ProjSpace.X_mem_one k N i) one_pos)
-    (z : Away 𝒜 (MvPolynomial.X i)) :
-    algHomOfFac 𝔓 t htf i φ hφ z = φ.hom z := rfl
-
 theorem ofHom_algHomOfFac {B : Type u} [CommRing B] [Algebra k B] (t : Spec (CommRingCat.of B) ⟶ X)
     (htf : t ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k B))) (i : Fin (N + 1))
     (φ : CommRingCat.of (Away 𝒜 (MvPolynomial.X i)) ⟶ CommRingCat.of B)

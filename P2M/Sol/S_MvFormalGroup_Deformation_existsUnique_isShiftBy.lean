@@ -95,22 +95,6 @@ variable {B : Type} [CommRing B] [IsLocalRing B] {d n : ℕ} (G : MvFormalGroup 
 
 def pert (l : Fin d) : MvPowerSeries (Fin d ⊕ Fin d) B := G.toPowerSeries l + ∑ i, j i • Z i l
 
-include hjm in
-theorem smul_eq_of_map_eq {σ : Type} (i : Fin n) (T T' : MvPowerSeries σ B)
-    (h : MvPowerSeries.map (residue B) T = MvPowerSeries.map (residue B) T') : j i • T = j i • T' :=
-  MvPowerSeries.smul_eq_smul_of_forall_coeff_sub_mem_of_forall_mul_eq_zero (maximalIdeal B) (j i) (hjm i) T T' fun m => by
-    rw [← Ideal.Quotient.eq, ← MvPowerSeries.coeff_map, ← MvPowerSeries.coeff_map]
-    exact congrArg (MvPowerSeries.coeff m) h
-
-include hjm in
-theorem smul_eq_zero_of_map_eq_zero {σ : Type} (i : Fin n) (T : MvPowerSeries σ B)
-    (h : MvPowerSeries.map (residue B) T = 0) : j i • T = 0 := by
-  rw [smul_eq_of_map_eq j hjm i T 0 (by rw [h, map_zero]), smul_zero]
-
-include hjm in
-theorem mul_eq_zero_of_residue_eq_zero (i : Fin n) (m : B) (hm : residue B m = 0) : j i * m = 0 := by
-  rw [mul_comm]; exact hjm i m ((IsLocalRing.residue_eq_zero_iff m).mp hm)
-
 end Pert
 
 section PertAssoc

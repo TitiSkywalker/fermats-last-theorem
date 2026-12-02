@@ -35,9 +35,6 @@ theorem neg_eq_S_mul_S_mul (g : SL(2, ℤ)) : -g = S * (S * g) := by
 theorem T_mul_eq (g : SL(2, ℤ)) : T * g = -(S * (S * T * g)) := by
   rw [← mul_assoc S, S_mul_U, neg_mul, neg_neg]
 
-theorem U_mul_T_pow (g : SL(2, ℤ)) (j : ℕ) : S * T * (T ^ j * g) = S * (T ^ (j + 1) * g) := by
-  rw [pow_succ']; group
-
 section Invariant
 
 variable {X : Sort*}
@@ -106,15 +103,6 @@ theorem sum_eq_sum_orbits (F : G ⧸ H → M) :
 
 omit [Fintype (G ⧸ H)] [Fintype (orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H))] in
 
-theorem minimalPeriod_pow_smul (q₀ : G ⧸ H) (j : ℕ) [Finite (G ⧸ H)] :
-    Function.minimalPeriod (t • ·) (t ^ j • q₀) = Function.minimalPeriod (t • ·) q₀ := by
-  have hper : q₀ ∈ Function.periodicPts (t • ·) :=
-    Function.minimalPeriod_pos_iff_mem_periodicPts.mp (NeZero.pos _)
-  have := Function.minimalPeriod_apply_iterate hper j
-  rwa [smul_iterate] at this
-
-omit [Fintype (G ⧸ H)] [Fintype (orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H))] in
-
 theorem sum_period_shift_one (q₀ : G ⧸ H) (F : G ⧸ H → M) :
     ∑ k ∈ Finset.range (Function.minimalPeriod (t • ·) q₀), F (t ^ (k + 1) • q₀) =
       ∑ k ∈ Finset.range (Function.minimalPeriod (t • ·) q₀), F (t ^ k • q₀) := by
@@ -124,91 +112,10 @@ theorem sum_period_shift_one (q₀ : G ⧸ H) (F : G ⧸ H → M) :
   rw [h', pow_minimalPeriod_smul, pow_zero, one_smul] at h
   exact add_right_cancel h
 
-omit [Fintype (G ⧸ H)] [Fintype (orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H))] in
-
-theorem sum_period_shift (q₀ : G ⧸ H) (F : G ⧸ H → M) (j : ℕ) [Finite (G ⧸ H)] :
-    ∑ k ∈ Finset.range (Function.minimalPeriod (t • ·) (t ^ j • q₀)), F (t ^ k • (t ^ j • q₀)) =
-      ∑ k ∈ Finset.range (Function.minimalPeriod (t • ·) q₀), F (t ^ k • q₀) := by
-  rw [minimalPeriod_pow_smul]
-  induction j with
-  | zero => simp
-  | succ j ih =>
-    rw [← ih]
-    have h1 := sum_period_shift_one H t (t ^ j • q₀) F
-    rw [minimalPeriod_pow_smul] at h1
-    rw [← h1]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [smul_smul, smul_smul, ← pow_add, ← pow_add, show k + (j + 1) = k + 1 + j by omega]
-
-omit [Fintype (G ⧸ H)] [Fintype (orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H))] in
-
-theorem exists_out_eq_pow_smul (q₀ : G ⧸ H) [Finite (G ⧸ H)] :
-    ∃ j : ℕ, (Quotient.mk (orbitRel (Subgroup.zpowers t) (G ⧸ H)) q₀ :
-      orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H)).out = t ^ j • q₀ := by
-  have hmem : (Quotient.mk (orbitRel (Subgroup.zpowers t) (G ⧸ H)) q₀ :
-      orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H)).out ∈ orbit (Subgroup.zpowers t) q₀ :=
-    orbitRel_apply.mp (Quotient.exact (Quotient.out_eq _))
-  obtain ⟨⟨z, hz⟩, hzq⟩ := mem_orbit_iff.mp hmem
-  obtain ⟨i, rfl⟩ := Subgroup.mem_zpowers_iff.mp hz
-  refine ⟨(i % (Function.minimalPeriod (t • ·) q₀ : ℤ)).toNat, ?_⟩
-  rw [← hzq]
-  change t ^ i • q₀ = _
-  rw [← zpow_natCast, Int.toNat_of_nonneg (Int.emod_nonneg _ (by exact_mod_cast (NeZero.ne _))),
-    zpow_smul_mod_minimalPeriod]
-
-theorem sum_range_mul_of_periodic (F : ℕ → M) (w : ℕ) (hF : ∀ k, F (k + w) = F k) (m : ℕ) :
-    ∑ k ∈ Finset.range (w * m), F k = m • ∑ k ∈ Finset.range w, F k := by
-  have hper : ∀ m k, F (w * m + k) = F k := by
-    intro m
-    induction m with
-    | zero => simp
-    | succ m ih =>
-      intro k
-      rw [Nat.mul_succ, show w * m + w + k = w * m + (k + w) by ring, ih, hF]
-  induction m with
-  | zero => simp
-  | succ m ih =>
-    rw [Nat.mul_succ, Finset.sum_range_add, ih, succ_nsmul]
-    congr 1
-    exact Finset.sum_congr rfl fun k _ => hper m k
-
-theorem sum_mul_indicator_class [DecidableEq (orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H))]
-    (F : G ⧸ H → M) (q₀ : G ⧸ H) :
-    ∑ x, (if (Quotient.mk (orbitRel (Subgroup.zpowers t) (G ⧸ H)) x :
-        orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H)) =
-        Quotient.mk (orbitRel (Subgroup.zpowers t) (G ⧸ H)) q₀ then F x else 0) =
-      ∑ k ∈ Finset.range (Function.minimalPeriod (t • ·) q₀), F (t ^ k • q₀) := by
-  classical
-  rw [sum_eq_sum_orbits H t]
-  rw [Finset.sum_eq_single (Quotient.mk (orbitRel (Subgroup.zpowers t) (G ⧸ H)) q₀)]
-  · obtain ⟨j, hj⟩ := exists_out_eq_pow_smul H t q₀
-    rw [hj, ← sum_period_shift H t q₀ F j]
-    refine Finset.sum_congr rfl fun k _ => ?_
-    rw [if_pos]
-    apply Quotient.sound
-    refine ⟨⟨t ^ (k + j), Subgroup.npow_mem_zpowers t (k + j)⟩, ?_⟩
-    change t ^ (k + j) • q₀ = _
-    rw [pow_add, mul_smul]
-  · intro c _ hc
-    refine Finset.sum_eq_zero fun k _ => ?_
-    rw [if_neg]
-    intro h
-    apply hc
-    rw [← h]
-    have hc' : (Quotient.mk (orbitRel (Subgroup.zpowers t) (G ⧸ H)) (t ^ k • c.out) :
-        orbitRel.Quotient (Subgroup.zpowers t) (G ⧸ H)) = Quotient.mk _ c.out :=
-      Quotient.sound ⟨⟨t ^ k, Subgroup.npow_mem_zpowers t k⟩, rfl⟩
-    rw [hc', Quotient.out_eq]
-  · intro h; exact absurd (Finset.mem_univ _) h
-
 end OrbitSums
 
 theorem U_mul_U : S * T * (S * T) = T⁻¹ * S := by
   ext i j; fin_cases i <;> fin_cases j <;> rfl
-
-theorem S_mul_U_mul_U (g : SL(2, ℤ)) : S * (S * T * (S * T * g)) = -(T * (S * T * g)) := by
-  have : S * (S * T * (S * T * g)) = S * (S * T) * (S * T * g) := by group
-  rw [this, S_mul_U, neg_mul]
 
 section PM
 
@@ -279,9 +186,6 @@ theorem neg_smul' (g : SL(2, ℤ)) (q : Qb Γ) : (-g) • q = g • q := by
 
 theorem S_S_smul (q : Qb Γ) : S • S • q = q := by
   rw [smul_smul, S_mul_S, neg_one_smul]
-
-theorem S_inv_smul (q : Qb Γ) : S⁻¹ • q = S • q := by
-  rw [ModularGroup.S_inv, neg_smul']
 
 theorem U_U_U_smul (q : Qb Γ) : (S * T) • (S * T) • (S * T) • q = q := by
   rw [smul_smul, smul_smul, U_cube, neg_one_smul]
@@ -617,8 +521,6 @@ def Inv (g₀ : SL(2, ℤ)) : Submodule ℤ (Qb Γ → ℤ) where
   add_mem' := by intro a b ha hb q; simp only [Pi.add_apply, ha q, hb q]
   smul_mem' := by intro c a ha q; simp only [Pi.smul_apply, ha q]
 
-theorem mem_Inv {g₀ : SL(2, ℤ)} {a : Qb Γ → ℤ} : a ∈ Inv Γ g₀ ↔ ∀ q, a (g₀ • q) = a q := Iff.rfl
-
 def Bd : Submodule ℤ (Qb Γ → ℤ) := Inv Γ S ⊔ Inv Γ (S * T)
 
 def dS : (Qb Γ → ℤ) →ₗ[ℤ] (Qb Γ → ℤ) where
@@ -642,11 +544,6 @@ theorem const_of_S_U {X : Type*} (F : Qb Γ → X) (hS : ∀ q, F (S • q) = F 
       (fun g => by simpa [Quotient.smul_mk] using hS (QuotientGroup.mk g))
       (fun g => by simpa [Quotient.smul_mk] using hU (QuotientGroup.mk g)) g
     exact this
-
-theorem const_of_S_T {X : Type*} (F : Qb Γ → X) (hS : ∀ q, F (S • q) = F q)
-    (hT : ∀ q, F (T • q) = F q) (q : Qb Γ) : F q = F (QuotientGroup.mk 1) := by
-  refine const_of_S_U F hS (fun q => ?_) q
-  rw [mul_smul, hS, hT]
 
 theorem sum_smul_eq (g₀ : SL(2, ℤ)) (F : Qb Γ → ℤ) : ∑ q, F (g₀ • q) = ∑ q, F q :=
   Fintype.sum_equiv (MulAction.toPerm g₀) _ _ (fun _ => rfl)

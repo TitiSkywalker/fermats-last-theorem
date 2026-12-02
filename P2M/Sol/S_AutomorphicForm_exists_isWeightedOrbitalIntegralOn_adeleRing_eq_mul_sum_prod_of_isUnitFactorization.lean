@@ -104,18 +104,6 @@ theorem inv_mem_localIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g : Gv (K := 
     (hg : g ∈ localIntegralSet K v) : g⁻¹ ∈ localIntegralSet K v :=
   inv_mem_integralUnitsSet _ hg
 
-theorem mul_mem_localIntegralSet_iff_left (v : HeightOneSpectrum (𝓞 K)) {g h : Gv (K := K) v}
-    (hg : g ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet v hg hh⟩
-  have := mul_mem_localIntegralSet v (inv_mem_localIntegralSet v hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
-theorem mul_mem_localIntegralSet_iff_right (v : HeightOneSpectrum (𝓞 K)) {g h : Gv (K := K) v}
-    (hh : h ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hg => mul_mem_localIntegralSet v hg hh⟩
-  have := mul_mem_localIntegralSet v hgh (inv_mem_localIntegralSet v hh)
-  rwa [mul_inv_cancel_right] at this
-
 variable (S : Finset (HeightOneSpectrum (𝓞 K)))
 
 abbrev cpt (v : HeightOneSpectrum (𝓞 K)) (g : Gad K) : Gv (K := K) v :=
@@ -152,17 +140,6 @@ theorem isOpen_unitsAway : IsOpen (unitsAway S : Set (Gad K)) := by
   refine Filter.mem_of_superset ?_ h1
   exact ((isOpen_unitFinSet K).preimage (continuous_glFin (𝓞 K) K)).mem_nhds
     (by rw [Set.mem_preimage, map_one]; exact one_mem_unitFinSet K)
-
-theorem isClosed_unitsAway : IsClosed (unitsAway S : Set (Gad K)) := by
-  have : (unitsAway S : Set (Gad K)) = ⋂ v ∈ (↑S : Set (HeightOneSpectrum (𝓞 K)))ᶜ,
-      cpt v ⁻¹' localIntegralSet K v := by
-    ext g
-    simp only [SetLike.mem_coe, mem_unitsAway_iff, Set.mem_iInter, Set.mem_preimage, Set.mem_compl_iff]
-  rw [this]
-  exact isClosed_biInter fun v _ => (isCompact_localIntegralSet K v).isClosed.preimage (continuous_cpt v)
-
-theorem measurableSet_unitsAway : MeasurableSet (unitsAway S : Set (Gad K)) :=
-  (isOpen_unitsAway S).measurableSet
 
 theorem eventually_cpt_mem (g : Gad K) : ∀ᶠ v in cofinite, cpt v g ∈ localIntegralSet K v := by
   have h1 : ∀ i j : Fin 2, ∀ᶠ v : HeightOneSpectrum (𝓞 K) in cofinite,
@@ -222,16 +199,6 @@ theorem finAdeleOf_apply (a : (w : HeightOneSpectrum (𝓞 K)) → w.adicComplet
     (ha : ∀ w, a w ∈ w.adicCompletionIntegers K) (t : (v : S) → v.1.adicCompletion K)
     (w : HeightOneSpectrum (𝓞 K)) :
     finAdeleOf S a ha t w = if h : w ∈ S then t ⟨w, h⟩ else a w := rfl
-
-open scoped Classical in
-theorem continuous_finAdeleOf (a : (w : HeightOneSpectrum (𝓞 K)) → w.adicCompletion K)
-    (ha : ∀ w, a w ∈ w.adicCompletionIntegers K) : Continuous (finAdeleOf (K := K) S a ha) := by
-  refine (RestrictedProduct.continuous_inclusion _).comp ?_
-  refine RestrictedProduct.continuous_rng_of_principal_iff_forall.mpr fun w => ?_
-  show Continuous fun t : (v : S) → v.1.adicCompletion K => if h : w ∈ S then t ⟨w, h⟩ else a w
-  by_cases hw : w ∈ S
-  · simp only [dif_pos hw]; exact continuous_apply _
-  · simp only [dif_neg hw]; exact continuous_const
 
 def sMat (t : (v : S) → Matrix (Fin 2) (Fin 2) (v.1.adicCompletion K)) :
     Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K) :=
@@ -387,13 +354,6 @@ theorem cpt_fromLoc_of_mem (x : LocProd (K := K) S) {w : HeightOneSpectrum (𝓞
 theorem cpt_fromLoc_of_not_mem (x : LocProd (K := K) S) {w : HeightOneSpectrum (𝓞 K)} (hw : w ∉ S) :
     cpt w (fromLoc S x) = 1 := by
   rw [cpt, glFin_fromLoc, finComponent_sEmbedFin_of_not_mem S _ hw]
-
-def toLoc : Gad K →* LocProd (K := K) S :=
-  MonoidHom.prod (glArch (𝓞 K) K) (MonoidHom.pi fun v : S => (finComponent (𝓞 K) K v.1).comp (glFin (𝓞 K) K))
-
-theorem toLoc_apply_fst (g : Gad K) : (toLoc S g).1 = glArch (𝓞 K) K g := rfl
-
-theorem toLoc_apply_snd (g : Gad K) (v : S) : (toLoc S g).2 v = cpt v.1 g := rfl
 
 end Embedding
 
@@ -746,8 +706,6 @@ variable (v : HeightOneSpectrum (𝓞 K))
 
 abbrev lw (x : Gv (K := K) v) : ℝ := LocalWeight.weight x
 
-theorem lw_apply (x : Gv (K := K) v) : lw v x = LocalWeight.weight x := rfl
-
 theorem norm_le_one_of_mem_adicCompletionIntegers {a : v.adicCompletion K}
     (ha : a ∈ (v.adicCompletionIntegers K : Set (v.adicCompletion K))) : ‖a‖ ≤ 1 := by
   rw [SetLike.mem_coe, HeightOneSpectrum.mem_adicCompletionIntegers] at ha
@@ -922,160 +880,6 @@ theorem unit_orbitalIntegral (v : HeightOneSpectrum (𝓞 K)) (hγv : cpt v γ �
   rw [h, integral_indicator_const _ (isOpen_localIntegralSet K v).measurableSet, Measure.real,
     localHaar_localIntegralSet]
   simp
-
-omit [IsHaarMeasure μ] [IsHaarMeasure τa] in
-include hG hf in
-
-theorem euler_core (S₁ : Finset (HeightOneSpectrum (𝓞 K))) (hSS₁ : S ⊆ S₁)
-    (hγint₁ : ∀ v ∉ S₁, cpt v γ ∈ localIntegralSet K v)
-    (wa : Garch K → ℝ) (hwa : IsSectionFnOn (InfiniteAdeleRing K) (glArch (𝓞 K) K γ) τa fa wa)
-    (wf : ∀ v : HeightOneSpectrum (𝓞 K), Gv (K := K) v → ℝ)
-    (hwf : ∀ v ∈ S₁, IsSectionFn K v (cpt v γ) (τf v) (fSp S fS v) (wf v))
-    (hunit : ∀ v ∉ S₁, IsSectionFnOn (v.adicCompletion K) (cpt v γ) (τf v)
-      ((localIntegralSet K v).indicator fun _ => (1 : ℂ)) ((localIntegralSet K v).indicator fun _ => (1 : ℝ)))
-    (wt : Gad K → ℝ)
-    (hwt : wt = {x : Gad K | ∀ v ∉ S₁, cpt v x ∈ localIntegralSet K v}.indicator
-      fun x => cT⁻¹ * (wa (glArch (𝓞 K) K x) * ∏ v ∈ S₁, wf v (cpt v x)))
-    (I : ℂ) (hIt : I = ∫ x, f (x⁻¹ * γ * x) * (wt x : ℂ) ∂μ) :
-    ∃ (Ia : ℂ) (Iv : HeightOneSpectrum (𝓞 K) → ℂ),
-      IsOrbitalIntegralOn (InfiniteAdeleRing K) ν (glArch (𝓞 K) K γ) τa fa Ia ∧
-      (∀ v, IsOrbitalIntegral K v (cpt v γ) (τf v) (fSp S fS v) (Iv v)) ∧
-      ∀ T : Finset (HeightOneSpectrum (𝓞 K)), S₁ ⊆ T → I = cG * cT⁻¹ * Ia * ∏ v ∈ T, Iv v := by
-
-  obtain ⟨F, hF⟩ : ∃ F : Gad K → ℂ, F = fun x => f (x⁻¹ * γ * x) * (wt x : ℂ) := ⟨_, rfl⟩
-  obtain ⟨Fa, hFa⟩ : ∃ Fa : Garch K → ℂ,
-      Fa = fun x => ((cT⁻¹ : ℝ) : ℂ) * (fa (x⁻¹ * glArch (𝓞 K) K γ * x) * (wa x : ℂ)) := ⟨_, rfl⟩
-  obtain ⟨Fv, hFv⟩ : ∃ Fv : ∀ v : HeightOneSpectrum (𝓞 K), Gv (K := K) v → ℂ,
-      Fv = fun v x => fSp S fS v (x⁻¹ * cpt v γ * x) * (wf v x : ℂ) := ⟨_, rfl⟩
-  have hFshape : ∀ x : Gad K, (∀ v ∉ S₁, cpt v x ∈ localIntegralSet K v) →
-      F x = Fa (glArch (𝓞 K) K x) * ∏ v ∈ S₁, Fv v (cpt v x) := by
-    intro x hx
-    have hcx : ∀ v ∉ S₁, cpt v (x⁻¹ * γ * x) ∈ localIntegralSet K v := by
-      intro v hv
-      rw [cpt_conj]
-      exact mul_mem_localIntegralSet v (mul_mem_localIntegralSet v (inv_mem_localIntegralSet v (hx v hv))
-        (hγint₁ v hv)) (hx v hv)
-    have hwtx : wt x = cT⁻¹ * (wa (glArch (𝓞 K) K x) * ∏ v ∈ S₁, wf v (cpt v x)) := by
-      rw [hwt, Set.indicator_of_mem (show x ∈ {x : Gad K | ∀ v ∉ S₁, cpt v x ∈ localIntegralSet K v} from hx)]
-    rw [hF, hFa, hFv]
-    dsimp only
-    rw [shape_of_subset hf hSS₁ _ hcx, hwtx, glArch_conj]
-    simp only [cpt_conj]
-    push_cast
-    rw [Finset.prod_mul_distrib]
-    ring
-  have hFvanish : ∀ x : Gad K, (∃ v ∉ S₁, cpt v x ∉ localIntegralSet K v) → F x = 0 := by
-    intro x hx
-    have hwtx : wt x = 0 := by
-      rw [hwt, Set.indicator_of_notMem]
-      obtain ⟨v, hv, hxv⟩ := hx
-      exact fun h => hxv (h v hv)
-    rw [hF]
-    dsimp only
-    rw [hwtx, Complex.ofReal_zero, mul_zero]
-
-  have hFa_meas : AEStronglyMeasurable Fa ν := by
-    rw [hFa]
-    refine (Measurable.aestronglyMeasurable ?_)
-    exact measurable_const.mul ((((IsArchTestFactor.continuous hf.1).comp (continuous_conj _)).measurable).mul
-      (Complex.measurable_ofReal.comp hwa.2.1))
-  have hFv_meas : ∀ v ∈ S₁, AEStronglyMeasurable (Fv v) (localHaar K v) := by
-    intro v hv
-    rw [hFv]
-    refine (Measurable.aestronglyMeasurable ?_)
-    exact ((measurable_fSp hf v).comp (continuous_conj _).measurable).mul (Complex.measurable_ofReal.comp (hwf v hv).2.1)
-
-  have hEuler := hG S₁ F Fa Fv hFa_meas hFv_meas hFshape hFvanish
-
-  obtain ⟨Ia, hIa⟩ : ∃ Ia : ℂ, Ia = ∫ x, fa (x⁻¹ * glArch (𝓞 K) K γ * x) * (wa x : ℂ) ∂ν := ⟨_, rfl⟩
-  obtain ⟨Iv, hIv⟩ : ∃ Iv : HeightOneSpectrum (𝓞 K) → ℂ,
-      Iv = fun v => if v ∈ S₁ then ∫ y, Fv v y ∂(localHaar K v) else 1 := ⟨_, rfl⟩
-  have hIa' : ∫ x, Fa x ∂ν = ((cT⁻¹ : ℝ) : ℂ) * Ia := by
-    rw [hFa, hIa]
-    exact integral_const_mul _ _
-  refine ⟨Ia, Iv, ⟨wa, hwa, hIa⟩, fun v => ?_, fun T hT₁ => ?_⟩
-  · by_cases hv : v ∈ S₁
-    · refine ⟨wf v, hwf v hv, ?_⟩
-      rw [hIv]
-      dsimp only
-      rw [if_pos hv, hFv]
-    · rw [hIv]
-      dsimp only
-      rw [if_neg hv, fSp_of_not_mem S fS (fun h => hv (hSS₁ h))]
-      exact unit_orbitalIntegral γ τf v (hγint₁ v hv) (hunit v hv)
-  · have hprod : ∏ v ∈ T, Iv v = ∏ v ∈ S₁, ∫ y, Fv v y ∂(localHaar K v) := by
-      rw [← Finset.prod_subset hT₁ (fun v _ hv => by rw [hIv]; dsimp only; rw [if_neg hv])]
-      exact Finset.prod_congr rfl fun v hv => by rw [hIv]; dsimp only; rw [if_pos hv]
-    have hIF : I = ∫ x, F x ∂μ := by rw [hIt, hF]
-    rw [hprod, hIF, hEuler, hIa']
-    push_cast
-    ring
-
-include hG hγ hτf hτf1 hcT hT hf in
-
-theorem euler (I : ℂ) (hI : IsOrbitalIntegralOn (AdeleRing (𝓞 K) K) μ γ τ f I)
-    (hne : ∃ x : Gad K, f (x⁻¹ * γ * x) ≠ 0) :
-    ∃ S₁ : Finset (HeightOneSpectrum (𝓞 K)), S ⊆ S₁ ∧
-      ∃ (Ia : ℂ) (Iv : HeightOneSpectrum (𝓞 K) → ℂ),
-        IsOrbitalIntegralOn (InfiniteAdeleRing K) ν (glArch (𝓞 K) K γ) τa fa Ia ∧
-        (∀ v, IsOrbitalIntegral K v (cpt v γ) (τf v) (fSp S fS v) (Iv v)) ∧
-        ∀ T : Finset (HeightOneSpectrum (𝓞 K)), S₁ ⊆ T → I = cG * cT⁻¹ * Ia * ∏ v ∈ T, Iv v := by
-  haveI := hτf
-  haveI : SecondCountableTopology (AdeleRing (𝓞 K) K) := NumberField.AdeleRing.secondCountableTopology K
-
-  obtain ⟨S₀, hS₀⟩ : ∃ S₀ : Finset (HeightOneSpectrum (𝓞 K)), S₀ = S ∪ (finite_setOf_cpt_not_mem γ).toFinset :=
-    ⟨_, rfl⟩
-  have hSS₀ : S ⊆ S₀ := by rw [hS₀]; exact Finset.subset_union_left
-  have hγint : ∀ v ∉ S₀, cpt v γ ∈ localIntegralSet K v := by
-    intro v hv
-    by_contra h
-    exact hv (by rw [hS₀]; exact Finset.mem_union_right _ ((Set.Finite.mem_toFinset _).2 h))
-
-  obtain ⟨w, hw, hIw⟩ := hI
-
-  obtain ⟨⟨S₁, hS₀S₁, hunit⟩, hcpS, hcpnS, hcpa⟩ :=
-    AutomorphicForm.exists_finset_forall_isSectionFnOn_indicator_localIntegralSet_of_isSectionFnOn_adeleRing K γ hγ
-      τ τf (fun v => inferInstance) hτf1 S₀ f fa (fSp S fS)
-      (fun g hg => shape_of_subset hf hSS₀ g hg) (fun g hg => vanish_of_subset hf hSS₀ g hg) ⟨w, hw⟩ hne
-  have hSS₁ : S ⊆ S₁ := hSS₀.trans hS₀S₁
-  have hγint₁ : ∀ v ∉ S₁, cpt v γ ∈ localIntegralSet K v := fun v hv => hγint v fun h => hv (hS₀S₁ h)
-
-  have hloc : ∀ v : HeightOneSpectrum (𝓞 K), ∃ wv : Gv (K := K) v → ℝ,
-      v ∈ S₁ → IsSectionFn K v (cpt v γ) (τf v) (fSp S fS v) wv := by
-    intro v
-    by_cases hv : v ∈ S₁
-    · by_cases hv₀ : v ∈ S₀
-      · obtain ⟨C, hC, hE⟩ := hcpS v hv₀
-        obtain ⟨wv, hwv⟩ := exists_local_sectionFn γ hγ τf v (fSp S fS v) C hC hE
-        exact ⟨wv, fun _ => hwv⟩
-      · obtain ⟨C, hC, hE⟩ := hcpnS v hv₀
-        have hE' : {y : Gv (K := K) v | fSp S fS v (y⁻¹ * cpt v γ * y) ≠ 0} ⊆ (Tv γ v : Set (Gv (K := K) v)) * C := by
-          intro y hy
-          apply hE
-          rw [Set.mem_setOf_eq, fSp_of_not_mem S fS (fun h => hv₀ (hSS₀ h))] at hy
-          simpa [Set.indicator_apply_ne_zero] using hy
-        obtain ⟨wv, hwv⟩ := exists_local_sectionFn γ hγ τf v (fSp S fS v) C hC hE'
-        exact ⟨wv, fun _ => hwv⟩
-    · exact ⟨fun _ => 0, fun h => absurd h hv⟩
-  choose wf hwf using hloc
-
-  obtain ⟨Ca, hCa, hEa⟩ := hcpa
-  obtain ⟨wa, hwa⟩ := exists_arch_sectionFn γ hγ τa fa Ca hCa hEa
-
-  have hsec := AutomorphicForm.isSectionFnOn_adeleRing_indicator_prod_of_forall_isSectionFnOn K γ τ τa τf cT hcT
-    hT S₁ f fa (fSp S fS) (fun g hg => shape_of_subset hf hSS₁ g hg) (fun g hg => vanish_of_subset hf hSS₁ g hg)
-    wa hwa wf (fun v hv => hwf v hv) (fun v hv => hunit v hv)
-  obtain ⟨wt, hwt⟩ : ∃ wt : Gad K → ℝ, wt = {x : Gad K | ∀ v ∉ S₁, cpt v x ∈ localIntegralSet K v}.indicator
-    fun x => cT⁻¹ * (wa (glArch (𝓞 K) K x) * ∏ v ∈ S₁, wf v (cpt v x)) := ⟨_, rfl⟩
-  rw [← hwt] at hsec
-
-  have hIt : I = ∫ x, f (x⁻¹ * γ * x) * (wt x : ℂ) ∂μ :=
-    AutomorphicForm.IsOrbitalIntegralOn.unique_of_isRegularSemisimple (AdeleRing (𝓞 K) K) μ inferInstance γ hγ τ
-      inferInstance f (continuous_of_isUnitFactorization hf).measurable (bounded_of_isUnitFactorization hf)
-      ⟨w, hw, hIw⟩ ⟨wt, hsec, rfl⟩
-  obtain ⟨Ia, Iv, h1, h2, h3⟩ := euler_core μ ν cG hG γ τa τf cT S f fa ff fS hf S₁ hSS₁ hγint₁ wa hwa wf hwf hunit
-    wt hwt I hIt
-  exact ⟨S₁, hSS₁, Ia, Iv, h1, h2, h3⟩
 
 omit [IsHaarMeasure μ] [IsHaarMeasure τ] [IsHaarMeasure τa] in
 theorem glArch_mem_centralizer {t : Gad K} (ht : t ∈ Tad γ) : glArch (𝓞 K) K t ∈ Ta γ := by

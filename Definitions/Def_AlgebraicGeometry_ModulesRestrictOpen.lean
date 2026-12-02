@@ -79,14 +79,6 @@ noncomputable def pushforwardPushforwardAdj : pushforward.{v} φ ⊣ pushforward
     rw [← Functor.map_comp, ← op_comp, adj.right_triangle_components]
     simp
 
-lemma pushforwardPushforwardAdj_unit_app_app_apply (M U x) :
-    ((pushforwardPushforwardAdj adj φ ψ H₁ H₂).unit.app M).app U x =
-      M.map (adj.counit.app U.unop).op x := rfl
-
-lemma pushforwardPushforwardAdj_counit_app_app_apply (M U x) :
-    ((pushforwardPushforwardAdj adj φ ψ H₁ H₂).counit.app M).app U x =
-      M.map (adj.unit.app U.unop).op x := rfl
-
 end Adjunction
 
 end PresheafOfModules
@@ -107,9 +99,6 @@ noncomputable def restrictPresheaf₀ : X.PresheafOfModules ⥤ (U : Scheme.{u})
   PresheafOfModules.pushforward₀.{u} U.ι.opensFunctor X.ringCatSheaf.obj
 
 noncomputable def restrictPresheafIsoRestrictPresheaf₀ : restrictPresheaf U ≅ restrictPresheaf₀ U := Iso.refl _
-
-lemma restrictPresheaf_obj_obj (P : X.PresheafOfModules) (V : (U : Scheme.{u}).Opensᵒᵖ) :
-    (((restrictPresheaf U).obj P).obj V : Type u) = P.obj (Opposite.op (U.ι ''ᵁ V.unop)) := rfl
 
 noncomputable def restrictPresheafAdj :
     restrictPresheaf U ⊣ PresheafOfModules.pushforward.{u} U.ι.toRingCatSheafHom.hom := by
@@ -134,9 +123,6 @@ noncomputable def sheafificationCompPullbackIso :
 
 noncomputable def restrictOpen : X.Modules ⥤ (U : Scheme.{u}).Modules :=
   SheafOfModules.pushforward.{u} (F := U.ι.opensFunctor) ⟨restrictPresheafRingHom U⟩
-
-lemma restrictOpen_obj_val (M : X.Modules) :
-    ((restrictOpen U).obj M).val = (restrictPresheaf U).obj M.val := rfl
 
 noncomputable def restrictOpenIsoRestrictFunctor : restrictOpen U ≅ Modules.restrictFunctor U.ι :=
   SheafOfModules.pushforwardCongr (by

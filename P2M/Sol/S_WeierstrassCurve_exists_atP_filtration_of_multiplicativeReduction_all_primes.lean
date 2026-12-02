@@ -42,12 +42,7 @@ local notation "v" => A.valuation
 
 lemma le_one {z : K} (hz : z ∈ A) : v z ≤ 1 := (A.valuation_le_one_iff z).mpr hz
 
-lemma intCast_le (n : ℤ) : v (n : K) ≤ 1 := le_one A (intCast_mem A n)
-
 lemma ofNat_le (n : ℕ) [n.AtLeastTwo] : v (ofNat(n) : K) ≤ 1 := le_one A (ofNat_mem A n)
-
-lemma add_eq_left {a b : K} (h : v b < v a) : v (a + b) = v a :=
-  Valuation.map_add_eq_of_lt_left _ h
 
 lemma add_eq_right {a b : K} (h : v a < v b) : v (a + b) = v b :=
   Valuation.map_add_eq_of_lt_right _ h

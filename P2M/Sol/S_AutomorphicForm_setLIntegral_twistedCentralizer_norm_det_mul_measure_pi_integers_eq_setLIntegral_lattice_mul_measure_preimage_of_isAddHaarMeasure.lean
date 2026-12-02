@@ -50,8 +50,6 @@ theorem continuousSMul_E : ContinuousSMul F E := IsModuleTopology.toContinuousSM
 
 attribute [local instance] isTopologicalRing_E t2Space_E locallyCompactSpace_E continuousSMul_E
 
-theorem isTopologicalAddGroup_E : IsTopologicalAddGroup E := inferInstance
-
 theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (v.adicCompletion K) L)
 theorem smulCommClass_FEE : SMulCommClass F E E :=
@@ -166,144 +164,6 @@ variable [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v
 variable (ν : Measure (L ⊗[K] v.adicCompletion K)) [ν.IsAddHaarMeasure]
 
 def wt (e : E) : ℝ≥0∞ := ENNReal.ofReal ‖Algebra.norm F e‖
-
-omit [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)] in
-theorem wt_mul (a b : E) : wt (K := K) (L := L) (v := v) (a * b) = wt a * wt b := by
-  simp only [wt, map_mul, norm_mul]
-  exact ENNReal.ofReal_mul (norm_nonneg _)
-
-omit [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)] in
-theorem wt_ne_zero {a : E} (ha : IsUnit a) : wt (K := K) (L := L) (v := v) a ≠ 0 := by
-  simp only [wt, ne_eq, ENNReal.ofReal_eq_zero, not_le, norm_pos_iff]
-  exact (isUnit_iff_norm_ne_zero a).1 ha
-
-omit [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)] in
-theorem wt_ne_top (a : E) : wt (K := K) (L := L) (v := v) a ≠ ⊤ := ENNReal.ofReal_ne_top
-
-theorem measurable_wt : Measurable (wt : E → ℝ≥0∞) :=
-  ENNReal.measurable_ofReal.comp (continuous_algebraNorm.norm).measurable
-
-theorem map_mul_left {a : E} (ha : IsUnit a) :
-    Measure.map (fun x : E => a * x) ν = (wt a)⁻¹ • ν := by
-  have hdet : LinearMap.det (Algebra.lmul F E a) = Algebra.norm F a := (Algebra.norm_apply F a).symm
-  have hne : LinearMap.det (Algebra.lmul F E a) ≠ 0 := by
-    rw [hdet]; exact (isUnit_iff_norm_ne_zero a).1 ha
-  have h := NumberField.AdicCompletion.map_linearMap_eq_norm_det_inv_smul_of_isAddHaarMeasure K v E ν
-    (Algebra.lmul F E a) hne
-  rw [hdet] at h
-  have hfun : ((Algebra.lmul F E a : E →ₗ[F] E) : E → E) = fun x => a * x := by
-    funext x; rw [Algebra.coe_lmul_eq_mul, LinearMap.mul_apply']
-  rw [hfun] at h
-  rw [h, wt, ENNReal.ofReal_inv_of_pos (norm_pos_iff.2 ((isUnit_iff_norm_ne_zero a).1 ha))]
-
-def mulLeftEquiv (a : Eˣ) : E ≃ᵐ E where
-  toFun x := (a : E) * x
-  invFun x := ((a⁻¹ : Eˣ) : E) * x
-  left_inv x := by simp [← mul_assoc]
-  right_inv x := by simp [← mul_assoc]
-  measurable_toFun := measurable_const_mul _
-  measurable_invFun := measurable_const_mul _
-
-theorem lintegral_comp_affine (H : E → ℝ≥0∞) {a : E} (ha : IsUnit a) (c : E) :
-    ∫⁻ y, H (a * y + c) ∂ν = (wt a)⁻¹ * ∫⁻ y, H y ∂ν := by
-  set e : E ≃ᵐ E := (mulLeftEquiv ha.unit).trans (MeasurableEquiv.addRight c) with he
-  have hfun : (e : E → E) = (fun y => y + c) ∘ fun y => a * y := by
-    funext y; simp [he, mulLeftEquiv, MeasurableEquiv.coe_addRight]
-  have hmap : Measure.map e ν = (wt a)⁻¹ • ν := by
-    rw [hfun, ← Measure.map_map (measurable_add_const c) (measurable_const_mul a),
-      map_mul_left ν ha, Measure.map_smul, map_add_right_eq_self]
-  have hfun' : ∀ y, a * y + c = e y := fun y => by rw [hfun]; rfl
-  calc ∫⁻ y, H (a * y + c) ∂ν = ∫⁻ y, H (e y) ∂ν := by simp_rw [hfun']
-    _ = ∫⁻ y, H y ∂(Measure.map e ν) := (lintegral_map_equiv H e).symm
-    _ = (wt a)⁻¹ * ∫⁻ y, H y ∂ν := by rw [hmap, lintegral_smul_measure, smul_eq_mul]
-
-theorem lintegral_comp_affine_mul (H : E → ℝ≥0∞) {a : E} (ha : IsUnit a) (c : E) :
-    ∫⁻ y, H (a * y + c) * wt a ∂ν = ∫⁻ y, H y ∂ν := by
-  rw [lintegral_mul_const' _ _ (wt_ne_top a), lintegral_comp_affine ν H ha c, mul_comm, ← mul_assoc,
-    ENNReal.mul_inv_cancel (wt_ne_zero ha) (wt_ne_top a), one_mul]
-
-omit [NumberField L] [MeasurableSpace (L ⊗[K] v.adicCompletion K)] [BorelSpace (L ⊗[K] v.adicCompletion K)] in
-
-theorem exists_ne_zero_norm_lt_one : ∃ c : F, c ≠ 0 ∧ ‖c‖ < 1 := by
-  obtain ⟨x, hxv, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot v.ne_bot
-  set c : F := FinitePlace.embedding v (x : K) with hc
-  have hc0 : c ≠ 0 := by
-    intro h; apply hx0
-    have h' : ((x : K) : F) = 0 := h
-    have h2 : (x : K) = 0 := (algebraMap K F).injective (by first | simpa using h' | (rw [map_zero]; exact h'))
-    exact_mod_cast h2
-  exact ⟨c, hc0, (FinitePlace.norm_lt_one_iff_mem (K := K) v x).2 hxv⟩
-
-theorem measure_submodule_eq_zero (W : Submodule F E) (hW : W ≠ ⊤) : ν W = 0 := by
-  by_contra hpos
-  have hpos' : 0 < ν W := pos_iff_ne_zero.2 hpos
-
-  have hclosed : IsClosed (W : Set E) := by
-    letI : TopologicalSpace (E ⧸ W) := moduleTopology F (E ⧸ W)
-    haveI : IsModuleTopology F (E ⧸ W) := ⟨rfl⟩
-    haveI : ContinuousAdd (E ⧸ W) := IsModuleTopology.toContinuousAdd F _
-    haveI : ContinuousSMul F (E ⧸ W) := IsModuleTopology.toContinuousSMul F _
-    haveI : T2Space (E ⧸ W) := IsModuleTopology.t2Space F
-    have hc : Continuous (W.mkQ : E → E ⧸ W) := IsModuleTopology.continuous_of_linearMap W.mkQ
-    have : (W : Set E) = W.mkQ ⁻¹' {0} := by
-      ext x; simp [Submodule.Quotient.mk_eq_zero]
-    rw [this]
-    exact isClosed_singleton.preimage hc
-  haveI : ν.Regular := inferInstance
-  have hnhds : (W : Set E) - (W : Set E) ∈ nhds (0 : E) :=
-    Measure.sub_mem_nhds_zero_of_addHaar_pos ν (W : Set E) hclosed.measurableSet hpos'
-  have hsub : (W : Set E) - (W : Set E) ⊆ W := by
-    rintro _ ⟨x, hx, y, hy, rfl⟩; exact W.sub_mem hx hy
-  have hWn : (W : Set E) ∈ nhds (0 : E) := Filter.mem_of_superset hnhds hsub
-
-  obtain ⟨x, hx⟩ : ∃ x : E, x ∉ W := by
-    by_contra h
-    push Not at h
-    exact hW (eq_top_iff.2 fun x _ => h x)
-  have hcont : Continuous fun c : F => c • x := continuous_id.smul continuous_const
-  have htend : Filter.Tendsto (fun c : F => c • x) (nhds 0) (nhds 0) := by
-    simpa using hcont.tendsto 0
-  have hev : ∀ᶠ c : F in nhds 0, c • x ∈ W := htend hWn
-
-  obtain ⟨c₀, hc₀0, hc₀1⟩ := exists_ne_zero_norm_lt_one (K := K) (v := v)
-  have hpow : Filter.Tendsto (fun n : ℕ => c₀ ^ n) Filter.atTop (nhds 0) :=
-    tendsto_pow_atTop_nhds_zero_of_norm_lt_one hc₀1
-  obtain ⟨n, hn⟩ := (hpow.eventually hev).exists
-  set c : F := c₀ ^ n with hc
-  have hc0 : c ≠ 0 := pow_ne_zero n hc₀0
-  have hcx : c • x ∈ W := hn
-  apply hx
-  have : x = c⁻¹ • (c • x) := by rw [smul_smul, inv_mul_cancel₀ hc0, one_smul]
-  rw [this]
-  exact W.smul_mem c⁻¹ hcx
-
-theorem measure_nonunits_eq_zero : ν {x : E | ¬ IsUnit x} = 0 := by
-  haveI : IsArtinianRing E := IsArtinianRing.of_finite F E
-  have hfin : {I : Ideal E | I.IsMaximal}.Finite := IsArtinianRing.setOf_isMaximal_finite E
-  have hcover : {x : E | ¬ IsUnit x} ⊆ ⋃ I ∈ {I : Ideal E | I.IsMaximal}, (I : Set E) := by
-    intro x hx
-    obtain ⟨I, hI, hxI⟩ := exists_max_ideal_of_mem_nonunits (mem_nonunits_iff.2 hx)
-    exact Set.mem_biUnion hI hxI
-  refine measure_mono_null hcover ?_
-  refine (measure_biUnion_null_iff hfin.countable).2 fun I hI => ?_
-
-  let W : Submodule F E :=
-    { carrier := (I : Set E)
-      add_mem' := fun ha hb => I.add_mem ha hb
-      zero_mem' := I.zero_mem
-      smul_mem' := fun c x hx => by
-        have h1 : c • x = algebraMap F E c * x := Algebra.smul_def c x
-        show c • x ∈ I
-        rw [h1]
-        exact I.mul_mem_left _ hx }
-  have hW : W ≠ ⊤ := by
-    intro h
-    apply hI.ne_top
-    rw [eq_top_iff]
-    intro x _
-    have : x ∈ W := by rw [h]; trivial
-    exact this
-  exact measure_submodule_eq_zero ν W hW
 
 end Measure
 
@@ -450,12 +310,6 @@ theorem mat_injective : Function.Injective (mat (v := v) b : (ι → F) → M2) 
   apply (ee (v := v) σ δ₀ c b hb hbspan).injective
   exact Subtype.ext (by rw [coe_ee, coe_ee, h])
 
-theorem ee_symm_apply (a : ι → F) (h : mat (v := v) b a ∈ Dv (v := v) σ δ₀ c) :
-    (ee (v := v) σ δ₀ c b hb hbspan).symm ⟨mat (v := v) b a, h⟩ = a := by
-  apply (ee (v := v) σ δ₀ c b hb hbspan).injective
-  rw [Homeomorph.apply_symm_apply]
-  exact Subtype.ext (coe_ee (v := v) σ δ₀ c b hb hbspan a).symm
-
 theorem mat_ee_symm (X : ↥(Dv (v := v) σ δ₀ c)) :
     mat (v := v) b ((ee (v := v) σ δ₀ c b hb hbspan).symm X) = (X : M2) := by
   rw [← coe_ee (v := v) σ δ₀ c b hb hbspan, Homeomorph.apply_symm_apply]
@@ -507,10 +361,6 @@ theorem continuous_coord : Continuous (coord (v := v) σ δ₀ c b hb hbspan) :=
 theorem coord_mem_good (t : ↥(Tv (v := v) σ δ₀ c)) : coord (v := v) σ δ₀ c b hb hbspan t ∈ good (v := v) b := by
   show IsUnit (mat (v := v) b (coord (v := v) σ δ₀ c b hb hbspan t)).det
   rw [mat_coord]; exact Matrix.isUnits_det_units _
-
-theorem chart_coord (t : ↥(Tv (v := v) σ δ₀ c)) : chart (v := v) σ δ₀ c b hb hbspan (coord (v := v) σ δ₀ c b hb hbspan t) = t := by
-  apply Subtype.ext; apply Units.ext
-  rw [coe_chart_of_mem (v := v) σ δ₀ c b hb hbspan (coord_mem_good (v := v) σ δ₀ c b hb hbspan t), mat_coord]
 
 theorem coord_chart {a : ι → F} (h : a ∈ good (v := v) b) : coord (v := v) σ δ₀ c b hb hbspan (chart (v := v) σ δ₀ c b hb hbspan a) = a := by
   apply mat_injective (v := v) σ δ₀ c b hb hbspan
@@ -630,8 +480,6 @@ theorem Dinv_ne_zero {a : ι → F} (ha : a ∈ good (v := v) b) : Dinv (v := v)
   simp only [Dinv, ne_eq, ENNReal.ofReal_eq_zero, not_le]
   have : 0 < ‖Algebra.norm F (mat (v := v) b a).det‖ := norm_pos_iff.2 ((isUnit_iff_norm_ne_zero _).1 ha)
   positivity
-
-theorem Dinv_ne_top (a : ι → F) : Dinv (v := v) b a ≠ ⊤ := ENNReal.ofReal_ne_top
 
 theorem mem_good_Lam_iff (t : ↥(Tv (v := v) σ δ₀ c)) (a : ι → F) :
     Lam (v := v) σ δ₀ c b hb hbspan t a ∈ good (v := v) b ↔ a ∈ good (v := v) b := by

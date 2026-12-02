@@ -88,14 +88,6 @@ theorem eq_one_of_mul_self {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) 
     _ = G.mul t (G.inv t a) a := by rw [h]
     _ = G.one t := G.inv_mul_cancel t a
 
-theorem eq_inv_of_mul_eq_one {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver t f)
-    (h : G.mul t a b = G.one t) : b = G.inv t a :=
-  calc b = G.mul t (G.one t) b := (G.one_mul t b).symm
-    _ = G.mul t (G.mul t (G.inv t a) a) b := by rw [G.inv_mul_cancel]
-    _ = G.mul t (G.inv t a) (G.mul t a b) := G.mul_assoc t _ _ _
-    _ = G.mul t (G.inv t a) (G.one t) := by rw [h]
-    _ = G.inv t a := G.mul_one t _
-
 variable {R' : Type u} [CommRing R'] {X' : Scheme.{u}} {f' : X' ⟶ Spec (CommRingCat.of R')} (G' : RelativeGroupLaw R' f')
 
 theorem map_one {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R'))
@@ -103,19 +95,6 @@ theorem map_one {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T'
     (hΦ : ∀ u v, Φ (G.mul t u v) = G'.mul t' (Φ u) (Φ v)) : Φ (G.one t) = G'.one t' := by
   apply eq_one_of_mul_self G' t'
   rw [← hΦ, G.one_mul]
-
-theorem map_inv {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R'))
-    (Φ : SchemeHomOver t f → SchemeHomOver t' f')
-    (hΦ : ∀ u v, Φ (G.mul t u v) = G'.mul t' (Φ u) (Φ v)) (u : SchemeHomOver t f) :
-    Φ (G.inv t u) = G'.inv t' (Φ u) := by
-  apply eq_inv_of_mul_eq_one G' t'
-  rw [← hΦ, G.mul_inv_cancel, map_one G G' t t' Φ hΦ]
-
-theorem comp_inv {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
-    (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (a : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t a) =
-      G.inv t' (GoodReductionJacobian.schemeHomOverComp ψ hψ a) :=
-  map_inv G G t t' (GoodReductionJacobian.schemeHomOverComp ψ hψ) (G.mul_natural t t' ψ hψ) a
 
 end TorAddX1
 

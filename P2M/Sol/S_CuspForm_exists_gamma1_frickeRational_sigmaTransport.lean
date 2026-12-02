@@ -62,10 +62,6 @@ theorem periodic_disc_one : Periodic ((Δ : ℍ → ℂ) ∘ ofComplex) 1 := by
   have := SlashInvariantFormClass.periodic_comp_ofComplex CuspForm.discriminant one_mem_strictPeriods_SL
   rwa [CuspForm.coe_discriminant] at this
 
-theorem isBoundedAtImInfty_disc : IsBoundedAtImInfty (Δ : ℍ → ℂ) := by
-  have := ModularFormClass.bdd_at_infty CuspForm.discriminant
-  rwa [CuspForm.coe_discriminant] at this
-
 theorem periodic_ofComplex_natCast {g : ℍ → ℂ} (h : Periodic (g ∘ ofComplex) 1) (n : ℕ) :
     Periodic (g ∘ ofComplex) n := by
   simpa using h.nat_mul n
@@ -97,37 +93,6 @@ theorem mdifferentiable_div_disc_pow {g : ℍ → ℂ} (hg : MDifferentiable �
     | (simpa [Function.comp_def] using this)
     | exact this
     | (have h__ := this; (try simp [div_eq_mul_inv] at h__); (try simp [div_eq_mul_inv]); exact h__)
-
-theorem tendsto_E {k : ℕ} (hk3 : 3 ≤ k) (hk2 : Even k) :
-    Tendsto (⇑(ModularForm.E hk3) : ℍ → ℂ) atImInfty (𝓝 1) := by
-  have hanal := ModularFormClass.analyticAt_cuspFunction_zero (ModularForm.E hk3) one_pos
-    one_mem_strictPeriods_SL
-  have hper := SlashInvariantFormClass.periodic_comp_ofComplex (ModularForm.E hk3) one_mem_strictPeriods_SL
-  have hval : cuspFunction 1 (⇑(ModularForm.E hk3)) 0 = 1 := by
-    have h0 := qExpansion_coeff (⇑(ModularForm.E hk3)) (h := (1 : ℝ)) 0
-    rw [EisensteinSeries.E_qExpansion_coeff_zero hk3 hk2] at h0
-    simpa using h0.symm
-  have := (hanal.continuousAt.tendsto.comp (qParam_tendsto_atImInfty one_pos)).congr
-    (fun τ => eq_cuspFunction τ one_ne_zero hper)
-  simpa [hval] using this
-
-theorem tendsto_E₄ : Tendsto (⇑E₄ : ℍ → ℂ) atImInfty (𝓝 1) := tendsto_E (by norm_num) ⟨2, rfl⟩
-theorem tendsto_E₆ : Tendsto (⇑E₆ : ℍ → ℂ) atImInfty (𝓝 1) := tendsto_E (by norm_num) ⟨3, rfl⟩
-
-theorem bdd_of_mul_tendsto_one {h e : ℍ → ℂ} (hhe : IsBoundedAtImInfty (h * e))
-    (he : Tendsto e atImInfty (𝓝 1)) : IsBoundedAtImInfty h := by
-  have hne : ∀ᶠ τ in atImInfty, e τ ≠ 0 := he.eventually_ne one_ne_zero
-  have hinv : Tendsto (fun τ => (e τ)⁻¹) atImInfty (𝓝 1) := by simpa using he.inv₀ one_ne_zero
-  have hb : IsBoundedAtImInfty ((h * e) * fun τ => (e τ)⁻¹) := hhe.mul (hinv.isBigO_one ℝ)
-  refine (hb.congr' ?_ EventuallyEq.rfl)
-  filter_upwards [hne] with τ hτ
-  simp only [Pi.mul_apply]
-  field_simp
-
-theorem bdd_pow {f : ℍ → ℂ} (hf : IsBoundedAtImInfty f) (n : ℕ) : IsBoundedAtImInfty (f ^ n) := by
-  induction n with
-  | zero => first | simpa using Filter.const_boundedAtFilter atImInfty (1 : ℂ) | (simp only [pow_zero]; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ)) | (simp; exact Filter.const_boundedAtFilter atImInfty (1 : ℂ))
-  | succ n ih => rw [pow_succ]; exact ih.mul hf
 
 theorem mem_SL (A : SL(2, ℤ)) : (A : GL (Fin 2) ℝ) ∈ 𝒮ℒ := ⟨A, rfl⟩
 

@@ -69,11 +69,6 @@ theorem appLE_mem_comap_ideal (U : X.affineOpens) (U' : X'.affineOpens)
   have h0' : (I.comap f).subschemeι.app (f ⁻¹ᵁ U) (f.app U x) = 0 := h0
   rw [h0', map_zero]
 
-def IsBaseChangeAlong (φ : IdealHom I J) (φ' : IdealHom (I.comap f) (J.comap f)) : Prop :=
-  ∀ (U : X.affineOpens) (U' : X'.affineOpens) (h : (U' : X'.Opens) ≤ f ⁻¹ᵁ U) (x : I.ideal U),
-    (φ'.app U' ⟨f.appLE U U' h x, appLE_mem_comap_ideal f U U' h x⟩ : Γ(X', U')) =
-      f.appLE U U' h (φ.app U x)
-
 end IdealHom
 
 end AlgebraicGeometry.Scheme.IdealSheafData
@@ -84,19 +79,9 @@ open AlgebraicGeometry Scheme.IdealSheafData
 
 variable {k : Type u} [Field k] {C : Scheme.{u}} {c : C ⟶ Spec (.of k)}
 
-def RelEffDivisor.IsCartier {d : ℕ} {T : Scheme.{u}} {t : T ⟶ Spec (.of k)}
-    (Z : RelEffDivisor C c d T t) : Prop :=
-  Z.I.IsInvertible
-
 noncomputable def RelEffDivisor.const {r : ℕ}
     (D : RelEffDivisor C c r (Spec (.of k)) (𝟙 _)) {T : Scheme.{u}} (t : T ⟶ Spec (.of k)) :
     RelEffDivisor C c r T t :=
   D.pullbackAlong t (Category.comp_id t)
-
-def IdealHom.FibrewiseNonvanishing (c : C ⟶ Spec (.of k)) {T : Scheme.{u}}
-    (t : T ⟶ Spec (.of k)) {I J : (pullback c t).IdealSheafData} (φ : IdealHom I J) : Prop :=
-  ∀ s : T, ∃ φ' : IdealHom (I.comap (mapOnProd c (T.fromSpecResidueField s) rfl))
-      (J.comap (mapOnProd c (T.fromSpecResidueField s) rfl)),
-    φ.IsBaseChangeAlong (mapOnProd c (T.fromSpecResidueField s) rfl) φ' ∧ φ' ≠ 0
 
 end AlgebraicCurve

@@ -33,22 +33,6 @@ section Witt
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-theorem witt_map_frobenius {R : Type u} {S : Type v} [CommRing R] [CommRing S] (g : R →+* S)
-    (x : WittVector p R) :
-    WittVector.map g (WittVector.frobenius x) = WittVector.frobenius (WittVector.map g x) := by
-  ext n
-  simp only [WittVector.map_coeff, WittVector.coeff_frobenius, MvPolynomial.map_aeval,
-    funext (WittVector.map_coeff g _)]
-  rw [RingHom.ext_int ((g : R →+* S).comp (algebraMap ℤ R)) (algebraMap ℤ S), MvPolynomial.aeval_eq_eval₂Hom]
-
-theorem ghostComponent_eq_of_coeff_eq {R : Type u} [CommRing R] (n : ℕ) (x y : WittVector p R)
-    (h : ∀ i ≤ n, x.coeff i = y.coeff i) :
-    WittVector.ghostComponent n x = WittVector.ghostComponent n y := by
-  rw [WittVector.ghostComponent_apply, WittVector.ghostComponent_apply, aeval_wittPolynomial,
-    aeval_wittPolynomial]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  rw [h i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi))]
-
 theorem eq_of_forall_ghostComponent_eq {R : Type u} [CommRing R] (hpnz : (p : R) ∈ nonZeroDivisors R)
     (x y : WittVector p R) (h : ∀ k, WittVector.ghostComponent k x = WittVector.ghostComponent k y) :
     x = y := by
@@ -120,15 +104,6 @@ theorem frobenius_iterate_teichmuller {k : Type u} [CommRing k] [CharP k p] (c :
   | zero => simp
   | succ n ih => rw [Function.iterate_succ_apply', ih, map_pow, frobenius_teichmuller, ← pow_mul,
       pow_succ, mul_comm]
-
-theorem frobenius_frobenius_zp2 (a : CerednikDrinfeld.Zp2 p) :
-    WittVector.frobenius (WittVector.frobenius a) = a := by
-  ext n
-  rw [WittVector.coeff_frobenius_charP, WittVector.coeff_frobenius_charP, ← pow_mul]
-  haveI : Fintype (GaloisField p 2) := Fintype.ofFinite _
-  have hcard : Fintype.card (GaloisField p 2) = p ^ 2 := by
-    rw [← Nat.card_eq_fintype_card]; exact GaloisField.card p 2 two_ne_zero
-  rw [← sq, ← hcard, FiniteField.pow_card]
 
 theorem p_mem_nonZeroDivisors_zp2 :
     (p : CerednikDrinfeld.Zp2 p) ∈ nonZeroDivisors (CerednikDrinfeld.Zp2 p) := by
@@ -279,13 +254,6 @@ theorem sum_iterate_mem (n : ℕ) (N : ℕ) (x : ℕ → CartierModule p X.F)
     (hx : ∀ m, (⇑VV)^[m] (x m) ∈ X.gradedPiece j n) :
     (∑ m ∈ Finset.range N, (⇑VV)^[m] (x m)) ∈ X.gradedPiece j n :=
   AddSubgroup.sum_mem _ fun m _ => hx m
-
-theorem iterate_V_sum (N : ℕ) (s : Finset ℕ) (x : ℕ → CartierModule p X.F) :
-    (⇑VV)^[N] (∑ m ∈ s, x m) = ∑ m ∈ s, (⇑VV)^[N] (x m) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp [Function.iterate_fixed (map_zero _)]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, iterate_V_add, ih]
 
 theorem iterate_V_homothety_mem (m : ℕ) (i : Fin 2) (b : B) (g : CartierModule p X.F)
     (hg : g ∈ X.gradedPiece j i) : (⇑VV)^[m] (homothety b g) ∈ X.gradedPiece j ((i : ℕ) + m) := by

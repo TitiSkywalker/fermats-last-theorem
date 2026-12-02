@@ -87,20 +87,6 @@ theorem eq_of_isTorsionPoint_of_comp_eq [IsSeparated f] [LocallyOfFiniteType f]
   rw [coe_comp_schemeNsmul_of_isTorsionPoint G t n hx,
     coe_comp_schemeNsmul_of_isTorsionPoint G t n hy]
 
-theorem eq_of_isTorsionPoint_of_residue_comp_eq [IsSeparated f] [LocallyOfFiniteType f]
-    (G : RelativeGroupLaw R f)
-    (hcomm : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver t f),
-      G.mul t x y = G.mul t y x)
-    (n : ℕ) (hn : IsUnit (n : R))
-    (O : Type u) [CommRing O] [IsLocalRing O]
-    (t : Spec (CommRingCat.of O) ⟶ Spec (CommRingCat.of R))
-    (x y : SchemeHomOver t f) (hx : G.IsTorsionPoint t n x) (hy : G.IsTorsionPoint t n y)
-    (hres : Spec.map (CommRingCat.ofHom (IsLocalRing.residue O)) ≫ x.1 =
-      Spec.map (CommRingCat.ofHom (IsLocalRing.residue O)) ≫ y.1) :
-    x = y :=
-  eq_of_isTorsionPoint_of_comp_eq G hcomm n hn t x y hx hy
-    (Spec.map (CommRingCat.ofHom (IsLocalRing.residue O))) hres
-
 end Torsion
 
 end P2mTorsionRigidity

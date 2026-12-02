@@ -95,10 +95,6 @@ theorem amalgamToAway_vertex_one (g : Gamma0 N) :
     amalgamToAway N q (iharaVertex N q 1 g) = vertexOne N q g :=
   iharaLift_vertex_one _ _ _ g
 
-theorem amalgamToAway_base (γ : Gamma0 (N * q)) :
-    amalgamToAway N q (iharaBase N q γ) = slToAway q γ :=
-  iharaLift_base _ _ _ γ
-
 theorem N_dvd_entry (g : Gamma0 N) : (N : ℤ) ∣ (g : SL(2, ℤ)) 1 0 := by
   have h := g.2
   rw [Gamma0_mem, CharP.intCast_eq_zero_iff (ZMod N) N] at h

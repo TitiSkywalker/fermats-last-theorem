@@ -30,23 +30,6 @@ theorem isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport_impl
   rw [e]
   exact hV _ h1 _ h2 _
 
-theorem gate_discrete {G : Type*} [Group G] [TopologicalSpace G] [DiscreteTopology G]
-    {Y S : Type*} (f : G → Y) (n : S → G) :
-    IsLocallyConstant (fun kk : G × G => fun s => f (kk.1 * n s * kk.2)) :=
-  IsLocallyConstant.of_discrete _
-
-theorem finite_image_of_isCompact
-    {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] {Y : Type*} [Zero Y]
-    {f : G → Y} (hf : IsLocallyConstant f) (hsupp : HasCompactSupport f) {S : Type*} (n : S → G)
-    {K : Set (G × G)} (hK : IsCompact K) :
-    ((fun kk : G × G => fun s => f (kk.1 * n s * kk.2)) '' K).Finite := by
-  haveI : CompactSpace K := isCompact_iff_compactSpace.1 hK
-  have h := (isLocallyConstant_fun_mul_apply_mul_of_hasCompactSupport_impl hf hsupp n).comp_continuous
-    continuous_subtype_val (X := K)
-  have h__af := h.range_finite
-  simp [Set.image_eq_range] at h__af ⊢
-  exact h__af
-
 end M4aP3B.Rows.SliceLocConst
 
 theorem solution

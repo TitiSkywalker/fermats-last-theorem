@@ -180,12 +180,6 @@ theorem e₀_symm_map {T T' : Scheme.{0}} (g : T ⟶ T') (φ : Additive (WithCon
   rw [he₀ g ((e₀ T').symm φ) k, AddEquiv.apply_symm_apply]
   rfl
 
-theorem precomp_ofMul_comp {R S : Type} [CommRing R] [CommRing S] (h : R →ₐ[ℤ] S)
-    (φ : Additive (WithConv (K →ₐ[ℤ] R))) :
-    precomp ι S (Additive.ofMul (toConv (h.comp (Additive.toMul φ).ofConv))) =
-      Additive.ofMul (toConv (h.comp (Additive.toMul (precomp ι R φ)).ofConv)) :=
-  rfl
-
 include hnat he₀ in
 theorem comp_naturality (U V : specInt.Fppf) (g : V ⟶ U) (s : L.obj.obj (op U)) :
     comp ι L e C iC e₀ V (L.obj.map g.op s) = C.obj.map g.op (comp ι L e C iC e₀ U s) := by
@@ -204,10 +198,6 @@ def homLC (hn : ∀ (U V : specInt.Fppf) (g : V ⟶ U) (s : L.obj.obj (op U)),
         intro U V g
         ext s
         exact hn U.unop V.unop g.unop s }
-
-theorem homLC_app (hn) (U : specInt.Fppf) (l : L.obj.obj (op U)) :
-    (homLC ι L e C iC e₀ hn).hom.app (op U) l = comp ι L e C iC e₀ U l :=
-  rfl
 
 theorem comp_injective (U : specInt.Fppf)
     (hinj : ∀ f g : K →ₐ[ℤ] Γ(U.left, ⊤),

@@ -37,9 +37,6 @@ variable (K : Type) [Field K] [NumberField K]
 def box (n : ℕ) : Set (InfiniteAdeleRing K) :=
   {x | ∀ w : InfinitePlace K, ((n : ℝ) + 1)⁻¹ ≤ ‖x w‖ ∧ ‖x w‖ ≤ (n : ℝ) + 1}
 
-theorem mem_box {n : ℕ} {x : InfiniteAdeleRing K} :
-    x ∈ box K n ↔ ∀ w : InfinitePlace K, ((n : ℝ) + 1)⁻¹ ≤ ‖x w‖ ∧ ‖x w‖ ≤ (n : ℝ) + 1 := Iff.rfl
-
 theorem isCompact_box (n : ℕ) : IsCompact (box K n) := by
   have hset : box K n = Set.univ.pi fun w : InfinitePlace K =>
       {y : w.Completion | ((n : ℝ) + 1)⁻¹ ≤ ‖y‖ ∧ ‖y‖ ≤ (n : ℝ) + 1} := by

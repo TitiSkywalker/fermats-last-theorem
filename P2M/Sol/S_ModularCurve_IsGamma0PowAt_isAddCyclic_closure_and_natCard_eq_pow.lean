@@ -51,10 +51,6 @@ theorem evalEval_ψ_sq {x y : F} (hxy : W.toAffine.Equation x y) (n : ℤ) :
 
 variable [W.IsElliptic]
 
-theorem nsmul_eq_zero_of_eval_preΨ' {x y : F} (hxy : W.toAffine.Nonsingular x y) {m : ℕ}
-    (hm : (W.preΨ' m).eval x = 0) : (m : ℤ) • Affine.Point.some x y hxy = 0 := by
-  rw [Affine.Point.smul_some_eq_zero_iff W hxy, evalEval_ψ_natCast W hxy.left, hm, zero_mul]
-
 theorem eval_preΨ'_eq_zero_of_nsmul_eq_zero {x y : F} (hxy : W.toAffine.Nonsingular x y) {m : ℕ}
     (hm : (m : ℤ) • Affine.Point.some x y hxy = 0) (h2 : (2 : ℤ) • Affine.Point.some x y hxy ≠ 0) :
     (W.preΨ' m).eval x = 0 := by
@@ -98,10 +94,6 @@ theorem some_mem_kerPts_iff {h : F[X]} {x y : F} (hxy : W.toAffine.Nonsingular x
     rw [Affine.Point.some.injEq] at he
     rw [he.1]; exact hx'
   · intro hx; exact ⟨x, y, hxy, rfl, hx⟩
-
-theorem zero_notMem_kerPts (h : F[X]) : (0 : W.toAffine.Point) ∉ kerPts W h := by
-  rintro ⟨x, y, hxy, he, _⟩
-  exact (Affine.Point.some_ne_zero hxy) he.symm
 
 theorem neg_mem_kerPts {h : F[X]} {P : W.toAffine.Point} (hP : P ∈ kerPts W h) : -P ∈ kerPts W h := by
   obtain ⟨x, y, hxy, rfl, hx⟩ := hP
@@ -261,15 +253,6 @@ theorem addOrderOf_of_mem_kerPts {P : W.toAffine.Point} (hP : P ∈ kerPts W h) 
       exact (mul_dvd_mul hdvd1 hdvd2).trans this
     exact not_isUnit_X_sub_C x ((separable_preΨ' W hp).squarefree _ hsq)
   · exact hkill
-
-include hp hk hh in
-theorem two_smul_ne_zero_of_mem_kerPts {P : W.toAffine.Point} (hP : P ∈ kerPts W h) : (2 : ℤ) • P ≠ 0 := by
-  obtain ⟨x, y, hxy, rfl, hx⟩ := hP
-  have hpk : ((p ^ k : ℕ) : F) ≠ 0 := by rw [Nat.cast_pow]; exact pow_ne_zero _ hp
-  have hroot : (W.preΨ' (p ^ k)).eval x = 0 := eval_eq_zero_of_dvd_of_eval_eq_zero (h_dvd_preΨ' W hh) hx
-  have h2 := ((Affine.Point.eval_prePsi_eq_zero_iff_smul_eq_zero_and_two_smul_ne_zero W hpk hxy).mp hroot).2
-  have : (2 : ℤ) • Affine.Point.some x y hxy = (2 : ℕ) • Affine.Point.some x y hxy := by norm_cast
-  rw [this]; exact h2
 
 include hp hk hn3 hh in
 

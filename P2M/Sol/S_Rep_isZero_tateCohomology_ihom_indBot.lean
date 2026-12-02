@@ -75,9 +75,6 @@ variable [Fintype G] (A W : Rep.{u} k G)
 def tw (g : G) : ((A.indBot : Type u) →ₗ[k] W) →ₗ[k] ((A : Type u) →ₗ[k] W) :=
   (LinearMap.compRight k (W.ρ g)) ∘ₗ (LinearMap.lcomp k W (A.indBotMk g))
 
-omit [DecidableEq G] [Fintype G] in
-lemma tw_apply (g : G) (f : (A.indBot : Type u) →ₗ[k] W) : tw A W g f = W.ρ g ∘ₗ f ∘ₗ A.indBotMk g := rfl
-
 def Φ : ((A.indBot : Type u) →ₗ[k] W) →ₗ[k] (((ihom A).obj W).indBot : Type u) :=
   ∑ g : G, ((ihom A).obj W).indBotMk g ∘ₗ tw A W g
 

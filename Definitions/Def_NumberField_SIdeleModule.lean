@@ -91,16 +91,6 @@ noncomputable def diagComponent : (i : Index E S) → (NumberField.SUnits.sUnits
 noncomputable def diag : NumberField.SUnits.sUnitsRep E K S ⟶ obj E K S :=
   GroupCohomology.RepPi.lift (fibre E K S) (diagComponent E K S)
 
-theorem diag_hom_apply_inl (x : NumberField.SUnits.sUnitsRep E K S) (i : NumberField.FiniteSIdele.Index E S) :
-    (diag E K S).hom x (Sum.inl i) = (NumberField.SUnits.diagComponent E K S i).hom x := rfl
-
-theorem diag_hom_apply_inr (x : NumberField.SUnits.sUnitsRep E K S) (v : InfinitePlace E) :
-    (diag E K S).hom x (Sum.inr v) = (diagInf E K S v).hom x := rfl
-
-theorem diag_toFinite : diag E K S ≫ toFinite E K S = NumberField.SUnits.diag E K S :=
-  GroupCohomology.RepPi.hom_ext _ fun i => by
-    cases i <;> rfl
-
 noncomputable abbrev classObj : Rep ℤ (K ≃ₐ[E] K) := GroupCohomology.RepCokernel.obj (diag E K S)
 
 noncomputable abbrev toClass : obj E K S ⟶ classObj E K S := GroupCohomology.RepCokernel.π (diag E K S)
@@ -108,7 +98,5 @@ noncomputable abbrev toClass : obj E K S ⟶ classObj E K S := GroupCohomology.R
 theorem toClass_hom_apply_eq_zero_iff (y : obj E K S) :
     (toClass E K S).hom y = 0 ↔ y ∈ Set.range (diag E K S).hom :=
   GroupCohomology.RepCokernel.π_hom_apply_eq_zero_iff (diag E K S) y
-
-noncomputable abbrev classSeq : ShortComplex (Rep ℤ (K ≃ₐ[E] K)) := GroupCohomology.RepCokernel.seq (diag E K S)
 
 end NumberField.SIdele

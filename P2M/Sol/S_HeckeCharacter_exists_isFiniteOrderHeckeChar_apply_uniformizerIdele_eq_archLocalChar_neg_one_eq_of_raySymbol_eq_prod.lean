@@ -31,10 +31,6 @@ local notation "𝔸Kf" => FiniteAdeleRing (𝓞 K) K
 
 def finUnit : (𝔸Kf)ˣ →* (𝔸K)ˣ := Units.map (finIncl (𝓞 K) K)
 
-theorem finUnit_val_fst (y : (𝔸Kf)ˣ) : ((finUnit K y : (𝔸K)ˣ) : 𝔸K).1 = 1 := rfl
-
-theorem finUnit_val_snd (y : (𝔸Kf)ˣ) : ((finUnit K y : (𝔸K)ˣ) : 𝔸K).2 = (y : 𝔸Kf) := rfl
-
 theorem projFin_finUnit (y : (𝔸Kf)ˣ) : projFin K (finUnit K y) = y := by
   refine Units.ext ?_
   rfl
@@ -226,13 +222,6 @@ theorem signIdele_val_fst (τ : K →+* ℝ) :
       (((-1 : ((placeOf K τ).Completion)ˣ) : (placeOf K τ).Completion)) = _
   rw [Units.val_neg, Units.val_one]
 
-theorem signIdele_mul_self (τ : K →+* ℝ) : signIdele K τ * signIdele K τ = 1 := by
-  unfold signIdele
-  rw [← map_mul, neg_mul_neg, one_mul, map_one]
-
-theorem signIdele_inv (τ : K →+* ℝ) : (signIdele K τ)⁻¹ = signIdele K τ :=
-  inv_eq_of_mul_eq_one_right (signIdele_mul_self K τ)
-
 open scoped Classical in
 open _root_.NumberField.InfinitePlace.Completion in
 theorem archRealProjTau_signIdele_self (τ : K →+* ℝ) :
@@ -248,15 +237,9 @@ theorem archRealProjTau_signIdele_of_ne {τ τ' : K →+* ℝ} (h : τ' ≠ τ) 
   rw [signIdele_val_fst, Function.update_of_ne (fun h' => h (placeOf_injective K h'))]
   exact map_one _
 
-theorem archLocalChar_placeOf_neg_one (η : (𝔸K)ˣ →* ℂˣ) (τ : K →+* ℝ) :
-    archLocalChar η (placeOf K τ) (-1) = η (signIdele K τ) := rfl
-
 def princ (β : 𝓞 K) (hβ : β ≠ 0) : (𝔸K)ˣ :=
   Units.map (algebraMap K (𝔸K) : K →* 𝔸K)
     (Units.mk0 (algebraMap (𝓞 K) K β) (RingOfIntegers.coe_ne_zero_iff.mpr hβ))
-
-theorem princ_val (β : 𝓞 K) (hβ : β ≠ 0) :
-    ((princ K β hβ : (𝔸K)ˣ) : 𝔸K) = algebraMap K (𝔸K) (algebraMap (𝓞 K) K β) := rfl
 
 theorem projFin_princ_apply (β : 𝓞 K) (hβ : β ≠ 0) (v : HeightOneSpectrum (𝓞 K)) :
     ((projFin K (princ K β hβ) : (𝔸Kf)ˣ) : 𝔸Kf) v =

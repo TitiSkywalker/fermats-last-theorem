@@ -33,11 +33,6 @@ def jqNFull (d : ℕ) [NeZero d] (hd : d ∣ N) : modularFunctionFieldFullC K N 
 theorem jqNFull_one : jqNFull K N 1 (one_dvd N) = jModElt K (jqModC_mem_full K N) :=
   Subtype.ext (jqNModC_one K)
 
-theorem inclusion_jqNFull [NeZero N] {M : ℕ} [NeZero M] (hMN : M ∣ N) (d : ℕ) [NeZero d]
-    (hd : d ∣ M) :
-    IntermediateField.inclusion (full_degeneracyC_le K hMN) (jqNFull K M d hd) =
-      jqNFull K N d (hd.trans hMN) := rfl
-
 theorem jModElt_sub_algebraMap_ne_zero (c : K) :
     jModElt K (jqModC_mem_full K N) - algebraMap K (modularFunctionFieldFullC K N) c ≠ 0 := by
   intro h
@@ -429,9 +424,6 @@ def place : Place K (modularFunctionFieldFullC K N) :=
 @[simp] theorem place_toValuationSubring :
     D.place.toValuationSubring = D.W.toValuationSubring.comap D.emb.toRingHom := rfl
 
-theorem mem_place_iff (f : modularFunctionFieldFullC K N) :
-    f ∈ D.place.toValuationSubring ↔ D.emb f ∈ D.W.toValuationSubring := Iff.rfl
-
 theorem ord_place_jModElt_sub_pos :
     0 < D.place.ord (jModElt K (jqModC_mem_full K N) - algebraMap K _ x.j) :=
   ComapPlace.ord_place_pos D.exists_ord_emb_pos _ (jModElt_sub_algebraMap_ne_zero K N x.j)
@@ -444,18 +436,6 @@ variable {D} in
 theorem isModuliPlaceOf_iff_eq_place {v : Place K (modularFunctionFieldFullC K N)} :
     v.toValuationSubring = D.W.toValuationSubring.comap D.emb.toRingHom ↔ v = D.place :=
   ⟨fun h => Place.ext h, fun h => h ▸ rfl⟩
-
-theorem restrictAlong_place_toValuationSubring {F : Type*} [Field F] [Algebra K F]
-    (φ : F →ₐ[K] modularFunctionFieldFullC K N) (hφ : φ.toRingHom.IsIntegral) :
-    (D.place.restrictAlong φ hφ).toValuationSubring =
-      D.W.toValuationSubring.comap (D.emb.toRingHom.comp φ.toRingHom) := rfl
-
-theorem emb_jqNFull_self [NeZero N] (Ω' : Type u) [Field Ω'] [DecidableEq Ω'] [IsAlgClosed Ω']
-    [Algebra Ω Ω'] :
-    algebraMap Ω Ω' (D.emb (jqNFull K N N dvd_rfl)) =
-      ((D.curve.map D.W.toValuationSubring.subtype).map (algebraMap Ω Ω')).cyclicQuotientJ
-        (AddSubgroup.zmultiples (WeierstrassCurve.mapPoint (algebraMap Ω Ω') D.gen)) N := by
-  rw [D.emb_jqNFull Ω' N dvd_rfl, Nat.div_self (Nat.pos_of_ne_zero (NeZero.ne N)), one_smul]
 
 theorem addOrderOf_div_smul_gen [NeZero N] {d : ℕ} (hd : d ∣ N) :
     addOrderOf ((N / d) • D.gen) = d := by
@@ -523,15 +503,6 @@ def restrictLevel : ModuliTestDatum K M x' Ω where
       D.emb.comp (IntermediateField.inclusion (full_degeneracyC_le K hMN)) :=
   rfl
 
-theorem restrictLevel_emb_jqNFull (d : ℕ) [NeZero d] (hd : d ∣ M) :
-    (D.restrictLevel hMN x' hx').emb (jqNFull K M d hd) = D.emb (jqNFull K N d (hd.trans hMN)) :=
-  rfl
-
-theorem restrictLevel_place_toValuationSubring :
-    (D.restrictLevel hMN x' hx').place.toValuationSubring =
-      D.place.toValuationSubring.comap
-        (IntermediateField.inclusion (full_degeneracyC_le K hMN)).toRingHom := rfl
-
 theorem restrictAlong_inclusion_place
     (hι : (IntermediateField.inclusion (full_degeneracyC_le K hMN)).toRingHom.IsIntegral) :
     D.place.restrictAlong (IntermediateField.inclusion (full_degeneracyC_le K hMN)) hι =
@@ -572,11 +543,6 @@ theorem isModuliPlaceOf_moduliPlaceOfPoint {x : ModuliPoint N K}
     (h : ∃ v, IsModuliPlaceOf K N x v) : IsModuliPlaceOf K N x (moduliPlaceOfPoint K N x) := by
   rw [moduliPlaceOfPoint, dif_pos h]
   exact h.choose_spec
-
-theorem moduliPlaceOfPoint_of_not_exists {x : ModuliPoint N K}
-    (h : ¬∃ v, IsModuliPlaceOf K N x v) :
-    moduliPlaceOfPoint K N x = qInftyPlaceMod K (jqModC_mem_full K N) := by
-  rw [moduliPlaceOfPoint, dif_neg h]
 
 theorem moduliPlaceOfPoint_eq_of_forall_eq {x : ModuliPoint N K}
     (huniq : ∀ v v', IsModuliPlaceOf K N x v → IsModuliPlaceOf K N x v' → v = v')
@@ -666,13 +632,6 @@ theorem isModuliPlaceOf_moduliPlace [NeZero N] (E : WeierstrassCurve K) [hE : E.
       (moduliPlace K N E (AddSubgroup.zmultiples g)) := by
   rw [moduliPlace_zmultiples K N E g hg]
   exact isModuliPlaceOf_moduliPlaceOfPoint K N h
-
-theorem ord_moduliPlace_jModElt_sub_pos [NeZero N] (E : WeierstrassCurve K) [hE : E.IsElliptic]
-    (g : E.toAffine.Point) (hg : addOrderOf g = N)
-    (h : ∃ v, IsModuliPlaceOf K N (Quot.mk _ (⟨E, hE, g, hg⟩ : Gamma0Pair N K)) v) :
-    0 < (moduliPlace K N E (AddSubgroup.zmultiples g)).ord
-      (jModElt K (jqModC_mem_full K N) - algebraMap K _ E.j) :=
-  (isModuliPlaceOf_moduliPlace K N E g hg h).ord_jModElt_sub_pos
 
 end API
 

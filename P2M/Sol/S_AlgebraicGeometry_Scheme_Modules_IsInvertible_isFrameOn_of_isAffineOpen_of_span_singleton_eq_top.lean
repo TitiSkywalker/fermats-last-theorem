@@ -24,11 +24,6 @@ theorem map_map {A B C : X.Opens} (hBA : B ≤ A) (hCB : C ≤ B) (s : Γ(M, A))
       M.presheaf.map (homOfLE (hCB.trans hBA)).op s := by
   rw [← ConcreteCategory.comp_apply, ← M.presheaf.map_comp]; rfl
 
-theorem rmap_rmap {A B C : X.Opens} (hBA : B ≤ A) (hCB : C ≤ B) (g : Γ(X, A)) :
-    X.presheaf.map (homOfLE hCB).op (X.presheaf.map (homOfLE hBA).op g) =
-      X.presheaf.map (homOfLE (hCB.trans hBA)).op g := by
-  rw [← ConcreteCategory.comp_apply, ← X.presheaf.map_comp]; rfl
-
 theorem map_smul' {A B : X.Opens} (h : B ≤ A) (g : Γ(X, A)) (s : Γ(M, A)) :
     M.presheaf.map (homOfLE h).op (g • s) =
       X.presheaf.map (homOfLE h).op g • M.presheaf.map (homOfLE h).op s :=

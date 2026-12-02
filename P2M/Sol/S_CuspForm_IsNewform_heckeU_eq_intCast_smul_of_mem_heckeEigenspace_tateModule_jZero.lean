@@ -223,21 +223,12 @@ private def _root_.HeckeUEigenspaceTate.T (ℓ : I M S) : Module.End ℂ (CuspFo
   CuspForm.heckeTLin 2 ℓ.2.1 ℓ.2.2.1
 
 p2m_export "HeckeUEigenspaceTate" "T"
-theorem T_comm (ℓ ℓ' : I M S) : Commute (T S ℓ) (T S ℓ') :=
-  CuspForm.heckeTLin_comm 2 ℓ.2.1 ℓ.2.2.1 ℓ'.2.1 ℓ'.2.2.1
-
 def Esp (μ : I M S → ℂ) : Submodule ℂ (CuspForm (CongruenceSubgroup.Gamma0 M) 2) :=
   ⨅ ℓ, Module.End.eigenspace (T S ℓ) (μ ℓ)
 
 theorem mem_Esp {μ : I M S → ℂ} {f : CuspForm (CongruenceSubgroup.Gamma0 M) 2} :
     f ∈ Esp S μ ↔ ∀ ℓ, T S ℓ f = μ ℓ • f := by
   simp [Esp, Submodule.mem_iInf]
-
-theorem iSupIndep_Esp : iSupIndep (fun μ : I M S → ℂ => Esp S μ) := by
-  have h := Module.End.independent_iInf_maxGenEigenspace_of_forall_mapsTo (T (M := M) S)
-    (fun i j φ => Module.End.mapsTo_maxGenEigenspace_of_comm (T_comm S j i) φ)
-  refine h.mono fun μ => ?_
-  exact iInf_mono fun ℓ => Module.End.eigenspace_le_maxGenEigenspace
 
 theorem U_mem_Esp {q : ℕ} (hqM : q ∣ M) {μ : I M S → ℂ}
     {f : CuspForm (CongruenceSubgroup.Gamma0 M) 2} (hf : f ∈ Esp S μ) :
@@ -285,12 +276,6 @@ theorem rescaleLin_one (h : 1 * M ∣ M) (f : CuspForm (CongruenceSubgroup.Gamma
 variable {g : CuspForm (CongruenceSubgroup.Gamma0 M) 2} (hg : g.IsNewform)
 
 def cg (g : CuspForm (CongruenceSubgroup.Gamma0 M) 2) : I M S → ℂ := fun ℓ => qCoeff g ℓ
-
-include hg in
-theorem g_mem_Esp : g ∈ Esp S (cg S g) := by
-  rw [mem_Esp]
-  intro ℓ
-  exact (((CuspForm.isNormalizedEigenform_iff_heckeTLin g).1 hg.1).2 ℓ ℓ.2.1).1 ℓ.2.2.1
 
 include hg in
 theorem U_g {q : ℕ} (hq : q.Prime) (hqM : q ∣ M) :

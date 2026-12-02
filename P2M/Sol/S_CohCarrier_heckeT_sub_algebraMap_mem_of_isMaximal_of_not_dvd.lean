@@ -68,10 +68,6 @@ open Polynomial IsLocalRing CohCarrier IharaLemma
 
 namespace TpmaxMain
 
-theorem map_quad_natCast {R R' : Type} [CommRing R] [CommRing R'] (f : R →+* R') (a : R) (ℓ : ℕ) :
-    (X ^ 2 - C a * X + C (ℓ : R) : R[X]).map f = X ^ 2 - C (f a) * X + C (ℓ : R') := by
-  simp [Polynomial.map_sub, Polynomial.map_mul]
-
 theorem eval_one_quad {R : Type} [CommRing R] (a b : R) :
     (X ^ 2 - C a * X + C b : R[X]).eval 1 = 1 - a + b := by
   simp

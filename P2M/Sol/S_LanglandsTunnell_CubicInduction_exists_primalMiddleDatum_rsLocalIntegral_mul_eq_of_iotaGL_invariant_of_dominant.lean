@@ -65,14 +65,6 @@ theorem longWeyl3_upper13_weylPrime3_eq (y : K) :
   fin_cases i <;> fin_cases j <;>
     simp [embedMat2, longWeyl3, upperUnipotent3, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three]
 
-theorem iotaGL_unipotent_eq (y : K) :
-    (iotaGL (UnramifiedWhittaker.unipotent y) : GL (Fin 3) K) = weylPrime3 * upperUnipotent3 0 0 y * weylPrime3 := by
-  apply Units.ext
-  simp only [Units.val_mul, coe_iotaGL, UnramifiedWhittaker.unipotent, Matrix.GeneralLinearGroup.mkOfDetNeZero]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, upperUnipotent3, weylPrime3, Matrix.mul_apply, Fin.sum_univ_three]
-
 theorem longWeyl3_upper13_longWeyl3_weylPrime3_eq (u : K) :
     (longWeyl3 * upperUnipotent3 0 0 u * longWeyl3 * weylPrime3 : GL (Fin 3) K) =
       weylPrime3 * lowerUnipotent21 u := by
@@ -81,16 +73,6 @@ theorem longWeyl3_upper13_longWeyl3_weylPrime3_eq (u : K) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [longWeyl3, upperUnipotent3, weylPrime3, lowerUnipotent21, Matrix.mul_apply, Fin.sum_univ_three]
-
-theorem lowerUnipotent21_eq_iotaGL (u : K) :
-    (lowerUnipotent21 u : GL (Fin 3) K) =
-      iotaGL (⟨!![1, 0; u, 1], !![1, 0; -u, 1], by
-        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two], by
-        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]⟩ : GL (Fin 2) K) := by
-  apply Units.ext
-  simp only [coe_iotaGL]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, lowerUnipotent21]
 
 theorem iotaGL_diagUnits2_mul_longWeyl3_upper13_weylPrime3 (ε₁ ε₂ : Kˣ) (y : K) :
     iotaGL (diagUnits2 (ε₁ * ε₂) ε₂) * (longWeyl3 * upperUnipotent3 0 0 y * weylPrime3 : GL (Fin 3) K) =
@@ -230,21 +212,6 @@ theorem apply_mul_longWeyl3_upperUnipotent3_longWeyl3_weylPrime3_of_le_one (F : 
   rw [Ws1.MiddleKit.longWeyl3_upper13_longWeyl3_weylPrime3_eq, lowerUnipotent21_eq_iotaGL_lowerUnipotent2,
     ← mul_assoc, hK _ (lowerUnipotent2_mem_localLevelOne v hu)]
 
-theorem apply_iotaGL_diagUnits2_mul_longWeyl3_upperUnipotent3_weylPrime3_of_le_one (F : LocalGL3 v → ℂ)
-    (hK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤, ∀ g : LocalGL3 v, F (g * iotaGL k) = F g)
-    {y : v.adicCompletion ℚ} (hy : Valued.v y ≤ 1) (t a : (v.adicCompletion ℚ)ˣ) :
-    F (iotaGL (diagUnits2 (t * a) a) * (longWeyl3 * upperUnipotent3 0 0 y * weylPrime3)) =
-      F (iotaGL (diagUnits2 (t * a) a) * (longWeyl3 * weylPrime3)) :=
-  apply_mul_longWeyl3_upperUnipotent3_weylPrime3_of_le_one F hK hy _
-
-theorem apply_iotaGL_diagUnits2_mul_longWeyl3_upperUnipotent3_longWeyl3_weylPrime3_of_le_one
-    (F : LocalGL3 v → ℂ)
-    (hK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤, ∀ g : LocalGL3 v, F (g * iotaGL k) = F g)
-    {u : v.adicCompletion ℚ} (hu : Valued.v u ≤ 1) (t a : (v.adicCompletion ℚ)ˣ) :
-    F (iotaGL (diagUnits2 (t * a) a) * (longWeyl3 * upperUnipotent3 0 0 u * longWeyl3 * weylPrime3)) =
-      F (iotaGL (diagUnits2 (t * a) a) * weylPrime3) :=
-  apply_mul_longWeyl3_upperUnipotent3_longWeyl3_weylPrime3_of_le_one F hK hu _
-
 theorem apply_iotaGL_diagUnits2_mul_longWeyl3_upperUnipotent3_weylPrime3_of_one_le
     (ψ : AddChar (v.adicCompletion ℚ) ℂ) (F : LocalGL3 v → ℂ) (hW : IsGL3PsiWhittakerFn ψ F)
     (hK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤, ∀ g : LocalGL3 v, F (g * iotaGL k) = F g)
@@ -262,18 +229,6 @@ end Local
 
 section Comm
 variable {K : Type*} [Field K]
-theorem scalarPi_comm' (π : K) (hπ : π ≠ 0) (g : GL (Fin 2) K) :
-    UnramifiedWhittaker.scalarPi π hπ * g = g * UnramifiedWhittaker.scalarPi π hπ := by
-  refine Units.ext ?_
-  have h : ((UnramifiedWhittaker.scalarPi π hπ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
-      π • (1 : Matrix (Fin 2) (Fin 2) K) := by
-    show (!![π, 0; 0, π] : Matrix (Fin 2) (Fin 2) K) = π • 1
-    ext i j; fin_cases i <;> fin_cases j <;> simp
-  rw [Units.val_mul, Units.val_mul, h, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
-
-theorem scalarPi_zpow_comm' (π : K) (hπ : π ≠ 0) (g : GL (Fin 2) K) (n : ℤ) :
-    g * UnramifiedWhittaker.scalarPi π hπ ^ n = UnramifiedWhittaker.scalarPi π hπ ^ n * g :=
-  (((show Commute (UnramifiedWhittaker.scalarPi π hπ) g from scalarPi_comm' π hπ g).zpow_left n).eq).symm
 end Comm
 
 section Merge
@@ -321,27 +276,6 @@ theorem apply_mul_longWeyl3_weylPrime3_eq (F : LocalGL3 v → ℂ)
     (g : LocalGL3 v) :
     F (g * (longWeyl3 * weylPrime3)) = F (g * weylPrime3) := by
   rw [← weylPrime3_mul_iotaGL_weyl2, ← mul_assoc, hK _ (weyl2_mem_localLevelOne v)]
-
-theorem apply_mul_longWeyl3_weylPrime3_iotaGL_scalarPi_zpow_eq (F : LocalGL3 v → ℂ)
-    (hK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤, ∀ g : LocalGL3 v, F (g * iotaGL k) = F g)
-    {ϖ : v.adicCompletionIntegers ℚ}
-    (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0) (ℓ : ℤ) (g : LocalGL3 v) :
-    F (g * (longWeyl3 * weylPrime3 *
-        iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ ℓ))) =
-      F (g * (weylPrime3 *
-        iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ ℓ))) := by
-  have hc : iotaGL (weyl2 : GL (Fin 2) (v.adicCompletion ℚ)) *
-      iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ ℓ) =
-      iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ ℓ) *
-        iotaGL weyl2 := by
-    rw [← map_mul, ← map_mul, scalarPi_zpow_comm']
-  rw [← weylPrime3_mul_iotaGL_weyl2, mul_assoc weylPrime3, hc, ← mul_assoc weylPrime3, ← mul_assoc g,
-    hK _ (weyl2_mem_localLevelOne v)]
-
-theorem rho_longWeyl3_weylPrime3_eq (F : LocalGL3 v → ℂ)
-    (hK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤, ∀ g : LocalGL3 v, F (g * iotaGL k) = F g) :
-    (fun x : LocalGL3 v => F (x * (longWeyl3 * weylPrime3))) = fun x => F (x * weylPrime3) :=
-  funext fun g => apply_mul_longWeyl3_weylPrime3_eq F hK g
 
 end MergeLocal
 
@@ -398,30 +332,6 @@ theorem infinite_image_cpow_neg_halfPlane (N : ℕ) (hN : 1 < N) (σ : ℝ) :
     simp only [natCast_cpow_neg_ofReal]
   exact ((Set.Ioi_infinite σ).image hinj.injOn).mono hsub
 
-theorem infinite_setOf_of_forall_lt_re (N : ℕ) (hN : 1 < N) (σ : ℝ) (p : ℂ → Prop)
-    (h : ∀ s : ℂ, σ < s.re → p ((N : ℂ) ^ (-s))) : Set.Infinite {x : ℂ | p x} :=
-  (infinite_image_cpow_neg_halfPlane N hN σ).mono (by rintro _ ⟨s, hs, rfl⟩; exact h s hs)
-
-theorem polynomial_eq_of_forall_lt_re_eval_eq (N : ℕ) (hN : 1 < N) (σ : ℝ) (p q : Polynomial ℂ)
-    (h : ∀ s : ℂ, σ < s.re → p.eval ((N : ℂ) ^ (-s)) = q.eval ((N : ℂ) ^ (-s))) : p = q :=
-  Polynomial.eq_of_infinite_eval_eq p q
-    (infinite_setOf_of_forall_lt_re N hN σ (fun x => Polynomial.eval x p = Polynomial.eval x q) h)
-
-theorem polynomial_eq_of_forall_lt_re_eval_sub_one_eq (N : ℕ) (hN : 1 < N) (σ : ℝ) (p q : Polynomial ℂ)
-    (h : ∀ s : ℂ, σ < s.re → p.eval ((N : ℂ) ^ (-(s - 1))) = q.eval ((N : ℂ) ^ (-(s - 1)))) : p = q := by
-  refine polynomial_eq_of_forall_lt_re_eval_eq N hN (σ - 1) p q fun s hs => ?_
-  have := h (s + 1) (by simp; linarith)
-  simpa only [add_sub_cancel_right] using this
-
-theorem polynomial_mul_eq_of_forall_lt_re (N : ℕ) (hN : 1 < N) (σ : ℝ) (f : ℂ → ℂ)
-    (Q₁ Q₂ M D : Polynomial ℂ)
-    (h₁ : ∀ s : ℂ, σ < s.re → f s * Q₂.eval ((N : ℂ) ^ (-s)) = Q₁.eval ((N : ℂ) ^ (-s)))
-    (h₂ : ∀ s : ℂ, σ < s.re → f s * D.eval ((N : ℂ) ^ (-s)) = M.eval ((N : ℂ) ^ (-s))) :
-    Q₁ * D = M * Q₂ := by
-  refine polynomial_eq_of_forall_lt_re_eval_eq N hN σ _ _ fun s hs => ?_
-  rw [Polynomial.eval_mul, Polynomial.eval_mul, ← h₁ s hs, ← h₂ s hs]
-  ring
-
 theorem exists_forall_lt_re_norm_cpow_neg_sub_one_lt (N : ℕ) (hN : 1 < N) {r : ℝ} (hr : 0 < r) :
     ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → ‖(N : ℂ) ^ (-(s - 1))‖ < r := by
   have hN' : (1 : ℝ) < (N : ℝ) := by exact_mod_cast hN
@@ -475,171 +385,14 @@ section Mat
 
 variable {K : Type*} [Field K]
 
-theorem diagZ_eq_diagUnitGL2 (π : K) (hπ : π ≠ 0) (n : ℤ) :
-    diagZ π hπ n = diagUnitGL2 (Units.mk0 π hπ ^ n) := by
-  refine Units.ext ?_
-  show (!![π ^ n, 0; 0, 1] : Matrix (Fin 2) (Fin 2) K) = ((diagUnitGL2 (Units.mk0 π hπ ^ n) : GL (Fin 2) K) : Matrix _ _ _)
-  rw [coe_diagUnitGL2, Units.val_zpow_eq_zpow_val, Units.val_mk0]
-
-theorem scalarPi_comm (π : K) (hπ : π ≠ 0) (g : GL (Fin 2) K) :
-    scalarPi π hπ * g = g * scalarPi π hπ := by
-  refine Units.ext ?_
-  have h : ((scalarPi π hπ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = π • (1 : Matrix (Fin 2) (Fin 2) K) := by
-    show (!![π, 0; 0, π] : Matrix (Fin 2) (Fin 2) K) = π • 1
-    ext i j; fin_cases i <;> fin_cases j <;> simp
-  rw [Units.val_mul, Units.val_mul, h, smul_mul_assoc, mul_smul_comm, one_mul, mul_one]
-
-theorem scalarPi_zpow_comm (π : K) (hπ : π ≠ 0) (n : ℤ) (g : GL (Fin 2) K) :
-    scalarPi π hπ ^ n * g = g * scalarPi π hπ ^ n :=
-  ((show Commute (scalarPi π hπ) g from scalarPi_comm π hπ g).zpow_left n).eq
-
-theorem iotaGL_diagZ_mul_scalarPi_zpow (π : K) (hπ : π ≠ 0) (n k : ℤ) :
-    (iotaGL (diagZ π hπ n * scalarPi π hπ ^ k) : GL (Fin 3) K) =
-      iotaGL (scalarPi π hπ ^ k * diagUnitGL2 (Units.mk0 π hπ ^ n)) := by
-  rw [diagZ_eq_diagUnitGL2, scalarPi_zpow_comm]
-
 end Mat
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse"
 
-theorem natCast_cpow_neg_int_mul (N : ℕ) (n : ℤ) (z : ℂ) :
-    (N : ℂ) ^ (-((n : ℂ) * z)) = ((N : ℂ) ^ (-z)) ^ n := by
-  rw [show -((n : ℂ) * z) = (n : ℂ) * (-z) by ring, Complex.cpow_int_mul]
-
 variable (v : HeightOneSpectrum (𝓞 ℚ))
-
-theorem localZeta30_iotaGL_scalarPi_zpow_mul_eval_eq
-    (Φ : LocalGL3 v → ℂ)
-    (hΦK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤, ∀ g : LocalGL3 v, Φ (g * iotaGL k) = Φ g)
-    {ϖ : v.adicCompletionIntegers ℚ}
-    (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0)
-    (hϖ : Valued.v (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ))
-    (N₁ : ℤ) (D₁ : Polynomial ℂ) (q : ℕ → Polynomial ℂ) (r : ℝ)
-    (hsupp : ∀ n : ℤ × ℤ, (n.1 < N₁ ∨ n.2 < N₁) →
-      Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.1))) = 0)
-    (hrow : ∀ (j : ℕ) (X : ℂ), ‖X‖ < r →
-      Summable (fun m₁ : ℕ =>
-        ‖Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (j : ℤ)) * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m₁ : ℤ))))) * X ^ m₁‖) ∧
-      (∑' m₁ : ℕ, Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (j : ℤ)) * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m₁ : ℤ))))) * X ^ m₁) *
-          D₁.eval X = (q j).eval X)
-    (k : ℤ) (hk : N₁ ≤ k) (σ₀ : ℝ)
-    (hconv : letI := localBorel ℚ v
-      IsLocalZeta30ConvergentAbove v (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) Φ 1 (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ k)) σ₀)
-    (s : ℂ) (hs : σ₀ < s.re) (hX : ‖(Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1))‖ < r) :
-    letI := localBorel ℚ v
-    localZeta30 v (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) Φ 1 s (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ k)) * D₁.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1))) =
-      (((Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1}).toReal : ℂ) *
-        (((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1))) ^ N₁ * (q (k - N₁).toNat).eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1)))) := by
-  letI := localBorel ℚ v
-  have hN1 : 1 < Ideal.absNorm v.asIdeal := NumberField.HeightOneSpectrum.one_lt_absNorm v
-  have hX0 : (Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1)) ≠ 0 := natCast_cpow_neg_ne_zero _ hN1 _
-
-  have hZ := LanglandsTunnell.CubicInduction.hasSum_shell_localZeta30_one_iotaGL_scalarPi_zpow_of_iotaGL_invariant
-    v Φ hΦK hπ hϖ k σ₀ hconv s hs
-
-  have hsummand : (fun j : ℤ =>
-        (((Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1}).toReal : ℂ) *
-          (Ideal.absNorm v.asIdeal : ℂ) ^ (-((j : ℂ) * (s - 1))) *
-          Φ (iotaGL (diagZ (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ j * scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ k))) =
-      fun j : ℤ => (((Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1}).toReal : ℂ) *
-        (Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ k * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ j))) * ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1))) ^ j) := by
-    funext j
-    rw [iotaGL_diagZ_mul_scalarPi_zpow, natCast_cpow_neg_int_mul]
-    ring
-  rw [hsummand] at hZ
-
-  obtain ⟨S, hS, hSD⟩ := exists_hasSum_row_and_mul_eval_eq
-    (fun n : ℤ × ℤ => Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.1))))
-    N₁ hsupp D₁ q r hrow k hk _ hX hX0
-  have hZ' : HasSum (fun j : ℤ => (((Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1}).toReal : ℂ) *
-        (Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ k * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ j))) * ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1))) ^ j))
-      ((((Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1}).toReal : ℂ) * S) := hS.mul_left _
-  rw [hZ.unique hZ', mul_assoc, hSD]
-
-theorem exists_forall_lt_re_localZeta30_iotaGL_scalarPi_zpow_mul_eval_eq
-    (Φ : LocalGL3 v → ℂ)
-    (hΦK : ∀ k ∈ AdelicDock.localLevelOne (𝓞 ℚ) ℚ v ⊤, ∀ g : LocalGL3 v, Φ (g * iotaGL k) = Φ g)
-    {ϖ : v.adicCompletionIntegers ℚ}
-    (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0)
-    (hϖ : Valued.v (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ))
-    (N₁ : ℤ) (D₁ : Polynomial ℂ) (q : ℕ → Polynomial ℂ) (r : ℝ) (hr : 0 < r)
-    (hsupp : ∀ n : ℤ × ℤ, (n.1 < N₁ ∨ n.2 < N₁) →
-      Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.1))) = 0)
-    (hrow : ∀ (j : ℕ) (X : ℂ), ‖X‖ < r →
-      Summable (fun m₁ : ℕ =>
-        ‖Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (j : ℤ)) * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m₁ : ℤ))))) * X ^ m₁‖) ∧
-      (∑' m₁ : ℕ, Φ (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (j : ℤ)) * diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m₁ : ℤ))))) * X ^ m₁) *
-          D₁.eval X = (q j).eval X)
-    (k : ℤ) (hk : N₁ ≤ k) (σ₀ : ℝ)
-    (hconv : letI := localBorel ℚ v
-      IsLocalZeta30ConvergentAbove v (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) Φ 1 (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ k)) σ₀) :
-    letI := localBorel ℚ v
-    ∃ σ : ℝ, ∀ s : ℂ, σ < s.re →
-      localZeta30 v (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) Φ 1 s (iotaGL (scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ k)) * D₁.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1))) =
-        (((Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ v))) {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1}).toReal : ℂ) *
-          (((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1))) ^ N₁ * (q (k - N₁).toNat).eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s - 1)))) := by
-  letI := localBorel ℚ v
-  have hN1 : 1 < Ideal.absNorm v.asIdeal := NumberField.HeightOneSpectrum.one_lt_absNorm v
-  obtain ⟨σ₁, hσ₁⟩ := exists_forall_lt_re_norm_cpow_neg_sub_one_lt (Ideal.absNorm v.asIdeal) hN1 hr
-  refine ⟨max σ₀ σ₁, fun s hs => ?_⟩
-  exact localZeta30_iotaGL_scalarPi_zpow_mul_eval_eq v Φ hΦK hπ hϖ N₁ D₁ q r hsupp hrow k hk σ₀ hconv s
-    (lt_of_le_of_lt (le_max_left _ _) hs) (hσ₁ s (lt_of_le_of_lt (le_max_right _ _) hs))
 
 section RatTaylor
 
 open Finset
-
-theorem summable_norm_coeff_mul_pow (Q : Polynomial ℂ) (x : ℂ) :
-    Summable fun n : ℕ => ‖Q.coeff n * x ^ n‖ := by
-  refine summable_of_ne_finset_zero (s := range (Q.natDegree + 1)) fun n hn => ?_
-  rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by simpa using hn), zero_mul, norm_zero]
-
-theorem tsum_coeff_mul_pow (Q : Polynomial ℂ) (x : ℂ) : ∑' n : ℕ, Q.coeff n * x ^ n = Q.eval x := by
-  rw [tsum_eq_sum (s := range (Q.natDegree + 1)) fun n hn => ?_, Polynomial.eval_eq_sum_range]
-  rw [Polynomial.coeff_eq_zero_of_natDegree_lt (by simpa using hn), zero_mul]
-
-theorem eval_mul_tsum_eq_eval_of_convolution (P Q : Polynomial ℂ) (c : ℕ → ℂ)
-    (hc : ∀ n : ℕ, ∑ ij ∈ antidiagonal n, c ij.1 * Q.coeff ij.2 = P.coeff n)
-    (X₀ : ℂ) (hs : Summable fun n : ℕ => ‖c n * X₀ ^ n‖) :
-    Q.eval X₀ * ∑' n : ℕ, c n * X₀ ^ n = P.eval X₀ := by
-  rw [← tsum_coeff_mul_pow Q X₀, mul_comm,
-    tsum_mul_tsum_eq_tsum_sum_antidiagonal_of_summable_norm hs (summable_norm_coeff_mul_pow Q X₀),
-    ← tsum_coeff_mul_pow P X₀]
-  refine tsum_congr fun n => ?_
-  rw [← hc n, sum_mul]
-  refine sum_congr rfl fun ij hij => ?_
-  rw [HasAntidiagonal.mem_antidiagonal] at hij
-  rw [← hij, pow_add]
-  ring
-
-theorem eval_mul_eq_eval_of_convolution_of_hasSum (P Q : Polynomial ℂ) (c : ℕ → ℂ)
-    (hc : ∀ n : ℕ, ∑ ij ∈ antidiagonal n, c ij.1 * Q.coeff ij.2 = P.coeff n)
-    (X₀ S : ℂ) (hs : Summable fun n : ℕ => ‖c n * X₀ ^ n‖) (hS : HasSum (fun n : ℕ => c n * X₀ ^ n) S) :
-    Q.eval X₀ * S = P.eval X₀ := by
-  rw [← hS.tsum_eq]
-  exact eval_mul_tsum_eq_eval_of_convolution P Q c hc X₀ hs
-
-theorem powerSeries_mul_coe_cancel {f g : PowerSeries ℂ} {q : Polynomial ℂ} (hq : q ≠ 0)
-    (h : f * (q : PowerSeries ℂ) = g * (q : PowerSeries ℂ)) : f = g :=
-  mul_right_cancel₀ (fun h0 => hq (Polynomial.coe_eq_zero_iff.mp h0)) h
-
-theorem coeff_mul_coe (f : PowerSeries ℂ) (q : Polynomial ℂ) (n : ℕ) :
-    PowerSeries.coeff n (f * (q : PowerSeries ℂ)) =
-      ∑ ij ∈ antidiagonal n, PowerSeries.coeff ij.1 f * q.coeff ij.2 := by
-  rw [PowerSeries.coeff_mul]
-  simp only [Polynomial.coeff_coe]
-
-theorem convolution_of_mk_mul_coe_eq_coe (c : ℕ → ℂ) (q p : Polynomial ℂ)
-    (h : PowerSeries.mk c * (q : PowerSeries ℂ) = (p : PowerSeries ℂ)) :
-    ∀ n : ℕ, ∑ ij ∈ antidiagonal n, c ij.1 * q.coeff ij.2 = p.coeff n := fun n => by
-  have := congrArg (PowerSeries.coeff n) h
-  rw [coeff_mul_coe, Polynomial.coeff_coe] at this
-  simpa only [PowerSeries.coeff_mk] using this
-
-theorem eval_mul_tsum_eq_eval_of_mk_mul_coe_eq_coe (c : ℕ → ℂ) (q p : Polynomial ℂ)
-    (h : PowerSeries.mk c * (q : PowerSeries ℂ) = (p : PowerSeries ℂ))
-    (X₀ : ℂ) (hs : Summable fun n : ℕ => ‖c n * X₀ ^ n‖) :
-    q.eval X₀ * ∑' n : ℕ, c n * X₀ ^ n = p.eval X₀ :=
-  eval_mul_tsum_eq_eval_of_convolution p q c (convolution_of_mk_mul_coe_eq_coe c q p h) X₀ hs
 
 end RatTaylor
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse"
@@ -703,64 +456,6 @@ private theorem _root_.Ws1.Middle.TwistFold.natCast_cpow_neg_ne_zero (N : ℕ) (
   exact_mod_cast (show N ≠ 0 by omega)
 
 p2m_export "Ws1.Middle.TwistFold" "natCast_cpow_neg_ne_zero"
-theorem norm_natCast_cpow_neg (N : ℕ) (hN : 1 < N) (s : ℂ) :
-    ‖(N : ℂ) ^ (-s)‖ = (N : ℝ) ^ (-s.re) := by
-  rw [Complex.norm_natCast_cpow_of_pos (by omega)]
-  simp
-
-theorem exists_forall_lt_re_eval_cpow_neg_ne_zero (N : ℕ) (hN : 1 < N) (D : Polynomial ℂ)
-    (hD : D ≠ 0) : ∃ σ : ℝ, ∀ s : ℂ, σ < s.re → D.eval ((N : ℂ) ^ (-s)) ≠ 0 := by
-  classical
-
-  obtain ⟨δ, hδ, hroot⟩ : ∃ δ : ℝ, 0 < δ ∧ ∀ r ∈ D.roots, r ≠ 0 → δ ≤ ‖r‖ := by
-    let T : Finset ℝ := (D.roots.toFinset.filter (· ≠ 0)).image (‖·‖)
-    by_cases hT : T.Nonempty
-    · refine ⟨T.min' hT, ?_, ?_⟩
-      · obtain ⟨r, hr, hr'⟩ := Finset.mem_image.1 (T.min'_mem hT)
-        rw [← hr']
-        exact norm_pos_iff.2 (Finset.mem_filter.1 hr).2
-      · intro r hr hr0
-        exact T.min'_le _ (Finset.mem_image.2
-          ⟨r, Finset.mem_filter.2 ⟨Multiset.mem_toFinset.2 hr, hr0⟩, rfl⟩)
-    · refine ⟨1, one_pos, ?_⟩
-      intro r hr hr0
-      exact absurd ⟨‖r‖, Finset.mem_image.2
-        ⟨r, Finset.mem_filter.2 ⟨Multiset.mem_toFinset.2 hr, hr0⟩, rfl⟩⟩ hT
-  have hN' : (1 : ℝ) < (N : ℝ) := by exact_mod_cast hN
-  have hNpos : (0 : ℝ) < (N : ℝ) := by positivity
-  obtain ⟨n, hn⟩ : ∃ n : ℕ, ((N : ℝ)⁻¹) ^ n < δ :=
-    exists_pow_lt_of_lt_one hδ (inv_lt_one_of_one_lt₀ hN')
-  refine ⟨n, fun s hs h0 => ?_⟩
-  have hx0 : (N : ℂ) ^ (-s) ≠ 0 := natCast_cpow_neg_ne_zero N hN s
-  have hmem : (N : ℂ) ^ (-s) ∈ D.roots := (Polynomial.mem_roots hD).2 h0
-  have h1 : δ ≤ ‖(N : ℂ) ^ (-s)‖ := hroot _ hmem hx0
-  have h2 : ‖(N : ℂ) ^ (-s)‖ < δ := by
-    rw [norm_natCast_cpow_neg N hN]
-    calc (N : ℝ) ^ (-s.re) < (N : ℝ) ^ (-(n : ℝ)) :=
-          (Real.rpow_lt_rpow_left_iff hN').2 (by linarith)
-      _ = ((N : ℝ)⁻¹) ^ n := by rw [Real.rpow_neg hNpos.le, Real.rpow_natCast, inv_pow]
-      _ < δ := hn
-  linarith
-
-theorem exists_forall_lt_re_one_sub_eval_cpow_neg_ne_zero (N : ℕ) (hN : 1 < N) (D : Polynomial ℂ)
-    (hD : D ≠ 0) : ∃ σ : ℝ, ∀ s : ℂ, σ < (1 - s).re → D.eval ((N : ℂ) ^ (-(1 - s))) ≠ 0 := by
-  obtain ⟨σ, h⟩ := exists_forall_lt_re_eval_cpow_neg_ne_zero N hN D hD
-  exact ⟨σ, fun s hs => h (1 - s) hs⟩
-
-theorem comp_C_mul_X_ne_zero (p : Polynomial ℂ) (hp : p ≠ 0) (c : ℂ) (hc : c ≠ 0) :
-    p.comp (C c * X) ≠ 0 := by
-  intro h
-  apply hp
-  refine Polynomial.funext fun x => ?_
-  have := congrArg (Polynomial.eval (c⁻¹ * x)) h
-  simp only [eval_comp, eval_mul, eval_C, eval_X, eval_zero] at this
-  rw [← mul_assoc, mul_inv_cancel₀ hc, one_mul] at this
-  rw [eval_zero]
-  exact this
-
-theorem eval_comp_C_mul_X (p : Polynomial ℂ) (c x : ℂ) : (p.comp (C c * X)).eval x = p.eval (c * x) := by
-  simp only [eval_comp, eval_mul, eval_C, eval_X]
-
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
 section Twist
@@ -768,199 +463,8 @@ section Twist
 variable {v}
 variable {mT : MeasurableSpace (v.adicCompletion ℚ)ˣ} {mA : MeasurableSpace (v.adicCompletion ℚ)}
 
-theorem one_inv_monoidHom : (1 : (v.adicCompletion ℚ)ˣ →* ℂˣ)⁻¹ = 1 := by
-  ext a
-  simp only [inv_one, MonoidHom.inv_apply, MonoidHom.one_apply, Units.val_one]
-
-theorem modulus_coe_ne_zero (a : (v.adicCompletion ℚ)ˣ) : ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ≠ 0 := by
-  exact_mod_cast (LanglandsTunnell.TateLocal.modulus_ne_zero a.ne_zero)
-
-theorem twist_factor (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ)
-    (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t) (a : (v.adicCompletion ℚ)ˣ) (s : ℂ) :
-    ((χ a : ℂˣ) : ℂ) * ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1) =
-      (((1 : (v.adicCompletion ℚ)ˣ →* ℂˣ) a : ℂˣ) : ℂ) * ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + t - 1) := by
-  rw [hχ, MonoidHom.one_apply, Units.val_one, one_mul, show s + t - 1 = t + (s - 1) by ring,
-    Complex.cpow_add _ _ (modulus_coe_ne_zero a)]
-
-theorem inv_apply_eq_modulus_cpow_neg (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ)
-    (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t) :
-    ∀ a : (v.adicCompletion ℚ)ˣ, ((χ⁻¹ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (-t) := fun a => by
-  rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, hχ, Complex.cpow_neg]
-
-theorem one_apply_eq_modulus_cpow_zero :
-    ∀ a : (v.adicCompletion ℚ)ˣ, (((1 : (v.adicCompletion ℚ)ˣ →* ℂˣ) a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (0 : ℂ) := fun a => by
-  rw [MonoidHom.one_apply, Units.val_one, Complex.cpow_zero]
-
-theorem localZeta30_eq_localZeta30_one_add (μ : Measure (v.adicCompletion ℚ)ˣ) (W : LocalGL3 v → ℂ)
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ) (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t)
-    (s : ℂ) (g : LocalGL3 v) :
-    localZeta30 v μ W χ s g = localZeta30 v μ W 1 (s + t) g := by
-  unfold localZeta30
-  refine congrArg (fun f : (v.adicCompletion ℚ)ˣ → ℂ => ∫ a, f a ∂μ) (funext fun a => ?_)
-  simp only [mul_assoc]
-  rw [twist_factor χ t hχ]
-
-theorem localZeta31_eq_localZeta31_one_add (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure (v.adicCompletion ℚ)) (W : LocalGL3 v → ℂ)
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ) (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t)
-    (s : ℂ) (g : LocalGL3 v) :
-    localZeta31 v μ ν W χ s g = localZeta31 v μ ν W 1 (s + t) g := by
-  unfold localZeta31
-  refine congrArg (fun f : (v.adicCompletion ℚ)ˣ → ℂ => ∫ a, f a ∂μ) (funext fun a => ?_)
-  simp only [mul_assoc]
-  rw [twist_factor χ t hχ]
-
-theorem localZetaDual31_eq_localZetaDual31_one_sub (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure (v.adicCompletion ℚ))
-    (W : LocalGL3 v → ℂ)
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ) (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t)
-    (s : ℂ) (g : LocalGL3 v) :
-    localZetaDual31 v μ ν W χ s g = localZetaDual31 v μ ν W 1 (s - t) g := by
-  unfold localZetaDual31
-  rw [localZeta31_eq_localZeta31_one_add μ ν _ χ⁻¹ (-t) (inv_apply_eq_modulus_cpow_neg χ t hχ), one_inv_monoidHom,
-    sub_eq_add_neg]
-
-theorem isLocalZeta30ConvergentAbove_mono (μ : Measure (v.adicCompletion ℚ)ˣ) (W : LocalGL3 v → ℂ) (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ)
-    (g : LocalGL3 v) {σ σ' : ℝ} (hle : σ ≤ σ') (h : IsLocalZeta30ConvergentAbove v μ W χ g σ) :
-    IsLocalZeta30ConvergentAbove v μ W χ g σ' := fun s hs => h s (lt_of_le_of_lt hle hs)
-
-theorem isLocalZeta31ConvergentAbove_mono (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure (v.adicCompletion ℚ)) (W : LocalGL3 v → ℂ)
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (g : LocalGL3 v) {σ σ' : ℝ} (hle : σ ≤ σ')
-    (h : IsLocalZeta31ConvergentAbove v μ ν W χ g σ) :
-    IsLocalZeta31ConvergentAbove v μ ν W χ g σ' := fun s hs => h s (lt_of_le_of_lt hle hs)
-
-theorem isLocalZeta30ConvergentAbove_iff_one_add (μ : Measure (v.adicCompletion ℚ)ˣ) (W : LocalGL3 v → ℂ)
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ) (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t)
-    (g : LocalGL3 v) (σ₀ : ℝ) :
-    IsLocalZeta30ConvergentAbove v μ W χ g σ₀ ↔ IsLocalZeta30ConvergentAbove v μ W 1 g (σ₀ + t.re) := by
-  have key : ∀ s : ℂ,
-      (fun a : (v.adicCompletion ℚ)ˣ => W (iotaGL (diagUnitGL2 a) * g) * ((χ a : ℂˣ) : ℂ) * ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)) =
-        fun a : (v.adicCompletion ℚ)ˣ => W (iotaGL (diagUnitGL2 a) * g) * (((1 : (v.adicCompletion ℚ)ˣ →* ℂˣ) a : ℂˣ) : ℂ) *
-          ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + t - 1) := fun s =>
-    funext fun a => by simp only [mul_assoc]; rw [twist_factor χ t hχ]
-  unfold IsLocalZeta30ConvergentAbove
-  constructor
-  · intro h s hs
-    have h' := h (s - t) (by simp only [Complex.sub_re]; linarith)
-    rw [key, sub_add_cancel] at h'
-    exact h'
-  · intro h s hs
-    rw [key]
-    exact h (s + t) (by simp only [Complex.add_re]; linarith)
-
-theorem isLocalZeta31ConvergentAbove_iff_one_add (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure (v.adicCompletion ℚ))
-    (W : LocalGL3 v → ℂ)
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ) (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t)
-    (g : LocalGL3 v) (σ₀ : ℝ) :
-    IsLocalZeta31ConvergentAbove v μ ν W χ g σ₀ ↔ IsLocalZeta31ConvergentAbove v μ ν W 1 g (σ₀ + t.re) := by
-  have key : ∀ s : ℂ,
-      (fun p : (v.adicCompletion ℚ)ˣ × (v.adicCompletion ℚ) =>
-        W (iotaGL (diagUnitGL2 p.1) * lowerUnipotent21 p.2 * g) * ((χ p.1 : ℂˣ) : ℂ) *
-          ((LanglandsTunnell.TateLocal.modulus (p.1 : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)) =
-        fun p : (v.adicCompletion ℚ)ˣ × (v.adicCompletion ℚ) =>
-          W (iotaGL (diagUnitGL2 p.1) * lowerUnipotent21 p.2 * g) * (((1 : (v.adicCompletion ℚ)ˣ →* ℂˣ) p.1 : ℂˣ) : ℂ) *
-            ((LanglandsTunnell.TateLocal.modulus (p.1 : v.adicCompletion ℚ) : ℝ) : ℂ) ^ (s + t - 1) := fun s =>
-    funext fun p => by simp only [mul_assoc]; rw [twist_factor χ t hχ]
-  unfold IsLocalZeta31ConvergentAbove
-  constructor
-  · intro h s hs
-    have h' := h (s - t) (by simp only [Complex.sub_re]; linarith)
-    rw [key, sub_add_cancel] at h'
-    exact h'
-  · intro h s hs
-    rw [key]
-    exact h (s + t) (by simp only [Complex.add_re]; linarith)
-
 end Twist
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse"
-
-def twistGamma (E Ed : Polynomial ℂ) (ε : ℂ) (ℓ : ℕ) (t : ℂ) : ℂ → ℂ := fun s =>
-  ε * (Ideal.absNorm v.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - (s + t))) *
-    (E.comp (C ((Ideal.absNorm v.asIdeal : ℂ) ^ (-t)) * X)).eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) *
-      (Ed.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(1 - (s + t)))))⁻¹
-
-theorem fold {mT : MeasurableSpace (v.adicCompletion ℚ)ˣ} {mA : MeasurableSpace (v.adicCompletion ℚ)}
-    (μ : Measure (v.adicCompletion ℚ)ˣ) (ν : Measure (v.adicCompletion ℚ)) (W' : LocalGL3 v → ℂ) (g : LocalGL3 v)
-    (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ) (t : ℂ) (hχ : ∀ a : (v.adicCompletion ℚ)ˣ, ((χ a : ℂˣ) : ℂ) = ((LanglandsTunnell.TateLocal.modulus (a : v.adicCompletion ℚ) : ℝ) : ℂ) ^ t)
-    (E Ed : Polynomial ℂ) (hE : E ≠ 0) (ε : ℂ) (ℓ : ℕ)
-    (P : ℂ → ℂ) (σ₀ σ₁ : ℝ)
-    (hP : ∃ (Q R : Polynomial ℂ) (m : ℕ), R ≠ 0 ∧ ∀ s : ℂ,
-      P s * R.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) = Q.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * s))
-    (hc0 : IsLocalZeta30ConvergentAbove v μ W' 1 g σ₀)
-    (hZ0 : ∀ s : ℂ, σ₀ < s.re → localZeta30 v μ W' 1 s g = (E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)))⁻¹ * P s)
-    (hc1 : IsLocalZeta31ConvergentAbove v μ ν (dualWhittakerFn3 W') 1 (weylPrime3 * transposeInv3 g) σ₁)
-    (hZd : ∀ s : ℂ, σ₁ < (1 - s).re →
-      localZetaDual31 v μ ν W' 1 (1 - s) g =
-        (Ed.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(1 - s))))⁻¹ * ((ε * (Ideal.absNorm v.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - s))) * P s)) :
-    ∃ (Q₁ Q₂ : Polynomial ℂ) (k : ℤ) (σ₀' σ₁' : ℝ), Q₂ ≠ 0 ∧
-      IsLocalZeta30ConvergentAbove v μ W' χ g σ₀' ∧
-      (∀ s : ℂ, σ₀' < s.re →
-        localZeta30 v μ W' χ s g * Q₂.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) =
-          Q₁.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((k : ℂ) * s)) ∧
-      IsLocalZeta31ConvergentAbove v μ ν (dualWhittakerFn3 W') χ⁻¹ (weylPrime3 * transposeInv3 g) σ₁' ∧
-      (∀ s : ℂ, σ₁' < (1 - s).re →
-        localZetaDual31 v μ ν W' χ (1 - s) g * Q₂.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) =
-          Q₁.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-s)) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((k : ℂ) * s) * twistGamma v E Ed ε ℓ t s) := by
-  obtain ⟨Q, R, m, hR, hPR⟩ := hP
-  have hN1 : 1 < Ideal.absNorm v.asIdeal := NumberField.HeightOneSpectrum.one_lt_absNorm v
-  have hNC : (Ideal.absNorm v.asIdeal : ℂ) ≠ 0 := by exact_mod_cast (show Ideal.absNorm v.asIdeal ≠ 0 by omega)
-  have hc : (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) ≠ 0 := natCast_cpow_neg_ne_zero _ hN1 _
-
-  have hshift : ∀ s : ℂ, (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) * (Ideal.absNorm v.asIdeal : ℂ) ^ (-s) = (Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t)) := fun s => by
-    rw [← Complex.cpow_add _ _ hNC]; ring_nf
-  have hEt0 : E.comp (C ((Ideal.absNorm v.asIdeal : ℂ) ^ (-t)) * X) ≠ 0 := comp_C_mul_X_ne_zero E hE _ hc
-  have hRt0 : R.comp (C ((Ideal.absNorm v.asIdeal : ℂ) ^ (-t)) * X) ≠ 0 := comp_C_mul_X_ne_zero R hR _ hc
-  obtain ⟨σE, hσE⟩ := exists_forall_lt_re_eval_cpow_neg_ne_zero _ hN1 _ hEt0
-  refine ⟨C ((Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * t)) * Q.comp (C ((Ideal.absNorm v.asIdeal : ℂ) ^ (-t)) * X),
-    E.comp (C ((Ideal.absNorm v.asIdeal : ℂ) ^ (-t)) * X) * R.comp (C ((Ideal.absNorm v.asIdeal : ℂ) ^ (-t)) * X), (m : ℤ),
-    max (σ₀ - t.re) σE, σ₁ + t.re, mul_ne_zero hEt0 hRt0, ?_, ?_, ?_, ?_⟩
-  ·
-    rw [isLocalZeta30ConvergentAbove_iff_one_add μ W' χ t hχ]
-    exact isLocalZeta30ConvergentAbove_mono μ W' 1 g (by
-      have := le_max_left (σ₀ - t.re) σE; linarith) hc0
-  ·
-    intro s hs
-    have hs0 : σ₀ < (s + t).re := by
-      have := lt_of_le_of_lt (le_max_left _ _) hs; simp only [Complex.add_re]; linarith
-    have hsE := hσE s (lt_of_le_of_lt (le_max_right _ _) hs)
-    rw [eval_comp_C_mul_X, hshift] at hsE
-    rw [localZeta30_eq_localZeta30_one_add μ W' χ t hχ, hZ0 _ hs0]
-    simp only [eval_mul, eval_C, eval_comp_C_mul_X, hshift]
-    have hPRs := hPR (s + t)
-    have hpow : (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * (s + t)) = (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * t) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((((m : ℕ) : ℤ) : ℂ) * s) := by
-      rw [← Complex.cpow_add _ _ hNC]; push_cast; ring_nf
-    calc (E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))))⁻¹ * P (s + t) *
-          (E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) * R.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))))
-        = (E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))))⁻¹ * E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) *
-            (P (s + t) * R.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t)))) := by ring
-      _ = Q.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * (s + t)) := by
-            rw [inv_mul_cancel₀ hsE, one_mul, hPRs]
-      _ = (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * t) * Q.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((((m : ℕ) : ℤ) : ℂ) * s) := by
-            rw [hpow]; ring
-  ·
-    rw [isLocalZeta31ConvergentAbove_iff_one_add μ ν _ χ⁻¹ (-t) (inv_apply_eq_modulus_cpow_neg χ t hχ)]
-    exact isLocalZeta31ConvergentAbove_mono μ ν _ 1 _ (by simp) hc1
-  ·
-    intro s hs
-    have hs1 : σ₁ < (1 - (s + t)).re := by
-      simp only [Complex.sub_re, Complex.add_re, Complex.one_re] at hs ⊢; linarith
-    rw [localZetaDual31_eq_localZetaDual31_one_sub μ ν W' χ t hχ, show 1 - s - t = 1 - (s + t) by ring,
-      hZd _ hs1]
-    simp only [eval_mul, eval_C, eval_comp_C_mul_X, hshift]
-    have hPRs := hPR (s + t)
-    have hpow : (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * (s + t)) = (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * t) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((((m : ℕ) : ℤ) : ℂ) * s) := by
-      rw [← Complex.cpow_add _ _ hNC]; push_cast; ring_nf
-    simp only [twistGamma, eval_comp_C_mul_X, hshift]
-    calc (Ed.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(1 - (s + t)))))⁻¹ * (ε * (Ideal.absNorm v.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - (s + t))) * P (s + t)) *
-          (E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) * R.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))))
-        = (P (s + t) * R.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t)))) *
-            ((Ed.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(1 - (s + t)))))⁻¹ * ε * (Ideal.absNorm v.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - (s + t))) *
-              E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t)))) := by ring
-      _ = Q.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * (s + t)) *
-            ((Ed.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(1 - (s + t)))))⁻¹ * ε * (Ideal.absNorm v.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - (s + t))) *
-              E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t)))) := by rw [hPRs]
-      _ = (Ideal.absNorm v.asIdeal : ℂ) ^ ((m : ℂ) * t) * Q.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) * (Ideal.absNorm v.asIdeal : ℂ) ^ ((((m : ℕ) : ℤ) : ℂ) * s) *
-            (ε * (Ideal.absNorm v.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - (s + t))) * E.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(s + t))) *
-              (Ed.eval ((Ideal.absNorm v.asIdeal : ℂ) ^ (-(1 - (s + t)))))⁻¹) := by
-            rw [hpow]; ring
 
 end Ws1.Middle.TwistFold
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse"
@@ -1313,103 +817,10 @@ open scoped Matrix
 
 variable {A : Type*} [CommRing A]
 
-theorem transposeInv3_coe (g : GL (Fin 3) A) :
-    ((transposeInv3 g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) =
-      (((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ := rfl
-
-theorem transposeInv3_mul (g h : GL (Fin 3) A) :
-    transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
-  refine Units.ext ?_
-  rw [Units.val_mul, transposeInv3_coe, transposeInv3_coe, transposeInv3_coe, _root_.mul_inv_rev, Units.val_mul,
-    Matrix.transpose_mul]
-
-theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transposeInv3 g) = g := by
-  refine Units.ext ?_
-  show ((((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ)ᵀ = _
-  exact Matrix.transpose_transpose _
-
-theorem transposeInv3_longWeyl3 : transposeInv3 (longWeyl3 : GL (Fin 3) A) = longWeyl3 := by
-  refine Units.ext ?_
-  change (((longWeyl3 : GL (Fin 3) A)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
-  change ((longWeyl3 : GL (Fin 3) A).inv)ᵀ = _
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [longWeyl3]
-
-theorem longWeyl3_mul_longWeyl3 : (longWeyl3 : GL (Fin 3) A) * longWeyl3 = 1 := by
-  refine Units.ext ?_
-  rw [Units.val_mul, longWeyl3_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
-
-theorem weylPrime3_transposeInv3_weylPrime3_transposeInv3 (g : GL (Fin 3) A) :
-    weylPrime3 * transposeInv3 (weylPrime3 * transposeInv3 g) = g := by
-  rw [transposeInv3_mul, transposeInv3_weylPrime3, transposeInv3_transposeInv3, ← mul_assoc, weylPrime3_mul_self,
-    one_mul]
-
-theorem dualWhittakerFn3_dualWhittakerFn3 {R : Type*} (Φ : GL (Fin 3) A → R) :
-    dualWhittakerFn3 (dualWhittakerFn3 Φ) = Φ := by
-  funext g
-  simp only [dualWhittakerFn3_apply, transposeInv3_mul, transposeInv3_longWeyl3, transposeInv3_transposeInv3,
-    ← mul_assoc, longWeyl3_mul_longWeyl3, one_mul]
-
 end DualAlgebra
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse"
 
 attribute [local instance] LanglandsTunnell.TateLocal.localBorel LanglandsTunnell.TateLocal.borelSpace_localBorel
-
-theorem transport_dual (p : HeightOneSpectrum (𝓞 ℚ))
-    (W : LocalGL3 p → ℂ) (E Ed : Polynomial ℂ) (hE : E ≠ 0) (ε : ℂ) (ℓ : ℕ)
-    (h31 : ∀ g : LocalGL3 p,
-      (letI := localBorel ℚ p
-       ∃ (P : ℂ → ℂ) (σ₀ σ₁ : ℝ),
-        (∃ (Q R : Polynomial ℂ) (m : ℕ), R ≠ 0 ∧ ∀ s : ℂ,
-          P s * R.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) =
-            Q.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) * (Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s)) ∧
-        IsLocalZeta30ConvergentAbove p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) W 1 g σ₀ ∧
-        (∀ s : ℂ, σ₀ < s.re →
-          localZeta30 p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) W 1 s g =
-            (E.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)))⁻¹ * P s) ∧
-        IsLocalZeta31ConvergentAbove p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))
-          (selfDualHaarAt ℚ p) (dualWhittakerFn3 W) 1 (weylPrime3 * transposeInv3 g) σ₁ ∧
-        ∀ s : ℂ, σ₁ < (1 - s).re →
-          localZetaDual31 p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) (selfDualHaarAt ℚ p)
-              W 1 (1 - s) g =
-            (Ed.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(1 - s))))⁻¹ *
-              ((ε * (Ideal.absNorm p.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - s))) * P s)))
-    (V : LocalGL3 p → ℂ) (hVmem : dualWhittakerFn3 V ∈ gl3CyclicSubspace W)
-    (t : ℂ) (χt : (p.adicCompletion ℚ)ˣ →* ℂˣ)
-    (hχt : ∀ a : (p.adicCompletion ℚ)ˣ, ((χt a : ℂˣ) : ℂ) = (((modulus (a : p.adicCompletion ℚ) : ℝ) : ℂ) ^ t))
-    (g : LocalGL3 p) :
-    letI := localBorel ℚ p
-    ∃ (Q₁ Q₂ : Polynomial ℂ) (k : ℤ) (σ₀ σ₁ : ℝ), Q₂ ≠ 0 ∧
-      IsLocalZeta30ConvergentAbove p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)))
-        (dualWhittakerFn3 V) χt (weylPrime3 * transposeInv3 g) σ₀ ∧
-      (∀ s : ℂ, σ₀ < s.re →
-        localZeta30 p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) (dualWhittakerFn3 V) χt s
-            (weylPrime3 * transposeInv3 g) * Q₂.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) =
-          Q₁.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) * (Ideal.absNorm p.asIdeal : ℂ) ^ ((k : ℂ) * s)) ∧
-      IsLocalZeta31ConvergentAbove p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) (selfDualHaarAt ℚ p)
-        V χt⁻¹ g σ₁ ∧
-      (∀ s : ℂ, σ₁ < (1 - s).re →
-        localZeta31 p (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) (selfDualHaarAt ℚ p) V χt⁻¹
-            (1 - s) g * Q₂.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) =
-          Q₁.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s)) * (Ideal.absNorm p.asIdeal : ℂ) ^ ((k : ℂ) * s) *
-            (ε * (Ideal.absNorm p.asIdeal : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - (s + t))) *
-              E.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(s + t))) *
-              (Ed.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-(1 - (s + t)))))⁻¹)) := by
-  have pkg := LanglandsTunnell.CubicInduction.forall_mem_gl3CyclicSubspace_localZeta30_localZetaDual31_eulerData_of_forall
-    p W E Ed ε ℓ h31 (dualWhittakerFn3 V) hVmem (weylPrime3 * transposeInv3 g)
-  have hχt' : ∀ a : (p.adicCompletion ℚ)ˣ, ((χt a : ℂˣ) : ℂ) =
-      (((1 : (p.adicCompletion ℚ)ˣ →* ℂˣ) a : ℂˣ) : ℂ) * (((modulus (a : p.adicCompletion ℚ) : ℝ) : ℂ) ^ t) := by
-    intro a; rw [hχt a]; simp
-  obtain ⟨Q₁, Q₂, k, σ₀, σ₁, hQ₂, hc30, he30, hc31, he31⟩ :=
-    fold_twist p _ _ E Ed hE ε ℓ t (dualWhittakerFn3 V) 1 χt hχt' (weylPrime3 * transposeInv3 g) pkg
-  refine ⟨Q₁, Q₂, k, σ₀, σ₁, hQ₂, hc30, he30, ?_, ?_⟩
-  · simpa only [dualWhittakerFn3_dualWhittakerFn3, weylPrime3_transposeInv3_weylPrime3_transposeInv3] using hc31
-  · intro s hs
-    have := he31 s hs
-    unfold localZetaDual31 at this
-    simpa only [dualWhittakerFn3_dualWhittakerFn3, weylPrime3_transposeInv3_weylPrime3_transposeInv3] using this
 
 end TransportKit
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse"
@@ -1484,11 +895,6 @@ theorem summable_norm_mul_pow_of_le_of_le (a : ℤ → ℂ) {r₁ r r₂ : ℝ} 
   refine (hs₁.add hs₂).of_nonneg_of_le (fun n => mul_nonneg (norm_nonneg _) (zpow_pos hr n).le) fun n => ?_
   rw [← mul_add]
   exact mul_le_mul_of_nonneg_left (rpow_int_le_add h₁ h12 h23 n) (norm_nonneg _)
-
-theorem summable_norm_mul_zpow_iff (a : ℤ → ℂ) (z : ℂ) :
-    (Summable fun n : ℤ => ‖a n * z ^ n‖) ↔ Summable fun n : ℤ => ‖a n‖ * ‖z‖ ^ n := by
-  refine summable_congr fun n => ?_
-  rw [norm_mul, norm_zpow]
 
 theorem exists_sub_interval_avoiding (F : Finset ℝ) {r₁ r₂ : ℝ} (h12 : r₁ < r₂) :
     ∃ r₁' r₂' : ℝ, r₁ < r₁' ∧ r₁' < r₂' ∧ r₂' < r₂ ∧ ∀ x ∈ F, ¬ (r₁' ≤ x ∧ x ≤ r₂') := by
@@ -1585,34 +991,6 @@ theorem hasSum_tail_mul_rows {θ : ℂ} (hθ : ‖θ‖ < 1) (g : ℕ → ℂ) (
 theorem tsum_tail_mul_rows {θ : ℂ} (hθ : ‖θ‖ < 1) (g : ℕ → ℂ) (hg : Summable fun j => ‖g j‖) :
     ∑' p : ℕ × ℕ, θ ^ (p.1 + 1) * g p.2 = (∑' k : ℕ, θ ^ (k + 1)) * ∑' j, g j := by
   rw [(hasSum_tail_mul_rows hθ g hg).tsum_eq, (hasSum_geometric_tail hθ).tsum_eq]
-
-theorem two_class_cleared (θ wB Gb Gt Nb Db Nt Dt T S : ℂ)
-    (hS : S = wB * Gb + T * Gt) (hT : T * (1 - θ) = θ) (hb : Gb * Db = Nb) (ht : Gt * Dt = Nt) :
-    S * Db * Dt * (1 - θ) = wB * Nb * Dt * (1 - θ) + θ * Nt * Db := by
-  subst hS
-  linear_combination (wB * Dt * (1 - θ)) * hb + (Gt * Db * Dt) * hT + (θ * Db) * ht
-
-theorem cellsum {θ : ℂ} (hθ : ‖θ‖ < 1) (wB : ℂ)
-    (gb : ℕ → ℂ) (Db Nb : ℂ) (hb : (∑' j, gb j) * Db = Nb)
-    (gt : ℕ → ℂ) (hgt : Summable fun j => ‖gt j‖) (Dt Nt : ℂ) (ht : (∑' j, gt j) * Dt = Nt) :
-    Summable (fun p : ℕ × ℕ => ‖θ ^ (p.1 + 1) * gt p.2‖) ∧
-    (wB * (∑' j, gb j) + ∑' p : ℕ × ℕ, θ ^ (p.1 + 1) * gt p.2) * Db * Dt * (1 - θ) =
-      wB * Nb * Dt * (1 - θ) + θ * Nt * Db := by
-  refine ⟨summable_norm_tail_mul_rows hθ gt hgt, ?_⟩
-  rw [tsum_tail_mul_rows hθ gt hgt]
-  exact two_class_cleared θ wB _ _ Nb Db Nt Dt _ _ rfl (tsum_geometric_tail_mul_one_sub hθ) hb ht
-
-theorem tsum_shift_diag (A : ℤ × ℤ → ℂ) (X Y : ℂ) (hX : X ≠ 0) (hY : Y ≠ 0) (k : ℤ) :
-    ∑' n : ℤ × ℤ, A (n.1 + k, n.2 + k) * X ^ n.1 * Y ^ n.2 =
-      (X * Y) ^ (-k) * ∑' n : ℤ × ℤ, A n * X ^ n.1 * Y ^ n.2 := by
-  let e : ℤ × ℤ ≃ ℤ × ℤ := (Equiv.addRight k).prodCongr (Equiv.addRight k)
-  symm
-  rw [← tsum_mul_left, ← e.tsum_eq]
-  refine tsum_congr fun n => ?_
-  show (X * Y) ^ (-k) * (A (n.1 + k, n.2 + k) * X ^ (n.1 + k) * Y ^ (n.2 + k)) =
-    A (n.1 + k, n.2 + k) * X ^ n.1 * Y ^ n.2
-  rw [mul_zpow, zpow_add₀ hX, zpow_add₀ hY, zpow_neg, zpow_neg]
-  field_simp
 
 end Ws1.Middle.CellSum
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse"
@@ -2045,75 +1423,6 @@ theorem shellMass_succ :
   push_cast
   rw [show ((k : ℤ) + 1 - 1) = (k : ℤ) by ring, zpow_natCast,
     show ((k : ℤ) + 1) = ((k + 1 : ℕ) : ℤ) by push_cast; ring, zpow_natCast]
-  ring
-
-theorem range_units_val : Set.range (Units.val : (Fv)ˣ → Fv) = {x : Fv | x ≠ 0} := by
-  ext x
-  exact ⟨fun ⟨u, hu⟩ => hu ▸ u.ne_zero, fun hx => ⟨Units.mk0 x hx, rfl⟩⟩
-
-theorem measurableSet_image_units_val :
-    letI := localBorel ℚ v
-    ∀ s : Set (Fv)ˣ, MeasurableSet s → MeasurableSet (Units.val '' s) := by
-  letI := localBorel ℚ v
-  haveI : BorelSpace Fv := ⟨rfl⟩
-  intro s hs
-  obtain ⟨t, ht, rfl⟩ := MeasurableSpace.measurableSet_comap.1 hs
-  rw [Set.image_preimage_eq_inter_range, range_units_val]
-  exact ht.inter (measurableSet_singleton (0 : Fv)).compl
-
-theorem image_units_val_sphere_one :
-    Units.val '' {u : (Fv)ˣ | Valued.v (u : Fv) = 1} = {x : Fv | Valued.v x = WithZero.exp (0 : ℤ)} := by
-  ext x
-  simp only [Set.mem_image, Set.mem_setOf_eq, WithZero.exp_zero]
-  constructor
-  · rintro ⟨u, hu, rfl⟩; exact hu
-  · intro hx
-    have hx0 : x ≠ 0 := by rintro rfl; simp at hx
-    exact ⟨Units.mk0 x hx0, hx, rfl⟩
-
-theorem mulMeasure_unitSphere :
-    letI := localBorel ℚ v
-    ∀ (ν : Measure Fv) [ν.IsAddHaarMeasure],
-      ((Measure.comap Units.val (mulMeasure ν)) {u : (Fv)ˣ | Valued.v (u : Fv) = 1}).toReal =
-        (1 - ((Ideal.absNorm v.asIdeal : ℝ))⁻¹) * (ν {y : Fv | Valued.v y ≤ 1}).toReal := by
-  letI := localBorel ℚ v
-  haveI : BorelSpace Fv := ⟨rfl⟩
-  intro ν _
-  have hT : MeasurableSet {x : Fv | Valued.v x = WithZero.exp (0 : ℤ)} := by
-    rw [setOf_valued_eq_exp_eq_sdiff]
-    exact (measurableSet_valued_le_exp v 0).diff (measurableSet_valued_le_exp v (0 - 1))
-  have hS : MeasurableSet {u : (Fv)ˣ | Valued.v (u : Fv) = 1} := by
-    refine MeasurableSpace.measurableSet_comap.2 ⟨{x : Fv | Valued.v x = WithZero.exp (0 : ℤ)}, hT, ?_⟩
-    ext u; simp
-  rw [Measure.comap_apply Units.val (fun a b h => Units.ext h) (measurableSet_image_units_val v) _ hS,
-    image_units_val_sphere_one]
-
-  have h0 : {x : Fv | Valued.v x = WithZero.exp (0 : ℤ)} ∩ {0}ᶜ = {x : Fv | Valued.v x = WithZero.exp (0 : ℤ)} := by
-    refine Set.inter_eq_left.2 fun x hx h0 => ?_
-    rw [Set.mem_singleton_iff] at h0
-    rw [h0, Set.mem_setOf_eq, map_zero] at hx
-    exact WithZero.zero_ne_coe hx
-  have hdens : Set.EqOn (fun x : Fv => ((modulus x : ℝ≥0) : ℝ≥0∞)⁻¹) (fun _ => 1)
-      {x : Fv | Valued.v x = WithZero.exp (0 : ℤ)} := by
-    intro x hx
-    have hn : ‖x‖ = 1 := by rw [norm_eq_of_valued_eq_exp v hx, zpow_zero]
-    have : modulus x = 1 := by
-      rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm ℚ v x]
-      ext; rw [coe_nnnorm, hn]; rfl
-    simp [this]
-  unfold mulMeasure
-  rw [withDensity_apply _ hT, Measure.restrict_restrict hT, h0, setLIntegral_congr_fun hT hdens, setLIntegral_one,
-    measureReal_sphere v 0 ν, zpow_zero, show (0 : ℤ) - 1 = -1 by ring, zpow_neg_one]
-
-theorem mulMeasure_unitSphere_complex :
-    letI := localBorel ℚ v
-    ∀ (ν : Measure Fv) [ν.IsAddHaarMeasure],
-      ((((Measure.comap Units.val (mulMeasure ν)) {u : (Fv)ˣ | Valued.v (u : Fv) = 1}).toReal : ℝ) : ℂ) =
-        (1 - ((Ideal.absNorm v.asIdeal : ℂ))⁻¹) * (((ν {y : Fv | Valued.v y ≤ 1}).toReal : ℝ) : ℂ) := by
-  letI := localBorel ℚ v
-  intro ν _
-  rw [mulMeasure_unitSphere v ν]
-  push_cast
   ring
 
 end Ws1.Middle.ShellMass
@@ -2576,9 +1885,6 @@ theorem snd : LRep fun _ y => y :=
 theorem fst_inv : LRep fun x _ => x⁻¹ :=
   ⟨1, 1, 0, by intro x y hx _; simp [hx]⟩
 
-theorem snd_inv : LRep fun _ y => y⁻¹ :=
-  ⟨1, 0, 1, by intro x y _ hy; simp [hy]⟩
-
 theorem add {f g : ℂ → ℂ → ℂ} (hf : LRep f) (hg : LRep g) :
     LRep fun x y => f x y + g x y := by
   obtain ⟨M, A, B, hM⟩ := hf
@@ -2599,27 +1905,12 @@ theorem mul {f g : ℂ → ℂ → ℂ} (hf : LRep f) (hg : LRep g) :
   rw [← hM x y hx hy, ← hM' x y hx hy]
   ring
 
-theorem neg {f : ℂ → ℂ → ℂ} (hf : LRep f) : LRep fun x y => -f x y := by
-  have := (const (-1)).mul hf
-  refine (this.elim fun M h => ⟨M, ?_⟩)
-  obtain ⟨A, B, h⟩ := h
-  exact ⟨A, B, fun x y hx hy => by rw [← h x y hx hy]; ring⟩
-
-theorem sub {f g : ℂ → ℂ → ℂ} (hf : LRep f) (hg : LRep g) :
-    LRep fun x y => f x y - g x y := by
-  have := hf.add hg.neg
-  obtain ⟨M, A, B, h⟩ := this
-  exact ⟨M, A, B, fun x y hx hy => by rw [← h x y hx hy]; ring⟩
-
 theorem pow {f : ℂ → ℂ → ℂ} (hf : LRep f) (n : ℕ) : LRep fun x y => f x y ^ n := by
   induction n with
   | zero => simpa using const 1
   | succ n ih =>
     obtain ⟨M, A, B, h⟩ := ih.mul hf
     exact ⟨M, A, B, fun x y hx hy => by rw [← h x y hx hy]; ring⟩
-
-theorem const_mul {f : ℂ → ℂ → ℂ} (c : ℂ) (hf : LRep f) : LRep fun x y => c * f x y :=
-  (const c).mul hf
 
 theorem zpow_fst (i : ℤ) : LRep fun x _ => x ^ i := by
   obtain ⟨n, rfl | rfl⟩ := Int.eq_nat_or_neg i
@@ -2635,9 +1926,6 @@ theorem zpow_snd (j : ℤ) : LRep fun _ y => y ^ j := by
   · refine ⟨1, 0, n, fun x y _ hy => ?_⟩
     simp [zpow_neg, zpow_natCast, hy]
 
-theorem monomial (a : ℂ) (i j : ℤ) : LRep fun x y => a * x ^ i * y ^ j :=
-  ((const a).mul (zpow_fst i)).mul (zpow_snd j)
-
 theorem polynomial_eval {g : ℂ → ℂ → ℂ} (hg : LRep g) (E : Polynomial ℂ) :
     LRep fun x y => E.eval (g x y) := by
   induction E using Polynomial.induction_on' with
@@ -2647,10 +1935,6 @@ theorem polynomial_eval {g : ℂ → ℂ → ℂ} (hg : LRep g) (E : Polynomial 
   | monomial n a =>
     simp only [Polynomial.eval_monomial]
     exact (const a).mul (hg.pow n)
-
-theorem polynomial_eval_monomial (E : Polynomial ℂ) (a : ℂ) (i j : ℤ) :
-    LRep fun x y => E.eval (a * x ^ i * y ^ j) :=
-  (monomial a i j).polynomial_eval E
 
 theorem mvPolynomial_eval {g₁ g₂ : ℂ → ℂ → ℂ} (h₁ : LRep g₁) (h₂ : LRep g₂)
     (P : MvPolynomial (Fin 2) ℂ) :
@@ -2669,14 +1953,6 @@ theorem mvPolynomial_eval {g₁ g₂ : ℂ → ℂ → ℂ} (h₁ : LRep g₁) (
 theorem mvPolynomial_eval_self (P : MvPolynomial (Fin 2) ℂ) :
     LRep fun x y => MvPolynomial.eval ![x, y] P :=
   mvPolynomial_eval fst snd P
-
-theorem mvPolynomial_eval_inv_fst (c : ℂ) (P : MvPolynomial (Fin 2) ℂ) :
-    LRep fun x y => MvPolynomial.eval ![c * x⁻¹, y] P :=
-  mvPolynomial_eval ((const c).mul fst_inv) snd P
-
-theorem mvPolynomial_eval_monomial (P : MvPolynomial (Fin 2) ℂ) (a b : ℂ) (i j k l : ℤ) :
-    LRep fun x y => MvPolynomial.eval ![a * x ^ i * y ^ j, b * x ^ k * y ^ l] P :=
-  mvPolynomial_eval (monomial a i j) (monomial b k l) P
 
 end LRep
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.PrimalCells"
@@ -2754,83 +2030,6 @@ theorem tsum_shift (A : ℤ × ℤ → ℂ) (N N' : ℤ) (hle : N ≤ N')
 
 variable (v : HeightOneSpectrum (𝓞 ℚ)) {ϖ : v.adicCompletionIntegers ℚ}
   (hπ : algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ ≠ 0) (Φ : LocalGL3 v → ℂ)
-
-theorem torus_cleared_eq_of_le_of_small
-    (N₁ : ℤ) (D₁ D₂ : Polynomial ℂ) (P : MvPolynomial (Fin 2) ℂ) (r : ℝ)
-    (N₁' : ℤ) (D₁' D₂' : Polynomial ℂ) (P' : MvPolynomial (Fin 2) ℂ) (r' : ℝ) (hle : N₁ ≤ N₁')
-    (h : ∀ X Y : ℂ, ‖X‖ < r → ‖Y‖ < r →
-      (∑' m : ℕ × ℕ, Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m.2 : ℤ)) *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m.1 : ℤ))))) * X ^ m.1 * Y ^ m.2) * (D₁.eval X * D₂.eval Y) =
-        MvPolynomial.eval ![X, Y] P)
-    (hsupp' : ∀ n : ℤ × ℤ, (n.1 < N₁' ∨ n.2 < N₁') → Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.1))) = 0)
-    (h' : ∀ X Y : ℂ, ‖X‖ < r' → ‖Y‖ < r' →
-      (∑' m : ℕ × ℕ, Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.2 : ℤ)) *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.1 : ℤ))))) * X ^ m.1 * Y ^ m.2) * (D₁'.eval X * D₂'.eval Y) =
-        MvPolynomial.eval ![X, Y] P')
-    (X Y : ℂ) (hX0 : X ≠ 0) (hY0 : Y ≠ 0) (hX : ‖X‖ < r) (hY : ‖Y‖ < r) (hX' : ‖X‖ < r') (hY' : ‖Y‖ < r') :
-    X ^ N₁ * Y ^ N₁ * MvPolynomial.eval ![X, Y] P * (D₁'.eval X * D₂'.eval Y) =
-      X ^ N₁' * Y ^ N₁' * MvPolynomial.eval ![X, Y] P' * (D₁.eval X * D₂.eval Y) := by
-  have hs := tsum_shift (fun n : ℤ × ℤ => Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.1)))) N₁ N₁' hle hsupp' X Y
-  simp only [] at hs
-  have hd : ((N₁' - N₁).toNat : ℤ) = N₁' - N₁ := Int.toNat_of_nonneg (sub_nonneg.2 hle)
-  have hXp : X ^ N₁ * X ^ (N₁' - N₁).toNat = X ^ N₁' := by
-    rw [← zpow_natCast, ← zpow_add₀ hX0, hd]; ring_nf
-  have hYp : Y ^ N₁ * Y ^ (N₁' - N₁).toNat = Y ^ N₁' := by
-    rw [← zpow_natCast, ← zpow_add₀ hY0, hd]; ring_nf
-  rw [← h X Y hX hY, ← h' X Y hX' hY', hs]
-  calc X ^ N₁ * Y ^ N₁ *
-        (X ^ (N₁' - N₁).toNat * Y ^ (N₁' - N₁).toNat *
-            (∑' m : ℕ × ℕ, Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.2 : ℤ)) *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.1 : ℤ))))) * X ^ m.1 * Y ^ m.2) *
-          (D₁.eval X * D₂.eval Y)) * (D₁'.eval X * D₂'.eval Y)
-      = (X ^ N₁ * X ^ (N₁' - N₁).toNat) * (Y ^ N₁ * Y ^ (N₁' - N₁).toNat) *
-          ((∑' m : ℕ × ℕ, Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.2 : ℤ)) *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.1 : ℤ))))) * X ^ m.1 * Y ^ m.2) *
-            (D₁'.eval X * D₂'.eval Y)) * (D₁.eval X * D₂.eval Y) := by ring
-    _ = X ^ N₁' * Y ^ N₁' *
-          ((∑' m : ℕ × ℕ, Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.2 : ℤ)) *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.1 : ℤ))))) * X ^ m.1 * Y ^ m.2) *
-            (D₁'.eval X * D₂'.eval Y)) * (D₁.eval X * D₂.eval Y) := by rw [hXp, hYp]
-
-theorem torus_cleared_eq
-    (N₁ : ℤ) (D₁ D₂ : Polynomial ℂ) (P : MvPolynomial (Fin 2) ℂ) (r : ℝ) (hr : 0 < r)
-    (hsupp : ∀ n : ℤ × ℤ, (n.1 < N₁ ∨ n.2 < N₁) → Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.1))) = 0)
-    (h : ∀ X Y : ℂ, ‖X‖ < r → ‖Y‖ < r →
-      (∑' m : ℕ × ℕ, Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m.2 : ℤ)) *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁ + (m.1 : ℤ))))) * X ^ m.1 * Y ^ m.2) * (D₁.eval X * D₂.eval Y) =
-        MvPolynomial.eval ![X, Y] P)
-    (N₁' : ℤ) (D₁' D₂' : Polynomial ℂ) (P' : MvPolynomial (Fin 2) ℂ) (r' : ℝ) (hr' : 0 < r')
-    (hsupp' : ∀ n : ℤ × ℤ, (n.1 < N₁' ∨ n.2 < N₁') → Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.2 *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ n.1))) = 0)
-    (h' : ∀ X Y : ℂ, ‖X‖ < r' → ‖Y‖ < r' →
-      (∑' m : ℕ × ℕ, Φ (iotaGL (UnramifiedWhittaker.scalarPi (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.2 : ℤ)) *
-          diagUnitGL2 (Units.mk0 (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) hπ ^ (N₁' + (m.1 : ℤ))))) * X ^ m.1 * Y ^ m.2) * (D₁'.eval X * D₂'.eval Y) =
-        MvPolynomial.eval ![X, Y] P') :
-    ∀ X Y : ℂ, X ≠ 0 → Y ≠ 0 →
-      X ^ N₁ * Y ^ N₁ * MvPolynomial.eval ![X, Y] P * (D₁'.eval X * D₂'.eval Y) =
-        X ^ N₁' * Y ^ N₁' * MvPolynomial.eval ![X, Y] P' * (D₁.eval X * D₂.eval Y) := by
-
-  have hL : LRep fun X Y => X ^ N₁ * Y ^ N₁ * MvPolynomial.eval ![X, Y] P * (D₁'.eval X * D₂'.eval Y) :=
-    (((LRep.zpow_fst N₁).mul (LRep.zpow_snd N₁)).mul (LRep.mvPolynomial_eval_self P)).mul
-      ((LRep.fst.polynomial_eval D₁').mul (LRep.snd.polynomial_eval D₂'))
-  have hR : LRep fun X Y => X ^ N₁' * Y ^ N₁' * MvPolynomial.eval ![X, Y] P' * (D₁.eval X * D₂.eval Y) :=
-    (((LRep.zpow_fst N₁').mul (LRep.zpow_snd N₁')).mul (LRep.mvPolynomial_eval_self P')).mul
-      ((LRep.fst.polynomial_eval D₁).mul (LRep.snd.polynomial_eval D₂))
-  have hρ : 0 < min r r' := lt_min hr hr'
-  refine LRep.eq_of_forall_mem hL hR {x : ℂ | x ≠ 0 ∧ ‖x‖ < min r r'} {x : ℂ | x ≠ 0 ∧ ‖x‖ < min r r'}
-    (infinite_puncturedBall hρ) (infinite_puncturedBall hρ) (fun x hx => hx.1) (fun y hy => hy.1)
-    fun X hX Y hY => ?_
-  obtain ⟨hX0, hX⟩ := hX
-  obtain ⟨hY0, hY⟩ := hY
-  rw [lt_min_iff] at hX hY
-  rcases le_total N₁ N₁' with hle | hle
-  · exact torus_cleared_eq_of_le_of_small v hπ Φ N₁ D₁ D₂ P r N₁' D₁' D₂' P' r' hle h hsupp' h' X Y hX0 hY0
-      hX.1 hY.1 hX.2 hY.2
-  · exact (torus_cleared_eq_of_le_of_small v hπ Φ N₁' D₁' D₂' P' r' N₁ D₁ D₂ P r hle h' hsupp h X Y hX0 hY0
-      hX.2 hY.2 hX.1 hY.1).symm
 
 section Abstract
 
@@ -2922,18 +2121,6 @@ namespace NFTransport
 
 open Ws1.Middle.TorusUnique
 
-theorem nf_of_reduced (m₁x Nks m₂x cNum wtN wtD Num0 Den0 NumB DenB NumT DenT : ℂ) (hDen0 : Den0 ≠ 0)
-    (hred : m₁x * Nks * Den0 * wtD = m₂x * cNum * Num0 * (wtD + wtN))
-    (hB : Num0 * DenB = NumB * Den0) (hT : Num0 * DenT = NumT * Den0) :
-    m₁x * Nks * (DenB * DenT * wtD) = m₂x * cNum * (NumB * DenT * wtD + wtN * NumT * DenB) := by
-  apply mul_right_cancel₀ hDen0
-  linear_combination (DenB * DenT) * hred + (m₂x * cNum * DenT * wtD) * hB + (m₂x * cNum * wtN * DenB) * hT
-
-theorem reduced_of_point (m₁x Nks m₂x Lfac L A D θ C B Num0 : ℂ)
-    (hdef : m₁x * Nks * A = m₂x * Lfac * L) (hpt : L * D * (1 - θ) = C * B * Num0) :
-    m₁x * Nks * (A * D * (1 - θ)) = m₂x * (Lfac * C * B) * Num0 := by
-  linear_combination (D * (1 - θ)) * hdef + (m₂x * Lfac) * hpt
-
 theorem eq_of_forall_lt_re_eq (N : ℕ) (hN : 1 < N) (σ : ℝ) (Φ₁ Φ₂ : ℂ → ℂ)
     (h₁ : LRep fun x _ => Φ₁ x) (h₂ : LRep fun x _ => Φ₂ x)
     (h : ∀ s : ℂ, σ < s.re → Φ₁ ((N : ℂ) ^ (-s)) = Φ₂ ((N : ℂ) ^ (-s))) :
@@ -2948,42 +2135,10 @@ theorem eq_of_forall_lt_re_eq (N : ℕ) (hN : 1 < N) (σ : ℝ) (Φ₁ Φ₂ : �
     (fun y hy => hy.1) (by rintro _ ⟨s, hs, rfl⟩ y _; exact h s hs) x 1 hx one_ne_zero
   exact this
 
-theorem forall_eq_of_forall_lt_re_eq (N : ℕ) (hN : 1 < N) (σ : ℝ) (Φ₁ Φ₂ : ℂ → ℂ)
-    (h₁ : LRep fun x _ => Φ₁ x) (h₂ : LRep fun x _ => Φ₂ x)
-    (h : ∀ s : ℂ, σ < s.re → Φ₁ ((N : ℂ) ^ (-s)) = Φ₂ ((N : ℂ) ^ (-s))) :
-    ∀ s : ℂ, Φ₁ ((N : ℂ) ^ (-s)) = Φ₂ ((N : ℂ) ^ (-s)) := fun s =>
-  eq_of_forall_lt_re_eq N hN σ Φ₁ Φ₂ h₁ h₂ h _ (Ws1.Middle.Eval.natCast_cpow_neg_ne_zero N hN s)
-
 namespace LRep1
-
-theorem monomial (c : ℂ) (i : ℤ) : LRep fun x _ => c * x ^ i :=
-  (LRep.const c).mul (LRep.zpow_fst i)
-
-theorem polynomial_eval_monomial (p : Polynomial ℂ) (c : ℂ) (i : ℤ) :
-    LRep fun x _ => p.eval (c * x ^ i) :=
-  (monomial c i).polynomial_eval p
-
-theorem monomial_zpow (c : ℂ) (i j : ℤ) : LRep fun x _ => (c * x ^ i) ^ j := by
-  have : (fun x _ : ℂ => (c * x ^ i) ^ j) = fun x _ : ℂ => c ^ j * x ^ (i * j) := by
-    funext x y; rw [mul_zpow, zpow_mul]
-  rw [this]
-  exact monomial (c ^ j) (i * j)
-
-theorem mvPolynomial_eval_monomials (P : MvPolynomial (Fin 2) ℂ) (a b : ℂ) (i j : ℤ) :
-    LRep fun x _ => MvPolynomial.eval ![a * x ^ i, b * x ^ j] P :=
-  LRep.mvPolynomial_eval (monomial a i) (monomial b j) P
 
 end LRep1
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.PrimalCells"
-
-theorem forall_eq_of_forall_lt_re_mul_eq_mul (N : ℕ) (hN : 1 < N) (σ σ' : ℝ) (F G D : ℂ → ℂ)
-    (hF : LRep fun x _ => F x) (hG : LRep fun x _ => G x)
-    (h : ∀ s : ℂ, σ < s.re → F ((N : ℂ) ^ (-s)) * D ((N : ℂ) ^ (-s)) = G ((N : ℂ) ^ (-s)) * D ((N : ℂ) ^ (-s)))
-    (hD : ∀ s : ℂ, σ' < s.re → D ((N : ℂ) ^ (-s)) ≠ 0) :
-    ∀ s : ℂ, F ((N : ℂ) ^ (-s)) = G ((N : ℂ) ^ (-s)) :=
-  forall_eq_of_forall_lt_re_eq N hN (max σ σ') F G hF hG fun s hs =>
-    mul_right_cancel₀ (hD s (lt_of_le_of_lt (le_max_right _ _) hs))
-      (h s (lt_of_le_of_lt (le_max_left _ _) hs))
 
 theorem eval_aeval_X_C {K : Type*} [CommRing K] (P : MvPolynomial (Fin 2) K) (x y : K) :
     Polynomial.eval x (MvPolynomial.aeval ![Polynomial.X, Polynomial.C y] P) =
@@ -3327,13 +2482,6 @@ theorem cpow_neg_natCast_half (ℓ : ℕ) :
     (N : ℂ) ^ (-((ℓ : ℂ) / 2)) = (((N : ℂ) ^ ((1 : ℂ) / 2)) ^ ℓ)⁻¹ := by
   rw [Complex.cpow_neg, ← Complex.cpow_nat_mul]; congr 2; ring
 
-theorem cpow_natCast_mul_half_sub (hN : 1 < N) (ℓ : ℕ) (w : ℂ) :
-    (N : ℂ) ^ ((ℓ : ℂ) * (1 / 2 - w)) = ((N : ℂ) ^ ((1 : ℂ) / 2)) ^ ℓ * ((N : ℂ) ^ (-w)) ^ ℓ := by
-  rw [Complex.cpow_nat_mul, ← mul_pow, sub_eq_add_neg, Complex.cpow_add _ _ (natCast_ne_zero_of_one_lt N hN)]
-
-theorem cpow_half_mul_cpow_half (hN : 1 < N) : (N : ℂ) ^ ((1 : ℂ) / 2) * (N : ℂ) ^ ((1 : ℂ) / 2) = N := by
-  rw [← Complex.cpow_add _ _ (natCast_ne_zero_of_one_lt N hN), add_halves, Complex.cpow_one]
-
 theorem cpow_neg_half_mul_cpow_neg_half (hN : 1 < N) :
     (N : ℂ) ^ (-(1 / 2 : ℂ)) * (N : ℂ) ^ (-(1 / 2 : ℂ)) = (N : ℂ)⁻¹ := by
   rw [← Complex.cpow_add _ _ (natCast_ne_zero_of_one_lt N hN), show -(1 / 2 : ℂ) + -(1 / 2) = -1 by ring,
@@ -3346,15 +2494,6 @@ theorem inv_mul_mul_cpow_neg_half (hN : 1 < N) (A : ℂ) :
     rw [Complex.cpow_neg]; exact inv_ne_zero (by rw [Ne, Complex.cpow_eq_zero_iff]; exact fun h => hN0 h.1)
   rw [mul_inv, mul_inv, ← cpow_neg_half_mul_cpow_neg_half N hN]
   field_simp
-
-theorem cpow_neg_add (hN : 1 < N) (s t : ℂ) : (N : ℂ) ^ (-(s + t)) = (N : ℂ) ^ (-t) * (N : ℂ) ^ (-s) := by
-  rw [show -(s + t) = -t + -s by ring, Complex.cpow_add _ _ (natCast_ne_zero_of_one_lt N hN)]
-
-theorem cpow_neg_one_sub_add (hN : 1 < N) (s t : ℂ) :
-    (N : ℂ) ^ (-(1 - (s + t))) = (N : ℂ)⁻¹ * ((N : ℂ) ^ (-t))⁻¹ * ((N : ℂ) ^ (-s))⁻¹ := by
-  have hN0 := natCast_ne_zero_of_one_lt N hN
-  rw [show -(1 - (s + t)) = (-1 : ℂ) + t + s by ring, Complex.cpow_add _ _ hN0, Complex.cpow_add _ _ hN0,
-    Complex.cpow_neg_one, cpow_eq_inv_cpow_neg N t, cpow_eq_inv_cpow_neg N s]
 
 end Ws1.Middle.XConv
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.PrimalCells"
@@ -3660,58 +2799,6 @@ theorem exists_cpow_neg_eq (c : ℂˣ) : ∃ t : ℂ, (Ideal.absNorm v.asIdeal :
 
 variable {c : ℂˣ} {t : ℂ}
 
-theorem twist_pt (hc : (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) = c) (a : (Fv v)ˣ) (X s : ℂ) :
-    X * ((unrChar v c a : ℂˣ) : ℂ) * (((modulus (a : Fv v) : ℝ≥0) : ℝ) : ℂ) ^ (s - 1) =
-      X * (((1 : (Fv v)ˣ →* ℂˣ) a : ℂˣ) : ℂ) * (((modulus (a : Fv v) : ℝ≥0) : ℝ) : ℂ) ^ (s + t - 1) := by
-  rw [unrChar_eq_modulus_cpow v c t hc, MonoidHom.one_apply, Units.val_one, mul_one, mul_assoc,
-    ← Complex.cpow_add _ _ (modulus_units_ne_zero v a)]
-  congr 2
-  ring
-
-theorem twist_pt_inv (hc : (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) = c) (a : (Fv v)ˣ) (X s : ℂ) :
-    X * (((unrChar v c)⁻¹ a : ℂˣ) : ℂ) * (((modulus (a : Fv v) : ℝ≥0) : ℝ) : ℂ) ^ (s - 1) =
-      X * (((1 : (Fv v)ˣ →* ℂˣ)⁻¹ a : ℂˣ) : ℂ) * (((modulus (a : Fv v) : ℝ≥0) : ℝ) : ℂ) ^ (s - t - 1) := by
-  simp only [inv_one, MonoidHom.inv_apply, MonoidHom.one_apply, Units.val_one, Units.val_inv_eq_inv_val, mul_one,
-    unrChar_eq_modulus_cpow v c t hc]
-  rw [mul_assoc, ← Complex.cpow_neg, ← Complex.cpow_add _ _ (modulus_units_ne_zero v a)]
-  congr 2
-  ring
-
-theorem localZeta30_unrChar (hc : (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) = c)
-    (μ : Measure (Fv v)ˣ) (W : LocalGL3 v → ℂ) (s : ℂ) (g : LocalGL3 v) :
-    localZeta30 v μ W (unrChar v c) s g = localZeta30 v μ W 1 (s + t) g := by
-  unfold localZeta30
-  congr 1
-  funext a
-  exact twist_pt v hc a _ s
-
-theorem isLocalZeta30ConvergentAbove_unrChar (hc : (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) = c)
-    (μ : Measure (Fv v)ˣ) (W : LocalGL3 v → ℂ) (g : LocalGL3 v) {σ₀ : ℝ}
-    (h : IsLocalZeta30ConvergentAbove v μ W 1 g σ₀) :
-    IsLocalZeta30ConvergentAbove v μ W (unrChar v c) g (σ₀ - t.re) := by
-  intro s hs
-  have h' := h (s + t) (by rw [Complex.add_re]; linarith)
-  refine h'.congr (Filter.Eventually.of_forall fun a => ?_)
-  exact (twist_pt v hc a _ s).symm
-
-theorem localZetaDual31_unrChar (hc : (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) = c)
-    (μ : Measure (Fv v)ˣ) (ν : Measure (Fv v)) (W : LocalGL3 v → ℂ) (s : ℂ) (g : LocalGL3 v) :
-    localZetaDual31 v μ ν W (unrChar v c) (1 - s) g = localZetaDual31 v μ ν W 1 (1 - (s + t)) g := by
-  unfold localZetaDual31 localZeta31
-  congr 1
-  funext a
-  rw [show 1 - (s + t) = (1 - s) - t by ring]
-  exact twist_pt_inv v hc a _ (1 - s)
-
-theorem isLocalZeta31ConvergentAbove_unrChar_inv (hc : (Ideal.absNorm v.asIdeal : ℂ) ^ (-t) = c)
-    (μ : Measure (Fv v)ˣ) (ν : Measure (Fv v)) (W : LocalGL3 v → ℂ) (g : LocalGL3 v) {σ₁ : ℝ}
-    (h : IsLocalZeta31ConvergentAbove v μ ν W 1 g σ₁) :
-    IsLocalZeta31ConvergentAbove v μ ν W (unrChar v c)⁻¹ g (σ₁ + t.re) := by
-  intro s hs
-  have h' := h (s - t) (by rw [Complex.sub_re]; linarith)
-  refine h'.congr (Filter.Eventually.of_forall fun p => ?_)
-  exact (twist_pt_inv v hc p.1 _ s).symm
-
 end Twist
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.PrimalCells"
 
@@ -3761,42 +2848,10 @@ theorem apply_w0_unipotentGL2_of_one_le {y : Fv v} (hy0 : y ≠ 0) (hy : 1 ≤ V
 end Shells
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.PrimalCells"
 
-theorem hasSum_mul_pow_succ {θ : ℂ} (hθ : ‖θ‖ < 1) (c : ℂ) :
-    HasSum (fun k : ℕ => c * θ ^ (k + 1)) (c * θ * (1 - θ)⁻¹) := by
-  have h := (hasSum_geometric_of_norm_lt_one hθ).mul_left (c * θ)
-  convert h using 2 with k <;> first | rfl | ring
-
 section Step1
 
 attribute [local instance] LanglandsTunnell.TateLocal.localBorel LanglandsTunnell.TateLocal.borelSpace_localBorel
   AutomorphicForm.localGLBorel AutomorphicForm.borelSpace_localGLBorel
-
-theorem ae_fibre_integrable
-    (V : LocalGL3 v → ℂ) (χ : Fin 2 → ((Fv v)ˣ →* ℂˣ)) (f : G2 v → ℂ) (hf : f ∈ principalSeries2 v χ)
-    (w₀ : G2 v) (hw₀ : (w₀ : Matrix (Fin 2) (Fin 2) (Fv v)) = !![0, 1; 1, 0]) (s : ℂ)
-    (hfne : ∀ y : Fv v, f (w₀ * unipotentGL2 y) ≠ 0)
-    (μ₂ : Measure (G2 v)) [μ₂.IsHaarMeasure] (τ : Measure (Fv v)ˣ) [τ.IsHaarMeasure] [SFinite τ]
-    (ν : Measure (Fv v)) [ν.IsAddHaarMeasure] [SFinite ν]
-    (hint : Integrable (fun g : G2 v =>
-        (V (iotaGL g) * f (w₀ * g)) *
-          ((modulus ((Matrix.GeneralLinearGroup.det g : (Fv v)ˣ) : Fv v) : ℝ) : ℂ) ^ (s - 1 / 2)) μ₂) :
-    ∀ᵐ y ∂ν, ∀ᵐ a ∂τ, Integrable (fun r : (Fv v)ˣ × Fv v =>
-        V (iotaGL (diagUnitGL2 r.1) * lowerUnipotent21 r.2 * iotaGL (diagUnits2 1 a * unipotentGL2 y)) *
-          ((χ 1 r.1 : ℂˣ) : ℂ) * ((modulus (r.1 : Fv v) : ℝ) : ℂ) ^ (s - 1)) (τ.prod ν) := by
-  have h4 :=
-    LanglandsTunnell.RankinSelberg.integrable_principalSeries2_mul_whittaker_iotaGL_diagUnitGL2_mul_lowerUnipotent21_of_integrable_whittaker_iotaGL_mul_principalSeries2
-      v V χ f hf w₀ hw₀ s μ₂ τ ν hint
-  have h1 := h4.prod_right_ae
-  filter_upwards [h1] with y hy
-  have h2 := hy.prod_right_ae
-  filter_upwards [h2] with a ha
-  have hc : f (w₀ * unipotentGL2 y) * (((χ 0 a : ℂˣ) : ℂ) * ((modulus (a : Fv v) : ℝ) : ℂ) ^ (s - 1)) ≠ 0 :=
-    mul_ne_zero (hfne y) (mul_ne_zero (χ 0 a).ne_zero (by
-      rw [Ne, Complex.cpow_eq_zero_iff, not_and_or]; left; exact modulus_units_ne_zero v a))
-  refine (ha.const_mul (f (w₀ * unipotentGL2 y) *
-    (((χ 0 a : ℂˣ) : ℂ) * ((modulus (a : Fv v) : ℝ) : ℂ) ^ (s - 1)))⁻¹).congr (ae_of_all _ fun r => ?_)
-  show _⁻¹ * (f (w₀ * unipotentGL2 y) * (((χ 0 a : ℂˣ) : ℂ) * ((modulus (a : Fv v) : ℝ) : ℂ) ^ (s - 1)) * _) = _
-  rw [inv_mul_cancel_left₀ hc]
 
 end Step1
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1 P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.Collapse P2MW.S_LanglandsTunnell_CubicInduction_exists_primalMiddleDatum_rsLocalIntegral_mul_eq_of_iotaGL_invariant_of_dominant.Ws1.Middle.PrimalCells"

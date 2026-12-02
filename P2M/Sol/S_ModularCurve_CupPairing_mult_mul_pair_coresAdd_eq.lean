@@ -93,11 +93,6 @@ theorem isPrimitive_conj (hh : IsPrimitive φ ψ h) (p δ : G) (hφ : φ (Additi
   simp only [omega, ofMul_mul, ofMul_inv, map_add, map_neg, hφ, hψ] at e1 e2 e3
   linear_combination e1 + e2 - e3
 
-theorem isPrimitive_conj' (hh : IsPrimitive φ ψ h) (p δ : G) (hφ : φ (Additive.ofMul p) = 0)
-    (hψ : ψ (Additive.ofMul p) = 0) : h (δ⁻¹ * p * δ) = h p := by
-  have := isPrimitive_conj hh p δ⁻¹ hφ hψ
-  rwa [inv_inv] at this
-
 end ClassFn
 
 section Twisted

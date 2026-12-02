@@ -25,8 +25,6 @@ theorem one_lt_q : 1 < q K v := by
 
 theorem q_pos : 0 < q K v := lt_trans one_pos (one_lt_q K v)
 
-theorem q_ne_zero : q K v ≠ 0 := (q_pos K v).ne'
-
 theorem exists_norm_eq_zpow (y : v.adicCompletion K) (hy : y ≠ 0) : ∃ e : ℤ, ‖y‖ = q K v ^ e := by
   have hv : Valued.v y ≠ (0 : WithZero (Multiplicative ℤ)) := (Valuation.ne_zero_iff _).mpr hy
   refine ⟨Multiplicative.toAdd (WithZero.unzero hv), ?_⟩

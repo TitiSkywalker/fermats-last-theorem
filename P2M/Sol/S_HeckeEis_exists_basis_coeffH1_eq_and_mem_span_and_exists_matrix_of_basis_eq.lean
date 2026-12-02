@@ -28,9 +28,6 @@ theorem act_one : act M A 1 = LinearMap.id := by
   rw [act_apply, map_one, LinearMap.id_apply]
   simp only [Matrix.one_apply, ite_smul, one_smul, zero_smul, Finset.sum_ite_eq, Finset.mem_univ, if_true]
 
-theorem act_mul (g h : Γ) (v : n → A) : act M A (g * h) v = act M A g (act M A h v) := by
-  simp only [act, Matrix.mulVecLin_apply, map_mul, Matrix.map_mul, Matrix.mulVec_mulVec]
-
 def Z : Submodule A (Γ → n → A) where
   carrier := {z | ∀ g h : Γ, z (g * h) = z g + act M A g (z h)}
   zero_mem' := by intro g h; simp
@@ -52,14 +49,6 @@ def cob : (n → A) →ₗ[A] (Γ → n → A) where
 theorem cob_apply (v : n → A) (g : Γ) : cob M A v g = act M A g v - v := rfl
 
 def B : Submodule A (Γ → n → A) := LinearMap.range (cob M A)
-
-theorem cob_mem_Z (v : n → A) : cob M A v ∈ Z M A := by
-  intro g h
-  simp only [cob_apply, act_mul, map_sub]
-  abel
-
-theorem B_le_Z : B M A ≤ Z M A := by
-  rintro _ ⟨v, rfl⟩; exact cob_mem_Z M A v
 
 abbrev H : Type _ := ↥(Z M A) ⧸ (B M A).comap (Z M A).subtype
 
@@ -562,9 +551,6 @@ omit [Group Γ] [DecidableEq n] in
 private theorem _root_.HeckeEis.Lattice.Transport.coord_apply (z : Γ → W) (g : Γ) : coord Γ b z g = b.equivFun (z g) := rfl
 
 p2m_export "HeckeEis.Lattice.Transport" "coord_apply"
-omit [Group Γ] [DecidableEq n] in
-theorem coord_apply_apply (z : Γ → W) (g : Γ) (i : n) : coord Γ b z g i = b.repr (z g) i := rfl
-
 noncomputable def matrixRep : Γ →* Matrix n n A where
   toFun g := LinearMap.toMatrix b b (σ g)
   map_one' := by rw [map_one]; exact LinearMap.toMatrix_one b
@@ -706,20 +692,6 @@ theorem coordH_comp_eq_Φc (hιs : ∀ (r : R) (x : Λ), ι (r • x) = algebraM
   obtain ⟨z, rfl⟩ := coeffH1Mk_surjective ρR x
   obtain ⟨w, hw, hΦz⟩ := hΦ z
   rw [hΦz, hK.coordH_mk, hR.coordH_mk, Φc_Hmk, coordZ_eq_pushZ hιs hb hR hK z w hw]
-
-theorem map_smul_of_induced (hιs : ∀ (r : R) (x : Λ), ι (r • x) = algebraMap R K r • ι x)
-    (Φ : coeffH1 ρR →+ coeffH1 ρ)
-    (hΦ : ∀ z : ↥(coeffCocycles ρR), ∃ w : ↥(coeffCocycles ρ),
-      (∀ γ : Γ, (w : Γ → V) γ = ι ((z : Γ → Λ) γ)) ∧ Φ (coeffH1Mk ρR z) = coeffH1Mk ρ w)
-    (r : R) (x : coeffH1 ρR) : Φ (r • x) = algebraMap R K r • Φ x := by
-  obtain ⟨z, rfl⟩ := coeffH1Mk_surjective ρR x
-  obtain ⟨w, hw, hΦz⟩ := hΦ z
-  obtain ⟨w', hw', hΦz'⟩ := hΦ (r • z)
-  have : w' = algebraMap R K r • w := by
-    apply Subtype.ext
-    funext γ
-    rw [hw', Submodule.coe_smul, Pi.smul_apply, Submodule.coe_smul, Pi.smul_apply, hιs, hw]
-  rw [← map_smul, hΦz', hΦz, this, map_smul]
 
 end Card
 p2m_reactivate "P2MW.S_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq.HeckeEis P2MW.S_HeckeEis_exists_basis_coeffH1_eq_and_mem_span_and_exists_matrix_of_basis_eq.HeckeEis.Lattice"

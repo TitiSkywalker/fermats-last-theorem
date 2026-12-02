@@ -64,8 +64,6 @@ def ι : (FF p) →+* (FB p) where
 @[scoped simp] theorem coe_ι (x : FF p) :
     ((ι p x : FB p) : LaurentSeries (AlgebraicClosure ℚ)) = coeffEmb (AlgebraicClosure ℚ) x := rfl
 
-theorem ι_injective : Function.Injective (ι p) := (ι p).injective
-
 theorem ι_jF : ι p (IgusaScheme.jFull p) = jB p := by
   apply Subtype.ext; simp [IgusaScheme.coe_jFull]
 
@@ -124,9 +122,6 @@ theorem ord_nonneg_of_mem {f : F} (hf : f ∈ w.toValuationSubring) : 0 ≤ w.or
     exact h
   rw [hcoe, w.ord_unit_smul_zpow u hπ (n : ℤ)]
   exact Int.natCast_nonneg n
-
-theorem not_mem_of_ord_neg {f : F} (hf : w.ord f < 0) : f ∉ w.toValuationSubring :=
-  fun h => absurd (ord_nonneg_of_mem w h) (not_le.mpr hf)
 
 theorem ne_zero_of_ord_ne_zero {f : F} (hf : w.ord f ≠ 0) : f ≠ 0 := by
   rintro rfl; exact hf (by simp)

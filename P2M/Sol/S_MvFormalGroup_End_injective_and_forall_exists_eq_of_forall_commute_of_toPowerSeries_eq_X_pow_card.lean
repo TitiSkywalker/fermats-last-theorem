@@ -41,10 +41,6 @@ theorem expand_injective {n : ℕ} (hn : n ≠ 0) :
   have := congrArg (coeff (n • m)) hfg
   rwa [coeff_expand_smul, coeff_expand_smul] at this
 
-theorem map_map_apply {S T : Type*} [CommRing S] [CommRing T] (f : k →+* S) (g : S →+* T)
-    (x : MvPowerSeries σ k) : map g (map f x) = map (g.comp f) x := by
-  ext m; simp only [coeff_map, RingHom.comp_apply]
-
 theorem map_frobenius_map_iterateFrobenius (x : MvPowerSeries σ k) (n : ℕ) :
     map (frobenius k p) (map (iterateFrobenius k p n) x) = map (iterateFrobenius k p (n + 1)) x := by
   ext m
@@ -103,10 +99,6 @@ theorem subst_expand_const {g : MvPowerSeries (Fin 1) k} (hg : constantCoeff g =
   funext s
   exact expand_eq_subst hn g
 
-theorem constantCoeff_expand' {n : ℕ} (hn : n ≠ 0) (f : MvPowerSeries (Fin 1) k) :
-    constantCoeff (expand n hn f) = constantCoeff f :=
-  constantCoeff_expand n hn f
-
 theorem coeff_one_subst_const {x : MvPowerSeries (Fin 1) k} (hx : constantCoeff x = 0)
     (f : MvPowerSeries (Fin 1) k) :
     coeff (Finsupp.single 0 1) (subst (fun _ : Fin 1 => x) f) =
@@ -148,9 +140,6 @@ theorem toPowerSeries_eq (e : MvFormalGroup.End G) :
 theorem constantCoeff_ser (e : MvFormalGroup.End G) : constantCoeff (ser G e) = 0 :=
   MvFormalGroup.Hom.constantCoeff_eq_zero e 0
 
-theorem hasSubst_ser (e : MvFormalGroup.End G) : HasSubst (fun _ : Fin 1 => ser G e) :=
-  hasSubst_const (constantCoeff_ser G e)
-
 theorem ser_mul (e e' : MvFormalGroup.End G) :
     ser G (e * e') = subst (fun _ : Fin 1 => ser G e') (ser G e) := by
   show subst (MvFormalGroup.Hom.toPowerSeries e') (ser G e) = _
@@ -164,16 +153,8 @@ def D (e : MvFormalGroup.End G) : k := coeff (Finsupp.single 0 1) (ser G e)
 
 theorem D_eq_linearPartHom (e : MvFormalGroup.End G) : D G e = MvFormalGroup.linearPartHom G e 0 0 := rfl
 
-theorem D_add (e e' : MvFormalGroup.End G) : D G (e + e') = D G e + D G e' := by
-  rw [D_eq_linearPartHom, map_add, Matrix.add_apply, ← D_eq_linearPartHom, ← D_eq_linearPartHom]
-
 theorem D_sub (e e' : MvFormalGroup.End G) : D G (e - e') = D G e - D G e' := by
   rw [D_eq_linearPartHom, map_sub, Matrix.sub_apply, ← D_eq_linearPartHom, ← D_eq_linearPartHom]
-
-theorem D_mul (e e' : MvFormalGroup.End G) : D G (e * e') = D G e * D G e' := by
-  show coeff _ (ser G (e * e')) = _
-  rw [ser_mul, coeff_one_subst_const (constantCoeff_ser G e')]
-  rfl
 
 variable (p κ) in
 
@@ -182,8 +163,6 @@ def ff : ℕ := ((FiniteField.card κ p).choose : ℕ+)
 local notation "𝔣" => ff p κ
 
 theorem card_eq : q = p ^ 𝔣 := (FiniteField.card κ p).choose_spec.2
-
-theorem ff_pos : 0 < 𝔣 := PNat.pos _
 
 private theorem _root_.P2mKcCommutantLT.one_lt_card : 1 < q := Fintype.one_lt_card
 

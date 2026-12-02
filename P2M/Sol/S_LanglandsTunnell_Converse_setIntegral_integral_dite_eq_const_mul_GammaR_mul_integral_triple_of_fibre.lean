@@ -57,14 +57,6 @@ theorem cpow_ofReal_mul {x y : ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) (c : ℂ) :
     (((x * y : ℝ)) : ℂ) ^ c = (x : ℂ) ^ c * (y : ℂ) ^ c := by
   push_cast; exact Complex.mul_cpow_ofReal_nonneg hx hy c
 
-theorem cpow_ofReal_inv {x : ℝ} (hx : 0 < x) (c : ℂ) : (((x⁻¹ : ℝ)) : ℂ) ^ c = (x : ℂ) ^ (-c) := by
-  rw [Complex.ofReal_inv, Complex.inv_cpow _ _ ?_, Complex.cpow_neg]
-  rw [Complex.arg_ofReal_of_nonneg hx.le]; exact Real.pi_ne_zero.symm
-
-theorem cpow_ofReal_div {x y : ℝ} (hx : 0 ≤ x) (hy : 0 < y) (c : ℂ) :
-    (((x / y : ℝ)) : ℂ) ^ c = (x : ℂ) ^ c * (y : ℂ) ^ (-c) := by
-  rw [div_eq_mul_inv, cpow_ofReal_mul hx (inv_pos.2 hy).le, cpow_ofReal_inv hy]
-
 theorem integral_cpow_mul_exp_neg_pi_mul_sq_mul_sq {w : ℂ} (hw : -1 < w.re) {q : ℝ} (hq : q ≠ 0) :
     ∫ a in Ioi (0:ℝ), (a : ℂ) ^ w * (rexp (-(π * a ^ 2 * q ^ 2)) : ℂ) =
       (1 / 2 : ℂ) * ((|q| : ℝ) : ℂ) ^ (-w - 1) * Complex.Gammaℝ (w + 1) := by

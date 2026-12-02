@@ -18,15 +18,6 @@ variable {D : Type*} [Ring D] [Algebra ℚ D]
 
 local notation "𝔸f" => FiniteAdeleRing (𝓞 ℚ) ℚ
 
-theorem one_tmul_comm (v : HeightOneSpectrum (𝓞 ℚ)) (c : v.adicCompletion ℚ)
-    (X : D ⊗[ℚ] v.adicCompletion ℚ) :
-    X * ((1 : D) ⊗ₜ[ℚ] c) = ((1 : D) ⊗ₜ[ℚ] c) * X := by
-  induction X using TensorProduct.induction_on with
-  | zero => rw [zero_mul, mul_zero]
-  | tmul d e =>
-      rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul, mul_comm e c]
-  | add X Y hX hY => rw [add_mul, mul_add, hX, hY]
-
 theorem mul_one_tmul_mem_localBox (Λ : Submodule ℤ D) (v : HeightOneSpectrum (𝓞 ℚ))
     {y : D ⊗[ℚ] v.adicCompletion ℚ} (hy : y ∈ Submodule.localBox Λ v)
     {c : v.adicCompletion ℚ} (hc : c ∈ v.adicCompletionIntegers ℚ) :

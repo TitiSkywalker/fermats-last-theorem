@@ -33,11 +33,6 @@ def newLattice : Submodule ℤ (CuspForm (CongruenceSubgroup.Gamma0 M) 2) where
 
 variable {A hq}
 
-theorem mem_newLattice_iff {f : CuspForm (CongruenceSubgroup.Gamma0 M) 2} :
-    f ∈ newLattice A hq ↔ ∀ t ∈ heckeAlgebra M 2 {ℓ | ℓ ∣ M},
-      t f ∈ intLattice M 2 ∧ traceLin A hq (t f) = 0 ∧ traceLin A hq (atkinLehnerLin A 2 (t f)) = 0 :=
-  Iff.rfl
-
 theorem apply_mem_newLattice {t : Module.End ℂ (CuspForm (CongruenceSubgroup.Gamma0 M) 2)}
     (ht : t ∈ heckeAlgebra M 2 {ℓ | ℓ ∣ M}) {f : CuspForm (CongruenceSubgroup.Gamma0 M) 2}
     (hf : f ∈ newLattice A hq) : t f ∈ newLattice A hq :=
@@ -59,11 +54,6 @@ instance instSMulHeckeAlgebraNewLattice : SMul (heckeAlgebra M 2 {ℓ | ℓ ∣ 
 instance instModuleHeckeAlgebraNewLattice : Module (heckeAlgebra M 2 {ℓ | ℓ ∣ M}) (newLattice A hq) :=
   Module.compHom (newLattice A hq) (newLatticeEnd A hq)
 
-theorem newLattice_coe_smul (t : heckeAlgebra M 2 {ℓ | ℓ ∣ M}) (a : newLattice A hq) :
-    ((t • a : newLattice A hq) : CuspForm (CongruenceSubgroup.Gamma0 M) 2)
-      = (t : Module.End ℂ (CuspForm (CongruenceSubgroup.Gamma0 M) 2)) a :=
-  rfl
-
 variable (A hq) in
 
 def pNewLattice (p : ℕ) : Submodule (heckeAlgebra M 2 {ℓ | ℓ ∣ M}) (newLattice A hq) where
@@ -75,10 +65,6 @@ def pNewLattice (p : ℕ) : Submodule (heckeAlgebra M 2 {ℓ | ℓ ∣ M}) (newL
   smul_mem' := by
     rintro t _ ⟨b, rfl⟩
     exact ⟨t • b, by rw [smul_smul, smul_smul, mul_comm]⟩
-
-theorem mem_pNewLattice_iff (p : ℕ) {a : newLattice A hq} :
-    a ∈ pNewLattice A hq p ↔ ∃ b : newLattice A hq, a = (p : heckeAlgebra M 2 {ℓ | ℓ ∣ M}) • b :=
-  Iff.rfl
 
 variable (A hq) in
 
@@ -111,46 +97,6 @@ instance instSMulWithZeroHeckeAlgebraNewLatticeRed (p : ℕ) :
 instance instMulActionWithZeroHeckeAlgebraNewLatticeRed (p : ℕ) :
     MulActionWithZero (heckeAlgebra M 2 {ℓ | ℓ ∣ M}) (newLatticeRed A hq p) :=
   (instModuleHeckeAlgebraNewLatticeRed p).toMulActionWithZero
-
-variable (A hq) in
-
-def newLatticeRedMk (p : ℕ) :
-    newLattice A hq →ₗ[heckeAlgebra M 2 {ℓ | ℓ ∣ M}] newLatticeRed A hq p :=
-  Submodule.mkQ _
-
-theorem newLatticeRedMk_surjective (p : ℕ) : Function.Surjective (newLatticeRedMk A hq p) :=
-  Submodule.mkQ_surjective _
-
-theorem natCast_smul_newLatticeRed (p : ℕ) (x : newLatticeRed A hq p) :
-    (p : heckeAlgebra M 2 {ℓ | ℓ ∣ M}) • x = 0 := by
-  obtain ⟨a, rfl⟩ := newLatticeRedMk_surjective p x
-  rw [← LinearMap.map_smul]
-  exact (Submodule.Quotient.mk_eq_zero _).mpr ⟨a, rfl⟩
-
-variable (A hq) in
-
-def newLatticeIncl : newLattice A hq →+ CuspForm (CongruenceSubgroup.Gamma0 M) 2 :=
-  (newLattice A hq).subtype.toAddMonoidHom
-
-theorem newLatticeIncl_apply (a : newLattice A hq) :
-    newLatticeIncl A hq a = (a : CuspForm (CongruenceSubgroup.Gamma0 M) 2) :=
-  rfl
-
-theorem newLatticeIncl_injective : Function.Injective (newLatticeIncl A hq) :=
-  Subtype.val_injective
-
-theorem newLatticeIncl_smul (t : heckeAlgebra M 2 {ℓ | ℓ ∣ M}) (a : newLattice A hq) :
-    newLatticeIncl A hq (t • a)
-      = (t : Module.End ℂ (CuspForm (CongruenceSubgroup.Gamma0 M) 2)) (newLatticeIncl A hq a) :=
-  rfl
-
-theorem newLatticeIncl_mem_intLattice (a : newLattice A hq) : newLatticeIncl A hq a ∈ intLattice M 2 :=
-  (a.2 1 (Subalgebra.one_mem _)).1
-
-theorem newLatticeIncl_mem (a : newLattice A hq) :
-    newLatticeIncl A hq a ∈
-      LinearMap.ker (traceLin A hq) ⊓ LinearMap.ker ((traceLin A hq) ∘ₗ (atkinLehnerLin A 2)) :=
-  ⟨(a.2 1 (Subalgebra.one_mem _)).2.1, (a.2 1 (Subalgebra.one_mem _)).2.2⟩
 
 end CuspForm
 

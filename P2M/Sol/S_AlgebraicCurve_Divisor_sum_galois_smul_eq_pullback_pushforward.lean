@@ -142,14 +142,6 @@ theorem card_transporter (W W' : Place K M) (h : W'.restrict F = W.restrict F) :
     Finset.card_pos.mpr ⟨W, Place.restrict_mem_fiberOver W⟩
   exact (Nat.eq_of_mul_eq_mul_left hpos hsum).symm
 
-theorem ramificationIndex_mul_inertiaDeg_eq (W W' : Place K M) (h : W'.restrict F = W.restrict F) :
-    W'.ramificationIndex F * W'.inertiaDeg F = W.ramificationIndex F * W.inertiaDeg F := by
-  have h1 := Place.card_fiberOver_mul_ramificationIndex_mul_inertiaDeg (W.restrict F) W rfl
-  have h2 := Place.card_fiberOver_mul_ramificationIndex_mul_inertiaDeg (W.restrict F) W' h
-  have hpos : 0 < ((W.restrict F).fiberOver M).card :=
-    Finset.card_pos.mpr ⟨W, Place.restrict_mem_fiberOver W⟩
-  exact Nat.eq_of_mul_eq_mul_left hpos (h2.trans h1.symm)
-
 theorem ramificationIndex_eq (W W' : Place K M) (h : W'.restrict F = W.restrict F) :
     W'.ramificationIndex F = W.ramificationIndex F := by
   obtain ⟨τ, hτ⟩ := exists_act_smul_eq (K := K) W W' h

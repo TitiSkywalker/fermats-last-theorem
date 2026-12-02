@@ -100,10 +100,6 @@ theorem norm_qC_cpow_neg (S : ℂ) :
     ‖(Ideal.absNorm p.asIdeal : ℂ) ^ (-S)‖ = (Ideal.absNorm p.asIdeal : ℝ) ^ (-S.re) := by
   rw [qC_eq, Complex.norm_cpow_eq_rpow_re_of_pos (qR_pos p), Complex.neg_re]
 
-theorem norm_qC_cpow (S : ℂ) :
-    ‖(Ideal.absNorm p.asIdeal : ℂ) ^ S‖ = (Ideal.absNorm p.asIdeal : ℝ) ^ S.re := by
-  rw [qC_eq, Complex.norm_cpow_eq_rpow_re_of_pos (qR_pos p)]
-
 theorem exists_cpow_neg_eq {Y : ℂ} (hY : Y ≠ 0) :
     ∃ S : ℂ, (Ideal.absNorm p.asIdeal : ℂ) ^ (-S) = Y ∧ (Ideal.absNorm p.asIdeal : ℝ) ^ (-S.re) = ‖Y‖ := by
   have hlog0 : ((Real.log (Ideal.absNorm p.asIdeal : ℝ) : ℝ) : ℂ) ≠ 0 := by
@@ -202,51 +198,6 @@ variable {A : Type*} [CommRing A]
 theorem transposeInv3_coe (g : GL (Fin 3) A) :
     ((transposeInv3 g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A) =
       (((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ := rfl
-
-theorem transposeInv3_mul (g h : GL (Fin 3) A) :
-    transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
-  refine Units.ext ?_
-  rw [Units.val_mul, transposeInv3_coe, transposeInv3_coe, transposeInv3_coe, _root_.mul_inv_rev, Units.val_mul,
-    Matrix.transpose_mul]
-
-theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transposeInv3 g) = g := by
-  refine Units.ext ?_
-  show ((((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ)ᵀ = _
-  exact Matrix.transpose_transpose _
-
-theorem transposeInv3_iotaGL_diagUnitGL2 (a : Aˣ) :
-    transposeInv3 (iotaGL (diagUnitGL2 a) : GL (Fin 3) A) = iotaGL (diagUnitGL2 a⁻¹) := by
-  refine Units.ext ?_
-  rw [transposeInv3_coe, ← map_inv, coe_iotaGL, coe_iotaGL]
-  have : (diagUnitGL2 a)⁻¹ = diagUnitGL2 a⁻¹ := by
-    refine inv_eq_of_mul_eq_one_right (Units.ext ?_)
-    rw [Units.val_mul, coe_diagUnitGL2, coe_diagUnitGL2, Units.val_one]
-    ext i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  rw [this, coe_diagUnitGL2]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, Matrix.transpose_apply]
-
-theorem longWeyl3_dual_point (a t : Aˣ) (y : A) :
-    (longWeyl3 : GL (Fin 3) A) * (iotaGL (diagUnitGL2 a⁻¹) * (weylPrime3 * iotaGL (diagUnits2 1 t * unipotentGL2 y))) =
-      Matrix.GeneralLinearGroup.scalar (Fin 3) a⁻¹ *
-        (iotaGL (diagUnits2 (t * a) a) * (longWeyl3 * upperUnipotent3 0 0 y * weylPrime3)) := by
-  refine Units.ext ?_
-  simp only [Units.val_mul, coe_iotaGL, coe_diagUnitGL2, coe_diagUnits2, upperUnipotent3_coe, weylPrime3_coe,
-    longWeyl3_coe, map_mul, unipotentGL2_coe, Matrix.GeneralLinearGroup.scalar, Units.coe_map,
-    RingHom.toMonoidHom_eq_coe, MonoidHom.coe_coe, Matrix.scalar_apply]
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [embedMat2, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal]
-  rw [mul_comm (t : A), ← mul_assoc, Units.inv_mul, one_mul]
-
-theorem dual_point {R : Type*} [Field R] (V : GL (Fin 3) A → R) (ω : Aˣ →* Rˣ)
-    (hVω : ∀ (z : Aˣ) (g : GL (Fin 3) A), V (Matrix.GeneralLinearGroup.scalar (Fin 3) z * g) = ((ω z : Rˣ) : R) * V g)
-    (a t : Aˣ) (y : A) :
-    dualWhittakerFn3 V (iotaGL (diagUnitGL2 a) * (weylPrime3 * transposeInv3 (iotaGL (diagUnits2 1 t * unipotentGL2 y)))) =
-      ((ω a : Rˣ) : R)⁻¹ * V (iotaGL (diagUnits2 (t * a) a) * (longWeyl3 * upperUnipotent3 0 0 y * weylPrime3)) := by
-  rw [dualWhittakerFn3_apply, transposeInv3_mul, transposeInv3_mul, transposeInv3_iotaGL_diagUnitGL2,
-    transposeInv3_weylPrime3, transposeInv3_transposeInv3, longWeyl3_dual_point, hVω, map_inv, Units.val_inv_eq_inv_val]
 
 theorem embedMat2_transpose (M : Matrix (Fin 2) (Fin 2) A) : embedMat2 Mᵀ = (embedMat2 M)ᵀ := by
   ext i j

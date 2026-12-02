@@ -88,20 +88,11 @@ scoped macro "sl2_simp" : tactic =>
 theorem U_mul_U (x y : K) : (U x * U y : SL(2, K)) = U (x + y) := by
   apply sl2_ext <;> sl2_simp <;> ring
 
-theorem L_mul_L (x y : K) : (L x * L y : SL(2, K)) = L (x + y) := by
-  apply sl2_ext <;> sl2_simp <;> ring
-
 @[scoped simp] theorem U_zero : (U 0 : SL(2, K)) = 1 := by
   apply sl2_ext <;> sl2_simp
 
 @[scoped simp] theorem L_zero : (L 0 : SL(2, K)) = 1 := by
   apply sl2_ext <;> sl2_simp
-
-theorem U_inv (x : K) : (U x : SL(2, K))⁻¹ = U (-x) := by
-  rw [inv_eq_iff_mul_eq_one, U_mul_U, add_neg_cancel, U_zero]
-
-theorem L_inv (x : K) : (L x : SL(2, K))⁻¹ = L (-x) := by
-  rw [inv_eq_iff_mul_eq_one, L_mul_L, add_neg_cancel, L_zero]
 
 theorem D_U_comm (t : K) (ht : t ≠ 0) (y : K) :
     (D t ht * U y * (D t ht)⁻¹ * (U y)⁻¹ : SL(2, K)) = U ((t ^ 2 - 1) * y) := by

@@ -34,36 +34,6 @@ noncomputable def intClosureEquivRw : integralClosure ℤ_[q] Kw ≃+* Rw q Kw w
 @[scoped simp] theorem coe_intClosureEquivRw (x : integralClosure ℤ_[q] Kw) :
     ((intClosureEquivRw q Kw x : Rw q Kw) : Kw) = (x : Kw) := rfl
 
-theorem norm_natCast_q : ‖((q : ℕ) : PadicAlgCl q)‖ = (q : ℝ)⁻¹ := by
-  rw [← map_natCast (algebraMap ℚ_[q] (PadicAlgCl q)), PadicAlgCl.norm_extends, Padic.norm_p]
-
-theorem norm_eq_one_of_isUnit {x : Rw q Kw} (hx : IsUnit x) : ‖((x : Kw) : PadicAlgCl q)‖ = 1 := by
-  obtain ⟨u, hu⟩ := hx.exists_right_inv
-  have hx1 : ‖((x : Kw) : PadicAlgCl q)‖ ≤ 1 := by exact_mod_cast (mem_padicIntegers_iff q).mp x.2
-  have hu1 : ‖((u : Kw) : PadicAlgCl q)‖ ≤ 1 := by exact_mod_cast (mem_padicIntegers_iff q).mp u.2
-  have hprod : ‖((x : Kw) : PadicAlgCl q)‖ * ‖((u : Kw) : PadicAlgCl q)‖ = 1 := by
-    rw [← norm_mul]
-    have := congrArg (fun t : Rw q Kw => ((t : Kw) : PadicAlgCl q)) hu
-    push_cast at this
-    rw [this, norm_one]
-  nlinarith [norm_nonneg ((x : Kw) : PadicAlgCl q), norm_nonneg ((u : Kw) : PadicAlgCl q)]
-
-theorem natCast_mem_maximalIdeal : ((q : ℕ) : Rw q Kw) ∈ maximalIdeal (Rw q Kw) := by
-  rw [mem_maximalIdeal, mem_nonunits_iff]
-  intro h
-  have h1 := norm_eq_one_of_isUnit q Kw h
-  push_cast at h1
-  rw [norm_natCast_q] at h1
-  have : (1 : ℝ) < q := by exact_mod_cast (Fact.out : q.Prime).one_lt
-  rw [inv_eq_one] at h1
-  exact absurd h1 (by exact_mod_cast (Fact.out : q.Prime).one_lt.ne')
-
-theorem natCast_ne_zero : ((q : ℕ) : Rw q Kw) ≠ 0 := by
-  intro h
-  have := congrArg (fun t : Rw q Kw => (t : Kw)) h
-  push_cast at this
-  exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) this
-
 theorem smodEq_pow_top_iff {R : Type*} [CommRing R] (I : Ideal R) (n : ℕ) (x y : R) :
     x ≡ y [SMOD I ^ n • (⊤ : Submodule R R)] ↔ x - y ∈ I ^ n := by
   rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top]
@@ -108,19 +78,6 @@ theorem isAdicComplete_of_ringEquiv {A B : Type*} [CommRing A] [CommRing B] [IsL
     rw [smodEq_pow_top_iff, hmem, map_sub, RingEquiv.symm_apply_apply]
     exact (smodEq_pow_top_iff (maximalIdeal A) n _ _).mp (hL n)
   exact IsAdicComplete.mk
-
-theorem isLocalHom_algebraMap_intClosure [IsLocalRing (integralClosure ℤ_[q] Kw)] :
-    IsLocalHom (algebraMap ℤ_[q] (integralClosure ℤ_[q] Kw)) := by
-  refine ⟨fun z hz => ?_⟩
-
-  have hu : IsUnit (intClosureEquivRw q Kw (algebraMap ℤ_[q] (integralClosure ℤ_[q] Kw) z)) :=
-    hz.map (intClosureEquivRw q Kw)
-  have h1 := norm_eq_one_of_isUnit q Kw hu
-  rw [coe_intClosureEquivRw] at h1
-  have h2 : ((algebraMap ℤ_[q] (integralClosure ℤ_[q] Kw) z : Kw) : PadicAlgCl q)
-      = algebraMap ℚ_[q] (PadicAlgCl q) (z : ℚ_[q]) := rfl
-  rw [h2, PadicAlgCl.norm_extends] at h1
-  exact PadicInt.isUnit_iff.mpr h1
 
 end Ws26T4
 p2m_reactivate "P2MW.S_ExtCitation_LocalLevel_isAdicComplete_Rw.Ws26T4"

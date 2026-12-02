@@ -70,10 +70,6 @@ theorem val_one_nsmul {P : A} (hP : M • P = 0) : (1 : ZMod M).val • P = P :=
 theorem nsmul_of_addOrderOf_eq {P : A} (hP : addOrderOf P = M) : M • P = 0 := by
   rw [← hP]; exact addOrderOf_nsmul_eq_zero P
 
-theorem nsmul_val_nsmul {P : A} (hP : M • P = 0) (n : ℕ) (u : ZMod M) :
-    n • (u.val • P) = ((n : ZMod M) * u).val • P := by
-  rw [val_mul_nsmul hP, val_natCast_nsmul (by rw [nsmul_left_comm, hP, nsmul_zero])]
-
 variable (H : Subgroup (ZMod M)ˣ)
 
 abbrev orb (P : A) : Set A :=

@@ -103,15 +103,6 @@ theorem measurableSet_ballc (N : ℤ) (c : F) : MeasurableSet (ballc p N c) := (
 theorem isSchwartzBruhat_ind (N : ℤ) (c : F) : IsSchwartzBruhat (ind p N c) :=
   IsSchwartzBruhat.indicator_const ⟨isClosed_ballc p N c, isOpen_ballc p N c⟩ (isCompact_ballc p N c) 1
 
-theorem norm_ind_le (N : ℤ) (c x : F) : ‖ind p N c x‖ ≤ 1 := by
-  unfold ind
-  by_cases hx : x ∈ ballc p N c
-  · rw [Set.indicator_of_mem hx, norm_one]
-  · rw [Set.indicator_of_notMem hx, norm_zero]; exact zero_le_one
-
-theorem measurable_ind (N : ℤ) (c : F) : Measurable (ind p N c) :=
-  (measurable_const.indicator (measurableSet_ballc p N c))
-
 theorem psi_level : (∀ x : F, Valued.v x ≤ WithZero.exp (0 : ℤ) → ψ x = 1) ∧
     ∃ x : F, Valued.v x ≤ WithZero.exp ((0 : ℤ) + 1) ∧ ψ x ≠ 1 := by
   have h0 : ∀ x : F, Valued.v x ≤ WithZero.exp (0 : ℤ) → ψ x = 1 := by

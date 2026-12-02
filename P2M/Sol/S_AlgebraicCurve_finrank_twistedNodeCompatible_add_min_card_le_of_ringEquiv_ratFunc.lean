@@ -56,11 +56,6 @@ private theorem _root_.AlgebraicCurve.Place.HasValue.neg {g : F} {a : K} (h : v.
 
 end HasValue
 p2m_export "AlgebraicCurve.Place" "HasValue.neg"
-p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
-theorem HasValue.sub {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g - g') (a - a') := by
-  simpa [sub_eq_add_neg] using h.add h'.neg
-
 namespace HasValue
 p2m_open_scoped "AlgebraicCurve.Place.HasValue" in
 private theorem _root_.AlgebraicCurve.Place.HasValue.const_mul {g : F} {a : K} (c : K) (h : v.HasValue g a) :
@@ -279,14 +274,6 @@ theorem degree_eq_sum_divisorPoints [IsAlgClosed k] [DecidableEq (RatFunc k)] (E
   · simp only [Finset.mem_image, not_exists, not_and]
     exact fun a _ h => placeOfPoint_ne_placeInfty k a h
 
-theorem degree_eq_sum_of_subset [IsAlgClosed k] [DecidableEq (RatFunc k)] {E : Divisor k (RatFunc k)}
-    {S : Finset k} (hS : divisorPoints k E ⊆ S) :
-    E.degree = (∑ a ∈ S, E (placeOfPoint k a)) + E (placeInfty k) := by
-  rw [degree_eq_sum_divisorPoints, Finset.sum_subset hS]
-  intro a _ ha
-  rw [mem_divisorPoints, not_not] at ha
-  exact ha
-
 end Points
 
 end RationalFunctionField
@@ -437,25 +424,9 @@ theorem divDivisorFn_injective (E : Divisor k (RatFunc k)) : Function.Injective 
   simp only [divDivisorFn_apply] at hPQ
   exact IsFractionRing.injective k[X] (RatFunc k) ((div_left_inj' (divisorFn_ne_zero E _)).mp hPQ)
 
-def riemannRochSpaceEquiv (E : Divisor k (RatFunc k)) :
-    degreeLT k (E.degree + 1).toNat ≃ₗ[k] riemannRochSpace E :=
-  LinearEquiv.ofBijective
-    ((divDivisorFn E).restrict (p := degreeLT k (E.degree + 1).toNat) (q := riemannRochSpace E)
-      (fun P hP => by
-        rw [divDivisorFn_apply]
-        exact div_divisorFn_mem_riemannRochSpace E hP))
-    ⟨fun P Q h => Subtype.ext (divDivisorFn_injective E (congrArg Subtype.val h)),
-      fun ⟨f, hf⟩ => by
-        obtain ⟨P, hP, rfl⟩ := exists_eq_div_divisorFn_of_mem E hf
-        exact ⟨⟨P, hP⟩, Subtype.ext (by simp [LinearMap.restrict_apply])⟩⟩
-
 omit [IsAlgClosed k] [DecidableEq (RatFunc k)] in
 theorem finrank_degreeLT (n : ℕ) : Module.finrank k (degreeLT k n) = n := by
   rw [LinearEquiv.finrank_eq (degreeLTEquiv k n), Module.finrank_fin_fun]
-
-theorem finrank_riemannRochSpace (E : Divisor k (RatFunc k)) :
-    Module.finrank k (riemannRochSpace E) = (E.degree + 1).toNat := by
-  rw [← (riemannRochSpaceEquiv E).finrank_eq, finrank_degreeLT]
 
 end RiemannRoch
 p2m_reactivate "P2MW.S_AlgebraicCurve_finrank_twistedNodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve.RationalFunctionField P2MW.S_AlgebraicCurve_finrank_twistedNodeCompatible_add_min_card_le_of_ringEquiv_ratFunc.AlgebraicCurve"

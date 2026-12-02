@@ -320,79 +320,7 @@ theorem PowerSeries.liftOfIsAdicComplete_X {A S : Type*} [CommRing A] [CommRing 
     PowerSeries.liftOfIsAdicComplete J θ x hx PowerSeries.X = x := by
   rw [← Polynomial.coe_X, PowerSeries.liftOfIsAdicComplete_coe, Polynomial.eval₂_X]
 
-p2m_open_scoped "PowerSeries" in
-
-theorem PowerSeries.eq_liftOfIsAdicComplete {A S : Type*} [CommRing A] [CommRing S]
-    (J : Ideal S) [IsAdicComplete J S] (θ : A →+* S) (x : S) (hx : x ∈ J) (φ : PowerSeries A →+* S)
-    (hC : ∀ a, φ (PowerSeries.C a) = θ a) (hX : φ PowerSeries.X = x)
-    (hcont : ∀ F n, φ F - (Finset.range n).sum (fun i => θ (PowerSeries.coeff i F) * x ^ i) ∈ J ^ n) :
-    φ = PowerSeries.liftOfIsAdicComplete J θ x hx := by
-  have := And.intro hC hX; clear this
-  refine RingHom.ext fun F => PowerSeries.liftOfIsAdicComplete_eq_of_forall_sub_mem J fun n => ?_
-  simpa using sub_mem (hcont F n) (PowerSeries.liftOfIsAdicComplete_sub_sum_mem J θ x hx F n)
-
 namespace COMP
-
-theorem isPrecomplete_map_mk {A : Type*} [CommRing A] (I J : Ideal A) [hI : IsPrecomplete I A] :
-    IsPrecomplete (I.map (Ideal.Quotient.mk J)) (A ⧸ J) := by
-  constructor
-  intro f hf
-
-  have hstep : ∀ n, f (n + 1) - f n ∈ (I ^ n).map (Ideal.Quotient.mk J) := by
-    intro n
-    have h := (hf (Nat.le_succ n)).symm
-    rw [SModEq.sub_mem, ← Ideal.map_pow, smul_eq_mul, Ideal.mul_top] at h
-    exact h
-
-  have hsurj : Function.Surjective (Ideal.Quotient.mk J) := Ideal.Quotient.mk_surjective
-  choose d hd hdq using fun n => (Ideal.mem_map_iff_of_surjective _ hsurj).mp (hstep n)
-  obtain ⟨g0, hg0⟩ := hsurj (f 0)
-  let g : ℕ → A := fun n => Nat.rec g0 (fun k acc => acc + d k) n
-  have hg_succ : ∀ n, g (n + 1) = g n + d n := fun n => rfl
-  have hgf : ∀ n, Ideal.Quotient.mk J (g n) = f n := by
-    intro n
-    induction n with
-    | zero => exact hg0
-    | succ n ih => rw [hg_succ, map_add, ih, hdq]; ring
-
-  have hgc : ∀ {m n : ℕ}, m ≤ n → g m ≡ g n [SMOD (I ^ m • ⊤ : Submodule A A)] := by
-    intro m n hmn
-    induction n, hmn using Nat.le_induction with
-    | base => rfl
-    | succ n hmn ih =>
-      refine ih.trans ?_
-      rw [SModEq.sub_mem, hg_succ, smul_eq_mul, Ideal.mul_top]
-      have : g n - (g n + d n) = -d n := by ring
-      rw [this]
-      exact Submodule.neg_mem _ (Ideal.pow_le_pow_right hmn (hd n))
-  obtain ⟨L, hL⟩ := IsPrecomplete.prec hI hgc
-  refine ⟨Ideal.Quotient.mk J L, fun n => ?_⟩
-  have h := hL n
-  rw [SModEq.sub_mem, smul_eq_mul, Ideal.mul_top] at h
-  rw [SModEq.sub_mem, ← hgf, ← map_sub, ← Ideal.map_pow, smul_eq_mul, Ideal.mul_top]
-  exact Ideal.mem_map_of_mem _ h
-
-theorem ker_powerSeries_map_of_ker_eq_span {A B : Type*} [CommRing A] [CommRing B] (π : A →+* B)
-    {p : A} (hker : RingHom.ker π = Ideal.span {p}) :
-    RingHom.ker (PowerSeries.map π) = Ideal.span {PowerSeries.C p} := by
-  apply le_antisymm
-  · intro F hF
-    rw [RingHom.mem_ker] at hF
-    have hc : ∀ n, p ∣ PowerSeries.coeff n F := by
-      intro n
-      have := congrArg (PowerSeries.coeff n) hF
-      rw [PowerSeries.coeff_map, map_zero] at this
-      have hmem : PowerSeries.coeff n F ∈ RingHom.ker π := this
-      rw [hker, Ideal.mem_span_singleton] at hmem
-      exact hmem
-    choose q hq using hc
-    rw [Ideal.mem_span_singleton]
-    refine ⟨PowerSeries.mk q, ?_⟩
-    ext n
-    rw [PowerSeries.coeff_C_mul, PowerSeries.coeff_mk, hq n]
-  · rw [Ideal.span_le, Set.singleton_subset_iff, SetLike.mem_coe, RingHom.mem_ker, PowerSeries.map_C]
-    have : π p = 0 := by rw [← RingHom.mem_ker, hker]; exact Ideal.mem_span_singleton_self p
-    rw [this, map_zero]
 
 theorem injective_of_forall_pow_ne_zero {κ E : Type*} [Field κ] [CommRing E] (ψ : PowerSeries κ →+* E)
     (hψ : ∀ n : ℕ, (ψ PowerSeries.X) ^ n ≠ 0) : Function.Injective ψ := by
@@ -412,9 +340,6 @@ end COMP
 
 namespace COMP
 
-theorem smul_injective_of_flat {R M : Type*} [CommRing R] [IsDomain R] [AddCommGroup M] [Module R M] [Module.Flat R M]
-    {r : R} (hr : r ≠ 0) : Function.Injective (fun m : M => r • m) :=
-  (Module.Flat.isTorsionFree (R := R) (M := M)).isSMulRegular (isRegular_of_ne_zero hr)
 end COMP
 
 open TensorProduct in
@@ -502,11 +427,6 @@ scoped instance : Module.Flat R (Rh R) := AdicCompletion.flat_of_isNoetherian _
 
 theorem algebraMap_Rh_apply (r : R) : algebraMap R (Rh R) r = AdicCompletion.of (maximalIdeal R) R r := by
   rw [AdicCompletion.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply]
-
-theorem algebraMap_Rh_injective : Function.Injective (algebraMap R (Rh R)) := by
-  intro a b hab
-  rw [algebraMap_Rh_apply, algebraMap_Rh_apply] at hab
-  exact AdicCompletion.of_injective (maximalIdeal R) R hab
 
 theorem exists_sub_algebraMap_mem (n : ℕ) (x : Rh R) :
     ∃ r : R, x - algebraMap R (Rh R) r ∈ ((maximalIdeal R) ^ n • ⊤ : Submodule R (Rh R)) := by

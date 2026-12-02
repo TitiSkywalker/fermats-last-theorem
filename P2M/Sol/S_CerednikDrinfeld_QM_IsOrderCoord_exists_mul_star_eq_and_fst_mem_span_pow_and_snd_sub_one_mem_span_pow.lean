@@ -17,30 +17,6 @@ section Witt
 
 variable {p : ℕ} [Fact p.Prime] {k : Type*} [Field k] [CharP k p] [PerfectRing k p]
 
-theorem mem_span_or_isUnit (α : WittVector p k) :
-    α ∈ Ideal.span {(p : WittVector p k)} ∨ IsUnit α := by
-  by_cases hα : α = 0
-  · exact Or.inl (hα ▸ Submodule.zero_mem _)
-  obtain ⟨m, u, hu⟩ := WittVector.exists_eq_pow_p_mul' α hα
-  rcases Nat.eq_zero_or_pos m with hm | hm
-  · right
-    rw [hu, hm, pow_zero, one_mul]
-    exact Units.isUnit u
-  · left
-    rw [Ideal.mem_span_singleton]
-    refine ⟨(p : WittVector p k) ^ (m - 1) * u, ?_⟩
-    rw [hu, ← mul_assoc, ← pow_succ', Nat.sub_add_cancel hm]
-
-theorem mem_span_of_mul_frobenius_eq (α c : WittVector p k)
-    (h : α * WittVector.frobenius α = (p : WittVector p k) * c) :
-    α ∈ Ideal.span {(p : WittVector p k)} := by
-  rcases mem_span_or_isUnit α with hα | hα
-  · exact hα
-  exfalso
-  have hw : IsUnit (α * WittVector.frobenius α) := hα.mul (hα.map _)
-  rw [h] at hw
-  exact (WittVector.irreducible p).not_isUnit (isUnit_of_mul_isUnit_left hw)
-
 theorem intCast_mem_span_iff (n : ℤ) :
     (n : WittVector p k) ∈ Ideal.span {(p : WittVector p k)} ↔ (p : ℤ) ∣ n := by
   rw [← WittVector.ker_constantCoeff, RingHom.mem_ker, map_intCast, CharP.intCast_eq_zero_iff k p]
@@ -97,27 +73,6 @@ theorem coord_mul_star_fst (hcoord : IsOrderCoord Λ q coord) (hone : (1 : ℍ[�
   simp only [map_neg]
   ring
 
-theorem fst_mem_span_of_mul_star_eq (hcoord : IsOrderCoord Λ q coord) (hone : (1 : ℍ[ℚ, a, b]) ∈ Λ) (m : ↥Λ)
-    (t : ℤ) (ht : (m : ℍ[ℚ, a, b]) + star (m : ℍ[ℚ, a, b]) = ((t : ℚ) : ℍ[ℚ, a, b]))
-    (hs : star (m : ℍ[ℚ, a, b]) ∈ Λ) (n : ℤ)
-    (hn : (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = ((((q : ℤ) * n : ℤ) : ℚ) : ℍ[ℚ, a, b])) :
-    (coord m).1 ∈ Ideal.span {(q : Zp2 q)} := by
-  have hm : (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) ∈ Λ := by
-    rw [hn, QuaternionAlgebra.coe_intCast, ← zsmul_one]
-    exact Λ.smul_mem _ hone
-  have h1 := coord_mul_star_fst hcoord hone m t ht hs hm
-  have h2 : coord ⟨(m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]), hm⟩ = ((((q : ℤ) * n : ℤ) : Zp2 q), 0) := by
-    have hc : ((((q : ℤ) * n : ℤ) : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by rw [← hn]; exact hm
-    have he : (⟨(m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]), hm⟩ : ↥Λ) = ⟨_, hc⟩ := Subtype.ext hn
-    rw [he, coord_intCast hcoord hone]
-  rw [h2] at h1
-  simp only at h1
-  apply mem_span_of_mul_frobenius_eq (coord m).1 (n + (coord m).2 * WittVector.frobenius (coord m).2)
-  have : (coord m).1 * WittVector.frobenius (coord m).1 =
-      (((q : ℤ) * n : ℤ) : Zp2 q) + (q : Zp2 q) * ((coord m).2 * WittVector.frobenius (coord m).2) := by
-    rw [h1]; ring
-  rw [this]; push_cast; ring
-
 end Coord
 
 end E33W2
@@ -142,14 +97,6 @@ theorem exists_nrd_int (hΛ : IsOrder Λ) (m : ↥Λ) :
     ∃ N : ℤ, (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = ((N : ℚ) : ℍ[ℚ, a, b]) := by
   obtain ⟨-, -, N, -, hN⟩ := hΛ.star_mem_and_exists_int_trd_nrd m.2
   exact ⟨N, by rw [mul_star_eq_coe_nrd, hN]⟩
-
-theorem normCoord (hΛ : IsOrder Λ) (hcoord : IsOrderCoord Λ q coord) (m : ↥Λ) (n : ℤ)
-    (hm : (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = (((q : ℤ) * n : ℚ) : ℍ[ℚ, a, b])) :
-    (coord m).1 ∈ Ideal.span {((q : ℕ) : Zp2 q)} := by
-  obtain ⟨t, ht⟩ := exists_trd_int hΛ m
-  have hm' : (m : ℍ[ℚ, a, b]) * star (m : ℍ[ℚ, a, b]) = ((((q : ℤ) * n : ℤ) : ℚ) : ℍ[ℚ, a, b]) := by
-    rw [hm, Int.cast_mul]
-  exact fst_mem_span_of_mul_star_eq hcoord hΛ.one_mem m t ht (star_mem hΛ m) n hm'
 
 theorem exists_mul_star_eq_of_fst_mem_span (hΛ : IsOrder Λ) (hcoord : IsOrderCoord Λ q coord) (m : ↥Λ)
     (h1 : (coord m).1 ∈ Ideal.span {((q : ℕ) : Zp2 q)}) :

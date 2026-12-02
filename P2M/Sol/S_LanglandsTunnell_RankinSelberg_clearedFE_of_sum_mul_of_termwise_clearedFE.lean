@@ -85,9 +85,7 @@ noncomputable def mi (R : Polynomial ℂ) : ℂ[T;T⁻¹] := invert (Polynomial.
 theorem ev_pl (s : ℂ) (R : Polynomial ℂ) : ev N hN s (pl R) = R.eval ((N : ℂ) ^ s) := ev_pos N hN s R
 theorem ev_mi (s : ℂ) (R : Polynomial ℂ) : ev N hN s (mi R) = R.eval ((N : ℂ) ^ (-s)) := ev_neg N hN s R
 theorem invert_mi (R : Polynomial ℂ) : invert (mi R) = pl R := invert_invert _
-theorem invert_pl (R : Polynomial ℂ) : invert (pl R) = mi R := rfl
 theorem mi_ne_zero (R : Polynomial ℂ) (hR : R ≠ 0) : mi R ≠ 0 := toLaurent_invert_ne_zero R hR
-theorem pl_ne_zero (R : Polynomial ℂ) (hR : R ≠ 0) : pl R ≠ 0 := Polynomial.toLaurent_ne_zero.mpr hR
 theorem invert_ne_zero (g : ℂ[T;T⁻¹]) (hg : g ≠ 0) : invert g ≠ 0 := by
   intro h
   apply hg

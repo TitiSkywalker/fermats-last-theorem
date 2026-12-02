@@ -75,18 +75,6 @@ theorem sigmaTensor_tmul (l : L) (a : A) :
     AutomorphicForm.sigmaTensor K L A σ (l ⊗ₜ[K] a) = σ l ⊗ₜ[K] a := by
   simp [AutomorphicForm.sigmaTensor]
 
-theorem sigmaTensor_algebraMap (a : A) :
-    AutomorphicForm.sigmaTensor K L A σ (algebraMap A (L ⊗[K] A) a) = algebraMap A (L ⊗[K] A) a := by
-  change AutomorphicForm.sigmaTensor K L A σ ((1 : L) ⊗ₜ[K] a) = (1 : L) ⊗ₜ[K] a
-  rw [sigmaTensor_tmul, map_one]
-
-theorem sigmaTensor_sigmaTensor (hσ : ∀ l : L, σ (σ l) = l) (b : L ⊗[K] A) :
-    AutomorphicForm.sigmaTensor K L A σ (AutomorphicForm.sigmaTensor K L A σ b) = b := by
-  induction b using TensorProduct.induction_on with
-  | zero => simp
-  | tmul l a => rw [sigmaTensor_tmul, sigmaTensor_tmul, hσ]
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
 theorem sigma_facts (h2 : Module.finrank K L = 2) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) :
     (∀ l : L, σ (σ l) = l) ∧ ∀ l : L, ∃ k : K, l + σ l = algebraMap K L k := by
   haveI : FiniteDimensional K L := Module.finite_of_finrank_eq_succ h2
@@ -161,45 +149,6 @@ def pr : (L ⊗[K] A) →ₗ[A] A := Classical.choose (exists_leftInverse K L A)
 theorem pr_algebraMap (a : A) : pr K L A (algebraMap A (L ⊗[K] A) a) = a :=
   Classical.choose_spec (exists_leftInverse K L A) a
 
-def nrm (e : L ⊗[K] A) : A := pr K L A (e * AutomorphicForm.sigmaTensor K L A σ e)
-
-theorem mul_sigmaTensor_eq (h2 : Module.finrank K L = 2)
-    (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) (e : L ⊗[K] A) :
-    e * AutomorphicForm.sigmaTensor K L A σ e = algebraMap A (L ⊗[K] A) (nrm K L A σ e) := by
-  obtain ⟨hσσ, -⟩ := sigma_facts K L σ h2 hgen
-  have hfix : AutomorphicForm.sigmaTensor K L A σ (e * AutomorphicForm.sigmaTensor K L A σ e) =
-      e * AutomorphicForm.sigmaTensor K L A σ e := by
-    rw [map_mul, sigmaTensor_sigmaTensor K L A σ hσσ, mul_comm]
-  obtain ⟨r, hr⟩ := exists_eq_algebraMap_of_sigmaTensor_eq K L A σ h2 hgen hfix
-  rw [nrm, hr, pr_algebraMap]
-
-theorem isUnit_iff_nrm_ne_zero (h2 : Module.finrank K L = 2)
-    (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) (e : L ⊗[K] A) :
-    IsUnit e ↔ nrm K L A σ e ≠ 0 := by
-  have key := mul_sigmaTensor_eq K L A σ h2 hgen e
-  constructor
-  · intro he h0
-    rw [h0, map_zero] at key
-    have hu : IsUnit (e * AutomorphicForm.sigmaTensor K L A σ e) :=
-      he.mul (he.map (AutomorphicForm.sigmaTensor K L A σ))
-    rw [key] at hu
-    exact not_isUnit_zero hu
-  · intro hn
-    refine IsUnit.of_mul_eq_one
-      (AutomorphicForm.sigmaTensor K L A σ e * algebraMap A (L ⊗[K] A) (nrm K L A σ e)⁻¹) ?_
-    rw [← mul_assoc, key, ← map_mul, mul_inv_cancel₀ hn, map_one]
-
-theorem inverse_eq (h2 : Module.finrank K L = 2)
-    (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) {e : L ⊗[K] A} (he : IsUnit e) :
-    Ring.inverse e =
-      AutomorphicForm.sigmaTensor K L A σ e * algebraMap A (L ⊗[K] A) (nrm K L A σ e)⁻¹ := by
-  have key := mul_sigmaTensor_eq K L A σ h2 hgen e
-  have hn : nrm K L A σ e ≠ 0 := (isUnit_iff_nrm_ne_zero K L A σ h2 hgen e).mp he
-  obtain ⟨u, rfl⟩ := he
-  rw [Ring.inverse_unit]
-  apply Units.inv_eq_of_mul_eq_one_right
-  rw [← mul_assoc, key, ← map_mul, mul_inv_cancel₀ hn, map_one]
-
 end Algebra
 
 section Scalars
@@ -207,51 +156,14 @@ section Scalars
 variable (K L : Type) [Field K] [Field L] [Algebra K L] (A : Type) [CommRing A] [Algebra K A]
   (σ : L ≃ₐ[K] L)
 
-theorem sigmaGL_apply (g : GL (Fin 2) (L ⊗[K] A)) (i j : Fin 2) :
-    ((AutomorphicForm.sigmaGL K L A σ g : GL (Fin 2) (L ⊗[K] A)) :
-        Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j
-      = AutomorphicForm.sigmaTensor K L A σ ((g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j) :=
-  Matrix.GeneralLinearGroup.map_apply _ _ _ _
-
 theorem toTensorGL_apply (γ : GL (Fin 2) A) (i j : Fin 2) :
     ((AutomorphicForm.toTensorGL K L A γ : GL (Fin 2) (L ⊗[K] A)) :
         Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j
       = (1 : L) ⊗ₜ[K] ((γ : Matrix (Fin 2) (Fin 2) A) i j) :=
   Matrix.GeneralLinearGroup.map_apply _ _ _ _
 
-theorem sigmaGL_toTensorGL (γ : GL (Fin 2) A) :
-    AutomorphicForm.sigmaGL K L A σ (AutomorphicForm.toTensorGL K L A γ)
-      = AutomorphicForm.toTensorGL K L A γ := by
-  ext i j
-  rw [sigmaGL_apply, toTensorGL_apply]
-  simp [AutomorphicForm.sigmaTensor]
-
 def Z (a : Aˣ) : GL (Fin 2) (L ⊗[K] A) :=
   AutomorphicForm.toTensorGL K L A (Matrix.GeneralLinearGroup.scalar (Fin 2) a)
-
-theorem Z_eq_scalar (a : Aˣ) :
-    Z K L A a = Matrix.GeneralLinearGroup.scalar (Fin 2)
-      (Units.map ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) : A →* L ⊗[K] A) a) := by
-  ext i j
-  rw [Z, toTensorGL_apply, Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply,
-    Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply, Matrix.diagonal_apply, Matrix.diagonal_apply]
-  split_ifs
-  · rfl
-  · exact TensorProduct.tmul_zero _ _
-
-theorem Z_mul_comm (a : Aˣ) (g : GL (Fin 2) (L ⊗[K] A)) : Z K L A a * g = g * Z K L A a := by
-  rw [Z_eq_scalar]
-  apply Units.ext
-  push_cast
-  rw [Matrix.GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
-  exact (Matrix.scalar_commute _ (fun r' => Commute.all _ r') _).eq
-
-theorem sigmaGL_Z (a : Aˣ) : AutomorphicForm.sigmaGL K L A σ (Z K L A a) = Z K L A a :=
-  sigmaGL_toTensorGL K L A σ _
-
-theorem Z_inv_mul (a : Aˣ) : Z K L A a⁻¹ * Z K L A a = 1 := by
-  unfold Z
-  rw [← map_mul, ← map_mul, inv_mul_cancel, map_one, map_one]
 
 end Scalars
 

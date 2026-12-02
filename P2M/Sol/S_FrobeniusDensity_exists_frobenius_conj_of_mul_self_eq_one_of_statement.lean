@@ -35,16 +35,6 @@ theorem le_galoisLevel : L ≤ galoisLevel L := IntermediateField.le_normalClosu
 
 end S0
 
-theorem exists_pow_pow_eq {G : Type*} [Group G] [Finite G] (g : G) {k : ℕ} (hk : k.Coprime (orderOf g)) :
-    ∃ j : ℕ, (g ^ k) ^ j = g := by
-  rcases Nat.lt_or_ge 1 (orderOf g) with h1 | h1
-  · obtain ⟨j, -, hj⟩ := Nat.exists_mul_mod_eq_one_of_coprime hk h1
-    refine ⟨j, ?_⟩
-    rw [← pow_mul, ← pow_mod_orderOf, hj, pow_one]
-  · refine ⟨0, ?_⟩
-    have : orderOf g = 1 := le_antisymm h1 (orderOf_pos g)
-    rw [pow_zero, eq_comm, ← orderOf_eq_one_iff, this]
-
 theorem pow_eq_self_of_mul_self_eq_one {G : Type*} [Group G] (g : G) (hg : g * g = 1) {k : ℕ}
     (hk : k.Coprime (orderOf g)) : g ^ k = g := by
   have h2 : g ^ 2 = 1 := by rw [sq]; exact hg

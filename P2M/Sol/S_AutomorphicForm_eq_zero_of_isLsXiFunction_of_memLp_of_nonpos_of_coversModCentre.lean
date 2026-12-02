@@ -100,11 +100,6 @@ theorem ent_unip_top (v : InfinitePlace F) (k : ℤ) (g : AdelicGL2 (𝓞 F) F) 
   rw [ent_gp_mul, Fin.sum_univ_two]
   simp [unip]
 
-theorem ent_unip_bottom (v : InfinitePlace F) (k : ℤ) (g : AdelicGL2 (𝓞 F) F) (j : Fin 2) :
-    ent v (gp (unip k) * g) 1 j = ent v g 1 j := by
-  rw [ent_gp_mul, Fin.sum_univ_two]
-  simp [unip]
-
 omit [NumberField F] in
 theorem norm_intCast_completion (v : InfinitePlace F) (n : ℤ) : ‖((n : v.Completion))‖ = |(n : ℝ)| := by
   rw [← (InfinitePlace.Completion.isometry_extensionEmbedding v).norm_map_of_map_zero (map_zero _),

@@ -411,56 +411,6 @@ private theorem _root_.WeierstrassCurve.exists_coeff_prePsi_not_dvd (hp2 : p ≠
 
 p2m_export "WeierstrassCurve" "exists_coeff_prePsi_not_dvd"
 
-theorem exists_nsmul_eq_zero_and_mem_of_coeff_prePsi_not_dvd (hp2 : p ≠ 2)
-    (hpΔ : ¬ (p : ℤ) ∣ W.Δ) (hA : A.LiesOverPrime p)
-    (hPsi : ∀ {F : Type} [Field F] [DecidableEq F] (W : WeierstrassCurve F) [W.IsElliptic]
-      {n : ℕ}, Odd n → ∀ {x y : F} (h : W.toAffine.Nonsingular x y),
-      n • Point.some x y h = 0 ↔ (W.preΨ' n).eval x = 0)
-    (hord : ∃ i, 1 ≤ i ∧ i < (p ^ 2 - 1) / 2 ∧ ¬ (p : ℤ) ∣ (W.preΨ' p).coeff i) :
-    ∃ (x y : AlgebraicClosure ℚ)
-      (h : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).toAffine.Nonsingular x y),
-      p • Point.some x y h = 0 ∧ x ∈ A := by
-  have hp : p.Prime := Fact.out
-  have hodd : Odd p := hp.odd_of_ne_two hp2
-  have hΔ0 : W.Δ ≠ 0 := fun h => hpΔ (h ▸ dvd_zero _)
-  have hEΔ := W.intBaseChange_discr_ne_zero hΔ0
-  haveI : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).IsElliptic :=
-    ⟨isUnit_iff_ne_zero.mpr hEΔ⟩
-  by_contra hnone
-  push Not at hnone
-  set g := (W.preΨ' p).map (Int.castRingHom (AlgebraicClosure ℚ)) with hg
-
-  have hroots : ∀ r ∈ g.roots, 1 < A.valuation r := by
-    intro r hr
-    have hr' : g.eval r = 0 := (mem_roots'.mp hr).2.eq_zero
-    obtain ⟨y, hxy⟩ := Affine.exists_nonsingular_of_isAlgClosed
-      ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)) hEΔ r
-    have hpt : p • Point.some r y hxy = 0 :=
-      (hPsi _ hodd hxy).mpr (by rw [intBaseChange_prePsi]; exact hr')
-    have := hnone r y hxy hpt
-    rw [← A.valuation_le_one_iff] at this
-    exact not_le.mp this
-
-  have hgN : g.coeff ((p ^ 2 - 1) / 2) = p := by
-    rw [hg, coeff_map, W.coeff_prePsi_of_odd hodd, eq_intCast, Int.cast_natCast]
-  have hg0 : g ≠ 0 := fun h => by
-    rw [h, coeff_zero] at hgN
-    exact (Nat.cast_ne_zero.mpr hp.ne_zero) hgN.symm
-  have hsplit : C g.leadingCoeff * (g.roots.map fun a => X - C a).prod = g :=
-    C_leadingCoeff_mul_prod_multiset_X_sub_C IsAlgClosed.card_roots_eq_natDegree
-  obtain ⟨-, hk⟩ := A.valuation.coeff_prod_X_sub_C_of_one_lt g.roots hroots
-  have hcoeff : ∀ j, g.coeff j = g.leadingCoeff * ((g.roots.map fun a => X - C a).prod).coeff j :=
-    fun j => by conv_lhs => rw [← hsplit, coeff_C_mul]
-  have hlc : 0 < A.valuation g.leadingCoeff :=
-    (Valuation.pos_iff _).mpr (leadingCoeff_ne_zero.mpr hg0)
-  obtain ⟨i, hi1, -, hndvd⟩ := hord
-  have hlt : A.valuation (g.coeff i) < A.valuation (g.coeff 0) := by
-    rw [hcoeff i, hcoeff 0, map_mul, map_mul]
-    exact mul_lt_mul_of_pos_left (hk i hi1) hlc
-  rw [hg, coeff_map, coeff_map, eq_intCast, eq_intCast] at hlt
-  exact hndvd ((A.valuation_intCast_lt_one_iff hp hA _).mp
-    (lt_of_lt_of_le hlt (A.valuation_intCast_le_one _)))
-
 private theorem _root_.WeierstrassCurve.valuation_of_nsmul_eq_zero_of_coeff_prePsi_dvd (hp2 : p ≠ 2) (hA : A.LiesOverPrime p)
     (hres : IsAlgClosed (IsLocalRing.ResidueField A))
     (hΔres : (W.map (Int.castRingHom (IsLocalRing.ResidueField A))).Δ ≠ 0)
@@ -527,28 +477,6 @@ private theorem _root_.WeierstrassCurve.valuation_of_nsmul_eq_zero_of_coeff_preP
     (A.valuation_intCast_le_one _) hx heq
 
 p2m_export "WeierstrassCurve" "valuation_of_nsmul_eq_zero_of_coeff_prePsi_dvd"
-
-theorem one_lt_valuation_of_nsmul_eq_zero_of_coeff_prePsi_dvd (hp2 : p ≠ 2)
-    (hA : A.LiesOverPrime p) (hres : IsAlgClosed (IsLocalRing.ResidueField A))
-    (hΔres : (W.map (Int.castRingHom (IsLocalRing.ResidueField A))).Δ ≠ 0)
-    (hPsi : ∀ {F : Type} [Field F] [DecidableEq F] (W : WeierstrassCurve F) [W.IsElliptic]
-      {n : ℕ}, Odd n → ∀ {x y : F} (h : W.toAffine.Nonsingular x y),
-      n • Point.some x y h = 0 ↔ (W.preΨ' n).eval x = 0)
-    (hTwo : ∀ {F : Type} [Field F] [DecidableEq F] (W : WeierstrassCurve F) {x y : F}
-      (h : W.toAffine.Nonsingular x y), 2 • Point.some x y h = 0 ↔ W.Ψ₂Sq.eval x = 0)
-    (hss : ∀ i, 1 ≤ i → i < (p ^ 2 - 1) / 2 → (p : ℤ) ∣ (W.preΨ' p).coeff i)
-    {x y : AlgebraicClosure ℚ}
-    (h : ((W.map (Int.castRingHom ℚ))⁄(AlgebraicClosure ℚ)).toAffine.Nonsingular x y)
-    (hP : p • Point.some x y h = 0) :
-    1 < A.valuation x ∧ 1 < A.valuation y := by
-  obtain ⟨hxN, hy⟩ :=
-    W.valuation_of_nsmul_eq_zero_of_coeff_prePsi_dvd A hp2 hA hres hΔres hPsi hTwo hss h hP
-  have hx : 1 < A.valuation x := one_lt_of_pow_mul_eq_one hxN (A.mem_nonunits_iff.mp hA)
-  refine ⟨hx, ?_⟩
-  by_contra hy1
-  push Not at hy1
-  have h1 : A.valuation x ^ 3 ≤ 1 := hy ▸ pow_le_one₀ zero_le' hy1
-  exact absurd (lt_of_lt_of_le (one_lt_pow₀ hx three_ne_zero) h1) (lt_irrefl _)
 
 end Setting
 

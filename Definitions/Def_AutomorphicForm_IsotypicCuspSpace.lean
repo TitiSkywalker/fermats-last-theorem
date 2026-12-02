@@ -128,17 +128,6 @@ theorem isArithGenuineCuspRealizable_of_isotypicCuspSubmodule_ne_bot {pins : Car
   obtain ⟨φ, hφ, h0⟩ := (isotypicCuspSubmodule_ne_bot_iff K pins ξ Φ.level S Φ).mp h
   exact hφ.isArithGenuineCuspRealizable h0
 
-theorem isArithGenuineCuspRealizable_iff_exists_isotypicCuspSubmodule_ne_bot
-    (pins : CarrierPins K) (Φ : HeckeEigensystem K ℂ) :
-    IsArithGenuineCuspRealizable K pins Φ ↔
-      ∃ (ξ : pins.Z →* ℂˣ) (S : Finset (HeightOneSpectrum (𝓞 K))),
-        isotypicCuspSubmodule K pins ξ Φ.level S Φ ≠ ⊥ := by
-  constructor
-  · rintro ⟨R, hR⟩
-    exact ⟨R.centralChar, R.exceptionalSet, R.isotypicCuspSubmodule_ne_bot hR⟩
-  · rintro ⟨ξ, S, h⟩
-    exact isArithGenuineCuspRealizable_of_isotypicCuspSubmodule_ne_bot h
-
 end Isotypic
 
 section Classes
@@ -158,12 +147,6 @@ theorem mem_cuspClasses_iff (pins : CarrierPins K) (ξ : pins.Z →* ℂˣ) (N :
   Iff.rfl
 
 variable {K}
-
-theorem exists_mem_isotypicCuspSubmodule_ne_zero_of_mem_cuspClasses {pins : CarrierPins K}
-    {ξ : pins.Z →* ℂˣ} {N : Ideal (𝓞 K)} {S : Finset (HeightOneSpectrum (𝓞 K))}
-    {Φ : HeckeEigensystem K ℂ} (h : Φ ∈ cuspClasses K pins ξ N S) :
-    ∃ φ ∈ isotypicCuspSubmodule K pins ξ N S Φ, φ ≠ 0 :=
-  (Submodule.ne_bot_iff _).mp h.2.2
 
 theorem exists_isIsotypicCuspFormAt_ne_zero_of_mem_cuspClasses {pins : CarrierPins K}
     {ξ : pins.Z →* ℂˣ} {N : Ideal (𝓞 K)} {S : Finset (HeightOneSpectrum (𝓞 K))}
@@ -215,22 +198,6 @@ structure IsStableLinearOn (V : Submodule ℂ M) (T : M → M) : Prop where
   map_add : ∀ u ∈ V, ∀ w ∈ V, T (u + w) = T u + T w
   map_smul : ∀ (c : ℂ) (u : M), u ∈ V → T (c • u) = c • T u
 
-theorem IsStableLinearOn.of_linearMap {V : Submodule ℂ M} (f : M →ₗ[ℂ] M)
-    (hf : ∀ u ∈ V, f u ∈ V) : IsStableLinearOn V f where
-  mapsTo := hf
-  map_add u _ w _ := f.map_add u w
-  map_smul c u _ := f.map_smul c u
-
-theorem IsStableLinearOn.comp {V : Submodule ℂ M} {T₁ T₂ : M → M}
-    (h₁ : IsStableLinearOn V T₁) (h₂ : IsStableLinearOn V T₂) : IsStableLinearOn V (T₁ ∘ T₂) where
-  mapsTo u hu := h₁.mapsTo _ (h₂.mapsTo u hu)
-  map_add u hu w hw := by
-    rw [Function.comp_apply, h₂.map_add u hu w hw]
-    exact h₁.map_add _ (h₂.mapsTo u hu) _ (h₂.mapsTo w hw)
-  map_smul c u hu := by
-    rw [Function.comp_apply, h₂.map_smul c u hu]
-    exact h₁.map_smul c _ (h₂.mapsTo u hu)
-
 def IsStableLinearOn.toEnd {V : Submodule ℂ M} {T : M → M} (h : IsStableLinearOn V T) :
     V →ₗ[ℂ] V where
   toFun u := ⟨T u, h.mapsTo u u.2⟩
@@ -241,21 +208,11 @@ def IsStableLinearOn.toEnd {V : Submodule ℂ M} {T : M → M} (h : IsStableLine
     (h : IsStableLinearOn V T) (u : V) : (h.toEnd u : M) = T u :=
   rfl
 
-theorem IsStableLinearOn.toEnd_comp {V : Submodule ℂ M} {T₁ T₂ : M → M}
-    (h₁ : IsStableLinearOn V T₁) (h₂ : IsStableLinearOn V T₂) :
-    (h₁.comp h₂).toEnd = h₁.toEnd ∘ₗ h₂.toEnd :=
-  LinearMap.ext fun _ => Subtype.ext rfl
-
 def traceOn (V : Submodule ℂ M) (T : M → M) (h : IsStableLinearOn V T) : ℂ :=
   LinearMap.trace ℂ V h.toEnd
 
 theorem traceOn_eq (V : Submodule ℂ M) (T : M → M) (h : IsStableLinearOn V T) :
     traceOn V T h = LinearMap.trace ℂ V h.toEnd :=
-  rfl
-
-theorem traceOn_congr {V : Submodule ℂ M} {T₁ T₂ : M → M} (h₁ : IsStableLinearOn V T₁)
-    (h₂ : IsStableLinearOn V T₂) (hT : T₁ = T₂) : traceOn V T₁ h₁ = traceOn V T₂ h₂ := by
-  subst hT
   rfl
 
 theorem traceOn_eq_zero_of_eq_bot {V : Submodule ℂ M} {T : M → M} (h : IsStableLinearOn V T)
@@ -378,15 +335,6 @@ theorem twistedConvOp_apply (σ : L ≃ₐ[F] L) (f u : AdelicGL2 (𝓞 L) L →
     twistedConvOp F L D σ f u = rightConv L (sigmaSectionActOn F L D σ u) f :=
   rfl
 
-theorem twistedConvOp_eq_comp (σ : L ≃ₐ[F] L) (f : AdelicGL2 (𝓞 L) L → ℂ) :
-    twistedConvOp F L D σ f = convOp L f ∘ sigmaSectionActOn F L D σ :=
-  rfl
-
-theorem twistedConvOp_one (f : AdelicGL2 (𝓞 L) L → ℂ) :
-    twistedConvOp F L D 1 f = convOp L f := by
-  funext u
-  rw [twistedConvOp_apply, sigmaSectionActOn_one, convOp_apply]
-
 theorem twistedConvOp_smul (σ : L ≃ₐ[F] L) (f : AdelicGL2 (𝓞 L) L → ℂ) (c : ℂ)
     (u : AdelicGL2 (𝓞 L) L → ℂ) :
     twistedConvOp F L D σ f (c • u) = c • twistedConvOp F L D σ f u := by
@@ -444,18 +392,6 @@ theorem mapsTo_and_ne_bot_of_twistedConvTraceOn_ne_zero (σ : L ≃ₐ[F] L)
   · rw [twistedConvTraceOn_eq_traceOn F L D σ hV hf hfc hmaps] at ht
     exact ⟨hmaps, ne_bot_of_traceOn_ne_zero _ ht⟩
   · exact absurd (twistedConvTraceOn_eq_zero F L D σ hV hf hfc hmaps) ht
-
-theorem twistedConvTraceOn_one {V : Submodule ℂ (AdelicGL2 (𝓞 L) L → ℂ)}
-    (hV : ∀ u ∈ V, Continuous u) {f : AdelicGL2 (𝓞 L) L → ℂ} (hf : Continuous f)
-    (hfc : HasCompactSupport f) :
-    twistedConvTraceOn F L D 1 V hV f hf hfc = convTraceOn L V hV f hf hfc := by
-  by_cases hmaps : ∀ u ∈ V, convOp L f u ∈ V
-  · have hmaps' : ∀ u ∈ V, twistedConvOp F L D 1 f u ∈ V := by rwa [twistedConvOp_one]
-    rw [twistedConvTraceOn_eq_traceOn F L D 1 hV hf hfc hmaps',
-      convTraceOn_eq_traceOn L hV hf hfc hmaps]
-    exact traceOn_congr _ _ (twistedConvOp_one F L D f)
-  · have hmaps' : ¬ ∀ u ∈ V, twistedConvOp F L D 1 f u ∈ V := by rwa [twistedConvOp_one]
-    rw [twistedConvTraceOn_eq_zero F L D 1 hV hf hfc hmaps', convTraceOn_eq_zero L hV hf hfc hmaps]
 
 end Operators
 
@@ -705,18 +641,6 @@ theorem commute_adelicArchGLInclAt_of_ne {v w : InfinitePlace F} (hvw : v ≠ w)
     Commute (adelicArchGLInclAt F v a) (adelicArchGLInclAt F w b) :=
   (commute_archGLIncl_of_ne F hvw a b).map (adelicArchGLIncl F)
 
-def archRowIsometrySubgroup₀ (w : InfinitePlace F) : Subgroup (AdelicGL2 (𝓞 F) F) :=
-  (rowIsometrySubgroup₀ w.Completion).map (adelicArchGLInclAt F w)
-
-theorem archRowIsometrySubgroup₀_eq_range (w : InfinitePlace F) :
-    archRowIsometrySubgroup₀ F w = (rowIsometryInclAt₀ F w).range := by
-  ext g
-  constructor
-  · rintro ⟨k, hk, rfl⟩
-    exact ⟨⟨k, hk⟩, rfl⟩
-  · rintro ⟨k, rfl⟩
-    exact ⟨k, k.2, rfl⟩
-
 def archTypeSubmoduleAt (w : InfinitePlace F) (τ : ArchRepAt F w) :
     Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ) :=
   typeSubmodule (rowIsometryInclAt₀ F w) τ.ρ
@@ -752,11 +676,6 @@ theorem mem_archDualCutSubmodule_iff (tys : ArchTypeFamily F) (f : AdelicGL2 (�
       ∀ w : InfinitePlace F,
         f ∈ ⨆ i : Fin (tys.card w), archDualTypeSubmoduleAt F w (tys.rep w i) :=
   Submodule.mem_iInf _
-
-theorem archCutSubmodule_eq_bot_of_card_eq_zero (tys : ArchTypeFamily F) {w : InfinitePlace F}
-    (hw : tys.card w = 0) : archCutSubmodule F tys = ⊥ := by
-  haveI : IsEmpty (Fin (tys.card w)) := ⟨fun i => absurd i.2 (by omega)⟩
-  exact le_bot_iff.mp (le_trans (iInf_le _ w) (iSup_of_empty _).le)
 
 def ArchTypeFamily.IsContainedIn (tys tys' : ArchTypeFamily F) : Prop :=
   ∀ (w : InfinitePlace F) (i : Fin (tys.card w)),
@@ -821,19 +740,6 @@ def IsArchBiFinite (tys : ArchTypeFamily F) (f : AdelicGL2 (𝓞 F) F → ℂ) :
 
 theorem isArchBiFinite_zero (tys : ArchTypeFamily F) : IsArchBiFinite F tys 0 :=
   ⟨(archCutSubmodule F tys).zero_mem, (archDualCutSubmodule F tys).zero_mem⟩
-
-theorem IsArchBiFinite.mono {tys tys' : ArchTypeFamily F} {f : AdelicGL2 (𝓞 F) F → ℂ}
-    (hf : IsArchBiFinite F tys f) (h : tys.IsContainedIn F tys') : IsArchBiFinite F tys' f :=
-  ⟨archCutSubmodule_mono F h hf.1, archDualCutSubmodule_mono F h hf.2⟩
-
-theorem not_isArchBiFinite_const_ofChar
-    {χ : ∀ w : InfinitePlace F, rowIsometrySubgroup₀ w.Completion →* ℂˣ} {w : InfinitePlace F}
-    {k : rowIsometrySubgroup₀ w.Completion} (hχ : χ w k ≠ 1) {c : ℂ} (hc : c ≠ 0) :
-    ¬ IsArchBiFinite F (ArchTypeFamily.ofChar F χ) (fun _ => c) := by
-  rintro ⟨hleft, -⟩
-  have h : c = ((χ w k : ℂˣ) : ℂ) * c :=
-    (mem_archCutSubmodule_ofChar_iff F χ (fun _ => c)).mp hleft w k 1
-  exact hχ (Units.val_eq_one.mp (mul_right_cancel₀ hc ((one_mul c).trans h).symm))
 
 theorem comp_inv_mem_archTypeSubmoduleAt_ofChar_iff (w : InfinitePlace F)
     (χ : rowIsometrySubgroup₀ w.Completion →* ℂˣ) (f : AdelicGL2 (𝓞 F) F → ℂ) :
@@ -1004,23 +910,6 @@ theorem mapsTo_and_ne_bot_of_cutTrace_ne_zero {pins : CarrierPins K} {ξ : pins.
       isotypicCuspSubmodule K pins ξ N S Ψ ⊓ archCutSubmodule K tys ≠ ⊥ :=
   mapsTo_and_ne_bot_of_convTraceOn_ne_zero K _ hf hfc ht
 
-theorem isotypicCuspSubmodule_ne_bot_of_cutTrace_ne_zero {pins : CarrierPins K}
-    {ξ : pins.Z →* ℂˣ} {N : Ideal (𝓞 K)} {S : Finset (HeightOneSpectrum (𝓞 K))}
-    {Ψ : HeckeEigensystem K ℂ} {tys : ArchTypeFamily K} {f : AdelicGL2 (𝓞 K) K → ℂ}
-    {hf : Continuous f}
-    {hfc : HasCompactSupport f} (ht : cutTrace K pins ξ N S Ψ tys f hf hfc ≠ 0) :
-    isotypicCuspSubmodule K pins ξ N S Ψ ≠ ⊥ :=
-  fun h => (mapsTo_and_ne_bot_of_cutTrace_ne_zero K ht).2 (by rw [h, bot_inf_eq])
-
-theorem isArithGenuineCuspRealizable_of_cutTrace_ne_zero {pins : CarrierPins K}
-    {ξ : pins.Z →* ℂˣ} {N : Ideal (𝓞 K)} {S : Finset (HeightOneSpectrum (𝓞 K))}
-    {Ψ : HeckeEigensystem K ℂ} {tys : ArchTypeFamily K} {f : AdelicGL2 (𝓞 K) K → ℂ}
-    {hf : Continuous f} {hfc : HasCompactSupport f} (hN : Ψ.level = N)
-    (ht : cutTrace K pins ξ N S Ψ tys f hf hfc ≠ 0) : IsArithGenuineCuspRealizable K pins Ψ := by
-  subst hN
-  exact isArithGenuineCuspRealizable_of_isotypicCuspSubmodule_ne_bot
-    (isotypicCuspSubmodule_ne_bot_of_cutTrace_ne_zero K ht)
-
 variable (F L : Type) [Field F] [Field L] [NumberField L] [Algebra F L]
 variable (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) F L)
 
@@ -1048,12 +937,6 @@ theorem mapsTo_and_ne_bot_of_twistedCutTrace_ne_zero {σ : L ≃ₐ[F] L} {pins 
         twistedConvOp F L D σ f u ∈ isotypicCuspSubmodule L pins ξ N S Ψ ⊓ archCutSubmodule L tys) ∧
       isotypicCuspSubmodule L pins ξ N S Ψ ⊓ archCutSubmodule L tys ≠ ⊥ :=
   mapsTo_and_ne_bot_of_twistedConvTraceOn_ne_zero F L D σ _ hf hfc ht
-
-theorem twistedCutTrace_one (pins : CarrierPins L) (ξ : pins.Z →* ℂˣ) (N : Ideal (𝓞 L))
-    (S : Finset (HeightOneSpectrum (𝓞 L))) (Ψ : HeckeEigensystem L ℂ) (tys : ArchTypeFamily L)
-    (f : AdelicGL2 (𝓞 L) L → ℂ) (hf : Continuous f) (hfc : HasCompactSupport f) :
-    twistedCutTrace F L D 1 pins ξ N S Ψ tys f hf hfc = cutTrace L pins ξ N S Ψ tys f hf hfc :=
-  twistedConvTraceOn_one F L D _ hf hfc
 
 end CutTrace
 

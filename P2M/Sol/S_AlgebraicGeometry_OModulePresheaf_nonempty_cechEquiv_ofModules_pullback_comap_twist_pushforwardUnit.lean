@@ -36,14 +36,6 @@ abbrev unitHom : N ⟶ (Scheme.Modules.pushforward γ).obj (pb γ N) :=
 
 def eta (U : V.Opens) (s : Γ(N, U)) : Γ(pb γ N, γ ⁻¹ᵁ U) := (unitHom γ N).app U s
 
-theorem eta_add (U : V.Opens) (s₁ s₂ : Γ(N, U)) : eta γ N U (s₁ + s₂) = eta γ N U s₁ + eta γ N U s₂ :=
-  map_add _ s₁ s₂
-
-theorem eta_smul (U : V.Opens) (a : Γ(V, U)) (s : Γ(N, U)) : eta γ N U (a • s) = γ.app U a • eta γ N U s := by
-  unfold eta
-  rw [Scheme.Modules.Hom.app_smul]
-  rfl
-
 theorem app_map {M M' : V.Modules} (φ : M ⟶ M') {U₁ U₂ : V.Opens} (i : U₁ ⟶ U₂) (x : Γ(M, U₂)) :
     φ.app U₁ (M.presheaf.map i.op x) = M'.presheaf.map i.op (φ.app U₂ x) :=
   PresheafOfModules.naturality_apply φ.val i.op x
@@ -56,9 +48,6 @@ theorem map_eta {U₁ U₂ : V.Opens} (i : U₁ ⟶ U₂) (k : γ ⁻¹ᵁ U₁ 
 theorem map_map (M : W.Modules) {W₁ W₂ W₃ : W.Opens} (i : W₁ ⟶ W₂) (j : W₂ ⟶ W₃) (k : W₁ ⟶ W₃) (y : Γ(M, W₃)) :
     M.presheaf.map i.op (M.presheaf.map j.op y) = M.presheaf.map k.op y := by
   rw [Subsingleton.elim k (i ≫ j), op_comp, M.presheaf.map_comp]; rfl
-
-theorem map_self (M : W.Modules) {O : W.Opens} (i : O ⟶ O) (y : Γ(M, O)) : M.presheaf.map i.op y = y := by
-  rw [Subsingleton.elim i (𝟙 O), op_id, M.presheaf.map_id]; rfl
 
 end Eta
 

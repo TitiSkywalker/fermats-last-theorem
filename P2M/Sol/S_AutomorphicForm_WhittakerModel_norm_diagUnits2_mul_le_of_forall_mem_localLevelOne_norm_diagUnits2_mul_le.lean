@@ -83,9 +83,6 @@ theorem diagUnits2_mul_diagUnits2 (a₁ a₂ b₁ b₂ : (F)ˣ) :
     (diagUnits2 a₁ a₂ : G2) * diagUnits2 b₁ b₂ = diagUnits2 (a₁ * b₁) (a₂ * b₂) := by
   apply gl_eq_of_entries <;> simp [mul_coe_apply, coe_diagUnits2]
 
-theorem v_le_iff_norm_le (x y : F) : Valued.v x ≤ Valued.v y ↔ ‖x‖ ≤ ‖y‖ :=
-  Valued.toNormedField.norm_le_iff.symm
-
 theorem v_le_one_iff_norm_le_one (x : F) : Valued.v x ≤ 1 ↔ ‖x‖ ≤ 1 :=
   Valued.toNormedField.norm_le_one_iff.symm
 

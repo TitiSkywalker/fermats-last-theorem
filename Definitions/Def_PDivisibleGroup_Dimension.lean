@@ -49,12 +49,6 @@ theorem cotangentMap_surjective (v : ℕ) : Function.Surjective (G.cotangentMap 
 def HasDimension (n : ℕ) : Prop :=
   ∀ v : ℕ, Nonempty (G.Cotangent v ≃ₗ[R] (Fin n → R ⧸ Ideal.span {(p : R) ^ v}))
 
-theorem hasDimension_zero_of_isIdempotentElem (hI : ∀ v, IsIdempotentElem (G.augIdeal v)) :
-    G.HasDimension 0 := by
-  intro v
-  haveI : Subsingleton (G.Cotangent v) := (Ideal.cotangent_subsingleton_iff _).mpr (hI v)
-  exact ⟨LinearEquiv.ofSubsingleton _ _⟩
-
 theorem subsingleton_target_zero (n : ℕ) : Subsingleton (Fin n → R ⧸ Ideal.span {(p : R) ^ 0}) := by
   rw [pow_zero, Ideal.span_singleton_one]
   infer_instance
@@ -64,9 +58,6 @@ def cotangentModule : Submodule R (∀ v, G.Cotangent v) where
   add_mem' {x y} hx hy v := by rw [Pi.add_apply, Pi.add_apply, map_add, hx v, hy v]
   zero_mem' v := by rw [Pi.zero_apply, Pi.zero_apply, map_zero]
   smul_mem' r x hx v := by rw [Pi.smul_apply, Pi.smul_apply, map_smul, hx v]
-
-theorem mem_cotangentModule_iff (x : ∀ v, G.Cotangent v) :
-    x ∈ G.cotangentModule ↔ ∀ v, G.cotangentMap v (x (v + 1)) = x v := Iff.rfl
 
 def cotangentModuleProj (v : ℕ) : G.cotangentModule →ₗ[R] G.Cotangent v where
   toFun x := (x : ∀ v, G.Cotangent v) v

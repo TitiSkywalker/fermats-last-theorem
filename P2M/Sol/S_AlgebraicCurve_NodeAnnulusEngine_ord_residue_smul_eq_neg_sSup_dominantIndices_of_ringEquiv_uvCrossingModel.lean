@@ -57,14 +57,6 @@ theorem coeff_nfExponent (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries
     rw [nfExponent_negSucc, nfCoeff_negSucc, coeff_inU_add_inV]
     simp [Finsupp.single_apply]
 
-theorem termOrder_natCast (v : W → ℕ∞) (E t : ℕ) (ab : PowerSeries W × PowerSeries W) (i : ℕ) :
-    termOrder v E t ab (i : ℤ) = v (PowerSeries.coeff i ab.1) + ((i * t : ℕ) : ℕ∞) := by
-  simp [termOrder, annulusWeight]
-
-theorem termOrder_negSucc (v : W → ℕ∞) (E t : ℕ) (ab : PowerSeries W × PowerSeries W) (j : ℕ) :
-    termOrder v E t ab (Int.negSucc j) = v (PowerSeries.coeff (j + 1) ab.2) + (((j + 1) * (E - t) : ℕ) : ℕ∞) := by
-  simp [termOrder, annulusWeight]
-
 theorem repGaussOrder_normalForm_eq_iInf_termOrder
     (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
     (hb : PowerSeries.constantCoeff ab.2 = 0) :
@@ -93,87 +85,10 @@ theorem repGaussOrder_normalForm_eq_iInf_termOrder
     · rw [coeff_inU_add_inV, if_neg h1, if_neg h0, add_zero, hv0, top_add]
       exact le_top
 
-theorem termOrder_succ_add (v : W → ℕ∞) (E t : ℕ) (hte : t + 1 ≤ E) (ab : PowerSeries W × PowerSeries W) (n : ℤ) :
-    termOrder v E (t + 1) ab n + ((-n).toNat : ℕ∞) = termOrder v E t ab n + (n.toNat : ℕ∞) := by
-  cases n with
-  | ofNat i =>
-    simp only [Int.ofNat_eq_natCast, termOrder_natCast, Int.toNat_natCast]
-    have : (-(i : ℤ)).toNat = 0 := by simp
-    rw [this, Nat.cast_zero, add_zero, add_assoc, ← Nat.cast_add, Nat.mul_succ]
-  | negSucc j =>
-    have hn : (-(Int.negSucc j)).toNat = j + 1 := by simp
-    rw [termOrder_negSucc, termOrder_negSucc, hn, Int.toNat_negSucc, Nat.cast_zero, add_zero,
-      add_assoc, ← Nat.cast_add]
-    have h1 : E - t = (E - (t + 1)) + 1 := by omega
-    have h2 : (j + 1) * (E - (t + 1)) + (j + 1) = (j + 1) * (E - t) := by rw [h1]; ring
-    rw [h2]
-
 theorem mem_dominantIndices_iff (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
     (hb : PowerSeries.constantCoeff ab.2 = 0) (n : ℤ) :
     n ∈ dominantIndices v E t ab ↔ termOrder v E t ab n = ⨅ m : ℤ, termOrder v E t ab m := by
   rw [dominantIndices, Set.mem_setOf_eq, repGaussOrder_normalForm_eq_iInf_termOrder v hv0 E t ab hb]
-
-theorem dominantIndices_nonempty (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ab : PowerSeries W × PowerSeries W)
-    (hb : PowerSeries.constantCoeff ab.2 = 0) : (dominantIndices v E t ab).Nonempty := by
-  obtain ⟨n, hn⟩ := ciInf_mem (fun n : ℤ => termOrder v E t ab n)
-  exact ⟨n, (mem_dominantIndices_iff v hv0 E t ab hb n).mpr hn⟩
-
-theorem dominantIndices_bddBelow (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (hte : t < E)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hfin : (⨅ m : ℤ, termOrder v E t ab m) < ⊤) : BddBelow (dominantIndices v E t ab) := by
-  obtain ⟨g, hg⟩ := ENat.ne_top_iff_exists.mp hfin.ne
-  refine ⟨-(g : ℤ) - 1, fun n hn => ?_⟩
-  rw [mem_dominantIndices_iff v hv0 E t ab hb] at hn
-  by_contra hlt
-  push Not at hlt
-  obtain ⟨j, rfl⟩ : ∃ j : ℕ, n = Int.negSucc j := Int.eq_negSucc_of_lt_zero (by omega)
-  have hj : g + 1 ≤ j + 1 := by
-    have : (Int.negSucc j : ℤ) = -(j : ℤ) - 1 := by rw [Int.negSucc_eq]; ring
-    omega
-  have h1 : (((j + 1) * (E - t) : ℕ) : ℕ∞) ≤ termOrder v E t ab (Int.negSucc j) := by
-    rw [termOrder_negSucc]; exact le_add_self
-  rw [hn, ← hg] at h1
-  have : (j + 1) * (E - t) ≤ g := by exact_mod_cast h1
-  have het : 1 ≤ E - t := by omega
-  nlinarith
-
-theorem dominantIndices_bddAbove (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ht0 : 0 < t)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hfin : (⨅ m : ℤ, termOrder v E t ab m) < ⊤) : BddAbove (dominantIndices v E t ab) := by
-  obtain ⟨g, hg⟩ := ENat.ne_top_iff_exists.mp hfin.ne
-  refine ⟨(g : ℤ), fun n hn => ?_⟩
-  rw [mem_dominantIndices_iff v hv0 E t ab hb] at hn
-  by_contra hlt
-  push Not at hlt
-  obtain ⟨i, rfl⟩ : ∃ i : ℕ, n = (i : ℤ) := ⟨n.toNat, (Int.toNat_of_nonneg (by omega)).symm⟩
-  have hi : g + 1 ≤ i := by omega
-  have h1 : ((i * t : ℕ) : ℕ∞) ≤ termOrder v E t ab i := by rw [termOrder_natCast]; exact le_add_self
-  rw [hn, ← hg] at h1
-  have : i * t ≤ g := by exact_mod_cast h1
-  nlinarith
-
-theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 0) (π : W) (E t : ℕ)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hx : mk π (inU ab.1 + inV ab.2) ≠ 0) : (⨅ n : ℤ, termOrder v E t ab n) < ⊤ := by
-  rw [lt_top_iff_ne_top]
-  intro htop
-  apply hx
-  have hall : ∀ n, termOrder v E t ab n = ⊤ := fun n => top_le_iff.mp (htop ▸ iInf_le _ n)
-  have hcoef : ∀ n, nfCoeff ab n = 0 := fun n => by
-    apply hv
-    have := hall n
-    rw [termOrder] at this
-    exact (WithTop.add_eq_top.mp this).resolve_right (ENat.coe_ne_top _)
-  have ha : ab.1 = 0 := by
-    ext i; simpa using hcoef (i : ℤ)
-  have hb' : ab.2 = 0 := by
-    ext j
-    cases j with
-    | zero => simpa using hb
-    | succ j => simpa using hcoef (Int.negSucc j)
-  have h0 : inU ab.1 + inV ab.2 = 0 := by
-    ext d; rw [coeff_inU_add_inV, ha, hb']; simp
-  rw [h0, map_zero]
 
 theorem mem_dominantIndices_iff_forall_le (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ)
     (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0) (n : ℤ) :
@@ -480,8 +395,6 @@ def incl : ↥B →+* ↥R.integers where
   map_mul' _ _ := Subtype.ext rfl
   map_zero' := Subtype.ext rfl
   map_add' _ _ := Subtype.ext rfl
-
-theorem incl_apply (f : ↥B) : incl R B hBR f = ⟨(f : F), hBR f f.2⟩ := rfl
 
 variable
   (hΘU : branchRed s π (varpi_mem π hπ) E hE Uu = 0)
@@ -832,20 +745,11 @@ theorem nf_unique (X : UVCrossingModel W (π ^ E)) (ab : PowerSeries W × PowerS
 noncomputable def Nsup (X : UVCrossingModel W (π ^ E)) : ℤ :=
   sSup (dominantIndices (IsDiscreteValuationRing.addVal W) E E (nf π hπ E hE X))
 
-noncomputable def Ninf (X : UVCrossingModel W (π ^ E)) : ℤ :=
-  sInf (dominantIndices (IsDiscreteValuationRing.addVal W) E 0 (nf π hπ E hE X))
-
 theorem Nsup_mul (X Y : UVCrossingModel W (π ^ E)) (hX : X ≠ 0) (hY : Y ≠ 0) :
     Nsup π hπ E hE (X * Y) = Nsup π hπ E hE X + Nsup π hπ E hE Y :=
   (ModularCurve.UVCrossingModel.sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul π hπ E hE X hX
     (nf π hπ E hE X) (nf_spec π hπ E hE X).1 (nf_spec π hπ E hE X).2 Y hY (nf π hπ E hE Y) (nf_spec π hπ E hE Y).1
     (nf_spec π hπ E hE Y).2 (nf π hπ E hE (X * Y)) (nf_spec π hπ E hE (X * Y)).1 (nf_spec π hπ E hE (X * Y)).2).2
-
-theorem Ninf_mul (X Y : UVCrossingModel W (π ^ E)) (hX : X ≠ 0) (hY : Y ≠ 0) :
-    Ninf π hπ E hE (X * Y) = Ninf π hπ E hE X + Ninf π hπ E hE Y :=
-  (ModularCurve.UVCrossingModel.sInf_dominantIndices_zero_mul_and_sSup_dominantIndices_mul π hπ E hE X hX
-    (nf π hπ E hE X) (nf_spec π hπ E hE X).1 (nf_spec π hπ E hE X).2 Y hY (nf π hπ E hE Y) (nf_spec π hπ E hE Y).1
-    (nf_spec π hπ E hE Y).2 (nf π hπ E hE (X * Y)) (nf_spec π hπ E hE (X * Y)).1 (nf_spec π hπ E hE (X * Y)).2).1
 
 theorem nf_const (w : W) : nf π hπ E hE (const (π ^ E) w) = (PowerSeries.C w, 0) :=
   (nf_unique π hπ E hE _ (PowerSeries.C w, 0) (by simp) (by
@@ -857,28 +761,12 @@ theorem Nsup_const (w : W) (hw : w ≠ 0) : Nsup π hπ E hE (const (π ^ E) w) 
     (IsDiscreteValuationRing.addVal_eq_top_iff.not.mpr hw)]
   exact csSup_singleton 0
 
-theorem Ninf_const (w : W) (hw : w ≠ 0) : Ninf π hπ E hE (const (π ^ E) w) = 0 := by
-  rw [Ninf, nf_const, dominantIndices_C_zero _ IsDiscreteValuationRing.addVal_zero w
-    (IsDiscreteValuationRing.addVal_eq_top_iff.not.mpr hw)]
-  exact csInf_singleton 0
-
 theorem Nsup_read (X : UVCrossingModel W (π ^ E)) (hX : X ≠ 0) (γ : UVCrossingModel W (π ^ E)) (hγ : IsUnit γ)
     (n : ℕ) (h : X - γ * V (π ^ E) ^ n ∈ Ideal.span {const (π ^ E) π, U (π ^ E)}) :
     Nsup π hπ E hE X = -(n : ℤ) := by
   have := (ModularCurve.UVCrossingModel.sSup_dominantIndices_eq_neg_of_sub_mul_V_pow_mem π hπ E hE 1 le_rfl X hX
     (nf π hπ E hE X) (nf_spec π hπ E hE X).1 (nf_spec π hπ E hE X).2 γ hγ n h).2
   rw [ModularCurve.UVCrossingModel.dominantIndices_scale _ E E 1 le_rfl] at this
-  exact this
-
-theorem Ninf_read (X : UVCrossingModel W (π ^ E)) (hX : X ≠ 0) (γ : UVCrossingModel W (π ^ E)) (hγ : IsUnit γ)
-    (n : ℕ) (h : X - γ * U (π ^ E) ^ n ∈ Ideal.span {const (π ^ E) π, V (π ^ E)}) :
-    Ninf π hπ E hE X = (n : ℤ) := by
-  have := (ModularCurve.UVCrossingModel.sInf_dominantIndices_eq_of_sub_mul_U_pow_mem π hπ E hE 1 le_rfl X hX
-    (nf π hπ E hE X) (nf_spec π hπ E hE X).1 (nf_spec π hπ E hE X).2 γ hγ n h).2
-  have hsc := ModularCurve.UVCrossingModel.dominantIndices_scale (IsDiscreteValuationRing.addVal W) E 0 1 le_rfl
-    (nf π hπ E hE X)
-  rw [mul_zero] at hsc
-  rw [hsc] at this
   exact this
 
 end NFunctional
@@ -963,20 +851,6 @@ theorem div_step_fst (p : ↥B) (hp : R₁.residue ⟨p, (hBR p p.2).1⟩ = 0) :
       (U (π ^ E)) (V (π ^ E)) (branchRed_one_U π E hE (varpi_mem π hπ)) (branchRed_one_V π E hE (varpi_mem π hπ))
       hres₁ y hymem y_fst p hp
     rw [map_mul, map_mul, map_mul, hp', zero_mul]
-
-include hπ hE hres₁ hres₂ x_fst x_snd y_snd y_fst hϖB in
-
-theorem div_step_snd (p : ↥B) (hp : R₂.residue ⟨p, (hBR p p.2).2⟩ = 0) :
-    ∃ r : ↥B, p * ⟨x, hxmem⟩ = ϖB * r := by
-  refine exists_eq_varpi_mul B π hπ E hE ι ϖB hϖB _ ?_ ?_
-  · have hp' := theta_eq_zero_of_residue_eq_zero R₂ x₂ B (fun f hf => (hBR f hf).2) π hπ E hE ι 0
-      (V (π ^ E)) (U (π ^ E)) (branchRed_zero_V π E hE (varpi_mem π hπ)) (branchRed_zero_U π E hE (varpi_mem π hπ))
-      hres₂ x hxmem x_snd p hp
-    rw [map_mul, map_mul, map_mul, hp', zero_mul]
-  · have hx := theta_eq_zero_of_residue_eq_zero R₁ x₁ B (fun f hf => (hBR f hf).1) π hπ E hE ι 1
-      (U (π ^ E)) (V (π ^ E)) (branchRed_one_U π E hE (varpi_mem π hπ)) (branchRed_one_V π E hE (varpi_mem π hπ))
-      hres₁ y hymem y_fst ⟨x, hxmem⟩ x_fst
-    rw [map_mul, map_mul, map_mul, hx, mul_zero]
 
 end TwoEnds
 p2m_reactivate "P2MW.S_AlgebraicCurve_NodeAnnulusEngine_ord_residue_smul_eq_neg_sSup_dominantIndices_of_ringEquiv_uvCrossingModel.ModularCurve P2MW.S_AlgebraicCurve_NodeAnnulusEngine_ord_residue_smul_eq_neg_sSup_dominantIndices_of_ringEquiv_uvCrossingModel.ModularCurve.UVCrossingModel"
@@ -1105,85 +979,6 @@ theorem ord_residue_smul_fst (a : ↥B) (e : L) (h : e • (a : F) ∈ R₁.inte
   have key := ord_residue_quotient A R₁ x₁ (mul_ne_zero (pow_ne_zero _ hϖF0) hr0F) (pow_ne_zero _ hy0F) hkF
     hcmem hd h (by rw [hcres]; exact hr0) (by rw [hdres]; exact pow_ne_zero _ hyres) hne
   rw [key, hcres, hdres, hn, ord_pow, y_fst]
-  omega
-
-include hπ hE hres₁ hres₂ x_fst x_snd y_snd y_fst hϖB hϖAB hϖAm hϖA0 hrk in
-
-theorem ord_residue_smul_snd (a : ↥B) (e : L) (h : e • (a : F) ∈ R₂.integers)
-    (hne : R₂.residue ⟨e • (a : F), h⟩ ≠ 0)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (habx : mk (π ^ E) (inU ab.1 + inV ab.2) = ι (algebraMap ↥B _ a)) :
-    x₂.ord (R₂.residue ⟨e • (a : F), h⟩) = sInf (dominantIndices (IsDiscreteValuationRing.addVal W) E 0 ab) := by
-  have hBR₂ : ∀ f : F, f ∈ B → f ∈ R₂.integers := fun f hf => (hBR f hf).2
-  have brV := branchRed_zero_V π E hE (varpi_mem π hπ)
-  have brU := branchRed_zero_U π E hE (varpi_mem π hπ)
-  have hxres : R₂.residue ⟨x, hBR₂ x hxmem⟩ ≠ 0 :=
-    residue_probe_ne_zero R₂ x₂ B hBR₂ π hπ E hE ι 0 (V (π ^ E)) (U (π ^ E)) brV brU hres₂ x hxmem x_snd
-  have hx0 : (⟨x, hxmem⟩ : ↥B) ≠ 0 := fun h0 => hxres (by
-    have : (⟨x, hBR₂ x hxmem⟩ : R₂.integers) = 0 := Subtype.ext (show x = 0 from congrArg Subtype.val h0)
-    rw [this, map_zero])
-  have ha0 : a ≠ 0 := by
-    intro h0; apply hne
-    have : (⟨e • (a : F), h⟩ : R₂.integers) = 0 := Subtype.ext (by simp [h0])
-    rw [this, map_zero]
-  have hϖB0 : ϖB ≠ 0 := fun h0 => hϖA0 (by
-    have : (ϖB : F) = 0 := congrArg Subtype.val h0
-    rw [← hϖAB] at this
-    exact (map_eq_zero _).mp this)
-  obtain ⟨k, r, hr0, hk⟩ := exists_mul_pow_eq_pow_mul R₂ B hBR₂ x hxmem hxres ϖB ϖA hϖAB hϖAm hϖA0 hrk
-    (div_step_snd R₁ R₂ x₁ x₂ B hBR π hπ E hE ι hres₁ hres₂ x y hxmem hymem x_fst x_snd y_snd y_fst ϖB hϖB) a ha0
-  have hr0' : r ≠ 0 := fun h0 => hr0 (by
-    have : (⟨(r : F), hBR₂ r r.2⟩ : R₂.integers) = 0 := Subtype.ext (show (r : F) = 0 from congrArg Subtype.val h0)
-    rw [this, map_zero])
-  have hn0 := ord_residue_nonneg R₂ x₂ B hBR₂ π hπ E hE ι 0 (V (π ^ E)) (U (π ^ E)) brV brU hres₂ x hxmem x_snd r hr0
-  obtain ⟨n, hn⟩ := Int.eq_ofNat_of_zero_le hn0
-  have hmodel : ι (algebraMap ↥B _ a) * ι (algebraMap ↥B _ ((⟨x, hxmem⟩ : ↥B) ^ k)) =
-      const (π ^ E) (π ^ k) * ι (algebraMap ↥B _ r) := by
-    have h1 := congrArg (fun z : ↥B => ι (algebraMap ↥B (AdicCompletion (maximalIdeal ↥B) ↥B) z)) hk
-    simp only [map_mul] at h1
-    have h2 : ι (algebraMap ↥B (AdicCompletion (maximalIdeal ↥B) ↥B) (ϖB ^ k)) = const (π ^ E) (π ^ k) := by
-      rw [map_pow, map_pow, hϖB, ← constHom_apply, ← map_pow, constHom_apply]
-    rw [h2] at h1
-    exact h1
-  have hN := congrArg (Ninf π hπ E hE) hmodel
-  rw [Ninf_mul π hπ E hE _ _ (phi_ne_zero B π hπ E hE ι a ha0) (phi_ne_zero B π hπ E hE ι _ (pow_ne_zero _ hx0)),
-    Ninf_mul π hπ E hE _ _ (fun h0 => ?_) (phi_ne_zero B π hπ E hE ι r hr0')] at hN
-  swap
-  · have : ι (algebraMap ↥B _ (ϖB ^ k)) = const (π ^ E) (π ^ k) := by
-      rw [map_pow, map_pow, hϖB, ← constHom_apply, ← map_pow, constHom_apply]
-    exact phi_ne_zero B π hπ E hE ι _ (pow_ne_zero _ hϖB0) (this.trans h0)
-  have hxk : R₂.residue ⟨(((⟨x, hxmem⟩ : ↥B) ^ k : ↥B) : F), hBR₂ _ ((⟨x, hxmem⟩ : ↥B) ^ k).2⟩ =
-      R₂.residue ⟨x, hBR₂ x hxmem⟩ ^ k := by
-    rw [← map_pow]; congr 1
-  have hNx : Ninf π hπ E hE (ι (algebraMap ↥B _ ((⟨x, hxmem⟩ : ↥B) ^ k))) = (k : ℤ) := by
-    obtain ⟨γ, hγ, hmem⟩ := hres₂ ((⟨x, hxmem⟩ : ↥B) ^ k) k (by rw [hxk]; exact pow_ne_zero _ hxres)
-      (by rw [hxk, ord_pow, x_snd, mul_one])
-    exact Ninf_read π hπ E hE _ (phi_ne_zero B π hπ E hE ι _ (pow_ne_zero _ hx0)) γ hγ k hmem
-  have hNr : Ninf π hπ E hE (ι (algebraMap ↥B _ r)) = (n : ℤ) := by
-    obtain ⟨γ, hγ, hmem⟩ := hres₂ r n hr0 hn
-    exact Ninf_read π hπ E hE _ (phi_ne_zero B π hπ E hE ι r hr0') γ hγ n hmem
-  have hNc : Ninf π hπ E hE (const (π ^ E) (π ^ k)) = 0 := Ninf_const π hπ E hE _ (pow_ne_zero _ hπ.ne_zero)
-  rw [hNx, hNr, hNc] at hN
-  have hab : sInf (dominantIndices (IsDiscreteValuationRing.addVal W) E 0 ab) = Ninf π hπ E hE (ι (algebraMap ↥B _ a)) := by
-    rw [nf_unique π hπ E hE _ ab hb habx]; rfl
-  rw [hab]
-  have hkF : (a : F) * x ^ k = ((ϖB : F) ^ k * (r : F)) := by
-    have := congrArg (fun z : ↥B => (z : F)) hk
-    simpa using this
-  have hϖF0 : (ϖB : F) ≠ 0 := fun h0 => hϖB0 (Subtype.ext h0)
-  have hc_eq : ((ϖA : L) ^ k)⁻¹ • ((ϖB : F) ^ k * (r : F)) = (r : F) := by
-    rw [Algebra.smul_def, map_inv₀, map_pow, hϖAB]
-    field_simp
-  have hcmem : ((ϖA : L) ^ k)⁻¹ • ((ϖB : F) ^ k * (r : F)) ∈ R₂.integers := by rw [hc_eq]; exact hBR₂ _ r.2
-  have hcres : R₂.residue ⟨_, hcmem⟩ = R₂.residue ⟨(r : F), hBR₂ r r.2⟩ := by congr 1; exact Subtype.ext hc_eq
-  have hd : (1 : L) • x ^ k ∈ R₂.integers := by rw [one_smul]; exact pow_mem (hBR₂ x hxmem) k
-  have hdres : R₂.residue ⟨(1 : L) • x ^ k, hd⟩ = R₂.residue ⟨x, hBR₂ x hxmem⟩ ^ k := by
-    rw [← map_pow]; congr 1; exact Subtype.ext (by simp)
-  have hr0F : (r : F) ≠ 0 := fun h0 => hr0' (Subtype.ext h0)
-  have hx0F : x ≠ 0 := fun h0 => hx0 (Subtype.ext h0)
-  have key := ord_residue_quotient A R₂ x₂ (mul_ne_zero (pow_ne_zero _ hϖF0) hr0F) (pow_ne_zero _ hx0F) hkF
-    hcmem hd h (by rw [hcres]; exact hr0) (by rw [hdres]; exact pow_ne_zero _ hxres) hne
-  rw [key, hcres, hdres, hn, ord_pow, x_snd]
   omega
 
 end Assembly

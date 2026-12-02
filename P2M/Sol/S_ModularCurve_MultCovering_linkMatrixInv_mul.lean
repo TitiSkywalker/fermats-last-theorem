@@ -60,26 +60,6 @@ theorem Minv_mul_M : (Matrix.of (Minv hs hst)) * (Matrix.of (M ht hst)) = 1 := b
   rw [hl, Finsupp.coe_equivFunOnFinite_symm, Finsupp.single_apply] at h3
   exact h3
 
-theorem M_mul_Minv : (Matrix.of (M ht hst)) * (Matrix.of (Minv hs hst)) = 1 := by
-  ext i k
-  rw [Matrix.mul_apply, Matrix.one_apply]
-  simp only [Matrix.of_apply]
-  set l : Fin r →₀ K := Finsupp.equivFunOnFinite.symm (fun k => ∑ j, M ht hst i j * Minv hs hst j k) with hl
-  have hcomb : Finsupp.linearCombination K s l = s i := by
-    rw [Finsupp.linearCombination_apply, Finsupp.sum_fintype _ _ (fun j => zero_smul K (s j))]
-    simp only [hl, Finsupp.coe_equivFunOnFinite_symm]
-    calc ∑ k, (∑ j, M ht hst i j * Minv hs hst j k) • s k
-        = ∑ j, M ht hst i j • ∑ k, Minv hs hst j k • s k := by
-          simp_rw [Finset.sum_smul, mul_smul, Finset.smul_sum]
-          rw [Finset.sum_comm]
-      _ = ∑ j, M ht hst i j • t j := by simp_rw [← eq_sum_Minv hs hst]
-      _ = s i := (eq_sum_M ht hst i).symm
-  have h1 : hs.repr ⟨s i, Submodule.subset_span ⟨i, rfl⟩⟩ = l := hs.repr_eq hcomb
-  have h2 : hs.repr ⟨s i, Submodule.subset_span ⟨i, rfl⟩⟩ = Finsupp.single i 1 := hs.repr_eq_single i _ rfl
-  have h3 : l k = (Finsupp.single i 1 : Fin r →₀ K) k := by rw [← h1, h2]
-  rw [hl, Finsupp.coe_equivFunOnFinite_symm, Finsupp.single_apply] at h3
-  exact h3
-
 end ModularCurve.MultCovering.LinkGeneric
 
 theorem solution {p : ℕ} [Fact p.Prime] {r : ℕ} (Φ : FamCtx p r)

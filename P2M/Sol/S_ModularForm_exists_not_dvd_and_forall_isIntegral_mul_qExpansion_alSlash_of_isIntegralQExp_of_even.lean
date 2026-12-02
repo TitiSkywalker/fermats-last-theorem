@@ -871,11 +871,6 @@ def qC (F : ℍ → ℂ) : LaurentSeries ℂ := HahnSeries.ofPowerSeries ℤ ℂ
 theorem qC_eq_intSeriesR {F : ℍ → ℂ} {q : PowerSeries ℤ} (h : IsIntegralQExp F q) : qC F = intSeriesR ℂ q := by
   rw [qC, intSeriesR, ← h]
 
-theorem coeffMap_ι_coeffEmb (ι : Qb →+* ℂ) (X : LaurentSeries ℚ) :
-    coeffMap ι (coeffEmb Qb X) = coeffMap (algebraMap ℚ ℂ) X := by
-  rw [coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (Subsingleton.elim _ _) X
-
 theorem ratio_mem {k : ℤ} (F G : ModularForm (ΓGL (CohCarrier.GammaH M H)) k) {p₁ p₂ : PowerSeries ℤ}
     (h₁ : IsIntegralQExp F p₁) (h₂ : IsIntegralQExp G p₂) (hne : intSeriesC ℚ p₂ ≠ 0) :
     coeffEmb Qb (intSeriesC ℚ p₁ / intSeriesC ℚ p₂) ∈ xHFunctionFieldBar M H :=

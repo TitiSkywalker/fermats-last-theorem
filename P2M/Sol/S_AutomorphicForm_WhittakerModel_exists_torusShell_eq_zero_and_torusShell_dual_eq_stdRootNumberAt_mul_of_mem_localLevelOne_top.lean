@@ -119,18 +119,6 @@ theorem diagOne_mul_unipotent (u : Fˣ) (x : F) :
       UnramifiedWhittaker.unipotent ((u : F) * x) * AdelicLevel.diagOne u := by
   apply gl_eq_of_entries <;> simp [mul_coe_apply, unipotent_coe, diagOne_coe]
 
-theorem weylJ_mul_unipotent_eq (x : Fˣ) :
-    (weylJ : GL (Fin 2) F) * UnramifiedWhittaker.unipotent (x : F) =
-      UnramifiedWhittaker.unipotent (-((x⁻¹ : Fˣ) : F)) * Matrix.GeneralLinearGroup.scalar (Fin 2) (-x) *
-        AdelicLevel.diagOne (x⁻¹ ^ 2) * lowerUni ((x⁻¹ : Fˣ) : F) := by
-  have hx : (x : F) ≠ 0 := x.ne_zero
-  obtain ⟨d, hd⟩ : ∃ d : Fˣ, d = x⁻¹ ^ 2 := ⟨_, rfl⟩
-  have hdv : (d : F) = (x : F)⁻¹ ^ 2 := by rw [hd]; simp
-  rw [← hd]
-  apply gl_eq_of_entries <;>
-    simp [mul_coe_apply, unipotent_coe, lowerUni_coe, weylJ_coe, diagOne_coe, scalar_coe, hdv] <;>
-    field_simp <;> ring
-
 theorem diagOne_mul_weylJ_mul_unipotent (y x : Fˣ) :
     (AdelicLevel.diagOne y : GL (Fin 2) F) * weylJ * UnramifiedWhittaker.unipotent (x : F) =
       Matrix.GeneralLinearGroup.scalar (Fin 2) (-x) *
@@ -143,12 +131,6 @@ theorem diagOne_mul_weylJ_mul_unipotent (y x : Fˣ) :
   apply gl_eq_of_entries <;>
     simp [mul_coe_apply, unipotent_coe, lowerUni_coe, weylJ_coe, diagOne_coe, scalar_coe, hdv] <;>
     field_simp <;> ring
-
-theorem diagOne_mul_lowerUni (u : Fˣ) (e : F) :
-    (AdelicLevel.diagOne u : GL (Fin 2) F) * lowerUni e
-      = lowerUni (e * ((u⁻¹ : Fˣ) : F)) * AdelicLevel.diagOne u := by
-  apply gl_eq_of_entries <;>
-    simp [mul_coe_apply, lowerUni_coe, diagOne_coe, -map_inv, Units.val_inv_eq_inv_val]
 
 end GLtwo
 
@@ -164,21 +146,6 @@ theorem idealBound_pow (c : ℕ) :
   rw [AdelicLevel.idealBound_of_ne_bot (pow_asIdeal_ne_bot K v c), Associates.mk_pow,
     Associates.count_pow (Associates.mk_ne_zero.mpr v.ne_bot) (Associates.irreducible_mk.mpr v.irreducible),
     Associates.count_self (Associates.irreducible_mk.mpr v.irreducible), mul_one]
-
-theorem inv_mem_higherUnitsAt {n : ℕ} {u : (v.adicCompletion K)ˣ} (hu : u ∈ higherUnitsAt K v n) :
-    u⁻¹ ∈ higherUnitsAt K v n := by
-  obtain ⟨hval, hball⟩ := hu
-  have hval' : Valued.v ((u⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) = 1 := by
-    rw [Units.val_inv_eq_inv_val, map_inv₀, hval, inv_one]
-  refine ⟨hval', ?_⟩
-  rcases hball with h0 | hle
-  · exact Or.inl h0
-  · right
-    have : ((u⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) - 1
-        = -(((u⁻¹ : (v.adicCompletion K)ˣ) : v.adicCompletion K) * ((u : v.adicCompletion K) - 1)) := by
-      rw [mul_sub, mul_one, Units.inv_mul, neg_sub]
-    rw [this, Valuation.map_neg, Valuation.map_mul, hval', one_mul]
-    exact hle
 
 theorem valued_sub_one_le_of_mem_higherUnitsAt {c : ℕ} {u : (v.adicCompletion K)ˣ}
     (hu : u ∈ higherUnitsAt K v c) :

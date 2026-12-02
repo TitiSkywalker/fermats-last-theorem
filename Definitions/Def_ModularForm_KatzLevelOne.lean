@@ -204,12 +204,6 @@ variable {R}
 @[simp] theorem discr_toFun {A : Type u} [CommRing A] [Algebra R A] (W : WeierstrassCurve A)
     (hW : IsUnit W.Δ) : (discr R).toFun W hW = W.Δ := rfl
 
-theorem qExpansion_c₄ : (c₄ R).qExpansion = (ModularCurve.tateLaurent R).c₄ := rfl
-
-theorem qExpansion_c₆ : (c₆ R).qExpansion = (ModularCurve.tateLaurent R).c₆ := rfl
-
-theorem qExpansion_discr : (discr R).qExpansion = (ModularCurve.tateLaurent R).Δ := rfl
-
 end KatzModularForm
 
 end

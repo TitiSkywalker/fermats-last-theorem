@@ -687,16 +687,6 @@ private def _root_.GLUECI.datum [Fact (t ≠ 0)] (hm : 0 < m) (hj : ((eFin ((1 :
   surjInf := hInf.comp (Algebra.TensorProduct.comm R ↥(chartAlgInf R F j) κ).surjective
 
 p2m_export "GLUECI" "datum"
-theorem ρFin_eq :
-    (θF eFin).comp Algebra.TensorProduct.includeLeftRingHom =
-      eFin.toRingHom.comp (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := ↥(chartAlgFin R F j))).toRingHom :=
-  RingHom.ext fun b => θF_includeLeft eFin b
-
-theorem ρInf_eq :
-    (θI eInf).comp Algebra.TensorProduct.includeLeftRingHom =
-      eInf.toRingHom.comp (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := ↥(chartAlgInf R F j))).toRingHom :=
-  RingHom.ext fun b => θI_includeLeft eInf b
-
 theorem ker_θF : RingHom.ker (θF eFin) =
     RingHom.ker (eFin.toRingHom.comp (Algebra.TensorProduct.comm R ↥(chartAlgFin R F j) κ).toRingHom) := rfl
 
@@ -880,10 +870,6 @@ theorem natCard_pullback_spec_quotient :
       Nat.card (PrimeSpectrum (B ⧸ (I₁ ⊔ I₂))) :=
   Nat.card_congr (specQuotPullbackIso I₁ I₂).schemeIsoToHomeo.toEquiv
 
-theorem ker_isPrime_of_isDomain {R C : Type*} [CommRing R] [CommRing C] [IsDomain C]
-    (f : R →+* C) : (RingHom.ker f).IsPrime :=
-  RingHom.ker_isPrime f
-
 end AlgebraicGeometry
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry"
 
@@ -907,12 +893,6 @@ variable (D : GlueDatum R F j κ t)
 def GlueDatum.IFin : Ideal (↥(chartAlgFin R F j) ⊗[R] κ) := RingHom.ker D.θFin
 
 def GlueDatum.IInf : Ideal (↥(chartAlgInf R F j) ⊗[R] κ) := RingHom.ker D.θInf
-
-omit [Fact (t ≠ 0)] in
-theorem GlueDatum.IFin_eq : D.IFin = RingHom.ker D.θFin := rfl
-
-omit [Fact (t ≠ 0)] in
-theorem GlueDatum.IInf_eq : D.IInf = RingHom.ker D.θInf := rfl
 
 def eFin : X₀ κ t ≅ pullback (es D) (gFin D) :=
   IsOpenImmersion.isoOfRangeEq (ι₀ κ t) (pullback.fst (es D) (gFin D))
@@ -943,19 +923,6 @@ theorem pullback_snd_es_gFin : pullback.snd (es D) (gFin D) = (eFin D).inv ≫ �
 
 theorem pullback_snd_es_gInf : pullback.snd (es D) (gInf D) = (eInf D).inv ≫ φInf D := by
   rw [← eInf_hom_snd, Iso.inv_hom_id_assoc]
-
-omit [Fact (t ≠ 0)] in
-
-theorem quotientKerEquiv_comp_mk_θFin :
-    (RingHom.quotientKerEquivOfSurjective D.surjFin).toRingHom.comp
-        (Ideal.Quotient.mk D.IFin) = D.θFin :=
-  RingHom.ext fun x => RingHom.quotientKerEquivOfSurjective_apply_mk D.surjFin x
-
-omit [Fact (t ≠ 0)] in
-theorem quotientKerEquiv_comp_mk_θInf :
-    (RingHom.quotientKerEquivOfSurjective D.surjInf).toRingHom.comp
-        (Ideal.Quotient.mk D.IInf) = D.θInf :=
-  RingHom.ext fun x => RingHom.quotientKerEquivOfSurjective_apply_mk D.surjInf x
 
 def legFin : pullback (es D) (gFin D) ⟶
     Spec (CommRingCat.of ((↥(chartAlgFin R F j) ⊗[R] κ) ⧸ D.IFin)) :=
@@ -1007,12 +974,6 @@ end One
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry"
 
 variable (D₁ D₂ : GlueDatum R F j κ t)
-
-omit [Fact (t ≠ 0)] in
-theorem isoFin_irrel : isoFin D₁ = isoFin D₂ := rfl
-
-omit [Fact (t ≠ 0)] in
-theorem isoInf_irrel : isoInf D₁ = isoInf D₂ := rfl
 
 def finCompare :
     pullback (pullback.snd (es D₁) (gFin D₁)) (pullback.snd (es D₂) (gFin D₂)) ⟶
@@ -1183,10 +1144,6 @@ omit [Fact (t ≠ 0)] in
 theorem GlueDatum.isPrime_IFin (D : GlueDatum R F j κ t) : D.IFin.IsPrime :=
   RingHom.ker_isPrime D.θFin
 
-omit [Fact (t ≠ 0)] in
-theorem GlueDatum.isPrime_IInf (D : GlueDatum R F j κ t) : D.IInf.IsPrime :=
-  RingHom.ker_isPrime D.θInf
-
 def genFin (D : GlueDatum R F j κ t) : PFin D :=
   (isoFin D).inv.base ⟨D.IFin, D.isPrime_IFin⟩
 
@@ -1206,14 +1163,6 @@ theorem IFin_le_of_genFin_mem_range (h : (gFin D₁).base (genFin D₁) ∈ Set.
   have h' := (gFin_mem_range_es_iff_IFin_le D₂ (genFin D₁)).mp h
   have e : (isoFin D₂).hom.base (genFin D₁) = ⟨D₁.IFin, D₁.isPrime_IFin⟩ := isoFin_hom_genFin D₁
   rwa [e] at h'
-
-theorem range_es_ne (hne : D₁.IFin ≠ D₂.IFin) :
-    Set.range (es D₁).base ≠ Set.range (es D₂).base := by
-  intro heq
-  apply hne
-  refine le_antisymm ?_ ?_
-  · exact IFin_le_of_genFin_mem_range D₂ D₁ (heq ▸ gFin_genFin_mem_range_es D₂)
-  · exact IFin_le_of_genFin_mem_range D₁ D₂ (heq ▸ gFin_genFin_mem_range_es D₁)
 
 end PairCover
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry"
@@ -1335,12 +1284,6 @@ theorem secChar_comp_includeRight :
 
 abbrev secInf : Spec (CommRingCat.of R) ⟶ TwoChartIntegralModel R F j :=
   Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ TwoChartIntegralModel.ιInf R F j
-
-theorem secInf_toBase : secInf ψ ≫ toBase R F j = 𝟙 _ := by
-  rw [Category.assoc, ιInf_toBase, ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← Spec.map_id]
-  congr 1
-  ext a
-  simp
 
 variable (x : Spec (CommRingCat.of κ) ⟶ pullback (toBase R F j) (baseMap R κ))
   (hx₁ : x ≫ pullback.fst _ _ = baseMap R κ ≫ secInf ψ)
@@ -1653,13 +1596,6 @@ def tX : ↥(chartRing κ ({RatFunc.X} : Set (RatFunc κ))) := tChart κ (RatFun
 
 @[scoped simp] theorem coe_tX : (tX κ : RatFunc κ) = RatFunc.X := rfl
 
-theorem eq_aeval_tX (y : ↥(chartRing κ ({RatFunc.X} : Set (RatFunc κ)))) :
-    ∃ f : κ[X], y = Polynomial.aeval (tX κ) f := by
-  obtain ⟨f, hf⟩ := (mem_chartRing_X_iff κ y).mp y.2
-  refine ⟨f, Subtype.ext ?_⟩
-  rw [← hf, ← aeval_X_eq_algebraMap]
-  exact Polynomial.aeval_algHom_apply ((chartRing κ ({RatFunc.X} : Set (RatFunc κ))).val) (tX κ) f
-
 end ChartRing
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry"
 
@@ -1719,15 +1655,9 @@ theorem σ_Xinv : σ κ (RatFunc.X : RatFunc κ)⁻¹ = RatFunc.X := σHom_Xinv 
 @[scoped simp]
 theorem σ_σ (x : RatFunc κ) : σ κ (σ κ x) = x := σHom_σHom κ x
 
-theorem σ_symm : (σ κ).symm = σ κ := rfl
-
 theorem σ_aeval_X (f : κ[X]) :
     σ κ (Polynomial.aeval (RatFunc.X : RatFunc κ) f) = Polynomial.aeval ((RatFunc.X : RatFunc κ)⁻¹) f := by
   rw [σ_apply, ← Polynomial.aeval_algHom_apply, σHom_X]
-
-theorem σ_aeval_Xinv (f : κ[X]) :
-    σ κ (Polynomial.aeval ((RatFunc.X : RatFunc κ)⁻¹) f) = Polynomial.aeval (RatFunc.X : RatFunc κ) f := by
-  rw [σ_apply, ← Polynomial.aeval_algHom_apply, σHom_Xinv]
 
 theorem map_mem_chartRing {L : Type} [Field L] [Algebra κ L] (e : L →ₐ[κ] L) (S : Set L)
     {x : L} (hx : x ∈ chartRing κ S) : e x ∈ chartRing κ (e '' S) := by
@@ -1759,14 +1689,6 @@ def tXinv : ↥(chartRing κ ({(RatFunc.X : RatFunc κ)⁻¹} : Set (RatFunc κ)
   tChart κ ((RatFunc.X : RatFunc κ)⁻¹)
 
 @[scoped simp] theorem coe_tXinv : (tXinv κ : RatFunc κ) = (RatFunc.X : RatFunc κ)⁻¹ := rfl
-
-theorem eq_aeval_tXinv (y : ↥(chartRing κ ({(RatFunc.X : RatFunc κ)⁻¹} : Set (RatFunc κ)))) :
-    ∃ f : κ[X], y = Polynomial.aeval (tXinv κ) f := by
-  obtain ⟨f, hf⟩ := (mem_chartRing_Xinv_iff κ y).mp y.2
-  refine ⟨f, Subtype.ext ?_⟩
-  rw [← hf]
-  exact Polynomial.aeval_algHom_apply
-    ((chartRing κ ({(RatFunc.X : RatFunc κ)⁻¹} : Set (RatFunc κ))).val) (tXinv κ) f
 
 end InvChart
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry"
@@ -1812,9 +1734,6 @@ theorem Θ_eq (z : κ ⊗[ℤ] A) :
   | add x y hx hy => simp only [map_add, hx, hy]
 
 def Θqinv : κ[X] →ₐ[κ] κ ⊗[ℤ] B := Polynomial.aeval ((1 : κ) ⊗ₜ[ℤ] e.symm Polynomial.X)
-
-theorem Θqinv_C (a : κ) : Θqinv p κ e (Polynomial.C a) = a ⊗ₜ[ℤ] (1 : B) := by
-  rw [Θqinv, Polynomial.aeval_C, Algebra.TensorProduct.algebraMap_apply, Algebra.algebraMap_self_apply]
 
 theorem Θqinv_ψq (b : B) : Θqinv p κ e (ψq p κ e b) = (1 : κ) ⊗ₜ[ℤ] b := by
 
@@ -1866,8 +1785,6 @@ theorem θP_tmul (a : κ) (b : A) : θP p κ π e (a ⊗ₜ[ℤ] b) = Polynomial
   show Θq p κ e (Algebra.TensorProduct.map (AlgHom.id ℤ κ) (πₐ π) (a ⊗ₜ[ℤ] b)) = _
   rw [Algebra.TensorProduct.map_tmul, AlgHom.id_apply, Θq_tmul]
   rfl
-
-theorem Θ_eq_aeval_θP (z : κ ⊗[ℤ] A) : Θ p κ π e t z = Polynomial.aeval t (θP p κ π e z) := Θ_eq p κ π e t z
 
 theorem ker_θP (hπ : Function.Surjective π) :
     RingHom.ker (θP p κ π e) = (RingHom.ker π).map (Algebra.TensorProduct.includeRight (R := ℤ) (A := κ) (B := A)) := by
@@ -2302,8 +2219,6 @@ private def _root_.BranchData.datum : GLUECI.GlueDatum ℤ F j κ (RatFunc.X : R
     (θFin_surjective p κ j 𝔭 e) (θInf_surjective p κ j 𝔭 e m hej hgen)
 
 p2m_export "BranchData" "datum"
-theorem datum_m : (datum p κ j 𝔭 e m hm hej hgen).m = m := rfl
-
 theorem comap_comm_map_includeRight {A : Type} [CommRing A] (I : Ideal A) :
     (I.map (Algebra.TensorProduct.includeRight (R := ℤ) (A := κ) (B := A))).comap
         (Algebra.TensorProduct.comm ℤ A κ).toRingHom =
@@ -2368,15 +2283,6 @@ theorem tmul_mem_ker_θFin_iff (a : ↥(chartAlgFin ℤ F j)) :
     map_eq_zero_iff _ (hinj_X κ), Polynomial.map_eq_zero_iff (algebraMap (ZMod p) κ).injective,
     map_eq_zero_iff _ e.injective, Ideal.Quotient.eq_zero_iff_mem]
 
-theorem tmul_mem_ker_θInf_iff (a' : ↥(chartAlgInf ℤ F j)) :
-    a' ⊗ₜ[ℤ] (1 : κ) ∈ RingHom.ker (datum p κ j 𝔭 e m hm hej hgen).θInf ↔ a' ∈ RingHom.ker (ρ₀' p j 𝔭 e m hej) := by
-  rw [RingHom.mem_ker, RingHom.mem_ker]
-  show GLUECI.θI (θInf p κ j 𝔭 e m hej hgen) (a' ⊗ₜ[ℤ] (1 : κ)) = 0 ↔ ρ₀' p j 𝔭 e m hej a' = 0
-  rw [← RingHom.mem_ker (f := ρ₀' p j 𝔭 e m hej)]
-  rw [GLUECI.θI_tmul, ← ZeroMemClass.coe_eq_zero, coe_θInf_tmul,
-    map_eq_zero_iff _ (aeval_Xinv_injective κ), Polynomial.map_eq_zero_iff (algebraMap (ZMod p) κ).injective,
-    map_eq_zero_iff _ (e' p j 𝔭 e m hej hgen).injective, Ideal.Quotient.eq_zero_iff_mem]
-
 theorem mem_ker_ρ₀'_iff_mem_nonunits (W : ValuationSubring F)
     (h𝔭 : ∀ a : ↥(chartAlgFin ℤ F j), a ∈ 𝔭 ↔ ((a : F) ∈ W.nonunits))
     (hjW : j ∈ W) (hjW' : j⁻¹ ∈ W) (a' : ↥(chartAlgInf ℤ F j)) :
@@ -2429,11 +2335,6 @@ theorem ker_θpoly :
   erw [hk]
   try exact comap_comm_map_includeRight κ 𝔭
 
-theorem coe_datum_θFin (z : ↥(chartAlgFin ℤ F j) ⊗[ℤ] κ) :
-    ((datum p κ j 𝔭 e m hm hej hgen).θFin z : RatFunc κ) = Polynomial.aeval (RatFunc.X : RatFunc κ) (θpoly p κ j 𝔭 e z) := by
-  show ((θFin p κ j 𝔭 e ((Algebra.TensorProduct.comm ℤ ↥(chartAlgFin ℤ F j) κ) z)) : RatFunc κ) = _
-  exact (Θ_eq_aeval_θP p κ (Ideal.Quotient.mk 𝔭) e (RatFunc.X : RatFunc κ) _)
-
 end BranchData
 p2m_reactivate "P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.GLUECI P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry.Spec P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.AlgebraicGeometry P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.TensorAdapt P2MW.S_ModularCurve_DRModel_exists_curveModel_ratFunc_closedImmersion_pair_pFibre_and_range_sectionFibre_subset_of_residue_generators.BranchData"
 
@@ -2444,29 +2345,9 @@ noncomputable section
 
 namespace C1Glue
 
-theorem sup_sup_span_eq_top {A B : Type} [CommRing A] [CommRing B] (f : A →+* B)
-    (J₀ J₁ : Ideal A) (I₀ I₁ : Ideal B) (h₀ : J₀.map f ≤ I₀) (h₁ : J₁.map f ≤ I₁)
-    (s a₀ a₁ c : A) (ha₀ : a₀ ∈ J₀) (ha₁ : a₁ ∈ J₁) (hrel : a₀ + a₁ + c * s = 1) :
-    I₀ ⊔ I₁ ⊔ Ideal.span {f s} = ⊤ := by
-  rw [Ideal.eq_top_iff_one]
-  have : f a₀ + f a₁ + f c * f s = 1 := by rw [← map_mul, ← map_add, ← map_add, hrel, map_one]
-  rw [← this]
-  refine Ideal.add_mem _ (Ideal.add_mem _ ?_ ?_) ?_
-  · exact Ideal.mem_sup_left (Ideal.mem_sup_left (h₀ (Ideal.mem_map_of_mem f ha₀)))
-  · exact Ideal.mem_sup_left (Ideal.mem_sup_right (h₁ (Ideal.mem_map_of_mem f ha₁)))
-  · exact Ideal.mem_sup_right (Ideal.mul_mem_left _ _ (Ideal.subset_span rfl))
-
 section Sec
 
 variable {A : Type} [CommRing A] (κ : Type) [Field κ] (p : ℕ) [CharP κ p]
-
-def secCharZ (ψ : A →+* ℤ) : A ⊗[ℤ] κ →ₐ[ℤ] κ :=
-  Algebra.TensorProduct.lift ((Algebra.ofId ℤ κ).comp { ψ with commutes' := fun n => by simp })
-    (AlgHom.id ℤ κ) (fun _ _ => Commute.all _ _)
-
-theorem secCharZ_tmul (ψ : A →+* ℤ) (a : A) (c : κ) : secCharZ κ ψ (a ⊗ₜ[ℤ] c) = (ψ a : κ) * c := by
-  rw [secCharZ, Algebra.TensorProduct.lift_tmul]
-  simp
 
 variable {χT : Type} [FunLike χT (A ⊗[ℤ] κ) κ] [RingHomClass χT (A ⊗[ℤ] κ) κ]
 
@@ -2775,17 +2656,6 @@ theorem not_le_of_mem_minimalPrimes {A : Type*} [CommRing A] {I 𝔭 𝔭' : Ide
     (h : 𝔭 ∈ I.minimalPrimes) (h' : 𝔭' ∈ I.minimalPrimes) (hne : 𝔭 ≠ 𝔭') : ¬ 𝔭' ≤ 𝔭 :=
   fun hle => hne (le_antisymm (h.2 h'.1 hle) hle)
 
-theorem ne_of_ncard_minimalPrimes {A : Type*} [CommRing A] {I I₁ I₂ : Ideal A}
-    (hmin : ∀ 𝔭 : Ideal A, 𝔭 ∈ I.minimalPrimes → 𝔭 = I₁ ∨ 𝔭 = I₂) (hcard : I.minimalPrimes.ncard = 2) : I₁ ≠ I₂ := by
-  intro heq
-  have hsub : I.minimalPrimes ⊆ {I₁} := fun 𝔭 h𝔭 => by
-    rcases hmin 𝔭 h𝔭 with rfl | rfl
-    · rfl
-    · exact heq.symm
-  have := Set.ncard_le_ncard hsub (Set.finite_singleton _)
-  rw [hcard, Set.ncard_singleton] at this
-  omega
-
 theorem exists_pair_of_ncard_eq_two {α : Type*} {s : Set α} {P Q : α → Prop} (hcard : s.ncard = 2)
     (hmem : ∀ x ∈ s, P x ∨ Q x) (hP : ∀ x y, P x → P y → x = y) (hQ : ∀ x y, Q x → Q y → x = y) :
     ∃ x y, x ∈ s ∧ y ∈ s ∧ x ≠ y ∧ P x ∧ Q y := by
@@ -2799,29 +2669,6 @@ theorem exists_pair_of_ncard_eq_two {α : Type*} {s : Set α} {P Q : α → Prop
   · exact absurd (hQ a b hQa hQb) hab
 
 variable {X : Scheme.{u}}
-
-theorem transport_singleton {Y Y' : Scheme.{u}} (f : Y ⟶ X) (g : Y' ⟶ X) [IsClosedImmersion f]
-    [IsClosedImmersion g] (hfg : Set.range f.base = Set.range g.base) (L : Set X)
-    (h : ∃ y : closedPoints Y', L ∩ Set.range g.base = {g.base y.1}) :
-    ∃ x : closedPoints Y, L ∩ Set.range f.base = {f.base x.1} := by
-  obtain ⟨⟨y, hy⟩, hL⟩ := h
-  have hmem : g.base y ∈ Set.range f.base := by
-    rw [hfg]; exact ⟨y, rfl⟩
-  obtain ⟨x, hx⟩ := hmem
-  have hclosed_pt : IsClosed ({g.base y} : Set X) := by
-    rw [← Set.image_singleton]
-    exact g.isClosedEmbedding.isClosedMap _ ((mem_closedPoints_iff).mp hy)
-  have hxclosed : IsClosed ({x} : Set Y) := by
-    have : ({x} : Set Y) = f.base ⁻¹' {g.base y} := by
-      ext z
-      simp only [Set.mem_singleton_iff, Set.mem_preimage]
-      constructor
-      · rintro rfl; exact hx
-      · intro hz; exact f.isClosedEmbedding.injective (hz.trans hx.symm)
-    rw [this]
-    exact hclosed_pt.preimage f.continuous
-  refine ⟨⟨x, (mem_closedPoints_iff).mpr hxclosed⟩, ?_⟩
-  rw [hfg, hL, hx]
 
 theorem range_iso_hom_comp {Y Y' : Scheme.{u}} (e : Y' ≅ Y) (c : Y ⟶ X) :
     Set.range (e.hom ≫ c).base = Set.range c.base := by
@@ -3017,14 +2864,6 @@ theorem Cert.exists_mem_inf_not_mem_zero : ∃ x : ↥(pullback (DRModel.toBase 
   have hle : 𝒞.Dzero.IFin ≤ 𝒞.Dinf.IFin := GLUECI.IFin_le_of_genFin_mem_range 𝒞.Dinf 𝒞.Dzero h
   obtain ⟨a, ha₁, ha₀⟩ := SetLike.not_le_iff_exists.mp hnle
   exact ha₀ ((𝒞.hA₀ a).mp (hle ((𝒞.hA₁ a).mpr ha₁)))
-
-theorem Cert.exists_mem_zero_not_mem_inf : ∃ x : ↥(pullback (DRModel.toBase p) (Spec.map (CommRingCat.ofHom (algebraMap ℤ κ)))),
-    x ∈ Set.range (GLUECI.es 𝒞.Dzero).base ∧ x ∉ Set.range (GLUECI.es 𝒞.Dinf).base := by
-  have hnle : ¬ 𝒞.𝔭₀ ≤ 𝒞.𝔭₁ := not_le_of_mem_minimalPrimes 𝒞.h𝔭₁min 𝒞.h𝔭₀min 𝒞.hne𝔭.symm
-  refine ⟨(GLUECI.gFin 𝒞.Dzero).base (GLUECI.genFin 𝒞.Dzero), GLUECI.gFin_genFin_mem_range_es 𝒞.Dzero, fun h => ?_⟩
-  have hle : 𝒞.Dinf.IFin ≤ 𝒞.Dzero.IFin := GLUECI.IFin_le_of_genFin_mem_range 𝒞.Dzero 𝒞.Dinf h
-  obtain ⟨a, ha₀, ha₁⟩ := SetLike.not_le_iff_exists.mp hnle
-  exact ha₁ ((𝒞.hA₁ a).mp (hle ((𝒞.hA₀ a).mpr ha₀)))
 
 theorem Cert.range_ne : Set.range (GLUECI.es 𝒞.Dinf).base ≠ Set.range (GLUECI.es 𝒞.Dzero).base := by
   intro h

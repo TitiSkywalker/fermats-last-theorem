@@ -60,9 +60,6 @@ theorem smul_set_eq_preimage {c : v.adicCompletion K} (hc : c ≠ 0) (T : Set (v
 theorem modulus_eq_nnnorm (x : v.adicCompletion K) : modulus x = ‖x‖₊ :=
   LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm K v x
 
-theorem modulus_units_ne_zero (u : (v.adicCompletion K)ˣ) : modulus (u : v.adicCompletion K) ≠ 0 :=
-  modulus_ne_zero u.ne_zero
-
 section MulMeasure
 
 variable [MeasurableSpace (v.adicCompletion K)]

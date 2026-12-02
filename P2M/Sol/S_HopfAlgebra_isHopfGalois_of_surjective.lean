@@ -57,10 +57,6 @@ theorem T_repr (φ : Module.Dual R B) {a : A} {ι : Type*} (𝓡 : Coalgebra.Rep
   rw [T_apply, coaction_repr π 𝓡, map_sum]
   simp
 
-theorem T_mul_of_mem (φ : Module.Dual R B) {s : A} (hs : s ∈ hopfKer π) (a : A) :
-    T π φ (s * a) = s * T π φ a := by
-  rw [T_apply, T_apply, map_mul, coaction_eq_of_mem π hs, G_includeLeft_mul]
-
 theorem T_mem_hopfKer (φ : Module.Dual R B)
     (hφ : ∀ b : B, (TensorProduct.rid R B) (φ.lTensor B (Coalgebra.comul b)) = φ b • (1 : B)) (a : A) :
     T π φ a ∈ hopfKer π := by

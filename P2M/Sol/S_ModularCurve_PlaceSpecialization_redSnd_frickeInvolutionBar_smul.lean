@@ -24,28 +24,5 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 q}
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 q}
 
-theorem redFst_frickeInvolutionBar_smul' (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) :
-    P.redFst (frickeInvolutionBar (1 * q) • W) = P.redSnd W := by
-  show P.sp _ = P.sp _
-  rw [ModularCurve.restrictAlong_heckeAlphaBar_frickeInvolutionBar_smul]
-
-theorem redSnd_frickeInvolutionBar_smul' (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) :
-    P.redSnd (frickeInvolutionBar (1 * q) • W) = P.redFst W := by
-  show P.sp _ = P.sp _
-  rw [ModularCurve.restrictAlong_heckeBetaBar_frickeInvolutionBar_smul]
-
 end ModularCurve.PlaceSpecialization
 
-open _root_.ModularCurve.PlaceSpecialization _root_.P2MW.S_ModularCurve_PlaceSpecialization_redSnd_frickeInvolutionBar_smul.ModularCurve.PlaceSpecialization in
-theorem solution
-    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type*} [Field k] [CharP k q] {red : A →+* k}
-    {data : ModularPolynomialData q} {hKr : KroneckerCongruence q data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 q}
-    {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 q}
-    (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) :
-    P.redSnd (frickeInvolutionBar (1 * q) • W) = P.redFst W := by
-  exact redSnd_frickeInvolutionBar_smul' P W

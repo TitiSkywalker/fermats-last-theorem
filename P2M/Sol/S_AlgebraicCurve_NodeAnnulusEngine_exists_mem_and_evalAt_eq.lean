@@ -37,37 +37,6 @@ theorem vsub_ne_zero_of_isUnit {F : Type*} [Field F] (O : ValuationSubring F) {f
   rw [h0] at hu
   exact not_isUnit_zero hu
 
-theorem vsub_not_isUnit_algebraMap {L F : Type*} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
-    (O : ValuationSubring F) (hO : ∀ c : L, algebraMap L F c ∈ O ↔ c ∈ A) (a : ↥A)
-    (ha : a ∈ maximalIdeal ↥A) : ¬ IsUnit (⟨algebraMap L F (a : L), (hO a).mpr a.2⟩ : O) := by
-  intro hu
-  have hi := vsub_inv_mem O _ hu
-  rw [← map_inv₀, hO] at hi
-  apply (IsLocalRing.mem_maximalIdeal _).mp ha
-  rcases eq_or_ne a 0 with rfl | ha0
-  · exfalso
-    have : (⟨algebraMap L F ((0 : ↥A) : L), (hO _).mpr (0 : ↥A).2⟩ : O) = 0 := Subtype.ext (by simp)
-    rw [this] at hu
-    exact not_isUnit_zero hu
-  have ha0' : (a : L) ≠ 0 := fun h => ha0 (Subtype.ext h)
-  exact isUnit_iff_exists_inv.mpr ⟨⟨(a : L)⁻¹, hi⟩, Subtype.ext (mul_inv_cancel₀ ha0')⟩
-
-theorem isUnit_transfer {L : Type*} [Field L] (A : ValuationSubring L) {a b : L} (hab : a = b) (ha : a ∈ A)
-    (hu : IsUnit (⟨a, ha⟩ : ↥A)) : ∃ h : b ∈ A, IsUnit (⟨b, h⟩ : ↥A) := by
-  subst hab
-  exact ⟨ha, hu⟩
-
-theorem vsub_zpow_mem_of_isUnit {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf : f ∈ O)
-    (hu : IsUnit (⟨f, hf⟩ : O)) (n : ℤ) : f ^ n ∈ O := by
-  rcases n with m | m
-  · rw [Int.ofNat_eq_natCast, zpow_natCast]
-    exact pow_mem hf m
-  · rw [zpow_negSucc]
-    refine vsub_inv_mem _ (pow_mem hf _) ?_
-    have : (⟨f ^ (m + 1), pow_mem hf (m + 1)⟩ : O) = ⟨f, hf⟩ ^ (m + 1) := Subtype.ext (by simp)
-    rw [this]
-    exact hu.pow _
-
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 
 theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
@@ -94,12 +63,6 @@ theorem isUnit_iff_ord_eq_zero {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : 
     have hlog : WithZero.log (v.adicValuation f) = 0 := by omega
     rw [← WithZero.exp_log hne, hlog, WithZero.exp_zero]
 
-theorem one_le_ord_of_not_isUnit {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0)
-    (hu : ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring)) : 1 ≤ v.ord f := by
-  have h0 := ord_nonneg_of_mem v hf
-  have h1 : v.ord f ≠ 0 := fun h => hu ((isUnit_iff_ord_eq_zero v hf hf0).mpr h)
-  omega
-
 theorem evalAt_eq_zero_iff_not_isUnit (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) :
     v.evalAt f = 0 ↔ ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
   rw [← residue_ne_zero_iff_isUnit, not_not, ← v.algebraMap_evalAt hv hf,
@@ -114,16 +77,6 @@ theorem evalAt_eq_zero_of_ord_ne_zero (hv : v.IsRational) {f : F} (hf : f ∈ v.
   rcases eq_or_ne f 0 with rfl | hf0
   · exact evalAt_zero' v
   exact (evalAt_eq_zero_iff_not_isUnit v hv hf).mpr fun hu => h ((isUnit_iff_ord_eq_zero v hf hf0).mp hu)
-
-theorem ord_eq_zero_of_evalAt_ne_zero (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (h : v.evalAt f ≠ 0) : v.ord f = 0 := by
-  by_contra h'
-  exact h (evalAt_eq_zero_of_ord_ne_zero v hv hf h')
-
-theorem isUnit_of_evalAt_ne_zero (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (h : v.evalAt f ≠ 0) : IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
-  by_contra h'
-  exact h ((evalAt_eq_zero_iff_not_isUnit v hv hf).mpr h')
 
 theorem evalAt_add_of_mem (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring)
     (hg : g ∈ v.toValuationSubring) : v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
@@ -142,43 +95,6 @@ theorem evalAt_sub_of_mem (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuatio
     (hg : g ∈ v.toValuationSubring) : v.evalAt (f - g) = v.evalAt f - v.evalAt g := by
   rw [sub_eq_add_neg, evalAt_add_of_mem v hv hf (neg_mem hg), evalAt_neg_of_mem v hv hg, ← sub_eq_add_neg]
 
-theorem evalAt_pow_of_mem (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (n : ℕ) :
-    v.evalAt (f ^ n) = v.evalAt f ^ n := by
-  induction n with
-  | zero => simp [Place.evalAt_one]
-  | succ n ih => rw [pow_succ, v.evalAt_mul_of_mem hv (pow_mem hf n) hf, ih, pow_succ]
-
-theorem evalAt_inv_of_isUnit (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) : v.evalAt f⁻¹ = (v.evalAt f)⁻¹ := by
-  have hf0 := vsub_ne_zero_of_isUnit _ hf hu
-  have hi := vsub_inv_mem v.toValuationSubring hf hu
-  symm
-  apply inv_eq_of_mul_eq_one_right
-  rw [← v.evalAt_mul_of_mem hv hf hi, mul_inv_cancel₀ hf0, Place.evalAt_one]
-
-theorem isUnit_pow_mk {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) (n : ℕ) :
-    IsUnit (⟨f ^ n, pow_mem hf n⟩ : v.toValuationSubring) := by
-  have : (⟨f ^ n, pow_mem hf n⟩ : v.toValuationSubring) = ⟨f, hf⟩ ^ n := Subtype.ext (by simp)
-  rw [this]
-  exact hu.pow n
-
-theorem zpow_mem_of_isUnit {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) (n : ℤ) : f ^ n ∈ v.toValuationSubring := by
-  rcases n with m | m
-  · rw [Int.ofNat_eq_natCast, zpow_natCast]
-    exact pow_mem hf m
-  · rw [zpow_negSucc]
-    exact vsub_inv_mem _ _ (isUnit_pow_mk v hf hu (m + 1))
-
-theorem evalAt_zpow_of_isUnit (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) (n : ℤ) :
-    v.evalAt (f ^ n) = v.evalAt f ^ n := by
-  rcases n with m | m
-  · rw [Int.ofNat_eq_natCast, zpow_natCast, zpow_natCast, evalAt_pow_of_mem v hv hf]
-  · rw [zpow_negSucc, zpow_negSucc, ← evalAt_pow_of_mem v hv hf,
-      evalAt_inv_of_isUnit v hv (pow_mem hf _) (isUnit_pow_mk v hf hu (m + 1))]
-
 theorem ord_algebraMap (c : K) : v.ord (algebraMap K F c) = 0 := by
   rcases eq_or_ne c 0 with rfl | hc
   · simp
@@ -187,13 +103,6 @@ theorem ord_algebraMap (c : K) : v.ord (algebraMap K F c) = 0 := by
   refine vsub_isUnit_of_inv_mem _ _ hc' ?_
   rw [← map_inv₀]
   exact v.algebraMap_mem' c⁻¹
-
-theorem isUnit_algebraMap_mk {c : K} (hc : c ≠ 0) :
-    IsUnit (⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring) :=
-  (isUnit_iff_ord_eq_zero v _ ((map_ne_zero _).mpr hc)).mpr (ord_algebraMap v c)
-
-theorem ord_smul_const {c : K} (hc : c ≠ 0) {f : F} (hf : f ≠ 0) : v.ord (c • f) = v.ord f := by
-  rw [Algebra.smul_def, v.ord_mul ((map_ne_zero _).mpr hc) hf, ord_algebraMap v, zero_add]
 
 end PlaceHelpers
 
@@ -208,20 +117,6 @@ theorem chart_isUnit_of_residue_ne_zero {f : Cc.integers} (hf : Cc.residue f ≠
   have hmem : f ∈ maximalIdeal Cc.integers := (IsLocalRing.mem_maximalIdeal f).mpr h
   rw [← Cc.ker_residue] at hmem
   exact hmem
-
-theorem chart_residue_ne_zero_of_isUnit {f : Cc.integers} (hf : IsUnit f) : Cc.residue f ≠ 0 := by
-  intro h0
-  have hmem : f ∈ RingHom.ker Cc.residue := h0
-  rw [Cc.ker_residue] at hmem
-  exact (IsLocalRing.mem_maximalIdeal f).mp hmem hf
-
-theorem chart_residue_eq_zero_iff {f : Cc.integers} : Cc.residue f = 0 ↔ ¬ IsUnit f :=
-  ⟨fun h hu => chart_residue_ne_zero_of_isUnit Cc hu h,
-   fun h => by_contra fun h' => h (chart_isUnit_of_residue_ne_zero Cc h')⟩
-
-theorem chart_residue_add {f g : F} (hf : f ∈ Cc.integers) (hg : g ∈ Cc.integers) :
-    Cc.residue ⟨f + g, add_mem hf hg⟩ = Cc.residue ⟨f, hf⟩ + Cc.residue ⟨g, hg⟩ := by
-  rw [← map_add]; rfl
 
 theorem chart_residue_mul {f g : F} (hf : f ∈ Cc.integers) (hg : g ∈ Cc.integers) :
     Cc.residue ⟨f * g, mul_mem hf hg⟩ = Cc.residue ⟨f, hf⟩ * Cc.residue ⟨g, hg⟩ := by
@@ -242,12 +137,6 @@ theorem chart_residue_const (a : ↥A) :
       algebraMap (ResidueField A) Fbar (IsLocalRing.residue A a) :=
   Cc.residue_algebraMap a
 
-theorem chart_residue_smul_eq_zero_of_mem_maximalIdeal {f : F} (hf : f ∈ Cc.integers) (a : ↥A)
-    (ha : a ∈ maximalIdeal ↥A) (h : (a : L) • f ∈ Cc.integers) : Cc.residue ⟨(a : L) • f, h⟩ = 0 := by
-  have : (⟨(a : L) • f, h⟩ : Cc.integers) = ⟨algebraMap L F (a : L), chart_algebraMap_mem Cc a⟩ * ⟨f, hf⟩ :=
-    Subtype.ext (Algebra.smul_def (a : L) f)
-  rw [this, map_mul, chart_residue_const, (IsLocalRing.residue_eq_zero_iff a).mpr ha, map_zero, zero_mul]
-
 theorem chart_inv_mem {f : F} (hf : f ∈ Cc.integers) (hu : IsUnit (⟨f, hf⟩ : Cc.integers)) :
     f⁻¹ ∈ Cc.integers := vsub_inv_mem _ hf hu
 
@@ -258,29 +147,6 @@ theorem chart_residue_inv {f : F} (hf : f ∈ Cc.integers) (hu : IsUnit (⟨f, h
   rw [← chart_residue_mul, ← chart_residue_one Cc]
   congr 1
   exact Subtype.ext (mul_inv_cancel₀ hf0)
-
-theorem chart_smul_const_ne_zero {f : F} {c : L} (hc : c • f ∈ Cc.integers)
-    (h : Cc.residue ⟨c • f, hc⟩ ≠ 0) : c ≠ 0 := by
-  rintro rfl
-  apply h
-  have : (⟨(0 : L) • f, hc⟩ : Cc.integers) = 0 := Subtype.ext (by simp)
-  rw [this, map_zero]
-
-theorem chart_zpow_mem {f : F} (hf : f ∈ Cc.integers) (hu : IsUnit (⟨f, hf⟩ : Cc.integers)) (n : ℤ) :
-    f ^ n ∈ Cc.integers := vsub_zpow_mem_of_isUnit _ hf hu n
-
-theorem chart_residue_zpow {f : F} (hf : f ∈ Cc.integers) (hu : IsUnit (⟨f, hf⟩ : Cc.integers)) (n : ℤ) :
-    Cc.residue ⟨f ^ n, chart_zpow_mem Cc hf hu n⟩ = (Cc.residue ⟨f, hf⟩) ^ n := by
-  rcases n with m | m
-  · have : (⟨f ^ (Int.ofNat m), chart_zpow_mem Cc hf hu _⟩ : Cc.integers) = ⟨f ^ m, pow_mem hf m⟩ :=
-      Subtype.ext (by simp)
-    rw [this, chart_residue_pow, Int.ofNat_eq_natCast, zpow_natCast]
-  · have hpu : IsUnit (⟨f ^ (m + 1), pow_mem hf (m + 1)⟩ : Cc.integers) := by
-      have : (⟨f ^ (m + 1), pow_mem hf (m + 1)⟩ : Cc.integers) = ⟨f, hf⟩ ^ (m + 1) := Subtype.ext (by simp)
-      rw [this]; exact hu.pow _
-    have : (⟨f ^ (Int.negSucc m), chart_zpow_mem Cc hf hu _⟩ : Cc.integers) =
-        ⟨(f ^ (m + 1))⁻¹, chart_inv_mem Cc _ hpu⟩ := Subtype.ext (by simp [zpow_negSucc])
-    rw [this, chart_residue_inv Cc (pow_mem hf _) hpu, chart_residue_pow, zpow_negSucc]
 
 end ChartHelpers
 
@@ -354,38 +220,6 @@ theorem memR₂ (f : ↥𝒩₀) : (f : F) ∈ R₂.integers := ((H.h𝒩 f).1 (
 theorem memP (f : ↥𝒩₀) {P : Place L F} (hP : P ∈ S) : (f : F) ∈ P.toValuationSubring :=
   ((H.hS P).1 hP).1 f f.2
 
-theorem isUnit_R₁_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) : IsUnit (⟨(g : F), memR₁ H g⟩ : R₁.integers) := by
-  obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
-  exact isUnit_iff_exists_inv.mpr ⟨⟨(w : F), memR₁ H w⟩, Subtype.ext (by
-    have h' := congrArg Subtype.val hw
-    simpa using h')⟩
-
-theorem isUnit_R₂_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) : IsUnit (⟨(g : F), memR₂ H g⟩ : R₂.integers) := by
-  obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
-  exact isUnit_iff_exists_inv.mpr ⟨⟨(w : F), memR₂ H w⟩, Subtype.ext (by
-    have h' := congrArg Subtype.val hw
-    simpa using h')⟩
-
-theorem not_isUnit_x : ¬ IsUnit x := fun h =>
-  chart_residue_ne_zero_of_isUnit R₁ (isUnit_R₁_of_isUnit H h) H.x_fst
-
-theorem not_isUnit_y : ¬ IsUnit y := fun h =>
-  chart_residue_ne_zero_of_isUnit R₂ (isUnit_R₂_of_isUnit H h) H.y_snd
-
-theorem isUnit_evalAt_of_isUnit {g : ↥𝒩₀} (hg : IsUnit g) {P : Place L F} (hP : P ∈ S) :
-    ∃ h : P.evalAt (g : F) ∈ A, IsUnit (⟨_, h⟩ : ↥A) := by
-  obtain ⟨w, hw⟩ := isUnit_iff_exists_inv.mp hg
-  have hgA := H.hval _ (H.h𝒩₀ g.2) P hP
-  have hwA := H.hval _ (H.h𝒩₀ w.2) P hP
-  refine ⟨hgA, isUnit_iff_exists_inv.mpr ⟨⟨_, hwA⟩, Subtype.ext ?_⟩⟩
-  show P.evalAt (g : F) * P.evalAt (w : F) = 1
-  rw [← P.evalAt_mul_of_mem (H.hrat P hP) (memP H g hP) (memP H w hP), ← Subring.coe_mul, hw]
-  simp [Place.evalAt_one]
-
-theorem evalAt_mem_maximalIdeal_of_not_isUnit {g : ↥𝒩₀} (hg : ¬ IsUnit g) {P : Place L F} (hP : P ∈ S) :
-    ∃ h : P.evalAt (g : F) ∈ A, (⟨_, h⟩ : ↥A) ∈ maximalIdeal ↥A :=
-  ((H.hS P).1 hP).2 g hg
-
 theorem coe_ϖN_pow (n : ℕ) :
     (((⟨algebraMap L F ϖL, hϖN⟩ : ↥𝒩₀) ^ n : ↥𝒩₀) : F) = algebraMap L F (ϖL ^ n) := by
   simp [map_pow]
@@ -394,25 +228,6 @@ theorem x_mul_y : (x : F) * (y : F) = algebraMap L F (ϖL ^ E₀) * (u : F) := b
   have h := congrArg (fun t : ↥𝒩₀ => (t : F)) H.hxy
   simp only [Subring.coe_mul] at h
   rw [h, coe_ϖN_pow H]
-
-theorem evalAt_x_mul_evalAt_y {P : Place L F} (hP : P ∈ S) :
-    P.evalAt (x : F) * P.evalAt (y : F) = ϖL ^ E₀ * P.evalAt (u : F) := by
-  have hr := H.hrat P hP
-  rw [← P.evalAt_mul_of_mem hr (memP H x hP) (memP H y hP), x_mul_y H,
-    P.evalAt_mul_of_mem hr (P.algebraMap_mem' _) (memP H u hP), Place.evalAt_algebraMap_eq]
-
-theorem evalAt_u_ne_zero {P : Place L F} (hP : P ∈ S) : P.evalAt (u : F) ≠ 0 := by
-  obtain ⟨huA, huU⟩ := isUnit_evalAt_of_isUnit H H.hu hP
-  intro h'
-  have : (⟨P.evalAt (u : F), huA⟩ : ↥A) = 0 := Subtype.ext h'
-  rw [this] at huU
-  exact not_isUnit_zero huU
-
-theorem evalAt_y_ne_zero {P : Place L F} (hP : P ∈ S) : P.evalAt (y : F) ≠ 0 := by
-  intro h0
-  have h := evalAt_x_mul_evalAt_y H hP
-  rw [h0, mul_zero] at h
-  exact mul_ne_zero (pow_ne_zero _ H.hϖ0) (evalAt_u_ne_zero H hP) h.symm
 
 theorem u_ne_zero : (u : F) ≠ 0 := fun h => by
   have : u = 0 := Subtype.ext h
@@ -441,25 +256,6 @@ theorem y_eq : (y : F) = algebraMap L F (ϖL ^ E₀) * (u : F) * (x : F)⁻¹ :=
   have hx := x_ne_zero H
   field_simp
   linear_combination h
-
-theorem admissible_evalAt_y {P : Place L F} (hP : P ∈ S) :
-    ∃ hA : P.evalAt (y : F) ∈ A, (⟨_, hA⟩ : ↥A) ∈ maximalIdeal ↥A ∧ P.evalAt (y : F) ≠ 0 ∧
-      ∃ m ∈ maximalIdeal ↥A, (ϖL ^ E₀ : L) = P.evalAt (y : F) * (m : L) := by
-  obtain ⟨hyA, hym⟩ := evalAt_mem_maximalIdeal_of_not_isUnit H (not_isUnit_y H) hP
-  refine ⟨hyA, hym, evalAt_y_ne_zero H hP, ?_⟩
-  obtain ⟨hxA, hxm⟩ := evalAt_mem_maximalIdeal_of_not_isUnit H (not_isUnit_x H) hP
-  obtain ⟨huA, huU⟩ := isUnit_evalAt_of_isUnit H H.hu hP
-  obtain ⟨w, hw⟩ := huU
-  refine ⟨⟨P.evalAt (x : F), hxA⟩ * ↑w⁻¹, Ideal.mul_mem_right _ _ hxm, ?_⟩
-  have h := evalAt_x_mul_evalAt_y H hP
-  have hwv : ((w⁻¹ : (↥A)ˣ) : ↥A) * (⟨P.evalAt (u : F), huA⟩ : ↥A) = 1 := by rw [← hw, Units.inv_mul]
-  have hwv' : (((w⁻¹ : (↥A)ˣ) : ↥A) : L) * P.evalAt (u : F) = 1 := by
-    have := congrArg Subtype.val hwv
-    simpa using this
-  rw [MulMemClass.coe_mul]
-  calc (ϖL ^ E₀ : L) = ϖL ^ E₀ * ((((w⁻¹ : (↥A)ˣ) : ↥A) : L) * P.evalAt (u : F)) := by rw [hwv', mul_one]
-    _ = (P.evalAt (x : F) * P.evalAt (y : F)) * (((w⁻¹ : (↥A)ˣ) : ↥A) : L) := by rw [h]; ring
-    _ = P.evalAt (y : F) * (P.evalAt (x : F) * (((w⁻¹ : (↥A)ˣ) : ↥A) : L)) := by ring
 
 theorem ysub_memR₁ (a : ↥A) : (y : F) - algebraMap L F (a : L) ∈ R₁.integers :=
   sub_mem (memR₁ H y) (chart_algebraMap_mem R₁ a)
@@ -758,64 +554,6 @@ theorem exists_evalAt_eq [IsAlgClosed L] {c : ↥A} (hc : Adm A ϖL E₀ c) : �
     refine finsum_mem_of_eqOn_zero fun P hP => ?_
     by_contra h
     exact hne P hP ((ord_ysub_ne_zero_iff H c hc.mem hP).mp h)
-  omega
-
-theorem eq_of_evalAt_eq [IsAlgClosed L] {P Q : Place L F} (hP : P ∈ S) (hQ : Q ∈ S)
-    (hPQ : P.evalAt (y : F) = Q.evalAt (y : F)) : P = Q := by
-  classical
-  obtain ⟨hA, hm, h0, cof⟩ := admissible_evalAt_y H hP
-  set c : ↥A := ⟨P.evalAt (y : F), hA⟩ with hc
-  have hadm : Adm A ϖL E₀ c := ⟨hm, h0, cof⟩
-  obtain ⟨hfin, hZ⟩ := Z_eq_one H hadm
-  by_contra hne
-  have hPord : P.ord ((y : F) - algebraMap L F (c : L)) ≠ 0 := (ord_ysub_ne_zero_iff H c hm hP).mpr rfl
-  have hQord : Q.ord ((y : F) - algebraMap L F (c : L)) ≠ 0 := (ord_ysub_ne_zero_iff H c hm hQ).mpr hPQ.symm
-  have hP1 : 1 ≤ P.ord ((y : F) - algebraMap L F (c : L)) := by
-    have := ord_ysub_nonneg H (c : L) hP; omega
-  have hQ1 : 1 ≤ Q.ord ((y : F) - algebraMap L F (c : L)) := by
-    have := ord_ysub_nonneg H (c : L) hQ; omega
-
-  have hsum : Z S y (c : L) = ∑ R ∈ hfin.toFinset, R.ord ((y : F) - algebraMap L F (c : L)) := by
-    unfold Z
-    rw [← finsum_mem_inter_support, finsum_mem_eq_finite_toFinset_sum]
-  have hPmem : P ∈ hfin.toFinset := by
-    rw [Set.Finite.mem_toFinset]; exact ⟨hP, hPord⟩
-  have hQmem : Q ∈ hfin.toFinset := by
-    rw [Set.Finite.mem_toFinset]; exact ⟨hQ, hQord⟩
-  have hsub : ({P, Q} : Finset (Place L F)) ⊆ hfin.toFinset := by
-    intro R hR
-    rw [Finset.mem_insert, Finset.mem_singleton] at hR
-    rcases hR with rfl | rfl
-    · exact hPmem
-    · exact hQmem
-  have hle : ∑ R ∈ ({P, Q} : Finset (Place L F)), R.ord ((y : F) - algebraMap L F (c : L)) ≤
-      ∑ R ∈ hfin.toFinset, R.ord ((y : F) - algebraMap L F (c : L)) :=
-    Finset.sum_le_sum_of_subset_of_nonneg hsub fun R hR _ => by
-      rw [Set.Finite.mem_toFinset] at hR
-      exact ord_ysub_nonneg H (c : L) hR.1
-  rw [Finset.sum_pair hne] at hle
-  omega
-
-theorem ord_sub_evalAt [IsAlgClosed L] {P : Place L F} (hP : P ∈ S) :
-    P.ord ((y : F) - algebraMap L F (P.evalAt (y : F))) = 1 := by
-  obtain ⟨hA, hm, h0, cof⟩ := admissible_evalAt_y H hP
-  set c : ↥A := ⟨P.evalAt (y : F), hA⟩ with hc
-  have hadm : Adm A ϖL E₀ c := ⟨hm, h0, cof⟩
-  obtain ⟨hfin, hZ⟩ := Z_eq_one H hadm
-  have hPord : P.ord ((y : F) - algebraMap L F (c : L)) ≠ 0 := (ord_ysub_ne_zero_iff H c hm hP).mpr rfl
-  have hP1 : 1 ≤ P.ord ((y : F) - algebraMap L F (c : L)) := by
-    have := ord_ysub_nonneg H (c : L) hP; omega
-  have hsum : Z S y (c : L) = ∑ R ∈ hfin.toFinset, R.ord ((y : F) - algebraMap L F (c : L)) := by
-    unfold Z
-    rw [← finsum_mem_inter_support, finsum_mem_eq_finite_toFinset_sum]
-  have hPmem : P ∈ hfin.toFinset := by
-    rw [Set.Finite.mem_toFinset]; exact ⟨hP, hPord⟩
-  have hle : P.ord ((y : F) - algebraMap L F (c : L)) ≤
-      ∑ R ∈ hfin.toFinset, R.ord ((y : F) - algebraMap L F (c : L)) :=
-    Finset.single_le_sum (fun R hR => by
-      rw [Set.Finite.mem_toFinset] at hR
-      exact ord_ysub_nonneg H (c : L) hR.1) hPmem
-  show P.ord ((y : F) - algebraMap L F (c : L)) = 1
   omega
 
 end Frame

@@ -107,64 +107,6 @@ theorem T4aAsm.isRegularAt_of_hasSimpleResidue_zero
   rw [this]
   exact g.2
 
-theorem T4aAsm.exists_ringHom_apply_eq_zero_iff_valuation_lt_one
-    (p : ℕ) [Fact p.Prime] (Pl : ValuationSubring (AlgebraicClosure ℚ))
-    [CharP (IsLocalRing.ResidueField ↥Pl) p]
-    (K : Type*) [Field K] [IsAlgClosed K] [Algebra (ZMod p) K] :
-    ∃ ψ : IsLocalRing.ResidueField ↥Pl →+* K, ∀ y : ↥Pl, ψ (IsLocalRing.residue ↥Pl y) = 0 ↔ Pl.valuation (y : AlgebraicClosure ℚ) < 1 := by
-  classical
-  letI : Algebra (ZMod p) (IsLocalRing.ResidueField ↥Pl) := ZMod.algebra _ p
-  haveI : CharP K p := charP_of_injective_algebraMap (algebraMap (ZMod p) K).injective p
-
-  haveI : Algebra.IsAlgebraic (ZMod p) (IsLocalRing.ResidueField ↥Pl) := by
-    refine ⟨fun z => ?_⟩
-    obtain ⟨y, rfl⟩ := IsLocalRing.residue_surjective z
-    have hZ : IsAlgebraic ℤ (y : AlgebraicClosure ℚ) :=
-      (IsFractionRing.isAlgebraic_iff ℤ ℚ (AlgebraicClosure ℚ)).mpr ((AlgebraicClosure.isAlgebraic ℚ).isAlgebraic _)
-    obtain ⟨g, hg0, hgy⟩ := hZ
-
-    have hprim : g.primPart.IsPrimitive := g.isPrimitive_primPart
-    have hgy' : Polynomial.aeval (y : AlgebraicClosure ℚ) g.primPart = 0 := by
-      have h := hgy
-      rw [g.eq_C_content_mul_primPart, map_mul, Polynomial.aeval_C] at h
-      have hc : (algebraMap ℤ (AlgebraicClosure ℚ)) g.content ≠ 0 := by
-        rw [map_ne_zero_iff _ (algebraMap ℤ (AlgebraicClosure ℚ)).injective_int]
-        exact fun h0 => hg0 (Polynomial.content_eq_zero_iff.mp h0)
-      exact (mul_eq_zero.mp h).resolve_left hc
-
-    have hgyPl : Polynomial.aeval y g.primPart = 0 := by
-      have h := Polynomial.aeval_algHom_apply Pl.subtype.toIntAlgHom y g.primPart
-      have h2 : Pl.subtype (Polynomial.aeval y g.primPart) = 0 := by
-        refine Eq.trans ?_ hgy'
-        exact h.symm
-      exact Subtype.ext h2
-
-    refine ⟨g.primPart.map (Int.castRingHom (ZMod p)), ?_, ?_⟩
-    · intro h0
-      apply (Fact.out : p.Prime).one_lt.ne'
-      have hdvd : Polynomial.C (p : ℤ) ∣ g.primPart := by
-        rw [Polynomial.C_dvd_iff_dvd_coeff]
-        intro n
-        have := congrArg (fun q => Polynomial.coeff q n) h0
-        simp only [Polynomial.coeff_map, Polynomial.coeff_zero, eq_intCast] at this
-        exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp this
-      have hu := hprim (p : ℤ) hdvd
-      rcases Int.isUnit_iff.mp hu with h1 | h1 <;> omega
-    · have h1 : Polynomial.aeval (IsLocalRing.residue ↥Pl y) (g.primPart.map (Int.castRingHom (ZMod p))) =
-          Polynomial.aeval (IsLocalRing.residue ↥Pl y) g.primPart := by
-        rw [Polynomial.aeval_def, Polynomial.eval₂_map, Polynomial.aeval_def]
-        congr 1
-        exact RingHom.ext_int _ _
-      rw [h1]
-      have h3 := Polynomial.aeval_algHom_apply (IsLocalRing.residue ↥Pl).toIntAlgHom y g.primPart
-      rw [hgyPl, map_zero] at h3
-      exact h3
-  let ψ : IsLocalRing.ResidueField ↥Pl →ₐ[ZMod p] K := IsAlgClosed.lift
-  refine ⟨ψ.toRingHom, fun y => ?_⟩
-  change ψ (IsLocalRing.residue ↥Pl y) = 0 ↔ _
-  rw [map_eq_zero_iff ψ (by exact ψ.toRingHom.injective), IsLocalRing.residue_eq_zero_iff]
-  exact ValuationSubring.valuation_lt_one_iff Pl y
-
 theorem T4aAsm.dlog_mul {K F : Type*} [Field K] [Field F] [Algebra K F] {a b : F} (ha : a ≠ 0) (hb : b ≠ 0) :
     (a * b)⁻¹ • KaehlerDifferential.D K F (a * b) = a⁻¹ • KaehlerDifferential.D K F a + b⁻¹ • KaehlerDifferential.D K F b := by
   have h1 : (a * b)⁻¹ * a = b⁻¹ := by field_simp

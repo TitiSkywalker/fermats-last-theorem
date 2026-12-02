@@ -320,119 +320,6 @@ variable {L : Type*} [Field L] {A : ValuationSubring L}
   {F : Type*} [Field F] [Algebra L F]
   {Fb : Type*} [Field Fb] [Algebra (ResidueField A) Fb]
 
-theorem exists_normaliser {ι : Type*} (s : Finset ι) (c : ι → L) {i₀ : ι} (hi₀ : i₀ ∈ s) (hc₀ : c i₀ ≠ 0) :
-    ∃ j ∈ s, c j ≠ 0 ∧ ∀ i ∈ s, c i * (c j)⁻¹ ∈ A := by
-  classical
-  obtain ⟨j, hjs, hmax⟩ := s.exists_max_image (fun i => A.valuation (c i)) ⟨i₀, hi₀⟩
-  have hvj : A.valuation (c j) ≠ 0 := by
-    intro h0
-    have := hmax i₀ hi₀
-    rw [h0, le_zero_iff, Valuation.zero_iff] at this
-    exact hc₀ this
-  have hcj : c j ≠ 0 := fun h => hvj (by rw [h, Valuation.map_zero])
-  refine ⟨j, hjs, hcj, fun i hi => ?_⟩
-  rw [← ValuationSubring.valuation_le_one_iff, Valuation.map_mul, Valuation.map_inv]
-  calc A.valuation (c i) * (A.valuation (c j))⁻¹
-      ≤ A.valuation (c j) * (A.valuation (c j))⁻¹ := mul_le_mul_left (hmax i hi) _
-    _ = 1 := mul_inv_cancel₀ hvj
-
-theorem linearIndependent_of_residuePair (R₁ R₂ : RegularProlongation A F Fb)
-    {ι : Type*} (f : ι → F) (h₁ : ∀ i, f i ∈ R₁.integers) (h₂ : ∀ i, f i ∈ R₂.integers)
-    (hli : LinearIndependent (ResidueField A)
-      (fun i => (R₁.residue ⟨f i, h₁ i⟩, R₂.residue ⟨f i, h₂ i⟩))) :
-    LinearIndependent L f := by
-  classical
-  rw [linearIndependent_iff']
-  intro s c hsum
-  by_contra hne
-  push_neg at hne
-  obtain ⟨i₀, hi₀, hc₀⟩ := hne
-  obtain ⟨j, hjs, hcj, hA⟩ := exists_normaliser (A := A) s c hi₀ hc₀
-
-  let a : ι → A := fun i => if hi : i ∈ s then ⟨c i * (c j)⁻¹, hA i hi⟩ else 0
-  have ha : ∀ i ∈ s, ((a i : A) : L) = c i * (c j)⁻¹ := fun i hi => by simp [a, hi]
-  have haj : a j = 1 := by
-    apply Subtype.ext
-    rw [ha j hjs]
-    simp [mul_inv_cancel₀ hcj]
-
-  have hrel : ∑ i ∈ s, algebraMap L F ((a i : A) : L) * f i = 0 := by
-    have : ∑ i ∈ s, algebraMap L F ((a i : A) : L) * f i = (c j)⁻¹ • ∑ i ∈ s, c i • f i := by
-      rw [Finset.smul_sum]
-      refine Finset.sum_congr rfl fun i hi => ?_
-      rw [ha i hi, ← Algebra.smul_def, smul_smul, mul_comm]
-    rw [this, hsum, smul_zero]
-  have key : ∀ (R : RegularProlongation A F Fb) (hR : ∀ i, f i ∈ R.integers),
-      ∑ i ∈ s, (IsLocalRing.residue A (a i)) • R.residue ⟨f i, hR i⟩ = 0 := by
-    intro R hR
-    let x : ι → R.integers := fun i =>
-      ⟨algebraMap L F ((a i : A) : L) * f i, mul_mem ((R.algebraMap_mem_iff _).mpr (a i).2) (hR i)⟩
-    have hx0 : ∑ i ∈ s, x i = 0 := by
-      apply Subtype.ext
-      exact (map_sum R.integers.subtype x s).trans hrel
-    have := congrArg R.residue hx0
-    rw [map_sum, map_zero] at this
-    rw [← this]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    have hxi : x i = ⟨_, (R.algebraMap_mem_iff _).mpr (a i).2⟩ * ⟨f i, hR i⟩ := rfl
-    rw [hxi, map_mul, R.residue_algebraMap (a i), Algebra.smul_def]
-  have hpair : ∑ i ∈ s, (IsLocalRing.residue A (a i)) •
-      (R₁.residue ⟨f i, h₁ i⟩, R₂.residue ⟨f i, h₂ i⟩) = 0 := by
-    rw [Prod.ext_iff]
-    refine ⟨?_, ?_⟩
-    · rw [Prod.fst_sum, Prod.fst_zero, ← key R₁ h₁]
-      exact Finset.sum_congr rfl fun i _ => rfl
-    · rw [Prod.snd_sum, Prod.snd_zero, ← key R₂ h₂]
-      exact Finset.sum_congr rfl fun i _ => rfl
-  have h0 := (linearIndependent_iff'.mp hli) s (fun i => IsLocalRing.residue A (a i)) hpair j hjs
-  simp only [haj, map_one] at h0
-  exact one_ne_zero h0
-
-theorem finiteDimensional_span_pairSet (R₁ R₂ : RegularProlongation A F Fb)
-    (V : Submodule L F) [FiniteDimensional L V] :
-    FiniteDimensional (ResidueField A)
-      (Submodule.span (ResidueField A)
-        {p : Fb × Fb | ∃ (f : F) (hf₁ : f ∈ R₁.integers) (hf₂ : f ∈ R₂.integers),
-          f ∈ V ∧ p = (R₁.residue ⟨f, hf₁⟩, R₂.residue ⟨f, hf₂⟩)}) := by
-  classical
-  set S : Set (Fb × Fb) := {p : Fb × Fb | ∃ (f : F) (hf₁ : f ∈ R₁.integers) (hf₂ : f ∈ R₂.integers),
-          f ∈ V ∧ p = (R₁.residue ⟨f, hf₁⟩, R₂.residue ⟨f, hf₂⟩)} with hS
-  obtain ⟨T, hTS, hspan, hli⟩ := exists_linearIndependent (ResidueField A) S
-  have hTfin : T.Finite := by
-    by_contra hinf
-    rw [Set.not_finite] at hinf
-    obtain ⟨T', hT', hcard⟩ := hinf.exists_subset_card_eq (Module.finrank L V + 1)
-
-    have hpre : ∀ p ∈ T', ∃ (f : F) (hf₁ : f ∈ R₁.integers) (hf₂ : f ∈ R₂.integers),
-        f ∈ V ∧ p = (R₁.residue ⟨f, hf₁⟩, R₂.residue ⟨f, hf₂⟩) := fun p hp =>
-      hTS (hT' (Finset.mem_coe.mpr hp))
-    choose! g hg₁ hg₂ hgV hgp using hpre
-
-    have hsub : LinearIndependent (ResidueField A) (fun p : T' => ((p : Fb × Fb))) := by
-      have := hli.comp (fun p : T' => (⟨(p : Fb × Fb), hT' (Finset.mem_coe.mpr p.2)⟩ : T))
-        (fun p p' h => by
-          apply Subtype.ext
-          have h' := congrArg (fun z : T => (z : Fb × Fb)) h
-          simpa using h')
-      exact this
-    have hfeq : (fun p : T' => (R₁.residue ⟨g p, hg₁ p p.2⟩, R₂.residue ⟨g p, hg₂ p p.2⟩))
-        = (fun p : T' => ((p : Fb × Fb))) := by
-      funext p
-      exact (hgp p p.2).symm
-    have hliT' : LinearIndependent (ResidueField A)
-        (fun p : T' => (R₁.residue ⟨g p, hg₁ p p.2⟩, R₂.residue ⟨g p, hg₂ p p.2⟩)) := by
-      rw [hfeq]; exact hsub
-
-    have hliL : LinearIndependent L (fun p : T' => g p) :=
-      linearIndependent_of_residuePair R₁ R₂ _ (fun p => hg₁ p p.2) (fun p => hg₂ p p.2) hliT'
-    have hliV : LinearIndependent L (fun p : T' => (⟨g p, hgV p p.2⟩ : V)) :=
-      LinearIndependent.of_comp V.subtype hliL
-    have hle := hliV.fintype_card_le_finrank
-    rw [Fintype.card_coe, hcard] at hle
-    omega
-  rw [← hspan]
-  exact FiniteDimensional.span_of_finite (ResidueField A) hTfin
-
 end Lift
 
 end FltWs24.OrderBox
@@ -493,32 +380,6 @@ theorem exists_add_algebraMap_residue_ne_zero [Infinite (ResidueField A)]
   · rw [residue_add_algebraMap R₂ h₂ a]
     intro h
     exact hx (Or.inr (eq_neg_of_add_eq_zero_right h))
-
-theorem exists_add_algebraMap_residue_ne_zero_notMem [Infinite (ResidueField A)]
-    (R₁ R₂ : RegularProlongation A F Fb) {f : F} (h₁ : f ∈ R₁.integers) (h₂ : f ∈ R₂.integers)
-    (S : Set (ResidueField A)) (hS : S.Finite) :
-    ∃ a : A, IsLocalRing.residue A a ∉ S ∧
-      R₁.residue ⟨f + algebraMap L F (a : L), add_mem h₁ (algebraMap_mem_integers R₁ a)⟩ ≠ 0 ∧
-      R₂.residue ⟨f + algebraMap L F (a : L), add_mem h₂ (algebraMap_mem_integers R₂ a)⟩ ≠ 0 := by
-  classical
-  set r₁ := R₁.residue ⟨f, h₁⟩
-  set r₂ := R₂.residue ⟨f, h₂⟩
-  obtain ⟨x, hx⟩ : ∃ x : ResidueField A,
-      x ∉ (S ∪ ({y | algebraMap _ Fb y = -r₁} ∪ {y | algebraMap _ Fb y = -r₂})) := by
-    have hfin : Set.Finite (S ∪ ({y : ResidueField A | algebraMap _ Fb y = -r₁} ∪ {y | algebraMap _ Fb y = -r₂})) := by
-      refine hS.union (Set.Finite.union ?_ ?_) <;>
-      · refine Set.Subsingleton.finite ?_
-        intro y hy y' hy'
-        exact (algebraMap (ResidueField A) Fb).injective (hy.trans hy'.symm)
-    exact hfin.infinite_compl.nonempty
-  obtain ⟨a, rfl⟩ := IsLocalRing.residue_surjective x
-  refine ⟨a, fun h => hx (Or.inl h), ?_, ?_⟩
-  · rw [residue_add_algebraMap R₁ h₁ a]
-    intro h
-    exact hx (Or.inr (Or.inl (eq_neg_of_add_eq_zero_right h)))
-  · rw [residue_add_algebraMap R₂ h₂ a]
-    intro h
-    exact hx (Or.inr (Or.inr (eq_neg_of_add_eq_zero_right h)))
 
 end Upstairs
 
@@ -585,10 +446,6 @@ open AlgebraicCurve
 section Finsupp
 
 variable {α β : Type*}
-
-theorem mapDomain_le_mapDomain (f : α → β) {D E : α →₀ ℤ} (h : D ≤ E) :
-    Finsupp.mapDomain f D ≤ Finsupp.mapDomain f E :=
-  Finsupp.mapDomain_mono h
 
 theorem mapDomain_neg (f : α → β) (E : α →₀ ℤ) :
     Finsupp.mapDomain f (-E) = -Finsupp.mapDomain f E :=
@@ -923,12 +780,6 @@ theorem D1_of_not_fixed {E : Divisor Qb Fq} {Vfix : Finset Plk} {s : Plk → ℤ
   rw [D1_apply, D1_sum2, if_neg hvV, D1_sum3_zero (node_ne_of_not_fixed H hv), D1_sum4 v hvc]
   ring
 
-theorem D1_of_mem_Vfix {E : Divisor Qb Fq} {Vfix : Finset Plk} {s : Plk → ℤ} {Sm : Finset k} {n₁ : k → ℕ} (H : IndexHyp P Vfix Sm) (v : Plk) (hv : v ∈ Vfix) : D1 P E Vfix s Sm n₁ v = -s v := by
-  classical
-  rw [D1_apply, D1_sum2, if_pos hv, mapDomain_redFst_fstPart_eq_zero P E v (H.fixV v hv),
-    D1_sum3_zero (H.notNode v hv), D1_sum4 v (H.neV v hv)]
-  ring
-
 theorem D1_node {E : Divisor Qb Fq} {Vfix : Finset Plk} {s : Plk → ℤ} {Sm : Finset k} {n₁ : k → ℕ} (H : IndexHyp P Vfix Sm) {a : k} (ha : a ∈ Sm) : D1 P E Vfix s Sm n₁ (frobNodePair q a).1 = n₁ a := by
   classical
   rw [D1_apply, D1_sum2, if_neg (fun h => H.notNode _ h a ha rfl),
@@ -1004,18 +855,6 @@ theorem D2_of_not_fixed {E : Divisor Qb Fq} {Vfix : Finset Plk} {s : Plk → ℤ
     rw [h, frob_np2 a (H.sq a ha), frob_np1])
   have h4 : w ≠ P.redFst (cuspInftyBar (1 * q)) := fun h => hw (by rw [h]; exact cusp_fixed P)
   rw [D2_apply, D2_sum2_zero h2, D2_sum3_zero h3, D2_sum4 w h4]
-  ring
-
-theorem D2_of_mem_Vfix {E : Divisor Qb Fq} {Vfix : Finset Plk} {s : Plk → ℤ} {Sm : Finset k} {n₂ : k → ℕ} (H : IndexHyp P Vfix Sm) (v : Plk) (hv : v ∈ Vfix) :
-    D2 P E Vfix s Sm n₂ (φ v) = Finsupp.mapDomain P.redFst E v + s v := by
-  classical
-  have hvf := H.fixV v hv
-  have h3 : ∀ a ∈ Sm, φ v ≠ (frobNodePair q a).2 := fun a ha h =>
-    H.notNode v hv a ha (eq_np1_of_frob_eq H hvf ha h)
-  have h4 : φ v ≠ P.redFst (cuspInftyBar (1 * q)) := fun h => H.neV v hv
-    (frob_injOn_fixed hvf (cusp_fixed P) (by rw [h, FltWs24.PlaceDict.frob_redFst_cuspInftyBar P]))
-  rw [D2_apply, mapDomain_redSnd_sndPart_eq_zero P E _ (frob_fixed_of_fixed hvf), D2_sum2_frob H hvf, if_pos hv,
-    D2_sum3_zero h3, D2_sum4 _ h4]
   ring
 
 theorem D2_node {E : Divisor Qb Fq} {Vfix : Finset Plk} {s : Plk → ℤ} {Sm : Finset k} {n₂ : k → ℕ} (H : IndexHyp P Vfix Sm) {a : k} (ha : a ∈ Sm) : D2 P E Vfix s Sm n₂ (frobNodePair q a).2 = n₂ a := by
@@ -1295,21 +1134,6 @@ theorem image_snd_cusp {E : Divisor Qb Fq} (hE : ∀ W, 0 ≤ E W)
     (P.redSnd (cuspZeroBar (1 * q)))
   rw [hlaw] at hb
   exact hb
-
-omit [IsAlgClosed k] in
-theorem five_le_of_ss_ne {a : k} (ha : a ∈ ssJSet q k) (ha2 : a ^ (q ^ 2) = a) (h0 : a ≠ 0) : 5 ≤ q := by
-  have hp : q.Prime := Fact.out
-  by_contra hlt
-  push_neg at hlt
-  have h2 := hp.two_le
-  have hcase : q = 2 ∨ q = 3 ∨ q = 4 := by omega
-  rcases hcase with hq | hq | hq
-  · subst hq
-    exact h0 (ModularCurve.eq_zero_of_mem_ssJSet_two a ha ha2)
-  · subst hq
-    exact h0 (ModularCurve.eq_zero_of_mem_ssJSet_three a ha ha2)
-  · subst hq
-    exact absurd hp (by decide)
 
 end SiteC
 

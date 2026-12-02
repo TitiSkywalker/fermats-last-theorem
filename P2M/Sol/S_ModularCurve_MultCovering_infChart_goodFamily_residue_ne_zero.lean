@@ -17,18 +17,6 @@ p2m_export "ModularCurve.MultCovering" "ssPolyBar FamCtx goodFamily jBar mAnnuli
 namespace FamProj
 p2m_open "ModularCurve.MultCovering ModularCurve"
 
-theorem ord_finset_prod {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (v : Place K F) {ι : Type*} (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
-    v.ord (∏ i ∈ s, f i) = ∑ i ∈ s, v.ord (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert a s ha ih =>
-    rw [Finset.prod_insert ha, Finset.sum_insert ha,
-      v.ord_mul (hf a (Finset.mem_insert_self a s))
-        (Finset.prod_ne_zero_iff.mpr fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
-
 theorem jBar_sub_algebraMap_ne_zero (k : Type) [Field k] [DecidableEq k] (c : k) :
     jBar k - algebraMap k ↥(modularFunctionFieldC k 1) c ≠ 0 := by
   intro h
@@ -36,28 +24,6 @@ theorem jBar_sub_algebraMap_ne_zero (k : Type) [Field k] [DecidableEq k] (c : k)
   rw [show ((⟨jqModC k, jqModC_mem k 1⟩ : ↥(modularFunctionFieldC k 1))) = jBar k from rfl, h,
     Place.ord_zero, if_pos rfl] at this
   exact zero_ne_one this
-
-theorem hX (k : Type) [Field k] : ratFuncEquivCharLOneC k RatFunc.X = jBar k := by
-  apply Subtype.ext
-  show ((ratFuncEquivCharLOneC k RatFunc.X : ↥(modularFunctionFieldC k 1)) : LaurentSeries k) = jqModC k
-  rw [ratFuncEquivCharLOneC, AlgEquiv.trans_apply]
-  exact RatFunc.algEquivOfTranscendental_X (jqModC k) (transcendental_jqModC k)
-
-theorem ord_charLGeomPlaceOfPoint_aeval_jBar (k : Type) [Field k] [DecidableEq k] (a : k) (Q : Polynomial k)
-    (hQ : Q ≠ 0) :
-    (charLGeomPlaceOfPoint k a).ord (Polynomial.aeval (jBar k) Q) = Polynomial.rootMultiplicity a Q := by
-  have halg : algebraMap (Polynomial k) (RatFunc k) Q = Polynomial.aeval (RatFunc.X : RatFunc k) Q := by
-    have h : (IsScalarTower.toAlgHom k (Polynomial k) (RatFunc k)) = Polynomial.aeval (RatFunc.X : RatFunc k) := by
-      apply Polynomial.algHom_ext
-      simp [RatFunc.algebraMap_X]
-    exact DFunLike.congr_fun h Q
-  have h1 : Polynomial.aeval (jBar k) Q =
-      (ratFuncEquivCharLOneC k).toRingEquiv (algebraMap (Polynomial k) (RatFunc k) Q) := by
-    rw [halg, ← hX]
-    exact (Polynomial.aeval_algHom_apply (ratFuncEquivCharLOneC k).toAlgHom RatFunc.X Q)
-  rw [h1, show charLGeomPlaceOfPoint k a = Place.congrRingEquiv (ratFuncEquivCharLOneC k).toRingEquiv
-      (fun x => (ratFuncEquivCharLOneC k).commutes x) (RationalFunctionField.placeOfPoint k a) from rfl,
-    Place.ord_congrRingEquiv, RationalFunctionField.ord_placeOfPoint_algebraMap a hQ]
 
 theorem aeval_jBar_injective (k : Type) [Field k] :
     Function.Injective (Polynomial.aeval (R := k) (jBar k)) := by
@@ -70,42 +36,8 @@ section PerA
 variable {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A)
 
-theorem ssPolyBar_eq_aeval :
-    ssPolyBar Γ = Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) (∏ e : Fin (mAnnuli p), (Polynomial.X - Polynomial.C (ssValue Γ e))) := by
-  rw [ssPolyBar, map_prod]
-  refine Finset.prod_congr rfl fun e _ => ?_
-  rw [map_sub, Polynomial.aeval_X, Polynomial.aeval_C]
-
-theorem ssPolyX_monic : (∏ e : Fin (mAnnuli p), (Polynomial.X - Polynomial.C (ssValue Γ e))).Monic :=
-  Polynomial.monic_prod_of_monic _ _ fun e _ => Polynomial.monic_X_sub_C _
-
-theorem ssPolyX_natDegree :
-    (∏ e : Fin (mAnnuli p), (Polynomial.X - Polynomial.C (ssValue Γ e))).natDegree = mAnnuli p := by
-  rw [Polynomial.natDegree_prod_of_monic _ _ (fun e _ => Polynomial.monic_X_sub_C _)]
-  simp
-
 theorem ssPolyBar_ne_zero : ssPolyBar Γ ≠ 0 :=
   Finset.prod_ne_zero_iff.mpr fun e _ => jBar_sub_algebraMap_ne_zero _ _
-
-theorem ord_nodeTgt_ssPolyBar (e : Fin (mAnnuli p)) :
-    (charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) (ssValue Γ e)).ord (ssPolyBar Γ) = 1 := by
-  rw [ssPolyBar, ord_finset_prod _ _ _ (fun e' _ => jBar_sub_algebraMap_ne_zero _ _)]
-  simp_rw [show ∀ c : (IsLocalRing.ResidueField ↥A), jBar (IsLocalRing.ResidueField ↥A) - algebraMap _ _ c
-      = (⟨jqModC (IsLocalRing.ResidueField ↥A), jqModC_mem (IsLocalRing.ResidueField ↥A) 1⟩ : ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1)) - algebraMap _ _ c
-      from fun _ => rfl,
-    ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap, (ssValue_injective Γ).eq_iff]
-  simp [Finset.sum_ite_eq']
-
-noncomputable def ssMulAeval : Polynomial (IsLocalRing.ResidueField ↥A) →ₗ[(IsLocalRing.ResidueField ↥A)] ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) :=
-  (LinearMap.mulLeft (IsLocalRing.ResidueField ↥A) (ssPolyBar Γ)).comp (Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A))).toLinearMap
-
-theorem ssMulAeval_apply (Q : Polynomial (IsLocalRing.ResidueField ↥A)) :
-    ssMulAeval Γ Q = ssPolyBar Γ * Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) Q := rfl
-
-theorem ssMulAeval_injective : Function.Injective (ssMulAeval Γ) := by
-  intro Q Q' h
-  rw [ssMulAeval_apply, ssMulAeval_apply] at h
-  exact aeval_jBar_injective _ (mul_left_cancel₀ (ssPolyBar_ne_zero Γ) h)
 
 end PerA
 

@@ -66,13 +66,6 @@ theorem nsmulPt_mul {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : Re
     rw [L.mul_assoc t (nsmulPt L t n x) (nsmulPt L t n y) (L.mul t x y), ← L.mul_assoc t (nsmulPt L t n y) x y, hc.mul_comm t (nsmulPt L t n y) x,
       L.mul_assoc t x (nsmulPt L t n y) y, ← L.mul_assoc t (nsmulPt L t n x) x]
 
-theorem nsmulPt_one {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) :
-    nsmulPt L t n (L.one t) = L.one t := by
-  induction n with
-  | zero => rfl
-  | succ n ih => simp only [nsmulPt]; rw [ih, L.one_mul]
-
 end ORBAFF
 
 theorem solution

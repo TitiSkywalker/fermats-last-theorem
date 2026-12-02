@@ -81,21 +81,6 @@ p2m_open_scoped "CerednikDrinfeld.FormalOmega.DeligneDatum" in
     (DeligneDatum.congrOfSpanEq (K := K) h B d).line = d.line := rfl
 
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalOmega_OmegaNr_exists_equiv_of_ringEquiv_frame.CerednikDrinfeld.FormalOmega.DeligneDatum"
-p2m_open_scoped "CerednikDrinfeld.FormalOmega.DeligneDatum" in
-
-theorem DeligneDatum.isPullback_congrOfSpanEq_iff {π π₂ : 𝒪} (h : Ideal.span {π} = Ideal.span {π₂})
-    (B : Type) [CommRing B] [Algebra 𝒪 B] (g : Matrix.GeneralLinearGroup (Fin 2) K) (d d' : DeligneDatum (K := K) π B) :
-    DeligneDatum.IsPullback (K := K) (π := π₂) B g (DeligneDatum.congrOfSpanEq h B d) (DeligneDatum.congrOfSpanEq h B d') ↔
-      DeligneDatum.IsPullback (K := K) (π := π) B g d d' := Iff.rfl
-
-p2m_open_scoped "CerednikDrinfeld.FormalOmega.DeligneDatum" in
-
-theorem DeligneDatum.isBaseChange_congrOfSpanEq_iff {π π₂ : 𝒪} (h : Ideal.span {π} = Ideal.span {π₂})
-    {B : Type} [CommRing B] [Algebra 𝒪 B] {B' : Type} [CommRing B'] [Algebra 𝒪 B'] (f : B →ₐ[𝒪] B')
-    (d : DeligneDatum (K := K) π B) (d' : DeligneDatum (K := K) π B') :
-    DeligneDatum.IsBaseChange (K := K) (π := π₂) f (DeligneDatum.congrOfSpanEq h B d) (DeligneDatum.congrOfSpanEq h B' d') ↔
-      DeligneDatum.IsBaseChange (K := K) (π := π) f d d' := Iff.rfl
-
 end T0
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalOmega_OmegaNr_exists_equiv_of_ringEquiv_frame.CerednikDrinfeld.FormalOmega.DeligneDatum"
 
@@ -233,9 +218,6 @@ def lattice (E : FrameIso 𝒪 K 𝒪' K') : FullLattice 𝒪 K ≃ FullLattice 
 @[scoped simp] theorem lattice_symm_val (E : FrameIso 𝒪 K 𝒪' K') (N : FullLattice 𝒪' K') :
     ((E.lattice).symm N).1 = E.symm.latticeSub N.1 := rfl
 
-theorem mem_lattice_iff (E : FrameIso 𝒪 K 𝒪' K') (M : FullLattice 𝒪 K) (w : Fin 2 → K') :
-    w ∈ (E.lattice M).1 ↔ ∃ v ∈ M.1, E.vec v = w := Iff.rfl
-
 theorem vec_mem_lattice (E : FrameIso 𝒪 K 𝒪' K') (M : FullLattice 𝒪 K) (v : ↥M.1) : E.vec v ∈ (E.lattice M).1 :=
   ⟨v, v.2, rfl⟩
 
@@ -276,13 +258,6 @@ def coeff (E : FrameIso 𝒪 K 𝒪' K')
   right_inv ψ' := AlgHom.ext fun y => by
     show ψ' (eO (eO.symm y)) = ψ' y
     rw [RingEquiv.apply_symm_apply]
-
-theorem coeff_apply (E : FrameIso 𝒪 K 𝒪' K')
-    (Onr : Type) [CommRing Onr] [Algebra 𝒪 Onr] (Onr' : Type) [CommRing Onr'] [Algebra 𝒪' Onr']
-    (eO : Onr ≃+* Onr') (heO : ∀ x : 𝒪, eO (algebraMap 𝒪 Onr x) = algebraMap 𝒪' Onr' (E.base x))
-    (B : Type) [CommRing B] [Algebra 𝒪 B] [Algebra 𝒪' B]
-    (hB : ∀ x : 𝒪, algebraMap 𝒪 B x = algebraMap 𝒪' B (E.base x)) (ψ : Onr →ₐ[𝒪] B) (y : Onr') :
-    E.coeff Onr Onr' eO heO B hB ψ y = ψ (eO.symm y) := rfl
 
 theorem map_frobPow (Onr : Type) [CommRing Onr] [Algebra 𝒪 Onr] (Fr : Onr ≃ₐ[𝒪] Onr)
     (Onr' : Type) [CommRing Onr'] [Algebra 𝒪' Onr'] (Fr' : Onr' ≃ₐ[𝒪'] Onr')
@@ -362,9 +337,6 @@ def latticeEquiv (E : FrameIso 𝒪 K 𝒪' K') (M : FullLattice 𝒪 K) : ↥M.
     apply (Twist.out E _).injective
     exact Subtype.ext (E.vec_symm_vec _)
 
-theorem latticeEquiv_apply_coe (E : FrameIso 𝒪 K 𝒪' K') (M : FullLattice 𝒪 K) (v : ↥M.1) :
-    ((Twist.out E _ (E.latticeEquiv M v) : ↥(E.lattice M).1) : Fin 2 → K') = E.vec v := rfl
-
 theorem smulCommClass_base (B : Type) [CommRing B] [Algebra 𝒪 B] [Algebra 𝒪' B] : SMulCommClass 𝒪 𝒪' B :=
   ⟨fun r r' b => by simp only [Algebra.smul_def]; ring⟩
 
@@ -390,11 +362,6 @@ def untwist (E : FrameIso 𝒪 K 𝒪' K') (B : Type) [CommRing B] [Algebra 𝒪
   haveI := E.compatibleSMul₁ B hB P
   haveI := E.compatibleSMul₂ B hB P
   TensorProduct.equivOfCompatibleSMul 𝒪 𝒪' B B (Twist E P)
-
-theorem untwist_tmul (E : FrameIso 𝒪 K 𝒪' K') (B : Type) [CommRing B] [Algebra 𝒪 B] [Algebra 𝒪' B]
-    (hB : ∀ x : 𝒪, algebraMap 𝒪 B x = algebraMap 𝒪' B (E.base x)) (P : Type) [AddCommGroup P] [Module 𝒪' P]
-    (b : B) (p : Twist E P) :
-    E.untwist B hB P (b ⊗ₜ[𝒪'] p) = b ⊗ₜ[𝒪] p := rfl
 
 def tensor (E : FrameIso 𝒪 K 𝒪' K') (B : Type) [CommRing B] [Algebra 𝒪 B] [Algebra 𝒪' B]
     (hB : ∀ x : 𝒪, algebraMap 𝒪 B x = algebraMap 𝒪' B (E.base x)) (M : FullLattice 𝒪 K) :
@@ -428,11 +395,6 @@ theorem symm_compat (E : FrameIso 𝒪 K 𝒪' K') (B : Type) [CommRing B] [Alge
 theorem latticeSub_mono (E : FrameIso 𝒪 K 𝒪' K') {L' L : Submodule 𝒪 (Fin 2 → K)} (h : L' ≤ L) :
     E.latticeSub L' ≤ E.latticeSub L := by
   rintro _ ⟨v, hv, rfl⟩; exact ⟨v, h hv, rfl⟩
-
-theorem latticeSub_le_iff (E : FrameIso 𝒪 K 𝒪' K') {L' L : Submodule 𝒪 (Fin 2 → K)} :
-    E.latticeSub L' ≤ E.latticeSub L ↔ L' ≤ L := by
-  refine ⟨fun h v hv => ?_, E.latticeSub_mono⟩
-  exact E.vec_mem_latticeSub_iff.mp (h (E.vec_mem_latticeSub hv))
 
 theorem symm_vec_mem_of_mem_lattice (E : FrameIso 𝒪 K 𝒪' K') (M : FullLattice 𝒪 K) {w : Fin 2 → K'}
     (hw : w ∈ (E.lattice M).1) : E.symm.vec w ∈ M.1 := by

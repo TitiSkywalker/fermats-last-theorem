@@ -67,11 +67,6 @@ theorem ptCongr_some {W W' : WeierstrassCurve F} (h : W = W') (x y : F) (hxy : W
     ptCongr h (.some x y hxy) = .some x y (h ▸ hxy) := by
   subst h; rfl
 
-theorem exists_ptCongr_symm_eq_some {W W' : WeierstrassCurve F} (h : W = W') (x y : F)
-    (hxy : W'.toAffine.Nonsingular x y) :
-    ∃ hxy' : W.toAffine.Nonsingular x y, (ptCongr h).symm (.some x y hxy) = .some x y hxy' := by
-  subst h; exact ⟨hxy, rfl⟩
-
 theorem cyclicQuotientJ_map_ptCongr {W W' : WeierstrassCurve F} (h : W = W')
     (H : AddSubgroup W.toAffine.Point) (N : ℕ) :
     W'.cyclicQuotientJ (H.map (ptCongr h).toAddMonoidHom) N = W.cyclicQuotientJ H N := by
@@ -208,10 +203,6 @@ theorem TatePowTarget.incl_injective : Function.Injective (TatePowTarget.incl F'
 
 noncomputable scoped instance [NeZero N₀] : Algebra (LaurentSeries F') (TatePowTarget F' N₀) :=
   ((TatePowTarget.incl F' N₀).comp (ModularCurve.qExpand F' N₀)).toAlgebra
-
-theorem TatePowTarget.algebraMap_eq [NeZero N₀] :
-    algebraMap (LaurentSeries F') (TatePowTarget F' N₀) = (TatePowTarget.incl F' N₀).comp (ModularCurve.qExpand F' N₀) :=
-  rfl
 
 theorem TatePowTarget.algebraMap_apply [NeZero N₀] (x : LaurentSeries F') :
     algebraMap (LaurentSeries F') (TatePowTarget F' N₀) x = TatePowTarget.incl F' N₀ (ModularCurve.qExpand F' N₀ x) :=

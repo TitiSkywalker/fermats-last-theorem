@@ -34,8 +34,6 @@ theorem rM_rM (M : X.Modules) {W₁ W₂ W₃ : X.Opens} (h₁ : W₁ ≤ W₂) 
   rw [← M.presheaf.map_comp]
   rfl
 
-theorem rM_irrel (M : X.Modules) {W₁ W₂ : X.Opens} (h h' : W₁ ≤ W₂) (x : Γ(M, W₂)) : rM M h x = rM M h' x := rfl
-
 theorem rM_refl (M : X.Modules) {W : X.Opens} (h : W ≤ W) (x : Γ(M, W)) : rM M h x = x := by
   show (M.presheaf.map (homOfLE h).op) x = x
   rw [Subsingleton.elim (homOfLE h).op (𝟙 (op W)), M.presheaf.map_id]
@@ -56,21 +54,9 @@ theorem rM_bijective_of_ge (M : X.Modules) {W W' : X.Opens} (h : W ≤ W') (h' :
   · show rM M h (rM M h' x) = x
     rw [rM_rM, rM_refl]
 
-theorem rO_rO {W₁ W₂ W₃ : X.Opens} (h₁ : W₁ ≤ W₂) (h₂ : W₂ ≤ W₃) (a : Γ(X, W₃)) :
-    rO h₁ (rO h₂ a) = rO (h₁.trans h₂) a := by
-  show (X.presheaf.map _ ≫ X.presheaf.map _) a = _
-  rw [← X.presheaf.map_comp]
-  rfl
-
-theorem rO_irrel {W₁ W₂ : X.Opens} (h h' : W₁ ≤ W₂) (a : Γ(X, W₂)) : rO h a = rO h' a := rfl
-
 theorem rO_pow {W₁ W₂ : X.Opens} (h : W₁ ≤ W₂) (a : Γ(X, W₂)) (n : ℕ) : rO h (a ^ n) = rO h a ^ n := by
   show (X.presheaf.map (homOfLE h).op) (a ^ n) = ((X.presheaf.map (homOfLE h).op) a) ^ n
   exact map_pow _ a n
-
-theorem rO_mul {W₁ W₂ : X.Opens} (h : W₁ ≤ W₂) (a b : Γ(X, W₂)) : rO h (a * b) = rO h a * rO h b := by
-  show (X.presheaf.map (homOfLE h).op) (a * b) = (X.presheaf.map (homOfLE h).op) a * (X.presheaf.map (homOfLE h).op) b
-  exact map_mul _ a b
 
 noncomputable def coef {U V : X.Opens} {s : Γ(M, U)} (hs : IsFrameOn s V) {W : X.Opens} (hWU : W ≤ U) (hWV : W ≤ V)
     (x : Γ(M, W)) : Γ(X, W) :=

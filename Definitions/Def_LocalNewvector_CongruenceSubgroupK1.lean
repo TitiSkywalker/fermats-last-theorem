@@ -39,19 +39,6 @@ def congruenceK0 (ϖ : R) (n : ℕ) : Subgroup (GL (Fin 2) K) where
     rw [hco, hadj]
     exact Ideal.mul_mem_left _ _ (Submodule.neg_mem _ h)
 
-theorem mem_congruenceK0_iff {ϖ : R} {n : ℕ} {x : GL (Fin 2) K} :
-    x ∈ congruenceK0 (K := K) ϖ n ↔
-      ∃ y : GL (Fin 2) R,
-        Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K) y = x ∧
-        (y : Matrix (Fin 2) (Fin 2) R) 1 0 ∈ Ideal.span {ϖ ^ n} :=
-  Iff.rfl
-
-theorem congruenceK0_zero (ϖ : R) :
-    congruenceK0 (K := K) ϖ 0
-      = (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range := by
-  ext x
-  simp [mem_congruenceK0_iff, MonoidHom.mem_range, pow_zero, Ideal.span_singleton_one]
-
 def congruenceK1 (ϖ : R) (n : ℕ) : Subgroup (GL (Fin 2) K) where
   carrier := {x | ∃ y : GL (Fin 2) R,
     Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K) y = x ∧
@@ -139,11 +126,6 @@ theorem congruenceK1_zero (ϖ : R) :
       = (Matrix.GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).range := by
   ext x
   simp [mem_congruenceK1_iff, MonoidHom.mem_range, pow_zero, Ideal.span_singleton_one]
-
-theorem congruenceK0_antitone {ϖ : R} {m n : ℕ} (hmn : m ≤ n) :
-    congruenceK0 (K := K) ϖ n ≤ congruenceK0 (K := K) ϖ m := by
-  rintro x ⟨y, rfl, hc⟩
-  exact ⟨y, rfl, Ideal.span_singleton_le_span_singleton.mpr (pow_dvd_pow ϖ hmn) hc⟩
 
 theorem congruenceK1_antitone {ϖ : R} {m n : ℕ} (hmn : m ≤ n) :
     congruenceK1 (K := K) ϖ n ≤ congruenceK1 (K := K) ϖ m := by

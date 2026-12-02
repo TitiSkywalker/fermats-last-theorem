@@ -29,9 +29,6 @@ section Group
 
 variable {N : ℕ}
 
-theorem T_mem_Gamma1 (N : ℕ) : ModularGroup.T ∈ Gamma1 N := by
-  simp [Gamma1_mem, ModularGroup.T]
-
 theorem T_pow_mem_Gamma (N : ℕ) : ModularGroup.T ^ N ∈ CongruenceSubgroup.Gamma N := by
   rw [Gamma_mem, ← zpow_natCast]
   simp only [ModularGroup.coe_T_zpow]
@@ -114,10 +111,6 @@ def Thetaform (ϑ : ModularForm Γ₁(N) w) :
     ModularForm ((GammaS N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) w :=
   restrictMF (GammaS_le_conjS N)
     (ModularForm.translate ϑ ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ))
-
-theorem coe_Thetaform (ϑ : ModularForm Γ₁(N) w) :
-    (⇑(Thetaform ϑ) : ℍ → ℂ) = (⇑ϑ : ℍ → ℂ) ∣[w] ((ModularGroup.S : SL(2, ℤ)) : GL (Fin 2) ℝ) :=
-  rfl
 
 theorem natCast_pos : (0 : ℝ) < (N : ℝ) := Nat.cast_pos.mpr (NeZero.pos N)
 

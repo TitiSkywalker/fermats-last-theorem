@@ -43,8 +43,6 @@ noncomputable def Ap (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRi
     · exact Or.inl ⟨a, ha⟩
     · exact Or.inr ⟨a, ha⟩
 
-theorem mem_Ap_iff (x : L) : x ∈ Ap A L ↔ ∃ a : A, algebraMap A L a = x := Iff.rfl
-
 noncomputable def eAp : A ≃+* ↥(Ap A L) :=
   RingEquiv.ofBijective ((algebraMap A L).rangeRestrict) ⟨by
       intro a b h

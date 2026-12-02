@@ -2856,15 +2856,6 @@ theorem AP.of_gram (E : Fin 3 → Fin 3 → ℝ) : Matrix.of (AP.gram E) = (Matr
 theorem AP.of_idA : Matrix.of AP.idA = (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext a b; simp [AP.idA, Matrix.one_apply]
 
-theorem AP.gram_idA : AP.gram AP.idA = AP.idA := by
-  funext a b; fin_cases a <;> fin_cases b <;> simp [AP.gram, AP.idA]
-
-theorem AP.tr_idA : AP.tr AP.idA = 3 := by
-  norm_num [AP.tr, AP.idA, Fin.sum_univ_three]
-
-theorem AP.w_idA : AP.w AP.idA = 1 := by
-  rw [AP.w, AP.tr_idA]; norm_num
-
 theorem AP.sumsq_eq (E : Fin 3 → Fin 3 → ℝ) :
     ∑ a : Fin 3, ∑ b : Fin 3, (E a b - AP.idA a b) ^ 2 = AP.tr (AP.gram E) - 2 * AP.tr E + 3 := by
   simp only [AP.tr, AP.gram, AP.idA, Fin.sum_univ_three]

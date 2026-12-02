@@ -572,9 +572,6 @@ def nD (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) : �
   FractionalIdeal.count K v ((differentIdeal ℤ (𝓞 K) : Ideal (𝓞 K)) :
     FractionalIdeal (nonZeroDivisors (𝓞 K)) K)
 
-theorem nD_nonneg (v : HeightOneSpectrum (𝓞 K)) : 0 ≤ nD K v :=
-  FractionalIdeal.count_coe_nonneg K v _
-
 theorem finite_nD_ne_zero (K : Type) [Field K] [NumberField K] :
     {v : HeightOneSpectrum (𝓞 K) | nD K v ≠ 0}.Finite := by
   have := FractionalIdeal.finite_factors (K := K)

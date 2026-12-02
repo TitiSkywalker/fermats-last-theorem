@@ -304,42 +304,6 @@ theorem integrable_moments_of_lintegral_lt_top (D : Set (AdelicGL2 (𝓞 ℚ) �
           exact mul_nonneg hC (norm_nonneg _)
       _ = bound g := by simp only [hbound]; ring
 
-theorem differentiable_rsGlobalIntegral_form_and_boundedOnStrips
-    {K : Type} [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
-    {pins : CarrierPins ℚ} {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} {μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ}
-    (F : CubicInductionForm K pins ψ μ)
-    (D : Set (AdelicGL2 (𝓞 ℚ) ℚ))
-    (hD : IsFundamentalDomain (globalPoints (𝓞 ℚ) ℚ).range D
-      (NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ))
-    (φ : AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
-    (hφm : AEStronglyMeasurable φ ((NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ).restrict D))
-    (hFm : AEStronglyMeasurable (fun g => F.form (iota (𝓞 ℚ) ℚ g))
-      ((NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ).restrict D))
-    (hdet : AEMeasurable detNorm ((NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ).restrict D))
-    (C r : ℝ) (hC : 0 ≤ C) (hφ : ∀ g, ‖φ g‖ ≤ C * detNorm g ^ r) :
-    Differentiable ℂ (fun s => rsGlobalIntegral D s φ F.form) ∧
-      LDatum.BoundedOnStrips (fun s => rsGlobalIntegral D s φ F.form) :=
-  differentiable_rsGlobalIntegral_and_boundedOnStrips D φ F.form (hφm.mul hFm) hdet
-    (integrable_moments_of_lintegral_lt_top D φ F.form hφm hFm hdet C r hC hφ (F.iotaMoments D hD))
-
-theorem differentiable_rsGlobalIntegral_dualForm_and_boundedOnStrips
-    {K : Type} [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
-    {pins : CarrierPins ℚ} {ψ : AddChar (AdeleRing (𝓞 ℚ) ℚ) ℂ} {μ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ}
-    (F : CubicInductionForm K pins ψ μ)
-    (D : Set (AdelicGL2 (𝓞 ℚ) ℚ))
-    (hD : IsFundamentalDomain (globalPoints (𝓞 ℚ) ℚ).range D
-      (NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ))
-    (φ' : AdelicGL2 (𝓞 ℚ) ℚ → ℂ)
-    (hφm : AEStronglyMeasurable φ' ((NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ).restrict D))
-    (hFm : AEStronglyMeasurable (fun g => dualForm F.form (iota (𝓞 ℚ) ℚ g))
-      ((NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ).restrict D))
-    (hdet : AEMeasurable detNorm ((NumberField.AdelicHaar.adelicGLHaar (Fin 2) (𝓞 ℚ) ℚ).restrict D))
-    (C r : ℝ) (hC : 0 ≤ C) (hφ : ∀ g, ‖φ' g‖ ≤ C * detNorm g ^ r) :
-    Differentiable ℂ (fun s => rsGlobalIntegral D s φ' (dualForm F.form)) ∧
-      LDatum.BoundedOnStrips (fun s => rsGlobalIntegral D s φ' (dualForm F.form)) :=
-  differentiable_rsGlobalIntegral_and_boundedOnStrips D φ' (dualForm F.form) (hφm.mul hFm) hdet
-    (integrable_moments_of_lintegral_lt_top D φ' (dualForm F.form) hφm hFm hdet C r hC hφ
-      (F.dual_iotaMoments D hD))
 end LanglandsTunnell.RankinSelberg.RSMoments
 
 namespace LanglandsTunnell

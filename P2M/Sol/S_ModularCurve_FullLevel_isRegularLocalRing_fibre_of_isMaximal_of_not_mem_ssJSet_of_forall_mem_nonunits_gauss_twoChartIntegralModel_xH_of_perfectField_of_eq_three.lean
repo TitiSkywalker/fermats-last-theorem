@@ -76,8 +76,6 @@ noncomputable def inclA : ↥K₀ →ₐ[A] ↥K where
     rw [IsScalarTower.algebraMap_apply A L ↥K₀, IsScalarTower.algebraMap_apply A L ↥K]
     rfl
 
-theorem coe_inclA_apply (x : ↥K₀) : ((inclA L A K K₀ hle₀ x : ↥K) : LaurentSeries L) = (x : LaurentSeries L) := rfl
-
 variable (j : ↥K) (j₀ : ↥K₀) (hjj : (j₀ : LaurentSeries L) = (j : LaurentSeries L))
 
 include hjj in
@@ -105,9 +103,6 @@ noncomputable def iota : ↥(chartAlgFin A ↥K₀ j₀) →+* ↥(chartAlgFin A
   ((inclA L A K K₀ hle₀).toRingHom.comp (chartAlgFin A ↥K₀ j₀).val.toRingHom).codRestrict (chartAlgFin A ↥K j)
     (fun b => inclA_mem_chartAlgFin L A K K₀ hle₀ j j₀ hjj b)
 
-theorem coe_iota_apply (b : ↥(chartAlgFin A ↥K₀ j₀)) :
-    ((iota L A K K₀ hle₀ j j₀ hjj b : ↥(chartAlgFin A ↥K j)) : ↥K) = IntermediateField.inclusion hle₀ (b : ↥K₀) := rfl
-
 end Incl
 
 theorem coeffEmb_jq_mem_gamma0 (L : Type) [Field L] [CharZero L] (M' : ℕ) :
@@ -124,68 +119,6 @@ theorem coeffEmb_jq_mem_gamma0 (L : Type) [Field L] [CharZero L] (M' : ℕ) :
       (⇑(ModularCurve.coeffEmb L) '' (ModularCurve.qExpFunctionFieldC ℚ (CongruenceSubgroup.Gamma0 M') : Set (LaurentSeries ℚ))) :=
     Set.image_mono (fun x hx => hle hx)
   exact IntermediateField.adjoin.mono L _ _ hsub h1
-
-theorem maximalIdeal_le_comap_of_ker_eq {A C Ω : Type*} (L : Type*) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A]
-    [Field L] [CharZero L] [Algebra A L] [IsFractionRing A L]
-    [CommRing C] [Algebra A C] [Field Ω] (q : ℕ) [Fact q.Prime] [CharP Ω q]
-    (φ : C →+* Ω) (y : Ideal C) (hφ : RingHom.ker φ = y) [y.IsPrime] :
-    IsLocalRing.maximalIdeal A ≤ y.comap (algebraMap A C) := by
-  have hqA : (q : A) ≠ 0 := by
-    intro h
-    have h1 : (q : L) = 0 := by rw [← map_natCast (algebraMap A L), h, map_zero]
-    exact (Nat.cast_ne_zero.mpr (Fact.out : q.Prime).ne_zero) h1
-  have hqy : algebraMap A C (q : A) ∈ y := by
-    rw [← hφ, RingHom.mem_ker, map_natCast, map_natCast]
-    exact CharP.cast_eq_zero Ω q
-  have hne : y.comap (algebraMap A C) ≠ ⊥ := fun h => hqA (by
-    have : (q : A) ∈ y.comap (algebraMap A C) := Ideal.mem_comap.mpr hqy
-    rw [h] at this
-    exact (Submodule.mem_bot A).mp this)
-  have hmax : (y.comap (algebraMap A C)).IsMaximal :=
-    Ring.DimensionLEOne.maximalOfPrime hne (Ideal.comap_isPrime _ _)
-  exact le_of_eq (IsLocalRing.eq_maximalIdeal hmax).symm
-
-theorem isSeparable_residue {A B C : Type*} [CommRing A] [IsLocalRing A] [CommRing B] [CommRing C]
-    [Algebra A B] [Algebra A C] [Algebra B C] [IsScalarTower A B C]
-    [Module.Finite B C] [Algebra.FiniteType A B]
-    [PerfectField (IsLocalRing.ResidueField A)]
-    (y : Ideal C) [y.IsMaximal]
-    (hy : IsLocalRing.maximalIdeal A ≤ y.comap (algebraMap A C))
-    (h : y.comap (algebraMap B C) ≤ y.comap (algebraMap B C)) :
-    letI : Algebra (B ⧸ y.comap (algebraMap B C)) (C ⧸ y) := Ideal.Quotient.algebraQuotientOfLEComap h
-    Algebra.IsSeparable (B ⧸ y.comap (algebraMap B C)) (C ⧸ y) := by
-  letI algEF : Algebra (B ⧸ y.comap (algebraMap B C)) (C ⧸ y) := Ideal.Quotient.algebraQuotientOfLEComap h
-  haveI : Algebra.IsIntegral B C := Algebra.IsIntegral.of_finite B C
-  haveI h𝔭max : (y.comap (algebraMap B C)).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal y
-  letI fE : Field (B ⧸ y.comap (algebraMap B C)) := Ideal.Quotient.field _
-  letI fF : Field (C ⧸ y) := Ideal.Quotient.field _
-
-  have hyB : IsLocalRing.maximalIdeal A ≤ (y.comap (algebraMap B C)).comap (algebraMap A B) := by
-    rw [Ideal.comap_comap, ← IsScalarTower.algebraMap_eq A B C]
-    exact hy
-  letI algkE : Algebra (IsLocalRing.ResidueField A) (B ⧸ y.comap (algebraMap B C)) :=
-    (Ideal.quotientMap (y.comap (algebraMap B C)) (algebraMap A B) hyB).toAlgebra
-  haveI : IsScalarTower A (IsLocalRing.ResidueField A) (B ⧸ y.comap (algebraMap B C)) :=
-    IsScalarTower.of_algebraMap_eq (fun a => rfl)
-  haveI : Algebra.FiniteType A (B ⧸ y.comap (algebraMap B C)) :=
-    Algebra.FiniteType.of_surjective (Ideal.Quotient.mkₐ A (y.comap (algebraMap B C))) (Ideal.Quotient.mkₐ_surjective A _)
-  haveI : Algebra.FiniteType (IsLocalRing.ResidueField A) (B ⧸ y.comap (algebraMap B C)) :=
-    Algebra.FiniteType.of_restrictScalars_finiteType A (IsLocalRing.ResidueField A) _
-  haveI : Module.Finite (IsLocalRing.ResidueField A) (B ⧸ y.comap (algebraMap B C)) :=
-    finite_of_finite_type_of_isJacobsonRing (IsLocalRing.ResidueField A) _
-  haveI : Algebra.IsAlgebraic (IsLocalRing.ResidueField A) (B ⧸ y.comap (algebraMap B C)) :=
-    Algebra.IsAlgebraic.of_finite _ _
-  haveI : PerfectField (B ⧸ y.comap (algebraMap B C)) :=
-    Algebra.IsAlgebraic.perfectField (K := IsLocalRing.ResidueField A)
-
-  haveI : IsScalarTower B (B ⧸ y.comap (algebraMap B C)) (C ⧸ y) :=
-    IsScalarTower.of_algebraMap_eq (fun b => rfl)
-  haveI : Module.Finite B (C ⧸ y) :=
-    Module.Finite.of_surjective (Ideal.Quotient.mkₐ B y).toLinearMap (Ideal.Quotient.mkₐ_surjective B y)
-  haveI : Module.Finite (B ⧸ y.comap (algebraMap B C)) (C ⧸ y) :=
-    Module.Finite.of_restrictScalars_finite B _ _
-  haveI : Algebra.IsAlgebraic (B ⧸ y.comap (algebraMap B C)) (C ⧸ y) := Algebra.IsAlgebraic.of_finite _ _
-  exact Algebra.IsAlgebraic.isSeparable_of_perfectField
 
 end ORDREGAux
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_isRegularLocalRing_fibre_of_isMaximal_of_not_mem_ssJSet_of_forall_mem_nonunits_gauss_twoChartIntegralModel_xH_of_perfectField_of_eq_three.ORDREGAux"

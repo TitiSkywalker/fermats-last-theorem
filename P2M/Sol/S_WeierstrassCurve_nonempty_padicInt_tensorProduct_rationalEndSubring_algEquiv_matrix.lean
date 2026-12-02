@@ -221,10 +221,6 @@ def conjRingEquiv {A B : Type*} [AddCommGroup A] [AddCommGroup B] (φ : A ≃+ B
   map_add' α β := AddMonoidHom.ext fun x =>
     show φ (α (φ.symm x) + β (φ.symm x)) = φ (α (φ.symm x)) + φ (β (φ.symm x)) from map_add φ _ _
 
-theorem conjRingEquiv_apply {A B : Type*} [AddCommGroup A] [AddCommGroup B] (φ : A ≃+ B)
-    (α : AddMonoid.End A) :
-    conjRingEquiv φ α = φ.toAddMonoidHom.comp (α.comp φ.symm.toAddMonoidHom) := rfl
-
 theorem evalEvalBC_self (q : k[X][Y]) (x y : k) :
     WeierstrassCurve.evalEvalBC k q x y = q.evalEval x y := by
   unfold WeierstrassCurve.evalEvalBC

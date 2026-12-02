@@ -82,17 +82,6 @@ theorem min_ord_le_ord_add {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) (hxy : x + y 
   rw [v.ord_mul hxy (zpow_ne_zero _ hπF), v.ord_zpow, v.ord_coe_irreducible hπ, mul_one] at h
   omega
 
-theorem ord_add_eq_of_lt {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) (hlt : v.ord x < v.ord y) :
-    v.ord (x + y) = v.ord x := by
-  have hxy : x + y ≠ 0 := by
-    intro h
-    have : x = -y := eq_neg_of_add_eq_zero_left h
-    rw [this, ord_neg] at hlt; exact lt_irrefl _ hlt
-  have h1 := min_ord_le_ord_add v hx hy hxy
-  have h2 := min_ord_le_ord_add v hxy (neg_ne_zero.mpr hy) (by simpa using hx)
-  rw [ord_neg, add_neg_cancel_right] at h2
-  omega
-
 theorem mem_of_ord_nonneg' {x : F} (h : 0 ≤ v.ord x) : x ∈ v.toValuationSubring := by
   rcases eq_or_ne x 0 with rfl | hx
   · exact zero_mem _
@@ -123,34 +112,6 @@ theorem hasValue_zero : v.HasValue (0 : F) 0 := by
 theorem eq_of_hasValue_algebraMap {c a : K} (h : v.HasValue (algebraMap K F c) a) : a = c :=
   h.unique (v.hasValue_algebraMap c)
 
-theorem ord_nonneg_of_hasValue {g : F} {a : K} (h : v.HasValue g a) : 0 ≤ v.ord g :=
-  v.ord_nonneg_of_mem h.mem
-
-theorem ord_sub_pos_of_hasValue {g : F} {a : K} (h : v.HasValue g a) (hne : g - algebraMap K F a ≠ 0) :
-    0 < v.ord (g - algebraMap K F a) := by
-  obtain ⟨hg, hres⟩ := h
-  have hmem : g - algebraMap K F a ∈ v.toValuationSubring := sub_mem hg (v.algebraMap_mem' a)
-  have hmax : (⟨_, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal _ := by
-    rw [← IsLocalRing.residue_eq_zero_iff]
-    have : (⟨g - algebraMap K F a, hmem⟩ : v.toValuationSubring)
-        = ⟨g, hg⟩ - ⟨algebraMap K F a, v.algebraMap_mem' a⟩ := rfl
-    rw [this, map_sub, hres, sub_eq_zero]
-    rfl
-  have h0 := v.ord_nonneg_of_mem hmem
-  rcases h0.lt_or_eq with hpos | h0
-  · exact hpos
-  · exfalso
-    obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-    obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hne hπ
-    rw [← h0, zpow_zero, mul_one] at hu
-    apply (IsLocalRing.mem_maximalIdeal _).mp hmax
-    have : (⟨g - algebraMap K F a, hmem⟩ : v.toValuationSubring) = (u : v.toValuationSubring) := Subtype.ext hu
-    rw [this]; exact Units.isUnit u
-
-theorem ord_pos_of_hasValue_zero {g : F} (h : v.HasValue g 0) (hne : g ≠ 0) : 0 < v.ord g := by
-  have := ord_sub_pos_of_hasValue v h (by simpa using hne)
-  simpa using this
-
 theorem mapDomain_apply_nonneg {ι κ : Type*} (f : ι → κ) (D : ι →₀ ℤ) (v : κ)
     (h : ∀ i, f i = v → 0 ≤ D i) : 0 ≤ Finsupp.mapDomain f D v := by
   classical
@@ -160,16 +121,6 @@ theorem mapDomain_apply_nonneg {ι κ : Type*} (f : ι → κ) (D : ι →₀ �
   split_ifs with hi
   · exact h i hi
   · exact le_rfl
-
-theorem mapDomain_apply_eq_zero {ι κ : Type*} (f : ι → κ) (D : ι →₀ ℤ) (v : κ)
-    (h : ∀ i, f i = v → D i = 0) : Finsupp.mapDomain f D v = 0 := by
-  classical
-  rw [Finsupp.mapDomain, Finsupp.sum_apply]
-  refine Finset.sum_eq_zero fun i _ => ?_
-  simp only [Finsupp.single_apply]
-  split_ifs with hi
-  · exact h i hi
-  · rfl
 
 theorem inv_mem_of_isUnit {S : ValuationSubring F} {x : F} (hx : x ∈ S) (hu : IsUnit (⟨x, hx⟩ : S)) :
     x⁻¹ ∈ S := by
@@ -355,15 +306,6 @@ theorem reduceFst_ne_of_fixed {v : Place k Fb} (hv : φ (φ v) = v) {W : Place Q
     apply h2
     apply frobOnPlacesGeomLevel_injective k 1 data hKr
     rw [← h1]; exact hv
-theorem reduceSnd_ne_of_fixed {v : Place k Fb} (hv : φ (φ v) = v) {W : Place QQ FF}
-    (hW : P.IsStrictFst W ∨ P.IsStrictSnd W) : P.reduceSnd W ≠ v := by
-  rintro rfl
-  rcases hW with ⟨h1, h2⟩ | ⟨h1, h2⟩
-  · apply h2
-    apply frobOnPlacesGeomLevel_injective k 1 data hKr
-    rw [h1]; exact hv
-  · exact h2 hv
-
 end Tuple
 
 section Faces

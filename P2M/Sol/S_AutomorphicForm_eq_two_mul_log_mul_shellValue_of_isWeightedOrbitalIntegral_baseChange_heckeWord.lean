@@ -277,26 +277,6 @@ theorem exists_unit_eq_mul_zpow_of_norm_eq {ϖ : Ou} (hϖ : Irreducible ϖ) (hϖ
 theorem valued_coe_unit (e : Ouˣ) : Valued.v (((e : Ou) : Fu)) = 1 :=
   HeightOneSpectrum.adicCompletionIntegers.isUnit_iff_valued_eq_one.1 e.isUnit
 
-theorem sum_indicator_heckeWord_diagUnits2_of_norm_eq
-    (ϖ : Ou) (hϖ : Irreducible ϖ) (hϖ0 : algebraMap Ou Fu ϖ ≠ 0)
-    (n : ℕ) (rT : Fin n → GL (Fin 2) Fu)
-    (hrT : IsHeckeCosetSystem (integralSubgroup Ou Fu) (diagPi ϖ hϖ0) rT)
-    (z : GL (Fin 2) Fu) (hz : (z : Matrix (Fin 2) (Fin 2) Fu) = algebraMap Ou Fu ϖ • (1 : Matrix (Fin 2) (Fin 2) Fu))
-    (W : ℕ → ℕ → ℕ) (h00 : W 0 0 = 1) (h0s : ∀ d : ℕ, W 0 (d + 1) = 0)
-    (hroot : ∀ k : ℕ, W (k + 1) 0 = (Ideal.absNorm u.asIdeal + 1) * W k 1)
-    (hstep : ∀ k d : ℕ, W (k + 1) (d + 1) = W k d + Ideal.absNorm u.asIdeal * W k (d + 2))
-    (k j : ℕ) (α β : Fuˣ) (ra rb : ℤ)
-    (hα : ‖(α : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-ra))
-    (hβ : ‖(β : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-rb)) :
-    ∑ ι : Fin k → Fin n, (localIntegralSet F u).indicator (fun _ => (1 : ℂ))
-        (((List.ofFn fun i => rT (ι i)).prod * z ^ j)⁻¹ * (diagUnits2 α β * unipotentGL2 (0 : Fu))) =
-      ((if ra + rb = (k : ℤ) + 2 * j then W k (ra + rb - 2 * min ra rb).natAbs else 0 : ℕ) : ℂ) := by
-  obtain ⟨uα, huα⟩ := exists_unit_eq_mul_zpow_of_norm_eq F u hϖ hϖ0 hα
-  obtain ⟨uβ, huβ⟩ := exists_unit_eq_mul_zpow_of_norm_eq F u hϖ hϖ0 hβ
-  exact sum_indicator_heckeWord_diagUnits2_mul_unipotentGL2 F u ϖ hϖ hϖ0 n rT hrT z hz W h00 h0s hroot hstep k j
-    α β uα uβ ra rb huα huβ 0 (min ra rb) le_rfl ⟨0, by rw [mul_zero, map_zero, mul_zero]⟩
-    (fun h => absurd h (lt_irrefl _))
-
 theorem sum_indicator_heckeWord_diagUnits2_mul_unipotentGL2_of_norm_eq
     (ϖ : Ou) (hϖ : Irreducible ϖ) (hϖ0 : algebraMap Ou Fu ϖ ≠ 0)
     (n : ℕ) (rT : Fin n → GL (Fin 2) Fu)
@@ -359,31 +339,6 @@ theorem eq_zero_or_exists_norm_eq_zpow (t : Fu) : t = 0 ∨ ∃ s : ℤ, ‖t‖
     refine ⟨-WithZero.log (Valued.v t), ?_⟩
     rw [neg_neg]; exact norm_eq_zpow_log F u ht
 
-theorem sum_indicator_heckeWord_diagUnits2_mul_unipotentGL2_eq_zero_of_ne
-    (ϖ : Ou) (hϖ : Irreducible ϖ) (hϖ0 : algebraMap Ou Fu ϖ ≠ 0)
-    (n : ℕ) (rT : Fin n → GL (Fin 2) Fu)
-    (hrT : IsHeckeCosetSystem (integralSubgroup Ou Fu) (diagPi ϖ hϖ0) rT)
-    (z : GL (Fin 2) Fu) (hz : (z : Matrix (Fin 2) (Fin 2) Fu) = algebraMap Ou Fu ϖ • (1 : Matrix (Fin 2) (Fin 2) Fu))
-    (k j : ℕ) (α β : Fuˣ) (ra rb : ℤ)
-    (hα : ‖(α : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-ra))
-    (hβ : ‖(β : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-rb))
-    (hne : ra + rb ≠ (k : ℤ) + 2 * j) (t : Fu) :
-    ∑ ι : Fin k → Fin n, (localIntegralSet F u).indicator (fun _ => (1 : ℂ))
-        (((List.ofFn fun i => rT (ι i)).prod * z ^ j)⁻¹ * (diagUnits2 α β * unipotentGL2 t)) = 0 := by
-  classical
-
-  let W : ℕ → ℕ → ℕ := fun k d => Nat.rec (motive := fun _ => ℕ → ℕ) (fun d => if d = 0 then 1 else 0)
-    (fun _ Wk d => if d = 0 then (Ideal.absNorm u.asIdeal + 1) * Wk 1 else Wk (d - 1) + Ideal.absNorm u.asIdeal * Wk (d + 1)) k d
-  have h00 : W 0 0 = 1 := rfl
-  have h0s : ∀ d : ℕ, W 0 (d + 1) = 0 := fun d => rfl
-  have hroot : ∀ k : ℕ, W (k + 1) 0 = (Ideal.absNorm u.asIdeal + 1) * W k 1 := fun k => rfl
-  have hstep : ∀ k d : ℕ, W (k + 1) (d + 1) = W k d + Ideal.absNorm u.asIdeal * W k (d + 2) := fun k d => rfl
-  rcases eq_zero_or_exists_norm_eq_zpow F u t with rfl | ⟨s, hs⟩
-  · rw [sum_indicator_heckeWord_diagUnits2_of_norm_eq F u ϖ hϖ hϖ0 n rT hrT z hz W h00 h0s hroot hstep k j α β ra rb hα hβ,
-      if_neg hne, Nat.cast_zero]
-  · rw [sum_indicator_heckeWord_diagUnits2_mul_unipotentGL2_of_norm_eq F u ϖ hϖ hϖ0 n rT hrT z hz W h00 h0s hroot hstep
-      k j α β ra rb hα hβ t s hs, if_neg hne, Nat.cast_zero]
-
 theorem norm_units_div_eq_zpow (α β : Fuˣ) (ra rb : ℤ)
     (hα : ‖(α : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-ra))
     (hβ : ‖(β : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-rb)) :
@@ -391,16 +346,6 @@ theorem norm_units_div_eq_zpow (α β : Fuˣ) (ra rb : ℤ)
   have hN : (0 : ℝ) < (Ideal.absNorm u.asIdeal : ℝ) := by have := one_lt_absNorm F u; linarith
   rw [Units.val_mul, Units.val_inv_eq_inv_val, norm_mul, norm_inv, hα, hβ, ← zpow_neg, neg_neg,
     ← zpow_add₀ hN.ne', show -rb + ra = ra - rb by ring]
-
-theorem norm_units_div_eq_one_iff (α β : Fuˣ) (ra rb : ℤ)
-    (hα : ‖(α : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-ra))
-    (hβ : ‖(β : Fu)‖ = (Ideal.absNorm u.asIdeal : ℝ) ^ (-rb)) :
-    ‖((β * α⁻¹ : Fuˣ) : Fu)‖ = 1 ↔ ra = rb := by
-  have hN := one_lt_absNorm F u
-  rw [norm_units_div_eq_zpow F u α β ra rb hα hβ, ← zpow_zero (Ideal.absNorm u.asIdeal : ℝ)]
-  constructor
-  · intro h; have := zpow_right_injective₀ (by linarith) hN.ne' h; omega
-  · intro h; rw [h, sub_self]
 
 end NumberFieldPlace
 

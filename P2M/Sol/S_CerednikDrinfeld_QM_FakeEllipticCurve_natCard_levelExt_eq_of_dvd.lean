@@ -56,9 +56,6 @@ section Basic
 variable (E : FakeEllipticCurve Λ N k)
 
 theorem add_def (P Q : Pt E) : P + Q = E.L.mul (𝟙 (Spec (CommRingCat.of k))) P Q := rfl
-theorem zero_def : (0 : Pt E) = E.L.one (𝟙 (Spec (CommRingCat.of k))) := rfl
-theorem neg_def (P : Pt E) : -P = E.L.inv (𝟙 (Spec (CommRingCat.of k))) P := rfl
-
 theorem nsmulPt_eq_nsmul (n : ℕ) (P : Pt E) : nsmulPt E.L (𝟙 (Spec (CommRingCat.of k))) n P = n • P := by
   induction n with
   | zero => rw [zero_nsmul]; rfl
@@ -67,8 +64,6 @@ theorem nsmulPt_eq_nsmul (n : ℕ) (P : Pt E) : nsmulPt E.L (𝟙 (Spec (CommRin
     rfl
 
 noncomputable def actPt (m : ↥Λ) (P : Pt E) : Pt E := pushPt (E.act m) (E.act_over m) P
-
-theorem actPt_def (m : ↥Λ) (P : Pt E) : actPt E m P = pushPt (E.act m) (E.act_over m) P := rfl
 
 theorem actPt_add (m : ↥Λ) (P Q : Pt E) : actPt E m (P + Q) = actPt E m P + actPt E m Q :=
   E.act_hom m (𝟙 (Spec (CommRingCat.of k))) P Q
@@ -99,11 +94,6 @@ theorem actPt_zero (m : ↥Λ) : actPt E m 0 = 0 := by
   rw [add_zero] at h
   exact left_eq_add.1 h
 
-theorem actPt_nsmul (m : ↥Λ) (n : ℕ) (P : Pt E) : actPt E m (n • P) = n • actPt E m P := by
-  induction n with
-  | zero => rw [zero_nsmul, zero_nsmul, actPt_zero]
-  | succ n ih => rw [succ_nsmul, succ_nsmul, actPt_add, ih]
-
 noncomputable def actHom (P₀ : Pt E) : ↥Λ →+ Pt E where
   toFun m := actPt E m P₀
   map_zero' := actPt_zero_left E P₀
@@ -131,9 +121,6 @@ noncomputable def rho (hΛ : QuaternionAlgebra.IsOrder Λ) (P₀ : Pt E) (n : �
     apply Subtype.ext
     show actPt E n (P.1 + Q.1) = actPt E n P.1 + actPt E n Q.1
     exact actPt_add E n P.1 Q.1
-
-theorem rho_apply_coe (hΛ : QuaternionAlgebra.IsOrder Λ) (P₀ : Pt E) (n : ↥Λ) (P : ↥(orbit E P₀)) :
-    ((rho E hΛ P₀ n P : ↥(orbit E P₀)) : Pt E) = actPt E n P.1 := rfl
 
 theorem rho_one (hΛ : QuaternionAlgebra.IsOrder Λ) (P₀ : Pt E) (h : (1 : ℍ[ℚ, a, b]) ∈ Λ) :
     rho E hΛ P₀ ⟨1, h⟩ = AddMonoidHom.id _ := by

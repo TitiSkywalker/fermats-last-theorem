@@ -491,11 +491,6 @@ lemma locPush_locPush {C : Rep k (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClos
   obtain ⟨c, rfl⟩ := Submodule.Quotient.mk_surjective _ y
   rfl
 
-lemma locPush_sub_smul {H : Type} [Group H] (f : H →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (y w : continuousH2 f (Rep.res f A)) (c : k) :
-    locPush ψ hψ f (y - c • w) = locPush ψ hψ f y - c • locPush ψ hψ f w := by
-  rw [map_sub, map_smul]
-
 end Push
 
 section CoindMaps

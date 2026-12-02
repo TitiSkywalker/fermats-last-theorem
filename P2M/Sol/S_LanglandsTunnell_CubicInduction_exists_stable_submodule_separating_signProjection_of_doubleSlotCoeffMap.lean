@@ -27,13 +27,6 @@ def Eqv (ν : Fin 3 → ℂ) (F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) : Prop :=
     ∀ g : AdelicGL 3 (𝓞 ℚ) ℚ, F (WhittakerBlock.archRealLift3 t * g) =
       (∏ a : Fin 3, ((t a a : ℝ) : ℂ) ^ (ν a + (![1, 0, -1] : Fin 3 → ℂ) a)) * F g
 
-def Orth (o : Fin 3 → Fin 3 → ℝ) : Prop := (∀ i j : Fin 3, ∑ a : Fin 3, o a i * o a j = if i = j then 1 else 0)
-
-noncomputable def PIv (ε : Fin 3 → Fin 2) (k₁ : AdelicGL 3 (𝓞 ℚ) ℚ) (F : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (o : Fin 3 → Fin 3 → ℝ) : ℂ :=
-  (1 / 8 : ℂ) * ∑ τ : Fin 3 → Fin 2, (-1 : ℂ) ^ (∑ a : Fin 3, (ε a : ℕ) * (τ a : ℕ)) *
-    F (WhittakerBlock.archRealLift3 (fun a b => if a = b then (-1 : ℝ) ^ (τ a : ℕ) else 0) *
-      (WhittakerBlock.archRealLift3 o * k₁))
-
 theorem MFLAT (M : Submodule ℂ (AdelicGL 3 (𝓞 ℚ) ℚ → ℂ))
     (h4 : ∀ w ∈ M, ∀ k : AdelicGL 3 (𝓞 ℚ) ℚ, (∀ p : HeightOneSpectrum (𝓞 ℚ), componentAt3 (𝓞 ℚ) ℚ p k = 1) → archComponent3 (𝓞 ℚ) ℚ k ∈ orth3 → (fun g => w (g * k)) ∈ M)
     (h5 : ∀ w ∈ M, ∀ i j : Fin 3, WhittakerBlock.archDeriv i j w ∈ M)

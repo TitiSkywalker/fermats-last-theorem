@@ -313,64 +313,6 @@ theorem dickson_one_eval_eq_of_pow_eq (c u v : R) (M : ℕ) (huv : u * v = c)
     (dickson 1 c M).eval (u + v) = c ^ M + 1 := by
   rw [dickson_one_eval_add c u v huv M, hu, hv]
 
-theorem dickson_one_eval_map {S : Type*} [CommRing S] (f : R →+* S) (c a : R) (M : ℕ)
-    (h : (dickson 1 c M).eval a = c ^ M + 1) :
-    (dickson 1 (f c) M).eval (f a) = f c ^ M + 1 := by
-  rw [← map_dickson f, eval_map, eval₂_hom, h, map_add, map_pow, map_one]
-
-theorem sub_one_le_norm_of_dickson_eval_eq (ℓ : ℝ) (hℓ : 0 ≤ ℓ) (M : ℕ) (hM : M ≠ 0) (a : ℂ)
-    (h : (dickson 1 (ℓ : ℂ) M).eval a = (ℓ : ℂ) ^ M + 1) :
-    ℓ - 1 ≤ ‖a‖ := by
-
-  obtain ⟨α, β, hsum, hprod⟩ : ∃ α β : ℂ, α + β = a ∧ α * β = ℓ := by
-    have hdeg : 0 < (X ^ 2 - C a * X + C (ℓ : ℂ) : ℂ[X]).degree := by
-      have : (X ^ 2 - C a * X + C (ℓ : ℂ) : ℂ[X]).degree = 2 := by
-        compute_degree!
-      rw [this]; norm_num
-    obtain ⟨α, hα⟩ := Complex.exists_root hdeg
-    have hα' : α ^ 2 - a * α + ℓ = 0 := by
-      simpa [IsRoot.def, eval_sub, eval_add, eval_mul, eval_pow, eval_X, eval_C] using hα
-    exact ⟨α, a - α, by ring, by linear_combination -hα'⟩
-  have hD : α ^ M + β ^ M = (ℓ : ℂ) ^ M + 1 := by
-    rw [← dickson_one_eval_add (ℓ : ℂ) α β hprod M, hsum, h]
-  have hpp : α ^ M * β ^ M = (ℓ : ℂ) ^ M := by rw [← mul_pow, hprod]
-
-  have hquad : (α ^ M - 1) * (α ^ M - (ℓ : ℂ) ^ M) = 0 := by
-    linear_combination (-1 : ℂ) * hpp + α ^ M * hD
-  have hcases : α ^ M = 1 ∨ β ^ M = 1 := by
-    rcases mul_eq_zero.mp hquad with h1 | h2
-    · exact Or.inl (sub_eq_zero.mp h1)
-    · exact Or.inr (by linear_combination hD - sub_eq_zero.mp h2)
-  have hnorm : ‖α‖ * ‖β‖ = ℓ := by
-    rw [← norm_mul, hprod, Complex.norm_real, Real.norm_of_nonneg hℓ]
-  have hone : ∀ z : ℂ, z ^ M = 1 → ‖z‖ = 1 := fun z hz =>
-    (pow_eq_one_iff_of_nonneg (norm_nonneg z) hM).mp (by rw [← norm_pow, hz, norm_one])
-
-  have htri₁ : ‖β‖ - ‖α‖ ≤ ‖a‖ := by
-    have := norm_sub_norm_le β (-α)
-    rwa [norm_neg, sub_neg_eq_add, add_comm, hsum] at this
-  have htri₂ : ‖α‖ - ‖β‖ ≤ ‖a‖ := by
-    have := norm_sub_norm_le α (-β)
-    rwa [norm_neg, sub_neg_eq_add, hsum] at this
-  rcases hcases with h1 | h1
-  · have hα1 := hone α h1
-    rw [hα1, one_mul] at hnorm
-    linarith
-  · have hβ1 := hone β h1
-    rw [hβ1, mul_one] at hnorm
-    linarith
-
-theorem injective_of_isIntegral_int {A B : Type*} [CommRing A] [IsDomain A]
-    [Algebra.IsIntegral ℤ A] [Ring B] [CharZero B] (f : A →+* B) :
-    Function.Injective f := by
-  rw [RingHom.injective_iff_ker_eq_bot]
-  apply Ideal.eq_bot_of_comap_eq_bot (R := ℤ)
-  rw [eq_bot_iff]
-  intro n hn
-  rw [Ideal.mem_comap, RingHom.mem_ker, eq_intCast, map_intCast, Int.cast_eq_zero] at hn
-  rw [hn]
-  exact Ideal.zero_mem ⊥
-
 theorem dickson_eval_eq_of_injective {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B)
     (hf : Function.Injective f) (ℓ : ℤ) (M : ℕ) (a : A)
     (h : (dickson 1 ((ℓ : B)) M).eval (f a) = (ℓ : B) ^ M + 1) :
@@ -401,15 +343,6 @@ theorem toEndK_comm {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module 
     Function.comp_apply, LinearMap.coe_restrictScalars]
   rw [Representation.asModuleEquiv_symm_map_rho, c.map_smul,
     Representation.asModuleEquiv_map_smul, Representation.asAlgebraHom_of]
-
-theorem toEndK_algebraMap {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V]
-    (ρ : Representation K G V) (t : K) :
-    toEndK ρ (algebraMap K (Module.End (MonoidAlgebra K G) ρ.asModule) t)
-      = t • (1 : Module.End K V) := by
-  ext v
-  simp only [toEndK, LinearMap.coe_comp, LinearEquiv.coe_coe, Function.comp_apply,
-    LinearMap.coe_restrictScalars, Module.algebraMap_end_apply, map_smul,
-    LinearEquiv.apply_symm_apply, LinearMap.smul_apply, Module.End.one_apply]
 
 theorem exists_commuting_of_not_surjective
     {K G V : Type} [Field K] [Group G] [AddCommGroup V] [Module K V] [FiniteDimensional K V]

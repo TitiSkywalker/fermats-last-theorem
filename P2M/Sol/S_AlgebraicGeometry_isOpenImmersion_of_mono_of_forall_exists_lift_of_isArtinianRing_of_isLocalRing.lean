@@ -170,13 +170,6 @@ p2m_reactivate "P2MW.S_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exist
 
 namespace E3bGlue
 
-theorem isNoetherianRing_stalk {R : Type u} [CommRing R] [IsNoetherianRing R] (p : ↥(Spec (CommRingCat.of R))) :
-    IsNoetherianRing ((Spec (CommRingCat.of R)).presheaf.stalk p) := by
-  letI : Algebra R ↑((Spec (CommRingCat.of R)).presheaf.stalk p) := (StructureSheaf.toStalk R p).hom.toAlgebra
-  haveI : IsLocalization.AtPrime (↑((Spec (CommRingCat.of R)).presheaf.stalk p)) p.asIdeal :=
-    StructureSheaf.IsLocalization.to_stalk R p
-  exact IsLocalization.isNoetherianRing p.asIdeal.primeCompl _ inferInstance
-
 end E3bGlue
 p2m_reactivate "P2MW.S_AlgebraicGeometry_isOpenImmersion_of_mono_of_forall_exists_lift_of_isArtinianRing_of_isLocalRing.E3bGlue"
 

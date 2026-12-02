@@ -32,26 +32,6 @@ p2m_open "AlgebraicGeometry.RelPicard AlgebraicGeometry"
 
 variable {R : Type u} [CommRing R]
 
-theorem twoAffineOpenCover_ext {X : Scheme.{u}} {𝒱 𝒲 : X.TwoAffineOpenCover}
-    (h0 : 𝒱.U0 = 𝒲.U0) (h1 : 𝒱.U1 = 𝒲.U1) : 𝒱 = 𝒲 := by
-  obtain ⟨U0, U1, p1, p2, p3, p4⟩ := 𝒱
-  obtain ⟨U0', U1', q1, q2, q3, q4⟩ := 𝒲
-  change U0 = U0' at h0
-  change U1 = U1' at h1
-  subst h0
-  subst h1
-  rfl
-
-theorem finrank_sectionsOf_eq_of_iso {S : Type u} [CommRing S] {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of S))
-    (𝒱 : X.TwoAffineOpenCover) {M M' : X.Modules} (e : M ≅ M') :
-    Module.finrank S (𝒱.sectionsOf x M).H0 = Module.finrank S (𝒱.sectionsOf x M').H0 ∧
-      Module.finrank S (𝒱.sectionsOf x M).H1 = Module.finrank S (𝒱.sectionsOf x M').H1 := by
-  obtain ⟨𝒱', hU0, hU1, ⟨e0⟩, ⟨e1⟩⟩ := Scheme.TwoAffineOpenCover.exists_linearEquiv_sectionsOf_of_iso x x (Iso.refl X)
-    (Category.id_comp x) 𝒱 M' M (e ≪≫ ((Scheme.Modules.pullbackId X).app M').symm)
-  have h𝒱 : 𝒱' = 𝒱 := twoAffineOpenCover_ext (hU0.trans (Scheme.Hom.id_preimage _)) (hU1.trans (Scheme.Hom.id_preimage _))
-  subst h𝒱
-  exact ⟨e0.finrank_eq, e1.finrank_eq⟩
-
 lemma locallyOfFiniteType_Spec_algebraMap (A₀ : Type u) [CommRing A₀] [Algebra R A₀] [Algebra.FiniteType R A₀] :
     LocallyOfFiniteType (Spec.map (CommRingCat.ofHom (algebraMap R A₀))) := by
   rw [HasRingHomProperty.Spec_iff (P := @LocallyOfFiniteType), CommRingCat.hom_ofHom]
@@ -78,29 +58,6 @@ lemma exists_geometricPoint (A : Type u) [CommRing A] (P : Spec (CommRingCat.of 
   rw [IsLocalRing.maximalIdeal_eq_bot, ← RingHom.ker_eq_comap_bot, CommRingCat.hom_ofHom, ← RingHom.comap_ker,
     (RingHom.injective_iff_ker_eq_bot _).mp (algebraMap P.asIdeal.ResidueField _).injective,
     ← RingHom.ker_eq_comap_bot, Ideal.ker_algebraMap_residueField]
-
-theorem exists_algebra_eq_specMap_comp_specMap {A : Type u} [CommRing A] (𝔭 : PrimeSpectrum A) {k : Type u} [Field k]
-    (s : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of A)) (hs : s (IsLocalRing.closedPoint k) = 𝔭) :
-    ∃ (_ : Algebra 𝔭.asIdeal.ResidueField k),
-      s = Scheme.TwoAffineOpenCover.specMap 𝔭.asIdeal.ResidueField k ≫
-        Scheme.TwoAffineOpenCover.specMap A 𝔭.asIdeal.ResidueField := by
-  obtain ⟨φ, rfl⟩ : ∃ φ : A →+* k, Spec.map (CommRingCat.ofHom φ) = s :=
-    ⟨(Spec.preimage s).hom, by rw [CommRingCat.ofHom_hom, Spec.map_preimage]⟩
-  have hker : 𝔭.asIdeal = RingHom.ker φ := by
-    rw [← hs]
-    change Ideal.comap φ (IsLocalRing.maximalIdeal k) = RingHom.ker φ
-    rw [IsLocalRing.maximalIdeal_eq_bot, ← RingHom.ker_eq_comap_bot]
-  have hunit : 𝔭.asIdeal.primeCompl ≤ Submonoid.comap φ (IsUnit.submonoid k) := fun a ha => by
-    simp only [Submonoid.mem_comap, IsUnit.mem_submonoid_iff, isUnit_iff_ne_zero]
-    exact fun h0 => ha (show a ∈ 𝔭.asIdeal by rw [hker]; exact RingHom.mem_ker.mpr h0)
-  let ψ : 𝔭.asIdeal.ResidueField →+* k := Ideal.ResidueField.lift 𝔭.asIdeal φ hker.le hunit
-  letI : Algebra 𝔭.asIdeal.ResidueField k := ψ.toAlgebra
-  have hcomp : (algebraMap 𝔭.asIdeal.ResidueField k).comp (algebraMap A 𝔭.asIdeal.ResidueField) = φ := by
-    ext a
-    exact Ideal.ResidueField.lift_algebraMap 𝔭.asIdeal φ hker.le hunit a
-  refine ⟨ψ.toAlgebra, ?_⟩
-  rw [Scheme.TwoAffineOpenCover.specMap, Scheme.TwoAffineOpenCover.specMap, ← Spec.map_comp,
-    ← CommRingCat.ofHom_comp, hcomp]
 
 variable {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R)) (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
 

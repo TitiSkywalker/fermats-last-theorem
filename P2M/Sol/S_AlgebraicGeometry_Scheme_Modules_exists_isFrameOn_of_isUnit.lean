@@ -26,8 +26,6 @@ theorem rO_rO {A B C : X.Opens} (hBA : B ≤ A) (hCB : C ≤ B) (g : Γ(X, A)) :
   change (X.presheaf.map (homOfLE hBA).op ≫ X.presheaf.map (homOfLE hCB).op).hom g = _
   rw [← Functor.map_comp]; rfl
 
-theorem rO_irrel {A B : X.Opens} (h h' : B ≤ A) (g : Γ(X, A)) : rO h g = rO h' g := rfl
-
 theorem rO_refl {A : X.Opens} (g : Γ(X, A)) : rO (le_refl A) g = g := by
   change (X.presheaf.map (homOfLE (le_refl A)).op).hom g = g
   rw [Subsingleton.elim (homOfLE (le_refl A)) (𝟙 A), op_id, X.presheaf.map_id]; rfl
@@ -202,8 +200,6 @@ theorem prePt_isSheaf : TopCat.Presheaf.IsSheaf (prePt U V t) := by
 
 noncomputable def L : X.Modules :=
   ⟨P U V t, prePt_isSheaf U V t⟩
-
-theorem sections_eq (T : X.Opens) : (Γ(L U V t, T) : Type u) = pairs U V t T := rfl
 
 section Frames
 

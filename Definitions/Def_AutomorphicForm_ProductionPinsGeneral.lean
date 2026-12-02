@@ -249,11 +249,6 @@ noncomputable def classRepTranslates : Finset (AdelicGL2 (𝓞 F) F) :=
   haveI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
   Finset.univ.map (classRepEmbedding F)
 
-theorem card_classRepTranslates :
-    (classRepTranslates F).card = Nat.card (ClassGroup (𝓞 F) ⧸ (classSq F).range) := by
-  letI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
-  rw [classRepTranslates, Finset.card_map, Finset.card_univ, Nat.card_eq_fintype_card]
-
 theorem one_mem_classRepTranslates : (1 : AdelicGL2 (𝓞 F) F) ∈ classRepTranslates F := by
   letI := Fintype.ofFinite (ClassGroup (𝓞 F) ⧸ (classSq F).range)
   rw [classRepTranslates, Finset.mem_map]
@@ -402,24 +397,9 @@ def IsArithGenuineCuspRealizableVia (pins : CarrierPins F) {R : Type*} [CommRing
     (ι : R →+* ℂ) (Φ : HeckeEigensystem F R) : Prop :=
   IsArithGenuineCuspRealizable F pins (Φ.map ι)
 
-def genuineCuspNotionOf
-    (pins : ∀ (F : Type) [Field F] [NumberField F], CarrierPins F) :
-    CuspidalityNotion ℂ where
-  IsCusp := fun F _i1 _i2 Φ => @IsArithGenuineCuspRealizable F _i1 _i2 (pins F) Φ
-
 theorem isGenuineCuspRealizable_iff (pins : CarrierPins F) (Φ : HeckeEigensystem F ℂ) :
     IsGenuineCuspRealizable F pins Φ ↔
       ∃ R : SmoothCuspRealizationAt F pins Φ, Continuous R.toFun := Iff.rfl
-
-theorem IsGenuineCuspRealizable.isSmoothCuspRealizable {pins : CarrierPins F}
-    {Φ : HeckeEigensystem F ℂ} (h : IsGenuineCuspRealizable F pins Φ) :
-    IsSmoothCuspRealizable F pins Φ :=
-  ⟨h.choose⟩
-
-theorem IsArithGenuineCuspRealizable.isArithCuspRealizable {pins : CarrierPins F}
-    {Φ : HeckeEigensystem F ℂ} (h : IsArithGenuineCuspRealizable F pins Φ) :
-    IsArithCuspRealizable F pins Φ :=
-  h.isSmoothCuspRealizable
 
 end AutomorphicForm
 

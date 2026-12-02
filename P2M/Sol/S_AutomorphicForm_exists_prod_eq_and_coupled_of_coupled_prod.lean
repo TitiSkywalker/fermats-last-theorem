@@ -66,11 +66,6 @@ def prodCentEquiv (γ₁ : G₁) (γ₂ : G₂) :
       ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
         ((continuous_snd.comp continuous_subtype_val).subtype_mk _) }
 
-theorem prodCentEquiv_apply_coe (γ₁ : G₁) (γ₂ : G₂)
-    (t : Subgroup.centralizer ({γ₁} : Set G₁) × Subgroup.centralizer ({γ₂} : Set G₂)) :
-    ((prodCentEquiv γ₁ γ₂ t : Subgroup.centralizer ({(γ₁, γ₂)} : Set (G₁ × G₂))) : G₁ × G₂) =
-      ((t.1 : G₁), (t.2 : G₂)) := rfl
-
 def prodTorusEquiv (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂) :
     sigmaCentralizer θ₁ δ₁ × sigmaCentralizer θ₂ δ₂ ≃ₜ* sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂) :=
   { toMulEquiv := prodTorusMulEquiv θ₁ θ₂ δ₁ δ₂
@@ -79,11 +74,6 @@ def prodTorusEquiv (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G�
     continuous_invFun :=
       ((continuous_fst.comp continuous_subtype_val).subtype_mk _).prodMk
         ((continuous_snd.comp continuous_subtype_val).subtype_mk _) }
-
-theorem prodTorusEquiv_apply_coe (θ₁ : G₁ →* G₁) (θ₂ : G₂ →* G₂) (δ₁ : G₁) (δ₂ : G₂)
-    (t : sigmaCentralizer θ₁ δ₁ × sigmaCentralizer θ₂ δ₂) :
-    ((prodTorusEquiv θ₁ θ₂ δ₁ δ₂ t : sigmaCentralizer (θ₁.prodMap θ₂) (δ₁, δ₂)) : G₁ × G₂) =
-      ((t.1 : G₁), (t.2 : G₂)) := rfl
 
 theorem isClosed_sigmaCentralizer {G : Type} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [T2Space G]
     {θ : G →* G} (hθ : Continuous θ) (δ : G) :
@@ -189,10 +179,6 @@ noncomputable def corrEquiv (φ : G →* H) (hφ : IsClosedEmbedding φ) (C : Su
         rw [← ht]; group
       rw [hid]
       exact (continuous_const.mul continuous_subtype_val).mul continuous_const }
-
-theorem corrEquiv_apply_coe (φ : G →* H) (hφ : IsClosedEmbedding φ) (C : Subgroup G) (T : Subgroup H) (y : H)
-    (hCT : ∀ s ∈ C, y * φ s * y⁻¹ ∈ T) (hTC : ∀ t ∈ T, ∃ s ∈ C, φ s = y⁻¹ * t * y) (s : C) :
-    ((corrEquiv φ hφ C T y hCT hTC s : T) : H) = y * φ s * y⁻¹ := rfl
 
 end Corr
 

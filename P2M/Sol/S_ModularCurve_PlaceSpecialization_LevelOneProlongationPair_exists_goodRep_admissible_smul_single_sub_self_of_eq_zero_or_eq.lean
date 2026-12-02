@@ -106,20 +106,6 @@ theorem heckeAlphaBar_jOne :
   rw [coe_heckeAlphaBar]
   rfl
 
-theorem coeffEmb_qExpand_jq :
-    coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ (1 * q) jq) = qExpand (AlgebraicClosure ℚ) q (coeffEmb (AlgebraicClosure ℚ) jq) := by
-  show coeffMap (algebraMap ℚ (AlgebraicClosure ℚ)) (qExpand ℚ (1 * q) jq) = _
-  rw [ModularCurve.coeffMap_qExpand, qExpand_congr (one_mul q)]
-  rfl
-
-theorem heckeBetaBar_jOne :
-    heckeBetaBar (AlgebraicClosure ℚ) 1 q jOne = (⟨coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ (1 * q) jq),
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (jqd_mem_full (1 * q) (dvd_refl (1 * q)))⟩ : modularFunctionFieldBar (1 * q)) := by
-  apply Subtype.ext
-  rw [coe_heckeBetaBar]
-  exact (coeffEmb_qExpand_jq q).symm
-
 end ModularCurve.AsmAux
 
 namespace ModularCurve
@@ -499,16 +485,6 @@ theorem degree_mapDomain_redSnd [IsAlgClosed k] (D : Divisor (AlgebraicClosure �
   degree_mapDomain_of_deg_eq_one _ D (ModularCurve.deg_eq_one_modularFunctionFieldBar (1 * q))
     (ModularCurve.place_deg_eq_one_of_isAlgClosed k 1)
 
-theorem reduceFst_eq_redFst : P.reduceFst = P.redFst := rfl
-theorem reduceSnd_eq_redSnd : P.reduceSnd = P.redSnd := rfl
-theorem fstDiv_eq_fstPart (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : P.fstDiv D = P.fstPart D := rfl
-theorem sndDiv_eq_sndPart (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : P.sndDiv D = P.sndPart D := rfl
-theorem isGoodDiv_iff_isGoodDivisor (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) :
-    P.IsGoodDiv D ↔ P.IsGoodDivisor D := Iff.rfl
-theorem glueData_eq_levelOneGlueData
-    (S : Finset (Place k ↥(modularFunctionFieldC k 1) × Place k ↥(modularFunctionFieldC k 1)))
-    (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) : P.glueData S D = P.levelOneGlueData S D := rfl
-
 theorem glueData_mem_admissible [IsAlgClosed k] [DecidableEq k]
     (W : Finset (Place k ↥(modularFunctionFieldC k 1))) (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q 1 k)
     (D : Divisor (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
@@ -548,15 +524,6 @@ p2m_open "ModularCurve"
 section Bridges
 variable (q : ℕ) [Fact q.Prime]
 
-theorem heckeAlphaBar_j :
-    heckeAlphaBar (AlgebraicClosure ℚ) 1 q (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-          coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-            (modularFunctionField_le_full 1 (jq_mem 1))⟩ : modularFunctionFieldBar 1) = (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full (1 * q) (jq_mem (1 * q)))⟩ : modularFunctionFieldBar (1 * q)) := by
-  apply Subtype.ext
-  rw [coe_heckeAlphaBar]
-
 theorem heckeBetaBar_j :
     heckeBetaBar (AlgebraicClosure ℚ) 1 q (⟨coeffEmb (AlgebraicClosure ℚ) jq,
           coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
@@ -569,31 +536,6 @@ theorem heckeBetaBar_j :
     = coeffMap (algebraMap ℚ (AlgebraicClosure ℚ)) (qExpand ℚ (1 * q) jq)
   rw [ModularCurve.coeffMap_qExpand, qExpand_congr (one_mul q)]
   rfl
-
-theorem ord_jF_sub_eq_zero_of_ord_pos_of_ne {A : ValuationSubring (AlgebraicClosure ℚ)}
-    (W : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q))) (c c' : A)
-    (hpos : 0 < W.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full (1 * q) (jq_mem (1 * q)))⟩ : modularFunctionFieldBar (1 * q)) - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) ((c' : A) : AlgebraicClosure ℚ)))
-    (hne : c ≠ c') :
-    W.ord ((⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full (1 * q) (jq_mem (1 * q)))⟩ : modularFunctionFieldBar (1 * q)) - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) ((c : A) : AlgebraicClosure ℚ)) = 0 := by
-  have hne' : ((c' : A) : AlgebraicClosure ℚ) - ((c : A) : AlgebraicClosure ℚ) ≠ 0 :=
-    sub_ne_zero.2 (fun h => hne (Subtype.ext h).symm)
-  have h0 : W.ord (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))
-      (((c' : A) : AlgebraicClosure ℚ) - ((c : A) : AlgebraicClosure ℚ))) = 0 :=
-    AlgebraicCurve.Place.ord_algebraMap W _
-  have hne1 : algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))
-      (((c' : A) : AlgebraicClosure ℚ) - ((c : A) : AlgebraicClosure ℚ)) ≠ 0 := (map_ne_zero _).mpr hne'
-  have hne2 : (⟨coeffEmb (AlgebraicClosure ℚ) jq,
-              coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ)
-                (modularFunctionField_le_full (1 * q) (jq_mem (1 * q)))⟩ : modularFunctionFieldBar (1 * q)) - algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q)) ((c' : A) : AlgebraicClosure ℚ) ≠ 0 := by
-    intro h; rw [h, AlgebraicCurve.Place.ord_zero] at hpos; exact lt_irrefl _ hpos
-  have h := AlgebraicCurve.Place.ord_add_eq_of_lt W hne1 hne2 (by rw [h0]; exact hpos)
-  rw [h0] at h
-  rw [← h, map_sub]
-  congr 1; ring
 
 end Bridges
 
@@ -1203,13 +1145,6 @@ theorem exists_tubeFunction_ofNat1728
   have hu0 : red (u : A) ≠ 0 := by
     rw [Ne, hker]; exact fun hm => (IsLocalRing.mem_maximalIdeal _).1 hm (Units.isUnit u)
   exact ⟨t, h₁t, h₂t, red (u : A), 1, hu0, one_ne_zero, hres₁, by rw [map_one]; exact hres₂, hord⟩
-
-theorem eq_two_or_eq_three {q : ℕ} [Fact q.Prime] (hq : ¬ 5 ≤ q) : q = 2 ∨ q = 3 := by
-  have h2 := (Fact.out : q.Prime).two_le
-  interval_cases q
-  · exact Or.inl rfl
-  · exact Or.inr rfl
-  · exact absurd (Fact.out : Nat.Prime 4) (by decide)
 
 end ModularCurve.AsmWide
 

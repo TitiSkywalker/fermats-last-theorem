@@ -67,11 +67,6 @@ include ht_self in
 theorem tl_self (i : Fin k) : tl r X p hp t ht_over i i = 𝟙 _ := by
   rw [← cancel_mono (V r X p i i).ι, tl_ι, ht_self, Category.id_comp]
 
-include hinv in
-theorem tl_tl (i j : Fin k) : tl r X p hp t ht_over i j ≫ tl r X p hp t ht_over j i = 𝟙 _ := by
-  rw [← cancel_mono (V r X p i j).ι, Category.assoc, tl_ι, Category.id_comp]
-  exact hinv i j _ (tl_ι r X p hp t ht_over i j)
-
 abbrev fV (i j : Fin k) : ((V r X p i j : (X i).Opens) : Scheme.{u}) ⟶ X i := (V r X p i j).ι
 
 theorem range_fst_t_subset (i j l : Fin k) :

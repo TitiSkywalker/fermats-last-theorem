@@ -38,11 +38,7 @@ def comap : Y.OrderedAffineCover where
   isAffineOpen i := (𝒰.isAffineOpen i).preimage f
   iSup_eq_top := by rw [← Scheme.Hom.preimage_iSup, 𝒰.iSup_eq_top]; rfl
 
-theorem comap_ι : (𝒰.comap f).ι = 𝒰.ι := rfl
-
 theorem comap_U (i : 𝒰.ι) : (𝒰.comap f).U i = f ⁻¹ᵁ 𝒰.U i := rfl
-
-theorem comap_Idx (i : ℕ) : (𝒰.comap f).Idx i = 𝒰.Idx i := rfl
 
 theorem comap_face {i : ℕ} (s : 𝒰.Idx (i + 1)) (j : Fin (i + 2)) : (𝒰.comap f).face s j = 𝒰.face s j := rfl
 
@@ -66,16 +62,6 @@ abbrev baseChange : (Limits.pullback π (specMap R A)).OrderedAffineCover :=
   haveI := isAffineHom_fst π A
   𝒰.comap (Limits.pullback.fst π (specMap R A))
 
-theorem baseChange_ι : (𝒰.baseChange π A).ι = 𝒰.ι := rfl
-
-theorem baseChange_U (i : 𝒰.ι) :
-    (𝒰.baseChange π A).U i = (Limits.pullback.fst π (specMap R A)) ⁻¹ᵁ 𝒰.U i := rfl
-
-theorem baseChange_Idx (i : ℕ) : (𝒰.baseChange π A).Idx i = 𝒰.Idx i := rfl
-
-theorem baseChange_face {i : ℕ} (s : 𝒰.Idx (i + 1)) (j : Fin (i + 2)) :
-    (𝒰.baseChange π A).face s j = 𝒰.face s j := rfl
-
 theorem baseChange_inter {i : ℕ} (s : 𝒰.Idx i) :
     (𝒰.baseChange π A).inter s = (Limits.pullback.fst π (specMap R A)) ⁻¹ᵁ 𝒰.inter s :=
   haveI := isAffineHom_fst π A
@@ -84,10 +70,6 @@ theorem baseChange_inter {i : ℕ} (s : 𝒰.Idx i) :
 theorem baseChange_inter_le {i : ℕ} (s : 𝒰.Idx i) :
     (𝒰.baseChange π A).inter s ≤ (Limits.pullback.fst π (specMap R A)) ⁻¹ᵁ 𝒰.inter s :=
   (𝒰.baseChange_inter π A s).le
-
-theorem le_baseChange_inter {i : ℕ} (s : 𝒰.Idx i) :
-    (Limits.pullback.fst π (specMap R A)) ⁻¹ᵁ 𝒰.inter s ≤ (𝒰.baseChange π A).inter s :=
-  (𝒰.baseChange_inter π A s).ge
 
 end BaseChange
 
@@ -99,13 +81,6 @@ open CategoryTheory CategoryTheory.Limits
 
 variable {R : Type u} [CommRing R] {X : Scheme.{u}} (𝒱 : X.TwoAffineOpenCover) (π : X ⟶ Spec (.of R))
   (A : Type u) [CommRing A] [Algebra R A]
-
-theorem toOrderedAffineCover_pullback :
-    (𝒱.pullback π A).toOrderedAffineCover = 𝒱.toOrderedAffineCover.baseChange π A := by
-  unfold Scheme.TwoAffineOpenCover.toOrderedAffineCover Scheme.OrderedAffineCover.baseChange
-    Scheme.OrderedAffineCover.comap
-  congr 1
-  funext i; rcases i with ⟨i⟩; fin_cases i <;> rfl
 
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover
 

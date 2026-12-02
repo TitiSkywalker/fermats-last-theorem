@@ -88,14 +88,6 @@ theorem norm_eq_one_iff_v (x : v.adicCompletion K) :
     have := norm_eq_zpow_of_v_eq_exp K v (k := 0) (by rw [h, WithZero.exp_zero])
     rwa [zpow_zero] at this
 
-theorem zpow_add_one_le_norm_of_lt {x : v.adicCompletion K} {n : ℤ} (h : qv K v ^ n < ‖x‖) :
-    qv K v ^ (n + 1) ≤ ‖x‖ := by
-  rcases norm_eq_zero_or_zpow K v x with h0 | ⟨k, hk⟩
-  · rw [h0] at h; exact absurd h (not_lt.2 (zpow_nonneg (qv_pos K v).le _))
-  · rw [hk] at h ⊢
-    have hlt : n < k := (zpow_lt_zpow_iff_right₀ (one_lt_qv K v)).1 h
-    exact zpow_le_zpow_right₀ (one_lt_qv K v).le (by omega)
-
 theorem exists_norm_eq_inv : ∃ ϖ : v.adicCompletion K, ‖ϖ‖ = (qv K v)⁻¹ := by
   obtain ⟨x, hx⟩ := HeightOneSpectrum.valuedAdicCompletion_surjective K v (WithZero.exp (-1))
   exact ⟨x, by rw [norm_eq_zpow_of_v_eq_exp K v hx, zpow_neg, zpow_one]⟩
@@ -216,10 +208,6 @@ theorem upper_mem_iff {g : GL (Fin 2) Kv} {A B D : Kv}
     · simpa using hy
     · simp
     · simpa using hb.le
-
-theorem unipotentGL2_mem_iff (y : Kv) : unipotentGL2 y ∈ localIntegralSet K v ↔ ‖y‖ ≤ 1 := by
-  rw [upper_mem_iff K v (A := 1) (B := y) (D := 1) (unipotentGL2_coe y)]
-  simp
 
 theorem diagUnits2_mem_iff (t₁ t₂ : Kvˣ) :
     diagUnits2 t₁ t₂ ∈ localIntegralSet K v ↔ ‖(t₁ : Kv)‖ = 1 ∧ ‖(t₂ : Kv)‖ = 1 := by
@@ -432,45 +420,7 @@ section Ultra
 
 variable [IsUltrametricDist F]
 
-theorem norm_mul_entry_le_rowMax (M N : Matrix (Fin 2) (Fin 2) F) (hN : ∀ i j, ‖N i j‖ ≤ 1) (i j : Fin 2) :
-    ‖(M * N) i j‖ ≤ max ‖M i 0‖ ‖M i 1‖ := by
-  rw [Matrix.mul_apply, Fin.sum_univ_two]
-  refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
-  · rw [norm_mul]
-    exact (mul_le_of_le_one_right (norm_nonneg _) (hN 0 j)).trans (le_max_left _ _)
-  · rw [norm_mul]
-    exact (mul_le_of_le_one_right (norm_nonneg _) (hN 1 j)).trans (le_max_right _ _)
-
-theorem rowMax_mul_le (M N : Matrix (Fin 2) (Fin 2) F) (hN : ∀ i j, ‖N i j‖ ≤ 1) (i : Fin 2) :
-    max ‖(M * N) i 0‖ ‖(M * N) i 1‖ ≤ max ‖M i 0‖ ‖M i 1‖ :=
-  max_le (norm_mul_entry_le_rowMax M N hN i 0) (norm_mul_entry_le_rowMax M N hN i 1)
-
-theorem rowMax_mul_eq (x k : GL (Fin 2) F) (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1)
-    (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1) (i : Fin 2) :
-    max ‖((x * k : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i 0‖ ‖((x * k : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i 1‖ =
-      max ‖(x : Matrix (Fin 2) (Fin 2) F) i 0‖ ‖(x : Matrix (Fin 2) (Fin 2) F) i 1‖ := by
-  refine le_antisymm ?_ ?_
-  · rw [Units.val_mul]; exact rowMax_mul_le _ _ hk i
-  · have hx : (x : Matrix (Fin 2) (Fin 2) F) = ((x * k : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) *
-        ((k⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) := by
-      rw [← Units.val_mul, mul_assoc, mul_inv_cancel, mul_one]
-    conv_lhs => rw [hx]
-    exact rowMax_mul_le _ _ hk' i
-
-theorem weight_mul_of_norm_le_one (x k : GL (Fin 2) F) (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1)
-    (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j‖ ≤ 1)
-    (hdet : ‖(k : Matrix (Fin 2) (Fin 2) F).det‖ = 1) :
-    weight (x * k) = weight x := by
-  rw [weight_eq, weight_eq]
-  have h0 := rowMax_mul_eq x k hk hk' 0
-  have h1 := rowMax_mul_eq x k hk hk' 1
-  rw [h0, h1, Units.val_mul, Matrix.det_mul, norm_mul, hdet, mul_one]
-
 end Ultra
-
-theorem weight_unipotentGL2 (y : F) : weight (unipotentGL2 y) = 2 * Real.log (max 1 ‖y‖) := by
-  rw [weight_eq, unipotentGL2_coe, Matrix.det_fin_two_of]
-  simp
 
 end WeightKit
 
@@ -498,20 +448,6 @@ theorem continuous_unipotentGL2' : Continuous (fun y : Kv => (unipotentGL2 y : G
     rw [this]
     refine continuous_matrix fun i j => ?_
     fin_cases i <;> fin_cases j <;> simp <;> fun_prop
-
-theorem weight_unipotentGL2_mul {y : Kv} {k : GL (Fin 2) Kv} (hk : k ∈ localIntegralSet K v) :
-    LocalWeight.weight (unipotentGL2 y * k) = 2 * Real.log (max 1 ‖y‖) := by
-  have hK := (mem_localIntegralSet_iff_norm K v k).1 hk
-  have hK' := (mem_localIntegralSet_iff_norm K v k⁻¹).1 (inv_mem_localIntegralSet K v hk)
-  rw [WeightKit.weight_mul_of_norm_le_one _ _ hK.1 hK'.1 hK.2, WeightKit.weight_unipotentGL2]
-
-theorem norm_sub_le_one_of_eq {y y' : Kv} {k k' : GL (Fin 2) Kv} (hk : k ∈ localIntegralSet K v)
-    (hk' : k' ∈ localIntegralSet K v) (h : unipotentGL2 y * k = unipotentGL2 y' * k') : ‖y' - y‖ ≤ 1 := by
-  have h2 : unipotentGL2 (y' - y) = k * k'⁻¹ := by
-    rw [sub_eq_neg_add, unipotentGL2_add, ← unipotentGL2_inv K v, eq_mul_inv_iff_mul_eq, mul_assoc, ← h,
-      ← mul_assoc, inv_mul_cancel, one_mul]
-  rw [← unipotentGL2_mem_iff K v, h2]
-  exact mul_mem_localIntegralSet K v hk (inv_mem_localIntegralSet K v hk')
 
 def NK : Set (GL (Fin 2) Kv) := {x | ∃ (y : Kv) (k : GL (Fin 2) Kv), k ∈ localIntegralSet K v ∧ x = unipotentGL2 y * k}
 

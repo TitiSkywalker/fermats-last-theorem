@@ -79,9 +79,6 @@ def cmpHom : AffHom ((ofModules π M).twist N) (ofModules π (M ⊗ N)) where
   app_smul U a t := map_smul (cmp M N U.1) a t
   naturality h := LinearMap.ext fun t => cmp_res π M N h t
 
-theorem cmpHom_app (U : V.affineOpens) (t : ((ofModules π M).twist N).obj U.1) :
-    (cmpHom π M N).app U t = cmp M N U.1 t := rfl
-
 theorem cmpHom_bijective (hM : (ofModules π M).IsQuasicoherent) (hN : (ofModules π N).IsQuasicoherent)
     (U : V.affineOpens) : Function.Bijective ((cmpHom π M N).app U) :=
   Scheme.Modules.bijective_lift_tensorSectionsBilin_of_isQuasicoherent π hM hN U

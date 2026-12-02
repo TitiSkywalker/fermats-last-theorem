@@ -73,9 +73,6 @@ lemma base_pos {w v σ : ℝ} (hw : 0 < w) (hσ : v / w < σ) : 0 < σ * w - v :
   have := (div_lt_iff₀ hw).mp hσ
   linarith
 
-lemma base_zero {w v : ℝ} (hw : 0 < w) : v / w * w - v = 0 := by
-  rw [div_mul_cancel₀ v hw.ne']; ring
-
 lemma continuousOn_real (b : ℝ) (q : ℝ[X]) (w v : ℝ) (hw : 0 < w) :
     ContinuousOn (fun σ : ℝ => (σ * w - v) ^ b * |QG q σ|) (Ioi (v / w)) := by
   refine ContinuousOn.mul ?_ ?_

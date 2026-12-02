@@ -94,33 +94,6 @@ lemma IsUniversal.hom_ext (hU : Duniv.IsUniversal) {T : Scheme.{u}} {φ ψ : T �
   rw [← hU.lift_pullbackAlong φ]
   exact (hU.eq_lift (D := Duniv.pullbackAlong φ rfl) hy.symm h.symm).symm
 
-theorem IsUniversal.of_iso {Y'' : Scheme.{u}} {y'' : Y'' ⟶ S} (hU : Duniv.IsUniversal) (e : Y'' ≅ Y)
-    (he : e.hom ≫ y = y'') : (Duniv.pullbackAlong e.hom he).IsUniversal := by
-  intro T g D
-
-  have key : ∀ (φ : T ⟶ Y'') (hφ : φ ≫ y'' = g),
-      PullsBackOver (Duniv.pullbackAlong e.hom he) φ hφ D ↔
-        PullsBackOver Duniv (φ ≫ e.hom) (by rw [Category.assoc, he, hφ]) D := by
-    intro φ hφ
-    change ((Duniv.pullbackAlong e.hom he).pullbackAlong φ hφ).I = D.I ↔
-      (Duniv.pullbackAlong (φ ≫ e.hom) _).I = D.I
-    rw [Duniv.pullbackAlong_comp]
-  refine ⟨⟨hU.lift D ≫ e.inv, by rw [Category.assoc, ← he, e.inv_hom_id_assoc, hU.lift_comp]⟩,
-    ?_, ?_⟩
-  · change PullsBackOver _ (hU.lift D ≫ e.inv) _ D
-    rw [key]
-    change (Duniv.pullbackAlong ((hU.lift D ≫ e.inv) ≫ e.hom) _).I = D.I
-    have h : (hU.lift D ≫ e.inv) ≫ e.hom = hU.lift D := by simp
-    have hc : ∀ {φ₁ φ₂ : T ⟶ Y} (_ : φ₁ = φ₂) (h₁ : φ₁ ≫ y = g) (h₂ : φ₂ ≫ y = g),
-        Duniv.pullbackAlong φ₁ h₁ = Duniv.pullbackAlong φ₂ h₂ := by
-      rintro _ _ rfl _ _; rfl
-    rw [hc h _ (hU.lift_comp D)]
-    exact hU.pullsBackOver_lift D
-  · rintro ⟨ψ, hψ⟩ hPB
-    apply Subtype.ext
-    change ψ = hU.lift D ≫ e.inv
-    rw [← hU.eq_lift _ ((key ψ hψ).1 hPB), Category.assoc, e.hom_inv_id, Category.comp_id]
-
 noncomputable def IsUniversal.homEquiv (hU : Duniv.IsUniversal) (T : Scheme.{u}) :
     (T ⟶ Y) ≃ Σ g : T ⟶ S, RelEffCartierDiv f r g where
   toFun φ := ⟨φ ≫ y, Duniv.pullbackAlong φ rfl⟩
@@ -144,10 +117,6 @@ noncomputable def IsUniversal.representableBy (hU : Duniv.IsUniversal) :
     exact Sigma.ext (Category.assoc _ _ _)
       ((Duniv.pullbackAlong_heq (φ ≫ ψ) rfl (Category.assoc _ _ _)).trans
         (heq_of_eq (Duniv.pullbackAlong_comp ψ rfl φ rfl).symm))
-
-lemma IsUniversal.representableBy_homEquiv_apply (hU : Duniv.IsUniversal) {T : Scheme.{u}}
-    (φ : T ⟶ Y) :
-    hU.representableBy.homEquiv φ = ⟨φ ≫ y, Duniv.pullbackAlong φ rfl⟩ := rfl
 
 theorem isUniversal_of_representableBy (e : (RelEffCartierDiv.functor f r).RepresentableBy Y) :
     (e.homEquiv (𝟙 Y)).2.IsUniversal := by

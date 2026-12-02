@@ -59,54 +59,10 @@ theorem central_of_coe_eq_smul {z : GL (Fin 2) K} {a : K}
   apply Units.ext
   rw [Units.val_mul, Units.val_mul, hz, Matrix.smul_mul, Matrix.one_mul, Matrix.mul_smul, Matrix.mul_one]
 
-theorem coe_diagPi_mul_localRepInf :
-    ((diagPi ϖ hϖ0 * localRepInf ϖ hϖ0 : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) =
-      algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  rw [Units.val_mul, coe_diagPi, coe_localRepInf]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem commute_diagPi_localRepInf : Commute (diagPi ϖ hϖ0) (localRepInf ϖ hϖ0 : GL (Fin 2) K) := by
-  show diagPi ϖ hϖ0 * localRepInf ϖ hϖ0 = localRepInf ϖ hϖ0 * diagPi ϖ hϖ0
-  apply Matrix.GeneralLinearGroup.ext
-  intro i j
-  simp only [Units.val_mul, coe_diagPi, coe_localRepInf]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem eq_diagPi_mul_localRepInf_of_coe {z : GL (Fin 2) K}
-    (hz : (z : Matrix (Fin 2) (Fin 2) K) = algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K)) :
-    z = diagPi ϖ hϖ0 * localRepInf ϖ hϖ0 :=
-  Units.ext (hz.trans (coe_diagPi_mul_localRepInf ϖ hϖ0).symm)
-
 theorem sc_mk0_eq_of_coe {z : GL (Fin 2) K}
     (hz : (z : Matrix (Fin 2) (Fin 2) K) = algebraMap R K ϖ • (1 : Matrix (Fin 2) (Fin 2) K)) :
     sc K (Units.mk0 (algebraMap R K ϖ) hϖ0) = z :=
   Units.ext (by rw [coe_sc, hz]; rfl)
-
-theorem sc_mem_integralSubgroup_of_eq {e : Rˣ} {t : Kˣ} (he : algebraMap R K (e : R) = (t : K)) :
-    sc K t ∈ integralSubgroup R K := by
-  refine ⟨Units.map (Matrix.scalar (Fin 2) : R →+* Matrix (Fin 2) (Fin 2) R).toMonoidHom e, ?_⟩
-  apply Units.ext
-  rw [coe_sc]
-  show (algebraMap R K).mapMatrix (Matrix.scalar (Fin 2) (e : R)) = _
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.scalar_apply, he]
-
-theorem mul_zpow_mul_mem_doubleCoset {G : Type*} [Group G] (U : Subgroup G) {P Q c e x : G}
-    (hc : ∀ g : G, Commute c g) (hPQ : Commute P Q) (hcPQ : c = P * Q) (he : e ∈ U)
-    (s a b : ℤ) (hx : x ∈ doubleCoset U (P ^ a * Q ^ b)) :
-    e * c ^ s * x ∈ doubleCoset U (P ^ (s + a) * Q ^ (s + b)) := by
-  obtain ⟨u₁, hu₁, u₂, hu₂, rfl⟩ := mem_doubleCoset_iff.mp hx
-  refine mem_doubleCoset_iff.mpr ⟨e * u₁, mul_mem he hu₁, u₂, hu₂, ?_⟩
-  have h1 : c ^ s * u₁ = u₁ * c ^ s := ((hc u₁).zpow_left s).eq
-  have h2 : P ^ (s + a) * Q ^ (s + b) = c ^ s * (P ^ a * Q ^ b) := by
-    have h3 : P ^ a * Q ^ s = Q ^ s * P ^ a := (hPQ.zpow_zpow a s).eq
-    rw [hcPQ, hPQ.mul_zpow, zpow_add, zpow_add]
-    calc P ^ s * P ^ a * (Q ^ s * Q ^ b) = P ^ s * (P ^ a * Q ^ s) * Q ^ b := by simp only [mul_assoc]
-      _ = P ^ s * Q ^ s * (P ^ a * Q ^ b) := by rw [h3]; simp only [mul_assoc]
-  calc e * u₁ * (P ^ (s + a) * Q ^ (s + b)) * u₂
-      = e * (u₁ * c ^ s) * (P ^ a * Q ^ b) * u₂ := by rw [h2]; simp only [mul_assoc]
-    _ = e * c ^ s * (u₁ * (P ^ a * Q ^ b) * u₂) := by rw [← h1]; simp only [mul_assoc]
 
 end Generic
 
@@ -447,108 +403,6 @@ theorem norm_mul_measureReal_setOf_norm_mul_eq [MeasurableSpace (v.adicCompletio
 
 end Scaled
 
-theorem det_ne_zero (g : GL (Fin 2) (v.adicCompletion K)) :
-    (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det ≠ 0 :=
-  (Matrix.isUnits_det_units g).ne_zero
-
-theorem norm_entry_le_one_of_mem {g : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v)
-    (i j : Fin 2) : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j‖ ≤ 1 :=
-  (mem_integers_iff_norm K v _).1 (((mem_localIntegralSet K v).1 hg).1 i j)
-
-theorem norm_inv_entry_le_one_of_mem {g : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v)
-    (i j : Fin 2) :
-    ‖((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j‖ ≤ 1 :=
-  (mem_integers_iff_norm K v _).1 (((mem_localIntegralSet K v).1 hg).2 i j)
-
-theorem norm_det_le_one {M : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)} (hM : ∀ i j, ‖M i j‖ ≤ 1) :
-    ‖M.det‖ ≤ 1 := by
-  rw [Matrix.det_fin_two, sub_eq_add_neg]
-  refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
-  · rw [norm_mul]; exact mul_le_one₀ (hM 0 0) (norm_nonneg _) (hM 1 1)
-  · rw [norm_neg, norm_mul]; exact mul_le_one₀ (hM 0 1) (norm_nonneg _) (hM 1 0)
-
-theorem norm_det_eq_one_of_mem {g : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v) :
-    ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ = 1 := by
-  have h1 : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ ≤ 1 :=
-    norm_det_le_one K v (norm_entry_le_one_of_mem K v hg)
-  have h2 : ‖((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ ≤ 1 :=
-    norm_det_le_one K v (norm_inv_entry_le_one_of_mem K v hg)
-  have hprod : (g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det *
-      ((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det = 1 := by
-    rw [← Matrix.det_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.det_one]
-  have hn : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ *
-      ‖((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ = 1 := by
-    rw [← norm_mul, hprod, norm_one]
-  by_contra hne
-  have hlt : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ < 1 := lt_of_le_of_ne h1 hne
-  have : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ *
-      ‖((g⁻¹ : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ < 1 :=
-    mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hlt h2
-  exact this.ne hn
-
-theorem mem_localIntegralSet_of_norm {g : GL (Fin 2) (v.adicCompletion K)}
-    (h1 : ∀ i j, ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j‖ ≤ 1)
-    (h2 : ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ = 1) : g ∈ localIntegralSet K v := by
-  refine (mem_localIntegralSet K v).2 ⟨fun i j => (mem_integers_iff_norm K v _).2 (h1 i j), fun i j => ?_⟩
-  rw [mem_integers_iff_norm, Matrix.coe_units_inv, Matrix.inv_def, Matrix.adjugate_fin_two, Ring.inverse_eq_inv',
-    Matrix.smul_apply, smul_eq_mul, norm_mul, norm_inv, h2, inv_one, one_mul]
-  fin_cases i <;> fin_cases j
-  · exact h1 1 1
-  · simpa using h1 0 1
-  · simpa using h1 1 0
-  · exact h1 0 0
-
-theorem mem_localIntegralSet_iff_norm (g : GL (Fin 2) (v.adicCompletion K)) :
-    g ∈ localIntegralSet K v ↔ (∀ i j, ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) i j‖ ≤ 1) ∧
-      ‖(g : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det‖ = 1 :=
-  ⟨fun hg => ⟨norm_entry_le_one_of_mem K v hg, norm_det_eq_one_of_mem K v hg⟩,
-    fun h => mem_localIntegralSet_of_norm K v h.1 h.2⟩
-
-theorem norm_mul_entry_le_one {M N : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)} (hM : ∀ i j, ‖M i j‖ ≤ 1)
-    (hN : ∀ i j, ‖N i j‖ ≤ 1) (i j : Fin 2) : ‖(M * N) i j‖ ≤ 1 := by
-  rw [Matrix.mul_apply, Fin.sum_univ_two]
-  refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
-  · rw [norm_mul]; exact mul_le_one₀ (hM i 0) (norm_nonneg _) (hN 0 j)
-  · rw [norm_mul]; exact mul_le_one₀ (hM i 1) (norm_nonneg _) (hN 1 j)
-
-theorem mul_mem_localIntegralSet {g h : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v)
-    (hh : h ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v := by
-  rw [mem_localIntegralSet_iff_norm] at hg hh ⊢
-  refine ⟨fun i j => ?_, ?_⟩
-  · rw [Units.val_mul]; exact norm_mul_entry_le_one K v hg.1 hh.1 i j
-  · rw [Units.val_mul, Matrix.det_mul, norm_mul, hg.2, hh.2, one_mul]
-
-theorem inv_mem_localIntegralSet {g : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v) :
-    g⁻¹ ∈ localIntegralSet K v := by
-  rw [mem_localIntegralSet] at hg ⊢
-  rw [inv_inv]
-  exact ⟨hg.2, hg.1⟩
-
-theorem mul_mem_localIntegralSet_iff_left {g h : GL (Fin 2) (v.adicCompletion K)} (hh : h ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hg => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v hgh (inv_mem_localIntegralSet K v hh)
-  rwa [mul_inv_cancel_right] at this
-
-theorem mul_mem_localIntegralSet_iff_right {g h : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v (inv_mem_localIntegralSet K v hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
-theorem conj_mem_localIntegralSet_iff {k g : GL (Fin 2) (v.adicCompletion K)} (hk : k ∈ localIntegralSet K v) :
-    k⁻¹ * g * k ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
-  rw [mul_mem_localIntegralSet_iff_left K v hk,
-    mul_mem_localIntegralSet_iff_right K v (inv_mem_localIntegralSet K v hk)]
-
-theorem unipotentGL2_mem_iff (t : v.adicCompletion K) : unipotentGL2 t ∈ localIntegralSet K v ↔ ‖t‖ ≤ 1 := by
-  rw [mem_localIntegralSet_iff_norm, unipotentGL2_coe, Matrix.det_fin_two_of]
-  constructor
-  · intro h; simpa using h.1 0 1
-  · intro h
-    refine ⟨fun i j => ?_, by simp⟩
-    fin_cases i <;> fin_cases j <;> simp [h]
-
 private theorem _root_.P2mSatake.mem_doubleCoset_iff (d g : GL (Fin 2) (v.adicCompletion K)) :
     g ∈ localIntegralSet K v * ({d} : Set (GL (Fin 2) (v.adicCompletion K))) * localIntegralSet K v ↔
       ∃ a ∈ localIntegralSet K v, ∃ b ∈ localIntegralSet K v, a * d * b = g := by
@@ -563,21 +417,6 @@ private theorem _root_.P2mSatake.mem_doubleCoset_iff (d g : GL (Fin 2) (v.adicCo
     exact Set.mem_mul.2 ⟨a * d, Set.mem_mul.2 ⟨a, ha, d, Set.mem_singleton d, rfl⟩, b, hb, rfl⟩
 
 p2m_export "P2mSatake" "mem_doubleCoset_iff"
-
-theorem conj_mem_doubleCoset_iff (d : GL (Fin 2) (v.adicCompletion K)) {k g : GL (Fin 2) (v.adicCompletion K)}
-    (hk : k ∈ localIntegralSet K v) :
-    k⁻¹ * g * k ∈ localIntegralSet K v * ({d} : Set (GL (Fin 2) (v.adicCompletion K))) * localIntegralSet K v ↔
-      g ∈ localIntegralSet K v * ({d} : Set (GL (Fin 2) (v.adicCompletion K))) * localIntegralSet K v := by
-  rw [mem_doubleCoset_iff, mem_doubleCoset_iff]
-  constructor
-  · rintro ⟨a, ha, b, hb, h⟩
-    refine ⟨k * a, mul_mem_localIntegralSet K v hk ha, b * k⁻¹,
-      mul_mem_localIntegralSet K v hb (inv_mem_localIntegralSet K v hk), ?_⟩
-    calc k * a * d * (b * k⁻¹) = k * (a * d * b) * k⁻¹ := by group
-      _ = g := by rw [h]; group
-  · rintro ⟨a, ha, b, hb, rfl⟩
-    exact ⟨k⁻¹ * a, mul_mem_localIntegralSet K v (inv_mem_localIntegralSet K v hk) ha, b * k,
-      mul_mem_localIntegralSet K v hb hk, by group⟩
 
 theorem coe_integralSubgroup_eq_localIntegralSet :
     ((integralSubgroup (v.adicCompletionIntegers K) (v.adicCompletion K) :

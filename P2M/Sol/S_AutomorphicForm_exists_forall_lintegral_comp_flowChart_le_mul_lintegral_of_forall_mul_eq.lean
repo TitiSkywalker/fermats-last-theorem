@@ -157,10 +157,6 @@ def splitEquiv : GL n (AdeleRing (𝓞 K) K) ≃ₜ* GL n (InfiniteAdeleRing K) 
     continuous_toFun := continuous_fwd n K
     continuous_invFun := continuous_bwd n K }
 
-theorem splitEquiv_apply (x : GL n (AdeleRing (𝓞 K) K)) :
-    splitEquiv n K x = (Matrix.GeneralLinearGroup.map (adeleArch (𝓞 K) K) x,
-      Matrix.GeneralLinearGroup.map (adeleFin (𝓞 K) K) x) := rfl
-
 end Split
 
 section Receipts
@@ -218,9 +214,6 @@ def splitMeas : AdelicGL2 (𝓞 K) K ≃ᵐ GL (Fin 2) (InfiniteAdeleRing K) × 
   (splitEquiv (Fin 2) K).toHomeomorph.toMeasurableEquiv
 
 theorem splitMeas_apply (g : AdelicGL2 (𝓞 K) K) : splitMeas K g = (glArch (𝓞 K) K g, glFin (𝓞 K) K g) := rfl
-
-theorem splitMeas_symm_apply (p : GL (Fin 2) (InfiniteAdeleRing K) × GL (Fin 2) (FiniteAdeleRing (𝓞 K) K)) :
-    (splitMeas K).symm p = bwd (Fin 2) K p := rfl
 
 theorem measurable_bwd : Measurable (bwd (Fin 2) K) := (continuous_bwd (Fin 2) K).measurable
 
@@ -365,36 +358,6 @@ theorem glFin_list_prod_eq_one (L : List (AdelicGL2 (𝓞 K) K)) (h : ∀ g ∈ 
     obtain ⟨g, hg, rfl⟩ := List.mem_map.mp hx
     exact h g hg
 
-theorem continuous_adelicArchGLInclAt_comp {X : Type*} [TopologicalSpace X] {w : InfinitePlace K} (k : X → GL (Fin 2) w.Completion)
-    (hk : ∀ i j, Continuous fun t => (k t : Matrix (Fin 2) (Fin 2) w.Completion) i j)
-    (hki : ∀ i j, Continuous fun t => (((k t)⁻¹ : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion) i j) :
-    Continuous fun t => (adelicArchGLInclAt K w (k t) : AdelicGL2 (𝓞 K) K) := by
-  have key : ∀ (m : X → Matrix (Fin 2) (Fin 2) w.Completion), (∀ i j, Continuous fun t => m t i j) →
-      Continuous fun t => fun i j => ((fun v => (Function.update (1 : Π v : InfinitePlace K, Matrix (Fin 2) (Fin 2) v.Completion) w
-        (m t)) v i j, (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) : AdeleRing (𝓞 K) K) := by
-    intro m hm
-    have hM : Continuous fun t => (fun i j => m t i j : Matrix (Fin 2) (Fin 2) w.Completion) :=
-      continuous_pi fun i => continuous_pi fun j => hm i j
-    have hU : Continuous fun t => Function.update (1 : Π v : InfinitePlace K, Matrix (Fin 2) (Fin 2) v.Completion) w (m t) :=
-      continuous_const.update w hM
-    refine continuous_pi fun i => continuous_pi fun j => ?_
-    refine Continuous.prodMk ?_ continuous_const
-    exact continuous_pi fun v => ((continuous_apply j).comp ((continuous_apply i).comp ((continuous_apply v).comp hU)))
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · have : (fun t => ((adelicArchGLInclAt K w (k t) : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))) =
-        fun t => fun i j => ((fun v => (Function.update (1 : Π v : InfinitePlace K, Matrix (Fin 2) (Fin 2) v.Completion) w
-          ((k t : Matrix (Fin 2) (Fin 2) w.Completion))) v i j, (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) : AdeleRing (𝓞 K) K) := by
-      funext t; ext i j; rfl
-    change Continuous fun t => ((adelicArchGLInclAt K w (k t) : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))
-    rw [this]; exact key _ hk
-  · have : (fun t => (((adelicArchGLInclAt K w (k t))⁻¹ : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))) =
-        fun t => fun i j => ((fun v => (Function.update (1 : Π v : InfinitePlace K, Matrix (Fin 2) (Fin 2) v.Completion) w
-          (((k t)⁻¹ : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion)) v i j,
-            (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 K) K)) i j) : AdeleRing (𝓞 K) K) := by
-      funext t; rw [← map_inv]; ext i j; rfl
-    change Continuous fun t => (((adelicArchGLInclAt K w (k t))⁻¹ : AdelicGL2 (𝓞 K) K) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))
-    rw [this]; exact key _ hki
-
 def sR (w : {w : InfinitePlace K // w.IsReal}) (a : ℝ) : AdelicGL2 (𝓞 K) K :=
   archRealGLAt w.2 (Units.map (Matrix.scalar (Fin 2) : ℝ →+* Matrix (Fin 2) (Fin 2) ℝ).toMonoidHom
     (Units.mk0 (Real.exp a) (Real.exp_ne_zero a)))
@@ -405,84 +368,6 @@ def sC (w : {w : InfinitePlace K // w.IsComplex}) (b : ℂ) : AdelicGL2 (𝓞 K)
 
 theorem glFin_sR (w : {w : InfinitePlace K // w.IsReal}) (a : ℝ) : glFin (𝓞 K) K (sR K w a) = 1 := glFin_adelicArchGLIncl K _
 theorem glFin_sC (w : {w : InfinitePlace K // w.IsComplex}) (b : ℂ) : glFin (𝓞 K) K (sC K w b) = 1 := glFin_adelicArchGLIncl K _
-
-theorem continuous_archRealGLAt {w : InfinitePlace K} (hw : w.IsReal) : Continuous (archRealGLAt (F := K) hw) := by
-  have hdef : archRealGLAt (F := K) hw = (adelicArchGLInclAt K w).comp (glEquivOfRingEquiv (ringEquivRealOfIsReal hw).symm).toMonoidHom := rfl
-  rw [hdef, MonoidHom.coe_comp]
-  refine continuous_adelicArchGLInclAt_comp K _ (fun i j => ?_) (fun i j => ?_)
-  · show Continuous fun m : GL (Fin 2) ℝ => (ringEquivRealOfIsReal hw).symm (((m : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j)
-    have hv : Continuous (fun m : GL (Fin 2) ℝ => ((m : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)) := Units.continuous_val
-    exact (isometryEquivRealOfIsReal hw).symm.continuous.comp (hv.matrix_elem i j)
-  · have : (fun m : GL (Fin 2) ℝ => ((((glEquivOfRingEquiv (ringEquivRealOfIsReal hw).symm).toMonoidHom m)⁻¹ : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion) i j) =
-        fun m : GL (Fin 2) ℝ => (ringEquivRealOfIsReal hw).symm (((m⁻¹ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
-      funext m; rw [← map_inv]; rfl
-    rw [this]
-    have hi : Continuous (fun m : GL (Fin 2) ℝ => (((m⁻¹ : GL (Fin 2) ℝ)) : Matrix (Fin 2) (Fin 2) ℝ)) := Units.continuous_coe_inv
-    exact (isometryEquivRealOfIsReal hw).symm.continuous.comp (hi.matrix_elem i j)
-
-theorem continuous_archComplexGLAt {w : InfinitePlace K} (hw : w.IsComplex) : Continuous (archComplexGLAt (F := K) hw) := by
-  have hdef : archComplexGLAt (F := K) hw = (adelicArchGLInclAt K w).comp (glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw).symm).toMonoidHom := rfl
-  rw [hdef, MonoidHom.coe_comp]
-  refine continuous_adelicArchGLInclAt_comp K _ (fun i j => ?_) (fun i j => ?_)
-  · show Continuous fun m : GL (Fin 2) ℂ => (ringEquivComplexOfIsComplex hw).symm (((m : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) i j)
-    have hv : Continuous (fun m : GL (Fin 2) ℂ => ((m : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ)) := Units.continuous_val
-    exact (isometryEquivComplexOfIsComplex hw).symm.continuous.comp (hv.matrix_elem i j)
-  · have : (fun m : GL (Fin 2) ℂ => ((((glEquivOfRingEquiv (ringEquivComplexOfIsComplex hw).symm).toMonoidHom m)⁻¹ : GL (Fin 2) w.Completion) : Matrix (Fin 2) (Fin 2) w.Completion) i j) =
-        fun m : GL (Fin 2) ℂ => (ringEquivComplexOfIsComplex hw).symm (((m⁻¹ : GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) i j) := by
-      funext m; rw [← map_inv]; rfl
-    rw [this]
-    have hi : Continuous (fun m : GL (Fin 2) ℂ => (((m⁻¹ : GL (Fin 2) ℂ)) : Matrix (Fin 2) (Fin 2) ℂ)) := Units.continuous_coe_inv
-    exact (isometryEquivComplexOfIsComplex hw).symm.continuous.comp (hi.matrix_elem i j)
-
-theorem continuous_scalarUnit_real : Continuous fun a : ℝ =>
-    Units.map (Matrix.scalar (Fin 2) : ℝ →+* Matrix (Fin 2) (Fin 2) ℝ).toMonoidHom (Units.mk0 (Real.exp a) (Real.exp_ne_zero a)) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_pi fun i => continuous_pi fun j => ?_
-    show Continuous fun a : ℝ => (Matrix.scalar (Fin 2) (Real.exp a)) i j
-    by_cases hij : i = j
-    · subst hij; simp only [Matrix.scalar_apply, Matrix.diagonal_apply_eq]; exact Real.continuous_exp
-    · simp only [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij]; exact continuous_const
-  · refine continuous_pi fun i => continuous_pi fun j => ?_
-    have : ∀ a : ℝ, (((Units.map (Matrix.scalar (Fin 2) : ℝ →+* Matrix (Fin 2) (Fin 2) ℝ).toMonoidHom (Units.mk0 (Real.exp a) (Real.exp_ne_zero a)))⁻¹ :
-        GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = (Matrix.scalar (Fin 2) (Real.exp (-a))) i j := by
-      intro a
-      rw [← map_inv]
-      show (Matrix.scalar (Fin 2) (((Units.mk0 (Real.exp a) (Real.exp_ne_zero a))⁻¹ : ℝˣ) : ℝ)) i j = _
-      congr 2
-      rw [Units.val_inv_eq_inv_val, Real.exp_neg]; rfl
-    simp_rw [this]
-    by_cases hij : i = j
-    · subst hij; simp only [Matrix.scalar_apply, Matrix.diagonal_apply_eq]; exact Real.continuous_exp.comp continuous_neg
-    · simp only [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij]; exact continuous_const
-
-theorem continuous_scalarUnit_complex : Continuous fun b : ℂ =>
-    Units.map (Matrix.scalar (Fin 2) : ℂ →+* Matrix (Fin 2) (Fin 2) ℂ).toMonoidHom (Units.mk0 (Complex.exp b) (Complex.exp_ne_zero b)) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_pi fun i => continuous_pi fun j => ?_
-    show Continuous fun b : ℂ => (Matrix.scalar (Fin 2) (Complex.exp b)) i j
-    by_cases hij : i = j
-    · subst hij; simp only [Matrix.scalar_apply, Matrix.diagonal_apply_eq]; exact Complex.continuous_exp
-    · simp only [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij]; exact continuous_const
-  · refine continuous_pi fun i => continuous_pi fun j => ?_
-    have : ∀ b : ℂ, (((Units.map (Matrix.scalar (Fin 2) : ℂ →+* Matrix (Fin 2) (Fin 2) ℂ).toMonoidHom (Units.mk0 (Complex.exp b) (Complex.exp_ne_zero b)))⁻¹ :
-        GL (Fin 2) ℂ) : Matrix (Fin 2) (Fin 2) ℂ) i j = (Matrix.scalar (Fin 2) (Complex.exp (-b))) i j := by
-      intro b
-      rw [← map_inv]
-      show (Matrix.scalar (Fin 2) (((Units.mk0 (Complex.exp b) (Complex.exp_ne_zero b))⁻¹ : ℂˣ) : ℂ)) i j = _
-      congr 2
-      rw [Units.val_inv_eq_inv_val, Complex.exp_neg]; rfl
-    simp_rw [this]
-    by_cases hij : i = j
-    · subst hij; simp only [Matrix.scalar_apply, Matrix.diagonal_apply_eq]; exact Complex.continuous_exp.comp continuous_neg
-    · simp only [Matrix.scalar_apply, Matrix.diagonal_apply_ne _ hij]; exact continuous_const
-
-theorem continuous_sR (w : {w : InfinitePlace K // w.IsReal}) : Continuous (sR K w) := by
-  unfold sR
-  exact (continuous_archRealGLAt K w.2).comp (continuous_scalarUnit_real)
-
-theorem continuous_sC (w : {w : InfinitePlace K // w.IsComplex}) : Continuous (sC K w) := by
-  unfold sC
-  exact (continuous_archComplexGLAt K w.2).comp (continuous_scalarUnit_complex)
 
 theorem le_apply_mul_list_prod (G : AdelicGL2 (𝓞 K) K → ℝ≥0∞) (κ : ℝ≥0∞) :
     ∀ (L : List (AdelicGL2 (𝓞 K) K)), (∀ s ∈ L, ∀ y, κ * G y ≤ G (y * s)) →

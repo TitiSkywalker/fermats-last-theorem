@@ -19,16 +19,6 @@ section FieldMap
 
 variable {X Y Z : Scheme.{u}} [IsIntegral X] [IsIntegral Y] [IsIntegral Z]
 
-theorem apply_genericPoint_eq (f : X ⟶ Y) [Flat f] : f.base (genericPoint X) = genericPoint Y := by
-  obtain ⟨a, ha, hfa⟩ := Flat.generalizingMap f (genericPoint_specializes (f.base (genericPoint X)))
-  have hgen : IsGenericPoint a (Set.univ : Set X) := by
-    rw [isGenericPoint_iff_specializes]
-    intro y
-    simp only [Set.mem_univ, iff_true]
-    exact ha.trans (genericPoint_specializes y)
-  have : a = genericPoint X := hgen.eq (genericPoint_spec X)
-  rw [← this]; exact hfa
-
 noncomputable def fieldMap (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y) :
     Y.functionField →+* X.functionField :=
   (f.stalkMap (genericPoint X)).hom.comp
@@ -48,40 +38,6 @@ theorem algebraMap_stalkMap (f : X ⟶ Y) (h : f.base (genericPoint X) = generic
   rw [← Scheme.Hom.stalkSpecializes_stalkMap_apply f (genericPoint X) p (genericPoint_specializes p) s]
   congr 1
   rw [← CommRingCat.comp_apply, TopCat.Presheaf.stalkSpecializes_comp]
-
-theorem fieldMap_germToFunctionField (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
-    (U : Y.Opens) [hU : Nonempty (U : Scheme.{u})] [hU' : Nonempty ((f ⁻¹ᵁ U : X.Opens) : Scheme.{u})]
-    (s : Γ(Y, U)) :
-    fieldMap f h (Y.germToFunctionField U s) = X.germToFunctionField (f ⁻¹ᵁ U) (f.app U s) := by
-  have hη : f.base (genericPoint X) ∈ U := by
-    rw [h]
-    exact ((genericPoint_spec Y).mem_open_set_iff U.2).mpr
-      ⟨(Classical.arbitrary (U : Scheme.{u})).1, Set.mem_univ _, (Classical.arbitrary (U : Scheme.{u})).2⟩
-  change (f.stalkMap (genericPoint X)).hom ((Y.presheaf.stalkSpecializes _).hom
-      ((Y.presheaf.germ U (genericPoint Y) _).hom s)) = (X.presheaf.germ (f ⁻¹ᵁ U) (genericPoint X) _).hom (f.app U s)
-  rw [TopCat.Presheaf.germ_stalkSpecializes_apply, Scheme.Hom.germ_stalkMap_apply]
-
-theorem fieldMap_comp (f : X ⟶ Y) (g : Y ⟶ Z) (hf : f.base (genericPoint X) = genericPoint Y)
-    (hg : g.base (genericPoint Y) = genericPoint Z) (hfg : (f ≫ g).base (genericPoint X) = genericPoint Z) :
-    fieldMap (f ≫ g) hfg = (fieldMap f hf).comp (fieldMap g hg) := by
-  apply RingHom.ext
-  intro t
-
-  obtain ⟨U, hU, s, rfl⟩ := TopCat.Presheaf.germ_exist (F := Z.presheaf) (x := genericPoint Z) t
-  haveI : Nonempty (U : Scheme.{u}) := ⟨⟨_, hU⟩⟩
-  have hηY : g.base (genericPoint Y) ∈ U := by rw [hg]; exact hU
-  haveI : Nonempty ((g ⁻¹ᵁ U : Y.Opens) : Scheme.{u}) := ⟨⟨_, hηY⟩⟩
-  have hηX : (f ≫ g).base (genericPoint X) ∈ U := by rw [hfg]; exact hU
-  haveI : Nonempty (((f ≫ g) ⁻¹ᵁ U : X.Opens) : Scheme.{u}) := ⟨⟨_, hηX⟩⟩
-  have hηX' : f.base (genericPoint X) ∈ g ⁻¹ᵁ U := by
-    show (f ≫ g).base (genericPoint X) ∈ U; exact hηX
-  haveI : Nonempty ((f ⁻¹ᵁ (g ⁻¹ᵁ U) : X.Opens) : Scheme.{u}) := ⟨⟨_, hηX'⟩⟩
-  have e1 := fieldMap_germToFunctionField (f ≫ g) hfg U s
-  have e2 := fieldMap_germToFunctionField g hg U s
-  have e3 := fieldMap_germToFunctionField f hf (g ⁻¹ᵁ U) (g.app U s)
-  change fieldMap (f ≫ g) hfg (Z.germToFunctionField U s) = fieldMap f hf (fieldMap g hg (Z.germToFunctionField U s))
-  rw [e1, e2, e3]
-  rfl
 
 theorem fieldMap_eq_of_fromSpecStalk_comp_eq (f : X ⟶ Y) (h : f.base (genericPoint X) = genericPoint Y)
     (c : Y.functionField →+* X.functionField)

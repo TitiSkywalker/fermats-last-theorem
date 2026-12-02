@@ -65,9 +65,6 @@ theorem AQ_apply (A : M2[ℤ_[p]]) : AQ p A = A.map ((↑) : ℤ_[p] → ℚ_[p]
 
 theorem AQ_entry (A : M2[ℤ_[p]]) (i j : Fin 2) : AQ p A i j = (A i j : ℚ_[p]) := rfl
 
-theorem AQ_smul (c : ℤ_[p]) (A : M2[ℤ_[p]]) : AQ p (c • A) = (c : ℚ_[p]) • AQ p A := by
-  ext i j; simp [AQ_entry, Matrix.smul_apply]
-
 theorem AQ_single (i j : Fin 2) (c : ℤ_[p]) :
     AQ p (Matrix.single i j c) = Matrix.single i j (c : ℚ_[p]) := by
   ext a b

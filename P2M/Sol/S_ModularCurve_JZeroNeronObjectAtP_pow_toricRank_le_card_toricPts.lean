@@ -69,8 +69,6 @@ noncomputable def chi (a : Fin t → ZMod m) : Multiplicative (Fin t → ZMod m)
     show ζ ^ (dot a (Multiplicative.toAdd v + Multiplicative.toAdd w)).val = _
     rw [dot_add, pow_val_add hζ]
 
-theorem chi_apply (a v : Fin t → ZMod m) : chi hζ a (Multiplicative.ofAdd v) = ζ ^ (dot a v).val := rfl
-
 noncomputable def character (a : Fin t → ZMod m) : AddMonoidAlgebra S (Fin t → ZMod m) →ₐ[S] L :=
   AddMonoidAlgebra.lift S L (Fin t → ZMod m) (chi hζ a)
 

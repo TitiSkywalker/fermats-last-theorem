@@ -155,15 +155,6 @@ theorem exists_equiv {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
     obtain ⟨P, hP, rfl⟩ := (factorsThrough_iff p hp ι t Q).1 hQ
     exact ⟨⟨P, hP⟩, rfl⟩
 
-theorem torsion' (n : ℕ) (htor : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P : SchemeHomOver t f₀),
-      FactorsThrough ι P → nsmulPt L t n (mapPt p hp P) = L.one t)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (Q : SchemeHomOver t f) (hQ : FactorsThrough (ι ≫ p) Q) :
-    nsmulPt L t n Q = L.one t := by
-  rw [factorsThrough_iff p hp ι] at hQ
-  obtain ⟨P, hP, hPQ⟩ := hQ
-  subst hPQ
-  exact htor t P hP
-
 end IMGSUB
 
 namespace FLIP

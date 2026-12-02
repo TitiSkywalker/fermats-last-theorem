@@ -94,51 +94,6 @@ theorem cubicRev_eq (F : G3 → ℂ) :
     cubicRev F = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv i j (archDeriv k i (archDeriv j k F)) := by
   funext g; simp [cubicRev, Finset.sum_apply]
 
-theorem sm_casimir1 {F : G3 → ℂ} (hF : WhittakerBlock.IsArchSmooth3 F) : WhittakerBlock.IsArchSmooth3 (casimir1 F) := by
-  rw [casimir1_eq]; exact sm_sum' _ _ fun i _ => sm_archDeriv hF i i
-
-theorem sm_casimir2 {F : G3 → ℂ} (hF : WhittakerBlock.IsArchSmooth3 F) : WhittakerBlock.IsArchSmooth3 (casimir2 F) := by
-  rw [casimir2_eq]
-  exact sm_sum' _ _ fun i _ => sm_sum' _ _ fun j _ => sm_archDeriv (sm_archDeriv hF j i) i j
-
-theorem sm_casimir3 {F : G3 → ℂ} (hF : WhittakerBlock.IsArchSmooth3 F) : WhittakerBlock.IsArchSmooth3 (casimir3 F) := by
-  rw [casimir3_eq]
-  exact sm_sum' _ _ fun i _ => sm_sum' _ _ fun j _ => sm_sum' _ _ fun k _ =>
-    sm_archDeriv (sm_archDeriv (sm_archDeriv hF k i) j k) i j
-
-theorem casimir1_add {F G : G3 → ℂ} (hF : WhittakerBlock.IsArchSmooth3 F) (hG : WhittakerBlock.IsArchSmooth3 G) :
-    casimir1 (F + G) = casimir1 F + casimir1 G := by
-  rw [casimir1_eq, casimir1_eq, casimir1_eq, ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun i _ => archDeriv_add hF hG i i
-
-theorem casimir2_add {F G : G3 → ℂ} (hF : WhittakerBlock.IsArchSmooth3 F) (hG : WhittakerBlock.IsArchSmooth3 G) :
-    casimir2 (F + G) = casimir2 F + casimir2 G := by
-  rw [casimir2_eq, casimir2_eq, casimir2_eq, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [archDeriv_add hF hG, archDeriv_add (sm_archDeriv hF j i) (sm_archDeriv hG j i)]
-
-theorem casimir3_add {F G : G3 → ℂ} (hF : WhittakerBlock.IsArchSmooth3 F) (hG : WhittakerBlock.IsArchSmooth3 G) :
-    casimir3 (F + G) = casimir3 F + casimir3 G := by
-  rw [casimir3_eq, casimir3_eq, casimir3_eq, ← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [← Finset.sum_add_distrib]
-  refine Finset.sum_congr rfl fun k _ => ?_
-  rw [archDeriv_add hF hG, archDeriv_add (sm_archDeriv hF k i) (sm_archDeriv hG k i),
-    archDeriv_add (sm_archDeriv (sm_archDeriv hF k i) j k) (sm_archDeriv (sm_archDeriv hG k i) j k)]
-
-theorem casimir1_smul (c : ℂ) (F : G3 → ℂ) : casimir1 (c • F) = c • casimir1 F := by
-  funext g; simp only [casimir1, archDeriv_smul, Pi.smul_apply, Finset.smul_sum]
-
-theorem casimir2_smul (c : ℂ) (F : G3 → ℂ) : casimir2 (c • F) = c • casimir2 F := by
-  funext g; simp only [casimir2, archDeriv_smul, Pi.smul_apply, Finset.smul_sum]
-
-theorem casimir3_smul (c : ℂ) (F : G3 → ℂ) : casimir3 (c • F) = c • casimir3 F := by
-  funext g; simp only [casimir3, archDeriv_smul, Pi.smul_apply, Finset.smul_sum]
-
 end LanglandsTunnell.CubicInduction.JointCubicAux
 
 namespace LanglandsTunnell

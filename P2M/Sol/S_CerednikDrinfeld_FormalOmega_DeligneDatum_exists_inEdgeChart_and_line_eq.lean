@@ -301,19 +301,11 @@ theorem vchain_add (hϖ : Irreducible ϖ) (M : Submodule R (Fin 2 → K)) (m n :
     vchain hϖ M (m + n) = latticeMap (scalarGL (piU (K := K) hϖ ^ m)) (vchain hϖ M n) := by
   rw [vchain, vchain, sc_sc, zpow_add]
 
-theorem vchain_natCast_le (hϖ : Irreducible ϖ) (M : Submodule R (Fin 2 → K)) (k : ℕ) : vchain hϖ M k ≤ M := by
-  rw [vchain, zpow_natCast]
-  exact (sc_le_iff _ _ _).2 fun w hw => pow_smul_mem hϖ M k hw
-
 theorem vchain_antitone (hϖ : Irreducible ϖ) (M : Submodule R (Fin 2 → K)) {n m : ℤ} (h : n ≤ m) :
     vchain hϖ M m ≤ vchain hϖ M n := by
   obtain ⟨k, hk⟩ := Int.le.dest h
   rw [← hk, add_comm, vchain_add, zpow_natCast]
   exact (sc_le_iff _ _ _).2 fun w hw => pow_smul_mem hϖ _ k hw
-
-theorem latticeMap_units_vchain (hϖ : Irreducible ϖ) (M : Submodule R (Fin 2 → K)) (u : Rˣ) (n : ℤ) :
-    latticeMap (scalarGL (Units.map (algebraMap R K : R →* K) u)) (vchain hϖ M n) = vchain hϖ M n :=
-  latticeMap_scalarGL_map_units u _
 
 theorem exists_le_vchain (hϖ : Irreducible ϖ) {L M : Submodule R (Fin 2 → K)} (hL : IsFullLattice L)
     (hM : IsFullLattice M) : ∃ n : ℤ, L ≤ vchain hϖ M n := by
@@ -386,12 +378,6 @@ theorem not_le_sc_pi (hϖ : Irreducible ϖ) (M : FullLattice R K) :
   apply hb
   have := hall b hvM
   rwa [vchain, zpow_natCast] at this
-
-theorem lev_self (hϖ : Irreducible ϖ) (M : FullLattice R K) : lev hϖ M M = 0 := by
-  apply lev_eq_of
-  refine ⟨by rw [vchain_zero], fun h => ?_⟩
-  rw [zero_add, vchain, zpow_one] at h
-  exact not_le_sc_pi hϖ M h
 
 theorem lev_act (hϖ : Irreducible ϖ) (L M : FullLattice R K) (u : Rˣ) (i : ℤ) :
     lev hϖ (FullLattice.act (scalarGL (Units.map (algebraMap R K : R →* K) u * piU (K := K) hϖ ^ i)) L) M =

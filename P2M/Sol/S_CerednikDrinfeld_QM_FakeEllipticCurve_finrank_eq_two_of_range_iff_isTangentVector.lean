@@ -240,17 +240,6 @@ theorem descT_liftT (P : SchemeHomOver (tangentBase k sk) E.f) (hP : IsTangentVe
   Subtype.ext (hg.lift_fst _ _ _)
 
 omit hgmul in
-theorem liftT_descT (w : TangentPoints E'.f (unitPt E'.L) k)
-    (hP : IsTangentVector E.L k sk (descT E sk E' g hg w))
-    (hunit : unitPt E'.L ≫ g = (E.L.one (geomPoint k sk)).1) :
-    liftT E sk E' g hg (descT E sk E' g hg w) hP hunit = w := by
-  apply TangentPoints.ext
-  apply hg.hom_ext
-  · rw [liftT_coe_comp_g, descT_coe]
-  · change hg.lift _ _ _ ≫ E'.f = w.1 ≫ E'.f
-    rw [hg.lift_snd, w.2.1]
-
-omit hgmul in
 theorem descT_injective : Function.Injective (descT E sk E' g hg) := by
   intro w w' h
   apply TangentPoints.ext

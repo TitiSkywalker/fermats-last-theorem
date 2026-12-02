@@ -130,13 +130,6 @@ theorem cast_botToInt (x : (⊥ : Subring ℂ)) : ((botToInt x : ℤ) : ℂ) = (
 theorem botToInt_intCast (m : ℤ) : botToInt (m : (⊥ : Subring ℂ)) = m := by
   apply Int.cast_injective (α := ℂ)
   rw [cast_botToInt]; rfl
-theorem intCast_botToInt (x : (⊥ : Subring ℂ)) : ((botToInt x : ℤ) : (⊥ : Subring ℂ)) = x := by
-  apply Subtype.ext
-  show (((botToInt x : ℤ) : (⊥ : Subring ℂ)) : ℂ) = x
-  rw [← cast_botToInt x]; rfl
-theorem botToInt_add (x y : (⊥ : Subring ℂ)) : botToInt (x + y) = botToInt x + botToInt y := by
-  apply Int.cast_injective (α := ℂ)
-  rw [cast_botToInt, Int.cast_add, cast_botToInt, cast_botToInt]; rfl
 theorem botToInt_mul (x y : (⊥ : Subring ℂ)) : botToInt (x * y) = botToInt x * botToInt y := by
   apply Int.cast_injective (α := ℂ)
   rw [cast_botToInt, Int.cast_mul, cast_botToInt, cast_botToInt]; rfl

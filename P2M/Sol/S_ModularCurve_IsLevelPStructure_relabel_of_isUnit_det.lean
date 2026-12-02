@@ -24,11 +24,6 @@ open scoped Classical
 
 variable {F : Type u} [Field F]
 
-theorem some_eq_some {W : WeierstrassCurve F} {x y x' y' : F} (h : W.toAffine.Nonsingular x y)
-    (h' : W.toAffine.Nonsingular x' y') (hx : x = x') (hy : y = y') :
-    WeierstrassCurve.Affine.Point.some x y h = WeierstrassCurve.Affine.Point.some x' y' h' := by
-  subst hx hy; rfl
-
 theorem comb_sub_comb {W : WeierstrassCurve F} (P Q : W.toAffine.Point) (a b c d : ℤ)
     (h : a • P + b • Q = c • P + d • Q) : (a - c) • P + (b - d) • Q = 0 := by
   have : (a - c) • P + (b - d) • Q = (a • P + b • Q) - (c • P + d • Q) := by

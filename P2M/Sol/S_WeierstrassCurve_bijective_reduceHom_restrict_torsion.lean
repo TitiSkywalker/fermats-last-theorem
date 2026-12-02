@@ -366,14 +366,6 @@ theorem eval_derivative_preΨ_ne_zero_of_isRoot {n : ℕ} (hn : (n : k) ≠ 0)
   rw [hq, derivative_mul, derivative_C, mul_zero, add_zero, eval_mul, eval_C, hcontra,
     zero_mul]
 
-theorem exists_smul_eq_zero_and_two_smul_ne_zero_of_preΨ_isRoot {n : ℕ} (hn : (n : k) ≠ 0)
-    {x : k} (hx : (V.preΨ (n : ℤ)).IsRoot x) :
-    ∃ y, ∃ h : V.toAffine.Nonsingular x y,
-      (n : ℤ) • (Point.some x y h : V.toAffine.Point) = 0 ∧
-        (2 : ℤ) • (Point.some x y h : V.toAffine.Point) ≠ 0 := by
-  obtain ⟨y, h, hP, hy⟩ := exists_smul_eq_zero_of_preΨ_isRoot V hn hx
-  exact ⟨y, h, hP, fun h2 => hy ((two_zsmul_some_eq_zero_iff_eq_negY h).mp h2)⟩
-
 end Count
 
 section Transfer

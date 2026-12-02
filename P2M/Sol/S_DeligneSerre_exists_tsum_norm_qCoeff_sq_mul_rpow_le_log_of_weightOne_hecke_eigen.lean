@@ -53,9 +53,6 @@ def primePlace (p : ℕ) (hp : p.Prime) : HeightOneSpectrum (𝓞 ℚ) where
     (prime_natCast_ringOfIntegers_rat hp)
   ne_bot := mt Ideal.span_singleton_eq_bot.mp (prime_natCast_ringOfIntegers_rat hp).ne_zero
 
-theorem primePlace_asIdeal (p : ℕ) (hp : p.Prime) :
-    (primePlace p hp).asIdeal = Ideal.span {(p : 𝓞 ℚ)} := rfl
-
 theorem absNorm_span_natCast_ringOfIntegers_rat (p : ℕ) :
     Ideal.absNorm (Ideal.span {(p : 𝓞 ℚ)}) = p := by
   rw [Ideal.absNorm_span_singleton]

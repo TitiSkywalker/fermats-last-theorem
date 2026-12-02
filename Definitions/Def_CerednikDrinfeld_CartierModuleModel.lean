@@ -221,30 +221,14 @@ section model
 variable {B : Type} [CommRing B] (X : FormalODModule p B) (j : Zp2 p →+* B)
   (hc : IsCompl (X.gradedPiece j 0) (X.gradedPiece j 1))
 
-theorem toGradedCartierModuleData_M :
-    (X.toGradedCartierModuleData j hc).M = CartierModule p X.F := rfl
-
-theorem toGradedCartierModuleData_frobenius :
-    (X.toGradedCartierModuleData j hc).frobenius = MvFormalGroup.CartierModule.frobenius := rfl
-
 @[simp] theorem toGradedCartierModuleData_frobenius_apply (f : CartierModule p X.F) :
     (X.toGradedCartierModuleData j hc).frobenius f = MvFormalGroup.CartierModule.frobenius f := rfl
-
-theorem toGradedCartierModuleData_verschiebung :
-    (X.toGradedCartierModuleData j hc).verschiebung = MvFormalGroup.CartierModule.verschiebungInt :=
-  rfl
 
 @[simp] theorem toGradedCartierModuleData_verschiebung_apply (f : CartierModule p X.F) :
     (X.toGradedCartierModuleData j hc).verschiebung f = verschiebungInt f := rfl
 
-theorem toGradedCartierModuleData_varpi :
-    (X.toGradedCartierModuleData j hc).varpi = X.varpiLinear := rfl
-
 @[simp] theorem toGradedCartierModuleData_varpi_apply (f : CartierModule p X.F) :
     (X.toGradedCartierModuleData j hc).varpi f = endAct X.varpiEnd f := rfl
-
-theorem toGradedCartierModuleData_piece (i : Fin 2) :
-    (X.toGradedCartierModuleData j hc).piece i = X.gradedSubmodule j (i : ℕ) := rfl
 
 @[simp] theorem mem_toGradedCartierModuleData_piece_iff (i : Fin 2) (f : CartierModule p X.F) :
     f ∈ (X.toGradedCartierModuleData j hc).piece i ↔ f ∈ X.gradedPiece j (i : ℕ) := Iff.rfl

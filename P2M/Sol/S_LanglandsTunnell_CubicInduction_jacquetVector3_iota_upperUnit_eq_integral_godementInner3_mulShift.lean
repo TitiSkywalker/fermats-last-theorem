@@ -113,12 +113,6 @@ theorem ofReal_mul' (r s : ℝ) : ofReal (r * s) = ofReal r * ofReal s := by
   rw [map_mul]
   rfl
 
-theorem ofReal_neg' (r : ℝ) : ofReal (-r) = -ofReal r := by
-  funext v
-  show (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm (-r) = -ofReal r v
-  rw [map_neg]
-  rfl
-
 theorem quasiChar_mul (u : ℂ) (a : ZMod 2) {x y : ℝ} (hx : x ≠ 0) (hy : y ≠ 0) :
     quasiChar u a (x * y) = quasiChar u a x * quasiChar u a y := by
   unfold quasiChar

@@ -137,21 +137,11 @@ def x1FunctionFieldC : IntermediateField K (LaurentSeries K) :=
 abbrev x1FunctionField : IntermediateField ℚ (LaurentSeries ℚ) :=
   x1FunctionFieldC ℚ M
 
-theorem x1FunctionFieldC_rat : x1FunctionFieldC ℚ M = x1FunctionField M := rfl
-
 def x1x0FunctionFieldC (t : ℕ) : IntermediateField K (LaurentSeries K) :=
   qExpFunctionFieldC K (Gamma1 M ⊓ Gamma0 t)
 
 theorem x1FunctionFieldC_le_x1x0 (t : ℕ) : x1FunctionFieldC K M ≤ x1x0FunctionFieldC K M t :=
   qExpFunctionFieldC_mono K inf_le_left
-
-theorem x1x0FunctionFieldC_one : x1x0FunctionFieldC K M 1 = x1FunctionFieldC K M := by
-  have : Gamma1 M ⊓ Gamma0 1 = Gamma1 M := by
-    refine le_antisymm inf_le_left (le_inf le_rfl ?_)
-    intro A _
-    rw [Gamma0_mem]
-    exact Subsingleton.elim _ _
-  rw [x1x0FunctionFieldC, this, x1FunctionFieldC]
 
 variable {M} in
 
@@ -198,12 +188,6 @@ def JOne.torsionGaloisRep (n : ℕ) :
 theorem JOne.torsionGaloisRep_apply {n : ℕ} (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
     (x : Pic0.torsion (AlgebraicClosure ℚ) (x1FunctionFieldBar M) n) :
     JOne.torsionGaloisRep M n σ x = arithmeticGalois (x1FunctionField M) σ • x :=
-  rfl
-
-theorem JOne.coe_torsionGaloisRep_apply {n : ℕ} (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-    (x : Pic0.torsion (AlgebraicClosure ℚ) (x1FunctionFieldBar M) n) :
-    ((JOne.torsionGaloisRep M n σ x : Pic0.torsion (AlgebraicClosure ℚ) (x1FunctionFieldBar M) n) :
-        JOne M) = σ • (x : JOne M) :=
   rfl
 
 abbrev JOneC (K : Type*) [Field K] : Type _ :=

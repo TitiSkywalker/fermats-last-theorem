@@ -33,12 +33,6 @@ theorem tprod_eq_prod_tprod_of_bijective {ι β γ : Type*} [Fintype ι] (φ : �
     ∏' c, f c = ∏ i, ∏' b, f (φ i b) :=
   tprod_eq_prod_tprod_of_equiv (Equiv.ofBijective _ hφ) f hf hfib
 
-omit [T3Space α] [ContinuousMul α] in
-theorem multipliable_comp_of_bijective {ι β γ : Type*} (φ : ι → β → γ)
-    (hφ : Function.Bijective fun p : ι × β => φ p.1 p.2) (f : γ → α) (hf : Multipliable f) :
-    Multipliable fun p : ι × β => f (φ p.1 p.2) :=
-  (Equiv.multipliable_iff (Equiv.ofBijective _ hφ)).mpr hf
-
 end Reindex
 
 section Cosets
@@ -66,33 +60,6 @@ theorem bijective_mul_inv_of_section (s : G ⧸ Γ' → G) (hs : ∀ q, (Quotien
     · have := Γ'.inv_mem hrel; simpa using this
     · simp
 
-theorem bijective_mul_of_section (s : G ⧸ Γ' → G) (hs : ∀ q, (QuotientGroup.mk (s q) : G ⧸ Γ') = q) :
-    Function.Bijective fun p : (G ⧸ Γ') × Γ' => s p.1 * (p.2 : G) := by
-  constructor
-  · rintro ⟨q₁, γ₁⟩ ⟨q₂, γ₂⟩ h
-    simp only at h
-    have hq : q₁ = q₂ := by
-      rw [← hs q₁, ← hs q₂, QuotientGroup.eq]
-      have h1 : s q₂ = s q₁ * (γ₁ : G) * (γ₂ : G)⁻¹ := by rw [h, mul_inv_cancel_right]
-      have : (s q₁)⁻¹ * s q₂ = (γ₁ : G) * (γ₂ : G)⁻¹ := by rw [h1]; group
-      rw [this]
-      exact Γ'.mul_mem γ₁.2 (Γ'.inv_mem γ₂.2)
-    subst hq
-    have : (γ₁ : G) = γ₂ := mul_left_cancel h
-    exact Prod.ext rfl (Subtype.ext this)
-  · intro g
-    have hrel : (s (QuotientGroup.mk g))⁻¹ * g ∈ Γ' := by
-      rw [← QuotientGroup.eq]; exact hs _
-    exact ⟨(QuotientGroup.mk g, ⟨_, hrel⟩), by simp⟩
-
-theorem mk_out_eq (q : G ⧸ Γ') : (QuotientGroup.mk (Quotient.out q) : G ⧸ Γ') = q := Quotient.out_eq q
-
-theorem bijective_out_mul : Function.Bijective fun p : (G ⧸ Γ') × Γ' => p.1.out * (p.2 : G) :=
-  bijective_mul_of_section Γ' Quotient.out (mk_out_eq Γ')
-
-theorem bijective_mul_out_inv : Function.Bijective fun p : (G ⧸ Γ') × Γ' => (p.2 : G) * (p.1.out)⁻¹ :=
-  bijective_mul_inv_of_section Γ' Quotient.out (mk_out_eq Γ')
-
 variable {α : Type*} [CommMonoid α] [TopologicalSpace α] [T3Space α] [ContinuousMul α]
 
 theorem tprod_eq_prod_tprod_rightCoset {ι : Type*} [Fintype ι] (t : ι → G)
@@ -101,39 +68,11 @@ theorem tprod_eq_prod_tprod_rightCoset {ι : Type*} [Fintype ι] (t : ι → G)
     ∏' g, f g = ∏ i, ∏' γ' : Γ', f (γ' * t i) :=
   tprod_eq_prod_tprod_of_bijective (fun i (γ' : Γ') => (γ' : G) * t i) ht f hf hfib
 
-theorem tprod_eq_prod_tprod_leftCoset {ι : Type*} [Fintype ι] (t : ι → G)
-    (ht : Function.Bijective fun p : ι × Γ' => t p.1 * (p.2 : G)) (f : G → α)
-    (hf : Multipliable f) (hfib : ∀ i, Multipliable fun γ' : Γ' => f (t i * γ')) :
-    ∏' g, f g = ∏ i, ∏' γ' : Γ', f (t i * γ') :=
-  tprod_eq_prod_tprod_of_bijective (fun i (γ' : Γ') => t i * (γ' : G)) ht f hf hfib
-
 end Cosets
 
 section Moebius
 
 variable (K₀ : Type*) [Field K₀] {K : Type*} [Field K] [Algebra K₀ K]
-
-theorem moebius_sub_moebius (g : GL (Fin 2) K₀) (z w : K)
-    (hz : algebraMap K₀ K (g 1 0) * z + algebraMap K₀ K (g 1 1) ≠ 0)
-    (hw : algebraMap K₀ K (g 1 0) * w + algebraMap K₀ K (g 1 1) ≠ 0) :
-    moebius K₀ K g z - moebius K₀ K g w =
-      algebraMap K₀ K (Matrix.det (g : Matrix (Fin 2) (Fin 2) K₀)) * (z - w) /
-        ((algebraMap K₀ K (g 1 0) * z + algebraMap K₀ K (g 1 1)) *
-          (algebraMap K₀ K (g 1 0) * w + algebraMap K₀ K (g 1 1))) := by
-  rw [Matrix.det_fin_two, moebius, moebius, div_sub_div _ _ hz hw]
-  congr 1
-  simp only [map_sub, map_mul]
-  ring
-
-theorem pmoebius_sub_pmoebius [DecidableEq K] (g : GL (Fin 2) K₀) {z w : K}
-    (hz : z ∈ upperHalfPlane K₀ K) (hw : w ∈ upperHalfPlane K₀ K) :
-    pmoebius K₀ (Matrix.ProjGenLinGroup.mk g) z - pmoebius K₀ (Matrix.ProjGenLinGroup.mk g) w =
-      algebraMap K₀ K (Matrix.det (g : Matrix (Fin 2) (Fin 2) K₀)) * (z - w) /
-        ((algebraMap K₀ K (g 1 0) * z + algebraMap K₀ K (g 1 1)) *
-          (algebraMap K₀ K (g 1 0) * w + algebraMap K₀ K (g 1 1))) := by
-  have hz' := moebius_denom_ne_zero_of_mem K₀ hz g
-  have hw' := moebius_denom_ne_zero_of_mem K₀ hw g
-  rw [pmoebius_mk K₀ g z hz', pmoebius_mk K₀ g w hw', moebius_sub_moebius K₀ g z w hz' hw']
 
 end Moebius
 
@@ -148,22 +87,6 @@ theorem thetaFactor_coe_mul {a b : K} (ha : a ∈ upperHalfPlane K₀ K) (hb : b
       thetaFactor (ρ.comp Γ'.subtype) (pmoebius K₀ (ρ g) a) (pmoebius K₀ (ρ g) b) z₀ z γ' := by
   simp only [thetaFactor, MonoidHom.comp_apply, Subgroup.coe_subtype, map_mul, pmoebius_mul K₀ ha,
     pmoebius_mul K₀ hb]
-
-theorem thetaFactor_mul_coe {a b z₀ z : K} (ha : a ∈ upperHalfPlane K₀ K) (hb : b ∈ upperHalfPlane K₀ K)
-    (hz₀ : z₀ ∈ upperHalfPlane K₀ K) (hz : z ∈ upperHalfPlane K₀ K) (g : G) (γ' : Γ') :
-    thetaFactor ρ a b z₀ z (g * (γ' : G)) =
-      thetaFactor (ρ.comp Γ'.subtype) a b (pmoebius K₀ (ρ g)⁻¹ z₀) (pmoebius K₀ (ρ g)⁻¹ z) γ' := by
-  simp only [thetaFactor, MonoidHom.comp_apply, Subgroup.coe_subtype, map_mul]
-  have ha' := pmoebius_mem_upperHalfPlane K₀ ha (ρ (γ' : G))
-  have hb' := pmoebius_mem_upperHalfPlane K₀ hb (ρ (γ' : G))
-  have ez : z = pmoebius K₀ (ρ g) (pmoebius K₀ (ρ g)⁻¹ z) := by
-    rw [← pmoebius_mul K₀ hz, mul_inv_cancel, pmoebius_one]
-  have ez₀ : z₀ = pmoebius K₀ (ρ g) (pmoebius K₀ (ρ g)⁻¹ z₀) := by
-    rw [← pmoebius_mul K₀ hz₀, mul_inv_cancel, pmoebius_one]
-  rw [pmoebius_mul K₀ ha, pmoebius_mul K₀ hb]
-  conv_lhs => rw [ez, ez₀]
-  exact crossRatio_pmoebius (ρ g) (pmoebius_mem_upperHalfPlane K₀ hz _)
-    (pmoebius_mem_upperHalfPlane K₀ hz₀ _) ha' hb'
 
 variable [TopologicalSpace K] [IsTopologicalRing K] [T2Space K]
 
@@ -184,24 +107,6 @@ theorem theta_eq_prod_theta_comp_subtype_right {ι : Type*} [Fintype ι] (t : ι
   refine Finset.prod_congr rfl fun i _ => ?_
   exact tprod_congr fun γ' => thetaFactor_coe_mul ρ Γ' ha hb z₀ z γ' (t i)
 
-theorem theta_eq_prod_theta_comp_subtype_left {ι : Type*} [Fintype ι] (t : ι → G)
-    (ht : Function.Bijective fun p : ι × Γ' => t p.1 * (p.2 : G))
-    {a b z₀ z : K} (ha : a ∈ upperHalfPlane K₀ K) (hb : b ∈ upperHalfPlane K₀ K)
-    (hz₀ : z₀ ∈ upperHalfPlane K₀ K) (hz : z ∈ upperHalfPlane K₀ K)
-    (hΘ : ThetaMultipliable ρ a b z₀ z)
-    (hΘ' : ∀ i, ThetaMultipliable (ρ.comp Γ'.subtype) a b (pmoebius K₀ (ρ (t i))⁻¹ z₀) (pmoebius K₀ (ρ (t i))⁻¹ z)) :
-    theta ρ a b z₀ z = ∏ i, theta (ρ.comp Γ'.subtype) a b (pmoebius K₀ (ρ (t i))⁻¹ z₀) (pmoebius K₀ (ρ (t i))⁻¹ z) := by
-  unfold theta
-  have hfib : ∀ i, Multipliable fun γ' : Γ' => thetaFactor ρ a b z₀ z (t i * (γ' : G)) := by
-    intro i
-    have h := hΘ' i
-    unfold ThetaMultipliable at h
-    refine h.congr ?_
-    intro γ'; exact (thetaFactor_mul_coe ρ Γ' ha hb hz₀ hz (t i) γ').symm
-  rw [tprod_eq_prod_tprod_leftCoset Γ' t ht _ hΘ hfib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  exact tprod_congr fun γ' => thetaFactor_mul_coe ρ Γ' ha hb hz₀ hz (t i) γ'
-
 theorem theta_eq_prod_quotient_theta_comp_subtype [Fintype (G ⧸ Γ')] (s : G ⧸ Γ' → G)
     (hs : ∀ q, (QuotientGroup.mk (s q) : G ⧸ Γ') = q)
     {a b : K} (ha : a ∈ upperHalfPlane K₀ K) (hb : b ∈ upperHalfPlane K₀ K) (z₀ z : K)
@@ -212,16 +117,6 @@ theorem theta_eq_prod_quotient_theta_comp_subtype [Fintype (G ⧸ Γ')] (s : G �
   have key := theta_eq_prod_theta_comp_subtype_right ρ Γ' (fun q => (s q)⁻¹)
     (bijective_mul_inv_of_section Γ' s hs) ha hb z₀ z hΘ (by simpa only [map_inv] using hΘ')
   simpa only [map_inv] using key
-
-theorem theta_eq_prod_quotient_theta_comp_subtype_left [Fintype (G ⧸ Γ')] (s : G ⧸ Γ' → G)
-    (hs : ∀ q, (QuotientGroup.mk (s q) : G ⧸ Γ') = q)
-    {a b z₀ z : K} (ha : a ∈ upperHalfPlane K₀ K) (hb : b ∈ upperHalfPlane K₀ K)
-    (hz₀ : z₀ ∈ upperHalfPlane K₀ K) (hz : z ∈ upperHalfPlane K₀ K)
-    (hΘ : ThetaMultipliable ρ a b z₀ z)
-    (hΘ' : ∀ q, ThetaMultipliable (ρ.comp Γ'.subtype) a b (pmoebius K₀ (ρ (s q))⁻¹ z₀) (pmoebius K₀ (ρ (s q))⁻¹ z)) :
-    theta ρ a b z₀ z =
-      ∏ q : G ⧸ Γ', theta (ρ.comp Γ'.subtype) a b (pmoebius K₀ (ρ (s q))⁻¹ z₀) (pmoebius K₀ (ρ (s q))⁻¹ z) :=
-  theta_eq_prod_theta_comp_subtype_left ρ Γ' s (bijective_mul_of_section Γ' s hs) ha hb hz₀ hz hΘ hΘ'
 
 end Theta
 

@@ -76,17 +76,6 @@ end Field
 section LocalRing
 variable {A : Type*} [CommRing A] [IsLocalRing A] {ι : Type*} {n : ℕ}
 
-theorem exists_submatrix_isUnit_det_of_linearIndependent_residue (b : Fin n → ι → A)
-    (hb : LinearIndependent (IsLocalRing.ResidueField A) (fun j i => IsLocalRing.residue A (b j i))) :
-    ∃ s : Fin n → ι, Function.Injective s ∧ IsUnit (Matrix.of fun l j => b j (s l)).det := by
-  obtain ⟨s, hs, hdet⟩ := exists_submatrix_det_ne_zero_of_linearIndependent _ hb
-  refine ⟨s, hs, ?_⟩
-  have hmap : IsLocalRing.residue A (Matrix.of fun l j => b j (s l)).det
-      = (Matrix.of fun l j => IsLocalRing.residue A (b j (s l))).det := by
-    rw [RingHom.map_det]; rfl
-  have hne : IsLocalRing.residue A (Matrix.of fun l j => b j (s l)).det ≠ 0 := hmap ▸ hdet
-  exact (IsLocalRing.residue_ne_zero_iff_isUnit _).mp hne
-
 end LocalRing
 
 end S12EL.Cart
@@ -572,15 +561,6 @@ variable {K : Type*} [Field K] (S : Subring K)
 
 def CoeffIn (x : LaurentSeries K) : Prop := ∀ n : ℤ, x.coeff n ∈ S
 
-theorem coeffIn_zero : CoeffIn S (0 : LaurentSeries K) := fun n => by simp [S.zero_mem]
-theorem coeffIn_one : CoeffIn S (1 : LaurentSeries K) := by
-  intro n
-  rw [HahnSeries.coeff_one]
-  split_ifs <;> simp [S.one_mem, S.zero_mem]
-theorem coeffIn_add {x y : LaurentSeries K} (hx : CoeffIn S x) (hy : CoeffIn S y) : CoeffIn S (x + y) :=
-  fun n => by rw [HahnSeries.coeff_add]; exact S.add_mem (hx n) (hy n)
-theorem coeffIn_neg {x : LaurentSeries K} (hx : CoeffIn S x) : CoeffIn S (-x) :=
-  fun n => by rw [HahnSeries.coeff_neg]; exact S.neg_mem (hx n)
 theorem coeffIn_mul {x y : LaurentSeries K} (hx : CoeffIn S x) (hy : CoeffIn S y) : CoeffIn S (x * y) := by
   intro n
   rw [HahnSeries.coeff_mul]
@@ -750,9 +730,6 @@ theorem exists_coeffMap_eq {K : Type*} [Field K] (A : ValuationSubring K) (x : L
   · ext k
     rfl
 
-theorem coeffMap_coeff' {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : LaurentSeries R) (k : ℤ) :
-    (coeffMap f x).coeff k = f (x.coeff k) := rfl
-
 end S12EL.Glue
 
 namespace S12EL
@@ -767,9 +744,6 @@ def fixS {L : Type*} [Field L] [Algebra ℚ L] (S : Set (L ≃ₐ[ℚ] L)) : Int
   zero_mem' := fun σ _ => map_zero σ
   algebraMap_mem' := fun r σ _ => σ.commutes r
   inv_mem' := fun a ha σ hσ => by rw [map_inv₀, ha σ hσ]
-
-theorem mem_fixS_iff {L : Type*} [Field L] [Algebra ℚ L] (S : Set (L ≃ₐ[ℚ] L)) (x : L) :
-    x ∈ fixS S ↔ ∀ σ ∈ S, σ x = x := Iff.rfl
 
 theorem exists_int_mul_inv_mem (A : ValuationSubring (AlgebraicClosure ℚ)) {c : AlgebraicClosure ℚ} (hc : c ≠ 0) :
     ∃ N : ℤ, N ≠ 0 ∧ (N : AlgebraicClosure ℚ) * c⁻¹ ∈ A := by

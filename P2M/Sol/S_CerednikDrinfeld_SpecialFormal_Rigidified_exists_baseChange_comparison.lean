@@ -40,13 +40,6 @@ theorem isBaseChangeAlong'_congr {S S' : Type} [CommRing S] [CommRing S']
   subst eY ej
   exact H
 
-theorem baseChangeEq_congr {R S : Type} [CommRing R] [CommRing S] {d : ℕ}
-    {Φ : MvFormalGroup d R} {Ψ : MvFormalGroup d S} [Φ.IsComm] [Ψ.IsComm]
-    (f₁ f₂ : R →+* S) (h₁ : Φ.map f₁ = Ψ) (h₂ : Φ.map f₂ = Ψ) (e : f₁ = f₂) (m : CartierModule p Φ) :
-    baseChangeEq f₁ h₁ m = baseChangeEq f₂ h₂ m := by
-  subst e
-  rfl
-
 end X2BC
 
 open MvFormalGroup MvFormalGroup.CartierModule CerednikDrinfeld.GradedCartierModuleData CerednikDrinfeld.FormalODModule CerednikDrinfeld.SpecialFormal.Rigidified in

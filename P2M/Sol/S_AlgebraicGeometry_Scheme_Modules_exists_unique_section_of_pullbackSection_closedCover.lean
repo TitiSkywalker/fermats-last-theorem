@@ -51,10 +51,6 @@ lemma map_map {M : X.Modules} {U V W : X.Opens} (i : V ⟶ U) (j : W ⟶ V) (s :
   rw [← CategoryTheory.comp_apply, ← M.presheaf.map_comp]
   rfl
 
-lemma map_congr {M : X.Modules} {U V : X.Opens} (i j : V ⟶ U) (s : Γ(M, U)) :
-    M.presheaf.map i.op s = M.presheaf.map j.op s := by
-  rw [Subsingleton.elim i j]
-
 lemma map_toUnitSection_one {U V : X.Opens} (i : V ⟶ U) :
     (𝟙_ X.Modules).presheaf.map i.op (toUnitSection U (1 : Γ(X, U))) = toUnitSection V 1 := by
   apply ofUnitSection_injective
@@ -130,14 +126,6 @@ lemma pullbackComp_hom_app_app_pullbackLocalSection {Z : Scheme.{u}} (g : Z ⟶ 
     pullbackLocalSection g (pullbackLocalSection f s) at h
   rw [← h]
   exact iso_inv_hom_app_apply ((pullbackComp g f).app M) _ _
-
-lemma pullbackCongr_hom_app_app_pullbackLocalSection {f g : X ⟶ Y} (h : f = g) (M : Y.Modules)
-    (U : Y.Opens) (s : Γ(M, U)) :
-    ((pullbackCongr h).hom.app M).app (f ⁻¹ᵁ U) (pullbackLocalSection f s) =
-      ((Modules.pullback g).obj M).presheaf.map
-        (eqToHom (show f ⁻¹ᵁ U = g ⁻¹ᵁ U by rw [h])).op (pullbackLocalSection g s) := by
-  subst h
-  simp [pullbackCongr]
 
 lemma exists_isFrameOn {L : X.Modules} (hL : IsInvertible L) (x : X) :
     ∃ (U : X.Opens) (e : Γ(L, U)), x ∈ U ∧ IsFrameOn e U := by

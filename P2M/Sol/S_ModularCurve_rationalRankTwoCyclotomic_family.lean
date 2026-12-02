@@ -80,12 +80,6 @@ def thetaEquiv (e : V ≃ₗ[K] (Fin 2 → T))
   (AlgEquiv.ofInjective (theta e) (theta_injective e)).trans
     (Subalgebra.equivOfEq _ _ (theta_range_eq ρ φ e hφ he))
 
-theorem coe_thetaEquiv (e : V ≃ₗ[K] (Fin 2 → T))
-    (hφ : Algebra.adjoin K (Set.range φ) = ⊤)
-    (he : ∀ t v, e (ρ t v) = φ t • e v) (s : T) :
-    ((thetaEquiv ρ φ e hφ he s : Algebra.adjoin K (Set.range ρ)) : Module.End K V) = theta e s :=
-  rfl
-
 def basisEquiv (e : V ≃ₗ[K] (Fin 2 → T))
     (hφ : Algebra.adjoin K (Set.range φ) = ⊤)
     (he : ∀ t v, e (ρ t v) = φ t • e v) :

@@ -35,9 +35,6 @@ noncomputable def mapRingHomW (h : Isometry (fg K L g w')) :
   ((NumberField.InfinitePlace.Completion.equiv w').symm.toRingHom.comp h.mapRingHom).comp
     (NumberField.InfinitePlace.Completion.equiv (w'.comap (g : L →+* L))).toRingHom
 
-theorem toCompletion_mapRingHomW (h : Isometry (fg K L g w')) (x : (w'.comap (g : L →+* L)).Completion) :
-    (mapRingHomW K L g w' h x).toCompletion = h.mapRingHom x.toCompletion := rfl
-
 theorem eq_mapRingHomW_of (h : Isometry (fg K L g w')) {x : w'.Completion} {z : (w'.comap (g : L →+* L)).Completion}
     (e : x.toCompletion = h.mapRingHom z.toCompletion) : x = mapRingHomW K L g w' h z :=
   NumberField.InfinitePlace.Completion.ext e

@@ -284,11 +284,6 @@ def pullHom (L : RelativeGroupLaw K f) (hc : L.IsCommutative) {T T' : Scheme.{u}
     map_one' := L.one_natural t t' ψ hψ
     map_mul' := L.mul_natural t t' ψ hψ }
 
-theorem pullHom_apply_coe (L : RelativeGroupLaw K f) (hc : L.IsCommutative) {T T' : Scheme.{u}}
-    {t : T ⟶ Spec (CommRingCat.of K)} {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T)
-    (hψ : ψ ≫ t = t') (φ : SchemeHomOver t f) :
-    (pullHom L hc ψ hψ φ).1 = ψ ≫ φ.1 := rfl
-
 theorem pow_eq_nsmul (L : RelativeGroupLaw K f) (hc : L.IsCommutative) {T : Scheme.{u}}
     (t : T ⟶ Spec (CommRingCat.of K)) (x : SchemeHomOver t f) (n : ℕ) :
     (letI := L.pointCommGroup hc t; x ^ n) = L.nsmul t n x := by

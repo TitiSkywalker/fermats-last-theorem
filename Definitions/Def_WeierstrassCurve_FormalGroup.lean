@@ -1084,20 +1084,6 @@ lemma coeffZ_X1X2 : MvPowerSeries.coeff (Finsupp.single (1 : Fin 3) 1)
     ext k
     fin_cases k <;> simp  <;> omega
 
-lemma coeff_single_one_mul_cc {σ : Type*} {a c : MvPowerSeries σ R}
-    (ha : MvPowerSeries.constantCoeff a = 0) (hc : MvPowerSeries.constantCoeff c = 0) (k : σ) :
-    MvPowerSeries.coeff (Finsupp.single k 1) (a * c) = 0 := by
-  apply MvPowerSeries.coeff_of_lt_order
-  have h1a : (1 : ℕ∞) ≤ a.order := by
-    simpa using MvPowerSeries.le_order_pow_of_constantCoeff_eq_zero 1 ha
-  have h1c : (1 : ℕ∞) ≤ c.order := by
-    simpa using MvPowerSeries.le_order_pow_of_constantCoeff_eq_zero 1 hc
-  calc ((Finsupp.degree (Finsupp.single k 1) : ℕ) : ℕ∞)
-        = 1 := by simp [Finsupp.degree_single]
-    _ < 1 + 1 := by norm_num
-    _ ≤ a.order + c.order := add_le_add h1a h1c
-    _ ≤ (a * c).order := MvPowerSeries.le_order_mul
-
 lemma coeffZ_FabX2 :
     MvPowerSeries.coeff (Finsupp.single (0 : Fin 3) 1)
       (MvPowerSeries.subst

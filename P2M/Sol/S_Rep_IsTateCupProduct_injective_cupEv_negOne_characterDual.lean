@@ -46,22 +46,7 @@ lemma ev_tmul (M W : Rep.{u} k G) (m : M) (f : (ihom M).obj W) :
   rw [Rep.ihom_ev_app_hom]
   rfl
 
-def evD (M W : Rep.{u} k G) (m : M) : ((ihom M).obj W : Type u) →+ W where
-  toFun f := ofD M W f m
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
 variable [Fintype G]
-
-lemma ofD_norm_apply (M W : Rep.{u} k G) (f : (ihom M).obj W) (m : M) :
-    ofD M W (((ihom M).obj W).ρ.norm f) m = ∑ g, W.ρ g (ofD M W f (M.ρ g⁻¹ m)) := by
-  rw [Representation.norm, LinearMap.coe_sum, Finset.sum_apply]
-  change evD M W m (∑ g, ((ihom M).obj W).ρ g f) = _
-  rw [map_sum]
-  refine Finset.sum_congr rfl fun g _ => ?_
-  change ofD M W (((ihom M).obj W).ρ g f) m = _
-  rw [ofD_ρ]
-  rfl
 
 lemma norm_tmul_of_mem_invariants (M B : Rep.{u} k G) (m : M) (b : B) (hb : b ∈ B.ρ.invariants) :
     (M ⊗ B).ρ.norm (m ⊗ₜ[k] b) = M.ρ.norm m ⊗ₜ[k] b := by
@@ -75,16 +60,6 @@ lemma norm_eq_zero_of_tateHneg1 (M : Rep.{u} k G) (x : M.tateHneg1) (m : M)
   have h : M.ρ.normBar (x : M.ρ.Coinvariants) = 0 := x.2
   rw [hx, Representation.normBar_mk] at h
   exact congrArg Subtype.val h
-
-def mkHneg1 (A : Rep.{u} k G) (m : A) (hm : A.ρ.norm m = 0) : A.tateHneg1 :=
-  ⟨Representation.Coinvariants.mk A.ρ m, by
-    change A.ρ.normBar (Representation.Coinvariants.mk A.ρ m) = 0
-    exact Subtype.ext (by rw [Representation.normBar_mk, Representation.coe_normToInvariants_apply]; exact hm)⟩
-
-lemma tateH0_mk_eq_zero (A : Rep.{u} k G) (f : A.ρ.invariants) (h : A) (hh : A.ρ.norm h = (f : A)) :
-    (Submodule.Quotient.mk f : A.tateH0) = 0 :=
-  (Submodule.Quotient.mk_eq_zero _).2 ⟨Representation.Coinvariants.mk A.ρ h,
-    Subtype.ext (by rw [Representation.normBar_mk, Representation.coe_normToInvariants_apply]; exact hh)⟩
 
 noncomputable def zOf (M B : Rep.{u} k G) (x : M.tateHneg1) (m : M)
     (hx : (x : M.ρ.Coinvariants) = Representation.Coinvariants.mk M.ρ m) (b : B.ρ.invariants) : (M ⊗ B).tateHneg1 :=

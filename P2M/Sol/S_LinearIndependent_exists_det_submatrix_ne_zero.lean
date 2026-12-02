@@ -66,17 +66,6 @@ end Field
 section LocalRing
 variable {A : Type*} [CommRing A] [IsLocalRing A] {ι : Type*} {n : ℕ}
 
-theorem exists_submatrix_isUnit_det_of_linearIndependent_residue (b : Fin n → ι → A)
-    (hb : LinearIndependent (IsLocalRing.ResidueField A) (fun j i => IsLocalRing.residue A (b j i))) :
-    ∃ s : Fin n → ι, Function.Injective s ∧ IsUnit (Matrix.of fun l j => b j (s l)).det := by
-  obtain ⟨s, hs, hdet⟩ := exists_submatrix_det_ne_zero_of_linearIndependent _ hb
-  refine ⟨s, hs, ?_⟩
-  have hmap : IsLocalRing.residue A (Matrix.of fun l j => b j (s l)).det
-      = (Matrix.of fun l j => IsLocalRing.residue A (b j (s l))).det := by
-    rw [RingHom.map_det]; rfl
-  have hne : IsLocalRing.residue A (Matrix.of fun l j => b j (s l)).det ≠ 0 := hmap ▸ hdet
-  exact (IsLocalRing.residue_ne_zero_iff_isUnit _).mp hne
-
 end LocalRing
 
 end FltWs24.Cart

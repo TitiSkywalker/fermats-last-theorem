@@ -55,24 +55,6 @@ theorem coe_inv_diagonal2 (a : Fin 2 → Fˣ) :
 
 section W
 
-theorem w_mul_w (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) : w₀p * w₀p = 1 := by
-  refine Units.ext ?_
-  rw [Units.val_mul, hw₀p, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem w_inv (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) : w₀p⁻¹ = w₀p :=
-  inv_eq_of_mul_eq_one_right (w_mul_w w₀p hw₀p)
-
-theorem antidiagonal2_eq_w (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) : antidiagonal2 p = w₀p :=
-  Units.ext (by rw [antidiagonal2_coe, hw₀p])
-
-theorem transposeInvN_w (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) : transposeInvN (Fin 2) w₀p = w₀p := by
-  refine Units.ext ?_
-  rw [coe_transposeInvN, w_inv w₀p hw₀p, hw₀p]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem w_mul_transposeInvN_upperUnipotent2 (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) (x : F) :
     w₀p * transposeInvN (Fin 2) (upperUnipotent2 p x) = upperUnipotent2 p (-x) * w₀p := by
   refine Units.ext ?_
@@ -80,24 +62,10 @@ theorem w_mul_transposeInvN_upperUnipotent2 (w₀p : G₂) (hw₀p : (w₀p : Ma
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.transpose_apply]
 
-theorem transposeInvN_upperUnipotent2 (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) (x : F) :
-    transposeInvN (Fin 2) (upperUnipotent2 p x) = w₀p * upperUnipotent2 p (-x) * w₀p := by
-  have h := w_mul_transposeInvN_upperUnipotent2 w₀p hw₀p x
-  calc transposeInvN (Fin 2) (upperUnipotent2 p x) = w₀p * (w₀p * transposeInvN (Fin 2) (upperUnipotent2 p x)) := by
-        rw [← mul_assoc, w_mul_w w₀p hw₀p, one_mul]
-    _ = _ := by rw [h, mul_assoc]
-
 theorem w_mul_transposeInvN_diagonal2 (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) (a : Fin 2 → Fˣ) :
     w₀p * transposeInvN (Fin 2) (diagonal2 p a) = diagonal2 p ![(a 1)⁻¹, (a 0)⁻¹] * w₀p := by
   refine Units.ext ?_
   simp only [Units.val_mul, coe_transposeInvN, coe_inv_diagonal2, diagonal2_coe, hw₀p, Matrix.diagonal_transpose]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
-
-theorem w_mul_upperUnipotent2_mul_diag (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) (x : F) :
-    w₀p * upperUnipotent2 p x * diagonal2 p ![1, -1] = diagonal2 p ![-1, 1] * (w₀p * upperUnipotent2 p (-x)) := by
-  refine Units.ext ?_
-  simp only [Units.val_mul, upperUnipotent2_coe, diagonal2_coe, hw₀p]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
 
@@ -148,53 +116,7 @@ variable {p : HeightOneSpectrum (𝓞 ℚ)}
 local notation "F" => (HeightOneSpectrum.adicCompletion ℚ p)
 local notation "G₂" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 
-theorem torusChar2_halfModulus2_neg_one_one (μ : Fin 2 → (Fˣ →* ℂˣ)) :
-    torusChar2 p ![(μ 1)⁻¹, (μ 0)⁻¹] ![-1, 1] * halfModulus2 p ![-1, 1] = (((μ 1 (-1) : ℂˣ) : ℂ))⁻¹ := by
-  simp [torusChar2, halfModulus2, Fin.prod_univ_two]
-
-theorem dual_apply_diag (μ : Fin 2 → (Fˣ →* ℂˣ)) (φ : G₂ → ℂ) (hφ : φ ∈ principalSeries2 p μ)
-    (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) (Z : G₂) :
-    φ (w₀p * transposeInvN (Fin 2) (diagonal2 p ![-1, 1] * Z) * w₀p) =
-      (((μ 1 (-1) : ℂˣ) : ℂ))⁻¹ * φ (w₀p * transposeInvN (Fin 2) Z * w₀p) := by
-  have ht := (mem_principalSeries2_iff.mp (dual_mem μ φ hφ w₀p hw₀p)).2.2 ![-1, 1] Z
-  rw [ht, torusChar2_halfModulus2_neg_one_one]
-
 attribute [local instance] LanglandsTunnell.TateLocal.localBorel
-
-theorem dual_integral (μ : Fin 2 → (Fˣ →* ℂˣ)) (φ : G₂ → ℂ) (hφ : φ ∈ principalSeries2 p μ)
-    (w₀p : G₂) (hw₀p : (w₀p : Matrix (Fin 2) (Fin 2) F) = !![0, 1; 1, 0]) (g : G₂) :
-    (∫ x : F, NumberField.StandardAddChar.psiLocal ℚ p x *
-        φ (antidiagonal2 p * upperUnipotent2 p x * (w₀p * transposeInvN (Fin 2) g)) ∂(selfDualHaarAt ℚ p)) =
-      ((μ 1 (-1) : ℂˣ) : ℂ) *
-        ∫ x : F, NumberField.StandardAddChar.psiLocal ℚ p x *
-          φ (w₀p * transposeInvN (Fin 2) (antidiagonal2 p * upperUnipotent2 p x * (diagonal2 p ![1, -1] * g * w₀p)) * w₀p)
-          ∂(selfDualHaarAt ℚ p) := by
-  have hww : ∀ X : G₂, w₀p * (w₀p * X) = X := fun X => by
-    rw [← mul_assoc, w_mul_w w₀p hw₀p, one_mul]
-
-  have hL : ∀ x : F, φ (antidiagonal2 p * upperUnipotent2 p x * (w₀p * transposeInvN (Fin 2) g)) =
-      φ (w₀p * transposeInvN (Fin 2) (w₀p * upperUnipotent2 p (-x) * g * w₀p) * w₀p) := by
-    intro x
-    rw [transposeInvN_mul, transposeInvN_mul, transposeInvN_mul, transposeInvN_w w₀p hw₀p,
-      transposeInvN_upperUnipotent2 w₀p hw₀p (-x), neg_neg, antidiagonal2_eq_w w₀p hw₀p]
-    simp only [mul_assoc, hww, w_mul_w w₀p hw₀p, mul_one]
-
-  have hR : ∀ x : F, φ (w₀p * transposeInvN (Fin 2) (antidiagonal2 p * upperUnipotent2 p x * (diagonal2 p ![1, -1] * g * w₀p)) * w₀p) =
-      (((μ 1 (-1) : ℂˣ) : ℂ))⁻¹ * φ (w₀p * transposeInvN (Fin 2) (w₀p * upperUnipotent2 p (-x) * g * w₀p) * w₀p) := by
-    intro x
-    have hm : antidiagonal2 p * upperUnipotent2 p x * (diagonal2 p ![1, -1] * g * w₀p) =
-        diagonal2 p ![-1, 1] * (w₀p * upperUnipotent2 p (-x) * g * w₀p) := by
-      rw [antidiagonal2_eq_w w₀p hw₀p, ← mul_assoc, ← mul_assoc, w_mul_upperUnipotent2_mul_diag w₀p hw₀p]
-      simp only [mul_assoc]
-    rw [hm, dual_apply_diag μ φ hφ w₀p hw₀p]
-  simp_rw [hL, hR]
-  have hc : (((μ 1 (-1) : ℂˣ) : ℂ)) ≠ 0 := Units.ne_zero _
-  have hfun : (fun x : F => NumberField.StandardAddChar.psiLocal ℚ p x *
-      ((((μ 1 (-1) : ℂˣ) : ℂ))⁻¹ * φ (w₀p * transposeInvN (Fin 2) (w₀p * upperUnipotent2 p (-x) * g * w₀p) * w₀p))) =
-      fun x : F => (((μ 1 (-1) : ℂˣ) : ℂ))⁻¹ * (NumberField.StandardAddChar.psiLocal ℚ p x *
-        φ (w₀p * transposeInvN (Fin 2) (w₀p * upperUnipotent2 p (-x) * g * w₀p) * w₀p)) := by
-    funext x; ring
-  rw [hfun, integral_const_mul, ← mul_assoc, mul_inv_cancel₀ hc, one_mul]
 
 end Ws48PS2
 

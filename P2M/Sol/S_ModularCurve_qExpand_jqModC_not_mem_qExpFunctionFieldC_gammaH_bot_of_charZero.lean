@@ -86,13 +86,6 @@ theorem smul_mem_intermediateField (E : IntermediateField k (LaurentSeries k)) (
   rw [← algebraMap_mul_eq_smul]
   exact E.mul_mem (E.algebraMap_mem c) hx
 
-theorem algebraMap_smul_eq (c : k) (z : LaurentSeries K) : algebraMap k K c • z = c • z := by
-  ext t
-  simp [Algebra.smul_def]
-
-theorem smul_mul_assoc' (a : K) (x y : LaurentSeries K) : (a • x) * y = a • (x * y) := by
-  rw [← HahnSeries.C_mul_eq_smul, ← HahnSeries.C_mul_eq_smul, mul_assoc]
-
 section SpanStructure
 
 variable (E : IntermediateField k (LaurentSeries k))

@@ -128,10 +128,6 @@ def forgetPt (L₁ L₂ L₃ : LevelComponent A) {T : Type u} [CommRing T] [Alge
     rintro y z ⟨C, rfl⟩
     exact Quot.sound ⟨C, forgetRaw_act L₁ L₂ L₃ C y⟩) x
 
-theorem forgetPt_mk (L₁ L₂ L₃ : LevelComponent A) {T : Type u} [CommRing T] [Algebra A T]
-    (y : (L₁.prod (L₂.prod L₃)).Raw T) :
-    forgetPt L₁ L₂ L₃ (Quot.mk _ y) = Quot.mk _ (forgetRaw L₁ L₂ L₃ y) := rfl
-
 theorem forgetPt_map (L₁ L₂ L₃ : LevelComponent A) {T T' : Type u} [CommRing T] [Algebra A T]
     [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T') (x : (L₁.prod (L₂.prod L₃)).toRigid.Pt T) :
     forgetPt L₁ L₂ L₃ ((L₁.prod (L₂.prod L₃)).toRigid.map f x) =
@@ -400,11 +396,6 @@ theorem mem_ssJSet_of_frobeniusPair {K : Type} [Field K] [DecidableEq K] (q : �
 
 theorem coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] : coeffEmb L jq = jqModC L := by
   show (jqModC ℚ).map (algebraMap ℚ L) = jqModC L
-  exact map_jqModC _
-
-theorem coeffMap_jqModC {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) :
-    coeffMap f (jqModC R) = jqModC S := by
-  show (jqModC R).map f = jqModC S
   exact map_jqModC _
 
 theorem qExpand_coeffEmb_jq (L : Type*) [Field L] [Algebra ℚ L] (d : ℕ) [NeZero d] :

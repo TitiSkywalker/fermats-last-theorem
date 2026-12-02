@@ -192,9 +192,6 @@ def Lq (Bm : Mat K →ₗ[ℝ] Mat K →ₗ[ℝ] ℂ) (M N : Mat K) : S K →ₗ
     (fun x y y' => by simp only [add_smul, map_add])
     (fun c x y => by simp only [smul_assoc, map_smul])
 
-theorem Lq_apply (Bm : Mat K →ₗ[ℝ] Mat K →ₗ[ℝ] ℂ) (M N : Mat K) (x y : S K) :
-    Lq K Bm M N x y = Bm (x • M) (y • N) := rfl
-
 theorem sum_bilin_conj_eq (Bm : Mat K →ₗ[ℝ] Mat K →ₗ[ℝ] ℂ) (U : Mat K) (hU : U * Uᴴ = 1) :
     ∑ p : Fin 2 × Fin 2 × index K,
         Bm (U * Matrix.single p.1 p.2.1 (stdBasis K p.2.2) * Uᴴ) (U * Matrix.single p.1 p.2.1 (stdBasis K p.2.2) * Uᴴ) =
@@ -293,8 +290,6 @@ def mulL (Z : Mat K) : Mat K →L[ℝ] Ent K :=
     { toFun := fun u => Matrix.of.symm (Z * u)
       map_add' := fun u v => by rw [Matrix.mul_add]; rfl
       map_smul' := fun c u => by rw [Matrix.mul_smul]; rfl }
-
-theorem mulL_apply (Z u : Mat K) : mulL K Z u = Matrix.of.symm (Z * u) := rfl
 
 theorem main (U : Mat K) (hU : U * Uᴴ = 1) (F : Ent K → ℂ) (hF : ContDiff ℝ 2 F) (E : Ent K) :
     ∑ p : Fin 2 × Fin 2 × index K,

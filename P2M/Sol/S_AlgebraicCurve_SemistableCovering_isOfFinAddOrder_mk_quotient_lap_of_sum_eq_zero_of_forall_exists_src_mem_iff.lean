@@ -57,37 +57,6 @@ def deg : (V → ℤ) →+ ℤ where
   map_zero' := by simp
   map_add' x y := by simp [Finset.sum_add_distrib]
 
-theorem deg_bd (y : Seg → ℤ) : deg (bd ends y) = 0 := by
-  classical
-  unfold deg bd
-  simp only [AddMonoidHom.coe_mk, ZeroHom.coe_mk, Finset.sum_apply, Pi.smul_apply, Pi.sub_apply, smul_eq_mul]
-  rw [Finset.sum_comm]
-  apply Finset.sum_eq_zero
-  intro ε _
-  rw [← Finset.mul_sum, Finset.sum_sub_distrib]
-  simp [Pi.single_apply, Finset.sum_ite_eq']
-
-theorem range_bd_eq_ker_deg (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.single v 1 ∈ (bd ends).range) :
-    (bd ends).range = (deg (V := V)).ker := by
-  classical
-  apply le_antisymm
-  · rintro _ ⟨y, rfl⟩
-    rw [AddMonoidHom.mem_ker]
-    exact deg_bd ends y
-  · intro x hx
-    rw [AddMonoidHom.mem_ker] at hx
-    change ∑ v, x v = 0 at hx
-    rcases isEmpty_or_nonempty V with hV | ⟨⟨v₀⟩⟩
-    · have : x = 0 := funext fun v => (IsEmpty.false v).elim
-      rw [this]; exact zero_mem _
-    · have h1 : x = ∑ v, x v • (Pi.single v 1 : V → ℤ) := by
-        ext u; simp [Finset.sum_apply, Pi.single_apply]
-      have h2 : x = ∑ v, x v • ((Pi.single v 1 : V → ℤ) - Pi.single v₀ 1) := by
-        simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hx, zero_smul, sub_zero]
-        exact h1
-      rw [h2]
-      exact AddSubgroup.sum_mem _ fun v _ => AddSubgroup.zsmul_mem _ (hconn v v₀) _
-
 section L4
 
 def cobdQ : (V → ℚ) →ₗ[ℚ] (Seg → ℚ) where
@@ -246,39 +215,6 @@ theorem exists_nsmul_mem_range_lap_of_deg_eq_zero
   ext v
   have := congrFun hcast v
   exact_mod_cast this
-
-theorem finite_range_bd_quotient
-    (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.single v 1 ∈ (bd ends).range) :
-    Finite (↥(bd ends).range ⧸ (((bd ends).comp (cobd ends)).range).addSubgroupOf (bd ends).range) := by
-  classical
-
-  haveI : AddGroup.FG (Seg → ℤ) := Module.Finite.iff_addGroup_fg.1 inferInstance
-  haveI : AddGroup.FG ↥(bd ends).range := AddGroup.fg_of_surjective (AddMonoidHom.rangeRestrict_surjective (bd ends))
-  haveI : AddGroup.FG (↥(bd ends).range ⧸ (((bd ends).comp (cobd ends)).range).addSubgroupOf (bd ends).range) :=
-    QuotientAddGroup.fg _
-
-  apply AddCommGroup.finite_of_fg_torsion
-  intro g
-  obtain ⟨⟨x, hx⟩, rfl⟩ := QuotientAddGroup.mk_surjective g
-  have hdeg : deg (V := V) x = 0 := by
-    obtain ⟨y, rfl⟩ := hx; exact deg_bd ends y
-  obtain ⟨d, hd, hmem⟩ := exists_nsmul_mem_range_lap_of_deg_eq_zero ends hconn x hdeg
-  rw [isOfFinAddOrder_iff_nsmul_eq_zero]
-  refine ⟨d, hd, ?_⟩
-  rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf]
-  simpa [natCast_zsmul] using hmem
-
-theorem exists_nsmul_mem_range_of_mem_ker_deg [Nonempty V]
-    (hconn : ∀ u v : V, (Pi.single u 1 : V → ℤ) - Pi.single v 1 ∈ (bd ends).range) :
-    ∃ d : ℕ, 0 < d ∧ ∀ h : V → ℤ, h ∈ (deg (V := V)).ker → (d : ℤ) • h ∈ ((bd ends).comp (cobd ends)).range := by
-  classical
-  haveI := finite_range_bd_quotient ends hconn
-  set J := ↥(bd ends).range ⧸ (((bd ends).comp (cobd ends)).range).addSubgroupOf (bd ends).range
-  refine ⟨Nat.card J, Nat.card_pos, fun h hh => ?_⟩
-  have hh' : h ∈ (bd ends).range := by rw [range_bd_eq_ker_deg ends hconn]; exact hh
-  have hz : (Nat.card J) • (QuotientAddGroup.mk ⟨h, hh'⟩ : J) = 0 := card_nsmul_eq_zero'
-  rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff, AddSubgroup.mem_addSubgroupOf] at hz
-  simpa [natCast_zsmul] using hz
 
 end L4
 

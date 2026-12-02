@@ -96,20 +96,6 @@ theorem intSeriesC_C_mul (L : Type*) [Field L] (z : ℤ) (p : PowerSeries ℤ) :
     simp [intSeriesC]
   rw [this, HahnSeries.C_mul_eq_smul]
 
-theorem one_mem_strictPeriods_GammaH (N : ℕ) [NeZero N] (H' : Subgroup (ZMod N)ˣ) :
-    (1 : ℝ) ∈ (CohCarrier.GammaH N H' : Subgroup (GL (Fin 2) ℝ)).strictPeriods := by
-  have hT : ModularGroup.T ∈ CohCarrier.GammaH N H' := by
-    have hT0 : ModularGroup.T ∈ Gamma0 N := by rw [Gamma0_mem]; simp [ModularGroup.T]
-    refine CohCarrier.mem_GammaH_iff.mpr ⟨hT0, ?_⟩
-    have : CohCarrier.gamma0Units N ⟨ModularGroup.T, hT0⟩ = 1 := by
-      apply Units.ext
-      rw [CohCarrier.val_gamma0Units, Units.val_one]
-      change ((ModularGroup.T 1 1 : ℤ) : ZMod N) = 1
-      simp [ModularGroup.T]
-    rw [this]; exact one_mem _
-  rw [Subgroup.strictPeriods_eq_zmultiples_one_of_T_mem hT]
-  exact AddSubgroup.mem_zmultiples _
-
 end Integral
 
 section KC

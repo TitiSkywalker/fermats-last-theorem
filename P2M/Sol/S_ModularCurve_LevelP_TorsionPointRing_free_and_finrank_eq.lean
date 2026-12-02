@@ -85,11 +85,6 @@ theorem PsiRoot.powerBasis_dim [Nontrivial B] (hp : Odd p) (hpu : IsUnit (p : B)
   rw [PsiRoot.powerBasis, AdjoinRoot.powerBasisOfIsUnitLeadingCoeff_dim,
     natDegree_preΨ_natCast_of_odd W hp hpu]
 
-p2m_open_scoped "ModularCurve.LevelP.PsiRoot" in
-theorem PsiRoot.powerBasis_gen (hp : Odd p) (hpu : IsUnit (p : B)) :
-    (PsiRoot.powerBasis W p hp hpu).gen = psiRootX W p :=
-  AdjoinRoot.powerBasisOfIsUnitLeadingCoeff_gen _
-
 variable (p) in
 theorem torsionQuadratic_eq_X_pow_add :
     torsionQuadratic W p = X ^ 2 +
@@ -133,10 +128,6 @@ theorem TorsionPointRing.powerBasisOverPsiRoot_dim [Nontrivial (PsiRoot W p)] :
   rw [TorsionPointRing.powerBasisOverPsiRoot, AdjoinRoot.powerBasis'_dim,
     natDegree_torsionQuadratic]
 
-p2m_open_scoped "ModularCurve.LevelP.TorsionPointRing" in
-theorem TorsionPointRing.powerBasisOverPsiRoot_gen :
-    (TorsionPointRing.powerBasisOverPsiRoot W p).gen = torsionPtY W p := rfl
-
 p2m_open_scoped "ModularCurve.LevelP.PsiRoot" in
 theorem PsiRoot.nontrivial [Nontrivial B] (hp : Odd p) (hp1 : p ≠ 1) (hpu : IsUnit (p : B)) :
     Nontrivial (PsiRoot W p) := by
@@ -160,13 +151,6 @@ private noncomputable def _root_.ModularCurve.LevelP.TorsionPointRing.basis (hp 
 
 end TorsionPointRing
 p2m_export "ModularCurve.LevelP" "TorsionPointRing.basis"
-p2m_open_scoped "ModularCurve.LevelP.TorsionPointRing" in
-theorem TorsionPointRing.basis_apply (hp : Odd p) (hpu : IsUnit (p : B)) (ij) :
-    TorsionPointRing.basis W p hp hpu ij = torsionPtX W p ^ (ij.1 : ℕ) * torsionPtY W p ^ (ij.2 : ℕ) := by
-  simp only [TorsionPointRing.basis, Module.Basis.smulTower_apply, PowerBasis.coe_basis,
-    PsiRoot.powerBasis_gen, TorsionPointRing.powerBasisOverPsiRoot_gen, Algebra.smul_def, map_pow]
-  rfl
-
 p2m_open_scoped "ModularCurve.LevelP.TorsionPointRing" in
 
 theorem TorsionPointRing.free_and_finrank_eq' [Nontrivial B] (hp : Odd p) (hp1 : p ≠ 1)

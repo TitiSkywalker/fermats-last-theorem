@@ -135,14 +135,6 @@ theorem schemeHomOverComp_mapPt (h : A ⟶ A') (hh : h ≫ f' = f) {T T' : Schem
     schemeHomOverComp ψ hψ (mapPt h hh P) = mapPt h hh (schemeHomOverComp ψ hψ P) :=
   Subtype.ext (Category.assoc _ _ _).symm
 
-theorem mapPt_pushPt (h : A ⟶ A') (hh : h ≫ f' = f) (φ : A ⟶ A) (hφ : φ ≫ f = f) (φ' : A' ⟶ A')
-    (hφ' : φ' ≫ f' = f') (hcomm : φ ≫ h = h ≫ φ') {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of B)}
-    (P : SchemeHomOver t f) :
-    mapPt h hh (pushPt φ hφ P) = pushPt φ' hφ' (mapPt h hh P) := by
-  apply Subtype.ext
-  show (P.1 ≫ φ) ≫ h = (P.1 ≫ h) ≫ φ'
-  rw [Category.assoc, hcomm, Category.assoc]
-
 theorem exists_pow_succ_eq_bot {C : Type} [CommRing C] {J : Ideal C} (hJ : IsNilpotent J) :
     ∃ n : ℕ, J ^ (n + 1) = ⊥ := by
   obtain ⟨n, hn⟩ := hJ

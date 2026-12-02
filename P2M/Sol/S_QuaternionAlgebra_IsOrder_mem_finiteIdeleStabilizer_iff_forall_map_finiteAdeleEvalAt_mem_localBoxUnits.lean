@@ -33,9 +33,6 @@ def la_Zhat : Subring 𝔸f where
     have : (-a) v = -(a v) := rfl
     rw [this]; exact neg_mem (ha v)
 
-theorem la_mem_Zhat_iff (a : 𝔸f) : a ∈ la_Zhat ↔ ∀ v : HOS, a v ∈ v.adicCompletionIntegers ℚ :=
-  Iff.rfl
-
 section Coord
 
 variable {K : Type*} [Ring K] [Algebra ℚ K]
@@ -96,20 +93,6 @@ theorem la_mem_closure_iff_coord {ι : Type*} [Fintype ι] (b : Module.Basis ι 
     refine AddSubgroup.sum_mem _ fun i _ => ?_
     exact AddSubgroup.subset_closure
       ⟨b i, Submodule.subset_span (Set.mem_range_self i), la_coord S b i t, h i, rfl⟩
-
-theorem la_mem_closure_iff_exists {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ K) (R : Subring S)
-    (t : K ⊗[ℚ] S) :
-    t ∈ AddSubgroup.closure
-        {x : K ⊗[ℚ] S | ∃ z ∈ Submodule.span ℤ (Set.range b), ∃ s : S, s ∈ R ∧ x = z ⊗ₜ[ℚ] s}
-      ↔ ∃ c : ι → S, (∀ i, c i ∈ R) ∧ t = ∑ i, b i ⊗ₜ[ℚ] c i := by
-  constructor
-  · intro ht
-    refine ⟨fun i => la_coord S b i t, (la_mem_closure_iff_coord S b R t).mp ht, ?_⟩
-    exact (la_sum_tmul_coord S b t).symm
-  · rintro ⟨c, hc, rfl⟩
-    refine AddSubgroup.sum_mem _ fun i _ => ?_
-    exact AddSubgroup.subset_closure
-      ⟨b i, Submodule.subset_span (Set.mem_range_self i), c i, hc i, rfl⟩
 
 end Coord
 
@@ -199,63 +182,6 @@ theorem la_L1 (Λ : Submodule ℤ D) (hfg : Λ.FG) (hspan : Submodule.span ℚ (
   · intro h i v
     have hv := (la_mem_localBox_iff_coord b v _).mp (h v) i
     rwa [la_coord_finiteAdeleEvalAt] at hv
-
-theorem la_L1c {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ D) (Λ : Submodule ℤ D)
-    (hb : Submodule.span ℤ (Set.range b) = Λ) (v : HOS) (x : D ⊗[ℚ] v.adicCompletion ℚ) :
-    x ∈ Submodule.localBox Λ v ↔
-      ∃ c : ι → v.adicCompletion ℚ, (∀ i, c i ∈ v.adicCompletionIntegers ℚ) ∧ x = ∑ i, b i ⊗ₜ[ℚ] c i := by
-  rw [← hb, la_localBox_eq_closure]
-  exact la_mem_closure_iff_exists (v.adicCompletion ℚ) b (v.adicCompletionIntegers ℚ).toSubring x
-
-theorem la_L1d {ι : Type*} [Fintype ι] (b : Module.Basis ι ℚ D) (Λ : Submodule ℤ D)
-    (hb : Submodule.span ℤ (Set.range b) = Λ) (x : D ⊗[ℚ] 𝔸f) :
-    x ∈ Submodule.finiteAdeleBox Λ ↔
-      ∃ a : ι → 𝔸f, (∀ i, ∀ v : HOS, a i v ∈ v.adicCompletionIntegers ℚ) ∧ x = ∑ i, b i ⊗ₜ[ℚ] a i := by
-  rw [← hb, la_finiteAdeleBox_eq_closure]
-  exact la_mem_closure_iff_exists 𝔸f b la_Zhat x
-
-theorem la_L4a [Module.Finite ℚ D] (x y : D ⊗[ℚ] 𝔸f)
-    (h : ∀ v : HOS, Submodule.finiteAdeleEvalAt D v x = Submodule.finiteAdeleEvalAt D v y) : x = y := by
-  let b := Module.finBasis ℚ D
-  rw [← la_sum_tmul_coord 𝔸f b x, ← la_sum_tmul_coord 𝔸f b y]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  congr 1
-  refine RestrictedProduct.ext _ _ fun v => ?_
-  have hx := la_coord_finiteAdeleEvalAt b i v x
-  have hy := la_coord_finiteAdeleEvalAt b i v y
-  rw [h v] at hx
-  exact hx.symm.trans hy
-
-theorem la_L4b (Λ : Submodule ℤ D) (hfg : Λ.FG) (hspan : Submodule.span ℚ (Λ : Set D) = ⊤)
-    (x : (v : HOS) → D ⊗[ℚ] v.adicCompletion ℚ)
-    (hx : ∀ᶠ v in Filter.cofinite, x v ∈ Submodule.localBox Λ v) :
-    ∃ y : D ⊗[ℚ] 𝔸f, ∀ v : HOS, Submodule.finiteAdeleEvalAt D v y = x v := by
-  obtain ⟨n, b, hb⟩ := la_exists_basis Λ hfg hspan
-  let c : Fin n → (v : HOS) → v.adicCompletion ℚ := fun i v => la_coord (v.adicCompletion ℚ) b i (x v)
-  have hc : ∀ i, ∀ᶠ v in Filter.cofinite, c i v ∈ v.adicCompletionIntegers ℚ := by
-    intro i
-    refine hx.mono fun v hv => ?_
-    rw [← hb] at hv
-    exact (la_mem_localBox_iff_coord b v (x v)).mp hv i
-  let a : Fin n → 𝔸f := fun i => ⟨c i, hc i⟩
-  refine ⟨∑ i, b i ⊗ₜ[ℚ] a i, fun v => ?_⟩
-  rw [map_sum]
-  simp only [Submodule.finiteAdeleEvalAt_tmul]
-  exact la_sum_tmul_coord (v.adicCompletion ℚ) b (x v)
-
-theorem la_L4c (Λ : Submodule ℤ D) (hfg : Λ.FG) (hspan : Submodule.span ℚ (Λ : Set D) = ⊤)
-    (x : D ⊗[ℚ] 𝔸f) :
-    ∀ᶠ v in Filter.cofinite, Submodule.finiteAdeleEvalAt D v x ∈ Submodule.localBox Λ v := by
-  obtain ⟨n, b, hb⟩ := la_exists_basis Λ hfg hspan
-  have h : ∀ i : Fin n, ∀ᶠ v in Filter.cofinite, (la_coord 𝔸f b i x) v ∈ v.adicCompletionIntegers ℚ :=
-    fun i => (la_coord 𝔸f b i x).2
-  have h' : ∀ᶠ v in Filter.cofinite, ∀ i : Fin n, (la_coord 𝔸f b i x) v ∈ v.adicCompletionIntegers ℚ :=
-    Filter.eventually_all.mpr h
-  refine h'.mono fun v hv => ?_
-  rw [← hb, la_mem_localBox_iff_coord]
-  intro i
-  rw [la_coord_finiteAdeleEvalAt]
-  exact hv i
 
 end Main
 
@@ -359,98 +285,11 @@ end StabBox
 
 section Single
 
-open Classical in
-
-def la2_single (v : HOS) (c : v.adicCompletion ℚ) : 𝔸f :=
-  ⟨Pi.single (M := fun w : HOS => w.adicCompletion ℚ) v c,
-    Filter.eventually_cofinite.2 ((Set.finite_singleton v).subset fun w hw => by
-      rw [Set.mem_singleton_iff]
-      by_contra hne
-      exact hw (by
-        rw [Pi.single_eq_of_ne (M := fun w : HOS => w.adicCompletion ℚ) hne c]
-        exact zero_mem _))⟩
-
-open Classical in
-theorem la2_single_same (v : HOS) (c : v.adicCompletion ℚ) : la2_single v c v = c :=
-  Pi.single_eq_same (M := fun w : HOS => w.adicCompletion ℚ) v c
-
-open Classical in
-theorem la2_single_ne (v : HOS) (c : v.adicCompletion ℚ) {w : HOS} (hw : w ≠ v) :
-    la2_single v c w = 0 :=
-  Pi.single_eq_of_ne (M := fun w : HOS => w.adicCompletion ℚ) hw c
-
 end Single
 
 section Plane
 
 variable {a b : ℚ}
-
-theorem la2_sq_eq (α : ℍ[ℚ, a, b]) :
-    α * α = (2 * α.re) • α - (α.re ^ 2 - a * α.imI ^ 2 - b * α.imJ ^ 2 + a * b * α.imK ^ 2) •
-      (1 : ℍ[ℚ, a, b]) := by
-  ext <;> simp [sq] <;> ring
-
-theorem la2_mem_closure_iff_plane (R : Type*) [CommRing R] [Algebra ℚ R] (α : ℍ[ℚ, a, b])
-    (x : ℍ[ℚ, a, b] ⊗[ℚ] R) :
-    x ∈ Subring.closure ({α ⊗ₜ[ℚ] (1 : R)} ∪
-        Set.range (fun r : R => (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r)) ↔
-      ∃ c d : R, x = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c + α ⊗ₜ[ℚ] d := by
-  set t : ℚ := 2 * α.re with ht
-  set n : ℚ := α.re ^ 2 - a * α.imI ^ 2 - b * α.imJ ^ 2 + a * b * α.imK ^ 2 with hn
-  have hsq : α * α = t • α - n • (1 : ℍ[ℚ, a, b]) := la2_sq_eq α
-  constructor
-  · intro hx
-    refine Subring.closure_induction (p := fun x _ => ∃ c d : R, x = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c + α ⊗ₜ[ℚ] d)
-      ?_ ?_ ?_ ?_ ?_ ?_ hx
-    · rintro y (hy | ⟨r, rfl⟩)
-      · rw [Set.mem_singleton_iff] at hy
-        refine ⟨0, 1, ?_⟩
-        rw [hy, TensorProduct.tmul_zero, zero_add]
-      · refine ⟨r, 0, ?_⟩
-        rw [TensorProduct.tmul_zero, add_zero]
-    · refine ⟨0, 0, ?_⟩
-      rw [TensorProduct.tmul_zero, TensorProduct.tmul_zero, add_zero]
-    · refine ⟨1, 0, ?_⟩
-      rw [TensorProduct.tmul_zero, add_zero]
-      rfl
-    · rintro x y _ _ ⟨c, d, rfl⟩ ⟨c', d', rfl⟩
-      refine ⟨c + c', d + d', ?_⟩
-      rw [TensorProduct.tmul_add, TensorProduct.tmul_add]
-      abel
-    · rintro x _ ⟨c, d, rfl⟩
-      refine ⟨-c, -d, ?_⟩
-      rw [TensorProduct.tmul_neg, TensorProduct.tmul_neg, neg_add]
-    · rintro x y _ _ ⟨c, d, rfl⟩ ⟨c', d', rfl⟩
-      refine ⟨c * c' - n • (d * d'), c * d' + d * c' + t • (d * d'), ?_⟩
-      simp only [add_mul, mul_add, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, hsq,
-        TensorProduct.sub_tmul, TensorProduct.smul_tmul, TensorProduct.tmul_sub,
-        TensorProduct.tmul_add]
-      abel
-  · rintro ⟨c, d, rfl⟩
-    refine Subring.add_mem _ (Subring.subset_closure (Or.inr ⟨c, rfl⟩)) ?_
-    have : α ⊗ₜ[ℚ] d = (α ⊗ₜ[ℚ] (1 : R)) * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] d) := by
-      rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-    rw [this]
-    exact Subring.mul_mem _ (Subring.subset_closure (Or.inl rfl))
-      (Subring.subset_closure (Or.inr ⟨d, rfl⟩))
-
-theorem la2_mem_finiteAdeleQuadSubring_iff (α : ℍ[ℚ, a, b]) (x : ℍ[ℚ, a, b] ⊗[ℚ] 𝔸f) :
-    x ∈ QuaternionAlgebra.finiteAdeleQuadSubring α ↔
-      ∃ c d : 𝔸f, x = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c + α ⊗ₜ[ℚ] d :=
-  la2_mem_closure_iff_plane 𝔸f α x
-
-theorem la2_mem_localQuadSubring_iff (α : ℍ[ℚ, a, b]) (v : HOS)
-    (x : ℍ[ℚ, a, b] ⊗[ℚ] v.adicCompletion ℚ) :
-    x ∈ QuaternionAlgebra.localQuadSubring α v ↔
-      ∃ c d : v.adicCompletion ℚ, x = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c + α ⊗ₜ[ℚ] d :=
-  la2_mem_closure_iff_plane (v.adicCompletion ℚ) α x
-
-theorem la2_finiteAdeleEvalAt_mem_localQuadSubring (α : ℍ[ℚ, a, b]) (v : HOS)
-    {x : ℍ[ℚ, a, b] ⊗[ℚ] 𝔸f} (hx : x ∈ QuaternionAlgebra.finiteAdeleQuadSubring α) :
-    Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v x ∈ QuaternionAlgebra.localQuadSubring α v := by
-  obtain ⟨c, d, rfl⟩ := (la2_mem_finiteAdeleQuadSubring_iff α x).1 hx
-  rw [la2_mem_localQuadSubring_iff]
-  exact ⟨c v, d v, by rw [map_add, Submodule.finiteAdeleEvalAt_tmul, Submodule.finiteAdeleEvalAt_tmul]⟩
 
 end Plane
 
@@ -488,69 +327,6 @@ theorem la2_L2 (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOr
     · have hv := h v
       rw [Submodule.mem_localBoxUnits_iff, la2_coe_map, la2_coe_map_inv] at hv
       exact hv.2
-
-theorem la2_L5 (Λ : Submodule ℤ ℍ[ℚ, a, b]) (hΛ : QuaternionAlgebra.IsOrder Λ) (α : ℍ[ℚ, a, b])
-    (β : (ℍ[ℚ, a, b] ⊗[ℚ] 𝔸f)ˣ) :
-    β ∈ QuaternionAlgebra.embeddingSetOrd Λ α ↔
-      ∀ v : HOS, Units.map (Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v).toRingHom.toMonoidHom β
-        ∈ QuaternionAlgebra.localEmbeddingSet Λ α v := by
-  have L1 := la_L1 Λ hΛ.fg hΛ.spanTop
-  constructor
-  ·
-    intro hβ v
-    rw [QuaternionAlgebra.mem_localEmbeddingSet_iff]
-    intro y hy
-    rw [la2_coe_map, la2_coe_map_inv, SetLike.mem_coe, SetLike.mem_coe]
-    obtain ⟨c, d, rfl⟩ := (la2_mem_localQuadSubring_iff α v y).1 hy
-    set Y : ℍ[ℚ, a, b] ⊗[ℚ] 𝔸f :=
-      (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] la2_single v c + α ⊗ₜ[ℚ] la2_single v d with hYdef
-    have hYK : Y ∈ QuaternionAlgebra.finiteAdeleQuadSubring α :=
-      (la2_mem_finiteAdeleQuadSubring_iff α Y).2 ⟨_, _, rfl⟩
-    have hYv : Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] v Y = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c + α ⊗ₜ[ℚ] d := by
-      rw [hYdef, map_add, Submodule.finiteAdeleEvalAt_tmul, Submodule.finiteAdeleEvalAt_tmul,
-        la2_single_same, la2_single_same]
-    have hYw : ∀ w : HOS, w ≠ v → Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w Y = 0 := by
-      intro w hw
-      rw [hYdef, map_add, Submodule.finiteAdeleEvalAt_tmul, Submodule.finiteAdeleEvalAt_tmul,
-        la2_single_ne v c hw, la2_single_ne v d hw, TensorProduct.tmul_zero, TensorProduct.tmul_zero,
-        add_zero]
-    have key := hβ Y hYK
-    rw [SetLike.mem_coe, SetLike.mem_coe, L1, L1] at key
-    constructor
-    · intro h
-      have hall : ∀ w : HOS, Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w
-          (((β⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] 𝔸f)ˣ) : ℍ[ℚ, a, b] ⊗[ℚ] 𝔸f) * Y * β) ∈ Submodule.localBox Λ w := by
-        intro w
-        by_cases hw : w = v
-        · subst hw
-          rw [map_mul, map_mul, hYv]
-          exact h
-        · rw [map_mul, map_mul, hYw w hw, mul_zero, zero_mul]
-          exact (Submodule.localBox Λ w).zero_mem
-      have hY := (key.mp hall) v
-      rwa [hYv] at hY
-    · intro h
-      have hall : ∀ w : HOS, Submodule.finiteAdeleEvalAt ℍ[ℚ, a, b] w Y ∈ Submodule.localBox Λ w := by
-        intro w
-        by_cases hw : w = v
-        · subst hw
-          rw [hYv]
-          exact h
-        · rw [hYw w hw]
-          exact (Submodule.localBox Λ w).zero_mem
-      have hY := (key.mpr hall) v
-      rwa [map_mul, map_mul, hYv] at hY
-  ·
-    intro h y hy
-    rw [SetLike.mem_coe, SetLike.mem_coe, L1, L1]
-    refine forall_congr' fun v => ?_
-    have hv := h v
-    rw [QuaternionAlgebra.mem_localEmbeddingSet_iff] at hv
-    have hyv := la2_finiteAdeleEvalAt_mem_localQuadSubring α v hy
-    have := hv _ hyv
-    rw [la2_coe_map, la2_coe_map_inv, SetLike.mem_coe, SetLike.mem_coe] at this
-    rw [map_mul, map_mul]
-    exact this
 
 end Main2
 

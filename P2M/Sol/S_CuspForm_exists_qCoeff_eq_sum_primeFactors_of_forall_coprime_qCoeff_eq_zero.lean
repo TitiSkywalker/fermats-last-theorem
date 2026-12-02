@@ -268,10 +268,6 @@ def conjW (M : ℕ) [NeZero M] (ε : ℝ) (hε : ε = 1 ∨ ε = -1) {k : ℤ} (
           (wGLRat_map M (NeZero.ne M) (-1) (by norm_num) hQ) using 2
         congr 1; norm_num }
 
-lemma coe_conjW (M : ℕ) [NeZero M] (ε : ℝ) (hε : ε = 1 ∨ ε = -1) {k : ℤ} (f : CuspForm Γ₁(M) k)
-    (hε0 : ε ≠ 0) :
-    (⇑(conjW M ε hε f) : ℍ → ℂ) = (⇑f : ℍ → ℂ) ∣[k] wGL M (NeZero.ne M) ε hε0 := rfl
-
 lemma Gamma_le_Gamma1 (N : ℕ) : Gamma N ≤ Gamma1 N := by
   intro γ hγ
   rw [Gamma_mem] at hγ

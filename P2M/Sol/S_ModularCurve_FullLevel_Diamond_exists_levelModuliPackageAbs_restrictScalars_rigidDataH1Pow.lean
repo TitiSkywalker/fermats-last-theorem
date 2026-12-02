@@ -76,13 +76,6 @@ def rawUp {T : Type u} [CommRing T] [Algebra A T]
   letI : Algebra A₀ T := algebraRestrict A₀ A T
   ⟨x.curve, x.isUnit_Δ, x.level, x.isLevel⟩
 
-theorem rawUp_rawDown {T : Type u} [CommRing T] [Algebra A T] (x : (LA hℓ hM hL 𝒯₀).Raw T) :
-    rawUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ (rawDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x) = x := rfl
-
-theorem rawDown_rawUp {T : Type u} [CommRing T] [Algebra A T]
-    (x : letI : Algebra A₀ T := algebraRestrict A₀ A T; (L0 hℓ₀ hM₀ hL₀ 𝒯₀).Raw T) :
-    rawDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ (rawUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x) = x := rfl
-
 theorem rawDown_act {T : Type u} [CommRing T] [Algebra A T] (C : WeierstrassCurve.VariableChange T)
     (x : (LA hℓ hM hL 𝒯₀).Raw T) :
     rawDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ ((LA hℓ hM hL 𝒯₀).toRigid.act C x) =
@@ -93,14 +86,6 @@ theorem rawUp_act {T : Type u} [CommRing T] [Algebra A T] (C : WeierstrassCurve.
     (x : letI : Algebra A₀ T := algebraRestrict A₀ A T; (L0 hℓ₀ hM₀ hL₀ 𝒯₀).Raw T) :
     rawUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ (letI : Algebra A₀ T := algebraRestrict A₀ A T; (L0 hℓ₀ hM₀ hL₀ 𝒯₀).toRigid.act C x) =
       (LA hℓ hM hL 𝒯₀).toRigid.act C (rawUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x) :=
-  rfl
-
-theorem rawDown_mapRing {T T' : Type u} [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
-    (x : (LA hℓ hM hL 𝒯₀).Raw T) :
-    rawDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ ((LA hℓ hM hL 𝒯₀).toRigid.mapRing f x) =
-      (letI : Algebra A₀ T := algebraRestrict A₀ A T
-       letI : Algebra A₀ T' := algebraRestrict A₀ A T'
-       (L0 hℓ₀ hM₀ hL₀ 𝒯₀).toRigid.mapRing (algHomRestrict A₀ A f) (rawDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x)) :=
   rfl
 
 def ptDown {T : Type u} [CommRing T] [Algebra A T] :
@@ -116,13 +101,6 @@ def ptUp {T : Type u} [CommRing T] [Algebra A T] :
   Quot.lift (fun x => Quot.mk _ (rawUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x)) (by
     rintro x y ⟨C, rfl⟩
     exact Quot.sound ⟨C, rawUp_act hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ C x⟩)
-
-theorem ptDown_mk {T : Type u} [CommRing T] [Algebra A T] (x : (LA hℓ hM hL 𝒯₀).Raw T) :
-    ptDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ (Quot.mk _ x) = Quot.mk _ (rawDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x) := rfl
-
-theorem ptUp_mk {T : Type u} [CommRing T] [Algebra A T]
-    (x : letI : Algebra A₀ T := algebraRestrict A₀ A T; (L0 hℓ₀ hM₀ hL₀ 𝒯₀).Raw T) :
-    ptUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ (Quot.mk _ x) = Quot.mk _ (rawUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x) := rfl
 
 theorem ptUp_ptDown {T : Type u} [CommRing T] [Algebra A T] (x : (DA hℓ hM hL 𝒯₀).Pt T) :
     ptUp hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ (ptDown hℓ₀ hM₀ hL₀ hℓ hM hL 𝒯₀ x) = x := by
@@ -175,8 +153,6 @@ p2m_reactivate "P2MW.S_ModularCurve_FullLevel_Diamond_exists_levelModuliPackageA
 
 def phi : P₀.B₀ →+* BC A P₀ :=
   (Algebra.TensorProduct.includeRight (R := A₀) (A := A) (B := P₀.B₀)).toRingHom
-
-theorem phi_apply (b : P₀.B₀) : phi P₀ b = ((1 : A) ⊗ₜ[A₀] b : A ⊗[A₀] P₀.B₀) := rfl
 
 theorem phi_comp_algebraMap :
     (phi P₀).comp (algebraMap A₀ P₀.B₀) = (algebraMap A (BC A P₀)).comp (algebraMap A₀ A) := by

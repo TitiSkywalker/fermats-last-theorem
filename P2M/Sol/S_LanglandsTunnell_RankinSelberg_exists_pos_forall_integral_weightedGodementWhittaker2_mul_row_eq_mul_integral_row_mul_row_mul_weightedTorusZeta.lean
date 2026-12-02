@@ -62,28 +62,6 @@ theorem isAddHaarMeasure_selfDualHaarAt : (selfDualHaarAt ℚ p : Measure F).IsA
   rw [ENNReal.smul_def]
   exact Measure.IsAddHaarMeasure.smul _ (by exact_mod_cast hc) ENNReal.coe_ne_top
 
-theorem scalar_identity (r t : ℝ) (hr : 0 < r) (ht : 0 < t) (s : ℂ) :
-    ((Real.sqrt (1 / r) : ℝ) : ℂ) * ((r * t : ℝ) : ℂ) ^ s =
-      ((r : ℝ) : ℂ) ^ (s - 1 / 2) * ((t : ℝ) : ℂ) ^ s := by
-  have hr0 : ((r : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-  have ht0 : ((t : ℝ) : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
-  have htr0 : ((r * t : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (mul_pos hr ht).ne'
-  have e1 : ((Real.sqrt (1 / r) : ℝ) : ℂ) = Complex.exp ((((-Real.log r) / 2 : ℝ)) : ℂ) := by
-    rw [Real.sqrt_eq_rpow, Real.rpow_def_of_pos (by positivity), one_div, Real.log_inv, Complex.ofReal_exp]
-    congr 1
-    push_cast
-    ring
-  have e2 : ((r * t : ℝ) : ℂ) ^ s = Complex.exp (((Real.log r + Real.log t : ℝ) : ℂ) * s) := by
-    rw [Complex.cpow_def_of_ne_zero htr0, ← Complex.ofReal_log (mul_pos hr ht).le, Real.log_mul hr.ne' ht.ne']
-  have e4 : ((r : ℝ) : ℂ) ^ (s - 1 / 2) = Complex.exp (((Real.log r : ℝ) : ℂ) * (s - 1 / 2)) := by
-    rw [Complex.cpow_def_of_ne_zero hr0, ← Complex.ofReal_log hr.le]
-  have e5 : ((t : ℝ) : ℂ) ^ s = Complex.exp (((Real.log t : ℝ) : ℂ) * s) := by
-    rw [Complex.cpow_def_of_ne_zero ht0, ← Complex.ofReal_log ht.le]
-  rw [e1, e2, e4, e5, ← Complex.exp_add, ← Complex.exp_add]
-  congr 1
-  push_cast
-  ring
-
 end LocalField
 
 section GL2
@@ -217,13 +195,6 @@ theorem torA_eq_diagOne (a : torA p) : (a : G) = diagOne (Matrix.GeneralLinearGr
   obtain ⟨y, hy⟩ := a.2
   rw [← hy, det_diagOne]
 
-theorem torA_comm (a b : torA p) : a * b = b * a := by
-  refine Subtype.ext ?_
-  change (a : G) * (b : G) = (b : G) * (a : G)
-  obtain ⟨y, hy⟩ := a.2
-  obtain ⟨y', hy'⟩ := b.2
-  rw [← hy, ← hy', ← map_mul, ← map_mul, mul_comm]
-
 theorem row_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G) :
     (((diagOne y * h : G)) : Mat) 1 = (h : Mat) 1 := by
   funext j
@@ -274,23 +245,6 @@ theorem continuous_modulus_det :
   rw [this]
   exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.matrix_det))
 
-theorem antidiag_mul_diagOne (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    w₀ * diagOne y = diagonal2 p ![1, y] * w₀ := by
-  refine Units.ext ?_
-  change (w₀ : Mat) * ((diagOne y : G) : Mat) = ((diagonal2 p ![1, y] : G) : Mat) * (w₀ : Mat)
-  rw [hw₀, coe_diagOne, diagonal2_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Matrix.diagonal]
-
-theorem torusChar2_one_left (χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ))
-    (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    torusChar2 p χ ![1, y] = ((χ 1 y : ℂˣ) : ℂ) := by
-  simp [torusChar2, Fin.prod_univ_two]
-
-theorem halfModulus2_one_left (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) :
-    halfModulus2 p ![1, y] = ((Real.sqrt (1 / ‖(y : F)‖) : ℝ) : ℂ) := by
-  simp [halfModulus2]
-
 end GL2
 
 section SubgroupHaar
@@ -321,12 +275,6 @@ theorem isMulRightInvariant_unip (μN : Measure (unip p)) [μN.IsMulLeftInvarian
   have h : (fun n : unip p => n * n₀) = fun n => n₀ * n := funext fun n => unip_comm p n n₀
   rw [h]
   exact map_mul_left_eq_self μN n₀
-
-theorem isMulRightInvariant_torA (μA : Measure (torA p)) [μA.IsMulLeftInvariant] : μA.IsMulRightInvariant := by
-  refine ⟨fun a₀ => ?_⟩
-  have h : (fun a : torA p => a * a₀) = fun a => a₀ * a := funext fun a => torA_comm p a a₀
-  rw [h]
-  exact map_mul_left_eq_self μA a₀
 
 def unipMeasure (ν : Measure F) : Measure (unip p) := Measure.map (unipHomeo p) ν
 
@@ -392,21 +340,6 @@ scoped instance isHaarMeasure_torMeasure (τ : Measure (HeightOneSpectrum.adicCo
     unfold torMeasure
     rw [Measure.map_apply (measurable_torHomeo p) hU.measurableSet]
     exact (hU.preimage (torHomeo p).continuous).measure_ne_zero τ (hne.preimage (torHomeo p).surjective)
-
-theorem exists_eq_smul_torMeasure (τ : Measure (HeightOneSpectrum.adicCompletion ℚ p)ˣ) [τ.IsHaarMeasure]
-    (μA : Measure (torA p)) [μA.IsHaarMeasure] :
-    ∃ c : ℝ≥0, 0 < c ∧ μA = c • torMeasure p τ :=
-  ⟨μA.haarScalarFactor (torMeasure p τ), Measure.haarScalarFactor_pos_of_isHaarMeasure _ _,
-    Measure.isMulLeftInvariant_eq_smul _ _⟩
-
-theorem integral_torA_eq (τ : Measure (HeightOneSpectrum.adicCompletion ℚ p)ˣ) [τ.IsHaarMeasure]
-    (μA : Measure (torA p)) [μA.IsHaarMeasure]
-    {c : ℝ≥0} (hc : μA = c • torMeasure p τ) (h : torA p → ℂ) :
-    ∫ a, h a ∂μA = (c : ℂ) * ∫ y, h (torHomeo p y) ∂τ := by
-  rw [hc, integral_smul_nnreal_measure]
-  unfold torMeasure
-  rw [← Homeomorph.toMeasurableEquiv_coe, integral_map_equiv]
-  rw [NNReal.smul_def, Complex.real_smul]
 
 end SubgroupHaar
 
@@ -521,22 +454,6 @@ theorem adet_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G
     adet p (diagOne y * h) = ‖(y : F)‖ * adet p h := by
   simp only [adet, map_mul, det_diagOne, Units.val_mul, coe_modulus_eq_norm, norm_mul]
 
-theorem row_one_antidiag_mul (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (h : G) :
-    (((w₀ * h : G)) : Mat) 1 = (h : Mat) 0 := by
-  funext j
-  simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, hw₀]
-
-theorem det_antidiag (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) :
-    Matrix.GeneralLinearGroup.det w₀ = -1 := by
-  refine Units.ext ?_
-  rw [Matrix.GeneralLinearGroup.val_det_apply, hw₀, Matrix.det_fin_two_of]
-  simp
-
-theorem adet_antidiag_mul (w₀ : G) (hw₀ : (w₀ : Mat) = !![0, 1; 1, 0]) (h : G) :
-    adet p (w₀ * h) = adet p h := by
-  simp only [adet, map_mul, det_antidiag p w₀ hw₀, Units.val_mul, Units.val_neg, Units.val_one,
-    coe_modulus_eq_norm, norm_mul, norm_neg, norm_one, one_mul]
-
 theorem row_zero_diagOne_mul (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (h : G) (j : Fin 2) :
     (((diagOne y * h : G)) : Mat) 0 j = (y : F) * (h : Mat) 0 j := by
   simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, coe_diagOne]
@@ -550,22 +467,6 @@ scoped instance isMulRightInvariant_mulHaar : (mulHaar p).IsMulRightInvariant :=
 theorem coe_modulus_units_ne_zero (y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : ((modulus (y : F) : ℝ) : ℂ) ≠ 0 := by
   rw [coe_modulus_eq_norm]
   exact_mod_cast (norm_units_pos p y).ne'
-
-theorem modulus_mul_cpow (t y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) (e : ℂ) :
-    ((modulus (((t * y : (HeightOneSpectrum.adicCompletion ℚ p)ˣ)) : F) : ℝ) : ℂ) ^ e =
-      ((modulus (t : F) : ℝ) : ℂ) ^ e * ((modulus (y : F) : ℝ) : ℂ) ^ e := by
-  rw [Units.val_mul, coe_modulus_eq_norm, coe_modulus_eq_norm, coe_modulus_eq_norm, norm_mul, Complex.ofReal_mul]
-  exact Complex.mul_cpow_ofReal_nonneg (norm_nonneg _) (norm_nonneg _) e
-
-theorem scalar_identity2 (r t : ℝ) (hr : 0 < r) (ht : 0 < t) (s : ℂ) :
-    ((r * t : ℝ) : ℂ) ^ (s + 1 / 2) * ((r : ℝ) : ℂ) ^ (1 / 2 - s) = ((r : ℝ) : ℂ) * ((t : ℝ) : ℂ) ^ (s + 1 / 2) := by
-  have hr0 : ((r : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hr.ne'
-  rw [Complex.ofReal_mul, Complex.mul_cpow_ofReal_nonneg hr.le ht.le]
-  have e : ((r : ℝ) : ℂ) ^ (s + 1 / 2) * ((r : ℝ) : ℂ) ^ (1 / 2 - s) = ((r : ℝ) : ℂ) := by
-    rw [← Complex.cpow_add _ _ hr0]
-    have : s + 1 / 2 + (1 / 2 - s) = (1 : ℂ) := by ring
-    rw [this, Complex.cpow_one]
-  linear_combination (((t : ℝ) : ℂ) ^ (s + 1 / 2)) * e
 
 theorem norm_psiLocal (x : F) : ‖NumberField.StandardAddChar.psiLocal ℚ p x‖ = 1 := by
   rw [NumberField.StandardAddChar.psiLocal_apply]
@@ -628,24 +529,6 @@ theorem continuous_comp_valued {X : Type*} [TopologicalSpace X] {ι : Type*}
     ext x; simp
   rw [this]
   exact isOpen_biUnion fun i _ => hφ i
-
-theorem continuous_weightGJ (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) :
-    Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
-      ω (Valued.v (q.2 : F)) (Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F)) := by
-  have h := continuous_comp_valued
-    (fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
-      (Valued.v (q.2 : F), Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F)))
-    (fun i => ?_) (fun i => ω i.1 i.2)
-  · exact h
-  · have : (fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
-        (Valued.v (q.2 : F), Valued.v ((Matrix.GeneralLinearGroup.det q.1 : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F))) ⁻¹' {i}
-        = (fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => q.2) ⁻¹' {y | Valued.v (y : F) = i.1} ∩
-          (fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => Matrix.GeneralLinearGroup.det q.1) ⁻¹'
-            {y | Valued.v (y : F) = i.2} := by
-      ext q; simp [Prod.ext_iff]
-    rw [this]
-    exact ((isOpen_setOf_valued_units_eq p i.1).preimage continuous_snd).inter
-      ((isOpen_setOf_valued_units_eq p i.2).preimage (Matrix.GeneralLinearGroup.continuous_det.comp continuous_fst))
 
 theorem continuous_weightN (ω : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) :
     Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
@@ -781,31 +664,6 @@ theorem continuous_coe_modulus_snd :
     funext q; rw [coe_modulus_eq_norm]
   rw [e]
   exact Complex.continuous_ofReal.comp (continuous_norm.comp (Units.continuous_val.comp continuous_snd))
-
-theorem measurable_kerW {w : G → ℂ} (hw : IsLocallyConstant w)
-    {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} (hχ : ∀ i, IsLocallyConstant (χ i))
-    {Φ₁ Φ₂ : (Fin 2 → F) → ℂ} (hΦ₁ : IsLocallyConstant Φ₁) (hΦ₂ : IsLocallyConstant Φ₂)
-    (wt : WithZero (Multiplicative ℤ) → WithZero (Multiplicative ℤ) → ℂ) (s : ℂ) :
-    Measurable (kerW p w χ Φ₁ Φ₂ wt s) := by
-  have h1 : Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => Φ₁ ((q.1 : Mat) 0) :=
-    hΦ₁.continuous.comp ((continuous_row p 0).comp continuous_fst)
-  have h2 : Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => Φ₂ ((q.1 : Mat) 1) :=
-    hΦ₂.continuous.comp ((continuous_row p 1).comp continuous_fst)
-  have h3 : Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
-      ((χ 0 (Matrix.GeneralLinearGroup.det q.1) : ℂˣ) : ℂ) :=
-    Units.continuous_val.comp ((hχ 0).continuous.comp (Matrix.GeneralLinearGroup.continuous_det.comp continuous_fst))
-  have h4 : Measurable fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => ((adet p q.1 : ℝ) : ℂ) ^ (s + 1 / 2) :=
-    ((continuous_modulus_det p).comp continuous_fst).measurable.pow_const _
-  have h5 := continuous_weightGJ p wt
-  have h6 : Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => w (diagOne q.2 * q.1) :=
-    hw.continuous.comp (((continuous_diagOne p).comp continuous_snd).mul continuous_fst)
-  have h7 : Continuous fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ => ((χ 1 q.2 : ℂˣ) : ℂ) :=
-    Units.continuous_val.comp ((hχ 1).continuous.comp continuous_snd)
-  have h8 : Measurable fun q : G × (HeightOneSpectrum.adicCompletion ℚ p)ˣ =>
-      ((modulus ((q.2 : (HeightOneSpectrum.adicCompletion ℚ p)ˣ) : F) : ℝ) : ℂ) ^ (s - 1 / 2) :=
-    (continuous_coe_modulus_snd p).measurable.pow_const _
-  unfold kerW outerW innerW
-  exact ((((h1.mul h2).mul h3).measurable).mul h4).mul (((((h5.mul h6).mul h7).measurable).mul h8))
 
 theorem measurable_kXi {χ : Fin 2 → ((HeightOneSpectrum.adicCompletion ℚ p)ˣ →* ℂˣ)} (hχ : ∀ i, IsLocallyConstant (χ i))
     {Φ₁ : (Fin 2 → F) → ℂ} (hΦ₁ : IsLocallyConstant Φ₁)

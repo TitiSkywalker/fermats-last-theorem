@@ -71,23 +71,6 @@ theorem exists_section_algebraMap_germ_eq (W : X.Opens) (s : X.functionField)
   rw [← h1, TopCat.Presheaf.germ_res_apply] at h2
   exact h2
 
-theorem exists_unit_section_algebraMap_germ_eq (W : X.Opens) (s : X.functionField) (hs0 : s ≠ 0)
-    (hs : ∀ x ∈ W, s ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range)
-    (hs' : ∀ x ∈ W, s⁻¹ ∈ (algebraMap (X.presheaf.stalk x) X.functionField).range) :
-    ∃ u : Γ(X, W), (∀ (x : X) (hx : x ∈ W),
-      algebraMap (X.presheaf.stalk x) X.functionField (X.presheaf.germ W x hx u) = s) ∧ IsUnit u := by
-  obtain ⟨u, hu⟩ := exists_section_algebraMap_germ_eq W s hs
-  obtain ⟨u', hu'⟩ := exists_section_algebraMap_germ_eq W s⁻¹ hs'
-  refine ⟨u, hu, ?_⟩
-  by_cases hne : ∃ x : X, x ∈ W
-  · obtain ⟨x, hx⟩ := hne
-    refine IsUnit.of_mul_eq_one u' ?_
-    apply section_eq_of_algebraMap_germ_eq W _ _ x hx
-    rw [map_mul, map_mul, hu x hx, hu' x hx, map_one, map_one, mul_inv_cancel₀ hs0]
-  · push Not at hne
-    rw [section_eq_of_isEmpty W hne u 1]
-    exact isUnit_one
-
 end KLiftAux
 
 theorem solution

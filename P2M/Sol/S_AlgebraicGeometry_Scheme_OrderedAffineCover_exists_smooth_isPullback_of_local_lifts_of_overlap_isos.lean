@@ -31,11 +31,6 @@ variable (hC : C ≤ A) (hC' : C' ≤ A') (ψ : (↑A : Scheme.{u}) ⟶ ↑A')
 theorem restr_fac : restr hC hC' ψ hψ ≫ Y'.homOfLE hC' = Y.homOfLE hC ≫ ψ :=
   IsOpenImmersion.lift_fac _ _ _
 
-theorem restr_val (x : ↑C) : ((restr hC hC' ψ hψ).base x).1 = (ψ.base ((Y.homOfLE hC).base x)).1 := by
-  have h := restr_fac hC hC' ψ hψ
-  have h' : ((restr hC hC' ψ hψ ≫ Y'.homOfLE hC').base x).1 = ((Y.homOfLE hC ≫ ψ).base x).1 := by rw [h]
-  rwa [Scheme.Hom.comp_apply, Scheme.Hom.comp_apply, Scheme.homOfLE_apply] at h'
-
 theorem restr_unique {χ : (↑C : Scheme.{u}) ⟶ ↑C'} (hχ : χ ≫ Y'.homOfLE hC' = Y.homOfLE hC ≫ ψ) :
     χ = restr hC hC' ψ hψ := by
   rw [← cancel_mono (Y'.homOfLE hC'), hχ, restr_fac]
@@ -263,8 +258,6 @@ def W3 (i j k : 𝒰.ι) : X₀.Opens := 𝒰.U i ⊓ 𝒰.U j ⊓ 𝒰.U k
 
 theorem W3_le_ij (i j k : 𝒰.ι) : W3 𝒰 i j k ≤ 𝒰.U i ⊓ 𝒰.U j := inf_le_left
 theorem W3_le_jk (i j k : 𝒰.ι) : W3 𝒰 i j k ≤ 𝒰.U j ⊓ 𝒰.U k := inf_le_inf_right (𝒰.U k) inf_le_right
-theorem W3_le_ki (i j k : 𝒰.ι) : W3 𝒰 i j k ≤ 𝒰.U k ⊓ 𝒰.U i :=
-  le_inf inf_le_right (inf_le_left.trans inf_le_left)
 theorem W3_rot (i j k : 𝒰.ι) : W3 𝒰 i j k ≤ W3 𝒰 j k i :=
   le_inf (le_inf (inf_le_left.trans inf_le_right) inf_le_right) (inf_le_left.trans inf_le_left)
 

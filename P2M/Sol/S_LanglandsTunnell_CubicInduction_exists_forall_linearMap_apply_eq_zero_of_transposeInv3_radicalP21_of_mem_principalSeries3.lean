@@ -28,25 +28,6 @@ theorem transposeInv3_mul (g h : GL (Fin 3) A) : transposeInv3 (g * h) = transpo
     ((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ * ((h⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ
   rw [_root_.mul_inv_rev, Units.val_mul, Matrix.transpose_mul]
 
-theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transposeInv3 g) = g := by
-  refine Units.ext ?_
-  change ((((transposeInv3 g)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ = _
-  change (((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ)ᵀ = _
-  rw [Matrix.transpose_transpose]
-
-theorem transposeInv3_longWeyl3 : transposeInv3 (longWeyl3 : GL (Fin 3) A) = longWeyl3 := by
-  refine Units.ext ?_
-  change (((longWeyl3 : GL (Fin 3) A)⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
-  change ((longWeyl3 : GL (Fin 3) A).inv)ᵀ = _
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [longWeyl3]
-
-theorem longWeyl3_mul_longWeyl3 : (longWeyl3 : GL (Fin 3) A) * longWeyl3 = 1 := by
-  refine Units.ext ?_
-  rw [Units.val_mul, longWeyl3_coe]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
-
 theorem longWeyl3_mul_transposeInv3_upperUnipotent3 (x y z : A) :
     (longWeyl3 : GL (Fin 3) A) * transposeInv3 (upperUnipotent3 x y z) =
       upperUnipotent3 (-y) (-x) (x * y - z) * longWeyl3 := by
@@ -57,22 +38,6 @@ theorem longWeyl3_mul_transposeInv3_upperUnipotent3 (x y z : A) :
   rw [hinv, Units.val_mul, longWeyl3_coe, upperUnipotent3_coe]
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_three]
-
-theorem transposeInv3_upperUnipotent3_zero_zero (s : A) :
-    transposeInv3 (upperUnipotent3 s 0 0) = lowerUnipotent21 (-s) := by
-  have h := congrArg transposeInv3 (transposeInv3_lowerUnipotent21 (-s))
-  rw [transposeInv3_transposeInv3, neg_neg] at h
-  exact h.symm
-
-theorem transposeInv3_iotaGL_diagUnitGL2 (u : Aˣ) :
-    transposeInv3 (iotaGL (diagUnitGL2 u)) = iotaGL (diagUnitGL2 u⁻¹) := by
-  refine Units.ext ?_
-  change (((iotaGL (diagUnitGL2 u))⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ = _
-  rw [← map_inv, coe_iotaGL, coe_iotaGL]
-  have hinv : (((diagUnitGL2 u)⁻¹ : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) = !![((u⁻¹ : Aˣ) : A), 0; 0, 1] := rfl
-  rw [hinv, coe_diagUnitGL2]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
 
 end MatrixIdentities
 
@@ -142,18 +107,6 @@ theorem dualWhittakerFn3_mem_principalSeries3 {χ : Fin 3 → ((v.adicCompletion
     rw [transposeInv3_mul, ← mul_assoc, longWeyl3_mul_transposeInv3_diagonal3, mul_assoc, ht,
       torusChar3_revInv, halfModulus3_revInv]
 
-theorem dualWhittakerFn3_dualWhittakerFn3 (Φ : LocalGL3 v → ℂ) : dualWhittakerFn3 (dualWhittakerFn3 Φ) = Φ := by
-  funext g
-  simp only [dualWhittakerFn3_apply, transposeInv3_mul, transposeInv3_longWeyl3, transposeInv3_transposeInv3,
-    ← mul_assoc, longWeyl3_mul_longWeyl3, one_mul]
-
-theorem dualWhittakerFn3_gl3AmbientRightTranslate (g : LocalGL3 v) (Φ : LocalGL3 v → ℂ) :
-    dualWhittakerFn3 (gl3AmbientRightTranslate (R := ℂ) g Φ) =
-      gl3AmbientRightTranslate (R := ℂ) (transposeInv3 g) (dualWhittakerFn3 Φ) := by
-  funext x
-  simp only [dualWhittakerFn3_apply, gl3AmbientRightTranslate_apply, transposeInv3_mul,
-    transposeInv3_transposeInv3, mul_assoc]
-
 noncomputable def toOrig (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) :
     ↥(principalSeries3 v (revInv χ)) →ₗ[ℂ] ↥(principalSeries3 v χ) where
   toFun G := ⟨dualWhittakerFn3 (G : LocalGL3 v → ℂ), by
@@ -176,70 +129,3 @@ p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_linearMap_a
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_linearMap_apply_eq_zero_of_transposeInv3_radicalP21_of_mem_principalSeries3.LanglandsTunnell P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_linearMap_apply_eq_zero_of_transposeInv3_radicalP21_of_mem_principalSeries3.LanglandsTunnell.CubicInduction"
 p2m_reactivate "P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_linearMap_apply_eq_zero_of_transposeInv3_radicalP21_of_mem_principalSeries3.LanglandsTunnell"
 
-open _root_.LanglandsTunnell.CubicInduction _root_.P2MW.S_LanglandsTunnell_CubicInduction_exists_forall_linearMap_apply_eq_zero_of_transposeInv3_radicalP21_of_mem_principalSeries3.LanglandsTunnell.CubicInduction LanglandsTunnell.CubicInduction.OppositeRadical in
-
-theorem solution
-    (v : HeightOneSpectrum (𝓞 ℚ)) (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (b : ℕ)
-    (hχ : ∀ i, ∃ u ∈ LanglandsTunnell.TateLocal.higherUnitsAt ℚ v b, χ i u ≠ 1)
-    (Φ : LanglandsTunnell.CubicInduction.LocalGL3 v → ℂ)
-    (hΦ : Φ ∈ LanglandsTunnell.CubicInduction.principalSeries3 v χ)
-    (hdiag : ∀ (g : LanglandsTunnell.CubicInduction.LocalGL3 v) (u : (v.adicCompletion ℚ)ˣ),
-      Valued.v (u : v.adicCompletion ℚ) = 1 →
-      Φ (g * LanglandsTunnell.CubicInduction.iotaGL (LanglandsTunnell.CubicInduction.diagUnitGL2 u)) = Φ g)
-    (hupper : ∀ (g : LanglandsTunnell.CubicInduction.LocalGL3 v) (s : v.adicCompletion ℚ),
-      Valued.v s ≤ WithZero.exp (-(b : ℤ)) →
-      Φ (g * LanglandsTunnell.CubicInduction.upperUnipotent3 s 0 0) = Φ g)
-    (hlower : ∀ (g : LanglandsTunnell.CubicInduction.LocalGL3 v) (s : v.adicCompletion ℚ),
-      Valued.v s ≤ WithZero.exp (-(b : ℤ)) →
-      Φ (g * LanglandsTunnell.CubicInduction.lowerUnipotent21 s) = Φ g) :
-    ∃ c : ℕ, ∀ Λ : ↥(LanglandsTunnell.CubicInduction.principalSeries3 v χ) →ₗ[ℂ] ℂ,
-      (∀ (F : ↥(LanglandsTunnell.CubicInduction.principalSeries3 v χ)) (Y : Fin 2 → v.adicCompletion ℚ),
-        (∀ i, Valued.v (Y i) ≤ WithZero.exp (c : ℤ)) →
-        Λ ⟨LanglandsTunnell.CubicInduction.gl3AmbientRightTranslate (R := ℂ)
-              (LanglandsTunnell.CubicInduction.transposeInv3
-                (LanglandsTunnell.CubicInduction.radicalP21 Y)) F,
-            LanglandsTunnell.CubicInduction.rightTranslate_mem_principalSeries3 F.2 _⟩ = Λ F) →
-      Λ ⟨Φ, hΦ⟩ = 0 := by
-
-  set Ψ : LocalGL3 v → ℂ := dualWhittakerFn3 Φ with hΨdef
-  have hΨ : Ψ ∈ principalSeries3 v (revInv χ) := dualWhittakerFn3_mem_principalSeries3 hΦ
-  have hΨapply : ∀ g : LocalGL3 v, Ψ g = Φ (longWeyl3 * transposeInv3 g) := fun g => rfl
-
-  have hχ' : ∀ i, ∃ u ∈ LanglandsTunnell.TateLocal.higherUnitsAt ℚ v b, revInv χ i u ≠ 1 := fun i => by
-    obtain ⟨u, hu, hne⟩ := hχ (Fin.rev i)
-    exact ⟨u, hu, by rwa [revInv_apply, Ne, inv_eq_one]⟩
-  have hdiag' : ∀ (g : LocalGL3 v) (u : (v.adicCompletion ℚ)ˣ), Valued.v (u : v.adicCompletion ℚ) = 1 →
-      Ψ (g * iotaGL (diagUnitGL2 u)) = Ψ g := fun g u hu => by
-    have hu' : Valued.v ((u⁻¹ : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ) = 1 := by
-      rw [Units.val_inv_eq_inv_val, map_inv₀, hu, inv_one]
-    rw [hΨapply, hΨapply, transposeInv3_mul, transposeInv3_iotaGL_diagUnitGL2, ← mul_assoc, hdiag _ _ hu']
-  have hupper' : ∀ (g : LocalGL3 v) (s : v.adicCompletion ℚ), Valued.v s ≤ WithZero.exp (-(b : ℤ)) →
-      Ψ (g * upperUnipotent3 s 0 0) = Ψ g := fun g s hs => by
-    have hs' : Valued.v (-s) ≤ WithZero.exp (-(b : ℤ)) := by rwa [Valuation.map_neg]
-    rw [hΨapply, hΨapply, transposeInv3_mul, transposeInv3_upperUnipotent3_zero_zero, ← mul_assoc, hlower _ _ hs']
-  have hlower' : ∀ (g : LocalGL3 v) (s : v.adicCompletion ℚ), Valued.v s ≤ WithZero.exp (-(b : ℤ)) →
-      Ψ (g * lowerUnipotent21 s) = Ψ g := fun g s hs => by
-    have hs' : Valued.v (-s) ≤ WithZero.exp (-(b : ℤ)) := by rwa [Valuation.map_neg]
-    rw [hΨapply, hΨapply, transposeInv3_mul, LanglandsTunnell.CubicInduction.transposeInv3_lowerUnipotent21,
-      ← mul_assoc, hupper _ _ hs']
-  obtain ⟨c, hc⟩ :=
-    LanglandsTunnell.CubicInduction.exists_forall_linearMap_apply_eq_zero_of_radicalP21_of_mem_principalSeries3
-      v (revInv χ) b hχ' Ψ hΨ hdiag' hupper' hlower'
-  refine ⟨c, fun Λ hΛ => ?_⟩
-
-  have h := hc (Λ ∘ₗ toOrig χ) ?_
-  ·
-    have hback : toOrig χ ⟨Ψ, hΨ⟩ = ⟨Φ, hΦ⟩ :=
-      Subtype.ext (by rw [coe_toOrig]; exact dualWhittakerFn3_dualWhittakerFn3 Φ)
-    rw [LinearMap.comp_apply, hback] at h
-    exact h
-  · intro G Y hY
-    rw [LinearMap.comp_apply, LinearMap.comp_apply]
-    have hG : toOrig χ ⟨gl3AmbientRightTranslate (R := ℂ) (radicalP21 Y) G, rightTranslate_mem_principalSeries3 G.2 _⟩
-        = ⟨gl3AmbientRightTranslate (R := ℂ) (transposeInv3 (radicalP21 Y)) (toOrig χ G),
-            rightTranslate_mem_principalSeries3 (toOrig χ G).2 _⟩ :=
-      Subtype.ext (by
-        rw [coe_toOrig]
-        exact dualWhittakerFn3_gl3AmbientRightTranslate (radicalP21 Y) G)
-    rw [hG]
-    exact hΛ (toOrig χ G) Y hY

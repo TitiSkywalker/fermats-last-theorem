@@ -288,9 +288,6 @@ theorem uM_smul [MulDistribMulAction H (↥M)ˣ] (hc : ∀ (h : H) (u : (↥M)ˣ
   apply Units.ext
   rw [coe_smul_units, coe_uM, coe_uM, hc, eM_smul]
 
-theorem uM_bijective : Function.Bijective (uM σ M) :=
-  (Units.mapEquiv ((eM σ M : ↥M ≃ₐ[ℚ_[q]] _) : ↥M ≃* ↥(M.map (σ : PadicAlgCl q →ₐ[ℚ_[q]] PadicAlgCl q)))).bijective
-
 end Action
 
 end ExtCitation.LocalLevel.Transport
@@ -318,8 +315,6 @@ noncomputable def eK : ↥K ≃+* ↥K' where
   right_inv y := Subtype.ext (by simp)
   map_mul' x y := Subtype.ext (map_mul σ _ _)
   map_add' x y := Subtype.ext (map_add σ _ _)
-
-theorem coe_eK (x : K) : ((eK σ K K' hKK' x : K') : PadicAlgCl q) = σ x := rfl
 
 include hσ in
 theorem nnnorm_σ (x : PadicAlgCl q) : ‖σ x‖₊ = ‖x‖₊ := NNReal.eq (hσ x)

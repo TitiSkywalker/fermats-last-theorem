@@ -60,14 +60,6 @@ theorem exists_mem_verschiebung_eq_of_frobenius_eq_zero [CharP k p] (H : Inputs 
 namespace Inst
 open scoped TensorProduct
 
-theorem natCast_mem_nonZeroDivisors {𝓞 : Type u} [CommRing 𝓞] {p : ℕ} {ℛ : Type w} [CommRing ℛ]
-    [Algebra 𝓞 ℛ] [Module.Flat 𝓞 ℛ] (hp : (p : 𝓞) ∈ nonZeroDivisors 𝓞) :
-    (p : ℛ) ∈ nonZeroDivisors ℛ := by
-  have hreg : IsSMulRegular ℛ (p : 𝓞) := Module.Flat.isSMulRegular_of_nonZeroDivisors hp
-  refine mem_nonZeroDivisors_iff_right.2 fun x hx => hreg ?_
-  change (p : 𝓞) • x = (p : 𝓞) • (0 : ℛ)
-  rw [smul_zero, Algebra.smul_def, map_natCast, mul_comm, hx]
-
 variable {𝓞 : Type u} [CommRing 𝓞] {p : ℕ} [Fact p.Prime]
 variable {k : Type v} [CommRing k] [Algebra 𝓞 k]
 variable {ℛ : Type w} [CommRing ℛ] [Bialgebra 𝓞 ℛ] [Module.Flat 𝓞 ℛ]

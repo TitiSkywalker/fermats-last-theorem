@@ -13,10 +13,6 @@ set_option autoImplicit false
 open AlgebraicCurve IsLocalRing ModularCurve ModularCurve.JHNeronObjectAtP
 open scoped MatrixGroups
 
-open Classical in
-
-theorem openClassical_preamble_absorb : True := trivial
-
 namespace GramAsmH
 
 section Generic

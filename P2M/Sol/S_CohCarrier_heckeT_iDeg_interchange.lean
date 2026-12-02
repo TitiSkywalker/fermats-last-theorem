@@ -334,17 +334,6 @@ theorem sum_πCoset_eq (φ : H1 N ⊤ A) (γ' : ↥(GammaH (N * q) ⊤)) :
   rw [hperm]
   abel
 
-omit [NeZero N] [NeZero q] in
-
-theorem heckeT_apply_eq_sumEquiv_impl (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ : ℕ) [NeZero ℓ]
-    {V : Type} [AddCommGroup V] {ι : Type*} [Fintype ι]
-    (e : ι ≃ Quotient (QuotientGroup.rightRel (GammaHUpper M H ℓ)))
-    (F : Additive ↥(GammaH M H) →+ V) (γ : ↥(GammaH M H)) :
-    heckeT M H ℓ V F (Additive.ofMul γ)
-      = ∑ i : ι, F (Additive.ofMul (conjL M H ℓ (slip (GammaHUpper M H ℓ) (e i) γ))) := by
-  rw [heckeT_apply_eq_sum_impl M H ℓ F γ]
-  exact (Fintype.sum_equiv e _ _ fun _ => rfl).symm
-
 end IharaMintR2
 p2m_reactivate "P2MW.S_CohCarrier_heckeT_iDeg_interchange.IharaMintIdx"
 

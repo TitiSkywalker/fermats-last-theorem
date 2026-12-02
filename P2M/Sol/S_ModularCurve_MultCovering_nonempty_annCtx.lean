@@ -165,8 +165,6 @@ theorem liesOverPrime : A.LiesOverPrime p := by
 theorem hker : ∀ c : ↥A, IsLocalRing.residue ↥A c = 0 ↔ c ∈ IsLocalRing.maximalIdeal ↥A :=
   fun c => IsLocalRing.residue_eq_zero_iff c
 
-theorem infChart_def : infChart Γ = chartFst Γ.R Γ.S₁ Γ.Wn Γ.hWn Γ.supply := rfl
-
 theorem infChart_residue_eq_modularRedLocHom (f : ↥(modularFunctionFieldBar (1 * p)))
     (hf : (f : LaurentSeries (AlgebraicClosure ℚ)) ∈
       CharPReduction.modularLocalized (1 * p) A.toSubring (IsLocalRing.residue ↥A)) :

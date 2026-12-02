@@ -66,14 +66,6 @@ def Fstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComple
     {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (h : GL (Fin 2) ℂ) : ℂ :=
   W D (x p) (g0 w b * archComplexGLAt hw h)
 
-def DFstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (d : ArchDirComplex) (h : GL (Fin 2) ℂ) : ℂ :=
-  W D (archDerivAtComplex hw d (x p)) (g0 w b * archComplexGLAt hw h)
-
-def DDstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
-    {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (p : Fin (n + 1)) (d' d : ArchDirComplex) (h : GL (Fin 2) ℂ) : ℂ :=
-  W D (archDerivAtComplex hw d' (archDerivAtComplex hw d (x p))) (g0 w b * archComplexGLAt hw h)
-
 def fstr (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw : w.IsComplex) (b : (AdeleRing (𝓞 K) K)ˣ)
     {n : ℕ} (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ)) (m : ℕ) (y : ℝ) : ℂ :=
   if hm : m < n + 1 then Fstr D hw b x ⟨m, hm⟩ (splitTorusGL2Complex ((Real.log y / 2 : ℝ) : ℂ)) else 0
@@ -780,56 +772,6 @@ theorem rpow_eq_rpow_mult {w : InfinitePlace K} (hw : w.IsComplex) (r w₀ : ℝ
     r ^ w₀ = r ^ ((w.mult : ℝ) * w₀ / 2) := by
   rw [mult_eq_two_of_isComplex K hw]; congr 1; push_cast; ring
 
-theorem exists_norm_fstr_le (D : Set (AdelicGL2 (𝓞 K) K))
-    (ξ : (productionPinsOf K D
-        (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K)).Z →* ℂˣ)
-    (w₀ : ℝ)
-    (hξ : ∀ z : (AdeleRing (𝓞 K) K)ˣ,
-      ‖((ξ ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ)‖ = NumberField.TateGlobal.ideleNorm K z ^ w₀)
-    (w : InfinitePlace K) (hw : w.IsComplex)
-    (n : ℕ) (x : Fin (n + 1) → (AdelicGL2 (𝓞 K) K → ℂ))
-    (hxZ : ∀ p (z : (AdeleRing (𝓞 K) K)ˣ) (g : AdelicGL2 (𝓞 K) K),
-      x p (centralScalar (𝓞 K) K z * g) = ((ξ ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ) * x p g)
-    (hwt : ∀ p : Fin (n + 1), HasCircleWeightAt hw ((n : ℤ) - 2 * (p : ℕ)) (x p))
-    (hgr : ∀ p, ∃ C₀ : ℝ, ∀ g : AdelicGL2 (𝓞 K) K,
-      ‖whittakerCoefficient K (productionPinsOf K D
-        (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K) (fun v => heckeGen (𝓞 K) K v) (adelicBox K)) (NumberField.StandardAddChar.stdAddChar K) (x p) 1 g‖ ≤ C₀ * NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ^ (w₀ / 2))
-    (b : (AdeleRing (𝓞 K) K)ˣ) (hb : ((b : AdeleRing (𝓞 K) K)).2 = 1) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ (p : Fin (n + 1)) (y : ℝ), 0 < y → ‖fstr D hw b x p y‖ ≤ C := by
-  obtain ⟨C, hC0, hC⟩ := exists_norm_W_diagOne_le_norm_rpow_of_gr K D w₀ w x hgr b
-  refine ⟨C, hC0, fun p y hy => ?_⟩
-
-  have hy0 : (eC hw).symm (y : ℂ) ≠ 0 := by
-    intro h0
-    have := congrArg (eC hw) h0
-    rw [RingEquiv.apply_symm_apply, map_zero] at this
-    exact hy.ne' (by exact_mod_cast this)
-  set cy : (w.Completion)ˣ := Units.mk0 ((eC hw).symm (y : ℂ)) hy0 with hcy
-  set a : (AdeleRing (𝓞 K) K)ˣ := bprime w b * archUnitHom w cy with hadef
-  have ha2 : ((a : AdeleRing (𝓞 K) K)).2 = 1 := by
-    show ((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 * ((archUnitHom w cy : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).2 = 1
-    rw [bprime_snd, hb, archUnitHom_apply, one_mul]; rfl
-  have haw : ((a : AdeleRing (𝓞 K) K)).1 w = (eC hw).symm (y : ℂ) := by
-    show ((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w * ((archUnitHom w cy : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w = _
-    rw [bprime_fst_self, one_mul, archUnitHom_apply]
-    show Function.update (1 : InfiniteAdeleRing K) w (cy : w.Completion) w = _
-    rw [Function.update_self]; rfl
-  have hab : ∀ w' : InfinitePlace K, w' ≠ w → ((a : AdeleRing (𝓞 K) K)).1 w' = ((b : AdeleRing (𝓞 K) K)).1 w' := by
-    intro w' hw'
-    show ((bprime w b : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w' * ((archUnitHom w cy : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K).1 w' = _
-    rw [bprime_fst_of_ne hw', archUnitHom_apply]
-    show _ * Function.update (1 : InfiniteAdeleRing K) w (cy : w.Completion) w' = _
-    rw [Function.update_of_ne hw']; exact mul_one _
-  have hnorm : ‖((a : AdeleRing (𝓞 K) K)).1 w‖ = y := by
-    rw [haw, norm_eC_symm, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hy]
-  have h7 := norm_W_diagOne_eq_rpow_mul_norm_fstr K D ξ w₀ hξ w hw n x hxZ hwt b hb p a ha2 hab
-  have h8 := hC p a ha2 hab
-  rw [h7, hnorm, ← rpow_eq_rpow_mult K hw] at h8
-
-  have hyw : 0 < y ^ w₀ := Real.rpow_pos_of_pos hy _
-  rw [mul_comm C] at h8
-  exact le_of_mul_le_mul_left h8 hyw
-
 end E40DCFN
 
 namespace E40IFC
@@ -1196,22 +1138,6 @@ theorem hK_of_string (D : Set (AdelicGL2 (𝓞 K) K)) {w : InfinitePlace K} (hw 
         fun y => ∑ p' : Fin (n + 1), E₂ s p' p * x p' y from funext fun y => hK₂ p s y]
     exact AutomorphicForm.whittakerCoefficient_sum_smul_of_continuous K D (fun N => levelOne (𝓞 K) K N ⊓ finiteAdelicGL2Subgroup K)
       (fun v => heckeGen (𝓞 K) K v) _ hψ (n + 1) x hxc (fun p' => E₂ s p' p) 1 _
-
-theorem final_bound (V C B w₀ δ r : ℝ) (hr : 0 < r) (hδ : 0 ≤ δ)
-    (hsmall : r ≤ 1 → V ≤ C * r ^ w₀ * r ^ δ) (hlarge : V ≤ B * r ^ w₀) :
-    V ≤ max C B * r ^ ((2 : ℝ) * w₀ / 2) * (min 1 r) ^ δ := by
-  rw [show (2 : ℝ) * w₀ / 2 = w₀ by ring]
-  have hrw : 0 ≤ r ^ w₀ := Real.rpow_nonneg hr.le _
-  by_cases h1 : r ≤ 1
-  · rw [min_eq_right h1]
-    have hrδ : 0 ≤ r ^ δ := Real.rpow_nonneg hr.le _
-    calc V ≤ C * r ^ w₀ * r ^ δ := hsmall h1
-      _ ≤ max C B * r ^ w₀ * r ^ δ := by
-          have := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left C B) hrw) hrδ
-          exact this
-  · rw [min_eq_left (le_of_lt (not_le.mp h1)), Real.one_rpow, mul_one]
-    calc V ≤ B * r ^ w₀ := hlarge
-      _ ≤ max C B * r ^ w₀ := mul_le_mul_of_nonneg_right (le_max_right C B) hrw
 
 end E37K
 
@@ -1627,9 +1553,6 @@ namespace E41ASM
 open E40DCFN NumberField.InfinitePlace
 
 variable {K : Type} [Field K] [NumberField K]
-
-theorem mult_eq_two {w : InfinitePlace K} (hw : w.IsComplex) : (w.mult : ℝ) = 2 := by
-  rw [NumberField.InfinitePlace.mult, if_neg (NumberField.InfinitePlace.not_isReal_iff_isComplex.mpr hw)]; norm_num
 
 theorem core (D : Set (AdelicGL2 (𝓞 K) K))
     (ξ : (productionPinsOf K D

@@ -170,11 +170,6 @@ theorem isOpen_setOf_mem (f : F) : IsOpen {w : Place ℂ F | f ∈ w.toValuation
   ext w
   simp
 
-omit [ChartedSpace ℂ (Place ℂ F)] in
-theorem eventually_mem_nhds {f : F} {u : Place ℂ F} (hf : f ∈ u.toValuationSubring) :
-    ∀ᶠ w in 𝓝 u, f ∈ w.toValuationSubring :=
-  (isOpen_setOf_mem f).mem_nhds hf
-
 theorem eventually_mem_punctured (f : F) (w : Place ℂ F) :
     ∀ᶠ z in 𝓝[≠] (ctr w), f ∈ ((φ w).symm z).toValuationSubring := by
   have hopen : IsOpen ({u : Place ℂ F | f ∈ u.toValuationSubring} ∪ {w}) := by

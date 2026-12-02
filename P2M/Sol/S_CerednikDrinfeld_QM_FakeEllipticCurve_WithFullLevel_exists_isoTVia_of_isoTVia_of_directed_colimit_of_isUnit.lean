@@ -101,20 +101,6 @@ theorem exists_tbc_cancel {S S' S'' : Type} [CommRing S] [CommRing S'] [CommRing
       g₁ g h₁.1 h₁.2.1 (fun t' P hP => h₁'.2.1 t' P hP) (fun t' P => h₁'.2.2 t' P) h.1 h.2.1 (fun t' P hP => h.2.2 t' P hP)
   exact ⟨g', hv, hP, fun t' P hP => hC t' P hP⟩
 
-theorem isoT_of_tbc_tbc {S B : Type} [CommRing S] [CommRing B] (χ : S →+* B)
-    (u : FakeEllipticCurve.WithFullLevel Λ N m S) (Cu : u.1.ExtraLevel ℓ)
-    (v v' : FakeEllipticCurve.WithFullLevel Λ N m B) (Cv : v.1.ExtraLevel ℓ) (Cv' : v'.1.ExtraLevel ℓ)
-    (g : v.1.A ⟶ u.1.A) (g' : v'.1.A ⟶ u.1.A) (h : TBC χ u Cu v Cv g) (h' : TBC χ u Cu v' Cv' g') :
-    IsoT v v' Cv Cv' := by
-  obtain ⟨K1, -, -, -⟩ := CerednikDrinfeld.QM.FakeEllipticCurve.WithFullLevel.isoTVia_unique_comp_transport_trans Λ N m ℓ
-  exact K1 S B χ u Cu v v' Cv Cv' g g' h.1 h.2.1 (fun t' P hP => h.2.2 t' P hP) h'.1 h'.2.1 (fun t' P hP => h'.2.2 t' P hP)
-
-theorem isoT_trans {S : Type} [CommRing S] (u v w : FakeEllipticCurve.WithFullLevel Λ N m S)
-    (Cu : u.1.ExtraLevel ℓ) (Cv : v.1.ExtraLevel ℓ) (Cw : w.1.ExtraLevel ℓ)
-    (h : IsoT u v Cu Cv) (h' : IsoT v w Cv Cw) : IsoT u w Cu Cw := by
-  obtain ⟨-, -, -, K4⟩ := CerednikDrinfeld.QM.FakeEllipticCurve.WithFullLevel.isoTVia_unique_comp_transport_trans Λ N m ℓ
-  exact K4 S u v w Cu Cv Cw h h'
-
 theorem exists_fg_tbc
     {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime] (hqq' : q' ≠ q) (hB : IsIndefiniteRamifiedExactlyAt a b q q')
     (hΛ : IsMaximalOrder Λ) [NeZero N] (hm : 3 ≤ m)

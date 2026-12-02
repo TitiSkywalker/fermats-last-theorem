@@ -54,18 +54,6 @@ theorem WV.add {N : ℕ} {g h : MvPowerSeries σ R} (hg : WV w N g) (hh : WV w N
 theorem WV.neg {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) : WV w N (-g) :=
   fun e he => by rw [map_neg, hg e he, neg_zero]
 
-theorem WV.sub {N : ℕ} {g h : MvPowerSeries σ R} (hg : WV w N g) (hh : WV w N h) : WV w N (g - h) :=
-  fun e he => by rw [map_sub, hg e he, hh e he, sub_zero]
-
-theorem WV.sum {N : ℕ} {ι : Type*} (s : Finset ι) {g : ι → MvPowerSeries σ R}
-    (h : ∀ i ∈ s, WV w N (g i)) : WV w N (∑ i ∈ s, g i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simpa using WV.zero (w := w) N
-  | insert i s hi ih =>
-    rw [Finset.sum_insert hi]
-    exact (h i (Finset.mem_insert_self i s)).add (ih fun j hj => h j (Finset.mem_insert_of_mem hj))
-
 theorem WV.mul {M M' : ℕ} {g h : MvPowerSeries σ R} (hg : WV w M g) (hh : WV w M' h) :
     WV w (M + M') (g * h) := by
   classical
@@ -87,9 +75,6 @@ theorem WV.mul_right {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) (h : MvP
 theorem WV.mul_left {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) (h : MvPowerSeries σ R) :
     WV w N (h * g) := by
   rw [mul_comm]; exact hg.mul_right h
-
-theorem WV.smul {N : ℕ} {g : MvPowerSeries σ R} (hg : WV w N g) (r : R) : WV w N (r • g) :=
-  fun e he => by rw [map_smul, hg e he, smul_zero]
 
 theorem WV.pow {M : ℕ} {g : MvPowerSeries σ R} (hg : WV w M g) (m : ℕ) : WV w (m * M) (g ^ m) := by
   induction m with
@@ -113,15 +98,6 @@ theorem WV.finsuppProd {σ' : Type*} {c : σ' → MvPowerSeries σ R} {v : σ' �
       Finsupp.prod_single_index (h := fun j' l' => c j' ^ l') (pow_zero _), map_add,
       Finsupp.weight_single, smul_eq_mul]
     exact ((hc j).pow l).mul ih
-
-theorem WV.finsuppProd_of_mem {σ' : Type*} {c : σ' → MvPowerSeries σ R} {N : ℕ} {j₀ : σ'}
-    (hc : WV w N (c j₀)) (D : σ' →₀ ℕ) (hj : j₀ ∈ D.support) :
-    WV w N (D.prod fun j l => c j ^ l) := by
-  classical
-  rw [← Finsupp.mul_prod_erase D j₀ (fun j l => c j ^ l) hj]
-  have h1 : 1 ≤ D j₀ := Nat.one_le_iff_ne_zero.mpr (Finsupp.mem_support_iff.mp hj)
-  have := (hc.pow (D j₀)).mul_right ((Finsupp.erase j₀ D).prod fun j l => c j ^ l)
-  exact this.mono (by nlinarith)
 
 theorem WV.finsuppProd_sub {σ' : Type*} {c c' : σ' → MvPowerSeries σ R} {N : ℕ}
     (hc : ∀ j, WV w N (c j - c' j)) (D : σ' →₀ ℕ) :
@@ -183,41 +159,12 @@ theorem Cong.trans {N : ℕ} {a b c : CartierModule p Φ} (h : Cong N a b) (h' :
     Cong N a c :=
   fun j => by rw [← sub_add_sub_cancel]; exact (h j).add (h' j)
 
-theorem Cong.mono {N N' : ℕ} {a b : CartierModule p Φ} (h : Cong N' a b) (hle : N ≤ N') :
-    Cong N a b :=
-  fun j => (h j).mono hle
-
 theorem hasSubst_elim (a b : CartierModule p Φ) :
     HasSubst (Sum.elim a.toPowerSeries b.toPowerSeries) := by
   apply hasSubst_of_constantCoeff_zero
   rintro (j | j)
   · exact a.constantCoeff_eq_zero j
   · exact b.constantCoeff_eq_zero j
-
-theorem Cong.add {N : ℕ} {a a' b b' : CartierModule p Φ} (ha : Cong N a a') (hb : Cong N b b') :
-    Cong N (a + b) (a' + b') := by
-  intro j
-  rw [toPowerSeries_add, toPowerSeries_add]
-  refine WV.subst_sub (hasSubst_elim a b) (hasSubst_elim a' b') ?_ (Φ.toPowerSeries j)
-  rintro (l | l)
-  · exact ha l
-  · exact hb l
-
-theorem Cong.sub_left {N : ℕ} {a a' : CartierModule p Φ} (ha : Cong N a a') (b : CartierModule p Φ) :
-    Cong N (a - b) (a' - b) := by
-  intro j
-  rw [toPowerSeries_sub, toPowerSeries_sub]
-  have hE : ∀ x : CartierModule p Φ,
-      HasSubst (Sum.elim x.toPowerSeries (negSeries Φ b.toPowerSeries)) := fun x => by
-    apply hasSubst_of_constantCoeff_zero
-    rintro (l | l)
-    · exact x.constantCoeff_eq_zero l
-    · exact constantCoeff_negSeries Φ b.toPowerSeries l
-  refine WV.subst_sub (hE a) (hE a') ?_ (Φ.toPowerSeries j)
-  rintro (l | l)
-  · exact ha l
-  · show WV (wN p) N (negSeries Φ b.toPowerSeries l - negSeries Φ b.toPowerSeries l)
-    rw [sub_self]; exact WV.zero N
 
 theorem Cong.add_small {N : ℕ} (a : CartierModule p Φ) {b : CartierModule p Φ}
     (hb : ∀ l, WV (wN p) N (b.toPowerSeries l)) : Cong N (a + b) a := by
@@ -240,23 +187,6 @@ theorem Cong.add_small {N : ℕ} (a : CartierModule p Φ) {b : CartierModule p �
     rw [sub_self]; exact WV.zero N
   · show WV (wN p) N (b.toPowerSeries l - 0)
     rw [sub_zero]; exact hb l
-
-theorem WV_addFam (n : ℕ) : WV (weight p fun _ : Fin 2 => 1) (p ^ n) (addFam p R n) := by
-  intro e he
-  by_contra h
-  have := weight_eq_of_coeff_addFam_ne_zero (p := p) (R := R) h
-  omega
-
-theorem WV_blk (i : Fin 2) (m : ℕ) :
-    WV (weight p fun _ : Fin 2 => 1) (p ^ m) (X (i, m) : MvPowerSeries (Fin 2 × ℕ) R) := by
-  classical
-  intro e he
-  rw [coeff_X]
-  split_ifs with h
-  · subst h
-    rw [Finsupp.weight_single, weight_apply, one_mul, smul_eq_mul, one_mul] at he
-    exact absurd he (lt_irrefl _)
-  · rfl
 
 end K4
 end B23K4
@@ -380,24 +310,6 @@ theorem subst_negSeries' (Φ : MvFormalGroup d R) {τ τ' : Type*}
 section Decomp
 variable (Φ : MvFormalGroup d R) [Φ.IsComm]
 
-theorem hasSubst_omg : HasSubst (omg R) := by
-  classical
-  refine ⟨fun m => ?_, fun e => ?_⟩
-  · show IsNilpotent (MvPowerSeries.constantCoeff ((PowerSeries.X : PowerSeries R) ^ (m + 1)))
-    rw [map_pow, show MvPowerSeries.constantCoeff (PowerSeries.X : PowerSeries R) = 0 from
-      PowerSeries.constantCoeff_X, zero_pow (Nat.succ_ne_zero m)]
-    exact IsNilpotent.zero
-  · refine (Set.finite_le_nat (e ())).subset fun m hm => ?_
-    show m ≤ e ()
-    by_contra hlt
-    apply hm
-    show MvPowerSeries.coeff e ((PowerSeries.X : PowerSeries R) ^ (m + 1)) = 0
-    rw [show (PowerSeries.X : PowerSeries R) = MvPowerSeries.X () from rfl, coeff_X_pow, if_neg]
-    intro h
-    have := congrArg (fun f : Unit →₀ ℕ => f ()) h
-    simp only [Finsupp.single_eq_same] at this
-    omega
-
 def homOfCurve (γ : Fin d → PowerSeries R) (hγ : ∀ j, PowerSeries.constantCoeff (γ j) = 0) :
     Fin d → MvPowerSeries ℕ R :=
   Classical.choose (MvFormalGroup.BigWittLaw.exists_hom_subst_pow_eq Φ γ hγ)
@@ -453,11 +365,6 @@ theorem rOf_ppow (k : ℕ) : rOf p (p ^ (k + 1)) = p ^ k := by
   have hk := Classical.choose_spec h
   have := Nat.pow_right_injective hp.out.two_le hk
   rw [← this, Nat.add_sub_cancel]
-
-theorem qOf_ppow (k : ℕ) : qOf p (p ^ (k + 1)) = p := by
-  classical
-  unfold qOf
-  rw [if_pos ⟨k + 1, rfl⟩]
 
 def EOf (c : Fin d → R) (n : ℕ) : Fin d → MvPowerSeries ℕ R :=
   homOfCurve Φ (monoCurve c (rOf p n)) (constantCoeff_monoCurve c (rOf_ne_zero (p := p) n))

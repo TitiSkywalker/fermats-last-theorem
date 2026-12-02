@@ -27,15 +27,6 @@ scoped instance countable_principalSubgroup : Countable ↥(AdeleRing.principalS
   rintro ⟨_, k, rfl⟩
   exact ⟨k, rfl⟩
 
-theorem addChar_neg_eq_conj (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (hψ1 : ∀ x, ‖ψ x‖ = 1)
-    (y : AdeleRing (𝓞 F) F) : ψ (-y) = (starRingEnd ℂ) (ψ y) := by
-  rw [AddChar.map_neg_eq_inv, Complex.inv_eq_conj (hψ1 y)]
-
-theorem productionPinsOf_ν (D : Set (AdelicGL2 (𝓞 F) F)) (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F))
-    (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F) :
-    (productionPinsOf F D U gen (adelicBox F)).ν =
-      ProbabilityTheory.cond (adelicAddHaar (𝓞 F) F) (adelicBox F) := rfl
-
 theorem setIntegral_adelicBox_comp_add_right (G : AdeleRing (𝓞 F) F → ℂ)
     (hG : ∀ (β : F) (u : AdeleRing (𝓞 F) F), G (algebraMap F (AdeleRing (𝓞 F) F) β + u) = G u)
     (x : AdeleRing (𝓞 F) F) :

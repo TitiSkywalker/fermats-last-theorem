@@ -15,15 +15,6 @@ open IsDedekindDomain IsDedekindDomain.HeightOneSpectrum
 
 section Multiplicative
 
-lemma exists_ofAdd_natCast_of_le_one {x : ℤᵐ⁰} (hx : x ≠ 0) (hx' : x ≤ 1) :
-    ∃ (k : ℕ), (Multiplicative.ofAdd (-(k : ℤ))) = x := by
-  lift x to Multiplicative ℤ using hx
-  norm_cast at hx'
-  obtain ⟨k, hk⟩ := Int.eq_ofNat_of_zero_le (Int.neg_nonneg_of_nonpos hx')
-  use k
-  rw [← hk, Int.neg_neg]
-  rfl
-
 lemma exists_ofAdd_natCast_lt {x : ℤᵐ⁰} (hx : x ≠ 0) :
     ∃ (k : ℕ), (Multiplicative.ofAdd (-(k : ℤ))) < x := by
   obtain ⟨y, hnz, hyx⟩ := WithZero.exists_ne_zero_and_lt hx

@@ -410,10 +410,6 @@ lemma isLocalRing_S : IsLocalRing SS :=
   isLocalRing_quotient _ (g_constantCoeff_mem q π₂ hπ₂ f₂ u₂ v₂ hf₂)
 
 include hπ₂ hf₂ in
-lemma nontrivial_S : Nontrivial SS :=
-  Ideal.Quotient.nontrivial_iff.mpr (span_ne_top _ (g_constantCoeff_mem q π₂ hπ₂ f₂ u₂ v₂ hf₂))
-
-include hπ₂ hf₂ in
 
 lemma mk_mem_maximalIdeal_iff (φ : MvPowerSeries (Fin 2) W₂) :
     letI := isLocalRing_S q π₂ hπ₂ f₂ u₂ v₂ hf₂

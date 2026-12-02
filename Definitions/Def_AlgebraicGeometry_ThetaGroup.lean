@@ -85,12 +85,6 @@ def isoMk {X Y : ∫ᶜ F} (e : X.base ≅ Y.base) (φ : X.fiber ≅ (F.map e.ho
 @[simp] theorem isoMk_hom {X Y : ∫ᶜ F} (e : X.base ≅ Y.base)
     (φ : X.fiber ≅ (F.map e.hom.op.toLoc).toFunctor.obj Y.fiber) : (isoMk e φ).hom = homMk e.hom φ.hom := rfl
 
-theorem isoMk_hom_base {X Y : ∫ᶜ F} (e : X.base ≅ Y.base)
-    (φ : X.fiber ≅ (F.map e.hom.op.toLoc).toFunctor.obj Y.fiber) : (isoMk e φ).hom.base = e.hom := rfl
-
-theorem isoMk_hom_fiber {X Y : ∫ᶜ F} (e : X.base ≅ Y.base)
-    (φ : X.fiber ≅ (F.map e.hom.op.toLoc).toFunctor.obj Y.fiber) : (isoMk e φ).hom.fiber = φ.hom := rfl
-
 end CategoryTheory.Pseudofunctor.CoGrothendieck
 
 namespace AlgebraicGeometry

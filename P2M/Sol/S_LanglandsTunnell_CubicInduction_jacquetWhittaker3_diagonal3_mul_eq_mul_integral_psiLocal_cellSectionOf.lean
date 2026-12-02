@@ -66,11 +66,6 @@ theorem cellSectionOf_diag_mul (ν : Fin 3 → ((v.adicCompletion ℚ)ˣ →* �
     cellSectionOf v ν Φ (diagonal3 v ![1, -1, 1] * X) = ((ν 1 (-1) : ℂˣ) : ℂ) * cellSectionOf v ν Φ X := by
   rw [cellSectionOf_diagonal3_mul, torusChar3_halfModulus3_diag]
 
-theorem nu_neg_one_sq (ν : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) :
-    ((ν 1 (-1) : ℂˣ) : ℂ) * ((ν 1 (-1) : ℂˣ) : ℂ) = 1 := by
-  rw [← Units.val_mul, ← map_mul]
-  simp
-
 attribute [local instance] LanglandsTunnell.TateLocal.localBorel LanglandsTunnell.TateLocal.borelSpace_localBorel
 
 theorem isAddHaarMeasure_selfDualHaarAt :

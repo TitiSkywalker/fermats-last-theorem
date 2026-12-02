@@ -48,16 +48,6 @@ theorem resInj_comp_embComb (ϖ q : R) (T : V →ₗ[R] V) (T' : V × V × V →
     (resInj_of_leftInverse ϖ (embComb q T) (LinearMap.snd R V V ∘ₗ LinearMap.snd R V (V × V))
       (snd_snd_embComb q T)) hT'
 
-theorem resInj_codRestrict (ϖ : R) (i : V →ₗ[R] L) (C : Submodule R L) (hC : ∀ v, i v ∈ C)
-    (hi : ∀ (v : V) (x : L), i v = ϖ • x → ∃ v₁, v = ϖ • v₁) :
-    ∀ (v : V) (c : C), LinearMap.codRestrict C i hC v = ϖ • c → ∃ v₁, v = ϖ • v₁ := by
-  intro v c h
-  exact hi v c (by simpa using congrArg Subtype.val h)
-
-theorem injective_codRestrict (i : V →ₗ[R] L) (C : Submodule R L) (hC : ∀ v, i v ∈ C)
-    (hi : Function.Injective i) : Function.Injective (LinearMap.codRestrict C i hC) :=
-  fun v v' h => hi (by simpa using congrArg Subtype.val h)
-
 end Comb
 
 section Coeff

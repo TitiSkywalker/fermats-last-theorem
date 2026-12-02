@@ -95,11 +95,6 @@ p2m_export "SolML0L" "alg"
 noncomputable def φ (I : Ideal A) : A ⧸ I →+* Γ(XI p I, ⊤) :=
   ((pI p I).appTop).hom.comp (Scheme.ΓSpecIso (.of (A ⧸ I))).inv.hom
 
-lemma alg_map {U V : X.Opens} (i : V ≤ U) (a : A) :
-    X.presheaf.map (homOfLE i).op (alg p U a) = alg p V a := by
-  simp only [alg, RingHom.coe_comp, Function.comp_apply]
-  rw [← CommRingCat.comp_apply, Scheme.Hom.appLE_map]
-
 lemma appLE_top_top {Y Z : Scheme.{u}} (f : Y ⟶ Z) :
     f.appLE ⊤ ⊤ le_top = f.appTop :=
   f.appLE_eq_app
@@ -171,10 +166,6 @@ lemma LiftsAt.exists (I : Ideal A) {U : X.Opens} (hU : IsAffineOpen U) (t : Γ(X
 lemma LiftsAt.zero (I : Ideal A) (U : X.Opens) : LiftsAt p I U 0 0 := by
   simp [LiftsAt]
 
-lemma LiftsAt.add {I : Ideal A} {U : X.Opens} {t t' : Γ(XI p I, ⊤)} {c c' : Γ(X, U)}
-    (h : LiftsAt p I U t c) (h' : LiftsAt p I U t' c') : LiftsAt p I U (t + t') (c + c') := by
-  simp only [LiftsAt, map_add] at *; rw [h, h']
-
 lemma LiftsAt.sub {I : Ideal A} {U : X.Opens} {t t' : Γ(XI p I, ⊤)} {c c' : Γ(X, U)}
     (h : LiftsAt p I U t c) (h' : LiftsAt p I U t' c') : LiftsAt p I U (t - t') (c - c') := by
   simp only [LiftsAt, map_sub] at *; rw [h, h']
@@ -233,39 +224,6 @@ lemma LiftsAt.alg (I : Ideal A) (U : X.Opens) (a : A) :
     simp only [Scheme.Hom.appLE, CommRingCat.comp_apply]
     rfl
   rw [e1, e2, appLE_congr_hom (f := ι p I ≫ p) (g := pI p I ≫ Spec.map (quot I)) pullback.condition]
-
-lemma eq_zero_of_forall_affine (I : Ideal A) (t : Γ(XI p I, ⊤))
-    (h : ∀ U : X.affineOpens, (XI p I).presheaf.map (homOfLE (le_top (a := (ι p I) ⁻¹ᵁ U))).op t = 0) :
-    t = 0 := by
-  have hcov : (⊤ : (XI p I).Opens) ≤ ⨆ U : X.affineOpens, (ι p I) ⁻¹ᵁ (U : X.Opens) := by
-    rw [← Scheme.Hom.preimage_iSup, iSup_affineOpens_eq_top]
-    exact le_top
-  refine TopCat.Sheaf.eq_of_locally_eq' (XI p I).sheaf (fun U : X.affineOpens => (ι p I) ⁻¹ᵁ (U : X.Opens))
-    ⊤ (fun U => homOfLE le_top) hcov t 0 ?_
-  intro U
-  rw [map_zero]
-  exact h U
-
-lemma eq_zero_of_forall_liftsAt (I : Ideal A) (t : Γ(XI p I, ⊤))
-    (h : ∀ U : X.affineOpens, ∀ c, LiftsAt p I U t c → c ∈ I.map (alg p U)) : t = 0 := by
-  apply eq_zero_of_forall_affine
-  intro U
-  obtain ⟨c, hc⟩ := LiftsAt.exists p I U.2 t
-  have := h U c hc
-  rw [← (ker_ι_app p I U.2).1, RingHom.mem_ker] at this
-  unfold LiftsAt at hc
-  rw [← hc]
-  exact this
-
-lemma eq_of_forall_liftsAt (I : Ideal A) (t t' : Γ(XI p I, ⊤))
-    (h : ∀ U : X.affineOpens, ∃ c, LiftsAt p I U t c ∧ LiftsAt p I U t' c) : t = t' := by
-  rw [← sub_eq_zero]
-  apply eq_zero_of_forall_liftsAt
-  intro U c hc
-  obtain ⟨d, hd, hd'⟩ := h U
-  have h0 : LiftsAt p I U (t - t') 0 := by simpa using hd.sub p hd'
-  have := (h0.sub_mem_iff p U.2).mp hc
-  simpa using this
 
 lemma presheaf_map_congr {Y : Scheme.{u}} {U V : Y.Opens} (i j : op U ⟶ op V) (s : Γ(Y, U)) :
     Y.presheaf.map i s = Y.presheaf.map j s := by
@@ -387,27 +345,6 @@ lemma iSup_inter_vtx : (⊤ : P.Opens) ≤ ⨆ i, K.inter (vtx K i) := by
 
 noncomputable def toCochain : (OModulePresheaf.unit q).obj ⊤ →ₗ[A] (OModulePresheaf.unit q).cochain K 0 :=
   LinearMap.pi fun s => (OModulePresheaf.unit q).res (le_top : K.inter s ≤ ⊤)
-
-lemma toCochain_apply (x : (OModulePresheaf.unit q).obj ⊤) (s : K.Idx 0) :
-    toCochain q K x s = (OModulePresheaf.unit q).res (le_top : K.inter s ≤ ⊤) x := rfl
-
-lemma d_toCochain (x : (OModulePresheaf.unit q).obj ⊤) :
-    (OModulePresheaf.unit q).d K 0 (toCochain q K x) = 0 := by
-  funext s
-  rw [OModulePresheaf.d_apply]
-  simp only [toCochain_apply, OModulePresheaf.res_res, Pi.zero_apply]
-  rw [Fin.sum_univ_two]
-  simp
-
-lemma range_toCochain_le : LinearMap.range (toCochain q K) ≤ (OModulePresheaf.unit q).H0 K := by
-  rintro _ ⟨x, rfl⟩
-  exact d_toCochain q K x
-
-lemma toCochain_injective : Function.Injective (toCochain q K) := by
-  intro x y hxy
-  refine P.sheaf.eq_of_locally_eq' (fun i => K.inter (vtx K i)) ⊤ (fun i => homOfLE le_top)
-    (iSup_inter_vtx K) x y fun i => ?_
-  exact congr_fun hxy (vtx K i)
 
 lemma toCochain_surjective (c : (OModulePresheaf.unit q).cochain K 0)
     (hc : (OModulePresheaf.unit q).d K 0 c = 0) : ∃ x, toCochain q K x = c := by

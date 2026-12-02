@@ -38,12 +38,6 @@ theorem finiteAlong_of_finrankAlong_pos {F F' : Type*} [Field F] [Field F'] [Alg
   letI := algebraAlong φ
   exact Module.finite_of_finrank_pos h
 
-theorem isIntegral_of_finiteAlong {F F' : Type*} [Field F] [Field F'] [Algebra k F] [Algebra k F']
-    (φ : F →ₐ[k] F') (hfin : FiniteAlong k φ) : φ.toRingHom.IsIntegral := by
-  letI := algebraAlong φ
-  haveI : Module.Finite F F' := hfin
-  exact (Algebra.IsIntegral.of_finite F F').isIntegral
-
 theorem intermediateField_eq_top_of_generators {E : Type*} [Field E] [Algebra k E]
     (Z : IntermediateField k E) (E' : IntermediateField k Z)
     (S₀ : Set E) (hZ : Z ≤ IntermediateField.adjoin k S₀)

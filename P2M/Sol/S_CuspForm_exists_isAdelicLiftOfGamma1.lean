@@ -35,13 +35,6 @@ theorem ratArchGL2_mul (x y : G) :
     LanglandsTunnell.ratArchGL2 (x * y) = LanglandsTunnell.ratArchGL2 x * LanglandsTunnell.ratArchGL2 y := by
   simp only [ratArchGL2_eq, map_mul]
 
-theorem ratArchGL2_one : LanglandsTunnell.ratArchGL2 (1 : G) = 1 := by
-  simp only [ratArchGL2_eq, map_one]
-
-theorem ratArchGL2_inv (x : G) :
-    LanglandsTunnell.ratArchGL2 x⁻¹ = (LanglandsTunnell.ratArchGL2 x)⁻¹ := by
-  simp only [ratArchGL2_eq, map_inv]
-
 theorem ratArchGL2_finEmbed (u : Gf) :
     LanglandsTunnell.ratArchGL2 (AdelicDock.finEmbed (𝓞 ℚ) ℚ u) = 1 := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_

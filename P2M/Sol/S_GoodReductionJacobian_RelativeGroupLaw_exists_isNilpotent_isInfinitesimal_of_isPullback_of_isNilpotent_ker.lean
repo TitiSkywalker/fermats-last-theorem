@@ -17,9 +17,6 @@ section Generic
 
 variable {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
 
-theorem nsmulPt_zero (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
-    (x : SchemeHomOver t f) : nsmulPt L t 0 x = L.one t := rfl
-
 theorem nsmulPt_succ (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
     (n : ℕ) (x : SchemeHomOver t f) : nsmulPt L t (n + 1) x = L.mul t (nsmulPt L t n x) x := rfl
 

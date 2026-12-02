@@ -139,8 +139,6 @@ abbrev place (d : Dir K) : InfinitePlace K := Sum.elim (fun e => e.1) (fun e => 
 abbrev slab (K : Type) [Field K] [NumberField K] (a b : ℝ) : Set (AdelicGL2 (𝓞 K) K) :=
   {g | NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc a b}
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem Wd_append (l l' : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (l ++ l') b = Wd l (Wd l' b) :=
@@ -610,11 +608,6 @@ theorem Inv.regL {j : ℕ} {N : ℤ} {φ : AdelicGL2 (𝓞 K) K → ℂ} (h : In
   obtain ⟨ι, _, p, wt, h1, h2, h3, h4⟩ := h
   rw [h4]
   exact RegL.sum _ fun i _ => h2 i
-
-theorem Inv.mono_j {j j' : ℕ} {N : ℤ} {φ : AdelicGL2 (𝓞 K) K → ℂ} (h : Inv α β hw j N φ) (hj : j' ≤ j) :
-    Inv α β hw j' N φ := by
-  obtain ⟨ι, _, p, wt, h1, h2, h3, h4⟩ := h
-  exact ⟨ι, inferInstance, p, wt, h1, fun i => (h2 i).mono hj, h3, h4⟩
 
 theorem ideleNorm_det_incl (k : rowIsometrySubgroup₀ w.Completion) :
     NumberField.TateGlobal.ideleNorm K (Matrix.GeneralLinearGroup.det (rowIsometryInclAt₀ K w k)) = 1 := by

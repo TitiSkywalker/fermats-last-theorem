@@ -165,10 +165,6 @@ theorem valuation_evalAt_w {P Q : Place L F} (hP : P ∈ An.dom)
   rw [evalAt_w An hP, sub_eq_add_neg, Valuation.map_add_of_distinct_val _ (by rwa [Valuation.map_neg]),
     Valuation.map_neg]
 
-theorem prod_w_zpow_ne_zero (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q ∈ An.dom) (n : Place L F → ℤ) :
-    (∏ Q ∈ Z, w An Q ^ n Q) ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun Q hQ => zpow_ne_zero _ (w_ne_zero An (hZ Q hQ))
-
 theorem ord_prod_w_zpow_of_mem (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q ∈ An.dom) (n : Place L F → ℤ)
     {P : Place L F} (hP : P ∈ An.dom) (hPZ : P ∈ Z) :
     P.ord (∏ Q ∈ Z, w An Q ^ n Q) = n P := by
@@ -186,26 +182,6 @@ theorem ord_prod_w_zpow_of_not_mem (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q
   simp_rw [Place.ord_zpow]
   exact Finset.sum_eq_zero fun Q hQ => by
     rw [ord_w_of_ne An hP (hZ Q hQ) (fun h => hPZ (h ▸ hQ)), mul_zero]
-
-theorem exists_finset_ord_ne_zero [HasPrincipalDivisors L F] (f : F) (hf : f ≠ 0) :
-    ∃ Z : Finset (Place L F), (∀ Q ∈ Z, Q ∈ An.dom) ∧ ∀ P ∈ An.dom, (P ∈ Z ↔ P.ord f ≠ 0) := by
-  classical
-  obtain ⟨D, hD, -⟩ := HasPrincipalDivisors.exists_divisor (K := L) f hf
-  refine ⟨D.support.filter (fun Q => Q ∈ An.dom), fun Q hQ => (Finset.mem_filter.mp hQ).2, fun P hP => ?_⟩
-  rw [Finset.mem_filter, Finsupp.mem_support_iff, hD]
-  exact ⟨fun h => h.1, fun h => ⟨h, hP⟩⟩
-
-theorem ord_mul_inv_prod_w_zpow_eq_zero (f : F) (hf : f ≠ 0) (Z : Finset (Place L F)) (hZ : ∀ Q ∈ Z, Q ∈ An.dom)
-    (hZf : ∀ P ∈ An.dom, (P ∈ Z ↔ P.ord f ≠ 0)) {P : Place L F} (hP : P ∈ An.dom) :
-    P.ord (f * (∏ Q ∈ Z, w An Q ^ Q.ord f)⁻¹) = 0 := by
-  classical
-  rw [Place.ord_mul _ hf (inv_ne_zero (prod_w_zpow_ne_zero An Z hZ _)), Place.ord_inv]
-  by_cases hPZ : P ∈ Z
-  · rw [ord_prod_w_zpow_of_mem An Z hZ (fun Q => Q.ord f) hP hPZ]; ring
-  · rw [ord_prod_w_zpow_of_not_mem An Z hZ (fun Q => Q.ord f) hP hPZ]
-    have := (not_iff_not.mpr ((hZf P hP))).mp hPZ
-    push Not at this
-    rw [this]; ring
 
 theorem exists_outer [IsAlgClosed L] (S : Finset (Place L F)) (hS : ∀ Q ∈ S, Q ∈ An.dom)
     {P₀ : Place L F} (hP₀ : P₀ ∈ An.dom) :
@@ -269,16 +245,6 @@ theorem residue_w (hz : An.param ∈ C.integers) {Q : Place L F} (hQ : Q ∈ An.
         (C.algebraMap_mem_iff _).mpr (evalAt_param_mem An hQ)⟩ := Subtype.ext rfl
   rw [hsplit, map_sub, C.residue_algebraMap ⟨Q.evalAt An.param, evalAt_param_mem An hQ⟩,
     (IsLocalRing.residue_eq_zero_iff _).mpr (evalAt_param_mem_maximalIdeal An hQ), map_zero, sub_zero]
-
-theorem isUnit_w (hz : An.param ∈ C.integers) (hzres : C.residue ⟨An.param, hz⟩ ≠ 0) {Q : Place L F}
-    (hQ : Q ∈ An.dom) : IsUnit (⟨w An Q, w_mem_integers An C hz hQ⟩ : ↥C.integers) := by
-  by_contra hnu
-  apply hzres
-  rw [← residue_w An C hz hQ]
-  have : (⟨w An Q, w_mem_integers An C hz hQ⟩ : ↥C.integers) ∈ maximalIdeal ↥C.integers :=
-    (IsLocalRing.mem_maximalIdeal _).mpr hnu
-  rw [← C.ker_residue] at this
-  exact this
 
 end Annulus
 
@@ -649,10 +615,6 @@ theorem evalAt_add_of_mem (v : Place K F) (hv : v.IsRational) {f g : F}
 theorem evalAt_of_not_mem (v : Place K F) {f : F} (hf : f ∉ v.toValuationSubring) : v.evalAt f = 0 := by
   rw [Place.evalAt, dif_neg hf]
 
-theorem single_zero_eq_algebraMap {L : Type*} [Field L] (x : L) :
-    HahnSeries.single (0 : ℤ) x = algebraMap L (LaurentSeries L) x := by
-  rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_eq, HahnSeries.ofPowerSeries_C, HahnSeries.C_apply]
-
 end Ws33.B00
 
 theorem KnodeGlue.integers_mem_charSet
@@ -731,27 +693,6 @@ theorem KnodeGlue.integers_mem_charSet
         (R.algebraMap_mem_iff _).mpr a.2⟩ := Subtype.ext rfl
     rw [this, map_sub, hres, R.residue_algebraMap, ha, sub_self]
 
-theorem KnodeGlue.pi_mem_maximalIdeal (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)
-    (π : AlgebraicClosure ℚ) (hπ : π ^ (q ^ 2 - 1) = (q : AlgebraicClosure ℚ)) (hπP : π ∈ A) :
-    (⟨π, hπP⟩ : ↥A) ∈ maximalIdeal ↥A := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  have hq : IsUnit ((⟨π, hπP⟩ : ↥A) ^ (q ^ 2 - 1)) := hu.pow _
-  have : ((⟨π, hπP⟩ : ↥A) ^ (q ^ 2 - 1)) = ⟨(q : AlgebraicClosure ℚ), by exact_mod_cast natCast_mem A q⟩ :=
-    Subtype.ext (by simp [hπ])
-  rw [this, ValuationSubring.valuation_eq_one_iff] at hq
-  have hlt : A.valuation ((q : ℕ) : AlgebraicClosure ℚ) < 1 := (A.mem_nonunits_iff).mp hA
-  rw [hq] at hlt
-  exact lt_irrefl _ hlt
-
-theorem KnodeGlue.modulus_mem_maximalIdeal (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)
-    (π : AlgebraicClosure ℚ) (hπ : π ^ (q ^ 2 - 1) = (q : AlgebraicClosure ℚ)) (hπP : π ∈ A)
-    (m : ↥A) (hm : ∃ w : ℕ, 1 ≤ w ∧ ∃ v : (↥A)ˣ, m = (v : ↥A) * ⟨π, hπP⟩ ^ w) :
-    m ∈ maximalIdeal ↥A := by
-  obtain ⟨w, hw, v, rfl⟩ := hm
-  apply Ideal.mul_mem_left
-  exact Ideal.pow_mem_of_mem _ (KnodeGlue.pi_mem_maximalIdeal q A hA π hπ hπP) _ hw
-
 namespace AlgebraicCurve
 p2m_export "AlgebraicCurve" "Annulus Annulus.IsAttached ConstantReduction Place Place.ord_zero Place.ord_mul Place.ord_inv Place.ord_zpow Divisor Divisor.degree HasPrincipalDivisors HasPrincipalDivisors.exists_divisor Place.algebraMap_residueField_injective Place.evalAt Place.algebraMap_evalAt Place.evalAt_one Place.ord_nonneg_of_mem Place.mem_of_ord_nonneg IsCurveOver IsCurveOver.deg_eq_one_of_isAlgClosed IsCurveOver.finiteResidue Place.evalAt_algebraMap RegularProlongation RegularProlongation.smulDisc RegularProlongation.isResidueDisc_of_etaleChart_of_sections Place.exists_not_mem_range_and_forall_ne_ord_nonneg Place.evalAt_eq_zero_iff_one_le_ord Place.evalAt_algebraMap_eq"
 namespace DiscRigidity
@@ -760,8 +701,6 @@ p2m_open "AlgebraicCurve"
 attribute [local instance] Classical.propDecidable
 
 variable {L : Type*} [Field L] {F : Type*} [Field F] [Algebra L F]
-
-theorem coe_sub' (v : Place L F) (a b : v.toValuationSubring) : ((a - b : v.toValuationSubring) : F) = a - b := by simp
 
 theorem ord_algebraMap_mul (v : Place L F) {c : L} (hc : c ≠ 0) {f : F} (hf : f ≠ 0) :
     v.ord (algebraMap L F c * f) = v.ord f := by
@@ -917,57 +856,6 @@ theorem eq_of_isResidueDisc [IsAlgClosed L] [IsCurveOver L F] [Algebra.EssFinite
     (D' : Set (Place L F)) (z' : F) (hD' : R.IsResidueDisc Q D' z') : D = D' :=
   eq_of_degreeOn A R Q D D' hD.2.2 hD'.2.2 (nonempty_of_isResidueDisc A R Q D z hD)
     (nonempty_of_isResidueDisc A R Q D' z' hD')
-
-theorem exists_testDivisor [IsAlgClosed L] [IsCurveOver L F] [Algebra.EssFiniteType L F]
-    (P₁ P₂ : Place L F) (h12 : P₁ ≠ P₂) :
-    ∃ (f : F) (_ : f ≠ 0) (Df : Divisor L F), (∀ v, Df v = v.ord f) ∧
-      (∀ v, v ≠ P₂ → 0 ≤ Df v) ∧ 0 < Df P₁ ∧ ∑ v ∈ Df.support, Df v = 0 := by
-  obtain ⟨h, hnc, hreg⟩ := Place.exists_not_mem_range_and_forall_ne_ord_nonneg L F P₂
-  have hrat : P₁.IsRational := isRational_of_isAlgClosed P₁
-  have h0 : h ≠ 0 := fun h0 => hnc ⟨0, by rw [h0, map_zero]⟩
-  have hmem : ∀ v : Place L F, v ≠ P₂ → h ∈ v.toValuationSubring := fun v hv =>
-    Place.mem_of_ord_nonneg v h0 (hreg v hv)
-  set a : L := P₁.evalAt h with ha
-  set f : F := h - algebraMap L F a with hfdef
-  have hf0 : f ≠ 0 := fun hf => hnc ⟨a, (sub_eq_zero.mp hf).symm⟩
-  have hfmem : ∀ v : Place L F, v ≠ P₂ → f ∈ v.toValuationSubring := fun v hv =>
-    sub_mem (hmem v hv) (v.algebraMap_mem' a)
-  have hfP₁ : 1 ≤ P₁.ord f := by
-    rw [← Place.evalAt_eq_zero_iff_one_le_ord P₁ hrat hf0 (hfmem P₁ h12), hfdef,
-      evalAt_sub P₁ hrat (hmem P₁ h12) (P₁.algebraMap_mem' a), Place.evalAt_algebraMap, ha, sub_self]
-  obtain ⟨Df, hDf, hdeg⟩ := HasPrincipalDivisors.exists_divisor (K := L) f hf0
-  refine ⟨f, hf0, Df, hDf, fun v hv => ?_, ?_, ?_⟩
-  · rw [hDf]; exact Place.ord_nonneg_of_mem v (hfmem v hv)
-  · rw [hDf]; omega
-  · rw [← degree_eq_sum]; exact hdeg
-
-theorem eq_of_forall_sum_ord_mul_eq_zero [IsAlgClosed L] [IsCurveOver L F] [Algebra.EssFiniteType L F]
-    (w : Place L F → ℤ) (hbdd : BddBelow (Set.range w))
-    (hsum : ∀ f : F, f ≠ 0 → ∀ Df : Divisor L F, (∀ v, Df v = v.ord f) → ∑ v ∈ Df.support, Df v * w v = 0)
-    (P P' : Place L F) : w P = w P' := by
-  have hne : (Set.range w).Nonempty := ⟨w P, P, rfl⟩
-  obtain ⟨P₂, hP₂⟩ : ∃ P₂, w P₂ = sInf (Set.range w) := Int.csInf_mem hne hbdd
-  have hmin : ∀ v, w P₂ ≤ w v := fun v => by rw [hP₂]; exact csInf_le hbdd ⟨v, rfl⟩
-  have key : ∀ P₁, w P₁ = w P₂ := by
-    intro P₁
-    by_cases h12 : P₁ = P₂
-    · rw [h12]
-    obtain ⟨f, hf0, Df, hDf, hnn, hpos, htot⟩ := exists_testDivisor P₁ P₂ h12
-    have hzero : ∑ v ∈ Df.support, Df v * (w v - w P₂) = 0 := by
-      have : ∀ v ∈ Df.support, Df v * (w v - w P₂) = Df v * w v - w P₂ * Df v := by intro v _; ring
-      rw [Finset.sum_congr rfl this, Finset.sum_sub_distrib, ← Finset.mul_sum, hsum f hf0 Df hDf, htot, mul_zero,
-        sub_self]
-    have hnonneg : ∀ v ∈ Df.support, 0 ≤ Df v * (w v - w P₂) := by
-      intro v _
-      by_cases hv : v = P₂
-      · rw [hv, sub_self, mul_zero]
-      · exact mul_nonneg (hnn v hv) (by linarith [hmin v])
-    have hP₁supp : P₁ ∈ Df.support := by rw [Finsupp.mem_support_iff]; omega
-    have ht := (Finset.sum_eq_zero_iff_of_nonneg hnonneg).mp hzero P₁ hP₁supp
-    rcases mul_eq_zero.mp ht with h | h
-    · omega
-    · omega
-  rw [key P, key P']
 
 end AlgebraicCurve.DiscRigidity
 

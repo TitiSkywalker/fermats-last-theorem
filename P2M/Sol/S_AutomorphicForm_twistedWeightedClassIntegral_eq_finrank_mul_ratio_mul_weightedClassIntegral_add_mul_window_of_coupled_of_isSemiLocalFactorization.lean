@@ -200,15 +200,6 @@ theorem scalar_mul_comm (c : Aˣ) (g : GL (Fin 2) A) :
   rw [Units.val_mul, Units.val_mul]
   exact (Matrix.scalar_commute (c : A) (fun r' => Commute.all _ _) (g : Matrix (Fin 2) (Fin 2) A)).eq
 
-theorem scalar_mul_diagUnits2 (c a b : Aˣ) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) c * diagUnits2 a b = diagUnits2 (c * a) (c * b) := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [Units.val_mul]
-  change (Matrix.scalar (Fin 2) (c : A) * ((diagUnits2 a b : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A)) i j = _
-  rw [LanglandsTunnell.CubicInduction.coe_diagUnits2, LanglandsTunnell.CubicInduction.coe_diagUnits2,
-    Matrix.scalar_apply, Matrix.diagonal_mul]
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem isRegularSemisimple_diagUnits2 (a b : Aˣ) (hab : IsUnit ((a : A) - (b : A))) :
     AutomorphicForm.IsRegularSemisimple (diagUnits2 a b) := by
   have h : Matrix.trace ((diagUnits2 a b : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) ^ 2 -
@@ -278,16 +269,6 @@ theorem normString_scalar_mul (c : (L ⊗[K] A)ˣ) (δ : GL (Fin 2) (L ⊗[K] A)
     obtain ⟨c', hc'⟩ := iterate_sigmaGL_scalar K L A σ i c
     rw [hc', scalar_mul_comm]
 
-theorem sigmaGL_toTensorGL (γ : GL (Fin 2) A) :
-    AutomorphicForm.sigmaGL K L A σ (AutomorphicForm.toTensorGL K L A γ) = AutomorphicForm.toTensorGL K L A γ := by
-  apply Units.ext
-  ext j k
-  change AutomorphicForm.sigmaTensor K L A σ
-      ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom ((γ : Matrix (Fin 2) (Fin 2) A) j k)) =
-    (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom ((γ : Matrix (Fin 2) (Fin 2) A) j k)
-  rw [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, Algebra.TensorProduct.includeRight_apply]
-  simp [AutomorphicForm.sigmaTensor]
-
 theorem isNormOf_of_normString_eq (γ : GL (Fin 2) A) (δ : GL (Fin 2) (L ⊗[K] A))
     (h : AutomorphicForm.normString K L A σ δ = AutomorphicForm.toTensorGL K L A γ) :
     AutomorphicForm.IsNormOf K L A σ γ δ :=
@@ -350,22 +331,12 @@ theorem mem_centralizer_diagUnits2_iff (x y : Aˣ) (hxy : IsUnit ((x : A) - (y :
     fin_cases i <;> fin_cases j <;>
       simp [diagUnits2, Matrix.mul_apply, Fin.sum_univ_two, h01, h10, mul_comm]
 
-theorem diagUnits2_apply_01 (a b : Aˣ) : ((diagUnits2 a b : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 0 1 = 0 := by simp
-theorem diagUnits2_apply_10 (a b : Aˣ) : ((diagUnits2 a b : GL (Fin 2) A) : Matrix (Fin 2) (Fin 2) A) 1 0 = 0 := by simp
-
 end diag
 
 section lifts
 variable (K L : Type) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
   (σ : L ≃ₐ[K] L) (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
   (A : Type) [CommRing A] [Algebra K A]
-
-omit [FiniteDimensional K L] [IsGalois K L] in
-theorem toTensorGL_diagUnits2 (a b : Aˣ) :
-    AutomorphicForm.toTensorGL K L A (diagUnits2 a b) =
-      diagUnits2 (Units.map ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom : A →* L ⊗[K] A) a)
-        (Units.map ((Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A).toRingHom : A →* L ⊗[K] A) b) :=
-  map_diagUnits2 _ a b
 
 include hgen in
 

@@ -67,17 +67,9 @@ theorem B_eq {x y : Pic0 K F} (hx : n • x = 0) (hy : n • y = 0) :
     B e w x y = e.pair (tor x hx) (w • tor y hy) := by
   simp only [B, dif_pos (And.intro hx hy)]
 
-theorem B_coe (X Y : Pic0.torsion K F n) :
-    B e w X Y = e.pair X (w • Y) := by
-  rw [B_eq e w (nsmul_coe_eq_zero X) (nsmul_coe_eq_zero Y), tor_coe, tor_coe]
-
 omit [NeZero n] [HasPrincipalDivisors K F] in
 theorem add_tors {x x' : Pic0 K F} (hx : n • x = 0) (hx' : n • x' = 0) : n • (x + x') = 0 := by
   rw [nsmul_add, hx, hx', add_zero]
-
-omit [NeZero n] [HasPrincipalDivisors K F] in
-theorem neg_tors {x : Pic0 K F} (hx : n • x = 0) : n • (-x) = 0 := by
-  rw [neg_nsmul, hx, neg_zero]
 
 theorem B_add_left {x x' y : Pic0 K F} (hx : n • x = 0) (hx' : n • x' = 0) (hy : n • y = 0) :
     B e w (x + x') y = B e w x y * B e w x' y := by
@@ -88,10 +80,6 @@ theorem B_add_right {x y y' : Pic0 K F} (hx : n • x = 0) (hy : n • y = 0) (h
     B e w x (y + y') = B e w x y * B e w x y' := by
   rw [B_eq e w hx (add_tors hy hy'), B_eq e w hx hy, B_eq e w hx hy', ← e.pair_add_right, ← smul_add]
   rfl
-
-theorem B_zero_left {y : Pic0 K F} (hy : n • y = 0) : B e w 0 y = 1 := by
-  rw [B_eq e w (nsmul_zero n) hy]
-  exact e.pair_zero_left _
 
 theorem toHom_eq_zero_of_forall {x : Pic0 K F} (hx : n • x = 0)
     (h : ∀ y : Pic0 K F, n • y = 0 → B e w x y = 1) : e.toHom (tor x hx) = 0 := by
@@ -374,11 +362,6 @@ theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
   simp [intSeriesC]
 
-omit [NeZero M] in
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
-  simp [intSeriesC]
-
 include hT
 
 omit [NeZero M] in
@@ -411,15 +394,6 @@ theorem add_mem_ratios {a b : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ 
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul,
       div_add_div _ _ hg₁0 hg₂0]
-
-omit [NeZero M] in
-theorem neg_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) :
-    -a ∈ intFormRatiosC ℚ Γ := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos (one_mem_strictPeriods_of_T_mem hT) f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 omit hT [NeZero M] in
 theorem inv_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) :

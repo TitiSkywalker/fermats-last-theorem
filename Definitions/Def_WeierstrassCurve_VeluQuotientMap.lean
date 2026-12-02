@@ -15,31 +15,6 @@ structure IsOddVeluSet (S : Finset (R × R)) : Prop where
 
   x_injOn : ∀ P ∈ S, ∀ P' ∈ S, P.1 = P'.1 → P = P'
 
-lemma IsOddVeluSet.isVeluSet {S : Finset (R × R)} (h : W.IsOddVeluSet S) : W.IsVeluSet S :=
-  ⟨h.equation⟩
-
-lemma isOddVeluSet_empty : W.IsOddVeluSet ∅ where
-  equation := by simp
-  gy_ne_zero := by simp
-  x_injOn := by simp
-
-lemma isOddVeluSet_singleton {x y : R} (h : W.toAffine.Equation x y)
-    (h2 : W.veluGy x y ≠ 0) : W.IsOddVeluSet {(x, y)} where
-  equation := by simpa using h
-  gy_ne_zero := by simpa using h2
-  x_injOn := by simp
-
-lemma veluQuotient_singleton_negY (x y : R) :
-    W.veluQuotient {(x, W.toAffine.negY x y)} = W.veluQuotient {(x, y)} := by
-  have ht : W.veluTSum {(x, W.toAffine.negY x y)} = W.veluTSum {(x, y)} := by
-    simp only [veluTSum, Finset.sum_singleton]
-    exact W.veluT_negY x y
-  have hw : W.veluWSum {(x, W.toAffine.negY x y)} = W.veluWSum {(x, y)} := by
-    simp only [veluWSum, Finset.sum_singleton]
-    exact W.veluW_negY x y
-  ext <;> simp only [veluQuotient_a₁, veluQuotient_a₂, veluQuotient_a₃, veluQuotient_a₄,
-    veluQuotient_a₆, ht, hw]
-
 section QuotientMap
 
 variable {F : Type*} [Field F] (W : WeierstrassCurve F)

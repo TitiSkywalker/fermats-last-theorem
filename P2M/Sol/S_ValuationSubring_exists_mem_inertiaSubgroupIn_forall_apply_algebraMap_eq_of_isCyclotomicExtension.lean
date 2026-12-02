@@ -29,23 +29,11 @@ theorem ne_top_of_mem_nonunits (A : ValuationSubring K) {x : K} (hx : x ∈ A.no
   · exact hx0 hx
   · apply hx; rw [h]; trivial
 
-theorem mem_nonunits_of_mem_of_not_isUnit (A : ValuationSubring K) {x : K} (hx : x ∈ A) (h : ¬ IsUnit (⟨x, hx⟩ : A)) :
-    x ∈ A.nonunits :=
-  ValuationSubring.coe_mem_nonunits_iff.mpr h
-
 theorem nonunits_mul_mem (A : ValuationSubring K) {x y : K} (hx : x ∈ A.nonunits) (hy : y ∈ A) : x * y ∈ A.nonunits := by
   have hxA : x ∈ A := A.nonunits_le hx
   have h1 : (⟨x, hxA⟩ : A) ∈ IsLocalRing.maximalIdeal A := ValuationSubring.coe_mem_nonunits_iff.mp hx
   have h2 := Ideal.mul_mem_right (⟨y, hy⟩ : A) _ h1
   exact ValuationSubring.coe_mem_nonunits_iff.mpr h2
-
-theorem not_mem_nonunits_of_inv_mem (A : ValuationSubring K) {x : K} (hx0 : x ≠ 0) (hxi : x⁻¹ ∈ A) : x ∉ A.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff_or, not_or, not_not]
-  exact ⟨hx0, hxi⟩
-
-theorem valuation_eq_one_of_mem_of_not_mem_nonunits (A : ValuationSubring K) {x : K} (hx : x ∈ A) (hxn : x ∉ A.nonunits) :
-    A.valuation x = 1 :=
-  le_antisymm ((A.valuation_le_one_iff x).mpr hx) (not_lt.mp (fun h => hxn (A.mem_nonunits_iff.mpr h)))
 
 end Transport
 end KummerUnram

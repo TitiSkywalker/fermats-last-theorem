@@ -39,16 +39,8 @@ noncomputable def cornerRung :
       ↥(cornerSubmodule (M := V) (S.e i₀)) ↥(cornerSubmodule (M := V') (S'.e i₀')) P P' :=
   RungAssembly.rungDatumOfLegs L c res
 
-theorem cornerRung_res : (cornerRung S S' i₀ i₀' P P' L c res).res = res := rfl
-
 theorem cornerRung_i :
     (cornerRung S S' i₀ i₀' P P' L c res).i = RungAssembly.iComb L c := rfl
-
-theorem cornerRung_j :
-    (cornerRung S S' i₀ i₀' P P' L c res).j = RungAssembly.jComb L c := rfl
-
-theorem cornerRung_delta :
-    (cornerRung S S' i₀ i₀' P P' L c res).Δ = RungAssembly.deltaComb L c := rfl
 
 end CornerRung
 

@@ -140,9 +140,6 @@ theorem q_mem_integers : ((q : ℕ) : 𝕂) ∈ 𝓞v := natCast_mem_integers (�
 theorem valued_le_one_of_mem {x : 𝕂} (hx : x ∈ 𝓞v) : Valued.v x ≤ 1 :=
   (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ (𝔳)).1 hx
 
-theorem mem_integers_of_valued_le_one {x : 𝕂} (hx : Valued.v x ≤ 1) : x ∈ 𝓞v :=
-  (HeightOneSpectrum.mem_adicCompletionIntegers (𝓞 ℚ) ℚ (𝔳)).2 hx
-
 theorem inv_q_notMem_integers : ((q : ℕ) : 𝕂)⁻¹ ∉ 𝓞v := by
   intro h
   have := valued_le_one_of_mem q hq h
@@ -197,10 +194,6 @@ theorem tmul_mem_localBox {z : D} (hz : z ∈ Λ) {c : 𝕂} (hc : c ∈ 𝓞v) 
     z ⊗ₜ[ℚ] c ∈ Submodule.localBox Λ v :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
 
-theorem tmul_one_mem_localBox {z : D} (hz : z ∈ Λ) :
-    z ⊗ₜ[ℚ] (1 : 𝕂) ∈ Submodule.localBox Λ v :=
-  tmul_mem_localBox Λ v hz (one_mem _)
-
 theorem localBox_mono {Λ Λ' : Submodule ℤ D} (h : Λ ≤ Λ') :
     Submodule.localBox Λ v ≤ Submodule.localBox Λ' v :=
   AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, hx⟩ => ⟨z, h hz, c, hc, hx⟩
@@ -249,48 +242,9 @@ theorem ratCast_smul_eq_one_tmul_mul (r : ℚ) (x : D ⊗[ℚ] 𝕂) :
   | add x y hx hy => rw [smul_add, mul_add, hx, hy]
 
 omit Λ in
-
-theorem one_tmul_comm (c : 𝕂) (x : D ⊗[ℚ] 𝕂) : ((1 : D) ⊗ₜ[ℚ] c) * x = x * ((1 : D) ⊗ₜ[ℚ] c) := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [mul_zero, zero_mul]
-  | tmul z d => rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, mul_comm]
-  | add x y hx hy => rw [mul_add, add_mul, hx, hy]
-
-omit Λ in
 theorem one_tmul_mul_one_tmul (c d : 𝕂) :
     ((1 : D) ⊗ₜ[ℚ] c) * ((1 : D) ⊗ₜ[ℚ] d) = (1 : D) ⊗ₜ[ℚ] (c * d) := by
   rw [Algebra.TensorProduct.tmul_mul_tmul, one_mul]
-
-omit Λ v in
-theorem one_tmul_one_eq (w : HeightOneSpectrum (𝓞 ℚ)) :
-    ((1 : D) ⊗ₜ[ℚ] (1 : w.adicCompletion ℚ)) = (1 : D ⊗[ℚ] w.adicCompletion ℚ) := rfl
-
-abbrev unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ :=
-  Units.map (Submodule.finiteAdeleEvalAt D w).toRingHom.toMonoidHom g
-
-omit Λ in
-theorem coe_unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) :
-    ((unitAt w g : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ) : D ⊗[ℚ] w.adicCompletion ℚ) =
-      Submodule.finiteAdeleEvalAt D w (g : D ⊗[ℚ] 𝔸f) := rfl
-
-omit Λ in
-theorem unitAt_mul (w : HeightOneSpectrum (𝓞 ℚ)) (g h : (D ⊗[ℚ] 𝔸f)ˣ) : unitAt w (g * h) = unitAt w g * unitAt w h :=
-  map_mul _ _ _
-
-omit Λ in
-theorem unitAt_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) : unitAt w g⁻¹ = (unitAt w g)⁻¹ :=
-  map_inv _ _
-
-omit Λ in
-theorem coe_inv_unitAt (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) :
-    ((unitAt w g)⁻¹ : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ) =
-      Submodule.finiteAdeleEvalAt D w ((g⁻¹ : (D ⊗[ℚ] 𝔸f)ˣ) : D ⊗[ℚ] 𝔸f) := by
-  rw [← map_inv]; rfl
-
-omit Λ in
-theorem ev_inv (w : HeightOneSpectrum (𝓞 ℚ)) (g : (D ⊗[ℚ] 𝔸f)ˣ) :
-    Submodule.finiteAdeleEvalAt D w ((g⁻¹ : (D ⊗[ℚ] 𝔸f)ˣ) : D ⊗[ℚ] 𝔸f) =
-      ((unitAt w g)⁻¹ : (D ⊗[ℚ] w.adicCompletion ℚ)ˣ) := (coe_inv_unitAt w g).symm
 
 omit Λ in
 theorem ev_smul (w : HeightOneSpectrum (𝓞 ℚ)) (r : ℚ) (x : D ⊗[ℚ] 𝔸f) :
@@ -435,12 +389,6 @@ theorem conj_mem_intMat_iff {P Pi Y : M₂} (hP : P ∈ intMat q hq) (hPi : Pi �
   have e : P * (Pi * Y * P) * Pi = (P * Pi) * Y * (P * Pi) := by noncomm_ring
   rwa [e, h1, one_mul, mul_one] at this
 
-theorem mul_mem_intMat_iff_left {P Pi Y : M₂} (hP : P ∈ intMat q hq) (hPi : Pi ∈ intMat q hq)
-    (h2 : Pi * P = 1) : P * Y ∈ intMat q hq ↔ Y ∈ intMat q hq := by
-  refine ⟨fun h => ?_, fun hY => (intMat q hq).mul_mem hP hY⟩
-  have := (intMat q hq).mul_mem hPi h
-  rwa [← mul_assoc, h2, one_mul] at this
-
 def tM : M₂ := !![1, 0; 0, ϖ]
 
 def tMi : M₂ := !![1, 0; 0, ϖ⁻¹]
@@ -457,12 +405,6 @@ theorem tM_mul_tMi : tM q hq * tMi q hq = 1 := by
 theorem tMi_mul_tM : tMi q hq * tM q hq = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [tM, tMi, Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ (q_ne_zero' q hq)]
-
-theorem tM_mem : tM q hq ∈ intMat q hq := by
-  rw [tM, of_mem_intMat_iff]
-  exact ⟨one_mem _, zero_mem _, zero_mem _, q_mem_integers q hq⟩
-
-theorem det_tM : (tM q hq).det = ϖ := by simp [tM, Matrix.det_fin_two_of]
 
 theorem tMi_mul (Y : M₂) : tMi q hq * Y = !![Y 0 0, Y 0 1; ϖ⁻¹ * Y 1 0, ϖ⁻¹ * Y 1 1] := by
   ext i j : 1; fin_cases i <;> fin_cases j <;> simp [tMi, Matrix.mul_apply, Fin.sum_univ_two]
@@ -639,62 +581,6 @@ end LocalMatrix
 section RingLemmas
 
 variable {T : Type*} [Ring T] (L : AddSubgroup T) (hmul : ∀ x y, x ∈ L → y ∈ L → x * y ∈ L)
-
-include hmul in
-
-theorem latB_local_at (A Ai B Bi c ci : T) (hA : A * Ai = 1) (hB : B * Bi = 1)
-    (hc : c * ci = 1) (hcic : ∀ x, ci * x = x * ci)
-    (hL3 : ci * (B * A) ∈ L) (hL4 : c * (Ai * Bi) ∈ L) (hL0 : c * Ai ∈ L) (Y : T) :
-    Ai * Bi * Y ∈ L ↔ (Ai * Y ∈ L ∧ ci * Y ∈ L) := by
-  constructor
-  · intro h
-    have h2 : ci * Y ∈ L := by
-      have := hmul _ _ hL3 h
-      have e : ci * (B * A) * (Ai * Bi * Y) = ci * Y := by
-        calc _ = ci * (B * (A * Ai) * Bi) * Y := by noncomm_ring
-          _ = ci * Y := by rw [hA, mul_one, hB, mul_one]
-      rwa [e] at this
-    refine ⟨?_, h2⟩
-    have := hmul _ _ hL0 h2
-    have e : c * Ai * (ci * Y) = Ai * Y := by
-      calc _ = c * (Ai * ci) * Y := by noncomm_ring
-        _ = c * (ci * Ai) * Y := by rw [hcic]
-        _ = (c * ci) * Ai * Y := by noncomm_ring
-        _ = Ai * Y := by rw [hc, one_mul]
-    rwa [e] at this
-  · rintro ⟨-, h2⟩
-    have := hmul _ _ hL4 h2
-    have e : c * (Ai * Bi) * (ci * Y) = Ai * Bi * Y := by
-      calc _ = c * (Ai * Bi * ci) * Y := by noncomm_ring
-        _ = c * (ci * (Ai * Bi)) * Y := by rw [hcic]
-        _ = (c * ci) * (Ai * Bi) * Y := by noncomm_ring
-        _ = _ := by rw [hc, one_mul]
-    rwa [e] at this
-
-include hmul in
-
-theorem latB_local_away (A Ai B Bi ci : T) (hA : A * Ai = 1) (hB : B * Bi = 1)
-    (hci : ∀ y ∈ L, ci * y ∈ L)
-    (hAL : A ∈ L) (hC : Ai * B * A ∈ L) (hC' : Ai * Bi * A ∈ L) (Y : T) :
-    Ai * Bi * Y ∈ L ↔ (Ai * Y ∈ L ∧ ci * Y ∈ L) := by
-  constructor
-  · intro h
-    have h1 : Ai * Y ∈ L := by
-      have := hmul _ _ hC h
-      have e : Ai * B * A * (Ai * Bi * Y) = Ai * Y := by
-        calc _ = Ai * (B * (A * Ai) * Bi) * Y := by noncomm_ring
-          _ = Ai * Y := by rw [hA, mul_one, hB, mul_one]
-      rwa [e] at this
-    refine ⟨h1, ?_⟩
-    have := hmul _ _ hAL h1
-    rw [← mul_assoc, hA, one_mul] at this
-    exact hci Y this
-  · rintro ⟨h1, -⟩
-    have := hmul _ _ hC' h1
-    have e : Ai * Bi * A * (Ai * Y) = Ai * Bi * Y := by
-      calc _ = Ai * Bi * (A * Ai) * Y := by noncomm_ring
-        _ = _ := by rw [hA, mul_one]
-    rwa [e] at this
 
 end RingLemmas
 

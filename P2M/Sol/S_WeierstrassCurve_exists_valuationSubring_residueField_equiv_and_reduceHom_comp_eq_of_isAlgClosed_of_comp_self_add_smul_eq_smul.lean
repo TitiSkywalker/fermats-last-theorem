@@ -184,10 +184,6 @@ theorem vcFun_add (γ : VariableChange K) (W : Affine K) (P Q : (γ • W).toAff
 
 variable {γ : VariableChange K} {W V : WeierstrassCurve K}
 
-theorem equivOfVariableChangeEq_zero (h : γ • W = V) :
-    Affine.Point.equivOfVariableChangeEq h 0 = 0 := by
-  subst h; rfl
-
 theorem equivOfVariableChangeEq_some (h : γ • W = V) {x y : K} (hxy : V.toAffine.Nonsingular x y) :
     Affine.Point.equivOfVariableChangeEq h (.some x y hxy) =
       .some (Affine.vcX γ x) (Affine.vcY γ x y)
@@ -205,9 +201,6 @@ noncomputable def vcAddEquiv (h : γ • W = V) : V.toAffine.Point ≃+ W.toAffi
 
 theorem vcAddEquiv_apply (h : γ • W = V) (P : V.toAffine.Point) :
     vcAddEquiv h P = Affine.Point.equivOfVariableChangeEq h P := rfl
-
-theorem vcAddEquiv_symm_apply (h : γ • W = V) (P : W.toAffine.Point) :
-    (vcAddEquiv h).symm P = (Affine.Point.equivOfVariableChangeEq h).symm P := rfl
 
 theorem vcAddEquiv_symm_some (h : γ • W = V) {x y : K} (hxy : W.toAffine.Nonsingular x y) :
     ∃ h', (vcAddEquiv h).symm (.some x y hxy) =
@@ -287,10 +280,6 @@ theorem conj_charPoly (e : A ≃+ B) {β : A →+ A} {s m : ℤ}
 theorem mem_ker_conj_iff (e : A ≃+ B) (β : A →+ A) (b : B) :
     b ∈ (conj e β).ker ↔ e.symm b ∈ β.ker := by
   rw [AddMonoidHom.mem_ker, AddMonoidHom.mem_ker, conj_apply, map_eq_zero_iff _ e.injective]
-
-theorem conj_trans (e : A ≃+ B) {C' : Type*} [AddCommGroup C'] (f : B ≃+ C') (β : A →+ A) :
-    conj (e.trans f) β = conj f (conj e β) := by
-  ext c; rfl
 
 end Conj
 
@@ -576,38 +565,6 @@ theorem exists_zsmul_ne_zero {M : ℤ} (hM : M ≠ 0) : ∃ P : W.toAffine.Point
   have hMP' : M • P = 0 := hMP
   calc P = (a * ℓ + b * M) • P := by rw [hab, one_zsmul]
     _ = 0 := by rw [add_zsmul, mul_zsmul, mul_zsmul, hPℓ, hMP', zsmul_zero, zsmul_zero, add_zero]
-
-theorem exists_zsmul_eq {M : ℤ} (hM : M ≠ 0) (P : W.toAffine.Point) :
-    ∃ P' : W.toAffine.Point, M • P' = P := by
-  have hmem : (M • AddMonoidHom.id _ : (W.baseChange k).toAffine.Point →+ _) ∈ rationalHomSet k W W :=
-    zsmul_id_mem_rationalHomSet W M
-  have hne : (M • AddMonoidHom.id _ : (W.baseChange k).toAffine.Point →+ _) ≠ 0 := by
-    intro h0
-    obtain ⟨R, hR⟩ := exists_zsmul_ne_zero W hM
-    exact hR (by first | simpa using DFunLike.congr_fun h0 R | (have h := DFunLike.congr_fun h0 R; simp only [AddMonoidHom.smul_apply, AddMonoidHom.id_apply, AddMonoidHom.zero_apply] at h; exact h) | exact DFunLike.congr_fun h0 R)
-  obtain ⟨P', hP'⟩ := WeierstrassCurve.surjective_of_mem_rationalHomSet k hmem hne P
-  exact ⟨P', by first | simpa using hP' | exact hP'⟩
-
-theorem eq_zero_of_zsmul_apply_eq_zero {G : Type*} [AddCommGroup G] {M : ℤ} (hM : M ≠ 0)
-    (δ : W.toAffine.Point →+ G) (h : ∀ P, M • δ P = 0) : δ = 0 := by
-  ext P
-  obtain ⟨P', rfl⟩ := exists_zsmul_eq W hM P
-  rw [map_zsmul, h P', AddMonoidHom.zero_apply]
-
-theorem charPoly_apply {G : Type*} [AddCommGroup G] {β : G →+ G} {s m : ℤ}
-    (h : β.comp β + m • AddMonoidHom.id _ = s • β) (P : G) : β (β P) + m • P = s • β P := by
-  have := DFunLike.congr_fun h P
-  simpa using this
-
-theorem comp_conj_apply {G : Type*} [AddCommGroup G] {β : G →+ G} {s m : ℤ}
-    (hchar : β.comp β + m • AddMonoidHom.id _ = s • β) (P : G) :
-    β ((s • AddMonoidHom.id G - β) P) = m • P := by
-  have e1 := charPoly_apply hchar P
-  have e3 : β (β P) = s • β P - m • P := eq_sub_of_add_eq e1
-  have e4 : (s • AddMonoidHom.id G - β) P = s • P - β P := by
-    simp only [AddMonoidHom.sub_apply, AddMonoidHom.smul_apply, AddMonoidHom.id_apply]
-  rw [e4, map_sub, map_zsmul, e3]
-  module
 
 end NonTorsion
 

@@ -11,97 +11,12 @@ p2m_open "GaloisRepAdic"
 
 variable {A B : Type} [CommRing A] [IsLocalRing A] [CommRing B] [IsLocalRing B]
 
-theorem Equiv.conj_eq {ρ₁ ρ₂ : GaloisRepAdic A} (e : Equiv ρ₁ ρ₂)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ρ₂.ρ σ = (e.toLinearEquiv : ρ₁.V →ₗ[A] ρ₂.V) ∘ₗ ρ₁.ρ σ ∘ₗ
-      (e.toLinearEquiv.symm : ρ₂.V →ₗ[A] ρ₁.V) := by
-  refine LinearMap.ext fun y => ?_
-  rw [LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_coe, LinearEquiv.coe_coe,
-    e.map_apply, LinearEquiv.apply_symm_apply]
-
-theorem Equiv.eq_conj {ρ₁ ρ₂ : GaloisRepAdic A} (e : Equiv ρ₁ ρ₂)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ρ₂.ρ σ = e.toLinearEquiv.conj (ρ₁.ρ σ) := by
-  refine LinearMap.ext fun y => ?_
-  rw [LinearEquiv.conj_apply_apply, e.map_apply, LinearEquiv.apply_symm_apply]
-
-theorem Equiv.det_apply_eq {ρ₁ ρ₂ : GaloisRepAdic A} (e : Equiv ρ₁ ρ₂)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    LinearMap.det (ρ₂.ρ σ) = LinearMap.det (ρ₁.ρ σ) := by
-  rw [Equiv.conj_eq e σ, LinearMap.det_conj]
-
-theorem Equiv.charpoly_apply_eq {ρ₁ ρ₂ : GaloisRepAdic A} (e : Equiv ρ₁ ρ₂)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    (ρ₂.ρ σ).charpoly = (ρ₁.ρ σ).charpoly := by
-  rw [Equiv.eq_conj e σ, LinearEquiv.charpoly_conj]
-
-theorem detIsCyclotomic_of_isEquiv {ρ₁ ρ₂ : GaloisRepAdic A} (e : ρ₁.IsEquiv ρ₂) {p : ℕ}
-    (h : ρ₁.DetIsCyclotomic p) : ρ₂.DetIsCyclotomic p := by
-  obtain ⟨e⟩ := e
-  refine ⟨h.1, fun n σ a hσ => ?_⟩
-  rw [Equiv.det_apply_eq e σ]
-  exact h.2 n σ a hσ
-
-theorem isOrdinaryAt_of_isEquiv {ρ₁ ρ₂ : GaloisRepAdic A} (e : ρ₁.IsEquiv ρ₂) {p : ℕ}
-    (h : ρ₁.IsOrdinaryAt p) : ρ₂.IsOrdinaryAt p := by
-  obtain ⟨e⟩ := e
-  intro P hP
-  obtain ⟨L, ⟨b, hL⟩, hstab, hinert⟩ := h P hP
-  refine ⟨L.map (e.toLinearEquiv : ρ₁.V →ₗ[A] ρ₂.V), ⟨b.map e.toLinearEquiv, ?_⟩, ?_, ?_⟩
-  · rw [hL, Submodule.map_span, Set.image_singleton, Module.Basis.map_apply,
-      LinearEquiv.coe_coe]
-  · intro σ hσ w hw
-    obtain ⟨v, hv, rfl⟩ := Submodule.mem_map.mp hw
-    rw [LinearEquiv.coe_coe, ← e.map_apply]
-    exact Submodule.mem_map_of_mem (hstab σ hσ v hv)
-  · intro σ hσ w
-    obtain ⟨v, rfl⟩ := e.toLinearEquiv.surjective w
-    rw [← e.map_apply, ← map_sub]
-    exact Submodule.mem_map_of_mem (hinert σ hσ v)
-
-theorem isUnramifiedAt_of_isEquiv {ρ₁ ρ₂ : GaloisRepAdic A} (e : ρ₁.IsEquiv ρ₂) {q : ℕ}
-    (h : ρ₁.IsUnramifiedAt q) : ρ₂.IsUnramifiedAt q := by
-  obtain ⟨e⟩ := e
-  intro P hP σ hσ
-  refine LinearMap.ext fun w => ?_
-  obtain ⟨v, rfl⟩ := e.toLinearEquiv.surjective w
-  rw [← e.map_apply, h P hP σ hσ, Module.End.one_apply, Module.End.one_apply]
-
-theorem ordinaryCondition_of_isEquiv (𝒪 : Type) [CommRing 𝒪] [Algebra 𝒪 A]
-    {ρ₁ ρ₂ : GaloisRepAdic A} (e : ρ₁.IsEquiv ρ₂) {p : ℕ} {S : Finset ℕ}
-    (h : GaloisRep.ordinaryCondition 𝒪 p S ρ₁) : GaloisRep.ordinaryCondition 𝒪 p S ρ₂ := by
-  obtain ⟨h₁, h₂, h₃⟩ := h
-  exact ⟨detIsCyclotomic_of_isEquiv e h₁, isOrdinaryAt_of_isEquiv e h₂,
-    fun q hq hqS => isUnramifiedAt_of_isEquiv e (h₃ q hq hqS)⟩
-
-theorem isUnipotentOnInertiaAt_of_isEquiv {ρ₁ ρ₂ : GaloisRepAdic A} (e : ρ₁.IsEquiv ρ₂) {q : ℕ}
-    (h : ρ₁.IsUnipotentOnInertiaAt q) : ρ₂.IsUnipotentOnInertiaAt q := by
-  obtain ⟨e⟩ := e
-  intro P hP σ hσ
-  rw [Equiv.charpoly_apply_eq e σ]
-  exact h P hP σ hσ
-
-theorem minimalOrdinaryCondition_of_isEquiv (𝒪 : Type) [CommRing 𝒪] [Algebra 𝒪 A]
-    {ρ₁ ρ₂ : GaloisRepAdic A} (e : ρ₁.IsEquiv ρ₂) {p : ℕ} {S : Finset ℕ}
-    (h : GaloisRep.minimalOrdinaryCondition 𝒪 p S ρ₁) :
-    GaloisRep.minimalOrdinaryCondition 𝒪 p S ρ₂ := by
-  obtain ⟨h₁, h₂⟩ := h
-  exact ⟨ordinaryCondition_of_isEquiv 𝒪 e h₁,
-    fun q hq hprime hqp => isUnipotentOnInertiaAt_of_isEquiv e (h₂ q hq hprime hqp)⟩
-
 theorem det_apply_baseChangeAlong (φ : A →+* B) (hφ : IsLocalHom φ) (ρ : GaloisRepAdic A)
     (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
     LinearMap.det ((ρ.baseChangeAlong φ hφ).ρ σ) = φ (LinearMap.det (ρ.ρ σ)) := by
   letI : Algebra A B := φ.toAlgebra
   show LinearMap.det ((ρ.ρ σ).baseChange B) = algebraMap A B (LinearMap.det (ρ.ρ σ))
   exact LinearMap.det_baseChange (ρ.ρ σ)
-
-theorem charpoly_apply_baseChangeAlong (φ : A →+* B) (hφ : IsLocalHom φ) (ρ : GaloisRepAdic A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ((ρ.baseChangeAlong φ hφ).ρ σ).charpoly = (ρ.ρ σ).charpoly.map φ := by
-  letI : Algebra A B := φ.toAlgebra
-  show ((ρ.ρ σ).baseChange B).charpoly = (ρ.ρ σ).charpoly.map (algebraMap A B)
-  exact LinearMap.charpoly_baseChange (ρ.ρ σ) B
 
 theorem detIsCyclotomic_baseChangeAlong (φ : A →+* B) (hφ : IsLocalHom φ) (ρ : GaloisRepAdic A)
     {p : ℕ} (h : ρ.DetIsCyclotomic p) : (ρ.baseChangeAlong φ hφ).DetIsCyclotomic p := by
@@ -163,21 +78,6 @@ theorem ordinaryCondition_baseChangeAlong (𝒪 : Type) [CommRing 𝒪] [Algebra
   obtain ⟨h₁, h₂, h₃⟩ := h
   exact ⟨detIsCyclotomic_baseChangeAlong φ hφ ρ h₁, isOrdinaryAt_baseChangeAlong φ hφ ρ h₂,
     fun q hq hqS => isUnramifiedAt_baseChangeAlong φ hφ ρ (h₃ q hq hqS)⟩
-
-theorem isUnipotentOnInertiaAt_baseChangeAlong (φ : A →+* B) (hφ : IsLocalHom φ)
-    (ρ : GaloisRepAdic A) {q : ℕ} (h : ρ.IsUnipotentOnInertiaAt q) :
-    (ρ.baseChangeAlong φ hφ).IsUnipotentOnInertiaAt q := by
-  intro P hP σ hσ
-  rw [charpoly_apply_baseChangeAlong, h P hP σ hσ, Polynomial.map_pow, Polynomial.map_sub,
-    Polynomial.map_X, Polynomial.map_one]
-
-theorem minimalOrdinaryCondition_baseChangeAlong (𝒪 : Type) [CommRing 𝒪] [Algebra 𝒪 A]
-    [Algebra 𝒪 B] (φ : A →+* B) (hφ : IsLocalHom φ) (ρ : GaloisRepAdic A) {p : ℕ}
-    {S : Finset ℕ} (h : GaloisRep.minimalOrdinaryCondition 𝒪 p S ρ) :
-    GaloisRep.minimalOrdinaryCondition 𝒪 p S (ρ.baseChangeAlong φ hφ) := by
-  obtain ⟨h₁, h₂⟩ := h
-  exact ⟨ordinaryCondition_baseChangeAlong 𝒪 φ hφ ρ h₁,
-    fun q hq hprime hqp => isUnipotentOnInertiaAt_baseChangeAlong φ hφ ρ (h₂ q hq hprime hqp)⟩
 
 end GaloisRepAdic.LCSol
 

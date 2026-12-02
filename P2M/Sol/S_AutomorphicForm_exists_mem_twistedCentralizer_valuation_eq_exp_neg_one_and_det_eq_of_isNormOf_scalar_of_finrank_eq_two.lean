@@ -232,7 +232,6 @@ theorem det_XM (p q : E K L v) :
   rw [Matrix.det_fin_two]
   simp [XM]
 
-theorem sigmaE_cE : σE K L σ v (cE K L v c) = cE K L v c := sigmaE_incl K L σ v _
 theorem sigmaE_cEi : σE K L σ v (cEi K L v c) = cEi K L v c := sigmaE_incl K L σ v _
 
 include h2 in

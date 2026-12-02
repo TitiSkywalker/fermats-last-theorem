@@ -109,72 +109,6 @@ theorem exists_inf_witness (z : XMid R F j) (b : chartAlgFin R F j) :
         coe_jInvChartInf]
     rw [hprod, Ideal.unit_mul_mem_iff_mem _ hu]
 
-theorem jChartFin_mem_of_not_mem_range (y : XFin R F j)
-    (hx : (ιFin R F j).base y ∉ Set.range (ιInf R F j).base) :
-    jChartFin R F j ∈ y.asIdeal := by
-  by_contra hj
-  letI : Algebra (chartAlgFin R F j) (chartAlgMid R F j) := (inclFin R F j).toRingHom.toAlgebra
-  haveI : IsLocalization.Away (jChartFin R F j) (chartAlgMid R F j) :=
-    isLocalization_away_inclFin R F j
-  have hdisj : Disjoint (↑(Submonoid.powers (jChartFin R F j)) : Set (chartAlgFin R F j))
-      (↑y.asIdeal : Set (chartAlgFin R F j)) := by
-    rw [Set.disjoint_left]
-    rintro _ ⟨n, rfl⟩ hn
-    exact hj (y.isPrime.mem_of_pow_mem n hn)
-  have hmem : y ∈ Set.range (PrimeSpectrum.comap
-      (algebraMap (chartAlgFin R F j) (chartAlgMid R F j))) := by
-    rw [PrimeSpectrum.localization_comap_range (chartAlgMid R F j)
-      (Submonoid.powers (jChartFin R F j))]
-    exact hdisj
-  obtain ⟨z, hz⟩ := hmem
-  apply hx
-  have hglue : (ιFin R F j).base ((fFin R F j).base z) = (ιInf R F j).base ((fInf R F j).base z) :=
-    congrArg (fun f => f.base z) (glue_condition R F j)
-  refine ⟨(fInf R F j).base z, ?_⟩
-  rw [← hglue]
-  show (ιFin R F j).base (PrimeSpectrum.comap (inclFin R F j).toRingHom z) = _
-  rw [← hz]
-  rfl
-
-theorem exists_fin_witness (z : XMid R F j) (b : chartAlgInf R F j) :
-    ∃ (n : ℕ) (g : chartAlgFin R F j),
-      (b : F) * ((jChartFin R F j ^ n : chartAlgFin R F j) : F) = (g : F) ∧
-      jChartFin R F j ^ n ∉ Ideal.comap (inclFin R F j).toRingHom z.asIdeal ∧
-      (b ∈ Ideal.comap (inclInf R F j).toRingHom z.asIdeal ↔
-        g ∈ Ideal.comap (inclFin R F j).toRingHom z.asIdeal) := by
-  have hj0 : j ≠ 0 := Fact.out
-  have hb : (b : F) ∈ chartAlg R F (insert j⁻¹ {j}) :=
-    chartAlg_mono R F (Set.singleton_subset_iff.2 (Set.mem_insert j⁻¹ _)) b.2
-  obtain ⟨n, hn⟩ := exists_pow_mul_mem_chartAlg (Set.mem_singleton j) hj0 hb
-  have hu : IsUnit (inclFin R F j (jChartFin R F j) ^ n) := (isUnit_inclFin_jChartFin R F j).pow n
-  have e1 : ∀ x, (inclInf R F j).toRingHom x = inclInf R F j x := fun _ => rfl
-  have e2 : ∀ x, (inclFin R F j).toRingHom x = inclFin R F j x := fun _ => rfl
-  refine ⟨n, ⟨j ^ n * b, hn⟩, ?_, ?_, ?_⟩
-  · rw [Subalgebra.coe_pow, coe_jChartFin]
-    ring
-  · intro hmem
-    rw [Ideal.mem_comap, e2, map_pow] at hmem
-    exact z.isPrime.ne_top (Ideal.eq_top_of_isUnit_mem _ hmem hu)
-  · rw [Ideal.mem_comap, Ideal.mem_comap, e1, e2]
-    have hprod : inclFin R F j ⟨j ^ n * b, hn⟩ =
-        inclFin R F j (jChartFin R F j) ^ n * inclInf R F j b := by
-      apply Subtype.ext
-      rw [Subalgebra.coe_mul, Subalgebra.coe_pow, coe_chartIncl, coe_chartIncl, coe_chartIncl,
-        coe_jChartFin]
-    rw [hprod, Ideal.unit_mul_mem_iff_mem _ hu]
-
-theorem XFin_eq_of_le_of_forall_specializes (y y₂ : XFin R F j) (hle : y.asIdeal ≤ y₂.asIdeal)
-    (hcl : ∀ w, (ιFin R F j).base y ⤳ w → w = (ιFin R F j).base y) : y₂ = y := by
-  have h1 : y ⤳ y₂ := (PrimeSpectrum.le_iff_specializes y y₂).1 hle
-  have h2 : (ιFin R F j).base y ⤳ (ιFin R F j).base y₂ := h1.map (ιFin R F j).continuous
-  exact (ιFin R F j).isOpenEmbedding.injective (hcl _ h2)
-
-theorem XInf_eq_of_le_of_forall_specializes (y y₂ : XInf R F j) (hle : y.asIdeal ≤ y₂.asIdeal)
-    (hcl : ∀ w, (ιInf R F j).base y ⤳ w → w = (ιInf R F j).base y) : y₂ = y := by
-  have h1 : y ⤳ y₂ := (PrimeSpectrum.le_iff_specializes y y₂).1 hle
-  have h2 : (ιInf R F j).base y ⤳ (ιInf R F j).base y₂ := h1.map (ιInf R F j).continuous
-  exact (ιInf R F j).isOpenEmbedding.injective (hcl _ h2)
-
 end Overlap
 
 section Eval
@@ -193,30 +127,11 @@ theorem evalHom_apply (hP : P.IsRational) (f : P.toValuationSubring) :
   show resEquiv P hP ((resEquiv P hP).symm (residue _ f)) = algebraMap K P.ResidueField (P.evalAt (f : Fb))
   rw [RingEquiv.apply_symm_apply, Place.algebraMap_evalAt P hP f.2]
 
-theorem evalAt_mul (hP : P.IsRational) {f g : Fb} (hf : f ∈ P.toValuationSubring)
-    (hg : g ∈ P.toValuationSubring) : P.evalAt (f * g) = P.evalAt f * P.evalAt g := by
-  have h := map_mul (evalHom P hP) ⟨f, hf⟩ ⟨g, hg⟩
-  rw [evalHom_apply, evalHom_apply, evalHom_apply] at h
-  exact h
-
 end Eval
 
 section Ker
 
 variable {C K : Type*} [CommRing C] [Field K] (e : C →+* K) (A : ValuationSubring K)
-
-noncomputable def toResidue (hA : ∀ c, e c ∈ A) : C →+* ResidueField A :=
-  (residue A).comp (e.codRestrict A hA)
-
-theorem toResidue_apply (hA : ∀ c, e c ∈ A) (c : C) :
-    toResidue e A hA c = residue A ⟨e c, hA c⟩ := rfl
-
-theorem ker_toResidue (hA : ∀ c, e c ∈ A) (I : Ideal C)
-    (hI : ∀ c, A.valuation (e c) < 1 ↔ c ∈ I) : RingHom.ker (toResidue e A hA) = I := by
-  ext c
-  rw [RingHom.mem_ker, toResidue_apply, ← hI]
-  show Ideal.Quotient.mk (maximalIdeal A) _ = 0 ↔ _
-  rw [Ideal.Quotient.eq_zero_iff_mem, ValuationSubring.valuation_lt_one_iff]
 
 end Ker
 

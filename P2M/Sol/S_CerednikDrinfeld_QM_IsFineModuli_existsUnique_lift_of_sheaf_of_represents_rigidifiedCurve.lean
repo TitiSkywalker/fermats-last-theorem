@@ -42,24 +42,6 @@ namespace ETEGlue
 section loc
 variable {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
 
-noncomputable def locInc (c d : B) (h : c ∣ d) : Localization.Away c →ₐ[𝒪] Localization.Away d :=
-  ⟨IsLocalization.Away.lift c (g := algebraMap B (Localization.Away d)) (IsLocalization.Away.isUnit_of_dvd d h),
-    fun x => by
-      simp only [RingHom.toMonoidHom_eq_coe, OneHom.toFun_eq_coe, MonoidHom.toOneHom_coe, MonoidHom.coe_coe]
-      rw [IsScalarTower.algebraMap_apply 𝒪 B (Localization.Away c), IsLocalization.Away.lift_eq,
-        ← IsScalarTower.algebraMap_apply]⟩
-
-theorem locInc_algebraMap (c d : B) (h : c ∣ d) (b : B) :
-    locInc (𝒪 := 𝒪) c d h (algebraMap B (Localization.Away c) b) = algebraMap B (Localization.Away d) b := by
-  show IsLocalization.Away.lift c (IsLocalization.Away.isUnit_of_dvd d h) (algebraMap B (Localization.Away c) b) = _
-  exact IsLocalization.Away.lift_eq c _ b
-
-theorem locInc_comp_toAlgHom (c d : B) (h : c ∣ d) :
-    (locInc (𝒪 := 𝒪) c d h).comp (IsScalarTower.toAlgHom 𝒪 B (Localization.Away c)) =
-      IsScalarTower.toAlgHom 𝒪 B (Localization.Away d) := by
-  apply AlgHom.ext; intro b
-  rw [AlgHom.comp_apply, IsScalarTower.toAlgHom_apply, IsScalarTower.toAlgHom_apply, locInc_algebraMap]
-
 variable {B₀ : Type} [CommRing B₀] [Algebra 𝒪 B₀]
 
 noncomputable abbrev locRed (p : B →ₐ[𝒪] B₀) (c : B) : Localization.Away c →ₐ[𝒪] Localization.Away (p c) :=

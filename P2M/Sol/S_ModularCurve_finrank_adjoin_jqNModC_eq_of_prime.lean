@@ -36,8 +36,6 @@ local notation "𝕂" => AlgebraicClosure ℚ
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 
-theorem prime' : ℓ.Prime := Fact.out
-
 theorem dedekindPsi_prime : dedekindPsi ℓ = ℓ + 1 := by
   have hℓ : ℓ.Prime := Fact.out
   rw [dedekindPsi, hℓ.divisors, Finset.filter_true_of_mem, Finset.sum_pair hℓ.one_lt.ne, Nat.div_one,
@@ -134,13 +132,6 @@ theorem finite_ratFunc : Module.Finite (RatFunc 𝕂) (modularFunctionFieldBar �
 
 attribute [local instance] finite_ratFunc
 
-theorem finrank_le : Module.finrank (RatFunc 𝕂) (modularFunctionFieldBar ℓ) ≤ ℓ + 1 := by
-  have hℓ : ℓ.Prime := Fact.out
-  obtain ⟨data⟩ := nonempty_modularPolynomialData_of_squarefree ℓ hℓ.squarefree hℓ.one_lt
-  rw [← Algebra.finrank_eq_of_equiv_equiv (σa.symm.toRingEquiv : 𝕂⟮jqModC 𝕂⟯ ≃+* RatFunc 𝕂) (jTr ℓ)
-    (he_compat ℓ), ← dedekindPsi_prime ℓ]
-  exact finrank_adjoin_jqNModC_le 𝕂 data
-
 theorem isSeparable_ratFunc : Algebra.IsSeparable (RatFunc 𝕂) (modularFunctionFieldBar ℓ) :=
   Algebra.IsAlgebraic.isSeparable_of_perfectField
 
@@ -183,48 +174,6 @@ theorem e_zero (hw : IsFrickeAutFull ℓ (frickeInvolutionFull ℓ)) :
   rw [algebraMap_eq, φ_X, restrict_eq_of_isCusp ℓ _ (isCusp_cuspZeroBar ℓ hw), (e_infty ℓ).2] at h
   have hj : (cuspZeroBar ℓ).ord (jb ℓ) = -ℓ := ord_cuspZeroBar_coeffEmb_jq ℓ hw
   rw [hj] at h
-  linarith
-
-theorem eq_cuspInftyBar_or_eq_cuspZeroBar (hw : IsFrickeAutFull ℓ (frickeInvolutionFull ℓ))
-    (w : Place 𝕂 (modularFunctionFieldBar ℓ)) (hc : IsCusp (jb ℓ) w) :
-    w = cuspInftyBar ℓ ∨ w = cuspZeroBar ℓ := by
-  classical
-  by_contra hnot
-  have h1 : w ≠ cuspInftyBar ℓ := fun h => hnot (Or.inl h)
-  have h2 : w ≠ cuspZeroBar ℓ := fun h => hnot (Or.inr h)
-  have hℓ : ℓ.Prime := Fact.out
-  have hne : cuspZeroBar ℓ ≠ cuspInftyBar ℓ := cuspZeroBar_ne_cuspInftyBar ℓ hw hℓ.one_lt
-  have r0 := restrict_eq_of_isCusp ℓ _ (isCusp_cuspZeroBar ℓ hw)
-  have rw' := restrict_eq_of_isCusp ℓ _ hc
-  have hS : ∀ u ∈ ({cuspInftyBar ℓ, cuspZeroBar ℓ, w} : Finset (Place 𝕂 (modularFunctionFieldBar ℓ))),
-      u.restrict (RatFunc 𝕂) = (cuspInftyBar ℓ).restrict (RatFunc 𝕂) := by
-    intro u hu
-    simp only [Finset.mem_insert, Finset.mem_singleton] at hu
-    rcases hu with rfl | rfl | rfl
-    · rfl
-    · exact r0
-    · exact rw'
-  have hsum := Place.sum_ramificationIndex_mul_inertiaDeg_le_finrank _ _ hS
-  rw [Finset.sum_insert (by simp [hne.symm, Ne.symm h1]), Finset.sum_insert (by simp [Ne.symm h2]),
-    Finset.sum_singleton] at hsum
-  have hrank : (Module.finrank (RatFunc 𝕂) (modularFunctionFieldBar ℓ) : ℤ) ≤ ℓ + 1 := by
-    exact_mod_cast finrank_le ℓ
-  have e1 := (e_infty ℓ).1
-  have e0 := e_zero ℓ hw
-  have ew : (1 : ℤ) ≤ w.ramificationIndex (RatFunc 𝕂) := by
-    exact_mod_cast w.ramificationIndex_pos (F := RatFunc 𝕂)
-  have f1 : (1 : ℤ) ≤ (cuspInftyBar ℓ).inertiaDeg (RatFunc 𝕂) := by
-    exact_mod_cast Place.inertiaDeg_pos (F := RatFunc 𝕂) (cuspInftyBar ℓ)
-  have f0 : (1 : ℤ) ≤ (cuspZeroBar ℓ).inertiaDeg (RatFunc 𝕂) := by
-    exact_mod_cast Place.inertiaDeg_pos (F := RatFunc 𝕂) (cuspZeroBar ℓ)
-  have fw : (1 : ℤ) ≤ w.inertiaDeg (RatFunc 𝕂) := by
-    exact_mod_cast Place.inertiaDeg_pos (F := RatFunc 𝕂) w
-  have p0 : (ℓ : ℤ) ≤ ((cuspZeroBar ℓ).ramificationIndex (RatFunc 𝕂) : ℤ) *
-      ((cuspZeroBar ℓ).inertiaDeg (RatFunc 𝕂) : ℤ) := by
-    rw [e0]; nlinarith
-  have pw : (1 : ℤ) ≤ (w.ramificationIndex (RatFunc 𝕂) : ℤ) * (w.inertiaDeg (RatFunc 𝕂) : ℤ) :=
-    one_le_mul_of_one_le_of_one_le ew fw
-  rw [e1, one_mul] at hsum
   linarith
 
 theorem le_finrank : ℓ + 1 ≤ Module.finrank (RatFunc 𝕂) (modularFunctionFieldBar ℓ) := by

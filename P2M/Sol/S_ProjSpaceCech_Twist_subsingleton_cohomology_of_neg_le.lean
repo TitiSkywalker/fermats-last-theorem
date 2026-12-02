@@ -126,31 +126,6 @@ theorem Twist.face_altInsert_insPos {i : ℕ} (s : Idx n i)
   rw [Twist.img_face, Twist.altInsert_val_insPos,
     Twist.img_altInsert, Finset.erase_insert hj]
 
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.img_face_altInsert_ne {i : ℕ} (s : Idx n i)
-    (j : Fin (n + 1)) (hj : j ∉ Idx.img n s)
-    (k : Fin (i + 2)) (hk : k ≠ Twist.insPos s j hj) :
-    ∃ (m : Fin (n + 1)), m ∈ Idx.img n s ∧ m ≠ j ∧
-      Idx.img n (Idx.face n (Twist.altInsert s j hj) k)
-        = insert j ((Idx.img n s).erase m) := by
-  set m := (Twist.altInsert s j hj).1 k with hm_def
-  have hmne : m ≠ j := by
-    intro heq
-    apply hk
-    have : (Twist.altInsert s j hj).1 k
-        = (Twist.altInsert s j hj).1 (Twist.insPos s j hj) := by
-      rw [Twist.altInsert_val_insPos]; exact heq
-    exact (Twist.altInsert s j hj).2.injective this
-  have hmem : m ∈ Idx.img n s := by
-    have : m ∈ Idx.img n (Twist.altInsert s j hj) :=
-      Finset.mem_image_of_mem _ (Finset.mem_univ k)
-    rw [Twist.img_altInsert] at this
-    exact (Finset.mem_insert.mp this).resolve_left hmne
-  refine ⟨m, hmem, hmne, ?_⟩
-  rw [Twist.img_face, Twist.img_altInsert,
-    Finset.erase_insert_of_ne hmne.symm]
-
 variable (R : Type u) [CommRing R] (d : ℤ)
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
@@ -173,20 +148,6 @@ theorem Twist.coeff_of_not {i : ℕ} (f : Twist.cochain R n d i)
     (h : ¬ Twist.negSupp n a ⊆ Idx.img n s) :
     Twist.coeff R d f s a = 0 := by
   rw [Twist.coeff, dif_neg (fun h' => h h'.2)]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.coeff_add {i : ℕ} (f g : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.MonExp n) :
-    Twist.coeff R d (f + g) s a
-      = Twist.coeff R d f s a + Twist.coeff R d g s a := by
-  unfold Twist.coeff; split_ifs <;> simp [Pi.add_apply, Finsupp.add_apply]
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.coeff_smul {i : ℕ} (r : R) (f : Twist.cochain R n d i)
-    (s : Idx n i) (a : Twist.MonExp n) :
-    Twist.coeff R d (r • f) s a = r • Twist.coeff R d f s a := by
-  unfold Twist.coeff; split_ifs <;> simp [Pi.smul_apply, Finsupp.smul_apply]
 
 p2m_open_scoped "ProjSpaceCech.Twist" in
 
@@ -534,109 +495,6 @@ end DhHd
 section Homot
 
 variable {n : ℕ} (R : Type u) [CommRing R] (d : ℤ)
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-def Twist.coeffL {i : ℕ} (s : Idx n i)
-    (a : Twist.MonExp n) : Twist.cochain R n d i →ₗ[R] R where
-  toFun f := Twist.coeff R d f s a
-  map_add' f g := Twist.coeff_add R d f g s a
-  map_smul' r f := Twist.coeff_smul R d r f s a
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-def Twist.homot (i : ℕ) :
-    Twist.cochain R n d (i + 1) →ₗ[R] Twist.cochain R n d i :=
-  ∑ s' : Idx n (i + 1),
-    (Finsupp.lsum ℕ fun b =>
-      if hb : Twist.negSupp n b.1 ≠ Finset.univ then
-        (Twist.hj R d (Twist.posMin b.1 hb) i).comp
-          ((LinearMap.single R _ s').comp (Finsupp.lsingle b))
-      else 0).comp
-    (LinearMap.proj s')
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-theorem Twist.homot_basis {i : ℕ} (s₀ : Idx n (i + 1))
-    (b₀ : Twist.Mon n d (Idx.img n s₀)) (r : R) :
-    Twist.homot R d i (Pi.single s₀ (Finsupp.single b₀ r))
-      = if hb : Twist.negSupp n b₀.1 ≠ Finset.univ then
-          Twist.hj R d (Twist.posMin b₀.1 hb) i
-            (Pi.single s₀ (Finsupp.single b₀ r)) else 0 := by
-  unfold Twist.homot
-  rw [LinearMap.sum_apply,
-    Finset.sum_eq_single s₀ (fun s' _ hne => by
-      rw [LinearMap.comp_apply, LinearMap.proj_apply, Pi.single_eq_of_ne hne, map_zero])
-      (fun h => absurd (Finset.mem_univ s₀) h)]
-  simp only [LinearMap.comp_apply, LinearMap.proj_apply, Pi.single_eq_same, Finsupp.lsum_single]
-  split_ifs with hb
-  · simp only [LinearMap.comp_apply, Finsupp.lsingle_apply, LinearMap.single_apply]
-  · rfl
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.coeff_homot {i : ℕ} (t : Idx n i)
-    (a : Twist.MonExp n) (hsub : Twist.negSupp n a ⊆ Idx.img n t)
-    (hne : Twist.negSupp n a ≠ Finset.univ)
-    (f : Twist.cochain R n d (i + 1)) :
-    Twist.coeff R d (Twist.homot R d i f) t a
-      = Twist.coeff R d
-          (Twist.hj R d (Twist.posMin a hne) i f) t a := by
-  set j₁ := Twist.posMin a hne
-
-  have hkey : (Twist.coeffL R d t a).comp (Twist.homot R d i)
-      = (Twist.coeffL R d t a).comp (Twist.hj R d j₁ i) := by
-    refine LinearMap.pi_ext' fun s₀ => Finsupp.lhom_ext fun b₀ r => ?_
-    simp only [LinearMap.comp_apply, LinearMap.single_apply]
-    change Twist.coeff R d (Twist.homot R d i _) t a
-      = Twist.coeff R d (Twist.hj R d j₁ i _) t a
-    rw [Twist.homot_basis]
-
-    have hvanish : ∀ j', a ≠ b₀.1 →
-        Twist.coeff R d (Twist.hj R d j' i
-          (Pi.single s₀ (Finsupp.single b₀ r))) t a = 0 := by
-      intro j' hab
-      by_cases hj't : j' ∈ Idx.img n t
-      · exact Twist.coeff_hj_of_mem R d j' _ t a hj't
-      · rw [Twist.coeff_hj R d j' _ t a hj't hsub, Twist.coeff_piSingle,
-          if_neg (fun h => hab h.2), smul_zero]
-    by_cases hab : a = b₀.1
-    · subst hab; rw [dif_pos hne]
-    · split_ifs with hb
-      · rw [hvanish _ hab, hvanish _ hab]
-      · rw [Twist.coeff_zero, hvanish _ hab]
-  exact congrFun (congrArg DFunLike.coe hkey) f
-
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.subsingleton_cohomology_succ_of_le' {i : ℕ} (hi : i + 2 ≤ n) :
-    Subsingleton (Twist.H R n d (i + 1)) := by
-  dsimp only [Twist.H]
-  rw [Submodule.Quotient.subsingleton_iff, Submodule.eq_top_iff']
-  rintro ⟨f, hf⟩
-  refine Submodule.mem_comap.mpr ⟨Twist.homot R d i f, Twist.ext_coeff R d ?_⟩
-  intro s a
-  by_cases hok : ∑ j, a j = d ∧ Twist.negSupp n a ⊆ Idx.img n s
-  · have hne : Twist.negSupp n a ≠ Finset.univ := fun h => by
-      have := Finset.card_le_card (h ▸ hok.2)
-      rw [Idx.card_img, Finset.card_univ, Fintype.card_fin] at this; omega
-    set j₁ := Twist.posMin a hne
-    have haj : j₁ ∉ Twist.negSupp n a := Twist.posMin_notMem_negSupp a hne
-    rw [Twist.coeff_d]
-    have hstep : ∀ j : Fin (i + 2),
-        Twist.coeff R d (Twist.homot R d i f) (Idx.face n s j) a
-          = Twist.coeff R d (Twist.hj R d j₁ i f)
-              (Idx.face n s j) a := fun j => by
-      by_cases hface : Twist.negSupp n a
-          ⊆ Idx.img n (Idx.face n s j)
-      · exact Twist.coeff_homot R d _ a hface hne f
-      · rw [Twist.coeff_of_not _ _ _ _ _ hface,
-          Twist.coeff_of_not _ _ _ _ _ hface]
-    simp_rw [hstep]
-    rw [← Twist.coeff_d]
-    have hdf : Twist.d R n d (i + 1) f = 0 := (LinearMap.mem_ker).mp hf
-    have key := Twist.dh_hd_coeff R d j₁ i s a hok.2 haj f
-    rwa [hdf, map_zero, Twist.coeff_zero, add_zero] at key
-  · rw [Twist.coeff, dif_neg hok, Twist.coeff, dif_neg hok]
 
 end Homot
 

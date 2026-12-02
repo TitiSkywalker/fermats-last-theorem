@@ -103,8 +103,6 @@ def cocycle : UnitCocycle (Uo U) where
   refl i := uu_refl f G U g hg i
   cocycle i j k := uu_cocycle f G U g hg i j k
 
-theorem cocycle_u (i j : κ) : (cocycle f G U g hg).u i j = uu f G U g hg i j := rfl
-
 end Cocycle
 
 section Frames

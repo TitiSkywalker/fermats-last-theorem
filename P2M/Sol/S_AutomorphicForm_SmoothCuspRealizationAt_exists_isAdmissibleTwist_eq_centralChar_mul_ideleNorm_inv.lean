@@ -125,11 +125,6 @@ def normChar : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ where
 @[scoped simp] theorem coe_normChar (x : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
     ((normChar x : ℂˣ) : ℂ) = ((ideleNorm ℚ x : ℝ) : ℂ) := rfl
 
-theorem continuous_normChar : Continuous normChar :=
-  Units.isEmbedding_val₀.continuous_iff.mpr (by
-    show Continuous fun x => ((ideleNorm ℚ x : ℝ) : ℂ)
-    exact Complex.continuous_ofReal.comp (NumberField.TateGlobal.continuous_ideleNorm ℚ))
-
 theorem ideleNorm_algebraMap (u : ℚˣ) :
     ideleNorm ℚ (Units.map (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) : ℚ →* _) u) = 1 := by
   letI : MeasurableSpace (AdeleRing (𝓞 ℚ) ℚ) := borel _

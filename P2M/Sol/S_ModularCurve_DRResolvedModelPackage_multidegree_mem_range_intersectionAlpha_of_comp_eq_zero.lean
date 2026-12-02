@@ -270,10 +270,6 @@ def latticeComap {ι₁ ι₂ : Type} [Fintype ι₁] [Fintype ι₂] (τ : ι�
 @[scoped simp] theorem latticeComap_apply_coe {ι₁ ι₂ : Type} [Fintype ι₁] [Fintype ι₂] (τ : ι₁ ≃ ι₂)
     (γ : characterLattice ι₂) (x : ι₁) : (latticeComap τ γ).1 x = γ.1 (τ x) := rfl
 
-theorem cc_comp_latticeComap {ι₁ ι₂ : Type} [Fintype ι₁] [Fintype ι₂] (τ : ι₁ ≃ ι₂) (s : ι₁) :
-    (cc s).comp (latticeComap τ) = cc (τ s) := by
-  apply LinearMap.ext; intro γ; rfl
-
 theorem proj_comp_latticeComap_eq_zero {ι₁ ι₂ : Type} [Fintype ι₁] [Fintype ι₂] [DecidableEq ι₁] [DecidableEq ι₂]
     (e₁ : ι₁ → ℕ) (e₂ : ι₂ → ℕ) (τ : ι₁ ≃ ι₂) (hτ : ∀ x, e₂ (τ x) = e₁ x)
     (F : Module.Dual ℤ (characterLattice ι₁)) (hF : componentGroupProj e₁ F = 0) :

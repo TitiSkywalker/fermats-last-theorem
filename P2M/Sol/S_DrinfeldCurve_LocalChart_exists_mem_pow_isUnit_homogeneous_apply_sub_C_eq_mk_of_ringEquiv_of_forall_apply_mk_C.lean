@@ -108,11 +108,6 @@ theorem sub_low_mem_pow (e : ℕ) (g : MvPowerSeries (Fin 2) W)
   · exact sub_self _
   · rw [hg n (by omega), sub_zero]
 
-theorem low_mem_pow (e : ℕ) (g : MvPowerSeries (Fin 2) W) :
-    low W e g ∈ (Ideal.span {(MvPowerSeries.X 0 : MvPowerSeries (Fin 2) W), MvPowerSeries.X 1}) ^ e := by
-  refine mem_pow_of_coeff_eq_zero W e _ fun n hn => ?_
-  rw [coeff_low, if_neg (by omega)]
-
 theorem monomial_nd_eq (e i : ℕ) (c : W) :
     MvPowerSeries.monomial (nd e i) c =
       MvPowerSeries.C c * MvPowerSeries.X 0 ^ i * MvPowerSeries.X 1 ^ (e - i) := by

@@ -93,8 +93,6 @@ noncomputable abbrev bc (p : ℕ) [Fact p.Prime] (T : Type) [AddCommGroup T] [Mo
 
 theorem bc_toV (f : Module.End ℤ_[p] T) (x : T) : bc p T f (toV p T x) = toV p T (f x) := rfl
 
-theorem bc_apply (f : Module.End ℤ_[p] T) : bc p T f = f.baseChange ℚ_[p] := rfl
-
 section inj
 variable [Module.Free ℤ_[p] T]
 
@@ -225,9 +223,6 @@ local notation "𝑷" => IharaLemma.cornerSubmodule (M := T) (S'.e i₀)
 theorem coe_mul_cornerRing (a b : S'.CornerRing i₀) :
     ((a * b : S'.CornerRing i₀) : 𝕋) = (a : 𝕋) * (b : 𝕋) := rfl
 
-theorem coe_add_cornerRing (a b : S'.CornerRing i₀) :
-    ((a + b : S'.CornerRing i₀) : 𝕋) = (a : 𝕋) + (b : 𝕋) := rfl
-
 theorem e_smul_of_mem {x : T} (hx : x ∈ 𝑷) : S'.e i₀ • x = x := by
   obtain ⟨v, rfl⟩ := hx
   show S'.e i₀ • (S'.e i₀ • v) = S'.e i₀ • v
@@ -239,81 +234,6 @@ theorem coe_toCornerRing_smul (t : 𝕋) {x : T} (hx : x ∈ 𝑷) :
     ((S'.toCornerRing i₀ t : S'.CornerRing i₀) : 𝕋) • x = t • x := by
   rw [IharaLemma.IdempotentSplitting.coe_toCornerRing, mul_comm (S'.e i₀) t, mul_assoc,
     (S'.idem i₀).eq, mul_smul, e_smul_of_mem hx]
-
-theorem mem_of_pow_smul_mem {P0 : Submodule 𝕋 T} {σ₀ : G}
-    (htf : ∀ (n : ℕ) (z : T), ((p : ℤ_[p]) ^ n) • z = 0 → z = 0)
-    (hsplit : ∀ x ∈ 𝑷, ∃ x0 ∈ P0, ∃ x1 ∈ 𝑷, ρ σ₀ x1 = x1 ∧ x = x0 + x1)
-    (hdirect : ∀ x ∈ P0, ρ σ₀ x = x → x = 0)
-    (N : ℕ) {z : T} (hz : z ∈ 𝑷) (hpz : ((p : ℤ_[p]) ^ N) • z ∈ P0) : z ∈ P0 := by
-  have h0 := hsplit z hz
-  obtain ⟨z0, hz0, z1, hz1, hfix, rfl⟩ := h0
-  have h1 : ((p : ℤ_[p]) ^ N) • z1 ∈ P0 := by
-    have h := P0.sub_mem hpz (P0.smul_of_tower_mem ((p : ℤ_[p]) ^ N) hz0)
-    rwa [smul_add ((p : ℤ_[p]) ^ N) z0 z1, add_sub_cancel_left] at h
-  have h2 : ρ σ₀ (((p : ℤ_[p]) ^ N) • z1) = ((p : ℤ_[p]) ^ N) • z1 := by
-    rw [map_smul, hfix]
-  have h4 : z1 = 0 := htf N z1 (hdirect _ h1 h2)
-  rw [h4, add_zero]; exact hz0
-
-theorem rep_pow_eq_coe_pow_smul {P0 : Submodule 𝕋 T} (hP0P : ∀ x ∈ P0, x ∈ 𝑷)
-    (hcomm : ∀ (σ : G) (t : 𝕋) (x : T), ρ σ (t • x) = t • ρ σ x)
-    {φ : G} {v : S'.CornerRing i₀} (hv : ∀ x ∈ P0, ρ φ x = (v : 𝕋) • x)
-    (k : ℕ) {x : T} (hx : x ∈ P0) : ρ (φ ^ k) x = ((v ^ k : S'.CornerRing i₀) : 𝕋) • x := by
-  induction k with
-  | zero =>
-    rw [pow_zero, pow_zero, map_one, Module.End.one_apply,
-      IharaLemma.IdempotentSplitting.coe_one_cornerRing, e_smul_of_mem (hP0P x hx)]
-  | succ k ih =>
-    rw [pow_succ, map_mul, Module.End.mul_apply, hv x hx, hcomm, ih, smul_smul, pow_succ,
-      coe_mul_cornerRing, mul_comm]
-
-theorem exists_cornerRing_rep_eq_smul_of_pow_smul {P0 : Submodule 𝕋 T}
-    (hP0P : ∀ x ∈ P0, x ∈ 𝑷)
-    (hcomm : ∀ (σ : G) (t : 𝕋) (x : T), ρ σ (t • x) = t • ρ σ x)
-    (htf : ∀ (n : ℕ) (z : T), ((p : ℤ_[p]) ^ n) • z = 0 → z = 0)
-    {N : ℕ} (hsat : ∀ z ∈ 𝑷, ((p : ℤ_[p]) ^ N) • z ∈ P0 → z ∈ P0)
-    {x₀ : T} (hx₀ : x₀ ∈ P0)
-    (hspan0 : ∀ z ∈ P0, ∃ a : S'.CornerRing i₀, ((p : ℤ_[p]) ^ N) • z = ((a : S'.CornerRing i₀) : 𝕋) • x₀)
-    {g : G} (hgP0 : ∀ x ∈ P0, ρ g x ∈ P0)
-    (hgP : ∀ x ∈ 𝑷, ∃ w ∈ 𝑷, ρ g x - x = ((p : ℤ_[p]) ^ N) • w) :
-    ∃ a : S'.CornerRing i₀, ∀ x ∈ P0, ρ g x = ((a : S'.CornerRing i₀) : 𝕋) • x := by
-  have h1 := hgP x₀ (hP0P x₀ hx₀)
-  obtain ⟨w, hwP, hw⟩ := h1
-  have hwP0 : w ∈ P0 := by
-    refine hsat w hwP ?_
-    rw [← hw]
-    exact P0.sub_mem (hgP0 x₀ hx₀) hx₀
-  have h2 := hspan0 w hwP0
-  obtain ⟨a', ha'⟩ := h2
-  refine ⟨1 + a', fun x hx => ?_⟩
-
-  have hx₀eq : ρ g x₀ = (((1 + a' : S'.CornerRing i₀)) : 𝕋) • x₀ := by
-    rw [coe_add_cornerRing, IharaLemma.IdempotentSplitting.coe_one_cornerRing, add_smul,
-      e_smul_of_mem (hP0P x₀ hx₀), ← ha', ← hw, add_sub_cancel]
-
-  have h3 := hspan0 x hx
-  obtain ⟨c, hc⟩ := h3
-  have hdiff : ((p : ℤ_[p]) ^ N) • (ρ g x - (((1 + a' : S'.CornerRing i₀)) : 𝕋) • x) = 0 := by
-    rw [smul_sub ((p : ℤ_[p]) ^ N) (ρ g x) ((((1 + a' : S'.CornerRing i₀)) : 𝕋) • x),
-      ← LinearMap.map_smul, hc, hcomm, hx₀eq, smul_smul,
-      (smul_comm ((((1 + a' : S'.CornerRing i₀)) : 𝕋)) ((p : ℤ_[p]) ^ N) x).symm, hc, smul_smul,
-      mul_comm, sub_self]
-  exact sub_eq_zero.1 (htf N _ hdiff)
-
-theorem exists_cornerRing_rep_eq_smul_of_unit {P0 : Submodule 𝕋 T}
-    (hP0P : ∀ x ∈ P0, x ∈ 𝑷) {φ : G} (hφP0 : ∀ x ∈ P0, ρ φ x ∈ P0)
-    {w : 𝕋} (hunit : IsUnit (S'.toCornerRing i₀ w)) {ε : ℤ_[p]}
-    (hkey : ∀ x ∈ P0, w • ρ φ x = ε • x) :
-    ∃ v : S'.CornerRing i₀, ∀ x ∈ P0, ρ φ x = ((v : S'.CornerRing i₀) : 𝕋) • x := by
-  refine ⟨(↑(hunit.unit⁻¹) : S'.CornerRing i₀) * S'.toCornerRing i₀ (algebraMap ℤ_[p] 𝕋 ε),
-    fun x hx => ?_⟩
-  have hxP := hP0P x hx
-  have hφxP := hP0P _ (hφP0 x hx)
-  have h1 : ((hunit.unit⁻¹ : (S'.CornerRing i₀)ˣ) : S'.CornerRing i₀) * S'.toCornerRing i₀ w = 1 :=
-    hunit.val_inv_mul
-  rw [coe_mul_cornerRing, mul_smul, coe_toCornerRing_smul _ hxP, algebraMap_smul, ← hkey x hx,
-    ← coe_toCornerRing_smul w hφxP, smul_smul, ← coe_mul_cornerRing, h1,
-    IharaLemma.IdempotentSplitting.coe_one_cornerRing, e_smul_of_mem hφxP]
 
 end Corner
 
@@ -327,60 +247,6 @@ variable {G : Type} [Group G] (ρ : G →* Module.End ℤ_[p] T)
 
 local notation "𝑷" => IharaLemma.cornerSubmodule (M := T) (S'.e i₀)
 
-theorem smul_rep_eq_smul_of_pairing (B : V p T →ₗ[ℚ_[p]] V p T →ₗ[ℚ_[p]] ℚ_[p])
-    (hB4 : ∀ v, (∀ w, B v w = 0) → v = 0)
-    (hSA : ∀ (t : 𝕋) (v w : V p T), B (ψ p T 𝕋 t v) w = B v (ψ p T 𝕋 t w))
-    (P0 : Submodule 𝕋 T) (hP0P : ∀ x ∈ P0, x ∈ 𝑷)
-    (hiso : ∀ x y : T, x ∈ P0 → y ∈ P0 → B (toV p T x) (toV p T y) = 0)
-    (φ : G) (hφP0 : ∀ x ∈ P0, ρ φ x ∈ P0)
-    (u δ : 𝕋) (hφu : ∀ z ∈ 𝑷, ρ φ z - u • z ∈ P0) (ε : ℤ_[p])
-    (hsim : ∀ v w : V p T,
-      B (ψ p T 𝕋 δ (bc p T (ρ φ) v)) (bc p T (ρ φ) w) = (ε : ℚ_[p]) * B v w)
-    {x : T} (hx : x ∈ P0) : (u * δ) • ρ φ x = ε • x := by
-
-  rw [← sub_eq_zero]
-  apply toV_injective (p := p)
-  rw [map_zero]
-  apply hB4
-  apply forall_eq_zero_of_forall_toV
-  intro w
-
-  have hsP0 : (u * δ) • ρ φ x - ε • x ∈ P0 :=
-    P0.sub_mem (P0.smul_mem _ (hφP0 x hx)) (P0.smul_of_tower_mem ε hx)
-  have hsP := hP0P _ hsP0
-  have step1 : B (toV p T ((u * δ) • ρ φ x - ε • x)) (toV p T w)
-      = B (toV p T ((u * δ) • ρ φ x - ε • x)) (toV p T (S'.e i₀ • w)) := by
-    conv_lhs => rw [← e_smul_of_mem hsP]
-    rw [← ψ_toV, hSA, ψ_toV]
-  rw [step1]
-
-  have hw' : S'.e i₀ • w ∈ 𝑷 := e_smul_mem w
-  have hn : ρ φ (S'.e i₀ • w) - u • (S'.e i₀ • w) ∈ P0 := hφu _ hw'
-  have hδx : δ • ρ φ x ∈ P0 := P0.smul_mem _ (hφP0 x hx)
-
-  have t1 : B (toV p T ((u * δ) • ρ φ x)) (toV p T (S'.e i₀ • w))
-      = (ε : ℚ_[p]) * B (toV p T x) (toV p T (S'.e i₀ • w)) := by
-    have e1 : u • (S'.e i₀ • w) = ρ φ (S'.e i₀ • w) - (ρ φ (S'.e i₀ • w) - u • (S'.e i₀ • w)) :=
-      (sub_sub_cancel _ _).symm
-    calc B (toV p T ((u * δ) • ρ φ x)) (toV p T (S'.e i₀ • w))
-        = B (ψ p T 𝕋 u (toV p T (δ • ρ φ x))) (toV p T (S'.e i₀ • w)) := by
-            rw [mul_smul, ← ψ_toV]
-      _ = B (toV p T (δ • ρ φ x)) (toV p T (u • (S'.e i₀ • w))) := by rw [hSA, ψ_toV]
-      _ = B (toV p T (δ • ρ φ x)) (toV p T (ρ φ (S'.e i₀ • w)))
-            - B (toV p T (δ • ρ φ x)) (toV p T (ρ φ (S'.e i₀ • w) - u • (S'.e i₀ • w))) := by
-            rw [e1, map_sub, map_sub]
-            rw [sub_sub_cancel]
-      _ = B (toV p T (δ • ρ φ x)) (toV p T (ρ φ (S'.e i₀ • w))) := by
-            rw [hiso _ _ hδx hn, sub_zero]
-      _ = B (ψ p T 𝕋 δ (bc p T (ρ φ) (toV p T x))) (bc p T (ρ φ) (toV p T (S'.e i₀ • w))) := by
-            rw [bc_toV, bc_toV, ψ_toV]
-      _ = (ε : ℚ_[p]) * B (toV p T x) (toV p T (S'.e i₀ • w)) := hsim _ _
-
-  have t2 : B (toV p T (ε • x)) (toV p T (S'.e i₀ • w))
-      = (ε : ℚ_[p]) * B (toV p T x) (toV p T (S'.e i₀ • w)) := by
-    rw [toV_smul, LinearMap.map_smul₂, smul_eq_mul]
-  rw [map_sub, LinearMap.map_sub₂, t1, t2, sub_self]
-
 end Frobenius
 
 section Assembly
@@ -393,56 +259,6 @@ variable {G : Type} [Group G] (ρ : G →* Module.End ℤ_[p] T)
 
 local notation "𝑷" => IharaLemma.cornerSubmodule (M := T) (S'.e i₀)
 
-theorem exists_eq_pow_mul_mul (φ τ σ : G) (k : ℕ) :
-    ∃ g : G, (φ ^ k * τ)⁻¹ * σ = g ∧ σ = φ ^ k * τ * g :=
-  ⟨_, rfl, (mul_inv_cancel_left _ _).symm⟩
-
-theorem exists_character_of_decomposition
-    (hcomm : ∀ (σ : G) (t : 𝕋) (x : T), ρ σ (t • x) = t • ρ σ x)
-    (htf : ∀ (n : ℕ) (z : T), ((p : ℤ_[p]) ^ n) • z = 0 → z = 0)
-    (P0 : Submodule 𝕋 T) (hP0P : ∀ x ∈ P0, x ∈ 𝑷)
-    (D I F : Subgroup G) (hID : I ≤ D)
-    (hDstab : ∀ σ ∈ D, ∀ x ∈ P0, ρ σ x ∈ P0)
-    (hI : ∀ τ ∈ I, ∃ c : ℤ_[p], ∀ x ∈ P0, ρ τ x = c • x)
-    (φ : G) (hφD : φ ∈ D) (v : S'.CornerRing i₀) (hv : ∀ x ∈ P0, ρ φ x = ((v : S'.CornerRing i₀) : 𝕋) • x)
-    (hdec : ∀ σ ∈ D, ∃ (k : ℕ) (τ : G), τ ∈ I ∧ (φ ^ k * τ)⁻¹ * σ ∈ F)
-    {N : ℕ} (hF : ∀ g ∈ F, ∀ x ∈ 𝑷, ∃ w ∈ 𝑷, ρ g x - x = ((p : ℤ_[p]) ^ N) • w)
-    (hsat : ∀ z ∈ 𝑷, ((p : ℤ_[p]) ^ N) • z ∈ P0 → z ∈ P0)
-    {x₀ : T} (hx₀ : x₀ ∈ P0)
-    (hspan0 : ∀ z ∈ P0, ∃ a : S'.CornerRing i₀, ((p : ℤ_[p]) ^ N) • z = ((a : S'.CornerRing i₀) : 𝕋) • x₀) :
-    ∃ χ₁ : G → S'.CornerRing i₀, ∀ σ ∈ D, ∀ x ∈ P0, ρ σ x = ((χ₁ σ : S'.CornerRing i₀) : 𝕋) • x := by
-  classical
-  have key : ∀ σ ∈ D, ∃ a : S'.CornerRing i₀, ∀ x ∈ P0, ρ σ x = ((a : S'.CornerRing i₀) : 𝕋) • x := by
-    intro σ hσ
-    have h1 := hdec σ hσ
-    obtain ⟨k, τ, hτI, hg⟩ := h1
-    have h2 := exists_eq_pow_mul_mul φ τ σ k
-    obtain ⟨g, hgeq, hσg⟩ := h2
-    rw [hgeq] at hg
-    have hτD : τ ∈ D := hID hτI
-    have hgD : g ∈ D := by
-      rw [← hgeq]; exact D.mul_mem (D.inv_mem (D.mul_mem (D.pow_mem hφD k) hτD)) hσ
-    have h3 := hI τ hτI
-    obtain ⟨c, hc⟩ := h3
-    have h4 := exists_cornerRing_rep_eq_smul_of_pow_smul (ρ := ρ) hP0P hcomm htf hsat hx₀ hspan0
-      (hDstab g hgD) (hF g hg)
-    obtain ⟨a, ha⟩ := h4
-    refine ⟨v ^ k * S'.toCornerRing i₀ (algebraMap ℤ_[p] 𝕋 c) * a, fun x hx => ?_⟩
-    have hxP := hP0P x hx
-    have hax : ρ g x = ((a : S'.CornerRing i₀) : 𝕋) • x := ha x hx
-    have haxP0 : ((a : S'.CornerRing i₀) : 𝕋) • x ∈ P0 := P0.smul_mem _ hx
-    have hτx : ρ τ (((a : S'.CornerRing i₀) : 𝕋) • x) = c • (((a : S'.CornerRing i₀) : 𝕋) • x) :=
-      hc _ haxP0
-    have hτxP0 : c • (((a : S'.CornerRing i₀) : 𝕋) • x) ∈ P0 := P0.smul_of_tower_mem c haxP0
-    have hφx := rep_pow_eq_coe_pow_smul (ρ := ρ) hP0P hcomm hv k hτxP0
-    rw [hσg, map_mul, map_mul, Module.End.mul_apply, Module.End.mul_apply, hax, hτx, hφx,
-      coe_mul_cornerRing, coe_mul_cornerRing, mul_smul, mul_smul,
-      coe_toCornerRing_smul _ (Submodule.smul_mem _ _ hxP), algebraMap_smul]
-  refine ⟨fun σ => if hσ : σ ∈ D then (key σ hσ).choose else 0, ?_⟩
-  intro σ hσ x hx
-  simp only [dif_pos hσ]
-  exact (key σ hσ).choose_spec x hx
-
 end Assembly
 
 end OrdG.X1
@@ -452,25 +268,6 @@ namespace X1
 namespace JH
 
 p2m_open "ModularCurve~baseChangeHom IharaLemma"
-
-theorem tate_smul_p_eq_zero {X : Type} [AddCommGroup X] {p : ℕ} [Fact p.Prime]
-    (z : TateModule p X) (hz : (p : ℤ_[p]) • z = 0) : z = 0 := by
-  refine Subtype.ext (funext fun n => ?_)
-  have h := congrArg (fun w : TateModule p X => (w : ℕ → X) (n + 1)) hz
-  beta_reduce at h
-  rw [TateModule.natCast_padicInt_smul_apply] at h
-  rw [TateModule.coe_zero, Pi.zero_apply, ← TateModule.compat z n]
-  simpa using h
-
-theorem tate_smul_pow_eq_zero {X : Type} [AddCommGroup X] {p : ℕ} [Fact p.Prime]
-    (n : ℕ) (z : TateModule p X) (hz : ((p : ℤ_[p]) ^ n) • z = 0) : z = 0 := by
-  induction n with
-  | zero => simpa using hz
-  | succ n ih =>
-    apply ih
-    apply tate_smul_p_eq_zero
-    rw [← mul_smul, ← pow_succ']
-    exact hz
 
 section JH
 
@@ -484,12 +281,6 @@ theorem diamondHBar_one_apply (z : ModularCurve.JH M H) : ModularCurve.diamondHB
 
 theorem unitOfCoprime_one (h : Nat.Coprime 1 M) : ZMod.unitOfCoprime 1 h = 1 :=
   Units.ext (by rw [ZMod.coe_unitOfCoprime, Nat.cast_one, Units.val_one])
-
-theorem tateEnd_diamondHBar_one :
-    ModularCurve.JH.tateEnd M H p (ModularCurve.diamondHBar M H 1) = 1 := by
-  refine LinearMap.ext fun x => Subtype.ext (funext fun n => ?_)
-  rw [ModularCurve.JH.tateEnd_apply_coe, Module.End.one_apply]
-  exact diamondHBar_one_apply _
 
 theorem tateEnd_diamondHBar_unitOfCoprime_one_apply (h1 : Nat.Coprime 1 M)
     (x : TateModule p (ModularCurve.JH M H)) :
@@ -529,33 +320,6 @@ theorem isUnit_op_dia {S : Set ℕ}
   rw [ModularCurve.tateGenOpH_apply_coe, ModularCurve.tateGenOpH_apply_coe, ModularCurve.genOpH_dia,
     ModularCurve.genOpH_dia, ← ModularCurve.diamondHBar_mul, mul_inv_cancel]
   exact diamondHBar_one_apply _
-
-theorem exists_sub_eq_pow_smul_of_forall_torsionBy
-    {S' : IharaLemma.IdempotentSplitting 𝕋} {i₀ : Fin S'.n}
-    (hPstab : ∀ σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ),
-      ∀ x ∈ IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀),
-        ModularCurve.JH.tateGaloisRep M H p σ x ∈
-          IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀))
-    (N : ℕ) {g : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)}
-    (hg : ∀ m ∈ Submodule.torsionBy ℤ (ModularCurve.JH M H) ((p ^ N : ℕ) : ℤ), g • m = m)
-    {x : TateModule p (ModularCurve.JH M H)}
-    (hx : x ∈ IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀)) :
-    ∃ w ∈ IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀),
-      ModularCurve.JH.tateGaloisRep M H p g x - x = ((p : ℤ_[p]) ^ N) • w := by
-  have hmem := TateModule.rep_sub_mem_of_forall_torsionBy (p := p) (M := ModularCurve.JH M H)
-    (G := (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) g N hg x
-  rw [PadicInt.maximalIdeal_eq_span_p, Ideal.span_singleton_pow,
-    Submodule.ideal_span_singleton_smul] at hmem
-  have hmem' := (Submodule.mem_smul_pointwise_iff_exists _ _ _).1 hmem
-  obtain ⟨w, -, hw⟩ := hmem'
-  refine ⟨S'.e i₀ • w, ⟨w, rfl⟩, ?_⟩
-  have hxP : ModularCurve.JH.tateGaloisRep M H p g x - x ∈
-      IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀) :=
-    Submodule.sub_mem _ (hPstab g x hx) hx
-  calc ModularCurve.JH.tateGaloisRep M H p g x - x
-      = S'.e i₀ • (ModularCurve.JH.tateGaloisRep M H p g x - x) := (OrdG.X1.e_smul_of_mem hxP).symm
-    _ = S'.e i₀ • (((p : ℤ_[p]) ^ N) • w) := by rw [hw]
-    _ = ((p : ℤ_[p]) ^ N) • (S'.e i₀ • w) := smul_comm _ _ _
 
 end JH
 
@@ -632,65 +396,6 @@ namespace OrdG
 set_option linter.unusedSectionVars false
 set_option linter.unusedVariables false
 
-theorem finite_of_faithful (p : ℕ) [Fact p.Prime] {T : Type} [AddCommGroup T] [Module ℤ_[p] T]
-    [Module.Finite ℤ_[p] T] [Module.Free ℤ_[p] T]
-    {𝕋 : Type} [CommRing 𝕋] [Algebra ℤ_[p] 𝕋] [Module 𝕋 T] [IsScalarTower ℤ_[p] 𝕋 T]
-    (hfaith : ∀ t : 𝕋, (∀ x : T, t • x = 0) → t = 0) : Module.Finite ℤ_[p] 𝕋 := by
-  haveI : IsNoetherian ℤ_[p] (Module.End ℤ_[p] T) := isNoetherian_of_isNoetherianRing_of_finite ℤ_[p] _
-  refine Module.Finite.of_injective
-    ((Algebra.lsmul ℤ_[p] ℤ_[p] T : 𝕋 →ₐ[ℤ_[p]] Module.End ℤ_[p] T).toLinearMap) ?_
-  intro s t hst
-  rw [← sub_eq_zero]
-  refine hfaith _ fun x => ?_
-  have h := LinearMap.congr_fun hst x
-  change s • x = t • x at h
-  rw [sub_smul, h, sub_self]
-
-open Ideal in
-
-theorem notMem_𝔪_of_apply_toCornerRing_ne_zero (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M]
-    (H : Subgroup (ZMod M)ˣ)
-    {𝕋 : Type} [CommRing 𝕋] [Algebra ℤ_[p] 𝕋] [Module 𝕋 (TateModule p (ModularCurve.JH M H))]
-    [IsScalarTower ℤ_[p] 𝕋 (TateModule p (ModularCurve.JH M H))]
-    (hfaith : ∀ t : 𝕋, (∀ x : TateModule p (ModularCurve.JH M H), t • x = 0) → t = 0)
-    (S' : IharaLemma.IdempotentSplitting 𝕋) (i₀ : Fin S'.n)
-    {k : Type} [Field k] [CharP k p] (πk : S'.CornerRing i₀ →+* k)
-    (t : 𝕋) (ht : πk (S'.toCornerRing i₀ t) ≠ 0) : t ∉ S'.𝔪 i₀ := by
-  classical
-  obtain ⟨hTfin, hTfree⟩ := ModularCurve.moduleFinite_and_free_padicInt_tateModule_jH M p H
-  haveI : Module.Finite ℤ_[p] 𝕋 := finite_of_faithful p hfaith
-  haveI : Algebra.IsIntegral ℤ_[p] 𝕋 := Algebra.IsIntegral.of_finite ℤ_[p] 𝕋
-  set φ : 𝕋 →+* k := πk.comp (S'.toCornerRing i₀) with hφ
-  haveI hKp : (RingHom.ker φ).IsPrime := RingHom.ker_isPrime φ
-
-  have hpK : (p : ℤ_[p]) ∈ (RingHom.ker φ).comap (algebraMap ℤ_[p] 𝕋) := by
-    rw [Ideal.mem_comap, RingHom.mem_ker, map_natCast, map_natCast]
-    exact CharP.cast_eq_zero k p
-
-  have hcm : ((RingHom.ker φ).comap (algebraMap ℤ_[p] 𝕋)).IsMaximal := by
-    have hne : (RingHom.ker φ).comap (algebraMap ℤ_[p] 𝕋) ≠ ⊥ := by
-      intro h
-      rw [h, Ideal.mem_bot] at hpK
-      exact (Fact.out : p.Prime).ne_zero (by exact_mod_cast hpK)
-    exact IsPrime.to_maximal_ideal hne
-  have hKmax : (RingHom.ker φ).IsMaximal :=
-    Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := ℤ_[p]) (RingHom.ker φ) hcm
-  obtain ⟨j, hj⟩ := S'.exists_eq (RingHom.ker φ) hKmax
-  have he1 : S'.toCornerRing i₀ (S'.e i₀) = 1 := by
-    apply Subtype.ext
-    show S'.e i₀ * S'.e i₀ * S'.e i₀ = S'.e i₀
-    rw [(S'.idem i₀).eq, (S'.idem i₀).eq]
-  have hji : j = i₀ := by
-    by_contra hne
-    have hmem : S'.e i₀ ∈ RingHom.ker φ := hj ▸ S'.mem_of_ne (Ne.symm hne)
-    rw [RingHom.mem_ker, hφ, RingHom.comp_apply, he1, map_one] at hmem
-    exact one_ne_zero hmem
-  subst hji
-  intro htm
-  have : t ∈ RingHom.ker φ := hj ▸ htm
-  rw [RingHom.mem_ker, hφ, RingHom.comp_apply] at this
-  exact ht this
-
 end OrdG
 
 namespace OrdG
@@ -714,39 +419,6 @@ theorem isUnit_two (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) : IsUnit (2 : ℤ_[p
   rcases (Nat.dvd_prime Nat.prime_two).mp h2 with h3 | h3
   · exact (Nat.Prime.one_lt (Fact.out : p.Prime)).ne' h3
   · exact hp2 h3
-
-theorem isUnit_one_add (p : ℕ) [Fact p.Prime] : IsUnit ((1 : ℤ_[p]) + p) := by
-  have hp' : (-(p : ℤ_[p])) ∈ nonunits ℤ_[p] := by
-    rw [PadicInt.mem_nonunits, norm_neg]
-    rw [PadicInt.norm_p]; exact inv_lt_one_of_one_lt₀ (by exact_mod_cast (Fact.out : p.Prime).one_lt)
-  simpa using IsLocalRing.isUnit_one_sub_self_of_mem_nonunits _ hp'
-
-theorem galois_comm (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (S : Finset ℕ)
-    {𝕋 : Type} [CommRing 𝕋] [Algebra ℤ_[p] 𝕋] [Module 𝕋 (TateModule p (ModularCurve.JH M H))]
-    [IsScalarTower ℤ_[p] 𝕋 (TateModule p (ModularCurve.JH M H))]
-    (op : CohCarrier.Gen M ↑S → 𝕋)
-    (hop : ∀ (g : CohCarrier.Gen M ↑S) (x : TateModule p (ModularCurve.JH M H)),
-      op g • x = ModularCurve.tateGenOpH M H ↑S p g x)
-    (hgen : Algebra.adjoin ℤ_[p] (Set.range op) = ⊤) :
-    ∀ (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (t : 𝕋) (x : TateModule p (ModularCurve.JH M H)), ModularCurve.JH.tateGaloisRep M H p σ (t • x) = t • ModularCurve.JH.tateGaloisRep M H p σ x := by
-  intro σ t
-  have ht : t ∈ Algebra.adjoin ℤ_[p] (Set.range op) := by rw [hgen]; exact Algebra.mem_top
-  induction ht using Algebra.adjoin_induction with
-  | mem t ht =>
-      intro x
-      obtain ⟨g, rfl⟩ := ht
-      rw [hop, hop]
-      refine Subtype.ext (funext fun n => ?_)
-      exact ModularCurve.galois_smul_genOpH_comm M H (↑S : Set ℕ) σ g ((x : ℕ → ModularCurve.JH M H) n)
-  | algebraMap r =>
-      intro x
-      rw [algebraMap_smul, algebraMap_smul, LinearMap.map_smul]
-  | add a b _ _ iha ihb =>
-      intro x
-      rw [add_smul, map_add, iha, ihb, add_smul]
-  | mul a b _ _ iha ihb =>
-      intro x
-      rw [mul_smul, iha, ihb, mul_smul]
 
 section Split
 
@@ -807,24 +479,6 @@ theorem split : ∀ x ∈ IharaLemma.cornerSubmodule (M := TateModule p (Modular
   · rw [LinearMap.map_smul, map_add, hsq x hx, add_comm]
   · calc x = ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) • ((u : ℤ_[p]) • x) := by rw [smul_smul, Units.inv_mul, one_smul]
       _ = _ := by rw [hu]; module
-
-theorem direct : ∀ x ∈ P0, ModularCurve.JH.tateGaloisRep M H p σ₀ x = x → x = 0 := by
-  have hP0iff := mem_P0_iff p M H S' i₀ Pl P0 hP0 hcomm hA σ₀ hσ₀I hεσ₀ htwo
-  intro x hx hfix
-  have h1 := ((hP0iff x).mp hx).2
-  rw [hfix] at h1
-  have h2 : (2 : ℤ_[p]) • x = 0 := by
-    calc (2 : ℤ_[p]) • x = x + x := two_smul ℤ_[p] x
-      _ = x + (-1 : ℤ_[p]) • x := by rw [← h1]
-      _ = 0 := by module
-  obtain ⟨u, hu⟩ := htwo
-  calc x = ((u⁻¹ : ℤ_[p]ˣ) : ℤ_[p]) • ((u : ℤ_[p]) • x) := by rw [smul_smul, Units.inv_mul, one_smul]
-    _ = 0 := by rw [hu, h2]; module
-
-theorem unr : ∀ σ ∈ Pl.inertiaSubgroupIn ℚ, ∀ x ∈ IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀), ModularCurve.JH.tateGaloisRep M H p σ x - x ∈ P0 := by
-  have hPstab := corner_stable p M H S' i₀ Pl P0 hP0 hcomm hA σ₀ hσ₀I hεσ₀ htwo
-  intro σ hσ x hx
-  exact (hP0 _).mpr ⟨sub_mem (hPstab σ x hx) hx, fun τ hτ => hA σ hσ τ hτ x hx⟩
 
 theorem dstab : ∀ σ ∈ Pl.decompositionSubgroup ℚ, ∀ x ∈ P0, ModularCurve.JH.tateGaloisRep M H p σ x ∈ P0 := by
   have hPstab := corner_stable p M H S' i₀ Pl P0 hP0 hcomm hA σ₀ hσ₀I hεσ₀ htwo

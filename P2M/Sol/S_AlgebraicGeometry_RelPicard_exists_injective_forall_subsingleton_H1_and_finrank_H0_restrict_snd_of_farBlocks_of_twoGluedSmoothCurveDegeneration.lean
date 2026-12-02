@@ -105,29 +105,6 @@ theorem liftSnd_comp (s : {p : Spec (CommRingCat.of Ω) ⟶ pullback c (specMap 
     (hs : Set.range s.1.base ⊆ Set.range i₂.1.base) : (liftSnd c i₂ s hs).1 ≫ i₂.1 = s.1 :=
   (IsClosedImmersion.existsUnique_comp_eq_of_range_subset_of_isReduced i₂.1 s.1 hs).choose_spec.1
 
-theorem eq_liftSnd (s : {p : Spec (CommRingCat.of Ω) ⟶ pullback c (specMap R Ω) // p ≫ pullback.snd c (specMap R Ω) = 𝟙 _})
-    (hs : Set.range s.1.base ⊆ Set.range i₂.1.base) (p : {p : Spec (CommRingCat.of Ω) ⟶ C₂ // p ≫ c₂ = 𝟙 _})
-    (hp : p.1 ≫ i₂.1 = s.1) : p = liftSnd c i₂ s hs :=
-  Subtype.ext ((cancel_mono i₂.1).mp (hp.trans (liftSnd_comp c i₂ s hs).symm))
-
-theorem eq_of_liftSnd_eq
-    (s s' : {p : Spec (CommRingCat.of Ω) ⟶ pullback c (specMap R Ω) // p ≫ pullback.snd c (specMap R Ω) = 𝟙 _})
-    (hs : Set.range s.1.base ⊆ Set.range i₂.1.base) (hs' : Set.range s'.1.base ⊆ Set.range i₂.1.base)
-    (h : liftSnd c i₂ s hs = liftSnd c i₂ s' hs') : s = s' :=
-  Subtype.ext (by rw [← liftSnd_comp c i₂ s hs, ← liftSnd_comp c i₂ s' hs', h])
-
-theorem range_liftSnd_comp
-    (s : {p : Spec (CommRingCat.of Ω) ⟶ pullback c (specMap R Ω) // p ≫ pullback.snd c (specMap R Ω) = 𝟙 _})
-    (hs : Set.range s.1.base ⊆ Set.range i₂.1.base) :
-    Set.range ((liftSnd c i₂ s hs).1 ≫ i₂.1).base = Set.range s.1.base := by
-  rw [liftSnd_comp]
-
-theorem range_subset_W₂ {X : Scheme.{u}} {S r₁ r₂ : Set X} (W₂ : X.Opens) (hW₂ : (W₂ : Set X) = r₁ᶜ)
-    (hS : S ⊆ r₂ \ r₁) : S ⊆ W₂ := by
-  intro z hz
-  have : z ∈ (W₂ : Set X) := by rw [hW₂]; exact (hS hz).2
-  exact this
-
 end S1
 
 section S2

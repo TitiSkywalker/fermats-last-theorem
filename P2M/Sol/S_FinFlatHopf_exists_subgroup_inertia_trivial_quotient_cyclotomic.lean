@@ -147,54 +147,9 @@ theorem hact_actDevice (e : WithConv (H →ₐ[R] (AlgebraicClosure ℚ)) ≃ M)
     exact hfg x
   rw [hg, actDevice_of_fixes e σ hσ, Equiv.symm_apply_apply]
 
-lemma actDevice_eq_smul [SMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) M] (e : WithConv (H →ₐ[R] (AlgebraicClosure ℚ)) ≃ M)
-    (he_act : ∀ (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (f g : WithConv (H →ₐ[R] (AlgebraicClosure ℚ))),
-      (∀ x : H, g x = σ (f x)) → e g = σ • e f)
-    (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (hσ : FixesBase R σ) (m : M) : actDevice e σ m = σ • m := by
-  rw [actDevice_of_fixes e σ hσ]
-  conv_rhs => rw [← e.apply_symm_apply m]
-  exact he_act σ (e.symm m) (compPoint σ hσ (e.symm m)) (fun x => rfl)
-
-theorem hstab_actDevice [SMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) M] (e : WithConv (H →ₐ[R] (AlgebraicClosure ℚ)) ≃ M)
-    (he_act : ∀ (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (f g : WithConv (H →ₐ[R] (AlgebraicClosure ℚ))),
-      (∀ x : H, g x = σ (f x)) → e g = σ • e f)
-    (I : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (hI : ∀ σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), FixesBase R σ → σ ∈ I)
-    (S : Set M) (hS : ∀ σ ∈ I, ∀ x ∈ S, σ • x ∈ S)
-    (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (x : M) (hx : x ∈ S) : actDevice e σ x ∈ S := by
-  by_cases hσ : FixesBase R σ
-  · rw [actDevice_eq_smul e he_act σ hσ]
-    exact hS σ (hI σ hσ) x hx
-  · rw [actDevice_of_not_fixes e σ hσ]
-    exact hx
-
 lemma fixesBase_subring_iff (B : Subring (AlgebraicClosure ℚ)) (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :
     FixesBase B σ ↔ ∀ x ∈ B, σ x = x :=
   ⟨fun h x hx => h ⟨x, hx⟩, fun h r => h r.1 r.2⟩
-
-lemma fixesBase_one : FixesBase R (1 : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :=
-  fun _ => rfl
-
-lemma fixesBase_mul (σ τ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (hσ : FixesBase R σ) (hτ : FixesBase R τ) : FixesBase R (σ * τ) := fun r => by
-  change σ (τ (algebraMap R (AlgebraicClosure ℚ) r)) = algebraMap R (AlgebraicClosure ℚ) r
-  rw [hτ r, hσ r]
-
-lemma fixesBase_inv (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (hσ : FixesBase R σ) :
-    FixesBase R σ⁻¹ := fun r => by
-  have h := congrArg σ.symm (hσ r)
-  rw [AlgEquiv.symm_apply_apply] at h
-  exact h.symm
-
-variable (R) in
-
-def fixers : Subgroup (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) where
-  carrier := {σ | FixesBase R σ}
-  one_mem' := fixesBase_one
-  mul_mem' := fun {σ τ} hσ hτ => fixesBase_mul σ τ hσ hτ
-  inv_mem' := fun {σ} hσ => fixesBase_inv σ hσ
-
-lemma mem_fixers_iff (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) :
-    σ ∈ fixers R ↔ FixesBase R σ := Iff.rfl
 
 def fixAlgEquiv (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (hσ : FixesBase R σ) :
     (AlgebraicClosure ℚ) ≃ₐ[R] (AlgebraicClosure ℚ) :=
@@ -207,26 +162,10 @@ lemma toAlgHom_fixAlgEquiv (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClos
     (hσ : FixesBase R σ) : (fixAlgEquiv σ hσ).toAlgHom = fixAlgHom σ hσ :=
   AlgHom.ext fun _ => rfl
 
-lemma fixAlgEquiv_symm_apply (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (hσ : FixesBase R σ) (x : AlgebraicClosure ℚ) : (fixAlgEquiv σ hσ).symm x = σ⁻¹ x := rfl
-
 lemma toConv_toAlgHom_comp (σ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
     (hσ : FixesBase R σ) (f : WithConv (H →ₐ[R] (AlgebraicClosure ℚ))) :
     toConv ((fixAlgEquiv σ hσ).toAlgHom.comp f.ofConv) = compPoint σ hσ f := by
   rw [toAlgHom_fixAlgEquiv]
-  rfl
-
-lemma compPoint_compPoint (σ τ : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (hσ : FixesBase R σ) (hτ : FixesBase R τ) (f : WithConv (H →ₐ[R] (AlgebraicClosure ℚ))) :
-    compPoint σ hσ (compPoint τ hτ f) = compPoint (σ * τ) (fixesBase_mul σ τ hσ hτ) f := by
-  apply ofConv_injective
-  ext x
-  rfl
-
-lemma compPoint_one (f : WithConv (H →ₐ[R] (AlgebraicClosure ℚ))) :
-    compPoint 1 fixesBase_one f = f := by
-  apply ofConv_injective
-  ext x
   rfl
 
 theorem hstab_actDevice_of_fixers (e : WithConv (H →ₐ[R] (AlgebraicClosure ℚ)) ≃ M) (S : Set M)
@@ -340,10 +279,6 @@ lemma mul_symm_neg (f : WithConv (X →ₐ[S] L)) : f * e.symm (-(e f)) = 1 := b
   apply e.injective
   rw [he_add, Equiv.apply_symm_apply, add_neg_cancel, e_one e he_add]
 
-lemma symm_neg_mul (f : WithConv (X →ₐ[S] L)) : e.symm (-(e f)) * f = 1 := by
-  apply e.injective
-  rw [he_add, Equiv.apply_symm_apply, neg_add_cancel, e_one e he_add]
-
 lemma e_symm_add (m n : M) : e.symm (m + n) = e.symm m * e.symm n := by
   apply e.injective
   rw [he_add, Equiv.apply_symm_apply, Equiv.apply_symm_apply, Equiv.apply_symm_apply]
@@ -440,9 +375,6 @@ def pullPoint (g : WithConv (Y →ₐ[S] L)) : WithConv (X →ₐ[S] L) :=
 
 @[scoped simp] lemma pullPoint_apply (g : WithConv (Y →ₐ[S] L)) (x : X) : pullPoint π g x = g (π x) := rfl
 
-lemma ofConv_pullPoint (g : WithConv (Y →ₐ[S] L)) :
-    (pullPoint π g).ofConv = g.ofConv.comp (π : X →ₐ[S] Y) := rfl
-
 lemma pullPoint_injective (hπ : Function.Surjective π) :
     Function.Injective (pullPoint (L := L) π) := by
   intro g g' h
@@ -453,12 +385,6 @@ lemma pullPoint_mul (g g' : WithConv (Y →ₐ[S] L)) :
     pullPoint π (g * g') = pullPoint π g * pullPoint π g' := by
   apply ofConv_injective
   exact AlgHom.convMul_comp_bialgHom_distrib g g' π
-
-lemma pullPoint_one : pullPoint π (1 : WithConv (Y →ₐ[S] L)) = 1 := by
-  apply ofConv_injective
-  ext x
-  change (1 : WithConv (Y →ₐ[S] L)) (π x) = (1 : WithConv (X →ₐ[S] L)) x
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply, CoalgHomClass.counit_comp_apply]
 
 lemma pullPoint_pointwise (σ : L → L) (g g' : WithConv (Y →ₐ[S] L))
     (h : ∀ y : Y, g' y = σ (g y)) : ∀ x : X, pullPoint π g' x = σ (pullPoint π g x) :=
@@ -504,19 +430,8 @@ lemma quotPts_he_add (he_add : ∀ f g, e (f * g) = e f + e g) (g g' : WithConv 
   change e (pullPoint π (g * g')) = e (pullPoint π g) + e (pullPoint π g')
   rw [pullPoint_mul, he_add]
 
-lemma quotPts_he_act (act : (L → L) → M → M)
-    (he_act : ∀ (σ : L → L) (f g : WithConv (X →ₐ[S] L)),
-      (∀ x : X, g x = σ (f x)) → e g = act σ (e f))
-    (σ : L → L) (g g' : WithConv (Y →ₐ[S] L)) (h : ∀ y : Y, g' y = σ (g y)) :
-    ((quotPtsEquiv π e K hπ hfac g' : K) : M) = act σ ((quotPtsEquiv π e K hπ hfac g : K) : M) := by
-  rw [coe_quotPtsEquiv, coe_quotPtsEquiv]
-  exact he_act σ _ _ (pullPoint_pointwise π σ g g' h)
-
 lemma natCard_quotPts : Nat.card (WithConv (Y →ₐ[S] L)) = Nat.card K :=
   Nat.card_congr (quotPtsEquiv π e K hπ hfac)
-
-lemma finite_quotPts [Finite K] : Finite (WithConv (Y →ₐ[S] L)) :=
-  Finite.of_equiv _ (quotPtsEquiv π e K hπ hfac).symm
 
 end factor
 p2m_reactivate "P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf.W4"
@@ -820,13 +735,6 @@ lemma ptsEquiv_mul (F G : WithConv (S ⊗[R] H →ₐ[S] L)) :
       (toConv G.ofConv.toLinearMap)
   rw [hL, hR]
 
-lemma ptsEquiv_one : ptsEquiv (1 : WithConv (S ⊗[R] H →ₐ[S] L)) = (1 : WithConv (H →ₐ[R] L)) := by
-  apply ofConv_injective
-  ext h
-  change (1 : WithConv (S ⊗[R] H →ₐ[S] L)) ((1 : S) ⊗ₜ[R] h) = (1 : WithConv (H →ₐ[R] L)) h
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply, TensorProduct.counit_tmul,
-    CommSemiring.counit_apply, Algebra.smul_def, mul_one, ← IsScalarTower.algebraMap_apply]
-
 variable {M : Type}
 
 lemma he_add_baseChange [Add M] (e : WithConv (H →ₐ[R] L) ≃ M)
@@ -840,15 +748,6 @@ lemma he_act_baseChange {Γ : Type} [SMul Γ M] (act : Γ → L → L) (e : With
     (σ : Γ) (F G : WithConv (S ⊗[R] H →ₐ[S] L)) (hFG : ∀ x : S ⊗[R] H, G x = act σ (F x)) :
     (ptsEquiv.trans e) G = σ • (ptsEquiv.trans e) F :=
   he_act σ (ptsEquiv F) (ptsEquiv G) fun x => hFG ((1 : S) ⊗ₜ[R] x)
-
-lemma pointwise_baseChange_of_pointwise (τ : L →ₐ[S] L) (F G : WithConv (S ⊗[R] H →ₐ[S] L))
-    (hfg : ∀ x : H, ptsEquiv G x = τ (ptsEquiv F x)) : ∀ x : S ⊗[R] H, G x = τ (F x) := by
-  have : G.ofConv = τ.comp F.ofConv := by
-    apply Algebra.TensorProduct.ext_ring
-    ext x
-    simpa using hfg x
-  intro x
-  exact congrArg (fun φ : S ⊗[R] H →ₐ[S] L => φ x) this
 
 end generic
 p2m_reactivate "P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf.W4"
@@ -864,20 +763,6 @@ abbrev algebraOfSubring (p : ℕ) (B : Subring (AlgebraicClosure ℚ))
       map_mul' := fun a b => Subtype.ext (by simp)
       map_zero' := Subtype.ext (by simp)
       map_add' := fun a b => Subtype.ext (by simp) }
-
-lemma algebraMap_algebraOfSubring_apply (p : ℕ) (B : Subring (AlgebraicClosure ℚ))
-    (hB : ∀ q : ℚ, q ∈ GaloisRep.ratLocalizedAt p → algebraMap ℚ (AlgebraicClosure ℚ) q ∈ B)
-    (q : GaloisRep.ratLocalizedAt p) :
-    letI := algebraOfSubring p B hB
-    ((algebraMap (GaloisRep.ratLocalizedAt p) B q : B) : AlgebraicClosure ℚ) =
-      algebraMap ℚ (AlgebraicClosure ℚ) q := rfl
-
-lemma isScalarTower_algebraOfSubring (p : ℕ) (B : Subring (AlgebraicClosure ℚ))
-    (hB : ∀ q : ℚ, q ∈ GaloisRep.ratLocalizedAt p → algebraMap ℚ (AlgebraicClosure ℚ) q ∈ B) :
-    letI := algebraOfSubring p B hB
-    IsScalarTower (GaloisRep.ratLocalizedAt p) B (AlgebraicClosure ℚ) := by
-  letI := algebraOfSubring p B hB
-  exact IsScalarTower.of_algebraMap_eq fun q => rfl
 
 end subringBase
 p2m_reactivate "P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf.W4"
@@ -1373,10 +1258,6 @@ abbrev Rbar : Type := R ⧸ Module.annihilator R M
 
 abbrev moduleRbar : Module (Rbar R M) M := Module.quotientAnnihilator
 
-lemma mk_smul_eq (r : R) (m : M) :
-    letI := moduleRbar R M
-    (Ideal.Quotient.mk (Module.annihilator R M) r) • m = r • m := rfl
-
 scoped instance finite_Rbar [Finite M] : Finite (Rbar R M) := by
   haveI : Finite (AddMonoid.End M) :=
     Finite.of_injective (fun f : AddMonoid.End M => (f : M → M)) DFunLike.coe_injective
@@ -1417,11 +1298,6 @@ abbrev Scal : Type := ↥(scalSubring R M u IP)
 abbrev moduleScal : Module (Scal R M u IP) M :=
   letI := moduleRbar R M
   Module.compHom M (scalSubring R M u IP).subtype
-
-lemma scal_smul_def (r : Scal R M u IP) (m : M) :
-    letI := moduleScal R M u IP
-    letI := moduleRbar R M
-    r • m = (r : Rbar R M) • m := rfl
 
 lemma isLocalRing_scal [IsLocalRing R] [Finite M] [Nontrivial M] (p : ℕ) (hp : p.Prime)
     (hR : Nat.card (IsLocalRing.ResidueField R) = p) :
@@ -1686,8 +1562,6 @@ def mulBy (r : Rsc) : Pts R C →* Pts R C where
   map_one' := by rw [Equiv.symm_apply_eq, e_one eC heC, smul_zero]
   map_mul' f g := by rw [heC, smul_add, e_symm_add eC heC]
 
-lemma mulBy_apply (r : Rsc) (f : Pts R C) : mulBy eC heC r f = eC.symm (r • eC f) := rfl
-
 lemma mulBy_one' : mulBy eC heC (1 : Rsc) = MonoidHom.id _ :=
   MonoidHom.ext fun f => by
     show eC.symm ((1 : Rsc) • eC f) = f
@@ -1740,10 +1614,6 @@ abbrev trModule : Module Rsc (Nadd R C) where
       rw [mulBy_zero, map_one]
     rw [h1]
     rfl
-
-lemma trModule_smul_apply (r : Rsc) (χ : Nadd R C) (f : Pts R C) :
-    letI := trModule eC heC (Rsc := Rsc)
-    toMul (r • χ) f = toMul χ (eC.symm (r • eC f)) := rfl
 
 end transposeModule
 p2m_reactivate "P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf P2MW.S_FinFlatHopf_exists_subgroup_inertia_trivial_quotient_cyclotomic.FinFlatHopf.W4"

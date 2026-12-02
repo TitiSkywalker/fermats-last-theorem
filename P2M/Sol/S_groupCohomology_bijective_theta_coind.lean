@@ -57,9 +57,6 @@ noncomputable def lcU (X : Rep.{u} k U) : levelCocycles₂ r (Rep.coind U.subtyp
 noncomputable def sh2 (X : Rep.{u} k U) : continuousH2 r (Rep.coind U.subtype X) →ₗ[k] continuousH2 (r.comp U.subtype) X :=
   continuousH2Map (rH := r) (rG := r.comp U.subtype) U.subtype (fun _ => rfl) (ev U X) (fun u c => hev U X u c)
 
-lemma sh2_π (X : Rep.{u} k U) (c : levelCocycles₂ r (Rep.coind U.subtype X)) :
-    sh2 U r X (continuousH2π r _ c) = continuousH2π _ X (lcU U r X c) := rfl
-
 lemma coe_lcU (X : Rep.{u} k U) (c : levelCocycles₂ r (Rep.coind U.subtype X)) (st : U × U) :
     (lcU U r X c : U × U → X) st = ((c : G × G → Rep.coind U.subtype X) ((st.1 : G), (st.2 : G)) : G → X) 1 := rfl
 
@@ -187,9 +184,6 @@ noncomputable def ptw : Rep.coind U.subtype NU →ₗ[k] Rep.coind U.subtype DU 
     (fun c f g => by apply Subtype.ext; funext h; show φU (c • (f : G → NU) h) _ = c • φU _ _; rw [map_smul, LinearMap.smul_apply])
     (fun f g g' => by apply Subtype.ext; funext h; show φU _ ((g : G → DU) h + (g' : G → DU) h) = φU _ _ + φU _ _; rw [map_add])
     (fun c f g => by apply Subtype.ext; funext h; show φU _ (c • (g : G → DU) h) = c • φU _ _; rw [map_smul])
-
-lemma coe_ptw (f : Rep.coind U.subtype NU) (g : Rep.coind U.subtype DU) (h : G) :
-    (ptw φU hφU f g : G → Nμ) h = φU ((f : G → NU) h) ((g : G → DU) h) := rfl
 
 theorem ptw_equivariant :
     Rep.IsEquivariantBilinear (Rep.coind U.subtype NU) (Rep.coind U.subtype DU) (Rep.coind U.subtype (Rep.res U.subtype Nμ))

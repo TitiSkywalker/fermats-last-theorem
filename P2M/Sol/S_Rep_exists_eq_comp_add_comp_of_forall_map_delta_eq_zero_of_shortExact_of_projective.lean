@@ -71,9 +71,6 @@ def homOfAddMonoidHom {G : Type} [Group G] (X C : Rep.{0} ℤ G) (φ : X →+ C)
     (hφ : ∀ (g : G) (x : X), φ (X.ρ g x) = C.ρ g (φ x)) : X ⟶ C :=
   homOfLinear (toIntLinearMapOfModules _ _ φ) hφ
 
-theorem homOfAddMonoidHom_hom_apply {G : Type} [Group G] (X C : Rep.{0} ℤ G) (φ : X →+ C)
-    (hφ : ∀ (g : G) (x : X), φ (X.ρ g x) = C.ρ g (φ x)) (x : X) : (homOfAddMonoidHom X C φ hφ).hom x = φ x := rfl
-
 private def _root_.KerStep.normAdd {G : Type} [Group G] [Fintype G] (X C : Rep.{0} ℤ G) (k : X →+ C) : X →+ C := Gen.normAdd X C k
 
 p2m_export "KerStep" "normAdd"
@@ -108,18 +105,6 @@ theorem comp_norm {G : Type} [Group G] [Fintype G] {X' X C : Rep.{0} ℤ G} (a :
   rw [norm_hom_apply, norm_hom_apply]
   refine Finset.sum_congr rfl (fun g _ => ?_)
   rw [AddMonoidHom.comp_apply, addHom_apply, Rep.hom_comm_apply]
-
-theorem norm_comp {G : Type} [Group G] [Fintype G] {X C C' : Rep.{0} ℤ G} (k : X →+ C) (c : C ⟶ C') :
-    norm X C k ≫ c = norm X C' ((addHom c).comp k) := by
-  apply Rep.hom_ext
-  apply DFunLike.ext
-  intro x
-  change c.hom ((norm X C k).hom x) = (norm X C' ((addHom c).comp k)).hom x
-  rw [norm_hom_apply, norm_hom_apply]
-  change Gen.addHom c _ = _
-  rw [map_sum]
-  refine Finset.sum_congr rfl (fun g _ => ?_)
-  rw [Gen.addHom_apply, AddMonoidHom.comp_apply, addHom_apply, Rep.hom_comm_apply]
 
 end KerStep
 p2m_reactivate "P2MW.S_Rep_exists_eq_comp_add_comp_of_forall_map_delta_eq_zero_of_shortExact_of_projective.KerStep.Gen P2MW.S_Rep_exists_eq_comp_add_comp_of_forall_map_delta_eq_zero_of_shortExact_of_projective.KerStep"

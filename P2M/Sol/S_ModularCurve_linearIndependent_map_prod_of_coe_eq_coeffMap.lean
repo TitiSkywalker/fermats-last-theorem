@@ -130,18 +130,6 @@ theorem ModularCurve.linearIndependent_map_prod_of_coe_eq_coeffMap
         rw [hι, coeffMap_coeff])
     hv
 
-p2m_open_scoped "ModularCurve" in
-
-theorem ModularCurve.linearIndependent_map_of_coe_eq_coeffMap
-    (F₀ : IntermediateField k₀ (LaurentSeries k₀)) (F : IntermediateField k (LaurentSeries k))
-    (ι : F₀ →+* F) (hι : ∀ x : F₀, ((ι x : F) : LaurentSeries k) = coeffMap σ (x : LaurentSeries k₀))
-    {n : ℕ} {v : Fin n → F₀} (hv : LinearIndependent k₀ v) :
-    LinearIndependent k (fun j => (ι (v j) : F)) :=
-  LinearIndependent.map_of_coord σ F₀.laurentCoeffs F₀.laurentCoeffs_injective F.laurentCoeffs
-    (fun x => (ι x : F)) (fun x n => by
-      show ((ι x : F) : LaurentSeries k).coeff n = σ ((x : LaurentSeries k₀).coeff n)
-      rw [hι, coeffMap_coeff]) hv
-
 end CoeffTransfer
 p2m_reactivate "P2MW.S_ModularCurve_linearIndependent_map_prod_of_coe_eq_coeffMap.IntermediateField"
 

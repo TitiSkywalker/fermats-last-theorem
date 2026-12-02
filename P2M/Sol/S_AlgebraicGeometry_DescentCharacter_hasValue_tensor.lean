@@ -58,9 +58,6 @@ theorem scalarEnd_app (r : Γ(X, ⊤)) (P : X.Modules) (U : X.Opens) (s : Γ(P, 
 noncomputable abbrev bconst (f : X ⟶ Spec (CommRingCat.of R)) (c : R) : Γ(X, ⊤) :=
   f.appTop ((Scheme.ΓSpecIso (CommRingCat.of R)).inv c)
 
-theorem baseSection_eq (f : X ⟶ Spec (CommRingCat.of R)) (c : R) (U : X.Opens) :
-    baseSection f c U = resTop (bconst f c) U := rfl
-
 theorem isBaseScalar_scalarEnd (f : X ⟶ Spec (CommRingCat.of R)) (c : R) (P : X.Modules) :
     IsBaseScalar f (scalarEnd (bconst f c) P) c :=
   fun _ _ => rfl

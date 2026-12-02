@@ -11,12 +11,6 @@ set_option autoImplicit false
 
 namespace GaloisRep p2m_export "GaloisRep" "ratLocalizedAt" end GaloisRep
 p2m_open_scoped "GaloisRep" in
-theorem GaloisRep.intCast_mem_ratLocalizedAt (ℓ : ℕ) (s : ℤ) : (s : ℚ) ∈ GaloisRep.ratLocalizedAt ℓ := by
-  change (s : ℚ).den.Coprime ℓ
-  rw [Rat.den_intCast]
-  exact Nat.coprime_one_left ℓ
-
-p2m_open_scoped "GaloisRep" in
 theorem GaloisRep.inv_intCast_mem_ratLocalizedAt {ℓ : ℕ} (hℓ : ℓ.Prime) {s : ℤ} (hs : ¬ (ℓ : ℤ) ∣ s) :
     (s : ℚ)⁻¹ ∈ GaloisRep.ratLocalizedAt ℓ := by
   change ((s : ℚ)⁻¹).den.Coprime ℓ

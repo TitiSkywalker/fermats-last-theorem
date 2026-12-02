@@ -63,13 +63,6 @@ abbrev φ (B : Type u) [CommRing B] [IsDomain B] : B →+* (S B).functionField :
 theorem φ_injective : Function.Injective (φ B) :=
   (γ_injective ⊤ trivial).comp (ConcreteCategory.bijective_of_isIso (Scheme.ΓSpecIso (CommRingCat.of B)).inv).1
 
-theorem γ_rO_top {O : (S B).Opens} (h : genericPoint (S B) ∈ O) (a : Γ(S B, ⊤)) :
-    γ O h (rO le_top a) = γ ⊤ trivial a :=
-  γ_res le_top h a
-
-theorem imle (g : Y ⟶ Spec (CommRingCat.of B)) [IsOpenImmersion g] {O O' : Y.Opens} (hle : O' ≤ O) : g ''ᵁ O' ≤ g ''ᵁ O :=
-  fun _ ⟨y, hy, e⟩ => ⟨y, hle hy, e⟩
-
 theorem mem_img (g : Y ⟶ Spec (CommRingCat.of B)) [IsOpenImmersion g] {O : (S B).Opens} (hO : O ≤ Scheme.Hom.opensRange g) (hne : (O : Set (S B)).Nonempty) :
     genericPoint (S B) ∈ g ''ᵁ (g ⁻¹ᵁ O) := by
   rw [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hO]; exact genericPoint_mem hne

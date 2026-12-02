@@ -53,137 +53,9 @@ theorem inv_over (e : A ≅ A') (he : e.hom ≫ f' = f) : e.inv ≫ f = f' := by
     (P : SchemeHomOver t f') : mapPt e.hom he (mapPt e.inv (inv_over e he) P) = P := by
   apply Subtype.ext; simp [mapPt_coe]
 
-theorem mapPt_hom_injective (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} :
-    Function.Injective (mapPt (T := T) (t := t) e.hom he) := by
-  intro P Q h
-  rw [← mapPt_inv_hom e he P, h, mapPt_inv_hom]
-
-theorem mapPt_comp {A'' : Scheme.{u}} {f'' : A'' ⟶ Spec (CommRingCat.of S)} (θ : A ⟶ A') (hθ : θ ≫ f' = f)
-    (θ' : A' ⟶ A'') (hθ' : θ' ≫ f'' = f') {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    mapPt (θ ≫ θ') (by rw [Category.assoc, hθ', hθ]) P = mapPt θ' hθ' (mapPt θ hθ P) := by
-  apply Subtype.ext; simp [mapPt_coe]
-
 end IsoPts
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-
-theorem inv_mul {E E' : FakeEllipticCurve Λ N S} (e : E.A ≅ E'.A) (he : e.hom ≫ E'.f = E.f)
-    (hmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E.f),
-      mapPt e.hom he (E.L.mul t P Q) = E'.L.mul t (mapPt e.hom he P) (mapPt e.hom he Q))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P Q : SchemeHomOver t E'.f) :
-    mapPt e.inv (inv_over e he) (E'.L.mul t P Q) = E.L.mul t (mapPt e.inv (inv_over e he) P) (mapPt e.inv (inv_over e he) Q) := by
-  apply mapPt_hom_injective e he
-  rw [mapPt_hom_inv, hmul, mapPt_hom_inv, mapPt_hom_inv]
-
-theorem inv_act {E E' : FakeEllipticCurve Λ N S} (e : E.A ≅ E'.A)
-    (hact : ∀ x : ↥Λ, E.act x ≫ e.hom = e.hom ≫ E'.act x) (x : ↥Λ) :
-    E'.act x ≫ e.inv = e.inv ≫ E.act x := by
-  rw [← cancel_epi e.hom, ← Category.assoc, ← hact x, Category.assoc, e.hom_inv_id, Category.comp_id, e.hom_inv_id_assoc]
-
-theorem iso_symm {E E' : FakeEllipticCurve Λ N S} (h : FakeEllipticCurve.Iso E E') : FakeEllipticCurve.Iso E' E := by
-  obtain ⟨e, he, hmul, hact, hlev⟩ := h
-  refine ⟨e.symm, inv_over e he, ?_, ?_, ?_⟩
-  · intro T t P Q; exact inv_mul e he hmul t P Q
-  · intro x; exact inv_act e hact x
-  · intro T t P
-    change FactorsThrough E'.lev P ↔ FactorsThrough E.lev (mapPt e.inv (inv_over e he) P)
-    rw [hlev t (mapPt e.inv (inv_over e he) P), mapPt_hom_inv]
-
-theorem iso_trans {E E' E'' : FakeEllipticCurve Λ N S} (h : FakeEllipticCurve.Iso E E') (h' : FakeEllipticCurve.Iso E' E'') :
-    FakeEllipticCurve.Iso E E'' := by
-  obtain ⟨e, he, hmul, hact, hlev⟩ := h
-  obtain ⟨e', he', hmul', hact', hlev'⟩ := h'
-  have hee : (e ≪≫ e').hom ≫ E''.f = E.f := by rw [Iso.trans_hom, Category.assoc, he', he]
-  have hpt : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f),
-      mapPt (e ≪≫ e').hom hee P = mapPt e'.hom he' (mapPt e.hom he P) := fun P => by
-    apply Subtype.ext; simp [mapPt_coe]
-  refine ⟨e ≪≫ e', hee, ?_, ?_, ?_⟩
-  · intro T t P Q; rw [hpt, hpt, hpt, hmul, hmul']
-  · intro x; rw [Iso.trans_hom, ← Category.assoc, hact, Category.assoc, hact', Category.assoc]
-  · intro T t P; rw [hpt, hlev, hlev']
-
-theorem iso_refl (E : FakeEllipticCurve Λ N S) : FakeEllipticCurve.Iso E E := by
-  have h1 : (Iso.refl E.A).hom ≫ E.f = E.f := by simp
-  have hid : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f),
-      mapPt (Iso.refl E.A).hom h1 P = P := fun P => Subtype.ext (by simp [mapPt_coe])
-  refine ⟨Iso.refl _, h1, ?_, ?_, ?_⟩
-  · intro T t P Q; rw [hid, hid, hid]
-  · intro x; simp
-  · intro T t P; rw [hid]
-
-theorem isAtkinLehnerQuotient_congr (r : ℕ) {E E₁ F F₁ : FakeEllipticCurve Λ N S}
-    (h : E.IsAtkinLehnerQuotient r E₁) (hE : FakeEllipticCurve.Iso E F) (hE₁ : FakeEllipticCurve.Iso E₁ F₁) :
-    F.IsAtkinLehnerQuotient r F₁ := by
-  obtain ⟨e, he, emul, eact, elev⟩ := hE
-  obtain ⟨e₁, he₁, e₁mul, e₁act, e₁lev⟩ := hE₁
-  obtain ⟨φr, hφr, ψr, hψr, hφhom, hψhom, hφlin, hψlin, hcomp, hker, hlev⟩ := h
-  have hφ' : (e.inv ≫ φr ≫ e₁.hom) ≫ F₁.f = F.f := by
-    rw [Category.assoc, Category.assoc, he₁, hφr, inv_over e he]
-  have hψ' : (e₁.inv ≫ ψr ≫ e.hom) ≫ F.f = F₁.f := by
-    rw [Category.assoc, Category.assoc, he, hψr, inv_over e₁ he₁]
-
-  have tφ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t F.f),
-      mapPt (e.inv ≫ φr ≫ e₁.hom) hφ' P = mapPt e₁.hom he₁ (mapPt φr hφr (mapPt e.inv (inv_over e he) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
-  have tψ : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t F₁.f),
-      mapPt (e₁.inv ≫ ψr ≫ e.hom) hψ' P = mapPt e.hom he (mapPt ψr hψr (mapPt e₁.inv (inv_over e₁ he₁) P)) :=
-    fun P => Subtype.ext (by simp [mapPt_coe])
-
-  have one_e : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)), mapPt e.inv (inv_over e he) (F.L.one t) = E.L.one t := by
-    intro T t
-    set x := mapPt e.inv (inv_over e he) (F.L.one t) with hx
-    have hxx : E.L.mul t x x = x := by rw [hx, ← inv_mul e he emul, F.L.one_mul]
-    letI := E.L.pointGroup t
-    have h2 : x * x = x * 1 := by rw [mul_one]; exact hxx
-    exact mul_left_cancel h2
-  have one_e₁ : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)), mapPt e₁.hom he₁ (E₁.L.one t) = F₁.L.one t := by
-    intro T t
-    set x := mapPt e₁.hom he₁ (E₁.L.one t) with hx
-    have hxx : F₁.L.mul t x x = x := by rw [hx, ← e₁mul, E₁.L.one_mul]
-    letI := F₁.L.pointGroup t
-    have h2 : x * x = x * 1 := by rw [mul_one]; exact hxx
-    exact mul_left_cancel h2
-  refine ⟨e.inv ≫ φr ≫ e₁.hom, hφ', e₁.inv ≫ ψr ≫ e.hom, hψ', ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
-  · intro T t P Q
-    rw [tφ, tφ, tφ, inv_mul e he emul, hφhom, e₁mul]
-  · intro T t P Q
-    rw [tψ, tψ, tψ, inv_mul e₁ he₁ e₁mul, hψhom, emul]
-  · intro x
-    calc F.act x ≫ (e.inv ≫ φr ≫ e₁.hom) = (F.act x ≫ e.inv) ≫ φr ≫ e₁.hom := by simp only [Category.assoc]
-      _ = e.inv ≫ (E.act x ≫ φr) ≫ e₁.hom := by rw [inv_act e eact x]; simp only [Category.assoc]
-      _ = e.inv ≫ φr ≫ (E₁.act x ≫ e₁.hom) := by rw [hφlin x]; simp only [Category.assoc]
-      _ = (e.inv ≫ φr ≫ e₁.hom) ≫ F₁.act x := by rw [e₁act x]; simp only [Category.assoc]
-  · intro x
-    calc F₁.act x ≫ (e₁.inv ≫ ψr ≫ e.hom) = (F₁.act x ≫ e₁.inv) ≫ ψr ≫ e.hom := by simp only [Category.assoc]
-      _ = e₁.inv ≫ (E₁.act x ≫ ψr) ≫ e.hom := by rw [inv_act e₁ e₁act x]; simp only [Category.assoc]
-      _ = e₁.inv ≫ ψr ≫ (E.act x ≫ e.hom) := by rw [hψlin x]; simp only [Category.assoc]
-      _ = (e₁.inv ≫ ψr ≫ e.hom) ≫ F.act x := by rw [eact x]; simp only [Category.assoc]
-  · intro hr
-    obtain ⟨h1, h2⟩ := hcomp hr
-    constructor
-    · simp only [Category.assoc]
-      rw [e₁.hom_inv_id_assoc, ← Category.assoc φr, h1, eact, e.inv_hom_id_assoc]
-    · simp only [Category.assoc]
-      rw [e.hom_inv_id_assoc, ← Category.assoc ψr, h2, e₁act, e₁.inv_hom_id_assoc]
-  · intro T t P
-    rw [tφ, ← one_e₁ t, (mapPt_hom_injective e₁ he₁).eq_iff, hker]
-    refine forall_congr' fun m => forall_congr' fun n => forall_congr' fun _ => ?_
-
-    have hconj : pushPt (E.act m) (E.act_over m) (mapPt e.inv (inv_over e he) P) =
-        mapPt e.inv (inv_over e he) (pushPt (F.act m) (F.act_over m) P) := by
-      apply Subtype.ext
-      simp only [pushPt, mapPt_coe, Category.assoc, inv_act e eact m]
-    rw [hconj, ← one_e t]
-    constructor
-    · intro hP
-      have := congrArg (mapPt e.hom he) hP
-      rwa [mapPt_hom_inv, mapPt_hom_inv] at this
-    · intro hP; rw [hP]
-  · intro T t P hP
-    rw [tφ, ← e₁lev]
-    apply hlev
-    rw [elev, mapPt_hom_inv]
-    exact hP
 
 end ALGlue
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isAtkinLehnerQuotient_comp.ALGlue"
@@ -210,10 +82,6 @@ theorem aP_mul (x y : ↥Λ) (h : (x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]) �
     aP E x (aP E y P) = aP E ⟨(x : ℍ[ℚ, a, b]) * (y : ℍ[ℚ, a, b]), h⟩ P := by
   apply Subtype.ext
   simp only [aP_coe, Category.assoc, E.act_mul x y h]
-
-theorem aP_congr {x y : ↥Λ} (h : (x : ℍ[ℚ, a, b]) = (y : ℍ[ℚ, a, b])) (P : SchemeHomOver t E.f) :
-    aP E x P = aP E y P := by
-  obtain rfl : x = y := Subtype.ext h; rfl
 
 theorem aP_add (x y : ↥Λ) (P : SchemeHomOver t E.f) :
     aP E (x + y) P = E.L.mul t (aP E x P) (aP E y P) := E.act_add x y t P
@@ -255,23 +123,6 @@ theorem natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : (((n : ℚ)) : ℍ[ℚ, a, b]
 def PCond (r : ℕ) (m : ℍ[ℚ, a, b]) : Prop :=
   ∃ n : ℤ, m * star m = ((((r : ℤ) * n : ℚ)) : ℍ[ℚ, a, b])
 
-theorem pcond_natCast (r : ℕ) : PCond (a := a) (b := b) r ((r : ℚ) : ℍ[ℚ, a, b]) :=
-  ⟨r, by rw [star_coe, ← coe_mul]; exact congrArg (fun x : ℚ => (x : ℍ[ℚ, a, b])) (by norm_cast)⟩
-
-theorem pcond_intCast_mul (r : ℕ) (z : ℤ) : PCond (a := a) (b := b) r (((z * r : ℤ) : ℚ) : ℍ[ℚ, a, b]) :=
-  ⟨z * z * r, by rw [star_coe, ← coe_mul]; congr 1; push_cast; ring⟩
-
-theorem pcond_mul (hΛ : IsOrder Λ) (r : ℕ) {m m' : ℍ[ℚ, a, b]} (hm : PCond r m) (hm' : m' ∈ Λ) :
-    PCond r (m * m') := by
-  obtain ⟨n, hn⟩ := hm
-  obtain ⟨⟨k, hk⟩, -⟩ := QuaternionAlgebra.IsOrder.exists_intCast_eq_nrd_and_exists_intCast_eq_trd hΛ hm'
-  refine ⟨n * k, ?_⟩
-  calc m * m' * star (m * m') = m * (m' * star m') * star m := by rw [star_mul]; simp only [mul_assoc]
-    _ = m * ((nrd m' : ℚ) : ℍ[ℚ, a, b]) * star m := by rw [mul_star_eq_coe_nrd, mul_assoc]
-    _ = ((k : ℚ) : ℍ[ℚ, a, b]) * (m * star m) := by rw [← hk, ← coe_commutes, mul_assoc]
-    _ = (((((r : ℤ) : ℚ) * ((n * k : ℤ) : ℚ) : ℚ)) : ℍ[ℚ, a, b]) := by
-        rw [hn, ← coe_mul]; exact congrArg (fun x : ℚ => (x : ℍ[ℚ, a, b])) (by push_cast; ring)
-
 end Arithmetic
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isAtkinLehnerQuotient_comp.ALGlue"
 
@@ -286,61 +137,6 @@ def Kill (r : ℕ) (P : SchemeHomOver t E.f) : Prop :=
 theorem kill_iff (r : ℕ) (P : SchemeHomOver t E.f) :
     Kill E r P ↔ ∀ m : ↥Λ, PCond r (m : ℍ[ℚ, a, b]) → aP E m P = E.L.one t :=
   ⟨fun h m ⟨n, hn⟩ => h m n hn, fun h m n hn => h m ⟨n, hn⟩⟩
-
-theorem swap (hΛ : IsOrder Λ) (q q' : ℕ) (hqq' : Nat.Coprime q q') (P : SchemeHomOver t E.f)
-    (A1 : ∀ m : ↥Λ, PCond q' (m : ℍ[ℚ, a, b]) → Kill E q (aP E m P)) :
-    ∀ m' : ↥Λ, PCond q (m' : ℍ[ℚ, a, b]) → Kill E q' (aP E m' P) := by
-  classical
-
-  obtain ⟨A, B, hAB⟩ := hqq'.isCoprime
-
-  let e₁ : ↥Λ := ⟨(((A * q : ℤ) : ℚ) : ℍ[ℚ, a, b]), intCast_mem hΛ _⟩
-  let e₂ : ↥Λ := ⟨(((B * q' : ℤ) : ℚ) : ℍ[ℚ, a, b]), intCast_mem hΛ _⟩
-  have he : e₁ + e₂ = ⟨1, hΛ.one_mem⟩ := by
-    apply Subtype.ext
-    show (((A * q : ℤ) : ℚ) : ℍ[ℚ, a, b]) + (((B * q' : ℤ) : ℚ) : ℍ[ℚ, a, b]) = 1
-    rw [← coe_add, ← coe_one]; congr 1; exact_mod_cast hAB
-  let cq : ↥Λ := ⟨((q : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ q⟩
-  let cA : ↥Λ := ⟨((A : ℚ) : ℍ[ℚ, a, b]), intCast_mem hΛ A⟩
-
-  have hP₁ : Kill E q' (aP E e₁ P) := by
-    rw [kill_iff]
-    intro m hm
-
-    have h1 : aP E cq (aP E m P) = E.L.one t := by
-      have := A1 m hm; rw [kill_iff] at this
-      exact this cq (pcond_natCast q)
-    have hmem : ((q : ℚ) : ℍ[ℚ, a, b]) * (m : ℍ[ℚ, a, b]) ∈ Λ := hΛ.mul_mem cq.2 m.2
-    rw [aP_mul E cq m hmem] at h1
-    have hmem2 : ((A : ℚ) : ℍ[ℚ, a, b]) * (((q : ℚ) : ℍ[ℚ, a, b]) * (m : ℍ[ℚ, a, b])) ∈ Λ := hΛ.mul_mem cA.2 hmem
-    have h2 : aP E ⟨_, hmem2⟩ P = E.L.one t := by
-      rw [← aP_mul E cA ⟨_, hmem⟩ hmem2, h1, aP_one]
-    rw [aP_mul E m e₁ (hΛ.mul_mem m.2 e₁.2), ← h2]
-    apply aP_congr
-    show (m : ℍ[ℚ, a, b]) * (((A * q : ℤ) : ℚ) : ℍ[ℚ, a, b]) = ((A : ℚ) : ℍ[ℚ, a, b]) * (((q : ℚ) : ℍ[ℚ, a, b]) * (m : ℍ[ℚ, a, b]))
-    simp only [mul_coe_eq_smul, coe_mul_eq_smul, smul_smul]
-    congr 1
-    push_cast
-    ring
-
-  have hP₂ : ∀ m' : ↥Λ, PCond q (m' : ℍ[ℚ, a, b]) → aP E m' (aP E e₂ P) = E.L.one t := by
-    intro m' hm'
-    have := A1 e₂ (pcond_intCast_mul (a := a) (b := b) q' B); rw [kill_iff] at this
-    exact this m' hm'
-
-  intro m' hm'
-  rw [kill_iff]
-  intro m hm
-  have hsplit : P = E.L.mul t (aP E e₁ P) (aP E e₂ P) := by
-    rw [← aP_add, he, aP_unit]
-  rw [hsplit, aP_hom, hP₂ m' hm', E.L.mul_one, aP_mul E m m' (hΛ.mul_mem m.2 m'.2)]
-  rw [kill_iff] at hP₁
-  exact hP₁ _ (pcond_mul hΛ q' hm m'.2)
-
-theorem swap_iff (hΛ : IsOrder Λ) (q q' : ℕ) (hqq' : Nat.Coprime q q') (P : SchemeHomOver t E.f) :
-    (∀ m : ↥Λ, PCond q' (m : ℍ[ℚ, a, b]) → Kill E q (aP E m P)) ↔
-      (∀ m' : ↥Λ, PCond q (m' : ℍ[ℚ, a, b]) → Kill E q' (aP E m' P)) :=
-  ⟨swap E hΛ q q' hqq' P, swap E hΛ q' q hqq'.symm P⟩
 
 end Kernel
 p2m_reactivate "P2MW.S_CerednikDrinfeld_QM_FakeEllipticCurve_iso_of_isAtkinLehnerQuotient_comp.ALGlue"

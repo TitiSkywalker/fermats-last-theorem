@@ -307,11 +307,6 @@ theorem frobenius_sInv (w : Fin 2 → WittVector p k) (r : Fin 2) :
     WittVector.frobenius (sInv w r) = w r :=
   (WittVector.frobeniusEquiv p k).apply_symm_apply (w r)
 
-theorem sInv_smul (c : WittVector p k) (w : Fin 2 → WittVector p k) :
-    sInv (c • w) = (WittVector.frobeniusEquiv p k).symm c • sInv w := by
-  funext r
-  simp only [sInv, Pi.smul_apply, smul_eq_mul, map_mul]
-
 theorem verschiebung_sumE (w : Fin 2 → WittVector p k) :
     verschiebung (sumE D w) = endAct X.varpiEnd (sumE D (sInv w)) := by
   have h : (fun r => WittVector.frobenius (sInv w r)) = w := funext (frobenius_sInv w)

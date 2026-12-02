@@ -288,14 +288,6 @@ theorem ιO_apply (f : Module.End ℤ ↥(ModularCurve.Period.parabolicHoms ℤ 
     ιO N 𝒪 bZ bO f =
       Matrix.toLinAlgEquiv bO ((LinearMap.toMatrixAlgEquiv bZ f).map (Int.castRingHom 𝒪)) := rfl
 
-theorem ιO_injective [CharZero 𝒪] : Function.Injective (ιO N 𝒪 bZ bO) := by
-  intro f g h
-  rw [ιO_apply, ιO_apply] at h
-  have h1 := (Matrix.toLinAlgEquiv bO).injective h
-  have h2 : LinearMap.toMatrixAlgEquiv bZ f = LinearMap.toMatrixAlgEquiv bZ g :=
-    Matrix.map_injective (RingHom.injective_int (Int.castRingHom 𝒪)) h1
-  exact (LinearMap.toMatrixAlgEquiv bZ).injective h2
-
 theorem ιO_apply_basis (f : Module.End ℤ ↥(ModularCurve.Period.parabolicHoms ℤ (GammaH N ⊤) ℤ))
     (j : I) :
     ιO N 𝒪 bZ bO f (bO j) = ∑ i, ((LinearMap.toMatrixAlgEquiv bZ f i j : ℤ) : 𝒪) • bO i := by
@@ -455,9 +447,6 @@ noncomputable def eBC : (𝒪 ⊗[ℤ] ↥(heckeAlgebra N 2 S)) ≃ₐ[𝒪] hec
   AlgEquiv.ofRingEquiv (f := RingEquiv.ofBijective (latticeBaseChange N S 𝒪)
     ⟨latticeBaseChange_injective N S 𝒪 hint, latticeBaseChange_surjective N S 𝒪⟩)
     fun a => latticeBaseChange_algebraMap N S 𝒪 a
-
-theorem eBC_apply (z : 𝒪 ⊗[ℤ] ↥(heckeAlgebra N 2 S)) :
-    eBC N S 𝒪 hint z = latticeBaseChange N S 𝒪 z := rfl
 
 noncomputable def Λ : heckeBaseAlgebra N S 𝒪 →ₐ[𝒪]
     Module.End 𝒪 ↥(ModularCurve.Period.parabolicHoms 𝒪 (GammaH N ⊤) 𝒪) :=

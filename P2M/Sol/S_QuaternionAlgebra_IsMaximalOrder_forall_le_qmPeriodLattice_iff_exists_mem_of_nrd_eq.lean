@@ -314,17 +314,6 @@ namespace QMHecke12
 
 variable {a b : ℚ}
 
-theorem star_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {x : ℍ[ℚ, a, b]} (hx : x ∈ Λ) : star x ∈ Λ := by
-  obtain ⟨⟨t, n, ht, -⟩, -⟩ := QuaternionAlgebra.IsOrder.exists_int_trd_eq_and_nrd_eq hΛ hx
-  have h : star x = (t : ℤ) • (1 : ℍ[ℚ, a, b]) - x := by
-    have h2 := add_star_eq_coe_trd x
-    rw [ht] at h2
-    have h3 : star x = ((t : ℚ) : ℍ[ℚ, a, b]) - x := by rw [← h2]; abel
-    rw [h3, zsmul_eq_mul, mul_one]
-    norm_cast
-  rw [h]
-  exact Λ.sub_mem (Λ.smul_mem _ hΛ.one_mem) hx
-
 theorem ne_zero_of_hB {q q' : ℕ} [Fact q.Prime] [Fact q'.Prime] (hB : IsIndefiniteRamifiedExactlyAt a b q q') :
     a ≠ 0 ∧ b ≠ 0 := by
   constructor

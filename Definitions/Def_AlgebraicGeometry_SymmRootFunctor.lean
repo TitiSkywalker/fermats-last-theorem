@@ -120,8 +120,6 @@ theorem mk_eq_mk_iff {B : Under (CommRingCat.of R₀)} (x y : Elem c ε R₀ P B
 @[simp] theorem classFunctor_obj (B : Under (CommRingCat.of R₀)) :
     (classFunctor c ε R₀ P).obj B = Quotient (setoid c ε R₀ P B) := rfl
 
-def truePred : StablePred c ε R₀ := ⟨fun _ _ => True, fun _ _ _ => trivial⟩
-
 end functor
 
 section symmRoot

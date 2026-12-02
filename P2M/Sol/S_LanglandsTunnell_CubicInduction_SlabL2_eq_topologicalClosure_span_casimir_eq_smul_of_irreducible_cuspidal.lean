@@ -474,9 +474,6 @@ def Wsp (V : Submodule ℂ (Carrier a b Φ₀)) (c₁ c₂ c₃ : ℂ) : Submodu
 
 variable {ω a b Φ₀}
 
-theorem toL2_mk_coe (f : ↥(automorphicSubmodule ω a b Φ₀)) (h : (f : GA → ℂ) ∈ automorphicSubmodule ω a b Φ₀) :
-    toL2 ω a b Φ₀ ⟨(f : GA → ℂ), h⟩ = toL2 ω a b Φ₀ f := rfl
-
 theorem translateRight_mem_eigSet {V : Submodule ℂ (Carrier a b Φ₀)}
     (htr : ∀ (F : GA → ℂ) (hF : F ∈ cuspFunctions ω a b Φ₀), toL2 ω a b Φ₀ ⟨F, hF.1⟩ ∈ V →
       ∀ (g : GA) (hg : translateRight g F ∈ cuspFunctions ω a b Φ₀), toL2 ω a b Φ₀ ⟨translateRight g F, hg.1⟩ ∈ V)

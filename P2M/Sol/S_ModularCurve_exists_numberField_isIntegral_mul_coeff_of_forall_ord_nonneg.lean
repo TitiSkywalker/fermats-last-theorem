@@ -27,11 +27,6 @@ section NumberFieldPart
 def HasNFCoeffs (z : LaurentSeries (AlgebraicClosure ℚ)) : Prop :=
   ∃ K : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ K ∧ ∀ n, z.coeff n ∈ K
 
-theorem hasNFCoeffs_of_le {z : LaurentSeries (AlgebraicClosure ℚ)}
-    {K K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (hK' : FiniteDimensional ℚ K') (hle : K ≤ K')
-    (h : ∀ n, z.coeff n ∈ K) : HasNFCoeffs z :=
-  ⟨K', hK', fun n => hle (h n)⟩
-
 def packK (K : IntermediateField ℚ (AlgebraicClosure ℚ)) (z : LaurentSeries (AlgebraicClosure ℚ))
     (hz : ∀ n, z.coeff n ∈ K) : LaurentSeries K where
   coeff := fun n => ⟨z.coeff n, hz n⟩

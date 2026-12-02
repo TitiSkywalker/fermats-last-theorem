@@ -163,8 +163,6 @@ variable (O)
 abbrev resD : DualNumber (ResidueField O) →+* ResidueField O :=
   (TrivSqZeroExt.fstHom O (ResidueField O) (ResidueField O)).toRingHom
 
-theorem resD_apply (d : DualNumber (ResidueField O)) : resD O d = TrivSqZeroExt.fst d := rfl
-
 theorem hlD : IsLocalRing (DualNumber (ResidueField O)) := inferInstance
 
 theorem haD : IsArtinianRing (DualNumber (ResidueField O)) :=
@@ -231,8 +229,6 @@ abbrev It (t : A) : Ideal A := Ideal.span {t}
 
 abbrev qt (t : A) : A →ₐ[O] A ⧸ It t := Ideal.Quotient.mkₐ O (It t)
 
-theorem qt_apply (t a : A) : qt (O := O) t a = Ideal.Quotient.mk (It t) a := rfl
-
 theorem qt_surjective (t : A) : Function.Surjective (qt (O := O) t) := Ideal.Quotient.mk_surjective
 
 theorem qt_eq_zero_iff (t a : A) : qt (O := O) t a = 0 ↔ a ∈ Ideal.span {t} :=
@@ -267,9 +263,6 @@ theorem res₀_comp (resA : A →+* ResidueField O) (t : A) (htm : t ∈ RingHom
     (res₀ resA t htm).comp (qt (O := O) t).toRingHom = resA :=
   RingHom.ext fun _ => rfl
 
-theorem res₀_qt (resA : A →+* ResidueField O) (t : A) (htm : t ∈ RingHom.ker resA) (a : A) :
-    res₀ resA t htm (qt (O := O) t a) = resA a := rfl
-
 theorem res₀_surjective (resA : A →+* ResidueField O) (hsA : Function.Surjective resA) (t : A)
     (htm : t ∈ RingHom.ker resA) : Function.Surjective (res₀ resA t htm) := fun c => by
   obtain ⟨a, rfl⟩ := hsA c
@@ -284,10 +277,6 @@ abbrev Bt (t : A) : Subalgebra O (A × A) :=
 
 abbrev π₁ (t : A) : ↥(Bt (O := O) t) →ₐ[O] A := (AlgHom.fst O A A).comp (Bt t).val
 abbrev π₂ (t : A) : ↥(Bt (O := O) t) →ₐ[O] A := (AlgHom.snd O A A).comp (Bt t).val
-
-theorem π₁_apply (t : A) (b : ↥(Bt (O := O) t)) : π₁ t b = (b : A × A).1 := rfl
-
-theorem π₂_apply (t : A) (b : ↥(Bt (O := O) t)) : π₂ t b = (b : A × A).2 := rfl
 
 theorem mem_Bt (t : A) (x : A × A) : x ∈ Bt (O := O) t ↔ qt (O := O) t x.1 = qt (O := O) t x.2 :=
   Iff.rfl
@@ -409,18 +398,6 @@ def τ [IsLocalRing A] [IsArtinianRing A] (resA : A →+* ResidueField O)
       · rfl
       · change (0 : A) * t = (algebraMap O (A × A) o).2 - (algebraMap O (A × A) o).1
         simp
-
-theorem hτ [IsLocalRing A] [IsArtinianRing A] (resA : A →+* ResidueField O)
-    (hcA : resA.comp (algebraMap O A) = residue O) (t : A) (ht0 : t ≠ 0) (htm : t ∈ RingHom.ker resA) :
-    (resD O).comp (τ resA hcA t ht0 htm).toRingHom = resB resA t := rfl
-
-theorem τ_fst [IsLocalRing A] [IsArtinianRing A] (resA : A →+* ResidueField O)
-    (hcA : resA.comp (algebraMap O A) = residue O) (t : A) (ht0 : t ≠ 0) (htm : t ∈ RingHom.ker resA)
-    (b : ↥(Bt (O := O) t)) : TrivSqZeroExt.fst (τ resA hcA t ht0 htm b) = resA (b : A × A).1 := rfl
-
-theorem τ_snd [IsLocalRing A] [IsArtinianRing A] (resA : A →+* ResidueField O)
-    (hcA : resA.comp (algebraMap O A) = residue O) (t : A) (ht0 : t ≠ 0) (htm : t ∈ RingHom.ker resA)
-    (b : ↥(Bt (O := O) t)) : TrivSqZeroExt.snd (τ resA hcA t ht0 htm b) = lam resA t b := rfl
 
 theorem comm₂ [IsLocalRing A] [IsArtinianRing A] (resA : A →+* ResidueField O)
     (hcA : resA.comp (algebraMap O A) = residue O) (t : A) (ht0 : t ≠ 0) (htm : t ∈ RingHom.ker resA) :

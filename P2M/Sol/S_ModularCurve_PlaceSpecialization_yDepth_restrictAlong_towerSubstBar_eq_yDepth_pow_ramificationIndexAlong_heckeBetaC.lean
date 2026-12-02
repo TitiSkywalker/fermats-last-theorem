@@ -61,15 +61,6 @@ theorem isUnit_of_evalAt_ne_zero (v : Place K F) (hv : v.IsRational) {f : F}
     IsUnit (⟨f, hf⟩ : v.toValuationSubring) :=
   (hasValue_evalAt v hv hf).isUnit h
 
-theorem evalAt_ne_zero_of_isUnit (v : Place K F) (hv : v.IsRational) {f : F}
-    (hf : f ∈ v.toValuationSubring) (h : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) :
-    v.evalAt f ≠ 0 := by
-  intro h0
-  have h1 : IsLocalRing.residue v.toValuationSubring ⟨f, hf⟩ ≠ 0 :=
-    (IsLocalRing.residue_ne_zero_iff_isUnit _).mpr h
-  rw [← v.algebraMap_evalAt hv hf, h0, map_zero] at h1
-  exact h1 rfl
-
 theorem evalAt_pow (v : Place K F) (hv : v.IsRational) {f : F}
     (hf : f ∈ v.toValuationSubring) (n : ℕ) : v.evalAt (f ^ n) = v.evalAt f ^ n := by
   induction n with

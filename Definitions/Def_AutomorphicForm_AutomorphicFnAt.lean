@@ -57,15 +57,6 @@ theorem isAutomorphicFnAt_one_trivial (pins : CarrierPins F)
     ⟨by rw [Measure.restrict_apply_univ]; exact hDfin⟩
   exact ⟨⟨fun _ _ => rfl, fun _ _ => by simp⟩, memLp_const 1⟩
 
-theorem not_isCuspAutomorphicFnAt_one (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
-    [@IsProbabilityMeasure _ pins.nS pins.ν] :
-    ¬ IsCuspAutomorphicFnAt F pins ξ (fun _ => (1 : ℂ)) := by
-  intro ⟨_, hcusp⟩
-  letI := pins.nS
-  have h1 : (1 : ℂ) = 0 := by
-    have := hcusp 1; rwa [constantTerm_const] at this
-  exact one_ne_zero h1
-
 end AutomorphicForm
 
 end

@@ -22,38 +22,11 @@ namespace EIT
 
 variable (ℓ : ℕ) [Fact (Nat.Prime ℓ)]
 
-omit [Fact (Nat.Prime ℓ)] in
-
-theorem inv_invariant (hW : SharpUnitInvariant ℓ) :
-    ∀ γ ∈ CongruenceSubgroup.Gamma0 ℓ, ∀ τ : UpperHalfPlane,
-      (sharpUnitFun ℓ (γ • τ))⁻¹ = (sharpUnitFun ℓ τ)⁻¹ :=
-  fun γ hγ τ => by rw [hW γ hγ τ]
-
 theorem sharpUnitSeries_mem_modularFunctionField (hW : SharpUnitInvariant ℓ) :
     sharpUnitSeries ℓ ∈ modularFunctionField ℓ :=
   mem_modularFunctionField_of_hasSum_of_gamma0_invariant ℓ (sharpUnitSeries ℓ)
     ((ℓ : ℚ) ^ (sharpExp ℓ / 2) • (sharpUnitSeries ℓ)⁻¹) (sharpUnitFun ℓ)
     (hasSum_sharpUnitSeries_qParam ℓ) (hasSum_smul_sharpUnitSeries_inv_qParam ℓ) hW
-
-theorem isIntegral_adjoin_jq_sharpUnitSeries (hW : SharpUnitInvariant ℓ) :
-    IsIntegral (Algebra.adjoin ℚ {jq}) (sharpUnitSeries ℓ) :=
-  isIntegral_adjoin_jq_of_hasSum_of_gamma0_invariant ℓ (sharpUnitSeries ℓ)
-    ((ℓ : ℚ) ^ (sharpExp ℓ / 2) • (sharpUnitSeries ℓ)⁻¹) (sharpUnitFun ℓ)
-    (hasSum_sharpUnitSeries_qParam ℓ) (hasSum_smul_sharpUnitSeries_inv_qParam ℓ) hW
-
-theorem isIntegral_adjoin_jq_sharpUnitSeries_inv (hW : SharpUnitInvariant ℓ) :
-    IsIntegral (Algebra.adjoin ℚ {jq}) (sharpUnitSeries ℓ)⁻¹ :=
-  isIntegral_adjoin_jq_of_hasSum_of_gamma0_invariant ℓ (sharpUnitSeries ℓ)⁻¹
-    (((ℓ : ℚ) ^ (sharpExp ℓ / 2))⁻¹ • sharpUnitSeries ℓ) (fun τ => (sharpUnitFun ℓ τ)⁻¹)
-    (hasSum_sharpUnitSeries_inv_qParam ℓ) (hasSum_smul_sharpUnitSeries_qParam ℓ) (inv_invariant ℓ hW)
-
-theorem coe_frickeInvolutionFull_sharpUnitSeries (hW : SharpUnitInvariant ℓ)
-    (hmem : sharpUnitSeries ℓ ∈ modularFunctionFieldFull ℓ) :
-    ((frickeInvolutionFull ℓ ⟨sharpUnitSeries ℓ, hmem⟩ : modularFunctionFieldFull ℓ) : LaurentSeries ℚ) =
-      (ℓ : ℚ) ^ (sharpExp ℓ / 2) • (sharpUnitSeries ℓ)⁻¹ :=
-  coe_frickeInvolutionFull_eq_of_hasSum_of_gamma0_invariant ℓ (sharpUnitSeries ℓ)
-    ((ℓ : ℚ) ^ (sharpExp ℓ / 2) • (sharpUnitSeries ℓ)⁻¹) (sharpUnitFun ℓ)
-    (hasSum_sharpUnitSeries_qParam ℓ) (hasSum_smul_sharpUnitSeries_inv_qParam ℓ) hW hmem
 
 end EIT
 

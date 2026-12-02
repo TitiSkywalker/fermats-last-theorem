@@ -279,13 +279,6 @@ theorem ordDifferential_nonneg (v : Place K F) [v.DCoordGenerates] [Nontrivial �
     {θ : Ω[F⁄K]} (hθ : θ ∈ regularDifferentials K F) : 0 ≤ v.ordDifferential θ :=
   ord_nonneg_of_mem v (differentialCoeff_mem v hθ)
 
-theorem dCoordFn_mem (v : Place K F) : v.dCoordFn ∈ v.toValuationSubring := by
-  refine v.mem_toValuationSubring_of_ord_nonneg_alt ?_ (by rw [v.ord_dCoordFn]; exact zero_le_one)
-  intro h0
-  have := v.ord_dCoordFn
-  rw [h0, v.ord_zero] at this
-  exact zero_ne_one this
-
 theorem evalAt_eq_zero_of_ord_pos (v : Place K F) {f : F} (h : 0 < v.ord f) : v.evalAt f = 0 := by
   have hf0 : f ≠ 0 := by
     rintro rfl

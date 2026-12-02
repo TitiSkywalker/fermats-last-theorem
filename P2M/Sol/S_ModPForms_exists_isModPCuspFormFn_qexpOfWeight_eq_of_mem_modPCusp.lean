@@ -467,13 +467,6 @@ theorem isIntegral_mul_pow_mul {e : ℕ} (u G : A) (c : R) (hG : IsIntegral R (G
 
 end Closure
 
-theorem thetaL_ne (K : Type*) [Field K] : thetaL K (jqModC K) ≠ 0 := by
-  intro h
-  have := congrArg (fun x : LaurentSeries K => x.coeff (-1)) h
-  simp only [HahnSeries.coeff_zero] at this
-  rw [← coeffMap_thetaZ (Int.castRingHom K), coeffMap_coeff, coeff_thetaZ_neg_one] at this
-  simp at this
-
 theorem C_eq_algebraMap' {F : Type*} [Field F] (a : F) :
     (HahnSeries.C a : LaurentSeries F) = algebraMap F (LaurentSeries F) a := by
   rw [HahnSeries.algebraMap_apply']

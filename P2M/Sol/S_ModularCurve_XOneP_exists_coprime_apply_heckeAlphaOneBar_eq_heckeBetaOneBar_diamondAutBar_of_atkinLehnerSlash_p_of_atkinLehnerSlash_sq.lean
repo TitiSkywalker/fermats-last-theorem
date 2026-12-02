@@ -107,18 +107,6 @@ theorem conjSL_mem_Gamma0 {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma0 (M * ℓ)) (h�
   rw [this]; push_cast
   simp
 
-theorem conjSL_apply_10_eq {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma0 (M * ℓ)) (hℓ : ℓ ≠ 0) :
-    ∃ c : ℤ, (conjSL δ (dvd_of_mem_Gamma0_mul hδ)) 1 0 = M * c := by
-  have hd : ((M * ℓ : ℕ) : ℤ) ∣ δ 1 0 :=
-    (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hδ)
-  obtain ⟨c, hc⟩ := hd
-  have hℓ' : (ℓ : ℤ) ≠ 0 := by exact_mod_cast hℓ
-  refine ⟨c, ?_⟩
-  show δ 1 0 / ℓ = M * c
-  rw [hc]; push_cast
-  rw [show (M : ℤ) * ℓ * c = ℓ * (M * c) by ring]
-  exact Int.mul_ediv_cancel_left _ hℓ'
-
 theorem conjSL_mem_GammaH {δ : SL(2, ℤ)} (hδH : δ ∈ Gamma1 M)
     (hδ : δ ∈ Gamma0 (M * ℓ)) (hℓ : ℓ ≠ 0) :
     conjSL δ (dvd_of_mem_Gamma0_mul hδ) ∈ Gamma1 M := by
@@ -152,13 +140,6 @@ theorem heckeDiag_mul_mul_inv {δ : SL(2, ℤ)} (h : (ℓ : ℤ) ∣ δ 1 0) (h�
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, h10, hc] <;> ring
 
-theorem conj_apply_10 (γ z : SL(2, ℤ)) :
-    (γ * z * γ⁻¹) 1 0 = γ 1 0 * z 0 0 * γ 1 1 + γ 1 1 * z 1 0 * γ 1 1
-      - γ 1 0 * z 0 1 * γ 1 0 - γ 1 1 * z 1 1 * γ 1 0 := by
-  rw [Matrix.SpecialLinearGroup.SL2_inv_expl γ]
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
-  ring
-
 end Group
 
 section Compose
@@ -187,10 +168,6 @@ theorem real_smul_slash (k : ℤ) (r : ℝ) (F : ℍ → ℂ) (g : GL (Fin 2) �
     ((r : ℂ) • F) ∣[k] g = (r : ℂ) • (F ∣[k] g) := by
   rw [ModularForm.smul_slash, UpperHalfPlane.σ_ofReal]
 
-omit [NeZero ℓ] in
-theorem inv_pow_eq_real (k : ℤ) : ((ℓ : ℂ) ^ (k - 1))⁻¹ = ((((ℓ : ℝ) ^ (k - 1))⁻¹ : ℝ) : ℂ) := by
-  push_cast; rfl
-
 variable (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (hγℓ : (ℓ : ℤ) ∣ γ 1 1)
 
 theorem top_le_conj_bot :
@@ -217,9 +194,6 @@ theorem coe_levelRaise (f : ModularForm (Γb M) k) :
     ⇑(levelRaise (ℓ := ℓ) f) = fun τ => f (ModularForm.heckeDiagMatrix ℓ • τ) :=
   funext (levelRaise_apply f)
 
-theorem coe_levelRaise_eq_smul_slash (f : ModularForm (Γb M) k) :
-    ⇑(levelRaise (ℓ := ℓ) f) = ((ℓ : ℂ) ^ (k - 1))⁻¹ • (⇑f ∣[k] ModularForm.heckeDiagMatrix ℓ) := rfl
-
 end Compose
 
 section QExp
@@ -233,15 +207,9 @@ theorem qC_mul {k₁ k₂ : ℤ} (f : ModularForm (Γt M ℓ) k₁) (g : Modular
   rw [qC, qC, qC, ← map_mul, ← ModularForm.coe_mul,
     ModularForm.qExpansion_mul one_pos one_mem_strictPeriods_top]
 
-theorem qC_add {k : ℤ} (f g : ModularForm (Γt M ℓ) k) : qC (⇑f + ⇑g) = qC f + qC g := by
-  rw [qC, qC, qC, ← map_add, ModularForm.qExpansion_add one_pos one_mem_strictPeriods_top f g]
-
 theorem qC_smul {k : ℤ} (c : ℂ) (f : ModularForm (Γt M ℓ) k) : qC (c • ⇑f) = HahnSeries.C c * qC f := by
   rw [qC, qC, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_top c f,
     ← HahnSeries.ofPowerSeries_C, ← map_mul, PowerSeries.smul_eq_C_mul]
-
-theorem qC_neg {k : ℤ} (f : ModularForm (Γt M ℓ) k) : qC (-⇑f) = -qC f := by
-  rw [qC, qC, ModularForm.qExpansion_neg one_pos one_mem_strictPeriods_top f, map_neg]
 
 theorem qC_eq_zero_iff {k : ℤ} (f : ModularForm (Γt M ℓ) k) : qC f = 0 ↔ f = 0 := by
   rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_top f]
@@ -252,8 +220,6 @@ theorem qC_eq_zero_iff_bot {k : ℤ} (f : ModularForm (Γb M) k) : qC f = 0 ↔ 
   exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
 
 theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by rw [qC, qExpansion_zero, map_zero]
-
-theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by rw [qC, qExpansion_one, map_one]
 
 abbrev ιC : LaurentSeries ℚ →+* LaurentSeries ℂ := coeffMap (algebraMap ℚ ℂ)
 
@@ -269,31 +235,9 @@ theorem ιC_intSeriesC {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQE
   · exact map_zero _
   · simp [PowerSeries.coeff_map]
 
-theorem ιC_C (c : ℚ) : ιC (HahnSeries.C c) = HahnSeries.C (c : ℂ) := by
-  rw [ιC, coeffMap]
-  ext n
-  simp
-
-theorem qC_ιC_ne_zero {k : ℤ} {g : ModularForm (Γt M ℓ) k} {pg : PowerSeries ℤ} (hg : IsIntegralQExp g pg)
-    (hg0 : intSeriesC ℚ pg ≠ 0) : qC g ≠ 0 := by
-  rw [← ιC_intSeriesC hg]
-  exact (map_ne_zero_iff _ ιC_injective).mpr hg0
-
-theorem ne_zero_of_intSeriesC_ne_zero {k : ℤ} {g : ModularForm (Γt M ℓ) k} {pg : PowerSeries ℤ}
-    (hg : IsIntegralQExp g pg) (hg0 : intSeriesC ℚ pg ≠ 0) : g ≠ 0 :=
-  fun h => qC_ιC_ne_zero hg hg0 ((qC_eq_zero_iff g).mpr h)
-
 theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
   simp [intSeriesC]
-
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
-  simp [intSeriesC]
-
-theorem intSeriesC_C_mul (K : Type*) [Field K] (n : ℤ) (p : PowerSeries ℤ) :
-    intSeriesC K (PowerSeries.C n * p) = HahnSeries.C (n : K) * intSeriesC K p := by
-  rw [intSeriesC_mul, intSeriesC, PowerSeries.map_C, HahnSeries.ofPowerSeries_C, eq_intCast]
 
 section RatioGen
 
@@ -326,13 +270,6 @@ theorem add_mem_ratios {a b : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ 
     exact (ModularForm.qExpansion_mul_coe one_pos hΓ g₁ g₂).symm
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul, div_add_div _ _ hg₁0 hg₂0]
-
-theorem neg_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : -a ∈ intFormRatiosC ℚ Γ := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos hΓ f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 omit hΓ in
 theorem inv_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : a⁻¹ ∈ intFormRatiosC ℚ Γ := by
@@ -392,9 +329,6 @@ end RatioGen
 variable (M ℓ) in
 
 abbrev S : Set (LaurentSeries ℚ) := intFormRatiosC ℚ (ΓtSL M ℓ)
-
-theorem mem_S_of_mem {y : LaurentSeries ℚ} (hy : y ∈ x1x0FunctionFieldC ℚ M (M * ℓ)) : y ∈ S M ℓ :=
-  mem_ratios_of_mem one_mem_strictPeriods_top hy
 
 theorem mem_Sb_of_mem {y : LaurentSeries ℚ} (hy : y ∈ x1FunctionField M) :
     y ∈ intFormRatiosC ℚ (Gamma1 M) :=
@@ -464,13 +398,6 @@ theorem ofPowerSeries_expandPS {R : Type*} [CommRing R] (P : PowerSeries R) :
       have : (m.natAbs : ℤ) = m := Int.natAbs_of_nonneg (le_of_not_gt hm)
       rw [← this, hc]; push_cast; ring
 
-omit [NeZero ℓ] in
-theorem expandPS_map (P : PowerSeries ℤ) :
-    expandPS ℓ (P.map (Int.castRingHom ℂ)) = (expandPS ℓ P).map (Int.castRingHom ℂ) := by
-  ext n
-  simp only [coeff_expandPS, PowerSeries.coeff_map]
-  split_ifs <;> simp
-
 theorem qExpansion_comp_heckeDiag (f : ModularForm (Γb M) k) :
     qExpansion 1 (fun τ => f (ModularForm.heckeDiagMatrix ℓ • τ)) = expandPS ℓ (qExpansion 1 f) := by
   ext n
@@ -480,18 +407,6 @@ theorem qExpansion_comp_heckeDiag (f : ModularForm (Γb M) k) :
 theorem qC_levelRaise (f : ModularForm (Γb M) k) :
     qC (levelRaise (ℓ := ℓ) f) = qExpand ℂ ℓ (qC f) := by
   rw [qC, coe_levelRaise, qExpansion_comp_heckeDiag, ofPowerSeries_expandPS, qC]
-
-theorem isIntegralQExp_levelRaise {f : ModularForm (Γb M) k} {pf : PowerSeries ℤ}
-    (hf : IsIntegralQExp f pf) : IsIntegralQExp (levelRaise (ℓ := ℓ) f) (expandPS ℓ pf) := by
-  rw [IsIntegralQExp, coe_levelRaise, qExpansion_comp_heckeDiag, ← hf, expandPS_map]
-
-theorem intSeriesC_expandPS (K : Type*) [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (expandPS ℓ p) = qExpand K ℓ (intSeriesC K p) := by
-  rw [intSeriesC, intSeriesC, ← ofPowerSeries_expandPS]
-  congr 1
-  ext n
-  simp only [coeff_expandPS, PowerSeries.coeff_map]
-  split_ifs <;> simp
 
 end Expand
 
@@ -569,14 +484,6 @@ end DiaLaw
 section MatrixId
 
 variable {M : ℕ} {p : ℕ} [NeZero p]
-
-theorem heckeDiag_mul_heckeDiag :
-    ModularForm.heckeDiagMatrix p * ModularForm.heckeDiagMatrix p = ModularForm.heckeDiagMatrix (p ^ 2) := by
-  have hp : p ≠ 0 := NeZero.ne p
-  have hp2 : p ^ 2 ≠ 0 := pow_ne_zero 2 hp
-  ext i j
-  simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix hp, ModularForm.val_heckeDiagMatrix hp2]
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two] <;> push_cast <;> ring
 
 variable (y w₀ y₂ w₂ : ℤ) (hrel : (p : ℤ) * w₀ - (M : ℤ) * y = 1) (hrel₂ : (p : ℤ) ^ 2 * w₂ - (M : ℤ) * y₂ = 1)
   (γ' δ : SL(2, ℤ)) (hγ' : (γ' : Matrix (Fin 2) (Fin 2) ℤ) = !![w₀, -y; -(M : ℤ), (p : ℤ)])

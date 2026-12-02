@@ -44,26 +44,6 @@ theorem mul_coe_congr {S : Type} [CommRing S] {A Z : Scheme.{0}} {f : A ⟶ Spec
   subst hP; subst hQ
   rfl
 
-theorem locIso_of_iso {S' : Type} [CommRing S'] {X : Scheme.{0}} (p : X ⟶ Spec (CommRingCat.of S'))
-    {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase p M M' :=
-  fun _ => ⟨⊤, trivial, ⟨(Scheme.Modules.pullback _).mapIso e⟩⟩
-
-def pullbackInvIso {X Y : Scheme.{0}} (ρ : X ⟶ Y) [IsIso ρ] (M : Y.Modules) :
-    (Scheme.Modules.pullback (inv ρ)).obj ((Scheme.Modules.pullback ρ).obj M) ≅ M :=
-  (Scheme.Modules.pullbackComp (inv ρ) ρ).app M ≪≫ (Scheme.Modules.pullbackCongr (IsIso.inv_hom_id ρ)).app M ≪≫
-    (Scheme.Modules.pullbackId Y).app M
-
-theorem specMap_id (R'' : Type) [CommRing R''] :
-    Spec.map (CommRingCat.ofHom (RingHom.id R'')) = 𝟙 (Spec (CommRingCat.of R'')) := by
-  rw [CommRingCat.ofHom_id]
-  exact Scheme.Spec.map_id _
-
-theorem isPullback_of_isIso_specMap_id {R'' : Type} [CommRing R''] {X Y : Scheme.{0}} (ρ : X ⟶ Y) [IsIso ρ]
-    (p : X ⟶ Spec (CommRingCat.of R'')) (q : Y ⟶ Spec (CommRingCat.of R'')) (h : ρ ≫ q = p) :
-    IsPullback ρ p q (Spec.map (CommRingCat.ofHom (RingHom.id R''))) := by
-  rw [specMap_id]
-  exact IsPullback.of_horiz_isIso ⟨by rw [h, Category.comp_id]⟩
-
 theorem isInvertible_mumfordBundle {S' : Type} [CommRing S'] {A' : Scheme.{0}} (g : A' ⟶ Spec (CommRingCat.of S'))
     (L₀ : RelativeGroupLaw S' g) (𝓜 : A'.Modules) (h𝓜 : Scheme.Modules.IsInvertible 𝓜) :
     Scheme.Modules.IsInvertible (mumfordBundle g L₀ 𝓜) := by
@@ -107,39 +87,6 @@ def pushPt {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')} (y : SchemeHomO
 @[scoped simp] theorem pushPt_coe {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')} (y : SchemeHomOver t (pullback.snd f σ')) :
     (pushPt σ σ' φ j hj₂ y).1 = y.1 ≫ j := rfl
 
-include hπ hj₁ in
-
-def liftPt {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')}
-    (x : SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom φ)) (pullback.snd f σ)) :
-    SchemeHomOver t (pullback.snd f σ') :=
-  ⟨(isPullback_j σ σ' φ hπ j hj₁ hj₂).lift x.1 t x.2, IsPullback.lift_snd _ _ _ _⟩
-
-include hπ hj₁ in
-theorem liftPt_comp_j {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')}
-    (x : SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom φ)) (pullback.snd f σ)) :
-    (liftPt σ σ' φ hπ j hj₁ hj₂ x).1 ≫ j = x.1 :=
-  IsPullback.lift_fst _ _ _ _
-
-include hπ hj₁ in
-theorem pushPt_liftPt {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')}
-    (x : SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom φ)) (pullback.snd f σ)) :
-    pushPt σ σ' φ j hj₂ (liftPt σ σ' φ hπ j hj₁ hj₂ x) = x :=
-  Subtype.ext (liftPt_comp_j σ σ' φ hπ j hj₁ hj₂ x)
-
-include hπ hj₁ in
-
-theorem pushPt_injective {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')} :
-    Function.Injective (pushPt σ σ' φ j hj₂ (t := t)) := by
-  intro y y' h
-  have h1 : y.1 ≫ j = y'.1 ≫ j := congrArg Subtype.val h
-  apply Subtype.ext
-  exact (isPullback_j σ σ' φ hπ j hj₁ hj₂).hom_ext h1 (by rw [y.2, y'.2])
-
-include hπ hj₁ in
-theorem liftPt_pushPt {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R')} (y : SchemeHomOver t (pullback.snd f σ')) :
-    liftPt σ σ' φ hπ j hj₁ hj₂ (pushPt σ σ' φ j hj₂ y) = y :=
-  pushPt_injective σ σ' φ hπ j hj₁ hj₂ (pushPt_liftPt σ σ' φ hπ j hj₁ hj₂ _)
-
 include hπ hj₁ hj₂ hL' hLk in
 theorem mul_comp_j {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t (pullback.snd f σ')) :
     (Lk.mul t P Q).1 ≫ j =
@@ -155,107 +102,6 @@ theorem mul_comp_j {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) (P Q : 
     · rw [Category.assoc, hj₂, ← Category.assoc, (Lk.mul t P Q).2]
     · exact ((L'.mul (t ≫ Spec.map (CommRingCat.ofHom φ)) _ _).2).symm
 
-include hπ hj₁ hj₂ hL' hLk in
-
-theorem pushPt_mul {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) (P Q : SchemeHomOver t (pullback.snd f σ')) :
-    pushPt σ σ' φ j hj₂ (Lk.mul t P Q) = L'.mul _ (pushPt σ σ' φ j hj₂ P) (pushPt σ σ' φ j hj₂ Q) :=
-  Subtype.ext (mul_comp_j L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t P Q)
-
-include hπ hj₁ hj₂ hL' hLk in
-theorem pushPt_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) :
-    pushPt σ σ' φ j hj₂ (Lk.one t) = L'.one _ := by
-  letI : Group (SchemeHomOver t (pullback.snd f σ')) := Lk.pointGroup t
-  letI : Group (SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom φ)) (pullback.snd f σ)) := L'.pointGroup _
-  let ψ : SchemeHomOver t (pullback.snd f σ') →* SchemeHomOver (t ≫ Spec.map (CommRingCat.ofHom φ)) (pullback.snd f σ) :=
-    MonoidHom.mk' (pushPt σ σ' φ j hj₂) (pushPt_mul L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t)
-  exact map_one ψ
-
-include hπ hj₁ hj₂ hL' hLk in
-theorem one_comp_j {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) :
-    (Lk.one t).1 ≫ j = (L'.one (t ≫ Spec.map (CommRingCat.ofHom φ))).1 :=
-  congrArg Subtype.val (pushPt_one L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t)
-
-include hπ hj₁ hj₂ hL' hLk in
-theorem eq_one_iff {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) (y : SchemeHomOver t (pullback.snd f σ')) :
-    pushPt σ σ' φ j hj₂ y = L'.one _ ↔ y = Lk.one t := by
-  rw [← pushPt_one L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t]
-  exact (pushPt_injective σ σ' φ hπ j hj₁ hj₂).eq_iff
-
-include hπ hj₁ hj₂ hL' hLk in
-theorem mul_self_eq_one_iff {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R')) (y : SchemeHomOver t (pullback.snd f σ')) :
-    L'.mul _ (pushPt σ σ' φ j hj₂ y) (pushPt σ σ' φ j hj₂ y) = L'.one _ ↔ Lk.mul t y y = Lk.one t := by
-  rw [← pushPt_mul L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk, ← pushPt_one L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t]
-  exact (pushPt_injective σ σ' φ hπ j hj₁ hj₂).eq_iff
-
-include hπ hj₁ hj₂ hL' hLk in
-theorem locIso_sliceAt_iff (𝓜 : (pullback f σ).Modules) (h𝓜 : Scheme.Modules.IsInvertible 𝓜)
-    {R'' : Type} [CommRing R''] (t : Spec (CommRingCat.of R'') ⟶ Spec (CommRingCat.of R'))
-    (y : SchemeHomOver t (pullback.snd f σ')) :
-    LocIsoOnBase (pullback.snd (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ)))
-        ((Scheme.Modules.pullback (sliceAt (pullback.snd f σ) (pushPt σ σ' φ j hj₂ y))).obj
-          (mumfordBundle (pullback.snd f σ) L' 𝓜))
-        (𝟙_ ((pullback (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ))).Modules)) ↔
-      LocIsoOnBase (pullback.snd (pullback.snd f σ') t)
-        ((Scheme.Modules.pullback (sliceAt (pullback.snd f σ') y)).obj
-          (mumfordBundle (pullback.snd f σ') Lk ((Scheme.Modules.pullback j).obj 𝓜)))
-        (𝟙_ ((pullback (pullback.snd f σ') t).Modules)) := by
-  have hsq := isPullback_j σ σ' φ hπ j hj₁ hj₂
-
-  obtain ⟨eΛ⟩ := AlgebraicGeometry.Polarisation.nonempty_mumfordBundle_pullback_iso_pullback_mumfordBundle_of_isPullback
-    R R' φ (pullback.snd f σ) L' (pullback.snd f σ') Lk j hsq
-    (fun t' P Q => mul_comp_j L σ σ' φ hπ j hj₁ hj₂ L' hL' Lk hLk t' P Q) 𝓜 h𝓜
-
-  have big : IsPullback (pullback.fst (pullback.snd f σ') t ≫ j) (pullback.snd (pullback.snd f σ') t)
-      (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ)) :=
-    IsPullback.paste_horiz (IsPullback.of_hasPullback (pullback.snd f σ') t) hsq
-  let ρ : pullback (pullback.snd f σ') t ⟶ pullback (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ)) :=
-    big.isoPullback.hom
-  have hρ₁ : ρ ≫ pullback.fst _ _ = pullback.fst (pullback.snd f σ') t ≫ j := big.isoPullback_hom_fst
-  have hρ₂ : ρ ≫ pullback.snd _ _ = pullback.snd (pullback.snd f σ') t := big.isoPullback_hom_snd
-  haveI : IsIso ρ := inferInstance
-  have hρ : IsPullback ρ (pullback.snd (pullback.snd f σ') t) (pullback.snd (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ)))
-      (Spec.map (CommRingCat.ofHom (RingHom.id R''))) :=
-    isPullback_of_isIso_specMap_id ρ _ _ hρ₂
-  have hρ' : IsPullback (inv ρ) (pullback.snd (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ))) (pullback.snd (pullback.snd f σ') t)
-      (Spec.map (CommRingCat.ofHom (RingHom.id R''))) :=
-    isPullback_of_isIso_specMap_id (inv ρ) _ _ (by rw [IsIso.inv_comp_eq, hρ₂])
-
-  have hslice : sliceAt (pullback.snd f σ') y ≫
-      pullback.lift (pullback.fst (pullback.snd f σ') (pullback.snd f σ') ≫ j) (pullback.snd (pullback.snd f σ') (pullback.snd f σ') ≫ j)
-        (by rw [Category.assoc, Category.assoc, hsq.w, ← Category.assoc, pullback.condition, Category.assoc]) =
-      ρ ≫ sliceAt (pullback.snd f σ) (pushPt σ σ' φ j hj₂ y) := by
-    apply pullback.hom_ext
-    · simp only [sliceAt, Category.assoc, pullback.lift_fst_assoc, pullback.lift_fst]
-      exact hρ₁.symm
-    · simp only [sliceAt, Category.assoc, pullback.lift_snd_assoc, pullback.lift_snd, pushPt_coe]
-      rw [reassoc_of% hρ₂]
-
-  have eA : (Scheme.Modules.pullback (sliceAt (pullback.snd f σ') y)).obj
-        (mumfordBundle (pullback.snd f σ') Lk ((Scheme.Modules.pullback j).obj 𝓜)) ≅
-      (Scheme.Modules.pullback ρ).obj ((Scheme.Modules.pullback (sliceAt (pullback.snd f σ) (pushPt σ σ' φ j hj₂ y))).obj
-        (mumfordBundle (pullback.snd f σ) L' 𝓜)) :=
-    (Scheme.Modules.pullback (sliceAt (pullback.snd f σ') y)).mapIso eΛ ≪≫
-      (Scheme.Modules.pullbackComp (sliceAt (pullback.snd f σ') y) _).app _ ≪≫
-      (Scheme.Modules.pullbackCongr hslice).app _ ≪≫
-      ((Scheme.Modules.pullbackComp ρ (sliceAt (pullback.snd f σ) (pushPt σ σ' φ j hj₂ y))).app _).symm
-  have eU : (Scheme.Modules.pullback ρ).obj (𝟙_ ((pullback (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ))).Modules)) ≅
-      𝟙_ ((pullback (pullback.snd f σ') t).Modules) :=
-    Scheme.Modules.pullbackUnitIso ρ
-  have E₁ := LocIsoOnBase.equivalence (pullback.snd (pullback.snd f σ') t)
-  have E₂ := LocIsoOnBase.equivalence (pullback.snd (pullback.snd f σ) (t ≫ Spec.map (CommRingCat.ofHom φ)))
-  constructor
-  · intro h
-    have h' := LocIsoOnBase.pullback_of_isPullback (RingHom.id R'') hρ h
-    exact E₁.trans (locIso_of_iso _ eA) (E₁.trans h' (locIso_of_iso _ eU))
-  · intro h
-    have h1 : LocIsoOnBase (pullback.snd (pullback.snd f σ') t)
-        ((Scheme.Modules.pullback ρ).obj ((Scheme.Modules.pullback (sliceAt (pullback.snd f σ) (pushPt σ σ' φ j hj₂ y))).obj
-          (mumfordBundle (pullback.snd f σ) L' 𝓜)))
-        ((Scheme.Modules.pullback ρ).obj (𝟙_ _)) :=
-      E₁.trans (locIso_of_iso _ eA.symm) (E₁.trans h (locIso_of_iso _ eU.symm))
-    have h2 := LocIsoOnBase.pullback_of_isPullback (RingHom.id R'') hρ' h1
-    exact E₂.trans (locIso_of_iso _ (pullbackInvIso ρ _).symm) (E₂.trans h2 (locIso_of_iso _ (pullbackInvIso ρ _)))
-
 omit L L' hL' Lk hLk hπ in
 include hj₁ hj₂ in
 theorem act_comp_j (a : A ⟶ A)
@@ -269,14 +115,6 @@ theorem act_comp_j (a : A ⟶ A)
 omit φ hπ j hj₁ hj₂ Lk hLk in
 theorem bundle_snd (hA : AbelianSchemePropertyBundle S f) : AbelianSchemePropertyBundle R (pullback.snd f σ) :=
   hA.of_isPullback (IsPullback.of_hasPullback f σ)
-
-include hL' in
-theorem isCommutative_of_compat (hc : L.IsCommutative) : L'.IsCommutative := by
-  intro T t x y
-  apply Subtype.ext
-  apply pullback.hom_ext
-  · rw [hL' T t x y, hL' T t y x, hc.mul_comm]
-  · rw [(L'.mul t x y).2, (L'.mul t y x).2]
 
 omit Lk hLk in
 

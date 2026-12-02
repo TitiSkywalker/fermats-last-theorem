@@ -1028,33 +1028,11 @@ noncomputable scoped instance grpFieldAction : MulSemiringAction (LevelGrp N) D.
 scoped instance grp_smulDistribClass : SMulDistribClass (LevelGrp N) ↥D.ring D.field :=
   IsFractionRing.smulDistribClass (LevelGrp N) ↥D.ring D.field
 
-lemma grp_smul_algebraMap (g : LevelGrp N) (a : ↥D.ring) :
-    g • algebraMap ↥D.ring D.field a = algebraMap ↥D.ring D.field (g • a) :=
-  (algebraMap.coe_smul' g a D.field).symm
-
 scoped instance grpField_faithful : FaithfulSMul (LevelGrp N) D.field :=
   IsFractionRing.faithfulSMul (LevelGrp N) ↥D.ring D.field
 
 scoped instance grpField_smulCommClass : SMulCommClass (LevelGrp N) ℂ D.field :=
   IsFractionRing.smulCommClass (LevelGrp N) ℂ ↥D.ring ℂ D.field
-
-def jA : ↥D.ring := ⟨j, D.levelRing_le_ring (j_mem_levelRing N)⟩
-
-def jK : D.field := algebraMap ↥D.ring D.field D.jA
-
-lemma coe_aeval_jA (P : Polynomial ℂ) :
-    ((Polynomial.aeval D.jA P : ↥D.ring) : ℍ → ℂ) = fun τ ↦ Polynomial.eval (j τ) P := by
-  rw [Polynomial.aeval_subalgebra_coe]
-  funext τ
-  exact aeval_j_apply P τ
-
-lemma smul_jK (g : LevelGrp N) : g • D.jK = D.jK := by
-  rw [jK, grp_smul_algebraMap]
-  congr 1
-  induction g using QuotientGroup.induction_on with
-  | H γ => exact Subtype.ext (smul_j γ)
-
-abbrev ratJ : IntermediateField ℂ D.field := ℂ⟮D.jK⟯
 
 def incl : ↥(levelRing N) →ₐ[ℂ] ↥D.ring := Subalgebra.inclusion D.levelRing_le_ring
 

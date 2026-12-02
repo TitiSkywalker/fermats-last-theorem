@@ -15,10 +15,6 @@ variable {G : Type*} [Group G] (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] Alg
 abbrev levelRestrict (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F] : G →* (F ≃ₐ[ℚ] F) :=
   (AlgEquiv.restrictNormalHom (F := ℚ) (K₁ := AlgebraicClosure ℚ) F).comp r
 
-lemma levelRestrict_apply_apply (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F] (g : G) (x : F) :
-    (levelRestrict r F g x : AlgebraicClosure ℚ) = r g x :=
-  AlgEquiv.restrictNormal_commutes (r g) F x
-
 lemma ker_levelRestrict (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F] :
     (levelRestrict r F).ker = F.fixingSubgroup.comap r :=
   (comap_fixingSubgroup_eq_ker r F).symm
@@ -45,20 +41,11 @@ def levelQuotientEquiv (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Norma
     (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
     levelQuotientEquiv F (QuotientGroup.mk g) = AlgEquiv.restrictNormalHom F g := rfl
 
-lemma levelQuotientEquiv_apply_apply (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F]
-    (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : F) :
-    (levelQuotientEquiv F (QuotientGroup.mk g) x : AlgebraicClosure ℚ) = g x :=
-  AlgEquiv.restrictNormal_commutes g F x
-
 end groupCohomology
 
 namespace Rep
 
 open scoped groupCohomology
-
-abbrev ofLevel {k : Type} [CommRing k] (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [Normal ℚ F] (A : Rep k (F ≃ₐ[ℚ] F)) :
-    Rep k ((AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) ⧸ F.fixingSubgroup.comap (MonoidHom.id _)) :=
-  Rep.res (groupCohomology.levelQuotientEquiv F).toMonoidHom A
 
 end Rep
 

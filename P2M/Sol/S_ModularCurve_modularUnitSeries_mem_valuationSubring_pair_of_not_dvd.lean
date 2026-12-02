@@ -52,11 +52,6 @@ section CoeffMap
 
 variable {K : Type*} [CommRing K]
 
-theorem coeffMap_deltaInt (f : ℤ →+* K) :
-    coeffMap f deltaInt =
-      HahnSeries.ofPowerSeries ℤ K (PowerSeries.map f (PowerSeries.X * dedekindEtaUnit)) := by
-  rw [deltaInt, coeffMap_ofPowerSeries]
-
 theorem coeffMap_deltaInt_mul_deltaInvInt (f : ℤ →+* K) :
     coeffMap f deltaInt * coeffMap f deltaInvInt = 1 := by
   rw [← map_mul, deltaInt_mul_deltaInvInt, map_one]
@@ -64,10 +59,6 @@ theorem coeffMap_deltaInt_mul_deltaInvInt (f : ℤ →+* K) :
 theorem coeffMap_unitInt (f : ℤ →+* K) :
     coeffMap f (unitInt p) = coeffMap f deltaInt * qExpand K p (coeffMap f deltaInvInt) := by
   rw [unitInt, map_mul, ModularCurve.coeffMap_qExpand]
-
-theorem coeffMap_unitInvInt (f : ℤ →+* K) :
-    coeffMap f (unitInvInt p) = coeffMap f deltaInvInt * qExpand K p (coeffMap f deltaInt) := by
-  rw [unitInvInt, map_mul, ModularCurve.coeffMap_qExpand]
 
 theorem coeffMap_unitInt_mul_unitInvInt (f : ℤ →+* K) :
     coeffMap f (unitInt p) * coeffMap f (unitInvInt p) = 1 := by

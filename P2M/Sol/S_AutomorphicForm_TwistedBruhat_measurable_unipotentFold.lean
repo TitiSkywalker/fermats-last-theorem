@@ -85,10 +85,6 @@ theorem continuous_diagOne {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopo
   rw [this]
   exact hval.comp continuous_inv
 
-theorem continuous_centralScalar {R F : Type*} [CommRing R] [IsDedekindDomain R] [Field F] [Algebra R F]
-    [IsFractionRing R F] [TopologicalSpace (AdeleRing R F)] :
-    True := trivial
-
 theorem continuous_glScalar {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] :
     Continuous (Matrix.GeneralLinearGroup.scalar (Fin 2) : Aˣ → GL (Fin 2) A) := by
   have hsc : Continuous (Matrix.scalar (Fin 2) : A → Matrix (Fin 2) (Fin 2) A) := by

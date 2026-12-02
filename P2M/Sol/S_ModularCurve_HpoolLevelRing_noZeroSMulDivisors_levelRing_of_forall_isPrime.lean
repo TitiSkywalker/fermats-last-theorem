@@ -233,36 +233,6 @@ theorem noZeroSMulDivisors_levelRing (f : ℤ) (hf : f ≠ 0) (hpf : (p : ℤ) �
   have h0 : r • (0 : levelRing p f u g) = 0 := by rw [Algebra.smul_def, mul_zero]
   exact isSMulRegular_levelRing_of_ne_zero f hf hpf u g hprime hne r hr (show r • m = r • 0 by rw [h, h0])
 
-theorem isTorsionFree_levelRing (f : ℤ) (hf : f ≠ 0) (hpf : (p : ℤ) ∣ f) (u : Afin p) (g : ℤ[X])
-    (hprime : ∀ q : ℕ, q.Prime → q ≠ p → (Ideal.span {((q : ℕ) : Afin p)}).IsPrime)
-    (hne : ∀ q : ℕ, q.Prime → q ≠ p → (Polynomial.aeval (R := ℤ) u g : Afin p) ∉ Ideal.span {((q : ℕ) : Afin p)}) :
-    Module.IsTorsionFree (Localization.Away f) (levelRing p f u g) := by
-  haveI : IsDomain (Localization.Away f) :=
-    IsLocalization.isDomain_of_le_nonZeroDivisors (Localization.Away f)
-      (powers_le_nonZeroDivisors_of_noZeroDivisors hf)
-  exact ⟨fun r hr => isSMulRegular_levelRing_of_ne_zero f hf hpf u g hprime hne r hr.ne_zero⟩
-
-theorem free_levelRing (f : ℤ) (hf : f ≠ 0) (hpf : (p : ℤ) ∣ f) (u : Afin p) (g : ℤ[X])
-    (hprime : ∀ q : ℕ, q.Prime → q ≠ p → (Ideal.span {((q : ℕ) : Afin p)}).IsPrime)
-    (hne : ∀ q : ℕ, q.Prime → q ≠ p → (Polynomial.aeval (R := ℤ) u g : Afin p) ∉ Ideal.span {((q : ℕ) : Afin p)})
-    [Module.Finite (Localization.Away f) (levelRing p f u g)] :
-    Module.Free (Localization.Away f) (levelRing p f u g) := by
-  haveI : IsDomain (Localization.Away f) :=
-    IsLocalization.isDomain_of_le_nonZeroDivisors (Localization.Away f)
-      (powers_le_nonZeroDivisors_of_noZeroDivisors hf)
-  haveI : IsPrincipalIdealRing (Localization.Away f) :=
-    IsLocalization.isPrincipalIdealRing_of_isPrincipalIdealRing (Submonoid.powers f) (Localization.Away f)
-  haveI := isTorsionFree_levelRing f hf hpf u g hprime hne
-  exact Module.free_of_finite_type_torsion_free'
-
-theorem flat_levelRing (f : ℤ) (hf : f ≠ 0) (hpf : (p : ℤ) ∣ f) (u : Afin p) (g : ℤ[X])
-    (hprime : ∀ q : ℕ, q.Prime → q ≠ p → (Ideal.span {((q : ℕ) : Afin p)}).IsPrime)
-    (hne : ∀ q : ℕ, q.Prime → q ≠ p → (Polynomial.aeval (R := ℤ) u g : Afin p) ∉ Ideal.span {((q : ℕ) : Afin p)})
-    [Module.Finite (Localization.Away f) (levelRing p f u g)] :
-    Module.Flat (Localization.Away f) (levelRing p f u g) := by
-  haveI := free_levelRing f hf hpf u g hprime hne
-  exact Module.Flat.of_free
-
 end ModularCurve.HpoolLevelRing
 
 theorem solution

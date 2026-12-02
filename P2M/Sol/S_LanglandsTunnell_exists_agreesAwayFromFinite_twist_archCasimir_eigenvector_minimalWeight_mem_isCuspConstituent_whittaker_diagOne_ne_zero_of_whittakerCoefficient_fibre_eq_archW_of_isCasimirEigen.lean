@@ -903,57 +903,6 @@ set_option synthInstance.maxHeartbeats 80000
 namespace Ws47
 namespace PIN
 
-theorem exists_finset_norm_twist_b_eq_one
-    (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 ℚ) ℚ))
-    (hc : 0 < c) (hd₁ : 0 < d₁) (hd : d₁ < d₂)
-    (hcov : CoversModCentre ℚ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂))
-    (Φ : HeckeEigensystem ℚ ℂ)
-    (P : RealArchParam) (archC : ∀ w : InfinitePlace ℚ, w.IsComplex → ComplexArchParam)
-    (dR : ∀ (w : InfinitePlace ℚ) (hw : w.IsReal), ArchDatumR P)
-    (dC : ∀ (w : InfinitePlace ℚ) (hw : w.IsComplex), ArchDatumC (archC w hw))
-    (hWF : ArchOccursInClassOf ℚ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂) Φ
-        (fun φ => ∃ g₀ : AdelicGL2 (𝓞 ℚ) ℚ,
-          (∃ g : AdelicGL2 (𝓞 ℚ) ℚ, glFin (𝓞 ℚ) ℚ g = glFin (𝓞 ℚ) ℚ g₀ ∧
-            whittakerCoefficient ℚ
-              (productionPinsOf ℚ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂)
-            (fun N => levelOne (𝓞 ℚ) ℚ N ⊓ finiteAdelicGL2Subgroup ℚ) (fun v => heckeGen (𝓞 ℚ) ℚ v) (adelicBox ℚ))
-              (NumberField.StandardAddChar.stdAddChar ℚ) φ 1 g ≠ 0) ∧
-          ∃ z : ℂ, ∀ g : AdelicGL2 (𝓞 ℚ) ℚ, glFin (𝓞 ℚ) ℚ g = glFin (𝓞 ℚ) ℚ g₀ →
-            whittakerCoefficient ℚ
-              (productionPinsOf ℚ (⋃ x ∈ T, (· * x) '' centreCutSiegelSet ℚ c u d₁ d₂)
-            (fun N => levelOne (𝓞 ℚ) ℚ N ⊓ finiteAdelicGL2Subgroup ℚ) (fun v => heckeGen (𝓞 ℚ) ℚ v) (adelicBox ℚ))
-              (NumberField.StandardAddChar.stdAddChar ℚ) φ 1 g =
-              (((∏ v : InfinitePlace ℚ, NumberField.AdelicVolume.archDetNorm v g ^ v.mult) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ) *
-                archW (fun _ _ => P) archC dR dC g * z))
-    (hWT : ∀ (w : InfinitePlace ℚ) (hw : w.IsReal), (∀ (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),
-        (dR w hw).W ((x * (r : GL (Fin 2) ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
-          (archWeightCharℝ (match (generalizing := false) P with
-              | .principal _ a₁ _ a₂ => if a₁ + a₂ = 0 then (0 : ℤ) else 1
-              | .discrete _ m _ => (m : ℤ) + 1) r : ℂ) * (dR w hw).W (x : Matrix (Fin 2) (Fin 2) ℝ)))
-    (hDE : ∀ (w : InfinitePlace ℚ) (hw : w.IsReal), ArchCasimir.IsCasimirEigen (dR w hw))
-    (hnv : ∀ (w : InfinitePlace ℚ) (hw : w.IsReal), ∃ g : GL (Fin 2) ℝ, (dR w hw).W g ≠ 0)
-    (hgen : (∀ (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2), P = RealArchParam.principal u₁ a₁ u₂ a₂ →
-      ∀ p : ℤ, p ≠ 0 → u₁ - u₂ = (p : ℂ) → a₁ - a₂ ≠ ((p + 1 : ℤ) : ZMod 2)))
-    (htype : (∀ (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2), P = RealArchParam.principal u₁ a₁ u₂ a₂ → |(u₁ - u₂).re| < 1))
-    (hP0 : (RealArchParam.centralExponent P).re = 0)
-    (Θ : HeckeEigensystem ℚ ℂ) (hΘ : Θ.AgreesAwayFromFinite Φ) :
-    ∃ S₁ : Finset (HeightOneSpectrum (𝓞 ℚ)), ∀ p : HeightOneSpectrum (𝓞 ℚ), p ∉ S₁ →
-      ‖(Θ.twist fun v => (((Ideal.absNorm v.asIdeal : ℝ) ^ (-(1 / 2 : ℝ)) : ℝ) : ℂ)).b p‖ = 1 := by
-  classical
-  obtain ⟨S₀, hS₀⟩ :=
-    LanglandsTunnell.exists_finset_norm_b_eq_absNorm_of_whittakerCoefficient_fibre_eq_archW_of_re_centralExponent_eq_zero
-      c u d₁ d₂ T hd hcov Φ P archC dR dC hWF hP0
-  obtain ⟨S₂, hS₂⟩ := hΘ
-  refine ⟨S₀ ∪ S₂, fun p hp => ?_⟩
-  have hp0 : p ∉ S₀ := fun h => hp (Finset.mem_union_left _ h)
-  have hp2 : p ∉ S₂ := fun h => hp (Finset.mem_union_right _ h)
-  have hN : (0 : ℝ) < (Ideal.absNorm p.asIdeal : ℝ) :=
-    Nat.cast_pos.2 (Nat.pos_of_ne_zero (Ideal.absNorm_eq_zero_iff.not.2 p.ne_bot))
-  rw [HeckeEigensystem.twist_b, (hS₂ p hp2).2, norm_mul, norm_pow, Complex.norm_real, Real.norm_eq_abs,
-    abs_of_pos (Real.rpow_pos_of_pos hN _), hS₀ p hp0, ← Real.rpow_natCast,
-    ← Real.rpow_mul hN.le, show (-(1 / 2 : ℝ)) * ((2 : ℕ) : ℝ) = -1 by norm_num, Real.rpow_neg_one,
-    inv_mul_cancel₀ hN.ne']
-
 end Ws47.PIN
 
 section
@@ -1066,14 +1015,6 @@ theorem archW_archScalar_mul (P : RealArchParam) (archC : ∀ w : InfinitePlace 
   rw [Fintype.prod_subsingleton _ w, Fintype.prod_subsingleton _ w, dif_pos hw, dif_pos hw,
     realComponent_archScalar_mul hw a g, (dR w hw).central_law _ _ ht]
 
-theorem norm_centralChar_of_pos (P : RealArchParam) {t : ℝ} (ht : 0 < t) :
-    ‖ArchR.centralChar P t‖ = t ^ (RealArchParam.centralExponent P).re := by
-  unfold ArchR.centralChar ArchR.quasiChar
-  rw [norm_mul, abs_of_pos ht, Complex.norm_cpow_eq_rpow_re_of_pos ht]
-  split_ifs
-  · rw [norm_one, mul_one]
-  · rw [sign_pos ht, SignType.coe_one, Complex.ofReal_one, norm_one, mul_one]
-
 theorem abs_mul_abs_mul_rpow (t X : ℝ) (hX : 0 ≤ X) :
     (|t| * |t| * X) ^ (-(1 / 2 : ℝ)) = |t|⁻¹ * X ^ (-(1 / 2 : ℝ)) := by
   rw [Real.mul_rpow (mul_nonneg (abs_nonneg t) (abs_nonneg t)) hX]
@@ -1084,19 +1025,6 @@ theorem abs_mul_abs_mul_rpow (t X : ℝ) (hX : 0 ≤ X) :
 theorem prod_archDetNorm_nonneg (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     0 ≤ ∏ v : InfinitePlace ℚ, archDetNorm v g ^ v.mult :=
   Finset.prod_nonneg fun v _ => pow_nonneg (archDetNorm_pos v g).le _
-
-theorem det_diagOne_adele (F : Type) [Field F] [NumberField F] (a : (AdeleRing (𝓞 F) F)ˣ) :
-    Matrix.GeneralLinearGroup.det (diagOne a) = a := by
-  ext
-  show (Matrix.diagonal ![((a : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F), 1]).det
-    = ((a : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F)
-  rw [Matrix.det_diagonal, Fin.prod_univ_two]
-  simp
-
-theorem det_heckeGen_eq_uniformizerIdele (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F)) :
-    Matrix.GeneralLinearGroup.det (heckeGen (𝓞 F) F v) = uniformizerIdele F v := by
-  show Matrix.GeneralLinearGroup.det (diagOne (uniformizerIdele F v)) = uniformizerIdele F v
-  exact det_diagOne_adele F _
 
 include hw in
 

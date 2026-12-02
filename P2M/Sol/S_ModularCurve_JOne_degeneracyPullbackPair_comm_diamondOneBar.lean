@@ -144,9 +144,6 @@ theorem coe_slashForm_SL [Γ.FiniteIndex] [Normalizes Δ Γ] (γ : SL(2, ℤ)) (
     (⇑(slashForm γ hγ f) : ℍ → ℂ) = (⇑f : ℍ → ℂ) ∣[k] γ := by
   rw [coe_slashForm, ModularForm.SL_slash]
 
-theorem slash_inv_slash (F : ℍ → ℂ) (γ : SL(2, ℤ)) : (F ∣[k] γ⁻¹) ∣[k] γ = F := by
-  rw [← SlashAction.slash_mul, inv_mul_cancel, SlashAction.slash_one]
-
 theorem slash_slash_inv (F : ℍ → ℂ) (γ : SL(2, ℤ)) : (F ∣[k] γ) ∣[k] γ⁻¹ = F := by
   rw [← SlashAction.slash_mul, mul_inv_cancel, SlashAction.slash_one]
 
@@ -319,20 +316,6 @@ def pullHom (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) : ratioField Γ →+* LaurentSer
   map_zero' := pull_zero γ hγ
   map_add' := pull_add γ hγ
 
-theorem pull_mem (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x : ratioField Γ) : pull γ x ∈ ratioField Γ := by
-  obtain ⟨k, f, g, hg, hx⟩ := x.2
-  rw [pull_eq γ hγ x f g hg hx, ← coe_slashForm_SL γ hγ f, ← coe_slashForm_SL γ hγ g]
-  exact isRatio_of_eq _ _ (by rw [coe_slashForm_SL]; exact qC_slash_ne_zero γ hγ hg)
-
-theorem pull_pull_inv (γ : SL(2, ℤ)) (hγ : γ ∈ Δ) (x : ratioField Γ) :
-    pull γ ⟨pull γ⁻¹ x, pull_mem γ⁻¹ (inv_mem hγ) x⟩ = x := by
-  obtain ⟨k, f, g, hg, hx⟩ := x.2
-  have hg' : qC (⇑(slashForm γ⁻¹ (inv_mem hγ) g)) ≠ 0 := by
-    rw [coe_slashForm_SL]; exact qC_slash_ne_zero γ⁻¹ (inv_mem hγ) hg
-  rw [pull_eq γ hγ _ (slashForm γ⁻¹ (inv_mem hγ) f) (slashForm γ⁻¹ (inv_mem hγ) g) hg'
-    (by rw [coe_slashForm_SL, coe_slashForm_SL]; exact pull_eq γ⁻¹ (inv_mem hγ) x f g hg hx),
-    coe_slashForm_SL, coe_slashForm_SL, slash_inv_slash, slash_inv_slash, hx]
-
 end Ratio
 
 section Rational
@@ -399,11 +382,6 @@ def iota : qExpFunctionFieldC ℚ Γ →+* ratioField Γ :=
 def jC : qExpFunctionFieldC ℚ Γ →+* LaurentSeries ℂ :=
   toC.comp (algebraMap (qExpFunctionFieldC ℚ Γ) (LaurentSeries ℚ))
 
-theorem jC_apply (x : qExpFunctionFieldC ℚ Γ) : jC x = toC x := rfl
-
-theorem jC_injective : Function.Injective (jC (Γ := Γ)) :=
-  toC_injective.comp Subtype.val_injective
-
 variable (Γ Δ) in
 
 def RationalSlash : Prop :=
@@ -417,152 +395,6 @@ def psi : qExpFunctionFieldC ℚ Γ →+* LaurentSeries ℂ :=
   (pullHom γ hγ).comp iota
 
 theorem psi_apply (x : qExpFunctionFieldC ℚ Γ) : psi γ hγ x = pull γ (iota x) := rfl
-
-include hR in
-
-theorem exists_psi_generator_eq {k : ℤ} (f g : ModularForm GL↑(Γ) k) {pf pg : PowerSeries ℤ}
-    (hf : IsIntegralQExp f pf) (hg : IsIntegralQExp g pg) (hg0 : intSeriesC ℚ pg ≠ 0) :
-    ∃ y : qExpFunctionFieldC ℚ Γ,
-      psi γ hγ ⟨intSeriesC ℚ pf / intSeriesC ℚ pg, div_mem_qExpFunctionFieldC f g hf hg hg0⟩
-        = toC y := by
-  have hqg : qC ⇑g ≠ 0 := qC_ne_zero_of_intSeriesC_ne_zero hg hg0
-  obtain ⟨D, f₁, p₁, hD, hp₁, hf₁⟩ := hR k f pf hf γ hγ
-  obtain ⟨D', g₁, p₁', hD', hp₁', hg₁⟩ := hR k g pg hg γ hγ
-  have hqf₁ : qC ⇑f₁ = (D : ℂ) • qC ((⇑f : ℍ → ℂ) ∣[k] γ) := by
-    have : (⇑f₁ : ℍ → ℂ) = ⇑((D : ℂ) • slashForm γ hγ f) := by
-      rw [hf₁, ModularForm.IsGLPos.coe_smul, coe_slashForm_SL]
-    rw [this, qC_smul, coe_slashForm_SL]
-  have hqg₁ : qC ⇑g₁ = (D' : ℂ) • qC ((⇑g : ℍ → ℂ) ∣[k] γ) := by
-    have : (⇑g₁ : ℍ → ℂ) = ⇑((D' : ℂ) • slashForm γ hγ g) := by
-      rw [hg₁, ModularForm.IsGLPos.coe_smul, coe_slashForm_SL]
-    rw [this, qC_smul, coe_slashForm_SL]
-  have hF : IsIntegralQExp (⇑(((D' : ℤ) : ℂ) • f₁)) (PowerSeries.C (D' : ℤ) * p₁) := by
-    unfold IsIntegralQExp at hp₁ ⊢
-    rw [map_mul, PowerSeries.map_C, hp₁, ModularForm.IsGLPos.coe_smul,
-      ModularForm.qExpansion_smul one_pos one_mem_strictPeriods _ f₁, PowerSeries.smul_eq_C_mul,
-      eq_intCast]
-  have hG : IsIntegralQExp (⇑(((D : ℤ) : ℂ) • g₁)) (PowerSeries.C (D : ℤ) * p₁') := by
-    unfold IsIntegralQExp at hp₁' ⊢
-    rw [map_mul, PowerSeries.map_C, hp₁', ModularForm.IsGLPos.coe_smul,
-      ModularForm.qExpansion_smul one_pos one_mem_strictPeriods _ g₁, PowerSeries.smul_eq_C_mul,
-      eq_intCast]
-  have hqG : qC (⇑(((D : ℤ) : ℂ) • g₁)) = ((D : ℂ) * D') • qC ((⇑g : ℍ → ℂ) ∣[k] γ) := by
-    rw [qC_smul, hqg₁, smul_smul]
-  have hqF : qC (⇑(((D' : ℤ) : ℂ) • f₁)) = ((D' : ℂ) * D) • qC ((⇑f : ℍ → ℂ) ∣[k] γ) := by
-    rw [qC_smul, hqf₁, smul_smul]
-  have hG0 : intSeriesC ℚ (PowerSeries.C (D : ℤ) * p₁') ≠ 0 := by
-    intro h0
-    have h1 : qC (⇑(((D : ℤ) : ℂ) • g₁)) = 0 := by rw [← toC_intSeriesC hG, h0, map_zero]
-    rw [hqG, ← HahnSeries.C_mul_eq_smul, mul_eq_zero] at h1
-    rcases h1 with h1 | h1
-    · exact HahnSeries.C_ne_zero
-        (mul_ne_zero (Int.cast_ne_zero.mpr hD) (Int.cast_ne_zero.mpr hD')) h1
-    · exact qC_slash_ne_zero γ hγ hqg h1
-  refine ⟨⟨intSeriesC ℚ (PowerSeries.C (D' : ℤ) * p₁) / intSeriesC ℚ (PowerSeries.C (D : ℤ) * p₁'),
-    div_mem_qExpFunctionFieldC _ _ hF hG hG0⟩, ?_⟩
-  rw [psi_apply, pull_eq γ hγ _ f g hqg (by rw [coe_iota]; exact toC_ratio hf hg)]
-  show _ = toC (intSeriesC ℚ (PowerSeries.C (D' : ℤ) * p₁)
-    / intSeriesC ℚ (PowerSeries.C (D : ℤ) * p₁'))
-  rw [toC_ratio hF hG, hqF, hqG, mul_comm (D' : ℂ) (D : ℂ), ← HahnSeries.C_mul_eq_smul,
-    ← HahnSeries.C_mul_eq_smul, mul_div_mul_left _ _ ?_]
-  exact HahnSeries.C_ne_zero (mul_ne_zero (Int.cast_ne_zero.mpr hD) (Int.cast_ne_zero.mpr hD'))
-
-include hR in
-
-theorem exists_psi_eq (x : qExpFunctionFieldC ℚ Γ) :
-    ∃ y : qExpFunctionFieldC ℚ Γ, psi γ hγ x = toC y := by
-  obtain ⟨x, hx⟩ := x
-  have hx' : x ∈ IntermediateField.adjoin ℚ (intFormRatiosC ℚ Γ) := hx
-  induction hx' using IntermediateField.adjoin_induction with
-  | mem y hy =>
-      obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := hy
-      exact exists_psi_generator_eq hR γ hγ f g hf hg hg0
-  | algebraMap c =>
-      refine ⟨⟨algebraMap ℚ (LaurentSeries ℚ) c, IntermediateField.algebraMap_mem _ c⟩, ?_⟩
-      let j₁ : ℚ →+* qExpFunctionFieldC ℚ Γ := (algebraMap ℚ (LaurentSeries ℚ)).codRestrict
-        (qExpFunctionFieldC ℚ Γ) (fun c => IntermediateField.algebraMap_mem _ c)
-      exact RingHom.congr_fun
-        (Subsingleton.elim ((psi γ hγ).comp j₁) (toC.comp (algebraMap ℚ (LaurentSeries ℚ)))) c
-  | add y z hy hz ihy ihz =>
-      obtain ⟨y₁, hy₁⟩ := ihy hy
-      obtain ⟨z₁, hz₁⟩ := ihz hz
-      refine ⟨y₁ + z₁, ?_⟩
-      have : (⟨y + z, add_mem hy hz⟩ : qExpFunctionFieldC ℚ Γ) = ⟨y, hy⟩ + ⟨z, hz⟩ := rfl
-      rw [this, map_add, hy₁, hz₁, ← map_add]
-      rfl
-  | inv y hy ihy =>
-      obtain ⟨y₁, hy₁⟩ := ihy hy
-      refine ⟨y₁⁻¹, ?_⟩
-      have : (⟨y⁻¹, inv_mem hy⟩ : qExpFunctionFieldC ℚ Γ) = ⟨y, hy⟩⁻¹ := rfl
-      rw [this, map_inv₀, hy₁, ← map_inv₀]
-      rfl
-  | mul y z hy hz ihy ihz =>
-      obtain ⟨y₁, hy₁⟩ := ihy hy
-      obtain ⟨z₁, hz₁⟩ := ihz hz
-      refine ⟨y₁ * z₁, ?_⟩
-      have : (⟨y * z, mul_mem hy hz⟩ : qExpFunctionFieldC ℚ Γ) = ⟨y, hy⟩ * ⟨z, hz⟩ := rfl
-      rw [this, map_mul, hy₁, hz₁, ← map_mul]
-      rfl
-
-include hR in
-theorem psi_mem_range (x : qExpFunctionFieldC ℚ Γ) : psi γ hγ x ∈ (jC (Γ := Γ)).range := by
-  obtain ⟨y, hy⟩ := exists_psi_eq hR γ hγ x
-  exact ⟨y, hy.symm⟩
-
-def eC : qExpFunctionFieldC ℚ Γ ≃+* (jC (Γ := Γ)).range :=
-  RingEquiv.ofBijective (jC (Γ := Γ)).rangeRestrict
-    ⟨fun x y h => jC_injective (by
-        have := congrArg (fun z : (jC (Γ := Γ)).range => (z : LaurentSeries ℂ)) h
-        simpa only [RingHom.coe_rangeRestrict] using this),
-      RingHom.rangeRestrict_surjective _⟩
-
-theorem jC_eC_symm (z : (jC (Γ := Γ)).range) :
-    jC ((eC (Γ := Γ)).symm z) = (z : LaurentSeries ℂ) := by
-  conv_rhs => rw [← (eC (Γ := Γ)).apply_symm_apply z]
-  rfl
-
-def sigma0 : qExpFunctionFieldC ℚ Γ →+* qExpFunctionFieldC ℚ Γ :=
-  (eC (Γ := Γ)).symm.toRingHom.comp
-    ((psi γ hγ).codRestrict (jC (Γ := Γ)).range (psi_mem_range hR γ hγ))
-
-theorem jC_sigma0 (x : qExpFunctionFieldC ℚ Γ) : jC (sigma0 hR γ hγ x) = psi γ hγ x := by
-  show jC ((eC (Γ := Γ)).symm _) = _
-  rw [jC_eC_symm]
-  rfl
-
-theorem sigma0_injective : Function.Injective (sigma0 hR γ hγ) := by
-  intro x y h
-  have h1 : psi γ hγ x = psi γ hγ y := by rw [← jC_sigma0 hR, ← jC_sigma0 hR, h]
-  exact (psi γ hγ).injective h1
-
-theorem sigma0_surjective : Function.Surjective (sigma0 hR γ hγ) := by
-  intro x
-  refine ⟨sigma0 hR γ⁻¹ (inv_mem hγ) x, jC_injective ?_⟩
-  rw [jC_sigma0, psi_apply]
-  have hι : iota (sigma0 hR γ⁻¹ (inv_mem hγ) x)
-      = ⟨pull γ⁻¹ (iota x), pull_mem γ⁻¹ (inv_mem hγ) (iota x)⟩ := by
-    apply Subtype.ext
-    show jC (sigma0 hR γ⁻¹ (inv_mem hγ) x) = pull γ⁻¹ (iota x)
-    rw [jC_sigma0, psi_apply]
-  rw [hι, pull_pull_inv γ hγ]
-  rfl
-
-def sigma : qExpFunctionFieldC ℚ Γ ≃+* qExpFunctionFieldC ℚ Γ :=
-  RingEquiv.ofBijective (sigma0 hR γ hγ) ⟨sigma0_injective hR γ hγ, sigma0_surjective hR γ hγ⟩
-
-theorem sigma_apply (x : qExpFunctionFieldC ℚ Γ) : sigma hR γ hγ x = sigma0 hR γ hγ x := rfl
-
-theorem toC_sigma (x : qExpFunctionFieldC ℚ Γ) :
-    toC ((sigma hR γ hγ x : qExpFunctionFieldC ℚ Γ) : LaurentSeries ℚ) = pull γ (iota x) := by
-  rw [sigma_apply, ← jC_apply, jC_sigma0, psi_apply]
-
-theorem toC_sigma_generator {k : ℤ} (f g : ModularForm GL↑(Γ) k) {pf pg : PowerSeries ℤ}
-    (hf : IsIntegralQExp f pf) (hg : IsIntegralQExp g pg) (hg0 : intSeriesC ℚ pg ≠ 0) :
-    toC ((sigma hR γ hγ ⟨intSeriesC ℚ pf / intSeriesC ℚ pg, div_mem_qExpFunctionFieldC f g hf hg hg0⟩ :
-        qExpFunctionFieldC ℚ Γ) : LaurentSeries ℚ)
-      = qC ((⇑f : ℍ → ℂ) ∣[k] γ) / qC ((⇑g : ℍ → ℂ) ∣[k] γ) := by
-  rw [toC_sigma,
-    pull_eq γ hγ _ f g (qC_ne_zero_of_intSeriesC_ne_zero hg hg0) (by rw [coe_iota]; exact toC_ratio hf hg)]
 
 end Rational
 

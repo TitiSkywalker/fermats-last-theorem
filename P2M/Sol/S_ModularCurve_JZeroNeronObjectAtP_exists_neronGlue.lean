@@ -54,9 +54,6 @@ private theorem _root_.NeronGlueAux.sub_aux {M Φ : Type*} [AddCommGroup M] [Add
     (hy : ∀ φ, f (y' φ) = φ) (φ ψ : Φ) : f (y' φ - y' ψ) = φ - ψ := by
   rw [map_sub, hy, hy]
 p2m_export "NeronGlueAux" "sub_aux"
-theorem eq_add_of_sub_eq_aux {M Φ : Type*} [AddCommGroup M] [AddCommGroup Φ] (f : M →+ Φ) (y' : Φ → M)
-    (hy : ∀ φ, f (y' φ) = φ) (x : M) (φ : Φ) (h : f (x - y' φ) = 0) : f x = φ := by
-  rwa [map_sub, hy, sub_eq_zero] at h
 end NeronGlueAux
 
 namespace NeronGlueAux

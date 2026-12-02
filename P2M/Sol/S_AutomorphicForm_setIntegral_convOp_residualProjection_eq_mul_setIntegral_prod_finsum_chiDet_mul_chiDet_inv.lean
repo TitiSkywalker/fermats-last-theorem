@@ -350,32 +350,6 @@ def comb (a : ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ) → ℂ) (T : Finset ((Adele
     (g : AdelicGL2 (𝓞 K) K) : ℂ :=
   ∑ χ ∈ T, a χ * chiDet (𝓞 K) K χ g
 
-theorem continuous_comb (a : ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ) → ℂ) {T : Finset ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ)}
-    (hT : ↑T ⊆ Xc K ξK) : Continuous (comb K a T) :=
-  continuous_finset_sum _ fun χ hχ => continuous_const.mul (continuous_chiDet K (hT hχ).2.2)
-
-include hξu in
-theorem norm_comb_le (a : ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ) → ℂ) {T : Finset ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ)}
-    (hT : ↑T ⊆ Xc K ξK) (g : AdelicGL2 (𝓞 K) K) : ‖comb K a T g‖ ≤ ∑ χ ∈ T, ‖a χ‖ := by
-  refine (norm_sum_le _ _).trans (Finset.sum_le_sum fun χ hχ => ?_)
-  rw [norm_mul, norm_chiDet K ξK hξu (hT hχ).1, mul_one]
-
-theorem isLsXiFunction_comb (a : ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ) → ℂ) {T : Finset ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ)}
-    (hT : ↑T ⊆ Xc K ξK) : IsLsXiFunction (𝓞 K) K ⊤ ξK (comb K a T) := by
-  refine ⟨fun γ g => ?_, fun z g => ?_⟩
-  · simp only [comb]
-    exact Finset.sum_congr rfl fun χ hχ => by
-      rw [(isLsXiFunction_chiDet K ξK (hT hχ).1 (hT hχ).2.1).left_invariant]
-  · simp only [comb, Finset.mul_sum]
-    exact Finset.sum_congr rfl fun χ hχ => by
-      rw [(isLsXiFunction_chiDet K ξK (hT hχ).1 (hT hχ).2.1).central_transform]; ring
-
-include hα hαβ hξu in
-theorem aut_comb (a : ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ) → ℂ) {T : Finset ((AdeleRing (𝓞 K) K)ˣ →* ℂˣ)}
-    (hT : ↑T ⊆ Xc K ξK) : IsAutomorphicFnAt K PINS ξK (comb K a T) :=
-  aut_of_continuous_bounded K α β hα hαβ ξK (isLsXiFunction_comb K ξK a hT) (continuous_comb K ξK a hT) _
-    (norm_comb_le K ξK hξu a hT)
-
 include hξu in
 
 theorem convOp_comb (f : AdelicGL2 (𝓞 K) K → ℂ) (hf : Continuous f) (hfc : HasCompactSupport f)

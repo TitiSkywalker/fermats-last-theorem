@@ -70,19 +70,11 @@ def blockAll (i : Fin M) :
   classical
   exact Finset.univ.image (ptOf c' z hz i)
 
-theorem ptOf_mem_blockAll (i : Fin M) (ψ : B i →ₐ[A] Ω) : ptOf c' z hz i ψ ∈ blockAll c' z hz i := by
-  classical
-  unfold blockAll
-  exact Finset.mem_image_of_mem _ (Finset.mem_univ ψ)
-
 theorem card_blockAll_le (hcnt : ∀ i, Fintype.card (B i →ₐ[A] Ω) ≤ deg i) (i : Fin M) :
     (blockAll c' z hz (Ω := Ω) i).card ≤ deg i := by
   classical
   unfold blockAll
   exact Finset.card_image_le.trans (by rw [Finset.card_univ]; exact hcnt i)
-
-theorem blockAll_nonempty (i : Fin M) (h : Nonempty (B i →ₐ[A] Ω)) : (blockAll c' z hz (Ω := Ω) i).Nonempty :=
-  ⟨_, ptOf_mem_blockAll c' z hz i h.some⟩
 
 theorem mem_blockAll_iff (i : Fin M)
     (q : {q : Spec (CommRingCat.of Ω) ⟶ pullback c' (specMap A Ω) // q ≫ pullback.snd c' (specMap A Ω) = 𝟙 _}) :

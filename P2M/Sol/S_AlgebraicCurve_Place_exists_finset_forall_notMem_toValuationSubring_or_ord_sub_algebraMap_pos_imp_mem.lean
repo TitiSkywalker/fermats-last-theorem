@@ -81,20 +81,6 @@ theorem ExistsBadset.ord_neg_of_notMem {K F : Type*} [Field K] [Field F] [Algebr
     rw [hfval] at hf
     exact hf (SetLike.coe_mem _)
 
-theorem ExistsBadset.ne_algebraMap_of_coeff_neg_one_eq_one {L : Type*} [Field L]
-    {S : IntermediateField L (LaurentSeries L)} {x : ↥S}
-    (hx : (x : LaurentSeries L).coeff (-1 : ℤ) = 1) (c : L) : x ≠ algebraMap L ↥S c := by
-  intro h
-  have hamb : (x : LaurentSeries L) = algebraMap L (LaurentSeries L) c := by
-    rw [h]
-    rfl
-  have h5 : (algebraMap L (LaurentSeries L)) c = HahnSeries.single (0 : ℤ) c := by
-    rw [HahnSeries.algebraMap_apply', PowerSeries.algebraMap_apply, Algebra.algebraMap_self,
-      RingHom.id_apply, HahnSeries.ofPowerSeries_C]
-    rfl
-  rw [hamb, h5, HahnSeries.coeff_single_of_ne (by norm_num : (-1 : ℤ) ≠ 0)] at hx
-  exact zero_ne_one hx
-
 theorem ExistsBadset.exists_finset_forall_notMem_or_ord_sub_pos_imp_mem
     {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDivisors K F]
     (jel : F) (hnc : ∀ c : K, jel ≠ algebraMap K F c) (S : Finset K) :
@@ -129,22 +115,6 @@ theorem ExistsBadset.exists_finset_forall_notMem_or_ord_sub_pos_imp_mem
       omega
     rw [Finsupp.mem_support_iff, hDs_spec s t hne]
     omega
-
-theorem ExistsBadset.fbar
-    (p M : ℕ) [Fact p.Prime] [NeZero M] (H : Subgroup (ZMod M)ˣ) (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) [CharP (ResidueField ↥A) p] [IsAlgClosed (ResidueField ↥A)]
-    (xjb : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))
-    (hxjb : ((xjb : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) : LaurentSeries (ResidueField ↥A)) = jqModC (ResidueField ↥A))
-    (S : Finset (ResidueField ↥A)) :
-    ∃ T : Finset (Place (ResidueField ↥A) (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A))),
-      ∀ t, (xjb ∉ t.toValuationSubring ∨
-        ∃ s ∈ S, 0 < t.ord (xjb - algebraMap (ResidueField ↥A) (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) s)) → t ∈ T := by
-  haveI := (ModularCurve.JHNeronObjectAtP.hasPrincipalDivisors_and_constantsAreBase_and_surjective_residueField_fbar
-    p M H hpM hpM2 (ResidueField ↥A)).1
-  refine ExistsBadset.exists_finset_forall_notMem_or_ord_sub_pos_imp_mem xjb (fun c => ?_) S
-  have hc : ((xjb : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) : LaurentSeries (ResidueField ↥A)).coeff (-1 : ℤ) = 1 := by
-    rw [hxjb]; exact coeff_jqModC_neg_one (ResidueField ↥A)
-  exact ExistsBadset.ne_algebraMap_of_coeff_neg_one_eq_one hc c
 
 theorem solution
     {K F : Type*} [Field K] [Field F] [Algebra K F] [HasPrincipalDivisors K F]

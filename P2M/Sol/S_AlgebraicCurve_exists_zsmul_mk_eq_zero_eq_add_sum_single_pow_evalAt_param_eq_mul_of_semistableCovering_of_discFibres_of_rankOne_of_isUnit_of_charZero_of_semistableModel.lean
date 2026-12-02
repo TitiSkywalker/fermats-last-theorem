@@ -43,15 +43,6 @@ open IsLocalRing
 
 variable {L : Type*} [Field L] (A : ValuationSubring L)
 
-theorem mem_and_isUnit_of_pow_eq {x : L} {N : ℕ} (hN : N ≠ 0) {v : A} (hv : IsUnit v) (hx : x ^ N = (v : L)) :
-    ∃ hxA : x ∈ A, IsUnit (⟨x, hxA⟩ : A) := by
-  have hv1 : A.valuation (v : L) = 1 := (A.valuation_eq_one_iff v).mp hv
-  have hx1 : A.valuation x = 1 := by
-    have h : A.valuation x ^ N = 1 := by rw [← map_pow, hx, hv1]
-    exact (pow_eq_one_iff.mp h).resolve_right hN
-  have hxA : x ∈ A := (A.valuation_le_one_iff x).mp hx1.le
-  exact ⟨hxA, (A.valuation_eq_one_iff ⟨x, hxA⟩).mpr hx1⟩
-
 theorem mem_and_mem_maximalIdeal_of_pow_eq {x : L} {N : ℕ} (hN : N ≠ 0) {π : A} (hπ : π ∈ maximalIdeal A)
     (hx : x ^ N = (π : L)) : ∃ hxA : x ∈ A, (⟨x, hxA⟩ : A) ∈ maximalIdeal A := by
   have hπ1 : A.valuation (π : L) < 1 := (A.valuation_lt_one_iff π).mp hπ
@@ -110,13 +101,6 @@ private theorem _root_.AlgebraicCurve.Place.evalAt_algebraMap_cps (v : Place K F
 
 p2m_export "AlgebraicCurve.Place" "evalAt_algebraMap_cps"
 
-theorem deg_eq_one_of_isRational_cps {v : Place K F} (hv : v.IsRational) : v.deg = 1 := by
-  have hbij : Function.Bijective (algebraMap K v.ResidueField) :=
-    ⟨v.algebraMap_residueField_injective, hv⟩
-  show Module.finrank K v.ResidueField = 1
-  rw [← Module.finrank_self K]
-  exact ((AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hbij).toLinearEquiv.finrank_eq).symm
-
 end Place
 
 namespace Annulus
@@ -124,25 +108,6 @@ p2m_export "AlgebraicCurve.Annulus" "IsAttached existsUnique_evalAt_eq modulus m
 p2m_open "AlgebraicCurve.Annulus"
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-
-theorem ord_param_eq_zero_cps (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) :
-    P.ord An.param = 0 := by
-  obtain ⟨-, hz, -, hne, -⟩ := An.mem_dom P hP
-  exact P.ord_eq_zero_of_evalAt_ne_zero_cps hz hne
-
-theorem ord_param_sub_evalAt_cps (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) :
-    P.ord (An.param - algebraMap L F (P.evalAt An.param)) = 1 :=
-  An.ord_param_sub P hP
-
-theorem ord_param_sub_evalAt_of_ne_cps (An : Annulus A F) {P Q : Place L F} (hP : P ∈ An.dom)
-    (hQ : Q ∈ An.dom) (hPQ : P ≠ Q) : Q.ord (An.param - algebraMap L F (P.evalAt An.param)) = 0 := by
-  obtain ⟨hQrat, hzQ, -, -, -⟩ := An.mem_dom Q hQ
-  obtain ⟨-, -, ⟨hPA, hPm⟩, hP0, hPmod⟩ := An.mem_dom P hP
-  refine Q.ord_eq_zero_of_evalAt_ne_zero_cps (sub_mem hzQ (Q.algebraMap_mem' _)) ?_
-  rw [Q.evalAt_sub_of_mem_cps hQrat hzQ (Q.algebraMap_mem' _), Q.evalAt_algebraMap_cps, sub_ne_zero]
-  intro hEq
-  obtain ⟨R, -, huniq⟩ := An.existsUnique_evalAt_eq ⟨P.evalAt An.param, hPA⟩ hPm hP0 hPmod
-  exact hPQ ((huniq P ⟨hP, rfl⟩).trans (huniq Q ⟨hQ, hEq⟩).symm)
 
 private theorem _root_.AlgebraicCurve.Annulus.depth_pos_and_lt_cps (An : Annulus A F) {π : A} (hπ0 : π ≠ 0)
     {w : ℕ} (hw : ∃ u : Aˣ, An.modulus = u * π ^ w)

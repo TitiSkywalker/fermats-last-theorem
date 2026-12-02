@@ -20,10 +20,6 @@ theorem measurable_F : Measurable F := by
 
 def f (v : ℝ) : ℝ := (Set.Icc (1 : ℝ) (Real.exp 2)).indicator (fun v => (v ^ 2)⁻¹) v
 
-theorem measurable_f : Measurable f := by
-  unfold f
-  exact ((measurable_id.pow_const 2).inv).indicator measurableSet_Icc
-
 theorem F_eq_ofReal_f (v : ℝ) : F v = ENNReal.ofReal (f v) := by
   unfold F f
   by_cases hv : v ∈ Set.Icc (1 : ℝ) (Real.exp 2)

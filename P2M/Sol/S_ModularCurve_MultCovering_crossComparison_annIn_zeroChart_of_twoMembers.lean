@@ -367,8 +367,6 @@ end GenericHelpers
 section FamilyFacts
 variable {p : ℕ} [Fact p.Prime] {r : ℕ} (Φ : FamCtx p r)
 
-theorem goodFamily_ne_zero' (i : Fin r) : goodFamily Φ i ≠ 0 := Φ.t_basis.1.ne_zero i
-
 theorem goodFamilyZero_eq_inv_mul' (l : Fin r) :
     goodFamilyZero Φ.toFamData l
       = (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p))
@@ -380,16 +378,6 @@ section CtxFacts
 variable {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p]
   (Γ : ChartCtx p A) (Δ : AnnCtx Γ)
-
-theorem modulus_dvd' (e : Fin (mAnnuli p)) : ∃ a : AlgebraicClosure ℚ, a ∈ A ∧
-    (p : AlgebraicClosure ℚ) ^ modulusExp = ((Δ.annIn e).modulus : AlgebraicClosure ℚ) * a := by
-  have hw : jWidth (ssValue Γ e) ≤ 3 := by
-    unfold jWidth; split_ifs <;> norm_num
-  refine ⟨(p : AlgebraicClosure ℚ) ^ (3 - jWidth (ssValue Γ e)), pow_mem (natCast_mem A p) _, ?_⟩
-  have hm : ((Δ.annIn e).modulus : AlgebraicClosure ℚ) = (p : AlgebraicClosure ℚ) ^ jWidth (ssValue Γ e) := by
-    show (((Δ.An e).modulus : ↥A) : AlgebraicClosure ℚ) = _
-    rw [Δ.modulus_eq e]; push_cast; rfl
-  rw [hm, ← pow_add, show modulusExp = 3 from rfl, Nat.add_sub_cancel' hw]
 
 end CtxFacts
 
@@ -758,20 +746,6 @@ section ResidueLinePort
 variable {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A)
 
-theorem ord_charLGeomPlaceOfPoint_jBar_sub' (k : Type) [Field k] [DecidableEq k] (a c : k) :
-    (charLGeomPlaceOfPoint k a).ord (jBar k - algebraMap k ↥(modularFunctionFieldC k 1) c) = if c = a then 1 else 0 :=
-  ModularCurve.ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap k a c
-
-theorem jBar_sub_algebraMap_ne_zero' (k : Type) [Field k] [DecidableEq k] (c : k) :
-    jBar k - algebraMap k ↥(modularFunctionFieldC k 1) c ≠ 0 := by
-  intro h
-  have := ord_charLGeomPlaceOfPoint_jBar_sub' k c c
-  rw [h, Place.ord_zero, if_pos rfl] at this
-  exact zero_ne_one this
-
-theorem jBar_ne_zero' (k : Type) [Field k] [DecidableEq k] : jBar k ≠ 0 := by
-  simpa using jBar_sub_algebraMap_ne_zero' k 0
-
 private theorem _root_.AlgebraicCurve.Place.ord_finset_prod' {K F : Type*} [Field K] [Field F] [Algebra K F]
     (v : Place K F) {ι : Type*} (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
     v.ord (∏ i ∈ s, f i) = ∑ i ∈ s, v.ord (f i) := by
@@ -785,21 +759,6 @@ private theorem _root_.AlgebraicCurve.Place.ord_finset_prod' {K F : Type*} [Fiel
       ih fun i hi => hf i (Finset.mem_insert_of_mem hi)]
 
 p2m_alias "P2MW.S_ModularCurve_MultCovering_crossComparison_annIn_zeroChart_of_twoMembers.AlgebraicCurve.Place.ord_finset_prod'" "AlgebraicCurve.Place.ord_finset_prod'"
-theorem ssPolyBar_ne_zero' : ssPolyBar Γ ≠ 0 :=
-  Finset.prod_ne_zero_iff.mpr fun e _ => jBar_sub_algebraMap_ne_zero' _ _
-
-theorem ord_nodeTgt_ssPolyBar' (e : Fin (mAnnuli p)) : (nodeTgt Γ e).ord (ssPolyBar Γ) = 1 := by
-  show (charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) (ssValue Γ e)).ord _ = 1
-  rw [ssPolyBar, Place.ord_finset_prod' _ _ _ (fun e' _ => jBar_sub_algebraMap_ne_zero' _ _)]
-  simp_rw [ord_charLGeomPlaceOfPoint_jBar_sub', (ssValue_injective Γ).eq_iff]
-  simp [Finset.sum_ite_eq']
-
-theorem ord_nodeTgt_jBar' (e : Fin (mAnnuli p)) :
-    (nodeTgt Γ e).ord (jBar (IsLocalRing.ResidueField ↥A)) = if (0 : IsLocalRing.ResidueField ↥A) = ssValue Γ e then 1 else 0 := by
-  have h := ord_charLGeomPlaceOfPoint_jBar_sub' (IsLocalRing.ResidueField ↥A) (ssValue Γ e) 0
-  rw [map_zero, sub_zero] at h
-  exact h
-
 theorem nodeTgt_isRational' (e : Fin (mAnnuli p)) : (nodeTgt Γ e).IsRational := by
   haveI : IsAlgClosed (IsLocalRing.ResidueField ↥A) := ValuationSubring.isAlgClosed_residueField A
   let eqv := ratFuncEquivCharLOneC (IsLocalRing.ResidueField ↥A)
@@ -851,38 +810,6 @@ private theorem Place.evalAt_add' {K F : Type*} [Field K] [Field F] [Algebra K F
   rw [v.algebraMap_evalAt hv (add_mem hf hg), map_add, v.algebraMap_evalAt hv hf,
     v.algebraMap_evalAt hv hg, ← map_add]
   rfl
-
-theorem aeval_jBar_mem_and_evalAt {p : ℕ} [Fact p.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (e : Fin (mAnnuli p))
-    (q : Polynomial (IsLocalRing.ResidueField ↥A)) :
-    Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) q ∈ (nodeTgt Γ e).toValuationSubring ∧
-    (nodeTgt Γ e).evalAt (Polynomial.aeval (jBar (IsLocalRing.ResidueField ↥A)) q) = q.eval (ssValue Γ e) := by
-  have hxrat := nodeTgt_isRational' Γ e
-  have hjreg : jBar (IsLocalRing.ResidueField ↥A) ∈ (nodeTgt Γ e).toValuationSubring :=
-    Place.mem_of_ord_nonneg _ (jBar_ne_zero' _) (by rw [ord_nodeTgt_jBar']; split_ifs <;> norm_num)
-  have hjval : (nodeTgt Γ e).evalAt (jBar (IsLocalRing.ResidueField ↥A)) = ssValue Γ e := by
-    have hpos : (nodeTgt Γ e).ord (jBar (IsLocalRing.ResidueField ↥A) - algebraMap (IsLocalRing.ResidueField ↥A) _ (ssValue Γ e)) = 1 := by
-      have h := ord_charLGeomPlaceOfPoint_jBar_sub' (IsLocalRing.ResidueField ↥A) (ssValue Γ e) (ssValue Γ e)
-      rw [if_pos rfl] at h
-      exact h
-    have hreg : jBar (IsLocalRing.ResidueField ↥A) - algebraMap (IsLocalRing.ResidueField ↥A) _ (ssValue Γ e) ∈ (nodeTgt Γ e).toValuationSubring :=
-      sub_mem hjreg ((nodeTgt Γ e).algebraMap_mem' _)
-    have h0 : (nodeTgt Γ e).evalAt (jBar (IsLocalRing.ResidueField ↥A) - algebraMap (IsLocalRing.ResidueField ↥A) _ (ssValue Γ e)) = 0 := by
-      by_contra hne
-      have := Place.ord_eq_zero_of_evalAt_ne_zero' _ hreg hne
-      exact zero_ne_one (this.symm.trans hpos)
-    rw [Place.evalAt_sub' _ hxrat hjreg ((nodeTgt Γ e).algebraMap_mem' _), Place.evalAt_algebraMap', sub_eq_zero] at h0
-    exact h0
-  induction q using Polynomial.induction_on with
-  | C a =>
-    rw [Polynomial.aeval_C, Polynomial.eval_C]
-    exact ⟨(nodeTgt Γ e).algebraMap_mem' _, Place.evalAt_algebraMap' _ _⟩
-  | add f g hf hg =>
-    rw [map_add, Polynomial.eval_add]
-    exact ⟨add_mem hf.1 hg.1, by rw [Place.evalAt_add' _ hxrat hf.1 hg.1, hf.2, hg.2]⟩
-  | monomial n a h =>
-    rw [pow_succ, ← mul_assoc, map_mul, Polynomial.aeval_X, Polynomial.eval_mul, Polynomial.eval_X]
-    exact ⟨mul_mem h.1 hjreg, by rw [Place.evalAt_mul' _ hxrat h.1 hjreg, h.2, hjval]⟩
 
 theorem tubeMember_value_D (p : ℕ) [Fact p.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
     [DecidableEq (IsLocalRing.ResidueField ↥A)] [CharP (IsLocalRing.ResidueField ↥A) p] (Γ : ChartCtx p A) (Δ : AnnCtx Γ)

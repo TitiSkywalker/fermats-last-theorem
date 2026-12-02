@@ -92,10 +92,6 @@ theorem aeval_congr_of_not_mem_vars {R : Type*} [CommRing R] {σ : Type*} {S : T
 def sw : Option (Fin 2) ≃ Option (Fin 2) := Equiv.swap none (some 0)
 
 theorem sw_none : sw none = some 0 := by simp [sw]
-theorem sw_some0 : sw (some 0) = none := by simp [sw]
-theorem sw_some1 : sw (some 1) = some 1 := by
-  simp [sw, Equiv.swap_apply_of_ne_of_ne]
-
 theorem jet_eq_taylorCoeff_of_branch {K F : Type*} [Field K] [Field F] [Algebra K F]
     (Q : Place K F) (hQ : Q.IsRational) {t : F} (ht : Q.ord t = 1)
     {m : ℕ} (H : MvPolynomial (Option (Fin 2)) K) (hvars : (some 1 : Option (Fin 2)) ∉ H.vars)
@@ -361,25 +357,6 @@ theorem taylorCoeff_sum_smul {K F : Type*} [Field K] [Field F] [Algebra K F]
       Place.taylorCoeff_add w hw ht (smul_mem' w (c i) hfi) hsmem,
       Place.taylorCoeff_smul w hw ht hfi, ih hfs]
 
-theorem taylorCoeff_sum_smul_div_eq {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (Q : Place K F) (hQ : Q.IsRational) {t : F} (ht : Q.ord t = 1) {m : ℕ}
-    {ι : Type*} [Fintype ι] (c : ι → K) (p s : ι → F)
-    (hp : ∀ kk, p kk ∈ Q.toValuationSubring) (hsinv : ∀ kk, (s kk)⁻¹ ∈ Q.toValuationSubring)
-    (Pp Sg : ι → Polynomial K)
-    (hPp : ∀ kk (i : Fin m), (Pp kk).coeff i = Place.taylorCoeff Q t i (p kk))
-    (hSg : ∀ kk (i : Fin m), (Sg kk).coeff i = Place.taylorCoeff Q t i (s kk)⁻¹)
-    (r : Fin m) :
-    ∑ kk, c kk * (Pp kk * Sg kk).coeff r = Place.taylorCoeff Q t r (∑ kk, c kk • (p kk * (s kk)⁻¹)) := by
-  classical
-  rw [taylorCoeff_sum_smul Q hQ ht _ c _ (fun kk _ => mul_mem (hp kk) (hsinv kk)) r]
-  refine Finset.sum_congr rfl fun kk _ => ?_
-  congr 1
-  rw [Polynomial.coeff_mul, Place.taylorCoeff_mul Q hQ ht (hp kk) (hsinv kk) r]
-  refine Finset.sum_congr rfl fun x hx => ?_
-  have hx1 : x.1 < m := lt_of_le_of_lt (Finset.HasAntidiagonal.antidiagonal.fst_le hx) r.2
-  have hx2 : x.2 < m := lt_of_le_of_lt (Finset.HasAntidiagonal.antidiagonal.snd_le hx) r.2
-  rw [hPp kk ⟨x.1, hx1⟩, hSg kk ⟨x.2, hx2⟩]
-
 theorem eq_of_eval_eq_zero_of_sub_mem {A : Type*} [CommRing A] [IsLocalRing A] (f : Polynomial A) {x y : A}
     (hx : f.eval x = 0) (hy : f.eval y = 0) (hxy : y - x ∈ IsLocalRing.maximalIdeal A)
     (hder : IsUnit (f.derivative.eval x)) : y = x := by
@@ -488,15 +465,6 @@ theorem map_substAt {g m' : ℕ} {A' L' : Type*} [CommRing A'] [CommRing L'] (φ
   · simp only [IncidenceSystem.coordAt, Option.elim, IncidenceSystem.wpoly]
     rw [← Polynomial.coe_mapRingHom, map_sum]
     simp only [Polynomial.coe_mapRingHom, Polynomial.map_monomial]
-
-theorem eval_inc_eq_zero_of_root {g m' : ℕ} {A' : Type*} [CommRing A'] (Dt : IncidenceSystem.Data g 2 m' A')
-    (Pt : IncidenceSystem.Var g 2 m' → A') (hroot : ∀ v, MvPolynomial.eval Pt (Dt.system v) = 0)
-    (i : Fin g) (r : Fin (m' + 1)) : MvPolynomial.eval Pt (Dt.inc i r) = 0 := by
-  induction r using Fin.lastCases with
-  | last => exact hroot (IncidenceSystem.Var.u i)
-  | cast r =>
-    have h := hroot (IncidenceSystem.Var.c (finProdFinEquiv (i, r)))
-    simpa [IncidenceSystem.Data.system] using h
 
 theorem eval_branch_eq_zero_of_root {g m' : ℕ} {A' : Type*} [CommRing A'] (Dt : IncidenceSystem.Data g 2 m' A')
     (Pt : IncidenceSystem.Var g 2 m' → A') (hroot : ∀ v, MvPolynomial.eval Pt (Dt.system v) = 0)

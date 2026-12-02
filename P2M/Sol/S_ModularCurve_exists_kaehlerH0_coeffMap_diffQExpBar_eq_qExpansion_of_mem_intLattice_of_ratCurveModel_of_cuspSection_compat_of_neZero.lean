@@ -64,16 +64,6 @@ theorem eq_ofPowerSeries_smul_of_coeffMap_eq {R K : Type*} [CommRing R] [Field K
     RingHom.ext_int ((ι₀.comp a).comp (Int.castRingHom R)) (Int.castRingHom ℂ), ← PowerSeries.smul_eq_C_mul,
     PowerSeries.smul_eq_C_mul, map_mul, HahnSeries.ofPowerSeries_C, HahnSeries.C_mul_eq_smul]
 
-theorem coeffMap_injective {R S : Type*} [CommRing R] [CommRing S] (g : R →+* S) (hg : Function.Injective g) :
-    Function.Injective (coeffMap g) := by
-  intro x y h
-  ext k
-  exact hg (by rw [← coeffMap_coeff, ← coeffMap_coeff, h])
-
-theorem ofPowerSeries_smul {S : Type*} [CommRing S] (a : S) (Q : PowerSeries S) :
-    HahnSeries.ofPowerSeries ℤ S (a • Q) = a • HahnSeries.ofPowerSeries ℤ S Q := by
-  rw [PowerSeries.smul_eq_C_mul, map_mul, HahnSeries.ofPowerSeries_C, HahnSeries.C_mul_eq_smul]
-
 end ModularCurve.OntoN
 
 set_option maxHeartbeats 3200000 in

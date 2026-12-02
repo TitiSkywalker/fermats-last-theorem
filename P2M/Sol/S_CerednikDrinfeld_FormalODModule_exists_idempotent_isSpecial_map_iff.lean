@@ -21,69 +21,11 @@ section MatrixAlg
 
 variable {S : Type} [CommRing S]
 
-theorem sub_smul_one_mul_sub_smul_one_eq_zero {m : Type} [Fintype m] [DecidableEq m]
-    (T : Matrix m m S) (a b t n : S) (hT : T * T = t • T - n • (1 : Matrix m m S))
-    (hab : a + b = t) (habn : a * b = n) :
-    (T - a • (1 : Matrix m m S)) * (T - b • (1 : Matrix m m S)) = 0 := by
-  have h1 : (T - a • (1 : Matrix m m S)) * (T - b • (1 : Matrix m m S)) =
-      T * T - (a + b) • T + (a * b) • (1 : Matrix m m S) := by
-    rw [sub_mul, mul_sub, mul_sub]
-    simp only [smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
-    module
-  rw [h1, hT, hab, habn]
-  module
-
-theorem smul_one_mulVec {m : Type} [Fintype m] [DecidableEq m] (s : S) (v : m → S) :
-    (s • (1 : Matrix m m S)).mulVec v = s • v := by
-  rw [Matrix.smul_mulVec, Matrix.one_mulVec]
-
-theorem sub_smul_one_mulVec {m : Type} [Fintype m] [DecidableEq m] (T : Matrix m m S) (s : S) (v : m → S) :
-    (T - s • (1 : Matrix m m S)).mulVec v = T.mulVec v - s • v := by
-  rw [Matrix.sub_mulVec, smul_one_mulVec]
-
-theorem isCompl_ker_of_mul_eq_zero {m : Type} [Fintype m] [DecidableEq m]
-    (T : Matrix m m S) (a b : S)
-    (h₁ : (T - a • (1 : Matrix m m S)) * (T - b • (1 : Matrix m m S)) = 0)
-    (h₂ : (T - b • (1 : Matrix m m S)) * (T - a • (1 : Matrix m m S)) = 0)
-    (hu : IsUnit (a - b)) :
-    IsCompl (LinearMap.ker (Matrix.mulVecLin (T - a • (1 : Matrix m m S))))
-      (LinearMap.ker (Matrix.mulVecLin (T - b • (1 : Matrix m m S)))) := by
-  obtain ⟨w, hw⟩ : ∃ w : S, w * (a - b) = 1 := hu.exists_left_inv
-  refine IsCompl.of_eq ?_ ?_
-  · rw [Submodule.eq_bot_iff]
-    intro v hv
-    rw [Submodule.mem_inf, LinearMap.mem_ker, LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVecLin_apply,
-      sub_smul_one_mulVec, sub_smul_one_mulVec, sub_eq_zero, sub_eq_zero] at hv
-    have h3 : (a - b) • v = 0 := by rw [sub_smul, ← hv.1, ← hv.2, sub_self]
-    calc v = (w * (a - b)) • v := by rw [hw, one_smul]
-      _ = 0 := by rw [← smul_smul, h3, smul_zero]
-  · rw [Submodule.eq_top_iff']
-    intro v
-    rw [Submodule.mem_sup]
-    refine ⟨w • (T - b • (1 : Matrix m m S)).mulVec v, ?_, w • (a • (1 : Matrix m m S) - T).mulVec v, ?_, ?_⟩
-    · rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVec_smul, Matrix.mulVec_mulVec, h₁,
-        Matrix.zero_mulVec, smul_zero]
-    · rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, Matrix.mulVec_smul, Matrix.mulVec_mulVec]
-      have : (T - b • (1 : Matrix m m S)) * (a • (1 : Matrix m m S) - T) =
-          -((T - b • (1 : Matrix m m S)) * (T - a • (1 : Matrix m m S))) := by
-        rw [← mul_neg, neg_sub]
-      rw [this, h₂, neg_zero, Matrix.zero_mulVec, smul_zero]
-    · rw [← smul_add, ← Matrix.add_mulVec, sub_add_sub_cancel', Matrix.sub_mulVec, smul_one_mulVec,
-        smul_one_mulVec, ← sub_smul, smul_smul, hw, one_smul]
-
 end MatrixAlg
 
 section Eigen
 
 variable (p : ℕ) [Fact p.Prime]
-
-theorem intCast_eq_smul_one {S : Type} [CommRing S] {m : Type} [Fintype m] [DecidableEq m] (z : ℤ) :
-    ((z : Matrix m m S)) = (z : S) • (1 : Matrix m m S) := by
-  rw [← map_intCast (algebraMap S (Matrix m m S)) z, Algebra.algebraMap_eq_smul_one]
-
-theorem natCast_eq_smul_one {S : Type} [CommRing S] {m : Type} [Fintype m] [DecidableEq m] (z : ℕ) :
-    ((z : Matrix m m S)) = (z : S) • (1 : Matrix m m S) := by
-  rw [← map_natCast (algebraMap S (Matrix m m S)) z, Algebra.algebraMap_eq_smul_one]
 
 theorem eigenSplit (ω : Zp2 p) (t n : ℤ)
     (hirr : ∀ x : ZMod p, x ^ 2 - (t : ZMod p) * x + (n : ZMod p) ≠ 0)

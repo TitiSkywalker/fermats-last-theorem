@@ -21,10 +21,6 @@ theorem evalAt_add_of_mem (v : Place K F) (hv : v.IsRational) {f g : F}
     v.algebraMap_evalAt hv hg, ← map_add]
   rfl
 
-theorem evalAt_smul_of_mem (v : Place K F) (hv : v.IsRational) (c : K) {f : F}
-    (hf : f ∈ v.toValuationSubring) : v.evalAt (c • f) = c * v.evalAt f := by
-  rw [Algebra.smul_def, v.evalAt_mul_of_mem hv (v.algebraMap_mem' c) hf, v.evalAt_algebraMap_eq]
-
 end P2MJetT4
 
 open P2MJetT4 in

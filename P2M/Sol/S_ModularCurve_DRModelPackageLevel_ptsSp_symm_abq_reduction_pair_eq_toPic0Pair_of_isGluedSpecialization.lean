@@ -179,12 +179,6 @@ theorem M3Sol.ext_of_section_of_apply_eq {X : Scheme.{0}} {K : Type} [Field K] (
     (h : f.base (IsLocalRing.closedPoint K) = g.base (IsLocalRing.closedPoint K)) : f = g :=
   AlgebraicGeometry.Scheme.ext_of_section_base_eq q f g hf hg h
 
-theorem M3Sol.schemeHomOverComp_eq_postComp {R : Type} [CommRing R] {X X' T : Scheme.{0}}
-    {x : X ⟶ Spec (CommRingCat.of R)} {x' : X' ⟶ Spec (CommRingCat.of R)} {t : T ⟶ Spec (CommRingCat.of R)}
-    (a : SchemeHomOver t x) (φ : SchemeHomOver x x') :
-    NeronModelInfra.schemeHomOverComp a φ = AlgebraicGeometry.RelPicard.postComp φ a :=
-  Subtype.ext rfl
-
 noncomputable section
 
 universe u v
@@ -225,14 +219,6 @@ def unitOf (A B : X.Modules) (h : Nonempty (A ⊗ B ≅ 𝟙_ X.Modules)) : (Cls
 
 @[scoped simp] theorem val_unitOf (A B : X.Modules) (h) : (unitOf A B h : ClsMon X) = cls A := rfl
 @[scoped simp] theorem inv_unitOf (A B : X.Modules) (h) : ((unitOf A B h)⁻¹ : (ClsMon X)ˣ) = (cls B : ClsMon X) := rfl
-
-def pullbackCls (f : X ⟶ Y) : ClsMon Y →* ClsMon X where
-  toFun := Quotient.map (fun A => (Scheme.Modules.pullback f).obj A) (fun _ _ h => ⟨(Scheme.Modules.pullback f).mapIso h.some⟩)
-  map_one' := Quotient.sound ⟨Scheme.Modules.pullbackTensorUnitObjIso f⟩
-  map_mul' a b := Quotient.inductionOn₂ a b fun A B => Quotient.sound ⟨Scheme.Modules.pullbackTensorObjIso f A B⟩
-
-theorem pullbackCls_cls (f : X ⟶ Y) (A : Y.Modules) :
-    pullbackCls f (cls A) = cls ((Scheme.Modules.pullback f).obj A) := rfl
 
 end PrincTriv
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackageLevel_ptsSp_symm_abq_reduction_pair_eq_toPic0Pair_of_isGluedSpecialization.PrincTriv"
@@ -302,14 +288,6 @@ theorem cls_twist {n : ℕ} (c : Fin n → Fin 2) (j : Fin 2) (I : Fin n → X.I
     idealUnit_pow, idealUnit_pow, ← Units.val_mul, ← zpow_neg, neg_sub, zpow_sub, zpow_natCast, zpow_natCast,
     mul_comm]
 
-theorem prod_inv_mul_zpow {ι G : Type*} [CommGroup G] [DecidableEq ι] (s : Finset ι) (a : ι → G) (b : G) (m : ι → ℤ) :
-    ∏ i ∈ s, ((a i)⁻¹ * b) ^ (m i) = (∏ i ∈ s, (a i) ^ (m i))⁻¹ * b ^ (∑ i ∈ s, m i) := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s hi ih =>
-    rw [Finset.prod_insert hi, Finset.prod_insert hi, Finset.sum_insert hi, ih, mul_zpow, inv_zpow, zpow_add, mul_inv]
-    ac_rfl
-
 end PrincTriv
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackageLevel_ptsSp_symm_abq_reduction_pair_eq_toPic0Pair_of_isGluedSpecialization.PrincTriv"
 
@@ -334,24 +312,11 @@ theorem cls_twist' {n : ℕ} (I : Fin n → X.IdealSheafData) (hI : ∀ i, (I i)
     idealUnit_pow, idealUnit_pow, ← Units.val_mul, ← zpow_neg, neg_sub, zpow_sub, zpow_natCast, zpow_natCast,
     mul_comm]
 
-theorem idealUnit_congr' {I J : X.IdealSheafData} (hI : I.IsInvertible) (h : I = J) :
-    idealUnit I hI = idealUnit J (h ▸ hI) := by subst h; rfl
-
 end PrincTriv
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackageLevel_ptsSp_symm_abq_reduction_pair_eq_toPic0Pair_of_isGluedSpecialization.PrincTriv"
 
 namespace PrincTriv
 variable {X : Scheme.{u}}
-
-theorem isInvertible_twist {n : ℕ} (I : Fin n → X.IdealSheafData) (hI : ∀ i, (I i).IsInvertible) (pos neg : Fin n → ℕ)
-    (l : List (Fin n)) :
-    Scheme.Modules.IsInvertible (l.foldr
-      (fun i M => ((I i) ^ (pos i)).invModule ⊗ ((I i) ^ (neg i)).module ⊗ M) (𝟙_ X.Modules)) := by
-  induction l with
-  | nil => exact Scheme.Modules.isInvertible_unit X
-  | cons i l ih =>
-    rw [List.foldr_cons]
-    exact ((hI i).pow (pos i)).isInvertible_invModule.tensor (((hI i).pow (neg i)).isInvertible_module.tensor ih)
 
 theorem nonempty_iso_unit_of_field {K : Type u} [Field K] (M : (Spec (CommRingCat.of K)).Modules)
     (hM : Scheme.Modules.IsInvertible M) : Nonempty (M ≅ 𝟙_ (Spec (CommRingCat.of K)).Modules) := by
@@ -363,16 +328,6 @@ theorem nonempty_iso_unit_of_field {K : Type u} [Field K] (M : (Spec (CommRingCa
     (Scheme.Modules.pullbackCongr (Spec (CommRingCat.of K)).topIso.inv_hom_id.symm).app M ≪≫
     ((Scheme.Modules.pullbackComp _ _).app M).symm ≪≫
     (Scheme.Modules.pullback _).mapIso e ≪≫ Scheme.Modules.pullbackUnitIso _⟩
-
-theorem map_pullbackCls_idealUnit_of_comap {Y : Scheme.{u}} (g : Y ⟶ X) {I : X.IdealSheafData} {J : Y.IdealSheafData}
-    (hI : I.IsInvertible) (hJ : J.IsInvertible) (h : I.comap g = J) :
-    Units.map (pullbackCls g : ClsMon X →* ClsMon Y) (idealUnit I hI) = idealUnit J hJ := by
-  subst h
-  rw [← inv_inj, ← map_inv]
-  ext
-  show pullbackCls g (cls I.invModule) = cls (I.comap g).invModule
-  rw [pullbackCls_cls]
-  exact cls_eq_iff.mpr (Scheme.IdealSheafData.IsInvertible.nonempty_pullback_invModule_iso g hI hJ)
 
 end PrincTriv
 p2m_reactivate "P2MW.S_ModularCurve_DRModelPackageLevel_ptsSp_symm_abq_reduction_pair_eq_toPic0Pair_of_isGluedSpecialization.PrincTriv"

@@ -60,12 +60,6 @@ theorem ratArch_globalPoints (γ : GL (Fin 2) ℚ) :
       ((γ : Matrix (Fin 2) (Fin 2) ℚ) i j) = (Rat.castHom ℝ) ((γ : Matrix (Fin 2) (Fin 2) ℚ) i j)
   rw [eq_ratCast, eq_ratCast]
 
-theorem map_castHom_mapGL (γ : SL(2, ℤ)) :
-    Matrix.GeneralLinearGroup.map (Rat.castHom ℝ) (Matrix.SpecialLinearGroup.mapGL ℚ γ)
-      = Matrix.SpecialLinearGroup.mapGL ℝ γ := by
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  simp [Matrix.SpecialLinearGroup.mapGL]
-
 theorem ratArch_globalPoints_mapGL (ε : SL(2, ℤ)) :
     LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ (Matrix.SpecialLinearGroup.mapGL ℚ ε)) = (ε : GL (Fin 2) ℝ) := by
   rw [ratArch_globalPoints]
@@ -135,11 +129,6 @@ theorem exists_mapGL_eq_of_mem_finiteIntegralGL2 {γ : GL (Fin 2) ℚ}
   change (algebraMap ℤ ℚ) (A i j) = _
   rw [← hAmap, Matrix.map_apply]
   rfl
-
-theorem det_ratArch_globalPoints (γ : GL (Fin 2) ℚ) :
-    (LanglandsTunnell.ratArchGL2 (globalPoints (𝓞 ℚ) ℚ γ)).det.val
-      = (((Matrix.GeneralLinearGroup.det γ : ℚˣ) : ℚ) : ℝ) := by
-  rw [ratArch_globalPoints, Matrix.GeneralLinearGroup.map_det, Units.coe_map, MonoidHom.coe_coe, eq_ratCast]
 
 theorem intCast_mem_integralFiniteAdeles (n : ℤ) :
     algebraMap ℚ 𝔸f (n : ℚ) ∈ AdelicLevel.integralFiniteAdeles (𝓞 ℚ) ℚ := by

@@ -68,14 +68,6 @@ theorem exists_eq_C_mul_of_ne_zero {L : Type} [Field L] (A : ValuationSubring L)
       exact zero_mem A
   · rw [Polynomial.coeff_C_mul, inv_mul_cancel₀ hc]
 
-theorem aeval_mem_of_forall_coeff_mem {L F : Type} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
-    (S : Subring F) (hSA : ∀ a : L, a ∈ A → algebraMap L F a ∈ S)
-    (x : F) (hx : x ∈ S) (p : L[X]) (hp : ∀ n, p.coeff n ∈ A) : Polynomial.aeval x p ∈ S := by
-  rw [Polynomial.aeval_eq_sum_range]
-  refine Subring.sum_mem _ (fun n _ => ?_)
-  rw [Algebra.smul_def]
-  exact Subring.mul_mem _ (hSA _ (hp n)) (Subring.pow_mem _ hx n)
-
 theorem inv_mem_of_isUnit {F : Type} [Field F] (S : ValuationSubring F) (t : ↥S) (ht : IsUnit t) :
     ((t : F))⁻¹ ∈ S := by
   obtain ⟨u, hu⟩ := ht

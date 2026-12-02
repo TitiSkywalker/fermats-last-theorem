@@ -20,8 +20,6 @@ variable {W : Type} {𝒯 : SimpleGraph W}
 
 theorem zmod2_eq_add_one_of_ne : ∀ a b : ZMod 2, a ≠ b → b = a + 1 := by decide
 
-theorem zmod2_add_self (x : ZMod 2) : x + x = 0 := by fin_cases x <;> decide
-
 def col (C : 𝒯.Coloring (Fin 2)) (w : W) : ZMod 2 := C w
 
 theorem length_walk_eq_col_sub (C : 𝒯.Coloring (Fin 2)) {u w : W} (p : 𝒯.Walk u w) :

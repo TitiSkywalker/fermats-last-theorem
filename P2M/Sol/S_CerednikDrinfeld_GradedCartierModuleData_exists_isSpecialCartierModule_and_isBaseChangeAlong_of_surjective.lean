@@ -136,16 +136,9 @@ theorem verschiebung_mem_vImage {T : Submodule (WittVector p B) D.M} {t : D.M} (
     D.verschiebung t ∈ vImage D T :=
   (mem_vImage_iff D T _).2 ⟨t, ht, rfl⟩
 
-theorem vImage_mono {T T' : Submodule (WittVector p B) D.M} (h : T ≤ T') : vImage D T ≤ vImage D T' := by
-  intro x hx
-  obtain ⟨t, ht, rfl⟩ := (mem_vImage_iff D T x).1 hx
-  exact verschiebung_mem_vImage D (h ht)
-
 def T : ℕ → Submodule (WittVector p B) D.M
   | 0 => ⊤
   | n + 1 => SJ ψ D ⊔ vImage D (T n)
-
-theorem T_zero : T ψ D 0 = ⊤ := rfl
 
 theorem T_succ (n : ℕ) : T ψ D (n + 1) = SJ ψ D ⊔ vImage D (T ψ D n) := rfl
 
@@ -157,18 +150,6 @@ theorem SJ_le_T (n : ℕ) : SJ ψ D ≤ T ψ D n := by
   cases n with
   | zero => exact le_top
   | succ n => rw [T_succ]; exact le_sup_left
-
-theorem T_succ_le (n : ℕ) : T ψ D (n + 1) ≤ T ψ D n := by
-  induction n with
-  | zero => exact le_top
-  | succ n ih =>
-    rw [T_succ, T_succ]
-    exact sup_le le_sup_left ((vImage_mono D ih).trans le_sup_right)
-
-theorem T_antitone {m n : ℕ} (h : m ≤ n) : T ψ D n ≤ T ψ D m := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih => exact (T_succ_le _).trans ih
 
 theorem verschiebung_mem_T_succ {n : ℕ} {t : D.M} (ht : t ∈ T ψ D n) :
     D.verschiebung t ∈ T ψ D (n + 1) := by
@@ -517,9 +498,6 @@ theorem verQ_mk (m : D.M) :
 def varpiQB : Q ψ hψ D →ₗ[WittVector p B] Q ψ hψ D :=
   (MJ ψ D hψ).mapQ (MJ ψ D hψ) D.varpi (fun x hx => varpi_mem_MJ (hψ := hψ) hx)
 
-theorem varpiQB_mk (m : D.M) :
-    varpiQB ψ hψ D (Submodule.Quotient.mk m) = Submodule.Quotient.mk (D.varpi m) := rfl
-
 def varpiQ : Q ψ hψ D →ₗ[WittVector p C] Q ψ hψ D where
   toFun := varpiQB ψ hψ D
   map_add' := map_add _
@@ -540,9 +518,6 @@ def pieceQ (i : Fin 2) : Submodule (WittVector p C) (Q ψ hψ D) where
   smul_mem' := by
     rintro c _ ⟨a, ha, rfl⟩
     exact ⟨Function.surjInv (wmap_surjective (p := p) ψ hψ) c • a, Submodule.smul_mem _ _ ha, rfl⟩
-
-theorem mem_pieceQ_iff (i : Fin 2) (x : Q ψ hψ D) :
-    x ∈ pieceQ ψ hψ D i ↔ ∃ m ∈ D.piece i, Submodule.Quotient.mk m = x := Iff.rfl
 
 theorem mk_mem_pieceQ {i : Fin 2} {m : D.M} (hm : m ∈ D.piece i) :
     (Submodule.Quotient.mk m : Q ψ hψ D) ∈ pieceQ ψ hψ D i := ⟨m, hm, rfl⟩
@@ -614,17 +589,9 @@ def quot : GradedCartierModuleData p C (ψ.comp j) where
     rintro i x ⟨m, hm, rfl⟩
     exact ⟨D.varpi m, D.varpi_mem i m hm, (varpiQ_mk ψ hψ D m).symm⟩
 
-theorem quot_M : (quot ψ hψ D).M = Q ψ hψ D := rfl
-
 def proj : D.M →+ (quot ψ hψ D).M := (MJ ψ D hψ).mkQ.toAddMonoidHom
 
 theorem proj_apply (m : D.M) : proj ψ hψ D m = (Submodule.Quotient.mk m : Q ψ hψ D) := rfl
-
-theorem proj_surjective : Function.Surjective (proj ψ hψ D) :=
-  Submodule.Quotient.mk_surjective (MJ ψ D hψ)
-
-theorem quot_verschiebung_mk (m : D.M) :
-    (quot ψ hψ D).verschiebung (Submodule.Quotient.mk m) = Submodule.Quotient.mk (D.verschiebung m) := rfl
 
 theorem quot_isHomogeneousVBasis {γ : Fin 2 → D.M} (hγ : D.IsHomogeneousVBasis γ) :
     (quot ψ hψ D).IsHomogeneousVBasis (fun i => proj ψ hψ D (γ i)) := by

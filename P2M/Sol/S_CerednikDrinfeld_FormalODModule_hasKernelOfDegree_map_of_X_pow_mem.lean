@@ -276,11 +276,6 @@ noncomputable def beta (R : Type u) [CommRing R] (S : Type v) [CommRing S] [Alge
       S ⊗[R] (MvPolynomial σ R ⧸ MvPolynomial.idealOfVars σ R ^ N) :=
   Ideal.Quotient.liftₐ _ (beta0 R S σ N) (beta0_ker N)
 
-omit [Finite σ] in
-theorem beta_mk (N : ℕ) (a : MvPolynomial σ S) :
-    beta R S σ N (Ideal.Quotient.mk _ a) = beta0 R S σ N a :=
-  rfl
-
 noncomputable def tau (S : Type v) [CommRing S] (σ : Type w) [Finite σ] (N : ℕ) :
     MvPowerSeries σ S →ₐ[S] (MvPolynomial σ S ⧸ MvPolynomial.idealOfVars σ S ^ N) :=
   { (truncTotalAlgHom σ S N).toRingHom with
@@ -291,10 +286,6 @@ noncomputable def tau (S : Type v) [CommRing S] (σ : Type w) [Finite σ] (N : �
         MvPowerSeries.map_id, RingHom.id_apply] at h
       rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, h]
       rfl }
-
-theorem tau_apply (N : ℕ) (q : MvPowerSeries σ S) :
-    tau S σ N q = Ideal.Quotient.mk _ (truncTotal N q) :=
-  rfl
 
 noncomputable def G0 (S : Type v) [CommRing S] [Algebra R S] (φ : ι → MvPowerSeries σ R) (N : ℕ)
     (hN : Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ Ideal.span (Set.range φ)) :
@@ -405,13 +396,6 @@ noncomputable def baseChangeEquiv (S : Type v) [CommRing S] [Algebra R S]
       (MvPowerSeries σ S ⧸ Ideal.span (Set.range fun i => MvPowerSeries.map (algebraMap R S) (φ i))) :=
   AlgEquiv.ofAlgHom (F S φ) (G S φ N hN) (F_comp_G φ N hN) (G_comp_F φ N hN)
 
-theorem baseChangeEquiv_tmul (φ : ι → MvPowerSeries σ R) (N : ℕ)
-    (hN : Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ Ideal.span (Set.range φ))
-    (s : S) (q : MvPowerSeries σ R) :
-    baseChangeEquiv S φ N hN (s ⊗ₜ[R] Ideal.Quotient.mk _ q) =
-      s • Ideal.Quotient.mk _ (MvPowerSeries.map (algebraMap R S) q) :=
-  F_tmul φ s q
-
 end Main
 
 section Bridges
@@ -429,10 +413,6 @@ def lowVanishing (σ : Type w) (R : Type u) [CommRing R] (N : ℕ) : Ideal (MvPo
     rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
     have hj : ij.2 ≤ x := hij ▸ le_add_self
     rw [hq ij.2 ((Finsupp.degree_mono hj).trans_lt hx), mul_zero]
-
-theorem mem_lowVanishing_iff (N : ℕ) (q : MvPowerSeries σ R) :
-    q ∈ lowVanishing σ R N ↔ ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0 :=
-  Iff.rfl
 
 theorem span_X_le_lowVanishing_one :
     Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ≤ lowVanishing σ R 1 := by
@@ -470,16 +450,6 @@ theorem pow_span_X_le_of_forall_monomial_mem [Finite σ] (N : ℕ) (I : Ideal (M
     (hI : ∀ y : σ →₀ ℕ, y.degree = N → (monomial y (1 : R) : MvPowerSeries σ R) ∈ I) :
     Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
   mem_of_forall_coeff_eq_zero_of_forall_monomial_mem N I hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem pow_span_X_le_of_forall_coeff_eq_zero_imp_mem (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hI : ∀ q : MvPowerSeries σ R, (∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) → q ∈ I) :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
-  hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem mem_of_pow_span_X_le [Finite σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hN : Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I)
-    (q : MvPowerSeries σ R) (hq : ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) : q ∈ I :=
-  hN (mem_pow_span_X_of_forall_coeff_eq_zero N q hq)
 
 theorem pow_span_X_le_of_forall_X_pow_mem [Fintype σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
     (hI : ∀ i : σ, (X i : MvPowerSeries σ R) ^ N ∈ I) :

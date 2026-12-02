@@ -47,13 +47,6 @@ lemma mk_mem_conjQuotSubfunctor_obj {F : Subfunctor (repnFunctor n G 𝓞)}
 
 variable (n) in
 
-lemma conjQuotSubfunctor_mono {F F' : Subfunctor (repnFunctor n G 𝓞)} (h : F ≤ F') :
-    conjQuotSubfunctor n F ≤ conjQuotSubfunctor n F' := by
-  rintro R _ ⟨ρ', hρ', rfl⟩
-  exact ⟨ρ', h _ hρ', rfl⟩
-
-variable (n) in
-
 noncomputable def condLiftToDeformation (F : Subfunctor (repnFunctor n G 𝓞)) :
     F.toFunctor ⟶ (conjQuotSubfunctor n F).toFunctor where
   app R := TypeCat.ofHom

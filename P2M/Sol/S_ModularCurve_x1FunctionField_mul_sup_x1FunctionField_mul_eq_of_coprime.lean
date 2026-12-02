@@ -158,37 +158,6 @@ theorem gamma1_sup_inf_gamma1_sup_eq (M a b : ℕ) (hM : 3 ≤ M) (hab : Nat.Cop
     · exact ⟨Or.inl ha, Or.inl hb⟩
     · exact ⟨Or.inr ha, Or.inr hb⟩
 
-theorem map_inf_map_eq {H : Type*} [Group H] (σ : SL(2, ℤ) →* H) (M a b : ℕ) (hM : 3 ≤ M) (hab : Nat.Coprime a b)
-    (hker : σ.ker ≤ CongruenceSubgroup.Gamma1 (M * b) ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))) :
-    (CongruenceSubgroup.Gamma1 (M * a) ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).map σ ⊓
-        (CongruenceSubgroup.Gamma1 (M * b) ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).map σ =
-      (CongruenceSubgroup.Gamma1 (M * a * b) ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).map σ := by
-  rw [← gamma1_sup_inf_gamma1_sup_eq M a b hM hab]
-  apply le_antisymm
-  · rintro y ⟨⟨g, hg, rfl⟩, ⟨h, hh, hgh⟩⟩
-    refine ⟨g, ⟨hg, ?_⟩, rfl⟩
-
-    have hk : g * h⁻¹ ∈ σ.ker := by
-      rw [MonoidHom.mem_ker, map_mul, map_inv, ← hgh, mul_inv_cancel]
-    have : g = g * h⁻¹ * h := by rw [inv_mul_cancel_right]
-    rw [this]
-    exact Subgroup.mul_mem _ (hker hk) hh
-  · exact Subgroup.map_inf_le _ _ _
-
-theorem sup_eq_of_fixingSubgroup_inf_eq {F E : Type*} [Field F] [Field E] [Algebra F E]
-    [FiniteDimensional F E] [IsGalois F E] (K₁ K₂ K₃ : IntermediateField F E)
-    (h : K₁.fixingSubgroup ⊓ K₂.fixingSubgroup = K₃.fixingSubgroup) : K₁ ⊔ K₂ = K₃ := by
-  rw [← IsGalois.fixedField_fixingSubgroup (K₁ ⊔ K₂), IntermediateField.fixingSubgroup_sup, h,
-    IsGalois.fixedField_fixingSubgroup]
-
-theorem fixedField_inf {F E : Type*} [Field F] [Field E] [Algebra F E]
-    [FiniteDimensional F E] [IsGalois F E] (H₁ H₂ : Subgroup (E ≃ₐ[F] E)) :
-    IntermediateField.fixedField (H₁ ⊓ H₂) = IntermediateField.fixedField H₁ ⊔ IntermediateField.fixedField H₂ := by
-  symm
-  apply sup_eq_of_fixingSubgroup_inf_eq
-  rw [IntermediateField.fixingSubgroup_fixedField, IntermediateField.fixingSubgroup_fixedField,
-    IntermediateField.fixingSubgroup_fixedField]
-
 end CompQ
 
 namespace CompQ

@@ -49,8 +49,6 @@ def sm (σ : SL(2, ℤ)) (z : ℂ) : ℂ := ((σ • ofComplex z : ℍ) : ℂ)
 theorem sm_coe (σ : SL(2, ℤ)) (τ : ℍ) : sm σ τ = ((σ • τ : ℍ) : ℂ) := by
   simp [sm]
 
-theorem im_sm_pos (σ : SL(2, ℤ)) (z : ℂ) : 0 < (sm σ z).im := (σ • ofComplex z).im_pos
-
 theorem det_coe' (σ : SL(2, ℤ)) : ((σ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ).det = 1 :=
   (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) σ).det_coe
 
@@ -63,9 +61,6 @@ theorem hasDerivAt_sm (σ : SL(2, ℤ)) (τ : ℍ) :
   rw [det_coe'] at h
   simp at h ⊢
   exact h
-
-theorem deriv_sm_ne_zero (σ : SL(2, ℤ)) (τ : ℍ) : (1 / denom (σ : GL (Fin 2) ℝ) τ ^ 2 : ℂ) ≠ 0 :=
-  div_ne_zero one_ne_zero (pow_ne_zero _ (denom_ne_zero _ _))
 
 theorem differentiableAt_sm (σ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) : DifferentiableAt ℂ (sm σ) z :=
   (hasDerivAt_sm σ ⟨z, hz⟩).differentiableAt
@@ -197,9 +192,6 @@ theorem hasDerivAt_Eg (g : CuspForm (Γ₀ N) 2) {z : ℂ} (hz : 0 < z.im) :
     have := hP.1 (ofComplex z)
     rwa [coe_ofComplex hz] at this
   exact h1.sub_const _
-
-theorem differentiableOn_Eg (g : CuspForm (Γ₀ N) 2) : DifferentiableOn ℂ (Eg N g) 𝕌 :=
-  fun _ hz => (hasDerivAt_Eg N g hz).differentiableAt.differentiableWithinAt
 
 theorem differentiableOn_kC (g : CuspForm (Γ₀ N) 2) : DifferentiableOn ℂ (kC N g) 𝕌 :=
   UpperHalfPlane.mdifferentiable_iff.mp (CuspFormClass.holo g)

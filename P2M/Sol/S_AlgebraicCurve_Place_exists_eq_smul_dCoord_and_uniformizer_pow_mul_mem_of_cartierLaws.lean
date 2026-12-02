@@ -45,29 +45,6 @@ theorem mem_of_ord_nonneg (v : Place K F) {f : F} (h : 0 ≤ v.ord f) : f ∈ v.
     zpow_natCast]
   exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
 
-theorem ord_pos_of_mem_maximalIdeal (v : Place K F) {f : F} (hf : f ≠ 0) (hmem : f ∈ v.toValuationSubring)
-    (hmax : (⟨f, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring) : 0 < v.ord f := by
-  have h0 : 0 ≤ v.ord f := ord_nonneg_of_mem v hmem
-  rcases h0.lt_or_eq with h | h
-  · exact h
-  · exfalso
-
-    obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-    obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-    rw [← h, zpow_zero, mul_one] at hu
-    have : (⟨f, hmem⟩ : v.toValuationSubring) = (u : v.toValuationSubring) := Subtype.ext hu
-    rw [this] at hmax
-    exact (IsLocalRing.mem_maximalIdeal _).mp hmax u.isUnit
-
-theorem mem_maximalIdeal_of_ord_pos (v : Place K F) {f : F} (h : 0 < v.ord f) (hmem : f ∈ v.toValuationSubring) :
-    (⟨f, hmem⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  intro hu
-  have := v.ord_coe_unit hu.unit
-  rw [IsUnit.unit_spec] at this
-  change v.ord f = 0 at this
-  omega
-
 theorem ord_algebraMap (v : Place K F) {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 := by
   let u : v.toValuationSubringˣ :=
     ⟨⟨algebraMap K F c, v.algebraMap_mem' c⟩, ⟨algebraMap K F c⁻¹, v.algebraMap_mem' c⁻¹⟩,

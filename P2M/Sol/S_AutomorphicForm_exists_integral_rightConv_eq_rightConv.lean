@@ -72,14 +72,6 @@ theorem commute_of_glArch_eq_one_of_glFin_eq_one {g k : AdelicGL2 (𝓞 F) F}
 theorem adelicArchGLIncl_archRowIsometryInclAt₀ (w : InfinitePlace F) (k : rowIsometrySubgroup₀ w.Completion) :
     adelicArchGLIncl F (archRowIsometryInclAt₀ F w k) = rowIsometryInclAt₀ F w k := rfl
 
-theorem glFin_eq_one_of_mem_iSup_range {k : AdelicGL2 (𝓞 F) F}
-    (hk : k ∈ ⨆ w : InfinitePlace F, (rowIsometryInclAt₀ F w).range) : glFin (𝓞 F) F k = 1 := by
-  refine Subgroup.iSup_induction _ (C := fun k => glFin (𝓞 F) F k = 1) hk ?_ (map_one _) ?_
-  · rintro w k ⟨k', rfl⟩
-    exact glFin_rowIsometryInclAt₀ F w k'
-  · intro a b ha hb
-    rw [map_mul, ha, hb, mul_one]
-
 theorem finEmbed_glFin_of_glArch_eq_one {u : AdelicGL2 (𝓞 F) F} (hu : glArch (𝓞 F) F u = 1) :
     AdelicDock.finEmbed (𝓞 F) F (glFin (𝓞 F) F u) = u :=
   eq_of_glArch_eq_of_glFin_eq F (by rw [AdelicDock.glArch_finEmbed, hu]) (AdelicDock.glFin_finEmbed _ _ _)
@@ -150,97 +142,6 @@ theorem isArchFactorBiFinite_of_isArchBiFinite {tys : ArchTypeFamily F} {f : Ade
         mul_comm (fa _) (ff b₀), inv_mul_cancel_left₀ hb₀]
     rw [hfun]
     exact Submodule.smul_mem _ _ h2
-
-theorem isFactorizableTestFn_comp_mul_left_of_mem_finiteAdelic
-    {f : AdelicGL2 (𝓞 F) F → ℂ} (hf : IsFactorizableTestFn F f) (tys : ArchTypeFamily F)
-    (hbf : IsArchBiFinite F tys f) {g : AdelicGL2 (𝓞 F) F} (hg : g ∈ finiteAdelicGL2Subgroup F) :
-    IsFactorizableTestFn F (fun y => f (g * y)) ∧ IsArchBiFinite F tys (fun y => f (g * y)) ∧
-    IsFactorizableTestFn F (fun y => f (y * g)) ∧ IsArchBiFinite F tys (fun y => f (y * g)) := by
-  obtain ⟨fa, ff, hfaT, hffT, hfeq⟩ := hf
-  have hga : glArch (𝓞 F) F g = 1 := hg
-  have hL : ∀ y, f (g * y) = fa (glArch (𝓞 F) F y) * (fun b => ff (glFin (𝓞 F) F g * b)) (glFin (𝓞 F) F y) := by
-    intro y
-    rw [hfeq, map_mul, map_mul, hga, one_mul]
-  have hR : ∀ y, f (y * g) = fa (glArch (𝓞 F) F y) * (fun b => ff (b * glFin (𝓞 F) F g)) (glFin (𝓞 F) F y) := by
-    intro y
-    rw [hfeq, map_mul, map_mul, hga, mul_one]
-  have hffL : IsFinTestFactor F (fun b => ff (glFin (𝓞 F) F g * b)) :=
-    ⟨hffT.1.comp_continuous (continuous_const.mul continuous_id),
-      hffT.2.comp_homeomorph (Homeomorph.mulLeft (glFin (𝓞 F) F g))⟩
-  have hffR : IsFinTestFactor F (fun b => ff (b * glFin (𝓞 F) F g)) :=
-    ⟨hffT.1.comp_continuous (continuous_id.mul continuous_const),
-      hffT.2.comp_homeomorph (Homeomorph.mulRight (glFin (𝓞 F) F g))⟩
-  by_cases hff : ∃ b₀, ff b₀ ≠ 0
-  · obtain ⟨b₀, hb₀⟩ := hff
-    have hfa : IsArchFactorBiFinite F tys fa := isArchFactorBiFinite_of_isArchBiFinite F hfeq hbf hb₀
-    exact ⟨⟨fa, _, hfaT, hffL, hL⟩,
-      IsArchBiFinite.of_factorization F (ff := fun b => ff (glFin (𝓞 F) F g * b)) hL hfa,
-      ⟨fa, _, hfaT, hffR, hR⟩,
-      IsArchBiFinite.of_factorization F (ff := fun b => ff (b * glFin (𝓞 F) F g)) hR hfa⟩
-  · push Not at hff
-    have h0L : (fun y => f (g * y)) = 0 := funext fun y => by rw [Pi.zero_apply, hfeq, hff, mul_zero]
-    have h0R : (fun y => f (y * g)) = 0 := funext fun y => by rw [Pi.zero_apply, hfeq, hff, mul_zero]
-    exact ⟨⟨fa, _, hfaT, hffL, hL⟩, h0L ▸ isArchBiFinite_zero F tys, ⟨fa, _, hfaT, hffR, hR⟩,
-      h0R ▸ isArchBiFinite_zero F tys⟩
-
-def sandwich (A B : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) :
-    (Fin 2 → Fin 2 → mixedEmbedding.mixedSpace F) →ₗ[ℝ] (Fin 2 → Fin 2 → mixedEmbedding.mixedSpace F) where
-  toFun m := fun p q => ∑ k : Fin 2, ∑ l : Fin 2,
-    InfiniteAdeleRing.ringEquiv_mixedSpace F (A p k) * m k l * InfiniteAdeleRing.ringEquiv_mixedSpace F (B l q)
-  map_add' m m' := by
-    funext p q
-    simp only [Pi.add_apply, mul_add, add_mul, Finset.sum_add_distrib]
-  map_smul' r m := by
-    funext p q
-    simp only [Pi.smul_apply, RingHom.id_apply, Finset.smul_sum, mul_smul_comm, smul_mul_assoc]
-
-omit [NumberField F] in
-theorem archEntries_mul_mul (A x B : GL (Fin 2) (InfiniteAdeleRing F)) :
-    archEntries F (A * x * B) = sandwich F (A : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) B (archEntries F x) := by
-  funext p q
-  simp only [archEntries_apply, sandwich, LinearMap.coe_mk, AddHom.coe_mk, Units.val_mul, Matrix.mul_apply,
-    Finset.sum_mul, map_sum, map_mul]
-  rw [Finset.sum_comm]
-
-open scoped Classical in
-theorem isFactorizableTestFn_sum_mul_translate_of_mem_iSup_range
-    {f : AdelicGL2 (𝓞 F) F → ℂ} (hf : IsFactorizableTestFn F f) {n : ℕ} (c : Fin n → ℂ)
-    (a b : Fin n → AdelicGL2 (𝓞 F) F)
-    (ha : ∀ i, a i ∈ ⨆ w : InfinitePlace F, (rowIsometryInclAt₀ F w).range)
-    (hb : ∀ i, b i ∈ ⨆ w : InfinitePlace F, (rowIsometryInclAt₀ F w).range) :
-    IsFactorizableTestFn F (fun y => ∑ i, c i * f (a i * y * b i)) := by
-  obtain ⟨fa, ff, ⟨⟨Φ, hΦ, hfaΦ⟩, hfaS⟩, hffT, hfeq⟩ := hf
-  have ha1 : ∀ i, glFin (𝓞 F) F (a i) = 1 := fun i => glFin_eq_one_of_mem_iSup_range F (ha i)
-  have hb1 : ∀ i, glFin (𝓞 F) F (b i) = 1 := fun i => glFin_eq_one_of_mem_iSup_range F (hb i)
-  have hfeq' : ∀ y, (∑ i, c i * f (a i * y * b i))
-      = (fun x => ∑ i, c i * fa (glArch (𝓞 F) F (a i) * x * glArch (𝓞 F) F (b i))) (glArch (𝓞 F) F y)
-        * ff (glFin (𝓞 F) F y) := by
-    intro y
-    simp only [Finset.sum_mul]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hfeq, map_mul, map_mul, map_mul, map_mul, ha1, hb1, one_mul, mul_one]
-    ring
-  refine ⟨fun x => ∑ i, c i * fa (glArch (𝓞 F) F (a i) * x * glArch (𝓞 F) F (b i)), ff,
-    ⟨⟨fun m => ∑ i, c i * Φ ((sandwich F (glArch (𝓞 F) F (a i) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F))
-      (glArch (𝓞 F) F (b i))).toContinuousLinearMap m), ?_, fun x => ?_⟩, ?_⟩, hffT, hfeq'⟩
-  · exact ContDiff.sum fun i _ => contDiff_const.mul (hΦ.comp (ContinuousLinearMap.contDiff _))
-  · simp only [LinearMap.coe_toContinuousLinearMap']
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [hfaΦ, archEntries_mul_mul]
-  ·
-    refine HasCompactSupport.intro
-      (isCompact_iUnion fun i : Fin n => hfaS.image
-        (show Continuous (fun z : GL (Fin 2) (InfiniteAdeleRing F) =>
-            (glArch (𝓞 F) F (a i))⁻¹ * z * (glArch (𝓞 F) F (b i))⁻¹) from
-          (continuous_const.mul continuous_id).mul continuous_const)) fun x hx => ?_
-    refine Finset.sum_eq_zero fun i _ => ?_
-    have hz : fa (glArch (𝓞 F) F (a i) * x * glArch (𝓞 F) F (b i)) = 0 := by
-      by_contra hne
-      apply hx
-      refine Set.mem_iUnion.mpr ⟨i, glArch (𝓞 F) F (a i) * x * glArch (𝓞 F) F (b i),
-        subset_tsupport _ (Function.mem_support.mpr hne), ?_⟩
-      simp only [← mul_assoc, inv_mul_cancel, one_mul, mul_inv_cancel_right]
-    rw [hz, mul_zero]
 
 theorem isFactorizableTestFn_subgroup_biAverage
     (U : Subgroup (AdelicGL2 (𝓞 F) F)) (hU : IsCompact (U : Set (AdelicGL2 (𝓞 F) F)))

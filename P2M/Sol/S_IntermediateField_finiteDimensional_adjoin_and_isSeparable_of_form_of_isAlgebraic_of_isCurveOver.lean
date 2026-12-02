@@ -23,9 +23,6 @@ variable {L : Type} [Field L] (K₀ : Subfield L)
   [Algebra ↥K₀ ↥F₀]
   (hKF : ∀ c : ↥K₀, ((algebraMap ↥K₀ ↥F₀ c : ↥F₀) : F) = algebraMap L F (c : L))
 
-omit hLalg F₀ hconst in
-theorem algebraMap_KF_apply (c : ↥K₀) : algebraMap ↥K₀ F c = algebraMap L F (c : L) := rfl
-
 include hKF in
 theorem isScalarTower_K₀_F₀_F : IsScalarTower ↥K₀ ↥F₀ F := by
   constructor

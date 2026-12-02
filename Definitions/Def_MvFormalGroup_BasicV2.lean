@@ -359,9 +359,6 @@ theorem nthSeries_succ (F : MvFormalGroup g R) (n : ℕ) : F.nthSeries (n + 1) =
 def linearPart (φ : Fin h → MvPowerSeries (Fin g) R) : Matrix (Fin h) (Fin g) R :=
   Matrix.of fun i j => (φ i).coeff (Finsupp.single j 1)
 
-def FiniteHeight (p : ℕ) {K : Type*} [Field K] [CharP K p] (F : MvFormalGroup g K) : Prop :=
-  FiniteDimensional K (MvPowerSeries (Fin g) K ⧸ Ideal.span (Set.range (F.nthSeries p)))
-
 def addMv (g : ℕ) (R : Type*) [CommRing R] : MvFormalGroup g R where
   toPowerSeries := fun i => X (Sum.inl i) + X (Sum.inr i)
   constantCoeff_eq_zero := by

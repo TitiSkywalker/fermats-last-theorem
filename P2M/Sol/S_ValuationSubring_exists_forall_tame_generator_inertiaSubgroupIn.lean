@@ -256,12 +256,6 @@ theorem isClosed_inertia_map [Algebra.IsIntegral K L] (A : ValuationSubring L) :
   exact (TGATameU.isClosed_decompositionSubgroup A).inter
     (isClosed_iInter fun a => isClosed_setOf_apply (fun y => A.valuation (y - a) < 1) a)
 
-theorem topologicalClosure_inertia_map [Algebra.IsIntegral K L] (A : ValuationSubring L) :
-    ((A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype).topologicalClosure =
-      (A.inertiaSubgroup K).map (A.decompositionSubgroup K).subtype :=
-  le_antisymm (Subgroup.topologicalClosure_minimal _ le_rfl (isClosed_inertia_map A))
-    (Subgroup.le_topologicalClosure _)
-
 end TGATameUI
 
 end

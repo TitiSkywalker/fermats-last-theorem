@@ -41,10 +41,6 @@ theorem torsionIdeal_le_ker_of_toConv_pow_eq_one (f : A →ₐ[R] L) (n : ℕ)
     (h : (toConv f) ^ n = 1) : torsionIdeal R A n ≤ RingHom.ker f := fun _ ha =>
   apply_eq_zero_of_mem_torsionIdeal_of_pow_eq_one R A (toConv f) n h ha
 
-theorem toConv_pow_eq_one_iff (f : A →ₐ[R] L) (n : ℕ) :
-    (toConv f) ^ n = 1 ↔ torsionIdeal R A n ≤ RingHom.ker f :=
-  ⟨torsionIdeal_le_ker_of_toConv_pow_eq_one f n, toConv_pow_eq_one_of_torsionIdeal_le_ker f n⟩
-
 noncomputable def quotientPointEquiv (n : ℕ) :
     (A ⧸ torsionIdeal R A n →ₐ[R] L) ≃ {f : A →ₐ[R] L // (toConv f) ^ n = 1} where
   toFun g := ⟨g.comp (Ideal.Quotient.mkₐ R (torsionIdeal R A n)),
@@ -66,10 +62,6 @@ noncomputable def quotientPointEquiv (n : ℕ) :
 @[scoped simp] theorem quotientPointEquiv_apply_coe (n : ℕ) (g : A ⧸ torsionIdeal R A n →ₐ[R] L) :
     ((quotientPointEquiv (L := L) n g : {f : A →ₐ[R] L // (toConv f) ^ n = 1}) : A →ₐ[R] L) =
       g.comp (Ideal.Quotient.mkₐ R (torsionIdeal R A n)) := rfl
-
-theorem quotientPointEquiv_symm_apply_mk (n : ℕ) (f : {f : A →ₐ[R] L // (toConv f) ^ n = 1})
-    (a : A) :
-    (quotientPointEquiv (L := L) n).symm f (Ideal.Quotient.mk (torsionIdeal R A n) a) = f.1 a := rfl
 
 end Hopf
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_pDivisibleGroup_point_equiv_torsionSubset_of_isFinite_of_flat.YEng.Hopf"
@@ -127,10 +119,6 @@ theorem torsionSubset_pow_succ (G : RelativeGroupLaw R f) {T : Scheme.{u}}
     G.torsionSubset t (p ^ v) ⊆ G.torsionSubset t (p ^ (v + 1)) := by
   rw [pow_succ]
   exact torsionSubset_mono G t (p ^ v) p
-
-theorem isTorsionPoint_pow_iff (G : RelativeGroupLaw R f) {T : Scheme.{u}}
-    (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (x : SchemeHomOver t f) :
-    G.IsTorsionPoint t n x ↔ G.nsmul t n x = G.one t := Iff.rfl
 
 end Law
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_exists_pDivisibleGroup_point_equiv_torsionSubset_of_isFinite_of_flat.YEng.Hopf"
@@ -266,10 +254,6 @@ noncomputable def transBialgHom : HJ →ₐc[R] HB :=
   BialgHom.ofAlgHom (trans L m n hmn HB HJ eB eJ)
     (counit_comp_trans L m n hmn HB HJ eB eB_mul eB_nat eJ eJ_mul eJ_nat)
     (map_comp_comul_trans L m n hmn HB HJ eB eB_mul eB_nat eJ eJ_mul eJ_nat)
-
-theorem transBialgHom_coe :
-    (transBialgHom L m n hmn HB HJ eB eB_mul eB_nat eJ eJ_mul eJ_nat : HJ →ₐ[R] HB) =
-      trans L m n hmn HB HJ eB eJ := rfl
 
 include eJ_mul in
 theorem eJ_one (T : Type) [CommRing T] [Algebra R T] :

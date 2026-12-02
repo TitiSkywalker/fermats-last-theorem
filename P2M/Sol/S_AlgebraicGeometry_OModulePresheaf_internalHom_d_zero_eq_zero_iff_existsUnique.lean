@@ -33,14 +33,8 @@ theorem eq_single (s : K.Idx 0) : s = single K (s.1 0) := by
   rw [Fin.fin_one_eq_zero x]
   rfl
 
-theorem ext0 {s s' : K.Idx 0} (h : s.1 0 = s'.1 0) : s = s' := by
-  rw [eq_single K s, eq_single K s', h]
-
 theorem U_le_inter_single (i : K.ι) : K.U i ≤ K.inter (single K i) :=
   le_iInf fun _ => le_rfl
-
-theorem inter_single_le (i : K.ι) : K.inter (single K i) ≤ K.U i :=
-  K.inter_le (single K i) 0
 
 theorem inter_le_U0 (s : K.Idx 0) : K.inter s ≤ K.U (s.1 0) := K.inter_le s 0
 
@@ -61,12 +55,6 @@ theorem face_pair_one (a b : K.ι) (h : a < b) : K.face (pair K a b h) 1 = singl
   refine Subtype.ext (funext fun x => ?_)
   rw [Fin.fin_one_eq_zero x]
   rfl
-
-theorem inter_pair_le_left (a b : K.ι) (h : a < b) : K.inter (pair K a b h) ≤ K.U a :=
-  K.inter_le (pair K a b h) 0
-
-theorem inter_pair_le_right (a b : K.ι) (h : a < b) : K.inter (pair K a b h) ≤ K.U b :=
-  K.inter_le (pair K a b h) 1
 
 theorem le_inter_pair {a b : K.ι} (h : a < b) {W : V.Opens} (ha : W ≤ K.U a) (hb : W ≤ K.U b) :
     W ≤ K.inter (pair K a b h) :=
@@ -102,9 +90,6 @@ theorem res_val {U U' : V.Opens} (h : U ≤ U') (φ : (internalHom F G).obj U') 
 def comp (c : (internalHom F G).cochain K 0) (s : K.Idx 0) (D : V.affineOpens) (hD : D.1 ≤ K.inter s) :
     F.obj D.1 →ₗ[R] G.obj D.1 :=
   (c s).1 ⟨D, hD⟩
-
-theorem comp_apply (c : (internalHom F G).cochain K 0) (s : K.Idx 0) (D : V.affineOpens) (hD : D.1 ≤ K.inter s)
-    (x : F.obj D.1) : comp K c s D hD x = (c s).1 ⟨D, hD⟩ x := rfl
 
 theorem comp_smul (c : (internalHom F G).cochain K 0) (s : K.Idx 0) (D : V.affineOpens) (hD : D.1 ≤ K.inter s)
     (a : Γ(V, D.1)) (x : F.obj D.1) : comp K c s D hD (a • x) = a • comp K c s D hD x :=
@@ -278,8 +263,6 @@ def glueLin (W : V.affineOpens) : F.obj W.1 →ₗ[R] G.obj W.1 where
   map_add' := glueFun_add c hc hGq W
   map_smul' := glueFun_smulR c hc hGq W
 
-theorem glueLin_apply (W : V.affineOpens) (x : F.obj W.1) : glueLin c hc hGq W x = glueFun c hc hGq W x := rfl
-
 theorem basicOpen_res_eq {D W : V.Opens} (h : D ≤ W) (g : Γ(V, W)) :
     V.basicOpen ((V.presheaf.map (homOfLE h).op).hom g) = D ⊓ V.basicOpen g :=
   V.basicOpen_res g (homOfLE h).op
@@ -333,9 +316,6 @@ theorem glueFun_natural (W W' : V.affineOpens) (h : W'.1 ≤ W.1) (x : F.obj W.1
 def glued : (internalHom F G).obj ⊤ :=
   ⟨fun W => glueLin c hc hGq W.1,
     ⟨fun W a x => glueFun_smul c hc hGq W.1 a x, fun W W' h x => glueFun_natural c hc hGq W'.1 W.1 h x⟩⟩
-
-theorem glued_val_apply (W : AffBelow (⊤ : V.Opens)) (x : F.obj W.1.1) :
-    (glued c hc hGq).1 W x = glueFun c hc hGq W.1 x := rfl
 
 theorem res_glued (s : K.Idx 0) : (internalHom F G).res (le_top : K.inter s ≤ ⊤) (glued c hc hGq) = c s := by
   refine Subtype.ext (funext fun W => LinearMap.ext fun x => ?_)

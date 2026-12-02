@@ -44,15 +44,6 @@ theorem norm_diag_eq_one_of_isRowIsometry (m : GL (Fin 2) L)
 
 end Local
 
-theorem gl2_ext {R : Type*} [CommRing R] {A B : GL (Fin 2) R}
-    (h00 : (A : Matrix (Fin 2) (Fin 2) R) 0 0 = (B : Matrix (Fin 2) (Fin 2) R) 0 0)
-    (h01 : (A : Matrix (Fin 2) (Fin 2) R) 0 1 = (B : Matrix (Fin 2) (Fin 2) R) 0 1)
-    (h10 : (A : Matrix (Fin 2) (Fin 2) R) 1 0 = (B : Matrix (Fin 2) (Fin 2) R) 1 0)
-    (h11 : (A : Matrix (Fin 2) (Fin 2) R) 1 1 = (B : Matrix (Fin 2) (Fin 2) R) 1 1) : A = B :=
-  Matrix.GeneralLinearGroup.ext fun i j => by
-    fin_cases i <;> fin_cases j
-    exacts [h00, h01, h10, h11]
-
 variable (K : Type) [Field K] [NumberField K]
 
 section ArchPart
@@ -134,7 +125,6 @@ def archProj : (AdeleRing (𝓞 K) K) →* (AdeleRing (𝓞 K) K) where
 
 def archUnit : (AdeleRing (𝓞 K) K)ˣ →* (AdeleRing (𝓞 K) K)ˣ := Units.map (archProj K)
 
-theorem archUnit_val_fst (t : (AdeleRing (𝓞 K) K)ˣ) : ((archUnit K t : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K)).1 = (t : (AdeleRing (𝓞 K) K)).1 := rfl
 theorem archUnit_val_snd (t : (AdeleRing (𝓞 K) K)ˣ) : ((archUnit K t : (AdeleRing (𝓞 K) K)ˣ) : (AdeleRing (𝓞 K) K)).2 = 1 := rfl
 
 theorem archUnit_eq_self_of_snd_eq_one {t : (AdeleRing (𝓞 K) K)ˣ} (ht : (t : (AdeleRing (𝓞 K) K)).2 = 1) : archUnit K t = t :=
@@ -274,9 +264,6 @@ def Kset : Set (AdelicGL2 (𝓞 K) K) :=
   {k | glFin (𝓞 K) K k ∈ finiteIntegralGL2 (𝓞 K) K ∧
     ∀ w : InfinitePlace K, IsRowIsometry (archComponent K w (glArch (𝓞 K) K k))}
 
-theorem mem_Kset_iff {k : (AdelicGL2 (𝓞 K) K)} : k ∈ Kset K ↔ glFin (𝓞 K) K k ∈ finiteIntegralGL2 (𝓞 K) K ∧
-    ∀ w : InfinitePlace K, IsRowIsometry (archComponent K w (glArch (𝓞 K) K k)) := Iff.rfl
-
 theorem mul_mem_Kset {k k' : (AdelicGL2 (𝓞 K) K)} (hk : k ∈ Kset K) (hk' : k' ∈ Kset K) : k * k' ∈ Kset K :=
   ⟨by rw [map_mul]; exact mul_mem hk.1 hk'.1, fun w => by rw [map_mul, map_mul]; exact (hk.2 w).mul (hk'.2 w)⟩
 
@@ -330,8 +317,6 @@ def extLin : ((AdelicGL2 (𝓞 K) K) → ℂ) →ₗ[ℂ] ((AdelicGL2 (𝓞 K) K
   toFun := ext K α hα s ν
   map_add' h h' := by funext g; simp only [ext_apply, Pi.add_apply]; ring
   map_smul' c h := by funext g; simp only [ext_apply, Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
-
-theorem extLin_apply (h : (AdelicGL2 (𝓞 K) K) → ℂ) : extLin K α hα s ν h = ext K α hα s ν h := rfl
 
 theorem ext_eq_of_archP_eq (h : (AdelicGL2 (𝓞 K) K) → ℂ) {g g' : (AdelicGL2 (𝓞 K) K)} (hg : archP K g = archP K g') :
     ext K α hα s ν h g = ext K α hα s ν h g' := by

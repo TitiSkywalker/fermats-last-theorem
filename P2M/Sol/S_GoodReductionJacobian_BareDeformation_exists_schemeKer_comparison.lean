@@ -54,16 +54,6 @@ p2m_export "GoodReductionJacobian.BareDeformation" "liftG"
   D.cart.lift_fst _ _ _
 
 p2m_export "GoodReductionJacobian.BareDeformation" "liftG_g"
-theorem pushG_liftG {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t' : T ⟶ Spec (CommRingCat.of B)) (ht) (P : SchemeHomOver t' D.f) :
-    D.pushG t t' ht (D.liftG t t' ht P) = P :=
-  Subtype.ext (D.liftG_g t t' ht P)
-
-theorem liftG_pushG {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t' : T ⟶ Spec (CommRingCat.of B)) (ht) (Q : SchemeHomOver t fₛ) :
-    D.liftG t t' ht (D.pushG t t' ht Q) = Q :=
-  D.ext_g _ _ (by rw [liftG_g, pushG_coe])
-
 private theorem _root_.GoodReductionJacobian.BareDeformation.mul_pushG {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S))
     (t' : T ⟶ Spec (CommRingCat.of B)) (ht : t' = t ≫ Spec.map (CommRingCat.ofHom (algebraMap B S)))
     (P Q : SchemeHomOver t fₛ) :

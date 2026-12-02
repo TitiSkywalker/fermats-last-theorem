@@ -449,22 +449,6 @@ private def _root_.GaloisRep.DeformationRingData.copy (D : DeformationRingData �
   D.copy' ((h D.ρ).1 D.isOfType) (fun A _ _ _ ρ hρ => (h ρ).2 hρ)
 
 p2m_export "GaloisRep.DeformationRingData" "copy"
-theorem copy_R (D : DeformationRingData 𝒪 ρbar 𝒟)
-    (h : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟 ρ ↔ 𝒟' ρ) :
-    (D.copy h).R = D.R := rfl
-
-theorem copy_ρ (D : DeformationRingData 𝒪 ρbar 𝒟)
-    (h : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟 ρ ↔ 𝒟' ρ) :
-    (D.copy h).ρ = D.ρ := rfl
-
-theorem copy'_R (D : DeformationRingData 𝒪 ρbar 𝒟) (h₁ : 𝒟' D.ρ)
-    (h₂ : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟' ρ → 𝒟 ρ) :
-    (D.copy' h₁ h₂).R = D.R := rfl
-
-theorem nonempty_of_iff (h : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A] (ρ : GaloisRepAdic A), 𝒟 ρ ↔ 𝒟' ρ)
-    (hD : Nonempty (DeformationRingData 𝒪 ρbar 𝒟)) : Nonempty (DeformationRingData 𝒪 ρbar 𝒟') :=
-  ⟨hD.some.copy h⟩
-
 end GaloisRep.DeformationRingData
 
 theorem LadderBridge.map_charpoly_shape {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) (t : A) (ℓ : ℕ) :
@@ -714,10 +698,6 @@ theorem lev_blk_last (N Nmin q M : ℕ) (hsqf : Squarefree Nmin) (hq : q.Prime) 
     rw [h1, ← pow_add]; congr 2; omega
   · have h1 : dv (q, (if q ∣ Nmin then (1 : Fin 3) else 0)) = q ^ 2 := by simp [dv, hqd]
     rw [h1, ← pow_add, Nat.factorization_eq_zero_of_not_dvd hqd]; congr 2; omega
-
-theorem factorization_div_pow {M q t : ℕ} (hq : q.Prime) (h : q ^ t ∣ M) (r : ℕ) :
-    (M / q ^ t).factorization r = M.factorization r - (if q = r then t else 0) := by
-  rw [Nat.factorization_div h, Finsupp.tsub_apply, Nat.Prime.factorization_pow hq, Finsupp.single_apply]
 
 end LadderRungs
 
@@ -2379,52 +2359,6 @@ theorem levelLE_top {M M' d : ℕ} (h : M ∣ M') (hd : d ∣ M' / M) : CohCarri
   ⟨h, hd, fun _ _ => Subgroup.mem_top _⟩
 
 end PeuTail
-
-open scoped TensorProduct in
-
-theorem PeuTail.isIrreducible_of_isAbsolutelyIrreducible {k : Type} [Field k] (ρ : ResidualGaloisRep k)
-    (h : ρ.IsAbsolutelyIrreducible) : ρ.IsIrreducible := by
-  intro W hW
-
-  let K := AlgebraicClosure k
-  let W' : Submodule K (K ⊗[k] ρ.V) := Submodule.span K (Set.range fun w : W => (1 : K) ⊗ₜ[k] (w : ρ.V))
-  have hW' : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, ∀ x ∈ W', (ρ.baseChange K).ρ σ x ∈ W' := by
-    intro σ x hx
-    refine Submodule.span_induction ?_ ?_ ?_ ?_ hx
-    · rintro _ ⟨w, rfl⟩
-      change ((ρ.ρ σ).baseChange K) ((1 : K) ⊗ₜ[k] (w : ρ.V)) ∈ W'
-      rw [LinearMap.baseChange_tmul]
-      exact Submodule.subset_span ⟨⟨ρ.ρ σ w, hW σ w w.2⟩, rfl⟩
-    · simp
-    · intro x y _ _ hx hy; simpa using W'.add_mem hx hy
-    · intro a x _ hx; simpa using W'.smul_mem a hx
-  have hfin : Module.finrank K W' = Module.finrank k W := by
-
-    have : W' = LinearMap.range ((W.subtype).baseChange K) := by
-      apply le_antisymm
-      · refine Submodule.span_le.2 ?_
-        rintro _ ⟨w, rfl⟩
-        exact ⟨(1 : K) ⊗ₜ[k] w, by simp [LinearMap.baseChange_tmul]⟩
-      · rintro x ⟨y, rfl⟩
-        induction y using TensorProduct.induction_on with
-        | zero => simp
-        | tmul a w =>
-          rw [LinearMap.baseChange_tmul]
-          have : a ⊗ₜ[k] (W.subtype w) = a • ((1 : K) ⊗ₜ[k] (w : ρ.V)) := by
-            rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]; rfl
-          rw [this]
-          exact W'.smul_mem a (Submodule.subset_span ⟨w, rfl⟩)
-        | add x y hx hy => rw [map_add]; exact W'.add_mem hx hy
-    rw [this, LinearMap.finrank_range_of_inj, Module.finrank_baseChange]
-    exact Module.Flat.lTensor_preserves_injective_linearMap (M := K) W.subtype W.injective_subtype
-  rcases h W' hW' with h0 | h1
-  · left
-    have : Module.finrank k W = 0 := by rw [← hfin, h0, finrank_bot]
-    exact Submodule.finrank_eq_zero.1 this |> fun h => by simpa using h
-  · right
-    have hV : Module.finrank K (K ⊗[k] ρ.V) = Module.finrank k ρ.V := Module.finrank_baseChange
-    have : Module.finrank k W = Module.finrank k ρ.V := by rw [← hfin, h1, finrank_top, hV]
-    exact Submodule.eq_top_of_finrank_eq this
 
 open Polynomial in
 

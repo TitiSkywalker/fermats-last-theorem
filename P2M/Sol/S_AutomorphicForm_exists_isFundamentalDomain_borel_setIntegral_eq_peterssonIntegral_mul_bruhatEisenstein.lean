@@ -54,9 +54,6 @@ scoped instance countable_gl2 : Countable (Matrix.GeneralLinearGroup (Fin 2) F) 
 
 attribute [local instance] ratAction
 
-theorem rat_smul_def (γ : Matrix.GeneralLinearGroup (Fin 2) F) (g : AdelicGL2 (𝓞 F) F) :
-    γ • g = globalPoints (𝓞 F) F γ * g := rfl
-
 theorem measurableSMul_rat : @MeasurableSMul (Matrix.GeneralLinearGroup (Fin 2) F) (AdelicGL2 (𝓞 F) F) _ (mGL F) _ := by
   letI := mGL F
   exact
@@ -153,16 +150,6 @@ theorem isFundamentalDomain_map_of {Q : Subgroup (Matrix.GeneralLinearGroup (Fin
       ((Subgroup.equivMapOfInjective Q _ hinj).symm γ)
     rw [MulEquiv.apply_symm_apply] at h1
     exact h1.symm
-
-theorem isFundamentalDomain_restrict {G X : Type*} [Group G] [MulAction G X] [MeasurableSpace X]
-    {s : Set X} {μ : Measure X} (h : IsFundamentalDomain G s μ) (t : Set X) :
-    IsFundamentalDomain G s (μ.restrict t) :=
-  ⟨h.nullMeasurableSet.mono_ac (Measure.absolutelyContinuous_of_le Measure.restrict_le_self),
-    ae_restrict_of_ae h.ae_covers,
-    fun a b hab => by
-      have h0 := h.aedisjoint hab
-      unfold AEDisjoint at h0 ⊢
-      exact le_antisymm ((Measure.le_iff'.mp Measure.restrict_le_self _).trans h0.le) bot_le⟩
 
 private scoped instance _root_.RS11C9A.countable_range : Countable (globalPoints (𝓞 F) F).range := by
   have h : Countable (Set.range (globalPoints (𝓞 F) F)) := (Set.countable_range _).to_subtype

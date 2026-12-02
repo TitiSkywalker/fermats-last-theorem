@@ -52,14 +52,6 @@ theorem span_image_fnTwist (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (V : Submo
   rw [show (fun φ => fnTwist F η φ) = (twistLin F η : (AdelicGL2 (𝓞 F) F → ℂ) → _) from rfl,
     Submodule.span_image, Submodule.span_eq]
 
-theorem mem_map_twistLin_iff (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ))
-    (ψ : AdelicGL2 (𝓞 F) F → ℂ) : ψ ∈ V.map (twistLin F η) ↔ fnTwist F η⁻¹ ψ ∈ V := by
-  constructor
-  · rintro ⟨φ, hφ, rfl⟩
-    simpa [fnTwist_inv_fnTwist] using hφ
-  · intro h
-    exact ⟨fnTwist F η⁻¹ ψ, h, fnTwist_fnTwist_inv F η ψ⟩
-
 theorem map_twistLin_map_twistLin_inv (η : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (W : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) :
     (W.map (twistLin F η⁻¹)).map (twistLin F η) = W := by
   ext ψ

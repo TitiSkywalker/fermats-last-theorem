@@ -23,9 +23,4 @@ lemma veluQuotientOfSums_a₆ (t w : R) :
 theorem veluQuotient_eq_veluQuotientOfSums (S : Finset (R × R)) :
     W.veluQuotient S = W.veluQuotientOfSums (W.veluTSum S) (W.veluWSum S) := rfl
 
-theorem veluQuotient_eq_veluQuotientOfSums_of_sums {S : Finset (R × R)} {t w : R}
-    (ht : W.veluTSum S = t) (hw : W.veluWSum S = w) :
-    W.veluQuotient S = W.veluQuotientOfSums t w := by
-  subst ht hw; rfl
-
 end WeierstrassCurve

@@ -90,16 +90,6 @@ theorem twist_C (c : Rˣ) (r : R) : twist c (C r) = C r := by
   show twistFun c (single 0 r) = single 0 r
   rw [twistFun_single]; simp
 
-theorem twist_injective (c : Rˣ) : Function.Injective (twist c) := by
-  intro a b hab
-  ext n
-  have := congrArg (fun s : LaurentSeries R => s.coeff n) hab
-  simp only [twist_coeff] at this
-  exact (mul_right_inj' (Units.ne_zero _)).mp this
-
-theorem twist_ne_zero (c : Rˣ) {x : LaurentSeries R} (hx : x ≠ 0) : twist c x ≠ 0 :=
-  fun h => hx (twist_injective c (by rw [h, map_zero]))
-
 end Twist
 
 section Euler

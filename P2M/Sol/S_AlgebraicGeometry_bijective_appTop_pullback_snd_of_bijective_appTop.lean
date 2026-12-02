@@ -104,9 +104,6 @@ scoped instance secAlgebra (X : Scheme.{u}) [X.Over (Spec (CommRingCat.of k))] (
     Algebra k Γ(X, U) :=
   (toSec (X ↘ Spec (CommRingCat.of k)) U).hom.toAlgebra
 
-theorem algebraMap_sec (X : Scheme.{u}) [X.Over (Spec (CommRingCat.of k))] (U : X.Opens) :
-    algebraMap k Γ(X, U) = (toSec (X ↘ Spec (CommRingCat.of k)) U).hom := rfl
-
 variable (X : Scheme.{u}) [X.Over (Spec (CommRingCat.of k))]
 
 def resAlgHom {U V : X.Opens} (h : V ≤ U) : Γ(X, U) →ₐ[k] Γ(X, V) :=

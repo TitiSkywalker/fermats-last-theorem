@@ -52,9 +52,6 @@ noncomputable def frobBialgHom (p : ℕ) [Fact p.Prime] (B : Type) [CommRing B] 
       apply AlgHom.ext; intro x
       rw [AlgHom.comp_apply, AlgHom.comp_apply, map_frob_frob_apply, frobAlgHom_apply, map_pow])
 
-theorem frobBialgHom_apply (p : ℕ) [Fact p.Prime] (B : Type) [CommRing B] [Bialgebra (ZMod p) B] [Nontrivial B] (x : B) :
-    frobBialgHom p B x = x ^ p := rfl
-
 section Iterates
 
 variable {R : Type} [CommRing R] {B : Type} [CommRing B] [Bialgebra R B]
@@ -69,7 +66,6 @@ def itL (w : B →ₐc[R] B) : ℕ → (B →ₐc[R] B)
 
 theorem itR_zero (u : B →ₐc[R] B) : itR u 0 = BialgHom.id R B := rfl
 theorem itR_succ (u : B →ₐc[R] B) (n : ℕ) : itR u (n + 1) = (itR u n).comp u := rfl
-theorem itL_zero (w : B →ₐc[R] B) : itL w 0 = BialgHom.id R B := rfl
 theorem itL_succ (w : B →ₐc[R] B) (n : ℕ) : itL w (n + 1) = w.comp (itL w n) := rfl
 
 variable [Module.Finite R B] [Module.Free R B]

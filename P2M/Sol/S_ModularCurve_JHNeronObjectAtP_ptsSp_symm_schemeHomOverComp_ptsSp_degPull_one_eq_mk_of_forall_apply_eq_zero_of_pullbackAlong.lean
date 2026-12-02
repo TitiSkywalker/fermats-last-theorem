@@ -65,10 +65,6 @@ theorem restrictAlong_comp (φ : F →ₐ[K] F₁) (χ : F₁ →ₐ[K] Z) (hφ 
 theorem isIntegral_algEquiv (σ : Z ≃ₐ[K] Z) : σ.toAlgHom.toRingHom.IsIntegral :=
   RingHom.isIntegral_of_surjective _ σ.surjective
 
-theorem isIntegral_comp_algEquiv (α : F₁ →ₐ[K] Z) (hα : α.toRingHom.IsIntegral) (σ : Z ≃ₐ[K] Z) :
-    (σ.toAlgHom.comp α).toRingHom.IsIntegral :=
-  RingHom.IsIntegral.trans _ _ hα (isIntegral_algEquiv σ)
-
 theorem ofAlgAut_smul_place (σ : Z ≃ₐ[K] Z) (v : Place K Z) : SemilinearAut.ofAlgAut σ • v = σ • v :=
   Place.ext rfl
 

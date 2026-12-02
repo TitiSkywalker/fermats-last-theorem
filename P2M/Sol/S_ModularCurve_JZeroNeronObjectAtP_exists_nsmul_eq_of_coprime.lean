@@ -36,25 +36,6 @@ theorem comp_schemeNsmul (n : ℕ) {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat
 
 abbrev nsmulOver (n : ℕ) : SchemeHomOver f f := ⟨L.schemeNsmul n, L.schemeNsmul_over n⟩
 
-theorem nsmul_mul (hc : L.IsCommutative) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ)
-    (x y : SchemeHomOver t f) : L.nsmul t n (L.mul t x y) = L.mul t (L.nsmul t n x) (L.nsmul t n y) := by
-  induction n with
-  | zero => simp only [nsmul_zero]; exact (L.one_mul t _).symm
-  | succ n ih =>
-      simp only [nsmul_succ, ih]
-      letI := L.pointGroup t
-      show (L.nsmul t n x * L.nsmul t n y) * (x * y) = (L.nsmul t n x * x) * (L.nsmul t n y * y)
-      rw [_root_.mul_assoc, _root_.mul_assoc, ← _root_.mul_assoc (L.nsmul t n y), show L.nsmul t n y * x = x * L.nsmul t n y from hc t _ _,
-        _root_.mul_assoc]
-
-theorem isHom_nsmulOver (hc : L.IsCommutative) (n : ℕ) {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
-    (x y : SchemeHomOver t f) :
-    NeronModelInfra.schemeHomOverComp (L.mul t x y) (nsmulOver L n) =
-      L.mul t (NeronModelInfra.schemeHomOverComp x (nsmulOver L n)) (NeronModelInfra.schemeHomOverComp y (nsmulOver L n)) := by
-  have key : ∀ z : SchemeHomOver t f, NeronModelInfra.schemeHomOverComp z (nsmulOver L n) = L.nsmul t n z :=
-    fun z => Subtype.ext (comp_schemeNsmul L n z)
-  rw [key, key, key, nsmul_mul L hc]
-
 def reb {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of R)} (e : s = s') (x : SchemeHomOver s f) :
     SchemeHomOver s' f :=
   ⟨x.1, x.2.trans e⟩
@@ -105,14 +86,6 @@ end GoodReductionJacobian.RelativeGroupLaw.CH2
 
 namespace MROOT
 
-theorem eq_one_of_mul_self {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) (t : T ⟶ Spec (CommRingCat.of R)) (a : SchemeHomOver t f) (h : L.mul t a a = a) :
-    a = L.one t := by
-  calc a = L.mul t (L.one t) a := (L.one_mul t a).symm
-    _ = L.mul t (L.mul t (L.inv t a) a) a := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.inv t a) (L.mul t a a) := by rw [L.mul_assoc]
-    _ = L.one t := by rw [h, L.inv_mul_cancel]
-
 theorem mul_castOver {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R f) {ι ι' : T ⟶ Spec (CommRingCat.of R)} (h : ι = ι') (u v : SchemeHomOver ι f) :
     L.mul ι' (castOver h u) (castOver h v) = castOver h (L.mul ι u v) := by
@@ -121,11 +94,6 @@ theorem mul_castOver {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec 
 theorem one_castOver {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R f) {ι ι' : T ⟶ Spec (CommRingCat.of R)} (h : ι = ι') :
     L.one ι' = castOver h (L.one ι) := by
-  subst h; rfl
-
-theorem nsmul_castOver {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {ι ι' : T ⟶ Spec (CommRingCat.of R)} (h : ι = ι') (n : ℕ) (u : SchemeHomOver ι f) :
-    L.nsmul ι' n (castOver h u) = castOver h (L.nsmul ι n u) := by
   subst h; rfl
 
 theorem overId_eq_castOver {B T X : Scheme.{0}} {ι : T ⟶ B} {f : X ⟶ B} (x : SchemeHomOver ι f) :

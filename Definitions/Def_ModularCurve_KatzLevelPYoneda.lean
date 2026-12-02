@@ -103,28 +103,6 @@ open LevelP
 
 variable {p : ℕ} {S : Type u} [CommRing S] {k : ℤ}
 
-theorem toFun_congr (G : KatzLevelPForm S p k) {A : Type u} [CommRing A] [Algebra S A]
-    {W W' : WeierstrassCurve A} (hW : IsUnit W.Δ) (hW' : IsUnit W'.Δ) {D D' : LevelPData A}
-    (hD : IsLevelPStructure W p D) (hD' : IsLevelPStructure W' p D') (e : W = W') (e' : D = D') :
-    G.toFun W hW D hD = G.toFun W' hW' D' hD' := by
-  subst e e'
-  rfl
-
-theorem map_toFun' (G : KatzLevelPForm S p k) {A B : Type u} [CommRing A] [Algebra S A]
-    [CommRing B] [Algebra S B] (f : A →ₐ[S] B) (W : WeierstrassCurve A) (hW : IsUnit W.Δ)
-    (D : LevelPData A) (hD : IsLevelPStructure W p D) :
-    f (G.toFun W hW D hD) = G.toFun (W.map (f : A →+* B)) (KatzModularForm.isUnit_Δ_map _ hW)
-      (D.map (f : A →+* B)) (hD.map _) :=
-  (G.map_toFun f W hW _ D hD _).symm
-
-theorem toFun_eq_sClassify_evalUniv (G : KatzLevelPForm S p k) {A : Type u} [CommRing A]
-    [Algebra S A] (hpA : IsUnit (p : A)) (W : WeierstrassCurve A) (hW : IsUnit W.Δ)
-    (D : LevelPData A) (hD : IsLevelPStructure W p D) :
-    G.toFun W hW D hD = sClassify p S hpA W hW D hD G.evalUniv := by
-  rw [KatzLevelPForm.evalUniv, map_toFun' G (sClassify p S hpA W hW D hD)]
-  exact (toFun_congr G _ _ _ _ (univCurveOver_map_sClassify p S hpA W hW D hD)
-    (univDataOver_map_sClassify p S hpA W hW D hD)).symm
-
 end KatzLevelPForm
 
 namespace LevelP
@@ -375,15 +353,6 @@ theorem ofUniv_toFun {A : Type u} [CommRing A] [Algebra S A] (W : WeierstrassCur
 theorem evalUniv_ofUniv : (ofUniv p S hpS k hV g hg).evalUniv = g := by
   rw [KatzLevelPForm.evalUniv, ofUniv_toFun, sClassify_self]
   rfl
-
-variable {p S k} in
-include hpS in
-
-theorem ofUniv_evalUniv (F : KatzLevelPForm S p k)
-    (hF : LinearMap.lTensor S (vcForm p hV k) F.evalUniv = 0) :
-    ofUniv p S hpS k hV F.evalUniv hF = F :=
-  KatzLevelPForm.ext fun A _ _ W hW D hD => by
-    rw [ofUniv_toFun, ← toFun_eq_sClassify_evalUniv]
 
 theorem dependsOnlyOnSndLine_ofUniv
     (hB : ∀ (a : ℕ), 1 ≤ a → a ≤ (p - 1) / 2 → IsLevelPStructure (borelCurve p a) p (borelData' p a))

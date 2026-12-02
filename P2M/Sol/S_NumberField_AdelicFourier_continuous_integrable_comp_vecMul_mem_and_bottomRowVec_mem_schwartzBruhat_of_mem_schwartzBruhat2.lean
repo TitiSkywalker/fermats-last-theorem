@@ -35,11 +35,6 @@ variable (F) in
 def finHom : AdeleRing (𝓞 F) F →+* FiniteAdeleRing (𝓞 F) F :=
   RingHom.snd (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F)
 
-theorem archHom_apply (x : AdeleRing (𝓞 F) F) :
-    archHom F x = InfiniteAdeleRing.ringEquiv_mixedSpace F x.1 := rfl
-
-theorem finHom_apply (x : AdeleRing (𝓞 F) F) : finHom F x = x.2 := rfl
-
 variable (F) in
 
 def archProj (x : Fin 2 → AdeleRing (𝓞 F) F) : Fin 2 → mixedEmbedding.mixedSpace F :=
@@ -50,12 +45,6 @@ variable (F) in
 def finProj (x : Fin 2 → AdeleRing (𝓞 F) F) : Fin 2 → FiniteAdeleRing (𝓞 F) F :=
   fun i => finHom F (x i)
 
-theorem archProj_apply (x : Fin 2 → AdeleRing (𝓞 F) F) (i : Fin 2) :
-    archProj F x i = InfiniteAdeleRing.ringEquiv_mixedSpace F (x i).1 := rfl
-
-theorem finProj_apply (x : Fin 2 → AdeleRing (𝓞 F) F) (i : Fin 2) :
-    finProj F x i = (x i).2 := rfl
-
 theorem archProj_add (x y : Fin 2 → AdeleRing (𝓞 F) F) :
     archProj F (x + y) = archProj F x + archProj F y := by
   funext i; simp [archProj]
@@ -63,12 +52,6 @@ theorem archProj_add (x y : Fin 2 → AdeleRing (𝓞 F) F) :
 theorem finProj_add (x y : Fin 2 → AdeleRing (𝓞 F) F) :
     finProj F (x + y) = finProj F x + finProj F y := by
   funext i; simp [finProj]
-
-theorem continuous_fst_adele :
-    Continuous (fun x : AdeleRing (𝓞 F) F => x.1) := continuous_fst
-
-theorem continuous_snd_adele :
-    Continuous (fun x : AdeleRing (𝓞 F) F => x.2) := continuous_snd
 
 theorem continuous_ringEquiv_mixedSpace :
     Continuous (InfiniteAdeleRing.ringEquiv_mixedSpace F) := by

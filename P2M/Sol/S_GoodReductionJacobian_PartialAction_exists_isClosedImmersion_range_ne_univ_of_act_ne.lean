@@ -33,17 +33,6 @@ section Points
 
 variable {B T'' T' T A : Scheme.{u}} {t : T ⟶ B} {t' : T' ⟶ B} {t'' : T'' ⟶ B} {g : A ⟶ B}
 
-theorem comp_comp (ψ' : T'' ⟶ T') (hψ' : ψ' ≫ t' = t'') (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ' hψ' (schemeHomOverComp ψ hψ x) =
-      schemeHomOverComp (ψ' ≫ ψ) (by rw [Category.assoc, hψ, hψ']) x :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
-theorem comp_congr {ψ₁ ψ₂ : T' ⟶ T} (e : ψ₁ = ψ₂) (h₁ : ψ₁ ≫ t = t') (h₂ : ψ₂ ≫ t = t')
-    (x : SchemeHomOver t g) :
-    schemeHomOverComp ψ₁ h₁ x = schemeHomOverComp ψ₂ h₂ x := by
-  subst e; rfl
-
 end Points
 
 variable {k : Type u} [Field k] {G : Scheme.{u}} {f : G ⟶ Spec (CommRingCat.of k)}
@@ -125,15 +114,6 @@ theorem const_id {A : Scheme.{u}} {g : A ⟶ Spec (CommRingCat.of k)}
     (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) g) :
     const (𝟙 _) x = x :=
   Subtype.ext (Category.id_comp _)
-
-theorem exists_kPoint [IsAlgClosed k] {X : Scheme.{u}} (tX : X ⟶ Spec (CommRingCat.of k))
-    [LocallyOfFiniteType tX] {Z : Set X} (hZ : IsLocallyClosed Z) (hne : Z.Nonempty) :
-    ∃ x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) tX,
-      x.1 (IsLocalRing.closedPoint k) ∈ Z := by
-  haveI : JacobsonSpace X := LocallyOfFiniteType.jacobsonSpace tX
-  obtain ⟨x, hxZ, hxc⟩ := nonempty_inter_closedPoints hne hZ
-  exact ⟨⟨pointOfClosedPoint tX x hxc, pointOfClosedPoint_comp _ _ _⟩,
-    by rwa [pointOfClosedPoint_apply]⟩
 
 theorem exists_kPoint_eq [IsAlgClosed k] {X : Scheme.{u}} (tX : X ⟶ Spec (CommRingCat.of k))
     [LocallyOfFiniteType tX] {s : X} (hs : IsClosed ({s} : Set X)) :
@@ -325,20 +305,6 @@ theorem Zset_eq [IsAlgClosed k] [LocallyOfFiniteType p] [LocallyOfFiniteType f] 
     Zset a P₀ = closure (Himg a P₀ ∩ closedPoints G) := by
   haveI : JacobsonSpace G := LocallyOfFiniteType.jacobsonSpace f
   exact (JacobsonSpace.closure_inter_closedPoints_eq_closure (isLocallyClosed_Himg a P₀)).symm
-
-theorem ltrans_image_Zset [IsAlgClosed k] [LocallyOfFiniteType p] [LocallyOfFiniteType f]
-    (ha : a.Assoc L) (x : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f)
-    (hx : x.1 (IsLocalRing.closedPoint k) ∈ Himg a P₀) :
-    ltrans L x '' Zset a P₀ ⊆ Zset a P₀ := by
-  rw [Zset_eq]
-  refine (image_closure_subset_closure_image (ltrans L x).continuous).trans (closure_mono ?_)
-  rintro _ ⟨s, ⟨hs, hsc⟩, rfl⟩
-  obtain ⟨y, rfl⟩ := exists_kPoint_eq f hsc
-  refine ⟨?_, ?_⟩
-  · rw [← Scheme.Hom.comp_apply, kpt_ltrans]
-    exact mul_mem_Himg L a P₀ ha x y hx hs
-  · rw [← Scheme.Hom.comp_apply, kpt_ltrans]
-    exact isClosed_kPoint f _
 
 theorem rtrans_image_Zset [IsAlgClosed k] [LocallyOfFiniteType p] [LocallyOfFiniteType f]
     (ha : a.Assoc L) (y : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) f)

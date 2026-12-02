@@ -143,10 +143,6 @@ noncomputable def gluedDesignation : RelativePic0Designation R c :=
   designationOfRepresentableBy (Functor.RepresentableBy.ofOverTotal
     (Scheme.LocalRepresentabilityULift.representableBy (F := relSubPicTotalSheaf hG) (f := f) hf))
 
-theorem gluedDesignation_P :
-    (gluedDesignation hG f hf).P =
-      (Scheme.LocalRepresentabilityULift.glueData (F := relSubPicTotalSheaf hG) (f := f) hf).glued := rfl
-
 theorem RepresentsRelSubPic.nonempty_gluedDesignation :
     Nonempty (RepresentsRelSubPic c ε P (gluedDesignation hG f hf)) :=
   RepresentsRelSubPic.nonempty_of_overTotal_representableBy _

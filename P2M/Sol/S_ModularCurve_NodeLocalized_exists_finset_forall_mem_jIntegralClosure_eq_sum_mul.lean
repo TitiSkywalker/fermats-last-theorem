@@ -168,17 +168,6 @@ def polynomialEquivJRing : Polynomial (coeffSubring A K) ≃+* jRing A K :=
         (jEval A K).rangeRestrict_surjective⟩).trans
     (RingEquiv.subringCongr (range_jEval A K))
 
-theorem coe_polynomialEquivJRing (p : Polynomial (coeffSubring A K)) :
-    ((polynomialEquivJRing A K p : jRing A K) : LaurentSeries (AlgebraicClosure ℚ))
-      = p.eval₂ (CharPReduction.constSeries (coeffSubring A K)) (jqModC (AlgebraicClosure ℚ)) :=
-  rfl
-
-theorem exists_polynomial_equiv_jRing :
-    ∃ e : Polynomial ↥(coeffSubring A K) ≃+* ↥(jRing A K),
-      ∀ p, ((e p : ↥(jRing A K)) : LaurentSeries (AlgebraicClosure ℚ))
-        = p.eval₂ (CharPReduction.constSeries (coeffSubring A K)) (jqModC (AlgebraicClosure ℚ)) :=
-  ⟨polynomialEquivJRing A K, coe_polynomialEquivJRing A K⟩
-
 end
 
 end NodeLocalized
@@ -208,10 +197,6 @@ theorem exists_div_eq_of_mem' (x : AlgebraicClosure ℚ) (hx : x ∈ K) :
     refine ⟨⟨1, one_mem _⟩, ⟨x⁻¹, (mem_coeffSubring_iff A K).mpr ⟨h, IntermediateField.inv_mem K hx⟩⟩, ?_, ?_⟩
     · simpa using hx0
     · simp
-
-theorem constSeries_coeffSubring_apply (a : ↥(coeffSubring A K)) :
-    CharPReduction.constSeries (coeffSubring A K) a
-      = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) (a : AlgebraicClosure ℚ) := rfl
 
 theorem algebraMap_mem_fieldOver (N : ℕ) [NeZero N] {x : AlgebraicClosure ℚ} (hx : x ∈ K) :
     algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) x ∈ fieldOver N K := by
@@ -292,89 +277,21 @@ variable (N : ℕ) [NeZero N] {L : Type*} [Field L] (A₀ : Subring L) {k : Type
 
 def modularRange : Subring (LaurentSeries L) := (modularEval N A₀).range
 
-theorem modularEval_mem_modularRange (p : MvPolynomial (Fin 2) A₀) :
-    modularEval N A₀ p ∈ modularRange N A₀ :=
-  ⟨p, rfl⟩
-
-theorem mem_modularRange_iff {x : LaurentSeries L} :
-    x ∈ modularRange N A₀ ↔ ∃ p : MvPolynomial (Fin 2) A₀, modularEval N A₀ p = x :=
-  Iff.rfl
-
 theorem modularRange_le_modularLocalizedAtPoint :
     modularRange N A₀ ≤ modularLocalizedAtPoint N A₀ red a b := by
   rintro _ ⟨p, rfl⟩
   exact modularEval_mem_modularLocalizedAtPoint N A₀ red a b p
-
-def nodeUnits : Submonoid (modularRange N A₀) where
-  carrier := {m | ∃ s : MvPolynomial (Fin 2) A₀, pointEval A₀ red a b s ≠ 0 ∧
-    (m : LaurentSeries L) = modularEval N A₀ s}
-  one_mem' := ⟨1, by rw [map_one]; exact one_ne_zero, by rw [map_one]; rfl⟩
-  mul_mem' := by
-    rintro m m' ⟨s, hs, hm⟩ ⟨t, ht, hm'⟩
-    refine ⟨s * t, by rw [map_mul]; exact mul_ne_zero hs ht, ?_⟩
-    rw [map_mul, ← hm, ← hm']
-    rfl
-
-theorem mem_nodeUnits_iff {m : modularRange N A₀} :
-    m ∈ nodeUnits N A₀ red a b ↔ ∃ s : MvPolynomial (Fin 2) A₀, pointEval A₀ red a b s ≠ 0 ∧
-      (m : LaurentSeries L) = modularEval N A₀ s :=
-  Iff.rfl
-
-def nodeUnitOf (s : MvPolynomial (Fin 2) A₀) (hs : pointEval A₀ red a b s ≠ 0) :
-    nodeUnits N A₀ red a b :=
-  ⟨⟨modularEval N A₀ s, modularEval_mem_modularRange N A₀ s⟩, s, hs, rfl⟩
 
 @[reducible] def modularRangeAlgebra : Algebra (modularRange N A₀) (modularLocalizedAtPoint N A₀ red a b) :=
   (Subring.inclusion (modularRange_le_modularLocalizedAtPoint N A₀ red a b)).toAlgebra
 
 attribute [local instance] modularRangeAlgebra
 
-theorem algebraMap_modularRange_apply (x : modularRange N A₀) :
-    ((algebraMap (modularRange N A₀) (modularLocalizedAtPoint N A₀ red a b) x :
-      modularLocalizedAtPoint N A₀ red a b) : LaurentSeries L) = x :=
-  rfl
-
 theorem isScalarTower_modularRange :
     IsScalarTower (modularRange N A₀) (modularLocalizedAtPoint N A₀ red a b) (LaurentSeries L) :=
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
 attribute [local instance] isScalarTower_modularRange
-
-theorem isLocalization_nodeUnits
-    (hM : ∀ s : MvPolynomial (Fin 2) A₀, pointEval A₀ red a b s ≠ 0 → modularEval N A₀ s ≠ 0) :
-    IsLocalization (nodeUnits N A₀ red a b) (modularLocalizedAtPoint N A₀ red a b) where
-  map_units := by
-    rintro ⟨m, s, hs, hm⟩
-    have hm0 : (m : LaurentSeries L) ≠ 0 := by rw [hm]; exact hM s hs
-
-    have hinv : (m : LaurentSeries L)⁻¹ ∈ modularLocalizedAtPoint N A₀ red a b :=
-      ⟨1, s, hs, by rw [← hm, inv_mul_cancel₀ hm0, map_one]⟩
-    refine IsUnit.of_mul_eq_one ⟨(m : LaurentSeries L)⁻¹, hinv⟩ ?_
-    apply Subtype.ext
-    change (m : LaurentSeries L) * (m : LaurentSeries L)⁻¹ = 1
-    exact mul_inv_cancel₀ hm0
-  surj := by
-    rintro ⟨z, r, s, hs, hz⟩
-    refine ⟨(⟨modularEval N A₀ r, modularEval_mem_modularRange N A₀ r⟩, nodeUnitOf N A₀ red a b s hs), ?_⟩
-    apply Subtype.ext
-    exact hz
-  exists_of_eq := by
-    intro x y h
-    refine ⟨1, ?_⟩
-    have : (x : LaurentSeries L) = y := congrArg (fun z : modularLocalizedAtPoint N A₀ red a b => (z : LaurentSeries L)) h
-    rw [Subtype.ext this]
-
-theorem exists_nodeUnit_mul_isIntegral
-    (hM : ∀ s : MvPolynomial (Fin 2) A₀, pointEval A₀ red a b s ≠ 0 → modularEval N A₀ s ≠ 0)
-    (x : LaurentSeries L) (hx : IsIntegral (modularLocalizedAtPoint N A₀ red a b) x) :
-    ∃ s : MvPolynomial (Fin 2) A₀, pointEval A₀ red a b s ≠ 0 ∧
-      IsIntegral (modularRange N A₀) (x * modularEval N A₀ s) := by
-  haveI := isLocalization_nodeUnits N A₀ red a b hM
-  obtain ⟨m, hm⟩ := hx.exists_multiple_integral_of_isLocalization (nodeUnits N A₀ red a b)
-  obtain ⟨s, hs, hms⟩ := m.2
-  refine ⟨s, hs, ?_⟩
-  rw [Submonoid.smul_def, Algebra.smul_def, mul_comm] at hm
-  rwa [← hms]
 
 end
 
@@ -391,72 +308,6 @@ p2m_open "ModularCurve.NodeLocalized"
 noncomputable section
 
 variable (A : ValuationSubring (AlgebraicClosure ℚ)) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-
-theorem modularEval_mem_fieldOver (N : ℕ) [NeZero N] (p : MvPolynomial (Fin 2) (coeffSubring A K)) :
-    modularEval N (coeffSubring A K) p ∈ fieldOver N K := by
-  induction p using MvPolynomial.induction_on with
-  | C c =>
-      unfold modularEval
-      rw [MvPolynomial.eval₂Hom_C]
-      exact algebraMap_mem_fieldOver K N ((mem_coeffSubring_iff A K).mp c.2).2
-  | add p q hp hq => rw [map_add]; exact add_mem hp hq
-  | mul_X p i hp =>
-      rw [map_mul]
-      refine mul_mem hp ?_
-      unfold modularEval
-      rw [MvPolynomial.eval₂Hom_X']
-      fin_cases i
-      · exact jqModC_mem_fieldOver K N
-      · exact jqNModC_mem_fieldOver' K N
-
-theorem jRing_le_modularLocalizedAtPoint (N : ℕ) [NeZero N] {k : Type*} [Field k]
-    (red₀ : ↥(coeffSubring A K) →+* k) (a b : k) :
-    jRing A K ≤ modularLocalizedAtPoint N (coeffSubring A K) red₀ a b := by
-  rw [jRing, Subring.closure_le]
-  rintro x (⟨c, rfl⟩ | rfl)
-  · have : CharPReduction.constSeries (coeffSubring A K) c = modularEval N (coeffSubring A K) (MvPolynomial.C c) := by
-      unfold modularEval; rw [MvPolynomial.eval₂Hom_C]
-    rw [this]
-    exact modularEval_mem_modularLocalizedAtPoint N _ red₀ a b _
-  · have : jqModC (AlgebraicClosure ℚ) = modularEval N (coeffSubring A K) (MvPolynomial.X 0) := by
-      unfold modularEval; rw [MvPolynomial.eval₂Hom_X']; rfl
-    rw [this]
-    exact modularEval_mem_modularLocalizedAtPoint N _ red₀ a b _
-
-theorem isIntegral_modularLocalizedAtPoint_of_isIntegral_jRing (N : ℕ) [NeZero N] {k : Type*} [Field k]
-    (red₀ : ↥(coeffSubring A K) →+* k) (a b : k) {c : LaurentSeries (AlgebraicClosure ℚ)}
-    (hc : IsIntegral ↥(jRing A K) c) :
-    IsIntegral ↥(modularLocalizedAtPoint N (coeffSubring A K) red₀ a b) c := by
-  have hle := jRing_le_modularLocalizedAtPoint A K N red₀ a b
-  obtain ⟨p, hp, hpc⟩ := hc
-  refine ⟨p.map (Subring.inclusion hle), hp.map _, ?_⟩
-  have hcomp : (algebraMap ↥(modularLocalizedAtPoint N (coeffSubring A K) red₀ a b)
-      (LaurentSeries (AlgebraicClosure ℚ))).comp (Subring.inclusion hle)
-        = algebraMap ↥(jRing A K) (LaurentSeries (AlgebraicClosure ℚ)) :=
-    RingHom.ext fun _ => rfl
-  rw [Polynomial.eval₂_map, hcomp]
-  exact hpc
-
-theorem mem_fieldOver_and_isIntegral_of_mul_modularEval_eq (N : ℕ) [NeZero N] {k : Type*} [Field k]
-    (red₀ : ↥(coeffSubring A K) →+* k) (a b : k)
-    (hM : ∀ s, pointEval (coeffSubring A K) red₀ a b s ≠ 0 → modularEval N (coeffSubring A K) s ≠ 0)
-    {x c : LaurentSeries (AlgebraicClosure ℚ)} (hc : c ∈ jIntegralClosure N A K)
-    {s : MvPolynomial (Fin 2) ↥(coeffSubring A K)} (hs : pointEval (coeffSubring A K) red₀ a b s ≠ 0)
-    (hx : x * modularEval N (coeffSubring A K) s = c) :
-    x ∈ fieldOver N K ∧ IsIntegral ↥(modularLocalizedAtPoint N (coeffSubring A K) red₀ a b) x := by
-  have hs0 : modularEval N (coeffSubring A K) s ≠ 0 := hM s hs
-  have hxeq : x = c * (modularEval N (coeffSubring A K) s)⁻¹ := by
-    rw [← hx, mul_inv_cancel_right₀ hs0]
-
-  have hinv : (modularEval N (coeffSubring A K) s)⁻¹ ∈ modularLocalizedAtPoint N (coeffSubring A K) red₀ a b :=
-    ⟨1, s, hs, by rw [inv_mul_cancel₀ hs0, map_one]⟩
-  refine ⟨?_, ?_⟩
-  · rw [hxeq]
-    exact mul_mem hc.1 (inv_mem (modularEval_mem_fieldOver A K N s))
-  · rw [hxeq]
-    refine IsIntegral.mul (isIntegral_modularLocalizedAtPoint_of_isIntegral_jRing A K N red₀ a b hc.2) ?_
-    exact isIntegral_algebraMap (R := ↥(modularLocalizedAtPoint N (coeffSubring A K) red₀ a b))
-      (A := LaurentSeries (AlgebraicClosure ℚ)) (x := ⟨_, hinv⟩)
 
 end
 
@@ -493,43 +344,6 @@ theorem isScalarTower_jRing_modularRange :
   IsScalarTower.of_algebraMap_eq (fun _ => rfl)
 
 attribute [local instance] isScalarTower_jRing_modularRange
-
-theorem isIntegral_jRing_modularEval (data : ModularPolynomialData N)
-    (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
-    IsIntegral ↥(jRing A K) (modularEval N (coeffSubring A K) p) := by
-  induction p using MvPolynomial.induction_on with
-  | C c =>
-      unfold modularEval
-      rw [MvPolynomial.eval₂Hom_C]
-      exact isIntegral_algebraMap (R := ↥(jRing A K)) (x := ⟨_, constSeries_mem_jRing A K c⟩)
-  | add p q hp hq => rw [map_add]; exact hp.add hq
-  | mul_X p i hp =>
-      rw [map_mul]
-      refine hp.mul ?_
-      unfold modularEval
-      rw [MvPolynomial.eval₂Hom_X']
-      fin_cases i
-      · exact isIntegral_algebraMap (R := ↥(jRing A K)) (x := ⟨_, jqModC_mem_jRing' A K⟩)
-      · exact isIntegral_jRing_jqNModC' A K N data
-
-theorem algebra_isIntegral_jRing_modularRange (data : ModularPolynomialData N) :
-    Algebra.IsIntegral ↥(jRing A K) ↥(modularRange N (coeffSubring A K)) := by
-  refine ⟨fun m => ?_⟩
-  obtain ⟨p, hp⟩ := (mem_modularRange_iff N (coeffSubring A K)).mp m.2
-  have h : IsIntegral ↥(jRing A K)
-      ((IsScalarTower.toAlgHom ↥(jRing A K) ↥(modularRange N (coeffSubring A K))
-        (LaurentSeries (AlgebraicClosure ℚ))) m) := by
-    change IsIntegral ↥(jRing A K) (m : LaurentSeries (AlgebraicClosure ℚ))
-    rw [← hp]
-    exact isIntegral_jRing_modularEval A K N data p
-  exact (isIntegral_algHom_iff _ Subtype.val_injective).mp h
-
-theorem isIntegral_jRing_of_isIntegral_modularRange (data : ModularPolynomialData N)
-    {y : LaurentSeries (AlgebraicClosure ℚ)}
-    (hy : IsIntegral ↥(modularRange N (coeffSubring A K)) y) :
-    IsIntegral ↥(jRing A K) y := by
-  haveI := algebra_isIntegral_jRing_modularRange A K N data
-  exact isIntegral_trans y hy
 
 end
 
@@ -699,94 +513,6 @@ p2m_open "ModularCurve"
 namespace NodeLocalized
 p2m_export "ModularCurve.NodeLocalized" "modularEval pointEval modularLocalizedAtPoint modularEval_mem_modularLocalizedAtPoint coeffSubring redRestrict fieldOver jRing jIntegralClosure pointEval_eq_zero_of_modularEval_eq_zero"
 p2m_open "ModularCurve.NodeLocalized"
-
-set_option maxHeartbeats 12800000 in
-set_option synthInstance.maxHeartbeats 1600000 in
-theorem normz
-    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type*} [Field k] [CharP k q] [DecidableEq k] (red : A →+* k) (a : k)
-    (data : ModularPolynomialData q)
-    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) [FiniteDimensional ℚ K] :
-    IsNoetherianRing ↥(jIntegralClosure (1 * q) A K) ∧
-    IsIntegrallyClosed ↥(jIntegralClosure (1 * q) A K) ∧
-    (∀ x : LaurentSeries (AlgebraicClosure ℚ), x ∈ fieldOver (1 * q) K →
-        ∃ c s : LaurentSeries (AlgebraicClosure ℚ), c ∈ jIntegralClosure (1 * q) A K ∧ s ∈ jRing A K ∧ s ≠ 0 ∧ x * s = c) ∧
-    (∀ x : LaurentSeries (AlgebraicClosure ℚ),
-        (x ∈ fieldOver (1 * q) K ∧ IsIntegral ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q)) x)
-          ↔ ∃ (c : LaurentSeries (AlgebraicClosure ℚ)) (s : MvPolynomial (Fin 2) ↥(coeffSubring A K)),
-              c ∈ jIntegralClosure (1 * q) A K ∧ pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s ≠ 0 ∧
-              x * modularEval (1 * q) (coeffSubring A K) s = c) := by
-  classical
-  obtain ⟨data', -⟩ := ModularCurve.exists_phiIrreducible (1 * q)
-
-  obtain ⟨hN, hIC, hD⟩ := blockB A K
-  haveI : IsNoetherianRing ↥(jRing A K) := isNoetherianRing_of_ringEquiv _ (polynomialEquivJRing A K)
-  haveI : IsIntegrallyClosed ↥(jRing A K) := IsIntegrallyClosed.of_equiv (polynomialEquivJRing A K)
-
-  letI : Algebra (FractionRing ↥(jRing A K)) ↥(fieldOver (1 * q) K) :=
-    FractionRing.liftAlgebra ↥(jRing A K) ↥(fieldOver (1 * q) K)
-  have hint : IsIntegral (FractionRing ↥(jRing A K)) (jN K (1 * q)) :=
-    (isIntegral_jRing_jN A K (1 * q) data').tower_top
-  haveI hfd : FiniteDimensional (FractionRing ↥(jRing A K)) ↥(fieldOver (1 * q) K) := by
-    have h1 : FiniteDimensional (FractionRing ↥(jRing A K))
-        ↥(IntermediateField.adjoin (FractionRing ↥(jRing A K)) ({jN K (1 * q)} : Set ↥(fieldOver (1 * q) K))) :=
-      IntermediateField.adjoin.finiteDimensional hint
-    rw [adjoin_jN_eq_top A K (1 * q) (FractionRing ↥(jRing A K))] at h1
-    exact LinearEquiv.finiteDimensional
-      (IntermediateField.topEquiv (F := FractionRing ↥(jRing A K)) (E := ↥(fieldOver (1 * q) K))).toLinearEquiv
-  haveI : CharZero (FractionRing ↥(jRing A K)) :=
-    (algebraMap (FractionRing ↥(jRing A K)) ↥(fieldOver (1 * q) K)).charZero
-
-  have h1 : IsNoetherianRing ↥(jIntegralClosure (1 * q) A K) :=
-    IsIntegralClosure.isNoetherianRing ↥(jRing A K) (FractionRing ↥(jRing A K)) ↥(fieldOver (1 * q) K) _
-
-  haveI : IsFractionRing ↥(jIntegralClosure (1 * q) A K) ↥(fieldOver (1 * q) K) :=
-    IsIntegralClosure.isFractionRing_of_finite_extension ↥(jRing A K) (FractionRing ↥(jRing A K))
-      ↥(fieldOver (1 * q) K) _
-  haveI : Algebra.IsIntegral ↥(jRing A K) ↥(jIntegralClosure (1 * q) A K) :=
-    IsIntegralClosure.isIntegral_algebra ↥(jRing A K) ↥(fieldOver (1 * q) K)
-  have h2 : IsIntegrallyClosed ↥(jIntegralClosure (1 * q) A K) := by
-    refine (isIntegrallyClosed_iff ↥(fieldOver (1 * q) K)).mpr fun {x} hx => ?_
-    have hx' : IsIntegral ↥(jRing A K) x := isIntegral_trans x hx
-    exact IsIntegralClosure.isIntegral_iff.mp hx'
-
-  have h3 : ∀ x : LaurentSeries (AlgebraicClosure ℚ), x ∈ fieldOver (1 * q) K →
-      ∃ c s : LaurentSeries (AlgebraicClosure ℚ), c ∈ jIntegralClosure (1 * q) A K ∧ s ∈ jRing A K ∧ s ≠ 0 ∧ x * s = c := by
-    intro x hx
-    let z : ↥(fieldOver (1 * q) K) := ⟨x, hx⟩
-    have hz : IsAlgebraic ↥(jRing A K) z :=
-      (IsFractionRing.isAlgebraic_iff ↥(jRing A K) (FractionRing ↥(jRing A K)) ↥(fieldOver (1 * q) K)).mpr
-        (Algebra.IsAlgebraic.isAlgebraic z)
-    obtain ⟨y, hy0, hyz⟩ := hz.exists_integral_multiple
-    refine ⟨((y • z : ↥(fieldOver (1 * q) K)) : LaurentSeries (AlgebraicClosure ℚ)), (y : LaurentSeries (AlgebraicClosure ℚ)), ⟨(y • z).2, ?_⟩, y.2, ?_, ?_⟩
-    · first
-        | exact (isIntegral_algHom_iff (IsScalarTower.toAlgHom ↥(jRing A K) ↥(fieldOver (1 * q) K)
-            (LaurentSeries (AlgebraicClosure ℚ))) Subtype.val_injective (x := y • z)).mpr hyz
-        | simpa using (isIntegral_algHom_iff (IsScalarTower.toAlgHom ↥(jRing A K) ↥(fieldOver (1 * q) K)
-            (LaurentSeries (AlgebraicClosure ℚ))) Subtype.val_injective (x := y • z)).mpr hyz
-    · intro h; exact hy0 (Subtype.ext h)
-    · rw [Algebra.smul_def]
-      show x * (y : LaurentSeries (AlgebraicClosure ℚ)) = (y : LaurentSeries (AlgebraicClosure ℚ)) * x
-      exact mul_comm _ _
-
-  have hM : ∀ s : MvPolynomial (Fin 2) ↥(coeffSubring A K),
-      pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s ≠ 0 → modularEval (1 * q) (coeffSubring A K) s ≠ 0 :=
-    fun s hs h => hs (pointEval_eq_zero_of_modularEval_eq_zero red a K s h)
-  have h4 : ∀ x : LaurentSeries (AlgebraicClosure ℚ),
-      (x ∈ fieldOver (1 * q) K ∧ IsIntegral ↥(modularLocalizedAtPoint (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q)) x)
-        ↔ ∃ (c : LaurentSeries (AlgebraicClosure ℚ)) (s : MvPolynomial (Fin 2) ↥(coeffSubring A K)),
-            c ∈ jIntegralClosure (1 * q) A K ∧ pointEval (coeffSubring A K) (redRestrict red K) a (a ^ q) s ≠ 0 ∧
-            x * modularEval (1 * q) (coeffSubring A K) s = c := by
-    intro x
-    constructor
-    · rintro ⟨hxF, hxint⟩
-      obtain ⟨s, hs, hint'⟩ := exists_nodeUnit_mul_isIntegral (1 * q) (coeffSubring A K) (redRestrict red K) a (a ^ q) hM x hxint
-      refine ⟨x * modularEval (1 * q) (coeffSubring A K) s, s, ⟨?_, ?_⟩, hs, rfl⟩
-      · exact mul_mem hxF (modularEval_mem_fieldOver A K (1 * q) s)
-      · exact isIntegral_jRing_of_isIntegral_modularRange A K (1 * q) data' hint'
-    · rintro ⟨c, s, hc, hs, hx⟩
-      exact mem_fieldOver_and_isIntegral_of_mul_modularEval_eq A K (1 * q) (redRestrict red K) a (a ^ q) hM hc hs hx
-  exact ⟨h1, h2, h3, h4⟩
 
 end NodeLocalized
 p2m_reactivate "P2MW.S_ModularCurve_NodeLocalized_exists_finset_forall_mem_jIntegralClosure_eq_sum_mul.ModularCurve.NodeLocalized P2MW.S_ModularCurve_NodeLocalized_exists_finset_forall_mem_jIntegralClosure_eq_sum_mul.ModularCurve"

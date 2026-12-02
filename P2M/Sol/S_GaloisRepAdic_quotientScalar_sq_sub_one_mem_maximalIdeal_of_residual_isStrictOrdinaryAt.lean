@@ -54,18 +54,6 @@ theorem basis_repr_baseChange_apply {A B V : Type} [CommRing A] [CommRing B] [Al
     Algebra.TensorProduct.basis_repr_tmul]
   simp
 
-theorem baseChange_mem_span_of_mem_span {A B V : Type} [CommRing A] [CommRing B] [Algebra A B]
-    [AddCommGroup V] [Module A V] (b : Module.Basis (Fin 2) A V) (M : Module.End A V)
-    (hL : ∀ v ∈ A ∙ b 0, M v ∈ A ∙ b 0) :
-    ∀ v ∈ B ∙ Algebra.TensorProduct.basis B b 0,
-      M.baseChange B v ∈ B ∙ Algebra.TensorProduct.basis B b 0 := by
-  intro v hv
-  obtain ⟨c, rfl⟩ := Submodule.mem_span_singleton.mp hv
-  rw [map_smul]
-  refine Submodule.smul_mem _ _ ?_
-  rw [mem_span_iff_repr_one_eq_zero, basis_repr_baseChange_apply,
-    (mem_span_iff_repr_one_eq_zero b _).mp (hL _ (Submodule.mem_span_singleton_self _)), map_zero]
-
 theorem forall_baseChange_sub_smul_mem_span {A B V : Type} [CommRing A] [CommRing B] [Algebra A B]
     [AddCommGroup V] [Module A V] (b : Module.Basis (Fin 2) A V) (M : Module.End A V) (z : A)
     (h : ∀ v, M v - z • v ∈ A ∙ b 0) :

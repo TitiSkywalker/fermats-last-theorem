@@ -126,14 +126,6 @@ theorem sigmaAdelicAct_globalPoints' (g : GL (Fin 2) L) :
       globalPoints (𝓞 L) L (Matrix.GeneralLinearGroup.map (σ : L →+* L) g) :=
   sigmaAdelicAct_globalPoints K L D σ g
 
-theorem conj_identity (h δ : GL (Fin 2) L) (x y : AdelicGL2 (𝓞 L) L) :
-    (globalPoints (𝓞 L) L h * x)⁻¹ * globalPoints (𝓞 L) L δ * sigmaAdelicAct K L D σ y =
-      x⁻¹ * globalPoints (𝓞 L) L (h⁻¹ * δ * Matrix.GeneralLinearGroup.map (σ : L →+* L) h) *
-        sigmaAdelicAct K L D σ ((globalPoints (𝓞 L) L h)⁻¹ * y) := by
-  rw [map_mul (sigmaAdelicAct K L D σ), map_inv (sigmaAdelicAct K L D σ), sigmaAdelicAct_globalPoints',
-    map_mul (globalPoints (𝓞 L) L), map_mul (globalPoints (𝓞 L) L), map_inv (globalPoints (𝓞 L) L), mul_inv_rev]
-  simp only [mul_assoc, mul_inv_cancel_left]
-
 theorem centralScalar_comm (w : (AdeleRing (𝓞 L) L)ˣ) (y : AdelicGL2 (𝓞 L) L) :
     centralScalar (𝓞 L) L w * y = y * centralScalar (𝓞 L) L w := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
@@ -458,9 +450,6 @@ theorem countable_GL2 : Countable (GL (Fin 2) L) := by
 
 def slab (α β : ℝ) : Set (AdelicGL2 (𝓞 L) L) :=
   {g | ideleNorm L (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β}
-
-theorem measurableSet_slab (α β : ℝ) : MeasurableSet (slab L α β) :=
-  measurableSet_preimage (NumberField.TateGlobal.continuous_ideleNorm_det L).measurable measurableSet_Icc
 
 theorem ideleNorm_inv (z : (AdeleRing (𝓞 L) L)ˣ) :
     ideleNorm L z⁻¹ = (ideleNorm L z)⁻¹ := by

@@ -281,43 +281,6 @@ theorem adjoinRoot_X_pow_sub_C_structure
     exact RingHom.ker_isPrime π
   exact ⟨hdom', hrootprime, hroote, by rw [hdim']; exact hdim, hreg'⟩
 
-theorem quotient_adjoinRoot_span_root_equiv {R : Type*} [CommRing R] (t : R) {e : ℕ} (he : 0 < e) :
-    let f : Polynomial R := Polynomial.X ^ e - Polynomial.C t
-    Nonempty ((AdjoinRoot f ⧸ Ideal.span {AdjoinRoot.root f}) ≃+* R ⧸ Ideal.span {t}) := by
-  intro f
-  classical
-  let q : R →+* R ⧸ Ideal.span {t} := Ideal.Quotient.mk _
-  have hq0 : f.eval₂ q 0 = 0 := by
-    rw [eval₂_sub, eval₂_X_pow, eval₂_C, zero_pow he.ne', zero_sub, neg_eq_zero]
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_span_singleton_self t)
-  let π : AdjoinRoot f →+* R ⧸ Ideal.span {t} := AdjoinRoot.lift q 0 hq0
-  have hπroot : π (AdjoinRoot.root f) = 0 := AdjoinRoot.lift_root hq0
-  have hπof : ∀ r : R, π (AdjoinRoot.of f r) = q r := fun r => AdjoinRoot.lift_of hq0
-  have hroote : AdjoinRoot.root f ^ e = AdjoinRoot.of f t := by
-    have h0 : f.eval₂ (AdjoinRoot.of f) (AdjoinRoot.root f) = 0 := AdjoinRoot.eval₂_root f
-    rw [eval₂_sub, eval₂_X_pow, eval₂_C, sub_eq_zero] at h0
-    exact h0
-  have hker : RingHom.ker π = Ideal.span {AdjoinRoot.root f} := by
-    apply le_antisymm
-    · intro z hz
-      rw [RingHom.mem_ker] at hz
-      obtain ⟨p, rfl⟩ := AdjoinRoot.mk_surjective z
-      have hp : p = X * p.divX + C (p.coeff 0) := (X_mul_divX_add p).symm
-      have hz' : q (p.coeff 0) = 0 := by
-        rw [hp, map_add, map_mul, AdjoinRoot.mk_X, map_add, map_mul, hπroot, zero_mul, zero_add, AdjoinRoot.mk_C, hπof] at hz
-        exact hz
-      rw [Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton] at hz'
-      obtain ⟨c, hc⟩ := hz'
-      rw [hp, map_add, map_mul, AdjoinRoot.mk_X, AdjoinRoot.mk_C, hc, map_mul, ← hroote, Ideal.mem_span_singleton]
-      refine (Dvd.intro _ rfl).add ?_
-      exact Dvd.dvd.mul_right (dvd_pow_self _ he.ne') _
-    · rw [Ideal.span_singleton_le_iff_mem, RingHom.mem_ker]; exact hπroot
-  have hsurj : Function.Surjective π := by
-    intro y
-    obtain ⟨r, rfl⟩ := Ideal.Quotient.mk_surjective y
-    exact ⟨AdjoinRoot.of f r, hπof r⟩
-  exact ⟨(Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hsurj)⟩
-
 end KFRD2
 
 set_option maxHeartbeats 3200000

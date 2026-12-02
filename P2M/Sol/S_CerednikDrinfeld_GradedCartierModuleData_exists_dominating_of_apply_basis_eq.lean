@@ -51,8 +51,6 @@ variable {p : ℕ} [Fact p.Prime] {B S₁ S₂ : Type} [CommRing B] [CommRing S�
 def S3 : Subring (S₁ × S₂) :=
   RingHom.eqLocus (G.q₁.comp (RingHom.fst S₁ S₂)) (G.q₂.comp (RingHom.snd S₁ S₂))
 
-theorem mem_S3 {x : S₁ × S₂} : x ∈ G.S3 ↔ G.q₁ x.1 = G.q₂ x.2 := Iff.rfl
-
 def r₁ : (G.S3 : Type) →+* S₁ := (RingHom.fst S₁ S₂).comp G.S3.subtype
 def r₂ : (G.S3 : Type) →+* S₂ := (RingHom.snd S₁ S₂).comp G.S3.subtype
 
@@ -86,8 +84,6 @@ def M3 : AddSubgroup (G.D₁.M × G.D₂.M) where
   neg_mem' {a} ha := by
     simp only [Set.mem_setOf_eq, Prod.fst_neg, Prod.snd_neg, map_neg] at ha ⊢
     rw [ha]
-
-theorem mem_M3 {x : G.D₁.M × G.D₂.M} : x ∈ G.M3 ↔ G.f₁ x.1 = G.f₂ x.2 := Iff.rfl
 
 def π₁ : (G.M3 : Type) →+ G.D₁.M := (AddMonoidHom.fst _ _).comp G.M3.subtype
 def π₂ : (G.M3 : Type) →+ G.D₂.M := (AddMonoidHom.snd _ _).comp G.M3.subtype
@@ -186,9 +182,6 @@ def piece3 (i : Fin 2) : Submodule (WittVector p G.S3) G.M3 where
   zero_mem' := by refine ⟨?_, ?_⟩ <;> simp
   smul_mem' w x hx := ⟨by simpa using Submodule.smul_mem _ _ hx.1,
     by simpa using Submodule.smul_mem _ _ hx.2⟩
-
-theorem mem_piece3 {i : Fin 2} {x : G.M3} :
-    x ∈ G.piece3 i ↔ x.1.1 ∈ G.D₁.piece i ∧ x.1.2 ∈ G.D₂.piece i := Iff.rfl
 
 theorem ax_frobenius_smul (w : WittVector p G.S3) (x : G.M3) :
     G.F3 (w • x) = WittVector.frobenius w • G.F3 x := by
@@ -299,12 +292,6 @@ theorem ax_varpi_mem (i : Fin 2) (x : G.M3) (hx : x ∈ G.piece3 i) :
   verschiebung_mem := G.ax_verschiebung_mem
   frobenius_mem := G.ax_frobenius_mem
   varpi_mem := G.ax_varpi_mem
-
-theorem D3_M : G.D3.M = G.M3 := rfl
-theorem D3_V : G.D3.verschiebung = G.V3 := rfl
-theorem D3_F : G.D3.frobenius = G.F3 := rfl
-theorem D3_Pi : G.D3.varpi = G.Pi3 := rfl
-theorem D3_piece : G.D3.piece = G.piece3 := rfl
 
 theorem π₁_iterV (n : ℕ) (x : G.M3) :
     (G.V3^[n] x).1.1 = G.D₁.verschiebung^[n] x.1.1 :=

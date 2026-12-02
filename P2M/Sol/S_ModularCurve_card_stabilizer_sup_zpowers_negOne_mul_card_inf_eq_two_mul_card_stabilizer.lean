@@ -27,28 +27,6 @@ theorem card_stabilizer_subgroup (L : Subgroup G) (a : α) :
       left_inv := fun g => rfl
       right_inv := fun g => rfl }
 
-theorem relIndex_stabilizer_smul_of_mem (H : Subgroup G) {g : G} (hg : g ∈ H) (x : α) :
-    H.relIndex (stabilizer G (g • x)) = H.relIndex (stabilizer G x) := by
-  have hH : H.map (MulAut.conj g).toMonoidHom = H := by
-    ext y
-    rw [Subgroup.mem_map_equiv, MulAut.conj_symm_apply]
-    constructor
-    · intro h
-      have := H.mul_mem (H.mul_mem hg h) (H.inv_mem hg)
-      simpa [mul_assoc] using this
-    · intro h
-      exact H.mul_mem (H.mul_mem (H.inv_mem hg) h) hg
-  rw [stabilizer_smul_eq_stabilizer_map_conj]
-  conv_lhs => rw [← hH]
-  exact Subgroup.relIndex_map_map_of_injective _ _ (MulAut.conj g).injective
-
-theorem relIndex_stabilizer_mul_card_stabilizer (H : Subgroup G) (x : α) :
-    H.relIndex (stabilizer G x) * Nat.card (stabilizer H x) = Nat.card (stabilizer G x) := by
-  rw [card_stabilizer_subgroup, ← Subgroup.subgroupOf_map_subtype,
-    Nat.card_congr (Subgroup.equivMapOfInjective _ _ (Subgroup.subtype_injective _)).toEquiv.symm,
-    Subgroup.relIndex, mul_comm]
-  exact Subgroup.card_mul_index _
-
 variable (H : Subgroup G) (a : α)
 
 private def fib : Quotient (QuotientGroup.rightRel H) → orbitRel.Quotient H (orbit G a) :=
@@ -69,11 +47,6 @@ private theorem fib_surjective : Function.Surjective (fib H a) := by
   | h x =>
     obtain ⟨g, hg⟩ := mem_orbit_iff.mp x.2
     exact ⟨Quotient.mk _ g, by rw [fib_mk]; congr 1; exact Subtype.ext hg⟩
-
-theorem finite_orbitRelQuotient_orbit [H.FiniteIndex] : Finite (orbitRel.Quotient H (orbit G a)) := by
-  haveI : Finite (Quotient (QuotientGroup.rightRel H)) :=
-    Finite.of_equiv (G ⧸ H) (QuotientGroup.quotientRightRelEquivQuotientLeftRel H).symm
-  exact Finite.of_surjective _ (fib_surjective H a)
 
 private theorem card_fiber (q : orbitRel.Quotient H (orbit G a)) :
     Nat.card {c // fib H a c = q} = H.relIndex (stabilizer G ((q.out : orbit G a) : α)) := by
@@ -122,29 +95,6 @@ private theorem card_fiber (q : orbitRel.Quotient H (orbit G a)) :
           simp [mul_assoc]
   rw [← Nat.card_eq_of_bijective ψ hψ, Subgroup.relIndex, Subgroup.index,
     Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel (H.subgroupOf K))]
-
-theorem exists_smul_out_eq (b : orbit G a) :
-    ∃ h ∈ H, h • (((Quotient.mk (orbitRel H (orbit G a)) b).out : orbit G a) : α) = b := by
-  have hrel : ((Quotient.mk (orbitRel H (orbit G a)) b).out : orbit G a) ∈ orbit H b :=
-    Quotient.mk_out (s := orbitRel H (orbit G a)) b
-  obtain ⟨h, hh⟩ := mem_orbit_iff.mp hrel
-  refine ⟨((h⁻¹ : H) : G), (h⁻¹).2, ?_⟩
-  rw [← hh, Subgroup.coe_inv]
-  show (h : G)⁻¹ • (h : G) • (b : α) = b
-  rw [inv_smul_smul]
-
-theorem finsum_relIndex_stabilizer_eq_index [H.FiniteIndex] :
-    ∑ᶠ q : orbitRel.Quotient H (orbit G a),
-        H.relIndex (stabilizer G ((q.out : orbit G a) : α)) = H.index := by
-  classical
-  haveI := finite_orbitRelQuotient_orbit H a
-  haveI : Fintype (orbitRel.Quotient H (orbit G a)) := Fintype.ofFinite _
-  haveI : Finite (Quotient (QuotientGroup.rightRel H)) :=
-    Finite.of_equiv (G ⧸ H) (QuotientGroup.quotientRightRelEquivQuotientLeftRel H).symm
-  rw [finsum_eq_sum_of_fintype, Subgroup.index,
-    ← Nat.card_congr (QuotientGroup.quotientRightRelEquivQuotientLeftRel H),
-    ← Nat.card_congr (Equiv.sigmaFiberEquiv (fib H a)), Nat.card_sigma]
-  exact Finset.sum_congr rfl fun q _ => (card_fiber H a q).symm
 
 end General
 
@@ -260,16 +210,6 @@ theorem card_stabilizer_negOne_sup_mul_card_inf_zpowers_negOne (Γ : Subgroup SL
       2 * Nat.card (stabilizer Γ τ) :=
   card_stabilizer_sup_zpowers_mul_card_inf Γ negOne_mem_center negOne_mul_negOne negOne_ne_one τ
     (negOne_smul τ)
-
-theorem finsum_relIndex_stabilizer_eq_index_negOne_sup (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex]
-    (τ : UpperHalfPlane) :
-    ∑ᶠ q : orbitRel.Quotient (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ)) : Subgroup SL(2, ℤ))
-        (orbit SL(2, ℤ) τ),
-        (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).relIndex
-          (stabilizer SL(2, ℤ) ((q.out : orbit SL(2, ℤ) τ) : UpperHalfPlane))
-      = (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).index := by
-  haveI : (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ))).FiniteIndex := Subgroup.finiteIndex_of_le le_sup_left
-  exact finsum_relIndex_stabilizer_eq_index _ τ
 
 end PlusMinus
 

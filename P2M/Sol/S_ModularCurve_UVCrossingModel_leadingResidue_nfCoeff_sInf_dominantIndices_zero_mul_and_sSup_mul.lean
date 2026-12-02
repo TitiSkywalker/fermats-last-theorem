@@ -126,66 +126,6 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
     simp [ij]
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
-theorem exists_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) :
-    ∃ ab : PowerSeries W × PowerSeries W,
-      PowerSeries.constantCoeff ab.2 = 0 ∧ mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x := by
-  classical
-  obtain ⟨F, rfl⟩ := mk_surjective (ϖ ^ e) x
-  set π : W := ϖ ^ e with hπdef
-  have hπ : π ∈ Ideal.span {ϖ} := by
-    rw [hπdef, ← Nat.sub_add_cancel he, pow_succ]
-    exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
-  let c : ℕ → ℕ → W := fun i j => MvPowerSeries.coeff (ij i j) F
-  obtain ⟨H, hH⟩ := exists_coherent c π hπ
-  let a : PowerSeries W := PowerSeries.mk fun i => H i 0
-  let b : PowerSeries W := PowerSeries.mk fun j => if j = 0 then 0 else H 0 j
-  let G : MvPowerSeries (Fin 2) W := fun d => H (d 0 + 1) (d 1 + 1)
-  refine ⟨(a, b), by simp [b], ?_⟩
-
-  symm
-  change Ideal.Quotient.mk _ F = Ideal.Quotient.mk _ (inU a + inV b)
-  rw [Ideal.Quotient.eq, Ideal.mem_span_singleton']
-  refine ⟨G, ?_⟩
-  rw [mul_comm]
-  ext d
-  rw [map_sub, sub_mul, map_sub, coeff_X_mul_X_mul, MvPowerSeries.coeff_C_mul, map_add, coeff_inU, coeff_inV]
-  have hc : MvPowerSeries.coeff d F = c (d 0) (d 1) := by
-    show _ = MvPowerSeries.coeff (ij (d 0) (d 1)) F
-    rw [← eq_ij d]
-  rw [hc]
-  simp only [a, b, PowerSeries.coeff_mk]
-  have hG : ∀ i j, MvPowerSeries.coeff (ij i j) G = H (i + 1) (j + 1) := by
-    intro i j
-    show G (ij i j) = _
-    simp only [G, ij_apply_zero, ij_apply_one]
-  have hGd : MvPowerSeries.coeff d G = H (d 0 + 1) (d 1 + 1) := rfl
-  rw [hGd]
-  have hrec := hH (d 0) (d 1)
-  by_cases h0 : d 0 = 0 <;> by_cases h1 : d 1 = 0
-  ·
-    rw [if_neg (by omega), if_pos h1, if_pos h0, if_pos h1, h0, h1]
-    rw [h0, h1] at hrec
-    rw [hrec]; ring
-  ·
-    rw [if_neg (by omega), if_neg h1, if_pos h0, if_neg h1, h0]
-    rw [h0] at hrec
-    rw [hrec]; ring
-  ·
-    rw [if_neg (by omega), if_pos h1, if_neg h0, h1]
-    rw [h1] at hrec
-    rw [hrec]; ring
-  ·
-    rw [if_pos ⟨by omega, by omega⟩, if_neg h1, if_neg h0, hG, Nat.sub_add_cancel (by omega),
-      Nat.sub_add_cancel (by omega), hrec]
-    ring
-
-theorem inU_sub (a a' : PowerSeries W) : inU (a - a') = inU a - inU a' := by
-  ext d; simp only [coeff_inU, map_sub]; split_ifs <;> simp
-
-theorem inV_sub (b b' : PowerSeries W) : inV (b - b') = inV b - inV b' := by
-  ext d; simp only [coeff_inV, map_sub]; split_ifs <;> simp
-
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
     (a b a' b' : PowerSeries W) (hb : PowerSeries.constantCoeff b = 0) (hb' : PowerSeries.constantCoeff b' = 0)
     (h : mk (ϖ ^ e) (inU a + inV b) = mk (ϖ ^ e) (inU a' + inV b')) : a = a' ∧ b = b' := by
@@ -244,16 +184,6 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true,
         if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
       exact sub_eq_zero.mp h
-
-theorem existsUnique_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) :
-    ∃! ab : PowerSeries W × PowerSeries W,
-      PowerSeries.constantCoeff ab.2 = 0 ∧ mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x := by
-  obtain ⟨ab, hb, hx⟩ := exists_normalForm ϖ e he x
-  refine ⟨ab, ⟨hb, hx⟩, ?_⟩
-  rintro ⟨a', b'⟩ ⟨hb', hx'⟩
-  obtain ⟨ha, hbb⟩ := normalForm_unique ϖ e he a' b' ab.1 ab.2 hb' hb (hx'.trans hx.symm)
-  exact Prod.ext ha hbb
 
 end AnnulusNF
 
@@ -408,20 +338,6 @@ theorem coeff_normalForm_axis (H : ℕ → ℕ → W) (i j : ℕ) (h : i = 0 ∨
 theorem coeff_nf_off_axis (a b : PowerSeries W) (d : Fin 2 →₀ ℕ) (h0 : d 0 ≠ 0) (h1 : d 1 ≠ 0) :
     MvPowerSeries.coeff d (inU a + inV b) = 0 := by
   rw [map_add, coeff_inU, coeff_inV, if_neg h1, if_neg h0, add_zero]
-
-theorem isolate (v : AddValuation W ℕ∞) {T R : W} {μ w : ℕ∞} (hμ : μ ≠ ⊤) (hT : v T + w = μ)
-    (hR : μ + 1 ≤ v R + w) : v (T + R) + w ≤ μ := by
-  by_contra h
-  push Not at h
-  have h1 : μ + 1 ≤ v (T + R) + w := Order.add_one_le_of_lt h
-  have h2 : μ + 1 ≤ v T + w := by
-    have hT' : T = (T + R) - R := by ring
-    rw [hT']
-    calc μ + 1 ≤ min (v (T + R)) (v R) + w := by
-          rw [← min_add_add_right]; exact le_min h1 hR
-      _ ≤ v (T + R - R) + w := add_le_add (v.map_sub _ _) le_rfl
-  rw [hT] at h2
-  exact absurd ((ENat.lt_add_one_iff hμ).mpr le_rfl) (not_lt.mpr h2)
 
 theorem term_order (v : AddValuation W ℕ∞) (π : W) (e t : ℕ) (ht : t ≤ e) (hπ : v π = (e : ℕ∞))
     (Fx Fy : MvPowerSeries (Fin 2) W) (i j k : ℕ) (d₁ d₂ : Fin 2 →₀ ℕ)

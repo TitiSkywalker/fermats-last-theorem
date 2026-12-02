@@ -74,23 +74,6 @@ theorem ext_of_comp_fst_eq {x y : SchemeHomOver t' (pullback.snd g (bR R))}
     (h : x.1 ≫ pullback.fst g (bR R) = y.1 ≫ pullback.fst g (bR R)) : x = y :=
   (pointEquiv g t' (t' ≫ bR R)).symm.injective (Subtype.ext h)
 
-theorem pointEquiv_symm_comp {S' : Scheme.{0}} (ψ : S' ⟶ S)
-    (u' : S' ⟶ Spec (CommRingCat.of R)) (hu' : ψ ≫ t' = u') (s' : S' ⟶ Spec (CommRingCat.of ℤ))
-    (x : SchemeHomOver t' (pullback.snd g (bR R))) :
-    ((pointEquiv g u' s').symm (GoodReductionJacobian.schemeHomOverComp ψ hu' x)).1 =
-      ψ ≫ ((pointEquiv g t' s).symm x).1 := by
-  simp only [pointEquiv_symm_apply_coe, GoodReductionJacobian.schemeHomOverComp_coe, Category.assoc]
-
-theorem pointEquiv_comp_coe {S' : Scheme.{0}} (ψ : S' ⟶ S)
-    (u' : S' ⟶ Spec (CommRingCat.of R)) (hu' : ψ ≫ t' = u')
-    (s' : S' ⟶ Spec (CommRingCat.of ℤ)) (hs' : ψ ≫ s = s') (X : SchemeHomOver s g) :
-    (pointEquiv g u' s' (GoodReductionJacobian.schemeHomOverComp ψ hs' X)).1 =
-      ψ ≫ (pointEquiv g t' s X).1 := by
-  apply pullback.hom_ext
-  · rw [pointEquiv_apply_coe_fst, Category.assoc, pointEquiv_apply_coe_fst,
-      GoodReductionJacobian.schemeHomOverComp_coe]
-  · rw [pointEquiv_apply_coe_snd, Category.assoc, pointEquiv_apply_coe_snd, hu']
-
 end H1
 
 section H2
@@ -106,59 +89,6 @@ variable {S : Scheme.{0}} (t' : S ⟶ Spec (CommRingCat.of R)) (s : S ⟶ Spec (
 
 include hlaw
 
-theorem pointEquiv_symm_mul (x y : SchemeHomOver t' (pullback.snd g (bR R))) :
-    (pointEquiv g t' s).symm (L'.mul t' x y) =
-      L.mul s ((pointEquiv g t' s).symm x) ((pointEquiv g t' s).symm y) := by
-  obtain rfl : t' ≫ bR R = s := comp_bR_eq t' s
-  exact Subtype.ext (hlaw t' x y _ _ rfl rfl)
-
-theorem pointEquiv_mul (X Y : SchemeHomOver s g) :
-    pointEquiv g t' s (L.mul s X Y) = L'.mul t' (pointEquiv g t' s X) (pointEquiv g t' s Y) := by
-  apply (pointEquiv g t' s).symm.injective
-  rw [Equiv.symm_apply_apply, pointEquiv_symm_mul g L L' hlaw, Equiv.symm_apply_apply,
-    Equiv.symm_apply_apply]
-
-theorem pointEquiv_symm_one :
-    (pointEquiv g t' s).symm (L'.one t') = L.one s := by
-  set e := (pointEquiv g t' s).symm (L'.one t') with he
-  have h : L.mul s e e = e := by
-    rw [he, ← pointEquiv_symm_mul g L L' hlaw, L'.one_mul]
-  calc e = L.mul s (L.one s) e := (L.one_mul s e).symm
-    _ = L.mul s (L.mul s (L.inv s e) e) e := by rw [L.inv_mul_cancel]
-    _ = L.mul s (L.inv s e) (L.mul s e e) := by rw [L.mul_assoc]
-    _ = L.mul s (L.inv s e) e := by rw [h]
-    _ = L.one s := L.inv_mul_cancel s e
-
-theorem pointEquiv_one : pointEquiv g t' s (L.one s) = L'.one t' := by
-  rw [← pointEquiv_symm_one g L L' hlaw t' s, Equiv.apply_symm_apply]
-
-theorem pointEquiv_symm_nsmul (n : ℕ) (x : SchemeHomOver t' (pullback.snd g (bR R))) :
-    (pointEquiv g t' s).symm (L'.nsmul t' n x) = L.nsmul s n ((pointEquiv g t' s).symm x) := by
-  induction n with
-  | zero => rw [L'.nsmul_zero, L.nsmul_zero, pointEquiv_symm_one g L L' hlaw]
-  | succ n ih => rw [L'.nsmul_succ, L.nsmul_succ, pointEquiv_symm_mul g L L' hlaw, ih]
-
-theorem pointEquiv_symm_mem_torsionSubset_iff (n : ℕ) (x : SchemeHomOver t' (pullback.snd g (bR R))) :
-    (pointEquiv g t' s).symm x ∈ L.torsionSubset s n ↔ x ∈ L'.torsionSubset t' n := by
-  rw [L.mem_torsionSubset, L'.mem_torsionSubset, L.isTorsionPoint_def, L'.isTorsionPoint_def,
-    ← pointEquiv_symm_nsmul g L L' hlaw, ← pointEquiv_symm_one g L L' hlaw t' s]
-  exact (pointEquiv g t' s).symm.injective.eq_iff
-
-theorem pointEquiv_mem_torsionSubset_iff (n : ℕ) (X : SchemeHomOver s g) :
-    pointEquiv g t' s X ∈ L'.torsionSubset t' n ↔ X ∈ L.torsionSubset s n := by
-  rw [← pointEquiv_symm_mem_torsionSubset_iff g L L' hlaw t' s n, Equiv.symm_apply_apply]
-
-theorem pointEquiv_symm_inv (x : SchemeHomOver t' (pullback.snd g (bR R))) :
-    (pointEquiv g t' s).symm (L'.inv t' x) = L.inv s ((pointEquiv g t' s).symm x) := by
-  set y := (pointEquiv g t' s).symm x
-  set z := (pointEquiv g t' s).symm (L'.inv t' x) with hz
-  have h : L.mul s z y = L.one s := by
-    rw [hz, ← pointEquiv_symm_mul g L L' hlaw, L'.inv_mul_cancel, pointEquiv_symm_one g L L' hlaw]
-  calc z = L.mul s z (L.one s) := (L.mul_one s z).symm
-    _ = L.mul s z (L.mul s y (L.inv s y)) := by rw [L.mul_inv_cancel]
-    _ = L.mul s (L.mul s z y) (L.inv s y) := by rw [L.mul_assoc]
-    _ = L.inv s y := by rw [h, L.one_mul]
-
 end H2
 
 section H3
@@ -169,21 +99,6 @@ variable {K : Type} [Field K] [Algebra R K] {P : Type}
   (hpts : ∀ x : P, (pts' x).1 ≫ pullback.fst _ _ = (pts x).1)
 
 include hpts
-
-theorem pointEquiv_symm_pts' (x : P) :
-    (pointEquiv g (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ K)))).symm (pts' x) = pts x :=
-  Subtype.ext (hpts x)
-
-theorem pointEquiv_pts (x : P) :
-    pointEquiv g (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ K))) (pts x) = pts' x := by
-  rw [← pointEquiv_symm_pts' g pts pts' hpts x, Equiv.apply_symm_apply]
-
-theorem pts'_symm_pointEquiv_pts (x : P) :
-    pts'.symm (pointEquiv g (Spec.map (CommRingCat.ofHom (algebraMap R K)))
-      (Spec.map (CommRingCat.ofHom (algebraMap ℤ K))) (pts x)) = x := by
-  rw [pointEquiv_pts g pts pts' hpts, Equiv.symm_apply_apply]
 
 end H3
 

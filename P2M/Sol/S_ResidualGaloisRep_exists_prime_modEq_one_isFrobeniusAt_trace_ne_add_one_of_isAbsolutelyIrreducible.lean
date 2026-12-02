@@ -308,8 +308,6 @@ def muFix (N : ℕ) : Subgroup Γ where
     conv_lhs => rw [← hσ ζ hζ]
     exact σ.symm_apply_apply ζ
 
-lemma mem_muFix_iff {N : ℕ} (σ : Γ) : σ ∈ muFix N ↔ ∀ ζ : Qb, ζ ^ N = 1 → σ ζ = ζ := Iff.rfl
-
 private lemma _root_.EisTrace.exists_isPrimitiveRoot (N : ℕ) [NeZero N] : ∃ ζ₀ : Qb, IsPrimitiveRoot ζ₀ N :=
   IsCyclotomicExtension.exists_isPrimitiveRoot (S := ({N} : Set ℕ)) Qb Qb
     (Set.mem_singleton N) (NeZero.ne N)
@@ -345,12 +343,6 @@ lemma muFix_normal (N : ℕ) (g h : Γ) (hh : h ∈ muFix N) : g * h * g⁻¹ �
   intro ζ hζ
   show (g * h * g⁻¹) ζ = ζ
   rw [AlgEquiv.mul_apply, AlgEquiv.mul_apply, hh _ (inv_apply_pow_N g hζ), apply_inv_apply]
-
-lemma mem_muFix_of_conj_mem (N : ℕ) (g τ : Γ) (h : g * τ * g⁻¹ ∈ muFix N) : τ ∈ muFix N := by
-  have := muFix_normal N g⁻¹ _ h
-  simp only [inv_inv] at this
-  have e : g⁻¹ * (g * τ * g⁻¹) * g = τ := by group
-  rwa [e] at this
 
 lemma commutator_mem_muFix (N : ℕ) [NeZero N] (g g' : Γ) :
     g * g' * g⁻¹ * g'⁻¹ ∈ muFix N := by

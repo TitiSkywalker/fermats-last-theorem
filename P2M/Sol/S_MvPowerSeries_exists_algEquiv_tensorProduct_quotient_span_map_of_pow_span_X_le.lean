@@ -275,11 +275,6 @@ noncomputable def beta (R : Type u) [CommRing R] (S : Type v) [CommRing S] [Alge
       S ⊗[R] (MvPolynomial σ R ⧸ MvPolynomial.idealOfVars σ R ^ N) :=
   Ideal.Quotient.liftₐ _ (beta0 R S σ N) (beta0_ker N)
 
-omit [Finite σ] in
-theorem beta_mk (N : ℕ) (a : MvPolynomial σ S) :
-    beta R S σ N (Ideal.Quotient.mk _ a) = beta0 R S σ N a :=
-  rfl
-
 noncomputable def tau (S : Type v) [CommRing S] (σ : Type w) [Finite σ] (N : ℕ) :
     MvPowerSeries σ S →ₐ[S] (MvPolynomial σ S ⧸ MvPolynomial.idealOfVars σ S ^ N) :=
   { (truncTotalAlgHom σ S N).toRingHom with
@@ -290,10 +285,6 @@ noncomputable def tau (S : Type v) [CommRing S] (σ : Type w) [Finite σ] (N : �
         MvPowerSeries.map_id, RingHom.id_apply] at h
       rw [MvPowerSeries.algebraMap_apply, Algebra.algebraMap_self, RingHom.id_apply, h]
       rfl }
-
-theorem tau_apply (N : ℕ) (q : MvPowerSeries σ S) :
-    tau S σ N q = Ideal.Quotient.mk _ (truncTotal N q) :=
-  rfl
 
 noncomputable def G0 (S : Type v) [CommRing S] [Algebra R S] (φ : ι → MvPowerSeries σ R) (N : ℕ)
     (hN : Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ Ideal.span (Set.range φ)) :
@@ -416,92 +407,6 @@ end Main
 section Bridges
 
 variable {σ : Type w} {R : Type u} [CommRing R]
-
-def lowVanishing (σ : Type w) (R : Type u) [CommRing R] (N : ℕ) : Ideal (MvPowerSeries σ R) where
-  carrier := {q | ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0}
-  add_mem' {a b} ha hb x hx := by rw [map_add, ha x hx, hb x hx, add_zero]
-  zero_mem' x _ := by rw [map_zero]
-  smul_mem' a q hq x hx := by
-    classical
-    rw [smul_eq_mul, coeff_mul]
-    refine Finset.sum_eq_zero fun ij hij => ?_
-    rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
-    have hj : ij.2 ≤ x := hij ▸ le_add_self
-    rw [hq ij.2 ((Finsupp.degree_mono hj).trans_lt hx), mul_zero]
-
-theorem mem_lowVanishing_iff (N : ℕ) (q : MvPowerSeries σ R) :
-    q ∈ lowVanishing σ R N ↔ ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0 :=
-  Iff.rfl
-
-theorem span_X_le_lowVanishing_one :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ≤ lowVanishing σ R 1 := by
-  rw [Ideal.span_le]
-  rintro _ ⟨i, rfl⟩ x hx
-  have hx0 : x = 0 := (Finsupp.degree_eq_zero_iff x).mp (Nat.lt_one_iff.mp hx)
-  subst hx0
-  exact coeff_zero_X i
-
-theorem lowVanishing_mul_le (a b : ℕ) :
-    lowVanishing σ R a * lowVanishing σ R b ≤ lowVanishing σ R (a + b) := by
-  classical
-  rw [Ideal.mul_le]
-  intro r hr s hs x hx
-  rw [coeff_mul]
-  refine Finset.sum_eq_zero fun ij hij => ?_
-  rw [Finset.HasAntidiagonal.mem_antidiagonal] at hij
-  by_cases hi : ij.1.degree < a
-  · rw [hr ij.1 hi, zero_mul]
-  · have hdeg : x.degree = ij.1.degree + ij.2.degree := by rw [← hij, map_add]
-    have hj : ij.2.degree < b := by omega
-    rw [hs ij.2 hj, mul_zero]
-
-theorem pow_span_X_le_lowVanishing (N : ℕ) :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ lowVanishing σ R N := by
-  induction N with
-  | zero =>
-    intro q _ x hx
-    exact absurd hx (Nat.not_lt_zero _)
-  | succ n ih =>
-    rw [pow_succ]
-    exact (Ideal.mul_mono ih span_X_le_lowVanishing_one).trans (lowVanishing_mul_le n 1)
-
-theorem pow_span_X_le_of_forall_monomial_mem [Finite σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hI : ∀ y : σ →₀ ℕ, y.degree = N → (monomial y (1 : R) : MvPowerSeries σ R) ∈ I) :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
-  mem_of_forall_coeff_eq_zero_of_forall_monomial_mem N I hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem pow_span_X_le_of_forall_coeff_eq_zero_imp_mem (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hI : ∀ q : MvPowerSeries σ R, (∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) → q ∈ I) :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I := fun q hq =>
-  hI q (pow_span_X_le_lowVanishing N hq)
-
-theorem mem_of_pow_span_X_le [Finite σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hN : Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ N ≤ I)
-    (q : MvPowerSeries σ R) (hq : ∀ x : σ →₀ ℕ, x.degree < N → coeff x q = 0) : q ∈ I :=
-  hN (mem_pow_span_X_of_forall_coeff_eq_zero N q hq)
-
-theorem pow_span_X_le_of_forall_X_pow_mem [Fintype σ] (N : ℕ) (I : Ideal (MvPowerSeries σ R))
-    (hI : ∀ i : σ, (X i : MvPowerSeries σ R) ^ N ∈ I) :
-    Ideal.span (Set.range (X : σ → MvPowerSeries σ R)) ^ (Fintype.card σ * (N - 1) + 1) ≤ I := by
-  classical
-  refine pow_span_X_le_of_forall_monomial_mem _ I fun y hy => ?_
-
-  obtain ⟨i, hi⟩ : ∃ i, N ≤ y i := by
-    by_contra hcon
-    push Not at hcon
-    have hle : y.degree ≤ Fintype.card σ * (N - 1) := by
-      rw [Finsupp.degree_eq_sum]
-      calc ∑ i, y i ≤ ∑ _i : σ, (N - 1) := Finset.sum_le_sum fun i _ => by have := hcon i; omega
-        _ = Fintype.card σ * (N - 1) := by rw [Finset.sum_const, smul_eq_mul, Finset.card_univ]
-    omega
-  have hsplit : y = Finsupp.single i N + (y - Finsupp.single i N) := by
-    rw [add_tsub_cancel_of_le]
-    intro j
-    by_cases hij : i = j
-    · subst hij; rwa [Finsupp.single_eq_same]
-    · rw [Finsupp.single_apply, if_neg hij]; exact Nat.zero_le _
-  rw [hsplit, ← one_mul (1 : R), ← monomial_mul_monomial, ← X_pow_eq]
-  exact Ideal.mul_mem_right _ _ (hI i)
 
 end Bridges
 

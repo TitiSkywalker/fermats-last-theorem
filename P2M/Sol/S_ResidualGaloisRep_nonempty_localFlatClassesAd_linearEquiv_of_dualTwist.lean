@@ -240,8 +240,6 @@ namespace AdDualCore
 section Core
 variable {k : Type} [Field k] [Finite k] (p : ℕ) [Fact p.Prime] [CharP k p]
 
-def ofAut (τ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) : primeLocalGaloisGroup (pPrime p) := τ
-
 noncomputable def twist {H : Type} [CommRing H] [HopfAlgebra ℤ_[p] H]
     (σ : primeLocalGaloisGroup (pPrime p)) (f : WithConv (H →ₐ[ℤ_[p]] PadicAlgCl p)) :
     WithConv (H →ₐ[ℤ_[p]] PadicAlgCl p) :=
@@ -439,10 +437,6 @@ theorem χk_mul_inv (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) 
     χk (k := k) p g * χk p g⁻¹ = 1 := by
   rw [← χk_mul, mul_inv_cancel, χk_one]
 
-theorem χk_inv_mul (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    χk (k := k) p g⁻¹ * χk p g = 1 := by
-  rw [← χk_mul, inv_mul_cancel, χk_one]
-
 end Chi
 p2m_reactivate "P2MW.S_ResidualGaloisRep_nonempty_localFlatClassesAd_linearEquiv_of_dualTwist.AdDualCore"
 
@@ -610,12 +604,6 @@ theorem isDualTwist_η₂ (hθ : IsDualTwist p ρ₁ ρ₂ θ) : IsDualTwist p �
   rw [η₂_apply, LinearMap.smul_apply, LinearMap.comp_apply, η₂_apply, hθ g⁻¹ w, inv_inv,
     LinearMap.smul_apply, LinearMap.comp_apply, smul_eq_mul, smul_eq_mul, ← mul_assoc,
     χk_mul_inv, one_mul]
-
-theorem Tcoc_η₂_Tcoc (hθ : IsDualTwist p ρ₁ ρ₂ θ) (c : cocycles₁ (AdL p ρ₁)) :
-    Tcoc (isDualTwist_η₂ hθ) (Tcoc hθ c) = c := by
-  apply cocycles₁_ext
-  intro g
-  exact Tlin_η₂_Tlin θ (c.val g)
 
 theorem Tcoc_Tcoc_η₂ (hθ : IsDualTwist p ρ₁ ρ₂ θ) (c' : cocycles₁ (AdL p ρ₂)) :
     Tcoc hθ (Tcoc (isDualTwist_η₂ hθ) c') = c' := by

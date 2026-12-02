@@ -141,10 +141,6 @@ theorem F_add (u u' : Multiset ℝ) : F (u + u') = F u * F u' := by
   rw [F, Multiset.map_add, Multiset.prod_add]
   rfl
 
-theorem F_replicate (r : ℕ) (h : ℝ) :
-    F (Multiset.replicate r h) = (1 - AddMonoidAlgebra.single h 1) ^ r := by
-  rw [F, Multiset.map_replicate, Multiset.prod_replicate]
-
 theorem one_apply_of_ne {v : ℝ} (hv : v ≠ 0) : (1 : AddMonoidAlgebra ℂ ℝ) v = 0 := by
   rw [AddMonoidAlgebra.one_def, AddMonoidAlgebra.coeff_single, Finsupp.single_apply,
     if_neg (Ne.symm hv)]
@@ -169,12 +165,6 @@ theorem sigma_nonpos (u : Multiset ℝ) : sigma u ≤ 0 := by
   refine Multiset.sum_induction (fun x : ℝ => x ≤ 0) _ (fun a b ha hb => by linarith) le_rfl
     fun w hw => ?_
   exact (Multiset.mem_filter.mp hw).2.le
-
-theorem sigma_replicate {r : ℕ} {h : ℝ} (hh : 0 < h) : sigma (Multiset.replicate r h) = 0 := by
-  rw [sigma, Multiset.filter_eq_nil.mpr, Multiset.sum_zero]
-  intro w hw
-  rw [Multiset.eq_of_mem_replicate hw]
-  exact not_lt.mpr hh.le
 
 theorem sigma_neg_of_mem {u : Multiset ℝ} {w : ℝ} (hw : w ∈ u) (hw0 : w < 0) : sigma u < 0 := by
   have hmem : w ∈ u.filter fun w => w < 0 := Multiset.mem_filter.mpr ⟨hw, hw0⟩
@@ -524,20 +514,6 @@ theorem filter_ne_zero_eq (s t : Multiset ℂ) (c : ℝ) (hc : 1 < c) (ht : ∀ 
   have key := units_eq_of_forall_prod_eq hc (toUnits s) (toUnits t) htu fun n hn => by
     rw [prod_map_toUnits s n hn, prod_map_toUnits t n hn, h n hn]
   rw [← map_val_toUnits, key, map_val_toUnits, ht0]
-
-theorem poly_eq (P Q : Polynomial ℂ) (hP : P.Monic) (hQ : Q.Monic) (hP0 : P.eval 0 ≠ 0)
-    (c : ℝ) (hc : 1 < c) (hQr : ∀ z ∈ Q.roots, ‖z‖ = c)
-    (h : ∀ n : ℕ, 0 < n →
-      (P.roots.map fun z => 1 - z ^ n).prod = (Q.roots.map fun z => 1 - z ^ n).prod) :
-    P = Q := by
-  have hroots := filter_ne_zero_eq P.roots Q.roots c hc hQr h
-  have hP' : P.roots.filter (fun z => z ≠ 0) = P.roots := by
-    refine Multiset.filter_eq_self.mpr fun z hz hz0 => ?_
-    subst hz0
-    exact hP0 ((Polynomial.mem_roots hP.ne_zero).mp hz).eq_zero
-  rw [hP'] at hroots
-  rw [(IsAlgClosed.splits P).eq_prod_roots_of_monic hP,
-    (IsAlgClosed.splits Q).eq_prod_roots_of_monic hQ, hroots]
 
 end P2mRigid
 

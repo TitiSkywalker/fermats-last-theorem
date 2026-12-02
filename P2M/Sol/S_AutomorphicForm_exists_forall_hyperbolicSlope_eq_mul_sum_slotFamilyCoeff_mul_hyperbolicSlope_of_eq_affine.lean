@@ -93,33 +93,6 @@ attribute [local instance] NumberField.AdelicHaar.glBorel AutomorphicForm.centra
 open LanglandsTunnell.CubicInduction (diagUnits2)
 
 namespace H5ASMw47
-theorem affine_combine {ι κ : Type*} (s : Finset ι) (t : Finset κ) (R AL BL c₀ : ℂ) (coeff : κ → ℂ)
-    (AK BK : ι → κ → ℂ) :
-    (R * AL + BL) - c₀ * ∑ i ∈ s, ∑ j ∈ t, coeff j * (R * AK i j + BK i j) =
-      R * (AL - c₀ * ∑ i ∈ s, ∑ j ∈ t, coeff j * AK i j) + (BL - c₀ * ∑ i ∈ s, ∑ j ∈ t, coeff j * BK i j) := by
-  have e1 : ∑ i ∈ s, ∑ j ∈ t, coeff j * (R * AK i j + BK i j) =
-      R * (∑ i ∈ s, ∑ j ∈ t, coeff j * AK i j) + ∑ i ∈ s, ∑ j ∈ t, coeff j * BK i j := by
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.mul_sum, ← Finset.sum_add_distrib]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    ring
-  rw [e1]
-  ring
-
-theorem affine_unique {A B A' B' : ℂ} {R₀ : ℝ}
-    (h : ∀ R : ℝ, R₀ ≤ R → (R : ℂ) * A + B = (R : ℂ) * A' + B') : A = A' ∧ B = B' := by
-  have h0 := h R₀ le_rfl
-  have h1 := h (R₀ + 1) (by linarith)
-  have hA : A = A' := by
-    have : ((R₀ + 1 : ℝ) : ℂ) * A + B - ((R₀ : ℂ) * A + B) = ((R₀ + 1 : ℝ) : ℂ) * A' + B' - ((R₀ : ℂ) * A' + B') := by
-      rw [h1, h0]
-    push_cast at this
-    linear_combination this
-  refine ⟨hA, ?_⟩
-  rw [hA] at h0
-  linear_combination h0
-
 section Delta
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
@@ -280,82 +253,10 @@ theorem isHaarMeasure_archHaarL (K L : Type) [Field K] [NumberField K] [Field L]
 end H5ASMw47
 
 namespace H5ASMw47
-open scoped Pointwise in
-
-theorem absNorm_pointwise_smul_algEquiv (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (σ : L ≃ₐ[K] L) (I : Ideal (𝓞 L)) : Ideal.absNorm (σ • I) = Ideal.absNorm I := by
-  classical
-  have h : σ • I = I.map (MulSemiringAction.toRingHom (L ≃ₐ[K] L) (𝓞 L) σ) := rfl
-  rw [h, Ideal.absNorm_apply, Ideal.absNorm_apply, Submodule.cardQuot_apply, Submodule.cardQuot_apply]
-  refine Nat.card_congr ?_
-  refine (Ideal.quotientEquiv I _ (MulSemiringAction.toRingEquiv (L ≃ₐ[K] L) (𝓞 L) σ) rfl).symm.toEquiv
 end H5ASMw47
 
 namespace H5ASMw47
 
-noncomputable def windingDatumZero_w47 (r d c : ℕ) (hd : d ≠ 0) : AutomorphicForm.WindingDatum r d c where
-  Λ := ⊥
-  hΛ := Subsingleton.discreteTopology
-  s := 0
-  ω := fun _ => 1
-  hω := by
-    intro h
-    obtain ⟨i⟩ : Nonempty (Fin d) := Fin.pos_iff_nonempty.mp (Nat.pos_of_ne_zero hd)
-    exact one_ne_zero (congr_fun h i)
-  hpf := by
-    intro x hx
-    rw [AddSubgroup.mem_bot] at hx
-    subst hx
-    simp
-  χ := 0
-  sub := fun _ => ⊥
-  hsub := fun _ => le_rfl
-  Ψ := fun _ _ => 0
-  hΨc := fun _ => continuous_const
-  hΨi := fun _ => integrable_zero _ _ _
-  C := fun _ => 0
-  hΨd := fun _ _ => by simp
-  hΨhatd := fun _ _ => by simp
-  m := fun _ _ => 0
-  θ₀ := fun _ _ => 0
-  x₀ := fun _ _ => 0
-  n₀ := fun _ _ => 0
-  lam := fun _ => 0
-  hsum := by simpa using summable_zero
-
-theorem coeff_windingDatumZero_w47 (r d c : ℕ) (hd : d ≠ 0) (n : Fin d → ℤ) :
-    (windingDatumZero_w47 r d c hd).coeff n = 0 := by
-  unfold AutomorphicForm.WindingDatum.coeff
-  simp [windingDatumZero_w47]
-
-theorem map_satakePow_w47 {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) :
-    ∀ (n : ℕ) (s e : R), φ (AutomorphicForm.satakePow n s e) = AutomorphicForm.satakePow n (φ s) (φ e)
-  | 0, s, e => by rw [AutomorphicForm.satakePow_zero, AutomorphicForm.satakePow_zero]; exact map_ofNat φ 2
-  | 1, s, e => by simp [AutomorphicForm.satakePow]
-  | n + 2, s, e => by
-    rw [AutomorphicForm.satakePow_add_two, AutomorphicForm.satakePow_add_two, map_sub, map_mul, map_mul,
-      map_satakePow_w47 φ (n + 1), map_satakePow_w47 φ n]
-
-theorem satakePow_two_one_w47 : ∀ n : ℕ, AutomorphicForm.satakePow n (2 : ℂ) 1 = 2
-  | 0 => rfl
-  | 1 => rfl
-  | n + 2 => by
-    rw [AutomorphicForm.satakePow_add_two, satakePow_two_one_w47 (n + 1), satakePow_two_one_w47 n]
-    norm_num
-
-theorem univWord_ne_zero_w47 (n k j : ℕ) : AutomorphicForm.SatakeCombination.univWord n k j ≠ 0 := by
-  intro h
-  have h2 := congrArg (MvPolynomial.eval (![2, 1] : Fin 2 → ℂ)) h
-  rw [AutomorphicForm.SatakeCombination.univWord, map_mul, map_pow, map_pow, map_pow, map_satakePow_w47,
-    MvPolynomial.eval_X, MvPolynomial.eval_X, map_zero] at h2
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, satakePow_two_one_w47, one_pow, mul_one] at h2
-  exact absurd h2 (pow_ne_zero _ two_ne_zero)
-
-theorem slotIndex_nonempty_w47 (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (ws : ∀ v : HeightOneSpectrum (𝓞 K), v.Extension (𝓞 L)) (k j : HeightOneSpectrum (𝓞 K) → ℕ)
-    [DecidableEq (HeightOneSpectrum (𝓞 K))] (T : Finset (HeightOneSpectrum (𝓞 K))) :
-    (AutomorphicForm.SatakeCombination.slotIndex K L ws k j T).Nonempty :=
-  Finset.pi_nonempty.mpr fun v _ => MvPolynomial.support_nonempty.mpr (univWord_ne_zero_w47 _ _ _)
 end H5ASMw47
 
 namespace H5ASMw47
@@ -525,78 +426,6 @@ theorem det_diag_ne_w47 {L : Type} [Field L] (t : GL (Fin 2) L) (h10 : (t : Matr
 end H5ASMw47
 
 namespace H5ASMw47
-open LanglandsTunnell.CubicInduction (diagUnits2) in
-
-theorem exists_DeltaKfin_w47 {M : Type*} (K : Type) [Field K] [NumberField K]
-    (slot : Finset M) (fam : M → GL (Fin 2) (AdeleRing (𝓞 K) K) → ℂ)
-    (hfamc : ∀ m ∈ slot, Continuous (fam m) ∧ HasCompactSupport (fam m)) :
-    ∃ ΔKfin : Finset (GL (Fin 2) K),
-      (∀ γ ∈ ΔKfin, (γ : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 ∧ (γ : Matrix (Fin 2) (Fin 2) K) 0 1 = 0 ∧
-        (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 ≠ 1) ∧
-      (∀ γ ∈ ΔKfin, ∀ γ' ∈ ΔKfin,
-        (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 =
-          (γ' : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ' : Matrix (Fin 2) (Fin 2) K) 1 1 → γ = γ') ∧
-      (∀ m ∈ slot, ∀ u : Kˣ, (u : K) ≠ 1 →
-        (∀ γ ∈ ΔKfin, (γ : Matrix (Fin 2) (Fin 2) K) 0 0 / (γ : Matrix (Fin 2) (Fin 2) K) 1 1 ≠ (u : K)) →
-          ∀ (z : (AdeleRing (𝓞 K) K)ˣ) (x : GL (Fin 2) (AdeleRing (𝓞 K) K)),
-            fam m (x⁻¹ * (AutomorphicForm.centralScalar (𝓞 K) K z *
-              diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1) * x) = 0) ∧
-      (∀ γ ∈ ΔKfin, ∃ u : Kˣ, (u : K) ≠ 1 ∧ γ = diagUnits2 u 1 ∧ diagUnits2 u⁻¹ 1 ∈ ΔKfin) := by
-  classical
-  have hU : ∀ m, ∃ U : Finset Kˣ, m ∈ slot → ∀ u : Kˣ, (u : K) ≠ 1 → u ∉ U →
-      ∀ (z : (AdeleRing (𝓞 K) K)ˣ) (x : GL (Fin 2) (AdeleRing (𝓞 K) K)),
-        fam m (x⁻¹ * (AutomorphicForm.centralScalar (𝓞 K) K z *
-          diagUnits2 (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) u) 1) * x) = 0 := by
-    intro m
-    by_cases hm : m ∈ slot
-    · obtain ⟨U, hU⟩ := AutomorphicForm.exists_finset_forall_apply_conj_centralScalar_mul_diagUnits2_eq_zero_of_hasCompactSupport
-        K (fam m) (hfamc m hm).1 (hfamc m hm).2
-      exact ⟨U, fun _ => hU⟩
-    · exact ⟨∅, fun h => absurd h hm⟩
-  choose Um hUm using hU
-  let U : Finset Kˣ := (slot.biUnion Um).filter (fun u => (u : K) ≠ 1)
-  let U' : Finset Kˣ := U ∪ U.image (fun u => u⁻¹)
-  have hU'ne : ∀ u ∈ U', (u : K) ≠ 1 := by
-    intro u hu
-    rcases Finset.mem_union.mp hu with h | h
-    · exact (Finset.mem_filter.mp h).2
-    · obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp h
-      have hw1 : (w : K) ≠ 1 := (Finset.mem_filter.mp hw).2
-      intro h1
-      apply hw1
-      rw [Units.val_eq_one] at h1 ⊢
-      exact inv_eq_one.mp h1
-  have hU'inv : ∀ u ∈ U', u⁻¹ ∈ U' := by
-    intro u hu
-    rcases Finset.mem_union.mp hu with h | h
-    · exact Finset.mem_union.mpr (Or.inr (Finset.mem_image.mpr ⟨u, h, rfl⟩))
-    · obtain ⟨w, hw, rfl⟩ := Finset.mem_image.mp h
-      rw [inv_inv]
-      exact Finset.mem_union.mpr (Or.inl hw)
-  have hrat : ∀ u : Kˣ, ((diagUnits2 u 1 : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 0 0 /
-      ((diagUnits2 u 1 : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 1 = (u : K) := by
-    intro u
-    simp [diagUnits2]
-  refine ⟨U'.image (fun u => diagUnits2 u 1), ?_, ?_, ?_, ?_⟩
-  · intro γ hγ
-    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hγ
-    refine ⟨by simp [diagUnits2], by simp [diagUnits2], ?_⟩
-    rw [hrat]
-    exact hU'ne u hu
-  · intro γ hγ γ' hγ' h
-    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hγ
-    obtain ⟨u', hu', rfl⟩ := Finset.mem_image.mp hγ'
-    rw [hrat, hrat] at h
-    rw [Units.ext h]
-  · intro m hm u hu1 hmiss z x
-    apply hUm m hm u hu1
-    intro huU
-    have hu' : u ∈ U' :=
-      Finset.mem_union.mpr (Or.inl (Finset.mem_filter.mpr ⟨Finset.mem_biUnion.mpr ⟨m, hm, huU⟩, hu1⟩))
-    exact hmiss (diagUnits2 u 1) (Finset.mem_image.mpr ⟨u, hu', rfl⟩) (hrat u)
-  · intro γ hγ
-    obtain ⟨u, hu, rfl⟩ := Finset.mem_image.mp hγ
-    exact ⟨u, hU'ne u hu, rfl, Finset.mem_image.mpr ⟨u⁻¹, hU'inv u hu, rfl⟩⟩
 end H5ASMw47
 
 set_option maxHeartbeats 1600000 in

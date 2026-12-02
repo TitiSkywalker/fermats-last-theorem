@@ -127,19 +127,6 @@ theorem relabel_eq_of_eq_one {A : Type u} [CommRing A] {T : Type u} [CommRing T]
   simp only at hP hQ
   rw [hP, hQ, zlinComb_one_one, zlinComb_one_one]
 
-theorem eq_of_eq_one {A : Type u} [CommRing A] {T : Type u} [CommRing T] [Algebra A T]
-    (𝒢 : GroupLaws A) (x x' : RawDrinfeldPair T) (hΔ : IsUnit x.curve.Δ) (hΔ' : IsUnit x'.curve.Δ)
-    (hc : x'.curve = x.curve)
-    (hP : x.P = (𝒢 T x.curve hΔ).one (𝟙 _)) (hQ : x.Q = (𝒢 T x.curve hΔ).one (𝟙 _))
-    (hP' : x'.P = (𝒢 T x'.curve hΔ').one (𝟙 _)) (hQ' : x'.Q = (𝒢 T x'.curve hΔ').one (𝟙 _)) :
-    x' = x := by
-  obtain ⟨c, P, Q⟩ := x
-  obtain ⟨c', P', Q'⟩ := x'
-  simp only at hc
-  subst hc
-  simp only at hP hQ hP' hQ'
-  rw [hP, hQ, hP', hQ']
-
 theorem isGamma1Point_variableChange {A : Type u} [CommRing A] {W : WeierstrassCurve A} {ℓ : ℕ}
     {D : ModularCurve.LevelPData A} (h : ModularCurve.IsGamma1Point W ℓ D) (C : WeierstrassCurve.VariableChange A) :
     ModularCurve.IsGamma1Point (C • W) ℓ (D.variableChange C) where
@@ -164,9 +151,6 @@ theorem inv_apply_11 (A : SL(2, ℤ)) : (A⁻¹) 1 1 = A 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; rfl
 
 theorem inv_apply_00 (A : SL(2, ℤ)) : (A⁻¹) 0 0 = A 1 1 := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; rfl
-
-theorem inv_apply_10 (A : SL(2, ℤ)) : (A⁻¹) 1 0 = -A 1 0 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; rfl
 
 theorem lowerLeft_mod {M' ℓ : ℕ} (hℓ : ℓ ∣ M') {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 M') :

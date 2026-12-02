@@ -28,22 +28,6 @@ theorem mem_maximalIdeal_pow_iff_le_addVal (y : B) (n : ℕ) :
     ← IsDiscreteValuationRing.addVal_le_iff_dvd, IsDiscreteValuationRing.addVal_pow,
     IsDiscreteValuationRing.addVal_uniformizer hϖ, nsmul_one]
 
-theorem span_singleton_eq_maximalIdeal_pow_of_addVal_eq {y : B} {n : ℕ}
-    (h : IsDiscreteValuationRing.addVal B y = n) : Ideal.span {y} = IsLocalRing.maximalIdeal B ^ n := by
-  obtain ⟨ϖ, hϖ⟩ := IsDiscreteValuationRing.exists_irreducible B
-  have hy0 : y ≠ 0 := by
-    intro h0
-    rw [h0, IsDiscreteValuationRing.addVal_zero] at h
-    exact ENat.top_ne_coe _ h
-  obtain ⟨k, u, rfl⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hy0 hϖ
-  have hk : k = n := by
-    rw [IsDiscreteValuationRing.addVal_mul, IsDiscreteValuationRing.addVal_pow,
-      IsDiscreteValuationRing.addVal_uniformizer hϖ, nsmul_one,
-      IsDiscreteValuationRing.addVal_eq_zero_of_unit, zero_add] at h
-    exact_mod_cast h
-  subst hk
-  rw [Ideal.span_singleton_mul_left_unit u.isUnit, hϖ.maximalIdeal_eq, Ideal.span_singleton_pow]
-
 end dvr
 
 end IsDiscreteValuationRing.TraceValSol
@@ -82,21 +66,6 @@ theorem addVal_prod {ι : Type*} (s : Finset ι) (f : ι → B) :
   | empty => rw [Finset.prod_empty, Finset.sum_empty, AddValuation.map_one]
   | insert a s ha ih => rw [Finset.prod_insert ha, Finset.sum_insert ha, IsDiscreteValuationRing.addVal_mul, ih]
 
-theorem mem_maximalIdeal_pow_of_finprod_smul_mem [Finite G] (x : B) (k : ℕ)
-    (h : ∏ᶠ σ : G, σ • x ∈ IsLocalRing.maximalIdeal B ^ (Nat.card G * k)) : x ∈ IsLocalRing.maximalIdeal B ^ k := by
-  classical
-  haveI : Fintype G := Fintype.ofFinite G
-  have hcard : 0 < Nat.card G := Nat.card_pos
-  rw [IsDiscreteValuationRing.TraceValSol.mem_maximalIdeal_pow_iff_le_addVal] at h ⊢
-  rw [finprod_eq_prod_of_fintype, addVal_prod, Finset.sum_congr rfl (fun σ _ => addVal_smul σ x), Finset.sum_const,
-    Finset.card_univ, ← Nat.card_eq_fintype_card] at h
-  by_cases htop : addVal B x = ⊤
-  · rw [htop]; exact le_top
-  · obtain ⟨a, ha⟩ := ENat.ne_top_iff_exists.mp htop
-    rw [← ha] at h ⊢
-    rw [nsmul_eq_mul, ← Nat.cast_mul, Nat.cast_le] at h
-    exact Nat.cast_le.mpr (Nat.le_of_mul_le_mul_left h hcard)
-
 theorem succ_le_div_of_lt {ℓ t m : ℕ} (hℓ : 2 ≤ ℓ) (hm : m < t) :
     m + 1 ≤ (m + (t + 1) * (ℓ - 1)) / ℓ := by
   obtain ⟨k, rfl⟩ : ∃ k, ℓ = k + 1 := ⟨ℓ - 1, by omega⟩
@@ -109,55 +78,6 @@ theorem succ_le_div_of_lt {ℓ t m : ℕ} (hℓ : 2 ≤ ℓ) (hm : m < t) :
 end IsDiscreteValuationRing.XCNormGrInj
 
 namespace IsDiscreteValuationRing p2m_export "IsDiscreteValuationRing" "mk maximalIdeal addVal_eq_zero_of_unit addVal addVal_le_iff_dvd eq_unit_mul_pow_irreducible exists_irreducible addVal_pow addVal_uniformizer addVal_zero addVal_mul addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints finsum_smul_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot exists_sub_one_mem_and_finprod_smul_sub_mem_of_jump_lt_of_prime_card" end IsDiscreteValuationRing
-p2m_open_scoped "IsDiscreteValuationRing" in
-open IsDiscreteValuationRing.XCNormGrInj in
-
-theorem IsDiscreteValuationRing.sub_one_mem_maximalIdeal_pow_succ_of_finprod_smul_sub_one_mem_of_lt_of_prime_card
-    {B : Type*} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
-    {G : Type*} [Group G] [Finite G] [MulSemiringAction G B] [FaithfulSMul G B]
-    [(IsLocalRing.maximalIdeal B).LiesOver (IsLocalRing.maximalIdeal (FixedPoints.subring B G))]
-    [Algebra.IsSeparable
-      (FixedPoints.subring B G ⧸ IsLocalRing.maximalIdeal (FixedPoints.subring B G))
-      (B ⧸ IsLocalRing.maximalIdeal B)]
-    (hℓ : (Nat.card G).Prime) (t : ℕ)
-    (ht : IsLocalRing.lowerRamificationGroup B G t = ⊤) (ht' : IsLocalRing.lowerRamificationGroup B G (t + 1) = ⊥)
-    (m : ℕ) (hm : m < t) (b : B)
-    (hb : b - 1 ∈ IsLocalRing.maximalIdeal B ^ m)
-    (hN : (∏ᶠ σ : G, σ • b) - 1 ∈ IsLocalRing.maximalIdeal B ^ (Nat.card G * (m + 1))) :
-    b - 1 ∈ IsLocalRing.maximalIdeal B ^ (m + 1) := by
-  classical
-  haveI : Fintype G := Fintype.ofFinite G
-  have hℓ2 : 2 ≤ Nat.card G := hℓ.two_le
-  set γ := b - 1 with hγdef
-  obtain ⟨δ, hδ, hexp⟩ := prod_one_add_smul_eq_one_add_finsum_add_finprod_add_finsum_smul_of_prime_card hℓ γ
-  have hb1 : (∏ᶠ σ : G, σ • b) = ∏ᶠ σ : G, (1 + σ • γ) :=
-    finprod_congr fun σ => by rw [show b = 1 + γ by rw [hγdef]; ring, smul_add, smul_one]
-  rw [hb1, hexp, show (1 : B) + ∑ᶠ σ : G, σ • γ + ∏ᶠ σ : G, σ • γ + ∑ᶠ σ : G, σ • δ - 1 =
-      ∑ᶠ σ : G, σ • γ + ∏ᶠ σ : G, σ • γ + ∑ᶠ σ : G, σ • δ by ring] at hN
-
-  have hσγ : ∀ σ : G, σ • γ ∈ IsLocalRing.maximalIdeal B ^ m := fun σ => (smul_mem_maximalIdeal_pow_iff σ γ m).mpr hb
-  have hδm : δ ∈ IsLocalRing.maximalIdeal B ^ (2 * m) := by
-    refine (Ideal.span_le.mpr ?_) hδ
-    rintro x ⟨σ₁, σ₂, -, rfl⟩
-    rw [two_mul, pow_add]
-    exact Ideal.mul_mem_mul (hσγ σ₁) (hσγ σ₂)
-
-  have hk1 : m + 1 ≤ (m + (t + 1) * (Nat.card G - 1)) / Nat.card G := succ_le_div_of_lt hℓ2 hm
-  have hTrγ : ∑ᶠ σ : G, σ • γ ∈ IsLocalRing.maximalIdeal B ^ (Nat.card G * (m + 1)) :=
-    Ideal.pow_le_pow_right (Nat.mul_le_mul_left _ hk1)
-      (IsDiscreteValuationRing.finsum_smul_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot t ht ht' m γ hb)
-  have hTrδ : ∑ᶠ σ : G, σ • δ ∈ IsLocalRing.maximalIdeal B ^ (Nat.card G * (m + 1)) := by
-    refine Ideal.pow_le_pow_right (Nat.mul_le_mul_left _ (hk1.trans ?_))
-      (IsDiscreteValuationRing.finsum_smul_mem_maximalIdeal_pow_of_lowerRamificationGroup_eq_top_of_eq_bot t ht ht' (2 * m) δ hδm)
-    exact Nat.div_le_div_right (by omega)
-
-  have hNγ : ∏ᶠ σ : G, σ • γ ∈ IsLocalRing.maximalIdeal B ^ (Nat.card G * (m + 1)) := by
-    have h := Submodule.sub_mem _ (Submodule.sub_mem _ hN hTrγ) hTrδ
-    rwa [show ∑ᶠ σ : G, σ • γ + ∏ᶠ σ : G, σ • γ + ∑ᶠ σ : G, σ • δ - ∑ᶠ σ : G, σ • γ - ∑ᶠ σ : G, σ • δ =
-      ∏ᶠ σ : G, σ • γ by ring] at h
-
-  exact mem_maximalIdeal_pow_of_finprod_smul_mem γ (m + 1) hNγ
-
 end GRINJ
 
 namespace IsDiscreteValuationRing
@@ -257,30 +177,6 @@ theorem mem_maximalIdeal_pow_card_of_forall_smul_eq {t : ℕ} (ht : IsLocalRing.
   apply h
   rw [FixedPoints.mem_maximalIdeal_subring_iff]
   exact hx
-
-theorem mem_maximalIdeal_pow_card_mul_succ_of_forall_smul_eq {t : ℕ} (ht : IsLocalRing.lowerRamificationGroup B G t = ⊤)
-    {x : B} (hxG : ∀ σ : G, σ • x = x) (y : ℕ) (hx : x ∈ IsLocalRing.maximalIdeal B ^ (Nat.card G * y + 1)) :
-    x ∈ IsLocalRing.maximalIdeal B ^ (Nat.card G * (y + 1)) := by
-  haveI : IsDiscreteValuationRing (FixedPoints.subring B G) := FixedPoints.isDiscreteValuationRing_subring
-  have hxA : x ∈ FixedPoints.subring B G := hxG
-  have h0 := lowerRamificationGroup_zero_eq_top ht
-
-  have hcard : 0 < Nat.card G := Nat.card_pos
-  have hcard0 : IsLocalRing.lowerRamificationCard B G 0 = Nat.card G := by
-    rw [IsLocalRing.lowerRamificationCard, h0, Subgroup.card_top]
-  rw [IsDiscreteValuationRing.TraceValSol.mem_maximalIdeal_pow_iff_le_addVal] at hx ⊢
-  rw [show x = ((⟨x, hxA⟩ : FixedPoints.subring B G) : B) from rfl,
-    IsDiscreteValuationRing.addVal_coe_eq_lowerRamificationCard_zero_mul_addVal_fixedPoints, hcard0] at hx ⊢
-  by_cases htop : addVal (FixedPoints.subring B G) ⟨x, hxA⟩ = ⊤
-  · rw [htop, ENat.mul_top (Nat.cast_ne_zero.mpr hcard.ne')]; exact le_top
-  · obtain ⟨a, ha⟩ := ENat.ne_top_iff_exists.mp htop
-    rw [← ha, ← Nat.cast_mul, Nat.cast_le] at hx ⊢
-    have : y < a := by
-      by_contra hle
-      push Not at hle
-      have := Nat.mul_le_mul_left (Nat.card G) hle
-      omega
-    exact Nat.mul_le_mul_left _ this
 
 theorem natCast_card_mem_maximalIdeal (hℓ : (Nat.card G).Prime) {t : ℕ} (ht1 : 1 ≤ t)
     (ht : IsLocalRing.lowerRamificationGroup B G t = ⊤) :

@@ -49,10 +49,6 @@ theorem canonicalAlg_compat (W : V.Opens) :
     (Γ(V, W₂) : Type u) →ₗ[R] (Γ(V, W₁) : Type u) :=
   (OModulePresheaf.unit π).res h
 
-theorem resLinearMap_apply {W₁ W₂ : V.Opens} (h : W₁ ≤ W₂) (s) :
-    letI := moduleΓ π W₁; letI := moduleΓ π W₂
-    resLinearMap π h s = (V.presheaf.map (homOfLE h).op).hom s := rfl
-
 end File8
 
 section Setup
@@ -1184,11 +1180,6 @@ theorem chainEquiv_apply (i : ℕ)
         (quotSecEquiv ι
           (ProjSpaceCech.Idx.img n (idxEquiv ι i s'))
           (altImg_nonempty _) (f (idxEquiv ι i s'))) := rfl
-
-theorem idxEquiv_altFace (i : ℕ)
-    (s' : (ProjSpace.stdCoverPullback ι).Idx (i + 1)) (j : Fin (i + 2)) :
-    idxEquiv ι i ((ProjSpace.stdCoverPullback ι).face s' j)
-      = ProjSpaceCech.Idx.face n (idxEquiv ι (i + 1) s') j := rfl
 
 theorem chainEquiv_comm (i : ℕ) :
     (chainEquiv ι (i + 1)).toLinearMap

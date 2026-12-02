@@ -292,10 +292,6 @@ theorem iterHom_apply {A : Type*} [AddZeroClass A] (f : A →+ A) (k : ℕ) (x :
     show iterHom f k (f x) = _
     exact ih (f x)
 
-theorem map_mem_torsion' {K F : Type*} [Field K] [Field F] [Algebra K F] (f : Pic0 K F →+ Pic0 K F) {n : ℕ}
-    (x : Pic0 K F) (hx : x ∈ Pic0.torsion K F n) : f x ∈ Pic0.torsion K F n :=
-  NoEig2S3.map_mem_torsion f hx
-
 theorem iterate_mem_torsion {K F : Type*} [Field K] [Field F] [Algebra K F] (f : Pic0 K F →+ Pic0 K F) {n : ℕ}
     (k : ℕ) (x : Pic0 K F) (hx : x ∈ Pic0.torsion K F n) : (⇑f)^[k] x ∈ Pic0.torsion K F n := by
   induction k generalizing x with

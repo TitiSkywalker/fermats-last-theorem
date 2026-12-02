@@ -33,8 +33,4 @@ theorem isCompact_coe_integralSubgroup_padic (p : ℕ) [Fact p.Prime] :
     IsCompact ((LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] : Set (GL (Fin 2) ℚ_[p]))) :=
   isCompact_coe_integralSubgroup ℤ_[p] ℚ_[p] continuous_subtype_val
 
-theorem compactSpace_integralSubgroup_padic (p : ℕ) [Fact p.Prime] :
-    CompactSpace (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) :=
-  isCompact_iff_compactSpace.mp (isCompact_coe_integralSubgroup_padic p)
-
 end FLT.SpectralSide

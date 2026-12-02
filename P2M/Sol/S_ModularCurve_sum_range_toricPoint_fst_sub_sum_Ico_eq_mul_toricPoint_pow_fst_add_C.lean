@@ -153,19 +153,6 @@ theorem cb_choose_succ (p i : ℕ) : (p.choose (i + 1) : K) * (i + 1) = (p.choos
     exact h'
   · rw [Nat.choose_eq_zero_of_lt hip, Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero, zero_mul, zero_mul]
 
-theorem cb_THead_eq (c : K) (hc : 1 - c ≠ 0) :
-    c * (1 + 4 * c + c ^ 2) / (1 - c) ^ 4 =
-      6 * ((1 - c)⁻¹) ^ 4 - 12 * ((1 - c)⁻¹) ^ 3 + 7 * ((1 - c)⁻¹) ^ 2 - (1 - c)⁻¹ := by
-  field_simp
-  ring
-
-theorem cb_WHead_eq (c : K) (hc : 1 - c ≠ 0) :
-    2 * c ^ 2 * (1 + 3 * c + c ^ 2) / (1 - c) ^ 6 =
-      10 * ((1 - c)⁻¹) ^ 6 - 30 * ((1 - c)⁻¹) ^ 5 + 32 * ((1 - c)⁻¹) ^ 4 - 14 * ((1 - c)⁻¹) ^ 3 +
-        2 * ((1 - c)⁻¹) ^ 2 := by
-  field_simp
-  ring
-
 theorem cbP_closed (K : Type*) [Field K] [CharZero K] (p : ℕ) (hp : 1 ≤ p) (ζ : Kˣ)
     (hζ : IsPrimitiveRoot (ζ : K) p) :
     cbP p ζ 1 = ((p : K) - 1) / 2 ∧
@@ -239,53 +226,6 @@ theorem cbP_closed (K : Type*) [Field K] [CharZero K] (p : ℕ) (hp : 1 ≤ p) (
     refine mul_left_cancel₀ hp0 ?_
     linear_combination (-60480) * E7
   exact ⟨hP1, hP2, hP3, hP4, hP5, hP6⟩
-
-theorem sum_full_THead (K : Type*) [Field K] [CharZero K] (p : ℕ) (hp : Odd p) (ζ : Kˣ)
-    (hζ : IsPrimitiveRoot (ζ : K) p) :
-    ∑ j ∈ Finset.Ico 1 p,
-        (ζ : K) ^ j * (1 + 4 * (ζ : K) ^ j + ((ζ : K) ^ j) ^ 2) / (1 - (ζ : K) ^ j) ^ 4 =
-      ((p : K) ^ 4 - 1) / 120 := by
-  have hp1 : 1 ≤ p := hp.pos
-  obtain ⟨hP1, hP2, hP3, hP4, -, -⟩ := cbP_closed K p hp1 ζ hζ
-  rw [Finset.sum_congr rfl fun (j : ℕ) hj => by
-    have hj' := Finset.mem_Ico.mp hj
-    rw [cb_THead_eq ((ζ : K) ^ j) (cb_one_sub_ne_zero hζ hj'.1 hj'.2)]]
-  have e1 : cbP p ζ 1 = ∑ j ∈ Finset.Ico 1 p, (1 - (ζ : K) ^ j)⁻¹ := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_one _
-  have e2 : cbP p ζ 2 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 2 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 2
-  have e3 : cbP p ζ 3 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 3 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 3
-  have e4 : cbP p ζ 4 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 4 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 4
-  rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib, ← Finset.mul_sum, ← Finset.mul_sum,
-    ← Finset.mul_sum, ← e1, ← e2, ← e3, ← e4, hP1, hP2, hP3, hP4]
-  ring
-
-theorem sum_full_WHead (K : Type*) [Field K] [CharZero K] (p : ℕ) (hp : Odd p) (ζ : Kˣ)
-    (hζ : IsPrimitiveRoot (ζ : K) p) :
-    ∑ j ∈ Finset.Ico 1 p,
-        2 * ((ζ : K) ^ j) ^ 2 * (1 + 3 * (ζ : K) ^ j + ((ζ : K) ^ j) ^ 2) / (1 - (ζ : K) ^ j) ^ 6 =
-      -((p : K) ^ 6 - 1) / 3024 - ((p : K) ^ 4 - 1) / 1440 := by
-  have hp1 : 1 ≤ p := hp.pos
-  obtain ⟨-, hP2, hP3, hP4, hP5, hP6⟩ := cbP_closed K p hp1 ζ hζ
-  rw [Finset.sum_congr rfl fun (j : ℕ) hj => by
-    have hj' := Finset.mem_Ico.mp hj
-    rw [cb_WHead_eq ((ζ : K) ^ j) (cb_one_sub_ne_zero hζ hj'.1 hj'.2)]]
-  have e2 : cbP p ζ 2 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 2 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 2
-  have e3 : cbP p ζ 3 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 3 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 3
-  have e4 : cbP p ζ 4 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 4 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 4
-  have e5 : cbP p ζ 5 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 5 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 5
-  have e6 : cbP p ζ 6 = ∑ j ∈ Finset.Ico 1 p, ((1 - (ζ : K) ^ j)⁻¹) ^ 6 := by
-    unfold cbP cbY; exact Finset.sum_congr rfl fun (j : ℕ) _ => zpow_ofNat _ 6
-  rw [Finset.sum_add_distrib, Finset.sum_sub_distrib, Finset.sum_add_distrib, Finset.sum_sub_distrib,
-    ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum, ← Finset.mul_sum,
-    ← e2, ← e3, ← e4, ← e5, ← e6, hP2, hP3, hP4, hP5, hP6]
-  ring
 
 end ConstB
 
@@ -658,9 +598,6 @@ end Coeff
 section Key
 
 variable {K : Type u} [Field K]
-
-theorem sum_div_cast (m : ℕ) : ∑ d ∈ m.divisors, ((m / d : ℕ) : K) = ∑ d ∈ m.divisors, (d : K) :=
-  Nat.sum_div_divisors m (fun d => (d : K))
 
 def nf (ℓ : ℕ) (c : K) (m : ℕ) : K :=
   (ℓ : K) * ∑ k ∈ m.divisors, (if ℓ ∣ k then (k : K) * (c ^ k + c⁻¹ ^ k - 2) else 0)

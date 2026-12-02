@@ -47,13 +47,6 @@ theorem le_top_of_choose_le (d a k : ℕ) (h : k.choose (d + 1) ≤ a) : k ≤ t
   have := lt_choose_of_top_lt d a h'
   omega
 
-theorem top_lt_of_lt_choose (d a k : ℕ) (h : a < k.choose (d + 1)) : top d a < k := by
-  by_contra h'
-  push Not at h'
-  have : k.choose (d + 1) ≤ (top d a).choose (d + 1) := Nat.choose_le_choose _ h'
-  have := choose_top_le d a
-  omega
-
 theorem d_le_top (d a : ℕ) : d ≤ top d a := le_top_of_choose_le d a d (by simp)
 
 theorem rem_add_choose (d a : ℕ) : rem d a + (top d a).choose (d + 1) = a := by
@@ -152,10 +145,6 @@ theorem sub_var_add_var {j : ℕ} (h : j < n + 1) (u : Fin (n + 1) →₀ ℕ) (
     u - var n j h + var n j h = u := by
   unfold var
   exact Finsupp.sub_add_single_one_cancel (by omega)
-
-theorem add_var_sub_var {j : ℕ} (h : j < n + 1) (b : Fin (n + 1) →₀ ℕ) :
-    b + var n j h - var n j h = b := by
-  simp
 
 theorem mem_shift_iff {j : ℕ} (h : j < n + 1) (B : Finset (Fin (n + 1) →₀ ℕ))
     (u : Fin (n + 1) →₀ ℕ) :
@@ -362,15 +351,6 @@ theorem mem_Bplus (w e : ℕ) (B : Finset (Fin (n + 1) →₀ ℕ)) (u : Fin (n 
     u ∈ Bplus n w e B ↔
       u ∈ MonW n w (e + 1) ∧ ∀ i : Fin (n + 1), 1 ≤ u i → u - Finsupp.single i 1 ∈ B := by
   simp [Bplus]
-
-theorem Bplus_empty (w e : ℕ) : Bplus n w e (∅ : Finset (Fin (n + 1) →₀ ℕ)) = ∅ := by
-  ext u
-  simp only [mem_Bplus, Finset.notMem_empty, imp_false, not_le, Nat.lt_one_iff, iff_false, not_and,
-    not_forall]
-  intro hu
-  rw [mem_MonW] at hu
-  obtain ⟨i, hi⟩ := exists_one_le_of_degree_ne_zero n u (by omega)
-  exact ⟨i, by omega⟩
 
 theorem Bplus_MonW (w j δ : ℕ) (hjw : j ≤ w) :
     Bplus n w (δ + 1) (MonW n j (δ + 1)) = MonW n j (δ + 2) := by

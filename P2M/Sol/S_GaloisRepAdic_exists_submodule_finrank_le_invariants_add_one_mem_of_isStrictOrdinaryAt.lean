@@ -60,20 +60,6 @@ lemma π₀_neg (v : ρA.V) : π₀ ρbar ρA b bbar (-v) = -π₀ ρbar ρA b b
 lemma π₀_sub (v w : ρA.V) : π₀ ρbar ρA b bbar (v - w) = π₀ ρbar ρA b bbar v - π₀ ρbar ρA b bbar w := by
   rw [sub_eq_add_neg, π₀_add, π₀_neg, sub_eq_add_neg]
 
-lemma π₀_basis (j : Fin 2) : π₀ ρbar ρA b bbar (b j) = bbar j := by
-  simp only [π₀, Module.Basis.repr_self]
-  rw [Finset.sum_eq_single j]
-  · simp
-  · intro i _ hij; simp [Finsupp.single_eq_of_ne hij]
-  · simp
-
-lemma π₁_basis (j : Fin 2) : π₁ ρbar ρA b bbar (b j) = 0 := by
-  simp only [π₁, Module.Basis.repr_self]
-  refine Finset.sum_eq_zero fun i _ => ?_
-  by_cases hij : i = j
-  · subst hij; simp
-  · simp [Finsupp.single_eq_of_ne hij]
-
 lemma repr_π₀ (v : ρA.V) (i : Fin 2) : bbar.repr (π₀ ρbar ρA b bbar v) i = (b.repr v i).fst := by
   simp only [π₀, map_sum, map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one,
     Finset.sum_apply']

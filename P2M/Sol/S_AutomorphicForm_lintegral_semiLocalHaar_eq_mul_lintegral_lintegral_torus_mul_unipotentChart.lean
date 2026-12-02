@@ -302,14 +302,7 @@ theorem uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : uGL p = Matrix.GeneralLinea
 theorem coe_uGL_of_mem {p : Q} (h : IsUnit (tm p).det) : ((uGL p : G) : Matrix (Fin 2) (Fin 2) E) = tm p := by
   rw [uGL_of_mem h]; rfl
 
-theorem uGL_of_not {p : Q} (h : ¬ IsUnit (tm p).det) : uGL p = 1 := by
-  have h' : ¬ IsUnit (mat (ι4 p)).det := by rw [mat_ι4]; exact h
-  simp [uGL, chart, h']
-
 def goodT : Set Q := {p | IsUnit (tm p).det}
-
-theorem mem_goodT_iff (p : Q) : p ∈ goodT ↔ IsUnit p.1 ∧ IsUnit p.2 := by
-  simp only [goodT, mem_setOf_eq, det_tm, IsUnit.mul_iff]
 
 theorem isOpen_goodT : IsOpen (goodT : Set Q) := by
   have : (goodT : Set Q) = (fun p : Q => p.1 * p.2) ⁻¹' {x : E | IsUnit x} := by
@@ -419,11 +412,6 @@ def Dr (p : Q) : ℝ := if p ∈ goodT then ‖Algebra.norm F (p.1 * p.2)‖⁻�
 
 def D (p : Q) : ℝ≥0∞ := ENNReal.ofReal (Dr p)
 
-theorem Dr_nonneg (p : Q) : 0 ≤ Dr (K := K) (L := L) (v := v) p := by
-  unfold Dr; split_ifs
-  · exact inv_nonneg.2 (norm_nonneg _)
-  · exact le_rfl
-
 theorem Dr_of_mem {p : Q} (hp : p ∈ goodT) : Dr (K := K) (L := L) (v := v) p = ‖Algebra.norm F (p.1 * p.2)‖⁻¹ := by
   simp [Dr, hp]
 
@@ -442,14 +430,7 @@ theorem measurable_Dr : Measurable (Dr : Q → ℝ) := by
 
 theorem measurable_D : Measurable (D : Q → ℝ≥0∞) := ENNReal.measurable_ofReal.comp measurable_Dr
 
-theorem D_lt_top (p : Q) : D (K := K) (L := L) (v := v) p < ⊤ := ENNReal.ofReal_lt_top
-
-theorem D_toReal (p : Q) : (D (K := K) (L := L) (v := v) p).toReal = Dr p := ENNReal.toReal_ofReal (Dr_nonneg p)
-
 def thI (H : G → ℝ≥0∞) (p : Q) : ℝ≥0∞ := H (uGL p) * D p
-
-theorem measurable_thI {H : G → ℝ≥0∞} (hH : Measurable H) : Measurable (thI H : Q → ℝ≥0∞) :=
-  (hH.comp measurable_uGL).mul measurable_D
 
 def pm (q : P) : P := ![q 0 + q 0 * q 1 * q 2, q 0 * q 1, q 3 * q 2, q 3]
 

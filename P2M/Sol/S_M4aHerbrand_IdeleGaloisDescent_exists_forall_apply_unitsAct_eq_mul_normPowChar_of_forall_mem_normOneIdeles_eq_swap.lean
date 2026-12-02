@@ -115,11 +115,6 @@ theorem ideleNorm_unitsAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ
   unfold NumberField.TateGlobal.ideleNorm
   rw [unitsAct_eq_unitsMap, distribHaarChar_unitsMap_act K L D σ z]
 
-theorem unitsAct_mem_normOneIdeles (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L)
-    {z : (AdeleRing (𝓞 L) L)ˣ} (hz : z ∈ normOneIdeles L) : D.unitsAct σ z ∈ normOneIdeles L := by
-  rw [mem_normOneIdeles_iff] at hz ⊢
-  rw [ideleNorm_unitsAct, hz]
-
 theorem normPowChar_unitsAct (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L) (σ : L ≃ₐ[K] L) (t : ℝ)
     (z : (AdeleRing (𝓞 L) L)ˣ) : normPowChar L t (D.unitsAct σ z) = normPowChar L t z := by
   apply Units.ext

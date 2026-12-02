@@ -23,9 +23,6 @@ abbrev Tor (d : ℕ) : Type := Fin d → AddCircle (1 : ℝ)
 
 def torPi {d : ℕ} (x : Fin d → ℝ) : Tor d := fun i => ((x i : ℝ) : AddCircle (1 : ℝ))
 
-lemma torPi_add {d : ℕ} (x y : Fin d → ℝ) : torPi (x + y) = torPi x + torPi y := by
-  funext i; simp [torPi]
-
 lemma continuous_torPi {d : ℕ} : Continuous (torPi : (Fin d → ℝ) → Tor d) := by
   apply continuous_pi
   intro i
@@ -56,12 +53,6 @@ lemma chr_add {d : ℕ} (n : Fin d → ℤ) (θ θ' : Tor d) : chr n (θ + θ') 
   refine Finset.prod_congr rfl fun i _ => ?_
   simpa using fourier_add_point (n := n i) (θ i) (θ' i)
 
-lemma chr_add_index {d : ℕ} (n n' : Fin d → ℤ) (θ : Tor d) : chr (n + n') θ = chr n θ * chr n' θ := by
-  unfold chr
-  rw [← Finset.prod_mul_distrib]
-  refine Finset.prod_congr rfl fun i _ => ?_
-  simp
-
 lemma norm_fourier_apply (n : ℤ) (x : AddCircle (1 : ℝ)) : ‖fourier n x‖ = 1 := by
   rw [fourier_apply]
   simp
@@ -70,12 +61,6 @@ lemma norm_chr {d : ℕ} (n : Fin d → ℤ) (θ : Tor d) : ‖chr n θ‖ = 1 :
   unfold chr
   rw [norm_prod]
   simp
-
-lemma chr_zero_index {d : ℕ} (θ : Tor d) : chr (0 : Fin d → ℤ) θ = 1 := by
-  simp [chr]
-
-lemma chr_neg_mul_self {d : ℕ} (n : Fin d → ℤ) (θ : Tor d) : chr (-n) θ * chr n θ = 1 := by
-  rw [← chr_add_index]; simp [chr_zero_index]
 
 lemma chr_torPi {d : ℕ} (n : Fin d → ℤ) (x : Fin d → ℝ) :
     chr n (torPi x) = Complex.exp (2 * Real.pi * Complex.I * ((∑ i, (n i : ℝ) * x i : ℝ) : ℂ)) := by
@@ -88,217 +73,16 @@ lemma chr_torPi {d : ℕ} (n : Fin d → ℤ) (x : Fin d → ℝ) :
   refine Finset.sum_congr rfl fun i _ => ?_
   ring
 
-lemma integrable_of_continuous_tor {d : ℕ} (m : Measure (Tor d)) [IsFiniteMeasure m]
-    {F : Tor d → ℂ} (hF : Continuous F) : Integrable F m :=
-  hF.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace F)
-
 section Engine
 
 variable {a d : ℕ} {Y : Type} [TopologicalSpace Y] [MeasurableSpace Y] [OpensMeasurableSpace Y]
 
-def innerF (m : Measure (Tor d)) (n₀ : Fin d → ℤ) (g : C(Tor d, ℂ)) (p : Tor d) : ℂ :=
-  ∫ q, g (p + q) * chr (-n₀) (p + q) ∂m
-
 variable (m : Measure (Tor d)) [IsProbabilityMeasure m] (n₀ : Fin d → ℤ)
-
-lemma continuous_integrand (g : C(Tor d, ℂ)) (p : Tor d) :
-    Continuous (fun q : Tor d => g (p + q) * chr (-n₀) (p + q)) := by
-  have h1 : Continuous fun q : Tor d => p + q := continuous_const.add continuous_id
-  exact (g.continuous.comp h1).mul ((continuous_chr (-n₀)).comp h1)
-
-lemma norm_integrand_le (g : C(Tor d, ℂ)) (p q : Tor d) :
-    ‖g (p + q) * chr (-n₀) (p + q)‖ ≤ ‖g‖ := by
-  rw [norm_mul, norm_chr, mul_one]
-  exact g.norm_coe_le_norm _
-
-lemma norm_innerF_le (g : C(Tor d, ℂ)) (p : Tor d) :
-    ‖innerF m n₀ g p‖ ≤ ‖g‖ := by
-  unfold innerF
-  have := norm_integral_le_of_norm_le_const (μ := m)
-    (f := fun q : Tor d => g (p + q) * chr (-n₀) (p + q)) (C := ‖g‖)
-    (Filter.Eventually.of_forall fun q => norm_integrand_le n₀ g _ q)
-  simpa using this
-
-lemma norm_innerF_le_measure (g : C(Tor d, ℂ)) (B : Set (Tor d)) (hB : MeasurableSet B)
-    (hg0 : ∀ θ, θ ∉ B → g θ = 0) (hg1 : ∀ θ, ‖g θ‖ ≤ 1) (p : Tor d) :
-    ‖innerF m n₀ g p‖ ≤ (m {q | p + q ∈ B}).toReal := by
-  unfold innerF
-  have hS : MeasurableSet {q : Tor d | p + q ∈ B} :=
-    (measurable_const_add p) hB
-  calc ‖∫ q, g (p + q) * chr (-n₀) (p + q) ∂m‖
-      ≤ ∫ q, ‖g (p + q) * chr (-n₀) (p + q)‖ ∂m := norm_integral_le_integral_norm _
-    _ ≤ ∫ q, ({q : Tor d | p + q ∈ B}.indicator (fun _ => (1 : ℝ)) q) ∂m := by
-        apply integral_mono_of_nonneg
-        · exact Filter.Eventually.of_forall fun q => norm_nonneg _
-        · exact (integrable_indicator_iff hS).mpr (integrableOn_const (hs := by simp))
-        · refine Filter.Eventually.of_forall fun q => ?_
-          by_cases hq : p + q ∈ B
-          · simp only [Set.indicator, Set.mem_setOf_eq, hq, if_true]
-            rw [norm_mul, norm_chr, mul_one]
-            exact hg1 _
-          · simp only [Set.indicator, Set.mem_setOf_eq, hq, if_false]
-            rw [hg0 _ hq]; simp
-    _ = (m {q | p + q ∈ B}).toReal := by
-        have := integral_indicator_one (μ := m) hS
-        exact this
-
-lemma continuous_innerF (g : C(Tor d, ℂ)) :
-    Continuous (fun p => innerF m n₀ g p) := by
-  unfold innerF
-  refine continuous_of_dominated (bound := fun _ => ‖g‖) ?_ ?_ ?_ ?_
-  · intro p
-    exact (continuous_integrand n₀ g _).aestronglyMeasurable
-  · intro p
-    exact Filter.Eventually.of_forall fun q => norm_integrand_le n₀ g _ q
-  · exact integrable_const _
-  · refine Filter.Eventually.of_forall fun q => ?_
-    have h1 : Continuous fun p : Tor d => p + q := continuous_id.add continuous_const
-    exact (g.continuous.comp h1).mul ((continuous_chr (-n₀)).comp h1)
-
-lemma innerF_add (g g' : C(Tor d, ℂ)) (p : Tor d) :
-    innerF m n₀ (g + g') p = innerF m n₀ g p + innerF m n₀ g' p := by
-  unfold innerF
-  rw [← integral_add]
-  · congr 1
-    funext q
-    simp only [ContinuousMap.add_apply]
-    ring
-  · exact integrable_of_continuous_tor m (continuous_integrand n₀ g _)
-  · exact integrable_of_continuous_tor m (continuous_integrand n₀ g' _)
-
-lemma innerF_smul (cst : ℂ) (g : C(Tor d, ℂ)) (p : Tor d) :
-    innerF m n₀ (cst • g) p = cst * innerF m n₀ g p := by
-  unfold innerF
-  rw [← integral_const_mul]
-  congr 1
-  funext q
-  simp only [ContinuousMap.smul_apply, smul_eq_mul]
-  ring
 
 variable (vol : Measure Y) (P : (Fin a → ℤ) → Y → Tor d) (hP : ∀ κ, Continuous (P κ))
   (c : (Fin a → ℤ) → Y → ℂ)
   (hcc : ∀ κ, Continuous (c κ)) (hci : ∀ κ, Integrable (c κ) vol)
   (hcs : Summable fun κ => ∫ y, ‖c κ y‖ ∂vol)
-
-def termF (g : C(Tor d, ℂ)) (κ : Fin a → ℤ) : ℂ :=
-  ∫ y, c κ y * innerF m n₀ g (P κ y) ∂vol
-
-include hP hcc hci in
-lemma integrable_term (g : C(Tor d, ℂ)) (κ : Fin a → ℤ) :
-    Integrable (fun y => c κ y * innerF m n₀ g (P κ y)) vol := by
-  have h := (hci κ).bdd_mul (c := ‖g‖)
-    (((continuous_innerF m n₀ g).comp (hP κ)).aestronglyMeasurable)
-    (Filter.Eventually.of_forall fun y => norm_innerF_le m n₀ g (P κ y))
-  simpa [mul_comm] using h
-
-include hci in
-lemma norm_termF_le (g : C(Tor d, ℂ)) (κ : Fin a → ℤ) :
-    ‖termF m n₀ vol P c g κ‖ ≤ ‖g‖ * ∫ y, ‖c κ y‖ ∂vol := by
-  unfold termF
-  calc ‖∫ y, c κ y * innerF m n₀ g (P κ y) ∂vol‖
-      ≤ ∫ y, ‖c κ y * innerF m n₀ g (P κ y)‖ ∂vol := norm_integral_le_integral_norm _
-    _ ≤ ∫ y, ‖g‖ * ‖c κ y‖ ∂vol := by
-        apply integral_mono_of_nonneg
-        · exact Filter.Eventually.of_forall fun _ => norm_nonneg _
-        · exact (hci κ).norm.const_mul _
-        · refine Filter.Eventually.of_forall fun y => ?_
-          show ‖c κ y * innerF m n₀ g (P κ y)‖ ≤ ‖g‖ * ‖c κ y‖
-          rw [norm_mul, mul_comm]
-          exact mul_le_mul_of_nonneg_right (norm_innerF_le m n₀ g (P κ y)) (norm_nonneg _)
-    _ = ‖g‖ * ∫ y, ‖c κ y‖ ∂vol := integral_const_mul _ _
-
-include hci hcs in
-lemma summable_termF (g : C(Tor d, ℂ)) : Summable (fun κ => termF m n₀ vol P c g κ) :=
-  Summable.of_norm_bounded (hcs.mul_left ‖g‖) fun κ => norm_termF_le m n₀ vol P c hci g κ
-
-def LamF (g : C(Tor d, ℂ)) : ℂ := ∑' κ, termF m n₀ vol P c g κ
-
-include hP hcc hci hcs in
-lemma LamF_add (g g' : C(Tor d, ℂ)) :
-    LamF m n₀ vol P c (g + g') = LamF m n₀ vol P c g + LamF m n₀ vol P c g' := by
-  unfold LamF
-  rw [← Summable.tsum_add (summable_termF m n₀ vol P c hci hcs g) (summable_termF m n₀ vol P c hci hcs g')]
-  congr 1
-  funext κ
-  unfold termF
-  rw [← integral_add (integrable_term m n₀ vol P hP c hcc hci g κ) (integrable_term m n₀ vol P hP c hcc hci g' κ)]
-  congr 1
-  funext y
-  rw [innerF_add]
-  ring
-
-include hP hcc hci hcs in
-lemma LamF_smul (cst : ℂ) (g : C(Tor d, ℂ)) :
-    LamF m n₀ vol P c (cst • g) = cst * LamF m n₀ vol P c g := by
-  unfold LamF
-  rw [← tsum_mul_left]
-  congr 1
-  funext κ
-  unfold termF
-  rw [← integral_const_mul]
-  congr 1
-  funext y
-  rw [innerF_smul]
-  ring
-
-include hci hcs in
-lemma norm_LamF_le (g : C(Tor d, ℂ)) :
-    ‖LamF m n₀ vol P c g‖ ≤ (∑' κ, ∫ y, ‖c κ y‖ ∂vol) * ‖g‖ := by
-  unfold LamF
-  calc ‖∑' κ, termF m n₀ vol P c g κ‖
-      ≤ ∑' κ, ‖termF m n₀ vol P c g κ‖ := norm_tsum_le_tsum_norm
-          (summable_termF m n₀ vol P c hci hcs g).norm
-    _ ≤ ∑' κ, ‖g‖ * ∫ y, ‖c κ y‖ ∂vol :=
-        Summable.tsum_le_tsum (fun κ => norm_termF_le m n₀ vol P c hci g κ)
-          (summable_termF m n₀ vol P c hci hcs g).norm (hcs.mul_left ‖g‖)
-    _ = (∑' κ, ∫ y, ‖c κ y‖ ∂vol) * ‖g‖ := by rw [tsum_mul_left, mul_comm]
-
-def LamCLM : C(Tor d, ℂ) →L[ℂ] ℂ :=
-  LinearMap.mkContinuous
-    { toFun := LamF m n₀ vol P c
-      map_add' := LamF_add m n₀ vol P hP c hcc hci hcs
-      map_smul' := fun cst g => by
-        rw [LamF_smul m n₀ vol P hP c hcc hci hcs]; rfl }
-    (∑' κ, ∫ y, ‖c κ y‖ ∂vol) (norm_LamF_le m n₀ vol P c hci hcs)
-
-lemma LamCLM_apply (g : C(Tor d, ℂ)) :
-    LamCLM m n₀ vol P hP c hcc hci hcs g = ∑' κ, ∫ y, c κ y * innerF m n₀ g (P κ y) ∂vol := rfl
-
-include hP hcc hci hcs in
-
-lemma opNorm_LamCLM_le : ‖LamCLM m n₀ vol P hP c hcc hci hcs‖ ≤ ∑' κ, ∫ y, ‖c κ y‖ ∂vol :=
-  ContinuousLinearMap.opNorm_le_bound _ (tsum_nonneg fun κ => integral_nonneg fun y => norm_nonneg _)
-    (norm_LamF_le m n₀ vol P c hci hcs)
-
-def box (τ : Tor d) (j : ℕ) : Set (Tor d) := {θ | ∀ i, dist (θ i) (τ i) < 1 / ((j : ℝ) + 1)}
-
-lemma isOpen_box (τ : Tor d) (j : ℕ) : IsOpen (box τ j) := by
-  have : box τ j = Set.univ.pi fun i => Metric.ball (τ i) (1 / ((j : ℝ) + 1)) := by
-    ext θ; simp [box, Metric.mem_ball]
-  rw [this]
-  exact isOpen_set_pi Set.finite_univ fun i _ => Metric.isOpen_ball
-
-lemma box_antitone (τ : Tor d) : Antitone (box τ) := by
-  intro j j' hjj' θ hθ i
-  have h1 : (1 : ℝ) / ((j' : ℝ) + 1) ≤ 1 / ((j : ℝ) + 1) := by
-    apply one_div_le_one_div_of_le
-    · positivity
-    · exact_mod_cast Nat.succ_le_succ hjj'
-  exact lt_of_lt_of_le (hθ i) h1
-
-lemma iInter_box (τ : Tor d) : ⋂ j, box τ j = {τ} := by
-  ext θ
-  simp only [Set.mem_iInter, Set.mem_singleton_iff]
-  constructor
-  · intro h
-    funext i
-    by_contra hne
-    have hpos : 0 < dist (θ i) (τ i) := dist_pos.mpr hne
-    obtain ⟨j, hj⟩ := exists_nat_one_div_lt hpos
-    exact absurd (h j i) (not_lt.mpr hj.le)
-  · rintro rfl j i
-    simp only [dist_self]
-    positivity
 
 lemma measurable_measure_translate (B : Set (Tor d)) (hB : MeasurableSet B) :
     Measurable fun p : Tor d => m {q | p + q ∈ B} := by
@@ -306,151 +90,12 @@ lemma measurable_measure_translate (B : Set (Tor d)) (hB : MeasurableSet B) :
     measurable_add hB
   exact measurable_measure_prodMk_left hs
 
-lemma iInter_translate_box (τ p : Tor d) :
-    ⋂ j, {q : Tor d | p + q ∈ box τ j} = {q | p + q = τ} := by
-  ext q
-  have := Set.ext_iff.mp (iInter_box τ) (p + q)
-  simp only [Set.mem_iInter, Set.mem_singleton_iff] at this
-  simp only [Set.mem_iInter, Set.mem_setOf_eq]
-  exact this
-
-lemma tendsto_measure_translate_box (τ p : Tor d) :
-    Tendsto (fun j => m {q : Tor d | p + q ∈ box τ j}) atTop (𝓝 (m {q | p + q = τ})) := by
-  rw [← iInter_translate_box τ p]
-  have h := tendsto_measure_iInter_atTop (μ := m) (s := fun j => {q : Tor d | p + q ∈ box τ j})
-    (fun j => ((measurable_const_add p) (isOpen_box τ j).measurableSet).nullMeasurableSet)
-    (fun j j' hjj' q hq => box_antitone τ hjj' hq) ⟨0, measure_ne_top m _⟩
-  exact h
-
 lemma setOf_add_eq (τ p : Tor d) : {q : Tor d | p + q = τ} = {τ - p} := by
   ext q
   simp only [Set.mem_setOf_eq, Set.mem_singleton_iff]
   constructor
   · intro h; rw [← h]; abel
   · intro h; rw [h]; abel
-
-include hP hcc hci hcs in
-
-theorem noAtom_LamCLM
-    (hfib : ∀ (τ : Tor d) (κ : Fin a → ℤ), ∀ᵐ y ∂vol, m {q : Tor d | P κ y + q = τ} = 0)
-    (τ : Tor d) (ε : ℝ) (hε : 0 < ε) :
-    ∃ U : Fin d → Set (AddCircle (1 : ℝ)), (∀ i, IsOpen (U i) ∧ τ i ∈ U i) ∧
-      ∀ g : C(Tor d, ℂ), (∀ θ, (∃ i, θ i ∉ U i) → g θ = 0) → (∀ θ, ‖g θ‖ ≤ 1) →
-        ‖LamCLM m n₀ vol P hP c hcc hci hcs g‖ < ε := by
-
-  set h : ℕ → (Fin a → ℤ) → Y → ℝ :=
-    fun j κ y => (m {q : Tor d | P κ y + q ∈ box τ j}).toReal with hh
-  have hmeas : ∀ j κ, Measurable fun y => h j κ y := by
-    intro j κ
-    have h1 := measurable_measure_translate m (box τ j) (isOpen_box τ j).measurableSet
-    exact ENNReal.measurable_toReal.comp (h1.comp (hP κ).measurable)
-  have h_le_one : ∀ j κ y, h j κ y ≤ 1 := by
-    intro j κ y
-    simp only [hh]
-    exact ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using prob_le_one)
-  have h_nonneg : ∀ j κ y, 0 ≤ h j κ y := fun j κ y => ENNReal.toReal_nonneg
-  set Φ : ℕ → ℝ := fun j => ∑' κ, ∫ y, ‖c κ y‖ * h j κ y ∂vol with hΦ
-
-  have hinner : ∀ κ, Tendsto (fun j => ∫ y, ‖c κ y‖ * h j κ y ∂vol) atTop (𝓝 0) := by
-    intro κ
-    have hlim : ∀ᵐ y ∂vol, Tendsto (fun j => ‖c κ y‖ * h j κ y) atTop
-        (𝓝 (‖c κ y‖ * (m {q : Tor d | P κ y + q = τ}).toReal)) := by
-      refine Filter.Eventually.of_forall fun y => ?_
-      apply Tendsto.mul tendsto_const_nhds
-      exact (ENNReal.tendsto_toReal (measure_ne_top m _)).comp
-        (tendsto_measure_translate_box m τ (P κ y))
-    have hlim0 : (fun y => ‖c κ y‖ * (m {q : Tor d | P κ y + q = τ}).toReal) =ᵐ[vol] 0 := by
-      filter_upwards [hfib τ κ] with y hy
-      simp [hy]
-    have := tendsto_integral_of_dominated_convergence (μ := vol)
-      (F := fun j y => ‖c κ y‖ * h j κ y)
-      (f := fun y => ‖c κ y‖ * (m {q : Tor d | P κ y + q = τ}).toReal)
-      (bound := fun y => ‖c κ y‖)
-      (fun j => ((hcc κ).norm.measurable.mul (hmeas j κ)).aestronglyMeasurable)
-      (hci κ).norm
-      (fun j => Filter.Eventually.of_forall fun y => by
-        rw [Real.norm_eq_abs, abs_of_nonneg (mul_nonneg (norm_nonneg _) (h_nonneg j κ y))]
-        exact mul_le_of_le_one_right (norm_nonneg _) (h_le_one j κ y))
-      hlim
-    rwa [integral_eq_zero_of_ae hlim0] at this
-
-  have houter : Tendsto Φ atTop (𝓝 0) := by
-    have := tendsto_tsum_of_dominated_convergence (𝓕 := atTop)
-      (f := fun j κ => ∫ y, ‖c κ y‖ * h j κ y ∂vol) (g := fun _ => (0 : ℝ))
-      (bound := fun κ => ∫ y, ‖c κ y‖ ∂vol) hcs hinner
-      (Filter.Eventually.of_forall fun j κ => by
-        rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun y =>
-          mul_nonneg (norm_nonneg _) (h_nonneg j κ y))]
-        apply integral_mono_of_nonneg
-        · exact Filter.Eventually.of_forall fun y => mul_nonneg (norm_nonneg _) (h_nonneg j κ y)
-        · exact (hci κ).norm
-        · exact Filter.Eventually.of_forall fun y =>
-            mul_le_of_le_one_right (norm_nonneg _) (h_le_one j κ y))
-    simpa using this
-  obtain ⟨j, hj⟩ := (houter.eventually_lt_const hε).exists
-  refine ⟨fun i => Metric.ball (τ i) (1 / ((j : ℝ) + 1)), fun i => ⟨Metric.isOpen_ball, ?_⟩, ?_⟩
-  · exact Metric.mem_ball_self (by positivity)
-  intro g hg0 hg1
-  have hgbox : ∀ θ, θ ∉ box τ j → g θ = 0 := by
-    intro θ hθ
-    apply hg0
-    simp only [box, Set.mem_setOf_eq, not_forall] at hθ
-    obtain ⟨i, hi⟩ := hθ
-    exact ⟨i, by simpa [Metric.mem_ball] using hi⟩
-
-  have hint_h : ∀ κ, Integrable (fun y => ‖c κ y‖ * h j κ y) vol := by
-    intro κ
-    refine ((hci κ).norm.mul_bdd (c := 1) (hmeas j κ).aestronglyMeasurable ?_)
-    exact Filter.Eventually.of_forall fun y => by
-      rw [Real.norm_eq_abs, abs_of_nonneg (h_nonneg j κ y)]; exact h_le_one j κ y
-  have hsum_h : Summable fun κ => ∫ y, ‖c κ y‖ * h j κ y ∂vol := by
-    refine Summable.of_norm_bounded hcs fun κ => ?_
-    rw [Real.norm_eq_abs, abs_of_nonneg (integral_nonneg fun y =>
-      mul_nonneg (norm_nonneg _) (h_nonneg j κ y))]
-    apply integral_mono_of_nonneg
-    · exact Filter.Eventually.of_forall fun y => mul_nonneg (norm_nonneg _) (h_nonneg j κ y)
-    · exact (hci κ).norm
-    · exact Filter.Eventually.of_forall fun y =>
-        mul_le_of_le_one_right (norm_nonneg _) (h_le_one j κ y)
-  calc ‖LamCLM m n₀ vol P hP c hcc hci hcs g‖
-      = ‖∑' κ, termF m n₀ vol P c g κ‖ := rfl
-    _ ≤ ∑' κ, ‖termF m n₀ vol P c g κ‖ :=
-        norm_tsum_le_tsum_norm (summable_termF m n₀ vol P c hci hcs g).norm
-    _ ≤ ∑' κ, ∫ y, ‖c κ y‖ * h j κ y ∂vol := by
-        refine Summable.tsum_le_tsum (fun κ => ?_) (summable_termF m n₀ vol P c hci hcs g).norm hsum_h
-        unfold termF
-        calc ‖∫ y, c κ y * innerF m n₀ g (P κ y) ∂vol‖
-            ≤ ∫ y, ‖c κ y * innerF m n₀ g (P κ y)‖ ∂vol := norm_integral_le_integral_norm _
-          _ ≤ ∫ y, ‖c κ y‖ * h j κ y ∂vol := by
-              apply integral_mono_of_nonneg
-              · exact Filter.Eventually.of_forall fun _ => norm_nonneg _
-              · exact hint_h κ
-              · refine Filter.Eventually.of_forall fun y => ?_
-                show ‖c κ y * innerF m n₀ g (P κ y)‖ ≤ ‖c κ y‖ * h j κ y
-                rw [norm_mul]
-                exact mul_le_mul_of_nonneg_left
-                  (norm_innerF_le_measure m n₀ g (box τ j) (isOpen_box τ j).measurableSet
-                    hgbox hg1 (P κ y)) (norm_nonneg _)
-    _ = Φ j := rfl
-    _ < ε := hj
-
-lemma innerF_chr (n : Fin d → ℤ) (e : C(Tor d, ℂ)) (he : ∀ θ, e θ = chr n θ) (p : Tor d) :
-    innerF m n₀ e p = chr (n - n₀) p * ∫ q, chr (n - n₀) q ∂m := by
-  unfold innerF
-  rw [← integral_const_mul]
-  congr 1
-  funext q
-  rw [he, mul_comm (chr n _) (chr (-n₀) _), ← chr_add_index, chr_add]
-  congr 2 <;> abel
-
-include hP hcc hci hcs in
-lemma LamCLM_chr (n : Fin d → ℤ) (e : C(Tor d, ℂ)) (he : ∀ θ, e θ = chr n θ) (w : ℂ)
-    (hw : ∫ q, chr (n - n₀) q ∂m = w) :
-    LamCLM m n₀ vol P hP c hcc hci hcs e =
-      ∑' κ, ∫ y, c κ y * (chr (n - n₀) (P κ y) * w) ∂vol := by
-  rw [LamCLM_apply]
-  congr 1; funext κ; congr 1; funext y
-  rw [innerF_chr m n₀ n e he, hw]
 
 end Engine
 
@@ -586,12 +231,6 @@ variable {r d : ℕ}
 
 def ιZ (q : Fin d → ℤ) : Fin d → ℝ := fun i => (q i : ℝ)
 
-lemma ιZ_add (q q' : Fin d → ℤ) : ιZ (q + q') = ιZ q + ιZ q' := by
-  funext i; simp [ιZ]
-
-lemma ιZ_zsmul (c : ℤ) (q : Fin d → ℤ) : ιZ (c • q) = (c : ℝ) • ιZ q := by
-  funext i; simp [ιZ]
-
 lemma ιZ_eq_sum (q : Fin d → ℤ) : ιZ q = ∑ i, (q i : ℝ) • (Pi.basisFun ℝ (Fin d) i) := by
   funext j
   simp [ιZ, Pi.basisFun_apply, Finset.sum_apply, Pi.single_apply]
@@ -617,13 +256,6 @@ lemma equivFun_ιZ (q : Fin d → ℤ) :
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Submodule.coe_smul_of_tower, Module.Basis.restrictScalars_apply, Int.cast_smul_eq_zsmul]
   rw [hx, LinearEquiv.apply_symm_apply]
-
-lemma exists_ιZ_eq_of_mem_span (x : Submodule.span ℤ (Set.range ⇑(Pi.basisFun ℝ (Fin d)))) :
-    ∃ q : Fin d → ℤ, (⟨ιZ q, ιZ_mem_span q⟩ : Submodule.span ℤ (Set.range ⇑(Pi.basisFun ℝ (Fin d)))) = x := by
-  set bZ := (Pi.basisFun ℝ (Fin d)).restrictScalars ℤ
-  refine ⟨bZ.equivFun x, ?_⟩
-  apply bZ.equivFun.injective
-  rw [equivFun_ιZ]
 
 theorem exists_linear_section (Λ : AddSubgroup ((Fin r → ℝ) × (Fin d → ℤ))) :
     ∃ A : (Fin d → ℝ) →ₗ[ℝ] (Fin r → ℝ),
@@ -834,57 +466,6 @@ theorem exists_linear_lift_addCircle (L : Submodule ℤ V) [DiscreteTopology L]
 end CharacterLift
 
 section Torus
-
-def shiftCLM {d : ℕ} (θ : Tor d) : C(Tor d, ℂ) →L[ℂ] C(Tor d, ℂ) :=
-  LinearMap.mkContinuous
-    { toFun := fun g => g.comp (ContinuousMap.addRight θ)
-      map_add' := fun g g' => by ext t; simp
-      map_smul' := fun c g => by ext t; simp }
-    1 (fun g => by
-      rw [one_mul, ContinuousMap.norm_le _ (norm_nonneg g)]
-      intro t
-      exact g.norm_coe_le_norm (t + θ))
-
-theorem shiftCLM_apply {d : ℕ} (θ : Tor d) (g : C(Tor d, ℂ)) (t : Tor d) :
-    shiftCLM θ g t = g (t + θ) := rfl
-
-theorem shiftCLM_character {d : ℕ} (θ : Tor d) (n : Fin d → ℤ) (e : C(Tor d, ℂ))
-    (he : ∀ t, e t = ∏ i, fourier (n i) (t i)) : shiftCLM θ e = chr n θ • e := by
-  ext t
-  rw [shiftCLM_apply, ContinuousMap.smul_apply, smul_eq_mul, he, he]
-  change chr n (t + θ) = chr n θ * chr n t
-  rw [chr_add, mul_comm]
-
-theorem noAtom_transport {d : ℕ} (μ₀ : C(Tor d, ℂ) →L[ℂ] ℂ)
-    (h₀ : ∀ (τ : Tor d), ∀ ε > (0 : ℝ),
-        ∃ U : Fin d → Set (AddCircle (1 : ℝ)), (∀ i, IsOpen (U i) ∧ τ i ∈ U i) ∧
-          ∀ g : C(Tor d, ℂ), (∀ θ, (∃ i, θ i ∉ U i) → g θ = 0) → (∀ θ, ‖g θ‖ ≤ 1) → ‖μ₀ g‖ < ε)
-    (C : ℂ) (θ : Tor d) (τ : Tor d) (ε : ℝ) (hε : 0 < ε) :
-    ∃ U : Fin d → Set (AddCircle (1 : ℝ)), (∀ i, IsOpen (U i) ∧ τ i ∈ U i) ∧
-      ∀ g : C(Tor d, ℂ), (∀ θ', (∃ i, θ' i ∉ U i) → g θ' = 0) → (∀ θ', ‖g θ'‖ ≤ 1) →
-        ‖(C • (μ₀.comp (shiftCLM θ))) g‖ < ε := by
-  have hε' : 0 < ε / (‖C‖ + 1) := div_pos hε (by positivity)
-  obtain ⟨U', hU', hμ'⟩ := h₀ (τ - θ) _ hε'
-  refine ⟨fun i => (fun t : AddCircle (1 : ℝ) => t - θ i) ⁻¹' U' i, fun i => ⟨?_, ?_⟩, ?_⟩
-  · exact (hU' i).1.preimage (continuous_id.sub continuous_const)
-  · simpa using (hU' i).2
-  intro g hg0 hg1
-  have hS0 : ∀ t, (∃ i, t i ∉ U' i) → shiftCLM θ g t = 0 := by
-    intro t ⟨i, hi⟩
-    rw [shiftCLM_apply]
-    apply hg0
-    refine ⟨i, ?_⟩
-    simp only [Set.mem_preimage, Pi.add_apply, add_sub_cancel_right]
-    exact hi
-  have hS1 : ∀ t, ‖shiftCLM θ g t‖ ≤ 1 := fun t => by rw [shiftCLM_apply]; exact hg1 _
-  have h := hμ' _ hS0 hS1
-  rw [ContinuousLinearMap.smul_apply, ContinuousLinearMap.comp_apply, norm_smul]
-  calc ‖C‖ * ‖μ₀ (shiftCLM θ g)‖ ≤ ‖C‖ * (ε / (‖C‖ + 1)) :=
-        mul_le_mul_of_nonneg_left h.le (norm_nonneg _)
-    _ < ε := by
-        rw [mul_div_assoc']
-        rw [div_lt_iff₀ (by positivity)]
-        nlinarith [norm_nonneg C]
 
 end Torus
 
@@ -1168,16 +749,10 @@ lemma norm_ex (u : ℝ) : ‖ex u‖ = 1 := by
 lemma ex_add (u v : ℝ) : ex (u + v) = ex u * ex v := by
   unfold ex; rw [← Complex.exp_add]; congr 1; push_cast; ring
 
-lemma ex_neg_mul_self (u : ℝ) : ex (-u) * ex u = 1 := by
-  rw [← ex_add, neg_add_cancel]; simp [ex]
-
 lemma continuous_ex : Continuous ex := by
   unfold ex; fun_prop
 
 def dotR (ξ x : Fin r → ℝ) : ℝ := ∑ i, ξ i * x i
-
-lemma dotR_add_left (ξ ξ' x : Fin r → ℝ) : dotR (ξ + ξ') x = dotR ξ x + dotR ξ' x := by
-  simp only [dotR, Pi.add_apply, add_mul, Finset.sum_add_distrib]
 
 lemma dotR_sub_left (ξ ξ' x : Fin r → ℝ) : dotR (ξ - ξ') x = dotR ξ x - dotR ξ' x := by
   simp only [dotR, Pi.sub_apply, sub_mul, Finset.sum_sub_distrib]
@@ -1238,12 +813,7 @@ section Package
 
 variable {a b r : ℕ}
 
-def pairP (ζ p : (Fin a → ℝ) × (Fin b → ℝ)) : ℝ := ∑ l, ζ.1 l * p.1 l + ∑ j, ζ.2 j * p.2 j
-
 def zeta (κ : Fin a → ℤ) (η : Fin b → ℝ) : (Fin a → ℝ) × (Fin b → ℝ) := (fun l => (κ l : ℝ), η)
-
-lemma pairP_zeta (κ : Fin a → ℤ) (η : Fin b → ℝ) (p : (Fin a → ℝ) × (Fin b → ℝ)) :
-    pairP (zeta κ η) p = ∑ l, (κ l : ℝ) * p.1 l + ∑ j, η j * p.2 j := rfl
 
 lemma dotR_sub_right (ξ x x' : Fin r → ℝ) : dotR ξ (x - x') = dotR ξ x - dotR ξ x' := by
   simp only [dotR, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]

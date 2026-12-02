@@ -97,9 +97,6 @@ def psi : L ⊗[K] A →ₐ[K] (Fin (Module.finrank K L) → A) :=
     psi K L A σ ι (x ⊗ₜ a) i = ι ((σ ^ (i : ℕ)) x) * a := by
   simp [psi, Algebra.TensorProduct.lift_tmul]
 
-theorem psi_one_tmul (a : A) : psi K L A σ ι (1 ⊗ₜ a) = fun _ => a := by
-  funext i; simp
-
 theorem psi_smul (a : A) (z : L ⊗[K] A) : psi K L A σ ι (a • z) = a • psi K L A σ ι z := by
   induction z using TensorProduct.induction_on with
   | zero => simp
@@ -228,21 +225,6 @@ noncomputable def psiEquiv (hdeg : (Module.finrank K L).Prime) (hσ : σ ≠ 1) 
 variable {K L} in
 @[scoped simp] theorem psiEquiv_apply (hdeg : (Module.finrank K L).Prime) (hσ : σ ≠ 1) (z : L ⊗[K] A) :
     psiEquiv A σ ι hdeg hσ z = psi K L A σ ι z := rfl
-
-variable {K L} in
-
-theorem psiEquiv_symm_smul (hdeg : (Module.finrank K L).Prime) (hσ : σ ≠ 1) (a : A)
-    (t : Fin (Module.finrank K L) → A) :
-    (psiEquiv A σ ι hdeg hσ).symm (a • t) = a • (psiEquiv A σ ι hdeg hσ).symm t := by
-  apply (psiEquiv A σ ι hdeg hσ).injective
-  rw [AlgEquiv.apply_symm_apply, psiEquiv_apply, psi_smul, ← psiEquiv_apply A σ ι hdeg hσ,
-    AlgEquiv.apply_symm_apply]
-
-variable {K L} in
-theorem psiEquiv_symm_const (hdeg : (Module.finrank K L).Prime) (hσ : σ ≠ 1) (a : A) :
-    (psiEquiv A σ ι hdeg hσ).symm (fun _ => a) = 1 ⊗ₜ a := by
-  apply (psiEquiv A σ ι hdeg hσ).injective
-  rw [AlgEquiv.apply_symm_apply, psiEquiv_apply, psi_one_tmul]
 
 end Bijective
 
@@ -419,19 +401,6 @@ theorem normString_normPreimage (γ : GL (Fin 2) A) :
   rw [psiGL_normString, psiGL_toTensorGL, normPreimage, MulEquiv.apply_symm_apply,
     prod_shift_iterate_headString]
 
-theorem isNormConjugator_normPreimage_one (γ : GL (Fin 2) A) :
-    AutomorphicForm.IsNormConjugator K L A σ γ (normPreimage A σ ι hdeg hσ γ) 1 := by
-  unfold AutomorphicForm.IsNormConjugator
-  rw [normString_normPreimage, inv_one, one_mul, mul_one]
-
-theorem isNormOf_normPreimage (γ : GL (Fin 2) A) :
-    AutomorphicForm.IsNormOf K L A σ γ (normPreimage A σ ι hdeg hσ γ) :=
-  ⟨1, isNormConjugator_normPreimage_one A σ ι hdeg hσ γ⟩
-
-include ι hdeg hσ in
-theorem exists_isNormOf (γ : GL (Fin 2) A) : ∃ δ, AutomorphicForm.IsNormOf K L A σ γ δ :=
-  ⟨_, isNormOf_normPreimage A σ ι hdeg hσ γ⟩
-
 end GLTransport
 
 end P2mArchSplitBrick
@@ -450,29 +419,10 @@ local notation "Kv" => v.adicCompletion K
 theorem mem_integers_iff_norm (y : Kv) : y ∈ v.adicCompletionIntegers K ↔ ‖y‖ ≤ 1 := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
 
-theorem coe_integers_eq_closedBall :
-    (v.adicCompletionIntegers K : Set Kv) = Metric.closedBall (0 : Kv) 1 := by
-  ext y
-  rw [SetLike.mem_coe, mem_integers_iff_norm, Metric.mem_closedBall, dist_zero_right]
-
-theorem norm_coe_integer_le_one (x : v.adicCompletionIntegers K) : ‖(x : Kv)‖ ≤ 1 :=
-  (mem_integers_iff_norm K v _).1 x.2
-
 theorem uniformiser_ne_zero {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) : (ϖ : Kv) ≠ 0 := by
   intro h
   apply hϖ.ne_zero
   exact_mod_cast h
-
-theorem exists_valued_eq_exp_and_norm_eq {x : Kv} (hx : x ≠ 0) :
-    ∃ j : ℤ, Valued.v x = WithZero.exp j ∧ ‖x‖ = (Ideal.absNorm v.asIdeal : ℝ) ^ j := by
-  have hvx : (Valued.v x : WithZero (Multiplicative ℤ)) ≠ 0 :=
-    (Valuation.ne_zero_iff (Valued.v : Valuation Kv (WithZero (Multiplicative ℤ)))).2 hx
-  refine ⟨WithZero.log (Valued.v x), (WithZero.exp_log hvx).symm, ?_⟩
-  rw [NumberField.FinitePlace.norm_def v x]
-  conv_lhs => rw [← WithZero.exp_log hvx]
-  rw [WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero]
-  push_cast
-  congr 1
 
 theorem valued_uniformiser {ϖ : v.adicCompletionIntegers K} (hϖ : Irreducible ϖ) :
     Valued.v (ϖ : Kv) = WithZero.exp (-1 : ℤ) := by

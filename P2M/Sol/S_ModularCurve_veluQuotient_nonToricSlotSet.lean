@@ -671,116 +671,13 @@ end SpecS5
 
 section SpecS6
 
-def c1X : PowerSeries ℚ := slotSubst ℚ 3 1 1 tateUnivX
-
-def c1A4 : PowerSeries ℚ := slotSubst ℚ 3 1 1 tateUnivA4
-
-theorem c1X_coeff (N : ℕ) :
-    PowerSeries.coeff N c1X = ((∑ e ∈ reidxLineSet 1 2 N, tateUnivX (toFin2 e) : ℤ) : ℚ) := by
-  rw [c1X, coeff_slotSubst ℚ 3 1 1 Nat.one_pos (by norm_num) tateUnivX N, Int.cast_sum]
-  refine Finset.sum_congr rfl fun e _ => ?_
-  rw [one_pow, inv_one, one_pow, mul_one, Units.val_one, mul_one]
-
-theorem c1A4_coeff (N : ℕ) :
-    PowerSeries.coeff N c1A4 = if 3 ∣ N then ((PowerSeries.coeff (N / 3) tateA4 : ℤ) : ℚ) else 0 :=
-  coeff_slotSubst_diag ℚ 3 1 1 Nat.one_pos (by norm_num) tateUnivA4 tateA4 (fun _ => rfl) N
-
-theorem c1X_coeff_zero : PowerSeries.coeff 0 c1X = 0 := by
-  rw [c1X_coeff, show (∑ e ∈ reidxLineSet 1 2 0, tateUnivX (toFin2 e)) = 0 from by decide +kernel,
-    Int.cast_zero]
-
-theorem c1X_coeff_one : PowerSeries.coeff 1 c1X = 1 := by
-  rw [c1X_coeff, show (∑ e ∈ reidxLineSet 1 2 1, tateUnivX (toFin2 e)) = 1 from by decide +kernel,
-    Int.cast_one]
-
-theorem c1X_coeff_two : PowerSeries.coeff 2 c1X = 3 := by
-  rw [c1X_coeff, show (∑ e ∈ reidxLineSet 1 2 2, tateUnivX (toFin2 e)) = 3 from by decide +kernel]
-  norm_num
-
-theorem c1X_coeff_three : PowerSeries.coeff 3 c1X = 1 := by
-  rw [c1X_coeff, show (∑ e ∈ reidxLineSet 1 2 3, tateUnivX (toFin2 e)) = 1 from by decide +kernel,
-    Int.cast_one]
-
-theorem c1X_coeff_four : PowerSeries.coeff 4 c1X = 7 := by
-  rw [c1X_coeff, show (∑ e ∈ reidxLineSet 1 2 4, tateUnivX (toFin2 e)) = 7 from by decide +kernel]
-  norm_num
-
-theorem c1A4_coeff_zero : PowerSeries.coeff 0 c1A4 = 0 := by
-  rw [c1A4_coeff, if_pos (dvd_zero 3), Nat.zero_div, coeff_zero_tateA4, Int.cast_zero]
-
-theorem c1A4_coeff_one : PowerSeries.coeff 1 c1A4 = 0 := by
-  rw [c1A4_coeff, if_neg (by decide)]
-
-theorem c1A4_coeff_two : PowerSeries.coeff 2 c1A4 = 0 := by
-  rw [c1A4_coeff, if_neg (by decide)]
-
-theorem c1A4_coeff_three : PowerSeries.coeff 3 c1A4 = -5 := by
-  rw [c1A4_coeff, if_pos (dvd_refl 3), Nat.div_self (by norm_num), coeff_one_tateA4]
-  norm_num
-
-theorem c1A4_coeff_four : PowerSeries.coeff 4 c1A4 = 0 := by
-  rw [c1A4_coeff, if_neg (by decide)]
-
-theorem c1_coeff_expand (N : ℕ) :
-    PowerSeries.coeff N (6 * c1X ^ 2 + c1X + 2 * c1A4) =
-      6 * (∑ k ∈ Finset.range N.succ, PowerSeries.coeff k c1X * PowerSeries.coeff (N - k) c1X) +
-        PowerSeries.coeff N c1X + 2 * PowerSeries.coeff N c1A4 := by
-  rw [show (6 : PowerSeries ℚ) = PowerSeries.C (6 : ℚ) from (map_ofNat _ 6).symm,
-    show (2 : PowerSeries ℚ) = PowerSeries.C (2 : ℚ) from (map_ofNat _ 2).symm, map_add, map_add,
-    PowerSeries.coeff_C_mul, PowerSeries.coeff_C_mul, pow_two, PowerSeries.coeff_mul,
-    Finset.Nat.sum_antidiagonal_eq_sum_range_succ fun i j =>
-      PowerSeries.coeff i c1X * PowerSeries.coeff j c1X]
-
 end SpecS6
 
 section SpecS7
 
-theorem c1_coeff_three : PowerSeries.coeff 3 (6 * c1X ^ 2 + c1X + 2 * c1A4) = 27 := by
-  rw [c1_coeff_expand]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add, Nat.sub_zero, Nat.sub_self,
-    Nat.reduceSub, c1X_coeff_zero, c1X_coeff_one, c1X_coeff_two, c1X_coeff_three, c1A4_coeff_three]
-  norm_num
-
-theorem c1_tateA4_coeff_three : PowerSeries.coeff 3 tateA4 = -140 := by
-  rw [coeff_tateA4, Nat.Prime.divisors Nat.prime_three, Finset.sum_pair (by decide)]
-  norm_num
-
-theorem c1_veluT_eq :
-    (tateBase ℚ 3).veluT (nonToricPoint ℚ 3 1 1).1 (nonToricPoint ℚ 3 1 1).2 =
-      HahnSeries.ofPowerSeries ℤ ℚ (6 * c1X ^ 2 + c1X + 2 * c1A4) := by
-  have hb₂ : (tateBase ℚ 3).b₂ = 1 := by
-    simp [tateBase, tateLaurent, WeierstrassCurve.b₂]
-  have hb₄ : (tateBase ℚ 3).b₄ = 2 * (tateBase ℚ 3).a₄ := by
-    simp [tateBase, tateLaurent, WeierstrassCurve.b₄]
-  rw [WeierstrassCurve.veluT_eq, hb₂, hb₄, one_mul, nonToricPoint_fst,
-    ← ofPowerSeries_slotSubst_tateUnivA4 ℚ 3 1 1 Nat.one_pos (by norm_num)]
-  simp only [map_add, map_mul, map_pow, map_ofNat, c1X, c1A4]
-
-theorem c1_veluTSum :
-    (tateBase ℚ 3).veluTSum (nonToricSlotSet ℚ 3 1 0) =
-      HahnSeries.ofPowerSeries ℤ ℚ (6 * c1X ^ 2 + c1X + 2 * c1A4) := by
-  rw [WeierstrassCurve.veluTSum, sum_nonToricSlotSet]
-  simp only [Nat.reduceDiv, Finset.Icc_self, Finset.sum_singleton, zero_mul, pow_zero]
-  exact c1_veluT_eq
-
-theorem c1_tateBase_a₄_coeff_three : (tateBase ℚ 3).a₄.coeff 3 = -5 := by
-  change (qExpand ℚ 3 (laurentOfInt ℚ tateA4)).coeff ((3 : ℕ) * (1 : ℤ)) = -5
-  rw [qExpand_coeff_mul, laurentOfInt_apply, show (1 : ℤ) = ((1 : ℕ) : ℤ) from rfl,
-    HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, coeff_one_tateA4, eq_intCast]
-  norm_num
-
 end SpecS7
 
 section SpecS9
-
-def c9core (e : ℕ × ℕ) : ℤ :=
-  if e.1 = e.2 then (0 : ℤ)
-  else if e.2 < e.1 then (if e.1 - e.2 ∣ e.2 then ((e.1 - e.2 : ℕ) : ℤ) ^ 3 else 0)
-  else (if e.2 - e.1 ∣ e.2 then ((e.2 - e.1 : ℕ) : ℤ) ^ 3 else 0)
-
-def c9lhs (p N : ℕ) : ℤ := ∑ k ∈ Finset.Icc 1 (p / 2), ∑ e ∈ reidxLineSet k (p - k) N, c9core e
-
-def c9rhs (p N : ℕ) : ℤ := ∑ d ∈ N.divisors.filter (fun d => ¬ p ∣ N / d), ((d : ℕ) : ℤ) ^ 3
 
 end SpecS9
 

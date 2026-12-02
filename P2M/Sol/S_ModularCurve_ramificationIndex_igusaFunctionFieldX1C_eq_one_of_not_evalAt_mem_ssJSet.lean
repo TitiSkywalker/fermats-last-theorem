@@ -68,21 +68,6 @@ theorem ord_algebraMap {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 := 
 theorem ord_neg (f : F) : v.ord (-f) = v.ord f := by
   simp only [Place.ord, Valuation.map_neg]
 
-theorem min_ord_le_ord_add {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (hfg : f + g ≠ 0) :
-    min (v.ord f) (v.ord g) ≤ v.ord (f + g) := by
-  simp only [Place.ord]
-  have h := v.adicValuation.map_add f g
-  have hf' := v.adicValuation_ne_zero hf
-  have hg' := v.adicValuation_ne_zero hg
-  have hfg' := v.adicValuation_ne_zero hfg
-  rcases le_max_iff.mp h with h1 | h1
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation f) :=
-      (WithZero.log_le_log hfg' hf').mpr h1
-    omega
-  · have : WithZero.log (v.adicValuation (f + g)) ≤ WithZero.log (v.adicValuation g) :=
-      (WithZero.log_le_log hfg' hg').mpr h1
-    omega
-
 theorem ord_add_eq_of_lt {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) (h : v.ord f < v.ord g) :
     v.ord (f + g) = v.ord f := by
   simp only [Place.ord] at h ⊢

@@ -75,21 +75,6 @@ theorem mem_nonunits_comap_iff {K L : Type*} [Field K] [Field L] (A : ValuationS
   rw [ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_nonunits_iff_or, ValuationSubring.mem_comap,
     map_inv₀, map_eq_zero]
 
-theorem mem_nonunits_iff_residue {L : Type*} [Field L] (V : ValuationSubring L) {κ : Type*} [Field κ]
-    (res : ↥V →+* κ) (hres : ∀ y : ↥V, res y ≠ 0 → IsUnit y) (x : L) :
-    x ∈ V.nonunits ↔ ∃ h : x ∈ V, res ⟨x, h⟩ = 0 := by
-  constructor
-  · intro hx
-    have hxV : x ∈ V := (V.valuation_le_one_iff x).mp (le_of_lt hx)
-    refine ⟨hxV, ?_⟩
-    by_contra hne
-    have hu := hres ⟨x, hxV⟩ hne
-    have hmax : (⟨x, hxV⟩ : ↥V) ∈ maximalIdeal ↥V := ValuationSubring.coe_mem_nonunits_iff.mp hx
-    exact hmax hu
-  · rintro ⟨hxV, h0⟩
-    have : (⟨x, hxV⟩ : ↥V) ∈ maximalIdeal ↥V := fun hu => (hu.map res).ne_zero h0
-    exact (ValuationSubring.coe_mem_nonunits_iff (a := ⟨x, hxV⟩)).mpr this
-
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {N : ℕ} [NeZero N]
   {k : Type*} [Field k] [CharP k q] {red : A →+* k}
   {data : ModularPolynomialData q} {hKr : KroneckerCongruence q data}
@@ -98,10 +83,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
 
 variable (R : ProlongationTuple P) (K : IntermediateField ℚ (AlgebraicClosure ℚ))
 
-noncomputable def V₁ : ValuationSubring ↥(fieldOver (N * q) K) := (R.R₁.integers).comap (toBar (N * q) K)
-
-noncomputable def V₂ : ValuationSubring ↥(fieldOver (N * q) K) := (R.R₂.integers).comap (toBar (N * q) K)
-
 theorem jIntegralClosure_le_fieldOver : jIntegralClosure (N * q) A K ≤ (fieldOver (N * q) K).toSubring :=
   fun _ hx => hx.1
 
@@ -109,10 +90,6 @@ theorem jIntegralClosure_le_fieldOver : jIntegralClosure (N * q) A K ≤ (fieldO
   (Subring.inclusion (jIntegralClosure_le_fieldOver (A := A) (N := N) (q := q) K)).toAlgebra
 
 attribute [local instance] algCF
-
-theorem algebraMap_CF_apply (c : ↥(jIntegralClosure (N * q) A K)) :
-    ((algebraMap ↥(jIntegralClosure (N * q) A K) ↥(fieldOver (N * q) K) c : ↥(fieldOver (N * q) K)) :
-      LaurentSeries (AlgebraicClosure ℚ)) = c := rfl
 
 variable [FiniteDimensional ℚ K]
 
@@ -182,97 +159,6 @@ theorem exists_W (𝔭 : Ideal ↥(jIntegralClosure (N * q) A K)) [𝔭.IsPrime]
     rw [map_mul, ← IsScalarTower.algebraMap_apply, ← IsScalarTower.algebraMap_apply] at this
     exact this
 
-theorem mem_iff_mem_nonunits (𝔭 : Ideal ↥(jIntegralClosure (N * q) A K)) [𝔭.IsPrime]
-    (W : ValuationSubring ↥(fieldOver (N * q) K))
-    (hWmem : ∀ x : ↥(fieldOver (N * q) K), x ∈ W ↔ ∃ r s : ↥(jIntegralClosure (N * q) A K), s ∉ 𝔭 ∧
-        x * algebraMap _ ↥(fieldOver (N * q) K) s = algebraMap _ ↥(fieldOver (N * q) K) r)
-    (t : ↥(jIntegralClosure (N * q) A K)) :
-    t ∈ 𝔭 ↔ algebraMap _ ↥(fieldOver (N * q) K) t ∈ W.nonunits := by
-  have hinj : Function.Injective (algebraMap ↥(jIntegralClosure (N * q) A K) ↥(fieldOver (N * q) K)) :=
-    fun a b h => Subtype.ext (congrArg (fun z : ↥(fieldOver (N * q) K) => (z : LaurentSeries (AlgebraicClosure ℚ))) h)
-  rw [ValuationSubring.mem_nonunits_iff_or]
-  constructor
-  · intro ht
-    by_cases ht0 : algebraMap _ ↥(fieldOver (N * q) K) t = 0
-    · exact Or.inl ht0
-    · refine Or.inr (fun hinv => ?_)
-      obtain ⟨r, s, hs, hrs⟩ := (hWmem _).mp hinv
-      apply hs
-      have hsrt : s = r * t := by
-        apply hinj
-        rw [map_mul, ← hrs]
-        field_simp
-      rw [hsrt]
-      exact 𝔭.mul_mem_left r ht
-  · rintro (h0 | hinv)
-    · have : t = 0 := hinj (by rw [h0, map_zero])
-      rw [this]; exact 𝔭.zero_mem
-    · by_contra ht
-      apply hinv
-      refine (hWmem _).mpr ⟨1, t, ht, ?_⟩
-      have ht0 : algebraMap _ ↥(fieldOver (N * q) K) t ≠ 0 := by
-        intro h0; apply ht
-        have : t = 0 := hinj (by rw [h0, map_zero])
-        rw [this]; exact 𝔭.zero_mem
-      rw [inv_mul_cancel₀ ht0, map_one]
-
-theorem c1b_of_W_eq (hqN : ¬ q ∣ N)
-    (𝔭 : Ideal ↥(jIntegralClosure (N * q) A K)) [𝔭.IsPrime]
-    (W : ValuationSubring ↥(fieldOver (N * q) K))
-    (hWmem : ∀ x : ↥(fieldOver (N * q) K), x ∈ W ↔ ∃ r s : ↥(jIntegralClosure (N * q) A K), s ∉ 𝔭 ∧
-        x * algebraMap _ ↥(fieldOver (N * q) K) s = algebraMap _ ↥(fieldOver (N * q) K) r)
-    (hW : W = V₁ R K ∨ W = V₂ R K) :
-    (∀ (t : ↥(modularFunctionFieldBar (N * q))) (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K),
-        (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K)) ∈ 𝔭 ↔
-          ∃ h₁ : t ∈ R.R₁.integers, R.residue₁ ⟨t, h₁⟩ = 0) ∨
-    (∀ (t : ↥(modularFunctionFieldBar (N * q))) (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K),
-        (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K)) ∈ 𝔭 ↔
-          ∃ h₂ : t ∈ R.R₂.integers, R.residue₂ ⟨t, h₂⟩ = 0) := by
-  have key : ∀ (t : ↥(modularFunctionFieldBar (N * q))) (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K),
-      toBar (N * q) K (algebraMap _ ↥(fieldOver (N * q) K) (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K))) = t :=
-    fun t ht => Subtype.ext rfl
-  rcases hW with rfl | rfl
-  · left
-    intro t ht
-    rw [mem_iff_mem_nonunits K 𝔭 _ hWmem, V₁, mem_nonunits_comap_iff, key t ht,
-      mem_nonunits_iff_residue R.R₁.integers R.R₁.residue (fun y hy => R.R₁.isUnit_of_residue_ne_zero hy)]
-    constructor
-    · rintro ⟨h₁, h0⟩; exact ⟨h₁, by rw [residue₁_apply, h0, map_zero]⟩
-    · rintro ⟨h₁, h0⟩
-      refine ⟨h₁, ?_⟩
-      rw [residue₁_apply] at h0
-      exact (map_eq_zero_iff _ R.ι.injective).mp h0
-  · right
-    intro t ht
-    rw [mem_iff_mem_nonunits K 𝔭 _ hWmem, V₂, mem_nonunits_comap_iff, key t ht,
-      mem_nonunits_iff_residue R.R₂.integers R.R₂.residue (fun y hy => R.R₂.isUnit_of_residue_ne_zero hy)]
-    constructor
-    · rintro ⟨h₂, h0⟩; exact ⟨h₂, by rw [residue₂_apply, h0, map_zero]⟩
-    · rintro ⟨h₂, h0⟩
-      refine ⟨h₂, ?_⟩
-      rw [residue₂_apply] at h0
-      exact (map_eq_zero_iff _ R.ι.injective).mp h0
-
-theorem c1b_of_vert (hqN : ¬ q ∣ N)
-    (𝔭 : Ideal ↥(jIntegralClosure (N * q) A K)) [𝔭.IsPrime]
-    (W : ValuationSubring ↥(fieldOver (N * q) K))
-    (hWmem : ∀ x : ↥(fieldOver (N * q) K), x ∈ W ↔ ∃ r s : ↥(jIntegralClosure (N * q) A K), s ∉ 𝔭 ∧
-        x * algebraMap _ ↥(fieldOver (N * q) K) s = algebraMap _ ↥(fieldOver (N * q) K) r)
-    {O : Type*} [CommRing O] [IsLocalRing O] [Algebra O ↥(fieldOver (N * q) K)]
-    (hVERT : ∀ V' : ValuationSubring ↥(fieldOver (N * q) K), V' ≠ ⊤ →
-      (∀ x : O, algebraMap O ↥(fieldOver (N * q) K) x ∈ V') →
-      (∀ x ∈ maximalIdeal O, algebraMap O ↥(fieldOver (N * q) K) x ∈ V'.nonunits) →
-      V' = V₁ R K ∨ V' = V₂ R K)
-    (hWtop : W ≠ ⊤) (hOW : ∀ x : O, algebraMap O ↥(fieldOver (N * q) K) x ∈ W)
-    (hdomW : ∀ x ∈ maximalIdeal O, algebraMap O ↥(fieldOver (N * q) K) x ∈ W.nonunits) :
-    (∀ (t : ↥(modularFunctionFieldBar (N * q))) (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K),
-        (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K)) ∈ 𝔭 ↔
-          ∃ h₁ : t ∈ R.R₁.integers, R.residue₁ ⟨t, h₁⟩ = 0) ∨
-    (∀ (t : ↥(modularFunctionFieldBar (N * q))) (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K),
-        (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K)) ∈ 𝔭 ↔
-          ∃ h₂ : t ∈ R.R₂.integers, R.residue₂ ⟨t, h₂⟩ = 0) :=
-  c1b_of_W_eq R K hqN 𝔭 W hWmem (hVERT W hWtop hOW hdomW)
-
 end C1bGlue
 p2m_reactivate "P2MW.S_ModularCurve_exists_mul_eq_of_height_one_of_natCast_mem_level.C1bGlue"
 
@@ -322,9 +208,6 @@ variable (M : ℕ) [NeZero M]
 noncomputable abbrev τ (σ : Lb ≃ₐ[ℚ] Lb) : ↥(modularFunctionFieldBar M) ≃+* ↥(modularFunctionFieldBar M) :=
   arithmeticRingAut (modularFunctionFieldFull M) σ
 
-theorem coe_τ (σ : Lb ≃ₐ[ℚ] Lb) (x : ↥(modularFunctionFieldBar M)) :
-    ((τ M σ x : ↥(modularFunctionFieldBar M)) : LaurentSeries Lb) = coeffMap (σ : Lb →+* Lb) (x : LaurentSeries Lb) := rfl
-
 theorem τ_algebraMap (σ : Lb ≃ₐ[ℚ] Lb) (a : Lb) :
     τ M σ (algebraMap Lb ↥(modularFunctionFieldBar M) a) = algebraMap Lb ↥(modularFunctionFieldBar M) (σ a) :=
   arithmeticRingAut_algebraMap (modularFunctionFieldFull M) σ a
@@ -345,9 +228,6 @@ noncomputable def fixedSubfield (σ : Lb ≃ₐ[ℚ] Lb) : Subfield (LaurentSeri
   inv_mem' a ha := by
     show coeffMap (σ : Lb →+* Lb) a⁻¹ = a⁻¹
     rw [map_inv₀, show coeffMap (σ : Lb →+* Lb) a = a from ha]
-
-theorem mem_fixedSubfield_iff (σ : Lb ≃ₐ[ℚ] Lb) (x : LaurentSeries Lb) :
-    x ∈ fixedSubfield σ ↔ coeffMap (σ : Lb →+* Lb) x = x := Iff.rfl
 
 theorem fieldOver_le_fixedSubfield (K : IntermediateField ℚ Lb) (σ : Lb ≃ₐ[ℚ] Lb) (hσ : ∀ c : ↥K, σ c = c) :
     fieldOver M K ≤ fixedSubfield σ := by
@@ -599,211 +479,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} 
 
 variable (R : ProlongationTuple P) (hqN : ¬ q ∣ N)
 
-def IntExp (f : ↥(modularFunctionFieldBar (N * q))) : Prop :=
-  ∃ x y : LaurentSeries ↥A, coeffMap (IsLocalRing.residue ↥A) y ≠ 0 ∧
-    (f : LaurentSeries Lb) * coeffMap A.subtype y = coeffMap A.subtype x
-
-def IntExpAL (f : ↥(modularFunctionFieldBar (N * q))) : Prop :=
-  ∃ x y : LaurentSeries ↥A, coeffMap (IsLocalRing.residue ↥A) y ≠ 0 ∧
-    ((atkinLehnerBar N q f : ↥(modularFunctionFieldBar (N * q))) : LaurentSeries Lb) * coeffMap A.subtype y
-      = coeffMap A.subtype x
-
-include hqN in
-theorem residue₁_const (a : ↥A) :
-    ∃ h : algebraMap Lb ↥(modularFunctionFieldBar (N * q)) (a : Lb) ∈ R.R₁.integers,
-      R.residue₁ ⟨_, h⟩ = algebraMap k ↥(modularFunctionFieldC k N) (red a) := by
-  obtain ⟨h₁, -, -, -, e1, -, -, -⟩ := R.residue_jFun_sub_jQFun_sub hqN (0 : A)
-  obtain ⟨h₁', -, -, -, e1', -, -, -⟩ := R.residue_jFun_sub_jQFun_sub hqN a
-  have hmem : algebraMap Lb ↥(modularFunctionFieldBar (N * q)) (a : Lb) ∈ R.R₁.integers :=
-    (R.R₁.algebraMap_mem_iff (a : Lb)).mpr a.2
-  refine ⟨hmem, ?_⟩
-  have hx : (⟨_, hmem⟩ : ↥R.R₁.integers) = ⟨_, h₁⟩ - ⟨_, h₁'⟩ := by
-    apply Subtype.ext
-    show algebraMap Lb ↥(modularFunctionFieldBar (N * q)) (a : Lb) = _
-    simp only [AddSubgroupClass.coe_sub, ZeroMemClass.coe_zero, map_zero, sub_zero, sub_sub_cancel]
-  rw [hx, map_sub, e1, e1', map_zero, map_zero, sub_zero, sub_sub_cancel]
-
-include hqN in
-theorem residue₂_const (a : ↥A) :
-    ∃ h : algebraMap Lb ↥(modularFunctionFieldBar (N * q)) (a : Lb) ∈ R.R₂.integers,
-      R.residue₂ ⟨_, h⟩ = algebraMap k ↥(modularFunctionFieldC k N) (red a) := by
-  obtain ⟨-, h₂, -, -, -, e2, -, -⟩ := R.residue_jFun_sub_jQFun_sub hqN (0 : A)
-  obtain ⟨-, h₂', -, -, -, e2', -, -⟩ := R.residue_jFun_sub_jQFun_sub hqN a
-  have hmem : algebraMap Lb ↥(modularFunctionFieldBar (N * q)) (a : Lb) ∈ R.R₂.integers :=
-    (R.R₂.algebraMap_mem_iff (a : Lb)).mpr a.2
-  refine ⟨hmem, ?_⟩
-  have hx : (⟨_, hmem⟩ : ↥R.R₂.integers) = ⟨_, h₂⟩ - ⟨_, h₂'⟩ := by
-    apply Subtype.ext
-    show algebraMap Lb ↥(modularFunctionFieldBar (N * q)) (a : Lb) = _
-    simp only [AddSubgroupClass.coe_sub, ZeroMemClass.coe_zero, map_zero, sub_zero, sub_sub_cancel]
-  rw [hx, map_sub, e2, e2', map_zero, map_zero, sub_zero, sub_sub_cancel]
-
-include hqN in
-theorem residue₁_jFun :
-    ∃ h : ProlongationTuple.jFun N q ∈ R.R₁.integers, R.residue₁ ⟨_, h⟩ = jGeomGen k N := by
-  obtain ⟨h₁, -, -, -, e1, -, -, -⟩ := R.residue_jFun_sub_jQFun_sub hqN (0 : A)
-  have hmem : ProlongationTuple.jFun N q ∈ R.R₁.integers := by
-    have := h₁; simpa using this
-  refine ⟨hmem, ?_⟩
-  have hx : (⟨_, hmem⟩ : ↥R.R₁.integers) = ⟨_, h₁⟩ := Subtype.ext (by simp)
-  rw [hx, e1, map_zero, map_zero, sub_zero]
-
-include hqN in
-theorem residue₂_jFun :
-    ∃ h : ProlongationTuple.jFun N q ∈ R.R₂.integers, R.residue₂ ⟨_, h⟩ = jGeomGen k N ^ q := by
-  obtain ⟨-, h₂, -, -, -, e2, -, -⟩ := R.residue_jFun_sub_jQFun_sub hqN (0 : A)
-  have hmem : ProlongationTuple.jFun N q ∈ R.R₂.integers := by
-    have := h₂; simpa using this
-  refine ⟨hmem, ?_⟩
-  have hx : (⟨_, hmem⟩ : ↥R.R₂.integers) = ⟨_, h₂⟩ := Subtype.ext (by simp)
-  rw [hx, e2, map_zero, map_zero, sub_zero]
-
-omit [CharP k q] in
-theorem aeval_jGeomGen_pow_ne_zero {n : ℕ} (hn : n ≠ 0) {p : Polynomial k} (hp : p ≠ 0) :
-    Polynomial.aeval (jGeomGen k N ^ n) p ≠ 0 := by
-  intro h
-  apply hp
-  refine transcendental_iff.mp ((transcendental_jqModC k).pow (Nat.pos_of_ne_zero hn)) p ?_
-  have hc := congrArg (fun z : ↥(modularFunctionFieldC k N) => (z : LaurentSeries k)) h
-  simp only [ZeroMemClass.coe_zero] at hc
-  have h2 := Polynomial.aeval_algHom_apply (modularFunctionFieldC k N).val (jGeomGen k N ^ n) p
-
-  have h3 : ((modularFunctionFieldC k N).val (jGeomGen k N ^ n) : LaurentSeries k) = jqModC k ^ n := by
-    rw [map_pow]; rfl
-  rw [h3] at h2
-  rw [h2]
-  exact hc
-
-omit [CharP k q] in
-variable (N k) in
-
-theorem jGeomGen_sub_pow_ne_zero' : jGeomGen k N - (jGeomGen k N ^ q) ^ q ≠ 0 := by
-  intro h
-  have hq : 1 < q ^ 2 := Nat.one_lt_pow (by norm_num) (Fact.out : q.Prime).one_lt
-  apply FiniteField.X_pow_card_sub_X_ne_zero k hq
-  refine transcendental_iff.mp (transcendental_jqModC k) _ ?_
-  have hc := congrArg (fun z : ↥(modularFunctionFieldC k N) => (z : LaurentSeries k)) h
-  simp only [AddSubgroupClass.coe_sub, SubmonoidClass.coe_pow, coe_jGeomGen, ZeroMemClass.coe_zero] at hc
-  have hc' : (jqModC k ^ q) ^ q = jqModC k := (sub_eq_zero.mp hc).symm
-  rw [map_sub, map_pow, Polynomial.aeval_X, pow_two, pow_mul, hc', sub_self]
-
-include R hqN in
-theorem map_red_ne_zero {p : Polynomial ↥A} (hp : p.map (IsLocalRing.residue ↥A) ≠ 0) : p.map red ≠ 0 := by
-  have hred : red = R.redBar.comp (IsLocalRing.residue ↥A) := RingHom.ext (fun a => (R.redBar_residue a).symm)
-  rw [hred, ← Polynomial.map_map]
-  exact fun h => hp (Polynomial.map_injective _ R.redBar.injective (by rw [h, Polynomial.map_zero]))
-
-include hqN in
-
-theorem valuation_integersFst_aeval_jFun (p : Polynomial ↥A) (hp : p.map (IsLocalRing.residue ↥A) ≠ 0) :
-    R.R₁.integers.valuation (Polynomial.aeval (ProlongationTuple.jFun N q) (p.map (algebraMap ↥A Lb))) = 1 := by
-  classical
-  obtain ⟨hJ, eJ⟩ := residue₁_jFun R hqN
-  let φ : ↥A →+* ↥R.R₁.integers := ((algebraMap Lb ↥(modularFunctionFieldBar (N * q))).comp A.subtype).codRestrict
-    R.R₁.integers.toSubring (fun a => (R.R₁.algebraMap_mem_iff (a : Lb)).mpr a.2)
-  let X : ↥R.R₁.integers := Polynomial.eval₂ φ ⟨_, hJ⟩ p
-  have hX : (X : ↥(modularFunctionFieldBar (N * q))) = Polynomial.aeval (ProlongationTuple.jFun N q) (p.map (algebraMap ↥A Lb)) := by
-    show R.R₁.integers.toSubring.subtype (Polynomial.eval₂ φ ⟨_, hJ⟩ p) = _
-    rw [Polynomial.hom_eval₂, Polynomial.aeval_def, Polynomial.eval₂_map]
-    rfl
-  have hres : R.residue₁ X = Polynomial.aeval (jGeomGen k N) (p.map red) := by
-    show R.residue₁ (Polynomial.eval₂ φ ⟨_, hJ⟩ p) = _
-    rw [Polynomial.hom_eval₂, eJ, Polynomial.aeval_def, Polynomial.eval₂_map]
-    congr 1
-    refine RingHom.ext (fun a => ?_)
-    obtain ⟨ha, ea⟩ := residue₁_const R hqN a
-    exact ea
-  have hne : R.residue₁ X ≠ 0 := by
-    rw [hres, ← pow_one (jGeomGen k N)]
-    exact aeval_jGeomGen_pow_ne_zero one_ne_zero (map_red_ne_zero R hqN hp)
-  have hunit : IsUnit X := by
-    apply R.R₁.isUnit_of_residue_ne_zero
-    intro h0; apply hne
-    rw [residue₁_apply, h0, map_zero]
-  rw [← hX]
-  exact (R.R₁.integers.valuation_eq_one_iff X).mp hunit
-
-include hqN in
-
-theorem valuation_integersSnd_aeval_jFun (p : Polynomial ↥A) (hp : p.map (IsLocalRing.residue ↥A) ≠ 0) :
-    R.R₂.integers.valuation (Polynomial.aeval (ProlongationTuple.jFun N q) (p.map (algebraMap ↥A Lb))) = 1 := by
-  classical
-  obtain ⟨hJ, eJ⟩ := residue₂_jFun R hqN
-  let φ : ↥A →+* ↥R.R₂.integers := ((algebraMap Lb ↥(modularFunctionFieldBar (N * q))).comp A.subtype).codRestrict
-    R.R₂.integers.toSubring (fun a => (R.R₂.algebraMap_mem_iff (a : Lb)).mpr a.2)
-  let X : ↥R.R₂.integers := Polynomial.eval₂ φ ⟨_, hJ⟩ p
-  have hX : (X : ↥(modularFunctionFieldBar (N * q))) = Polynomial.aeval (ProlongationTuple.jFun N q) (p.map (algebraMap ↥A Lb)) := by
-    show R.R₂.integers.toSubring.subtype (Polynomial.eval₂ φ ⟨_, hJ⟩ p) = _
-    rw [Polynomial.hom_eval₂, Polynomial.aeval_def, Polynomial.eval₂_map]
-    rfl
-  have hres : R.residue₂ X = Polynomial.aeval (jGeomGen k N ^ q) (p.map red) := by
-    show R.residue₂ (Polynomial.eval₂ φ ⟨_, hJ⟩ p) = _
-    rw [Polynomial.hom_eval₂, eJ, Polynomial.aeval_def, Polynomial.eval₂_map]
-    congr 1
-    refine RingHom.ext (fun a => ?_)
-    obtain ⟨ha, ea⟩ := residue₂_const R hqN a
-    exact ea
-  have hne : R.residue₂ X ≠ 0 := by
-    rw [hres]
-    exact aeval_jGeomGen_pow_ne_zero (Fact.out : q.Prime).ne_zero (map_red_ne_zero R hqN hp)
-  have hunit : IsUnit X := by
-    apply R.R₂.isUnit_of_residue_ne_zero
-    intro h0; apply hne
-    rw [residue₂_apply, h0, map_zero]
-  rw [← hX]
-  exact (R.R₂.integers.valuation_eq_one_iff X).mp hunit
-
-include R hqN in
-
-theorem liesOverPrime : A.LiesOverPrime q := by
-  show ((q : ℕ) : Lb) ∈ A.nonunits
-  have hq : ((q : ℕ) : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
-    rw [← IsLocalRing.residue_eq_zero_iff, ← map_eq_zero_iff _ R.redBar.injective, R.redBar_residue, map_natCast]
-    exact CharP.cast_eq_zero k q
-  have := (ValuationSubring.coe_mem_nonunits_iff (a := ((q : ℕ) : ↥A))).mpr hq
-  simpa using this
-
-include hqN in
-theorem integersFst_ne_integersSnd : R.R₁.integers ≠ R.R₂.integers := by
-  obtain ⟨h₁, h₂, h₃, h₄, e1, e2, e3, e4⟩ := R.residue_jFun_sub_jQFun_sub hqN (0 : A)
-
-  set g : ↥(modularFunctionFieldBar (N * q)) :=
-    (ProlongationTuple.jQFun N q - algebraMap Lb _ ((0 : A) : Lb)) - (ProlongationTuple.jFun N q - algebraMap Lb _ ((0 : A) : Lb)) ^ q
-    with hg
-  have hg₁ : g ∈ R.R₁.integers := sub_mem h₃ (pow_mem h₁ q)
-  have hg₂ : g ∈ R.R₂.integers := sub_mem h₄ (pow_mem h₂ q)
-  have hres₁ : R.residue₁ ⟨g, hg₁⟩ = 0 := by
-    have : (⟨g, hg₁⟩ : ↥R.R₁.integers) = ⟨_, h₃⟩ - ⟨_, h₁⟩ ^ q := Subtype.ext rfl
-    rw [this, map_sub, map_pow, e3, e1]
-    simp only [map_zero, sub_zero, sub_self]
-  have hres₂ : R.residue₂ ⟨g, hg₂⟩ ≠ 0 := by
-    have : (⟨g, hg₂⟩ : ↥R.R₂.integers) = ⟨_, h₄⟩ - ⟨_, h₂⟩ ^ q := Subtype.ext rfl
-    rw [this, map_sub, map_pow, e4, e2]
-    simp only [map_zero, sub_zero]
-    exact jGeomGen_sub_pow_ne_zero' N k
-  have hunit₂ : IsUnit (⟨g, hg₂⟩ : ↥R.R₂.integers) := by
-    apply R.R₂.isUnit_of_residue_ne_zero
-    intro h0; apply hres₂; rw [residue₂_apply, h0, map_zero]
-  have hg0 : g ≠ 0 := fun h0 => hres₂ (by
-    have : (⟨g, hg₂⟩ : ↥R.R₂.integers) = 0 := Subtype.ext h0
-    rw [this, map_zero])
-  have hinv₂ : g⁻¹ ∈ R.R₂.integers := inv_mem_of_isUnit _ hg₂ hunit₂
-  intro heq
-  have hinv₁ : g⁻¹ ∈ R.R₁.integers := heq ▸ hinv₂
-  have h1 : R.residue₁ (⟨g, hg₁⟩ * ⟨g⁻¹, hinv₁⟩) = 1 := by
-    have : (⟨g, hg₁⟩ * ⟨g⁻¹, hinv₁⟩ : ↥R.R₁.integers) = 1 := Subtype.ext (mul_inv_cancel₀ hg0)
-    rw [this, map_one]
-  rw [map_mul, hres₁, zero_mul] at h1
-  exact zero_ne_one h1
-
-include hqN in
-theorem gaussLike_integersFst : JLine.GaussLike A (ProlongationTuple.jFun N q) R.R₁.integers :=
-  ⟨fun a => R.R₁.algebraMap_mem_iff a, (residue₁_jFun R hqN).1, valuation_integersFst_aeval_jFun R hqN⟩
-
-include hqN in
-theorem gaussLike_integersSnd : JLine.GaussLike A (ProlongationTuple.jFun N q) R.R₂.integers :=
-  ⟨fun a => R.R₂.algebraMap_mem_iff a, (residue₂_jFun R hqN).1, valuation_integersSnd_aeval_jFun R hqN⟩
-
 omit [Fact q.Prime] [NeZero N] [CharP k q] in
 theorem algebraMap_laurentSeries_eq_single' {R₀ : Type*} [CommRing R₀] (c : R₀) :
     algebraMap R₀ (LaurentSeries R₀) c = HahnSeries.single 0 c := by
@@ -903,34 +578,6 @@ theorem gaussLike_of_forall_mem_iff_integralExpansion
     have hu : IsUnit (⟨f, hfG⟩ : ↥G) :=
       ⟨⟨⟨f, hfG⟩, ⟨f⁻¹, hfiG⟩, Subtype.ext (mul_inv_cancel₀ hf0), Subtype.ext (inv_mul_cancel₀ hf0)⟩, rfl⟩
     exact (G.valuation_eq_one_iff ⟨f, hfG⟩).mp hu
-
-include hqN in
-
-theorem eq_integersFst_or_eq_integersSnd_of_gaussLike (W : ValuationSubring ↥(modularFunctionFieldBar (N * q)))
-    (hW : JLine.GaussLike A (ProlongationTuple.jFun N q) W) :
-    W = R.R₁.integers ∨ W = R.R₂.integers := by
-  haveI : NeZero q := ⟨(Fact.out : q.Prime).ne_zero⟩
-  have hA := liesOverPrime R hqN
-  obtain ⟨Rp, h1, -, -, -, -, -, h5⟩ :=
-    ModularCurve.exists_regularProlongation_pair_valuationSubring_eq_or_eq_of_not_dvd N q hqN A hA
-  have hG0 : JLine.GaussLike A (ProlongationTuple.jFun N q) (Rp 0).integers :=
-    gaussLike_of_forall_mem_iff_integralExpansion (Rp 0).integers h1
-  have key : ∀ U : ValuationSubring ↥(modularFunctionFieldBar (N * q)), JLine.GaussLike A (ProlongationTuple.jFun N q) U →
-      U = (Rp 0).integers ∨ U = (Rp 1).integers := fun U hU =>
-    h5 U (fun e he => JLine.mem_iff_mem_of_mem_adjoin hU hG0 he)
-  have k1 := key _ (gaussLike_integersFst R hqN)
-  have k2 := key _ (gaussLike_integersSnd R hqN)
-  have kW := key _ hW
-  have hne := integersFst_ne_integersSnd R hqN
-  rcases k1 with k1 | k1 <;> rcases k2 with k2 | k2
-  · exact absurd (k1.trans k2.symm) hne
-  · rcases kW with kW | kW
-    · exact Or.inl (kW.trans k1.symm)
-    · exact Or.inr (kW.trans k2.symm)
-  · rcases kW with kW | kW
-    · exact Or.inr (kW.trans k2.symm)
-    · exact Or.inl (kW.trans k1.symm)
-  · exact absurd (k1.trans k2.symm) hne
 
 end GaussID
 p2m_reactivate "P2MW.S_ModularCurve_exists_mul_eq_of_height_one_of_natCast_mem_level.C1bGlue"

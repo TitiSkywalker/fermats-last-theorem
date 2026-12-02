@@ -27,9 +27,6 @@ local notation "G" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion K v))
 local notation "Mat" => (Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletion K v))
 local notation "Fˣ" => ((HeightOneSpectrum.adicCompletion K v)ˣ)
 
-theorem coe_modulus_eq_norm (x : F) : ((modulus x : ℝ≥0) : ℝ) = ‖x‖ := by
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm K v x, coe_nnnorm]
-
 theorem modulus_eq_nnnorm (x : F) : modulus x = ‖x‖₊ :=
   LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm K v x
 
@@ -305,22 +302,10 @@ scoped instance locallyCompactSpace_unip : LocallyCompactSpace ↥(unip : Subgro
 
 def cellMap (q : Q) : G := lowerUnipotentGL2 q.2.2.2 * diagUnits2 q.2.2.1 q.2.1 * unipotentGL2 q.1
 
-theorem cellMap_eq :
-    (cellMap : Q → G) = fun q => lowerUnipotentGL2 q.2.2.2 * diagUnits2 q.2.2.1 q.2.1 * unipotentGL2 q.1 := rfl
-
 theorem ent_cellMap (q : Q) :
     ent (cellMap q) 0 0 = q.2.2.1 ∧ ent (cellMap q) 0 1 = q.2.2.1 * q.1 ∧
       ent (cellMap q) 1 0 = q.2.2.2 * q.2.2.1 ∧ ent (cellMap q) 1 1 = q.2.2.2 * q.2.2.1 * q.1 + q.2.1 := by
   simp [cellMap, ent, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two, lowerUnipotentGL2_coe, unipotentGL2_coe]
-
-theorem continuous_cellMap : Continuous (cellMap : Q → G) := by
-  have hL : Continuous fun q : Q => (lowerUnipotentGL2 q.2.2.2 : G) :=
-    continuous_lowerUnipotentGL2.comp (continuous_snd.comp (continuous_snd.comp continuous_snd))
-  have hD : Continuous fun q : Q => (diagUnits2 q.2.2.1 q.2.1 : G) :=
-    continuous_diagUnits2.comp ((continuous_fst.comp (continuous_snd.comp continuous_snd)).prodMk
-      (continuous_fst.comp continuous_snd))
-  have hU : Continuous fun q : Q => (unipotentGL2 q.1 : G) := continuous_unipotentGL2.comp continuous_fst
-  exact (hL.mul hD).mul hU
 
 def bPart (q : Q) : ↥(lowerTri : Subgroup G) :=
   ⟨lowerUnipotentGL2 q.2.2.2 * diagUnits2 q.2.2.1 q.2.1, lowerUnipotentGL2_mul_diagUnits2_mem _ _ _⟩
@@ -414,8 +399,6 @@ def XiHomeo : Q ≃ₜ P where
   right_inv := Xi_XiInv
   continuous_toFun := continuous_Xi
   continuous_invFun := continuous_XiInv
-
-theorem XiHomeo_apply (q : Q) : XiHomeo q = Xi q := rfl
 
 theorem Xi_surjective : Function.Surjective (Xi : Q → P) := (XiHomeo (K := K) (v := v)).surjective
 
@@ -606,8 +589,6 @@ local notation "Q" => (Coord K v)
 local notation "P" => (Pgrp K v)
 
 def wt (q : Q) : ℝ≥0∞ := (modulus (((q.2.2.1 * (q.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0∞)
-
-theorem wt_eq : (wt : Q → ℝ≥0∞) = fun q => (modulus (((q.2.2.1 * (q.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0∞) := rfl
 
 theorem continuous_wt_nnreal : Continuous fun q : Q => (modulus (((q.2.2.1 * (q.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0) := by
   have h : (fun q : Q => (modulus (((q.2.2.1 * (q.2.1)⁻¹ : Fˣ)) : F) : ℝ≥0)) =

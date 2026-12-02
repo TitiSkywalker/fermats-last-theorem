@@ -183,8 +183,6 @@ def rho₁ : ↥S →ₐ[↥V] KOne V Fb resV hker φ where
     rw [algebraMap_VKOne_apply, Lmap_residue, ← hρ₁ v]
     congr 1
 
-theorem rho₁_apply (s : ↥S) : (rho₁ V resV hker φ R₁ S hS₁ hV₁ hρ₁ s : Fb) = R₁.residue ⟨(s : F), hS₁ _ s.2⟩ := rfl
-
 include hV₂ hρ₂ in
 
 def rho₂ : ↥S →ₐ[↥V] KTwo V Fb resV hker φ where
@@ -205,8 +203,6 @@ def rho₂ : ↥S →ₐ[↥V] KTwo V Fb resV hker φ where
     show (R₂.residue ⟨((algebraMap ↥V ↥S v : ↥S) : F), _⟩ : Fb) = algebraMap ↥V (KTwo V Fb resV hker φ) v
     rw [algebraMap_VKTwo_apply, Lmap_residue, ← hρ₂ v]
     congr 1
-
-theorem rho₂_apply (s : ↥S) : (rho₂ V resV hker φ R₂ S hS₂ hV₂ hρ₂ s : Fb) = R₂.residue ⟨(s : F), hS₂ _ s.2⟩ := rfl
 
 include hker hV₁ hρ₁ hV₂ hρ₂ in
 
@@ -347,9 +343,6 @@ def resVα (R₁ : RegularProlongation A F Fb) (α : K →ₐ[L] F) : ↥(R₁.i
       Subtype.ext (map_add α _ _)
     rw [this, map_add]
 
-theorem resVα_apply (R₁ : RegularProlongation A F Fb) (α : K →ₐ[L] F) (v : ↥(R₁.integers.comap α.toRingHom)) :
-    resVα R₁ α v = R₁.residue ⟨α (v : K), v.2⟩ := rfl
-
 theorem residue_alpha_eq_zero_of_mem_maximalIdeal (R₁ : RegularProlongation A F Fb) (α : K →ₐ[L] F)
     (v : ↥(R₁.integers.comap α.toRingHom)) (hv : v ∈ maximalIdeal ↥(R₁.integers.comap α.toRingHom)) :
     R₁.residue ⟨α (v : K), v.2⟩ = 0 := by
@@ -374,13 +367,6 @@ theorem mem_integers_of_mem_adjoin {V₀ : Type*} [CommRing V₀] [Algebra V₀ 
   let toR : V₀ →+* ↥R.integers := RingHom.codRestrict (algebraMap V₀ F) R.integers hV
   refine Algebra.adjoin_induction (fun x hx => ?_) (fun v => hV v) (fun _ _ _ _ => add_mem) (fun _ _ _ _ => mul_mem) hg
   exact mem_of_isIntegral_tower R.integers toR (fun _ => rfl) (hint x hx)
-
-omit [Algebra L K] [Algebra L F] [Algebra (ResidueField ↥A) Fb] in
-
-theorem span_adjoin_eq_top {V₀ : Type*} [CommRing V₀] [Algebra V₀ F] [Algebra K F] (s : Finset F)
-    (hspan : Submodule.span K (↑s : Set F) = ⊤) :
-    Submodule.span K ((Algebra.adjoin V₀ (↑s : Set F) : Subalgebra V₀ F) : Set F) = ⊤ :=
-  eq_top_iff.mpr (hspan ▸ Submodule.span_mono Algebra.subset_adjoin)
 
 end Common
 p2m_reactivate "P2MW.S_ModularCurve_XHDRModelAtP_exists_mapDomain_sp_eq_ord_and_ord_frob_eq_add_of_norm_of_prolongationDatum.Ws49 P2MW.S_ModularCurve_XHDRModelAtP_exists_mapDomain_sp_eq_ord_and_ord_frob_eq_add_of_norm_of_prolongationDatum.Ws49.NormRed"

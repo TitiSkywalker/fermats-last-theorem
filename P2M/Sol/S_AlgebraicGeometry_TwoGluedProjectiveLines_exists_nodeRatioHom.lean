@@ -61,15 +61,6 @@ lemma map_homOfLE_rfl {M : X.Modules} {U : X.Opens} (h : U ≤ U) (s : Γ(M, U))
   rw [this, op_id, M.presheaf.map_id]
   rfl
 
-lemma map_map {M : X.Modules} {U V W : X.Opens} (i : V ⟶ U) (j : W ⟶ V) (s : Γ(M, U)) :
-    M.presheaf.map j.op (M.presheaf.map i.op s) = M.presheaf.map (j ≫ i).op s := by
-  rw [← CategoryTheory.comp_apply, ← M.presheaf.map_comp]
-  rfl
-
-lemma map_congr {M : X.Modules} {U V : X.Opens} (i j : V ⟶ U) (s : Γ(M, U)) :
-    M.presheaf.map i.op s = M.presheaf.map j.op s := by
-  rw [Subsingleton.elim i j]
-
 lemma map_toUnitSection_one {U V : X.Opens} (i : V ⟶ U) :
     (𝟙_ X.Modules).presheaf.map i.op (toUnitSection U (1 : Γ(X, U))) = toUnitSection V 1 := by
   apply ofUnitSection_injective
@@ -145,18 +136,6 @@ lemma pullbackComp_hom_app_app_pullbackLocalSection {Z : Scheme.{u}} (g : Z ⟶ 
     pullbackLocalSection g (pullbackLocalSection f s) at h
   rw [← h]
   exact iso_inv_hom_app_apply ((pullbackComp g f).app M) _ _
-
-lemma pullbackCongr_hom_app_app_pullbackLocalSection {f g : X ⟶ Y} (h : f = g) (M : Y.Modules)
-    (U : Y.Opens) (s : Γ(M, U)) :
-    ((pullbackCongr h).hom.app M).app (f ⁻¹ᵁ U) (pullbackLocalSection f s) =
-      ((Modules.pullback g).obj M).presheaf.map
-        (eqToHom (show f ⁻¹ᵁ U = g ⁻¹ᵁ U by rw [h])).op (pullbackLocalSection g s) := by
-  subst h
-  simp [pullbackCongr]
-
-lemma map_id_apply {M : X.Modules} {U : X.Opens} (s : Γ(M, U)) : M.presheaf.map (𝟙 (op U)) s = s := by
-  rw [M.presheaf.map_id]
-  rfl
 
 end General
 
@@ -247,10 +226,6 @@ noncomputable def ratio {N : (Spec (CommRingCat.of k)).Modules}
 
 theorem ratio_val {N : (Spec (CommRingCat.of k)).Modules} (t t' : N ≅ 𝟙_ (Spec (CommRingCat.of k)).Modules) :
     (ratio k t t' : k) = scalarOfEnd k (t.inv ≫ t'.hom) := rfl
-
-theorem ratio_self {N : (Spec (CommRingCat.of k)).Modules} (t : N ≅ 𝟙_ (Spec (CommRingCat.of k)).Modules) :
-    ratio k t t = 1 := by
-  ext; rw [ratio_val, Iso.inv_hom_id, scalarOfEnd_id, Units.val_one]
 
 theorem ratio_trans {N : (Spec (CommRingCat.of k)).Modules} (t t' t'' : N ≅ 𝟙_ (Spec (CommRingCat.of k)).Modules) :
     ratio k t t' * ratio k t' t'' = ratio k t t'' := by
@@ -1041,14 +1016,6 @@ theorem pullbackSection_comp_right (p : S ⟶ T) {M N : T.Modules} (σ : 𝟙_ T
 theorem pullbackCongr_hom_app_eq_eqToHom {f g : T ⟶ X} (h : f = g) (M : X.Modules) :
     (Scheme.Modules.pullbackCongr h).hom.app M = eqToHom (by rw [h]) := by
   subst h; rfl
-
-theorem map_pullbackCongr_hom_app_comp_pullbackComp_hom_app (p : S ⟶ T) {u v : T ⟶ X} (e : u = v) (M : X.Modules) :
-    (Scheme.Modules.pullback p).map ((Scheme.Modules.pullbackCongr e).hom.app M) ≫
-        (Scheme.Modules.pullbackComp p v).hom.app M =
-      (Scheme.Modules.pullbackComp p u).hom.app M ≫
-        (Scheme.Modules.pullbackCongr (show p ≫ u = p ≫ v by rw [e])).hom.app M := by
-  subst e
-  simp [Scheme.Modules.pullbackCongr]
 
 theorem map_pullbackComp_hom_app_comp (p : S ⟶ T) (f : T ⟶ X) {W : Scheme.{u}} (i : X ⟶ W) (M : W.Modules) :
     (Scheme.Modules.pullback p).map ((Scheme.Modules.pullbackComp f i).hom.app M) ≫

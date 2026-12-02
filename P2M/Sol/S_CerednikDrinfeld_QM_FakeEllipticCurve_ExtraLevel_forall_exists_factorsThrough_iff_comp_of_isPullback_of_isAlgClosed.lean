@@ -322,16 +322,6 @@ namespace WFL8
 section generic
 variable {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
 
-theorem one_coe_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) :
-    (L.one t₂).1 = (L.one t₁).1 := by subst h; rfl
-
-theorem nsmulPt_coe_congr {T : Scheme.{0}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) (n : ℕ)
-    (P : SchemeHomOver t₁ f) (P' : SchemeHomOver t₂ f) (hPP' : P'.1 = P.1) :
-    (nsmulPt L t₂ n P').1 = (nsmulPt L t₁ n P).1 := by
-  subst h
-  obtain rfl : P' = P := Subtype.ext hPP'
-  rfl
-
 theorem eq_one_of_mul_self {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R)) (y : SchemeHomOver t f)
     (h : L.mul t y y = y) : y = L.one t := by
   have := congrArg (L.mul t (L.inv t y)) h
@@ -374,30 +364,6 @@ variable (hmul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q
 include hmul in
 theorem gmul {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' E'.f) :
     gpt hg t' (E'.L.mul t' P Q) = E.L.mul _ (gpt hg t' P) (gpt hg t' Q) := Subtype.ext (hmul t' P Q)
-
-include hmul in
-theorem gone {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) : gpt hg t' (E'.L.one t') = E.L.one _ := by
-  apply eq_one_of_mul_self
-  rw [← gmul hg hmul, E'.L.one_mul]
-
-include hmul in
-theorem gnsmul {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (n : ℕ) (Q : SchemeHomOver t' E'.f) :
-    gpt hg t' (nsmulPt E'.L t' n Q) = nsmulPt E.L _ n (gpt hg t' Q) := by
-  induction n with
-  | zero => exact gone hg hmul t'
-  | succ n ih => simp only [nsmulPt]; rw [gmul hg hmul, ih]
-
-theorem gact (hact : ∀ x : ↥Λ, E'.act x ≫ g = g ≫ E.act x)
-    {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (x : ↥Λ) (Q : SchemeHomOver t' E'.f) :
-    gpt hg t' (pushPt (E'.act x) (E'.act_over x) Q) = pushPt (E.act x) (E.act_over x) (gpt hg t' Q) := by
-  apply Subtype.ext
-  simp only [gpt_coe, mapPt_coe, Category.assoc, hact x]
-
-omit hg in
-theorem hgeom (k : Type) [Field k] (sk : S' →+* k) :
-    geomPoint k sk ≫ Spec.map (CommRingCat.ofHom φ) = geomPoint k (sk.comp φ) := by
-  show Spec.map (CommRingCat.ofHom sk) ≫ Spec.map (CommRingCat.ofHom φ) = Spec.map (CommRingCat.ofHom (sk.comp φ))
-  rw [← Spec.map_comp]; rfl
 
 noncomputable def liftP (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f) :
     SchemeHomOver (𝟙 (Spec (CommRingCat.of S'))) E'.f :=

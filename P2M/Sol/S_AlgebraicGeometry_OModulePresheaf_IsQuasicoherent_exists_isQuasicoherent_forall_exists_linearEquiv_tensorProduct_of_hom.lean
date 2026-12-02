@@ -36,11 +36,6 @@ theorem rV_rV {W₁ W₂ W₃ : V'.Opens} (h₁ : W₁ ≤ W₂) (h₂ : W₂ �
   show ((V'.presheaf.map (homOfLE h₂).op) ≫ V'.presheaf.map (homOfLE h₁).op).hom a = _
   rw [← Functor.map_comp]; rfl
 
-theorem rP_rP {U₁ U₂ U₃ : P.Opens} (h₁ : U₁ ≤ U₂) (h₂ : U₂ ≤ U₃) (a : Γ(P, U₃)) :
-    rP h₁ (rP h₂ a) = rP (h₁.trans h₂) a := by
-  show ((P.presheaf.map (homOfLE h₂).op) ≫ P.presheaf.map (homOfLE h₁).op).hom a = _
-  rw [← Functor.map_comp]; rfl
-
 structure Chart (p : V' ⟶ P) where
   U : P.affineOpens
   V : V'.affineOpens
@@ -51,7 +46,6 @@ variable {p : V' ⟶ P}
 
 scoped instance : LE (Chart p) := ⟨fun c₁ c₂ => c₁.U.1 ≤ c₂.U.1 ∧ c₁.V.1 ≤ c₂.V.1⟩
 
-theorem le_def (c₁ c₂ : Chart p) : c₁ ≤ c₂ ↔ c₁.U.1 ≤ c₂.U.1 ∧ c₁.V.1 ≤ c₂.V.1 := Iff.rfl
 theorem le_rfl (c : Chart p) : c ≤ c := ⟨le_refl _, le_refl _⟩
 theorem le_trans' {c₁ c₂ c₃ : Chart p} (h : c₁ ≤ c₂) (h' : c₂ ≤ c₃) : c₁ ≤ c₃ := ⟨h.1.trans h'.1, h.2.trans h'.2⟩
 
@@ -95,12 +89,6 @@ noncomputable def tmap {c₁ c₂ : Chart p} (h : c₁ ≤ c₂) : T p G c₂ �
 theorem tmap_tmul {c₁ c₂ : Chart p} (h : c₁ ≤ c₂) (b : Γ(V', c₂.V.1)) (x : G.obj c₂.U.1) :
     tmap (G := G) h (b ⊗ₜ x) = rV h.2 b ⊗ₜ G.res h.1 x := rfl
 
-theorem tmap_refl (c : Chart p) (t : T p G c) : tmap (G := G) c.le_rfl t = t := by
-  induction t using TensorProduct.induction_on with
-  | zero => simp
-  | tmul b x => rw [tmap_tmul, rV_refl, G.res_refl_apply]
-  | add s t hs ht => rw [map_add, hs, ht]
-
 theorem tmap_tmap {c₁ c₂ c₃ : Chart p} (h : c₁ ≤ c₂) (h' : c₂ ≤ c₃) (t : T p G c₃) :
     tmap (G := G) h (tmap h' t) = tmap (Chart.le_trans' h h') t := by
   induction t using TensorProduct.induction_on with
@@ -124,9 +112,6 @@ scoped instance (W : V'.Opens) : AddCommGroup (Fam p G W) := by unfold Fam; infe
 
 theorem Fam.add_apply {W : V'.Opens} (s t : Fam p G W) (c : ChartIn p W) : (s + t) c = s c + t c := rfl
 theorem Fam.zero_apply {W : V'.Opens} (c : ChartIn p W) : (0 : Fam p G W) c = 0 := rfl
-theorem Fam.neg_apply {W : V'.Opens} (s : Fam p G W) (c : ChartIn p W) : (-s) c = -(s c) := rfl
-theorem Fam.sub_apply {W : V'.Opens} (s t : Fam p G W) (c : ChartIn p W) : (s - t) c = s c - t c := rfl
-
 scoped instance Fam.instSMul (W : V'.Opens) : SMul Γ(V', W) (Fam p G W) :=
   ⟨fun a s c => rV c.2 a • s c⟩
 
@@ -161,9 +146,6 @@ abbrev sc (p : V' ⟶ P) (q : P ⟶ Spec (CommRingCat.of A)) (W : V'.Opens) (r :
 theorem rV_sc {W₁ W₂ : V'.Opens} (h : W₁ ≤ W₂) (r : A) : rV h (sc p q W₂ r) = sc p q W₁ r := by
   show ((p ≫ q).appLE ⊤ W₂ le_top ≫ V'.presheaf.map (homOfLE h).op).hom _ = _
   rw [Scheme.Hom.appLE_map]
-
-theorem algebraMap_eq_sc (W : V'.Opens) (r : A) :
-    (Scheme.TwoAffineOpenCover.algebraOfHom (p ≫ q) W).algebraMap r = sc p q W r := rfl
 
 @[reducible] def Sec.moduleA (W : V'.Opens) : Module A (Sec p G W) :=
   Module.compHom (Sec p G W) (Scheme.TwoAffineOpenCover.algebraOfHom (p ≫ q) W).algebraMap
@@ -221,8 +203,6 @@ def pullbackDatum : OModulePresheaf (p ≫ q) where
     letI := Sec.moduleA (p := p) (G := G) W₃
     exact LinearMap.ext fun s => rfl
 
-theorem pullbackDatum_obj (W : V'.Opens) : (pullbackDatum p G).obj W = ↥(Sec p G W) := rfl
-
 theorem pullbackDatum_res_apply {W₁ W₂ : V'.Opens} (h : W₁ ≤ W₂) (s : Sec p G W₂) (c : ChartIn p W₁) :
     ((pullbackDatum p G).res h s).1 c = s.1 ⟨c.1, c.2.trans h⟩ := rfl
 
@@ -232,8 +212,6 @@ def evₗ (c : Chart p) : Sec p G c.V.1 →ₗ[Γ(V', c.V.1)] T p G c where
   map_smul' a s := by
     show rV (le_refl _) a • s.1 ⟨c, le_rfl⟩ = a • s.1 ⟨c, le_rfl⟩
     rw [rV_refl]
-
-theorem evₗ_apply (c : Chart p) (s : Sec p G c.V.1) : evₗ (p := p) (G := G) c s = s.1 ⟨c, le_rfl⟩ := rfl
 
 theorem evₗ_res {c₁ c₂ : Chart p} (hle : c₁ ≤ c₂) (s : Sec p G c₂.V.1) :
     evₗ c₁ ((pullbackDatum p G).res hle.2 s) = tmap hle (evₗ c₂ s) :=
@@ -448,8 +426,6 @@ theorem sub_le (e d : Chart p) (g : Γ(V', d.V.1)) (hg : V'.basicOpen g ≤ e.V.
 
 theorem sub_le' {e d : Chart p} (hed : e ≤ d) (g : Γ(V', d.V.1)) (hg : V'.basicOpen g ≤ e.V.1) : sub e d g hg ≤ d :=
   ⟨hed.1, V'.basicOpen_le g⟩
-
-theorem sub_V (e d : Chart p) (g : Γ(V', d.V.1)) (hg : V'.basicOpen g ≤ e.V.1) : (sub e d g hg).V.1 = V'.basicOpen g := rfl
 
 theorem exists_refinement (d : Chart p) (S : Set (Chart p))
     (hS : ∀ x : V', x ∈ d.V.1 → ∃ e ∈ S, e ≤ d ∧ x ∈ e.V.1) :
@@ -943,9 +919,6 @@ variable {p G}
 def bchart (U : P.affineOpens) (V : V'.affineOpens) (g : Γ(V', V.1)) (h : V'.basicOpen g ≤ p ⁻¹ᵁ U.1) : Chart p :=
   ⟨U, ⟨V'.basicOpen g, V.2.basicOpen g⟩, h⟩
 
-theorem bchart_V (U : P.affineOpens) (V : V'.affineOpens) (g : Γ(V', V.1)) (h : V'.basicOpen g ≤ p ⁻¹ᵁ U.1) :
-    (bchart (p := p) U V g h).V.1 = V'.basicOpen g := rfl
-
 def cut (c : Chart p) {W : V'.Opens} (hc : c.V.1 ≤ W) (f : Γ(V', W)) : Chart p :=
   ⟨c.U, ⟨V'.basicOpen (rV hc f), c.V.2.basicOpen _⟩, (V'.basicOpen_le _).trans c.le⟩
 
@@ -988,11 +961,6 @@ theorem exists_tmap_cut_eq_pow_smul (hq : G.IsQuasicoherent) (c : Chart p) {W : 
   have : tmap (cut_le c hc f) t = rV (cut_le c hc f).2 ((rV hc f) ^ n) • x := hst.symm
   rw [this, map_pow, rV_rV, map_pow]
 
-theorem pow_smul_eq_zero_of_le {R M : Type*} [CommRing R] [AddCommGroup M] [Module R M] (r : R) (t : M)
-    {m n : ℕ} (hmn : m ≤ n) (h : r ^ m • t = 0) : r ^ n • t = 0 := by
-  obtain ⟨k, rfl⟩ := Nat.exists_eq_add_of_le hmn
-  rw [add_comm, pow_add, mul_smul, h, smul_zero]
-
 theorem exists_pow_smul_eq_zero (hq : G.IsQuasicoherent) (V : V'.affineOpens) (f : Γ(V', V.1)) (y : (pullbackDatum p G).obj V.1)
     (hy : (pullbackDatum p G).res (V'.basicOpen_le f) y = 0) : ∃ n : ℕ, (f ^ n : Γ(V', V.1)) • y = 0 := by
   classical
@@ -1024,8 +992,6 @@ p2m_reactivate "P2MW.S_AlgebraicGeometry_OModulePresheaf_IsQuasicoherent_exists_
 section Surj
 
 variable {p G}
-
-theorem tmap_congr {c₁ c₂ : Chart p} (h₁ h₂ : c₁ ≤ c₂) (t : T p G c₂) : tmap (G := G) h₁ t = tmap h₂ t := rfl
 
 theorem tmap_comp {c₁ c₂ c₃ : Chart p} (h₁ : c₁ ≤ c₂) (h₂ : c₂ ≤ c₃) (h₃ : c₁ ≤ c₃) (t : T p G c₃) :
     tmap (G := G) h₃ t = tmap h₁ (tmap h₂ t) := (tmap_tmap h₁ h₂ t).symm

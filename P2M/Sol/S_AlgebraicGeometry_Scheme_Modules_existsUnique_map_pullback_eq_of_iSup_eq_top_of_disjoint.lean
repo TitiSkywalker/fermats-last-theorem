@@ -11,13 +11,6 @@ open CategoryTheory CategoryTheory.Limits AlgebraicGeometry
 
 namespace GlueDisj
 
-universe w₁ w₂ w₃ w₄ in
-
-theorem mapComp'_inv_app_comp_hom_app {B : Type w₁} [Bicategory.{w₂, w₁} B] (F : Pseudofunctor B Cat.{w₃, w₄})
-    {a b c : B} (f : a ⟶ b) (g : b ⟶ c) (fg : a ⟶ c) (h₁ h₂ : f ≫ g = fg) (A : F.obj a) :
-    (F.mapComp' f g fg h₁).inv.toNatTrans.app A ≫ (F.mapComp' f g fg h₂).hom.toNatTrans.app A = 𝟙 _ :=
-  Cat.Hom.inv_hom_id_toNatTrans_app _ _
-
 theorem subsingleton_hom_of_isEmpty {V : Scheme.{u}} [IsEmpty V] (L₁ L₂ : V.Modules) : Subsingleton (L₁ ⟶ L₂) := by
   refine ⟨fun f g => ?_⟩
   apply Scheme.Modules.hom_ext

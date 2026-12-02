@@ -16,10 +16,6 @@ open LanglandsTunnell.CubicInduction (diagUnits2)
 
 namespace PccTorus
 variable {A : Type} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A]
-theorem diagUnits2_mul (a b c d : Aˣ) : diagUnits2 (a * c) (b * d) = diagUnits2 a b * diagUnits2 c d := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 theorem continuous_diagUnits2 : Continuous fun p : Aˣ × Aˣ => diagUnits2 p.1 p.2 := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine continuous_matrix fun i j => ?_

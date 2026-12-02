@@ -497,101 +497,6 @@ theorem contDiffOn_r4_arc5 (ha : 0 < a) (hb : 0 < b) (hc : 0 < c) (hd : 0 < d) :
       ⟨by linarith [hψ.1], by linarith [hψ.2, Real.pi_pos]⟩
   exact (div_pos hpos ha).ne'
 
-theorem offCentre (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ)
-    (hx₀ : x₀ < p.re) (hx₁ : p.re < x₁) (hy₀ : y₀ < p.im) (hy₁ : p.im < y₁) :
-    ∃ (r : ℝ → ℝ) (N : ℕ) (φs : Fin (N + 1) → ℝ),
-      Continuous r ∧ Function.Periodic r (2 * π) ∧ (∀ φ, 0 < r φ) ∧
-      φs 0 = 0 ∧ φs (Fin.last N) = 2 * π ∧ StrictMono φs ∧
-      (∀ i : Fin N, ContDiffOn ℝ 2 r (Set.Icc (φs i.castSucc) (φs i.succ))) ∧
-      {z : ℂ | ‖z - p‖ ≤ r (Complex.arg (z - p))}
-        = {z : ℂ | z.re ∈ Set.Icc x₀ x₁ ∧ z.im ∈ Set.Icc y₀ y₁} ∧
-      {z : ℂ | ‖z - p‖ < r (Complex.arg (z - p))}
-        = {z : ℂ | z.re ∈ Set.Ioo x₀ x₁ ∧ z.im ∈ Set.Ioo y₀ y₁} := by
-  set a : ℝ := x₁ - p.re with ha_def
-  set b : ℝ := p.re - x₀ with hb_def
-  set c : ℝ := y₁ - p.im with hc_def
-  set d : ℝ := p.im - y₀ with hd_def
-  have ha : 0 < a := by rw [ha_def]; linarith
-  have hb : 0 < b := by rw [hb_def]; linarith
-  have hc : 0 < c := by rw [hc_def]; linarith
-  have hd : 0 < d := by rw [hd_def]; linarith
-  have hac0 := cornerAngle_pos ha hc
-  have hac2 := cornerAngle_lt_pi_div_two a c
-  have hbc0 := cornerAngle_pos hb hc
-  have hbc2 := cornerAngle_lt_pi_div_two b c
-  have hbd0 := cornerAngle_pos hb hd
-  have hbd2 := cornerAngle_lt_pi_div_two b d
-  have had0 := cornerAngle_pos ha hd
-  have had2 := cornerAngle_lt_pi_div_two a d
-  refine ⟨rectRadial4 a b c d, 5,
-    ![0, cornerAngle a c, π - cornerAngle b c, π + cornerAngle b d,
-      2 * π - cornerAngle a d, 2 * π],
-    continuous_rectRadial4 ha hb hc hd, periodic_rectRadial4,
-    rectRadial4_pos ha hb hc hd, rfl, rfl, ?_, ?_, ?_, ?_⟩
-  · rw [Fin.strictMono_iff_lt_succ]
-    intro i
-    fin_cases i
-    · show (0 : ℝ) < cornerAngle a c
-      exact hac0
-    · show cornerAngle a c < π - cornerAngle b c
-      linarith
-    · show π - cornerAngle b c < π + cornerAngle b d
-      linarith
-    · show π + cornerAngle b d < 2 * π - cornerAngle a d
-      linarith
-    · show 2 * π - cornerAngle a d < 2 * π
-      linarith
-  · intro i
-    fin_cases i
-    · show ContDiffOn ℝ 2 (rectRadial4 a b c d) (Set.Icc 0 (cornerAngle a c))
-      exact contDiffOn_r4_arc1 ha hb hc hd
-    · show ContDiffOn ℝ 2 (rectRadial4 a b c d)
-        (Set.Icc (cornerAngle a c) (π - cornerAngle b c))
-      exact contDiffOn_r4_arc2 ha hb hc hd
-    · show ContDiffOn ℝ 2 (rectRadial4 a b c d)
-        (Set.Icc (π - cornerAngle b c) (π + cornerAngle b d))
-      exact contDiffOn_r4_arc3 ha hb hc hd
-    · show ContDiffOn ℝ 2 (rectRadial4 a b c d)
-        (Set.Icc (π + cornerAngle b d) (2 * π - cornerAngle a d))
-      exact contDiffOn_r4_arc4 ha hb hc hd
-    · show ContDiffOn ℝ 2 (rectRadial4 a b c d)
-        (Set.Icc (2 * π - cornerAngle a d) (2 * π))
-      exact contDiffOn_r4_arc5 ha hb hc hd
-  · ext z
-    simp only [Set.mem_setOf_eq]
-    rw [mem_rectRadial4_iff ha hb hc hd p z, Set.mem_Icc, Set.mem_Icc, Set.mem_Icc,
-      Set.mem_Icc]
-    constructor
-    · rintro ⟨⟨h1, h2⟩, h3, h4⟩
-      rw [hb_def] at h1
-      rw [ha_def] at h2
-      rw [hd_def] at h3
-      rw [hc_def] at h4
-      exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
-    · rintro ⟨⟨h1, h2⟩, h3, h4⟩
-      refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
-      · rw [hb_def]; linarith
-      · rw [ha_def]; linarith
-      · rw [hd_def]; linarith
-      · rw [hc_def]; linarith
-  · ext z
-    simp only [Set.mem_setOf_eq]
-    rw [mem_rectRadial4_lt_iff ha hb hc hd p z, Set.mem_Ioo, Set.mem_Ioo, Set.mem_Ioo,
-      Set.mem_Ioo]
-    constructor
-    · rintro ⟨⟨h1, h2⟩, h3, h4⟩
-      rw [hb_def] at h1
-      rw [ha_def] at h2
-      rw [hd_def] at h3
-      rw [hc_def] at h4
-      exact ⟨⟨by linarith, by linarith⟩, by linarith, by linarith⟩
-    · rintro ⟨⟨h1, h2⟩, h3, h4⟩
-      refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
-      · rw [hb_def]; linarith
-      · rw [ha_def]; linarith
-      · rw [hd_def]; linarith
-      · rw [hc_def]; linarith
-
 end Pack
 
 end RectRadial
@@ -1020,24 +925,6 @@ theorem rectRegion6_N (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
     (hL₀ : y₀ < yL) (hL₁ : yL < y₁) :
     (rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁).N = 6 := rfl
 
-theorem rectRegion6_r (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
-    (hx₀ : x₀ < p.re) (hx₁ : p.re < x₁) (hy₀ : y₀ < p.im) (hy₁ : p.im < y₁)
-    (hL₀ : y₀ < yL) (hL₁ : yL < y₁) :
-    (rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁).r
-      = rectRadial4 (x₁ - p.re) (p.re - x₀) (y₁ - p.im) (p.im - y₀) := rfl
-
-theorem rectRegion6_φs (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
-    (hx₀ : x₀ < p.re) (hx₁ : p.re < x₁) (hy₀ : y₀ < p.im) (hy₁ : p.im < y₁)
-    (hL₀ : y₀ < yL) (hL₁ : yL < y₁) :
-    (rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁).φs = breaks6 x₀ x₁ y₀ y₁ p yL := rfl
-
-theorem rectRegion6_loop (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
-    (hx₀ : x₀ < p.re) (hx₁ : p.re < x₁) (hy₀ : y₀ < p.im) (hy₁ : p.im < y₁)
-    (hL₀ : y₀ < yL) (hL₁ : yL < y₁) (φ : ℝ) :
-    (rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁).loop φ
-      = p + (rectRadial4 (x₁ - p.re) (p.re - x₀) (y₁ - p.im) (p.im - y₀) φ : ℂ)
-          * Complex.exp ((φ : ℂ) * Complex.I) := rfl
-
 theorem rectRegion6_K (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
     (hx₀ : x₀ < p.re) (hx₁ : p.re < x₁) (hy₀ : y₀ < p.im) (hy₁ : p.im < y₁)
     (hL₀ : y₀ < yL) (hL₁ : yL < y₁) :
@@ -1420,24 +1307,6 @@ theorem arcSet_eq (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
   · exact h4.image_eq
   · exact h5.image_eq
 
-theorem injOn_loop_arcIcc (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
-    (hx₀ : x₀ < p.re) (hx₁ : p.re < x₁) (hy₀ : y₀ < p.im) (hy₁ : p.im < y₁)
-    (hL₀ : y₀ < yL) (hL₁ : yL < y₁)
-    (k : Fin (rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁).N) :
-    Set.InjOn (rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁).loop
-      ((rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁).arcIcc k) := by
-  obtain ⟨h0, h1, h2, h3, h4, h5⟩ :=
-    r6_arcs (rectRegion6 x₀ x₁ y₀ y₁ p yL hx₀ hx₁ hy₀ hy₁ hL₀ hL₁) hx₀ hx₁ hy₀ hy₁ hL₀ hL₁ rfl rfl
-  obtain ⟨n, hn⟩ := k
-  have hn6 : n < 6 := hn
-  interval_cases n
-  · exact h0.injOn
-  · exact h1.injOn
-  · exact h2.injOn
-  · exact h3.injOn
-  · exact h4.injOn
-  · exact h5.injOn
-
 theorem loop_φs (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
     (hx₀ : x₀ < p.re) (hx₁ : p.re < x₁) (hy₀ : y₀ < p.im) (hy₁ : p.im < y₁)
     (hL₀ : y₀ < yL) (hL₁ : yL < y₁)
@@ -1481,16 +1350,6 @@ theorem image_loop_Icc (x₀ x₁ y₀ y₁ : ℝ) (p : ℂ) (yL : ℝ)
 
 noncomputable def angle₀ (w : ℂ) : ℝ :=
   if Complex.arg w < 0 then Complex.arg w + 2 * Real.pi else Complex.arg w
-
-theorem angle₀_mem (w : ℂ) : 0 ≤ angle₀ w ∧ angle₀ w < 2 * Real.pi := by
-  have h1 := Complex.neg_pi_lt_arg w
-  have h2 := Complex.arg_le_pi w
-  have hπ := Real.pi_pos
-  by_cases h : Complex.arg w < 0
-  · rw [angle₀, if_pos h]
-    exact ⟨by linarith [h1, hπ], by linarith [h]⟩
-  · rw [angle₀, if_neg h]
-    exact ⟨not_lt.mp h, by linarith [h2, hπ]⟩
 
 theorem loop_angle₀_of_norm_eq (R : RadialRegion) {p z : ℂ} (hq : R.q = p)
     (hnorm : ‖z - p‖ = R.r (Complex.arg (z - p))) : R.loop (angle₀ (z - p)) = z := by

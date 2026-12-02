@@ -74,9 +74,6 @@ theorem mem_or_neg_mem_gammaH_of_mem_gammaH_sup {M : ℕ} (H : Subgroup (ZMod M)
   · exact Or.inl (CohCarrier.mem_GammaH_iff.mpr ⟨hγ0, h⟩)
   · exact Or.inr (CohCarrier.mem_GammaH_iff.mpr ⟨neg_mem_Gamma0 hγ0, by rw [gamma0Units_neg hγ0]; exact h⟩)
 
-theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
-  rw [Gamma1_mem]; simp [ModularGroup.coe_T]
-
 end ModularCurve.PlaceSpecHProof
 end
 

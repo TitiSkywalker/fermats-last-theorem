@@ -283,65 +283,12 @@ section basechange
 
 variable {X S S' S'' : Scheme.{u}} (f : X ⟶ S) (g' : S' ⟶ S) (g'' : S'' ⟶ S) (i : S'' ⟶ S') (hi : i ≫ g' = g'')
 
-theorem isPullback_map_snd_snd :
-    IsPullback (pullback.map f g'' f g' (𝟙 X) i (𝟙 S) (by simp) (by rw [Category.comp_id, hi]))
-      (pullback.snd f g'') (pullback.snd f g') i := by
-  refine IsPullback.of_right (h₁₂ := pullback.fst f g') (v₁₃ := f) (h₂₂ := g') ?_ ?_ (IsPullback.of_hasPullback f g')
-  · rw [pullback.lift_fst, Category.comp_id, hi]
-    exact IsPullback.of_hasPullback f g''
-  · rw [pullback.lift_snd]
-
 end basechange
 p2m_reactivate "P2MW.S_V3Asm_exc_rational.TwoAffineLineCover"
 
 section strict
 
 variable {S Y X Xκ B Bκ R : Scheme.{u}}
-
-theorem exists_iso_pullback_of_isClosedImmersion_of_preimage_range_eq
-    (ιS : S ⟶ Y) (toDR : Y ⟶ X) (πX : X ⟶ B) (toBase : Y ⟶ B) (hbase : toDR ≫ πX = toBase)
-    (b : Bκ ⟶ B) (p₁ : Xκ ⟶ X) (p₂ : Xκ ⟶ Bκ) (hP : IsPullback p₁ p₂ πX b)
-    (c : R ⟶ Xκ) [IsClosedImmersion c] [IsReduced R] [IsClosedImmersion (ιS ≫ toDR)]
-    (hrange : p₁.base ⁻¹' Set.range (ιS ≫ toDR).base = Set.range c.base)
-    [IsReduced (pullback (ιS ≫ toBase) b)] :
-    ∃ e : pullback (ιS ≫ toBase) b ⟶ R,
-      IsIso e ∧ e ≫ c ≫ p₂ = pullback.snd _ _ ∧ e ≫ c ≫ p₁ = pullback.fst _ _ ≫ ιS ≫ toDR := by
-
-  have hw : (pullback.fst (ιS ≫ toBase) b ≫ ιS ≫ toDR) ≫ πX = pullback.snd (ιS ≫ toBase) b ≫ b := by
-    simp only [Category.assoc, hbase]
-    exact pullback.condition
-  let τ : pullback (ιS ≫ toBase) b ⟶ Xκ := hP.lift (pullback.fst _ _ ≫ ιS ≫ toDR) (pullback.snd _ _) hw
-  have hτ₁ : τ ≫ p₁ = pullback.fst _ _ ≫ ιS ≫ toDR := hP.lift_fst _ _ _
-  have hτ₂ : τ ≫ p₂ = pullback.snd _ _ := hP.lift_snd _ _ _
-
-  let u : pullback (ιS ≫ toBase) b ⟶ pullback (ιS ≫ toDR) p₁ := pullback.lift (pullback.fst _ _) τ hτ₁.symm
-  have hv : pullback.fst (ιS ≫ toDR) p₁ ≫ ιS ≫ toBase = (pullback.snd (ιS ≫ toDR) p₁ ≫ p₂) ≫ b := by
-    rw [← hbase, Category.assoc, ← hP.w, ← Category.assoc (pullback.snd _ _), ← pullback.condition,
-      Category.assoc, Category.assoc]
-  let v : pullback (ιS ≫ toDR) p₁ ⟶ pullback (ιS ≫ toBase) b :=
-    pullback.lift (pullback.fst _ _) (pullback.snd _ _ ≫ p₂) hv
-  have hvτ : v ≫ τ = pullback.snd (ιS ≫ toDR) p₁ := by
-    apply hP.hom_ext
-    · rw [Category.assoc, hτ₁, ← Category.assoc, pullback.lift_fst, pullback.condition]
-    · rw [Category.assoc, hτ₂, pullback.lift_snd]
-  have huv : u ≫ v = 𝟙 _ := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, Category.id_comp]
-    · rw [Category.assoc, pullback.lift_snd, ← Category.assoc, pullback.lift_snd, hτ₂, Category.id_comp]
-  have hvu : v ≫ u = 𝟙 _ := by
-    apply pullback.hom_ext
-    · rw [Category.assoc, pullback.lift_fst, pullback.lift_fst, Category.id_comp]
-    · rw [Category.assoc, pullback.lift_snd, hvτ, Category.id_comp]
-  haveI : IsIso u := ⟨⟨v, huv, hvu⟩⟩
-  have hu : u ≫ pullback.snd (ιS ≫ toDR) p₁ = τ := pullback.lift_snd _ _ _
-
-  haveI : IsClosedImmersion τ := by rw [← hu]; infer_instance
-  have hsurj : Function.Surjective u.base := u.homeomorph.surjective
-  have hτrange : Set.range τ.base = Set.range c.base := by
-    rw [← hrange, ← hu, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-      Set.range_eq_univ.mpr hsurj, Set.image_univ, Scheme.Pullback.range_snd]
-  obtain ⟨e, he⟩ := IsClosedImmersion.exists_iso_hom_comp_eq_of_range_eq τ c hτrange
-  exact ⟨e.hom, inferInstance, by rw [← Category.assoc, he, hτ₂], by rw [← Category.assoc, he, hτ₁]⟩
 
 end strict
 p2m_reactivate "P2MW.S_V3Asm_exc_rational.TwoAffineLineCover"
@@ -359,14 +306,6 @@ scoped instance isClosedImmersion_pullback_fst_snd_comp_fst [IsClosedImmersion (
     IsClosedImmersion (pullback.fst (pullback.snd f ρ) lam ≫ pullback.fst f ρ) := by
   rw [pullback_fst_snd_comp_fst_eq]
   infer_instance
-
-theorem range_pullback_fst_snd_comp_fst :
-    Set.range (pullback.fst (pullback.snd f ρ) lam ≫ pullback.fst f ρ).base =
-      f.base ⁻¹' Set.range (lam ≫ ρ).base := by
-  have hsurj : Function.Surjective (pullbackLeftPullbackSndIso f ρ lam).hom.base :=
-    (pullbackLeftPullbackSndIso f ρ lam).hom.homeomorph.surjective
-  rw [pullback_fst_snd_comp_fst_eq, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp,
-    Set.range_eq_univ.mpr hsurj, Set.image_univ, Scheme.Pullback.range_fst]
 
 scoped instance etale_pullback_snd_snd [Etale f] : Etale (pullback.snd (pullback.snd f ρ) lam) := by
   have : pullback.snd (pullback.snd f ρ) lam = (pullbackLeftPullbackSndIso f ρ lam).hom ≫ pullback.snd f (lam ≫ ρ) := by
@@ -412,25 +351,6 @@ scoped instance isReduced_subscheme_vanishingIdeal (Z : Closeds X) : IsReduced (
   isReduced_subscheme_of_isRadical _ fun U => by
     rw [vanishingIdeal_ideal]
     exact PrimeSpectrum.isRadical_vanishingIdeal _
-
-theorem isIntegral_subscheme_vanishingIdeal_closure_singleton (x : X) :
-    IsIntegral (vanishingIdeal ⟨closure {x}, isClosed_closure⟩).subscheme := by
-  set I : X.IdealSheafData := vanishingIdeal ⟨closure {x}, isClosed_closure⟩
-  have hsupp : (I.support : Set X) = closure {x} := by
-    rw [coe_support_vanishingIdeal]; rfl
-
-  have hx : x ∈ Set.range I.subschemeι.base := by
-    rw [range_subschemeι, hsupp]; exact subset_closure rfl
-  obtain ⟨s, hs⟩ := hx
-
-  have hind : Topology.IsInducing I.subschemeι.base := I.subschemeι.isClosedEmbedding.isInducing
-  have hgen : closure ({s} : Set I.subscheme) = Set.univ := by
-    rw [hind.closure_eq_preimage_closure_image, Set.image_singleton, hs, ← hsupp, ← range_subschemeι,
-      Set.preimage_range]
-  haveI : IrreducibleSpace I.subscheme := by
-    rw [irreducibleSpace_def, Set.top_eq_univ, ← hgen]
-    exact isIrreducible_singleton.closure
-  exact (isIntegral_iff_irreducibleSpace_and_isReduced _).mpr ⟨inferInstance, inferInstance⟩
 
 end AlgebraicGeometry.Scheme.IdealSheafData
 p2m_reactivate "P2MW.S_V3Asm_exc_rational.TwoAffineLineCover P2MW.S_V3Asm_exc_rational.AlgebraicGeometry P2MW.S_V3Asm_exc_rational.AlgebraicGeometry.Scheme P2MW.S_V3Asm_exc_rational.AlgebraicGeometry.Scheme.IdealSheafData"

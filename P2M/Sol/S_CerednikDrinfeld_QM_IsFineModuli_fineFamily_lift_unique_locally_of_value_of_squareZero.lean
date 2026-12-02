@@ -60,20 +60,6 @@ theorem natCast_isNilpotent {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {r : ℕ}
     rw [← map_mul, ht, map_natCast]
   rw [this, mul_pow, hk, mul_zero]
 
-theorem natCast_isUnit_of_not_dvd {𝒪 : Type} [CommRing 𝒪] {π : 𝒪} {r : ℕ} (hr : r.Prime)
-    (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π})
-    (C : Type) [CommRing C] [Algebra 𝒪 C] (hC : IsNilpotent (algebraMap 𝒪 C π))
-    {m : ℕ} (hm : ¬ r ∣ m) : IsUnit ((m : ℕ) : C) := by
-  obtain ⟨k, hk⟩ := natCast_isNilpotent hunr C hC
-  have hcop : Nat.Coprime (r ^ k) m := Nat.Coprime.pow_left k ((Nat.Prime.coprime_iff_not_dvd hr).2 hm)
-  obtain ⟨u, v, huv⟩ := Nat.isCoprime_iff_coprime.2 hcop
-  have h1 : (u : C) * ((r : ℕ) : C) ^ k + (v : C) * ((m : ℕ) : C) = 1 := by
-    have := congrArg (Int.cast : ℤ → C) huv
-    push_cast at this
-    exact this
-  rw [hk, mul_zero, zero_add, mul_comm] at h1
-  exact isUnit_iff_exists_inv.2 ⟨_, h1⟩
-
 theorem conn_of_squareZero {C C₀ : Type} [CommRing C] [CommRing C₀] (p : C →+* C₀)
     (hp : Function.Surjective p) (hsq : ∀ s t : C, p s = 0 → p t = 0 → s * t = 0)
     (hconn : ∀ e : C, IsIdempotentElem e → e = 0 ∨ e = 1) :

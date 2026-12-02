@@ -63,14 +63,6 @@ theorem isIntegral_adjoin_iff_closure {R₀ : Type*} [CommRing R₀] [Algebra R�
   rw [isIntegral_subalgebra_iff, isIntegral_subring_iff]
   simp only [Algebra.mem_adjoin_iff]
 
-omit [Algebra ℂ K] in
-
-theorem isIntegral_of_isIntegral_adjoin_singleton {A : Type*} [CommRing A] [Algebra A K] {r z : K}
-    (hr : IsIntegral A r) (hz : IsIntegral ↥(Algebra.adjoin A {r}) z) : IsIntegral A z := by
-  haveI : Algebra.IsIntegral A ↥(Algebra.adjoin A {r}) :=
-    Algebra.IsIntegral.adjoin fun _ h ↦ by rw [Set.mem_singleton_iff] at h; rw [h]; exact hr
-  exact isIntegral_trans z hz
-
 theorem algebraMap_subfield_apply (F : IntermediateField ℚ ℂ) (c : ↥F) :
     algebraMap ↥F K c = algebraMap ℂ K (c : ℂ) := rfl
 
@@ -90,8 +82,6 @@ theorem range_algebraMap_subfield' (F : IntermediateField ℚ ℂ) (E₀ : Inter
   constructor
   · rintro ⟨c, rfl⟩; exact ⟨c, c.2, rfl⟩
   · rintro ⟨c, hc, rfl⟩; exact ⟨⟨c, hc⟩, rfl⟩
-
-theorem charZero_K : CharZero K := charZero_of_injective_algebraMap (algebraMap ℂ K).injective
 
 theorem charZero_KFld (F : IntermediateField ℚ ℂ) (L₀ : IntermediateField ↥F K) : CharZero ↥L₀ :=
   haveI : CharZero ↥F := charZero_of_injective_algebraMap (algebraMap ℚ ↥F).injective

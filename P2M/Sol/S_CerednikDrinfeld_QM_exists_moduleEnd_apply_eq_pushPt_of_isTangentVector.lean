@@ -26,17 +26,6 @@ theorem push_one_eq (φ : A ⟶ A) (hφ : φ ≫ f = f)
     _ = L.mul t (L.inv t e) e := by rw [hx]
     _ = L.one t := L.inv_mul_cancel _ _
 
-theorem pushPt_comp (φ ψ : A ⟶ A) (hφ : φ ≫ f = f) (hψ : ψ ≫ f = f) (hφψ : (φ ≫ ψ) ≫ f = f)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    pushPt (φ ≫ ψ) hφψ P = pushPt ψ hψ (pushPt φ hφ P) := by
-  apply Subtype.ext
-  simp [pushPt, mapPt, Category.assoc]
-
-theorem pushPt_id {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (h : 𝟙 A ≫ f = f) (P : SchemeHomOver t f) :
-    pushPt (𝟙 A) h P = P := by
-  apply Subtype.ext
-  simp [pushPt, mapPt]
-
 end TangentActPf
 
 theorem solution

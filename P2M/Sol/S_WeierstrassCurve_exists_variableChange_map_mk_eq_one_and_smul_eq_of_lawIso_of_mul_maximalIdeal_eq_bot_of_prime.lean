@@ -27,87 +27,6 @@ namespace DerivAux
 
 p2m_open "WeierstrassCurve P2MW.S_WeierstrassCurve_exists_variableChange_map_mk_eq_one_and_smul_eq_of_lawIso_of_mul_maximalIdeal_eq_bot_of_prime.WeierstrassCurve"
 
-theorem twoTorsionPolynomial_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (W : WeierstrassCurve R) :
-    (W.map f).twoTorsionPolynomial = Cubic.map f W.twoTorsionPolynomial := by
-  simp only [WeierstrassCurve.twoTorsionPolynomial, Cubic.map, WeierstrassCurve.map_b₂, WeierstrassCurve.map_b₄,
-    WeierstrassCurve.map_b₆, map_mul, map_ofNat]
-
-theorem hasseInvariant_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (q : ℕ) (W : WeierstrassCurve R) :
-    (W.map f).hasseInvariant q = f (W.hasseInvariant q) := by
-  unfold WeierstrassCurve.hasseInvariant
-  rw [twoTorsionPolynomial_map, Cubic.map_toPoly, ← Polynomial.map_pow, Polynomial.coeff_map]
-
-theorem legendreCurve_map {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (t : R) :
-    (legendreCurve t).map f = legendreCurve (f t) := by
-  simp only [legendreCurve, WeierstrassCurve.map, map_zero, map_neg, map_add, map_one]
-
-theorem snd_hasseInvariant_eq_sum {k : Type} [Field k] (q : ℕ) (E₀ : WeierstrassCurve k) :
-    ∃ c : Fin 5 → k, ∀ (K : Type) [CommRing K] [Algebra k K] (δ : Fin 5 → K)
-      (E' : WeierstrassCurve (TrivSqZeroExt K K)),
-      E'.a₁ = TrivSqZeroExt.inl (algebraMap k K E₀.a₁) + TrivSqZeroExt.inr (δ 0) →
-      E'.a₂ = TrivSqZeroExt.inl (algebraMap k K E₀.a₂) + TrivSqZeroExt.inr (δ 1) →
-      E'.a₃ = TrivSqZeroExt.inl (algebraMap k K E₀.a₃) + TrivSqZeroExt.inr (δ 2) →
-      E'.a₄ = TrivSqZeroExt.inl (algebraMap k K E₀.a₄) + TrivSqZeroExt.inr (δ 3) →
-      E'.a₆ = TrivSqZeroExt.inl (algebraMap k K E₀.a₆) + TrivSqZeroExt.inr (δ 4) →
-        (E'.hasseInvariant q).snd = ∑ i, algebraMap k K (c i) * δ i := by
-  classical
-  let U := TrivSqZeroExt k (Fin 5 → k)
-  let Eu : WeierstrassCurve U :=
-    ⟨TrivSqZeroExt.inl E₀.a₁ + TrivSqZeroExt.inr (Pi.single 0 1),
-     TrivSqZeroExt.inl E₀.a₂ + TrivSqZeroExt.inr (Pi.single 1 1),
-     TrivSqZeroExt.inl E₀.a₃ + TrivSqZeroExt.inr (Pi.single 2 1),
-     TrivSqZeroExt.inl E₀.a₄ + TrivSqZeroExt.inr (Pi.single 3 1),
-     TrivSqZeroExt.inl E₀.a₆ + TrivSqZeroExt.inr (Pi.single 4 1)⟩
-  refine ⟨(Eu.hasseInvariant q).snd, ?_⟩
-  intro K _ _ δ E' h1 h2 h3 h4 h6
-
-  let L : (Fin 5 → k) →ₗ[k] K :=
-    { toFun := fun m => ∑ i, algebraMap k K (m i) * δ i
-      map_add' := fun m m' => by
-        rw [← Finset.sum_add_distrib]; refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Pi.add_apply, map_add, add_mul]
-      map_smul' := fun r m => by
-        rw [RingHom.id_apply, Finset.smul_sum]; refine Finset.sum_congr rfl fun i _ => ?_
-        rw [Pi.smul_apply, smul_eq_mul, map_mul, Algebra.smul_def, mul_assoc] }
-  have hL : ∀ m, L m = ∑ i, algebraMap k K (m i) * δ i := fun m => rfl
-  let g : (Fin 5 → k) →ₗ[k] TrivSqZeroExt K K := (TrivSqZeroExt.inrHom K K).restrictScalars k ∘ₗ L
-  have hg : ∀ m, g m = TrivSqZeroExt.inr (L m) := fun m => rfl
-  let Φ : U →ₐ[k] TrivSqZeroExt K K := TrivSqZeroExt.lift (Algebra.ofId k (TrivSqZeroExt K K)) g
-    (fun x y => by rw [hg, hg, TrivSqZeroExt.inr_mul_inr])
-    (fun r x => by
-      rw [hg, hg, map_smul, Algebra.ofId_apply, TrivSqZeroExt.algebraMap_eq_inl', TrivSqZeroExt.inl_mul_inr,
-        Algebra.smul_def, smul_eq_mul])
-    (fun r x => by
-      rw [hg, hg, op_smul_eq_smul, map_smul, Algebra.ofId_apply, TrivSqZeroExt.algebraMap_eq_inl',
-        TrivSqZeroExt.inr_mul_inl, op_smul_eq_smul, Algebra.smul_def, smul_eq_mul])
-  have hΦ : ∀ (a : k) (m : Fin 5 → k), Φ (TrivSqZeroExt.inl a + TrivSqZeroExt.inr m) =
-      TrivSqZeroExt.inl (algebraMap k K a) + TrivSqZeroExt.inr (L m) := by
-    intro a m
-    rw [map_add, TrivSqZeroExt.lift_apply_inl, TrivSqZeroExt.lift_apply_inr, Algebra.ofId_apply,
-      TrivSqZeroExt.algebraMap_eq_inl', hg]
-  have hLs : ∀ i : Fin 5, L (Pi.single i 1) = δ i := by
-    intro i
-    rw [hL, Finset.sum_eq_single i]
-    · rw [Pi.single_eq_same, map_one, one_mul]
-    · intro j _ hj; rw [Pi.single_eq_of_ne hj, map_zero, zero_mul]
-    · intro h; exact absurd (Finset.mem_univ i) h
-  have hmap : Eu.map Φ.toRingHom = E' := by
-    refine WeierstrassCurve.ext ?_ ?_ ?_ ?_ ?_
-    · show Φ (TrivSqZeroExt.inl E₀.a₁ + TrivSqZeroExt.inr (Pi.single 0 1)) = E'.a₁
-      rw [hΦ, hLs, h1]
-    · show Φ (TrivSqZeroExt.inl E₀.a₂ + TrivSqZeroExt.inr (Pi.single 1 1)) = E'.a₂
-      rw [hΦ, hLs, h2]
-    · show Φ (TrivSqZeroExt.inl E₀.a₃ + TrivSqZeroExt.inr (Pi.single 2 1)) = E'.a₃
-      rw [hΦ, hLs, h3]
-    · show Φ (TrivSqZeroExt.inl E₀.a₄ + TrivSqZeroExt.inr (Pi.single 3 1)) = E'.a₄
-      rw [hΦ, hLs, h4]
-    · show Φ (TrivSqZeroExt.inl E₀.a₆ + TrivSqZeroExt.inr (Pi.single 4 1)) = E'.a₆
-      rw [hΦ, hLs, h6]
-  rw [← hmap, hasseInvariant_map]
-  show (Φ (Eu.hasseInvariant q)).snd = _
-  conv_lhs => rw [← TrivSqZeroExt.inl_fst_add_inr_snd_eq (Eu.hasseInvariant q)]
-  rw [hΦ, TrivSqZeroExt.snd_add, TrivSqZeroExt.snd_inl, TrivSqZeroExt.snd_inr, _root_.zero_add, hL]
-
 end DerivAux
 
 namespace H2Aux
@@ -846,18 +765,6 @@ theorem coeff_two_nthSeries_two {R : Type*} [CommRing R] (W : WeierstrassCurve R
     show (2 : ℕ) = 1 + 1 from rfl, PowerSeries.coeff_succ_mul_X, hu1, psCoeff_eq (1 + 1),
     coeff_subst_eq_zero_of_lowdeg _ ha2 Rm 2 hRm0 _ (by rw [Finsupp.degree_single])]
   simp
-
-theorem hasseDeriv_two (k : Type) [Field k] (E₀ : WeierstrassCurve k) :
-    ∃ E₁ : WeierstrassCurve (DualNumber k),
-      E₁.map (TrivSqZeroExt.fstHom k k k).toRingHom = E₀ ∧
-      ∀ G : FormalGroup (DualNumber k), G.toPowerSeries = E₁.formalGroupLawFixed →
-        TrivSqZeroExt.snd (PowerSeries.coeff 2 (G.nthSeries 2)) ≠ 0 := by
-  refine ⟨⟨TrivSqZeroExt.inl E₀.a₁ + DualNumber.eps, TrivSqZeroExt.inl E₀.a₂, TrivSqZeroExt.inl E₀.a₃,
-    TrivSqZeroExt.inl E₀.a₄, TrivSqZeroExt.inl E₀.a₆⟩, ?_, ?_⟩
-  · ext <;> simp [WeierstrassCurve.map]
-  · intro G hG
-    rw [coeff_two_nthSeries_two _ G hG]
-    simp
 
 end M5HD2
 end WeierstrassCurve

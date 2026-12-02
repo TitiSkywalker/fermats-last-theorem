@@ -143,18 +143,6 @@ def coef (n : ℕ) : CuspForm (Γ M H) k →ₗ[ℂ] ℂ where
 
 theorem coef_apply (n : ℕ) (f : CuspForm (Γ M H) k) : coef n f = ModularFormClass.qCoeff (⇑f) n := rfl
 
-theorem eq_zero_of_forall_coef_eq_zero (f : CuspForm (Γ M H) k) (h : ∀ n, coef n f = 0) : f = 0 := by
-  have hq : qExpansion 1 (⇑f) = 0 := by
-    ext n
-    rw [map_zero]
-    exact h n
-  have hper : Function.Periodic (⇑f ∘ UpperHalfPlane.ofComplex) 1 :=
-    SlashInvariantFormClass.periodic_comp_ofComplex f one_mem_strictPeriods
-  haveI : Fact (IsCusp OnePoint.infty (Γ M H)) := ⟨isCusp_infty⟩
-  have hzero := (qExpansion_eq_zero_iff one_pos hper (CuspFormClass.holo f)
-    (ModularFormClass.bdd_at_infty f)).mp hq
-  exact DFunLike.coe_injective (hzero.trans CuspForm.coe_zero.symm)
-
 theorem coef_of_coe_eq_slash_heckeDiagMatrix {Θ Φ : CuspForm (Γ M H) k} {d : ℕ} (hd : d ≠ 0)
     (h : ⇑Θ = ⇑Φ ∣[k] ModularForm.heckeDiagMatrix d) (n : ℕ) :
     coef n Θ = (d : ℂ) ^ (k - 1) * (if d ∣ n then coef (n / d) Φ else 0) := by
@@ -590,9 +578,6 @@ private def _root_.AtkinLiRat.raise : CuspForm (Γ W.R (Hlow W H)) k →ₗ[ℂ]
 
 p2m_export "AtkinLiRat" "raise"
 @[scoped simp] theorem coe_raise (h : CuspForm (Γ W.R (Hlow W H)) k) : ⇑(raise W h : CuspForm (Γ M H) k) = ⇑h := rfl
-
-theorem coef_raise (n : ℕ) (h : CuspForm (Γ W.R (Hlow W H)) k) : coef n (raise W h : CuspForm (Γ M H) k) = coef n h :=
-  rfl
 
 theorem raise_injective : Function.Injective (raise W : CuspForm (Γ W.R (Hlow W H)) k →ₗ[ℂ] CuspForm (Γ M H) k) :=
   fun _ _ h => DFunLike.coe_injective (congrArg (fun g : CuspForm (Γ M H) k => ⇑g) h)

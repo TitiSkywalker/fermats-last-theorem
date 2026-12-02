@@ -318,8 +318,6 @@ lemma ψ_coe (m : SL(2, F)) :
 
 noncomputable def S : Subgroup (Q ρ) := (ψ F g).range.comap (ρGL hV ρ)
 
-lemma mem_S_iff (q : Q ρ) : q ∈ S hV ρ F g ↔ ∃ m : SL(2, F), ψ F g m = ρGL hV ρ q := Iff.rfl
-
 variable (hSL : ∀ s : SL(2, F),
     g * (Matrix.SpecialLinearGroup.toGL (Matrix.SpecialLinearGroup.map F.subtype s)) * g⁻¹ ∈ H hV ρ)
 

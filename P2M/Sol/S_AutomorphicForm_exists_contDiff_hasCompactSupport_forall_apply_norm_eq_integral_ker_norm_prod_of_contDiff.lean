@@ -92,9 +92,6 @@ namespace FibreSmooth
 
 variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 
-noncomputable def iotaL (z : L ⊗[K] InfiniteAdeleRing K) : NumberField.mixedEmbedding.mixedSpace L :=
-  NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L z)
-
 noncomputable def iotaK (x : InfiniteAdeleRing K) : NumberField.mixedEmbedding.mixedSpace K :=
   NumberField.InfiniteAdeleRing.ringEquiv_mixedSpace K x
 
@@ -140,11 +137,6 @@ theorem mroot_pow {n : ℕ} (hn : n ≠ 0) {p : mixedEmbedding.mixedSpace K} (hp
     exact Real.rpow_inv_natCast_pow (hp.1 w).le hn
   · simp only [mroot, Prod.pow_snd, Pi.pow_apply]
     exact Complex.cpow_nat_inv_pow _ hn
-
-theorem mroot_one (n : ℕ) : mroot K n 1 = 1 := by
-  ext w
-  · simp [mroot]
-  · simp [mroot]
 
 theorem mroot_mul_mrootInv {n : ℕ} {p : mixedEmbedding.mixedSpace K} (hp : p ∈ good K) :
     mroot K n p * mrootInv K n p = 1 := by
@@ -238,9 +230,6 @@ variable (L : Type) [Field L] [NumberField L] [Algebra K L]
 noncomputable def iotaLHom : L ⊗[K] InfiniteAdeleRing K →+* mixedEmbedding.mixedSpace L :=
   (InfiniteAdeleRing.ringEquiv_mixedSpace L).toRingHom.comp (AutomorphicForm.archIdent K L)
 
-theorem iotaLHom_apply (z : L ⊗[K] InfiniteAdeleRing K) :
-    iotaLHom K L z = InfiniteAdeleRing.ringEquiv_mixedSpace L (AutomorphicForm.archIdent K L z) := rfl
-
 noncomputable def Jmap : mixedEmbedding.mixedSpace K →L[ℝ] mixedEmbedding.mixedSpace L :=
   AddMonoidHom.toRealLinearMap
     (((iotaLHom K L).comp
@@ -258,10 +247,6 @@ noncomputable def Jmap : mixedEmbedding.mixedSpace K →L[ℝ] mixedEmbedding.mi
       have h4 : Continuous (InfiniteAdeleRing.ringEquiv_mixedSpace L) :=
         (NumberField.InfiniteAdeleRing.isHomeomorph_ringEquiv_mixedSpace L).continuous
       exact h4.comp (h3.comp (h2.comp h1)))
-
-theorem Jmap_apply (y : mixedEmbedding.mixedSpace K) :
-    Jmap K L y = iotaLHom K L
-      (Algebra.TensorProduct.includeRight (R := K) (A := L) ((InfiniteAdeleRing.ringEquiv_mixedSpace K).symm y)) := rfl
 
 noncomputable def PhiFun
     [MeasurableSpace (L ⊗[K] InfiniteAdeleRing K)ˣ]

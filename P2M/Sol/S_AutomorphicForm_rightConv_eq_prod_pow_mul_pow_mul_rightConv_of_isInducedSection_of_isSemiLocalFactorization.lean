@@ -34,9 +34,6 @@ def emb (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) :
     GL (Fin 2) (v.adicCompletion K) →* AdelicGL2 (𝓞 K) K :=
   (finEmbed (𝓞 K) K).comp (localEmbed (𝓞 K) K v)
 
-theorem emb_apply (v : HeightOneSpectrum (𝓞 K)) (y : GL (Fin 2) (v.adicCompletion K)) :
-    emb K v y = finEmbed (𝓞 K) K (localEmbed (𝓞 K) K v y) := rfl
-
 theorem eq_of_glArch_eq_of_glFin_eq {x y : AdelicGL2 (𝓞 K) K}
     (h₁ : glArch (𝓞 K) K x = glArch (𝓞 K) K y) (h₂ : glFin (𝓞 K) K x = glFin (𝓞 K) K y) : x = y := by
   apply Units.ext
@@ -102,11 +99,6 @@ theorem localAt_away (v : HeightOneSpectrum (𝓞 K)) (g : AdelicGL2 (𝓞 K) K)
 theorem away_mul_emb_localAt (v : HeightOneSpectrum (𝓞 K)) (g : AdelicGL2 (𝓞 K) K) :
     away v g * emb K v (localAt K v g) = g := by
   rw [← emb_mul_comm (localAt_away v g), emb_localAt_mul_away]
-
-theorem localAt_emb_mul_of_ne {v w : HeightOneSpectrum (𝓞 K)} (hw : w ≠ v)
-    (y : GL (Fin 2) (v.adicCompletion K)) (h : AdelicGL2 (𝓞 K) K) :
-    localAt K w (emb K v y * h) = localAt K w h := by
-  rw [map_mul, localAt_emb_of_ne hw, one_mul]
 
 theorem mem_localIntegralSet_of_mem_integralSubgroup {v : HeightOneSpectrum (𝓞 K)}
     {u : GL (Fin 2) (v.adicCompletion K)}
@@ -818,61 +810,8 @@ theorem rightConv_transSum {SK : Finset (HeightOneSpectrum (𝓞 K))} {v : Heigh
         rw [integral_const_mul]
         rfl
 
-def iter {J : HeightOneSpectrum (𝓞 K) → Type} [∀ v, Fintype (J v)]
-    (w : ∀ v : HeightOneSpectrum (𝓞 K), J v → GL (Fin 2) (v.adicCompletion K)) :
-    List (HeightOneSpectrum (𝓞 K)) → (AdelicGL2 (𝓞 K) K → ℂ) → (AdelicGL2 (𝓞 K) K → ℂ)
-  | [], F => F
-  | a :: l, F => transSum a (w a) (iter w l F)
-
 variable {J : HeightOneSpectrum (𝓞 K) → Type} [∀ v, Fintype (J v)]
   (w : ∀ v : HeightOneSpectrum (𝓞 K), J v → GL (Fin 2) (v.adicCompletion K))
-
-theorem iter_nil (F : AdelicGL2 (𝓞 K) K → ℂ) : iter w [] F = F := rfl
-
-theorem iter_cons (a : HeightOneSpectrum (𝓞 K)) (l : List (HeightOneSpectrum (𝓞 K)))
-    (F : AdelicGL2 (𝓞 K) K → ℂ) : iter w (a :: l) F = transSum a (w a) (iter w l F) := rfl
-
-theorem continuous_iter {F : AdelicGL2 (𝓞 K) K → ℂ} (hF : Continuous F) :
-    ∀ l : List (HeightOneSpectrum (𝓞 K)), Continuous (iter w l F)
-  | [] => hF
-  | a :: l => by rw [iter_cons]; exact continuous_transSum a (w a) (continuous_iter hF l)
-
-theorem hasCompactSupport_iter {F : AdelicGL2 (𝓞 K) K → ℂ} (hF : HasCompactSupport F) :
-    ∀ l : List (HeightOneSpectrum (𝓞 K)), HasCompactSupport (iter w l F)
-  | [] => hF
-  | a :: l => by rw [iter_cons]; exact hasCompactSupport_transSum a (w a) (hasCompactSupport_iter hF l)
-
-theorem iter_local {F : AdelicGL2 (𝓞 K) K → ℂ} (a : HeightOneSpectrum (𝓞 K))
-    (hFa : ∀ y, F y ≠ 0 → localAt K a y ∈ localIntegralSet K a) :
-    ∀ l : List (HeightOneSpectrum (𝓞 K)), a ∉ l → ∀ y, iter w l F y ≠ 0 → localAt K a y ∈ localIntegralSet K a
-  | [], _ => hFa
-  | b :: l, hab => by
-    intro y hy
-    rw [List.mem_cons, not_or] at hab
-    rw [iter_cons, transSum_apply] at hy
-    obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hy
-    have := iter_local a hFa l hab.2 _ hj
-    rwa [map_mul, map_inv, localAt_emb_of_ne hab.1, inv_one, one_mul] at this
-
-theorem rightConv_iter {SK T' : Finset (HeightOneSpectrum (𝓞 K))} (hT' : ∀ a ∈ T', a ∉ SK)
-    (lam : HeightOneSpectrum (𝓞 K) → ℂ)
-    {φ : AdelicGL2 (𝓞 K) K → ℂ} (hφc : Continuous φ)
-    (hφsph : ∀ k ∈ maximalCompactAway K SK, ∀ g : AdelicGL2 (𝓞 K) K, φ (g * k) = φ g)
-    (heig : ∀ a ∈ T', ∀ g : AdelicGL2 (𝓞 K) K, ∑ j, φ (g * emb K a (w a j)) = lam a * φ g)
-    {F₀ : AdelicGL2 (𝓞 K) K → ℂ} (hF₀ : Continuous F₀) (hF₀c : HasCompactSupport F₀)
-    (hloc : ∀ a ∈ T', ∀ y, F₀ y ≠ 0 → localAt K a y ∈ localIntegralSet K a) :
-    ∀ l : List (HeightOneSpectrum (𝓞 K)), l.Nodup → (∀ a ∈ l, a ∈ T') → ∀ x,
-      rightConv K φ (iter w l F₀) x = (l.map lam).prod * rightConv K φ F₀ x
-  | [], _, _ => fun x => by rw [iter_nil, List.map_nil, List.prod_nil, one_mul]
-  | a :: l, hnd, hsub => by
-    intro x
-    rw [List.nodup_cons] at hnd
-    have haT : a ∈ T' := hsub a List.mem_cons_self
-    have hsub' : ∀ b ∈ l, b ∈ T' := fun b hb => hsub b (List.mem_cons_of_mem a hb)
-    rw [iter_cons, rightConv_transSum (hT' a haT) (w a) (lam a) hφc hφsph (heig a haT)
-      (continuous_iter w hF₀ l) (hasCompactSupport_iter w hF₀c l) (iter_local w a (hloc a haT) l hnd.1) x,
-      rightConv_iter hT' lam hφc hφsph heig hF₀ hF₀c hloc l hnd.2 hsub' x, List.map_cons, List.prod_cons,
-      mul_assoc]
 
 def iterSL {F₀ : Type} [Field F₀] [NumberField F₀] [Algebra F₀ K]
     (ws : ∀ a : HeightOneSpectrum (𝓞 F₀), a.Extension (𝓞 K))

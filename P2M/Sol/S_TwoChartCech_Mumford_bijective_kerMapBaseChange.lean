@@ -61,15 +61,6 @@ theorem prodRight_subtype_baseChange (z : A ⊗[R] K0 d) :
   · show ((LinearMap.snd R C0 (Fin (rank d) → R)).baseChange A) (((K0 d).subtype.baseChange A) z) = _
     rw [← LinearMap.comp_apply, ← LinearMap.baseChange_comp]; rfl
 
-theorem coprod_baseChange_apply (w : A ⊗[R] (C0 × (Fin (rank d) → R))) :
-    ((d.coprod (lift d)).baseChange A) w
-      = (d.baseChange A) ((TensorProduct.prodRight R A A C0 (Fin (rank d) → R)) w).1
-        + ((lift d).baseChange A) ((TensorProduct.prodRight R A A C0 (Fin (rank d) → R)) w).2 := by
-  induction w using TensorProduct.induction_on with
-  | zero => simp only [map_zero, Prod.fst_zero, Prod.snd_zero, add_zero]
-  | tmul a x => simp [TensorProduct.prodRight_tmul, LinearMap.coprod_apply, TensorProduct.tmul_add]
-  | add x y hx hy => simp only [map_add, hx, hy, Prod.fst_add, Prod.snd_add]; abel
-
 theorem kerMapBaseChange_injective [Module.Flat R C1] :
     Function.Injective (kerMapBaseChange (dK d) d (ι0 d) (ι1 d) (comm d) A) := by
   rintro ⟨z, hz⟩ ⟨z', hz'⟩ hzz'

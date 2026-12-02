@@ -173,23 +173,6 @@ namespace ULbBridge
 section tangent
 variable {p : ℕ} [Fact p.Prime] {R : Type} [CommRing R] {d : ℕ} {Φ : MvFormalGroup d R} [Φ.IsComm]
 
-theorem tangent_teichmuller_smul_add_verschiebungInt (δ : R) (γ t : CartierModule p Φ) :
-    tangent (WittVector.teichmuller p δ • γ + verschiebungInt t) = δ • tangent γ := by
-  rw [map_add, tangent_smul_witt, tangent_verschiebungInt, add_zero, WittVector.teichmuller_coeff_zero]
-
-theorem tangent_sum_teichmuller_smul_add_verschiebungInt {ι : Type} [Fintype ι] (δ : ι → R)
-    (γ : ι → CartierModule p Φ) (t : CartierModule p Φ) :
-    tangent ((∑ i, WittVector.teichmuller p (δ i) • γ i) + verschiebungInt t) = ∑ i, δ i • tangent (γ i) := by
-  rw [map_add, tangent_verschiebungInt, add_zero, map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [tangent_smul_witt, WittVector.teichmuller_coeff_zero]
-
-theorem tangent_teichmuller_smul_add_verschiebungInt₂ (δ₀ δ₁ : R) (γ₀ γ₁ t : CartierModule p Φ) :
-    tangent (WittVector.teichmuller p δ₀ • γ₀ + verschiebungInt (WittVector.teichmuller p δ₁ • γ₁) +
-      verschiebungInt (verschiebungInt t)) = δ₀ • tangent γ₀ := by
-  rw [map_add, map_add, tangent_smul_witt, tangent_verschiebungInt, tangent_verschiebungInt, add_zero, add_zero,
-    WittVector.teichmuller_coeff_zero]
-
 end tangent
 
 section sameY

@@ -119,15 +119,6 @@ private theorem fullKernelInjAt_of_odd_aux (N : ℕ) [NeZero N] (hN : Odd N) : F
 private theorem fullKernelDiscAt_of_odd_aux (N : ℕ) [NeZero N] (hN : Odd N) : FullKernelDiscAt N :=
   fun h2 W _ Q hQ => W.fullKernelQuotient_discriminant_ne_zero_of_odd h2 N hN Q hQ
 
-def dictNOdd (N : ℕ) [NeZero N] (hN : Odd N) (data : ModularPolynomialData N) (j₀ : Qbar) :
-    RootsAt data (nearCurve j₀).j ≃ CycSubH (nearCurve j₀) N :=
-  dictN N data j₀ (fullKernelIsRootAt_of_odd_aux N hN) (fullKernelInjAt_of_odd_aux N hN)
-    (fullKernelDiscAt_of_odd_aux N hN)
-
-theorem dictNOdd_eq_dictOdd (N : ℕ) [NeZero N] (hN : Odd N) (data : ModularPolynomialData N) (j₀ : Qbar) :
-    dictNOdd N hN data j₀ = dictOdd N hN data j₀ :=
-  dictN_eq_dictOdd_aux N hN data j₀ _ _ _
-
 end ModularCurve.TatePoint
 
 end

@@ -58,15 +58,6 @@ theorem galRing_exists (σ : K ≃ₐ[F] K) :
   · refine RingHom.ext fun z => ?_
     rw [RingHom.comp_apply, RingHom.id_apply, galRingHom_comp, inv_mul_cancel, galRingHom_one]
 
-theorem galRing_map_XYIdeal (σ : K ≃ₐ[F] K) (φ : (W⁄K).CoordinateRing →+* (W⁄K).CoordinateRing)
-    (hφ : ∀ p : K[X][Y], φ (CoordinateRing.mk (W⁄K) p) =
-      CoordinateRing.mk (W⁄K) (p.map (mapRingHom (σ : K →+* K)))) (x y : K) :
-    (CoordinateRing.XYIdeal (W⁄K) x (C y)).map φ = CoordinateRing.XYIdeal (W⁄K) (σ x) (C (σ y)) := by
-  rw [CoordinateRing.XYIdeal, Ideal.map_span, Set.image_pair, CoordinateRing.XClass,
-    CoordinateRing.YClass, hφ, hφ]
-  simp only [Polynomial.map_sub, Polynomial.map_C, Polynomial.map_X, coe_mapRingHom, RingHom.coe_coe]
-  rfl
-
 theorem galFunctionField_exists (σ : K ≃ₐ[F] K) :
     ∃ Φ : (W⁄K).FunctionField ≃+* (W⁄K).FunctionField, ∀ p : K[X][Y],
       Φ (algebraMap (W⁄K).CoordinateRing (W⁄K).FunctionField (CoordinateRing.mk (W⁄K) p)) =

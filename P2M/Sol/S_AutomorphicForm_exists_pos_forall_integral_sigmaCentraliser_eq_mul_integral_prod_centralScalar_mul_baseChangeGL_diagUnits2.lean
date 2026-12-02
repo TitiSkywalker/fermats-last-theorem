@@ -46,11 +46,8 @@ section Generic
 
 variable {R : Type} [CommRing R]
 
-theorem diagUnits2_apply_00 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 0 = x := rfl
 theorem diagUnits2_apply_01 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 0 1 = 0 := rfl
 theorem diagUnits2_apply_10 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 0 = 0 := rfl
-theorem diagUnits2_apply_11 (x y : Rˣ) : ((diagUnits2 x y : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) 1 1 = y := rfl
-
 theorem diagUnits2_mul (x y x' y' : Rˣ) :
     (diagUnits2 (x * x') (y * y') : GL (Fin 2) R) = diagUnits2 x y * diagUnits2 x' y' := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_

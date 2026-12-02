@@ -28,8 +28,6 @@ noncomputable def dbl (𝒲 : X.OrderedAffineCover) : X.OrderedAffineCover where
     rw [← 𝒲.iSup_eq_top]
     exact iSup_le fun i => le_iSup_of_le (toLex (i, false)) le_rfl
 
-theorem dbl_U (𝒲 : X.OrderedAffineCover) (p : (dbl 𝒲).ι) : (dbl 𝒲).U p = 𝒲.U (ofLex p).1 := rfl
-
 def sec (𝒲 : X.OrderedAffineCover) (b : Bool) : 𝒲.ι → (dbl 𝒲).ι := fun w => toLex (w, b)
 
 def col (𝒲 : X.OrderedAffineCover) : (dbl 𝒲).ι → 𝒲.ι := fun p => (ofLex p).1

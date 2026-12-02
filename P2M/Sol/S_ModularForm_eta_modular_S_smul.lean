@@ -24,21 +24,11 @@ lemma sqrt_sq (a : ℂ) : Complex.sqrt a ^ 2 = a := by
 lemma sqrt_re (a : ℂ) : (Complex.sqrt a).re = √((‖a‖ + a.re) / 2) := by
   rw [Complex.sqrt]; exact cpow_inv_two_re a
 
-lemma abs_sqrt_im (a : ℂ) : |(Complex.sqrt a).im| = √((‖a‖ - a.re) / 2) := by
-  rw [Complex.sqrt]; exact abs_cpow_inv_two_im a
-
 lemma sqrt_re_pos {a : ℂ} (ha : 0 < a.re) : 0 < (Complex.sqrt a).re := by
   rw [sqrt_re]
   apply Real.sqrt_pos_of_pos
   have := norm_nonneg a
   linarith
-
-lemma abs_sqrt_im_lt_re {a : ℂ} (ha : 0 < a.re) : |(Complex.sqrt a).im| < (Complex.sqrt a).re := by
-  rw [sqrt_re, abs_sqrt_im]
-  apply Real.sqrt_lt_sqrt
-  · have := re_le_norm a
-    linarith
-  · linarith
 
 lemma eq_of_sq_eq_sq_of_re_pos {s t : ℂ} (h : s ^ 2 = t ^ 2) (hs : 0 < s.re) (ht : 0 < t.re) :
     s = t := by

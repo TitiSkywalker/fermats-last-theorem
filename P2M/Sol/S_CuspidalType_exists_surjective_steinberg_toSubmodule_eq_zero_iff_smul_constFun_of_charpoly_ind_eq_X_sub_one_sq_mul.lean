@@ -710,14 +710,6 @@ theorem coeffSum_surjective : Function.Surjective (coeffSum q k) := by
   refine ⟨Finsupp.single (infty q) c, ?_⟩
   simp [coeffSum, Finsupp.linearCombination_single]
 
-theorem finrank_steinberg : Module.finrank k (steinberg q k).toSubmodule = q := by
-  classical
-  have h := LinearMap.finrank_range_add_finrank_ker (coeffSum q k)
-  rw [LinearMap.range_eq_top.mpr (coeffSum_surjective q k), finrank_top, Module.finrank_self,
-    finrank_ind] at h
-  change Module.finrank k (LinearMap.ker (coeffSum q k)) = q
-  omega
-
 theorem constFun_ne_zero : constFun q k ≠ 0 := by
   intro h
   have := congrArg (fun f : ProjLine q →₀ k => f (infty q)) h

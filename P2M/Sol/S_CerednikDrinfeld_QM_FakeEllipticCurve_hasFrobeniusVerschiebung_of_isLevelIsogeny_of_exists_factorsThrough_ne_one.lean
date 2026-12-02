@@ -55,35 +55,6 @@ theorem mapPt_id {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (h : 𝟙 
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
     mapPt (𝟙 A) h P = P := Subtype.ext (by simp [mapPt_coe])
 
-theorem mul_val_congr {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) {X X' Y Y' : SchemeHomOver t f}
-    (hX : X.1 = X'.1) (hY : Y.1 = Y'.1) : (L.mul t X Y).1 = (L.mul t X' Y').1 := by
-  rw [Subtype.ext hX, Subtype.ext hY]
-
-theorem mapPt_one {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
-    (hmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      mapPt φ hφ (L.mul t P Q) = L'.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) :
-    mapPt φ hφ (L.one t) = L'.one t := by
-  letI := L'.pointGroup t
-  have h := hmul t (L.one t) (L.one t)
-  rw [L.one_mul] at h
-  have h' : mapPt φ hφ (L.one t) = mapPt φ hφ (L.one t) * mapPt φ hφ (L.one t) := h
-  exact (mul_eq_left.mp h'.symm)
-
-theorem mapPt_nsmulPt {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
-    (hmul : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      mapPt φ hφ (L.mul t P Q) = L'.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f) :
-    mapPt φ hφ (nsmulPt L t n P) = nsmulPt L' t n (mapPt φ hφ P) := by
-  induction n with
-  | zero => exact mapPt_one L L' φ hφ hmul t
-  | succ n ih =>
-    show mapPt φ hφ (L.mul t (nsmulPt L t n P) P) = L'.mul t (nsmulPt L' t n (mapPt φ hφ P)) (mapPt φ hφ P)
-    rw [hmul, ih]
-
 end HeckeTFV
 
 namespace HeckeSEP

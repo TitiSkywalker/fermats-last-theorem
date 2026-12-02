@@ -88,14 +88,6 @@ theorem existsUnique_of_mapDomain_filter_eq_one {α β : Type*} (D : α →₀ �
   have := hnn Q' hS' hr'
   omega
 
-theorem jqModC_pow_sub_algebraMap_ne_zero (K : Type*) [Field K] {n : ℕ} (hn : 0 < n) (c : K) :
-    jqModC K ^ n - algebraMap K (LaurentSeries K) c ≠ 0 := by
-  intro h
-  have h1 := congrArg (fun f : LaurentSeries K => f.coeff (-(n : ℤ))) h
-  rw [HahnSeries.coeff_sub, coeff_jqModC_pow_self, algebraMap_laurentSeries_eq_single,
-    HahnSeries.coeff_single_of_ne (by omega), sub_zero, HahnSeries.coeff_zero] at h1
-  exact one_ne_zero h1
-
 end ModularCurve.DiscCoordCore
 
 namespace ModularCurve
@@ -116,14 +108,8 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring 𝕂}
 noncomputable def jNBarN (N : ℕ) [NeZero N] : modularFunctionFieldBar N :=
   ⟨coeffEmb 𝕂 (qExpand ℚ N jq), coeffEmb_mem_laurentBaseChange 𝕂 (jqd_mem_full N (dvd_refl N))⟩
 
-noncomputable def jNFun (N q : ℕ) [NeZero N] [NeZero q] : modularFunctionFieldBar (N * q) :=
-  ⟨coeffEmb 𝕂 (qExpand ℚ N jq), coeffEmb_mem_laurentBaseChange 𝕂 (jqd_mem_full (N * q) (dvd_mul_right N q))⟩
-
 noncomputable def jNQFun (N q : ℕ) [NeZero N] [NeZero q] : modularFunctionFieldBar (N * q) :=
   ⟨coeffEmb 𝕂 (qExpand ℚ (N * q) jq), coeffEmb_mem_laurentBaseChange 𝕂 (jqd_mem_full (N * q) (dvd_refl (N * q)))⟩
-
-theorem heckeAlphaBar_jNBarN : heckeAlphaBar 𝕂 N q (jNBarN N) = jNFun N q :=
-  Subtype.ext (coe_heckeAlphaBar N q _)
 
 theorem heckeBetaBar_jNBarN : heckeBetaBar 𝕂 N q (jNBarN N) = jNQFun N q := by
   apply Subtype.ext
@@ -153,22 +139,6 @@ theorem ord_pos_along {F F' : Type*} [Field F] [Field F'] [Algebra 𝕂 F] [Alge
   have he : (0 : ℤ) < (Place.ramificationIndexAlong φ Q : ℤ) := by
     exact_mod_cast Place.one_le_ramificationIndexAlong φ hφ Q
   exact mul_pos he h
-
-theorem jNFun_mem_of_isAffineGeomPlace_reduceFst (P : PlaceSpecialization A q N data hKr k red hα hβ)
-    (W : Place 𝕂 (modularFunctionFieldBar (N * q))) (haff : IsAffineGeomPlace k N (P.reduceFst W)) :
-    jNFun N q ∈ W.toValuationSubring := by
-  obtain ⟨a, ha, -⟩ := exists_ord_jNBarN_sub_pos_of_jNGeomGen_mem P
-    (W.restrictAlong (heckeAlphaBar 𝕂 N q) hα) haff.2
-  have hup : 0 < W.ord (jNFun N q - algebraMap 𝕂 (modularFunctionFieldBar (N * q)) (a : 𝕂)) := by
-    have e : jNFun N q - algebraMap 𝕂 (modularFunctionFieldBar (N * q)) (a : 𝕂)
-        = heckeAlphaBar 𝕂 N q (jNBarN N - algebraMap 𝕂 (modularFunctionFieldBar N) (a : 𝕂)) := by
-      rw [map_sub, heckeAlphaBar_jNBarN, AlgHom.commutes]
-    rw [e]; exact ord_pos_along _ hα W _ ha
-  have hne : jNFun N q - algebraMap 𝕂 (modularFunctionFieldBar (N * q)) (a : 𝕂) ≠ 0 := by
-    intro h0; rw [h0] at hup; simp at hup
-  have hmem := W.mem_of_ord_nonneg hne hup.le
-  have := add_mem hmem (W.algebraMap_mem' (a : 𝕂))
-  simpa using this
 
 theorem jNQFun_mem_of_isAffineGeomPlace_reduceSnd (P : PlaceSpecialization A q N data hKr k red hα hβ)
     (W : Place 𝕂 (modularFunctionFieldBar (N * q))) (haff : IsAffineGeomPlace k N (P.reduceSnd W)) :

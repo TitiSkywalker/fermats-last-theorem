@@ -129,9 +129,6 @@ def TwoPointRing.yQ : TwoPointRing W p := torsionPtY (torsionPtCurve W p) p
 
 instance : Algebra B (TwoPointRing W p) := (TwoPointRing.ofBase W p).toAlgebra
 
-theorem TwoPointRing.algebraMap_eq : algebraMap B (TwoPointRing W p) = TwoPointRing.ofBase W p :=
-  rfl
-
 theorem TwoPointRing.algebraMap_onePoint_eq :
     algebraMap (TorsionPointRing W p) (TwoPointRing W p) = TwoPointRing.ofOnePoint W p :=
   TorsionPointRing.algebraMap_eq _ _
@@ -179,9 +176,6 @@ def BasisRing.ofBase : B →+* BasisRing W p :=
 instance : Algebra B (BasisRing W p) := (BasisRing.ofBase W p).toAlgebra
 
 theorem BasisRing.algebraMap_eq : algebraMap B (BasisRing W p) = BasisRing.ofBase W p := rfl
-
-theorem BasisRing.algebraMap_twoPoint_eq :
-    algebraMap (TwoPointRing W p) (BasisRing W p) = BasisRing.ofTwoPoint W p := rfl
 
 instance : IsScalarTower B (TwoPointRing W p) (BasisRing W p) :=
   IsScalarTower.of_algebraMap_eq' rfl
@@ -268,8 +262,6 @@ theorem isUnit_natCast_univBase : IsUnit (p : UnivBase p) :=
   isUnit_of_mul_isUnit_left (isUnit_natCast_mul_Δ_univCurve p)
 
 abbrev UnivOnePoint : Type := TorsionPointRing (univCurve p) p
-
-abbrev UnivTwoPoint : Type := TwoPointRing (univCurve p) p
 
 abbrev UnivBasisRing : Type := BasisRing (univCurve p) p
 

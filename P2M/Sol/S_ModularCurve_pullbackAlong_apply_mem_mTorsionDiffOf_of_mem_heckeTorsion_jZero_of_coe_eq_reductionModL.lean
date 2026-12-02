@@ -279,10 +279,6 @@ scoped instance instModuleF : Module F (TwistedDiff g) :=
 scoped instance instModuleK : Module K (TwistedDiff g) :=
   Module.compHom (Ω[F⁄K]) ((SemilinearAut.baseAut g : K ≃+* K) : K →+* K)
 
-theorem smulF_def (f : F) (ω : Ω[F⁄K]) : (f • of g ω : TwistedDiff g) = of g ((g • f) • ω) := rfl
-
-theorem smulK_def (a : K) (ω : Ω[F⁄K]) : (a • of g ω : TwistedDiff g) = of g ((SemilinearAut.baseAut g a) • ω) := rfl
-
 scoped instance : IsScalarTower K F (TwistedDiff g) :=
   ⟨fun a f ω => by
     show of g ((g • (a • f)) • (of g).symm ω) = of g (SemilinearAut.baseAut g a • ((g • f) • (of g).symm ω))
@@ -303,8 +299,6 @@ noncomputable def deriv : Derivation K F (TwistedDiff g) where
         of g ((g • y) • (of g).symm (of g (KaehlerDifferential.D K F (g • x))))
     rw [smul_mul', Derivation.leibniz]
     rfl
-
-theorem deriv_apply (x : F) : deriv g x = of g (KaehlerDifferential.D K F (g • x)) := rfl
 
 end TwistedDiff
 p2m_reactivate "P2MW.S_ModularCurve_pullbackAlong_apply_mem_mTorsionDiffOf_of_mem_heckeTorsion_jZero_of_coe_eq_reductionModL.E3TParts.TwistedDiff"
@@ -418,58 +412,6 @@ p2m_reactivate "P2MW.S_ModularCurve_pullbackAlong_apply_mem_mTorsionDiffOf_of_me
 
 section Cartier
 
-theorem cartier_comp_pullbackAlong_eq {K : Type*} {F : Type*} [Field K] [Field F] [Algebra K F]
-    [AlgebraicCurve.IsCurveOver K F] (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectField K]
-    (x : F) [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F]
-    (C : Ω[F⁄K] →+ Ω[F⁄K])
-    (hsemi : ∀ (f : F) (ω : Ω[F⁄K]), C (f ^ p • ω) = f • C ω)
-    (hker : ∀ f : F, C (KaehlerDifferential.D K F f) = 0)
-    (hlog : ∀ f : F, C (f ^ (p - 1) • KaehlerDifferential.D K F f) = KaehlerDifferential.D K F f)
-    (w : F ≃ₐ[K] F) :
-    C.comp (Differential.pullbackAlong (w : F →ₐ[K] F)).toAddMonoidHom =
-      (Differential.pullbackAlong (w : F →ₐ[K] F)).toAddMonoidHom.comp C := by
-
-  set P : Ω[F⁄K] →+ Ω[F⁄K] := (Differential.pullbackAlong (w : F →ₐ[K] F)).toAddMonoidHom with hP
-  set Q : Ω[F⁄K] →+ Ω[F⁄K] := (Differential.pullbackAlong (w.symm : F →ₐ[K] F)).toAddMonoidHom with hQ
-  have hPs : ∀ (f : F) (ω : Ω[F⁄K]), P (f • ω) = w f • P ω := fun f ω => Differential.pullbackAlong_smul _ f ω
-  have hQs : ∀ (f : F) (ω : Ω[F⁄K]), Q (f • ω) = w.symm f • Q ω := fun f ω => Differential.pullbackAlong_smul _ f ω
-  have hPD : ∀ f : F, P (KaehlerDifferential.D K F f) = KaehlerDifferential.D K F (w f) :=
-    fun f => Differential.pullbackAlong_D _ f
-  have hQD : ∀ f : F, Q (KaehlerDifferential.D K F f) = KaehlerDifferential.D K F (w.symm f) :=
-    fun f => Differential.pullbackAlong_D _ f
-  have hQP : Q.comp P = AddMonoidHom.id _ := by
-    refine addMonoidHom_ext_of_twist (fun f => DistribSMul.toAddMonoidHom (Ω[F⁄K]) f) _ _ ?_ ?_ ?_
-    · intro f ω; show Q (P (f • ω)) = f • Q (P ω); rw [hPs, hQs, AlgEquiv.symm_apply_apply]
-    · intro f ω; rfl
-    · intro f; show Q (P (KaehlerDifferential.D K F f)) = KaehlerDifferential.D K F f; rw [hPD, hQD, AlgEquiv.symm_apply_apply]
-  have hPQ : P.comp Q = AddMonoidHom.id _ := by
-    refine addMonoidHom_ext_of_twist (fun f => DistribSMul.toAddMonoidHom (Ω[F⁄K]) f) _ _ ?_ ?_ ?_
-    · intro f ω; show P (Q (f • ω)) = f • P (Q ω); rw [hQs, hPs, AlgEquiv.apply_symm_apply]
-    · intro f ω; rfl
-    · intro f; show P (Q (KaehlerDifferential.D K F f)) = KaehlerDifferential.D K F f; rw [hQD, hPD, AlgEquiv.apply_symm_apply]
-
-  let C' : Ω[F⁄K] →+ Ω[F⁄K] := Q.comp (C.comp P)
-  have h1 : ∀ (f : F) (ω : Ω[F⁄K]), C' (f ^ p • ω) = f • C' ω := by
-    intro f ω
-    show Q (C (P (f ^ p • ω))) = f • Q (C (P ω))
-    rw [hPs, map_pow, hsemi, hQs, AlgEquiv.symm_apply_apply]
-  have h2 : ∀ f : F, C' (KaehlerDifferential.D K F f) = 0 := by
-    intro f
-    show Q (C (P (KaehlerDifferential.D K F f))) = 0
-    rw [hPD, hker, map_zero]
-  have h3 : ∀ f : F, C' (f ^ (p - 1) • KaehlerDifferential.D K F f) = KaehlerDifferential.D K F f := by
-    intro f
-    show Q (C (P (f ^ (p - 1) • KaehlerDifferential.D K F f))) = KaehlerDifferential.D K F f
-    rw [hPs, hPD, map_pow, hlog, hQD, AlgEquiv.symm_apply_apply]
-  have hCC : C' = C :=
-    (AlgebraicCurve.cartierOperator_existsUnique p x).unique ⟨h1, h2, h3⟩ ⟨hsemi, hker, hlog⟩
-
-  have : P.comp C' = C.comp P := by
-    show P.comp (Q.comp (C.comp P)) = C.comp P
-    rw [← AddMonoidHom.comp_assoc, hPQ, AddMonoidHom.id_comp]
-  rw [hCC] at this
-  exact this.symm
-
 end Cartier
 p2m_reactivate "P2MW.S_ModularCurve_pullbackAlong_apply_mem_mTorsionDiffOf_of_mem_heckeTorsion_jZero_of_coe_eq_reductionModL.E3TParts.TwistedDiff"
 
@@ -514,18 +456,9 @@ theorem pullbackAlong_congr {f g : F →ₐ[K] F'} (h : ∀ x, f x = g x) :
   have : f = g := AlgHom.ext h
   subst this; rfl
 
-theorem pullbackAlong_symm_apply (w : F ≃ₐ[K] F) (ω : Ω[F⁄K]) :
-    Differential.pullbackAlong (w.symm : F →ₐ[K] F) (Differential.pullbackAlong (w : F →ₐ[K] F) ω) = ω := by
-  rw [← pullbackAlong_comp, pullbackAlong_congr (g := AlgHom.id K F) (fun x => by simp), pullbackAlong_id]
-
 theorem pullbackAlong_apply_symm (w : F ≃ₐ[K] F) (ω : Ω[F⁄K]) :
     Differential.pullbackAlong (w : F →ₐ[K] F) (Differential.pullbackAlong (w.symm : F →ₐ[K] F) ω) = ω := by
   rw [← pullbackAlong_comp, pullbackAlong_congr (g := AlgHom.id K F) (fun x => by simp), pullbackAlong_id]
-
-theorem pullbackAlong_injective (w : F ≃ₐ[K] F) :
-    Function.Injective (Differential.pullbackAlong (w : F →ₐ[K] F)) := fun a b h => by
-  have := congrArg (Differential.pullbackAlong (w.symm : F →ₐ[K] F)) h
-  rwa [pullbackAlong_symm_apply, pullbackAlong_symm_apply] at this
 
 theorem cartier_pullbackAlong [IsCurveOver K F] (p : ℕ) [Fact p.Prime] [CharP K p] [PerfectField K]
     (x : F) [FiniteDimensional (IntermediateField.adjoin K ({x} : Set F)) F]

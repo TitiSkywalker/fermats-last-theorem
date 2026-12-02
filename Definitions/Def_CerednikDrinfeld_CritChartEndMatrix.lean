@@ -38,8 +38,6 @@ theorem padicIntToWitt_injective [Nontrivial R] : Function.Injective (padicIntTo
   (WittVector.map_injective _ (ZMod.castHom (dvd_refl p) R).injective).comp
     (WittVector.equiv p).symm.injective
 
-theorem padicIntToWitt_natCast (n : ℕ) : padicIntToWitt p R n = n := map_natCast _ n
-
 variable {p R}
 variable {d : ℕ} {Φ : MvFormalGroup d R} [Φ.IsComm]
 
@@ -55,18 +53,6 @@ theorem map_smul_padicInt {d' : ℕ} {Φ' : MvFormalGroup d' R} [Φ'.IsComm] (φ
 theorem endAct_smul_padicInt (φ : MvFormalGroup.End Φ) (z : ℤ_[p]) (f : CartierModule p Φ) :
     endAct φ (z • f) = z • endAct φ f :=
   map_smul_padicInt φ z f
-
-theorem verschiebung_smul_padicInt (z : ℤ_[p]) (f : CartierModule p Φ) :
-    verschiebung (z • f) = z • verschiebung f := by
-  rw [padicInt_smul_def, padicInt_smul_def, smul_verschiebung, frobenius_padicIntToWitt]
-
-theorem frobenius_smul_padicInt (z : ℤ_[p]) (f : CartierModule p Φ) :
-    frobenius (z • f) = z • frobenius f := by
-  rw [padicInt_smul_def, padicInt_smul_def, frobenius_smul, frobenius_padicIntToWitt]
-
-theorem homothety_smul_padicInt (a : R) (z : ℤ_[p]) (f : CartierModule p Φ) :
-    homothety a (z • f) = z • homothety a f := by
-  rw [padicInt_smul_def, padicInt_smul_def, homothety_smul_witt]
 
 theorem smul_verschiebung_of_frobenius_eq {w : WittVector p R} (hw : WittVector.frobenius w = w)
     (f : CartierModule p Φ) : w • verschiebung f = verschiebung (w • f) := by
@@ -155,9 +141,6 @@ def invariantsSubmodule (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ) :
     (m : CartierModule p X.F) : m ∈ invariantsSubmodule X j i ↔ m ∈ invariants X j i :=
   Iff.rfl
 
-theorem coe_invariantsSubmodule (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ) :
-    (invariantsSubmodule X j i : Set (CartierModule p X.F)) = invariants X j i := rfl
-
 def endODInvariantsLin (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ) (f : endOD X) :
     Module.End ℤ_[p] (invariantsSubmodule X j i) where
   toFun m := ⟨endAct (f : MvFormalGroup.End X.F) m, endAct_mem_invariants j f.2 i m.2⟩
@@ -189,21 +172,6 @@ variable {ι : Type} [Fintype ι] [DecidableEq ι]
 def endMatrix (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ)
     (β : Module.Basis ι ℤ_[p] (invariantsSubmodule X j i)) : endOD X →+* Matrix ι ι ℤ_[p] :=
   (LinearMap.toMatrixAlgEquiv β).toRingEquiv.toRingHom.comp (endODInvariants X j i)
-
-theorem endMatrix_apply (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ)
-    (β : Module.Basis ι ℤ_[p] (invariantsSubmodule X j i)) (f : endOD X) :
-    endMatrix X j i β f = LinearMap.toMatrix β β (endODInvariants X j i f) := rfl
-
-theorem endMatrix_apply_eq_repr (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ)
-    (β : Module.Basis ι ℤ_[p] (invariantsSubmodule X j i)) (f : endOD X) (r s : ι) :
-    endMatrix X j i β f r s = β.repr (endODInvariants X j i f (β s)) r := by
-  rw [endMatrix_apply, LinearMap.toMatrix_apply]
-
-theorem sum_endMatrix_smul (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ)
-    (β : Module.Basis ι ℤ_[p] (invariantsSubmodule X j i)) (f : endOD X) (s : ι) :
-    ∑ r, endMatrix X j i β f r s • β r = endODInvariants X j i f (β s) := by
-  simp_rw [endMatrix_apply_eq_repr]
-  exact β.sum_repr _
 
 def endMatrixQ (X : FormalODModule p B) (j : Zp2 p →+* B) (i : ℕ)
     (β : Module.Basis ι ℤ_[p] (invariantsSubmodule X j i)) : endOD X →+* Matrix ι ι ℚ_[p] :=

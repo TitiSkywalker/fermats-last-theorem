@@ -177,10 +177,6 @@ def toMOD {X₁ X₂ Y : Scheme.{u}} {M₁ : X₁.Modules} {M₂ : X₂.Modules}
     (φ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂) :
     (MOD.map f₁.op.toLoc).toFunctor.obj M₁ ⟶ (MOD.map f₂.op.toLoc).toFunctor.obj M₂ := φ
 
-theorem toMOD_eq {X₁ X₂ Y : Scheme.{u}} {M₁ : X₁.Modules} {M₂ : X₂.Modules} (f₁ : Y ⟶ X₁) (f₂ : Y ⟶ X₂)
-    (φ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂) :
-    toMOD f₁ f₂ φ = φ := rfl
-
 open CategoryTheory.Pseudofunctor.LocallyDiscreteOpToCat in
 
 theorem pullHom_toMOD {X₁ X₂ Y Y' : Scheme.{u}} {M₁ : X₁.Modules} {M₂ : X₂.Modules}
@@ -196,15 +192,6 @@ theorem toMOD_comp {X₁ X₂ X₃ Y : Scheme.{u}} {M₁ : X₁.Modules} {M₂ :
     (φ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂)
     (ψ : (Scheme.Modules.pullback f₂).obj M₂ ⟶ (Scheme.Modules.pullback f₃).obj M₃) :
     toMOD f₁ f₂ φ ≫ toMOD f₂ f₃ ψ = toMOD f₁ f₃ (φ ≫ ψ) :=
-  rfl
-
-theorem toMOD_congr {X₁ X₂ Y : Scheme.{u}} {M₁ : X₁.Modules} {M₂ : X₂.Modules} (f₁ : Y ⟶ X₁) (f₂ : Y ⟶ X₂)
-    {φ ψ : (Scheme.Modules.pullback f₁).obj M₁ ⟶ (Scheme.Modules.pullback f₂).obj M₂} (h : φ = ψ) :
-    toMOD f₁ f₂ φ = toMOD f₁ f₂ ψ :=
-  congrArg _ h
-
-theorem toMOD_id {X₁ Y : Scheme.{u}} {M₁ : X₁.Modules} (f₁ : Y ⟶ X₁) :
-    toMOD f₁ f₁ (𝟙 ((Scheme.Modules.pullback f₁).obj M₁)) = 𝟙 _ :=
   rfl
 
 def isoOfMOD {X Y : Scheme.{u}} {g : X ⟶ Y} {L : Y.Modules} {N : X.Modules}
@@ -282,22 +269,6 @@ def dataG : MOD.DescentData' (f := g) sq sq₃ where
     exact congrArg (toMOD (sq₃ i j k).p₁ (sq₃ i j k).p₃)
       (pullHomMap_comp_of (φ i j) (φ j k) (φ i k) (sq₃ i j k).p₁₂ (sq₃ i j k).p₂₃ (sq₃ i j k).p₁₃
         (sq₃ i j k).p₁ (sq₃ i j k).p₂ (sq₃ i j k).p₃ _ _ _ _ _ _ (hcomp i j k _ _ _ _ _ _))
-
-theorem dataG_obj (i : ι) : (dataG g sq sq₃ obj φ δ hδ₁ hδ₂ hself hcomp).obj i = obj i := rfl
-
-include δ hδ₁ hδ₂ hself hcomp in
-
-theorem exists_iso_of_plainDescent [(MOD.toDescentData g).IsEquivalence] :
-    ∃ L : S.Modules, ∀ i, Nonempty ((Scheme.Modules.pullback (g i)).obj L ≅ obj i) := by
-  obtain ⟨L, ⟨e⟩⟩ : ∃ L : S.Modules, Nonempty ((MOD.toDescentData g).obj L ≅
-      (DescentData'.toDescentDataFunctor MOD sq sq₃).obj (dataG g sq sq₃ obj φ δ hδ₁ hδ₂ hself hcomp)) :=
-    ⟨_, ⟨(MOD.toDescentData g).objObjPreimageIso _⟩⟩
-  refine ⟨L, fun i => ⟨isoOfMOD (X := X i) (Y := S) (g := g i) (L := L) (N := obj i)
-    ⟨e.hom.hom i, e.inv.hom i,
-      (DescentData.comp_hom e.hom e.inv i).symm.trans
-        ((congrArg (fun ψ => DescentData.Hom.hom ψ i) e.hom_inv_id).trans (DescentData.id_hom _ i)),
-      (DescentData.comp_hom e.inv e.hom i).symm.trans
-        ((congrArg (fun ψ => DescentData.Hom.hom ψ i) e.inv_hom_id).trans (DescentData.id_hom _ i))⟩⟩⟩
 
 end PlainDescent
 
@@ -447,9 +418,6 @@ lemma ρ₁₃_pr₁ : postComp (pr₁ ψ₁ ψ₃) (ρ₁₃ ψ₁ ψ₂ ψ₃)
 lemma ρ₁₃_pr₂ : postComp (pr₂ ψ₁ ψ₃) (ρ₁₃ ψ₁ ψ₂ ψ₃) = postComp (pr₂ ψ₂ ψ₃) (ρ₂₃ ψ₁ ψ₂ ψ₃) :=
   Subtype.ext (pullback.lift_snd _ _ _)
 
-lemma ρ₂₃_pr₁ : postComp (pr₁ ψ₂ ψ₃) (ρ₂₃ ψ₁ ψ₂ ψ₃) = postComp (pr₂ ψ₁ ψ₂) (ρ₁₂ ψ₁ ψ₂ ψ₃) :=
-  Subtype.ext pullback.condition.symm
-
 def chosenPullback₃ :
     ChosenPullback₃ (chosenPullback c ψ₁ ψ₂) (chosenPullback c ψ₂ ψ₃) (chosenPullback c ψ₁ ψ₃) where
   chosenPullback := chosenPullback c (pr₂ ψ₁ ψ₂) (pr₁ ψ₂ ψ₃)
@@ -494,25 +462,6 @@ open NeronModelInfra AlgebraicGeometry.RelPicard CategoryTheory.Pseudofunctor Ca
 
 variable {R : Type u} [CommRing R] {C : Scheme.{u}} (c : C ⟶ Spec (CommRingCat.of R))
   (ε : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c)
-
-theorem isInvertible_of_iso {X : Scheme.{u}} {L L' : X.Modules} (e : L ≅ L')
-    (h : Scheme.Modules.IsInvertible L') : Scheme.Modules.IsInvertible L := by
-  refine ⟨fun x => ?_⟩
-  obtain ⟨U, hx, ⟨eU⟩⟩ := h.1 x
-  exact ⟨U, hx, ⟨(Scheme.Modules.pullback U.ι).mapIso e ≪≫ eU⟩⟩
-
-theorem isInvertible_of_openCover {Y : Scheme.{u}} {ι : Type w} {V : ι → Scheme.{u}} (g : ∀ i, V i ⟶ Y)
-    [∀ i, IsOpenImmersion (g i)] (hg : ∀ y : Y, ∃ i, y ∈ Set.range (g i).base) (L : Y.Modules)
-    (h : ∀ i, Scheme.Modules.IsInvertible ((Scheme.Modules.pullback (g i)).obj L)) : Scheme.Modules.IsInvertible L := by
-  refine ⟨fun y => ?_⟩
-  obtain ⟨i, x, hx⟩ := hg y
-  obtain ⟨U, hxU, ⟨eU⟩⟩ := (h i).1 x
-  refine ⟨(g i) ''ᵁ U, ⟨x, hxU, hx⟩, ⟨?_⟩⟩
-  have fac : ((g i) ''ᵁ U).ι = ((g i).isoImage U).inv ≫ U.ι ≫ g i := ((g i).isoImage_inv_ι U).symm
-  exact (Scheme.Modules.pullbackCongr fac).app L ≪≫
-    ((Scheme.Modules.pullbackComp ((g i).isoImage U).inv (U.ι ≫ g i)).app L).symm ≪≫
-    (Scheme.Modules.pullback ((g i).isoImage U).inv).mapIso (((Scheme.Modules.pullbackComp U.ι (g i)).app L).symm ≪≫ eU) ≪≫
-    Scheme.Modules.pullbackUnitIso ((g i).isoImage U).inv
 
 section Theta
 variable {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
@@ -560,19 +509,6 @@ theorem iso_eq_of_map_rigSection_eq
       Iso.ext h.symm
     rw [e]
   exact congrArg Subtype.val (hs.elim ⟨φ, hφ⟩ ⟨ψ, hψ⟩)
-
-theorem hom_eq_of_map_rigSection_eq
-    (hH0 : ∀ (A : Type u) [CommRing A] [Algebra R A],
-      letI := Scheme.TwoAffineOpenCover.algebraOfHom
-        (Limits.pullback.snd c (Scheme.TwoAffineOpenCover.specMap R A)) ⊤
-      Function.Bijective (algebraMap A Γ(Limits.pullback c (Scheme.TwoAffineOpenCover.specMap R A), ⊤)))
-    {L₁ L₂ : (Limits.pullback c z).Modules}
-    (h₁ : Scheme.Modules.IsInvertible L₁) (h₂ : Scheme.Modules.IsInvertible L₂)
-    (r₂ : Nonempty ((Scheme.Modules.pullback (rigSection c z ε)).obj L₂ ≅ SheafOfModules.unit Z.ringCatSheaf))
-    (φ ψ : L₁ ⟶ L₂) (hφ : IsIso φ) (hψ : IsIso ψ)
-    (h : (Scheme.Modules.pullback (rigSection c z ε)).map φ = (Scheme.Modules.pullback (rigSection c z ε)).map ψ) :
-    φ = ψ :=
-  congrArg Iso.hom (iso_eq_of_map_rigSection_eq c ε z hH0 h₁ h₂ r₂ (asIso φ) (asIso ψ) h)
 
 theorem exists_iso_map_rigSection_eq {L₁ L₂ : (Limits.pullback c z).Modules}
     (h₁ : Scheme.Modules.IsInvertible L₁) (h₂ : Scheme.Modules.IsInvertible L₂) {W : Z.Modules}
@@ -701,20 +637,6 @@ theorem half :
   refine ((reassoc_of% HA) _).trans ?_
   refine (congrArg (fun x => (sqIso S₁).hom.app (M k).L ≫ x) ((reassoc_of% HB) _)).trans ?_
   exact congrArg (fun x => (sqIso S₁).hom.app (M k).L ≫ (Scheme.Modules.pullback ζ₁).map (β c ε f M k).hom ≫ x) HC
-
-include hζ₁ in
-
-theorem half' :
-    (Scheme.Modules.pullback (rigSection c z ε)).map ((τ (baseChangeSnd c ζ) (baseChangeSnd c π) g hg).inv.app (M k).L) ≫
-      (sqIso (rigSection_baseChangeSnd c ε ζ)).hom.app ((Scheme.Modules.pullback (baseChangeSnd c π)).obj (M k).L) ≫
-      (Scheme.Modules.pullback ζ.1).map (Θ c ε f M k w (baseChangeSnd c π) π.1 (rigSection_baseChangeSnd c ε π) wT' hw).hom =
-    (Θ c ε f M k z g ζ₁ S₁ ζT h₁).hom ≫ (τ ζ.1 wT' ζT hT).inv.app (EE T) := by
-  have HA := half_A c ε M k π ζ g hg ζ₁ hζ₁ S₁
-  have HB := half_B c ε f M k π ζ ζ₁ hζ₁
-  have HC := half_C f k π wT' hw ζ ζ₁ hζ₁ ζT h₁ hT
-  simp only [Θ, Iso.trans_hom, Iso.app_hom, Functor.mapIso_hom, Functor.map_comp]
-  dsimp only [Functor.comp_obj] at HA HB HC ⊢
-  simp only [Category.assoc, reassoc_of% HA, reassoc_of% HB, HC]
 
 include hζ₁ in
 

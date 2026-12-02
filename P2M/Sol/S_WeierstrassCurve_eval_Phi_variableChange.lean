@@ -212,34 +212,6 @@ theorem eval_preΨ'_variableChange (n : ℕ) (x : R) :
     eval_Ψ₂Sq_variableChange, eval_Ψ₃_variableChange, eval_preΨ₄_variableChange, mul_pow,
     ← pow_mul, preNormEDS'_smul]
 
-theorem eval_preΨ_variableChange (n : ℤ) (x : R) :
-    ((C • W).preΨ n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
-      ((C.u⁻¹ : Rˣ) : R) ^ wt n.natAbs * (W.preΨ n).eval x := by
-  obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
-  · rw [WeierstrassCurve.preΨ_ofNat, WeierstrassCurve.preΨ_ofNat, Int.natAbs_natCast,
-      eval_preΨ'_variableChange]
-  · rw [WeierstrassCurve.preΨ_neg, WeierstrassCurve.preΨ_neg, WeierstrassCurve.preΨ_ofNat,
-      WeierstrassCurve.preΨ_ofNat, Int.natAbs_neg, Int.natAbs_natCast, eval_neg, eval_neg,
-      eval_preΨ'_variableChange, mul_neg]
-
-theorem eval_ΨSq_variableChange (n : ℕ) (x : R) :
-    ((C • W).ΨSq n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
-      ((C.u⁻¹ : Rˣ) : R) ^ (2 * (n ^ 2 - 1)) * (W.ΨSq n).eval x := by
-  rcases Nat.eq_zero_or_pos n with rfl | hn
-  · simp [WeierstrassCurve.ΨSq_zero]
-  rw [WeierstrassCurve.ΨSq_ofNat, WeierstrassCurve.ΨSq_ofNat, eval_mul, eval_mul, eval_pow, eval_pow,
-    eval_preΨ'_variableChange]
-  have h1 : 1 ≤ n ^ 2 := Nat.one_le_pow _ _ hn
-  split_ifs with he
-  · rw [eval_Ψ₂Sq_variableChange]
-    have e := wt_add_of_even he (by omega)
-    have E : 2 * (n ^ 2 - 1) = 2 * wt n + 6 := by zify [h1] at e ⊢; linear_combination -2 * e
-    rw [E, pow_add, pow_mul]; ring
-  · rw [eval_one, eval_one]
-    have e := wt_add_of_odd he
-    have E : 2 * (n ^ 2 - 1) = 2 * wt n := by zify [h1] at e ⊢; linear_combination -2 * e
-    rw [E, pow_mul]; ring
-
 theorem lineFactor_variableChange (n : ℕ) (x₀ x : R) :
     (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) *
         ((C • W).ΨSq (n + 1 : ℕ)).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x₀ - C.r)) -
@@ -308,31 +280,6 @@ p2m_reactivate "P2MW.S_WeierstrassCurve_eval_Phi_variableChange.KatzTransport"
 namespace KatzTransport
 
 open Polynomial
-
-theorem preNormEDS_smul_int {R : Type*} [CommRing R] (b c d μ : R) (n : ℤ) :
-    preNormEDS (μ ^ 12 * b) (μ ^ 8 * c) (μ ^ 12 * d) n =
-      μ ^ (n.natAbs ^ 2 - if Even n then 4 else 1) * preNormEDS b c d n := by
-  have hw : (n.natAbs ^ 2 - if Even n then 4 else 1) = wt n.natAbs := by
-    simp only [wt, Int.natAbs_even]
-  rw [hw, preNormEDS, preNormEDS, preNormEDS'_smul]
-  ring
-
-theorem eval_prePsi_vc {R : Type*} [CommRing R]
-    (W : WeierstrassCurve R) (C : WeierstrassCurve.VariableChange R) (n : ℤ) (x : R) :
-    ((C • W).preΨ n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
-      ((C.u⁻¹ : Rˣ) : R) ^ (n.natAbs ^ 2 - if Even n then 4 else 1) * (W.preΨ n).eval x := by
-  have hw : (n.natAbs ^ 2 - if Even n then 4 else 1) = wt n.natAbs := by
-    simp only [wt, Int.natAbs_even]
-  rw [hw, eval_preΨ_variableChange]
-
-theorem eval_PsiSq_vc {R : Type*} [CommRing R]
-    (W : WeierstrassCurve R) (C : WeierstrassCurve.VariableChange R) (n : ℤ) (x : R) :
-    ((C • W).ΨSq n).eval (((C.u⁻¹ : Rˣ) : R) ^ 2 * (x - C.r)) =
-      ((C.u⁻¹ : Rˣ) : R) ^ (2 * (n.natAbs ^ 2 - 1)) * (W.ΨSq n).eval x := by
-  obtain ⟨k, rfl | rfl⟩ := Int.eq_nat_or_neg n
-  · rw [Int.natAbs_natCast, eval_ΨSq_variableChange]
-  · rw [WeierstrassCurve.ΨSq_neg, WeierstrassCurve.ΨSq_neg, Int.natAbs_neg, Int.natAbs_natCast,
-      eval_ΨSq_variableChange]
 
 theorem eval_Phi_vc {R : Type*} [CommRing R]
     (W : WeierstrassCurve R) (C : WeierstrassCurve.VariableChange R) (n : ℤ) (x : R) :

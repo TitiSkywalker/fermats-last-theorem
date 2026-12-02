@@ -49,12 +49,6 @@ def summand (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k)
 theorem integrand_eq_finsum (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : ℍ) :
     CuspForm.peterssonIntegrand f g τ = ∑ᶠ q, summand f g q τ := rfl
 
-theorem summand_mk (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) (σ : SL(2, ℤ)) (τ : ℍ) :
-    summand f g (QuotientGroup.mk σ) τ = UpperHalfPlane.petersson k (tr f σ) (tr g σ) τ := by
-  obtain ⟨γ, hγ⟩ := QuotientGroup.mk_out_eq_mul (CongruenceSubgroup.Gamma0 N) σ
-  unfold summand
-  rw [hγ, tr_mul_of_mem f σ γ γ.2, tr_mul_of_mem g σ γ γ.2]
-
 theorem integrand_eq_sum [Fintype (SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N)]
     (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : ℍ) :
     CuspForm.peterssonIntegrand f g τ = ∑ q, summand f g q τ := by
@@ -123,46 +117,6 @@ theorem eq_zero_of_eqOn_fdo (f : CuspForm (CongruenceSubgroup.Gamma0 N) k)
   have := hzero τ.im_pos
   simpa [hG] using this
 
-theorem summand_add (f₁ f₂ g : CuspForm (CongruenceSubgroup.Gamma0 N) k)
-    (q : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N) (τ : UpperHalfPlane) :
-    summand (f₁ + f₂) g q τ = summand f₁ g q τ + summand f₂ g q τ := by
-  simp only [summand, tr, CuspForm.coe_add, SlashAction.add_slash, UpperHalfPlane.petersson,
-    Pi.add_apply, map_add]
-  ring
-
-theorem summand_smul (c : ℂ) (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k)
-    (q : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N) (τ : UpperHalfPlane) :
-    summand (c • f) g q τ = starRingEnd ℂ c * summand f g q τ := by
-  simp only [summand, tr, CuspForm.IsGLPos.coe_smul, ModularForm.SL_smul_slash,
-    UpperHalfPlane.petersson, Pi.smul_apply, smul_eq_mul, map_mul]
-  ring
-
-theorem summand_conj (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k)
-    (q : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N) (τ : UpperHalfPlane) :
-    starRingEnd ℂ (summand g f q τ) = summand f g q τ := by
-  simp only [summand, UpperHalfPlane.petersson, map_mul, starRingEnd_self_apply, map_zpow₀,
-    Complex.conj_ofReal]
-  ring
-
-theorem integrand_add [Fintype (SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N)]
-    (f₁ f₂ g : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : UpperHalfPlane) :
-    CuspForm.peterssonIntegrand (f₁ + f₂) g τ =
-      CuspForm.peterssonIntegrand f₁ g τ + CuspForm.peterssonIntegrand f₂ g τ := by
-  rw [integrand_eq_sum, integrand_eq_sum, integrand_eq_sum, ← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun q _ => summand_add f₁ f₂ g q τ
-
-theorem integrand_smul [Fintype (SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N)]
-    (c : ℂ) (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : UpperHalfPlane) :
-    CuspForm.peterssonIntegrand (c • f) g τ = starRingEnd ℂ c * CuspForm.peterssonIntegrand f g τ := by
-  rw [integrand_eq_sum, integrand_eq_sum, Finset.mul_sum]
-  exact Finset.sum_congr rfl fun q _ => summand_smul c f g q τ
-
-theorem integrand_conj [Fintype (SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N)]
-    (f g : CuspForm (CongruenceSubgroup.Gamma0 N) k) (τ : UpperHalfPlane) :
-    starRingEnd ℂ (CuspForm.peterssonIntegrand g f τ) = CuspForm.peterssonIntegrand f g τ := by
-  rw [integrand_eq_sum, integrand_eq_sum, map_sum]
-  exact Finset.sum_congr rfl fun q _ => summand_conj f g q τ
-
 theorem petersson_self_eq_integral [Fintype (SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N)]
     (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
     CuspForm.petersson f f = ((∫ τ in 𝒟, selfDensity f τ : ℝ) : ℂ) := by
@@ -211,12 +165,6 @@ theorem integrableOn_selfDensity [Fintype (SL(2, ℤ) ⧸ CongruenceSubgroup.Gam
   show RCLike.re (CuspForm.peterssonIntegrand f f τ) = selfDensity f τ
   rw [integrand_self_eq]
   simp
-
-theorem petersson_self_re_nonneg' (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
-    0 ≤ (CuspForm.petersson f f).re := by
-  haveI := Fintype.ofFinite (SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N)
-  rw [petersson_self_eq_integral, Complex.ofReal_re]
-  exact setIntegral_nonneg ModularGroup.isClosed_fd.measurableSet fun τ _ => selfDensity_nonneg f τ
 
 theorem petersson_self_eq_zero_iff' (f : CuspForm (CongruenceSubgroup.Gamma0 N) k) :
     CuspForm.petersson f f = 0 ↔ f = 0 := by

@@ -40,11 +40,6 @@ section degreeTwo
 variable {A : Rep k H} {B : Rep k G} (φ : A →ₗ[k] B) (hφ : ∀ (g : G) (a : A), φ (A.ρ (f g) a) = B.ρ g (φ a))
 
 include hf in
-lemma cochainsPullPush₁_mem_levelCochainsSr₁ {x : H → A} (hx : x ∈ levelCochainsSr₁ rH S A) :
-    cochainsPullPush₁ f φ x ∈ levelCochainsSr₁ rG S B :=
-  ((IsLevelConstantSr₁.precomp f hf S hx).comp φ :)
-
-include hf in
 lemma cochainsPullPush₂_mem_levelCochainsSr₂ {x : H × H → A} (hx : x ∈ levelCochainsSr₂ rH S A) :
     cochainsPullPush₂ f φ x ∈ levelCochainsSr₂ rG S B :=
   ((IsLevelConstantSr₂.precomp f hf S hx).comp φ :)
@@ -73,36 +68,15 @@ def continuousH2SrMap : continuousH2Sr rH S A →ₗ[k] continuousH2Sr rG S B :=
 @[simp] lemma continuousH2SrMap_continuousH2Srπ (x : ↥(levelCocyclesSr₂ rH S A)) :
     continuousH2SrMap f hf S φ hφ (continuousH2Srπ rH S A x) = continuousH2Srπ rG S B (levelCocyclesSr₂Map f hf S φ hφ x) := rfl
 
-lemma continuousH2SrToContinuousH2_comp_continuousH2SrMap :
-    continuousH2SrToContinuousH2 rG S B ∘ₗ continuousH2SrMap f hf S φ hφ =
-      continuousH2Map f hf φ hφ ∘ₗ continuousH2SrToContinuousH2 rH S A :=
-  Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl)
-
-variable {S} in
-
-lemma continuousH2SrOfLE_comp_continuousH2SrMap {S' : Finset Nat.Primes} (h : S ⊆ S') :
-    continuousH2SrOfLE rG B h ∘ₗ continuousH2SrMap f hf S φ hφ = continuousH2SrMap f hf S' φ hφ ∘ₗ continuousH2SrOfLE rH A h :=
-  Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl)
-
 end degreeTwo
 
 section laws
 
 variable {A : Rep k G}
 
-lemma continuousH2SrMap_id :
-    continuousH2SrMap (rH := rG) (MonoidHom.id G) (fun _ => rfl) S (LinearMap.id : A →ₗ[k] A) (fun _ _ => rfl) = LinearMap.id :=
-  Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl)
-
 variable {B : Rep k H} {C : Rep k I} (f' : H →* I) (hf' : ∀ h, rI (f' h) = rH h)
   (ψ : C →ₗ[k] B) (hψ : ∀ (h : H) (c : C), ψ (C.ρ (f' h) c) = B.ρ h (ψ c))
   (φ : B →ₗ[k] A) (hφ : ∀ (g : G) (b : B), φ (B.ρ (f g) b) = A.ρ g (φ b))
-
-lemma continuousH2SrMap_comp :
-    continuousH2SrMap (f'.comp f) (fun g => by rw [MonoidHom.comp_apply, hf', hf]) S (φ ∘ₗ ψ)
-        (fun g c => by rw [LinearMap.comp_apply, LinearMap.comp_apply, MonoidHom.comp_apply, hψ, hφ]) =
-      continuousH2SrMap f hf S φ hφ ∘ₗ continuousH2SrMap f' hf' S ψ hψ :=
-  Submodule.linearMap_qext _ (LinearMap.ext fun _ => rfl)
 
 end laws
 

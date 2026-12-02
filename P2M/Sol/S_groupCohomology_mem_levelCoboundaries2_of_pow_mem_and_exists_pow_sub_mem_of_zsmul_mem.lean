@@ -32,8 +32,6 @@ lemma Un_ρ (g : ↥D) (x : Additive ℚbˣ) : (Un D).ρ g x = Additive.ofMul ((
 
 def act (g : ↥D) (x : Additive ℚbˣ) : Additive ℚbˣ := Additive.ofMul ((g : Γ) • Additive.toMul x)
 
-lemma act_eq (g : ↥D) (x : Additive ℚbˣ) : (Un D).ρ g x = act D g x := rfl
-
 lemma act_mul (g h : ↥D) (x : Additive ℚbˣ) : act D (g * h) x = act D g (act D h x) := by
   simp only [act, toMul_ofMul, Subgroup.coe_mul, mul_smul]
 
@@ -100,9 +98,6 @@ lemma exists_chi_eq {x : Additive ℚbˣ} (hx : (p : ℤ) • x = 0) : ∃ n : Z
 
 def expo (z : ↥D × ↥D → ZMod p) : ↥D × ↥D → Additive ℚbˣ := chi p ζ hζ ∘ z
 def expo₁ (w : ↥D → ZMod p) : ↥D → Additive ℚbˣ := chi p ζ hζ ∘ w
-
-lemma expo_eq (z : ↥D × ↥D → ZMod p) :
-    expo p D ζ hζ z = (fun g => Additive.ofMul (ζ ^ (z g).val) : ↥D × ↥D → Additive ℚbˣ) := rfl
 
 include hD in
 lemma d₁₂_expo₁ (w : ↥D → ZMod p) : (d₁₂ (Un D)).hom (expo₁ p D ζ hζ w) = expo p D ζ hζ ((d₁₂ (Tr p D)).hom w) := by

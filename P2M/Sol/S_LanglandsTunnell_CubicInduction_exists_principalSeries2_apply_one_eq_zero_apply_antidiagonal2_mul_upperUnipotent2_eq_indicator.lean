@@ -26,10 +26,7 @@ local notation "ρ" => principalSeries2Rep θ
 
 def prof (f : PS) (x : F) : ℂ := (f : G → ℂ) (antidiagonal2 p * upperUnipotent2 p x)
 
-theorem prof_def (f : PS) (x : F) : prof θ f x = (f : G → ℂ) (antidiagonal2 p * upperUnipotent2 p x) := rfl
-
 theorem rep_apply_coe (g h : G) (f : PS) : ((ρ g f : PS) : G → ℂ) h = (f : G → ℂ) (h * g) := rfl
-theorem coe_sub' (f g : PS) (h : G) : ((f - g : PS) : G → ℂ) h = (f : G → ℂ) h - (g : G → ℂ) h := rfl
 theorem coe_smul' (c : ℂ) (f : PS) (h : G) : ((c • f : PS) : G → ℂ) h = c * (f : G → ℂ) h := rfl
 
 theorem apply_upperUnipotent2_mul (f : PS) (x : F) (g : G) :

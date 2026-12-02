@@ -71,10 +71,6 @@ theorem swap_eq_of_evalSymm {Φ : Polynomial (Polynomial ℤ)} (h : EvalSymm Φ)
       (f := fun b : ℤ => Polynomial.C b) (fun _ _ h => Polynomial.C_injective h) fun b => h1 b)
   exact sub_eq_zero.mp h2
 
-theorem ev_comm_of_evalSymm {Φ : Polynomial (Polynomial ℤ)} (h : EvalSymm Φ) {A : Type*} [CommRing A] (x y : A) :
-    ev Φ x y = ev Φ y x := by
-  rw [← ev_swap, swap_eq_of_evalSymm h]
-
 theorem swapBivar_eq_swap (Φ : Polynomial (Polynomial ℤ)) : swapBivar Φ = Bivariate.swap Φ := by
   have h : swapBivar = (Bivariate.swap (R := ℤ)).toAlgHom.toRingHom :=
     Polynomial.ringHom_ext' (Polynomial.ringHom_ext' (RingHom.ext_int _ _)

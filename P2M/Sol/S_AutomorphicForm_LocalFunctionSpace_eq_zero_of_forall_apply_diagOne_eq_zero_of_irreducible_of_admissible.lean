@@ -59,12 +59,6 @@ theorem psi_eq_one_of_v_le_one {x : F} (hx : Valued.v x ≤ 1) : ψ x = 1 :=
 theorem psi_neg_mul_psi (x : F) : ψ (-x) * ψ x = 1 := by
   rw [← AddChar.map_add_eq_mul, neg_add_cancel, AddChar.map_zero_eq_one]
 
-theorem psi_ne_zero (x : F) : ψ x ≠ 0 := by
-  intro h
-  have := psi_neg_mul_psi x
-  rw [h, mul_zero] at this
-  exact zero_ne_one this
-
 theorem psi_neg_ne_one {x : F} (hx : ψ x ≠ 1) : ψ (-x) ≠ 1 := by
   intro h
   have := psi_neg_mul_psi x
@@ -342,8 +336,6 @@ def stab (W : G → ℂ) : Subgroup G where
     rw [inv_mul_cancel_right] at this
     exact this.symm
 
-theorem mem_stab {W : G → ℂ} {h : G} : h ∈ stab W ↔ ∀ g, W (g * h) = W g := Iff.rfl
-
 variable (p) in
 
 abbrev Q (j i : ℤ) : Type := ↥(ball p j) ⧸ (ball p i).addSubgroupOf (ball p j)
@@ -379,9 +371,6 @@ def qsum (j i : ℤ) (f : F → ℂ) : ℂ :=
 
 def IsPer (i : ℤ) (f : F → ℂ) : Prop := ∀ (x c : F), c ∈ ball p i → f (x + c) = f x
 
-theorem IsPer.mono {i i' : ℤ} {f : F → ℂ} (hf : IsPer i f) (h : i' ≤ i) : IsPer i' f :=
-  fun x c hc => hf x c (ball_mono h hc)
-
 theorem IsPer.mul {i : ℤ} {f g : F → ℂ} (hf : IsPer i f) (hg : IsPer i g) : IsPer i (fun x => f x * g x) :=
   fun x c hc => by simp only [hf x c hc, hg x c hc]
 
@@ -396,10 +385,6 @@ theorem qsum_const_mul (j i : ℤ) (c : ℂ) (f : F → ℂ) : qsum j i (fun x =
 
 theorem qsum_zero (j i : ℤ) : qsum j i (fun _ : F => (0 : ℂ)) = 0 := by
   unfold qsum; exact Finset.sum_const_zero
-
-theorem qsum_congr {j i : ℤ} {f g : F → ℂ} (h : ∀ x ∈ ball p j, f x = g x) : qsum j i f = qsum j i g := by
-  unfold qsum
-  exact Finset.sum_congr rfl fun q _ => h _ (q.out).2
 
 theorem out_mk_spec {j i : ℤ} (x : ball p j) :
     ∃ c : F, c ∈ ball p i ∧ (((QuotientAddGroup.mk x : Q p j i).out : ball p j) : F) = (x : F) + c := by

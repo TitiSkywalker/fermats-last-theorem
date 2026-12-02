@@ -147,13 +147,6 @@ theorem pushPt_act_natCast (E : FakeEllipticCurve Λ N S) (hΛℤ : ∀ m : ℤ,
     show E.L.mul t _ (mapPt (E.act one') (E.act_over one') P) = _
     rw [mapPt_congr hone (E.act_over one') (Category.id_comp _), mapPt_id]
 
-theorem ExtraLevel.nsmulPt_mem (E : FakeEllipticCurve Λ N S) {ℓ : ℕ} (K : E.ExtraLevel ℓ)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f)
-    (hP : FactorsThrough K.levK P) (n : ℕ) : FactorsThrough K.levK (nsmulPt E.L t n P) := by
-  induction n with
-  | zero => rw [nsmulPt_zero]; exact K.levK_one t
-  | succ n ih => rw [nsmulPt_succ]; exact (K.levK_sub t _ _ ih hP).1
-
 theorem factorsThrough_levK_mapPt_of_comp_eq
     (hΛℤ : ∀ m : ℤ, ((m : ℚ) : ℍ[ℚ, a, b]) ∈ Λ)
     (E E' : FakeEllipticCurve Λ N S) {ℓ : ℕ} (K : E.ExtraLevel ℓ)

@@ -181,25 +181,6 @@ theorem PenRt1Guard.kguard
 
 namespace LinScalars
 
-theorem map_eq_one_of_mem_Gamma {N : ℕ} (γ : SL(2, ℤ)) (hγ : γ ∈ CongruenceSubgroup.Gamma N) :
-    ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N)) = 1 := by
-  rw [CongruenceSubgroup.Gamma_mem] at hγ
-  obtain ⟨h00, h01, h10, h11⟩ := hγ
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply, h00, h01, h10, h11]
-
-theorem mem_Gamma_of_map_eq_one {N : ℕ} (γ : SL(2, ℤ))
-    (h : ((γ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).map (Int.castRingHom (ZMod N)) = 1) :
-    γ ∈ CongruenceSubgroup.Gamma N := by
-  rw [CongruenceSubgroup.Gamma_mem]
-  have h00 := congrFun (congrFun h 0) 0
-  have h01 := congrFun (congrFun h 0) 1
-  have h10 := congrFun (congrFun h 1) 0
-  have h11 := congrFun (congrFun h 1) 1
-  simp only [Matrix.map_apply, Matrix.one_apply_eq, Matrix.one_apply_ne, ne_eq, zero_ne_one, one_ne_zero,
-    not_false_eq_true, Int.coe_castRingHom] at h00 h01 h10 h11
-  exact ⟨h00, h01, h10, h11⟩
-
 theorem levelPData_map_injective {T T' : Type} [CommRing T] [CommRing T'] (f : T →+* T') (hf : Function.Injective f)
     {D D' : ModularCurve.LevelPData T} (h : D.map f = D'.map f) : D = D' := by
   apply ModularCurve.LevelPData.ext

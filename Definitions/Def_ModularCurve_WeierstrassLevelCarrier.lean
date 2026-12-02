@@ -23,9 +23,6 @@ structure IsCyclicKernel (N : ℕ) (h : T[X]) : Prop where
 
   dvd_smulNumerator : ∀ a : ℕ, 2 ≤ a → a ≤ (N - 1) / 2 → h ∣ W.smulNumerator a ((N - 1) / 2) h
 
-theorem IsCyclicKernel.monic {N : ℕ} {h : T[X]} (hh : W.IsCyclicKernel N h) : h.Monic :=
-  Polynomial.monic_of_natDegree_le_of_coeff_eq_one _ hh.natDegree_le hh.coeff_eq_one
-
 section Map
 
 variable {T' : Type*} [CommRing T'] (f : T →+* T')
@@ -44,9 +41,6 @@ theorem IsCyclicKernel.map {N : ℕ} {h : T[X]} (hh : W.IsCyclicKernel N h) :
     rw [W.smulNumerator_map f]; exact Polynomial.map_dvd f (hh.dvd_smulNumerator a ha ha')
 
 end Map
-
-def kernelVariableChange (C : VariableChange T) (h : T[X]) : T[X] :=
-  Polynomial.C (((C.u⁻¹ : Tˣ) : T) ^ (2 * h.natDegree)) * h.comp (Polynomial.C ((C.u : Tˣ) : T) ^ 2 * X + Polynomial.C C.r)
 
 def jOfUnit (hΔ : IsUnit W.Δ) : T :=
   haveI : W.IsElliptic := ⟨hΔ⟩

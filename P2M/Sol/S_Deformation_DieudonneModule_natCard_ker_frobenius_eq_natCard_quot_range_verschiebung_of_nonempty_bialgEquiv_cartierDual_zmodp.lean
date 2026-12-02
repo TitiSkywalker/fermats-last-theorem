@@ -59,8 +59,6 @@ noncomputable def frobBialgHom : A →ₐc[ZMod p] A :=
 
 @[scoped simp] theorem frobBialgHom_apply (x : A) : frobBialgHom p A x = x ^ p := rfl
 
-theorem exists_frobenius_bialgHom : ∃ Fk : A →ₐc[ZMod p] A, ∀ x : A, Fk x = x ^ p := ⟨frobBialgHom p A, fun _ => rfl⟩
-
 section frobIdeal
 variable (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [HopfAlgebra (ZMod p) A] [Nontrivial A]
 

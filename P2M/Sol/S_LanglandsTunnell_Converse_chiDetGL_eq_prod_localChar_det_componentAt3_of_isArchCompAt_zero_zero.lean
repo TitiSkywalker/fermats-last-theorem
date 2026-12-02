@@ -66,16 +66,6 @@ theorem finiteUnitsComponent_finIncl_localUnit_of_ne {v v' : HeightOneSpectrum (
   show ((localUnit (𝓞 F) F v t : (FiniteAdeleRing (𝓞 F) F)ˣ) : FiniteAdeleRing (𝓞 F) F) v' = 1
   exact localUnit_apply_of_ne (𝓞 F) F v t h
 
-theorem idele_ext {x y : (AdeleRing (𝓞 F) F)ˣ}
-    (hinf : ∀ w, infiniteUnitsComponent (𝓞 F) F w x = infiniteUnitsComponent (𝓞 F) F w y)
-    (hfin : ∀ v, finiteUnitsComponent (𝓞 F) F v x = finiteUnitsComponent (𝓞 F) F v y) : x = y := by
-  apply Units.ext
-  refine Prod.ext (funext fun w => ?_) (FiniteAdeleRing.ext F fun v => ?_)
-  · have h := congrArg (fun u : (w.Completion)ˣ => (u : w.Completion)) (hinf w)
-    simpa only [val_infiniteUnitsComponent] using h
-  · have h := congrArg (fun u : (v.adicCompletion F)ˣ => (u : v.adicCompletion F)) (hfin v)
-    simpa only [val_finiteUnitsComponent] using h
-
 theorem valued_det_le_one {v : HeightOneSpectrum (𝓞 F)} (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion F))
     (hk : ∀ i j, Valued.v (k i j) ≤ 1) : Valued.v k.det ≤ 1 := by
 

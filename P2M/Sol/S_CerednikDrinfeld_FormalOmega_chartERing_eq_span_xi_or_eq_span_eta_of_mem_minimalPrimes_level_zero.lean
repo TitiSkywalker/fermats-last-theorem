@@ -11,12 +11,6 @@ namespace DimOne29
 
 open MvPolynomial
 
-theorem ringKrullDim_le_of_isLocalization {R S : Type*} [CommRing R] [CommRing S] [Algebra R S]
-    (M : Submonoid R) [IsLocalization M S] : ringKrullDim S ≤ ringKrullDim R :=
-  Order.krullDim_le_of_strictMono (PrimeSpectrum.comap (algebraMap R S))
-    (Monotone.strictMono_of_injective (fun _ _ h => Ideal.comap_mono h)
-      (PrimeSpectrum.localization_comap_injective S M))
-
 section
 
 variable (𝒪 : Type) [CommRing 𝒪] (π : 𝒪) (r : ℕ)
@@ -63,18 +57,6 @@ theorem ψ_X_mul_X : ψ 𝒪 π (MvPolynomial.X 0 * MvPolynomial.X 1) = 0 := by
     rw [map_mul, ψ_X, ψ_X, map_mul, map_mul]
   rw [h1, hrel, map_add, edgeQuot.mk_edgeRel, zero_add, ← MvPolynomial.algebraMap_eq, AlgHom.commutes]
   exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span rfl)
-
-theorem ringKrullDim_Q₁_le (hπ : (Ideal.span ({π} : Set 𝒪)).IsMaximal) : ringKrullDim (Q₁ 𝒪 π) ≤ 1 := by
-  letI : Field (𝒪 ⧸ Ideal.span ({π} : Set 𝒪)) := Ideal.Quotient.field _
-  have hnzd : (MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (𝒪 ⧸ Ideal.span ({π} : Set 𝒪))) ∈
-      nonZeroDivisors _ :=
-    mem_nonZeroDivisors_of_ne_zero (mul_ne_zero (MvPolynomial.X_ne_zero _) (MvPolynomial.X_ne_zero _))
-  have h := ringKrullDim_succ_le_of_surjective (ψ 𝒪 π) (ψ_surjective 𝒪 π) hnzd (ψ_X_mul_X 𝒪 π)
-  rw [MvPolynomial.ringKrullDim_of_isNoetherianRing, ringKrullDim_eq_zero_of_field] at h
-  have h2 : (0 : WithBot ℕ∞) + (Nat.card (Fin 2) : ℕ) = 1 + 1 := by
-    rw [Nat.card_eq_fintype_card, Fintype.card_fin]; rfl
-  rw [h2] at h
-  exact ENat.WithBot.add_le_add_one_right_iff.mp h
 
 abbrev T : Type :=
   MvPolynomial (Fin 2) (𝒪 ⧸ Ideal.span ({π} : Set 𝒪)) ⧸
@@ -130,32 +112,9 @@ theorem ker_ψ_le : RingHom.ker (ψ 𝒪 π) ≤
     rw [← χ_comp_ψ]; simp only [RingHom.coe_comp, Function.comp_apply, hf, map_zero]
   exact Ideal.Quotient.eq_zero_iff_mem.mp this
 
-theorem isRadical_span_X_mul_X (k : Type) [Field k] :
-    (Ideal.span {(MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) k)}).IsRadical := by
-  intro f hf
-  obtain ⟨n, hn⟩ := (Ideal.mem_radical_iff).mp hf
-  rw [Ideal.mem_span_singleton] at hn ⊢
-  have h0 : (MvPolynomial.X 0 : MvPolynomial (Fin 2) k) ∣ f :=
-    (MvPolynomial.X_prime (i := 0)).dvd_of_dvd_pow ((dvd_mul_right _ _).trans hn)
-  have h1 : (MvPolynomial.X 1 : MvPolynomial (Fin 2) k) ∣ f :=
-    (MvPolynomial.X_prime (i := 1)).dvd_of_dvd_pow ((dvd_mul_left _ _).trans hn)
-  obtain ⟨g, rfl⟩ := h0
-  rcases (MvPolynomial.X_prime (i := 1)).dvd_or_dvd h1 with h | h
-  · exact absurd (MvPolynomial.X_dvd_X.mp h) (by decide)
-  · exact mul_dvd_mul_left _ h
-
 theorem ker_ψ : RingHom.ker (ψ 𝒪 π) =
       Ideal.span {(MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (𝒪 ⧸ Ideal.span ({π} : Set 𝒪)))} :=
   le_antisymm (ker_ψ_le 𝒪 π) ((Ideal.span_singleton_le_iff_mem _).mpr (ψ_X_mul_X 𝒪 π))
-
-theorem isReduced_Q₁ (hπ : (Ideal.span ({π} : Set 𝒪)).IsMaximal) : IsReduced (Q₁ 𝒪 π) := by
-  letI : Field (𝒪 ⧸ Ideal.span ({π} : Set 𝒪)) := Ideal.Quotient.field _
-  rw [← RingHom.ker_isRadical_iff_reduced_of_surjective (ψ_surjective 𝒪 π)]
-  have hker : RingHom.ker (ψ 𝒪 π) =
-      Ideal.span {(MvPolynomial.X 0 * MvPolynomial.X 1 : MvPolynomial (Fin 2) (𝒪 ⧸ Ideal.span ({π} : Set 𝒪)))} :=
-    le_antisymm (ker_ψ_le 𝒪 π) ((Ideal.span_singleton_le_iff_mem _).mpr (ψ_X_mul_X 𝒪 π))
-  rw [hker]
-  exact isRadical_span_X_mul_X _
 
 end
 

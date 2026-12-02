@@ -381,21 +381,6 @@ theorem ModularCurve.XHDRModelAtP.exists_configured_family_of_support_avoids
   exact ⟨k, c, yv, u, uκ, P, n, hu, husm, huκ₁, huκ₂, fun i => hP i, hDv⟩
 
 p2m_open_scoped "ModularCurve ModularCurve.XHDRModelAtP" in
-open _root_.ModularCurve _root_.P2MW.S_ModularCurve_JHNeronObjectAtP_exists_configured_rep_and_isUnit_mul_pow_of_extendsToPlace_pts_of_smul_eq_zero.ModularCurve in
-
-theorem ModularCurve.XHDRModelAtP.ssPlacesQExp_nonempty_levelN
-    (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M] (hpM : p ∣ M) (hpM2 : ¬ p ^ 2 ∣ M) (H : Subgroup (ZMod M)ˣ)
-    (K : Type*) [Field K] [CharP K p] [IsAlgClosed K] :
-    (ModularCurve.ssPlacesQExp K (ΓN p M H hpM) p).Nonempty := by
-  haveI : NeZero (M / p) :=
-    ⟨(Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero (NeZero.ne M)) hpM) (Fact.out : p.Prime).pos).ne'⟩
-  have hpN : ¬ p ∣ M / p := by
-    intro h; apply hpM2; obtain ⟨k, hk⟩ := h; refine ⟨k, ?_⟩
-    have := Nat.div_mul_cancel hpM; rw [hk] at this; rw [pow_two]; linarith [this]
-  exact ModularCurve.nonempty_ssPlacesQExp (M / p) (ΓN p M H hpM) (Gamma1_le_GammaH (M / p) _) (CohCarrier.GammaH_le_Gamma0 _)
-    p hpN K
-
-p2m_open_scoped "ModularCurve ModularCurve.XHDRModelAtP" in
 
 theorem ModularCurve.XHDRModelAtP.finite_and_isClosed_bc_comp_zero_of_ssPlacesQExp
     (p : ℕ) [Fact p.Prime] (M : ℕ) [NeZero M] (hpM : p ∣ M) (H : Subgroup (ZMod M)ˣ)

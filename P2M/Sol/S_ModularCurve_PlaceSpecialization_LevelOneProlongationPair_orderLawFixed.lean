@@ -1055,8 +1055,6 @@ theorem mapDomain_restrict_eq (D : Divisor L F) (f : F) (hf : f ≠ 0) (hD : ∀
 
 noncomputable def lineEmb : RatFunc L →ₐ[L] F := (IsScalarTower.toAlgHom L K₁ F).comp e₁.toAlgHom
 
-theorem lineEmb_apply (y : RatFunc L) : lineEmb e₁ y = algebraMap K₁ F (e₁ y) := rfl
-
 theorem lineEmb_isIntegral : (lineEmb (F := F) e₁).toRingHom.IsIntegral := by
   haveI : Algebra.IsIntegral K₁ F := Algebra.IsIntegral.of_finite K₁ F
   intro y
@@ -1303,13 +1301,6 @@ omit [Algebra k F] in
 theorem leadingCoeff_defPoly : (defPoly k r).leadingCoeff = algebraMap k (RatFunc k) r.leadingCoeff := by
   rw [defPoly, leadingCoeff, natDegree_sub_C, natDegree_map, coeff_sub, coeff_map, coeff_C,
     if_neg hr.ne', sub_zero, coeff_natDegree]
-
-include hr in
-omit [Algebra k F] in
-theorem defPoly_ne_zero : defPoly k r ≠ 0 := fun h => by
-  have := natDegree_defPoly (k := k) r
-  rw [h, natDegree_zero] at this
-  omega
 
 include hT in
 theorem aeval_defPoly : aeval (e RatFunc.X) (defPoly k r) = 0 := by
@@ -3019,27 +3010,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.LevelOneProlongationPair
   rw [e]; exact Subalgebra.algebraMap_mem _ _
 
 p2m_export "ModularCurve.PlaceSpecialization.LevelOneProlongationPair" "jFun_mem_order_alpha"
-
-theorem norm_mem_and_residue_norm_eq
-    (f : modularFunctionFieldBar (1 * q)) (h₁ : f ∈ R.R₁.integers) (h₂ : f ∈ R.R₂.integers)
-    (hjq : IsIntegral (R.gaussBase (modularFunctionFieldBar 1)) (jqFun (q := q)))
-    (hf : IsIntegral (R.gaussBase (modularFunctionFieldBar 1)) f) :
-    Algebra.norm (modularFunctionFieldBar 1) f
-        = algebraMap (R.gaussBase (modularFunctionFieldBar 1)) (modularFunctionFieldBar 1)
-            (Algebra.norm (R.gaussBase (modularFunctionFieldBar 1)) (⟨f, R.self_mem_order (jqFun (q := q)) f⟩ : R.order (modularFunctionFieldBar 1) (jqFun (q := q)) f)) ∧
-      IsLocalRing.residue (R.gaussBase (modularFunctionFieldBar 1))
-          (Algebra.norm (R.gaussBase (modularFunctionFieldBar 1)) (⟨f, R.self_mem_order (jqFun (q := q)) f⟩ : R.order (modularFunctionFieldBar 1) (jqFun (q := q)) f))
-        = Algebra.norm (ResidueField (R.gaussBase (modularFunctionFieldBar 1))) (R.rho₁ (modularFunctionFieldBar 1) R.jqFun_mem_integers₁.1 h₁ ⟨f, R.self_mem_order (jqFun (q := q)) f⟩)
-            * Algebra.norm (ResidueField (R.gaussBase (modularFunctionFieldBar 1))) (R.rho₂ (modularFunctionFieldBar 1) R.jqFun_mem_integers₂ h₂ ⟨f, R.self_mem_order (jqFun (q := q)) f⟩) := by
-  refine R.norm_mem_and_residue_norm_eq_core (jqFun (q := q)) f R.jqFun_mem_integers₁.1 h₁ R.jqFun_mem_integers₂ h₂ hjq hf
-    (R.jFun_mem_order_alpha f) (R.gen_mem_order (jqFun (q := q)) f) (R.span_order_eq_top f)
-    (by rw [R.finrank_resOne]; exact one_pos) (by rw [R.finrank_resTwo]; exact (Fact.out : q.Prime).pos)
-    (by rw [R.finrank_resOne, R.finrank_resTwo, finrank_levelOne, add_comm]) ?_ ?_
-  · refine ⟨algebraMap (R.gaussBase (modularFunctionFieldBar 1)) (R.order (modularFunctionFieldBar 1) (jqFun (q := q)) f) ⟨jOne, R.jOne_mem_gaussBase⟩, ?_⟩
-    rw [AlgHom.commutes]
-    show ((ResOne.val R (R.resBase₁ (modularFunctionFieldBar 1) ⟨jOne, R.jOne_mem_gaussBase⟩) : modularFunctionFieldFullC (ResidueField A) 1) : LaurentSeries (ResidueField A)) = _
-    rw [resBase₁_jOne]
-  · exact ⟨⟨jqFun (q := q), R.gen_mem_order (jqFun (q := q)) f⟩, R.rho₂_jqFun h₂⟩
 
 end InstanceJ
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_LevelOneProlongationPair_orderLawFixed.GaussPencil"

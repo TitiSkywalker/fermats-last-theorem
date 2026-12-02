@@ -28,10 +28,6 @@ variable {L : Type} [Field L] [CharZero L]
 @[scoped simp] theorem coeffMap_coeff {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (x : LaurentSeries R) (n : ℤ) :
     (coeffMap f x).coeff n = f (x.coeff n) := rfl
 
-theorem coeffMap_comp {R S T : Type*} [CommRing R] [CommRing S] [CommRing T] (f : R →+* S) (g : S →+* T)
-    (x : LaurentSeries R) : coeffMap g (coeffMap f x) = coeffMap (g.comp f) x := by
-  ext n; rfl
-
 theorem algebraMap_laurent_eq_C (c : L) : algebraMap L (LaurentSeries L) c = HahnSeries.C c := by
   rw [show algebraMap L (LaurentSeries L) c = HahnSeries.ofPowerSeries ℤ L (PowerSeries.C c) from rfl,
     HahnSeries.ofPowerSeries_C]
@@ -89,8 +85,6 @@ noncomputable def Lam (σ : ↥K ≃ₐ[L] ↥K) : ↥K →ₐ[L] ↥K where
   commutes' c := by
     rw [Ss_symm_algebraMap s Ss hSs, AlgEquiv.commutes, Ss_algebraMap s Ss hSs, AlgEquiv.apply_symm_apply]
 
-theorem Lam_apply (σ : ↥K ≃ₐ[L] ↥K) (x : ↥K) : Lam s Ss hSs σ x = Ss (σ (Ss.symm x)) := rfl
-
 end Ss
 
 section Diamond
@@ -127,9 +121,6 @@ noncomputable def embK (N : ℕ) (L : Type) [Field L] [CharZero L] :
   map_mul' x y := Subtype.ext (by simp)
   map_zero' := Subtype.ext (by simp)
   map_add' x y := Subtype.ext (by simp)
-
-theorem coe_embK (N : ℕ) (L : Type) [Field L] [CharZero L] (z : ↥(x1FunctionField N)) :
-    ((embK N L z : ↥(laurentBaseChange L (x1FunctionField N))) : LaurentSeries L) = coeffEmb L (z : LaurentSeries ℚ) := rfl
 
 end Gen
 
@@ -491,30 +482,6 @@ namespace Conj6
 open ModularCurve
 
 namespace LHS
-
-abbrev Γ1 (N : ℕ) : Subgroup (GL (Fin 2) ℝ) :=
-  ((CongruenceSubgroup.Gamma1 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))
-
-theorem one_mem_strictPeriods {N : ℕ} : (1 : ℝ) ∈ (Γ1 N).strictPeriods := by
-  simp [Γ1]
-
-theorem Qc_coe_smul {N : ℕ} {k : ℤ} (c : ℂ) (F : ModularForm (Γ1 N) k) :
-    Qc (⇑(c • F) : UpperHalfPlane → ℂ) = HahnSeries.C c * Qc (⇑F : UpperHalfPlane → ℂ) := by
-  rw [Qc, Qc, ModularForm.IsGLPos.coe_smul, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods c,
-    PowerSeries.smul_eq_C_mul, map_mul, HahnSeries.ofPowerSeries_C]
-
-theorem Qc_of_eq_smul {N : ℕ} {k : ℤ} (G : UpperHalfPlane → ℂ) (c : ℂ) (F : ModularForm (Γ1 N) k)
-    (h : G = c • (⇑F : UpperHalfPlane → ℂ)) : Qc G = HahnSeries.C c * Qc (⇑F : UpperHalfPlane → ℂ) := by
-  rw [h, ← ModularForm.IsGLPos.coe_smul, Qc_coe_smul]
-
-theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (P : PowerSeries R) :
-    coeffMap f (HahnSeries.ofPowerSeries ℤ R P) = HahnSeries.ofPowerSeries ℤ S (P.map f) := by
-  ext n
-  simp only [coeffMap_coeff]
-  rw [PowerSeries.coeff_coe, PowerSeries.coeff_coe]
-  split_ifs with h
-  · exact map_zero f
-  · rw [PowerSeries.coeff_map]
 
 theorem castHom_natCast_eq {M p : ℕ} (δ00 : ℤ) (b' : ℕ) (h : ((δ00 : ℤ) : ZMod (M * p)) = (b' : ZMod (M * p)))
     (q : ℕ) (hq : q ∣ M * p) : ((δ00 : ℤ) : ZMod q) = (b' : ZMod q) := by

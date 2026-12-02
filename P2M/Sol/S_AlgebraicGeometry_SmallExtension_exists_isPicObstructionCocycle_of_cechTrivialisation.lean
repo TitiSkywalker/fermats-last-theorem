@@ -30,12 +30,6 @@ lemma presheaf_map_map {Y : Scheme.{u}} {U V W : Y.Opens} (h₁ : W ≤ V) (h₂
   rw [← CategoryTheory.comp_apply, ← Functor.map_comp, ← op_comp]
   exact presheaf_map_op_apply_eq _ _ _
 
-lemma presheaf_map_map' {Y : Scheme.{u}} {U V W : Y.Opens} (h₁ : W ≤ V) (h₂ : V ≤ U) (h₃ : W ≤ U)
-    (x : Y.presheaf.obj (op U)) :
-    (Y.presheaf.map (homOfLE h₁).op).hom ((Y.presheaf.map (homOfLE h₂).op).hom x) =
-      (Y.presheaf.map (homOfLE h₃).op).hom x :=
-  presheaf_map_map h₁ h₂ x
-
 lemma presheaf_map_map_self {Y : Scheme.{u}} {U V : Y.Opens} (h₁ : U ≤ V) (h₂ : V ≤ U) (x : Y.presheaf.obj (op U)) :
     (Y.presheaf.map (homOfLE h₁).op).hom ((Y.presheaf.map (homOfLE h₂).op).hom x) = x := by
   rw [← CategoryTheory.comp_apply, ← Functor.map_comp, ← op_comp, Subsingleton.elim (homOfLE h₁ ≫ homOfLE h₂) (𝟙 _),
@@ -53,15 +47,6 @@ lemma res_congr {X : Scheme.{u}} {I : Type*} (O : I → X.Opens) (u : ∀ s, X.p
     (e : s = s') {W : X.Opens} (h : W ≤ O s) (h' : W ≤ O s') :
     (X.presheaf.map (homOfLE h).op).hom (u s) = (X.presheaf.map (homOfLE h').op).hom (u s') := by
   subst e; rfl
-
-lemma res_algebraMap {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
-    {U U' : X.Opens} (h : U' ≤ U) (b : R) :
-    letI := algebraOfHom f U
-    letI := algebraOfHom f U'
-    (X.presheaf.map (homOfLE h).op).hom (algebraMap R Γ(X, U) b) = algebraMap R Γ(X, U') b := by
-  show ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U le_top ≫ X.presheaf.map (homOfLE h).op).hom b =
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ f.appLE ⊤ U' le_top).hom b
-  rw [Scheme.Hom.appLE_map]
 
 lemma quad {R : Type*} [CommRing R] (X02 X00 Y01 X12 Y11 X22 X20 Y31 : R)
     (hbd : X20 * Y01 = 1) (hac : X12 * Y31 = 1)

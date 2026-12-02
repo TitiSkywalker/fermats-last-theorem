@@ -64,8 +64,6 @@ noncomputable def thetaEquiv : SchemeHomOver t₀ fₛ ≃ SchemeHomOver (t₀ �
     (by rw [thetaInv, IsPullback.lift_snd, P.2]))
   right_inv P := Subtype.ext (D.cart.lift_fst _ _ _)
 
-theorem thetaEquiv_val (P : SchemeHomOver t₀ fₛ) : (thetaEquiv D t₀ P).1 = P.1 ≫ D.g := rfl
-
 theorem thetaEquiv_mul (P Q : SchemeHomOver t₀ fₛ) :
     thetaEquiv D t₀ (Lₛ.mul t₀ P Q) = D.L.mul _ (thetaEquiv D t₀ P) (thetaEquiv D t₀ Q) :=
   Subtype.ext (D.hom t₀ P Q)
@@ -81,12 +79,6 @@ theorem thetaEquiv_one : thetaEquiv D t₀ (Lₛ.one t₀) = D.L.one _ := by
           (D.L.mul _ (thetaEquiv D t₀ (Lₛ.one t₀)) (thetaEquiv D t₀ (Lₛ.one t₀))) := D.L.mul_assoc _ _ _ _
     _ = D.L.mul _ (D.L.inv _ (thetaEquiv D t₀ (Lₛ.one t₀))) (thetaEquiv D t₀ (Lₛ.one t₀)) := by rw [← h]
     _ = D.L.one _ := D.L.inv_mul_cancel _ _
-
-theorem thetaEquiv_nsmulPt (n : ℕ) (P : SchemeHomOver t₀ fₛ) :
-    thetaEquiv D t₀ (nsmulPt Lₛ t₀ n P) = nsmulPt D.L _ n (thetaEquiv D t₀ P) := by
-  induction n with
-  | zero => exact thetaEquiv_one D t₀
-  | succ n ih => simp only [nsmulPt]; rw [thetaEquiv_mul, ih]
 
 theorem isClosedImmersion_g (hπ : Function.Surjective (algebraMap B B₀)) : IsClosedImmersion D.g :=
   have hs : IsClosedImmersion (Spec.map (CommRingCat.ofHom (algebraMap B B₀))) :=

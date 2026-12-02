@@ -46,9 +46,6 @@ theorem frobTwist_zero {B : Type} [CommRing B] [Algebra 𝒪 B] (ψ : Onr →ₐ
   show ψ ((Fr ^ (0 : ℤ) : Onr ≃ₐ[𝒪] Onr) x) = ψ x
   rw [zpow_zero, AlgEquiv.one_apply]
 
-theorem frobTwist_comp {B B' : Type} [CommRing B] [Algebra 𝒪 B] [CommRing B'] [Algebra 𝒪 B'] (φ : B →ₐ[𝒪] B') (n : ℤ)
-    (ψ : Onr →ₐ[𝒪] B) : φ.comp (frobTwist Onr Fr n ψ) = frobTwist Onr Fr n (φ.comp ψ) := rfl
-
 theorem frobTwist_vdet_mul (vdet : Matrix.GeneralLinearGroup (Fin 2) K₀ →* Multiplicative ℤ)
     {B : Type} [CommRing B] [Algebra 𝒪 B] (g g' : Matrix.GeneralLinearGroup (Fin 2) K₀) (ψ : Onr →ₐ[𝒪] B) :
     frobTwist Onr Fr (- Multiplicative.toAdd (vdet (g' * g))) ψ =

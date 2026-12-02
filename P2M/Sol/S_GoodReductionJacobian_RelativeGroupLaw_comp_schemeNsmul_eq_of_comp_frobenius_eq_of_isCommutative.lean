@@ -270,13 +270,6 @@ theorem Gmap_nsmul {B₁ B₂ : Type} [CommRing B₁] [Algebra (ZMod p) B₁] [C
     (φ : B₁ →+* B₂) (n : ℕ) (x : Pts p f B₁) : Gmap φ (L.nsmul _ n x) = L.nsmul _ n (Gmap φ x) :=
   L.nsmul_natural _ _ _ _ n x
 
-def GmapHom {B₁ B₂ : Type} [CommRing B₁] [Algebra (ZMod p) B₁] [CommRing B₂] [Algebra (ZMod p) B₂]
-    (φ : B₁ →+* B₂) :
-    letI := L.pointGroup (sOf p B₁); letI := L.pointGroup (sOf p B₂)
-    Pts p f B₁ →* Pts p f B₂ :=
-  letI := L.pointGroup (sOf p B₁); letI := L.pointGroup (sOf p B₂)
-  { toFun := Gmap φ, map_one' := Gmap_one L φ, map_mul' := Gmap_mul L φ }
-
 theorem comp_schemeNsmul {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of (ZMod p))} (x : SchemeHomOver t f) (n : ℕ) :
     x.1 ≫ L.schemeNsmul n = (L.nsmul t n x).1 := by
   have h := L.nsmul_natural f t x.1 x.2 n RelativeGroupLaw.idPoint

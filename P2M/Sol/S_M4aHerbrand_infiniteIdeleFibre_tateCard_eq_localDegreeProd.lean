@@ -104,9 +104,6 @@ noncomputable def toF (u : XA (K := K) (L := L)) : (v : InfinitePlace K) → Arc
 noncomputable def ofF (f : (v : InfinitePlace K) → ArchIdele.fibre K L v) : XA (K := K) (L := L) :=
   fun v => MulEquiv.piUnits.symm (Additive.toMul (heartA v (f v)))
 
-theorem toF_apply (u : XA (K := K) (L := L)) (v : InfinitePlace K) :
-    toF u v = (heartA v).symm (Additive.ofMul (MulEquiv.piUnits (u v))) := rfl
-
 theorem ofF_toF (u : XA (K := K) (L := L)) : ofF (toF u) = u := funext fun v => by
   show MulEquiv.piUnits.symm (Additive.toMul (heartA v ((heartA v).symm (Additive.ofMul (MulEquiv.piUnits (u v)))))) = u v
   rw [AddEquiv.apply_symm_apply, toMul_ofMul, MulEquiv.symm_apply_apply]
@@ -377,10 +374,6 @@ theorem gal_apply (σ : L ≃ₐ[K] L) (x : L) : gal K L σ (eqv L x) = eqv L (�
   show eqv L (σ ((eqv L).symm (eqv L x))) = _
   rw [RingEquiv.symm_apply_apply]
 
-theorem eqv_symm_gal (σ : L ≃ₐ[K] L) (y : Shrink.{0} L) : (eqv L).symm (gal K L σ y) = σ ((eqv L).symm y) := by
-  obtain ⟨x, rfl⟩ := (eqv L).surjective y
-  rw [gal_apply, RingEquiv.symm_apply_apply, RingEquiv.symm_apply_apply]
-
 def galInv (τ : Shrink.{0} L ≃ₐ[Shrink.{0} K] Shrink.{0} L) : L ≃ₐ[K] L :=
   AlgEquiv.ofRingEquiv (f := ((eqv L).trans (τ : Shrink.{0} L ≃+* Shrink.{0} L)).trans (eqv L).symm) (fun k => by
     show (eqv L).symm (τ (eqv L (algebraMap K L k))) = _
@@ -413,9 +406,6 @@ theorem gal_generates {σ : L ≃ₐ[K] L} (hσ : ∀ τ : L ≃ₐ[K] L, τ ∈
 
 theorem gal_inv (σ : L ≃ₐ[K] L) : gal K L σ⁻¹ = (gal K L σ)⁻¹ := by
   rw [← galEquiv_apply, map_inv]; rfl
-
-theorem gal_pow (σ : L ≃ₐ[K] L) (i : ℕ) : gal K L (σ ^ i) = (gal K L σ) ^ i := by
-  rw [← galEquiv_apply, map_pow]; rfl
 
 theorem gal_symm_apply (σ : L ≃ₐ[K] L) (x : L) : (gal K L σ).symm (eqv L x) = eqv L (σ.symm x) := by
   apply (gal K L σ).injective
@@ -495,8 +485,6 @@ theorem continuous_icpl (hw : iplc L w = w0) : Continuous (icpl hw) := by
       funext fun x => NumberField.InfinitePlace.Completion.ext (h := icpl_apply hw x)]
   exact (NumberField.InfinitePlace.Completion.continuous_ofCompletion _).comp
     (UniformSpace.Completion.continuous_map.comp (NumberField.InfinitePlace.Completion.continuous_toCompletion _))
-
-abbrev icplUnits (hw : iplc L w = w0) : (w.Completion)ˣ ≃* (w0.Completion)ˣ := Units.mapEquiv (icpl hw).toMulEquiv
 
 theorem icpl_transport (σ : L ≃ₐ[K] L) {w w' : InfinitePlace L} (h : σ • w = w')
     {w0 w0' : InfinitePlace (Shrink.{0} L)} (hw : iplc L w = w0) (hw' : iplc L w' = w0')

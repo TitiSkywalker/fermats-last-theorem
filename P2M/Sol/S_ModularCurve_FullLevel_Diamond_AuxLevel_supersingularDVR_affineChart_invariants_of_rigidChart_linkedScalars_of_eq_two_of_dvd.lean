@@ -112,73 +112,10 @@ theorem maximalIdeal_comap_eq_span (e : K ≃+* L) (V : ValuationSubring L) (π 
       RingEquiv.apply_symm_apply, h]
     exact Ideal.mem_span_singleton_self π
 
-theorem exists_subring_image {R S : Type*} [Ring R] [Ring S] (s : Subring R) (f : R →+* S) :
-    ∃ B : Subring S, ∀ y : S, y ∈ B ↔ ∃ x : R, x ∈ s ∧ y = f x :=
-  ⟨s.map f, fun y => by
-    rw [Subring.mem_map]
-    exact ⟨fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩, fun ⟨x, hx, h⟩ => ⟨x, hx, h.symm⟩⟩⟩
-
-theorem exists_namingBlock {k E : Type*} [Field k] [Field E] [Algebra k E]
-    (O : Type*) [CommRing O] [Algebra O E] [Algebra O k] [IsScalarTower O k E]
-    (S : Set (E ≃ₐ[k] E)) (Bt : Subalgebra O E) (Wt : ValuationSubring E) :
-    ∃ (G : Subgroup (E ≃ₐ[k] E)) (K₀ : IntermediateField k E) (B₀ : Subalgebra O E) (W₀' : ValuationSubring K₀),
-      G = Subgroup.closure S ∧ K₀ = IntermediateField.fixedField G ∧
-      (∀ f : E, f ∈ B₀ ↔ f ∈ Bt ∧ ∀ τ : E ≃ₐ[k] E, τ ∈ G → τ f = f) ∧
-      (∀ f : K₀, f ∈ W₀' ↔ ((f : E)) ∈ Wt) := by
-  refine ⟨Subgroup.closure S, IntermediateField.fixedField (Subgroup.closure S),
-    { carrier := {f : E | f ∈ Bt ∧ ∀ τ : E ≃ₐ[k] E, τ ∈ Subgroup.closure S → τ f = f}
-      mul_mem' := ?_, one_mem' := ?_, add_mem' := ?_, zero_mem' := ?_, algebraMap_mem' := ?_ },
-    Wt.comap (algebraMap _ E), rfl, rfl, fun f => Iff.rfl, fun f => Iff.rfl⟩
-  · rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
-    exact ⟨Bt.mul_mem ha hb, fun τ hτ => by rw [map_mul, ha' τ hτ, hb' τ hτ]⟩
-  · exact ⟨Bt.one_mem, fun τ _ => map_one τ⟩
-  · rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
-    exact ⟨Bt.add_mem ha hb, fun τ hτ => by rw [map_add, ha' τ hτ, hb' τ hτ]⟩
-  · exact ⟨Bt.zero_mem, fun τ _ => map_zero τ⟩
-  · intro a
-    exact ⟨Bt.algebraMap_mem a, fun τ _ => by rw [IsScalarTower.algebraMap_apply O k E]; exact τ.commutes _⟩
-
-theorem exists_comap_valuationSubring {K L : Type*} [Field K] [Field L] (e : K ≃+* L) (V : ValuationSubring L) :
-    ∃ W : ValuationSubring K, W = V.comap (e : K →+* L) ∧ ∀ f : K, f ∈ W ↔ e f ∈ V :=
-  ⟨_, rfl, fun f => Iff.rfl⟩
-
-theorem exists_algebra_of_ringHom {R S : Type*} [CommRing R] [CommRing S] (ψ : R →+* S) :
-    ∃ alg : Algebra R S, ∀ a : R, @algebraMap R S _ _ alg a = ψ a :=
-  ⟨ψ.toAlgebra, fun a => rfl⟩
-
-theorem coe_comapEquiv_symm {K L : Type*} [Field K] [Field L] (e : K ≃+* L) (V : ValuationSubring L) (y : V) :
-    (((comapEquiv e V).symm y : V.comap (e : K →+* L)) : K) = e.symm y := rfl
-
 section algEquiv
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
-theorem algEquiv_symm_toRingEquiv_algebraMap (φ : A ≃ₐ[R] B) (x : R) :
-    φ.symm.toRingEquiv (algebraMap R B x) = algebraMap R A x := φ.symm.commutes x
-
-theorem algEquiv_symm_toRingEquiv_symm_algebraMap (φ : A ≃ₐ[R] B) (x : R) :
-    φ.symm.toRingEquiv.symm (algebraMap R A x) = algebraMap R B x := φ.commutes x
-
-theorem algEquiv_symm_toRingEquiv_apply_apply (φ : A ≃ₐ[R] B) (x : A) :
-    φ.symm.toRingEquiv (φ x) = x := φ.symm_apply_apply x
-
-theorem algEquiv_symm_toRingEquiv_symm_apply (φ : A ≃ₐ[R] B) (x : A) :
-    φ.symm.toRingEquiv.symm x = φ x := rfl
-
 end algEquiv
-
-theorem exists_mem_and_maximalIdeal_eq_span {K L : Type*} [Field K] [Field L] (e : K ≃+* L)
-    (V : ValuationSubring L) (W : ValuationSubring K) (hW : W = V.comap (e : K →+* L))
-    (π : L) (hπV : π ∈ V) (hmax : IsLocalRing.maximalIdeal V = Ideal.span {(⟨π, hπV⟩ : V)})
-    (π' : K) (hπ' : e π' = π) :
-    ∃ h : π' ∈ W, IsLocalRing.maximalIdeal W = Ideal.span {(⟨π', h⟩ : W)} := by
-  subst hW
-  have h : π' ∈ V.comap (e : K →+* L) := by show e π' ∈ V; rw [hπ']; exact hπV
-  refine ⟨h, ?_⟩
-  rw [maximalIdeal_comap_eq_span e V ⟨π, hπV⟩ hmax]
-  congr 2
-  apply Subtype.ext
-  show e.symm π = π'
-  rw [← hπ', e.symm_apply_apply]
 
 end S3GlueKit
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_Diamond_AuxLevel_supersingularDVR_affineChart_invariants_of_rigidChart_linkedScalars_of_eq_two_of_dvd.S3GlueKit"
@@ -352,17 +289,8 @@ def subalgAction (G : Subgroup (K ≃ₐ[k] K)) (B : Subalgebra R K)
   smul_one τ := Subtype.ext (map_one _)
   smul_mul τ a b := Subtype.ext (map_mul _ _ _)
 
-theorem subalgAction_smul_coe (G : Subgroup (K ≃ₐ[k] K)) (B : Subalgebra R K)
-    (h : ∀ τ : K ≃ₐ[k] K, τ ∈ G → ∀ f : K, f ∈ B → τ f ∈ B) (τ : ↥G) (b : ↥B) :
-    letI := subalgAction G B h
-    (((τ • b) : ↥B) : K) = (τ : K ≃ₐ[k] K) (b : K) := rfl
-
 def inclAlgebra (B₀ B : Subalgebra R K) (hle : B₀ ≤ B) : Algebra ↥B₀ ↥B :=
   (Subalgebra.inclusion hle).toRingHom.toAlgebra
-
-theorem inclAlgebra_algebraMap_coe (B₀ B : Subalgebra R K) (hle : B₀ ≤ B) (x : ↥B₀) :
-    letI := inclAlgebra B₀ B hle
-    ((algebraMap ↥B₀ ↥B x : ↥B) : K) = (x : K) := rfl
 
 theorem inclAlgebra_isScalarTower (B₀ B : Subalgebra R K) (hle : B₀ ≤ B) :
     letI := inclAlgebra B₀ B hle

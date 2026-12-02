@@ -18,8 +18,6 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 def dualMulMap (τ : Dual R A) : A →ₗ[R] Dual R A := (LinearMap.mul R A).compr₂ τ
 
-theorem dualMulMap_apply (τ : Dual R A) (a x : A) : dualMulMap R A τ a x = τ (a * x) := rfl
-
 theorem coe_dualMulMap (τ : Dual R A) :
     ⇑(dualMulMap R A τ) = fun a : A => τ.comp (LinearMap.mulLeft R a) := by
   funext a

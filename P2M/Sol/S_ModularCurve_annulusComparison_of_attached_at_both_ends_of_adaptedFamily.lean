@@ -64,16 +64,6 @@ private theorem _root_.AlgebraicCurve.Place.ord_nonneg_of_mem_G {K F : Type*} [F
 
 end Place
 p2m_export "AlgebraicCurve" "Place.ord_nonneg_of_mem_G"
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-theorem Place.mem_of_ord_nonneg_G {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) : f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm,
-    zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
 
@@ -87,16 +77,6 @@ private theorem _root_.AlgebraicCurve.Place.evalAt_mul_G {K F : Type*} [Field K]
 
 end Place
 p2m_export "AlgebraicCurve" "Place.evalAt_mul_G"
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-theorem Place.evalAt_sub_G {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f - g) = v.evalAt f - v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [v.algebraMap_evalAt hv (sub_mem hf hg), map_sub, v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_sub]
-  rfl
-
 namespace Place
 p2m_open_scoped "AlgebraicCurve.Place" in
 private theorem _root_.AlgebraicCurve.Place.evalAt_algebraMap_G {K F : Type*} [Field K] [Field F] [Algebra K F]
@@ -109,87 +89,7 @@ private theorem _root_.AlgebraicCurve.Place.evalAt_algebraMap_G {K F : Type*} [F
 
 end Place
 p2m_export "AlgebraicCurve" "Place.evalAt_algebraMap_G"
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-theorem Place.ord_eq_zero_of_evalAt_ne_zero_G {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) (h : v.evalAt f ≠ 0) :
-    v.ord f = 0 := by
-  have h0 : 0 ≤ v.ord f := v.ord_nonneg_of_mem_G hf
-  by_contra hne
-  have hpos : 0 < v.ord f := lt_of_le_of_ne h0 (Ne.symm hne)
-  apply h
-  have hnu : ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
-    intro hu
-    obtain ⟨u, hu⟩ := hu
-    have : v.ord f = 0 := by
-      have := v.ord_coe_unit u
-      rwa [hu] at this
-    omega
-  have hmax : (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal _ :=
-    (IsLocalRing.mem_maximalIdeal _).2 hnu
-  rw [v.evalAt_of_mem hf, (IsLocalRing.residue_eq_zero_iff _).2 hmax, ← map_zero (algebraMap K _),
-    v.residueInv_algebraMap]
-
-p2m_open_scoped "AlgebraicCurve.Place" in
-
-theorem Place.ord_pos_of_evalAt_eq_zero_G {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) (h : v.evalAt f = 0) :
-    0 < v.ord f := by
-  have h0 := v.ord_nonneg_of_mem_G hf
-  rcases h0.lt_or_eq with hlt | heq
-  · exact hlt
-  · exfalso
-    obtain ⟨hm, hu⟩ := v.exists_isUnit_of_ord_eq_zero_G hf0 heq.symm
-    have hres : IsLocalRing.residue v.toValuationSubring ⟨f, hm⟩ ≠ 0 :=
-      (IsLocalRing.residue_ne_zero_iff_isUnit _).2 hu
-    apply hres
-    rw [← v.algebraMap_evalAt hv hm, h, map_zero]
-
 namespace ComponentChart p2m_export "AlgebraicCurve.ComponentChart" "integers algebraMap_mem_iff residue residue_algebraMap ker_residue dom" end ComponentChart
-p2m_open_scoped "AlgebraicCurve.ComponentChart" in
-
-theorem ComponentChart.isUnit_of_residue_ne_zero_G
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0) :
-    IsUnit (⟨f, hf⟩ : C.integers) := by
-  by_contra hnu
-  apply hres
-  have : (⟨f, hf⟩ : C.integers) ∈ RingHom.ker C.residue := by
-    rw [C.ker_residue]; exact (IsLocalRing.mem_maximalIdeal _).2 hnu
-  exact this
-
-theorem inv_mem_of_isUnit_G {F : Type*} [Field F] {O : ValuationSubring F} {x : F}
-    (hx : x ∈ O) (hu : IsUnit (⟨x, hx⟩ : O)) : x⁻¹ ∈ O := by
-  obtain ⟨u, hu⟩ := hu
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    have : (u : O) = 0 := by rw [hu]; rfl
-    exact u.ne_zero this
-  have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
-    have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
-    rw [hu] at h1
-    exact (eq_inv_of_mul_eq_one_right h1)
-  exact hval ▸ ((u⁻¹ : Oˣ) : O).2
-
-p2m_open_scoped "AlgebraicCurve.ComponentChart" in
-
-theorem ComponentChart.residue_inv_G
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0)
-    (hfi : f⁻¹ ∈ C.integers) : C.residue ⟨f⁻¹, hfi⟩ = (C.residue ⟨f, hf⟩)⁻¹ := by
-  have hf0 : f ≠ 0 := by
-    rintro rfl; apply hres
-    have : (⟨(0 : F), hf⟩ : C.integers) = 0 := rfl
-    rw [this, map_zero]
-  have h1 : C.residue ⟨f⁻¹, hfi⟩ * C.residue ⟨f, hf⟩ = 1 := by
-    rw [← map_mul]
-    have : (⟨f⁻¹, hfi⟩ : C.integers) * ⟨f, hf⟩ = 1 := Subtype.ext (inv_mul_cancel₀ hf0)
-    rw [this, map_one]
-  exact eq_inv_of_mul_eq_one_left h1
-
 namespace ComponentChart
 p2m_open_scoped "AlgebraicCurve.ComponentChart" in
 

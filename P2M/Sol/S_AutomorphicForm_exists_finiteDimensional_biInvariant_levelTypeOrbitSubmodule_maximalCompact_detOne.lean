@@ -368,26 +368,6 @@ theorem piIncl_archComponent_eq {k : AdelicGL2 (𝓞 F) F} (hk : glFin (𝓞 F) 
   eq_of_glFin_eq_of_forall_archComponent_eq F ((glFin_piIncl F _).trans hk.symm)
     fun v => archComponent_glArch_piIncl F _ v
 
-theorem mulSingle_mul_update (x : (w : InfinitePlace F) → GL (Fin 2) w.Completion)
-    (w₀ : InfinitePlace F) :
-    Pi.mulSingle w₀ (x w₀) * Function.update x w₀ 1 = x := by
-  funext w
-  by_cases hw : w = w₀
-  · subst hw; simp
-  · simp [Pi.mulSingle_eq_of_ne hw, Function.update_of_ne hw]
-
-theorem commute_inclAt_piIncl {w₀ : InfinitePlace F} (a : GL (Fin 2) w₀.Completion)
-    (x : (w : InfinitePlace F) → GL (Fin 2) w.Completion) (hx : x w₀ = 1) :
-    Commute (adelicArchGLInclAt F w₀ a) (piIncl F x) := by
-  rw [← piIncl_mulSingle]
-  refine Commute.map ?_ (piIncl F)
-  show Pi.mulSingle w₀ a * x = x * Pi.mulSingle w₀ a
-  refine funext fun w => ?_
-  rw [Pi.mul_apply, Pi.mul_apply]
-  by_cases hw : w = w₀
-  · subst hw; simp [hx]
-  · simp [Pi.mulSingle_eq_of_ne hw]
-
 variable {F}
 
 theorem continuous_archMatrixUpdate (w : InfinitePlace F) : Continuous (archMatrixUpdate F w) := by
@@ -489,10 +469,6 @@ theorem theta_eq_piIncl (h : ∀ w : InfinitePlace K, Kw K w) :
     theta K h = piIncl K (fun w => (h w : GL (Fin 2) w.Completion)) := by
   rw [theta, piIncl, MonoidHom.noncommPiCoprod_apply, MonoidHom.noncommPiCoprod_apply]
   rfl
-
-theorem theta_mem_Kp (h : ∀ w : InfinitePlace K, Kw K w) : theta K h ∈ Kp K := by
-  rw [theta, MonoidHom.noncommPiCoprod_apply]
-  exact Subgroup.noncommProd_mem _ _ fun w _ => incl_mem_Kp w (h w)
 
 theorem exists_theta_eq (k : AdelicGL2 (𝓞 K) K) (hk : k ∈ adelicMaximalCompact K) (hfin : glFin (𝓞 K) K k = 1)
     (hdet : ∀ w : InfinitePlace K,

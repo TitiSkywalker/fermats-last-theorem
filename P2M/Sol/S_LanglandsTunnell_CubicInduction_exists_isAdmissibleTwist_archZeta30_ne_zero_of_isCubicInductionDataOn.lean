@@ -125,21 +125,11 @@ private theorem _root_.LanglandsTunnell.CubicInduction.ArchNonvanishing.ofReal_o
   rw [map_one]
 
 p2m_export "LanglandsTunnell.CubicInduction.ArchNonvanishing" "ofReal_one"
-theorem realCoord_ofReal (r : ℝ) : realCoord (ofReal r) = r := by
-  rw [realCoord_apply]
-  show InfinitePlace.Completion.extensionEmbeddingOfIsReal Rat.isReal_infinitePlace
-      ((InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal Rat.infinitePlace)).symm r) = r
-  exact (InfinitePlace.Completion.ringEquivRealOfIsReal _).apply_symm_apply r
-
 def unitOfReal (y : ℝ) (hy : y ≠ 0) : (InfiniteAdeleRing ℚ)ˣ where
   val := ofReal y
   inv := ofReal y⁻¹
   val_inv := by rw [← ofReal_mul, mul_inv_cancel₀ hy, ofReal_one]
   inv_val := by rw [← ofReal_mul, inv_mul_cancel₀ hy, ofReal_one]
-
-theorem unitOfReal_realCoord (z : (InfiniteAdeleRing ℚ)ˣ) :
-    unitOfReal (realCoord (z : InfiniteAdeleRing ℚ)) ((z.isUnit.map realCoord).ne_zero) = z :=
-  Units.ext (ofReal_realCoord _)
 
 end LanglandsTunnell.CubicInduction.ArchNonvanishing
 

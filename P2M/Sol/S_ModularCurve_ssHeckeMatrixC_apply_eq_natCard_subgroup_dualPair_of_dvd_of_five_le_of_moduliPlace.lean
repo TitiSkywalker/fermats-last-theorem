@@ -70,9 +70,6 @@ theorem mem_transport_iff (e : F ≃ₐ[K] G) (v : Place K F) (y : G) :
 theorem transport_injective (e : F ≃ₐ[K] G) : Function.Injective (transport e) :=
   (Place.congrEquiv e.toRingEquiv (algebraMap_comm e)).injective
 
-theorem transport_bijective (e : F ≃ₐ[K] G) : Function.Bijective (transport e) :=
-  (Place.congrEquiv e.toRingEquiv (algebraMap_comm e)).bijective
-
 theorem ord_transport (e : F ≃ₐ[K] G) (v : Place K F) (f : F) :
     (transport e v).ord (e f) = v.ord f :=
   Place.ord_congrRingEquiv e.toRingEquiv (algebraMap_comm e) v f
@@ -82,11 +79,6 @@ theorem transport_transport_symm (e : F ≃ₐ[K] G) (P : Place K G) :
   ext1
   refine SetLike.ext fun y => ?_
   rw [mem_transport_iff, mem_transport_iff, AlgEquiv.symm_symm, AlgEquiv.apply_symm_apply]
-
-theorem transport_symm_transport (e : F ≃ₐ[K] G) (P : Place K F) :
-    transport e.symm (transport e P) = P := by
-  have h := transport_transport_symm e.symm P
-  rwa [AlgEquiv.symm_symm] at h
 
 theorem ord_transport_symm (e : F ≃ₐ[K] G) (P : Place K G) (f : F) :
     (transport e.symm P).ord f = P.ord (e f) := by
@@ -122,29 +114,12 @@ theorem ramificationIndexAlong_transport (e₁ : F ≃ₐ[K] G) (e₂ : F' ≃�
     rw [hcomm, ord_transport]
     exact hn
 
-theorem isIntegral_of_comm (e₁ : F ≃ₐ[K] G) (e₂ : F' ≃ₐ[K] G')
-    (φ : G →ₐ[K] G') (φ' : F →ₐ[K] F') (hcomm : ∀ x, φ (e₁ x) = e₂ (φ' x))
-    (hφ : φ.toRingHom.IsIntegral) : φ'.toRingHom.IsIntegral := by
-  have h : φ'.toRingHom =
-      (e₂.symm : G' →+* F').comp (φ.toRingHom.comp (e₁ : F →+* G)) := by
-    ext x
-    show φ' x = e₂.symm (φ (e₁ x))
-    rw [hcomm, AlgEquiv.symm_apply_apply]
-  rw [h]
-  refine RingHom.IsIntegral.trans _ _ (RingHom.IsIntegral.trans _ _ ?_ hφ) ?_
-  · exact RingHom.isIntegral_of_surjective _ e₁.surjective
-  · exact RingHom.isIntegral_of_surjective _ e₂.symm.surjective
-
 theorem natCard_fibre_comp {X : Type*} (ι : Place K F → Place K G) (hι : Function.Injective ι)
     (p : X → Place K F) (x : X) :
     Nat.card {x' : X // ι (p x') = ι (p x)} = Nat.card {x' : X // p x' = p x} :=
   Nat.card_congr (Equiv.subtypeEquivRight fun _ => hι.eq_iff)
 
 variable {Z : Type*} [Field Z] [Algebra K Z]
-
-theorem ord_along (φ : F →ₐ[K] Z) (hφ : φ.toRingHom.IsIntegral) (W : Place K Z) (t : F) :
-    W.ord (φ t) = W.ramificationIndexAlong φ * (W.restrictAlong φ hφ).ord t := by
-  rw [← Place.ord_restrictAlong]
 
 theorem ramificationIndexAlong_pos (φ : F →ₐ[K] Z) (hφ : φ.toRingHom.IsIntegral) (W : Place K Z) :
     0 < W.ramificationIndexAlong φ := by
@@ -205,12 +180,6 @@ theorem cast_ne_zero_of_cast_mul_ne_zero (hMs : ((M * s : ℕ) : K) ≠ 0) : (M 
   rw [Nat.cast_mul, h, zero_mul]
 
 variable {K M s} in
-theorem cast_ne_zero_of_cast_mul_ne_zero' (hMs : ((M * s : ℕ) : K) ≠ 0) : (s : K) ≠ 0 := by
-  intro h
-  apply hMs
-  rw [Nat.cast_mul, h, mul_zero]
-
-variable {K M s} in
 
 theorem fieldC_eq (hMs : ((M * s : ℕ) : K) ≠ 0) :
     modularFunctionFieldC K M = modularFunctionFieldFullC K M :=
@@ -242,10 +211,6 @@ variable {K M s} (hMs : ((M * s : ℕ) : K) ≠ 0)
     ((eC hMs x : modularFunctionFieldC K M) : LaurentSeries K) = x :=
   coe_equivOfEq K (fieldC_eq hMs).symm x
 
-theorem coe_eC_symm (x : modularFunctionFieldC K M) :
-    (((eC hMs).symm x : modularFunctionFieldFullC K M) : LaurentSeries K) = x := by
-  rw [← coe_eC hMs ((eC hMs).symm x), AlgEquiv.apply_symm_apply]
-
 @[scoped simp] theorem coe_eR (x : modularFunctionFieldFullC K (M * s)) :
     ((eR hMs x : charLDegeneracyRoof K M s) : LaurentSeries K) = x :=
   coe_equivOfEq K (roof_eq hMs).symm x
@@ -260,16 +225,6 @@ theorem eC_jF : eC hMs (jF K M) = jGeomGen K M :=
 theorem eR_jF : eR hMs (jF K (M * s)) = heckeAlphaC K M s (jGeomGen K M) := by
   apply Subtype.ext
   rw [coe_eR, coe_heckeAlphaC, coe_jF, coe_jGeomGen]
-
-theorem heckeAlphaC_eC (x : modularFunctionFieldFullC K M) :
-    heckeAlphaC K M s (eC hMs x) = eR hMs (inclMS K M s x) := by
-  apply Subtype.ext
-  rw [coe_heckeAlphaC, coe_eC, coe_eR, coe_inclMS]
-
-theorem heckeBetaC_eC (x : modularFunctionFieldFullC K M) :
-    heckeBetaC K M s (eC hMs x) = eR hMs (betaMS K M s x) := by
-  apply Subtype.ext
-  rw [coe_heckeBetaC, coe_eC, coe_eR, coe_betaMS]
 
 theorem eC_jF_sub (c : K) :
     eC hMs (jF K M - algebraMap K (modularFunctionFieldFullC K M) c) =
@@ -317,9 +272,6 @@ def fPl (E : WeierstrassCurve κ) (C : AddSubgroup E.toAffine.Point) : Place κ 
 include hNℓ in
 theorem hN_of : (N : κ) ≠ 0 := cast_ne_zero_of_cast_mul_ne_zero hNℓ
 
-theorem hex_of (M : ℕ) [NeZero M] (hM : (M : κ) ≠ 0) : ∀ x : ModuliPoint M κ, ∃ v, IsModuliPlaceOf κ M x v :=
-  fun x => ModularCurve.isModuliPlaceOf_nonempty κ M hM x
-
 theorem huniq_of (M : ℕ) [NeZero M] (hM : (M : κ) ≠ 0) :
     ∀ (x : ModuliPoint M κ) (v v' : Place κ (modularFunctionFieldFullC κ M)),
       IsModuliPlaceOf κ M x v → IsModuliPlaceOf κ M x v' → v = v' :=
@@ -339,24 +291,6 @@ theorem g1 (E : WeierstrassCurve κ) [E.IsElliptic] (C : CycSub E N) :
     0 < (gPl hNℓ E C.1).ord (jGeomGen κ N - algebraMap κ (modularFunctionFieldC κ N) E.j) := by
   rw [gPl, ordC]
   exact (ModularCurve.moduliPlace_orbitClauses κ N (hN_of hNℓ) (huniq_of N (hN_of hNℓ))).1 E C
-
-theorem g3 (E E' : WeierstrassCurve κ) [E.IsElliptic] [E'.IsElliptic] (C : CycSub E N) (C' : CycSub E' N) :
-    gPl hNℓ E C.1 = gPl hNℓ E' C'.1 ↔ ∃ γ : VariableChange κ, γ • E = E' ∧
-      ∀ T ∈ C.1, ∃ T' ∈ C'.1, HEq (Point.vcInvFun γ E.toAffine T) T' := by
-  rw [gPl, gPl, (transport_injective (eC hNℓ)).eq_iff]
-  exact (ModularCurve.moduliPlace_orbitClauses κ N (hN_of hNℓ) (huniq_of N (hN_of hNℓ))).2.2.1 E E' C C'
-
-theorem g4 (E : WeierstrassCurve κ) [E.IsElliptic] (C : CycSub E N) :
-    (gPl hNℓ E C.1).ord (jGeomGen κ N - algebraMap κ (modularFunctionFieldC κ N) E.j) =
-      (Nat.card {C' : CycSub E N // gPl hNℓ E C'.1 = gPl hNℓ E C.1} : ℤ) := by
-  have h4 := (ModularCurve.moduliPlace_orbitClauses κ N (hN_of hNℓ) (huniq_of N (hN_of hNℓ))).2.2.2 E C
-  have hfib := natCard_fibre_comp (transport (eC hNℓ)) (transport_injective (eC hNℓ))
-    (fun C' : CycSub E N => moduliPlace κ N E C'.1) C
-  show (transport (eC hNℓ) (moduliPlace κ N E C.1)).ord _ =
-    (Nat.card {C' : CycSub E N //
-      transport (eC hNℓ) (moduliPlace κ N E C'.1) = transport (eC hNℓ) (moduliPlace κ N E C.1)} : ℤ)
-  rw [ordC, hfib]
-  exact h4
 
 theorem f2 (E : WeierstrassCurve κ) [E.IsElliptic] (P : Place κ (charLDegeneracyRoof κ N ℓ))
     (hP : 0 < P.ord (heckeAlphaC κ N ℓ (jGeomGen κ N) - algebraMap κ (charLDegeneracyRoof κ N ℓ) E.j)) :

@@ -103,7 +103,6 @@ theorem coeffEmb_qExpand_jq (d : ℕ) [NeZero d] : coeffEmb Qb (qExpand ℚ d jq
   rw [coeffMap_qExpand_aux, ← coeffEmb_jq]; rfl
 
 theorem coe_jFun : ((ProlongationTuple.jFun N q : (modularFunctionFieldBar (N * q))) : LaurentSeries Qb) = jqModC Qb := coeffEmb_jq
-theorem coe_jNFun : ((jNFun N q : (modularFunctionFieldBar (N * q))) : LaurentSeries Qb) = qExpand Qb N (jqModC Qb) := coeffEmb_qExpand_jq N
 theorem coe_jQFun : ((ProlongationTuple.jQFun N q : (modularFunctionFieldBar (N * q))) : LaurentSeries Qb) = qExpand Qb q (jqModC Qb) :=
   coeffEmb_qExpand_jq q
 theorem coe_jNQFun : ((jNQFun N q : (modularFunctionFieldBar (N * q))) : LaurentSeries Qb) = qExpand Qb (N * q) (jqModC Qb) :=
@@ -124,10 +123,6 @@ theorem jFun_sub_algebraMap_ne_zero (a : Qb) : ProlongationTuple.jFun N q - alge
 
 theorem coeff_qExpand_jqModC_neg (d : ℕ) [NeZero d] : (qExpand Qb d (jqModC Qb)).coeff (-(d : ℤ)) = 1 := by
   rw [show (-(d : ℤ)) = (d : ℤ) * (-1) by ring, qExpand_coeff_mul]; exact coeff_jqModC_neg_one Qb
-
-theorem jNFun_sub_algebraMap_ne_zero (a : Qb) : jNFun N q - algebraMap Qb (modularFunctionFieldBar (N * q)) a ≠ 0 :=
-  sub_algebraMap_ne_zero_of_coeff N q (m := -(N : ℤ)) (neg_ne_zero.2 (Nat.cast_ne_zero.2 (NeZero.ne N)))
-    (by rw [coe_jNFun]; exact coeff_qExpand_jqModC_neg N) a
 
 theorem jQFun_sub_algebraMap_ne_zero (a : Qb) : ProlongationTuple.jQFun N q - algebraMap Qb (modularFunctionFieldBar (N * q)) a ≠ 0 :=
   sub_algebraMap_ne_zero_of_coeff N q (m := -(q : ℤ)) (neg_ne_zero.2 (Nat.cast_ne_zero.2 (NeZero.ne q)))
@@ -152,12 +147,6 @@ theorem evalModularPair_eq_zero_of_coe (x y : (modularFunctionFieldBar (N * q)))
   have hy : (modularFunctionFieldBar (N * q)).val.toRingHom y = (y : LaurentSeries Qb) := rfl
   rw [hx, hy, h] at hval
   exact (map_eq_zero_iff _ (modularFunctionFieldBar (N * q)).val.toRingHom.injective).mp hval
-
-theorem evalModularPair_jFun_jNFun (dataN : ModularPolynomialData N) :
-    evalModularPair (ProlongationTuple.jFun N q : (modularFunctionFieldBar (N * q))) (jNFun N q) dataN.Φ = 0 := by
-  refine evalModularPair_eq_zero_of_coe N q _ _ _ ?_
-  rw [coe_jFun, coe_jNFun]
-  exact evalModularPair_jq_eq_zero Qb dataN
 
 theorem evalModularPair_jFun_jQFun (dataq : ModularPolynomialData q) :
     evalModularPair (ProlongationTuple.jFun N q : (modularFunctionFieldBar (N * q))) (ProlongationTuple.jQFun N q) dataq.Φ = 0 := by
@@ -186,10 +175,6 @@ theorem isIntegral_adjoin_jFun_of_evalModularPair {M : ℕ} [NeZero M] (dataM : 
   rw [hcomp]
   exact hy
 
-theorem isIntegral_jNFun : IsIntegral ↥(Algebra.adjoin Qb ({ProlongationTuple.jFun N q} : Set (modularFunctionFieldBar (N * q)))) (jNFun N q : (modularFunctionFieldBar (N * q))) :=
-  isIntegral_adjoin_jFun_of_evalModularPair N q (nonempty_modularPolynomialData N).some _
-    (evalModularPair_jFun_jNFun N q _)
-
 theorem isIntegral_jQFun : IsIntegral ↥(Algebra.adjoin Qb ({ProlongationTuple.jFun N q} : Set (modularFunctionFieldBar (N * q)))) (ProlongationTuple.jQFun N q : (modularFunctionFieldBar (N * q))) :=
   isIntegral_adjoin_jFun_of_evalModularPair N q (nonempty_modularPolynomialData q).some _
     (evalModularPair_jFun_jQFun N q _)
@@ -197,10 +182,6 @@ theorem isIntegral_jQFun : IsIntegral ↥(Algebra.adjoin Qb ({ProlongationTuple.
 theorem isIntegral_jNQFun : IsIntegral ↥(Algebra.adjoin Qb ({ProlongationTuple.jFun N q} : Set (modularFunctionFieldBar (N * q)))) (jNQFun N q : (modularFunctionFieldBar (N * q))) :=
   isIntegral_adjoin_jFun_of_evalModularPair N q (nonempty_modularPolynomialData (N * q)).some _
     (evalModularPair_jFun_jNQFun N q _)
-
-theorem jNFun_mem (V : Place Qb (modularFunctionFieldBar (N * q))) (hV : (ProlongationTuple.jFun N q : (modularFunctionFieldBar (N * q))) ∈ V.toValuationSubring) :
-    (jNFun N q : (modularFunctionFieldBar (N * q))) ∈ V.toValuationSubring :=
-  V.mem_toValuationSubring_of_isIntegral_adjoin hV (isIntegral_jNFun N q)
 
 theorem jQFun_mem (V : Place Qb (modularFunctionFieldBar (N * q))) (hV : (ProlongationTuple.jFun N q : (modularFunctionFieldBar (N * q))) ∈ V.toValuationSubring) :
     (ProlongationTuple.jQFun N q : (modularFunctionFieldBar (N * q))) ∈ V.toValuationSubring :=

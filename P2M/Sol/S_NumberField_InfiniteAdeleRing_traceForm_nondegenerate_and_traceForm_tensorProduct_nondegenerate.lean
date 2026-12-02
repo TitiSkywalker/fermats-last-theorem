@@ -48,9 +48,6 @@ scoped instance moduleFree_F : Module.Free ℝ (F K) :=
 scoped instance moduleFinite_F : Module.Finite ℝ (F K) :=
   Module.Finite.equiv (mixedAlgEquiv K).symm.toLinearEquiv
 
-theorem algebraMap_FE_apply (a : F K) :
-    algebraMap (F K) (E K L) a = (1 : L) ⊗ₜ a := rfl
-
 scoped instance isScalarTower_RFE : IsScalarTower ℝ (F K) (E K L) :=
   IsScalarTower.of_algebraMap_eq (R := ℝ) (S := F K) (A := E K L) fun _ => rfl
 

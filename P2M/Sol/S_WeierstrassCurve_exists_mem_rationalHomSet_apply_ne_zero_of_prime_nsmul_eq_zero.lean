@@ -35,16 +35,6 @@ theorem exists_eq_some' {W : WeierstrassCurve k} {P : W.toAffine.Point} {u v u' 
   subst hu hv
   exact ⟨h₀, hP⟩
 
-theorem exists_nonsingular [IsAlgClosed k] (W : WeierstrassCurve k) [W.IsElliptic] (x : k) :
-    ∃ y : k, W.toAffine.Nonsingular x y := by
-  have hdeg : (W.toAffine.polynomial.map (Polynomial.evalRingHom x)).degree ≠ 0 := by
-    rw [WeierstrassCurve.Affine.monic_polynomial.degree_map, WeierstrassCurve.Affine.degree_polynomial]
-    norm_num
-  obtain ⟨y, hy⟩ := IsAlgClosed.exists_root _ hdeg
-  refine ⟨y, (W.toAffine.equation_iff_nonsingular).mp ?_⟩
-  rw [Polynomial.IsRoot.def, Polynomial.map_evalRingHom_eval] at hy
-  exact hy
-
 scoped instance instIsEllipticBaseChangeSelf (W : WeierstrassCurve k) [W.IsElliptic] : (W.baseChange k).IsElliptic :=
   inferInstanceAs ((W.map (algebraMap k k)).IsElliptic)
 
@@ -79,13 +69,6 @@ theorem neg_mem_rationalHomSet {W₁ W₂ : WeierstrassCurve κ}
   change -(nY.evalEval x y / dY.evalEval x y) - W₂.a₁ * (nX.evalEval x y / dX.evalEval x y) - W₂.a₃ = _
   field_simp
 
-theorem nsmul_mem_rationalHomSet [IsAlgClosed κ] {W₁ W₂ : WeierstrassCurve κ} [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : (W₁.baseChange κ).toAffine.Point →+ (W₂.baseChange κ).toAffine.Point} (hα : α ∈ rationalHomSet κ W₁ W₂)
-    (n : ℕ) : n • α ∈ rationalHomSet κ W₁ W₂ := by
-  induction n with
-  | zero => rw [zero_nsmul]; exact zero_mem_rationalHomSet κ W₁ W₂
-  | succ n ih => rw [succ_nsmul]; exact add_mem_rationalHomSet κ W₁ W₂ ih hα
-
 theorem zsmul_mem_rationalHomSet [IsAlgClosed κ] {W₁ W₂ : WeierstrassCurve κ} [W₁.IsElliptic] [W₂.IsElliptic]
     {α : (W₁.baseChange κ).toAffine.Point →+ (W₂.baseChange κ).toAffine.Point} (hα : α ∈ rationalHomSet κ W₁ W₂)
     (c : ℤ) : c • α ∈ rationalHomSet κ W₁ W₂ := by
@@ -106,51 +89,6 @@ theorem mem_rationalHomSet_of_mem_rationalEndSubring [IsAlgClosed κ] {W : Weier
   | add x y _ _ hx hy => exact add_mem_rationalHomSet κ W W hx hy
   | neg x _ hx => exact neg_mem_rationalHomSet hx
   | mul x y _ _ hx hy => exact comp_mem_rationalHomSet κ W W W hy hx
-
-omit [DecidableEq κ] in
-theorem infinite_point [IsAlgClosed κ] (W : WeierstrassCurve κ) [W.IsElliptic] :
-    Infinite (W.baseChange κ).toAffine.Point := by
-  choose f hf using exists_nonsingular (W.baseChange κ)
-  refine Infinite.of_injective (fun x : κ => (Affine.Point.some x (f x) (hf x) : (W.baseChange κ).toAffine.Point)) ?_
-  intro x x' hxx'
-  exact (WeierstrassCurve.Affine.Point.some.inj hxx').left
-
-theorem exists_nsmul_ne_zero [IsAlgClosed κ] (p : ℕ) [Fact p.Prime] [CharP κ p]
-    (W : WeierstrassCurve κ) [W.IsElliptic]
-    (hW : ∀ P : (W.baseChange κ).toAffine.Point, p • P = 0 → P = 0) {N : ℕ} (hN : N ≠ 0) :
-    ∃ P : (W.baseChange κ).toAffine.Point, N • P ≠ 0 := by
-  obtain ⟨k, m, hm, hNkm⟩ := Nat.exists_eq_pow_mul_and_not_dvd hN p (Fact.out : p.Prime).ne_one
-  have hstrip : ∀ (j : ℕ) (P : (W.baseChange κ).toAffine.Point), (p ^ j) • P = 0 → P = 0 := by
-    intro j
-    induction j with
-    | zero => intro P hP; simpa using hP
-    | succ j ih =>
-      intro P hP
-      rw [pow_succ, mul_smul] at hP
-      exact hW P (ih _ hP)
-  by_contra hall
-  push Not at hall
-  have hm0 : m ≠ 0 := by rintro rfl; simp at hNkm; exact hN hNkm
-  have hmκ : ((m : ℕ) : κ) ≠ 0 := fun h => hm ((CharP.cast_eq_zero_iff κ p m).mp h)
-  have htors : ∀ P : (W.baseChange κ).toAffine.Point, P ∈ Submodule.torsionBy ℤ _ (m : ℤ) := by
-    intro P
-    rw [Submodule.mem_torsionBy_iff]
-    have h1 : (p ^ k) • (m • P) = 0 := by
-      rw [← mul_smul, ← hNkm]
-      exact hall P
-    have h2 := hstrip k _ h1
-    rw [natCast_zsmul]
-    exact h2
-  have hcard := WeierstrassCurve.card_torsion_of_isAlgClosed (K := κ) W (n := m) hmκ
-  haveI : Finite ↥(Submodule.torsionBy ℤ (W.baseChange κ).toAffine.Point (m : ℤ)) := by
-    refine Nat.finite_of_card_ne_zero ?_
-    rw [hcard]
-    exact pow_ne_zero 2 hm0
-  haveI := infinite_point W
-  haveI : Finite (W.baseChange κ).toAffine.Point :=
-    Finite.of_injective (fun P => (⟨P, htors P⟩ : ↥(Submodule.torsionBy ℤ _ (m : ℤ))))
-      (fun P Q h => congrArg Subtype.val h)
-  exact not_finite (W.baseChange κ).toAffine.Point
 
 end HomSet
 

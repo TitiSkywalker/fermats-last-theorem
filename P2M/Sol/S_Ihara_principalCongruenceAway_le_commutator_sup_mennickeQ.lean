@@ -54,10 +54,6 @@ theorem lowerUnip_zero : lowerUnip q 0 = 1 := by
   apply Subtype.ext
   rw [lowerUnip_coe, Matrix.SpecialLinearGroup.coe_one, Matrix.one_fin_two]
 
-theorem upperUnip_zero : upperUnip q 0 = 1 := by
-  apply Subtype.ext
-  rw [upperUnip_coe, Matrix.SpecialLinearGroup.coe_one, Matrix.one_fin_two]
-
 theorem lowerUnip_mul (x y : ZAway q) :
     lowerUnip q x * lowerUnip q y = lowerUnip q (x + y) := by
   apply Subtype.ext
@@ -65,20 +61,9 @@ theorem lowerUnip_mul (x y : ZAway q) :
     Matrix.mul_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp
 
-theorem upperUnip_mul (y z : ZAway q) :
-    upperUnip q y * upperUnip q z = upperUnip q (y + z) := by
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul, upperUnip_coe, upperUnip_coe, upperUnip_coe,
-    Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [add_comm]
-
 theorem lowerUnip_inv (x : ZAway q) : (lowerUnip q x)⁻¹ = lowerUnip q (-x) := by
   apply inv_eq_of_mul_eq_one_right
   rw [lowerUnip_mul, add_neg_cancel, lowerUnip_zero]
-
-theorem upperUnip_inv (y : ZAway q) : (upperUnip q y)⁻¹ = upperUnip q (-y) := by
-  apply inv_eq_of_mul_eq_one_right
-  rw [upperUnip_mul, add_neg_cancel, upperUnip_zero]
 
 def elementarySubgroup : Subgroup SL(2, ZAway q) :=
   Subgroup.closure (Set.range (lowerUnip q) ∪ Set.range (upperUnip q))
@@ -173,11 +158,6 @@ theorem qInv_pow_mul_mul_qInv_pow (k : ℕ) (x : ZAway q) :
     qInv q ^ k * x * qInv q ^ k = x * qInv q ^ (2 * k) := by
   rw [two_mul, pow_add]; ring
 
-theorem natCast_q_pow_mul_mul_natCast_q_pow (k : ℕ) (x : ZAway q) :
-    ((q : ℕ) : ZAway q) ^ k * x * ((q : ℕ) : ZAway q) ^ k =
-      x * ((q : ℕ) : ZAway q) ^ (2 * k) := by
-  rw [two_mul, pow_add]; ring
-
 theorem mennickeU_pow_coe (k : ℕ) :
     ((mennickeU q ^ k : SL(2, ZAway q)) : Matrix (Fin 2) (Fin 2) (ZAway q)) =
       !![((q : ℕ) : ZAway q) ^ k, 0; 0, qInv q ^ k] := by
@@ -212,21 +192,6 @@ theorem mennickeU_pow_conj_lowerUnip (k : ℕ) (x : ZAway q) :
     simp [natCast_q_pow_mul_qInv_pow q, qInv_pow_mul_natCast_q_pow q,
       qInv_pow_mul_mul_qInv_pow q]
 
-theorem mennickeU_pow_inv_conj_lowerUnip (k : ℕ) (x : ZAway q) :
-    (mennickeU q ^ k)⁻¹ * lowerUnip q x * mennickeU q ^ k =
-      lowerUnip q (x * ((q : ℕ) : ZAway q) ^ (2 * k)) := by
-  have h := mennickeU_pow_conj_lowerUnip q k (x * ((q : ℕ) : ZAway q) ^ (2 * k))
-  rw [mul_assoc x, natCast_q_pow_mul_qInv_pow q (2 * k), mul_one] at h
-  rw [← h]
-  simp only [mul_assoc, inv_mul_cancel, mul_one, inv_mul_cancel_left]
-
-theorem mennickeU_inv_conj_lowerUnip (x : ZAway q) :
-    (mennickeU q)⁻¹ * lowerUnip q x * mennickeU q =
-      lowerUnip q (((q : ℕ) : ZAway q) ^ 2 * x) := by
-  have h := mennickeU_pow_inv_conj_lowerUnip q 1 x
-  rw [pow_one, mul_one, mul_comm x] at h
-  exact h
-
 theorem algebraMap_natCast_q_mul_qInv :
     algebraMap ℤ (ZAway q) ((q : ℕ) : ℤ) * qInv q = 1 := by
   have h : algebraMap ℤ (ZAway q) ((q : ℕ) : ℤ) = ((q : ℕ) : ZAway q) := by
@@ -256,12 +221,6 @@ theorem exists_eq_algebraMap_mul_invSelf_pow (x : ZAway q) :
     ∃ (a : ℤ) (k : ℕ), x = algebraMap ℤ (ZAway q) a * qInv q ^ k := by
   obtain ⟨a, k, h⟩ := exists_eq_algebraMap_mul_invSelf_pow_even q x
   exact ⟨a, 2 * k, h⟩
-
-theorem slToAway_mennickeA_eq_lowerUnip_one :
-    slToAway q mennickeA = lowerUnip q 1 := by
-  apply Subtype.ext
-  rw [coe_slToAway, mennickeA_coe, lowerUnip_coe]
-  ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.map_apply]
 
 theorem slToAway_mennickeA_pow_eq_lowerUnip (k : ℕ) :
     (slToAway q mennickeA) ^ k = lowerUnip q ((k : ℕ) : ZAway q) := by
@@ -347,21 +306,6 @@ theorem numeratorNorm_le (x : ZAway q) (a : ℤ) (k : ℕ)
 theorem numeratorNorm_zero : numeratorNorm q 0 = 0 :=
   Nat.le_zero.mp (Nat.sInf_le ⟨0, 0, by rw [map_zero, zero_mul], rfl⟩)
 
-theorem numeratorNorm_eq_zero_iff [NeZero q] (x : ZAway q) :
-    numeratorNorm q x = 0 ↔ x = 0 := by
-  constructor
-  · intro h
-    obtain ⟨a, k, hrep, habs⟩ := exists_numeratorNorm_rep q x
-    rw [h] at habs
-    rw [hrep, Int.natAbs_eq_zero.mp habs, map_zero, zero_mul]
-  · rintro rfl; exact numeratorNorm_zero q
-
-theorem numeratorNorm_pos [NeZero q] {x : ZAway q} (hx : x ≠ 0) :
-    0 < numeratorNorm q x := by
-  rcases Nat.eq_zero_or_pos (numeratorNorm q x) with h | h
-  · exact absurd ((numeratorNorm_eq_zero_iff q x).mp h) hx
-  · exact h
-
 theorem numeratorNorm_neg (x : ZAway q) : numeratorNorm q (-x) = numeratorNorm q x := by
   apply le_antisymm
   · obtain ⟨a, k, hrep, habs⟩ := exists_numeratorNorm_rep q x
@@ -443,14 +387,6 @@ theorem mennickeDiag_mem_elementarySubgroup (a d : ZAway q) (h : a * d = 1) :
     (mul_mem (mul_mem (upperUnip_mem_elementarySubgroup q (-1))
       (lowerUnip_mem_elementarySubgroup q 1))
       (upperUnip_mem_elementarySubgroup q (-1)))
-
-theorem mennickeU_eq_mennickeDiag :
-    mennickeU q = mennickeDiag q ((q : ℕ) : ZAway q) (qInv q) (natCast_q_mul_qInv q) :=
-  Subtype.ext rfl
-
-theorem mennickeU_mem_elementarySubgroup : mennickeU q ∈ elementarySubgroup q := by
-  rw [mennickeU_eq_mennickeDiag q]
-  exact mennickeDiag_mem_elementarySubgroup q _ _ _
 
 theorem slToAway_mennickeB_mem_elementarySubgroup :
     slToAway q mennickeB ∈ elementarySubgroup q := by
@@ -693,34 +629,6 @@ theorem upperE_eq_pow [NeZero m] (x : ZMod m) : upperE m x = upperE m 1 ^ x.val 
   conv_lhs => rw [← ZMod.natCast_zmod_val x]
   exact upperE_natCast x.val
 
-variable (m) in
-
-def rotB : SL(2, ZMod m) := upperE m 1 * lowerE m (-1) * upperE m 1
-
-theorem rotB_coe :
-    ((rotB m : SL(2, ZMod m)) : Matrix (Fin 2) (Fin 2) (ZMod m)) = !![0, 1; -1, 0] := by
-  rw [rotB, Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, upperE_coe,
-    lowerE_coe, Matrix.mul_fin_two, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem rotB_mul_upperE (x : ZMod m) : rotB m * upperE m x = lowerE m (-x) * rotB m := by
-  apply Subtype.ext
-  rw [Matrix.SpecialLinearGroup.coe_mul, Matrix.SpecialLinearGroup.coe_mul, rotB_coe,
-    upperE_coe, lowerE_coe, Matrix.mul_fin_two, Matrix.mul_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem rotB_pow_four : rotB m ^ 4 = 1 := by
-  have hsq : ((rotB m * rotB m : SL(2, ZMod m)) : Matrix (Fin 2) (Fin 2) (ZMod m)) =
-      !![-1, 0; 0, -1] := by
-    rw [Matrix.SpecialLinearGroup.coe_mul, rotB_coe, Matrix.mul_fin_two]
-    ext i j; fin_cases i <;> fin_cases j <;> simp
-  have h4 : rotB m ^ 4 = (rotB m * rotB m) * (rotB m * rotB m) := by
-    rw [show (4 : ℕ) = 2 + 2 from rfl, pow_add, pow_two]
-  apply Subtype.ext
-  rw [h4, Matrix.SpecialLinearGroup.coe_mul, hsq, Matrix.SpecialLinearGroup.coe_one,
-    Matrix.mul_fin_two, Matrix.one_fin_two]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
 end Unipotents
 p2m_reactivate "P2MW.S_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ.Ihara"
 
@@ -858,35 +766,11 @@ theorem of_lowerE_natCast (k : ℕ) :
     Abelianization.of (lowerE m (k : ZMod m)) = alphaA m ^ k := by
   rw [lowerE_natCast, map_pow, alphaA]
 
-theorem of_upperE (x : ZMod m) :
-    Abelianization.of (upperE m x) = Abelianization.of (lowerE m (-x)) := by
-  have h := congrArg Abelianization.of (rotB_mul_upperE (m := m) x)
-  rw [map_mul, map_mul] at h
-  rw [mul_comm (Abelianization.of (lowerE m (-x))) (Abelianization.of (rotB m))] at h
-  exact mul_left_cancel h
-
 theorem alphaA_pow_self : alphaA m ^ m = 1 := by
   rw [← of_lowerE_natCast, ZMod.natCast_self, lowerE_zero, map_one]
 
-theorem of_lowerE_neg_one : Abelianization.of (lowerE m (-1)) = (alphaA m)⁻¹ := by
-  rw [eq_inv_iff_mul_eq_one, alphaA, ← map_mul, lowerE_mul, neg_add_cancel, lowerE_zero, map_one]
-
-theorem of_rotB : Abelianization.of (rotB m) = (alphaA m)⁻¹ ^ 3 := by
-  have hupper : Abelianization.of (upperE m 1) = (alphaA m)⁻¹ := by
-    rw [of_upperE, of_lowerE_neg_one]
-  rw [rotB, map_mul, map_mul, hupper, of_lowerE_neg_one]; group
-
-theorem alphaA_pow_twelve : alphaA m ^ 12 = 1 := by
-  have h := congrArg Abelianization.of (rotB_pow_four (m := m))
-  rw [map_pow, map_one, of_rotB, ← pow_mul] at h
-  rw [show (3 * 4 : ℕ) = 12 from rfl] at h
-  rwa [inv_pow, inv_eq_one] at h
-
 theorem orderOf_alphaA_dvd_self : orderOf (alphaA m) ∣ m :=
   orderOf_dvd_of_pow_eq_one alphaA_pow_self
-
-theorem orderOf_alphaA_dvd_twelve : orderOf (alphaA m) ∣ 12 :=
-  orderOf_dvd_of_pow_eq_one alphaA_pow_twelve
 
 end AbelianizationBound
 p2m_reactivate "P2MW.S_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ.Ihara"
@@ -1393,15 +1277,6 @@ theorem principalCongruenceAway_le_commutator_sup_mennickeQ_impl (hmq : Nat.Copr
       rw [MonoidHom.mem_ker, MonoidHom.comp_apply,
         (mem_principalCongruenceAway_iff m q hmq).mp
           (normalClosure_le_principalCongruenceAway m q hmq hx), map_one]
-
-theorem principalCongruenceAway_le_of_commutator_le_of_pow_mem (hmq : Nat.Coprime m q)
-    (D : Subgroup SL(2, ZAway q)) [D.Normal]
-    (hcomm : _root_.commutator SL(2, ZAway q) ≤ D)
-    (hAm : (slToAway q mennickeA) ^ m ∈ D) :
-    principalCongruenceAway m q hmq ≤ D := by
-  refine le_trans (principalCongruenceAway_le_commutator_sup_mennickeQ_impl m q hmq) ?_
-  exact sup_le hcomm
-    (Subgroup.normalClosure_le_normal (Set.singleton_subset_iff.mpr hAm))
 
 end Habel
 p2m_reactivate "P2MW.S_Ihara_principalCongruenceAway_le_commutator_sup_mennickeQ.Ihara"

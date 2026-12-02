@@ -3869,52 +3869,6 @@ theorem Fatgraph.sigmaIdx_spec (x : ↥(e.live H)) (j : ℕ) :
     rw [pow_succ']
     rfl
 
-theorem Fatgraph.sigmaIdx_sum (x : ↥(e.live H)) (g : D → ℤ)
-    (hga : g ↑e.a = 0) (hgb : g ↑(e.b H) = 0) (j : ℕ) :
-    (∑ i ∈ Finset.range (H.sigmaIdx e x j), g ↑((H.facePerm ^ i) (H.liftLive e x)))
-      = ∑ k ∈ Finset.range j, g ↑(((H.stepFatgraph e).facePerm ^ k) x) := by
-  have hgdel : ∀ z : ↥t, (↑z : D) ∉ e.live H → g ↑z = 0 := by
-    intro z hz
-    rcases H.eq_deleted_of_not_live e z hz with h | h
-    · rw [h, hga]
-    · rw [h, hgb]
-  have hmid : ∀ (k : ℕ) (r : ℕ), 0 < r → r < H.stepLen e (((H.stepFatgraph e).facePerm ^ k) x) →
-      g ↑((H.facePerm ^ (H.sigmaIdx e x k + r)) (H.liftLive e x)) = 0 := by
-    intro k r hr1 hr2
-    have hpos : (H.facePerm ^ (H.sigmaIdx e x k + r)) (H.liftLive e x)
-        = (H.facePerm ^ r) (H.liftLive e (((H.stepFatgraph e).facePerm ^ k) x)) := by
-      rw [add_comm, pow_add]
-      show (H.facePerm ^ r) ((H.facePerm ^ H.sigmaIdx e x k) (H.liftLive e x)) = _
-      rw [H.sigmaIdx_spec e x k]
-    rw [hpos]
-    exact hgdel _ ((H.stepLen_spec e (((H.stepFatgraph e).facePerm ^ k) x)).2 r hr1 hr2)
-  have hhead : ∀ k : ℕ, g ↑((H.facePerm ^ (H.sigmaIdx e x k)) (H.liftLive e x))
-      = g ↑(((H.stepFatgraph e).facePerm ^ k) x) := by
-    intro k
-    rw [H.sigmaIdx_spec e x k, H.liftLive_val]
-  induction j with
-  | zero =>
-    rw [H.sigmaIdx_zero e x]
-    simp
-  | succ k ih =>
-    have hL13 : H.stepLen e (((H.stepFatgraph e).facePerm ^ k) x) = 1
-        ∨ H.stepLen e (((H.stepFatgraph e).facePerm ^ k) x) = 2
-        ∨ H.stepLen e (((H.stepFatgraph e).facePerm ^ k) x) = 3 := by
-      have h1 := H.stepLen_pos' e x k
-      have h2 := H.stepLen_le e (((H.stepFatgraph e).facePerm ^ k) x)
-      omega
-    rw [H.sigmaIdx_succ e x k, Finset.sum_range_succ]
-    rcases hL13 with hL | hL | hL
-    · rw [hL, Finset.sum_range_succ, ih, hhead k]
-    · rw [hL, show H.sigmaIdx e x k + 2 = (H.sigmaIdx e x k + 1) + 1 from rfl,
-        Finset.sum_range_succ, Finset.sum_range_succ, ih, hhead k,
-        hmid k 1 (by omega) (by omega)]
-      ring
-    · rw [hL, show H.sigmaIdx e x k + 3 = ((H.sigmaIdx e x k + 1) + 1) + 1 from rfl,
-        Finset.sum_range_succ, Finset.sum_range_succ, Finset.sum_range_succ, ih, hhead k,
-        hmid k 1 (by omega) (by omega), hmid k 2 (by omega) (by omega)]
-      ring
-
 theorem Fatgraph.sigmaIdx_block (x : ↥(e.live H)) (J : ℕ) :
     ∀ i < H.sigmaIdx e x J,
       (∃ j < J, i = H.sigmaIdx e x j)
@@ -3993,47 +3947,6 @@ theorem Fatgraph.sigmaIdx_minPer (x : ↥(e.live H)) :
 
 end E3Step
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph"
-
-theorem Fatgraph.step_orbit_sum {t : Finset D} (H : Fatgraph t) (e : H.StepEdge) (g : D → ℤ)
-    (hga : g ↑e.a = 0) (hgb : g ↑(e.b H) = 0) (x : ↥(e.live H)) :
-    (∑ k ∈ Finset.range (Function.minimalPeriod
-        (⇑(H.stepFatgraph e).facePerm) x),
-      g ↑(((H.stepFatgraph e).facePerm ^ k) x))
-    = ∑ k ∈ Finset.range (Function.minimalPeriod (⇑H.facePerm) (H.liftLive e x)),
-      g ↑((H.facePerm ^ k) (H.liftLive e x)) := by
-  rw [H.sigmaIdx_minPer e x]
-  exact (H.sigmaIdx_sum e x g hga hgb _).symm
-
-theorem Fatgraph.pipe_orbit_sum {s₀ : Finset D} (G₀ : Fatgraph s₀) {t : Finset D}
-    {H : Fatgraph t} (C : ContractionSeq s₀ G₀ t H) :
-    ∀ (g : D → ℤ), (∀ d ∈ s₀, d ∉ t → g d = 0) →
-    ∀ x : ↥t,
-      (∑ k ∈ Finset.range (Function.minimalPeriod (⇑H.facePerm) x),
-        g ↑((H.facePerm ^ k) x))
-      = ∑ k ∈ Finset.range (Function.minimalPeriod (⇑G₀.facePerm)
-          ⟨↑x, C.live_subset x.2⟩),
-        g ↑((G₀.facePerm ^ k) ⟨↑x, C.live_subset x.2⟩) := by
-  induction C with
-  | nil s G =>
-    intro g hg x
-    rfl
-  | cons s G e t' H' htail ih =>
-    intro g hg x
-    have hanotlive : (↑e.a : D) ∉ e.live G := by
-      intro hmem
-      exact ((e.mem_live G ↑e.a).mp hmem).2.1 rfl
-    have hbnotlive : (↑(e.b G) : D) ∉ e.live G := by
-      intro hmem
-      exact ((e.mem_live G ↑(e.b G)).mp hmem).2.2 rfl
-    have hga : g ↑e.a = 0 :=
-      hg ↑e.a (Finset.coe_mem _) (fun ht' => hanotlive (htail.live_subset ht'))
-    have hgb : g ↑(e.b G) = 0 :=
-      hg ↑(e.b G) (Finset.coe_mem _) (fun ht' => hbnotlive (htail.live_subset ht'))
-    have hg' : ∀ d ∈ e.live G, d ∉ t' → g d = 0 := fun d hd hnt =>
-      hg d (Finset.mem_of_mem_erase (Finset.mem_of_mem_erase hd)) hnt
-    have h1 := ih g hg' x
-    have h2 := G.step_orbit_sum e g hga hgb ⟨↑x, htail.live_subset x.2⟩
-    exact h1.trans h2
 
 theorem Fatgraph.stepFatgraph_sameCycle_iff {t : Finset D} (H : Fatgraph t) (e : H.StepEdge)
     (x y : ↥(e.live H)) :
@@ -4434,30 +4347,6 @@ theorem Fatgraph.stepFatgraph_sameVertex_of {x y : ↥(e.live G)}
     rw [hj, hK, G.liftLive_val e y]
   exact ⟨(j : ℤ), by rw [zpow_natCast, hxy]⟩
 
-theorem Fatgraph.stepFatgraph_sameVertex_join
-    (x y : ↥(e.live G)) (hx : (↑x : D) = ↑(G.rot e.a)) (hy : (↑y : D) = ↑(G.rot (e.b G))) :
-    (G.stepFatgraph e).SameVertex x y := by
-  have hx' : G.liftLive e x = G.rot e.a := Subtype.ext hx
-  have hy' : G.liftLive e y = G.rot (e.b G) := Subtype.ext hy
-  have hτ : Equiv.Perm.SameCycle (e.tau G) (G.liftLive e x) (G.liftLive e y) := by
-    rw [hx', hy', ← e.tau_apply_b G, ← e.tau_apply_a G]
-
-    have h1 : Equiv.Perm.SameCycle (e.tau G) (e.tau G (e.b G)) (e.b G) := by
-      refine ⟨-1, ?_⟩
-      rw [zpow_neg_one]
-      exact Equiv.symm_apply_apply _ _
-    have h2 : Equiv.Perm.SameCycle (e.tau G) e.a (e.tau G e.a) := ⟨1, by rw [zpow_one]⟩
-    exact (h1.trans (e.tau_sameCycle_ab G).symm).trans h2
-  obtain ⟨K, -, hK⟩ := hτ.exists_pow_eq'
-  have hlive : (↑((e.tau G ^ K) (G.liftLive e x)) : D) ∈ e.live G := by
-    rw [hK, G.liftLive_val e y]
-    exact y.2
-  obtain ⟨j, hj⟩ := G.stepRot_reaches e K x hlive
-  have hxy : ((G.stepFatgraph e).rot ^ j) x = y := by
-    apply Subtype.ext
-    rw [hj, hK, G.liftLive_val e y]
-  exact ⟨(j : ℤ), by rw [zpow_natCast, hxy]⟩
-
 theorem Fatgraph.stepFatgraph_sameVertex_of_tau {x y : ↥(e.live G)}
     (hτ : Equiv.Perm.SameCycle (e.tau G) (G.liftLive e x) (G.liftLive e y)) :
     (G.stepFatgraph e).SameVertex x y := by
@@ -4658,18 +4547,6 @@ theorem edgeDarts_disjoint {m : ℕ} (T : TreeData m) (u v : Fin m)
     have hc := congrArg (coverPrtFun m T.pa T.pb) hcon
     rw [T.prt_parentDart u hu, T.prt_parentDart v hv] at hc
     exact huv (by rw [← T.childDart_fst u hu, hc, T.childDart_fst])
-
-theorem exists_max_unfolded {m : ℕ} (T : TreeData m) (F : Finset (Fin m))
-    (hne : ∃ w : Fin m, w ∉ F ∧ w ≠ T.v₀) :
-    ∃ v : Fin m, v ∉ F ∧ v ≠ T.v₀ ∧
-      ∀ w : Fin m, w ∉ F → w ≠ T.v₀ → T.depth w ≤ T.depth v := by
-  classical
-  obtain ⟨w, hwF, hw₀⟩ := hne
-  obtain ⟨v, hv, hmax⟩ := Finset.exists_max_image
-    (Finset.univ.filter fun u => u ∉ F ∧ u ≠ T.v₀) T.depth
-    ⟨w, by simp [hwF, hw₀]⟩
-  rw [Finset.mem_filter] at hv
-  exact ⟨v, hv.2.1, hv.2.2, fun u hu1 hu2 => hmax u (by simp [hu1, hu2])⟩
 
 end TreeData
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover"
@@ -5661,13 +5538,8 @@ def pm (Φ : Subgroup SL(2, ℤ)) : Subgroup SL(2, ℤ) where
 
 theorem le_pm (Φ : Subgroup SL(2, ℤ)) : Φ ≤ pm Φ := fun _ hg => Or.inl hg
 
-theorem mem_pm_iff (Φ : Subgroup SL(2, ℤ)) (g : SL(2, ℤ)) : g ∈ pm Φ ↔ g ∈ Φ ∨ -g ∈ Φ := Iff.rfl
-
 theorem neg_one_mem_pm (Φ : Subgroup SL(2, ℤ)) : (-1 : SL(2, ℤ)) ∈ pm Φ :=
   Or.inr (by rw [neg_neg]; exact Φ.one_mem)
-
-theorem neg_mem_pm_iff (Φ : Subgroup SL(2, ℤ)) (g : SL(2, ℤ)) : -g ∈ pm Φ ↔ g ∈ pm Φ := by
-  rw [mem_pm_iff, mem_pm_iff, neg_neg]; tauto
 
 theorem neg_one_notMem_sanov : (-1 : SL(2, ℤ)) ∉ sanovSubgroup := by
   intro h
@@ -5762,13 +5634,6 @@ theorem sanToG2_surjective : Function.Surjective (sanToG2 Φ) := by
     show (-(c : SL(2, ℤ)))⁻¹ * (c : SL(2, ℤ)) ∈ pm Φ
     rw [hinv, neg_mul, inv_mul_cancel]
     exact neg_one_mem_pm Φ
-
-theorem sanToG2_bijective (hΦ : Φ ≤ sanovSubgroup) : Function.Bijective (sanToG2 Φ) :=
-  ⟨sanToG2_injective Φ hΦ, sanToG2_surjective Φ⟩
-
-noncomputable def sanToG2Equiv (hΦ : Φ ≤ sanovSubgroup) :
-    ↥sanovSubgroup ⧸ Φ.subgroupOf sanovSubgroup ≃ ↥(Gamma 2) ⧸ (pm Φ).subgroupOf (Gamma 2) :=
-  Equiv.ofBijective _ (sanToG2_bijective Φ hΦ)
 
 theorem sanToG2_smul (s : ↥sanovSubgroup)
     (x : ↥sanovSubgroup ⧸ Φ.subgroupOf sanovSubgroup) :
@@ -5866,98 +5731,8 @@ section IndexGammaTwo
 local notation "SLMOD(" N ")" =>
   @Matrix.SpecialLinearGroup.map (Fin 2) _ _ _ _ _ _ (Int.castRingHom (ZMod N))
 
-theorem card_SL2_ZMod_two : Fintype.card (SpecialLinearGroup (Fin 2) (ZMod 2)) = 6 := by decide
-
-def lowU (r : ℤ) : SL(2, ℤ) := ⟨!![1, 0; r, 1], by simp [Matrix.det_fin_two]⟩
-
-def upE (s : ℤ) : SL(2, ℤ) := ⟨!![1, s; 0, 1], by simp [Matrix.det_fin_two]⟩
-
-theorem map_lowU_val (x : ZMod 2) :
-    ((SLMOD(2) (lowU (x.val : ℤ))) : Matrix (Fin 2) (Fin 2) (ZMod 2)) = !![1, 0; x, 1] := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [lowU, Matrix.SpecialLinearGroup.map, ZMod.intCast_cast, ZMod.natCast_val]
-
-theorem map_upE_val (x : ZMod 2) :
-    ((SLMOD(2) (upE (x.val : ℤ))) : Matrix (Fin 2) (Fin 2) (ZMod 2)) = !![1, x; 0, 1] := by
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [upE, Matrix.SpecialLinearGroup.map, ZMod.intCast_cast, ZMod.natCast_val]
-
-theorem isUnit_col_of_det_one₂ (g : SpecialLinearGroup (Fin 2) (ZMod 2)) :
-    IsUnit ((g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 0 0) ∨
-      IsUnit ((g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 1 0) := by
-  have haux : ∀ a b c d : ZMod 2, a * d - b * c = 1 → IsUnit a ∨ IsUnit c := by decide
-  have hdet := g.2; rw [Matrix.det_fin_two] at hdet
-  exact haux _ _ _ _ hdet
-
-def liftFn₂ (b c : ZMod 2) : SL(2, ℤ) := lowU ((c).val : ℤ) * upE ((b).val : ℤ)
-
-theorem map_liftFn₂_aux : ∀ a b c d : ZMod 2, a * d - b * c = 1 → IsUnit a →
-    ((SLMOD(2) (liftFn₂ b c)) : Matrix (Fin 2) (Fin 2) (ZMod 2)) = !![a, b; c, d] := by
-  intro a b c d hdet hu
-  simp only [liftFn₂, map_mul, SpecialLinearGroup.coe_mul, map_lowU_val, map_upE_val]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    · simp only [Matrix.mul_fin_two, Matrix.of_apply, Matrix.cons_val',
-        Matrix.cons_val_fin_one, Matrix.empty_val']
-      revert hdet hu; decide +revert
-
-theorem mem_range_of_isUnit_00₂ (g : SpecialLinearGroup (Fin 2) (ZMod 2))
-    (hu : IsUnit ((g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 0 0)) :
-    g ∈ (SLMOD(2)).range := by
-  refine ⟨liftFn₂ ((g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 0 1)
-    ((g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 1 0), ?_⟩
-  have hdet : (g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 0 0
-        * (g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 1 1
-      - (g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 0 1
-        * (g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 1 0 = 1 := by
-    have := g.2; rwa [Matrix.det_fin_two] at this
-  apply Subtype.ext
-  rw [map_liftFn₂_aux _ _ _ _ hdet hu]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem SLMOD_two_surjective : Function.Surjective (SLMOD(2)) := by
-  intro g
-  rcases isUnit_col_of_det_one₂ g with h0 | h1
-  · exact mem_range_of_isUnit_00₂ g h0
-  · have hSg : IsUnit (((SLMOD(2) ModularGroup.S * g : SpecialLinearGroup (Fin 2) (ZMod 2))
-        : Matrix (Fin 2) (Fin 2) (ZMod 2)) 0 0) := by
-      have hent : ((SLMOD(2) ModularGroup.S * g : SpecialLinearGroup (Fin 2) (ZMod 2))
-          : Matrix (Fin 2) (Fin 2) (ZMod 2)) 0 0
-          = - (g : Matrix (Fin 2) (Fin 2) (ZMod 2)) 1 0 := by
-        simp only [SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two,
-          Matrix.SpecialLinearGroup.map, MonoidHom.coe_mk, OneHom.coe_mk, ModularGroup.S]
-        simp
-      rw [hent]; exact h1.neg
-    obtain ⟨y, hy⟩ := mem_range_of_isUnit_00₂ _ hSg
-    exact ⟨ModularGroup.S⁻¹ * y, by
-      rw [map_mul, hy, map_inv, ← mul_assoc, inv_mul_cancel, one_mul]⟩
-
-theorem index_Gamma_two_eq_six : (Gamma 2).index = 6 := by
-  have hcard : Nat.card (SpecialLinearGroup (Fin 2) (ZMod 2)) = 6 := by
-    rw [Nat.card_eq_fintype_card]; exact card_SL2_ZMod_two
-  rw [show Gamma 2 = (SLMOD(2)).ker from rfl, Subgroup.index_ker,
-    (MonoidHom.range_eq_top).mpr SLMOD_two_surjective, ← hcard,
-    Nat.card_congr (Subgroup.topEquiv).toEquiv]
-
 end IndexGammaTwo
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree"
-
-theorem relIndex_sanov_Gamma_two_eq_two : sanovSubgroup.relIndex (Gamma 2) = 2 := by
-  rw [Subgroup.relIndex, Subgroup.index_eq_two_iff_exists_notMem_and]
-  refine ⟨⟨-1, neg_one_mem_Gamma_two⟩, ?_, fun b => ?_⟩
-  · intro h
-    exact neg_one_notMem_sanov (Subgroup.mem_subgroupOf.mp h)
-  · have hbpm : (b : SL(2, ℤ)) ∈ pm sanovSubgroup := by
-      rw [pm_sanov_eq_Gamma_two]; exact b.2
-    rcases hbpm with hb | hb
-    · exact Or.inr (Subgroup.mem_subgroupOf.mpr hb)
-    · refine Or.inl (Subgroup.mem_subgroupOf.mpr ?_)
-      show ((b : SL(2, ℤ)) * (-1)) ∈ sanovSubgroup
-      rwa [mul_neg, mul_one]
-
-theorem sanov_index_eq_twelve : sanovSubgroup.index = 12 := by
-  have h := Subgroup.relIndex_mul_index sanovSubgroup_le_Gamma_two
-  rw [relIndex_sanov_Gamma_two_eq_two, index_Gamma_two_eq_six] at h
-  omega
 
 end ModularCurve.PDPairing.SanIDX
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree"
@@ -6048,40 +5823,11 @@ theorem schreierClosure_eq_top (hG : Subgroup.closure (Set.range a) = ⊤) : T.s
   rw [← this]
   exact hs'
 
-def walkList (v : V) (i : ι) (k : ℕ) : List (MulAction.stabilizer G v₀) :=
-  ((List.range k).map (fun j => T.x ((a i) ^ j • v) i)).reverse
-
-theorem walkList_succ (v : V) (i : ι) (k : ℕ) :
-    T.walkList v i (k + 1) = T.x ((a i) ^ k • v) i :: T.walkList v i k := by
-  simp [walkList, List.range_succ]
-
-theorem coe_prod_walkList (v : V) (i : ι) (k : ℕ) :
-    ((T.walkList v i k).prod : G) = (T.t ((a i) ^ k • v))⁻¹ * (a i) ^ k * T.t v := by
-  induction k with
-  | zero => simp [walkList]
-  | succ k ih =>
-    rw [walkList_succ, List.prod_cons, Subgroup.coe_mul, ih, coe_x, ← mul_smul, ← pow_succ']
-    group
-
-theorem coe_prod_walkList_of_closed (v : V) (i : ι) (k : ℕ) (hk : (a i) ^ k • v = v) :
-    ((T.walkList v i k).prod : G) = (T.t v)⁻¹ * (a i) ^ k * T.t v := by
-  rw [coe_prod_walkList, hk]
-
-theorem char_prod_walkList {R : Type*} [AddCommMonoid R] (ψ : Additive (MulAction.stabilizer G v₀) →+ R)
-    (v : V) (i : ι) (k : ℕ) :
-    ψ (Additive.ofMul (T.walkList v i k).prod) = ∑ j ∈ Finset.range k, ψ (Additive.ofMul (T.x ((a i) ^ j • v) i)) := by
-  induction k with
-  | zero => simp [walkList]
-  | succ k ih => rw [walkList_succ, List.prod_cons, ofMul_mul, map_add, ih, Finset.sum_range_succ, add_comm]
-
 section Character
 
 variable {R : Type*} [AddCommGroup R]
 
 abbrev Coef (V R : Type*) [AddCommGroup R] : Type _ := V → Multiplicative R
-
-theorem mulAutArrow_apply_apply' (g : G) (F : Coef V R) (v : V) :
-    (mulAutArrow (G := G) (A := V) (M := Multiplicative R) g) F v = F (g⁻¹ • v) := rfl
 
 variable (b : FreeGroupBasis ι G) (T : TreeTransversal (fun i => b i) v₀) (c : V → ι → R)
 
@@ -6182,10 +5928,6 @@ theorem character_x (hc : ∀ v i, T.tree v i = true → c v i = 0) (v : V) (i :
     character b c (Additive.ofMul (T.x v i)) = c v i := by
   rw [character_apply, F_x b T c, pot_eq_zero b T c hc, pot_eq_zero b T c hc, add_zero, sub_zero]
 
-theorem exists_character (hc : ∀ v i, T.tree v i = true → c v i = 0) :
-    ∃ ψ : Additive (MulAction.stabilizer G v₀) →+ R, ∀ v i, ψ (Additive.ofMul (T.x v i)) = c v i :=
-  ⟨character b c, character_x b T c hc⟩
-
 end Character
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree"
 
@@ -6251,9 +5993,6 @@ theorem depth_spec (v : V) : ReachN a v₀ (depth a v₀ hG htrans v) v := by
 
 theorem depth_le {v : V} {n : ℕ} (h : ReachN a v₀ n v) : depth a v₀ hG htrans v ≤ n := by
   classical exact Nat.find_min' _ h
-
-theorem depth_root : depth a v₀ hG htrans v₀ = 0 :=
-  Nat.le_zero.mp (depth_le a v₀ hG htrans ((reachN_zero_iff a v₀ v₀).mpr rfl))
 
 theorem exists_parentStep (v : V) (hv : v ≠ v₀) :
     ∃ q : V × ι × Bool, depth a v₀ hG htrans q.1 < depth a v₀ hG htrans v ∧ act a (q.2.1, q.2.2) • q.1 = v := by
@@ -6411,19 +6150,6 @@ theorem coe_wordWalk_of_closed (v : V) (l : List (ι × Bool)) (h : wprod a l �
     (T.wordWalk v l : G) = (T.t v)⁻¹ * wprod a l * T.t v := by
   rw [coe_wordWalk, h]
 
-theorem char_wordWalk_cons {R : Type*} [AddCommGroup R] (ψ : Additive (MulAction.stabilizer G v₀) →+ R)
-    (v : V) (p : ι × Bool) (l : List (ι × Bool)) :
-    ψ (Additive.ofMul (T.wordWalk v (p :: l))) = ψ (Additive.ofMul (T.sx (wprod a l • v) p)) + ψ (Additive.ofMul (T.wordWalk v l)) := by
-  rw [wordWalk_cons, ofMul_mul, map_add]
-
-theorem char_sx {R : Type*} [AddCommGroup R] (ψ : Additive (MulAction.stabilizer G v₀) →+ R) (w : V) (p : ι × Bool) :
-    ψ (Additive.ofMul (T.sx w p)) =
-      if p.2 then ψ (Additive.ofMul (T.x w p.1)) else -ψ (Additive.ofMul (T.x ((a p.1)⁻¹ • w) p.1)) := by
-  obtain ⟨i, d⟩ := p
-  cases d
-  · rw [sx_false, ofMul_inv, map_neg]; simp
-  · rw [sx_true]; simp
-
 end TreeTransversal
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal"
 
@@ -6465,11 +6191,6 @@ variable {K' K}
 
 def towerLift (hle : K' ≤ K) (q : ACusp g K) (o : InnerOrbit g K' K hle q) : G :=
   (q.out.out : G) * ((o.out.out : K) : G)
-
-theorem towerLift_mk_K (hle : K' ≤ K) (q : ACusp g K) (o : InnerOrbit g K' K hle q) :
-    QuotientGroup.mk (s := K) (towerLift g hle q o) = q.out := by
-  rw [towerLift, ← QuotientGroup.out_eq' q.out, QuotientGroup.eq]
-  simp [(o.out.out : K).2]
 
 def towerFn (hle : K' ≤ K) (p : Σ q : ACusp g K, InnerOrbit g K' K hle q) : ACusp g K' :=
   Quotient.mk _ (QuotientGroup.mk (s := K') (towerLift g hle p.1 p.2))
@@ -6808,24 +6529,6 @@ p2m_open "ModularCurve.Period ModularCurve"
 
 variable {Γ : Subgroup SL(2, ℤ)}
 
-theorem IsParabolicHom.apply_T_zpow_eq_zero {A : Type*} [AddCommGroup A] {φ : Additive Γ →+ A}
-    (hφ : IsParabolicHom Γ φ) (n : ℤ) (hT : ModularGroup.T ^ n ∈ Γ) :
-    φ (Additive.ofMul ⟨ModularGroup.T ^ n, hT⟩) = 0 := by
-  refine hφ _ ?_
-  have : ((ModularGroup.T ^ n : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = !![1, n; 0, 1] :=
-    ModularGroup.coe_T_zpow n
-  rw [this, Matrix.trace_fin_two_of]
-  norm_num
-
-theorem IsParabolicHom.apply_neg_one_eq_zero {A : Type*} [AddCommGroup A] {φ : Additive Γ →+ A}
-    (hφ : IsParabolicHom Γ φ) (h : (-1 : SL(2, ℤ)) ∈ Γ) :
-    φ (Additive.ofMul ⟨-1, h⟩) = 0 := by
-  refine hφ _ ?_
-  have : ((-1 : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) = -1 := by
-    simp [Matrix.SpecialLinearGroup.coe_neg]
-  rw [this]
-  simp
-
 end ModularCurve.Period
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier"
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier"
@@ -6840,37 +6543,12 @@ section Gamma0Hecke
 
 variable (M : ℕ) (ℓ : ℕ) (A : Type*) [AddCommGroup A]
 
-noncomputable def heckeT0L (R : Type*) [Semiring R] [Module R A] [NeZero ℓ] :
-    (Additive ↥(Gamma0 M) →+ A) →ₗ[R] (Additive ↥(Gamma0 M) →+ A) where
-  toFun := heckeT0 M ℓ A
-  map_add' := (heckeT0 M ℓ A).map_add
-  map_smul' r φ := by
-    ext g
-    simp only [heckeT0_apply, MonoidHom.toAdditiveLeft_apply_apply, AddMonoidHom.smul_apply,
-      MonoidHom.transfer_def _ default, Subgroup.leftTransversals.diff, toAdd_prod,
-      MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd,
-      Finset.smul_sum, RingHom.id_apply]
-
 end Gamma0Hecke
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier"
 
 section ParRestrict
 
 p2m_open "ModularCurve.Period P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Period"
-
-theorem trace_conjLowerMat (d : ℕ) (A : SL(2, ℤ)) (h : (d : ℤ) ∣ A 1 0) :
-    ((conjLowerMat d A h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace
-      = ((A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace := by
-  rw [Matrix.trace_fin_two, Matrix.trace_fin_two]
-  show (conjLowerMat d A h) 0 0 + (conjLowerMat d A h) 1 1 = A 0 0 + A 1 1
-  simp [conjLowerMat]
-
-theorem trace_conjUpperMat (ℓ : ℕ) (A : SL(2, ℤ)) (h : (ℓ : ℤ) ∣ A 0 1) :
-    ((conjUpperMat ℓ A h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace
-      = ((A : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace := by
-  rw [Matrix.trace_fin_two, Matrix.trace_fin_two]
-  show (conjUpperMat ℓ A h) 0 0 + (conjUpperMat ℓ A h) 1 1 = A 0 0 + A 1 1
-  simp [conjUpperMat]
 
 theorem sq_sub_one_eq_zero_of_trace_eq_two (M : Matrix (Fin 2) (Fin 2) ℤ)
     (hdet : M.det = 1) (htr : M.trace = 2) : (M - 1) ^ 2 = 0 := by
@@ -6939,111 +6617,6 @@ theorem sq_trace_pow_eq_four (A : SL(2, ℤ))
       rw [hm]; norm_num
 
 variable (R : Type*) [CommRing R] (M M' d : ℕ)
-
-theorem trace_conj_SL (b c : SL(2, ℤ)) :
-    ((b⁻¹ * c * b : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace
-      = ((c : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace := by
-  rw [coe_mul, coe_mul, Matrix.trace_mul_comm, ← mul_assoc, ← coe_mul, mul_inv_cancel,
-    coe_one, one_mul]
-
-theorem sq_trace_conj_pow (b γA : ↥(Gamma0 M)) (p : ℕ)
-    (hγ : ((γA : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4) :
-    (((b⁻¹ * γA ^ p * b : ↥(Gamma0 M)) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4 := by
-  have hcoe : ((b⁻¹ * γA ^ p * b : ↥(Gamma0 M)) : SL(2, ℤ))
-      = ((b : SL(2, ℤ)))⁻¹ * ((γA : SL(2, ℤ))) ^ p * (b : SL(2, ℤ)) := by
-    norm_cast
-  rw [hcoe, trace_conj_SL]
-  exact sq_trace_pow_eq_four γA hγ p
-
-theorem conjL0_parabolic_vanish (ℓ : ℕ) [NeZero ℓ]
-    (φ : Additive ↥(Gamma0 M) →+ R) (hφ : φ ∈ parabolicHoms R (Gamma0 M) R)
-    (x : ↥(Gamma0HUpper M ℓ))
-    (hx : (((x : ↥(Gamma0 M)) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4) :
-    φ (Additive.ofMul (conjL0 M ℓ x)) = 0 := by
-  refine hφ _ ?_
-  show ((conjUpperMat ℓ ((x : ↥(Gamma0 M)) : SL(2, ℤ)) (dvd_of_mem_Gamma0HUpper M ℓ x)
-      : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4
-  rw [trace_conjUpperMat]
-  exact hx
-
-theorem pushChar0_parabolic_vanish [NeZero M'] [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M)
-    (ψ : Additive ↥(Gamma0 M') →+ R) (hψ : ψ ∈ parabolicHoms R (Gamma0 M') R)
-    (e : ↥((iotaDeg0 M M' d hMM' hdd).range))
-    (he : (((e : ↥(Gamma0 M)) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4) :
-    pushChar0 M M' d R hMM' hdd ψ (Additive.ofMul e) = 0 := by
-  show ψ (Additive.ofMul (((iotaDeg0 M M' d hMM' hdd).ofInjective
-      (iotaDeg0_injective M M' d hMM' hdd)).symm e)) = 0
-  refine hψ _ ?_
-  have happ : iotaDeg0 M M' d hMM' hdd (((iotaDeg0 M M' d hMM' hdd).ofInjective
-      (iotaDeg0_injective M M' d hMM' hdd)).symm e) = (e : ↥(Gamma0 M)) := by
-    have h := MulEquiv.apply_symm_apply ((iotaDeg0 M M' d hMM' hdd).ofInjective
-      (iotaDeg0_injective M M' d hMM' hdd)) e
-    exact congrArg Subtype.val h
-  rw [← trace_conjLowerMat d ((((iotaDeg0 M M' d hMM' hdd).ofInjective
-      (iotaDeg0_injective M M' d hMM' hdd)).symm e : ↥(Gamma0 M')) : SL(2, ℤ))
-      (dvd_entry0 M M' d hMM' hdd _)]
-  show (((iotaDeg0 M M' d hMM' hdd (((iotaDeg0 M M' d hMM' hdd).ofInjective
-      (iotaDeg0_injective M M' d hMM' hdd)).symm e) : ↥(Gamma0 M)) : SL(2, ℤ))
-      : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4
-  rw [happ]
-  exact he
-
-theorem iDeg0_mem_parabolicHoms [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M)
-    (φ : Additive ↥(Gamma0 M) →+ R) (hφ : φ ∈ parabolicHoms R (Gamma0 M) R) :
-    iDeg0 M M' d R R hMM' hdd φ ∈ parabolicHoms R (Gamma0 M') R := by
-  intro γ' hγ'
-  show φ (Additive.ofMul (iotaDeg0 M M' d hMM' hdd γ')) = 0
-  refine hφ (iotaDeg0 M M' d hMM' hdd γ') ?_
-  show ((conjLowerMat d (γ' : SL(2, ℤ)) (dvd_entry0 M M' d hMM' hdd γ') : SL(2, ℤ))
-      : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4
-  rw [trace_conjLowerMat]
-  exact hγ'
-
-theorem jDeg0_mem_parabolicHoms [NeZero M'] [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M)
-    (ψ : Additive ↥(Gamma0 M') →+ R) (hψ : ψ ∈ parabolicHoms R (Gamma0 M') R) :
-    jDeg0 M M' d R R hMM' hdd ψ ∈ parabolicHoms R (Gamma0 M) R := by
-  classical
-  intro γ hγ
-  haveI : Fintype (Quotient (MulAction.orbitRel (↥(Subgroup.zpowers γ))
-      (↥(Gamma0 M) ⧸ (iotaDeg0 M M' d hMM' hdd).range))) := Fintype.ofFinite _
-  show Multiplicative.toAdd
-      (MonoidHom.transfer
-        (AddMonoidHom.toMultiplicativeRight (pushChar0 M M' d R hMM' hdd ψ))
-        (Additive.toMul (Additive.ofMul γ))) = 0
-  rw [toMul_ofMul, MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot, toAdd_prod]
-  refine Finset.sum_eq_zero fun q _ => ?_
-  simp only [AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd]
-  exact pushChar0_parabolic_vanish R M M' d hMM' hdd ψ hψ _
-    (sq_trace_conj_pow M q.out.out γ _ hγ)
-
-theorem heckeT0_mem_parabolicHoms (ℓ : ℕ) [NeZero ℓ]
-    (φ : Additive ↥(Gamma0 M) →+ R) (hφ : φ ∈ parabolicHoms R (Gamma0 M) R) :
-    heckeT0 M ℓ R φ ∈ parabolicHoms R (Gamma0 M) R := by
-  classical
-  intro γ hγ
-  haveI : Fintype (Quotient (MulAction.orbitRel (↥(Subgroup.zpowers γ))
-      (↥(Gamma0 M) ⧸ Gamma0HUpper M ℓ))) := Fintype.ofFinite _
-  show Multiplicative.toAdd
-      (MonoidHom.transfer ((AddMonoidHom.toMultiplicativeRight φ).comp (conjL0 M ℓ))
-        (Additive.toMul (Additive.ofMul γ))) = 0
-  rw [toMul_ofMul, MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot, toAdd_prod]
-  refine Finset.sum_eq_zero fun q _ => ?_
-  simp only [MonoidHom.comp_apply, AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd]
-  exact conjL0_parabolic_vanish R M ℓ φ hφ _ (sq_trace_conj_pow M q.out.out γ _ hγ)
-
-def iPar [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M) :
-    ↥(parabolicHoms R (Gamma0 M) R) →ₗ[R] ↥(parabolicHoms R (Gamma0 M') R) :=
-  (iDeg0 M M' d R R hMM' hdd).restrict
-    (fun φ hφ => iDeg0_mem_parabolicHoms R M M' d hMM' hdd φ hφ)
-
-noncomputable def jPar [NeZero M'] [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M) :
-    ↥(parabolicHoms R (Gamma0 M') R) →ₗ[R] ↥(parabolicHoms R (Gamma0 M) R) :=
-  (jDeg0 M M' d R R hMM' hdd).restrict
-    (fun ψ hψ => jDeg0_mem_parabolicHoms R M M' d hMM' hdd ψ hψ)
-
-noncomputable def TPar (ℓ : ℕ) [NeZero ℓ] :
-    ↥(parabolicHoms R (Gamma0 M) R) →ₗ[R] ↥(parabolicHoms R (Gamma0 M) R) :=
-  (heckeT0L M ℓ R R).restrict (fun φ hφ => heckeT0_mem_parabolicHoms R M ℓ φ hφ)
 
 end ParRestrict
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier"
@@ -7543,11 +7116,6 @@ noncomputable def cores {Φ' Φ : Subgroup G} (h : Φ' ≤ Φ) [Φ'.FiniteIndex]
     (MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight
       (x.comp (MonoidHom.toAdditive (Subgroup.subgroupOfEquivOfLe h).toMonoidHom))))
 
-theorem subgroupOf_subgroupOf_eq_comap (hHG : H ≤ G') :
-    (K.subgroupOf G').subgroupOf (H.subgroupOf G')
-      = (K.subgroupOf H).comap (Subgroup.subgroupOfEquivOfLe hHG).toMonoidHom := by
-  ext x; rfl
-
 scoped instance finiteIndex_comap_equiv (hHG : H ≤ G') (L : Subgroup ↥H) [hL : L.FiniteIndex] :
     (L.comap (Subgroup.subgroupOfEquivOfLe hHG).toMonoidHom).FiniteIndex :=
   ⟨by rw [L.index_comap_of_surjective (Subgroup.subgroupOfEquivOfLe hHG).surjective]; exact hL.1⟩
@@ -7558,14 +7126,6 @@ theorem transfer_congr_subgroupOf (hHG : H ≤ G') (L : Subgroup ↥H) [L.Finite
       = MonoidHom.transfer
           (χ.comp ((Subgroup.subgroupOfEquivOfLe hHG).toMonoidHom.subgroupComap L)) h :=
   transfer_congr (Subgroup.subgroupOfEquivOfLe hHG) L χ h
-
-theorem equiv_comp_coe (hKH : K ≤ H) (hHG : H ≤ G')
-    (w : ↥((K.subgroupOf G').subgroupOf (H.subgroupOf G'))) :
-    ((Subgroup.subgroupOfEquivOfLe (hKH.trans hHG))
-      ((Subgroup.subgroupOfEquivOfLe (Subgroup.subgroupOf_mono G' hKH)) w) : G)
-    = ((Subgroup.subgroupOfEquivOfLe hKH)
-        (((Subgroup.subgroupOfEquivOfLe hHG).toMonoidHom.subgroupComap (K.subgroupOf H))
-          (MulEquiv.subgroupCongr (subgroupOf_subgroupOf_eq_comap hHG) w)) : G) := rfl
 
 theorem cores_cores (hKH : K ≤ H) (hHG : H ≤ G') [K.FiniteIndex] [H.FiniteIndex]
     (x : Additive K →+ R) :
@@ -7624,10 +7184,6 @@ variable {Φ : Type*} [Group Φ] {R : Type*} [CommRing R]
 
 variable [IsFreeGroup Φ]
 
-theorem hPrim_mul_of_omega_eq_zero (φ ψ : Additive Φ →+ R) (g g' : Φ) (h0 : omega φ ψ g g' = 0) :
-    hPrim φ ψ (g * g') = hPrim φ ψ g + hPrim φ ψ g' := by
-  rw [hPrim_mul, h0, sub_zero]
-
 theorem hPrim_inv (φ ψ : Additive Φ →+ R) (g : Φ) : hPrim φ ψ g⁻¹ = - hPrim φ ψ g := by
   have h := hPrim_mul φ ψ g g⁻¹
   rw [mul_inv_cancel, hPrim_one, omega_self_inv, sub_zero] at h
@@ -7675,9 +7231,6 @@ theorem hPrim_of (φ ψ : Additive Φ →+ R) (a : IsFreeGroup.Generators Φ) : 
   show (sect φ ψ (IsFreeGroup.of a)).1 = 0
   simp [sect]
 
-theorem hPrim_of_inv (φ ψ : Additive Φ →+ R) (a : IsFreeGroup.Generators Φ) : hPrim φ ψ (IsFreeGroup.of a)⁻¹ = 0 := by
-  rw [hPrim_inv, hPrim_of, neg_zero]
-
 omit [IsFreeGroup Φ] in
 theorem omega_one_right' (φ ψ : Additive Φ →+ R) (g : Φ) : omega φ ψ g 1 = 0 := by
   simp [omega]
@@ -7698,15 +7251,6 @@ theorem omega_list_prod (φ ψ : Additive Φ →+ R) (g : Φ) (L : List Φ) :
   induction L with
   | nil => rw [List.prod_nil, omega_one_right', List.map_nil, List.sum_nil]
   | cons a L ih => rw [List.prod_cons, omega_mul_right', ih, List.map_cons, List.sum_cons]
-
-theorem hPrim_list_prod (φ ψ : Additive Φ →+ R) (L : List Φ) (hL : ∀ g ∈ L, hPrim φ ψ g = 0) :
-    hPrim φ ψ L.prod = - pairSum φ ψ L := by
-  induction L with
-  | nil => rw [List.prod_nil, hPrim_one, pairSum, neg_zero]
-  | cons g L ih =>
-    rw [List.prod_cons, hPrim_mul, hL g (by simp), ih (fun g' hg' => hL g' (by simp [hg'])), omega_list_prod,
-      pairSum]
-    ring
 
 theorem hPrim_list_prod' (φ ψ : Additive Φ →+ R) (L : List Φ) :
     hPrim φ ψ L.prod = (L.map (hPrim φ ψ)).sum - pairSum φ ψ L := by
@@ -7873,55 +7417,7 @@ omit [Fintype (G ⧸ K)] in
 @[scoped simp] theorem coe_gam (q : G ⧸ K) (g : G) :
     ((gam K sec hsec q g : K) : G) = (sec q)⁻¹ * g * sec (g⁻¹ • q) := rfl
 
-omit [Fintype (G ⧸ K)] in
-
-theorem gam_mul (q : G ⧸ K) (g g' : G) :
-    gam K sec hsec q (g * g') = gam K sec hsec q g * gam K sec hsec (g⁻¹ • q) g' := by
-  apply Subtype.ext
-  simp only [coe_gam, Subgroup.coe_mul, mul_inv_rev, mul_smul]
-  group
-
 def coresFun (x : Additive K →+ R) (g : G) : R := ∑ q : G ⧸ K, x (Additive.ofMul (gam K sec hsec q g))
-
-def HFun (h' : K → R) (x : Additive K →+ R) (y : Additive G →+ R) (g : G) : R :=
-  ∑ q : G ⧸ K, (h' (gam K sec hsec q g) +
-    x (Additive.ofMul (gam K sec hsec q g)) * (y (Additive.ofMul (sec (g⁻¹ • q))) + y (Additive.ofMul (sec q))))
-
-theorem HFun_mul (h' : K → R) (x : Additive K →+ R) (y : Additive G →+ R)
-    (hh' : ∀ k k' : K, h' (k * k') = h' k + h' k' -
-      (x (Additive.ofMul k) * y (Additive.ofMul (k' : G)) - y (Additive.ofMul (k : G)) * x (Additive.ofMul k')))
-    (g g' : G) :
-    HFun K sec hsec h' x y (g * g') = HFun K sec hsec h' x y g + HFun K sec hsec h' x y g' -
-      (coresFun K sec hsec x g * y (Additive.ofMul g') - y (Additive.ofMul g) * coresFun K sec hsec x g') := by
-
-  have hb : Function.Bijective (fun q : G ⧸ K => g⁻¹ • q) := MulAction.bijective g⁻¹
-  have e1 : HFun K sec hsec h' x y g' = ∑ q : G ⧸ K, (h' (gam K sec hsec (g⁻¹ • q) g') +
-      x (Additive.ofMul (gam K sec hsec (g⁻¹ • q) g')) *
-        (y (Additive.ofMul (sec (g'⁻¹ • g⁻¹ • q))) + y (Additive.ofMul (sec (g⁻¹ • q))))) := by
-    rw [HFun]
-    exact (hb.sum_comp (fun q => h' (gam K sec hsec q g') +
-      x (Additive.ofMul (gam K sec hsec q g')) *
-        (y (Additive.ofMul (sec (g'⁻¹ • q))) + y (Additive.ofMul (sec q))))).symm
-  have e2 : coresFun K sec hsec x g' = ∑ q : G ⧸ K, x (Additive.ofMul (gam K sec hsec (g⁻¹ • q) g')) := by
-    rw [coresFun]
-    exact (hb.sum_comp (fun q => x (Additive.ofMul (gam K sec hsec q g')))).symm
-  rw [e1, e2]
-  simp only [HFun, coresFun]
-  rw [Finset.sum_mul, Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib,
-    ← Finset.sum_sub_distrib]
-  refine Finset.sum_congr rfl (fun q _ => ?_)
-
-  rw [gam_mul, hh', ofMul_mul, map_add, mul_inv_rev, mul_smul]
-
-  have y1 : y (Additive.ofMul ((gam K sec hsec q g : K) : G)) =
-      - y (Additive.ofMul (sec q)) + y (Additive.ofMul g) + y (Additive.ofMul (sec (g⁻¹ • q))) := by
-    simp only [coe_gam, ofMul_mul, ofMul_inv, map_add, map_neg]
-  have y2 : y (Additive.ofMul ((gam K sec hsec (g⁻¹ • q) g' : K) : G)) =
-      - y (Additive.ofMul (sec (g⁻¹ • q))) + y (Additive.ofMul g') +
-        y (Additive.ofMul (sec (g'⁻¹ • g⁻¹ • q))) := by
-    simp only [coe_gam, ofMul_mul, ofMul_inv, map_add, map_neg]
-  rw [y1, y2]
-  ring
 
 theorem coresFun_eq [K.FiniteIndex] (x : Additive K →+ R) (g : G) :
     coresFun K sec hsec x g =
@@ -7956,136 +7452,6 @@ def kSec (sec' : G ⧸ K → G) (hsec' : ∀ q : G ⧸ K, (sec' q : G ⧸ K) = q
 omit [Fintype (G ⧸ K)] in
 @[scoped simp] theorem coe_kSec (sec' : G ⧸ K → G) (hsec' : ∀ q : G ⧸ K, (sec' q : G ⧸ K) = q) (q : G ⧸ K) :
     ((kSec K sec hsec sec' hsec' q : K) : G) = (sec q)⁻¹ * sec' q := rfl
-
-omit [Fintype (G ⧸ K)] in
-theorem gam_secChange (sec' : G ⧸ K → G) (hsec' : ∀ q : G ⧸ K, (sec' q : G ⧸ K) = q) (q : G ⧸ K)
-    (g : G) :
-    gam K sec' hsec' q g =
-      (kSec K sec hsec sec' hsec' q)⁻¹ * gam K sec hsec q g * kSec K sec hsec sec' hsec' (g⁻¹ • q) := by
-  apply Subtype.ext
-  simp only [coe_gam, Subgroup.coe_mul, Subgroup.coe_inv, coe_kSec, mul_inv_rev, inv_inv]
-  group
-
-theorem HFun_secChange (sec' : G ⧸ K → G) (hsec' : ∀ q : G ⧸ K, (sec' q : G ⧸ K) = q)
-    (h' : K → R) (x : Additive K →+ R) (y : Additive G →+ R)
-    (hh' : ∀ k k' : K, h' (k * k') = h' k + h' k' -
-      (x (Additive.ofMul k) * y (Additive.ofMul (k' : G)) - y (Additive.ofMul (k : G)) * x (Additive.ofMul k')))
-    (g : G) :
-    HFun K sec' hsec' h' x y g = HFun K sec hsec h' x y g +
-      2 * y (Additive.ofMul g) * ∑ q : G ⧸ K, x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) := by
-  have hb : Function.Bijective (fun q : G ⧸ K => g⁻¹ • q) := MulAction.bijective g⁻¹
-
-  have h1 : h' 1 = 0 := by
-    have h := hh' 1 1
-    simp only [mul_one, ofMul_one, map_zero, OneMemClass.coe_one, mul_zero, sub_zero, sub_self] at h
-    linear_combination -h
-  have hinv : ∀ k : K, h' k⁻¹ = - h' k := by
-    intro k
-    have h := hh' k k⁻¹
-    simp only [mul_inv_cancel, h1, ofMul_inv, map_neg, Subgroup.coe_inv, mul_neg,
-      sub_neg_eq_add] at h
-    linear_combination -h
-
-  set D : G ⧸ K → R := fun q => x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) *
-      y (Additive.ofMul ((kSec K sec hsec sec' hsec' q : K) : G)) +
-      2 * y (Additive.ofMul (sec q)) * x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) +
-      h' (kSec K sec hsec sec' hsec' q) with hD
-  have hDsum : ∑ q : G ⧸ K, D (g⁻¹ • q) = ∑ q : G ⧸ K, D q := hb.sum_comp D
-  have hκsum : ∑ q : G ⧸ K, y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' (g⁻¹ • q))) =
-      ∑ q : G ⧸ K, y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) :=
-    hb.sum_comp (fun q => y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' q)))
-
-  have hpt : ∀ q : G ⧸ K,
-      (h' (gam K sec' hsec' q g) + x (Additive.ofMul (gam K sec' hsec' q g)) *
-          (y (Additive.ofMul (sec' (g⁻¹ • q))) + y (Additive.ofMul (sec' q)))) =
-      (h' (gam K sec hsec q g) + x (Additive.ofMul (gam K sec hsec q g)) *
-          (y (Additive.ofMul (sec (g⁻¹ • q))) + y (Additive.ofMul (sec q)))) +
-        (y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) +
-          y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' (g⁻¹ • q))) +
-          (D (g⁻¹ • q) - D q)) := by
-    intro q
-    have hs' : ∀ q, y (Additive.ofMul (sec' q)) =
-        y (Additive.ofMul (sec q)) + y (Additive.ofMul ((kSec K sec hsec sec' hsec' q : K) : G)) := by
-      intro q
-      rw [← map_add, ← ofMul_mul, coe_kSec, mul_inv_cancel_left]
-    have hyγ : y (Additive.ofMul ((gam K sec hsec q g : K) : G)) =
-        - y (Additive.ofMul (sec q)) + y (Additive.ofMul g) + y (Additive.ofMul (sec (g⁻¹ • q))) := by
-      simp only [coe_gam, ofMul_mul, ofMul_inv, map_add, map_neg]
-    rw [gam_secChange K sec hsec sec' hsec' q g, hh', hh', hinv, hs' q, hs' (g⁻¹ • q)]
-    simp only [ofMul_mul, ofMul_inv, map_add, map_neg, Subgroup.coe_mul, Subgroup.coe_inv, hyγ, hD]
-    ring
-  calc HFun K sec' hsec' h' x y g
-      = ∑ q : G ⧸ K, ((h' (gam K sec hsec q g) + x (Additive.ofMul (gam K sec hsec q g)) *
-          (y (Additive.ofMul (sec (g⁻¹ • q))) + y (Additive.ofMul (sec q)))) +
-        (y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) +
-          y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' (g⁻¹ • q))) +
-          (D (g⁻¹ • q) - D q))) := by
-        rw [HFun]
-        exact Finset.sum_congr rfl (fun q _ => hpt q)
-    _ = HFun K sec hsec h' x y g +
-        (∑ q : G ⧸ K, y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) +
-          ∑ q : G ⧸ K, y (Additive.ofMul g) * x (Additive.ofMul (kSec K sec hsec sec' hsec' (g⁻¹ • q))) +
-          (∑ q : G ⧸ K, D (g⁻¹ • q) - ∑ q : G ⧸ K, D q)) := by
-        rw [HFun]
-        simp only [Finset.sum_add_distrib, Finset.sum_sub_distrib]
-    _ = HFun K sec hsec h' x y g +
-        2 * y (Additive.ofMul g) * ∑ q : G ⧸ K, x (Additive.ofMul (kSec K sec hsec sec' hsec' q)) := by
-        rw [hDsum, hκsum, sub_self, add_zero, ← two_mul, Finset.mul_sum, Finset.mul_sum]
-        simp only [mul_assoc]
-
-theorem HFun_transferFunction_eq [K.FiniteIndex] (u : G)
-    [Fintype (Quotient (orbitRel (Subgroup.zpowers u) (G ⧸ K)))]
-    (h' : K → R) (x : Additive K →+ R) (y : Additive G →+ R)
-    (hh' : ∀ k k' : K, h' (k * k') = h' k + h' k' -
-      (x (Additive.ofMul k) * y (Additive.ofMul (k' : G)) - y (Additive.ofMul (k : G)) * x (Additive.ofMul k')))
-    (hxv : ∀ o : Quotient (orbitRel (Subgroup.zpowers u) (G ⧸ K)),
-      x (Additive.ofMul (⟨o.out.out⁻¹ * u ^ Function.minimalPeriod (u • ·) o.out * o.out.out,
-        QuotientGroup.out_conj_pow_minimalPeriod_mem K u o.out⟩ : K)) = 0) :
-    HFun K (Subgroup.transferFunction K u) (Subgroup.coe_transferFunction u) h' x y u =
-      ∑ o : Quotient (orbitRel (Subgroup.zpowers u) (G ⧸ K)),
-        h' ⟨o.out.out⁻¹ * u ^ Function.minimalPeriod (u • ·) o.out * o.out.out,
-          QuotientGroup.out_conj_pow_minimalPeriod_mem K u o.out⟩ := by
-  classical
-  have h1 : h' 1 = 0 := by
-    have h := hh' 1 1
-    simp only [mul_one, ofMul_one, map_zero, OneMemClass.coe_one, mul_zero, sub_zero, sub_self] at h
-    linear_combination -h
-
-  have hval : ∀ (o : Quotient (orbitRel (Subgroup.zpowers u) (G ⧸ K)))
-      (k : ZMod (Function.minimalPeriod (u • ·) o.out)),
-      u * Subgroup.transferFunction K u (u⁻¹ • ((u ^ (ZMod.cast k : ℤ)) • o.out)) =
-        if k = 0 then u ^ Function.minimalPeriod (u • ·) o.out * o.out.out
-        else u ^ (ZMod.cast k : ℤ) * o.out.out := by
-    intro o k
-    have h := Subgroup.transferTransversal_apply'' u o k
-    rw [Subgroup.smul_apply_eq_smul_apply_inv_smul, Subgroup.transferTransversal_apply, smul_eq_mul] at h
-    exact h
-  have hsecval : ∀ (o : Quotient (orbitRel (Subgroup.zpowers u) (G ⧸ K)))
-      (k : ZMod (Function.minimalPeriod (u • ·) o.out)),
-      Subgroup.transferFunction K u ((u ^ (ZMod.cast k : ℤ)) • o.out) = u ^ (ZMod.cast k : ℤ) * o.out.out := by
-    intro o k
-    rw [← Subgroup.transferTransversal_apply, Subgroup.transferTransversal_apply']
-  rw [HFun]
-  rw [← (Subgroup.quotientEquivSigmaZMod K u).symm.sum_comp, ← Finset.univ_sigma_univ, Finset.sum_sigma]
-  refine Fintype.sum_congr _ _ (fun o => ?_)
-  rw [Fintype.sum_eq_single (0 : ZMod (Function.minimalPeriod (u • ·) o.out))]
-  ·
-    have hγ : gam K (Subgroup.transferFunction K u) (Subgroup.coe_transferFunction u)
-        ((Subgroup.quotientEquivSigmaZMod K u).symm ⟨o, 0⟩) u =
-        ⟨o.out.out⁻¹ * u ^ Function.minimalPeriod (u • ·) o.out * o.out.out,
-          QuotientGroup.out_conj_pow_minimalPeriod_mem K u o.out⟩ := by
-      apply Subtype.ext
-      simp only [coe_gam, Subgroup.quotientEquivSigmaZMod_symm_apply]
-      rw [mul_assoc, hval o 0, if_pos rfl, hsecval o 0]
-      simp only [ZMod.cast_zero, zpow_zero, one_mul, mul_assoc]
-    rw [hγ, hxv o, zero_mul, add_zero]
-  · intro k hk
-    have hγ : gam K (Subgroup.transferFunction K u) (Subgroup.coe_transferFunction u)
-        ((Subgroup.quotientEquivSigmaZMod K u).symm ⟨o, k⟩) u = 1 := by
-      apply Subtype.ext
-      simp only [coe_gam, Subgroup.quotientEquivSigmaZMod_symm_apply, OneMemClass.coe_one]
-      rw [mul_assoc, hval o k, if_neg hk, hsecval o k, inv_mul_cancel]
-    rw [hγ, h1, ofMul_one, map_zero, zero_mul, add_zero]
 
 theorem coresFun_subtype (χ : Additive G →+ R) (g : G) :
     coresFun K sec hsec (χ.comp (MonoidHom.toAdditive K.subtype)) g =
@@ -8204,16 +7570,6 @@ theorem cuspSum_primitive_congr (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] [Inv
     ring)
   rwa [cuspSum_sub, sub_eq_zero] at h
 
-theorem pairF_instIndep (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] (inst₁ inst₂ : IsFreeGroup Φ) [Invertible (2 : R)] [Invertible (6 : R)] (φ ψ : Additive Φ →+ R) :
-    @pairF Φ _ R _ inst₁ _ φ ψ = @pairF Φ _ R _ inst₂ _ φ ψ := by
-  unfold pairF
-  rw [cuspSum_primitive_congr Φ (@hPrim Φ _ R _ inst₁ φ ψ) (@hPrim Φ _ R _ inst₂ φ ψ) (omega φ ψ)
-    (@hPrim_mul Φ _ R _ inst₁ φ ψ) (@hPrim_mul Φ _ R _ inst₂ φ ψ)]
-
-theorem omega_self {Φ : Type*} [Group Φ] (φ : Additive Φ →+ R) (g g' : Φ) : omega φ φ g g' = 0 := by
-  simp only [omega]
-  ring
-
 theorem pairF_add_left (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] [IsFreeGroup Φ] [Invertible (2 : R)]
     [Invertible (6 : R)] (φ₁ φ₂ ψ : Additive Φ →+ R) :
     pairF Φ (φ₁ + φ₂) ψ = pairF Φ φ₁ ψ + pairF Φ φ₂ ψ := by
@@ -8247,13 +7603,6 @@ theorem pairF_swap (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] [IsFreeGroup Φ] 
     simp [cuspSum, Finset.sum_neg_distrib]
   rw [pairF, pairF, h, hneg]
   ring
-
-theorem pairF_self (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] [IsFreeGroup Φ] [Invertible (2 : R)]
-    [Invertible (6 : R)] (φ : Additive Φ →+ R) : pairF Φ φ φ = 0 := by
-  have h := cuspSum_eq_zero_of_map_mul Φ (hPrim φ φ) (by
-    intro g g'
-    rw [hPrim_mul, omega_self, sub_zero])
-  rw [pairF, h, mul_zero]
 
 noncomputable def cores {Φ' Φ : Subgroup SL(2, ℤ)} (h : Φ' ≤ Φ) [Φ'.FiniteIndex]
     (x : Additive Φ' →+ R) : Additive Φ →+ R :=
@@ -8313,94 +7662,6 @@ theorem isParabolicElt_cuspGen (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] (q : 
   unfold IsParabolicElt
   rw [h]
   norm_num
-
-theorem pairF_cores_left {Φ' Φ : Subgroup SL(2, ℤ)} (h : Φ' ≤ Φ) [Φ.FiniteIndex] [Φ'.FiniteIndex]
-    [IsFreeGroup Φ] [IsFreeGroup Φ'] [Invertible (2 : R)]
-    [Invertible (6 : R)] (x : Additive Φ' →+ R) (y : Additive Φ →+ R)
-    (hx : IsPar Φ' x) (hy : IsPar Φ y) :
-    pairF Φ (cores h x) y = pairF Φ' x (res h y) := by
-  classical
-
-  set K : Subgroup Φ := Φ'.subgroupOf Φ with hK
-  haveI : Fintype (Φ ⧸ K) := Fintype.ofFinite _
-  haveI hFq : ∀ u : Φ, Fintype (Quotient (orbitRel (Subgroup.zpowers u) (Φ ⧸ K))) :=
-    fun u => Fintype.ofFinite _
-  let e : K ≃* Φ' := Subgroup.subgroupOfEquivOfLe h
-  let f : Φ' → R := hPrim x (res h y)
-  let h' : K → R := fun k => f (e k)
-  let xK : Additive K →+ R := x.comp (MonoidHom.toAdditive e.toMonoidHom)
-
-  have hh' : ∀ k k' : K, h' (k * k') = h' k + h' k' -
-      (xK (Additive.ofMul k) * y (Additive.ofMul ((k' : Φ))) - y (Additive.ofMul (k : Φ)) * xK (Additive.ofMul k')) := by
-    intro k k'
-    show f (e (k * k')) = f (e k) + f (e k') - _
-    rw [map_mul]
-    show hPrim x (res h y) (e k * e k') = _
-    rw [hPrim_mul]
-    rfl
-
-  have hf_conj : ∀ (c v : Φ'), IsParabolicElt v → f (c * v * c⁻¹) = f v := by
-    intro c v hv
-    exact hPrim_conj_of_apply_eq_zero x (res h y) v (hx v hv) (hy (Subgroup.inclusion h v) hv) c
-
-  have hcor : ∀ g : Φ, coresFun K Quotient.out (fun q => QuotientGroup.out_eq' q) xK g =
-      (cores h x) (Additive.ofMul g) := by
-    intro g
-    rw [coresFun_eq]
-    rfl
-  have stepA : cuspSum Φ (hPrim (cores h x) y) =
-      cuspSum Φ (HFun K Quotient.out (fun q => QuotientGroup.out_eq' q) h' xK y) := by
-    refine cuspSum_primitive_congr Φ _ _ (omega (cores h x) y) (hPrim_mul _ _) ?_
-    intro g g'
-    rw [HFun_mul K Quotient.out (fun q => QuotientGroup.out_eq' q) h' xK y hh' g g', hcor, hcor]
-    rfl
-
-  have stepB : ∀ q : Cusp Φ,
-      HFun K Quotient.out (fun q => QuotientGroup.out_eq' q) h' xK y (cuspGen Φ q) =
-        ∑ o : Quotient (orbitRel (Subgroup.zpowers (cuspGen Φ q)) (Φ ⧸ K)),
-          h' ⟨o.out.out⁻¹ * (cuspGen Φ q) ^ Function.minimalPeriod ((cuspGen Φ q) • ·) o.out * o.out.out,
-            QuotientGroup.out_conj_pow_minimalPeriod_mem K (cuspGen Φ q) o.out⟩ := by
-    intro q
-    have hyu : y (Additive.ofMul (cuspGen Φ q)) = 0 := hy _ (isParabolicElt_cuspGen Φ q)
-    have hsc := HFun_secChange K (Subgroup.transferFunction K (cuspGen Φ q))
-      (Subgroup.coe_transferFunction (cuspGen Φ q)) Quotient.out (fun q => QuotientGroup.out_eq' q)
-      h' xK y hh' (cuspGen Φ q)
-    rw [hyu, mul_zero, zero_mul, add_zero] at hsc
-    rw [hsc]
-    refine HFun_transferFunction_eq K (cuspGen Φ q) h' xK y hh' ?_
-    intro o
-
-    show x (Additive.ofMul (e ⟨o.out.out⁻¹ * (cuspGen Φ q) ^ Function.minimalPeriod ((cuspGen Φ q) • ·) o.out *
-      o.out.out, QuotientGroup.out_conj_pow_minimalPeriod_mem K (cuspGen Φ q) o.out⟩)) = 0
-    apply hx
-    show (( (o.out.out⁻¹ * (cuspGen Φ q) ^ Function.minimalPeriod ((cuspGen Φ q) • ·) o.out * o.out.out : Φ) :
-      SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4
-    rw [Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_pow, trace_conj_pow_cuspGen]
-    norm_num
-
-  obtain ⟨E, hE⟩ := cusp_tower Φ' Φ h
-  have stepC : cuspSum Φ' f =
-      ∑ q : Cusp Φ, ∑ o : Quotient (orbitRel (Subgroup.zpowers (cuspGen Φ q)) (Φ ⧸ K)),
-        h' ⟨o.out.out⁻¹ * (cuspGen Φ q) ^ Function.minimalPeriod ((cuspGen Φ q) • ·) o.out * o.out.out,
-          QuotientGroup.out_conj_pow_minimalPeriod_mem K (cuspGen Φ q) o.out⟩ := by
-    rw [cuspSum, ← E.symm.sum_comp, ← Finset.univ_sigma_univ, Finset.sum_sigma]
-    refine Finset.sum_congr rfl (fun q _ => Finset.sum_congr rfl (fun o _ => ?_))
-    obtain ⟨c', hc'⟩ := hE q o
-
-    have hv : cuspGen Φ' (E.symm ⟨q, o⟩) =
-        c' * e ⟨o.out.out⁻¹ * (cuspGen Φ q) ^ Function.minimalPeriod ((cuspGen Φ q) • ·) o.out * o.out.out,
-          QuotientGroup.out_conj_pow_minimalPeriod_mem K (cuspGen Φ q) o.out⟩ * c'⁻¹ := by
-      apply Subtype.ext
-      rw [hc']
-      rfl
-    rw [hv, hf_conj]
-    ·
-      show (( (o.out.out⁻¹ * (cuspGen Φ q) ^ Function.minimalPeriod ((cuspGen Φ q) • ·) o.out * o.out.out : Φ) :
-        SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).trace ^ 2 = 4
-      rw [Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_pow, trace_conj_pow_cuspGen]
-      norm_num
-
-  rw [pairF, pairF, stepA, cuspSum, Finset.sum_congr rfl (fun q _ => stepB q), ← stepC]
 
 section PlusMinus
 open Matrix Matrix.SpecialLinearGroup ModularGroup
@@ -8623,10 +7884,6 @@ private def _root_.ModularCurve.PDPairing.TD.pm (Φ : Subgroup SL(2, ℤ)) : Sub
 
 p2m_export "ModularCurve.PDPairing.TD" "pm"
 theorem le_pm (Φ : Subgroup SL(2, ℤ)) : Φ ≤ pm Φ := fun _ hg => Or.inl hg
-
-theorem mem_pm_iff (Φ : Subgroup SL(2, ℤ)) (g : SL(2, ℤ)) : g ∈ pm Φ ↔ g ∈ Φ ∨ -g ∈ Φ := Iff.rfl
-
-theorem sanPM_pm_eq (Φ : Subgroup SL(2, ℤ)) : ModularCurve.PDPairing.SanPM.pm Φ = pm Φ := rfl
 
 scoped instance pm_finiteIndex (Φ : Subgroup SL(2, ℤ)) [Φ.FiniteIndex] : (pm Φ).FiniteIndex :=
   Subgroup.finiteIndex_of_le (le_pm Φ)
@@ -9417,11 +8674,6 @@ theorem cuspSum_transport {Φ Φ'' : Subgroup SL(2, ℤ)} [Φ.FiniteIndex] [Φ''
   rw [hc, hf_conj]
   exact hpar _ (pmRep_parabolic q)
 
-theorem omega_comp {Φ Φ'' : Type*} [Group Φ] [Group Φ''] (e : Φ →* Φ'') (φ ψ : Additive Φ'' →+ R)
-    (g g' : Φ) :
-    omega (φ.comp (MonoidHom.toAdditive e)) (ψ.comp (MonoidHom.toAdditive e)) g g' =
-      omega φ ψ (e g) (e g') := rfl
-
 theorem pairF_transport {Φ Φ'' : Subgroup SL(2, ℤ)} [Φ.FiniteIndex] [Φ''.FiniteIndex] [IsFreeGroup Φ]
     [IsFreeGroup Φ''] [Invertible (2 : R)] [Invertible (6 : R)]
     (hΦ : (-1 : SL(2, ℤ)) ∉ Φ) (hΦ'' : (-1 : SL(2, ℤ)) ∉ Φ'') (e : Φ ≃* Φ'')
@@ -9468,72 +8720,6 @@ theorem cores_res {Φ' Φ : Subgroup SL(2, ℤ)} (h : Φ' ≤ Φ) [Φ'.FiniteInd
     rw [Subgroup.relIndex, Subgroup.index_eq_card, Nat.card_eq_fintype_card]
   rw [AddMonoidHom.smul_apply, smul_eq_mul, ← hcard, key, cores]
   rfl
-
-theorem pairF_res_res {Φ' Φ : Subgroup SL(2, ℤ)} (h : Φ' ≤ Φ) [Φ.FiniteIndex] [Φ'.FiniteIndex]
-    [IsFreeGroup Φ] [IsFreeGroup Φ'] [Invertible (2 : R)] [Invertible (6 : R)]
-    (a b : Additive Φ →+ R) (ha : IsPar Φ a) (hb : IsPar Φ b) :
-    pairF Φ' (res h a) (res h b) = ((Φ'.relIndex Φ : ℕ) : R) * pairF Φ a b := by
-  rw [← pairF_smul_left, ← cores_res h a]
-  exact (pairF_cores_left h (res h a) b (isPar_res h a ha) hb).symm
-
-theorem pairD_indep (Λ₁ Λ₂ : Subgroup SL(2, ℤ)) [Λ₁.FiniteIndex] [Λ₂.FiniteIndex] [IsFreeGroup Λ₁]
-    [IsFreeGroup Λ₂] (Γ : Subgroup SL(2, ℤ)) [Γ.FiniteIndex] [Invertible (2 : R)] [Invertible (6 : R)]
-    [Invertible (((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R)] [Invertible (((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R)]
-    [Invertible (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R)]
-    (φ ψ : Additive Γ →+ R) (hφ : IsPar Γ φ) (hψ : IsPar Γ ψ) :
-    pairD Λ₁ Γ φ ψ = pairD Λ₂ Γ φ ψ := by
-
-  have h1 : Γ ⊓ Λ₁ ⊓ Λ₂ ≤ Γ ⊓ Λ₁ := inf_le_left
-  have h2 : Γ ⊓ Λ₁ ⊓ Λ₂ ≤ Γ ⊓ Λ₂ := le_inf (le_trans inf_le_left inf_le_left) inf_le_right
-  haveI : IsFreeGroup ↥(Γ ⊓ Λ₁ ⊓ Λ₂) := inferInstance
-  have hpar1 : ∀ χ : Additive Γ →+ R, IsPar Γ χ → IsPar (Γ ⊓ Λ₁) (resInf Λ₁ Γ χ) :=
-    fun χ hχ γ hγ => hχ _ hγ
-  have hpar2 : ∀ χ : Additive Γ →+ R, IsPar Γ χ → IsPar (Γ ⊓ Λ₂) (resInf Λ₂ Γ χ) :=
-    fun χ hχ γ hγ => hχ _ hγ
-
-  have hres : ∀ χ : Additive Γ →+ R, res h1 (resInf Λ₁ Γ χ) = res h2 (resInf Λ₂ Γ χ) := by
-    intro χ; rfl
-  have e1 := pairF_res_res h1 (resInf Λ₁ Γ φ) (resInf Λ₁ Γ ψ) (hpar1 φ hφ) (hpar1 ψ hψ)
-  have e2 := pairF_res_res h2 (resInf Λ₂ Γ φ) (resInf Λ₂ Γ ψ) (hpar2 φ hφ) (hpar2 ψ hψ)
-  rw [hres φ, hres ψ] at e1
-
-  have hN1 : ((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex (Γ ⊓ Λ₁)) * ((Γ ⊓ Λ₁).relIndex Γ) = (Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ :=
-    Subgroup.relIndex_mul_relIndex (Γ ⊓ Λ₁ ⊓ Λ₂) (Γ ⊓ Λ₁) Γ h1 inf_le_left
-  have hN2 : ((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex (Γ ⊓ Λ₂)) * ((Γ ⊓ Λ₂).relIndex Γ) = (Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ :=
-    Subgroup.relIndex_mul_relIndex (Γ ⊓ Λ₁ ⊓ Λ₂) (Γ ⊓ Λ₂) Γ h2 inf_le_left
-  unfold pairD
-  set m₁ : R := (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex (Γ ⊓ Λ₁) : ℕ) : R) with hm₁
-  set m₂ : R := (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex (Γ ⊓ Λ₂) : ℕ) : R) with hm₂
-  have hN1' : m₁ * (((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R) = (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) := by
-    rw [hm₁, ← Nat.cast_mul, hN1]
-  have hN2' : m₂ * (((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R) = (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) := by
-    rw [hm₂, ← Nat.cast_mul, hN2]
-  have hiN : ⅟(((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) = 1 :=
-    invOf_mul_self _
-  set P₁ := pairF (Γ ⊓ Λ₁) (resInf Λ₁ Γ φ) (resInf Λ₁ Γ ψ) with hP₁
-  set P₂ := pairF (Γ ⊓ Λ₂) (resInf Λ₂ Γ φ) (resInf Λ₂ Γ ψ) with hP₂
-  set P := pairF (Γ ⊓ Λ₁ ⊓ Λ₂) (res h2 (resInf Λ₂ Γ φ)) (res h2 (resInf Λ₂ Γ ψ)) with hP
-
-  have k1 : (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * (⅟(((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R) * P₁) = P := by
-    calc (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * (⅟(((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R) * P₁)
-        = m₁ * ((((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R) * ⅟(((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R)) * P₁ := by
-          rw [← hN1']; ring
-      _ = m₁ * P₁ := by rw [mul_invOf_self, mul_one]
-      _ = P := e1.symm
-  have k2 : (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * (⅟(((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R) * P₂) = P := by
-    calc (((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * (⅟(((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R) * P₂)
-        = m₂ * ((((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R) * ⅟(((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R)) * P₂ := by
-          rw [← hN2']; ring
-      _ = m₂ * P₂ := by rw [mul_invOf_self, mul_one]
-      _ = P := e2.symm
-  calc ⅟(((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R) * P₁
-      = ⅟(((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) *
-          ((((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * (⅟(((Γ ⊓ Λ₁).relIndex Γ : ℕ) : R) * P₁)) := by
-        rw [← mul_assoc, hiN, one_mul]
-    _ = ⅟(((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * P := by rw [k1]
-    _ = ⅟(((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) *
-          ((((Γ ⊓ Λ₁ ⊓ Λ₂).relIndex Γ : ℕ) : R) * (⅟(((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R) * P₂)) := by rw [k2]
-    _ = ⅟(((Γ ⊓ Λ₂).relIndex Γ : ℕ) : R) * P₂ := by rw [← mul_assoc, hiN, one_mul]
 
 end Rows
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1"
@@ -10059,11 +9245,6 @@ theorem wprod_nil : wprod a [] = 1 := by simp [wprod]
 theorem wprod_append (l l' : List (ι × Bool)) : wprod a (l ++ l') = wprod a l * wprod a l' := by
   simp [wprod, List.map_append, List.prod_append]
 
-theorem wprod_replicate (p : ι × Bool) (k : ℕ) : wprod a (List.replicate k p) = act a p ^ k := by
-  induction k with
-  | zero => rw [List.replicate_zero, wprod_nil, pow_zero]
-  | succ k ih => rw [List.replicate_succ, wprod_cons, ih, ← pow_succ']
-
 theorem wprod_flatten_replicate (l : List (ι × Bool)) (k : ℕ) :
     wprod a (List.replicate k l).flatten = wprod a l ^ k := by
   induction k with
@@ -10431,25 +9612,6 @@ theorem edgeVal_injective (hΦs : Φ ≤ sanovSubgroup) : Injective (edgeVal (R 
     exact congrFun (congrFun h v) i
   exact sub_eq_zero.mp (eq_zero_of_edgeVal Φ hΦs _ h0)
 
-noncomputable def edgeCoordFun (hΦs : Φ ≤ sanovSubgroup) : (Additive Φ →+ R) →ₗ[R] treeKer (R := R) Φ where
-  toFun ψ := ⟨edgeVal Φ hΦs ψ, fun v i h => edgeVal_tree Φ hΦs ψ v i h⟩
-  map_add' ψ ψ' := Subtype.ext (edgeVal_add Φ hΦs ψ ψ')
-  map_smul' r ψ := Subtype.ext (edgeVal_smul Φ hΦs r ψ)
-
-theorem edgeCoordFun_bijective (hΦs : Φ ≤ sanovSubgroup) : Bijective (edgeCoordFun (R := R) Φ hΦs) := by
-  constructor
-  · intro ψ ψ' h
-    exact edgeVal_injective Φ hΦs (congrArg Subtype.val h)
-  · intro c
-    refine ⟨charOfEdge Φ hΦs (c : VΦ Φ → Fin 2 → R), Subtype.ext ?_⟩
-    exact edgeVal_charOfEdge Φ hΦs (c : VΦ Φ → Fin 2 → R) (fun v i h => c.2 v i h)
-
-noncomputable def edgeCoord (hΦs : Φ ≤ sanovSubgroup) : (Additive Φ →+ R) ≃ₗ[R] treeKer (R := R) Φ :=
-  LinearEquiv.ofBijective (edgeCoordFun Φ hΦs) (edgeCoordFun_bijective Φ hΦs)
-
-theorem edgeCoord_apply (hΦs : Φ ≤ sanovSubgroup) (ψ : Additive Φ →+ R) :
-    ((edgeCoord Φ hΦs ψ : treeKer (R := R) Φ) : VΦ Φ → Fin 2 → R) = edgeVal Φ hΦs ψ := rfl
-
 noncomputable def sval (c : VΦ Φ → Fin 2 → R) (w : VΦ Φ) (p : Fin 2 × Bool) : R :=
   if p.2 then c w p.1 else -c ((sanL p.1)⁻¹ • w) p.1
 
@@ -10563,28 +9725,6 @@ section PairSumIndexed
 
 variable {Γg : Type*} [Group Γg] {R : Type*} [CommRing R]
 
-theorem omega_comm (φ ψ : Additive Γg →+ R) (g h : Γg) : omega φ ψ h g = - omega φ ψ g h := by
-  simp only [omega]
-  ring
-
-theorem pairSum_eq_sum_fin (φ ψ : Additive Γg →+ R) (L : List Γg) :
-    pairSum φ ψ L = ∑ a : Fin L.length, ∑ b : Fin L.length, if a < b then omega φ ψ L[a.1] L[b.1] else 0 := by
-  induction L with
-  | nil => simp [pairSum]
-  | cons g L ih =>
-    rw [pairSum, ih]
-    show _ = ∑ a : Fin (L.length + 1), ∑ b : Fin (L.length + 1), if a < b then omega φ ψ (g :: L)[a.1] (g :: L)[b.1] else 0
-    rw [Fin.sum_univ_succ]
-    congr 1
-    ·
-      rw [Fin.sum_univ_succ]
-      simp only [lt_self_iff_false, ↓reduceIte, zero_add, Fin.succ_pos, Fin.val_succ, List.getElem_cons_succ,
-        Fin.val_zero, List.getElem_cons_zero]
-      exact (Fin.sum_univ_fun_getElem L (omega φ ψ g)).symm
-    · refine Finset.sum_congr rfl fun a _ => ?_
-      rw [Fin.sum_univ_succ]
-      simp only [Fin.not_lt_zero, ↓reduceIte, zero_add, Fin.succ_lt_succ_iff, Fin.val_succ, List.getElem_cons_succ]
-
 theorem omega_mul_left' (φ ψ : Additive Γg →+ R) (a b g : Γg) :
     omega φ ψ (a * b) g = omega φ ψ a g + omega φ ψ b g := by
   simp only [omega, ofMul_mul, map_add]
@@ -10597,15 +9737,6 @@ theorem pairSum_append (φ ψ : Additive Γg →+ R) (L₁ L₂ : List Γg) :
   | cons g L₁ ih =>
     rw [List.cons_append, pairSum, ih, pairSum, List.prod_cons, omega_mul_left', List.map_append, List.sum_append,
       ← omega_list_prod φ ψ g L₂]
-    ring
-
-theorem pairSum_reverse (φ ψ : Additive Γg →+ R) (L : List Γg) : pairSum φ ψ L.reverse = - pairSum φ ψ L := by
-  induction L with
-  | nil => simp [pairSum]
-  | cons g L ih =>
-    rw [List.reverse_cons, pairSum_append, ih]
-    simp only [pairSum, List.map_nil, List.sum_nil, List.prod_cons, List.prod_nil, mul_one, add_zero]
-    rw [omega_comm, omega_list_prod, List.map_reverse, List.sum_reverse]
     ring
 
 end PairSumIndexed
@@ -10660,13 +9791,6 @@ theorem prod_letters (hΦs : Φ ≤ sanovSubgroup) (v : VΦ Φ) (l : List (Fin 2
   induction l with
   | nil => rw [letters, List.prod_nil, TreeTransversal.wordWalk_nil, map_one]
   | cons p l ih => rw [letters, List.prod_cons, ih, TreeTransversal.wordWalk_cons, map_mul]
-
-omit [Φ.FiniteIndex] in
-theorem length_letters (hΦs : Φ ≤ sanovSubgroup) (v : VΦ Φ) (l : List (Fin 2 × Bool)) :
-    (letters Φ hΦs v l).length = l.length := by
-  induction l with
-  | nil => rfl
-  | cons p l ih => simp [letters, ih]
 
 omit [Φ.FiniteIndex] in
 
@@ -10864,13 +9988,6 @@ noncomputable scoped instance invertibleRelIndexInfGammaFour [Invertible (2 : R)
     (Γ' : Subgroup SL(2, ℤ)) : Invertible (((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) :=
   invertibleOfDvd48 _ (index_Gamma_four ▸ relIndex_inf_Gamma4_dvd Γ')
 
-theorem diag_intertwine (d : ℤ) (g g' : Matrix (Fin 2) (Fin 2) ℤ) (h00 : g' 0 0 = g 0 0) (h01 : g' 0 1 = d * g 0 1)
-    (h10 : d * g' 1 0 = g 1 0) (h11 : g' 1 1 = g 1 1) :
-    !![d, 0; 0, 1] * g = g' * !![d, 0; 0, 1] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, h00, h01, h10, h11, mul_comm]
-
 section Aux4Trace
 open Matrix Matrix.SpecialLinearGroup
 
@@ -10986,40 +10103,6 @@ theorem isPar_cores {Φ' Φ : Subgroup SL(2, ℤ)} (h : Φ' ≤ Φ) [Φ'.FiniteI
   rw [Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv, Subgroup.coe_pow, trace_conj_SL]
   exact sq_trace_pow_eq_four (u : SL(2, ℤ)) hu _
 
-theorem isPar_comp_equiv {Γ' Φ'' : Subgroup SL(2, ℤ)} (e : Γ' ≃* Φ'') (a : Matrix (Fin 2) (Fin 2) ℤ)
-    (ha : a.det ≠ 0)
-    (he : ∀ g : Γ', a * ((g : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      (((e g : Φ'') : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * a)
-    (x' : Additive Γ' →+ R) (hx' : IsPar Γ' x') :
-    IsPar Φ'' (x'.comp (MonoidHom.toAdditive e.symm.toMonoidHom)) := by
-  intro g hg
-  show x' (Additive.ofMul (e.symm g)) = 0
-  apply hx'
-  have h1 := he (e.symm g)
-  rw [MulEquiv.apply_symm_apply] at h1
-  rw [← trace_intertwine a _ _ ha h1]
-  exact hg
-
-theorem isPar_comp_equiv' {Γ' Φ'' : Subgroup SL(2, ℤ)} (e : Γ' ≃* Φ'') (a : Matrix (Fin 2) (Fin 2) ℤ)
-    (ha : a.det ≠ 0)
-    (he : ∀ g : Γ', a * ((g : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      (((e g : Φ'') : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * a)
-    (y : Additive Φ'' →+ R) (hy : IsPar Φ'' y) :
-    IsPar Γ' (y.comp (MonoidHom.toAdditive e.toMonoidHom)) := by
-  intro g hg
-  show y (Additive.ofMul (e g)) = 0
-  apply hy
-  rw [trace_intertwine a _ _ ha (he g)]
-  exact hg
-
-theorem res_res {Φ₁ Φ₂ Φ₃ : Subgroup SL(2, ℤ)} (h₁₂ : Φ₁ ≤ Φ₂) (h₂₃ : Φ₂ ≤ Φ₃) (y : Additive Φ₃ →+ R) :
-    res h₁₂ (res h₂₃ y) = res (h₁₂.trans h₂₃) y :=
-  AddMonoidHom.ext fun _ => rfl
-
-theorem res_smul {Φ' Φ : Subgroup SL(2, ℤ)} (h : Φ' ≤ Φ) (r : R) (y : Additive Φ →+ R) :
-    res h (r • y) = r • res h y :=
-  AddMonoidHom.ext fun _ => rfl
-
 theorem neg_one_not_mem_Gamma_four : (-1 : SL(2, ℤ)) ∉ Gamma 4 := by
   intro h
   rw [Gamma_mem] at h
@@ -11028,208 +10111,6 @@ theorem neg_one_not_mem_Gamma_four : (-1 : SL(2, ℤ)) ∉ Gamma 4 := by
     Matrix.one_apply_eq, Int.cast_neg, Int.cast_one] at h00
   revert h00
   decide
-
-theorem pairD_cores_transport [Invertible (2 : R)] [Invertible (6 : R)] [IsFreeGroup ↥(Gamma 4)]
-    {Γ' Γ'' Φ'' P Q : Subgroup SL(2, ℤ)} [Γ'.FiniteIndex] [Γ''.FiniteIndex] [Φ''.FiniteIndex]
-    [(Γ' ⊓ Gamma 4 ⊓ P).FiniteIndex] [(Φ'' ⊓ Gamma 4 ⊓ Q).FiniteIndex]
-    (hΦ : Φ'' ≤ Γ'') (e : Γ' ≃* Φ'') (a : Matrix (Fin 2) (Fin 2) ℤ) (ha : 0 < a.det)
-    (he : ∀ g : Γ', a * ((g : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      (((e g : Φ'') : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * a)
-    (hP : ∀ g : Γ', (g : SL(2, ℤ)) ∈ Gamma 4 → ((g : SL(2, ℤ)) ∈ P ↔ ((e g : Φ'') : SL(2, ℤ)) ∈ Gamma 4))
-    (hQ : ∀ h : Φ'', (h : SL(2, ℤ)) ∈ Gamma 4 → ((h : SL(2, ℤ)) ∈ Q ↔ ((e.symm h : Γ') : SL(2, ℤ)) ∈ Gamma 4))
-    [Invertible (((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R)] [Invertible (((Γ'' ⊓ Gamma 4).relIndex Γ'' : ℕ) : R)]
-    [Invertible (((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R)]
-    [Invertible (((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R)]
-    (x' : Additive Γ' →+ R) (y : Additive Γ'' →+ R) (hx' : IsPar Γ' x') (hy : IsPar Γ'' y) :
-    pairD (Gamma 4) Γ'' (cores hΦ (x'.comp (MonoidHom.toAdditive e.symm.toMonoidHom))) y =
-      pairD (Gamma 4) Γ' x' ((res hΦ y).comp (MonoidHom.toAdditive e.toMonoidHom)) := by
-  classical
-  haveI hΔn := Gamma_normal 4
-  have hΔ1 : (-1 : SL(2, ℤ)) ∉ Gamma 4 := neg_one_not_mem_Gamma_four
-
-  have hΦΓ : Γ'' ⊓ Gamma 4 ≤ Γ'' := inf_le_left
-  have h₃ : Φ'' ⊓ Gamma 4 ≤ Φ'' := inf_le_left
-  have h₃Φ : Φ'' ⊓ Gamma 4 ≤ Γ'' ⊓ Gamma 4 := inf_le_inf_right (Gamma 4) hΦ
-  have h₃Γ : Φ'' ⊓ Gamma 4 ≤ Γ'' := h₃.trans hΦ
-  have h₁' : Γ' ⊓ Gamma 4 ≤ Γ' := inf_le_left
-  have hΦ₁ : Γ' ⊓ Gamma 4 ⊓ P ≤ Γ' ⊓ Gamma 4 := inf_le_left
-  have hΦ₁Γ : Γ' ⊓ Gamma 4 ⊓ P ≤ Γ' := hΦ₁.trans h₁'
-  have h₂₃ : Φ'' ⊓ Gamma 4 ⊓ Q ≤ Φ'' ⊓ Gamma 4 := inf_le_left
-  have h₂'' : Φ'' ⊓ Gamma 4 ⊓ Q ≤ Φ'' := h₂₃.trans h₃
-  have h₂Γ : Φ'' ⊓ Gamma 4 ⊓ Q ≤ Γ'' := h₂''.trans hΦ
-  haveI : IsFreeGroup ↥(Γ' ⊓ Gamma 4 ⊓ P) :=
-    IsFreeGroup.ofMulEquiv (Subgroup.subgroupOfEquivOfLe (hΦ₁.trans inf_le_right : Γ' ⊓ Gamma 4 ⊓ P ≤ Gamma 4))
-  haveI : IsFreeGroup ↥(Φ'' ⊓ Gamma 4 ⊓ Q) :=
-    IsFreeGroup.ofMulEquiv (Subgroup.subgroupOfEquivOfLe (h₂₃.trans inf_le_right : Φ'' ⊓ Gamma 4 ⊓ Q ≤ Gamma 4))
-  have hane : a.det ≠ 0 := ne_of_gt ha
-
-  set x'' : Additive Φ'' →+ R := x'.comp (MonoidHom.toAdditive e.symm.toMonoidHom) with hx''def
-  have hx'' : IsPar Φ'' x'' := isPar_comp_equiv e a hane he x' hx'
-  set y' : Additive Γ' →+ R := (res hΦ y).comp (MonoidHom.toAdditive e.toMonoidHom) with hy'def
-  have hy' : IsPar Γ' y' := isPar_comp_equiv' e a hane he (res hΦ y) (isPar_res hΦ y hy)
-
-  set PP : R := pairF (Φ'' ⊓ Gamma 4) (res h₃ x'') (res h₃Γ y) with hPP
-
-  have hm_eq : x'' = ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) • cores h₃ (res h₃ x'') := by
-    rw [cores_res h₃ x'', smul_smul, invOf_mul_self, one_smul]
-  have hL1 : cores hΦ x'' = ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) •
-      cores hΦΓ (cores h₃Φ (res h₃ x'')) := by
-    conv_lhs => rw [hm_eq]
-    rw [cores_smul, cores_cores h₃ hΦ, ← cores_cores h₃Φ hΦΓ]
-  have hz : IsPar (Γ'' ⊓ Gamma 4) (cores h₃Φ (res h₃ x'')) := isPar_cores h₃Φ _ (isPar_res h₃ x'' hx'')
-  have hnorm : ∀ (s : Γ'') (g : ↥(Γ'' ⊓ Gamma 4)),
-      (s : SL(2, ℤ)) * g * (s : SL(2, ℤ))⁻¹ ∈ Γ'' ⊓ Gamma 4 := fun s g =>
-    ⟨Γ''.mul_mem (Γ''.mul_mem s.2 g.2.1) (Γ''.inv_mem s.2), hΔn.conj_mem _ g.2.2 _⟩
-  have hΦ1 : (-1 : SL(2, ℤ)) ∉ Γ'' ⊓ Gamma 4 := fun h => hΔ1 h.2
-  have hLHS : pairD (Gamma 4) Γ'' (cores hΦ x'') y = ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) * PP := by
-    show ⅟(((Γ'' ⊓ Gamma 4).relIndex Γ'' : ℕ) : R) *
-        pairF (Γ'' ⊓ Gamma 4) (res hΦΓ (cores hΦ x'')) (res hΦΓ y) = _
-    rw [hL1, res_smul, pairF_smul_left, pairF_res_cores_normal hΦΓ hΦ1 hnorm _ y hz hy,
-      pairF_cores_left h₃Φ (res h₃ x'') (res hΦΓ y) (isPar_res h₃ x'' hx'') (isPar_res hΦΓ y hy), res_res, hPP]
-    have hn : ⅟(((Γ'' ⊓ Gamma 4).relIndex Γ'' : ℕ) : R) * (((Γ'' ⊓ Gamma 4).relIndex Γ'' : ℕ) : R) = 1 :=
-      invOf_mul_self _
-    linear_combination (⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) *
-      pairF (Φ'' ⊓ Gamma 4) (res h₃ x'') (res h₃Γ y)) * hn
-
-  have memP : ∀ g : ↥(Γ' ⊓ Gamma 4 ⊓ P), ((e ⟨g, g.2.1.1⟩ : Φ'') : SL(2, ℤ)) ∈ Φ'' ⊓ Gamma 4 ⊓ Q := by
-    intro g
-    have hg4 : ((e ⟨g, g.2.1.1⟩ : Φ'') : SL(2, ℤ)) ∈ Gamma 4 := (hP ⟨g, g.2.1.1⟩ g.2.1.2).mp g.2.2
-    exact ⟨⟨(e ⟨g, g.2.1.1⟩).2, hg4⟩,
-      (hQ (e ⟨g, g.2.1.1⟩) hg4).mpr (by rw [MulEquiv.symm_apply_apply]; exact g.2.1.2)⟩
-  have memQ : ∀ h : ↥(Φ'' ⊓ Gamma 4 ⊓ Q), ((e.symm ⟨h, h.2.1.1⟩ : Γ') : SL(2, ℤ)) ∈ Γ' ⊓ Gamma 4 ⊓ P := by
-    intro h
-    have hh4 : ((e.symm ⟨h, h.2.1.1⟩ : Γ') : SL(2, ℤ)) ∈ Gamma 4 := (hQ ⟨h, h.2.1.1⟩ h.2.1.2).mp h.2.2
-    exact ⟨⟨(e.symm ⟨h, h.2.1.1⟩).2, hh4⟩,
-      (hP (e.symm ⟨h, h.2.1.1⟩) hh4).mpr (by rw [MulEquiv.apply_symm_apply]; exact h.2.1.2)⟩
-  let e₁ : ↥(Γ' ⊓ Gamma 4 ⊓ P) ≃* ↥(Φ'' ⊓ Gamma 4 ⊓ Q) :=
-    { toFun := fun g => ⟨(e ⟨g, g.2.1.1⟩ : SL(2, ℤ)), memP g⟩
-      invFun := fun h => ⟨(e.symm ⟨h, h.2.1.1⟩ : SL(2, ℤ)), memQ h⟩
-      left_inv := fun g => by
-        apply Subtype.ext
-        show ((e.symm ⟨(e ⟨g, g.2.1.1⟩ : SL(2, ℤ)), (e ⟨g, g.2.1.1⟩).2⟩ : Γ') : SL(2, ℤ)) = g
-        rw [Subtype.coe_eta, MulEquiv.symm_apply_apply]
-      right_inv := fun h => by
-        apply Subtype.ext
-        show ((e ⟨(e.symm ⟨h, h.2.1.1⟩ : SL(2, ℤ)), (e.symm ⟨h, h.2.1.1⟩).2⟩ : Φ'') : SL(2, ℤ)) = h
-        rw [Subtype.coe_eta, MulEquiv.apply_symm_apply]
-      map_mul' := fun g g' => by
-        apply Subtype.ext
-        calc ((e ⟨(g * g' : ↥(Γ' ⊓ Gamma 4 ⊓ P)), (g * g').2.1.1⟩ : Φ'') : SL(2, ℤ))
-            = ((e (⟨g, g.2.1.1⟩ * ⟨g', g'.2.1.1⟩) : Φ'') : SL(2, ℤ)) := rfl
-          _ = ((e ⟨g, g.2.1.1⟩ * e ⟨g', g'.2.1.1⟩ : Φ'') : SL(2, ℤ)) := by rw [map_mul]
-          _ = (e ⟨g, g.2.1.1⟩ : SL(2, ℤ)) * (e ⟨g', g'.2.1.1⟩ : SL(2, ℤ)) := rfl }
-  have he₁ : ∀ g : ↥(Γ' ⊓ Gamma 4 ⊓ P), a * ((g : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      (((e₁ g : ↥(Φ'' ⊓ Gamma 4 ⊓ Q)) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * a := fun g => he ⟨g, g.2.1.1⟩
-  have hΦ₁1 : (-1 : SL(2, ℤ)) ∉ Γ' ⊓ Gamma 4 ⊓ P := fun h => hΔ1 h.1.2
-  have hΦ₂1 : (-1 : SL(2, ℤ)) ∉ Φ'' ⊓ Gamma 4 ⊓ Q := fun h => hΔ1 h.1.2
-
-  have hT := pairF_transport hΦ₁1 hΦ₂1 e₁ a ha he₁ (res h₂'' x'') (res h₂Γ y)
-    (isPar_res h₂'' x'' hx'') (isPar_res h₂Γ y hy)
-  have hxe : (res h₂'' x'').comp (MonoidHom.toAdditive e₁.toMonoidHom) = res hΦ₁Γ x' := by
-    refine AddMonoidHom.ext fun g => ?_
-    obtain ⟨g, rfl⟩ : ∃ g₀ : ↥(Γ' ⊓ Gamma 4 ⊓ P), Additive.ofMul g₀ = g := ⟨Additive.toMul g, rfl⟩
-    show x' (Additive.ofMul (e.symm ⟨(e ⟨g, g.2.1.1⟩ : SL(2, ℤ)), (memP g).1.1⟩)) =
-      x' (Additive.ofMul ⟨g, g.2.1.1⟩)
-    rw [Subtype.coe_eta, MulEquiv.symm_apply_apply]
-  have hye : (res h₂Γ y).comp (MonoidHom.toAdditive e₁.toMonoidHom) = res hΦ₁Γ y' := by
-    refine AddMonoidHom.ext fun g => ?_
-    obtain ⟨g, rfl⟩ : ∃ g₀ : ↥(Γ' ⊓ Gamma 4 ⊓ P), Additive.ofMul g₀ = g := ⟨Additive.toMul g, rfl⟩
-    show y (Additive.ofMul (⟨(e ⟨g, g.2.1.1⟩ : SL(2, ℤ)), h₂Γ (memP g)⟩ : Γ'')) =
-      y (Additive.ofMul (Subgroup.inclusion hΦ (e ⟨g, g.2.1.1⟩)))
-    rfl
-  rw [hxe, hye] at hT
-
-  have hR1 := pairF_res_res hΦ₁ (res h₁' x') (res h₁' y') (isPar_res h₁' x' hx') (isPar_res h₁' y' hy')
-  rw [res_res, res_res] at hR1
-
-  have hR3 := pairF_res_res h₂₃ (res h₃ x'') (res h₃Γ y) (isPar_res h₃ x'' hx'') (isPar_res h₃Γ y hy)
-  rw [res_res, res_res] at hR3
-
-  have hRHS : pairD (Gamma 4) Γ' x' y' =
-      ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * (⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-        ((((Φ'' ⊓ Gamma 4 ⊓ Q).relIndex (Φ'' ⊓ Gamma 4) : ℕ) : R) * PP)) := by
-    show ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * pairF (Γ' ⊓ Gamma 4) (res h₁' x') (res h₁' y') = _
-    congr 1
-    have hm₁ : ⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-        (((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) = 1 := invOf_mul_self _
-    rw [← hR3, ← hT, hR1, ← mul_assoc, hm₁, one_mul]
-
-  have hmap : (Φ'' ⊓ Gamma 4 ⊓ Q).subgroupOf Φ'' = ((Γ' ⊓ Gamma 4 ⊓ P).subgroupOf Γ').map (e : Γ' →* Φ'') := by
-    ext h
-    rw [Subgroup.mem_subgroupOf, Subgroup.mem_map]
-    constructor
-    · intro hh
-      refine ⟨e.symm h, ?_, MulEquiv.apply_symm_apply e h⟩
-      rw [Subgroup.mem_subgroupOf]
-      exact memQ ⟨h, hh⟩
-    · rintro ⟨g, hg, rfl⟩
-      rw [Subgroup.mem_subgroupOf] at hg
-      exact memP ⟨g, hg⟩
-  have hidx : (Γ' ⊓ Gamma 4 ⊓ P).relIndex Γ' = (Φ'' ⊓ Gamma 4 ⊓ Q).relIndex Φ'' := by
-    rw [Subgroup.relIndex, Subgroup.relIndex, hmap]
-    exact (Subgroup.index_map_equiv ((Γ' ⊓ Gamma 4 ⊓ P).subgroupOf Γ') e).symm
-  have key : ((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4)) * ((Γ' ⊓ Gamma 4).relIndex Γ') =
-      ((Φ'' ⊓ Gamma 4 ⊓ Q).relIndex (Φ'' ⊓ Gamma 4)) * ((Φ'' ⊓ Gamma 4).relIndex Φ'') := by
-    rw [Subgroup.relIndex_mul_relIndex (Γ' ⊓ Gamma 4 ⊓ P) (Γ' ⊓ Gamma 4) Γ' hΦ₁ h₁',
-      Subgroup.relIndex_mul_relIndex (Φ'' ⊓ Gamma 4 ⊓ Q) (Φ'' ⊓ Gamma 4) Φ'' h₂₃ h₃, hidx]
-  have hcast : (((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) * (((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) =
-      (((Φ'' ⊓ Gamma 4 ⊓ Q).relIndex (Φ'' ⊓ Gamma 4) : ℕ) : R) * (((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) := by
-    have h := congrArg (fun t : ℕ => (t : R)) key
-    simpa only [Nat.cast_mul] using h
-  have step : ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * ⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-      (((Φ'' ⊓ Gamma 4 ⊓ Q).relIndex (Φ'' ⊓ Gamma 4) : ℕ) : R) = ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) := by
-    have hA : ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * (((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) = 1 :=
-      invOf_mul_self _
-    have hB : ⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-        (((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) = 1 := invOf_mul_self _
-    have hC : (((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) * ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) = 1 :=
-      mul_invOf_self _
-    calc ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * ⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-          (((Φ'' ⊓ Gamma 4 ⊓ Q).relIndex (Φ'' ⊓ Gamma 4) : ℕ) : R)
-        = ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * ⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-          (((Φ'' ⊓ Gamma 4 ⊓ Q).relIndex (Φ'' ⊓ Gamma 4) : ℕ) : R) *
-            ((((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) * ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R)) := by
-            rw [hC, mul_one]
-      _ = ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * ⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-          ((((Φ'' ⊓ Gamma 4 ⊓ Q).relIndex (Φ'' ⊓ Gamma 4) : ℕ) : R) * (((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R)) *
-            ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) := by ring
-      _ = ⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * ⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-          ((((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) * (((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R)) *
-            ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) := by rw [hcast]
-      _ = (⅟(((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R) * (((Γ' ⊓ Gamma 4).relIndex Γ' : ℕ) : R)) *
-          (⅟(((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R) *
-            (((Γ' ⊓ Gamma 4 ⊓ P).relIndex (Γ' ⊓ Gamma 4) : ℕ) : R)) *
-            ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) := by ring
-      _ = ⅟(((Φ'' ⊓ Gamma 4).relIndex Φ'' : ℕ) : R) := by rw [hA, hB, one_mul, one_mul]
-  rw [hLHS, hRHS, ← mul_assoc, ← mul_assoc, step]
-
-theorem hecke_coset_symm (N : ℕ) (ℓ : ℕ) (hℓN : Nat.Coprime ℓ N) :
-    ∃ γ₁ γ₂ : SL(2, ℤ), γ₁ ∈ Gamma0 N ∧ γ₂ ∈ Gamma0 N ∧
-      (!![(ℓ : ℤ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) =
-        (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 0; 0, (ℓ : ℤ)] * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) := by
-
-  obtain ⟨u, v, huv⟩ : IsCoprime (ℓ : ℤ) (N : ℤ) := Nat.isCoprime_iff_coprime.mpr hℓN
-
-  refine ⟨⟨!![(ℓ : ℤ) * u, v; -(N : ℤ), 1], ?_⟩, ⟨!![(ℓ : ℤ), -v; (N : ℤ), u], ?_⟩, ?_, ?_, ?_⟩
-  · rw [Matrix.det_fin_two_of]; linear_combination huv
-  · rw [Matrix.det_fin_two_of]; linear_combination huv
-  · rw [Gamma0_mem]
-    show (((-(N : ℤ)) : ℤ) : ZMod N) = 0
-    simp
-  · rw [Gamma0_mem]
-    show (((N : ℤ) : ℤ) : ZMod N) = 0
-    simp
-  · show (!![(ℓ : ℤ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) =
-      !![(ℓ : ℤ) * u, v; -(N : ℤ), 1] * !![1, 0; 0, (ℓ : ℤ)] * !![(ℓ : ℤ), -v; (N : ℤ), u]
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two] <;>
-      first
-        | linear_combination (ℓ : ℤ) * huv
-        | linear_combination (-(ℓ : ℤ)) * huv
-        | linear_combination huv
-        | linear_combination (-1 : ℤ) * huv
-        | ring1
 
 end Assembly
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.TD"
@@ -11314,70 +10195,11 @@ p2m_open "CongruenceSubgroup ModularCurve.Period P2MW.S_ModularCurve_PDPairing_p
 
 variable {R : Type*} [CommRing R]
 
-theorem transfer_eq_of_eq {G A : Type*} [Group G] [CommGroup A] {K₁ K₂ : Subgroup G} [K₁.FiniteIndex]
-    [K₂.FiniteIndex] (hK : K₁ = K₂) (χ₁ : K₁ →* A) (χ₂ : K₂ →* A)
-    (hχ : ∀ (g : G) (h₁ : g ∈ K₁) (h₂ : g ∈ K₂), χ₁ ⟨g, h₁⟩ = χ₂ ⟨g, h₂⟩) :
-    MonoidHom.transfer χ₁ = MonoidHom.transfer χ₂ := by
-  subst hK
-  have : χ₁ = χ₂ := MonoidHom.ext fun x => hχ x x.2 x.2
-  subst this
-  rfl
-
 section InstPD3
 
 variable (M M' d : ℕ) [NeZero M] [NeZero M'] [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M)
 
 def PhiDeg : Subgroup SL(2, ℤ) := ((ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd).range).map (Gamma0 M).subtype
-
-omit [NeZero M] [NeZero M'] in
-theorem PhiDeg_le : PhiDeg M M' d hMM' hdd ≤ Gamma0 M := Subgroup.map_subtype_le _
-
-noncomputable def eDeg : ↥(Gamma0 M') ≃* ↥(PhiDeg M M' d hMM' hdd) :=
-  (MonoidHom.ofInjective (ModularCurve.PDPairing.iotaDeg0_injective M M' d hMM' hdd)).trans
-    (Subgroup.equivMapOfInjective _ (Gamma0 M).subtype (Gamma0 M).subtype_injective)
-
-omit [NeZero M] [NeZero M'] in
-theorem coe_eDeg (g : ↥(Gamma0 M')) :
-    ((eDeg M M' d hMM' hdd g : ↥(PhiDeg M M' d hMM' hdd)) : SL(2, ℤ)) =
-      ((ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd g : ↥(Gamma0 M)) : SL(2, ℤ)) := by
-  show ((Subgroup.equivMapOfInjective _ (Gamma0 M).subtype (Gamma0 M).subtype_injective
-    (MonoidHom.ofInjective (ModularCurve.PDPairing.iotaDeg0_injective M M' d hMM' hdd) g) : ↥(PhiDeg M M' d hMM' hdd)) :
-      SL(2, ℤ)) = _
-  rw [Subgroup.coe_equivMapOfInjective_apply, Subgroup.coe_subtype, MonoidHom.ofInjective_apply]
-
-omit [NeZero M] [NeZero M'] in
-theorem iotaDeg0_entries (g : ↥(Gamma0 M')) :
-    ((ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd g : ↥(Gamma0 M)) : SL(2, ℤ)) 0 0 = (g : SL(2, ℤ)) 0 0 ∧
-    ((ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd g : ↥(Gamma0 M)) : SL(2, ℤ)) 0 1 = (g : SL(2, ℤ)) 0 1 * d ∧
-    ((ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd g : ↥(Gamma0 M)) : SL(2, ℤ)) 1 0 = (g : SL(2, ℤ)) 1 0 / d ∧
-    ((ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd g : ↥(Gamma0 M)) : SL(2, ℤ)) 1 1 = (g : SL(2, ℤ)) 1 1 := by
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [ModularCurve.PDPairing.iotaDeg0, ModularCurve.PDPairing.conjLowerMat]
-
-omit [NeZero M] [NeZero M'] in
-
-theorem eDeg_intertwine (g : ↥(Gamma0 M')) :
-    !![(d : ℤ), 0; 0, 1] * ((g : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      (((eDeg M M' d hMM' hdd g : ↥(PhiDeg M M' d hMM' hdd)) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) *
-        !![(d : ℤ), 0; 0, 1] := by
-  rw [coe_eDeg]
-  obtain ⟨e00, e01, e10, e11⟩ := iotaDeg0_entries M M' d hMM' hdd g
-  refine diag_intertwine d _ _ e00 (by rw [e01, mul_comm]) ?_ e11
-  rw [e10]
-  exact Int.mul_ediv_cancel' (ModularCurve.PDPairing.dvd_entry0 M M' d hMM' hdd g)
-
-omit [NeZero M] [NeZero M'] in
-
-theorem iDeg0_eq (y : Additive ↥(Gamma0 M) →+ R) :
-    ModularCurve.PDPairing.iDeg0 M M' d R R hMM' hdd y =
-      (res (PhiDeg_le M M' d hMM' hdd) y).comp (MonoidHom.toAdditive (eDeg M M' d hMM' hdd).toMonoidHom) := by
-  refine AddMonoidHom.ext fun g => ?_
-  obtain ⟨g, rfl⟩ : ∃ g₀ : ↥(Gamma0 M'), Additive.ofMul g₀ = g := ⟨Additive.toMul g, rfl⟩
-  show y (Additive.ofMul (ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd g)) =
-    y (Additive.ofMul (Subgroup.inclusion (PhiDeg_le M M' d hMM' hdd) (eDeg M M' d hMM' hdd g)))
-  have : ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd g =
-      Subgroup.inclusion (PhiDeg_le M M' d hMM' hdd) (eDeg M M' d hMM' hdd g) :=
-    Subtype.ext (coe_eDeg M M' d hMM' hdd g).symm
-  rw [this]
 
 omit [NeZero M] in
 
@@ -11400,568 +10222,15 @@ scoped instance PhiDeg_finiteIndex : (PhiDeg M M' d hMM' hdd).FiniteIndex :=
   haveI : NeZero (M' * d) := ⟨mul_ne_zero (NeZero.ne M') (NeZero.ne d)⟩
   Subgroup.finiteIndex_of_le (Gamma_le_PhiDeg M M' d hMM' hdd)
 
-omit [NeZero M] in
-
-theorem jDeg0_eq (x' : Additive ↥(Gamma0 M') →+ R) :
-    ModularCurve.PDPairing.jDeg0 M M' d R R hMM' hdd x' =
-      cores (PhiDeg_le M M' d hMM' hdd) (x'.comp (MonoidHom.toAdditive (eDeg M M' d hMM' hdd).symm.toMonoidHom)) := by
-  have hK : (PhiDeg M M' d hMM' hdd).subgroupOf (Gamma0 M) = (ModularCurve.PDPairing.iotaDeg0 M M' d hMM' hdd).range :=
-    Subgroup.comap_map_eq_self_of_injective (Gamma0 M).subtype_injective _
-  show MonoidHom.toAdditiveLeft (MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight
-      (ModularCurve.PDPairing.pushChar0 M M' d R hMM' hdd x'))) =
-    MonoidHom.toAdditiveLeft (MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight
-      ((x'.comp (MonoidHom.toAdditive (eDeg M M' d hMM' hdd).symm.toMonoidHom)).comp
-        (MonoidHom.toAdditive (Subgroup.subgroupOfEquivOfLe (PhiDeg_le M M' d hMM' hdd)).toMonoidHom))))
-  congr 1
-  refine transfer_eq_of_eq hK.symm _ _ (fun g h₁ h₂ => ?_)
-
-  show Multiplicative.ofAdd (x' (Additive.ofMul
-      ((MonoidHom.ofInjective (ModularCurve.PDPairing.iotaDeg0_injective M M' d hMM' hdd)).symm ⟨g, h₁⟩))) =
-    Multiplicative.ofAdd (x' (Additive.ofMul ((eDeg M M' d hMM' hdd).symm
-      (Subgroup.subgroupOfEquivOfLe (PhiDeg_le M M' d hMM' hdd) ⟨g, h₂⟩))))
-  congr 3
-  apply ModularCurve.PDPairing.iotaDeg0_injective M M' d hMM' hdd
-  apply Subtype.ext
-  rw [MonoidHom.apply_ofInjective_symm]
-  have h3 := coe_eDeg M M' d hMM' hdd ((eDeg M M' d hMM' hdd).symm
-    (Subgroup.subgroupOfEquivOfLe (PhiDeg_le M M' d hMM' hdd) ⟨g, h₂⟩))
-  rw [MulEquiv.apply_symm_apply] at h3
-  rw [← h3]
-  rfl
-
 end InstPD3
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.TD"
-
-theorem relIndex_Gamma0_four_mul_dvd_four (M' d : ℕ) [NeZero M'] [NeZero d] (hd : d ∣ M') :
-    (Gamma0 M' ⊓ Gamma 4 ⊓ Gamma0 (4 * d)).relIndex (Gamma0 M' ⊓ Gamma 4) ∣ 4 := by
-  classical
-  haveI : NeZero (4 * d) := ⟨mul_ne_zero four_ne_zero (NeZero.ne d)⟩
-  have h4d : ((4 * d : ℕ) : ℤ) = 4 * (d : ℤ) := by push_cast; ring
-  have hdM : (d : ℤ) ∣ (M' : ℤ) := by exact_mod_cast hd
-  have hc : ∀ g : ↥(Gamma0 M' ⊓ Gamma 4), (d : ℤ) ∣ (g : SL(2, ℤ)) 1 0 := fun g =>
-    dvd_trans hdM ((ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp g.2.1))
-  have hmul : ∀ g g' : ↥(Gamma0 M' ⊓ Gamma 4),
-      ((4 * d : ℕ) : ℤ) ∣ ((g * g' : ↥(Gamma0 M' ⊓ Gamma 4)) : SL(2, ℤ)) 1 0 -
-        ((g : SL(2, ℤ)) 1 0 + (g' : SL(2, ℤ)) 1 0) := by
-    intro g g'
-    have ha' : (4 : ℤ) ∣ (g' : SL(2, ℤ)) 0 0 - 1 := by
-      have h := (Gamma_mem.mp g'.2.2).1
-      have h' : (((g' : SL(2, ℤ)) 0 0 : ℤ) : ZMod 4) = ((1 : ℤ) : ZMod 4) := by rw [h, Int.cast_one]
-      exact dvd_sub_comm.mp ((ZMod.intCast_eq_intCast_iff_dvd_sub _ _ 4).mp h')
-    have hd₀ : (4 : ℤ) ∣ (g : SL(2, ℤ)) 1 1 - 1 := by
-      have h := (Gamma_mem.mp g.2.2).2.2.2
-      have h' : (((g : SL(2, ℤ)) 1 1 : ℤ) : ZMod 4) = ((1 : ℤ) : ZMod 4) := by rw [h, Int.cast_one]
-      exact dvd_sub_comm.mp ((ZMod.intCast_eq_intCast_iff_dvd_sub _ _ 4).mp h')
-    have hprod : ((g * g' : ↥(Gamma0 M' ⊓ Gamma 4)) : SL(2, ℤ)) 1 0 =
-        (g : SL(2, ℤ)) 1 0 * (g' : SL(2, ℤ)) 0 0 + (g : SL(2, ℤ)) 1 1 * (g' : SL(2, ℤ)) 1 0 := by
-      simp [Matrix.mul_apply, Fin.sum_univ_two]
-    rw [hprod, h4d]
-    have e : (g : SL(2, ℤ)) 1 0 * (g' : SL(2, ℤ)) 0 0 + (g : SL(2, ℤ)) 1 1 * (g' : SL(2, ℤ)) 1 0 -
-        ((g : SL(2, ℤ)) 1 0 + (g' : SL(2, ℤ)) 1 0) =
-      (g : SL(2, ℤ)) 1 0 * ((g' : SL(2, ℤ)) 0 0 - 1) + ((g : SL(2, ℤ)) 1 1 - 1) * (g' : SL(2, ℤ)) 1 0 := by ring
-    rw [e]
-    refine dvd_add ?_ ?_
-    · rw [mul_comm (4 : ℤ)]; exact mul_dvd_mul (hc g) ha'
-    · exact mul_dvd_mul hd₀ (hc g')
-  let f : ↥(Gamma0 M' ⊓ Gamma 4) →* Multiplicative (ZMod (4 * d)) :=
-    { toFun := fun g => Multiplicative.ofAdd ((((g : SL(2, ℤ)) 1 0 : ℤ) : ZMod (4 * d)))
-      map_one' := by simp
-      map_mul' := fun g g' => by
-        rw [← ofAdd_add, ← Int.cast_add]
-        congr 1
-        rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
-        exact dvd_sub_comm.mp (hmul g g') }
-  have hker : (Gamma0 M' ⊓ Gamma 4 ⊓ Gamma0 (4 * d)).subgroupOf (Gamma0 M' ⊓ Gamma 4) = f.ker := by
-    ext g
-    rw [Subgroup.mem_subgroupOf, MonoidHom.mem_ker, Subgroup.mem_inf]
-    show (g : SL(2, ℤ)) ∈ Gamma0 M' ⊓ Gamma 4 ∧ (g : SL(2, ℤ)) ∈ Gamma0 (4 * d) ↔
-      Multiplicative.ofAdd ((((g : SL(2, ℤ)) 1 0 : ℤ) : ZMod (4 * d))) = 1
-    rw [Gamma0_mem, ofAdd_eq_one]
-    exact ⟨fun h => h.2, fun h => ⟨g.2, h⟩⟩
-  rw [Subgroup.relIndex, hker, Subgroup.index_ker]
-  have hrange : f.range ≤ Subgroup.zpowers (Multiplicative.ofAdd (((d : ℤ)) : ZMod (4 * d))) := by
-    rintro _ ⟨g, rfl⟩
-    obtain ⟨k, hk⟩ := hc g
-    refine ⟨k, ?_⟩
-    show Multiplicative.ofAdd (((d : ℤ)) : ZMod (4 * d)) ^ k =
-      Multiplicative.ofAdd ((((g : SL(2, ℤ)) 1 0 : ℤ) : ZMod (4 * d)))
-    rw [hk, ← ofAdd_zsmul, zsmul_eq_mul, Int.cast_mul]
-    exact congrArg Multiplicative.ofAdd (mul_comm _ _)
-  have hcard : Nat.card (Subgroup.zpowers (Multiplicative.ofAdd (((d : ℤ)) : ZMod (4 * d)))) = 4 := by
-    rw [Nat.card_zpowers, orderOf_ofAdd_eq_addOrderOf, Int.cast_natCast,
-      ZMod.addOrderOf_coe d (mul_ne_zero four_ne_zero (NeZero.ne d)), Nat.gcd_eq_right (dvd_mul_left d 4),
-      Nat.mul_div_cancel _ (Nat.pos_of_ne_zero (NeZero.ne d))]
-  calc Nat.card f.range ∣ Nat.card (Subgroup.zpowers (Multiplicative.ofAdd (((d : ℤ)) : ZMod (4 * d)))) :=
-        Subgroup.card_dvd_of_le hrange
-    _ = 4 := hcard
-
-theorem pairD_jDeg0_iDeg0 [Invertible (2 : R)] [Invertible (6 : R)] [IsFreeGroup ↥(Gamma 4)]
-    (M M' d : ℕ) [NeZero M] [NeZero M'] [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M)
-    (x' : Additive ↥(Gamma0 M') →+ R) (y : Additive ↥(Gamma0 M) →+ R)
-    (hx' : IsParabolicHom (Gamma0 M') x') (hy : IsParabolicHom (Gamma0 M) y) :
-    pairD (Gamma 4) (Gamma0 M) (ModularCurve.PDPairing.jDeg0 M M' d R R hMM' hdd x') y =
-      pairD (Gamma 4) (Gamma0 M') x' (ModularCurve.PDPairing.iDeg0 M M' d R R hMM' hdd y) := by
-  haveI : NeZero (4 * d) := ⟨mul_ne_zero four_ne_zero (NeZero.ne d)⟩
-
-  haveI : Invertible (((Gamma0 M' ⊓ Gamma 4 ⊓ Gamma0 (4 * d)).relIndex (Gamma0 M' ⊓ Gamma 4) : ℕ) : R) :=
-    invertibleOfDvd48 _ (dvd_trans (relIndex_Gamma0_four_mul_dvd_four M' d
-      (dvd_trans hdd (Nat.div_dvd_of_dvd hMM'))) (by norm_num))
-  haveI : (ModularCurve.PDPairing.Gamma0Upper (4 * d)).FiniteIndex := inferInstance
-
-  have hd0 : (d : ℤ) ≠ 0 := by exact_mod_cast (NeZero.ne d)
-  have hP : ∀ g : ↥(Gamma0 M'), (g : SL(2, ℤ)) ∈ Gamma 4 →
-      ((g : SL(2, ℤ)) ∈ Gamma0 (4 * d) ↔
-        ((eDeg M M' d hMM' hdd g : ↥(PhiDeg M M' d hMM' hdd)) : SL(2, ℤ)) ∈ Gamma 4) := by
-    intro g hg4
-    obtain ⟨e00, e01, e10, e11⟩ := iotaDeg0_entries M M' d hMM' hdd g
-    rw [coe_eDeg, Gamma0_mem, Gamma_mem, e00, e01, e10, e11, ZMod.intCast_zmod_eq_zero_iff_dvd]
-    rw [Gamma_mem] at hg4
-    obtain ⟨h00, h01, h10, h11⟩ := hg4
-    have hb : ((((g : SL(2, ℤ)) 0 1 * d : ℤ)) : ZMod 4) = 0 := by push_cast; rw [h01, zero_mul]
-    constructor
-    · intro hc
-      refine ⟨h00, hb, ?_, h11⟩
-      rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
-      rw [Int.dvd_div_iff_mul_dvd (ModularCurve.PDPairing.dvd_entry0 M M' d hMM' hdd g)]
-      have : ((4 * d : ℕ) : ℤ) = (d : ℤ) * 4 := by push_cast; ring
-      rwa [this] at hc
-    · rintro ⟨-, -, hc, -⟩
-      rw [ZMod.intCast_zmod_eq_zero_iff_dvd, Int.dvd_div_iff_mul_dvd (ModularCurve.PDPairing.dvd_entry0 M M' d hMM' hdd g)] at hc
-      have : ((4 * d : ℕ) : ℤ) = (d : ℤ) * 4 := by push_cast; ring
-      rwa [this]
-  have hQ : ∀ h : ↥(PhiDeg M M' d hMM' hdd), (h : SL(2, ℤ)) ∈ Gamma 4 →
-      ((h : SL(2, ℤ)) ∈ ModularCurve.PDPairing.Gamma0Upper (4 * d) ↔
-        (((eDeg M M' d hMM' hdd).symm h : ↥(Gamma0 M')) : SL(2, ℤ)) ∈ Gamma 4) := by
-    intro h hh4
-    obtain ⟨g, rfl⟩ : ∃ g, eDeg M M' d hMM' hdd g = h := ⟨(eDeg M M' d hMM' hdd).symm h, MulEquiv.apply_symm_apply _ _⟩
-    rw [MulEquiv.symm_apply_apply]
-    obtain ⟨e00, e01, e10, e11⟩ := iotaDeg0_entries M M' d hMM' hdd g
-    rw [coe_eDeg, Gamma_mem, e00, e01, e10, e11] at hh4
-    obtain ⟨h00, h01, h10, h11⟩ := hh4
-    rw [coe_eDeg, ModularCurve.PDPairing.mem_Gamma0Upper, Gamma_mem, e01, ZMod.intCast_zmod_eq_zero_iff_dvd]
-    have h4d : ((4 * d : ℕ) : ℤ) = 4 * (d : ℤ) := by push_cast; ring
-    have hc4 : (((g : SL(2, ℤ)) 1 0 : ℤ) : ZMod 4) = 0 := by
-      rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at h10 ⊢
-      rw [Int.dvd_div_iff_mul_dvd (ModularCurve.PDPairing.dvd_entry0 M M' d hMM' hdd g)] at h10
-      exact dvd_trans (dvd_mul_left _ _) h10
-    rw [h4d]
-    constructor
-    · intro hb
-      refine ⟨h00, ?_, hc4, h11⟩
-      rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
-      exact (mul_dvd_mul_iff_right hd0).mp hb
-    · rintro ⟨-, hb, -, -⟩
-      rw [ZMod.intCast_zmod_eq_zero_iff_dvd] at hb
-      exact mul_dvd_mul hb (dvd_refl _)
-  have hdet : 0 < (!![(d : ℤ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ).det := by
-    rw [Matrix.det_fin_two_of]
-    simp only [mul_one, mul_zero, sub_zero]
-    exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne d)
-  rw [jDeg0_eq, iDeg0_eq]
-  exact pairD_cores_transport (Γ' := Gamma0 M') (Γ'' := Gamma0 M) (Φ'' := PhiDeg M M' d hMM' hdd)
-    (P := Gamma0 (4 * d)) (Q := ModularCurve.PDPairing.Gamma0Upper (4 * d)) (PhiDeg_le M M' d hMM' hdd) (eDeg M M' d hMM' hdd)
-    !![(d : ℤ), 0; 0, 1] hdet (eDeg_intertwine M M' d hMM' hdd) hP hQ x' y hx' hy
 
 section InstPD2
 
 variable (N ℓ : ℕ) [NeZero N] [NeZero ℓ]
 
-omit [NeZero N] [NeZero ℓ] in
-theorem Gamma0_mul_le : Gamma0 (N * ℓ) ≤ Gamma0 N := by
-  intro g hg
-  rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd] at hg ⊢
-  exact dvd_trans (by push_cast; exact Dvd.intro _ rfl) hg
-
-omit [NeZero ℓ] in
-theorem mul_div_eq : N * ℓ / N = ℓ := Nat.mul_div_cancel_left ℓ (Nat.pos_of_ne_zero (NeZero.ne N))
-
-omit [NeZero ℓ] in
-theorem dvd_mul_div : ℓ ∣ N * ℓ / N := by rw [mul_div_eq]
-
-omit [NeZero N] [NeZero ℓ] in
-
-theorem iDeg0_one_eq_res (φ : Additive ↥(Gamma0 N) →+ R) :
-    ModularCurve.PDPairing.iDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _) φ = res (Gamma0_mul_le N ℓ) φ := by
-  refine AddMonoidHom.ext fun g => ?_
-  obtain ⟨g, rfl⟩ : ∃ g₀ : ↥(Gamma0 (N * ℓ)), Additive.ofMul g₀ = g := ⟨Additive.toMul g, rfl⟩
-  show φ (Additive.ofMul (ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _) g)) =
-    φ (Additive.ofMul (Subgroup.inclusion (Gamma0_mul_le N ℓ) g))
-  have : ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _) g = Subgroup.inclusion (Gamma0_mul_le N ℓ) g := by
-    apply Subtype.ext
-    apply Matrix.SpecialLinearGroup.ext
-    intro i j
-    obtain ⟨e00, e01, e10, e11⟩ := iotaDeg0_entries N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _) g
-    fin_cases i <;> fin_cases j
-    · simpa using e00
-    · simpa using e01
-    · simpa using e10
-    · simpa using e11
-  rw [this]
-
-theorem heckeT0_eq_jDeg0 (φ : Additive ↥(Gamma0 N) →+ R) :
-    ModularCurve.PDPairing.heckeT0 N ℓ R φ =
-      ModularCurve.PDPairing.jDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) (res (Gamma0_mul_le N ℓ) φ) := by
-
-  have hmemNℓ : ∀ (h : ↥(Gamma0 N)) (hb : (ℓ : ℤ) ∣ (h : SL(2, ℤ)) 0 1),
-      ModularCurve.PDPairing.conjUpperMat ℓ (h : SL(2, ℤ)) hb ∈ Gamma0 (N * ℓ) := by
-    intro h hb
-    rw [Gamma0_mem, ModularCurve.PDPairing.conjUpperMat_apply_10, ZMod.intCast_zmod_eq_zero_iff_dvd]
-    have hN : (N : ℤ) ∣ (h : SL(2, ℤ)) 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp h.2)
-    push_cast
-    exact mul_dvd_mul hN (dvd_refl _)
-  have hιU : ∀ (h : ↥(Gamma0 N)) (hb : (ℓ : ℤ) ∣ (h : SL(2, ℤ)) 0 1),
-      ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)
-        ⟨ModularCurve.PDPairing.conjUpperMat ℓ (h : SL(2, ℤ)) hb, hmemNℓ h hb⟩ = h := by
-    intro h hb
-    apply Subtype.ext
-    exact ModularCurve.PDPairing.conjLowerMat_conjUpperMat ℓ (h : SL(2, ℤ)) hb
-      (by rw [ModularCurve.PDPairing.conjUpperMat_apply_10]; exact dvd_mul_left _ _)
-  have hK : ModularCurve.PDPairing.Gamma0HUpper N ℓ = (ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)).range := by
-    ext h
-    constructor
-    · intro hh
-      have hb : (ℓ : ℤ) ∣ (h : SL(2, ℤ)) 0 1 := ModularCurve.PDPairing.dvd_of_mem_Gamma0HUpper N ℓ ⟨h, hh⟩
-      exact ⟨_, hιU h hb⟩
-    · rintro ⟨g, rfl⟩
-      show ((ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) g : ↥(Gamma0 N)) : SL(2, ℤ)) ∈
-        ModularCurve.PDPairing.Gamma0Upper ℓ
-      rw [ModularCurve.PDPairing.mem_Gamma0Upper, (iotaDeg0_entries N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) g).2.1,
-        Int.cast_mul]
-      simp
-  show MonoidHom.toAdditiveLeft (MonoidHom.transfer ((AddMonoidHom.toMultiplicativeRight φ).comp (ModularCurve.PDPairing.conjL0 N ℓ))) =
-    MonoidHom.toAdditiveLeft (MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight
-      (ModularCurve.PDPairing.pushChar0 N (N * ℓ) ℓ R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) (res (Gamma0_mul_le N ℓ) φ))))
-  congr 1
-  refine transfer_eq_of_eq hK _ _ (fun h h₁ h₂ => ?_)
-  show Multiplicative.ofAdd (φ (Additive.ofMul (ModularCurve.PDPairing.conjL0 N ℓ ⟨h, h₁⟩))) =
-    Multiplicative.ofAdd (φ (Additive.ofMul (Subgroup.inclusion (Gamma0_mul_le N ℓ)
-      ((MonoidHom.ofInjective (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ))).symm
-        ⟨h, h₂⟩))))
-  congr 3
-  have hb : (ℓ : ℤ) ∣ (h : SL(2, ℤ)) 0 1 := ModularCurve.PDPairing.dvd_of_mem_Gamma0HUpper N ℓ ⟨h, h₁⟩
-  have hg₀ : (MonoidHom.ofInjective (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) ℓ (dvd_mul_right N ℓ)
-      (dvd_mul_div N ℓ))).symm ⟨h, h₂⟩ = ⟨ModularCurve.PDPairing.conjUpperMat ℓ (h : SL(2, ℤ)) hb, hmemNℓ h hb⟩ := by
-    apply ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)
-    apply Subtype.ext
-    rw [MonoidHom.apply_ofInjective_symm, hιU h hb]
-  rw [hg₀]
-  rfl
-
-theorem transfer_comp_equiv_rel {G G' A : Type*} [Group G] [Group G'] [CommGroup A] (σ : G ≃* G')
-    (L : Subgroup G) (L' : Subgroup G') [L.FiniteIndex] [L'.FiniteIndex] (hL : ∀ g, g ∈ L ↔ σ g ∈ L')
-    (χ : L →* A) (χ' : L' →* A) (hχ : ∀ (g : G) (h : g ∈ L) (h' : σ g ∈ L'), χ ⟨g, h⟩ = χ' ⟨σ g, h'⟩) :
-    (MonoidHom.transfer χ').comp σ.toMonoidHom = MonoidHom.transfer χ := by
-  have hK : L'.comap σ.toMonoidHom = L := by
-    ext g
-    rw [Subgroup.mem_comap]
-    exact (hL g).symm
-  ext g
-  rw [MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, ModularCurve.PDPairing.T1.transfer_congr σ L' χ' g]
-  revert g
-  rw [← MonoidHom.ext_iff]
-  exact transfer_eq_of_eq hK _ _ (fun g h₁ h₂ => (hχ g h₂ h₁).symm)
-
-theorem comp_conj_eq {G A : Type*} [Group G] [CommGroup A] (f : G →* A) (γ : G) :
-    f.comp (MulAut.conj γ).toMonoidHom = f := by
-  ext g
-  show f (γ * g * γ⁻¹) = f g
-  rw [map_mul, map_mul, map_inv, mul_comm (f γ) (f g), mul_assoc, mul_inv_cancel, mul_one]
-
-omit [NeZero N] [NeZero ℓ] in
-theorem iotaDeg0_one_eq (g : ↥(Gamma0 (N * ℓ))) :
-    ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _) g = Subgroup.inclusion (Gamma0_mul_le N ℓ) g := by
-  apply Subtype.ext
-  apply Matrix.SpecialLinearGroup.ext
-  intro i j
-  obtain ⟨e00, e01, e10, e11⟩ := iotaDeg0_entries N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _) g
-  fin_cases i <;> fin_cases j
-  · simpa using e00
-  · simpa using e01
-  · simpa using e10
-  · simpa using e11
-
-theorem D_mul_iotaDeg0 (k : ↥(Gamma0 (N * ℓ))) :
-    !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * (((ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) k :
-        ↥(Gamma0 N)) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      ((k : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] := by
-  obtain ⟨e00, e01, e10, e11⟩ := iotaDeg0_entries N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) k
-  have hc : (ℓ : ℤ) * ((k : SL(2, ℤ)) 1 0 / ℓ) = (k : SL(2, ℤ)) 1 0 :=
-    Int.mul_ediv_cancel' (ModularCurve.PDPairing.dvd_entry0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) k)
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, e00, e01, e10, e11, hc, mul_comm]
-
-omit [NeZero ℓ] in
-
-theorem conjUpperMat_mul_D (h : SL(2, ℤ)) (hb : (ℓ : ℤ) ∣ h 0 1) :
-    ((ModularCurve.PDPairing.conjUpperMat ℓ h hb : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] =
-      !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * ((h : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) := by
-  have hb' : (h : SL(2, ℤ)) 0 1 / ℓ * ℓ = (h : SL(2, ℤ)) 0 1 := Int.ediv_mul_cancel hb
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [ModularCurve.PDPairing.conjUpperMat, Matrix.mul_apply, Fin.sum_univ_two, hb', mul_comm]
-
-omit [NeZero ℓ] in
-
-theorem entries_of_intertwine (X Y : Matrix (Fin 2) (Fin 2) ℤ)
-    (h : X * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] = !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * Y) :
-    Y 0 1 = X 0 1 * ℓ ∧ X 1 0 = ℓ * Y 1 0 := by
-  have e := fun i j => congrArg (fun M : Matrix (Fin 2) (Fin 2) ℤ => M i j) h
-  have e01 := e 0 1
-  have e10 := e 1 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e10
-  exact ⟨e01.symm, e10⟩
-
-theorem coset_transport (γ₁ γ₂ g₀ g : SL(2, ℤ))
-    (hcoset : (!![(ℓ : ℤ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ) =
-      (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 0; 0, (ℓ : ℤ)] * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ))
-    (h : !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * (g₀ : Matrix (Fin 2) (Fin 2) ℤ) = (g : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)]) :
-    ((γ₁⁻¹ * g₀ * γ₁ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] =
-      !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) := by
-  have hDD' : (!![(1 : ℤ), 0; 0, (ℓ : ℤ)] : Matrix (Fin 2) (Fin 2) ℤ) * !![(ℓ : ℤ), 0; 0, 1] = (ℓ : ℤ) • 1 := by
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-  have hD'smul : ∀ M : Matrix (Fin 2) (Fin 2) ℤ, M * ((ℓ : ℤ) • 1) = ((ℓ : ℤ) • 1) * M := by
-    intro M; rw [Matrix.mul_smul, Matrix.mul_one, Matrix.smul_mul, Matrix.one_mul]
-  have hdetD : (!![(1 : ℤ), 0; 0, (ℓ : ℤ)] : Matrix (Fin 2) (Fin 2) ℤ).det ≠ 0 := by
-    rw [Matrix.det_fin_two_of]; simp [NeZero.ne ℓ]
-
-  have e1 : (g₀ : Matrix (Fin 2) (Fin 2) ℤ) * !![(ℓ : ℤ), 0; 0, 1] = !![(ℓ : ℤ), 0; 0, 1] * (g : Matrix (Fin 2) (Fin 2) ℤ) := by
-    apply cancel_det hdetD
-    rw [← Matrix.mul_assoc, h, Matrix.mul_assoc, hDD', ← Matrix.mul_assoc, hDD', hD'smul]
-
-  have hx : (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * ((γ₁⁻¹ * g₀ * γ₁ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-      (g₀ : Matrix (Fin 2) (Fin 2) ℤ) * (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) := by
-    rw [← Matrix.SpecialLinearGroup.coe_mul, ← Matrix.SpecialLinearGroup.coe_mul]
-    congr 1; group
-  have hy : ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) =
-      (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) * (g : Matrix (Fin 2) (Fin 2) ℤ) := by
-    rw [← Matrix.SpecialLinearGroup.coe_mul, ← Matrix.SpecialLinearGroup.coe_mul]
-    congr 1; group
-  have hdet1 : (γ₁ : Matrix (Fin 2) (Fin 2) ℤ).det ≠ 0 := by rw [Matrix.SpecialLinearGroup.det_coe]; exact one_ne_zero
-  have hdet2 : (γ₂ : Matrix (Fin 2) (Fin 2) ℤ).det ≠ 0 := by rw [Matrix.SpecialLinearGroup.det_coe]; exact one_ne_zero
-  apply cancel_det hdet1
-  apply cancel_det_right hdet2
-  calc (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * (((γ₁⁻¹ * g₀ * γ₁ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)]) *
-        (γ₂ : Matrix (Fin 2) (Fin 2) ℤ)
-      = (g₀ : Matrix (Fin 2) (Fin 2) ℤ) * ((γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 0; 0, (ℓ : ℤ)] *
-          (γ₂ : Matrix (Fin 2) (Fin 2) ℤ)) := by
-          rw [← Matrix.mul_assoc, hx]; simp only [Matrix.mul_assoc]
-    _ = (g₀ : Matrix (Fin 2) (Fin 2) ℤ) * !![(ℓ : ℤ), 0; 0, 1] := by rw [← hcoset]
-    _ = !![(ℓ : ℤ), 0; 0, 1] * (g : Matrix (Fin 2) (Fin 2) ℤ) := e1
-    _ = (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 0; 0, (ℓ : ℤ)] * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) *
-          (g : Matrix (Fin 2) (Fin 2) ℤ) := by rw [← hcoset]
-    _ = (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * (!![(1 : ℤ), 0; 0, (ℓ : ℤ)] *
-          ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) := by
-          simp only [Matrix.mul_assoc, hy]
-
-theorem Gamma0HUpper_eq_range :
-    ModularCurve.PDPairing.Gamma0HUpper N ℓ = (ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)).range := by
-  have hmemNℓ : ∀ (h : ↥(Gamma0 N)) (hb : (ℓ : ℤ) ∣ (h : SL(2, ℤ)) 0 1),
-      ModularCurve.PDPairing.conjUpperMat ℓ (h : SL(2, ℤ)) hb ∈ Gamma0 (N * ℓ) := by
-    intro h hb
-    rw [Gamma0_mem, ModularCurve.PDPairing.conjUpperMat_apply_10, ZMod.intCast_zmod_eq_zero_iff_dvd]
-    have hN : (N : ℤ) ∣ (h : SL(2, ℤ)) 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp h.2)
-    push_cast
-    exact mul_dvd_mul hN (dvd_refl _)
-  ext h
-  constructor
-  · intro hh
-    have hb : (ℓ : ℤ) ∣ (h : SL(2, ℤ)) 0 1 := ModularCurve.PDPairing.dvd_of_mem_Gamma0HUpper N ℓ ⟨h, hh⟩
-    refine ⟨⟨ModularCurve.PDPairing.conjUpperMat ℓ (h : SL(2, ℤ)) hb, hmemNℓ h hb⟩, Subtype.ext ?_⟩
-    exact ModularCurve.PDPairing.conjLowerMat_conjUpperMat ℓ (h : SL(2, ℤ)) hb
-      (by rw [ModularCurve.PDPairing.conjUpperMat_apply_10]; exact dvd_mul_left _ _)
-  · rintro ⟨g, rfl⟩
-    show ((ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) g : ↥(Gamma0 N)) : SL(2, ℤ)) ∈
-      ModularCurve.PDPairing.Gamma0Upper ℓ
-    rw [ModularCurve.PDPairing.mem_Gamma0Upper, (iotaDeg0_entries N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) g).2.1,
-      Int.cast_mul]
-    simp
-
-omit [NeZero N] [NeZero ℓ] in
-
-theorem mem_range_iotaDeg0_one (g : ↥(Gamma0 N)) :
-    g ∈ (ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _)).range ↔ (g : SL(2, ℤ)) ∈ Gamma0 (N * ℓ) := by
-  constructor
-  · rintro ⟨k, rfl⟩
-    rw [iotaDeg0_one_eq]
-    exact k.2
-  · intro hg
-    exact ⟨⟨g, hg⟩, by rw [iotaDeg0_one_eq]; rfl⟩
-
-theorem jDeg0_iDeg0_symm (hℓN : Nat.Coprime ℓ N) (ψ : Additive ↥(Gamma0 N) →+ R) :
-    ModularCurve.PDPairing.jDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)
-        (ModularCurve.PDPairing.iDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _) ψ) =
-      ModularCurve.PDPairing.jDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _)
-        (ModularCurve.PDPairing.iDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) ψ) := by
-  obtain ⟨γ₁, γ₂, hγ₁, hγ₂, hcoset⟩ := hecke_coset_symm N ℓ hℓN
-  haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩
-
-  have hdetD : (!![(1 : ℤ), 0; 0, (ℓ : ℤ)] : Matrix (Fin 2) (Fin 2) ℤ).det ≠ 0 := by
-    rw [Matrix.det_fin_two_of]; simp [NeZero.ne ℓ]
-  let ιℓ := ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)
-  let ι₁ := ModularCurve.PDPairing.iotaDeg0 N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _)
-  let σ : ↥(Gamma0 N) ≃* ↥(Gamma0 N) := MulAut.conj (⟨γ₂, hγ₂⟩ : ↥(Gamma0 N))
-  have hσ : ∀ g : ↥(Gamma0 N), ((σ g : ↥(Gamma0 N)) : SL(2, ℤ)) = γ₂ * g * γ₂⁻¹ := fun g => rfl
-
-  have hA : ∀ g : ↥(Gamma0 N), g ∈ ι₁.range ↔ σ g ∈ ιℓ.range := by
-    intro g
-    rw [mem_range_iotaDeg0_one, ← Gamma0HUpper_eq_range]
-    constructor
-    · intro hg
-
-      have h1 := coset_transport ℓ γ₁ γ₂ _ _ hcoset (D_mul_iotaDeg0 N ℓ ⟨g, hg⟩)
-      show ((σ g : ↥(Gamma0 N)) : SL(2, ℤ)) ∈ ModularCurve.PDPairing.Gamma0Upper ℓ
-      rw [ModularCurve.PDPairing.mem_Gamma0Upper, hσ, ZMod.intCast_zmod_eq_zero_iff_dvd]
-      have e01 := (entries_of_intertwine ℓ _ _ h1).1
-      exact ⟨_, by rw [e01, mul_comm]⟩
-    · intro hh
-      have hb : (ℓ : ℤ) ∣ ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ))) 0 1 := by
-        have := ModularCurve.PDPairing.dvd_of_mem_Gamma0HUpper N ℓ ⟨σ g, hh⟩
-        rwa [hσ] at this
-
-      have h3 := conjUpperMat_mul_D ℓ (γ₂ * g * γ₂⁻¹) hb
-
-      have hDD' : (!![(1 : ℤ), 0; 0, (ℓ : ℤ)] : Matrix (Fin 2) (Fin 2) ℤ) * !![(ℓ : ℤ), 0; 0, 1] = (ℓ : ℤ) • 1 := by
-        ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-      have hdet1 : (γ₁ : Matrix (Fin 2) (Fin 2) ℤ).det ≠ 0 := by
-        rw [Matrix.SpecialLinearGroup.det_coe]; exact one_ne_zero
-      have hdetD' : (!![(ℓ : ℤ), 0; 0, 1] : Matrix (Fin 2) (Fin 2) ℤ).det ≠ 0 := by
-        rw [Matrix.det_fin_two_of]; simp [NeZero.ne ℓ]
-      set g' : SL(2, ℤ) := ModularCurve.PDPairing.conjUpperMat ℓ (γ₂ * g * γ₂⁻¹) hb with hg'
-      have h4 : !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * ((γ₁ * g' * γ₁⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-          ((g : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] := by
-        apply cancel_det_right hdet1
-        apply cancel_det_right hdetD
-        apply cancel_det_right (a := (γ₂ : Matrix (Fin 2) (Fin 2) ℤ))
-          (by rw [Matrix.SpecialLinearGroup.det_coe]; exact one_ne_zero)
-        have hx : ((γ₁ * g' * γ₁⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) =
-            (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * (g' : Matrix (Fin 2) (Fin 2) ℤ) := by
-          rw [← Matrix.SpecialLinearGroup.coe_mul, ← Matrix.SpecialLinearGroup.coe_mul]; congr 1; group
-        have hy : ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) =
-            (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) * (g : Matrix (Fin 2) (Fin 2) ℤ) := by
-          rw [← Matrix.SpecialLinearGroup.coe_mul, ← Matrix.SpecialLinearGroup.coe_mul]; congr 1; group
-        calc !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * ((γ₁ * g' * γ₁⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) *
-              (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ)
-            = !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * ((g' : Matrix (Fin 2) (Fin 2) ℤ) *
-                !![(1 : ℤ), 0; 0, (ℓ : ℤ)]) * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) := by
-                rw [Matrix.mul_assoc (!![(1 : ℤ), 0; 0, (ℓ : ℤ)]), hx]; simp only [Matrix.mul_assoc]
-          _ = !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * (!![(1 : ℤ), 0; 0, (ℓ : ℤ)] *
-                ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ)) * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) := by rw [h3]
-          _ = !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * ((γ₁ : Matrix (Fin 2) (Fin 2) ℤ) * !![1, 0; 0, (ℓ : ℤ)] *
-                (γ₂ : Matrix (Fin 2) (Fin 2) ℤ)) * (g : Matrix (Fin 2) (Fin 2) ℤ) := by
-                simp only [Matrix.mul_assoc, hy]
-          _ = !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * !![(ℓ : ℤ), 0; 0, 1] * (g : Matrix (Fin 2) (Fin 2) ℤ) := by rw [← hcoset]
-          _ = (g : Matrix (Fin 2) (Fin 2) ℤ) * (!![(1 : ℤ), 0; 0, (ℓ : ℤ)] * !![(ℓ : ℤ), 0; 0, 1]) := by
-                rw [hDD', Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
-          _ = (g : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * ((γ₁ : Matrix (Fin 2) (Fin 2) ℤ) *
-                !![1, 0; 0, (ℓ : ℤ)] * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ)) := by rw [← hcoset, Matrix.mul_assoc]
-          _ = (g : Matrix (Fin 2) (Fin 2) ℤ) * !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * (γ₁ : Matrix (Fin 2) (Fin 2) ℤ) *
-                !![(1 : ℤ), 0; 0, (ℓ : ℤ)] * (γ₂ : Matrix (Fin 2) (Fin 2) ℤ) := by simp only [Matrix.mul_assoc]
-
-      have hmem : (γ₁ * g' * γ₁⁻¹ : SL(2, ℤ)) ∈ Gamma0 N := by
-        refine (Gamma0 N).mul_mem ((Gamma0 N).mul_mem hγ₁ ?_) ((Gamma0 N).inv_mem hγ₁)
-        have : ModularCurve.PDPairing.conjUpperMat ℓ (γ₂ * g * γ₂⁻¹) hb ∈ Gamma0 (N * ℓ) := by
-          rw [Gamma0_mem, ModularCurve.PDPairing.conjUpperMat_apply_10, ZMod.intCast_zmod_eq_zero_iff_dvd]
-          have hN : (N : ℤ) ∣ ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ))) 1 0 := by
-            have := Gamma0_mem.mp (σ g).2
-            rw [hσ] at this
-            exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp this
-          push_cast
-          exact mul_dvd_mul hN (dvd_refl _)
-        exact Gamma0_mul_le N ℓ this
-      have e10 := (entries_of_intertwine ℓ _ _ h4.symm).2
-      rw [Gamma0_mem, ZMod.intCast_zmod_eq_zero_iff_dvd]
-      have hN' : (N : ℤ) ∣ ((γ₁ * g' * γ₁⁻¹ : SL(2, ℤ))) 1 0 := (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).mp (Gamma0_mem.mp hmem)
-      rw [e10]
-      push_cast
-      rw [mul_comm (N : ℤ) (ℓ : ℤ)]
-      exact mul_dvd_mul (dvd_refl _) hN'
-
-  show MonoidHom.toAdditiveLeft (MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight
-      (ModularCurve.PDPairing.pushChar0 N (N * ℓ) ℓ R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)
-        (ModularCurve.PDPairing.iDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _) ψ)))) =
-    MonoidHom.toAdditiveLeft (MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight
-      (ModularCurve.PDPairing.pushChar0 N (N * ℓ) 1 R (dvd_mul_right N ℓ) (one_dvd _)
-        (ModularCurve.PDPairing.iDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) ψ))))
-  congr 1
-
-  rw [← transfer_comp_equiv_rel σ ι₁.range ιℓ.range hA _ _ ?hχ, comp_conj_eq]
-  case hχ =>
-    intro g h₁ hℓ'
-
-    show Multiplicative.ofAdd (ψ (Additive.ofMul (ιℓ ((MonoidHom.ofInjective
-        (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _))).symm ⟨g, h₁⟩)))) =
-      Multiplicative.ofAdd (ψ (Additive.ofMul (ι₁ ((MonoidHom.ofInjective
-        (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ))).symm ⟨σ g, hℓ'⟩))))
-    congr 1
-    set k := (MonoidHom.ofInjective (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _))).symm
-      ⟨g, h₁⟩ with hk
-    set k' := (MonoidHom.ofInjective (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) ℓ (dvd_mul_right N ℓ)
-      (dvd_mul_div N ℓ))).symm ⟨σ g, hℓ'⟩ with hk'
-    have hkg : ((k : ↥(Gamma0 (N * ℓ))) : SL(2, ℤ)) = (g : SL(2, ℤ)) := by
-      have e := MonoidHom.apply_ofInjective_symm
-        (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _)) ⟨g, h₁⟩
-      rw [← hk, iotaDeg0_one_eq] at e
-      exact congrArg (fun x : ↥(Gamma0 N) => (x : SL(2, ℤ))) e
-    have hk'σ : ιℓ k' = σ g := by
-      have e := MonoidHom.apply_ofInjective_symm
-        (ModularCurve.PDPairing.iotaDeg0_injective N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ)) ⟨σ g, hℓ'⟩
-      rw [← hk'] at e
-      exact e
-
-    have hF1 := D_mul_iotaDeg0 N ℓ k
-    rw [hkg] at hF1
-    have hT := coset_transport ℓ γ₁ γ₂ _ _ hcoset hF1
-    have hF1' := D_mul_iotaDeg0 N ℓ k'
-    have hk'mat : (((ιℓ k' : ↥(Gamma0 N)) : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) =
-        ((γ₂ * g * γ₂⁻¹ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ) := by rw [hk'σ, hσ]
-    rw [hk'mat] at hF1'
-
-    have hkk : ((k' : ↥(Gamma0 (N * ℓ))) : SL(2, ℤ)) = γ₁⁻¹ * ((ιℓ k : ↥(Gamma0 N)) : SL(2, ℤ)) * γ₁ := by
-      apply Matrix.SpecialLinearGroup.ext
-      intro i j
-      have := cancel_det_right hdetD (hF1'.symm.trans hT.symm)
-      rw [this]
-
-    have : ι₁ k' = (⟨γ₁, hγ₁⟩ : ↥(Gamma0 N))⁻¹ * ιℓ k * ⟨γ₁, hγ₁⟩ := by
-      apply Subtype.ext
-      rw [iotaDeg0_one_eq]
-      exact hkk
-    rw [this, ofMul_mul, ofMul_mul, ofMul_inv, map_add, map_add, map_neg]
-    abel
-
 end InstPD2
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.TD"
-
-theorem pairD_hecke_selfAdjoint [Invertible (2 : R)] [Invertible (6 : R)] [IsFreeGroup ↥(Gamma 4)]
-    (N ℓ : ℕ) [NeZero N] [NeZero ℓ] (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ N)
-    (φ ψ : Additive ↥(Gamma0 N) →+ R) (hφ : IsParabolicHom (Gamma0 N) φ) (hψ : IsParabolicHom (Gamma0 N) ψ) :
-    pairD (Gamma 4) (Gamma0 N) (ModularCurve.PDPairing.heckeT0 N ℓ R φ) ψ =
-      pairD (Gamma 4) (Gamma0 N) φ (ModularCurve.PDPairing.heckeT0 N ℓ R ψ) := by
-  haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) (NeZero.ne ℓ)⟩
-  have hcop : Nat.Coprime ℓ N := (Nat.Prime.coprime_iff_not_dvd hℓ).mpr hℓN
-  have hpar1 : ∀ χ : Additive ↥(Gamma0 N) →+ R, IsParabolicHom (Gamma0 N) χ →
-      IsParabolicHom (Gamma0 (N * ℓ)) (ModularCurve.PDPairing.iDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _) χ) :=
-    fun χ hχ => ModularCurve.PDPairing.iDeg0_mem_parabolicHoms R N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _) χ hχ
-  have hparℓ : ∀ χ : Additive ↥(Gamma0 N) →+ R, IsParabolicHom (Gamma0 N) χ →
-      IsParabolicHom (Gamma0 (N * ℓ)) (ModularCurve.PDPairing.iDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) χ) :=
-    fun χ hχ => ModularCurve.PDPairing.iDeg0_mem_parabolicHoms R N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) χ hχ
-  have hL : pairD (Gamma 4) (Gamma0 N) (ModularCurve.PDPairing.heckeT0 N ℓ R φ) ψ =
-      pairD (Gamma 4) (Gamma0 (N * ℓ)) (ModularCurve.PDPairing.iDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _) φ)
-        (ModularCurve.PDPairing.iDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) ψ) := by
-    rw [heckeT0_eq_jDeg0 N ℓ φ, ← iDeg0_one_eq_res N ℓ φ,
-      pairD_jDeg0_iDeg0 N (N * ℓ) ℓ (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) _ ψ (hpar1 φ hφ) hψ]
-  have hR : pairD (Gamma 4) (Gamma0 N) φ (ModularCurve.PDPairing.heckeT0 N ℓ R ψ) =
-      pairD (Gamma 4) (Gamma0 (N * ℓ)) (ModularCurve.PDPairing.iDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _) φ)
-        (ModularCurve.PDPairing.iDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) ψ) := by
-    rw [heckeT0_eq_jDeg0 N ℓ ψ, ← iDeg0_one_eq_res N ℓ ψ, jDeg0_iDeg0_symm N ℓ hcop ψ,
-      pairD_swap (Gamma 4) (Gamma0 N)
-        (ModularCurve.PDPairing.jDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _)
-          (ModularCurve.PDPairing.iDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) ψ)) φ,
-      pairD_jDeg0_iDeg0 N (N * ℓ) 1 (dvd_mul_right N ℓ) (one_dvd _) _ φ (hparℓ ψ hψ) hφ,
-      pairD_swap (Gamma 4) (Gamma0 (N * ℓ)) (ModularCurve.PDPairing.iDeg0 N (N * ℓ) 1 R R (dvd_mul_right N ℓ) (one_dvd _) φ)
-        (ModularCurve.PDPairing.iDeg0 N (N * ℓ) ℓ R R (dvd_mul_right N ℓ) (dvd_mul_div N ℓ) ψ), neg_neg]
-  exact hL.trans hR.symm
 
 theorem isPar_iff_isParabolicHom (Γ' : Subgroup SL(2, ℤ)) (φ : Additive Γ' →+ R) :
     IsPar Γ' φ ↔ IsParabolicHom Γ' φ := Iff.rfl
@@ -11979,18 +10248,6 @@ noncomputable scoped instance isFreeGroup_Gamma_four : IsFreeGroup ↥(Gamma 4) 
 noncomputable scoped instance invertibleTwoRat : Invertible (2 : ℚ) := invertibleOfNonzero (by norm_num)
 noncomputable scoped instance invertibleSixRat : Invertible (6 : ℚ) := invertibleOfNonzero (by norm_num)
 
-theorem isParabolicHom_zero (Γ : Subgroup SL(2, ℤ)) : IsParabolicHom Γ (0 : Additive Γ →+ ℚ) :=
-  fun _ _ => rfl
-
-theorem jointInhabitant_PD2 :
-    pairD (Gamma 4) (Gamma0 11) (ModularCurve.PDPairing.heckeT0 11 2 ℚ 0) 0 = pairD (Gamma 4) (Gamma0 11) 0 (ModularCurve.PDPairing.heckeT0 11 2 ℚ 0) :=
-  pairD_hecke_selfAdjoint (R := ℚ) 11 2 Nat.prime_two (by norm_num) 0 0 (isParabolicHom_zero _) (isParabolicHom_zero _)
-
-theorem jointInhabitant_PD3 :
-    pairD (Gamma 4) (Gamma0 11) (ModularCurve.PDPairing.jDeg0 11 22 2 ℚ ℚ (by norm_num) (by norm_num) 0) 0 =
-      pairD (Gamma 4) (Gamma0 22) 0 (ModularCurve.PDPairing.iDeg0 11 22 2 ℚ ℚ (by norm_num) (by norm_num) 0) :=
-  pairD_jDeg0_iDeg0 (R := ℚ) 11 22 2 (by norm_num) (by norm_num) 0 0 (isParabolicHom_zero _) (isParabolicHom_zero _)
-
 end JointInhabitants
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.TD"
 
@@ -12000,74 +10257,12 @@ p2m_open "CongruenceSubgroup P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_m
 
 variable {R : Type*} [CommRing R] [Invertible (2 : R)] [Invertible (6 : R)]
 
-theorem neZero_left_of_mul (N q' : ℕ) [h : NeZero (N * q')] : NeZero N :=
-  ⟨fun hN => h.out (by rw [hN, zero_mul])⟩
-
-theorem dvd_mul_div_left (N q' : ℕ) [NeZero N] : q' ∣ N * q' / N :=
-  ⟨1, by rw [Nat.mul_div_cancel_left q' (Nat.pos_of_ne_zero (NeZero.ne N)), mul_one]⟩
-
-theorem P2_of_PD2_upper (N q' ℓ : ℕ) [NeZero (N * q')] [NeZero ℓ] (hℓ : ℓ.Prime) (hℓNq : ¬ ℓ ∣ N * q')
-    (φ ψ : Additive ↥(Gamma0 (N * q')) →+ R)
-    (hφ : IsParabolicHom (Gamma0 (N * q')) φ) (hψ : IsParabolicHom (Gamma0 (N * q')) ψ) :
-    pairD (Gamma 4) (Gamma0 (N * q')) (ModularCurve.PDPairing.heckeT0 (N * q') ℓ R φ) ψ =
-      pairD (Gamma 4) (Gamma0 (N * q')) φ (ModularCurve.PDPairing.heckeT0 (N * q') ℓ R ψ) :=
-  pairD_hecke_selfAdjoint (N * q') ℓ hℓ hℓNq φ ψ hφ hψ
-
-theorem P2_of_PD2_lower (N q' ℓ : ℕ) [NeZero (N * q')] [NeZero ℓ] (hℓ : ℓ.Prime) (hℓNq : ¬ ℓ ∣ N * q')
-    (φ ψ : Additive ↥(Gamma0 N) →+ R)
-    (hφ : IsParabolicHom (Gamma0 N) φ) (hψ : IsParabolicHom (Gamma0 N) ψ) :
-    haveI := neZero_left_of_mul N q'
-    pairD (Gamma 4) (Gamma0 N) (ModularCurve.PDPairing.heckeT0 N ℓ R φ) ψ =
-      pairD (Gamma 4) (Gamma0 N) φ (ModularCurve.PDPairing.heckeT0 N ℓ R ψ) := by
-  haveI := neZero_left_of_mul N q'
-  exact pairD_hecke_selfAdjoint N ℓ hℓ (fun h => hℓNq (dvd_mul_of_dvd_left h q')) φ ψ hφ hψ
-
-theorem P3_of_PD3_iota0 (N q' : ℕ) [NeZero (N * q')] [NeZero q']
-    (x' : Additive ↥(Gamma0 (N * q')) →+ R) (y : Additive ↥(Gamma0 N) →+ R)
-    (hx' : IsParabolicHom (Gamma0 (N * q')) x') (hy : IsParabolicHom (Gamma0 N) y) :
-    haveI := neZero_left_of_mul N q'
-    pairD (Gamma 4) (Gamma0 N) (ModularCurve.PDPairing.jDeg0 N (N * q') 1 R R (dvd_mul_right N q') (one_dvd _) x') y =
-      pairD (Gamma 4) (Gamma0 (N * q')) x'
-        (ModularCurve.PDPairing.iDeg0 N (N * q') 1 R R (dvd_mul_right N q') (one_dvd _) y) := by
-  haveI := neZero_left_of_mul N q'
-  exact pairD_jDeg0_iDeg0 N (N * q') 1 (dvd_mul_right N q') (one_dvd _) x' y hx' hy
-
-theorem P3_of_PD3_iota1 (N q' : ℕ) [NeZero (N * q')] [NeZero q']
-    (x' : Additive ↥(Gamma0 (N * q')) →+ R) (y : Additive ↥(Gamma0 N) →+ R)
-    (hx' : IsParabolicHom (Gamma0 (N * q')) x') (hy : IsParabolicHom (Gamma0 N) y) :
-    haveI := neZero_left_of_mul N q'
-    pairD (Gamma 4) (Gamma0 N)
-        (ModularCurve.PDPairing.jDeg0 N (N * q') q' R R (dvd_mul_right N q') (dvd_mul_div_left N q') x') y =
-      pairD (Gamma 4) (Gamma0 (N * q')) x'
-        (ModularCurve.PDPairing.iDeg0 N (N * q') q' R R (dvd_mul_right N q') (dvd_mul_div_left N q') y) := by
-  haveI := neZero_left_of_mul N q'
-  exact pairD_jDeg0_iDeg0 N (N * q') q' (dvd_mul_right N q') (dvd_mul_div_left N q') x' y hx' hy
-
 end ShapeDiff
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.TD"
 
 section DefPDInhabitants
 
 p2m_open "CongruenceSubgroup ModularCurve.Period P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Period"
-
-theorem defpd_inhabitant_pairZ :
-    ModularCurve.PDPairing.pairZ 11 ⟨0, Submodule.zero_mem _⟩ ⟨0, Submodule.zero_mem _⟩ =
-      ModularCurve.PDPairing.pairZFun 11 0 0 := rfl
-
-theorem defpd_inhabitant_pairZFun : ∃ z : ℤ, ModularCurve.PDPairing.pairZFun 11 0 0 = z := ⟨_, rfl⟩
-
-theorem defpd_inhabitant_pairD :
-    ∃ r : ℚ, ModularCurve.PDPairing.pairD (Gamma 4) (Gamma0 11) (0 : Additive ↥(Gamma0 11) →+ ℚ) 0 = r :=
-  ⟨_, rfl⟩
-
-theorem defpd_inhabitant_pairF :
-    ∃ r : ℚ, ModularCurve.PDPairing.pairF (Gamma 4) (0 : Additive ↥(Gamma 4) →+ ℚ) 0 = r := ⟨_, rfl⟩
-
-theorem defpd_inhabitant_heckeT0 : ModularCurve.PDPairing.heckeT0 11 2 ℤ 0 = 0 := map_zero _
-theorem defpd_inhabitant_iDeg0 :
-    ModularCurve.PDPairing.iDeg0 11 22 2 ℤ ℤ (by norm_num) (by norm_num) 0 = 0 := map_zero _
-theorem defpd_inhabitant_jDeg0 :
-    ModularCurve.PDPairing.jDeg0 11 22 2 ℤ ℤ (by norm_num) (by norm_num) 0 = 0 := map_zero _
 
 end DefPDInhabitants
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.TD"
@@ -12116,84 +10311,6 @@ theorem isParabolicHom_castChar {Γ : Subgroup SL(2, ℤ)} {A B : Type*} [AddCom
     (f : A →+ B) {φ : Additive Γ →+ A} (hφ : IsParabolicHom Γ φ) : IsParabolicHom Γ (castChar f φ) :=
   fun γ hγ => by rw [castChar_apply, hφ γ hγ, map_zero]
 
-theorem coresAdd_castChar {G : Type*} [Group G] (K : Subgroup G) [K.FiniteIndex] {A B : Type*} [AddCommGroup A]
-    [AddCommGroup B] (f : A →+ B) (φ : Additive ↥K →+ A) :
-    ModularCurve.PDPairing.coresAdd K (castChar f φ) = castChar f (ModularCurve.PDPairing.coresAdd K φ) := by
-  ext g
-  simp only [ModularCurve.PDPairing.coresAdd, MonoidHom.toAdditiveLeft_apply_apply, castChar_apply,
-    MonoidHom.transfer_def _ default, Subgroup.leftTransversals.diff, toAdd_prod,
-    AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd, map_sum]
-
-theorem heckeT0_castChar (M ℓ : ℕ) [NeZero ℓ] {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A →+ B)
-    (φ : Additive ↥(Gamma0 M) →+ A) :
-    ModularCurve.PDPairing.heckeT0 M ℓ B (castChar f φ) = castChar f (ModularCurve.PDPairing.heckeT0 M ℓ A φ) := by
-  ext g
-  simp only [ModularCurve.PDPairing.heckeT0_apply, MonoidHom.toAdditiveLeft_apply_apply, castChar_apply,
-    MonoidHom.transfer_def _ default, Subgroup.leftTransversals.diff, toAdd_prod, MonoidHom.comp_apply,
-    AddMonoidHom.toMultiplicativeRight_apply_apply, toAdd_ofAdd, map_sum]
-
-theorem iDeg0_castChar (M M' d : ℕ) [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M) {A B : Type*} [CommRing A]
-    [CommRing B] (f : A →+ B) (φ : Additive ↥(Gamma0 M) →+ A) :
-    ModularCurve.PDPairing.iDeg0 M M' d B B hMM' hdd (castChar f φ) =
-      castChar f (ModularCurve.PDPairing.iDeg0 M M' d A A hMM' hdd φ) := by
-  ext; rfl
-
-theorem jDeg0_castChar (M M' d : ℕ) [NeZero M'] [NeZero d] (hMM' : M ∣ M') (hdd : d ∣ M' / M) {A B : Type*}
-    [CommRing A] [CommRing B] (f : A →+ B) (φ : Additive ↥(Gamma0 M') →+ A) :
-    ModularCurve.PDPairing.jDeg0 M M' d B B hMM' hdd (castChar f φ) =
-      castChar f (ModularCurve.PDPairing.jDeg0 M M' d A A hMM' hdd φ) := by
-  show ModularCurve.PDPairing.coresAdd _ (ModularCurve.PDPairing.pushChar0 M M' d B hMM' hdd (castChar f φ)) =
-    castChar f (ModularCurve.PDPairing.coresAdd _ (ModularCurve.PDPairing.pushChar0 M M' d A hMM' hdd φ))
-  rw [← coresAdd_castChar]
-  rfl
-
-abbrev ratChar {G : Type*} [MulOneClass G] (φ : Additive G →+ ℤ) : Additive G →+ ℚ :=
-  castChar (Int.castRingHom ℚ).toAddMonoidHom φ
-
-theorem pairZFun_cast [IsFreeGroup ↥(Gamma 4)] (N : ℕ) [NeZero N] (φ ψ : Additive ↥(Gamma0 N) →+ ℤ) :
-    ((ModularCurve.PDPairing.pairZFun N φ ψ : ℤ) : ℚ) =
-      96 * pairD (Gamma 4) (Gamma0 N) (ratChar φ) (ratChar ψ) := by
-  have hn : (Gamma0 N ⊓ Gamma 4).relIndex (Gamma0 N) ∣ 48 := index_Gamma_four ▸ relIndex_inf_Gamma4_dvd (Gamma0 N)
-  have hn0 : (((Gamma0 N ⊓ Gamma 4).relIndex (Gamma0 N) : ℕ) : ℚ) ≠ 0 := by
-    have : (Gamma0 N ⊓ Gamma 4).relIndex (Gamma0 N) ≠ 0 := fun h => by rw [h] at hn; exact absurd hn (by decide)
-    exact_mod_cast this
-  have hres : ∀ χ : Additive ↥(Gamma0 N) →+ ℤ,
-      resInf (Gamma 4) (Gamma0 N) (ratChar χ) = castChar (Int.castRingHom ℚ).toAddMonoidHom (resInf (Gamma 4) (Gamma0 N) χ) :=
-    fun χ => rfl
-  have hprim : hPrim (resInf (Gamma 4) (Gamma0 N) (ratChar φ)) (resInf (Gamma 4) (Gamma0 N) (ratChar ψ)) =
-      fun g => (Int.castRingHom ℚ) (hPrim (resInf (Gamma 4) (Gamma0 N) φ) (resInf (Gamma 4) (Gamma0 N) ψ) g) := by
-    funext g
-    rw [hres, hres, hPrim_castChar]
-  unfold ModularCurve.PDPairing.pairZFun pairD pairF
-  rw [hprim, cuspSum_map, invOf_eq_inv, invOf_eq_inv, Int.cast_mul, Int.cast_natCast, Nat.cast_div hn hn0]
-  simp only [eq_intCast, Nat.cast_ofNat]
-  field_simp
-  ring
-
-theorem pairZFun_heckeT0_comm [IsFreeGroup ↥(Gamma 4)] (N ℓ : ℕ) [NeZero N] [NeZero ℓ] (hℓ : ℓ.Prime)
-    (hℓN : ¬ ℓ ∣ N) (φ ψ : Additive ↥(Gamma0 N) →+ ℤ) (hφ : IsParabolicHom (Gamma0 N) φ)
-    (hψ : IsParabolicHom (Gamma0 N) ψ) :
-    ModularCurve.PDPairing.pairZFun N (ModularCurve.PDPairing.heckeT0 N ℓ ℤ φ) ψ =
-      ModularCurve.PDPairing.pairZFun N φ (ModularCurve.PDPairing.heckeT0 N ℓ ℤ ψ) := by
-  apply Int.cast_injective (α := ℚ)
-  rw [pairZFun_cast, pairZFun_cast]
-  unfold ratChar
-  rw [← heckeT0_castChar, ← heckeT0_castChar]
-  congr 1
-  exact pairD_hecke_selfAdjoint N ℓ hℓ hℓN _ _ (isParabolicHom_castChar _ hφ) (isParabolicHom_castChar _ hψ)
-
-theorem pairZFun_jDeg0_iDeg0 [IsFreeGroup ↥(Gamma 4)] (N N' d : ℕ) [NeZero N] [NeZero N'] [NeZero d]
-    (hNN' : N ∣ N') (hdd : d ∣ N' / N) (x' : Additive ↥(Gamma0 N') →+ ℤ) (y : Additive ↥(Gamma0 N) →+ ℤ)
-    (hx' : IsParabolicHom (Gamma0 N') x') (hy : IsParabolicHom (Gamma0 N) y) :
-    ModularCurve.PDPairing.pairZFun N (ModularCurve.PDPairing.jDeg0 N N' d ℤ ℤ hNN' hdd x') y =
-      ModularCurve.PDPairing.pairZFun N' x' (ModularCurve.PDPairing.iDeg0 N N' d ℤ ℤ hNN' hdd y) := by
-  apply Int.cast_injective (α := ℚ)
-  rw [pairZFun_cast, pairZFun_cast]
-  unfold ratChar
-  rw [← jDeg0_castChar, ← iDeg0_castChar]
-  congr 1
-  exact pairD_jDeg0_iDeg0 N N' d hNN' hdd _ _ (isParabolicHom_castChar _ hx') (isParabolicHom_castChar _ hy)
-
 end CastLayer
 p2m_reactivate "P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord.ChordDiagram P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Chord P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS4 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.CDS5 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover.Fatgraph P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.PDPairing.Cover P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.Sanov P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanPM P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.SanThree P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier.TreeTransversal P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.Schreier P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.BaseTwo P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.T1 P2MW.S_ModularCurve_PDPairing_pairZ_nondegenerate_mod.ModularCurve.PDPairing.TD"
 
@@ -12220,15 +10337,6 @@ def sixInt : Subring ℚ where
   neg_mem' := by
     rintro a ⟨k, m, rfl⟩
     exact ⟨k, -m, by push_cast; ring⟩
-
-theorem mem_sixInt_iff (q : ℚ) : q ∈ sixInt ↔ ∃ (k : ℕ) (m : ℤ), q = m / 6 ^ k := Iff.rfl
-
-theorem intCast_mem_sixInt (m : ℤ) : (m : ℚ) ∈ sixInt := ⟨0, m, by norm_num⟩
-
-def intToSix : ℤ →+* ↥sixInt := (Int.castRingHom ↥sixInt)
-
-theorem coe_intToSix (m : ℤ) : ((intToSix m : ↥sixInt) : ℚ) = m := by
-  simp [intToSix]
 
 theorem coe_two_sixInt : ((2 : ↥sixInt) : ℚ) = 2 := map_ofNat sixInt.subtype 2
 theorem coe_six_sixInt : ((6 : ↥sixInt) : ℚ) = 6 := map_ofNat sixInt.subtype 6
@@ -12680,8 +10788,6 @@ def cdU (d : CD Φ) : ↥(Finset.univ : Finset (CD Φ)) := ⟨d, Finset.mem_univ
 
 @[scoped simp] theorem cdU_val (d : CD Φ) : ((cdU Φ d : ↥(Finset.univ : Finset (CD Φ))) : CD Φ) = d := rfl
 
-theorem cdU_coe (x : ↥(Finset.univ : Finset (CD Φ))) : cdU Φ (x : CD Φ) = x := Subtype.ext rfl
-
 theorem permL_symm_eV (i : Fin 2) (v : VΦ Φ) : (permL Φ i).symm (eV Φ v) = eV Φ ((sanL i)⁻¹ • v) := by
   rw [Equiv.symm_apply_eq, permL_eV, smul_inv_smul]
 
@@ -12860,8 +10966,6 @@ theorem roundVal_two (c : VΦ Φ → Fin 2 → R) (w : VΦ Φ) :
     roundVal Φ 2 c w = -c ((sanL 0)⁻¹ • sanL 1 • w) 0 + c w 1 := by
   simp [roundVal, faceRound, walkSum, sval, wprod_cons, wprod_nil, act]
 
-def rlen : Fin 3 → ℕ := ![1, 1, 2]
-
 def sslot : Fin 3 → Fin 4
   | 0 => 0
   | 1 => 2
@@ -12908,9 +11012,6 @@ variable {R : Type*} [CommRing R]
 
 noncomputable def Fd (c c' : VΦ Φ → Fin 2 → R) (d d' : CD Φ) : R :=
   dval Φ c d * dval Φ c' d' - dval Φ c' d * dval Φ c d'
-
-theorem Fd_swap (c c' : VΦ Φ → Fin 2 → R) (d d' : CD Φ) : Fd Φ c c' d' d = -Fd Φ c c' d d' := by
-  unfold Fd; ring
 
 noncomputable def dseq (i : Fin 3) (v : VΦ Φ) (r : ℕ) : CD Φ := (((G0 Φ).facePerm^[r]) (sdart Φ i v) : CD Φ)
 
@@ -13201,8 +11302,6 @@ theorem fdart_slot_ne (w w' : VΦ Φ) (i i' : Fin 2) :
 local notation "prtC" => coverPrtFun (mV Φ) (permL Φ 0) (permL Φ 1)
 
 noncomputable def ptail (v : VΦ Φ) (hv : v ≠ v0 Φ) : VΦ Φ := if (pstep Φ v hv).2.2 then (pstep Φ v hv).1 else v
-
-theorem treeDataOf_v₀ : (treeDataOf Φ).v₀ = eV Φ (v0 Φ) := rfl
 
 theorem eV_ne_v₀ {v : VΦ Φ} (hv : v ≠ v0 Φ) : eV Φ v ≠ (treeDataOf Φ).v₀ :=
   fun h => hv ((eV Φ).injective h)
@@ -13576,8 +11675,6 @@ noncomputable def ΘEquiv : (Σ i : Fin 3, OrbitU Φ i) ≃ ↥X.Dg.faceReps :=
      fun ⟨p, hp⟩ => by
       obtain ⟨x, hx⟩ := Θ_surjOn hΦs X p hp
       exact ⟨x, Subtype.ext hx⟩⟩
-
-theorem ΘEquiv_val (x : Σ i : Fin 3, OrbitU Φ i) : ((ΘEquiv hΦs X x : ↥X.Dg.faceReps) : Fin (2 * X.nc)) = Θ hΦs X x := rfl
 
 variable (Φ) in
 

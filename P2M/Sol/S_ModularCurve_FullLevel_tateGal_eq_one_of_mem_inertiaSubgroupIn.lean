@@ -54,13 +54,6 @@ noncomputable def permGal : Gal →* AddMonoid.End (Jac q M') where
     show x.eval ((σ * τ)⁻¹ • ζ) = x.eval (τ⁻¹ • σ⁻¹ • ζ)
     rw [mul_inv_rev, mul_smul]
 
-omit [Fact q.Prime] in
-theorem diagGal_apply_eval (σ : Gal) (x : Jac q M') (ζ : Idx q) :
-    (diagGal q M' σ x).eval ζ = σ • x.eval ζ := rfl
-
-theorem permGal_apply_eval (σ : Gal) (x : Jac q M') (ζ : Idx q) :
-    (permGal q M' σ x).eval ζ = x.eval (σ⁻¹ • ζ) := rfl
-
 theorem galJac_eq_mul (σ : Gal) : galJac q M' σ = diagGal q M' σ * permGal q M' σ :=
   AddMonoidHom.ext fun _ => Jac.ext fun _ => rfl
 
@@ -80,11 +73,6 @@ noncomputable def evalT (ζ : Idx q) : TateModule lam (Jac q M') →ₗ[ℤ_[lam
      by rw [← Jac.eval_zsmul, TateModule.compat]⟩⟩
   map_add' x y := Subtype.ext (funext fun n => rfl)
   map_smul' a x := Subtype.ext (funext fun n => rfl)
-
-omit [Fact q.Prime] in
-theorem evalT_apply_coe (ζ : Idx q) (x : TateModule lam (Jac q M')) (n : ℕ) :
-    ((evalT q M' lam ζ x : TateModule lam (jacComp q M')) : ℕ → jacComp q M') n =
-      ((x : ℕ → Jac q M') n).eval ζ := rfl
 
 noncomputable def evalPi : TateModule lam (Jac q M') →ₗ[ℤ_[lam]] (Idx q → TateModule lam (jacComp q M')) where
   toFun x ζ := evalT q M' lam ζ x
@@ -109,10 +97,6 @@ noncomputable def piRep : Gal →* Module.End ℤ_[lam] (Idx q → TateModule la
   map_mul' σ τ := LinearMap.ext fun f => funext fun ζ =>
     congrArg (fun φ : Module.End ℤ_[lam] (TateModule lam (jacComp q M')) => φ (f ζ))
       ((compRep q M' lam).map_mul σ τ)
-
-omit [Fact q.Prime] in
-theorem piRep_apply (σ : Gal) (f : Idx q → TateModule lam (jacComp q M')) (ζ : Idx q) :
-    piRep q M' lam σ f ζ = compRep q M' lam σ (f ζ) := rfl
 
 noncomputable def rho1 : Gal →* Module.End ℤ_[lam] (TateModule lam (Jac q M')) :=
   (tateEnd q M' lam).toMonoidHom.comp (diagGal q M')

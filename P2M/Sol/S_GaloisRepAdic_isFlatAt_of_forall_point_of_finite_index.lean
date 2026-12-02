@@ -300,17 +300,6 @@ p2m_export "GaloisRepAdic" "levelActionHom"
   DistribMulAction.compHom _ (ρ.levelActionHom I)
 
 p2m_export "GaloisRepAdic" "levelDistribMulAction"
-theorem levelDistribMulAction_smul (ρ : GaloisRepAdic A) (I : Ideal A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : ρ.V ⧸ (I • (⊤ : Submodule A ρ.V))) :
-    letI := ρ.levelDistribMulAction I
-    σ • x = ρ.levelAction I σ x := rfl
-
-theorem pointsModel_level_of_isFlatAt (ρ : GaloisRepAdic A) {p : ℕ} (h : ρ.IsFlatAt p)
-    (I : Ideal A) (hI : Finite (A ⧸ I)) :
-    letI := ρ.levelDistribMulAction I
-    GaloisRep.PointsModel p (ρ.V ⧸ (I • (⊤ : Submodule A ρ.V))) :=
-  h.2 I hI
-
 private theorem _root_.GaloisRepAdic.isFlatAt_of_pointsModel (ρ : GaloisRepAdic A) {p : ℕ}
     (hk : Finite (IsLocalRing.ResidueField A))
     (h : ∀ I : Ideal A, Finite (A ⧸ I) →
@@ -341,18 +330,6 @@ p2m_export "GaloisRepAdic" "quotActionHom"
   DistribMulAction.compHom _ (ρ.quotActionHom W hW)
 
 p2m_export "GaloisRepAdic" "quotDistribMulAction"
-theorem quotDistribMulAction_smul_mk (ρ : GaloisRepAdic A) (W : Submodule A ρ.V)
-    (hW : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, W ≤ W.comap (ρ.ρ σ))
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (v : ρ.V) :
-    letI := ρ.quotDistribMulAction W hW
-    σ • Submodule.Quotient.mk (p := W) v = Submodule.Quotient.mk (ρ.ρ σ v) := rfl
-
-theorem levelDistribMulAction_smul_mk (ρ : GaloisRepAdic A) (I : Ideal A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (v : ρ.V) :
-    letI := ρ.levelDistribMulAction I
-    σ • Submodule.Quotient.mk (p := I • (⊤ : Submodule A ρ.V)) v =
-      Submodule.Quotient.mk (ρ.ρ σ v) := rfl
-
 private theorem _root_.GaloisRepAdic.factor_surjective_equivariant (ρ : GaloisRepAdic A) (W : Submodule A ρ.V)
     (hW : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, W ≤ W.comap (ρ.ρ σ))
     (I : Ideal A) (hWI : W ≤ I • (⊤ : Submodule A ρ.V)) :

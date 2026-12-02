@@ -161,28 +161,6 @@ theorem ClassGroup.mulEquiv_mk0 (g : R ≃+* R') (P : (Ideal R)⁰) :
   rw [FractionalIdeal.coe_mk0, FractionalIdeal.coe_mk0,
     FractionalIdeal.ringEquivOfRingEquiv_coeIdeal, Ideal.coe_mapNonZero]
 
-theorem ClassGroup.mulEquiv_refl_apply (C : ClassGroup R) :
-    ClassGroup.mulEquiv (RingEquiv.refl R) C = C := by
-  obtain ⟨P, rfl⟩ := ClassGroup.mk0_surjective C
-  rw [ClassGroup.mulEquiv_mk0]
-  congr 1
-  refine Subtype.ext ?_
-  rw [Ideal.coe_mapNonZero,
-    show ((RingEquiv.refl R : R ≃+* R) : R →+* R) = RingHom.id R from RingHom.ext fun _ => rfl,
-    Ideal.map_id]
-
-theorem ClassGroup.mulEquiv_trans_apply {R'' : Type*} [CommRing R''] [IsDomain R'']
-    [IsDedekindDomain R''] (g : R ≃+* R') (h : R' ≃+* R'') (C : ClassGroup R) :
-    ClassGroup.mulEquiv (g.trans h) C = ClassGroup.mulEquiv h (ClassGroup.mulEquiv g C) := by
-  obtain ⟨P, rfl⟩ := ClassGroup.mk0_surjective C
-  rw [ClassGroup.mulEquiv_mk0, ClassGroup.mulEquiv_mk0, ClassGroup.mulEquiv_mk0]
-  congr 1
-  refine Subtype.ext ?_
-  rw [Ideal.coe_mapNonZero, Ideal.coe_mapNonZero, Ideal.coe_mapNonZero,
-    show ((g.trans h : R ≃+* R'') : R →+* R'') = (h : R' →+* R'').comp (g : R →+* R') from
-      RingHom.ext fun _ => rfl,
-    ← Ideal.map_map]
-
 end ClassGroupFunctoriality'
 p2m_reactivate "P2MW.S_NumberField_LevelArith_finrank_invariants_selmerRep_tensor_eq_unitsModP_add_sClassTorsionP.IsDedekindDomain.selmerGroup.K3aPf.CGF.Ideal"
 
@@ -803,8 +781,6 @@ def gAddHom : X₂F E F S p →+ ↥(Submodule.torsionBy ℤ (V E F S) (p : ℤ)
     change gFun E F S p 0 = 0
     exact (add_eq_left.1 h.symm)
   map_add' x y := Subtype.ext (gFun_add E F S p x y)
-
-theorem gAddHom_apply_coe (x : X₂F E F S p) : ((gAddHom E F S p x : ↥(Submodule.torsionBy ℤ (V E F S) (p : ℤ))) : V E F S) = gFun E F S p x := rfl
 
 theorem smul_eq_map (σ : F ≃ₐ[E] F) (q : unitsModPow F p) :
     σ • q = QuotientGroup.map _ ((powMonoidHom p : Fˣ →* Fˣ).range) (Units.map ((σ : F ≃+* F) : F →* F))

@@ -183,9 +183,6 @@ namespace HeckeRing
 def act : HeckeRing N r qv S 𝒪 H θ α hc hdc →ₐ[𝒪] Module.End 𝒪 (ML N r qv S 𝒪 H θ α hc) :=
   (heckeSubalgebra N r qv S 𝒪 H θ α hc hdc).val
 
-theorem act_apply (x : HeckeRing N r qv S 𝒪 H θ α hc hdc) :
-    act N r qv S 𝒪 H θ α hc hdc x = (Subtype.val x : Module.End 𝒪 (ML N r qv S 𝒪 H θ α hc)) := rfl
-
 theorem act_injective : Function.Injective (act N r qv S 𝒪 H θ α hc hdc) :=
   Subtype.val_injective
 
@@ -229,35 +226,10 @@ theorem diamond_eq_one_of_mem (u : (ZMod (level N r qv))ˣ) (hu : u ∈ HR N r q
     diamond N r qv S 𝒪 H θ α hc hdc u hu = 1 :=
   ext N r qv S 𝒪 H θ α hc hdc (by rw [map_one, act_diamond, diaML_of_mem _ _ _ _ _ _ _ _ _ _ u huH])
 
-theorem isUnit_diamond (u : (ZMod (level N r qv))ˣ) (hu : u ∈ HR N r qv) :
-    IsUnit (diamond N r qv S 𝒪 H θ α hc hdc u hu) :=
-  IsUnit.of_mul_eq_one (diamond N r qv S 𝒪 H θ α hc hdc u⁻¹ (inv_mem hu))
-    (ext N r qv S 𝒪 H θ α hc hdc (by
-      rw [map_mul, act_diamond, act_diamond, ← diaML_mul, mul_inv_cancel, diaML_one, map_one]))
-
 theorem diamond_mul_diamond_inv (u : (ZMod (level N r qv))ˣ) (hu : u ∈ HR N r qv) :
     diamond N r qv S 𝒪 H θ α hc hdc u hu * diamond N r qv S 𝒪 H θ α hc hdc u⁻¹ (inv_mem hu) = 1 :=
   ext N r qv S 𝒪 H θ α hc hdc (by
     rw [map_mul, act_diamond, act_diamond, ← diaML_mul, mul_inv_cancel, diaML_one, map_one])
-
-theorem heckeSubalgebra_le_centralizer :
-    heckeSubalgebra N r qv S 𝒪 H θ α hc hdc ≤
-      Subalgebra.centralizer 𝒪 (Set.range (opML N r qv S 𝒪 H θ α hc)) := by
-  refine Algebra.adjoin_le ?_
-  rintro a (⟨ℓ, hℓ, hℓS, hℓL, rfl⟩ | ⟨u, hu, rfl⟩)
-  · rw [SetLike.mem_coe, Subalgebra.mem_centralizer_iff]
-    rintro _ ⟨f, rfl⟩
-    rw [← map_mul, ← map_mul, mul_comm]
-  · rw [SetLike.mem_coe, Subalgebra.mem_centralizer_iff]
-    rintro _ ⟨f, rfl⟩
-    exact opML_mul_diaML N r qv S 𝒪 H θ α hc hdc f u
-
-theorem act_mul_opML (x : HeckeRing N r qv S 𝒪 H θ α hc hdc)
-    (f : (heckeData N r qv S 𝒪 H θ α hc).FreeAlg) :
-    act N r qv S 𝒪 H θ α hc hdc x * opML N r qv S 𝒪 H θ α hc f =
-      opML N r qv S 𝒪 H θ α hc f * act N r qv S 𝒪 H θ α hc hdc x :=
-  ((Subalgebra.mem_centralizer_iff 𝒪).mp (heckeSubalgebra_le_centralizer N r qv S 𝒪 H θ α hc hdc x.2)
-    (opML N r qv S 𝒪 H θ α hc f) ⟨f, rfl⟩).symm
 
 end HeckeRing
 

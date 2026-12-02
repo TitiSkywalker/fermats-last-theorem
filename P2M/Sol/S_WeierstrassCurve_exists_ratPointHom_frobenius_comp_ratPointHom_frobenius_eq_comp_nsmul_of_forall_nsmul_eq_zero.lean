@@ -120,13 +120,6 @@ theorem frobPt_surjective (W : WeierstrassCurve k) : Function.Surjective (frobPt
     obtain ⟨y, rfl⟩ := IsAlgClosed.exists_pow_nat_eq v hp
     exact ⟨.some x y ((frob_nonsingular_iff p W x y).mp h), rfl⟩
 
-theorem frobPt_ne_zero (W : WeierstrassCurve k) [W.IsElliptic] : frobPt p W ≠ 0 := by
-  obtain ⟨y, hy⟩ := exists_nonsingular W 0
-  intro h0
-  have : frobPt p W (.some 0 y hy) = 0 := by rw [h0]; rfl
-  rw [frobPt_some] at this
-  exact Affine.Point.some_ne_zero _ this
-
 theorem frobPt_mem_rationalHomSet (W : WeierstrassCurve k) :
     (frobPt p W : (W.baseChange k).toAffine.Point →+ ((frobTwist p W).baseChange k).toAffine.Point) ∈
       rationalHomSet k W (frobTwist p W) := by

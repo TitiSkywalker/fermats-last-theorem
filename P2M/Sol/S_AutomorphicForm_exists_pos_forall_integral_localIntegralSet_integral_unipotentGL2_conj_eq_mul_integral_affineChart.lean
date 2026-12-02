@@ -27,13 +27,6 @@ theorem mem_integers_iff_norm (y : v.adicCompletion K) :
     y ∈ v.adicCompletionIntegers K ↔ ‖y‖ ≤ 1 := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, Valued.toNormedField.norm_le_one_iff]
 
-theorem mem_coe_integers_iff_norm (y : v.adicCompletion K) :
-    y ∈ (v.adicCompletionIntegers K : Set (v.adicCompletion K)) ↔ ‖y‖ ≤ 1 := by
-  rw [SetLike.mem_coe, mem_integers_iff_norm]
-
-theorem charZero_adicCompletion : CharZero (v.adicCompletion K) :=
-  charZero_of_injective_algebraMap (algebraMap K (v.adicCompletion K)).injective
-
 theorem exists_norm_pos_lt_one : ∃ π : v.adicCompletion K, π ≠ 0 ∧ ‖π‖ < 1 := by
   obtain ⟨x, hxv, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot v.ne_bot
   refine ⟨((algebraMap (𝓞 K) K x : K) : v.adicCompletion K), ?_, ?_⟩
@@ -122,12 +115,6 @@ theorem mul_mem_localIntegralSet_iff_left {g h : GL (Fin 2) (v.adicCompletion K)
   have := mul_mem_localIntegralSet K v hgh (inv_mem_localIntegralSet K v hh)
   rwa [mul_inv_cancel_right] at this
 
-theorem mul_mem_localIntegralSet_iff_right {g h : GL (Fin 2) (v.adicCompletion K)} (hg : g ∈ localIntegralSet K v) :
-    g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet K v hg hh⟩
-  have := mul_mem_localIntegralSet K v (inv_mem_localIntegralSet K v hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
 theorem unipotentGL2_mem_iff (t : v.adicCompletion K) : unipotentGL2 t ∈ localIntegralSet K v ↔ ‖t‖ ≤ 1 := by
   rw [mem_localIntegralSet_iff_norm, unipotentGL2_coe, Matrix.det_fin_two_of]
   constructor
@@ -146,11 +133,6 @@ def lowerGL (q : v.adicCompletion K) : GL (Fin 2) (v.adicCompletion K) where
     ext i j
     fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem lowerGL_mem {q : v.adicCompletion K} (hq : ‖q‖ ≤ 1) : lowerGL K v q ∈ localIntegralSet K v := by
-  refine mem_localIntegralSet_of_norm K v (fun i j => ?_) ?_
-  · fin_cases i <;> fin_cases j <;> simp [lowerGL, hq]
-  · simp [lowerGL, Matrix.det_fin_two_of]
-
 def weylGL : GL (Fin 2) (v.adicCompletion K) where
   val := !![0, 1; 1, 0]
   inv := !![0, 1; 1, 0]
@@ -165,12 +147,6 @@ theorem weylGL_mem : weylGL K v ∈ localIntegralSet K v := by
   refine mem_localIntegralSet_of_norm K v (fun i j => ?_) ?_
   · fin_cases i <;> fin_cases j <;> simp [weylGL]
   · simp [weylGL, Matrix.det_fin_two_of]
-
-theorem weylGL_mul_weylGL : weylGL K v * weylGL K v = 1 := by
-  refine Units.ext ?_
-  simp only [Units.val_mul, weylGL, Units.val_one]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem weylGL_coe : ((weylGL K v : GL (Fin 2) (v.adicCompletion K)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) =
     !![0, 1; 1, 0] := rfl
@@ -533,9 +509,6 @@ theorem isClosed_localIntegralSet' : IsClosed (localIntegralSet K v) := (isCompa
 theorem measurableSet_Mset (t : v.adicCompletion K) : MeasurableSet (Mset K v t) :=
   ((isClosed_localIntegralSet' K v).inter (isClosed_eq (continuous_eδ K v)
     (continuous_const.mul (continuous_eγ K v)))).measurableSet
-
-theorem measurableSet_N0 : MeasurableSet (N0 K v) :=
-  ((isClosed_localIntegralSet' K v).inter (isClosed_eq (continuous_eδ K v) continuous_const)).measurableSet
 
 theorem measure_N0 : localHaar K v (N0 K v) = 0 := by
   obtain ⟨π, hπ0, hπ1⟩ := exists_norm_pos_lt_one K v

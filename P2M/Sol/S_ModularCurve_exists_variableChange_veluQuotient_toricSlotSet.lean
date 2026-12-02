@@ -37,27 +37,6 @@ section SlotSubstAPI
 
 variable (K : Type*) [CommRing K]
 
-theorem hasSubst_slotFamily (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
-    MvPowerSeries.HasSubst (slotFamily K p c j) := by
-  refine MvPowerSeries.hasSubst_of_constantCoeff_zero ?_
-  intro s
-  fin_cases s
-  · show PowerSeries.constantCoeff (PowerSeries.C (c : K) * PowerSeries.X ^ j) = 0
-    rw [map_mul, map_pow, PowerSeries.constantCoeff_X, zero_pow hj.ne', mul_zero]
-  · show PowerSeries.constantCoeff (PowerSeries.C ((c⁻¹ : Kˣ) : K) * PowerSeries.X ^ (p - j)) = 0
-    rw [map_mul, map_pow, PowerSeries.constantCoeff_X, zero_pow (Nat.sub_ne_zero_of_lt hjp), mul_zero]
-
-def slotHom (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p) :
-    MvPowerSeries (Fin 2) ℤ →+* LaurentSeries K :=
-  (HahnSeries.ofPowerSeries ℤ K).comp
-    (MvPowerSeries.substAlgHom (hasSubst_slotFamily K p c j hj hjp)).toRingHom
-
-theorem slotHom_apply (p : ℕ) (c : Kˣ) (j : ℕ) (hj : 0 < j) (hjp : j < p)
-    (f : MvPowerSeries (Fin 2) ℤ) :
-    slotHom K p c j hj hjp f = HahnSeries.ofPowerSeries ℤ K (slotSubst K p c j f) := by
-  simp only [slotHom, slotSubst, RingHom.comp_apply, AlgHom.toRingHom_eq_coe, RingHom.coe_coe,
-    MvPowerSeries.substAlgHom_apply]
-
 end SlotSubstAPI
 
 theorem two_mul_choose_two_succ (m : ℕ) : 2 * (m + 1).choose 2 = (m + 1) * m := by
@@ -360,37 +339,17 @@ theorem veluW_tateUniv (hE : tateUnivCurve.toAffine.Equation tateUnivX tateUnivY
 
 section SpecS0
 
-def reidxLineSet (a b N : ℕ) : Finset (ℕ × ℕ) :=
-  (Finset.range (N+1) ×ˢ Finset.range (N+1)).filter fun e => a * e.1 + b * e.2 = N
-
 def toFin2 (e : ℕ × ℕ) : Fin 2 →₀ ℕ := Finsupp.equivFunOnFinite.symm ![e.1, e.2]
 
 @[scoped simp] theorem toFin2_apply_zero (e : ℕ × ℕ) : toFin2 e 0 = e.1 := by simp [toFin2]
 
 @[scoped simp] theorem toFin2_apply_one (e : ℕ × ℕ) : toFin2 e 1 = e.2 := by simp [toFin2]
 
-theorem toFin2_injective : Function.Injective toFin2 := by
-  intro x y h
-  have h0 := DFunLike.congr_fun h 0
-  have h1 := DFunLike.congr_fun h 1
-  simp only [toFin2_apply_zero, toFin2_apply_one] at h0 h1
-  exact Prod.ext h0 h1
-
 theorem toFin2_pair (d : Fin 2 →₀ ℕ) : toFin2 (d 0, d 1) = d := by
   ext i
   fin_cases i
   · exact toFin2_apply_zero _
   · exact toFin2_apply_one _
-
-theorem mem_reidxLineSet {a b N : ℕ} (ha : 0 < a) (hb : 0 < b) {e : ℕ × ℕ} :
-    e ∈ reidxLineSet a b N ↔ a * e.1 + b * e.2 = N := by
-  simp only [reidxLineSet, Finset.mem_filter, Finset.mem_product, Finset.mem_range,
-    and_iff_right_iff_imp]
-  intro h
-  have h1 : e.1 ≤ a * e.1 := Nat.le_mul_of_pos_left _ ha
-  have h2 : e.2 ≤ b * e.2 := Nat.le_mul_of_pos_left _ hb
-  exact ⟨Nat.lt_succ_of_le (h1.trans (le_of_le_of_eq (Nat.le_add_right _ _) h)),
-    Nat.lt_succ_of_le (h2.trans (le_of_le_of_eq (Nat.le_add_left _ _) h))⟩
 
 end SpecS0
 
@@ -423,206 +382,9 @@ def toricChange (K : Type*) [Field K] [CharZero K] (p : ℕ) [NeZero p] :
   s := HahnSeries.C (((p : K) - 1) / 2)
   t := HahnSeries.C (-(((p : K) ^ 2 - 1) / 24))
 
-theorem toricChange_three (K : Type*) [Field K] [CharZero K] :
-    ((toricChange K 3).u : LaurentSeries K) = 3 ∧ (toricChange K 3).r = HahnSeries.C (2 / 3 : K) ∧
-      (toricChange K 3).s = HahnSeries.C (1 : K) ∧
-        (toricChange K 3).t = HahnSeries.C (-(1 / 3) : K) := by
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · simp [toricChange]
-  · simp only [toricChange]; congr 1; norm_num
-  · simp only [toricChange]; congr 1; norm_num
-  · simp only [toricChange]; congr 1; norm_num
-
 section C2
 
 variable (K : Type*) [Field K]
-
-open scoped Classical in
-
-theorem toricSlotSet_three (ζ : Kˣ) :
-    toricSlotSet K 3 ζ = {toricPoint K 3 ((ζ : K) ^ 1)} := by
-  rw [toricSlotSet, show (3 / 2 : ℕ) = 1 from rfl, Finset.Icc_self, Finset.image_singleton]
-
-theorem cyclo3_eq_zero {ζ : K} (h1 : ζ ≠ 1) (h3 : ζ ^ 3 = 1) :
-    ζ ^ 2 + ζ + 1 = 0 := by
-  have hfac : (ζ - 1) * (ζ ^ 2 + ζ + 1) = 0 := by linear_combination h3
-  rcases mul_eq_zero.mp hfac with h | h
-  · exact absurd (sub_eq_zero.mp h) h1
-  · exact h
-
-theorem coeff_ofPowerSeries_of_neg {R : Type*} [CommRing R] (g : PowerSeries R) {n : ℤ}
-    (hn : n < 0) : (HahnSeries.ofPowerSeries ℤ R g).coeff n = 0 := by
-  rw [HahnSeries.ofPowerSeries_apply]
-  refine HahnSeries.embDomain_notin_range ?_
-  rintro ⟨m, rfl⟩
-  exact absurd (Int.natCast_nonneg m) (not_le.mpr hn)
-
-theorem qExpand_ofPowerSeries {R : Type*} [CommRing R] (p : ℕ) [NeZero p] (g : PowerSeries R) :
-    qExpand R p (HahnSeries.ofPowerSeries ℤ R g) =
-      HahnSeries.ofPowerSeries ℤ R
-        (PowerSeries.mk fun m => if p ∣ m then PowerSeries.coeff (m / p) g else 0) := by
-  have hp0 : (0 : ℤ) < p := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p)
-  ext n
-  rcases lt_or_ge n 0 with hn | hn
-  · rw [coeff_ofPowerSeries_of_neg _ hn]
-    by_cases hpn : (p : ℤ) ∣ n
-    · obtain ⟨k, rfl⟩ := hpn
-      rw [qExpand_coeff_mul, coeff_ofPowerSeries_of_neg]
-      rcases (mul_neg_iff.mp hn) with ⟨-, hk⟩ | ⟨hp', -⟩
-      · exact hk
-      · exact absurd hp' (not_lt.mpr hp0.le)
-    · exact qExpand_coeff_of_not_dvd p _ hpn
-  · obtain ⟨m, rfl⟩ := Int.le.dest hn
-    rw [zero_add]
-    rw [HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_mk]
-    by_cases hpm : p ∣ m
-    · obtain ⟨m', rfl⟩ := hpm
-      rw [if_pos (dvd_mul_right p m'),
-        Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero (NeZero.ne p)),
-        show ((p * m' : ℕ) : ℤ) = (p : ℤ) * m' from by push_cast; ring,
-        qExpand_coeff_mul, HahnSeries.ofPowerSeries_apply_coeff]
-    · rw [if_neg hpm, qExpand_coeff_of_not_dvd]
-      rintro ⟨k, hk⟩
-      have hk0 : 0 ≤ k := by
-        by_contra hk'; push Not at hk'
-        exact absurd (hk ▸ mul_neg_of_pos_of_neg hp0 hk') (not_lt.mpr (Int.natCast_nonneg m))
-      exact hpm ⟨k.toNat, by
-        have : (m : ℤ) = p * k.toNat := by rw [hk, Int.toNat_of_nonneg hk0]
-        exact_mod_cast this⟩
-
-theorem tateBase_a₄_eq_ofPowerSeries (p : ℕ) [NeZero p] :
-    (tateBase K p).a₄ = HahnSeries.ofPowerSeries ℤ K
-      (PowerSeries.mk fun m =>
-        if p ∣ m then ((PowerSeries.coeff (m / p) tateA4 : ℤ) : K) else 0) := by
-  rw [tateBase, map_a₄, tateLaurent_a₄, laurentOfInt_apply, qExpand_ofPowerSeries]
-  simp only [PowerSeries.coeff_map, eq_intCast]
-
-theorem tateBase_a₆_eq_ofPowerSeries (p : ℕ) [NeZero p] :
-    (tateBase K p).a₆ = HahnSeries.ofPowerSeries ℤ K
-      (PowerSeries.mk fun m =>
-        if p ∣ m then ((PowerSeries.coeff (m / p) tateA6 : ℤ) : K) else 0) := by
-  rw [tateBase, map_a₆, tateLaurent_a₆, laurentOfInt_apply, qExpand_ofPowerSeries]
-  simp only [PowerSeries.coeff_map, eq_intCast]
-
-theorem tateBase_b₂ (p : ℕ) [NeZero p] : (tateBase K p).b₂ = 1 := by
-  simp [tateBase, b₂, map_a₁, map_a₂, tateLaurent]
-
-theorem tateBase_b₄ (p : ℕ) [NeZero p] : (tateBase K p).b₄ = 2 * (tateBase K p).a₄ := by
-  simp [tateBase, b₄, map_a₁, map_a₃, tateLaurent]
-
-theorem tateBase_b₆ (p : ℕ) [NeZero p] : (tateBase K p).b₆ = 4 * (tateBase K p).a₆ := by
-  simp [tateBase, b₆, map_a₃, tateLaurent]
-
-theorem tateBase_a₁ (p : ℕ) [NeZero p] : (tateBase K p).a₁ = 1 := by
-  simp [tateBase, map_a₁, tateLaurent]
-
-theorem tateBase_a₃ (p : ℕ) [NeZero p] : (tateBase K p).a₃ = 0 := by
-  simp [tateBase, map_a₃, tateLaurent]
-
-theorem coeff_zero_ofPowerSeries {R : Type*} [CommRing R] (g : PowerSeries R) :
-    (HahnSeries.ofPowerSeries ℤ R g).coeff 0 = PowerSeries.constantCoeff g := by
-  rw [show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff,
-    PowerSeries.coeff_zero_eq_constantCoeff_apply]
-
-theorem ofNat_eq_ofPowerSeries {R : Type*} [CommRing R] (n : ℕ) [n.AtLeastTwo] :
-    (OfNat.ofNat n : LaurentSeries R) =
-      HahnSeries.ofPowerSeries ℤ R (OfNat.ofNat n : PowerSeries R) :=
-  (map_ofNat (HahnSeries.ofPowerSeries ℤ R) n).symm
-
-theorem c2_a4 (ζ : Kˣ) (h1 : (ζ : K) ≠ 1) (h3 : (ζ : K) ^ 3 = 1) (hK3 : (3 : K) ≠ 0) :
-    (((tateBase K 3).veluQuotient (toricSlotSet K 3 ζ)).a₄ : LaurentSeries K).coeff 0 = -5 / 3 := by
-  classical
-  have hζ1 : (1 : K) - ζ ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
-  have hcyc : (ζ : K) ^ 2 + ζ + 1 = 0 := cyclo3_eq_zero K h1 h3
-  have hζ0 : (ζ : K) ≠ 0 := ζ.ne_zero
-  rw [veluQuotient_a₄, toricSlotSet_three, veluTSum, Finset.sum_singleton, pow_one, veluT_eq,
-    tateBase_b₂, tateBase_b₄, one_mul, toricPoint_fst, tateBase_a₄_eq_ofPowerSeries,
-    ofNat_eq_ofPowerSeries 6, ofNat_eq_ofPowerSeries 2, ofNat_eq_ofPowerSeries 5,
-    ← map_pow, ← map_mul, ← map_mul, ← map_add, ← map_add, ← map_mul, ← map_sub,
-    coeff_zero_ofPowerSeries, map_sub, map_mul, map_add, map_add, map_mul, map_pow, map_mul,
-    map_ofNat, map_ofNat, map_ofNat]
-
-  have hx0 : PowerSeries.constantCoeff (PowerSeries.mk fun m =>
-      if m = 0 then (ζ : K) / (1 - ζ) ^ 2
-      else (∑ d ∈ m.divisors, if 3 ∣ d then
-            ((m / d : ℕ) : K) * ((ζ : K) ^ (m / d) + (ζ : K)⁻¹ ^ (m / d)) else 0) -
-        2 * (if 3 ∣ m then ∑ e ∈ (m / 3).divisors, (e : K) else 0)) =
-      (ζ : K) / (1 - ζ) ^ 2 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk, if_pos rfl]
-  have ha40 : PowerSeries.constantCoeff (PowerSeries.mk fun m =>
-      if 3 ∣ m then ((PowerSeries.coeff (m / 3) tateA4 : ℤ) : K) else (0 : K)) = 0 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk,
-      if_pos (dvd_zero 3), Nat.zero_div, coeff_zero_tateA4, Int.cast_zero]
-  rw [hx0, ha40]
-
-  have h1sq : (1 - (ζ : K)) ^ 2 = -(3 * ζ) := by linear_combination hcyc
-  rw [h1sq]
-  field_simp
-  ring
-
-theorem c2_a6 (ζ : Kˣ) (h1 : (ζ : K) ≠ 1) (h3 : (ζ : K) ^ 3 = 1) (hK3 : (3 : K) ≠ 0) :
-    (((tateBase K 3).veluQuotient (toricSlotSet K 3 ζ)).a₆ : LaurentSeries K).coeff 0 = 19 / 27 := by
-  classical
-  have hζ1 : (1 : K) - ζ ≠ 0 := sub_ne_zero.mpr (Ne.symm h1)
-  have hcyc : (ζ : K) ^ 2 + ζ + 1 = 0 := cyclo3_eq_zero K h1 h3
-  have hζ0 : (ζ : K) ≠ 0 := ζ.ne_zero
-  rw [veluQuotient_a₆, toricSlotSet_three, veluTSum, veluWSum, Finset.sum_singleton,
-    Finset.sum_singleton, pow_one, veluT_eq, tateBase_b₂, tateBase_b₄, one_mul, one_mul,
-    veluW, veluU, veluGy, tateBase_a₁, tateBase_a₃, add_zero, one_mul, veluT_eq, tateBase_b₂,
-    tateBase_b₄, one_mul, toricPoint_fst, toricPoint_snd, tateBase_a₄_eq_ofPowerSeries,
-    tateBase_a₆_eq_ofPowerSeries, neg_sq, ofNat_eq_ofPowerSeries 6, ofNat_eq_ofPowerSeries 2,
-    ofNat_eq_ofPowerSeries 7]
-  simp only [← map_mul, ← map_pow, ← map_add, ← map_sub]
-  rw [coeff_zero_ofPowerSeries]
-  simp only [map_sub, map_add, map_mul, map_pow, map_ofNat]
-  have hx0 : PowerSeries.constantCoeff (PowerSeries.mk fun m =>
-      if m = 0 then (ζ : K) / (1 - ζ) ^ 2
-      else (∑ d ∈ m.divisors, if 3 ∣ d then
-            ((m / d : ℕ) : K) * ((ζ : K) ^ (m / d) + (ζ : K)⁻¹ ^ (m / d)) else 0) -
-        2 * (if 3 ∣ m then ∑ e ∈ (m / 3).divisors, (e : K) else 0)) =
-      (ζ : K) / (1 - ζ) ^ 2 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk, if_pos rfl]
-  have hy0 : PowerSeries.constantCoeff (PowerSeries.mk fun m =>
-      if m = 0 then (ζ : K) ^ 2 / (1 - ζ) ^ 3
-      else (∑ d ∈ m.divisors, if 3 ∣ d then
-            ((m / d).choose 2 : K) * (ζ : K) ^ (m / d)
-              - ((m / d + 1).choose 2 : K) * (ζ : K)⁻¹ ^ (m / d) else 0) +
-        (if 3 ∣ m then ∑ e ∈ (m / 3).divisors, (e : K) else 0)) =
-      (ζ : K) ^ 2 / (1 - ζ) ^ 3 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk, if_pos rfl]
-  have ha40 : PowerSeries.constantCoeff (PowerSeries.mk fun m =>
-      if 3 ∣ m then ((PowerSeries.coeff (m / 3) tateA4 : ℤ) : K) else (0 : K)) = 0 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk,
-      if_pos (dvd_zero 3), Nat.zero_div, coeff_zero_tateA4, Int.cast_zero]
-  have ha60 : PowerSeries.constantCoeff (PowerSeries.mk fun m =>
-      if 3 ∣ m then ((PowerSeries.coeff (m / 3) tateA6 : ℤ) : K) else (0 : K)) = 0 := by
-    rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_mk,
-      if_pos (dvd_zero 3), Nat.zero_div, coeff_zero_tateA6, Int.cast_zero]
-  rw [hx0, hy0, ha40, ha60]
-
-  have h1sq : (1 - (ζ : K)) ^ 2 = -(3 * ζ) := by linear_combination hcyc
-  have hXval : (ζ : K) / (1 - ζ) ^ 2 = -(1 / 3) := by rw [h1sq]; field_simp
-  have hK27 : (27 : K) ≠ 0 := by
-    have h27 : (27 : K) = 3 ^ 3 := by norm_num
-    rw [h27]; exact pow_ne_zero 3 hK3
-  have hGYsq :
-      (2 * ((ζ : K) ^ 2 / (1 - ζ) ^ 3) + (ζ : K) / (1 - ζ) ^ 2) ^ 2 = -(1 / 27) := by
-    have hcomb : 2 * ((ζ : K) ^ 2 / (1 - ζ) ^ 3) + (ζ : K) / (1 - ζ) ^ 2 =
-        ((ζ : K) ^ 2 + ζ) / (1 - ζ) ^ 3 := by
-      field_simp; ring
-    have hnum : ((ζ : K) ^ 2 + ζ) ^ 2 = 1 := by
-      have h' : (ζ : K) ^ 2 + ζ = -1 := by linear_combination hcyc
-      rw [h']; ring
-    have hden : ((1 - (ζ : K)) ^ 3) ^ 2 = -27 := by
-      have hrw : ((1 - (ζ : K)) ^ 3) ^ 2 = ((1 - ζ) ^ 2) ^ 3 := by ring
-      rw [hrw, h1sq]
-      have : (-(3 * (ζ : K))) ^ 3 = -27 * ζ ^ 3 := by ring
-      rw [this, h3]; ring
-    rw [hcomb, div_pow, hnum, hden]
-    field_simp
-  rw [hGYsq, hXval]
-  field_simp
-  ring
 
 end C2
 
@@ -977,11 +739,6 @@ theorem coeff_tateIota (f : MvPowerSeries (Fin 2) ℤ) (J : ℕ) (m : ℤ) :
     (PowerSeries.coeff J (tateIota f)).coeff m =
       if 0 ≤ m + J then MvPowerSeries.coeff (toFin2 ((m + J).toNat, J)) f else 0 := by
   rw [tateIota_apply, coeff_tateIotaFun, coeff_tateIotaFiber]
-
-theorem coeff_tateIota_natCast (f : MvPowerSeries (Fin 2) ℤ) (J n : ℕ) :
-    (PowerSeries.coeff J (tateIota f)).coeff (n : ℤ) =
-      MvPowerSeries.coeff (toFin2 (n + J, J)) f := by
-  rw [coeff_tateIota, if_pos (by omega), show ((n : ℤ) + J).toNat = n + J from by omega]
 
 section AlocA1
 
@@ -1692,14 +1449,6 @@ theorem tateRatEval_coeff_ratW_of_pos (J : ℕ) (hJ : 0 < J) :
   rw [coeff_ratW_of_pos J hJ, map_sum]
   simp only [map_mul, map_add, map_pow, map_intCast, tateRatEval_ratU, tateRatEval_ratUInv]
 
-theorem tateRatEval_coeff_ratA4 (J : ℕ) :
-    tateRatEval K c hc0 hc1 (PowerSeries.coeff J ratA4) = ((PowerSeries.coeff J tateA4 : ℤ) : K) := by
-  rw [ratA4, PowerSeries.coeff_map, Int.coe_castRingHom, map_intCast]
-
-theorem tateRatEval_coeff_ratA6 (J : ℕ) :
-    tateRatEval K c hc0 hc1 (PowerSeries.coeff J ratA6) = ((PowerSeries.coeff J tateA6 : ℤ) : K) := by
-  rw [ratA6, PowerSeries.coeff_map, Int.coe_castRingHom, map_intCast]
-
 end AlocA7
 
 section ToricTransport
@@ -1846,14 +1595,6 @@ theorem toricHomOf_map_intCast (ev : A →+* K) (g : PowerSeries ℤ) :
   rw [PowerSeries.coeff_map, PowerSeries.coeff_map, PowerSeries.coeff_map,
     show ev ((Int.castRingHom A) (PowerSeries.coeff n g)) =
       (ev.comp (Int.castRingHom A)) (PowerSeries.coeff n g) from rfl, hcomp]
-
-theorem toricHomOf_tateA4 (ev : A →+* K) :
-    toricHomOf K p ev (PowerSeries.map (Int.castRingHom A) tateA4) = (tateBase K p).a₄ :=
-  (toricHomOf_map_intCast K p ev tateA4).trans rfl
-
-theorem toricHomOf_tateA6 (ev : A →+* K) :
-    toricHomOf K p ev (PowerSeries.map (Int.castRingHom A) tateA6) = (tateBase K p).a₆ :=
-  (toricHomOf_map_intCast K p ev tateA6).trans rfl
 
 theorem toricCurve_map_eq (ev : A →+* K) (S4 S6 : PowerSeries A)
     (hA4 : toricHomOf K p ev S4 = (tateBase K p).a₄)

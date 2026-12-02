@@ -123,11 +123,6 @@ theorem galois_smul_diamondHBar (σ : Gal) (d : (ZMod M)ˣ) (x : ModularCurve.JH
   have := ModularCurve.galois_smul_genOpH_comm M H (∅ : Set ℕ) σ (CohCarrier.Gen.dia d) x
   rwa [ModularCurve.genOpH_dia] at this
 
-theorem dia_gal_apply (d : (ZMod M)ˣ) (σ : Gal) (x : ↥(TateModule p (ModularCurve.JH M H))) (n : ℕ) :
-    ((ModularCurve.tateGenOpH M H S p (CohCarrier.Gen.dia d)
-        (ModularCurve.JH.tateGaloisRep M H p σ x) : ↥(TateModule p (ModularCurve.JH M H))) : ℕ → _) n =
-      ModularCurve.diamondHBar M H d (σ • (x : ℕ → ModularCurve.JH M H) n) := rfl
-
 def rho' : Gal →* Module.End ℤ_[p] ↥(TateModule p (ModularCurve.JH M H)) where
   toFun σ := ModularCurve.tateGenOpH M H S p (CohCarrier.Gen.dia (chi M σ)) *
     ModularCurve.JH.tateGaloisRep M H p σ
@@ -142,10 +137,6 @@ def rho' : Gal →* Module.End ℤ_[p] ↥(TateModule p (ModularCurve.JH M H)) w
       ModularCurve.diamondHBar M H (chi M σ)
         (σ • ModularCurve.diamondHBar M H (chi M τ) (τ • (x : ℕ → ModularCurve.JH M H) n))
     rw [map_mul (chi M), ModularCurve.diamondHBar_mul, mul_smul, galois_smul_diamondHBar M H]
-
-theorem rho'_apply (σ : Gal) :
-    rho' M H S p σ = ModularCurve.tateGenOpH M H S p (CohCarrier.Gen.dia (chi M σ)) *
-      ModularCurve.JH.tateGaloisRep M H p σ := rfl
 
 theorem es (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S) (hℓM : ¬ ℓ ∣ M) (hℓp : ℓ ≠ p)
     (A : ValuationSubring Qbar) (hA : A.LiesOverPrime ℓ) (σ : Gal) (hσ : A.IsFrobeniusAt σ ℓ)

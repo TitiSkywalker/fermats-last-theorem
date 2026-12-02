@@ -110,8 +110,6 @@ instance : IsScalarTower (UnivBasisRing p) (TorusQRing p a b) (TorusRing p a b) 
 
 def TorusRing.ofUniv : UnivBasisRing p →+* TorusRing p a b := algebraMap (UnivBasisRing p) (TorusRing p a b)
 
-theorem TorusRing.algebraMap_eq : algebraMap (UnivBasisRing p) (TorusRing p a b) = TorusRing.ofUniv p a b := rfl
-
 theorem TorusRing.ofUniv_eq_comp : TorusRing.ofUniv p a b =
     (algebraMap (TorusQRing p a b) (TorusRing p a b)).comp (TorusQRing.ofUniv p a b) := by
   rw [TorusRing.ofUniv, IsScalarTower.algebraMap_eq (UnivBasisRing p) (TorusQRing p a b) (TorusRing p a b),
@@ -220,10 +218,6 @@ theorem TorusRing.lift_comp_ofUniv : (TorusRing.lift p a b φ D' hD' hxP hxQ).co
 theorem torusCurve_map_lift :
     (torusCurve p a b).map (TorusRing.lift p a b φ D' hD' hxP hxQ) = (univCurveT p).map φ := by
   rw [torusCurve, WeierstrassCurve.map_map, TorusRing.lift_comp_ofUniv]
-
-theorem torusData_map_lift :
-    (torusData p a b).map (TorusRing.lift p a b φ D' hD' hxP hxQ) = (univData p).map φ := by
-  rw [torusData, LevelPData.map_map, TorusRing.lift_comp_ofUniv]
 
 theorem torusData'_map_lift : (torusData' p a b).map (TorusRing.lift p a b φ D' hD' hxP hxQ) = D' := by
   rw [torusData', LevelPData.map_map]

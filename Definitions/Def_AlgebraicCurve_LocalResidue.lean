@@ -82,11 +82,6 @@ theorem localResidue_simplePole [HasCanonicalLocalResidueKStar K F] (f : F)
     v.localResidue f = IsLocalRing.residue _ ⟨v.uniformizer * f, hf⟩ :=
   (HasCanonicalLocalResidueKStar.dataKStar v).res_simplePole f hf
 
-theorem localResidue_higherPoleMonomial [HasCanonicalLocalResidueKStar K F]
-    (n : ℕ) (hn : 1 ≤ n) :
-    v.localResidue (v.uniformizer ^ (n + 1))⁻¹ = 0 :=
-  (HasCanonicalLocalResidueKStar.dataKStar v).res_higherPoleMonomial n hn
-
 theorem localResidue_eq_zero_of_ord_nonneg [HasCanonicalLocalResidueKStar K F] {f : F}
     (hf : f = 0 ∨ 0 ≤ v.ord f) : v.localResidue f = 0 := by
   rcases hf with rfl | hf

@@ -12,13 +12,6 @@ set_option linter.unusedSectionVars false
 open Polynomial
 open scoped TensorProduct
 
-theorem isReduced_of_ringEquiv' {A B : Type*} [CommRing A] [CommRing B] (e : A ≃+* B) [IsReduced B] :
-    IsReduced A := isReduced_of_injective e e.injective
-
-theorem isReduced_of_algHom_injective' {S A B : Type*} [CommSemiring S] [CommRing A] [CommRing B]
-    [Algebra S A] [Algebra S B] (f : A →ₐ[S] B) (hf : Function.Injective f) [IsReduced B] :
-    IsReduced A := isReduced_of_injective f hf
-
 theorem isReduced_of_injective_map' {A B : Type*} [Semiring A] [Ring B]
     (g : A → B) (hg : Function.Injective g)
     (hadd : ∀ x y : A, g (x + y) = g x + g y) (hmul : ∀ x y : A, g (x * y) = g x * g y)

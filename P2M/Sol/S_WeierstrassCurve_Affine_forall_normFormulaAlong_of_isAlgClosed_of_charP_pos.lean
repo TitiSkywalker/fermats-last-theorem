@@ -162,10 +162,6 @@ theorem eq_liftPlace_of_restrict_eq {w : Place K E} {v : Place K M} (h : w.restr
   rw [mem_liftPlace_iff, Place.mem_restrict_iff, algebraMap_theta]
   exact (pow_mem_valuationSubring_iff _ (pow_ne p) x).symm
 
-theorem restrict_eq_iff (w : Place K E) (v : Place K M) :
-    w.restrict M = v ↔ w = liftPlace p hrange v :=
-  ⟨eq_liftPlace_of_restrict_eq p hrange, fun h => h ▸ restrict_liftPlace p hrange v⟩
-
 include hrange in
 omit [Algebra K M] [IsScalarTower K M E] in
 

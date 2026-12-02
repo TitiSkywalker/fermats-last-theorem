@@ -117,50 +117,11 @@ def IsPPowTorsion (x : J) : Prop := ∃ n : ℕ, p ^ n • x = 0
 
 variable {p}
 
-lemma IsPPowTorsion.zero : IsPPowTorsion p (0 : J) := ⟨0, smul_zero _⟩
-
-lemma IsPPowTorsion.add {x y : J} (hx : IsPPowTorsion p x) (hy : IsPPowTorsion p y) :
-    IsPPowTorsion p (x + y) := by
-  obtain ⟨m, hm⟩ := hx
-  obtain ⟨n, hn⟩ := hy
-  refine ⟨m + n, ?_⟩
-  have hx' : p ^ (m + n) • x = 0 := by rw [pow_add, mul_comm, mul_smul, hm, smul_zero]
-  have hy' : p ^ (m + n) • y = 0 := by rw [pow_add, mul_smul, hn, smul_zero]
-  rw [smul_add, hx', hy', add_zero]
-
-lemma IsPPowTorsion.neg {x : J} (hx : IsPPowTorsion p x) : IsPPowTorsion p (-x) := by
-  obtain ⟨n, hn⟩ := hx
-  refine ⟨n, ?_⟩
-  rw [smul_neg, hn, neg_zero]
-
-lemma IsPPowTorsion.sub {x y : J} (hx : IsPPowTorsion p x) (hy : IsPPowTorsion p y) :
-    IsPPowTorsion p (x - y) := by
-  rw [sub_eq_add_neg]
-  exact hx.add hy.neg
-
 private lemma nsmul_galois_smul {G : Type*} [Monoid G] [DistribMulAction G J] (σ : G)
     (m : ℕ) (x : J) : m • (σ • x) = σ • (m • x) := by
   induction m with
   | zero => simp
   | succ m ih => rw [succ_nsmul, succ_nsmul, smul_add, ih]
-
-lemma IsPPowTorsion.galois_smul {G : Type*} [Group G] [DistribMulAction G J] (σ : G)
-    {x : J} (hx : IsPPowTorsion p x) : IsPPowTorsion p (σ • x) := by
-  obtain ⟨n, hn⟩ := hx
-  refine ⟨n, ?_⟩
-  rw [nsmul_galois_smul σ (p ^ n) x, hn, smul_zero]
-
-lemma IsPPowTorsion.hecke_smul [Module HeckeAlg J] (t : HeckeAlg)
-    {x : J} (hx : IsPPowTorsion p x) : IsPPowTorsion p (t • x) := by
-  obtain ⟨n, hn⟩ := hx
-  refine ⟨n, ?_⟩
-  rw [← Nat.cast_smul_eq_nsmul HeckeAlg (p ^ n) (t • x), ← mul_smul, mul_comm, mul_smul,
-    Nat.cast_smul_eq_nsmul HeckeAlg (p ^ n) x, hn, smul_zero]
-
-lemma IsPPowTorsion.nsmul [Module HeckeAlg J] (m : ℕ)
-    {x : J} (hx : IsPPowTorsion p x) : IsPPowTorsion p (m • x) := by
-  rw [← Nat.cast_smul_eq_nsmul HeckeAlg m x]
-  exact hx.hecke_smul _
 
 end Torsion
 
@@ -195,30 +156,6 @@ variable {p J k φ V π ρ}
 variable (h : IsLambdaAdicRealization p J k φ V π ρ)
 include h
 
-lemma map_neg (x : J) (hx : IsPPowTorsion p x) : π (-x) = -π x := by
-  have h0 : π (x + -x) = π x + π (-x) := h.map_add x (-x) hx hx.neg
-  rw [add_neg_cancel, h.map_zero] at h0
-  exact (neg_eq_of_add_eq_zero_right h0.symm).symm
-
-lemma map_sub (x y : J) (hx : IsPPowTorsion p x) (hy : IsPPowTorsion p y) :
-    π (x - y) = π x - π y := by
-  rw [sub_eq_add_neg, h.map_add x (-y) hx hy.neg, h.map_neg y hy, ← sub_eq_add_neg]
-
-lemma map_nsmul (m : ℕ) (x : J) (hx : IsPPowTorsion p x) : π (m • x) = (m : k) • π x := by
-  rw [← Nat.cast_smul_eq_nsmul HeckeAlg m x, h.map_hecke _ x hx, map_natCast]
-
-lemma linearMap_eq_zero (T : V →ₗ[k] V)
-    (hT : ∀ x : J, IsPPowTorsion p x → T (π x) = 0) : T = 0 := by
-  rw [← LinearMap.ker_eq_top, ← top_le_iff, ← h.spanning, Submodule.span_le]
-  rintro v ⟨x, hx, rfl⟩
-  exact hT x hx
-
-lemma linearMap_ext {T₁ T₂ : V →ₗ[k] V}
-    (hT : ∀ x : J, IsPPowTorsion p x → T₁ (π x) = T₂ (π x)) : T₁ = T₂ := by
-  have key := h.linearMap_eq_zero (T₁ - T₂) fun x hx => by
-    rw [LinearMap.sub_apply, hT x hx, sub_self]
-  rwa [sub_eq_zero] at key
-
 end IsLambdaAdicRealization
 
 end Realization
@@ -229,8 +166,6 @@ variable {k : Type*} [Field k]
 
 def attachmentTraceData (φ : HeckeAlg →+* k) : ℕ → k := fun ℓ =>
   if h : ℓ.Prime then φ (heckeGen ⟨ℓ, h⟩) else 0
-
-def attachmentDetData (k : Type*) [Field k] : ℕ → k := fun ℓ => (ℓ : k)
 
 @[simp] lemma attachmentTraceData_apply_prime (φ : HeckeAlg →+* k) {ℓ : ℕ} (hℓ : ℓ.Prime) :
     attachmentTraceData φ ℓ = φ (heckeGen ⟨ℓ, hℓ⟩) := dif_pos hℓ

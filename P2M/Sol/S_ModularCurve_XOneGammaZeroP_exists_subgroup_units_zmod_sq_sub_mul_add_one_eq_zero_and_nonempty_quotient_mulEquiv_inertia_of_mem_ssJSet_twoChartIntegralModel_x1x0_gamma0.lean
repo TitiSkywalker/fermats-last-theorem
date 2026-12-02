@@ -387,10 +387,6 @@ theorem smul_nsmul' (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (k : �
     γ • (k • T) = k • (γ • T) := by
   rw [← actAdd_apply, map_nsmul, actAdd_apply]
 
-theorem smul_neg'' (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (T : E.toAffine.Point) :
-    γ • (-T) = -(γ • T) := by
-  rw [← actAdd_apply, map_neg, actAdd_apply]
-
 theorem addOrderOf_smul (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (T : E.toAffine.Point) :
     addOrderOf (γ • T) = addOrderOf T := by
   rw [← actAdd_apply]
@@ -452,46 +448,6 @@ theorem levelSet_eq (hM : 2 ≤ M) (P : E.toAffine.Point) (hP : addOrderOf P = M
     · exact ⟨1, Or.inl rfl, (one_val_smul E M hM _).symm⟩
     · exact ⟨-1, Or.inr rfl, (neg_one_val_smul E M hM _ hP).symm⟩
 
-theorem image_levelSet (hM : 2 ≤ M) (γ : ↥(MulAction.stabilizer (VariableChange K) E))
-    (P : E.toAffine.Point) (hP : addOrderOf P = M) :
-    (fun T => γ • T) '' {T : E.toAffine.Point | ∃ u : (ZMod M)ˣ, u ∈ (⊥ : Subgroup (ZMod M)ˣ) ⊔ Subgroup.zpowers (-1) ∧
-      T = (u : ZMod M).val • P} =
-    {T : E.toAffine.Point | ∃ u : (ZMod M)ˣ, u ∈ (⊥ : Subgroup (ZMod M)ˣ) ⊔ Subgroup.zpowers (-1) ∧
-      T = (u : ZMod M).val • (γ • P)} := by
-  have hP' : addOrderOf (γ • P) = M := by rw [addOrderOf_smul, hP]
-  rw [levelSet_eq E M hM P hP, levelSet_eq E M hM (γ • P) hP', Set.image_pair, smul_neg'']
-
-noncomputable def actX (hM : 2 ≤ M) (γ : ↥(MulAction.stabilizer (VariableChange K) E))
-    (s : {s : Set E.toAffine.Point // ∃ P : E.toAffine.Point, addOrderOf P = M ∧
-      s = {T | ∃ u : (ZMod M)ˣ, u ∈ (⊥ : Subgroup (ZMod M)ˣ) ⊔ Subgroup.zpowers (-1) ∧
-        T = (u : ZMod M).val • P}}) :
-    {s : Set E.toAffine.Point // ∃ P : E.toAffine.Point, addOrderOf P = M ∧
-      s = {T | ∃ u : (ZMod M)ˣ, u ∈ (⊥ : Subgroup (ZMod M)ˣ) ⊔ Subgroup.zpowers (-1) ∧
-        T = (u : ZMod M).val • P}} :=
-  ⟨(fun T => γ • T) '' s.1, by
-    obtain ⟨P, hP, hs⟩ := s.2
-    refine ⟨γ • P, by rw [addOrderOf_smul, hP], ?_⟩
-    rw [hs, image_levelSet E M hM γ P hP]⟩
-
-theorem actX_val (hM : 2 ≤ M) (γ : ↥(MulAction.stabilizer (VariableChange K) E)) (s) :
-    (actX E M hM γ s).1 = (fun T => γ • T) '' s.1 := rfl
-
-noncomputable def levelAction (hM : 2 ≤ M) :
-    MulAction ↥(MulAction.stabilizer (VariableChange K) E)
-      {s : Set E.toAffine.Point // ∃ P : E.toAffine.Point, addOrderOf P = M ∧
-        s = {T | ∃ u : (ZMod M)ˣ, u ∈ (⊥ : Subgroup (ZMod M)ˣ) ⊔ Subgroup.zpowers (-1) ∧
-          T = (u : ZMod M).val • P}} where
-  smul γ s := actX E M hM γ s
-  one_smul s := by
-    apply Subtype.ext
-    change (fun T => (1 : ↥(MulAction.stabilizer (VariableChange K) E)) • T) '' s.1 = s.1
-    simp only [one_smul, Set.image_id']
-  mul_smul γ δ s := by
-    apply Subtype.ext
-    change (fun T => (γ * δ) • T) '' s.1 = (fun T => γ • T) '' ((fun T => δ • T) '' s.1)
-    rw [Set.image_image]
-    simp only [mul_smul]
-
 end Level
 p2m_reactivate "P2MW.S_ModularCurve_XOneGammaZeroP_exists_subgroup_units_zmod_sq_sub_mul_add_one_eq_zero_and_nonempty_quotient_mulEquiv_inertia_of_mem_ssJSet_twoChartIntegralModel_x1x0_gamma0.OrbitWidthGlue"
 
@@ -533,14 +489,6 @@ theorem intFormRatiosC_subset_image (σ : κ →+* κ') (Γ : Subgroup (Matrix.S
     rw [← coeffMap_intSeriesC σ, h, map_zero]
   refine ⟨intSeriesC κ pf / intSeriesC κ pg, ⟨k, f, g, pf, pg, hf, hg, hg0', rfl⟩, ?_⟩
   rw [map_div₀, coeffMap_intSeriesC, coeffMap_intSeriesC]
-
-theorem image_intFormRatiosC_subset (σ : κ →+* κ') (Γ : Subgroup (Matrix.SpecialLinearGroup (Fin 2) ℤ)) :
-    coeffMap σ '' intFormRatiosC κ Γ ⊆ intFormRatiosC κ' Γ := by
-  rintro _ ⟨x, ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩, rfl⟩
-  refine ⟨k, f, g, pf, pg, hf, hg, ?_, ?_⟩
-  · rw [← coeffMap_intSeriesC σ]
-    exact (map_ne_zero_iff _ (coeffMap σ).injective).mpr hg0
-  · rw [map_div₀, coeffMap_intSeriesC, coeffMap_intSeriesC]
 
 end coeff
 p2m_reactivate "P2MW.S_ModularCurve_XOneGammaZeroP_exists_subgroup_units_zmod_sq_sub_mul_add_one_eq_zero_and_nonempty_quotient_mulEquiv_inertia_of_mem_ssJSet_twoChartIntegralModel_x1x0_gamma0.OrbitWidthGlue"

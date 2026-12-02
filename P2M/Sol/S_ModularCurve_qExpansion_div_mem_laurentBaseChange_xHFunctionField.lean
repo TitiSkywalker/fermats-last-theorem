@@ -176,10 +176,6 @@ theorem coeffEmb_intSeriesC (p : PowerSeries ℤ) :
   · exact map_zero _
   · simp [PowerSeries.coeff_map]
 
-theorem qL_eq_of_isIntegralQExp {F : ℍ → ℂ} {p : PowerSeries ℤ} (h : IsIntegralQExp F p) :
-    HahnSeries.ofPowerSeries ℤ ℂ (p.map (Int.castRingHom ℂ)) = qL F := by
-  rw [qL, ← h]
-
 end QExp
 
 section Trace

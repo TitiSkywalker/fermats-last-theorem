@@ -28,16 +28,6 @@ noncomputable def unitD (W : X.Opens) : (⋀[Γ(X, W)]^d Γ(f.kaehler, W)) → �
 lemma topToSections_eq (W : X.Opens) (s : ⋀[Γ(X, W)]^d (f.kaehlerPresheaf.obj (op W))) :
     f.topToSections d W s = unitD f d W (exteriorPower.map d (f.kaehlerToSectionsₗ W) s) := rfl
 
-lemma unitD_add (W : X.Opens) (w w' : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
-    unitD f d W (w + w') = unitD f d W w + unitD f d W w' :=
-  map_add (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre f d)).app
-    (op W)).hom _ _
-
-lemma unitD_smul (W : X.Opens) (r : Γ(X, W)) (w : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
-    unitD f d W (r • w) = r • unitD f d W w :=
-  (((PresheafOfModules.sheafificationAdjunction (𝟙 X.ringCatSheaf.obj)).unit.app (pre f d)).app
-    (op W)).hom.map_smul r _
-
 noncomputable abbrev resD {W' W : X.Opens} (h : W' ≤ W) (s : Γ(f.topDifferentials d, W)) :
     Γ(f.topDifferentials d, W') :=
   (f.topDifferentials d).presheaf.map (homOfLE h).op s
@@ -48,10 +38,6 @@ lemma resD_resD {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : 
     (f.topDifferentials d).presheaf.map (homOfLE h₃₂).op) s = _
   rw [← Functor.map_comp]
   rfl
-
-lemma resD_smul {W' W : X.Opens} (h : W' ≤ W) (r : Γ(X, W)) (s : Γ(f.topDifferentials d, W)) :
-    resD f d h (r • s) = X.presheaf.map (homOfLE h).op r • resD f d h s :=
-  Scheme.Modules.map_smul _ (homOfLE h) r s
 
 noncomputable abbrev preMap {W W' : X.Opens} (h : W' ≤ W) (w : ⋀[Γ(X, W)]^d Γ(f.kaehler, W)) :
     ⋀[Γ(X, W')]^d Γ(f.kaehler, W') :=
@@ -105,12 +91,6 @@ lemma sections_eq_of_locally_eq {W : X.Opens} (c c' : Γ(f.topDifferentials d, W
 noncomputable abbrev pmap {W W' : X.Opens} (i : W' ≤ W) (w : (f.kaehlerPresheaf.obj (op W) : Type u)) :
     (f.kaehlerPresheaf.obj (op W') : Type u) :=
   (f.kaehlerPresheaf.map (homOfLE i).op).hom w
-
-lemma pmap_pmap {W₁ W₂ W₃ : X.Opens} (h₂₁ : W₂ ≤ W₁) (h₃₂ : W₃ ≤ W₂)
-    (w : (f.kaehlerPresheaf.obj (op W₁) : Type u)) :
-    pmap f h₃₂ (pmap f h₂₁ w) = pmap f (h₃₂.trans h₂₁) w := by
-  change _ = (f.kaehlerPresheaf.map ((homOfLE h₂₁).op ≫ (homOfLE h₃₂).op)).hom w
-  rw [PresheafOfModules.map_comp_apply]
 
 lemma res_kaehlerToSections {W' W : X.Opens} (i : W' ≤ W) (w : (f.kaehlerPresheaf.obj (op W) : Type u)) :
     f.kaehler.val.presheaf.map (homOfLE i).op (f.kaehlerToSections W w) = f.kaehlerToSections W' (pmap f i w) := by

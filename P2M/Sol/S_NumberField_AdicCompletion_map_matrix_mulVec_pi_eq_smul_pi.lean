@@ -38,12 +38,6 @@ theorem measure_preimage_mul_left (μ : Measure F) [μ.IsAddHaarMeasure] (a : F)
   rw [preimage_mul_left_eq a ha, measure_smul_set μ a⁻¹ (inv_ne_zero ha), nnnorm_inv,
     ENNReal.coe_inv (nnnorm_ne_zero_iff.2 ha)]
 
-theorem map_mul_left (μ : Measure F) [μ.IsAddHaarMeasure] (a : F) (ha : a ≠ 0) :
-    Measure.map (fun x => a * x) μ = (‖a‖₊ : ℝ≥0∞)⁻¹ • μ := by
-  ext s hs
-  rw [Measure.map_apply (measurable_const_mul a) hs, Measure.smul_apply, smul_eq_mul,
-    measure_preimage_mul_left μ a ha]
-
 variable {ι : Type} [Fintype ι] [DecidableEq ι]
 
 omit [DecidableEq ι] in

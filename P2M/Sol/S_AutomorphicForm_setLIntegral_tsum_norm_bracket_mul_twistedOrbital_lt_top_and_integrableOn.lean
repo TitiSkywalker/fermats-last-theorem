@@ -60,33 +60,6 @@ section Height
 
 variable (L : Type) [Field L] [NumberField L]
 
-theorem val_mul_apply' (x y : AdelicGL2 (𝓞 L) L) (i j : Fin 2) :
-    ((x * y : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j =
-      (x : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i 0 * (y : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 j +
-        (x : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i 1 * (y : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 j := by
-  rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem adelicWeyl_val :
-    ((adelicWeyl (𝓞 L) L : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) = !![0, 1; 1, 0] := by
-  ext i j
-  show algebraMap L (AdeleRing (𝓞 L) L) ((!![0, 1; 1, 0] : Matrix (Fin 2) (Fin 2) L) i j) = _
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem adelicWeyl_inv : (adelicWeyl (𝓞 L) L)⁻¹ = adelicWeyl (𝓞 L) L := by
-  unfold adelicWeyl
-  rw [← map_inv, gl2Weyl_inv]
-
-theorem weyl_conj_diag (h : AdelicGL2 (𝓞 L) L)
-    (h10 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0)
-    (h01 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0) :
-    ((adelicWeyl (𝓞 L) L * h * (adelicWeyl (𝓞 L) L)⁻¹ : AdelicGL2 (𝓞 L) L) :
-        Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) =
-      !![(h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 1, 0; 0, (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0] := by
-  rw [adelicWeyl_inv]
-  ext i j
-  simp only [val_mul_apply', adelicWeyl_val, h10, h01]
-  fin_cases i <;> fin_cases j <;> simp
-
 theorem ideleNorm_inv' (w : (AdeleRing (𝓞 L) L)ˣ) : ideleNorm L w⁻¹ = (ideleNorm L w)⁻¹ := by
   have h1 : ideleNorm L 1 = 1 := by
     have := ideleNorm_mul (F := L) 1 1
@@ -96,81 +69,6 @@ theorem ideleNorm_inv' (w : (AdeleRing (𝓞 L) L)ˣ) : ideleNorm L w⁻¹ = (id
   have := ideleNorm_mul (F := L) w⁻¹ w
   rw [inv_mul_cancel, h1] at this
   exact eq_inv_of_mul_eq_one_left this.symm
-
-theorem adelicHeight_borel_mul {b : AdelicGL2 (𝓞 L) L} (hb : b ∈ adelicBorel (𝓞 L) L)
-    (hb01 : (b : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0) (g : AdelicGL2 (𝓞 L) L) :
-    adelicHeight L (b * g)
-      = ideleNorm L (borelDiagFst (⟨b, hb⟩ : ↥(adelicBorel (𝓞 L) L)))
-        * (ideleNorm L (borelDiagSnd (⟨b, hb⟩ : ↥(adelicBorel (𝓞 L) L))))⁻¹
-        * adelicHeight L g := by
-  set u := borelDiagFst (⟨b, hb⟩ : ↥(adelicBorel (𝓞 L) L)) with hu
-  set v := borelDiagSnd (⟨b, hb⟩ : ↥(adelicBorel (𝓞 L) L)) with hv
-  have hb10 : (b : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0 := hb
-  have hu' : ((u : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = (b : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0 :=
-    borelDiagFst_apply_val _
-  have hv' : ((v : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = (b : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 1 :=
-    borelDiagSnd_apply_val _
-  have hdec : b = centralScalar (𝓞 L) L v * diagOne (u * v⁻¹) := by
-    refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-    simp only [val_mul_apply', NumberField.AdelicVolume.centralScalar_val, diagOne_coe_apply]
-    fin_cases i <;> fin_cases j
-    · simp [Matrix.diagonal, ← hu']
-      first | done | (rw [mul_left_comm, Units.mul_inv, mul_one])
-    · simp [Matrix.diagonal, hb01]
-    · simp [Matrix.diagonal, hb10]
-    · simp [Matrix.diagonal, ← hv']
-  rw [hdec, mul_assoc, (NumberField.AdelicHeight.adelicHeight_unipotentGL2_mul_and_centralScalar_mul L).2,
-    NumberField.AdelicHeight.adelicHeight_diagOne_mul, ideleNorm_mul, ideleNorm_inv']
-
-theorem height_prod_diag_mul (h y : AdelicGL2 (𝓞 L) L)
-    (h10 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0)
-    (h01 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0) :
-    adelicHeight L (h * y) * adelicHeight L (adelicWeyl (𝓞 L) L * (h * y)) =
-      adelicHeight L y * adelicHeight L (adelicWeyl (𝓞 L) L * y) := by
-  set w := adelicWeyl (𝓞 L) L with hw
-  have hb : h ∈ adelicBorel (𝓞 L) L := h10
-  set h' : AdelicGL2 (𝓞 L) L := w * h * w⁻¹ with hh'
-  have hval := weyl_conj_diag L h h10 h01
-  rw [← hh'] at hval
-  have hb' : h' ∈ adelicBorel (𝓞 L) L := by
-    show (h' : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0
-    rw [hval]; simp
-  have hb'01 : (h' : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0 := by
-    rw [hval]; simp
-  have e1 : w * (h * y) = h' * (w * y) := by rw [hh']; group
-  rw [e1, adelicHeight_borel_mul L hb h01, adelicHeight_borel_mul L hb' hb'01]
-  have hF : borelDiagFst (⟨h', hb'⟩ : ↥(adelicBorel (𝓞 L) L)) = borelDiagSnd (⟨h, hb⟩ : ↥(adelicBorel (𝓞 L) L)) := by
-    apply Units.ext
-    rw [borelDiagFst_apply_val, borelDiagSnd_apply_val]
-    show (h' : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0 = _
-    rw [hval]; simp
-  have hS : borelDiagSnd (⟨h', hb'⟩ : ↥(adelicBorel (𝓞 L) L)) = borelDiagFst (⟨h, hb⟩ : ↥(adelicBorel (𝓞 L) L)) := by
-    apply Units.ext
-    rw [borelDiagFst_apply_val, borelDiagSnd_apply_val]
-    show (h' : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 1 = _
-    rw [hval]; simp
-  rw [hF, hS]
-  have h1 : 0 < ideleNorm L (borelDiagFst (⟨h, hb⟩ : ↥(adelicBorel (𝓞 L) L))) := ideleNorm_pos _
-  have h2 : 0 < ideleNorm L (borelDiagSnd (⟨h, hb⟩ : ↥(adelicBorel (𝓞 L) L))) := ideleNorm_pos _
-  field_simp
-
-def hgt (y : AdelicGL2 (𝓞 L) L) : ℝ := adelicHeight L y * adelicHeight L (adelicWeyl (𝓞 L) L * y)
-
-theorem hgt_pos (y : AdelicGL2 (𝓞 L) L) : 0 < hgt L y := mul_pos (adelicHeight_pos y) (adelicHeight_pos _)
-
-theorem continuous_hgt : Continuous (hgt L) :=
-  (NumberField.AdelicHeight.continuous_adelicHeight L).mul
-    ((NumberField.AdelicHeight.continuous_adelicHeight L).comp (continuous_const.mul continuous_id))
-
-theorem hgt_diag_mul (h y : AdelicGL2 (𝓞 L) L)
-    (h10 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0)
-    (h01 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0) :
-    hgt L (h * y) = hgt L y := height_prod_diag_mul L h y h10 h01
-
-theorem neg_log_sub_log_eq (y : AdelicGL2 (𝓞 L) L) :
-    -Real.log (adelicHeight L y) - Real.log (adelicHeight L (adelicWeyl (𝓞 L) L * y)) = -Real.log (hgt L y) := by
-  rw [hgt, Real.log_mul (adelicHeight_pos y).ne' (adelicHeight_pos _).ne']
-  ring
 
 end Height
 
@@ -199,11 +97,6 @@ private theorem _root_.FDTOrbAbs.centralScalar_val (z : (AdeleRing (𝓞 L) L)ˣ
   fin_cases i <;> fin_cases j <;> simp
 
 p2m_export "FDTOrbAbs" "centralScalar_val"
-theorem centralScalar_inv_val (z : (AdeleRing (𝓞 L) L)ˣ) :
-    (((centralScalar (𝓞 L) L z)⁻¹ : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0 =
-      ((z⁻¹ : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) := by
-  rw [← map_inv, centralScalar_val]; simp
-
 theorem continuous_matrix_two {A X : Type*} [TopologicalSpace A] [TopologicalSpace X] {f : X → Matrix (Fin 2) (Fin 2) A}
     (h00 : Continuous fun x => f x 0 0) (h01 : Continuous fun x => f x 0 1)
     (h10 : Continuous fun x => f x 1 0) (h11 : Continuous fun x => f x 1 1) : Continuous f := by
@@ -233,39 +126,8 @@ theorem continuous_centralScalar : Continuous (centralScalar (𝓞 L) L : (Adele
     · show _ = (((centralScalar (𝓞 L) L z)⁻¹ : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L))
       rw [← map_inv, centralScalar_val]
 
-theorem continuous_val_apply (i j : Fin 2) :
-    Continuous fun g : AdelicGL2 (𝓞 L) L => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j :=
-  Units.continuous_val.matrix_elem i j
-
-theorem continuous_val_inv_apply (i j : Fin 2) :
-    Continuous fun g : AdelicGL2 (𝓞 L) L => ((g⁻¹ : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) i j :=
-  Units.continuous_coe_inv.matrix_elem i j
-
-theorem continuous_unitsAct (τ : L ≃ₐ[K] L) : Continuous (D.unitsAct τ : (AdeleRing (𝓞 L) L)ˣ → (AdeleRing (𝓞 L) L)ˣ) :=
-  Continuous.units_map _ (D.continuous_act τ)
-
-theorem unitsAct_inv_apply (w : (AdeleRing (𝓞 L) L)ˣ) : D.unitsAct σ⁻¹ (D.unitsAct σ w) = w := by
-  rw [← MulAut.mul_apply, ← map_mul, inv_mul_cancel, map_one, MulAut.one_apply]
-
 theorem unitsAct_unitsAct_inv (w : (AdeleRing (𝓞 L) L)ˣ) : D.unitsAct σ (D.unitsAct σ⁻¹ w) = w := by
   rw [← MulAut.mul_apply, ← map_mul, mul_inv_cancel, map_one, MulAut.one_apply]
-
-theorem exists_isCompact_centralScalar_mem (M : Set (AdelicGL2 (𝓞 L) L)) (hM : IsCompact M) :
-    ∃ S : Set (AdeleRing (𝓞 L) L)ˣ, IsCompact S ∧ ∀ u : (AdeleRing (𝓞 L) L)ˣ, centralScalar (𝓞 L) L u ∈ M → u ∈ S := by
-  set v : AdelicGL2 (𝓞 L) L → AdeleRing (𝓞 L) L := fun g => (g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0 with hv
-  set vi : AdelicGL2 (𝓞 L) L → AdeleRing (𝓞 L) L :=
-    fun g => ((g⁻¹ : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0 with hvi
-  refine ⟨(Units.embedProduct (AdeleRing (𝓞 L) L)) ⁻¹' ((v '' M) ×ˢ (MulOpposite.op '' (vi '' M))), ?_, ?_⟩
-  · exact Units.isClosedEmbedding_embedProduct.isCompact_preimage
-      ((hM.image (continuous_val_apply 0 0)).prod ((hM.image (continuous_val_inv_apply 0 0)).image
-        MulOpposite.continuous_op))
-  · intro u hu
-    rw [Set.mem_preimage, Units.embedProduct_apply, Set.mem_prod]
-    refine ⟨⟨_, hu, ?_⟩, ⟨vi (centralScalar (𝓞 L) L u), ⟨_, hu, rfl⟩, ?_⟩⟩
-    · show ((centralScalar (𝓞 L) L u : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0 = u
-      rw [centralScalar_val]; simp
-    · show MulOpposite.op ((((centralScalar (𝓞 L) L u)⁻¹ : AdelicGL2 (𝓞 L) L) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 0) = _
-      rw [centralScalar_inv_val]
 
 end Algebra
 
@@ -318,11 +180,6 @@ theorem diag_comm (x y : AdelicGL2 (𝓞 L) L)
 def diagUnit11 (h : AdelicGL2 (𝓞 L) L)
     (h10 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0) : (AdeleRing (𝓞 L) L)ˣ :=
   borelDiagSnd (⟨h, h10⟩ : ↥(adelicBorel (𝓞 L) L))
-
-include δ₀ in
-omit [MeasurableSpace (AdeleRing (𝓞 L) L)ˣ] [BorelSpace (AdeleRing (𝓞 L) L)ˣ] in
-theorem coe_diagUnit11 (h : AdelicGL2 (𝓞 L) L) (h10 : (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0) :
-    ((diagUnit11 h h10 : (AdeleRing (𝓞 L) L)ˣ) : AdeleRing (𝓞 L) L) = (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 1 := rfl
 
 variable (hδ₀u : (δ₀ : Matrix (Fin 2) (Fin 2) L) 1 0 = 0) (hδ₀l : (δ₀ : Matrix (Fin 2) (Fin 2) L) 0 1 = 0)
 
@@ -464,13 +321,6 @@ theorem enorm_orb_le_orbAbs (y : AdelicGL2 (𝓞 L) L) :
   funext z
   rw [enorm_mul]
 
-theorem orbAbs_eq_zero_of_forall (y : AdelicGL2 (𝓞 L) L)
-    (h0 : ∀ z : (AdeleRing (𝓞 L) L)ˣ,
-      φ (y⁻¹ * globalPoints (𝓞 L) L δ₀ * sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L z * y)) = 0) :
-    orbAbs D σ ξL νZL δ₀ φ y = 0 := by
-  unfold orbAbs
-  simp only [h0, enorm_zero, mul_zero, lintegral_zero]
-
 omit [νZL.IsHaarMeasure] in
 theorem centralScalar_comm' (z : (AdeleRing (𝓞 L) L)ˣ) (g : AdelicGL2 (𝓞 L) L) :
     centralScalar (𝓞 L) L z * g = g * centralScalar (𝓞 L) L z := by
@@ -538,111 +388,6 @@ variable {K L : Type} [Field K] [Field L] [NumberField L] [Algebra K L]
 
 theorem locallyCompactSpace_ideles : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ :=
   Units.isClosedEmbedding_embedProduct.locallyCompactSpace
-
-include hξc hφc hφs in
-
-theorem continuous_orb : Continuous (orb νZL D σ ξL δ₀ φ) := by
-  haveI : SecondCountableTopology (AdelicGL2 (𝓞 L) L) :=
-    NumberField.AdeleRing.secondCountableTopology_generalLinearGroup_finTwo L
-  haveI : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ := locallyCompactSpace_ideles
-  set gp := globalPoints (𝓞 L) L with hgp
-  set σA := sigmaAdelicAct K L D σ with hσA
-  set cs := centralScalar (𝓞 L) L with hcs
-  set I : AdelicGL2 (𝓞 L) L → (AdeleRing (𝓞 L) L)ˣ → ℂ := fun y z =>
-    ((ξL ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ) * φ (y⁻¹ * gp δ₀ * σA (cs z * y)) with hI
-  have harg : Continuous fun p : AdelicGL2 (𝓞 L) L × (AdeleRing (𝓞 L) L)ˣ => p.1⁻¹ * gp δ₀ * σA (cs p.2 * p.1) :=
-    ((continuous_fst.inv).mul continuous_const).mul
-      ((continuous_sigmaAdelicAct K L D σ).comp ((continuous_centralScalar.comp continuous_snd).mul continuous_fst))
-  have hIc : Continuous (Function.uncurry I) := (hξc.comp continuous_snd).mul (hφc.comp harg)
-  rw [continuous_iff_continuousAt]
-  intro y₀
-  obtain ⟨N, hNc, hN⟩ := exists_compact_mem_nhds y₀
-  set C := tsupport φ with hC
-  have hCc : IsCompact C := hφs.isCompact
-  set M : Set (AdelicGL2 (𝓞 L) L) :=
-    (fun p : AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L => (gp δ₀)⁻¹ * p.1 * p.2.1 * p.2.2⁻¹) ''
-      (N ×ˢ C ×ˢ (σA '' N)) with hM
-  have hMc : IsCompact M :=
-    (hNc.prod (hCc.prod (hNc.image (continuous_sigmaAdelicAct K L D σ)))).image
-      (((continuous_const.mul continuous_fst).mul (continuous_fst.comp continuous_snd)).mul
-        (continuous_snd.comp continuous_snd).inv)
-  obtain ⟨S, hSc, hS⟩ := exists_isCompact_centralScalar_mem M hMc
-  set S' : Set (AdeleRing (𝓞 L) L)ˣ := (D.unitsAct σ⁻¹) '' S with hS'
-  have hS'c : IsCompact S' := hSc.image (continuous_unitsAct D σ⁻¹)
-  have hvanish : ∀ y ∈ N, ∀ z ∉ S', I y z = 0 := by
-    intro y hy z hz
-    by_contra hne
-    apply hz
-    have hφne : φ (y⁻¹ * gp δ₀ * σA (cs z * y)) ≠ 0 := right_ne_zero_of_mul hne
-    have hmem : y⁻¹ * gp δ₀ * σA (cs z * y) ∈ C := subset_tsupport _ (Function.mem_support.2 hφne)
-    have hcsM : cs (D.unitsAct σ z) ∈ M := by
-      refine ⟨(y, y⁻¹ * gp δ₀ * σA (cs z * y), σA y), ⟨hy, hmem, ⟨y, hy, rfl⟩⟩, ?_⟩
-      show (gp δ₀)⁻¹ * y * (y⁻¹ * gp δ₀ * σA (cs z * y)) * (σA y)⁻¹ = cs (D.unitsAct σ z)
-      rw [hcs, ← sigmaAdelicAct_centralScalar D σ, ← hσA, map_mul]
-      group
-    exact ⟨D.unitsAct σ z, hS _ hcsM, unitsAct_inv_apply D σ z⟩
-  have heq : ∀ y ∈ N, ∫ z in S', I y z ∂νZL = orb νZL D σ ξL δ₀ φ y := fun y hy =>
-    setIntegral_eq_integral_of_forall_compl_eq_zero fun z hz => hvanish y hy z hz
-  have hcont : Continuous fun y => ∫ z in S', I y z ∂νZL := continuous_parametric_integral_of_continuous hIc hS'c
-  refine (hcont.continuousAt (x := y₀)).congr ?_
-  filter_upwards [hN] with y hy
-  exact heq y hy
-
-include hξc hφc hφs in
-
-theorem orbAbs_le_of_isCompact (N : Set (AdelicGL2 (𝓞 L) L)) (hNc : IsCompact N) :
-    ∃ B : ℝ≥0∞, B < ⊤ ∧ ∀ y ∈ N, orbAbs D σ ξL νZL δ₀ φ y ≤ B := by
-  haveI : SecondCountableTopology (AdelicGL2 (𝓞 L) L) :=
-    NumberField.AdeleRing.secondCountableTopology_generalLinearGroup_finTwo L
-  haveI : LocallyCompactSpace (AdeleRing (𝓞 L) L)ˣ := locallyCompactSpace_ideles
-  set gp := globalPoints (𝓞 L) L with hgp
-  set σA := sigmaAdelicAct K L D σ with hσA
-  set cs := centralScalar (𝓞 L) L with hcs
-  set I : AdelicGL2 (𝓞 L) L → (AdeleRing (𝓞 L) L)ˣ → ℂ := fun y z =>
-    ((ξL ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ) * φ (y⁻¹ * gp δ₀ * σA (cs z * y)) with hI
-  have harg : Continuous fun p : AdelicGL2 (𝓞 L) L × (AdeleRing (𝓞 L) L)ˣ => p.1⁻¹ * gp δ₀ * σA (cs p.2 * p.1) :=
-    ((continuous_fst.inv).mul continuous_const).mul
-      ((continuous_sigmaAdelicAct K L D σ).comp ((continuous_centralScalar.comp continuous_snd).mul continuous_fst))
-  have hIc : Continuous (Function.uncurry I) := (hξc.comp continuous_snd).mul (hφc.comp harg)
-  set C := tsupport φ with hC
-  have hCc : IsCompact C := hφs.isCompact
-  set M : Set (AdelicGL2 (𝓞 L) L) :=
-    (fun p : AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L × AdelicGL2 (𝓞 L) L => (gp δ₀)⁻¹ * p.1 * p.2.1 * p.2.2⁻¹) ''
-      (N ×ˢ C ×ˢ (σA '' N)) with hM
-  have hMc : IsCompact M :=
-    (hNc.prod (hCc.prod (hNc.image (continuous_sigmaAdelicAct K L D σ)))).image
-      (((continuous_const.mul continuous_fst).mul (continuous_fst.comp continuous_snd)).mul
-        (continuous_snd.comp continuous_snd).inv)
-  obtain ⟨S, hSc, hS⟩ := exists_isCompact_centralScalar_mem M hMc
-  set S' : Set (AdeleRing (𝓞 L) L)ˣ := (D.unitsAct σ⁻¹) '' S with hS'
-  have hS'c : IsCompact S' := hSc.image (continuous_unitsAct D σ⁻¹)
-  have hvanish : ∀ y ∈ N, ∀ z ∉ S', I y z = 0 := by
-    intro y hy z hz
-    by_contra hne
-    apply hz
-    have hφne : φ (y⁻¹ * gp δ₀ * σA (cs z * y)) ≠ 0 := right_ne_zero_of_mul hne
-    have hmem : y⁻¹ * gp δ₀ * σA (cs z * y) ∈ C := subset_tsupport _ (Function.mem_support.2 hφne)
-    have hcsM : cs (D.unitsAct σ z) ∈ M := by
-      refine ⟨(y, y⁻¹ * gp δ₀ * σA (cs z * y), σA y), ⟨hy, hmem, ⟨y, hy, rfl⟩⟩, ?_⟩
-      show (gp δ₀)⁻¹ * y * (y⁻¹ * gp δ₀ * σA (cs z * y)) * (σA y)⁻¹ = cs (D.unitsAct σ z)
-      rw [hcs, ← sigmaAdelicAct_centralScalar D σ, ← hσA, map_mul]
-      group
-    exact ⟨D.unitsAct σ z, hS _ hcsM, unitsAct_inv_apply D σ z⟩
-  obtain ⟨B₀, hB₀⟩ := (hNc.prod hS'c).exists_bound_of_continuousOn hIc.continuousOn
-  refine ⟨ENNReal.ofReal B₀ * νZL S', ENNReal.mul_lt_top ENNReal.ofReal_lt_top hS'c.measure_lt_top, fun y hy => ?_⟩
-  have hle : ∀ z, ‖((ξL ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ)‖ₑ * ‖φ (y⁻¹ * gp δ₀ * σA (cs z * y))‖ₑ ≤
-      S'.indicator (fun _ => ENNReal.ofReal B₀) z := by
-    intro z
-    rw [← enorm_mul]
-    by_cases hz : z ∈ S'
-    · rw [Set.indicator_of_mem hz, ← ofReal_norm]
-      exact ENNReal.ofReal_le_ofReal (hB₀ (y, z) ⟨hy, hz⟩)
-    · have h0 : ((ξL ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ) * φ (y⁻¹ * gp δ₀ * σA (cs z * y)) = 0 := by
-        simpa only [hI] using hvanish y hy z hz
-      rw [h0, enorm_zero]
-      exact bot_le
-  calc orbAbs D σ ξL νZL δ₀ φ y ≤ ∫⁻ z, S'.indicator (fun _ => ENNReal.ofReal B₀) z ∂νZL := lintegral_mono hle
-    _ = ENNReal.ofReal B₀ * νZL S' := lintegral_indicator_const hS'c.isClosed.measurableSet _
 
 end Continuity
 
@@ -750,8 +495,6 @@ theorem val_mul_apply (x y : GL (Fin 2) L) (i j : Fin 2) :
   rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
 theorem gl2Weyl_val : ((gl2Weyl : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) = !![0, 1; 1, 0] := rfl
-
-theorem adelicWeyl_eq : adelicWeyl (𝓞 L) L = globalPoints (𝓞 L) L gl2Weyl := rfl
 
 theorem gl2Weyl_mul_self : (gl2Weyl : GL (Fin 2) L) * gl2Weyl = 1 := by
   rw [mul_eq_one_iff_eq_inv, gl2Weyl_inv]
@@ -934,51 +677,6 @@ theorem exists_refine_leftCosetRepresentatives
       rw [this]; exact hle h
     subst hj
     exact Prod.ext rfl (Subtype.ext ht)
-
-theorem tsum_refine_eq_card_mul
-    (Λ : Subgroup (GL (Fin 2) L)) {ι : Type} (r : ι → GL (Fin 2) L)
-    (T : Finset (GL (Fin 2) L)) (hT : (↑T : Set (GL (Fin 2) L)) ⊆ Λ)
-    (G : AdelicGL2 (𝓞 L) L → ℂ) (hG : ∀ γ ∈ Λ, ∀ y, G (globalPoints (𝓞 L) L γ * y) = G y)
-    (x : AdelicGL2 (𝓞 L) L) (hsum : Summable fun i => G ((globalPoints (𝓞 L) L (r i))⁻¹ * x)) :
-    ∑' p : ι × ↥T, G ((globalPoints (𝓞 L) L (r p.1 * (p.2 : GL (Fin 2) L)))⁻¹ * x) =
-      (T.card : ℂ) * ∑' i, G ((globalPoints (𝓞 L) L (r i))⁻¹ * x) := by
-  classical
-  have hconst : ∀ p : ι × ↥T, G ((globalPoints (𝓞 L) L (r p.1 * (p.2 : GL (Fin 2) L)))⁻¹ * x) =
-      G ((globalPoints (𝓞 L) L (r p.1))⁻¹ * x) := by
-    rintro ⟨i, t⟩
-    have ht : ((t : GL (Fin 2) L))⁻¹ ∈ Λ := Λ.inv_mem (hT t.2)
-    show G ((globalPoints (𝓞 L) L (r i * (t : GL (Fin 2) L)))⁻¹ * x) = G ((globalPoints (𝓞 L) L (r i))⁻¹ * x)
-    rw [map_mul, mul_inv_rev, ← map_inv, mul_assoc]
-    exact hG _ ht _
-  have hswap : ∑' p : ι × ↥T, G ((globalPoints (𝓞 L) L (r p.1 * (p.2 : GL (Fin 2) L)))⁻¹ * x) =
-      ∑' p : ↥T × ι, G ((globalPoints (𝓞 L) L (r p.2))⁻¹ * x) := by
-    rw [← Equiv.tsum_eq (Equiv.prodComm ↥T ι)]
-    refine tsum_congr fun p => ?_
-    rcases p with ⟨t, i⟩
-    simpa using hconst ⟨i, t⟩
-
-  set f : ι → ℂ := fun i => G ((globalPoints (𝓞 L) L (r i))⁻¹ * x) with hf
-  set S : ℂ := ∑' i, f i with hS
-  have hfS : HasSum f S := hsum.hasSum
-  have hslice : ∀ t : ↥T, HasSum (fun p : ↥T × ι => if p.1 = t then f p.2 else 0) S := by
-    intro t
-    have hinj : Function.Injective (fun i : ι => (t, i)) := fun a b h => (Prod.ext_iff.1 h).2
-    refine (hinj.hasSum_iff ?_).1 ?_
-    · rintro ⟨t', i⟩ hp
-      have h : t' ≠ t := by
-        rintro rfl
-        exact hp ⟨i, rfl⟩
-      simp [h]
-    · have : ((fun p : ↥T × ι => if p.1 = t then f p.2 else 0) ∘ fun i : ι => (t, i)) = f := by
-        funext i; simp
-      rw [this]; exact hfS
-  have htot : HasSum (fun p : ↥T × ι => f p.2) ((Finset.univ : Finset ↥T).card • S) := by
-    have h := hasSum_sum (s := (Finset.univ : Finset ↥T)) (fun t _ => hslice t)
-    simp only [Finset.sum_const] at h
-    convert h using 2 with p
-    rw [Finset.sum_ite_eq]
-    simp
-  rw [hswap, htot.tsum_eq, Finset.card_univ, Fintype.card_coe, nsmul_eq_mul]
 
 end Reindex
 

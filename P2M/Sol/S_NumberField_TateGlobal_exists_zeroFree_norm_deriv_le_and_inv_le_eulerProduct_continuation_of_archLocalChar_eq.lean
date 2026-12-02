@@ -51,10 +51,6 @@ theorem norm_coeff_le_one {K : Type} [Field K] [NumberField K] {χ : (AdeleRing 
   · exact (hu _).le
   · simp
 
-theorem re_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).re = σ := by simp
-
-theorem im_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).im = t := by simp
-
 theorem continuous_of_continuous_coe {K : Type} [Field K] [NumberField K]
     (χ : (AdeleRing (𝓞 K) K)ˣ →* ℂˣ) (h : Continuous fun z : (AdeleRing (𝓞 K) K)ˣ => ((χ z : ℂˣ) : ℂ)) :
     Continuous χ := by
@@ -214,11 +210,6 @@ theorem one_sub_mul_ne_zero {s : ℂ} (hs : 0 < s.re) (c : ℂ) (hc : ‖c‖ �
       _ < 1 := by rw [one_mul]; exact hlt
   rw [← h, norm_one] at h1
   exact lt_irrefl _ h1
-
-theorem one_sub_ne_zero {s : ℂ} (hs : 0 < s.re) (v : HeightOneSpectrum (𝓞 K)) :
-    (1 : ℂ) - nC v ^ (-s) ≠ 0 := by
-  have := one_sub_mul_ne_zero hs 1 (by rw [norm_one]) v
-  rwa [one_mul] at this
 
 def corr (T : Finset (HeightOneSpectrum (𝓞 K))) (c : HeightOneSpectrum (𝓞 K) → ℂ) (s : ℂ) : ℂ :=
   ∏ v ∈ T, (1 - c v * nC v ^ (-s))

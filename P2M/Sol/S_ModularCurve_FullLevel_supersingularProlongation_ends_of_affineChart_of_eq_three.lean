@@ -38,24 +38,6 @@ abbrev xL : drinfeldFunctionField q k := algebraMap (CoordRing q k) (drinfeldFun
 
 abbrev yL : drinfeldFunctionField q k := algebraMap (CoordRing q k) (drinfeldFunctionField q k) (y q k)
 
-theorem relL : xL q k * yL q k ^ q - xL q k ^ q * yL q k = 1 := by
-  have h := congrArg (algebraMap (CoordRing q k) (drinfeldFunctionField q k)) (relation q k)
-  simpa only [map_sub, map_mul, map_pow, map_one] using h
-
-theorem yL_ne_zero : yL q k ≠ 0 := by
-  intro h
-  have h1 := relL q k
-  have hq3 : q ≠ 0 := (Fact.out : q.Prime).ne_zero
-  rw [h, zero_pow hq3, mul_zero, mul_zero, sub_zero] at h1
-  exact zero_ne_one h1
-
-theorem xL_ne_zero : xL q k ≠ 0 := by
-  intro h
-  have h1 := relL q k
-  have hq3 : q ≠ 0 := (Fact.out : q.Prime).ne_zero
-  rw [h, zero_pow hq3, zero_mul, zero_mul, sub_zero] at h1
-  exact zero_ne_one h1
-
 variable (C : Subgroup (rootsOfUnity (q + 1) (GaloisField q 2)))
 
 def gen (ζ : ↥C) : drinfeldFunctionField q k ≃ₐ[k] drinfeldFunctionField q k :=
@@ -64,8 +46,6 @@ def gen (ζ : ↥C) : drinfeldFunctionField q k ≃ₐ[k] drinfeldFunctionField 
 
 def G : Subgroup (drinfeldFunctionField q k ≃ₐ[k] drinfeldFunctionField q k) :=
   Subgroup.closure (Set.range (gen q k C))
-
-theorem quotField_eq : quotField q k C = IntermediateField.fixedField (G q k C) := rfl
 
 theorem mem_quotField_iff (z : drinfeldFunctionField q k) :
     z ∈ quotField q k C ↔ ∀ σ ∈ G q k C, σ z = z :=

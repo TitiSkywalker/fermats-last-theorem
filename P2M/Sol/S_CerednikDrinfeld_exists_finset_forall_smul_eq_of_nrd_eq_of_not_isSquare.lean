@@ -38,23 +38,6 @@ theorem ne_zero_and_ne_zero (hB : IsIndefiniteRamifiedExactlyAt a b q q') : a �
   · intro h; simpa using congrArg QuaternionAlgebra.imJ h
   · ext <;> simp [h0]
 
-theorem trace_eq_trd (ha : a ≠ 0) (hb : b ≠ 0)
-    (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (hι : Function.Injective ι) (x : ℍ[ℚ, a, b]) :
-    (ι x).trace = ((trd x : ℚ) : ℝ) := by
-  have h1 := QuaternionAlgebra.det_eq_nrd_of_injective ha hb ι hι x
-  have h2 := QuaternionAlgebra.det_eq_nrd_of_injective ha hb ι hι (x + 1)
-  rw [map_add, map_one] at h2
-  have e1 : (ι x + 1).det = (ι x).det + (ι x).trace + 1 := by
-    simp only [Matrix.det_fin_two, Matrix.trace_fin_two, Matrix.add_apply, Matrix.one_apply_eq,
-      Matrix.one_apply_ne (by decide : (0 : Fin 2) ≠ 1), Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0)]
-    ring
-  have e2 : nrd (x + 1) = nrd x + trd x + 1 := by
-    obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-    simp [nrd, trd]
-    ring
-  have : (ι x).trace = (ι x + 1).det - (ι x).det - 1 := by rw [e1]; ring
-  rw [this, h1, h2, e2]; push_cast; ring
-
 theorem not_mem_center (ha : a ≠ 0) (hb : b ≠ 0)
     (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (hι : Function.Injective ι)
     (ν : ℤ) (hsq : ¬ IsSquare ν) (α : ℍ[ℚ, a, b]) (hα : nrd α = (ν : ℚ))

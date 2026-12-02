@@ -83,66 +83,6 @@ def pt (i : Fin M) (m : Fin (deg i)) :
     (pt c' φ z hz t i m).1 ≫ pullback.fst c' (specMap A Ω) = Spec.map (CommRingCat.ofHom (homR φ t i m)) ≫ z i :=
   pullback.lift_fst _ _ _
 
-def block (i : Fin M) :
-    Finset {q : Spec (CommRingCat.of Ω) ⟶ pullback c' (specMap A Ω) // q ≫ pullback.snd c' (specMap A Ω) = 𝟙 _} := by
-  classical
-  exact Finset.univ.image (pt c' φ z hz t i)
-
-theorem pt_mem_block (i : Fin M) (m : Fin (deg i)) : pt c' φ z hz t i m ∈ block c' φ z hz t i := by
-  classical
-  unfold block
-  exact Finset.mem_image_of_mem _ (Finset.mem_univ m)
-
-theorem card_block_le (i : Fin M) : (block c' φ z hz t i).card ≤ deg i := by
-  classical
-  unfold block
-  exact Finset.card_image_le.trans (by rw [Finset.card_univ, Fintype.card_fin])
-
-theorem block_nonempty (i : Fin M) (h : 1 ≤ deg i) : (block c' φ z hz t i).Nonempty :=
-  ⟨_, pt_mem_block c' φ z hz t i ⟨0, h⟩⟩
-
-theorem mem_block_iff (i : Fin M)
-    (q : {q : Spec (CommRingCat.of Ω) ⟶ pullback c' (specMap A Ω) // q ≫ pullback.snd c' (specMap A Ω) = 𝟙 _}) :
-    q ∈ block c' φ z hz t i ↔ ∃ m, pt c' φ z hz t i m = q := by
-  classical
-  unfold block
-  simp
-
-theorem range_subset_of_mem_block (i : Fin M)
-    (q : {q : Spec (CommRingCat.of Ω) ⟶ pullback c' (specMap A Ω) // q ≫ pullback.snd c' (specMap A Ω) = 𝟙 _})
-    (hq : q ∈ block c' φ z hz t i) :
-    Set.range (q.1 ≫ pullback.fst c' (specMap A Ω)).base ⊆ Set.range (z i).base := by
-  obtain ⟨m, rfl⟩ := (mem_block_iff c' φ z hz t i q).mp hq
-  rw [pt_fst]
-  rintro _ ⟨y, rfl⟩
-  exact ⟨(Spec.map (CommRingCat.ofHom (homR φ t i m))).base y, rfl⟩
-
-theorem disjoint_block (hdisj : Pairwise fun i j => Disjoint (Set.range (z i).base) (Set.range (z j).base))
-    {i j : Fin M} (hij : i ≠ j) : Disjoint (block c' φ z hz t i) (block c' φ z hz t j) := by
-  classical
-  rw [Finset.disjoint_left]
-  intro q hqi hqj
-  have hi := range_subset_of_mem_block c' φ z hz t i q hqi
-  have hj := range_subset_of_mem_block c' φ z hz t j q hqj
-  have hpt : (q.1 ≫ pullback.fst c' (specMap A Ω)).base (IsLocalRing.closedPoint Ω) ∈
-      Set.range (z i).base ∩ Set.range (z j).base := ⟨hi ⟨_, rfl⟩, hj ⟨_, rfl⟩⟩
-  exact Set.disjoint_iff.mp (hdisj hij) hpt
-
-include hz in
-
-theorem exists_blocks (hdisj : Pairwise fun i j => Disjoint (Set.range (z i).base) (Set.range (z j).base)) :
-    ∃ Bk : Fin M → Finset {q : Spec (CommRingCat.of Ω) ⟶ pullback c' (specMap A Ω) //
-        q ≫ pullback.snd c' (specMap A Ω) = 𝟙 _},
-      (∀ i, (Bk i).card ≤ deg i) ∧ (∀ i, 1 ≤ deg i → (Bk i).Nonempty) ∧
-      (∀ i j, i ≠ j → Disjoint (Bk i) (Bk j)) ∧
-      (∀ i (m : Fin (deg i)), ∃ q ∈ Bk i,
-        q.1 ≫ pullback.fst c' (specMap A Ω) = Spec.map (CommRingCat.ofHom (homR φ t i m)) ≫ z i) ∧
-      (∀ i, ∀ q ∈ Bk i, Set.range (q.1 ≫ pullback.fst c' (specMap A Ω)).base ⊆ Set.range (z i).base) :=
-  ⟨block c' φ z hz t, card_block_le c' φ z hz t, block_nonempty c' φ z hz t,
-    fun _ _ hij => disjoint_block c' φ z hz t hdisj hij,
-    fun i m => ⟨_, pt_mem_block c' φ z hz t i m, pt_fst c' φ z hz t i m⟩,
-    range_subset_of_mem_block c' φ z hz t⟩
-
 def homA (i : Fin M) (m : Fin (deg i)) : B i →ₐ[A] Ω :=
   { homR φ t i m with
     commutes' := fun a => by
@@ -163,8 +103,6 @@ def ptOf (i : Fin M) (ψ : B i →ₐ[A] Ω) :
     (ptOf c' z hz i ψ).1 ≫ pullback.fst c' (specMap A Ω) = Spec.map (CommRingCat.ofHom ψ.toRingHom) ≫ z i :=
   pullback.lift_fst _ _ _
 
-theorem pt_eq_ptOf (i : Fin M) (m : Fin (deg i)) : pt c' φ z hz t i m = ptOf c' z hz i (homA φ t i m) := rfl
-
 variable [∀ i, Fintype (B i →ₐ[A] Ω)]
 
 def blockAll (i : Fin M) :
@@ -177,21 +115,11 @@ theorem ptOf_mem_blockAll (i : Fin M) (ψ : B i →ₐ[A] Ω) : ptOf c' z hz i �
   unfold blockAll
   exact Finset.mem_image_of_mem _ (Finset.mem_univ ψ)
 
-theorem pt_mem_blockAll (i : Fin M) (m : Fin (deg i)) : pt c' φ z hz t i m ∈ blockAll c' z hz (Ω := Ω) i := by
-  rw [pt_eq_ptOf]; exact ptOf_mem_blockAll c' z hz i _
-
 theorem card_blockAll_le (hcnt : ∀ i, Fintype.card (B i →ₐ[A] Ω) ≤ deg i) (i : Fin M) :
     (blockAll c' z hz (Ω := Ω) i).card ≤ deg i := by
   classical
   unfold blockAll
   exact Finset.card_image_le.trans (by rw [Finset.card_univ]; exact hcnt i)
-
-omit [∀ i, Fintype (B i →ₐ[A] Ω)] in
-include φ t in
-theorem nonempty_algHom (i : Fin M) (h : 1 ≤ deg i) : Nonempty (B i →ₐ[A] Ω) := ⟨homA φ t i ⟨0, h⟩⟩
-
-theorem blockAll_nonempty (i : Fin M) (h : Nonempty (B i →ₐ[A] Ω)) : (blockAll c' z hz (Ω := Ω) i).Nonempty :=
-  ⟨_, ptOf_mem_blockAll c' z hz i h.some⟩
 
 theorem mem_blockAll_iff (i : Fin M)
     (q : {q : Spec (CommRingCat.of Ω) ⟶ pullback c' (specMap A Ω) // q ≫ pullback.snd c' (specMap A Ω) = 𝟙 _}) :

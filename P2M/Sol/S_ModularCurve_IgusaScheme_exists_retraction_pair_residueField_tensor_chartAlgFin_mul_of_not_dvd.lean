@@ -62,8 +62,6 @@ def jt (κ : Type) [Field κ] (M : ℕ) [NeZero M] : LC κ M := ⟨jqModC κ, jq
 
 @[scoped simp] theorem coe_jt (κ : Type) [Field κ] (M : ℕ) [NeZero M] : (jt κ M : LaurentSeries κ) = jqModC κ := rfl
 
-theorem not_dvd_one' (hp : Fact p.Prime) : ¬ p ∣ 1 := fun h => hp.out.ne_one (Nat.dvd_one.mp h)
-
 theorem coe_ratHom (M : ℕ) [NeZero M] (φ : ℚ →+* FF M) (r : ℚ) :
     ((φ r : FF M) : LaurentSeries ℚ) = algebraMap ℚ (LaurentSeries ℚ) r := by
   have h : ((modularFunctionFieldFull M).toSubalgebra.val.toRingHom.comp φ) =
@@ -93,9 +91,6 @@ theorem incl_apply (f : FF N) :
 
 theorem coe_incl (f : FF N) : ((incl N p f : FF (N * p)) : LaurentSeries ℚ) = f := by
   rw [incl_apply]
-
-theorem incl_injective : Function.Injective (incl N p) := fun f g h =>
-  Subtype.ext (by simpa only [incl_apply, Subtype.mk.injEq] using h)
 
 theorem incl_jFull : incl N p (jFull N) = jFull (N * p) := by
   rw [incl_apply]; rfl
@@ -133,9 +128,6 @@ theorem coe_coe_ι (b : ↥(chartAlgFin N p)) :
 theorem ι_jChartFin : ι N p (jChartFin N p) = jChartFin (N * p) p := by
   apply Subtype.ext
   rw [coe_ι, coe_jChartFin, incl_jFull, coe_jChartFin]
-
-theorem ι_injective : Function.Injective (ι N p) := fun a b h =>
-  Subtype.ext (incl_injective N p (by rw [← coe_ι, ← coe_ι, h]))
 
 def jd (d : ℕ) [NeZero d] (hd : d ∣ N) : FF N := ⟨qExpand ℚ d jq, jqd_mem_full N hd⟩
 

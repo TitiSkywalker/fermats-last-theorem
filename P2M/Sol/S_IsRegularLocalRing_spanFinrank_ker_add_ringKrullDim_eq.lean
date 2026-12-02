@@ -168,20 +168,6 @@ theorem ringKrullDim_eq_natCast_iff [IsLocalRing R] (n : ℕ) :
   · intro h; exact_mod_cast h
   · intro h; rw [h]; rfl
 
-theorem ringKrullDim_le_natCast_iff [IsLocalRing R] (n : ℕ) :
-    ringKrullDim R ≤ n ↔ (maximalIdeal R).height ≤ n := by
-  rw [← maximalIdeal_height_eq_ringKrullDim]
-  constructor
-  · intro h; exact_mod_cast h
-  · intro h; exact_mod_cast h
-
-theorem natCast_le_ringKrullDim_iff [IsLocalRing R] (n : ℕ) :
-    (n : WithBot ℕ∞) ≤ ringKrullDim R ↔ (n : ℕ∞) ≤ (maximalIdeal R).height := by
-  rw [← maximalIdeal_height_eq_ringKrullDim]
-  constructor
-  · intro h; exact_mod_cast h
-  · intro h; exact_mod_cast h
-
 end Helpers
 
 section Surjection

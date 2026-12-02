@@ -257,20 +257,6 @@ theorem rho_fgGenW {m : ℕ} (hm : m ≠ 0) {a : MvPowerSeries (Fin 2) R} (ha : 
   WeierstrassCurve.subst_pair_bridge (hasSubst_rhoFam hm) (PowerSeries.HasSubst.of_constantCoeff_zero ha) W.formalW
 omit W in
 
-theorem rho_emb {m : ℕ} (hm : m ≠ 0) (f : PowerSeries R) :
-    MvPowerSeries.subst (rhoFam (R := R) m) (emb f) = PowerSeries.subst (PowerSeries.X ^ m : PowerSeries R) f := by
-  have h : MvPowerSeries.subst (rhoFam (R := R) m) (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) R) = (PowerSeries.X ^ m : PowerSeries R) :=
-    MvPowerSeries.subst_X (hasSubst_rhoFam hm) 1
-  rw [show emb f = PowerSeries.subst (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) R) f from rfl]
-  show MvPowerSeries.subst (rhoFam (R := R) m)
-      (MvPowerSeries.subst (fun _ : Unit => (MvPowerSeries.X (1 : Fin 2) : MvPowerSeries (Fin 2) R)) f) = _
-  rw [MvPowerSeries.subst_comp_subst_apply
-    (MvPowerSeries.hasSubst_of_constantCoeff_zero (fun _ => MvPowerSeries.constantCoeff_X 1)) (hasSubst_rhoFam hm)]
-  show MvPowerSeries.subst (fun _ : Unit => MvPowerSeries.subst (rhoFam (R := R) m) (MvPowerSeries.X (1 : Fin 2))) f = _
-  rw [h]
-  rfl
-omit W in
-
 theorem coeff_one_rho {m : ℕ} (hm : 2 ≤ m) {a : MvPowerSeries (Fin 2) R}
     (ha : MvPowerSeries.constantCoeff a = 0) :
     PowerSeries.coeff 1 (MvPowerSeries.subst (rhoFam (R := R) m) a : PowerSeries R)

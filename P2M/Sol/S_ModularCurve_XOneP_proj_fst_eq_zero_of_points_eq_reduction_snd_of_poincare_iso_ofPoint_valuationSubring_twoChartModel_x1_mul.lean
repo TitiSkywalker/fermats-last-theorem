@@ -137,14 +137,6 @@ noncomputable def cancelRight {V : Type*} [Category V] [MonoidalCategory V] {A B
     (e : A ≅ B ⊗ C) (eC : C ⊗ C' ≅ 𝟙_ V) : B ≅ A ⊗ C' :=
   (ρ_ B).symm ≪≫ whiskerLeftIso B eC.symm ≪≫ (α_ B C C').symm ≪≫ whiskerRightIso e.symm C'
 
-noncomputable def shuffle {V : Type*} [Category V] [MonoidalCategory V] [SymmetricCategory V] (M E N E' : V) :
-    (M ⊗ E) ⊗ (N ⊗ E') ≅ (M ⊗ N) ⊗ (E ⊗ E') :=
-  α_ M E (N ⊗ E') ≪≫ whiskerLeftIso M ((α_ E N E').symm ≪≫ whiskerRightIso (β_ E N) E' ≪≫ α_ N E E') ≪≫ (α_ M N (E ⊗ E')).symm
-
-noncomputable def dualIsoOfInverse {V : Type*} [Category V] [MonoidalCategory V] [SymmetricCategory V] {M C Cd : V}
-    (eMC : M ⊗ C ≅ 𝟙_ V) (eCd : C ⊗ Cd ≅ 𝟙_ V) : Cd ≅ M :=
-  (λ_ Cd).symm ≪≫ whiskerRightIso eMC.symm Cd ≪≫ α_ M C Cd ≪≫ whiskerLeftIso M eCd ≪≫ ρ_ M
-
 end Ws50Read
 
 open Ws50Read in

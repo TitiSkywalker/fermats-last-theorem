@@ -87,12 +87,3 @@ end GoodReductionJacobian.RelativeGroupLaw
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_flat_and_finiteType_of_locallyQuasiFinite_schemeKerStr.GoodReductionJacobian P2MW.S_GoodReductionJacobian_RelativeGroupLaw_flat_and_finiteType_of_locallyQuasiFinite_schemeKerStr.GoodReductionJacobian.RelativeGroupLaw"
 p2m_reactivate "P2MW.S_GoodReductionJacobian_RelativeGroupLaw_flat_and_finiteType_of_locallyQuasiFinite_schemeKerStr.GoodReductionJacobian"
 
-open CategoryTheory CategoryTheory.Limits AlgebraicGeometry in
-theorem solution
-    {R : Type u} [CommRing R] [IsNoetherianRing R] (hR : ringKrullDim R ≤ 1)
-    {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} [IsSeparated f] [LocallyOfFiniteType f]
-    (G : GoodReductionJacobian.RelativeGroupLaw R f) (n : ℕ) [LocallyQuasiFinite (G.schemeKerStr n)] [QuasiCompact (G.schemeKerStr n)]
-    [Flat (G.schemeKerStr n)] :
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ (G.schemeKerStr n).appTop).hom.Flat ∧
-    ((Scheme.ΓSpecIso (CommRingCat.of R)).inv ≫ (G.schemeKerStr n).appTop).hom.FiniteType :=
-  G.flat_and_finiteType_of_locallyQuasiFinite_schemeKerStr' hR n

@@ -47,9 +47,6 @@ theorem pushPt_idPt (e : A' ⟶ A') (he : e ≫ f' = f') :
 def cmp (P Q : SchemeHomOver f' f') : SchemeHomOver f' f' := ⟨P.1 ≫ Q.1, by rw [Category.assoc, Q.2, P.2]⟩
 
 omit L' in
-theorem cmp_coe (P Q : SchemeHomOver f' f') : (cmp P Q).1 = P.1 ≫ Q.1 := rfl
-
-omit L' in
 theorem cmp_eq_pushPt (P Q : SchemeHomOver f' f') : cmp P Q = pushPt Q.1 Q.2 P := rfl
 
 def IsHomPt (Q : SchemeHomOver f' f') : Prop :=
@@ -91,11 +88,6 @@ def homSubgroup : letI := L'.pointCommGroup hc' f'; Subgroup (SchemeHomOver f' f
       exact mul_inv _ _ }
 
 theorem mem_homSubgroup_iff (Q : SchemeHomOver f' f') : letI := L'.pointCommGroup hc' f'; Q ∈ homSubgroup L' hc' ↔ IsHomPt L' Q := Iff.rfl
-
-theorem isHomPt_id : IsHomPt L' (⟨𝟙 A', Category.id_comp _⟩ : SchemeHomOver f' f') := by
-  intro T t P₁ P₂
-  have e : ∀ P : SchemeHomOver t f', pushPt (𝟙 A') (Category.id_comp f') P = P := fun P => Subtype.ext (Category.comp_id _)
-  rw [e, e, e]
 
 def precompHom (P : SchemeHomOver f' f') : letI := L'.pointCommGroup hc' f'; SchemeHomOver f' f' →* SchemeHomOver f' f' :=
   letI := L'.pointCommGroup hc' f'

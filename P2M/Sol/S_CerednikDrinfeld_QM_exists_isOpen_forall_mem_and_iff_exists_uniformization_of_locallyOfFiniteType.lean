@@ -20,19 +20,6 @@ theorem base_comp_apply {X Y Z : Scheme} (f : X ⟶ Y) (f' : Y ⟶ Z) (x : ↥X)
 theorem spec_field_subsingleton (k : Type) [Field k] : Subsingleton ↥(Spec (CommRingCat.of k)) :=
   inferInstanceAs (Subsingleton (PrimeSpectrum k))
 
-theorem isUnit_natCast_of_not_dvd {r : ℕ} [Fact r.Prime] {𝒪 : Type} [CommRing 𝒪] [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪]
-    (π : 𝒪) (hπ : Irreducible π) (hunr : Ideal.span {((r : ℕ) : 𝒪)} = Ideal.span {π}) (m : ℕ) (hm : ¬ r ∣ m) :
-    IsUnit ((m : ℕ) : 𝒪) := by
-  haveI hmax : (Ideal.span {π}).IsMaximal := PrincipalIdealRing.isMaximal_of_irreducible hπ
-  haveI : Nontrivial (𝒪 ⧸ Ideal.span {π}) := Ideal.Quotient.nontrivial_iff.mpr hmax.ne_top
-  have hr0 : ((r : ℕ) : 𝒪 ⧸ Ideal.span {π}) = 0 := by
-    rw [← map_natCast (Ideal.Quotient.mk (Ideal.span {π})), Ideal.Quotient.eq_zero_iff_mem, ← hunr]
-    exact Ideal.mem_span_singleton_self _
-  haveI : CharP (𝒪 ⧸ Ideal.span {π}) r := (CharP.charP_iff_prime_eq_zero Fact.out).mpr hr0
-  rw [← IsLocalRing.notMem_maximalIdeal, (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ,
-    ← Ideal.Quotient.eq_zero_iff_mem, map_natCast, CharP.cast_eq_zero_iff (𝒪 ⧸ Ideal.span {π}) r]
-  exact hm
-
 section Main
 
 variable {r : ℕ} [Fact r.Prime]
@@ -53,11 +40,6 @@ variable (het : ∀ (B : Type) [CommRing B] [Algebra 𝒪 B] (B₀ : Type) [Comm
     Function.Surjective p → (∀ s t : B, p s = 0 → p t = 0 → s * t = 0) →
     ∀ (x₀ : (AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.corep Onr) (Omega K₀ π)) (AlgFunctor.const G)).obj B₀) (y : (Scheme.nilpPoints fM).obj B), (Scheme.nilpPoints fM).map p y = Θf B₀ hB₀ x₀ →
       ∃! x : (AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.corep Onr) (Omega K₀ π)) (AlgFunctor.const G)).obj B, (AlgFunctor.prod (AlgFunctor.prod (AlgFunctor.corep Onr) (Omega K₀ π)) (AlgFunctor.const G)).map p x = x₀ ∧ Θf B hB x = y)
-
-omit [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] in
-
-theorem algebraMap_eq_zero (k : Type) [Field k] [Algebra 𝒪 k] (hk : IsNilpotent (algebraMap 𝒪 k π)) : algebraMap 𝒪 k π = 0 :=
-  hk.eq_zero
 
 include hπ hres hunr hOnr_max hOnr_alg hnat het in
 

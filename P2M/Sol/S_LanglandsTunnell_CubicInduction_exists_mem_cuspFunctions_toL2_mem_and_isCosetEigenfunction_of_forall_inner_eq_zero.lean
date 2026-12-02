@@ -503,9 +503,6 @@ def Kof (ω : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ) (a b : ℝ) (Φ₀ : Set 
     (V : Submodule ℂ (Carrier a b Φ₀)) : Submodule ℂ ↥(cuspidalSubspace ω a b Φ₀) :=
   V.comap (cuspidalSubspace ω a b Φ₀).subtype
 
-theorem mem_Kof {V : Submodule ℂ (Carrier a b Φ₀)} {x : ↥(cuspidalSubspace ω a b Φ₀)} :
-    x ∈ Kof ω a b Φ₀ V ↔ (x : Carrier a b Φ₀) ∈ V := Iff.rfl
-
 theorem Kof_eq {V : Submodule ℂ (Carrier a b Φ₀)}
     (hgen : V = (Submodule.span ℂ
       (toL2 ω a b Φ₀ '' {f | f ∈ cuspMembers ω a b Φ₀ ∧ toL2 ω a b Φ₀ f ∈ V})).topologicalClosure) :

@@ -44,15 +44,6 @@ section fibre2pts
 variable {R R' : Type} [CommRing R] [CommRing R']
   {G G₀ : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)} {g₀ : G₀ ⟶ Spec (CommRingCat.of R)}
 
-theorem toBase_comp_fibreRestrict₂ {ι ι₀ : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (hι : ι = ι₀)
-    (Ψ : SchemeHomOver g g₀) {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
-    (x : SchemeHomOver s (RelativeGroupLaw.baseChangeStr ι g)) :
-    RelativeGroupLaw.baseChangePointToBase ι₀ (NeronModelInfra.schemeHomOverComp x (fibreRestrict₂ hι Ψ)) =
-      castOver (by rw [hι]) (NeronModelInfra.schemeHomOverComp (RelativeGroupLaw.baseChangePointToBase ι x) Ψ) := by
-  subst hι
-  rw [fibreRestrict₂_rfl, RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong]
-  rfl
-
 theorem fibreRestrict₂_mul {ι ι₀ : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (hι : ι = ι₀)
     (L : RelativeGroupLaw R g) (L₀ : RelativeGroupLaw R g₀) (Ψ : SchemeHomOver g g₀)
     {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
@@ -75,46 +66,6 @@ end fibre2pts
 section laws
 
 variable {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)}
-
-theorem castOver_mul' (L : RelativeGroupLaw R g) {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s')
-    (a b : SchemeHomOver s g) : castOver h (L.mul s a b) = L.mul s' (castOver h a) (castOver h b) := by
-  subst h; rfl
-
-theorem mul_eq_mul_of_eq (L Lc : RelativeGroupLaw R g) {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)}
-    (h : s' = s) (hs : ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b) :
-    ∀ a b : SchemeHomOver s' g, L.mul s' a b = Lc.mul s' a b := by
-  subst h; exact hs
-
-theorem eq_of_comp_eq {T T' : Scheme.{0}} [IsReduced T] [IsSeparated g] (s : T ⟶ Spec (CommRingCat.of R)) (j : T' ⟶ T) [IsDominant j]
-    (a b : SchemeHomOver s g) (h : j ≫ a.1 = j ≫ b.1) : a = b := by
-  apply Subtype.ext
-  exact ext_of_isDominant_of_isSeparated g (by rw [a.2, b.2]) j h
-
-theorem mul_eq_mul_of_dominant (L Lc : RelativeGroupLaw R g) {T T' : Scheme.{0}} [IsReduced T] [IsSeparated g]
-    (s : T ⟶ Spec (CommRingCat.of R)) (j : T' ⟶ T) [IsDominant j]
-    (hs : ∀ a b : SchemeHomOver (j ≫ s) g, L.mul _ a b = Lc.mul _ a b) :
-    ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b := by
-  intro a b
-  apply eq_of_comp_eq s j
-  have h := congrArg Subtype.val (hs (GoodReductionJacobian.schemeHomOverComp j rfl a) (GoodReductionJacobian.schemeHomOverComp j rfl b))
-  rw [← L.mul_natural s (j ≫ s) j rfl, ← Lc.mul_natural s (j ≫ s) j rfl, GoodReductionJacobian.schemeHomOverComp_coe,
-    GoodReductionJacobian.schemeHomOverComp_coe] at h
-  exact h
-
-theorem isDominant_barPt (A : ValuationSubring (AlgebraicClosure ℚ)) : IsDominant (barPt A) := by
-  refine ⟨?_⟩
-  change DenseRange (PrimeSpectrum.comap A.subtype)
-  rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical, (RingHom.injective_iff_ker_eq_bot _).mp Subtype.val_injective]
-  exact bot_le
-
-theorem mul_eq_mul_of_pts (L Lc : RelativeGroupLaw R g) {V : Type} [Add V] {s : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ _}
-    (pts : V ≃ SchemeHomOver s g)
-    (hL : ∀ v w : V, pts (v + w) = L.mul _ (pts v) (pts w)) (hLc : ∀ v w : V, pts (v + w) = Lc.mul _ (pts v) (pts w)) :
-    ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b := by
-  intro a b
-  obtain ⟨v, rfl⟩ := pts.surjective a
-  obtain ⟨w, rfl⟩ := pts.surjective b
-  rw [← hL, hLc]
 
 end laws
 

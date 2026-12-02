@@ -219,11 +219,6 @@ def idxE (q : ℕ) : 𝔅.Idx q ≃ 𝔚.Idx q where
   left_inv t := Subtype.ext (funext fun j => e.symm_apply_apply (t.1 j))
   right_inv t' := Subtype.ext (funext fun j => e.apply_symm_apply (t'.1 j))
 
-theorem idxE_symm_val (q : ℕ) (t' : 𝔚.Idx q) : ((idxE 𝔅 𝔚 e q).symm t').1 = e.symm ∘ t'.1 := rfl
-
-theorem idxE_symm_face (q : ℕ) (t' : 𝔚.Idx (q + 1)) (j : Fin (q + 2)) :
-    (idxE 𝔅 𝔚 e q).symm (𝔚.face t' j) = 𝔅.face ((idxE 𝔅 𝔚 e (q + 1)).symm t') j := rfl
-
 include h𝔚 in
 theorem U_eq (j : 𝔅.ι) : 𝔚.U (e j) = W.ι ⁻¹ᵁ (W ⊓ 𝔅.U j) := by
   rw [← h𝔚 j, Scheme.Hom.preimage_image_eq]

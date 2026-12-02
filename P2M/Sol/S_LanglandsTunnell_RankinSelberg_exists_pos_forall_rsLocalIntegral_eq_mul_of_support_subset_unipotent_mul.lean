@@ -204,13 +204,6 @@ theorem exists_eq_unipotent_of_mem_Np {n : Gp p} (hn : n ∈ Np p) : ∃ x : p.a
   obtain ⟨t, rfl⟩ := hn
   exact ⟨t.toAdd, (unipotent_eq_unipotentGL2Hom p t.toAdd).symm⟩
 
-theorem modulus_one' {L : Type*} [Field L] [TopologicalSpace L] [IsTopologicalRing L] [LocallyCompactSpace L] :
-    modulus (1 : L) = 1 := by
-  unfold modulus
-  rw [dif_neg one_ne_zero]
-  have h : Units.mk0 (1 : L) one_ne_zero = 1 := Units.ext rfl
-  rw [h, map_one]
-
 end Local
 
 end Ws23LocalSupport

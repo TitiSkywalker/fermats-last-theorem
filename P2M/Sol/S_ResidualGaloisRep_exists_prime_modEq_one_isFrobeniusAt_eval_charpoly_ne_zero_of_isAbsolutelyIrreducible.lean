@@ -261,8 +261,6 @@ def muFix (N : ℕ) : Subgroup Γ where
     conv_lhs => rw [← hσ ζ hζ]
     exact σ.symm_apply_apply ζ
 
-lemma mem_muFix_iff {N : ℕ} (σ : Γ) : σ ∈ muFix N ↔ ∀ ζ : Qb, ζ ^ N = 1 → σ ζ = ζ := Iff.rfl
-
 private lemma _root_.EscompEis.exists_isPrimitiveRoot (N : ℕ) [NeZero N] : ∃ ζ₀ : Qb, IsPrimitiveRoot ζ₀ N :=
   IsCyclotomicExtension.exists_isPrimitiveRoot (S := ({N} : Set ℕ)) Qb Qb
     (Set.mem_singleton N) (NeZero.ne N)

@@ -176,24 +176,6 @@ private def _root_.C10PasBc.baseChange : PolarisedAbelianScheme g d n S' where
 
 p2m_export "C10PasBc" "baseChange"
 
-theorem exists_isPullback_exposed :
-    ∃ (X' : PolarisedAbelianScheme g d n S') (gA : X'.A ⟶ X.A)
-      (hg : IsPullback gA X'.f X.f (Spec.map (CommRingCat.ofHom φ))),
-      (∀ {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (x y : SchemeHomOver t' X'.f),
-        (X'.L.mul t' x y).1 ≫ gA =
-          (X.L.mul (t' ≫ Spec.map (CommRingCat.ofHom φ))
-            ⟨x.1 ≫ gA, by rw [Category.assoc, hg.w, ← Category.assoc, x.2]⟩
-            ⟨y.1 ≫ gA, by rw [Category.assoc, hg.w, ← Category.assoc, y.2]⟩).1) ∧
-      (∀ i, (X'.P i).1 ≫ gA = Spec.map (CommRingCat.ofHom φ) ≫ (X.P i).1) ∧
-      Nonempty ((Scheme.Modules.pullback gA).obj X.pol ≅ X'.pol) ∧
-      PolarisedAbelianScheme.IsPullback φ X X' := by
-  refine ⟨baseChange φ X, gA φ X, IsPullback.of_hasPullback X.f (ι φ), ?_, P'_gA φ X, ⟨Iso.refl _⟩, ?_⟩
-  · intro T t' x y
-    exact congrArg Subtype.val (baseChangePointToBase_mul (ι φ) X.L t' x y)
-  · refine ⟨gA φ X, IsPullback.of_hasPullback X.f (ι φ), ?_, P'_gA φ X, ⟨Iso.refl _⟩⟩
-    intro T t' x y
-    exact congrArg Subtype.val (baseChangePointToBase_mul (ι φ) X.L t' x y)
-
 theorem isPullback_baseChange : PolarisedAbelianScheme.IsPullback φ X (baseChange φ X) := by
   refine ⟨gA φ X, IsPullback.of_hasPullback X.f (ι φ), ?_, P'_gA φ X, ⟨Iso.refl _⟩⟩
   intro T t' x y

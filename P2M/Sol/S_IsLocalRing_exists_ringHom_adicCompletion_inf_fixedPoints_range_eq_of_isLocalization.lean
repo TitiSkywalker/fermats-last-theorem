@@ -72,9 +72,6 @@ def ctr : Ideal ↥B := (maximalIdeal ↥Õ).comap (Subring.inclusion hBÕ)
 
 scoped instance isPrime_ctr : (ctr B Õ hBÕ).IsPrime := Ideal.comap_isPrime _ _
 
-theorem mem_ctr_iff (b : ↥B) : b ∈ ctr B Õ hBÕ ↔ ¬ IsUnit (⟨(b : K), hBÕ b.2⟩ : ↥Õ) := by
-  rw [ctr, Ideal.mem_comap, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]; rfl
-
 include hloc
 
 theorem isLocalization_ctr :
@@ -240,9 +237,6 @@ def Cring (hBGB : BG ≤ B) (hBÕ : B ≤ Õ) : Subring K where
 
 variable (hBGB : BG ≤ B) (hBÕ : B ≤ Õ)
 
-theorem mem_Cring_iff (f : K) : f ∈ Cring B BG Õ hBGB hBÕ ↔
-    ∃ b h : K, b ∈ B ∧ h ∈ BG ∧ ∃ hh : h ∈ Õ, IsUnit (⟨h, hh⟩ : ↥Õ) ∧ f * h = b := Iff.rfl
-
 theorem le_Cring : B ≤ Cring B BG Õ hBGB hBÕ := fun b hb =>
   ⟨b, 1, hb, BG.one_mem, Õ.one_mem, by
     have : (⟨(1 : K), Õ.one_mem⟩ : ↥Õ) = 1 := rfl
@@ -289,9 +283,6 @@ theorem smul_mem_Cring (σ : ↥G) (f : K) (hf : f ∈ Cring B BG Õ hBGB hBÕ) 
   smul_one σ := Subtype.ext (by change σ • ((1 : ↥(Cring B BG Õ hBGB hBÕ)) : K) = 1; rw [OneMemClass.coe_one, smul_one])
   smul_mul σ x y := Subtype.ext (by
     change σ • ((x : K) * y) = σ • (x : K) * σ • (y : K); rw [smul_mul'])
-
-theorem Cact_smul_val (σ : ↥G) (c : ↥(Cring B BG Õ hBGB hBÕ)) :
-    (letI := Cact G B BG Õ hBGB hBÕ hBG' hBGfix; ((σ • c : ↥(Cring B BG Õ hBGB hBÕ)) : K)) = σ • (c : K) := rfl
 
 end RingC2
 

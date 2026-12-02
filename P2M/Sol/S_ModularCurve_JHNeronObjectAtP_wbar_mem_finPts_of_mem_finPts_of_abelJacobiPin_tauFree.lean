@@ -113,10 +113,6 @@ noncomputable def translate (v : SchemeHomOver c c) {A : Type u} [CommRing A] [I
   isInvertible := M.isInvertible.pullback _
   rigidified := nonempty_iso_unit_of_isLocalRing _ ((M.isInvertible.pullback _).pullback _)
 
-theorem translate_L (v : SchemeHomOver c c) {A : Type u} [CommRing A] [IsLocalRing A]
-    {t : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R)} (M : RigidifiedLineBundle c ε t) :
-    (translate v M).L = (Scheme.Modules.pullback (prodMap v t)).obj M.L := rfl
-
 theorem exists_extension_of_translate {D : GoodReductionJacobian.RelativePic0Designation R c}
     (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) (v : SchemeHomOver c c)
     {A : Type u} [CommRing A] [IsLocalRing A] (σ : Spec (CommRingCat.of A) ⟶ Spec (CommRingCat.of R))

@@ -56,16 +56,6 @@ noncomputable def restrictScalarsEquiv :
     ext n
     exact (levelRestrictScalarsEquiv B 𝔭 n).apply_symm_apply _
 
-theorem restrictScalarsEquiv_of (b : B) :
-    restrictScalarsEquiv B 𝔭 (of (𝔭.map (algebraMap A B)) B b) = of 𝔭 B b := by
-  ext n
-  rfl
-
-theorem restrictScalarsEquiv_symm_of (b : B) :
-    (restrictScalarsEquiv B 𝔭).symm (of 𝔭 B b) = of (𝔭.map (algebraMap A B)) B b := by
-  ext n
-  rfl
-
 end AdicCompletion
 
 set_option pp.universes true in

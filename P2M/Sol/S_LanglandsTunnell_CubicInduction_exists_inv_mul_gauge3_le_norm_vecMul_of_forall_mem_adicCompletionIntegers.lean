@@ -50,11 +50,6 @@ theorem nnnorm_inv_apply_le_matrixSupSize (k : GL (Fin 3) (v.adicCompletion ℚ)
   unfold matrixSupSize
   exact Finset.le_sup_of_le (Finset.mem_univ (i, j)) (le_max_right _ _)
 
-theorem nnnorm_apply_le_matrixSupSize (k : GL (Fin 3) (v.adicCompletion ℚ)) (i j : Fin 3) :
-    ‖(k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j‖₊ ≤ matrixSupSize k := by
-  unfold matrixSupSize
-  exact Finset.le_sup_of_le (Finset.mem_univ (i, j)) (le_max_left _ _)
-
 theorem matrixSupSize_eq_one_of_integral (k : GL (Fin 3) (v.adicCompletion ℚ))
     (hk : ∀ i j, (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j ∈ v.adicCompletionIntegers ℚ)
     (hk' : ∀ i j, ((k⁻¹ : GL (Fin 3) (v.adicCompletion ℚ)) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) i j ∈

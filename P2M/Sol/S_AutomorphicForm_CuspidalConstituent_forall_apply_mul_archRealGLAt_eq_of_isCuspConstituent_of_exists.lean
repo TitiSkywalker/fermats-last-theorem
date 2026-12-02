@@ -80,10 +80,6 @@ def W (V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) : Submodule ℂ (Adelic
   smul_mem' := fun c {a} ha => ⟨V.smul_mem c ha.1, fun g h hh => by
     simp only [Pi.smul_apply, ha.2 g h hh]⟩
 
-theorem mem_W {V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)} {x : AdelicGL2 (𝓞 F) F → ℂ} :
-    x ∈ W hw V ↔ x ∈ V ∧ ∀ (g : AdelicGL2 (𝓞 F) F) (h : GL (Fin 2) ℝ),
-      Matrix.GeneralLinearGroup.det h = 1 → x (g * archRealGLAt hw h) = x g := Iff.rfl
-
 theorem isCuspSubrep_W (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ) (V : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ))
     (hV : IsCuspSubrep F pins ξ V) : IsCuspSubrep F pins ξ (W hw V) where
   le := fun x hx => hV.le hx.1

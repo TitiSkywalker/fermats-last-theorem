@@ -181,31 +181,6 @@ theorem iotaGL_scalarPi_zpow_mul_upper23 (π : K) (hπ : π ≠ 0) (x : K) (n : 
       simp only [zpow_negSucc, ← inv_pow]
       exact semiconj_pow_aux s⁻¹ (fun y => upperUnipotent3 0 y 0) π⁻¹ binv (k + 1) x
 
-theorem continuous_embedMat2 {K : Type*} [Field K] [TopologicalSpace K] :
-    Continuous (embedMat2 : Matrix (Fin 2) (Fin 2) K → Matrix (Fin 3) (Fin 3) K) := by
-  refine continuous_matrix fun i j => ?_
-  fin_cases i <;> fin_cases j <;> simp [embedMat2]
-  all_goals first
-    | exact continuous_const
-    | exact (continuous_apply _).comp (continuous_apply _)
-    | fun_prop
-
-theorem continuous_iotaGL {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] :
-    Continuous (iotaGL : GL (Fin 2) K → GL (Fin 3) K) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact (continuous_embedMat2.comp Units.continuous_val :
-      Continuous fun g : GL (Fin 2) K => embedMat2 ((g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K))
-  · exact (continuous_embedMat2.comp Units.continuous_coe_inv :
-      Continuous fun g : GL (Fin 2) K => embedMat2 ((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K))
-
-theorem continuous_transposeInvN2 {K : Type*} [Field K] [TopologicalSpace K] [IsTopologicalRing K] :
-    Continuous (AutomorphicForm.transposeInvN (Fin 2) : GL (Fin 2) K → GL (Fin 2) K) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact (Units.continuous_coe_inv.matrix_transpose :
-      Continuous fun g : GL (Fin 2) K => Matrix.transpose ((g⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K))
-  · exact (Units.continuous_val.matrix_transpose :
-      Continuous fun g : GL (Fin 2) K => Matrix.transpose ((g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K))
-
 set_option maxHeartbeats 3200000 in
 private theorem _root_.Ws46.SUP.core {ϖ : v.adicCompletionIntegers ℚ}
     (hπ : (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) ≠ 0) (hϖ : Valued.v (algebraMap (v.adicCompletionIntegers ℚ) (v.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ))

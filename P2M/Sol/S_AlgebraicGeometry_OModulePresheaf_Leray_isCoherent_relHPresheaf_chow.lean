@@ -46,12 +46,6 @@ theorem res_refl' {V : Scheme.{u}} {O : V.Opens} (h : O ≤ O) (x : Γ(V, O)) :
   have : (homOfLE h : O ⟶ O) = 𝟙 O := rfl
   rw [this, op_id, V.presheaf.map_id]; rfl
 
-theorem algebraOfHom_compat {V : Scheme.{u}} (π : V ⟶ Spec (CommRingCat.of R)) (W : V.Opens) :
-    ∀ c, letI := Scheme.TwoAffineOpenCover.algebraOfHom π W
-      algebraMap R Γ(V, W) c = (V.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op).hom
-        (π.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of R)).inv.hom c)) :=
-  fun _ => rfl
-
 theorem specMap_algebraMap_eq_fromSpec_comp {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
     {U : X.Opens} (hU : IsAffineOpen U) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom f U

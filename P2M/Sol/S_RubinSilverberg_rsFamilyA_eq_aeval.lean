@@ -19,8 +19,6 @@ theorem map_kleinT (f : Φ) (u : R) : f (kleinT u) = kleinT (f u) := by
   simp [kleinT, map_sub, map_add, map_mul, map_pow, map_ofNat]
 theorem map_kleinHHom (f : Φ) (n d : R) : f (kleinHHom n d) = kleinHHom (f n) (f d) := by
   simp [kleinHHom, map_sub, map_add, map_mul, map_pow, map_ofNat]
-theorem map_kleinTHom (f : Φ) (n d : R) : f (kleinTHom n d) = kleinTHom (f n) (f d) := by
-  simp [kleinTHom, map_sub, map_add, map_mul, map_pow, map_ofNat]
 end maps
 
 section fieldmaps
@@ -43,37 +41,10 @@ theorem rsFamilyA_eq_aeval (a u₀ l : K) (x : F) :
     ← map_rsGamma, ← map_kleinH, map_div₀]
   ring
 
-theorem rsFamilyB_eq_aeval (b u₀ l : K) (x : F) :
-    rsFamilyB (algebraMap K F b) (algebraMap K F u₀) (algebraMap K F l) x =
-      aeval x (C (b / kleinT u₀) *
-        kleinTHom (C (rsBeta u₀ + l * u₀) * X + C u₀) (C (rsGamma u₀ + l) * X + 1)) := by
-  rw [map_mul, map_kleinTHom, aeval_C]
-  simp only [map_add, map_mul, aeval_C, aeval_X, map_one, rsFamilyB, rsNum, rsDen, ← map_rsBeta,
-    ← map_rsGamma, ← map_kleinT, map_div₀]
-  ring
-
 end aeval
 
 section eta
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] [Infinite F]
-
-theorem map_eq_rsFamilyA_poly {a l : K} {u₀ : F} {pa : K[X]}
-    (h : ∀ t : F, rsFamilyA (algebraMap K F a) u₀ (algebraMap K F l) t = (pa.map (algebraMap K F)).eval t) :
-    pa.map (algebraMap K F) = C (algebraMap K F a / kleinH u₀) *
-      kleinHHom (C (rsBeta u₀ + algebraMap K F l * u₀) * X + C u₀) (C (rsGamma u₀ + algebraMap K F l) * X + 1) := by
-  apply Polynomial.funext
-  intro t
-  rw [← h t, ← coe_aeval_eq_eval, ← rsFamilyA_eq_aeval (K := F) (F := F)]
-  simp
-
-theorem map_eq_rsFamilyB_poly {b l : K} {u₀ : F} {pb : K[X]}
-    (h : ∀ t : F, rsFamilyB (algebraMap K F b) u₀ (algebraMap K F l) t = (pb.map (algebraMap K F)).eval t) :
-    pb.map (algebraMap K F) = C (algebraMap K F b / kleinT u₀) *
-      kleinTHom (C (rsBeta u₀ + algebraMap K F l * u₀) * X + C u₀) (C (rsGamma u₀ + algebraMap K F l) * X + 1) := by
-  apply Polynomial.funext
-  intro t
-  rw [← h t, ← coe_aeval_eq_eval, ← rsFamilyB_eq_aeval (K := F) (F := F)]
-  simp
 
 end eta
 

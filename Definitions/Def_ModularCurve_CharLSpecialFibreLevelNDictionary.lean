@@ -201,11 +201,6 @@ theorem IsCentreOf.eq {c' : K × K} (h : IsCentreOf K N c w) (h' : IsCentreOf K 
   have h2 : c.2 = c'.2 := by rw [← h.evalAt_jNGeomGen, h'.evalAt_jNGeomGen]
   exact Prod.ext h1 h2
 
-theorem IsCentreOf.ne_of_ne {c' : K × K} {w' : Place K (modularFunctionFieldC K N)}
-    (h : IsCentreOf K N c w) (h' : IsCentreOf K N c' w') (hcc : c ≠ c') : w ≠ w' := by
-  rintro rfl
-  exact hcc (h.eq h')
-
 theorem IsCentreOf.mk_sub_mem_maximalIdeal_fst (h : IsCentreOf K N c w) :
     (⟨jGeomGen K N, h.jGeomGen_mem⟩ : w.toValuationSubring)
         - algebraMap K w.toValuationSubring c.1

@@ -217,10 +217,6 @@ theorem levelAction_mk (ρ : GaloisRepAdic A) (I : Ideal A)
   smul_zero σ := map_zero (ρ.levelAction I σ)
   smul_add σ x y := map_add (ρ.levelAction I σ) x y
 
-theorem levelSMul_smul_def (ρ : GaloisRepAdic A) (I : Ideal A)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (x : ρ.V ⧸ (I • (⊤ : Submodule A ρ.V))) :
-    @HSMul.hSMul _ _ _ (@instHSMul _ _ (levelSMul ρ I).toSMul) σ x = ρ.levelAction I σ x := rfl
-
 end level
 
 theorem exists_levelEmbedding {𝒪 B : Type} [CommRing 𝒪] [CommRing B] [Algebra 𝒪 B]
@@ -857,9 +853,6 @@ section Galois
 
 variable {G : Type} [Group G] [DistribMulAction G J]
 
-theorem evalk_smul (g : G) (k : ℕ) (x : ModularCurve.TateModule p J) :
-    evalk p J k ⟨g • (x : ℕ → J), ModularCurve.TateModule.smul_mem g x.2⟩ = g • evalk p J k x := rfl
-
 end Galois
 p2m_reactivate "P2MW.S_CuspForm_isFlatAt_of_point_of_not_dvd.RibetIrr P2MW.S_CuspForm_isFlatAt_of_point_of_not_dvd.RibetIrr.C4"
 attribute [-instance] RibetIrr.C4.instSMulPadic RibetIrr.C4.instModulePadic
@@ -1169,11 +1162,6 @@ theorem ΨQ_mk (k : ℕ) (m : O ⊗[ℤ_[p]] T) :
     ΨQ p O T k (Submodule.Quotient.mk m)
       = fun i => Submodule.Quotient.mk (Ψ p O T m i) := rfl
 
-theorem ΨQ_lTensor (φ : T →ₗ[ℤ_[p]] T) (k : ℕ) (m : O ⊗[ℤ_[p]] T) :
-    ΨQ p O T k (Submodule.Quotient.mk (LinearMap.lTensor O φ m))
-      = fun i => Submodule.Quotient.mk (φ (Ψ p O T m i)) := by
-  rw [ΨQ_mk, Ψ_lTensor]
-
 end WithFree
 p2m_reactivate "P2MW.S_CuspForm_isFlatAt_of_point_of_not_dvd.RibetIrr P2MW.S_CuspForm_isFlatAt_of_point_of_not_dvd.RibetIrr.C4 P2MW.S_CuspForm_isFlatAt_of_point_of_not_dvd.RibetIrr.C4W3"
 attribute [-instance] RibetIrr.C4.instSMulPadic RibetIrr.C4.instModulePadic
@@ -1255,81 +1243,12 @@ def Θ (k : ℕ) :
   (ΨQ p O (ModularCurve.TateModule p J) k).toAddEquiv.trans
     (AddEquiv.piCongrRight fun _ => TQ p J hsmul hdiv k)
 
-theorem coe_Θ_mk (k : ℕ) (m : O ⊗[ℤ_[p]] ModularCurve.TateModule p J)
-    (i : Module.Free.ChooseBasisIndex ℤ_[p] O) :
-    ((Θ p J hsmul hdiv O k (Submodule.Quotient.mk m) i :
-        ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) : J) =
-      ((Ψ p O (ModularCurve.TateModule p J) m i : ModularCurve.TateModule p J) : ℕ → J) k := by
-  change ((TQ p J hsmul hdiv k (ΨQ p O (ModularCurve.TateModule p J) k (Submodule.Quotient.mk m) i) :
-      ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) : J) = _
-  rw [ΨQ_mk]
-  exact coe_TQ_mk p J hsmul hdiv k _
-
-include hρ in
-
-theorem coe_Θ_mk_rhoM (k : ℕ) (σ : G) (m : O ⊗[ℤ_[p]] ModularCurve.TateModule p J)
-    (i : Module.Free.ChooseBasisIndex ℤ_[p] O) :
-    ((Θ p J hsmul hdiv O k (Submodule.Quotient.mk (ρM σ m)) i :
-        ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) : J) =
-      σ • ((Θ p J hsmul hdiv O k (Submodule.Quotient.mk m) i :
-        ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) : J) := by
-  rw [coe_Θ_mk, coe_Θ_mk, ρM_eq_lTensor p J hsmul O ρM hρ σ m,
-    congrFun (Ψ_lTensor p O (ModularCurve.TateModule p J) (φT p J hsmul σ) m) i]
-  exact coe_φT_apply p J hsmul σ _ k
-
-include hsmul hdiv hρ in
-
-theorem assemble {R L : Type} [CommRing R] [CommRing L] [Algebra R L] (π : G → L → L) (k : ℕ)
-    (hk : ∃ (H : Type) (_ : CommRing H) (_ : HopfAlgebra R H),
-      Module.Finite R H ∧ Module.Flat R H ∧ Coalgebra.IsCocomm R H ∧
-      ∃ e : WithConv (H →ₐ[R] L) ≃ ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k)),
-        (∀ f g, e (f * g) = e f + e g) ∧
-        ∀ (σ : G) (f g : WithConv (H →ₐ[R] L)), (∀ x, g x = π σ (f x)) →
-          ((e g : ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) : J) =
-            σ • ((e f : ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) : J)) :
-    ∃ (H : Type) (_ : CommRing H) (_ : HopfAlgebra R H),
-      Module.Finite R H ∧ Module.Flat R H ∧ Coalgebra.IsCocomm R H ∧
-      ∃ e : WithConv (H →ₐ[R] L) ≃
-          ((O ⊗[ℤ_[p]] ModularCurve.TateModule p J) ⧸
-            (Ideal.span {(p : O) ^ k} • (⊤ : Submodule O (O ⊗[ℤ_[p]] ModularCurve.TateModule p J)))),
-        (∀ f g, e (f * g) = e f + e g) ∧
-        ∀ (σ : G) (f g : WithConv (H →ₐ[R] L)), (∀ x, g x = π σ (f x)) →
-          ∀ m, e f = Submodule.Quotient.mk m → e g = Submodule.Quotient.mk (ρM σ m) := by
-  classical
-  obtain ⟨H, hCR, hHA, hFin, hFlat, hCocomm, e, hadd, hgal⟩ := hk
-  obtain ⟨H', hCR', hHA', hFin', hFlat', hCocomm', e₀, hadd₀, hgal₀⟩ :=
-    HopfAlgebra.exists_finiteFlat_pi (R := R) (L := L) (Γ := G)
-      (ι := Module.Free.ChooseBasisIndex ℤ_[p] O) π
-      (fun _ => ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) (fun _ σ v => galT p J σ k v)
-      (fun _ => ⟨H, hCR, hHA, hFin, hFlat, hCocomm, e, hadd,
-        fun σ f g hfg => Subtype.ext (hgal σ f g hfg)⟩)
-  refine ⟨H', hCR', hHA', hFin', hFlat', hCocomm',
-    e₀.trans (Θ p J hsmul hdiv O k).symm.toEquiv, ?_, ?_⟩
-  · intro f g
-    change (Θ p J hsmul hdiv O k).symm (e₀ (f * g)) =
-      (Θ p J hsmul hdiv O k).symm (e₀ f) + (Θ p J hsmul hdiv O k).symm (e₀ g)
-    rw [hadd₀ f g, map_add]
-  · intro σ f g hfg m hef
-    have h0 : (Θ p J hsmul hdiv O k).symm (e₀ f) = Submodule.Quotient.mk m := hef
-    have he₀f : e₀ f = Θ p J hsmul hdiv O k (Submodule.Quotient.mk m) :=
-      (AddEquiv.symm_apply_eq _).mp h0
-    change (Θ p J hsmul hdiv O k).symm (e₀ g) = Submodule.Quotient.mk (ρM σ m)
-    rw [AddEquiv.symm_apply_eq, hgal₀ σ f g hfg, he₀f]
-    funext i
-    apply Subtype.ext
-    change σ • ((Θ p J hsmul hdiv O k (Submodule.Quotient.mk m) i :
-        ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k))) : J) = _
-    rw [coe_Θ_mk_rhoM p J hsmul hdiv O ρM hρ]
-
 def TQi (k : ℕ) :
     (ModularCurve.TateModule p J ⧸ ((p : ℤ_[p]) ^ k) • (⊤ : Submodule ℤ_[p] (ModularCurve.TateModule p J))) →+
       ↥(Submodule.torsionBy ℤ J ((p : ℤ) ^ k)) :=
   (QuotientAddGroup.kerLift (evalkT p J k)).comp
     (QuotientAddGroup.quotientAddEquivOfEq
       (toAddSubgroup_pow_smul_top_eq_ker p J hsmul k)).toAddMonoidHom
-
-theorem TQi_mk (k : ℕ) (x : ModularCurve.TateModule p J) :
-    TQi p J hsmul k (Submodule.Quotient.mk x) = evalkT p J k x := rfl
 
 theorem TQi_injective (k : ℕ) : Function.Injective (TQi p J hsmul k) := fun _ _ h =>
   (QuotientAddGroup.quotientAddEquivOfEq (toAddSubgroup_pow_smul_top_eq_ker p J hsmul k)).injective
@@ -1370,14 +1289,6 @@ theorem ρQ_mk (k : ℕ) (σ : G) (m : O ⊗[ℤ_[p]] ModularCurve.TateModule p 
       rfl
   smul_zero σ := map_zero (ρQ p J O ρM k σ)
   smul_add σ a b := map_add (ρQ p J O ρM k σ) a b
-
-omit [DistribMulAction G J] [Module.Free ℤ_[p] O] [Module.Finite ℤ_[p] O] in
-theorem quotAction_smul_mk (k : ℕ) (σ : G) (m : O ⊗[ℤ_[p]] ModularCurve.TateModule p J) :
-    (letI := quotAction p J O ρM k
-     σ • (Submodule.Quotient.mk m :
-       (O ⊗[ℤ_[p]] ModularCurve.TateModule p J) ⧸
-        (Ideal.span {(p : O) ^ k} • (⊤ : Submodule O (O ⊗[ℤ_[p]] ModularCurve.TateModule p J))))) =
-      Submodule.Quotient.mk (ρM σ m) := rfl
 
 def Θi (k : ℕ) :
     ((O ⊗[ℤ_[p]] ModularCurve.TateModule p J) ⧸

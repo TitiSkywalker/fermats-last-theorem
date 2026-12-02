@@ -40,10 +40,6 @@ section UnipotentBall
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-theorem zero_mem_unipotentBall (c : ℤ) :
-    ((0 : v.adicCompletion ℚ), (0 : v.adicCompletion ℚ), (0 : v.adicCompletion ℚ)) ∈ unipotentBall v c := by
-  refine ⟨?_, ?_, ?_⟩ <;> simp
-
 theorem exp_two_mul (c : ℤ) :
     (WithZero.exp (2 * c) : WithZero (Multiplicative ℤ)) = WithZero.exp c * WithZero.exp c := by
   rw [two_mul, WithZero.exp_add]
@@ -77,11 +73,6 @@ theorem mem_unipotentBall_inv {c : ℤ} {x y z : v.adicCompletion ℚ} (h : (x, 
   · refine (Valued.v.map_sub (x * y) z).trans (max_le ?_ hz)
     rw [Valuation.map_mul, exp_two_mul]
     exact mul_le_mul' hx hy
-
-theorem upperUnipotent3_mul_upperUnipotent3_neg (x y z : v.adicCompletion ℚ) :
-    (upperUnipotent3 x y z : LocalGL3 v) * upperUnipotent3 (-x) (-y) (x * y - z) = upperUnipotent3 0 0 0 := by
-  rw [upperUnipotent3_mul_upperUnipotent3]
-  congr 1 <;> ring
 
 end UnipotentBall
 
@@ -173,10 +164,6 @@ theorem exists_mem_unipotentBall (p : v.adicCompletion ℚ × v.adicCompletion �
   simp only [unipotentBall, Set.mem_setOf_eq]
   exact ⟨ha.trans (WithZero.exp_le_exp.mpr (by omega)), hb.trans (WithZero.exp_le_exp.mpr (by omega)),
     hd.trans (WithZero.exp_le_exp.mpr (by omega))⟩
-
-theorem valued_add_le_of_le {x y : v.adicCompletion ℚ} {γ : WithZero (Multiplicative ℤ)}
-    (hx : Valued.v x ≤ γ) (hy : Valued.v y ≤ γ) : Valued.v (x + y) ≤ γ :=
-  (Valued.v.map_add x y).trans (max_le hx hy)
 
 def coordTranslate (q p : v.adicCompletion ℚ × v.adicCompletion ℚ × v.adicCompletion ℚ) :
     v.adicCompletion ℚ × v.adicCompletion ℚ × v.adicCompletion ℚ :=
@@ -350,38 +337,6 @@ theorem detector_rightTranslate (ψ : AddChar (v.adicCompletion ℚ) ℂ) {c : �
   simp only [whittakerDetector]
   simp_rw [hpt]
   rw [integral_const_mul, integral_comp_coordTranslate]
-
-open scoped Classical in
-
-theorem detector_eq_of_apply_eq_ite (ψ : AddChar (v.adicCompletion ℚ) ℂ) {m : ℤ}
-    (hm : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp m → ψ x = 1) {c₀ c : ℤ} (hc₀m : c₀ ≤ m)
-    (hc₀c : c₀ ≤ c) {u : LocalGL3 v → ℂ} {C : ℂ}
-    (hu : ∀ x y z : v.adicCompletion ℚ,
-      u (antidiagonal3 v * upperUnipotent3 x y z) = if (x, y, z) ∈ unipotentBall v c₀ then C else 0) :
-    whittakerDetector v ψ c u = (coordHaar v).real (unipotentBall v c₀) • C := by
-  have hpt : ∀ p, detectorIntegrand v ψ c u p = (unipotentBall v c₀).indicator (fun _ => C) p := by
-    intro p
-    by_cases hp₀ : p ∈ unipotentBall v c₀
-    · have hpc : p ∈ unipotentBall v c := unipotentBall_mono v hc₀c hp₀
-      have hψ1 : ψ (-(p.1 + p.2.1)) = 1 := by
-        have hball := hp₀
-        simp only [unipotentBall, Set.mem_setOf_eq] at hball
-        refine hm _ ?_
-        rw [Valuation.map_neg]
-        exact (valued_add_le_of_le v hball.1 hball.2.1).trans (WithZero.exp_le_exp.mpr hc₀m)
-      rw [detectorIntegrand, Set.indicator_of_mem hpc, Set.indicator_of_mem hp₀, hu, if_pos hp₀, hψ1, one_mul]
-    · rw [Set.indicator_of_notMem hp₀]
-      by_cases hpc : p ∈ unipotentBall v c
-      · rw [detectorIntegrand, Set.indicator_of_mem hpc, hu, if_neg hp₀, mul_zero]
-      · rw [detectorIntegrand, Set.indicator_of_notMem hpc]
-  simp only [whittakerDetector]
-  simp_rw [hpt]
-  exact integral_indicator_const C (isClopen_unipotentBall v c₀).isOpen.measurableSet
-
-theorem coordHaar_real_unipotentBall_pos (c : ℤ) : 0 < (coordHaar v).real (unipotentBall v c) := by
-  rw [measureReal_def]
-  refine ENNReal.toReal_pos ?_ (isCompact_unipotentBall v c).measure_lt_top.ne
-  exact ((isClopen_unipotentBall v c).isOpen.measure_pos (coordHaar v) ⟨_, zero_mem_unipotentBall v c⟩).ne'
 
 theorem continuous_addChar_of_eq_one_on_ball (ψ : AddChar (v.adicCompletion ℚ) ℂ) (m : ℤ)
     (hm : ∀ x : v.adicCompletion ℚ, Valued.v x ≤ WithZero.exp m → ψ x = 1) : Continuous ψ := by
@@ -711,9 +666,6 @@ def qv : ℂ := (Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℂ)
 
 theorem qv_ne_zero : qv v ≠ 0 := natCast_natCard_quot_ne_zero v
 
-theorem one_lt_qv_re : (1 : ℝ) < (Nat.card (𝓞 ℚ ⧸ v.asIdeal) : ℝ) := by
-  exact_mod_cast one_lt_natCard_quot v
-
 def alpha (χ : Fin 3 → ((v.adicCompletion ℚ)ˣ →* ℂˣ)) (i : Fin 3) : ℂ :=
   ((χ i (uniformizerUnit ℚ v) : ℂˣ) : ℂ)
 
@@ -733,11 +685,6 @@ theorem e2_ne_zero (x z : v.adicCompletion ℚ) : e2 v x z ≠ 0 :=
   ne_of_gt (lt_of_lt_of_le zero_lt_one (one_le_e2 v x z))
 theorem e1_ne_zero (x y z : v.adicCompletion ℚ) : e1 v x y z ≠ 0 :=
   ne_of_gt (lt_of_lt_of_le zero_lt_one (one_le_e1 v x y z))
-theorem log_e2_nonneg (x z : v.adicCompletion ℚ) : 0 ≤ (e2 v x z).log := by
-  rw [← WithZero.log_one]; exact (WithZero.log_le_log one_ne_zero (e2_ne_zero v x z)).mpr (one_le_e2 v x z)
-theorem log_e1_nonneg (x y z : v.adicCompletion ℚ) : 0 ≤ (e1 v x y z).log := by
-  rw [← WithZero.log_one]; exact (WithZero.log_le_log one_ne_zero (e1_ne_zero v x y z)).mpr (one_le_e1 v x y z)
-
 variable {v}
 
 theorem char_eq_alpha_zpow (χ : (v.adicCompletion ℚ)ˣ →* ℂˣ)

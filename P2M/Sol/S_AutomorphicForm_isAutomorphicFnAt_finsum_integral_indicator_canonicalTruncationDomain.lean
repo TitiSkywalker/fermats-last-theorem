@@ -127,11 +127,6 @@ def term (Ψ' : AdelicGL2 (𝓞 K) K → ℂ) (δ : GL (Fin 2) K) (g : AdelicGL2
 def theta (Ψ' : AdelicGL2 (𝓞 K) K → ℂ) (g : AdelicGL2 (𝓞 K) K) : ℂ :=
   ∑ᶠ q : GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K), term K νZK ξK Ψ' q.out g
 
-theorem theta_def (Ψ' : AdelicGL2 (𝓞 K) K → ℂ) :
-    theta K νZK ξK Ψ' = fun g => ∑ᶠ q : GL (Fin 2) K ⧸ Subgroup.center (GL (Fin 2) K),
-      ∫ w, (((ξK ⟨w, Subgroup.mem_top w⟩)⁻¹ : ℂˣ) : ℂ) *
-        Ψ' (centralScalar (𝓞 K) K w * (globalPoints (𝓞 K) K q.out * g)) ∂νZK := rfl
-
 variable (hξt : ∀ z : (AdeleRing (𝓞 K) K)ˣ,
     z ∈ (Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K)).range →
       ξK ⟨z, Subgroup.mem_top z⟩ = 1)

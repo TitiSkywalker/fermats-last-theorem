@@ -64,9 +64,6 @@ def locSub : Submodule k K where
     refine ⟨algebraMap k A c * a, s, hs, ?_⟩
     rw [Algebra.smul_def, map_mul, ← IsScalarTower.algebraMap_apply, mul_assoc]
 
-theorem mem_locSub_iff (x : K) :
-    x ∈ locSub k m ↔ ∃ a s : A, s ∉ m ∧ x = algebraMap A K a * (algebraMap A K s)⁻¹ := Iff.rfl
-
 def locBSub : Submodule k K where
   carrier := {x | ∃ b : K, b ∈ B ∧ ∃ s : A, s ∉ m ∧ x = b * (algebraMap A K s)⁻¹}
   add_mem' := by
@@ -83,18 +80,6 @@ def locBSub : Submodule k K where
     refine ⟨c • b, ?_, s, hs, by rw [smul_mul_assoc]⟩
     rw [← IsScalarTower.algebraMap_smul A c b]
     exact B.smul_mem hb _
-
-theorem mem_locBSub_iff (x : K) :
-    x ∈ locBSub k m B ↔ ∃ b : K, b ∈ B ∧ ∃ s : A, s ∉ m ∧ x = b * (algebraMap A K s)⁻¹ := Iff.rfl
-
-theorem locSub_le_locBSub : locSub k m ≤ locBSub k m B := by
-  rintro _ ⟨a, s, hs, rfl⟩
-  exact ⟨_, B.algebraMap_mem a, s, hs, rfl⟩
-
-theorem le_locBSub : (Submodule.span k (B : Set K)) ≤ locBSub k m B := by
-  rw [Submodule.span_le]
-  intro b hb
-  exact ⟨b, hb, 1, fun h => hm.ne_top ((Ideal.eq_top_iff_one m).mpr h), by simp⟩
 
 variable (R : Type u) [CommRing R] [Algebra R K] [Algebra A R] [IsScalarTower A R K] [IsLocalization.AtPrime R m]
 

@@ -179,11 +179,6 @@ def resRepHomOfMulEquivariant {P Q : Type} [Group P] [Group Q] {M N : Type} [Com
     change Additive.ofMul (f (c q • Additive.toMul x)) = Additive.ofMul (q • f (Additive.toMul x))
     rw [hf]⟩
 
-theorem resRepHomOfMulEquivariant_hom_apply {P Q : Type} [Group P] [Group Q] {M N : Type} [CommGroup M] [CommGroup N]
-    [MulDistribMulAction P M] [MulDistribMulAction Q N]
-    (c : Q →* P) (f : M →* N) (hf : ∀ (q : Q) (m : M), f (c q • m) = q • f m) (x : Additive M) :
-    (resRepHomOfMulEquivariant c f hf).hom x = Additive.ofMul (f (Additive.toMul x)) := rfl
-
 noncomputable def Ttransport (σ : K ≃ₐ[E] K) {w w₁ : HeightOneSpectrum (𝓞 K)} (hσ : σ • w = w₁) :
     Rep.res (conjD σ hσ) (Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E K w) (w.adicCompletion K)ˣ) ⟶
       Rep.ofMulDistribMulAction ↥(NumberField.PlaceDecomp.decomp E K w₁) (w₁.adicCompletion K)ˣ :=
@@ -193,15 +188,6 @@ noncomputable def Ttransport (σ : K ≃ₐ[E] K) {w w₁ : HeightOneSpectrum (�
 theorem Ttransport_apply (σ : K ≃ₐ[E] K) {w w₁ : HeightOneSpectrum (𝓞 K)} (hσ : σ • w = w₁) (x : (w.adicCompletion K)ˣ) :
     ((Additive.toMul ((Ttransport (E := E) σ hσ).hom (Additive.ofMul x)) : (w₁.adicCompletion K)ˣ) : w₁.adicCompletion K) =
       NumberField.PlaceTransport.transport σ hσ (x : w.adicCompletion K) := rfl
-
-theorem exists_int_of_zsmul_coe_eq_zero {d : ℤ} (hd : d ≠ 0) {r : ℚ} (h : d • ((r : ℚ) : AddCircle (1 : ℚ)) = 0) :
-    ∃ m : ℤ, r = (m : ℚ) / (d : ℚ) := by
-  rw [← AddCircle.coe_zsmul, AddCircle.coe_eq_zero_iff] at h
-  obtain ⟨m, hm⟩ := h
-  refine ⟨m, ?_⟩
-  rw [zsmul_eq_mul, mul_one, zsmul_eq_mul] at hm
-  rw [eq_div_iff (by exact_mod_cast hd : (d : ℚ) ≠ 0), mul_comm]
-  exact hm.symm
 
 end E0Aux
 

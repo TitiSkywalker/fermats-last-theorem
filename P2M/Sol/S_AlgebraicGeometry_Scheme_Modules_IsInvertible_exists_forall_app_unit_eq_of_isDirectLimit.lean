@@ -127,15 +127,6 @@ theorem mapF_eq {Y : Scheme.{u}} {U V : Y.Opens} (f f' : op U ⟶ op V) (x : Γ(
   have : f = f' := Quiver.Hom.unop_inj (Subsingleton.elim _ _)
   rw [this]
 
-theorem mapM_eq {Y : Scheme.{u}} (N : Y.Modules) {U V : Y.Opens} (f f' : op U ⟶ op V) (x : Γ(N, U)) :
-    N.presheaf.map f x = N.presheaf.map f' x := by
-  have : f = f' := Quiver.Hom.unop_inj (Subsingleton.elim _ _)
-  rw [this]
-
-theorem appF_resF_eq {Y Y' : Scheme.{u}} (f : Y' ⟶ Y) {U U' : Y.Opens} (h : U' ≤ U) (h' : U ≤ U') (x : Γ(Y, U)) :
-    f.app U' (resF h x) = resF (f.preimage_mono h) (f.app U x) :=
-  appF_resF f h x
-
 theorem comp_appF {X Y Z : Scheme.{u}} (c : X ⟶ Y) (g : Y ⟶ Z) (U : Z.Opens) (x : Γ(Z, U)) :
     (c ≫ g).app U x = c.app (g ⁻¹ᵁ U) (g.app U x) := by
   rw [Scheme.Hom.comp_app]; rfl
@@ -144,11 +135,6 @@ theorem resF_rfl {Y : Scheme.{u}} {U : Y.Opens} (x : Γ(Y, U)) : resF (le_refl U
   simp only [resF]
   have : (homOfLE (le_refl U)).op = 𝟙 (op U) := rfl
   rw [this, Y.presheaf.map_id]; rfl
-
-theorem appF_congr {X Y : Scheme.{u}} {f f' : X ⟶ Y} (e : f = f') (U : Y.Opens) (x : Γ(Y, U)) :
-    f.app U x = resF (by subst e; exact le_rfl) (f'.app U x) := by
-  subst e
-  exact (resF_rfl _).symm
 
 theorem mapF_eqToHom {Y : Scheme.{u}} {U V : Y.Opens} (e : U = V) (y : Γ(Y, V)) :
     Y.presheaf.map (eqToHom e).op y = resF e.le y :=

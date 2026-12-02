@@ -238,9 +238,6 @@ def nice : Subalgebra ℂ (ℍ → ℂ) where
 
 variable {N}
 
-theorem mem_nice {g : ℍ → ℂ} :
-    g ∈ nice N ↔ MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g ∧ Periodic (g ∘ ofComplex) N ∧ IsBoundedAtImInfty g := Iff.rfl
-
 theorem analyticAt_of_mem {g : ℍ → ℂ} (hg : g ∈ nice N) : AnalyticAt ℂ (cuspFunction N g) 0 :=
   analyticAt_cuspFunction_zero (natCast_pos N) hg.2.1 hg.1 hg.2.2
 
@@ -258,8 +255,6 @@ def qE : nice N →ₐ[ℂ] PowerSeries ℂ where
       funext τ; simp [Algebra.algebraMap_eq_smul_one]
     rw [h1, qExpansion_smul (analyticAt_of_mem (nice N).one_mem), qExpansion_one, PowerSeries.smul_eq_C_mul,
       mul_one]
-
-theorem qE_apply (g : nice N) : qE N g = qExpansion N (g : ℍ → ℂ) := rfl
 
 theorem qE_eq_zero_iff (g : nice N) : qE N g = 0 ↔ (g : ℍ → ℂ) = 0 :=
   qExpansion_eq_zero_iff (natCast_pos N) g.2.2.1 g.2.1 g.2.2.2
@@ -1144,11 +1139,6 @@ theorem BddK.autS {ψ : PowerSeries (kN N)} (h : BddK ψ) (σ : (kN N) ≃ₐ[�
     rw [map_mul, map_natCast]
   rw [this]
   exact aut_mem_AZ N σ _ (hψ n)
-
-theorem autS_map_rat (σ : (kN N) ≃ₐ[ℚ] (kN N)) (y : PowerSeries ℚ) :
-    autS σ (y.map (algebraMap ℚ (kN N))) = y.map (algebraMap ℚ (kN N)) := by
-  ext n
-  rw [coeff_autS, PowerSeries.coeff_map, AlgEquiv.commutes]
 
 theorem bddQ_of_bddK_map {y : PowerSeries ℚ} (h : BddK (y.map (algebraMap ℚ (kN N)))) : BddQ y := by
   rw [bddK_iff_map, map_rat_K] at h

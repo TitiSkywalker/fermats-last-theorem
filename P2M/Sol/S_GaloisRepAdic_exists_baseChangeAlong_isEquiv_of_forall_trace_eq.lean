@@ -122,11 +122,6 @@ theorem injective_map_algebraMap_pi
     have := congrFun (congrFun h j) l
     simpa only [Matrix.map_apply] using this)
 
-theorem mem_maximalIdeal_of_apply {t : T} (i : ι) (h : algebraMap T (A i) t ∈ maximalIdeal (A i)) :
-    t ∈ maximalIdeal T := by
-  by_contra ht
-  exact (notMem_maximalIdeal.mpr ((notMem_maximalIdeal.mp ht).map (algebraMap T (A i)))) h
-
 end Setting
 
 structure Datum (T : Type) [CommRing T] [IsLocalRing T] {ι : Type} (A : ι → Type)
@@ -381,26 +376,8 @@ theorem Ψ_eq_iff {s t : κ → T} : D.Ψ s = D.Ψ t ↔ s = t := D.Ψ_injective
 theorem mulT_assoc (s t u : κ → T) : D.mulT (D.mulT s t) u = D.mulT s (D.mulT t u) := by
   rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, mul_assoc]
 
-theorem mulT_one (s : κ → T) : D.mulT s (D.d 1) = s := by
-  rw [← D.Ψ_eq_iff, Ψ_mulT, Ψ_one_eq, mul_one]
-
-theorem one_mulT (s : κ → T) : D.mulT (D.d 1) s = s := by
-  rw [← D.Ψ_eq_iff, Ψ_mulT, Ψ_one_eq, one_mul]
-
-theorem mulT_add (s t u : κ → T) : D.mulT s (t + u) = D.mulT s t + D.mulT s u := by
-  rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, map_add, mul_add]
-
-theorem add_mulT (s t u : κ → T) : D.mulT (s + t) u = D.mulT s u + D.mulT t u := by
-  rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, map_add, add_mul]
-
-theorem mulT_sub (s t u : κ → T) : D.mulT s (t - u) = D.mulT s t - D.mulT s u := by
-  rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, map_sub, mul_sub]
-
 theorem sub_mulT (s t u : κ → T) : D.mulT (s - t) u = D.mulT s u - D.mulT t u := by
   rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, map_sub, sub_mul]
-
-theorem mulT_smul (c : T) (s t : κ → T) : D.mulT s (c • t) = c • D.mulT s t := by
-  rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, LinearMap.map_smul, mul_smul_comm]
 
 theorem smul_mulT (c : T) (s t : κ → T) : D.mulT (c • s) t = c • D.mulT s t := by
   rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, LinearMap.map_smul, smul_mul_assoc]
@@ -408,9 +385,6 @@ theorem smul_mulT (c : T) (s t : κ → T) : D.mulT (c • s) t = c • D.mulT s
 theorem sum_mulT {σ : Type*} (S : Finset σ) (f : σ → κ → T) (t : κ → T) :
     D.mulT (∑ x ∈ S, f x) t = ∑ x ∈ S, D.mulT (f x) t := by
   rw [← D.Ψ_eq_iff]; simp only [Ψ_mulT, map_sum, Finset.sum_mul]
-
-theorem d_mul (g h : G) : D.d (g * h) = D.mulT (D.d g) (D.d h) := by
-  rw [← D.Ψ_eq_iff, Ψ_mulT, ← R_eq_Ψ_d, ← R_eq_Ψ_d, ← R_eq_Ψ_d, map_mul]
 
 theorem eq_sum_smul_d (s : κ → T) : s = ∑ a, s a • D.d (D.gg a) := by
   simp_rw [d_gg]
@@ -452,7 +426,6 @@ def redHom : (κ → T) →ₛₗ[residue T] Matrix m m k where
 
 @[scoped simp] theorem redHom_apply (t : κ → T) : D.redHom t = D.red t := rfl
 
-theorem red_add (s t : κ → T) : D.red (s + t) = D.red s + D.red t := map_add D.redHom s t
 theorem red_sub (s t : κ → T) : D.red (s - t) = D.red s - D.red t := map_sub D.redHom s t
 theorem red_smul (c : T) (t : κ → T) : D.red (c • t) = residue T c • D.red t :=
   D.redHom.map_smulₛₗ c t
@@ -482,8 +455,6 @@ theorem red_d (g : G) : D.red (D.d g) = D.Rbar g := by
   rw [h1]
   exact gram_solve _ _ (by rw [← D.Q_map_residue, D.Qinv_map, D.Qinv_map_mul]) _ _
     (D.b₀.sum_repr (D.Rbar g)).symm
-
-theorem red_one : D.red (D.d 1) = 1 := by rw [red_d, map_one]
 
 theorem red_mulT (s t : κ → T) : D.red (D.mulT s t) = D.red s * D.red t := by
   rw [mulT, red_sum]

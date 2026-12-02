@@ -251,10 +251,6 @@ theorem isClosed_sub_one_ball (k : ℤ) :
     IsClosed {x : v.adicCompletion K | Valued.v (x - 1) ≤ WithZero.exp k} :=
   (isClosed_ball v k).preimage (continuous_id.sub continuous_const)
 
-theorem isOpen_sub_one_ball (k : ℤ) :
-    IsOpen {x : v.adicCompletion K | Valued.v (x - 1) ≤ WithZero.exp k} :=
-  (isOpen_ball v k).preimage (continuous_id.sub continuous_const)
-
 theorem isClosed_add_one_ball (k : ℤ) :
     IsClosed {x : v.adicCompletion K | Valued.v (x + 1) ≤ WithZero.exp k} :=
   (isClosed_ball v k).preimage (continuous_id.add continuous_const)
@@ -600,35 +596,6 @@ theorem gauss_mul_gauss [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.ad
     sub_zero]
   ring
 
-theorem gauss_ne_zero [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)]
-    (μ : Measure (v.adicCompletion K)) [μ.IsAddHaarMeasure] (ψ : AddChar (v.adicCompletion K) ℂ) (n : ℤ)
-    (hψn : ∀ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp n → ψ x = 1)
-    (hψn' : ∃ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp (n + 1) ∧ ψ x ≠ 1)
-    {χ : (v.adicCompletion K)ˣ →* ℂˣ} {a : ℕ} (ha : 1 ≤ a) (hχ : HasConductorExponentAt K v χ a)
-    {t : v.adicCompletion K} (hvt : Valued.v t = WithZero.exp (n + a)) :
-    (∫ u in {u : v.adicCompletion K | Valued.v u = 1}, ψ (t * u) * charExt χ⁻¹ u ∂μ) ≠ 0 := by
-  intro h0
-  have h := gauss_mul_gauss v μ ψ n hψn hψn' ha hχ hvt
-  rw [h0, zero_mul] at h
-  have hc0 : ((μ.real {y : v.adicCompletion K | Valued.v y ≤ WithZero.exp (-(0 : ℤ))} : ℝ) : ℂ) ≠ 0 := by
-    rw [Complex.ofReal_ne_zero, neg_zero]
-    refine (measureReal_ne_zero_iff (isCompact_ball_zero v).measure_lt_top.ne).mpr ?_
-    refine ((isOpen_ball v 0).measure_pos (μ := μ) ⟨0, ?_⟩).ne'
-    show Valued.v (0 : v.adicCompletion K) ≤ WithZero.exp 0
-    rw [map_zero]
-    exact zero_le'
-  have hSa : ((μ.real {x : v.adicCompletion K | Valued.v (x - 1) ≤ WithZero.exp (-(a : ℤ))} : ℝ) : ℂ) ≠ 0 := by
-    rw [Complex.ofReal_ne_zero]
-    have hfin : μ {x : v.adicCompletion K | Valued.v (x - 1) ≤ WithZero.exp (-(a : ℤ))} ≠ ⊤ :=
-      ((measure_mono ((sub_one_ball_subset_units_set v ha).trans (units_set_subset_ball_zero v))).trans_lt
-        (isCompact_ball_zero v).measure_lt_top).ne
-    refine (measureReal_ne_zero_iff hfin).mpr ?_
-    refine ((isOpen_sub_one_ball v _).measure_pos (μ := μ) ⟨1, ?_⟩).ne'
-    show Valued.v ((1 : v.adicCompletion K) - 1) ≤ WithZero.exp (-(a : ℤ))
-    rw [sub_self, map_zero]
-    exact zero_le'
-  exact mul_ne_zero (mul_ne_zero (Units.ne_zero _) hc0) hSa h.symm
-
 theorem isAddHaarMeasure_selfDualHaarAt :
     letI := localBorel K v
     (selfDualHaarAt K v).IsAddHaarMeasure := by
@@ -655,35 +622,6 @@ open scoped NNReal ENNReal
 
 variable {K : Type} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
-theorem Ws47.setIntegral_units_addChar_mul_charExt_inv_eq_zero_of_lt
-    [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)]
-    (μ : Measure (v.adicCompletion K)) [μ.IsAddHaarMeasure] (ψ : AddChar (v.adicCompletion K) ℂ) (n : ℤ)
-    (hψn : ∀ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp n → ψ x = 1)
-    {χ : (v.adicCompletion K)ˣ →* ℂˣ} {a : ℕ} (ha : 1 ≤ a) (hχ : HasConductorExponentAt K v χ a)
-    {t : v.adicCompletion K} {k : ℤ} (hvt : Valued.v t = WithZero.exp k) (hk : k < n + a) :
-    ∫ u in {u : v.adicCompletion K | Valued.v u = 1}, ψ (t * u) * charExt χ⁻¹ u ∂μ = 0 := by
-
-  obtain ⟨u₁, hu₁, hu₁', hne⟩ :=
-    exists_unit_of_hasConductorExponentAt v ha hχ (j := a - (k - n).toNat) (by omega)
-  have hm : k - ((a - (a - (k - n).toNat) : ℕ) : ℤ) ≤ n := by
-    have := Int.self_le_toNat (k - n)
-    omega
-  refine setIntegral_mul_charExt_eq_zero μ (measurableSet_units_set v) (fun y => ψ (t * y)) χ⁻¹
-    (modulus_eq_one_of_valued v hu₁) hne (fun y => ?_) (fun y hy => ?_)
-  ·
-    simp only [Set.mem_setOf_eq, map_mul, hu₁, one_mul]
-  ·
-    have hy1 : Valued.v y = 1 := hy
-    have hsplit : t * ((u₁ : v.adicCompletion K) * y) = t * y + t * ((u₁ : v.adicCompletion K) - 1) * y := by ring
-    have hsmall : Valued.v (t * ((u₁ : v.adicCompletion K) - 1) * y) ≤ WithZero.exp n := by
-      rw [map_mul, map_mul, hvt, hy1, mul_one]
-      calc WithZero.exp k * Valued.v ((u₁ : v.adicCompletion K) - 1)
-          ≤ WithZero.exp k * WithZero.exp (-((a - (a - (k - n).toNat) : ℕ) : ℤ)) := mul_le_mul_right hu₁' _
-        _ = WithZero.exp (k + -((a - (a - (k - n).toNat) : ℕ) : ℤ)) := (WithZero.exp_add _ _).symm
-        _ ≤ WithZero.exp n := WithZero.exp_le_exp.mpr (by omega)
-    show ψ (t * ((u₁ : v.adicCompletion K) * y)) = ψ (t * y)
-    rw [hsplit, AddChar.map_add_eq_mul, hψn _ hsmall, mul_one]
-
 end ShellSmall
 
 section ShellLarge
@@ -692,81 +630,6 @@ p2m_open "LanglandsTunnell.TateLocal P2MW.S_LanglandsTunnell_TateLocal_setIntegr
 open scoped NNReal ENNReal
 
 variable {K : Type} [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
-
-theorem Ws47.setIntegral_units_addChar_mul_charExt_inv_eq_zero_of_le
-    [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)]
-    (μ : Measure (v.adicCompletion K)) [μ.IsAddHaarMeasure] (ψ : AddChar (v.adicCompletion K) ℂ) (n : ℤ)
-    (hψn' : ∃ x : v.adicCompletion K, Valued.v x ≤ WithZero.exp (n + 1) ∧ ψ x ≠ 1)
-    {χ : (v.adicCompletion K)ˣ →* ℂˣ} {a : ℕ} (ha : 1 ≤ a) (hχ1 : ∀ u ∈ higherUnitsAt K v a, χ u = 1)
-    {t : v.adicCompletion K} {k : ℤ} (hvt : Valued.v t = WithZero.exp k) (hk : n + a + 1 ≤ k) :
-    ∫ u in {u : v.adicCompletion K | Valued.v u = 1}, ψ (t * u) * charExt χ⁻¹ u ∂μ = 0 := by
-  obtain ⟨x, hx, hψx⟩ := hψn'
-  have ht0 : t ≠ 0 := by
-    intro h; rw [h, map_zero] at hvt; exact WithZero.coe_ne_zero hvt.symm
-  set z : v.adicCompletion K := x / t with hz
-  have htz : t * z = x := by rw [hz, mul_div_cancel₀ _ ht0]
-  have hvz : Valued.v z ≤ WithZero.exp (-(a : ℤ)) := by
-    rw [hz, map_div₀, hvt, div_eq_mul_inv, ← WithZero.exp_neg]
-    calc Valued.v x * WithZero.exp (-k)
-        ≤ WithZero.exp (n + 1) * WithZero.exp (-k) := by gcongr
-      _ = WithZero.exp (n + 1 + -k) := (WithZero.exp_add _ _).symm
-      _ ≤ WithZero.exp (-(a : ℤ)) := WithZero.exp_le_exp.mpr (by omega)
-  have hvz1 : Valued.v z < 1 := by
-    refine lt_of_le_of_lt hvz ?_
-    rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
-
-  set S : Set (v.adicCompletion K) := {u | Valued.v u = 1} with hS
-  have hSm : MeasurableSet S := measurableSet_units_set v
-  have hmemS : ∀ u : v.adicCompletion K, u + z ∈ S ↔ u ∈ S := by
-    intro u
-    simp only [hS, Set.mem_setOf_eq]
-    constructor
-    · intro h
-      have : u = (u + z) + (-z) := by ring
-      rw [this]
-      refine le_antisymm ?_ ?_
-      · refine (Valuation.map_add _ _ _).trans ?_
-        rw [h, Valuation.map_neg, max_eq_left hvz1.le]
-      ·
-        by_contra hlt
-        push Not at hlt
-        have h1 : Valued.v ((u + z + -z) + z) ≤ max (Valued.v (u + z + -z)) (Valued.v z) := Valuation.map_add _ _ _
-        rw [show u + z + -z + z = u + z by ring, h] at h1
-        exact absurd h1 (not_le.mpr (max_lt hlt hvz1))
-    · intro h
-      rw [Valuation.map_add_eq_of_lt_left _ (by rwa [h]), h]
-  have hchar : ∀ u ∈ S, charExt χ⁻¹ (u + z) = charExt χ⁻¹ u := by
-    intro u hu
-    have hu1 : Valued.v u = 1 := hu
-    have hu0 : u ≠ 0 := by intro h; rw [h, map_zero] at hu1; exact zero_ne_one hu1
-    have he1 : Valued.v (1 + z / u) = 1 := by
-      rw [Valuation.map_add_eq_of_lt_left _ ?_, map_one]
-      rw [map_one, map_div₀, hu1, div_one]; exact hvz1
-    have he0 : (1 + z / u) ≠ 0 := by intro h; rw [h, map_zero] at he1; exact zero_ne_one he1
-    have hmem : Units.mk0 (1 + z / u) he0 ∈ higherUnitsAt K v a := by
-      refine (mem_higherUnitsAt_iff K v).mpr ⟨he1, Or.inr ?_⟩
-      show Valued.v ((1 + z / u) - 1) ≤ WithZero.exp (-(a : ℤ))
-      rw [add_sub_cancel_left, map_div₀, hu1, div_one]; exact hvz
-    have hsplit : u + z = ((Units.mk0 (1 + z / u) he0 : (v.adicCompletion K)ˣ) : v.adicCompletion K) * u := by
-      rw [Units.val_mk0]; field_simp
-    rw [hsplit, charExt_units_mul, MonoidHom.inv_apply, hχ1 _ hmem, inv_one, Units.val_one, one_mul]
-
-  set F : v.adicCompletion K → ℂ := fun u => ψ (t * u) * charExt χ⁻¹ u with hF
-  have hI : ∫ u in S, F u ∂μ = ψ x * ∫ u in S, F u ∂μ := by
-    calc ∫ u in S, F u ∂μ = ∫ u, S.indicator F u ∂μ := (integral_indicator hSm).symm
-      _ = ∫ u, S.indicator F (u + z) ∂μ := (integral_add_right_eq_self _ z).symm
-      _ = ∫ u, S.indicator (fun u => ψ x * F u) u ∂μ := by
-          congr 1; funext u
-          by_cases hu : u ∈ S
-          · rw [Set.indicator_of_mem ((hmemS u).mpr hu), Set.indicator_of_mem hu, hF]
-            simp only
-            rw [mul_add, htz, AddChar.map_add_eq_mul, hchar u hu]; ring
-          · rw [Set.indicator_of_notMem (fun h => hu ((hmemS u).mp h)), Set.indicator_of_notMem hu]
-      _ = ψ x * ∫ u in S, F u ∂μ := by rw [integral_indicator hSm, integral_const_mul]
-  have : (1 - ψ x) * ∫ u in S, F u ∂μ = 0 := by linear_combination hI
-  rcases mul_eq_zero.mp this with h | h
-  · exact absurd (sub_eq_zero.mp h).symm hψx
-  · exact h
 
 end ShellLarge
 

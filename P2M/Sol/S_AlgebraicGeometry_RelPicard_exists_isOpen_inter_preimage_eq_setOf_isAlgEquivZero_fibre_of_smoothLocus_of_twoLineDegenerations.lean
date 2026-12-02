@@ -383,9 +383,6 @@ theorem eulerChar_eq_of_iso {k : Type u} [Field k] {X : Scheme.{u}} (x : X ⟶ S
   obtain ⟨h0, h1⟩ := finrank_H0_H1_sectionsOf_eq_of_iso x e 𝒱
   rw [h0, h1]
 
-def dualIso {X : Scheme.{u}} {L L' : X.Modules} (e : L ≅ L') : Scheme.Modules.dual L ≅ Scheme.Modules.dual L' :=
-  (MonoidalClosed.internalHom.mapIso e.symm.op).app (𝟙_ X.Modules)
-
 theorem nonempty_top_module_iso_unit (X : Scheme.{u}) :
     Nonempty ((⊤ : X.IdealSheafData).module ≅ 𝟙_ X.Modules) := by
   classical
@@ -415,12 +412,6 @@ theorem nonempty_top_module_iso_unit (X : Scheme.{u}) :
     exact Subsingleton.elim _ _
   have hf : ι.unitToPushforwardUnit = 0 := hP.eq_of_tgt _ _
   exact ⟨(kernelIsoOfEq hf ≪≫ kernelZeroIsoSource : _)⟩
-
-theorem nonempty_top_invModule_iso_unit (X : Scheme.{u}) :
-    Nonempty ((⊤ : X.IdealSheafData).invModule ≅ 𝟙_ X.Modules) := by
-  obtain ⟨e⟩ := nonempty_top_module_iso_unit X
-  obtain ⟨-, ⟨eD⟩⟩ := (Scheme.Modules.isInvertible_unit X).dual
-  exact ⟨dualIso e ≪≫ (λ_ _).symm ≪≫ eD⟩
 
 section GenusTransport
 

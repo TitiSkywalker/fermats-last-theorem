@@ -45,8 +45,6 @@ scoped instance actInv : MulSemiringAction Γ (invariantFieldOf K G M N) where
 abbrev φ : Γ →* RingAut (invariantFieldOf K G M N) :=
   MulSemiringAction.toRingAut Γ (invariantFieldOf K G M N)
 
-theorem φ_apply (γ : Γ) (x : invariantFieldOf K G M N) : φ K G M Γ N γ x = γ • x := rfl
-
 theorem subgroupOf_le_ker : N.subgroupOf Γ ≤ (φ K G M Γ N).ker := by
   intro n hn
   rw [MonoidHom.mem_ker]

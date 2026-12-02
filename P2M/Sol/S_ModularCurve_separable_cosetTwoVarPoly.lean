@@ -121,29 +121,4 @@ theorem solution (K : Type*) [Field K] (N : ℕ) (hN : N ≠ 0)
   refine Polynomial.isCoprime_X_sub_C_of_isUnit_sub (IsUnit.mk0 _ (sub_ne_zero.mpr ?_))
   exact fun h => hne (cosetConj_injOn hN ζ hζ J hJ hJ' ht ht' h)
 
-open ModularCurve.CosetSepAux in
-theorem eq_cosetTwoVarPoly_of_forall_isRoot_aux (K : Type*) [Field K] (N : ℕ) (hN : N ≠ 0)
-    (ζ : Kˣ) (hζ : IsPrimitiveRoot ζ N) (J : LaurentSeries K)
-    (hJ : J.coeff (-1) ≠ 0) (hJ' : ∀ m : ℤ, m < -1 → J.coeff m = 0)
-    (P : Polynomial (LaurentSeries K)) (hP : P.Monic) (hdeg : P.natDegree = (ModularCurve.primCosetReps N).card)
-    (hroot : ∀ t ∈ ModularCurve.primCosetReps N, P.IsRoot (ModularCurve.cosetConj ζ J t)) :
-    P = ModularCurve.cosetTwoVarPoly ζ N J := by
-  classical
-  have hmonic : (ModularCurve.cosetTwoVarPoly ζ N J).Monic := by
-    unfold ModularCurve.cosetTwoVarPoly
-    exact Polynomial.monic_prod_of_monic _ _ (fun t _ => Polynomial.monic_X_sub_C _)
-  have hdeg' : (ModularCurve.cosetTwoVarPoly ζ N J).natDegree = (ModularCurve.primCosetReps N).card := by
-    unfold ModularCurve.cosetTwoVarPoly
-    rw [Polynomial.natDegree_prod_of_monic _ _ (fun t _ => Polynomial.monic_X_sub_C _)]
-    simp
-  have hdvd : ModularCurve.cosetTwoVarPoly ζ N J ∣ P := by
-    unfold ModularCurve.cosetTwoVarPoly
-    refine Finset.prod_dvd_of_coprime ?_ ?_
-    · intro t ht t' ht' hne
-      refine Polynomial.isCoprime_X_sub_C_of_isUnit_sub (IsUnit.mk0 _ (sub_ne_zero.mpr ?_))
-      exact fun h => hne (cosetConj_injOn hN ζ hζ J hJ hJ' ht ht' h)
-    · intro t ht
-      exact Polynomial.dvd_iff_isRoot.mpr (hroot t ht)
-  exact Polynomial.eq_of_monic_of_dvd_of_natDegree_le hmonic hP hdvd (by rw [hdeg, hdeg'])
-
 end

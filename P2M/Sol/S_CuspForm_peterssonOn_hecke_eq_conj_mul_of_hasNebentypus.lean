@@ -63,23 +63,7 @@ section Bookkeeping
 
 variable {N : ℕ}
 
-theorem det_mod (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 N) :
-    ((γ 0 0 : ℤ) : ZMod N) * ((γ 1 1 : ℤ) : ZMod N) = 1 := by
-  have hc : ((γ 1 0 : ℤ) : ZMod N) = 0 := by simpa using Gamma0_mem.mp hγ
-  have := congrArg (Int.cast : ℤ → ZMod N) (det_entries γ)
-  push_cast at this
-  rw [hc] at this
-  linear_combination this
-
 def dd (γ : SL(2, ℤ)) : ZMod N := ((γ 1 1 : ℤ) : ZMod N)
-
-theorem dd_mul {γ₁ γ₂ : SL(2, ℤ)} (h₁ : γ₁ ∈ Gamma0 N) (h₂ : γ₂ ∈ Gamma0 N) :
-    dd (N := N) (γ₁ * γ₂) = dd (N := N) γ₁ * dd γ₂ := by
-  have := map_mul (Gamma0Map N) ⟨γ₁, h₁⟩ ⟨γ₂, h₂⟩
-  exact this
-
-theorem isUnit_dd {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) : IsUnit (dd (N := N) γ) :=
-  IsUnit.of_mul_eq_one _ (by rw [dd, mul_comm]; exact det_mod γ hγ)
 
 end Bookkeeping
 
@@ -132,9 +116,6 @@ def Lam (N p : ℕ) : Subgroup SL(2, ℤ) where
       Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero, Matrix.cons_val_one,
       Matrix.cons_val_fin_one, dvd_neg]
     exact hA2
-
-theorem mem_Lam (γ : SL(2, ℤ)) :
-    γ ∈ Lam N p ↔ γ ∈ Gamma1 N ∧ (p : ℤ) ∣ (γ : Matrix (Fin 2) (Fin 2) ℤ) 0 1 := Iff.rfl
 
 theorem Lam_le (N p : ℕ) : Lam N p ≤ Gamma1 N := fun _ hγ => hγ.1
 
@@ -430,11 +411,6 @@ theorem heckeDiagMatrix_mul_α (hp : p ≠ 0) : heckeDiagMatrix p * α p = Sc p 
   show _ = ((upperTriangularGL (p : ℝ) 0 p _ : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ)
   rw [val_upperTriangularGL]
   ext i k; fin_cases i <;> fin_cases k <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
-
-theorem σ_mapGL (γ : SL(2, ℤ)) (c : ℂ) :
-    UpperHalfPlane.σ (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) c = c := by
-  rw [UpperHalfPlane.σ, if_pos (by simp)]
-  rfl
 
 def heckeFun (k : ℤ) (ε : DirichletCharacter ℂ N) (p : ℕ) (F : ℍ → ℂ) : ℍ → ℂ :=
   heckeU k p F + ε (p : ZMod N) • (F ∣[k] heckeDiagMatrix p)

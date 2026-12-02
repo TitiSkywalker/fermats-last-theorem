@@ -85,9 +85,6 @@ theorem sigmaTensor_tmul (l : L) (a : A) : sT (l ⊗ₜ[K] a) = σ l ⊗ₜ[K] a
 theorem sigmaTensor_one_tmul (a : A) : sT ((1 : L) ⊗ₜ[K] a) = (1 : L) ⊗ₜ[K] a := by
   rw [sigmaTensor_tmul, map_one]
 
-theorem sigmaTensor_includeRight (a : A) : sT (incl a) = incl a :=
-  sigmaTensor_one_tmul K L A σ a
-
 theorem sigmaTensor_sigmaTensor (hσ : ∀ l : L, σ (σ l) = l) (b : L ⊗[K] A) : sT (sT b) = b := by
   induction b using TensorProduct.induction_on with
   | zero => simp
@@ -98,12 +95,6 @@ theorem sigmaGL_apply (g : GL (Fin 2) (L ⊗[K] A)) (i j : Fin 2) :
     ((sG g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j =
       sT ((g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j) :=
   Matrix.GeneralLinearGroup.map_apply _ _ _ _
-
-theorem coe_sigmaGL (g : GL (Fin 2) (L ⊗[K] A)) :
-    ((sG g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) =
-      (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).map sT := by
-  ext i j
-  exact sigmaGL_apply K L A σ g i j
 
 theorem sigmaGL_sigmaGL (hσ : ∀ l : L, σ (σ l) = l) (g : GL (Fin 2) (L ⊗[K] A)) : sG (sG g) = g := by
   ext i j
@@ -134,18 +125,6 @@ theorem det_toTensorGL (γ : GL (Fin 2) A) :
   rw [coe_toTensorGL, Matrix.det_fin_two, Matrix.det_fin_two]
   simp only [Matrix.map_apply, map_sub, map_mul]
 
-theorem trace_sigmaGL (g : GL (Fin 2) (L ⊗[K] A)) :
-    ((sG g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).trace =
-      sT (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).trace := by
-  rw [coe_sigmaGL, Matrix.trace_fin_two, Matrix.trace_fin_two]
-  simp only [Matrix.map_apply, map_add]
-
-theorem det_sigmaGL (g : GL (Fin 2) (L ⊗[K] A)) :
-    ((sG g : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).det =
-      sT (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).det := by
-  rw [coe_sigmaGL, Matrix.det_fin_two, Matrix.det_fin_two]
-  simp only [Matrix.map_apply, map_sub, map_mul]
-
 theorem isRegularSemisimple_toTensorGL (γ : GL (Fin 2) A) (hγ : AutomorphicForm.IsRegularSemisimple γ) :
     AutomorphicForm.IsRegularSemisimple (ι γ) := by
   unfold AutomorphicForm.IsRegularSemisimple at hγ ⊢
@@ -155,18 +134,6 @@ theorem isRegularSemisimple_toTensorGL (γ : GL (Fin 2) A) (hγ : AutomorphicFor
     simp only [map_sub, map_mul, map_pow, map_ofNat]
   rw [this]
   exact hγ.map _
-
-theorem trace_units_conj' (x g : GL (Fin 2) (L ⊗[K] A)) :
-    ((x⁻¹ * g * x : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).trace =
-      (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).trace := by
-  rw [Units.val_mul, Units.val_mul, Matrix.trace_mul_cycle, ← Units.val_mul, mul_inv_cancel,
-    Units.val_one, Matrix.one_mul]
-
-theorem det_units_conj' (x g : GL (Fin 2) (L ⊗[K] A)) :
-    ((x⁻¹ * g * x : GL (Fin 2) (L ⊗[K] A)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).det =
-      (g : Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).det := by
-  rw [Units.val_mul, Units.val_mul, Matrix.det_mul, Matrix.det_mul, mul_comm, ← mul_assoc,
-    ← Matrix.det_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, Matrix.det_one, one_mul]
 
 theorem normString_two (h2 : Module.finrank K L = 2) (δ : GL (Fin 2) (L ⊗[K] A)) :
     AutomorphicForm.normString K L A σ δ = δ * sG δ := by
@@ -189,22 +156,6 @@ theorem normString_conj (δ x : GL (Fin 2) (L ⊗[K] A)) :
   rw [normString_two K L A σ h2, normString_two K L A σ h2, map_mul, map_mul, map_inv,
     sigmaGL_sigmaGL K L A σ hσ]
   group
-
-theorem sigmaTensor_trace_normString (δ : GL (Fin 2) (L ⊗[K] A)) :
-    sT ((AutomorphicForm.normString K L A σ δ : GL (Fin 2) (L ⊗[K] A)) :
-        Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).trace =
-      ((AutomorphicForm.normString K L A σ δ : GL (Fin 2) (L ⊗[K] A)) :
-        Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).trace := by
-  rw [← trace_sigmaGL, sigmaGL_normString K L A σ h2 hσ, normString_two K L A σ h2, Units.val_mul,
-    Units.val_mul, Matrix.trace_mul_comm]
-
-theorem sigmaTensor_det_normString (δ : GL (Fin 2) (L ⊗[K] A)) :
-    sT ((AutomorphicForm.normString K L A σ δ : GL (Fin 2) (L ⊗[K] A)) :
-        Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).det =
-      ((AutomorphicForm.normString K L A σ δ : GL (Fin 2) (L ⊗[K] A)) :
-        Matrix (Fin 2) (Fin 2) (L ⊗[K] A)).det := by
-  rw [← det_sigmaGL, sigmaGL_normString K L A σ h2 hσ, normString_two K L A σ h2, Units.val_mul,
-    Units.val_mul, Matrix.det_mul, Matrix.det_mul, mul_comm]
 
 theorem twistedCentralizer_le_centralizer_normString (δ : GL (Fin 2) (L ⊗[K] A)) :
     AutomorphicForm.twistedCentralizer K L A σ δ ≤

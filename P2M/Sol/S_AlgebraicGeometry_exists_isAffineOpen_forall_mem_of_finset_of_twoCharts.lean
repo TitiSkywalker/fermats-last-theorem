@@ -36,14 +36,6 @@ theorem awayDesc_mk (χ : A →+* B) (x : A) (v : B) (hv : χ x * v = 1) {d : �
     Away.val_mk]
   exact Localization.awayLift_mk χ x a v hv n
 
-theorem awayDesc_fromZeroRingHom (χ : A →+* B) (x : A) (v : B) (hv : χ x * v = 1) (a : 𝒜 0) :
-    awayDesc 𝒜 χ x v hv (fromZeroRingHom 𝒜 _ a) = χ a := by
-  simp only [awayDesc, RingHom.coe_comp, Function.comp_apply, HomogeneousLocalization.algebraMap_apply,
-    fromZeroRingHom, RingHom.coe_mk, MonoidHom.coe_mk, OneHom.coe_mk, val_mk]
-  change Localization.awayLift χ x _ (Localization.mk (a : A) 1) = χ a
-  rw [Localization.mk_one_eq_algebraMap]
-  exact IsLocalization.lift_eq _ _
-
 end AwayDesc
 
 theorem eval₂_smul_of_isHomogeneous {R S : Type*} [CommSemiring R] [CommSemiring S] {τ : Type*}
@@ -132,14 +124,6 @@ theorem comp_ψ₁ {B' : Type u} [CommRing B'] (ρ : B →+* B') (i : R →+* B)
   ext z
   obtain ⟨n, a, ha, rfl⟩ := Away.mk_surjective 𝒜 (X_mem 1) z
   simp [ψ₁_mk, ← comp_χ₁]
-
-theorem ψ₀_fromZeroRingHom (i : R →+* B) (f : B) (r : R) (hr : MvPolynomial.C r ∈ 𝒜 0) :
-    ψ₀ i f (fromZeroRingHom 𝒜 _ ⟨MvPolynomial.C r, hr⟩) = i r := by
-  simp [ψ₀, awayDesc_fromZeroRingHom]
-
-theorem ψ₁_fromZeroRingHom (i : R →+* B) (g : B) (r : R) (hr : MvPolynomial.C r ∈ 𝒜 0) :
-    ψ₁ i g (fromZeroRingHom 𝒜 _ ⟨MvPolynomial.C r, hr⟩) = i r := by
-  simp [ψ₁, awayDesc_fromZeroRingHom]
 
 theorem θ_comp_awayMap₀ (i : R →+* B) (f g : B) (hfg : f * g = 1) :
     (θ i f g hfg).comp (awayMap 𝒜 (X_mem 1) (rfl : (MvPolynomial.X 0 * MvPolynomial.X 1 :
@@ -274,19 +258,6 @@ theorem opens_ext_of_fromSpec (hUV : U ⊔ V = ⊤) {W₁ W₂ : C.Opens}
   · obtain ⟨y, rfl⟩ : x ∈ Set.range hV.fromSpec := by rw [hV.range_fromSpec]; exact hxV
     exact Iff.of_eq (congrArg (fun W : (Spec Γ(C, V)).Opens => y ∈ W) h₁)
 
-theorem hom_ext_of_fromSpec (hUV : U ⊔ V = ⊤) {Y : Scheme.{u}} {p q : C ⟶ Y}
-    (h₀ : hU.fromSpec ≫ p = hU.fromSpec ≫ q) (h₁ : hV.fromSpec ≫ p = hV.fromSpec ≫ q) : p = q := by
-  let 𝒰 : C.OpenCover := C.openCoverOfIsOpenCover (fun b : Bool => cond b U V)
-    (by rw [TopologicalSpace.IsOpenCover, iSup_bool_eq]; exact hUV)
-  refine Scheme.Cover.hom_ext 𝒰 p q ?_
-  rintro (_ | _)
-  · change V.ι ≫ p = V.ι ≫ q
-    rw [← cancel_epi hV.isoSpec.inv, ← Category.assoc, ← Category.assoc, IsAffineOpen.isoSpec_inv_ι]
-    exact h₁
-  · change U.ι ≫ p = U.ι ≫ q
-    rw [← cancel_epi hU.isoSpec.inv, ← Category.assoc, ← Category.assoc, IsAffineOpen.isoSpec_inv_ι]
-    exact h₀
-
 theorem chart₀_preimage_basicOpen_X_zero :
     chart₀ c U f ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X 0) = ⊤ := by
   rw [chart₀, Scheme.Hom.comp_preimage, ← Proj.opensRange_awayι 𝒜 _ (X_mem 0) one_pos,
@@ -334,74 +305,6 @@ theorem preimage_basicOpen_X_one (π : C ⟶ Proj 𝒜) (h₀ : hU.fromSpec ≫ 
   · rw [← Scheme.Hom.comp_preimage, h₀, chart₀_preimage_basicOpen_X_one, ← hU.fromSpec_preimage_basicOpen,
       ← hf, Scheme.Hom.preimage_inf, hU.fromSpec_preimage_self, top_inf_eq]
   · rw [← Scheme.Hom.comp_preimage, h₁, chart₁_preimage_basicOpen_X_one, IsAffineOpen.fromSpec_preimage_self]
-
-theorem fromSpec_comp (W : C.Opens) (hW : IsAffineOpen W) :
-    hW.fromSpec ≫ c = Spec.map (CommRingCat.ofHom (iOf c W)) := by
-  rw [iOf, CommRingCat.ofHom_hom, Spec.map_comp, ← Scheme.isoSpec_Spec_inv, ← IsAffineOpen.fromSpec_top,
-    IsAffineOpen.SpecMap_appLE_fromSpec c (isAffineOpen_top _) hW le_top]
-
-theorem comp_eq (π : C ⟶ Proj 𝒜) (h₀ : hU.fromSpec ≫ π = chart₀ c U f)
-    (h₁ : hV.fromSpec ≫ π = chart₁ c V g) (hUV : U ⊔ V = ⊤) (p : Proj 𝒜 ⟶ Spec (CommRingCat.of R))
-    (e : R →+* (𝒜 0)) (he : ∀ r, (e r : MvPolynomial (Fin 2) R) = MvPolynomial.C r)
-    (hp : ∀ j : Fin 2, Proj.awayι 𝒜 (MvPolynomial.X j) (X_mem j) one_pos ≫ p =
-      Spec.map (CommRingCat.ofHom ((fromZeroRingHom 𝒜 _).comp e))) :
-    π ≫ p = c := by
-  have he' : ∀ r, e r = ⟨MvPolynomial.C r, he r ▸ (e r).2⟩ := fun r => Subtype.ext (he r)
-  refine hom_ext_of_fromSpec U V hU hV hUV ?_ ?_
-  · rw [reassoc_of% h₀, fromSpec_comp, chart₀, Category.assoc, hp 0, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-    refine RingHom.ext fun r => ?_
-    rw [RingHom.comp_apply, RingHom.comp_apply, he', ψ₀_fromZeroRingHom]
-  · rw [reassoc_of% h₁, fromSpec_comp, chart₁, Category.assoc, hp 1, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-    refine RingHom.ext fun r => ?_
-    rw [RingHom.comp_apply, RingHom.comp_apply, he', ψ₁_fromZeroRingHom]
-
-theorem awayToSection_comp_appLE_X_zero (π : C ⟶ Proj 𝒜) (h₀ : hU.fromSpec ≫ π = chart₀ c U f)
-    (hle : U ≤ π ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X 0)) :
-    Proj.awayToSection 𝒜 (MvPolynomial.X 0) ≫ π.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X 0)) U hle =
-      CommRingCat.ofHom (ψ₀ (iOf c U) f) := by
-  apply Spec.map_injective
-  rw [← cancel_epi hU.isoSpec.hom, IsAffineOpen.isoSpec_hom, Spec.map_comp,
-    Scheme.Opens.toSpecΓ_SpecMap_appLE_assoc]
-  change π.resLE _ U hle ≫ Proj.basicOpenToSpec 𝒜 (MvPolynomial.X 0) = _
-  rw [← Proj.basicOpenIsoSpec_hom 𝒜 _ (X_mem 0) one_pos, ← Iso.eq_comp_inv,
-    ← cancel_mono (Proj.basicOpen 𝒜 (MvPolynomial.X 0)).ι, Category.assoc, Category.assoc,
-    Proj.basicOpenIsoSpec_inv_ι, Scheme.Hom.resLE_comp_ι, ← cancel_epi hU.isoSpec.inv, ← Category.assoc,
-    IsAffineOpen.isoSpec_inv_ι, h₀, IsAffineOpen.isoSpec_inv_toSpecΓ_assoc]
-  rfl
-
-theorem awayToSection_comp_appLE_X_one (π : C ⟶ Proj 𝒜) (h₁ : hV.fromSpec ≫ π = chart₁ c V g)
-    (hle : V ≤ π ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X 1)) :
-    Proj.awayToSection 𝒜 (MvPolynomial.X 1) ≫ π.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X 1)) V hle =
-      CommRingCat.ofHom (ψ₁ (iOf c V) g) := by
-  apply Spec.map_injective
-  rw [← cancel_epi hV.isoSpec.hom, IsAffineOpen.isoSpec_hom, Spec.map_comp,
-    Scheme.Opens.toSpecΓ_SpecMap_appLE_assoc]
-  change π.resLE _ V hle ≫ Proj.basicOpenToSpec 𝒜 (MvPolynomial.X 1) = _
-  rw [← Proj.basicOpenIsoSpec_hom 𝒜 _ (X_mem 1) one_pos, ← Iso.eq_comp_inv,
-    ← cancel_mono (Proj.basicOpen 𝒜 (MvPolynomial.X 1)).ι, Category.assoc, Category.assoc,
-    Proj.basicOpenIsoSpec_inv_ι, Scheme.Hom.resLE_comp_ι, ← cancel_epi hV.isoSpec.inv, ← Category.assoc,
-    IsAffineOpen.isoSpec_inv_ι, h₁, IsAffineOpen.isoSpec_inv_toSpecΓ_assoc]
-  rfl
-
-theorem appLE_awayToSection_X_zero (π : C ⟶ Proj 𝒜) (h₀ : hU.fromSpec ≫ π = chart₀ c U f)
-    (hle : U ≤ π ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X 0))
-    (h1 : (MvPolynomial.X 1 : MvPolynomial (Fin 2) R) ∈ 𝒜 (1 • 1)) :
-    (π.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X 0)) U hle).hom
-      ((Proj.awayToSection 𝒜 (MvPolynomial.X 0)).hom (Away.mk 𝒜 (X_mem 0) 1 (MvPolynomial.X 1) h1)) = f := by
-  rw [← CommRingCat.comp_apply, awayToSection_comp_appLE_X_zero c π h₀ hle]
-  show ψ₀ (iOf c U) f _ = f
-  rw [ψ₀_mk, χ₀_X_one]
-
-theorem appLE_awayToSection_X_one (π : C ⟶ Proj 𝒜) (h₁ : hV.fromSpec ≫ π = chart₁ c V g)
-    (hle : V ≤ π ⁻¹ᵁ Proj.basicOpen 𝒜 (MvPolynomial.X 1))
-    (h0 : (MvPolynomial.X 0 : MvPolynomial (Fin 2) R) ∈ 𝒜 (1 • 1)) :
-    (π.appLE (Proj.basicOpen 𝒜 (MvPolynomial.X 1)) V hle).hom
-      ((Proj.awayToSection 𝒜 (MvPolynomial.X 1)).hom (Away.mk 𝒜 (X_mem 1) 1 (MvPolynomial.X 0) h0)) = g := by
-  rw [← CommRingCat.comp_apply, awayToSection_comp_appLE_X_one c π h₁ hle]
-  show ψ₁ (iOf c V) g _ = g
-  rw [ψ₁_mk, χ₁_X_zero]
 
 end Consequences
 

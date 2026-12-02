@@ -74,82 +74,9 @@ theorem exists_isContent (Φ : FamData p r) (l : Fin r) (ht0 : Φ.t l ≠ 0)
     (Fact.out : p.Prime) A hA (zeroSeries Φ l) (zeroSeries_ne_zero Φ l ht0) c hc hcA'
   exact ⟨n, h1, k₀, hk₀, hk₀n⟩
 
-theorem coeff_smul_zeroSeries_mem (Φ : FamData p r) (l : Fin r) {n : ℤ} (hn : IsContent Φ l n)
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p) (k : ℤ) :
-    (coeffEmb (AlgebraicClosure ℚ) (((p : ℚ) ^ n)⁻¹ • zeroSeries Φ l)).coeff k ∈ A := by
-  obtain ⟨k₀, hk₀, hk₀n⟩ := hn.2
-  exact (coeffEmb_smul_coeff_mem_and_not_mem_nonunits_of_le_padicValRat A (Fact.out : p.Prime)
-    hA (zeroSeries Φ l) n hn.1 k₀ hk₀ hk₀n).1 k
-
 theorem hasseExp_cast (Φ : FamData p r) (l : Fin r) (h0 : 0 ≤ hasseContent Φ l) :
     (hasseExp Φ l : ℤ) = hasseContent Φ l := by
   rw [hasseExp, Int.toNat_of_nonneg h0]
-
-theorem coe_frickeInvolutionBar_goodFamilyZero (Φ : FamData p r) (l : Fin r) :
-    ((frickeInvolutionBar (1 * p) (goodFamilyZero Φ l) : modularFunctionFieldBar (1 * p)) :
-        LaurentSeries (AlgebraicClosure ℚ))
-      = coeffEmb (AlgebraicClosure ℚ) (((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l) := by
-  rw [goodFamilyZero, map_mul, map_inv₀, AlgEquiv.commutes]
-  have hcoe : (((algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * p))
-        ((p : AlgebraicClosure ℚ) ^ hasseExp Φ l))⁻¹ * frickeInvolutionBar (1 * p) (Φ.t l) :
-          modularFunctionFieldBar (1 * p)) : LaurentSeries (AlgebraicClosure ℚ))
-      = (algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ))
-          ((p : AlgebraicClosure ℚ) ^ hasseExp Φ l))⁻¹ *
-        ((frickeInvolutionBar (1 * p) (Φ.t l) : modularFunctionFieldBar (1 * p)) :
-          LaurentSeries (AlgebraicClosure ℚ)) := by
-    push_cast
-    rfl
-  rw [hcoe, coe_frickeInvolutionBar_t]
-  ext k
-  rw [coeffEmb_coeff, ← map_inv₀, algebraMap_laurentSeries_eq_single, HahnSeries.single_zero_mul_eq_smul,
-    HahnSeries.coeff_smul, coeffEmb_coeff, smul_eq_mul]
-  show ((p : AlgebraicClosure ℚ) ^ hasseExp Φ l)⁻¹ * algebraMap ℚ (AlgebraicClosure ℚ) ((zeroSeries Φ l).coeff k)
-    = algebraMap ℚ (AlgebraicClosure ℚ) ((((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l).coeff k)
-  rw [show ((((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ • zeroSeries Φ l).coeff k)
-      = ((p : ℚ) ^ (hasseExp Φ l : ℤ))⁻¹ * (zeroSeries Φ l).coeff k from rfl,
-    map_mul, map_inv₀, zpow_natCast, map_pow, map_natCast]
-
-theorem frobenius_residue_ratCast (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    [CharP (ResidueField ↥A) p] (q : ℚ) (hq : (algebraMap ℚ (AlgebraicClosure ℚ) q) ∈ A) :
-    frobenius (ResidueField ↥A) p (IsLocalRing.residue ↥A ⟨_, hq⟩) = IsLocalRing.residue ↥A ⟨_, hq⟩ := by
-  have hp : p.Prime := Fact.out
-  by_cases hq0 : q = 0
-  · subst hq0
-    have : (⟨algebraMap ℚ (AlgebraicClosure ℚ) 0, hq⟩ : ↥A) = 0 := Subtype.ext (by simp)
-    rw [this, map_zero, map_zero]
-
-  have hq' : ((q : ℚ) : AlgebraicClosure ℚ) ∈ A := by rwa [eq_ratCast] at hq
-  have hAp : A.valuation ((p : ℕ) : AlgebraicClosure ℚ) < 1 := (ValuationSubring.mem_nonunits_iff A).mp hA
-  have hv : 0 ≤ padicValRat p q := (ValuationSubring.ratCast_mem_iff_padicValRat_nonneg A hp hAp hq0).mp hq'
-
-  have hden : ¬ p ∣ q.den := by
-    intro hdvd
-    have h1 : 1 ≤ padicValNat p q.den := one_le_padicValNat_of_dvd q.den_nz hdvd
-    have hcop : Nat.Coprime q.num.natAbs q.den := q.reduced
-    have hnum : ¬ (p : ℤ) ∣ q.num := by
-      intro h
-      have h' : p ∣ q.num.natAbs := Int.natCast_dvd.mp (by simpa using h)
-      have := (Nat.coprime_self p).mp (Nat.Coprime.coprime_dvd_left h' (Nat.Coprime.coprime_dvd_right hdvd hcop))
-      exact hp.one_lt.ne' this
-    have h2 : padicValInt p q.num = 0 := padicValInt.eq_zero_of_not_dvd hnum
-    have h3 : padicValRat p q = padicValInt p q.num - padicValNat p q.den := rfl
-    rw [h3, h2] at hv
-    omega
-  have hdenk : ((q.den : ℕ) : ResidueField ↥A) ≠ 0 := by
-    rw [Ne, CharP.cast_eq_zero_iff (ResidueField ↥A) p]
-    exact hden
-
-  have hmul : (⟨algebraMap ℚ (AlgebraicClosure ℚ) q, hq⟩ : ↥A) * (q.den : ↥A) = (q.num : ↥A) := by
-    apply Subtype.ext
-    push_cast
-    rw [eq_ratCast, ← Rat.cast_natCast, ← Rat.cast_mul, Rat.mul_den_eq_num, Rat.cast_intCast]
-  have hres : IsLocalRing.residue ↥A ⟨_, hq⟩ * ((q.den : ℕ) : ResidueField ↥A)
-      = ((q.num : ℤ) : ResidueField ↥A) := by
-    rw [← map_natCast (IsLocalRing.residue ↥A), ← map_intCast (IsLocalRing.residue ↥A), ← map_mul, hmul]
-  have hres' : IsLocalRing.residue ↥A ⟨_, hq⟩
-      = ((q.num : ℤ) : ResidueField ↥A) / ((q.den : ℕ) : ResidueField ↥A) :=
-    eq_div_of_mul_eq hdenk hres
-  rw [hres', map_div₀, map_intCast, map_natCast]
 
 section PortedW8
 variable (p) in
@@ -285,52 +212,6 @@ section Charts
 
 variable (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
   [DecidableEq (ResidueField ↥A)] [CharP (ResidueField ↥A) p] (Γ : ChartCtx p A)
-
-theorem goodFamilyZero_recombine (D : FamData p r) (U : Matrix (Fin r) (Fin r) ℚ) (i : Fin r)
-    (hexp : hasseExp (recombine D U) i = hasseExp D i) :
-    goodFamilyZero (recombine D U) i
-      = ∑ j, algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))
-          (algebraMap ℚ (AlgebraicClosure ℚ) (U i j) * (p : AlgebraicClosure ℚ) ^ hasseExp D j
-            * ((p : AlgebraicClosure ℚ) ^ hasseExp D i)⁻¹) * goodFamilyZero D j := by
-  have hp0 : (p : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast (Fact.out : p.Prime).ne_zero
-  unfold goodFamilyZero
-  rw [hexp, recombine_t, Finset.mul_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_mul, map_mul, map_inv₀, map_pow, map_natCast]
-  have hpj : (algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p)) ((p : AlgebraicClosure ℚ) ^ hasseExp D j)) ≠ 0 :=
-    (map_ne_zero _).mpr (pow_ne_zero _ hp0)
-  rw [map_pow, map_natCast] at hpj ⊢
-  field_simp
-
-theorem zeroChart_residue_goodFamilyZero_recombine (D : FamData p r) (U : Matrix (Fin r) (Fin r) ℚ) (i : Fin r)
-    (hexp : hasseExp (recombine D U) i = hasseExp D i)
-    (hrow : ∀ j, U i j = 0 ∨ ((hasseExp D i : ℤ) - (hasseExp D j : ℤ)) ≤ padicValRat p (U i j))
-    (hint : ∀ j, goodFamilyZero D j ∈ (zeroChart Γ).integers)
-    (c : Fin r → ↥A)
-    (hc : ∀ j, (c j : AlgebraicClosure ℚ) = algebraMap ℚ (AlgebraicClosure ℚ) (U i j) * (p : AlgebraicClosure ℚ) ^ hasseExp D j
-            * ((p : AlgebraicClosure ℚ) ^ hasseExp D i)⁻¹) :
-    ∃ h : goodFamilyZero (recombine D U) i ∈ (zeroChart Γ).integers,
-      (zeroChart Γ).residue ⟨goodFamilyZero (recombine D U) i, h⟩
-        = ∑ j, algebraMap (ResidueField ↥A) _ (IsLocalRing.residue ↥A (c j))
-            * (zeroChart Γ).residue ⟨goodFamilyZero D j, hint j⟩ := by
-  set C := zeroChart Γ
-  have hform := goodFamilyZero_recombine D U i hexp
-  have hmem : goodFamilyZero (recombine D U) i ∈ C.integers := by
-    rw [hform]
-    refine sum_mem fun j _ => mul_mem ?_ (hint j)
-    rw [← hc j]
-    exact (C.algebraMap_mem_iff _).2 (c j).2
-  refine ⟨hmem, ?_⟩
-  have e1 : (⟨goodFamilyZero (recombine D U) i, hmem⟩ : C.integers)
-      = ∑ j, ⟨algebraMap (AlgebraicClosure ℚ) _ (c j : AlgebraicClosure ℚ), (C.algebraMap_mem_iff _).2 (c j).2⟩ * ⟨goodFamilyZero D j, hint j⟩ := by
-    apply Subtype.ext
-    simp only [AddSubmonoidClass.coe_finset_sum, MulMemClass.coe_mul]
-    rw [hform]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    rw [hc j]
-  rw [e1, map_sum]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [map_mul, C.residue_algebraMap]
 
 theorem infChart_residue_recombine (D : FamData p r) (U : Matrix (Fin r) (Fin r) ℚ) (i : Fin r)
     (hintI : ∀ j, D.t j ∈ (infChart Γ).integers)

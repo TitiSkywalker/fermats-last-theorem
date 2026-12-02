@@ -49,16 +49,6 @@ instance : Zero (AdmissibleInvariants p) := ⟨⟨0, 0, 0, 0⟩⟩
 @[simp] lemma genericDefect_zero : (0 : AdmissibleInvariants p).genericDefect = 0 := by
   simp [genericDefect]
 
-lemma genericDefect_add (I J : AdmissibleInvariants p) :
-    (I + J).genericDefect = I.genericDefect + J.genericDefect := by
-  simp only [genericDefect, add_δ, add_α, Nat.cast_add]
-  ring
-
-lemma eulerDefect_add (I J : AdmissibleInvariants p) :
-    (I + J).eulerDefect = I.eulerDefect + J.eulerDefect := by
-  simp only [eulerDefect, add_h0, add_h1, Nat.cast_add]
-  ring
-
 end AdmissibleInvariants
 
 section SixTerm
@@ -164,47 +154,6 @@ theorem card_mul_image_of_sixTermChain
     hfg.addMonoidHom_ker_eq.symm hgd.addMonoidHom_ker_eq.symm
     hdu.addMonoidHom_ker_eq.symm huv.addMonoidHom_ker_eq.symm
 
-theorem card_dvd_of_sixTermChain
-    {f : A →+ B} {g : B →+ C} {d : C →+ D} {u : D →+ E} {v : E →+ F}
-    (hchain : Function.Injective f ∧ Function.Exact f g ∧ Function.Exact g d ∧
-      Function.Exact d u ∧ Function.Exact u v) :
-    Nat.card A * Nat.card C * Nat.card E ∣ Nat.card B * Nat.card D * Nat.card F := by
-  obtain ⟨hf, hfg, hgd, hdu, huv⟩ := hchain
-  exact ModularCurve.sixTerm_card_dvd f g d u v hf
-    hfg.addMonoidHom_ker_eq.symm hgd.addMonoidHom_ker_eq.symm
-    hdu.addMonoidHom_ker_eq.symm huv.addMonoidHom_ker_eq.symm
-
-theorem card_eq_of_shortExactChain (f : A →+ B) (g : B →+ C) (hf : Function.Injective f)
-    (hfg : f.range = g.ker) (hg : Function.Surjective g) :
-    Nat.card B = Nat.card A * Nat.card C := by
-  have h1 : Nat.card B = Nat.card (B ⧸ g.ker) * Nat.card g.ker :=
-    AddSubgroup.card_eq_card_quotient_mul_card_addSubgroup g.ker
-  have h2 : Nat.card (B ⧸ g.ker) = Nat.card g.range :=
-    Nat.card_congr (QuotientAddGroup.quotientKerEquivRange g).toEquiv
-  have h3 : Nat.card g.range = Nat.card C := by
-    rw [AddMonoidHom.range_eq_top.mpr hg, AddSubgroup.card_top]
-  have h4 : Nat.card g.ker = Nat.card A := by
-    rw [← hfg]
-    exact (Nat.card_congr (AddMonoidHom.ofInjective hf).toEquiv).symm
-  rw [h1, h2, h3, h4, mul_comm]
-
-theorem eulerDefect_eq_of_sixTermChain_of_surjective {p : ℕ} (hp : 1 < p)
-    {f : A →+ B} {g : B →+ C} {d : C →+ D} {u : D →+ E} {v : E →+ F}
-    (hchain : Function.Injective f ∧ Function.Exact f g ∧ Function.Exact g d ∧
-      Function.Exact d u ∧ Function.Exact u v)
-    (hv : Function.Surjective v)
-    {h01 h02 h03 h11 h12 h13 : ℕ}
-    (hcA : Nat.card A = p ^ h01) (hcB : Nat.card B = p ^ h02)
-    (hcC : Nat.card C = p ^ h03) (hcD : Nat.card D = p ^ h11)
-    (hcE : Nat.card E = p ^ h12) (hcF : Nat.card F = p ^ h13) :
-    (h12 : ℤ) - h02 = ((h11 : ℤ) - h01) + ((h13 : ℤ) - h03) := by
-  have hkey := card_mul_image_of_sixTermChain hchain
-  rw [AddMonoidHom.range_eq_top.mpr hv, AddSubgroup.card_top] at hkey
-  rw [hcA, hcB, hcC, hcD, hcE, hcF] at hkey
-  simp only [← pow_add] at hkey
-  have heq : h01 + h03 + h12 = h02 + h11 + h13 := Nat.pow_right_injective hp hkey
-  omega
-
 end ChainToDevice
 
 section FppfPropOneSeven
@@ -216,151 +165,12 @@ section WithLocalInstances
 variable [HasSheafify Scheme.fppfTopology.{u} Ab.{u + 1}]
   [HasExt.{u + 1} (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})]
 
-theorem fppf_eulerDefect_subadditive {p : ℕ} (hp : 1 < p)
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})} (hS : S.ShortExact)
-    {h01 h02 h03 h11 h12 h13 : ℕ}
-    (hcA : Nat.card (FppfH S.X₁ 0) = p ^ h01) (hcB : Nat.card (FppfH S.X₂ 0) = p ^ h02)
-    (hcC : Nat.card (FppfH S.X₃ 0) = p ^ h03) (hcD : Nat.card (FppfH S.X₁ 1) = p ^ h11)
-    (hcE : Nat.card (FppfH S.X₂ 1) = p ^ h12) (hcF : Nat.card (FppfH S.X₃ 1) = p ^ h13) :
-    (h12 : ℤ) - h02 ≤ ((h11 : ℤ) - h01) + ((h13 : ℤ) - h03) :=
-  eulerDefect_subadditive_of_sixTermChain hp (fppf_sixTermLES hS)
-    hcA hcB hcC hcD hcE hcF
-
 theorem fppf_card_mul_image
     {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})} (hS : S.ShortExact) :
     Nat.card (FppfH S.X₁ 0) * Nat.card (FppfH S.X₃ 0) * Nat.card (FppfH S.X₂ 1) =
       Nat.card (FppfH S.X₂ 0) * Nat.card (FppfH S.X₁ 1) *
         Nat.card (cohomologyMap S.g 1).range :=
   card_mul_image_of_sixTermChain (fppf_sixTermLES hS)
-
-theorem fppf_card_dvd
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})} (hS : S.ShortExact) :
-    Nat.card (FppfH S.X₁ 0) * Nat.card (FppfH S.X₃ 0) * Nat.card (FppfH S.X₂ 1) ∣
-      Nat.card (FppfH S.X₂ 0) * Nat.card (FppfH S.X₁ 1) * Nat.card (FppfH S.X₃ 1) :=
-  card_dvd_of_sixTermChain (fppf_sixTermLES hS)
-
-theorem fppf_eulerDefect_subadditive_invariants {p : ℕ} (hp : 1 < p)
-    {I₁ I₂ I₃ : ModularCurve.AdmissibleInvariants p}
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})} (hS : S.ShortExact)
-    (hcA : Nat.card (FppfH S.X₁ 0) = p ^ I₁.h0) (hcB : Nat.card (FppfH S.X₂ 0) = p ^ I₂.h0)
-    (hcC : Nat.card (FppfH S.X₃ 0) = p ^ I₃.h0) (hcD : Nat.card (FppfH S.X₁ 1) = p ^ I₁.h1)
-    (hcE : Nat.card (FppfH S.X₂ 1) = p ^ I₂.h1) (hcF : Nat.card (FppfH S.X₃ 1) = p ^ I₃.h1) :
-    I₂.eulerDefect ≤ I₁.eulerDefect + I₃.eulerDefect := by
-  simpa [ModularCurve.AdmissibleInvariants.eulerDefect] using
-    fppf_eulerDefect_subadditive hp hS hcA hcB hcC hcD hcE hcF
-
-theorem biprod_delta_hom_eq_zero (F G : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})
-    (n₀ n₁ : ℕ) (h : n₀ + 1 = n₁) :
-    cohomologyδ (biprodSES_shortExact F G) n₀ n₁ h = 0 :=
-  AddMonoidHom.ext fun x => fppf_satGate_delta_eq_zero F G n₀ n₁ h x
-
-theorem biprod_H0_g_surjective (F G : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) :
-    Function.Surjective (cohomologyMap (biprodSES F G).g 0) := by
-  obtain ⟨_, _, hgd, _, _⟩ := fppf_sixTermLES (biprodSES_shortExact F G)
-  intro y
-  exact (hgd y).mp (fppf_satGate_delta_eq_zero F G 0 1 rfl y)
-
-theorem biprod_H1_f_injective (F G : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) :
-    Function.Injective (cohomologyMap (biprodSES F G).f 1) := by
-  obtain ⟨_, _, _, hdu, _⟩ := fppf_sixTermLES (biprodSES_shortExact F G)
-  rw [injective_iff_map_eq_zero]
-  intro y hy
-  obtain ⟨x, hx⟩ := (hdu y).mp hy
-  rw [← hx]
-  exact fppf_satGate_delta_eq_zero F G 0 1 rfl x
-
-theorem biprod_H1_g_surjective (F G : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) (n : ℕ) :
-    Function.Surjective (cohomologyMap (biprodSES F G).g n) :=
-  cohomologyMap_surjective_of_section (biprodSES F G).g biprod.inr (by simp [biprodSES]) n
-
-theorem fppf_satGate_biprod_eulerDefect_eq {p : ℕ} (hp : 1 < p)
-    (F G : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})
-    {a0 b0 c0 a1 b1 c1 : ℕ}
-    (hcA : Nat.card (FppfH F 0) = p ^ a0)
-    (hcB : Nat.card (FppfH (biprodSES F G).X₂ 0) = p ^ b0)
-    (hcC : Nat.card (FppfH G 0) = p ^ c0)
-    (hcD : Nat.card (FppfH F 1) = p ^ a1)
-    (hcE : Nat.card (FppfH (biprodSES F G).X₂ 1) = p ^ b1)
-    (hcF : Nat.card (FppfH G 1) = p ^ c1) :
-    (b1 : ℤ) - b0 = ((a1 : ℤ) - a0) + ((c1 : ℤ) - c0) := by
-  obtain ⟨hf, hfg, _, _, huv⟩ := fppf_sixTermLES (biprodSES_shortExact F G)
-
-  have h0 : Nat.card (FppfH (biprodSES F G).X₂ 0) =
-      Nat.card (FppfH F 0) * Nat.card (FppfH G 0) :=
-    card_eq_of_shortExactChain (cohomologyMap (biprodSES F G).f 0)
-      (cohomologyMap (biprodSES F G).g 0) hf hfg.addMonoidHom_ker_eq.symm
-      (biprod_H0_g_surjective F G)
-
-  have h1 : Nat.card (FppfH (biprodSES F G).X₂ 1) =
-      Nat.card (FppfH F 1) * Nat.card (FppfH G 1) :=
-    card_eq_of_shortExactChain (cohomologyMap (biprodSES F G).f 1)
-      (cohomologyMap (biprodSES F G).g 1) (biprod_H1_f_injective F G)
-      huv.addMonoidHom_ker_eq.symm (biprod_H1_g_surjective F G 1)
-  rw [hcA, hcC, ← pow_add, hcB] at h0
-  rw [hcD, hcF, ← pow_add, hcE] at h1
-  have hb0 : b0 = a0 + c0 := Nat.pow_right_injective hp h0
-  have hb1 : b1 = a1 + c1 := Nat.pow_right_injective hp h1
-  omega
-
-open ZeroObject in
-
-theorem natCard_fppfH_biprod (F G : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) (n : ℕ) :
-    Nat.card (FppfH (F ⊞ G) n) = Nat.card (FppfH F n) * Nat.card (FppfH G n) := by
-  rw [← Nat.card_prod]
-  exact Nat.card_congr
-    (Ext.addEquivBiprod (X := constIntSheaf Scheme.fppfTopology.{u}) (Y₁ := F) (Y₂ := G)
-      (n := n)).toEquiv
-
-theorem natCard_fppfH_biprodSES_X₂ (F G : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) (n : ℕ) :
-    Nat.card (FppfH (biprodSES F G).X₂ n) =
-      Nat.card (FppfH F n) * Nat.card (FppfH G n) :=
-  natCard_fppfH_biprod F G n
-
-open ZeroObject in
-
-theorem natCard_fppfH_zero (n : ℕ) :
-    Nat.card (FppfH (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) n) = 1 := by
-  haveI : Subsingleton (FppfH (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) n) :=
-    Sheaf.subsingleton_H_of_isZero (Limits.isZero_zero _) n
-  exact Nat.card_of_subsingleton 0
-
-open ZeroObject in
-
-theorem fppf_satGate_zeroSES_end_to_end (p : ℕ) (hp : 1 < p) :
-    (∀ n : ℕ, Nat.card
-        (FppfH (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) n) = p ^ 0) ∧
-    (∀ n : ℕ, Nat.card
-        (FppfH (biprodSES (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) 0).X₂ n) = p ^ 0) ∧
-    (((0 : ℕ) : ℤ) - (0 : ℕ) ≤ (((0 : ℕ) : ℤ) - (0 : ℕ)) + (((0 : ℕ) : ℤ) - (0 : ℕ))) ∧
-    (((0 : ℕ) : ℤ) - (0 : ℕ) = (((0 : ℕ) : ℤ) - (0 : ℕ)) + (((0 : ℕ) : ℤ) - (0 : ℕ))) := by
-
-  have hzero : ∀ n : ℕ, Nat.card
-      (FppfH (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) n) = p ^ 0 := by
-    intro n; rw [pow_zero]; exact natCard_fppfH_zero n
-  have hmid : ∀ n : ℕ, Nat.card
-      (FppfH (biprodSES (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) 0).X₂ n) = p ^ 0 := by
-    intro n
-
-    rw [natCard_fppfH_biprodSES_X₂, natCard_fppfH_zero, pow_zero, mul_one]
-  refine ⟨hzero, hmid, ?_, ?_⟩
-
-  · exact fppf_eulerDefect_subadditive hp
-      (biprodSES_shortExact (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) 0)
-      (hzero 0) (hmid 0) (hzero 0) (hzero 1) (hmid 1) (hzero 1)
-
-  · exact fppf_satGate_biprod_eulerDefect_eq hp
-      (0 : Sheaf Scheme.fppfTopology.{u} Ab.{u + 1}) 0
-      (hzero 0) (hmid 0) (hzero 0) (hzero 1) (hmid 1) (hzero 1)
-
-theorem fppf_gate_no_SES_of_violating_cards {p : ℕ} (hp : 1 < p)
-    {S : ShortComplex (Sheaf Scheme.fppfTopology.{u} Ab.{u + 1})} (hS : S.ShortExact) :
-    ¬ (Nat.card (FppfH S.X₁ 0) = p ^ 0 ∧ Nat.card (FppfH S.X₂ 0) = p ^ 0 ∧
-       Nat.card (FppfH S.X₃ 0) = p ^ 0 ∧ Nat.card (FppfH S.X₁ 1) = p ^ 0 ∧
-       Nat.card (FppfH S.X₂ 1) = p ^ 2 ∧ Nat.card (FppfH S.X₃ 1) = p ^ 0) := by
-  rintro ⟨hA, hB, hC, hD, hE, hF⟩
-
-  have h := fppf_eulerDefect_subadditive hp hS hA hB hC hD hE hF
-  norm_num at h
 
 end WithLocalInstances
 
@@ -651,13 +461,6 @@ theorem kummer_card_mul_image (hp : p ≠ 0) :
         Nat.card (cohomologyMap (kummerSES.{u} p).g 1).range :=
   fppf_card_mul_image (kummerSES_shortExact.{u} p hp)
 
-theorem kummer_card_dvd (hp : p ≠ 0) :
-    Nat.card (FppfH (kummerSES.{u} p).X₁ 0) * Nat.card (FppfH (kummerSES.{u} p).X₃ 0) *
-        Nat.card (FppfH (kummerSES.{u} p).X₂ 1) ∣
-      Nat.card (FppfH (kummerSES.{u} p).X₂ 0) * Nat.card (FppfH (kummerSES.{u} p).X₁ 1) *
-        Nat.card (FppfH (kummerSES.{u} p).X₃ 1) :=
-  fppf_card_dvd (kummerSES_shortExact.{u} p hp)
-
 theorem kummer_h1_card_eq_h0_card_of_pic_trivial (hp : p ≠ 0)
     (hH1Gm : Nat.card (FppfH GmAbelianSheafLifted.{u} 1) = 1)
     (hH0Gm : Nat.card (FppfH GmAbelianSheafLifted.{u} 0) ≠ 0) :
@@ -700,14 +503,6 @@ def kummerKernelH0AddEquiv (hp : p ≠ 0) :
   (AddMonoidHom.ofInjective (kummer_sixTermLES.{u} p hp).1).trans
     (AddEquiv.addSubgroupCongr
       ((kummer_sixTermLES.{u} p hp).2.1.addMonoidHom_ker_eq.symm))
-
-theorem kummerKernelH0AddEquiv_apply_coe (hp : p ≠ 0)
-    (x : FppfH (muPAbelianSheafLifted.{u} p) 0) :
-    ((kummerKernelH0AddEquiv.{u} p hp x :
-        (cohomologyMap (gmPowSelf.{u} p) 0).ker) :
-        FppfH GmAbelianSheafLifted.{u} 0) =
-      cohomologyMap (kummerSES.{u} p).f 0 x :=
-  rfl
 
 end KernelH0
 

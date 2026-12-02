@@ -223,9 +223,6 @@ noncomputable def toLoc :
     (PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) ≃* primeLocalGaloisGroup (pPrime p) :=
   MulEquiv.refl _
 
-theorem localAut_toLoc (σ : PadicAlgCl p ≃ₐ[ℚ_[p]] PadicAlgCl p) :
-    ResidualGaloisRep.localAut p (toLoc p σ) = σ := rfl
-
 variable {k : Type} [Field k] (ρbar : ResidualGaloisRep k)
 
 local notation "ιp" => primeLocalToGlobal (pPrime p)

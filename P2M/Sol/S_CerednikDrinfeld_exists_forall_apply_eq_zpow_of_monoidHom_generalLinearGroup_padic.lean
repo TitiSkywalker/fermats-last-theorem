@@ -36,9 +36,6 @@ theorem dGL_one : dGL (1 : Kˣ) = 1 := by
   have : (![(1 : K), 1]) = fun _ => 1 := by funext l; fin_cases l <;> rfl
   rw [this, Matrix.diagonal_one]
 
-theorem det_dGL (d : Kˣ) : Matrix.GeneralLinearGroup.det (dGL d) = d := by
-  ext; simp [Matrix.GeneralLinearGroup.val_det_apply, coe_dGL]
-
 def wGL : Matrix.GeneralLinearGroup (Fin 2) K :=
   Matrix.GeneralLinearGroup.mkOfDetNeZero !![0, 1; 1, 0] (by simp [Matrix.det_fin_two])
 

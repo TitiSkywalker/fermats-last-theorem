@@ -65,14 +65,6 @@ theorem eq_zero_of_p_smul_eq_zero (y : TateModule p M) (hy : (p : ℤ_[p]) • y
   rw [TateModule.natCast_padicInt_smul_apply, TateModule.compat] at h
   rw [h]; rfl
 
-theorem eq_zero_of_pow_smul_eq_zero (N : ℕ) (y : TateModule p M)
-    (hy : (p : ℤ_[p]) ^ N • y = 0) : y = 0 := by
-  induction N generalizing y with
-  | zero => rwa [pow_zero, one_smul] at hy
-  | succ N ih =>
-    rw [pow_succ, mul_smul] at hy
-    exact eq_zero_of_p_smul_eq_zero y (ih _ hy)
-
 end MapT
 
 section Descent

@@ -45,11 +45,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.isStrictFst_or_isStrictS
 
 p2m_export "ModularCurve.PlaceSpecialization" "isStrictFst_or_isStrictSnd_iff"
 
-theorem isGoodDiv_iff (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) :
-    P.IsGoodDiv D ↔ ∀ W ∈ D.support,
-      frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr (P.reduceFst W)) ≠ P.reduceFst W :=
-  forall₂_congr fun W _ => P.isStrictFst_or_isStrictSnd_iff W
-
 end ModularCurve.PlaceSpecialization
 
 open _root_.ModularCurve _root_.P2MW.S_ModularCurve_PlaceSpecialization_isStrictFst_or_isStrictSnd_iff.ModularCurve in

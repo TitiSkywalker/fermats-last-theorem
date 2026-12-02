@@ -114,12 +114,6 @@ theorem whiskerLeft_swap (X Y Z : Over Sk) (τ : 𝟙_ (Over Sk) ⟶ X ⊗ Z) :
   · simp [hs]
   · apply CartesianMonoidalCategory.hom_ext <;> simp
 
-theorem slice₁_left (X W : Over Sk) (x : 𝟙_ (Over Sk) ⟶ X) :
-    (slice₁ X W x).left = rigSection X.hom W.hom ⟨x.left, Over.w x⟩ := rfl
-
-theorem whiskerLeft_left (Y : Over Sk) {T W : Over Sk} (τ : T ⟶ W) :
-    (Y ◁ τ).left = baseChangeSnd Y.hom (⟨τ.left, Over.w τ⟩ : SchemeHomOver T.hom W.hom) := rfl
-
 end Slices
 
 section Main

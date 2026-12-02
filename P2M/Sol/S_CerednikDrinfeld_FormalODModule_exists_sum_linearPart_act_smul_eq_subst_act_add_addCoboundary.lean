@@ -142,15 +142,6 @@ theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha 
   conv_lhs => rw [eq_lift_add_eps_smul (subst a (MvPowerSeries.map ιk q)), hfst, smul_add,
     eps_smul_eps_smul, add_zero]
 
-theorem map_lift_X {σ : Type*} (s : σ) :
-    MvPowerSeries.map ιk (X s : MvPowerSeries σ k) = X s := map_X _ _
-
-theorem lift_smul (a : k) (q : MvPowerSeries τ k) :
-    MvPowerSeries.map ιk (a • q) = a • MvPowerSeries.map ιk q := by
-  refine MvPowerSeries.ext fun d => ?_
-  rw [coeff_map, coeff_smul]
-  refine TrivSqZeroExt.ext ?_ ?_ <;> simp
-
 variable {n : ℕ} (F₀ : MvFormalGroup n k)
 
 set_option quotPrecheck false in
@@ -174,10 +165,6 @@ def tr (Γ : Fin n → MvPowerSeries (Fin n ⊕ Fin n) k) :
     Fin n → MvPowerSeries (Fin n ⊕ Fin n) 𝔻 :=
   fun i => subst (Sum.elim (L).toPowerSeries
     fun l => (ε : 𝔻) • MvPowerSeries.map ιk (Γ l)) ((L).toPowerSeries i)
-
-theorem tr_apply (Γ : Fin n → MvPowerSeries (Fin n ⊕ Fin n) k) (i : Fin n) :
-    tr F₀ Γ i = subst (Sum.elim (L).toPowerSeries
-      fun l => (ε : 𝔻) • MvPowerSeries.map ιk (Γ l)) ((L).toPowerSeries i) := rfl
 
 theorem map_fst_subst_elim {w v : Fin n → MvPowerSeries τ 𝔻} {w₀ v₀ : Fin n → MvPowerSeries τ k}
     (hw : ∀ j, (w j).constantCoeff = 0) (hv : ∀ j, (v j).constantCoeff = 0)
@@ -320,16 +307,6 @@ theorem subst_translate {σ : Type*} {w : Fin n → MvPowerSeries τ 𝔻}
   rw [MvFormalGroup.subst_subst_elim (L) hw (fun l => constantCoeff_eps_smul_lift (hγ l)) hs i]
   refine congrArg (fun c => subst (Sum.elim _ c) ((L).toPowerSeries i)) (funext fun l => ?_)
   rw [subst_smul hs, eps_smul_subst_lift hs hs₀]
-
-theorem tr_zero (i : Fin n) :
-    tr F₀ (fun _ => (0 : MvPowerSeries (Fin n ⊕ Fin n) k)) i = (L).toPowerSeries i := by
-  rw [tr_apply]
-  have hf : (fun _ : Fin n => (ε : 𝔻) • MvPowerSeries.map ιk (0 : MvPowerSeries (Fin n ⊕ Fin n) k)) =
-      fun _ => 0 := by
-    funext l
-    rw [map_zero, smul_zero]
-  rw [hf]
-  exact MvFormalGroup.subst_elim_zero_right (L) (constantCoeff_L F₀) i
 
 set_option quotPrecheck false in
 local notation "XL" => (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) (DualNumber k)))
@@ -793,13 +770,6 @@ theorem engine_OD {q : ℕ} [Fact q.Prime] {k : Type u} [Field k]
     exact h
   exact engine X₀.F (fun l => (hΓ l).constantCoeff_eq_zero) hφ₀.1 hφ₀.2 hφ.1 hred hφD
 
-theorem map_varpi_of_map_eq {q : ℕ} [Fact q.Prime] {k : Type u} [Field k]
-    {j₀ : Zp2 q →+* k} (X₀ : SpecialFormalODModule q j₀)
-    (N : FormalODModule q (DualNumber k))
-    (hN : N.map (TrivSqZeroExt.fstHom k k k).toRingHom = X₀.toFormalODModule) (i : Fin 2) :
-    MvPowerSeries.map (TrivSqZeroExt.fstHom k k k).toRingHom (N.varpi i) = X₀.varpi i :=
-  congrFun (congrArg FormalODModule.varpi hN) i
-
 theorem map_act_of_map_eq {q : ℕ} [Fact q.Prime] {k : Type u} [Field k]
     {j₀ : Zp2 q →+* k} (X₀ : SpecialFormalODModule q j₀)
     (N : FormalODModule q (DualNumber k))
@@ -869,76 +839,6 @@ theorem CerednikDrinfeld.FormalODModule.exists_sum_linearPart_act_smul_eq_subst_
     (N.act a) (N.isLawHom_act a) (P2mOSEquiv.map_act_of_map_eq X₀ N hN a)
   refine ⟨fun l => -δ l, fun l => by rw [map_neg, hδ0 l, neg_zero], fun l => ?_⟩
   exact (P2mOSEquiv.orient X₀.F (heq l)).1
-
-p2m_open_scoped "CerednikDrinfeld CerednikDrinfeld.FormalODModule" in
-open MvPowerSeries _root_.CerednikDrinfeld _root_.P2MW.S_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_act_smul_eq_subst_act_add_addCoboundary.CerednikDrinfeld CerednikDrinfeld.SpecialFormal in
-
-theorem CerednikDrinfeld.FormalODModule.exists_sum_linearPart_varpi_smul_eq_subst_varpi_add_addCoboundary
-    {q : ℕ} [Fact q.Prime] {k : Type u} [Field k] [CharP k q]
-    {j₀ : Zp2 q →+* k} (X₀ : SpecialFormalODModule q j₀)
-    (N : FormalODModule q (DualNumber k))
-    (hN : N.map (TrivSqZeroExt.fstHom k k k).toRingHom = X₀.toFormalODModule)
-    (Γ : Fin 2 → MvPowerSeries (Fin 2 ⊕ Fin 2) k) (hΓ : ∀ l, X₀.F.IsSymmTwoCocycle (Γ l))
-    (hNΓ : ∀ i, N.F.toPowerSeries i =
-          MvPowerSeries.subst
-            (Sum.elim
-              (fun j => MvPowerSeries.map (TrivSqZeroExt.inlHom k k) (X₀.F.toPowerSeries j))
-              fun j => (DualNumber.eps : DualNumber k) •
-                MvPowerSeries.map (TrivSqZeroExt.inlHom k k) (Γ j))
-            (MvPowerSeries.map (TrivSqZeroExt.inlHom k k) (X₀.F.toPowerSeries i))) :
-    let pull : (Fin 2 → MvPowerSeries (Fin 2) k) → MvPowerSeries (Fin 2 ⊕ Fin 2) k →
-        MvPowerSeries (Fin 2 ⊕ Fin 2) k := fun φ Γ =>
-      MvPowerSeries.subst
-        (Sum.elim
-          (fun i => MvPowerSeries.subst
-            (fun m => (MvPowerSeries.X (Sum.inl m) : MvPowerSeries (Fin 2 ⊕ Fin 2) k)) (φ i))
-          fun i => MvPowerSeries.subst
-            (fun m => (MvPowerSeries.X (Sum.inr m) : MvPowerSeries (Fin 2 ⊕ Fin 2) k)) (φ i))
-        Γ
-    ∃ g : Fin 2 → MvPowerSeries (Fin 2) k, (∀ l, MvPowerSeries.constantCoeff (g l) = 0) ∧
-      ∀ l, ∑ i, MvFormalGroup.linearPart X₀.varpi l i • Γ i =
-        pull X₀.varpi (Γ l) + X₀.F.addCoboundary (g l) := by
-  intro pull
-  obtain ⟨δ, hδ0, -, heq⟩ := P2mOSEquiv.engine_OD X₀ N Γ hΓ hNΓ X₀.varpi X₀.isLawHom_varpi
-    N.varpi N.isLawHom_varpi (P2mOSEquiv.map_varpi_of_map_eq X₀ N hN)
-  refine ⟨fun l => -δ l, fun l => by rw [map_neg, hδ0 l, neg_zero], fun l => ?_⟩
-  exact (P2mOSEquiv.orient X₀.F (heq l)).1
-
-p2m_open_scoped "CerednikDrinfeld CerednikDrinfeld.FormalODModule" in
-open MvPowerSeries _root_.CerednikDrinfeld _root_.P2MW.S_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_act_smul_eq_subst_act_add_addCoboundary.CerednikDrinfeld CerednikDrinfeld.SpecialFormal in
-
-theorem CerednikDrinfeld.FormalODModule.exists_subst_varpi_eq_sum_linearPart_smul_add_addCoboundary_and_coeff_eq_snd_linearPart
-    {q : ℕ} [Fact q.Prime] {k : Type u} [Field k] [CharP k q]
-    {j₀ : Zp2 q →+* k} (X₀ : SpecialFormalODModule q j₀)
-    (N : FormalODModule q (DualNumber k))
-    (hN : N.map (TrivSqZeroExt.fstHom k k k).toRingHom = X₀.toFormalODModule)
-    (Γ : Fin 2 → MvPowerSeries (Fin 2 ⊕ Fin 2) k) (hΓ : ∀ l, X₀.F.IsSymmTwoCocycle (Γ l))
-    (hNΓ : ∀ i, N.F.toPowerSeries i =
-          MvPowerSeries.subst
-            (Sum.elim
-              (fun j => MvPowerSeries.map (TrivSqZeroExt.inlHom k k) (X₀.F.toPowerSeries j))
-              fun j => (DualNumber.eps : DualNumber k) •
-                MvPowerSeries.map (TrivSqZeroExt.inlHom k k) (Γ j))
-            (MvPowerSeries.map (TrivSqZeroExt.inlHom k k) (X₀.F.toPowerSeries i))) :
-    let pull : (Fin 2 → MvPowerSeries (Fin 2) k) → MvPowerSeries (Fin 2 ⊕ Fin 2) k →
-        MvPowerSeries (Fin 2 ⊕ Fin 2) k := fun φ Γ =>
-      MvPowerSeries.subst
-        (Sum.elim
-          (fun i => MvPowerSeries.subst
-            (fun m => (MvPowerSeries.X (Sum.inl m) : MvPowerSeries (Fin 2 ⊕ Fin 2) k)) (φ i))
-          fun i => MvPowerSeries.subst
-            (fun m => (MvPowerSeries.X (Sum.inr m) : MvPowerSeries (Fin 2 ⊕ Fin 2) k)) (φ i))
-        Γ
-    ∃ g : Fin 2 → MvPowerSeries (Fin 2) k, (∀ l, MvPowerSeries.constantCoeff (g l) = 0) ∧
-      (∀ l, pull X₀.varpi (Γ l) =
-        ∑ i, MvFormalGroup.linearPart X₀.varpi l i • Γ i + X₀.F.addCoboundary (g l)) ∧
-      (∀ l m, MvPowerSeries.coeff (Finsupp.single m 1) (g l) =
-        TrivSqZeroExt.snd (MvFormalGroup.linearPart N.varpi l m)) := by
-  intro pull
-  obtain ⟨δ, hδ0, hlin, heq⟩ := P2mOSEquiv.engine_OD X₀ N Γ hΓ hNΓ X₀.varpi X₀.isLawHom_varpi
-    N.varpi N.isLawHom_varpi (P2mOSEquiv.map_varpi_of_map_eq X₀ N hN)
-  refine ⟨δ, hδ0, fun l => ?_, fun l m => hlin l m⟩
-  exact (P2mOSEquiv.orient X₀.F (heq l)).2
 
 open _root_.CerednikDrinfeld _root_.P2MW.S_CerednikDrinfeld_FormalODModule_exists_sum_linearPart_act_smul_eq_subst_act_add_addCoboundary.CerednikDrinfeld CerednikDrinfeld.SpecialFormal in
 theorem solution

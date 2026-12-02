@@ -347,18 +347,6 @@ theorem norm_cpow_le_half {s : ℂ} (hs : 1 ≤ s.re) (v : HeightOneSpectrum (�
     _ ≤ (2 : ℝ) ^ (-1 : ℝ) := Real.rpow_le_rpow_of_exponent_le (by norm_num) (by linarith)
     _ = 1 / 2 := by rw [Real.rpow_neg_one]; norm_num
 
-theorem norm_inv_factor_le_two {s : ℂ} (hs : 1 ≤ s.re) (v : HeightOneSpectrum (𝓞 K)) :
-    ‖(1 - ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-s))⁻¹‖ ≤ 2 := by
-  have hx := norm_cpow_le_half K hs v
-  have hlow : (1 : ℝ) / 2 ≤ ‖(1 : ℂ) - ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-s)‖ := by
-    have := norm_sub_norm_le (1 : ℂ) (((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-s))
-    rw [norm_one] at this
-    linarith
-  rw [norm_inv]
-  calc ‖(1 : ℂ) - ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-s)‖⁻¹ ≤ (1 / 2 : ℝ)⁻¹ :=
-        inv_anti₀ (by norm_num) hlow
-    _ = 2 := by norm_num
-
 theorem multipliable_inv_factor_subtype {s : ℂ} (hs : 1 < s.re) (p : HeightOneSpectrum (𝓞 K) → Prop) :
     Multipliable fun v : {v // p v} => (1 - ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s))⁻¹ := by
   have hxs : Summable fun v : {v // p v} => ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s) :=
@@ -397,51 +385,6 @@ theorem dedekindZeta_eq_prod_mul_tprod {s : ℂ} (hs : 1 < s.re) (T : Finset (He
       (∏' v : {v // v ∉ T}, (1 - ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s))⁻¹) :=
     (multipliable_inv_factor_subtype K hs (fun v => v ∉ T)).hasProd
   exact hall.unique (hT.mul_compl hC)
-
-theorem tendsto_norm_dedekindZeta_atTop :
-    Tendsto (fun σ : ℝ => ‖dedekindZeta K (σ : ℂ)‖) (𝓝[>] 1) atTop := by
-  have hres := NumberField.tendsto_sub_one_mul_dedekindZeta_nhdsGT K
-  have hr : 0 < dedekindZeta_residue K := dedekindZeta_residue_pos K
-
-  have hev : ∀ᶠ σ : ℝ in 𝓝[>] (1 : ℝ),
-      dedekindZeta_residue K / 2 < ‖((σ : ℂ) - 1) * dedekindZeta K (σ : ℂ)‖ := by
-    have h := hres.norm
-    have hlt : dedekindZeta_residue K / 2 < ‖((dedekindZeta_residue K : ℝ) : ℂ)‖ := by
-      rw [Complex.norm_real, Real.norm_of_nonneg hr.le]; linarith
-    exact h.eventually (lt_mem_nhds hlt)
-
-  have hshift : Tendsto (fun σ : ℝ => σ - 1) (𝓝[>] (1 : ℝ)) (𝓝[>] (0 : ℝ)) := by
-    refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
-    · have h1 : Tendsto (fun σ : ℝ => σ - 1) (𝓝 (1 : ℝ)) (𝓝 (1 - 1)) := tendsto_id.sub_const 1
-      rw [sub_self] at h1
-      exact h1.mono_left nhdsWithin_le_nhds
-    · filter_upwards [self_mem_nhdsWithin] with σ hσ
-      exact Set.mem_Ioi.mpr (sub_pos.mpr (Set.mem_Ioi.mp hσ))
-  have hdiv : Tendsto (fun σ : ℝ => dedekindZeta_residue K / 2 * (σ - 1)⁻¹) (𝓝[>] (1 : ℝ)) atTop :=
-    (tendsto_inv_nhdsGT_zero.comp hshift).const_mul_atTop (half_pos hr)
-  refine tendsto_atTop_mono' _ ?_ hdiv
-  filter_upwards [hev, self_mem_nhdsWithin] with σ hσ hσ1
-  have hpos : 0 < σ - 1 := sub_pos.mpr hσ1
-  rw [norm_mul, show (σ : ℂ) - 1 = ((σ - 1 : ℝ) : ℂ) by push_cast; ring, Complex.norm_real,
-    Real.norm_of_nonneg hpos.le] at hσ
-  rw [← div_eq_mul_inv, div_le_iff₀ hpos, mul_comm]
-  exact hσ.le
-
-theorem tendsto_norm_tprod_atTop (T : Finset (HeightOneSpectrum (𝓞 K))) :
-    Tendsto (fun σ : ℝ => ‖∏' v : {v : HeightOneSpectrum (𝓞 K) // v ∉ T},
-      (1 - ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ)))⁻¹‖) (𝓝[>] 1) atTop := by
-  have hζ := tendsto_norm_dedekindZeta_atTop K
-  have hpow : (0 : ℝ) < 2 ^ T.card := by positivity
-  refine tendsto_atTop_mono' _ ?_ (hζ.atTop_div_const hpow)
-  filter_upwards [self_mem_nhdsWithin] with σ hσ1
-  have hs : 1 < ((σ : ℂ)).re := by simpa using hσ1
-  rw [dedekindZeta_eq_prod_mul_tprod K hs T, norm_mul, div_le_iff₀ hpow, mul_comm]
-  refine mul_le_mul_of_nonneg_left ?_ (norm_nonneg _)
-  calc ‖∏ v ∈ T, (1 - ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ)))⁻¹‖
-      ≤ ∏ v ∈ T, ‖(1 - ((Ideal.absNorm v.asIdeal : ℕ) : ℂ) ^ (-(σ : ℂ)))⁻¹‖ := Finset.norm_prod_le _ _
-    _ ≤ ∏ _v ∈ T, (2 : ℝ) := Finset.prod_le_prod (fun _ _ => norm_nonneg _)
-        (fun v _ => norm_inv_factor_le_two K hs.le v)
-    _ = 2 ^ T.card := Finset.prod_const 2
 
 end Ws41.EulerZeta
 p2m_reactivate "P2MW.S_NumberField_exists_differentiableOn_eq_tprod_inv_one_sub_absNorm_cpow_neg_and_tendsto_sub_one_mul.Ws41 P2MW.S_NumberField_exists_differentiableOn_eq_tprod_inv_one_sub_absNorm_cpow_neg_and_tendsto_sub_one_mul.Ws41.EulerZeta"

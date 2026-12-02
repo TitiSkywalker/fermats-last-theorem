@@ -56,9 +56,6 @@ noncomputable def precomp (π : H →ₐc[R] B) : WithConv (B →ₐ[R] A) →* 
 @[scoped simp] lemma precomp_apply_apply (π : H →ₐc[R] B) (g : WithConv (B →ₐ[R] A)) (h : H) :
     precomp A π g h = g (π h) := rfl
 
-lemma ofConv_precomp (π : H →ₐc[R] B) (g : WithConv (B →ₐ[R] A)) :
-    (precomp A π g).ofConv = g.ofConv.comp (π : H →ₐ[R] B) := rfl
-
 variable (H) in
 
 noncomputable def postcomp {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →ₐ[R] A') :
@@ -73,10 +70,6 @@ noncomputable def postcomp {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →
 
 @[scoped simp] lemma postcomp_apply_apply {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →ₐ[R] A')
     (g : WithConv (H →ₐ[R] A)) (h : H) : postcomp H φ g h = φ (g h) := rfl
-
-lemma precomp_postcomp {A' : Type*} [CommRing A'] [Algebra R A'] (φ : A →ₐ[R] A')
-    (π : H →ₐc[R] B) (g : WithConv (B →ₐ[R] A)) :
-    precomp A' π (postcomp B φ g) = postcomp H φ (precomp A π g) := rfl
 
 end Algebra
 
@@ -96,11 +89,6 @@ abbrev smallFppfComapPrecoverage : Precoverage S.Fppf :=
   fppfPrecoverage.comap (Fppf.forget S ⋙ Over.forget S)
 
 variable {S}
-
-theorem mem_smallFppfComapPrecoverage_iff {U : S.Fppf} (R : Presieve U) :
-    R ∈ smallFppfComapPrecoverage S U ↔
-      R.map (Fppf.forget S ⋙ Over.forget S) ∈ fppfPrecoverage U.left :=
-  Iff.rfl
 
 theorem fppfProperty_left_of_mem {U : S.Fppf} {R : Presieve U}
     (hR : R ∈ smallFppfComapPrecoverage S U) {W : S.Fppf} {g : W ⟶ U} (hg : R g) :
@@ -159,10 +147,6 @@ theorem preservesLimit_cospan_of_fppf_left (hg : fppfProperty g.left) :
     PreservesLimit (cospan g f) (Fppf.forget S) :=
   letI := createsLimitCospanOfFppfLeft g f hg
   inferInstance
-
-theorem hasPullback_of_fppf_right (hf : fppfProperty f.left) : HasPullback g f :=
-  haveI := hasPullback_of_fppf_left f g hf
-  hasPullback_symmetry f g
 
 theorem preservesLimit_cospan_of_fppf_right (hf : fppfProperty f.left) :
     PreservesLimit (cospan g f) (Fppf.forget S) :=
@@ -231,14 +215,6 @@ theorem isSheaf_yoneda_comp (X : Scheme.{u}) :
   exact (Fppf.forget S ⋙ Over.forget S).op_comp_isSheaf_of_types (smallFppfTopology S)
     fppfTopology.{u} ⟨_, h⟩
 
-theorem generate_singleton_mem {U W : S.Fppf} (g : W ⟶ U) [Flat g.left]
-    [LocallyOfFinitePresentation g.left] [Surjective g.left] :
-    Sieve.generate (Presieve.singleton g) ∈ smallFppfTopology S U := by
-  rw [← toGrothendieck_smallFppfComapPrecoverage]
-  apply Precoverage.generate_mem_toGrothendieck
-  rw [mem_smallFppfComapPrecoverage_iff, Presieve.map_singleton]
-  exact Scheme.Hom.singleton_mem_fppfPrecoverage g.left
-
 variable {S}
 
 noncomputable def homOfRingHom {X : Scheme.{u}} {R : CommRingCat.{u}} (φ : R ⟶ Γ(X, ⊤)) :
@@ -259,43 +235,10 @@ theorem homOfRingHom_ringHomOfHom {X : Scheme.{u}} {R : CommRingCat.{u}} (f : X 
   simp only [ringHomOfHom, homOfRingHom, Spec.map_comp]
   rw [← Scheme.toSpecΓ_naturality_assoc, toSpecΓ_SpecMap_ΓSpecIso_inv, Category.comp_id]
 
-theorem homOfRingHom_comp {X : Scheme.{u}} {R R' : CommRingCat.{u}} (ψ : R' ⟶ R)
-    (φ : R ⟶ Γ(X, ⊤)) : homOfRingHom (ψ ≫ φ) = homOfRingHom φ ≫ Spec.map ψ := by
-  simp only [homOfRingHom, Spec.map_comp, Category.assoc]
-
-theorem homOfRingHom_comp_Γmap {X Y : Scheme.{u}} (g : Y ⟶ X) {R : CommRingCat.{u}}
-    (φ : R ⟶ Γ(X, ⊤)) : homOfRingHom (φ ≫ Scheme.Γ.map g.op) = g ≫ homOfRingHom φ := by
-  simp only [homOfRingHom, Spec.map_comp, Scheme.Γ_map_op]
-  rw [Scheme.toSpecΓ_naturality_assoc]
-
 theorem ringHomOfHom_comp {X Y : Scheme.{u}} (g : Y ⟶ X) {R : CommRingCat.{u}}
     (f : X ⟶ Spec R) : ringHomOfHom (g ≫ f) = ringHomOfHom f ≫ Scheme.Γ.map g.op := by
   simp only [ringHomOfHom, Scheme.Γ_map_op, Category.assoc]
   rfl
-
-theorem homOfRingHom_injective {X : Scheme.{u}} {R : CommRingCat.{u}} :
-    Function.Injective (homOfRingHom (X := X) (R := R)) := fun φ ψ h => by
-  rw [← ringHomOfHom_homOfRingHom φ, h, ringHomOfHom_homOfRingHom]
-
-theorem exists_cover_lift {R A : CommRingCat.{u}} (ι : R ⟶ A) [Flat (Spec.map ι)]
-    [LocallyOfFinitePresentation (Spec.map ι)] [Surjective (Spec.map ι)]
-    (U : S.Fppf) (x : R ⟶ Γ(U.left, ⊤)) :
-    ∃ (W : S.Fppf) (g : W ⟶ U), Flat g.left ∧ LocallyOfFinitePresentation g.left ∧
-      Surjective g.left ∧ ∃ a : A ⟶ Γ(W.left, ⊤), ι ≫ a = x ≫ Scheme.Γ.map g.left.op := by
-  let y : U.left ⟶ Spec R := homOfRingHom x
-  let g₀ := pullback.fst y (Spec.map ι)
-  haveI : Flat g₀ := MorphismProperty.pullback_fst _ _ inferInstance
-  have hW : fppfProperty (g₀ ≫ U.hom) :=
-    fppfProperty.comp_mem _ _ ⟨inferInstanceAs (Flat g₀),
-      inferInstanceAs (LocallyOfFinitePresentation g₀)⟩ U.prop
-  let W : S.Fppf := Fppf.ofOver (Over.mk (g₀ ≫ U.hom)) hW
-  let g : W ⟶ U := MorphismProperty.Over.homMk (A := W) (B := U) g₀ rfl
-  refine ⟨W, g, inferInstanceAs (Flat g₀), inferInstanceAs (LocallyOfFinitePresentation g₀),
-    inferInstanceAs (Surjective g₀), ringHomOfHom (pullback.snd y (Spec.map ι)), ?_⟩
-  apply homOfRingHom_injective
-  have h1 : homOfRingHom (x ≫ Scheme.Γ.map g.left.op) = g₀ ≫ y := homOfRingHom_comp_Γmap g₀ x
-  rw [homOfRingHom_comp, homOfRingHom_ringHomOfHom]
-  exact (pullback.condition).symm.trans h1.symm
 
 end Geometry
 p2m_reactivate "P2MW.S_HopfAlgebra_exists_sheaf_smallFppfTopology_specInt_sectionsEquiv_algHom.HopfPointsSheafSol.Fppf"
@@ -327,9 +270,6 @@ lemma res_comp {U V W : S.Fppf} (f : U ⟶ V) (g : V ⟶ W) (x : Pts K W) :
   change (Scheme.Γ.map (f.left ≫ g.left).op) (x k) = (Scheme.Γ.map f.left.op) ((Scheme.Γ.map g.left.op) (x k))
   rw [op_comp, Scheme.Γ.map_comp]
   rfl
-
-lemma precomp_res {A : Type} [CommRing A] [HopfAlgebra ℤ A] (j : K →ₐc[ℤ] A) {U V : S.Fppf}
-    (f : U ⟶ V) (a : Pts A V) : precomp _ j (res A f a) = res K f (precomp _ j a) := rfl
 
 variable (S) in
 

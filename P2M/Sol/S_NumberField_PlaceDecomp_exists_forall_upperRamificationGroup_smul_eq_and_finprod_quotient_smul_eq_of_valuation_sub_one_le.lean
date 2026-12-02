@@ -51,31 +51,11 @@ theorem prod_smul_eq_prod_transversal_smul_prod_subgroup (H : Subgroup G) [Finty
   refine Finset.prod_congr rfl fun h _ => ?_
   rw [mul_smul]
 
-theorem finprod_smul_eq (H : Subgroup G) {S : Set G} (hS : Subgroup.IsComplement S (H : Set G)) (m : M) :
-    ∏ᶠ g : G, g • m = ∏ᶠ s : ↥S, (s : G) • ∏ᶠ h : ↥H, (h : G) • m := by
-  classical
-  haveI : Fintype ↥H := Fintype.ofFinite _
-  haveI : Fintype ↥S := Fintype.ofFinite _
-  rw [finprod_eq_prod_of_fintype, finprod_eq_prod_of_fintype]
-  simp_rw [finprod_eq_prod_of_fintype]
-  exact prod_smul_eq_prod_transversal_smul_prod_subgroup H hS m
-
-theorem prod_subgroup_smul (H : Subgroup G) [Fintype ↥H] (m : M) :
-    ∏ h : ↥H, (h : G) • m = ∏ h : ↥H, h • m := rfl
-
 end transversal
 
 section filtration
 variable (E K : Type*) [Field E] [NumberField E] [Field K] [NumberField K] [Algebra E K]
 variable (w : HeightOneSpectrum (𝓞 K))
-
-theorem valued_smul_sub_one (σ : ↥(NumberField.PlaceDecomp.decomp E K w)) (b : w.adicCompletion K) :
-    Valued.v (σ • b - 1) = Valued.v (b - 1) := by
-  rw [show σ • b - 1 = σ • (b - 1) by rw [smul_sub, smul_one], NumberField.PlaceDecomp.valued_smul]
-
-theorem valued_smul_units_sub_one (σ : ↥(NumberField.PlaceDecomp.decomp E K w)) (b : (w.adicCompletion K)ˣ) :
-    Valued.v (((σ • b : (w.adicCompletion K)ˣ) : w.adicCompletion K) - 1) = Valued.v ((b : w.adicCompletion K) - 1) := by
-  rw [NumberField.PlaceDecomp.coe_smul_units, valued_smul_sub_one]
 
 end filtration
 
@@ -114,19 +94,6 @@ open IsDedekindDomain.HeightOneSpectrum
 variable (K L : Type*) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
 variable (v : HeightOneSpectrum (𝓞 K)) (w : v.Extension (𝓞 L))
 
-theorem smul_adicCompletionSemialgHom (σ : ↥(NumberField.PlaceDecomp.decomp K L w.1)) (a : v.adicCompletion K) :
-    σ • (Extension.adicCompletionSemialgHom K L w a) = Extension.adicCompletionSemialgHom K L w a := by
-  rw [NumberField.PlaceDecomp.smul_def]
-  induction a using adicCompletion_induction_on with
-  | hp =>
-    exact isClosed_eq ((NumberField.PlaceDecomp.continuous_actRingEquiv σ).comp
-      (Extension.adicCompletionSemialgHom_continuous K L w)) (Extension.adicCompletionSemialgHom_continuous K L w)
-  | ih x =>
-    rw [Extension.adicCompletionSemialgHom_coe, NumberField.PlaceDecomp.actRingEquiv_coe]
-    congr 2
-    apply (WithVal.equiv (valuation L w.1)).injective
-    simp [WithVal.congr]
-
 end equivariance
 
 section tower
@@ -152,35 +119,6 @@ theorem restrictNormal_mem_decomp {σ : L ≃ₐ[E] L} (hσ : σ ∈ NumberField
   rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, show (w.under (𝓞 K)).asIdeal = w.asIdeal.under (𝓞 K) from rfl,
     Ideal.under_def, Ideal.mem_comap, Ideal.mem_comap, hinv, algebraMap_restrictNormal_smul,
     ← Ideal.mem_pointwise_smul_iff_inv_smul_mem, hσ]
-
-noncomputable def decompRestrict : ↥(NumberField.PlaceDecomp.decomp E L w) →* ↥(NumberField.PlaceDecomp.decomp E K (w.under (𝓞 K))) where
-  toFun σ := ⟨(σ : L ≃ₐ[E] L).restrictNormal K, restrictNormal_mem_decomp E K L w σ.2⟩
-  map_one' := Subtype.ext (by
-    show ((1 : ↥(NumberField.PlaceDecomp.decomp E L w)) : L ≃ₐ[E] L).restrictNormal K = 1
-    exact map_one (AlgEquiv.restrictNormalHom K))
-  map_mul' σ τ := Subtype.ext (by
-    show ((σ * τ : ↥(NumberField.PlaceDecomp.decomp E L w)) : L ≃ₐ[E] L).restrictNormal K =
-      (σ : L ≃ₐ[E] L).restrictNormal K * (τ : L ≃ₐ[E] L).restrictNormal K
-    exact map_mul (AlgEquiv.restrictNormalHom K) (σ : L ≃ₐ[E] L) (τ : L ≃ₐ[E] L))
-
-theorem coe_decompRestrict (σ : ↥(NumberField.PlaceDecomp.decomp E L w)) :
-    ((decompRestrict E K L w σ : ↥(NumberField.PlaceDecomp.decomp E K (w.under (𝓞 K)))) : K ≃ₐ[E] K) =
-      (σ : L ≃ₐ[E] L).restrictNormal K := rfl
-
-theorem adicCompletionSemialgHom_smul (σ : ↥(NumberField.PlaceDecomp.decomp E L w)) (a : (w.under (𝓞 K)).adicCompletion K) :
-    Extension.adicCompletionSemialgHom K L (⟨w, rfl⟩ : (w.under (𝓞 K)).Extension (𝓞 L)) (decompRestrict E K L w σ • a) =
-      σ • Extension.adicCompletionSemialgHom K L (⟨w, rfl⟩ : (w.under (𝓞 K)).Extension (𝓞 L)) a := by
-  rw [NumberField.PlaceDecomp.smul_def, NumberField.PlaceDecomp.smul_def]
-  induction a using adicCompletion_induction_on with
-  | hp =>
-    exact isClosed_eq ((Extension.adicCompletionSemialgHom_continuous K L _).comp (NumberField.PlaceDecomp.continuous_actRingEquiv _))
-      ((NumberField.PlaceDecomp.continuous_actRingEquiv σ).comp (Extension.adicCompletionSemialgHom_continuous K L _))
-  | ih x =>
-    rw [NumberField.PlaceDecomp.actRingEquiv_coe, Extension.adicCompletionSemialgHom_coe, Extension.adicCompletionSemialgHom_coe,
-      NumberField.PlaceDecomp.actRingEquiv_coe]
-    congr 2
-    apply (WithVal.equiv (valuation L w)).injective
-    simp [WithVal.congr, coe_decompRestrict, AlgEquiv.restrictNormal_commutes]
 
 end tower
 
@@ -224,10 +162,6 @@ variable (w : HeightOneSpectrum (𝓞 L))
 
 theorem mem_decomp_iff_restrictScalars (ρ : L ≃ₐ[K] L) :
     ρ ∈ NumberField.PlaceDecomp.decomp K L w ↔ ρ.restrictScalars E ∈ NumberField.PlaceDecomp.decomp E L w := Iff.rfl
-
-theorem restrictScalars_smul (ρ : ↥(NumberField.PlaceDecomp.decomp K L w)) (b : w.adicCompletion L) :
-    (⟨(ρ : L ≃ₐ[K] L).restrictScalars E, (mem_decomp_iff_restrictScalars E K L w ρ).1 ρ.2⟩ :
-      ↥(NumberField.PlaceDecomp.decomp E L w)) • b = ρ • b := rfl
 
 theorem finprod_smul_eq_adicCompletionSemialgHom_finprod_smul
     (a : (w.under (𝓞 K)).adicCompletion K) (b : w.adicCompletion L)
@@ -491,55 +425,6 @@ open IsLocalRing
 section inv
 variable {R : Type*} [CommRing R] [IsLocalRing R] {G : Type*} [Group G] [MulSemiringAction G R]
 variable {R' : Type*} [CommRing R'] [IsLocalRing R'] {G' : Type*} [Group G'] [MulSemiringAction G' R']
-
-theorem map_maximalIdeal_pow_of_equiv (e : R ≃+* R') (k : ℕ) :
-    (maximalIdeal R ^ k).map (e : R →+* R') = maximalIdeal R' ^ k := by
-  have h1 : (maximalIdeal R).map (e : R →+* R') = maximalIdeal R' :=
-    IsLocalRing.eq_maximalIdeal (Ideal.map_isMaximal_of_equiv e)
-  rw [Ideal.map_pow, h1]
-
-theorem mem_maximalIdeal_pow_iff_of_equiv (e : R ≃+* R') (k : ℕ) (z : R) :
-    z ∈ maximalIdeal R ^ k ↔ e z ∈ maximalIdeal R' ^ k := by
-  constructor
-  · intro hz
-    rw [← map_maximalIdeal_pow_of_equiv e k]
-    exact Ideal.mem_map_of_mem _ hz
-  · intro hz
-    have := Ideal.mem_map_of_mem (e.symm : R' →+* R) hz
-    rw [map_maximalIdeal_pow_of_equiv e.symm k] at this
-    simpa using this
-
-theorem mem_lowerRamificationGroup_iff_of_equiv (e : R ≃+* R') (f : G ≃* G') (hef : ∀ (g : G) (x : R), e (g • x) = f g • e x)
-    (g : G) (i : ℕ) : g ∈ lowerRamificationGroup R G i ↔ f g ∈ lowerRamificationGroup R' G' i := by
-  rw [mem_lowerRamificationGroup, mem_lowerRamificationGroup]
-  constructor
-  · intro h x
-    obtain ⟨y, rfl⟩ := e.surjective x
-    rw [← hef, ← map_sub]
-    exact (mem_maximalIdeal_pow_iff_of_equiv e _ _).1 (h y)
-  · intro h y
-    have := h (e y)
-    rw [← hef, ← map_sub] at this
-    exact (mem_maximalIdeal_pow_iff_of_equiv e _ _).2 this
-
-theorem lowerRamificationCard_eq_of_equiv (e : R ≃+* R') (f : G ≃* G') (hef : ∀ (g : G) (x : R), e (g • x) = f g • e x) (i : ℕ) :
-    lowerRamificationCard R G i = lowerRamificationCard R' G' i := by
-  unfold lowerRamificationCard
-  refine Nat.card_congr (Equiv.ofBijective (fun s => ⟨f s, (mem_lowerRamificationGroup_iff_of_equiv e f hef s i).1 s.2⟩) ⟨?_, ?_⟩)
-  · intro a b h; exact Subtype.ext (f.injective (congrArg Subtype.val h))
-  · intro t; refine ⟨⟨f.symm t, (mem_lowerRamificationGroup_iff_of_equiv e f hef _ i).2 (by simpa using t.2)⟩, Subtype.ext (by simp)⟩
-
-theorem herbrandPhi_eq_of_equiv (e : R ≃+* R') (f : G ≃* G') (hef : ∀ (g : G) (x : R), e (g • x) = f g • e x) (u : ℚ) :
-    herbrandPhi R G u = herbrandPhi R' G' u := by
-  unfold herbrandPhi
-  simp only [lowerRamificationCard_eq_of_equiv e f hef]
-
-theorem lowerRamificationGroup_map_equiv (e : R ≃+* R') (f : G ≃* G') (hef : ∀ (g : G) (x : R), e (g • x) = f g • e x) (i : ℕ) :
-    (lowerRamificationGroup R G i).map f.toMonoidHom = lowerRamificationGroup R' G' i := by
-  ext g'
-  constructor
-  · rintro ⟨g, hg, rfl⟩; exact (mem_lowerRamificationGroup_iff_of_equiv e f hef g i).1 hg
-  · intro hg'; refine ⟨f.symm g', (mem_lowerRamificationGroup_iff_of_equiv e f hef _ i).2 (by simpa using hg'), by simp⟩
 
 end inv
 

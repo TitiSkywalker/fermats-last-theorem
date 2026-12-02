@@ -82,8 +82,6 @@ theorem charP_B (hB : IsNilpotent (p : B)) : CharP B p :=
 
 def eBS (B : Type) [Field B] : B ≃+* S B := (IsLocalization.atOne B (S B)).toRingEquiv
 
-theorem eBS_apply (x : B) : eBS B x = Rigidified.awayHom (1 : B) x := rfl
-
 theorem natCast_eq_zero_S (hB : IsNilpotent (p : B)) : (p : S B) = 0 := by
   rw [← map_natCast (Rigidified.awayHom (1 : B)) p, natCast_eq_zero_B p hB, map_zero]
 
@@ -96,48 +94,20 @@ theorem pIdeal_S_eq_bot (hB : IsNilpotent (p : B)) : pIdeal p (S B) = ⊥ := by
 def eSSb (hB : IsNilpotent (p : B)) : S B ≃+* Sb p B :=
   ((Ideal.quotEquivOfEq (pIdeal_S_eq_bot p hB)).trans (RingEquiv.quotientBot (S B))).symm
 
-theorem eSSb_apply (hB : IsNilpotent (p : B)) (x : S B) :
-    eSSb p hB x = Ideal.Quotient.mk (pIdeal p (S B)) x := rfl
-
 def eBSb (hB : IsNilpotent (p : B)) : B ≃+* Sb p B := (eBS B).trans (eSSb p hB)
-
-theorem isNilpotent_Sb : IsNilpotent (p : Sb p B) :=
-  ⟨1, by
-    rw [pow_one]
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))⟩
 
 @[reducible] def fieldS : Field (S B) := (MulEquiv.isField (Field.toIsField B) (eBS B).symm.toMulEquiv).toField
 
 @[reducible] def fieldSb (hB : IsNilpotent (p : B)) : Field (Sb p B) :=
   (MulEquiv.isField (Field.toIsField B) (eBSb p hB).symm.toMulEquiv).toField
 
-theorem charP_S (hB : IsNilpotent (p : B)) : CharP (S B) p :=
-  haveI := charP_B p hB
-  charP_of_injective_ringHom (f := (eBS B).toRingHom) (fun a b h => (eBS B).injective h) p
-
 theorem charP_Sb (hB : IsNilpotent (p : B)) : CharP (Sb p B) p :=
   haveI := charP_B p hB
   charP_of_injective_ringHom (f := (eBSb p hB).toRingHom) (fun a b h => (eBSb p hB).injective h) p
 
-theorem isAlgClosed_S [IsAlgClosed B] : @IsAlgClosed (S B) fieldS :=
-  letI := fieldS (B := B)
-  isAlgClosed_of_ringEquiv (eBS B)
-
 theorem isAlgClosed_Sb [IsAlgClosed B] (hB : IsNilpotent (p : B)) : @IsAlgClosed (Sb p B) (fieldSb p hB) :=
   letI := fieldSb p hB
   isAlgClosed_of_ringEquiv (eBSb p hB)
-
-theorem perfectRing_Sb [IsAlgClosed B] (hB : IsNilpotent (p : B)) : PerfectRing (Sb p B) p := by
-  letI := fieldSb p hB
-  haveI := isAlgClosed_Sb p hB
-  haveI := charP_Sb p hB
-  infer_instance
-
-theorem perfectRing_S [IsAlgClosed B] (hB : IsNilpotent (p : B)) : PerfectRing (S B) p := by
-  letI := fieldS (B := B)
-  haveI := isAlgClosed_S (B := B)
-  haveI := charP_S p hB
-  infer_instance
 
 end A1
 
@@ -185,10 +155,6 @@ theorem isSpecial_PhibarS {S' : Type} [CommRing S'] (g : B →+* S') (hΦ : Φ.I
     (Rigidified.PhibarS (Φ := Φ) ψ g).IsSpecial (Rigidified.jPhiS ι ψ g) :=
   CerednikDrinfeld.FormalODModule.IsSpecial.map _ _ _ (CerednikDrinfeld.FormalODModule.IsSpecial.map _ _ _ hΦ)
 
-theorem isSpecial_PhibarS' {S' : Type} [CommRing S'] (g : B →+* S') (hΦ : Φ.IsSpecial (Rigidified.jbar ι)) :
-    (Rigidified.PhibarS (Φ := Φ) ψ g).IsSpecial (Rigidified.jSbar (p := p) ι ψ g) := by
-  rw [← jPhiS_eq_jSbar]; exact isSpecial_PhibarS ι ψ g hΦ
-
 theorem hasHeight_map {R R' : Type u} [CommRing R] [IsNoetherianRing R] [CommRing R'] (f : R →+* R')
     (X : FormalODModule p R) (hX : X.HasHeight 4) : (X.map f).HasHeight 4 := by
   show FormalODModule.HasKernelOfDegree ((X.map f).act (p : Zp2 p)) (p ^ 4)
@@ -203,9 +169,6 @@ variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsNoetherianRing O] (
   {Φ : FormalODModule p (O ⧸ pIdeal p O)} {B : Type} [Field B] (ψ : O →+* B)
   (t : Rigidified p Φ B)
 
-theorem hasHeight_XS {S' : Type} [CommRing S'] (g : B →+* S') (ht : t.IsAdmissible ι ψ) :
-    (t.XS g).HasHeight 4 := hasHeight_map g t.X ht.2.1
-
 theorem hasHeight_XbarS {S' : Type} [CommRing S'] (g : B →+* S') (ht : t.IsAdmissible ι ψ) :
     (t.XbarS g).HasHeight 4 :=
   hasHeight_map _ _ (hasHeight_map _ _ ht.2.1)
@@ -213,17 +176,6 @@ theorem hasHeight_XbarS {S' : Type} [CommRing S'] (g : B →+* S') (ht : t.IsAdm
 theorem hasHeight_PhibarS {S' : Type} [CommRing S'] (g : B →+* S') (hΦ4 : Φ.HasHeight 4) :
     (Rigidified.PhibarS (Φ := Φ) ψ g).HasHeight 4 :=
   hasHeight_map _ _ (hasHeight_map _ _ hΦ4)
-
-theorem isIsogenyOfHeight_rho {S' : Type} [CommRing S'] (g : B →+* S') (ht : t.IsAdmissible ι ψ) :
-    FormalODModule.IsIsogenyOfHeight (Rigidified.PhibarS (Φ := Φ) ψ g) (t.XbarS g)
-      (t.ρ.map (reduceMap g)) (4 * t.n) :=
-  ⟨ht.2.2.1.map (reduceMap g),
-    CerednikDrinfeld.FormalODModule.hasKernelOfDegree_map (reduceMap g) t.ρ (fun i => ht.constantCoeff_ρ i) ht.2.2.2⟩
-
-theorem isIsogenyOfHeight_rho' {S' : Type} [CommRing S'] (g : B →+* S') (ht : t.IsAdmissible ι ψ) :
-    FormalODModule.IsIsogenyOfHeight (Rigidified.PhibarS (Φ := Φ) ψ g) (t.XbarS g)
-      (t.ρ.map (reduceMap g)) (2 * (2 * t.n)) := by
-  rw [← mul_assoc]; exact isIsogenyOfHeight_rho ι ψ t g ht
 
 end A2'
 
@@ -375,50 +327,6 @@ theorem exists_isCanonicalLMap_PhibarS (ι : Zp2 p →+* WittVector p k)
 
 variable {k}
 
-theorem isCompl_gradedPiece_PhibarS_jSbar {O : Type} [CommRing O] (ι : Zp2 p →+* O)
-    {Φ : FormalODModule p (O ⧸ pIdeal p O)} {B : Type} [CommRing B] (ψ : O →+* B)
-    {S' : Type} [CommRing S'] (g : B →+* S')
-    (hcΦg : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ g) :
-    IsCompl ((Rigidified.PhibarS (Φ := Φ) ψ g).gradedPiece (Rigidified.jSbar ι ψ g) 0)
-      ((Rigidified.PhibarS (Φ := Φ) ψ g).gradedPiece (Rigidified.jSbar ι ψ g) 1) := by
-  rw [← jPhiS_eq_jSbar]; exact hcΦg
-
-theorem rhoC_graded_colength (ι : Zp2 p →+* WittVector p k)
-    (Φ : FormalODModule p (WittVector p k ⧸ pIdeal p (WittVector p k)))
-    (hΦ : Φ.IsSpecial (Rigidified.jbar ι)) (hΦ4 : Φ.HasHeight 4)
-    {B : Type} [Field B] [IsAlgClosed B] [Algebra ℤ_[p] B] (ψ : WittVector p k →+* B)
-    (hB : IsNilpotent (p : B))
-    (t : Rigidified p Φ B) (ht : t.IsAdmissible ι ψ)
-    (hcb : t.IsGradedSbar ι ψ (Rigidified.awayHom (1 : B)))
-    (hcΦ1 : Rigidified.IsGradedPhiS (Φ := Φ) ι ψ (Rigidified.awayHom (1 : B))) (i : Fin 2) :
-    Function.Injective (MvFormalGroup.CartierModule.mapLinear (p := p)
-        (isIsogenyOfHeight_rho' ι ψ t (Rigidified.awayHom (1 : B)) ht).1.1.toHom) ∧
-    Submodule.map (MvFormalGroup.CartierModule.mapLinear (p := p)
-        (isIsogenyOfHeight_rho' ι ψ t (Rigidified.awayHom (1 : B)) ht).1.1.toHom)
-        ((Rigidified.PhibarS (Φ := Φ) ψ (Rigidified.awayHom (1 : B))).gradedSubmodule
-          (Rigidified.jSbar ι ψ (Rigidified.awayHom (1 : B))) (i : ℕ)) ≤
-      (t.XbarS (Rigidified.awayHom (1 : B))).gradedSubmodule (Rigidified.jSbar ι ψ (Rigidified.awayHom (1 : B))) (i : ℕ) ∧
-    Module.length (WittVector p (Sb p B))
-        (↥((t.XbarS (Rigidified.awayHom (1 : B))).gradedSubmodule (Rigidified.jSbar ι ψ (Rigidified.awayHom (1 : B))) (i : ℕ)) ⧸
-          Submodule.comap ((t.XbarS (Rigidified.awayHom (1 : B))).gradedSubmodule
-              (Rigidified.jSbar ι ψ (Rigidified.awayHom (1 : B))) (i : ℕ)).subtype
-            (Submodule.map (MvFormalGroup.CartierModule.mapLinear (p := p)
-                (isIsogenyOfHeight_rho' ι ψ t (Rigidified.awayHom (1 : B)) ht).1.1.toHom)
-              ((Rigidified.PhibarS (Φ := Φ) ψ (Rigidified.awayHom (1 : B))).gradedSubmodule
-                (Rigidified.jSbar ι ψ (Rigidified.awayHom (1 : B))) (i : ℕ)))) = 2 * t.n := by
-  letI := fieldSb p hB (B := B)
-  haveI := charP_Sb p hB (B := B)
-  haveI := isAlgClosed_Sb p hB (B := B)
-  haveI : PerfectRing (Sb p B) p := perfectRing_Sb p hB
-  have := CerednikDrinfeld.FormalODModule.length_gradedSubmodule_quotient_range_mapLinear_eq_of_isIsogenyOfHeight_two_mul_of_isSpecial
-    p (Sb p B) (Rigidified.jSbar ι ψ (Rigidified.awayHom (1 : B)))
-    (Rigidified.PhibarS (Φ := Φ) ψ (Rigidified.awayHom (1 : B))) (t.XbarS (Rigidified.awayHom (1 : B)))
-    (isSpecial_PhibarS' ι ψ _ hΦ) (isSpecial_XbarS ι ψ t _ ht)
-    (hasHeight_PhibarS ψ _ hΦ4) (hasHeight_XbarS ι ψ t _ ht)
-    (isCompl_gradedPiece_PhibarS_jSbar p ι ψ _ hcΦ1) hcb (t.ρ.map (reduceMap (Rigidified.awayHom (1 : B)))) (2 * t.n)
-    (isIsogenyOfHeight_rho' ι ψ t (Rigidified.awayHom (1 : B)) ht) i
-  exact this
-
 end A4
 
 end RFFrame
@@ -511,26 +419,6 @@ theorem exists_etaRed_eq_iff_mem_etaPiece {S' : Type} [CommRing S'] [Algebra ℤ
         exact hdisj _ hz₀p (by rw [h01]; exact AddSubgroup.sub_mem _ hxp hz₁p)
       refine ⟨z₁, hz₁, ?_⟩
       rw [← hzx, hz0, zero_add]
-
-theorem lieZero_map_le_ker_lieVarpi {R R' : Type} [CommRing R] [CommRing R'] (j : Zp2 p →+* R)
-    (X : FormalODModule p R) (hLie : IsCompl (X.lieZero j) (X.lieOne j))
-    (h0 : X.lieZero j ≤ LinearMap.ker X.lieVarpi) (f : R →+* R') :
-    (X.map f).lieZero (f.comp j) ≤ LinearMap.ker (X.map f).lieVarpi := by
-  rw [(CerednikDrinfeld.FormalODModule.isCompl_lieZero_lieOne_map_and_eq_span_image p j X hLie f).2.1,
-    Submodule.span_le]
-  rintro _ ⟨m, hm, rfl⟩
-  show (X.map f).lieVarpi (⇑f ∘ m) = 0
-  have hlin : MvFormalGroup.linearPart (X.map f).varpi = (MvFormalGroup.linearPart X.varpi).map f := by
-    ext a b
-    show ((X.map f).varpi a).coeff (Finsupp.single b 1) = f ((X.varpi a).coeff (Finsupp.single b 1))
-    rw [FormalODModule.map_varpi]
-    exact MvPowerSeries.coeff_map _ _ _
-  have h0m : X.lieVarpi m = 0 := h0 hm
-  funext a
-  show (Matrix.mulVec (MvFormalGroup.linearPart (X.map f).varpi) (⇑f ∘ m)) a = 0
-  rw [hlin, ← RingHom.map_mulVec]
-  show f (X.lieVarpi m a) = 0
-  rw [h0m, Pi.zero_apply, map_zero]
 
 theorem exists_eq_sum_smul_of_mem_invariants (K : Type) [Field K] [CharP K p] [IsAlgClosed K] (j : Zp2 p →+* K)
     (Y : FormalODModule p K) (hY : Y.IsSpecial j) (hY4 : Y.HasHeight 4)

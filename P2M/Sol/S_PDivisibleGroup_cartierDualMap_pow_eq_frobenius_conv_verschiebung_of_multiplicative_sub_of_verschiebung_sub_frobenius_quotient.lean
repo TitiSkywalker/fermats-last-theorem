@@ -68,10 +68,6 @@ theorem comp_frobAlgHom {F : Type*} [FunLike F B C] [AlgHomClass F (ZMod p) B C]
     f (frobAlgHom p B x) = frobAlgHom p C (f x) := by
   rw [frobAlgHom_apply, frobAlgHom_apply, map_pow]
 
-theorem algHom_comp_frobAlgHom (f : B →ₐ[ZMod p] C) :
-    f.comp (frobAlgHom p B) = (frobAlgHom p C).comp f :=
-  AlgHom.ext fun x => comp_frobAlgHom p f x
-
 variable (B)
 
 theorem frobAlgHom_tensor (z : B ⊗[ZMod p] B) :
@@ -95,8 +91,6 @@ noncomputable def frobBialgHom : B →ₐc[ZMod p] B :=
         frobAlgHom_tensor])
 
 theorem frobBialgHom_apply (x : B) : frobBialgHom p B x = x ^ p := frobAlgHom_apply p B x
-
-theorem toAlgHom_frobBialgHom : (frobBialgHom p B : B →ₐ[ZMod p] B) = frobAlgHom p B := rfl
 
 variable {B}
 
@@ -136,16 +130,6 @@ noncomputable def antipodeBialgHom [Coalgebra.IsCocomm R B] : B →ₐc[R] B :=
     antipodeBialgHom (R := R) (B := B) x = HopfAlgebra.antipode R x := rfl
 
 noncomputable def cinv [Coalgebra.IsCocomm R B] (y : B →ₐc[R] B) : B →ₐc[R] B := y.comp antipodeBialgHom
-
-theorem cinv_apply [Coalgebra.IsCocomm R B] (y : B →ₐc[R] B) (x : B) : cinv y x = y (HopfAlgebra.antipode R x) := rfl
-
-theorem toAlgHom_cinv [Coalgebra.IsCocomm R B] (y : B →ₐc[R] B) :
-    (cinv y : B →ₐ[R] B) = (y : B →ₐ[R] B).comp (PDivisibleGroup.Hopf.antipodeAlgHom R B) := rfl
-
-theorem convMul_cinv [Coalgebra.IsCocomm R B] (y : B →ₐc[R] B) :
-    WithConv.toConv (y : B →ₐ[R] B) * WithConv.toConv (cinv y : B →ₐ[R] B) = 1 := by
-  rw [toAlgHom_cinv]
-  exact PDivisibleGroup.Hopf.convMul_comp_antipodeAlgHom (y : B →ₐ[R] B)
 
 theorem map_antipode {C : Type*} [CommRing C] [HopfAlgebra R C] (f : B →ₐc[R] C) (x : B) :
     f (HopfAlgebra.antipode R x) = HopfAlgebra.antipode R (f x) := by
@@ -681,9 +665,6 @@ noncomputable def baseChangeEquiv (ψ : X ≃ₐc[R] Y) : k ⊗[R] X ≃ₐc[k] 
 theorem baseChangeEquiv_toBialgHom (ψ : X ≃ₐc[R] Y) :
     (baseChangeEquiv k ψ : k ⊗[R] X →ₐc[k] k ⊗[R] Y) =
       Bialgebra.TensorProduct.map (BialgHom.id k k) (ψ : X →ₐc[R] Y) := rfl
-
-theorem baseChangeEquiv_apply (ψ : X ≃ₐc[R] Y) (z : k ⊗[R] X) :
-    baseChangeEquiv k ψ z = Bialgebra.TensorProduct.map (BialgHom.id k k) (ψ : X →ₐc[R] Y) z := rfl
 
 end BaseChangeFunctoriality
 p2m_reactivate "P2MW.S_PDivisibleGroup_cartierDualMap_pow_eq_frobenius_conv_verschiebung_of_multiplicative_sub_of_verschiebung_sub_frobenius_quotient.S42GAM.Kit"

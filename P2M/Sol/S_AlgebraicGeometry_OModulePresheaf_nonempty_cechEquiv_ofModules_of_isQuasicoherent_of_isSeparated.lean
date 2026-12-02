@@ -33,9 +33,6 @@ def sub (p : W.ι → Prop) (hcov : ⨆ j : {j // p j}, W.U j.1 = ⊤) : V.Order
   isAffineOpen j := W.isAffineOpen j.1
   iSup_eq_top := hcov
 
-theorem sub_U (p : W.ι → Prop) (hcov : ⨆ j : {j // p j}, W.U j.1 = ⊤) (j : {j // p j}) :
-    (sub W p hcov).U j = W.U j.1 := rfl
-
 def dual : V.OrderedAffineCover where
   ι := (W.ι)ᵒᵈ
   U j := W.U (ofDual j)
@@ -43,8 +40,6 @@ def dual : V.OrderedAffineCover where
   iSup_eq_top := by
     rw [← W.iSup_eq_top]
     exact le_antisymm (iSup_le fun j => le_iSup W.U (ofDual j)) (iSup_le fun i => le_iSup (fun j => W.U (ofDual j)) (toDual i))
-
-theorem dual_U (j : (W.ι)ᵒᵈ) : (dual W).U j = W.U (ofDual j) := rfl
 
 end Cover
 
@@ -59,12 +54,6 @@ def sumCover (K K' : V.OrderedAffineCover) : V.OrderedAffineCover where
     apply le_antisymm le_top
     rw [← K.iSup_eq_top]
     exact iSup_le fun i => le_iSup (fun j : K.ι ⊕ₗ K'.ι => Sum.elim K.U K'.U (ofLex j)) (toLex (Sum.inl i))
-
-theorem sumCover_U_inl (K K' : V.OrderedAffineCover) (i : K.ι) :
-    (sumCover K K').U (toLex (Sum.inl i)) = K.U i := rfl
-
-theorem sumCover_U_inr (K K' : V.OrderedAffineCover) (i' : K'.ι) :
-    (sumCover K K').U (toLex (Sum.inr i')) = K'.U i' := rfl
 
 section Induction
 

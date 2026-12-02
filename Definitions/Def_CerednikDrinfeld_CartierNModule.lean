@@ -25,41 +25,13 @@ def mk (V Pi : M →+ M) : M × M →+ NMod V Pi :=
 
 abbrev cls (V Pi : M →+ M) (m m' : M) : NMod V Pi := mk V Pi (m, m')
 
-theorem mk_apply (V Pi : M →+ M) (x : M × M) : mk V Pi x = (x : NMod V Pi) := rfl
-
-theorem mk_surjective (V Pi : M →+ M) : Function.Surjective (mk V Pi) :=
-  QuotientAddGroup.mk'_surjective _
-
-theorem cls_surjective (V Pi : M →+ M) (z : NMod V Pi) : ∃ m m' : M, cls V Pi m m' = z := by
-  obtain ⟨⟨m, m'⟩, rfl⟩ := mk_surjective V Pi z
-  exact ⟨m, m', rfl⟩
-
 theorem mk_eq_zero_iff (V Pi : M →+ M) (x : M × M) :
     mk V Pi x = 0 ↔ ∃ m : M, (V m, -Pi m) = x := by
   rw [mk, QuotientAddGroup.mk'_apply, QuotientAddGroup.eq_zero_iff, AddMonoidHom.mem_range]
   rfl
 
-theorem mk_eq_mk_iff (V Pi : M →+ M) (x y : M × M) :
-    mk V Pi x = mk V Pi y ↔ ∃ m : M, y = x + (V m, -Pi m) := by
-  rw [mk, QuotientAddGroup.mk'_eq_mk']
-  constructor
-  · rintro ⟨z, ⟨m, rfl⟩, h⟩
-    exact ⟨m, h.symm⟩
-  · rintro ⟨m, h⟩
-    exact ⟨_, ⟨m, rfl⟩, h.symm⟩
-
 @[simp] theorem cls_beta (V Pi : M →+ M) (m : M) : cls V Pi (V m) (-Pi m) = 0 :=
   (mk_eq_zero_iff V Pi _).2 ⟨m, rfl⟩
-
-theorem cls_V_zero (V Pi : M →+ M) (m : M) : cls V Pi (V m) 0 = cls V Pi 0 (Pi m) := by
-  have h : ((V m, 0) : M × M) = (0, Pi m) + (V m, -Pi m) := by ext <;> simp
-  have h2 : cls V Pi (V m) 0 = cls V Pi 0 (Pi m) + cls V Pi (V m) (-Pi m) := by
-    rw [cls, cls, cls, ← map_add, ← h]
-  rw [h2, cls_beta, add_zero]
-
-theorem cls_add_cls (V Pi : M →+ M) (m m' n n' : M) :
-    cls V Pi m m' + cls V Pi n n' = cls V Pi (m + n) (m' + n') := by
-  rw [cls, cls, cls, ← map_add]; rfl
 
 def inl (V Pi : M →+ M) : M →+ NMod V Pi := (mk V Pi).comp (AddMonoidHom.inl M M)
 
@@ -67,14 +39,6 @@ def iota (V Pi : M →+ M) : M →+ NMod V Pi := (mk V Pi).comp (AddMonoidHom.in
 
 @[simp] theorem inl_apply (V Pi : M →+ M) (m : M) : inl V Pi m = cls V Pi m 0 := rfl
 @[simp] theorem iota_apply (V Pi : M →+ M) (m : M) : iota V Pi m = cls V Pi 0 m := rfl
-
-theorem cls_eq_inl_add_iota (V Pi : M →+ M) (m m' : M) :
-    cls V Pi m m' = inl V Pi m + iota V Pi m' := by
-  rw [inl_apply, iota_apply, cls_add_cls, add_zero, zero_add]
-
-theorem inl_comp_V (V Pi : M →+ M) : (inl V Pi).comp V = (iota V Pi).comp Pi := by
-  ext m
-  exact cls_V_zero V Pi m
 
 theorem beta_range_le_ker_coprod (V Pi : M →+ M) (h : Pi.comp V = V.comp Pi) :
     (beta V Pi).range ≤ (Pi.coprod V).ker := by
@@ -87,21 +51,6 @@ def lambda (V Pi : M →+ M) (h : Pi.comp V = V.comp Pi) : NMod V Pi →+ M :=
 
 @[simp] theorem lambda_cls (V Pi : M →+ M) (h : Pi.comp V = V.comp Pi) (m m' : M) :
     lambda V Pi h (cls V Pi m m') = Pi m + V m' := rfl
-
-theorem lambda_mk (V Pi : M →+ M) (h : Pi.comp V = V.comp Pi) (x : M × M) :
-    lambda V Pi h (mk V Pi x) = Pi x.1 + V x.2 := rfl
-
-theorem lambda_comp_iota (V Pi : M →+ M) (h : Pi.comp V = V.comp Pi) :
-    (lambda V Pi h).comp (iota V Pi) = V := by
-  ext m
-  show Pi 0 + V m = V m
-  rw [map_zero, zero_add]
-
-theorem lambda_comp_inl (V Pi : M →+ M) (h : Pi.comp V = V.comp Pi) :
-    (lambda V Pi h).comp (inl V Pi) = Pi := by
-  ext m
-  show Pi m + V 0 = Pi m
-  rw [map_zero, add_zero]
 
 theorem beta_range_le_ker_toLie (V Pi : M →+ M) :
     (beta V Pi).range ≤ ((QuotientAddGroup.mk' V.range).comp (AddMonoidHom.fst M M)).ker := by
@@ -116,15 +65,6 @@ def toLie (V Pi : M →+ M) : NMod V Pi →+ M ⧸ V.range :=
 
 @[simp] theorem toLie_cls (V Pi : M →+ M) (m m' : M) :
     toLie V Pi (cls V Pi m m') = (m : M ⧸ V.range) := rfl
-
-theorem toLie_surjective (V Pi : M →+ M) : Function.Surjective (toLie V Pi) := by
-  intro q
-  obtain ⟨m, rfl⟩ := QuotientAddGroup.mk_surjective q
-  exact ⟨cls V Pi m 0, rfl⟩
-
-theorem toLie_comp_iota (V Pi : M →+ M) : (toLie V Pi).comp (iota V Pi) = 0 := by
-  ext m
-  rfl
 
 section map
 
@@ -158,40 +98,10 @@ def map (V Pi : M →+ M) (V' Pi' : M' →+ M') (T : M →+ M')
     (hV : T.comp V = V'.comp T) (hPi : T.comp Pi = Pi'.comp T) (m m' : M) :
     map V Pi V' Pi' T hV hPi (cls V Pi m m') = cls V' Pi' (T m) (T m') := rfl
 
-theorem lambda_comp_map (V Pi : M →+ M) (V' Pi' : M' →+ M') (T : M →+ M')
-    (hV : T.comp V = V'.comp T) (hPi : T.comp Pi = Pi'.comp T)
-    (h : Pi.comp V = V.comp Pi) (h' : Pi'.comp V' = V'.comp Pi') :
-    (lambda V' Pi' h').comp (map V Pi V' Pi' T hV hPi) = T.comp (lambda V Pi h) := by
-  ext ⟨m, m'⟩
-  show Pi' (T m) + V' (T m') = T (Pi m + V m')
-  rw [map_add, ← AddMonoidHom.comp_apply, ← hPi, ← AddMonoidHom.comp_apply V', ← hV]
-  rfl
-
-theorem toLie_comp_map (V Pi : M →+ M) (V' Pi' : M' →+ M') (T : M →+ M')
-    (hV : T.comp V = V'.comp T) (hPi : T.comp Pi = Pi'.comp T) :
-    (toLie V' Pi').comp (map V Pi V' Pi' T hV hPi) =
-      (QuotientAddGroup.map V.range V'.range T (by
-        rintro _ ⟨m, rfl⟩
-        exact ⟨T m, (DFunLike.congr_fun hV m).symm⟩)).comp (toLie V Pi) := by
-  ext ⟨m, m'⟩
-  rfl
-
 end map
 
 def piece (V Pi : M →+ M) (A A' : AddSubgroup M) : AddSubgroup (NMod V Pi) :=
   (A.prod A').map (mk V Pi)
-
-theorem cls_mem_piece (V Pi : M →+ M) {A A' : AddSubgroup M} {m m' : M} (hm : m ∈ A)
-    (hm' : m' ∈ A') : cls V Pi m m' ∈ piece V Pi A A' :=
-  ⟨(m, m'), ⟨hm, hm'⟩, rfl⟩
-
-theorem mem_piece_iff (V Pi : M →+ M) (A A' : AddSubgroup M) (z : NMod V Pi) :
-    z ∈ piece V Pi A A' ↔ ∃ m ∈ A, ∃ m' ∈ A', cls V Pi m m' = z := by
-  constructor
-  · rintro ⟨⟨m, m'⟩, ⟨hm, hm'⟩, rfl⟩
-    exact ⟨m, hm, m', hm', rfl⟩
-  · rintro ⟨m, hm, m', hm', rfl⟩
-    exact cls_mem_piece V Pi hm hm'
 
 theorem beta_range_le_ker_phi (V Pi : M →+ M) (L : M →+ NMod V Pi)
     (hL : L.comp V = (inl V Pi).comp Pi) :
@@ -208,24 +118,9 @@ def phi (V Pi : M →+ M) (L : M →+ NMod V Pi) (hL : L.comp V = (inl V Pi).com
     (hL : L.comp V = (inl V Pi).comp Pi) (m m' : M) :
     phi V Pi L hL (cls V Pi m m') = L m + cls V Pi m' 0 := rfl
 
-theorem phi_iota (V Pi : M →+ M) (L : M →+ NMod V Pi)
-    (hL : L.comp V = (inl V Pi).comp Pi) (m : M) : phi V Pi L hL (iota V Pi m) = inl V Pi m := by
-  rw [iota_apply, phi_cls, map_zero, zero_add, inl_apply]
-
-theorem cls_zero_zero (V Pi : M →+ M) : cls V Pi 0 0 = 0 := map_zero (mk V Pi)
-
-theorem phi_inl (V Pi : M →+ M) (L : M →+ NMod V Pi)
-    (hL : L.comp V = (inl V Pi).comp Pi) (m : M) : phi V Pi L hL (inl V Pi m) = L m := by
-  rw [inl_apply, phi_cls, cls_zero_zero, add_zero]
-
 def eta (V Pi : M →+ M) (L : M →+ NMod V Pi) (hL : L.comp V = (inl V Pi).comp Pi) :
     AddSubgroup (NMod V Pi) :=
   (phi V Pi L hL - AddMonoidHom.id (NMod V Pi)).ker
-
-theorem mem_eta_iff (V Pi : M →+ M) (L : M →+ NMod V Pi)
-    (hL : L.comp V = (inl V Pi).comp Pi) (z : NMod V Pi) :
-    z ∈ eta V Pi L hL ↔ phi V Pi L hL z = z := by
-  rw [eta, AddMonoidHom.mem_ker, AddMonoidHom.sub_apply, AddMonoidHom.id_apply, sub_eq_zero]
 
 def u (V Pi : M →+ M) (L : M →+ NMod V Pi) (hL : L.comp V = (inl V Pi).comp Pi) :
     eta V Pi L hL →+ M ⧸ V.range :=

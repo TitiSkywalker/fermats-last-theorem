@@ -30,14 +30,6 @@ theorem iharaVertex_zero_iota0 (N q : ℕ) (γ : Gamma0 (N * q)) :
     iharaVertex N q 0 (ι₀ N q γ) = iharaBase N q γ :=
   Monoid.PushoutI.of_apply_eq_base (iharaEdge N q) 0 γ
 
-theorem iharaVertex_one_iota1 (N q : ℕ) (γ : Gamma0 (N * q)) :
-    iharaVertex N q 1 (ι₁ N q γ) = iharaBase N q γ :=
-  Monoid.PushoutI.of_apply_eq_base (iharaEdge N q) 1 γ
-
-theorem iharaVertex_edge (N q : ℕ) (γ : Gamma0 (N * q)) :
-    iharaVertex N q 0 (ι₀ N q γ) = iharaVertex N q 1 (ι₁ N q γ) := by
-  rw [iharaVertex_zero_iota0, iharaVertex_one_iota1]
-
 section Lift
 
 variable {N q : ℕ} {K : Type*} [Monoid K]
@@ -72,14 +64,6 @@ theorem iharaLift_vertex_zero (f₀ f₁ : Gamma0 N →* K) (h : f₀.comp (ι�
 theorem iharaLift_vertex_one (f₀ f₁ : Gamma0 N →* K) (h : f₀.comp (ι₀ N q) = f₁.comp (ι₁ N q))
     (g : Gamma0 N) : iharaLift f₀ f₁ h (iharaVertex N q 1 g) = f₁ g :=
   iharaLift_vertex f₀ f₁ h 1 g
-
-theorem iharaLift_base (f₀ f₁ : Gamma0 N →* K) (h : f₀.comp (ι₀ N q) = f₁.comp (ι₁ N q))
-    (γ : Gamma0 (N * q)) : iharaLift f₀ f₁ h (iharaBase N q γ) = f₀ (ι₀ N q γ) :=
-  Monoid.PushoutI.lift_base (pairFamily f₀ f₁) (f₀.comp (ι₀ N q)) (pairFamily_compat f₀ f₁ h) γ
-
-theorem iharaAmalgam_hom_ext {f g : iharaAmalgam N q →* K}
-    (h : ∀ i : Fin 2, f.comp (iharaVertex N q i) = g.comp (iharaVertex N q i)) : f = g :=
-  Monoid.PushoutI.hom_ext_nonempty h
 
 end Lift
 

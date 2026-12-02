@@ -263,18 +263,6 @@ section Tensor
 variable {R : Type*} [CommSemiring R] {A B C A' B' : Type*} [Semiring A] [Algebra R A] [Semiring B] [Algebra R B]
   [Semiring A'] [Algebra R A'] [Semiring B'] [Algebra R B'] [CommSemiring C] [Algebra R C]
 
-theorem eq_lift_comp_includeLeft_includeRight (h : A ⊗[R] B →ₐ[R] C) :
-    h = Algebra.TensorProduct.lift (h.comp Algebra.TensorProduct.includeLeft)
-      (h.comp Algebra.TensorProduct.includeRight) (fun _ _ => Commute.all _ _) := by
-  refine AlgHom.ext fun t => ?_
-  induction t using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul a b =>
-    rw [Algebra.TensorProduct.lift_tmul, AlgHom.comp_apply, AlgHom.comp_apply,
-      Algebra.TensorProduct.includeLeft_apply, Algebra.TensorProduct.includeRight_apply, ← map_mul,
-      Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  | add x y hx hy => rw [map_add, map_add, hx, hy]
-
 theorem eq_and_eq_of_lift_eq_lift {f f' : A →ₐ[R] C} {e e' : B →ₐ[R] C}
     (h : Algebra.TensorProduct.lift f e (fun _ _ => Commute.all _ _) =
       Algebra.TensorProduct.lift f' e' (fun _ _ => Commute.all _ _)) : f = f' ∧ e = e' := by
@@ -334,29 +322,6 @@ variable {𝓞 : Type u} [CommRing 𝓞] (p : ℕ) [Fact p.Prime] [Algebra 𝓞 
   (hker : RingHom.ker (algebraMap 𝓞 (ZMod p)) = Ideal.span {(p : 𝓞)})
   {g : Type*} [CommRing g] [Algebra 𝓞 g]
 
-include hker in
-
-theorem exists_algHom_tmul_eq_mk :
-    ∃ Ψ : ZMod p ⊗[𝓞] g →ₐ[𝓞] g ⧸ Ideal.span {(p : g)},
-      ∀ r : g, Ψ ((1 : ZMod p) ⊗ₜ[𝓞] r) = Ideal.Quotient.mk _ r := by
-  have hk : Surjective (algebraMap 𝓞 (ZMod p)) := ZMod.ringHom_surjective _
-  have hle : RingHom.ker (algebraMap 𝓞 (ZMod p)) ≤
-      RingHom.ker ((Ideal.Quotient.mk (Ideal.span {(p : g)})).comp (algebraMap 𝓞 g)) := by
-    intro o ho
-    rw [hker] at ho
-    obtain ⟨t, rfl⟩ := Ideal.mem_span_singleton'.1 ho
-    rw [RingHom.mem_ker, RingHom.comp_apply, map_mul, map_natCast, Ideal.Quotient.eq_zero_iff_mem]
-    exact Ideal.mul_mem_left _ _ (Ideal.mem_span_singleton_self _)
-  let κ₀ : ZMod p →+* g ⧸ Ideal.span {(p : g)} := (algebraMap 𝓞 (ZMod p)).liftOfSurjective hk ⟨_, hle⟩
-  have hκ₀ : ∀ o, κ₀ (algebraMap 𝓞 (ZMod p) o) =
-      Ideal.Quotient.mk (Ideal.span {(p : g)}) (algebraMap 𝓞 g o) := fun o =>
-    (algebraMap 𝓞 (ZMod p)).liftOfRightInverse_comp_apply _ _ ⟨_, hle⟩ o
-  let κ : ZMod p →ₐ[𝓞] g ⧸ Ideal.span {(p : g)} := { κ₀ with commutes' := fun o => (hκ₀ o).trans rfl }
-  refine ⟨Algebra.TensorProduct.lift κ (Ideal.Quotient.mkₐ 𝓞 (Ideal.span {(p : g)})) fun _ _ => Commute.all _ _,
-    fun r => ?_⟩
-  rw [Algebra.TensorProduct.lift_tmul, map_one, one_mul]
-  rfl
-
 variable {p}
 variable {Et : Type u} [CommRing Et] [Algebra 𝓞 Et] {Ge : Type*} [CommRing Ge] [Algebra (ZMod p) Ge]
 
@@ -394,28 +359,6 @@ theorem eq_of_map_id_eq [IsAdicComplete (Ideal.span {(p : g)}) g]
     SpecialFibre.reduction_apply]
   have := DFunLike.congr_fun h ((1 : ZMod p) ⊗ₜ[𝓞] t)
   rwa [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, AlgHom.id_apply] at this
-
-include hker in
-
-theorem exists_comp_θe_eq_map [IsAdicComplete (Ideal.span {(p : g)}) g]
-    (hbij : Bijective fun f : Et →ₐ[𝓞] g => (Ideal.Quotient.mkₐ 𝓞 (Ideal.span {(p : g)})).comp f)
-    (θe : ZMod p ⊗[𝓞] Et →ₐ[ZMod p] Ge) (e : Ge →ₐ[ZMod p] ZMod p ⊗[𝓞] g) :
-    ∃ y : Et →ₐ[𝓞] g, e.comp θe = Algebra.TensorProduct.map (AlgHom.id (ZMod p) (ZMod p)) y := by
-  have hk : Surjective (algebraMap 𝓞 (ZMod p)) := ZMod.ringHom_surjective _
-  have hred_surj := SpecialFibre.reduction_surjective (ℛ := g) hk (k := ZMod p)
-  have hred_ker := SpecialFibre.ker_reduction_eq_span (ℛ := g) hk hker
-  obtain ⟨Ψ, hΨ⟩ := exists_algHom_tmul_eq_mk p hker (g := g)
-  let ψ : Et →ₐ[𝓞] ZMod p ⊗[𝓞] g :=
-    ((e.comp θe).restrictScalars 𝓞).comp (Algebra.TensorProduct.includeRight : Et →ₐ[𝓞] ZMod p ⊗[𝓞] Et)
-  have hψ : ∀ t, ψ t = e (θe ((1 : ZMod p) ⊗ₜ[𝓞] t)) := fun t => rfl
-  obtain ⟨y, hy⟩ := hbij.2 (Ψ.comp ψ)
-  refine ⟨y, comp_eq_map_of_apply_one_tmul θe e y fun t => ?_⟩
-  have hyt : Ideal.Quotient.mk (Ideal.span {(p : g)}) (y t) = Ψ (ψ t) := DFunLike.congr_fun hy t
-  obtain ⟨r, hr⟩ := hred_surj (ψ t)
-  rw [SpecialFibre.reduction_apply] at hr
-  rw [← hr, hΨ, Ideal.Quotient.eq, ← hred_ker, RingHom.mem_ker, map_sub, sub_eq_zero,
-    SpecialFibre.reduction_apply, SpecialFibre.reduction_apply] at hyt
-  rw [← hψ, ← hr, hyt]
 
 end Residue
 
@@ -542,8 +485,6 @@ theorem Cont.add {g : Type u} [CommRing g] [Algebra 𝓞 g] {z z' : Elt p H₁ g
   have h1 : z.2 ((p : 𝓞) ^ (v + v') • m) = 0 := by rw [pow_add, mul_smul]; exact hv _
   have h2 : z'.2 ((p : 𝓞) ^ (v + v') • m) = 0 := by rw [pow_add, mul_comm, mul_smul]; exact hv' _
   rw [Prod.snd_add, AddMonoidHom.add_apply, h1, h2, add_zero]
-
-theorem Cont.zero {g : Type u} [CommRing g] [Algebra 𝓞 g] : Cont p (0 : Elt p H₁ g) := ⟨0, fun _ => rfl⟩
 
 variable (p)
 
@@ -987,17 +928,9 @@ theorem convMul_unitGe (g : Type u) [CommRing g] [Algebra 𝓞 g] (v : ℕ)
     (X : WithConv (𝒮.Ge v →ₐ[ZMod p] TensorProduct 𝓞 (ZMod p) g)) : X * WithConv.toConv (unitGe p 𝒮 g v) = X := by
   rw [unitGe_eq_one, WithConv.toConv_ofConv]; exact mul_one X
 
-theorem unitGe_convMul (g : Type u) [CommRing g] [Algebra 𝓞 g] (v : ℕ)
-    (X : WithConv (𝒮.Ge v →ₐ[ZMod p] TensorProduct 𝓞 (ZMod p) g)) : WithConv.toConv (unitGe p 𝒮 g v) * X = X := by
-  rw [unitGe_eq_one, WithConv.toConv_ofConv]; exact one_mul X
-
 theorem unitEt_convMul (g : Type u) [CommRing g] [Algebra 𝓞 g] (v : ℕ) (Y : WithConv (𝒮.Et v →ₐ[𝓞] g)) :
     WithConv.toConv (unitEt p 𝒮 g v) * Y = Y := by
   rw [unitEt_eq_one, WithConv.toConv_ofConv]; exact one_mul Y
-
-theorem convMul_unitEt (g : Type u) [CommRing g] [Algebra 𝓞 g] (v : ℕ) (Y : WithConv (𝒮.Et v →ₐ[𝓞] g)) :
-    Y * WithConv.toConv (unitEt p 𝒮 g v) = Y := by
-  rw [unitEt_eq_one, WithConv.toConv_ofConv]; exact mul_one Y
 
 theorem eval_convMul_eq_add {B T : Type*} [CommRing B] [Bialgebra (ZMod p) B] [CommRing T] [Algebra (ZMod p) T]
     (f f' : B →ₐ[ZMod p] T) :

@@ -421,8 +421,6 @@ theorem fS_indep {B : Type} [CommRing B] [Algebra R B] (NB : Module.Grassmannian
 noncomputable def 𝒰 : D.Gr.OpenCover :=
   D.Gr.openCoverOfIsOpenCover (fun l : Fin (mm k n + 1) => D.V (τ g l)) (.mk (iSup_V_τ D g hg))
 
-theorem 𝒰_f (l : Fin (mm k n + 1)) : (𝒰 D g hg).f l = (D.V (τ g l)).ι := rfl
-
 theorem fV_compat (l₁ l₂ : Fin (mm k n + 1)) :
     pullback.fst ((𝒰 D g hg).f l₁) ((𝒰 D g hg).f l₂) ≫ fV D g l₁ =
       pullback.snd ((𝒰 D g hg).f l₁) ((𝒰 D g hg).f l₂) ≫ fV D g l₂ := by

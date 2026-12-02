@@ -35,10 +35,6 @@ lemma one_sub_eta_q_mem_slitPlane (n : ℕ) {z : ℂ} (hz : 0 < z.im) :
   rw [sub_eq_add_neg]
   exact mem_slitPlane_of_norm_lt_one (by rw [norm_neg]; exact norm_eta_q_lt_one n hz)
 
-lemma summable_log (z : ℍ) : Summable fun n : ℕ => log (1 - ModularForm.eta_q n z) := by
-  have h := Complex.summable_log_one_add_of_summable (Summable.of_norm (ModularForm.summable_eta_q z))
-  simpa [sub_eq_add_neg] using h
-
 lemma continuousOn_logEta {δ : ℝ} (hδ : 0 < δ) : ContinuousOn logEta {z : ℂ | δ < z.im} := by
   have hlin : Continuous fun z : ℂ => π * I * z / 12 := by fun_prop
   refine hlin.continuousOn.add ?_

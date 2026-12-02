@@ -30,66 +30,7 @@ p2m_open "AlgebraicCurve.NodeAnnulusEngine AlgebraicCurve"
 
 section PlaceHelpers
 
-theorem vsub_inv_mem {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf : f ∈ O)
-    (hu : IsUnit (⟨f, hf⟩ : O)) : f⁻¹ ∈ O :=
-  O.mem_of_valuation_le_one _ (by
-    rw [map_inv₀, show O.valuation f = 1 from (O.valuation_eq_one_iff ⟨f, hf⟩).mp hu, inv_one])
-
-theorem vsub_isUnit_of_inv_mem {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf : f ∈ O)
-    (hf0 : f ≠ 0) (hi : f⁻¹ ∈ O) : IsUnit (⟨f, hf⟩ : O) :=
-  isUnit_iff_exists_inv.mpr ⟨⟨f⁻¹, hi⟩, Subtype.ext (mul_inv_cancel₀ hf0)⟩
-
-theorem vsub_ne_zero_of_isUnit {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf : f ∈ O)
-    (hu : IsUnit (⟨f, hf⟩ : O)) : f ≠ 0 := by
-  rintro rfl
-  have h0 : (⟨0, hf⟩ : O) = 0 := Subtype.ext rfl
-  rw [h0] at hu
-  exact not_isUnit_zero hu
-
-theorem vsub_not_isUnit_algebraMap {L F : Type*} [Field L] [Field F] [Algebra L F] (A : ValuationSubring L)
-    (O : ValuationSubring F) (hO : ∀ c : L, algebraMap L F c ∈ O ↔ c ∈ A) (a : ↥A)
-    (ha : a ∈ maximalIdeal ↥A) : ¬ IsUnit (⟨algebraMap L F (a : L), (hO a).mpr a.2⟩ : O) := by
-  intro hu
-  have hi := vsub_inv_mem O _ hu
-  rw [← map_inv₀, hO] at hi
-  apply (IsLocalRing.mem_maximalIdeal _).mp ha
-  rcases eq_or_ne a 0 with rfl | ha0
-  · exfalso
-    have : (⟨algebraMap L F ((0 : ↥A) : L), (hO _).mpr (0 : ↥A).2⟩ : O) = 0 := Subtype.ext (by simp)
-    rw [this] at hu
-    exact not_isUnit_zero hu
-  have ha0' : (a : L) ≠ 0 := fun h => ha0 (Subtype.ext h)
-  exact isUnit_iff_exists_inv.mpr ⟨⟨(a : L)⁻¹, hi⟩, Subtype.ext (mul_inv_cancel₀ ha0')⟩
-
-theorem isUnit_transfer {L : Type*} [Field L] (A : ValuationSubring L) {a b : L} (hab : a = b) (ha : a ∈ A)
-    (hu : IsUnit (⟨a, ha⟩ : ↥A)) : ∃ h : b ∈ A, IsUnit (⟨b, h⟩ : ↥A) := by
-  subst hab
-  exact ⟨ha, hu⟩
-
-theorem vsub_zpow_mem_of_isUnit {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf : f ∈ O)
-    (hu : IsUnit (⟨f, hf⟩ : O)) (n : ℤ) : f ^ n ∈ O := by
-  rcases n with m | m
-  · rw [Int.ofNat_eq_natCast, zpow_natCast]
-    exact pow_mem hf m
-  · rw [zpow_negSucc]
-    refine vsub_inv_mem _ (pow_mem hf _) ?_
-    have : (⟨f ^ (m + 1), pow_mem hf (m + 1)⟩ : O) = ⟨f, hf⟩ ^ (m + 1) := Subtype.ext (by simp)
-    rw [this]
-    exact hu.pow _
-
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-
-theorem ord_nonneg_of_mem {f : F} (hf : f ∈ v.toValuationSubring) : 0 ≤ v.ord f := by
-  rcases eq_or_ne f 0 with rfl | hf0
-  · simp
-  have hle : v.adicValuation f ≤ 1 := by
-    rw [show f = ((⟨f, hf⟩ : v.toValuationSubring) : F) from rfl, v.adicValuation_coe]
-    exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _
-  have hne : v.adicValuation f ≠ 0 := v.adicValuation_ne_zero hf0
-  have h1 := (WithZero.log_le_log hne one_ne_zero).mpr hle
-  rw [WithZero.log_one] at h1
-  simp only [Place.ord]
-  omega
 
 theorem isUnit_iff_ord_eq_zero {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0) :
     IsUnit (⟨f, hf⟩ : v.toValuationSubring) ↔ v.ord f = 0 := by
@@ -102,12 +43,6 @@ theorem isUnit_iff_ord_eq_zero {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : 
     have hne := v.adicValuation_ne_zero hf0
     have hlog : WithZero.log (v.adicValuation f) = 0 := by omega
     rw [← WithZero.exp_log hne, hlog, WithZero.exp_zero]
-
-theorem one_le_ord_of_not_isUnit {f : F} (hf : f ∈ v.toValuationSubring) (hf0 : f ≠ 0)
-    (hu : ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring)) : 1 ≤ v.ord f := by
-  have h0 := ord_nonneg_of_mem v hf
-  have h1 : v.ord f ≠ 0 := fun h => hu ((isUnit_iff_ord_eq_zero v hf hf0).mpr h)
-  omega
 
 theorem evalAt_eq_zero_iff_not_isUnit (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) :
     v.evalAt f = 0 ↔ ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
@@ -124,85 +59,12 @@ theorem evalAt_eq_zero_of_ord_ne_zero (hv : v.IsRational) {f : F} (hf : f ∈ v.
   · exact evalAt_zero' v
   exact (evalAt_eq_zero_iff_not_isUnit v hv hf).mpr fun hu => h ((isUnit_iff_ord_eq_zero v hf hf0).mp hu)
 
-theorem ord_eq_zero_of_evalAt_ne_zero (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (h : v.evalAt f ≠ 0) : v.ord f = 0 := by
-  by_contra h'
-  exact h (evalAt_eq_zero_of_ord_ne_zero v hv hf h')
-
-theorem isUnit_of_evalAt_ne_zero (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (h : v.evalAt f ≠ 0) : IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
-  by_contra h'
-  exact h ((evalAt_eq_zero_iff_not_isUnit v hv hf).mpr h')
-
 theorem evalAt_add_of_mem (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring)
     (hg : g ∈ v.toValuationSubring) : v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
   apply v.algebraMap_residueField_injective
   rw [map_add, v.algebraMap_evalAt hv (add_mem hf hg), v.algebraMap_evalAt hv hf,
     v.algebraMap_evalAt hv hg, ← map_add]
   rfl
-
-theorem evalAt_neg_of_mem (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) :
-    v.evalAt (-f) = -v.evalAt f := by
-  apply v.algebraMap_residueField_injective
-  rw [map_neg, v.algebraMap_evalAt hv (neg_mem hf), v.algebraMap_evalAt hv hf, ← map_neg]
-  rfl
-
-theorem evalAt_sub_of_mem (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring)
-    (hg : g ∈ v.toValuationSubring) : v.evalAt (f - g) = v.evalAt f - v.evalAt g := by
-  rw [sub_eq_add_neg, evalAt_add_of_mem v hv hf (neg_mem hg), evalAt_neg_of_mem v hv hg, ← sub_eq_add_neg]
-
-theorem evalAt_pow_of_mem (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) (n : ℕ) :
-    v.evalAt (f ^ n) = v.evalAt f ^ n := by
-  induction n with
-  | zero => simp [Place.evalAt_one]
-  | succ n ih => rw [pow_succ, v.evalAt_mul_of_mem hv (pow_mem hf n) hf, ih, pow_succ]
-
-theorem evalAt_inv_of_isUnit (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) : v.evalAt f⁻¹ = (v.evalAt f)⁻¹ := by
-  have hf0 := vsub_ne_zero_of_isUnit _ hf hu
-  have hi := vsub_inv_mem v.toValuationSubring hf hu
-  symm
-  apply inv_eq_of_mul_eq_one_right
-  rw [← v.evalAt_mul_of_mem hv hf hi, mul_inv_cancel₀ hf0, Place.evalAt_one]
-
-theorem isUnit_pow_mk {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) (n : ℕ) :
-    IsUnit (⟨f ^ n, pow_mem hf n⟩ : v.toValuationSubring) := by
-  have : (⟨f ^ n, pow_mem hf n⟩ : v.toValuationSubring) = ⟨f, hf⟩ ^ n := Subtype.ext (by simp)
-  rw [this]
-  exact hu.pow n
-
-theorem zpow_mem_of_isUnit {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) (n : ℤ) : f ^ n ∈ v.toValuationSubring := by
-  rcases n with m | m
-  · rw [Int.ofNat_eq_natCast, zpow_natCast]
-    exact pow_mem hf m
-  · rw [zpow_negSucc]
-    exact vsub_inv_mem _ _ (isUnit_pow_mk v hf hu (m + 1))
-
-theorem evalAt_zpow_of_isUnit (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring)
-    (hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring)) (n : ℤ) :
-    v.evalAt (f ^ n) = v.evalAt f ^ n := by
-  rcases n with m | m
-  · rw [Int.ofNat_eq_natCast, zpow_natCast, zpow_natCast, evalAt_pow_of_mem v hv hf]
-  · rw [zpow_negSucc, zpow_negSucc, ← evalAt_pow_of_mem v hv hf,
-      evalAt_inv_of_isUnit v hv (pow_mem hf _) (isUnit_pow_mk v hf hu (m + 1))]
-
-theorem ord_algebraMap (c : K) : v.ord (algebraMap K F c) = 0 := by
-  rcases eq_or_ne c 0 with rfl | hc
-  · simp
-  have hc' : algebraMap K F c ≠ 0 := (map_ne_zero _).mpr hc
-  apply (isUnit_iff_ord_eq_zero v (v.algebraMap_mem' c) hc').mp
-  refine vsub_isUnit_of_inv_mem _ _ hc' ?_
-  rw [← map_inv₀]
-  exact v.algebraMap_mem' c⁻¹
-
-theorem isUnit_algebraMap_mk {c : K} (hc : c ≠ 0) :
-    IsUnit (⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring) :=
-  (isUnit_iff_ord_eq_zero v _ ((map_ne_zero _).mpr hc)).mpr (ord_algebraMap v c)
-
-theorem ord_smul_const {c : K} (hc : c ≠ 0) {f : F} (hf : f ≠ 0) : v.ord (c • f) = v.ord f := by
-  rw [Algebra.smul_def, v.ord_mul ((map_ne_zero _).mpr hc) hf, ord_algebraMap v, zero_add]
 
 end PlaceHelpers
 
@@ -262,8 +124,6 @@ noncomputable def χ {P : Place L F} (hP : P ∈ S) : ↥𝒩₀ →+* L where
   map_add' a b := by
     rw [Subring.coe_add]
     exact evalAt_add_of_mem P (H.hrat P hP) (memP H hP a) (memP H hP b)
-
-theorem χ_apply {P : Place L F} (hP : P ∈ S) (g : ↥𝒩₀) : χ H hP g = P.evalAt (g : F) := rfl
 
 noncomputable def 𝔭of {P : Place L F} (hP : P ∈ S) : Ideal ↥𝒩₀ := RingHom.ker (χ H hP)
 

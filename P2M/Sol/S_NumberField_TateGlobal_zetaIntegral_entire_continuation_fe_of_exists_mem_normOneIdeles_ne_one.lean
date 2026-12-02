@@ -5266,131 +5266,6 @@ theorem preimage_expUnit_lt_one :
   rw [← Real.exp_zero]
   exact Real.exp_lt_exp
 
-theorem unitary_char_eq_exp (η : ℝ≥0ˣ →* ℂˣ)
-    (hc : Continuous fun t : ℝ≥0ˣ => ((η t : ℂˣ) : ℂ))
-    (hu : ∀ t : ℝ≥0ˣ, ‖((η t : ℂˣ) : ℂ)‖ = 1) :
-    ∃ θ : ℝ, ∀ t : ℝ≥0ˣ,
-      ((η t : ℂˣ) : ℂ) = Complex.exp ((θ : ℂ) * Complex.I * Real.log ((t : ℝ≥0) : ℝ)) := by
-  classical
-  set L : ℝ → ℂ := fun x => ((η (expUnit x) : ℂˣ) : ℂ) with hLdef
-  have L_add : ∀ x y : ℝ, L (x + y) = L x * L y := fun x y => by
-    simp only [hLdef, expUnit_add, map_mul, Units.val_mul]
-  have L_zero : L 0 = 1 := by simp only [hLdef, expUnit_zero, map_one, Units.val_one]
-  have L_cont : Continuous L := hc.comp continuous_expUnit
-  obtain ⟨δ₀, hδ₀pos, hδ₀⟩ :
-      ∃ δ₀ > (0:ℝ), ∀ y : ℝ, dist y 0 < δ₀ → dist (L y) (L 0) < 1 / 2 :=
-    Metric.continuous_iff.mp L_cont 0 (1 / 2) (by norm_num)
-  set δ : ℝ := δ₀ / 2 with hδdef
-  have hδpos : 0 < δ := by positivity
-  have hLnear : ∀ y ∈ Set.Icc (0 : ℝ) δ, ‖L y - 1‖ ≤ 1 / 2 := by
-    intro y hy
-    have hyd : dist y 0 < δ₀ := by
-      rw [Real.dist_eq, sub_zero, abs_of_nonneg hy.1]
-      have h2 : y ≤ δ₀ / 2 := by rw [← hδdef]; exact hy.2
-      linarith
-    have h3 := hδ₀ y hyd
-    rw [dist_eq_norm, L_zero] at h3
-    exact h3.le
-  have L_int : ∀ a b : ℝ, IntervalIntegrable L MeasureTheory.volume a b := fun a b =>
-    L_cont.intervalIntegrable a b
-  set c : ℂ := ∫ y in (0:ℝ)..δ, L y with hcdef
-  have hc_ne : c ≠ 0 := by
-    intro h0
-    have hsub : (∫ y in (0:ℝ)..δ, (L y - 1)) = c - δ := by
-      rw [intervalIntegral.integral_sub (L_int 0 δ) intervalIntegrable_const,
-        intervalIntegral.integral_const]
-      simp [hcdef]
-    have hbound : ‖∫ y in (0:ℝ)..δ, (L y - 1)‖ ≤ 1 / 2 * |δ - 0| := by
-      apply intervalIntegral.norm_integral_le_of_norm_le_const
-      intro y hy
-      rw [Set.uIoc_of_le hδpos.le] at hy
-      exact hLnear y (Set.Ioc_subset_Icc_self hy)
-    rw [hsub, h0, zero_sub, norm_neg, sub_zero, abs_of_pos hδpos] at hbound
-    have hδnorm : ‖(δ : ℂ)‖ = δ := by
-      rw [Complex.norm_real, Real.norm_eq_abs, abs_of_pos hδpos]
-    rw [hδnorm] at hbound
-    linarith
-  have Akey : ∀ x : ℝ, L x * c = ∫ y in x..(x + δ), L y := by
-    intro x
-    have h2 : (∫ t in (0:ℝ)..δ, L (x + t)) = ∫ t in (0:ℝ)..δ, L x * L t :=
-      intervalIntegral.integral_congr fun t _ => L_add x t
-    rw [intervalIntegral.integral_const_mul, ← hcdef] at h2
-    rw [← h2]
-    rw [intervalIntegral.integral_comp_add_left]
-    norm_num
-  set P : ℝ → ℂ := fun u => ∫ y in (0:ℝ)..u, L y with hPdef
-  have hP : ∀ u : ℝ, HasDerivAt P (L u) u := by
-    intro u
-    exact intervalIntegral.integral_hasDerivAt_right (L_int 0 u)
-      (L_cont.stronglyMeasurableAtFilter _ _) L_cont.continuousAt
-  have hLP : ∀ x : ℝ, L x = c⁻¹ * (P (x + δ) - P x) := by
-    intro x
-    have hPP : P (x + δ) - P x = ∫ y in x..(x + δ), L y := by
-      rw [hPdef]
-      exact intervalIntegral.integral_interval_sub_left (L_int 0 (x + δ)) (L_int 0 x)
-    rw [hPP, ← Akey x]
-    field_simp
-  set lam : ℂ := c⁻¹ * (L δ - 1) with hlamdef
-  have hLderiv : ∀ x : ℝ, HasDerivAt L (L x * lam) x := by
-    intro x
-    have hshift : HasDerivAt (fun u : ℝ => P (u + δ)) (L (x + δ)) x := by
-      exact (hP (x + δ)).comp_add_const
-    have hrhs : HasDerivAt (fun u => c⁻¹ * (P (u + δ) - P u)) (c⁻¹ * (L (x + δ) - L x)) x :=
-      (hshift.sub (hP x)).const_mul (c⁻¹)
-    have hval : c⁻¹ * (L (x + δ) - L x) = L x * lam := by
-      rw [L_add x δ, hlamdef]
-      ring
-    have h6 : HasDerivAt (fun u => c⁻¹ * (P (u + δ) - P u)) (L x * lam) x := by
-      rw [← hval]
-      exact hrhs
-    exact h6.congr_of_eventuallyEq (Filter.Eventually.of_forall hLP)
-  have hLexp : ∀ x : ℝ, L x = Complex.exp (lam * x) := by
-    have hg : ∀ x : ℝ, HasDerivAt (fun u : ℝ => L u * Complex.exp (-(lam * u))) 0 x := by
-      intro x
-      have hid : HasDerivAt (fun u : ℝ => ((u : ℝ) : ℂ)) 1 x := by
-        exact (hasDerivAt_id x).ofReal_comp
-      have hinner : HasDerivAt (fun u : ℝ => -(lam * (u : ℂ))) (-lam) x := by
-        have h7 := (hid.const_mul lam).fun_neg
-        simpa using h7
-      have he : HasDerivAt (fun u : ℝ => Complex.exp (-(lam * u)))
-          (Complex.exp (-(lam * x)) * -lam) x :=
-        (Complex.hasDerivAt_exp (-(lam * x))).comp x hinner
-      have hprod := (hLderiv x).mul he
-      refine hprod.congr_deriv (Eq.symm ?_)
-      ring
-    have hconst : ∀ x : ℝ, L x * Complex.exp (-(lam * x)) = 1 := by
-      have hdiff : Differentiable ℝ fun u : ℝ => L u * Complex.exp (-(lam * u)) := fun x =>
-        (hg x).differentiableAt
-      have hzero : ∀ x : ℝ, deriv (fun u : ℝ => L u * Complex.exp (-(lam * u))) x = 0 :=
-        fun x => (hg x).deriv
-      have hcst := is_const_of_deriv_eq_zero hdiff hzero
-      intro x
-      have h4 := hcst x 0
-      rw [h4]
-      simp [L_zero]
-    intro x
-    have h1 := hconst x
-    rw [Complex.exp_neg] at h1
-    have h5 : Complex.exp (lam * x) ≠ 0 := Complex.exp_ne_zero _
-    field_simp at h1
-    exact h1
-  have hre : lam.re = 0 := by
-    have h1 : ‖L 1‖ = 1 := hu (expUnit 1)
-    rw [hLexp 1] at h1
-    rw [Complex.norm_exp] at h1
-    have h3 := congrArg Real.log h1
-    rw [Real.log_exp, Real.log_one] at h3
-    simpa using h3
-  refine ⟨lam.im, fun t => ?_⟩
-  have hlamI : lam = (lam.im : ℂ) * Complex.I := by
-    apply Complex.ext
-    · simp [hre]
-    · simp
-  have ht : ((η t : ℂˣ) : ℂ) = L (Real.log ((t : ℝ≥0) : ℝ)) := by
-    simp only [hLdef, expUnit_log]
-  rw [ht, hLexp]
-  conv_lhs => rw [hlamI]
-
 noncomputable def tauLog : Measure ℝ≥0ˣ := Measure.map expUnit MeasureTheory.volume
 
 theorem tauLog_apply {s : Set ℝ≥0ˣ} (hs : MeasurableSet s) :
@@ -5600,10 +5475,6 @@ theorem differentiable_integral_mul_exp {α : Type*} [MeasurableSpace α] {μ : 
       ring)
   exact (hkey.2).differentiableAt
 
-theorem meromorphicOn_univ_of_differentiable {f : ℂ → ℂ} (hf : Differentiable ℂ f) :
-    MeromorphicOn f Set.univ :=
-  ((hf.differentiableOn).analyticOnNhd isOpen_univ).meromorphicOn
-
 end Entire
 p2m_reactivate "P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField.TateGlobal P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT.LocalZetaUnramified P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField.AdelicCountability P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT.NNRealUnitsBorel P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField.AdelicFourier P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT.WeilDomain P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aD2Glue"
 
@@ -5763,12 +5634,6 @@ p2m_reactivate "P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_f
 section Reindex
 
 variable (F : Type) [Field F] [NumberField F]
-
-noncomputable def principalMulEquiv :
-    Fˣ ≃* ↥(M4aHerbrand.principalIdeles (𝓞 F) F) :=
-  MonoidHom.ofInjective
-    (Units.map_injective (f := (algebraMap F (AdeleRing (𝓞 F) F) : F →* AdeleRing (𝓞 F) F))
-      (algebraMap F (AdeleRing (𝓞 F) F)).injective)
 
 end Reindex
 p2m_reactivate "P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField.TateGlobal P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT.LocalZetaUnramified P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField.AdelicCountability P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT.NNRealUnitsBorel P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.NumberField.AdelicFourier P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aLocalCFT.WeilDomain P2MW.S_NumberField_TateGlobal_zetaIntegral_entire_continuation_fe_of_exists_mem_normOneIdeles_ne_one.M4aD2Glue"

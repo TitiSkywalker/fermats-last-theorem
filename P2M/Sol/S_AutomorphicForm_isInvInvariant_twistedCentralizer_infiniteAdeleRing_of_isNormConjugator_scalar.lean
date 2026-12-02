@@ -120,9 +120,6 @@ variable (K : Type) [Field K] [NumberField K]
 
 noncomputable def XiK : InfiniteAdeleRing K ≃+* ((v : InfinitePlace K) → v.Completion) := RingEquiv.refl _
 
-theorem XiK_apply (a : InfiniteAdeleRing K) (v : InfinitePlace K) : XiK K a v = a v := rfl
-
-theorem continuous_XiK : Continuous (XiK K) := continuous_id
 theorem continuous_XiK_symm : Continuous (XiK K).symm := continuous_id
 
 noncomputable def thetaK :
@@ -229,11 +226,6 @@ theorem t2Space_gl (R : Type) [CommRing R] [TopologicalSpace R] [T2Space R] : T2
 attribute [local instance] secondCountableTopology_completion locallyCompactSpace_gl
   secondCountableTopology_gl t2Space_gl
 
-theorem isMulRightInvariant_haar_completion :
-    (Measure.haar : Measure (GL (Fin 2) v.Completion)).IsMulRightInvariant := by
-  exact (Matrix.GeneralLinearGroup.isMulRightInvariant_and_isInvInvariant_of_isHaarMeasure_fin_two
-    (Measure.haar : Measure (GL (Fin 2) v.Completion))).1
-
 end Instances
 p2m_reactivate "P2MW.S_AutomorphicForm_isInvInvariant_twistedCentralizer_infiniteAdeleRing_of_isNormConjugator_scalar.AutomorphicForm P2MW.S_AutomorphicForm_isInvInvariant_twistedCentralizer_infiniteAdeleRing_of_isNormConjugator_scalar.AutomorphicForm.CentAsmLocal"
 
@@ -256,40 +248,6 @@ noncomputable def thetaKC :
 
 @[scoped simp] theorem thetaKC_symm_apply (g : (v : InfinitePlace K) → GL (Fin 2) v.Completion) :
     (thetaKC K).symm g = (thetaK K).symm g := rfl
-
-omit [NumberField K] in
-theorem disc_map {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (g : GL (Fin 2) R) :
-    Matrix.trace ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) ^ 2 -
-      4 * Matrix.det ((Matrix.GeneralLinearGroup.map f g : GL (Fin 2) S) : Matrix (Fin 2) (Fin 2) S) =
-    f (Matrix.trace (g : Matrix (Fin 2) (Fin 2) R) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) R)) := by
-  simp [Matrix.trace_fin_two, Matrix.det_fin_two, map_sub, map_mul, map_pow, map_add, map_ofNat]
-
-omit [NumberField K] in
-theorem isRegularSemisimple_map_iff_of_injective_isUnit {R S : Type} [CommRing R] [CommRing S] (f : R →+* S)
-    (hf : ∀ x : R, IsUnit (f x) → IsUnit x) (g : GL (Fin 2) R) :
-    IsRegularSemisimple (Matrix.GeneralLinearGroup.map f g) ↔ IsRegularSemisimple g := by
-  unfold IsRegularSemisimple
-  rw [disc_map]
-  exact ⟨hf _, fun h => h.map f⟩
-
-omit [NumberField K] in
-theorem map_scalar' {R S : Type} [CommRing R] [CommRing S] (f : R →+* S) (c : Rˣ) :
-    Matrix.GeneralLinearGroup.map f (Matrix.GeneralLinearGroup.scalar (Fin 2) c) =
-      Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (f : R →* S) c) := by
-  ext i j
-  simp [Matrix.GeneralLinearGroup.scalar, Matrix.GeneralLinearGroup.map_apply, Matrix.diagonal_apply]
-  split_ifs <;> simp
-
-theorem isUnit_infiniteAdeleRing_iff (x : InfiniteAdeleRing K) : IsUnit x ↔ ∀ v : InfinitePlace K, IsUnit (x v) :=
-  Pi.isUnit_iff
-
-theorem isRegularSemisimple_iff_forall_thetaK (g : GL (Fin 2) (InfiniteAdeleRing K)) :
-    IsRegularSemisimple g ↔ ∀ v, IsRegularSemisimple (thetaK K g v) := by
-  unfold IsRegularSemisimple
-  rw [isUnit_infiniteAdeleRing_iff]
-  refine forall_congr' fun v => ?_
-  rw [thetaK_apply, disc_map]
-  rfl
 
 noncomputable def unitAt (c : (InfiniteAdeleRing K)ˣ) (v : InfinitePlace K) : (v.Completion)ˣ :=
   Units.map (Pi.evalMonoidHom (fun v : InfinitePlace K => v.Completion) v) c
@@ -347,22 +305,6 @@ theorem theta_normString (δ : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) (v : I
   have := map_normString σ (thetaAt K L Θ v) (fun g => hΘσ g v) δ
   simpa only [thetaAt_apply] using this
 
-include hΘapp in
-omit [NumberField L] in
-
-theorem isRegularSemisimple_iff_forall_theta (g : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) :
-    IsRegularSemisimple g ↔ ∀ v, IsRegularSemisimple (Θ g v) := by
-  have key : ∀ v, IsRegularSemisimple (Θ g v) ↔
-      IsUnit (Ξ (Matrix.trace (g : Matrix (Fin 2) (Fin 2) _) ^ 2 - 4 * Matrix.det (g : Matrix (Fin 2) (Fin 2) _)) v) := by
-    intro v
-    unfold IsRegularSemisimple
-    rw [hΘapp, disc_map]
-    rfl
-  simp_rw [key]
-  rw [← Pi.isUnit_iff]
-  unfold IsRegularSemisimple
-  exact (MulEquiv.isUnit_map Ξ.toMulEquiv).symm
-
 include hΘσ hΘι in
 omit [NumberField L] in
 
@@ -403,51 +345,11 @@ noncomputable abbrev piTwist : ((v : InfinitePlace K) → GL (Fin 2) (L ⊗[K] v
   MonoidHom.pi fun i : InfinitePlace K =>
     (sigmaGL K L i.Completion σ).comp (Pi.evalMonoidHom (fun i : InfinitePlace K => GL (Fin 2) (L ⊗[K] i.Completion)) i)
 
-noncomputable abbrev piEmb : ((v : InfinitePlace K) → GL (Fin 2) v.Completion) →*
-    ((v : InfinitePlace K) → GL (Fin 2) (L ⊗[K] v.Completion)) :=
-  MonoidHom.pi fun i : InfinitePlace K =>
-    (toTensorGL K L i.Completion).comp (Pi.evalMonoidHom (fun i : InfinitePlace K => GL (Fin 2) i.Completion) i)
-
 include hΘσ in
 theorem theta_twist (g : GL (Fin 2) (L ⊗[K] InfiniteAdeleRing K)) :
     Θ (sigmaGL K L (InfiniteAdeleRing K) σ g) = piTwist K L σ (Θ g) := by
   funext v
   exact hΘσ g v
-
-include hΘσ in
-theorem theta_symm_twist (g : (v : InfinitePlace K) → GL (Fin 2) (L ⊗[K] v.Completion)) :
-    Θ.symm (piTwist K L σ g) = sigmaGL K L (InfiniteAdeleRing K) σ (Θ.symm g) := by
-  apply Θ.injective
-  rw [Θ.apply_symm_apply, theta_twist K L σ Θ hΘσ, Θ.apply_symm_apply]
-
-include hΘι in
-theorem theta_emb (g : GL (Fin 2) (InfiniteAdeleRing K)) :
-    Θ (toTensorGL K L (InfiniteAdeleRing K) g) = piEmb K L (thetaKC K g) := by
-  funext v
-  exact hΘι g v
-
-include hΘι in
-theorem theta_symm_emb (g : (v : InfinitePlace K) → GL (Fin 2) v.Completion) :
-    Θ.symm (piEmb K L g) = toTensorGL K L (InfiniteAdeleRing K) ((thetaKC K).symm g) := by
-  apply Θ.injective
-  rw [Θ.apply_symm_apply, theta_emb K L Θ hΘι, ContinuousMulEquiv.apply_symm_apply]
-
-variable {K L} in
-theorem continuous_toTensorGL (A : Type) [CommRing A] [Algebra K A] [TopologicalSpace A] [IsTopologicalRing A] :
-    Continuous (toTensorGL K L A) := by
-  haveI := AutomorphicForm.isTopologicalRing_tensor K L A
-  have h : Continuous (algebraMap A (L ⊗[K] A)) := by
-    have heq : (algebraMap A (L ⊗[K] A) : A → L ⊗[K] A) = fun a => a • (1 : L ⊗[K] A) :=
-      funext fun a => Algebra.algebraMap_eq_smul_one a
-    rw [heq]
-    exact continuous_id.fun_smul continuous_const
-  have h' : Continuous (Algebra.TensorProduct.includeRight : A →ₐ[K] L ⊗[K] A) := by
-    convert h using 1
-    all_goals first | rfl | skip
-  exact Continuous.units_map _ (continuous_id.matrix_map h')
-
-theorem continuous_piEmb : Continuous (piEmb K L) :=
-  continuous_pi fun v => (continuous_toTensorGL v.Completion).comp (continuous_apply v)
 
 end HReg
 p2m_reactivate "P2MW.S_AutomorphicForm_isInvInvariant_twistedCentralizer_infiniteAdeleRing_of_isNormConjugator_scalar.AutomorphicForm P2MW.S_AutomorphicForm_isInvInvariant_twistedCentralizer_infiniteAdeleRing_of_isNormConjugator_scalar.AutomorphicForm.CentAsmLocal"

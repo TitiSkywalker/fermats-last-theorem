@@ -16,35 +16,6 @@ variable (α β : R)
 @[simp] theorem deuringCurve_a₄ : (deuringCurve α β).a₄ = 0 := rfl
 @[simp] theorem deuringCurve_a₆ : (deuringCurve α β).a₆ = 0 := rfl
 
-theorem deuringCurve_b₂ : (deuringCurve α β).b₂ = α ^ 2 := by
-  simp [deuringCurve, WeierstrassCurve.b₂]
-
-theorem deuringCurve_b₄ : (deuringCurve α β).b₄ = α * β := by
-  simp [deuringCurve, WeierstrassCurve.b₄]
-
-theorem deuringCurve_b₆ : (deuringCurve α β).b₆ = β ^ 2 := by
-  simp [deuringCurve, WeierstrassCurve.b₆]
-
-theorem deuringCurve_b₈ : (deuringCurve α β).b₈ = 0 := by
-  simp [deuringCurve, WeierstrassCurve.b₈]
-
-theorem deuringCurve_c₄ : (deuringCurve α β).c₄ = α * (α ^ 3 - 24 * β) := by
-  simp only [WeierstrassCurve.c₄, deuringCurve_b₂, deuringCurve_b₄]; ring
-
-theorem deuringCurve_Δ : (deuringCurve α β).Δ = β ^ 3 * (α ^ 3 - 27 * β) := by
-  simp only [WeierstrassCurve.Δ, deuringCurve_b₂, deuringCurve_b₄, deuringCurve_b₆, deuringCurve_b₈]
-  ring
-
-theorem deuringCurve_map {S : Type*} [CommRing S] (f : R →+* S) :
-    (deuringCurve α β).map f = deuringCurve (f α) (f β) := by
-  simp [deuringCurve, WeierstrassCurve.map]
-
-theorem deuringCurve_Δ_of_levelThree_rel {τ ν : R} (h : 3 * ν + τ ^ 2 + 3 * τ + 3 = 0) :
-    (deuringCurve τ ν).Δ = ν ^ 3 * (τ + 3) ^ 3 := by
-  rw [deuringCurve_Δ]
-  have : τ ^ 3 - 27 * ν = (τ + 3) ^ 3 := by linear_combination (-9 : R) * h
-  rw [this]
-
 end deuringCurve
 
 variable (W : WeierstrassCurve R)
@@ -117,29 +88,6 @@ theorem deuringA₃_eq_evalEval_polynomialY (x y : R) :
 theorem deuringA₃_eq_sub_negY (x y : R) : W.deuringA₃ x y = y - W.toAffine.negY x y := by
   rw [deuringA₃_def, Affine.negY]; change 2 * y + W.a₁ * x + W.a₃ = y - (-y - W.a₁ * x - W.a₃); ring
 
-theorem tangentSlopeNum_eq_neg_evalEval_polynomialX (x y : R) :
-    W.tangentSlopeNum x y = -W.toAffine.polynomialX.evalEval x y := by
-  rw [Affine.evalEval_polynomialX, tangentSlopeNum_def]; change _ = -(W.a₁ * y - _); ring
-
-theorem eval_Ψ₃ (x : R) :
-    W.Ψ₃.eval x = 3 * x ^ 4 + W.b₂ * x ^ 3 + 3 * W.b₄ * x ^ 2 + 3 * W.b₆ * x + W.b₈ := by
-  simp only [Ψ₃, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C,
-    Polynomial.eval_X, Polynomial.eval_ofNat]
-
-theorem flexForm_add_eval_Ψ₃ (x y : R) :
-    W.flexForm x y + W.Ψ₃.eval x = -(W.b₂ + 12 * x) * W.toAffine.polynomial.evalEval x y := by
-  rw [eval_Ψ₃, Affine.evalEval_polynomial, flexForm_def, tangentSlopeNum_def, deuringA₃_def]
-  simp only [WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆, WeierstrassCurve.b₈]
-  change _ = -(W.a₁ ^ 2 + 4 * W.a₂ + 12 * x) *
-    (y ^ 2 + W.a₁ * x * y + W.a₃ * y - (x ^ 3 + W.a₂ * x ^ 2 + W.a₄ * x + W.a₆))
-  ring
-
-theorem flexForm_eq_neg_eval_Ψ₃ {x y : R} (h : W.toAffine.Equation x y) :
-    W.flexForm x y = -W.Ψ₃.eval x := by
-  have := flexForm_add_eval_Ψ₃ (W := W) x y
-  rw [show W.toAffine.polynomial.evalEval x y = 0 from h, mul_zero] at this
-  linear_combination this
-
 section map
 
 variable {S : Type*} [CommRing S] (f : R →+* S)
@@ -156,9 +104,6 @@ theorem deuringA₃_map (x y : R) : (W.map f).deuringA₃ (f x) (f y) = f (W.deu
 theorem tangentSlopeNum_map (x y : R) :
     (W.map f).tangentSlopeNum (f x) (f y) = f (W.tangentSlopeNum x y) := by
   simp [tangentSlopeNum_def, map_ofNat]
-
-theorem flexForm_map (x y : R) : (W.map f).flexForm (f x) (f y) = f (W.flexForm x y) := by
-  simp [flexForm_def, tangentSlopeNum_map, deuringA₃_map, map_ofNat]
 
 theorem tangentSlope_map_of_isUnit {x y : R} (h : IsUnit (W.deuringA₃ x y)) :
     (W.map f).tangentSlope (f x) (f y) = f (W.tangentSlope x y) := by
@@ -237,20 +182,6 @@ theorem tangentSlope_eq_slope [DecidableEq F] {x y : F} (h : W.deuringA₃ x y �
     intro hy; apply h; rw [deuringA₃_eq_sub_negY, ← hy, sub_self]
   rw [Affine.slope_of_Y_ne rfl hy, ← deuringA₃_eq_sub_negY, tangentSlope_eq_div]; rfl
 
-theorem deuringA₁_eq_div (x y : F) :
-    W.deuringA₁ x y = (W.a₁ * W.deuringA₃ x y + 2 * W.tangentSlopeNum x y) / W.deuringA₃ x y ∨
-      W.deuringA₃ x y = 0 := by
-  by_cases h : W.deuringA₃ x y = 0
-  · exact Or.inr h
-  · left; rw [deuringA₁_def, tangentSlope_eq_div]; field_simp
-
-theorem levelThreeModulus_eq_div (x₁ y₁ x₂ : F) : W.levelThreeModulus x₁ y₁ x₂ =
-    (W.a₁ * W.deuringA₃ x₁ y₁ + 2 * W.tangentSlopeNum x₁ y₁) * (x₂ - x₁) / W.deuringA₃ x₁ y₁ ^ 2 := by
-  rw [levelThreeModulus_def, deuringA₁_def, tangentSlope_eq_div, Ring.inverse_eq_inv]
-  by_cases h : W.deuringA₃ x₁ y₁ = 0
-  · rw [h]; simp
-  · field_simp
-
 theorem levelThreeAbscissa_eq_div (x₁ y₁ x₂ : F) :
     W.levelThreeAbscissa x₁ y₁ x₂ = (x₂ - x₁) ^ 3 / W.deuringA₃ x₁ y₁ ^ 2 := by
   rw [levelThreeAbscissa_def, Ring.inverse_eq_inv, div_eq_mul_inv, inv_pow]
@@ -262,27 +193,6 @@ theorem levelThreeOrdinate_eq_div (x₁ y₁ x₂ y₂ : F) : W.levelThreeOrdina
 section map
 
 variable {K : Type*} [Field K] (φ : F →+* K)
-
-theorem tangentSlope_map (x y : F) : (W.map φ).tangentSlope (φ x) (φ y) = φ (W.tangentSlope x y) := by
-  rw [tangentSlope_eq_div, tangentSlope_eq_div, tangentSlopeNum_map, deuringA₃_map, map_div₀]
-
-theorem deuringA₁_map (x y : F) : (W.map φ).deuringA₁ (φ x) (φ y) = φ (W.deuringA₁ x y) := by
-  rw [deuringA₁_def, deuringA₁_def, tangentSlope_map]; simp [map_ofNat]
-
-theorem levelThreeModulus_map (x₁ y₁ x₂ : F) :
-    (W.map φ).levelThreeModulus (φ x₁) (φ y₁) (φ x₂) = φ (W.levelThreeModulus x₁ y₁ x₂) := by
-  rw [levelThreeModulus_eq_div, levelThreeModulus_eq_div, tangentSlopeNum_map, deuringA₃_map]
-  simp [map_ofNat, map_div₀]
-
-theorem levelThreeAbscissa_map (x₁ y₁ x₂ : F) :
-    (W.map φ).levelThreeAbscissa (φ x₁) (φ y₁) (φ x₂) = φ (W.levelThreeAbscissa x₁ y₁ x₂) := by
-  rw [levelThreeAbscissa_eq_div, levelThreeAbscissa_eq_div, deuringA₃_map]
-  simp [map_div₀]
-
-theorem levelThreeOrdinate_map (x₁ y₁ x₂ y₂ : F) :
-    (W.map φ).levelThreeOrdinate (φ x₁) (φ y₁) (φ x₂) (φ y₂) = φ (W.levelThreeOrdinate x₁ y₁ x₂ y₂) := by
-  rw [levelThreeOrdinate_eq_div, levelThreeOrdinate_eq_div, deuringA₃_map, tangentSlope_map]
-  simp [map_div₀]
 
 end map
 
@@ -362,18 +272,6 @@ theorem levelThreeModulus_variableChange (C : VariableChange F) (x₁ y₁ x₂ 
     field_simp
     ring
 
-theorem levelThreeAbscissa_variableChange (C : VariableChange F) (x₁ y₁ x₂ : F) :
-    W.levelThreeAbscissa ((C.u : F) ^ 2 * x₁ + C.r) ((C.u : F) ^ 3 * y₁ + (C.u : F) ^ 2 * C.s * x₁ + C.t)
-        ((C.u : F) ^ 2 * x₂ + C.r)
-      = (C • W).levelThreeAbscissa x₁ y₁ x₂ := by
-  have hu : (C.u : F) ≠ 0 := C.u.ne_zero
-  by_cases h : (C • W).deuringA₃ x₁ y₁ = 0
-  · rw [levelThreeAbscissa_def, levelThreeAbscissa_def, deuringA₃_variableChange, h]; simp
-  · rw [levelThreeAbscissa_def, levelThreeAbscissa_def, deuringA₃_variableChange, Ring.inverse_eq_inv,
-      Ring.inverse_eq_inv]
-    field_simp
-    ring
-
 theorem levelThreeOrdinate_variableChange (C : VariableChange F) (x₁ y₁ x₂ y₂ : F) :
     W.levelThreeOrdinate ((C.u : F) ^ 2 * x₁ + C.r) ((C.u : F) ^ 3 * y₁ + (C.u : F) ^ 2 * C.s * x₁ + C.t)
         ((C.u : F) ^ 2 * x₂ + C.r) ((C.u : F) ^ 3 * y₂ + (C.u : F) ^ 2 * C.s * x₂ + C.t)
@@ -385,30 +283,6 @@ theorem levelThreeOrdinate_variableChange (C : VariableChange F) (x₁ y₁ x₂
       tangentSlope_variableChange C h, Ring.inverse_eq_inv, Ring.inverse_eq_inv]
     field_simp
     ring
-
-theorem deuringA₃_deuringCurve_zero (τ ν : F) : (deuringCurve τ ν).deuringA₃ 0 0 = ν := by
-  simp [deuringA₃_def]
-
-theorem tangentSlope_deuringCurve_zero (τ ν : F) : (deuringCurve τ ν).tangentSlope 0 0 = 0 := by
-  simp [tangentSlope_eq_div, tangentSlopeNum_def]
-
-theorem levelThreeModulus_deuringCurve {τ ν : F} (hν : ν ≠ 0) :
-    (deuringCurve τ ν).levelThreeModulus 0 0 ν = τ := by
-  rw [levelThreeModulus_def, deuringA₁_def, tangentSlope_deuringCurve_zero, deuringA₃_deuringCurve_zero,
-    Ring.inverse_eq_inv]
-  simp only [deuringCurve_a₁, mul_zero, add_zero, sub_zero]
-  field_simp
-
-theorem levelThreeAbscissa_deuringCurve {τ ν : F} (hν : ν ≠ 0) :
-    (deuringCurve τ ν).levelThreeAbscissa 0 0 ν = ν := by
-  rw [levelThreeAbscissa_eq_div, deuringA₃_deuringCurve_zero, sub_zero]
-  field_simp
-
-theorem levelThreeOrdinate_deuringCurve {τ ν : F} (hν : ν ≠ 0) (η : F) :
-    (deuringCurve τ ν).levelThreeOrdinate 0 0 ν η = η := by
-  rw [levelThreeOrdinate_eq_div, deuringA₃_deuringCurve_zero, tangentSlope_deuringCurve_zero]
-  field_simp
-  ring
 
 theorem flexForm_deuringCurve (τ ν η : F) :
     (deuringCurve τ ν).flexForm ν η =

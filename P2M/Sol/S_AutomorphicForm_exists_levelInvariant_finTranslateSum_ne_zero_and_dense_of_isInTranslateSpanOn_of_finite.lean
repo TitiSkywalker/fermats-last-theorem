@@ -57,8 +57,6 @@ variable {F}
 theorem rt_rt (a b : 𝔾) (f : 𝔾 → ℂ) : rt F a (rt F b f) = rt F (a * b) f := by
   funext y; simp [mul_assoc]
 
-theorem rt_one (f : 𝔾 → ℂ) : rt F 1 f = f := by funext y; simp
-
 theorem continuous_finEmbed : Continuous (AdelicDock.finEmbed (𝓞 F) F) := by
   rw [Units.continuous_iff]
   constructor
@@ -209,21 +207,6 @@ theorem levelAvg_eq_sum (f : 𝔾 → ℂ) [Fintype (U ⧸ stabU U f)] :
     levelAvg U f = (Nat.card (U ⧸ stabU U f) : ℂ)⁻¹ •
       ∑ q : U ⧸ stabU U f, rt F ((q.out : U) : 𝔾) f :=
   avg_eq_sum _ f
-
-theorem levelAvg_of_invariant {f : 𝔾 → ℂ} (hf : ∀ y, ∀ k ∈ U, f (y * k) = f y) :
-    levelAvg U f = f := by
-  have htop : (⊤ : Subgroup U) ≤ stabU U f := fun k _ => (mem_stabU_iff f k).mpr fun y => hf y k k.2
-  haveI : Subsingleton (U ⧸ (⊤ : Subgroup U)) := QuotientGroup.subsingleton_quotient_top
-  letI : Fintype (U ⧸ (⊤ : Subgroup U)) := Fintype.ofFinite _
-  rw [levelAvg_eq_avg htop]
-  funext y
-  rw [avg_apply_of_finite]
-  have h1 : (Finset.univ : Finset (U ⧸ (⊤ : Subgroup U))) = {QuotientGroup.mk 1} := by
-    apply Finset.eq_singleton_iff_unique_mem.mpr
-    exact ⟨Finset.mem_univ _, fun q _ => Subsingleton.elim _ _⟩
-  rw [h1, Finset.sum_singleton, Nat.card_eq_fintype_card, ← Finset.card_univ, h1,
-    Finset.card_singleton, Nat.cast_one, inv_one, one_mul]
-  exact hf y _ (Subtype.coe_prop _)
 
 theorem levelAvg_invariant {f : 𝔾 → ℂ} [Fintype (U ⧸ stabU U f)] (y : 𝔾) (k : 𝔾) (hk : k ∈ U) :
     levelAvg U f (y * k) = levelAvg U f y := by
@@ -451,10 +434,6 @@ def 𝓛 : Submodule ℂ (𝔾 → ℂ) where
     rintro a f ⟨hf1, hf2, hf3⟩
     exact ⟨continuous_const.mul hf1, C.isLsXi_smul a hf2, hf3.const_smul a⟩
 
-theorem continuous_of_mem {f : 𝔾 → ℂ} (hf : f ∈ C.𝓛) : Continuous f := hf.1
-
-theorem isLsXi_of_mem {f : 𝔾 → ℂ} (hf : f ∈ C.𝓛) : IsLsXiFunction (𝓞 F) F ⊤ C.ξ f := hf.2.1
-
 theorem memLp_of_mem {f : 𝔾 → ℂ} (hf : f ∈ C.𝓛) :
     MemLp f 2 ((adelicGLHaar (Fin 2) (𝓞 F) F).restrict C.D) := hf.2.2
 
@@ -621,8 +600,6 @@ def 𝓢 : Submodule ℂ (𝔾 → ℂ) where
   smul_mem' := by
     rintro a f ⟨hf1, hf2⟩
     exact ⟨C.𝓛.smul_mem a hf1, isKfSmooth_smul a hf2⟩
-
-theorem 𝓢_le_𝓛 : C.𝓢 ≤ C.𝓛 := fun _ hf => hf.1
 
 theorem rt_mem_𝓢 (x : 𝔾) {f : 𝔾 → ℂ} (hf : f ∈ C.𝓢) : rt F x f ∈ C.𝓢 :=
   ⟨C.rt_mem hf.1 x, isKfSmooth_rt x hf.2⟩

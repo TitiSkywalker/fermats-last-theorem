@@ -123,10 +123,6 @@ noncomputable def coord (w : v.Extension (𝓞 L)) : L ⊗[K] v.adicCompletion K
 theorem coord_apply (w : v.Extension (𝓞 L)) (y : L ⊗[K] v.adicCompletion K) :
     coord K L v w y = HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v y w := rfl
 
-theorem semiLocalUnitComponent_val (w : v.Extension (𝓞 L)) (u : (L ⊗[K] v.adicCompletion K)ˣ) :
-    ((TwistedUnipotentTerm.semiLocalUnitComponent K L v w u : (w.1.adicCompletion L)ˣ) : w.1.adicCompletion L) =
-      coord K L v w (u : L ⊗[K] v.adicCompletion K) := rfl
-
 theorem valued_eq_one_of_mem_of_inv_mem (w : v.Extension (𝓞 L)) (a : (w.1.adicCompletion L)ˣ)
     (h1 : (a : w.1.adicCompletion L) ∈ w.1.adicCompletionIntegers L)
     (h2 : ((a⁻¹ : (w.1.adicCompletion L)ˣ) : w.1.adicCompletion L) ∈ w.1.adicCompletionIntegers L) :
@@ -137,14 +133,6 @@ theorem valued_eq_one_of_mem_of_inv_mem (w : v.Extension (𝓞 L)) (a : (w.1.adi
     rw [Valuation.ne_zero_iff]; exact a.ne_zero
   rw [Units.val_inv_eq_inv_val, map_inv₀, inv_le_one₀ (zero_lt_iff.mpr hne)] at h2
   exact h2
-
-theorem mem_integralUnits_of_mem (a : (L ⊗[K] v.adicCompletion K)ˣ)
-    (h1 : (a : L ⊗[K] v.adicCompletion K) ∈ AutomorphicForm.semiLocalIntegers K L v)
-    (h2 : ((a⁻¹ : (L ⊗[K] v.adicCompletion K)ˣ) : L ⊗[K] v.adicCompletion K) ∈ AutomorphicForm.semiLocalIntegers K L v) :
-    a ∈ AutomorphicForm.TransversalMeasure.integralUnits K L v := by
-  rw [AutomorphicForm.TransversalMeasure.integralUnits, Submonoid.mem_units_iff]
-  obtain ⟨x, hx⟩ := h1; obtain ⟨y, hy⟩ := h2
-  exact ⟨⟨x, hx⟩, ⟨y, hy⟩⟩
 
 theorem semiLocalComponent_sigmaAdelicAct_mem [IsGalois K L] (D : M4aHerbrand.IdeleGaloisDescent (𝓞 L) K L)
     (σ : L ≃ₐ[K] L) {k : AutomorphicForm.AdelicGL2 (𝓞 L) L} (hk : k ∈ AutomorphicForm.adelicMaximalCompact L) :

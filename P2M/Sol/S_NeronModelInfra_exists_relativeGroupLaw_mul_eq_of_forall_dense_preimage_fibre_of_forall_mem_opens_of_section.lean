@@ -71,18 +71,6 @@ abbrev PhiM : pullback y y ⟶ pullback y y :=
 abbrev PsiM : pullback y y ⟶ pullback y y :=
   pullback.lift (f := y) (g := y) M.1 (pullback.snd y y) (M.2.trans pullback.condition)
 
-theorem pair_PhiM {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (b c : SchemeHomOver t y) :
-    pair y b c ≫ PhiM y M = pair y b (mulPt y M b c) := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, pullback.lift_fst, pair_fst, pair_fst]
-  · rw [Category.assoc, pullback.lift_snd, pair_snd, mulPt_coe]
-
-theorem pair_PsiM {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (b c : SchemeHomOver t y) :
-    pair y b c ≫ PsiM y M = pair y (mulPt y M b c) c := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, pullback.lift_fst, pair_fst, mulPt_coe]
-  · rw [Category.assoc, pullback.lift_snd, pair_snd, pair_snd]
-
 section DivisionLeft
 
 variable [IsIso (PhiM y M)]
@@ -111,11 +99,6 @@ theorem mulPt_divL {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (b c : S
     · rw [Category.assoc, inv_PhiM_fst, pair_fst]
     · rfl
   rw [mulPt_coe, ← hq, Category.assoc, inv_PhiM_M, pair_snd]
-
-theorem divL_mulPt {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (b c : SchemeHomOver t y) :
-    divL y M b (mulPt y M b c) = c := by
-  apply Subtype.ext
-  rw [divL_coe, ← pair_PhiM, Category.assoc (pair y b c), IsIso.hom_inv_id, Category.comp_id, pair_snd]
 
 end DivisionLeft
 
@@ -147,11 +130,6 @@ theorem mulPt_divR {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (c b : S
     · rfl
     · rw [Category.assoc, inv_PsiM_snd, pair_snd]
   rw [mulPt_coe, ← hq, Category.assoc, inv_PsiM_M, pair_fst]
-
-theorem divR_mulPt {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (c b : SchemeHomOver t y) :
-    divR y M (mulPt y M c b) b = c := by
-  apply Subtype.ext
-  rw [divR_coe, ← pair_PsiM, Category.assoc (pair y c b), IsIso.hom_inv_id, Category.comp_id, pair_fst]
 
 end DivisionRight
 

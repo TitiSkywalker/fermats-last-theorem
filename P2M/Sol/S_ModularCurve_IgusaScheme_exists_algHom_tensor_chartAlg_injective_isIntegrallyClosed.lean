@@ -196,10 +196,6 @@ def gS : letI : Algebra ℤℓ TT := ((algebraMap ↥A TT).comp (algebraMap ℤ�
   rw [coeffMap_single, coe_algebraMap_T, hρ]
   rfl
 
-theorem gS_apply (b : S) :
-    letI : Algebra ℤℓ TT := ((algebraMap ↥A TT).comp (algebraMap ℤℓ ↥A)).toAlgebra
-    ((gS N ℓ A hρ hcT S b : TT) : LaurentSeries Qb) = coeffEmb Qb ((b : FN) : LaurentSeries ℚ) := rfl
-
 theorem core :
     ∃ ψ : ↥A ⊗[ℤℓ] S →ₐ[↥A] TT,
       (∀ (a : ↥A) (b : S), (ψ (a ⊗ₜ b) : LaurentSeries Qb) =
@@ -311,81 +307,12 @@ def inclK : letI : Algebra ℤℓ ↥(A.comap (algebraMap K Qb)) := (ρK ℓ A h
         rfl) }
 
 omit hcT in
-theorem coe_inclK (x : ↥(A.comap (algebraMap K Qb))) :
-    letI : Algebra ℤℓ ↥(A.comap (algebraMap K Qb)) := (ρK ℓ A hρ K).toAlgebra
-    ((inclK ℓ A hρ K x : ↥A) : Qb) = algebraMap K Qb (x : K) := rfl
-
-omit hcT in
 theorem inclK_injective :
     letI : Algebra ℤℓ ↥(A.comap (algebraMap K Qb)) := (ρK ℓ A hρ K).toAlgebra
     Function.Injective (inclK ℓ A hρ K) := by
   intro x y h
   have h' := congrArg (fun z : ↥A => (z : Qb)) h
   exact Subtype.ext ((algebraMap K Qb).injective h')
-
-theorem slice [FiniteDimensional ℚ K] (hA : A.LiesOverPrime ℓ)
-    (hNBI : ∀ (R' : Type) [CommRing R'] [IsDomain R'] [IsDiscreteValuationRing R']
-      [Algebra ℤℓ R'] [CharP (IsLocalRing.ResidueField R') ℓ]
-      (K' : Type) [Field K'] [Algebra R' K'] [IsFractionRing R' K']
-      [Algebra ℤℓ K'] [IsScalarTower ℤℓ R' K']
-      [IsDomain (K' ⊗[ℤℓ] S)] [IsIntegrallyClosed (K' ⊗[ℤℓ] S)],
-      IsDomain (R' ⊗[ℤℓ] S) ∧ IsIntegrallyClosed (R' ⊗[ℤℓ] S))
-    (hGFN : ∀ (K' : Type) [Field K'] [CharZero K'] [Algebra ℤℓ K'] [FiniteDimensional ℚ K'],
-      IsDomain (K' ⊗[ℤℓ] S) ∧ IsIntegrallyClosed (K' ⊗[ℤℓ] S)) :
-    ∃ Im : Subalgebra ℤℓ (↥A ⊗[ℤℓ] S), IsIntegrallyClosed ↥Im ∧
-      ∀ (x : K) (hx : algebraMap K Qb x ∈ A) (b : S),
-        (⟨algebraMap K Qb x, hx⟩ : ↥A) ⊗ₜ b ∈ Im := by
-  classical
-  letI : Algebra ℤℓ ↥(A.comap (algebraMap K Qb)) := (ρK ℓ A hρ K).toAlgebra
-  haveI : Module.Flat ℤℓ S := flat_S N ℓ S
-
-  haveI hDVR : IsDiscreteValuationRing ↥(A.comap (algebraMap K Qb)) :=
-    ValuationSubring.isDiscreteValuationRing_comap_of_liesOverPrime K A (Fact.out : ℓ.Prime) hA
-  haveI : IsScalarTower ℤℓ ↥(A.comap (algebraMap K Qb)) K :=
-    IsScalarTower.of_algebraMap_eq (fun r => rfl)
-  haveI : CharP (IsLocalRing.ResidueField ↥(A.comap (algebraMap K Qb))) ℓ := by
-    rw [CharP.charP_iff_prime_eq_zero (Fact.out : ℓ.Prime)]
-    have h1 : ((ℓ : ℕ) : IsLocalRing.ResidueField ↥(A.comap (algebraMap K Qb))) =
-        IsLocalRing.residue ↥(A.comap (algebraMap K Qb)) (ℓ : ↥(A.comap (algebraMap K Qb))) := by
-      rw [map_natCast]
-    rw [h1, IsLocalRing.residue_eq_zero_iff, IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-    intro hu
-    have hu' : IsUnit ((ℓ : ℕ) : ↥A) := by
-      have := hu.map (inclK ℓ A hρ K)
-      rwa [map_natCast] at this
-    have hmem : ((ℓ : ℕ) : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
-      rw [ValuationSubring.valuation_lt_one_iff]
-      have e : (((ℓ : ℕ) : ↥A) : Qb) = ((ℓ : ℕ) : Qb) := rfl
-      rw [e]
-      exact (ValuationSubring.mem_nonunits_iff A).mp hA
-    exact ((IsLocalRing.mem_maximalIdeal _).mp hmem) hu'
-  haveI : CharZero ↥K := charZero_of_injective_algebraMap (algebraMap ℚ ↥K).injective
-  obtain ⟨hKdom, hKic⟩ := hGFN ↥K
-  haveI := hKdom
-  haveI := hKic
-  obtain ⟨hRdom, hRic⟩ := hNBI ↥(A.comap (algebraMap K Qb)) ↥K
-  haveI := hRdom
-  haveI := hRic
-
-  let φ : ↥(A.comap (algebraMap K Qb)) ⊗[ℤℓ] S →ₐ[ℤℓ] ↥A ⊗[ℤℓ] S :=
-    Algebra.TensorProduct.map (inclK ℓ A hρ K) (AlgHom.id ℤℓ S)
-  have hφ' : ∀ t, φ t = ((inclK ℓ A hρ K).toLinearMap.rTensor S) t := by
-    intro t
-    induction t using TensorProduct.induction_on with
-    | zero => simp
-    | tmul a b => rw [Algebra.TensorProduct.map_tmul, LinearMap.rTensor_tmul]; rfl
-    | add x y hx hy => rw [map_add, map_add, hx, hy]
-  have hφ : Function.Injective φ := by
-    intro x y h
-    rw [hφ', hφ'] at h
-    exact Module.Flat.rTensor_preserves_injective_linearMap _ (inclK_injective ℓ A hρ K) h
-  refine ⟨φ.range, ?_, ?_⟩
-  · exact IsIntegrallyClosed.of_equiv (AlgEquiv.ofInjective φ hφ).toRingEquiv
-  · intro x hx b
-    refine ⟨(⟨x, (ValuationSubring.mem_comap).mpr hx⟩ : ↥(A.comap (algebraMap K Qb))) ⊗ₜ b, ?_⟩
-    change φ ((⟨x, (ValuationSubring.mem_comap).mpr hx⟩ : ↥(A.comap (algebraMap K Qb))) ⊗ₜ b) = _
-    rw [Algebra.TensorProduct.map_tmul]
-    rfl
 
 end Slice
 

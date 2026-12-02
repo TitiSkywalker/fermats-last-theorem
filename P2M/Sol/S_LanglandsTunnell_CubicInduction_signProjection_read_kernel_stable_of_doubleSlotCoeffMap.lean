@@ -46,19 +46,6 @@ theorem val_lift (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
   rw [dif_pos (isUnit_archRealMat3 e h)]
   exact IsUnit.unit_spec _
 
-def unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) : GL (Fin 3) (InfiniteAdeleRing ℚ) :=
-  Matrix.GeneralLinearGroup.map ofRealHom (e.nonsingInvUnit (isUnit_iff_ne_zero.mpr h))
-
-theorem val_unitInf (e : Matrix (Fin 3) (Fin 3) ℝ) (h : e.det ≠ 0) :
-    ((unitInf e h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) = realM e :=
-  rfl
-
-theorem lift_eq_archInclN (e : Fin 3 → Fin 3 → ℝ) (h : (Matrix.of e).det ≠ 0) :
-    WhittakerBlock.archRealLift3 e = archInclN (Fin 3) ℚ (unitInf (Matrix.of e) h) := by
-  refine Units.ext ?_
-  rw [val_lift e h]
-  rfl
-
 theorem lift_mul (e f : Matrix (Fin 3) (Fin 3) ℝ) (he : e.det ≠ 0) (hf : f.det ≠ 0) :
     WhittakerBlock.archRealLift3 (e * f) = WhittakerBlock.archRealLift3 e * WhittakerBlock.archRealLift3 f := by
   have hef : (Matrix.of (e * f)).det ≠ 0 := by
@@ -67,20 +54,6 @@ theorem lift_mul (e f : Matrix (Fin 3) (Fin 3) ℝ) (he : e.det ≠ 0) (hf : f.d
   refine Units.ext ?_
   rw [Units.val_mul, val_lift _ hef, val_lift _ he, val_lift _ hf, archRealMat3_eq, archRealMat3_eq,
     archRealMat3_eq, ← archMatrixInclN_mul, ← realM_mul]
-
-theorem componentAt3_lift (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.det ≠ 0) (q : HeightOneSpectrum (𝓞 ℚ)) :
-    componentAt3 (𝓞 ℚ) ℚ q (WhittakerBlock.archRealLift3 f) = 1 := by
-  rw [lift_eq_archInclN f h]
-  exact componentAtN_archInclN (Fin 3) ℚ q _
-
-theorem archComponent3_lift_mem_orth3 (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.det ≠ 0) (horth : f.transpose * f = 1) :
-    archComponent3 (𝓞 ℚ) ℚ (WhittakerBlock.archRealLift3 f) ∈ orth3 := by
-  rw [lift_eq_archInclN f h]
-  change archComponentN (Fin 3) (𝓞 ℚ) ℚ (archInclN (Fin 3) ℚ (unitInf (Matrix.of f) h)) ∈ orth3
-  rw [archComponentN_archInclN]
-  change (realM f).transpose * realM f = 1
-  rw [realM, ← Matrix.transpose_map, ← Matrix.map_mul, horth,
-    Matrix.map_one ofRealHom (map_zero _) (map_one _)]
 
 theorem lift_mul_comm_of_archComponent3_eq_one (f : Matrix (Fin 3) (Fin 3) ℝ) (h : f.det ≠ 0)
     (k₁ : AdelicGL 3 (𝓞 ℚ) ℚ) (hk₁ : archComponent3 (𝓞 ℚ) ℚ k₁ = 1) :
@@ -173,13 +146,6 @@ theorem colOrth_realMat {k : AdelicGL 3 (𝓞 ℚ) ℚ} (hk2 : archComponent3 (�
 
 def flowArr (c d : Fin 3) (s : ℝ) : Fin 3 → Fin 3 → ℝ :=
   fun a b => (if a = b then (1 : ℝ) else 0) + if a = c ∧ b = d then s else 0
-
-theorem f01 : ((0 : Fin 3) = 1) = False := eq_false (by decide)
-theorem f02 : ((0 : Fin 3) = 2) = False := eq_false (by decide)
-theorem f10 : ((1 : Fin 3) = 0) = False := eq_false (by decide)
-theorem f12 : ((1 : Fin 3) = 2) = False := eq_false (by decide)
-theorem f20 : ((2 : Fin 3) = 0) = False := eq_false (by decide)
-theorem f21 : ((2 : Fin 3) = 1) = False := eq_false (by decide)
 
 theorem det_flowArr (c d : Fin 3) (s : ℝ) :
     (Matrix.of (flowArr c d s)).det = if c = d then 1 + s else 1 := by

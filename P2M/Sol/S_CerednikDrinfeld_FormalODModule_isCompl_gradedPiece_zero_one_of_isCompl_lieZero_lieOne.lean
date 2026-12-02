@@ -64,9 +64,6 @@ theorem T_mul (c c' : 𝔽 p) (f : CartierModule p X.F) : T X (c * c') f = T X c
 theorem T_zero (f : CartierModule p X.F) : T X 0 f = 0 := by
   rw [T_apply, WittVector.teichmuller_zero, ← actRingHom_apply, map_zero, map_zero]; rfl
 
-theorem T_one (f : CartierModule p X.F) : T X 1 f = f := by
-  rw [T_apply, map_one, ← actRingHom_apply, map_one, map_one]; rfl
-
 theorem T_homothety (c : 𝔽 p) (b : B) (f : CartierModule p X.F) :
     T X c (homothety b f) = homothety b (T X c f) :=
   endAct_homothety _ b f

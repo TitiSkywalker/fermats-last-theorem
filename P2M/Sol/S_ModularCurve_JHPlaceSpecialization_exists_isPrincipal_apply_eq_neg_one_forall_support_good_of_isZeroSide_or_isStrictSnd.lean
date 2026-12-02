@@ -86,19 +86,6 @@ theorem ord_sub_eq_of_ord_lt {K F : Type*} [Field K] [Field F] [Algebra K F]
   have := WithZero.exp_injective hval
   omega
 
-theorem ord_sub_nonneg {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (v : Place K F) {x y : F} (hx : x ≠ 0) (hy : y ≠ 0) (hne : x ≠ y)
-    (h0x : 0 ≤ v.ord x) (h0y : 0 ≤ v.ord y) : 0 ≤ v.ord (x - y) := by
-  have hsub : x - y ≠ 0 := sub_ne_zero.mpr hne
-  have hle : v.adicValuation (x - y) ≤ 1 := by
-    refine le_trans (Valuation.map_sub _ _ _) (max_le ?_ ?_) <;>
-      [rw [v.adicValuation_eq_exp_neg_ord hx, ← WithZero.exp_zero];
-       rw [v.adicValuation_eq_exp_neg_ord hy, ← WithZero.exp_zero]] <;>
-      exact WithZero.exp_le_exp.mpr (by omega)
-  rw [v.adicValuation_eq_exp_neg_ord hsub, ← WithZero.exp_zero] at hle
-  have := WithZero.exp_le_exp.mp hle
-  omega
-
 open Classical in
 theorem mapDomain_filtered_pin {σ τ : Type*}
     (r : σ → τ) (D : σ →₀ ℤ) (sf : σ → Prop) (t : τ) (V₀ V' : σ)

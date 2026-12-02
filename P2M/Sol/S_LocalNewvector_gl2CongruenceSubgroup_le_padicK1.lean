@@ -96,10 +96,6 @@ theorem gl2CongruenceSubgroup_le_padicK1_impl (n : ℕ) :
       _ = ‖((g : Matrix (Fin 2) (Fin 2) ℚ_[p]) - 1) 1 1‖ := by rw [h11]
       _ ≤ (p : ℝ) ^ (-(n : ℤ)) := hg.1 1 1
 
-theorem gl2CongruenceSubgroup_le_padicK0_impl (n : ℕ) :
-    gl2CongruenceSubgroup p n ≤ padicK0 p n :=
-  (gl2CongruenceSubgroup_le_padicK1_impl p n).trans (congruenceK1_le_congruenceK0 _ _)
-
 end LocalNewvector
 
 theorem solution (p : ℕ) [Fact p.Prime] (n : ℕ) :

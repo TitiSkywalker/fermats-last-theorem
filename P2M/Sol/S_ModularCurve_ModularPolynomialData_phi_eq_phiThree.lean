@@ -31,7 +31,6 @@ noncomputable def ζ : K3 := IsCyclotomicExtension.zeta 3 ℚ K3
 theorem hζ : IsPrimitiveRoot ζ 3 := IsCyclotomicExtension.zeta_spec 3 ℚ K3
 theorem ζ_ne_zero : ζ ≠ 0 := hζ.ne_zero (by norm_num)
 noncomputable def ζu : K3ˣ := Units.mk0 ζ ζ_ne_zero
-theorem ζu_val : (ζu : K3) = ζ := rfl
 theorem hζu : IsPrimitiveRoot (ζu : K3) 3 := hζ
 
 variable {R : Type*} [CommRing R]
@@ -381,10 +380,6 @@ theorem coeff_three_mul (x : LaurentSeries K3) (m : ℤ) : ((3 : LaurentSeries K
   rw [show (3 : LaurentSeries K3) = ((3 : ℕ) : LaurentSeries K3) by norm_num, coeff_natCast_mul]; norm_num
 theorem coeff_six_mul (x : LaurentSeries K3) (m : ℤ) : ((6 : LaurentSeries K3) * x).coeff m = 6 * x.coeff m := by
   rw [show (6 : LaurentSeries K3) = ((6 : ℕ) : LaurentSeries K3) by norm_num, coeff_natCast_mul]; norm_num
-
-theorem coeff_ofNat_mul (n : ℕ) [n.AtLeastTwo] (x : LaurentSeries K3) (m : ℤ) :
-    ((OfNat.ofNat n : LaurentSeries K3) * x).coeff m = (OfNat.ofNat n : K3) * x.coeff m := by
-  rw [← map_ofNat (HahnSeries.C (Γ := ℤ) (R := K3)) n, coeff_C_mul']
 
 theorem coeff_eq_coeff_qExpand_three (f : LaurentSeries K3) (m : ℤ) : f.coeff m = (ModularCurve.qExpand K3 3 f).coeff (3 * m) := by
   have h := qExpand_coeff_mul (R := K3) 3 f m

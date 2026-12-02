@@ -271,22 +271,6 @@ section torus
 
 variable (S : Type) [Field S] (t : ℕ)
 
-theorem exists_torusPt_eq (u : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) (torusStr S t)) :
-    ∃ χ : torusCoord S t →ₐ[S] S, torusPt S t χ = u := by
-  let r : CommRingCat.of (torusCoord S t) ⟶ CommRingCat.of S := Spec.preimage u.1
-  have hr : Spec.map r = u.1 := Spec.map_preimage _
-  have hcomp : r.hom.comp (algebraMap S (torusCoord S t)) = RingHom.id S := by
-    have h2 : Spec.map (CommRingCat.ofHom (algebraMap S (torusCoord S t)) ≫ r) = Spec.map (𝟙 _) := by
-      rw [Spec.map_comp, hr, Spec.map_id]; exact u.2
-    have := Spec.map_injective h2
-    exact congrArg CommRingCat.Hom.hom this
-  refine ⟨{ r.hom with commutes' := fun c ↦ ?_ }, ?_⟩
-  · exact congrFun (congrArg DFunLike.coe hcomp) c
-  · apply Subtype.ext
-    change Spec.map _ = u.1
-    rw [← hr]
-    rfl
-
 theorem torusPt_injective : Function.Injective (torusPt S t) := by
   intro χ χ' h
   have h1 := congrArg Subtype.val h

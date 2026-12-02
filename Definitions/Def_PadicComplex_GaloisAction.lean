@@ -29,9 +29,6 @@ theorem smul_coe (σ : Gal p) (x : PadicAlgCl p) :
 theorem continuous_smul_left (σ : Gal p) : Continuous fun x : ℂ_[p] => σ • x :=
   continuous_const_smul σ
 
-theorem uniformContinuous_smul_left (σ : Gal p) : UniformContinuous fun x : ℂ_[p] => σ • x :=
-  uniformContinuous_const_smul σ
-
 instance mulSemiringAction : MulSemiringAction (Gal p) ℂ_[p] :=
   { (inferInstance : DistribMulAction (Gal p) ℂ_[p]) with
     smul_one := fun σ => by
@@ -55,10 +52,6 @@ theorem norm_smul_eq (σ : Gal p) (x : ℂ_[p]) : ‖σ • x‖ = ‖x‖ := by
 theorem nnnorm_smul_eq (σ : Gal p) (x : ℂ_[p]) : ‖σ • x‖₊ = ‖x‖₊ :=
   NNReal.eq (norm_smul_eq p σ x)
 
-theorem isometry_smul (σ : Gal p) : Isometry fun x : ℂ_[p] => σ • x :=
-  AddMonoidHomClass.isometry_of_norm (MulSemiringAction.toRingHom (Gal p) ℂ_[p] σ)
-    (norm_smul_eq p σ)
-
 instance smulCommClass_gal_padic : SMulCommClass (Gal p) ℚ_[p] ℂ_[p] :=
   inferInstance
 
@@ -75,11 +68,6 @@ abbrev galAlgHom (σ : Gal p) : ℂ_[p] →ₐ[ℚ_[p]] ℂ_[p] :=
 
 @[simp]
 theorem galAlgHom_apply (σ : Gal p) (x : ℂ_[p]) : galAlgHom p σ x = σ • x := rfl
-
-theorem smul_coe_padicEmbedding (σ : Gal p) (a : AlgebraicClosure ℚ) :
-    σ • ((padicEmbedding p a : PadicAlgCl p) : ℂ_[p]) =
-      ((padicEmbedding p (localGaloisToGlobal p σ a) : PadicAlgCl p) : ℂ_[p]) := by
-  rw [smul_coe, padicEmbedding_localGaloisToGlobal]
 
 end PadicComplex
 

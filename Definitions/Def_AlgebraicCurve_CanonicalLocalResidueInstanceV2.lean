@@ -305,20 +305,6 @@ instance instHasLocalResidue : HasLocalResidue K F where
 
 variable [HasCanonicalLocalResidueKStar K F]
 
-theorem gate_hasLocalResidue_uniformizer_inv (v : Place K F) :
-    v.localResidue v.uniformizer⁻¹ = 1 :=
-  v.gate_localResidue_uniformizer_inv
-
-theorem gate_uniformizer_inv_mem_simplePoleSubmodule (v : Place K F) :
-    v.uniformizer⁻¹ ∈ v.simplePoleSubmodule ∧ v.uniformizer⁻¹ ∉ v.toValuationSubring := by
-  refine ⟨?_, ?_⟩
-  · rw [Place.mem_simplePoleSubmodule, mul_inv_cancel₀ v.uniformizer_ne_zero]
-    exact one_mem _
-  · intro hmem
-    have h0 := v.ord_nonneg_of_mem hmem
-    rw [v.ord_inv, v.ord_uniformizer] at h0
-    omega
-
 end AlgebraicCurve
 
 end
@@ -406,11 +392,6 @@ def laurentTailCoeff (n : ℕ) : v.poleSubmodule n →ₗ[K] v.ResidueField :=
 theorem laurentTailCoeff_apply {n : ℕ} (f : v.poleSubmodule n) :
     v.laurentTailCoeff n f = IsLocalRing.residue _ ⟨v.uniformizer ^ n * f.1, f.2⟩ := rfl
 
-theorem coe_mul_uniformizer_pow_inv_mem_poleSubmodule {n : ℕ} (c : v.toValuationSubring) :
-    (c : F) * (v.uniformizer ^ n)⁻¹ ∈ v.poleSubmodule n := by
-  rw [mem_poleSubmodule, mul_left_comm, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero n), mul_one]
-  exact c.2
-
 theorem laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
     (hf : f ∈ v.poleSubmodule (n + 1)) {c : v.toValuationSubring}
     (hc : IsLocalRing.residue _ c = v.laurentTailCoeff (n + 1) ⟨f, hf⟩) :
@@ -441,10 +422,6 @@ theorem laurentTail_remainder_mem_poleSubmodule {n : ℕ} {f : F}
 theorem localResidueData_agree_on_simplePole (R₁ R₂ : v.LocalResidueData) {f : F}
     (hf : f ∈ v.simplePoleSubmodule) : R₁.res f = R₂.res f := by
   rw [R₁.res_simplePole f hf, R₂.res_simplePole f hf]
-
-theorem localResidueData_res_eq_simplePoleResidueAux (R : v.LocalResidueData) {f : F}
-    (hf : f ∈ v.simplePoleSubmodule) : R.res f = v.simplePoleResidueAux ⟨f, hf⟩ := by
-  rw [R.res_simplePole f hf, simplePoleResidueAux_apply]
 
 end Place
 
@@ -483,17 +460,6 @@ theorem exists_mem_poleSubmodule (f : F) : ∃ n, f ∈ v.poleSubmodule n := by
     have h := Int.self_le_toNat (-v.ord f)
     omega
 
-theorem laurentTailCoeff_coe_mul_uniformizer_pow_inv {n : ℕ} (c : v.toValuationSubring) :
-    v.laurentTailCoeff (n + 1)
-        ⟨(c : F) * (v.uniformizer ^ (n + 1))⁻¹,
-          v.coe_mul_uniformizer_pow_inv_mem_poleSubmodule c⟩
-      = IsLocalRing.residue _ c := by
-  rw [laurentTailCoeff_apply]
-  congr 1
-  exact Subtype.ext <| by
-    show v.uniformizer ^ (n + 1) * ((c : F) * (v.uniformizer ^ (n + 1))⁻¹) = (c : F)
-    rw [mul_left_comm, mul_inv_cancel₀ (v.uniformizer_pow_ne_zero (n + 1)), mul_one]
-
 end Place
 
 namespace Place
@@ -519,10 +485,6 @@ variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 namespace Place
 
 variable (v : Place K F)
-
-theorem uniformizer_mul_uniformizer_sq_inv :
-    (v.uniformizer : F) * (v.uniformizer ^ 2)⁻¹ = v.uniformizer⁻¹ := by
-  rw [sq, mul_inv, ← mul_assoc, mul_inv_cancel₀ v.uniformizer_ne_zero, one_mul]
 
 end Place
 
@@ -737,50 +699,7 @@ namespace CanonicalLocalResidueDataS
 
 variable {v} {σ : v.CoefficientFieldSection} (R : v.CanonicalLocalResidueDataS σ)
 
-theorem res_laurentRecS {n : ℕ} (hn : 1 ≤ n) (f : F) (a : v.ResidueField) :
-    R.res (f - (σ.lift a : F) * (v.uniformizer ^ (n + 1))⁻¹) = R.res f := by
-  rw [map_sub, R.res_higherPoleSectionMonomial n hn a, sub_zero]
-
 end CanonicalLocalResidueDataS
-
-theorem canonicalLocalResidueDataS_agree_on_poleSubmodule (σ : v.CoefficientFieldSection)
-    (R₁ R₂ : v.CanonicalLocalResidueDataS σ) (n : ℕ) {f : F} (hf : f ∈ v.poleSubmodule n) :
-    R₁.res f = R₂.res f := by
-  induction n generalizing f with
-  | zero =>
-    have hf' : f ∈ v.toValuationSubring := by
-      rwa [show f ∈ v.toValuationSubring ↔ (f ∈ (v.poleSubmodule 0 : Set F))
-        from (v.coe_poleSubmodule_zero ▸ Iff.rfl)]
-    rw [R₁.res_of_mem f hf', R₂.res_of_mem f hf']
-  | succ n ih =>
-    rcases Nat.lt_or_ge n 1 with hn | hn
-    ·
-      interval_cases n
-      exact v.localResidueData_agree_on_simplePole R₁.toLocalResidueData R₂.toLocalResidueData
-        (v.poleSubmodule_one ▸ hf)
-    ·
-      set a : v.ResidueField := v.laurentTailCoeff (n + 1) ⟨f, hf⟩ with ha_def
-      have hclift : IsLocalRing.residue _ (σ.lift a)
-          = v.laurentTailCoeff (n + 1) ⟨f, hf⟩ := σ.residue_lift a
-      have hrem : f - (σ.lift a : F) * (v.uniformizer ^ (n + 1))⁻¹ ∈ v.poleSubmodule n :=
-        v.laurentTail_remainder_mem_poleSubmodule hf hclift
-      rw [← R₁.res_laurentRecS hn f a, ← R₂.res_laurentRecS hn f a, ih hrem]
-
-def coefficientFieldSectionOfBijective
-    (hbij : Function.Bijective (algebraMap K v.ResidueField)) :
-    v.CoefficientFieldSection where
-  lift := (Algebra.ofId K v.toValuationSubring).comp
-    (AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hbij).symm.toAlgHom
-  residue_lift a := by
-    simp only [AlgHom.coe_comp, Function.comp_apply]
-    set c : K := (AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hbij).symm a with hc_def
-    show IsLocalRing.residue _ (algebraMap K v.toValuationSubring c) = a
-
-    rw [show IsLocalRing.residue _ (algebraMap K v.toValuationSubring c)
-          = algebraMap K v.ResidueField c from by
-        rw [IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField,
-          IsLocalRing.ResidueField.algebraMap_eq]]
-    exact (AlgEquiv.ofBijective (Algebra.ofId K v.ResidueField) hbij).apply_symm_apply a
 
 end Place
 
@@ -2164,10 +2083,5 @@ theorem localResidue_eq_resStar [IsCurveOver K F] [PerfectField K] (v : Place K 
   show resStar v (Classical.choice (completionSection_nonempty_generic v)) f = resStar v S f
   unfold resStar
   exact aCoeff_section_indep v _ S _ _
-
-theorem localResidue_eq_resStarₗ [IsCurveOver K F] [PerfectField K] (v : Place K F)
-    (S : Lg37CompletionSection v) :
-    v.localResidue = resStarₗ v S :=
-  LinearMap.ext (localResidue_eq_resStar v S)
 
 end AlgebraicCurve

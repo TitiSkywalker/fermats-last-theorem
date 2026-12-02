@@ -399,8 +399,6 @@ noncomputable def redH : H1 N H 𝒪 →ₗ[𝒪] H1 N H (ResidueField 𝒪) whe
     show residue 𝒪 (c * φ x) = c • residue 𝒪 (φ x)
     rw [map_mul, Algebra.smul_def, IsLocalRing.ResidueField.algebraMap_eq]
 
-theorem redH_apply (φ : H1 N H 𝒪) (x : Additive ↥(GammaH N H)) : redH N H φ x = residue 𝒪 (φ x) := rfl
-
 theorem redH_eq_comp (φ : H1 N H 𝒪) : redH N H φ = (residue 𝒪).toAddMonoidHom.comp φ := rfl
 
 theorem exists_eq_smul_of_redH_eq_zero [IsDomain 𝒪] (ϖ : 𝒪) (hϖ : maximalIdeal 𝒪 = Ideal.span {ϖ})
@@ -423,9 +421,6 @@ theorem exists_eq_smul_of_redH_eq_zero [IsDomain 𝒪] (ϖ : 𝒪) (hϖ : maxima
     exact hc x
 
 variable {M M' : ℕ} {H₀ : Subgroup (ZMod M)ˣ} {H' : Subgroup (ZMod M')ˣ} {d : ℕ} [NeZero d]
-
-theorem redH_iDegL (h : LevelLE M M' H₀ H' d) (φ : H1 M H₀ 𝒪) :
-    redH M' H' (iDegL M M' H₀ H' d 𝒪 𝒪 h φ) = iDegL M M' H₀ H' d (ResidueField 𝒪) 𝒪 h (redH M H₀ φ) := rfl
 
 theorem redH_heckeT (ℓ : ℕ) [NeZero ℓ] (φ : H1 N H 𝒪) :
     redH N H (heckeT N H ℓ 𝒪 φ) = heckeT N H ℓ (ResidueField 𝒪) (redH N H φ) := by

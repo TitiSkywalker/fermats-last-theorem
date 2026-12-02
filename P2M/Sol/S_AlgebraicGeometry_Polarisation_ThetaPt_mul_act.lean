@@ -18,10 +18,6 @@ p2m_export "AlgebraicGeometry.Scheme.Modules" "pushforward pullback Hom.comp_app
 p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeometry"
 
 namespace Hom p2m_export "AlgebraicGeometry.Scheme.Modules.Hom" "comp_app id_app app" end Hom
-p2m_open_scoped "AlgebraicGeometry.Scheme.Modules.Hom" in
-theorem Hom.comp_app_apply {X : Scheme.{0}} {M N K : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ K) (U : X.Opens)
-    (x : Γ(M, U)) : (φ ≫ ψ).app U x = ψ.app U (φ.app U x) := rfl
-
 theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{0}} (a₁ : X ⟶ Y) (a₂ : Y ⟶ Z)
     (M : Z.Modules) (U : Z.Opens) (s : Γ(M, U)) :
     ((pullbackComp a₁ a₂).inv.app M).app (a₁ ⁻¹ᵁ (a₂ ⁻¹ᵁ U))
@@ -37,21 +33,6 @@ theorem pullbackComp_inv_app_app_pullbackLocalSection {X Y Z : Scheme.{0}} (a₁
     ConcreteCategory.congr_hom hiso (pullbackLocalSection a₁ (pullbackLocalSection a₂ s))
   rw [pullbackComp_hom_app_pullbackLocalSection] at h2
   exact h2
-
-theorem pullbackId_hom_app_app_pullbackLocalSection {X : Scheme.{0}} (M : X.Modules) (U : X.Opens) (s : Γ(M, U)) :
-    ((pullbackId X).hom.app M).app ((𝟙 X) ⁻¹ᵁ U) (pullbackLocalSection (𝟙 X) s) = s := by
-  have h := unit_conjugateEquiv (CategoryTheory.Adjunction.id (C := X.Modules)) (pullbackPushforwardAdjunction (𝟙 X))
-    (pullbackId X).hom M
-  rw [conjugateEquiv_pullbackId_hom] at h
-  have h2 : (CategoryTheory.Adjunction.id.unit.app M ≫ (pushforwardId X).inv.app ((𝟭 X.Modules).obj M)).app U s =
-      ((pullbackPushforwardAdjunction (𝟙 X)).unit.app M ≫ (pushforward (𝟙 X)).map ((pullbackId X).hom.app M)).app U s := by
-    rw [h]
-  rw [Scheme.Modules.Hom.comp_app, Scheme.Modules.Hom.comp_app] at h2
-  change ((pushforwardId X).inv.app ((𝟭 X.Modules).obj M)).app U ((CategoryTheory.Adjunction.id.unit.app M).app U s) =
-    ((pushforward (𝟙 X)).map ((pullbackId X).hom.app M)).app U
-      (((pullbackPushforwardAdjunction (𝟙 X)).unit.app M).app U s) at h2
-  rw [pushforward_map_app, pushforwardId_inv_app_app, ← pullbackLocalSection_def] at h2
-  exact h2.symm
 
 theorem pullbackCongr_hom_app_top_pullbackLocalSection {X Y : Scheme.{0}} {a b : X ⟶ Y} (h : a = b)
     (M : Y.Modules) (s : Γ(M, ⊤)) :
@@ -77,10 +58,6 @@ theorem pullback_map_app_top_pullbackLocalSection₂ {X Y Z : Scheme.{0}} (a₁ 
         Γ((Scheme.Modules.pullback a₁).obj M', ⊤)) :=
   (pullbackLocalSection_app a₁ φ (pullbackLocalSection a₂ s : Γ((Scheme.Modules.pullback a₂).obj M, ⊤))).symm
 
-theorem pullbackId_hom_app_top_pullbackLocalSection {X : Scheme.{0}} (M : X.Modules) (s : Γ(M, ⊤)) :
-    ((pullbackId X).hom.app M).app ⊤ (pullbackLocalSection (𝟙 X) s : Γ((Scheme.Modules.pullback (𝟙 X)).obj M, ⊤)) = s :=
-  pullbackId_hom_app_app_pullbackLocalSection M ⊤ s
-
 namespace fibration
 p2m_export "AlgebraicGeometry.Scheme.Modules.fibration" "transIso reflIso"
 p2m_open "AlgebraicGeometry.Scheme.Modules.fibration"
@@ -104,26 +81,6 @@ theorem actOf_transIso (e₁ e₂ e₁₂ : X ≅ X) (h : e₁₂.hom = e₁.hom
         (pullbackLocalSection e₁₂.hom s : Γ((Scheme.Modules.pullback e₁₂.hom).obj M, ⊤))))))) = _
   rw [pullbackCongr_hom_app_top_pullbackLocalSection h, pullbackComp_inv_app_top_pullbackLocalSection,
     pullback_map_app_top_pullbackLocalSection₂]
-
-theorem actOf_reflIso_trans (e : X ≅ X) (h : e.hom = 𝟙 X) (α : M ≅ M) (s : Γ(M, ⊤)) :
-    actOf M e.hom (reflIso M e h ≪≫ α) s = α.hom.app ⊤ s := by
-  rw [actOf_eq]
-  simp only [reflIso, Iso.trans_hom, Iso.app_hom, Category.assoc]
-  change α.hom.app ⊤ ((((pullbackId X).hom.app M).app ⊤
-    ((((pullbackCongr h).hom.app M).app ⊤ (pullbackLocalSection e.hom s : Γ((Scheme.Modules.pullback e.hom).obj M, ⊤)))))) = _
-  rw [pullbackCongr_hom_app_top_pullbackLocalSection h, pullbackId_hom_app_top_pullbackLocalSection]
-
-theorem actOf_reflIso (e : X ≅ X) (h : e.hom = 𝟙 X) (s : Γ(M, ⊤)) :
-    actOf M e.hom (reflIso M e h) s = s := by
-  have := actOf_reflIso_trans M e h (Iso.refl M) s
-  rw [Iso.trans_refl] at this
-  exact this
-
-theorem actOf_reflIso_trans_homothetyIso (e : X ≅ X) (h : e.hom = 𝟙 X) (u : Γ(X, ⊤)ˣ) (s : Γ(M, ⊤)) :
-    actOf M e.hom (reflIso M e h ≪≫ homothetyIso M u) s = (u : Γ(X, ⊤)) • s := by
-  rw [actOf_reflIso_trans]
-  change (homothety M (u : Γ(X, ⊤))).app ⊤ s = _
-  rw [homothety_app, topRes_top]
 
 end fibration
 

@@ -555,8 +555,6 @@ theorem volume_fd_diff_fdo : volume (𝒟 \ 𝒟ᵒ) = 0 := by
 
 theorem measurableSet_fd : MeasurableSet 𝒟 := isClosed_fd.measurableSet
 
-theorem measurableSet_fdo : MeasurableSet 𝒟ᵒ := isOpen_fdo.measurableSet
-
 theorem smul_fdo_inter_fd_eq_empty {g : SL(2, ℤ)} (h1 : g ≠ 1) (h2 : g ≠ -1) :
     (g • 𝒟ᵒ) ∩ 𝒟 = ∅ := by
   ext w
@@ -619,14 +617,6 @@ scoped instance : MulAction PSL ℍ := MulAction.compHom ℍ pslPerm
 @[scoped simp] theorem psl_mk_smul (g : SL(2, ℤ)) (τ : ℍ) :
     (QuotientGroup.mk g : PSL) • τ = g • τ := rfl
 
-theorem psl_mk_smul_set (g : SL(2, ℤ)) (S : Set ℍ) :
-    (QuotientGroup.mk g : PSL) • S = g • S := by
-  ext z; simp only [Set.mem_smul_set, psl_mk_smul]
-
-theorem psl_mk_eq_one_iff {g : SL(2, ℤ)} :
-    (QuotientGroup.mk g : PSL) = 1 ↔ g = 1 ∨ g = -1 := by
-  rw [QuotientGroup.eq_one_iff, mem_center_sl_iff]
-
 theorem psl_mk_eq_mk_iff {a b : SL(2, ℤ)} :
     (QuotientGroup.mk a : PSL) = QuotientGroup.mk b ↔ a = b ∨ a = -b := by
   rw [QuotientGroup.eq, mem_center_sl_iff]
@@ -685,10 +675,6 @@ theorem PΓ.exists_eq_mk {Γ : Subgroup SL(2, ℤ)} (g : PΓ Γ) :
     ∃ (γ : SL(2, ℤ)) (hγ : γ ∈ Γ), g = PΓ.mk γ hγ := by
   obtain ⟨γ, hγ, hg⟩ := Subgroup.mem_map.mp g.2
   exact ⟨γ, hγ, Subtype.ext hg.symm⟩
-
-theorem PΓ.mk_eq_one_iff {Γ : Subgroup SL(2, ℤ)} {γ : SL(2, ℤ)} (hγ : γ ∈ Γ) :
-    PΓ.mk γ hγ = 1 ↔ γ = 1 ∨ γ = -1 := by
-  rw [PΓ.mk, Subgroup.mk_eq_one, psl_mk_eq_one_iff]
 
 theorem isFundamentalDomain_fd :
     IsFundamentalDomain (PΓ ⊤) 𝒟 (volume : Measure ℍ) where
@@ -833,17 +819,6 @@ theorem setIntegral_unfold [Fintype (Γ ⧸ Δ.subgroupOf Γ)] (hneg : (-1 : SL(
     (φ : ℍ → ℂ) (hφ : ∀ q, IntegrableOn φ (unfoldRep Γ Δ q • s)) :
     ∫ τ in ⋃ q, unfoldRep Γ Δ q • s, φ τ = ∑ q, ∫ τ in s, φ (unfoldRep Γ Δ q • τ) :=
   setIntegral_iUnion_smul hneg hs hsm unfoldRep_mem unfoldRep_disj φ hφ
-
-theorem measurableSet_unfold {s : Set ℍ} (hsm : MeasurableSet s) :
-    MeasurableSet (⋃ q, unfoldRep Γ Δ q • s) :=
-  .iUnion fun _ => hsm.const_smul _
-
-theorem volume_unfold_lt_top [Fintype (Γ ⧸ Δ.subgroupOf Γ)] {s : Set ℍ} (hvol : volume s < ⊤) :
-    volume (⋃ q, unfoldRep Γ Δ q • s) < ⊤ := by
-  refine (measure_iUnion_le _).trans_lt ?_
-  rw [tsum_fintype, ENNReal.sum_lt_top]
-  intro q _
-  rw [volume_smul_sl]; exact hvol
 
 end Unfold
 p2m_reactivate "P2MW.S_CuspForm_isReduced_heckeLocal_of_primeFactors_subset.H6.PΓ"
@@ -1611,10 +1586,6 @@ private theorem integrableOn_petersson_cuspForm_gamma0 {D : Set ℍ} (hD : volum
     rw [show (⇑(c • f) : ℍ → ℂ) = c • ⇑f from rfl]
     exact peterssonInner_smul_left k D (⇑f) (⇑g) c
   definite f hf := hdef f hf
-
-theorem peterssonCore_inner (D : Set ℍ) (hD : volume D ≠ ⊤) (hdef)
-    (f g : CuspForm Γ₀GL k) :
-    (peterssonCore D hD hdef).inner f g = peterssonInner k D (⇑f) (⇑g) := rfl
 
 @[reducible] def peterssonCoreGamma0 (N : ℕ) [NeZero N] (k : ℤ) :
     InnerProductSpace.Core ℂ

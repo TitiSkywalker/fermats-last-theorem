@@ -57,39 +57,6 @@ theorem RedNat.stab_level
   rw [← Module.End.mul_apply, ← map_mul, hcomm, map_mul, Module.End.mul_apply, hw _ ⟨τ, hτ, hτπ, rfl⟩]
 
 set_option maxHeartbeats 16000000 in
-theorem RedNat.stab_inert
-    (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (lam : ℕ) [Fact lam.Prime]
-    (P : ValuationSubring (AlgebraicClosure ℚ)) (hP : P.LiesOverPrime q)
-    (π : AlgebraicClosure ℚ) (hπ : π ^ (q ^ 2 - 1) = (q : AlgebraicClosure ℚ))
-    (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hτ : τ ∈ P.inertiaSubgroupIn ℚ)
-    (w : ModularCurve.RationalTateModule lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))) (hw : w ∈ (⨅ s ∈ {s : SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M') |
-          ∃ τ ∈ P.inertiaSubgroupIn ℚ, P.tameCharacter π τ = 1 ∧
-            s = ModularCurve.arithmeticGalois
-              (ModularCurve.xHFunctionField (q ^ 2 * M') (ModularCurve.FullLevel.levelH q M')) τ},
-        LinearMap.ker (ModularCurve.rationalGaloisRep lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))
-          (SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M')) s - 1))) :
-    ModularCurve.rationalGaloisRep lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M')) (SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))
-          (ModularCurve.arithmeticGalois (ModularCurve.xHFunctionField (q ^ 2 * M') (ModularCurve.FullLevel.levelH q M')) τ) w ∈
-      (⨅ s ∈ {s : SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M') |
-          ∃ τ ∈ P.inertiaSubgroupIn ℚ, P.tameCharacter π τ = 1 ∧
-            s = ModularCurve.arithmeticGalois
-              (ModularCurve.xHFunctionField (q ^ 2 * M') (ModularCurve.FullLevel.levelH q M')) τ},
-        LinearMap.ker (ModularCurve.rationalGaloisRep lam (Pic0 (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M'))
-          (SemilinearAut (AlgebraicClosure ℚ) ↥(ModularCurve.FullLevel.fieldBar q M')) s - 1)) := by
-  simp only [Submodule.mem_iInf, LinearMap.mem_ker, LinearMap.sub_apply, Module.End.one_apply, sub_eq_zero] at hw ⊢
-  intro s hs
-  obtain ⟨τ₁, hτ₁, hτ₁π, rfl⟩ := hs
-  have hτD : τ ∈ P.decompositionSubgroup ℚ := by
-    obtain ⟨d, -, rfl⟩ := Subgroup.mem_map.mp hτ
-    exact d.2
-  obtain ⟨hconj, hconjπ⟩ :=
-    (ValuationSubring.tameCharacter_eq_one_iff_apply_eq_and_conj_mem_and_exists_apply_eq_of_pow_sq_sub_one_eq
-      q P hP π hπ).2.1 τ⁻¹ (inv_mem hτD) τ₁ hτ₁ hτ₁π
-  have key : τ₁ * τ = τ * (τ⁻¹ * τ₁ * τ⁻¹⁻¹) := by group
-  rw [← Module.End.mul_apply, ← map_mul, ← map_mul, key, map_mul, map_mul, Module.End.mul_apply,
-    hw _ ⟨_, hconj, hconjπ, rfl⟩]
-
-set_option maxHeartbeats 16000000 in
 
 theorem solution
     (q : ℕ) [Fact q.Prime] (hq3 : q = 3) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')

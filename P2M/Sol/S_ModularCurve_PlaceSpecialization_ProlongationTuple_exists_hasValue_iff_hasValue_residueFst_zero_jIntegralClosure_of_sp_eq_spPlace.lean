@@ -510,9 +510,6 @@ theorem c4_algebraMap_mem_fieldOver (M : ℕ) [NeZero M] {x : AlgebraicClosure �
 theorem c4_jqModC_mem_fieldOver (M : ℕ) [NeZero M] : jqModC (AlgebraicClosure ℚ) ∈ fieldOver M K :=
   Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
 
-theorem c4_jqNModC_mem_fieldOver (M : ℕ) [NeZero M] : jqNModC (AlgebraicClosure ℚ) M ∈ fieldOver M K :=
-  Subfield.subset_closure (Or.inr (Set.mem_insert_of_mem _ rfl))
-
 theorem c4_jqModC_mem_jRing : jqModC (AlgebraicClosure ℚ) ∈ jRing A K :=
   Subring.subset_closure (Or.inr rfl)
 
@@ -525,26 +522,6 @@ theorem c4_jRing_le_fieldOver (M : ℕ) [NeZero M] : jRing A K ≤ (fieldOver M 
   rintro x (⟨a, rfl⟩ | rfl)
   · exact c4_algebraMap_mem_fieldOver K M ((c4_mem_coeffSubring_iff A K).mp a.2).2
   · exact c4_jqModC_mem_fieldOver K M
-
-variable {A K} in
-theorem c4_coeffSubring_mono {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') :
-    coeffSubring A K ≤ coeffSubring A K' :=
-  inf_le_inf_left _ (fun _ hx => h hx)
-
-variable {A K} in
-theorem c4_jRing_mono {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') : jRing A K ≤ jRing A K' := by
-  rw [jRing, Subring.closure_le]
-  rintro x (⟨a, rfl⟩ | rfl)
-  · exact c4_constSeries_mem_jRing A K' ⟨a, c4_coeffSubring_mono h a.2⟩
-  · exact c4_jqModC_mem_jRing A K'
-
-variable {K} in
-theorem c4_fieldOver_mono (M : ℕ) [NeZero M] {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') :
-    fieldOver M K ≤ fieldOver M K' := by
-  rw [fieldOver, Subfield.closure_le]
-  rintro x (⟨a, rfl⟩ | hx)
-  · exact Subfield.subset_closure (Or.inl ⟨⟨a, h a.2⟩, rfl⟩)
-  · exact Subfield.subset_closure (Or.inr hx)
 
 end Basics
 
@@ -780,10 +757,6 @@ theorem c4_residue₁_const (a : A)
     R.residue₁ ⟨_, h⟩ = algebraMap k (modularFunctionFieldC k N) (red a) := by
   obtain ⟨h', hres⟩ := penC_residue_const R a
   exact hres
-
-theorem c4_residue₁_constantsHom (a : A) (h : CharPModel.constantsHom (N * q) A a ∈ R.R₁.integers) :
-    R.residue₁ ⟨CharPModel.constantsHom (N * q) A a, h⟩ = algebraMap k (modularFunctionFieldC k N) (red a) :=
-  c4_residue₁_const R a h
 
 end ResidueRegular
 
@@ -1084,9 +1057,6 @@ def c4_toBar (t : ↥(jIntegralClosure (N * q) A K)) : modularFunctionFieldBar (
 @[scoped simp] theorem c4_coe_toBar (t : ↥(jIntegralClosure (N * q) A K)) :
     ((c4_toBar K t : modularFunctionFieldBar (N * q)) : LaurentSeries (AlgebraicClosure ℚ)) = t := rfl
 
-theorem c4_toBar_mem (t : ↥(jIntegralClosure (N * q) A K)) :
-    ((c4_toBar K t : modularFunctionFieldBar (N * q)) : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K := t.2
-
 include hw hV in
 variable (P) in
 theorem c4_exists_value (t : ↥(jIntegralClosure (N * q) A K)) : ∃ a : A, V.HasValue (c4_toBar K t) (a : AlgebraicClosure ℚ) :=
@@ -1208,9 +1178,6 @@ def c4_res₁C : ↥(jIntegralClosure (N * q) A K) →+* modularFunctionFieldC k
   map_add' s t := by
     rw [show (⟨c4_toBar K (s + t), c4_mem_integersFst R K _ (s + t).2⟩ : ↥R.R₁.integers)
       = ⟨c4_toBar K s, c4_mem_integersFst R K _ s.2⟩ + ⟨c4_toBar K t, c4_mem_integersFst R K _ t.2⟩ from Subtype.ext rfl, map_add]
-
-theorem c4_res₁C_apply (t : ↥(jIntegralClosure (N * q) A K)) :
-    c4_res₁C R K t = R.residue₁ ⟨c4_toBar K t, c4_mem_integersFst R K _ t.2⟩ := rfl
 
 theorem c4_res₁C_mem_c4D (hqN : ¬ q ∣ N) (t : ↥(jIntegralClosure (N * q) A K)) : c4_res₁C R K t ∈ c4D k N :=
   (c4_mem_c4D_iff).mpr (c4_isIntegral_adjoin_residue₁_of_mem_C R hqN K _ t.2 _)

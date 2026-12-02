@@ -178,29 +178,6 @@ theorem subst_mem_span [Fintype σ] {τ : Type*} {a : σ → MvPowerSeries τ R}
   rw [map_mul, coe_substAlgHom hsa, subst_X hsa]
   exact Ideal.mul_mem_right _ _ (Ideal.subset_span ⟨s, rfl⟩)
 
-theorem injective_of_existsUnique_expansion {A : Type*} [CommRing A] [NoZeroDivisors A]
-    [Nontrivial A] (φ : A →+* A) {ι : Type*} [Fintype ι] (b : ι → A)
-    (hb : ∀ x : A, ∃! c : ι → A, x = ∑ i, φ (c i) * b i) :
-    Function.Injective φ := by
-  rw [injective_iff_map_eq_zero]
-  intro c hc
-  obtain ⟨c₁, hc₁, huniq⟩ := hb 1
-  have hc₁' : (1 : A) = ∑ i, φ (c₁ i + c * c₁ i) * b i := by
-    refine hc₁.trans (Finset.sum_congr rfl fun i _ => ?_)
-    rw [map_add, map_mul, hc, zero_mul, add_zero]
-  have hcc : (fun i => c₁ i + c * c₁ i) = c₁ := huniq _ hc₁'
-  by_contra hne
-  have hzero : ∀ i, c₁ i = 0 := fun i => by
-    have hi := congrFun hcc i
-    have hmul : c * c₁ i = 0 := by
-      have := congrArg (fun t => t - c₁ i) hi
-      simpa using this
-    exact (mul_eq_zero.mp hmul).resolve_left hne
-  have : (1 : A) = 0 := by
-    rw [hc₁]
-    exact Finset.sum_eq_zero fun i _ => by rw [hzero i, map_zero, zero_mul]
-  exact one_ne_zero this
-
 end PowerSeries
 
 section Quotient
@@ -359,9 +336,6 @@ theorem hasSubst_torsorFam : HasSubst (torsorFam F I) :=
 
 omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
 theorem algebraMap_eq (a : A) : algebraMap A B a = map (algebraMap k (A ⧸ I)) a := rfl
-
-omit [Module.Finite k (MvPowerSeries (Fin n) k ⧸ I)] in
-theorem smul_def' (a : A) (G : B) : a • G = map (algebraMap k (A ⧸ I)) a * G := Algebra.smul_def a G
 
 theorem subst_evFam_subst_inl (f : A) :
     subst (evFam I) (subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin n ⊕ Fin n) k)) f) =
@@ -1107,33 +1081,6 @@ theorem mem_span_of_subst_mem_span_subst {d : ℕ} (g : Fin d → MvPowerSeries 
   have : h = h * e i * ↑u⁻¹ := by rw [← hu, mul_assoc, Units.mul_inv, mul_one]
   rw [this]
   exact Ideal.mul_mem_right _ _ hmem
-
-theorem mem_span_of_subst_mem_map {d : ℕ} (a : Fin d → MvPowerSeries (Fin d) k)
-    (ha : ∀ i, constantCoeff (a i) = 0)
-    (hfin : Module.Finite k (MvPowerSeries (Fin d) k ⧸ Ideal.span (Set.range a)))
-    (S : Set (MvPowerSeries (Fin d) k)) (T : MvPowerSeries (Fin d) k)
-    (h : subst a T ∈ (Ideal.span S).map
-      (substAlgHom (hasSubst_of_constantCoeff_zero ha)).toRingHom) :
-    T ∈ Ideal.span S := by
-  classical
-  have hS : HasSubst a := hasSubst_of_constantCoeff_zero ha
-  rw [Ideal.map_span] at h
-  obtain ⟨n, f, w, hw⟩ := Submodule.mem_span_set'.mp h
-
-  have hw' : ∀ i : Fin n, ∃ s : MvPowerSeries (Fin d) k, s ∈ S ∧
-      (substAlgHom hS).toRingHom s = (w i : MvPowerSeries (Fin d) k) := fun i => by
-    obtain ⟨s, hs, hs'⟩ := (Set.mem_image _ _ _).mp (w i).2
-    exact ⟨s, hs, hs'⟩
-  choose v hvS hv using hw'
-  have hT : subst a T ∈ Ideal.span (Set.range fun j => subst a (v j)) := by
-    rw [← hw]
-    refine Ideal.sum_mem _ fun i _ => ?_
-    rw [smul_eq_mul]
-    refine Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨i, ?_⟩)
-    simp only
-    rw [← hv i, AlgHom.toRingHom_eq_coe, RingHom.coe_coe, coe_substAlgHom]
-  have := mem_span_of_subst_mem_span_subst a ha hfin v T hT
-  exact Ideal.span_mono (Set.range_subset_iff.mpr hvS) this
 
 end generic
 p2m_reactivate "P2MW.S_CerednikDrinfeld_SpecialFormalODModule_mem_span_varpi_of_subst_varpi_mem_and_exists_subst_varpi_of_mem_span_varpi.O4DescT72"

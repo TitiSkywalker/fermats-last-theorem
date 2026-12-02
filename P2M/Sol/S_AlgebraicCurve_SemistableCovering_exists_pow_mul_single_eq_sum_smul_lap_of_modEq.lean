@@ -36,14 +36,6 @@ theorem potential_apply {V E : Type*} [Fintype V] [DecidableEq V] [Fintype E]
   by_cases ha : (ends ε).1 = v <;> by_cases hb : (ends ε).2 = v <;>
     simp [Pi.single_apply, ha, hb, eq_comm] <;> (try subst ha) <;> (try subst hb) <;> simp_all <;> ring
 
-theorem potential_sub {V : Type*} [Fintype V] (lap : V → V → ℤ) (a b : V → ℤ) (v : V) :
-    (∑ u, (a u - b u) • lap u) v = (∑ u, a u • lap u) v - (∑ u, b u • lap u) v := by
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, sub_mul, Finset.sum_sub_distrib]
-
-theorem potential_mul {V : Type*} [Fintype V] (lap : V → V → ℤ) (q : ℤ) (a : V → ℤ) (v : V) :
-    (∑ u, (q * a u) • lap u) v = q * (∑ u, a u • lap u) v := by
-  simp only [Finset.sum_apply, Pi.smul_apply, smul_eq_mul, mul_assoc, Finset.mul_sum]
-
 end KummerLevelComb
 
 open KummerLevelComb in

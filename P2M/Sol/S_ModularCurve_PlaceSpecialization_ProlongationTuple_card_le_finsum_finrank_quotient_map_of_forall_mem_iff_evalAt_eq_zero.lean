@@ -96,98 +96,9 @@ noncomputable def quotEquiv (ρ : R →ₐ[W] S) (hρ : Function.Surjective ρ) 
     (Ideal.quotientKerAlgEquivOfSurjective (f := (Ideal.Quotient.mkₐ W 𝔓.asIdeal).comp ρ)
       ((Ideal.Quotient.mkₐ_surjective W 𝔓.asIdeal).comp hρ))
 
-theorem quotEquiv_mk (ρ : R →ₐ[W] S) (hρ : Function.Surjective ρ) (𝔓 : PrimeSpectrum S) (x : R) :
-    quotEquiv ρ hρ 𝔓 (Ideal.Quotient.mk _ x) = Ideal.Quotient.mk 𝔓.asIdeal (ρ x) := by
-  simp [quotEquiv]
-  rfl
-
 theorem finrank_quot_comap_eq (ρ : R →ₐ[W] S) (hρ : Function.Surjective ρ) (𝔓 : PrimeSpectrum S) :
     Module.finrank W (R ⧸ (PrimeSpectrum.comap (ρ : R →+* S) 𝔓).asIdeal) = Module.finrank W (S ⧸ 𝔓.asIdeal) :=
   (quotEquiv ρ hρ 𝔓).toLinearEquiv.finrank_eq
-
-theorem length_quot_comap_eq (ρ : R →ₐ[W] S) (hρ : Function.Surjective ρ) (𝔓 : PrimeSpectrum S) (x : R) :
-    Module.length W ((R ⧸ (PrimeSpectrum.comap (ρ : R →+* S) 𝔓).asIdeal) ⧸
-        Ideal.span {Ideal.Quotient.mk (PrimeSpectrum.comap (ρ : R →+* S) 𝔓).asIdeal x}) =
-      Module.length W ((S ⧸ 𝔓.asIdeal) ⧸ Ideal.span {Ideal.Quotient.mk 𝔓.asIdeal (ρ x)}) := by
-  refine (Ideal.quotientEquivAlg (Ideal.span {Ideal.Quotient.mk (PrimeSpectrum.comap (ρ : R →+* S) 𝔓).asIdeal x})
-    (Ideal.span {Ideal.Quotient.mk 𝔓.asIdeal (ρ x)}) (quotEquiv ρ hρ 𝔓) ?_).toLinearEquiv.length_eq
-  rw [Ideal.map_span, Set.image_singleton]
-  exact congrArg (fun y => Ideal.span {y}) (quotEquiv_mk ρ hρ 𝔓 x).symm
-
-theorem algebraMap_mem_comap_iff (ρ : R →ₐ[W] S) (𝔓 : PrimeSpectrum S) (π : W) :
-    algebraMap W R π ∈ (PrimeSpectrum.comap (ρ : R →+* S) 𝔓).asIdeal ↔ algebraMap W S π ∈ 𝔓.asIdeal := by
-  rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
-  show ρ (algebraMap W R π) ∈ 𝔓.asIdeal ↔ _
-  rw [AlgHom.commutes]
-
-theorem finsum_finrank_eq (ρ : R →ₐ[W] S) (hρ : Function.Surjective ρ) (π : W) (x : R) (r p : ℕ)
-    (J : Ideal R) (hJ : RingHom.ker (ρ : R →+* S) = J) (πR : R) (hπR : ρ πR = algebraMap W S π)
-    (xS : S) (hxS : ρ x = xS) :
-    (∑ᶠ (𝔓 : PrimeSpectrum S) (_ : 𝔓.asIdeal ∈ minimalPrimes S ∧ algebraMap W S π ∉ 𝔓.asIdeal ∧
-        (r : ℕ∞) * Module.length W ((S ⧸ 𝔓.asIdeal) ⧸ Ideal.span {Ideal.Quotient.mk 𝔓.asIdeal xS}) =
-          ((p * Module.finrank W (S ⧸ 𝔓.asIdeal) : ℕ) : ℕ∞)),
-      (Module.finrank W (S ⧸ 𝔓.asIdeal) : ℕ∞)) =
-    ∑ᶠ (Q : PrimeSpectrum R) (_ : Q.asIdeal ∈ J.minimalPrimes ∧ πR ∉ Q.asIdeal ∧
-        (r : ℕ∞) * Module.length W ((R ⧸ Q.asIdeal) ⧸ Ideal.span {Ideal.Quotient.mk Q.asIdeal x}) =
-          ((p * Module.finrank W (R ⧸ Q.asIdeal) : ℕ) : ℕ∞)),
-      (Module.finrank W (R ⧸ Q.asIdeal) : ℕ∞) := by
-  classical
-  subst hJ
-  subst hxS
-  have hπmem : ∀ 𝔓 : PrimeSpectrum S, πR ∈ (PrimeSpectrum.comap (ρ : R →+* S) 𝔓).asIdeal ↔ algebraMap W S π ∈ 𝔓.asIdeal := by
-    intro 𝔓
-    rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap]
-    show ρ πR ∈ 𝔓.asIdeal ↔ _
-    rw [hπR]
-  set condS : PrimeSpectrum S → Prop := fun 𝔓 => 𝔓.asIdeal ∈ minimalPrimes S ∧ algebraMap W S π ∉ 𝔓.asIdeal ∧
-      (r : ℕ∞) * Module.length W ((S ⧸ 𝔓.asIdeal) ⧸ Ideal.span {Ideal.Quotient.mk 𝔓.asIdeal (ρ x)}) =
-        ((p * Module.finrank W (S ⧸ 𝔓.asIdeal) : ℕ) : ℕ∞) with hcondS
-  set condR : PrimeSpectrum R → Prop := fun Q => Q.asIdeal ∈ (RingHom.ker (ρ : R →+* S)).minimalPrimes ∧
-      πR ∉ Q.asIdeal ∧
-      (r : ℕ∞) * Module.length W ((R ⧸ Q.asIdeal) ⧸ Ideal.span {Ideal.Quotient.mk Q.asIdeal x}) =
-        ((p * Module.finrank W (R ⧸ Q.asIdeal) : ℕ) : ℕ∞) with hcondR
-  change (∑ᶠ 𝔓 ∈ {𝔓 | condS 𝔓}, (Module.finrank W (S ⧸ 𝔓.asIdeal) : ℕ∞)) =
-    ∑ᶠ Q ∈ {Q | condR Q}, (Module.finrank W (R ⧸ Q.asIdeal) : ℕ∞)
-
-  have hmin : (RingHom.ker (ρ : R →+* S)).minimalPrimes = Ideal.comap (ρ : R →+* S) '' minimalPrimes S := by
-    rw [RingHom.ker_eq_comap_bot]
-    exact Ideal.comap_minimalPrimes_eq_of_surjective hρ ⊥
-
-  have hset : {Q | condR Q} = PrimeSpectrum.comap (ρ : R →+* S) '' {𝔓 | condS 𝔓} := by
-    ext Q
-    constructor
-    · rintro ⟨hQmin, hQπ, hQd⟩
-      have hQmin' : Q.asIdeal ∈ Ideal.comap (ρ : R →+* S) '' minimalPrimes S := by rwa [← hmin]
-      obtain ⟨𝔓₀, h𝔓₀, hcomap⟩ := hQmin'
-      haveI : 𝔓₀.IsPrime := h𝔓₀.1.1
-      let 𝔓 : PrimeSpectrum S := ⟨𝔓₀, inferInstance⟩
-      have hQ : PrimeSpectrum.comap (ρ : R →+* S) 𝔓 = Q := PrimeSpectrum.ext hcomap
-      subst hQ
-      refine ⟨𝔓, ⟨h𝔓₀, ?_, ?_⟩, rfl⟩
-      · rwa [hπmem] at hQπ
-      · rwa [length_quot_comap_eq ρ hρ, finrank_quot_comap_eq ρ hρ] at hQd
-    · rintro ⟨𝔓, ⟨h𝔓min, h𝔓π, h𝔓d⟩, rfl⟩
-      refine ⟨?_, ?_, ?_⟩
-      · rw [hmin]; exact ⟨𝔓.asIdeal, h𝔓min, rfl⟩
-      · rw [hπmem]; exact h𝔓π
-      · rw [length_quot_comap_eq ρ hρ, finrank_quot_comap_eq ρ hρ]; exact h𝔓d
-  rw [hset]
-  rw [finsum_mem_image ((PrimeSpectrum.comap_injective_of_surjective (ρ : R →+* S) hρ).injOn)]
-  refine finsum_congr fun 𝔓 => finsum_congr fun _ => ?_
-  rw [finrank_quot_comap_eq ρ hρ]
-
-theorem finsum_finrank_quotient_mk_eq (J : Ideal R) (π : W) (x : R) (r p : ℕ) (πR : R)
-    (hπR : Ideal.Quotient.mk J πR = algebraMap W (R ⧸ J) π) (xS : R ⧸ J) (hxS : Ideal.Quotient.mk J x = xS) :
-    (∑ᶠ (𝔓 : PrimeSpectrum (R ⧸ J)) (_ : 𝔓.asIdeal ∈ minimalPrimes (R ⧸ J) ∧ algebraMap W (R ⧸ J) π ∉ 𝔓.asIdeal ∧
-        (r : ℕ∞) * Module.length W (((R ⧸ J) ⧸ 𝔓.asIdeal) ⧸ Ideal.span {Ideal.Quotient.mk 𝔓.asIdeal xS}) =
-          ((p * Module.finrank W ((R ⧸ J) ⧸ 𝔓.asIdeal) : ℕ) : ℕ∞)),
-      (Module.finrank W ((R ⧸ J) ⧸ 𝔓.asIdeal) : ℕ∞)) =
-    ∑ᶠ (Q : PrimeSpectrum R) (_ : Q.asIdeal ∈ J.minimalPrimes ∧ πR ∉ Q.asIdeal ∧
-        (r : ℕ∞) * Module.length W ((R ⧸ Q.asIdeal) ⧸ Ideal.span {Ideal.Quotient.mk Q.asIdeal x}) =
-          ((p * Module.finrank W (R ⧸ Q.asIdeal) : ℕ) : ℕ∞)),
-      (Module.finrank W (R ⧸ Q.asIdeal) : ℕ∞) :=
-  finsum_finrank_eq (Ideal.Quotient.mkₐ W J) (Ideal.Quotient.mkₐ_surjective W J) π x r p J
-    (Ideal.Quotient.mkₐ_ker W J) πR hπR xS hxS
 
 theorem finsum_finrank_eq_depthFree (ρ : R →ₐ[W] S) (hρ : Function.Surjective ρ) (π : W)
     (J : Ideal R) (hJ : RingHom.ker (ρ : R →+* S) = J) (πR : R) (hπR : ρ πR = algebraMap W S π) :

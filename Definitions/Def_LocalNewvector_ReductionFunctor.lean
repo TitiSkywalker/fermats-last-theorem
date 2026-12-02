@@ -134,13 +134,6 @@ theorem mem_ker_gl2ReductionHom_iff (k : ↥(FLT.SmoothVectors.gl2CongruenceSubg
     ← Matrix.sub_apply, PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p, ← pow_one ((q : ℤ_[q])),
     ← PadicInt.norm_le_pow_iff_mem_span_pow, PadicInt.norm_def, coe_gl2IntegralLift_sub_one_apply]
 
-theorem ker_gl2ReductionHom :
-    (gl2ReductionHom q).ker = (FLT.SmoothVectors.gl2CongruenceSubgroup q 1).subgroupOf
-      (FLT.SmoothVectors.gl2CongruenceSubgroup q 0) := by
-  ext k
-  rw [Subgroup.mem_subgroupOf]
-  exact mem_ker_gl2ReductionHom_iff q k
-
 variable (V : Type*) [AddCommGroup V] [Module ℂ V] [DistribMulAction (GL (Fin 2) ℚ_[q]) V]
   [SMulCommClass (GL (Fin 2) ℚ_[q]) ℂ V]
 

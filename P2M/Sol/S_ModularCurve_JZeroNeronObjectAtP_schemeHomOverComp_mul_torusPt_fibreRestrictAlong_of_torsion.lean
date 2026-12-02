@@ -15,9 +15,6 @@ namespace ToricHeckeAlg
 
 open AddMonoidAlgebra
 
-def IsTorsChar (κ : Type*) [Field κ] {G : Type*} [AddCommGroup G] (F : Multiplicative G →* κ) : Prop :=
-  ∃ m : ℕ, (m : κ) ≠ 0 ∧ ∀ v : Multiplicative G, F v ^ m = 1
-
 theorem lift_single_one {κ : Type*} [Field κ] {H : Type*} [AddCommGroup H] (F : Multiplicative H →* κ) (g : H) :
     AddMonoidAlgebra.lift κ κ H F (single g 1) = F (Multiplicative.ofAdd g) := by
   rw [AddMonoidAlgebra.lift_single, one_smul]
@@ -34,38 +31,7 @@ section plumbing
 
 variable {R : Type} [CommRing R] {X : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
 
-theorem eq_one_of_mul_self (L : RelativeGroupLaw R f) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
-    (z : SchemeHomOver t f) (h : L.mul t z z = z) : z = L.one t := by
-  letI := L.pointGroup t
-  have h' : z * z = z * 1 := by rw [mul_one]; exact h
-  exact mul_left_cancel h'
-
-theorem comp_one_eq_one {Y : Scheme.{0}} {g : Y ⟶ Spec (CommRingCat.of R)}
-    (LY : RelativeGroupLaw R g) (LX : RelativeGroupLaw R f) (φ : SchemeHomOver g f)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R))
-    (hφ : ∀ x y : SchemeHomOver t g, NeronModelInfra.schemeHomOverComp (LY.mul t x y) φ =
-      LX.mul t (NeronModelInfra.schemeHomOverComp x φ) (NeronModelInfra.schemeHomOverComp y φ)) :
-    NeronModelInfra.schemeHomOverComp (LY.one t) φ = LX.one t := by
-  apply eq_one_of_mul_self
-  rw [← hφ, LY.one_mul]
-
 variable {R' : Type} [CommRing R'] (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
-
-theorem fibreRestrictAlong_mul {Y : Scheme.{0}} {g : Y ⟶ Spec (CommRingCat.of R)}
-    (LY : RelativeGroupLaw R g) (LX : RelativeGroupLaw R f) (φ : SchemeHomOver g f)
-    (hφ : ∀ {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R)) (x y : SchemeHomOver s g),
-      NeronModelInfra.schemeHomOverComp (LY.mul s x y) φ =
-        LX.mul s (NeronModelInfra.schemeHomOverComp x φ) (NeronModelInfra.schemeHomOverComp y φ))
-    {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
-    (x y : SchemeHomOver s (RelativeGroupLaw.baseChangeStr ι g)) :
-    NeronModelInfra.schemeHomOverComp ((LY.baseChange ι).mul s x y) (fibreRestrictAlong ι f g φ) =
-      (LX.baseChange ι).mul s (NeronModelInfra.schemeHomOverComp x (fibreRestrictAlong ι f g φ))
-        (NeronModelInfra.schemeHomOverComp y (fibreRestrictAlong ι f g φ)) := by
-  apply (RelativeGroupLaw.baseChangePointEquiv ι s).injective
-  change RelativeGroupLaw.baseChangePointToBase ι _ = RelativeGroupLaw.baseChangePointToBase ι _
-  rw [RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong, RelativeGroupLaw.baseChangePointToBase_mul,
-    hφ, RelativeGroupLaw.baseChangePointToBase_mul, RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong,
-    RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong]
 
 end plumbing
 
@@ -73,84 +39,14 @@ section torus
 
 variable (S : Type) [Field S] (t : ℕ)
 
-theorem exists_torusPt_eq (u : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) (torusStr S t)) :
-    ∃ χ : torusCoord S t →ₐ[S] S, torusPt S t χ = u := by
-  let r : CommRingCat.of (torusCoord S t) ⟶ CommRingCat.of S := Spec.preimage u.1
-  have hr : Spec.map r = u.1 := Spec.map_preimage _
-  have hcomp : r.hom.comp (algebraMap S (torusCoord S t)) = RingHom.id S := by
-    have h2 : Spec.map (CommRingCat.ofHom (algebraMap S (torusCoord S t)) ≫ r) = Spec.map (𝟙 _) := by
-      rw [Spec.map_comp, hr, Spec.map_id]; exact u.2
-    have := Spec.map_injective h2
-    exact congrArg CommRingCat.Hom.hom this
-  refine ⟨{ r.hom with commutes' := fun c ↦ ?_ }, ?_⟩
-  · exact congrFun (congrArg DFunLike.coe hcomp) c
-  · apply Subtype.ext
-    change Spec.map _ = u.1
-    rw [← hr]
-    rfl
-
-theorem torusPt_injective : Function.Injective (torusPt S t) := by
-  intro χ χ' h
-  have h1 := congrArg Subtype.val h
-  change Spec.map (CommRingCat.ofHom χ.toRingHom) = Spec.map (CommRingCat.ofHom χ'.toRingHom) at h1
-  have h2 := congrArg CommRingCat.Hom.hom (Spec.map_injective h1)
-  simp only [CommRingCat.hom_ofHom] at h2
-  exact AlgHom.ext fun x ↦ congrFun (congrArg DFunLike.coe h2) x
-
-theorem torusPt_comp_specMap (t₀ : ℕ) (χ : torusCoord S t →ₐ[S] S) (E : torusCoord S t₀ →ₐ[S] torusCoord S t)
-    (hE : Spec.map (CommRingCat.ofHom E.toRingHom) ≫ torusStr S t₀ = torusStr S t) :
-    NeronModelInfra.schemeHomOverComp (torusPt S t χ) (⟨Spec.map (CommRingCat.ofHom E.toRingHom), hE⟩ :
-      SchemeHomOver (torusStr S t) (torusStr S t₀)) = torusPt S t₀ (χ.comp E) := by
-  apply Subtype.ext
-  change Spec.map (CommRingCat.ofHom χ.toRingHom) ≫ Spec.map (CommRingCat.ofHom E.toRingHom) =
-    Spec.map (CommRingCat.ofHom (χ.comp E).toRingHom)
-  rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-  rfl
-
-theorem exists_algHom_specMap_eq (t₀ : ℕ) (y : SchemeHomOver (torusStr S t) (torusStr S t₀)) :
-    ∃ E : torusCoord S t₀ →ₐ[S] torusCoord S t, Spec.map (CommRingCat.ofHom E.toRingHom) = y.1 := by
-  let r : CommRingCat.of (torusCoord S t₀) ⟶ CommRingCat.of (torusCoord S t) := Spec.preimage y.1
-  have hr : Spec.map r = y.1 := Spec.map_preimage _
-  have hcomp : r.hom.comp (algebraMap S (torusCoord S t₀)) = algebraMap S (torusCoord S t) := by
-    have h2 : Spec.map (CommRingCat.ofHom (algebraMap S (torusCoord S t₀)) ≫ r) =
-        Spec.map (CommRingCat.ofHom (algebraMap S (torusCoord S t))) := by
-      rw [Spec.map_comp, hr]; exact y.2
-    exact congrArg CommRingCat.Hom.hom (Spec.map_injective h2)
-  refine ⟨{ r.hom with commutes' := fun c ↦ ?_ }, ?_⟩
-  · exact congrFun (congrArg DFunLike.coe hcomp) c
-  · rw [← hr]; rfl
-
 end torus
 
 section conv
 
 variable {S : Type} [Field S] {G : Type} [AddCommGroup G]
 
-theorem convMul_ofConv_single (χ χ' : WithConv (AddMonoidAlgebra S G →ₐ[S] S)) (v : G) :
-    (χ * χ').ofConv (AddMonoidAlgebra.single v 1) =
-      χ.ofConv (AddMonoidAlgebra.single v 1) * χ'.ofConv (AddMonoidAlgebra.single v 1) := by
-  change (χ * χ') (AddMonoidAlgebra.single v 1) = _
-  rw [AlgHom.convMul_apply, AddMonoidAlgebra.comul_single, CommSemiring.comul_apply, TensorProduct.map_tmul]
-  exact Algebra.TensorProduct.lift_tmul _ _ _ _ _
-
-theorem convMul_lift (F F' : Multiplicative G →* S) :
-    (WithConv.toConv (AddMonoidAlgebra.lift S S G F) * WithConv.toConv (AddMonoidAlgebra.lift S S G F')).ofConv =
-      AddMonoidAlgebra.lift S S G (F * F') := by
-  refine AddMonoidAlgebra.algHom_ext (fun v ↦ ?_) (Subsingleton.elim _ _)
-  rw [convMul_ofConv_single]
-  change AddMonoidAlgebra.lift S S G F _ * AddMonoidAlgebra.lift S S G F' _ = _
-  rw [ToricHeckeAlg.lift_single_one, ToricHeckeAlg.lift_single_one, ToricHeckeAlg.lift_single_one,
-    MonoidHom.mul_apply]
-
 def IsTorsPt (χ : AddMonoidAlgebra S G →ₐ[S] S) : Prop :=
   ∃ m : ℕ, (m : S) ≠ 0 ∧ ∀ v : G, χ (AddMonoidAlgebra.single v 1) ^ m = 1
-
-theorem isTorsPt_lift_iff (F : Multiplicative G →* S) :
-    IsTorsPt (AddMonoidAlgebra.lift S S G F) ↔ ToricHeckeAlg.IsTorsChar S F := by
-  simp only [IsTorsPt, ToricHeckeAlg.IsTorsChar, ToricHeckeAlg.lift_single_one]
-  constructor
-  · rintro ⟨m, hm, h⟩; exact ⟨m, hm, fun v ↦ by simpa using h (Multiplicative.toAdd v)⟩
-  · rintro ⟨m, hm, h⟩; exact ⟨m, hm, fun v ↦ h _⟩
 
 end conv
 
@@ -182,15 +78,6 @@ section fibre2pts
 variable {R R' : Type} [CommRing R] [CommRing R']
   {G G₀ : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)} {g₀ : G₀ ⟶ Spec (CommRingCat.of R)}
 
-theorem toBase_comp_fibreRestrict₂ {ι ι₀ : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (hι : ι = ι₀)
-    (Ψ : SchemeHomOver g g₀) {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
-    (x : SchemeHomOver s (RelativeGroupLaw.baseChangeStr ι g)) :
-    RelativeGroupLaw.baseChangePointToBase ι₀ (NeronModelInfra.schemeHomOverComp x (fibreRestrict₂ hι Ψ)) =
-      castOver (by rw [hι]) (NeronModelInfra.schemeHomOverComp (RelativeGroupLaw.baseChangePointToBase ι x) Ψ) := by
-  subst hι
-  rw [fibreRestrict₂_rfl, RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong]
-  rfl
-
 theorem fibreRestrict₂_mul {ι ι₀ : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (hι : ι = ι₀)
     (L : RelativeGroupLaw R g) (L₀ : RelativeGroupLaw R g₀) (Ψ : SchemeHomOver g g₀)
     {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
@@ -213,10 +100,6 @@ end fibre2pts
 section laws
 
 variable {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)}
-
-theorem castOver_mul' (L : RelativeGroupLaw R g) {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s')
-    (a b : SchemeHomOver s g) : castOver h (L.mul s a b) = L.mul s' (castOver h a) (castOver h b) := by
-  subst h; rfl
 
 theorem mul_eq_mul_of_eq (L Lc : RelativeGroupLaw R g) {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)}
     (h : s' = s) (hs : ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b) :
@@ -245,15 +128,6 @@ theorem isDominant_barPt (A : ValuationSubring (AlgebraicClosure ℚ)) : IsDomin
   rw [PrimeSpectrum.denseRange_comap_iff_ker_le_nilRadical, (RingHom.injective_iff_ker_eq_bot _).mp Subtype.val_injective]
   exact bot_le
 
-theorem mul_eq_mul_of_pts (L Lc : RelativeGroupLaw R g) {V : Type} [Add V] {s : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ _}
-    (pts : V ≃ SchemeHomOver s g)
-    (hL : ∀ v w : V, pts (v + w) = L.mul _ (pts v) (pts w)) (hLc : ∀ v w : V, pts (v + w) = Lc.mul _ (pts v) (pts w)) :
-    ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b := by
-  intro a b
-  obtain ⟨v, rfl⟩ := pts.surjective a
-  obtain ⟨w, rfl⟩ := pts.surjective b
-  rw [← hL, hLc]
-
 end laws
 
 namespace KRect
@@ -269,52 +143,6 @@ p2m_export "ModularCurve.NeronCompare.Tor.KRect" "lift"
 theorem red_lift (t m : ℕ) [NeZero m] (g : Fin t → ZMod m) : red t m (lift t m g) = g := by
   funext i
   simp [red_apply, lift, ZMod.intCast_zmod_cast]
-
-theorem red_map_eq_of_red_eq (t t' m : ℕ) (M₀ : (Fin t' → ℤ) →+ (Fin t → ℤ)) (z z' : Fin t' → ℤ)
-    (h : red t' m z = red t' m z') : red t m (M₀ z) = red t m (M₀ z') := by
-  have hd : ∀ i, (m : ℤ) ∣ z i - z' i := by
-    intro i
-    have hi := congrFun h i
-    rw [red_apply, red_apply] at hi
-    exact (ZMod.intCast_eq_intCast_iff_dvd_sub (z' i) (z i) m).mp hi.symm
-  choose w hw using hd
-  have hz : z = z' + (m : ℤ) • (fun i => w i) := by
-    funext i; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; have := hw i; omega
-  funext i
-  rw [red_apply, red_apply, hz, map_add, map_zsmul, Pi.add_apply, Pi.smul_apply, smul_eq_mul, Int.cast_add,
-    Int.cast_mul, Int.cast_natCast, ZMod.natCast_self, zero_mul, add_zero]
-
-def redHom (t t' m : ℕ) [NeZero m] (M₀ : (Fin t' → ℤ) →+ (Fin t → ℤ)) : (Fin t' → ZMod m) →+ (Fin t → ZMod m) where
-  toFun g := red t m (M₀ (lift t' m g))
-  map_zero' := by
-    have h : red t' m (lift t' m 0) = red t' m 0 := by rw [red_lift, map_zero]
-    rw [red_map_eq_of_red_eq t t' m M₀ _ _ h, map_zero, map_zero]
-  map_add' g g' := by
-    have h : red t' m (lift t' m (g + g')) = red t' m (lift t' m g + lift t' m g') := by
-      rw [red_lift, map_add, red_lift, red_lift]
-    rw [red_map_eq_of_red_eq t t' m M₀ _ _ h, map_add, map_add]
-
-theorem redHom_red (t t' m : ℕ) [NeZero m] (M₀ : (Fin t' → ℤ) →+ (Fin t → ℤ)) (z : Fin t' → ℤ) :
-    redHom t t' m M₀ (red t' m z) = red t m (M₀ z) := by
-  show red t m (M₀ (lift t' m (red t' m z))) = red t m (M₀ z)
-  apply red_map_eq_of_red_eq
-  rw [red_lift]
-
-theorem conv_single {S T : Type} [CommRing S] [CommRing T] [Algebra S T] {M : Type} [AddCommMonoid M]
-    (χ ψ : WithConv (AddMonoidAlgebra S M →ₐ[S] T)) (g : M) :
-    (χ * ψ).ofConv (AddMonoidAlgebra.single g 1) = χ.ofConv (AddMonoidAlgebra.single g 1) * ψ.ofConv (AddMonoidAlgebra.single g 1) := by
-  rw [AlgHom.convMul_def]
-  simp [AddMonoidAlgebra.comul_single, Algebra.TensorProduct.lmul'_apply_tmul]
-
-theorem conv_comp_mapDomain {S T : Type} [CommRing S] [CommRing T] [Algebra S T] {M N : Type} [AddCommMonoid M] [AddCommMonoid N]
-    (f : M →+ N) (χ ψ : WithConv (AddMonoidAlgebra S N →ₐ[S] T)) :
-    (χ * ψ).ofConv.comp (AddMonoidAlgebra.mapDomainAlgHom S S f) =
-      (WithConv.toConv (χ.ofConv.comp (AddMonoidAlgebra.mapDomainAlgHom S S f)) *
-        WithConv.toConv (ψ.ofConv.comp (AddMonoidAlgebra.mapDomainAlgHom S S f))).ofConv := by
-  refine AddMonoidAlgebra.algHom_ext ?_ (Subsingleton.elim _ _)
-  intro g
-  rw [AlgHom.comp_apply, AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single, conv_single, conv_single]
-  simp only [WithConv.ofConv_toConv, AlgHom.comp_apply, AddMonoidAlgebra.mapDomainAlgHom_apply, AddMonoidAlgebra.mapDomain_single]
 
 end KRect
 
@@ -443,9 +271,6 @@ noncomputable def algCharPt (S B : Type) [CommRing S] [CommRing B] [Algebra S B]
 
 @[scoped simp] theorem algCharPt_coe (S B : Type) [CommRing S] [CommRing B] [Algebra S B] (χ : B →ₐ[S] S) :
     (algCharPt S B χ).1 = Spec.map (CommRingCat.ofHom χ.toRingHom) := rfl
-
-theorem torusPt_eq_algCharPt (S : Type) [Field S] (t : ℕ) (χ : torusCoord S t →ₐ[S] S) : torusPt S t χ = algCharPt S _ χ :=
-  Subtype.ext rfl
 
 noncomputable def redPt (σ : Spec (CommRingCat.of ↥A) ⟶ base p) (P : SchemeHomOver (𝟙 _) (RelativeGroupLaw.baseChangeStr σ g)) :
     SchemeHomOver (𝟙 _) (RelativeGroupLaw.baseChangeStr (resPt A ≫ σ) g) :=

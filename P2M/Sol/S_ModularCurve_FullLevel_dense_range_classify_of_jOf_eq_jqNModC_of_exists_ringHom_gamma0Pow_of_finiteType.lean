@@ -117,9 +117,6 @@ theorem algebraMap_mem_closure_range (φ : B →ₐ[A] K₀) (z : L) :
 noncomputable def rangeField (φ : B →ₐ[A] K₀) : IntermediateField L K₀ :=
   (Subfield.closure (Set.range φ)).toIntermediateField (algebraMap_mem_closure_range L φ)
 
-theorem mem_rangeField_iff (φ : B →ₐ[A] K₀) (k : K₀) :
-    k ∈ rangeField L φ ↔ k ∈ Subfield.closure (Set.range φ) := Iff.rfl
-
 theorem apply_mem_rangeField (φ : B →ₐ[A] K₀) (b : B) : φ b ∈ rangeField L φ :=
   Subfield.subset_closure ⟨b, rfl⟩
 

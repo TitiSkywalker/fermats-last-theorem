@@ -46,9 +46,6 @@ abbrev π : E X ⟶ Spec (CommRingCat.of k) := WeierstrassProjModel.projModelStr
 abbrev t₀ (k : Type) [Field k] : Spec (CommRingCat.of k) ⟶ Spec (CommRingCat.of k) :=
   Spec.map (CommRingCat.ofHom (algebraMap k k))
 
-theorem t₀_eq (k : Type) [Field k] : t₀ k = 𝟙 _ := by
-  simp only [t₀, Algebra.algebraMap_self, CommRingCat.ofHom_id, Spec.map_id]
-
 scoped instance isProper_π : IsProper (π X) := WeierstrassProjModel.projModelStrCR_isProper X.toProjective
 
 scoped instance smooth_π : Smooth (π X) := WeierstrassProjModel.projModelStrCR_smooth X.toProjective

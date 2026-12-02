@@ -44,9 +44,6 @@ theorem entriesLE_neg {A : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)} {e : W
   rw [Matrix.neg_apply, Valuation.map_neg]
   exact hA i j
 
-theorem entriesLE_mono {A : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)} {e e' : WithZero (Multiplicative ℤ)}
-    (h : e ≤ e') (hA : EntriesLE v A e) : EntriesLE v A e' := fun i j => (hA i j).trans h
-
 theorem entriesLE_one_of_mem {k : LocalGL3 v} (hk : k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v) :
     EntriesLE v (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 1 ∧
       EntriesLE v ((k⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) 1 :=
@@ -81,41 +78,6 @@ def principalCongruence3 (m : ℕ) : Subgroup (LocalGL3 v) where
     rw [hid]
     simpa only [one_mul] using entriesLE_mul v (entriesLE_one_of_mem v ha).2 (entriesLE_neg v ha')
 
-theorem mem_principalCongruence3_iff {m : ℕ} {k : LocalGL3 v} :
-    k ∈ principalCongruence3 v m ↔ k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v ∧
-      EntriesLE v ((k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1) (WithZero.exp (-(m : ℤ))) :=
-  Iff.rfl
-
-theorem principalCongruence3_le_localMaximalCompact3 (m : ℕ) :
-    principalCongruence3 v m ≤ localMaximalCompact3 (𝓞 ℚ) ℚ v := fun _ hk => hk.1
-
-theorem principalCongruence3_antitone {m m' : ℕ} (h : m ≤ m') :
-    principalCongruence3 v m' ≤ principalCongruence3 v m := fun _ hk =>
-  ⟨hk.1, entriesLE_mono v (WithZero.exp_le_exp.mpr (by omega)) hk.2⟩
-
-theorem conj_mem_principalCongruence3 {m : ℕ} {k g : LocalGL3 v} (hk : k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v)
-    (hg : g ∈ principalCongruence3 v m) : k * g * k⁻¹ ∈ principalCongruence3 v m := by
-  refine ⟨mul_mem (mul_mem hk hg.1) (inv_mem hk), ?_⟩
-  have hid : ((k * g * k⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1 =
-      (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) *
-        ((g : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1) *
-        ((k⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) := by
-    rw [Units.val_mul, Units.val_mul, mul_sub, sub_mul, mul_one, Units.mul_inv]
-  rw [hid]
-  have h1 := entriesLE_mul v (entriesLE_one_of_mem v hk).1 hg.2
-  have h2 := entriesLE_mul v h1 (entriesLE_one_of_mem v hk).2
-  simpa only [one_mul, mul_one] using h2
-
-theorem isOpen_setOf_forall_entry_mem {S : Set (v.adicCompletion ℚ)} (hS : IsOpen S) :
-    IsOpen {A : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ) | ∀ i j, A i j ∈ S} := by
-  have h : {A : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ) | ∀ i j, A i j ∈ S} =
-      ⋂ i, ⋂ j, (fun A : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ) => A i j) ⁻¹' S := by
-    ext A
-    simp only [Set.mem_setOf_eq, Set.mem_iInter, Set.mem_preimage]
-  rw [h]
-  exact isOpen_iInter_of_finite fun i => isOpen_iInter_of_finite fun j =>
-    hS.preimage (continuous_id.matrix_elem i j)
-
 theorem exists_setOf_forall_entry_sub_le_subset_of_isOpen
     {A : Set (Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))} (hA : IsOpen A)
     {C : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)} (hC : C ∈ A) :
@@ -136,23 +98,6 @@ theorem exists_setOf_forall_entry_sub_le_subset_of_isOpen
   have h2 : (jj i l).toNat ≤ Finset.univ.sup fun p : Fin 3 × Fin 3 => (jj p.1 p.2).toNat :=
     Finset.le_sup (f := fun p : Fin 3 × Fin 3 => (jj p.1 p.2).toNat) (Finset.mem_univ (i, l))
   exact (hX i l).trans (WithZero.exp_le_exp.mpr (by omega))
-
-theorem isOpen_principalCongruence3 (m : ℕ) : IsOpen (principalCongruence3 v m : Set (LocalGL3 v)) := by
-  have hball1 : IsOpen {x : v.adicCompletion ℚ | Valued.v x ≤ 1} := by
-    simpa only [sub_zero, neg_zero, WithZero.exp_zero] using (isClopen_setOf_valued_sub_le v 0 0).isOpen
-  have hballm : IsOpen {x : v.adicCompletion ℚ | Valued.v x ≤ WithZero.exp (-(m : ℤ))} := by
-    simpa only [sub_zero] using (isClopen_setOf_valued_sub_le v 0 (m : ℤ)).isOpen
-  have h1 : IsOpen ((fun k : LocalGL3 v => (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) ⁻¹'
-      {A | ∀ i j, A i j ∈ {x : v.adicCompletion ℚ | Valued.v x ≤ 1}}) :=
-    (isOpen_setOf_forall_entry_mem v hball1).preimage Units.continuous_val
-  have h2 : IsOpen ((fun k : LocalGL3 v => ((k⁻¹ : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ))) ⁻¹'
-      {A | ∀ i j, A i j ∈ {x : v.adicCompletion ℚ | Valued.v x ≤ 1}}) :=
-    (isOpen_setOf_forall_entry_mem v hball1).preimage Units.continuous_coe_inv
-  have h3 : IsOpen ((fun k : LocalGL3 v => (k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1) ⁻¹'
-      {A | ∀ i j, A i j ∈ {x : v.adicCompletion ℚ | Valued.v x ≤ WithZero.exp (-(m : ℤ))}}) :=
-    (isOpen_setOf_forall_entry_mem v hballm).preimage (Units.continuous_val.sub continuous_const)
-  convert (h1.inter h2).inter h3 using 1
-  rfl
 
 theorem exists_principalCongruence3_le_of_isOpen (U : Subgroup (LocalGL3 v)) (hU : IsOpen (U : Set (LocalGL3 v))) :
     ∃ m : ℕ, principalCongruence3 v m ≤ U := by
@@ -182,19 +127,6 @@ theorem exists_principalCongruence3_le_of_isOpen (U : Subgroup (LocalGL3 v)) (hU
   rw [Units.embedProduct_apply]
   exact hABT ⟨hA₀A (hj₁ (hball hk j₁ (le_max_left _ _))),
     hB₀B (hj₂ (hball (inv_mem hk) j₂ (le_max_right _ _)))⟩
-
-theorem exists_level_of_smooth {W : LocalGL3 v → ℂ}
-    (hsm : ∃ Uv : Subgroup (LocalGL3 v), IsOpen (Uv : Set (LocalGL3 v)) ∧ ∀ u ∈ Uv, ∀ g, W (g * u) = W g) :
-    ∃ m : ℕ, ∀ u ∈ principalCongruence3 v m, ∀ g, W (g * u) = W g := by
-  obtain ⟨Uv, hUo, hUW⟩ := hsm
-  obtain ⟨m, hm⟩ := exists_principalCongruence3_le_of_isOpen v Uv hUo
-  exact ⟨m, fun u hu g => hUW u (hm hu) g⟩
-
-theorem coe_iotaGL_diagUnitGL2 (u : (v.adicCompletion ℚ)ˣ) :
-    ((iotaGL (diagUnitGL2 u) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
-      Matrix.diagonal ![(u : v.adicCompletion ℚ), 1, 1] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [embedMat2, diagUnitGL2]
 
 end LocalZetaRational
 

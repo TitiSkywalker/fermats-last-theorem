@@ -545,13 +545,6 @@ def sectionsPushforwardEquiv (U : X.Opens) :
         (algebraOfHom (i ≫ x) (i ⁻¹ᵁ U)).algebraMap r • (show Γ(N, i ⁻¹ᵁ U) from m)
       rw [algebraMap_pushforward_eq] }
 
-theorem pushforward_map_apply {U V : X.Opens} (f : V ⟶ U) (m : Γ((Scheme.Modules.pushforward i).obj N, U)) :
-    ((Scheme.Modules.pushforward i).obj N).presheaf.map f.op m =
-      N.presheaf.map ((Opens.map i.base).map f).op (show Γ(N, i ⁻¹ᵁ U) from m) := rfl
-
-theorem map_eq_map {U V : Y.Opens} (f g : V ⟶ U) (m : Γ(N, U)) : N.presheaf.map f.op m = N.presheaf.map g.op m := by
-  rw [Subsingleton.elim f g]
-
 theorem nonempty_linearEquiv_sectionsOf_pushforward
     {k : Type u} [Field k] {X Y : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of k)) (y : Y ⟶ Spec (CommRingCat.of k))
     (i : Y ⟶ X) [IsAffineHom i] (hi : i ≫ x = y) (N : Y.Modules) (𝒱 : X.TwoAffineOpenCover) :
@@ -715,9 +708,6 @@ noncomputable def biprodSectionsEquiv (U : X.Opens) :
           (algebraOfHom x U).algebraMap r • (biprod.snd : M ⊞ M' ⟶ M').app U m)
       rw [Scheme.Modules.Hom.app_smul, Scheme.Modules.Hom.app_smul] }
 
-theorem biprodSectionsEquiv_apply (U : X.Opens) (m : Γ(M ⊞ M', U)) :
-    biprodSectionsEquiv x M M' U m = ((biprod.fst : M ⊞ M' ⟶ M).app U m, (biprod.snd : M ⊞ M' ⟶ M').app U m) := rfl
-
 end Biprod
 
 theorem nonempty_linearEquiv_sectionsOf_biprod
@@ -806,13 +796,6 @@ noncomputable def app1 {M N : X.Modules} (φ : M ⟶ N) : (𝒱.sectionsOf x M).
 
 noncomputable def app01 {M N : X.Modules} (φ : M ⟶ N) : (𝒱.sectionsOf x M).M01 →ₗ[k] (𝒱.sectionsOf x N).M01 :=
   appₗ x φ (𝒱.U0 ⊓ 𝒱.U1)
-
-theorem app0_apply {M N : X.Modules} (φ : M ⟶ N) (m : Γ(M, 𝒱.U0)) :
-    app0 x 𝒱 φ (show (𝒱.sectionsOf x M).M0 from m) = φ.app 𝒱.U0 m := rfl
-theorem app1_apply {M N : X.Modules} (φ : M ⟶ N) (m : Γ(M, 𝒱.U1)) :
-    app1 x 𝒱 φ (show (𝒱.sectionsOf x M).M1 from m) = φ.app 𝒱.U1 m := rfl
-theorem app01_apply {M N : X.Modules} (φ : M ⟶ N) (m : Γ(M, 𝒱.U0 ⊓ 𝒱.U1)) :
-    app01 x 𝒱 φ (show (𝒱.sectionsOf x M).M01 from m) = φ.app (𝒱.U0 ⊓ 𝒱.U1) m := rfl
 
 theorem app01_comp_cechDiff {M N : X.Modules} (φ : M ⟶ N) :
     app01 x 𝒱 φ ∘ₗ (𝒱.sectionsOf x M).cechDiff

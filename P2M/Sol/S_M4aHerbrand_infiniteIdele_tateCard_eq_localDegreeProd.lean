@@ -65,10 +65,6 @@ abbrev oneTensorInf (τ : L ≃ₐ[K] L) :
   (Algebra.TensorProduct.congr
     (AlgEquiv.refl : InfiniteAdeleRing K ≃ₐ[K] InfiniteAdeleRing K) τ).toRingEquiv
 
-omit [NumberField K] [NumberField L] in
-theorem oneTensorInf_tmul (τ : L ≃ₐ[K] L) (x : InfiniteAdeleRing K) (l : L) :
-    oneTensorInf K L τ (x ⊗ₜ l) = x ⊗ₜ τ l := rfl
-
 def actInf (τ : L ≃ₐ[K] L) : InfiniteAdeleRing L ≃+* InfiniteAdeleRing L :=
   (teInf K L).symm.trans ((oneTensorInf K L τ).trans (teInf K L))
 
@@ -127,11 +123,6 @@ def piVInf (v : InfinitePlace K) :
     ((w : {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v}) → w.1.Completion) :=
   RingHom.pi fun w => Pi.evalRingHom (fun w' : InfinitePlace L => w'.Completion) w.1
 
-omit [NumberField K] [NumberField L] in
-theorem piVInf_apply (v : InfinitePlace K) (y : InfiniteAdeleRing L)
-    (w : {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v}) :
-    piVInf K L v y w = y w.1 := rfl
-
 abbrev placeEq (v : InfinitePlace K) :
     (v.Completion ⊗[K] L) ≃+*
     ((w : {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v}) → w.1.Completion) :=
@@ -147,10 +138,6 @@ theorem piVInf_teInf (v : InfinitePlace K) (z : (InfiniteAdeleRing K) ⊗[K] L) 
 abbrev oneTensorV (v : InfinitePlace K) (τ : L ≃ₐ[K] L) :
     (v.Completion ⊗[K] L) ≃+* (v.Completion ⊗[K] L) :=
   (Algebra.TensorProduct.congr (AlgEquiv.refl : v.Completion ≃ₐ[K] v.Completion) τ).toRingEquiv
-
-omit [NumberField K] [NumberField L] in
-theorem oneTensorV_tmul (v : InfinitePlace K) (τ : L ≃ₐ[K] L) (a : v.Completion) (l : L) :
-    oneTensorV K L v τ (a ⊗ₜ l) = a ⊗ₜ τ l := rfl
 
 def rhoVInf (v : InfinitePlace K) (τ : L ≃ₐ[K] L) :
     ((w : {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v}) → w.1.Completion) ≃+*
@@ -193,9 +180,6 @@ def kerCongr (e : A ≃+ B) (f : A →+ A) (f' : B →+ B) (hf : ∀ a, f' (e a)
   right_inv y := Subtype.ext (e.apply_symm_apply (y : B))
   map_add' x y := Subtype.ext (map_add e (x : A) (y : A))
 
-theorem coe_kerCongr (e : A ≃+ B) (f : A →+ A) (f' : B →+ B) (hf : ∀ a, f' (e a) = e (f a))
-    (x : f.ker) : ((kerCongr e f f' hf x : f'.ker) : B) = e x := rfl
-
 theorem coe_kerCongr_symm (e : A ≃+ B) (f : A →+ A) (f' : B →+ B) (hf : ∀ a, f' (e a) = e (f a))
     (y : f'.ker) : (((kerCongr e f f' hf).symm y : f.ker) : A) = e.symm y := rfl
 
@@ -236,16 +220,6 @@ section Dock
 
 variable (σ : L ≃ₐ[K] L)
 variable (Φ : (InfiniteAdeleRing L)ˣ ≃* (InfiniteAdeleRing L)ˣ)
-
-omit [NumberField K] [NumberField L] in
-
-theorem regroupUnits_coe (u : (InfiniteAdeleRing L)ˣ) (v : InfinitePlace K)
-    (w : {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v}) :
-    ((regroupUnits K L u v :
-      ((w : {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v}) →
-        w.1.Completion)ˣ) :
-      (w : {w : InfinitePlace L // InfinitePlace.comap w (algebraMap K L) = v}) →
-        w.1.Completion) w = (u : InfiniteAdeleRing L) w.1 := rfl
 
 omit [NumberField K] [NumberField L] in
 

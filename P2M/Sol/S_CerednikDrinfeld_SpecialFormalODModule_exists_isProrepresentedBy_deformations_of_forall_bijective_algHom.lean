@@ -66,16 +66,6 @@ theorem isIso_symm {f : X.Hom Y} (hf : f.IsIso) :
   obtain ⟨g, h₁, h₂⟩ := hf
   exact ⟨g, ⟨f, h₂, h₁⟩, h₁, h₂⟩
 
-theorem isIso_map (r : A →+* A') {f : X.Hom Y} (hf : f.IsIso) : (f.map r).IsIso := by
-  obtain ⟨g, hg₁, hg₂⟩ := hf
-  refine ⟨g.map r, FormalODModule.Hom.ext ?_, FormalODModule.Hom.ext ?_⟩
-  · have e1 := congrArg FormalODModule.Hom.toSeries hg₁
-    simp only [comp_toSeries, id_toSeries, map_toSeries] at e1 ⊢
-    rw [← Series.map_comp r _ _ (hom_cc f), e1, Series.map_id]
-  · have e2 := congrArg FormalODModule.Hom.toSeries hg₂
-    simp only [comp_toSeries, id_toSeries, map_toSeries] at e2 ⊢
-    rw [← Series.map_comp r _ _ (hom_cc g), e2, Series.map_id]
-
 def castHom {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A} (w : X.Hom Y) :
     X'.Hom Y :=
   ⟨w.toSeries, by rw [← h]; exact w.isODHom⟩
@@ -95,13 +85,6 @@ def castHomR {X Y Y' : FormalODModule q A} (h : Y = Y') (w : X.Hom Y) : X.Hom Y'
 
 @[scoped simp] theorem castHomR_toSeries {X Y Y' : FormalODModule q A} (h : Y = Y') (w : X.Hom Y) :
     (castHomR h w).toSeries = w.toSeries := rfl
-
-theorem castHomR_isIso {X Y Y' : FormalODModule q A} (h : Y = Y') (w : X.Hom Y) (hw : w.IsIso) :
-    (castHomR h w).IsIso := by
-  subst h
-  have : castHomR rfl w = w := FormalODModule.Hom.ext rfl
-  rw [this]
-  exact hw
 
 end homs
 

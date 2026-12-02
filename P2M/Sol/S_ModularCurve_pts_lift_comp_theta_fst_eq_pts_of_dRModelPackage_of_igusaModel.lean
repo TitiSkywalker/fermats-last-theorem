@@ -546,11 +546,6 @@ variable {R₀ : Type} [CommRing R₀] {C₁ C₂ : Scheme.{0}}
   {c₁ : C₁ ⟶ Spec (CommRingCat.of R₀)} {c₂ : C₂ ⟶ Spec (CommRingCat.of R₀)}
   (ε₂ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R₀))) c₂)
 
-def inverseIso {𝒞 : Type*} [Category 𝒞] [MonoidalCategory 𝒞] [SymmetricCategory 𝒞]
-    {X X' Q Q' : 𝒞} (eX : X ≅ X') (hQ : X ⊗ Q ≅ 𝟙_ 𝒞) (hQ' : X' ⊗ Q' ≅ 𝟙_ 𝒞) : Q ≅ Q' :=
-  (ρ_ Q).symm ≪≫ whiskerLeftIso Q hQ'.symm ≪≫ (α_ Q X' Q').symm ≪≫
-    whiskerRightIso ((β_ Q X') ≪≫ whiskerRightIso eX.symm Q ≪≫ hQ) Q' ≪≫ λ_ Q'
-
 theorem rigSection_snd {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of R₀)) :
     rigSection c₂ t ε₂ ≫ pullback.snd c₂ t = 𝟙 T := by
   simp only [rigSection, pullback.lift_snd]

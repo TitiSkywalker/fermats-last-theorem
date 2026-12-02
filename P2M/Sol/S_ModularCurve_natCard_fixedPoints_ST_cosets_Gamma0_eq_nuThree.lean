@@ -12,7 +12,6 @@ def V (s : ℤ) : SL(2, ℤ) := ⟨!![0, -1; 1, s], by norm_num [Matrix.det_fin_
 
 def gl (l : ℤ) : SL(2, ℤ) := ⟨!![l, -1; 1, 0], by norm_num [Matrix.det_fin_two_of]⟩
 
-theorem V_zero : V 0 = S := by decide
 theorem V_one : V 1 = S * T := by decide
 
 @[scoped simp] theorem V_00 (s : ℤ) : (V s) 0 0 = 0 := rfl
@@ -107,15 +106,6 @@ theorem toFixed_surjective (s : ℤ) : Function.Surjective (toFixed N s) := by
 
 theorem card_fixed_eq (s : ℤ) : Nat.card (Fixed N s) = Nat.card (Roots N s) :=
   (Nat.card_congr (Equiv.ofBijective _ ⟨toFixed_injective N s, toFixed_surjective N s⟩)).symm
-
-theorem card_fixed_S :
-    Nat.card {x : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N // ModularGroup.S • x = x} =
-      ModularCurve.nuTwo N := by
-  have h : Nat.card {y : X N // S • y = y} = Nat.card (Roots N 0) := by
-    rw [← V_zero]; exact card_fixed_eq N 0
-  refine h.trans ?_
-  unfold ModularCurve.nuTwo
-  exact Nat.card_congr (Equiv.subtypeEquivRight fun x => by simp)
 
 theorem card_fixed_ST :
     Nat.card {x : SL(2, ℤ) ⧸ CongruenceSubgroup.Gamma0 N //

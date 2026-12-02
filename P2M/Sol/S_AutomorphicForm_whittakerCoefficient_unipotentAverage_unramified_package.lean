@@ -379,8 +379,6 @@ theorem sum_option_eq_of_isHeckeCosetEigenfunctionAt
 def singleAdele (v : HeightOneSpectrum (𝓞 F)) (t : v.adicCompletion F) : AdeleRing (𝓞 F) F :=
   ((0 : InfiniteAdeleRing F), splice (𝓞 F) F v (0 : FiniteAdeleRing (𝓞 F) F) t)
 
-theorem singleAdele_fst (v : HeightOneSpectrum (𝓞 F)) (t : v.adicCompletion F) : (singleAdele v t).1 = 0 := rfl
-
 theorem singleAdele_snd_self (v : HeightOneSpectrum (𝓞 F)) (t : v.adicCompletion F) : (singleAdele v t).2 v = t := by
   show splice (𝓞 F) F v 0 t v = t
   simp

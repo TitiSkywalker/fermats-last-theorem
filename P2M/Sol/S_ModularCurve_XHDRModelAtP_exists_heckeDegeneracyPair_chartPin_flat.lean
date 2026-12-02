@@ -51,18 +51,6 @@ theorem flat_morphismRestrict_of_le {X Y : Scheme.{u}} (f : X ⟶ Y) {V W : Y.Op
     [hf : Flat (f ∣_ V)] : Flat (f ∣_ W) :=
   morphismRestrict_of_le (P := @Flat) f hWV hf
 
-theorem locallyOfFinitePresentation_morphismRestrict_of_le {X Y : Scheme.{u}} (f : X ⟶ Y) {V W : Y.Opens}
-    (hWV : W ≤ V) [hf : LocallyOfFinitePresentation (f ∣_ V)] : LocallyOfFinitePresentation (f ∣_ W) :=
-  morphismRestrict_of_le (P := @LocallyOfFinitePresentation) f hWV hf
-
-theorem finrank_morphismRestrict_eq_of_le {X Y : Scheme.{u}} (f : X ⟶ Y) [IsFinite f] {V W : Y.Opens} (hWV : W ≤ V)
-    [Flat (f ∣_ V)] (y : Y) (hyW : y ∈ W) :
-    haveI : Flat (f ∣_ W) := flat_morphismRestrict_of_le f hWV
-    (f ∣_ W).finrank ⟨y, hyW⟩ = (f ∣_ V).finrank ⟨y, hWV hyW⟩ := by
-  haveI : Flat (f ∣_ W) := flat_morphismRestrict_of_le f hWV
-  rw [AlgebraicGeometry.Scheme.Hom.finrank_morphismRestrict_eq_finrank f W y hyW,
-    AlgebraicGeometry.Scheme.Hom.finrank_morphismRestrict_eq_finrank f V y (hWV hyW)]
-
 end H5Aux
 
 namespace H5Aux
@@ -75,11 +63,6 @@ theorem coeffEmb_qExpand (L : Type*) [Field L] [Algebra ℚ L] (n : ℕ) [NeZero
   · obtain ⟨m, rfl⟩ := hk
     rw [ModularCurve.qExpand_coeff_mul, ModularCurve.qExpand_coeff_mul, ModularCurve.coeffEmb_coeff]
   · rw [ModularCurve.qExpand_coeff_of_not_dvd n _ hk, ModularCurve.qExpand_coeff_of_not_dvd n _ hk, map_zero]
-
-theorem finite_of_coe_eq {F F' : Type*} [CommRing F] [CommRing F'] (φ ψ : F →+* F') (h : ⇑φ = ⇑ψ) (hφ : φ.Finite) :
-    ψ.Finite := by
-  obtain rfl : φ = ψ := RingHom.ext (congrFun h)
-  exact hφ
 
 end H5Aux
 
@@ -206,53 +189,10 @@ end H5Aux
 
 namespace H5Aux
 
-theorem morphismRestrict_isoComp_iff {P : MorphismProperty Scheme.{u}} [P.RespectsIso]
-    {X' X Y : Scheme.{u}} (e : X' ⟶ X) [IsIso e] (m : X ⟶ Y) (V : Y.Opens) :
-    P ((e ≫ m) ∣_ V) ↔ P (m ∣_ V) := by
-  rw [morphismRestrict_comp]
-  have hiso : IsIso (e ∣_ m ⁻¹ᵁ V) := (isPullback_morphismRestrict e (m ⁻¹ᵁ V)).isIso_fst_of_isIso
-  haveI := hiso
-  exact MorphismProperty.cancel_left_of_respectsIso P (e ∣_ m ⁻¹ᵁ V) (m ∣_ V)
-
-theorem flat_morphismRestrict_isoComp_iff {X' X Y : Scheme.{u}} (e : X' ⟶ X) [IsIso e] (m : X ⟶ Y) (V : Y.Opens) :
-    Flat ((e ≫ m) ∣_ V) ↔ Flat (m ∣_ V) :=
-  morphismRestrict_isoComp_iff (P := @Flat) e m V
-
-theorem locallyOfFinitePresentation_morphismRestrict_isoComp_iff {X' X Y : Scheme.{u}} (e : X' ⟶ X) [IsIso e] (m : X ⟶ Y)
-    (V : Y.Opens) :
-    LocallyOfFinitePresentation ((e ≫ m) ∣_ V) ↔ LocallyOfFinitePresentation (m ∣_ V) :=
-  morphismRestrict_isoComp_iff (P := @LocallyOfFinitePresentation) e m V
-
-theorem finrank_isoComp_eq {X' X Y : Scheme.{u}} (e : X' ⟶ X) [IsIso e] (m : X ⟶ Y) [IsFinite m] (V : Y.Opens)
-    [Flat (m ∣_ V)] (y : Y) (hy : y ∈ V) :
-    (e ≫ m).finrank y = m.finrank y := by
-  haveI : Flat ((e ≫ m) ∣_ V) := (flat_morphismRestrict_isoComp_iff e m V).mpr inferInstance
-  haveI : IsFinite (e ≫ m) := inferInstance
-  rw [← AlgebraicGeometry.Scheme.Hom.finrank_morphismRestrict_eq_finrank (e ≫ m) V y hy,
-    ← AlgebraicGeometry.Scheme.Hom.finrank_morphismRestrict_eq_finrank m V y hy]
-  have h : (e ≫ m) ∣_ V = (e ∣_ m ⁻¹ᵁ V) ≫ m ∣_ V := morphismRestrict_comp e m V
-  have hiso : IsIso (e ∣_ m ⁻¹ᵁ V) := (isPullback_morphismRestrict e (m ⁻¹ᵁ V)).isIso_fst_of_isIso
-  rw [h]
-  haveI := hiso
-  exact congrFun (Scheme.Hom.finrank_comp_left_of_isIso (e ∣_ m ⁻¹ᵁ V) (m ∣_ V)) ⟨y, hy⟩
-
 end H5Aux
 
 namespace H5Asm
 open AlgebraicCurve.TwoChartIntegralModel
-
-def restrictA (A : Type) {L : Type} [CommRing A] [Field L] [Algebra A L] {E E' : Type} [Field E] [Field E']
-    [Algebra L E] [Algebra L E'] [Algebra A E] [Algebra A E'] [IsScalarTower A L E] [IsScalarTower A L E']
-    (f : E →ₐ[L] E') : E →ₐ[A] E' :=
-  { f.toRingHom with
-    commutes' := fun a => by
-      change f (algebraMap A E a) = algebraMap A E' a
-      rw [IsScalarTower.algebraMap_eq A L E, IsScalarTower.algebraMap_eq A L E', RingHom.comp_apply, RingHom.comp_apply,
-        AlgHom.commutes] }
-
-theorem restrictA_apply {A L : Type} [CommRing A] [Field L] [Algebra A L] {E E' : Type} [Field E] [Field E']
-    [Algebra L E] [Algebra L E'] [Algebra A E] [Algebra A E'] [IsScalarTower A L E] [IsScalarTower A L E']
-    (f : E →ₐ[L] E') (x : E) : restrictA A f x = f x := rfl
 
 end H5Asm
 

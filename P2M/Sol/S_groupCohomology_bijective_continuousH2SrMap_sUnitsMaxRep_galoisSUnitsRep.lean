@@ -43,8 +43,6 @@ private def _root_.P2MBridge.val (x : SU S) : ℚbˣ := ((Additive.toMul x : ↥
 p2m_export "P2MBridge" "val"
 lemma val_injective : Function.Injective (val S) := fun _ _ h => Additive.toMul.injective (Subtype.ext h)
 lemma val_add (x y : SU S) : val S (x + y) = val S x * val S y := rfl
-lemma val_sub (x y : SU S) : val S (x - y) = val S x / val S y := by
-  simp only [val, toMul_sub, Subgroup.coe_div]
 lemma val_zero : val S 0 = 1 := rfl
 
 def act (g : ↥U) (x : SU S) : SU S := Additive.ofMul ((g : Γ) • Additive.toMul x)
@@ -62,10 +60,6 @@ lemma dU₁_apply (Y : ↥U → SU S) (g h : ↥U) : dU₁ S L Y (g, h) = act S 
 def valE (x : ES S L) : ℚbˣ := sUnitsMaxRep.val S L x
 
 lemma valE_injective : Function.Injective (valE S L) := fun _ _ h => Subtype.ext (Additive.toMul.injective h)
-lemma valE_add (x y : ES S L) : valE S L (x + y) = valE S L x * valE S L y := rfl
-lemma valE_sub (x y : ES S L) : valE S L (x - y) = valE S L x / valE S L y := rfl
-lemma valE_ρ (g : ↥U) (x : ES S L) : valE S L ((ES S L).ρ g x) = (g : Γ) • valE S L x := rfl
-
 def dE₁ (Y : ↥U → ES S L) : ↥U × ↥U → ES S L := (d₁₂ (ES S L)).hom Y
 
 lemma dE₁_apply (Y : ↥U → ES S L) (g h : ↥U) : dE₁ S L Y (g, h) = (ES S L).ρ g (Y h) - Y (g * h) + Y g :=

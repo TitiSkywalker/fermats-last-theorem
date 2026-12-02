@@ -199,16 +199,6 @@ theorem eq_ζ_of_chartLaw (n : ℕ) (h : Matrix.GeneralLinearGroup (Fin 2) K)
     rw [CommRingCat.ofHom_id]; exact Spec.map_id _
   simpa only [hid, Category.id_comp] using key
 
-theorem isChartDatum_id_iff (n : ℕ) (d : DeligneDatum (K := K) π (An 𝒪 π r n)) :
-    IsChartDatum π r g₁ n (An 𝒪 π r n) (AlgHom.id 𝒪 (An 𝒪 π r n)) d ↔
-    (d.line (stdFullLattice K) =
-            Submodule.span ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) {((Ideal.Quotient.mkₐ 𝒪 (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) (chartERing.ξ 𝒪 π r)) ⊗ₜ[𝒪] stdBasisVec K 0 + (1 : ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) ⊗ₜ[𝒪] stdBasisVec K 1} ∧
-          d.line (FullLattice.act g₁ (stdFullLattice K)) =
-            (Submodule.span ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) {(1 : ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) ⊗ₜ[𝒪] stdBasisVec K 0 + ((Ideal.Quotient.mkₐ 𝒪 (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) (chartERing.η 𝒪 π r)) ⊗ₜ[𝒪] stdBasisVec K 1}).map
-              (actBaseChange ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) g₁ (stdFullLattice K)).toLinearMap ∧
-          d.InEdgeChart π (FullLattice.act g₁ (stdFullLattice K)) (stdFullLattice K)) :=
-  Iff.rfl
-
 theorem isOpenImmersion_of_chartLaw (n : ℕ) (h : Matrix.GeneralLinearGroup (Fin 2) K)
     (d P : DeligneDatum (K := K) π (An 𝒪 π r n))
     (hd : IsChartDatum π r g₁ n (An 𝒪 π r n) (AlgHom.id 𝒪 (An 𝒪 π r n)) d)
@@ -388,18 +378,10 @@ noncomputable def inclRight (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type
         IsScalarTower.algebraMap_apply 𝒪 B T, Algebra.algebraMap_eq_smul_one (A := T) (algebraMap 𝒪 B o),
         Algebra.algebraMap_eq_smul_one (A := S) (algebraMap 𝒪 B o), TensorProduct.smul_tmul] }
 
-theorem inclRight_toRingHom (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
-    [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :
-    (inclRight (𝒪 := 𝒪) B S T).toRingHom = (Algebra.TensorProduct.includeRight : T →ₐ[B] S ⊗[B] T).toRingHom := rfl
-
 noncomputable def inclLeft (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
     [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :
     S →ₐ[𝒪] S ⊗[B] T :=
   Algebra.TensorProduct.includeLeft
-
-theorem inclLeft_toRingHom (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
-    [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :
-    (inclLeft (𝒪 := 𝒪) B S T).toRingHom = Algebra.TensorProduct.includeLeftRingHom := rfl
 
 theorem inclLeft_comp_eq_inclRight_comp (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
     [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :

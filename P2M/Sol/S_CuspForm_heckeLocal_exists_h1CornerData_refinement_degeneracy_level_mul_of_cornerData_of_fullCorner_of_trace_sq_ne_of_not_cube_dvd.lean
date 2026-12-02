@@ -186,21 +186,6 @@ theorem mem_maximalIdeal_of_map_mem {R S : Type} [CommRing R] [CommRing S] [IsLo
   have hu : IsUnit x := of_not_not fun h => hxu ((mem_maximalIdeal x).mpr h)
   exact (mem_maximalIdeal _).mp hx (hu.map f)
 
-theorem U_sub_mem {𝒪 : Type} [CommRing 𝒪] {𝕋₁ : Type} [CommRing 𝕋₁] [Algebra 𝒪 𝕋₁]
-    (S₁ : IdempotentSplitting 𝕋₁) (i₁ : Fin S₁.n)
-    {R₀ : Type} [CommRing R₀] [IsLocalRing R₀] [Algebra 𝒪 R₀]
-    (res : S₁.CornerRing i₁ →ₐ[𝒪] R₀)
-    (U : 𝕋₁) (αt : R₀) (hresU : res (S₁.toCornerRing i₁ U) = αt)
-    (a : 𝒪) (ha : αt - algebraMap 𝒪 R₀ a ∈ maximalIdeal R₀) :
-    U - algebraMap 𝒪 𝕋₁ a ∈ S₁.𝔪 i₁ := by
-  have h1 : res (S₁.toCornerRing i₁ U - algebraMap 𝒪 (S₁.CornerRing i₁) a) ∈ maximalIdeal R₀ := by
-    rw [map_sub, hresU, AlgHom.commutes]; exact ha
-  have h2 : S₁.toCornerRing i₁ U - algebraMap 𝒪 (S₁.CornerRing i₁) a ∈ maximalIdeal (S₁.CornerRing i₁) :=
-    mem_maximalIdeal_of_map_mem res.toRingHom h1
-  have h3 : algebraMap 𝕋₁ (S₁.CornerRing i₁) (U - algebraMap 𝒪 𝕋₁ a) ∈ maximalIdeal (S₁.CornerRing i₁) := by
-    rw [map_sub, ← IsScalarTower.algebraMap_apply]; exact h2
-  exact (IsLocalization.AtPrime.to_map_mem_maximal_iff (S₁.CornerRing i₁) (S₁.𝔪 i₁) _).mp h3
-
 theorem exists_sub_algebraMap_mem {𝒪 : Type} [CommRing 𝒪] {R L : Type} [CommRing R] [CommRing L]
     [IsLocalRing R] [IsLocalRing L] [Algebra 𝒪 R] [Algebra 𝒪 L] (e : R ≃ₐ[𝒪] L)
     (hL : Function.Surjective (IsLocalRing.residue L ∘ algebraMap 𝒪 L)) (z : R) :
@@ -412,37 +397,6 @@ open IsLocalRing
 
 namespace CohL2
 namespace Residue
-
-theorem theta_eq_of_points (N Np : ℕ) [NeZero N] [NeZero Np] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪]
-    [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsAdicComplete (maximalIdeal 𝒪) 𝒪]
-    (θ₀ : ↥(CuspForm.heckeAlgebra N 2 S) →+* ResidueField 𝒪)
-    (θ₁ : ↥(CuspForm.heckeAlgebra Np 2 S) →+* ResidueField 𝒪)
-    [Fact (CuspForm.HasIntegralStructure N 2)] [Fact (CuspForm.HasIntegralStructure Np 2)]
-    (πT₀ : CuspForm.heckeLocal N S 𝒪 θ₀ →ₐ[𝒪] 𝒪) (πT₁ : CuspForm.heckeLocal Np S 𝒪 θ₁ →ₐ[𝒪] 𝒪)
-    (t₀ : ↥(CuspForm.heckeAlgebra N 2 S)) (t₁ : ↥(CuspForm.heckeAlgebra Np 2 S))
-    (h : πT₁ (CuspForm.heckeLocal.π Np S 𝒪 θ₁ t₁) = πT₀ (CuspForm.heckeLocal.π N S 𝒪 θ₀ t₀)) :
-    θ₀ t₀ = θ₁ t₁ := by
-  have e0 := IsLocalRing.residue_algHom_apply_eq_of_residue_eq_map πT₀ _ _ (CuspForm.heckeLocal.residue_pi N S 𝒪 θ₀ t₀)
-  have e1 := IsLocalRing.residue_algHom_apply_eq_of_residue_eq_map πT₁ _ _ (CuspForm.heckeLocal.residue_pi Np S 𝒪 θ₁ t₁)
-  rw [← e0, ← e1, h]
-
-theorem sub_lift_mem (N : ℕ) [NeZero N] (S : Set ℕ) (𝒪 : Type) [CommRing 𝒪]
-    [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] [IsAdicComplete (maximalIdeal 𝒪) 𝒪]
-    (θ : ↥(CuspForm.heckeAlgebra N 2 S) →+* ResidueField 𝒪) [Fact (CuspForm.HasIntegralStructure N 2)]
-    {R : Type} [CommRing R] [IsLocalRing R] [Algebra 𝒪 R] (e : R ≃ₐ[𝒪] CuspForm.heckeLocal N S 𝒪 θ)
-    (t : ↥(CuspForm.heckeAlgebra N 2 S)) (a : 𝒪) (ha : residue 𝒪 a = θ t) :
-    e.symm (CuspForm.heckeLocal.π N S 𝒪 θ t) - algebraMap 𝒪 R a ∈ maximalIdeal R := by
-  have h1 : residue _ (CuspForm.heckeLocal.π N S 𝒪 θ t) = residue _ (algebraMap 𝒪 _ a) := by
-    rw [CuspForm.heckeLocal.residue_pi, ← ha]; rfl
-  have h2 : CuspForm.heckeLocal.π N S 𝒪 θ t - algebraMap 𝒪 _ a ∈ maximalIdeal (CuspForm.heckeLocal N S 𝒪 θ) := by
-    rw [← Ideal.Quotient.eq]; exact h1
-  have h3 : e (e.symm (CuspForm.heckeLocal.π N S 𝒪 θ t) - algebraMap 𝒪 R a) ∈
-      maximalIdeal (CuspForm.heckeLocal N S 𝒪 θ) := by
-    rw [map_sub, AlgEquiv.apply_symm_apply, AlgEquiv.commutes]; exact h2
-  by_contra hnu
-  have hu : IsUnit (e.symm (CuspForm.heckeLocal.π N S 𝒪 θ t) - algebraMap 𝒪 R a) :=
-    of_not_not fun hh => hnu ((mem_maximalIdeal _).mpr hh)
-  exact (mem_maximalIdeal _).mp h3 (hu.map e)
 
 end CohL2.Residue
 

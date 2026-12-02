@@ -516,12 +516,6 @@ theorem prime_dvd_level {M q a r : ℕ} (hq : q.Prime) (hr : r.Prime)
   · exact Or.inr ((Nat.prime_dvd_prime_iff_eq hr hq).mp (hr.dvd_of_dvd_pow h))
   · exact Or.inl (h.trans (Nat.ordCompl_dvd M q))
 
-theorem factorization_level_self {M : ℕ} (hM : M ≠ 0) (q a : ℕ) (hq : q.Prime) :
-    (q ^ max a 1 * (M / q ^ M.factorization q)).factorization q = max a 1 := by
-  rw [Nat.factorization_mul (pow_ne_zero _ hq.ne_zero) (Nat.ordCompl_pos q hM).ne', Finsupp.coe_add,
-    Pi.add_apply, hq.factorization_pow, Finsupp.single_eq_same, Nat.factorization_ordCompl,
-    Finsupp.erase_same, add_zero]
-
 theorem factorization_level_of_ne {M : ℕ} (hM : M ≠ 0) {q : ℕ} (a : ℕ) (hq : q.Prime) {ℓ : ℕ}
     (hℓq : ℓ ≠ q) : (q ^ max a 1 * (M / q ^ M.factorization q)).factorization ℓ = M.factorization ℓ := by
   rw [Nat.factorization_mul (pow_ne_zero _ hq.ne_zero) (Nat.ordCompl_pos q hM).ne', Finsupp.coe_add,

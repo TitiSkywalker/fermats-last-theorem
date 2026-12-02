@@ -84,46 +84,6 @@ end NCfin
 
 namespace NCQ
 
-noncomputable def jNumInv : PowerSeries ℤ := jNum.invOfUnit 1
-
-theorem jNum_mul_jNumInv : jNum * jNumInv = 1 :=
-  PowerSeries.mul_invOfUnit _ _ (by rw [constantCoeff_jNum]; rfl)
-
-noncomputable def jqInv (K : Type*) [CommRing K] : LaurentSeries K :=
-  HahnSeries.single (1 : ℤ) 1 * HahnSeries.ofPowerSeries ℤ K (jNumInv.map (Int.castRingHom K))
-
-theorem jqModC_mul_jqInv (K : Type*) [CommRing K] : jqModC K * jqInv K = 1 := by
-  rw [jqModC, jqInv, mul_mul_mul_comm, HahnSeries.single_mul_single, ← map_mul (HahnSeries.ofPowerSeries ℤ K),
-    ← map_mul, jNum_mul_jNumInv, map_one, map_one, mul_one]
-  norm_num
-
-theorem map_jqInv {K K' : Type*} [CommRing K] [CommRing K'] (f : K →+* K') : (jqInv K).map f = jqInv K' := by
-  have hmul : ∀ x y : LaurentSeries K, (x * y).map f = x.map f * y.map f :=
-    fun x y => HahnSeries.map_mul f.toNonUnitalRingHom
-  have hsingle : (HahnSeries.single (1 : ℤ) (1 : K)).map f = HahnSeries.single (1 : ℤ) 1 := by
-    ext g
-    rw [HahnSeries.map_coeff, HahnSeries.coeff_single, HahnSeries.coeff_single, apply_ite f, map_one, map_zero]
-  have hseries : ∀ u : PowerSeries K, (HahnSeries.ofPowerSeries ℤ K u).map f = HahnSeries.ofPowerSeries ℤ K' (u.map f) := by
-    intro u
-    ext k
-    rw [HahnSeries.map_coeff]
-    rcases le_or_gt 0 k with hk | hk
-    · lift k to ℕ using hk
-      rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
-    · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
-  rw [jqInv, jqInv, hmul, hsingle, hseries,
-    show (jNumInv.map (Int.castRingHom K)).map f = jNumInv.map (Int.castRingHom K') from by
-      rw [show PowerSeries.map f (PowerSeries.map (Int.castRingHom K) jNumInv)
-            = PowerSeries.map (f.comp (Int.castRingHom K)) jNumInv from
-          (congrFun (congrArg DFunLike.coe (PowerSeries.map_comp (Int.castRingHom K) f)) jNumInv).symm,
-        RingHom.ext_int (f.comp (Int.castRingHom K)) (Int.castRingHom K')]]
-
-theorem jqInv_ne_zero (K : Type*) [CommRing K] [Nontrivial K] : jqInv K ≠ 0 := by
-  intro h
-  have := jqModC_mul_jqInv K
-  rw [h, mul_zero] at this
-  exact zero_ne_one this
-
 theorem coeff_jqModC_neg_one (K : Type*) [CommRing K] : (jqModC K).coeff (-1) = 1 := by
   rw [jqModC, HahnSeries.coeff_single_mul, one_mul, show (-1 : ℤ) - -1 = ((0 : ℕ) : ℤ) by norm_num,
     HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map, PowerSeries.coeff_zero_eq_constantCoeff, constantCoeff_jNum, map_one]
@@ -191,37 +151,6 @@ theorem residue_sub_algebraMap_ne_zero (a : ↥A) :
     ∃ h : xj - algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) (a : AlgebraicClosure ℚ) ∈ Rpd.R₁.integers,
       Rpd.R₁.residue ⟨_, h⟩ ≠ 0 := by
   obtain ⟨h, -, hne⟩ := residue_sub_algebraMap p M H hpM A θ Psp Rpd xj hxj a
-  exact ⟨h, hne⟩
-
-include hxj in
-
-theorem residue_inv :
-    ∃ h : xj⁻¹ ∈ Rpd.R₁.integers,
-      ((Rpd.R₁.residue ⟨_, h⟩ : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) : LaurentSeries (ResidueField ↥A)) = jqInv (ResidueField ↥A) ∧
-        Rpd.R₁.residue ⟨_, h⟩ ≠ 0 := by
-  have hcoeinv : ((xj⁻¹ : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = jqInv (AlgebraicClosure ℚ) := by
-    have h1 : ((xj⁻¹ : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = ((xj : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ))⁻¹ :=
-      map_inv₀ (xHFunctionFieldBar M H).val xj
-    rw [h1, hxj]
-    exact inv_eq_of_mul_eq_one_right (jqModC_mul_jqInv _)
-  have hcoe : coeffMap A.subtype (jqInv ↥A) = ((xj⁻¹ : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) := by
-    rw [hcoeinv]; exact map_jqInv _
-  have hmem : coeffMap A.subtype (jqInv ↥A) ∈ xHFunctionFieldBar M H := by rw [hcoe]; exact SetLike.coe_mem _
-  have heq : (⟨coeffMap A.subtype (jqInv ↥A), hmem⟩ : ↥(xHFunctionFieldBar M H)) = xj⁻¹ := Subtype.ext hcoe
-  have hres' : coeffMap (IsLocalRing.residue ↥A) (jqInv ↥A) = jqInv (ResidueField ↥A) := map_jqInv _
-  have key : ∃ h : (⟨coeffMap A.subtype (jqInv ↥A), hmem⟩ : ↥(xHFunctionFieldBar M H)) ∈ Rpd.R₁.integers,
-      ((Rpd.R₁.residue ⟨_, h⟩ : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) : LaurentSeries (ResidueField ↥A)) = jqInv (ResidueField ↥A) ∧ Rpd.R₁.residue ⟨_, h⟩ ≠ 0 := by
-    obtain ⟨h, hres⟩ := Rpd.residue₁_coeffMap (jqInv ↥A) hmem
-    refine ⟨h, hres.trans hres', fun h0 => ?_⟩
-    have := hres.trans hres'
-    rw [h0] at this
-    exact jqInv_ne_zero (ResidueField ↥A) (by rw [← this]; rfl)
-  exact transport Rpd.R₁ heq (fun r => ((r : JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)) : LaurentSeries (ResidueField ↥A)) = jqInv (ResidueField ↥A) ∧ r ≠ 0) key
-
-include hxj in
-theorem residue_inv_ne_zero :
-    ∃ h : xj⁻¹ ∈ Rpd.R₁.integers, Rpd.R₁.residue ⟨_, h⟩ ≠ 0 := by
-  obtain ⟨h, -, hne⟩ := residue_inv p M H hpM A θ Psp Rpd xj hxj
   exact ⟨h, hne⟩
 
 end Kit
@@ -386,20 +315,6 @@ theorem ΓSpecIso_inv_appTop {R S : CommRingCat.{u}} (φ : R ⟶ S) (r : R) :
   change ((Scheme.ΓSpecIso R).inv ≫ (Spec.map φ).appTop).hom r = (φ ≫ (Scheme.ΓSpecIso S).inv).hom r
   rw [Scheme.ΓSpecIso_inv_naturality]
 
-theorem comp_app_apply {X Y Z : Scheme.{u}} (f : X ⟶ Y) (g : Y ⟶ Z) (U : Z.Opens) (t : Γ(Z, U)) :
-    ((f ≫ g).app U).hom t = (f.app (g ⁻¹ᵁ U)).hom ((g.app U).hom t) := rfl
-
-theorem app_appIso_inv_apply {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (s : Γ(X, ⊤)) :
-    (f.app (f ''ᵁ ⊤)).hom ((f.appIso ⊤).inv s) = (X.presheaf.map (eqToHom (f.preimage_image_eq ⊤)).op).hom s := by
-  have := congrArg (fun φ => φ.hom s) (Scheme.Hom.appIso_inv_app f ⊤)
-  simp only [CommRingCat.hom_comp, RingHom.comp_apply] at this
-  exact this
-
-theorem germ_map_eqToHom_apply {X : Scheme.{u}} {U V : X.Opens} (e : U = V) (x : ↥X) (hx : x ∈ V) (s : Γ(X, U)) :
-    X.presheaf.germ V x hx ((X.presheaf.map (eqToHom e.symm).op).hom s) = X.presheaf.germ U x (e ▸ hx) s := by
-  subst e
-  simp
-
 theorem isUnit_germ_appIso_inv_iff {X Y : Scheme.{u}} (f : X ⟶ Y) [IsOpenImmersion f] (x : ↥X) (s : Γ(X, ⊤))
     (hx : f.base x ∈ f ''ᵁ ⊤) :
     IsUnit (Y.presheaf.germ (f ''ᵁ ⊤) (f.base x) hx ((f.appIso ⊤).inv s)) ↔ IsUnit (X.presheaf.germ ⊤ x trivial s) := by
@@ -418,17 +333,6 @@ theorem mem_range_of_jInv_not_mem (y : XInf R F j) (h : jInvChartInf R F j ∉ y
   obtain ⟨x, hx⟩ := hy
   have hx' : (fInf R F j).base x = y := hx
   refine ⟨(fFin R F j).base x, ?_⟩
-  rw [← hx', ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, glue_condition]
-
-theorem mem_range_ιInf_of_j_not_mem (z : XFin R F j) (h : jChartFin R F j ∉ z.asIdeal) :
-    (TwoChartIntegralModel.ιFin R F j).base z ∈ Set.range (TwoChartIntegralModel.ιInf R F j).base := by
-  letI := (inclFin R F j).toRingHom.toAlgebra
-  haveI := isLocalization_away_inclFin R F j
-  have hz : z ∈ (PrimeSpectrum.basicOpen (jChartFin R F j) : Set (PrimeSpectrum ↥(TwoChartIntegralModel.chartAlgFin R F j))) := h
-  rw [← PrimeSpectrum.localization_away_comap_range (chartAlgMid R F j) (jChartFin R F j)] at hz
-  obtain ⟨x, hx⟩ := hz
-  have hx' : (fFin R F j).base x = z := hx
-  refine ⟨(fInf R F j).base x, ?_⟩
   rw [← hx', ← Scheme.Hom.comp_apply, ← Scheme.Hom.comp_apply, glue_condition]
 
 theorem exists_fFin_eq_of_j_not_mem (z : XFin R F j) (h : jChartFin R F j ∉ z.asIdeal) :

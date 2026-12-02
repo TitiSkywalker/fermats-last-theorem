@@ -77,10 +77,6 @@ theorem algebraMap_int_coe (x : v.adicCompletionIntegers K) :
         w.1.adicCompletionIntegers L) : w.1.adicCompletion L) =
       algebraMap (v.adicCompletion K) (w.1.adicCompletion L) (x : v.adicCompletion K) := rfl
 
-theorem algebraMap_int_field (x : v.adicCompletionIntegers K) :
-    algebraMap (v.adicCompletionIntegers K) (w.1.adicCompletion L) x =
-      algebraMap (v.adicCompletion K) (w.1.adicCompletion L) (x : v.adicCompletion K) := rfl
-
 variable (hw : Ideal.ramificationIdx' (HeightOneSpectrum.under (𝓞 K) w.1).asIdeal w.1.asIdeal = 1)
 include hw
 
@@ -89,11 +85,6 @@ theorem v_algebraMap (x : v.adicCompletion K) :
       Valued.v x := by
   change Valued.v (w.adicCompletionSemialgHom K L x) = _
   rw [HeightOneSpectrum.Extension.valued_adicCompletionSemialgHom K L w x, hw, pow_one]
-
-theorem algebraMap_mem_integers_iff (x : v.adicCompletion K) :
-    algebraMap (v.adicCompletion K) (w.1.adicCompletion L) x ∈ w.1.adicCompletionIntegers L ↔
-      x ∈ v.adicCompletionIntegers K := by
-  rw [mem_integers_iff_v, mem_integers_iff_v, v_algebraMap K L v w hw]
 
 theorem exists_eq_algebraMap_mul_unit {y : w.1.adicCompletion L} (hy : y ≠ 0) :
     ∃ x : v.adicCompletion K, x ≠ 0 ∧
@@ -237,8 +228,6 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
 abbrev phi : w.1.adicCompletion L →ₗ[v.adicCompletion K] w.1.adicCompletion L :=
   (θ : w.1.adicCompletion L →ₐ[v.adicCompletion K] w.1.adicCompletion L).toLinearMap -
     c • (LinearMap.id : w.1.adicCompletion L →ₗ[v.adicCompletion K] w.1.adicCompletion L)
-
-theorem phi_apply (y : w.1.adicCompletion L) : phi K L v w θ c y = θ y - c * y := rfl
 
 def fO : w.1.adicCompletionIntegers L →ₗ[v.adicCompletionIntegers K] w.1.adicCompletionIntegers L where
   toFun y := ⟨θ y - c * y, sub_mem (theta_mem K L v w θ y.2) (mul_mem hcO y.2)⟩
@@ -466,9 +455,6 @@ def thetaO : w.1.adicCompletionIntegers L ≃ₐ[v.adicCompletionIntegers K] w.1
   map_add' y z := Subtype.ext (map_add θ (y : w.1.adicCompletion L) (z : w.1.adicCompletion L))
   commutes' r := Subtype.ext (θ.commutes (r : v.adicCompletion K))
 
-theorem coe_thetaO (y : w.1.adicCompletionIntegers L) :
-    ((thetaO K L v w θ y : w.1.adicCompletionIntegers L) : w.1.adicCompletion L) = θ y := rfl
-
 theorem coe_thetaO_pow (i : ℕ) (y : w.1.adicCompletionIntegers L) :
     (((thetaO K L v w θ ^ i) y : w.1.adicCompletionIntegers L) : w.1.adicCompletion L) = (θ ^ i) y := by
   induction i generalizing y with
@@ -476,12 +462,6 @@ theorem coe_thetaO_pow (i : ℕ) (y : w.1.adicCompletionIntegers L) :
   | succ i ih => rw [pow_succ, AlgEquiv.mul_apply, ih, pow_succ, AlgEquiv.mul_apply]; rfl
 
 variable (c : w.1.adicCompletion L) (hcO : c ∈ w.1.adicCompletionIntegers L)
-
-theorem fO_eq : fO K L v w θ c hcO =
-    (thetaO K L v w θ : w.1.adicCompletionIntegers L →ₐ[v.adicCompletionIntegers K] w.1.adicCompletionIntegers L).toLinearMap -
-      (⟨c, hcO⟩ : w.1.adicCompletionIntegers L) • LinearMap.id := by
-  ext y
-  rfl
 
 abbrev kv : Type := IsLocalRing.ResidueField (v.adicCompletionIntegers K)
 

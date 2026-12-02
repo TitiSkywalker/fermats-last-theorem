@@ -39,9 +39,6 @@ noncomputable abbrev yK : W.FunctionField := yCoord W
 theorem algebraMap_polynomial_coordinateRing (p : F[X]) :
     algebraMap F[X] W.CoordinateRing p = CoordinateRing.mk W (C p) := rfl
 
-theorem xK_eq : xK W = algebraMap W.CoordinateRing W.FunctionField
-    (CoordinateRing.mk W (C X)) := rfl
-
 theorem algebraMap_XClass (x : F) :
     algebraMap W.CoordinateRing W.FunctionField (XClass W x)
       = xK W - algebraMap F W.FunctionField x := by
@@ -71,19 +68,11 @@ section restrict
 
 variable {K K' : Type*} [Field K] [Field K'] [Algebra F K] [Algebra F K']
 
-theorem restrictAlong_toValuationSubring (ι : K' →ₐ[F] K) (hι : ι.toRingHom.IsIntegral)
-    (v : Place F K) :
-    (v.restrictAlong ι hι).toValuationSubring = v.toValuationSubring.comap ι.toRingHom := rfl
-
 theorem mem_nonunits_restrictAlong_iff (ι : K' →ₐ[F] K) (hι : ι.toRingHom.IsIntegral)
     (v : Place F K) (f : K') :
     f ∈ (v.restrictAlong ι hι).toValuationSubring.nonunits ↔
       ι f ∈ v.toValuationSubring.nonunits :=
   mem_nonunits_comap_iff _ _ _
-
-theorem mem_restrictAlong_iff (ι : K' →ₐ[F] K) (hι : ι.toRingHom.IsIntegral)
-    (v : Place F K) (f : K') :
-    f ∈ (v.restrictAlong ι hι).toValuationSubring ↔ ι f ∈ v.toValuationSubring := Iff.rfl
 
 end restrict
 

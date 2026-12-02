@@ -40,12 +40,6 @@ theorem integrable_mul_of_tsupport_subset' {V : Set ℂ} {f g : ℂ → ℂ} (hV
     (hgV : tsupport g ⊆ V) : Integrable fun z => g z * f z := by
   simpa only [mul_comm] using integrable_mul_of_tsupport_subset hV hf hg hgs hgV
 
-theorem mul_eq_of_tsupport_subset {V : Set ℂ} {f f' g : ℂ → ℂ} (hgV : tsupport g ⊆ V)
-    (hff' : ∀ z ∈ V, f z = f' z) (z : ℂ) : f z * g z = f' z * g z := by
-  by_cases hz : z ∈ V
-  · rw [hff' z hz]
-  · rw [image_eq_zero_of_notMem_tsupport fun h => hz (hgV h), mul_zero, mul_zero]
-
 theorem fderiv_apply_props {ψ : ℂ → ℂ} (hψ : ContDiff ℝ 1 ψ) (hψs : HasCompactSupport ψ) (v : ℂ) :
     Continuous (fun z => fderiv ℝ ψ z v) ∧ HasCompactSupport (fun z => fderiv ℝ ψ z v) ∧
       tsupport (fun z => fderiv ℝ ψ z v) ⊆ tsupport ψ :=
@@ -135,11 +129,6 @@ theorem D_eq_zero_of_notMem_tsupport {f : ℂ → ℂ} {z : ℂ} (hz : z ∉ tsu
 
 theorem D_hasCompactSupport {f : ℂ → ℂ} (hf : HasCompactSupport f) : HasCompactSupport (D f) :=
   HasCompactSupport.intro hf fun _ hz => D_eq_zero_of_notMem_tsupport hz
-
-theorem tsupport_D_subset (f : ℂ → ℂ) : tsupport (D f) ⊆ tsupport f :=
-  closure_minimal (fun _ hz => by
-    by_contra h'
-    exact hz (D_eq_zero_of_notMem_tsupport h')) (isClosed_tsupport f)
 
 theorem integrableOn_inv (r : ℝ) : IntegrableOn (fun x : ℂ => x⁻¹) (ball 0 r) := by
   have hd : 1 ≤ Module.finrank ℝ ℂ := by rw [Complex.finrank_real_complex]; norm_num

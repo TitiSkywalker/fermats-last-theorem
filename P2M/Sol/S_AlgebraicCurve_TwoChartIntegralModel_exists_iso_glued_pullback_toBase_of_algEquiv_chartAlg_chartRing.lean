@@ -20,9 +20,6 @@ namespace SPISO
 theorem coe_jChartFin' (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)] :
     ((TwoChartIntegralModel.jChartFin R F j : ↥(TwoChartIntegralModel.chartAlgFin R F j)) : F) = j := rfl
 
-theorem coe_jInvChartInf' (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)] :
-    ((TwoChartIntegralModel.jInvChartInf R F j : ↥(TwoChartIntegralModel.chartAlgInf R F j)) : F) = j⁻¹ := rfl
-
 structure GlueDatum (R : Type u) [CommRing R] (F : Type u) [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)] (K : Type u) [Field K]
     [Algebra R K] {L : Type u} [Field L] [Algebra K L] (t : L) where
   θFin : ↥(TwoChartIntegralModel.chartAlgFin R F j) ⊗[R] K →+* ↥(chartRing K ({t} : Set L))
@@ -222,11 +219,6 @@ private theorem u_mem_range_ιFin_iff (y : glued K t) :
       rw [ιInf_u]
     rw [hz, ig_ιInf_mem_range_ιFin_iff, ιInf_mem_range_ι₀_iff, uInf_asIdeal, Ideal.mem_comap]
     exact not_congr (iff_of_eq (congrArg (· ∈ z.asIdeal) D.ρInf_jInv))
-
-theorem es_fst_mem_range_ιFin_iff (y : glued K t) :
-    (es D ≫ pullback.fst (TwoChartIntegralModel.toBase R F j) (baseMap R K)).base y ∈
-        Set.range (TwoChartIntegralModel.ιFin R F j).base ↔ y ∈ Set.range (ι₀ K t).base := by
-  rw [es_fst]; exact u_mem_range_ιFin_iff D y
 
 private abbrev PFin (_D : GlueDatum R F j K t) := pullback (TwoChartIntegralModel.ιFin R F j) (pullback.fst (TwoChartIntegralModel.toBase R F j) (baseMap R K))
 

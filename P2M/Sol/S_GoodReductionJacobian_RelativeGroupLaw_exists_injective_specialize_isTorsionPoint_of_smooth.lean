@@ -47,13 +47,6 @@ theorem β_comp_includeLeft :
   change β R K R' L (r' ⊗ₜ 1) = _
   rw [β_tmul, map_one, _root_.mul_one]
 
-theorem β_comp_includeRight :
-    (β R K R' L).toRingHom.comp
-      ((Algebra.TensorProduct.includeRight : K →ₐ[R] P) : K →+* P) = algebraMap K L := by
-  ext k
-  change β R K R' L (1 ⊗ₜ k) = _
-  rw [β_tmul, map_one, _root_.one_mul]
-
 theorem isUnit_includeLeft (m : Algebra.algebraMapSubmonoid R' R⁰) :
     IsUnit (Algebra.TensorProduct.includeLeftRingHom (R := R) (B := K) (m : R')) := by
   obtain ⟨_, ⟨r, hr, rfl⟩⟩ := m

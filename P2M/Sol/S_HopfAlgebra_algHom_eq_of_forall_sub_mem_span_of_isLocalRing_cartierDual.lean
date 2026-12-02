@@ -31,9 +31,6 @@ lemma Filt.neg {n : ℕ} {y : Y} (hy : Filt ℓ n y) : Filt ℓ n (-y) := by
   obtain ⟨z, rfl⟩ := hy
   exact ⟨-z, by ring⟩
 
-lemma Filt.sub {n : ℕ} {y y' : Y} (hy : Filt ℓ n y) (hy' : Filt ℓ n y') : Filt ℓ n (y - y') := by
-  rw [sub_eq_add_neg]; exact hy.add hy'.neg
-
 lemma Filt.mul {a b : ℕ} {y y' : Y} (hy : Filt ℓ a y) (hy' : Filt ℓ b y') :
     Filt ℓ (a + b) (y * y') := by
   obtain ⟨z, rfl⟩ := hy
@@ -79,9 +76,6 @@ lemma InFilt.add {n : ℕ} {f g : WithConv (H →ₗ[O] Y)} (hf : InFilt ℓ n f
 
 lemma InFilt.neg {n : ℕ} {f : WithConv (H →ₗ[O] Y)} (hf : InFilt ℓ n f) : InFilt ℓ n (-f) :=
   fun h ↦ (hf h).neg
-
-lemma InFilt.sub {n : ℕ} {f g : WithConv (H →ₗ[O] Y)} (hf : InFilt ℓ n f) (hg : InFilt ℓ n g) :
-    InFilt ℓ n (f - g) := fun h ↦ (hf h).sub (hg h)
 
 lemma InFilt.mono {a b : ℕ} (hab : a ≤ b) {f : WithConv (H →ₗ[O] Y)} (hf : InFilt ℓ b f) :
     InFilt ℓ a f := fun h ↦ (hf h).mono hab
@@ -331,14 +325,6 @@ def antipodeAlgHom : H →ₐ[R] H :=
     rw [HopfAlgebra.antipode_mul, mul_comm]
 
 variable {A : Type*} [CommSemiring A] [Algebra R A]
-
-lemma point_mul_comp_antipode (g : WithConv (H →ₐ[R] A)) :
-    g * toConv (g.ofConv.comp antipodeAlgHom) = 1 := by
-  apply toConv_injective.comp (AlgHom.toLinearMap_injective.comp ofConv_injective)
-  change toConv (g * toConv (g.ofConv.comp antipodeAlgHom)).ofConv.toLinearMap =
-    toConv (1 : WithConv (H →ₐ[R] A)).ofConv.toLinearMap
-  rw [AlgHom.toLinearMap_convMul, AlgHom.toLinearMap_convOne]
-  exact toLinearMap_convMul_comp_antipode g.ofConv
 
 lemma comp_antipode_mul_point (g : WithConv (H →ₐ[R] A)) :
     toConv (g.ofConv.comp antipodeAlgHom) * g = 1 := by

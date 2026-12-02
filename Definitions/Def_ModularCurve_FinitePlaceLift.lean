@@ -44,35 +44,6 @@ noncomputable def nuBall : ValuationSubring ↥L where
       rw [hinv]
       exact inv_le_one_of_one_le₀ h
 
-theorem mem_nuBall_iff (a : ↥L) : a ∈ nuBall L ν ↔ ν a ≤ 1 := Iff.rfl
-
-theorem isUnit_nuBall_iff (a : ↥L) (ha : ν a ≤ 1) :
-    IsUnit (⟨a, ha⟩ : nuBall L ν) ↔ ν a = 1 := by
-  constructor
-  · rintro ⟨u, hu⟩
-    have h1 : (↑u : nuBall L ν) * ↑u⁻¹ = 1 := u.mul_inv
-    have h2 : ((↑u : nuBall L ν) : ↥L) * ((↑u⁻¹ : nuBall L ν) : ↥L) = 1 :=
-      congrArg Subtype.val h1
-    have ha' : ((↑u : nuBall L ν) : ↥L) = a := congrArg Subtype.val hu
-    have hb : ν ((↑u⁻¹ : nuBall L ν) : ↥L) ≤ 1 := (↑u⁻¹ : nuBall L ν).2
-    have hνmul : ν a * ν ((↑u⁻¹ : nuBall L ν) : ↥L) = 1 := by
-      rw [← ha', ← map_mul, h2, map_one]
-    refine le_antisymm ha ?_
-    calc (1 : ℝ) = ν a * ν ((↑u⁻¹ : nuBall L ν) : ↥L) := hνmul.symm
-      _ ≤ ν a * 1 := mul_le_mul_of_nonneg_left hb (apply_nonneg ν a)
-      _ = ν a := mul_one _
-  · intro h1
-    have hane : a ≠ 0 := by
-      intro h0
-      rw [h0, map_zero] at h1
-      exact zero_ne_one h1
-    have hinv : ν a⁻¹ ≤ 1 := by
-      have h : ν a⁻¹ = (ν a)⁻¹ := map_inv₀ ν a
-      rw [h, h1]
-      norm_num
-    refine isUnit_iff_exists_inv.mpr ⟨⟨a⁻¹, hinv⟩, ?_⟩
-    exact Subtype.ext (mul_inv_cancel₀ hane)
-
 end NuBall
 
 structure FinitePlaceLift (L : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥L]
@@ -167,9 +138,6 @@ theorem mem_maximalIdeal_iff (a : ↥L) (hmem : (↑a : AlgebraicClosure ℚ) �
   · intro hlt hu
     exact hlt.ne ((M.isUnit_mk_iff a hmem).mp hu)
 
-theorem charP_residueField : CharP (IsLocalRing.ResidueField ↥M.A) M.p :=
-  ValuationSubring.charP_residueField_of_liesOverPrime_def M.pprime M.lies
-
 theorem nu_p_lt_one : ν ((M.p : ℕ) : ↥L) < 1 := by
   have hcast : (((M.p : ℕ) : ↥L) : AlgebraicClosure ℚ) = ((M.p : ℕ) : AlgebraicClosure ℚ) := by
     push_cast
@@ -185,25 +153,6 @@ theorem nu_p_lt_one : ν ((M.p : ℕ) : ↥L) < 1 := by
   rw [helt] at hmax
   exact (M.mem_maximalIdeal_iff _ hmem).mp hmax
 
-theorem mem_maximalIdeal_nuBall_iff (a : ↥(nuBall L ν)) :
-    a ∈ IsLocalRing.maximalIdeal ↥(nuBall L ν) ↔ ν ↑a < 1 := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff]
-  have hle : ν ↑a ≤ 1 := a.2
-  constructor
-  · intro hnu
-    rcases lt_or_eq_of_le hle with h | h
-    · exact h
-    · exact absurd ((isUnit_nuBall_iff L ν ↑a hle).mpr h) (by
-        intro hu
-        apply hnu
-        have : (⟨↑a, hle⟩ : nuBall L ν) = a := Subtype.ext rfl
-        rwa [this] at hu)
-  · intro hlt hu
-    have : IsUnit (⟨↑a, hle⟩ : nuBall L ν) := by
-      have heq : (⟨↑a, hle⟩ : nuBall L ν) = a := Subtype.ext rfl
-      rwa [heq]
-    exact hlt.ne ((isUnit_nuBall_iff L ν ↑a hle).mp this)
-
 noncomputable def traceHom (M : FinitePlaceLift L ν) : ↥(nuBall L ν) →+* ↥M.A where
   toFun a := ⟨↑↑a, (M.mem_iff ↑a).mpr a.2⟩
   map_one' := rfl
@@ -213,25 +162,6 @@ noncomputable def traceHom (M : FinitePlaceLift L ν) : ↥(nuBall L ν) →+* �
 
 @[simp] theorem traceHom_coe (M : FinitePlaceLift L ν) (a : ↥(nuBall L ν)) :
     ((M.traceHom a : ↥M.A) : AlgebraicClosure ℚ) = ((↑a : ↥L) : AlgebraicClosure ℚ) := rfl
-
-noncomputable def residueFieldEmb (M : FinitePlaceLift L ν) :
-    IsLocalRing.ResidueField ↥(nuBall L ν) →+* IsLocalRing.ResidueField ↥M.A :=
-  Ideal.Quotient.lift (IsLocalRing.maximalIdeal ↥(nuBall L ν))
-    ((IsLocalRing.residue ↥M.A).comp M.traceHom)
-    (by
-      intro a ha
-      have hlt : ν ↑a < 1 := (mem_maximalIdeal_nuBall_iff a).mp ha
-      have hmem' : ((↑a : ↥L) : AlgebraicClosure ℚ) ∈ M.A := (M.mem_iff ↑a).mpr a.2
-      have : M.traceHom a ∈ IsLocalRing.maximalIdeal ↥M.A := by
-        have heq : M.traceHom a = (⟨↑↑a, hmem'⟩ : M.A) := Subtype.ext rfl
-        rw [heq]
-        exact (M.mem_maximalIdeal_iff ↑a hmem').mpr hlt
-      rw [RingHom.comp_apply]
-      exact Ideal.Quotient.eq_zero_iff_mem.mpr this)
-
-theorem residueFieldEmb_residue (M : FinitePlaceLift L ν) (a : ↥(nuBall L ν)) :
-    M.residueFieldEmb (IsLocalRing.residue _ a) = IsLocalRing.residue ↥M.A (M.traceHom a) :=
-  rfl
 
 end FinitePlaceLift
 
@@ -260,8 +190,6 @@ noncomputable def nuBallOpen : Ideal ↥(nuBall L ν) where
     calc ν ↑c * ν ↑a ≤ 1 * ν ↑a := mul_le_mul_of_nonneg_right c.2 (apply_nonneg ν _)
       _ = ν ↑a := one_mul _
       _ < 1 := ha
-
-theorem mem_nuBallOpen_iff (a : ↥(nuBall L ν)) : a ∈ nuBallOpen L ν ↔ ν ↑a < 1 := Iff.rfl
 
 noncomputable def constIncl : ↥L →+* AlgebraicClosure ℚ := algebraMap ↥L (AlgebraicClosure ℚ)
 
@@ -459,76 +387,6 @@ private theorem placeMapOfTop_surjective : Function.Surjective (placeMapOfTop L 
 
 private theorem ord_placeMapOfTop (P : Place L F) (f : F) :
     (placeMapOfTop L F P).ord f = P.ord f := rfl
-
-noncomputable def ofTop : ConstantReduction (⊤ : ValuationSubring L) F F where
-  integers := ⊤
-  residue := (⊤ : ValuationSubring F).subtype
-  placeMap := placeMapOfTop L F
-  algebraMap_mem_iff := fun x =>
-    ⟨fun _ => ValuationSubring.mem_top _, fun _ => ValuationSubring.mem_top _⟩
-  residue_surjective := fun y => ⟨⟨y, ValuationSubring.mem_top _⟩, rfl⟩
-  ker_residue := by
-    rw [maximalIdeal_top_eq_bot]
-    ext x
-    simp only [RingHom.mem_ker, Ideal.mem_bot]
-    exact ⟨fun h => Subtype.ext h, fun h => by rw [h]; rfl⟩
-  residue_algebraMap := fun a => by
-    show algebraMap L F (a : L)
-        = ((algebraMap L F).comp (residueTopEquiv L).toRingHom) (IsLocalRing.residue _ a)
-    simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
-    rw [residueTopEquiv_residue]
-  exists_smul_mem := fun f hf => by
-    refine ⟨1, ValuationSubring.mem_top _, fun h0 => hf ?_⟩
-    have h1 : (1 : L) • f = 0 := h0
-    rwa [one_smul] at h1
-  deg_placeMap := fun P => by
-    show Module.finrank (ResidueField ↥(⊤ : ValuationSubring L)) _ = Module.finrank L _
-    exact Algebra.finrank_eq_of_equiv_equiv (residueTopEquiv L) (RingEquiv.refl _)
-      (by ext a; rfl)
-  mapDomain_placeMap := fun f hres D hD Q => by
-    classical
-    obtain ⟨Q₀, rfl⟩ := placeMapOfTop_surjective L F Q
-    rw [Finsupp.mapDomain_apply (placeMapOfTop_injective L F), hD Q₀,
-      ord_placeMapOfTop]
-    rfl
-
-theorem isPointwise_ofTop_of_isEmpty [IsEmpty (Place L F)] : (ofTop L F).IsPointwise :=
-  fun P => isEmptyElim P
-
-theorem isEmpty_place_self : IsEmpty (Place L L) :=
-  ⟨fun P => P.ne_top' (by
-    ext x
-    simp only [ValuationSubring.mem_top, iff_true]
-    exact P.algebraMap_mem' x)⟩
-
-theorem isPointwise_ofTop_self : (ofTop L L).IsPointwise :=
-  haveI : IsEmpty (Place L L) := isEmpty_place_self L
-  isPointwise_ofTop_of_isEmpty L L
-
-theorem exists_isDiscParam_ofTop (v : Place L F) :
-    ∃ T : F, (ofTop L F).IsDiscParam v T := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible (R := v.toValuationSubring)
-  refine ⟨(π : F), ValuationSubring.mem_top _, fun h0 => hπ.ne_zero (Subtype.ext ?_), ?_, ?_, ?_⟩
-  · exact h0
-  · show (placeMapOfTop L F v).ord (π : F) = 1
-    rw [ord_placeMapOfTop]
-    exact v.ord_coe_irreducible hπ
-  · rw [v.ord_coe_irreducible hπ]
-    exact zero_lt_one
-  · intro Q hQ
-    have hQv : Q = v := placeMapOfTop_injective L F hQ
-    rw [hQv, v.ord_coe_irreducible hπ]
-    exact zero_le_one
-
-theorem isPointwise_ofTop (L : Type*) [Field L] (F : Type*) [Field F] [Algebra L F] :
-    (ofTop L F).IsPointwise := by
-  intro P hP f hf hfib
-  have hfP : f ∈ P.toValuationSubring := hfib P rfl
-  refine ⟨hfP, ValuationSubring.mem_top _, ?_⟩
-  · show algebraMap _ _ (IsLocalRing.residue _ (⟨P.evalAt f, ValuationSubring.mem_top _⟩ :
-        ↥(⊤ : ValuationSubring L)))
-      = IsLocalRing.residue _ (⟨f, hfP⟩ : (placeMapOfTop L F P).toValuationSubring)
-    exact P.algebraMap_evalAt hP hfP
 
 end DegenerateMember
 

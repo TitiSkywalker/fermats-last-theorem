@@ -225,9 +225,6 @@ theorem mul_apply' (f g : AddAut (ZMod M × ZMod M)) (v : ZMod M × ZMod M) :
 theorem intCast_smul (n : ℤ) (v : ZMod M × ZMod M) : (n : ZMod M) • v = n • v :=
   Int.cast_smul_eq_zsmul (ZMod M) n v
 
-theorem natCast_nsmul_eq_zero (v : ZMod M × ZMod M) : M • v = 0 := by
-  ext <;> simp [nsmul_eq_mul]
-
 theorem addOrderOf_one_zero : addOrderOf ((1, 0) : ZMod M × ZMod M) = M := by
   rw [Prod.addOrderOf]
   simp [ZMod.addOrderOf_one]
@@ -236,55 +233,11 @@ theorem addOrderOf_zero_one : addOrderOf ((0, 1) : ZMod M × ZMod M) = M := by
   rw [Prod.addOrderOf]
   simp [ZMod.addOrderOf_one]
 
-theorem isUnit_of_addOrderOf_smul (c : ZMod M) (v : ZMod M × ZMod M)
-    (h : addOrderOf (c • v) = M) : IsUnit c := by
-  have hM : M ≠ 0 := NeZero.ne M
-  rw [← ZMod.natCast_zmod_val c, ZMod.isUnit_iff_coprime]
-  by_contra hcop
-  set g := Nat.gcd c.val M with hg
-  have hg1 : g ≠ 1 := hcop
-  have hgM : g ∣ M := Nat.gcd_dvd_right _ _
-  have hgc : g ∣ c.val := Nat.gcd_dvd_left _ _
-  have hgpos : 0 < g := Nat.pos_of_ne_zero (by
-    intro h0
-    rw [hg, Nat.gcd_eq_zero_iff] at h0
-    exact hM h0.2)
-  obtain ⟨m, hm⟩ := hgM
-  obtain ⟨d, hd⟩ := hgc
-  have hmpos : 0 < m := by
-    rcases Nat.eq_zero_or_pos m with h0 | h0
-    · rw [h0, mul_zero] at hm; exact absurd hm hM
-    · exact h0
-  have hmlt : m < M := by
-    have h2 : 2 ≤ g := by omega
-    calc m < 2 * m := by omega
-      _ ≤ g * m := Nat.mul_le_mul_right m h2
-      _ = M := hm.symm
-
-  have hkill : m • (c • v) = 0 := by
-    rw [smul_eq_val_nsmul, ← mul_nsmul', hd, show m * (g * d) = d * (g * m) by ring, ← hm,
-      mul_nsmul', natCast_nsmul_eq_zero, nsmul_zero]
-  have hle : addOrderOf (c • v) ≤ m := addOrderOf_le_of_nsmul_eq_zero hmpos hkill
-  omega
-
 variable (H : Subgroup (AddAut (ZMod M × ZMod M)))
 
 def R (x : ZMod M × ZMod M) : Prop := ∃ g ∈ H, g (1, 0) = x
 
 variable {H}
-
-theorem R_one : R H (1, 0) := ⟨1, one_mem H, rfl⟩
-
-theorem R_apply {x : ZMod M × ZMod M} (hx : R H x) {g : AddAut (ZMod M × ZMod M)} (hg : g ∈ H) :
-    R H (g x) := by
-  obtain ⟨g', hg', rfl⟩ := hx
-  exact ⟨g * g', mul_mem hg hg', rfl⟩
-
-theorem exists_of_R {v w : ZMod M × ZMod M} (hv : R H v) (hw : R H w) : ∃ h ∈ H, h v = w := by
-  obtain ⟨g, hg, rfl⟩ := hv
-  obtain ⟨g', hg', rfl⟩ := hw
-  refine ⟨g' * g⁻¹, mul_mem hg' (inv_mem hg), ?_⟩
-  rw [mul_apply', AddAut.inv_def', AddEquiv.symm_apply_apply]
 
 structure Frame (H : Subgroup (AddAut (ZMod M × ZMod M))) where
   t : AddAut (ZMod M × ZMod M)

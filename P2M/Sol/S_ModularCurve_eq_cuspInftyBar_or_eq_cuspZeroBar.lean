@@ -36,8 +36,6 @@ local notation "𝕂" => AlgebraicClosure ℚ
 
 variable (ℓ : ℕ) [Fact ℓ.Prime]
 
-theorem prime' : ℓ.Prime := Fact.out
-
 theorem dedekindPsi_prime : dedekindPsi ℓ = ℓ + 1 := by
   have hℓ : ℓ.Prime := Fact.out
   rw [dedekindPsi, hℓ.divisors, Finset.filter_true_of_mem, Finset.sum_pair hℓ.one_lt.ne, Nat.div_one,

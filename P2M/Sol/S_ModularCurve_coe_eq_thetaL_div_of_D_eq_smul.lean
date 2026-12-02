@@ -81,48 +81,11 @@ def thetaDerivation (F : IntermediateField K (LaurentSeries K)) : Derivation K F
 theorem thetaDerivation_apply (F : IntermediateField K (LaurentSeries K)) (f : F) :
     thetaDerivation K F f = thetaCoeff K (f : LaurentSeries K) := rfl
 
-theorem D_ne_zero_of_thetaCoeff_ne_zero (F : IntermediateField K (LaurentSeries K)) (f : F)
-    (hf : thetaCoeff K (f : LaurentSeries K) ≠ 0) : KaehlerDifferential.D K F f ≠ 0 := by
-  intro h0
-  apply hf
-  rw [← thetaDerivation_apply K F f, ← Derivation.liftKaehlerDifferential_comp_D (thetaDerivation K F) f, h0,
-    map_zero]
-
-theorem coeff_thetaCoeff_jqModC_neg_one : (thetaCoeff K (jqModC K)).coeff (-1) = -1 := by
-  rw [coeff_thetaCoeff, coeff_jqModC_neg_one, mul_one, Int.cast_neg, Int.cast_one]
-
-theorem thetaCoeff_jqModC_ne_zero : thetaCoeff K (jqModC K) ≠ 0 := by
-  intro h
-  have := coeff_thetaCoeff_jqModC_neg_one K
-  rw [h, HahnSeries.coeff_zero] at this
-  exact one_ne_zero (neg_eq_zero.mp this.symm)
-
 end Theta
 
 section ChainRule
 
 variable (K : Type*) [Field K] (N : ℕ) [NeZero N]
-
-theorem thetaCoeff_qExpand (x : LaurentSeries K) :
-    thetaCoeff K (qExpand K N x) = HahnSeries.single 0 (N : K) * qExpand K N (thetaCoeff K x) := by
-  ext m
-  rw [coeff_thetaCoeff, HahnSeries.coeff_single_zero_mul]
-  by_cases hdvd : (N : ℤ) ∣ m
-  · obtain ⟨k, rfl⟩ := hdvd
-    rw [qExpand_coeff_mul, qExpand_coeff_mul, coeff_thetaCoeff, Int.cast_mul, Int.cast_natCast]
-    ring
-  · rw [qExpand_coeff_of_not_dvd N _ hdvd, qExpand_coeff_of_not_dvd N _ hdvd, mul_zero, mul_zero]
-
-theorem coeff_thetaCoeff_jqNModC_neg : (thetaCoeff K (jqNModC K N)).coeff (-(N : ℤ)) = -(N : K) := by
-  rw [coeff_thetaCoeff, jqNModC, show (-(N : ℤ)) = (N : ℤ) * (-1) by ring, qExpand_coeff_mul,
-    coeff_jqModC_neg_one, mul_one, Int.cast_mul, Int.cast_natCast, Int.cast_neg, Int.cast_one]
-  ring
-
-theorem thetaCoeff_jqNModC_ne_zero (hN : (N : K) ≠ 0) : thetaCoeff K (jqNModC K N) ≠ 0 := by
-  intro h
-  have := coeff_thetaCoeff_jqNModC_neg K N
-  rw [h, HahnSeries.coeff_zero] at this
-  exact hN (neg_eq_zero.mp this.symm)
 
 end ChainRule
 
@@ -152,48 +115,6 @@ end Identification
 section Range
 
 variable (K : Type*) [Field K] (p : ℕ) [NeZero p]
-
-theorem ofPowerSeries_mk_eq_qExpand (a : ℕ → K) (h : ∀ n : ℕ, ¬ p ∣ n → a n = 0) :
-    (HahnSeries.ofPowerSeries ℤ K (PowerSeries.mk a) : LaurentSeries K) =
-      qExpand K p (HahnSeries.ofPowerSeries ℤ K (PowerSeries.mk fun k => a (p * k))) := by
-  ext m
-  rw [PowerSeries.coeff_coe]
-  by_cases hdvd : (p : ℤ) ∣ m
-  · obtain ⟨k, rfl⟩ := hdvd
-    rw [qExpand_coeff_mul, PowerSeries.coeff_coe]
-    have hp0 : (0 : ℤ) < p := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne p)
-    by_cases hk : k < 0
-    · rw [if_pos (mul_neg_of_pos_of_neg hp0 hk), if_pos hk]
-    · have hk' : ¬ (p : ℤ) * k < 0 := not_lt.mpr (mul_nonneg hp0.le (not_lt.mp hk))
-      rw [if_neg hk', if_neg hk, PowerSeries.coeff_mk, PowerSeries.coeff_mk, Int.natAbs_mul, Int.natAbs_natCast]
-  · rw [qExpand_coeff_of_not_dvd p _ hdvd]
-    by_cases hm : m < 0
-    · rw [if_pos hm]
-    · rw [if_neg hm, PowerSeries.coeff_mk]
-      apply h
-      intro hpn
-      apply hdvd
-      rw [Int.eq_natAbs_of_nonneg (not_lt.mp hm)]
-      exact Int.natCast_dvd_natCast.mpr hpn
-
-theorem ofPowerSeries_mk_mem_range_qExpand (a : ℕ → K) (h : ∀ n : ℕ, ¬ p ∣ n → a n = 0) :
-    (HahnSeries.ofPowerSeries ℤ K (PowerSeries.mk a) : LaurentSeries K) ∈ Set.range (qExpand K p) :=
-  ⟨_, (ofPowerSeries_mk_eq_qExpand K p a h).symm⟩
-
-theorem div_mem_range_qExpand_aux {u v : LaurentSeries K} (hu : u ∈ Set.range (qExpand K p))
-    (hv : v ∈ Set.range (qExpand K p)) : u / v ∈ Set.range (qExpand K p) := by
-  obtain ⟨u', rfl⟩ := hu
-  obtain ⟨v', rfl⟩ := hv
-  exact ⟨u' / v', map_div₀ _ _ _⟩
-
-theorem mul_mem_range_qExpand_aux {u v : LaurentSeries K} (hu : u ∈ Set.range (qExpand K p))
-    (hv : v ∈ Set.range (qExpand K p)) : u * v ∈ Set.range (qExpand K p) := by
-  obtain ⟨u', rfl⟩ := hu
-  obtain ⟨v', rfl⟩ := hv
-  exact ⟨u' * v', map_mul _ _ _⟩
-
-theorem single_zero_mem_range_qExpand_aux (c : K) : HahnSeries.single 0 c ∈ Set.range (qExpand K p) :=
-  ⟨HahnSeries.single 0 c, by rw [qExpand_single, mul_zero]⟩
 
 end Range
 
@@ -225,19 +146,6 @@ private theorem ModularCurve.solution_impl (K : Type*) [Field K]
       ModularCurve.thetaL K (f : LaurentSeries K) / ModularCurve.thetaL K (g : LaurentSeries K) := by
   simp only [ModularCurve.thetaL_eq_thetaCoeff] at hg ⊢
   exact ModularCurve.coe_eq_thetaCoeff_div_of_D_eq_smul K F f g c₀ h hg
-
-p2m_open_scoped "ModularCurve" in
-theorem ModularCurve.thetaL_qExpand_aux (K : Type*) [Field K] (N : ℕ) [NeZero N] (x : LaurentSeries K) :
-    ModularCurve.thetaL K (ModularCurve.qExpand K N x) =
-      HahnSeries.single (0 : ℤ) (N : K) * ModularCurve.qExpand K N (ModularCurve.thetaL K x) := by
-  simp only [ModularCurve.thetaL_eq_thetaCoeff]
-  exact ModularCurve.thetaCoeff_qExpand K N x
-
-p2m_open_scoped "ModularCurve" in
-theorem ModularCurve.thetaL_jqNModC_ne_zero_aux (K : Type*) [Field K] (N : ℕ) [NeZero N] (hN : (N : K) ≠ 0) :
-    ModularCurve.thetaL K (ModularCurve.jqNModC K N) ≠ 0 := by
-  simp only [ModularCurve.thetaL_eq_thetaCoeff]
-  exact ModularCurve.thetaCoeff_jqNModC_ne_zero K N hN
 
 end
 p2m_reactivate "P2MW.S_ModularCurve_coe_eq_thetaL_div_of_D_eq_smul.ModularCurve"

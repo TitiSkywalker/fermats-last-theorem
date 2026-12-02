@@ -120,9 +120,6 @@ theorem mem_principalLevel_iff_glFin {g : GL (Fin 2) (AdeleRing R K)} :
     g ∈ principalLevel R K N ↔ glFin R K g ∈ finitePrincipalLevel R K N := by
   rw [mem_principalLevel_iff_aux, mem_finitePrincipalLevel_iff]
 
-theorem finitePrincipalLevel_le_finiteLevelOne : finitePrincipalLevel R K N ≤ finiteLevelOne R K N :=
-  fun u hu => ((mem_finitePrincipalLevel_iff u).1 hu).1
-
 theorem finComponent_weylFin (w : HeightOneSpectrum R) : finComponent R K w (weylFin R K) = swapLoc R K w := by
   refine Matrix.GeneralLinearGroup.ext fun i j => ?_
   rw [finComponent_apply, weylFin, glFin_apply]

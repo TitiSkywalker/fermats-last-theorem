@@ -7,56 +7,9 @@ p2m_open "Polynomial IntermediateField P2MW.S_IntermediateField_exists_algHom_ad
 
 namespace MinpolyOfConjugates
 
-theorem minpoly_eq_of_card_le {K E M : Type*} [Field K] [Field E] [Field M] [Algebra K E] [Algebra K M]
-    (y : E) (P : K[X]) (hP : P.Monic) (hy : aeval y P = 0)
-    (S : Finset M) (hcard : P.natDegree ≤ S.card) (hS : ∀ z ∈ S, aeval z (minpoly K y) = 0) :
-    minpoly K y = P := by
-  have hint : IsIntegral K y := ⟨P, hP, by rwa [← aeval_def]⟩
-  have hne : minpoly K y ≠ 0 := minpoly.ne_zero hint
-  symm
-  refine Polynomial.eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) hP (minpoly.dvd K y hy) ?_
-
-  have hsub : S.val ⊆ ((minpoly K y).map (algebraMap K M)).roots := by
-    intro z hz
-    rw [mem_roots (Polynomial.map_ne_zero hne), IsRoot, eval_map, ← aeval_def]
-    exact hS z hz
-  calc P.natDegree ≤ S.card := hcard
-    _ = Multiset.card S.val := rfl
-    _ ≤ Multiset.card ((minpoly K y).map (algebraMap K M)).roots :=
-        Multiset.card_le_card (Multiset.le_iff_subset S.nodup |>.mpr hsub)
-    _ ≤ ((minpoly K y).map (algebraMap K M)).natDegree := card_roots' _
-    _ = (minpoly K y).natDegree := natDegree_map _
-
 end MinpolyOfConjugates
 
 namespace IntermediateField p2m_export "IntermediateField" "toAlgebra val AdjoinSimple.gen algHomAdjoinIntegralEquiv_symm_apply_gen ext algHomAdjoinIntegralEquiv equivOfEq adjoin.finrank adjoin adjoin_simple_adjoin_simple map_map restrictScalars mem_adjoin_simple_self subset_adjoin map" end IntermediateField
-p2m_open_scoped "IntermediateField" in
-open MinpolyOfConjugates in
-
-theorem IntermediateField.minpoly_adjoin_simple_eq_map_of_card_le_of_forall_aeval_minpoly_eq_zero
-    {L F M : Type*} [Field L] [Field F] [Field M] [Algebra L F] [Algebra F M]
-    (x y : F) (P : Polynomial (Polynomial ℤ)) (hP : P.Monic)
-    (hxy : P.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom F) x) y = 0)
-    (S : Finset M) (hcard : P.natDegree ≤ S.card)
-    (hS : ∀ z ∈ S, Polynomial.aeval z (minpoly (↥(IntermediateField.adjoin L ({x} : Set F))) y) = 0) :
-    minpoly (↥(IntermediateField.adjoin L ({x} : Set F))) y =
-      P.map (Polynomial.eval₂RingHom (Int.castRingHom (↥(IntermediateField.adjoin L ({x} : Set F))))
-        ⟨x, IntermediateField.mem_adjoin_simple_self L x⟩) := by
-  set K := IntermediateField.adjoin L ({x} : Set F)
-  set xK : K := ⟨x, IntermediateField.mem_adjoin_simple_self L x⟩
-  have hmonic : (P.map (Polynomial.eval₂RingHom (Int.castRingHom K) xK)).Monic := hP.map _
-  have hcomp : (algebraMap K F).comp (Polynomial.eval₂RingHom (Int.castRingHom K) xK) =
-      Polynomial.eval₂RingHom (Int.castRingHom F) x := by
-    refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
-    rfl
-  have haeval : Polynomial.aeval y (P.map (Polynomial.eval₂RingHom (Int.castRingHom K) xK)) = 0 := by
-    rw [Polynomial.aeval_def, Polynomial.eval₂_map, hcomp]
-    exact hxy
-  refine minpoly_eq_of_card_le y _ hmonic haeval S ?_ hS
-  rw [hP.natDegree_map]
-  exact hcard
-
 theorem solution
     {L F A : Type*} [Field L] [Field F] [Field A] [Algebra L F] [Algebra L A]
     (x y : F) (hx : Transcendental L x) (P : Polynomial (Polynomial ℤ)) (hP : P.Monic)
@@ -114,30 +67,3 @@ theorem solution
     show ψ₁ ((IntermediateField.equivOfEq hadj).symm ⟨y, _⟩) = z
     rw [hamb, hψ₁]
 
-p2m_open_scoped "IntermediateField" in
-
-theorem IntermediateField.minpoly_adjoin_simple_eq_map_of_natDegree_le_finrank
-    {L F : Type*} [Field L] [Field F] [Algebra L F]
-    (x y : F) (P : Polynomial (Polynomial ℤ)) (hP : P.Monic)
-    (hxy : P.eval₂ (Polynomial.eval₂RingHom (Int.castRingHom F) x) y = 0)
-    (hdeg : P.natDegree ≤ Module.finrank (↥(IntermediateField.adjoin L ({x} : Set F)))
-      (↥(IntermediateField.adjoin (↥(IntermediateField.adjoin L ({x} : Set F))) ({y} : Set F)))) :
-    minpoly (↥(IntermediateField.adjoin L ({x} : Set F))) y =
-      P.map (Polynomial.eval₂RingHom (Int.castRingHom (↥(IntermediateField.adjoin L ({x} : Set F))))
-        ⟨x, IntermediateField.mem_adjoin_simple_self L x⟩) := by
-  set K := IntermediateField.adjoin L ({x} : Set F)
-  set xK : K := ⟨x, IntermediateField.mem_adjoin_simple_self L x⟩
-  have hmonic : (P.map (Polynomial.eval₂RingHom (Int.castRingHom K) xK)).Monic := hP.map _
-  have hcomp : (algebraMap K F).comp (Polynomial.eval₂RingHom (Int.castRingHom K) xK) =
-      Polynomial.eval₂RingHom (Int.castRingHom F) x := by
-    refine Polynomial.ringHom_ext' (RingHom.ext_int _ _) ?_
-    simp only [RingHom.coe_comp, Function.comp_apply, Polynomial.coe_eval₂RingHom, Polynomial.eval₂_X]
-    rfl
-  have haeval : Polynomial.aeval y (P.map (Polynomial.eval₂RingHom (Int.castRingHom K) xK)) = 0 := by
-    rw [Polynomial.aeval_def, Polynomial.eval₂_map, hcomp]
-    exact hxy
-  have hint : IsIntegral K y := ⟨_, hmonic, by rwa [← Polynomial.aeval_def]⟩
-  symm
-  refine Polynomial.eq_of_monic_of_dvd_of_natDegree_le (minpoly.monic hint) hmonic (minpoly.dvd K y haeval) ?_
-  rw [hP.natDegree_map, ← IntermediateField.adjoin.finrank hint]
-  exact hdeg

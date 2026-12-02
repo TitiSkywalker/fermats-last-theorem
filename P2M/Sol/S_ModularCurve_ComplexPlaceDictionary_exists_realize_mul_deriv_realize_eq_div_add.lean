@@ -76,14 +76,6 @@ theorem eventually_ne_zero_ofComplex {k : ℤ} (f : ModularForm (CongruenceSubgr
     (hf : f ≠ 0) (τ : ℍ) : ∀ᶠ z in 𝓝[≠] (τ : ℂ), (f : ℍ → ℂ) (ofComplex z) ≠ 0 :=
   eventually_nhdsNE_coe_iff.mpr (eventually_ne_zero f hf τ)
 
-theorem qL_ne_zero {k : ℤ} (f : ModularForm (CongruenceSubgroup.Gamma0 N) k) (hf : f ≠ 0) :
-    qL f ≠ 0 := by
-  intro h
-  apply hf
-  rw [← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods N)]
-  apply (HahnSeries.ofPowerSeries_injective (Γ := ℤ) (R := ℂ))
-  simpa [qL] using h
-
 theorem realize_eventuallyEq {x : LaurentSeries ℂ} (P : Pres N x) (τ : ℍ) :
     (fun z : ℂ => realize N x (ofComplex z)) =ᶠ[𝓝[≠] (τ : ℂ)]
       fun z : ℂ => (P.g : ℍ → ℂ) (ofComplex z) / (P.h : ℍ → ℂ) (ofComplex z) := by
@@ -267,9 +259,6 @@ theorem rz_mul (x y : CF N) (τ : ℍ) :
 theorem rz_add (x y : CF N) (τ : ℍ) :
     rz (x + y) =ᶠ[𝓝[≠] (τ : ℂ)] fun z => rz x z + rz y z :=
   realize_add_eventuallyEq (pres x) (pres y) τ
-
-theorem coe_algebraMap_CF (c : ℂ) :
-    ((algebraMap ℂ (CF N) c : CF N) : LaurentSeries ℂ) = algebraMap ℂ (LaurentSeries ℂ) c := rfl
 
 theorem rz_algebraMap (c : ℂ) (τ : ℍ) :
     rz (algebraMap ℂ (CF N) c) =ᶠ[𝓝[≠] (τ : ℂ)] fun _ => c := by

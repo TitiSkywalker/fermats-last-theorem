@@ -159,17 +159,6 @@ theorem exists_eq_smul_one_of_commute_of_fixed [IsAlgClosed k]
   ext x
   simpa [LinearMap.smul_apply, Module.End.one_apply] using hc x
 
-theorem smul_one_injective_of_exists_ne_zero (hV : ∃ v : V, v ≠ 0) {a b : k}
-    (h : a • (1 : Module.End k V) = b • (1 : Module.End k V)) : a = b := by
-  obtain ⟨v, hv⟩ := hV
-  have h1 : a • v = b • v := by
-    have := congrArg (fun S : Module.End k V => S v) h
-    simpa [LinearMap.smul_apply, Module.End.one_apply] using this
-  have h2 : (a - b) • v = 0 := by rw [sub_smul, h1, sub_self]
-  rcases smul_eq_zero.mp h2 with h3 | h3
-  · exact sub_eq_zero.mp h3
-  · exact absurd h3 hv
-
 end Master
 
 section Topological
@@ -219,34 +208,6 @@ theorem exists_forall_eq_smul_of_smooth_admissible [IsAlgClosed k] [SeparatelyCo
   exact ⟨c, fun x => by
     rw [hc]
     simp [LinearMap.smul_apply, Module.End.one_apply]⟩
-
-theorem commutant_setOf_eq_range_smul_one [IsAlgClosed k] [SeparatelyContinuousMul G]
-    (hK₀ : ∃ K₀ : Subgroup G, IsCompact (K₀ : Set G) ∧ IsOpen (K₀ : Set G))
-    (hsm : IsSmoothRep π) (hadm : IsAdmissibleRep π) (hirr : IsIrreducibleRep π) :
-    {T : Module.End k V | ∀ g : G, π g * T = T * π g} =
-      Set.range (fun c : k => c • (1 : Module.End k V)) := by
-  ext T
-  constructor
-  · intro hT
-    obtain ⟨c, hc⟩ := exists_eq_smul_one_of_smooth_admissible π hK₀ hsm hadm hirr hT
-    exact ⟨c, hc.symm⟩
-  · rintro ⟨c, rfl⟩ g
-    simp
-
-theorem centralizer_range_eq_bot [IsAlgClosed k] [SeparatelyContinuousMul G]
-    (hK₀ : ∃ K₀ : Subgroup G, IsCompact (K₀ : Set G) ∧ IsOpen (K₀ : Set G))
-    (hsm : IsSmoothRep π) (hadm : IsAdmissibleRep π) (hirr : IsIrreducibleRep π) :
-    Subalgebra.centralizer k (Set.range fun g : G => (π g : Module.End k V)) = ⊥ := by
-  apply le_antisymm
-  · intro T hT
-    rw [Subalgebra.mem_centralizer_iff] at hT
-    have hcomm : ∀ g : G, π g * T = T * π g := fun g => hT (π g) ⟨g, rfl⟩
-    obtain ⟨c, hc⟩ := exists_eq_smul_one_of_smooth_admissible π hK₀ hsm hadm hirr hcomm
-    rw [Algebra.mem_bot]
-    refine ⟨c, ?_⟩
-    rw [Module.algebraMap_end_eq_smul_id, hc]
-    rfl
-  · exact bot_le
 
 end Topological
 

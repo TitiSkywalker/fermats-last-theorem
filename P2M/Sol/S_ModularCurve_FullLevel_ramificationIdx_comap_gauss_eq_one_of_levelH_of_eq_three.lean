@@ -40,9 +40,6 @@ def G (A : Type) [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] {L : Type
   ∃ x y : PowerSeries A, y.map (IsLocalRing.residue A) ≠ 0 ∧
     s * HahnSeries.ofPowerSeries ℤ L (y.map (algebraMap A L)) = HahnSeries.ofPowerSeries ℤ L (x.map (algebraMap A L))
 
-theorem G_iff (s : LaurentSeries L) :
-    G A s ↔ ∃ x y : PowerSeries A, y.map (IsLocalRing.residue A) ≠ 0 ∧ s * hat y = hat x := Iff.rfl
-
 theorem G_hatC (a : A) : G A (hat (L := L) (PowerSeries.C a)) := by
   refine ⟨PowerSeries.C a, 1, by simp, ?_⟩
   show hat (L := L) (PowerSeries.C a) * hat (L := L) (1 : PowerSeries A) = hat (PowerSeries.C a)

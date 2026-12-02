@@ -310,32 +310,6 @@ theorem goodFamilyZero_mem_place {r : ℕ} (Φ : FamCtx p r) (P : Place (Algebra
     inv_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero))
   exact P.mem_of_ord_nonneg ((_root_.map_ne_zero _).mpr hne) (le_of_eq (Place.ord_algebraMap P _).symm)
 
-noncomputable def ssPolZ : Polynomial (IsLocalRing.ResidueField ↥A) := ∏ e : Fin (mAnnuli p), (X - C (ssValue Γ e ^ p))
-
-theorem ssPolZ_monic : (ssPolZ Γ).Monic := by
-  unfold ssPolZ; exact monic_prod_of_monic _ _ fun e _ => monic_X_sub_C _
-
-theorem ssPolZ_natDegree : (ssPolZ Γ).natDegree = mAnnuli p := by
-  unfold ssPolZ
-  rw [natDegree_prod_of_monic _ _ fun e _ => monic_X_sub_C _]
-  simp only [natDegree_X_sub_C, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
-
-theorem ssPolZ_eval (x : (IsLocalRing.ResidueField ↥A)) : (ssPolZ Γ).eval x = ∏ e : Fin (mAnnuli p), (x - ssValue Γ e ^ p) := by
-  unfold ssPolZ; rw [eval_prod]; simp only [eval_sub, eval_X, eval_C]
-
-theorem aeval_ssPolZ : aeval (jBar (IsLocalRing.ResidueField ↥A)) (ssPolZ Γ) = ssPolyBarZero Γ := by
-  unfold ssPolZ ssPolyBarZero
-  rw [_root_.map_prod]
-  simp only [_root_.map_sub, aeval_X, aeval_C]
-
-theorem eval_ne_zero_of_placeMap_eq {P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))} (hP : P ∈ (zeroChart Γ).dom) {x₀ : (IsLocalRing.ResidueField ↥A)}
-    (hx : (zeroChart Γ).placeMap P = charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) x₀) : (ssPolZ Γ).eval x₀ ≠ 0 := by
-  rw [ssPolZ_eval, Finset.prod_ne_zero_iff]
-  intro e _ he
-  apply (zeroChart Γ).placeMap_not_mem_nodes P hP
-  rw [hx, mem_zeroChart_nodes_iff]
-  exact ⟨ssValue Γ e, ssValue_mem_ssJSet Γ e, by rw [sub_eq_zero.mp he]⟩
-
 end PerA
 
 theorem mapDomain_filter_apply_congr {α β M : Type*} [AddCommMonoid M] (g : α → β) (E : α →₀ M) (b : β)

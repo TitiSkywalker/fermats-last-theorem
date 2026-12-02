@@ -69,9 +69,6 @@ noncomputable def galW (τ : L ≃ₐ[K] L) : WithVal (w.1.valuation L) ≃+* Wi
 theorem galW_apply (τ : L ≃ₐ[K] L) (x : WithVal (w.1.valuation L)) :
     galW (w := w) τ x = WithVal.toVal (w.1.valuation L) (τ x.ofVal) := rfl
 
-theorem galW_symm_apply (τ : L ≃ₐ[K] L) (x : WithVal (w.1.valuation L)) :
-    (galW (w := w) τ).symm x = WithVal.toVal (w.1.valuation L) (τ.symm x.ofVal) := rfl
-
 theorem v_galW {τ : L ≃ₐ[K] L} (hτ : τ ∈ Dec K L v w) (x : WithVal (w.1.valuation L)) :
     Valued.v (galW (w := w) τ x) = Valued.v x := by
   rw [galW_apply, WithVal.valued_toVal, ← WithVal.apply_ofVal]

@@ -97,10 +97,6 @@ theorem sigma_spec (a : A) :
     A.valuation ((a : E) - algebraMap K E (sigma A hKA hArat a)) < 1 :=
   sigmaFun_spec A hArat a
 
-theorem sigma_eq_iff (a : A) (k : K) :
-    sigma A hKA hArat a = k ↔ A.valuation ((a : E) - algebraMap K E k) < 1 :=
-  sigmaFun_eq_iff A hKA hArat a k
-
 end RationalPlace
 
 open Polynomial in

@@ -75,10 +75,6 @@ noncomputable def appEquiv (U : X'.Opens) :
       show (ψ.inv.app U ≫ ψ.hom.app U) m = m
       rw [← Scheme.Modules.Hom.comp_app, ψ.inv_hom_id, Scheme.Modules.Hom.id_app]; rfl }
 
-theorem appEquiv_apply (U : X'.Opens) (m : Γ(M', U)) :
-    letI := moduleSectionsOfHom x' M' U; letI := moduleSectionsOfHom x' P U
-    appEquiv x' ψ U m = ψ.hom.app U m := rfl
-
 theorem app_res {U V : X'.Opens} (i : V ⟶ U) (m : Γ(M', U)) :
     ψ.hom.app V (M'.presheaf.map i.op m) = P.presheaf.map i.op (ψ.hom.app U m) := by
   have hnat := ψ.hom.mapPresheaf.naturality i.op
@@ -118,9 +114,6 @@ def preimageCover : X.TwoAffineOpenCover where
   isAffineOpen_inf := by
     show IsAffineOpen (φ.hom ⁻¹ᵁ (𝒱'.U0 ⊓ 𝒱'.U1))
     exact 𝒱'.isAffineOpen_inf.preimage_of_isIso φ.hom
-
-theorem preimageCover_U0 : (preimageCover φ 𝒱').U0 = φ.hom ⁻¹ᵁ 𝒱'.U0 := rfl
-theorem preimageCover_U1 : (preimageCover φ 𝒱').U1 = φ.hom ⁻¹ᵁ 𝒱'.U1 := rfl
 
 include hφ in
 

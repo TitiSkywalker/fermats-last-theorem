@@ -496,28 +496,6 @@ section Involution
 
 variable {A : Matrix (Fin 2) (Fin 2) k}
 
-theorem trace_eq_zero_of_invol (hA2 : A * A = 1) (hdet : A.det = -1) :
-    A 0 0 + A 1 1 = 0 := by
-  have h00 : A 0 0 * A 0 0 + A 0 1 * A 1 0 = 1 := by
-    have := congrFun (congrFun hA2 0) 0
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using this
-  have h01 : A 0 0 * A 0 1 + A 0 1 * A 1 1 = 0 := by
-    have := congrFun (congrFun hA2 0) 1
-    simpa [Matrix.mul_apply, Fin.sum_univ_two, Matrix.one_apply] using this
-  have hd : A 0 0 * A 1 1 - A 0 1 * A 1 0 = -1 := by
-    rw [← Matrix.det_fin_two]; exact hdet
-  by_contra ht
-
-  have h01' : A 0 1 = 0 := by
-    rcases mul_eq_zero.mp (show A 0 1 * (A 0 0 + A 1 1) = 0 by linear_combination h01) with
-      h | h
-    · exact h
-    · exact absurd h ht
-
-  have ha : A 0 0 * A 0 0 = 1 := by linear_combination h00 - A 1 0 * h01'
-  have had : A 0 0 * A 1 1 = -1 := by linear_combination hd + A 1 0 * h01'
-  exact ht (by linear_combination A 0 0 * had - A 1 1 * ha)
-
 theorem exists_conj_diag_of_invol (hA2 : A * A = 1) (hdet : A.det = -1) (h2 : (2 : k) ≠ 0) :
     ∃ P Q : Matrix (Fin 2) (Fin 2) k,
       Q * P = 1 ∧ P * Q = 1 ∧ Q * A * P = !![(1 : k), 0; 0, -1] := by

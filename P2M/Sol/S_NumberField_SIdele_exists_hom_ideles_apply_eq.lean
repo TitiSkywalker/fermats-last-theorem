@@ -17,10 +17,6 @@ def toIntLinearMapOfModules {V W : Type} [AddCommGroup V] [AddCommGroup W] (inst
     letI := instW
     exact map_intCast_smul u ℤ ℤ c m)
 
-theorem toIntLinearMapOfModules_apply {V W : Type} [AddCommGroup V] [AddCommGroup W] (instV : Module ℤ V) (instW : Module ℤ W)
-    (u : V →+ W) (m : V) : @DFunLike.coe _ _ _ (@LinearMap.instFunLike ℤ ℤ V W _ _ _ _ instV instW (RingHom.id ℤ))
-      (toIntLinearMapOfModules instV instW u) m = u m := rfl
-
 end PhiRep
 
 theorem solution

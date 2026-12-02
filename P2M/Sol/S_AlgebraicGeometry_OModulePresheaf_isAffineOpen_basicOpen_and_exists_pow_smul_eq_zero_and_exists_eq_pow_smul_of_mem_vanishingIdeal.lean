@@ -140,15 +140,6 @@ theorem algebra_isPushout :
     simp only [CommRingCat.hom_comp, CommRingCat.hom_id, RingHom.comp_apply, RingHom.id_apply] at this
     rw [this]
 
-def sectionsEquiv :
-    letI := algBC p W V h; letI := algCD R t sY V; letI := algBD p W R t sY V h
-    haveI := isScalarTower_BCD p W R t sY V h; haveI := isScalarTower_BRD p W R t sY H V h
-    Γ(V', V.1) ⊗[Γ(P, W.1)] R ≃ₐ[Γ(V', V.1)] D R sY t V :=
-  letI := algBC p W V h; letI := algCD R t sY V; letI := algBD p W R t sY V h
-  haveI := isScalarTower_BCD p W R t sY V h; haveI := isScalarTower_BRD p W R t sY H V h
-  haveI := algebra_isPushout p W R t sY H V h
-  Algebra.IsPushout.equiv Γ(P, W.1) Γ(V', V.1) R (D R sY t V)
-
 end AlgPushout
 
 end AlgebraicGeometry.PullbackAffinePushout

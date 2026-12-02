@@ -77,57 +77,6 @@ theorem godementInner3_mul_right (ψ : AddChar (InfiniteAdeleRing ℚ) ℂ) (S :
   show S (h * _) * _ = c * (S (h * _) * _)
   rw [lines_mul, ← Matrix.mul_assoc, hSE, mul_assoc]
 
-theorem colHarmonic_mul_embed (p : ℝ → ℝ → ℂ) (m δ : ℕ) (S : Matrix (Fin 2) (Fin 3) ℝ → ℂ)
-    (hS : S = fun M => p (M 0 2) (M 1 2) * (((M 0 0 * M 1 1 - M 0 1 * M 1 0 : ℝ) : ℂ)) ^ δ *
-        (((((M 0 0 : ℝ) : ℂ) + Complex.I * ((M 1 0 : ℝ) : ℂ)) - Complex.I * (((M 0 1 : ℝ) : ℂ) + Complex.I * ((M 1 1 : ℝ) : ℂ))) ^ m) *
-        gaussian3 M)
-    {κ : GL (Fin 2) ℝ} (hκ : κ ∈ rowIsometrySubgroup₀ ℝ) (M : Matrix (Fin 2) (Fin 3) ℝ) :
-    S (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) =
-      ((((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℝ) : ℂ) - Complex.I * (((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℝ) : ℂ)) ^ m * S M := by
-  obtain ⟨h10, h11, hab⟩ := entries_of_mem_rowIsometrySubgroup₀ hκ
-  have e0 : ∀ i : Fin 2, (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 0 =
-      M i 0 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 - M i 1 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 := by
-    intro i
-    simp only [Matrix.mul_apply, Fin.sum_univ_three, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one,
-      Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one]
-    linear_combination (M i 1) * h10
-  have e1 : ∀ i : Fin 2, (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 1 =
-      M i 0 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 + M i 1 * (κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 := by
-    intro i
-    simp only [Matrix.mul_apply, Fin.sum_univ_three, embedMat2, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.cons_val_two, Matrix.empty_val', Matrix.cons_val_fin_one,
-      Matrix.vecHead, Matrix.vecTail, Function.comp_apply, Fin.succ_zero_eq_one]
-    linear_combination (M i 1) * h11
-  have e2 : ∀ i : Fin 2, (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 2 = M i 2 := by
-    intro i
-    simp [Matrix.mul_apply, Fin.sum_univ_three, embedMat2]
-  have hsum : ∀ i : Fin 2, (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 0 ^ 2 + (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 1 ^ 2 +
-      (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) i 2 ^ 2 = M i 0 ^ 2 + M i 1 ^ 2 + M i 2 ^ 2 := by
-    intro i
-    rw [e0, e1, e2]
-    linear_combination (M i 0 ^ 2 + M i 1 ^ 2) * hab
-  have hg : gaussian3 (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) = gaussian3 M := by
-    simp only [gaussian3, Fin.sum_univ_three, hsum]
-  have hdet : (((M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 0 0 * (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 1 1 -
-      (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 0 1 * (M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 1 0 : ℝ) : ℂ) =
-      (((M 0 0 * M 1 1 - M 0 1 * M 1 0 : ℝ)) : ℂ) := by
-    congr 1
-    rw [e0, e0, e1, e1]
-    linear_combination (M 0 0 * M 1 1 - M 0 1 * M 1 0) * hab
-  have hz : ((((M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 0 0 : ℝ) : ℂ) + Complex.I * (((M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 1 0 : ℝ) : ℂ)) -
-        Complex.I * ((((M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 0 1 : ℝ) : ℂ) + Complex.I * (((M * embedMat2 (κ : Matrix (Fin 2) (Fin 2) ℝ)) 1 1 : ℝ) : ℂ)) =
-      ((((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℝ) : ℂ) - Complex.I * (((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℝ) : ℂ)) *
-        ((((M 0 0 : ℝ) : ℂ) + Complex.I * ((M 1 0 : ℝ) : ℂ)) - Complex.I * (((M 0 1 : ℝ) : ℂ) + Complex.I * ((M 1 1 : ℝ) : ℂ))) := by
-    rw [e0, e0, e1, e1]
-    push_cast
-    linear_combination (-((M 0 1 : ℂ) * ((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℂ) +
-      ((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℂ) * (M 1 1 : ℂ) * Complex.I)) * Complex.I_sq
-  rw [hS]
-  simp only []
-  rw [hg, hdet, hz, e2, e2, mul_pow]
-  ring
-
 theorem archWeightCharℝ_coe (m : ℕ) {κ : GL (Fin 2) ℝ} (hκ : κ ∈ rowIsometrySubgroup₀ ℝ) :
     ((archWeightCharℝ (m : ℤ) ⟨κ, hκ⟩ : ℂˣ) : ℂ) =
       ((((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 0 : ℝ) : ℂ) + Complex.I * (((κ : Matrix (Fin 2) (Fin 2) ℝ) 0 1 : ℝ) : ℂ)) ^ m := by

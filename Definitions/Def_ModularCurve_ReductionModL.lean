@@ -49,10 +49,6 @@ variable {k : Type*} [Field k] {π : A →+* k} {N : ℕ}
 variable {r : Place L (laurentBaseChange L (modularFunctionFieldFull N)) →
   Place k (modularFunctionFieldFullC k N)}
 
-theorem IsPlaceReductionAlong.deg_eq (hr : IsPlaceReductionAlong A π N r)
-    (P : Place L (laurentBaseChange L (modularFunctionFieldFull N))) : (r P).deg = P.deg :=
-  hr.1 P
-
 theorem IsPlaceReductionAlong.isPrincipal_mapDomain (hr : IsPlaceReductionAlong A π N r)
     {D : Divisor L (laurentBaseChange L (modularFunctionFieldFull N))}
     (hD : D ∈ integralPrincipalDivisors A π N) :
@@ -112,10 +108,6 @@ theorem reductionDivAlong_apply (D : Divisor L (laurentBaseChange L (modularFunc
     reductionDivAlong r D = Finsupp.mapDomain r D :=
   rfl
 
-theorem reductionDivAlong_single (P : Place L (laurentBaseChange L (modularFunctionFieldFull N))) (n : ℤ) :
-    reductionDivAlong r (Finsupp.single P n) = Finsupp.single (r P) n :=
-  Finsupp.mapDomain_single
-
 def reductionDegZeroAlong (hdeg : ∀ P, (r P).deg = P.deg) :
     Divisor.degZero (K := L) (F := laurentBaseChange L (modularFunctionFieldFull N)) →+
       Divisor.degZero (K := k) (F := modularFunctionFieldFullC k N) :=
@@ -134,12 +126,6 @@ def reductionPic0Along (hr : IsPlaceReductionAlong A π N r) (hgen : PrincipalGe
     rintro ⟨D, hD0⟩ hD
     simp only [AddSubgroup.mem_addSubgroupOf] at hD ⊢
     exact hr.mapDomain_mem_principal hgen hD)
-
-theorem reductionPic0Along_mk (hr : IsPlaceReductionAlong A π N r)
-    (hgen : PrincipalGeneratedByIntegral A π N)
-    (D : Divisor.degZero (K := L) (F := laurentBaseChange L (modularFunctionFieldFull N))) :
-    reductionPic0Along r hr hgen (Pic0.mk D) = Pic0.mk (reductionDegZeroAlong r hr.1 D) :=
-  rfl
 
 end Descent
 

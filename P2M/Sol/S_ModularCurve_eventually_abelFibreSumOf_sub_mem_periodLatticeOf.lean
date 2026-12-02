@@ -56,12 +56,6 @@ theorem forall_mem_sup {X : Sort*} {u : ℍ → X} (hu : ∀ γ ∈ Γ, ∀ z : 
   obtain ⟨γ, hγ, hγz⟩ := exists_mem_smul_eq hg
   rw [hγz z, hu γ hγ z]
 
-theorem exists_mem_smul_eq_of_sup {x y : ℍ} (h : ∃ g ∈ (Γ ⊔ Subgroup.zpowers (-1 : SL(2, ℤ)) : Subgroup SL(2, ℤ)), g • x = y) :
-    ∃ γ ∈ Γ, γ • x = y := by
-  obtain ⟨g, hg, hgx⟩ := h
-  obtain ⟨γ, hγ, hγz⟩ := exists_mem_smul_eq hg
-  exact ⟨γ, hγ, by rw [← hγz, hgx]⟩
-
 theorem mem_zpowers_negOne_iff (x : SL(2, ℤ)) :
     x ∈ Subgroup.zpowers (-1 : SL(2, ℤ)) ↔ x = 1 ∨ x = -1 := by
   have h := Matrix.SpecialLinearGroup.mem_sup_zpowers_neg_one_iff ⊥ x
@@ -446,18 +440,6 @@ end Local
 p2m_reactivate "P2MW.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf.ModularCurve P2MW.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf.ModularCurve.FibreConstOf P2MW.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf.ModularCurve.FibreConstOf.Bridge"
 
 section Stabilizers
-
-theorem neg_one_smul (τ : ℍ) : (-1 : SL(2, ℤ)) • τ = τ := negOne_smul τ
-
-theorem neg_smul' (g : SL(2, ℤ)) (z : ℍ) : (-g) • z = g • z := neg_smul_eq g z
-
-theorem neg_one_mem_sup : (-1 : SL(2, ℤ)) ∈ Γ′ := negOne_mem_sup
-
-theorem inv_sup {β : Sort*} {u : ℍ → β} (hu : ∀ γ ∈ Γ, ∀ τ : ℍ, u (γ • τ) = u τ) :
-    ∀ g ∈ Γ′, ∀ τ : ℍ, u (g • τ) = u τ := forall_mem_sup hu
-
-theorem two_le_card_stabilizer (τ : ℍ) :
-    2 ≤ Nat.card (MulAction.stabilizer Γ′ τ) := two_le_card_stabilizer_sup (Γ := Γ) τ
 
 end Stabilizers
 p2m_reactivate "P2MW.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf.ModularCurve P2MW.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf.ModularCurve.FibreConstOf P2MW.S_ModularCurve_eventually_abelFibreSumOf_sub_mem_periodLatticeOf.ModularCurve.FibreConstOf.Bridge"

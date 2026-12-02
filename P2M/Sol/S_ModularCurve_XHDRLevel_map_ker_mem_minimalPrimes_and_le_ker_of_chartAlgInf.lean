@@ -122,17 +122,6 @@ theorem maximalIdeal_eq (p : ℕ) [hp : Fact p.Prime] :
     IsLocalRing.maximalIdeal (R p) = Ideal.span {(p : R p)} :=
   GaloisRep.ratLocalizedAt.maximalIdeal_eq_span_natCast p hp.out
 
-theorem residue_eq_zero_of_mem (p : ℕ) [hp : Fact p.Prime] {r : R p} (hr : r ∈ IsLocalRing.maximalIdeal (R p)) :
-    GaloisRep.ratLocalizedAtResidue p r = 0 := by
-  rw [maximalIdeal_eq, Ideal.mem_span_singleton] at hr
-  obtain ⟨s, rfl⟩ := hr
-  rw [map_mul, map_natCast, ZMod.natCast_self, zero_mul]
-
-theorem isUnit_of_residue_ne_zero (p : ℕ) [hp : Fact p.Prime] {r : R p}
-    (hr : GaloisRep.ratLocalizedAtResidue p r ≠ 0) : IsUnit r := by
-  by_contra h
-  exact hr (residue_eq_zero_of_mem p ((IsLocalRing.mem_maximalIdeal _).mpr h))
-
 theorem exists_eq_mul_of_residue_eq_zero (p : ℕ) [hp : Fact p.Prime] {r : R p}
     (hr : GaloisRep.ratLocalizedAtResidue p r = 0) : ∃ s : R p, r = p * s := by
   have h : ¬ IsUnit r := fun hu => (hu.map (GaloisRep.ratLocalizedAtResidue p)).ne_zero hr
@@ -143,27 +132,9 @@ theorem exists_eq_mul_of_residue_eq_zero (p : ℕ) [hp : Fact p.Prime] {r : R p}
 abbrev psQ (p : ℕ) (x : PowerSeries (R p)) : LaurentSeries ℚ :=
   HahnSeries.ofPowerSeries ℤ ℚ (x.map (GaloisRep.ratLocalizedAt p).subtype)
 
-theorem psQ_injective (p : ℕ) : Function.Injective (psQ p) := fun x y h =>
-  PowerSeries.map_injective _ Subtype.coe_injective (HahnSeries.ofPowerSeries_injective h)
-
 theorem subtype_comp_intCast (p : ℕ) :
     (GaloisRep.ratLocalizedAt p).subtype.comp (Int.castRingHom (R p)) = Int.castRingHom ℚ :=
   RingHom.ext_int _ _
-
-theorem residue_comp_intCast (p : ℕ) [Fact p.Prime] :
-    (GaloisRep.ratLocalizedAtResidue p).comp (Int.castRingHom (R p)) = Int.castRingHom (ZMod p) :=
-  RingHom.ext_int _ _
-
-theorem jqModC_rat_ne_zero : jqModC ℚ ≠ 0 := by
-  intro h
-  have := congrArg (fun s : LaurentSeries ℚ => s.coeff (-1)) h
-  simp only [coeff_jqModC_neg_one, HahnSeries.coeff_zero] at this
-  exact one_ne_zero this
-
-theorem single_one_mul_jqModC :
-    HahnSeries.single (1 : ℤ) (1 : ℚ) * jqModC ℚ = HahnSeries.ofPowerSeries ℤ ℚ (jNum.map (Int.castRingHom ℚ)) := by
-  rw [jqModC, ← mul_assoc, HahnSeries.single_mul_single, add_neg_cancel, one_mul]
-  exact one_mul _
 
 theorem map_map_ps {A B C : Type*} [CommSemiring A] [CommSemiring B] [CommSemiring C] (f : A →+* B) (g : B →+* C)
     (x : PowerSeries A) : (x.map f).map g = x.map (g.comp f) := by
@@ -175,25 +146,6 @@ theorem psQ_jNum (p : ℕ) : psQ p (jNum.map (Int.castRingHom (R p))) = HahnSeri
 
 theorem psQ_X (p : ℕ) : psQ p PowerSeries.X = HahnSeries.single (1 : ℤ) (1 : ℚ) := by
   rw [psQ, PowerSeries.map_X, HahnSeries.ofPowerSeries_X]
-
-theorem jNum_map_residue_ne_zero (p : ℕ) [Fact p.Prime] :
-    (jNum.map (Int.castRingHom (R p))).map (GaloisRep.ratLocalizedAtResidue p) ≠ 0 := by
-  rw [map_map_ps, residue_comp_intCast]
-  intro h
-  have := congrArg PowerSeries.constantCoeff h
-  rw [← PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_map, PowerSeries.coeff_zero_eq_constantCoeff,
-    constantCoeff_jNum, map_one, map_zero] at this
-  exact one_ne_zero this
-
-theorem coeff_zero_inv_jqModC : ((jqModC ℚ)⁻¹).coeff 0 = 0 := by
-  have hu : jNumQ * jNumQ.invOfUnit 1 = 1 := PowerSeries.mul_invOfUnit _ _ (by rw [constantCoeff_jNumQ]; rfl)
-  have hj : jqModC ℚ = HahnSeries.single (-1 : ℤ) 1 * HahnSeries.ofPowerSeries ℤ ℚ jNumQ := rfl
-  have hinv : (jqModC ℚ)⁻¹ = HahnSeries.ofPowerSeries ℤ ℚ (PowerSeries.X * jNumQ.invOfUnit 1) := by
-    apply inv_eq_of_mul_eq_one_right
-    rw [hj, map_mul, HahnSeries.ofPowerSeries_X, mul_mul_mul_comm, HahnSeries.single_mul_single, neg_add_cancel, one_mul,
-      ← map_mul, hu, map_one (HahnSeries.ofPowerSeries ℤ ℚ), mul_one]
-    rfl
-  rw [hinv, show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_zero_X_mul]
 
 theorem ringHom_ext_R (p : ℕ) [hp : Fact p.Prime] {T : Type*} [Semiring T] (f g : R p →+* T) : f = g := by
   haveI := GaloisRep.isLocalization_ratLocalizedAt (p := p) hp.out

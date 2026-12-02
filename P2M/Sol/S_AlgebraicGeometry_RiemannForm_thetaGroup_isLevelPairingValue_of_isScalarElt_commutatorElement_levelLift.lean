@@ -167,21 +167,9 @@ theorem fib_mapComp_inv_app (a b : A ⟶ A) (X : A.Modules) :
   erw [Category.id_comp]
   rfl
 
-theorem fib_mapComp_hom_app (a b : A ⟶ A) (X : A.Modules) :
-    (Scheme.Modules.fibration.mapComp a.op.toLoc b.op.toLoc).hom.toNatTrans.app X =
-      (Scheme.Modules.pullbackComp b a).inv.app X := by
-  simp [Scheme.Modules.fibration]
-  erw [Category.comp_id]
-  rfl
-
 theorem fib_mapId_inv_app (X : A.Modules) :
     (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).inv.toNatTrans.app X = (Scheme.Modules.pullbackId A).inv.app X := by
   simp [Scheme.Modules.fibration]
-
-theorem fib_mapId_hom_app (X : A.Modules) :
-    (Scheme.Modules.fibration.mapId ⟨Opposite.op A⟩).hom.toNatTrans.app X = (Scheme.Modules.pullbackId A).hom.app X := by
-  simp [Scheme.Modules.fibration]
-  erw [Category.comp_id]
 
 variable {M : A.Modules}
 

@@ -107,15 +107,6 @@ theorem map_iotaGL {A B : Type*} [CommRing A] [CommRing B] (φ : A →+* B) (g :
 theorem localAt_eq (p : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
     localAt ℚ p g = finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ g) := rfl
 
-theorem componentAt3_iota (v : HeightOneSpectrum (𝓞 ℚ)) (g : G2) :
-    componentAt3 (𝓞 ℚ) ℚ v (iota (𝓞 ℚ) ℚ g) = iotaGL (localAt ℚ v g) := by
-  have h : localAt ℚ v g =
-      Matrix.GeneralLinearGroup.map ((finAdeleEval (𝓞 ℚ) ℚ v).comp (adeleFin (𝓞 ℚ) ℚ)) g := by
-    ext i j
-    rfl
-  rw [h]
-  exact map_iotaGL _ g
-
 theorem coe_finFactor (g : G2) :
     (RSCarrier.finFactor g : G2) =
       (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
@@ -144,9 +135,6 @@ theorem localAt_archRealGLAt (p : HeightOneSpectrum (𝓞 ℚ)) (m : GL (Fin 2) 
 
 theorem ratArchGL2_mul (g h : G2) : ratArchGL2 (g * h) = ratArchGL2 g * ratArchGL2 h := by
   unfold LanglandsTunnell.ratArchGL2; rw [map_mul, map_mul, map_mul]
-
-theorem ratArchGL2_inv (g : G2) : ratArchGL2 g⁻¹ = (ratArchGL2 g)⁻¹ := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_inv, map_inv, map_inv]
 
 theorem ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ratArchGL2 g = 1 := by
   unfold LanglandsTunnell.ratArchGL2
@@ -184,18 +172,6 @@ theorem ratArchGL2_finFactor (g : G2) : ratArchGL2 (RSCarrier.finFactor g : G2) 
 theorem finFactor_coe (gf : finiteAdelicGL2Subgroup ℚ) : RSCarrier.finFactor (gf : G2) = gf := by
   refine Subtype.ext ?_
   rw [coe_finFactor, ratArchGL2_of_mem gf.2, map_one, inv_one, one_mul]
-
-theorem finFactor_finFactor (g : G2) : RSCarrier.finFactor (RSCarrier.finFactor g : G2) = RSCarrier.finFactor g :=
-  finFactor_coe _
-
-theorem ratArchGL2_archRealGLAt_mul (M : GL (Fin 2) ℝ) (gf : finiteAdelicGL2Subgroup ℚ) :
-    ratArchGL2 (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) M * (gf : G2)) = M := by
-  rw [ratArchGL2_mul, ratArchGL2_archRealGLAt, ratArchGL2_of_mem gf.2, mul_one]
-
-theorem finFactor_archRealGLAt_mul (M : GL (Fin 2) ℝ) (gf : finiteAdelicGL2Subgroup ℚ) :
-    RSCarrier.finFactor (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) M * (gf : G2)) = gf := by
-  refine Subtype.ext ?_
-  rw [coe_finFactor, ratArchGL2_archRealGLAt_mul, inv_mul_cancel_left]
 
 theorem abs_det_ratArchGL2 (g : G2) :
     |(Matrix.GeneralLinearGroup.det (ratArchGL2 g) : ℝ)| = archDetNorm (default : InfinitePlace ℚ) g := by
@@ -237,9 +213,6 @@ theorem detNorm_cpow_eq_archAbs_cpow_mul_finNorm_cpow (g : G2) (z : ℂ) :
           (Matrix.GeneralLinearGroup.det (RSCarrier.finFactor g : AdelicGL2 (𝓞 ℚ) ℚ)) : ℂ) ^ z) := by
   rw [detNorm_eq_archAbs_mul_finNorm, Complex.ofReal_mul,
     Complex.mul_cpow_ofReal_nonneg (abs_nonneg _) (NumberField.TateGlobal.ideleNorm_pos _).le]
-
-theorem detNorm_coe_fin (gf : finiteAdelicGL2Subgroup ℚ) :
-    detNorm (gf : G2) = TateGlobal.ideleNorm ℚ (Matrix.GeneralLinearGroup.det (gf : G2)) := rfl
 
 theorem detNorm_pos (g : G2) : 0 < detNorm g := NumberField.TateGlobal.ideleNorm_pos _
 
@@ -421,64 +394,6 @@ theorem unfoldIntegrand_unipotent_mul (Dp : Set G2) (U : Ideal (𝓞 ℚ) → Su
   linear_combination (whittakerCoefficient ℚ (productionPinsOf ℚ Dp U gen (AdelicBox.adelicBox ℚ)) χ φ 1 g *
     W (iota (𝓞 ℚ) ℚ g) * ((detNorm g : ℝ) : ℂ) ^ e) * this
 
-theorem det_transposeInvN (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    Matrix.GeneralLinearGroup.det (transposeInvN (Fin 2) g) = (Matrix.GeneralLinearGroup.det g)⁻¹ := by
-  apply Units.ext
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_transposeInvN, Matrix.det_transpose,
-    ← Matrix.GeneralLinearGroup.val_det_apply, map_inv]
-
-theorem ideleNorm_inv (x : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
-    NumberField.TateGlobal.ideleNorm ℚ x⁻¹ = (NumberField.TateGlobal.ideleNorm ℚ x)⁻¹ := by
-  have h1 : NumberField.TateGlobal.ideleNorm ℚ (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ) = 1 := by
-    have h := NumberField.TateGlobal.ideleNorm_mul (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ) 1
-    rw [one_mul] at h
-    exact (mul_eq_left₀ (NumberField.TateGlobal.ideleNorm_pos (F := ℚ) 1).ne').mp h.symm
-  have h := NumberField.TateGlobal.ideleNorm_mul x⁻¹ x
-  rw [inv_mul_cancel, h1] at h
-  exact eq_inv_of_mul_eq_one_left h.symm
-
-theorem detNorm_transposeInvN (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    detNorm (transposeInvN (Fin 2) g) = (detNorm g)⁻¹ := by
-  unfold detNorm
-  rw [det_transposeInvN, ideleNorm_inv]
-
-theorem transposeInvN_globalPoints (γ : GL (Fin 2) ℚ) :
-    transposeInvN (Fin 2) (globalPoints (𝓞 ℚ) ℚ γ) = globalPoints (𝓞 ℚ) ℚ (transposeInvN (Fin 2) γ) := by
-  apply Units.ext
-  rw [coe_transposeInvN]
-  show (((globalPoints (𝓞 ℚ) ℚ γ)⁻¹ : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ))ᵀ =
-    ((globalPoints (𝓞 ℚ) ℚ (transposeInvN (Fin 2) γ) : AdelicGL2 (𝓞 ℚ) ℚ) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ))
-  rw [← map_inv]
-  show ((algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)).mapMatrix ((γ⁻¹ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ))ᵀ =
-    (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ)).mapMatrix ((transposeInvN (Fin 2) γ : GL (Fin 2) ℚ) : Matrix (Fin 2) (Fin 2) ℚ)
-  rw [coe_transposeInvN, RingHom.mapMatrix_apply, RingHom.mapMatrix_apply, Matrix.transpose_map]
-
-theorem continuous_transposeInvN : Continuous (transposeInvN (Fin 2) : AdelicGL2 (𝓞 ℚ) ℚ → AdelicGL2 (𝓞 ℚ) ℚ) := by
-  refine Units.continuous_iff.2 ⟨?_, ?_⟩
-  · exact (Units.continuous_coe_inv (M := Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ))).matrix_transpose
-  · exact (Units.continuous_val (M := Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ))).matrix_transpose
-
-theorem dualVector_props (φ : G2 → ℂ) (hc : Continuous φ)
-    (hinv : ∀ (γ : GL (Fin 2) ℚ) (g : G2), φ (globalPoints (𝓞 ℚ) ℚ γ * g) = φ g)
-    (hb : ∃ C r : ℝ, ∀ g : G2, ‖φ g‖ ≤ C * detNorm g ^ r) :
-    Continuous (fun g : G2 => φ (transposeInvN (Fin 2) g)) ∧
-      (∀ (γ : GL (Fin 2) ℚ) (g : G2),
-        (fun g : G2 => φ (transposeInvN (Fin 2) g)) (globalPoints (𝓞 ℚ) ℚ γ * g) =
-          (fun g : G2 => φ (transposeInvN (Fin 2) g)) g) ∧
-      (∃ C r : ℝ, ∀ g : G2, ‖(fun g : G2 => φ (transposeInvN (Fin 2) g)) g‖ ≤ C * detNorm g ^ r) := by
-  refine ⟨hc.comp continuous_transposeInvN, ?_, ?_⟩
-  · intro γ g
-    show φ (transposeInvN (Fin 2) (globalPoints (𝓞 ℚ) ℚ γ * g)) = φ (transposeInvN (Fin 2) g)
-    rw [transposeInvN_mul, transposeInvN_globalPoints, hinv]
-  · obtain ⟨C, r, hC⟩ := hb
-    refine ⟨C, -r, fun g => ?_⟩
-    have hd : 0 < detNorm g := detNorm_pos g
-    have e : detNorm (transposeInvN (Fin 2) g) ^ r = detNorm g ^ (-r) := by
-      rw [detNorm_transposeInvN, Real.inv_rpow (le_of_lt hd), Real.rpow_neg (le_of_lt hd)]
-    show ‖φ (transposeInvN (Fin 2) g)‖ ≤ C * detNorm g ^ (-r)
-    rw [← e]
-    exact hC _
-
 end Ws23Iso
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_ne_zero_forall_rsGlobalIntegral_reference_eq_mul_rsArchIntegral_mul_rsFinIntegral_indicator_mul_of_finiteFamily_arch.Ws23Iso"
 
@@ -492,37 +407,6 @@ open MeasureTheory
 namespace Ws23Iso
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [MeasurableSpace G]
-
-theorem rsLocalIntegral_comm (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ) (s : ℂ)
-    (W F : G → ℂ) : RSCarrier.rsLocalIntegral μ H μH δ s W F = RSCarrier.rsLocalIntegral μ H μH δ s F W := by
-  unfold RSCarrier.rsLocalIntegral
-  congr 1
-  funext g
-  rw [mul_comm (W g) (F g)]
-
-theorem rsLocalIntegral_congr_mul (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ) (s : ℂ)
-    (W F W' F' : G → ℂ) (h : ∀ g, W g * F g = W' g * F' g) :
-    RSCarrier.rsLocalIntegral μ H μH δ s W F = RSCarrier.rsLocalIntegral μ H μH δ s W' F' := by
-  unfold RSCarrier.rsLocalIntegral
-  congr 1
-  funext g
-  rw [h g]
-
-theorem rsLocalIntegral_add_one (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ)
-    (hδ : ∀ g, δ g ≠ 0) (s : ℂ) (W F : G → ℂ) :
-    RSCarrier.rsLocalIntegral μ H μH δ (1 + s) W F =
-      RSCarrier.rsLocalIntegral μ H μH δ s W (fun g => ((δ g : ℝ) : ℂ) * F g) := by
-  unfold RSCarrier.rsLocalIntegral
-  congr 1
-  funext g
-  have h0 : ((δ g : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 (hδ g)
-  rw [show (1 + s - 1 / 2 : ℂ) = (s - 1 / 2) + 1 by ring, Complex.cpow_add _ _ h0, Complex.cpow_one]
-  ring
-
-theorem rsLocalIntegral_eq_zero_of_mul_eq_zero (μ : Measure G) (H : Subgroup G) (μH : Measure H) (δ : G → ℝ)
-    (s : ℂ) (W F : G → ℂ) (h : ∀ g, W g * F g = 0) : RSCarrier.rsLocalIntegral μ H μH δ s W F = 0 := by
-  unfold RSCarrier.rsLocalIntegral
-  simp [h]
 
 end Ws23Iso
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_ne_zero_forall_rsGlobalIntegral_reference_eq_mul_rsArchIntegral_mul_rsFinIntegral_indicator_mul_of_finiteFamily_arch.Ws23Iso"

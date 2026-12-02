@@ -71,11 +71,6 @@ abbrev Idx : Type := Option {v : Fin 2 → ZMod N // v ≠ 0}
 def gen (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) : Idx N → ℍ → ℂ :=
   fun o => o.elim jf fun v => fricke N (t v.1)
 
-theorem gen_none (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) : gen N t none = jf := rfl
-
-theorem gen_some (t : (Fin 2 → ZMod N) → (Fin 2 → ZMod N)) (v : {v : Fin 2 → ZMod N // v ≠ 0}) :
-    gen N t (some v) = fricke N (t v.1) := rfl
-
 section Cyclo
 
 variable [NeZero N]
@@ -140,10 +135,6 @@ theorem isBoundedAtImInfty_disc : IsBoundedAtImInfty (Δ : ℍ → ℂ) := by
   have := ModularFormClass.bdd_at_infty CuspForm.discriminant
   rwa [CuspForm.coe_discriminant] at this
 
-theorem disc_ne_zero_fun : (Δ : ℍ → ℂ) ≠ 0 := fun h => by
-  have := congrFun h UpperHalfPlane.I
-  exact discriminant_ne_zero _ this
-
 theorem disc_pow_ne_zero (m : ℕ) (τ : ℍ) : (Δ ^ m : ℍ → ℂ) τ ≠ 0 := by
   rw [Pi.pow_apply]; exact pow_ne_zero _ (discriminant_ne_zero τ)
 
@@ -164,18 +155,6 @@ theorem periodic_pow {g : ℍ → ℂ} {c : ℂ} (h : Periodic (g ∘ ofComplex)
   induction m with
   | zero => intro z; simp
   | succ m ih => rw [pow_succ]; exact periodic_mul ih h
-
-theorem periodic_smul {g : ℍ → ℂ} {c : ℂ} (h : Periodic (g ∘ ofComplex) c) (a : ℂ) :
-    Periodic ((a • g) ∘ ofComplex) c := by
-  intro z; have h1 := h z; simp only [comp_apply, Pi.smul_apply] at h1 ⊢; rw [h1]
-
-theorem periodic_add {g g' : ℍ → ℂ} {c : ℂ} (h : Periodic (g ∘ ofComplex) c)
-    (h' : Periodic (g' ∘ ofComplex) c) : Periodic ((g + g') ∘ ofComplex) c := by
-  intro z
-  have h1 := h z
-  have h2 := h' z
-  simp only [comp_apply, Pi.add_apply] at h1 h2 ⊢
-  rw [h1, h2]
 
 theorem qExpansion_coeff_unique' {h : ℝ} (hh : 0 < h) {g : ℍ → ℂ} {c : ℕ → ℂ}
     (hg : AnalyticAt ℂ (cuspFunction h g) 0)
@@ -233,15 +212,6 @@ theorem qExpansion_widthN_rat {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 
   split_ifs with h
   · exact hrat _
   · exact ⟨0, by simp⟩
-
-theorem qExpansion_widthOne_rat {g : ℍ → ℂ} (hg : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) g)
-    (hper : Periodic (g ∘ ofComplex) 1) (hbd : IsBoundedAtImInfty g)
-    (hrat : ∀ n, ∃ r : ℚ, (qExpansion N g).coeff n = (r : ℂ)) (n : ℕ) :
-    ∃ r : ℚ, (qExpansion 1 g).coeff n = (r : ℂ) := by
-  obtain ⟨r, hr⟩ := hrat (N * n)
-  rw [qExpansion_coeff_widthN N hg hper hbd, if_pos (dvd_mul_right N n),
-    Nat.mul_div_cancel_left _ (NeZero.pos N)] at hr
-  exact ⟨r, hr⟩
 
 theorem qExpansion_disc_rat_one (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (Δ : ℍ → ℂ)).coeff n = (r : ℂ) := by
 
@@ -451,38 +421,9 @@ theorem ds_ne_zero {s : ℕ} (hs : s.Coprime N) {v : Fin 2 → ZMod N} (hv : v �
   have h1' : v 1 = 0 := by simpa using hu.mul_left_cancel (h1.trans (mul_zero _).symm)
   funext i; fin_cases i <;> simp [h0, h1']
 
-theorem T_pow_mem_Gamma1 (t : ℤ) : ModularGroup.T ^ t ∈ Gamma1 N := by
-  rw [Gamma1_mem, ModularGroup.coe_T_zpow]
-  simp
-
-theorem T_mem_Gamma1 : ModularGroup.T ∈ Gamma1 N := by
-  simpa using T_pow_mem_Gamma1 N 1
-
-theorem conj_mem_Gamma1 {γ g : SL(2, ℤ)} (hγ : γ ∈ Gamma0 N) (hg : g ∈ Gamma1 N) :
-    γ * g * γ⁻¹ ∈ Gamma1 N := by
-  have hA0 : g ∈ Gamma0 N := Gamma1_in_Gamma0 N hg
-  set A₀ : Gamma0 N := ⟨g, hA0⟩
-  set γ₀ : Gamma0 N := ⟨γ, hγ⟩
-  have hA1 : A₀ ∈ Gamma1' N := by
-    rw [Gamma1_to_Gamma0_mem]
-    exact (Gamma1_mem N g).mp hg
-  haveI : (Gamma1' N).Normal := by
-    change ((Gamma0Map N).ker).Normal
-    infer_instance
-  have hconj : γ₀ * A₀ * γ₀⁻¹ ∈ Gamma1' N := Subgroup.Normal.conj_mem inferInstance A₀ hA1 γ₀
-  rw [Gamma1_to_Gamma0_mem] at hconj
-  rw [Gamma1_mem]
-  exact hconj
-
 theorem conj_mem_Gamma (α : SL(2, ℤ)) {g : SL(2, ℤ)} (hg : g ∈ CongruenceSubgroup.Gamma N) :
     α * g * α⁻¹ ∈ CongruenceSubgroup.Gamma N :=
   Subgroup.Normal.conj_mem (Gamma_normal N) g hg α
-
-theorem Gamma_le_Gamma1 : CongruenceSubgroup.Gamma N ≤ Gamma1 N := by
-  intro g hg
-  rw [Gamma_mem] at hg
-  rw [Gamma1_mem]
-  exact ⟨hg.1, hg.2.2.2, hg.2.2.1⟩
 
 theorem T_zpow_mem_Gamma : ModularGroup.T ^ (N : ℤ) ∈ CongruenceSubgroup.Gamma N := by
   rw [Gamma_mem]
@@ -536,21 +477,6 @@ def cwAlgHom (α : SL(2, ℤ)) : (ℍ → ℂ) →ₐ[ℂ] (ℍ → ℂ) where
 @[scoped simp] theorem cwAlgHom_apply (α : SL(2, ℤ)) (G : ℍ → ℂ) : cwAlgHom α G = cw G α := rfl
 
 theorem cw_mul_fun (G G' : ℍ → ℂ) (α : SL(2, ℤ)) : cw (G * G') α = cw G α * cw G' α := rfl
-
-theorem periodic_of_T_invariant {G : ℍ → ℂ} (h : ∀ τ : ℍ, G (ModularGroup.T • τ) = G τ) :
-    Periodic (G ∘ ofComplex) 1 := by
-  intro w
-  by_cases hw : 0 < im w
-  · have this : 0 < im (w + 1) := by simp [hw]
-    simp only [comp_apply, ofComplex_apply_of_im_pos this, ofComplex_apply_of_im_pos hw]
-    have := h ⟨w, hw⟩
-    rw [modular_T_smul] at this
-    convert this using 2
-    ext
-    simp [add_comm, UpperHalfPlane.coe_vadd]
-  · push Not at hw
-    have : im (w + 1) ≤ 0 := by simpa using hw
-    simp [ofComplex_apply_of_im_nonpos this, ofComplex_apply_of_im_nonpos hw]
 
 theorem periodic_of_T_zpow_invariant {N : ℕ} {G : ℍ → ℂ}
     (h : ∀ τ : ℍ, G (ModularGroup.T ^ (N : ℤ) • τ) = G τ) :
@@ -638,60 +564,6 @@ theorem ratAt_fricke {v : Fin 2 → ZMod N} (hv : v ≠ 0) : RatAt N (kN N) 1 (f
   periodic := by rw [pow_one]; exact periodic_fricke N hv
   bdd := by rw [pow_one]; exact isBoundedAtImInfty_fricke N hv
   mem := by rw [pow_one]; exact coeff_fricke_mem N hv
-
-theorem qExpansion_E₄_rat (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (E₄ : ℍ → ℂ)).coeff n = (r : ℂ) := by
-  rw [ModularForm.E₄, EisensteinSeries.E_qExpansion_coeff (by norm_num) (by decide) n]
-  split_ifs
-  · exact ⟨1, by simp⟩
-  · exact ⟨-(2 * 4 / bernoulli 4) * (ArithmeticFunction.sigma 3 n : ℚ), by push_cast; ring⟩
-
-theorem qExpansion_E₆_rat (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (E₆ : ℍ → ℂ)).coeff n = (r : ℂ) := by
-  rw [ModularForm.E₆, EisensteinSeries.E_qExpansion_coeff (by norm_num) (by decide) n]
-  split_ifs
-  · exact ⟨1, by simp⟩
-  · exact ⟨-(2 * 6 / bernoulli 6) * (ArithmeticFunction.sigma 5 n : ℚ), by push_cast; ring⟩
-
-theorem exists_map_of_rat {q : PowerSeries ℂ} (h : ∀ n, ∃ r : ℚ, q.coeff n = (r : ℂ)) :
-    ∃ p : PowerSeries ℚ, p.map (algebraMap ℚ ℂ) = q := by
-  choose r hr using h
-  exact ⟨PowerSeries.mk r, by ext n; simp [hr n]⟩
-
-theorem rat_of_exists_map {q : PowerSeries ℂ} (h : ∃ p : PowerSeries ℚ, p.map (algebraMap ℚ ℂ) = q)
-    (n : ℕ) : ∃ r : ℚ, q.coeff n = (r : ℂ) := by
-  obtain ⟨p, rfl⟩ := h
-  exact ⟨PowerSeries.coeff n p, by rw [PowerSeries.coeff_map]; rfl⟩
-
-def E4cube : ModularForm 𝒮ℒ 12 := (E₄.pow 3).mcast (by norm_num)
-
-theorem coe_E4cube : (⇑E4cube : ℍ → ℂ) = (E₄ : ℍ → ℂ) ^ 3 := by
-  rw [E4cube, coe_mcast, coe_pow]
-
-theorem qExpansion_E4cube_rat (n : ℕ) : ∃ r : ℚ, (qExpansion 1 (⇑E4cube : ℍ → ℂ)).coeff n = (r : ℂ) := by
-  obtain ⟨p, hp⟩ := exists_map_of_rat qExpansion_E₄_rat
-  refine rat_of_exists_map ⟨p ^ 3, ?_⟩ n
-  rw [E4cube, ModularForm.qExpansion_mcast, ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL,
-    map_pow, hp]
-
-theorem ratAt_jf (K : IntermediateField ℚ ℂ) : RatAt N K 1 jf := by
-  have hj : jf * Δ ^ 1 = ⇑E4cube := by
-    funext τ
-    rw [coe_E4cube]
-    simp only [Pi.mul_apply, Pi.pow_apply, pow_one, jf]
-    field_simp [discriminant_ne_zero τ]
-  have hmd : MDifferentiable 𝓘(ℂ) 𝓘(ℂ) jf := by
-    intro τ
-    have h1 : MDifferentiableAt 𝓘(ℂ) 𝓘(ℂ) (fun τ => E₄ τ ^ 3) τ := (E₄.holo' τ).pow 3
-    exact h1.div (mdifferentiable_disc τ) (discriminant_ne_zero τ)
-  refine ⟨hmd, ?_, ?_, ?_⟩
-  · rw [hj]; exact periodic_ofComplex_natCast (SlashInvariantFormClass.periodic_comp_ofComplex E4cube
-      one_mem_strictPeriods_SL) N
-  · rw [hj]; exact ModularFormClass.bdd_at_infty E4cube
-  · intro n
-    rw [hj]
-    obtain ⟨r, hr⟩ := qExpansion_widthN_rat N (g := (⇑E4cube : ℍ → ℂ)) E4cube.holo'
-      (SlashInvariantFormClass.periodic_comp_ofComplex E4cube one_mem_strictPeriods_SL)
-      (ModularFormClass.bdd_at_infty E4cube) qExpansion_E4cube_rat n
-    rw [hr]; exact ratCast_mem r
 
 variable {N}
 variable (φ : kN N →+* ℂ) {s : ℕ} (hs : s.Coprime N) (hφ : ∀ z : kN N, (z : ℂ) = zetaN N → φ z = zetaN N ^ s)
@@ -826,8 +698,6 @@ section Descent
 variable {N : ℕ} [NeZero N]
 
 local notation "Δ" => ModularForm.discriminant
-
-theorem smul_eq_coe_smul (K : IntermediateField ℚ ℂ) (κ : K) (f : ℍ → ℂ) : κ • f = (κ : ℂ) • f := rfl
 
 theorem exists_rat_combination (K : IntermediateField ℚ ℂ) {n M : ℕ} {Gi : Fin n → ℍ → ℂ}
     {G : ℍ → ℂ} (hGi : ∀ i, RatAt N K M (Gi i)) (hG : RatAt N K M G)

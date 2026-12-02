@@ -64,9 +64,6 @@ theorem evHom_apply (p : MvPolynomial (Fin 2) ↥(coeffSubring A K)) : evHom q A
 def constHom : ↥(coeffSubring A K) →+* ↥(R₀ q A red a K) :=
   (evHom q A red a K).comp MvPolynomial.C
 
-theorem constHom_apply (c : ↥(coeffSubring A K)) :
-    constHom q A red a K c = ev q A red a K (MvPolynomial.C c) := rfl
-
 end Defs
 
 section RedLemmas
@@ -287,13 +284,6 @@ theorem stepC_maximalIdeal_eq (ha2 : a ^ (q ^ 2) = a) (ϖ : ↥(coeffSubring A K
 
 abbrev incl (A : ValuationSubring Qb) (K : IntermediateField ℚ Qb) : ↥(coeffSubring A K) →+* ↥A.toSubring :=
   Subring.inclusion inf_le_left
-
-omit [CharP k q] [DecidableEq k] [FiniteDimensional ℚ K] in
-theorem modularEval_map_incl (r : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :
-    modularEval (1 * q) A.toSubring (MvPolynomial.map (incl A K) r) = modularEval (1 * q) (coeffSubring A K) r := by
-  unfold modularEval
-  rw [MvPolynomial.eval₂Hom_map_hom]
-  rfl
 
 omit [Fact q.Prime] [CharP k q] [DecidableEq k] [FiniteDimensional ℚ K] in
 theorem pointEval_map_incl (b b' : k) (r : MvPolynomial (Fin 2) ↥(coeffSubring A K)) :

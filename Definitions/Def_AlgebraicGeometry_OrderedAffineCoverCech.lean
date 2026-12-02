@@ -58,8 +58,6 @@ def ofAffine [IsAffine V] : V.OrderedAffineCover where
   isAffineOpen _ := isAffineOpen_top V
   iSup_eq_top := iSup_const
 
-theorem ofAffine_U [IsAffine V] (i : PUnit.{u + 1}) : (ofAffine V).U i = ⊤ := rfl
-
 end Scheme.OrderedAffineCover
 
 namespace Scheme.TwoAffineOpenCover
@@ -79,11 +77,6 @@ def toOrderedAffineCover : X.OrderedAffineCover where
     rw [eq_top_iff, ← 𝒱.sup_eq_top]
     exact sup_le (le_iSup (fun i : ULift.{u} (Fin 2) => ![𝒱.U0, 𝒱.U1] i.down) ⟨0⟩)
       (le_iSup (fun i : ULift.{u} (Fin 2) => ![𝒱.U0, 𝒱.U1] i.down) ⟨1⟩)
-
-theorem toOrderedAffineCover_ι : 𝒱.toOrderedAffineCover.ι = ULift.{u} (Fin 2) := rfl
-theorem toOrderedAffineCover_U_zero : 𝒱.toOrderedAffineCover.U ⟨0⟩ = 𝒱.U0 := rfl
-theorem toOrderedAffineCover_U_one : 𝒱.toOrderedAffineCover.U ⟨1⟩ = 𝒱.U1 := rfl
-theorem toOrderedAffineCover_U (i : ULift.{u} (Fin 2)) : 𝒱.toOrderedAffineCover.U i = ![𝒱.U0, 𝒱.U1] i.down := rfl
 
 end Scheme.TwoAffineOpenCover
 
@@ -164,10 +157,6 @@ theorem isQuasicoherent_iff : F.IsQuasicoherent ↔
 def SupportedIn (Y : Closeds V) : Prop :=
   ∀ U : V.affineOpens, ((U : V.Opens) : Set V) ∩ Y = ∅ → Subsingleton (F.obj U)
 
-theorem supportedIn_iff (Y : Closeds V) :
-    F.SupportedIn Y ↔ ∀ U : V.affineOpens, ((U : V.Opens) : Set V) ∩ Y = ∅ → Subsingleton (F.obj U) :=
-  Iff.rfl
-
 variable (π) in
 
 def unit : OModulePresheaf π where
@@ -199,19 +188,12 @@ def unit : OModulePresheaf π where
       = (V.presheaf.map (homOfLE h).op).hom ((V.presheaf.map (homOfLE h').op).hom x)
     rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]; rfl
 
-theorem unit_obj (U : V.Opens) : (unit π).obj U = Γ(V, U) := rfl
-
 theorem unit_res_apply {U U' : V.Opens} (h : U ≤ U') (x : Γ(V, U')) :
     (unit π).res h (show (unit π).obj U' from x) = (V.presheaf.map (homOfLE h).op).hom x :=
   rfl
 
 theorem unit_smul (U : V.Opens) (a x : Γ(V, U)) :
     a • (show (unit π).obj U from x) = (show (unit π).obj U from a * x) := rfl
-
-theorem unit_algebraMap_smul (U : V.Opens) (r : R) (x : Γ(V, U)) :
-    r • (show (unit π).obj U from x)
-      = (show (unit π).obj U from (Scheme.TwoAffineOpenCover.algebraOfHom π U).algebraMap r * x) :=
-  rfl
 
 section TwoChart
 
@@ -232,14 +214,6 @@ def twoChartSections : TwoChartCech.Sections (𝒱.cover π) :=
     r1 := F.res inf_le_right
     r0_smul := fun a m => F.res_smul inf_le_left a m
     r1_smul := fun a m => F.res_smul inf_le_right a m }
-
-theorem twoChartSections_M0 : (F.twoChartSections 𝒱).M0 = F.obj 𝒱.U0 := rfl
-theorem twoChartSections_M1 : (F.twoChartSections 𝒱).M1 = F.obj 𝒱.U1 := rfl
-theorem twoChartSections_M01 : (F.twoChartSections 𝒱).M01 = F.obj (𝒱.U0 ⊓ 𝒱.U1) := rfl
-theorem twoChartSections_r0_apply (x : F.obj 𝒱.U0) :
-    (F.twoChartSections 𝒱).r0 (show (F.twoChartSections 𝒱).M0 from x) = F.res inf_le_left x := rfl
-theorem twoChartSections_r1_apply (x : F.obj 𝒱.U1) :
-    (F.twoChartSections 𝒱).r1 (show (F.twoChartSections 𝒱).M1 from x) = F.res inf_le_right x := rfl
 
 end TwoChart
 

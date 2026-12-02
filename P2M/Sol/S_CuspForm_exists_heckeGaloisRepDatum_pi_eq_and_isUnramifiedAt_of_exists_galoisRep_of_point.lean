@@ -258,20 +258,6 @@ theorem exists_embedding_into_dvrs_finite_of_local
     Ideal.zero_eq_bot] at hsinf
   exact (Ideal.mem_bot).mp hsinf
 
-theorem exists_embedding_into_dvrs_of_local
-    (hloc : ∀ (D : Type) [CommRing D] [IsDomain D] [Algebra 𝒪 D] [Module.Finite 𝒪 D],
-      IsLocalRing D) :
-    ∃ (n : ℕ) (R : Fin n → Type) (_ : ∀ j, CommRing (R j)) (_ : ∀ j, IsDomain (R j))
-      (_ : ∀ j, IsDiscreteValuationRing (R j))
-      (_ : ∀ j, IsAdicComplete (IsLocalRing.maximalIdeal (R j)) (R j))
-      (_ : ∀ j, Finite (IsLocalRing.ResidueField (R j))) (_ : ∀ j, CharZero (R j))
-      (_ : ∀ j, Algebra 𝒪 (R j)) (_ : ∀ j, IsLocalHom (algebraMap 𝒪 (R j)))
-      (ι : T →ₐ[𝒪] ((j : Fin n) → R j)),
-      Function.Injective ι := by
-  obtain ⟨n, R, h1, h2, h3, h4, h5, h6, h7, _, h9, ι, hι⟩ :=
-    exists_embedding_into_dvrs_finite_of_local (T := T) hloc
-  exact ⟨n, R, h1, h2, h3, h4, h5, h6, h7, h9, ι, hι⟩
-
 theorem exists_embedding_into_dvrs_of_local' [Nontrivial T]
     (hloc : ∀ (D : Type) [CommRing D] [IsDomain D] [Algebra 𝒪 D] [Module.Finite 𝒪 D],
       IsLocalRing D) :
@@ -290,17 +276,6 @@ theorem exists_embedding_into_dvrs_of_local' [Nontrivial T]
     have h10 : ι 1 = ι 0 := funext fun j => j.elim0
     exact one_ne_zero (hι h10)
   exact ⟨n, ⟨hn⟩, R, h1, h2, h3, h4, h5, h6, h7, h8, h9, ι, hι⟩
-
-theorem exists_embedding_into_dvrs :
-    ∃ (n : ℕ) (R : Fin n → Type) (_ : ∀ j, CommRing (R j)) (_ : ∀ j, IsDomain (R j))
-      (_ : ∀ j, IsDiscreteValuationRing (R j))
-      (_ : ∀ j, IsAdicComplete (IsLocalRing.maximalIdeal (R j)) (R j))
-      (_ : ∀ j, Finite (IsLocalRing.ResidueField (R j))) (_ : ∀ j, CharZero (R j))
-      (_ : ∀ j, Algebra 𝒪 (R j)) (_ : ∀ j, IsLocalHom (algebraMap 𝒪 (R j)))
-      (ι : T →ₐ[𝒪] ((j : Fin n) → R j)),
-      Function.Injective ι :=
-  exists_embedding_into_dvrs_of_local
-    (fun D _ _ _ _ => IsLocalRing.of_isDomain_of_moduleFinite_of_isAdicComplete 𝒪 D)
 
 end R3
 
@@ -335,14 +310,6 @@ def fibreRing : Subalgebra 𝒪 ((j : Fin n) → R j) where
   algebraMap_mem' := fun a => ⟨a, fun j => by simp⟩
 
 variable {𝒪 R}
-
-theorem mem_fibreRing_iff (x : (j : Fin n) → R j) :
-    x ∈ fibreRing 𝒪 R ↔ ∃ a : 𝒪, ∀ j, x j - algebraMap 𝒪 (R j) a ∈ maximalIdeal (R j) :=
-  Iff.rfl
-
-theorem mem_fibreRing_of_forall_mem_maximalIdeal {x : (j : Fin n) → R j}
-    (hx : ∀ j, x j ∈ maximalIdeal (R j)) : x ∈ fibreRing 𝒪 R :=
-  ⟨0, fun j => by simpa using hx j⟩
 
 theorem isUnit_of_mem_fibreRing {x : (j : Fin n) → R j} {a : 𝒪}
     (hx : ∀ j, x j - algebraMap 𝒪 (R j) a ∈ maximalIdeal (R j))
@@ -528,11 +495,6 @@ theorem algHom_mem_fibreRing (hT : Function.Surjective (residue T ∘ algebraMap
     exact ha.symm
   have := map_nonunit ((Pi.evalAlgHom 𝒪 (fun j => R j) j).comp f).toRingHom _ hta
   simpa using this
-
-theorem algHom_range_le_fibreRing (hT : Function.Surjective (residue T ∘ algebraMap 𝒪 T))
-    (f : T →ₐ[𝒪] ((j : Fin n) → R j)) : f.range ≤ fibreRing 𝒪 R := by
-  rintro _ ⟨t, rfl⟩
-  exact algHom_mem_fibreRing hT f t
 
 end Range
 p2m_reactivate "P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRing"
@@ -751,16 +713,6 @@ theorem trace_mem_of_charpoly_frobenius (T' : Subalgebra 𝒪 B) (hV : Module.fi
   rw [this]
   exact Submodule.add_mem _ (Submodule.mem_sup_left htr_pow) (Submodule.mem_sup_right htr_diff)
 
-theorem matrix_trace_mem_of_charpoly_frobenius (T' : Subalgebra 𝒪 B) (ρ : GaloisRepAdic B)
-    (b : Module.Basis (Fin 2) B ρ.V) (S : Finset ℕ)
-    (hfrob : ∀ ℓ : ℕ, ℓ.Prime → ℓ ∉ S → ∀ (A : ValuationSubring (AlgebraicClosure ℚ))
-      (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), A.LiesOverPrime ℓ → A.IsFrobeniusAt τ ℓ →
-        ∃ a ∈ T', ∃ c ∈ T', (ρ.ρ τ).charpoly = X ^ 2 - C a * X + C c)
-    (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    Matrix.trace (LinearMap.toMatrix b b (ρ.ρ σ)) ∈ T' := by
-  rw [← LinearMap.trace_eq_matrix_trace B b]
-  exact trace_mem_of_charpoly_frobenius T' ρ.finrank_eq ρ.ρ ρ.isAdicContinuous S hfrob σ
-
 omit [IsLocalRing 𝒪] [IsNoetherianRing 𝒪] [IsLocalRing B] [Module.Finite 𝒪 B] in
 
 theorem isClosed_subalgebra_adicTopology [IsLocalRing 𝒪] [IsNoetherianRing 𝒪] [IsLocalRing B]
@@ -845,14 +797,6 @@ theorem matrixHomPreimage_map (ι : T →ₐ[𝒪] B) (hι : Function.Injective 
     (matrixHomPreimage ι hι M hM g).map ι = M g :=
   matrixPreimage_map ι (M g) (hM g)
 
-theorem matrixHomPreimage_apply_mem (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (M : Γ →* Matrix d d B) (hM : ∀ g i j, M g i j ∈ ι.range) (g : Γ) (I : Ideal B) (i j : d)
-    (h : M g i j ∈ I) : matrixHomPreimage ι hι M hM g i j ∈ I.comap ι.toRingHom := by
-  rw [Ideal.mem_comap]
-  change ι (matrixHomPreimage ι hι M hM g i j) ∈ I
-  rw [← Matrix.map_apply (f := ι), matrixHomPreimage_map]
-  exact h
-
 end Transport
 p2m_reactivate "P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRing P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRingObj"
 
@@ -893,10 +837,6 @@ noncomputable def galoisRepAdicOfMatrixHom (M : Γℚ →* Matrix (Fin 2) (Fin 2
 @[scoped simp]
 theorem galoisRepAdicOfMatrixHom_ρ_apply (M : Γℚ →* Matrix (Fin 2) (Fin 2) T) (hM) (σ : Γℚ) :
     (galoisRepAdicOfMatrixHom M hM).ρ σ = Matrix.toLin' (M σ) := rfl
-
-theorem galoisRepAdicOfMatrixHom_toMatrix (M : Γℚ →* Matrix (Fin 2) (Fin 2) T) (hM) (σ : Γℚ) :
-    LinearMap.toMatrix' ((galoisRepAdicOfMatrixHom M hM).ρ σ) = M σ := by
-  rw [galoisRepAdicOfMatrixHom_ρ_apply, LinearMap.toMatrix'_toLin']
 
 theorem galoisRepAdicOfMatrixHom_charpoly (M : Γℚ →* Matrix (Fin 2) (Fin 2) T) (hM) (σ : Γℚ) :
     ((galoisRepAdicOfMatrixHom M hM).ρ σ).charpoly = (M σ).charpoly := by
@@ -954,78 +894,6 @@ theorem conjMatrixHom_level (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B �
 variable {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪] [IsNoetherianRing 𝒪]
   {T : Type} [CommRing T] [IsLocalRing T] [Algebra 𝒪 T] [IsLocalHom (algebraMap 𝒪 T)]
   [Algebra 𝒪 B] [Module.Finite 𝒪 B]
-
-noncomputable def descendGaloisRepAdic (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B ρ.V) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjMatrixHom ρ b γ σ i j ∈ ι.range) : GaloisRepAdic T :=
-  galoisRepAdicOfMatrixHom (matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent) (by
-    intro n
-    obtain ⟨m, hm⟩ := exists_comap_maximalIdeal_pow_le (𝒪 := 𝒪) ι hι n
-    obtain ⟨L, hL, h⟩ := conjMatrixHom_level ρ b γ m
-    refine ⟨L, hL, fun σ hσ i j => hm ?_⟩
-    have hmap : (matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent σ - 1).map ι =
-        conjMatrixHom ρ b γ σ - 1 := by
-      rw [Matrix.map_sub _ (map_sub ι), matrixHomPreimage_map,
-        Matrix.map_one ι (map_zero ι) (map_one ι)]
-    rw [Ideal.mem_comap]
-    change ι ((matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent σ - 1) i j) ∈ _
-    rw [← Matrix.map_apply (f := ι), hmap]
-    exact h σ hσ i j)
-
-theorem descendGaloisRepAdic_V (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B ρ.V) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjMatrixHom ρ b γ σ i j ∈ ι.range) :
-    (descendGaloisRepAdic ι hι ρ b γ hent).V = (Fin 2 → T) :=
-  rfl
-
-theorem descendGaloisRepAdic_toMatrix_map (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B ρ.V) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjMatrixHom ρ b γ σ i j ∈ ι.range) (σ : Γℚ) :
-    (LinearMap.toMatrix' ((descendGaloisRepAdic ι hι ρ b γ hent).ρ σ)).map ι =
-      (γ : Matrix (Fin 2) (Fin 2) B) * LinearMap.toMatrix b b (ρ.ρ σ) * (↑γ⁻¹ : Matrix (Fin 2) (Fin 2) B) := by
-  have h1 : LinearMap.toMatrix' ((descendGaloisRepAdic ι hι ρ b γ hent).ρ σ) =
-      matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent σ :=
-    galoisRepAdicOfMatrixHom_toMatrix _ _ σ
-  rw [h1, matrixHomPreimage_map, conjMatrixHom_apply]
-
-theorem descendGaloisRepAdic_charpoly_map (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B ρ.V) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjMatrixHom ρ b γ σ i j ∈ ι.range) (σ : Γℚ) :
-    ((descendGaloisRepAdic ι hι ρ b γ hent).ρ σ).charpoly.map ι.toRingHom = (ρ.ρ σ).charpoly := by
-  have h2 : ((descendGaloisRepAdic ι hι ρ b γ hent).ρ σ).charpoly =
-      (matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent σ).charpoly :=
-    galoisRepAdicOfMatrixHom_charpoly _ _ σ
-  have hc : (⇑ι.toRingHom : T → B) = ι := rfl
-  rw [h2, ← Matrix.charpoly_map, hc, matrixHomPreimage_map, conjMatrixHom_apply,
-    Matrix.charpoly_mul_comm, ← mul_assoc, Units.inv_mul, one_mul, LinearMap.charpoly_toMatrix]
-
-theorem descendGaloisRepAdic_charpoly_eq (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B ρ.V) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjMatrixHom ρ b γ σ i j ∈ ι.range) (σ : Γℚ) (P : T[X])
-    (hP : (ρ.ρ σ).charpoly = P.map ι.toRingHom) :
-    ((descendGaloisRepAdic ι hι ρ b γ hent).ρ σ).charpoly = P :=
-  Polynomial.map_injective ι.toRingHom hι
-    ((descendGaloisRepAdic_charpoly_map ι hι ρ b γ hent σ).trans hP)
-
-theorem descendGaloisRepAdic_apply_eq_one (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B ρ.V) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjMatrixHom ρ b γ σ i j ∈ ι.range) (σ : Γℚ) (hσ : ρ.ρ σ = 1) :
-    (descendGaloisRepAdic ι hι ρ b γ hent).ρ σ = 1 := by
-  have hc : conjMatrixHom ρ b γ σ = 1 := by
-    rw [conjMatrixHom_apply, hσ, LinearMap.toMatrix_one, mul_one, Units.mul_inv]
-  have hpre : matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent σ = 1 := by
-    apply Matrix.map_injective hι (f := ι)
-    change (matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent σ).map ι = (1 : Matrix _ _ T).map ι
-    rw [matrixHomPreimage_map, hc, Matrix.map_one ι (map_zero ι) (map_one ι)]
-  change Matrix.toLin' (matrixHomPreimage ι hι (conjMatrixHom ρ b γ) hent σ) = 1
-  rw [hpre, Matrix.toLin'_one]
-  rfl
-
-theorem descendGaloisRepAdic_isUnramifiedAt (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (ρ : GaloisRepAdic B) (b : Module.Basis (Fin 2) B ρ.V) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjMatrixHom ρ b γ σ i j ∈ ι.range) {q : ℕ} (hq : ρ.IsUnramifiedAt q) :
-    (descendGaloisRepAdic ι hι ρ b γ hent).IsUnramifiedAt q :=
-  fun P hP σ hσ => descendGaloisRepAdic_apply_eq_one ι hι ρ b γ hent σ (hq P hP σ hσ)
 
 end Descend
 p2m_reactivate "P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRing P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRingObj"
@@ -1086,16 +954,6 @@ noncomputable def descendMatrixHom (ι : T →ₐ[𝒪] B) (hι : Function.Injec
     change ι ((matrixHomPreimage ι hι (conjHom M γ) hent σ - 1) i j) ∈ _
     rw [← Matrix.map_apply (f := ι), hmap]
     exact h σ hσ i j)
-
-theorem descendMatrixHom_toMatrix_map (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
-    (M : Γℚ →* Matrix (Fin 2) (Fin 2) B) (hM) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
-    (hent : ∀ σ i j, conjHom M γ σ i j ∈ ι.range) (σ : Γℚ) :
-    (LinearMap.toMatrix' ((descendMatrixHom ι hι M hM γ hent).ρ σ)).map ι =
-      (γ : Matrix (Fin 2) (Fin 2) B) * M σ * (↑γ⁻¹ : Matrix (Fin 2) (Fin 2) B) := by
-  have h1 : LinearMap.toMatrix' ((descendMatrixHom ι hι M hM γ hent).ρ σ) =
-      matrixHomPreimage ι hι (conjHom M γ) hent σ :=
-    galoisRepAdicOfMatrixHom_toMatrix _ _ σ
-  rw [h1, matrixHomPreimage_map, conjHom_apply]
 
 theorem descendMatrixHom_charpoly_map (ι : T →ₐ[𝒪] B) (hι : Function.Injective ι)
     (M : Γℚ →* Matrix (Fin 2) (Fin 2) B) (hM) (γ : (Matrix (Fin 2) (Fin 2) B)ˣ)
@@ -1223,94 +1081,12 @@ theorem fibreRing.exists_forall_pow_mem (m : ℕ) :
 
 local notation "Γℚ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
 
-theorem fibreRing.matrixHom_level (M : Γℚ →* Matrix (Fin 2) (Fin 2) (fibreRing 𝒪 R))
-    (hcont : ∀ j, ∀ N : ℕ, ∃ L : IntermediateField ℚ (AlgebraicClosure ℚ),
-      FiniteDimensional ℚ L ∧ ∀ σ : Γℚ, (∀ x ∈ L, σ x = x) → ∀ i i' : Fin 2,
-        (((M σ - 1) i i' : fibreRing 𝒪 R) : (j' : Fin n) → R j') j ∈ (maximalIdeal (R j)) ^ N)
-    (m : ℕ) :
-    ∃ L : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ L ∧
-      ∀ σ : Γℚ, (∀ x ∈ L, σ x = x) → ∀ i i' : Fin 2,
-        (M σ - 1) i i' ∈ (maximalIdeal (fibreRing 𝒪 R)) ^ m := by
-  obtain ⟨N, hN⟩ := fibreRing.exists_forall_pow_mem (𝒪 := 𝒪) (R := R) m
-  choose L hLfin hL using fun j => hcont j N
-  refine ⟨⨆ j, L j, IntermediateField.finiteDimensional_iSup_of_finite, fun σ hσ i i' => ?_⟩
-  exact hN _ fun j => hL j σ (fun x hx => hσ x (le_iSup L j hx)) i i'
-
-noncomputable def fibreRing.galoisRepAdic (M : Γℚ →* Matrix (Fin 2) (Fin 2) (fibreRing 𝒪 R))
-    (hcont : ∀ j, ∀ N : ℕ, ∃ L : IntermediateField ℚ (AlgebraicClosure ℚ),
-      FiniteDimensional ℚ L ∧ ∀ σ : Γℚ, (∀ x ∈ L, σ x = x) → ∀ i i' : Fin 2,
-        (((M σ - 1) i i' : fibreRing 𝒪 R) : (j' : Fin n) → R j') j ∈ (maximalIdeal (R j)) ^ N) :
-    GaloisRepAdic (fibreRing 𝒪 R) :=
-  galoisRepAdicOfMatrixHom M (fibreRing.matrixHom_level M hcont)
-
 section OfFactors
 
 open LinearMap
 
 variable (ρ : ∀ j, GaloisRepAdic (R j)) (b : ∀ j, Module.Basis (Fin 2) (R j) (ρ j).V)
   (hmem : ∀ σ i i', (fun j => toMatrix (b j) (b j) ((ρ j).ρ σ) i i') ∈ fibreRing 𝒪 R)
-
-noncomputable abbrev perFactorMatrixHom (j : Fin n) : Γℚ →* Matrix (Fin 2) (Fin 2) (R j) :=
-  conjMatrixHom (ρ j) (b j) 1
-
-theorem perFactorMatrixHom_apply (j : Fin n) (σ : Γℚ) :
-    perFactorMatrixHom ρ b j σ = toMatrix (b j) (b j) ((ρ j).ρ σ) := by
-  simp [perFactorMatrixHom, conjMatrixHom_apply]
-
-abbrev fibreRingProj (j : Fin n) : (fibreRing 𝒪 R) →+* R j :=
-  ((Pi.evalAlgHom 𝒪 (fun j => R j) j).comp (fibreRing 𝒪 R).val).toRingHom
-
-theorem fibreRingProj_apply (j : Fin n) (x : fibreRing 𝒪 R) :
-    fibreRingProj j x = (x : (j' : Fin n) → R j') j := rfl
-
-theorem fibreRing.matrix_ext {d : Type} [Fintype d] [DecidableEq d]
-    {A B : Matrix d d (fibreRing 𝒪 R)}
-    (h : ∀ j, (fibreRingProj (𝒪 := 𝒪) (R := R) j).mapMatrix A =
-              (fibreRingProj j).mapMatrix B) : A = B := by
-  refine Matrix.ext fun i i' => Subtype.ext (funext fun j => ?_)
-  have := congrFun (congrFun (h j) i) i'
-  simpa only [RingHom.mapMatrix_apply, Matrix.map_apply, fibreRingProj_apply] using this
-
-noncomputable def fibreMatrixHom : Γℚ →* Matrix (Fin 2) (Fin 2) (fibreRing 𝒪 R) where
-  toFun σ := Matrix.of fun i i' =>
-    ⟨fun j => toMatrix (b j) (b j) ((ρ j).ρ σ) i i', hmem σ i i'⟩
-  map_one' := fibreRing.matrix_ext fun j => by
-    rw [map_one]
-    exact perFactorMatrixHom_apply ρ b j 1 ▸ (perFactorMatrixHom ρ b j).map_one
-  map_mul' σ τ := fibreRing.matrix_ext fun j => by
-    rw [map_mul]
-    exact perFactorMatrixHom_apply ρ b j σ ▸ perFactorMatrixHom_apply ρ b j τ ▸
-      perFactorMatrixHom_apply ρ b j (σ * τ) ▸ (perFactorMatrixHom ρ b j).map_mul σ τ
-
-theorem fibreMatrixHom_apply_coe (σ : Γℚ) (i i' : Fin 2) (j : Fin n) :
-    ((fibreMatrixHom ρ b hmem σ i i' : fibreRing 𝒪 R) : (j' : Fin n) → R j') j =
-      toMatrix (b j) (b j) ((ρ j).ρ σ) i i' :=
-  rfl
-
-theorem fibreRingProj_mapMatrix_fibreMatrixHom (σ : Γℚ) (j : Fin n) :
-    (fibreRingProj (𝒪 := 𝒪) (R := R) j).mapMatrix (fibreMatrixHom ρ b hmem σ) =
-      toMatrix (b j) (b j) ((ρ j).ρ σ) :=
-  rfl
-
-theorem fibreMatrixHom_hcont (j : Fin n) (N : ℕ) :
-    ∃ L : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ L ∧
-      ∀ σ : Γℚ, (∀ x ∈ L, σ x = x) → ∀ i i' : Fin 2,
-        (((fibreMatrixHom ρ b hmem σ - 1) i i' : fibreRing 𝒪 R) : (j' : Fin n) → R j') j ∈
-          (maximalIdeal (R j)) ^ N := by
-  obtain ⟨L, hLfin, hL⟩ := conjMatrixHom_level (ρ j) (b j) 1 N
-  refine ⟨L, hLfin, fun σ hσ i i' => ?_⟩
-  have hL' := hL σ hσ i i'
-  have heq : (fibreRingProj (𝒪 := 𝒪) (R := R) j).mapMatrix (fibreMatrixHom ρ b hmem σ - 1) =
-      conjMatrixHom (ρ j) (b j) 1 σ - 1 := by
-    rw [map_sub, map_one, fibreRingProj_mapMatrix_fibreMatrixHom, conjMatrixHom_apply]
-    simp
-  have := congrFun (congrFun heq i) i'
-  simp only [RingHom.mapMatrix_apply, Matrix.map_apply, fibreRingProj_apply] at this
-  rw [this]
-  exact hL'
-
-noncomputable def fibreRing.galoisRepAdicOfFactors : GaloisRepAdic (fibreRing 𝒪 R) :=
-  fibreRing.galoisRepAdic (fibreMatrixHom ρ b hmem) (fibreMatrixHom_hcont ρ b hmem)
 
 end OfFactors
 p2m_reactivate "P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRing P2MW.S_CuspForm_exists_heckeGaloisRepDatum_pi_eq_and_isUnramifiedAt_of_exists_galoisRep_of_point.W3R12Sol.fibreRingObj"

@@ -73,9 +73,6 @@ scoped instance : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (p.adicComplet
 scoped instance : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))ᵐᵒᵖ :=
   MulOpposite.opHomeomorph.symm.secondCountableTopology
 
-theorem secondCountableTopology_localGL : SecondCountableTopology (GL (Fin 2) (p.adicCompletion ℚ)) :=
-  Units.isEmbedding_embedProduct.isInducing.secondCountableTopology
-
 theorem secondCountableTopology_units : SecondCountableTopology (p.adicCompletion ℚ)ˣ :=
   (Units.isEmbedding_val₀ (G₀ := p.adicCompletion ℚ)).secondCountableTopology
 
@@ -162,22 +159,12 @@ def tauW (k : G) : G := conjW p (transposeInvN (Fin 2) k)
 theorem tauW_tauW (k : G) : tauW p (tauW p k) = k := by
   simp only [tauW, ← transposeInvN_conjW, conjW_conjW, transposeInvN_transposeInvN]
 
-def qR : ℝ := ((Ideal.absNorm p.asIdeal : NNReal) : ℝ)
-
-theorem one_lt_qR : 1 < qR p := by
-  have := NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal p
-  unfold qR; exact_mod_cast this
-
 theorem one_lt_qN : (1 : NNReal) < (Ideal.absNorm p.asIdeal : NNReal) :=
   NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal p
 
 theorem norm_le_norm_iff_v_le_v (x y : F) : ‖x‖ ≤ ‖y‖ ↔ Valued.v x ≤ Valued.v y := by
   rw [NumberField.FinitePlace.norm_def, NumberField.FinitePlace.norm_def, NNReal.coe_le_coe,
     (WithZeroMulInt.toNNReal_strictMono (one_lt_qN p)).le_iff_le]
-
-theorem norm_lt_norm_iff_v_lt_v (x y : F) : ‖x‖ < ‖y‖ ↔ Valued.v x < Valued.v y := by
-  rw [NumberField.FinitePlace.norm_def, NumberField.FinitePlace.norm_def, NNReal.coe_lt_coe,
-    (WithZeroMulInt.toNNReal_strictMono (one_lt_qN p)).lt_iff_lt]
 
 theorem norm_le_one_iff_mem (x : F) : ‖x‖ ≤ 1 ↔ x ∈ (O) := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, ← (Valued.v : Valuation F _).map_one, ← norm_le_norm_iff_v_le_v p,
@@ -192,25 +179,6 @@ theorem norm_add_le_max (a b : F) : ‖a + b‖ ≤ max ‖a‖ ‖b‖ := by
 
 theorem norm_sub_le_max (a b : F) : ‖a - b‖ ≤ max ‖a‖ ‖b‖ := by
   rw [sub_eq_add_neg, ← norm_neg b]; exact norm_add_le_max p a (-b)
-
-theorem norm_eq_qR_zpow (y : F) (j : ℤ) (hy : Valued.v y = WithZero.exp (-j)) : ‖y‖ = qR p ^ (-j) := by
-  rw [NumberField.FinitePlace.norm_def, hy, WithZeroMulInt.toNNReal_neg_apply _ WithZero.exp_ne_zero, NNReal.coe_zpow]
-  unfold qR
-  congr 1
-
-theorem norm_eq_one_of_v {u : F} (hu : Valued.v u = 1) : ‖u‖ = 1 := by
-  have := norm_eq_qR_zpow p u 0 (by rw [hu, neg_zero, WithZero.exp_zero])
-  rw [this, neg_zero, zpow_zero]
-
-theorem qR_zpow_lt_norm_of_exp_lt {x : F} {m : ℤ} (h : qR p ^ m < ‖x‖) : WithZero.exp m < Valued.v x := by
-  have hx : x ≠ 0 := by
-    rintro rfl; rw [norm_zero] at h; exact absurd h (not_lt.2 (zpow_pos (zero_lt_one.trans (one_lt_qR p)) m).le)
-  have hvx : Valued.v x ≠ 0 := (Valuation.ne_zero_iff _).2 hx
-  obtain ⟨k, hk⟩ : ∃ k : ℤ, Valued.v x = WithZero.exp k := ⟨WithZero.log (Valued.v x), (WithZero.exp_log hvx).symm⟩
-  rw [hk, WithZero.exp_lt_exp]
-  have hn := norm_eq_qR_zpow p x (-k) (by rw [neg_neg]; exact hk)
-  rw [hn, neg_neg] at h
-  exact (zpow_lt_zpow_iff_right₀ (one_lt_qR p)).1 h
 
 abbrev kzero : Subgroup G := AdelicDock.localLevelOne (𝓞 ℚ) ℚ p ⊤
 
@@ -424,11 +392,6 @@ theorem continuous_detGL : Continuous (Matrix.GeneralLinearGroup.det : G → Fˣ
       funext g; rw [← map_inv]; exact Matrix.GeneralLinearGroup.val_det_apply g⁻¹
     rw [show (fun u : G => ((Matrix.GeneralLinearGroup.det u)⁻¹ : Fˣ).val) = fun g : G => (((Matrix.GeneralLinearGroup.det g)⁻¹ : Fˣ) : F) from rfl, this]
     exact Units.continuous_coe_inv.matrix_det
-
-theorem continuous_upper (k : Mat) : Continuous fun z : (F × F) × F => (!![z.1.1, z.2; 0, z.1.2] : Mat) * k := by
-  refine Continuous.mul ?_ continuous_const
-  refine continuous_pi fun i => continuous_pi fun j => ?_
-  fin_cases i <;> fin_cases j <;> simp <;> fun_prop
 
 theorem continuous_upper' : Continuous fun z : (G × (F × F)) × F => (!![z.1.2.1, z.2; 0, z.1.2.2] : Mat) * ((z.1.1 : G) : Mat) := by
   refine Continuous.mul ?_ (Units.continuous_val.comp (continuous_fst.comp continuous_fst))

@@ -12,8 +12,6 @@ theorem tri_succ (n : ℤ) : (n + 1) * (n + 1 - 1) / 2 = n * (n - 1) / 2 + n := 
   have h : (n + 1) * (n + 1 - 1) = n * (n - 1) + n * 2 := by ring
   rw [h, Int.add_mul_ediv_right _ _ two_ne_zero]
 
-theorem tri_zero : (0 : ℤ) * (0 - 1) / 2 = 0 := by norm_num
-
 theorem eq_of_second_difference (g : ℤ → N) (D : N)
     (h : ∀ n : ℤ, g (n + 2) - 2 • g (n + 1) + g n = D) (n : ℤ) :
     g n = g 0 + n • (g 1 - g 0) + (n * (n - 1) / 2) • D := by

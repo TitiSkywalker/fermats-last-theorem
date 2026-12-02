@@ -25,10 +25,6 @@ omit hℓ in
 theorem v_neg (a : ℤ) : v ℓ (-a) = v ℓ a := by rw [v, v, Int.natAbs_neg]
 
 omit hℓ in
-theorem v_units_mul (u : ℤˣ) (a : ℤ) : v ℓ ((u : ℤ) * a) = v ℓ a := by
-  rcases Int.units_eq_one_or u with h | h <;> simp [h, v_neg]
-
-omit hℓ in
 theorem v_neg_one_pow_mul (n : ℕ) (a : ℤ) : v ℓ ((-1) ^ n * a) = v ℓ a := by
   rcases neg_one_pow_eq_or ℤ n with h | h <;> simp [h, v_neg]
 

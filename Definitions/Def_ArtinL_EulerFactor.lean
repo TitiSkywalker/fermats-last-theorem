@@ -45,9 +45,6 @@ theorem charpolyRev_conj (e : W ≃ₗ[K] W') (T : W →ₗ[K] W) :
     charpolyRev (e.conj T) = charpolyRev T := by
   rw [charpolyRev_eq_reverse_charpoly, charpolyRev_eq_reverse_charpoly, LinearEquiv.charpoly_conj]
 
-theorem charpolyRev_ne_zero (T : W →ₗ[K] W) : charpolyRev T ≠ 0 := fun h => by
-  simpa [h] using coeff_charpolyRev_zero T
-
 theorem charpolyRev_mulVecLin {m : ℕ} (A : Matrix (Fin m) (Fin m) K) :
     charpolyRev (Matrix.mulVecLin A) = A.charpolyRev := by
   rw [← charpolyRev_toMatrix (Pi.basisFun K (Fin m)), ← Matrix.toLin'_apply',

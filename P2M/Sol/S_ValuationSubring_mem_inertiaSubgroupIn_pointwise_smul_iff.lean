@@ -99,20 +99,6 @@ theorem mem_inertia_pointwise_smul_aux (g σ : L ≃ₐ[K] L) (A : ValuationSubr
     σ ∈ (g • A).inertiaSubgroupIn K ↔ g⁻¹ * σ * g ∈ A.inertiaSubgroupIn K :=
   mem_inertia_map_pointwise_smul_iff g σ A
 
-theorem forall_inertia_eq_zero_of_conj {M : Type} [Zero M] {q : ℕ} (P : ValuationSubring L)
-    (hconj : ∀ P' : ValuationSubring L, P'.LiesOverPrime q → ∃ g : L ≃ₐ[K] L, g • P = P')
-    (Λ : (L ≃ₐ[K] L) → M)
-    (hΛconj : ∀ (g τ : L ≃ₐ[K] L), τ ∈ P.inertiaSubgroupIn K → Λ τ = 0 → Λ (g * τ * g⁻¹) = 0)
-    (h0 : ∀ τ ∈ P.inertiaSubgroupIn K, Λ τ = 0) :
-    ∀ P' : ValuationSubring L, P'.LiesOverPrime q → ∀ τ ∈ P'.inertiaSubgroupIn K, Λ τ = 0 := by
-  intro P' hP' τ hτ
-  obtain ⟨g, rfl⟩ := hconj P' hP'
-  have hτ' : g⁻¹ * τ * g ∈ P.inertiaSubgroupIn K := (mem_inertia_pointwise_smul_aux g τ P).mp hτ
-  have h := hΛconj g _ hτ' (h0 _ hτ')
-  have e : g * (g⁻¹ * τ * g) * g⁻¹ = τ := by group
-  rw [e] at h
-  exact h
-
 end WCOTInertiaConj
 
 open scoped Pointwise

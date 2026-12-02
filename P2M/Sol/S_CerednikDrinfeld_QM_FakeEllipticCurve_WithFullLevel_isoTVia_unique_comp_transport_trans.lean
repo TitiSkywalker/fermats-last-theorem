@@ -26,13 +26,6 @@ theorem specMap_comp {S S' S'' : Type} [CommRing S] [CommRing S'] [CommRing S'']
     Spec.map (CommRingCat.ofHom (ψ.comp φ)) = Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φ) := by
   rw [CommRingCat.ofHom_comp, Spec.map_comp]
 
-theorem mapPt_mapPt {S : Type} [CommRing S] {A A' A'' : Scheme.{0}}
-    {f : A ⟶ Spec (CommRingCat.of S)} {f' : A' ⟶ Spec (CommRingCat.of S)} {f'' : A'' ⟶ Spec (CommRingCat.of S)}
-    (e : A ⟶ A') (he : e ≫ f' = f) (e' : A' ⟶ A'') (he' : e' ≫ f'' = f')
-    {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    mapPt e' he' (mapPt e he P) = mapPt (e ≫ e') (by rw [Category.assoc, he', he]) P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc])
-
 theorem unique {S B : Type} [CommRing S] [CommRing B] (χ : S →+* B)
     (u : FakeEllipticCurve.WithFullLevel Λ N m S) (Cu : u.1.ExtraLevel ℓ)
     (v v' : FakeEllipticCurve.WithFullLevel Λ N m B) (Cv : v.1.ExtraLevel ℓ) (Cv' : v'.1.ExtraLevel ℓ)

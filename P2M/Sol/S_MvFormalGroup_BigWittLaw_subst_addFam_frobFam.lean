@@ -361,12 +361,6 @@ theorem ext_succ {S : Type*} [CommRing S] {F G : PowerSeries S} (hF : PowerSerie
   · rw [PowerSeries.coeff_zero_eq_constantCoeff_apply, PowerSeries.coeff_zero_eq_constantCoeff_apply, hF, hG]
   · exact h m
 
-theorem pair_eq (F G : PowerSeries B2) (im : Fin 2 × ℕ) :
-    (![fun m => PowerSeries.coeff (m + 1) F, fun m => PowerSeries.coeff (m + 1) G] : Fin 2 → ℕ → B2) im.1 im.2 =
-      Fin.cases (PowerSeries.coeff (im.2 + 1) F) (fun _ => PowerSeries.coeff (im.2 + 1) G) im.1 := by
-  rcases im with ⟨i, m⟩
-  fin_cases i <;> rfl
-
 theorem map_coadd_genSeries :
     PowerSeries.map coadd genSeries = PowerSeries.map (emb 0) genSeries * PowerSeries.map (emb 1) genSeries := by
   have h0 := constantCoeff_map_of (emb 0) constantCoeff_genSeries

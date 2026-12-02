@@ -50,15 +50,6 @@ theorem isKfSmooth_const (c : ℂ) : IsKfSmooth F (fun _ => c) :=
 
 theorem isKfSmooth_zero : IsKfSmooth F (fun _ => (0 : ℂ)) := isKfSmooth_const F 0
 
-theorem isSmoothVector_of_discreteTopology {G : Type*} [Group G] [TopologicalSpace G]
-    [DiscreteTopology G] {M : Type*} [MulAction G M] (v : M) : IsSmoothVector G v :=
-  isOpen_discrete _
-
-theorem isSmoothVector_bot_rightTranslationFn {G : Type*} [Group G] [TopologicalSpace G]
-    {M : Type*} (φ : G → M) :
-    IsSmoothVector (⊥ : Subgroup G) (RightTranslationFn.mk φ) :=
-  isSmoothVector_of_discreteTopology _
-
 def IsSmoothAutomorphicFnAt (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   IsAutomorphicFnAt F pins ξ φ ∧ IsKfSmooth F φ
@@ -67,23 +58,9 @@ def IsSmoothCuspAutomorphicFnAt (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   IsCuspAutomorphicFnAt F pins ξ φ ∧ IsKfSmooth F φ
 
-theorem isSmoothAutomorphicFnAt_zero (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ) :
-    IsSmoothAutomorphicFnAt F pins ξ (fun _ => (0 : ℂ)) :=
-  ⟨isAutomorphicFnAt_zero F pins ξ, isKfSmooth_zero F⟩
-
 theorem isSmoothCuspAutomorphicFnAt_zero (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ) :
     IsSmoothCuspAutomorphicFnAt F pins ξ (fun _ => (0 : ℂ)) :=
   ⟨isCuspAutomorphicFnAt_zero F pins ξ, isKfSmooth_zero F⟩
-
-theorem isSmoothAutomorphicFnAt_one_trivial (pins : CarrierPins F)
-    (hDfin : @pins.μ pins.D < ⊤) :
-    IsSmoothAutomorphicFnAt F pins (1 : pins.Z →* ℂˣ) (fun _ => (1 : ℂ)) :=
-  ⟨isAutomorphicFnAt_one_trivial F pins hDfin, isKfSmooth_const F 1⟩
-
-theorem not_isSmoothCuspAutomorphicFnAt_one (pins : CarrierPins F) (ξ : pins.Z →* ℂˣ)
-    [@IsProbabilityMeasure _ pins.nS pins.ν] :
-    ¬ IsSmoothCuspAutomorphicFnAt F pins ξ (fun _ => (1 : ℂ)) :=
-  fun h => not_isCuspAutomorphicFnAt_one F pins ξ h.1
 
 end AutomorphicForm
 

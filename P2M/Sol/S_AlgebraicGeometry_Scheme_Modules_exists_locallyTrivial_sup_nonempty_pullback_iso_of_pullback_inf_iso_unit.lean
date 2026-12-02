@@ -47,11 +47,6 @@ theorem T'_inf_le (k : Idx W 𝓛 ⊕ PUnit.{u+1}) : T' W V 𝓛 k ⊓ W ≤ T W
   · exact inf_le_left
   · exact le_inf inf_le_right inf_le_left
 
-theorem T'_le_sup (k : Idx W 𝓛 ⊕ PUnit.{u+1}) : T' W V 𝓛 k ≤ W ⊔ V := by
-  rcases k with a | p
-  · exact a.2.1.trans le_sup_left
-  · exact le_sup_right
-
 def reU (c : UnitCocycle (T W V 𝓛)) : ∀ k l : Idx W 𝓛 ⊕ PUnit.{u+1}, Γ(X, T' W V 𝓛 k ⊓ T' W V 𝓛 l)
   | .inl a, .inl b => c.u (.inl a) (.inl b)
   | .inl a, .inr p => rO (hle a p) (c.u (.inl a) (.inr p))
@@ -109,9 +104,6 @@ theorem map_map {Y : Scheme.{u}} (M : Y.Modules) {A B C : Y.Opens} (hBA : B ≤ 
 theorem map_smul' {Y : Scheme.{u}} (M : Y.Modules) {A B : Y.Opens} (h : B ≤ A) (g : Γ(Y, A)) (s : Γ(M, A)) :
     M.presheaf.map (homOfLE h).op (g • s) = rO h g • M.presheaf.map (homOfLE h).op s :=
   M.val.map_smul (homOfLE h).op g s
-
-theorem map_irrel {Y : Scheme.{u}} (M : Y.Modules) {A B : Y.Opens} (h h' : B ≤ A) (s : Γ(M, A)) :
-    M.presheaf.map (homOfLE h).op s = M.presheaf.map (homOfLE h').op s := rfl
 
 theorem rO_app (W : X.Opens) {A B : X.Opens} (hBA : B ≤ A) (g : Γ(X, A)) :
     rO (X := (W : Scheme.{u})) (show W.ι ⁻¹ᵁ B ≤ W.ι ⁻¹ᵁ A from fun _ hx => hBA hx) ((W.ι.app A).hom g) =

@@ -91,9 +91,6 @@ theorem degA_isHom (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (i : Fin 2) :
     RelativeGroupLaw.IsHom (O.L.baseChange Λ.σA) (Λ.L.baseChange Λ.σA) (degA O i) :=
   RelativeGroupLaw.IsHom.fibreRestrictAlong Λ.σA (fun t x y => O.degeneracyHom_mul i t x y)
 
-noncomputable abbrev kerA (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : Scheme.{0} :=
-  RelativeGroupLaw.kerPair (Λ.L.baseChange Λ.σA) (degA O)
-
 noncomputable abbrev kerALaw (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) :
     RelativeGroupLaw ↥A (RelativeGroupLaw.kerPairStr (Λ.L.baseChange Λ.σA) (degA O)) :=
   RelativeGroupLaw.kerPairLaw (O.L.baseChange Λ.σA) (Λ.L.baseChange Λ.σA) (degA O) (degA_isHom O)
@@ -336,32 +333,6 @@ theorem LevelData.ptsSp_zero (hΛ : Λ.IsJacobian) : Λ.ptsSp 0 = Λ.L.one (resP
     change Λ.L.mul _ (Λ.ptsSp 0) (Λ.ptsSp 0) = Λ.ptsSp 0
     rw [← hadd, add_zero]
   exact mul_eq_left.mp h
-
-theorem ribet_coords (hΛ : Λ.IsJacobian) (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ)
-    (x : SchemeHomOver (resPt A ≫ Λ.σA) O.g)
-    (h0 : NeronModelInfra.schemeHomOverComp x (O.degeneracyHom 0) = Λ.L.one (resPt A ≫ Λ.σA))
-    (h1 : NeronModelInfra.schemeHomOverComp x (O.degeneracyHom 1) = Λ.L.one (resPt A ≫ Λ.σA)) :
-    Λ.ptsSp.symm (fibreMap (O.abqFibre 0) x) + O.frobSp (Λ.ptsSp.symm (fibreMap (O.abqFibre 1) x)) = 0 ∧
-    O.frobSp (Λ.ptsSp.symm (fibreMap (O.abqFibre 0) x)) + Λ.ptsSp.symm (fibreMap (O.abqFibre 1) x) = 0 := by
-  have hz : Λ.ptsSp.symm (Λ.L.one (resPt A ≫ Λ.σA)) = 0 := by
-    rw [Equiv.symm_apply_eq, LevelData.ptsSp_zero hΛ]
-  obtain ⟨e0, e1⟩ := O.degeneracyHom_special x
-  rw [h0, hz] at e0
-  rw [h1, hz] at e1
-  exact ⟨e0.symm, e1.symm⟩
-
-theorem ribet_coords' (hΛ : Λ.IsJacobian) (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ)
-    (x : SchemeHomOver (resPt A ≫ Λ.σA) O.g)
-    (h0 : NeronModelInfra.schemeHomOverComp x (O.degeneracyHom 0) = Λ.L.one (resPt A ≫ Λ.σA))
-    (h1 : NeronModelInfra.schemeHomOverComp x (O.degeneracyHom 1) = Λ.L.one (resPt A ≫ Λ.σA)) :
-    Λ.ptsSp.symm (fibreMap (O.abqFibre 1) x) ∈ Function.fixedPoints (O.frobSp ∘ O.frobSp) ∧
-    Λ.ptsSp.symm (fibreMap (O.abqFibre 0) x) = - O.frobSp (Λ.ptsSp.symm (fibreMap (O.abqFibre 1) x)) := by
-  obtain ⟨e0, e1⟩ := ribet_coords hΛ O x h0 h1
-  have ha₀ := eq_neg_of_add_eq_zero_left e0
-  refine ⟨?_, ha₀⟩
-  change O.frobSp (O.frobSp _) = _
-  rw [ha₀, map_neg, neg_add_eq_zero] at e1
-  exact e1
 
 end ModularCurve.JZeroNeronObjectAtP
 p2m_reactivate "P2MW.S_ModularCurve_JZeroNeronObjectAtP_finite_and_card_le_of_kernel_coset_representatives.GoodReductionJacobian P2MW.S_ModularCurve_JZeroNeronObjectAtP_finite_and_card_le_of_kernel_coset_representatives.GoodReductionJacobian.RelativeGroupLaw"

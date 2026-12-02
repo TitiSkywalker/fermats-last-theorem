@@ -42,12 +42,6 @@ theorem k0_twist01 (P : RealArchParam) : (match (generalizing := false) (P.twist
     simp only [key]
   | discrete u m hm => simp [RealArchParam.twist]
 
-theorem laplace_twist01 (P : RealArchParam) : laplaceEigenvalue (P.twist 0 1) = laplaceEigenvalue P := by
-  cases P <;> simp [RealArchParam.twist, laplaceEigenvalue]
-
-theorem ce_twist01 (P : RealArchParam) : centralExponent (P.twist 0 1) = centralExponent P := by
-  cases P <;> simp [RealArchParam.twist, centralExponent]
-
 theorem hgen_twist01 (P : RealArchParam) (hgen : (∀ (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2), P = RealArchParam.principal u₁ a₁ u₂ a₂ →
       ∀ p : ℤ, p ≠ 0 → u₁ - u₂ = (p : ℂ) → a₁ - a₂ ≠ ((p + 1 : ℤ) : ZMod 2))) : (∀ (u₁ u₂ : ℂ) (a₁ a₂ : ZMod 2), P.twist 0 1 = RealArchParam.principal u₁ a₁ u₂ a₂ →
       ∀ p : ℤ, p ≠ 0 → u₁ - u₂ = (p : ℂ) → a₁ - a₂ ≠ ((p + 1 : ℤ) : ZMod 2)) := by

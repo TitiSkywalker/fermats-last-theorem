@@ -13,10 +13,6 @@ namespace AlgebraicCurve
 
 variable (K F : Type*) [Field K] [Field F] [Algebra K F]
 
-def RiemannInequality : Prop :=
-  ∀ [IsCurveOver K F] [HasCanonicalDivisor (K := K) (F := F)],
-    ∀ D : Divisor K F, Divisor.degree D + 1 - (genus K F : ℤ) ≤ (ell D : ℤ)
-
 def RiemannIndexFormula : Prop :=
   ∀ [IsCurveOver K F] [HasCanonicalDivisor (K := K) (F := F)],
     ∀ D : Divisor K F,

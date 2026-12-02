@@ -28,23 +28,11 @@ def pureU {q : ℕ} (t : 𝔘.Idx q) : 𝔛'.Idx q := ⟨eU ∘ t.1, eU.strictMo
 theorem pureV_val {p : ℕ} (s : 𝔙.Idx p) (j : Fin (p + 1)) : (pureV 𝔙 𝔛' eV s).1 j = eV (s.1 j) := rfl
 theorem pureU_val {q : ℕ} (t : 𝔘.Idx q) (j : Fin (q + 1)) : (pureU 𝔘 𝔛' eU t).1 j = eU (t.1 j) := rfl
 
-theorem face_pureV {p : ℕ} (s : 𝔙.Idx (p + 1)) (j : Fin (p + 2)) :
-    𝔛'.face (pureV 𝔙 𝔛' eV s) j = pureV 𝔙 𝔛' eV (𝔙.face s j) := rfl
-
-theorem face_pureU {q : ℕ} (t : 𝔘.Idx (q + 1)) (j : Fin (q + 2)) :
-    𝔛'.face (pureU 𝔘 𝔛' eU t) j = pureU 𝔘 𝔛' eU (𝔘.face t j) := rfl
-
 theorem pureV_injective {p : ℕ} : Function.Injective (pureV 𝔙 𝔛' eV (p := p)) := by
   intro s s' h
   apply Subtype.ext
   funext j
   exact eV.injective (congrFun (congrArg Subtype.val h) j)
-
-theorem pureU_injective {q : ℕ} : Function.Injective (pureU 𝔘 𝔛' eU (q := q)) := by
-  intro t t' h
-  apply Subtype.ext
-  funext j
-  exact eU.injective (congrFun (congrArg Subtype.val h) j)
 
 def mixFun {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : 𝔘.Idx q) (j : Fin (n + 1)) : 𝔛'.ι :=
   if hj : (j : ℕ) < p + 1 then eV (s.1 ⟨j, hj⟩) else eU (t.1 ⟨(j : ℕ) - (p + 1), by omega⟩)
@@ -66,15 +54,6 @@ theorem mixFun_strictMono {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t 
 def mix {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : 𝔘.Idx q) : 𝔛'.Idx n :=
   ⟨mixFun 𝔙 𝔘 𝔛' eV eU h s t, mixFun_strictMono 𝔙 𝔘 𝔛' eV eU hlt h s t⟩
 
-theorem mix_val_left {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : 𝔘.Idx q) (j : Fin (n + 1))
-    (hj : (j : ℕ) < p + 1) : (mix 𝔙 𝔘 𝔛' eV eU hlt h s t).1 j = eV (s.1 ⟨j, hj⟩) := by
-  simp [mix, mixFun, hj]
-
-theorem mix_val_right {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : 𝔘.Idx q) (j : Fin (n + 1))
-    (hj : ¬ (j : ℕ) < p + 1) :
-    (mix 𝔙 𝔘 𝔛' eV eU hlt h s t).1 j = eU (t.1 ⟨(j : ℕ) - (p + 1), by omega⟩) := by
-  simp [mix, mixFun, hj]
-
 omit hlt in
 theorem val_succAbove {n : ℕ} (j : Fin (n + 1)) (k : Fin n) :
     ((j.succAbove k : Fin (n + 1)) : ℕ) = if (k : ℕ) < (j : ℕ) then (k : ℕ) else (k : ℕ) + 1 := by
@@ -84,14 +63,6 @@ theorem val_succAbove {n : ℕ} (j : Fin (n + 1)) (k : Fin n) :
 theorem mix_val {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : 𝔘.Idx q) (j : Fin (n + 1)) :
     (mix 𝔙 𝔘 𝔛' eV eU hlt h s t).1 j =
       if hj : (j : ℕ) < p + 1 then eV (s.1 ⟨j, hj⟩) else eU (t.1 ⟨(j : ℕ) - (p + 1), by omega⟩) := rfl
-
-omit hlt in
-
-theorem mixFun_congr {p q : ℕ} (s : 𝔙.Idx p) (t : 𝔘.Idx q) {a b : ℕ} (hab : a = b)
-    (ha : ¬ a < p + 1 → a - (p + 1) < q + 1) (hb : ¬ b < p + 1 → b - (p + 1) < q + 1) :
-    (if h : a < p + 1 then eV (s.1 ⟨a, h⟩) else eU (t.1 ⟨a - (p + 1), ha h⟩)) =
-      (if h : b < p + 1 then eV (s.1 ⟨b, h⟩) else eU (t.1 ⟨b - (p + 1), hb h⟩)) := by
-  subst hab; rfl
 
 theorem face_mix_left {p q n : ℕ} (hn : p + q + 1 = n) (s : 𝔙.Idx (p + 1)) (t : 𝔘.Idx q)
     (j : Fin (p + 2)) :
@@ -371,18 +342,6 @@ theorem inter_pureV_le_image_inter {p : ℕ} (s : 𝔙.Idx p) :
         rw [Scheme.Hom.image_preimage_eq_opensRange_inf, inf_eq_right.mpr hO]
     _ ≤ V.ι ''ᵁ 𝔙.inter s := V.ι.image_mono h1
 
-omit hlt in
-include hV in
-
-theorem inter_pureV_eq {p : ℕ} (s : 𝔙.Idx p) :
-    𝔛'.inter (pureV 𝔙 𝔛' eV s) = (𝔙.imageFamily V.ι).inter (show (𝔙.imageFamily V.ι).Idx p from s) := by
-  refine le_antisymm (le_iInf fun j => ?_) (le_iInf fun j => ?_)
-  · refine (iInf_le _ j).trans ?_
-    rw [pureV_val, hV]; exact le_rfl
-  · refine (iInf_le _ j).trans ?_
-    show V.ι ''ᵁ 𝔙.U (s.1 j) ≤ _
-    rw [pureV_val, hV]
-
 include hV hU in
 theorem inter_mix_le {p q n : ℕ} (h : p + q + 1 = n) (s : 𝔙.Idx p) (t : 𝔘.Idx q) :
     𝔛'.inter (mix 𝔙 𝔘 𝔛' eV eU hlt h s t)
@@ -472,12 +431,6 @@ noncomputable def resV {m : ℕ} (x : (FX).cochain 𝔛' m) : (FV).cochain 𝔙 
 
 omit hlt in
 include hV in
-theorem resV_add {m : ℕ} (x y : (FX).cochain 𝔛' m) :
-    resV 𝔙 𝔛' eV π N hV (x + y) = resV 𝔙 𝔛' eV π N hV x + resV 𝔙 𝔛' eV π N hV y := by
-  funext s; exact map_add ((FX).res _) _ _
-
-omit hlt in
-include hV in
 theorem resV_sub {m : ℕ} (x y : (FX).cochain 𝔛' m) :
     resV 𝔙 𝔛' eV π N hV (x - y) = resV 𝔙 𝔛' eV π N hV x - resV 𝔙 𝔛' eV π N hV y := by
   funext s; exact map_sub ((FX).res _) _ _
@@ -564,14 +517,6 @@ theorem toTot_apply {n : ℕ} (x : (FX).cochain 𝔛' (n + 1)) (pq : DoubleCompl
     toTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU x pq st = ((-1 : ℤ) ^ pq.1.2) •
       rx 𝔛' π N x (mix 𝔙 𝔘 𝔛' eV eU hlt (n := n + 1) (by have := pq.2; omega) st.1 st.2)
         (le_inter_mix 𝔙 𝔘 𝔛' eV eU hlt hV hU _ st.1 st.2) := rfl
-
-include hV hU in
-theorem toTot_add {n : ℕ} (x y : (FX).cochain 𝔛' (n + 1)) :
-    toTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU (x + y)
-      = toTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU x + toTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU y := by
-  funext pq st
-  show _ = toTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU x pq st + toTot 𝔙 𝔘 𝔛' eV eU hlt π N hV hU y pq st
-  simp only [toTot_apply, rx, Pi.add_apply, map_add, smul_add]
 
 include hV hU in
 theorem toTot_sub {n : ℕ} (x y : (FX).cochain 𝔛' (n + 1)) :
@@ -762,15 +707,6 @@ theorem d_pureU_eq_zero {m : ℕ} (y : (FX).cochain 𝔛' m) (hyU : ∀ t, y (pu
   rw [OModulePresheaf.d_apply]
   refine Finset.sum_eq_zero fun j _ => ?_
   have h0 : y (𝔛'.face (pureU 𝔘 𝔛' eU t) j) = 0 := hyU (𝔘.face t j)
-  rw [h0, map_zero, smul_zero]
-
-omit hlt in
-
-theorem d_pureV_eq_zero {m : ℕ} (y : (FX).cochain 𝔛' m) (hyV : ∀ s, y (pureV 𝔙 𝔛' eV s) = 0)
-    (s : 𝔙.Idx (m + 1)) : (FX).d 𝔛' m y (pureV 𝔙 𝔛' eV s) = 0 := by
-  rw [OModulePresheaf.d_apply]
-  refine Finset.sum_eq_zero fun j _ => ?_
-  have h0 : y (𝔛'.face (pureV 𝔙 𝔛' eV s) j) = 0 := hyV (𝔙.face s j)
   rw [h0, map_zero, smul_zero]
 
 omit hlt in

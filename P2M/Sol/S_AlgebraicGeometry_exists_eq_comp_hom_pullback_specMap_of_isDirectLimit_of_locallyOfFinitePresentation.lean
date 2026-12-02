@@ -153,8 +153,6 @@ abbrev spS (j : ι) : (Spec (CommRingCat.of R) : Scheme.{u}) ⟶ Spec (CommRingC
 
 theorem stageDiag_obj (X : J i) : (stageDiag φ i w).obj X = pullback (trS φ X) w := rfl
 
-theorem stageCone_pt : (stageCone φ g hR i w).pt = pullback (spS g i) w := rfl
-
 theorem stageDiag_map_fst {X Y : J i} (f : X ⟶ Y) :
     (stageDiag φ i w).map f ≫ pullback.fst (trS φ Y) w =
       pullback.fst (trS φ X) w ≫ Spec.map (CommRingCat.ofHom (φ (idx Y) (idx X) f.left.unop.le)) := by
@@ -182,8 +180,6 @@ def stageOver : stageDiag φ i w ⟶ (Functor.const (J i)).obj (Spec (CommRingCa
     show (stageDiag φ i w).map f ≫ pullback.snd (trS φ Y) w ≫ w = (pullback.snd (trS φ X) w ≫ w) ≫ 𝟙 _
     rw [Category.comp_id, ← Category.assoc, stageDiag_map_snd]
     rfl
-
-theorem stageOver_app (X : J i) : (stageOver φ i w).app X = pullback.snd (trS φ X) w ≫ w := rfl
 
 theorem isPullback_stageDiag_map {X Y : J i} (f : X ⟶ Y) :
     IsPullback (pullback.fst (trS φ X) w) ((stageDiag φ i w).map f)

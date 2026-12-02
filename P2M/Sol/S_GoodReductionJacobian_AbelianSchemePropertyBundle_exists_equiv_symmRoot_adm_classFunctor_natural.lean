@@ -40,9 +40,6 @@ noncomputable def dualR {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (M 
     Scheme.Modules.dualMapIso (M.rigidified.some ≪≫ (eqToIso (Scheme.Modules.tensorUnit_eq (X := T)).symm)) ≪≫
     dualUnitIso T ≪≫ eqToIso (Scheme.Modules.tensorUnit_eq (X := T))⟩
 
-theorem dualR_L {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (M : RigidifiedLineBundle c ε t) :
-    (dualR M).L = Scheme.Modules.dual M.L := rfl
-
 theorem nonempty_tensor_dualR_iso_unit {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (M : RigidifiedLineBundle c ε t) :
     Nonempty ((M.tensor (dualR M)).L ≅ 𝟙_ _) :=
   (Scheme.Modules.IsInvertible.dual_monoidalV2 M.isInvertible).2
@@ -168,38 +165,6 @@ noncomputable def ofAdm
       ((Scheme.Modules.pullback (pullback.fst f (SymmRoot.ι R₀ R₀ B'))).obj 𝓛) (τb L hA 𝓛 h𝓛 h hadm M₀ h₀ b).L y.M.L
       (h𝓛.pullback _) (τb L hA 𝓛 h𝓛 h hadm M₀ h₀ b).isInvertible y.M.isInvertible
       (τb_prop L hA 𝓛 h𝓛 h hadm M₀ h₀ b).1 (τb_prop L hA 𝓛 h𝓛 h hadm M₀ h₀ b).2 y.prop.1 y.prop.2⟩
-
-theorem toAdm_M
-    {R₀ : Type} [CommRing R₀] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R₀)}
-    (L : RelativeGroupLaw R₀ f) (hA : AbelianSchemePropertyBundle R₀ f)
-    (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛)
-    (h : ∀ {B B' : Under (CommRingCat.of R₀)} (φ : B ⟶ B')
-      (M : RigidifiedLineBundle f (L.one (𝟙 _)) (SymmRoot.ι R₀ R₀ B)),
-      symmRootPred L 𝓛 R₀ B M.L → symmRootPred L 𝓛 R₀ B' (M.pullbackAlong (SymmRoot.ψ R₀ R₀ φ)).L)
-    (hadm : ∀ {B B' : Under (CommRingCat.of R₀)} (φ : B ⟶ B')
-      (N : RigidifiedLineBundle f (L.one (𝟙 _)) (SymmRoot.ι R₀ R₀ B)),
-      admPred L R₀ B N.L → admPred L R₀ B' (N.pullbackAlong (SymmRoot.ψ R₀ R₀ φ)).L)
-    {W : Type} [CommRing W] [Algebra R₀ W]
-    (M₀ : RigidifiedLineBundle f (L.one (𝟙 _)) (SymmRoot.ι R₀ R₀ (Under.mk (CommRingCat.ofHom (algebraMap R₀ W)))))
-    (h₀ : symmRootPred L 𝓛 R₀ (Under.mk (CommRingCat.ofHom (algebraMap R₀ W))) M₀.L) {B' : Under (CommRingCat.of R₀)} (b : Under.mk (CommRingCat.ofHom (algebraMap R₀ W)) ⟶ B')
-    (x : Elem f (L.one (𝟙 _)) R₀ (symmRootStablePred L 𝓛 R₀ h) B') :
-    (toAdm L hA 𝓛 h𝓛 h hadm M₀ h₀ b x).M = x.M.tensor (dualR (τb L hA 𝓛 h𝓛 h hadm M₀ h₀ b)) := rfl
-
-theorem ofAdm_M
-    {R₀ : Type} [CommRing R₀] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R₀)}
-    (L : RelativeGroupLaw R₀ f) (hA : AbelianSchemePropertyBundle R₀ f)
-    (𝓛 : A.Modules) (h𝓛 : Scheme.Modules.IsInvertible 𝓛)
-    (h : ∀ {B B' : Under (CommRingCat.of R₀)} (φ : B ⟶ B')
-      (M : RigidifiedLineBundle f (L.one (𝟙 _)) (SymmRoot.ι R₀ R₀ B)),
-      symmRootPred L 𝓛 R₀ B M.L → symmRootPred L 𝓛 R₀ B' (M.pullbackAlong (SymmRoot.ψ R₀ R₀ φ)).L)
-    (hadm : ∀ {B B' : Under (CommRingCat.of R₀)} (φ : B ⟶ B')
-      (N : RigidifiedLineBundle f (L.one (𝟙 _)) (SymmRoot.ι R₀ R₀ B)),
-      admPred L R₀ B N.L → admPred L R₀ B' (N.pullbackAlong (SymmRoot.ψ R₀ R₀ φ)).L)
-    {W : Type} [CommRing W] [Algebra R₀ W]
-    (M₀ : RigidifiedLineBundle f (L.one (𝟙 _)) (SymmRoot.ι R₀ R₀ (Under.mk (CommRingCat.ofHom (algebraMap R₀ W)))))
-    (h₀ : symmRootPred L 𝓛 R₀ (Under.mk (CommRingCat.ofHom (algebraMap R₀ W))) M₀.L) {B' : Under (CommRingCat.of R₀)} (b : Under.mk (CommRingCat.ofHom (algebraMap R₀ W)) ⟶ B')
-    (y : Elem f (L.one (𝟙 _)) R₀ (admStablePred L R₀ hadm) B') :
-    (ofAdm L hA 𝓛 h𝓛 h hadm M₀ h₀ b y).M = (τb L hA 𝓛 h𝓛 h hadm M₀ h₀ b).tensor y.M := rfl
 
 theorem toAdm_congr
     {R₀ : Type} [CommRing R₀] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R₀)}

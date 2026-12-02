@@ -94,10 +94,6 @@ noncomputable def boxMeasure : Measure (AdeleRing (𝓞 F) F) :=
 scoped instance isProbabilityMeasure_boxMeasure : IsProbabilityMeasure (boxMeasure F) :=
   isProbabilityMeasure_cond_adelicBox F
 
-theorem productionPinsOf_ν_eq_boxMeasure (D : Set (AdelicGL2 (𝓞 F) F))
-    (U : Ideal (𝓞 F) → Subgroup (AdelicGL2 (𝓞 F) F)) (gen : HeightOneSpectrum (𝓞 F) → AdelicGL2 (𝓞 F) F) :
-    (productionPinsOf F D U gen (adelicBox F)).ν = boxMeasure F := rfl
-
 theorem countable_principalSubgroup : Countable (AdeleRing.principalSubgroup (𝓞 F) F) := by
   have hF : Countable F := Finsupp.Countable.of_moduleFinite (R := ℚ) (M := F)
   have : (AdeleRing.principalSubgroup (𝓞 F) F : Set (AdeleRing (𝓞 F) F))

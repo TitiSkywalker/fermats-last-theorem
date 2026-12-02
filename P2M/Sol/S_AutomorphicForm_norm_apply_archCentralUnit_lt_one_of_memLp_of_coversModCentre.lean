@@ -290,14 +290,6 @@ theorem xWindowSq_eq_norm_Xc_sq_div (v : InfinitePlace F) (g : GL (Fin 2) v.Comp
   rw [hX, div_pow]
   field_simp
 
-theorem ut_mul_apply {K : Type*} [Field K] (α β : K) (hα : α ≠ 0) (g : GL (Fin 2) K) (i j : Fin 2) :
-    ((Matrix.GeneralLinearGroup.mkOfDetNeZero !![α, β; 0, 1]
-        (by rw [Matrix.det_fin_two_of]; simpa using hα) * g : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j
-      = if i = 0 then α * (g : Matrix (Fin 2) (Fin 2) K) 0 j + β * (g : Matrix (Fin 2) (Fin 2) K) 1 j
-        else (g : Matrix (Fin 2) (Fin 2) K) 1 j := by
-  rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-  fin_cases i <;> simp [Matrix.GeneralLinearGroup.mkOfDetNeZero]
-
 end PlaceAlgebra
 
 section PlaceUT

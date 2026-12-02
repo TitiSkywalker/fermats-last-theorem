@@ -109,9 +109,6 @@ theorem symm_zero : e.symm 0 = 1 := by
   have h1 : e 1 = 0 := by simpa using h
   rw [← h1, Equiv.symm_apply_apply]
 
-theorem E_zero_right (h : G) : E e h 0 = algebraMap (Rp p) Qb (Coalgebra.counit h) := by
-  rw [E_def, symm_zero e he_add]; rfl
-
 theorem E_add_right {h : G} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr (Rp p) h ι𝓡) (m m' : M) :
     E e h (m + m') = ∑ i ∈ 𝓡.index, E e (𝓡.left i) m * E e (𝓡.right i) m' := by
   rw [E_def, symm_add e he_add]
@@ -193,10 +190,6 @@ theorem coe_restrictNormalHom (σ : Γℚ) (x : K) :
     ((AlgEquiv.restrictNormalHom (K₁ := Qb) K σ x : K) : Qb) = σ (x : Qb) :=
   AlgEquiv.restrictNormal_commutes σ K x
 
-theorem coe_lift_apply (γ : K ≃ₐ[ℚ] K) (x : K) : ((γ x : K) : Qb) = lift K γ (x : Qb) := by
-  have h := coe_restrictNormalHom K (lift K γ) x
-  rwa [restrictNormalHom_lift] at h
-
 variable (hS : ∀ σ : Γℚ, (∀ x ∈ K, σ x = x) → ∀ s : S, σ • s = s)
 include hS
 
@@ -221,11 +214,6 @@ theorem lift_restrict_smul (σ : Γℚ) (s : S) :
 
 theorem lift_one_smul (s : S) : lift K 1 • s = s := by
   rw [← map_one (AlgEquiv.restrictNormalHom (K₁ := Qb) K), lift_restrict_smul K hS, one_smul]
-
-theorem lift_mul_smul (γ δ : K ≃ₐ[ℚ] K) (s : S) : lift K (γ * δ) • s = lift K γ • lift K δ • s := by
-  rw [← mul_smul]
-  refine smul_eq_of_restrict_eq K hS ?_ s
-  rw [map_mul, restrictNormalHom_lift, restrictNormalHom_lift, restrictNormalHom_lift]
 
 theorem inv_smul_lift_smul (σ : Γℚ) (γ : K ≃ₐ[ℚ] K) (s : S) :
     σ⁻¹ • lift K γ • s = lift K ((AlgEquiv.restrictNormalHom K σ)⁻¹ * γ) • s := by
@@ -513,10 +501,6 @@ def eqvSubalgebra : Subalgebra (Rp p) (X → Qb) where
     change algebraMap (Rp p) Qb r = σ (algebraMap (Rp p) Qb r)
     rw [IsScalarTower.algebraMap_apply (Rp p) ℚ Qb, AlgEquiv.commutes]
 
-theorem mem_eqvSubalgebra {F : X → Qb} :
-    F ∈ (eqvSubalgebra : Subalgebra (Rp p) (X → Qb)) ↔ ∀ (σ : Γℚ) (x : X), F (σ • x) = σ (F x) :=
-  Iff.rfl
-
 def comulSubalgebra (B : Subalgebra (Rp p) (X → Qb)) : Subalgebra (Rp p) (X → Qb) where
   carrier := {F | ∃ (ι : Type) (_ : Fintype ι) (F₁ F₂ : ι → X → Qb),
     (∀ i, F₁ i ∈ B) ∧ (∀ i, F₂ i ∈ B) ∧ ∀ x y : X, F (x + y) = ∑ i, F₁ i x * F₂ i y}
@@ -542,11 +526,6 @@ def comulSubalgebra (B : Subalgebra (Rp p) (X → Qb)) : Subalgebra (Rp p) (X �
   algebraMap_mem' r := ⟨Unit, inferInstance, fun _ => algebraMap (Rp p) (X → Qb) r, fun _ => 1,
     fun _ => B.algebraMap_mem r, fun _ => B.one_mem, fun x y => by simp⟩
 
-theorem mem_comulSubalgebra {B : Subalgebra (Rp p) (X → Qb)} {F : X → Qb} :
-    F ∈ comulSubalgebra B ↔ ∃ (ι : Type) (_ : Fintype ι) (F₁ F₂ : ι → X → Qb),
-      (∀ i, F₁ i ∈ B) ∧ (∀ i, F₂ i ∈ B) ∧ ∀ x y : X, F (x + y) = ∑ i, F₁ i x * F₂ i y :=
-  Iff.rfl
-
 def negAlgHom : (X → Qb) →ₐ[Rp p] (X → Qb) where
   toFun F := fun x => F (-x)
   map_one' := rfl
@@ -554,8 +533,6 @@ def negAlgHom : (X → Qb) →ₐ[Rp p] (X → Qb) where
   map_zero' := rfl
   map_add' _ _ := rfl
   commutes' _ := rfl
-
-theorem negAlgHom_apply (F : X → Qb) (x : X) : negAlgHom (p := p) F x = F (-x) := rfl
 
 end subalgebras
 p2m_reactivate "P2MW.S_GaloisRep_exists_finiteFlat_pi_of_forall_smul_eq_of_not_dvd_discr.P2mWeilRestriction.TwFun"

@@ -50,12 +50,6 @@ theorem centre_unique (P : Place E L) {σ τ : F →ₐ[K] E}
     exact this.trans_lt (max_lt (hσ f) (hτ f))
   exact (sub_eq_zero.mp (eq_zero_of_valuation_algebraMap_lt_one P h)).symm
 
-theorem algebraMap_mem_of_centred (P : Place E L) {σ : F →ₐ[K] E}
-    (hσ : ∀ f : F, P.toValuationSubring.valuation (algebraMap F L f - algebraMap E L (σ f)) < 1)
-    (f : F) : algebraMap F L f ∈ P.toValuationSubring := by
-  have h := add_mem (mem_of_valuation_lt_one P (hσ f)) (P.algebraMap_mem' (σ f))
-  rwa [sub_add_cancel] at h
-
 theorem exists_mem_valuation_sub_lt_one_iff_of_centred (P : Place E L) {σ : F →ₐ[K] E}
     (hσ : ∀ f : F, P.toValuationSubring.valuation (algebraMap F L f - algebraMap E L (σ f)) < 1)
     (A : ValuationSubring E) (f : F) :

@@ -176,29 +176,6 @@ theorem GradedModule.ker_delta0_le (i : ℕ) :
     LinearMap.mem_ker.mp (GradedModule.altC_exact σ i ▸ ⟨h', rfl⟩)
   rw [map_sub, hf₀, hιker, sub_zero]
 
-p2m_open_scoped "ProjSpaceCech.GradedModule" in
-
-theorem GradedModule.delta0_vanish_on_bdry (j : ℕ)
-    (z : ↥(LinearMap.ker (GradedModule.d D (j + 1))))
-    (hz : z.1 ∈ LinearMap.range (GradedModule.d D j)) :
-    GradedModule.delta0 σ (j + 1) z = 0 := by
-  classical
-  obtain ⟨w, hw⟩ := hz
-  obtain ⟨w', hw'⟩ := GradedModule.piC_surjective σ j w
-
-  have hπf : πC (j + 1) (GradedModule.d σ.F j w') = z.1 := by
-    rw [← LinearMap.comp_apply, ← GradedModule.Hom.cochainMap_comm, LinearMap.comp_apply, hw', hw]
-  obtain ⟨_, _, _, hany⟩ :=
-    Classical.choose_spec (GradedModule.snake_data σ (j + 1) z)
-  obtain ⟨h, hh⟩ := hany _ hπf
-  simp only [GradedModule.delta0, LinearMap.coe_mk, AddHom.coe_mk]
-  refine (Submodule.Quotient.mk_eq_zero _).mpr ⟨h,
-    GradedModule.iotaC_injective σ (j + 2) ?_⟩
-  have hsq : (GradedModule.d σ.F (j + 1)) ((GradedModule.d σ.F j) w') = 0 := by
-    have h0 := LinearMap.congr_fun (GradedModule.d_sq σ.F j) w'
-    rwa [LinearMap.comp_apply, LinearMap.zero_apply] at h0
-  simp only [Submodule.coe_subtype, hh, hsq, zero_add]
-
 namespace GradedModule p2m_export "ProjSpaceCech.GradedModule" "monMul monMul_add_apply monMul_mem_grade Frac Frac.supp_add sec sec.mk sec_mk_eq cochain d H Hom Hom.map_monMul Hom.secMap Hom.cochainMap Hom.cochainMap_comm Hom.cochainMapKer Presentation Presentation.kerIncl mk grade d_sq" namespace Presentation p2m_export "ProjSpaceCech.GradedModule.Presentation" "F K ker kerIncl surj mk hom" end GradedModule.Presentation
 p2m_open_scoped "ProjSpaceCech.GradedModule ProjSpaceCech.GradedModule.Presentation" in
 

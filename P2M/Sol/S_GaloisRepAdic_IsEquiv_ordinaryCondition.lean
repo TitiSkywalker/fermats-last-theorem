@@ -18,8 +18,3 @@ namespace P2MW.S_GaloisRepAdic_IsEquiv_ordinaryCondition
 set_option autoImplicit false
 open WeierstrassCurve WeierstrassCurve.Affine WeierstrassCurve.Affine.Point
 
-theorem solution
-    {𝒪 : Type} [CommRing 𝒪] {A : Type} [CommRing A] [IsLocalRing A] [Algebra 𝒪 A]
-    (p : ℕ) (S : Finset ℕ) (ρ ρ' : GaloisRepAdic A) (h : ρ.IsEquiv ρ') :
-    GaloisRep.ordinaryCondition 𝒪 p S ρ → GaloisRep.ordinaryCondition 𝒪 p S ρ' :=
-  fun h' => GaloisRepAdic.ordinaryCondition_of_isEquiv 𝒪 h h'

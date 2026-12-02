@@ -15,20 +15,6 @@ namespace K2ArchScalar
 
 noncomputable section
 
-theorem glpair_ext {g h : AdelicGL2 (𝓞 ℚ) ℚ}
-    (ha : glArch (𝓞 ℚ) ℚ g = glArch (𝓞 ℚ) ℚ h)
-    (hf : glFin (𝓞 ℚ) ℚ g = glFin (𝓞 ℚ) ℚ h) : g = h := by
-  ext i j
-  refine Prod.ext ?_ ?_
-  · exact congrArg (fun m : GL (Fin 2) (InfiniteAdeleRing ℚ) =>
-      (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ)) i j) ha
-  · exact congrArg (fun m : GL (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) =>
-      (m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j) hf
-
-theorem finEmbed_glFin_of_glArch_eq_one {g : AdelicGL2 (𝓞 ℚ) ℚ} (hg : glArch (𝓞 ℚ) ℚ g = 1) :
-    finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ g) = g :=
-  glpair_ext (by rw [glArch_finEmbed, hg]) (by rw [glFin_finEmbed])
-
 theorem centralScalar_mul_comm (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
     centralScalar (𝓞 ℚ) ℚ z * g = g * centralScalar (𝓞 ℚ) ℚ z := by
   ext : 1

@@ -1893,11 +1893,6 @@ theorem retr_comp_includeLeft (ψ : ↥C.B →ₐ[R p] ↥Pl) :
   show retr C Pl ψ (a ⊗ₜ[R p] 1) = a
   rw [retr_tmul, map_one, mul_one]
 
-theorem retr_includeRight (ψ : ↥C.B →ₐ[R p] ↥Pl) (b : ↥C.B) :
-    retr C Pl ψ ((Algebra.TensorProduct.includeRight (R := R p) (A := ↥Pl) (B := ↥C.B)) b) = ψ b := by
-  show retr C Pl ψ (1 ⊗ₜ[R p] b) = ψ b
-  rw [retr_tmul, one_mul]
-
 theorem sub_includeLeft_retr_mem_ker (ψ : ↥C.B →ₐ[R p] ↥Pl) (t : ↥Pl ⊗[R p] ↥C.B) :
     t - Algebra.TensorProduct.includeLeftRingHom (R := R p) (A := ↥Pl) (B := ↥C.B) (retr C Pl ψ t) ∈
       RingHom.ker (retr C Pl ψ).toRingHom := by

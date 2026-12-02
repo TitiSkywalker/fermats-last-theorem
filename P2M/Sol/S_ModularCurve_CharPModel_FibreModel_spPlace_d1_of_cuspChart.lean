@@ -63,10 +63,6 @@ theorem mem_nonunits_iff_ord_pos (v : Place K F) {f : F} (hf : f ≠ 0) :
     rw [← ValuationSubring.coe_mem_nonunits_iff] at h'
     exact h'
 
-theorem zero_mem_nonunits (v : Place K F) : (0 : F) ∈ v.toValuationSubring.nonunits := by
-  rw [ValuationSubring.mem_nonunits_iff, map_zero]
-  exact zero_lt_one
-
 theorem mem_nonunits_iff_mem_and {L : Type*} [Field L] (B : ValuationSubring L) (x : L) :
     x ∈ B.nonunits ↔ x ∈ B ∧ (x = 0 ∨ x⁻¹ ∉ B) := by
   constructor
@@ -169,10 +165,6 @@ end PlaceGeneral
 section Along
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
-
-theorem mem_restrictAlong_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
-    (W : Place K F') (x : F) :
-    x ∈ (W.restrictAlong φ hφ).toValuationSubring ↔ φ x ∈ W.toValuationSubring := Iff.rfl
 
 theorem mem_restrictAlong_nonunits_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral)
     (W : Place K F') (x : F) :
@@ -279,11 +271,6 @@ theorem ord_sub_pos_of_hasValue {W : Place K F} {g : F} {a : K} (hg : W.HasValue
   (mem_nonunits_iff_ord_pos W (sub_ne_zero.mpr hne)).mp
     ((hasValue_iff_sub_mem_nonunits W g a).mp hg)
 
-theorem hasValue_of_ord_sub_pos {W : Place K F} {g : F} {a : K}
-    (h : 0 < W.ord (g - algebraMap K F a)) (hne : g ≠ algebraMap K F a) : W.HasValue g a :=
-  (hasValue_iff_sub_mem_nonunits W g a).mpr
-    ((mem_nonunits_iff_ord_pos W (sub_ne_zero.mpr hne)).mpr h)
-
 theorem mem_iff_mem_of_sub_mem {R : Type*} [CommRing R] (I : Ideal R) {x y : R}
     (h : x - y ∈ I) : x ∈ I ↔ y ∈ I := by
   constructor
@@ -331,17 +318,6 @@ theorem jBar_ne_algebraMap (c : ℚ̄) : (jBar M : (FF M)) ≠ algebraMap ℚ̄ 
   simp only [coe_jBar, coeffEmb_coeff, coeff_jq_neg_one, map_one, coe_algebraMap'] at h1
   rw [HahnSeries.coeff_single_of_ne (by norm_num)] at h1
   exact one_ne_zero h1
-
-theorem jBar_ne_zero : (jBar M : (FF M)) ≠ 0 := by
-  simpa using jBar_ne_algebraMap M 0
-
-theorem jBar_inv_ne_algebraMap (c : ℚ̄) : (jBar M : (FF M))⁻¹ ≠ algebraMap ℚ̄ (FF M) c := by
-  intro h
-  rcases eq_or_ne c 0 with rfl | hc
-  · rw [map_zero, inv_eq_zero] at h
-    exact jBar_ne_zero M h
-  · apply jBar_ne_algebraMap M c⁻¹
-    rw [map_inv₀, ← h, inv_inv]
 
 theorem exists_mem_maximalIdeal_sub_mem_nonunits_iff (A : ValuationSubring ℚ̄)
     {F : Type*} [Field F] [Algebra ℚ̄ F] {w : Place ℚ̄ F} {g : F} {x : ℚ̄}
@@ -416,11 +392,6 @@ theorem heckeBetaBar_jBar_ne_algebraMap (c : ℚ̄) :
   apply jBar_ne_algebraMap N c
   apply (heckeBetaBar ℚ̄ N ℓ).toRingHom.injective
   rw [AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom, h, AlgHom.commutes]
-
-theorem heckeAlphaBar_jBar_ne_algebraMap (c : ℚ̄) :
-    heckeAlphaBar ℚ̄ N ℓ (jBar N) ≠ algebraMap ℚ̄ (FF (N * ℓ)) c := by
-  rw [heckeAlphaBar_jBar]
-  exact jBar_ne_algebraMap _ c
 
 end Modular
 

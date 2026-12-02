@@ -396,33 +396,6 @@ theorem exists_transport {p : ℕ} [Fact p.Prime] {T : Type} [AddCommGroup T] [M
     exact cancel_nat ℤ O'' K (plHE t) k (s12 w)
   | add y z hy hz => simp only [map_add, hy, hz]
 
-theorem package {K V W : Type*} [Field K] [AddCommGroup V] [Module K V] [AddCommGroup W]
-    [Module K W] (Θ : V ≃ₗ[K] W) {M : ℕ} (S : Finset ℕ)
-    (X : Nat.Primes → Module.End K V) (Y : Nat.Primes → Module.End K W)
-    (hXY : ∀ (q : Nat.Primes) (v : V), Θ (X q v) = Y q (Θ v))
-    (ψ : I M S → K)
-    (hfin : Module.finrank K ↥(⨅ ℓ : I M S, Module.End.eigenspace (Y ⟨ℓ.1, ℓ.2.1⟩) (ψ ℓ)) = 2) :
-    ∃ E : Submodule K V, Module.finrank K E = 2 ∧
-      ∀ v : V, v ∈ E ↔ ∀ (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓN : ¬ ℓ ∣ M) (hℓS : ℓ ∉ ((S : Set ℕ))),
-        X ⟨ℓ, hℓ⟩ v = ψ ⟨ℓ, hℓ, hℓN, hℓS⟩ • v := by
-  refine ⟨(⨅ ℓ : I M S, Module.End.eigenspace (Y ⟨ℓ.1, ℓ.2.1⟩) (ψ ℓ)).map Θ.symm.toLinearMap,
-    ?_, ?_⟩
-  · rw [LinearEquiv.finrank_map_eq]
-    exact hfin
-  · intro v
-    rw [Submodule.mem_map_equiv, LinearEquiv.symm_symm]
-    simp only [Submodule.mem_iInf, Module.End.mem_eigenspace_iff]
-    constructor
-    · intro h ℓ hℓ hℓN hℓS
-      have hh := h ⟨ℓ, hℓ, hℓN, hℓS⟩
-      apply Θ.injective
-      rw [map_smul, hXY]
-      exact hh
-    · rintro h ⟨ℓ, hℓ, hℓN, hℓS⟩
-      have hh := congrArg Θ (h ℓ hℓ hℓN hℓS)
-      rw [hXY, map_smul] at hh
-      exact hh
-
 end Abstract
 
 section HeckeUVal
@@ -631,13 +604,6 @@ theorem cR'_none (S : Finset ℕ) (chig : CuspForm.heckeAlgebra M 2 (↑S : Set 
     [Fact lam.Prime] (hlamM : lam ∣ M) (hlamS : lam ∉ (↑S : Set ℕ)) :
     cR' S chig hlamM hlamS (none : Option (I M S)) =
       chig.rangeRestrict (CuspForm.heckeAlgebra.U (Fact.out : lam.Prime) hlamM hlamS) := rfl
-theorem D'_some (S : Finset ℕ) {lam : ℕ} (hlamM : lam ∣ M) (ℓ : I M S) :
-    D' S hlamM (some ℓ) = D S ℓ := rfl
-theorem cC_some (S : Finset ℕ) (g : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (lam : ℕ)
-    (ℓ : I M S) : cC S g lam (some ℓ) = qCoeff g ℓ := rfl
-theorem cC_none (S : Finset ℕ) (g : CuspForm (CongruenceSubgroup.Gamma0 M) 2) (lam : ℕ) :
-    cC S g lam none = qCoeff g lam := rfl
-
 theorem coe_A'_apply (S : Finset ℕ) (lam : ℕ) [Fact lam.Prime] (hlamM : lam ∣ M)
     (i : Option (I M S)) (x : ModularCurve.periodLattice M) :
     ((A' S lam i x : ModularCurve.periodLattice M) : Module.Dual ℂ _) =

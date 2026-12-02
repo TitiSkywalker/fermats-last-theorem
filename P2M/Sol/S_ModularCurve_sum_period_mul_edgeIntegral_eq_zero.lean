@@ -64,15 +64,9 @@ theorem hasDerivAt_mob (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
   field_simp
   ring
 
-theorem continuousOn_mob (γ : SL(2, ℤ)) : ContinuousOn (mob γ) {z : ℂ | 0 < z.im} :=
-  fun z hz => (hasDerivAt_mob γ hz).continuousAt.continuousWithinAt
-
 theorem coe_smul_ofComplex (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) :
     ((γ • ofComplex z : ℍ) : ℂ) = mob γ z := by
   rw [coe_smul, ofComplex_apply_of_im_pos hz]
-
-theorem im_mob_pos (γ : SL(2, ℤ)) {z : ℂ} (hz : 0 < z.im) : 0 < (mob γ z).im := by
-  rw [← coe_smul_ofComplex γ hz]; exact (γ • ofComplex z).im_pos
 
 variable {N : ℕ}
 
@@ -83,10 +77,6 @@ theorem slashC_eq_slash (φ : ℍ → ℂ) (σ : SL(2, ℤ)) (z : ℂ) :
     slashC φ σ z = (φ ∣[(2 : ℤ)] σ) (ofComplex z) := by
   rw [slashC, ModularForm.SL_slash_apply, zpow_neg, div_eq_mul_inv]
   norm_cast
-
-theorem slashC_coe (φ : ℍ → ℂ) (σ : SL(2, ℤ)) (τ : ℍ) :
-    slashC φ σ τ = (φ ∣[(2 : ℤ)] σ) τ := by
-  rw [slashC_eq_slash, ofComplex_apply]
 
 section CuspAnalytics
 
@@ -301,11 +291,6 @@ variable {N : ℕ} [NeZero N] (k g : CuspForm (CongruenceSubgroup.Gamma0 N) 2) {
 def fdC : Set ℂ := {z : ℂ | |z.re| ≤ 1 / 2 ∧ 1 ≤ ‖z‖ ∧ 0 < z.im}
 
 def Ubox : Set ℂ := {z : ℂ | 1 / 2 < z.im ∧ |z.re| < 1}
-
-theorem measurableSet_fdC : MeasurableSet fdC :=
-  (measurableSet_le (continuous_abs.comp Complex.continuous_re).measurable measurable_const).inter
-    ((measurableSet_le measurable_const continuous_norm.measurable).inter
-      (measurableSet_lt measurable_const Complex.continuous_im.measurable))
 
 theorem isOpen_Ubox : IsOpen Ubox :=
   (isOpen_lt continuous_const Complex.continuous_im).inter

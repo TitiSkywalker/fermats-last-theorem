@@ -94,9 +94,6 @@ lemma thetaLin_equivariant (M C : Rep.{u} k G) (g : G) :
 def theta (M C : Rep.{u} k G) : C ⊗ (ihom M).obj (Rep.trivial k G k) ⟶ (ihom M).obj C :=
   Rep.ofHom ⟨thetaLin M C, thetaLin_equivariant M C⟩
 
-lemma theta_hom_apply (M C : Rep.{u} k G) (z : (C ⊗ (ihom M).obj (Rep.trivial k G k) : Rep.{u} k G)) :
-    (theta M C).hom z = thetaLin M C z := rfl
-
 lemma ofD_theta_tmul (M C : Rep.{u} k G) (c : C) (f : (ihom M).obj (Rep.trivial k G k)) (m : M) :
     ofD M C ((theta M C).hom (c ⊗ₜ[k] f)) m = ofD M _ f m • c := rfl
 
@@ -130,11 +127,6 @@ lemma thetaEquiv_apply (z : (C ⊗ (ihom M).obj (Rep.trivial k G k) : Rep.{u} k 
     thetaEquiv M C z = thetaLin M C z := by
   change dualTensorHomEquivOfBasis (Module.Free.chooseBasis k M) (TensorProduct.comm k C (Module.Dual k M) z) = _
   exact LinearMap.congr_fun (dualTensorHomEquivOfBasis_toLinearMap (N := C) (Module.Free.chooseBasis k M)) _
-
-lemma bijective_theta : Function.Bijective (theta M C).hom := by
-  have h : ⇑(theta M C).hom = ⇑(thetaEquiv M C) := funext fun z => (thetaEquiv_apply M C z).symm
-  rw [h]
-  exact (thetaEquiv M C).bijective
 
 def thetaRepEquiv : (C ⊗ (ihom M).obj (Rep.trivial k G k)).ρ.Equiv ((ihom M).obj C).ρ :=
   Representation.Equiv.mk' ⟨thetaLin M C, thetaLin_equivariant M C⟩ (thetaEquiv M C).symm

@@ -49,8 +49,6 @@ scoped instance noZeroSMulDivisors : NoZeroSMulDivisors ℤ_[p] (TateModule p M)
 abbrev toRational : TateModule p M →ₗ[ℤ_[p]] ℚ_[p] ⊗[ℤ_[p]] TateModule p M :=
   TensorProduct.mk ℤ_[p] ℚ_[p] (TateModule p M) 1
 
-theorem toRational_apply (y : TateModule p M) : toRational y = (1 : ℚ_[p]) ⊗ₜ[ℤ_[p]] y := rfl
-
 scoped instance isLocalizedModule_toRational :
     IsLocalizedModule (nonZeroDivisors ℤ_[p]) (toRational (p := p) (M := M)) :=
   inferInstance

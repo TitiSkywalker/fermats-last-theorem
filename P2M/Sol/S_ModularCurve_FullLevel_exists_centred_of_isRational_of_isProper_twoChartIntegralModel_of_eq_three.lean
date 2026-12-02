@@ -139,9 +139,6 @@ noncomputable def compVal : ValuationSubring F where
       obtain ⟨hfi, hm⟩ := mem_maximalIdeal_inv_of_not_mem hf
       exact ⟨hfi, by rw [(evalAt_eq_zero_iff P hP hfi).mpr hm]; exact zero_mem _⟩
 
-theorem mem_compVal_iff {f : F} : f ∈ compVal P hP A ↔ f ∈ P.toValuationSubring ∧ P.evalAt f ∈ A :=
-  ⟨fun h => h, fun h => h⟩
-
 theorem algebraMap_mem_compVal {a : K} (ha : a ∈ A) : algebraMap K F a ∈ compVal P hP A :=
   ⟨P.algebraMap_mem' a, by rw [evalAt_algebraMap P hP]; exact ha⟩
 

@@ -38,11 +38,6 @@ theorem IsRat.mul {q q' : PowerSeries ℂ} (h : IsRat q) (h' : IsRat q') : IsRat
   obtain ⟨p', rfl⟩ := h'
   exact ⟨p * p', by rw [map_mul]⟩
 
-theorem IsRat.pow {q : PowerSeries ℂ} (h : IsRat q) (n : ℕ) : IsRat (q ^ n) := by
-  rw [isRat_iff_exists_map] at h ⊢
-  obtain ⟨p, rfl⟩ := h
-  exact ⟨p ^ n, by rw [map_pow]⟩
-
 theorem isRat_of_int {q : PowerSeries ℂ} (P : PowerSeries ℤ) (h : P.map (Int.castRingHom ℂ) = q) :
     IsRat q := fun n => ⟨((PowerSeries.coeff n P : ℤ) : ℚ), by rw [← h, PowerSeries.coeff_map]; simp⟩
 
@@ -79,10 +74,6 @@ theorem IsBdd.of_mul_eq {q p : PowerSeries ℂ} {U : PowerSeries ℤ} (hU : Powe
 section Level
 
 variable {M : ℕ} {k : ℤ}
-
-theorem T_pow_mem_Gamma1 (M : ℕ) (t : ℤ) : ModularGroup.T ^ t ∈ Gamma1 M := by
-  rw [Gamma1_mem, ModularGroup.coe_T_zpow]
-  simp
 
 theorem T_mem_Gamma1 (M : ℕ) : ModularGroup.T ∈ Gamma1 M := by
   simpa using T_pow_mem_Gamma1 M 1

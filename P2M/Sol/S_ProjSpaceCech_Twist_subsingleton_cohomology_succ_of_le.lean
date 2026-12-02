@@ -124,31 +124,6 @@ theorem Twist.face_altInsert_insPos {i : ℕ} (s : Idx n i)
   rw [Twist.img_face, Twist.altInsert_val_insPos,
     Twist.img_altInsert, Finset.erase_insert hj]
 
-p2m_open_scoped "ProjSpaceCech.Twist" in
-
-theorem Twist.img_face_altInsert_ne {i : ℕ} (s : Idx n i)
-    (j : Fin (n + 1)) (hj : j ∉ Idx.img n s)
-    (k : Fin (i + 2)) (hk : k ≠ Twist.insPos s j hj) :
-    ∃ (m : Fin (n + 1)), m ∈ Idx.img n s ∧ m ≠ j ∧
-      Idx.img n (Idx.face n (Twist.altInsert s j hj) k)
-        = insert j ((Idx.img n s).erase m) := by
-  set m := (Twist.altInsert s j hj).1 k with hm_def
-  have hmne : m ≠ j := by
-    intro heq
-    apply hk
-    have : (Twist.altInsert s j hj).1 k
-        = (Twist.altInsert s j hj).1 (Twist.insPos s j hj) := by
-      rw [Twist.altInsert_val_insPos]; exact heq
-    exact (Twist.altInsert s j hj).2.injective this
-  have hmem : m ∈ Idx.img n s := by
-    have : m ∈ Idx.img n (Twist.altInsert s j hj) :=
-      Finset.mem_image_of_mem _ (Finset.mem_univ k)
-    rw [Twist.img_altInsert] at this
-    exact (Finset.mem_insert.mp this).resolve_left hmne
-  refine ⟨m, hmem, hmne, ?_⟩
-  rw [Twist.img_face, Twist.img_altInsert,
-    Finset.erase_insert_of_ne hmne.symm]
-
 variable (R : Type u) [CommRing R] (d : ℤ)
 
 p2m_open_scoped "ProjSpaceCech.Twist" in

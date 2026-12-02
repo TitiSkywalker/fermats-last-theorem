@@ -192,20 +192,6 @@ theorem weilKaehlerAgree_of_residueTheorem_s6 [HasSeparableResidue K F] [Nonempt
     weilOfKaehler_mem_omegaSpace_of_residueTheorem hRT hω,
     fun D hD => weilOfKaehler_omegaSpace_le_canonical_s6 hω hD⟩
 
-theorem gate_weilKaehlerAgree_recovers_adeleBdd_vanish [HasSeparableResidue K F]
-    [Nonempty (Place K F)] [HasPrincipalDivisors K F]
-    (hRT : ResidueTheorem K F) {ω : Ω[F⁄K]} (hω : ω ≠ 0)
-    {α : adeleSpace K F} (hα : (α : Place K F → F) ∈ adeleBdd (canonicalDivisorOf hω)) :
-    weilOfKaehler K F hω α = 0 :=
-  omegaSpace_vanishBdd (weilKaehlerAgree_of_residueTheorem_s6 hRT hω).2.1 hα
-
-theorem gate_canonicalDivisor_maximal_fixedPoint [HasSeparableResidue K F]
-    [Nonempty (Place K F)] [HasPrincipalDivisors K F]
-    (hRT : ResidueTheorem K F) {ω : Ω[F⁄K]} (hω : ω ≠ 0) :
-    weilOfKaehler K F hω ∈ omegaSpace (canonicalDivisorOf hω) ∧
-      ∀ D, weilOfKaehler K F hω ∈ omegaSpace D → D ≤ canonicalDivisorOf hω :=
-  (weilKaehlerAgree_of_residueTheorem_s6 hRT hω).2
-
 end Discharge
 
 theorem _root_.P2MW.S_AlgebraicCurve_weilKaehlerAgree_of_residueTheorem.solution {K F : Type*} [Field K] [Field F] [Algebra K F] [HasCanonicalLocalResidueKStar K F] [HasCanonicalDivisor (K := K) (F := F)] [∀ v : Place K F, v.DCoordGenerates] [Nontrivial Ω[F⁄K]] [HasSeparableResidue K F] [Nonempty (Place K F)]

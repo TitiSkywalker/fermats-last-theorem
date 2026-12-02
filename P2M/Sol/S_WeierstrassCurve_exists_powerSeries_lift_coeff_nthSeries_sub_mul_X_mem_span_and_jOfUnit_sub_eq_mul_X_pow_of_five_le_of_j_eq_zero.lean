@@ -94,13 +94,6 @@ theorem shortCubic_zero_pow (b : R) (j : ℕ) :
   rw [← Polynomial.C_eq_natCast, map_mul, map_natCast, map_pow, ← pow_mul, mul_comm 3 i]
   ring
 
-theorem coeff_shortCubic_zero_pow_eq_zero (b : R) (j d : ℕ) (h : ∀ i, i ≤ j → 3 * i ≠ d) :
-    ((shortCubic 0 b) ^ j).coeff d = 0 := by
-  rw [shortCubic_zero_pow, Polynomial.finsetSum_coeff]
-  refine Finset.sum_eq_zero fun i hi => ?_
-  rw [Polynomial.coeff_C_mul_X_pow, if_neg]
-  exact fun heq => h i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) heq.symm
-
 theorem coeff_shortCubic_zero_pow_eq (b : R) (j d i₀ : ℕ) (hi₀ : i₀ ≤ j) (h : 3 * i₀ = d) :
     ((shortCubic 0 b) ^ j).coeff d = (j.choose i₀ : ℕ) * b ^ (j - i₀) := by
   rw [shortCubic_zero_pow, Polynomial.finsetSum_coeff, Finset.sum_eq_single i₀]

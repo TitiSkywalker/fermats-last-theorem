@@ -1102,10 +1102,6 @@ def homSpace : Submodule ℂ (W →ₗ[ℂ] Fix) where
     simp only [Set.mem_setOf_eq, LinearMap.smul_apply, map_smul] at *
     rw [hφ]
 
-theorem mem_homSpace {φ : W →ₗ[ℂ] Fix} :
-    φ ∈ homSpace q V σ ↔ ∀ (g : GL (Fin 2) (ZMod q)) (w : W), φ (σ g w) = ρV g (φ w) :=
-  Iff.rfl
-
 def postZ : (W →ₗ[ℂ] Fix) →ₗ[ℂ] (W →ₗ[ℂ] Fix) where
   toFun φ :=
     { toFun := fun w => ⟨zp q • (φ w : V), centralGL_smul_mem_fixed q V (pu q) (φ w).2⟩

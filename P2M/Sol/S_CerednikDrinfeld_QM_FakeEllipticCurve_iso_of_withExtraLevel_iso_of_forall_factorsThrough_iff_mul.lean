@@ -15,14 +15,6 @@ open CategoryTheory AlgebraicGeometry CerednikDrinfeld.QM NeronModelInfra GoodRe
 
 variable {R : Type} [CommRing R]
 
-theorem mapPt_mapPt {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
-    {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f)
-    (hφψ : (φ ≫ ψ) ≫ f'' = f) :
-    mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) hφψ P := by
-  apply Subtype.ext
-  simp only [mapPt_coe, Category.assoc]
-
 theorem mapPt_hom_inv {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
     (e : A ≅ A') (he : e.hom ≫ f' = f) (he' : e.inv ≫ f = f')
     {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f') :

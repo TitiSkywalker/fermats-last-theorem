@@ -36,8 +36,6 @@ noncomputable abbrev prin : Subgroup (AdeleRing (𝓞 M) M)ˣ :=
 noncomputable def logNorm (y : (AdeleRing (𝓞 M) M)ˣ) : ℝ :=
   Real.log (NumberField.TateGlobal.ideleNorm M y)
 
-theorem prin_eq : prin M = M4aHerbrand.principalIdeles (𝓞 M) M := rfl
-
 scoped instance countable_prin : Countable (prin M) := by
   haveI : Countable M := Countable.of_equiv _ (Module.Free.chooseBasis ℚ M).equivFun.toEquiv.symm
   haveI : Countable Mˣ := Units.val_injective.countable

@@ -150,8 +150,6 @@ def normDet (t : Tw K L σ δ₀ c) : ℝ :=
   NumberField.TateGlobal.ideleNorm L (Matrix.GeneralLinearGroup.det (Matrix.GeneralLinearGroup.map (Emap K L)
     (t : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K))))
 
-theorem normDet_pos (t : Tw K L σ δ₀ c) : 0 < normDet K L σ δ₀ c t := NumberField.TateGlobal.ideleNorm_pos _
-
 theorem continuous_normDet : Continuous (normDet K L σ δ₀ c) := by
   haveI := isTopologicalRing_tensor K L (AdeleRing (𝓞 K) K)
   have hE : Continuous fun g : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K) =>
@@ -168,13 +166,6 @@ def colv (v : Fin 2 → L) (t : Tw K L σ δ₀ c) : Fin 2 → AdeleRing (𝓞 L
   ((Matrix.GeneralLinearGroup.map (Emap K L) (t : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K)) :
       GL (Fin 2) (AdeleRing (𝓞 L) L)) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)).mulVec
     fun i => algebraMap L (AdeleRing (𝓞 L) L) (v i)
-
-theorem continuous_colv (v : Fin 2 → L) : Continuous (colv K L σ δ₀ c v) := by
-  haveI := isTopologicalRing_tensor K L (AdeleRing (𝓞 K) K)
-  have hE : Continuous fun g : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K) =>
-      Matrix.GeneralLinearGroup.map (n := Fin 2) (Emap K L) g :=
-    (baseChangeGLEquiv K L).continuous.congr fun g => rfl
-  exact (Units.continuous_val.comp (hE.comp continuous_subtype_val)).matrix_mulVec continuous_const
 
 end Setting
 

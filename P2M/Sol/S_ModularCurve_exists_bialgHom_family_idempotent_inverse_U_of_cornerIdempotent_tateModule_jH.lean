@@ -31,8 +31,6 @@ variable {O : Type} [CommRing O] {p h : ℕ} (𝒢 : PDivisibleGroup O p h)
 
 abbrev E (v : ℕ) : Type := WithConv (𝒢.level v →ₐ[O] 𝒢.level v)
 
-def ccomp {v : ℕ} (f g : E 𝒢 v) : E 𝒢 v := toConv (f.ofConv.comp g.ofConv)
-
 theorem point_comp_mul {v : ℕ} {L : Type} [CommRing L] [Algebra O L] (χ : 𝒢.level v →ₐ[O] L) (f g : E 𝒢 v) :
     toConv (χ.comp (f * g).ofConv) = toConv (χ.comp f.ofConv) * toConv (χ.comp g.ofConv) := by
   rw [AlgHom.comp_convMul_distrib]
@@ -339,12 +337,7 @@ variable {O : Type} [CommRing O] [IsDomain O] [Algebra O (AlgebraicClosure ℚ)]
   (hψ : ∀ g : CohCarrier.Gen M S, Realises 𝒢 Δ (ψ g) g)
 
 theorem GA.toEnd_mul {n : ℕ} (a b : GA M H S p n) : GA.toEnd M H S p (a * b) = GA.toEnd M H S p a * GA.toEnd M H S p b := rfl
-theorem GA.toEnd_one {n : ℕ} : GA.toEnd M H S p (1 : GA M H S p n) = 1 := rfl
 theorem GA.toEnd_add {n : ℕ} (a b : GA M H S p n) : GA.toEnd M H S p (a + b) = GA.toEnd M H S p a + GA.toEnd M H S p b := rfl
-theorem GA.toEnd_pow {n : ℕ} (a : GA M H S p n) (k : ℕ) : GA.toEnd M H S p (a ^ k) = GA.toEnd M H S p a ^ k := by
-  induction k with
-  | zero => rfl
-  | succ k ih => rw [pow_succ, pow_succ, GA.toEnd_mul, ih]
 theorem GA.toEnd_sum {n : ℕ} {ι : Type} (s : Finset ι) (f : ι → GA M H S p n) :
     GA.toEnd M H S p (∑ i ∈ s, f i) = ∑ i ∈ s, GA.toEnd M H S p (f i) := by
   classical

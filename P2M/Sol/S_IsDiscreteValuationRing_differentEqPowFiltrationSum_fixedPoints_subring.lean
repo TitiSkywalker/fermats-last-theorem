@@ -86,30 +86,6 @@ variable {B : Type*} [CommRing B] [IsDomain B] [IsDiscreteValuationRing B]
 variable {G : Type*} [Group G] [MulSemiringAction G B]
 variable {A : Type*} [CommRing A] [Algebra A B] [SMulCommClass G A B]
 
-theorem span_smul_sub_eq_maximalIdeal_pow {θ : B} (hθB : Algebra.adjoin A {θ} = ⊤) (t : ℕ)
-    (ht : IsLocalRing.lowerRamificationGroup B G t = ⊤) (ht' : IsLocalRing.lowerRamificationGroup B G (t + 1) = ⊥)
-    {σ : G} (hσ : σ ≠ 1) : Ideal.span {σ • θ - θ} = IsLocalRing.maximalIdeal B ^ (t + 1) := by
-  apply span_singleton_eq_maximalIdeal_pow_of_addVal_eq
-  apply le_antisymm
-  · by_contra hlt
-    rw [not_le] at hlt
-    have hmem : σ • θ - θ ∈ IsLocalRing.maximalIdeal B ^ (t + 1 + 1) := by
-      rw [mem_maximalIdeal_pow_iff_le_addVal]
-      have hcast : ((t + 1 + 1 : ℕ) : ℕ∞) = ((t + 1 : ℕ) : ℕ∞) + 1 := by push_cast; ring
-      rw [hcast]
-      exact Order.add_one_le_of_lt hlt
-    have hσ' : σ ∈ IsLocalRing.lowerRamificationGroup B G (t + 1) := by
-      rw [IsLocalRing.mem_lowerRamificationGroup]
-      intro z
-      obtain ⟨c, hc⟩ := Ideal.mem_span_singleton.mp (smul_sub_mem_span_of_adjoin_eq_top (A := A) hθB σ z)
-      rw [hc]
-      exact Ideal.mul_mem_right _ _ hmem
-    rw [ht'] at hσ'
-    exact hσ (Subgroup.mem_bot.mp hσ')
-  · rw [← mem_maximalIdeal_pow_iff_le_addVal]
-    have hσt : σ ∈ IsLocalRing.lowerRamificationGroup B G t := ht ▸ Subgroup.mem_top σ
-    exact (IsLocalRing.mem_lowerRamificationGroup.mp hσt) θ
-
 end jump
 
 section split
@@ -190,66 +166,10 @@ variable [IsDomain A] [IsFractionRing A K] [FiniteDimensional K L] [Algebra.IsSe
 variable [IsIntegralClosure B A L] [IsIntegrallyClosed A] [IsDomain B] [IsDiscreteValuationRing B]
 variable [IsFractionRing B L] [Module.IsTorsionFree A B]
 
-theorem exists_trace_eq_mul {d e : ℕ} (hdiff : differentIdeal A B = IsLocalRing.maximalIdeal B ^ d)
-    {ϖ : A} (hϖB : Ideal.span {algebraMap A B ϖ} = IsLocalRing.maximalIdeal B ^ e)
-    {m : ℕ} {x : B} (hx : x ∈ IsLocalRing.maximalIdeal B ^ m) :
-    ∃ c : A, Algebra.trace K L (algebraMap B L x) = algebraMap A K (ϖ ^ ((m + d) / e) * c) := by
-  classical
-  set r := (m + d) / e with hr
-  have hrle : e * r ≤ m + d := by rw [mul_comm]; exact Nat.div_mul_le_self _ _
-  have hϖ0 : algebraMap A B ϖ ≠ 0 := by
-    intro h0
-    rw [h0, Ideal.span_singleton_eq_bot.mpr rfl] at hϖB
-    exact pow_ne_zero _ (IsDiscreteValuationRing.not_a_field B) hϖB.symm
-  have hϖL : algebraMap A L ϖ ≠ 0 := by
-    rw [IsScalarTower.algebraMap_apply A B L]
-    exact fun h0 => hϖ0 ((IsFractionRing.to_map_eq_zero_iff (K := L)).mp h0)
-  have h𝔡0 : ((differentIdeal A B : Ideal B) : FractionalIdeal (nonZeroDivisors B) L) ≠ 0 := by
-    rw [Ne, FractionalIdeal.coeIdeal_eq_zero, hdiff]
-    exact pow_ne_zero _ (IsDiscreteValuationRing.not_a_field B)
-  set z : L := algebraMap B L x * ((algebraMap A L ϖ)⁻¹) ^ r with hz_def
-  have hz : z ∈ FractionalIdeal.dual A K (1 : FractionalIdeal (nonZeroDivisors B) L) := by
-    have hdual : FractionalIdeal.dual A K (1 : FractionalIdeal (nonZeroDivisors B) L) =
-        ((differentIdeal A B : Ideal B) : FractionalIdeal (nonZeroDivisors B) L)⁻¹ := by
-      rw [coeIdeal_differentIdeal A K L B, inv_inv]
-    rw [hdual, FractionalIdeal.mem_inv_iff h𝔡0]
-    intro w hw
-    obtain ⟨w', hw', rfl⟩ := (FractionalIdeal.mem_coeIdeal _).mp hw
-    rw [hdiff] at hw'
-    have hxw : x * w' ∈ IsLocalRing.maximalIdeal B ^ (e * r) :=
-      Ideal.pow_le_pow_right hrle (by rw [pow_add]; exact Ideal.mul_mem_mul hx hw')
-    rw [pow_mul, ← hϖB, Ideal.span_singleton_pow, Ideal.mem_span_singleton] at hxw
-    obtain ⟨b, hb⟩ := hxw
-    rw [FractionalIdeal.mem_one_iff]
-    refine ⟨b, ?_⟩
-    have hmap : algebraMap B L (x * w') = algebraMap A L ϖ ^ r * algebraMap B L b := by
-      rw [hb, map_mul, map_pow, ← IsScalarTower.algebraMap_apply A B L]
-    rw [map_mul] at hmap
-    rw [hz_def, mul_right_comm, hmap, inv_pow, mul_assoc, mul_comm (algebraMap B L b), ← mul_assoc,
-      mul_inv_cancel₀ (pow_ne_zero r hϖL), one_mul]
-  have h10 : (1 : FractionalIdeal (nonZeroDivisors B) L) ≠ 0 := one_ne_zero
-  obtain ⟨c, hc⟩ := (FractionalIdeal.mem_dual h10).mp hz 1
-    ((FractionalIdeal.mem_one_iff _).mpr ⟨1, map_one _⟩)
-  rw [Algebra.traceForm_apply, mul_one] at hc
-  refine ⟨c, ?_⟩
-  have hxz : algebraMap B L x = (algebraMap A K ϖ) ^ r • z := by
-    rw [hz_def, Algebra.smul_def, map_pow, ← IsScalarTower.algebraMap_apply A K L, inv_pow,
-      ← mul_assoc, mul_comm _ (algebraMap B L x), mul_assoc, mul_inv_cancel₀ (pow_ne_zero r hϖL), mul_one]
-  rw [RingHom.map_mul, RingHom.map_pow, hc, hxz, LinearMap.map_smul, smul_eq_mul]
-
 end trace
 
 section galsum
 
-theorem finsum_smul_eq_algebraMap_trace (K L : Type*) [Field K] [Field L] [Algebra K L] [FiniteDimensional K L] [IsGalois K L]
-    (G : Type*) [Group G] [Finite G] [MulSemiringAction G L] [IsGaloisGroup G K L] (y : L) :
-    ∑ᶠ σ : G, σ • y = algebraMap K L (Algebra.trace K L y) := by
-  classical
-  haveI := Fintype.ofFinite G
-  rw [finsum_eq_sum_of_fintype, trace_eq_sum_automorphisms,
-    ← Fintype.sum_equiv (IsGaloisGroup.mulEquivAlgEquiv G K L).toEquiv (fun σ : G => σ • y) (fun τ : (L ≃ₐ[K] L) => τ y)]
-  intro σ
-  simp [IsGaloisGroup.mulEquivAlgEquiv]
 end galsum
 
 end IsDiscreteValuationRing.TraceValSol

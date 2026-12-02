@@ -158,11 +158,6 @@ theorem tm_smul (b : B) (c : A) (v : ρ.V) : tm φ hφ ρ b (c • v) = φ c •
     TensorProduct.smul_tmul']
   rfl
 
-theorem smul_tm (b b' : B) (v : ρ.V) : b' • tm φ hφ ρ b v = tm φ hφ ρ (b' * b) v := by
-  letI : Algebra A B := φ.toAlgebra
-  show b' • (b ⊗ₜ[A] v) = (b' * b) ⊗ₜ[A] v
-  rw [TensorProduct.smul_tmul', smul_eq_mul]
-
 theorem rho_tm (σ : Γ) (b : B) (v : ρ.V) :
     (ρ.baseChangeAlong φ hφ).ρ σ (tm φ hφ ρ b v) = tm φ hφ ρ b (ρ.ρ σ v) := by
   letI : Algebra A B := φ.toAlgebra

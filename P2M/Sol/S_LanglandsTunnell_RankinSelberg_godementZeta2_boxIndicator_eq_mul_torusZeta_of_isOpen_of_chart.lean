@@ -270,8 +270,6 @@ scoped instance : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (HeightOneSpec
 scoped instance secondCountableTopology_GL : SecondCountableTopology G :=
   Units.isEmbedding_embedProduct.isInducing.secondCountableTopology
 
-theorem measurable_unitsVal : Measurable (Units.val : Fˣ → F) := comap_measurable Units.val
-
 scoped instance borelSpace_units : BorelSpace (HeightOneSpectrum.adicCompletion ℚ p)ˣ :=
   ⟨by
     rw [(Units.isEmbedding_val₀ (G₀ := HeightOneSpectrum.adicCompletion ℚ p)).isInducing.eq_induced, borel_comap,

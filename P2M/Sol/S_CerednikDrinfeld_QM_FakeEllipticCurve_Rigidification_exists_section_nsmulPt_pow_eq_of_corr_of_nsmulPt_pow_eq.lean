@@ -60,13 +60,6 @@ theorem img_mul (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
     img hg (L'.mul t' P Q) = L.mul _ (img hg P) (img hg Q) :=
   Subtype.ext (hg_mul t' P Q)
 
-theorem img_pushPt (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
-    (e : A ⟶ A) (he : e ≫ f = f) (e' : A' ⟶ A') (he' : e' ≫ f' = f') (hcomm : e' ≫ g = g ≫ e)
-    {T : Scheme.{0}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' f') :
-    img hg (pushPt e' he' P) = pushPt e he (img hg P) := by
-  apply Subtype.ext
-  simp only [img_coe, pushPt, mapPt_coe, Category.assoc, hcomm]
-
 theorem img_pow (hg : IsPullback g f' f (Spec.map (CommRingCat.ofHom φ)))
     (L : RelativeGroupLaw S f) (L' : RelativeGroupLaw S' f')
     (hg_mul : ∀ {T : Scheme.{0}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' f'),
@@ -119,38 +112,6 @@ theorem pushPt_act_natCast_eq_pow (E : FakeEllipticCurve Λ N S) (h1 : (1 : ℍ[
     letI := E.L.pointGroup t; pushPt (E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), hn⟩) (E.act_over _) P = P ^ n := by
   rw [CerednikDrinfeld.QM.FakeEllipticCurve.pushPt_act_natCast_eq_nsmulPt E h1 n hn t P]
   exact nsmulPt_eq_pow E.L t n P
-
-theorem ft_congr {A C : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)} (lev : C ⟶ A)
-    {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) (Q : SchemeHomOver t' f)
-    (h : P.1 = Q.1) : FactorsThrough lev P ↔ FactorsThrough lev Q := by
-  unfold FactorsThrough; rw [h]
-
-theorem ft_of_ft_pow {r : ℕ} [Fact r.Prime] (h1 : (1 : ℍ[ℚ, a, b]) ∈ Λ) (E : FakeEllipticCurve Λ N S)
-    (ℓ : ℕ) [Fact ℓ.Prime] (hℓr : ℓ ≠ r) (K : E.ExtraLevel ℓ) (j : ℕ)
-    {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (W : SchemeHomOver t E.f)
-    (htors : letI := E.L.pointGroup t; W ^ ℓ = 1)
-    (hW : letI := E.L.pointGroup t; FactorsThrough K.levK (W ^ (r ^ j))) :
-    FactorsThrough K.levK W := by
-  classical
-  letI := E.L.pointGroup t
-  have hℓp : ℓ.Prime := Fact.out
-  have hrp : r.Prime := Fact.out
-  have hcop : Nat.Coprime (r ^ j) ℓ := Nat.Coprime.pow_left _ ((Nat.coprime_primes hrp hℓp).2 (Ne.symm hℓr))
-  have key : ∃ s m : ℕ, s * r ^ j = m * ℓ + 1 := by
-    obtain ⟨s, -, hs⟩ := Nat.exists_mul_mod_eq_one_of_coprime hcop hℓp.one_lt
-    refine ⟨s, r ^ j * s / ℓ, ?_⟩
-    have := Nat.div_add_mod (r ^ j * s) ℓ
-    rw [hs, mul_comm] at this
-    rw [mul_comm s]; omega
-  obtain ⟨s, m, hsm⟩ := key
-  have hnat : ∀ n : ℕ, ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := fun n => by
-    have : ((n : ℚ) : ℍ[ℚ, a, b]) = (n : ℤ) • (1 : ℍ[ℚ, a, b]) := by rw [zsmul_eq_mul]; push_cast; rw [mul_one]
-    rw [this]; exact Λ.smul_mem _ h1
-  have hstab := K.levK_stable ⟨((s : ℚ) : ℍ[ℚ, a, b]), hnat s⟩ t _ hW
-  rw [pushPt_act_natCast_eq_pow E h1 s (hnat s) t] at hstab
-  have : (W ^ r ^ j) ^ s = W := by
-    rw [← pow_mul, mul_comm, hsm, pow_add, pow_one, pow_mul', htors, one_pow, one_mul]
-  rwa [this] at hstab
 
 end OneBase
 

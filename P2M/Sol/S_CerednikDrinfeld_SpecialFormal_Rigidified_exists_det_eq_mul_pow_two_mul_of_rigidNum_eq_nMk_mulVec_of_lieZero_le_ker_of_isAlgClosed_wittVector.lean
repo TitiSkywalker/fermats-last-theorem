@@ -75,13 +75,8 @@ theorem charP_B (hB : IsNilpotent (p : B)) : CharP B p :=
 
 def eBS (B : Type) [Field B] : B ≃+* S B := (IsLocalization.atOne B (S B)).toRingEquiv
 
-theorem eBS_apply (x : B) : eBS B x = Rigidified.awayHom (1 : B) x := rfl
-
 theorem natCast_eq_zero_S (hB : IsNilpotent (p : B)) : (p : S B) = 0 := by
   rw [← map_natCast (Rigidified.awayHom (1 : B)) p, natCast_eq_zero_B p hB, map_zero]
-
-theorem isNilpotent_S (hB : IsNilpotent (p : B)) : IsNilpotent (p : S B) :=
-  ⟨1, by rw [pow_one, natCast_eq_zero_S p hB]⟩
 
 theorem pIdeal_S_eq_bot (hB : IsNilpotent (p : B)) : pIdeal p (S B) = ⊥ := by
   rw [pIdeal, natCast_eq_zero_S p hB, Ideal.span_singleton_eq_bot]
@@ -89,32 +84,16 @@ theorem pIdeal_S_eq_bot (hB : IsNilpotent (p : B)) : pIdeal p (S B) = ⊥ := by
 def eSSb (hB : IsNilpotent (p : B)) : S B ≃+* Sb p B :=
   ((Ideal.quotEquivOfEq (pIdeal_S_eq_bot p hB)).trans (RingEquiv.quotientBot (S B))).symm
 
-theorem eSSb_apply (hB : IsNilpotent (p : B)) (x : S B) :
-    eSSb p hB x = Ideal.Quotient.mk (pIdeal p (S B)) x := rfl
-
 def eBSb (hB : IsNilpotent (p : B)) : B ≃+* Sb p B := (eBS B).trans (eSSb p hB)
-
-theorem isNilpotent_Sb : IsNilpotent (p : Sb p B) :=
-  ⟨1, by
-    rw [pow_one]
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))⟩
 
 @[reducible] def fieldS : Field (S B) := (MulEquiv.isField (Field.toIsField B) (eBS B).symm.toMulEquiv).toField
 
 @[reducible] def fieldSb (hB : IsNilpotent (p : B)) : Field (Sb p B) :=
   (MulEquiv.isField (Field.toIsField B) (eBSb p hB).symm.toMulEquiv).toField
 
-theorem charP_S (hB : IsNilpotent (p : B)) : CharP (S B) p :=
-  haveI := charP_B p hB
-  charP_of_injective_ringHom (f := (eBS B).toRingHom) (fun a b h => (eBS B).injective h) p
-
 theorem charP_Sb (hB : IsNilpotent (p : B)) : CharP (Sb p B) p :=
   haveI := charP_B p hB
   charP_of_injective_ringHom (f := (eBSb p hB).toRingHom) (fun a b h => (eBSb p hB).injective h) p
-
-theorem isAlgClosed_S [IsAlgClosed B] : @IsAlgClosed (S B) fieldS :=
-  letI := fieldS (B := B)
-  isAlgClosed_of_ringEquiv (eBS B)
 
 theorem isAlgClosed_Sb [IsAlgClosed B] (hB : IsNilpotent (p : B)) : @IsAlgClosed (Sb p B) (fieldSb p hB) :=
   letI := fieldSb p hB
@@ -124,12 +103,6 @@ theorem perfectRing_Sb [IsAlgClosed B] (hB : IsNilpotent (p : B)) : PerfectRing 
   letI := fieldSb p hB
   haveI := isAlgClosed_Sb p hB
   haveI := charP_Sb p hB
-  infer_instance
-
-theorem perfectRing_S [IsAlgClosed B] (hB : IsNilpotent (p : B)) : PerfectRing (S B) p := by
-  letI := fieldS (B := B)
-  haveI := isAlgClosed_S (B := B)
-  haveI := charP_S p hB
   infer_instance
 
 end A1
@@ -196,9 +169,6 @@ variable {p : ℕ} [Fact p.Prime] {O : Type} [CommRing O] [IsNoetherianRing O] (
   {Φ : FormalODModule p (O ⧸ pIdeal p O)} {B : Type} [Field B] (ψ : O →+* B)
   (t : Rigidified p Φ B)
 
-theorem hasHeight_XS {S' : Type} [CommRing S'] (g : B →+* S') (ht : t.IsAdmissible ι ψ) :
-    (t.XS g).HasHeight 4 := hasHeight_map g t.X ht.2.1
-
 theorem hasHeight_XbarS {S' : Type} [CommRing S'] (g : B →+* S') (ht : t.IsAdmissible ι ψ) :
     (t.XbarS g).HasHeight 4 :=
   hasHeight_map _ _ (hasHeight_map _ _ ht.2.1)
@@ -226,114 +196,9 @@ open CerednikDrinfeld.GradedCartierModuleData
 
 variable {p : ℕ} [Fact p.Prime]
 
-theorem isBaseChangeAlong'_of_eq {B S : Type} [CommRing B] [CommRing S] (j : Zp2 p →+* B)
-    (g : B →+* S) (X : FormalODModule p B)
-    (γ : Fin 2 → CartierModule p X.F) (hγ : X.IsHomogeneousVBasis j γ)
-    (hc : IsCompl (X.gradedPiece j 0) (X.gradedPiece j 1))
-    (X' : FormalODModule p S) (hX : X.map g = X') (j' : Zp2 p →+* S) (hj : g.comp j = j')
-    (hc' : IsCompl (X'.gradedPiece j' 0) (X'.gradedPiece j' 1))
-    (hF : X.F.map g = X'.F) :
-    IsBaseChangeAlong' g (X.toGradedCartierModuleData j hc) (X'.toGradedCartierModuleData j' hc')
-      (CartierModule.baseChangeEq g hF) := by
-  subst hX; subst hj
-  exact CerednikDrinfeld.FormalODModule.isBaseChangeAlong_toGradedCartierModuleData_baseChange p j g X γ hγ hc hc'
-
-theorem natL_of_eq {B B' : Type} [CommRing B] [CommRing B'] (j : Zp2 p →+* B) (φ : B →+* B')
-    (hB : IsNilpotent (p : B)) (hB' : IsNilpotent (p : B'))
-    (D : GradedCartierModuleData p B j) (hD : D.IsSpecialCartierModule)
-    (j' : Zp2 p →+* B') (hj : φ.comp j = j')
-    (D' : GradedCartierModuleData p B' j') (hD' : D'.IsSpecialCartierModule)
-    (f : D.M →+ D'.M) (hf : IsBaseChangeAlong' φ D D' f)
-    (L : D.M →+ D.NMod) (hL : D.IsCanonicalLMap L)
-    (L' : D'.M →+ D'.NMod) (hL' : D'.IsCanonicalLMap L') :
-    ∀ x : D.M, L' (f x) = D.nMap D' f hf.2.2.1 hf.2.2.2.1 (L x) := by
-  subst hj
-  exact CerednikDrinfeld.GradedCartierModuleData.IsCanonicalLMap.comp_eq_nMap_comp_of_isNilpotent p j φ hB hB' D hD D' hD' f hf L hL L' hL'
-
-theorem isHausdorff_of_isNilpotent {S' : Type} [CommRing S'] (hS : IsNilpotent ((p : ℕ) : S')) :
-    IsHausdorff (Ideal.span {((p : ℕ) : S')}) S' := by
-  obtain ⟨N, hN⟩ := hS
-  refine ⟨fun x hx => ?_⟩
-  have := hx N
-  rwa [Ideal.span_singleton_pow, hN, Ideal.span_singleton_eq_bot.mpr rfl, Submodule.bot_smul, SModEq.bot] at this
-
 variable {O : Type} [CommRing O] (ι : Zp2 p →+* O)
   {Φ : FormalODModule p (O ⧸ pIdeal p O)} {B : Type} [CommRing B] (ψ : O →+* B)
   (t : Rigidified p Φ B)
-
-theorem prepBar {S' : Type} [CommRing S'] [Algebra ℤ_[p] S'] (g : B →+* S')
-    (hc : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).M →+
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).IsCanonicalLMap L) :
-    ∃ (hbca : IsBaseChangeAlong' (Ideal.Quotient.mk (pIdeal p S'))
-        ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc)
-        ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb) (t.redC g)),
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).IsSpecialCartierModule ∧
-      ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).IsSpecialCartierModule ∧
-      ∃ Lb, ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).IsCanonicalLMap Lb := by
-  obtain ⟨Sl, _, jl, φl, _, _, Dl, _, fl, hfl, Ll, _, _⟩ := hL.exists_lift
-  obtain ⟨γl, _, hγf⟩ := hfl.2.2.2.2.2
-  have hγ : (t.XS g).IsHomogeneousVBasis (Rigidified.jS ι ψ g) (fun i => fl (γl i)) :=
-    CerednikDrinfeld.FormalODModule.isHomogeneousVBasis_of_isHomogeneousVBasis_toGradedCartierModuleData
-      p _ _ hc _ hγf
-  have hbca : IsBaseChangeAlong' (Ideal.Quotient.mk (pIdeal p S'))
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc)
-      ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb) (t.redC g) :=
-    isBaseChangeAlong'_of_eq _ _ _ _ hγ hc _ (XS_map_mk t g) _ (mk_comp_jS ι ψ g) hcb (t.XS_F_map_mk g)
-  have hγb : (t.XbarS g).IsHomogeneousVBasis (Rigidified.jSbar ι ψ g) (fun i => t.redC g (fl (γl i))) := by
-    refine ⟨fun i => ?_, isUnit_det_tangent_baseChangeEq _ (t.XS_F_map_mk g) _ hγ.2⟩
-    exact (FormalODModule.mem_toGradedCartierModuleData_piece_iff _ _ hcb i _).mp
-      (hbca.2.2.2.2.1 i _ ((FormalODModule.mem_toGradedCartierModuleData_piece_iff _ _ hc i _).mpr (hγ.1 i)))
-  have hpq : IsNilpotent ((p : ℕ) : S' ⧸ pIdeal p S') :=
-    ⟨1, by
-      rw [pow_one]
-      exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))⟩
-  exact ⟨hbca,
-    (CerednikDrinfeld.FormalODModule.isSpecialCartierModule_toGradedCartierModuleData p _ _ _ hγ hc).2,
-    (CerednikDrinfeld.FormalODModule.isSpecialCartierModule_toGradedCartierModuleData p _ _ _ hγb hcb).2,
-    CerednikDrinfeld.FormalODModule.exists_isCanonicalLMap_toGradedCartierModuleData p
-      (Rigidified.jSbar ι ψ g) (isHausdorff_of_isNilpotent hpq) _ _ hγb hcb⟩
-
-theorem exists_isCanonicalLMap_XbarS {S' : Type} [CommRing S'] [Algebra ℤ_[p] S'] (g : B →+* S')
-    (hc : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).M →+
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).IsCanonicalLMap L) :
-    ∃ Lb, ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).IsCanonicalLMap Lb :=
-  (prepBar ι ψ t g hc hcb L hL).2.2.2
-
-theorem etaRed_bijOn {S' : Type} [CommRing S'] [Algebra ℤ_[p] S'] (g : B →+* S') (hS : IsNilpotent (p : S'))
-    (hc : t.IsGradedS ι ψ g) (hcb : t.IsGradedSbar ι ψ g)
-    (L : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).M →+
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).NMod)
-    (hL : ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).IsCanonicalLMap L)
-    (Lb : ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).M →+
-      ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).NMod)
-    (hLb : ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).IsCanonicalLMap Lb) :
-    Set.BijOn (t.etaRed ι ψ g hc hcb)
-      (((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).eta L
-          hL.isCartierLMap.map_verschiebung : Set _)
-      (((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb).eta Lb
-          hLb.isCartierLMap.map_verschiebung : Set _) := by
-  obtain ⟨hbca, hD, hDb, -⟩ := prepBar ι ψ t g hc hcb L hL
-  obtain ⟨Sl, _, jl, φl, _, _, Dl, _, fl, hfl, Ll, _, _⟩ := hL.exists_lift
-  obtain ⟨γl, _, hγf⟩ := hfl.2.2.2.2.2
-  have hγ : (t.XS g).IsHomogeneousVBasis (Rigidified.jS ι ψ g) (fun i => fl (γl i)) :=
-    CerednikDrinfeld.FormalODModule.isHomogeneousVBasis_of_isHomogeneousVBasis_toGradedCartierModuleData
-      p _ _ hc _ hγf
-  have hpq : IsNilpotent ((p : ℕ) : S' ⧸ pIdeal p S') :=
-    ⟨1, by
-      rw [pow_one]
-      exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (Set.mem_singleton _))⟩
-  have hLL : ∀ x, Lb (t.redC g x) =
-      ((t.XS g).toGradedCartierModuleData (Rigidified.jS ι ψ g) hc).nMap
-        ((t.XbarS g).toGradedCartierModuleData (Rigidified.jSbar ι ψ g) hcb) (t.redC g)
-        hbca.2.2.1 hbca.2.2.2.1 (L x) :=
-    natL_of_eq _ _ hS hpq _ hD _ (mk_comp_jS ι ψ g) _ hDb (t.redC g) hbca L hL Lb hLb
-  exact CerednikDrinfeld.FormalODModule.nMap_bijOn_eta_of_eq_baseChangeEq_mk p hS (Rigidified.jS ι ψ g) (t.XS g)
-    _ hγ hc (t.XbarS g) (XS_map_mk t g) (Rigidified.jSbar ι ψ g) (mk_comp_jS ι ψ g) hcb (t.XS_F_map_mk g)
-    (t.redC g) rfl (t.redC_verschiebungInt g) (t.redC_endAct_varpiEnd g) L hL Lb hLb hLL
 
 end A3
 

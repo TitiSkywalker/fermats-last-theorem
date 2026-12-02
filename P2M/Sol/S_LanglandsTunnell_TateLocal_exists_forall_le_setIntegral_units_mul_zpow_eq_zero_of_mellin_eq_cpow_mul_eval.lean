@@ -82,12 +82,6 @@ theorem cpow_shell (q : ℝ) (hq : 0 < q) (j : ℤ) (s : ℂ) :
   push_cast
   ring
 
-theorem cpow_shell' (q : ℝ) (hq : 0 < q) (j : ℤ) (s : ℂ) :
-    (((q ^ (-j) : ℝ)) : ℂ) ^ (1 / 2 - s) = (((q : ℂ) ^ ((2 : ℂ)⁻¹))⁻¹) ^ j * (((q : ℂ) ^ (-s))⁻¹) ^ j := by
-  have hqj : 0 < q ^ (-j) := zpow_pos hq _
-  have hqj0 : (((q ^ (-j) : ℝ)) : ℂ) ≠ 0 := by exact_mod_cast hqj.ne'
-  rw [show (1 / 2 - s : ℂ) = -(s - 1 / 2) by ring, Complex.cpow_neg, cpow_shell q hq j s, mul_inv, inv_zpow, inv_zpow]
-
 theorem exists_eq_cpow_neg (q : ℝ) (hq : 1 < q) (σ₀ : ℝ) (z : ℂ) (hz : z ≠ 0) (hzR : ‖z‖ < q ^ (-σ₀)) :
     ∃ s : ℂ, σ₀ < s.re ∧ (q : ℂ) ^ (-s) = z := by
   have hq0 : 0 < q := one_pos.trans hq
@@ -104,12 +98,6 @@ theorem exists_eq_cpow_neg (q : ℝ) (hq : 1 < q) (σ₀ : ℝ) (z : ℂ) (hz : 
     have hne : ((Real.log q : ℝ) : ℂ) ≠ 0 := by exact_mod_cast hlogq.ne'
     rw [show ((Real.log q : ℝ) : ℂ) * -(-Complex.log z / (Real.log q : ℂ)) = Complex.log z by field_simp]
     exact Complex.exp_log hz
-
-theorem exists_eq_cpow (q : ℝ) (hq : 1 < q) (σ₀ : ℝ) (z : ℂ) (hz : z ≠ 0) (hzR : ‖z‖ < q ^ σ₀) :
-    ∃ s : ℂ, s.re < σ₀ ∧ ((q : ℂ) ^ (-s))⁻¹ = z := by
-  obtain ⟨s, hs, hsz⟩ := exists_eq_cpow_neg q hq (-σ₀) z hz (by rwa [neg_neg])
-  refine ⟨-s, by simp; linarith, ?_⟩
-  rw [neg_neg, ← Complex.cpow_neg]; exact hsz
 
 theorem coeff_eq_zero_of_hasSum_zero (d : ℕ → ℂ) (R : ℝ) (hR : 0 < R)
     (h : ∀ z : ℂ, z ≠ 0 → ‖z‖ < R → HasSum (fun n => d n * z ^ n) 0) : ∀ n, d n = 0 := by
@@ -377,114 +365,6 @@ theorem wbJF_R
     rw [hT, Finset.mem_image] at hnT
     obtain ⟨j, hj, hjn⟩ := hnT
     rw [Finset.mem_range] at hj
-    have := le_trans (le_max_right _ _) hn
-    omega
-  exact hvan n h1 h2
-
-open WBJF in
-theorem wbJF_L
-    (p : HeightOneSpectrum (𝓞 ℚ))
-    {ϖ : p.adicCompletionIntegers ℚ}
-    (hπ : algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ ≠ 0)
-    (hϖ : Valued.v (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) = WithZero.exp (-1 : ℤ))
-    (f : (p.adicCompletion ℚ)ˣ → ℂ)
-    (hfsupp : ∃ C : ℝ, ∀ y : (p.adicCompletion ℚ)ˣ, C < ‖(y : (p.adicCompletion ℚ))‖ → f y = 0)
-    (P : Polynomial ℂ) (m : ℤ) (σ₀ : ℝ)
-    (hmellin : letI := localBorel ℚ p
-      ∀ s : ℂ, s.re < σ₀ →
-        Integrable (fun y : (p.adicCompletion ℚ)ˣ => f y * ((modulus (y : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (1 / 2 - s))
-          (Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) ∧
-        ∫ y : (p.adicCompletion ℚ)ˣ, f y * ((modulus (y : (p.adicCompletion ℚ)) : ℝ) : ℂ) ^ (1 / 2 - s)
-            ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) =
-          (Ideal.absNorm p.asIdeal : ℂ) ^ ((m : ℂ) * s) * P.eval ((Ideal.absNorm p.asIdeal : ℂ) ^ (-s))) :
-    letI := localBorel ℚ p
-    ∃ n0 : ℤ, ∀ n : ℤ, n0 ≤ n →
-      ∫ u in {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : (p.adicCompletion ℚ)) = 1},
-          f ((Units.mk0 (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) hπ) ^ n * u)
-          ∂(Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))) = 0 := by
-  classical
-  letI iF : MeasurableSpace (p.adicCompletion ℚ) := localBorel ℚ p
-  haveI : BorelSpace (p.adicCompletion ℚ) := borelSpace_localBorel ℚ p
-  haveI := borelSpace_units p
-  obtain ⟨hSmeas, huniq, hmass, hmod, hsum⟩ :=
-    LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
-  set τ : Measure (p.adicCompletion ℚ)ˣ := Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p)) with hτ
-  set ϖu : (p.adicCompletion ℚ)ˣ := Units.mk0 (algebraMap (p.adicCompletionIntegers ℚ) (p.adicCompletion ℚ) ϖ) hπ with hϖu
-  have hvϖ : Valued.v (ϖu : p.adicCompletion ℚ) = WithZero.exp (-1 : ℤ) := hϖ
-  set q : ℝ := ((Ideal.absNorm p.asIdeal : ℕ) : ℝ) with hq
-  have hq1 : 1 < q := by
-    have := NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal p
-    rw [hq]
-    have h' : (1 : ℝ) < ((Ideal.absNorm p.asIdeal : ℝ≥0) : ℝ) := by exact_mod_cast this
-    simpa using h'
-  have hq0 : 0 < q := one_pos.trans hq1
-  have hqC : ((Ideal.absNorm p.asIdeal : ℂ)) = (q : ℂ) := by rw [hq]; push_cast; rfl
-  set J : ℤ → ℂ := fun n => ∫ u in {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : (p.adicCompletion ℚ)) = 1},
-      f (ϖu ^ n * u) ∂τ with hJ
-  obtain ⟨C, hC⟩ := hfsupp
-  obtain ⟨M, hM⟩ := pow_unbounded_of_one_lt C hq1
-  have hS0 : {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = WithZero.exp (-((0 : ℤ)))} =
-      {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} := by
-    ext u; simp
-  have hmeas1 : MeasurableSet {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} := by
-    rw [← hS0]; exact hSmeas 0
-  have hshell_mem : ∀ (n : ℤ) (u : (p.adicCompletion ℚ)ˣ), u ∈ {u : (p.adicCompletion ℚ)ˣ | Valued.v (u : p.adicCompletion ℚ) = 1} →
-      ϖu ^ n * u ∈ {y : (p.adicCompletion ℚ)ˣ | Valued.v (y : p.adicCompletion ℚ) = WithZero.exp (-(n))} := by
-    intro n u hu
-    rw [Set.mem_setOf_eq] at hu
-    rw [Set.mem_setOf_eq, Units.val_mul, map_mul, Units.val_zpow_eq_zpow_val, map_zpow₀, hvϖ, ← WithZero.exp_zsmul,
-      smul_eq_mul, mul_neg, mul_one, hu, mul_one]
-  have hJ0 : ∀ n : ℤ, n < -(M : ℤ) → J n = 0 := by
-    intro n hn
-    simp only [hJ]
-    refine (setIntegral_congr_fun hmeas1 fun u hu => ?_).trans (integral_zero _ _)
-    show f (ϖu ^ n * u) = 0
-    apply hC
-    have hnorm : ‖((ϖu ^ n * u : (p.adicCompletion ℚ)ˣ) : p.adicCompletion ℚ)‖ = q ^ (-n) := by
-      have := hmod n _ (hshell_mem n u hu)
-      rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm, coe_nnnorm] at this
-      exact this
-    rw [hnorm]
-    calc C < q ^ M := hM
-      _ = q ^ ((M : ℕ) : ℤ) := (zpow_natCast _ _).symm
-      _ ≤ q ^ (-n) := zpow_le_zpow_right₀ hq1.le (by omega)
-
-  set γ : ℂ := ((q : ℂ) ^ ((2 : ℂ)⁻¹))⁻¹ with hγ
-  have hγ0 : γ ≠ 0 := inv_ne_zero (cpow_ne_zero' q hq0 _)
-  set T : Finset ℤ := (Finset.range (P.natDegree + 1)).image (fun j : ℕ => m - (j : ℤ)) with hT
-  set Pc : ℤ → ℂ := fun n => P.coeff (m - n).toNat with hPc
-  have hRHS : ∀ X : ℂ, X ≠ 0 → X⁻¹ ^ m * P.eval X = ∑ n ∈ T, Pc n * X⁻¹ ^ n := by
-    intro X hX
-    rw [Polynomial.eval_eq_sum_range, Finset.mul_sum, hT, Finset.sum_image (fun a _ b _ hab => by
-      have : (a : ℤ) = b := by linarith
-      exact_mod_cast this)]
-    refine Finset.sum_congr rfl fun j _ => ?_
-    simp only [hPc]
-    rw [show ((m - (m - (j : ℤ)))).toNat = j by simp, zpow_sub₀ (inv_ne_zero hX), zpow_natCast, inv_pow, div_eq_mul_inv,
-      inv_inv]
-    ring
-  have hdisc : ∀ z : ℂ, z ≠ 0 → ‖z‖ < q ^ σ₀ → HasSum (fun n : ℤ => J n * γ ^ n * z ^ n) (∑ n ∈ T, Pc n * z ^ n) := by
-    intro z hz hzR
-    obtain ⟨s, hs, hsz⟩ := exists_eq_cpow q hq1 σ₀ z hz hzR
-    obtain ⟨hint, hval⟩ := hmellin s hs
-    have hHS := hsum _ hint
-    rw [hval, hqC] at hHS
-    rw [← hsz, ← hRHS _ (cpow_ne_zero' q hq0 _)]
-    have hm : (q : ℂ) ^ ((m : ℂ) * s) = ((q : ℂ) ^ (-s))⁻¹ ^ m := by
-      rw [← Complex.cpow_neg, neg_neg, ← Complex.cpow_int_mul]
-    rw [← hm]
-    convert hHS using 1
-    funext n
-    rw [WBJF.setIntegral_shell p hπ hϖ f (fun r => ((r : ℝ) : ℂ) ^ (1 / 2 - s)) n]
-    show J n * γ ^ n * (((q : ℂ) ^ (-s))⁻¹) ^ n = J n * ((((q ^ (-n) : ℝ)) : ℂ) ^ (1 / 2 - s))
-    rw [cpow_shell' q hq0 n s]; ring
-  have hvan := laurent_coeff_vanish J (-(M : ℤ)) hJ0 γ hγ0 (q ^ σ₀) (Real.rpow_pos_of_pos hq0 _) T Pc hdisc
-  refine ⟨max (-(M : ℤ)) (m + 1), fun n hn => ?_⟩
-  have h1 : -(M : ℤ) ≤ n := le_trans (le_max_left _ _) hn
-  have h2 : n ∉ T := by
-    intro hnT
-    rw [hT, Finset.mem_image] at hnT
-    obtain ⟨j, hj, hjn⟩ := hnT
     have := le_trans (le_max_right _ _) hn
     omega
   exact hvan n h1 h2

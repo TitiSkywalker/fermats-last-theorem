@@ -84,41 +84,12 @@ noncomputable def fibreRestrict₂ {ι ι₀ : C ⟶ Spec (CommRingCat.of R)} (h
     (fibreRestrict₂ hι Ψ).1 ≫ pullback.snd g₀ ι₀ = pullback.snd g ι := by
   simp only [fibreRestrict₂, pullback.lift_snd]
 
-theorem fibreRestrict₂_rfl (ι : C ⟶ Spec (CommRingCat.of R)) (Ψ : SchemeHomOver g g₀) :
-    fibreRestrict₂ (rfl : ι = ι) Ψ = fibreRestrictAlong ι g₀ g Ψ := rfl
-
 end fibre2
 
 section fibre2pts
 
 variable {R R' : Type} [CommRing R] [CommRing R']
   {G G₀ : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)} {g₀ : G₀ ⟶ Spec (CommRingCat.of R)}
-
-theorem toBase_comp_fibreRestrict₂ {ι ι₀ : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (hι : ι = ι₀)
-    (Ψ : SchemeHomOver g g₀) {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
-    (x : SchemeHomOver s (RelativeGroupLaw.baseChangeStr ι g)) :
-    RelativeGroupLaw.baseChangePointToBase ι₀ (NeronModelInfra.schemeHomOverComp x (fibreRestrict₂ hι Ψ)) =
-      castOver (by rw [hι]) (NeronModelInfra.schemeHomOverComp (RelativeGroupLaw.baseChangePointToBase ι x) Ψ) := by
-  subst hι
-  rw [fibreRestrict₂_rfl, RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong]
-  rfl
-
-theorem fibreRestrict₂_mul {ι ι₀ : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)} (hι : ι = ι₀)
-    (L : RelativeGroupLaw R g) (L₀ : RelativeGroupLaw R g₀) (Ψ : SchemeHomOver g g₀)
-    {T : Scheme.{0}} (s : T ⟶ Spec (CommRingCat.of R'))
-    (hΨ : ∀ x y : SchemeHomOver (s ≫ ι) g, NeronModelInfra.schemeHomOverComp (L.mul _ x y) Ψ =
-      L₀.mul _ (NeronModelInfra.schemeHomOverComp x Ψ) (NeronModelInfra.schemeHomOverComp y Ψ))
-    (x y : SchemeHomOver s (RelativeGroupLaw.baseChangeStr ι g)) :
-    NeronModelInfra.schemeHomOverComp ((L.baseChange ι).mul s x y) (fibreRestrict₂ hι Ψ) =
-      (L₀.baseChange ι₀).mul s (NeronModelInfra.schemeHomOverComp x (fibreRestrict₂ hι Ψ))
-        (NeronModelInfra.schemeHomOverComp y (fibreRestrict₂ hι Ψ)) := by
-  subst hι
-  rw [fibreRestrict₂_rfl]
-  apply (RelativeGroupLaw.baseChangePointEquiv ι s).injective
-  change RelativeGroupLaw.baseChangePointToBase ι _ = RelativeGroupLaw.baseChangePointToBase ι _
-  rw [RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong, RelativeGroupLaw.baseChangePointToBase_mul,
-    hΨ, RelativeGroupLaw.baseChangePointToBase_mul, RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong,
-    RelativeGroupLaw.baseChangePointToBase_comp_fibreRestrictAlong]
 
 end fibre2pts
 
@@ -310,10 +281,6 @@ theorem isoOfIso_inv_over (e : C ≅ C') (he : e.hom ≫ c' = c) (hε : ε.1 ≫
     (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) (h' : RepresentsRelSubPic c' ε' (algEquivZeroCut c' ε') D') :
     (isoOfIso e he hε h h').inv ≫ D.toBase = D'.toBase :=
   (RepresentsRelSubPic.pullbackHom e.hom he hε h' h).2
-
-theorem isoOfIso_hom_eq (e : C ≅ C') (he : e.hom ≫ c' = c) (hε : ε.1 ≫ e.hom = ε'.1)
-    (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) (h' : RepresentsRelSubPic c' ε' (algEquivZeroCut c' ε') D') :
-    (isoOfIso e he hε h h').hom = (RepresentsRelSubPic.pullbackHom e.inv (inv_over e he) (inv_section e hε) h h').1 := rfl
 
 section PullbackHomMul
 

@@ -84,16 +84,6 @@ theorem exists_pow_eq_units {k : Type*} [Field k] [IsAlgClosed k] (u : kˣ) {d :
   refine ⟨Units.mk0 x hx0, Units.ext ?_⟩
   rw [Units.val_pow_eq_pow_val, Units.val_mk0, hx]
 
-theorem exists_pow_eq_pi_units {k : Type*} [Field k] [IsAlgClosed k] {r : ℕ} (u : Fin r → kˣ) {d : ℕ} (hd : 0 < d) :
-    ∃ v : Fin r → kˣ, v ^ d = u ∧ ∀ m : ℕ, u ^ m = 1 → v ^ (m * d) = 1 := by
-  choose v hv using fun i => exists_pow_eq_units (u i) hd
-  refine ⟨v, funext fun i => by rw [Pi.pow_apply, hv], fun m hm => ?_⟩
-  funext i
-  have hi : u i ^ m = 1 := by
-    have := congrFun hm i
-    rwa [Pi.pow_apply] at this
-  rw [Pi.pow_apply, Pi.one_apply, mul_comm, pow_mul, hv, hi]
-
 theorem pow_natural {R : Type u} [CommRing R] {Y : Scheme.{u}} {f : Y ⟶ Spec (CommRingCat.of R)}
     (G : RelativeGroupLaw R f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (t' : T' ⟶ Spec (CommRingCat.of R))
     (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) (n : ℕ) :
@@ -280,17 +270,6 @@ def castBase {R : Type u} [CommRing R] {Y T : Scheme.{u}} {f : Y ⟶ Spec (CommR
 theorem castBase_mul {R : Type u} [CommRing R] {Y T : Scheme.{u}} {f : Y ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f)
     {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (x y : SchemeHomOver t f) :
     castBase h (G.mul t x y) = G.mul t' (castBase h x) (castBase h y) := by
-  subst h; rfl
-
-theorem castBase_one {R : Type u} [CommRing R] {Y T : Scheme.{u}} {f : Y ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f)
-    {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') : castBase h (G.one t) = G.one t' := by
-  subst h; rfl
-
-theorem castBase_pow {R : Type u} [CommRing R] {Y T : Scheme.{u}} {f : Y ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f)
-    {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (x : SchemeHomOver t f) (n : ℕ) :
-    letI := G.pointGroup t
-    letI := G.pointGroup t'
-    castBase h (x ^ n) = (castBase h x) ^ n := by
   subst h; rfl
 
 section AdditiveMap

@@ -46,11 +46,6 @@ theorem eval_apply (Q : MvPolynomial σ K) : F.eval Q = (MvPolynomial.aeval F.ge
 @[simp] theorem eval_C (c : K) : F.eval (MvPolynomial.C c) = algebraMap K (Module.End K V) c :=
   F.eval.commutes c
 
-theorem commute_eval_T (Q : MvPolynomial σ K) (a : σ) : Commute (F.eval Q) (F.T a) := by
-  have h := mul_comm (MvPolynomial.aeval F.gen Q : F.adjoin) (F.gen a)
-  show F.eval Q * F.T a = F.T a * F.eval Q
-  rw [F.eval_apply, ← F.coe_gen a, ← Subalgebra.coe_mul, ← Subalgebra.coe_mul, h]
-
 theorem eval_mem_adjoin (Q : MvPolynomial σ K) : F.eval Q ∈ F.adjoin :=
   (MvPolynomial.aeval F.gen Q).2
 

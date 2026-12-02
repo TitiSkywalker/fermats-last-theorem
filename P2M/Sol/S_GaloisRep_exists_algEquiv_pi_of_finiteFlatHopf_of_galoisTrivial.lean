@@ -37,9 +37,6 @@ p2m_export "GaloisRep.EtaleWrapperAux" "convOne_apply"
 def postComp (ψ : A →ₐ[R] B) (f : WithConv (H →ₐ[R] A)) : WithConv (H →ₐ[R] B) :=
   WithConv.toConv (ψ.comp (WithConv.ofConv f))
 
-theorem postComp_apply (ψ : A →ₐ[R] B) (f : WithConv (H →ₐ[R] A)) (a : H) :
-    (WithConv.ofConv (postComp ψ f)) a = ψ ((WithConv.ofConv f) a) := rfl
-
 theorem postComp_mul (ψ : A →ₐ[R] B) (f g : WithConv (H →ₐ[R] A)) :
     postComp ψ (f * g) = postComp ψ f * postComp ψ g := by
   classical

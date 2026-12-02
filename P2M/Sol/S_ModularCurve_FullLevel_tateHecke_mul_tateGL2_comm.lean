@@ -250,9 +250,6 @@ def diagSL (u : (ZMod q)ˣ) : SL(2, ZMod q) :=
   ⟨!![(u : ZMod q), 0; 0, ((u⁻¹ : (ZMod q)ˣ) : ZMod q)], by
     rw [Matrix.det_fin_two_of, mul_zero, sub_zero, units_mul_inv_val]⟩
 
-theorem diagSL_apply (u : (ZMod q)ˣ) (i j : Fin 2) :
-    (diagSL u) i j = !![(u : ZMod q), 0; 0, ((u⁻¹ : (ZMod q)ˣ) : ZMod q)] i j := rfl
-
 theorem coe_diagSL (u : (ZMod q)ˣ) :
     ((diagSL u : SL(2, ZMod q)) : Matrix (Fin 2) (Fin 2) (ZMod q)) =
       !![(u : ZMod q), 0; 0, ((u⁻¹ : (ZMod q)ˣ) : ZMod q)] := rfl
@@ -327,21 +324,10 @@ theorem levelAutBar_congr (ζ : Idx q) {α α' : SL(2, ℤ)} (hα : α ∈ Gamma
     rw [diagOneElem_one, one_mul, mul_one, redQ_eq, redQ_eq, h])
   rwa [inv_one, Idx.pow_one] at key
 
-theorem levelAutBar_one (ζ : Idx q) : levelAutBar q M' ζ 1 = AlgEquiv.refl := by
-  have h := levelAutBar_mul' hqM' ζ (one_mem (Gamma0 M')) (one_mem (Gamma0 M'))
-  rw [mul_one, ← AlgEquiv.aut_mul] at h
-  have h' : levelAutBar q M' ζ 1 * levelAutBar q M' ζ 1 = levelAutBar q M' ζ 1 * 1 := by
-    rw [mul_one]; exact h.symm
-  rw [← AlgEquiv.aut_one]
-  exact mul_left_cancel h'
-
 theorem levelOp_mul (ζ : Idx q) {α β : SL(2, ℤ)} (hα : α ∈ Gamma0 M') (hβ : β ∈ Gamma0 M')
     (x : jacComp q M') : levelOp q M' ζ (α * β) x = levelOp q M' ζ β (levelOp q M' ζ α x) := by
   rw [levelOp_apply, levelOp_apply, levelOp_apply, levelAutBar_mul' hqM' ζ hα hβ, ← AlgEquiv.aut_mul,
     map_mul, mul_smul]
-
-theorem levelOp_one (ζ : Idx q) (x : jacComp q M') : levelOp q M' ζ 1 x = x := by
-  rw [levelOp_apply, levelAutBar_one hqM' ζ, ← AlgEquiv.aut_one, map_one, one_smul]
 
 theorem levelOp_congr (ζ : Idx q) {γ γ' : SL(2, ℤ)} (hγ : γ ∈ Gamma0 M') (hγ' : γ' ∈ Gamma0 M')
     (h : SLq q γ = SLq q γ') (x : jacComp q M') : levelOp q M' ζ γ x = levelOp q M' ζ γ' x := by
@@ -351,10 +337,6 @@ theorem levelOp_reciprocity (ζ : Idx q) (d : (ZMod q)ˣ) {α α' : SL(2, ℤ)} 
     (hα' : α' ∈ Gamma0 M') (hGL : diagOneElem q d * redQ q α = redQ q α' * diagOneElem q d)
     (x : jacComp q M') : levelOp q M' (ζ.pow d⁻¹) α x = levelOp q M' ζ α' x := by
   rw [levelOp_apply, levelOp_apply, levelAutBar_reciprocity hqM' ζ d hα hα' hGL]
-
-theorem levelOp_levelOp_inv (ζ : Idx q) {δ : SL(2, ℤ)} (hδ : δ ∈ Gamma0 M') (x : jacComp q M') :
-    levelOp q M' ζ δ (levelOp q M' ζ δ⁻¹ x) = x := by
-  rw [← levelOp_mul hqM' ζ (inv_mem hδ) hδ, inv_mul_cancel, levelOp_one hqM']
 
 end Laws
 

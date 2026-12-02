@@ -100,9 +100,6 @@ theorem isSeparable_of_mem (q : ℕ) [Fact q.Prime] (hpm : ∀ u : (ZMod q)ˣ, u
   intro x hx
   exact isSeparable_algebraMap (⟨x, xHFunctionFieldC_levelH_le q hpm M' hqM' κ hx⟩ : ↥(modularFunctionFieldC κ M'))
 
-theorem units_zmod_two (u : (ZMod 2)ˣ) : u = 1 ∨ u = -1 := by
-  revert u; decide
-
 theorem units_zmod_three (u : (ZMod 3)ˣ) : u = 1 ∨ u = -1 := by
   revert u; decide
 

@@ -67,34 +67,6 @@ theorem chartFin_fst : chartFin N ℓ O ≫ pullback.fst _ _ =
   erw [pullback.lift_fst_assoc]
   rw [Category.comp_id, pullbackSpecIso_inv_fst_assoc]
 
-theorem chartFin_snd : chartFin N ℓ O ≫ pullback.snd _ _ =
-    Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight (R := DRLevel.R ℓ) (A := ↥(IgusaScheme.chartAlgFin N ℓ)) (B := O)).toRingHom) := by
-  have hc : gFin N ℓ O ≫ pullback.snd (IgusaScheme.igusaTo N ℓ) (Spec.map (CommRingCat.ofHom (algebraMap (DRLevel.R ℓ) O))) =
-      pullback.snd (IgusaScheme.ιFin N ℓ) _ ≫ pullback.snd _ _ := rfl
-  unfold chartFin isoFin
-  simp only [Iso.trans_inv, Category.assoc, hc]
-  rw [pullbackRightPullbackFstIso_inv_snd_snd, pullback.congrHom_inv]
-  erw [pullback.lift_snd]
-  rw [Category.comp_id, pullbackSpecIso_inv_snd]
-  rfl
-
-theorem chartFin_comp_map {O' : Type} [CommRing O'] [Algebra (DRLevel.R ℓ) O'] (φ : O →ₐ[DRLevel.R ℓ] O')
-    (h₁ : IgusaScheme.igusaTo N ℓ ≫ 𝟙 _ = 𝟙 _ ≫ IgusaScheme.igusaTo N ℓ)
-    (h₂ : Spec.map (CommRingCat.ofHom (algebraMap (DRLevel.R ℓ) O')) ≫ 𝟙 _ =
-      Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ Spec.map (CommRingCat.ofHom (algebraMap (DRLevel.R ℓ) O))) :
-    chartFin N ℓ O' ≫ pullback.map _ _ _ _ (𝟙 _) (Spec.map (CommRingCat.ofHom φ.toRingHom)) (𝟙 _) h₁ h₂ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.map (AlgHom.id (DRLevel.R ℓ) ↥(IgusaScheme.chartAlgFin N ℓ)) φ).toRingHom) ≫
-        chartFin N ℓ O := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, pullback.lift_fst, ← Category.assoc, chartFin_fst, Category.comp_id, Category.assoc, chartFin_fst,
-      ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp]
-    congr 3
-    ext a
-    simp
-  · rw [Category.assoc, pullback.lift_snd, ← Category.assoc, chartFin_snd, Category.assoc, chartFin_snd, ← Spec.map_comp,
-      ← Spec.map_comp, ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-
 theorem range_chartFin : Set.range (chartFin N ℓ O).base =
     (pullback.fst (IgusaScheme.igusaTo N ℓ) (Spec.map (CommRingCat.ofHom (algebraMap (DRLevel.R ℓ) O)))).base ⁻¹' Set.range (IgusaScheme.ιFin N ℓ).base := by
   rw [chartFin, Scheme.Hom.comp_base, TopCat.coe_comp, Set.range_comp]

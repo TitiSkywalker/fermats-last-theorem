@@ -545,8 +545,6 @@ variable {X Y Z T E : Type*} [MeasurableSpace X] [MeasurableSpace Y] [Measurable
 def cyc : Y × Z × X ≃ᵐ X × Y × Z :=
   (MeasurableEquiv.prodAssoc.symm : Y × Z × X ≃ᵐ (Y × Z) × X).trans MeasurableEquiv.prodComm
 
-theorem cyc_apply (p : Y × Z × X) : (cyc p : X × Y × Z) = (p.2.2, p.1, p.2.1) := rfl
-
 theorem measurePreserving_cyc (μ : Measure X) (ν : Measure Y) (ρ : Measure Z)
     [SFinite μ] [SFinite ν] [SFinite ρ] :
     MeasurePreserving (cyc : Y × Z × X ≃ᵐ X × Y × Z) (ν.prod (ρ.prod μ)) (μ.prod (ν.prod ρ)) := by
@@ -582,8 +580,6 @@ def assoc4 : X × Y × Z × T ≃ᵐ (X × Y × Z) × T :=
   ((MeasurableEquiv.refl X).prodCongr (MeasurableEquiv.prodAssoc.symm : Y × Z × T ≃ᵐ (Y × Z) × T)).trans
     (MeasurableEquiv.prodAssoc.symm : X × (Y × Z) × T ≃ᵐ (X × Y × Z) × T)
 
-theorem assoc4_symm_apply (p : (X × Y × Z) × T) : ((assoc4).symm p : X × Y × Z × T) = (p.1.1, p.1.2.1, p.1.2.2, p.2) := rfl
-
 theorem measurePreserving_assoc4 (μ : Measure X) (ν : Measure Y) (ρ : Measure Z) (τ : Measure T)
     [SFinite μ] [SFinite ν] [SFinite ρ] [SFinite τ] :
     MeasurePreserving (assoc4 : X × Y × Z × T ≃ᵐ (X × Y × Z) × T)
@@ -605,13 +601,6 @@ theorem integrable_integral_inner4 (μ : Measure X) (ν : Measure Y) (ρ : Measu
   have hF' : Integrable (fun q : (X × Y × Z) × T => F ((assoc4).symm q)) ((μ.prod (ν.prod ρ)).prod τ) :=
     ((hc.symm _).integrable_comp_emb (assoc4).symm.measurableEmbedding).mpr hF
   exact hF'.integral_prod_left
-
-theorem integral3_cycle_inner4 (μ : Measure X) (ν : Measure Y) (ρ : Measure Z) (τ : Measure T)
-    [SFinite μ] [SFinite ν] [SFinite ρ] [SFinite τ]
-    (F : X × Y × Z × T → E) (hF : Integrable F (μ.prod (ν.prod (ρ.prod τ)))) :
-    ∫ x, ∫ y, ∫ z, ∫ t, F (x, y, z, t) ∂τ ∂ρ ∂ν ∂μ = ∫ y, ∫ z, ∫ x, ∫ t, F (x, y, z, t) ∂τ ∂μ ∂ρ ∂ν :=
-  integral3_cycle μ ν ρ (fun p : X × Y × Z => ∫ t, F (p.1, p.2.1, p.2.2, t) ∂τ)
-    (integrable_integral_inner4 μ ν ρ τ F hF)
 
 end K7MT
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_forall_iwasawaIntegral_eq_const_mul_oneSided_torusPair_add_mirror_of_discreteProfile_conjBlockHarmonic_colHarmonic.K7Rot"

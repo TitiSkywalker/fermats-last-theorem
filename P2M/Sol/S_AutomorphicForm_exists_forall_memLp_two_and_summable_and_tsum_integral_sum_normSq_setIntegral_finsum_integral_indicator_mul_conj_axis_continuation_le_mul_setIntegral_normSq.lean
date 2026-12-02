@@ -57,20 +57,8 @@ namespace L2Kit
 
 section Aux
 
-theorem aux_norm_mul_conj_le (z w : ℂ) : ‖z * conj w‖ ≤ (‖z‖ ^ 2 + ‖w‖ ^ 2) / 2 := by
-  rw [norm_mul, Complex.norm_conj]
-  nlinarith [sq_nonneg (‖z‖ - ‖w‖)]
-
 theorem aux_conj_mul_conj (z w : ℂ) : conj (z * conj w) = w * conj z := by
   rw [map_mul, Complex.conj_conj, mul_comm]
-
-theorem aux_norm_sub_sq_le (a b : ℂ) : ‖a - b‖ ^ 2 ≤ 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
-  nlinarith [mul_nonneg (norm_nonneg (a - b)) (sub_nonneg.2 (norm_sub_le a b)),
-    mul_self_nonneg (‖a‖ + ‖b‖ - ‖a - b‖), sq_nonneg (‖a‖ - ‖b‖), norm_nonneg a, norm_nonneg b]
-
-theorem aux_norm_add_sq_le (a b : ℂ) : ‖a + b‖ ^ 2 ≤ 2 * (‖a‖ ^ 2 + ‖b‖ ^ 2) := by
-  nlinarith [mul_nonneg (norm_nonneg (a + b)) (sub_nonneg.2 (norm_add_le a b)),
-    mul_self_nonneg (‖a‖ + ‖b‖ - ‖a + b‖), sq_nonneg (‖a‖ - ‖b‖), norm_nonneg a, norm_nonneg b]
 
 theorem aux_cs {a b u : ℝ} (hb : 0 ≤ b) (hu : 0 ≤ u)
     (h : ∀ t : ℝ, 0 ≤ a - 2 * t * u + t ^ 2 * u * b) : u ≤ a * b := by
@@ -128,10 +116,6 @@ theorem aux_integrable_mul_conj {f g : α → ℂ} (hf : MemLp f 2 μ) (hg : Mem
   have h := hf.integrable_mul (aux_memLp_conj hg)
   exact h
 
-theorem aux_integrable_norm_sq {f : α → ℂ} (hf : MemLp f 2 μ) :
-    Integrable (fun x => ‖f x‖ ^ 2) μ :=
-  (memLp_two_iff_integrable_sq_norm hf.aestronglyMeasurable).1 hf
-
 theorem aux_integral_mul_conj_self (f : α → ℂ) :
     (∫ x, f x * conj (f x) ∂μ) = ((∫ x, ‖f x‖ ^ 2 ∂μ : ℝ) : ℂ) := by
   simp_rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
@@ -173,246 +157,11 @@ noncomputable def P (F G : (e : ι) → Fin (n e) → ℝ → ℂ) : ℂ :=
 
 variable {F G F' G' : (e : ι) → Fin (n e) → ℝ → ℂ}
 
-theorem MemH.integrable_sum_norm_sq (hF : MemH F) (e : ι) :
-    Integrable (fun t : ℝ => ∑ j : Fin (n e), ‖F e j t‖ ^ 2) :=
-  integrable_finsetSum Finset.univ fun j _ => aux_integrable_norm_sq (hF.memLp e j)
-
-theorem aux_summable_nonneg_le (hF : MemH F) (hG : MemH G) {g : ι → ℝ} (hg0 : ∀ e, 0 ≤ g e)
-    (hle : ∀ e, g e ≤ 2 * ((∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2) + ∫ t : ℝ, ∑ j : Fin (n e), ‖G e j t‖ ^ 2)) :
-    Summable g :=
-  Summable.of_nonneg_of_le hg0 hle ((hF.summable.add hG.summable).mul_left 2)
-
-theorem MemH.sub (hF : MemH F) (hG : MemH G) : MemH (fun e j t => F e j t - G e j t) := by
-  have hmem : ∀ (e : ι) (j : Fin (n e)), MemLp (fun t => F e j t - G e j t) 2 :=
-    fun e j => (hF.memLp e j).sub (hG.memLp e j)
-  refine ⟨hmem, ?_⟩
-  refine aux_summable_nonneg_le hF hG
-    (fun e => integral_nonneg fun t => Finset.sum_nonneg fun j _ => by positivity) fun e => ?_
-  have hint : Integrable (fun t : ℝ => ∑ j : Fin (n e), ‖F e j t - G e j t‖ ^ 2) :=
-    integrable_finsetSum Finset.univ fun j _ => aux_integrable_norm_sq (hmem e j)
-  calc (∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t - G e j t‖ ^ 2)
-      ≤ ∫ t : ℝ, 2 * (∑ j : Fin (n e), ‖F e j t‖ ^ 2 + ∑ j : Fin (n e), ‖G e j t‖ ^ 2) := by
-        refine integral_mono hint
-          (((hF.integrable_sum_norm_sq e).add (hG.integrable_sum_norm_sq e)).const_mul 2) fun t => ?_
-        rw [← Finset.sum_add_distrib, Finset.mul_sum]
-        exact Finset.sum_le_sum fun j _ => aux_norm_sub_sq_le _ _
-    _ = 2 * ((∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2) + ∫ t : ℝ, ∑ j : Fin (n e), ‖G e j t‖ ^ 2) := by
-        rw [integral_const_mul, integral_add (hF.integrable_sum_norm_sq e) (hG.integrable_sum_norm_sq e)]
-
-theorem MemH.add (hF : MemH F) (hG : MemH G) : MemH (fun e j t => F e j t + G e j t) := by
-  have hmem : ∀ (e : ι) (j : Fin (n e)), MemLp (fun t => F e j t + G e j t) 2 :=
-    fun e j => (hF.memLp e j).add (hG.memLp e j)
-  refine ⟨hmem, ?_⟩
-  refine aux_summable_nonneg_le hF hG
-    (fun e => integral_nonneg fun t => Finset.sum_nonneg fun j _ => by positivity) fun e => ?_
-  have hint : Integrable (fun t : ℝ => ∑ j : Fin (n e), ‖F e j t + G e j t‖ ^ 2) :=
-    integrable_finsetSum Finset.univ fun j _ => aux_integrable_norm_sq (hmem e j)
-  calc (∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t + G e j t‖ ^ 2)
-      ≤ ∫ t : ℝ, 2 * (∑ j : Fin (n e), ‖F e j t‖ ^ 2 + ∑ j : Fin (n e), ‖G e j t‖ ^ 2) := by
-        refine integral_mono hint
-          (((hF.integrable_sum_norm_sq e).add (hG.integrable_sum_norm_sq e)).const_mul 2) fun t => ?_
-        rw [← Finset.sum_add_distrib, Finset.mul_sum]
-        exact Finset.sum_le_sum fun j _ => aux_norm_add_sq_le _ _
-    _ = 2 * ((∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2) + ∫ t : ℝ, ∑ j : Fin (n e), ‖G e j t‖ ^ 2) := by
-        rw [integral_const_mul, integral_add (hF.integrable_sum_norm_sq e) (hG.integrable_sum_norm_sq e)]
-
-theorem MemH.neg (hF : MemH F) : MemH (fun e j t => -F e j t) := by
-  refine ⟨fun e j => (hF.memLp e j).neg, ?_⟩
-  simpa only [norm_neg] using hF.summable
-
-theorem MemH.const_mul (hF : MemH F) (c : ℂ) : MemH (fun e j t => c * F e j t) := by
-  refine ⟨fun e j => (hF.memLp e j).const_mul c, ?_⟩
-  have : (fun e : ι => ∫ t : ℝ, ∑ j : Fin (n e), ‖c * F e j t‖ ^ 2)
-      = fun e : ι => ‖c‖ ^ 2 * ∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2 := by
-    funext e
-    simp_rw [norm_mul, mul_pow, ← Finset.mul_sum]
-    exact integral_const_mul _ _
-  rw [this]
-  exact hF.summable.mul_left _
-
-theorem N_nonneg (F : (e : ι) → Fin (n e) → ℝ → ℂ) : 0 ≤ N F :=
-  tsum_nonneg fun e => integral_nonneg fun t => Finset.sum_nonneg fun j _ => by positivity
-
-theorem MemH.integrable_inner (hF : MemH F) (hG : MemH G) (e : ι) :
-    Integrable (fun t : ℝ => ∑ j : Fin (n e), F e j t * conj (G e j t)) :=
-  integrable_finsetSum Finset.univ fun j _ => aux_integrable_mul_conj (hF.memLp e j) (hG.memLp e j)
-
-theorem MemH.norm_integral_inner_le (hF : MemH F) (hG : MemH G) (e : ι) :
-    ‖∫ t : ℝ, ∑ j : Fin (n e), F e j t * conj (G e j t)‖
-      ≤ ((∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2) + ∫ t : ℝ, ∑ j : Fin (n e), ‖G e j t‖ ^ 2) / 2 := by
-  calc ‖∫ t : ℝ, ∑ j : Fin (n e), F e j t * conj (G e j t)‖
-      ≤ ∫ t : ℝ, ‖∑ j : Fin (n e), F e j t * conj (G e j t)‖ := norm_integral_le_integral_norm _
-    _ ≤ ∫ t : ℝ, (∑ j : Fin (n e), ‖F e j t‖ ^ 2 + ∑ j : Fin (n e), ‖G e j t‖ ^ 2) / 2 := by
-        refine integral_mono (hF.integrable_inner hG e).norm
-          (((hF.integrable_sum_norm_sq e).add (hG.integrable_sum_norm_sq e)).div_const 2) fun t => ?_
-        refine (norm_sum_le _ _).trans ?_
-        rw [← Finset.sum_add_distrib, Finset.sum_div]
-        exact Finset.sum_le_sum fun j _ => aux_norm_mul_conj_le _ _
-    _ = ((∫ t : ℝ, ∑ j : Fin (n e), ‖F e j t‖ ^ 2) + ∫ t : ℝ, ∑ j : Fin (n e), ‖G e j t‖ ^ 2) / 2 := by
-        rw [integral_div, integral_add (hF.integrable_sum_norm_sq e) (hG.integrable_sum_norm_sq e)]
-
-theorem MemH.summable_norm_inner (hF : MemH F) (hG : MemH G) :
-    Summable (fun e : ι => ‖∫ t : ℝ, ∑ j : Fin (n e), F e j t * conj (G e j t)‖) :=
-  Summable.of_nonneg_of_le (fun e => norm_nonneg _) (fun e => hF.norm_integral_inner_le hG e)
-    ((hF.summable.add hG.summable).div_const 2)
-
-theorem MemH.summable_inner (hF : MemH F) (hG : MemH G) :
-    Summable (fun e : ι => ∫ t : ℝ, ∑ j : Fin (n e), F e j t * conj (G e j t)) :=
-  (hF.summable_norm_inner hG).of_norm
-
-theorem P_self (hF : MemH F) : P F F = (N F : ℂ) := by
-  unfold P N
-  rw [Complex.ofReal_tsum]
-  refine tsum_congr fun e => ?_
-  rw [← integral_complex_ofReal]
-  congr 1
-  funext t
-  push_cast
-  exact Finset.sum_congr rfl fun j _ => RCLike.mul_conj _
-
-theorem P_conj_symm (hF : MemH F) (hG : MemH G) : P G F = conj (P F G) := by
-  unfold P
-  rw [Complex.conj_tsum]
-  refine tsum_congr fun e => ?_
-  rw [← integral_conj]
-  congr 1
-  funext t
-  rw [map_sum]
-  exact Finset.sum_congr rfl fun j _ => (aux_conj_mul_conj _ _).symm
-
-theorem P_const_mul_left (c : ℂ) (F G : (e : ι) → Fin (n e) → ℝ → ℂ) :
-    P (fun e j t => c * F e j t) G = c * P F G := by
-  unfold P
-  rw [← tsum_mul_left]
-  refine tsum_congr fun e => ?_
-  rw [← integral_const_mul]
-  congr 1
-  funext t
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => by ring
-
-theorem P_const_mul_right (c : ℂ) (F G : (e : ι) → Fin (n e) → ℝ → ℂ) :
-    P F (fun e j t => c * G e j t) = conj c * P F G := by
-  unfold P
-  rw [← tsum_mul_left]
-  refine tsum_congr fun e => ?_
-  rw [← integral_const_mul]
-  congr 1
-  funext t
-  rw [Finset.mul_sum]
-  exact Finset.sum_congr rfl fun j _ => by rw [map_mul]; ring
-
-theorem P_sub_left (hF : MemH F) (hF' : MemH F') (hG : MemH G) :
-    P (fun e j t => F e j t - F' e j t) G = P F G - P F' G := by
-  unfold P
-  rw [← Summable.tsum_sub (hF.summable_inner hG) (hF'.summable_inner hG)]
-  refine tsum_congr fun e => ?_
-  rw [← integral_sub (hF.integrable_inner hG e) (hF'.integrable_inner hG e)]
-  congr 1
-  funext t
-  rw [← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun j _ => by ring
-
-theorem P_sub_right (hF : MemH F) (hG : MemH G) (hG' : MemH G') :
-    P F (fun e j t => G e j t - G' e j t) = P F G - P F G' := by
-  unfold P
-  rw [← Summable.tsum_sub (hF.summable_inner hG) (hF.summable_inner hG')]
-  refine tsum_congr fun e => ?_
-  rw [← integral_sub (hF.integrable_inner hG e) (hF.integrable_inner hG' e)]
-  congr 1
-  funext t
-  rw [← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun j _ => by rw [map_sub]; ring
-
-theorem P_add_left (hF : MemH F) (hF' : MemH F') (hG : MemH G) :
-    P (fun e j t => F e j t + F' e j t) G = P F G + P F' G := by
-  unfold P
-  rw [← Summable.tsum_add (hF.summable_inner hG) (hF'.summable_inner hG)]
-  refine tsum_congr fun e => ?_
-  rw [← integral_add (hF.integrable_inner hG e) (hF'.integrable_inner hG e)]
-  congr 1
-  funext t
-  rw [← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun j _ => by ring
-
-theorem P_add_right (hF : MemH F) (hG : MemH G) (hG' : MemH G') :
-    P F (fun e j t => G e j t + G' e j t) = P F G + P F G' := by
-  unfold P
-  rw [← Summable.tsum_add (hF.summable_inner hG) (hF.summable_inner hG')]
-  refine tsum_congr fun e => ?_
-  rw [← integral_add (hF.integrable_inner hG e) (hF.integrable_inner hG' e)]
-  congr 1
-  funext t
-  rw [← Finset.sum_add_distrib]
-  exact Finset.sum_congr rfl fun j _ => by rw [map_add]; ring
-
-theorem aux_N_sub_const_mul (hF : MemH F) (hG : MemH G) (l : ℂ) :
-    ((N (fun e j t => F e j t - l * G e j t) : ℝ) : ℂ)
-      = (N F : ℂ) - conj l * P F G - l * conj (P F G) + l * conj l * (N G : ℂ) := by
-  have hlG : MemH (fun e j t => l * G e j t) := hG.const_mul l
-  have hD : MemH (fun e j t => F e j t - l * G e j t) := hF.sub hlG
-  rw [← P_self hD, P_sub_left hF hlG hD, P_sub_right hF hF hlG, P_sub_right hlG hF hlG]
-  simp only [P_const_mul_left, P_const_mul_right]
-  rw [P_self hF, P_self hG, P_conj_symm hF hG]
-  ring
-
-theorem norm_P_le (hF : MemH F) (hG : MemH G) :
-    ‖P F G‖ ≤ Real.sqrt (N F) * Real.sqrt (N G) := by
-  refine aux_cs_finish (N_nonneg F) (N_nonneg G) fun t => ?_
-  rw [← aux_N_sub_const_mul hF hG ((t : ℂ) * P F G), Complex.ofReal_re]
-  exact N_nonneg _
-
-theorem aux_N_add (hF : MemH F) (hG : MemH G) :
-    N (fun e j t => F e j t + G e j t) = N F + 2 * (P F G).re + N G := by
-  have h0 : N (fun e j t => F e j t + G e j t) = N (fun e j t => F e j t - (-1) * G e j t) := by
-    congr 1
-    funext e j t
-    ring
-  have h1 : ((N (fun e j t => F e j t - (-1) * G e j t) : ℝ) : ℂ)
-      = (N F : ℂ) + P F G + conj (P F G) + (N G : ℂ) := by
-    rw [aux_N_sub_const_mul hF hG (-1)]
-    simp only [map_neg, map_one]
-    ring
-  have h2 := congrArg Complex.re h1
-  simp only [Complex.ofReal_re, Complex.add_re, Complex.conj_re] at h2
-  rw [h0, h2]
-  ring
-
-theorem sqrt_N_add_le (hF : MemH F) (hG : MemH G) :
-    Real.sqrt (N (fun e j t => F e j t + G e j t)) ≤ Real.sqrt (N F) + Real.sqrt (N G) := by
-  rw [Real.sqrt_le_left (by positivity), aux_N_add hF hG, add_sq, Real.sq_sqrt (N_nonneg F),
-    Real.sq_sqrt (N_nonneg G)]
-  have h1 := (Complex.re_le_norm (P F G)).trans (norm_P_le hF hG)
-  nlinarith [h1, Real.sqrt_nonneg (N F), Real.sqrt_nonneg (N G)]
-
-theorem sqrt_N_sub_le (hF : MemH F) (hG : MemH G) (hK : MemH G') :
-    Real.sqrt (N (fun e j t => F e j t - G e j t))
-      ≤ Real.sqrt (N (fun e j t => F e j t - G' e j t)) + Real.sqrt (N (fun e j t => G' e j t - G e j t)) := by
-  have h0 : N (fun e j t => F e j t - G e j t)
-      = N (fun e j t => (F e j t - G' e j t) + (G' e j t - G e j t)) := by
-    congr 1
-    funext e j t
-    ring
-  rw [h0]
-  exact sqrt_N_add_le (hF.sub hK) (hK.sub hG)
-
-theorem N_neg (F : (e : ι) → Fin (n e) → ℝ → ℂ) : N (fun e j t => -F e j t) = N F := by
-  simp only [N, norm_neg]
-
-theorem N_sub_eq_re_P (hF : MemH F) (hG : MemH G) :
-    N (fun e j t => F e j t - G e j t)
-      = (P (fun e j t => F e j t - G e j t) (fun e j t => F e j t - G e j t)).re := by
-  rw [P_self (hF.sub hG), Complex.ofReal_re]
-
 end A
 
 section B
 
 variable {α : Type} [MeasurableSpace α] {μ : Measure α} {f g : α → ℂ}
-
-theorem integrable_mul_conj (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
-    Integrable (fun x => f x * conj (g x)) μ :=
-  aux_integrable_mul_conj hf hg
 
 theorem integral_norm_sq_eq (hf : MemLp f 2 μ) :
     (∫ x, f x * conj (f x) ∂μ) = ((∫ x, ‖f x‖ ^ 2 ∂μ : ℝ) : ℂ) :=
@@ -459,70 +208,16 @@ theorem norm_integral_mul_conj_le (hf : MemLp f 2 μ) (hg : MemLp g 2 μ) :
     Complex.ofReal_re]
   exact integral_norm_sq_nonneg _
 
-theorem toReal_eLpNorm_eq_sqrt (hf : MemLp f 2 μ) :
-    (eLpNorm f 2 μ).toReal = Real.sqrt (∫ x, ‖f x‖ ^ 2 ∂μ) := by
-  rw [hf.eLpNorm_eq_integral_rpow_norm two_ne_zero ENNReal.ofNat_ne_top,
-    ENNReal.toReal_ofReal (Real.rpow_nonneg (integral_nonneg fun a => Real.rpow_nonneg (norm_nonneg _) _) _),
-    Real.sqrt_eq_rpow]
-  simp only [ENNReal.toReal_ofNat, Real.rpow_two, one_div]
-
 end B
 
 section C
 
 variable {α : Type} [MeasurableSpace α] {μ : Measure α}
 
-theorem integral_mul_conj_eq_zero_of_forall_approx {x y : α → ℂ} (hx : MemLp x 2 μ) (hy : MemLp y 2 μ)
-    (h : ∀ ε > (0:ℝ), ∃ r : α → ℂ, MemLp r 2 μ ∧ (∫ a, x a * conj (r a) ∂μ) = 0 ∧
-      eLpNorm (y - r) 2 μ < ENNReal.ofReal ε) :
-    (∫ a, x a * conj (y a) ∂μ) = 0 := by
-  set A : ℝ := Real.sqrt (∫ a, ‖x a‖ ^ 2 ∂μ) with hA
-  have hA0 : 0 ≤ A := Real.sqrt_nonneg _
-  have key : ∀ ε > (0:ℝ), ‖∫ a, x a * conj (y a) ∂μ‖ ≤ A * ε := by
-    intro ε hε
-    obtain ⟨r, hr, hxr, hyr⟩ := h ε hε
-    have hyr' : MemLp (fun a => y a - r a) 2 μ := hy.sub hr
-    have hlt : eLpNorm (fun a => y a - r a) 2 μ < ENNReal.ofReal ε := hyr
-    have h1 : (∫ a, x a * conj (y a) ∂μ) = ∫ a, x a * conj (y a - r a) ∂μ := by
-      rw [integral_mul_conj_sub x hx hy hr, hxr, sub_zero]
-    rw [h1]
-    refine (norm_integral_mul_conj_le hx hyr').trans ?_
-    refine mul_le_mul_of_nonneg_left ?_ hA0
-    rw [← toReal_eLpNorm_eq_sqrt hyr']
-    exact (ENNReal.toReal_lt_of_lt_ofReal hlt).le
-  by_contra hne
-  have hI : 0 < ‖∫ a, x a * conj (y a) ∂μ‖ := norm_pos_iff.2 hne
-  have h2 := key (‖∫ a, x a * conj (y a) ∂μ‖ / (A + 1)) (by positivity)
-  have h3 : A / (A + 1) < 1 := by
-    rw [div_lt_one (by positivity)]
-    linarith
-  have h4 : A * (‖∫ a, x a * conj (y a) ∂μ‖ / (A + 1))
-      = ‖∫ a, x a * conj (y a) ∂μ‖ * (A / (A + 1)) := by ring
-  have h5 := mul_lt_mul_of_pos_left h3 hI
-  linarith
-
-theorem integral_mul_conj_eq_zero_of_forall_approx' {x y : α → ℂ} (hx : MemLp x 2 μ) (hy : MemLp y 2 μ)
-    (h : ∀ ε > (0:ℝ), ∃ r : α → ℂ, MemLp r 2 μ ∧ (∫ a, r a * conj (x a) ∂μ) = 0 ∧
-      eLpNorm (y - r) 2 μ < ENNReal.ofReal ε) :
-    (∫ a, y a * conj (x a) ∂μ) = 0 := by
-  rw [aux_integral_mul_conj_symm x y, integral_mul_conj_eq_zero_of_forall_approx hx hy ?_, map_zero]
-  intro ε hε
-  obtain ⟨r, hr, h0, hε'⟩ := h ε hε
-  refine ⟨r, hr, ?_, hε'⟩
-  rw [aux_integral_mul_conj_symm x r] at h0
-  have := congrArg (starRingEnd ℂ) h0
-  simpa using this
-
 end C
 
 section D
 
-theorem le_of_forall_pos_sq_le {x s : ℝ} (hx : 0 ≤ x) (hs : 0 ≤ s)
-    (h : ∀ δ : ℝ, 0 < δ → x ^ 2 ≤ x * δ + s * (x + δ)) : x ≤ s := by
-  by_contra hxs
-  rw [not_le] at hxs
-  have h1 := h ((x - s) / 4) (by linarith)
-  nlinarith [mul_pos (sub_pos.2 hxs) (by linarith : (0:ℝ) < 3 * x - s)]
 end D
 
 end L2Kit
@@ -591,27 +286,6 @@ theorem integrable_conj_FI_mul (h : ℝ → ℂ) (hh : ContDiff ℝ ∞ h) (hc :
         congr 1
         push_cast
         ring
-
-theorem integrable_norm_FI_sq (h : ℝ → ℂ) (hh : ContDiff ℝ ∞ h) (hc : HasCompactSupport h) :
-    Integrable (fun t : ℝ => ‖∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))‖ ^ 2) := by
-  obtain ⟨C, hC0, hC⟩ := exists_norm_FI_le h hh hc 2
-  have hcont := continuous_FI h hh hc
-  refine Integrable.mono' (aux_integrable_one_add_abs_rpow_neg_two (C * C))
-    (hcont.norm.pow 2).aestronglyMeasurable (Filter.Eventually.of_forall fun t => ?_)
-  rw [norm_pow, norm_norm]
-  have hx1 : 1 ≤ 1 + |t| := by
-    have := abs_nonneg t
-    linarith
-  have h1 : ‖∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))‖ ≤ C * (1 + |t|) ^ (-(2:ℝ)) := by
-    have := hC t
-    simpa only [Nat.cast_ofNat] using this
-  have h2 : ‖∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))‖ ≤ C :=
-    h1.trans (mul_le_of_le_one_right hC0 (Real.rpow_le_one_of_one_le_of_nonpos hx1 (by norm_num)))
-  calc ‖∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))‖ ^ 2
-      = ‖∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))‖
-          * ‖∫ x : ℝ, h x * Complex.exp ((t : ℂ) * Complex.I * (x : ℂ))‖ := sq _
-    _ ≤ (C * (1 + |t|) ^ (-(2:ℝ))) * C := mul_le_mul h1 h2 (norm_nonneg _) (by positivity)
-    _ = C * C * (1 + |t|) ^ (-(2:ℝ)) := by ring
 
 end FIKit
 

@@ -29,15 +29,6 @@ theorem liesOver_of_extension (w' : v.Extension (𝓞 L)) : w'.1.asIdeal.LiesOve
   have h := congrArg HeightOneSpectrum.asIdeal w'.2
   exact h.symm
 
-theorem nonempty_extension : Nonempty (v.Extension (𝓞 L)) := by
-  haveI := v.isMaximal
-  obtain ⟨Q, hQmax, hQover⟩ := Ideal.exists_maximal_ideal_liesOver_of_isIntegral (S := 𝓞 L) v.asIdeal
-  have hQ : Q ≠ ⊥ := Ideal.ne_bot_of_liesOver_of_ne_bot v.ne_bot Q
-  refine ⟨⟨⟨Q, hQmax.isPrime, hQ⟩, ?_⟩⟩
-  apply HeightOneSpectrum.ext
-  simp only [HeightOneSpectrum.under_asIdeal]
-  exact hQover.over.symm
-
 open scoped TensorProduct.RightActions in
 
 def e₁ : (L ⊗[K] v.adicCompletion K) ≃ₐ[v.adicCompletion K] (Π w : v.Extension (𝓞 L), w.1.adicCompletion L) :=
@@ -123,10 +114,6 @@ def sigmaEquiv : (L ⊗[K] v.adicCompletion K) ≃+* (L ⊗[K] v.adicCompletion 
   (Algebra.TensorProduct.congr σ (AlgEquiv.refl : v.adicCompletion K ≃ₐ[K] v.adicCompletion K)).toRingEquiv
 
 open scoped TensorProduct.RightActions in
-theorem sigmaEquiv_apply (x : L ⊗[K] v.adicCompletion K) :
-    sigmaEquiv K L v σ x = AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ x := rfl
-
-open scoped TensorProduct.RightActions in
 theorem sigmaTensor_tmul (l : L) (x : v.adicCompletion K) :
     AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ (l ⊗ₜ x) = σ l ⊗ₜ x := rfl
 
@@ -147,15 +134,6 @@ theorem θ_Φ (x : L ⊗[K] v.adicCompletion K) :
   change Φ K L v w hinert (AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ
     ((Φ K L v w hinert).symm (Φ K L v w hinert x))) = _
   rw [AlgEquiv.symm_apply_apply]
-
-open scoped TensorProduct.RightActions in
-theorem θ_pow_Φ_iterate (i : ℕ) (x : L ⊗[K] v.adicCompletion K) :
-    (θ K L v w hinert σ ^ i) (Φ K L v w hinert x) =
-      Φ K L v w hinert ((⇑(AutomorphicForm.sigmaTensor K L (v.adicCompletion K) σ))^[i] x) := by
-  induction i generalizing x with
-  | zero => rfl
-  | succ i ih =>
-      rw [pow_succ', AlgEquiv.mul_apply, ih, θ_Φ, Function.iterate_succ_apply']
 
 open scoped TensorProduct.RightActions in
 theorem θ_pow_Φ_tmul (i : ℕ) (l : L) (x : v.adicCompletion K) :
@@ -357,10 +335,6 @@ theorem glPhi_val (g : GL (Fin 2) (L ⊗[K] Kv)) (p q : Fin 2) :
     ((glPhi K L v w hinert g : GL (Fin 2) Lw) : Matrix (Fin 2) (Fin 2) Lw) p q =
       Φ K L v w hinert ((g : Matrix (Fin 2) (Fin 2) (L ⊗[K] Kv)) p q) := rfl
 
-theorem glPhi_symm_val (g : GL (Fin 2) Lw) (p q : Fin 2) :
-    (((glPhi K L v w hinert).symm g : GL (Fin 2) (L ⊗[K] Kv)) : Matrix (Fin 2) (Fin 2) (L ⊗[K] Kv)) p q =
-      (Φ K L v w hinert).symm ((g : Matrix (Fin 2) (Fin 2) Lw) p q) := rfl
-
 abbrev thetaGL : GL (Fin 2) Lw →* GL (Fin 2) Lw :=
   Matrix.GeneralLinearGroup.map (θ K L v w hinert σ).toAlgHom.toRingHom
 
@@ -379,11 +353,6 @@ theorem glPhi_toTensorGL (γ : GL (Fin 2) Kv) :
   rw [glPhi_val, Matrix.GeneralLinearGroup.map_apply]
   change Φ K L v w hinert ((1 : L) ⊗ₜ[K] ((γ : Matrix (Fin 2) (Fin 2) Kv) p q)) = _
   rw [Φ_one_tmul]
-
-theorem glPhi_comp_toTensorGL :
-    (glPhi K L v w hinert).toMonoidHom.comp (toTensorGL K L Kv) =
-      Matrix.GeneralLinearGroup.map (algebraMap Kv Lw) :=
-  MonoidHom.ext fun γ => glPhi_toTensorGL K L v w hinert γ
 
 theorem semiLocalPlaceComponent_eq (g : GL (Fin 2) (L ⊗[K] Kv)) :
     semiLocalPlaceComponent K L v w g = glPhi K L v w hinert g := by
@@ -479,13 +448,6 @@ def torusEquivE (T' : Subgroup (GL (Fin 2) (L ⊗[K] v.adicCompletion K)))
     continuous_toFun := Continuous.subtype_mk ((glPhi K L v w hinert).continuous.comp continuous_subtype_val) _
     continuous_invFun :=
       Continuous.subtype_mk ((glPhi K L v w hinert).symm.continuous.comp continuous_subtype_val) _ }
-
-theorem torusEquivE_apply_val (T' : Subgroup (GL (Fin 2) (L ⊗[K] v.adicCompletion K)))
-    (TE : Subgroup (GL (Fin 2) (w.1.adicCompletion L)))
-    (h : TE = T'.map (glPhi K L v w hinert).toMonoidHom) (t : T') :
-    ((torusEquivE K L v w hinert T' TE h t : TE) : GL (Fin 2) (w.1.adicCompletion L)) =
-      glPhi K L v w hinert (t : GL (Fin 2) (L ⊗[K] v.adicCompletion K)) :=
-  rfl
 
 end TorusTransport
 

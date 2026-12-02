@@ -19,15 +19,6 @@ variable [MeasurableSpace (v.adicCompletion K)] [BorelSpace (v.adicCompletion K)
 local notation "F" => v.adicCompletion K
 local notation "P" => Fin 4 → v.adicCompletion K
 
-theorem charZero_F : CharZero F :=
-  charZero_of_injective_algebraMap (algebraMap K F).injective
-
-theorem two_ne_zero_F : (2 : F) ≠ 0 := by
-  haveI := charZero_F (K := K) (v := v); exact two_ne_zero
-
-theorem four_ne_zero_F : (4 : F) ≠ 0 := by
-  haveI := charZero_F (K := K) (v := v); norm_num
-
 theorem measure_smul_set (μ : Measure F) [μ.IsAddHaarMeasure] (a : F) (ha : a ≠ 0) (s : Set F) :
     μ (a • s) = (‖a‖₊ : ℝ≥0∞) * μ s := by
   have h := MeasureTheory.distribHaarChar_mul μ (Units.mk0 a ha) s

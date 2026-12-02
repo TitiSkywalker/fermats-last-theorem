@@ -30,14 +30,10 @@ lemma ιK_injective (x : X) : Function.Injective (ιK x) :=
 
 noncomputable def O (x : X) : Subring X.functionField := (ιK x).range
 
-lemma mem_O_iff {x : X} {k : X.functionField} : k ∈ O x ↔ ∃ w, ιK x w = k := Iff.rfl
-
 lemma ιK_mem_O (x : X) (w : X.presheaf.stalk x) : ιK x w ∈ O x := ⟨w, rfl⟩
 
 noncomputable def toK (U : X.Opens) {x : X} (hx : x ∈ U) : Γ(X, U) →+* X.functionField :=
   (X.presheaf.germ U (genericPoint X) (genericPoint_mem hx)).hom
-
-lemma toK_irrel (U : X.Opens) {x y : X} (hx : x ∈ U) (hy : y ∈ U) : toK U hx = toK U hy := rfl
 
 lemma ιK_germ (U : X.Opens) {x : X} (hx : x ∈ U) (s : Γ(X, U)) :
     ιK x (X.presheaf.germ U x hx s) = toK U hx s := by
@@ -56,9 +52,6 @@ lemma toK_res {U V : X.Opens} (h : U ≤ V) {x : X} (hx : x ∈ U) (s : Γ(X, V)
   rw [← CommRingCat.comp_apply, TopCat.Presheaf.germ_res]
 
 def UnitAt (p : X) (k : X.functionField) : Prop := ∃ w : X.presheaf.stalk p, IsUnit w ∧ ιK p w = k
-
-lemma UnitAt.mem {p : X} {k : X.functionField} (h : UnitAt p k) : k ∈ O p := by
-  obtain ⟨w, -, rfl⟩ := h; exact ιK_mem_O p w
 
 lemma UnitAt.ne_zero {p : X} {k : X.functionField} (h : UnitAt p k) : k ≠ 0 := by
   obtain ⟨w, hw, rfl⟩ := h
@@ -89,9 +82,6 @@ lemma UnitAt.mul {p : X} {k l : X.functionField} (hk : UnitAt p k) (hl : UnitAt 
 lemma UnitAt.pow {p : X} {k : X.functionField} (hk : UnitAt p k) (n : ℕ) : UnitAt p (k ^ n) := by
   obtain ⟨w, hw, rfl⟩ := hk
   exact ⟨w ^ n, hw.pow n, map_pow _ _ _⟩
-
-lemma UnitAt.inv {p : X} {k : X.functionField} (hk : UnitAt p k) : UnitAt p k⁻¹ :=
-  UnitAt.of_mem_of_inv_mem hk.inv_mem (by rw [inv_inv]; exact hk.mem) (inv_ne_zero hk.ne_zero)
 
 lemma unitAt_one (p : X) : UnitAt p 1 := ⟨1, isUnit_one, map_one _⟩
 

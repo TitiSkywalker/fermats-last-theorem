@@ -64,11 +64,6 @@ def toIntegralClosure (hg : g.IsNormalizedEigenform) : coeffOrder g →+* integr
 @[scoped simp] theorem coe_toIntegralClosure (hg : g.IsNormalizedEigenform) (x : coeffOrder g) :
     ((toIntegralClosure hg x : integralClosure ℤ ℂ) : ℂ) = (x : ℂ) := rfl
 
-theorem toIntegralClosure_injective (hg : g.IsNormalizedEigenform) :
-    Function.Injective (toIntegralClosure hg) := by
-  intro x y h
-  exact Subtype.ext (congrArg (fun z : integralClosure ℤ ℂ => (z : ℂ)) h)
-
 end CoefficientRing
 
 section Kernel

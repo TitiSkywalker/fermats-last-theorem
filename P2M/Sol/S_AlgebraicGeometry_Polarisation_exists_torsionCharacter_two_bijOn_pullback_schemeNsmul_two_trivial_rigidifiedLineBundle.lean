@@ -28,16 +28,6 @@ universe u
 
 variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)} (L : RelativeGroupLaw S f)
 
-theorem nsmul_val_congr {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (e : t₁ = t₂) (n : ℕ)
-    (y₁ : SchemeHomOver t₁ f) (y₂ : SchemeHomOver t₂ f) (hy : y₁.1 = y₂.1) :
-    (L.nsmul t₁ n y₁).1 = (L.nsmul t₂ n y₂).1 := by
-  subst e
-  rw [Subtype.ext hy]
-
-theorem one_val_congr {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of S)} (e : t₁ = t₂) :
-    (L.one t₁).1 = (L.one t₂).1 := by
-  subst e; rfl
-
 theorem baseChange_nsmul {R' : Type u} [CommRing R'] (σ : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of S))
     {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R')) (n : ℕ)
     (y : SchemeHomOver t' (RelativeGroupLaw.baseChangeStr σ f)) :

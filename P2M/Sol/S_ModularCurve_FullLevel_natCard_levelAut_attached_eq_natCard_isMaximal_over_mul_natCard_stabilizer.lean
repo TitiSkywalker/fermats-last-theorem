@@ -99,10 +99,6 @@ def res {k K A₀ : Type*} [CommSemiring k] [Semiring K] [Algebra k K] [CommSemi
   map_zero' := Subtype.ext (by simp)
   map_add' a b := Subtype.ext (by simp)
 
-theorem coe_res_apply {k K A₀ : Type*} [CommSemiring k] [Semiring K] [Algebra k K] [CommSemiring A₀] [Algebra A₀ K]
-    (C : Subalgebra A₀ K) (σ : K ≃ₐ[k] K) (h : ∀ f : K, f ∈ C → σ f ∈ C) (b : ↥C) :
-    ((res C σ h b : ↥C) : K) = σ b := rfl
-
 end K2dAux
 
 theorem solution

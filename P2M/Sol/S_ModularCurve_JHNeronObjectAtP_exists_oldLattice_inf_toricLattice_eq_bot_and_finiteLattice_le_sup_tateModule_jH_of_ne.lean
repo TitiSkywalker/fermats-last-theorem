@@ -60,9 +60,6 @@ noncomputable def tmap (f : M →+ N) : TateModule p M →ₗ[ℤ_[p]] TateModul
 theorem tmap_apply_coe (f : M →+ N) (x : TateModule p M) (n : ℕ) :
     ((tmap f x : TateModule p N) : ℕ → N) n = f ((x : ℕ → M) n) := rfl
 
-theorem proj_tmap (f : M →+ N) (x : TateModule p M) (n : ℕ) :
-    TateModule.proj p N n (tmap f x) = f (TateModule.proj p M n x) := rfl
-
 end Functoriality
 
 section OldRange

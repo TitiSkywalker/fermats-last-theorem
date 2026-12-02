@@ -65,20 +65,6 @@ def pullbackAffineOpenIsoSpecTensor :
         (by rw [Category.id_comp, Category.comp_id]))
     ≪≫ pullbackSpecIso R Γ(X, U) A
 
-def sigma :
-    letI := algebraOfHom c U
-    (Γ(X, U) ⊗[R] A) ≃+* Γ(XA c A, (fst c A) ⁻¹ᵁ U) :=
-  letI := algebraOfHom c U
-  ((Scheme.ΓSpecIso (.of (Γ(X, U) ⊗[R] A))).symm
-    ≪≫ Scheme.Γ.mapIso (pullbackAffineOpenIsoSpecTensor c A U hU).op
-    ≪≫ ((fst c A) ⁻¹ᵁ U).topIso).commRingCatIsoToRingEquiv
-
-theorem sigma_apply (x : letI := algebraOfHom c U; Γ(X, U) ⊗[R] A) :
-    letI := algebraOfHom c U
-    sigma c A U hU x = ((Scheme.ΓSpecIso (.of (Γ(X, U) ⊗[R] A))).inv
-      ≫ (pullbackAffineOpenIsoSpecTensor c A U hU).hom.appTop ≫ ((fst c A) ⁻¹ᵁ U).topIso.hom).hom x :=
-  rfl
-
 theorem iso_hom_comp_sndLeg :
     letI := algebraOfHom c U
     ((fst c A) ⁻¹ᵁ U).ι ≫ snd c A
@@ -100,74 +86,6 @@ theorem iso_hom_comp_fstLeg :
   simp only [Iso.trans_hom, Iso.symm_hom, asIso_hom, Category.assoc, Iso.hom_inv_id_assoc,
     pullback.lift_fst, pullbackRightPullbackFstIso_hom_fst_assoc, pullbackSymmetry_hom_comp_fst_assoc]
   rfl
-
-omit [CommRing R] in
-theorem opens_ι_appTop_topIso_hom {Y : Scheme.{u}} (V : Y.Opens) :
-    V.ι.appTop ≫ V.topIso.hom = Y.presheaf.map (homOfLE (le_top : V ≤ ⊤)).op := by
-  rw [Scheme.Opens.ι_appTop, Scheme.Opens.topIso_hom]
-  exact (Y.presheaf.map_comp _ _).symm.trans (congrArg Y.presheaf.map (Subsingleton.elim _ _))
-
-omit [CommRing R] in
-theorem topIso_morphismRestrict_appTop_topIso {Y Z : Scheme.{u}} (g : Y ⟶ Z) (W : Z.Opens) :
-    W.topIso.inv ≫ (g ∣_ W).appTop ≫ (g ⁻¹ᵁ W).topIso.hom = g.app W := by
-  simp only [Scheme.Opens.topIso_inv, eqToHom_op, TopologicalSpace.Opens.map_top,
-    Scheme.Opens.topIso_hom, Scheme.Hom.app_eq_appLE, morphismRestrict_appLE]
-  erw [Scheme.Hom.appLE_map, Scheme.Hom.map_appLE]
-
-theorem sigma_tmul_one (s : Γ(X, U)) :
-    letI := algebraOfHom c U
-    sigma c A U hU (s ⊗ₜ[R] (1 : A)) = ((fst c A).app U).hom s := by
-  letI := algebraOfHom c U
-  rw [sigma_apply]
-  have hiL : s ⊗ₜ[R] (1 : A)
-      = (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom : Γ(X, U) →+* Γ(X, U) ⊗[R] A)).hom s := rfl
-  rw [hiL, ← CommRingCat.comp_apply, ← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-    ← Category.assoc _ _ (((fst c A) ⁻¹ᵁ U).topIso.hom), ← Scheme.Hom.comp_appTop,
-    iso_hom_comp_fstLeg c A U hU, Scheme.Hom.comp_appTop, IsAffineOpen.isoSpec_hom_appTop]
-  have hΓ : (Scheme.ΓSpecIso (CommRingCat.of Γ(X, U))).inv ≫ (Scheme.ΓSpecIso Γ(X, U)).hom = 𝟙 _ :=
-    Iso.inv_hom_id _
-  simp only [← Category.assoc]
-  rw [hΓ, Category.id_comp, Category.assoc, topIso_morphismRestrict_appTop_topIso]
-
-theorem sigma_one_tmul (a : A) :
-    letI := algebraOfHom c U
-    sigma c A U hU ((1 : Γ(X, U)) ⊗ₜ[R] a)
-      = ((XA c A).presheaf.map (homOfLE (le_top : (fst c A) ⁻¹ᵁ U ≤ ⊤)).op).hom
-          (((Scheme.ΓSpecIso (.of A)).inv ≫ (snd c A).appTop).hom a) := by
-  letI := algebraOfHom c U
-  rw [sigma_apply]
-  have hiR : (1 : Γ(X, U)) ⊗ₜ[R] a
-      = (CommRingCat.ofHom (R := A) (S := Γ(X, U) ⊗[R] A)
-          (Algebra.TensorProduct.includeRight : A →ₐ[R] Γ(X, U) ⊗[R] A)).hom a := rfl
-  rw [hiR, ← CommRingCat.comp_apply, ← Category.assoc, Scheme.ΓSpecIso_inv_naturality, Category.assoc,
-    ← Category.assoc _ _ (((fst c A) ⁻¹ᵁ U).topIso.hom), ← Scheme.Hom.comp_appTop,
-    ← iso_hom_comp_sndLeg c A U hU, Scheme.Hom.comp_appTop, Category.assoc,
-    opens_ι_appTop_topIso_hom ((fst c A) ⁻¹ᵁ U)]
-  rfl
-
-theorem algebraMap_sndAlgebra (a : A) :
-    (algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)).algebraMap a
-      = ((XA c A).presheaf.map (homOfLE (le_top : (fst c A) ⁻¹ᵁ U ≤ ⊤)).op).hom
-          (((Scheme.ΓSpecIso (.of A)).inv ≫ (snd c A).appTop).hom a) := by
-  rw [algebraMap_algebraOfHom, Scheme.Hom.appLE, CommRingCat.comp_apply, CommRingCat.comp_apply]
-  rfl
-
-def algEquiv :
-    letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
-    (A ⊗[R] Γ(X, U)) ≃ₐ[A] Γ(XA c A, (fst c A) ⁻¹ᵁ U) :=
-  letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
-  AlgEquiv.ofRingEquiv (f := (Algebra.TensorProduct.comm R A Γ(X, U)).toRingEquiv.trans (sigma c A U hU))
-    (fun a => by
-      show sigma c A U hU ((Algebra.TensorProduct.comm R A Γ(X, U)) (algebraMap A (A ⊗[R] Γ(X, U)) a)) = _
-      rw [Algebra.TensorProduct.algebraMap_apply, show algebraMap A A a = a from rfl,
-        Algebra.TensorProduct.comm_tmul, sigma_one_tmul, algebraMap_sndAlgebra])
-
-theorem algEquiv_one_tmul (s : Γ(X, U)) :
-    letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
-    algEquiv c A U hU ((1 : A) ⊗ₜ[R] s) = ((fst c A).app U).hom s := by
-  letI := algebraOfHom c U; letI := algebraOfHom (snd c A) ((fst c A) ⁻¹ᵁ U)
-  show sigma c A U hU ((Algebra.TensorProduct.comm R A Γ(X, U)) ((1 : A) ⊗ₜ[R] s)) = _
-  rw [Algebra.TensorProduct.comm_tmul, sigma_tmul_one]
 
 end AffineBaseChange
 end AlgebraicGeometry.Scheme.TwoAffineOpenCover
@@ -488,20 +406,6 @@ theorem locallyTrivial_pullback {Y Z : Scheme.{u}} (f : Y ⟶ Z) (L : Z.Modules)
     (Scheme.Modules.pullback (f ∣_ V)).mapIso eV ≪≫
     pullbackUnitIso' (f ∣_ V)
 
-theorem instBA_eq : letI := algebraOfHom c U
-    ((ModuleCat.restrictScalars (φ c A U).hom).obj (ModuleCat.of (BA c A U) (BA c A U))).isModule
-      = (Algebra.toModule : Module Γ(X, U) (Γ(X, U) ⊗[R] A)) := by
-  letI := algebraOfHom c U
-  have h : (Algebra.TensorProduct.includeLeftRingHom (R := R) (A := Γ(X, U)) (B := A)).toAlgebra
-      = (Algebra.TensorProduct.leftAlgebra : Algebra Γ(X, U) (Γ(X, U) ⊗[R] A)) :=
-    Algebra.algebra_ext _ _ (fun _ => rfl)
-  exact congrArg (@Algebra.toModule Γ(X, U) (Γ(X, U) ⊗[R] A) _ _) h
-
-theorem cast_tmul {B : Type u} [CommRing B] (S : Type u) [AddCommGroup S] (N : Type u) [AddCommGroup N] [Module B N]
-    (I J : Module B S) (hIJ : I = J) (x : S) (n : N) :
-    cast (by subst hIJ; rfl) (@TensorProduct.tmul B _ S N _ _ I _ x n) = @TensorProduct.tmul B _ S N _ _ J _ x n := by
-  subst hIJ; rfl
-
 abbrev N' : ModuleCat Γ(X, U) := (moduleSpecΓFunctor (R := Γ(X, U))).obj (M' U hU M)
 
 theorem N'_smul_def (b : Γ(X, U)) (n : N' U hU M) :
@@ -618,15 +522,6 @@ theorem tmul_one_mul_tmul (b b' : Γ(X, U)) (a : A) : letI := algebraOfHom c U
 
 abbrev BA₁ : ModuleCat Γ(X, U) :=
   (ModuleCat.restrictScalars (φ c A U).hom).obj (ModuleCat.of (BA c A U) (BA c A U))
-
-theorem ρsymm_smul (b : Γ(X, U)) (n : N' U hU M) :
-    letI := moduleSectionsOfHom c M U; letI := instRN' c U hU M
-    (ρR c U hU M).symm (b • n) = b • (ρR c U hU M).symm n := by
-  letI := moduleSectionsOfHom c M U; letI := instRN' c U hU M
-  apply (ρR c U hU M).injective
-  rw [LinearEquiv.apply_symm_apply, ρR_apply, ρ_smul]
-  congr 1
-  exact ((ρR c U hU M).apply_symm_apply n).symm.trans (ρR_apply c U hU M _)
 
 def Kfwd : letI := moduleSectionsOfHom c M U; A ⊗[R] Γ(M, U) →+ T₁ c A U hU M :=
   letI := algebraOfHom c U; letI := moduleSectionsOfHom c M U
@@ -912,9 +807,6 @@ def ηR : letI := moduleSectionsOfHom c M U; letI := instAP c A U M; letI := ins
       erw [Scheme.Modules.Hom.app_smul]
       rw [← ring_identity]
       rfl }
-
-theorem ηR_apply (m : Γ(M, U)) : letI := moduleSectionsOfHom c M U; letI := instAP c A U M; letI := instRP c A U M
-    ηR c A U M m = η c A U M m := rfl
 
 def e₀ : letI := moduleSectionsOfHom c M U; letI := instAP c A U M
     A ⊗[R] Γ(M, U) →ₗ[A] P c A U M :=

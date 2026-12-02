@@ -228,9 +228,6 @@ def diagAdic (χ : Gal →* Oˣ) (hχ : CharCont χ) : GaloisRepAdic O where
       exact Ideal.mul_mem_right _ _ (h σ hσ)
     · simp
 
-theorem diagAdic_ρ (χ : Gal →* Oˣ) (hχ : CharCont χ) (σ : Gal) :
-    (diagAdic χ hχ).ρ σ = diagEnd ((χ σ : Oˣ) : O) := rfl
-
 theorem charpoly_diagEnd [Nontrivial O] (a : O) :
     (diagEnd a).charpoly = X ^ 2 - C (a + 1) * X + C a := by
   rw [diagEnd, ← LinearMap.charpoly_toMatrix _ (Pi.basisFun O (Fin 2)), LinearMap.toMatrix_eq_toMatrix',

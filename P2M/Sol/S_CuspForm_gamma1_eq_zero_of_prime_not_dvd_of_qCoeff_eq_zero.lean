@@ -34,9 +34,6 @@ def lowGL (p : ℕ) (hp : p ≠ 0) : GL (Fin 2) ℝ := upperTriangularGL 1 0 p (
 theorem det_transGL (p : ℕ) : ((transGL p).det : ℝ) = 1 := by
   rw [Matrix.GeneralLinearGroup.val_det_apply, val_transGL, Matrix.det_fin_two_of]; ring
 
-theorem det_lowGL (p : ℕ) (hp : p ≠ 0) : ((lowGL p hp).det : ℝ) = p := by
-  rw [Matrix.GeneralLinearGroup.val_det_apply, val_lowGL, Matrix.det_fin_two_of]; ring
-
 @[scoped simp] theorem mapGL_apply (g : SL(2, ℤ)) (i j : Fin 2) :
     (Matrix.SpecialLinearGroup.mapGL ℝ g : GL (Fin 2) ℝ) i j = ((g i j : ℤ) : ℝ) := by
   simp

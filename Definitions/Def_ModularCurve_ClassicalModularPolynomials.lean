@@ -39,7 +39,4 @@ def phiThree : Polynomial (Polynomial ℤ) :=
     + Polynomial.C phiThreeC2 * Polynomial.X ^ 2
     + Polynomial.C phiThreeC1 * Polynomial.X + Polynomial.C phiThreeC0
 
-def intFibre (Φ : Polynomial (Polynomial ℤ)) (n : ℤ) : Polynomial ℤ :=
-  Φ.map (Polynomial.evalRingHom n)
-
 end ModularCurve

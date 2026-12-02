@@ -97,36 +97,6 @@ section Value
 
 variable {R : CommRingCat.{u}} [IsLocalRing R] {X Y : Scheme.{u}}
 
-theorem stalkClosedPointTo_germ_appIso_inv (ι : Y ⟶ X) [IsOpenImmersion ι] (l : Spec R ⟶ Y)
-    (w : Γ(Y, ⊤)) (h : (l ≫ ι).base (IsLocalRing.closedPoint R) ∈ ι ''ᵁ ⊤) :
-    Scheme.stalkClosedPointTo (l ≫ ι) (X.presheaf.germ (ι ''ᵁ ⊤) _ h ((ι.appIso ⊤).inv w)) =
-      Scheme.stalkClosedPointTo l (Y.presheaf.germ ⊤ _ trivial w) := by
-  rw [Scheme.stalkClosedPointTo_comp]
-  show Scheme.stalkClosedPointTo l (ι.stalkMap (l.base (IsLocalRing.closedPoint R))
-    (X.presheaf.germ (ι ''ᵁ ⊤) (ι.base (l.base (IsLocalRing.closedPoint R))) h ((ι.appIso ⊤).inv w))) = _
-  rw [Scheme.Hom.germ_stalkMap_apply, Scheme.Hom.appIso_inv_app_apply, TopCat.Presheaf.germ_res_apply]
-
-theorem stalkClosedPointTo_SpecMap_germ {A : CommRingCat.{u}} (φ : A ⟶ R) (b : A) :
-    Scheme.stalkClosedPointTo (Spec.map φ) ((Spec A).presheaf.germ ⊤ _ trivial ((Scheme.ΓSpecIso A).inv b)) =
-      φ b := by
-  rw [← CommRingCat.comp_apply, Scheme.germ_stalkClosedPointTo_Spec, CommRingCat.comp_apply,
-    Iso.inv_hom_id_apply]
-
-theorem stalkClosedPointTo_congr {g g' : Spec R ⟶ X} (hg : g = g') (U : X.Opens)
-    (h : g.base (IsLocalRing.closedPoint R) ∈ U) (h' : g'.base (IsLocalRing.closedPoint R) ∈ U) (s : Γ(X, U)) :
-    Scheme.stalkClosedPointTo g (X.presheaf.germ U _ h s) = Scheme.stalkClosedPointTo g' (X.presheaf.germ U _ h' s) := by
-  subst hg; rfl
-
-theorem stalkClosedPointTo_germ_app (y : Spec R ⟶ Y) (f : Y ⟶ X) (U : X.Opens)
-    (h : (y ≫ f).base (IsLocalRing.closedPoint R) ∈ U) :
-    ∀ s : Γ(X, U), Scheme.stalkClosedPointTo y (Y.presheaf.germ (f ⁻¹ᵁ U) (y.base (IsLocalRing.closedPoint R)) h (f.app U s)) =
-      Scheme.stalkClosedPointTo (y ≫ f) (X.presheaf.germ U _ h s) := by
-  intro s
-  rw [Scheme.stalkClosedPointTo_comp]
-  show _ = Scheme.stalkClosedPointTo y (f.stalkMap (y.base (IsLocalRing.closedPoint R))
-    (X.presheaf.germ U (f.base (y.base (IsLocalRing.closedPoint R))) h s))
-  rw [Scheme.Hom.germ_stalkMap_apply]
-
 end Value
 
 end PoleRead

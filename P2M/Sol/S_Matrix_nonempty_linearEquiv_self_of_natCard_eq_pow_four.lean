@@ -21,10 +21,6 @@ theorem e_add_f : e ℓ + f ℓ = 1 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [e, f]
 theorem e_mul_e : e ℓ * e ℓ = e ℓ := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [e, Matrix.mul_apply, Fin.sum_univ_two]
-theorem f_mul_f : f ℓ * f ℓ = f ℓ := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [f, Matrix.mul_apply, Fin.sum_univ_two]
-theorem e_mul_f : e ℓ * f ℓ = 0 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [e, f, Matrix.mul_apply, Fin.sum_univ_two]
 theorem f_mul_e : f ℓ * e ℓ = 0 := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [e, f, Matrix.mul_apply, Fin.sum_univ_two]
 theorem w_mul_w : w ℓ * w ℓ = 1 := by
@@ -61,7 +57,6 @@ theorem X_sc (X : Matrix (Fin 2) (Fin 2) (ZMod ℓ)) (c : ZMod ℓ) (v : V) : X 
   show X • ((algebraMap (ZMod ℓ) _ c) • v) = (algebraMap (ZMod ℓ) _ c) • (X • v)
   rw [← mul_smul, ← mul_smul, Algebra.commutes]
 
-theorem sc_add (c : ZMod ℓ) (u v : V) : sc V c (u + v) = sc V c u + sc V c v := smul_add _ _ _
 theorem sc_zero (c : ZMod ℓ) : sc V c (0 : V) = 0 := smul_zero _
 theorem mul_sc (c d : ZMod ℓ) (v : V) : sc V (c * d) v = sc V c (sc V d v) := by
   show (algebraMap (ZMod ℓ) _ (c * d)) • v = _; rw [map_mul, mul_smul]; rfl
@@ -74,7 +69,6 @@ theorem neg_sc (c : ZMod ℓ) (v : V) : sc V (-c) v = -(sc V c v) := by
 
 theorem e_add_f_smul (v : V) : e ℓ • v + f ℓ • v = v := by rw [← add_smul, e_add_f, one_smul]
 theorem e_e (v : V) : e ℓ • (e ℓ • v) = e ℓ • v := by rw [← mul_smul, e_mul_e]
-theorem e_f (v : V) : e ℓ • (f ℓ • v) = 0 := by rw [← mul_smul, e_mul_f, zero_smul]
 theorem f_e (v : V) : f ℓ • (e ℓ • v) = 0 := by rw [← mul_smul, f_mul_e, zero_smul]
 theorem w_w (v : V) : w ℓ • (w ℓ • v) = v := by rw [← mul_smul, w_mul_w, one_smul]
 theorem w_e (v : V) : w ℓ • (e ℓ • v) = f ℓ • (w ℓ • v) := by rw [← mul_smul, w_mul_e, mul_smul]

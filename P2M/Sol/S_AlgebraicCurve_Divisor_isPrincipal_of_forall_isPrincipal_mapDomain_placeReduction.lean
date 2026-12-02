@@ -64,19 +64,6 @@ theorem one_le_ord_of_mem_maximalIdeal (v : Place K F) {f : v.toValuationSubring
     exact (IsLocalRing.mem_maximalIdeal _ |>.1 hm) (hu ▸ u.isUnit)
   · exact_mod_cast hn
 
-theorem isUnit_algebraMap (v : Place K F) {c : K} (hc : c ≠ 0) :
-    IsUnit (⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring) := by
-  refine IsUnit.of_mul_eq_one ⟨algebraMap K F c⁻¹, v.algebraMap_mem' c⁻¹⟩ ?_
-  ext
-  simp [hc]
-
-theorem ord_algebraMap (v : Place K F) (c : K) : v.ord (algebraMap K F c) = 0 := by
-  by_cases hc : c = 0
-  · simp [hc]
-  · obtain ⟨u, hu⟩ := isUnit_algebraMap v hc
-    have := v.ord_coe_unit u
-    rwa [hu] at this
-
 theorem degree_eq_sum (hdeg : ∀ v : Place K F, v.deg = 1) (G : Divisor K F) :
     G.degree = G.sum fun _ n => n := by
   show (Finsupp.liftAddHom _) G = _
@@ -325,11 +312,6 @@ def compositeRing [IsAlgClosed E] (P : Place E FE) [Module.Finite E P.ResidueFie
         exact this.le
 
 variable [IsAlgClosed E]
-
-theorem mem_compositeRing_iff (P : Place E FE) [Module.Finite E P.ResidueField] (g : FE) :
-    g ∈ compositeRing A P ↔
-      ∃ a : E, a ∈ A ∧ P.toValuationSubring.valuation (g - algebraMap E FE a) < 1 :=
-  Iff.rfl
 
 variable {K : Type uK} {F : Type uF} [Field K] [Field F] [Algebra K F] [Algebra K E] [Algebra F FE]
   [Algebra K FE] [IsScalarTower K E FE] [IsScalarTower K F FE]

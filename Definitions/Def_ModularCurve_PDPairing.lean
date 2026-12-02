@@ -61,11 +61,6 @@ noncomputable def coresAdd (K : Subgroup G) [K.FiniteIndex] {B : Type*} [AddComm
     (φ : Additive ↥K →+ B) : Additive G →+ B :=
   MonoidHom.toAdditiveLeft (MonoidHom.transfer (AddMonoidHom.toMultiplicativeRight φ))
 
-theorem coresAdd_zero (K : Subgroup G) [K.FiniteIndex] {B : Type*} [AddCommGroup B] :
-    coresAdd K (0 : Additive ↥K →+ B) = 0 := by
-  simp only [coresAdd, toMultiplicativeRight_zero, transfer_one,
-    toAdditiveLeft_one]
-
 theorem coresAdd_add (K : Subgroup G) [K.FiniteIndex] {B : Type*} [AddCommGroup B]
     (φ ψ : Additive ↥K →+ B) : coresAdd K (φ + ψ) = coresAdd K φ + coresAdd K ψ := by
   simp only [coresAdd, toMultiplicativeRight_add, transfer_mul,
@@ -421,10 +416,6 @@ instance : Inv (CentralExt φ ψ) := ⟨fun x => (-x.1, x.2⁻¹)⟩
 
 theorem mul_def (x y : CentralExt φ ψ) :
     x * y = (x.1 + y.1 - omega φ ψ x.2 y.2, x.2 * y.2) := rfl
-
-theorem one_def : (1 : CentralExt φ ψ) = ((0 : R), (1 : Φ)) := rfl
-
-theorem inv_def (x : CentralExt φ ψ) : x⁻¹ = (-x.1, x.2⁻¹) := rfl
 
 instance : Group (CentralExt φ ψ) where
   mul_assoc x y z := by

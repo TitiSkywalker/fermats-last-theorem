@@ -108,56 +108,7 @@ end
 
 namespace Skel
 
-def conjEquiv {P : Type} [Group P] (H G₂ : Subgroup P) (p : P) (Γ' : Subgroup ↥G₂)
-    (hΓ' : ∀ x : ↥G₂, x ∈ Γ' ↔ p * (x : P) * p⁻¹ ∈ H)
-    (hHG₂ : ∀ h : P, h ∈ H → p⁻¹ * h * p ∈ G₂) : ↥Γ' ≃* ↥H where
-  toFun γ := ⟨p * ((γ : ↥G₂) : P) * p⁻¹, (hΓ' (γ : ↥G₂)).1 γ.2⟩
-  invFun h := ⟨⟨p⁻¹ * (h : P) * p, hHG₂ _ h.2⟩, (hΓ' _).2 (by
-    rw [show p * (p⁻¹ * (h : P) * p) * p⁻¹ = (h : P) by group]; exact h.2)⟩
-  left_inv γ := Subtype.ext (Subtype.ext (by
-    show p⁻¹ * (p * ((γ : ↥G₂) : P) * p⁻¹) * p = ((γ : ↥G₂) : P); group))
-  right_inv h := Subtype.ext (by show p * (p⁻¹ * (h : P) * p) * p⁻¹ = (h : P); group)
-  map_mul' γ γ' := Subtype.ext (by
-    show p * (((γ * γ' : ↥Γ') : ↥G₂) : P) * p⁻¹ = (p * ((γ : ↥G₂) : P) * p⁻¹) * (p * ((γ' : ↥G₂) : P) * p⁻¹)
-    rw [Subgroup.coe_mul, Subgroup.coe_mul]; group)
-
-theorem conjEquiv_apply_coe {P : Type} [Group P] (H G₂ : Subgroup P) (p : P) (Γ' : Subgroup ↥G₂)
-    (hΓ' : ∀ x : ↥G₂, x ∈ Γ' ↔ p * (x : P) * p⁻¹ ∈ H)
-    (hHG₂ : ∀ h : P, h ∈ H → p⁻¹ * h * p ∈ G₂) (γ : ↥Γ') :
-    ((conjEquiv H G₂ p Γ' hΓ' hHG₂ γ : ↥H) : P) = p * ((γ : ↥G₂) : P) * p⁻¹ := rfl
-
-noncomputable def qChar {H : Type} [Group H] {Z : Type} [AddCommGroup Z] [Module ℤ Z] {C : Type} [Field C] [Algebra ℚ C]
-    (Kp : IntermediateField ℚ C)
-    (Φ : Additive (Abelianization H) →+ Z) (qx : Z →ₗ[ℤ] Additive (↥Kp)ˣ) : H →* Cˣ :=
-  (Units.map ((algebraMap ↥Kp C : ↥Kp →+* C) : ↥Kp →* C)).comp
-    (AddMonoidHom.toMultiplicative (qx.toAddMonoidHom.comp (Φ.comp (MonoidHom.toAdditive (Abelianization.of (G := H))))))
-
-theorem qChar_apply {H : Type} [Group H] {Z : Type} [AddCommGroup Z] [Module ℤ Z] {C : Type} [Field C] [Algebra ℚ C]
-    (Kp : IntermediateField ℚ C)
-    (Φ : Additive (Abelianization H) →+ Z) (qx : Z →ₗ[ℤ] Additive (↥Kp)ˣ) (β : H) :
-    ((qChar Kp Φ qx β : Cˣ) : C) = (((Additive.toMul (qx (Φ (Additive.ofMul (Abelianization.of β)))) : (↥Kp)ˣ) : ↥Kp) : C) := rfl
-
-noncomputable def qCharInv {H : Type} [Group H] {Z : Type} [AddCommGroup Z] [Module ℤ Z] {C : Type} [Field C] [Algebra ℚ C]
-    (Kp : IntermediateField ℚ C)
-    (Φ : Additive (Abelianization H) →+ Z) (qx : Z →ₗ[ℤ] Additive (↥Kp)ˣ) : H →* Cˣ :=
-  (qChar Kp Φ qx)⁻¹
-
-theorem qCharInv_apply {H : Type} [Group H] {Z : Type} [AddCommGroup Z] [Module ℤ Z] {C : Type} [Field C] [Algebra ℚ C]
-    (Kp : IntermediateField ℚ C)
-    (Φ : Additive (Abelianization H) →+ Z) (qx : Z →ₗ[ℤ] Additive (↥Kp)ˣ) (β : H) :
-    ((qCharInv Kp Φ qx β : Cˣ) : C) = ((((Additive.toMul (qx (Φ (Additive.ofMul (Abelianization.of β)))) : (↥Kp)ˣ) : ↥Kp) : C))⁻¹ := by
-  rw [qCharInv, MonoidHom.inv_apply, Units.val_inv_eq_inv_val]
-  rfl
-
 end Skel
-
-theorem Skel.comp_transfer {G : Type*} [Group G] {H : Subgroup G} [H.FiniteIndex]
-    {A B : Type*} [CommGroup A] [CommGroup B] (ϕ : ↥H →* A) (f : A →* B) :
-    f.comp ϕ.transfer = (f.comp ϕ).transfer := by
-  ext g
-  rw [MonoidHom.comp_apply, MonoidHom.transfer_def ϕ default g, MonoidHom.transfer_def (f.comp ϕ) default g]
-  unfold Subgroup.leftTransversals.diff
-  simp only [map_prod, MonoidHom.comp_apply]
 
 section
 open MulAction
@@ -169,74 +120,6 @@ section Tree
 
 variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
   (hT : 𝒯.IsTree) [DecidableEq (QuotEdge G 𝒯)] {E : Type} (orb : E → QuotEdge G 𝒯)
-
-noncomputable def treePath (v₀ x : W) : 𝒯.Path v₀ x := somePath (hT.connected.preconnected v₀ x)
-
-noncomputable def pot (v₀ x : W) : E → ℤ := walkCycle 𝒯 orb (treePath 𝒯 hT v₀ x : 𝒯.Walk v₀ x)
-
-theorem pot_self (v₀ : W) : pot 𝒯 hT orb v₀ v₀ = 0 := by
-  unfold pot
-  rw [hT.isAcyclic.path_unique (treePath 𝒯 hT v₀ v₀) SimpleGraph.Path.nil]
-  exact walkCycle_nil 𝒯 orb v₀
-
-theorem pot_adj (v₀ : W) {u w : W} (h : 𝒯.Adj u w) :
-    pot 𝒯 hT orb v₀ w = pot 𝒯 hT orb v₀ u +
-      walkCycle 𝒯 orb (SimpleGraph.Walk.cons h SimpleGraph.Walk.nil : 𝒯.Walk u w) := by
-  classical
-  unfold pot
-  set P := treePath 𝒯 hT v₀ u with hP
-  by_cases hw : w ∈ (P : 𝒯.Walk v₀ u).support
-  · have hspec := SimpleGraph.Walk.take_spec (P : 𝒯.Walk v₀ u) hw
-    have htake : (P : 𝒯.Walk v₀ u).takeUntil w hw = (treePath 𝒯 hT v₀ w : 𝒯.Walk v₀ w) :=
-      congrArg Subtype.val (hT.isAcyclic.path_unique ⟨_, P.2.takeUntil hw⟩ (treePath 𝒯 hT v₀ w))
-    have hdrop : (P : 𝒯.Walk v₀ u).dropUntil w hw =
-        (SimpleGraph.Walk.cons h.symm SimpleGraph.Walk.nil : 𝒯.Walk w u) :=
-      congrArg Subtype.val (hT.isAcyclic.path_unique ⟨_, P.2.dropUntil hw⟩ (SimpleGraph.Path.singleton h.symm))
-    rw [← hspec, walkCycle_append, htake, hdrop]
-    have hrev : (SimpleGraph.Walk.cons h.symm SimpleGraph.Walk.nil : 𝒯.Walk w u) =
-        (SimpleGraph.Walk.cons h SimpleGraph.Walk.nil : 𝒯.Walk u w).reverse := by
-      simp
-    rw [hrev, walkCycle_reverse]
-    abel
-  · have hpath : ((P : 𝒯.Walk v₀ u).concat h).IsPath := (SimpleGraph.Walk.concat_isPath_iff h).mpr ⟨P.2, hw⟩
-    have := hT.isAcyclic.path_unique ⟨_, hpath⟩ (treePath 𝒯 hT v₀ w)
-    rw [← congrArg Subtype.val this]
-    show walkCycle 𝒯 orb ((P : 𝒯.Walk v₀ u).concat h) = _
-    rw [SimpleGraph.Walk.concat_eq_append, walkCycle_append]
-
-theorem walkCycle_eq_pot_sub_pot (v₀ : W) {x y : W} (p : 𝒯.Walk x y) :
-    walkCycle 𝒯 orb p = pot 𝒯 hT orb v₀ y - pot 𝒯 hT orb v₀ x := by
-  induction p with
-  | nil => rw [walkCycle_nil, sub_self]
-  | @cons u w z h p ih =>
-    have : (SimpleGraph.Walk.cons h p : 𝒯.Walk u z) =
-        (SimpleGraph.Walk.cons h SimpleGraph.Walk.nil : 𝒯.Walk u w).append p := rfl
-    rw [this, walkCycle_append, ih, pot_adj 𝒯 hT orb v₀ h]
-    abel
-
-theorem pathCycle_eq_pot (v₀ : W) (g : G) : pathCycle 𝒯 orb v₀ g = pot 𝒯 hT orb v₀ (g • v₀) :=
-  pathCycle_eq_walkCycle 𝒯 orb hT.isAcyclic v₀ g (treePath 𝒯 hT v₀ (g • v₀))
-
-theorem walkCycle_copy {u v u' v' : W} (p : 𝒯.Walk u v) (hu : u = u') (hv : v = v') :
-    walkCycle 𝒯 orb (p.copy hu hv) = walkCycle 𝒯 orb p := by
-  subst hu hv; rfl
-
-include hT in
-
-theorem pathCycle_mul (v₀ : W) (g h : G) :
-    pathCycle 𝒯 orb v₀ (g * h) = pathCycle 𝒯 orb v₀ g + pathCycle 𝒯 orb v₀ h := by
-  rw [pathCycle_eq_pot 𝒯 hT, pathCycle_eq_pot 𝒯 hT, pathCycle_eq_pot 𝒯 hT]
-  have h1 := walkCycle_eq_pot_sub_pot 𝒯 hT orb v₀
-    ((((treePath 𝒯 hT v₀ (h • v₀) : 𝒯.Walk v₀ (h • v₀)).map (smulHom g)).copy rfl (mul_smul g h v₀).symm))
-  rw [walkCycle_copy, walkCycle_map_smulHom] at h1
-  change pot 𝒯 hT orb v₀ (h • v₀) = _ at h1
-  simp only [smulHom_apply] at h1
-  rw [h1]
-  abel
-
-include hT in
-theorem pathCycle_one (v₀ : W) : pathCycle 𝒯 orb v₀ 1 = 0 := by
-  rw [pathCycle_eq_pot 𝒯 hT, one_smul, pot_self]
 
 end Tree
 
@@ -251,17 +134,6 @@ section generic
 variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
   (Γ' : Subgroup G) [GraphAction ↥Γ' 𝒯]
 
-theorem subgroup_smul_dart (γ : ↥Γ') (d : 𝒯.Dart) : γ • d = (γ : G) • d := rfl
-
-theorem mk_out_eq (d : 𝒯.Dart) :
-    (Quotient.mk (orbitRel G 𝒯.Dart) ((Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d : QuotEdge ↥Γ' 𝒯).out) : QuotEdge G 𝒯) =
-      Quotient.mk (orbitRel G 𝒯.Dart) d := by
-  have h : (orbitRel ↥Γ' 𝒯.Dart) ((Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d : QuotEdge ↥Γ' 𝒯).out) d :=
-    Quotient.mk_out d
-  rw [orbitRel_apply, mem_orbit_iff] at h
-  obtain ⟨γ, hγ⟩ := h
-  rw [← hγ, subgroup_smul_dart, quotEdge_mk_smul]
-
 theorem tau_out_fst_eq (τ : W → ZMod 2) (hτ : ∀ (g : G) (w : W), τ (g • w) = τ w) (d : 𝒯.Dart) :
     τ ((Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯).out).fst = τ d.fst := by
   have h : (orbitRel G 𝒯.Dart) ((Quotient.mk (orbitRel G 𝒯.Dart) d : QuotEdge G 𝒯).out) d := Quotient.mk_out d
@@ -271,104 +143,14 @@ theorem tau_out_fst_eq (τ : W → ZMod 2) (hτ : ∀ (g : G) (w : W), τ (g •
 
 end generic
 
-theorem sum_list_map_sum {ι α β : Type} [AddCommMonoid β] (s : Finset ι) (l : List α) (f : ι → α → β) :
-    ∑ i ∈ s, (l.map (f i)).sum = (l.map fun a => ∑ i ∈ s, f i a).sum := by
-  induction l with
-  | nil => simp
-  | cons a l ih => simp [Finset.sum_add_distrib, ih]
-
 end NatOmegaBS
 
 namespace NatOmegaPull
-
-theorem transfer_eq_prod_of_section {G : Type} [Group G] (H : Subgroup G) [H.FiniteIndex] [Fintype (G ⧸ H)]
-    {A : Type} [CommGroup A] (ϕ : ↥H →* A) (s : G ⧸ H → G) (hs : ∀ q : G ⧸ H, (QuotientGroup.mk (s q) : G ⧸ H) = q)
-    (g : G) :
-    ∃ u : G ⧸ H → ↥H, (∀ q, (u q : G) = (s q)⁻¹ * (g * s (g⁻¹ • q))) ∧ MonoidHom.transfer ϕ g = ∏ q, ϕ (u q) := by
-  classical
-  have hmem : ∀ q : G ⧸ H, (s q)⁻¹ * (g * s (g⁻¹ • q)) ∈ H := by
-    intro q
-    rw [← QuotientGroup.eq, hs, ← smul_eq_mul, ← MulAction.Quotient.smul_coe, hs, smul_inv_smul]
-  refine ⟨fun q => ⟨_, hmem q⟩, fun q => rfl, ?_⟩
-  let T : H.LeftTransversal := ⟨Set.range s, Subgroup.isComplement_range_left hs⟩
-  rw [MonoidHom.transfer_def ϕ T g]
-  unfold Subgroup.leftTransversals.diff
-  dsimp only
-  refine Finset.prod_congr (Finset.ext fun q => by simp) fun q _ => congrArg ϕ (Subtype.ext ?_)
-  show ((T.2.leftQuotientEquiv q : G))⁻¹ * ((g • T).2.leftQuotientEquiv q : G) = (s q)⁻¹ * (g * s (g⁻¹ • q))
-  rw [Subgroup.smul_apply_eq_smul_apply_inv_smul, smul_eq_mul]
-  erw [Subgroup.IsComplement.leftQuotientEquiv_apply hs, Subgroup.IsComplement.leftQuotientEquiv_apply hs]
-
-theorem map_ofMul_prod {M A : Type} [CommMonoid M] [AddCommMonoid A] (Φ : Additive M →+ A) {ι : Type}
-    (s : Finset ι) (f : ι → M) :
-    Φ (Additive.ofMul (∏ i ∈ s, f i)) = ∑ i ∈ s, Φ (Additive.ofMul (f i)) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert i s hi ih => rw [Finset.prod_insert hi, Finset.sum_insert hi, ofMul_mul, map_add, ih]
 
 section Count
 
 variable {G : Type} [Group G] {W : Type} [MulAction G W] (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
   (Γ' : Subgroup G) [GraphAction ↥Γ' 𝒯]
-
-theorem sum_ite_mk_smul_eq [Fintype (G ⧸ Γ')] [DecidableEq (QuotEdge G 𝒯)] [DecidableEq (QuotEdge ↥Γ' 𝒯)] (s : G ⧸ Γ' → G) (hs : ∀ q : G ⧸ Γ', (QuotientGroup.mk (s q) : G ⧸ Γ') = q)
-    (d₁ : 𝒯.Dart) (hfree : stabilizer G d₁ = ⊥) (x : 𝒯.Dart) :
-    (∑ q : G ⧸ Γ', if (Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) ((s q)⁻¹ • x) : QuotEdge ↥Γ' 𝒯) =
-        Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d₁ then (1 : ℤ) else 0) =
-      if (Quotient.mk (orbitRel G 𝒯.Dart) x : QuotEdge G 𝒯) = Quotient.mk (orbitRel G 𝒯.Dart) d₁ then 1 else 0 := by
-  classical
-
-  have hiff : ∀ q : G ⧸ Γ', (Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) ((s q)⁻¹ • x) : QuotEdge ↥Γ' 𝒯) =
-      Quotient.mk (orbitRel ↥Γ' 𝒯.Dart) d₁ ↔ ∃ h : ↥Γ', x = (s q * (h : G)) • d₁ := by
-    intro q
-    rw [Quotient.eq]
-    change (s q)⁻¹ • x ∈ orbit ↥Γ' d₁ ↔ _
-    rw [mem_orbit_iff]
-    constructor
-    · rintro ⟨h, hh⟩
-      refine ⟨h, ?_⟩
-      rw [mul_smul, ← NatOmegaBS.subgroup_smul_dart 𝒯 Γ' h d₁, hh, smul_inv_smul]
-    · rintro ⟨h, hh⟩
-      refine ⟨h, ?_⟩
-      rw [hh, mul_smul, inv_smul_smul, NatOmegaBS.subgroup_smul_dart 𝒯 Γ' h d₁]
-  by_cases hx : (Quotient.mk (orbitRel G 𝒯.Dart) x : QuotEdge G 𝒯) = Quotient.mk (orbitRel G 𝒯.Dart) d₁
-  · rw [if_pos hx]
-    have hx' : x ∈ orbit G d₁ := by rwa [Quotient.eq] at hx
-    obtain ⟨g, rfl⟩ := mem_orbit_iff.mp hx'
-
-    have hq₀ : ∃ h : ↥Γ', g • d₁ = (s (QuotientGroup.mk g) * (h : G)) • d₁ := by
-      have hmem : (s (QuotientGroup.mk g))⁻¹ * g ∈ Γ' := by rw [← QuotientGroup.eq, hs]
-      exact ⟨⟨_, hmem⟩, by rw [mul_inv_cancel_left]⟩
-    rw [Finset.sum_eq_single_of_mem (QuotientGroup.mk g) (Finset.mem_univ _)]
-    · rw [if_pos ((hiff _).mpr hq₀)]
-    · intro q _ hq
-      rw [if_neg]
-      intro h
-      obtain ⟨h', hh'⟩ := (hiff q).mp h
-
-      have hstab : g⁻¹ * (s q * (h' : G)) ∈ stabilizer G d₁ := by
-        rw [mem_stabilizer_iff, mul_smul, ← hh', inv_smul_smul]
-      rw [hfree, Subgroup.mem_bot] at hstab
-      have hg : s q * (h' : G) = g := (inv_mul_eq_one.mp hstab).symm
-      apply hq
-      rw [← hs q, ← hg, QuotientGroup.mk_mul_of_mem _ h'.2]
-  · rw [if_neg hx]
-    refine Finset.sum_eq_zero fun q _ => ?_
-    rw [if_neg]
-    intro h
-    obtain ⟨h', hh'⟩ := (hiff q).mp h
-    apply hx
-    rw [hh', quotEdge_mk_smul]
-
-theorem walkCycle_map_smulHom_apply [DecidableEq (QuotEdge ↥Γ' 𝒯)] {E : Type} (orb : E → QuotEdge ↥Γ' 𝒯)
-    (g : G) {u v : W} (p : 𝒯.Walk u v) (e : E) :
-    walkCycle 𝒯 orb (p.map (smulHom (𝒯 := 𝒯) g)) e = (p.darts.map fun d => dartIndex 𝒯 (orb e) (g • d)).sum := by
-  induction p with
-  | nil => simp [walkCycle]
-  | cons h p ih =>
-    rw [SimpleGraph.Walk.map_cons, walkCycle_cons, ih, SimpleGraph.Walk.darts_cons, List.map_cons, List.sum_cons]
-    rfl
 
 end Count
 

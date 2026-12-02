@@ -29,46 +29,6 @@ noncomputable abbrev rM {V W : X.Opens} (h : V ≤ W) : Γ(M, W) → Γ(M, V) :=
 
 noncomputable abbrev rO {V W : X.Opens} (h : V ≤ W) : Γ(X, W) → Γ(X, V) := fun g => X.presheaf.map (homOfLE h).op g
 
-theorem rM_rM {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (y : Γ(M, V₁)) :
-    rM M h₃₂ (rM M h₂₁ y) = rM M (h₃₂.trans h₂₁) y := by
-  show (M.presheaf.map (homOfLE h₂₁).op ≫ M.presheaf.map (homOfLE h₃₂).op) y = _
-  rw [← Functor.map_comp]; rfl
-
-omit M in
-theorem rO_rO {V₁ V₂ V₃ : X.Opens} (h₂₁ : V₂ ≤ V₁) (h₃₂ : V₃ ≤ V₂) (g : Γ(X, V₁)) :
-    rO h₃₂ (rO h₂₁ g) = rO (h₃₂.trans h₂₁) g := by
-  show (X.presheaf.map (homOfLE h₂₁).op ≫ X.presheaf.map (homOfLE h₃₂).op).hom g = _
-  rw [← Functor.map_comp]; rfl
-
-theorem rM_self {V : X.Opens} (h : V ≤ V) (y : Γ(M, V)) : rM M h y = y := by
-  show (M.presheaf.map (homOfLE h).op) y = y
-  rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, M.presheaf.map_id]; rfl
-
-omit M in
-theorem rO_self {V : X.Opens} (h : V ≤ V) (g : Γ(X, V)) : rO h g = g := by
-  show (X.presheaf.map (homOfLE h).op).hom g = g
-  rw [Subsingleton.elim (homOfLE h) (𝟙 V), op_id, X.presheaf.map_id]; rfl
-
-theorem rM_smul {V W : X.Opens} (h : V ≤ W) (g : Γ(X, W)) (y : Γ(M, W)) :
-    rM M h (g • y) = rO h g • rM M h y := M.map_smul _ _ _
-
-theorem rM_add {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
-    rM M h (y + y') = rM M h y + rM M h y' := map_add _ _ _
-
-theorem rM_zero {V W : X.Opens} (h : V ≤ W) : rM M h (0 : Γ(M, W)) = 0 := map_zero _
-
-theorem rM_sub {V W : X.Opens} (h : V ≤ W) (y y' : Γ(M, W)) :
-    rM M h (y - y') = rM M h y - rM M h y' := map_sub _ _ _
-
-omit M in
-theorem rO_one {V W : X.Opens} (h : V ≤ W) : rO h (1 : Γ(X, W)) = 1 := map_one _
-
-omit M in
-theorem rO_mul {V W : X.Opens} (h : V ≤ W) (a b : Γ(X, W)) : rO h (a * b) = rO h a * rO h b := map_mul _ _ _
-
-omit M in
-theorem rO_zero {V W : X.Opens} (h : V ≤ W) : rO h (0 : Γ(X, W)) = 0 := map_zero _
-
 section Transport
 
 variable (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
@@ -82,122 +42,8 @@ theorem hat_le {W : X.Opens} (hWV : W ≤ V) : V.ι ''ᵁ V.ι ⁻¹ᵁ W ≤ W 
 noncomputable def eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
   (e.hom.app (V.ι ⁻¹ᵁ W)).hom m
 
-noncomputable def eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W) :=
-  (e.inv.app (V.ι ⁻¹ᵁ W)).hom a
-
-theorem eInv_eApp (W : X.Opens) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eInv M V e W (eApp M V e W m) = m := by
-  show (e.hom.app (V.ι ⁻¹ᵁ W) ≫ e.inv.app (V.ι ⁻¹ᵁ W)).hom m = m
-  rw [← Hom.comp_app, e.hom_inv_id, Hom.id_app]; rfl
-
-theorem eApp_eInv (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) : eApp M V e W (eInv M V e W a) = a := by
-  show (e.inv.app (V.ι ⁻¹ᵁ W) ≫ e.hom.app (V.ι ⁻¹ᵁ W)).hom a = a
-  rw [← Hom.comp_app, e.inv_hom_id, Hom.id_app]; rfl
-
-theorem eApp_zero (W : X.Opens) : eApp M V e W 0 = 0 := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_zero
-
-theorem eApp_add (W : X.Opens) (m m' : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    eApp M V e W (m + m') = eApp M V e W m + eApp M V e W m' := (e.hom.app (V.ι ⁻¹ᵁ W)).hom.map_add m m'
-
-theorem eApp_injective (W : X.Opens) : Function.Injective (eApp M V e W) :=
-  Function.LeftInverse.injective (eInv_eApp M V e W)
-
-theorem restrict_smul_eq (W' : V.toScheme.Opens) (b : Γ(V.toScheme, W')) (m : Γ(M.restrict V.ι, W')) :
-    (HSMul.hSMul (α := Γ(V.toScheme, W')) (β := Γ(M.restrict V.ι, W')) b m : Γ(M, V.ι ''ᵁ W'))
-      = HSMul.hSMul (α := Γ(X, V.ι ''ᵁ W')) (β := Γ(M, V.ι ''ᵁ W')) ((Scheme.Hom.appIso V.ι W').inv b) m := rfl
-
-theorem eApp_smul (W : X.Opens) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    eApp M V e W (a • m) = a * eApp M V e W m := by
-  have hinv : (Scheme.Hom.appIso V.ι (V.ι ⁻¹ᵁ W)).inv a = a := by
-    rw [Scheme.Opens.ι_appIso]; rfl
-  have h := Hom.app_smul e.hom (U := V.ι ⁻¹ᵁ W) a m
-  have hl := restrict_smul_eq M V (V.ι ⁻¹ᵁ W) a m
-  rw [hinv] at hl
-  unfold eApp
-  rw [← hl]
-  exact h.trans rfl
-
-theorem eApp_res {W₁ W₂ : X.Opens} (h : W₂ ≤ W₁) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W₁)) :
-    eApp M V e W₂ (rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) m)
-      = rO (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (eApp M V e W₁ m) := by
-  have hnat := e.hom.mapPresheaf.naturality (homOfLE (Scheme.Hom.preimage_mono V.ι h)).op
-  have hx := ConcreteCategory.congr_hom hnat m
-  simp only [ConcreteCategory.comp_apply, mapPresheaf_app] at hx
-  have e1 : (Scheme.Hom.opensFunctor V.ι).map (homOfLE (Scheme.Hom.preimage_mono V.ι h))
-      = homOfLE (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) := Subsingleton.elim _ _
-  rw [restrict_map, e1] at hx
-  exact hx
-
 noncomputable def ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : Γ(X, W) :=
   rO (le_hat V hWV) (eApp M V e W (rM M (hat_le V hWV) m))
-
-noncomputable def ψinv {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : Γ(M, W) :=
-  rM M (le_hat V hWV) (eInv M V e W (rO (hat_le V hWV) a))
-
-theorem rM_roundtrip {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : rM M (le_hat V hWV) (rM M (hat_le V hWV) m) = m := by
-  rw [rM_rM, rM_self]
-theorem rM_roundtrip' {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    rM M (hat_le V hWV) (rM M (le_hat V hWV) m) = m := by
-  rw [rM_rM, rM_self]
-omit M e in
-theorem rO_roundtrip {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : rO (le_hat V hWV) (rO (hat_le V hWV) a) = a := by
-  rw [rO_rO, rO_self]
-omit M e in
-theorem rO_roundtrip' {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, V.ι ''ᵁ V.ι ⁻¹ᵁ W)) :
-    rO (hat_le V hWV) (rO (le_hat V hWV) a) = a := by
-  rw [rO_rO, rO_self]
-
-theorem ψ_ψinv {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) : ψ M V e hWV (ψinv M V e hWV a) = a := by
-  simp only [ψ, ψinv]
-  rw [rM_roundtrip' M V hWV, eApp_eInv, rO_roundtrip V hWV]
-
-theorem ψinv_ψ {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) : ψinv M V e hWV (ψ M V e hWV m) = m := by
-  simp only [ψ, ψinv]
-  rw [rO_roundtrip' V hWV, eInv_eApp, rM_roundtrip M V hWV]
-
-theorem ψ_injective {W : X.Opens} (hWV : W ≤ V) : Function.Injective (ψ M V e hWV) :=
-  Function.LeftInverse.injective (ψinv_ψ M V e hWV)
-
-theorem ψ_zero {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV 0 = 0 := by
-  simp only [ψ]
-  show rO (le_hat V hWV) (eApp M V e W ((M.presheaf.map _) 0)) = 0
-  rw [map_zero, eApp_zero]; exact map_zero _
-
-theorem ψ_add {W : X.Opens} (hWV : W ≤ V) (m m' : Γ(M, W)) :
-    ψ M V e hWV (m + m') = ψ M V e hWV m + ψ M V e hWV m' := by
-  simp only [ψ]
-  rw [rM_add, eApp_add]
-  exact map_add _ _ _
-
-theorem ψ_smul {W : X.Opens} (hWV : W ≤ V) (a : Γ(X, W)) (m : Γ(M, W)) :
-    ψ M V e hWV (a • m) = a * ψ M V e hWV m := by
-  simp only [ψ]
-  rw [rM_smul, eApp_smul]
-  show (X.presheaf.map _).hom (_ * _) = a * _
-  rw [map_mul]
-  congr 1
-  exact rO_roundtrip V hWV a
-
-theorem ψ_res {W₁ W₂ : X.Opens} (h₁ : W₁ ≤ V) (h : W₂ ≤ W₁) (m : Γ(M, W₁)) :
-    ψ M V e (h.trans h₁) (rM M h m) = rO h (ψ M V e h₁ m) := by
-  simp only [ψ]
-  have lhs : rM M (hat_le V (h.trans h₁)) (rM M h m)
-      = rM M (Scheme.Hom.image_mono V.ι (Scheme.Hom.preimage_mono V.ι h)) (rM M (hat_le V h₁) m) := by
-    rw [rM_rM, rM_rM]
-  rw [lhs, eApp_res M V e h, rO_rO, rO_rO]
-
-noncomputable def frame : Γ(M, V) := ψinv M V e le_rfl 1
-
-theorem ψ_frame : ψ M V e le_rfl (frame M V e) = 1 := ψ_ψinv M V e le_rfl 1
-
-theorem ψ_rM_frame {W : X.Opens} (hWV : W ≤ V) : ψ M V e hWV (rM M hWV (frame M V e)) = 1 := by
-  have h := ψ_res M V e le_rfl hWV (frame M V e)
-  rw [ψ_frame, rO_one] at h
-  exact h
-
-theorem eq_smul_frame {W : X.Opens} (hWV : W ≤ V) (m : Γ(M, W)) :
-    m = ψ M V e hWV m • rM M hWV (frame M V e) := by
-  apply ψ_injective M V e hWV
-  rw [ψ_smul, ψ_rM_frame, mul_one]
 
 end Transport
 
@@ -206,37 +52,9 @@ section Integral
 variable [IsIntegral X]
 
 omit M in
-theorem nonempty_inf (U W : X.Opens) [hU : Nonempty U] [hW : Nonempty W] : Nonempty (U ⊓ W : X.Opens) := by
-  obtain ⟨⟨u, hu⟩⟩ := hU
-  obtain ⟨⟨w, hw⟩⟩ := hW
-  obtain ⟨z, hz⟩ := nonempty_preirreducible_inter U.isOpen W.isOpen ⟨u, hu⟩ ⟨w, hw⟩
-  exact ⟨⟨z, hz⟩⟩
-
-omit M in
 
 noncomputable abbrev alg (U : X.Opens) [Nonempty U] (a : Γ(X, U)) : X.functionField :=
   (X.germToFunctionField U).hom a
-
-omit M in
-theorem alg_rO {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) (a : Γ(X, U)) :
-    alg W (rO h a) = alg U a := by
-  show (X.presheaf.map (homOfLE h).op ≫ X.germToFunctionField W).hom a = _
-  unfold Scheme.germToFunctionField
-  rw [TopCat.Presheaf.germ_res]
-
-omit M in
-theorem alg_injective (U : X.Opens) [Nonempty U] : Function.Injective (alg (X := X) U) :=
-  Scheme.germToFunctionField_injective X U
-
-omit M in
-theorem rO_injective {U W : X.Opens} [Nonempty U] [Nonempty W] (h : W ≤ U) :
-    Function.Injective (rO (X := X) h) := by
-  intro a b hab
-  apply alg_injective U
-  rw [← alg_rO h, ← alg_rO h, hab]
-
-omit M in
-theorem alg_one (U : X.Opens) [Nonempty U] : alg U (1 : Γ(X, U)) = 1 := map_one _
 
 omit M in
 theorem alg_zero (U : X.Opens) [Nonempty U] : alg U (0 : Γ(X, U)) = 0 := map_zero _
@@ -254,45 +72,6 @@ section Places
 open AlgebraicCurve WithZero
 
 variable {K : Type u} [Field K] (x : X ⟶ Spec (CommRingCat.of K)) [IsIntegral X] [SmoothOfRelativeDimension 1 x]
-
-omit M in
-
-theorem adicValuation_alg_le_one (W : X.Opens) (y : X) (hyW : y ∈ W) (hy : IsClosed ({y} : Set X))
-    (v : letI := (baseToFunctionField x).toAlgebra; Place K X.functionField)
-    (hv : letI := (baseToFunctionField x).toAlgebra
-      (algebraMap (X.presheaf.stalk y) X.functionField).range = v.toValuationSubring.toSubring)
-    (a : Γ(X, W)) :
-    letI := (baseToFunctionField x).toAlgebra
-    haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
-    v.adicValuation (alg W a) ≤ 1 := by
-  letI := (baseToFunctionField x).toAlgebra
-  haveI : Nonempty W := ⟨⟨y, hyW⟩⟩
-
-  obtain ⟨W', hW'aff, hyW', hW'W⟩ :=
-    (Opens.isBasis_iff_nbhd.mp X.isBasis_affineOpens) hyW
-  haveI : Nonempty W' := ⟨⟨y, hyW'⟩⟩
-  rw [← alg_rO hW'W a]
-  apply (Place.mem_iff_adicValuation_le_one v).mp
-  have hmem : alg W' (rO hW'W a) ∈ (algebraMap Γ(X, W') X.functionField).range := ⟨rO hW'W a, rfl⟩
-  rw [range_algebraMap_functionField_eq_iInf_of_isAffineOpen x W' hW'aff] at hmem
-  have h2 := (Subring.mem_iInf.mp hmem) v
-  have h3 := (Subring.mem_iInf.mp h2) ⟨y, hyW', hy, hv⟩
-  exact h3
-
-def IsGeneratorAt (U : X.Opens) (s : Γ(M, U)) (y : X) : Prop :=
-  ∀ (W : X.Opens) (h : W ≤ U), y ∈ W → ∀ m : Γ(M, W), ∃ a : Γ(X, W), m = a • rM M h s
-
-omit x [IsIntegral X] in
-theorem isGeneratorAt_frame (V : X.Opens) (e : M.restrict V.ι ≅ SheafOfModules.unit V.toScheme.ringCatSheaf)
-    (y : X) : IsGeneratorAt M V (frame M V e) y :=
-  fun _ h _ m => ⟨ψ M V e h m, eq_smul_frame M V e h m⟩
-
-omit x [IsIntegral X] in
-theorem isGeneratorAt_rM {U W : X.Opens} (h : W ≤ U) (s : Γ(M, U)) (y : X) (hs : IsGeneratorAt M U s y) :
-    IsGeneratorAt M W (rM M h s) y := by
-  intro W' h' hyW' m
-  obtain ⟨a, ha⟩ := hs W' (h'.trans h) hyW' m
-  exact ⟨a, by rw [rM_rM]; exact ha⟩
 
 end Places
 

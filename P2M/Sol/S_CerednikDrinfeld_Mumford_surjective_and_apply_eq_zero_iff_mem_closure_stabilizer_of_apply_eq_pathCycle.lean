@@ -191,22 +191,6 @@ theorem pathCycle_eq_walkCycle' (hT : 𝒯.IsTree) {E : Type} (orb : E → QuotE
   rw [pathCycle, dif_pos p.reachable]
   exact walkCycle_eq_of_isAcyclic 𝒯 hT.isAcyclic orb _ _
 
-theorem pathCycle_one (hT : 𝒯.IsTree) {E : Type} (orb : E → QuotEdge G 𝒯) (v₀ : W) :
-    pathCycle 𝒯 orb v₀ (1 : G) = 0 := by
-  rw [pathCycle_eq_walkCycle' 𝒯 hT orb v₀ 1 ((SimpleGraph.Walk.nil : 𝒯.Walk v₀ v₀).copy rfl (one_smul G v₀).symm),
-    walkCycle_copy, walkCycle_nil]
-
-theorem pathCycle_mul (hT : 𝒯.IsTree) {E : Type} (orb : E → QuotEdge G 𝒯) (v₀ : W) (g k : G) :
-    pathCycle 𝒯 orb v₀ (g * k) = pathCycle 𝒯 orb v₀ g + pathCycle 𝒯 orb v₀ k := by
-  let pg : 𝒯.Walk v₀ (g • v₀) := (hT.connected.preconnected v₀ (g • v₀)).some
-  let pk : 𝒯.Walk v₀ (k • v₀) := (hT.connected.preconnected v₀ (k • v₀)).some
-  let pk' : 𝒯.Walk (g • v₀) (g • k • v₀) := (pk.map (smulHom g)).copy (smulHom_apply 𝒯 g v₀)
-    (smulHom_apply 𝒯 g (k • v₀))
-  let q : 𝒯.Walk v₀ ((g * k) • v₀) := (pg.append pk').copy rfl (mul_smul g k v₀).symm
-  rw [pathCycle_eq_walkCycle' 𝒯 hT orb v₀ (g * k) q, walkCycle_copy, walkCycle_append, walkCycle_copy,
-    walkCycle_map_smulHom, ← pathCycle_eq_walkCycle' 𝒯 hT orb v₀ g pg,
-    ← pathCycle_eq_walkCycle' 𝒯 hT orb v₀ k pk]
-
 end ChainInv
 
 section Coord
@@ -224,24 +208,9 @@ theorem coord_spec (w : W) : coord G w • (Quotient.mk (orbitRel G W) w).out = 
 
 variable {G}
 
-theorem coord_unique (hfree : ∀ w : W, stabilizer G w = ⊥) {w : W} {x : G}
-    (hx : x • (Quotient.mk (orbitRel G W) w).out = w) : x = coord G w := by
-  have h2 := coord_spec G w
-  have hmem : (coord G w)⁻¹ * x ∈ stabilizer G (Quotient.mk (orbitRel G W) w).out := by
-    rw [mem_stabilizer_iff, mul_smul, hx, inv_smul_eq_iff]
-    exact h2.symm
-  rw [hfree, Subgroup.mem_bot] at hmem
-  exact (inv_mul_eq_one.mp hmem).symm
-
 theorem quotVert_mk_smul (k : G) (w : W) :
     Quotient.mk (orbitRel G W) (k • w) = Quotient.mk (orbitRel G W) w :=
   Quotient.sound (mem_orbit w k)
-
-theorem coord_smul (hfree : ∀ w : W, stabilizer G w = ⊥) (k : G) (w : W) :
-    coord G (k • w) = k * coord G w := by
-  symm
-  apply coord_unique hfree
-  rw [quotVert_mk_smul, mul_smul, coord_spec]
 
 variable (G) (𝒯 : SimpleGraph W) [GraphAction G 𝒯]
 
@@ -249,19 +218,9 @@ noncomputable def lab (d : 𝒯.Dart) : G := (coord G d.fst)⁻¹ * coord G d.sn
 
 variable {G}
 
-theorem lab_smul (hfree : ∀ w : W, stabilizer G w = ⊥) (k : G) (d : 𝒯.Dart) :
-    lab G 𝒯 (k • d) = lab G 𝒯 d := by
-  simp only [lab, smul_dart_fst, smul_dart_snd, coord_smul hfree, mul_inv_rev]
-  rw [mul_assoc, inv_mul_cancel_left]
-
 theorem lab_symm (d : 𝒯.Dart) : lab G 𝒯 d.symm = (lab G 𝒯 d)⁻¹ := by
   change (coord G d.snd)⁻¹ * coord G d.fst = ((coord G d.fst)⁻¹ * coord G d.snd)⁻¹
   rw [mul_inv_rev, inv_inv]
-
-theorem lab_out_mk (hfree : ∀ w : W, stabilizer G w = ⊥) (d : 𝒯.Dart) :
-    lab G 𝒯 (Quotient.mk (orbitRel G 𝒯.Dart) d).out = lab G 𝒯 d := by
-  obtain ⟨k, hk⟩ := mem_orbit_iff.mp (orbitRel_apply.mp (Quotient.mk_out (s := orbitRel G 𝒯.Dart) d))
-  rw [← hk, lab_smul 𝒯 hfree]
 
 end Coord
 
@@ -303,12 +262,6 @@ theorem eOf_eq_iff (d : 𝒯.Dart) (h : τ d.fst = 0) (e : E) :
   · intro hq
     apply eE.injective
     exact Subtype.ext ((eE_eOf 𝒯 τ hτ eE d h).trans hq)
-
-theorem eOf_smul (k : G) (d : 𝒯.Dart) (h : τ d.fst = 0) (h' : τ (k • d).fst = 0) :
-    eOf 𝒯 τ hτ eE (k • d) h' = eOf 𝒯 τ hτ eE d h := by
-  unfold eOf
-  congr 1
-  exact Subtype.ext (quotEdge_mk_smul 𝒯 k d)
 
 theorem eOf_out (e : E) : eOf 𝒯 τ hτ eE (eE e).1.out (eE e).2 = e := by
   apply eE.injective
@@ -361,123 +314,10 @@ theorem dartChain_of_ne_zero [DecidableEq E] (d : 𝒯.Dart) (h1 : τ d.fst ≠ 
 variable (ha : ∀ e : E, eV (D.a e) = Quotient.mk (orbitRel G W) (eE e).1.out.fst)
   (hb : ∀ e : E, eV (D.b e) = Quotient.mk (orbitRel G W) (eE e).1.out.snd)
 
-theorem quotVert_mk_out_fst (d : 𝒯.Dart) :
-    Quotient.mk (orbitRel G W) (Quotient.mk (orbitRel G 𝒯.Dart) d).out.fst = Quotient.mk (orbitRel G W) d.fst := by
-  obtain ⟨k, hk⟩ := mem_orbit_iff.mp (orbitRel_apply.mp (Quotient.mk_out (s := orbitRel G 𝒯.Dart) d))
-  rw [← hk, smul_dart_fst]
-  exact Quotient.sound (mem_orbit _ k)
-
-theorem quotVert_mk_out_snd (d : 𝒯.Dart) :
-    Quotient.mk (orbitRel G W) (Quotient.mk (orbitRel G 𝒯.Dart) d).out.snd = Quotient.mk (orbitRel G W) d.snd := by
-  obtain ⟨k, hk⟩ := mem_orbit_iff.mp (orbitRel_apply.mp (Quotient.mk_out (s := orbitRel G 𝒯.Dart) d))
-  rw [← hk, smul_dart_snd]
-  exact Quotient.sound (mem_orbit _ k)
-
-include ha in
-theorem a_eOf_eq_iff (d : 𝒯.Dart) (h0 : τ d.fst = 0) (v : V) :
-    D.a (eOf 𝒯 τ hτ eE d h0) = v ↔ eV v = Quotient.mk (orbitRel G W) d.fst := by
-  rw [← eV.apply_eq_iff_eq, ha, eE_eOf, quotVert_mk_out_fst]
-  exact eq_comm
-
-include hb in
-theorem b_eOf_eq_iff (d : 𝒯.Dart) (h0 : τ d.fst = 0) (v : V) :
-    D.b (eOf 𝒯 τ hτ eE d h0) = v ↔ eV v = Quotient.mk (orbitRel G W) d.snd := by
-  rw [← eV.apply_eq_iff_eq, hb, eE_eOf, quotVert_mk_out_snd]
-  exact eq_comm
-
 open Classical in
 
 noncomputable def Ba (w : W) : V → ℤ :=
   fun v => if τ w = 0 ∧ eV v = Quotient.mk (orbitRel G W) w then 1 else 0
-
-open Classical in
-
-noncomputable def Bb (w : W) : V → ℤ :=
-  fun v => if τ w ≠ 0 ∧ eV v = Quotient.mk (orbitRel G W) w then 1 else 0
-
-include hτ in
-theorem Ba_smul (k : G) (w : W) : Ba τ eV (k • w) = Ba τ eV w := by
-  funext v
-  unfold Ba
-  rw [hτ, quotVert_mk_smul]
-
-include hτ in
-theorem Bb_smul (k : G) (w : W) : Bb τ eV (k • w) = Bb τ eV w := by
-  funext v
-  unfold Bb
-  rw [hτ, quotVert_mk_smul]
-
-include hτ hadj ha in
-theorem pushforward_a_dartChain (d : 𝒯.Dart) :
-    pushforward D.a (dartChain 𝒯 τ eE d) = Ba τ eV d.fst - Ba τ eV d.snd := by
-  classical
-  funext v
-  by_cases h0 : τ d.fst = 0
-  · have h1 : τ d.snd ≠ 0 := τ_snd_ne_zero 𝒯 τ hadj d h0
-    rw [dartChain_of_eq_zero 𝒯 τ hτ hadj eE d h0, pushforward_single]
-    simp only [Ba, Pi.sub_apply, h0, h1, true_and, false_and, if_false, sub_zero]
-    by_cases hv : eV v = Quotient.mk (orbitRel G W) d.fst
-    · rw [if_pos ((a_eOf_eq_iff 𝒯 τ hτ D eE eV ha d h0 v).mpr hv), if_pos hv]
-    · rw [if_neg (fun h => hv ((a_eOf_eq_iff 𝒯 τ hτ D eE eV ha d h0 v).mp h)), if_neg hv]
-  · have h1 : τ d.snd = 0 := τ_snd_eq_zero 𝒯 τ hadj d h0
-    rw [dartChain_of_ne_zero 𝒯 τ hτ hadj eE d h0, pushforward_single]
-    simp only [Ba, Pi.sub_apply, h0, h1, true_and, false_and, if_false, zero_sub]
-    by_cases hv : eV v = Quotient.mk (orbitRel G W) d.snd
-    · rw [if_pos ((a_eOf_eq_iff 𝒯 τ hτ D eE eV ha d.symm h1 v).mpr hv), if_pos hv]
-    · rw [if_neg (fun h => hv ((a_eOf_eq_iff 𝒯 τ hτ D eE eV ha d.symm h1 v).mp h)), if_neg hv, neg_zero]
-
-include hτ hadj hb in
-theorem pushforward_b_dartChain (d : 𝒯.Dart) :
-    pushforward D.b (dartChain 𝒯 τ eE d) = Bb τ eV d.snd - Bb τ eV d.fst := by
-  classical
-  funext v
-  by_cases h0 : τ d.fst = 0
-  · have h1 : τ d.snd ≠ 0 := τ_snd_ne_zero 𝒯 τ hadj d h0
-    rw [dartChain_of_eq_zero 𝒯 τ hτ hadj eE d h0, pushforward_single]
-    simp only [Bb, Pi.sub_apply, h0, h1, ne_eq, not_true_eq_false, not_false_eq_true, true_and, false_and,
-      if_false, sub_zero]
-    by_cases hv : eV v = Quotient.mk (orbitRel G W) d.snd
-    · rw [if_pos ((b_eOf_eq_iff 𝒯 τ hτ D eE eV hb d h0 v).mpr hv), if_pos hv]
-    · rw [if_neg (fun h => hv ((b_eOf_eq_iff 𝒯 τ hτ D eE eV hb d h0 v).mp h)), if_neg hv]
-  · have h1 : τ d.snd = 0 := τ_snd_eq_zero 𝒯 τ hadj d h0
-    rw [dartChain_of_ne_zero 𝒯 τ hτ hadj eE d h0, pushforward_single]
-    simp only [Bb, Pi.sub_apply, h0, h1, ne_eq, not_true_eq_false, not_false_eq_true, true_and, false_and,
-      if_false, zero_sub]
-    by_cases hv : eV v = Quotient.mk (orbitRel G W) d.fst
-    · rw [if_pos ((b_eOf_eq_iff 𝒯 τ hτ D eE eV hb d.symm h1 v).mpr hv), if_pos hv]
-    · rw [if_neg (fun h => hv ((b_eOf_eq_iff 𝒯 τ hτ D eE eV hb d.symm h1 v).mp h)), if_neg hv, neg_zero]
-
-include hτ hadj ha in
-
-theorem pushforward_a_walkCycle {x y : W} (p : 𝒯.Walk x y) :
-    pushforward D.a (walkCycle 𝒯 (fun e => (eE e).1) p) = Ba τ eV x - Ba τ eV y := by
-  induction p with
-  | nil => rw [walkCycle_nil, map_zero, sub_self]
-  | cons h p ih =>
-    rw [walkCycle_cons' 𝒯 τ eE, map_add, ih, pushforward_a_dartChain 𝒯 τ hτ hadj D eE eV ha]
-    exact sub_add_sub_cancel _ _ _
-
-include hτ hadj hb in
-
-theorem pushforward_b_walkCycle {x y : W} (p : 𝒯.Walk x y) :
-    pushforward D.b (walkCycle 𝒯 (fun e => (eE e).1) p) = Bb τ eV y - Bb τ eV x := by
-  induction p with
-  | nil => rw [walkCycle_nil, map_zero, sub_self]
-  | cons h p ih =>
-    rw [walkCycle_cons' 𝒯 τ eE, map_add, ih, pushforward_b_dartChain 𝒯 τ hτ hadj D eE eV hb]
-    abel
-
-include hτ hadj ha hb in
-
-theorem pathCycle_mem (v₀ : W) (g : G) : pathCycle 𝒯 (fun e => (eE e).1) v₀ g ∈ ribbonKernel D := by
-  unfold pathCycle
-  by_cases hr : 𝒯.Reachable v₀ (g • v₀)
-  · rw [dif_pos hr, mem_ribbonKernel_iff]
-    constructor
-    · rw [pushforward_a_walkCycle 𝒯 τ hτ hadj D eE eV ha, Ba_smul τ hτ, sub_self]
-    · rw [pushforward_b_walkCycle 𝒯 τ hτ hadj D eE eV hb, Bb_smul τ hτ, sub_self]
-  · rw [dif_neg hr]
-    exact zero_mem _
 
 end Datum
 
@@ -506,42 +346,6 @@ theorem Theta_single [DecidableEq E] (e₀ : E) (c : ℤ) :
     Theta 𝒯 τ eE (fun e => if e = e₀ then c else 0) = c • γ 𝒯 τ eE e₀ := by
   rw [Theta_apply]
   simp only [ite_smul, zero_smul, Finset.sum_ite_eq', Finset.mem_univ, if_true]
-
-include hτ hadj in
-
-theorem Theta_dartChain (hfree : ∀ w : W, stabilizer G w = ⊥) (d : 𝒯.Dart) :
-    Theta 𝒯 τ eE (dartChain 𝒯 τ eE d) = Additive.ofMul (Abelianization.of (lab G 𝒯 d)) := by
-  classical
-  by_cases h0 : τ d.fst = 0
-  · rw [dartChain_of_eq_zero 𝒯 τ hτ hadj eE d h0, Theta_single, one_zsmul]
-    unfold γ gen
-    rw [eE_eOf, lab_out_mk 𝒯 hfree]
-  · rw [dartChain_of_ne_zero 𝒯 τ hτ hadj eE d h0, Theta_single, neg_one_zsmul]
-    unfold γ gen
-    rw [eE_eOf, lab_out_mk 𝒯 hfree, lab_symm, map_inv, ofMul_inv, neg_neg]
-
-include hτ hadj in
-
-theorem Theta_walkCycle (hfree : ∀ w : W, stabilizer G w = ⊥) {x y : W} (p : 𝒯.Walk x y) :
-    Theta 𝒯 τ eE (walkCycle 𝒯 (fun e => (eE e).1) p)
-      = Additive.ofMul (Abelianization.of ((coord G x)⁻¹ * coord G y)) := by
-  induction p with
-  | nil => rw [walkCycle_nil, map_zero, inv_mul_cancel, map_one, ofMul_one]
-  | cons h p ih =>
-    rw [walkCycle_cons' 𝒯 τ eE, map_add, ih, Theta_dartChain 𝒯 τ hτ hadj eE hfree, ← ofMul_mul, ← map_mul]
-    unfold lab
-    congr 2
-    change (coord G _)⁻¹ * coord G _ * ((coord G _)⁻¹ * coord G _) = _
-    rw [mul_assoc, mul_inv_cancel_left]
-
-include hτ hadj in
-
-theorem Theta_pathCycle (hT : 𝒯.IsTree) (hfree : ∀ w : W, stabilizer G w = ⊥) (v₀ : W) (g : G) :
-    Theta 𝒯 τ eE (pathCycle 𝒯 (fun e => (eE e).1) v₀ g) = Additive.ofMul (Abelianization.of g) := by
-  let p : 𝒯.Walk v₀ (g • v₀) := (hT.connected.preconnected v₀ (g • v₀)).some
-  rw [pathCycle_eq_walkCycle' 𝒯 hT _ v₀ g p, Theta_walkCycle 𝒯 τ hτ hadj eE hfree, coord_smul hfree]
-  congr 1
-  rw [map_mul, map_mul, map_inv, mul_comm (Abelianization.of g), inv_mul_cancel_left]
 
 variable (ha : ∀ e : E, eV (D.a e) = Quotient.mk (orbitRel G W) (eE e).1.out.fst)
   (hb : ∀ e : E, eV (D.b e) = Quotient.mk (orbitRel G W) (eE e).1.out.snd)

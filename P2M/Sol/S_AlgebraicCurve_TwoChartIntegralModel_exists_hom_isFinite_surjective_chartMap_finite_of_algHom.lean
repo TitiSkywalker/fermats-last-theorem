@@ -67,12 +67,6 @@ theorem inclInf_ιI_apply (x : chartAlgInf R F j) :
     ((inclInf R F' (φ j)) (ιI R φ j x) : F') = ((ιM R φ j) (inclInf R F j x) : F') := by
   rw [coe_chartIncl, coe_ιI, coe_ιM, coe_chartIncl]
 
-theorem inclFin_comp_ιF : (inclFin R F' (φ j)).comp (ιF R φ j) = (ιM R φ j).comp (inclFin R F j) :=
-  AlgHom.ext fun x => Subtype.ext (by rw [AlgHom.comp_apply, AlgHom.comp_apply]; exact inclFin_ιF_apply R φ j x)
-
-theorem inclInf_comp_ιI : (inclInf R F' (φ j)).comp (ιI R φ j) = (ιM R φ j).comp (inclInf R F j) :=
-  AlgHom.ext fun x => Subtype.ext (by rw [AlgHom.comp_apply, AlgHom.comp_apply]; exact inclInf_ιI_apply R φ j x)
-
 omit [Fact (j ≠ 0)] [Fact (φ j ≠ 0)] in
 
 theorem chartAlg_isIntegral_adjoin (S : Set F) :

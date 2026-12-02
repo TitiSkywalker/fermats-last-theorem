@@ -133,10 +133,6 @@ section GroupAlgebra
 variable (A : Type) [CommRing A] {Λ' : Type} [AddCommGroup Λ']
 
 open AddMonoidAlgebra in
-theorem algebraMap_eq_single (a : A) : algebraMap A (AddMonoidAlgebra A Λ') a = single 0 a := by
-  simp [AddMonoidAlgebra.coe_algebraMap]
-
-open AddMonoidAlgebra in
 
 theorem augIdeal_eq_span :
     augIdeal A (AddMonoidAlgebra A Λ') = Ideal.span (Set.range fun y : Λ' => single y (1 : A) - 1) := by

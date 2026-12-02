@@ -59,13 +59,6 @@ theorem ord_nonneg_of_mem {K F : Type*} [Field K] [Field F] [Algebra K F] (v : P
   rw [hcoe, v.ord_unit_smul_zpow u hπ (n : ℤ)]
   exact Int.natCast_nonneg n
 
-theorem mem_of_ord_nonneg {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    {f : F} (hf : f ≠ 0) (h : 0 ≤ v.ord f) : f ∈ v.toValuationSubring := by
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible v.toValuationSubring
-  obtain ⟨u, hu⟩ := v.exists_unit_mul_zpow hf hπ
-  rw [hu, show v.ord f = (((v.ord f).toNat : ℕ) : ℤ) from (Int.toNat_of_nonneg h).symm, zpow_natCast]
-  exact mul_mem (u : v.toValuationSubring).2 (pow_mem (π : v.toValuationSubring).2 _)
-
 theorem jqModC_mem_xHFunctionFieldBar (N : ℕ) (H' : Subgroup (ZMod N)ˣ) :
     jqModC (AlgebraicClosure ℚ) ∈ xHFunctionFieldBar N H' := by
   have hjq : jq ∈ xHFunctionField N H' := by

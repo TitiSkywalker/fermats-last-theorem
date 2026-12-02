@@ -99,11 +99,6 @@ theorem hasDerivAt_rd {a b : ℝ} (hab : a < b) (hC : ContDiffOn ℝ 2 r (Icc a 
   rw [this]
   exact hd.hasDerivAt
 
-theorem deriv_eventuallyEq_rd {a b : ℝ} (hab : a < b) (hC : ContDiffOn ℝ 2 r (Icc a b)) {φ : ℝ}
-    (hφ : φ ∈ Ioo a b) : deriv r =ᶠ[𝓝 φ] rd r a b hab.le := by
-  filter_upwards [Ioo_mem_nhds hφ.1 hφ.2] with ψ hψ
-  exact (hasDerivAt_rd hab hC hψ).deriv
-
 noncomputable def γd (r : ℝ → ℝ) (a b : ℝ) (hab : a ≤ b) (φ : ℝ) : ℂ :=
   (((rd r a b hab φ : ℝ) : ℂ) + r φ * I) * exp (φ * I)
 

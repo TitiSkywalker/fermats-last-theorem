@@ -152,13 +152,6 @@ theorem Tbar_add (hpN₀ : ¬ p ∣ N₀) (hA : A.LiesOverPrime p) (hΛ : Λ.IsJ
   rw [← map_add, Tbar_reductionModL hpN₀ hA hΛ t' φ' hφ't, Tbar_reductionModL hpN₀ hA hΛ t' φ' hφ't,
     Tbar_reductionModL hpN₀ hA hΛ t' φ' hφ't, smul_add, map_add]
 
-theorem Tbar_zero (hpN₀ : ¬ p ∣ N₀) (hA : A.LiesOverPrime p) (hΛ : Λ.IsJacobian) (t' : HeckeAlg) (φ' : SchemeHomOver Λ.f Λ.f)
-    (hφ't : letI := heckeModuleBar N₀; ∀ x : JZero N₀, (Λ.pts (t' • x)).1 = (Λ.pts x).1 ≫ φ'.1) :
-    Tbar Λ φ' 0 = 0 := by
-  have h := Tbar_add hpN₀ hA hΛ t' φ' hφ't 0 0
-  rw [add_zero] at h
-  exact left_eq_add.mp h
-
 theorem Tbar_frobSp {hpN₀ : ¬ p ∣ N₀} {hA : A.LiesOverPrime p} (hΛ : Λ.IsJacobian) (t' : HeckeAlg) (φ' : SchemeHomOver Λ.f Λ.f)
     (hφ't : letI := heckeModuleBar N₀; ∀ x : JZero N₀, (Λ.pts (t' • x)).1 = (Λ.pts x).1 ≫ φ'.1)
     (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) (u : JZeroC (ResidueField ↥A) N₀) :

@@ -111,11 +111,6 @@ theorem modChar_principal
   have h := hξt _ hmem
   rw [modChar_apply, h, Units.val_one, norm_one]
 
-theorem continuous_modChar
-    (hξc : Continuous fun z : (AdeleRing (𝓞 L) L)ˣ => ((ξL ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ)) :
-    Continuous (modChar ξL) :=
-  continuous_norm.comp hξc
-
 theorem modChar_eq_one_of_mem_normOneIdeles
     (hξc : Continuous fun z : (AdeleRing (𝓞 L) L)ˣ => ((ξL ⟨z, Subgroup.mem_top z⟩ : ℂˣ) : ℂ))
     (hξt : ∀ z : (AdeleRing (𝓞 L) L)ˣ,

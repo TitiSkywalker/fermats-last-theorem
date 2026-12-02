@@ -26,22 +26,8 @@ theorem cd_add_apply (φ ψ : CartierDual R X) (x : X) : (φ + ψ) x = φ x + ψ
   rw [← CartierDual.toDual_apply (φ + ψ), map_add, LinearMap.add_apply, CartierDual.toDual_apply,
     CartierDual.toDual_apply]
 
-theorem cd_zero_apply (x : X) : (0 : CartierDual R X) x = 0 := by
-  rw [← CartierDual.toDual_apply (0 : CartierDual R X), map_zero, LinearMap.zero_apply]
-
-theorem cd_smul_apply (c : R) (φ : CartierDual R X) (x : X) : (c • φ) x = c * φ x := by
-  rw [← CartierDual.toDual_apply (c • φ), LinearEquiv.map_smul, LinearMap.smul_apply, smul_eq_mul,
-    CartierDual.toDual_apply]
-
 theorem cd_one_apply (x : X) : (1 : CartierDual R X) x = counit (R := R) x := by
   rw [CartierDual.one_def, CartierDual.ofDual_apply]
-
-theorem cd_sum_apply {ι : Type*} (s : Finset ι) (φ : ι → CartierDual R X) (x : X) :
-    (∑ i ∈ s, φ i) x = ∑ i ∈ s, φ i x := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, cd_zero_apply]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, cd_add_apply, ih]
 
 theorem cd_mul_apply_repr [Module.Finite R X] [Module.Free R X] (φ ψ : CartierDual R X) {x : X} {ι : Type*} (rr : Coalgebra.Repr R x ι) :
     (φ * ψ) x = ∑ i ∈ rr.index, φ (rr.left i) * ψ (rr.right i) := by
@@ -171,20 +157,9 @@ variable (O F A) in
 noncomputable def bc : F ⊗[O] CartierDual O A ≃ₐ[F] CartierDual F (F ⊗[O] A) :=
   AlgEquiv.ofBijective (bcAlgHom O F A) bcLin_bijective
 
-theorem bc_apply (x : F ⊗[O] CartierDual O A) : bc O F A x = CartierDual.dualBaseChangeLin O F A x := rfl
-
 theorem bc_tmul_tmul (c : F) (φ : CartierDual O A) (c' : F) (a : A) :
     bc O F A (c ⊗ₜ[O] φ) (c' ⊗ₜ[O] a) = c * c' * algebraMap O F (φ a) :=
   CartierDual.dualBaseChangeLin_tmul_tmul c φ c' a
-
-theorem counit_bc (w : F ⊗[O] CartierDual O A) : counit (R := F) (bc O F A w) = counit (R := F) w := by
-  rw [bc_apply, CartierDual.counit_apply]
-  induction w using TensorProduct.induction_on with
-  | zero => rw [map_zero, map_zero, cd_zero_apply]
-  | tmul c φ =>
-    rw [Algebra.TensorProduct.one_def, CartierDual.dualBaseChangeLin_tmul_tmul, TensorProduct.counit_tmul, CommSemiring.counit_apply,
-      CartierDual.counit_apply, Algebra.smul_def, mul_one, mul_comm]
-  | add x y hx hy => rw [map_add, map_add, cd_add_apply, hx, hy]
 
 set_option maxHeartbeats 3200000 in
 
@@ -280,11 +255,6 @@ theorem bc_one_tmul_antipode (g : CartierDual O A) (x : F ⊗[O] A) :
   | zero => rw [map_zero, map_zero, map_zero]
   | tmul c a => rw [antipode_baseChange_tmul, bc_tmul_tmul, bc_tmul_tmul, CartierDual.antipode_apply]
   | add x y hx hy => rw [map_add, map_add, map_add, hx, hy]
-
-theorem bc_one_tmul_antipode_tmul (g : CartierDual O A) (c : F) (a : A) :
-    bc O F A ((1 : F) ⊗ₜ[O] HopfAlgebraStruct.antipode (R := O) g) (c ⊗ₜ[O] a)
-      = c * algebraMap O F (g (HopfAlgebraStruct.antipode (R := O) a)) := by
-  rw [bc_tmul_tmul, one_mul, CartierDual.antipode_apply]
 
 end P2MQ2CDBC
 p2m_reactivate "P2MW.S_CartierDual_dualBaseChangeLin_bijective_integral.P2MQ2CDBC"

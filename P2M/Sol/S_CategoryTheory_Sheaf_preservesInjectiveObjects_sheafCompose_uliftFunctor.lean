@@ -221,10 +221,6 @@ noncomputable def freePshUliftHomEquiv {X : C} {P : Cᵒᵖ ⥤ AddCommGrpCat.{u
     erw [freePshDesc_up_of]
     simp
 
-theorem freePshUliftHomEquiv_apply {X : C} {P : Cᵒᵖ ⥤ AddCommGrpCat.{u+1}}
-    (φ : freePsh X ⋙ AddCommGrpCat.uliftFunctor.{u+1, u} ⟶ P) :
-    freePshUliftHomEquiv φ = φ.app (op X) (ULift.up (FreeAbelianGroup.of (𝟙 X))) := rfl
-
 theorem freePshUliftHomEquiv_comp {X : C} {P Q : Cᵒᵖ ⥤ AddCommGrpCat.{u+1}}
     (φ : freePsh X ⋙ AddCommGrpCat.uliftFunctor.{u+1, u} ⟶ P) (f : P ⟶ Q) :
     freePshUliftHomEquiv (φ ≫ f) = f.app (op X) (freePshUliftHomEquiv φ) := rfl

@@ -12,46 +12,6 @@ open ModularCurve WeierstrassCurve
 namespace FltWs24
 namespace SS
 
-theorem two {k : Type*} [Field k] [CharP k 2] [DecidableEq k]
-    (a : k) (ha : a ∈ ssJSet 2 k) (ha2 : a ^ (2 ^ 2) = a) : a = 0 := by
-  by_contra h0
-  have h2 : (2 : k) = 0 := by simpa using CharP.cast_eq_zero k 2
-  have h3 : a ^ 3 = 1 := by
-    have h4 : a ^ 3 * a = 1 * a := by
-      rw [← pow_succ, one_mul]; norm_num at ha2; exact ha2
-    exact mul_right_cancel₀ h0 h4
-
-  set W : WeierstrassCurve k := ⟨1, 0, 0, 0, a⁻¹⟩ with hW
-  have hΔ : W.Δ = a⁻¹ := by
-    simp only [hW, WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
-      WeierstrassCurve.b₈]
-    linear_combination (-a⁻¹ - 216 * (a⁻¹) ^ 2) * h2
-  haveI hE : W.IsElliptic := ⟨by rw [hΔ]; exact isUnit_iff_ne_zero.mpr (inv_ne_zero h0)⟩
-  have hc4 : W.c₄ = 1 := by
-    simp only [hW, WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄]
-    ring
-  have hj : W.j = a := by
-    rw [WeierstrassCurve.j, Units.val_inv_eq_inv_val, WeierstrassCurve.coe_Δ', hΔ, inv_inv, hc4]
-    ring
-
-  have heq : W.toAffine.Equation 0 a := by
-    rw [WeierstrassCurve.Affine.equation_iff]
-    show a ^ 2 + 1 * 0 * a + 0 * a = 0 ^ 3 + 0 * 0 ^ 2 + 0 * 0 + a⁻¹
-    have : a ^ 2 = a⁻¹ := by
-      apply eq_inv_of_mul_eq_one_left
-      calc a ^ 2 * a = a ^ 3 := by ring
-        _ = 1 := h3
-    rw [this]; ring
-  have hns : W.toAffine.Nonsingular 0 a := WeierstrassCurve.Affine.equation_iff_nonsingular.mp heq
-  have h2P : (2 : ℕ) • (WeierstrassCurve.Affine.Point.some 0 a hns) = 0 := by
-    rw [two_nsmul]
-    refine WeierstrassCurve.Affine.Point.add_of_Y_eq rfl ?_
-    show a = -a - W.a₁ * 0 - W.a₃
-    simp only [hW]
-    linear_combination a * h2
-  have hP := ha W hj (WeierstrassCurve.Affine.Point.some 0 a hns) h2P
-  exact absurd hP (by intro h; cases h)
-
 theorem three {k : Type*} [Field k] [CharP k 3] [DecidableEq k]
     (a : k) (ha : a ∈ ssJSet 3 k) (ha2 : a ^ (3 ^ 2) = a) : a = 0 := by
   by_contra h0

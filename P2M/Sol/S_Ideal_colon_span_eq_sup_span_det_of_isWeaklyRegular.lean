@@ -135,10 +135,6 @@ def Z (p : ℕ) : Submodule P (Finset I → M) := C M p ⊓ LinearMap.ker (d x M
 
 def B (p : ℕ) : Submodule P (Finset I → M) := (C M (p + 1)).map (d x M)
 
-theorem B_le_Z (p : ℕ) : B x M p ≤ Z x M p := by
-  rintro _ ⟨m, hm, rfl⟩
-  exact ⟨d_mem_C x M hm, by simp [LinearMap.mem_ker, d_d]⟩
-
 abbrev H (p : ℕ) : Type (max v 0) := Z x M p ⧸ (B x M p).comap (Z x M p).subtype
 
 end Differential
@@ -542,10 +538,6 @@ def reindexH (e : I ≃o J) (x : J → P) (p : ℕ) : H (x ∘ e) M p ≃ₗ[P] 
     (LinearMap.ext fun m => (reindexLin P M e.toEquiv).apply_symm_apply m)
     (LinearMap.ext fun m => (reindexLin P M e.toEquiv).symm_apply_apply m) p)
 
-theorem reindexH_symm_mk (e : I ≃o J) (x : J → P) (p : ℕ) (z : Z x M p) :
-    (reindexH M e x p).symm (Submodule.Quotient.mk z) =
-      Submodule.Quotient.mk ((reindex M e x).toHMap.mapZ p z) := rfl
-
 private theorem neg_one_pow_mul_self (n : ℕ) : ((-1 : P) ^ n) * (-1) ^ n = 1 := by
   rw [← pow_add, ← two_mul, pow_mul, neg_one_sq, one_pow]
 
@@ -847,21 +839,6 @@ theorem HZeroEquiv_mk (z : Z x M 0) :
     HZeroEquiv x M (Submodule.Quotient.mk z) = Submodule.Quotient.mk ((z : Finset I → M) ∅) := by
   rfl
 
-theorem HZeroEquiv_mapH {M' : Type v'} [AddCommGroup M'] [Module P M'] (φ : M →ₗ[P] M') (h : H x M 0) :
-    HZeroEquiv x M' ((ChainMap.ofLinearMap x φ).mapH 0 h) =
-      Submodule.mapQ _ _ φ (fun m hm => by
-        refine Submodule.smul_induction_on hm (fun r hr n _ => ?_) fun a b ha hb => add_mem ha hb
-        rw [Submodule.mem_comap, map_smul]
-        exact Submodule.smul_mem_smul hr Submodule.mem_top) (HZeroEquiv x M h) := by
-  obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-  rfl
-
-theorem HTopEquiv_mapH {M' : Type v'} [AddCommGroup M'] [Module P M'] (φ : M →ₗ[P] M')
-    (h : H x M (Fintype.card I)) :
-    (HTopEquiv x M' ((ChainMap.ofLinearMap x φ).mapH _ h) : M') = φ (HTopEquiv x M h) := by
-  obtain ⟨z, rfl⟩ := Submodule.Quotient.mk_surjective _ h
-  rfl
-
 end Ends
 p2m_reactivate "P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul.HMap P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul.ChainMap P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul"
 
@@ -945,11 +922,6 @@ theorem smul_H_eq_zero_of_mem_span {p : ℕ} (a : P) (ha : a ∈ Ideal.span (Set
   | zero => exact zero_smul P h
   | add r s _ _ hr hs => rw [add_smul, hr, hs, add_zero]
   | smul r s _ hs => rw [smul_eq_mul, mul_smul, hs, smul_zero]
-
-variable (x M) in
-theorem span_range_le_annihilator (p : ℕ) :
-    Ideal.span (Set.range x) ≤ Module.annihilator P (H x M p) := fun a ha =>
-  Module.mem_annihilator.mpr fun h => smul_H_eq_zero_of_mem_span a ha h
 
 end Htpy
 p2m_reactivate "P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul.HMap P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul.ChainMap P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul"
@@ -1252,11 +1224,6 @@ theorem coneTw_of_mem_C {p : ℕ} {m : Finset I → M} (hm : m ∈ C (P := P) (I
   by_cases hT : T.card = p
   · rw [hT]
   · rw [hm T hT, smul_zero, smul_zero]
-
-omit [LinearOrder I] [Fintype I] in
-theorem coneTw_mem_C {p : ℕ} {m : Finset I → M} (hm : m ∈ C (P := P) (I := I) M p) :
-    coneTw t M m ∈ C (P := P) (I := I) M p := by
-  rw [coneTw_of_mem_C t M hm]; exact Submodule.smul_mem _ _ hm
 
 theorem coneProj_d (m : Finset (I ⊕ₗ U) → M) :
     coneProj P U M (d (snoc U x t) M m) = d x M (coneProj P U M m) := by
@@ -1798,15 +1765,6 @@ variable (J) in
 def liftIso (e : I' ⊕ₗ U ≃o I) : (J ⊕ₗ I') ⊕ₗ U ≃o J ⊕ₗ I :=
   (OrderIso.sumLexAssoc J I' U).trans (OrderIso.sumLexCongr (OrderIso.refl J) e)
 
-omit [Fintype J] [Fintype I] [Fintype I'] [Fintype U] [Unique U] in
-theorem liftIso_inl_inl (j : J) : liftIso J e (inlₗ U (inlₗ' I' j)) = inlₗ' I j := rfl
-
-omit [Fintype J] [Fintype I] [Fintype I'] [Fintype U] [Unique U] in
-theorem liftIso_inl_inr (i : I') : liftIso J e (inlₗ U (inrₗ J i)) = inrₗ J (e (inlₗ U i)) := rfl
-
-omit [Fintype J] [Fintype I] [Fintype I'] [Fintype U] in
-theorem liftIso_top : liftIso J e (top (J ⊕ₗ I') U) = inrₗ J (e (top I' U)) := rfl
-
 def shorten : I' → P := fun i => x (e (inlₗ U i))
 
 omit [CommRing P] [Fintype I] [Fintype I'] [Fintype U] in
@@ -2111,27 +2069,12 @@ theorem contractLeft_mem_exteriorPower (d : Module.Dual R M) {n : ℕ} {x : Exte
   | add y z _ _ hy hz => rw [map_add]; exact Submodule.add_mem _ hy hz
   | smul r y _ hy => rw [map_smul]; exact Submodule.smul_mem _ r hy
 
-theorem contractLeft_eq_zero_of_mem_exteriorPower_zero (d : Module.Dual R M) {x : ExteriorAlgebra R M}
-    (hx : x ∈ ⋀[R]^0 M) : contractLeft (Q := (0 : QuadraticForm R M)) d x = 0 := by
-  rw [← ιMulti_span_fixedDegree] at hx
-  induction hx using Submodule.span_induction with
-  | mem y hy => obtain ⟨v, rfl⟩ := hy; rw [ιMulti_zero_apply, contractLeft_one]
-  | zero => rw [map_zero]
-  | add y z _ _ hy hz => rw [map_add, hy, hz, add_zero]
-  | smul r y _ hy => rw [map_smul, hy, smul_zero]
-
 noncomputable def koszulD (d : Module.Dual R M) (n : ℕ) : ⋀[R]^(n + 1) M →ₗ[R] ⋀[R]^n M :=
   ((contractLeft (Q := (0 : QuadraticForm R M)) d).domRestrict (⋀[R]^(n + 1) M)).codRestrict _
     fun x => contractLeft_mem_exteriorPower d x.2
 
 theorem koszulD_apply_coe (d : Module.Dual R M) (n : ℕ) (x : ⋀[R]^(n + 1) M) :
     (koszulD d n x : ExteriorAlgebra R M) = contractLeft (Q := (0 : QuadraticForm R M)) d x := rfl
-
-theorem koszulD_comp_koszulD (d : Module.Dual R M) (n : ℕ) : koszulD d n ∘ₗ koszulD d (n + 1) = 0 := by
-  refine LinearMap.ext fun x => Subtype.ext ?_
-  rw [LinearMap.comp_apply, koszulD_apply_coe, koszulD_apply_coe, LinearMap.zero_apply,
-    ZeroMemClass.coe_zero]
-  exact contractLeft_contractLeft d _
 
 theorem koszulD_ιMulti (d : Module.Dual R M) {n : ℕ} (v : Fin (n + 1) → M) :
     koszulD d n (exteriorPower.ιMulti R (n + 1) v) =
@@ -2239,9 +2182,6 @@ def C.equivFun (p : ℕ) : C (P := P) (I := I) M p ≃ₗ[P] (Set.powersetCard I
 
 variable {M}
 
-theorem C.equivFun_apply {p : ℕ} (m : C (P := P) (I := I) M p) (s : Set.powersetCard I p) :
-    C.equivFun M p m s = (m : Finset I → M) s := rfl
-
 theorem C.equivFun_symm_apply {p : ℕ} (c : Set.powersetCard I p → M) (T : Finset I) (hT : T.card = p) :
     ((C.equivFun (P := P) M p).symm c : Finset I → M) T = c ⟨T, mem_iff.mpr hT⟩ := dif_pos hT
 
@@ -2267,10 +2207,6 @@ theorem toExterior_symm_apply {p : ℕ} (ω : ⋀[P]^p (I → P)) (T : Finset I)
     ((toExterior P I p).symm ω : Finset I → P) T = ((Pi.basisFun P I).exteriorPower p).repr ω ⟨T, mem_iff.mpr hT⟩ := by
   rw [toExterior, LinearEquiv.trans_symm, LinearEquiv.trans_apply, LinearEquiv.symm_symm,
     C.equivFun_symm_apply _ T hT, Module.Basis.equivFun_apply]
-
-theorem toExterior_symm_apply_of_card_ne {p : ℕ} (ω : ⋀[P]^p (I → P)) (T : Finset I) (hT : T.card ≠ p) :
-    ((toExterior P I p).symm ω : Finset I → P) T = 0 :=
-  ((toExterior P I p).symm ω).2 T hT
 
 theorem toExterior_single (S : Finset I) {p : ℕ} (hS : S.card = p) :
     toExterior P I p ⟨Pi.single S 1, single_mem_C P S hS 1⟩ = (Pi.basisFun P I).exteriorPower p ⟨S, mem_iff.mpr hS⟩ := by
@@ -2366,11 +2302,6 @@ theorem toExterior_d (x : I → P) {p : ℕ} (m : Finset I → P) (hm : m ∈ C 
   conv_lhs => rw [eq_sum_single hm, map_sum]
   simp only [map_smul, d_single]
 
-theorem coe_toExterior_d (x : I → P) {p : ℕ} (m : Finset I → P) (hm : m ∈ C (P := P) (I := I) P (p + 1)) :
-    ((toExterior P I p ⟨d x P m, d_mem_C x P hm⟩ : ⋀[P]^p (I → P)) : ExteriorAlgebra P (I → P)) =
-      contractLeft (Q := (0 : QuadraticForm P (I → P))) (dualVec x) (toExterior P I (p + 1) ⟨m, hm⟩) := by
-  rw [toExterior_d]; rfl
-
 theorem d_toExterior_symm (x : I → P) {p : ℕ} (ω : ⋀[P]^(p + 1) (I → P)) :
     d x P ((toExterior P I (p + 1)).symm ω) = (toExterior P I p).symm (koszulD (dualVec x) p ω) := by
   have h := toExterior_d x ((toExterior P I (p + 1)).symm ω) ((toExterior P I (p + 1)).symm ω).2
@@ -2399,9 +2330,6 @@ def inlOrderEmb (n : ℕ) : Fin n ↪o Fin n ⊕ₗ Fin n :=
 
 def inrOrderEmb (n : ℕ) : Fin n ↪o Fin n ⊕ₗ Fin n :=
   OrderEmbedding.ofStrictMono (fun i => toLex (Sum.inr i)) fun _ _ h => Sum.Lex.inr_lt_inr_iff.mpr h
-
-theorem inlOrderEmb_apply (j : Fin n) : inlOrderEmb n j = toLex (Sum.inl j) := rfl
-theorem inrOrderEmb_apply (i : Fin n) : inrOrderEmb n i = toLex (Sum.inr i) := rfl
 
 def inlBlock (n : ℕ) : Finset (Fin n ⊕ₗ Fin n) := Finset.univ.map (inlₗ' (Fin n))
 
@@ -2732,14 +2660,6 @@ theorem colon_det_eq_of_injective (hf : ∀ i, f i = ∑ j, g i j * x j)
   · intro a ha
     rw [Ideal.mem_colon_span_singleton]
     exact mul_det_mem_span_of_mem x f g hf ha
-
-theorem det_not_mem_span_of_injective (hf : ∀ i, f i = ∑ j, g i j * x j)
-    (hi : Function.Injective (wiebeMap x f g hf)) (hx : Ideal.span (Set.range x) ≠ ⊤) :
-    g.det ∉ Ideal.span (Set.range f) := by
-  intro h
-  apply hx
-  rw [Ideal.eq_top_iff_one]
-  exact (colon_det_eq_of_injective x f g hf hi).le (Ideal.mem_colon_span_singleton.mpr (by rwa [one_mul]))
 
 end Wiebe
 p2m_reactivate "P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul.HMap P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul.ChainMap P2MW.S_Ideal_colon_span_eq_sup_span_det_of_isWeaklyRegular.Koszul"

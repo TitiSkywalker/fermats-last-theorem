@@ -39,10 +39,6 @@ noncomputable def resRepHom {G H : Type} [Group G] [Group H] (φ : H →* G) {M 
     change Additive.ofMul (f (φ h • (Additive.toMul : _ ≃ M) a)) = Additive.ofMul (h • f ((Additive.toMul : _ ≃ M) a))
     rw [hf]⟩
 
-theorem resRepHom_apply {G H : Type} [Group G] [Group H] (φ : H →* G) {M N : Type} [CommGroup M] [CommGroup N]
-    [MulDistribMulAction G M] [MulDistribMulAction H N] (f : M →* N) (hf) (m : M) :
-    (resRepHom φ f hf).hom (Additive.ofMul m) = Additive.ofMul (f m) := rfl
-
 noncomputable def thetaOf {G : Type} [Group G] {Kw : Type} [Field Kw] [MulSemiringAction G Kw]
     {q : ℕ} [Fact q.Prime] (L' : IntermediateField ℚ_[q] (PadicAlgCl q)) [MulSemiringAction G L'] [MulDistribMulAction G (↥L')ˣ]
     [MulDistribMulAction G Kwˣ] (hcKw : ∀ (g : G) (u : Kwˣ), ((g • u : Kwˣ) : Kw) = g • (u : Kw))
@@ -58,13 +54,6 @@ noncomputable def thetaOf {G : Type} [Group G] {Kw : Type} [Field Kw] [MulSemiri
     change Φ.symm (g • _) = g • Φ.symm _
     apply Φ.injective
     rw [hΦ, RingEquiv.apply_symm_apply, RingEquiv.apply_symm_apply]⟩
-
-theorem thetaOf_apply {G : Type} [Group G] {Kw : Type} [Field Kw] [MulSemiringAction G Kw]
-    {q : ℕ} [Fact q.Prime] (L' : IntermediateField ℚ_[q] (PadicAlgCl q)) [MulSemiringAction G L'] [MulDistribMulAction G (↥L')ˣ]
-    [MulDistribMulAction G Kwˣ] (hcKw : ∀ (g : G) (u : Kwˣ), ((g • u : Kwˣ) : Kw) = g • (u : Kw))
-    (Φ : Kw ≃+* L') (hc : ∀ (g : G) (u : (↥L')ˣ), ((g • u : (↥L')ˣ) : L') = g • (u : L'))
-    (hΦ : ∀ (g : G) (y : Kw), Φ (g • y) = g • Φ y) (y : (↥L')ˣ) :
-    ((Additive.toMul ((thetaOf L' hcKw Φ hc hΦ).hom (Additive.ofMul y)) : Kwˣ) : Kw) = Φ.symm (y : L') := rfl
 
 variable {E F : Type} [Field E] [Field F] [NumberField F] [Algebra E F]
 

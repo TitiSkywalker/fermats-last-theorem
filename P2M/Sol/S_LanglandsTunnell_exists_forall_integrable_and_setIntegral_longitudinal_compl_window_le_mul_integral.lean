@@ -89,77 +89,6 @@ theorem window_ge {lam : ℝ} (hlam : 0 ≤ lam) (c : ℝ) {ρ : ℝ} (hρ : 0 <
       linarith [show |σ| ≤ ρ from hσ]
     nlinarith
 
-theorem offWindow_le {lam₀ lam : ℝ} (h₀ : 0 < lam₀) (hle : lam₀ ≤ lam) (c : ℝ) {δ : ℝ} (hδ : 0 < δ) :
-    IntegrableOn (fun σ : ℝ => Real.exp (c * σ - lam * Real.cosh (2 * σ))) {σ | δ < |σ|} ∧
-    ∫ σ in {σ : ℝ | δ < |σ|}, Real.exp (c * σ - lam * Real.cosh (2 * σ))
-      ≤ ((∫ σ, Real.exp (lam₀ * (-Real.cosh (2 * σ) - -Real.cosh (2 * 0) + (Real.cosh (2 * δ) - 1))) * Real.exp (|c| * |σ|))
-            * Real.exp (-(-(|c| * (δ / 2)))) / (2 * (δ / 2))) * Real.exp (-(lam * (Real.cosh (2 * δ) - 1) / 2)) *
-        ∫ σ in {σ : ℝ | |σ| ≤ δ}, Real.exp (c * σ - lam * Real.cosh (2 * σ)) := by
-  set γ : ℝ := Real.cosh (2 * δ) - 1 with hγ
-  have hγ0 : 0 < γ := by
-    rw [hγ]; have := Real.one_lt_cosh.2 (show 2 * δ ≠ 0 by positivity); linarith
-  have hρ : 0 < δ / 2 := by positivity
-
-  have hshape : (fun σ : ℝ => Real.exp (lam * -Real.cosh (2 * σ)) * Real.exp (c * σ))
-      = fun σ => Real.exp (c * σ - lam * Real.cosh (2 * σ)) := by
-    funext σ; rw [← Real.exp_add]; congr 1; ring
-  have hφm : Measurable (fun σ : ℝ => -Real.cosh (2 * σ)) := by fun_prop
-  have hφmax : ∀ v : ℝ, -Real.cosh (2 * v) ≤ -Real.cosh (2 * 0) := by
-    intro v; simp only [mul_zero, Real.cosh_zero]; linarith [Real.one_le_cosh (2 * v)]
-  have hout : ∀ v : ℝ, δ < |v| → -Real.cosh (2 * v) ≤ -Real.cosh (2 * 0) - γ := by
-    intro v hv
-    simp only [mul_zero, Real.cosh_zero, hγ]
-    have : Real.cosh (2 * δ) ≤ Real.cosh (2 * v) := by
-      rw [Real.cosh_le_cosh, abs_mul, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2), abs_of_pos hδ]; linarith
-    linarith
-  have hin : ∀ v : ℝ, |v| ≤ δ / 2 → -Real.cosh (2 * 0) - γ / 2 ≤ -Real.cosh (2 * v) := by
-    intro v hv
-    simp only [mul_zero, Real.cosh_zero, hγ]
-    have h1 : Real.cosh (2 * v) ≤ Real.cosh δ := by
-      rw [Real.cosh_le_cosh, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 2), abs_of_pos hδ]; linarith
-    have h2 : Real.cosh δ ≤ (1 + Real.cosh (2 * δ)) / 2 := by
-      have : (1 + Real.cosh (2 * δ)) / 2 = Real.cosh δ ^ 2 := by rw [Real.cosh_two_mul, Real.sinh_sq]; ring
-      rw [this]; nlinarith [Real.one_le_cosh δ]
-    linarith
-
-  have hHint : Integrable (fun v : ℝ => Real.exp (lam₀ * (-Real.cosh (2 * v) - -Real.cosh (2 * 0) + γ)) * Real.exp (|c| * |v|)) := by
-    have hb1 := integrable_bump h₀ |c|
-    have hb2 := integrable_bump h₀ (-|c|)
-    refine Integrable.mono' (((hb1.add hb2)).const_mul (Real.exp (lam₀ * γ))) (by
-      exact ((Real.continuous_exp.comp (by fun_prop)).mul (Real.continuous_exp.comp (by fun_prop))).aestronglyMeasurable) ?_
-    refine ae_of_all _ (fun v => ?_)
-    rw [Real.norm_of_nonneg (by positivity)]
-    simp only [mul_zero, Real.cosh_zero, Pi.add_apply]
-    have e1 : Real.exp (lam₀ * (-Real.cosh (2 * v) - -1 + γ)) * Real.exp (|c| * |v|)
-        = Real.exp (lam₀ * γ) * Real.exp (|c| * |v| - lam₀ * (Real.cosh (2 * v) - 1)) := by
-      rw [← Real.exp_add, ← Real.exp_add]; congr 1; ring
-    rw [e1]
-    refine mul_le_mul_of_nonneg_left ?_ (Real.exp_nonneg _)
-    rcases le_or_gt 0 v with hv | hv
-    · rw [abs_of_nonneg hv]
-      have : 0 ≤ Real.exp (-|c| * v - lam₀ * (Real.cosh (2 * v) - 1)) := Real.exp_nonneg _
-      linarith
-    · rw [abs_of_neg hv, show |c| * -v = -|c| * v by ring]
-      have : 0 ≤ Real.exp (|c| * v - lam₀ * (Real.cosh (2 * v) - 1)) := Real.exp_nonneg _
-      linarith
-  have hHloc : IntegrableOn (fun v : ℝ => Real.exp (|c| * |v|)) {v | |v| ≤ δ} := by
-    rw [show {v : ℝ | |v| ≤ δ} = Icc (-δ) δ by ext v; simp [abs_le]]
-    exact (Real.continuous_exp.comp (by fun_prop)).integrableOn_Icc
-  have hhH : ∀ v : ℝ, Real.exp (c * v) ≤ Real.exp (|c| * |v|) := fun v =>
-    Real.exp_le_exp.2 (by rw [← abs_mul]; exact le_abs_self _)
-  have hhin : ∀ v : ℝ, |v| ≤ δ / 2 → Real.exp (-(|c| * (δ / 2))) ≤ Real.exp (c * v) := by
-    intro v hv
-    refine Real.exp_le_exp.2 ?_
-    have : |c * v| ≤ |c| * (δ / 2) := by rw [abs_mul]; exact mul_le_mul_of_nonneg_left hv (abs_nonneg c)
-    linarith [neg_abs_le (c * v)]
-  obtain ⟨hI1, -, hmain⟩ := MeasureTheory.setIntegral_exp_mul_le_exp_neg_mul_setIntegral_of_gap
-    (fun σ => -Real.cosh (2 * σ)) hφm hφmax γ δ (δ / 2) hγ0 hρ (by linarith)
-    hout hin (fun v => Real.exp (|c| * |v|)) lam₀ h₀.le hHint hHloc
-    (fun v => Real.exp (c * v)) (Real.continuous_exp.comp (by fun_prop)).measurable (fun v => (Real.exp_nonneg _))
-    hhH (-(|c| * (δ / 2))) hhin lam hle
-  rw [hshape] at hI1 hmain
-  exact ⟨hI1, hmain⟩
-
 end OcSigma
 
 namespace OcLong
@@ -296,153 +225,14 @@ end OcLong
 
 namespace OcShear
 
-noncomputable def sStar (b u : ℝ) : ℝ := (1 / 4) * Real.log ((1 + Real.exp (2 * u)) / b)
-
 noncomputable def lam (b u : ℝ) : ℝ := 2 * Real.pi * Real.sqrt (b * (1 + Real.exp (2 * u)))
 
-theorem lam_pos {b : ℝ} (hb : 0 < b) (u : ℝ) : 0 < lam b u := by
-  unfold lam; positivity
-
-theorem two_pi_sqrt_le_lam {b : ℝ} (hb : 0 < b) (u : ℝ) : 2 * Real.pi * Real.sqrt b ≤ lam b u := by
-  unfold lam
-  refine mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt ?_) (by positivity)
-  nlinarith [Real.exp_pos (2 * u)]
-
-theorem exp_four_sStar {b : ℝ} (hb : 0 < b) (u : ℝ) : Real.exp (4 * sStar b u) = (1 + Real.exp (2 * u)) / b := by
-  unfold sStar
-  rw [show 4 * (1 / 4 * Real.log ((1 + Real.exp (2 * u)) / b)) = Real.log ((1 + Real.exp (2 * u)) / b) by ring,
-    Real.exp_log (by positivity)]
-
-theorem exp_two_sStar {b : ℝ} (hb : 0 < b) (u : ℝ) : Real.exp (2 * sStar b u) = Real.sqrt ((1 + Real.exp (2 * u)) / b) := by
-  have h := exp_four_sStar hb u
-  have h2 : Real.exp (2 * sStar b u) ^ 2 = (1 + Real.exp (2 * u)) / b := by
-    rw [← Real.exp_nat_mul]; push_cast; rw [show (2:ℝ) * (2 * sStar b u) = 4 * sStar b u by ring, h]
-  rw [← Real.sqrt_sq (Real.exp_pos _).le, h2]
-
-theorem quad_eq_lam_cosh {b : ℝ} (hb : 0 < b) (u s : ℝ) :
-    Real.pi * ((1 + Real.exp (2 * u)) * Real.exp (-(2 * s)) + b * Real.exp (2 * s))
-      = lam b u * Real.cosh (2 * (s - sStar b u)) := by
-  rw [Real.cosh_eq, lam]
-  set A : ℝ := 1 + Real.exp (2 * u) with hA
-  have hA0 : 0 < A := by rw [hA]; positivity
-  have hE := exp_two_sStar hb u
-  rw [← hA] at hE
-  have hE' : Real.exp (2 * sStar b u) = Real.sqrt A / Real.sqrt b := by rw [hE, Real.sqrt_div hA0.le]
-  have hsb : 0 < Real.sqrt b := Real.sqrt_pos.2 hb
-  have hsA : 0 < Real.sqrt A := Real.sqrt_pos.2 hA0
-
-  have e1 : Real.exp (2 * (s - sStar b u)) = Real.exp (2 * s) * Real.sqrt b / Real.sqrt A := by
-    rw [show 2 * (s - sStar b u) = 2 * s - 2 * sStar b u by ring, Real.exp_sub, hE']
-    field_simp
-  have e2 : Real.exp (-(2 * (s - sStar b u))) = Real.exp (-(2 * s)) * Real.sqrt A / Real.sqrt b := by
-    rw [show -(2 * (s - sStar b u)) = 2 * sStar b u - 2 * s by ring, Real.exp_sub, hE', Real.exp_neg]
-    field_simp
-  rw [e1, e2, Real.sqrt_mul' _ hA0.le]
-  have hbb : Real.sqrt b * Real.sqrt b = b := Real.mul_self_sqrt hb.le
-  have hAA : Real.sqrt A * Real.sqrt A = A := Real.mul_self_sqrt hA0.le
-  field_simp
-  nlinarith [hbb, hAA, Real.exp_pos (2 * s), Real.exp_pos (-(2*s))]
-
 open MeasureTheory Set
-
-theorem lintegral_Ioi_eq_lintegral_exp (G : ℝ → ENNReal) :
-    ∫⁻ w in Ioi (0:ℝ), G w = ∫⁻ s, G (Real.exp s) * ENNReal.ofReal (Real.exp s) := by
-  have h := lintegral_image_eq_lintegral_abs_deriv_mul (f := Real.exp) (f' := Real.exp) (s := univ)
-    MeasurableSet.univ (fun x _ => (Real.hasDerivAt_exp x).hasDerivWithinAt) Real.exp_injective.injOn G
-  rw [image_univ, Real.range_exp, Measure.restrict_univ] at h
-  rw [h]
-  refine lintegral_congr (fun s => ?_)
-  rw [abs_of_pos (Real.exp_pos s), mul_comm]
-
-theorem lintegral_Ioi_Ioi_eq_shear (b : ℝ) (F : ℝ → ℝ → ENNReal) (hF : Measurable (Function.uncurry F)) :
-    ∫⁻ w in Ioi (0:ℝ), ∫⁻ r in Ioi (0:ℝ), F w r
-      = ∫⁻ u, ∫⁻ σ, F (Real.exp (σ + sStar b u)) (Real.exp (u - σ - sStar b u)) * ENNReal.ofReal (Real.exp u) := by
-
-  have h1 : ∀ w, ∫⁻ r in Ioi (0:ℝ), F w r = ∫⁻ t, F w (Real.exp t) * ENNReal.ofReal (Real.exp t) :=
-    fun w => lintegral_Ioi_eq_lintegral_exp (F w)
-  simp_rw [h1]
-  rw [lintegral_Ioi_eq_lintegral_exp]
-
-  have hmeas2 : Measurable (fun p : ℝ × ℝ => F (Real.exp p.1) (Real.exp p.2) * ENNReal.ofReal (Real.exp p.2) * ENNReal.ofReal (Real.exp p.1)) := by
-    have : Measurable (fun p : ℝ × ℝ => F (Real.exp p.1) (Real.exp p.2)) :=
-      hF.comp ((Real.measurable_exp.comp measurable_fst).prodMk (Real.measurable_exp.comp measurable_snd))
-    exact (this.mul (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp measurable_snd))).mul
-      (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp measurable_fst))
-  have step1 : (∫⁻ s, (∫⁻ t, F (Real.exp s) (Real.exp t) * ENNReal.ofReal (Real.exp t)) * ENNReal.ofReal (Real.exp s))
-      = ∫⁻ s, ∫⁻ t, F (Real.exp s) (Real.exp t) * ENNReal.ofReal (Real.exp t) * ENNReal.ofReal (Real.exp s) := by
-    refine lintegral_congr (fun s => ?_)
-    rw [← lintegral_mul_const _ ?_]
-    exact ((hF.comp (measurable_const.prodMk Real.measurable_exp)).mul
-      (ENNReal.measurable_ofReal.comp Real.measurable_exp))
-  rw [step1]
-
-  have step2 : ∀ s, (∫⁻ t, F (Real.exp s) (Real.exp t) * ENNReal.ofReal (Real.exp t) * ENNReal.ofReal (Real.exp s))
-      = ∫⁻ u, F (Real.exp s) (Real.exp (u - s)) * ENNReal.ofReal (Real.exp (u - s)) * ENNReal.ofReal (Real.exp s) := by
-    intro s
-    exact (lintegral_sub_right_eq_self (fun t => F (Real.exp s) (Real.exp t) * ENNReal.ofReal (Real.exp t) * ENNReal.ofReal (Real.exp s)) s).symm
-  simp_rw [step2]
-
-  have hmeas3 : Measurable (fun p : ℝ × ℝ => F (Real.exp p.1) (Real.exp (p.2 - p.1)) * ENNReal.ofReal (Real.exp (p.2 - p.1)) * ENNReal.ofReal (Real.exp p.1)) := by
-    have hsub : Measurable (fun p : ℝ × ℝ => p.2 - p.1) := measurable_snd.sub measurable_fst
-    have : Measurable (fun p : ℝ × ℝ => F (Real.exp p.1) (Real.exp (p.2 - p.1))) :=
-      hF.comp ((Real.measurable_exp.comp measurable_fst).prodMk (Real.measurable_exp.comp hsub))
-    exact (this.mul (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp hsub))).mul
-      (ENNReal.measurable_ofReal.comp (Real.measurable_exp.comp measurable_fst))
-  rw [lintegral_lintegral_swap hmeas3.aemeasurable]
-
-  refine lintegral_congr (fun u => ?_)
-  rw [← lintegral_add_right_eq_self (fun s => F (Real.exp s) (Real.exp (u - s)) * ENNReal.ofReal (Real.exp (u - s)) * ENNReal.ofReal (Real.exp s)) (sStar b u)]
-  refine lintegral_congr (fun σ => ?_)
-  rw [mul_assoc, ← ENNReal.ofReal_mul (Real.exp_pos _).le, ← Real.exp_add]
-  congr 2 <;> ring_nf
 
 end OcShear
 
 namespace Ws1
 namespace ConcP4
-
-theorem setIntegral_setIntegral_eq_toReal {f : ℝ → ℝ → ℝ} (hf : Measurable (Function.uncurry f))
-    (h0 : ∀ w r, 0 ≤ f w r) {A B : Set ℝ} (hA : MeasurableSet A) (hB : MeasurableSet B)
-    (hfin : ∫⁻ w in A, ∫⁻ r in B, ENNReal.ofReal (f w r) ≠ ⊤) :
-    (∫ w in A, ∫ r in B, f w r) = (∫⁻ w in A, ∫⁻ r in B, ENNReal.ofReal (f w r)).toReal := by
-  have hF : Measurable (fun z : ℝ × ℝ => ENNReal.ofReal (f z.1 z.2)) :=
-    ENNReal.measurable_ofReal.comp hf
-  have hL : Measurable (fun w : ℝ => ∫⁻ r in B, ENNReal.ofReal (f w r)) := by
-    have := Measurable.lintegral_prod_right' (ν := (volume : Measure ℝ).restrict B) hF
-    simpa using this
-  have hinner : ∀ w : ℝ, (∫ r in B, f w r) = (∫⁻ r in B, ENNReal.ofReal (f w r)).toReal := by
-    intro w
-    have hmeas : Measurable (fun r : ℝ => f w r) := hf.comp (measurable_const.prodMk measurable_id)
-    rw [integral_eq_lintegral_of_nonneg_ae (Filter.Eventually.of_forall (fun r => h0 w r))
-      hmeas.aestronglyMeasurable]
-  have hae : ∀ᵐ w ∂((volume : Measure ℝ).restrict A), (∫⁻ r in B, ENNReal.ofReal (f w r)) < ⊤ :=
-    ae_lt_top hL hfin
-  have hnn : 0 ≤ᵐ[(volume : Measure ℝ).restrict A] fun w => ∫ r in B, f w r :=
-    Filter.Eventually.of_forall (fun w => integral_nonneg (fun r => h0 w r))
-  have hmeas2 : AEStronglyMeasurable (fun w => ∫ r in B, f w r) ((volume : Measure ℝ).restrict A) := by
-    have : Measurable (fun w => (∫⁻ r in B, ENNReal.ofReal (f w r)).toReal) :=
-      ENNReal.measurable_toReal.comp hL
-    have heq : (fun w => ∫ r in B, f w r) = (fun w => (∫⁻ r in B, ENNReal.ofReal (f w r)).toReal) := by
-      funext w; exact hinner w
-    rw [heq]; exact this.aestronglyMeasurable
-  rw [integral_eq_lintegral_of_nonneg_ae hnn hmeas2]
-  congr 1
-  apply lintegral_congr_ae
-  filter_upwards [hae] with w hw
-  rw [hinner w, ENNReal.ofReal_toReal hw.ne]
-
-theorem mul_setIntegral_setIntegral_le {f : ℝ → ℝ → ℝ} (hf : Measurable (Function.uncurry f))
-    (h0 : ∀ w r, 0 ≤ f w r) (c : NNReal) {A B A' B' : Set ℝ}
-    (hA : MeasurableSet A) (hB : MeasurableSet B) (hA' : MeasurableSet A') (hB' : MeasurableSet B')
-    (hfin : ∫⁻ w in A, ∫⁻ r in B, ENNReal.ofReal (f w r) ≠ ⊤)
-    (hfin' : ∫⁻ w in A', ∫⁻ r in B', ENNReal.ofReal (f w r) ≠ ⊤)
-    (hle : (c : ENNReal) * (∫⁻ w in A, ∫⁻ r in B, ENNReal.ofReal (f w r)) ≤
-      ∫⁻ w in A', ∫⁻ r in B', ENNReal.ofReal (f w r)) :
-    (c : ℝ) * (∫ w in A, ∫ r in B, f w r) ≤ ∫ w in A', ∫ r in B', f w r := by
-  rw [setIntegral_setIntegral_eq_toReal hf h0 hA hB hfin,
-    setIntegral_setIntegral_eq_toReal hf h0 hA' hB' hfin']
-  have h := ENNReal.toReal_mono hfin' hle
-  rwa [ENNReal.toReal_mul, ENNReal.coe_toReal] at h
 
 private lemma log_one_add_exp_sub_le (u v : ℝ) (huv : v ≤ u) :
     Real.log (1 + Real.exp (2 * u)) - Real.log (1 + Real.exp (2 * v)) ≤ 2 * (u - v) := by
@@ -474,33 +264,6 @@ private lemma abs_log_one_add_exp_sub_le (u v : ℝ) :
     have := log_one_add_exp_sub_le v u h
     linarith
 
-theorem abs_sStar_sub_le (b : ℝ) (hb : 0 < b) (u v : ℝ) :
-    |(1/4) * Real.log ((1 + Real.exp (2*u)) / b) - (1/4) * Real.log ((1 + Real.exp (2*v)) / b)|
-      ≤ (1/2) * |u - v| := by
-  have hu : 0 < 1 + Real.exp (2 * u) := by positivity
-  have hv : 0 < 1 + Real.exp (2 * v) := by positivity
-  rw [Real.log_div hu.ne' hb.ne', Real.log_div hv.ne' hb.ne']
-  have h := abs_log_one_add_exp_sub_le u v
-  have : (1/4) * (Real.log (1 + Real.exp (2 * u)) - Real.log b) -
-      (1/4) * (Real.log (1 + Real.exp (2 * v)) - Real.log b) =
-      (1/4) * (Real.log (1 + Real.exp (2 * u)) - Real.log (1 + Real.exp (2 * v))) := by ring
-  rw [this, abs_mul, abs_of_pos (by norm_num : (0:ℝ) < 1/4)]
-  linarith
-
-theorem mem_Icc_exp_of_shearBox (b : ℝ) (hb : 0 < b) (u₀ δ₁ : ℝ) (hδ₁ : 0 ≤ δ₁) (u σ : ℝ)
-    (hu : |u - u₀| ≤ δ₁) (hσ : |σ| ≤ δ₁) :
-    let S := fun x : ℝ => (1/4) * Real.log ((1 + Real.exp (2*x)) / b)
-    Real.exp (σ + S u) ∈ Set.Icc (Real.exp (S u₀ - (5/2) * δ₁)) (Real.exp (S u₀ + (5/2) * δ₁)) ∧
-    Real.exp (u - (σ + S u)) ∈
-      Set.Icc (Real.exp ((u₀ - S u₀) - (5/2) * δ₁)) (Real.exp ((u₀ - S u₀) + (5/2) * δ₁)) := by
-  intro S
-  have hS : |S u - S u₀| ≤ (1/2) * |u - u₀| := abs_sStar_sub_le b hb u u₀
-  have hS' : |S u - S u₀| ≤ (1/2) * δ₁ := hS.trans (by linarith)
-  have h1 := abs_le.mp hS'
-  have h2 := abs_le.mp hu
-  have h3 := abs_le.mp hσ
-  refine ⟨⟨?_, ?_⟩, ⟨?_, ?_⟩⟩ <;> apply Real.exp_le_exp.mpr <;> linarith
-
 end Ws1.ConcP4
 
 namespace OcConc
@@ -515,68 +278,6 @@ noncomputable def lam (a u : ℝ) : ℝ := 2 * Real.pi * Real.sqrt (a ^ 2 * (1 +
 noncomputable def E (a α β y u : ℝ) : ℝ := -y * Real.log (1 + Real.exp (-2 * u)) + (β + 1) * u + (α - β) * S a u
 
 noncomputable def Ψ (a α β y u σ : ℝ) : ℝ := E a α β y u + (α - β) * σ - lam a u * Real.cosh (2 * σ)
-
-theorem T_nonneg (a α β y : ℝ) {w r : ℝ} (hw : 0 < w) (hr : 0 < r) : 0 ≤ T a α β y w r := by
-  unfold T
-  have : 0 < 1 + ((w * r) ^ 2)⁻¹ := by positivity
-  exact mul_nonneg (mul_nonneg (mul_nonneg (Real.rpow_nonneg this.le _) (Real.rpow_nonneg hw.le _)) (Real.rpow_nonneg hr.le _)) (Real.exp_nonneg _)
-
-theorem quad_eq (a : ℝ) (ha : a ≠ 0) (u s : ℝ) :
-    Real.pi * ((1 + Real.exp (2 * u)) * Real.exp (-(2 * s)) + a ^ 2 * Real.exp (2 * s))
-      = lam a u * Real.cosh (2 * (s - S a u)) := by
-  have hb : 0 < a ^ 2 := by positivity
-  rw [Real.cosh_eq, lam, S]
-  set A : ℝ := 1 + Real.exp (2 * u) with hA
-  have hA0 : 0 < A := by rw [hA]; positivity
-  have hE4 : Real.exp (4 * ((1 / 4) * Real.log (A / a ^ 2))) = A / a ^ 2 := by
-    rw [show 4 * ((1 / 4) * Real.log (A / a ^ 2)) = Real.log (A / a ^ 2) by ring, Real.exp_log (by positivity)]
-  have hE2 : Real.exp (2 * ((1 / 4) * Real.log (A / a ^ 2))) = Real.sqrt A / Real.sqrt (a ^ 2) := by
-    have h2 : Real.exp (2 * ((1 / 4) * Real.log (A / a ^ 2))) ^ 2 = A / a ^ 2 := by
-      rw [← Real.exp_nat_mul]; push_cast
-      rw [show (2:ℝ) * (2 * ((1 / 4) * Real.log (A / a ^ 2))) = 4 * ((1 / 4) * Real.log (A / a ^ 2)) by ring, hE4]
-    rw [← Real.sqrt_sq (Real.exp_pos _).le, h2, Real.sqrt_div hA0.le]
-  have hsb : 0 < Real.sqrt (a ^ 2) := Real.sqrt_pos.2 hb
-  have hsA : 0 < Real.sqrt A := Real.sqrt_pos.2 hA0
-  have e1 : Real.exp (2 * (s - (1 / 4) * Real.log (A / a ^ 2))) = Real.exp (2 * s) * Real.sqrt (a ^ 2) / Real.sqrt A := by
-    rw [show 2 * (s - (1 / 4) * Real.log (A / a ^ 2)) = 2 * s - 2 * ((1 / 4) * Real.log (A / a ^ 2)) by ring, Real.exp_sub, hE2]
-    field_simp
-  have e2 : Real.exp (-(2 * (s - (1 / 4) * Real.log (A / a ^ 2)))) = Real.exp (-(2 * s)) * Real.sqrt A / Real.sqrt (a ^ 2) := by
-    rw [show -(2 * (s - (1 / 4) * Real.log (A / a ^ 2))) = 2 * ((1 / 4) * Real.log (A / a ^ 2)) - 2 * s by ring, Real.exp_sub, hE2, Real.exp_neg]
-    field_simp
-  rw [e1, e2, Real.sqrt_mul' _ hA0.le]
-  have hbb : Real.sqrt (a ^ 2) * Real.sqrt (a ^ 2) = a ^ 2 := Real.mul_self_sqrt hb.le
-  have hAA : Real.sqrt A * Real.sqrt A = A := Real.mul_self_sqrt hA0.le
-  field_simp
-  nlinarith [hbb, hAA, Real.exp_pos (2 * s), Real.exp_pos (-(2*s))]
-
-theorem T_shear (a : ℝ) (ha : a ≠ 0) (α β y u σ : ℝ) :
-    T a α β y (Real.exp (σ + S a u)) (Real.exp (u - σ - S a u)) * Real.exp u = Real.exp (Ψ a α β y u σ) := by
-  set s : ℝ := σ + S a u with hs
-  have ht : u - σ - S a u = u - s := by rw [hs]; ring
-  rw [ht]
-  unfold T Ψ E
-  have hw : 0 < Real.exp s := Real.exp_pos s
-  have hr : 0 < Real.exp (u - s) := Real.exp_pos _
-
-  have hwr : Real.exp s * Real.exp (u - s) = Real.exp u := by rw [← Real.exp_add]; congr 1; ring
-  have hbase : 1 + ((Real.exp s * Real.exp (u - s)) ^ 2)⁻¹ = 1 + Real.exp (-2 * u) := by
-    rw [hwr, ← Real.exp_nat_mul, ← Real.exp_neg]; congr 1; congr 1; push_cast; ring
-  have hbase_pos : 0 < 1 + Real.exp (-2 * u) := by positivity
-  rw [hbase, Real.rpow_def_of_pos hbase_pos, ← Real.exp_mul, ← Real.exp_mul]
-
-  have hquad : Real.pi * (Real.exp (u - s) ^ 2 + (Real.exp s ^ 2)⁻¹ + a ^ 2 * Real.exp s ^ 2)
-      = lam a u * Real.cosh (2 * σ) := by
-    have := quad_eq a ha u s
-    rw [show s - S a u = σ by rw [hs]; ring] at this
-    rw [← this]
-    congr 1
-    rw [← Real.exp_nat_mul, ← Real.exp_nat_mul, ← Real.exp_neg]; push_cast
-    rw [show (2:ℝ) * (u - s) = 2 * u + -(2 * s) by ring, Real.exp_add]
-    ring
-  rw [hquad]
-  simp only [← Real.exp_add, mul_comm (Real.log _) (-y)]
-  congr 1
-  rw [hs]; ring
 
 theorem lam_pos (a : ℝ) (ha : a ≠ 0) (u : ℝ) : 0 < lam a u := by
   unfold lam; have : 0 < a ^ 2 := by positivity
@@ -623,9 +324,6 @@ theorem Zfull_eq_add (a : ℝ) (ha : a ≠ 0) (α β δ₁ u : ℝ) : Zfull a α
   congr 1
   rw [show {σ : ℝ | |σ| ≤ δ₁}ᶜ = {σ : ℝ | δ₁ < |σ|} by ext σ; simp [not_le]]
 
-theorem Zin_nonneg (a α β δ₁ u : ℝ) : 0 ≤ Zin a α β δ₁ u := by
-  unfold Zin; exact integral_nonneg (fun σ => (Real.exp_nonneg _))
-
 theorem Zout_nonneg (a α β δ₁ u : ℝ) : 0 ≤ Zout a α β δ₁ u := by
   unfold Zout; exact integral_nonneg (fun σ => (Real.exp_nonneg _))
 
@@ -637,76 +335,7 @@ theorem Zfull_pos (a : ℝ) (ha : a ≠ 0) (α β u : ℝ) : 0 < Zfull a α β u
   have : 0 < 2 * (1:ℝ) * Real.exp (-(|α - β| * 1)) * Real.exp (-(lam a u * Real.cosh (2 * 1))) := by positivity
   linarith
 
-theorem sigma_conc (a : ℝ) (ha : a ≠ 0) (α β : ℝ) {δ₁ : ℝ} (hδ₁ : 0 < δ₁) {ε : ℝ} (hε : 0 < ε) :
-    ∃ M : ℝ, ∀ u : ℝ, M ≤ lam a u → Zfull a α β u ≤ (1 + ε) * Zin a α β δ₁ u := by
-  set lam₀ : ℝ := 2 * Real.pi * |a| with hlam₀
-  have h₀ : 0 < lam₀ := by rw [hlam₀]; positivity
-  set γ : ℝ := Real.cosh (2 * δ₁) - 1 with hγ
-  have hγ0 : 0 < γ := by
-    rw [hγ]; have := Real.one_lt_cosh.2 (show 2 * δ₁ ≠ 0 by positivity); linarith
-
-  set K : ℝ := ((∫ σ, Real.exp (lam₀ * (-Real.cosh (2 * σ) - -Real.cosh (2 * 0) + (Real.cosh (2 * δ₁) - 1))) * Real.exp (|α - β| * |σ|))
-            * Real.exp (-(-(|α - β| * (δ₁ / 2)))) / (2 * (δ₁ / 2))) with hK
-
-  obtain ⟨M₀, hM₀⟩ : ∃ M₀ : ℝ, ∀ lam' : ℝ, M₀ ≤ lam' → K * Real.exp (-(lam' * γ / 2)) ≤ ε := by
-    have ht : Filter.Tendsto (fun lam' : ℝ => K * Real.exp (-(lam' * γ / 2))) Filter.atTop (nhds (K * 0)) := by
-      refine Filter.Tendsto.const_mul K ?_
-      have : Filter.Tendsto (fun lam' : ℝ => -(lam' * γ / 2)) Filter.atTop Filter.atBot := by
-        have : (fun lam' : ℝ => -(lam' * γ / 2)) = fun lam' => lam' * (-(γ / 2)) := by funext x; ring
-        rw [this]; exact Filter.tendsto_id.atTop_mul_const_of_neg' (by linarith) |>.mono_right le_rfl
-      exact Real.tendsto_exp_atBot.comp this
-    rw [mul_zero] at ht
-    exact (ht.eventually (Iio_mem_nhds hε)).exists_forall_of_atTop.imp fun M₀ h lam' hl => (h lam' hl).le
-  refine ⟨max M₀ lam₀, fun u hu => ?_⟩
-  have hle : lam₀ ≤ lam a u := (le_max_right _ _).trans hu
-  obtain ⟨-, hoff⟩ := OcSigma.offWindow_le h₀ hle (α - β) hδ₁
-  have hout : Zout a α β δ₁ u ≤ K * Real.exp (-(lam a u * γ / 2)) * Zin a α β δ₁ u := by
-    unfold Zout Zin; rw [hK, hγ]; exact hoff
-  have hKe : K * Real.exp (-(lam a u * γ / 2)) ≤ ε := hM₀ _ ((le_max_left _ _).trans hu)
-  rw [Zfull_eq_add a ha α β δ₁ u]
-  have hZin := Zin_nonneg a α β δ₁ u
-  nlinarith
-
 noncomputable def ustar (a y : ℝ) : ℝ := (1 / 3) * Real.log (y / (Real.pi * |a|))
-
-theorem measurable_T (a α β y : ℝ) : Measurable (Function.uncurry (T a α β y)) := by
-  unfold T Function.uncurry
-  refine Measurable.mul (Measurable.mul (Measurable.mul ?_ ?_) ?_) ?_
-  · exact (measurable_const.add ((measurable_fst.mul measurable_snd).pow_const 2).inv).pow_const _
-  · exact measurable_fst.pow_const _
-  · exact measurable_snd.pow_const _
-  · exact Real.measurable_exp.comp (by fun_prop)
-
-theorem measurable_Ψ (a α β y : ℝ) : Measurable (fun p : ℝ × ℝ => Ψ a α β y p.1 p.2) := by
-  unfold Ψ E S lam; fun_prop
-
-theorem continuous_lam (a : ℝ) : Continuous (lam a) := by unfold lam; fun_prop
-theorem continuous_S (a : ℝ) (ha : a ≠ 0) : Continuous (S a) := by
-  unfold S
-  refine continuous_const.mul ((Continuous.log (by fun_prop) (fun u => ?_)))
-  have : 0 < a ^ 2 := by positivity
-  positivity
-
-theorem lintegral_sigma_univ (a : ℝ) (ha : a ≠ 0) (α β y u : ℝ) :
-    ∫⁻ σ, ENNReal.ofReal (Real.exp (Ψ a α β y u σ)) = ENNReal.ofReal (Real.exp (E a α β y u) * Zfull a α β u) := by
-  have hI := OcSigma.integrable_exp_lin_sub_mul_cosh (lam_pos a ha u) (α - β)
-  unfold Zfull
-  rw [← integral_const_mul, ofReal_integral_eq_lintegral_ofReal (hI.const_mul _)
-    (ae_of_all _ (fun σ => mul_nonneg (Real.exp_nonneg _) (Real.exp_nonneg _)))]
-  refine lintegral_congr (fun σ => ?_)
-  congr 1
-  rw [Ψ, ← Real.exp_add]; congr 1; ring
-
-theorem lintegral_sigma_win (a : ℝ) (ha : a ≠ 0) (α β y δ₁ u : ℝ) :
-    ∫⁻ σ in {σ : ℝ | |σ| ≤ δ₁}, ENNReal.ofReal (Real.exp (Ψ a α β y u σ))
-      = ENNReal.ofReal (Real.exp (E a α β y u) * Zin a α β δ₁ u) := by
-  have hI := (OcSigma.integrable_exp_lin_sub_mul_cosh (lam_pos a ha u) (α - β)).integrableOn (s := {σ : ℝ | |σ| ≤ δ₁})
-  unfold Zin
-  rw [← integral_const_mul, ofReal_integral_eq_lintegral_ofReal (hI.const_mul _)
-    (ae_of_all _ (fun σ => mul_nonneg (Real.exp_nonneg _) (Real.exp_nonneg _)))]
-  refine lintegral_congr (fun σ => ?_)
-  congr 1
-  rw [Ψ, ← Real.exp_add]; congr 1; ring
 
 namespace LC
 
@@ -1056,11 +685,6 @@ theorem Gt_of_ge (a α β y : ℝ) {v : ℝ} (hv : -2 ≤ v) : Gt a α β y v = 
 
 theorem Gt_of_lt (a α β y : ℝ) {v : ℝ} (hv : v < -2) : Gt a α β y v = 0 := by
   unfold Gt; rw [Set.indicator_of_notMem (by simp [hv]), zero_mul]
-
-theorem Gt_le_G (a : ℝ) (ha : a ≠ 0) (α β y v : ℝ) : Gt a α β y v ≤ G a α β y v := by
-  rcases le_or_gt (-2) v with h | h
-  · rw [Gt_of_ge a α β y h]
-  · rw [Gt_of_lt a α β y h]; exact G_nonneg a ha α β y v
 
 theorem measurable_Zfull (a α β : ℝ) : Measurable (Zfull a α β) := by
   unfold Zfull

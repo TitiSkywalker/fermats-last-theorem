@@ -103,14 +103,6 @@ theorem schemeNsmul_baseChange_fst {R' : Type u} [CommRing R']
   rw [RelativeGroupLaw.baseChangePointToBase_coe, nsmul_coe, nsmul_coe, RelativeGroupLaw.baseChangePointToBase_coe] at h
   simpa using h
 
-theorem isPullback_schemeNsmul_baseChange {R' : Type u} [CommRing R']
-    (ι : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R))
-    {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)} (G : RelativeGroupLaw R f) (n : ℕ) :
-    IsPullback ((G.baseChange ι).schemeNsmul n) (pullback.fst f ι) (pullback.fst f ι) (G.schemeNsmul n) := by
-  refine IsPullback.of_right ?_ (schemeNsmul_baseChange_fst ι G n) (IsPullback.of_hasPullback f ι).flip
-  rw [RelativeGroupLaw.schemeNsmul_over, G.schemeNsmul_over]
-  exact (IsPullback.of_hasPullback f ι).flip
-
 theorem fst_comp_eq_schemeKerStr {X : Scheme.{u}} {f : X ⟶ Spec (CommRingCat.of R)}
     (G : RelativeGroupLaw R f) (n : ℕ) :
     pullback.fst (G.schemeNsmul n) (G.one (𝟙 _)).1 ≫ f = G.schemeKerStr n := by

@@ -20,8 +20,6 @@ variable (K L E : Type) [Field K] [Field L] [Algebra K L] [Field E] [Algebra E L
 def σE : L ≃ₐ[E] L :=
   AlgEquiv.ofRingEquiv (f := (σ : L ≃+* L)) (fun a => (hE _).mpr ⟨a, rfl⟩)
 
-theorem σE_apply (x : L) : σE K L E σ hE x = σ x := rfl
-
 include hE in
 
 theorem commutes_K (τ : L ≃ₐ[E] L) (k : K) : τ (algebraMap K L k) = algebraMap K L k := by
@@ -33,8 +31,6 @@ def φ : (L ≃ₐ[E] L) →* (L ≃ₐ[K] L) where
   toFun τ := AlgEquiv.ofRingEquiv (f := (τ : L ≃+* L)) (fun k => commutes_K K L E σ hE τ k)
   map_one' := by ext; rfl
   map_mul' _ _ := by ext; rfl
-
-theorem φ_apply (τ : L ≃ₐ[E] L) (x : L) : φ K L E σ hE τ x = τ x := rfl
 
 theorem φ_σE : φ K L E σ hE (σE K L E σ hE) = σ := by
   ext x; rfl

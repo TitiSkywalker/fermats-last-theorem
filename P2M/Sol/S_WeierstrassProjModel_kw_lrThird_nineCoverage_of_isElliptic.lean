@@ -39,21 +39,6 @@ theorem eq_smul_pointAtInfinity [NoZeroDivisors R]
     simp [hx, hPz, Pi.smul_apply, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
       Matrix.head_cons, Matrix.tail_cons]
 
-open scoped WeierstrassCurve.Projective in
-
-theorem pointClass_eq_pointAtInfinity {F : Type*} [Field F]
-    {V : WeierstrassCurve.Projective F} {P : Fin 3 → F}
-    (hP : eval P V.polynomial = 0) (hPz : P 2 = 0) (hP0 : P ≠ 0) :
-    (⟦P⟧ : WeierstrassCurve.Projective.PointClass F) = ⟦![0, 1, 0]⟧ := by
-  have hx : P 0 = 0 := WeierstrassCurve.Projective.X_eq_zero_of_Z_eq_zero (W' := V) hP hPz
-  have hy : P 1 ≠ 0 := by
-    intro hy
-    exact hP0 (by funext i; fin_cases i <;> assumption)
-  refine Quotient.sound ⟨Units.mk0 (P 1) hy, ?_⟩
-  funext i
-  fin_cases i <;>
-    simp [hx, hPz, Units.smul_def, Pi.smul_apply, smul_eq_mul]
-
 end PointDictionary
 
 end ProjWeierstrassDehomog
@@ -111,15 +96,6 @@ local macro "peel_bihom_R" : tactic =>
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xl_pow _ _)
     | with_reducible refine IsWeightedHomogeneous.mul ?_ (kw_lrBihom_isWeightedHomogeneous_Xr_pow _ _))
 
-theorem kw_lrSymBihom_lrSymX_wR : (kw_lrSym_X W).IsWeightedHomogeneous wR 2 := by
-  unfold kw_lrSym_X; peel_bihom_R
-
-theorem kw_lrSymBihom_lrSymY_wR : (kw_lrSym_Y W).IsWeightedHomogeneous wR 2 := by
-  unfold kw_lrSym_Y; peel_bihom_R
-
-theorem kw_lrSymBihom_lrSymZ_wR : (kw_lrSym_Z W).IsWeightedHomogeneous wR 2 := by
-  unfold kw_lrSym_Z; peel_bihom_R
-
 theorem kw_lrThirdBihom_X_wR : (kw_lrThird_X W).IsWeightedHomogeneous wR 2 := by
   unfold kw_lrThird_X; peel_bihom_R
 
@@ -149,24 +125,6 @@ local notation "P₆" => MvPolynomial (Fin 3 ⊕ Fin 3) R
 local notation "δ" => (aeval (Sum.elim X X) : P₆ →ₐ[R] MvPolynomial (Fin 3) R)
 
 section Diag
-
-theorem kw_lrSym_X_diag : δ (kw_lrSym_X W) = C (2:R) * kw_lrSym_dblX W := by
-  simp only [kw_lrSym_X, kw_lrSym_dblX,
-    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one,
-    aeval_X, aeval_C, Sum.elim_inl, Sum.elim_inr, MvPolynomial.algebraMap_eq]
-  ring
-
-theorem kw_lrSym_Y_diag : δ (kw_lrSym_Y W) = C (2:R) * kw_lrSym_dblY W := by
-  simp only [kw_lrSym_Y, kw_lrSym_dblY,
-    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one,
-    aeval_X, aeval_C, Sum.elim_inl, Sum.elim_inr, MvPolynomial.algebraMap_eq]
-  ring
-
-theorem kw_lrSym_Z_diag : δ (kw_lrSym_Z W) = C (2:R) * kw_lrSym_dblZ W := by
-  simp only [kw_lrSym_Z, kw_lrSym_dblZ,
-    map_add, map_sub, map_mul, map_pow, map_neg, map_ofNat, map_one,
-    aeval_X, aeval_C, Sum.elim_inl, Sum.elim_inr, MvPolynomial.algebraMap_eq]
-  ring
 
 end Diag
 
@@ -374,18 +332,6 @@ theorem kw_lrNineCov_aeval_weighted_scaling {σ S : Type*} [CommSemiring S] [Alg
     exact Finset.prod_congr rfl fun i _ => by rw [mul_pow, ← pow_mul, Nat.mul_comm (w i) (d i)]
   rw [hprod]; exact mul_left_comm _ _ _
 
-theorem kw_lrNineCov_aeval_lrSym_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
-    aeval (Sum.elim P (u • P)) (kw_lrSym_vec W k)
-      = u ^ 2 * aeval (Sum.elim P P) (kw_lrSym_vec W k) := by
-  have hwR : (kw_lrSym_vec W k).IsWeightedHomogeneous kw_lrBihom_wR 2 := by
-    fin_cases k
-    · exact kw_lrSymBihom_lrSymX_wR W
-    · exact kw_lrSymBihom_lrSymY_wR W
-    · exact kw_lrSymBihom_lrSymZ_wR W
-  have h := kw_lrNineCov_aeval_weighted_scaling (R := R) kw_lrBihom_wR hwR u (Sum.elim P P)
-  simp only [kw_lrBihom_wR, Sum.elim_inl, Sum.elim_inr, pow_one, pow_zero, one_mul] at h
-  rw [← h]; congr 1; ext m; cases m <;> simp [Pi.smul_apply, smul_eq_mul]
-
 theorem kw_lrNineCov_aeval_lrThird_scaleR (P : Fin 3 → F) (u : F) (k : Fin 3) :
     aeval (Sum.elim P (u • P)) (kw_lrThird_vec W k)
       = u ^ 2 * aeval (Sum.elim P P) (kw_lrThird_vec W k) := by
@@ -407,21 +353,6 @@ theorem kw_lrNineCov_aeval_diag (P : Fin 3 → F) :
       = (aeval P).comp (aeval (Sum.elim X X)) := by
   refine MvPolynomial.algHom_ext fun m => ?_
   cases m <;> simp [aeval_X, Sum.elim_inl, Sum.elim_inr]
-
-theorem kw_lrNineCov_aeval_lrSym_diag (P : Fin 3 → F) (k : Fin 3) :
-    aeval (Sum.elim P P) (kw_lrSym_vec W k)
-      = 2 * aeval P (![kw_lrSym_dblX W, kw_lrSym_dblY W, kw_lrSym_dblZ W] k) := by
-  have h0 := DFunLike.congr_fun (kw_lrNineCov_aeval_diag (R := R) F P) (kw_lrSym_vec W k)
-  rw [AlgHom.comp_apply] at h0
-  rw [h0]
-  have h2 : (algebraMap R F) (2:R) = (2:F) := map_ofNat _ 2
-  fin_cases k
-  · show aeval P (aeval (Sum.elim X X) (kw_lrSym_X W)) = 2 * aeval P (kw_lrSym_dblX W)
-    rw [kw_lrSym_X_diag, map_mul, aeval_C, h2]
-  · show aeval P (aeval (Sum.elim X X) (kw_lrSym_Y W)) = 2 * aeval P (kw_lrSym_dblY W)
-    rw [kw_lrSym_Y_diag, map_mul, aeval_C, h2]
-  · show aeval P (aeval (Sum.elim X X) (kw_lrSym_Z W)) = 2 * aeval P (kw_lrSym_dblZ W)
-    rw [kw_lrSym_Z_diag, map_mul, aeval_C, h2]
 
 theorem kw_lrNineCov_aeval_lrThird_diag (P : Fin 3 → F) (k : Fin 3) :
     aeval (Sum.elim P P) (kw_lrThird_vec W k)

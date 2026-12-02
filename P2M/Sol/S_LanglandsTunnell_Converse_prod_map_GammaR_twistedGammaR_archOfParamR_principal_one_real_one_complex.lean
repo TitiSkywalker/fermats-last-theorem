@@ -52,19 +52,6 @@ theorem twistedGammaC_sig11 (K : Type) [Field K] [NumberField K]
   rw [twistedGammaC, univ_isReal_eq_singleton K w₀ h₀ wC hC hall, univ_isComplex_eq_singleton K w₀ h₀ wC hC hall,
     Finset.sum_singleton, Finset.sum_singleton]
 
-open scoped Classical in
-theorem archRootNumber_sig11 (K : Type) [Field K] [NumberField K]
-    (archR : ∀ w : InfinitePlace K, w.IsReal → RealArchParam)
-    (archC : ∀ w : InfinitePlace K, w.IsComplex → ComplexArchParam)
-    (uR : ∀ w : InfinitePlace K, w.IsReal → ℂ) (aR : ∀ w : InfinitePlace K, w.IsReal → ZMod 2)
-    (uC : ∀ w : InfinitePlace K, w.IsComplex → ℂ) (kC : ∀ w : InfinitePlace K, w.IsComplex → ℤ)
-    (w₀ : InfinitePlace K) (h₀ : w₀.IsReal) (wC : InfinitePlace K) (hC : wC.IsComplex)
-    (hall : ∀ w : InfinitePlace K, w = wC ∨ w = w₀) :
-    archRootNumber K archR archC uR aR uC kC =
-      ((archR w₀ h₀).twist (uR w₀ h₀) (aR w₀ h₀)).epsilonFactor * ((archC wC hC).twist (uC wC hC) (kC wC hC)).epsilonFactor := by
-  rw [archRootNumber, univ_isReal_eq_singleton K w₀ h₀ wC hC hall, univ_isComplex_eq_singleton K w₀ h₀ wC hC hall,
-    Finset.prod_singleton, Finset.prod_singleton]
-
 end Ws14Press11
 
 open Ws14Press11 in

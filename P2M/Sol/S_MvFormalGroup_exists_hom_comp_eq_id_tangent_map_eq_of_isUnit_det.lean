@@ -65,14 +65,6 @@ theorem subst_lin {τ : Type*} {a : Fin d → MvPowerSeries τ R} (ha : HasSubst
   funext j
   exact subst_X ha j
 
-theorem coeff_single_lin (C : Matrix (Fin d) (Fin d) R) (i j : Fin d) :
-    coeff (Finsupp.single j 1) (lin C i) = C i j := by
-  classical
-  unfold lin
-  rw [coeff_mv]
-  simp only [coeff_X, Finsupp.single_eq_single_iff, and_true, one_ne_zero, false_and, or_false, mul_ite, mul_one, mul_zero]
-  rw [Finset.sum_ite_eq]; simp
-
 def ev (Φ : MvFormalGroup d R) {τ : Type*} (a b : Fin d → MvPowerSeries τ R) : Fin d → MvPowerSeries τ R :=
   fun k => subst (Sum.elim a b) (Φ.toPowerSeries k)
 
@@ -204,8 +196,6 @@ def conjLaw : MvFormalGroup d R where
     congr 1
     funext k
     exact MvFormalGroup.subst_elim_assoc Φ (constantCoeff_mv B ha) (constantCoeff_mv B hb) (constantCoeff_mv B hc) k
-
-theorem conjLaw_toPowerSeries : (conjLaw Φ A B hAB hBA).toPowerSeries = conjSeries Φ A B := rfl
 
 theorem conjSeries_comm [Φ.IsComm] (i : Fin d) :
     subst (Sum.elim (Xr (R := R) (d := d)) (Xl (R := R) (d := d))) (conjSeries Φ A B i) = conjSeries Φ A B i := by

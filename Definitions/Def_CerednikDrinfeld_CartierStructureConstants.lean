@@ -36,10 +36,6 @@ theorem map_frobPolyFam (f : R →+* S) (n : ℕ) :
     MvPowerSeries.map f (frobPolyFam p R n) = frobPolyFam p S n := by
   rw [frobPolyFam_apply, frobPoly_eq_map, map_coe_map_intCastRingHom, ← frobPoly_eq_map, frobPolyFam_apply]
 
-theorem map_nsmulFam (f : R →+* S) (n k : ℕ) :
-    MvPowerSeries.map f (nsmulFam p R n k) = nsmulFam p S n k :=
-  map_coe_map_intCastRingHom f _
-
 end WittLaw
 
 namespace CartierModule
@@ -73,23 +69,6 @@ theorem baseChangeEq_vExpansion [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.
   congr 1
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [baseChangeEq_verschiebungInt_iterate, map_sum (baseChangeEq (p := p) f h) _ Finset.univ]
-  congr 1
-  refine Finset.sum_congr rfl fun i _ => ?_
-  exact baseChangeEq_homothety f h _ _
-
-theorem baseChangeEq_vExpansion_charP [Φ.IsComm] [Ψ.IsComm] [CharP R p] [CharP S p] (f : R →+* S)
-    (h : Φ.map f = Ψ) {ι : Type*} [Fintype ι] (N : ℕ) (c : Fin N → ι → R)
-    (e : ι → CartierModule p Φ) (r : CartierModule p Φ) :
-    baseChangeEq f h ((∑ m : Fin N, (⇑(verschiebung (p := p) (Φ := Φ)))^[m]
-        (∑ i, homothety (c m i) (e i))) + (⇑(verschiebung (p := p) (Φ := Φ)))^[N] r) =
-      (∑ m : Fin N, (⇑(verschiebung (p := p) (Φ := Ψ)))^[m]
-        (∑ i, homothety (f (c m i)) (baseChangeEq f h (e i)))) +
-        (⇑(verschiebung (p := p) (Φ := Ψ)))^[N] (baseChangeEq f h r) := by
-  rw [(baseChangeEq (p := p) f h).map_add, map_sum (baseChangeEq (p := p) f h) _ Finset.univ,
-    baseChangeEq_verschiebung_iterate]
-  congr 1
-  refine Finset.sum_congr rfl fun m _ => ?_
-  rw [baseChangeEq_verschiebung_iterate, map_sum (baseChangeEq (p := p) f h) _ Finset.univ]
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   exact baseChangeEq_homothety f h _ _
@@ -294,22 +273,6 @@ def HasStructureConstants (X : FormalODModule p B) (γ : Fin 2 → CartierModule
         (homothety (a m i) (γ (piIndex m i)))) +
         (⇑(verschiebungInt (p := p) (Φ := X.F)))^[N] h
 
-theorem HasStructureConstants.exists_eq {X : FormalODModule p B} {γ : Fin 2 → CartierModule p X.F}
-    {a : ℕ → Fin 2 → B} (h : X.HasStructureConstants γ a) (i : Fin 2) (N : ℕ) :
-    ∃ r : CartierModule p X.F, endAct X.varpiEnd (γ i) =
-      (∑ m : Fin N, (⇑(verschiebungInt (p := p) (Φ := X.F)))^[m]
-        (homothety (a m i) (γ (piIndex m i)))) +
-        (⇑(verschiebungInt (p := p) (Φ := X.F)))^[N] r :=
-  h i N
-
-theorem hasStructureConstants_order_zero (X : FormalODModule p B) (γ : Fin 2 → CartierModule p X.F)
-    (a : ℕ → Fin 2 → B) (i : Fin 2) :
-    ∃ h : CartierModule p X.F, endAct X.varpiEnd (γ i) =
-      (∑ m : Fin 0, (⇑(verschiebungInt (p := p) (Φ := X.F)))^[m]
-        (homothety (a m i) (γ (piIndex m i)))) +
-        (⇑(verschiebungInt (p := p) (Φ := X.F)))^[0] h :=
-  ⟨endAct X.varpiEnd (γ i), by simp⟩
-
 theorem HasStructureConstants.map (φ : B →+* B') {X : FormalODModule p B}
     {γ : Fin 2 → CartierModule p X.F} {a : ℕ → Fin 2 → B} (h : X.HasStructureConstants γ a) :
     (X.map φ).HasStructureConstants (fun i => baseChange φ (γ i)) fun m i => φ (a m i) := by
@@ -324,17 +287,6 @@ theorem HasStructureConstants.map (φ : B →+* B') {X : FormalODModule p B}
   refine Finset.sum_congr rfl fun m _ => ?_
   rw [baseChangeEq_verschiebungInt_iterate, baseChangeEq_homothety]
   rfl
-
-theorem HasStructureConstants.exists_eq_verschiebung [CharP B p] {X : FormalODModule p B}
-    {γ : Fin 2 → CartierModule p X.F} {a : ℕ → Fin 2 → B} (h : X.HasStructureConstants γ a)
-    (i : Fin 2) (N : ℕ) :
-    ∃ r : CartierModule p X.F, endAct X.varpiEnd (γ i) =
-      (∑ m : Fin N, (⇑(verschiebung (p := p) (Φ := X.F)))^[m]
-        (homothety (a m i) (γ (piIndex m i)))) +
-        (⇑(verschiebung (p := p) (Φ := X.F)))^[N] r := by
-  obtain ⟨r, hr⟩ := h i N
-  refine ⟨r, ?_⟩
-  rw [hr, verschiebungInt_eq_verschiebung]
 
 theorem liftHom_comp_liftConstants (j : Zp2 p →+* B) (a : ℕ → Fin 2 → B) (h : a 0 0 * a 0 1 = p) :
     (fun m i => CartierLift.liftHom j (a 0 0) (a 0 1) h

@@ -99,9 +99,6 @@ def resₗ (F : X.Modules) (U : X.Opens) :
       change res i F U ((algebraMap k Γ(X, U) r) • m) = (algebraMap k Γ(Y, i ⁻¹ᵁ U) r) • res i F U m
       rw [res_smul, algebraMap_comp] }
 
-theorem resₗ_apply (F : X.Modules) (U : X.Opens) (m : Γ(F, U)) :
-    resₗ i x F U m = res i F U m := rfl
-
 theorem res_surjective [IsClosedImmersion i] (F : X.Modules) (hF : Scheme.Modules.IsInvertible F)
     (U : X.Opens) (hU : IsAffineOpen U) : Function.Surjective (res i F U) := by
   letI : Algebra Γ(X, U) Γ(Y, i ⁻¹ᵁ U) := (i.app U).hom.toAlgebra
@@ -215,11 +212,6 @@ variable {k : Type u} [Field k] [IsAlgClosed k] {Y : Scheme.{u}} (y : Y ⟶ Spec
 
 def chi (G : Y.Modules) : ℤ :=
   (Module.finrank k (𝒱.sectionsOf y G).H0 : ℤ) - Module.finrank k (𝒱.sectionsOf y G).H1
-
-omit [IsAlgClosed k] [IsIntegral Y] [IsProper y] [SmoothOfRelativeDimension 1 y] in
-theorem chi_congr {G G' : Y.Modules} (e : G ≅ G') : chi y 𝒱 G = chi y 𝒱 G' := by
-  obtain ⟨h0, h1⟩ := finrank_H0_H1_sectionsOf_eq_of_iso y e 𝒱
-  simp only [chi, h0, h1]
 
 theorem chi_tensor (G G' : Y.Modules) (hG : Scheme.Modules.IsInvertible G) (hG' : Scheme.Modules.IsInvertible G') :
     chi y 𝒱 (G ⊗ G') = chi y 𝒱 G + chi y 𝒱 G' - chi y 𝒱 (SheafOfModules.unit Y.ringCatSheaf) :=

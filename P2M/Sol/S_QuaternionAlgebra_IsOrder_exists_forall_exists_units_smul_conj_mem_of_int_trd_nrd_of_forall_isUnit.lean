@@ -20,40 +20,6 @@ section Division
 
 variable {a b : ℚ}
 
-theorem nrd_pos (ha : a < 0) (hb : b < 0) {x : ℍ[ℚ, a, b]} (hx : x ≠ 0) :
-    0 < QuaternionAlgebra.nrd x := by
-  obtain ⟨x₀, x₁, x₂, x₃⟩ := x
-  simp only [QuaternionAlgebra.nrd_mk]
-  have hab : 0 < a * b := mul_pos_of_neg_of_neg ha hb
-  have h1 : 0 ≤ x₀ ^ 2 := sq_nonneg _
-  have h2 : 0 ≤ -a * x₁ ^ 2 := mul_nonneg (neg_nonneg.2 ha.le) (sq_nonneg _)
-  have h3 : 0 ≤ -b * x₂ ^ 2 := mul_nonneg (neg_nonneg.2 hb.le) (sq_nonneg _)
-  have h4 : 0 ≤ a * b * x₃ ^ 2 := mul_nonneg hab.le (sq_nonneg _)
-  by_contra hle
-  push Not at hle
-  have e0 : x₀ ^ 2 = 0 := by linarith
-  have e1 : -a * x₁ ^ 2 = 0 := by linarith
-  have e2 : -b * x₂ ^ 2 = 0 := by linarith
-  have e3 : a * b * x₃ ^ 2 = 0 := by linarith
-  have f0 : x₀ = 0 := by simpa using e0
-  have f1 : x₁ = 0 := by simpa [ha.ne] using e1
-  have f2 : x₂ = 0 := by simpa [hb.ne] using e2
-  have f3 : x₃ = 0 := by simpa [hab.ne', ha.ne, hb.ne] using e3
-  subst f0 f1 f2 f3
-  exact hx rfl
-
-theorem isUnit_of_ne_zero (ha : a < 0) (hb : b < 0) {x : ℍ[ℚ, a, b]} (hx : x ≠ 0) : IsUnit x := by
-  set n := QuaternionAlgebra.nrd x with hn
-  have hn0 : n ≠ 0 := (nrd_pos ha hb hx).ne'
-  refine ⟨⟨x, n⁻¹ • star x, ?_, ?_⟩, rfl⟩
-  · rw [mul_smul_comm, QuaternionAlgebra.mul_star_eq_coe_nrd, ← hn]
-    ext <;> simp [hn0]
-  · rw [smul_mul_assoc, QuaternionAlgebra.star_mul_eq_coe_nrd, ← hn]
-    ext <;> simp [hn0]
-
-theorem forall_isUnit (ha : a < 0) (hb : b < 0) : ∀ x : ℍ[ℚ, a, b], x ≠ 0 → IsUnit x :=
-  fun _ hx => isUnit_of_ne_zero ha hb hx
-
 theorem sq_eq_trd_smul_sub_nrd (α : ℍ[ℚ, a, b]) :
     α * α = (QuaternionAlgebra.trd α) • α - (QuaternionAlgebra.nrd α) • (1 : ℍ[ℚ, a, b]) := by
   obtain ⟨x₀, x₁, x₂, x₃⟩ := α

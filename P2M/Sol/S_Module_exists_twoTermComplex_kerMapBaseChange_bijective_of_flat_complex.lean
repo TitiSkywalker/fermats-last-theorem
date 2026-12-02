@@ -489,22 +489,6 @@ theorem main
   obtain ⟨T⟩ := exists_trunc_zero (d := d) hdd n hbdd hfin
   exact exists_model T hfin0
 
-theorem main_trunc
-    (R : Type u) [CommRing R] [IsNoetherianRing R]
-    (C : ℕ → Type u) [∀ i, AddCommGroup (C i)] [∀ i, Module R (C i)] [∀ i, Module.Flat R (C i)]
-    (d : ∀ i, C i →ₗ[R] C (i + 1)) (hdd : ∀ i, d (i + 1) ∘ₗ d i = 0)
-    (n : ℕ) (hbdd : ∀ i, n < i → Subsingleton (C i))
-    (hfin : ∀ i, Module.Finite R
-      (LinearMap.ker (d (i + 1)) ⧸ (LinearMap.range (d i)).comap (LinearMap.ker (d (i + 1))).subtype)) :
-    ∃ (K : Type u) (_ : AddCommGroup K) (_ : Module R K) (_ : Module.Flat R K)
-      (e : C 0 →ₗ[R] K) (ι : K →ₗ[R] C 1),
-      ι ∘ₗ e = d 0 ∧ LinearMap.ker e = LinearMap.ker (d 0) ∧
-      Module.Finite R (K ⧸ LinearMap.range e) ∧
-      ∀ (A : Type u) [CommRing A] [Algebra R A],
-        LinearMap.ker (e.baseChange A) = LinearMap.ker ((d 0).baseChange A) := by
-  obtain ⟨T⟩ := exists_trunc_zero (d := d) hdd n hbdd hfin
-  exact ⟨T.K, T.acg, T.mod, T.flat, T.e, T.ι, T.ι_comp, T.ker_eq, T.fin, fun A _ _ => T.ker_bc A⟩
-
 end P2mMumfordKerModel
 p2m_reactivate "P2MW.S_Module_exists_twoTermComplex_kerMapBaseChange_bijective_of_flat_complex.P2mMumfordKerModel"
 

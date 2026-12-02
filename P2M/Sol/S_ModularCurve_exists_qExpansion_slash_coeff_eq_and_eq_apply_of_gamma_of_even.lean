@@ -79,12 +79,6 @@ theorem phi_comp_algebraMap : φ.comp (algebraMap ℚ ↥K) = algebraMap ℚ ℂ
 theorem val_comp_algebraMap : (algebraMap ↥K ℂ).comp (algebraMap ℚ ↥K) = algebraMap ℚ ℂ :=
   RingHom.ext fun r => by rw [eq_ratCast, eq_ratCast]
 
-theorem TP.of_isRat {U : PowerSeries ℂ} (hU : IsRat U) : TP K φ U U := by
-  obtain ⟨R, rfl⟩ := isRat_iff_exists_map.mp hU
-  refine ⟨R.map (algebraMap ℚ ↥K), ?_, ?_⟩
-  · rw [map_map', val_comp_algebraMap]
-  · rw [map_map', phi_comp_algebraMap]
-
 variable {K φ}
 
 theorem TP.of_mul_unit {P P' U : PowerSeries ℂ} (h : TP K φ (P * U) (P' * U)) (hU : IsRat U)

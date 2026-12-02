@@ -29,16 +29,6 @@ theorem mul_castPt {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (Com
     L.mul s' (castPt h P) (castPt h Q) = castPt h (L.mul s P Q) := by
   subst h; rfl
 
-theorem one_castPt {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
-    {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s') :
-    L.one s' = castPt h (L.one s) := by
-  subst h; rfl
-
-theorem pushPt_castPt {R : Type} [CommRing R] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (e : A ⟶ A) (he : e ≫ f = f) {T : Scheme.{0}} {s s' : T ⟶ Spec (CommRingCat.of R)} (h : s = s')
-    (P : SchemeHomOver s f) : pushPt e he (castPt h P) = castPt h (pushPt e he P) := by
-  subst h; rfl
-
 section Square
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {star : ↥Λ → ↥Λ} {β : Fin (2 * 2) → ↥Λ} {d m : ℕ}

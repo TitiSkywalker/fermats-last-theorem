@@ -48,9 +48,6 @@ def E4top : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)
 def E6top : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) 6 :=
   E₆.mcast rfl (MonoidHom.range_eq_map _).symm
 
-theorem coe_E4top : (⇑E4top : ℍ → ℂ) = ⇑E₄ := rfl
-theorem coe_E6top : (⇑E6top : ℍ → ℂ) = ⇑E₆ := rfl
-
 theorem slash_top_eq {k : ℤ} (B : ModularForm ((⊤ : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ)) k)
     (g : SL(2, ℤ)) : (⇑B : ℍ → ℂ) ∣[k] (g : GL (Fin 2) ℝ) = ⇑B :=
   SlashInvariantForm.slash_action_eqn B _ (Subgroup.mem_map.mpr ⟨g, Subgroup.mem_top g, rfl⟩)
@@ -60,9 +57,6 @@ variable (M : ℕ)
 def E4M : ModularForm Γ₁ℝ(M) 4 := restrictForm (Subgroup.map_mono le_top) E4top
 
 def E6M : ModularForm Γ₁ℝ(M) 6 := restrictForm (Subgroup.map_mono le_top) E6top
-
-theorem coe_E4M : (⇑(E4M M) : ℍ → ℂ) = ⇑E₄ := rfl
-theorem coe_E6M : (⇑(E6M M) : ℍ → ℂ) = ⇑E₆ := rfl
 
 theorem isIntegralQExp_E4M : IsIntegralQExp (⇑(E4M M) : ℍ → ℂ) P4 := isIntegralQExp_E4
 theorem isIntegralQExp_E6M : IsIntegralQExp (⇑(E6M M) : ℍ → ℂ) P6 := isIntegralQExp_E6
@@ -98,9 +92,6 @@ theorem coeffMap_intSeriesC (p : PowerSeries ℤ) :
     coeffMap (algebraMap ℚ ℂ) (intSeriesC ℚ p) = intSeriesC ℂ p := by
   rw [intSeriesC, intSeriesC, coeffMap_ofPowerSeries]
   congr 1
-
-theorem intSeriesC_eq_ofPowerSeries (p : PowerSeries ℤ) :
-    intSeriesC ℂ p = ofPowerSeries ℤ ℂ (p.map (Int.castRingHom ℂ)) := rfl
 
 theorem intSeriesC_ne_zero_of_constantCoeff {K : Type*} [Field K] [CharZero K] {p : PowerSeries ℤ}
     (h : PowerSeries.constantCoeff p = 1) : intSeriesC K p ≠ 0 := by

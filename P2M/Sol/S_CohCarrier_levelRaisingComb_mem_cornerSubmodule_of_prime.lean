@@ -244,12 +244,6 @@ theorem 𝔪_eq_ker (hk : Function.Surjective (algebraMap 𝒪 k)) :
   rw [← hj] at h1e ⊢
   rw [(one_sub_e_mem_iff Sp i₀ j).mp h1e]
 
-theorem gOp_T_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓS : ℓ ∉ S) (hℓM : ¬ ℓ ∣ M) [NeZero ℓ] (v : H1 M ⊤ 𝒪) :
-    (gOp M S 𝒪 k hcomm θbar (Gen.T ℓ hℓ hℓS hℓM)) • v = heckeT M ⊤ ℓ 𝒪 v := rfl
-
-theorem gOp_U_smul (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓM : ℓ ∣ M) [NeZero ℓ] (v : H1 M ⊤ 𝒪) :
-    (gOp M S 𝒪 k hcomm θbar (Gen.U ℓ hℓ hℓM)) • v = heckeT M ⊤ ℓ 𝒪 v := rfl
-
 theorem gOp_dia_smul (d : (ZMod M)ˣ) (v : H1 M ⊤ 𝒪) :
     (gOp M S 𝒪 k hcomm θbar (Gen.dia d)) • v = v := by
   rw [gOp_dia_eq_one, one_smul]

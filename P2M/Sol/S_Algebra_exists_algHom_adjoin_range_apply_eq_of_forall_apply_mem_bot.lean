@@ -33,11 +33,6 @@ variable (F : Subfield κ) {σ : Type*} {ι : Type*} [DecidableEq σ]
 def Sol (s : Finset σ) (v : σ → ι → κ) : Set (σ → κ) :=
   {b | (∀ k, b k ∈ F) ∧ (∀ k, k ∉ s → b k = 0) ∧ ∀ n, ∑ k ∈ s, b k * v k n = 0}
 
-omit [DecidableEq σ] in
-theorem mem_Sol_iff {s : Finset σ} {v : σ → ι → κ} {b : σ → κ} :
-    b ∈ Sol F s v ↔ (∀ k, b k ∈ F) ∧ (∀ k, k ∉ s → b k = 0) ∧ ∀ n, ∑ k ∈ s, b k * v k n = 0 :=
-  Iff.rfl
-
 theorem mem_span_Sol (s : Finset σ) :
     ∀ (v : σ → ι → κ) (_ : ∀ k n, v k n ∈ F) (a : σ → κ) (_ : ∀ k, k ∉ s → a k = 0)
       (_ : ∀ n, ∑ k ∈ s, a k * v k n = 0), a ∈ Submodule.span κ (Sol F s v) := by

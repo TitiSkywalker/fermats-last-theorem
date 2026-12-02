@@ -119,13 +119,6 @@ theorem finiteAlong_of_transcendental (φ : F →ₐ[L] F') {x₀ : F} (hx₀ : 
   show Module.Finite F F'
   exact Module.Finite.of_restrictScalars_finite E₀ F F'
 
-theorem isIntegral_of_finiteAlong (φ : F →ₐ[L] F') (h : AlgebraicCurve.FiniteAlong L φ) :
-    φ.toRingHom.IsIntegral := by
-  letI := AlgebraicCurve.algebraAlong φ
-  haveI : Module.Finite F F' := h
-  haveI : Algebra.IsIntegral F F' := Algebra.IsIntegral.of_finite F F'
-  exact fun x => Algebra.IsIntegral.isIntegral x
-
 end Along
 
 end RoofGeneric

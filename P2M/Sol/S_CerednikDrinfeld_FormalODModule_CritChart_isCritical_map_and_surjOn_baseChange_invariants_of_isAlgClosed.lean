@@ -126,8 +126,6 @@ variable (j : Zp2 p →+* k) (X : FormalODModule p k) (g : k →+* K)
 
 noncomputable def bcX : CartierModule p X.F →+ CartierModule p (X.map g).F := baseChange (Φ := X.F) g
 
-theorem bcX_apply (m : CartierModule p X.F) : bcX X g m = baseChange (Φ := X.F) g m := rfl
-
 theorem bcX_verschiebung (m : CartierModule p X.F) :
     bcX X g (verschiebung m) = verschiebung (bcX X g m) :=
   baseChangeEq_verschiebung g rfl m

@@ -212,11 +212,6 @@ p2m_reactivate "P2MW.S_HopfAlgebra_exists_quotientFlag_of_galoisStableChain.Quot
 theorem HQ.comulAlgHom_eq : Bialgebra.comulAlgHom R C = HQ.comul I hI := rfl
 theorem HQ.counitAlgHom_eq : Bialgebra.counitAlgHom R C = HQ.counit I hI := rfl
 
-theorem HQ.comul_def (y : C) :
-    Coalgebra.comul (R := R) y = HQ.comul I hI y := rfl
-theorem HQ.counit_def (y : C) :
-    Coalgebra.counit (R := R) y = HQ.counit I hI y := rfl
-
 def HQ.antipode : C →ₐ[R] C :=
   HQ.liftₐ I hI ((π).comp (antipodeAlgHom R A)) fun x hx => by
     change π (HopfAlgebra.antipode R x) = 0

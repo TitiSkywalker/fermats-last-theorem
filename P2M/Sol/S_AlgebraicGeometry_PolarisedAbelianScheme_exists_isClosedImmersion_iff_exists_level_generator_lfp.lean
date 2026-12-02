@@ -352,26 +352,6 @@ theorem U_comp (L : RelativeGroupLaw R f) {n : ℕ} (Psec : Fin n → SchemeHomO
 end Generator
 p2m_reactivate "P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isClosedImmersion_iff_exists_level_generator_lfp.CerednikDrinfeld P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isClosedImmersion_iff_exists_level_generator_lfp.CerednikDrinfeld.QM P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isClosedImmersion_iff_exists_level_generator_lfp.CerednikDrinfeld.QM.IsGroupPullback"
 
-theorem exists_ideal_of_isClosedImmersion {S : Type u} [CommRing S] {Z : Scheme.{u}}
-    (j : Z ⟶ Spec (CommRingCat.of S)) [hj : IsClosedImmersion j] :
-    ∃ I : Ideal S, ∀ (B : Type u) [CommRing B] (φ : S →+* B),
-      (∃ ψ' : Spec (CommRingCat.of B) ⟶ Z, ψ' ≫ j = Spec.map (CommRingCat.ofHom φ)) ↔ ∀ x ∈ I, φ x = 0 := by
-  obtain ⟨I, e, he⟩ := (IsClosedImmersion.Spec_iff (f := j)).mp hj
-  refine ⟨I, fun B _ φ => ⟨?_, ?_⟩⟩
-  · rintro ⟨ψ', hψ'⟩
-    obtain ⟨χ, hχ⟩ := Spec.map_surjective (ψ' ≫ e.hom)
-    have h1 : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk I) ≫ χ) = Spec.map (CommRingCat.ofHom φ) := by
-      rw [Spec.map_comp, hχ, Category.assoc, ← hψ', he]
-    have h2 := Spec.map_injective h1
-    intro x hx
-    have h3 := congrArg (fun ξ => (CommRingCat.Hom.hom ξ) x) h2
-    simp only [CommRingCat.hom_comp, CommRingCat.hom_ofHom, RingHom.comp_apply] at h3
-    rw [← h3, Ideal.Quotient.eq_zero_iff_mem.mpr hx, map_zero]
-  · intro hI
-    refine ⟨Spec.map (CommRingCat.ofHom (Ideal.Quotient.lift I φ fun x hx => hI x hx)) ≫ e.inv, ?_⟩
-    rw [he, Category.assoc, e.inv_hom_id_assoc, ← Spec.map_comp, ← CommRingCat.ofHom_comp]
-    congr 2
-
 section Main
 
 variable {a b : ℚ} (Λ : Submodule ℤ ℍ[ℚ, a, b]) {d m : ℕ} {R : Type} [CommRing R] (X : PolarisedAbelianScheme 2 d m R)
@@ -379,17 +359,6 @@ variable {a b : ℚ} (Λ : Submodule ℤ ℍ[ℚ, a, b]) {d m : ℕ} {R : Type} 
 abbrev ιS (R : Type) [CommRing R] (S : Type) [CommRing S] [Algebra R S] :
     Spec (CommRingCat.of S) ⟶ Spec (CommRingCat.of R) :=
   Spec.map (CommRingCat.ofHom (algebraMap R S))
-
-abbrev Fcan (S : Type) [CommRing S] [Algebra R S] : Type :=
-  LatticeAction Λ (pullback.snd X.f (ιS R S)) (X.L.baseChange (ιS R S))
-
-def Fmap (S S' : Type) [CommRing S] [CommRing S'] [Algebra R S] [Algebra R S'] (φ : S →ₐ[R] S')
-    (s : Fcan Λ X S) : Fcan Λ X S' :=
-  pullbackAction (isGroupPullback_canMap X.L (algebraMap R S) (algebraMap R S') φ.toRingHom φ.comp_algebraMap) s
-
-def Wcan (β : Fin (2 * 2) → ↥Λ) (c : Fin (2 * 2) → ℤ) (S : Type) [CommRing S] [Algebra R S] (s : Fcan Λ X S) : Prop :=
-  ∀ j : Fin (2 * 2), (P0 X.L X.P c (isGroupPullback_baseChange X.L (algebraMap R S))).1 ≫ s.act (β j) ≫
-      pullback.fst X.f (ιS R S) = ιS R S ≫ (X.P j).1
 
 variable {Λ X}
 variable {E : Scheme.{0}} {πE : E ⟶ Spec (CommRingCat.of R)}
@@ -405,73 +374,6 @@ theorem cl_val_congr (cl : ∀ (R' : Type) [CommRing R'] (φ : R →+* R') {A' :
     (hg₁ : IsGroupPullback r₁ X.L L' g) (hg₂ : IsGroupPullback r₂ X.L L' g) (X' : LatticeAction Λ f' L') :
     (cl R' r₁ L' g hg₁ X').1 = (cl R' r₂ L' g hg₂ X').1 := by
   subst e; rfl
-
-def ptcan (hE : RepresentsLatticeActions Λ X.L E πE cl) (S : Type) [CommRing S] [Algebra R S] :
-    Fcan Λ X S ≃ {g : Spec (CommRingCat.of S) ⟶ E // g ≫ πE = Spec.map (CommRingCat.ofHom (algebraMap R S))} :=
-  Equiv.ofBijective
-    (fun s => cl S (algebraMap R S) _ _ (isGroupPullback_baseChange X.L (algebraMap R S)) s)
-    ⟨fun s₁ s₂ h => hE.cl_injective S (algebraMap R S) _ _ _ s₁ s₂ h,
-     fun y => hE.cl_surjective S (algebraMap R S) _ _ _ y⟩
-
-theorem ptcan_apply_val (hE : RepresentsLatticeActions Λ X.L E πE cl) (S : Type) [CommRing S] [Algebra R S]
-    (s : Fcan Λ X S) :
-    (ptcan hE S s).1 = (cl S (algebraMap R S) _ _ (isGroupPullback_baseChange X.L (algebraMap R S)) s).1 := rfl
-
-theorem ptcan_natural (hE : RepresentsLatticeActions Λ X.L E πE cl)
-    (S S' : Type) [CommRing S] [CommRing S'] [Algebra R S] [Algebra R S'] (φ : S →ₐ[R] S') (s : Fcan Λ X S) :
-    (ptcan hE S' (Fmap Λ X S S' φ s)).1 = Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ (ptcan hE S s).1 := by
-  have hg'' : IsGroupPullback (φ.toRingHom.comp (algebraMap R S)) X.L (X.L.baseChange (ιS R S'))
-      (pullback.fst X.f (ιS R S')) := by
-    rw [show φ.toRingHom.comp (algebraMap R S) = algebraMap R S' from RingHom.ext φ.commutes]
-    exact isGroupPullback_baseChange X.L (algebraMap R S')
-  have key := hE.cl_comp S (algebraMap R S) (X.L.baseChange (ιS R S)) (pullback.fst _ _)
-    (isGroupPullback_baseChange X.L (algebraMap R S)) s S' φ.toRingHom (X.L.baseChange (ιS R S')) (pullback.fst _ _)
-    hg'' (Fmap Λ X S S' φ s) (canMap X.f (algebraMap R S) (algebraMap R S') φ.toRingHom φ.comp_algebraMap)
-    (isGroupPullback_canMap X.L _ _ _ _) (canMap_fst _ _ _ _ _) (fun x => pullbackAction_act_comp _ _ x)
-  rw [ptcan_apply_val, ptcan_apply_val, ← key]
-  exact cl_val_congr cl S' _ _ φ.comp_algebraMap.symm _ _ _ _ _
-
-theorem Wcan_closed [IsSeparated X.f] (β : Fin (2 * 2) → ↥Λ) (c : Fin (2 * 2) → ℤ)
-    (S : Type) [CommRing S] [Algebra R S] (s : Fcan Λ X S) :
-    ∃ 𝔞 : Ideal S, ∀ (B : Type) [CommRing B] [Algebra R B] (φ : S →ₐ[R] B),
-      Wcan Λ X β c B (Fmap Λ X S B φ s) ↔ ∀ x ∈ 𝔞, φ x = 0 := by
-  have hI : ∀ j : Fin (2 * 2), ∃ I : Ideal S, ∀ (B : Type) [CommRing B] (φ : S →+* B),
-      Spec.map (CommRingCat.ofHom φ) ≫ ((P0 X.L X.P c (isGroupPullback_baseChange X.L (algebraMap R S))).1 ≫
-          s.act (β j) ≫ pullback.fst X.f (ιS R S)) =
-        Spec.map (CommRingCat.ofHom φ) ≫ (ιS R S ≫ (X.P j).1) ↔ ∀ x ∈ I, φ x = 0 := by
-    intro j
-    obtain ⟨Z, jZ, hjZ, hiff⟩ := AlgebraicGeometry.exists_isClosedImmersion_iff_comp_eq_of_isSeparated X.f (ιS R S)
-      ((P0 X.L X.P c (isGroupPullback_baseChange X.L (algebraMap R S))).1 ≫ s.act (β j) ≫ pullback.fst X.f (ιS R S))
-      (ιS R S ≫ (X.P j).1)
-      (by rw [Category.assoc, Category.assoc, pullback.condition, ← Category.assoc (s.act (β j)), s.act_over,
-            ← Category.assoc, (P0 X.L X.P c _).2, Category.id_comp])
-      (by rw [Category.assoc, (X.P j).2, Category.comp_id])
-    haveI := hjZ
-    obtain ⟨I, hI⟩ := exists_ideal_of_isClosedImmersion jZ
-    exact ⟨I, fun B _ φ => (hiff _).trans (hI B φ)⟩
-  choose I hI using hI
-  refine ⟨⨆ j, I j, fun B _ _ φ => ?_⟩
-  have hT : ∀ j, (P0 X.L X.P c (isGroupPullback_baseChange X.L (algebraMap R B))).1 ≫ (Fmap Λ X S B φ s).act (β j) ≫
-      pullback.fst X.f (ιS R B) =
-      Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ (P0 X.L X.P c (isGroupPullback_baseChange X.L (algebraMap R S))).1 ≫
-        s.act (β j) ≫ pullback.fst X.f (ιS R S) :=
-    fun j => U_comp X.L X.P c φ.toRingHom φ.comp_algebraMap (isGroupPullback_baseChange X.L (algebraMap R S))
-      (isGroupPullback_baseChange X.L (algebraMap R B)) (canMap X.f _ _ _ _) (isGroupPullback_canMap X.L _ _ _ _)
-      (canMap_fst _ _ _ _ _) s (Fmap Λ X S B φ s) (fun x => pullbackAction_act_comp _ _ x) (β j)
-  have hιB : ιS R B = Spec.map (CommRingCat.ofHom φ.toRingHom) ≫ ιS R S :=
-    (Spec_map_comp_of_comp_eq _ _ _ φ.comp_algebraMap).symm
-  constructor
-  · intro hW x hx
-    have hle : (⨆ j, I j) ≤ RingHom.ker φ.toRingHom := by
-      refine iSup_le fun j => fun y hy => ?_
-      have := hW j
-      rw [hT, hιB, Category.assoc] at this
-      exact (hI j B φ.toRingHom).mp this y hy
-    exact hle hx
-  · intro h j
-    show _ = _
-    rw [hT, hιB, Category.assoc]
-    exact (hI j B φ.toRingHom).mpr fun y hy => h y (le_iSup I j hy)
 
 end Main
 p2m_reactivate "P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isClosedImmersion_iff_exists_level_generator_lfp.CerednikDrinfeld P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isClosedImmersion_iff_exists_level_generator_lfp.CerednikDrinfeld.QM P2MW.S_AlgebraicGeometry_PolarisedAbelianScheme_exists_isClosedImmersion_iff_exists_level_generator_lfp.CerednikDrinfeld.QM.IsGroupPullback"

@@ -46,14 +46,8 @@ theorem VB_one : VB (1 : LaurentSeries K) 0 := by
   intro m hm
   rw [HahnSeries.coeff_one, if_neg hm.ne]
 
-theorem VB.add {x y : LaurentSeries K} {n : ℤ} (hx : VB x n) (hy : VB y n) : VB (x + y) n :=
-  fun m hm => by rw [HahnSeries.coeff_add, hx m hm, hy m hm, add_zero]
-
 theorem VB.neg {x : LaurentSeries K} {n : ℤ} (hx : VB x n) : VB (-x) n :=
   fun m hm => by rw [HahnSeries.coeff_neg, hx m hm, neg_zero]
-
-theorem VB.sub {x y : LaurentSeries K} {n : ℤ} (hx : VB x n) (hy : VB y n) : VB (x - y) n := by
-  rw [sub_eq_add_neg]; exact hx.add hy.neg
 
 theorem VB_sum {ι : Type*} (s : Finset ι) (f : ι → LaurentSeries K) (n : ℤ)
     (h : ∀ i ∈ s, VB (f i) n) : VB (∑ i ∈ s, f i) n := fun m hm => by

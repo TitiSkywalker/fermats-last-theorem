@@ -270,18 +270,6 @@ theorem glueData_mem_admissible_of_fstDiv_sndDiv_mem_degZero [DecidableEq k] [Is
     exact mapDomain_reduceSnd_sndDiv_apply_eq_zero P E _
       (hfixW' s.1 (fst_mem_of_mem_nodePairsOfPlaces hs))
 
-theorem isGoodClass_mk_of_isGoodDiv_of_fstDiv_sndDiv_mem_degZero [DecidableEq k] [IsAlgClosed k]
-    (hqN : ¬ q ∣ N)
-    (W : Finset (Place k (modularFunctionFieldC k N))) (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q N k)
-    (D : ↥(Divisor.degZero (K := AlgebraicClosure ℚ) (F := ↥(modularFunctionFieldBar (N * q)))))
-    (hgood : P.IsGoodDiv (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))))
-    (hF0 : P.fstDiv (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)))
-      ∈ Divisor.degZero (K := AlgebraicClosure ℚ) (F := modularFunctionFieldBar (N * q)))
-    (hS0 : P.sndDiv (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)))
-      ∈ Divisor.degZero (K := AlgebraicClosure ℚ) (F := modularFunctionFieldBar (N * q))) :
-    P.IsGoodClass (nodePairsOfPlaces (arithFrobC q k N) W) (Pic0.mk D) :=
-  ⟨D, hgood, glueData_mem_admissible_of_fstDiv_sndDiv_mem_degZero P hqN W hW _ hF0 hS0, rfl⟩
-
 end K2PlaceSpecialization
 
 section Generic
@@ -418,11 +406,6 @@ theorem fstDiv_add_sndDiv_apply_of_not (D : Divisor (AlgebraicClosure ℚ) (modu
     (hV : ¬ (P.IsStrictFst V ∨ P.IsStrictSnd V)) : (P.fstDiv D + P.sndDiv D) V = 0 := by
   rw [Finsupp.add_apply, fstDiv_apply_of_not P (fun h => hV (Or.inl h)),
     sndDiv_apply_of_not P (fun h => hV (Or.inr h)), add_zero]
-
-theorem isGoodDiv_fstDiv_add_sndDiv (D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) : P.IsGoodDiv (P.fstDiv D + P.sndDiv D) := by
-  intro V hV
-  by_contra h
-  exact (Finsupp.mem_support_iff.mp hV) (fstDiv_add_sndDiv_apply_of_not P D h)
 
 theorem fstDiv_add_sndDiv_eq_self_of_isGoodDiv {D : Divisor (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))} (hD : P.IsGoodDiv D) :
     P.fstDiv D + P.sndDiv D = D := by

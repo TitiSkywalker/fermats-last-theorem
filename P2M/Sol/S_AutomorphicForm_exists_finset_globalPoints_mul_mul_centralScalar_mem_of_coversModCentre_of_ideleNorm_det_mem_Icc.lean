@@ -29,13 +29,6 @@ theorem globalPoints_apply (γ : GL (Fin 2) F) (i j : Fin 2) :
     ((globalPoints (𝓞 F) F γ : 𝔾) : Matrix (Fin 2) (Fin 2) 𝔸) i j =
       algebraMap F 𝔸 ((γ : Matrix (Fin 2) (Fin 2) F) i j) := rfl
 
-theorem globalPoints_injective : Function.Injective (globalPoints (𝓞 F) F) := by
-  intro a b h
-  refine Matrix.GeneralLinearGroup.ext fun i j => ?_
-  have := congrArg (fun g : 𝔾 => (g : Matrix (Fin 2) (Fin 2) 𝔸) i j) h
-  simp only [globalPoints_apply] at this
-  exact NumberField.AdeleRing.algebraMap_injective (𝓞 F) F this
-
 theorem det_globalPoints (γ : GL (Fin 2) F) :
     Matrix.GeneralLinearGroup.det (globalPoints (𝓞 F) F γ) =
       Units.map (algebraMap F 𝔸).toMonoidHom (Matrix.GeneralLinearGroup.det γ) := by
@@ -74,19 +67,11 @@ theorem ideleNorm_det_globalPoints_mul (γ : GL (Fin 2) F) (g : 𝔾) :
       ideleNorm F (Matrix.GeneralLinearGroup.det g) := by
   rw [map_mul, ideleNorm_mul, det_globalPoints, ideleNorm_principal, one_mul]
 
-theorem ideleNorm_det_centralScalar_mul (z : 𝔸ˣ) (g : 𝔾) :
-    ideleNorm F (Matrix.GeneralLinearGroup.det (centralScalar (𝓞 F) F z * g)) =
-      ideleNorm F z ^ 2 * ideleNorm F (Matrix.GeneralLinearGroup.det g) := by
-  rw [map_mul, ideleNorm_mul, det_centralScalar, sq, sq, ideleNorm_mul]
-
 theorem ideleNorm_det_mul (g h : 𝔾) :
     ideleNorm F (Matrix.GeneralLinearGroup.det (g * h)) =
       ideleNorm F (Matrix.GeneralLinearGroup.det g) *
         ideleNorm F (Matrix.GeneralLinearGroup.det h) := by
   rw [map_mul, ideleNorm_mul]
-
-theorem ideleNorm_det_pos (g : 𝔾) : 0 < ideleNorm F (Matrix.GeneralLinearGroup.det g) :=
-  ideleNorm_pos _
 
 theorem archComponent_archCentralUnit_of_ne (w₀ : InfinitePlace F) (a : (w₀.Completion)ˣ)
     {w : InfinitePlace F} (hw : w ≠ w₀) :
@@ -335,16 +320,8 @@ def archIdele (β : ∀ w : InfinitePlace F, (w.Completion)ˣ) : 𝔸ˣ where
   val_inv := Prod.ext (funext fun w => Units.mul_inv (β w)) (one_mul 1)
   inv_val := Prod.ext (funext fun w => Units.inv_mul (β w)) (one_mul 1)
 
-theorem archIdele_fst (β : ∀ w : InfinitePlace F, (w.Completion)ˣ) (w : InfinitePlace F) :
-    ((archIdele β : 𝔸ˣ) : 𝔸).1 w = β w := rfl
-
 theorem archIdele_inv_fst (β : ∀ w : InfinitePlace F, (w.Completion)ˣ) (w : InfinitePlace F) :
     (((archIdele β)⁻¹ : 𝔸ˣ) : 𝔸).1 w = ((β w)⁻¹ : (w.Completion)ˣ) := rfl
-
-theorem archIdele_snd (β : ∀ w : InfinitePlace F, (w.Completion)ˣ) : ((archIdele β : 𝔸ˣ) : 𝔸).2 = 1 := rfl
-
-theorem archIdele_inv_snd (β : ∀ w : InfinitePlace F, (w.Completion)ˣ) :
-    (((archIdele β)⁻¹ : 𝔸ˣ) : 𝔸).2 = 1 := rfl
 
 theorem archCentralUnit_inv (w₀ : InfinitePlace F) (a : (w₀.Completion)ˣ) :
     (archCentralUnit F w₀ a)⁻¹ = archCentralUnit F w₀ a⁻¹ :=

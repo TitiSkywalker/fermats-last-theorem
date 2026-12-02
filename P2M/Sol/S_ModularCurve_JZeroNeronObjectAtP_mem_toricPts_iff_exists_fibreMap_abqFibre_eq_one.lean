@@ -66,9 +66,6 @@ theorem natCard_fun_nthRootsFinset_le (κ : Type) [Field κ] (t m : ℕ) :
     Nat.card (Fin t → ↥(Polynomial.nthRootsFinset m (1 : κ))) ≤ m ^ t :=
   natCard_pi_nthRootsFinset_le κ t m
 
-theorem finite_pi_nthRootsFinset (κ : Type) [CommRing κ] [IsDomain κ] (t m : ℕ) :
-    Finite (Fin t → ↥(Polynomial.nthRootsFinset m (1 : κ))) := inferInstance
-
 noncomputable def charUnits {S B : Type} [CommRing S] [CommRing B] [Algebra S B] {t : ℕ}
     (χ : AddMonoidAlgebra S (Fin t → ℤ) →ₐ[S] B) : (Fin t → ℤ) →+ Additive Bˣ :=
   MonoidHom.toAdditiveRight (((χ : AddMonoidAlgebra S (Fin t → ℤ) →* B).comp
@@ -172,12 +169,6 @@ theorem good_zero (O : JZeroNeronObjectAtP N₀ p hpN₀ A hA Λ) : Good O 0 := 
   · have hred : GoodReductionJacobian.schemeHomOverComp (resPt A) rfl (O.L.one Λ.σA) =
         O.L.one (resPt A ≫ Λ.σA) := O.L.one_natural _ _ _ rfl
     rw [hred, fibreMap, toFibrePt_one, hom_one O.L Λ.L (O.abqFibre i) (O.abqFibre_mul i), ofFibrePt_one]
-
-theorem comp_id_eq_overId {B T X : Scheme.{0}} {ι : T ⟶ B} {f : X ⟶ B} (x : SchemeHomOver ι f) :
-    GoodReductionJacobian.schemeHomOverComp (𝟙 T) rfl x = castOver (Category.id_comp ι).symm (overId x) := by
-  apply Subtype.ext
-  rw [GoodReductionJacobian.schemeHomOverComp_coe, Category.id_comp]
-  rfl
 
 theorem overId_mul {R : Type} [CommRing R] {X T : Scheme.{0}} {f : X ⟶ Spec (CommRingCat.of R)}
     (L : RelativeGroupLaw R f) (ι : T ⟶ Spec (CommRingCat.of R)) (a b : SchemeHomOver ι f) :

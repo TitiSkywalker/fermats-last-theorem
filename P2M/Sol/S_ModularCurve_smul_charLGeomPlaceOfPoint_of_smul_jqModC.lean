@@ -44,27 +44,6 @@ theorem placeOfPoint_unique_of_ord_X_sub_C_pos (v : Place K (RatFunc K)) (b : K)
     rw [ord_placeInfty_algebraMap (X_sub_C_ne_zero b), natDegree_X_sub_C] at hv
     norm_num at hv
 
-theorem placeInfty_unique_of_ord_X_neg [DecidableEq (RatFunc K)] (v : Place K (RatFunc K))
-    (hv : v.ord (RatFunc.X : RatFunc K) < 0) : v = placeInfty K := by
-  rcases eq_ofHeightOneSpectrum_or_eq_placeInfty v with ⟨w, rfl⟩ | rfl
-  · exfalso
-    rw [← RatFunc.algebraMap_X] at hv
-    by_cases hX : (X : K[X]) ∈ w.asIdeal
-    · have hmax : (Ideal.span {X} : Ideal K[X]).IsMaximal :=
-        PrincipalIdealRing.isMaximal_of_irreducible irreducible_X
-      have heq : Ideal.span {X} = w.asIdeal :=
-        hmax.eq_of_le w.isPrime.ne_top ((Ideal.span_singleton_le_iff_mem _).mpr hX)
-      rw [ord_ofHeightOneSpectrum_of_span w X_ne_zero heq.symm] at hv
-      norm_num at hv
-    · have h0 : (Place.ofHeightOneSpectrum (K := K) (F := RatFunc K) w).ord
-          (algebraMap K[X] (RatFunc K) X) = 0 := by
-        by_contra h
-        exact hX ((Place.ord_ofHeightOneSpectrum_ne_zero_iff (K := K) (F := RatFunc K) w
-          X_ne_zero).mp h)
-      rw [h0] at hv
-      exact lt_irrefl 0 hv
-  · rfl
-
 theorem ord_placeOfPoint_X_sub_C_self (a : K) :
     (placeOfPoint K a).ord (algebraMap K[X] (RatFunc K) (X - C a)) = 1 := by
   rw [placeOfPoint_eq_ofHeightOneSpectrum]
@@ -133,41 +112,6 @@ theorem smul_charLGeomPlaceOfPoint (g : SemilinearAut K (modularFunctionFieldC K
     show charLGeomPlaceOfPoint K a = charLGeomPlaceEquiv K (placeOfPoint K a) from rfl,
     Equiv.symm_apply_apply, ord_placeOfPoint_X_sub_C_self]
   exact one_pos
-
-theorem smul_charLGeomPlaceEquiv_placeInfty [DecidableEq (RatFunc K)]
-    (g : SemilinearAut K (modularFunctionFieldC K 1))
-    (hg : g • (⟨jqModC K, jqModC_mem K 1⟩ : modularFunctionFieldC K 1)
-      = ⟨jqModC K, jqModC_mem K 1⟩) :
-    g • charLGeomPlaceEquiv K (placeInfty K) = charLGeomPlaceEquiv K (placeInfty K) := by
-  have h : (charLGeomPlaceEquiv K).symm (g • charLGeomPlaceEquiv K (placeInfty K))
-      = placeInfty K := by
-    apply placeInfty_unique_of_ord_X_neg
-    rw [← ord_ratFuncEquivCharLOneC, ratFuncEquivCharLOneC_X, ← hg, SemilinearAut.ord_smul,
-      ← ratFuncEquivCharLOneC_X, ord_ratFuncEquivCharLOneC, Equiv.symm_apply_apply,
-      ← RatFunc.algebraMap_X, ord_placeInfty_algebraMap X_ne_zero, natDegree_X]
-    norm_num
-  calc g • charLGeomPlaceEquiv K (placeInfty K)
-        = charLGeomPlaceEquiv K
-            ((charLGeomPlaceEquiv K).symm (g • charLGeomPlaceEquiv K (placeInfty K))) :=
-          ((charLGeomPlaceEquiv K).apply_symm_apply _).symm
-    _ = charLGeomPlaceEquiv K (placeInfty K) := by rw [h]
-
-theorem smul_smul_charLGeomPlaceOfPoint (g : SemilinearAut K (modularFunctionFieldC K 1))
-    (hg : g • (⟨jqModC K, jqModC_mem K 1⟩ : modularFunctionFieldC K 1)
-      = ⟨jqModC K, jqModC_mem K 1⟩) (a : K) :
-    g • g • charLGeomPlaceOfPoint K a
-      = charLGeomPlaceOfPoint K (SemilinearAut.baseAut g (SemilinearAut.baseAut g a)) := by
-  rw [smul_charLGeomPlaceOfPoint g hg, smul_charLGeomPlaceOfPoint g hg]
-
-theorem eq_charLGeomPlaceOfPoint_or_eq_charLGeomPlaceEquiv_placeInfty [IsAlgClosed K]
-    [DecidableEq (RatFunc K)] (v : Place K (modularFunctionFieldC K 1)) :
-    (∃ a : K, v = charLGeomPlaceOfPoint K a) ∨ v = charLGeomPlaceEquiv K (placeInfty K) := by
-  rcases eq_placeOfPoint_or_eq_placeInfty K ((charLGeomPlaceEquiv K).symm v) with ⟨a, ha⟩ | ha
-  · refine Or.inl ⟨a, ?_⟩
-    rw [← (charLGeomPlaceEquiv K).apply_symm_apply v, ha]
-    rfl
-  · refine Or.inr ?_
-    rw [← (charLGeomPlaceEquiv K).apply_symm_apply v, ha]
 
 end ModularCurve
 

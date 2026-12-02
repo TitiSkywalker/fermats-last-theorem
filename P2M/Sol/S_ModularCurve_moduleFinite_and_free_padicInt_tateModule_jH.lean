@@ -235,11 +235,6 @@ theorem moduleFinite_and_free
     Module.Finite ℤ_[p] (TateModule p M) ∧ Module.Free ℤ_[p] (TateModule p M) :=
   ⟨Module.Finite.of_basis (basisOfCard hcard), Module.Free.of_basis (basisOfCard hcard)⟩
 
-theorem finrank_eq
-    (hcard : ∀ n : ℕ, Nat.card (torsionBy ℤ M ((p ^ n : ℕ) : ℤ)) = (p ^ n) ^ d) :
-    Module.finrank ℤ_[p] (TateModule p M) = d := by
-  rw [Module.finrank_eq_card_basis (basisOfCard hcard), Fintype.card_fin]
-
 end TateModule.RankDBasis
 
 namespace JHPort

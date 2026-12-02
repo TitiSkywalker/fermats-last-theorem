@@ -277,16 +277,6 @@ theorem mem_range_of_mul_mem_range {B A : Type*} [CommRing B] [IsDomain B] [IsDi
     have h3 : IsUnit (φ π ^ (m - n)) := isUnit_of_mul_isUnit_right (isUnit_of_mul_isUnit_left hvu)
     exact (isUnit_pow_iff (by omega)).mp h3
 
-theorem sub_one_mem_maximalIdeal_of_pow_eq_one {A : Type*} [CommRing A] [IsLocalRing A] (q : ℕ) (hq : q.Prime)
-    (hAq : (q : A) ∈ maximalIdeal A) (z : A) (hz : z ^ q = 1) : z - 1 ∈ maximalIdeal A := by
-  haveI : Fact q.Prime := ⟨hq⟩
-  have hchar : CharP (ResidueField A) q := by
-    rw [CharP.charP_iff_prime_eq_zero hq]; rw [← map_natCast (residue A), residue_eq_zero_iff]; exact hAq
-  rw [← residue_eq_zero_iff, map_sub, map_one]
-  have h : (residue A z - 1) ^ q = 0 := by
-    rw [sub_pow_char, ← map_pow, hz, map_one, one_pow, sub_self]
-  exact pow_eq_zero_iff hq.ne_zero |>.mp h
-
 end Transport
 
 end UnrSubDVR

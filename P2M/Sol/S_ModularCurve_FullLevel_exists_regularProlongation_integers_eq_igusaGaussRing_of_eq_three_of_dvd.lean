@@ -41,34 +41,6 @@ p2m_open "ModularCurve.FullLevel ModularCurve"
 
 set_option synthInstance.maxHeartbeats 1600000 in
 
-theorem fieldBar_isRational (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] :
-    ∀ P : Place (AlgebraicClosure ℚ) (fieldBar q M'), P.IsRational := by
-  intro P
-  haveI : NeZero (q ^ 2 * M') := ⟨mul_ne_zero (pow_ne_zero _ (Fact.out : q.Prime).ne_zero) (NeZero.ne M')⟩
-  haveI : IsCurveOver (AlgebraicClosure ℚ) (fieldBar q M') :=
-    (ModularCurve.isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField
-      (AlgebraicClosure ℚ) (q ^ 2 * M') (levelH q M')).1
-  haveI : Module.Finite (AlgebraicClosure ℚ) P.ResidueField := IsCurveOver.finiteResidue P
-  haveI : Algebra.IsIntegral (AlgebraicClosure ℚ) P.ResidueField :=
-    Algebra.IsIntegral.of_finite (AlgebraicClosure ℚ) P.ResidueField
-  show Function.Surjective (algebraMap (AlgebraicClosure ℚ) P.ResidueField)
-  exact IsAlgClosed.algebraMap_bijective_of_isIntegral.2
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem igusaField_transcendental (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime q) :
-    ∃ t : (xHFunctionFieldC (ResidueField A) (q ^ 2 * M') (levelH q M')), Transcendental (ResidueField A) t := by
-  refine ⟨⟨jqModC (ResidueField A), ?_⟩, ?_⟩
-  · show jqModC (ResidueField A) ∈
-      qExpFunctionFieldC (ResidueField A) (CohCarrier.GammaH (q ^ 2 * M') (levelH q M'))
-    exact intFormRatiosC_subset _ _ (jqModC_mem_intFormRatiosC _ _)
-  · exact (transcendental_algebraMap_iff
-      (algebraMap (↥(xHFunctionFieldC (ResidueField A) (q ^ 2 * M') (levelH q M')))
-        (LaurentSeries (ResidueField A))).injective).1 (transcendental_jqModC (ResidueField A))
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
 theorem exists_inftyProlongation
     (q : ℕ) [Fact q.Prime] (hq3 : q = 3) (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M')
     (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime q)
@@ -120,17 +92,6 @@ theorem exists_inftyProlongation
   rw [hR]
   ext f
   rw [hinf', hIg_inf]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-
-theorem W_card_pos (q : ℕ) [Fact q.Prime] (M' : ℕ) [NeZero M'] (hqM' : ¬ q ∣ M') (A : ValuationSubring (AlgebraicClosure ℚ))
-    (hA : A.LiesOverPrime q)
-    (W : Finset (Place (ResidueField A) (modularFunctionFieldC (ResidueField A) M')))
-    (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q M' (ResidueField A)) : 0 < W.card := by
-  haveI : CharP (ResidueField A) q := ValuationSubring.charP_residueField_of_liesOverPrime_def (Fact.out : q.Prime) hA
-  haveI : IsAlgClosed (ResidueField A) := ValuationSubring.isAlgClosed_residueField_algebraicClosure_rat A
-  obtain ⟨w, hw⟩ := ModularCurve.ssPlaces_nonempty q M' hqM' (ResidueField A)
-  exact Finset.card_pos.2 ⟨w, (hW w).2 hw⟩
 
 end ModularCurve.FullLevel.W1c.Plumbing
 

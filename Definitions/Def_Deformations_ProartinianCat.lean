@@ -63,10 +63,6 @@ abbrev of (X : Type u) [CommRing X] [Algebra 𝓞 X]
     ProartinianCat 𝓞 :=
   ⟨X⟩
 
-lemma coe_of (X : Type u) [CommRing X] [Algebra 𝓞 X] [TopologicalSpace X]
-    [IsLocalProartinianAlgebra 𝓞 X] :
-    of 𝓞 X = X := rfl
-
 variable {𝓞} in
 
 @[ext]
@@ -103,18 +99,12 @@ variable {A B C : ProartinianCat 𝓞}
 @[simp]
 lemma hom_id : (𝟙 A :).hom = ContinuousAlgHom.id 𝓞 A := rfl
 
-lemma id_apply (x) : (𝟙 A :).hom x = x := rfl
-
 @[simp]
 lemma hom_comp (f : A ⟶ B) (g : B ⟶ C) : (f ≫ g).hom = g.hom.comp f.hom := rfl
-
-lemma comp_apply (f : A ⟶ B) (g : B ⟶ C) (x) : (f ≫ g).hom x = g.hom (f.hom x) := rfl
 
 @[ext]
 lemma hom_ext {f g : A ⟶ B} (hf : f.hom = g.hom) : f = g :=
   Hom.ext hf
-
-lemma hom_ofHom (f : X →A[𝓞] Y) : (ofHom f).hom = f := rfl
 
 @[simp]
 lemma ofHom_hom (f : A ⟶ B) : ofHom (Hom.hom f) = f := rfl
@@ -131,14 +121,6 @@ lemma ofHom_comp (f : X →A[𝓞] Y) (g : Y →A[𝓞] Z) :
 def ofEquiv (e : X ≃A[𝓞] Y) : of 𝓞 X ≅ of 𝓞 Y where
   hom := ofHom (e : X →A[𝓞] Y)
   inv := ofHom (e.symm : Y →A[𝓞] X)
-
-def _root_.CategoryTheory.Iso.toContinuousAlgEquiv (i : A ≅ B) : A ≃A[𝓞] B where
-  __ := i.hom.hom
-  invFun := i.inv.hom
-  left_inv _ := by simp [← comp_apply]
-  right_inv _ := by simp [← comp_apply]
-  continuous_toFun := i.hom.hom.cont
-  continuous_invFun := i.inv.hom.2
 
 section self
 
@@ -168,8 +150,6 @@ instance (R : ProartinianCat 𝓞) : Unique (self ⟶ R) := by
   ext : 1
   apply ContinuousAlgHom.coe_inj.mp
   ext
-
-def isInitialSelf : IsInitial (self (𝓞 := 𝓞)) := .ofUnique _
 
 end self
 

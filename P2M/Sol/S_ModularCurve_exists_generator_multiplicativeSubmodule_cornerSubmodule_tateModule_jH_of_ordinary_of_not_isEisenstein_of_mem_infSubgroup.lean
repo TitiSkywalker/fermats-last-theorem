@@ -67,26 +67,6 @@ section Corner
 variable {𝕋 : Type} [CommRing 𝕋] [Algebra ℤ_[p] 𝕋] (S' : IdempotentSplitting 𝕋) (i₀ : Fin S'.n)
   {V : Type} [AddCommGroup V] [Module ℤ_[p] V] [Module 𝕋 V] [IsScalarTower ℤ_[p] 𝕋 V]
 
-theorem coe_mul_cornerRing (a b : S'.CornerRing i₀) :
-    ((a * b : S'.CornerRing i₀) : 𝕋) = (a : 𝕋) * (b : 𝕋) := rfl
-
-theorem coe_add_cornerRing (a b : S'.CornerRing i₀) :
-    ((a + b : S'.CornerRing i₀) : 𝕋) = (a : 𝕋) + (b : 𝕋) := rfl
-
-theorem coe_sub_cornerRing (a b : S'.CornerRing i₀) :
-    ((a - b : S'.CornerRing i₀) : 𝕋) = (a : 𝕋) - (b : 𝕋) := rfl
-
-theorem coe_algebraMap_mul_cornerRing (c : ℤ_[p]) (u : S'.CornerRing i₀) :
-    ((algebraMap ℤ_[p] (S'.CornerRing i₀) c * u : S'.CornerRing i₀) : 𝕋) = c • (u : 𝕋) := by
-  rw [coe_mul_cornerRing, IdempotentSplitting.algebraMap_base_cornerRing_coe, Algebra.smul_def,
-    mul_assoc, S'.e_mul_coe, mul_comm (S'.e i₀), mul_assoc, S'.e_mul_coe]
-
-theorem coe_natCast_pow_mul_cornerRing (n N : ℕ) (u : S'.CornerRing i₀) :
-    (((n : S'.CornerRing i₀) ^ N * u : S'.CornerRing i₀) : 𝕋) = ((n : ℤ_[p]) ^ N) • (u : 𝕋) := by
-  have : ((n : S'.CornerRing i₀) ^ N) = algebraMap ℤ_[p] (S'.CornerRing i₀) ((n : ℤ_[p]) ^ N) := by
-    rw [map_pow, map_natCast]
-  rw [this, coe_algebraMap_mul_cornerRing]
-
 theorem e_smul_of_mem {x : V} (hx : x ∈ cornerSubmodule (M := V) (S'.e i₀)) : S'.e i₀ • x = x :=
   S'.e_smul_coe i₀ ⟨x, hx⟩
 
@@ -94,32 +74,6 @@ theorem toCornerRing_smul_of_mem (t : 𝕋) {x : V} (hx : x ∈ cornerSubmodule 
     ((S'.toCornerRing i₀ t : S'.CornerRing i₀) : 𝕋) • x = t • x := by
   rw [IdempotentSplitting.coe_toCornerRing, mul_smul, e_smul_of_mem S' i₀ hx, mul_comm, mul_smul,
     e_smul_of_mem S' i₀ hx]
-
-theorem smul_mem_corner (t : 𝕋) {x : V} (hx : x ∈ cornerSubmodule (M := V) (S'.e i₀)) :
-    t • x ∈ cornerSubmodule (M := V) (S'.e i₀) :=
-  Submodule.smul_mem _ t hx
-
-theorem cornerRing_eq_zero_of_natCast_pow_mul_eq_zero
-    (hV : ∀ y : V, (p : ℤ_[p]) • y = 0 → y = 0)
-    (hfaith : ∀ t : 𝕋, (∀ x : V, t • x = 0) → t = 0) (N : ℕ) (u : S'.CornerRing i₀)
-    (h : (p : S'.CornerRing i₀) ^ N * u = 0) : u = 0 := by
-  have hpN : ∀ (n : ℕ) (y : V), ((p : ℤ_[p]) ^ n) • y = 0 → y = 0 := by
-    intro n
-    induction n with
-    | zero => intro y hy; simpa using hy
-    | succ n ih =>
-      intro y hy
-      rw [pow_succ, mul_smul] at hy
-      exact hV _ (ih _ hy)
-  apply Subtype.ext
-  show (u : 𝕋) = ((0 : S'.CornerRing i₀) : 𝕋)
-  rw [IdempotentSplitting.coe_zero_cornerRing]
-  refine hfaith _ fun x => hpN N _ ?_
-  have := congrArg (fun a : S'.CornerRing i₀ => (a : 𝕋) • x) h
-  beta_reduce at this
-  rw [coe_natCast_pow_mul_cornerRing (p := p) S' i₀, smul_assoc,
-    IdempotentSplitting.coe_zero_cornerRing, zero_smul] at this
-  exact this
 
 theorem exists_eq_cornerRing_smul_of_cyclic_mod (P0 : Submodule 𝕋 V)
     (hP0c : P0 ≤ cornerSubmodule (M := V) (S'.e i₀)) (hfg : P0.FG) {x₀ : V} (hx₀ : x₀ ∈ P0)

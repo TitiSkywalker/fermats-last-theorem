@@ -335,10 +335,6 @@ noncomputable def ringEquivOfVariableChange (C : VariableChange k) (X : Weierstr
   RingEquiv.trans ((endConj (variableChangeAddEquiv C X)).subringMap (s := rationalEndSubring k X))
     (RingEquiv.subringCongr (map_rationalEndSubring_eq C X))
 
-theorem coe_ringEquivOfVariableChange (C : VariableChange k) (X : WeierstrassCurve k) (α : ↥(rationalEndSubring k X)) :
-    ((ringEquivOfVariableChange C X α : ↥(rationalEndSubring k (C • X))) : AddMonoid.End ((C • X)⁄k).Point) =
-      endConj (variableChangeAddEquiv C X) (α : AddMonoid.End (X⁄k).Point) := rfl
-
 end WeierstrassCurve.VCTransport
 p2m_reactivate "P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq.WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq.WeierstrassCurve.VCTransport"
 p2m_reactivate "P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq.WeierstrassCurve P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_exists_ringEquiv_rationalEndSubring_apply_eq_of_variableChange_smul_eq.WeierstrassCurve.Affine.Point"

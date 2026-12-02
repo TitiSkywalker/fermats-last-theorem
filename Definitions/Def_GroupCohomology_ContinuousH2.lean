@@ -79,9 +79,6 @@ def levelCochains₂ : Submodule k (G × G → M) where
 lemma mem_levelCochains₁_iff (f : G → M) : f ∈ levelCochains₁ r M ↔ IsLevelConstant₁ r f :=
   Iff.rfl
 
-lemma mem_levelCochains₂_iff (f : G × G → M) : f ∈ levelCochains₂ r M ↔ IsLevelConstant₂ r f :=
-  Iff.rfl
-
 def levelCocycles₂ : Submodule k (G × G → M) :=
   cocycles₂ M ⊓ levelCochains₂ r M
 
@@ -101,9 +98,6 @@ lemma levelCoboundaries₂_le_coboundaries₂ : levelCoboundaries₂ r M ≤ cob
 
 lemma levelCoboundaries₂_le_cocycles₂ : levelCoboundaries₂ r M ≤ cocycles₂ M :=
   (levelCoboundaries₂_le_coboundaries₂ r M).trans (coboundaries₂_le_cocycles₂ M)
-
-lemma levelCocycles₂_le_cocycles₂ : levelCocycles₂ r M ≤ cocycles₂ M :=
-  inf_le_left
 
 abbrev continuousH2 : Type u :=
   ↥(levelCocycles₂ r M) ⧸ (levelCoboundaries₂ r M).comap (levelCocycles₂ r M).subtype

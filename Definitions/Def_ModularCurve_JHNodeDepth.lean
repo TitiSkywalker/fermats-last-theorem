@@ -47,68 +47,6 @@ def nodeIntegers (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure 
     rintro f g ⟨hf₁, hf₂, hf⟩ ⟨hg₁, hg₂, hg⟩
     exact ⟨mul_mem hf₁ hg₁, mul_mem hf₂ hg₂, fun V hV => mul_mem (hf V hV) (hg V hV)⟩
 
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-theorem mem_nodeIntegers_iff (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) (f : FM) :
-    f ∈ R.nodeIntegers α hα w ↔ f ∈ R.R₁.integers ∧ f ∈ R.R₂.integers ∧
-      ∀ V : Place (AlgebraicClosure ℚ) FM, P.reduceFst α hα V = w → f ∈ V.toValuationSubring :=
-  Iff.rfl
-
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-theorem mem_toValuationSubring_of_mem_nodeIntegers (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    {w : Place κ Fb} {f : FM} (hf : f ∈ R.nodeIntegers α hα w)
-    {V : Place (AlgebraicClosure ℚ) FM} (hV : P.reduceFst α hα V = w) :
-    f ∈ V.toValuationSubring :=
-  hf.2.2 V hV
-
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-
-theorem ord_nonneg_of_mem_nodeIntegers (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    {w : Place κ Fb} {f : FM} (hf : f ∈ R.nodeIntegers α hα w)
-    {V : Place (AlgebraicClosure ℚ) FM} (hV : P.reduceFst α hα V = w) :
-    0 ≤ V.ord f :=
-  V.ord_nonneg_of_mem (hf.2.2 V hV)
-
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-theorem nodeIntegers_le_integersFst (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) : R.nodeIntegers α hα w ≤ R.R₁.integers.toSubring :=
-  fun _ hf => hf.1
-
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-theorem nodeIntegers_le_integersSnd (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) : R.nodeIntegers α hα w ≤ R.R₂.integers.toSubring :=
-  fun _ hf => hf.2.1
-
-def nodeResidue₁ (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) : ↥(R.nodeIntegers α hα w) →+* Fb :=
-  R.R₁.residue.comp (Subring.inclusion (R.nodeIntegers_le_integersFst α hα w))
-
-def nodeResidue₂ (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) : ↥(R.nodeIntegers α hα w) →+* Fb :=
-  R.R₂.residue.comp (Subring.inclusion (R.nodeIntegers_le_integersSnd α hα w))
-
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-theorem nodeResidue₁_apply (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) (f : ↥(R.nodeIntegers α hα w)) :
-    R.nodeResidue₁ α hα w f = R.R₁.residue ⟨f, f.2.1⟩ := rfl
-
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-theorem nodeResidue₂_apply (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) (f : ↥(R.nodeIntegers α hα w)) :
-    R.nodeResidue₂ α hα w f = R.R₂.residue ⟨f, f.2.2.1⟩ := rfl
-
-omit [NeZero M] [IsAlgClosed (ResidueField ↥A)] [NeZero (M / p)] in
-theorem algebraMap_mem_nodeIntegers (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) (c : A) :
-    algebraMap (AlgebraicClosure ℚ) FM (c : AlgebraicClosure ℚ) ∈ R.nodeIntegers α hα w :=
-  ⟨(R.R₁.algebraMap_mem_iff (c : AlgebraicClosure ℚ)).mpr c.2, (R.R₂.algebraMap_mem_iff (c : AlgebraicClosure ℚ)).mpr c.2,
-    fun V _ => V.algebraMap_mem' _⟩
-
-def ValueIntegralityLaw (R : ProlongationDatum P θ) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)
-    (w : Place κ Fb) : Prop :=
-  ∀ f : FM, f ∈ R.nodeIntegers α hα w →
-    ∀ V : Place (AlgebraicClosure ℚ) FM, P.reduceFst α hα V = w → V.evalAt f ∈ A
-
 end ProlongationDatum
 
 def AnnulusDepthLaw (P : JHPlaceSpecialization p M H hpM A) (α : FMp →ₐ[AlgebraicClosure ℚ] FM) (hα : α.IsIntegral)

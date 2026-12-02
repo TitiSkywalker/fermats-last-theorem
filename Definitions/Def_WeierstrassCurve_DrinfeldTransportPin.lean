@@ -33,27 +33,6 @@ def IsCoefficientHom {T T' : Type u} [CommRing T] [CommRing T'] (W : Weierstrass
 
 variable {A : Type u} [CommRing A]
 
-def DrinfeldTransport.IsSectionTransport {𝒢 : GroupLawFamily A} {q : ℕ} (𝒯 : DrinfeldTransport A 𝒢 q) : Prop :=
-  (∀ (T : Type u) [CommRing T] [Algebra A T] (C : WeierstrassCurve.VariableChange T) (x : RawDrinfeldPair T),
-    ∃ hc : (𝒯.act C x).curve = C • x.curve,
-      ∀ (φ : projModelGradingCR x.curve →+*ᵍ projModelGradingCR (C • x.curve))
-        (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (C • x.curve)) ≤
-          (HomogeneousIdeal.irrelevant (projModelGradingCR x.curve)).map φ),
-        IsVariableChangeHom x.curve C φ →
-          (𝒯.act C x).P.1 ≫ eqToHom (congrArg projModelCR hc) ≫ Proj.map φ hφ = x.P.1 ∧
-          (𝒯.act C x).Q.1 ≫ eqToHom (congrArg projModelCR hc) ≫ Proj.map φ hφ = x.Q.1) ∧
-  (∀ (T T' : Type u) [CommRing T] [Algebra A T] [CommRing T'] [Algebra A T'] (f : T →ₐ[A] T')
-    (x : RawDrinfeldPair T),
-    ∃ hc : (𝒯.map f x).curve = x.curve.map f.toRingHom,
-      ∀ (φ : projModelGradingCR x.curve →+*ᵍ projModelGradingCR (x.curve.map f.toRingHom))
-        (hφ : HomogeneousIdeal.irrelevant (projModelGradingCR (x.curve.map f.toRingHom)) ≤
-          (HomogeneousIdeal.irrelevant (projModelGradingCR x.curve)).map φ),
-        IsCoefficientHom x.curve f.toRingHom φ →
-          (𝒯.map f x).P.1 ≫ eqToHom (congrArg projModelCR hc) ≫ Proj.map φ hφ =
-            Spec.map (CommRingCat.ofHom f.toRingHom) ≫ x.P.1 ∧
-          (𝒯.map f x).Q.1 ≫ eqToHom (congrArg projModelCR hc) ≫ Proj.map φ hφ =
-            Spec.map (CommRingCat.ofHom f.toRingHom) ≫ x.Q.1)
-
 end WeierstrassCurve.DrinfeldGlobal
 
 end

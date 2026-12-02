@@ -33,11 +33,6 @@ theorem ofIdealTop_top : ofIdealTop (⊤ : Ideal Γ(X, ⊤)) = ⊤ := by
   ext U : 2
   simp only [ofIdealTop_ideal, Ideal.map_top, ideal_top, Pi.top_apply]
 
-theorem ofIdealTop_pow (I : Ideal Γ(X, ⊤)) (n : ℕ) : ofIdealTop I ^ n = ofIdealTop (I ^ n) := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, Ideal.one_eq_top, ofIdealTop_top]; rfl
-  | succ n ih => rw [pow_succ, pow_succ, ih, ofIdealTop_mul_ofIdealTop]
-
 def specIdeal {R : Type u} [CommRing R] (J : Ideal R) : (Spec (CommRingCat.of R)).IdealSheafData :=
   ofIdealTop (J.comap (Scheme.ΓSpecIso (CommRingCat.of R)).hom.hom)
 
@@ -61,11 +56,6 @@ theorem specIdeal_mul {R : Type u} [CommRing R] (I J : Ideal R) : specIdeal I * 
 
 theorem specIdeal_top {R : Type u} [CommRing R] : specIdeal (⊤ : Ideal R) = ⊤ := by
   rw [specIdeal, Ideal.comap_top, ofIdealTop_top]
-
-theorem specIdeal_pow {R : Type u} [CommRing R] (I : Ideal R) (n : ℕ) : specIdeal I ^ n = specIdeal (I ^ n) := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, Ideal.one_eq_top, specIdeal_top]; rfl
-  | succ n ih => rw [pow_succ, pow_succ, ih, specIdeal_mul]
 
 theorem ker_SpecMap {R S : Type u} [CommRing R] [CommRing S] (φ : R →+* S) :
     (Spec.map (CommRingCat.ofHom φ)).ker = specIdeal (RingHom.ker φ) := by
@@ -159,9 +149,6 @@ theorem ringHom_ext_chart {A : Type*} [CommRing A] {f g : CrossingQuotient W t �
     fin_cases j
     · exact hx
     · exact hy
-
-theorem mem_asIdeal_SpecMap_apply {R S : Type u} [CommRing R] [CommRing S] (f : R →+* S) (p : PrimeSpectrum S) (r : R) :
-    r ∈ ((Spec.map (CommRingCat.ofHom f)) p).asIdeal ↔ f r ∈ p.asIdeal := Iff.rfl
 
 namespace Resolution
 p2m_export "MvPolynomial.CrossingQuotient.Resolution" "ι torusToChart_ι glue_condition openCover ι_apply_eq_iff toCrossing ι_toCrossing toSpec ι_toSpec isProper_toCrossing"

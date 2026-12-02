@@ -156,15 +156,6 @@ theorem eq_pullback_of_isPullback {g : Matrix.GeneralLinearGroup (Fin 2) K} {d d
     (h : DeligneDatum.IsPullback (K := K) (π := π) B g d d') : d' = DeligneDatum.pullback π B g d :=
   DeligneDatum.ext' (funext fun M => h M)
 
-theorem pullback_inv_inv_pullback_inv (g : Matrix.GeneralLinearGroup (Fin 2) K) (d : DeligneDatum (K := K) π B) :
-    DeligneDatum.pullback π B g⁻¹⁻¹ (DeligneDatum.pullback π B g⁻¹ d) = d := by
-  have h1 : DeligneDatum.pullback π B (g⁻¹ * g)⁻¹ d =
-      DeligneDatum.pullback π B g⁻¹⁻¹ (DeligneDatum.pullback π B g⁻¹ d) :=
-    (Omega.action K π).act_mul B g⁻¹ g d
-  have h2 : DeligneDatum.pullback π B (1 : Matrix.GeneralLinearGroup (Fin 2) K)⁻¹ d = d :=
-    (Omega.action K π).act_one B d
-  rw [← h1, inv_mul_cancel, h2]
-
 theorem pullback_pullback (g h : Matrix.GeneralLinearGroup (Fin 2) K) (d : DeligneDatum (K := K) π B) :
     DeligneDatum.pullback π B g (DeligneDatum.pullback π B h d) = DeligneDatum.pullback π B (h * g) d := by
   have h1 := (Omega.action K π).act_mul B g⁻¹ h⁻¹ d
@@ -215,13 +206,6 @@ theorem vertexNondegAt_congr (d : DeligneDatum (K := K) π B) (𝔭 : Ideal B) {
     (hV : d.VertexNondegAt π 𝔭 N₁) : d.VertexNondegAt π 𝔭 N₂ := by
   obtain rfl : N₁ = N₂ := Subtype.ext h
   exact hV
-
-theorem edgeNondegAt_congr (d : DeligneDatum (K := K) π B) (𝔭 : Ideal B) {N₁' N₁ N₂' N₂ : FullLattice 𝒪 K}
-    (h' : N₁'.1 = N₂'.1) (h : N₁.1 = N₂.1)
-    (hE : d.EdgeNondegAt π 𝔭 N₁' N₁) : d.EdgeNondegAt π 𝔭 N₂' N₂ := by
-  obtain rfl : N₁ = N₂ := Subtype.ext h
-  obtain rfl : N₁' = N₂' := Subtype.ext h'
-  exact hE
 
 theorem line_pullback_std (d : DeligneDatum (K := K) π B) (g : Matrix.GeneralLinearGroup (Fin 2) K)
     (S : Submodule B (latticeBaseChange 𝒪 K B (stdFullLattice (𝒪 := 𝒪) K)))
@@ -390,8 +374,6 @@ theorem vertexMk_eq_of_latticeMap_scalarGL_eq {c : Kˣ} {X Y : FullLattice 𝒪 
 
 theorem vertexMk_act (g : Matrix.GeneralLinearGroup (Fin 2) K) (M : FullLattice 𝒪 K) :
     Vertex.mk 𝒪 K (FullLattice.act g M).1 (FullLattice.act g M).2 = Vertex.act g (Vertex.mk 𝒪 K M.1 M.2) := rfl
-
-theorem vertexMk_std : Vertex.mk 𝒪 K (stdFullLattice (𝒪 := 𝒪) K).1 (stdFullLattice (𝒪 := 𝒪) K).2 = stdVertex 𝒪 K := rfl
 
 theorem act_eq_of_eq_act_inv {k : Matrix.GeneralLinearGroup (Fin 2) K} {s t : Vertex 𝒪 K} (h : Vertex.act k⁻¹ t = s) :
     Vertex.act k s = t := by

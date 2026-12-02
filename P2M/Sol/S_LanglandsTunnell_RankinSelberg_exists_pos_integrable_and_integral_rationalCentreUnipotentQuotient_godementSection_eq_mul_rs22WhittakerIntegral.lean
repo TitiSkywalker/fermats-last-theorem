@@ -371,12 +371,6 @@ theorem det_unipotent (n : adelicUnipotent F) :
   rw [← hy]
   simp [unipotentGL2Hom, unipotentGL2, Matrix.det_fin_two]
 
-theorem bottomRowVec_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g : AdelicGL2 (𝓞 F) F) (t : AdeleRing (𝓞 F) F) :
-    bottomRowVec F (centralScalar (𝓞 F) F z * g) t = bottomRowVec F g (t * z) := by
-  funext j
-  simp only [bottomRowVec, Units.val_mul, centralScalar_coe, smul_one_mul, Matrix.smul_apply, smul_eq_mul]
-  ring
-
 theorem unipotent_mul_comm (a b : adelicUnipotent F) : a * b = b * a :=
   Abelian.range_mul_comm _ a b
 
@@ -440,14 +434,6 @@ theorem integral_quotient_eq (f : G → ℂ) (hf : Measurable f) (hfH : ∀ (h :
   · rw [integral_map measurable_quotient_mk''.aemeasurable hm.aestronglyMeasurable]
     exact congrArg (fun F : G → ℂ => ∫ g, F g ∂(μ.withDensity (density H μH))) hc
   · rw [integrable_map_measure hm.aestronglyMeasurable measurable_quotient_mk''.aemeasurable, hc]
-
-theorem lintegral_quotient_eq (f : G → ℝ≥0∞) (hf : Measurable f) (hfH : ∀ (h : H) (g : G), f ((h : G) * g) = f g) :
-    ∫⁻ q, f q.out ∂(HaarQuotient.measure μ H μH) = ∫⁻ g, f g ∂(μ.withDensity (density H μH)) := by
-  have hm := measurable_comp_out H f hf hfH
-  have hc := comp_out_mk H f hfH
-  unfold HaarQuotient.measure
-  rw [lintegral_map hm measurable_quotient_mk'']
-  exact congrArg (fun F : G → ℝ≥0∞ => ∫⁻ g, F g ∂(μ.withDensity (density H μH))) hc
 
 end Quotient
 

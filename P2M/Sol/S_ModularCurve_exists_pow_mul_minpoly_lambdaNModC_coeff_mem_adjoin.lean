@@ -125,12 +125,6 @@ def quadB : Polynomial (B q) := C (256 : B q) * X ^ 2 + C (224 : B q) * X + C (1
 def DB : Polynomial (B q) := X * (1 - C (16 : B q) * X) ^ 4
 def Prel : Polynomial (B q) := quadB q ^ 3 - C (⟨jqN q, jqN_mem_B q⟩ : B q) * DB q
 
-theorem aeval_map_int (P : Polynomial ℤ) (y : L) :
-    aeval y (P.map (Int.castRingHom (B q))) = aeval y P := by
-  rw [Polynomial.aeval_def, Polynomial.eval₂_map, Polynomial.aeval_def]
-  congr 1
-  exact RingHom.ext_int _ _
-
 theorem aeval_Prel : aeval (lambdaNModC ℚ q) (Prel q) = 0 := by
   have hC : algebraMap (B q) L (⟨jqN q, jqN_mem_B q⟩ : B q) = jqN q := rfl
   rw [Polynomial.aeval_def, Prel, quadB, DB]

@@ -41,10 +41,6 @@ lemma Low_intMul (x : ℤ) (n : ℤ) : Low (n * x) = Low x ^ n := by
   · rw [zpow_natCast, Low_natMul]
   · rw [_root_.zpow_neg, zpow_natCast, ← Low_natMul, ← Low_neg]; congr 1; ring
 
-lemma Up_eq_T_zpow (x : ℤ) : Up x = ModularGroup.T ^ x := by
-  ext i j
-  rw [coe_Up, ModularGroup.coe_T_zpow]
-
 lemma S_T_S_eq (n : ℤ) : ModularGroup.S * ModularGroup.T ^ n * ModularGroup.S⁻¹ = Low (-n) := by
   ext i j
   rw [ModularGroup.S_inv, Matrix.SpecialLinearGroup.coe_mul,

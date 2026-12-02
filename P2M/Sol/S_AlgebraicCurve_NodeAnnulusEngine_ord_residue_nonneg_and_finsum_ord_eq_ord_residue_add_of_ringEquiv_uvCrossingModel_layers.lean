@@ -141,21 +141,6 @@ theorem dominantIndices_bddBelow (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ
   have het : 1 ≤ E - t := by omega
   nlinarith
 
-theorem dominantIndices_bddAbove (v : W → ℕ∞) (hv0 : v 0 = ⊤) (E t : ℕ) (ht0 : 0 < t)
-    (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
-    (hfin : (⨅ m : ℤ, termOrder v E t ab m) < ⊤) : BddAbove (dominantIndices v E t ab) := by
-  obtain ⟨g, hg⟩ := ENat.ne_top_iff_exists.mp hfin.ne
-  refine ⟨(g : ℤ), fun n hn => ?_⟩
-  rw [mem_dominantIndices_iff v hv0 E t ab hb] at hn
-  by_contra hlt
-  push Not at hlt
-  obtain ⟨i, rfl⟩ : ∃ i : ℕ, n = (i : ℤ) := ⟨n.toNat, (Int.toNat_of_nonneg (by omega)).symm⟩
-  have hi : g + 1 ≤ i := by omega
-  have h1 : ((i * t : ℕ) : ℕ∞) ≤ termOrder v E t ab i := by rw [termOrder_natCast]; exact le_add_self
-  rw [hn, ← hg] at h1
-  have : i * t ≤ g := by exact_mod_cast h1
-  nlinarith
-
 theorem iInf_termOrder_lt_top (v : W → ℕ∞) (hv : ∀ c, v c = ⊤ → c = 0) (π : W) (E t : ℕ)
     (ab : PowerSeries W × PowerSeries W) (hb : PowerSeries.constantCoeff ab.2 = 0)
     (hx : mk π (inU ab.1 + inV ab.2) ≠ 0) : (⨅ n : ℤ, termOrder v E t ab n) < ⊤ := by
@@ -302,13 +287,6 @@ theorem vsub_inv_mem {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf 
 theorem vsub_isUnit_of_inv_mem {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf : f ∈ O)
     (hf0 : f ≠ 0) (hi : f⁻¹ ∈ O) : IsUnit (⟨f, hf⟩ : O) :=
   isUnit_iff_exists_inv.mpr ⟨⟨f⁻¹, hi⟩, Subtype.ext (mul_inv_cancel₀ hf0)⟩
-
-theorem vsub_ne_zero_of_isUnit {F : Type*} [Field F] (O : ValuationSubring F) {f : F} (hf : f ∈ O)
-    (hu : IsUnit (⟨f, hf⟩ : O)) : f ≠ 0 := by
-  rintro rfl
-  have h0 : (⟨0, hf⟩ : O) = 0 := Subtype.ext rfl
-  rw [h0] at hu
-  exact not_isUnit_zero hu
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
 

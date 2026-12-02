@@ -55,8 +55,6 @@ abbrev jNB : modularFunctionFieldBar N :=
 theorem coe_jB : ((jB N : modularFunctionFieldBar N) : LaurentSeries L) = jqModC L := coeffEmb_jq L
 theorem coe_jNB : ((jNB N : modularFunctionFieldBar N) : LaurentSeries L) = jqNModC L N := coeffEmb_jqN L N
 
-theorem jB_eq_jBar : (jB N : modularFunctionFieldBar N) = jBar N := rfl
-
 theorem jB_sub_algebraMap_ne_zero (a : L) : (jB N : modularFunctionFieldBar N) - algebraMap L _ a ≠ 0 := by
   rw [sub_ne_zero]
   intro h
@@ -174,9 +172,6 @@ theorem residue_ne_zero_of_ord_eq_zero (v : Place K F) {f : F} (hf : f ∈ v.toV
   have hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring) := (v.adicValuation_coe_eq_one_iff ⟨f, hf⟩).mp h1
   exact (hu.map (IsLocalRing.residue v.toValuationSubring)).ne_zero
 
-theorem mem_of_ord_pos (v : Place K F) {f : F} (hf : f ≠ 0) (h : 0 < v.ord f) : f ∈ v.toValuationSubring :=
-  v.mem_of_ord_nonneg hf h.le
-
 theorem mem_of_ord_sub_algebraMap_pos (v : Place K F) {f : F} (c : K) (hne : f - algebraMap K F c ≠ 0)
     (h : 0 < v.ord (f - algebraMap K F c)) : f ∈ v.toValuationSubring := by
   have := add_mem (v.mem_of_ord_nonneg hne h.le) (v.algebraMap_mem' c)
@@ -229,10 +224,6 @@ end Residue
 
 section Lifts
 variable {A : ValuationSubring (AlgebraicClosure ℚ)} {k : Type*} [Field k]
-
-theorem red_eq_zero_of_mem_maximalIdeal (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+* k) {x : A}
-    (hx : x ∈ maximalIdeal A) : red x = 0 :=
-  ValuationSubring.ringHom_apply_eq_zero_of_mem_maximalIdeal A q red hx
 
 theorem liesOverPrime_of_red (q : ℕ) [Fact q.Prime] [CharP k q] (red : A →+* k) : A.LiesOverPrime q := by
   have hq : red ((q : ℕ) : A) = 0 := by rw [map_natCast]; exact CharP.cast_eq_zero k q

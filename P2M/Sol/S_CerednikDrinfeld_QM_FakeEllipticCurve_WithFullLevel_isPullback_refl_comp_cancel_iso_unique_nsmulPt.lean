@@ -59,14 +59,6 @@ theorem nsmulPt_natural {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Sp
       L.mul t' (nsmulPt L t' n (schemeHomOverComp ψ hψ x)) (schemeHomOverComp ψ hψ x)
     rw [L.mul_natural t t' ψ hψ, ih]
 
-theorem nsmulPt_val_congr {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (ht : t₁ = t₂) (n : ℕ)
-    (P₁ : SchemeHomOver t₁ f) (P₂ : SchemeHomOver t₂ f) (hP : P₁.1 = P₂.1) :
-    (nsmulPt L t₁ n P₁).1 = (nsmulPt L t₂ n P₂).1 := by
-  subst ht
-  cases Subtype.ext hP
-  rfl
-
 theorem mapPt_nsmulPt {R : Type u} [CommRing R] {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
     {f' : A' ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A')
     (hφ : φ ≫ f' = f)
@@ -105,15 +97,6 @@ theorem gPt_injective {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} {P 
   apply Subtype.ext
   exact hg.hom_ext (congrArg Subtype.val h) (P.2.trans Q.2.symm)
 
-def liftPt {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} (Q : SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) E.f) :
-    SchemeHomOver t' E'.f :=
-  ⟨hg.lift Q.1 t' Q.2, hg.lift_snd _ _ _⟩
-
-theorem gPt_liftPt {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')}
-    (Q : SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) E.f) : gPt hg (liftPt hg Q) = Q := by
-  apply Subtype.ext
-  simp [gPt, liftPt]
-
 variable
   (hmul : ∀ {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P Q : SchemeHomOver t' E'.f),
     (E'.L.mul t' P Q).1 ≫ g =
@@ -143,13 +126,6 @@ theorem gPt_nsmul {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (n : �
   | succ n ih =>
     show gPt hg (E'.L.mul t' (nsmulPt E'.L t' n P) P) = E.L.mul _ (nsmulPt E.L _ n (gPt hg P)) (gPt hg P)
     rw [gPt_mul hg hmul, ih]
-
-omit hmul in
-theorem gPt_pushPt (hact : ∀ x : ↥Λ, E'.act x ≫ g = g ≫ E.act x)
-    {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} (x : ↥Λ) (P : SchemeHomOver t' E'.f) :
-    gPt hg (pushPt (E'.act x) (E'.act_over x) P) = pushPt (E.act x) (E.act_over x) (gPt hg P) := by
-  apply Subtype.ext
-  simp only [gPt_coe, mapPt_coe, Category.assoc, hact x]
 
 theorem comp_nsmulPt_of_comp_eq (X : SchemeHomOver (𝟙 (Spec (CommRingCat.of S))) E.f)
     (Y : SchemeHomOver (𝟙 (Spec (CommRingCat.of S'))) E'.f) (h : Y.1 ≫ g = Spec.map (CommRingCat.ofHom φ) ≫ X.1) (k : ℕ) :
@@ -363,13 +339,6 @@ theorem mapPt_hom_mapPt_inv {S : Type u} [CommRing S] {A A' : Scheme.{u}}
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f') :
     mapPt e.hom he (mapPt e.inv he' P) = P :=
   Subtype.ext (by simp only [mapPt_coe, Category.assoc, Iso.inv_hom_id, Category.comp_id])
-
-theorem mapPt_inv_mapPt_hom {S : Type u} [CommRing S] {A A' : Scheme.{u}}
-    {f : A ⟶ Spec (CommRingCat.of S)} {f' : A' ⟶ Spec (CommRingCat.of S)}
-    (e : A ≅ A') (he : e.hom ≫ f' = f) (he' : e.inv ≫ f = f')
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    mapPt e.inv he' (mapPt e.hom he P) = P :=
-  Subtype.ext (by simp only [mapPt_coe, Category.assoc, Iso.hom_inv_id, Category.comp_id])
 
 theorem isPullback_of_isPullback_of_iso {k : ℕ} {S S' : Type u} [CommRing S] [CommRing S'] (φ : S →+* S')
     (u : FakeEllipticCurve.WithFullLevel Λ N k S) (u'' u' : FakeEllipticCurve.WithFullLevel Λ N k S')

@@ -70,10 +70,6 @@ theorem isoOfIso_inv_over (e : C ≅ C') (he : e.hom ≫ c' = c) (hε : ε.1 ≫
     (isoOfIso e he hε h h').inv ≫ D.toBase = D'.toBase :=
   (RepresentsRelSubPic.pullbackHom e.hom he hε h' h).2
 
-theorem isoOfIso_hom_eq (e : C ≅ C') (he : e.hom ≫ c' = c) (hε : ε.1 ≫ e.hom = ε'.1)
-    (h : RepresentsRelSubPic c ε (algEquivZeroCut c ε) D) (h' : RepresentsRelSubPic c' ε' (algEquivZeroCut c' ε') D') :
-    (isoOfIso e he hε h h').hom = (RepresentsRelSubPic.pullbackHom e.inv (inv_over e he) (inv_section e hε) h h').1 := rfl
-
 section PullbackHomMul
 
 open scoped CategoryTheory.MonObj
@@ -147,15 +143,6 @@ section laws
 
 variable {R : Type} [CommRing R] {G : Scheme.{0}} {g : G ⟶ Spec (CommRingCat.of R)}
 
-theorem mul_eq_mul_of_pts (L Lc : RelativeGroupLaw R g) {V : Type} [Add V] {s : Spec (CommRingCat.of (AlgebraicClosure ℚ)) ⟶ _}
-    (pts : V ≃ SchemeHomOver s g)
-    (hL : ∀ v w : V, pts (v + w) = L.mul _ (pts v) (pts w)) (hLc : ∀ v w : V, pts (v + w) = Lc.mul _ (pts v) (pts w)) :
-    ∀ a b : SchemeHomOver s g, L.mul s a b = Lc.mul s a b := by
-  intro a b
-  obtain ⟨v, rfl⟩ := pts.surjective a
-  obtain ⟨w, rfl⟩ := pts.surjective b
-  rw [← hL, hLc]
-
 end laws
 
 section Main
@@ -204,12 +191,6 @@ theorem psi_mul {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of (R p))) (a b : 
   RepIso.postComp_pullbackHom_mul (Iso.refl _).inv (RepIso.inv_over (Iso.refl _) (Category.id_comp _))
     (RepIso.inv_section (Iso.refl _) (Category.comp_id _)) hD hD' t a b
 
-include hpts_law in
-
-theorem law_agree : ∀ a b : SchemeHomOver (genPt p) O.g,
-    O.L.mul _ a b = (RepresentsRelSubPic.relativeGroupLaw (P := algEquivZeroGroupCut _ _) hD).mul _ a b :=
-  mul_eq_mul_of_pts O.L _ O.pts O.pts_add hpts_law
-
 def psiPt (x : SchemeHomOver (genPt p) O.g) : SchemeHomOver (genPt p) O'.g :=
   NeronModelInfra.schemeHomOverComp x (psi p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD')
 
@@ -254,10 +235,6 @@ include hpts_law hpts_law' in
 def e : JH M H ≃+ JH M H :=
   { eEquiv p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' with
     map_add' := eEquiv_add p M H hpM hj 𝔛 A hA Λ O hD hpts_law Λ' O' hD' hpts_law' }
-
-include hpts_law hpts_law' in
-theorem e_apply (x : JH M H) : e p M H hpM hj 𝔛 A hA Λ O hD hpts_law Λ' O' hD' hpts_law' x =
-    O'.pts.symm (psiPt p M H hpM hj 𝔛 A hA Λ O hD Λ' O' hD' (O.pts x)) := rfl
 
 include hpts_law hpts_law' in
 

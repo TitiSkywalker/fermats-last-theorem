@@ -199,13 +199,6 @@ theorem integral_term (k : ℕ) (ξ : ℝ) : ∫ x, term k ξ x = cst ^ k * D k 
   rw [cst, show (-(2 * (Real.pi : ℂ) * Complex.I)) = -(2 * Real.pi * Complex.I) by ring, inv_neg]
   ring
 
-theorem cst_mul : cst * (-(2 * Real.pi) : ℂ) = -Complex.I := by
-  rw [cst]
-  have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  field_simp
-  rw [Complex.I_sq]
-  ring
-
 theorem deriv_D (k : ℕ) (x : ℝ) : deriv (D k) x = D (k + 1) x := (hasDerivAt_D k x).deriv
 
 theorem hasDerivAt_ofReal' (x : ℝ) : HasDerivAt (fun y : ℝ => (y : ℂ)) 1 x := by

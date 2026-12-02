@@ -149,14 +149,6 @@ theorem valued_snd_eq (v : HeightOneSpectrum (𝓞 ℚ)) (x : (𝔸ℚ)ˣ) :
     Valued.v ((x : 𝔸ℚ).2 v) = exp (-ordAt v x) := by
   rw [ordAt, neg_neg, exp_log (valued_snd_ne_zero x v)]
 
-theorem ordAt_mul (v : HeightOneSpectrum (𝓞 ℚ)) (x y : (𝔸ℚ)ˣ) : ordAt v (x * y) = ordAt v x + ordAt v y := by
-  unfold ordAt
-  rw [valued_snd_mul, log_mul (valued_snd_ne_zero x v) (valued_snd_ne_zero y v), neg_add]
-
-theorem ordAt_one (v : HeightOneSpectrum (𝓞 ℚ)) : ordAt v 1 = 0 := by
-  unfold ordAt
-  rw [show ((1 : (𝔸ℚ)ˣ) : 𝔸ℚ).2 v = 1 from rfl, map_one, log_one, neg_zero]
-
 theorem ordAt_eq_zero_of_le_one {v : HeightOneSpectrum (𝓞 ℚ)} {x : (𝔸ℚ)ˣ} (hx : Valued.v ((x : 𝔸ℚ).2 v) ≤ 1)
     (hxi : Valued.v ((((x⁻¹ : (𝔸ℚ)ˣ)) : 𝔸ℚ).2 v) ≤ 1) : ordAt v x = 0 := by
   have hmul := valued_snd_inv_mul x v
@@ -243,8 +235,6 @@ theorem ρ_spec (x : (𝔸ℚ)ˣ) : IsNormalizer x (ρ x) := by
   refine ⟨fun v => (valuation_ρ v x).symm, ?_⟩
   rw [ρ, Rat.cast_mul, ← mul_assoc]
   exact mul_pos (archCoord_mul_archSign_pos x) (by exact_mod_cast finprod_pow_ordAt_pos x)
-
-theorem exists_isNormalizer (x : (𝔸ℚ)ˣ) : ∃ r : ℚ, IsNormalizer x r := ⟨ρ x, ρ_spec x⟩
 
 theorem rat_eq_one_of_valuation_eq_one {q : ℚ} (hq : 0 < q)
     (h : ∀ v : HeightOneSpectrum (𝓞 ℚ), v.valuation ℚ q = 1) : q = 1 := by
@@ -375,9 +365,6 @@ theorem unitIntAt_mul (v : HeightOneSpectrum (𝓞 ℚ)) (x y : (𝔸ℚ)ˣ) :
   Subtype.ext (unitAt_mul v x y)
 
 theorem unitIntAt_one (v : HeightOneSpectrum (𝓞 ℚ)) : unitIntAt v 1 = 1 := Subtype.ext (unitAt_one v)
-
-theorem isUnit_unitIntAt (v : HeightOneSpectrum (𝓞 ℚ)) (x : (𝔸ℚ)ˣ) : IsUnit (unitIntAt v x) :=
-  isUnit_iff_exists_inv.mpr ⟨unitIntAt v x⁻¹, by rw [← unitIntAt_mul, mul_inv_cancel, unitIntAt_one]⟩
 
 theorem natCast_mul_unitIntAt_eq_one {v : HeightOneSpectrum (𝓞 ℚ)} {x : (𝔸ℚ)ˣ} {n : ℕ}
     (h : ((n : ℕ) : v.adicCompletion ℚ) * unitAt v x = 1) :

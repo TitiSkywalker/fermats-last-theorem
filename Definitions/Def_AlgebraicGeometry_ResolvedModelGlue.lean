@@ -145,36 +145,6 @@ theorem ι_jointly_surjective (y : D.glued) :
         simp only [Scheme.Hom.comp_base, TopCat.comp_app] at this
         exact this.symm
 
-theorem ιY_eq_ιX0_iff (n : N) (yn : D.Y n) (x0 : D.X0) :
-    (D.ιY n).base yn = D.ιX0.base x0 ↔
-      ∃ w : ↥(D.U n ⊓ D.X0), (D.j n).base w = yn ∧ (X.homOfLE inf_le_right).base w = x0 := by
-  constructor
-  · intro h
-
-    have h2 : (colimit.ι D.F₂ (some n)).base ((D.ιY'' n).base yn) = (colimit.ι D.F₂ none).base x0 := h
-    obtain ⟨k, fi, fj, w, hw1, hw2⟩ := (Scheme.IsLocallyDirected.ι_eq_ι_iff D.F₂).mp h2
-    obtain - | k := k
-    · obtain - | _ := fj
-      obtain - | _ := fi
-
-      change (D.ιX0'' n).base w = (D.ιY'' n).base yn at hw1
-      change w = x0 at hw2
-      subst hw2
-
-      obtain ⟨k', fi', fj', w', hw1', hw2'⟩ := (Scheme.IsLocallyDirected.ι_eq_ι_iff (D.F₁ n)).mp hw1
-      obtain - | b := k'
-      · obtain - | _ := fi'
-        obtain - | _ := fj'
-        exact ⟨w', hw2', hw1'⟩
-      ·
-        obtain - | _ := fi'
-        obtain - | _ := fj'
-    ·
-      obtain - | _ := fj
-  · rintro ⟨w, rfl, rfl⟩
-    have := congr($(D.homOfLE_ιX0 n).base w)
-    simpa [Scheme.Hom.comp_base] using this.symm
-
 def openCover : D.glued.OpenCover :=
   Scheme.Cover.mkOfCovers (Option N) (fun o => Option.casesOn o ((D.X0 : X.Opens) : Scheme.{0}) D.Y)
     (fun o => match o with
@@ -637,12 +607,6 @@ theorem hnbhd_of
 
 theorem etale_toChartInput_f (n : N) : Etale ((R.toChartInput hnbhd).f n) := R.etale_homOfLE_f₀ hnbhd n
 
-theorem toChartInput_f_node (n : N) (y : (R.toChartInput hnbhd).U n) (hy : (y : X) = R.x n) :
-    (((R.toChartInput hnbhd).f n).stalkMap y).hom.Flat ∧
-      Ideal.map (((R.toChartInput hnbhd).f n).stalkMap y).hom (IsLocalRing.maximalIdeal _) = IsLocalRing.maximalIdeal _ ∧
-      IsIso (((R.toChartInput hnbhd).f n).residueFieldMap y) :=
-  R.node_homOfLE_f₀ hnbhd n y hy
-
 end RawChartInput
 
 end V3Glue
@@ -686,13 +650,6 @@ theorem isProper_toDR (hproper : ∀ n, IsProper (D.q n)) : IsProper D.toDR := b
   rintro (_ | n)
   · exact prop_morphismRestrict_of_isPullback (P := @IsProper) (D.isPullback_ιX0 hq) (MorphismProperty.id_mem _ _)
   · exact prop_morphismRestrict_of_isPullback (P := @IsProper) (D.isPullback_ιY hq n) (hproper n)
-
-theorem prop_toDR_of_forall {P : MorphismProperty Scheme.{0}} [IsZariskiLocalAtTarget P] [P.ContainsIdentities]
-    (hP : ∀ n, P (D.q n)) : P D.toDR := by
-  apply IsZariskiLocalAtTarget.of_iSup_eq_top _ D.iSup_cover_eq_top
-  rintro (_ | n)
-  · exact prop_morphismRestrict_of_isPullback (D.isPullback_ιX0 hq) (P.id_mem _)
-  · exact prop_morphismRestrict_of_isPullback (D.isPullback_ιY hq n) (hP n)
 
 theorem isPullback_of_le_X0 {V : X.Opens} (hV : V ≤ D.X0) :
     IsPullback (𝟙 _) (X.homOfLE hV ≫ D.ιX0) V.ι D.toDR := by
@@ -746,22 +703,6 @@ theorem flat_toDR_comp {S : Scheme.{0}} (π : X ⟶ S) [Flat π] (hY : ∀ n, Fl
 
 omit hq in
 
-theorem propSource_toDR_comp {P : MorphismProperty Scheme.{0}} [IsZariskiLocalAtSource P] {S : Scheme.{0}} (π : X ⟶ S)
-    (h0 : P (D.X0.ι ≫ π)) (hY : ∀ n, P (D.q n ≫ (D.U n).ι ≫ π)) : P (D.toDR ≫ π) := by
-  apply IsZariskiLocalAtSource.of_openCover D.openCover
-  rintro (_ | n)
-  · change P (D.ιX0 ≫ D.toDR ≫ π)
-    rw [D.ιX0_toDR_assoc]; exact h0
-  · change P (D.ιY n ≫ D.toDR ≫ π)
-    rw [D.ιY_toDR_assoc]; exact hY n
-
-theorem isProper_toDR_comp {S : Scheme.{0}} (π : X ⟶ S) [IsProper π] (hproper : ∀ n, IsProper (D.q n)) :
-    IsProper (D.toDR ≫ π) := by
-  haveI := D.isProper_toDR hq hproper
-  infer_instance
-
-omit hq in
-
 theorem isLocallyNoetherian_glued [IsLocallyNoetherian X] (hY : ∀ n, IsLocallyNoetherian (D.Y n)) :
     IsLocallyNoetherian D.glued := by
   refine (isLocallyNoetherian_iff_openCover D.openCover).mpr ?_
@@ -808,24 +749,6 @@ theorem interior_iUnion_eq_empty_of_isClosed {T : Type*} [TopologicalSpace T] {�
 
 variable (hq : ∀ n (y : D.Y n), ((D.q n).base y).1 ∈ D.X0 → y ∈ Set.range (D.j n).base)
 include hq
-
-theorem range_ιY_diff_range_ιX0 (n : N) :
-    Set.range (D.ιY n).base \ Set.range D.ιX0.base = D.toDR.base ⁻¹' {D.x n} := by
-  rw [D.range_ιY hq n, D.range_ιX0 hq, ← Set.preimage_diff]
-  congr 1
-  ext z
-  simp only [Set.mem_diff, SetLike.mem_coe, Set.mem_singleton_iff]
-  constructor
-  · rintro ⟨hzU, hzX0⟩
-    rw [D.mem_X0] at hzX0
-    push Not at hzX0
-    obtain ⟨m, rfl⟩ := hzX0
-    by_contra hmn
-    exact D.x_not_mem_U n m (fun h => hmn (congrArg D.x h)) hzU
-  · rintro rfl
-    refine ⟨D.x_mem_U n, fun h => ?_⟩
-    rw [D.mem_X0] at h
-    exact h n rfl
 
 theorem closure_range_ιX0_eq_univ [Fintype N] (hx : ∀ n, IsClosed ({D.x n} : Set X))
     (hE : ∀ n, interior (D.toDR.base ⁻¹' {D.x n}) = ∅) :

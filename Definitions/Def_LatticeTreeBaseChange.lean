@@ -170,11 +170,6 @@ theorem IsFixedVertex.baseChange {g : Matrix.GeneralLinearGroup (Fin 2) K'} {v :
     (hv : IsFixedVertex g v) : IsFixedVertex (ι.mapGL g) (Vertex.baseChange ι v) := by
   rw [IsFixedVertex, ← Vertex.baseChange_act, hv]
 
-theorem baseChange_image_fixedVertexSet_subset (g : Matrix.GeneralLinearGroup (Fin 2) K') :
-    Vertex.baseChange ι '' fixedVertexSet (R := R') g ⊆ fixedVertexSet (R := R) (ι.mapGL g) := by
-  rintro _ ⟨v, hv, rfl⟩
-  exact IsFixedVertex.baseChange ι hv
-
 theorem act_mem_fixedVertexSet_conj {g P : Matrix.GeneralLinearGroup (Fin 2) K} {v : Vertex R K}
     (hv : IsFixedVertex g v) : IsFixedVertex (P * g * P⁻¹) (Vertex.act P v) := by
   rw [IsFixedVertex, ← Vertex.act_mul, inv_mul_cancel_right, Vertex.act_mul, hv]
@@ -207,12 +202,6 @@ theorem Vertex.galAct_baseChange {σ : IntegralAut R K}
   induction v using Quotient.inductionOn with
   | h L => exact congrArg _ (Subtype.ext (latticeGal_latticeBaseChange ι hσ L.1))
 
-theorem Vertex.twistedAct_baseChange {σ : IntegralAut R K}
-    (hσ : ∀ x : K', σ.toField (ι.toField x) = ι.toField x)
-    (g : Matrix.GeneralLinearGroup (Fin 2) K) (v : Vertex R' K') :
-    Vertex.twistedAct g σ (Vertex.baseChange ι v) = Vertex.act g (Vertex.baseChange ι v) := by
-  rw [Vertex.twistedAct, Vertex.galAct_baseChange ι hσ]
-
 end BaseChange
 
 section Inhabitants
@@ -226,24 +215,7 @@ def IntegralHom.refl : IntegralHom R K R K where
   toBase := RingHom.id R
   commutes _ := rfl
 
-def IntegralAut.toIntegralHom (σ : IntegralAut R K) : IntegralHom R K R K where
-  toField := σ.toField
-  toBase := σ.toBase
-  commutes := σ.commutes
-
 @[simp] theorem vecMap_refl (v : Fin 2 → K) : vecMap (IntegralHom.refl R K) v = v := rfl
-
-theorem latticeBaseChange_refl (L : Submodule R (Fin 2 → K)) :
-    latticeBaseChange (IntegralHom.refl R K) L = L := by
-  have h : vecMap (IntegralHom.refl R K) '' (L : Set (Fin 2 → K)) = L := by
-    ext v; simp
-  rw [latticeBaseChange, h, Submodule.span_eq]
-
-theorem Vertex.baseChange_refl (v : Vertex R K) : Vertex.baseChange (IntegralHom.refl R K) v = v := by
-  induction v using Quotient.inductionOn with
-  | h L => exact congrArg _ (Subtype.ext (latticeBaseChange_refl L.1))
-
-theorem nonempty_vertex : Nonempty (Vertex R K) := ⟨stdVertex R K⟩
 
 end Inhabitants
 
@@ -421,12 +393,6 @@ theorem twistedOrbitalBall_refl (c : Kˣ) (n : ℕ) (δ : Matrix.GeneralLinearGr
     twistedOrbitalBall c n δ (IntegralAut.refl R K) = orbitalBall c n δ := by
   ext x
   rw [mem_twistedOrbitalBall, mem_orbitalBall, Vertex.twistedAct, Vertex.galAct_refl]
-
-theorem orbitalBall_one {c : Kˣ} (hc : ∀ L : Submodule R (Fin 2 → K), latticeMap (scalarGL c) L ≤ L)
-    (n : ℕ) : orbitalBall (R := R) c n 1 = Set.univ := by
-  ext x
-  simp only [mem_orbitalBall, Vertex.act_one, Set.mem_univ, iff_true]
-  exact ((Vertex.isWithin_zero_iff c x x).mpr rfl).mono hc (Nat.zero_le n)
 
 end DepthOrbital
 

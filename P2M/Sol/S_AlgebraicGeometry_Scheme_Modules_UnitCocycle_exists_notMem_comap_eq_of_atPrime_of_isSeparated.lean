@@ -68,9 +68,6 @@ theorem isLocalization_sections (V : B.Opens) (hV : IsAffineOpen V) :
     IsLocalization (M.map (baseFun q V : R →* Γ(B, V))) Γ(BC T q, pr T q ⁻¹ᵁ V) :=
   AlgebraicGeometry.isLocalization_map_app_pullback_fst_preimage_of_isAffineOpen M T q V hV
 
-lemma isUnit_baseFun_pr (W : (BC T q).Opens) (m : M) : IsUnit (baseFun (pr T q ≫ q) W m) :=
-  isUnit_baseFun (pr T q ≫ q) (pullback.snd _ _) pullback.condition.symm W m (IsLocalization.map_units T m)
-
 lemma sbc_surj (V : B.Opens) (hV : IsAffineOpen V) (x : Γ(BC T q, pr T q ⁻¹ᵁ V)) :
     ∃ (y : Γ(B, V)) (m : M), x * baseFun (pr T q ≫ q) (pr T q ⁻¹ᵁ V) m = (pr T q).app V y := by
   letI := ((pr T q).app V).hom.toAlgebra
@@ -277,9 +274,6 @@ variable {ι : Type u} (W : ι → A.Opens)
 
 def bfU (V : A.Opens) (s : S) (hs : IsUnit (algebraMap S T s)) : (Γ(BC T f, pr T f ⁻¹ᵁ V))ˣ :=
   (isUnit_baseFun (pr T f ≫ f) (Limits.pullback.snd _ _) Limits.pullback.condition.symm (pr T f ⁻¹ᵁ V) s hs).unit
-
-theorem bfU_val (V : A.Opens) (s : S) (hs : IsUnit (algebraMap S T s)) :
-    (bfU f T V s hs : Γ(BC T f, pr T f ⁻¹ᵁ V)) = baseFun (pr T f ≫ f) (pr T f ⁻¹ᵁ V) s := rfl
 
 def uT (i j : ι) : Γ(BC T f, pr T f ⁻¹ᵁ (W i ⊓ W j)) :=
   (pr T f).app (W i ⊓ W j) (y i j) * ↑(bfU f T (W i ⊓ W j) (m i j) (hm i j))⁻¹

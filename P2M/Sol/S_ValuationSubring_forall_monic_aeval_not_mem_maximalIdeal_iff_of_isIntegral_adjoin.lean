@@ -19,8 +19,6 @@ def ι : A →+* ↥V where
   map_zero' := Subtype.ext (by change algebraMap A K 0 = 0; exact map_zero _)
   map_add' a b := Subtype.ext (by change algebraMap A K (a + b) = algebraMap A K a + algebraMap A K b; exact map_add _ _ _)
 
-theorem ι_val (a : A) : (ι V hAV a : K) = algebraMap A K a := rfl
-
 theorem aeval_map_eq_val (v : K) (hv : v ∈ V) (p : Polynomial A) :
     Polynomial.aeval v (p.map (algebraMap A K)) = ((p.eval₂ (ι V hAV) ⟨v, hv⟩ : ↥V) : K) := by
   rw [Polynomial.aeval_def, Polynomial.eval₂_map, Algebra.algebraMap_self, RingHom.id_comp]

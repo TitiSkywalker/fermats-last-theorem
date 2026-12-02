@@ -358,12 +358,6 @@ theorem r_mul (R : G →* Module.End K X) (r : G → W →ₗ[K] W) (π : X →�
   obtain ⟨x, rfl⟩ := hπ w
   rw [← h, ← h, ← h, map_mul, Module.End.mul_apply]
 
-theorem r_one (R : G →* Module.End K X) (r : G → W →ₗ[K] W) (π : X →ₗ[K] W)
-    (hπ : Function.Surjective π) (h : ∀ g x, π (R g x) = r g (π x)) (w : W) :
-    r 1 w = w := by
-  obtain ⟨x, rfl⟩ := hπ w
-  rw [← h, map_one, Module.End.one_apply]
-
 end RMul
 
 section Assemble

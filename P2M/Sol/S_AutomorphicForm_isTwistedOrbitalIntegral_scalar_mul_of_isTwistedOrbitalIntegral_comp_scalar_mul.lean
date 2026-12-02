@@ -97,12 +97,6 @@ noncomputable def congrEquiv (c : (L ⊗[K] A)ˣ) (δ : GL (Fin 2) (L ⊗[K] A))
     continuous_toFun := continuous_induced_rng.2 continuous_subtype_val
     continuous_invFun := continuous_induced_rng.2 continuous_subtype_val }
 
-theorem congrEquiv_apply_val (c : (L ⊗[K] A)ˣ) (δ : GL (Fin 2) (L ⊗[K] A))
-    (t : twistedCentralizer K L A σ δ) :
-    ((congrEquiv K L A σ c δ t : twistedCentralizer K L A σ
-        (Matrix.GeneralLinearGroup.scalar (Fin 2) c * δ)) : GL (Fin 2) (L ⊗[K] A)) = (t : GL (Fin 2) (L ⊗[K] A)) :=
-  rfl
-
 variable [IsTopologicalRing A]
 
 theorem continuous_sigmaTensor : Continuous (sigmaTensor K L A σ) := by

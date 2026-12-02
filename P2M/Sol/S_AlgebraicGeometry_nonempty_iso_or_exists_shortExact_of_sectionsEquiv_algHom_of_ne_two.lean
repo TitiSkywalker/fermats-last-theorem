@@ -130,9 +130,6 @@ def pullbackPoint {X Y : Scheme.{0}} (π : Y ⟶ X) (f : WithConv (K →ₐ[ℤ]
     WithConv (K →ₐ[ℤ] Γ(Y, ⊤)) :=
   toConv ((π.appTop).hom.toIntAlgHom.comp f.ofConv)
 
-theorem pullbackPoint_apply {X Y : Scheme.{0}} (π : Y ⟶ X) (f : WithConv (K →ₐ[ℤ] Γ(X, ⊤))) (k : K) :
-    (pullbackPoint π f) k = (Scheme.Γ.map π.op) (f k) := rfl
-
 theorem index_pullbackPoint_apply {X Y : Scheme.{0}} (π : Y ⟶ X)
     (f : WithConv (K →ₐ[ℤ] Γ(X, ⊤))) (y : Y) :
     index he (pullbackPoint π f) y = index he f (π y) := by
@@ -226,9 +223,6 @@ variable {K : Type} [CommRing K] [HopfAlgebra ℤ K] {e : ZMod q → K} (he : Is
 abbrev Rq (q : ℕ) : (specInt.Fppf)ᵒᵖ ⥤ Ab.{1} :=
   (Scheme.Fppf.forget specInt ⋙ Over.forget specInt).op ⋙
     (FppfKummerSES.sheafULift.{0}.obj (FppfRepresentableGroupSchemeSheaf.constantZModSheaf.{0} q)).obj
-
-theorem Rq_map_up {U V : specInt.Fppf} (g : U ⟶ V) (γ : C(V.left, ZMod q)) :
-    (Rq q).map g.op (ULift.up γ) = ULift.up (γ.comp g.left.base.hom) := rfl
 
 variable (L : Sheaf (smallFppfTopology specInt) Ab.{1})
   (eL : ∀ U : specInt.Fppf, L.1.obj (op U) ≃+ Additive (WithConv (K →ₐ[ℤ] Γ(U.left, ⊤))))
@@ -530,8 +524,6 @@ def prodSnd (U V : specInt.Fppf) : prodObj U V ⟶ V :=
   MorphismProperty.Over.homMk (pullback.snd (homS U) (homS V)) rfl
 
 theorem prodFst_left (U V : specInt.Fppf) : (prodFst U V).left = pullback.fst (homS U) (homS V) := rfl
-theorem prodSnd_left (U V : specInt.Fppf) : (prodSnd U V).left = pullback.snd (homS U) (homS V) := rfl
-
 theorem exists_prod_point {U V : specInt.Fppf} (u : U.left) (v : V.left) (h : homS U u = homS V v) :
     ∃ w : (prodObj U V).left, (prodFst U V).left w = u ∧ (prodSnd U V).left w = v :=
   Scheme.Pullback.exists_preimage_pullback u v h

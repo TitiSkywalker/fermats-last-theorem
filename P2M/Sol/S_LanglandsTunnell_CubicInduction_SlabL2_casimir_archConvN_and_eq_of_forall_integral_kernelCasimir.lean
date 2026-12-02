@@ -28,18 +28,9 @@ def realEquiv : InfiniteAdeleRing ℚ ≃+* ℝ where
   map_mul' := map_mul _
   map_add' := map_add _
 
-theorem realEquiv_apply (x : InfiniteAdeleRing ℚ) : realEquiv x = StandardKernel.realCoord x := rfl
-
-theorem realEquiv_symm_apply (r : ℝ) : realEquiv.symm r = StandardKernel.ofReal r := rfl
-
 theorem continuous_realCoord : Continuous StandardKernel.realCoord :=
   (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal Rat.isReal_infinitePlace).continuous.comp
     (continuous_apply Rat.infinitePlace)
-
-def realHomeo : InfiniteAdeleRing ℚ ≃ₜ ℝ where
-  toEquiv := realEquiv.toEquiv
-  continuous_toFun := continuous_realCoord
-  continuous_invFun := StandardKernel.continuous_ofReal
 
 def ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : E33 :=
   fun a b => StandardKernel.realCoord ((h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b)
@@ -54,10 +45,6 @@ theorem of_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
 theorem of_ent_mul (h h' : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
     Matrix.of (ent (h * h')) = Matrix.of (ent h) * Matrix.of (ent h') := by
   rw [of_ent, of_ent, of_ent, map_mul, Units.val_mul]
-
-theorem of_ent_inv (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent h⁻¹) = (Matrix.of (ent h))⁻¹ := by
-  rw [of_ent, of_ent, map_inv, Matrix.coe_units_inv]
 
 theorem det_of_ent_ne_zero (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : (Matrix.of (ent h)).det ≠ 0 := by
   rw [of_ent]
@@ -83,14 +70,6 @@ theorem ent_liftE (e : E33) (he : (Matrix.of e).det ≠ 0) : ent (liftE e he) = 
   funext a b
   rw [ent_apply, coe_liftE, realCoord_ofReal]
 
-theorem realGL_toGinf (u : GL (Fin 3) ℝ) : StandardKernel.realGL (toGinf u) = u := by
-  ext a b
-  exact realCoord_ofReal _
-
-theorem toGinf_realGL (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : toGinf (StandardKernel.realGL h) = h := by
-  ext a b
-  exact StandardKernel.ofReal_realCoord _
-
 theorem liftE_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : liftE (ent h) (det_of_ent_ne_zero h) = h := by
   refine Units.ext (Matrix.ext fun a b => ?_)
   rw [coe_liftE, ent_apply, StandardKernel.ofReal_realCoord]
@@ -104,10 +83,6 @@ theorem archRealLift3_eq (e : E33) (he : (Matrix.of e).det ≠ 0) :
   unfold WhittakerBlock.archRealLift3
   rw [dif_pos hu]
   exact Units.ext (by rw [hu.unit_spec, hval])
-
-theorem archInclN_eq_archRealLift3 (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    archInclN (Fin 3) ℚ h = WhittakerBlock.archRealLift3 (ent h) := by
-  rw [archRealLift3_eq (ent h) (det_of_ent_ne_zero h), liftE_ent]
 
 theorem continuous_archInclN : Continuous (archInclN (Fin 3) ℚ) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -169,9 +144,6 @@ theorem of_dirE (i j : Fin 3) (s : ℝ) : Matrix.of (dirE i j s) = 1 + s • Mat
   · rw [if_pos h, if_pos ⟨h.1.symm, h.2.symm⟩]
   · rw [if_neg h, if_neg fun h' => h ⟨h'.1.symm, h'.2.symm⟩]
 
-theorem dirE_zero (i j : Fin 3) : Matrix.of (dirE i j 0) = 1 := by
-  rw [of_dirE, zero_smul, add_zero]
-
 theorem of_dirE_mul_of_dirE (i j : Fin 3) (s t : ℝ) :
     Matrix.of (dirE i j s) * Matrix.of (dirE i j t) =
       1 + (s + t) • Matrix.single i j (1 : ℝ) + (s * t) • (Matrix.single i j (1 : ℝ) * Matrix.single i j 1) := by
@@ -224,14 +196,6 @@ theorem det_of_dirE_invParam_ne_zero (i j : Fin 3) {s : ℝ} (hs : 1 + s ≠ 0) 
 
 def lineElt (i j : Fin 3) (s : ℝ) (hs : 1 + s ≠ 0) : GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   liftE (dirE i j s) (det_of_dirE_ne_zero i j hs)
-
-theorem liftE_mul_liftE (e e' : E33) (he : (Matrix.of e).det ≠ 0) (he' : (Matrix.of e').det ≠ 0)
-    (hee' : (Matrix.of e * Matrix.of e').det ≠ 0) :
-    liftE e he * liftE e' he' = liftE (fun a b => (Matrix.of e * Matrix.of e') a b) hee' := by
-  unfold liftE
-  rw [← map_mul]
-  congr 1
-  exact Units.ext rfl
 
 theorem lineElt_inv (i j : Fin 3) (s : ℝ) (hs : 1 + s ≠ 0) :
     (lineElt i j s hs)⁻¹ = liftE (dirE i j (invParam i j s)) (det_of_dirE_invParam_ne_zero i j hs) := by
@@ -318,8 +282,6 @@ def rowDirL (i j : Fin 3) : E33 →L[ℝ] E33 :=
       map_smul' := fun c m => by funext a b; simp only [rowDir, Pi.smul_apply, smul_eq_mul, RingHom.id_apply];
                                  split_ifs <;> simp }
 
-theorem rowDirL_apply (i j : Fin 3) (m : E33) : rowDirL i j m = rowDir i j m := rfl
-
 theorem norm_rowDir_le (i j : Fin 3) (m : E33) : ‖rowDir i j m‖ ≤ ‖m‖ := by
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg m)).mpr fun a => ?_
   refine (pi_norm_le_iff_of_nonneg (norm_nonneg m)).mpr fun b => ?_
@@ -383,19 +345,6 @@ theorem abs_invParamDeriv_le (i j : Fin 3) {s : ℝ} (hs : |s| ≤ 1 / 2) : |inv
     nlinarith
   · simp only [hij, if_false, abs_neg, abs_one]
     norm_num
-
-theorem abs_invParam_le (i j : Fin 3) {s : ℝ} (hs : |s| ≤ 1 / 2) : |invParam i j s| ≤ 1 := by
-  unfold invParam
-  by_cases hij : i = j
-  · simp only [hij, if_true]
-    have h1 : 1 / 2 ≤ 1 + s := by
-      have := neg_abs_le s
-      linarith
-    rw [abs_div, abs_neg, abs_of_pos (by positivity : (0:ℝ) < 1 + s), div_le_iff₀ (by positivity)]
-    have := le_abs_self s
-    linarith
-  · simp only [hij, if_false, abs_neg]
-    linarith
 
 theorem one_add_ne_zero_of_abs_le {s : ℝ} (hs : |s| ≤ 1 / 2) : 1 + s ≠ 0 := by
   have := neg_abs_le s
@@ -990,15 +939,6 @@ theorem neg_omega3T_eq_of_forall_integral (f : E33 → ℂ) (hf : ContDiffOn ℝ
     · simp only [mul_assoc]; exact (integrable_ent_mul hf.continuousOn hβ).const_mul c
   intro m hm
   exact sub_eq_zero.mp (this m hm)
-
-theorem ent_eq_kernelEnt : ent = SlabL2.kernelEnt := rfl
-
-theorem leftDeriv_eq_kernelLeftDeriv : leftDeriv = SlabL2.kernelLeftDeriv := rfl
-
-theorem omega1_eq : omega1 = SlabL2.kernelCasimir1 := rfl
-theorem omega2_eq : omega2 = SlabL2.kernelCasimir2 := rfl
-theorem omega3_eq : omega3 = SlabL2.kernelCasimir3 := rfl
-theorem omega3T_eq : omega3T = SlabL2.kernelCasimir3T := rfl
 
 theorem isSmoothArchFactor_of_support_subset {β δ : E33 → ℂ} (hβ : SlabL2.IsSmoothArchFactor β)
     (hδ : ContDiff ℝ (⊤ : ℕ∞) δ) (hsupp : Function.support δ ⊆ tsupport β) : SlabL2.IsSmoothArchFactor δ :=

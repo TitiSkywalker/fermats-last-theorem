@@ -178,8 +178,6 @@ def gg : ℕ := Int.gcd (γ 0 0) m
 theorem gg_ne_zero : gg m γ ≠ 0 := by
   rw [gg, Ne, Int.gcd_eq_zero_iff]; exact fun h => mneZ m h.2
 
-theorem gg_pos : 0 < gg m γ := Nat.pos_of_ne_zero (gg_ne_zero m γ)
-
 theorem gg_dvd_m : gg m γ ∣ m := by
   have := Int.gcd_dvd_right (γ 0 0) m
   rw [gg]; exact_mod_cast this

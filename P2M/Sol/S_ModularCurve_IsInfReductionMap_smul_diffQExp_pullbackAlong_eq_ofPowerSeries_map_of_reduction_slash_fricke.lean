@@ -202,13 +202,6 @@ theorem isIntegralQExp_add (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) {a : ℤ} (f g
   unfold ModularCurve.IsIntegralQExp at *
   rw [map_add, hf, hg, ModularForm.coe_add, ModularForm.qExpansion_add one_pos hΓ f g]
 
-theorem isIntegralQExp_natCast_smul [Γ.HasDetOne] (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) {a : ℤ} (f : ModularForm Γ a)
-    {pf : PowerSeries ℤ} (hf : ModularCurve.IsIntegralQExp ⇑f pf) (c : ℤ) :
-    ModularCurve.IsIntegralQExp ⇑((c : ℂ) • f) (PowerSeries.C c * pf) := by
-  unfold ModularCurve.IsIntegralQExp at *
-  rw [map_mul, hf, PowerSeries.map_C, eq_intCast, ModularForm.IsGLPos.coe_smul,
-    ModularForm.qExpansion_smul one_pos hΓ (c : ℂ) f, PowerSeries.smul_eq_C_mul, map_intCast]
-
 theorem exists_hasseLift (p : ℕ) [Fact p.Prime] (w : ℕ) (hw0 : 0 < w) (hwp : p - 1 ∣ w) (hw4 : 4 ∣ w) :
     ∃ (s : ℕ) (x : ℤ) (Ew : ModularForm 𝒮ℒ (w : ℤ)) (pEw : PowerSeries ℤ),
       ¬ p ∣ s ∧ (p : ℤ) ∣ x ∧ ModularCurve.IsIntegralQExp ⇑Ew pEw ∧

@@ -217,9 +217,6 @@ variable {Γ : Type*} [Group Γ] {κ : Type*} [Field κ] {N : Type*} [AddCommGro
   smul_zero σ := by show ρ σ 0 = 0; exact map_zero _
   smul_add σ x y := by show ρ σ (x + y) = ρ σ x + ρ σ y; exact map_add _ _ _
 
-theorem galoisModuleOfRep_smul (ρ : Γ →* (N →ₗ[κ] N)) (σ : Γ) (x : N) :
-    (letI := galoisModuleOfRep ρ; σ • x) = ρ σ x := rfl
-
 end GaloisModule
 
 section Rank
@@ -300,12 +297,6 @@ noncomputable def galTranslate {H : Type} [CommRing H] [Algebra ℤp H]
 theorem galTranslate_apply {H : Type} [CommRing H] [Algebra ℤp H]
     (σ : Gal) (f : WithConv (H →ₐ[ℤp] ℚbar)) (h : H) :
     WithConv.ofConv (galTranslate p σ f) h = σ (WithConv.ofConv f h) := rfl
-
-theorem galTranslate_mul {H : Type} [CommRing H] [Algebra ℤp H] (σ τ : Gal) (f : WithConv (H →ₐ[ℤp] ℚbar)) :
-    galTranslate p (σ * τ) f = galTranslate p σ (galTranslate p τ f) := rfl
-
-theorem galTranslate_one {H : Type} [CommRing H] [Algebra ℤp H] (f : WithConv (H →ₐ[ℤp] ℚbar)) :
-    galTranslate p 1 f = f := rfl
 
 theorem exists_equiv_points_cartierDual
     {H : Type} [CommRing H] [HopfAlgebra ℤp H] [Module.Finite ℤp H] [Module.Free ℤp H]

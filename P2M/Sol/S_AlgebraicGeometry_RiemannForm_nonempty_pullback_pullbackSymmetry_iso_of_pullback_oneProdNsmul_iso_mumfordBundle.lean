@@ -60,9 +60,6 @@ def isoOfInv {X P Q : C} (eP : X ⊗ P ≅ 𝟙_ C) (eQ : X ⊗ Q ≅ 𝟙_ C) :
     _ ≅ 𝟙_ C ⊗ Q := whiskerRightIso eP _
     _ ≅ Q := λ_ _
 
-def tensorInvIso {Am Bm A' B' : C} (eA : Am ⊗ A' ≅ 𝟙_ C) (eB : Bm ⊗ B' ≅ 𝟙_ C) : (Am ⊗ Bm) ⊗ (A' ⊗ B') ≅ 𝟙_ C :=
-  swapMiddle Am Bm A' B' ≪≫ (eA ⊗ᵢ eB) ≪≫ λ_ _
-
 def isoOfTensorDual {X Y D : C} (e : X ⊗ D ≅ 𝟙_ C) (eY : Y ⊗ D ≅ 𝟙_ C) : X ≅ Y :=
   isoOfInv ((β_ _ _) ≪≫ e) ((β_ _ _) ≪≫ eY)
 

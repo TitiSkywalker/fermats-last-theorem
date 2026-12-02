@@ -59,20 +59,6 @@ theorem ord_nonneg_of_mem (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubri
   rw [adicValuation_eq_exp_neg_ord v hf0, ← WithZero.exp_zero, WithZero.exp_le_exp] at h
   omega
 
-theorem ord_pos_of_mem_maximalIdeal (v : Place K F) {f : F} (hf0 : f ≠ 0)
-    (hf : f ∈ v.toValuationSubring)
-    (hmax : (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal v.toValuationSubring) :
-    0 < v.ord f := by
-  have hle : v.adicValuation f ≤ 1 := adicValuation_le_one_of_mem v hf
-  have hne : v.adicValuation f ≠ 1 := by
-    intro h1
-    have hu : IsUnit (⟨f, hf⟩ : v.toValuationSubring) :=
-      (v.adicValuation_coe_eq_one_iff ⟨f, hf⟩).mp h1
-    exact (IsLocalRing.mem_maximalIdeal _ |>.mp hmax) hu
-  have hlt : v.adicValuation f < 1 := lt_of_le_of_ne hle hne
-  rw [adicValuation_eq_exp_neg_ord v hf0, ← WithZero.exp_zero, WithZero.exp_lt_exp] at hlt
-  omega
-
 theorem residue_eq_zero_of_ord_pos (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring)
     (h : 0 < v.ord f) :
     IsLocalRing.residue v.toValuationSubring ⟨f, hf⟩ = 0 := by
@@ -90,13 +76,6 @@ theorem isRational_of_isCurveOver [IsAlgClosed K] [IsCurveOver K F] (v : Place K
   haveI : Module.Finite K v.ResidueField := IsCurveOver.finiteResidue v
   haveI : Algebra.IsIntegral K v.ResidueField := Algebra.IsIntegral.of_finite K v.ResidueField
   exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := K) (K := v.ResidueField)).2
-
-theorem evalAt_algebraMap (v : Place K F) (c : K) : v.evalAt (algebraMap K F c) = c := by
-  rw [v.evalAt_of_mem (v.algebraMap_mem' c)]
-  have : (⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring)
-      = algebraMap K v.toValuationSubring c := Subtype.ext (v.coe_algebraMap c).symm
-  rw [this]
-  exact v.residueInv_algebraMap c
 
 theorem residue_algebraMap (v : Place K F) (c : K) :
     IsLocalRing.residue v.toValuationSubring ⟨algebraMap K F c, v.algebraMap_mem' c⟩
@@ -128,11 +107,6 @@ theorem evalAt_eq_zero_of_ord_pos (v : Place K F) {f : F} (hf0 : f ≠ 0) (h : 0
   have hf : f ∈ v.toValuationSubring := mem_of_ord_nonneg v hf0 h.le
   rw [v.evalAt_of_mem hf, residue_eq_zero_of_ord_pos v hf h, ← map_zero (algebraMap K _),
     v.residueInv_algebraMap]
-
-theorem ord_pos_of_evalAt_eq_zero (v : Place K F) (hv : v.IsRational) {f : F} (hf0 : f ≠ 0)
-    (hf : f ∈ v.toValuationSubring) (h0 : v.evalAt f = 0) : 0 < v.ord f := by
-  refine ord_pos_of_mem_maximalIdeal v hf0 hf ?_
-  rw [← IsLocalRing.residue_eq_zero_iff, ← v.algebraMap_evalAt hv hf, h0, map_zero]
 
 theorem evalAt_eq_of_ord_sub_algebraMap_eq_one (w : Place K F) (hw : w.IsRational) (t : F) (c : K)
     (h : w.ord (t - algebraMap K F c) = 1) : w.evalAt t = c := by
@@ -211,10 +185,6 @@ theorem t_mem (v : Place ℂ F) {z : ℂ} (hz : z ∈ ball (0 : ℂ) (P.ρ v)) :
     P.t v ∈ (P.γ v z).toValuationSubring :=
   mem_of_ord_sub_algebraMap_eq_one _ _ _ (P.ord_t v z hz)
 
-theorem γ_injOn (v : Place ℂ F) : InjOn (P.γ v) (ball (0 : ℂ) (P.ρ v)) := by
-  intro z hz z' hz' h
-  rw [← P.evalAt_γ_t v hz, ← P.evalAt_γ_t v hz', h]
-
 def chart (v : Place ℂ F) : PartialEquiv (Place ℂ F) ℂ where
   toFun w := w.evalAt (P.t v)
   invFun := P.γ v
@@ -231,7 +201,6 @@ def chart (v : Place ℂ F) : PartialEquiv (Place ℂ F) ℂ where
 
 @[scoped simp] theorem chart_apply (v w : Place ℂ F) : P.chart v w = w.evalAt (P.t v) := rfl
 @[scoped simp] theorem chart_symm_apply (v : Place ℂ F) (z : ℂ) : (P.chart v).symm z = P.γ v z := rfl
-theorem chart_source (v : Place ℂ F) : (P.chart v).source = P.γ v '' ball (0 : ℂ) (P.ρ v) := rfl
 @[scoped simp] theorem chart_target (v : Place ℂ F) : (P.chart v).target = ball (0 : ℂ) (P.ρ v) := rfl
 
 theorem mem_chart_source (v : Place ℂ F) : v ∈ (P.chart v).source :=

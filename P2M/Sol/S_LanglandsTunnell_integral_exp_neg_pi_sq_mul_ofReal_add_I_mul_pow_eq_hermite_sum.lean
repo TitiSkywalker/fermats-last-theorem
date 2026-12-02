@@ -15,19 +15,6 @@ namespace HermiteC1
 
 open Real Set MeasureTheory
 
-theorem integrableOn_Iic_of_comp_neg' {E : Type*} [NormedAddCommGroup E] (F : ℝ → E)
-    (hF : IntegrableOn (fun t => F (-t)) (Ioi 0)) : IntegrableOn F (Iic 0) := by
-  have h' : IntegrableOn F (Iio 0) := by
-    rw [← (Measure.measurePreserving_neg (volume : Measure ℝ)).integrableOn_comp_preimage
-      (Homeomorph.neg ℝ).measurableEmbedding]
-    simpa only [Function.comp_def, neg_preimage, neg_Iio, neg_zero] using hF
-  exact h'.congr_set_ae Iio_ae_eq_Iic.symm
-
-theorem integrable_of_Ioi_of_comp_neg {E : Type*} [NormedAddCommGroup E] (F : ℝ → E)
-    (h1 : IntegrableOn F (Ioi 0)) (h2 : IntegrableOn (fun t => F (-t)) (Ioi 0)) : Integrable F := by
-  have h := (integrableOn_Iic_of_comp_neg' F h2).union h1
-  rwa [Iic_union_Ioi, integrableOn_univ] at h
-
 def J (k : ℕ) : ℝ := ∫ u : ℝ, u ^ k * rexp (-(Real.pi * u ^ 2))
 
 theorem integrable_pow_gauss (k : ℕ) : Integrable (fun u : ℝ => u ^ k * rexp (-(Real.pi * u ^ 2))) := by

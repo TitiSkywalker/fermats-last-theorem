@@ -33,8 +33,6 @@ p2m_export "DedekindEtaLog" "exp_logEta"
 private theorem _root_.DedekindEtaLog.continuous_logEta : Continuous fun τ : ℍ => logEta τ := ModularForm.continuous_logEta
 
 p2m_export "DedekindEtaLog" "continuous_logEta"
-lemma neg_I_mul_re (ζ : ℂ) : (-I * ζ).re = ζ.im := by simp
-
 def phi (γ : SL(2, ℤ)) : ℚ :=
   ((γ 0 0 + γ 1 1 : ℤ) : ℚ) / (((γ 1 0 : ℤ).toNat : ℕ) : ℚ) - 12 * dedekindSum (γ 1 1) (γ 1 0 : ℤ).toNat
 

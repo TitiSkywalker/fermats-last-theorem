@@ -141,14 +141,6 @@ theorem map_curveFam (f : R →+* S) (n : ℕ) :
   | zero => exact map_X f ()
   | succ n => exact map_zero _
 
-omit hp in
-
-theorem map_blkX (f : R →+* S) (i : Fin 2) :
-    (fun m => MvPowerSeries.map f ((fun m => (X (i, m) : MvPowerSeries (Fin 2 × ℕ) R)) m)) =
-      fun m => (X (i, m) : MvPowerSeries (Fin 2 × ℕ) S) := by
-  funext m
-  exact map_X f (i, m)
-
 def baseChangeEqFun (f : R →+* S) (h : Φ.map f = Ψ) (m : CartierModule p Φ) : CartierModule p Ψ where
   toPowerSeries := fun j => MvPowerSeries.map f (m.toPowerSeries j)
   constantCoeff_eq_zero := fun j => constantCoeff_map_family m.constantCoeff_eq_zero f j
@@ -218,9 +210,6 @@ def baseChangeEq [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.map f = Ψ) :
     (baseChangeEq f h m).toPowerSeries j = MvPowerSeries.map f (m.toPowerSeries j) :=
   rfl
 
-theorem baseChangeEq_apply [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.map f = Ψ)
-    (m : CartierModule p Φ) : baseChangeEq f h m = baseChangeEqFun f h m := rfl
-
 abbrev baseChange [Φ.IsComm] (f : R →+* S) : CartierModule p Φ →+ CartierModule p (Φ.map f) :=
   baseChangeEq f rfl
 
@@ -240,10 +229,6 @@ theorem baseChangeEq_baseChangeEq [Φ.IsComm] [Ψ.IsComm] {Χ : MvFormalGroup d 
       MvPowerSeries.map (g.comp f) (m.toPowerSeries j)
     rw [MvPowerSeries.map_comp]
     rfl)
-
-theorem toPowerSeries_baseChangeEq_eq [Φ.IsComm] [Ψ.IsComm] {Ψ₁ : MvFormalGroup d S} [Ψ₁.IsComm]
-    (f : R →+* S) (h : Φ.map f = Ψ) (h₁ : Φ.map f = Ψ₁) (m : CartierModule p Φ) :
-    (baseChangeEq f h m).toPowerSeries = (baseChangeEq f h₁ m).toPowerSeries := rfl
 
 theorem baseChangeEq_injective [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.map f = Ψ)
     (hf : Function.Injective f) : Function.Injective (baseChangeEq (p := p) f h) := by
@@ -285,15 +270,6 @@ theorem baseChangeEq_verschiebung_iterate [Φ.IsComm] [Ψ.IsComm] [CharP R p] [C
   | succ n ih =>
     rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ← baseChangeEq_verschiebung, ih]
 
-theorem baseChangeEq_frobenius_iterate [Φ.IsComm] [Ψ.IsComm]
-    (f : R →+* S) (h : Φ.map f = Ψ) (n : ℕ) (m : CartierModule p Φ) :
-    baseChangeEq f h ((⇑(frobenius (p := p) (Φ := Φ)))^[n] m) =
-      (⇑(frobenius (p := p) (Φ := Ψ)))^[n] (baseChangeEq f h m) := by
-  induction n generalizing m with
-  | zero => rfl
-  | succ n ih =>
-    rw [Function.iterate_succ_apply, Function.iterate_succ_apply, ← baseChangeEq_frobenius, ih]
-
 theorem baseChangeEq_homothety [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.map f = Ψ) (a : R)
     (m : CartierModule p Φ) :
     baseChangeEq f h (homothety a m) = homothety (f a) (baseChangeEq f h m) :=
@@ -304,10 +280,6 @@ theorem baseChangeEq_smul_witt [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.m
     baseChangeEq f h (w • m) = (WittVector.map f w) • (baseChangeEq f h m) := by
   rw [smul_eq_precomp, smul_eq_precomp]
   exact baseChangeEq_precomp f h (isEndo_mulFam w) (isEndo_mulFam _) (map_mulFam f w) m
-
-theorem baseChangeEq_nsmul [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.map f = Ψ) (n : ℕ)
-    (m : CartierModule p Φ) : baseChangeEq f h (n • m) = n • baseChangeEq f h m :=
-  map_nsmul _ _ _
 
 theorem baseChangeEq_map [Φ.IsComm] [Ψ.IsComm] [Φ'.IsComm] [Ψ'.IsComm] (f : R →+* S)
     (h : Φ.map f = Ψ) (h' : Φ'.map f = Ψ') {φ : Φ.Hom Φ'} {ψ : Ψ.Hom Ψ'}
@@ -343,13 +315,6 @@ theorem curve_baseChangeEq [Φ.IsComm] [Ψ.IsComm] (f : R →+* S) (h : Φ.map f
   exact (map_curveFam f n).symm
 
 namespace Examples
-
-theorem baseChange_addLinear (f : R →+* S) (v : Fin d → R)
-    (h : (addMv d R).map f = addMv d S) :
-    baseChangeEq f h (addLinear p v) = addLinear p (fun j => f (v j)) := by
-  refine CartierModule.ext (funext fun j => ?_)
-  show MvPowerSeries.map f (v j • (X 0 : MvPowerSeries ℕ R)) = f (v j) • (X 0 : MvPowerSeries ℕ S)
-  rw [smul_eq_C_mul, smul_eq_C_mul, map_mul, map_C, map_X]
 
 end Examples
 

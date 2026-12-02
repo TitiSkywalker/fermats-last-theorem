@@ -149,10 +149,6 @@ theorem semiLocalComponent_glFin_baseChangeGL (v : HeightOneSpectrum (𝓞 K))
   exact semiLocalEval_snd_baseChangeEquiv K L v _
 
 omit [NumberField L] in
-theorem tensorArchHom_includeRight (a : AdeleRing (𝓞 K) K) :
-    tensorArchHom K L ((1 : L) ⊗ₜ a) = (1 : L) ⊗ₜ a.1 := rfl
-
-omit [NumberField L] in
 theorem tensorArch_toTensorGL (g : GL (Fin 2) (AdeleRing (𝓞 K) K)) :
     tensorArch K L (toTensorGL K L (AdeleRing (𝓞 K) K) g) =
       toTensorGL K L (InfiniteAdeleRing K) (AdelicLevel.glArch (𝓞 K) K g) :=
@@ -251,9 +247,6 @@ def baseChangeHomeomorph : (L ⊗[K] AdeleRing (𝓞 K) K) ≃ₜ AdeleRing (�
     continuous_toFun := IsModuleTopology.continuous_of_linearMap (baseChangeLinear K L)
     continuous_invFun := IsModuleTopology.continuous_of_linearMap (baseChangeLinearSymm K L) }
 
-theorem baseChangeHomeomorph_apply (z : L ⊗[K] AdeleRing (𝓞 K) K) :
-    baseChangeHomeomorph K L z = baseChangeEquiv K L z := rfl
-
 theorem continuous_baseChangeEquiv : Continuous (baseChangeEquiv K L) :=
   (baseChangeHomeomorph K L).continuous
 
@@ -331,11 +324,6 @@ def glCongr {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A]
   { Units.mapEquiv (e.mapMatrix (m := Fin 2)).toMulEquiv with
     continuous_toFun := continuous_glMap e.toRingHom he
     continuous_invFun := continuous_glMap e.symm.toRingHom he' }
-
-theorem glCongr_apply {A B : Type*} [CommRing A] [CommRing B] [TopologicalSpace A]
-    [TopologicalSpace B] [IsTopologicalRing A] [IsTopologicalRing B] (e : A ≃+* B) (he : Continuous e)
-    (he' : Continuous e.symm) (g : GL (Fin 2) A) :
-    glCongr e he he' g = Matrix.GeneralLinearGroup.map e.toRingHom g := rfl
 
 def baseChangeGLEquiv : GL (Fin 2) (L ⊗[K] AdeleRing (𝓞 K) K) ≃ₜ* GL (Fin 2) (AdeleRing (𝓞 L) L) :=
   haveI := isTopologicalRing_tensor K L (AdeleRing (𝓞 K) K)

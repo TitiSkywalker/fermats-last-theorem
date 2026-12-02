@@ -25,22 +25,12 @@ variable {A C : X.Opens} (h : C ≤ A) (φ : (↑A : Scheme.{0}) ⟶ ↑A) (hφ 
 theorem restr_fac : restr h φ hφ ≫ X.homOfLE h = X.homOfLE h ≫ φ :=
   IsOpenImmersion.lift_fac _ _ _
 
-theorem restr_apply (x : ↑C) : (restr h φ hφ).base x = x := by
-  apply (X.homOfLE h).isOpenEmbedding.injective
-  rw [← Scheme.Hom.comp_apply, restr_fac, Scheme.Hom.comp_apply, hφ]
-
 theorem restr_unique {ψ : (↑C : Scheme.{0}) ⟶ ↑C} (hψ : ψ ≫ X.homOfLE h = X.homOfLE h ≫ φ) :
     ψ = restr h φ hφ := by
   rw [← cancel_mono (X.homOfLE h), hψ, restr_fac]
 
 theorem restr_eq_id (h1 : φ = 𝟙 _) : restr h φ hφ = 𝟙 _ := by
   rw [← cancel_mono (X.homOfLE h), restr_fac, h1]; simp
-
-theorem restr_comp (ψ : (↑A : Scheme.{0}) ⟶ ↑A) (hψ : ∀ x : ↑A, ψ.base x = x) :
-    restr h φ hφ ≫ restr h ψ hψ =
-      restr h (φ ≫ ψ) (fun x => by rw [Scheme.Hom.comp_apply, hφ, hψ]) := by
-  rw [← cancel_mono (X.homOfLE h)]
-  simp only [Category.assoc, restr_fac, restr_fac_assoc]
 
 theorem homOfLE_restr {C' : X.Opens} (h' : C' ≤ C) :
     X.homOfLE h' ≫ restr h φ hφ = restr (h'.trans h) φ hφ ≫ X.homOfLE h' := by
@@ -59,8 +49,6 @@ theorem smono {i j : 𝒰.ι} (h : i < j) : StrictMono ![i, j] := by simp [h]
 
 def pr {i j : 𝒰.ι} (h : i < j) : 𝒰.Idx 1 := ⟨![i, j], smono 𝒰 h⟩
 
-theorem inter_pr {i j : 𝒰.ι} (h : i < j) : 𝒰.inter (pr 𝒰 h) = O 𝒰 i j := rfl
-
 theorem O_le_left (i j : 𝒰.ι) : O 𝒰 i j ≤ 𝒰.U i := iInf_le _ 0
 theorem O_le_right (i j : 𝒰.ι) : O 𝒰 i j ≤ 𝒰.U j := iInf_le _ 1
 theorem le_O {W : X₀.Opens} {i j : 𝒰.ι} (hi : W ≤ 𝒰.U i) (hj : W ≤ 𝒰.U j) : W ≤ O 𝒰 i j :=
@@ -71,13 +59,9 @@ noncomputable def κ (i j : 𝒰.ι) : (↑(O 𝒰 i j) : Scheme.{0}) ≅ ↑(O 
   ⟨X₀.homOfLE (O_comm_le 𝒰 i j), X₀.homOfLE (O_comm_le 𝒰 j i), by simp, by simp⟩
 
 theorem κ_hom (i j : 𝒰.ι) : (κ 𝒰 i j).hom = X₀.homOfLE (O_comm_le 𝒰 i j) := rfl
-theorem κ_inv (i j : 𝒰.ι) : (κ 𝒰 i j).inv = X₀.homOfLE (O_comm_le 𝒰 j i) := rfl
-
 variable (τ : ∀ s : 𝒰.Idx 1, ((↑(𝒰.inter s) : Scheme.{0}) ≅ ↑(𝒰.inter s)))
 
 noncomputable def τO {i j : 𝒰.ι} (h : i < j) : (↑(O 𝒰 i j) : Scheme.{0}) ≅ ↑(O 𝒰 i j) := τ (pr 𝒰 h)
-
-theorem τO_def {i j : 𝒰.ι} (h : i < j) : τO 𝒰 τ h = τ (pr 𝒰 h) := rfl
 
 noncomputable def T (i j : 𝒰.ι) : (↑(O 𝒰 i j) : Scheme.{0}) ≅ ↑(O 𝒰 i j) :=
   if h : i < j then τO 𝒰 τ h
@@ -127,12 +111,6 @@ theorem T_apply (i j : 𝒰.ι) (x : ↑(O 𝒰 i j)) : (T 𝒰 τ i j).hom.base
     apply Subtype.ext
     rw [κ_hom, Scheme.homOfLE_apply, τOinv_apply 𝒰 τ hτpt, κ_hom, Scheme.homOfLE_apply]
 
-include hτpt in
-theorem Tinv_apply (i j : 𝒰.ι) (x : ↑(O 𝒰 i j)) : (T 𝒰 τ i j).inv.base x = x := by
-  have h := T_apply 𝒰 τ hτpt i j ((T 𝒰 τ i j).inv.base x)
-  rw [← Scheme.Hom.comp_apply, Iso.inv_hom_id] at h
-  simpa using h.symm
-
 end T
 
 section R
@@ -153,9 +131,6 @@ theorem R_fac {C : X₀.Opens} {i j : 𝒰.ι} (h : C ≤ O 𝒰 i j) :
 theorem R_ι {C : X₀.Opens} {i j : 𝒰.ι} (h : C ≤ O 𝒰 i j) :
     R 𝒰 τ hτpt h ≫ C.ι = X₀.homOfLE h ≫ (T 𝒰 τ i j).hom ≫ (O 𝒰 i j).ι := by
   rw [← Scheme.homOfLE_ι X₀ h, R_fac_assoc]
-
-theorem R_apply {C : X₀.Opens} {i j : 𝒰.ι} (h : C ≤ O 𝒰 i j) (x : ↑C) : (R 𝒰 τ hτpt h).base x = x :=
-  restr_apply _ _ _ x
 
 @[reassoc]
 theorem homOfLE_R {C C' : X₀.Opens} {i j : 𝒰.ι} (h : C ≤ O 𝒰 i j) (h' : C' ≤ C) :
@@ -188,12 +163,8 @@ variable (hcoc : ∀ r : 𝒰.Idx 2, ∃ ρ : Fin 3 → ((↑(𝒰.inter r) : Sc
         ρ 1 = ρ 2 ≫ ρ 0)
 
 theorem sa00 : Fin.succAbove (0 : Fin 3) 0 = 1 := by decide
-theorem sa01 : Fin.succAbove (0 : Fin 3) 1 = 2 := by decide
 theorem sa10 : Fin.succAbove (1 : Fin 3) 0 = 0 := by decide
-theorem sa11 : Fin.succAbove (1 : Fin 3) 1 = 2 := by decide
 theorem sa20 : Fin.succAbove (2 : Fin 3) 0 = 0 := by decide
-theorem sa21 : Fin.succAbove (2 : Fin 3) 1 = 1 := by decide
-
 theorem smono3 {a b c : 𝒰.ι} (hab : a < b) (hbc : b < c) : StrictMono ![a, b, c] := by simp [hab, hbc]
 
 def tr {a b c : 𝒰.ι} (hab : a < b) (hbc : b < c) : 𝒰.Idx 2 := ⟨![a, b, c], smono3 𝒰 hab hbc⟩
@@ -334,10 +305,6 @@ def C3 (i j k : 𝒰.ι) : X₀.Opens := 𝒰.U i ⊓ 𝒰.U j ⊓ 𝒰.U k
 
 theorem C3_le_ij (i j k : 𝒰.ι) : C3 𝒰 i j k ≤ O 𝒰 i j :=
   le_O 𝒰 (inf_le_left.trans inf_le_left) (inf_le_left.trans inf_le_right)
-theorem C3_le_jk (i j k : 𝒰.ι) : C3 𝒰 i j k ≤ O 𝒰 j k :=
-  le_O 𝒰 (inf_le_left.trans inf_le_right) inf_le_right
-theorem C3_le_ki (i j k : 𝒰.ι) : C3 𝒰 i j k ≤ O 𝒰 k i :=
-  le_O 𝒰 inf_le_right (inf_le_left.trans inf_le_left)
 theorem C3_rot (i j k : 𝒰.ι) : C3 𝒰 i j k ≤ C3 𝒰 j k i :=
   le_inf (le_inf (inf_le_left.trans inf_le_right) inf_le_right) (inf_le_left.trans inf_le_left)
 

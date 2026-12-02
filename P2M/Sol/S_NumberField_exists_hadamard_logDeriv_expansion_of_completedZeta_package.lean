@@ -283,15 +283,9 @@ theorem gapsw80_t9_FE_halfplane {s : ℂ} (hs : 1 < s.re) :
     gapsw80_t9_completedDedekindZeta K (1 - s) = gapsw80_t9_completedDedekindZeta K s :=
   S18.HADPkg.FE s (fun h => by rw [h, Complex.zero_re] at hs; exact absurd hs (by norm_num))
     (fun h => by rw [h, Complex.one_re] at hs; exact absurd hs (lt_irrefl 1))
-theorem gapsw80_t9_isClosed_pair : IsClosed ({(0:ℂ), 1} : Set ℂ) :=
-  (Set.toFinite _).isClosed
 theorem gapsw80_t9_differentiableOn_completedDedekindZeta :
     DifferentiableOn ℂ (gapsw80_t9_completedDedekindZeta K) {(0:ℂ), 1}ᶜ :=
   S18.HADPkg.diff
-theorem gapsw80_t9_analyticOnNhd_completedDedekindZeta :
-    AnalyticOnNhd ℂ (gapsw80_t9_completedDedekindZeta K) {(0:ℂ), 1}ᶜ :=
-  (gapsw80_t9_differentiableOn_completedDedekindZeta K).analyticOnNhd
-    (gapsw80_t9_isClosed_pair).isOpen_compl
 end FLT.Gapsw80T9ClassSumA1Closure
 end
 
@@ -432,10 +426,6 @@ theorem gapsw80_t10_summable_idealNorm {s : ℂ} (hs : 1 < s.re) :
               = fun _ => ‖(n : ℂ) ^ (-s)‖ from funext fun c => by
             simp only [Function.comp_apply, Equiv.sigmaFiberEquiv_apply, c.2]]
           rw [Finset.sum_const, Finset.card_univ, ← Nat.card_eq_fintype_card, nsmul_eq_mul]
-
-theorem gapsw80_t10_discrCoercion :
-    (((|discr K| : ℤ) : ℂ)) = (((|(discr K : ℝ)| : ℝ) : ℂ)) := by
-  rw [← Complex.ofReal_intCast, Int.cast_abs]
 
 theorem gapsw80_t10_completedDedekindZeta_eq_T1 {s : ℂ} (hs : 1 < s.re) :
     gapsw80_t9_completedDedekindZeta K s

@@ -35,11 +35,6 @@ def emb : ↥(modularFunctionFieldFull N) →+* modularFunctionFieldBar N :=
     (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
     fun x => coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) x.2
 
-omit [NeZero N] in
-theorem emb_apply (x : ↥(modularFunctionFieldFull N)) :
-    emb N x = ⟨coeffEmb (AlgebraicClosure ℚ) (x : LaurentSeries ℚ),
-      coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) x.2⟩ := rfl
-
 theorem emb_jFull : emb N (jFull N) = (jBar N : modularFunctionFieldBar N) := Subtype.ext rfl
 
 theorem emb_jFull_inv : emb N (jFull N)⁻¹ = (jBar N : modularFunctionFieldBar N)⁻¹ := by
@@ -785,14 +780,6 @@ namespace S7c
 
 variable {L : Type u} [Field L] [Algebra ℚ L] (F₀ : IntermediateField ℚ (LaurentSeries ℚ))
 variable (g : L ≃ₐ[ℚ] L)
-
-theorem arithmeticRingAut_symm_apply (x : ↥(laurentBaseChange L F₀)) :
-    (arithmeticRingAut F₀ g).symm x = arithmeticRingAut F₀ g.symm x :=
-  rfl
-
-theorem galois_smul_eq (x : ↥(laurentBaseChange L F₀)) :
-    arithmeticGalois F₀ g • x = arithmeticRingAut F₀ g x :=
-  rfl
 
 theorem galois_inv_smul_eq (x : ↥(laurentBaseChange L F₀)) :
     (arithmeticGalois F₀ g)⁻¹ • x = (arithmeticRingAut F₀ g).symm x :=

@@ -211,10 +211,6 @@ theorem meromorphicOrderAt_merRealize_eq_top_iff (x : (FractionRing ↥holRing))
     rw [ha]
     simp
 
-theorem meromorphicOrderAt_merRealize_ne_top (x : (FractionRing ↥holRing)) (hx : x ≠ 0) (τ : ℍ) :
-    meromorphicOrderAt (fun z : ℂ => merRealize x (ofComplex z)) (τ : ℂ) ≠ ⊤ :=
-  fun h => hx ((meromorphicOrderAt_merRealize_eq_top_iff x τ).mp h)
-
 end HolOrder
 
 namespace automorphicField

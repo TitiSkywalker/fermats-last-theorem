@@ -54,24 +54,10 @@ universe u
 section Omega
 variable {𝒪 : Type} [CommRing 𝒪] {K : Type} [Field K] [Algebra 𝒪 K] (π : 𝒪)
 
-theorem pullback_injective (B : Type) [CommRing B] [Algebra 𝒪 B] (g : Matrix.GeneralLinearGroup (Fin 2) K)
-    {d d' : (Omega K π).obj B} (h : DeligneDatum.pullback π B g d = DeligneDatum.pullback π B g d') : d = d' := by
-  have key : ∀ d : (Omega K π).obj B, (Omega.action K π).act B g ((Omega.action K π).act B g⁻¹ d) = d := fun d => by
-    rw [← (Omega.action K π).act_mul, mul_inv_cancel, (Omega.action K π).act_one]
-  have e : ∀ d : (Omega K π).obj B, (Omega.action K π).act B g⁻¹ d = DeligneDatum.pullback π B g d := fun d => by
-    show DeligneDatum.pullback π B (g⁻¹)⁻¹ d = _
-    rw [inv_inv]
-  rw [← key d, ← key d', e, e, h]
-
 theorem pullback_inv_inv_pullback_inv (B : Type) [CommRing B] [Algebra 𝒪 B] (g : Matrix.GeneralLinearGroup (Fin 2) K)
     (d : (Omega K π).obj B) : DeligneDatum.pullback π B (g⁻¹)⁻¹ (DeligneDatum.pullback π B g⁻¹ d) = d := by
   show (Omega.action K π).act B g⁻¹ ((Omega.action K π).act B g d) = d
   rw [← (Omega.action K π).act_mul, inv_mul_cancel, (Omega.action K π).act_one]
-
-theorem map_pullback' (B : Type) [CommRing B] [Algebra 𝒪 B] {B' : Type} [CommRing B'] [Algebra 𝒪 B'] (f : B →ₐ[𝒪] B')
-    (g : Matrix.GeneralLinearGroup (Fin 2) K) (d : (Omega K π).obj B) :
-    (Omega K π).map f (DeligneDatum.pullback π B g d) = DeligneDatum.pullback π B' g ((Omega K π).map f d) :=
-  DeligneDatum.map_pullback π f g d
 
 end Omega
 
@@ -84,9 +70,6 @@ theorem frobTwist_neg_frobTwist (n : ℤ) {B : Type} [CommRing B] [Algebra 𝒪 
   show ψ ((Fr ^ n) ((Fr ^ (-n)) x)) = ψ x
   congr 1
   rw [← AlgEquiv.mul_apply, ← zpow_add, add_neg_cancel, zpow_zero, AlgEquiv.one_apply]
-
-theorem comp_frobTwist (n : ℤ) {B B' : Type} [CommRing B] [Algebra 𝒪 B] [CommRing B'] [Algebra 𝒪 B']
-    (f : B →ₐ[𝒪] B') (ψ : Onr →ₐ[𝒪] B) : f.comp (frobTwist Onr Fr n ψ) = frobTwist Onr Fr n (f.comp ψ) := rfl
 
 end Frob
 
@@ -107,10 +90,6 @@ end Local
 
 section Points
 variable {R : Type u} [CommRing R]
-
-theorem mapPt_id' {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (h : 𝟙 A ≫ f = f)
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) : mapPt (𝟙 A) h P = P :=
-  Subtype.ext (Category.comp_id _)
 
 end Points
 

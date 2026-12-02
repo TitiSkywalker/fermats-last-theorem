@@ -54,10 +54,6 @@ theorem coe_laurentDescent_apply (x : laurentBaseChange E F₀) :
     (laurentDescent ι F₀ x : LaurentSeries L) = coeffMap ι x :=
   rfl
 
-theorem coeff_laurentDescent_apply (x : laurentBaseChange E F₀) (k : ℤ) :
-    (laurentDescent ι F₀ x : LaurentSeries L).coeff k = ι ((x : LaurentSeries E).coeff k) :=
-  rfl
-
 theorem laurentDescent_injective : Function.Injective (laurentDescent ι F₀) :=
   (laurentDescent ι F₀).injective
 
@@ -69,11 +65,6 @@ theorem laurentDescent_coeffEmb {f : LaurentSeries ℚ} (hf : f ∈ F₀) :
     laurentDescent ι F₀ ⟨coeffEmb E f, coeffEmb_mem_laurentBaseChange E hf⟩ =
       ⟨coeffEmb L f, coeffEmb_mem_laurentBaseChange L hf⟩ :=
   Subtype.ext (coeffMap_coeffEmb_apply ι f)
-
-theorem laurentDescent_laurentDescent {L' : Type*} [Field L'] [Algebra ℚ L'] (κ : L →+* L')
-    (x : laurentBaseChange E F₀) :
-    laurentDescent κ F₀ (laurentDescent ι F₀ x) = laurentDescent (κ.comp ι) F₀ x :=
-  Subtype.ext (coeffMap_coeffMap κ ι x)
 
 theorem laurentDescent_geomAut [Algebra.IsAlgebraic ℚ E] [Algebra.IsAlgebraic ℚ L] (σ : F₀ ≃ₐ[ℚ] F₀)
     (x : laurentBaseChange E F₀) :

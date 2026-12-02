@@ -67,16 +67,6 @@ instance instEssFiniteTypeObj [Algebra.EssFiniteType (AlgebraicClosure ℚ) Fbas
 @[reducible] noncomputable def algF (α : Arr q q') : Algebra (T.objField (cod α)) (T.objField (dom α)) :=
   algebraAlong (T.φ α)
 
-theorem isScalarTower_algF (α : Arr q q') :
-    letI := T.algF α
-    IsScalarTower (AlgebraicClosure ℚ) (T.objField (cod α)) (T.objField (dom α)) :=
-  isScalarTower_along (T.φ α)
-
-theorem finiteDimensional_algF (α : Arr q q') :
-    letI := T.algF α
-    FiniteDimensional (T.objField (cod α)) (T.objField (dom α)) :=
-  T.finite α
-
 end TowerData
 
 end HeckeTower

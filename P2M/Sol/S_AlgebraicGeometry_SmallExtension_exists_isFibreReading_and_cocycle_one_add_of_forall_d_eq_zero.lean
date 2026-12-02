@@ -21,11 +21,6 @@ universe u
 namespace PV1EPS
 open Opposite TopologicalSpace
 
-lemma presheaf_map_map {Y : Scheme.{u}} {U U' U'' : Y.Opens} (h₁ : U'' ≤ U') (h₂ : U' ≤ U) (x : Y.presheaf.obj (op U)) :
-    (Y.presheaf.map (homOfLE h₁).op).hom ((Y.presheaf.map (homOfLE h₂).op).hom x) =
-      (Y.presheaf.map (homOfLE (h₁.trans h₂)).op).hom x := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp, ← op_comp, Subsingleton.elim (homOfLE h₁ ≫ homOfLE h₂) _]
-
 lemma res_algebraMap {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
     {U U' : X.Opens} (h : U' ≤ U) (b : R) :
     letI := algebraOfHom f U

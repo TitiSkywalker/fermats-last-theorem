@@ -56,9 +56,6 @@ theorem neg_one_smul (q : Q) : (-1 : SL(2, ℤ)) • q = q := by
     rw [MulAction.Quotient.smul_mk, QuotientGroup.eq, smul_eq_mul]
     simpa using neg_one_mem (Γ := Γ)
 
-theorem neg_smul (M : SL(2, ℤ)) (q : Q) : (-M) • q = M • q := by
-  rw [← neg_one_mul, mul_smul, neg_one_smul]
-
 theorem S_smul_S_smul (q : Q) : ModularGroup.S • ModularGroup.S • q = q := by
   rw [← mul_smul, ← pow_two, S_pow_two, neg_one_smul]
 

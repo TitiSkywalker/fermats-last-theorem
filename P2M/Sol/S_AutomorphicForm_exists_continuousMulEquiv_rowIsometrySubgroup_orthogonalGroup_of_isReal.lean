@@ -25,11 +25,6 @@ theorem norm_add_sq_rclike (u v : 𝕜) :
   have h := @norm_add_sq 𝕜 𝕜 _ _ _ u v
   rwa [RCLike.inner_apply'] at h
 
-theorem im_eq_zero_of_I_eq_zero (hI : (RCLike.I : 𝕜) = 0) (z : 𝕜) : RCLike.im z = 0 := by
-  have h := RCLike.mul_im_I_ax z
-  rw [hI, map_zero, mul_zero] at h
-  exact h.symm
-
 theorem rows_orthonormal_of_isRowIsometry {k : GL (Fin 2) 𝕜} (hk : IsRowIsometry k) :
     ‖(k : Matrix (Fin 2) (Fin 2) 𝕜) 0 0‖ ^ 2 + ‖(k : Matrix (Fin 2) (Fin 2) 𝕜) 0 1‖ ^ 2 = 1 ∧
     ‖(k : Matrix (Fin 2) (Fin 2) 𝕜) 1 0‖ ^ 2 + ‖(k : Matrix (Fin 2) (Fin 2) 𝕜) 1 1‖ ^ 2 = 1 ∧
@@ -142,10 +137,6 @@ theorem isRowIsometry_of_mem_unitaryGroup {k : GL (Fin 2) 𝕜}
     simp only [norm_mul, mul_pow]
     nlinarith [hcross, E1, E2, sq_nonneg ‖x‖, sq_nonneg ‖y‖]
 
-theorem isRowIsometry_iff_mem_unitaryGroup (k : GL (Fin 2) 𝕜) :
-    IsRowIsometry k ↔ (k : Matrix (Fin 2) (Fin 2) 𝕜) ∈ Matrix.unitaryGroup (Fin 2) 𝕜 :=
-  ⟨mem_unitaryGroup_of_isRowIsometry, isRowIsometry_of_mem_unitaryGroup⟩
-
 theorem isRowIsometry_toUnits (A : ↥(Matrix.unitaryGroup (Fin 2) 𝕜)) :
     IsRowIsometry (Unitary.toUnits A : GL (Fin 2) 𝕜) :=
   isRowIsometry_of_mem_unitaryGroup (k := (Unitary.toUnits A : GL (Fin 2) 𝕜)) A.2
@@ -164,10 +155,6 @@ def unitaryMulEquiv : ↥(rowIsometrySubgroup 𝕜) ≃* ↥(Matrix.unitaryGroup
     apply Subtype.ext
     rfl
 
-theorem unitaryMulEquiv_apply_coe (k : ↥(rowIsometrySubgroup 𝕜)) :
-    ((unitaryMulEquiv k : ↥(Matrix.unitaryGroup (Fin 2) 𝕜)) : Matrix (Fin 2) (Fin 2) 𝕜)
-      = ((k : GL (Fin 2) 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜) := rfl
-
 theorem continuous_unitaryMulEquiv : Continuous (unitaryMulEquiv (𝕜 := 𝕜)) := by
   apply Continuous.subtype_mk
   exact Units.continuous_val.comp continuous_subtype_val
@@ -184,10 +171,6 @@ def unitaryEquiv : ↥(rowIsometrySubgroup 𝕜) ≃ₜ* ↥(Matrix.unitaryGroup
   { unitaryMulEquiv with
     continuous_toFun := continuous_unitaryMulEquiv
     continuous_invFun := continuous_unitaryMulEquiv_symm }
-
-theorem unitaryEquiv_apply_coe (k : ↥(rowIsometrySubgroup 𝕜)) :
-    ((unitaryEquiv k : ↥(Matrix.unitaryGroup (Fin 2) 𝕜)) : Matrix (Fin 2) (Fin 2) 𝕜)
-      = ((k : GL (Fin 2) 𝕜) : Matrix (Fin 2) (Fin 2) 𝕜) := rfl
 
 end RCLikeCore
 
@@ -255,11 +238,6 @@ def rowIsoEquiv (e : K ≃+* L) (he : ∀ x : K, ‖e x‖ = ‖x‖) (hc : Cont
     continuous_invFun := by
       apply Continuous.subtype_mk
       exact (continuous_glEquivOfRingEquiv e.symm hcs).comp continuous_subtype_val }
-
-theorem rowIsoEquiv_apply_entry (e : K ≃+* L) (he : ∀ x : K, ‖e x‖ = ‖x‖) (hc : Continuous e)
-    (hcs : Continuous e.symm) (k : ↥(rowIsometrySubgroup K)) (i j : Fin 2) :
-    (((rowIsoEquiv e he hc hcs k : ↥(rowIsometrySubgroup L)) : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) i j
-      = e (((k : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j) := rfl
 
 end Transport
 

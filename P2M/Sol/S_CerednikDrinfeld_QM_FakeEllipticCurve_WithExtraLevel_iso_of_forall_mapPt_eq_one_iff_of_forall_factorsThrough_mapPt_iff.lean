@@ -56,16 +56,6 @@ theorem map_one_of_hom {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {
   apply eq_one_of_mul_self
   rw [← hhom, L.one_mul]
 
-theorem map_nsmulPt_of_hom {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R f') (φ : A ⟶ A') (hφ : φ ≫ f' = f)
-    (hhom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (P Q : SchemeHomOver t f),
-      mapPt φ hφ (L.mul t P Q) = L'.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (n : ℕ) (P : SchemeHomOver t f) :
-    mapPt φ hφ (nsmulPt L t n P) = nsmulPt L' t n (mapPt φ hφ P) := by
-  induction n with
-  | zero => exact map_one_of_hom L L' φ hφ hhom t
-  | succ n ih => simp only [nsmulPt]; rw [hhom, ih]
-
 theorem mapPt_mapPt {A A' A'' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
     {f'' : A'' ⟶ Spec (CommRingCat.of R)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
     {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} (P : SchemeHomOver t f) :
@@ -78,59 +68,11 @@ theorem mapPt_congr {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' 
     mapPt φ hφ P = mapPt φ' hφ' P := by
   subst h; rfl
 
-theorem mapPt_injective_of_isIso {A A' : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} {f' : A' ⟶ Spec (CommRingCat.of R)}
-    (φ : A ⟶ A') (hφ : φ ≫ f' = f) [IsIso φ]
-    {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)} {P Q : SchemeHomOver t f} (h : mapPt φ hφ P = mapPt φ hφ Q) :
-    P = Q := by
-  apply Subtype.ext
-  have := congrArg Subtype.val h
-  simp only [mapPt] at this
-  exact (cancel_mono φ).1 this
-
 end GLUEaux
 
 namespace GLUEact
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ} {S : Type u} [CommRing S]
-
-theorem natCast_mem (hΛ : IsOrder Λ) (n : ℕ) : ((n : ℚ) : ℍ[ℚ, a, b]) ∈ Λ := by
-  have : ((n : ℚ) : ℍ[ℚ, a, b]) = (n : ℤ) • (1 : ℍ[ℚ, a, b]) := by
-    rw [zsmul_eq_mul, mul_one]; norm_cast
-  rw [this]; exact Λ.smul_mem _ hΛ.one_mem
-
-theorem act_zero_apply (E : FakeEllipticCurve Λ N S) (h0 : (0 : ℍ[ℚ, a, b]) ∈ Λ)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f) :
-    pushPt (E.act ⟨0, h0⟩) (E.act_over _) P = E.L.one t := by
-  apply GLUEaux.eq_one_of_mul_self
-  have := E.act_add ⟨0, h0⟩ ⟨0, h0⟩ t P
-  have e : (⟨0, h0⟩ + ⟨0, h0⟩ : ↥Λ) = ⟨0, h0⟩ := by apply Subtype.ext; simp
-  rw [e] at this
-  exact this.symm
-
-theorem act_natCast_apply (E : FakeEllipticCurve Λ N S) (hΛ : IsOrder Λ) (n : ℕ)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f) :
-    pushPt (E.act ⟨((n : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ n⟩) (E.act_over _) P = nsmulPt E.L t n P := by
-  induction n with
-  | zero =>
-    have e : (⟨((0 : ℕ) : ℚ), natCast_mem hΛ 0⟩ : ↥Λ) = ⟨0, by simpa using natCast_mem hΛ 0⟩ := by
-      apply Subtype.ext; simp
-    rw [show pushPt (E.act ⟨(((0 : ℕ) : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ 0⟩) (E.act_over _) P =
-        pushPt (E.act ⟨0, by simpa using natCast_mem hΛ 0⟩) (E.act_over _) P from by
-          simp only [pushPt]; exact GLUEaux.mapPt_congr (by rw [e]) _ _ P]
-    exact act_zero_apply E _ t P
-  | succ n ih =>
-    have e : (⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ (n + 1)⟩ : ↥Λ) =
-        ⟨((n : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ n⟩ + ⟨1, hΛ.one_mem⟩ := by
-      apply Subtype.ext; push_cast; rfl
-    rw [show pushPt (E.act ⟨(((n + 1 : ℕ) : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ (n + 1)⟩) (E.act_over _) P =
-        pushPt (E.act (⟨((n : ℚ) : ℍ[ℚ, a, b]), natCast_mem hΛ n⟩ + ⟨1, hΛ.one_mem⟩)) (E.act_over _) P from by
-          simp only [pushPt]; exact GLUEaux.mapPt_congr (by rw [e]) _ _ P]
-    rw [E.act_add, ih]
-    simp only [nsmulPt]
-    congr 1
-    simp only [pushPt]
-    rw [GLUEaux.mapPt_congr (E.act_one hΛ.one_mem) _ (by simp) P]
-    apply Subtype.ext; simp [mapPt]
 
 end GLUEact
 
@@ -139,56 +81,10 @@ namespace GLUEgrp
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)} (L : RelativeGroupLaw R f)
   {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
 
-theorem inv_inv (x : SchemeHomOver t f) : L.inv t (L.inv t x) = x := by
-  calc L.inv t (L.inv t x) = L.mul t (L.inv t (L.inv t x)) (L.one t) := (L.mul_one t _).symm
-    _ = L.mul t (L.inv t (L.inv t x)) (L.mul t (L.inv t x) x) := by rw [L.inv_mul_cancel]
-    _ = L.mul t (L.mul t (L.inv t (L.inv t x)) (L.inv t x)) x := by rw [L.mul_assoc]
-    _ = x := by rw [L.inv_mul_cancel, L.one_mul]
-
-theorem mul_inv_cancel (x : SchemeHomOver t f) : L.mul t x (L.inv t x) = L.one t := by
-  have := L.inv_mul_cancel t (L.inv t x)
-  rwa [inv_inv] at this
-
-theorem eq_of_mul_inv_eq_one {x y : SchemeHomOver t f} (h : L.mul t x (L.inv t y) = L.one t) : x = y := by
-  have := congrArg (fun z => L.mul t z y) h
-  beta_reduce at this
-  rw [L.mul_assoc, L.inv_mul_cancel, L.mul_one, L.one_mul] at this
-  exact this
-
-theorem nsmulPt_add (n m : ℕ) (P : SchemeHomOver t f) :
-    nsmulPt L t (n + m) P = L.mul t (nsmulPt L t n P) (nsmulPt L t m P) := by
-  induction m with
-  | zero => simp [nsmulPt, L.mul_one]
-  | succ m ih => rw [Nat.add_succ]; simp only [nsmulPt]; rw [ih, L.mul_assoc]
-
 theorem nsmulPt_one_pt (n : ℕ) : nsmulPt L t n (L.one t) = L.one t := by
   induction n with
   | zero => rfl
   | succ n ih => simp only [nsmulPt]; rw [ih, L.one_mul]
-
-theorem nsmulPt_mul (n m : ℕ) (P : SchemeHomOver t f) :
-    nsmulPt L t (n * m) P = nsmulPt L t n (nsmulPt L t m P) := by
-  induction n with
-  | zero => simp [nsmulPt]
-  | succ n ih => rw [Nat.succ_mul, nsmulPt_add, ih]; simp only [nsmulPt]
-
-theorem nsmulPt_mod_eq_one {n m : ℕ} (P : SchemeHomOver t f)
-    (hn : nsmulPt L t n P = L.one t) (hm : nsmulPt L t m P = L.one t) : nsmulPt L t (n % m) P = L.one t := by
-  have e : n = n / m * m + n % m := (Nat.div_add_mod' n m).symm
-  have := hn
-  rw [e, nsmulPt_add, nsmulPt_mul, hm, nsmulPt_one_pt, L.one_mul] at this
-  exact this
-
-theorem eq_one_of_nsmulPt_eq_one_of_coprime {r N : ℕ} (hc : Nat.Coprime r N) (P : SchemeHomOver t f)
-    (hr : nsmulPt L t r P = L.one t) (hN : nsmulPt L t N P = L.one t) : P = L.one t := by
-  have key : ∀ a b : ℕ, nsmulPt L t a P = L.one t → nsmulPt L t b P = L.one t → nsmulPt L t (Nat.gcd a b) P = L.one t := by
-    intro a b
-    refine Nat.gcd.induction a b (fun n _ hn => by simpa using hn) (fun m n _ ih hm hn => ?_)
-    rw [Nat.gcd_rec]
-    exact ih (nsmulPt_mod_eq_one L t P hn hm) hm
-  have := key r N hr hN
-  rw [hc] at this
-  simpa [nsmulPt, L.one_mul] using this
 
 end GLUEgrp
 
@@ -232,15 +128,6 @@ theorem eq_specMap_comp_pointOfClosedPoint {Z : Scheme.{u}} (g : Z ⟶ Spec (Com
     rw [← ht, hfrom, Category.assoc, Category.assoc, pointOfClosedPoint_comp, Category.comp_id] at this
     exact this
   rw [← ht', Category.assoc, ← hfrom, ht]
-
-theorem ext_of_base_eq {Z : Scheme.{u}} (g : Z ⟶ Spec (CommRingCat.of K)) [IsFinite g]
-    (k' : Type u) [Field k'] (sk : K →+* k')
-    {z₁ z₂ : Spec (CommRingCat.of k') ⟶ Z} (h₁ : z₁ ≫ g = Spec.map (CommRingCat.ofHom sk))
-    (h₂ : z₂ ≫ g = Spec.map (CommRingCat.ofHom sk))
-    (h : z₁.base (IsLocalRing.closedPoint k') = z₂.base (IsLocalRing.closedPoint k')) : z₁ = z₂ := by
-  rw [eq_specMap_comp_pointOfClosedPoint g k' sk z₁ h₁, eq_specMap_comp_pointOfClosedPoint g k' sk z₂ h₂]
-  congr 1
-  exact congrArg (fun y => pointOfClosedPoint g y (isClosed_singleton_of_isFinite g y)) h
 
 theorem base_specMap_comp {Z : Scheme.{u}} (k' : Type u) [Field k'] (sk : K →+* k')
     (p : Spec (CommRingCat.of K) ⟶ Z) :
@@ -673,155 +560,7 @@ namespace RANKFIN
 
 variable {k : Type u} [Field k]
 
-theorem flat_of_field {C : Scheme.{u}} (z : C ⟶ Spec (CommRingCat.of k)) [IsFinite z] : Flat z := by
-  haveI : IsAffine C := isAffine_of_isAffineHom z
-  set φ : CommRingCat.of k ⟶ Γ(C, ⊤) := (Scheme.ΓSpecIso (CommRingCat.of k)).inv ≫ z.appTop with hφ
-  have hFlat : φ.hom.Flat := by
-    letI : Algebra k Γ(C, ⊤) := φ.hom.toAlgebra
-    have : Module.Flat k Γ(C, ⊤) := inferInstance
-    exact this
-  have hz : z = C.isoSpec.hom ≫ Spec.map φ := by
-    rw [hφ, Spec.map_comp, ← Category.assoc, Scheme.isoSpec_hom_naturality, Category.assoc,
-      Scheme.isoSpec_Spec_hom, ← Spec.map_comp, Iso.inv_hom_id, Spec.map_id, Category.comp_id]
-  haveI : Flat (Spec.map φ) := Flat.SpecMap_iff.2 hFlat
-  rw [hz]; infer_instance
-
 end RANKFIN
-
-theorem QLker
-    {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-    (k : Type u) [Field k] (ℓ : ℕ) [Fact ℓ.Prime] (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (E E' : FakeEllipticCurve Λ N k)
-    (φ : E.A ⟶ E'.A) (hφ : φ ≫ E'.f = E.f) (ψ : E'.A ⟶ E.A) (hψ : ψ ≫ E.f = E'.f)
-    (φ_hom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t E.f),
-      mapPt φ hφ (E.L.mul t P Q) = E'.L.mul t (mapPt φ hφ P) (mapPt φ hφ Q))
-    (ψ_hom : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t E'.f),
-      mapPt ψ hψ (E'.L.mul t P Q) = E.L.mul t (mapPt ψ hψ P) (mapPt ψ hψ Q))
-    (φ_act : ∀ x : ↥Λ, E.act x ≫ φ = φ ≫ E'.act x) (ψ_act : ∀ x : ↥Λ, E'.act x ≫ ψ = ψ ≫ E.act x)
-    (hψφ : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t E.f),
-      mapPt ψ hψ (mapPt φ hφ P) = nsmulPt E.L t ℓ P)
-    (hφψ : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (Q : SchemeHomOver t E'.f),
-      mapPt φ hφ (mapPt ψ hψ Q) = nsmulPt E'.L t ℓ Q)
-    (φ_lev : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t E.f),
-      FactorsThrough E.lev P → FactorsThrough E'.lev (mapPt φ hφ P))
-
-    (hdisj : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t E.f),
-      FactorsThrough E.lev P → mapPt φ hφ P = E'.L.one t → P = E.L.one t)
-    (hfin : IsFinite (pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 ≫ E.f))
-    (hlfp : LocallyOfFinitePresentation (pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 ≫ E.f))
-    (hrank : ∀ s : ↥(Spec (CommRingCat.of k)), (pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 ≫ E.f).finrank s = ℓ ^ 2)
-    (hfibre : ∀ (k' : Type u) [Field k'] [IsAlgClosed k'] (sk : k →+* k'), (ℓ : k') ≠ 0 →
-      ∃ e : ZMod ℓ × ZMod ℓ ≃ {P : SchemeHomOver (geomPoint k' sk) E.f // FactorsThrough (pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1) P},
-        ∀ x y : ZMod ℓ × ZMod ℓ, (e (x + y) : SchemeHomOver (geomPoint k' sk) E.f) = E.L.mul (geomPoint k' sk) (e x) (e y)) :
-    ∃ K : E.ExtraLevel ℓ,
-      (∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t E.f),
-        FactorsThrough K.levK P ↔ mapPt φ hφ P = E'.L.one t) ∧
-      FakeEllipticCurve.IsLevelIsogeny ℓ (⟨E, K⟩ : FakeEllipticCurve.WithExtraLevel Λ N ℓ k) E' := by
-
-  have one_nat : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)),
-      (E'.L.one t).1 = t ≫ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 := by
-    intro T t
-    have := E'.L.one_natural (𝟙 _) t t (Category.comp_id t)
-    exact (congrArg Subtype.val this).symm
-  haveI : IsProper E'.f := E'.bundle.proper
-  haveI : IsSeparated E'.f := inferInstance
-  haveI : IsClosedImmersion ((E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 ≫ E'.f) := by
-    rw [(E'.L.one (𝟙 (Spec (CommRingCat.of k)))).2]; infer_instance
-  haveI hcl : IsClosedImmersion (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 := IsClosedImmersion.of_comp _ E'.f
-
-  have hfst_f : pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 ≫ E.f =
-      pullback.snd φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 := by
-    rw [← hφ, ← Category.assoc, pullback.condition, Category.assoc, (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).2,
-      Category.comp_id]
-  have hpts : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t E.f),
-      FactorsThrough (pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1) P ↔ mapPt φ hφ P = E'.L.one t := by
-    intro T t P
-    constructor
-    · rintro ⟨c, hc⟩
-      apply Subtype.ext
-      show P.1 ≫ φ = (E'.L.one t).1
-      have ht : c ≫ pullback.snd φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 = t := by
-        rw [← hfst_f, ← Category.assoc, hc]; exact P.2
-      rw [one_nat, ← hc, Category.assoc, pullback.condition, ← Category.assoc, ht]
-    · intro h
-      have h1 : P.1 ≫ φ = t ≫ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1 := by
-        rw [← one_nat]; exact congrArg Subtype.val h
-      exact ⟨pullback.lift P.1 t h1, pullback.lift_fst _ _ _⟩
-  have map_one : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of k)), mapPt φ hφ (E.L.one t) = E'.L.one t :=
-    fun t => GLUEaux.map_one_of_hom E.L E'.L φ hφ φ_hom t
-  refine ⟨
-    { K := pullback φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1
-      levK := pullback.fst φ (E'.L.one (𝟙 (Spec (CommRingCat.of k)))).1
-      levK_closed := inferInstance
-      levK_sub := ?_
-      levK_one := fun t => (hpts t _).2 (map_one t)
-      levK_torsion := ?_
-      levK_stable := ?_
-      levK_disjoint := fun t P hK hC => hdisj t P hC ((hpts t P).1 hK)
-      levK_finite := hfin
-      levK_flat := by haveI := hfin; exact RANKFIN.flat_of_field _
-      levK_finitePresentation := hlfp
-      levK_rank := hrank
-      levK_fibre := hfibre }, fun t P => hpts t P, ?_⟩
-  ·
-    intro T t P Q hP hQ
-    rw [hpts] at hP hQ ⊢
-    constructor
-    · rw [φ_hom, hP, hQ, E'.L.one_mul]
-    · rw [hpts]
-      letI := E'.L.pointGroup t
-      have h := φ_hom t (E.L.inv t P) P
-      rw [E.L.inv_mul_cancel, map_one, hP] at h
-
-      rw [E'.L.mul_one] at h; exact h.symm
-  ·
-    intro T t P hP
-    rw [hpts] at hP
-    rw [← hψφ t P, hP]; exact GLUEaux.map_one_of_hom E'.L E.L ψ hψ ψ_hom t
-  ·
-    intro x T t P hP
-    rw [hpts] at hP ⊢
-    show mapPt φ hφ (mapPt (E.act x) (E.act_over x) P) = _
-    rw [GLUEaux.mapPt_mapPt, GLUEaux.mapPt_congr (φ_act x) _ (by rw [Category.assoc, E'.act_over, hφ]) P,
-      ← GLUEaux.mapPt_mapPt φ hφ (E'.act x) (E'.act_over x), hP]
-    exact GLUEaux.map_one_of_hom E'.L E'.L (E'.act x) (E'.act_over x) (E'.act_hom x) t
-  ·
-    refine ⟨φ, hφ, ψ, hψ, φ_hom, ψ_hom, φ_act, ψ_act, ?_, fun t P => (hpts t P).symm, φ_lev⟩
-    intro hℓ
-    constructor
-    · have h := hψφ E.f ⟨𝟙 E.A, Category.id_comp _⟩
-      rw [← GLUEact.act_natCast_apply E hΛ ℓ E.f] at h
-      have := congrArg Subtype.val h
-      simpa [mapPt, pushPt] using this
-    · have h := hφψ E'.f ⟨𝟙 E'.A, Category.id_comp _⟩
-      rw [← GLUEact.act_natCast_apply E' hΛ ℓ E'.f] at h
-      have := congrArg Subtype.val h
-      simpa [mapPt, pushPt] using this
-
-theorem QLassemble
-    {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-    (ℓ : ℕ) [Fact ℓ.Prime] (k : Type) [Field k] [IsAlgClosed k] (hℓk : (ℓ : k) ≠ 0) (hΛ : QuaternionAlgebra.IsOrder Λ)
-    (A₀ A : FakeEllipticCurve Λ N k)
-    (p : A₀.A ⟶ A.A) (hp : p ≫ A.f = A₀.f) (ψ : A.A ⟶ A₀.A) (hψ : ψ ≫ A₀.f = A.f)
-    (p_hom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t A₀.f),
-      mapPt p hp (A₀.L.mul t P Q) = A.L.mul t (mapPt p hp P) (mapPt p hp Q))
-    (ψ_hom : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P Q : SchemeHomOver t A.f),
-      mapPt ψ hψ (A.L.mul t P Q) = A₀.L.mul t (mapPt ψ hψ P) (mapPt ψ hψ Q))
-    (p_act : ∀ x : ↥Λ, A₀.act x ≫ p = p ≫ A.act x) (ψ_act : ∀ x : ↥Λ, A.act x ≫ ψ = ψ ≫ A₀.act x)
-    (hψp : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (P : SchemeHomOver t A₀.f),
-      mapPt ψ hψ (mapPt p hp P) = nsmulPt A₀.L t ℓ P)
-    (hpψ : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (Q : SchemeHomOver t A.f),
-      mapPt p hp (mapPt ψ hψ Q) = nsmulPt A.L t ℓ Q)
-    (ψ_lev : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (Q : SchemeHomOver t A.f),
-      FactorsThrough A.lev Q → FactorsThrough A₀.lev (mapPt ψ hψ Q))
-    (hdisj : ∀ {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of k)) (Q : SchemeHomOver t A.f),
-      FactorsThrough A.lev Q → mapPt ψ hψ Q = A₀.L.one t → Q = A.L.one t)
-    (hkerp : Nat.card {R : SchemeHomOver (𝟙 (Spec (CommRingCat.of k))) A₀.f //
-      mapPt p hp R = A.L.one _} = ℓ ^ 2) :
-    ∃ u : FakeEllipticCurve.WithExtraLevel Λ N ℓ k, u.1 = A ∧ FakeEllipticCurve.IsLevelIsogeny ℓ u A₀ := by
-  obtain ⟨hfin, hlfp, hrank, hfibre⟩ := QLrank_fibre ℓ k hℓk A₀ A p hp ψ hψ p_hom ψ_hom p_act ψ_act hψp hpψ hkerp
-  obtain ⟨K, -, hK⟩ := QLker k ℓ hΛ A A₀ ψ hψ p hp ψ_hom p_hom ψ_act p_act hpψ hψp ψ_lev hdisj hfin hlfp hrank hfibre
-  exact ⟨⟨A, K⟩, rfl, hK⟩
 
 theorem solution
     {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) {N : ℕ} [NeZero N]

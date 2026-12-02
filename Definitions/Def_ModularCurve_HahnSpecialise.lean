@@ -107,8 +107,6 @@ def resH : valuationSubringH →+* Qbar where
 
 @[simp] theorem resH_apply (x : valuationSubringH) : resH x = (x : H).coeff 0 := rfl
 
-theorem resH_eq_resO (x : valuationSubringH) : resH x = resO ⟨(x : H), x.2⟩ := rfl
-
 theorem resH_surjective : Function.Surjective resH := fun c => by
   refine ⟨⟨HahnSeries.C c, ?_⟩, ?_⟩
   · show 0 ≤ (HahnSeries.C c : H).orderTop
@@ -123,9 +121,6 @@ theorem ker_resH : RingHom.ker resH = maximalIdeal valuationSubringH :=
 
 def residueFieldEquiv : ResidueField valuationSubringH ≃+* Qbar :=
   (Ideal.quotEquivOfEq ker_resH.symm).trans (RingHom.quotientKerEquivOfSurjective resH_surjective)
-
-theorem residueFieldEquiv_residue (x : valuationSubringH) :
-    residueFieldEquiv (residue valuationSubringH x) = (x : H).coeff 0 := rfl
 
 end ModularCurve.HahnSpecialise
 
@@ -298,11 +293,6 @@ theorem specialise_injOn_nsmul_eq_zero (hΔ : (specialFibre E).Δ ≠ 0) {N : �
     (h : specialise E hE hΔ P = specialise E hE hΔ Q) : P = Q :=
   reduceHom_injOn_nsmul_eq_zero (W := liftModel E hE) (map_residue_Δ_ne_zero_of_specialFibre E hE hΔ)
     (natCast_residueField_ne_zero hN) hP hQ (specialFibrePointMap_injective E hE h)
-
-theorem addOrderOf_specialise (hΔ : (specialFibre E).Δ ≠ 0) {N : ℕ} (hN : N ≠ 0)
-    {g : E.toAffine.Point} (hg : addOrderOf g = N) : addOrderOf (specialise E hE hΔ g) = N :=
-  CycSubOf.addOrderOf_map_of_injOn (specialise E hE hΔ)
-    (fun _ _ hP hQ h => specialise_injOn_nsmul_eq_zero E hE hΔ hN hP hQ h) hg
 
 end ModularCurve.HahnSpecialise
 

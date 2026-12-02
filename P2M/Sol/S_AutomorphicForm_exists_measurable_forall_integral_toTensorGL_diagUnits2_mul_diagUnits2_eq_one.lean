@@ -35,8 +35,6 @@ theorem isScalarTower_FEE : IsScalarTower F E E :=
   @IsScalarTower.right F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (InfiniteAdeleRing K) L)
 theorem smulCommClass_FEE : SMulCommClass F E E :=
   @Algebra.to_smulCommClass F E _ _ (TensorProduct.RightActions.instAlgebra_definitions K (InfiniteAdeleRing K) L)
-theorem finite_KL : Module.Finite K L := inferInstance
-
 attribute [local instance] isTopologicalRing_E t2Space_E isScalarTower_FEE smulCommClass_FEE
 
 theorem secondCountable_F : SecondCountableTopology F := by

@@ -378,10 +378,6 @@ theorem bdd_slash [NeZero L] (β : SL(2, ℤ)) (f : ModularForm Γ₁(L) k) :
   have := ModularFormClass.bdd_at_infty (slashForm β f)
   rwa [coe_slashForm] at this
 
-theorem analyticAt_slash [NeZero L] (β : SL(2, ℤ)) (f : ModularForm Γ₁(L) k) :
-    AnalyticAt ℂ (cuspFunction L ((⇑f : ℍ → ℂ) ∣[k] β)) 0 :=
-  analyticAt_cuspFunction_zero (natCast_pos' L) (periodic_slash β f) (mdifferentiable_slash β f) (bdd_slash β f)
-
 theorem le_conj_frickeGL (L : ℕ) [NeZero L] : Γ₁(L) ≤ ConjAct.toConjAct (frickeGL L)⁻¹ • Γ₁(L) := by
   rintro x ⟨δ, hδ, rfl⟩
   rw [Subgroup.mem_pointwise_smul_iff_inv_smul_mem, ← ConjAct.toConjAct_inv, inv_inv, ConjAct.toConjAct_smul]
@@ -598,14 +594,6 @@ theorem isRat_E6 : IsRat (qExpansion 1 (E₆ : ℍ → ℂ)) := by
   · exact ⟨-(2 * 6 / bernoulli 6) * (ArithmeticFunction.sigma 5 n : ℚ), by push_cast; ring⟩
 
 def Eaux (a b : ℕ) : ModularForm 𝒮ℒ (a * 4 + b * 6) := (E₄.pow a).mul (E₆.pow b)
-
-theorem coe_Eaux (a b : ℕ) : (⇑(Eaux a b) : ℍ → ℂ) = (⇑E₄) ^ a * (⇑E₆) ^ b := by
-  rw [Eaux, coe_mul, coe_pow, coe_pow]
-
-theorem Eaux_apply (a b : ℕ) (τ : ℍ) : Eaux a b τ = E₄ τ ^ a * E₆ τ ^ b := by
-  rw [← ModularForm.toFun_eq_coe]
-  have := congrFun (coe_Eaux a b) τ
-  simpa using this
 
 theorem isRat_Eaux (a b : ℕ) : IsRat (qExpansion 1 (⇑(Eaux a b))) := by
   rw [Eaux, coe_mul, ModularForm.qExpansion_mul_coe one_pos one_mem_strictPeriods_SL,

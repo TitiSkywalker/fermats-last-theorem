@@ -115,17 +115,6 @@ theorem abv_renorm_le_one (x : Fin n → K) (i : Fin n) (hxi : x i ≠ 0)
   rw [Pi.smul_apply, smul_eq_mul, map_mul, map_inv₀, inv_mul_le_iff₀ (μ.pos hxi), mul_one]
   exact hmax l
 
-theorem exists_smul_apply_eq_one (hn : 0 < n) (x : Fin n → K) (hx : x ≠ 0) :
-    ∃ (c : K) (i : Fin n), c ≠ 0 ∧ (c • x) i = 1 ∧ ∀ l, μ ((c • x) l) ≤ 1 := by
-  obtain ⟨i, hi⟩ := exists_abv_max μ hn x
-  have hxi : x i ≠ 0 := by
-    intro h0
-    apply hx
-    funext l
-    have : μ (x l) ≤ 0 := by simpa [h0] using hi l
-    exact (AbsoluteValue.eq_zero μ).mp (le_antisymm this (μ.nonneg _))
-  exact ⟨(x i)⁻¹, i, inv_ne_zero hxi, renorm_apply_self x i hxi, abv_renorm_le_one μ x i hxi hi⟩
-
 theorem abv_le_iSup_abv {ι : Type*} [Finite ι] (f : ι → K) (l : ι) : μ (f l) ≤ ⨆ m, μ (f m) :=
   le_ciSup (Finite.bddAbove_range fun m => μ (f m)) l
 
@@ -134,13 +123,6 @@ theorem eq_zero_of_iSup_abv_eq_zero {ι : Type*} [Finite ι] (f : ι → K) (h :
   have hle := abv_le_iSup_abv μ f l
   rw [h] at hle
   exact (AbsoluteValue.eq_zero μ).mp (le_antisymm hle (μ.nonneg _))
-
-theorem iSup_abv_ne_zero_of_ne_zero {ι : Type*} [Finite ι] (f : ι → K) {l : ι} (h : f l ≠ 0) :
-    (⨆ l, μ (f l)) ≠ 0 := fun h0 => h (eq_zero_of_iSup_abv_eq_zero μ f h0 l)
-
-theorem iSup_abv_pos_of_ne_zero {ι : Type*} [Finite ι] (f : ι → K) {l : ι} (h : f l ≠ 0) :
-    0 < ⨆ l, μ (f l) :=
-  lt_of_le_of_ne (Real.iSup_nonneg fun _ => μ.nonneg _) (iSup_abv_ne_zero_of_ne_zero μ f h).symm
 
 theorem eq_of_iSup_abv_sub_eq_zero (x y : Fin n → K) (h : (⨆ l, μ (x l - y l)) = 0) : x = y :=
   funext fun l => sub_eq_zero.mp (eq_zero_of_iSup_abv_eq_zero μ (fun l => x l - y l) h l)

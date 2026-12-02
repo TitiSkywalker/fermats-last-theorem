@@ -94,14 +94,6 @@ theorem norm_pow_sub_self_lt_one (L : IntermediateField ℚ_[q] (PadicAlgCl q)) 
   have := norm_lt_one_of_mem_nonunits hmem
   simpa [algebraMap_Rw_coe] using this
 
-theorem not_dvd_pow_sub_one {N : ℕ} (hN : 0 < N) : ¬ q ∣ q ^ N - 1 := by
-  intro h
-  have hq : q ∣ q ^ N := dvd_pow_self q hN.ne'
-  have h1 : 1 ≤ q ^ N := Nat.one_le_pow _ _ (Fact.out : q.Prime).pos
-  have : q ∣ q ^ N - (q ^ N - 1) := Nat.dvd_sub hq h
-  rw [Nat.sub_sub_self h1] at this
-  exact (Fact.out : q.Prime).one_lt.ne' (Nat.dvd_one.1 this)
-
 theorem exists_rootOfUnity_norm_sub_lt_one {m : ℕ} (hm : 0 < m) (y : PadicAlgCl q) (hy : ‖y‖ ≤ 1)
     (hym : ‖y ^ m - 1‖ < 1) : ∃ ζ : PadicAlgCl q, ζ ^ m = 1 ∧ ‖y - ζ‖ < 1 := by
   classical

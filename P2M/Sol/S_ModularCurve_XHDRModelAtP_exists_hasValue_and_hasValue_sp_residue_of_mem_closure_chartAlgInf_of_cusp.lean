@@ -99,18 +99,9 @@ theorem HasValue.add' (v : Place K F) {g g' : F} {a a' : K} (h : v.HasValue g a)
   have : (⟨g + g', add_mem hg hg'⟩ : v.toValuationSubring) = ⟨g, hg⟩ + ⟨g', hg'⟩ := Subtype.ext rfl
   rw [this, map_add, hr, hr', map_add]
 
-theorem hasValue_zero' (v : Place K F) : v.HasValue (0 : F) 0 := by
-  have := v.hasValue_algebraMap (0 : K)
-  rwa [map_zero] at this
-
 theorem HasValue.neg' (v : Place K F) {g : F} {a : K} (h : v.HasValue g a) : v.HasValue (-g) (-a) := by
   have := (v.hasValue_algebraMap (-1 : K)).mul h
   rwa [map_neg, map_one, neg_one_mul, neg_one_mul] at this
-
-theorem HasValue.pow' (v : Place K F) {g : F} {a : K} (h : v.HasValue g a) (n : ℕ) : v.HasValue (g ^ n) (a ^ n) := by
-  induction n with
-  | zero => simpa using v.hasValue_one
-  | succ n ih => rw [pow_succ, pow_succ]; exact ih.mul h
 
 theorem mem_restrictAlong_iff' {F' : Type*} [Field F'] [Algebra K F']
     (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F') (x : F) :
@@ -130,225 +121,17 @@ theorem hasValue_restrictAlong_iff {F' : Type*} [Field F'] [Algebra K F']
     exact ⟨fun h => by rw [h, map_zero], fun h => hinj (by rw [h, map_zero])⟩
   rw [hiff]
 
-def valRing (W : Place K F) (A : ValuationSubring K) : Subring F where
-  carrier := {f | ∃ a : K, a ∈ A ∧ W.HasValue f a}
-  mul_mem' := by
-    rintro f g ⟨a, ha, hf⟩ ⟨b, hb, hg⟩
-    exact ⟨a * b, mul_mem ha hb, hf.mul hg⟩
-  one_mem' := ⟨1, one_mem _, W.hasValue_one⟩
-  add_mem' := by
-    rintro f g ⟨a, ha, hf⟩ ⟨b, hb, hg⟩
-    exact ⟨a + b, add_mem ha hb, HasValue.add' W hf hg⟩
-  zero_mem' := ⟨0, zero_mem _, hasValue_zero' W⟩
-  neg_mem' := by
-    rintro f ⟨a, ha, hf⟩
-    exact ⟨-a, neg_mem ha, HasValue.neg' W hf⟩
-
-theorem mem_valRing_iff (W : Place K F) (A : ValuationSubring K) (f : F) :
-    f ∈ valRing W A ↔ ∃ a : K, a ∈ A ∧ W.HasValue f a := Iff.rfl
-
-theorem mem_valRing_of_isIntegral (W : Place K F) (hW : Function.Surjective (algebraMap K W.ResidueField)) (A : ValuationSubring K)
-    {f : F} (hf : IsIntegral ↥(valRing W A) f) : f ∈ valRing W A := by
-  classical
-  obtain ⟨P, hPm, hP⟩ := hf
-  have hcoefO : ∀ t : ↥(valRing W A), ((t : F)) ∈ W.toValuationSubring := fun t => by
-    obtain ⟨a, -, ha⟩ := t.2; exact ha.mem
-
-  have hfO : f ∈ W.toValuationSubring := by
-    let g' : ↥(valRing W A) →+* W.toValuationSubring := (valRing W A).subtype.codRestrict W.toValuationSubring hcoefO
-    have hcomp : (algebraMap W.toValuationSubring F).comp g' = (valRing W A).subtype := RingHom.ext fun t => rfl
-    have hint : IsIntegral W.toValuationSubring f := by
-      refine ⟨P.map g', hPm.map g', ?_⟩
-      rw [Polynomial.eval₂_map, hcomp]
-      exact hP
-    obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
-    rw [← hy]; exact y.2
-
-  obtain ⟨c, hc⟩ := hW (IsLocalRing.residue W.toValuationSubring ⟨f, hfO⟩)
-  have hfc : W.HasValue f c := ⟨hfO, hc.symm⟩
-
-  let ev : ↥(valRing W A) → K := fun t => (t.2).choose
-  have hev : ∀ t : ↥(valRing W A), ev t ∈ A ∧ W.HasValue (t : F) (ev t) := fun t => (t.2).choose_spec
-  let evHom : ↥(valRing W A) →+* K :=
-    { toFun := ev
-      map_one' := ((hev 1).2.unique (by simpa using W.hasValue_one))
-      map_mul' := fun s t => ((hev (s * t)).2.unique (by simpa using (hev s).2.mul (hev t).2))
-      map_zero' := ((hev 0).2.unique (by simpa using hasValue_zero' W))
-      map_add' := fun s t => ((hev (s + t)).2.unique (by simpa using HasValue.add' W (hev s).2 (hev t).2)) }
-  have hevHom : ∀ t, evHom t = ev t := fun _ => rfl
-
-  have hval : ∀ Q : Polynomial ↥(valRing W A),
-      W.HasValue (Polynomial.eval₂ (valRing W A).subtype f Q) ((Q.map evHom).eval c) := by
-    intro Q
-    induction Q using Polynomial.induction_on' with
-    | add p q hp hq =>
-      rw [Polynomial.eval₂_add, Polynomial.map_add, Polynomial.eval_add]
-      exact HasValue.add' W hp hq
-    | monomial n t =>
-      rw [Polynomial.eval₂_monomial, Polynomial.map_monomial, Polynomial.eval_monomial, hevHom]
-      exact (hev t).2.mul (HasValue.pow' W hfc n)
-  have hroot : (P.map evHom).eval c = 0 := by
-    have h := hval P
-    rw [show Polynomial.eval₂ (valRing W A).subtype f P = 0 from hP] at h
-    exact ((hasValue_zero' W).unique h).symm
-
-  let evA : ↥(valRing W A) →+* ↥A := evHom.codRestrict A.toSubring (fun t => (hev t).1)
-  have hcomp : (A.subtype : ↥A →+* K).comp evA = evHom := RingHom.ext fun t => rfl
-  have hcint : IsIntegral ↥A c := by
-    refine ⟨P.map evA, hPm.map evA, ?_⟩
-    rw [Polynomial.eval₂_map]
-    change Polynomial.eval₂ ((A.subtype : ↥A →+* K).comp evA) c P = 0
-    rw [hcomp, ← Polynomial.eval_map, hroot]
-  obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp hcint
-  refine ⟨c, ?_, hfc⟩
-  rw [← hy]; exact y.2
-
 end Generic
 
 section Kit
 
 variable {p M : ℕ} [Fact p.Prime] [NeZero M] {H : Subgroup (ZMod M)ˣ} {hpM : p ∣ M}
 
-theorem algebraMap_residueField_surjective (W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H)) :
-    Function.Surjective (algebraMap (AlgebraicClosure ℚ) W.ResidueField) := by
-  haveI : AlgebraicCurve.IsCurveOver (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) :=
-    (ModularCurve.isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField (AlgebraicClosure ℚ) M H).1
-  haveI : Module.Finite (AlgebraicClosure ℚ) W.ResidueField := AlgebraicCurve.IsCurveOver.finiteResidue W
-  haveI : Algebra.IsIntegral (AlgebraicClosure ℚ) W.ResidueField := Algebra.IsIntegral.of_finite _ _
-  exact (IsAlgClosed.algebraMap_bijective_of_isIntegral (k := AlgebraicClosure ℚ) (K := W.ResidueField)).2
-
-theorem coeff_neg_one_jqModC' (K : Type*) [Field K] : (jqModC K).coeff (-1) = 1 := by
-  rw [jqModC, HahnSeries.coeff_single_mul, one_mul, sub_neg_eq_add, neg_add_cancel,
-    show (0 : ℤ) = ((0 : ℕ) : ℤ) from rfl, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map,
-    PowerSeries.coeff_zero_eq_constantCoeff_apply, constantCoeff_jNum, map_one]
-
-theorem ord_pos_of_mem_nonunits' {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) {f : F}
-    (hf : f ∈ v.toValuationSubring.nonunits) (hf0 : f ≠ 0) : 0 < v.ord f := by
-  obtain ⟨hmem, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hf
-  have h0 : 0 ≤ v.ord f := v.ord_nonneg_of_mem hmem
-  have hne : v.ord f ≠ 0 := by
-    intro h
-    have h1 : v.adicValuation f = 1 := (v.ord_eq_zero_iff_adicValuation_eq_one hf0).mp h
-    have hu : IsUnit (⟨f, hmem⟩ : v.toValuationSubring) := (v.adicValuation_coe_eq_one_iff ⟨f, hmem⟩).mp h1
-    exact (IsLocalRing.mem_maximalIdeal _ |>.mp hmax) hu
-  omega
-
-theorem exists_hasValue_inv_of_isCuspidal (A : ValuationSubring (AlgebraicClosure ℚ))
-    (W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H))
-    (hW : (JHPlaceSpecialization.IsCuspidal (M := M) (H := H) (A := A)) W)
-    (jM : ↥(xHFunctionFieldBar M H)) (hjM : ((jM : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = jqModC (AlgebraicClosure ℚ)) :
-    ∃ a : AlgebraicClosure ℚ, a ∈ A ∧ W.HasValue jM⁻¹ a := by
-  have hjM0 : jM ≠ 0 := by
-    intro h
-    have h1 := congrArg (fun z : ↥(xHFunctionFieldBar M H) => (z : LaurentSeries (AlgebraicClosure ℚ)).coeff (-1)) h
-    simp only [hjM, coeff_neg_one_jqModC'] at h1
-    simp at h1
-  by_cases hO : jM ∈ W.toValuationSubring
-  ·
-    obtain ⟨c, hc⟩ := algebraMap_residueField_surjective W (IsLocalRing.residue W.toValuationSubring ⟨jM, hO⟩)
-    have hval : W.HasValue jM c := ⟨hO, hc.symm⟩
-    have hcA : c ∉ A := by
-      intro hcA
-      have hle := hW jM hjM ⟨c, hcA⟩
-      have hnu := (hasValue_iff_sub_mem_nonunits W jM c).mp hval
-      have hne : jM - algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) c ≠ 0 := by
-        intro h
-        have h1 := congrArg (fun z : ↥(xHFunctionFieldBar M H) => (z : LaurentSeries (AlgebraicClosure ℚ)).coeff (-1)) (sub_eq_zero.mp h)
-        simp only [hjM, coeff_neg_one_jqModC'] at h1
-        rw [show ((algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) c : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ))
-            = algebraMap (AlgebraicClosure ℚ) (LaurentSeries (AlgebraicClosure ℚ)) c from rfl,
-          algebraMap_laurentSeries_eq_single, HahnSeries.coeff_single_of_ne (by decide)] at h1
-        exact one_ne_zero h1
-      have hpos := ord_pos_of_mem_nonunits' W hnu hne
-      exact absurd hle (not_le.mpr (by exact_mod_cast hpos))
-    have hc0 : c ≠ 0 := fun h => hcA (h ▸ zero_mem A)
-    refine ⟨c⁻¹, ?_, hval.inv hc0⟩
-    rcases A.mem_or_inv_mem c with h | h
-    · exact absurd h hcA
-    · exact h
-  ·
-    refine ⟨0, zero_mem A, ?_⟩
-    rw [hasValue_iff_sub_mem_nonunits, map_zero, sub_zero, mem_nonunits_iff_mem_and]
-    refine ⟨?_, Or.inr (by rwa [inv_inv])⟩
-    rcases W.toValuationSubring.mem_or_inv_mem jM with h | h
-    · exact absurd h hO
-    · exact h
-
-theorem exists_hasValue_alpha_of_mem_integralOverPoleChart_of_isCuspidal
-    (A : ValuationSubring (AlgebraicClosure ℚ))
-    (α : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hα_coe : ∀ u, ((α u : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)))
-    (x' : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) (hx' : ((x' : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)) = jqModC (AlgebraicClosure ℚ))
-    (W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H))
-    (hW : (JHPlaceSpecialization.IsCuspidal (M := M) (H := H) (A := A)) W)
-    (b : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) (hb : b ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x')) :
-    ∃ a : AlgebraicClosure ℚ, a ∈ A ∧ W.HasValue (α b) a := by
-  classical
-  letI instA : Algebra ↥A ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)) :=
-    ((algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))).comp A.subtype).toAlgebra
-
-  have hgen : ∀ s ∈ Algebra.adjoin ↥A ({x'⁻¹} : Set ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))), α s ∈ valRing W A := by
-    intro s hs
-    induction hs using Algebra.adjoin_induction with
-    | mem x hx =>
-      rw [Set.mem_singleton_iff] at hx
-      subst hx
-      rw [map_inv₀]
-      obtain ⟨a, ha, hv⟩ := exists_hasValue_inv_of_isCuspidal A W hW (α x') (by rw [hα_coe, hx'])
-      exact ⟨a, ha, hv⟩
-    | algebraMap r =>
-      refine ⟨(r : AlgebraicClosure ℚ), r.2, ?_⟩
-      show W.HasValue (α (algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)) (r : AlgebraicClosure ℚ))) (r : AlgebraicClosure ℚ)
-      rw [AlgHom.commutes]
-      exact W.hasValue_algebraMap _
-    | add x y _ _ hx hy => rw [map_add]; exact add_mem hx hy
-    | mul x y _ _ hx hy => rw [map_mul]; exact mul_mem hx hy
-
-  set S₀ := Algebra.adjoin ↥A ({x'⁻¹} : Set ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) with hS₀
-  obtain ⟨P, hPm, hP⟩ : IsIntegral ↥S₀ b := hb
-  let ψ : ↥S₀ →+* ↥(valRing W A) := (α.toRingHom.comp S₀.toSubring.subtype).codRestrict (valRing W A) (fun s => hgen s s.2)
-  have hcomp : (valRing W A).subtype.comp ψ = α.toRingHom.comp (algebraMap ↥S₀ ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) := RingHom.ext fun s => rfl
-  have hint : IsIntegral ↥(valRing W A) (α b) := by
-    refine ⟨P.map ψ, hPm.map ψ, ?_⟩
-    rw [Polynomial.eval₂_map]
-    change Polynomial.eval₂ ((valRing W A).subtype.comp ψ) (α b) P = 0
-    rw [hcomp, show α b = α.toRingHom b from rfl, ← Polynomial.hom_eval₂, hP, map_zero]
-  exact mem_valRing_of_isIntegral W (algebraMap_residueField_surjective W) A hint
-
 end Kit
 
 section Corollary
 
 variable {p M : ℕ} [Fact p.Prime] [NeZero M] {H : Subgroup (ZMod M)ˣ} {hpM : p ∣ M}
-
-theorem exists_hasValue_of_mem_integralOverPoleChart_of_forall_ord_sub_nonpos
-    (hpM2 : ¬ p ^ 2 ∣ M)
-    (hHp : ∀ u : (ZMod M)ˣ, ZMod.unitsMap (Nat.div_dvd_of_dvd hpM) u = 1 → u ∈ H) [NeZero (M / p)]
-    (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p)
-    (α : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)) →ₐ[AlgebraicClosure ℚ] ↥(xHFunctionFieldBar M H))
-    (hα_coe : ∀ u, ((α u : ↥(xHFunctionFieldBar M H)) : LaurentSeries (AlgebraicClosure ℚ)) = (u : LaurentSeries (AlgebraicClosure ℚ)))
-    (hα : α.IsIntegral)
-    (x' : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) (hx' : ((x' : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)) = jqModC (AlgebraicClosure ℚ))
-    (b : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) (hb : b ∈ (JHPlaceSpecialization.integralOverPoleChart (p := p) A x'))
-    (w : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)))
-    (hw : ∀ a : ↥A, w.ord (x' - algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)) (a : AlgebraicClosure ℚ)) ≤ 0) :
-    ∃ a : ↥A, w.HasValue b (a : AlgebraicClosure ℚ) ∧
-      ∃ W : Place (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H), W.restrictAlong α hα = w ∧
-        (JHPlaceSpecialization.IsInftySide (p := p) (M := M) (H := H) (A := A)) W ∧ W.HasValue (α b) (a : AlgebraicClosure ℚ) := by
-  haveI : AlgebraicCurve.IsCurveOver (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar M H) :=
-    (ModularCurve.isCurveOver_and_essFiniteType_laurentBaseChange_xHFunctionField (AlgebraicClosure ℚ) M H).1
-
-  have hw' : ∀ x : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)), ((x : ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM))) : LaurentSeries (AlgebraicClosure ℚ)) = jqModC (AlgebraicClosure ℚ) →
-      ∀ a : ↥A, w.ord (x - algebraMap (AlgebraicClosure ℚ) ↥(xHFunctionFieldBar (M / p) (ModularCurve.infSubgroup p M H hpM)) (a : AlgebraicClosure ℚ)) ≤ 0 := by
-    intro x hx a
-    have : x = x' := Subtype.ext (hx.trans hx'.symm)
-    rw [this]; exact hw a
-  obtain ⟨W, hWw, hWinf⟩ :=
-    ModularCurve.JHPlaceSpecialization.exists_restrictAlong_eq_and_isInftySide_of_forall_ord_sub_nonpos p M H hpM hpM2 hHp A hA α hα hα_coe w hw'
-  obtain ⟨a, haA, hval⟩ := exists_hasValue_alpha_of_mem_integralOverPoleChart_of_isCuspidal (p := p) A α hα_coe x' hx' W hWinf.1 b hb
-  refine ⟨⟨a, haA⟩, ?_, W, hWw, hWinf, hval⟩
-  rw [← hWw, hasValue_restrictAlong_iff]
-  exact hval
 
 end Corollary
 

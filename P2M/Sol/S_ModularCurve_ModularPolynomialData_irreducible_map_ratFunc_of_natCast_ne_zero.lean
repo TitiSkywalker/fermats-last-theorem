@@ -92,9 +92,6 @@ theorem adjoin_jNF_eq_top (hN : (N : K) ≠ 0) :
 def adjoinEquivTop (hN : (N : K) ≠ 0) : (Kj K N)⟮jNF K N⟯ ≃ₐ[Kj K N] FF K N :=
   (equivOfEq (adjoin_jNF_eq_top K N hN)).trans topEquiv
 
-theorem adjoinEquivTop_gen (hN : (N : K) ≠ 0) :
-    adjoinEquivTop K N hN (AdjoinSimple.gen (Kj K N) (jNF K N)) = jNF K N := rfl
-
 theorem transcendental_jF : Transcendental K (jF K N) := by
   rw [← transcendental_algebraMap_iff
     (FaithfulSMul.algebraMap_injective (FF K N) (LaurentSeries K))]

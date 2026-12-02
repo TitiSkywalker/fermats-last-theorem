@@ -75,11 +75,6 @@ theorem coeffMap_subtype_ne_zero {x : LaurentSeries A}
   have hx0 : x = 0 := coeffMap_subtype_injective A (by rw [h, map_zero])
   rw [hx0, map_zero]
 
-theorem ne_zero_of_residue_ne_zero {x : LaurentSeries A}
-    (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) : x ≠ 0 := by
-  rintro rfl
-  exact hx (map_zero _)
-
 theorem residue_mul_ne_zero {x y : LaurentSeries A}
     (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) (hy : coeffMap (IsLocalRing.residue A) y ≠ 0) :
     coeffMap (IsLocalRing.residue A) (x * y) ≠ 0 := by
@@ -314,43 +309,6 @@ theorem mem_iff_const_mem (V : ValuationSubring F₀)
     rw [h]
     exact mul_mem (mul_mem hcV hXV) hYinv
 
-theorem gauss_iff_const_mem (f : LaurentSeries L) {c : L} (hc : c ≠ 0) {x y : LaurentSeries A}
-    (hx : coeffMap (IsLocalRing.residue A) x ≠ 0) (hy : coeffMap (IsLocalRing.residue A) y ≠ 0)
-    (hf : f * coeffMap A.subtype y = HahnSeries.C c * coeffMap A.subtype x) :
-    (∃ x' y' : LaurentSeries A, coeffMap (IsLocalRing.residue A) y' ≠ 0 ∧
-        f * coeffMap A.subtype y' = coeffMap A.subtype x') ↔ c ∈ A := by
-  constructor
-  · rintro ⟨x', y', hy', hf'⟩
-    by_contra hcA
-
-    have hnu : c⁻¹ ∈ A.nonunits := (ValuationSubring.inv_mem_nonunits_iff A).mpr (Or.inr hcA)
-    obtain ⟨hcinv, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp hnu
-    have hres : IsLocalRing.residue A ⟨c⁻¹, hcinv⟩ = 0 := (IsLocalRing.residue_eq_zero_iff _).mpr hmax
-
-    have hkey : coeffMap A.subtype (x * y') = coeffMap A.subtype (HahnSeries.C ⟨c⁻¹, hcinv⟩ * x' * y) := by
-      rw [map_mul, map_mul, map_mul, coeffMap_subtype_C]
-      have h1 : HahnSeries.C c * (coeffMap A.subtype x * coeffMap A.subtype y') =
-          coeffMap A.subtype x' * coeffMap A.subtype y := by
-        calc HahnSeries.C c * (coeffMap A.subtype x * coeffMap A.subtype y')
-            = (HahnSeries.C c * coeffMap A.subtype x) * coeffMap A.subtype y' := by ring
-          _ = f * coeffMap A.subtype y * coeffMap A.subtype y' := by rw [hf]
-          _ = (f * coeffMap A.subtype y') * coeffMap A.subtype y := by ring
-          _ = coeffMap A.subtype x' * coeffMap A.subtype y := by rw [hf']
-      calc coeffMap A.subtype x * coeffMap A.subtype y'
-          = HahnSeries.C (c⁻¹ * c) * (coeffMap A.subtype x * coeffMap A.subtype y') := by
-            rw [inv_mul_cancel₀ hc, map_one, one_mul]
-        _ = HahnSeries.C (c⁻¹ : L) * (HahnSeries.C c * (coeffMap A.subtype x * coeffMap A.subtype y')) := by
-            rw [map_mul, mul_assoc]
-        _ = HahnSeries.C (c⁻¹ : L) * coeffMap A.subtype x' * coeffMap A.subtype y := by
-            rw [h1, mul_assoc]
-    have hkey' := congrArg (coeffMap (IsLocalRing.residue A)) (coeffMap_subtype_injective A hkey)
-    rw [map_mul, map_mul, map_mul, coeffMap_C, hres, map_zero, zero_mul, zero_mul] at hkey'
-    exact mul_ne_zero hx hy' hkey'
-  · intro hcA
-    refine ⟨HahnSeries.C ⟨c, hcA⟩ * x, y, hy, ?_⟩
-    rw [map_mul, coeffMap_subtype_C]
-    exact hf
-
 end Read
 
 section Modular
@@ -467,51 +425,6 @@ theorem residue_eq_one_of_pow_char_eq_one {A : Type*} [CommRing A] [IsLocalRing 
   have h2 : (residue A u - 1) ^ p = 0 := by
     rw [sub_pow_char (residue A u) 1, h1, one_pow, sub_self]
   exact sub_eq_zero.mp ((pow_eq_zero_iff (Fact.out : p.Prime).ne_zero).mp h2)
-
-theorem isAlgebraic_of_forall_mem {κ E : Type*} [Field κ] [Field E] [Algebra κ E]
-    (K₁ : IntermediateField κ E) (S : Subfield E) (h : ∀ x : E, x ∈ K₁ → x ∈ S)
-    [Algebra.IsAlgebraic K₁ E] : Algebra.IsAlgebraic S E := by
-  let φ : K₁ →+* S :=
-    { toFun := fun x => ⟨(x : E), h x x.2⟩
-      map_one' := rfl
-      map_mul' := fun _ _ => rfl
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
-  letI : Algebra K₁ S := φ.toAlgebra
-  haveI : IsScalarTower K₁ S E := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
-  refine Algebra.IsAlgebraic.extendScalars (R := K₁) (S := S) (A := E) ?_
-  intro a b hab
-  exact Subtype.ext (congrArg Subtype.val hab :)
-
-open scoped IntermediateField.algebraAdjoinAdjoin in
-
-theorem isAlgebraic_adjoin_of_transcendental {κ : Type*} {E : Type} [Field κ] [Field E] [Algebra κ E]
-    (t : E) [FiniteDimensional ↥(IntermediateField.adjoin κ ({t} : Set E)) E]
-    (y : E) (hy : Transcendental κ y) :
-    Algebra.IsAlgebraic ↥(IntermediateField.adjoin κ ({y} : Set E)) E := by
-  haveI : Algebra.IsAlgebraic ↥(IntermediateField.adjoin κ ({t} : Set E)) E :=
-    Algebra.IsAlgebraic.of_finite _ _
-  haveI : Algebra.IsAlgebraic ↥(Algebra.adjoin κ ({t} : Set E)) E :=
-    Algebra.IsAlgebraic.trans (R := ↥(Algebra.adjoin κ ({t} : Set E)))
-      (S := ↥(IntermediateField.adjoin κ ({t} : Set E))) (A := E)
-  have h1 : Algebra.trdeg κ E ≤ 1 := by
-    have h := Algebra.IsAlgebraic.trdeg_le_cardinalMk κ ({t} : Set E)
-    rwa [Cardinal.mk_singleton] at h
-  have hind : AlgebraicIndependent κ ![y] := algebraicIndependent_iff_transcendental.mpr hy
-  have hb : IsTranscendenceBasis κ ![y] :=
-    hind.isTranscendenceBasis_of_trdeg_le_of_finite (by rw [Cardinal.mk_fin, Nat.cast_one]; exact h1)
-  have halg := hb.isAlgebraic_field
-  have hr : Set.range ![y] = ({y} : Set E) := by
-    ext z
-    simp only [Set.mem_range, Set.mem_singleton_iff]
-    constructor
-    · rintro ⟨i, rfl⟩
-      fin_cases i
-      rfl
-    · rintro rfl
-      exact ⟨0, rfl⟩
-  rw [hr] at halg
-  exact halg
 
 def toAlgHomOfC {κ : Type*} [Field κ] (T : LaurentSeries κ →+* LaurentSeries κ)
     (hT : ∀ r : κ, T (algebraMap κ (LaurentSeries κ) r) = algebraMap κ (LaurentSeries κ) r) :

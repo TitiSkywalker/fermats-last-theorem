@@ -63,14 +63,6 @@ section Restrict
 
 variable {X₁ X : Scheme.{u}} (v : X₁ ⟶ X)
 
-theorem isIso_morphismRestrict_of_le {U W : X.Opens} (hW : IsIso (v ∣_ W)) (h : U ≤ W) : IsIso (v ∣_ U) := by
-  have hUeq : W.ι ''ᵁ (W.ι ⁻¹ᵁ U) = U := by
-    rw [Scheme.Hom.image_preimage_eq_opensRange_inf, Scheme.Opens.opensRange_ι, inf_eq_right.mpr h]
-  have h1 : (MorphismProperty.isomorphisms Scheme.{u}) ((v ∣_ W) ∣_ (W.ι ⁻¹ᵁ U)) :=
-    IsZariskiLocalAtTarget.restrict (P := MorphismProperty.isomorphisms Scheme.{u}) hW _
-  rwa [(MorphismProperty.isomorphisms Scheme.{u}).arrow_mk_iso_iff
-    (morphismRestrictRestrict _ _ _ ≪≫ morphismRestrictEq _ hUeq)] at h1
-
 theorem isIso_pullback_snd_of_range_subset {T : Scheme.{u}} (k : T ⟶ X) (W : X.Opens) (hW : IsIso (v ∣_ W))
     (hk : ∀ t : T, k t ∈ W) : IsIso (pullback.snd v k) := by
   have hr : Set.range k ⊆ Set.range W.ι := by
@@ -220,14 +212,9 @@ variable {X : Scheme.{u}} (f : X ⟶ Spec (CommRingCat.of R))
 def XK : X.Opens :=
   f ⁻¹ᵁ ⟨{IsLocalRing.closedPoint R}ᶜ, (IsLocalRing.isClosed_singleton_closedPoint R).isOpen_compl⟩
 
-theorem mem_XK {x : X} : x ∈ XK f ↔ f x ≠ IsLocalRing.closedPoint R := Iff.rfl
-
 variable (Y : ℕ → Set X) (hY : ∀ i, IsClosed (Y i))
 
 def C (m : ℕ) : X.Opens := ⟨(Y m)ᶜ, (hY m).isOpen_compl⟩
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-theorem mem_C {m : ℕ} {x : X} : x ∈ C Y hY m ↔ x ∉ Y m := Iff.rfl
 
 theorem XK_le_C (hYs : ∀ m, ∀ y ∈ Y m, f y = IsLocalRing.closedPoint R) (m : ℕ) : XK f ≤ C Y hY m :=
   fun x hx hxY => hx (hYs m x hxY)

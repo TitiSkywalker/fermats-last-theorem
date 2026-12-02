@@ -27,13 +27,6 @@ theorem maximalIdeal_eq_span_smul_of_eq_span {ϖ : R}
   conv_lhs => rw [← pointwise_smul_maximalIdeal (G := G) σ, hϖ]
   rw [Ideal.pointwise_smul_span_singleton]
 
-omit [IsLocalRing R] in
-
-theorem irreducible_smul [IsDomain R] [IsDiscreteValuationRing R] {ϖ : R}
-    (hϖ : Irreducible ϖ) (σ : G) : Irreducible (σ • ϖ) :=
-  (IsDiscreteValuationRing.irreducible_iff_uniformizer _).mpr
-    (maximalIdeal_eq_span_smul_of_eq_span hϖ.maximalIdeal_eq σ)
-
 theorem exists_smul_uniformizer_eq_unit_mul [IsDomain R] {ϖ : R}
     (hϖ : maximalIdeal R = Ideal.span {ϖ}) (σ : G) :
     ∃ u : Rˣ, σ • ϖ = (u : R) * ϖ := by
@@ -76,19 +69,6 @@ theorem smul_uniformizer_unit_sub_one_mem_pow_of_mem_lowerRamificationGroup [IsD
   rw [hϖ, Ideal.span_singleton_pow, Ideal.mem_span_singleton]
   exact ⟨c, mul_right_cancel₀ hϖ0 hkey⟩
 
-theorem smul_uniformizer_unit_sub_one_mem_pow_succ_of_mem_lowerRamificationGroup_succ
-    [IsDomain R] {ϖ : R} (hϖ : maximalIdeal R = Ideal.span {ϖ}) (hϖ0 : ϖ ≠ 0) {σ : G} {u : Rˣ}
-    (hu : σ • ϖ = (u : R) * ϖ) {i : ℕ} (hσ : σ ∈ lowerRamificationGroup R G (i + 1)) :
-    (u : R) - 1 ∈ maximalIdeal R ^ (i + 1) :=
-  smul_uniformizer_unit_sub_one_mem_pow_of_mem_lowerRamificationGroup hϖ hϖ0 hu hσ
-
-theorem smul_uniformizer_unit_sub_one_mem_pow_of_mem_lowerRamificationGroup_of_irreducible
-    [IsDomain R] [IsDiscreteValuationRing R] {ϖ : R} (hϖ : Irreducible ϖ) {σ : G} {u : Rˣ}
-    (hu : σ • ϖ = (u : R) * ϖ) {i : ℕ} (hσ : σ ∈ lowerRamificationGroup R G i) :
-    (u : R) - 1 ∈ maximalIdeal R ^ i :=
-  smul_uniformizer_unit_sub_one_mem_pow_of_mem_lowerRamificationGroup hϖ.maximalIdeal_eq
-    hϖ.ne_zero hu hσ
-
 omit [IsLocalRing R] in
 
 theorem smul_uniformizer_unit_cocycle [IsDomain R] {ϖ : R} (hϖ0 : ϖ ≠ 0) {σ τ : G}
@@ -100,69 +80,6 @@ theorem smul_uniformizer_unit_cocycle [IsDomain R] {ϖ : R} (hϖ0 : ϖ ≠ 0) {�
   have h2 : (w : R) * ϖ = ((u : R) * (σ • (v : R))) * ϖ := by
     rw [← hw, h1]; ring
   exact mul_right_cancel₀ hϖ0 h2
-
-omit [IsLocalRing R] in
-
-theorem smul_uniformizer_unit_mul_smul_inv_unit [IsDomain R] {ϖ : R} (hϖ0 : ϖ ≠ 0) {σ : G}
-    {u v : Rˣ} (hu : σ • ϖ = (u : R) * ϖ) (hv : σ⁻¹ • ϖ = (v : R) * ϖ) :
-    (u : R) * (σ • (v : R)) = 1 := by
-  have hw : (σ * σ⁻¹) • ϖ = ((1 : Rˣ) : R) * ϖ := by
-    rw [mul_inv_cancel, one_smul, Units.val_one, one_mul]
-  have := smul_uniformizer_unit_cocycle hϖ0 hu hv hw
-  rw [← this, Units.val_one]
-
-theorem smul_uniformizer_unit_mul_sub_mul_mem_pow_succ [IsDomain R] {ϖ : R} (hϖ0 : ϖ ≠ 0)
-    {σ τ : G} {u v w : Rˣ} (hu : σ • ϖ = (u : R) * ϖ) (hv : τ • ϖ = (v : R) * ϖ)
-    (hw : (σ * τ) • ϖ = (w : R) * ϖ) {i : ℕ} (hσ : σ ∈ lowerRamificationGroup R G i) :
-    (w : R) - (u : R) * (v : R) ∈ maximalIdeal R ^ (i + 1) := by
-  have hcoc := smul_uniformizer_unit_cocycle hϖ0 hu hv hw
-  have hexp : (w : R) - (u : R) * (v : R) = (u : R) * (σ • (v : R) - (v : R)) := by
-    rw [hcoc]; ring
-  rw [hexp]
-  exact Ideal.mul_mem_left _ _ ((mem_lowerRamificationGroup.mp hσ) (v : R))
-
-theorem smul_uniformizer_unit_sub_mem_pow_succ_of_spans [IsDomain R] {ϖ ϖ' : R}
-    (hϖ : maximalIdeal R = Ideal.span {ϖ}) (hϖ' : maximalIdeal R = Ideal.span {ϖ'})
-    (hϖ0 : ϖ ≠ 0) {σ : G} {u u' : Rˣ} (hu : σ • ϖ = (u : R) * ϖ)
-    (hu' : σ • ϖ' = (u' : R) * ϖ') {i : ℕ} (hσ : σ ∈ lowerRamificationGroup R G i) :
-    (u' : R) - (u : R) ∈ maximalIdeal R ^ (i + 1) := by
-  have hσ' : ∀ x : R, σ • x - x ∈ maximalIdeal R ^ (i + 1) := mem_lowerRamificationGroup.mp hσ
-
-  obtain ⟨c, hc⟩ := Ideal.span_singleton_eq_span_singleton.mp (hϖ.symm.trans hϖ')
-
-  have h1 : σ • ϖ' = ((u : R) * ϖ) * (σ • (c : R)) := by
-    rw [← hc, smul_mul', hu]
-  have hkey : ((u : R) * (σ • (c : R))) * ϖ = ((u' : R) * (c : R)) * ϖ := by
-    calc ((u : R) * (σ • (c : R))) * ϖ = ((u : R) * ϖ) * (σ • (c : R)) := by ring
-      _ = σ • ϖ' := h1.symm
-      _ = (u' : R) * ϖ' := hu'
-      _ = (u' : R) * (ϖ * (c : R)) := by rw [← hc]
-      _ = ((u' : R) * (c : R)) * ϖ := by ring
-  have hkey' : (u : R) * (σ • (c : R)) = (u' : R) * (c : R) := mul_right_cancel₀ hϖ0 hkey
-  have hu'eq : (u' : R) = (u : R) * (σ • (c : R)) * ((c⁻¹ : Rˣ) : R) := by
-    rw [hkey', mul_assoc, Units.mul_inv, mul_one]
-  have hfinal : (u' : R) - (u : R) =
-      ((u : R) * ((c⁻¹ : Rˣ) : R)) * (σ • (c : R) - (c : R)) := by
-    calc (u' : R) - (u : R)
-        = (u : R) * (σ • (c : R)) * ((c⁻¹ : Rˣ) : R)
-            - (u : R) * (((c⁻¹ : Rˣ) : R) * (c : R)) := by
-          rw [Units.inv_mul, mul_one, ← hu'eq]
-      _ = ((u : R) * ((c⁻¹ : Rˣ) : R)) * (σ • (c : R) - (c : R)) := by ring
-  rw [hfinal]
-  exact Ideal.mul_mem_left _ _ (hσ' (c : R))
-
-theorem smul_uniformizer_unit_mul_inv_sub_one_mem_pow_succ_of_spans [IsDomain R] {ϖ ϖ' : R}
-    (hϖ : maximalIdeal R = Ideal.span {ϖ}) (hϖ' : maximalIdeal R = Ideal.span {ϖ'})
-    (hϖ0 : ϖ ≠ 0) {σ : G} {u u' : Rˣ} (hu : σ • ϖ = (u : R) * ϖ)
-    (hu' : σ • ϖ' = (u' : R) * ϖ') {i : ℕ} (hσ : σ ∈ lowerRamificationGroup R G i) :
-    (u' : R) * ((u⁻¹ : Rˣ) : R) - 1 ∈ maximalIdeal R ^ (i + 1) := by
-  have h := smul_uniformizer_unit_sub_mem_pow_succ_of_spans hϖ hϖ' hϖ0 hu hu' hσ
-  have hexp : (u' : R) * ((u⁻¹ : Rˣ) : R) - 1 = ((u' : R) - (u : R)) * ((u⁻¹ : Rˣ) : R) := by
-    calc (u' : R) * ((u⁻¹ : Rˣ) : R) - 1
-        = (u' : R) * ((u⁻¹ : Rˣ) : R) - (u : R) * ((u⁻¹ : Rˣ) : R) := by rw [Units.mul_inv]
-      _ = ((u' : R) - (u : R)) * ((u⁻¹ : Rˣ) : R) := by ring
-  rw [hexp]
-  exact Ideal.mul_mem_right _ _ h
 
 theorem mem_lowerRamificationGroup_of_smul_uniformizer_unit_sub_one_mem_pow {ϖ : R}
     (hϖm : ϖ ∈ maximalIdeal R) {σ : G} (hdvd : ∀ x : R, σ • ϖ - ϖ ∣ σ • x - x) {u : Rˣ}
@@ -178,47 +95,11 @@ theorem mem_lowerRamificationGroup_of_smul_uniformizer_unit_sub_one_mem_pow {ϖ 
   rw [hd]
   exact Ideal.mul_mem_right _ _ hϖstep
 
-theorem mem_lowerRamificationGroup_iff_smul_uniformizer_unit_sub_one_mem_pow [IsDomain R]
-    {ϖ : R} (hϖ : maximalIdeal R = Ideal.span {ϖ}) (hϖ0 : ϖ ≠ 0) {σ : G}
-    (hdvd : ∀ x : R, σ • ϖ - ϖ ∣ σ • x - x) {u : Rˣ} (hu : σ • ϖ = (u : R) * ϖ) {i : ℕ} :
-    σ ∈ lowerRamificationGroup R G i ↔ (u : R) - 1 ∈ maximalIdeal R ^ i := by
-  constructor
-  · exact fun hσ =>
-      smul_uniformizer_unit_sub_one_mem_pow_of_mem_lowerRamificationGroup hϖ hϖ0 hu hσ
-  · refine fun hmem =>
-      mem_lowerRamificationGroup_of_smul_uniformizer_unit_sub_one_mem_pow ?_ hdvd hu hmem
-    rw [hϖ]
-    exact Ideal.mem_span_singleton_self ϖ
-
-theorem mem_lowerRamificationGroup_succ_iff_smul_uniformizer_unit_sub_one_mem_pow_succ
-    [IsDomain R] {ϖ : R} (hϖ : maximalIdeal R = Ideal.span {ϖ}) (hϖ0 : ϖ ≠ 0) {σ : G}
-    (hdvd : ∀ x : R, σ • ϖ - ϖ ∣ σ • x - x) {u : Rˣ} (hu : σ • ϖ = (u : R) * ϖ) {i : ℕ} :
-    σ ∈ lowerRamificationGroup R G (i + 1) ↔ (u : R) - 1 ∈ maximalIdeal R ^ (i + 1) :=
-  mem_lowerRamificationGroup_iff_smul_uniformizer_unit_sub_one_mem_pow hϖ hϖ0 hdvd hu
-
 end IsLocalRing
 
 namespace ValuationSubring
 
 variable {K L : Type*} [Field K] [Field L] [Algebra K L] {A : ValuationSubring L}
-
-theorem exists_smul_uniformizer_eq_unit_mul {ϖ : A}
-    (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ}) (σ : A.decompositionSubgroup K) :
-    ∃ u : Aˣ, σ • ϖ = (u : A) * ϖ :=
-  IsLocalRing.exists_smul_uniformizer_eq_unit_mul hϖ σ
-
-theorem smul_uniformizer_unit_sub_one_mem_pow_of_mem_lowerRamificationGroup {ϖ : A}
-    (hϖ : IsLocalRing.maximalIdeal A = Ideal.span {ϖ}) (hϖ0 : ϖ ≠ 0)
-    {σ : A.decompositionSubgroup K} {u : Aˣ} (hu : σ • ϖ = (u : A) * ϖ) {i : ℕ}
-    (hσ : σ ∈ A.lowerRamificationGroup K i) :
-    (u : A) - 1 ∈ IsLocalRing.maximalIdeal A ^ i :=
-  IsLocalRing.smul_uniformizer_unit_sub_one_mem_pow_of_mem_lowerRamificationGroup hϖ hϖ0 hu hσ
-
-theorem smul_uniformizer_unit_cocycle {ϖ : A} (hϖ0 : ϖ ≠ 0)
-    {σ τ : A.decompositionSubgroup K} {u v w : Aˣ} (hu : σ • ϖ = (u : A) * ϖ)
-    (hv : τ • ϖ = (v : A) * ϖ) (hw : (σ * τ) • ϖ = (w : A) * ϖ) :
-    (w : A) = (u : A) * (σ • (v : A)) :=
-  IsLocalRing.smul_uniformizer_unit_cocycle hϖ0 hu hv hw
 
 end ValuationSubring
 

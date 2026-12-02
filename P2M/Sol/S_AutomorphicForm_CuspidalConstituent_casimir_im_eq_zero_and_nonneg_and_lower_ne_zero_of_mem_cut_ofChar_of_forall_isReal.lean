@@ -88,10 +88,6 @@ theorem setIntegral_smul_mul_conj (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (a : ℂ) 
   simp only [Pi.smul_apply, smul_eq_mul]
   ring
 
-theorem setIntegral_zero_fun (𝓕 : Set (AdelicGL2 (𝓞 K) K)) :
-    ∫ g in 𝓕, ‖(0 : AdelicGL2 (𝓞 K) K → ℂ) g‖ ^ 2 ∂(adelicGLHaar (Fin 2) (𝓞 K) K) = 0 := by
-  simp
-
 theorem peterssonIntegral_zero_eq (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (u : AdelicGL2 (𝓞 K) K → ℂ) :
     peterssonIntegral K 0 𝓕 u u = ∫ g in 𝓕, u g * conj (u g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) := by
   unfold peterssonIntegral

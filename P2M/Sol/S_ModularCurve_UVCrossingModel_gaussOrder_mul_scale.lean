@@ -123,66 +123,6 @@ theorem coeff_X_mul_X_mul (G : MvPowerSeries (Fin 2) W) (d : Fin 2 →₀ ℕ) :
     simp [ij]
   · rw [if_neg (fun h' => h (hle.1 h')), if_neg h]
 
-theorem exists_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) :
-    ∃ ab : PowerSeries W × PowerSeries W,
-      PowerSeries.constantCoeff ab.2 = 0 ∧ mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x := by
-  classical
-  obtain ⟨F, rfl⟩ := mk_surjective (ϖ ^ e) x
-  set π : W := ϖ ^ e with hπdef
-  have hπ : π ∈ Ideal.span {ϖ} := by
-    rw [hπdef, ← Nat.sub_add_cancel he, pow_succ]
-    exact Ideal.mul_mem_left _ _ (Ideal.subset_span rfl)
-  let c : ℕ → ℕ → W := fun i j => MvPowerSeries.coeff (ij i j) F
-  obtain ⟨H, hH⟩ := exists_coherent c π hπ
-  let a : PowerSeries W := PowerSeries.mk fun i => H i 0
-  let b : PowerSeries W := PowerSeries.mk fun j => if j = 0 then 0 else H 0 j
-  let G : MvPowerSeries (Fin 2) W := fun d => H (d 0 + 1) (d 1 + 1)
-  refine ⟨(a, b), by simp [b], ?_⟩
-
-  symm
-  change Ideal.Quotient.mk _ F = Ideal.Quotient.mk _ (inU a + inV b)
-  rw [Ideal.Quotient.eq, Ideal.mem_span_singleton']
-  refine ⟨G, ?_⟩
-  rw [mul_comm]
-  ext d
-  rw [map_sub, sub_mul, map_sub, coeff_X_mul_X_mul, MvPowerSeries.coeff_C_mul, map_add, coeff_inU, coeff_inV]
-  have hc : MvPowerSeries.coeff d F = c (d 0) (d 1) := by
-    show _ = MvPowerSeries.coeff (ij (d 0) (d 1)) F
-    rw [← eq_ij d]
-  rw [hc]
-  simp only [a, b, PowerSeries.coeff_mk]
-  have hG : ∀ i j, MvPowerSeries.coeff (ij i j) G = H (i + 1) (j + 1) := by
-    intro i j
-    show G (ij i j) = _
-    simp only [G, ij_apply_zero, ij_apply_one]
-  have hGd : MvPowerSeries.coeff d G = H (d 0 + 1) (d 1 + 1) := rfl
-  rw [hGd]
-  have hrec := hH (d 0) (d 1)
-  by_cases h0 : d 0 = 0 <;> by_cases h1 : d 1 = 0
-  ·
-    rw [if_neg (by omega), if_pos h1, if_pos h0, if_pos h1, h0, h1]
-    rw [h0, h1] at hrec
-    rw [hrec]; ring
-  ·
-    rw [if_neg (by omega), if_neg h1, if_pos h0, if_neg h1, h0]
-    rw [h0] at hrec
-    rw [hrec]; ring
-  ·
-    rw [if_neg (by omega), if_pos h1, if_neg h0, h1]
-    rw [h1] at hrec
-    rw [hrec]; ring
-  ·
-    rw [if_pos ⟨by omega, by omega⟩, if_neg h1, if_neg h0, hG, Nat.sub_add_cancel (by omega),
-      Nat.sub_add_cancel (by omega), hrec]
-    ring
-
-theorem inU_sub (a a' : PowerSeries W) : inU (a - a') = inU a - inU a' := by
-  ext d; simp only [coeff_inU, map_sub]; split_ifs <;> simp
-
-theorem inV_sub (b b' : PowerSeries W) : inV (b - b') = inV b - inV b' := by
-  ext d; simp only [coeff_inV, map_sub]; split_ifs <;> simp
-
 theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
     (a b a' b' : PowerSeries W) (hb : PowerSeries.constantCoeff b = 0) (hb' : PowerSeries.constantCoeff b' = 0)
     (h : mk (ϖ ^ e) (inU a + inV b) = mk (ϖ ^ e) (inU a' + inV b')) : a = a' ∧ b = b' := by
@@ -241,16 +181,6 @@ theorem normalForm_unique (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ
       simp only [map_sub, map_add, coeff_inU, coeff_inV, ij_apply_zero, ij_apply_one, if_true,
         if_neg (Nat.pos_iff_ne_zero.mp hj), zero_add] at h
       exact sub_eq_zero.mp h
-
-theorem existsUnique_normalForm (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W] (e : ℕ) (he : 1 ≤ e)
-    (x : UVCrossingModel W (ϖ ^ e)) :
-    ∃! ab : PowerSeries W × PowerSeries W,
-      PowerSeries.constantCoeff ab.2 = 0 ∧ mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x := by
-  obtain ⟨ab, hb, hx⟩ := exists_normalForm ϖ e he x
-  refine ⟨ab, ⟨hb, hx⟩, ?_⟩
-  rintro ⟨a', b'⟩ ⟨hb', hx'⟩
-  obtain ⟨ha, hbb⟩ := normalForm_unique ϖ e he a' b' ab.1 ab.2 hb' hb (hx'.trans hx.symm)
-  exact Prod.ext ha hbb
 
 end AnnulusNF
 
@@ -520,30 +450,6 @@ namespace AnnulusStepA
 open ModularCurve ModularCurve.UVCrossingModel Finset AnnulusNF AnnulusG1
 
 variable {W : Type*} [CommRing W]
-
-theorem exists_normalForm_gaussOrder_eq (v : AddValuation W ℕ∞) (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W]
-    (e : ℕ) (he : 1 ≤ e) (hπ : ((e : ℕ) : ℕ∞) ≤ v (ϖ ^ e)) (x : UVCrossingModel W (ϖ ^ e)) :
-    ∃ ab : PowerSeries W × PowerSeries W,
-      PowerSeries.constantCoeff ab.2 = 0 ∧ mk (ϖ ^ e) (inU ab.1 + inV ab.2) = x ∧
-      ∀ t, t ≤ e → gaussOrder v (ϖ ^ e) e t x = repGaussOrder v e t (inU ab.1 + inV ab.2) := by
-  classical
-  obtain ⟨F₀, rfl⟩ := mk_surjective (ϖ ^ e) x
-  obtain ⟨H, hH, hmk⟩ := exists_normalForm_rec ϖ e he F₀
-  set a : PowerSeries W := PowerSeries.mk fun i => H i 0 with ha
-  set b : PowerSeries W := PowerSeries.mk fun j => if j = 0 then 0 else H 0 j with hb
-  have hb0 : PowerSeries.constantCoeff b = 0 := by simp [hb]
-  refine ⟨(a, b), hb0, hmk, fun t ht => le_antisymm ?_ ?_⟩
-  · rw [gaussOrder_le_iff]
-    intro F hF
-    obtain ⟨H', hH', hmk'⟩ := exists_normalForm_rec ϖ e he F
-    have huniq := normalForm_unique ϖ e he (PowerSeries.mk fun i => H' i 0)
-      (PowerSeries.mk fun j => if j = 0 then 0 else H' 0 j) a b (by simp) hb0
-      (by rw [hmk', hF, ← hmk])
-    have hle := repGaussOrder_le_normalForm v (ϖ ^ e) e t he ht hπ F hH'
-    rw [huniq.1, huniq.2] at hle
-    exact hle
-  · have := repGaussOrder_le_gaussOrder v (ϖ ^ e) e t (inU a + inV b)
-    rwa [hmk] at this
 
 theorem exists_normalForm_gaussOrder_eq_weight (v : AddValuation W ℕ∞) (ϖ : W)
     [IsAdicComplete (Ideal.span {ϖ}) W]
@@ -895,11 +801,6 @@ theorem gaussOrder_mul_weight (v : AddValuation W ℕ∞) (ϖ : W) [IsAdicComple
     gaussOrder v (ϖ ^ e) E t (x * y) = gaussOrder v (ϖ ^ e) E t x + gaussOrder v (ϖ ^ e) E t y :=
   le_antisymm (gaussOrder_mul_le v ϖ e he E t hE ht hπ x y) (gaussOrder_add_le_gaussOrder_mul v _ E t x y)
 
-theorem gaussOrder_mul' (v : AddValuation W ℕ∞) (ϖ : W) [IsAdicComplete (Ideal.span {ϖ}) W]
-    (e t : ℕ) (he : 1 ≤ e) (ht : t ≤ e) (hϖ : v ϖ = 1) (x y : UVCrossingModel W (ϖ ^ e)) :
-    gaussOrder v (ϖ ^ e) e t (x * y) = gaussOrder v (ϖ ^ e) e t x + gaussOrder v (ϖ ^ e) e t y :=
-  gaussOrder_mul_weight v ϖ e he e t he ht (by rw [v.map_pow, hϖ, nsmul_eq_mul, mul_one]) x y
-
 noncomputable def scaledAddVal (W : Type*) [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
     (q : ℕ) (hq : 1 ≤ q) : AddValuation W ℕ∞ :=
   AddValuation.of (fun w => (q : ℕ∞) * IsDiscreteValuationRing.addVal W w)
@@ -944,20 +845,6 @@ theorem gaussOrder_mul_scale
   have := gaussOrder_mul_weight (scaledAddVal W q hq) ϖ e he (q * e) p
     (le_trans hq (Nat.le_mul_of_pos_right q he)) hp hπ x y
   rwa [scaledAddVal_apply] at this
-
-theorem gaussOrder_mul
-    {W : Type*} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W]
-    [IsAdicComplete (IsLocalRing.maximalIdeal W) W]
-    (ϖ : W) (hϖ : Irreducible ϖ) (e t : ℕ) (he : 1 ≤ e) (ht : t ≤ e)
-    (x y : UVCrossingModel W (ϖ ^ e)) :
-    gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t (x * y) =
-      gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t x +
-        gaussOrder (IsDiscreteValuationRing.addVal W) (ϖ ^ e) e t y := by
-  have hmax : IsLocalRing.maximalIdeal W = Ideal.span {ϖ} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ
-  haveI : IsAdicComplete (Ideal.span {ϖ}) W :=
-    hmax ▸ (inferInstance : IsAdicComplete (IsLocalRing.maximalIdeal W) W)
-  exact gaussOrder_mul' _ ϖ e t he ht (IsDiscreteValuationRing.addVal_uniformizer hϖ) x y
 
 end AnnulusG1eq
 

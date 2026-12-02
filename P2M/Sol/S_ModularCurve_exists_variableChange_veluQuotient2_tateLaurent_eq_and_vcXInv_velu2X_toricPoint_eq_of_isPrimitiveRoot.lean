@@ -26,93 +26,14 @@ namespace Arith
 
 open CyclotomicUniv
 
-theorem twentyfour_dvd {ℓ : ℕ} (hℓ : Odd ℓ) : 24 ∣ (ℓ ^ 2 - 1) * ℓ := by
-  obtain ⟨k, rfl⟩ := hℓ
-  have h : (2 * k + 1) ^ 2 - 1 = 4 * (k * (k + 1)) := by
-    have : (2 * k + 1) ^ 2 = 4 * (k * (k + 1)) + 1 := by ring
-    omega
-  rw [h]
-
-  have h2 : 2 ∣ k * (k + 1) := (Nat.even_mul_succ_self k).two_dvd
-  have h3 : 3 ∣ k * (k + 1) * (2 * k + 1) := by
-    have : k % 3 = 0 ∨ k % 3 = 1 ∨ k % 3 = 2 := by omega
-    rcases this with h | h | h
-    · exact Dvd.dvd.mul_right (Dvd.dvd.mul_right (Nat.dvd_of_mod_eq_zero h) _) _
-    · apply Nat.dvd_of_mod_eq_zero
-      have : (2 * k + 1) % 3 = 0 := by omega
-      rw [Nat.mul_mod, this, Nat.mul_zero, Nat.zero_mod]
-    · apply Nat.dvd_of_mod_eq_zero
-      have : (k + 1) % 3 = 0 := by omega
-      rw [Nat.mul_mod, Nat.mul_mod k, this, Nat.mul_zero, Nat.zero_mod, Nat.zero_mul, Nat.zero_mod]
-  obtain ⟨a, ha⟩ := h2
-  have h3' : 3 ∣ a * (2 * k + 1) := by
-    have : k * (k + 1) * (2 * k + 1) = 2 * (a * (2 * k + 1)) := by rw [ha]; ring
-    rw [this] at h3
-    exact (Nat.Coprime.dvd_mul_left (by norm_num)).mp h3
-  obtain ⟨b, hb⟩ := h3'
-  refine ⟨b, ?_⟩
-  calc 4 * (k * (k + 1)) * (2 * k + 1) = 8 * (a * (2 * k + 1)) := by rw [ha]; ring
-    _ = 24 * b := by rw [hb]; ring
-
-theorem twelve_dvd {ℓ : ℕ} (hℓ : Odd ℓ) : 12 ∣ (ℓ ^ 2 - 1) * ℓ :=
-  dvd_trans (by norm_num) (twentyfour_dvd hℓ)
-
-theorem cast_div_twelve {F : Type*} [Field F] [CharZero F] {ℓ : ℕ} (hℓ : Odd ℓ) :
-    (((ℓ ^ 2 - 1) * ℓ / 12 : ℕ) : F) = (((ℓ : F) ^ 2 - 1) * ℓ) / 12 := by
-  rw [Nat.cast_div (twelve_dvd hℓ) (by norm_num)]
-  have h1 : 1 ≤ ℓ ^ 2 := Nat.one_le_pow _ _ hℓ.pos
-  push_cast [Nat.cast_sub h1]
-  ring
-
-theorem cast_div_twentyfour {F : Type*} [Field F] [CharZero F] {ℓ : ℕ} (hℓ : Odd ℓ) :
-    (((ℓ ^ 2 - 1) * ℓ / 24 : ℕ) : F) = (((ℓ : F) ^ 2 - 1) * ℓ) / 24 := by
-  rw [Nat.cast_div (twentyfour_dvd hℓ) (by norm_num)]
-  have h1 : 1 ≤ ℓ ^ 2 := Nat.one_le_pow _ _ hℓ.pos
-  push_cast [Nat.cast_sub h1]
-  ring
-
-theorem cast_div_two {F : Type*} [Field F] [CharZero F] {ℓ : ℕ} (hℓ : Odd ℓ) :
-    (((ℓ - 1) / 2 : ℕ) : F) = ((ℓ : F) - 1) / 2 := by
-  obtain ⟨k, rfl⟩ := hℓ
-  rw [show (2 * k + 1 - 1) / 2 = k by omega, eq_div_iff (two_ne_zero' F)]
-  push_cast
-  ring
-
 section Consts
 
 variable (N : ℕ) {ℓ : ℕ} (h : ℓ ∣ N)
-
-noncomputable def rB : base N := invNat N ℓ h * (((ℓ ^ 2 - 1) * ℓ / 12 : ℕ) : base N)
-
-noncomputable def sB (ℓ : ℕ) : base N := (((ℓ - 1) / 2 : ℕ) : base N)
 
 noncomputable def tB : base N := -(invNat N ℓ h * (((ℓ ^ 2 - 1) * ℓ / 24 : ℕ) : base N))
 
 variable {N} [NeZero N] {F : Type*} [Field F] {z : F} (hz : IsPrimitiveRoot z N)
 include hz
-
-theorem lift_rB : lift hz (rB N h) = (((ℓ ^ 2 - 1) * ℓ / 12 : ℕ) : F) * (ℓ : F)⁻¹ := by
-  rw [rB, map_mul, lift_invNat, map_natCast, mul_comm]
-
-theorem lift_sB : lift hz (sB N ℓ) = (((ℓ - 1) / 2 : ℕ) : F) := by
-  rw [sB, map_natCast]
-
-theorem lift_tB : lift hz (tB N h) = -((((ℓ ^ 2 - 1) * ℓ / 24 : ℕ) : F) * (ℓ : F)⁻¹) := by
-  rw [tB, map_neg, map_mul, lift_invNat, map_natCast, mul_comm]
-
-theorem lift_rB_of_charZero [CharZero F] (hℓ : Odd ℓ) : lift hz (rB N h) = ((ℓ : F) ^ 2 - 1) / 12 := by
-  rw [lift_rB h hz, cast_div_twelve hℓ]
-  have hℓ0 : (ℓ : F) ≠ 0 := Nat.cast_ne_zero.mpr hℓ.pos.ne'
-  field_simp
-
-theorem lift_sB_of_charZero [CharZero F] (hℓ : Odd ℓ) : lift hz (sB N ℓ) = ((ℓ : F) - 1) / 2 := by
-  rw [lift_sB hz, cast_div_two hℓ]
-
-theorem lift_tB_of_charZero [CharZero F] (hℓ : Odd ℓ) : lift hz (tB N h) = -(((ℓ : F) ^ 2 - 1) / 24) := by
-  rw [lift_tB h hz, cast_div_twentyfour hℓ]
-  have hℓ0 : (ℓ : F) ≠ 0 := Nat.cast_ne_zero.mpr hℓ.pos.ne'
-  congr 1
-  field_simp
 
 end Consts
 
@@ -286,12 +207,6 @@ theorem injOn_kernel (hℓ2 : ℓ ≠ 2) (p : ℕ) :
   exact toricPoint_fst_ne F p (hone k (by omega) (by obtain ⟨t, rfl⟩ := hodd; omega))
     (hone k' (by omega) (by obtain ⟨t, rfl⟩ := hodd; omega)) h1 h2 (congrArg Prod.fst h)
 
-theorem card_image_kernel (hℓ2 : ℓ ≠ 2) (p : ℕ) :
-    (((Finset.Icc 1 (ℓ / 2)).image fun k => tateToricPoint Bs p ((ζUnit N ^ (N / ℓ)) ^ k)).image
-        (Prod.map (coeffMap (lift hz)) (coeffMap (lift hz)))).card =
-      ((Finset.Icc 1 (ℓ / 2)).image fun k => tateToricPoint Bs p ((ζUnit N ^ (N / ℓ)) ^ k)).card :=
-  Finset.card_image_of_injOn (injOn_kernel N hz hℓN hℓ hℓ2 p)
-
 omit hz in
 
 theorem isUnit_sub_kernel (p : ℕ) {n : ℕ} (hn : ¬ N ∣ n * ℓ) :
@@ -338,20 +253,6 @@ private theorem _root_.TateTransfer.Shared.map_veluYR (hℓ2 : ℓ ≠ 2) {n : �
     show coeffMap (lift hz) (tateToricPoint Bs m (ζUnit N ^ n)).2 = (toricPoint F m (z ^ n)).2 from congrArg Prod.snd hP]
 
 p2m_export "TateTransfer.Shared" "map_veluYR"
-
-theorem map_veluQuotient (hℓ2 : ℓ ≠ 2) (C : VariableChange (LaurentSeries Bs))
-    :
-    (C • ((tateLaurent Bs).map (qExpand Bs m)).veluQuotient
-        ((Finset.Icc 1 (ℓ / 2)).image fun k => tateToricPoint Bs m ((ζUnit N ^ (N / ℓ)) ^ k))).map (coeffMap (lift hz)) =
-      (C.map (coeffMap (lift hz))) • ((tateLaurent F).map (qExpand F m)).veluQuotient
-        ((Finset.Icc 1 (ℓ / 2)).image fun k => toricPoint F m ((z ^ (N / ℓ)) ^ k)) := by
-  rw [← map_variableChange, ← map_veluQuotient_image _ _ _ (card_image_kernel N hz hℓN hℓ hℓ2 m),
-    tateLaurent_map_qExpand_map_coeffMap, image_kernel N hz hℓN hℓ]
-
-theorem map_tateToricPoint_pow {n : ℕ} (hn : ¬ N ∣ n * ℓ) :
-    Prod.map (coeffMap (lift hz)) (coeffMap (lift hz)) (tateToricPoint Bs (m * ℓ) ((ζUnit N ^ n) ^ ℓ)) =
-      toricPoint F (m * ℓ) ((z ^ n) ^ ℓ) := by
-  rw [← pow_mul, map_tateToricPoint N hz (m * ℓ) hn, pow_mul]
 
 end
 

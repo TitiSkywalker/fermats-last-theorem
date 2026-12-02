@@ -17,9 +17,6 @@ variable (K : Type u) [Field K] [NumberField K]
 
 def idealCount (n : ℕ) : ℕ := Nat.card {I : Ideal (𝓞 K) // Ideal.absNorm I = n}
 
-theorem dedekindZeta_eq_LSeries (z : ℂ) :
-    dedekindZeta K z = LSeries (fun n => (idealCount K n : ℂ)) z := rfl
-
 scoped instance finite_fiber (n : ℕ) : Finite {I : Ideal (𝓞 K) // Ideal.absNorm I = n} :=
   (Ideal.finite_setOf_absNorm_eq n).to_subtype
 
@@ -98,25 +95,6 @@ theorem summable_absNorm_cpow {z : ℂ} (hz : 1 < z.re) :
     Summable fun I : Ideal (𝓞 K) => ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z) :=
   (summable_norm_absNorm_cpow K hz).of_norm
 
-theorem tsum_absNorm_cpow_eq_dedekindZeta {z : ℂ} (hz : 1 < z.re) :
-    ∑' I : Ideal (𝓞 K), ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z) = dedekindZeta K z := by
-  have hz0 : -z ≠ 0 := neg_ne_zero.mpr fun h => by rw [h, Complex.zero_re] at hz; linarith
-  set e := Equiv.sigmaFiberEquiv (Ideal.absNorm : Ideal (𝓞 K) → ℕ) with he
-  have hs : Summable ((fun I : Ideal (𝓞 K) => ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z)) ∘ e) :=
-    e.summable_iff.mpr (summable_absNorm_cpow K hz)
-  have hfib : ∀ (n : ℕ) (c : {I : Ideal (𝓞 K) // Ideal.absNorm I = n}),
-      ((fun I : Ideal (𝓞 K) => ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z)) ∘ e) ⟨n, c⟩ = (n : ℂ) ^ (-z) :=
-    fun n c => by simp only [Function.comp_apply, he, Equiv.sigmaFiberEquiv, Equiv.coe_fn_mk, c.2]
-  rw [← e.tsum_eq, show (fun c => (fun I : Ideal (𝓞 K) => ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z)) (e c))
-      = (fun I : Ideal (𝓞 K) => ((Ideal.absNorm I : ℕ) : ℂ) ^ (-z)) ∘ e from rfl, hs.tsum_sigma,
-    dedekindZeta_eq_LSeries, LSeries]
-  refine tsum_congr fun n => ?_
-  simp_rw [hfib]
-  rw [tsum_fiber_const, nsmul_eq_mul, LSeries.term_def]
-  split_ifs with h0
-  · rw [h0, Nat.cast_zero, Complex.zero_cpow hz0, mul_zero]
-  · rw [Complex.cpow_neg, div_eq_mul_inv]
-
 abbrev Primes : Type u := {Q : Ideal (𝓞 K) // Prime Q}
 
 def primeSet (T : Finset (Primes K)) : Set (Ideal (𝓞 K)) :=
@@ -152,14 +130,6 @@ theorem norm_absNorm_cpow_neg_lt_one {s : ℂ} (hs : 0 < s.re) (Q : Primes K) :
   rw [Complex.norm_natCast_cpow_of_pos (by omega) (-s), Complex.neg_re]
   have h1 : (1 : ℝ) < (Ideal.absNorm Q.1 : ℕ) := by exact_mod_cast h2
   exact Real.rpow_lt_one_of_one_lt_of_neg h1 (by linarith)
-
-theorem one_sub_absNorm_cpow_ne_zero {s : ℂ} (hs : 0 < s.re) (Q : Primes K) :
-    (1 : ℂ) - ((Ideal.absNorm Q.1 : ℕ) : ℂ) ^ (-s) ≠ 0 := by
-  intro h
-  have hlt := norm_absNorm_cpow_neg_lt_one K hs Q
-  rw [sub_eq_zero] at h
-  rw [← h, norm_one] at hlt
-  exact lt_irrefl _ hlt
 
 theorem cpow_pow_natCast (m k : ℕ) (v : ℂ) :
     ((m ^ k : ℕ) : ℂ) ^ v = (((m : ℕ) : ℂ) ^ v) ^ k := by

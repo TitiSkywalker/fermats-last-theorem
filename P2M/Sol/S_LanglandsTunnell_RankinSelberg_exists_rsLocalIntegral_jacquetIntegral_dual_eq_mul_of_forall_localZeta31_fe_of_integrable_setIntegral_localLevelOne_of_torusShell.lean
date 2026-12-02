@@ -598,9 +598,6 @@ variable {p}
 variable {χ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ)} {f : GL (Fin 2) (p.adicCompletion ℚ) → ℂ}
   {w₀p : GL (Fin 2) (p.adicCompletion ℚ)} {b : ℕ}
 
-theorem upperUnipotent2_eq (x : p.adicCompletion ℚ) : upperUnipotent2 p x = (unipotentGL2 x : GL (Fin 2) (p.adicCompletion ℚ)) :=
-  Units.ext rfl
-
 theorem jacquet_law (ν : Measure (p.adicCompletion ℚ)) [ν.IsAddHaarMeasure]
     (x : p.adicCompletion ℚ) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
     (∫ y, f (w₀p * unipotentGL2 y * (unipotentGL2 x * g)) * (NumberField.StandardAddChar.psiLocal ℚ p)⁻¹ y ∂ν) =

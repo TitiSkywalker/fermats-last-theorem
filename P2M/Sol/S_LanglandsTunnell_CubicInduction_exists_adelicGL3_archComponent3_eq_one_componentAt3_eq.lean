@@ -95,10 +95,6 @@ noncomputable def adelicGL3 (y : GL (Fin 3) (v.adicCompletion K)) : GL (Fin 3) (
   val_inv := by rw [← adelicMat3_mul, ← Units.val_mul, mul_inv_cancel, Units.val_one, adelicMat3_one]
   inv_val := by rw [← adelicMat3_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, adelicMat3_one]
 
-theorem coe_adelicGL3 (y : GL (Fin 3) (v.adicCompletion K)) :
-    ((adelicGL3 R K v y : GL (Fin 3) (AdeleRing R K)) : Matrix (Fin 3) (Fin 3) (AdeleRing R K)) =
-      adelicMat3 R K v (y : Matrix (Fin 3) (Fin 3) (v.adicCompletion K)) := rfl
-
 end Ws23Embed3
 
 open IsDedekindDomain NumberField LanglandsTunnell.CubicInduction in

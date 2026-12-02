@@ -215,9 +215,6 @@ section NU
 
 variable {K F F' : Type*} [Field K] [Field F] [Field F'] [Algebra K F] [Algebra K F']
 
-theorem mem_restrictAlong_iff (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F') (x : F) :
-    x ∈ (w.restrictAlong φ hφ).toValuationSubring ↔ φ x ∈ w.toValuationSubring := Iff.rfl
-
 theorem mem_nonunits_restrictAlong_of (φ : F →ₐ[K] F') (hφ : φ.toRingHom.IsIntegral) (w : Place K F') {x : F}
     (hx : φ x ∈ w.toValuationSubring.nonunits) :
     x ∈ (w.restrictAlong φ hφ).toValuationSubring.nonunits := by

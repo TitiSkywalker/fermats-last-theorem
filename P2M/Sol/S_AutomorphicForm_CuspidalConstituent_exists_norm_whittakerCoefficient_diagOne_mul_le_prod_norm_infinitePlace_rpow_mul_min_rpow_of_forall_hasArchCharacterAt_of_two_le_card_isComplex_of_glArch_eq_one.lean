@@ -32,17 +32,6 @@ p2m_open "AutomorphicForm"
 
 variable {K : Type} [Field K] [NumberField K]
 
-theorem mul_comm_of_glArch_eq_one_of_glFin_eq_one {a b : AdelicGL2 (𝓞 K) K} (ha : glArch (𝓞 K) K a = 1)
-    (hb : glFin (𝓞 K) K b = 1) : a * b = b * a :=
-  eq_of_glArch_eq_of_glFin_eq (by rw [map_mul, map_mul, ha, one_mul, mul_one])
-    (by rw [map_mul, map_mul, hb, mul_one, one_mul])
-
-theorem glFin_diagOne_of_snd_eq_one (ε : (AdeleRing (𝓞 K) K)ˣ) (hε : ((ε : AdeleRing (𝓞 K) K)).2 = 1) :
-    glFin (𝓞 K) K (diagOne ε) = 1 := by
-  refine Units.ext (Matrix.ext fun i j => ?_)
-  rw [glFin_apply, diagOne_coe_apply, Units.val_one]
-  fin_cases i <;> fin_cases j <;> (try simp [Matrix.diagonal, hε]) <;> rfl
-
 theorem adelicArchGLInclAt_mul_comm_of_glArch_eq_one (w : InfinitePlace K) (r : GL (Fin 2) w.Completion)
     {k : AdelicGL2 (𝓞 K) K} (hk : glArch (𝓞 K) K k = 1) :
     adelicArchGLInclAt K w r * k = k * adelicArchGLInclAt K w r := by

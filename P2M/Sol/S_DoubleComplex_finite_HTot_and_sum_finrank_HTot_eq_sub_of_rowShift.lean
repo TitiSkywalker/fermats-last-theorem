@@ -191,8 +191,6 @@ theorem Qcx_d (n : ℕ) : (Qcx D).d n (n + 1) = ModuleCat.ofHom (D.dH n 0) :=
 theorem Acx_d (n : ℕ) : (Acx D).d n (n + 1) = Ad D n :=
   CochainComplex.of_d _ _ n
 
-theorem Acx_d_zero : (Acx D).d 0 1 = 0 := Acx_d D 0
-
 theorem Acx_d_succ (n : ℕ) : (Acx D).d (n + 1) (n + 1 + 1) = ModuleCat.ofHom (dTot (up D) n) :=
   Acx_d D (n + 1)
 
@@ -333,11 +331,6 @@ theorem subsingleton_HTot_up_top : Subsingleton (HTot (up D) (2 * D.N - 1)) := b
   intro p q hpq
   change Subsingleton (D.C p (q + 1))
   exact D.hBound p (q + 1) (by omega)
-
-theorem subsingleton_colH_transpose_of (X : Bounded k) (q p : ℕ) (h : Subsingleton (X.C p q)) :
-    Subsingleton (colH (transpose X) q p) := by
-  haveI : Subsingleton ((transpose X).C q p) := h
-  infer_instance
 
 theorem rowPeel
     (hup : ∀ n : ℕ, Module.Finite k (HTot (up D) n))

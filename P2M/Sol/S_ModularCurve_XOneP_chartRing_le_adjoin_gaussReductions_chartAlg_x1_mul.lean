@@ -440,105 +440,6 @@ theorem θ_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) (a : k) (b : ↥B) :
   haveI : IsScalarTower A k ↥(igusaFunctionFieldX1C k M D.w) := IsScalarTower.of_algebraMap_eq (fun _ => rfl)
   exact Algebra.TensorProduct.lift_tmul _ _ _ a b
 
-theorem coe_θ_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) (a : k) (b : ↥B) :
-    ((D.θ B hB (a ⊗ₜ[A] b) : ↥(igusaFunctionFieldX1C k M D.w)) : LaurentSeries k) =
-      algebraMap k (LaurentSeries k) a * D.gaussRedK ⟨b, hB b b.2⟩ := by
-  rw [D.θ_tmul B hB a b]
-  rfl
-
-theorem coe_θ_one_tmul (hB : ∀ b ∈ B, b ∈ D.W₀) {b : ↥B} {x y : PowerSeries A} (h : Pres L ((b : ↥K) : LaurentSeries L) x y) :
-    ((D.θ B hB ((1 : k) ⊗ₜ[A] b) : ↥(igusaFunctionFieldX1C k M D.w)) : LaurentSeries k) =
-      ofPowerSeries ℤ k (x.map (algebraMap A k)) / ofPowerSeries ℤ k (y.map (algebraMap A k)) := by
-  rw [D.coe_θ_tmul B hB, map_one, one_mul]
-  exact D.gaussRedK_spec h
-
-theorem coeff_coe_ρ (hB : ∀ b ∈ B, b ∈ D.W₀) (b : ↥B) (m : ℤ) :
-    ((D.ρ B hB b : ↥(igusaFunctionFieldX1C k M D.w)) : LaurentSeries k).coeff m =
-      residueToK k D.hp0 D.hAp ((D.gaussRed (D.inclW₀ B hB b)).coeff m) := rfl
-
-theorem ρ_eq_zero_of_gaussRed_eq_zero (hB : ∀ b ∈ B, b ∈ D.W₀) {b : ↥B} (h : D.gaussRed (D.inclW₀ B hB b) = 0) :
-    D.ρ B hB b = 0 := by
-  apply Subtype.ext
-  change D.gaussRedK (D.inclW₀ B hB b) = 0
-  rw [gaussRedK, RingHom.comp_apply, h, map_zero]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-set_option maxHeartbeats 6400000 in
-
-theorem ker_θ (hB : ∀ b ∈ B, b ∈ D.W₀) :
-    RingHom.ker (D.θ B hB).toRingHom = Ideal.span {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θ B hB z = 0} := by
-  classical
-  refine le_antisymm ?_ (Ideal.span_le.mpr ?_)
-  swap
-  · rintro _ ⟨b, rfl, h⟩
-    exact h
-  intro z hz
-  rw [RingHom.mem_ker] at hz
-  change D.θ B hB z = 0 at hz
-
-  letI : Algebra (ResidueField A) k := (residueToK k D.hp0 D.hAp).toAlgebra
-  have hsmul : ∀ (c : ResidueField A) (a : k), c • a = residueToK k D.hp0 D.hAp c * a := fun c a => Algebra.smul_def c a
-  let bk := Module.Basis.ofVectorSpace (ResidueField A) k
-
-  let Φ : (Module.Basis.ofVectorSpaceIndex (ResidueField A) k →₀ ↥B) →ₗ[A] k ⊗[A] ↥B :=
-    Finsupp.lsum ℕ (fun j => TensorProduct.mk A k ↥B (bk j))
-  have hΦ : ∀ f, Φ f = f.sum (fun j b => bk j ⊗ₜ[A] b) := fun f => Finsupp.lsum_apply _ _ _
-
-  let lift : ResidueField A → A := fun c => (Ideal.Quotient.mk_surjective c).choose
-  have hlift : ∀ c, residue A (lift c) = c := fun c => (Ideal.Quotient.mk_surjective c).choose_spec
-
-  have hsurj : ∀ z : k ⊗[A] ↥B, ∃ f, Φ f = z := by
-    intro z
-    induction z using TensorProduct.induction_on with
-    | zero => exact ⟨0, map_zero Φ⟩
-    | tmul a b =>
-      refine ⟨(bk.repr a).sum (fun j c => Finsupp.single j (lift c • b)), ?_⟩
-      rw [map_finsuppSum]
-      simp only [Φ, Finsupp.lsum_single, TensorProduct.mk_apply]
-      conv_rhs => rw [← bk.linearCombination_repr a]
-      rw [Finsupp.linearCombination_apply, Finsupp.sum, Finsupp.sum, TensorProduct.sum_tmul]
-      refine Finset.sum_congr rfl fun j _ => ?_
-      rw [← TensorProduct.smul_tmul, Algebra.smul_def, hsmul, ← hlift ((bk.repr a) j), residueToK_residue, hlift]
-    | add x y hx hy =>
-      obtain ⟨f, rfl⟩ := hx
-      obtain ⟨g, rfl⟩ := hy
-      exact ⟨f + g, map_add Φ f g⟩
-  obtain ⟨f, rfl⟩ := hsurj z
-
-  have hρ : ∀ j ∈ f.support, D.ρ B hB (f j) = 0 := by
-
-    have hθ : D.θ B hB (Φ f) = f.sum (fun j b => algebraMap k _ (bk j) * D.ρ B hB b) := by
-      rw [hΦ, map_finsuppSum]
-      exact Finsupp.sum_congr fun j _ => D.θ_tmul B hB _ _
-    rw [hθ] at hz
-
-    have hcoeff : ∀ m : ℤ, ∀ j ∈ f.support, (D.gaussRed (D.inclW₀ B hB (f j))).coeff m = 0 := by
-      intro m
-      have h0 := congrArg (fun u : ↥(igusaFunctionFieldX1C k M D.w) => (u : LaurentSeries k).coeff m) hz
-      simp only [Finsupp.sum, ZeroMemClass.coe_zero] at h0
-      rw [AddSubmonoidClass.coe_finsetSum, ← HahnSeries.coeff.addMonoidHom_apply, map_sum] at h0
-      simp only [HahnSeries.coeff.addMonoidHom_apply, HahnSeries.coeff_zero] at h0
-      have h1 : ∑ j ∈ f.support, (D.gaussRed (D.inclW₀ B hB (f j))).coeff m • bk j = 0 := by
-        rw [← h0]
-        refine Finset.sum_congr rfl fun j _ => ?_
-        rw [hsmul, MulMemClass.coe_mul, ← coeff_coe_ρ, mul_comm]
-        change _ = (algebraMap k (LaurentSeries k) (bk j) * _).coeff m
-        rw [algebraMap_laurentSeries_eq_single, ← HahnSeries.C_apply, HahnSeries.C_mul_eq_smul, HahnSeries.coeff_smul,
-          smul_eq_mul]
-      exact linearIndependent_iff'.mp bk.linearIndependent f.support _ h1
-    intro j hj
-    apply D.ρ_eq_zero_of_gaussRed_eq_zero B hB
-    ext m
-    rw [hcoeff m j hj, HahnSeries.coeff_zero]
-
-  rw [hΦ, Finsupp.sum]
-  refine Ideal.sum_mem _ fun j hj => ?_
-  have e : bk j ⊗ₜ[A] (f j) = (bk j ⊗ₜ[A] (1 : ↥B)) * ((1 : k) ⊗ₜ[A] f j) := by
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul]
-  rw [e]
-  refine Ideal.mul_mem_left _ _ (Ideal.subset_span ⟨f j, rfl, ?_⟩)
-  rw [D.θ_tmul, map_one, one_mul, hρ j hj]
-
 set_option synthInstance.maxHeartbeats 1600000 in
 set_option maxHeartbeats 6400000 in
 
@@ -618,27 +519,6 @@ def θChart (hB : ∀ b ∈ B, b ∈ D.W₀) {S : Set ↥K} (hSB : S ⊆ B) (hBS
     (hSu : ∀ (s : ↥K) (hs : s ∈ S), IsIntegral (Algebra.adjoin k ({u} : Set ↥(igusaFunctionFieldX1C k M D.w)))
       (D.θ B hB ((1 : k) ⊗ₜ[A] (⟨s, hSB hs⟩ : ↥B)))) (z : k ⊗[A] ↥B) :
     (D.θChart B hB hSB hBS u hSu z : ↥(igusaFunctionFieldX1C k M D.w)) = D.θ B hB z := rfl
-
-theorem ker_θChart (hB : ∀ b ∈ B, b ∈ D.W₀) {S : Set ↥K} (hSB : S ⊆ B) (hBS : ∀ b ∈ B, IsIntegral (Algebra.adjoin A S) b)
-    (u : ↥(igusaFunctionFieldX1C k M D.w))
-    (hSu : ∀ (s : ↥K) (hs : s ∈ S), IsIntegral (Algebra.adjoin k ({u} : Set ↥(igusaFunctionFieldX1C k M D.w)))
-      (D.θ B hB ((1 : k) ⊗ₜ[A] (⟨s, hSB hs⟩ : ↥B)))) :
-    RingHom.ker (D.θChart B hB hSB hBS u hSu).toRingHom =
-      Ideal.span {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θChart B hB hSB hBS u hSu z = 0} := by
-  have hk : RingHom.ker (D.θChart B hB hSB hBS u hSu).toRingHom = RingHom.ker (D.θ B hB).toRingHom := by
-    ext z
-    simp only [RingHom.mem_ker, AlgHom.toRingHom_eq_coe, AlgHom.coe_toRingHom]
-    rw [← Subtype.coe_inj, coe_θChart]
-    rfl
-  have hs : {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θChart B hB hSB hBS u hSu z = 0} =
-      {z | ∃ b, z = (1 : k) ⊗ₜ[A] b ∧ D.θ B hB z = 0} := by
-    ext z
-    simp only [Set.mem_setOf_eq]
-    refine exists_congr fun b => and_congr_right fun _ => ?_
-    rw [← Subtype.coe_inj, coe_θChart]
-    rfl
-  rw [hk, hs]
-  exact D.ker_θ B hB
 
 end Setup
 p2m_reactivate "P2MW.S_ModularCurve_XOneP_chartRing_le_adjoin_gaussReductions_chartAlg_x1_mul.ModularCurve.GaussRedCore.Setup"

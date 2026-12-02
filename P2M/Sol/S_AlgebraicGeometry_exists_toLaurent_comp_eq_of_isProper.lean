@@ -103,8 +103,6 @@ abbrev 𝔸 : Scheme.{u} := Spec (CommRingCat.of (Polynomial k))
 
 def x₀ : 𝔸 k := ⟨P0 k, inferInstance⟩
 
-theorem x₀_asIdeal : (x₀ k).asIdeal = P0 k := rfl
-
 abbrev sA : 𝔸 k ⟶ Spec (CommRingCat.of k) := Spec.map (CommRingCat.ofHom (algebraMap k (Polynomial k)))
 
 def eO : O k ≃+* ((𝔸 k).presheaf.stalk (x₀ k)) :=

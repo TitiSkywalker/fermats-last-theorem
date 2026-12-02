@@ -112,12 +112,6 @@ theorem valuation_natCast_eq (n : ℕ) (hn : n ≠ 0) :
   congr 1
   simp
 
-theorem exp_neg_one_le_valuation_of_squarefree (n : ℕ) (hn : Squarefree n) :
-    WithZero.exp (-1) ≤ v.valuation ℚ (n : ℚ) := by
-  rw [valuation_natCast_eq v n hn.ne_zero, WithZero.exp_le_exp]
-  have := hn.natFactorization_le_one (gen v)
-  omega
-
 theorem valued_le_exp_neg_one_of_lt_one (x : 𝕂) (hx : Valued.v x < 1) : Valued.v x ≤ WithZero.exp (-1) := by
   by_cases h0 : Valued.v x = 0
   · rw [h0]; exact zero_le'
@@ -263,9 +257,6 @@ theorem mem_intMat_iff' (X : M₂) :
     fin_cases i <;> fin_cases j
     exacts [h00, h01, h10, h11]
 
-theorem smul_mem_intMat {c : 𝕂} (hc : c ∈ 𝓞v) {X : M₂} (hX : X ∈ intMat v) : c • X ∈ intMat v :=
-  fun i j => by rw [Matrix.smul_apply, smul_eq_mul]; exact mul_mem hc (hX i j)
-
 theorem trace_mem_of_mem_intMat {X : M₂} (hX : X ∈ intMat v) : Matrix.trace X ∈ 𝓞v := by
   rw [Matrix.trace_fin_two]; exact add_mem (hX 0 0) (hX 1 1)
 
@@ -283,17 +274,10 @@ def conjHom : M₂ →+* M₂ where
   map_zero' := by rw [mul_zero, zero_mul]
   map_add' X Y := by rw [mul_add, add_mul]
 
-theorem conjHom_apply (X : M₂) : conjHom v k X = ((k⁻¹ : GL (Fin 2) 𝕂) : M₂) * X * (k : M₂) := rfl
-
 def conjInt : Subring M₂ := (intMat v).comap (conjHom v k)
 
 theorem mem_conjInt_iff (X : M₂) :
     X ∈ conjInt v k ↔ ((k⁻¹ : GL (Fin 2) 𝕂) : M₂) * X * (k : M₂) ∈ intMat v := Iff.rfl
-
-theorem smul_mem_conjInt {c : 𝕂} (hc : c ∈ 𝓞v) {X : M₂} (hX : X ∈ conjInt v k) : c • X ∈ conjInt v k := by
-  rw [mem_conjInt_iff] at hX ⊢
-  rw [Matrix.mul_smul, Matrix.smul_mul]
-  exact smul_mem_intMat v hc hX
 
 theorem mem_integers_of_diag_mem {c : 𝕂} (i : Fin 2)
     (h : Matrix.single i i c ∈ conjInt v k) : c ∈ 𝓞v := by

@@ -26,15 +26,11 @@ variable {T k : Type*} [CommRing T] [CommRing k] (res : T →+* k)
 
 noncomputable def FP : Subring (T × T) := RingHom.eqLocus (res.comp (RingHom.fst T T)) (res.comp (RingHom.snd T T))
 
-theorem mem_FP {p : T × T} : p ∈ FP res ↔ res p.1 = res p.2 := Iff.rfl
-
 noncomputable def π₁ : FP res →+* T := (RingHom.fst T T).comp (FP res).subtype
 noncomputable def π₂ : FP res →+* T := (RingHom.snd T T).comp (FP res).subtype
 
 @[scoped simp] theorem π₁_apply (p : FP res) : π₁ res p = p.1.1 := rfl
 @[scoped simp] theorem π₂_apply (p : FP res) : π₂ res p = p.1.2 := rfl
-
-theorem res_π₁_eq_res_π₂ (p : FP res) : res (π₁ res p) = res (π₂ res p) := p.2
 
 noncomputable def pairS {σ : Type*} (f g : MvPowerSeries σ T) (h : MvPowerSeries.map res f = MvPowerSeries.map res g) :
     MvPowerSeries σ (FP res) := fun d =>

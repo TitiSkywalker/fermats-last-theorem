@@ -31,9 +31,6 @@ scoped instance : NeZero p := ⟨hp.out.ne_zero⟩
 
 theorem jqN_congr {M K : ℕ} [NeZero M] [NeZero K] (h : M = K) : jqN M = jqN K := by subst h; rfl
 
-theorem full_congr {M K : ℕ} [NeZero M] [NeZero K] (h : M = K) :
-    modularFunctionFieldFull M = modularFunctionFieldFull K := by subst h; rfl
-
 theorem jqN_sq : jqN (p ^ 2) = jqN (p * p) := jqN_congr (sq p)
 
 abbrev Kp : IntermediateField ℚ (LaurentSeries ℚ) := modularFunctionFieldFull p

@@ -32,9 +32,6 @@ variable (p : ℕ) [Fact p.Prime] (𝔛 : DRModelPackage p) (O : Type) [CommRing
   [IsDiscreteValuationRing O] (hϖ : IsLocalRing.maximalIdeal O = Ideal.span {((p : ℕ) : O)})
   (κ : Type) [Field κ] [CharP κ p] [IsAlgClosed κ] (toκ : O →+* κ) (H : V3Asm.SiteHyps p 𝔛 O κ toκ)
 
-theorem C_x (n : V3Glue.Site.Node p 𝔛 κ) :
-    (V3Asm.C p 𝔛 O κ toκ hϖ H).x n = V3Glue.Site.xpt 𝔛 (V3Asm.bc p O κ toκ) n := rfl
-
 omit [IsDomain O] [IsDiscreteValuationRing O] in
 
 theorem ξ_specializes_xpt (n : V3Glue.Site.Node p 𝔛 κ) (j : Fin 2) :
@@ -61,42 +58,6 @@ theorem xU_mem_closure_ξ (n : V3Glue.Site.Node p 𝔛 κ) (j : Fin 2) :
       closure ({⟨V3Asm.ξ p 𝔛 O κ toκ j, ξ_mem_U p 𝔛 O hϖ κ toκ H n j⟩} : Set ↥((V3Asm.C p 𝔛 O κ toκ hϖ H).U n)) := by
   rw [← specializes_iff_mem_closure]
   exact Topology.IsInducing.subtypeVal.specializes_iff.mp (ξ_specializes_x p 𝔛 O hϖ κ toκ H n j)
-
-theorem hW0 : ∀ x : V3Glue.Site.XO p O,
-    x ∈ closure ({V3Asm.ξ p 𝔛 O κ toκ 0} : Set (V3Glue.Site.XO p O)) →
-    x ∈ closure ({V3Asm.ξ p 𝔛 O κ toκ 1} : Set (V3Glue.Site.XO p O)) →
-    x ∉ (V3Asm.C p 𝔛 O κ toκ hϖ H).X0 := by
-  intro x h0 h1 hx
-  rw [V3Asm.ξ_zero] at h0
-  rw [V3Asm.ξ_one] at h1
-  have h0' : x ∈ closure (Set.range ⇑(𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base) :=
-    closure_mono (Set.singleton_subset_iff.mpr
-      (Set.mem_range_self (f := ⇑(𝔛.compInf κ ≫ DRModel.baseChangeMap toκ).base) (genericPoint ↥(𝔛.ratModel κ).C))) h0
-  have h1' : x ∈ closure (Set.range ⇑(𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base) :=
-    closure_mono (Set.singleton_subset_iff.mpr
-      (Set.mem_range_self (f := ⇑(𝔛.compZero κ ≫ DRModel.baseChangeMap toκ).base) (genericPoint ↥(𝔛.ratModel κ).C))) h1
-  obtain ⟨n, rfl⟩ := ModularCurve.DRModelPackage.exists_eq_baseChangeMap_crossing_of_mem_closure_of_mem_closure
-    p 𝔛 O hϖ κ toκ x h0' h1'
-  exact ((V3Asm.mem_X0_iff p 𝔛 O κ toκ hϖ H _).mp hx) n rfl
-
-theorem hM_ξ (hξ : ∀ j, V3Asm.ξ p 𝔛 O κ toκ j ∈ (V3Asm.C p 𝔛 O κ toκ hϖ H).X0) (j : Fin 2) :
-    ∀ x' : ↥(V3Asm.C p 𝔛 O κ toκ hϖ H).X0, x' ⤳ ⟨V3Asm.ξ p 𝔛 O κ toκ j, hξ j⟩ →
-      (x' : V3Glue.Site.XO p O) ∉ (V3Asm.πX p O) ⁻¹ᵁ
-        (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens) →
-      x' = ⟨V3Asm.ξ p 𝔛 O κ toκ j, hξ j⟩ := by
-  have hmax := ModularCurve.DRModelPackage.eq_baseChangeMap_genericPoint_of_specializes p 𝔛 O hϖ κ toκ
-  intro x' hsp hV
-  apply Subtype.ext
-  have hsp' : (x' : V3Glue.Site.XO p O) ⤳ V3Asm.ξ p 𝔛 O κ toκ j := hsp.map continuous_subtype_val
-  clear hsp
-  revert hsp'
-  revert j
-  refine Fin.cases ?_ (fun i => ?_)
-  · intro hsp'
-    exact hmax.1 _ hV hsp'
-  · obtain rfl : i = 0 := Subsingleton.elim _ _
-    intro hsp'
-    exact hmax.2 _ hV hsp'
 
 end V3Asm
 
@@ -540,22 +501,6 @@ theorem maximalIdeal_stalk_origin_le_v3genPrime_sup (i : Fin e) :
       (Resolution t e).v3genPrime (lineGen_specializes_origin t e 𝔭 ht i) ⊔
         (Resolution t e).v3genPrime (lineUGen_specializes_origin t e 𝔭 ht i) :=
   (v3genPrime_lineGen_sup_v3genPrime_lineUGen_eq_maximalIdeal t e 𝔭 ht i).ge
-
-theorem maximalIdeal_stalk_origin_le_v3genPrime_sup' (i : Fin e) {μ₁ μ₂ : Resolution t e}
-    (e₁ : μ₁ = lineGen t e 𝔭 ht i) (e₂ : μ₂ = lineUGen t e 𝔭 ht i)
-    (h₁ : μ₁ ⤳ origin t e 𝔭 ht i) (h₂ : μ₂ ⤳ origin t e 𝔭 ht i) :
-    maximalIdeal ((Resolution t e).presheaf.stalk (origin t e 𝔭 ht i)) ≤
-      (Resolution t e).v3genPrime h₁ ⊔ (Resolution t e).v3genPrime h₂ := by
-  subst e₁ e₂
-  exact maximalIdeal_stalk_origin_le_v3genPrime_sup t e 𝔭 ht i
-
-theorem maximalIdeal_stalk_origin_le_v3genPrime_sup'' (i : Fin e) {μ₁ μ₂ : Resolution t e}
-    (e₁ : μ₁ = lineUGen t e 𝔭 ht i) (e₂ : μ₂ = lineGen t e 𝔭 ht i)
-    (h₁ : μ₁ ⤳ origin t e 𝔭 ht i) (h₂ : μ₂ ⤳ origin t e 𝔭 ht i) :
-    maximalIdeal ((Resolution t e).presheaf.stalk (origin t e 𝔭 ht i)) ≤
-      (Resolution t e).v3genPrime h₁ ⊔ (Resolution t e).v3genPrime h₂ := by
-  rw [sup_comm]
-  exact maximalIdeal_stalk_origin_le_v3genPrime_sup' t e 𝔭 ht i e₂ e₁ h₂ h₁
 
 end MvPolynomial.CrossingQuotient.Resolution
 

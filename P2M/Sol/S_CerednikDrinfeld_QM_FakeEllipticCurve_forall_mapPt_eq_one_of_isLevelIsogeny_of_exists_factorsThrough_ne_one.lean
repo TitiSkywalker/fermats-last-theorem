@@ -111,18 +111,6 @@ theorem exists_natCard_eq_pow_two_mul (ℓ : ℕ) [Fact ℓ.Prime] (V : Type u) 
   obtain ⟨k, hk⟩ := Matrix.exists_natCard_eq_pow_two_mul_of_module_zmod ℓ (Shrink.{0} V)
   exact ⟨k, by rw [← hk, Nat.card_congr e.toEquiv]⟩
 
-theorem sq_le_natCard (ℓ : ℕ) [Fact ℓ.Prime] (V : Type u) [AddCommGroup V]
-    [Module (Matrix (Fin 2) (Fin 2) (ZMod ℓ)) V] [Finite V] [Nontrivial V] :
-    ℓ ^ 2 ≤ Nat.card V := by
-  obtain ⟨k, hk⟩ := exists_natCard_eq_pow_two_mul ℓ V
-  have h1 : 1 < Nat.card V := Finite.one_lt_card
-  have hk0 : k ≠ 0 := by
-    rintro rfl
-    rw [hk, mul_zero, pow_zero] at h1
-    exact lt_irrefl _ h1
-  rw [hk]
-  exact Nat.pow_le_pow_right (Fact.out : ℓ.Prime).pos (by omega)
-
 end RoadT.SEP.M2
 
 namespace B12Insep
@@ -178,47 +166,7 @@ theorem pushPt_act_natCast (E : FakeEllipticCurve Λ N S) (hΛ : QuaternionAlgeb
     rw [← pushPt_act_congr E hsum t P, E.act_add, ih, pushPt_act_one]
     rfl
 
-def univPt (E : FakeEllipticCurve Λ N S) : SchemeHomOver E.f E.f := ⟨𝟙 E.A, Category.id_comp _⟩
-
-theorem act_natCast_eq_of_forall_nsmulPt (E : FakeEllipticCurve Λ N S) (hΛ : QuaternionAlgebra.IsOrder Λ) (n : ℕ)
-    (g : E.A ⟶ E.A) (hg : g ≫ E.f = E.f)
-    (h : ∀ {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S)) (P : SchemeHomOver t E.f),
-      mapPt g hg P = nsmulPt E.L t n P) :
-    g = E.act (natElt hΛ n) := by
-  have h1 := h E.f (univPt E)
-  rw [← pushPt_act_natCast E hΛ n E.f (univPt E)] at h1
-  have h2 := congrArg Subtype.val h1
-  simpa [mapPt, pushPt, univPt] using h2
-
 variable {ℓ : ℕ} [Fact ℓ.Prime] [CharP S ℓ]
-
-theorem F_comp_V (hΛ : QuaternionAlgebra.IsOrder Λ) {E Eℓ : FakeEllipticCurve Λ N S}
-    (D : FrobeniusVerschiebungData ℓ E Eℓ) : D.F ≫ D.V = E.act (natElt hΛ ℓ) := by
-  apply act_natCast_eq_of_forall_nsmulPt E hΛ ℓ (D.F ≫ D.V) (by rw [Category.assoc, D.V_over, D.F_over])
-  intro T t P
-  have := D.V_F t P
-  rw [← this]
-  apply Subtype.ext
-  simp [mapPt]
-
-theorem V_comp_F (hΛ : QuaternionAlgebra.IsOrder Λ) {E Eℓ : FakeEllipticCurve Λ N S}
-    (D : FrobeniusVerschiebungData ℓ E Eℓ) : D.V ≫ D.F = Eℓ.act (natElt hΛ ℓ) := by
-  apply act_natCast_eq_of_forall_nsmulPt Eℓ hΛ ℓ (D.V ≫ D.F) (by rw [Category.assoc, D.F_over, D.V_over])
-  intro T t Q
-  have := D.F_V t Q
-  rw [← this]
-  apply Subtype.ext
-  simp [mapPt]
-
-theorem isLevelIsogeny_of_isFrobeniusKernel (hΛ : QuaternionAlgebra.IsOrder Λ)
-    {E Eℓ : FakeEllipticCurve Λ N S} (K : E.ExtraLevel ℓ) (D : FrobeniusVerschiebungData ℓ E Eℓ)
-    (hK : IsFrobeniusKernel (⟨E, K⟩ : WithExtraLevel Λ N ℓ S) D) :
-    IsLevelIsogeny ℓ (⟨E, K⟩ : WithExtraLevel Λ N ℓ S) Eℓ := by
-  refine ⟨D.F, D.F_over, D.V, D.V_over, D.F_hom, D.V_hom, D.F_act, D.V_act, ?_, ?_, D.F_lev⟩
-  · intro hℓ
-    exact ⟨F_comp_V hΛ D, V_comp_F hΛ D⟩
-  · intro T t P
-    exact (hK t P).symm
 
 end B12Insep
 

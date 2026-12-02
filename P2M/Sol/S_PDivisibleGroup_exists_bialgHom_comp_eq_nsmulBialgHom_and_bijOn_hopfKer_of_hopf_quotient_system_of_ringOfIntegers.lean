@@ -126,9 +126,6 @@ noncomputable def e (hu : ∀ i, Function.Injective (u i))
     (hrk : ∀ i, Module.finrank R (D (i + 1)) = Module.finrank R (D i)) (i : ℕ) : D i →ₐ[R] K ⊗[R] D 0 :=
   ((E K D u hu hrk i : K ⊗[R] D i →ₐ[K] K ⊗[R] D 0).restrictScalars R).comp Algebra.TensorProduct.includeRight
 
-theorem e_apply (hu : ∀ i, Function.Injective (u i)) (hrk : ∀ i, Module.finrank R (D (i + 1)) = Module.finrank R (D i))
-    (i : ℕ) (d : D i) : e K D u hu hrk i d = E K D u hu hrk i (1 ⊗ₜ d) := rfl
-
 theorem e_comp_u (hu : ∀ i, Function.Injective (u i)) (hrk : ∀ i, Module.finrank R (D (i + 1)) = Module.finrank R (D i))
     (i : ℕ) : (e K D u hu hrk (i + 1)).comp (u i) = e K D u hu hrk i := by
   refine AlgHom.ext fun d => ?_
@@ -154,13 +151,6 @@ theorem monotone_range_e (hu : ∀ i, Function.Injective (u i))
   refine monotone_nat_of_le_succ fun i => ?_
   rintro x ⟨d, rfl⟩
   exact ⟨u i d, AlgHom.congr_fun (e_comp_u K D u hu hrk i) d⟩
-
-theorem exists_embeddings (hu : ∀ i, Function.Injective (u i))
-    (hrk : ∀ i, Module.finrank R (D (i + 1)) = Module.finrank R (D i)) :
-    ∃ e : ∀ i, D i →ₐ[R] K ⊗[R] D 0,
-      (∀ i, Function.Injective (e i)) ∧ (∀ i, (e (i + 1)).comp (u i) = e i) ∧
-      (∀ i, (e i).range ≤ integralClosure R (K ⊗[R] D 0)) ∧ Monotone fun i => (e i).range :=
-  ⟨e K D u hu hrk, e_injective K D u hu hrk, e_comp_u K D u hu hrk, range_e_le K D u hu hrk, monotone_range_e K D u hu hrk⟩
 
 theorem exists_forall_le_bijective [IsNoetherianRing R] [IsIntegrallyClosed R] [CharZero K]
     [IsReduced (K ⊗[R] D 0)] (hu : ∀ i, Function.Injective (u i))

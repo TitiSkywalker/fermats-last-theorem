@@ -178,14 +178,6 @@ theorem nm_eq {r : R} {t n : ℤ} (h : r * r = t • r - n • (1 : R))
     exact (hs m hm).symm
   · exact (H.eq_of_not_isScal hsc (H.sq_eq r) h).2
 
-theorem tr_zero : H.tr 0 = 0 := by
-  have := H.tr_intCast 0
-  rwa [Int.cast_zero, mul_zero] at this
-
-theorem nm_zero : H.nm 0 = 0 := by
-  have := H.nm_intCast 0
-  rwa [Int.cast_zero, mul_zero] at this
-
 theorem disc_ne_sq {x : R} (hx : ¬ IsScal x) (s : ℤ) : H.tr x * H.tr x - 4 * H.nm x ≠ s * s := by
   intro hs
   have hq := H.sq_eq x
@@ -744,12 +736,6 @@ def model (K : IntermediateField (ZMod p) k)
     (hK : ({X.a₁, X.a₂, X.a₃, X.a₄, X.a₆} : Set k) ⊆ (K : Set k)) : WeierstrassCurve K :=
   ⟨⟨X.a₁, hK (by simp)⟩, ⟨X.a₂, hK (by simp)⟩, ⟨X.a₃, hK (by simp)⟩, ⟨X.a₄, hK (by simp)⟩,
     ⟨X.a₆, hK (by simp)⟩⟩
-
-omit [CharP k p] in
-
-theorem model_baseChange (K : IntermediateField (ZMod p) k)
-    (hK : ({X.a₁, X.a₂, X.a₃, X.a₄, X.a₆} : Set k) ⊆ (K : Set k)) :
-    (model p X K hK).baseChange k = X := rfl
 
 omit [CharP k p] in
 theorem isElliptic_model [X.IsElliptic] (K : IntermediateField (ZMod p) k)

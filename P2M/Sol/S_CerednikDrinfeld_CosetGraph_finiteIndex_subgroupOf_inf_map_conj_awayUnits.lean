@@ -282,10 +282,6 @@ def awayRing {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) (r : ℕ) : Sub
     rintro x ⟨k, hk⟩
     exact ⟨k, by rw [smul_neg]; exact R.neg_mem hk⟩
 
-theorem mem_awayRing_iff {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) (r : ℕ) (x : ℍ[ℚ, a, b]) :
-    x ∈ awayRing hR r ↔ ∃ k : ℕ, ((r ^ k : ℕ) : ℚ) • x ∈ R :=
-  Iff.rfl
-
 theorem mem_awayRing_of_mem {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) (r : ℕ) {x : ℍ[ℚ, a, b]}
     (hx : x ∈ R) : x ∈ awayRing hR r :=
   ⟨0, by rw [pow_zero, Nat.cast_one, one_smul]; exact hx⟩
@@ -320,58 +316,6 @@ scoped instance ellIdeal_isTwoSided (A : Type*) [Ring A] (ℓ : ℕ) : (ellIdeal
   refine Ideal.mem_span_singleton'.2 ⟨c * b, ?_⟩
   rw [mul_assoc, mul_assoc, (Nat.cast_commute ℓ b).eq]
 
-theorem finite_quotient {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {r : ℕ} (hr : r.Prime)
-    {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓr : ℓ ≠ r) :
-    Finite (awayRing hR r ⧸ ellIdeal (awayRing hR r) ℓ) := by
-  haveI : Module.Finite ℤ R := Module.Finite.iff_fg.2 hR.fg
-  haveI : AddGroup.FG R := Module.Finite.iff_addGroup_fg.1 inferInstance
-
-  let ι : R →+ awayRing hR r :=
-    { toFun := fun z => ⟨(z : ℍ[ℚ, a, b]), mem_awayRing_of_mem hR r z.2⟩
-      map_zero' := rfl
-      map_add' := fun _ _ => rfl }
-  have hsurj : Function.Surjective
-      ((Ideal.Quotient.mk (ellIdeal (awayRing hR r) ℓ)).toAddMonoidHom.comp ι) := by
-    intro qq
-    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective qq
-    obtain ⟨k, hk⟩ := y.2
-    have hcop : Nat.Coprime (r ^ k) ℓ :=
-      Nat.Coprime.pow_left k ((Nat.coprime_primes hr hℓ).2 hℓr.symm)
-    obtain ⟨u, w, huw⟩ := Nat.isCoprime_iff_coprime.2 hcop
-    have hzR : (u : ℚ) • ((((r ^ k : ℕ) : ℚ)) • (y : ℍ[ℚ, a, b])) ∈ R := by
-      rw [Int.cast_smul_eq_zsmul]; exact zsmul_mem hk u
-    have hcA : ((-w : ℤ) : ℚ) • (y : ℍ[ℚ, a, b]) ∈ awayRing hR r := by
-      refine ⟨k, ?_⟩
-      rw [smul_comm, Int.cast_smul_eq_zsmul]
-      exact zsmul_mem hk (-w)
-    refine ⟨⟨_, hzR⟩, ?_⟩
-    change Ideal.Quotient.mk _ (ι ⟨_, hzR⟩) = Ideal.Quotient.mk _ y
-    rw [Ideal.Quotient.eq]
-    refine Ideal.mem_span_singleton'.2 ⟨⟨_, hcA⟩, ?_⟩
-    apply Subtype.ext
-    change (((-w : ℤ) : ℚ) • (y : ℍ[ℚ, a, b])) * ((ℓ : awayRing hR r) : ℍ[ℚ, a, b]) =
-      (u : ℚ) • ((((r ^ k : ℕ) : ℚ)) • (y : ℍ[ℚ, a, b])) - (y : ℍ[ℚ, a, b])
-    have key : ((-w : ℤ) : ℚ) * (ℓ : ℚ) = (u : ℚ) * ((r ^ k : ℕ) : ℚ) - 1 := by
-      have := congrArg (Int.cast (R := ℚ)) huw
-      push_cast at this ⊢
-      linarith
-    have hℓy : (((-w : ℤ) : ℚ) • (y : ℍ[ℚ, a, b])) * ((ℓ : awayRing hR r) : ℍ[ℚ, a, b]) =
-        (((-w : ℤ) : ℚ) * (ℓ : ℚ)) • (y : ℍ[ℚ, a, b]) := by
-      rw [Subring.coe_natCast, mul_smul, smul_mul_assoc]
-      congr 1
-      rw [← map_natCast (algebraMap ℚ ℍ[ℚ, a, b]) ℓ, ← Algebra.commutes, ← Algebra.smul_def]
-    rw [hℓy, key, sub_smul, one_smul, mul_smul]
-  haveI : AddGroup.FG (awayRing hR r ⧸ ellIdeal (awayRing hR r) ℓ) := AddGroup.fg_of_surjective hsurj
-
-  have htors : AddMonoid.IsTorsion (awayRing hR r ⧸ ellIdeal (awayRing hR r) ℓ) := by
-    intro qq
-    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective qq
-    rw [isOfFinAddOrder_iff_nsmul_eq_zero]
-    refine ⟨ℓ, hℓ.pos, ?_⟩
-    rw [← map_nsmul, nsmul_eq_mul, Ideal.Quotient.eq_zero_iff_mem]
-    exact Ideal.mem_span_singleton'.2 ⟨y, (Nat.cast_commute ℓ y).eq.symm⟩
-  exact AddCommGroup.finite_of_fg_torsion _ htors
-
 def reduction {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {r : ℕ} (hr : r.Prime)
     (v : HeightOneSpectrum (𝓞 ℚ)) (hv : (r : 𝓞 ℚ) ∈ v.asIdeal) (ℓ : ℕ) :
     CosetGraph.awayUnits R v →* (awayRing hR r ⧸ ellIdeal (awayRing hR r) ℓ)ˣ :=
@@ -397,19 +341,6 @@ theorem exists_eq_one_add_smul_of_mem_ker {R : Submodule ℤ ℍ[ℚ, a, b]} (hR
   rw [← h2, add_comm]
   congr 1
   rw [Algebra.smul_def, map_natCast, (Nat.cast_commute ℓ (c : ℍ[ℚ, a, b])).eq]
-
-theorem main {R : Submodule ℤ ℍ[ℚ, a, b]} (hR : IsOrder R) {r : ℕ} (hr : r.Prime)
-    (v : HeightOneSpectrum (𝓞 ℚ)) (hv : (r : 𝓞 ℚ) ∈ v.asIdeal) (ℓ : ℕ) (hℓ : ℓ.Prime) (hℓr : ℓ ≠ r) :
-    ∃ K : Subgroup ↥(CosetGraph.awayUnits R v), K.Normal ∧ K.FiniteIndex ∧
-      ∀ γ : ↥(CosetGraph.awayUnits R v), γ ∈ K →
-        ∃ (k : ℕ) (y : ℍ[ℚ, a, b]), ((r ^ k : ℕ) : ℚ) • y ∈ R ∧
-          (((γ : (ℍ[ℚ, a, b])ˣ) : ℍ[ℚ, a, b])) = 1 + (ℓ : ℚ) • y := by
-  haveI := finite_quotient hR hr hℓ hℓr
-  refine ⟨(reduction hR hr v hv ℓ).ker, inferInstance, ?_,
-    fun γ hγ => exists_eq_one_add_smul_of_mem_ker hR hr v hv ℓ γ hγ⟩
-  refine ⟨?_⟩
-  rw [Subgroup.index_ker]
-  exact Nat.card_pos.ne'
 
 end Away
 

@@ -87,9 +87,6 @@ scoped instance : SecondCountableTopology (GL (Fin 2) (p.adicCompletion ℚ)) :=
   haveI : SecondCountableTopology (Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ))ᵐᵒᵖ :=
     MulOpposite.opHomeomorph.symm.isEmbedding.isInducing.secondCountableTopology
   Units.isInducing_embedProduct.secondCountableTopology
-theorem localAt_placeEmbed (x : GL (Fin 2) (p.adicCompletion ℚ)) : localAt ℚ p (placeEmbed ℚ p x) = x := by
-  show finComponent (𝓞 ℚ) ℚ p (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = x
-  rw [glFin_finEmbed, finComponent_localEmbed_self]
 theorem localAt_placeEmbed_of_ne {q : HeightOneSpectrum (𝓞 ℚ)} (hq : q ≠ p) (x : GL (Fin 2) (p.adicCompletion ℚ)) :
     localAt ℚ q (placeEmbed ℚ p x) = 1 := by
   show finComponent (𝓞 ℚ) ℚ q (glFin (𝓞 ℚ) ℚ (finEmbed (𝓞 ℚ) ℚ (localEmbed (𝓞 ℚ) ℚ p x))) = 1

@@ -154,11 +154,6 @@ def linearEquiv : TAlg T ≃ₗ[R] (Fin (N + 1) → R) :=
 @[scoped simp] theorem linearEquiv_symm_apply (v : Fin (N + 1) → R) : (linearEquiv T).symm v = TAlg.mk v :=
   rfl
 
-theorem coord_sum {ι : Type*} (s : Finset ι) (f : ι → TAlg T) :
-    (∑ i ∈ s, f i).coord = ∑ i ∈ s, (f i).coord := by
-  change linearEquiv T (∑ i ∈ s, f i) = ∑ i ∈ s, linearEquiv T (f i)
-  exact map_sum _ _ _
-
 scoped instance : Mul (TAlg T) := ⟨fun x y => TAlg.mk (cst T.γ x.coord y.coord)⟩
 
 scoped instance : One (TAlg T) := ⟨TAlg.mk (Pi.single 0 1)⟩
@@ -225,10 +220,6 @@ theorem repr_basis_mul_basis (i j k : Fin (N + 1)) :
 
 theorem algebraMap_coord (f : R) : (algebraMap R (TAlg T) f).coord = Pi.single 0 f := by
   rw [Algebra.algebraMap_eq_smul_one, coord_smul, coord_one, ← Pi.single_smul, smul_eq_mul, mul_one]
-
-theorem eq_sum_coord_smul_basis (x : TAlg T) : x = ∑ i, x.coord i • basis T i := by
-  conv_lhs => rw [← (basis T).sum_repr x]
-  simp only [basis_repr_apply]
 
 end TAlg
 p2m_reactivate "P2MW.S_AlgebraicCurve_exists_wittVector_lift_of_normalFormOrder.WittLiftNF.TAlg"
@@ -328,8 +319,6 @@ theorem rho_zero_injective : Function.Injective (rho p K 0) := by
 
 def rhoZeroEquiv : TruncatedWittVector p 1 K ≃+* K :=
   RingEquiv.ofBijective (rho p K 0) ⟨rho_zero_injective p K, rho_surjective p K 0⟩
-
-theorem rhoZeroEquiv_apply (x : TruncatedWittVector p 1 K) : rhoZeroEquiv p K x = rho p K 0 x := rfl
 
 abbrev piT (m : ℕ) : TruncatedWittVector p (m + 2) K →+* TruncatedWittVector p (m + 1) K :=
   TruncatedWittVector.truncate (Nat.le_succ (m + 1))
@@ -629,8 +618,6 @@ theorem map_constantCoeff_Γlim (i j k : Fin (n + 1)) :
 private abbrev _root_.WittLiftNF.red : (𝕎 K)[X] →+* K[X] := Polynomial.mapRingHom (WittVector.constantCoeff : 𝕎 K →+* K)
 
 p2m_export "WittLiftNF" "red"
-theorem red_apply (f : (𝕎 K)[X]) : red p f = f.map (WittVector.constantCoeff : 𝕎 K →+* K) := rfl
-
 theorem red_Γlim (i j k : Fin (n + 1)) :
     red p ((tableLim p D).γ i j k) = D.b.repr (D.b i * D.b j) k :=
   map_constantCoeff_Γlim p D i j k
@@ -686,8 +673,6 @@ def piB : TAlg (tableLim p D) →+* B where
   map_mul' := piFun_mul p D
   map_zero' := by simp [piFun]
   map_add' := piFun_add p D
-
-theorem piB_apply (x : TAlg (tableLim p D)) : piB p D x = ∑ i, red p (x.coord i) • D.b i := rfl
 
 theorem piB_algebraMap (f : (𝕎 K)[X]) :
     piB p D (algebraMap (𝕎 K)[X] (TAlg (tableLim p D)) f) =

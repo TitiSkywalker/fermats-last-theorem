@@ -62,9 +62,6 @@ def conjJℝ : rowIsometrySubgroup₀ ℝ →* rowIsometrySubgroup₀ ℝ where
           rw [J_mul_J]; group
       _ = UpperHalfPlane.J * r * UpperHalfPlane.J * (UpperHalfPlane.J * s * UpperHalfPlane.J) := by group
 
-theorem coe_conjJℝ (r : rowIsometrySubgroup₀ ℝ) :
-    ((conjJℝ r : rowIsometrySubgroup₀ ℝ) : GL (Fin 2) ℝ) = UpperHalfPlane.J * (r : GL (Fin 2) ℝ) * UpperHalfPlane.J := rfl
-
 variable {F}
 
 theorem norm_symm_ringEquivRealOfIsReal {w : InfinitePlace F} (hw : w.IsReal) (y : ℝ) :

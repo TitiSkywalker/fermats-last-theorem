@@ -60,10 +60,6 @@ theorem toZ_zero : toZ 0 = 0 := by
   apply Int.cast_injective (α := ℂ)
   rw [cast_toZ, Int.cast_zero, Subring.coe_zero]
 
-theorem toZ_natCast (n : ℕ) : toZ (n : (⊥ : Subring ℂ)) = n := by
-  apply Int.cast_injective (α := ℂ)
-  rw [cast_toZ, Int.cast_natCast]; rfl
-
 def toZHom : (⊥ : Subring ℂ) →+* ℤ where
   toFun := toZ
   map_one' := toZ_one
@@ -75,63 +71,15 @@ theorem smul_eq_toZ_zsmul {V : Type*} [AddCommGroup V] [Module ℂ V] (a : (⊥ 
     a • v = toZ a • v := by
   rw [Subring.smul_def, ← cast_toZ, Int.cast_smul_eq_zsmul]
 
-theorem ofPowerSeries_coeff_neg {R : Type*} [CommRing R] (x : PowerSeries R) {n : ℤ} (hn : n < 0) :
-    (HahnSeries.ofPowerSeries ℤ R x).coeff n = 0 := by
-  rw [HahnSeries.ofPowerSeries_apply]
-  apply HahnSeries.embDomain_notin_range
-  rintro ⟨m, hm⟩
-  have hm' : (m : ℤ) = n := hm
-  omega
-
-theorem coeffMap_ofPowerSeries {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) (x : PowerSeries R) :
-    coeffMap φ (HahnSeries.ofPowerSeries ℤ R x) = HahnSeries.ofPowerSeries ℤ S (x.map φ) := by
-  ext n
-  rw [coeffMap_coeff]
-  rcases lt_or_ge n 0 with hn | hn
-  · rw [ofPowerSeries_coeff_neg _ hn, ofPowerSeries_coeff_neg _ hn, map_zero]
-  · lift n to ℕ using hn
-    rw [HahnSeries.ofPowerSeries_apply_coeff, HahnSeries.ofPowerSeries_apply_coeff, PowerSeries.coeff_map]
-
 section Iota
 
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [Field K] [Algebra (ZMod p) K]
-
-def ιL : K ⊗[ZMod p] LaurentSeries (ZMod p) →ₗ[ZMod p] LaurentSeries K :=
-  TensorProduct.lift
-    (LinearMap.mk₂ (ZMod p) (fun (c : K) (f : LaurentSeries (ZMod p)) => c • coeffMap (algebraMap (ZMod p) K) f)
-      (fun c d f => by rw [add_smul])
-      (fun r c f => by rw [smul_assoc])
-      (fun c f g => by rw [map_add, smul_add])
-      (fun r c f => by
-        ext n
-        simp only [coeffMap_coeff, HahnSeries.coeff_smul, smul_eq_mul, map_mul, Algebra.smul_def]
-        ring))
-
-theorem ιL_tmul (c : K) (f : LaurentSeries (ZMod p)) :
-    ιL p K (c ⊗ₜ[ZMod p] f) = c • coeffMap (algebraMap (ZMod p) K) f :=
-  TensorProduct.lift.tmul c f
-
-theorem ιL_injective : Function.Injective (ιL p K) :=
-  LaurentSeries.injective_of_forall_apply_tmul_eq_smul_map (ZMod p) K (ιL p K) (fun a f => ιL_tmul p K a f)
 
 def ofPS : PowerSeries (ZMod p) →ₗ[ZMod p] LaurentSeries (ZMod p) where
   toFun := HahnSeries.ofPowerSeries ℤ (ZMod p)
   map_add' s t := map_add _ s t
   map_smul' r s := by
     rw [RingHom.id_apply, PowerSeries.smul_eq_C_mul, map_mul, HahnSeries.ofPowerSeries_C, HahnSeries.C_mul_eq_smul]
-
-theorem ofPS_apply (s : PowerSeries (ZMod p)) : ofPS p s = HahnSeries.ofPowerSeries ℤ (ZMod p) s := rfl
-
-theorem ofPS_injective : Function.Injective (ofPS p) := fun a b h => HahnSeries.ofPowerSeries_injective h
-
-theorem ι_injective : Function.Injective (ιL p K ∘ₗ LinearMap.lTensor K (ofPS p)) := by
-  rw [LinearMap.coe_comp]
-  exact (ιL_injective p K).comp (Module.Flat.lTensor_preserves_injective_linearMap _ (ofPS_injective p))
-
-theorem ι_tmul (c : K) (s : PowerSeries (ZMod p)) :
-    (ιL p K ∘ₗ LinearMap.lTensor K (ofPS p)) (c ⊗ₜ[ZMod p] s) =
-      c • HahnSeries.ofPowerSeries ℤ K (s.map (algebraMap (ZMod p) K)) := by
-  rw [LinearMap.comp_apply, LinearMap.lTensor_tmul, ιL_tmul, ofPS_apply, coeffMap_ofPowerSeries]
 
 end Iota
 
@@ -259,31 +207,6 @@ def ψ (W : ModularForm.AtkinLehnerDatum M p) : letI := modA p; L →ₗ[A] Powe
     map_add' := fun y y' => by rw [expZ_add, map_add]
     map_smul' := fun a y => psi_aux_smul p M H W a y }
 
-theorem ψ_apply (W : ModularForm.AtkinLehnerDatum M p) (y : L) : letI := modA p; ψ p M H W y = (expZ p M H W y).map (Int.castRingHom (ZMod p)) := rfl
-
-theorem smul_top_le_ker_ψ (W : ModularForm.AtkinLehnerDatum M p) : letI := modA p;
-    (CuspForm.intIdeal p • ⊤ : Submodule A L) ≤ LinearMap.ker (ψ p M H W) := by
-  letI := modA p
-  rw [Submodule.smul_le]
-  intro r hr y _
-  rw [LinearMap.mem_ker, map_smul]
-  obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp hr
-  show redA p (c * (p : A)) • ψ p M H W y = 0
-  have h0 : redA p (c * (p : A)) = 0 := by
-    rw [map_mul, redA_apply, redA_apply, toZ_natCast, Int.cast_natCast, ZMod.natCast_self, mul_zero]
-  rw [h0, zero_smul]
-
-def φ₀add (W : ModularForm.AtkinLehnerDatum M p) : Ω₀ →+ PowerSeries (ZMod p) :=
-  letI := modA p
-  (((CuspForm.intIdeal p • ⊤ : Submodule A L).liftQ (ψ p M H W) (smul_top_le_ker_ψ p M H W)).toAddMonoidHom :
-    (L ⧸ (CuspForm.intIdeal p • ⊤ : Submodule A L)) →+ PowerSeries (ZMod p))
-
-def φ₀ (W : ModularForm.AtkinLehnerDatum M p) : Ω₀ →ₗ[ZMod p] PowerSeries (ZMod p) :=
-  (φ₀add p M H W).toZModLinearMap p
-
-theorem φ₀_reduce (W : ModularForm.AtkinLehnerDatum M p) (y : L) :
-    φ₀ p M H W (CuspForm.intTwoCuspReduce M H p y) = (expZ p M H W y).map (Int.castRingHom (ZMod p)) := rfl
-
 theorem diffQExp_ρ_tmul_reduce (W : ModularForm.AtkinLehnerDatum M p)
     {ρ : K ⊗[ZMod p] Ω₀ →ₗ[K] Ω[F̄⁄K]} (hρ : IsInfReductionMap K p M H hpM ρ) (y : L) :
     diffQExp F̄ (ρ ((1 : K) ⊗ₜ[ZMod p] CuspForm.intTwoCuspReduce M H p y)) = intSeriesC K (expZ p M H W y) := by
@@ -330,60 +253,6 @@ theorem diffQExp_ρ_tmul_reduce (W : ModularForm.AtkinLehnerDatum M p)
         ← algebraMap_smul K ((toZ a : ℤ) : ZMod p), map_smul, LinearMap.map_smul_of_tower, hf, map_intCast,
         Int.cast_smul_eq_zsmul]
       simp only [intSeriesC, map_zsmul]
-
-theorem main (W : ModularForm.AtkinLehnerDatum M p) {ρ : K ⊗[ZMod p] Ω₀ →ₗ[K] Ω[F̄⁄K]} (hρ : IsInfReductionMap K p M H hpM ρ)
-    (x : K ⊗[ZMod p] Ω₀) (hx : ρ x = 0) :
-    x ∈ Submodule.span K {z : K ⊗[ZMod p] Ω₀ |
-      ∃ y : L, (∀ n : ℕ, ∃ m : ℤ, ModularFormClass.qCoeff (⇑(y : CuspForm Γ 2)) n = (p : ℂ) * m) ∧
-        z = (1 : K) ⊗ₜ[ZMod p] CuspForm.intTwoCuspReduce M H p y} := by
-
-  have hTG : ∀ z : K ⊗[ZMod p] Ω₀, diffQExp F̄ (ρ z) =
-      (ιL p K ∘ₗ LinearMap.lTensor K (ofPS p)) (LinearMap.lTensor K (φ₀ p M H W) z) := by
-    intro z
-    induction z using TensorProduct.induction_on with
-    | zero => simp
-    | tmul c m =>
-      obtain ⟨y, rfl⟩ := CuspForm.intTwoCuspReduce_surjective M H p m
-      have hc1 : c ⊗ₜ[ZMod p] CuspForm.intTwoCuspReduce M H p y =
-          c • ((1 : K) ⊗ₜ[ZMod p] CuspForm.intTwoCuspReduce M H p y) := by
-        rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-      rw [LinearMap.lTensor_tmul, ι_tmul, φ₀_reduce, hc1, map_smul, LinearMap.map_smul_of_tower,
-        diffQExp_ρ_tmul_reduce p M hpM H K W hρ y]
-      congr 1
-      rw [intSeriesC, ← RingHom.comp_apply (PowerSeries.map (algebraMap (ZMod p) K))
-          (PowerSeries.map (Int.castRingHom (ZMod p))) (expZ p M H W y), ← PowerSeries.map_comp,
-        RingHom.ext_int ((algebraMap (ZMod p) K).comp (Int.castRingHom (ZMod p))) (Int.castRingHom K)]
-    | add z₁ z₂ h₁ h₂ => rw [map_add, map_add, h₁, h₂, map_add, map_add]
-  have hG : (ιL p K ∘ₗ LinearMap.lTensor K (ofPS p)) (LinearMap.lTensor K (φ₀ p M H W) x) = 0 := by
-    rw [← hTG, hx, map_zero]
-  have hker : LinearMap.lTensor K (φ₀ p M H W) x = 0 :=
-    (ι_injective p K) (by rw [map_zero]; exact hG)
-
-  have hexact := Module.Flat.lTensor_exact K (LinearMap.exact_subtype_ker_map (φ₀ p M H W))
-  obtain ⟨w, hw⟩ := (hexact x).mp hker
-  rw [← hw]
-  clear hw hker hG hx
-  induction w using TensorProduct.induction_on with
-  | zero => rw [map_zero]; exact Submodule.zero_mem _
-  | tmul c k =>
-    rw [LinearMap.lTensor_tmul, Submodule.subtype_apply]
-    obtain ⟨y, hy⟩ := CuspForm.intTwoCuspReduce_surjective M H p (k : Ω₀)
-    have hc1 : c ⊗ₜ[ZMod p] (k : Ω₀) = c • ((1 : K) ⊗ₜ[ZMod p] (k : Ω₀)) := by
-      rw [TensorProduct.smul_tmul', smul_eq_mul, mul_one]
-    rw [hc1]
-    refine Submodule.smul_mem _ c (Submodule.subset_span ⟨y, ?_, by rw [hy]⟩)
-    intro n
-    have hk : φ₀ p M H W (k : Ω₀) = 0 := LinearMap.mem_ker.mp k.2
-    rw [← hy, φ₀_reduce] at hk
-    have hn : ((PowerSeries.coeff n (expZ p M H W y) : ℤ) : ZMod p) = 0 := by
-      have := congrArg (PowerSeries.coeff n) hk
-      rwa [PowerSeries.coeff_map, map_zero, eq_intCast] at this
-    obtain ⟨m, hm⟩ := (ZMod.intCast_zmod_eq_zero_iff_dvd _ p).mp hn
-    refine ⟨m, ?_⟩
-    rw [← cast_coeff_expZ p M H W y n, hm]
-    push_cast
-    ring
-  | add w₁ w₂ h₁ h₂ => rw [map_add]; exact Submodule.add_mem _ h₁ h₂
 
 end Main
 

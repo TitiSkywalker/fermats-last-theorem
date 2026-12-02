@@ -277,10 +277,6 @@ def sigmaTwist (c : Qbˣ) (hc : c ^ ℓ = 1) :
         LaurentSeries Qb)
     rw [coe_heckeBetaBar, twist_qExpand_of_pow_eq_one c ℓ hc]
 
-omit [NeZero N] in
-theorem sigmaTwist_apply (c : Qbˣ) (hc : c ^ ℓ = 1) (v : modularFunctionFieldBar (N * ℓ)) :
-    sigmaTwist (N := N) c hc v = ιE ℓ (twist c (v : LaurentSeries Qb)) := rfl
-
 def zu {ζ : Qb} (hζ : IsPrimitiveRoot ζ ℓ) : Qbˣ := Units.mk0 ζ (hζ.ne_zero (NeZero.ne ℓ))
 
 theorem zu_pow {ζ : Qb} (hζ : IsPrimitiveRoot ζ ℓ) (j : ℕ) : (zu hζ ^ j) ^ ℓ = 1 := by

@@ -46,9 +46,6 @@ def fracField (S : Subring LQ) : Subfield LQ where
       · rw [← hxz]; exact mul_ne_zero hx hz0
       · rw [← hxz, ← mul_assoc, inv_mul_cancel₀ hx, one_mul]
 
-theorem mem_fracField_iff (S : Subring LQ) (x : LQ) :
-    x ∈ fracField S ↔ ∃ y z : LQ, y ∈ S ∧ z ∈ S ∧ z ≠ 0 ∧ x * z = y := Iff.rfl
-
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring Qb} {k : Type*} [Field k] (red : A →+* k) (l : k)
   (K : IntermediateField ℚ Qb)
 

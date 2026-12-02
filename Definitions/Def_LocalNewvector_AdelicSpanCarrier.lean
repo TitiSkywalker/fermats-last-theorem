@@ -131,10 +131,6 @@ end AdelicSpan
 
 variable (F)
 
-theorem adelicSpan_self_one_ne_zero :
-    AdelicSpan.self (F := F) (fun _ => (1 : ℂ)) ≠ 0 :=
-  AdelicSpan.self_ne_zero_of_ne_zero _ (by intro h; exact one_ne_zero (congrFun h 1))
-
 section PadicAction
 
 variable (p : ℕ) [Fact p.Prime]
@@ -164,13 +160,6 @@ instance : SMulCommClass ℂ (GL (Fin 2) ℚ_[p]) (AdelicSpan φ) where
 
 instance : SMulCommClass (GL (Fin 2) ℚ_[p]) ℂ (AdelicSpan φ) :=
   SMulCommClass.symm _ _ _
-
-theorem AdelicSpan.typeOf_hasNewvectorConductor (c : ℕ) :
-    (HasNewvectorConductor p (AdelicSpan φ) c) = (HasNewvectorConductor p (AdelicSpan φ) c) := rfl
-
-theorem AdelicSpan.typeOf_fixedSubmodule_padicK1 (n : ℕ) :
-    (fixedSubmodule (padicK1 p n) (AdelicSpan φ) : Submodule ℂ (AdelicSpan φ))
-      = fixedSubmodule (padicK1 p n) (AdelicSpan φ) := rfl
 
 end PadicAction
 

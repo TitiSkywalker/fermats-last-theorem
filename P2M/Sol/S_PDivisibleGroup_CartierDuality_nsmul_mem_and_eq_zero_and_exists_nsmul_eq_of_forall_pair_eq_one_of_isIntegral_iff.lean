@@ -56,8 +56,6 @@ def galR {σ : Gal p} {σ' : O p R ≃ₐ[R] O p R} (hσ : Restricts p σ σ') :
     rw [AlgEquiv.commutes] at h1
     exact h1.symm
 
-theorem galR_apply {σ : Gal p} {σ' : O p R ≃ₐ[R] O p R} (hσ : Restricts p σ σ') (x : K p) : galR p hσ x = σ x := rfl
-
 theorem norm_coe_p : ‖(p : PadicAlgCl p)‖ = (p : ℝ)⁻¹ := by
   rw [← map_natCast (algebraMap ℚ_[p] (PadicAlgCl p)) p]
   exact (PadicAlgCl.norm_extends (p := p) (p : ℚ_[p])).trans (Padic.norm_p (p := p))
@@ -156,9 +154,6 @@ variable {L : Type} [CommRing L] [Algebra R L]
 def dualPt (v : ℕ) (ψ : G'.Point L v) : CartierDual R (G.level v) →ₐ[R] L :=
   (Point.toAlgHom ψ).comp ((D.equiv v).symm : CartierDual R (G.level v) →ₐc[R] G'.level v)
 
-theorem dualPt_apply (v : ℕ) (ψ : G'.Point L v) (φ : CartierDual R (G.level v)) :
-    dualPt D v ψ φ = Point.toAlgHom ψ ((D.equiv v).symm φ) := rfl
-
 abbrev bas (G : PDivisibleGroup R q hh) (v : ℕ) := Module.Free.chooseBasis R (G.level v)
 
 theorem pair_eq (v : ℕ) (f : G.Point L v) (ψ : G'.Point L v) :
@@ -169,24 +164,6 @@ theorem pair_eq (v : ℕ) (f : G.Point L v) (ψ : G'.Point L v) :
 theorem pair_eq_conv (v : ℕ) (f : G.Point L v) (ψ : G'.Point L v) :
     D.pair L v f ψ = ∑ i, (Point.toConv f) (bas G v i) *
       dualPt D v ψ (CartierDual.ofDual R (G.level v) ((bas G v).coord i)) := pair_eq D v f ψ
-
-theorem pair_mul_left (v : ℕ) (f g : G.Point L v) (ψ : G'.Point L v) :
-    D.pair L v (f * g) ψ = D.pair L v f ψ * D.pair L v g ψ := by
-  rw [pair_eq_conv, pair_eq_conv, pair_eq_conv]
-  exact (CartierDual.basisPairing_eq_and_map_convMul_and_comp_and_transpose.{0,0,0,0,0,0,0,0}
-    (bas G v) L).2.2.2.1 (Point.toConv f) (Point.toConv g) (dualPt D v ψ)
-
-theorem dualPt_mul (v : ℕ) (ψ ψ' : G'.Point L v) :
-    dualPt D v (ψ * ψ') = WithConv.ofConv (WithConv.toConv (dualPt D v ψ) * WithConv.toConv (dualPt D v ψ')) := by
-  unfold dualPt
-  exact AlgHom.convMul_comp_bialgHom_distrib (Point.toConv ψ) (Point.toConv ψ') _
-
-theorem pair_mul_right (v : ℕ) (f : G.Point L v) (ψ ψ' : G'.Point L v) :
-    D.pair L v f (ψ * ψ') = D.pair L v f ψ * D.pair L v f ψ' := by
-  rw [pair_eq, pair_eq, pair_eq, dualPt_mul]
-  exact (CartierDual.basisPairing_eq_and_map_convMul_and_comp_and_transpose.{0,0,0,0,0,0,0,0}
-    (bas G v) L).2.2.2.2.1 (Point.toAlgHom f)
-    (WithConv.toConv (dualPt D v ψ)) (WithConv.toConv (dualPt D v ψ'))
 
 theorem pair_one_left (v : ℕ) (ψ : G'.Point L v) : D.pair L v 1 ψ = 1 := by
   rw [pair_eq_conv]
@@ -280,27 +257,6 @@ theorem resQ_comp_factorLE (i : ℕ) :
     Ideal.Quotient.mkₐ_eq_mk, resQ_mk]
 
 variable {R}
-
-theorem maxI_le_comap (σ' : O p R ≃ₐ[R] O p R) : maxI p R ≤ (maxI p R).comap σ'.toAlgHom := by
-  intro x hx
-  obtain ⟨n, hn⟩ := Ideal.mem_radical_iff.1 hx
-  obtain ⟨t, ht⟩ := Ideal.mem_span_singleton'.1 hn
-  refine Ideal.mem_comap.2 (Ideal.mem_radical_iff.2 ⟨n, Ideal.mem_span_singleton'.2 ⟨σ' t, ?_⟩⟩)
-  change σ' t * (p : O p R) = (σ' x) ^ n
-  rw [← map_pow, ← ht, map_mul, map_natCast]
-
-def resAut (σ' : O p R ≃ₐ[R] O p R) : kO p R →ₐ[R] kO p R :=
-  Ideal.quotientMapₐ (maxI p R) σ'.toAlgHom (maxI_le_comap p σ')
-
-theorem resAut_mk (σ' : O p R ≃ₐ[R] O p R) (s : O p R) :
-    resAut p σ' (Ideal.Quotient.mk (maxI p R) s) = Ideal.Quotient.mk (maxI p R) (σ' s) := rfl
-
-theorem resQ_comp_mapModPow (σ' : O p R ≃ₐ[R] O p R) :
-    (resQ p R 0).comp (mapModPow R p (O p R) σ'.toAlgHom 1) = (resAut p σ').comp (resQ p R 0) := by
-  refine Ideal.Quotient.algHom_ext _ (AlgHom.ext fun s => ?_)
-  rw [AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.comp_apply, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk,
-    mapModPow_mk, resQ_mk, resQ_mk, resAut_mk]
-  rfl
 
 end Reductions
 
@@ -452,13 +408,6 @@ theorem toCPoints_mem_G1 (v : ℕ) (z : G.Point (O p R) v) (hz : redO p G v z = 
   change G.pointsMkAdd (kO p R) v (Additive.ofMul (redO p G v z)) = 0
   rw [hz, ofMul_one, map_zero]
 
-theorem smul_mem_G1 (σ' : O p R ≃ₐ[R] O p R) {X : G.CPoints (O p R)} (hX : X ∈ G1 p G) : σ' • X ∈ G1 p G := by
-  rw [mem_G1_iff, CPoints.smul_def, cpointsProj_cpointsMap, ← AddMonoidHom.comp_apply, ← pointsMap_comp,
-    resQ_comp_mapModPow, pointsMap_comp, AddMonoidHom.comp_apply]
-  rw [mem_G1_iff] at hX
-  change G.pointsMap (resAut p σ') (redPts p G 0 (G.cpointsProj (O p R) 1 X)) = 0
-  rw [hX, map_zero]
-
 end G1Props
 
 section TatePlumbing
@@ -553,10 +502,6 @@ def cvAdd (y : TateModule p (G'.Points (K p))) (i : ℕ) : G.CPoints (O p R) →
   (PrimaryTorsion p (Additive (Oq p R i)ˣ)).subtype.comp
     (((LinearMap.applyₗ (yq p G' i y)).toAddMonoidHom.comp (αq p D i)).comp (G.cpointsProj (O p R) i))
 
-theorem cvAdd_apply (y : TateModule p (G'.Points (K p))) (i : ℕ) (Y : G.CPoints (O p R)) :
-    cvAdd p D y i Y = ((αq p D i (G.cpointsProj (O p R) i Y) (yq p G' i y) : PrimaryTorsion p (Additive (Oq p R i)ˣ)) :
-      Additive (Oq p R i)ˣ) := rfl
-
 def cvu (Y : G.CPoints (O p R)) (y : TateModule p (G'.Points (K p))) (i : ℕ) : (Oq p R i)ˣ :=
   Additive.toMul (cvAdd p D y i Y)
 
@@ -582,9 +527,6 @@ theorem cvu_add_right (Y : G.CPoints (O p R)) (y y' : TateModule p (G'.Points (K
   rw [← h1] at h2
   have h3 := congrArg (fun t : PrimaryTorsion p (Additive (Oq p R i)ˣ) => Additive.toMul (t : Additive (Oq p R i)ˣ)) h2
   exact h3
-
-theorem cvu_zero_left (y : TateModule p (G'.Points (K p))) (i : ℕ) : cvu p D 0 y i = 1 :=
-  congrArg Additive.toMul (map_zero (cvAdd p D y i))
 
 theorem cvu_neg_left (Y : G.CPoints (O p R)) (y : TateModule p (G'.Points (K p))) (i : ℕ) :
     cvu p D (-Y) y i = (cvu p D Y y i)⁻¹ :=
@@ -619,16 +561,11 @@ theorem reduceModPow_cv (Y : G.CPoints (O p R)) (y : TateModule p (G'.Points (K 
 
 def KerA (Y : G.CPoints (O p R)) : Prop := ∀ (y : TateModule p (G'.Points (K p))) (i : ℕ), cvu p D Y y i = 1
 
-theorem KerA.add {Y Y' : G.CPoints (O p R)} (hY : KerA p D Y) (hY' : KerA p D Y') : KerA p D (Y + Y') :=
-  fun y i => by rw [cvu_add_left, hY y i, hY' y i, one_mul]
-
 theorem KerA.sub {Y Y' : G.CPoints (O p R)} (hY : KerA p D Y) (hY' : KerA p D Y') : KerA p D (Y - Y') :=
   fun y i => by rw [cvu_sub_left, hY y i, hY' y i, inv_one, one_mul]
 
 theorem KerA.nsmul {Y : G.CPoints (O p R)} (hY : KerA p D Y) (n : ℕ) : KerA p D (n • Y) :=
   fun y i => by rw [cvu_nsmul_left, hY y i, one_pow]
-
-theorem KerA.zero : KerA p D (0 : G.CPoints (O p R)) := fun y i => cvu_zero_left p D y i
 
 theorem restricts_symm {σ : Gal p} {σ' : O p R ≃ₐ[R] O p R} (hσ : Restricts p σ σ') : Restricts p σ.symm σ'.symm := by
   intro a

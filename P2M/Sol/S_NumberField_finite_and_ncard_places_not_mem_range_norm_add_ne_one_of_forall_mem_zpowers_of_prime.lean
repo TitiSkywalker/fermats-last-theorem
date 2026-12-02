@@ -140,12 +140,6 @@ theorem finPart_prin (v : HeightOneSpectrum (𝓞 K)) (a : Kˣ) : finPart v (pri
 
 theorem infPart_prin (a : Kˣ) : infPart (prin K a) = locInf K a := Units.ext rfl
 
-theorem idele_ext {x y : (AdeleRing (𝓞 K) K)ˣ} (hinf : infPart x = infPart y)
-    (hfin : ∀ v : HeightOneSpectrum (𝓞 K), finPart v x = finPart v y) : x = y := by
-  apply Units.ext
-  refine Prod.ext (congrArg Units.val hinf) (FiniteAdeleRing.ext K fun v => ?_)
-  exact congrArg Units.val (hfin v)
-
 end Ideles
 
 section Artin

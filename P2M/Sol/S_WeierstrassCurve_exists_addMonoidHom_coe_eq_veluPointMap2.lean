@@ -27,10 +27,6 @@ lemma negY_eq_of_veluGy_eq_zero (hgy : W.veluGy x₀ y₀ = 0) :
   simp only [Affine.negY]
   linear_combination hgy
 
-lemma veluGy_eq_zero_iff_negY_eq :
-    W.veluGy x₀ y₀ = 0 ↔ W.toAffine.negY x₀ y₀ = y₀ :=
-  ⟨negY_eq_of_veluGy_eq_zero, fun h => W.veluGy_eq_zero_of_negY_eq h⟩
-
 end NegYFixedPoint
 
 section FibreSingleton
@@ -444,78 +440,12 @@ namespace WeierstrassCurve
 p2m_export "WeierstrassCurve" "Affine Affine.negY Affine.slope_of_X_ne a₃ a₁ map Affine.nonsingular_iff mk a₄ a₂ a₆ Affine.Point.some Affine.Point.some.injEq Affine.Point.X_eq_iff Affine.negAddY Affine.Point.zero_def Affine.nonsingular_add toAffine Affine.slope_of_Y_ne Affine.Point Affine.addX Affine.nonsingular_neg Affine.equation_iff_nonsingular Affine.Point.some_ne_zero Δ c₄ Affine.addY Affine.Y_eq_of_X_eq Affine.Point.add_of_X_ne Affine.equation_iff Affine.Point.neg_some Affine.Point.add_self_of_Y_ne Δ' velu2X velu2Y veluPointMap2 veluPointMap2_zero veluPointMap2_some_of_eq veluPointMap2_some_of_ne veluQuotient2 veluQuotient2_a₁ veluQuotient2_a₂ veluQuotient2_a₃ veluQuotient2_a₄ veluGx veluGy veluGy_eq_zero_of_negY_eq veluQuotient2_Delta_eq velu2_secant_negAddY_cleared_identity velu2_tangent_addX_cleared_identity velu2_tangent_negAddY_cleared_identity"
 p2m_open "WeierstrassCurve"
 
-theorem kw_veluOrderTwoSecantAtoms_axiomAnchor : True := by
-  have _h := Classical.em True
-  have _q : Quot.mk (α := ℕ) (· = ·) 0 = Quot.mk (· = ·) 0 := Quot.sound rfl
-  trivial
-
 section Field
 
 variable {F : Type*} [Field F] [DecidableEq F] {W : WeierstrassCurve F} {x₀ y₀ x₁ y₁ x₂ y₂ : F}
 
-theorem kw_velu2_dXA_cleared (hx12 : x₁ ≠ x₂) :
-    (x₁ - x₂) ^ 2 * (W.toAffine.addX x₁ x₂ (W.toAffine.slope x₁ x₂ y₁ y₂) - x₀)
-      = (y₁ - y₂) ^ 2 + W.a₁ * (y₁ - y₂) * (x₁ - x₂)
-          - (W.a₂ + x₀ + x₁ + x₂) * (x₁ - x₂) ^ 2 := by
-  have _ := kw_veluOrderTwoSecantAtoms_axiomAnchor
-  have hd₁₂ : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx12
-  simp only [Affine.addX, Affine.slope_of_X_ne hx12]
-  field_simp
-  ring
-
 variable (hx12 : x₁ ≠ x₂) (hx₁ : x₁ ≠ x₀) (hx₂ : x₂ ≠ x₀)
   (hX12 : W.velu2X x₀ y₀ x₁ ≠ W.velu2X x₀ y₀ x₂)
-
-include hx12 hx₁ hx₂ hX12 in
-
-theorem kw_velu2_slopeDiff_cleared :
-    ((W.veluQuotient2 x₀ y₀).toAffine.slope (W.velu2X x₀ y₀ x₁) (W.velu2X x₀ y₀ x₂)
-          (W.velu2Y x₀ y₀ x₁ y₁) (W.velu2Y x₀ y₀ x₂ y₂)
-        - W.toAffine.slope x₁ x₂ y₁ y₂)
-      * ((x₁ - x₀) * (x₂ - x₀)) * ((x₁ - x₀) * (x₂ - x₀) - W.veluGx x₀ y₀)
-      = W.veluGx x₀ y₀
-        * ((x₂ - x₀) * (W.a₁ * (x₁ - x₀) + y₁ - y₀)
-            + (x₁ - x₀) * (W.a₁ * (x₂ - x₀) + y₂ - y₀)
-            - W.a₁ * ((x₁ - x₀) * (x₂ - x₀))) := by
-  have _ := kw_veluOrderTwoSecantAtoms_axiomAnchor
-  have hd₁ : x₁ - x₀ ≠ 0 := sub_ne_zero.mpr hx₁
-  have hd₂ : x₂ - x₀ ≠ 0 := sub_ne_zero.mpr hx₂
-  have hd₁₂ : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx12
-  have hX12' : W.velu2X x₀ y₀ x₁ - W.velu2X x₀ y₀ x₂ ≠ 0 := sub_ne_zero.mpr hX12
-
-  have hD₁₂ : (x₁ - x₀) * (x₂ - x₀) - W.veluGx x₀ y₀ ≠ 0 := fun h =>
-    hX12' (by rw [kw_velu2X_sub_velu2X hx₁ hx₂, h, mul_zero, zero_div])
-  rw [Affine.slope_of_X_ne hX12, Affine.slope_of_X_ne hx12,
-    kw_velu2X_sub_velu2X hx₁ hx₂]
-  simp only [velu2Y]
-  field_simp
-  ring
-
-include hx12 hx₁ hx₂ hX12 in
-
-theorem kw_velu2_slopeSum_cleared :
-    ((W.veluQuotient2 x₀ y₀).toAffine.slope (W.velu2X x₀ y₀ x₁) (W.velu2X x₀ y₀ x₂)
-          (W.velu2Y x₀ y₀ x₁ y₁) (W.velu2Y x₀ y₀ x₂ y₂)
-        + W.toAffine.slope x₁ x₂ y₁ y₂ + W.a₁)
-      * ((x₁ - x₀) * (x₂ - x₀)) * (x₁ - x₂) * ((x₁ - x₀) * (x₂ - x₀) - W.veluGx x₀ y₀)
-      = (x₁ - x₂) * ((x₁ - x₀) * (x₂ - x₀))
-          * ((x₂ - x₀) * (W.a₁ * (x₁ - x₀) + y₁ - y₀)
-              + (x₁ - x₀) * (W.a₁ * (x₂ - x₀) + y₂ - y₀)
-              - W.a₁ * ((x₁ - x₀) * (x₂ - x₀)))
-        + ((x₁ - x₀) * (x₂ - x₀) - W.veluGx x₀ y₀) * ((x₁ - x₀) + (x₂ - x₀))
-          * ((x₂ - x₀) * (y₁ - y₀) - (x₁ - x₀) * (y₂ - y₀)) := by
-  have _ := kw_veluOrderTwoSecantAtoms_axiomAnchor
-  have hd₁ : x₁ - x₀ ≠ 0 := sub_ne_zero.mpr hx₁
-  have hd₂ : x₂ - x₀ ≠ 0 := sub_ne_zero.mpr hx₂
-  have hd₁₂ : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx12
-  have hX12' : W.velu2X x₀ y₀ x₁ - W.velu2X x₀ y₀ x₂ ≠ 0 := sub_ne_zero.mpr hX12
-  have hD₁₂ : (x₁ - x₀) * (x₂ - x₀) - W.veluGx x₀ y₀ ≠ 0 := fun h =>
-    hX12' (by rw [kw_velu2X_sub_velu2X hx₁ hx₂, h, mul_zero, zero_div])
-  rw [Affine.slope_of_X_ne hX12, Affine.slope_of_X_ne hx12,
-    kw_velu2X_sub_velu2X hx₁ hx₂]
-  simp only [velu2Y]
-  field_simp
-  ring
 
 end Field
 

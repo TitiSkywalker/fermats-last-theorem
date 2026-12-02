@@ -117,25 +117,6 @@ theorem hasPrincipalDivisors_functionField_of_two_ne_zero_or' (W : Affine F)
     algebra_isSeparable_ratFunc_functionField_of_or h
   exact AlgebraicCurve.hasPrincipalDivisors_of_finiteDimensional_ratFunc_of_isSeparable F W.FunctionField
 
-theorem two_ne_zero_or_a₁_ne_zero_or_a₃_ne_zero_of_Δ_ne_zero' (W : Affine F) (hΔ : W.Δ ≠ 0) :
-    (2 : F) ≠ 0 ∨ W.a₁ ≠ 0 ∨ W.a₃ ≠ 0 := by
-  by_contra h
-  simp only [not_or, not_not] at h
-  obtain ⟨h2, h1, h3⟩ := h
-  apply hΔ
-  have hb2 : W.b₂ = 0 := by
-    rw [WeierstrassCurve.b₂, h1]; linear_combination (2 * W.a₂) * h2
-  have hb4 : W.b₄ = 0 := by
-    rw [WeierstrassCurve.b₄, h1]; linear_combination W.a₄ * h2
-  have hb6 : W.b₆ = 0 := by
-    rw [WeierstrassCurve.b₆, h3]; linear_combination (2 * W.a₆) * h2
-  rw [WeierstrassCurve.Δ, hb2, hb4, hb6]; ring
-
-theorem hasPrincipalDivisors_functionField_of_isElliptic' (W : Affine F) [W.IsElliptic] :
-    AlgebraicCurve.HasPrincipalDivisors F W.FunctionField :=
-  hasPrincipalDivisors_functionField_of_two_ne_zero_or' W
-    (two_ne_zero_or_a₁_ne_zero_or_a₃_ne_zero_of_Δ_ne_zero' W W.isUnit_Δ.ne_zero)
-
 end WeierstrassCurve.Affine
 
 end

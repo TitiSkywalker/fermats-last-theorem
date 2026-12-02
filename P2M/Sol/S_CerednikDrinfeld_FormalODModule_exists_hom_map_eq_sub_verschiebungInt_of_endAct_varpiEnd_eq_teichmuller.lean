@@ -55,10 +55,6 @@ theorem eq_zero_of_forall_exists_iterate (x : CartierModule p Φ)
   · intro N
     exact ⟨0, by simp [Function.iterate_fixed (map_zero _)]⟩
 
-theorem eq_of_forall_sub_mem (x y : CartierModule p Φ)
-    (h : ∀ N : ℕ, ∃ t : CartierModule p Φ, x - y = (⇑VV)^[N] t) : x = y :=
-  sub_eq_zero.mp (eq_zero_of_forall_exists_iterate (x - y) h)
-
 noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ where
   toFun := (⇑VV)^[N]
   map_zero' := Function.iterate_fixed (map_zero _) N
@@ -69,10 +65,6 @@ noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ w
 
 @[scoped simp] theorem iterV_apply (N : ℕ) (a : CartierModule p Φ) : iterV (p := p) (Φ := Φ) N a = (⇑VV)^[N] a :=
   rfl
-
-theorem iterate_V_sub (N : ℕ) (a b : CartierModule p Φ) :
-    (⇑VV)^[N] a - (⇑VV)^[N] b = (⇑VV)^[N] (a - b) := by
-  rw [← iterV_apply, ← iterV_apply, ← iterV_apply, map_sub]
 
 theorem iterate_V_add (N : ℕ) (a b : CartierModule p Φ) :
     (⇑VV)^[N] a + (⇑VV)^[N] b = (⇑VV)^[N] (a + b) := by

@@ -27,44 +27,6 @@ namespace Ws35H
 section Local
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
-theorem norm_eq_absNorm_zpow (x : v.adicCompletion K) (hx : x ≠ 0) :
-    ‖x‖ = ((Ideal.absNorm v.asIdeal : NNReal) : ℝ) ^
-      Multiplicative.toAdd (WithZero.unzero ((Valuation.ne_zero_iff Valued.v).mpr hx)) := by
-  rw [NumberField.FinitePlace.norm_def v x,
-    WithZeroMulInt.toNNReal_neg_apply _ ((Valuation.ne_zero_iff Valued.v).mpr hx)]
-  push_cast
-  rfl
-
-theorem exists_pi :
-    ∃ π : v.adicCompletion K, π ≠ 0 ∧ ‖π‖ < 1 ∧
-      ∀ x : v.adicCompletion K, x ≠ 0 → ∃ k : ℤ, ‖x‖ = ‖π‖ ^ k := by
-  obtain ⟨π₀, hπ₀⟩ := v.valuation_exists_uniformizer K
-  set π : v.adicCompletion K := ((WithVal.equiv (v.valuation K)).symm π₀ : v.adicCompletion K) with hπdef
-  have hvπ : Valued.v π = WithZero.exp (-1 : ℤ) := by
-    rw [hπdef, HeightOneSpectrum.valuedAdicCompletion_eq_valuation']; exact hπ₀
-  have hπ0 : π ≠ 0 := by
-    intro h; rw [h, map_zero] at hvπ; exact WithZero.exp_ne_zero hvπ.symm
-  set b : NNReal := (Ideal.absNorm v.asIdeal : NNReal) with hb
-  have hb1 : 1 < b := NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal v
-  have hb0 : (b : ℝ) ≠ 0 := by
-    have : (0 : NNReal) < b := zero_lt_one.trans hb1
-    exact_mod_cast this.ne'
-  have hnπ : ‖π‖ = (b : ℝ) ^ (-1 : ℤ) := by
-    rw [norm_eq_absNorm_zpow K v π hπ0]
-    congr 1
-    have h0 : (Valued.v π) ≠ 0 := (Valuation.ne_zero_iff Valued.v).mpr hπ0
-    have : (WithZero.unzero h0 : Multiplicative ℤ) = Multiplicative.ofAdd (-1 : ℤ) := by
-      rw [← WithZero.coe_inj, WithZero.coe_unzero h0, hvπ]; rfl
-    rw [this]; rfl
-  refine ⟨π, hπ0, ?_, ?_⟩
-  · rw [hnπ, zpow_neg, zpow_one]
-    have : (1 : ℝ) < b := by exact_mod_cast hb1
-    exact inv_lt_one_of_one_lt₀ this
-  · intro x hx
-    refine ⟨-(Multiplicative.toAdd (WithZero.unzero ((Valuation.ne_zero_iff Valued.v).mpr hx))), ?_⟩
-    rw [norm_eq_absNorm_zpow K v x hx, hnπ, ← zpow_mul]
-    congr 1; ring
-
 end Local
 
 end Ws35H
@@ -213,144 +175,6 @@ namespace Ws35H
 section Local3
 variable (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K))
 
-theorem ratio_window {a b e P M : ℝ} (ha : 0 < a) (hb : 0 < b) (hP : a * b = P) (hPpos : 0 < P)
-    (haM : a ≤ M) (hbM : b ≤ M) (he : 0 ≤ e) (heM : e ≤ M) :
-    P / (M * M) ≤ b / a ∧ b / a ≤ M * M / P ∧ e / a ≤ M * M / P := by
-  have hM : 0 < M := lt_of_lt_of_le ha haM
-  refine ⟨?_, ?_, ?_⟩
-  · rw [div_le_div_iff₀ (mul_pos hM hM) ha]
-    calc P * a = a * b * a := by rw [hP]
-      _ ≤ M * b * M := by nlinarith [mul_le_mul haM (le_refl b) (le_of_lt hb) hM.le]
-      _ = b * (M * M) := by ring
-  · rw [div_le_div_iff₀ ha hPpos]
-    calc b * P = b * (a * b) := by rw [hP]
-      _ = (b * b) * a := by ring
-      _ ≤ (M * M) * a := by nlinarith [mul_le_mul hbM hbM hb.le hM.le]
-  · rw [div_le_div_iff₀ ha hPpos]
-    calc e * P = e * (a * b) := by rw [hP]
-      _ = (e * b) * a := by ring
-      _ ≤ (M * M) * a := by nlinarith [mul_le_mul heM hbM hb.le hM.le]
-
-theorem ratio_bounds (π : v.adicCompletion K) (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1) (m₁ m₂ : ℤ) (hm : m₂ ≤ m₁)
-    (X : GL (Fin 2) (v.adicCompletion K))
-    (hX : X ∈ AutomorphicForm.localIntegralSet K v *
-          {diagGL (π ^ m₁) (π ^ m₂) (zpow_ne_zero m₁ hπ0) (zpow_ne_zero m₂ hπ0)} *
-        AutomorphicForm.localIntegralSet K v)
-    (h10 : (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 0 = 0) :
-    (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 ≠ 0 ∧
-    ‖π‖ ^ (m₁ - m₂) ≤ ‖(X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 /
-        (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0‖ ∧
-    ‖(X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 /
-        (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0‖ ≤ ‖π‖ ^ (m₂ - m₁) ∧
-    ‖(X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 1 /
-        (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0‖ ≤ ‖π‖ ^ (m₂ - m₁) := by
-  have hπpos : 0 < ‖π‖ := norm_pos_iff.mpr hπ0
-  obtain ⟨hdet, hle, -⟩ :=
-    (AutomorphicForm.mem_localIntegralSet_mul_singleton_diagonal_mul_localIntegralSet_iff_norm K v π hπ0
-      hπ1.le m₁ m₂ hm _ (diagGL_coe _ _ _ _) X).mp hX
-  have hdet' : (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)).det =
-      (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 * (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 := by
-    rw [Matrix.det_fin_two, h10, mul_zero, sub_zero]
-  have hAB : ‖(X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0‖ *
-      ‖(X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1‖ = ‖π‖ ^ (m₁ + m₂) := by
-    rw [← norm_mul, ← hdet', hdet]
-  have hP : 0 < ‖π‖ ^ (m₁ + m₂) := zpow_pos hπpos _
-  have hA0 : (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 0 0 ≠ 0 := by
-    intro h; rw [h, norm_zero, zero_mul] at hAB; exact hP.ne' hAB.symm
-  have hB0 : (X : Matrix (Fin 2) (Fin 2) (v.adicCompletion K)) 1 1 ≠ 0 := by
-    intro h; rw [h, norm_zero, mul_zero] at hAB; exact hP.ne' hAB.symm
-  obtain ⟨h1, h2, h3⟩ := ratio_window (norm_pos_iff.mpr hA0) (norm_pos_iff.mpr hB0) hAB hP (hle 0 0) (hle 1 1)
-    (norm_nonneg _) (hle 0 1)
-  have hMM : ‖π‖ ^ m₂ * ‖π‖ ^ m₂ / ‖π‖ ^ (m₁ + m₂) = ‖π‖ ^ (m₂ - m₁) := by
-    rw [← zpow_add₀ hπpos.ne', ← zpow_sub₀ hπpos.ne']; congr 1; ring
-  have hMM' : ‖π‖ ^ (m₁ + m₂) / (‖π‖ ^ m₂ * ‖π‖ ^ m₂) = ‖π‖ ^ (m₁ - m₂) := by
-    rw [← zpow_add₀ hπpos.ne', ← zpow_sub₀ hπpos.ne']; congr 1; ring
-  refine ⟨hA0, ?_, ?_, ?_⟩
-  · rw [norm_div, ← hMM']; exact h1
-  · rw [norm_div, ← hMM]; exact h2
-  · rw [norm_div, ← hMM]; exact h3
-
-theorem abs_log_le_of_window {r t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (n : ℤ) (hn : 0 ≤ n)
-    (h1 : t ^ n ≤ r) (h2 : r ≤ t ^ (-n)) : |Real.log r| ≤ n * (-Real.log t) := by
-  have hr : 0 < r := lt_of_lt_of_le (zpow_pos ht0 _) h1
-  rw [abs_le]
-  constructor
-  · have := Real.log_le_log (zpow_pos ht0 _) h1
-    rw [Real.log_zpow] at this; linarith
-  · have := Real.log_le_log hr h2
-    rw [Real.log_zpow] at this; push_cast at this; linarith
-
-theorem posLog_le_of_le {r t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) (n : ℤ) (hn : 0 ≤ n) (hr : 0 ≤ r)
-    (h2 : r ≤ t ^ (-n)) : Real.posLog r ≤ n * (-Real.log t) := by
-  simp only [Real.posLog, max_le_iff]
-  refine ⟨?_, ?_⟩
-  · have : Real.log t < 0 := Real.log_neg ht0 ht1
-    have hn' : (0:ℝ) ≤ n := by exact_mod_cast hn
-    exact mul_nonneg hn' (by linarith)
-  · rcases hr.eq_or_lt with h | h
-    · rw [← h, Real.log_zero]
-      have : Real.log t < 0 := Real.log_neg ht0 ht1
-      have hn' : (0:ℝ) ≤ n := by exact_mod_cast hn
-      exact mul_nonneg hn' (by linarith)
-    · have := Real.log_le_log h h2
-      rw [Real.log_zpow] at this; push_cast at this; linarith
-
-theorem exists_separated (π : v.adicCompletion K) (hπ0 : π ≠ 0) (hπ1 : ‖π‖ < 1) (n : ℕ) :
-    ∃ s : Finset (v.adicCompletion K), s.card = 2 ^ n ∧ (∀ x ∈ s, ‖x‖ ≤ 1) ∧
-      ∀ x ∈ s, ∀ y ∈ s, x ≠ y → ‖π‖ ^ n < ‖x - y‖ := by
-  classical
-  have hπpos : 0 < ‖π‖ := norm_pos_iff.mpr hπ0
-  induction n with
-  | zero => exact ⟨{0}, by simp, by simp, by simp⟩
-  | succ n ih =>
-    obtain ⟨s, hcard, hint, hsep⟩ := ih
-    have hsmall : ∀ x ∈ s, ∀ y ∈ s, ‖π * (x - y)‖ < 1 := by
-      intro x hx y hy
-      rw [norm_mul]
-      calc ‖π‖ * ‖x - y‖ ≤ ‖π‖ * 1 := by
-            refine mul_le_mul_of_nonneg_left ?_ hπpos.le
-            exact (norm_sub_le_max' x y).trans (max_le (hint x hx) (hint y hy))
-        _ < 1 := by rw [mul_one]; exact hπ1
-    refine ⟨s.image (fun x => π * x) ∪ s.image (fun x => π * x + 1), ?_, ?_, ?_⟩
-    · rw [Finset.card_union_of_disjoint, Finset.card_image_of_injective _ (fun x y h => ?_),
-        Finset.card_image_of_injective _ (fun x y h => ?_), hcard, pow_succ]; · ring
-      · exact mul_left_cancel₀ hπ0 (add_right_cancel h)
-      · exact mul_left_cancel₀ hπ0 h
-      · rw [Finset.disjoint_left]
-        intro a ha ha'
-        rw [Finset.mem_image] at ha ha'
-        obtain ⟨x, hx, rfl⟩ := ha
-        obtain ⟨y, hy, hxy⟩ := ha'
-        have h1 : ‖π * (y - x)‖ = 1 := by
-          have : π * (y - x) = -(π * x - (π * y + 1)) - 1 := by ring
-          rw [this, ← hxy, sub_self, neg_zero, zero_sub, norm_neg, norm_one]
-        exact (hsmall y hy x hx).ne h1
-    · intro z hz
-      rw [Finset.mem_union, Finset.mem_image, Finset.mem_image] at hz
-      rcases hz with ⟨x, hx, rfl⟩ | ⟨x, hx, rfl⟩
-      · rw [norm_mul]; exact mul_le_one₀ hπ1.le (norm_nonneg _) (hint x hx)
-      · refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ (by rw [norm_one]))
-        rw [norm_mul]; exact mul_le_one₀ hπ1.le (norm_nonneg _) (hint x hx)
-    · intro z hz z' hz' hzz'
-      have key1 : ∀ x ∈ s, ∀ y ∈ s, π * x ≠ π * y → ‖π‖ ^ (n + 1) < ‖π * x - π * y‖ := by
-        intro x hx y hy hne
-        have hxy : x ≠ y := fun h => hne (by rw [h])
-        rw [← mul_sub, norm_mul, pow_succ, mul_comm ‖π‖ ‖x - y‖]
-        exact mul_lt_mul_of_pos_right (hsep x hx y hy hxy) hπpos
-      have key2 : ∀ x ∈ s, ∀ y ∈ s, ‖π * x + 1 - π * y‖ = 1 := by
-        intro x hx y hy
-        have : π * x + 1 - π * y = π * (x - y) + 1 := by ring
-        rw [this, IsUltrametricDist.norm_add_eq_max_of_norm_ne_norm, norm_one, max_eq_right (hsmall x hx y hy).le]
-        rw [norm_one]; exact (hsmall x hx y hy).ne
-      have hlt1 : ‖π‖ ^ (n + 1) < 1 := pow_lt_one₀ hπpos.le hπ1 (Nat.succ_ne_zero n)
-      rw [Finset.mem_union, Finset.mem_image, Finset.mem_image] at hz hz'
-      rcases hz with ⟨x, hx, rfl⟩ | ⟨x, hx, rfl⟩ <;> rcases hz' with ⟨y, hy, rfl⟩ | ⟨y, hy, rfl⟩
-      · exact key1 x hx y hy hzz'
-      · rw [← norm_neg (π * x - (π * y + 1)), neg_sub, key2 y hy x hx]; exact hlt1
-      · rw [key2 x hx y hy]; exact hlt1
-      · have : π * x + 1 - (π * y + 1) = π * x - π * y := by ring
-        rw [this]; exact key1 x hx y hy (fun h => hzz' (by rw [h]))
-
 end Local3
 
 end Ws35H
@@ -420,13 +244,6 @@ variable (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algeb
   (v : HeightOneSpectrum (𝓞 K))
 
 open scoped TensorProduct
-
-abbrev coordGL (w : v.Extension (𝓞 L)) :
-    GL (Fin 2) (L ⊗[K] v.adicCompletion K) →* GL (Fin 2) (w.1.adicCompletion L) :=
-  Matrix.GeneralLinearGroup.map
-    ((Pi.evalRingHom (fun w' : v.Extension (𝓞 L) => w'.1.adicCompletion L) w).comp
-      (HeightOneSpectrum.adicCompletion.baseChangeAlgEquiv K L (𝓞 L) v :
-        L ⊗[K] v.adicCompletion K →+* Π w' : v.Extension (𝓞 L), w'.1.adicCompletion L))
 
 theorem semiLocalIntegralSet_mul_mem {g h : GL (Fin 2) (L ⊗[K] v.adicCompletion K)}
     (hg : g ∈ AutomorphicForm.semiLocalIntegralSet K L v) (hh : h ∈ AutomorphicForm.semiLocalIntegralSet K L v) :

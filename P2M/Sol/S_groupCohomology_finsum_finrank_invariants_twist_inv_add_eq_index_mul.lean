@@ -51,19 +51,6 @@ lemma complexConjugation_apply_of_sq_eq_neg_one {j : AlgebraicClosure ℚ} (hj :
   apply Complex.conj_eq_neg_of_sq_eq_neg_one
   rw [← map_pow, hj, map_neg, map_one]
 
-lemma complexConjugation_ne_one : complexConjugation ≠ 1 := by
-  obtain ⟨j, hj⟩ := IsAlgClosed.exists_pow_nat_eq (-1 : AlgebraicClosure ℚ) (n := 2) (by norm_num)
-  intro h
-  have h1 : complexConjugation j = j := by rw [h]; rfl
-  rw [complexConjugation_apply_of_sq_eq_neg_one hj] at h1
-  have hj0 : j = 0 := by
-    have h2 : (2 : AlgebraicClosure ℚ) * j = 0 := by rw [two_mul]; nth_rewrite 1 [← h1]; exact neg_add_cancel j
-    exact (mul_eq_zero.mp h2).resolve_left two_ne_zero
-  rw [hj0] at hj; norm_num at hj
-
-lemma orderOf_complexConjugation : orderOf complexConjugation = 2 :=
-  orderOf_eq_prime complexConjugation_sq complexConjugation_ne_one
-
 lemma mem_zpowers_complexConjugation_iff {g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ} :
     g ∈ Subgroup.zpowers complexConjugation ↔ g = 1 ∨ g = complexConjugation := by
   constructor

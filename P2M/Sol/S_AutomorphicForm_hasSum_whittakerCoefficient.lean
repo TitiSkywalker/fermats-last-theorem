@@ -873,20 +873,6 @@ theorem setIntegral_adelicBox_addChar_neg_algebraMap_mul
     rw [sub_mul, one_mul, sub_eq_zero]; exact hI
   exact (mul_eq_zero.mp h1c).resolve_left (sub_ne_zero.mpr hy₀.symm)
 
-open scoped Classical in
-
-theorem zero_mem_adelicBox : (0 : AdeleRing (𝓞 F) F) ∈ adelicBox F := by
-  refine ⟨?_, ?_⟩
-  ·
-    show InfiniteAdeleRing.ringEquiv_mixedSpace F 0 ∈
-      ZSpan.fundamentalDomain (mixedEmbedding.latticeBasis F)
-    rw [map_zero, ZSpan.mem_fundamentalDomain]
-    intro i
-    rw [map_zero, Finsupp.zero_apply]
-    exact ⟨le_refl 0, zero_lt_one⟩
-  ·
-    intro v; exact zero_mem _
-
 scoped instance : IsProbabilityMeasure
     (@ProbabilityTheory.cond _ (adeleBorel (𝓞 F) F) (adelicAddHaar (𝓞 F) F) (adelicBox F)) :=
   isProbabilityMeasure_cond_adelicBox F
@@ -919,11 +905,6 @@ theorem d2_completeness_hole
     f 0 = 0 := by
   exact D2Brick7.eq_at_zero_of_ae_eq_cond_adelicBox F hf continuous_const
     (D2Bricks.ae_eq_zero_cond_of_forall_integral_eq_zero F ψ hψ f hf hcoef)
-
-theorem continuous_addChar_algebraMap_mul
-    (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (hψ : IsGlobalAddChar F ψ) (α : F) :
-    Continuous (fun x => ψ (algebraMap F (AdeleRing (𝓞 F) F) α * x)) :=
-  hψ.continuous.comp (continuous_const.mul continuous_id)
 
 theorem hasSum_G
     (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (hψ : IsGlobalAddChar F ψ)

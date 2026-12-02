@@ -99,24 +99,6 @@ theorem ιInf_preimage_chartFinOpen_and_ιFin_preimage_chartInfOpen :
     rw [ιFin_apply_mem_range_ιInf_iff, range_fFin]
     exact Iff.rfl
 
-noncomputable def ΓChartFinIso (V : (AlgebraicCurve.TwoChartIntegralModel R F j).Opens) (hV : V = chartFinOpen R F j) :
-    Γ(AlgebraicCurve.TwoChartIntegralModel R F j, V) ≅ CommRingCat.of ↥(chartAlgFin R F j) :=
-  (AlgebraicCurve.TwoChartIntegralModel R F j).presheaf.mapIso (eqToIso (congrArg Opposite.op hV)) ≪≫
-    (IsOpenImmersion.ΓIsoTop (ιFin R F j)).symm ≪≫ Scheme.ΓSpecIso (CommRingCat.of ↥(chartAlgFin R F j))
-
-noncomputable def ΓChartInfIso (V : (AlgebraicCurve.TwoChartIntegralModel R F j).Opens) (hV : V = chartInfOpen R F j) :
-    Γ(AlgebraicCurve.TwoChartIntegralModel R F j, V) ≅ CommRingCat.of ↥(chartAlgInf R F j) :=
-  (AlgebraicCurve.TwoChartIntegralModel R F j).presheaf.mapIso (eqToIso (congrArg Opposite.op hV)) ≪≫
-    (IsOpenImmersion.ΓIsoTop (ιInf R F j)).symm ≪≫ Scheme.ΓSpecIso (CommRingCat.of ↥(chartAlgInf R F j))
-
-theorem isDomain_sections_of_eq_chartFinOpen (V : (AlgebraicCurve.TwoChartIntegralModel R F j).Opens) (hV : V = chartFinOpen R F j) :
-    IsDomain Γ(AlgebraicCurve.TwoChartIntegralModel R F j, V) :=
-  (ΓChartFinIso R F j V hV).commRingCatIsoToRingEquiv.toMulEquiv.isDomain _
-
-theorem isDomain_sections_of_eq_chartInfOpen (V : (AlgebraicCurve.TwoChartIntegralModel R F j).Opens) (hV : V = chartInfOpen R F j) :
-    IsDomain Γ(AlgebraicCurve.TwoChartIntegralModel R F j, V) :=
-  (ΓChartInfIso R F j V hV).commRingCatIsoToRingEquiv.toMulEquiv.isDomain _
-
 end ChartIntersection
 
 end AlgebraicCurve.TwoChartIntegralModel
@@ -148,18 +130,6 @@ theorem iotaInf_jInvChartInf :
     𝔛.iotaInf (jInvChartInf (R p) (KΓ (ΓN p M H hpM)) (jAt (ΓN p M H hpM) hj)) = jInvChartInf (R p) (KΓ (ΓM M H)) (jAt (ΓM M H) hj) := by
   apply Subtype.ext; apply Subtype.ext
   rw [𝔛.iotaInf_spec, coe_jInvChartInf, coe_jInvChartInf, IntermediateField.coe_inv, IntermediateField.coe_inv, coe_jAt, coe_jAt]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-theorem iota0_injective : Function.Injective 𝔛.iota0 := by
-  intro a b h
-  apply Subtype.ext; apply Subtype.ext
-  rw [← 𝔛.iota0_spec a, ← 𝔛.iota0_spec b, h]
-
-set_option synthInstance.maxHeartbeats 1600000 in
-theorem iotaInf_injective : Function.Injective 𝔛.iotaInf := by
-  intro a b h
-  apply Subtype.ext; apply Subtype.ext
-  rw [← 𝔛.iotaInf_spec a, ← 𝔛.iotaInf_spec b, h]
 
 set_option maxHeartbeats 1600000 in
 set_option synthInstance.maxHeartbeats 1600000 in
@@ -224,14 +194,6 @@ theorem preimage_range_ιInf :
     show 𝔛.π.1.base ((ιInf p (ΓM M H) hj).base y) ∈ Set.range (ιInf p (ΓN p M H hpM) hj).base
     rw [← Scheme.Hom.comp_apply, 𝔛.pi_chartInf, Scheme.Hom.comp_apply]
     exact ⟨_, rfl⟩
-
-theorem preimage_chartFinOpen :
-    𝔛.π.1 ⁻¹ᵁ chartFinOpen (R p) (KΓ (ΓN p M H hpM)) (jAt (ΓN p M H hpM) hj) = chartFinOpen (R p) (KΓ (ΓM M H)) (jAt (ΓM M H) hj) :=
-  TopologicalSpace.Opens.ext (preimage_range_ιFin 𝔛)
-
-theorem preimage_chartInfOpen :
-    𝔛.π.1 ⁻¹ᵁ chartInfOpen (R p) (KΓ (ΓN p M H hpM)) (jAt (ΓN p M H hpM) hj) = chartInfOpen (R p) (KΓ (ΓM M H)) (jAt (ΓM M H) hj) :=
-  TopologicalSpace.Opens.ext (preimage_range_ιInf 𝔛)
 
 end Pi
 

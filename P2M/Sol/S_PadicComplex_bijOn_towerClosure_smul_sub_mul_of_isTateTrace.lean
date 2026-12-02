@@ -37,11 +37,6 @@ lemma mem_lev_iff {n : ℕ} {x : ℂ_[p]} : x ∈ lev p Km n ↔ ∃ k : Km n, (
 lemma coe_mem_lev {n : ℕ} (k : Km n) : ((k : Ω) : ℂ_[p]) ∈ lev p Km n :=
   (mem_lev_iff p Km).2 ⟨k, rfl⟩
 
-lemma coe_lev (n : ℕ) :
-    (lev p Km n : Set ℂ_[p]) = Set.range fun k : Km n => ((k : Ω) : ℂ_[p]) := by
-  ext x
-  simp [mem_lev_iff]
-
 variable {Km} in
 lemma lev_mono (hmono : Monotone Km) : Monotone (lev p Km) := by
   intro a b hab x hx
@@ -223,8 +218,6 @@ def X0 : Submodule ℚ_[p] ℂ_[p] where
   smul_mem' := by
     rintro q x ⟨hx, hRx⟩
     exact ⟨H.smul_mem_X q hx, by rw [H.R_smul q hx, hRx, smul_zero]⟩
-
-lemma mem_X0_iff {x : ℂ_[p]} : x ∈ H.X0 ↔ x ∈ X ∧ R x = 0 := Iff.rfl
 
 lemma sub_R_mem_X0 {x : ℂ_[p]} (hx : x ∈ X) : x - R x ∈ H.X0 :=
   ⟨H.sub_mem_X hx (H.R_mem_X hx), by rw [H.R_sub hx (H.R_mem_X hx), H.R_R hx, sub_self]⟩

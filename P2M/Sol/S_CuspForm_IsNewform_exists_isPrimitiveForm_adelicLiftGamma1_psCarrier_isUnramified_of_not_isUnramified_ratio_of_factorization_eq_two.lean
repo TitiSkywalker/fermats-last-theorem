@@ -89,9 +89,6 @@ variable (q : ℕ) [Fact q.Prime]
 noncomputable def unitsCoe : ℤ_[q]ˣ →* ℚ_[q]ˣ :=
   Units.map (PadicInt.Coe.ringHom : ℤ_[q] →+* ℚ_[q]).toMonoidHom
 
-theorem unitsCoe_apply (u : ℤ_[q]ˣ) :
-    unitsCoe q u = Units.map (PadicInt.Coe.ringHom : ℤ_[q] →+* ℚ_[q]).toMonoidHom u := rfl
-
 theorem norm_unitsCoe (u : ℤ_[q]ˣ) : ‖((unitsCoe q u : ℚ_[q]ˣ) : ℚ_[q])‖ = 1 := by
   show ‖((u : ℤ_[q]) : ℚ_[q])‖ = 1
   rw [← PadicInt.norm_def]

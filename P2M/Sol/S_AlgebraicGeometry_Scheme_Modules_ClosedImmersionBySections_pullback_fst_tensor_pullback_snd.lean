@@ -295,12 +295,6 @@ theorem modMap_map (h₁ : V ≤ U) (h₂ : W ≤ V) (s : Γ(M, U)) :
   rw [← CategoryTheory.comp_apply, ← Functor.map_comp]
   rfl
 
-theorem ringMap_map (h₁ : V ≤ U) (h₂ : W ≤ V) (g : Γ(X, U)) :
-    X.presheaf.map (homOfLE h₂).op (X.presheaf.map (homOfLE h₁).op g) =
-      X.presheaf.map (homOfLE (h₂.trans h₁)).op g := by
-  rw [← CategoryTheory.comp_apply, ← Functor.map_comp]
-  rfl
-
 theorem restrict_smul_eq (h₁ : V ≤ U) (h₂ : W ≤ V) {g : Γ(X, V)} {s t : Γ(M, U)}
     (h : g • M.presheaf.map (homOfLE h₁).op s = M.presheaf.map (homOfLE h₁).op t) :
     X.presheaf.map (homOfLE h₂).op g • M.presheaf.map (homOfLE (h₂.trans h₁)).op s =

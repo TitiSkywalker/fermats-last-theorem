@@ -605,51 +605,6 @@ variable (v : HeightOneSpectrum (𝓞 ℚ))
 section Fibre
 variable (K : Type) [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
 
-theorem ringHom_ratInt_ext {T : Type*} [NonAssocSemiring T] (f g : 𝓞 ℚ →+* T) : f = g := by
-  have h : f.comp Rat.ringOfIntegersEquiv.symm.toRingHom = g.comp Rat.ringOfIntegersEquiv.symm.toRingHom :=
-    RingHom.ext_int _ _
-  ext x
-  have h2 := RingHom.congr_fun h (Rat.ringOfIntegersEquiv x)
-  simp only [RingHom.coe_comp, Function.comp_apply, RingEquiv.toRingHom_eq_coe, RingEquiv.coe_toRingHom,
-    RingEquiv.symm_apply_apply] at h2
-  exact h2
-
-theorem algebraMap_OO_injective : Function.Injective (algebraMap (𝓞 ℚ) (𝓞 K)) := by
-  have h := ringHom_ratInt_ext (algebraMap (𝓞 ℚ) (𝓞 K))
-    ((algebraMap ℤ (𝓞 K)).comp Rat.ringOfIntegersEquiv.toRingHom)
-  rw [h]
-  exact (algebraMap ℤ (𝓞 K)).injective_int.comp Rat.ringOfIntegersEquiv.injective
-
-theorem isTorsionFree_OO : Module.IsTorsionFree (𝓞 ℚ) (𝓞 K) :=
-  (Module.isTorsionFree_iff_algebraMap_injective).2 (algebraMap_OO_injective K)
-
-theorem mem_primeFibre_iff (p : HeightOneSpectrum (𝓞 ℚ)) (𝔓 : HeightOneSpectrum (𝓞 K)) :
-    𝔓 ∈ primeFibre ℚ K p ↔ 𝔓.asIdeal ∈ p.asIdeal.primesOver (𝓞 K) := by
-  rw [mem_primeFibre]
-  constructor
-  · intro h
-    refine ⟨𝔓.isPrime, (Ideal.liesOver_iff _ _).2 ?_⟩
-    rw [← h, HeightOneSpectrum.under_asIdeal]
-  · rintro ⟨-, hover⟩
-    apply HeightOneSpectrum.ext
-    rw [HeightOneSpectrum.under_asIdeal, ← (Ideal.liesOver_iff _ _).1 hover]
-
-theorem primeFibre_finite (p : HeightOneSpectrum (𝓞 ℚ)) : (primeFibre ℚ K p).Finite := by
-  haveI := p.isMaximal
-  haveI := isTorsionFree_OO K
-  have h : primeFibre ℚ K p = (fun 𝔓 : HeightOneSpectrum (𝓞 K) => 𝔓.asIdeal) ⁻¹' p.asIdeal.primesOver (𝓞 K) := by
-    ext 𝔓; exact mem_primeFibre_iff K p 𝔓
-  rw [h]
-  exact (IsDedekindDomain.primesOver_finite p.asIdeal (𝓞 K)).preimage
-    fun _ _ _ _ h => HeightOneSpectrum.ext h
-
-theorem absNorm_eq_pow_of_mem_primeFibre (p : HeightOneSpectrum (𝓞 ℚ)) (𝔓 : HeightOneSpectrum (𝓞 K))
-    (h𝔓 : 𝔓 ∈ primeFibre ℚ K p) :
-    Ideal.absNorm 𝔓.asIdeal = Ideal.absNorm p.asIdeal ^ Ideal.inertiaDeg' p.asIdeal 𝔓.asIdeal := by
-  haveI : Module.Finite (𝓞 ℚ) (𝓞 K) := Module.Finite.of_restrictScalars_finite ℤ (𝓞 ℚ) (𝓞 K)
-  haveI : 𝔓.asIdeal.LiesOver p.asIdeal := ((mem_primeFibre_iff K p 𝔓).1 h𝔓).2
-  exact Ideal.absNorm_eq_pow_inertiaDeg_of_liesOver 𝔓.asIdeal p.asIdeal p.isPrime p.ne_bot
-
 end Fibre
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_mem_rsLocalIntegral_ne_zero_and_rational_member_twisted_of_finiteFamily_arch_deep.Ws23Fam5"
 
@@ -749,14 +704,6 @@ def IsSupportedOn (h : AdelicGL2 (𝓞 ℚ) ℚ) : Prop :=
 theorem IsSupportedOn.mul {h h' : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) (hh' : IsSupportedOn SQ h') :
     IsSupportedOn SQ (h * h') :=
   ⟨by rw [map_mul, hh.1, hh'.1, mul_one], fun q hq => by rw [map_mul, hh.2 q hq, hh'.2 q hq, mul_one]⟩
-
-theorem IsSupportedOn.inv {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) : IsSupportedOn SQ h⁻¹ :=
-  ⟨by rw [map_inv, hh.1, inv_one], fun q hq => by rw [map_inv, hh.2 q hq, inv_one]⟩
-
-theorem IsSupportedOn.conj {h : AdelicGL2 (𝓞 ℚ) ℚ} (hh : IsSupportedOn SQ h) (g : AdelicGL2 (𝓞 ℚ) ℚ) :
-    IsSupportedOn SQ (g⁻¹ * h * g) :=
-  ⟨by rw [map_mul, map_mul, map_inv, hh.1, mul_one, inv_mul_cancel],
-    fun q hq => by rw [map_mul, map_mul, map_inv, hh.2 q hq, mul_one, inv_mul_cancel]⟩
 
 variable {SQ}
 
@@ -2346,62 +2293,6 @@ theorem exists_hasConductorExponentAt_le
   push Not at hmin
   exact hmin
 
-theorem hasConductorExponentAt_of_eqOn_units
-    (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
-    (χ χ' : (v.adicCompletion F)ˣ →* ℂˣ) (c : ℕ)
-    (heq : ∀ u : (v.adicCompletion F)ˣ, Valued.v (u : v.adicCompletion F) = 1 → χ' u = χ u)
-    (h : LanglandsTunnell.TateLocal.HasConductorExponentAt F v χ c) :
-    LanglandsTunnell.TateLocal.HasConductorExponentAt F v χ' c := by
-  refine ⟨fun u hu => ?_, fun m hm => ?_⟩
-  · rw [heq u ((LanglandsTunnell.TateLocal.mem_higherUnitsAt_iff F v).mp hu).1]
-    exact h.1 u hu
-  · obtain ⟨u, hu, hne⟩ := h.2 m hm
-    refine ⟨u, hu, ?_⟩
-    rw [heq u ((LanglandsTunnell.TateLocal.mem_higherUnitsAt_iff F v).mp hu).1]
-    exact hne
-
-theorem modulus_coe_eq_one_of_valued_eq_one
-    (F : Type) [Field F] [NumberField F] (v : HeightOneSpectrum (𝓞 F))
-    (u : (v.adicCompletion F)ˣ) (hu : Valued.v (u : v.adicCompletion F) = 1) :
-    (((modulus (u : v.adicCompletion F) : NNReal) : ℝ) : ℂ) = 1 := by
-  rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm F v]
-  have h1 : ‖(u : v.adicCompletion F)‖ = 1 := by
-    rw [NumberField.FinitePlace.norm_def, hu, map_one, NNReal.coe_one]
-  rw [coe_nnnorm, h1, Complex.ofReal_one]
-
-theorem isAdmissibleTwist_mul (F : Type) [Field F] [NumberField F]
-    {χ₁ χ₂ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ}
-    (h₁ : LanglandsTunnell.Converse.IsAdmissibleTwist F χ₁) (h₂ : LanglandsTunnell.Converse.IsAdmissibleTwist F χ₂) :
-    LanglandsTunnell.Converse.IsAdmissibleTwist F (χ₁ * χ₂) := by
-  refine ⟨fun u => ?_, ?_, fun x => ?_⟩
-  · rw [MonoidHom.mul_apply, h₁.1 u, h₂.1 u, mul_one]
-  · show Continuous fun x => χ₁ x * χ₂ x
-    exact h₁.2.1.mul h₂.2.1
-  · rw [MonoidHom.mul_apply, Units.val_mul, norm_mul, h₁.2.2 x, h₂.2.2 x, mul_one]
-
-theorem isAdmissibleTwist_inv (F : Type) [Field F] [NumberField F]
-    {χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ} (h : LanglandsTunnell.Converse.IsAdmissibleTwist F χ) :
-    LanglandsTunnell.Converse.IsAdmissibleTwist F χ⁻¹ := by
-  refine ⟨fun u => ?_, ?_, fun x => ?_⟩
-  · rw [MonoidHom.inv_apply, h.1 u, inv_one]
-  · show Continuous fun x => (χ x)⁻¹
-    exact h.2.1.inv
-  · rw [MonoidHom.inv_apply, Units.val_inv_eq_inv_val, norm_inv, h.2.2 x, inv_one]
-
-theorem principalSeries2_scalar_mul (p : HeightOneSpectrum (𝓞 ℚ))
-    (χ : Fin 2 → ((p.adicCompletion ℚ)ˣ →* ℂˣ))
-    (f : GL (Fin 2) (p.adicCompletion ℚ) → ℂ) (hf : f ∈ principalSeries2 p χ)
-    (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
-    f (Matrix.GeneralLinearGroup.scalar (Fin 2) z * g) = (((χ 0 z : ℂˣ) : ℂ) * ((χ 1 z : ℂˣ) : ℂ)) * f g := by
-  have hsc : Matrix.GeneralLinearGroup.scalar (Fin 2) z = diagonal2 p (fun _ => z) := by
-    ext i j
-    simp [Matrix.GeneralLinearGroup.scalar, diagonal2, Matrix.diagonal]
-  rw [hsc, (mem_principalSeries2_iff.mp hf).2.2]
-  have hh : halfModulus2 p (fun _ => z) = 1 := by
-    simp [halfModulus2]
-  rw [hh, mul_one]
-  simp [torusChar2, Fin.prod_univ_two]
-
 theorem scalar_mul_comm (p : HeightOneSpectrum (𝓞 ℚ)) (z : (p.adicCompletion ℚ)ˣ) (g : GL (Fin 2) (p.adicCompletion ℚ)) :
     g * Matrix.GeneralLinearGroup.scalar (Fin 2) z = Matrix.GeneralLinearGroup.scalar (Fin 2) z * g := by
   ext i j
@@ -2492,11 +2383,6 @@ theorem finprod_mul_cpow_zpow_eq (K : Type) [Field K] [NumberField K]
   rw [kOf, ← Finset.sum_mul]
   push_cast
   rw [Finset.sum_neg_distrib]
-
-theorem cancel_aux (C₀ C₁ X A B : ℂ) (hAB : A * B = 1) :
-    (C₀ * A * X) * (C₁ * B * X) = (C₀ * X) * (C₁ * X) := by
-  calc (C₀ * A * X) * (C₁ * B * X) = (C₀ * X) * (C₁ * X) * (A * B) := by ring
-    _ = (C₀ * X) * (C₁ * X) := by rw [hAB, mul_one]
 
 theorem count_factors_eq_of_pow_dvd_not_dvd {R : Type} [CommRing R] [IsDedekindDomain R]
     (p : HeightOneSpectrum R) (N : Ideal R) (hN : N ≠ ⊥) (b : ℕ)

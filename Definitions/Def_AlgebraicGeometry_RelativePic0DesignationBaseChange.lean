@@ -24,8 +24,6 @@ abbrev baseChange (D : RelativePic0Designation R c) (R' : Type u) [CommRing R'] 
 
 variable (D : RelativePic0Designation R c) (R' : Type u) [CommRing R'] [Algebra R R']
 
-theorem baseChange_P : (D.baseChange R').P = pullback D.toBase (specMap R R') := rfl
-
 theorem baseChange_toBase : (D.baseChange R').toBase = pullback.snd D.toBase (specMap R R') := rfl
 
 theorem baseChange_zeroSection :

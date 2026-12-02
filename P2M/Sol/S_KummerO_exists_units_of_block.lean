@@ -61,9 +61,6 @@ theorem algebraMap_mem (x : O) : algebraMap O (AlgebraicClosure ℚ) x ∈ A := 
 
 noncomputable abbrev jA : ↥A →ₐ[O] AlgebraicClosure ℚ := IsScalarTower.toAlgHom O ↥A (AlgebraicClosure ℚ)
 
-omit [Bialgebra O B] in
-theorem jA_apply (a : ↥A) : jA (A := A) (O := O) a = (a : AlgebraicClosure ℚ) := rfl
-
 theorem apply_mem_of_moduleFinite {B : Type} [CommRing B] [Algebra O B] [Module.Finite O B]
     (f : B →ₐ[O] AlgebraicClosure ℚ) (h : B) : f h ∈ A := by
   classical
@@ -108,35 +105,6 @@ noncomputable def toQ (f : WithConv (B →ₐ[O] ↥A)) : WithConv (B →ₐ[O] 
 theorem toQ_apply (f : WithConv (B →ₐ[O] ↥A)) (b : B) :
     ofConv (toQ B f) b = ((ofConv f b : ↥A) : AlgebraicClosure ℚ) := rfl
 
-theorem toQ_injective : Function.Injective (toQ (A := A) (O := O) B) := by
-  intro f g hfg
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro b
-  apply Subtype.ext
-  have := congrArg (fun φ : WithConv (B →ₐ[O] AlgebraicClosure ℚ) => ofConv φ b) hfg
-  exact this
-
-theorem toQ_mul (f g : WithConv (B →ₐ[O] ↥A)) : toQ B (f * g) = toQ B f * toQ B g := by
-  apply WithConv.ext
-  show (jA (A := A) (O := O)).comp (ofConv (f * g)) = _
-  rw [AlgHom.comp_convMul_distrib]
-  rfl
-
-theorem toQ_one : toQ (A := A) (O := O) B 1 = 1 := by
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro b
-  rw [toQ_apply]
-  show (((1 : WithConv (B →ₐ[O] ↥A)) b : ↥A) : AlgebraicClosure ℚ) = (1 : WithConv (B →ₐ[O] AlgebraicClosure ℚ)) b
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply, IsScalarTower.algebraMap_apply O ↥A (AlgebraicClosure ℚ)]
-  rfl
-
-theorem toQ_pow (f : WithConv (B →ₐ[O] ↥A)) (n : ℕ) : toQ B (f ^ n) = toQ B f ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, toQ_one]
-  | succ n ih => rw [pow_succ, pow_succ, toQ_mul, ih]
-
 noncomputable def ofQ [Module.Finite O B] (φ : WithConv (B →ₐ[O] AlgebraicClosure ℚ)) : WithConv (B →ₐ[O] ↥A) :=
   toConv
     { toFun := fun b => ⟨ofConv φ b, apply_mem_of_moduleFinite (ofConv φ) b⟩
@@ -148,9 +116,6 @@ noncomputable def ofQ [Module.Finite O B] (φ : WithConv (B →ₐ[O] AlgebraicC
         show ofConv φ (algebraMap O B r) = ((algebraMap O ↥A r : ↥A) : AlgebraicClosure ℚ)
         rw [AlgHom.commutes, IsScalarTower.algebraMap_apply O ↥A (AlgebraicClosure ℚ)]
         rfl) }
-
-theorem ofQ_apply [Module.Finite O B] (φ : WithConv (B →ₐ[O] AlgebraicClosure ℚ)) (b : B) :
-    ((ofConv (ofQ (A := A) B φ) b : ↥A) : AlgebraicClosure ℚ) = ofConv φ b := rfl
 
 theorem toQ_ofQ [Module.Finite O B] (φ : WithConv (B →ₐ[O] AlgebraicClosure ℚ)) : toQ B (ofQ (A := A) B φ) = φ := by
   apply WithConv.ext; apply AlgHom.ext; intro b; rfl
@@ -164,8 +129,6 @@ noncomputable def pointsEquiv [Module.Finite O B] : WithConv (B →ₐ[O] ↥A) 
     left_inv := ofQ_toQ B
     right_inv := toQ_ofQ B }
 
-theorem pointsEquiv_apply [Module.Finite O B] (f : WithConv (B →ₐ[O] ↥A)) : pointsEquiv (A := A) B f = toQ B f := rfl
-
 theorem apply_eq_one_iff (f : WithConv (B →ₐ[O] ↥A)) (e : B) : ofConv f e = 1 ↔ ofConv (toQ B f) e = 1 := by
   rw [toQ_apply]
   constructor
@@ -175,10 +138,6 @@ theorem apply_eq_one_iff (f : WithConv (B →ₐ[O] ↥A)) (e : B) : ofConv f e 
 theorem natCard_block_eq [Module.Finite O B] (e : B) :
     Nat.card {ψ : WithConv (B →ₐ[O] ↥A) // ofConv ψ e = 1} = Nat.card {φ : WithConv (B →ₐ[O] AlgebraicClosure ℚ) // ofConv φ e = 1} :=
   Nat.card_congr ((pointsEquiv (A := A) B).subtypeEquiv (fun f => apply_eq_one_iff B f e))
-
-theorem forall_apply_eq_iff (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (f g : WithConv (B →ₐ[O] ↥A)) :
-    (∀ b : B, ((ofConv g b : ↥A) : AlgebraicClosure ℚ) = σ ((ofConv f b : ↥A) : AlgebraicClosure ℚ)) ↔
-      ∀ b : B, ofConv (toQ B g) b = σ (ofConv (toQ B f) b) := Iff.rfl
 
 end Points
 

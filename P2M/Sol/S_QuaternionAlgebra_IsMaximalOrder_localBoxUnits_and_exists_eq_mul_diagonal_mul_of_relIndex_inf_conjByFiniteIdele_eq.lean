@@ -35,9 +35,6 @@ theorem IsInt.mul {M N : Matrix (Fin 2) (Fin 2) K} (hM : IsInt O M) (hN : IsInt 
   rw [Matrix.mul_apply]
   exact O.toSubring.sum_mem fun k _ => O.toSubring.mul_mem (hM i k) (hN k j)
 
-theorem IsInt.one : IsInt O (1 : Matrix (Fin 2) (Fin 2) K) := by
-  intro i j; fin_cases i <;> fin_cases j <;> simp [O.one_mem, O.zero_mem]
-
 theorem isInt_conj_iff (k : GL (Fin 2) K) (hk : IsInt O (k : Matrix (Fin 2) (Fin 2) K))
     (hki : IsInt O ((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) (Y : Matrix (Fin 2) (Fin 2) K) :
     IsInt O (((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) * Y * (k : Matrix (Fin 2) (Fin 2) K)) ↔ IsInt O Y := by
@@ -52,13 +49,6 @@ theorem isInt_conj_iff (k : GL (Fin 2) K) (hk : IsInt O (k : Matrix (Fin 2) (Fin
     exact IsInt.mul O (IsInt.mul O hk h) hki
   · intro h
     exact IsInt.mul O (IsInt.mul O hki h) hk
-
-theorem isInt_conj_iff' (k : GL (Fin 2) K) (hk : IsInt O (k : Matrix (Fin 2) (Fin 2) K))
-    (hki : IsInt O ((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) (Y : Matrix (Fin 2) (Fin 2) K) :
-    IsInt O ((k : Matrix (Fin 2) (Fin 2) K) * Y * ((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)) ↔ IsInt O Y := by
-  have h := isInt_conj_iff O k⁻¹ hki (by rw [inv_inv]; exact hk) Y
-  rw [inv_inv] at h
-  exact h
 
 def mkGL (M M' : Matrix (Fin 2) (Fin 2) K) (h1 : M * M' = 1) (h2 : M' * M = 1) : GL (Fin 2) K := ⟨M, M', h1, h2⟩
 
@@ -88,13 +78,6 @@ theorem smul_eq_scalar_mul (s : K) (X : Matrix (Fin 2) (Fin 2) K) : s • X = Ma
 theorem scalar_mul_eq_mul_scalar (s : K) (X : Matrix (Fin 2) (Fin 2) K) :
     Matrix.scalar (Fin 2) s * X = X * Matrix.scalar (Fin 2) s :=
   (Matrix.scalar_commute s (Commute.all s) X).eq
-
-theorem scalar_conj (r : K) (P X Q : Matrix (Fin 2) (Fin 2) K) :
-    P * (Matrix.scalar (Fin 2) r * X) * Q = Matrix.scalar (Fin 2) r * (P * X * Q) := by
-  have e : Matrix.scalar (Fin 2) r * P = P * Matrix.scalar (Fin 2) r := (Matrix.scalar_commute r (Commute.all r) P).eq
-  calc P * (Matrix.scalar (Fin 2) r * X) * Q = (P * Matrix.scalar (Fin 2) r) * X * Q := by noncomm_ring
-    _ = (Matrix.scalar (Fin 2) r * P) * X * Q := by rw [e]
-    _ = Matrix.scalar (Fin 2) r * (P * X * Q) := by noncomm_ring
 
 theorem scalar_mul_apply (r : K) (A : Matrix (Fin 2) (Fin 2) K) (i j : Fin 2) :
     (Matrix.scalar (Fin 2) r * A) i j = r * A i j := by
@@ -328,16 +311,6 @@ end LocalType
 namespace LocalType
 section Generic2
 variable {K : Type*} [Field K] (O : ValuationSubring K)
-
-theorem cancel_conj (s : K) (A A' B W W' : Matrix (Fin 2) (Fin 2) K) (hA : A' * A = 1) (hW : W * W' = 1) :
-    A' * (Matrix.scalar (Fin 2) s * (A * B * W)) * W' = Matrix.scalar (Fin 2) s * B := by
-  rw [scalar_conj]
-  congr 1
-  calc A' * (A * B * W) * W' = (A' * A) * B * (W * W') := by noncomm_ring
-    _ = B := by rw [hA, hW, Matrix.one_mul, Matrix.mul_one]
-
-theorem diag_entry_00 (x : K) : (Matrix.diagonal ![(1 : K), x]) 0 0 = 1 := by simp
-theorem diag_entry_11 (x : K) : (Matrix.diagonal ![(1 : K), x]) 1 1 = x := by simp
 
 end Generic2
 end LocalType

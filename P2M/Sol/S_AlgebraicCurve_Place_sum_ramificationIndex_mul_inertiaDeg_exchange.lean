@@ -196,36 +196,6 @@ theorem exchange_of_isGalois {K F F₁ F₂ E : Type*} (M : Type*)
 
 end BifibreW2
 
-p2m_open_scoped "AlgebraicCurve AlgebraicCurve.Place" in
-open BifibreW2 in
-theorem AlgebraicCurve.Place.sum_ramificationIndex_mul_inertiaDeg_bifiber_of_isSeparable
-    {K F F₁ F₂ E : Type*} [Field K] [Field F] [Field F₁] [Field F₂] [Field E]
-    [Algebra K F] [Algebra K F₁] [Algebra K F₂] [Algebra K E]
-    [Algebra F F₁] [Algebra F F₂] [Algebra F E] [Algebra F₁ E] [Algebra F₂ E]
-    [IsScalarTower K F F₁] [IsScalarTower K F F₂] [IsScalarTower K F E]
-    [IsScalarTower K F₁ E] [IsScalarTower K F₂ E] [IsScalarTower F F₁ E] [IsScalarTower F F₂ E]
-    [FiniteDimensional F F₁] [FiniteDimensional F F₂] [FiniteDimensional F E]
-    [FiniteDimensional F₁ E] [FiniteDimensional F₂ E] [Algebra.IsSeparable F E]
-    (hgen : Algebra.adjoin F (Set.range (algebraMap F₁ E) ∪ Set.range (algebraMap F₂ E)) = ⊤)
-    (hLD : Module.finrank F E = Module.finrank F F₁ * Module.finrank F F₂)
-    (v : Place K F) (w₁ : Place K F₁) (w₂ : Place K F₂)
-    (hw₁ : w₁.restrict F = v) (hw₂ : w₂.restrict F = v)
-    (T : Finset (Place K E)) (hT : ∀ W, W ∈ T ↔ W.restrict F₁ = w₁ ∧ W.restrict F₂ = w₂) :
-    ∑ W ∈ T, W.ramificationIndex F * W.inertiaDeg F =
-      (w₁.ramificationIndex F * w₁.inertiaDeg F) * (w₂.ramificationIndex F * w₂.inertiaDeg F) := by
-  letI : Algebra F₁ (Env F E) := algebraEnv F E F₁
-  letI : Algebra F₂ (Env F E) := algebraEnv F E F₂
-  haveI : IsScalarTower F₁ E (Env F E) := isScalarTower_env_mid F E F₁
-  haveI : IsScalarTower F₂ E (Env F E) := isScalarTower_env_mid F E F₂
-  haveI : IsScalarTower F F₁ (Env F E) := isScalarTower_env_base F E F₁
-  haveI : IsScalarTower F F₂ (Env F E) := isScalarTower_env_base F E F₂
-  haveI : IsScalarTower K F₁ (Env F E) := isScalarTower_env_bot F E F₁ K
-  haveI : IsScalarTower K F₂ (Env F E) := isScalarTower_env_bot F E F₂ K
-  haveI : IsScalarTower K E (Env F E) := isScalarTower_env_const F E K
-  haveI : IsGalois F (Env F E) := isGalois_env F E
-  exact AlgebraicCurve.Place.sum_ramificationIndex_mul_inertiaDeg_bifiber (Env F E) hgen hLD v w₁ w₂
-    hw₁ hw₂ T hT
-
 open BifibreW2 in
 theorem solution
     {K F F₁ F₂ E : Type*} [Field K] [Field F] [Field F₁] [Field F₂] [Field E]

@@ -385,11 +385,6 @@ theorem mult_self_ne_zero (σ₀ : SL(2, ℤ)) : mult (N := N) σ₀ σ₀ ≠ 0
 
 omit [NeZero N] in
 
-theorem redN_neg (γ : SL(2, ℤ)) : redN N (-γ) = -redN N γ := by
-  ext i j; simp [Matrix.SpecialLinearGroup.coe_neg]
-
-omit [NeZero N] in
-
 theorem exists_mem_Gamma_of_vecMul_eq (δ : SL(2, ℤ)) (s : ℤ) (hs : s = 1 ∨ s = -1)
     (h : ![0, 1] ᵥ* redN N δ = ![0, (s : ZMod N)]) :
     ∃ (ε : SL(2, ℤ)) (κ : SL(2, ℤ)) (j : ℤ), (ε = 1 ∨ ε = -1) ∧ κ ∈ Gamma N ∧ δ = ε * κ * ModularGroup.T ^ j := by

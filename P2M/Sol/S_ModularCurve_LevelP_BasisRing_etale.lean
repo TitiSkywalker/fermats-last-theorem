@@ -291,10 +291,6 @@ theorem etale_basisRing (hn : Odd n) (hu : IsUnit ((n : B) * W.Δ)) :
     Algebra.Etale.of_isLocalizationAway (indepDenom W n)
   exact Algebra.Etale.comp B (TwoPointRing W n) (BasisRing W n)
 
-theorem etale_univBasisRing {p : ℕ} (hp : Odd p) :
-    Algebra.Etale (UnivBase p) (UnivBasisRing p) :=
-  etale_basisRing (univCurve p) hp (isUnit_natCast_mul_Δ_univCurve p)
-
 end Assembly
 
 end ModularCurve.LevelP.BasisRingEtale

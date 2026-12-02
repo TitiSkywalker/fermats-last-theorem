@@ -72,11 +72,6 @@ theorem exists_isIdempotentElem_of_isClopen {X : Scheme.{u}} {U : Set X} (hU : I
   · rw [he1 x hxU, mul_one]
   · rw [he0 x hxU, mul_zero]
 
-theorem germ_one_ne_zero {X : Scheme.{u}} (x : X) :
-    X.presheaf.germ ⊤ x trivial (1 : Γ(X, ⊤)) ≠ X.presheaf.germ ⊤ x trivial 0 := by
-  rw [map_one, map_zero]
-  exact one_ne_zero
-
 end E160GC
 
 theorem solution

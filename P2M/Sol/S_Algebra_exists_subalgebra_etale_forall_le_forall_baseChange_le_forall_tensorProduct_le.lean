@@ -25,15 +25,6 @@ theorem isNilpotent_pow_of_pos {x : C} (hx : IsNilpotent x) {k : ℕ} (hk : 0 < 
   obtain ⟨N, hN⟩ := hx
   exact ⟨N, by rw [← pow_mul, mul_comm, pow_mul, hN, zero_pow hk.ne']⟩
 
-theorem Rad.exists_le {q : ℕ} (hq : 0 < q) [ExpChar C q] {D : Subalgebra K C} {x : C} (h : Rad q D x) (m : ℕ) :
-    ∃ (n : ℕ) (y : C), m ≤ n ∧ y ∈ D ∧ IsNilpotent (x ^ q ^ n - y) := by
-  obtain ⟨n, y, hy, hnil⟩ := h
-  refine ⟨n + m, y ^ q ^ m, Nat.le_add_left m n, D.pow_mem hy _, ?_⟩
-  have : x ^ q ^ (n + m) - y ^ q ^ m = (x ^ q ^ n - y) ^ q ^ m := by
-    rw [pow_add, pow_mul, sub_pow_expChar_pow]
-  rw [this]
-  exact isNilpotent_pow_of_pos hnil (pow_pos hq _)
-
 theorem Rad.add {q : ℕ} (hq : 0 < q) [ExpChar C q] {D : Subalgebra K C} {x y : C}
     (hx : Rad q D x) (hy : Rad q D y) : Rad q D (x + y) := by
   obtain ⟨n, a, ha, hxa⟩ := hx

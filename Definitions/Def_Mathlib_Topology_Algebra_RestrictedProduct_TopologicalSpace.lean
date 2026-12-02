@@ -59,12 +59,6 @@ section binary
 variable {ι : Type*} {ℱ : Filter ι} {A B : ι → Type*}
   {C : (i : ι) → Set (A i)} {D : (i : ι) → Set (B i)}
 
-lemma Equiv.continuous_restrictedProductProd
-    [∀ i, TopologicalSpace (A i)] [∀ i, TopologicalSpace (B i)] :
-    Continuous (Equiv.restrictedProductProd (C := C) (D := D) (ℱ := ℱ)) := by
-  simp only [Equiv.restrictedProductProd, coe_fn_mk]
-  fun_prop
-
 @[fun_prop]
 lemma Equiv.continuous_restrictedProductProd_symm {S : Set ι}
     [∀ i, TopologicalSpace (A i)] [∀ i, TopologicalSpace (B i)] :
@@ -77,17 +71,6 @@ lemma Equiv.continuous_restrictedProductProd_symm {S : Set ι}
   · exact (RestrictedProduct.continuous_eval i).comp continuous_fst
   · exact (RestrictedProduct.continuous_eval i).comp continuous_snd
 
-def Homeomorph.restrictedProductProd [∀ i, TopologicalSpace (A i)] [∀ i, TopologicalSpace (B i)]
-    (hCopen : ∀ (i : ι), IsOpen (C i)) (hDopen : ∀ (i : ι), IsOpen (D i)) :
-    Πʳ i, [A i × B i, C i ×ˢ D i] ≃ₜ (Πʳ i, [A i, C i]) × (Πʳ i, [B i, D i]) where
-  __ := Equiv.restrictedProductProd
-  continuous_toFun := Equiv.continuous_restrictedProductProd
-  continuous_invFun := by
-    rw [RestrictedProduct.continuous_dom_prod hCopen hDopen]
-    intro S hS
-    rw [Equiv.invFun_as_coe, Equiv.restrictedProductProd_symm_comp_inclusion]
-    fun_prop
-
 end binary
 
 section pi
@@ -98,11 +81,6 @@ variable {ι : Type*} {ℱ : Filter ι} {n : Type*} [Fintype n]
 
 open Filter
 
-lemma Equiv.continuous_restrictedProductPi [∀ j i, TopologicalSpace (A j i)] :
-    Continuous (Equiv.restrictedProductPi (C := C) (ℱ := ℱ)) := by
-  simp only [Equiv.restrictedProductPi, coe_fn_mk]
-  fun_prop
-
 @[fun_prop]
 lemma Equiv.continuous_restrictedProductPi_symm {S : Set ι}
     [∀ j i, TopologicalSpace (A j i)] :
@@ -112,18 +90,6 @@ lemma Equiv.continuous_restrictedProductPi_symm {S : Set ι}
   rw [continuous_pi_iff]
   intro j
   exact (RestrictedProduct.continuous_eval i).comp (continuous_apply _)
-
-def Homeomorph.restrictedProductPi {ι : Type*} {n : Type*} [Fintype n]
-    {A : n → ι → Type*} [∀ j i, TopologicalSpace (A j i)]
-    {C : (j : n) → (i : ι) → Set (A j i)} (hCopen : ∀ j i, IsOpen (C j i)) :
-    Πʳ i, [Π j, A j i, {f | ∀ j, f j ∈ C j i}] ≃ₜ Π j, (Πʳ i, [A j i, C j i]) where
-  __ := Equiv.restrictedProductPi
-  continuous_toFun := Equiv.continuous_restrictedProductPi
-  continuous_invFun := by
-    rw [RestrictedProduct.continuous_dom_pi hCopen]
-    intro S hS
-    rw [Equiv.invFun_as_coe, Equiv.restrictedProductPi_symm_comp_inclusion]
-    fun_prop
 
 @[to_additive
 
@@ -172,28 +138,6 @@ lemma ContinuousMulEquiv.restrictedProductPi_symm_apply {ι : Type*} {n : Type*}
     = (x j) i :=
   rfl
 
-theorem Homeomorph.restrictedProductMatrix_aux {ι n : Type*} [Finite n] {A : ι → Type*}
-    [(i : ι) → TopologicalSpace (A i)] {C : (i : ι) → Set (A i)}
-    (i : ι) (hCopen : ∀ (i : ι), IsOpen (C i)) :
-    IsOpen {f : n → A i | ∀ (a : n), f a ∈ C i} := by
-  convert isOpen_set_pi (s := fun _ : n ↦ C i) (Set.toFinite .univ) (fun _ _ ↦ hCopen i)
-  ext f
-  simp
-
-def Homeomorph.restrictedProductMatrix {ι : Type*} {m n : Type*} [Fintype m] [Fintype n]
-    {A : ι → Type*} [∀ i, TopologicalSpace (A i)]
-    {C : (i : ι) → Set (A i)} (hCopen : ∀ i, IsOpen (C i)) :
-    Πʳ i, [Matrix m n (A i), (C i).matrix] ≃ₜ Matrix m n (Πʳ i, [A i, C i]) :=
-  (Homeomorph.restrictedProductPi (fun _ _ ↦ restrictedProductMatrix_aux _ hCopen)).trans
-    (Homeomorph.piCongrRight fun _ ↦ Homeomorph.restrictedProductPi (fun _ ↦ hCopen))
-
-lemma Homeomorph.restrictedProductMatrix_toEquiv {ι : Type*} {m n : Type*} [Fintype m] [Fintype n]
-    {A : ι → Type*} [∀ i, TopologicalSpace (A i)]
-    {C : (i : ι) → Set (A i)} (hCopen : ∀ i, IsOpen (C i)) :
-    (restrictedProductMatrix hCopen).toEquiv =
-      Equiv.restrictedProductMatrix (m := m) (n := n) :=
-  rfl
-
 open MulOpposite MonoidHom Units Equiv Set in
 
 @[to_additive
@@ -221,81 +165,6 @@ def Submonoid.unitsContinuousMulEquivUnitsType {M : Type*} [TopologicalSpace M] 
         continuous_subtype_val.comp' <| continuous_unop.comp' continuous_snd
       exact ⟨f ⁻¹' V, hf.isOpen_preimage V hV, rfl⟩
   }
-
-def ContinuousMulEquiv.restrictedProductUnits {ι : Type*}
-    {M : ι → Type*} [(i : ι) → Monoid (M i)] [(i : ι) → TopologicalSpace (M i)]
-    [(i : ι) → ContinuousMul (M i)]
-    {S : ι → Type*} [∀ i, SetLike (S i) (M i)] [∀ i, SubmonoidClass (S i) (M i)]
-    (A : Π i, S i) (hA : ∀ i, IsOpen (A i : Set (M i))) :
-    (Πʳ i, [M i, A i])ˣ ≃ₜ*
-      Πʳ i, [(M i)ˣ, (Submonoid.ofClass (A i)).units] :=
-    have : Fact (∀ i, IsOpen (A i : Set (M i))) := Fact.mk hA
-    have hA' : ∀ i, IsOpen ((Submonoid.ofClass (A i)).units : Set (M i)ˣ) :=
-      fun i ↦ Submonoid.units_isOpen (hA i)
-    have : Fact (∀ i, IsOpen ((Submonoid.ofClass (A i)).units : Set (M i)ˣ)) := Fact.mk hA'
-
-    let sM := structureMapMonoidHom M A cofinite
-    let f : ((i : ι) → (A i))ˣ ≃ₜ ((i : ι) → (A i)ˣ) := ContinuousMulEquiv.piUnits.toHomeomorph
-    let g : ((i : ι) → (Submonoid.ofClass (A i))ˣ) ≃ₜ ((i : ι) → (Submonoid.ofClass (A i)).units) :=
-      Homeomorph.piCongrRight fun i ↦
-        (Submonoid.unitsContinuousMulEquivUnitsType (hA i)).symm.toHomeomorph
-    let sMx := structureMap (fun i ↦ (M i)ˣ) (fun i ↦ (Submonoid.ofClass (A i)).units) cofinite
-  {
-  __ := MulEquiv.restrictedProductUnits
-  continuous_toFun := by
-    apply continuous_of_continuousAt_one MulEquiv.restrictedProductUnits
-    intro N hN
-    have hN' : (f.trans g) ⁻¹' (sMx ⁻¹' N) ∈ nhds 1 := (f.trans g).continuous.continuousAt
-      |>.preimage_mem_nhds <| isEmbedding_structureMap.continuous.continuousAt.preimage_mem_nhds hN
-    apply mem_of_superset <| Units.isOpenMap_map (f := sM) isEmbedding_structureMap.injective
-      (isOpenEmbedding_structureMap hA).isOpenMap |>.image_mem_nhds hN'
-    rintro _ ⟨x, hx, rfl⟩
-    exact hx
-  continuous_invFun := by
-    apply continuous_of_continuousAt_one MulEquiv.restrictedProductUnits.symm
-    intro N hN
-    have hN' : (Units.map sM) ⁻¹' N ∈ nhds 1 :=
-      Units.continuous_map isEmbedding_structureMap.continuous |>.continuousAt.preimage_mem_nhds hN
-    apply mem_of_superset <| (isOpenEmbedding_structureMap hA').isOpenMap.image_mem_nhds <|
-      (f.trans g).isOpenMap.image_mem_nhds hN'
-    rintro _ ⟨_, ⟨x, hx, rfl⟩, rfl⟩
-    exact hx
-      }
-
-set_option backward.isDefEq.respectTransparency false in
-
-def ContinuousMulEquiv.restrictedProductMatrix {ι : Type*}
-    {n : Type*} [Fintype n] [DecidableEq n]
-    {A : ι → Type*} [∀ i, TopologicalSpace (A i)] [∀ i, Ring (A i)]
-    {C : (i : ι) → Subring (A i)} (hCopen : ∀ i, IsOpen ((C i) : Set (A i))) :
-    Matrix n n (Πʳ i, [A i, C i]) ≃ₜ*
-      Πʳ i, [Matrix n n (A i), ((C i).matrix : Subring (Matrix n n (A i)))] :=
-    let restrictedProductMatrix :
-        Matrix n n (Πʳ i, [A i, C i]) ≃ₜ
-          Πʳ i, [Matrix n n (A i), ((C i).matrix : Subring (Matrix n n (A i)))] :=
-      Homeomorph.symm (Homeomorph.restrictedProductMatrix hCopen)
-  {
-  __ := restrictedProductMatrix
-  map_mul' x y := by
-    ext i j k
-    rw [mul_apply, Matrix.mul_apply]
-    have h {x : Matrix n n Πʳ (i : ι), [A i, ↑(C i)]} {i : ι} {j k : n} :
-        (restrictedProductMatrix.toFun x) i j k = (x j k) i := by
-      simp [restrictedProductMatrix, Homeomorph.restrictedProductMatrix,
-        Homeomorph.restrictedProductPi, Equiv.restrictedProductPi, Matrix]
-    simp only [h, Matrix.mul_apply]
-    conv_rhs => arg 2; intro _; rw [← mul_apply]
-    apply map_sum (RestrictedProduct.evalAddMonoidHom _ _) _ _
-      }
-
-def ContinuousMulEquiv.restrictedProductMatrixUnits {ι : Type*}
-    {n : Type*} [Fintype n] [DecidableEq n]
-    {A : ι → Type*} [∀ i, TopologicalSpace (A i)] [∀ i, Ring (A i)] [∀ i, IsTopologicalRing (A i)]
-    {C : (i : ι) → Subring (A i)} (hCopen : ∀ i, IsOpen ((C i) : Set (A i))) :
-    (Matrix n n (Πʳ i, [A i, C i]))ˣ ≃ₜ*
-      Πʳ i, [(Matrix n n (A i))ˣ, ((C i).matrix.units : Subgroup (Matrix n n (A i))ˣ)] :=
-  (ContinuousMulEquiv.restrictedProductMatrix hCopen).units_map.trans
-    (ContinuousMulEquiv.restrictedProductUnits (fun i => (C i).matrix) (fun i => (hCopen i).matrix))
 
 end pi
 
@@ -531,30 +400,6 @@ variable {ι : Type*} [DecidableEq ι] {R : Type*} [Semiring R] (A : ι → Type
     [(i : ι) → Module R (A i)] [∀ (i : ι), AddSubmonoidClass (S i) (A i)]
 
 variable [∀ i, TopologicalSpace (A i)]
-open Filter in
-
-noncomputable def singleContinuousAddMonoidHom (j : ι) : A j →ₜ+ Πʳ i, [A i, B i] where
-  __ := singleAddMonoidHom A j
-  continuous_toFun := by
-    let S : Set ι := {j}ᶜ
-    let single' : A j → Πʳ i, [A i, B i]_[𝓟 S] :=
-      fun x ↦ ⟨Pi.single j x,
-        eventually_principal.mpr
-        fun i hi ↦ by simp [Pi.single_eq_of_ne (Set.mem_compl_singleton_iff.mp hi)]⟩
-    have : Continuous single' := by
-      simp only [continuous_rng_of_principal]
-      exact continuous_single j
-    apply (isEmbedding_inclusion_principal
-      (le_principal_iff.mpr (Set.finite_singleton j).compl_mem_cofinite)).continuous.comp this
-
-lemma singleContinuousAddMonoidHom_apply_same {j : ι} (x : A j) :
-    (singleContinuousAddMonoidHom A j x : Πʳ i, [A i, B i]) j = x :=
-  Pi.single_eq_same j x
-
-lemma singleContinuousAddMonoidHom_apply_of_ne {j i : ι} (h : i ≠ j) (x : A j) :
-    (singleContinuousAddMonoidHom A j x : Πʳ i, [A i, B i]) i = 0 :=
-  Pi.single_eq_of_ne h x
-
 end single
 
 section eval
@@ -565,11 +410,6 @@ variable {ι : Type*} [DecidableEq ι] {R : Type*} [Semiring R] (A : ι → Type
     [(i : ι) → Module R (A i)] [∀ (i : ι), AddSubmonoidClass (S i) (A i)]
 
 variable [∀ i, TopologicalSpace (A i)]
-
-def evalContinuousAddMonoidHom (j : ι) : Πʳ i, [A i, B i] →ₜ+ A j := {
-  __ := evalAddMonoidHom A j
-  continuous_toFun := continuous_eval j
-}
 
 end eval
 

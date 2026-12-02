@@ -53,9 +53,6 @@ noncomputable def evalTop (U : P.affineOpens) :
     congr 1
     simp
 
-theorem evalTop_apply (U : P.affineOpens) (φ : (internalHom F G).obj U.1) (x : F.obj U.1) :
-    evalTop F G U φ x = φ.1 ⟨U, le_rfl⟩ x := rfl
-
 variable {F G} [IsLocallyNoetherian P]
 
 theorem evalTop_bijective (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
@@ -73,16 +70,6 @@ noncomputable def topEquiv (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc :
 theorem topEquiv_apply (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
     (U : P.affineOpens) (φ : (internalHom F G).obj U.1) (x : F.obj U.1) :
     topEquiv hFc hFq hGc hGq U φ x = φ.1 ⟨U, le_rfl⟩ x := rfl
-
-theorem topEquiv_symm_top (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
-    (U : P.affineOpens) (f : F.obj U.1 →ₗ[Γ(P, U.1)] G.obj U.1) (x : F.obj U.1) :
-    ((topEquiv hFc hFq hGc hGq U).symm f).1 ⟨U, le_rfl⟩ x = f x := by
-  rw [← topEquiv_apply hFc hFq hGc hGq U, LinearEquiv.apply_symm_apply]
-
-theorem ext_of_top (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent) (hGq : G.IsQuasicoherent)
-    (U : P.affineOpens) (φ ψ : (internalHom F G).obj U.1)
-    (h : ∀ x : F.obj U.1, φ.1 ⟨U, le_rfl⟩ x = ψ.1 ⟨U, le_rfl⟩ x) : φ = ψ :=
-  (evalTop_bijective hFc hFq hGc hGq U).1 (LinearMap.ext h)
 
 theorem mem_pow_smul_top_of_top (I : Ideal A) (hFc : F.IsCoherent) (hFq : F.IsQuasicoherent) (hGc : G.IsCoherent)
     (hGq : G.IsQuasicoherent) (U : P.affineOpens) (n : ℕ) (φ : (internalHom F G).obj U.1)

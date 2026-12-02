@@ -260,10 +260,6 @@ theorem coeffMap_intSeries {R S : Type*} [CommRing R] [CommRing S] (f : R →+* 
       PowerSeries.coeff_map, eq_intCast, eq_intCast, map_intCast]
   · rw [ofPowerSeries_coeff_of_neg _ hk, ofPowerSeries_coeff_of_neg _ hk, map_zero]
 
-theorem coeffEmb_intSeriesC [Algebra ℚ L] (p : PowerSeries ℤ) :
-    coeffEmb L (intSeriesC ℚ p) = intSeriesC L p :=
-  coeffMap_intSeries _ p
-
 theorem coeffMap_ratComplex_intSeriesC (p : PowerSeries ℤ) :
     coeffMap (algebraMap ℚ ℂ) (intSeriesC ℚ p) = HahnSeries.ofPowerSeries ℤ ℂ (p.map (Int.castRingHom ℂ)) :=
   coeffMap_intSeries _ p

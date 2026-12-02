@@ -66,11 +66,6 @@ theorem coe_one {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
 abbrev kerι (n : ℕ) : L.schemeKer n ⟶ A :=
   pullback.fst (L.schemeNsmul n) (L.one (𝟙 (Spec (CommRingCat.of S)))).1
 
-theorem kerι_f (n : ℕ) : kerι L n ≫ f = L.schemeKerStr n := by
-  have h1 : kerι L n ≫ f = kerι L n ≫ (L.schemeNsmul n ≫ f) := by rw [L.schemeNsmul_over n]
-  rw [h1, ← Category.assoc, pullback.condition, Category.assoc,
-    (L.one (𝟙 (Spec (CommRingCat.of S)))).2, Category.comp_id]
-
 def kerLift {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of S)} (n : ℕ) (P : SchemeHomOver t f)
     (hP : nsmulPt L t n P = L.one t) : T ⟶ L.schemeKer n :=
   pullback.lift P.1 t (by rw [← coe_nsmulPt, hP, coe_one])

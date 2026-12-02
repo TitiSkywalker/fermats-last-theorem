@@ -110,8 +110,3 @@ end ModularCurve
 
 end
 
-theorem solution (K : Type*) [Field K] (p : ℕ) [Fact p.Prime]
-    (hle : IntermediateField.adjoin K ({ModularCurve.jqNModC K p} : Set (LaurentSeries K)) ≤
-      ModularCurve.modularFunctionFieldC K p) :
-    (IntermediateField.inclusion hle).toRingHom.IsIntegral :=
-  ModularCurve.solution_impl K p hle

@@ -657,12 +657,6 @@ theorem ρInf_eq :
       eInf.toRingHom.comp (Algebra.TensorProduct.includeRight (R := R) (A := κ) (B := ↥(chartAlgInf R F j))).toRingHom :=
   RingHom.ext fun b => θI_includeLeft eInf b
 
-theorem ker_θF : RingHom.ker (θF eFin) =
-    RingHom.ker (eFin.toRingHom.comp (Algebra.TensorProduct.comm R ↥(chartAlgFin R F j) κ).toRingHom) := rfl
-
-theorem ker_θI : RingHom.ker (θI eInf) =
-    RingHom.ker (eInf.toRingHom.comp (Algebra.TensorProduct.comm R ↥(chartAlgInf R F j) κ).toRingHom) := rfl
-
 end Datum
 
 end GLUECI

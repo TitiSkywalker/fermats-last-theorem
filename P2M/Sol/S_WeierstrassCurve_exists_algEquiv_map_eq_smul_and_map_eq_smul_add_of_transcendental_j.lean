@@ -164,9 +164,6 @@ def mapPt (W₀ : WeierstrassCurve R) (W₁ : WeierstrassCurve S) (f : R →+* S
   map_zero' := rfl
   map_add' := mapPtFun_add W₀ W₁ f hf hW
 
-theorem mapPt_zero (W₀ : WeierstrassCurve R) (W₁ : WeierstrassCurve S) (f : R →+* S)
-    (hf : Function.Injective f) (hW : W₀.map f = W₁) : mapPt W₀ W₁ f hf hW 0 = 0 := rfl
-
 theorem mapPt_some (W₀ : WeierstrassCurve R) (W₁ : WeierstrassCurve S) (f : R →+* S)
     (hf : Function.Injective f) (hW : W₀.map f = W₁) (x y : R) (h : W₀.toAffine.Nonsingular x y) :
     ∃ h', mapPt W₀ W₁ f hf hW (.some x y h) = .some (f x) (f y) h' := ⟨_, rfl⟩

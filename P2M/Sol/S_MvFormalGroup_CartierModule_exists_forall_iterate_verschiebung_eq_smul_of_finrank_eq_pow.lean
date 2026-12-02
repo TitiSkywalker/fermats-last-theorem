@@ -31,12 +31,6 @@ def blkExt (c : Fin d → MvPowerSeries (Fin d) k) : Fin d ⊕ Fin d → MvPower
   Sum.elim (fun j => subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin d ⊕ Fin d) k)) (c j))
     (fun j => subst (fun l => (X (Sum.inr l) : MvPowerSeries (Fin d ⊕ Fin d) k)) (c j))
 
-theorem blkExt_inl (c : Fin d → MvPowerSeries (Fin d) k) (j : Fin d) :
-    blkExt c (Sum.inl j) = subst (fun l => (X (Sum.inl l) : MvPowerSeries (Fin d ⊕ Fin d) k)) (c j) := rfl
-
-theorem blkExt_inr (c : Fin d → MvPowerSeries (Fin d) k) (j : Fin d) :
-    blkExt c (Sum.inr j) = subst (fun l => (X (Sum.inr l) : MvPowerSeries (Fin d ⊕ Fin d) k)) (c j) := rfl
-
 theorem hasSubst_inl : HasSubst (fun l : Fin d => (X (Sum.inl l) : MvPowerSeries (Fin d ⊕ Fin d) k)) :=
   hasSubst_of_constantCoeff_zero fun _ => constantCoeff_X _
 
@@ -109,15 +103,6 @@ theorem blkExt_X : blkExt (fun i : Fin d => (X i : MvPowerSeries (Fin d) k)) =
   rcases s with j | j
   · exact subst_X (hasSubst_inl (k := k) (d := d)) j
   · exact subst_X (hasSubst_inr (k := k) (d := d)) j
-
-theorem blkExt_X_pow (n : ℕ) : blkExt (fun i : Fin d => (X i : MvPowerSeries (Fin d) k) ^ n) =
-    fun s => (X s : MvPowerSeries (Fin d ⊕ Fin d) k) ^ n := by
-  funext s
-  rcases s with j | j
-  · show subst _ (X j ^ n) = _
-    rw [subst_pow (hasSubst_inl (k := k) (d := d)), subst_X (hasSubst_inl (k := k) (d := d))]
-  · show subst _ (X j ^ n) = _
-    rw [subst_pow (hasSubst_inr (k := k) (d := d)), subst_X (hasSubst_inr (k := k) (d := d))]
 
 theorem subst_blkExt_injective {α β : Fin d → MvPowerSeries (Fin d) k}
     (hα0 : ∀ i, (α i).constantCoeff = 0) (hβ0 : ∀ i, (β i).constantCoeff = 0)
@@ -305,9 +290,6 @@ def frob1 : Ψ.Hom (Ψ.map σ) where
       rw [subst_pow (hasSubst_inl (k := k) (d := d)), subst_X (hasSubst_inl (k := k) (d := d))]
     · show (X (Sum.inr j)) ^ p = subst _ ((X j : MvPowerSeries (Fin d) k) ^ p)
       rw [subst_pow (hasSubst_inr (k := k) (d := d)), subst_X (hasSubst_inr (k := k) (d := d))]
-
-theorem frob1_toPowerSeries (i : Fin d) : (frob1 Ψ).toPowerSeries i = (X i : MvPowerSeries (Fin d) k) ^ p :=
-  rfl
 
 theorem map_frob1 (y : CartierModule p Ψ) :
     map (frob1 Ψ) y = verschiebung (baseChange σ y) := by

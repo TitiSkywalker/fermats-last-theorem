@@ -146,10 +146,6 @@ noncomputable def H0Equiv :
       obtain ⟨x, hx⟩ := exists_toCochain_eq π K c hc
       exact ⟨x, Subtype.ext hx⟩⟩
 
-theorem H0Equiv_apply (x : Γ(V, ⊤)) (s : K.Idx 0) :
-    ((H0Equiv π K x : (OModulePresheaf.unit π).H0 K) : (OModulePresheaf.unit π).cochain K 0) s =
-      (V.presheaf.map (homOfLE (le_top : K.inter s ≤ ⊤)).op).hom x := rfl
-
 theorem cechFinrank_zero_eq_one
     (h : letI := Scheme.TwoAffineOpenCover.algebraOfHom π ⊤; Function.Bijective (algebraMap R Γ(V, ⊤))) :
     (OModulePresheaf.unit π).cechFinrank K 0 = 1 := by

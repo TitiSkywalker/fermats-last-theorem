@@ -20,12 +20,6 @@ theorem tmul_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} {z : ℍ[ℚ
     z ⊗ₜ[ℚ] c ∈ Submodule.finiteAdeleBox Λ :=
   AddSubgroup.subset_closure ⟨z, hz, c, hc, rfl⟩
 
-theorem finiteAdeleBox_mono {S R : Submodule ℤ ℍ[ℚ, a, b]} (h : S ≤ R) :
-    Submodule.finiteAdeleBox S ≤ Submodule.finiteAdeleBox R := by
-  refine AddSubgroup.closure_mono ?_
-  rintro x ⟨z, hz, c, hc, rfl⟩
-  exact ⟨z, h hz, c, hc, rfl⟩
-
 theorem one_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ) :
     (1 : ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ) ∈ Submodule.finiteAdeleBox Λ := by
   rw [Algebra.TensorProduct.one_def]
@@ -72,47 +66,6 @@ private theorem _root_.DEP0.mem_finiteIdeleStabilizer_iff {Λ : Submodule ℤ �
       exact ⟨(u⁻¹ : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) • x, mul_mem_finiteAdeleBox hΛ hu' hx, smul_inv_smul u x⟩
 
 p2m_export "DEP0" "mem_finiteIdeleStabilizer_iff"
-
-theorem mul_mem_finiteAdeleBox_of_mul_mem {X : Submodule ℤ ℍ[ℚ, a, b]} (hX : ∀ x y : ℍ[ℚ, a, b], x ∈ X → y ∈ X → x * y ∈ X)
-    {w w' : 𝔸H} (hw : w ∈ Submodule.finiteAdeleBox X) (hw' : w' ∈ Submodule.finiteAdeleBox X) :
-    w * w' ∈ Submodule.finiteAdeleBox X := by
-
-  have step : ∀ {z : ℍ[ℚ, a, b]} (_ : z ∈ X) {s : FiniteAdeleRing (𝓞 ℚ) ℚ} (_ : ∀ v : HeightOneSpectrum (𝓞 ℚ), s v ∈ v.adicCompletionIntegers ℚ)
-      {w : 𝔸H} (_ : w ∈ Submodule.finiteAdeleBox X), w * (z ⊗ₜ[ℚ] s) ∈ Submodule.finiteAdeleBox X := by
-    intro z hz s hs w hw
-    refine (AddSubgroup.closure_le ((Submodule.finiteAdeleBox X).comap (AddMonoidHom.mulRight (z ⊗ₜ[ℚ] s)))).2 ?_ hw
-    rintro _ ⟨z', hz', s', hs', rfl⟩
-    show z' ⊗ₜ[ℚ] s' * (z ⊗ₜ[ℚ] s) ∈ Submodule.finiteAdeleBox X
-    rw [Algebra.TensorProduct.tmul_mul_tmul]
-    exact AddSubgroup.subset_closure ⟨z' * z, hX _ _ hz' hz, s' * s, fun v => mul_mem (hs' v) (hs v), rfl⟩
-  refine (AddSubgroup.closure_le ((Submodule.finiteAdeleBox X).comap (AddMonoidHom.mulLeft w))).2 ?_ hw'
-  rintro _ ⟨z, hz, s, hs, rfl⟩
-  exact step hz hs hw
-
-theorem primeHeckeSet_mul_mem_left {S : Submodule ℤ ℍ[ℚ, a, b]} (hSm : ∀ x y : ℍ[ℚ, a, b], x ∈ S → y ∈ S → x * y ∈ S) (ℓ : ℕ)
-    {u : (𝔸H)ˣ} (hu : (u : 𝔸H) ∈ Submodule.finiteAdeleBox S) (hu' : ((u⁻¹ : (𝔸H)ˣ) : 𝔸H) ∈ Submodule.finiteAdeleBox S)
-    {h : (𝔸H)ˣ} (hh : h ∈ primeHeckeSet S ℓ) : u * h ∈ primeHeckeSet S ℓ := by
-  obtain ⟨h1, h2, h3, h4⟩ := hh
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [Units.val_mul]; exact mul_mem_finiteAdeleBox_of_mul_mem hSm hu h1
-  · rw [mul_inv_rev, Units.val_mul, ← smul_mul_assoc]
-    exact mul_mem_finiteAdeleBox_of_mul_mem hSm h2 hu'
-  · intro h5
-    apply h3
-    rw [mul_inv_rev, Units.val_mul] at h5
-    have := mul_mem_finiteAdeleBox_of_mul_mem hSm h5 hu
-    simpa [mul_assoc] using this
-  · intro h5
-    apply h4
-    rw [Units.val_mul, ← mul_smul_comm] at h5
-    have := mul_mem_finiteAdeleBox_of_mul_mem hSm hu' h5
-    simpa [mul_assoc] using this
-
-theorem primeHeckeSet_left_stable {S : Submodule ℤ ℍ[ℚ, a, b]} (hS : IsOrder S) {U : Subgroup (𝔸H)ˣ}
-    (hU : U ≤ Submodule.finiteIdeleStabilizer S) (ℓ : ℕ) :
-    ∀ u ∈ U, ∀ h ∈ primeHeckeSet S ℓ, u * h ∈ primeHeckeSet S ℓ := fun u hu _ hh =>
-  primeHeckeSet_mul_mem_left (fun _ _ hx hy => hS.mul_mem hx hy) ℓ ((mem_finiteIdeleStabilizer_iff hS u).1 (hU hu)).1
-    ((mem_finiteIdeleStabilizer_iff hS u).1 (hU hu)).2 hh
 
 theorem mem_ofFiniteIdele_iff' (R : Submodule ℤ ℍ[ℚ, a, b]) (g : (𝔸H)ˣ) (z : ℍ[ℚ, a, b]) :
     z ∈ Submodule.ofFiniteIdele R g ↔ ((g⁻¹ : (𝔸H)ˣ) : 𝔸H) * (z ⊗ₜ[ℚ] (1 : FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ Submodule.finiteAdeleBox R := by
@@ -247,14 +200,6 @@ theorem heckeKernel_mk_mk_eq_natCard_of_forall_mul_mem (hR : IsOrder R) (T : Set
       (fun J : Submodule ℤ ℍ[ℚ, a, b] => ∃ h ∈ T, J = Submodule.ofFiniteIdele R (x * h))
       (fun J => ∃ d : (ℍ[ℚ, a, b])ˣ, J = d • Submodule.ofFiniteIdele R y)
   exact_mod_cast Nat.card_congr (e₁.trans (e₂.trans (e₃.trans e₄)))
-
-theorem heckeKernel_primeHeckeSet_mk_mk_eq_natCard (hR : IsOrder R) (ℓ : ℕ) (x y : (𝔸H)ˣ) :
-    heckeKernel (Submodule.finiteIdeleStabilizer R) (primeHeckeSet R ℓ)
-        (ClassSet.mk (Submodule.finiteIdeleStabilizer R) x) (ClassSet.mk (Submodule.finiteIdeleStabilizer R) y) =
-      Nat.card {J : Submodule ℤ ℍ[ℚ, a, b] //
-        (∃ h ∈ primeHeckeSet R ℓ, J = Submodule.ofFiniteIdele R (x * h)) ∧
-          ∃ d : (ℍ[ℚ, a, b])ˣ, J = d • Submodule.ofFiniteIdele R y} :=
-  heckeKernel_mk_mk_eq_natCard_of_forall_mul_mem hR (primeHeckeSet R ℓ) (primeHeckeSet_left_stable hR le_rfl ℓ) x y
 
 end E7a
 

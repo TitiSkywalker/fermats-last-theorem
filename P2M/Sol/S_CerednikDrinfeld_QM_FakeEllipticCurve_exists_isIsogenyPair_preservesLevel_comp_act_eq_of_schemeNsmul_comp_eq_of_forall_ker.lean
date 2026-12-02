@@ -50,12 +50,6 @@ theorem nsmul_coe {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ)
   rw [← this]
   rfl
 
-theorem one_coe {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) :
-    (L.one t).1 = t ≫ (L.one (𝟙 _)).1 := by
-  have := L.one_natural (𝟙 _) t t (Category.comp_id t)
-  rw [← this]
-  rfl
-
 theorem nsmul_mul (hc : L.IsCommutative) {T : Scheme.{0}} (t : T ⟶ Spec (CommRingCat.of S)) (n : ℕ)
     (P Q : SchemeHomOver t f) : L.nsmul t n (L.mul t P Q) = L.mul t (L.nsmul t n P) (L.nsmul t n Q) := by
   letI : CommGroup (SchemeHomOver t f) := { L.pointGroup t with mul_comm := fun x y => hc t x y }

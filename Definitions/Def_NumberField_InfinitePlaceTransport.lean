@@ -41,11 +41,6 @@ theorem transport_apply (σ : K ≃ₐ[E] K) {w w' : InfinitePlace K} (h : σ �
       (UniformSpace.Completion.map (WithAbs.congr w.1 w'.1 ((σ : K ≃ₐ[E] K) : K ≃+* K)) x.toCompletion) :=
   rfl
 
-theorem toCompletion_transport (σ : K ≃ₐ[E] K) {w w' : InfinitePlace K} (h : σ • w = w') (x : w.Completion) :
-    (transport σ h x).toCompletion
-      = UniformSpace.Completion.map (WithAbs.congr w.1 w'.1 ((σ : K ≃ₐ[E] K) : K ≃+* K)) x.toCompletion :=
-  rfl
-
 theorem transport_coe (σ : K ≃ₐ[E] K) {w w' : InfinitePlace K} (h : σ • w = w') (x : WithAbs w.1) :
     transport σ h (x : w.Completion) = ((WithAbs.congr w.1 w'.1 ((σ : K ≃ₐ[E] K) : K ≃+* K) x : WithAbs w'.1) : w'.Completion) := by
   rw [transport_apply, InfinitePlace.Completion.coe_toCompletion,
@@ -58,8 +53,5 @@ theorem continuous_transport (σ : K ≃ₐ[E] K) {w w' : InfinitePlace K} (h : 
 noncomputable abbrev transportUnits (σ : K ≃ₐ[E] K) {w w' : InfinitePlace K} (h : σ • w = w') :
     (w.Completion)ˣ ≃* (w'.Completion)ˣ :=
   Units.mapEquiv (transport σ h).toMulEquiv
-
-theorem coe_transportUnits (σ : K ≃ₐ[E] K) {w w' : InfinitePlace K} (h : σ • w = w') (u : (w.Completion)ˣ) :
-    ((transportUnits σ h u : (w'.Completion)ˣ) : w'.Completion) = transport σ h (u : w.Completion) := rfl
 
 end NumberField.InfinitePlaceTransport

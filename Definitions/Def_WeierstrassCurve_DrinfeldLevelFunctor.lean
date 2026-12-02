@@ -94,15 +94,6 @@ def levelComponent (A : Type u) [CommRing A] (𝒢 : GroupLaws A) (q : ℕ) (�
   isLevel_map f W x h := 𝒯.isLevel_map f W x h
   isLevel_act C W x h := 𝒯.isLevel_act C W x h
 
-def rigidData (A : Type u) [CommRing A] (ℓ N q : ℕ)
-    (hℓ : ∀ (T : Type u) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (D : ModularCurve.LevelPData T), ModularCurve.IsLevelPStructure W ℓ D →
-        ModularCurve.IsLevelPStructure (C • W) ℓ (D.variableChange C))
-    (hN : ∀ (T : Type u) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (h : Polynomial T), W.IsCyclicKernel N h → (C • W).IsCyclicKernel N (ModularCurve.kernelVariableChangeDeg C ((N - 1) / 2) h))
-    (𝒢 : GroupLaws A) (𝒯 : LevelTransport A 𝒢 q) : ModularCurve.RigidWeierstrassData.{u} A :=
-  ModularCurve.weierstrassLevelRigidData A ℓ N hℓ hN (levelComponent A 𝒢 q 𝒯)
-
 end WeierstrassCurve.DrinfeldGlobal
 
 end

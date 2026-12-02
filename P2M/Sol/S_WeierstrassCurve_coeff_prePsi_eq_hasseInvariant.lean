@@ -34,14 +34,6 @@ def univHom {R : Type*} [CommRing R] (W : WeierstrassCurve R) : R₀ →+* R :=
 @[scoped simp] theorem univHom_X3 {R : Type*} [CommRing R] (W : WeierstrassCurve R) : univHom W (X 3) = W.a₄ := by simp [univHom]
 @[scoped simp] theorem univHom_X4 {R : Type*} [CommRing R] (W : WeierstrassCurve R) : univHom W (X 4) = W.a₆ := by simp [univHom]
 
-theorem map_univHom {R : Type*} [CommRing R] (W : WeierstrassCurve R) : 𝓦.map (univHom W) = W := by
-  ext
-  · show univHom W (X 0) = W.a₁; simp
-  · show univHom W (X 1) = W.a₂; simp
-  · show univHom W (X 2) = W.a₃; simp
-  · show univHom W (X 3) = W.a₄; simp
-  · show univHom W (X 4) = W.a₆; simp
-
 abbrev Rp (p : ℕ) : Type := MvPolynomial (Fin 5) (ZMod p)
 
 abbrev Fp (p : ℕ) [Fact p.Prime] : Type := FractionRing (Rp p)
@@ -128,27 +120,6 @@ p2m_export "WeierstrassCurve" "map_b₄ ΨSq_ofNat a₃ a₁ natDegree_Ψ₂Sq_l
 namespace S1Tail
 p2m_open "WeierstrassCurve"
 
-theorem aeval_derivative_mul_sub_mul_eq_zero {K L : Type*} [Field K] [CommRing L] [Algebra K L]
-    (D : Derivation K L L) {x q : L} (Φ S : K[X]) (hq : q * aeval x S = aeval x Φ) (hDq : D q = 0) :
-    aeval x (derivative Φ * S - Φ * derivative S) * D x = 0 := by
-  have e := congrArg D hq
-  rw [Derivation.leibniz, hDq, smul_zero, add_zero, Derivation.map_aeval, Derivation.map_aeval,
-    smul_eq_mul, smul_eq_mul] at e
-
-  simp only [map_sub, map_mul]
-  linear_combination -(aeval x S) * e + (aeval x (derivative S) * D x) * hq
-
-theorem aeval_derivative_mul_sub_eq_zero {K L : Type*} [Field K] [CommRing L] [IsDomain L] [Algebra K L]
-    (D : Derivation K L L) {x q : L} (hx : D x ≠ 0) (Φ S : K[X]) (hq : q * aeval x S = aeval x Φ)
-    (hDq : D q = 0) : aeval x (derivative Φ * S - Φ * derivative S) = 0 :=
-  (mul_eq_zero.mp (aeval_derivative_mul_sub_mul_eq_zero D Φ S hq hDq)).resolve_right hx
-
-theorem derivative_mul_sub_eq_zero_of_injective {K L : Type*} [Field K] [CommRing L] [IsDomain L]
-    [Algebra K L] (D : Derivation K L L) {x q : L} (hinj : Function.Injective (aeval x : K[X] → L))
-    (hx : D x ≠ 0) (Φ S : K[X]) (hq : q * aeval x S = aeval x Φ) (hDq : D q = 0) :
-    derivative Φ * S - Φ * derivative S = 0 :=
-  hinj (by rw [aeval_derivative_mul_sub_eq_zero D hx Φ S hq hDq, map_zero])
-
 theorem derivative_eq_zero_of_isCoprime_of_wronskian {K : Type*} [CommRing K] [IsDomain K] {Φ S : K[X]}
     (hS : S ≠ 0) (hcop : IsCoprime Φ S) (h : derivative Φ * S - Φ * derivative S = 0) :
     derivative S = 0 := by
@@ -167,56 +138,10 @@ theorem derivative_eq_zero_of_derivative_sq {K : Type*} [CommRing K] [IsDomain K
   · exact absurd h hΨ
   · exact h
 
-theorem derivative_eq_zero_of_isCoprime {K : Type*} [Field K] (h2 : (2 : K) ≠ 0) {Φ Ψ : K[X]}
-    (hΨ : Ψ ≠ 0) (hcop : IsCoprime Φ Ψ) (h : derivative Φ * Ψ ^ 2 - Φ * derivative (Ψ ^ 2) = 0) :
-    derivative Ψ = 0 := by
-  have hsq : derivative (Ψ ^ 2) = 2 * Ψ * derivative Ψ := by
-    rw [pow_two, derivative_mul]; ring
-  rw [hsq] at h
-
-  have h1 : Ψ * (derivative Φ * Ψ - 2 * Φ * derivative Ψ) = 0 := by linear_combination h
-  have h1' : derivative Φ * Ψ - 2 * Φ * derivative Ψ = 0 := (mul_eq_zero.mp h1).resolve_left hΨ
-
-  have hdvd : Ψ ∣ Φ * (2 * derivative Ψ) := ⟨derivative Φ, by linear_combination -h1'⟩
-
-  obtain ⟨a, b, hab⟩ := hcop
-  obtain ⟨c, hc⟩ := hdvd
-  have h2d : Ψ ∣ 2 * derivative Ψ :=
-    ⟨a * c + b * (2 * derivative Ψ), by linear_combination -(2 * derivative Ψ) * hab + a * hc⟩
-
-  by_contra hne
-  have hC2 : (2 : K[X]) = C 2 := (map_ofNat C 2).symm
-  have h2ne : (2 : K[X]) * derivative Ψ ≠ 0 := by
-    rw [hC2]; exact mul_ne_zero (C_ne_zero.mpr h2) hne
-  have hle := degree_le_of_dvd h2d h2ne
-  rw [hC2, degree_C_mul h2] at hle
-  exact absurd (degree_derivative_lt hΨ) (not_lt.mpr hle)
-
-theorem exists_eq_expand_of_derivative_eq_zero {R : Type*} [CommRing R] [NoZeroDivisors R] (p : ℕ)
-    [hp : Fact p.Prime] [CharP R p] {f : R[X]} (hf : derivative f = 0) : ∃ g : R[X], f = expand R p g :=
-  ⟨contract p f, (expand_contract p hf hp.out.ne_zero).symm⟩
-
 theorem map_contract {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) {p : ℕ} (hp : p ≠ 0)
     (f : R[X]) : (contract p f).map φ = contract p (f.map φ) := by
   ext n
   simp only [coeff_map, coeff_contract hp]
-
-theorem exists_eq_expand_of_map_eq_expand {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S)
-    (hφ : Function.Injective φ) {p : ℕ} (hp : p ≠ 0) {f : R[X]} {g : S[X]}
-    (h : f.map φ = expand S p g) : ∃ g₀ : R[X], f = expand R p g₀ := by
-  refine ⟨contract p f, Polynomial.map_injective φ hφ ?_⟩
-  rw [map_expand, map_contract φ hp, h, contract_expand p hp]
-
-theorem preΨ'_map_eq_expand {R S : Type*} [CommRing R] [CommRing S] (W : WeierstrassCurve R)
-    (φ : R →+* S) (p : ℕ) {g : R[X]} (h : W.preΨ' p = expand R p g) :
-    (W.map φ).preΨ' p = expand S p (g.map φ) := by
-  rw [WeierstrassCurve.map_preΨ', h, map_expand]
-
-theorem exists_preΨ'_eq_expand_of_map {R S : Type*} [CommRing R] [CommRing S] (W : WeierstrassCurve R)
-    (φ : R →+* S) (p : ℕ) (h : ∃ g : R[X], W.preΨ' p = expand R p g) :
-    ∃ g' : S[X], (W.map φ).preΨ' p = expand S p g' := by
-  obtain ⟨g, hg⟩ := h
-  exact ⟨g.map φ, preΨ'_map_eq_expand W φ p hg⟩
 
 end WeierstrassCurve.S1Tail
 p2m_reactivate "P2MW.S_WeierstrassCurve_coeff_prePsi_eq_hasseInvariant.WeierstrassCurve P2MW.S_WeierstrassCurve_coeff_prePsi_eq_hasseInvariant.WeierstrassCurve.Universal"
@@ -261,12 +186,6 @@ theorem UIdentity.map {W : WeierstrassCurve R} {n : ℤ} (h : UIdentity W n) (f 
     UIdentity (W.map f) n := by
   rw [uIdentity_iff] at h ⊢
   rw [← wrLHS_map, ← wrRHS_map, h]
-
-theorem UIdentity.of_map {W : WeierstrassCurve R} {n : ℤ} (f : R →+* S) (hf : Function.Injective f)
-    (h : UIdentity (W.map f) n) : UIdentity W n := by
-  rw [uIdentity_iff] at h ⊢
-  rw [← wrLHS_map, ← wrRHS_map] at h
-  exact Polynomial.map_injective f hf h
 
 namespace Universal
 
@@ -323,25 +242,6 @@ theorem derivative_Φ_𝓦p_eq_zero (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2
   rw [hSq, show derivative ((𝓦p p).preΨ' p ^ 2) = 0 by rw [pow_two, derivative_mul, hd]; ring,
     mul_zero, sub_zero, mul_eq_zero] at hW
   exact hW.resolve_right (pow_ne_zero 2 hΨ)
-
-theorem exists_preΨ'_eq_expand_of_UIdentity (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2)
-    (hU : UIdentity (𝓦p p) p)
-    (hcop : IsCoprime (((𝓦p p).map (algebraMap (Rp p) (Fp p))).Φ p)
-      (((𝓦p p).map (algebraMap (Rp p) (Fp p))).ΨSq p))
-    {R : Type*} [CommRing R] [CharP R p] (W : WeierstrassCurve R) :
-    ∃ g : R[X], W.preΨ' p = expand R p g := by
-  obtain ⟨g, hg⟩ := exists_eq_expand_of_derivative_eq_zero p (derivative_preΨ'_𝓦p_eq_zero p hp2 hU hcop)
-  rw [← map_univHomP p W]
-  exact exists_preΨ'_eq_expand_of_map (𝓦p p) (univHomP p W) p ⟨g, hg⟩
-
-theorem exists_preΨ'_eq_expand_of_UIdentity_int (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2)
-    (hU : UIdentity 𝓦 p)
-    (hcop : IsCoprime (((𝓦p p).map (algebraMap (Rp p) (Fp p))).Φ p)
-      (((𝓦p p).map (algebraMap (Rp p) (Fp p))).ΨSq p))
-    {R : Type*} [CommRing R] [CharP R p] (W : WeierstrassCurve R) :
-    ∃ g : R[X], W.preΨ' p = expand R p g := by
-  have hU' : UIdentity (𝓦p p) p := by rw [𝓦p_eq_map]; exact hU.map _
-  exact exists_preΨ'_eq_expand_of_UIdentity p hp2 hU' hcop W
 
 end Universal
 p2m_reactivate "P2MW.S_WeierstrassCurve_coeff_prePsi_eq_hasseInvariant.WeierstrassCurve P2MW.S_WeierstrassCurve_coeff_prePsi_eq_hasseInvariant.WeierstrassCurve.Universal"

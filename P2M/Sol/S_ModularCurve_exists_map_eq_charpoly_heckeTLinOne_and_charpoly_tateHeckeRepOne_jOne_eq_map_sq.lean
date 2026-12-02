@@ -154,11 +154,6 @@ def opG : Pic0 L (laurentBaseChange L (botF Γ)) →+ Pic0 L (laurentBaseChange 
     pic0G h.snd.fst h.snd.snd.fst h.snd.snd.snd.snd.snd.1 h.snd.snd.snd.snd.fst h.snd.snd.snd.snd.snd.2
   else 0
 
-theorem heckeOperatorOneAlong_eq_opG : heckeOperatorOneAlong L M ℓ = opG L M (Gamma1 M) ℓ := rfl
-
-theorem heckeOperatorHAlong_eq_opG (H : Subgroup (ZMod M)ˣ) :
-    heckeOperatorHAlong L M H ℓ = opG L M (CohCarrier.GammaH M H) ℓ := rfl
-
 abbrev JG (Γ : Subgroup SL(2, ℤ)) : Type _ :=
   Pic0 (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (botF Γ))
 
@@ -563,14 +558,6 @@ theorem dualMap_mem : ∀ v ∈ Lat M H, (Tan M H hℓ hℓM).dualMap v ∈ Lat 
 
 def tauT : ↥(Lat M H) →ₗ[ℤ] ↥(Lat M H) :=
   (((Tan M H hℓ hℓM).dualMap).restrictScalars ℤ).restrict (dualMap_mem M H hℓ hℓM)
-
-theorem coe_tauT (l : ↥(Lat M H)) :
-    ((tauT M H hℓ hℓM l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) =
-      (Tan M H hℓ hℓM).dualMap l := rfl
-
-theorem coe_tauT' (l : ↥(Lat M H)) :
-    ((tauT M H hℓ hℓM l : ↥(Lat M H)) : Module.Dual ℂ (CuspForm (GammaH M H) 2)) =
-      (l : Module.Dual ℂ (CuspForm (GammaH M H) 2)) ∘ₗ Tan M H hℓ hℓM := rfl
 
 variable {p : ℕ} [Fact p.Prime]
 

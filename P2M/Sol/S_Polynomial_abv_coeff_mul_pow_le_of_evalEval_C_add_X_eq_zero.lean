@@ -50,8 +50,6 @@ def intRing (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ) : Subring K w
   zero_mem' := by show μ 0 ≤ 1; rw [map_zero]; exact zero_le_one
   neg_mem' {a} ha := by show μ (-a) ≤ 1; rwa [map_neg_eq_map]
 
-theorem mem_intRing {μ : AbsoluteValue K ℝ} {hμ : IsNonarchimedean μ} {x : K} : x ∈ intRing μ hμ ↔ μ x ≤ 1 := Iff.rfl
-
 theorem exists_lift (μ : AbsoluteValue K ℝ) (hμ : IsNonarchimedean μ)
     (G : Polynomial (Polynomial K)) (hG : ∀ i j, μ ((G.coeff i).coeff j) ≤ 1) :
     ∃ G' : Polynomial (Polynomial (intRing μ hμ)),

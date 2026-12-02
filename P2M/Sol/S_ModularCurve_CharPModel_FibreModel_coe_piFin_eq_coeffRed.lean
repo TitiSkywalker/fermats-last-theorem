@@ -51,16 +51,9 @@ theorem coe_jNBar : ((jNBar N : FN N) : LaurentSeries (AlgebraicClosure ℚ)) = 
   rw [coeffMap_qExpand, ← coe_jBar N]
   rfl
 
-theorem coe_constantsHom (a : A) :
-    ((constantsHom N A a : FN N) : LaurentSeries (AlgebraicClosure ℚ)) = constSeries A.toSubring a := rfl
-
 def Rgen : Set (FN N) := Set.range (constantsHom N A) ∪ {jBar N, jNBar N}
 
 def Rcopy : Subring (FN N) := Subring.closure (Rgen N A)
-
-theorem affineBaseFin_le_Rcopy : affineBaseFin N A ≤ Rcopy N A :=
-  Subring.closure_mono (Set.union_subset_union_right _
-    (Set.singleton_subset_iff.mpr (Set.mem_insert _ _)))
 
 theorem image_Rgen : (valF N) '' Rgen N A =
     Set.range (constSeries A.toSubring) ∪ {jqModC (AlgebraicClosure ℚ), jqNModC (AlgebraicClosure ℚ) N} := by
@@ -76,11 +69,6 @@ theorem coe_mem_modularRing {x : FN N} (hx : x ∈ Rcopy N A) :
     (x : LaurentSeries (AlgebraicClosure ℚ)) ∈ modularRing N A.toSubring := by
   rw [← map_Rcopy]
   exact Subring.mem_map.mpr ⟨x, hx, rfl⟩
-
-theorem exists_of_mem_modularRing {r : LaurentSeries (AlgebraicClosure ℚ)}
-    (hr : r ∈ modularRing N A.toSubring) : ∃ x ∈ Rcopy N A, (x : LaurentSeries (AlgebraicClosure ℚ)) = r := by
-  rw [← map_Rcopy] at hr
-  exact Subring.mem_map.mp hr
 
 theorem coe_mem_integralCoeffs {x : FN N} (hx : x ∈ Rcopy N A) :
     (x : LaurentSeries (AlgebraicClosure ℚ)) ∈ integralCoeffs A.toSubring :=
@@ -227,11 +215,6 @@ theorem red_eq_zero_of_mem_maximalIdeal (fm : FibreModel N A ℓ k red) {m : A}
     exact Ideal.subset_span ⟨m, hm, rfl⟩
   rw [RingHom.mem_ker, fm.piFin_const] at h
   exact (map_eq_zero_iff _ (algebraMap k (modularFunctionFieldC k N)).injective).mp h
-
-theorem ker_red_eq_maximalIdeal (fm : FibreModel N A ℓ k red) :
-    RingHom.ker red = IsLocalRing.maximalIdeal A :=
-  le_antisymm (IsLocalRing.le_maximalIdeal (RingHom.ker_ne_top red))
-    (fun _ hm => (RingHom.mem_ker).mpr (red_eq_zero_of_mem_maximalIdeal N A ℓ k red fm hm))
 
 theorem coe_BFin_mem_integralCoeffs (fm : FibreModel N A ℓ k red) (b : fm.BFin) :
     ((b : FN N) : LaurentSeries (AlgebraicClosure ℚ)) ∈ integralCoeffs A.toSubring :=

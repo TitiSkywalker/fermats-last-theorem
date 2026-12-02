@@ -82,9 +82,6 @@ def jRingEquiv : ℤℓ[X] ≃ₐ[ℤℓ] jRing N ℓ :=
 
 @[scoped simp] theorem coe_jRingEquiv (p : ℤℓ[X]) : ((jRingEquiv N ℓ p : jRing N ℓ) : FN) = aeval (jFull N) p := rfl
 
-theorem jRingEquiv_C (a : ℤℓ) : jRingEquiv N ℓ (C a) = algebraMap ℤℓ (jRing N ℓ) a := by
-  apply Subtype.ext; simp
-
 scoped instance isPrincipalIdealRing_ZL : IsPrincipalIdealRing ℤℓ := GaloisRep.isPrincipalIdealRing_ratLocalizedAt ℓ
 
 scoped instance isNoetherianRing_jRing : IsNoetherianRing (jRing N ℓ) :=
@@ -163,10 +160,6 @@ theorem aeval_jNFull_map_intPolyToJRing (data : ModularPolynomialData N) :
     (data.Φ.map (intPolyToJRing N ℓ))) = ((0 : FN) : LaurentSeries ℚ)
   rw [Polynomial.eval₂_map, Polynomial.hom_eval₂, laurent_algebraMap_intPolyToJRing]
   simpa using data.eval_eq_zero
-
-theorem jNFull_mem_chartAlgFin : jNFull N ∈ chartAlgFin N ℓ := by
-  rw [chartAlgFin, mem_chartAlg_iff]
-  exact isIntegral_jNFull N ℓ
 
 end IgusaScheme
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve.IgusaScheme P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve"
@@ -335,13 +328,6 @@ def psiZL : ℤℓ →+* 𝔽 :=
       have h' : ((s : ℤ) : 𝔽) = 0 := h
       exact (CharP.intCast_eq_zero_iff 𝔽 ℓ (s : ℤ)).mp h')
 
-theorem psiZL_algebraMap (n : ℤ) : psiZL ℓ (algebraMap ℤ ℤℓ n) = (n : 𝔽) :=
-  IsLocalization.lift_eq _ n
-
-theorem psiZL_natCast_ell : psiZL ℓ (ℓ : ℤℓ) = 0 := by
-  rw [map_natCast]
-  exact CharP.cast_eq_zero 𝔽 ℓ
-
 def psiR : jRing N ℓ →+* Polynomial 𝔽 :=
   (Polynomial.mapRingHom (psiZL ℓ)).comp (jRingEquiv N ℓ).symm.toRingEquiv.toRingHom
 
@@ -423,15 +409,6 @@ end ModularCurve
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve.IgusaScheme P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve"
 
 namespace Polynomial p2m_export "Polynomial" "C scaleRoots scaleRoots_eval₂_eq_zero X coeff_natDegree support coeff_map natDegree_zero aeval_map_algebraMap aeval_def coeff eval₂_reflect_mul_pow lifts_and_natDegree_eq_and_monic monic_scaleRoots_iff eval₂ aeval factor aeval_C map_map reflect map_C map eval₂_X comp_assoc Monic comp algebra coe_mapRingHom separable_map reverse Separable natDegree eval₂_map aeval_mem_adjoin_singleton nontrivial X_ne_zero coeff_scaleRoots pow reverse_eq_zero mem_support_iff natDegree_map map_X aeval_X lifts_iff_coeff_lifts map_dvd eval₂_reverse_mul_pow algebraMap_apply map_ne_zero coeff_eq_zero_of_natDegree_lt mod eval_map ext mapRingHom eval₂_C hom_eval₂ natDegree_map_le ring ringHom_ext lifts transcendental eval₂RingHom eval squarefree_of_squarefree_map" end Polynomial
-p2m_open_scoped "Polynomial" in
-
-theorem Polynomial.squarefree_map_mk_of_squarefree_map {O L : Type*} [CommRing O] [CommRing L] [IsDomain L]
-    {I : Ideal O} (hI : I.IsMaximal) (ψ : O →+* L) (hψ : ∀ a ∈ I, ψ a = 0)
-    {f : Polynomial O} (hf : Squarefree (f.map ψ)) : Squarefree (f.map (Ideal.Quotient.mk I)) := by
-  letI : Field (O ⧸ I) := Ideal.Quotient.field I
-  apply Polynomial.squarefree_of_squarefree_map (Ideal.Quotient.lift I ψ hψ)
-  rwa [Polynomial.map_map, Ideal.Quotient.lift_comp_mk]
-
 namespace ModularCurve
 p2m_export "ModularCurve" "IgusaScheme jqN evalAtJ evalAtJ_X ModularPolynomialData jqN_mem modularFunctionFieldFull modularFunctionField_le_full transcendental_jq nonempty_modularPolynomialData ModularPolynomialData.separable_map_ratFunc_of_not_dvd"
 p2m_open "ModularCurve"
@@ -481,17 +458,6 @@ theorem PhiO_map_psi (data : ModularPolynomialData N) :
         (algebraMap (Polynomial 𝔽) (RatFunc 𝔽)) := by
   rw [PhiO, Polynomial.map_map, Polynomial.map_map, RingHom.comp_assoc, psi_comp_intPolyToJRing,
     ← Polynomial.map_map]
-
-theorem squarefree_PhiO_map_psi (data : ModularPolynomialData N) (hℓN : ¬ ℓ ∣ N) :
-    Squarefree ((PhiO N ℓ data).map (psi N ℓ)) := by
-  rw [PhiO_map_psi]
-  exact (ModularPolynomialData.separable_map_ratFunc_of_not_dvd N data ℓ hℓN).squarefree
-
-theorem squarefree_minpoly_map_psi (hℓN : ¬ ℓ ∣ N) :
-    Squarefree ((minpoly (GaussRing N ℓ) (jNFull N)).map (psi N ℓ)) := by
-  obtain ⟨data⟩ := nonempty_modularPolynomialData N
-  exact (squarefree_PhiO_map_psi N ℓ data hℓN).squarefree_of_dvd
-    (Polynomial.map_dvd _ (minpoly_dvd_PhiO N ℓ data))
 
 end IgusaScheme
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve.IgusaScheme P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve"
@@ -600,22 +566,6 @@ scoped instance isNoetherianRing_chartAlgFin : IsNoetherianRing (chartAlgFin N �
   haveI : Algebra.FiniteType ℤℓ (chartAlgFin N ℓ) := (finiteType_chartAlgFin_and_chartAlgInf N ℓ).1
   exact Algebra.FiniteType.isNoetherianRing ℤℓ (chartAlgFin N ℓ)
 
-theorem isReduced_chartAlgFin_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
-    IsReduced (↥(chartAlgFin N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgFin N ℓ))}) := by
-  haveI : IsIntegrallyClosed (chartAlgFin N ℓ) := isIntegrallyClosed_chartAlgFin N ℓ
-  have h1 : (1 : jRing N ℓ) ∉ Ideal.span {(ℓ : jRing N ℓ)} :=
-    (Ideal.ne_top_iff_one _).mp (isPrime_gaussPrime N ℓ).ne_top
-  have key := IsIntegrallyClosed.isReduced_quotient_span_singleton_of_squarefree_minpoly
-    (R := jRing N ℓ) (A := chartAlgFin N ℓ) (O := GaussRing N ℓ) (F := FN)
-    (p := (ℓ : jRing N ℓ)) (isPrime_gaussPrime N ℓ) (natCast_ell_ne_zero_jRing N ℓ)
-    (irreducible_algebraMap_natCast_gaussRing N ℓ) (exists_mul_mem_of_gaussRing N ℓ)
-    (α := jNFull N) (isIntegral_gaussRing_jNFull N ℓ)
-    ⟨1, h1, ⟨jNFull N, jNFull_mem_chartAlgFin N ℓ⟩, by simp⟩
-    (Polynomial.squarefree_map_mk_of_squarefree_map (isMaximal_span_algebraMap_ell N ℓ)
-      (psi N ℓ) (psi_mem_ker N ℓ) (squarefree_minpoly_map_psi N ℓ hℓN))
-    (exists_pow_ell_mul_mem_adjoin_gaussRing N ℓ)
-  first | exact key | simpa [map_natCast] using key
-
 end IgusaScheme
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve.IgusaScheme P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve"
 end ModularCurve
@@ -675,25 +625,6 @@ scoped instance isIntegrallyClosed_jInvRing : IsIntegrallyClosed (jInvRing N ℓ
   haveI : UniqueFactorizationMonoid ℤℓ[X] := inferInstance
   haveI : IsIntegrallyClosed ℤℓ[X] := inferInstance
   exact IsIntegrallyClosed.of_equiv (jInvRingEquiv N ℓ).toRingEquiv
-
-theorem isPrime_span_natCast_jInvRing : (Ideal.span {(ℓ : jInvRing N ℓ)}).IsPrime := by
-  haveI := isPrime_span_natCast_ZL ℓ
-  have h1 : (Ideal.map (Polynomial.C : ℤℓ →+* ℤℓ[X]) (Ideal.span {(ℓ : ℤℓ)})).IsPrime :=
-    Ideal.isPrime_map_C_of_isPrime
-  rw [Ideal.map_span, Set.image_singleton] at h1
-  haveI := h1
-  have h2 : (Ideal.map ((jInvRingEquiv N ℓ).toRingEquiv : ℤℓ[X] →+* jInvRing N ℓ)
-      (Ideal.span {Polynomial.C (ℓ : ℤℓ)})).IsPrime :=
-    Ideal.map_isPrime_of_equiv (jInvRingEquiv N ℓ).toRingEquiv
-  rw [Ideal.map_span, Set.image_singleton] at h2
-  convert h2 using 3
-  rw [show Polynomial.C (ℓ : ℤℓ) = (ℓ : ℤℓ[X]) from map_natCast _ ℓ, map_natCast]
-
-theorem natCast_ell_ne_zero_jInvRing : (ℓ : jInvRing N ℓ) ≠ 0 := by
-  intro h
-  apply natCast_ell_ne_zero_FN N ℓ
-  have h' := congrArg (fun x : jInvRing N ℓ => (x : FN)) h
-  simpa using h'
 
 def jInvElt : jInvRing N ℓ := ⟨jInv N, Algebra.self_mem_adjoin_singleton _ _⟩
 
@@ -941,43 +872,10 @@ theorem jInvElt_pow_notMem (M : ℕ) : jInvElt N ℓ ^ M ∉ Ideal.span {(ℓ : 
   rw [map_pow, jInvRingToGauss_jInvElt]
   exact (Units.isUnit _).pow _
 
-theorem isReduced_chartAlgInf_quotient_span_natCast (hℓN : ¬ ℓ ∣ N) :
-    IsReduced (↥(chartAlgInf N ℓ) ⧸ Ideal.span {((ℓ : ℕ) : ↥(chartAlgInf N ℓ))}) := by
-  haveI : IsIntegrallyClosed (chartAlgInf N ℓ) := isIntegrallyClosed_chartAlgInf N ℓ
-  obtain ⟨data⟩ := nonempty_modularPolynomialData N
-  have e : algebraMap (jInvRing N ℓ) (GaussRing N ℓ) (ℓ : jInvRing N ℓ) =
-      algebraMap (jRing N ℓ) (GaussRing N ℓ) (ℓ : jRing N ℓ) := by rw [map_natCast, map_natCast]
-  have hpO := irreducible_algebraMap_natCast_gaussRing N ℓ
-  rw [← e] at hpO
-  have hsq := Polynomial.squarefree_map_mk_of_squarefree_map (O := GaussRing N ℓ) (L := RatFunc 𝔽)
-    (f := minpoly (GaussRing N ℓ) (jNFull N)) (isMaximal_span_algebraMap_ell N ℓ)
-    (psi N ℓ) (psi_mem_ker N ℓ) (squarefree_minpoly_map_psi N ℓ hℓN)
-  rw [← e] at hsq
-  have hgen := exists_pow_ell_mul_mem_adjoin_gaussRing N ℓ
-  rw [← e] at hgen
-  have key := IsIntegrallyClosed.isReduced_quotient_span_singleton_of_squarefree_minpoly
-    (R := jInvRing N ℓ) (A := chartAlgInf N ℓ) (O := GaussRing N ℓ) (F := FN)
-    (p := (ℓ : jInvRing N ℓ)) (isPrime_span_natCast_jInvRing N ℓ) (natCast_ell_ne_zero_jInvRing N ℓ)
-    hpO (exists_mul_mem_of_gaussRing_inv N ℓ)
-    (α := jNFull N) (isIntegral_gaussRing_jNFull N ℓ)
-    ⟨jInvElt N ℓ ^ coeffDegBound N data, jInvElt_pow_notMem N ℓ _,
-      ⟨_, jInv_pow_mul_jNFull_mem_chartAlgInf N ℓ data⟩, by simp [jInvElt]⟩
-    hsq hgen
-  first | exact key | simpa [map_natCast] using key
-
 end IgusaScheme
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve.IgusaScheme P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve"
 end ModularCurve
 p2m_reactivate "P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve.IgusaScheme P2MW.S_ModularCurve_IgusaScheme_isReduced_chartAlgInf_tensor.ModularCurve"
-
-p2m_open_scoped "Polynomial" in
-
-theorem Polynomial.separable_map_mk_of_separable_map {O L : Type*} [CommRing O] [CommRing L] [Nontrivial L]
-    {I : Ideal O} (hI : I.IsMaximal) (ψ : O →+* L) (hψ : ∀ a ∈ I, ψ a = 0)
-    {f : Polynomial O} (hf : (f.map ψ).Separable) : (f.map (Ideal.Quotient.mk I)).Separable := by
-  letI : Field (O ⧸ I) := Ideal.Quotient.field I
-  apply (Polynomial.separable_map (Ideal.Quotient.lift I ψ hψ)).mp
-  rwa [Polynomial.map_map, Ideal.Quotient.lift_comp_mk]
 
 namespace ModularCurve
 p2m_export "ModularCurve" "IgusaScheme jqN evalAtJ evalAtJ_X ModularPolynomialData jqN_mem modularFunctionFieldFull modularFunctionField_le_full transcendental_jq nonempty_modularPolynomialData ModularPolynomialData.separable_map_ratFunc_of_not_dvd"
@@ -1047,51 +945,6 @@ theorem algebraMap_zl_eq_comp (k : Type) [Field k] [CharP k ℓ] [Algebra ℤℓ
     algebraMap ℤℓ k = (ZMod.castHom (dvd_refl ℓ) k).comp (zlToZMod ℓ) := by
   apply IsLocalization.ringHom_ext (Ideal.span {(ℓ : ℤ)}).primeCompl
   exact RingHom.ext_int _ _
-
-theorem isReduced_chartAlgFin_tensor (hℓN : ¬ ℓ ∣ N)
-    (k : Type) [Field k] [CharP k ℓ] [Algebra ℤℓ k] :
-    IsReduced (k ⊗[ℤℓ] chartAlgFin N ℓ) := by
-  haveI : IsIntegrallyClosed (chartAlgFin N ℓ) := isIntegrallyClosed_chartAlgFin N ℓ
-  haveI : IsPrincipalIdealRing ℤℓ := GaloisRep.isPrincipalIdealRing_ratLocalizedAt ℓ
-  letI : Algebra ℤℓ (ZMod ℓ) := (zlToZMod ℓ).toAlgebra
-  letI : Algebra (ZMod ℓ) k := ZMod.algebra k ℓ
-  haveI : IsScalarTower ℤℓ (ZMod ℓ) k := IsScalarTower.of_algebraMap_eq' (algebraMap_zl_eq_comp ℓ k)
-  have e1 : algebraMap ℤℓ (jRing N ℓ) (ℓ : ℤℓ) = (ℓ : jRing N ℓ) := map_natCast _ _
-  have e1' : algebraMap (jRing N ℓ) (GaussRing N ℓ) (algebraMap ℤℓ (jRing N ℓ) ℓ) =
-      algebraMap (jRing N ℓ) (GaussRing N ℓ) ℓ := by rw [e1]
-  have hpO := irreducible_algebraMap_natCast_gaussRing N ℓ
-  rw [← e1'] at hpO
-  have hO : ∀ x : GaussRing N ℓ, ∃ s ∉ Ideal.span {algebraMap ℤℓ (jRing N ℓ) ℓ}, ∃ r : jRing N ℓ,
-      algebraMap (jRing N ℓ) (GaussRing N ℓ) r = algebraMap (jRing N ℓ) (GaussRing N ℓ) s * x := by
-    rw [e1]
-    exact exists_mul_mem_of_gaussRing N ℓ
-  have h1 : (1 : jRing N ℓ) ∉ Ideal.span {(ℓ : jRing N ℓ)} :=
-    (Ideal.ne_top_iff_one _).mp (isPrime_gaussPrime N ℓ).ne_top
-  have hαA : ∃ s ∉ Ideal.span {algebraMap ℤℓ (jRing N ℓ) ℓ}, (s : FN) * jNFull N ∈ chartAlgFin N ℓ := by
-    rw [e1]
-    refine ⟨1, h1, ?_⟩
-    simpa using jNFull_mem_chartAlgFin N ℓ
-  have hmax : (Ideal.span {algebraMap (jRing N ℓ) (GaussRing N ℓ) (algebraMap ℤℓ (jRing N ℓ) ℓ)}).IsMaximal := by
-    rw [e1']
-    exact isMaximal_span_algebraMap_ell N ℓ
-  have hψ : ∀ a ∈ Ideal.span {algebraMap (jRing N ℓ) (GaussRing N ℓ) (algebraMap ℤℓ (jRing N ℓ) ℓ)},
-      psi N ℓ a = 0 := by
-    rw [e1']
-    exact psi_mem_ker N ℓ
-
-  refine @Subalgebra.isReduced_tensor_of_separable ℤℓ FN (GaussRing N ℓ) (ZMod ℓ) _ _ _ (ℓ : ℤℓ)
-    (GaloisRep.irreducible_natCast_ratLocalizedAt ℓ Fact.out) _ _ (jRing N ℓ) (chartAlgFin N ℓ)
-    (jRingEquiv N ℓ) (adjoin_le_chartAlg N ℓ _) (fun a => a.2) _ (isIntegrallyClosed_chartAlgFin N ℓ)
-    _ _ _ _ _ _ _ hpO hO (jNFull N) (isIntegral_gaussRing_jNFull N ℓ) hαA ?_ ?_
-    _ _ (zlToZMod_surjective ℓ) (ker_zlToZMod ℓ) k _ _ _ _
-  · haveI := hmax
-    letI := Ideal.Quotient.field
-      (Ideal.span {algebraMap (jRing N ℓ) (GaussRing N ℓ) (algebraMap ℤℓ (jRing N ℓ) ℓ)})
-    apply (Polynomial.separable_map (Ideal.Quotient.lift _ (psi N ℓ) hψ)).mp
-    rw [Polynomial.map_map, Ideal.Quotient.lift_comp_mk]
-    exact separable_minpoly_map_psi N ℓ hℓN
-  · rw [e1']
-    exact exists_pow_ell_mul_mem_adjoin_gaussRing N ℓ
 
 theorem isReduced_chartAlgInf_tensor (hℓN : ¬ ℓ ∣ N)
     (k : Type) [Field k] [CharP k ℓ] [Algebra ℤℓ k] :

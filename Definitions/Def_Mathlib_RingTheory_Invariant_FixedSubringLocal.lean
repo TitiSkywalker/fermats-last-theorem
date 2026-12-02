@@ -50,11 +50,6 @@ instance isLocalRing_subring [IsLocalRing R] :
 
 end Ring
 
-theorem isLocalRing_subring_of_finite {R : Type*} [CommRing R] [IsLocalRing R]
-    {G : Type*} [Group G] [Finite G] [MulSemiringAction G R] :
-    IsLocalRing (FixedPoints.subring R G) :=
-  isLocalRing_subring
-
 section MaximalIdeal
 
 variable {R : Type*} [CommRing R] [IsLocalRing R] {M : Type*} [Monoid M] [MulSemiringAction M R]
@@ -73,11 +68,6 @@ theorem maximalIdeal_subring_eq_comap :
   rw [Ideal.mem_comap, Subring.subtype_apply]
   exact mem_maximalIdeal_subring_iff
 
-theorem isMaximal_comap_maximalIdeal_subring :
-    (Ideal.comap (FixedPoints.subring R M).subtype (IsLocalRing.maximalIdeal R)).IsMaximal := by
-  rw [← maximalIdeal_subring_eq_comap (R := R) (M := M)]
-  exact IsLocalRing.maximalIdeal.isMaximal _
-
 end MaximalIdeal
 
 section Degenerate
@@ -87,16 +77,6 @@ variable {R : Type*} [Ring R] {M : Type*} [Monoid M] [MulSemiringAction M R]
 theorem subring_eq_top_of_forall_smul_eq (h : ∀ (m : M) (x : R), m • x = x) :
     FixedPoints.subring R M = ⊤ :=
   (Subring.eq_top_iff' _).mpr fun x => mem_subring_iff.mpr fun m => h m x
-
-theorem subring_eq_top_of_subsingleton [Subsingleton M] :
-    FixedPoints.subring R M = ⊤ :=
-  subring_eq_top_of_forall_smul_eq fun m x => by
-    rw [Subsingleton.elim m 1, one_smul]
-
-def subringEquivOfSubsingleton [Subsingleton M] :
-    FixedPoints.subring R M ≃+* R :=
-  (RingEquiv.subringCongr (subring_eq_top_of_subsingleton (R := R) (M := M))).trans
-    Subring.topEquiv
 
 end Degenerate
 

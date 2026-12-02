@@ -76,25 +76,6 @@ theorem natCast_mem_maximalIdeal : ((q : ℕ) : A) ∈ IsLocalRing.maximalIdeal 
 
 variable [FiniteDimensional ℚ K]
 
-theorem isUnit_V_of_isUnit_A (x : ↥(V A K))
-    (hx : IsUnit (⟨((x : ↥K) : AlgebraicClosure ℚ), (mem_V A K).mp x.2⟩ : A)) : IsUnit x := by
-  have hx0 : ((x : ↥K) : AlgebraicClosure ℚ) ≠ 0 := by
-    intro h0
-    apply not_isUnit_zero (M₀ := A)
-    have : (⟨((x : ↥K) : AlgebraicClosure ℚ), (mem_V A K).mp x.2⟩ : A) = 0 := Subtype.ext h0
-    rwa [this] at hx
-  have hxK0 : (x : ↥K) ≠ 0 := fun h => hx0 (by rw [h]; rfl)
-  obtain ⟨g, hg⟩ := hx.exists_right_inv
-  have hg' : ((x : ↥K) : AlgebraicClosure ℚ) * (g : AlgebraicClosure ℚ) = 1 := by
-    have := congrArg Subtype.val hg
-    simpa using this
-  have hginv : (g : AlgebraicClosure ℚ) = (((x : ↥K))⁻¹ : ↥K) := by
-    rw [show ((((x : ↥K))⁻¹ : ↥K) : AlgebraicClosure ℚ) = (((x : ↥K) : AlgebraicClosure ℚ))⁻¹ from by push_cast; rfl]
-    exact (eq_inv_of_mul_eq_one_right hg')
-  have hmem : ((x : ↥K))⁻¹ ∈ V A K := by
-    rw [mem_V, ← hginv]; exact g.2
-  exact isUnit_iff_exists_inv.mpr ⟨⟨_, hmem⟩, Subtype.ext (mul_inv_cancel₀ hxK0)⟩
-
 theorem isUnit_A_of_isUnit_V (x : ↥(V A K)) (hx : IsUnit x) :
     IsUnit (⟨((x : ↥K) : AlgebraicClosure ℚ), (mem_V A K).mp x.2⟩ : A) := by
   obtain ⟨g, hg⟩ := hx.exists_right_inv
@@ -232,13 +213,6 @@ section Transport
 variable {q : ℕ} [Fact q.Prime] {k : Type*} [Field k] [CharP k q] (red : A →+* k)
   (hker : ∀ c : A, red c = 0 ↔ c ∈ IsLocalRing.maximalIdeal A) [FiniteDimensional ℚ K]
 
-noncomputable def DtoV : ↥(D A K) →+* ↥(V A K) where
-  toFun y := ⟨(y : ↥K), mem_V_of_mem_D A K _ y.2⟩
-  map_one' := rfl
-  map_mul' _ _ := rfl
-  map_zero' := rfl
-  map_add' _ _ := rfl
-
 noncomputable def ψ (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) (hqV : ¬ IsUnit ((q : ℕ) : ↥(V A K))) :
     ↥(D A K) ≃+* ↥(coeffSubring A K) where
   toFun y := ⟨((y : ↥K) : AlgebraicClosure ℚ), ⟨(mem_V A K).mp (mem_V_of_mem_D A K _ y.2), (y : ↥K).2⟩⟩
@@ -248,82 +222,6 @@ noncomputable def ψ (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) (hqV : ¬ I
   right_inv d := rfl
   map_mul' _ _ := rfl
   map_add' _ _ := rfl
-
-theorem ψ_apply_coe (hq𝔭 : ((q : ℕ) : 𝓞 ↥K) ∈ 𝔭 A K) (hqV : ¬ IsUnit ((q : ℕ) : ↥(V A K))) (y : ↥(D A K)) :
-    ((ψ A K hq𝔭 hqV y : ↥(coeffSubring A K)) : AlgebraicClosure ℚ) = ((y : ↥K) : AlgebraicClosure ℚ) := rfl
-
-theorem isUnit_coeffSubring_iff (d : ↥(coeffSubring A K)) :
-    IsUnit d ↔ IsUnit (⟨(d : AlgebraicClosure ℚ), d.2.1⟩ : A) := by
-  constructor
-  · intro h
-    exact h.map (Subring.inclusion (inf_le_left : coeffSubring A K ≤ A.toSubring))
-  · intro h
-    have hd0 : (d : AlgebraicClosure ℚ) ≠ 0 := by
-      intro h0
-      apply not_isUnit_zero (M₀ := A)
-      have : (⟨(d : AlgebraicClosure ℚ), d.2.1⟩ : A) = 0 := Subtype.ext h0
-      rwa [this] at h
-    obtain ⟨g, hg⟩ := h.exists_right_inv
-    have hg' : (d : AlgebraicClosure ℚ) * (g : AlgebraicClosure ℚ) = 1 := by
-      have := congrArg Subtype.val hg; simpa using this
-    have hginv : (g : AlgebraicClosure ℚ) = (d : AlgebraicClosure ℚ)⁻¹ := eq_inv_of_mul_eq_one_right hg'
-    have hgK : (g : AlgebraicClosure ℚ) ∈ K := by
-      rw [hginv]; exact inv_mem d.2.2
-    exact isUnit_iff_exists_inv.mpr ⟨⟨(g : AlgebraicClosure ℚ), ⟨g.2, hgK⟩⟩, Subtype.ext hg'⟩
-
-include hker in
-theorem redRestrict_eq_zero_iff_not_isUnit (d : ↥(coeffSubring A K)) :
-    redRestrict red K d = 0 ↔ ¬ IsUnit d := by
-  rw [isUnit_coeffSubring_iff]
-  show red ⟨(d : AlgebraicClosure ℚ), d.2.1⟩ = 0 ↔ _
-  exact (hker _).trans ⟨fun h => (IsLocalRing.mem_maximalIdeal _).mp h, fun h => (IsLocalRing.mem_maximalIdeal _).mpr h⟩
-
-theorem isUnit_V_of_isUnit_D (y : ↥(D A K)) (hy : IsUnit y) : IsUnit (DtoV A K y) := hy.map _
-
-include hker in
-
-theorem main : ∃ ϖ : ↥(coeffSubring A K),
-    (∀ d : ↥(coeffSubring A K), redRestrict red K d = 0 ↔ ∃ d', d = ϖ * d') ∧
-    ∃ (eK : ℕ) (ε : ↥(coeffSubring A K)), 1 ≤ eK ∧ IsUnit ε ∧
-      ((q : ℕ) : ↥(coeffSubring A K)) = ϖ ^ eK * ε := by
-  have hq𝔭 := natCast_mem_𝔭 A K red hker
-  have hqV := not_isUnit_natCast_V A K red hker
-  haveI := D_isDVR A K hq𝔭
-  let e := ψ A K hq𝔭 hqV
-  obtain ⟨π, hπ⟩ := IsDiscreteValuationRing.exists_irreducible ↥(D A K)
-  have hmax : IsLocalRing.maximalIdeal ↥(D A K) = Ideal.span {π} :=
-    (IsDiscreteValuationRing.irreducible_iff_uniformizer π).mp hπ
-  refine ⟨e π, fun d => ?_, ?_⟩
-  ·
-    rw [redRestrict_eq_zero_iff_not_isUnit A K red hker d]
-    have hunit : IsUnit d ↔ IsUnit (e.symm d) :=
-      ⟨fun h => by simpa using h.map e.symm, fun h => by simpa using h.map e⟩
-    have h3 : ¬ IsUnit (e.symm d) ↔ e.symm d ∈ IsLocalRing.maximalIdeal ↥(D A K) :=
-      (IsLocalRing.mem_maximalIdeal _).symm
-    rw [hunit, h3, hmax, Ideal.mem_span_singleton]
-    constructor
-    · rintro ⟨t, ht⟩
-      refine ⟨e t, ?_⟩
-      have := congrArg e ht
-      simpa using this
-    · rintro ⟨d', hd'⟩
-      refine ⟨e.symm d', ?_⟩
-      have := congrArg e.symm hd'
-      simpa using this
-  ·
-    have hqD0 : ((q : ℕ) : ↥(D A K)) ≠ 0 := Nat.cast_ne_zero.mpr (Fact.out : Nat.Prime q).ne_zero
-    obtain ⟨m, w, hqw⟩ := IsDiscreteValuationRing.eq_unit_mul_pow_irreducible hqD0 hπ
-    have hm : m ≠ 0 := by
-      rintro rfl
-      apply hqV
-      rw [pow_zero, mul_one] at hqw
-      have h1 : IsUnit ((q : ℕ) : ↥(D A K)) := by rw [hqw]; exact Units.isUnit w
-      have h2 := isUnit_V_of_isUnit_D A K _ h1
-      rwa [map_natCast] at h2
-    refine ⟨m, e (w : ↥(D A K)), Nat.pos_of_ne_zero hm, (Units.isUnit w).map e, ?_⟩
-    have := congrArg e hqw
-    rw [map_natCast, map_mul, map_pow] at this
-    rw [this, mul_comm]
 
 end Transport
 

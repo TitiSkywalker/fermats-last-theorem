@@ -239,9 +239,6 @@ theorem coeffA_eq_of_hasExpansion (m J : ℕ) (e : Fin m → ℂ) (he : Function
   rw [dif_pos ⟨hy₂, hJ, hex⟩, hj']
   exact coeff_eq_of_hasExpansion m J e he τ w _ b (Classical.choose_spec hex) hb i₀ (by rw [hD]; exact hτ) j y₂ hy₂ k
 
-def formB (Φ₀ : Set (AdelicGL 3 (𝓞 ℚ) ℚ)) (w w' : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) : ℂ :=
-  ∫ g, w g * (starRingEnd ℂ) (w' g) ∂(domainMeasure 1 2 Φ₀)
-
 theorem whittaker3_smul_add_of_continuous (z : ℂ) (w₁ w₂ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (h₁ : Continuous w₁) (h₂ : Continuous w₂)
     (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     whittaker3 (productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)) NumberField.StandardAddChar.psiQ (z • w₁ + w₂) g = z * whittaker3 (productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)) NumberField.StandardAddChar.psiQ w₁ g + whittaker3 (productionPinsOf ℚ ∅ (fun _ => ⊥) (fun _ => 1) (AdelicBox.adelicBox ℚ)) NumberField.StandardAddChar.psiQ w₂ g := by

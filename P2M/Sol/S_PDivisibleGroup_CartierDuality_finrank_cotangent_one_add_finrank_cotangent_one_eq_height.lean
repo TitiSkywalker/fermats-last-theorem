@@ -97,9 +97,6 @@ def aIdeal (p : ℕ) [Fact p.Prime] [CharP k p] : Ideal A where
       ((Coalgebra.Repr.arbitrary k θ).right m ^ p) a = 0
     rw [ha, mul_zero]
 
-theorem mem_aIdeal_iff (p : ℕ) [Fact p.Prime] [CharP k p] (a : A) :
-    a ∈ aIdeal k A p ↔ ∀ θ : CartierDual k A, (θ ^ p) a = 0 := Iff.rfl
-
 variable (k A) in
 
 def bIdeal (p : ℕ) : Ideal A :=

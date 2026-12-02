@@ -86,120 +86,6 @@ theorem W_diagOne_mul_gM {P : RealArchParam} (D : ArchDatumR P)
   rw [diagOne_mul_gM c x y₁ y₂ θ hy₂.ne', D.unip_law, D.central_law y₂ _ hy₂.ne', hK]
   ring
 
-theorem Gc_def : (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) = fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := rfl
-
-theorem deriv_Gc (η : ℝ) :
-    deriv (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ)) η = -(2 * Real.pi * η) * (Real.exp (-(Real.pi * η ^ 2)) : ℂ) := by
-  have h1 : HasDerivAt (fun y : ℝ => -(Real.pi * y ^ 2)) (-(Real.pi * (2 * η))) η := by
-    have h := ((hasDerivAt_pow 2 η).const_mul Real.pi).fun_neg
-    simp [pow_one] at h
-    exact h
-  have h3 : HasDerivAt (fun η : ℝ => (Real.exp (-(Real.pi * η ^ 2)) : ℂ))
-      (((Real.exp (-(Real.pi * η ^ 2)) * -(Real.pi * (2 * η)) : ℝ) : ℂ)) η :=
-    ((Real.hasDerivAt_exp _).comp η h1).ofReal_comp
-  rw [h3.deriv]
-  push_cast
-  ring
-
-theorem moment_zero (ξ : ℝ) :
-    ∫ u : ℝ, (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) =
-      (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) := by
-  have h := LanglandsTunnell.integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv 0 ξ
-  simp only [pow_zero, one_mul, iteratedDeriv_zero] at h
-  exact h
-
-theorem moment_one (ξ : ℝ) :
-    ∫ u : ℝ, ((u : ℝ) : ℂ) * (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) =
-      Complex.I * (ξ : ℂ) * (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) := by
-  have h := LanglandsTunnell.integral_ofReal_pow_mul_exp_neg_pi_mul_sq_mul_cexp_eq_iteratedDeriv 1 ξ
-  simp only [pow_one, iteratedDeriv_one] at h
-  rw [h, deriv_Gc]
-  have hπ : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
-  field_simp
-  ring_nf
-  rw [Complex.I_sq]
-  ring
-
-theorem integrable_pow_mul_G_mul (k : ℕ) (ξ : ℝ) :
-    Integrable (fun u : ℝ => ((u : ℂ) ^ k * (Real.exp (-(Real.pi * u ^ 2)) : ℂ)) *
-      Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ))) := by
-  have h0 := (integrable_rpow_mul_exp_neg_mul_sq Real.pi_pos (s := k)
-    (by have := k.cast_nonneg (α := ℝ); linarith)).ofReal (𝕜 := ℂ)
-  have h : Integrable (fun x : ℝ => (((x ^ (k : ℝ) * Real.exp (-Real.pi * x ^ 2) : ℝ)) : ℂ)) := h0
-  have h' : Integrable (fun u : ℝ => (u : ℂ) ^ k * (Real.exp (-(Real.pi * u ^ 2)) : ℂ)) := by
-    refine h.congr (ae_of_all _ fun x => ?_)
-    simp only [Real.rpow_natCast, Complex.ofReal_mul, Complex.ofReal_pow, neg_mul]
-  refine h'.mul_bdd (c := 1) (by fun_prop : Continuous fun u : ℝ => Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ))).aestronglyMeasurable
-    (ae_of_all _ fun u => ?_)
-  rw [Complex.norm_exp]
-  have : (2 * (Real.pi : ℂ) * Complex.I * (ξ : ℂ) * (u : ℂ)).re = 0 := by
-    simp [Complex.mul_re, Complex.mul_im]
-  rw [this, Real.exp_zero]
-
-theorem x_moment (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) :
-    ∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x) =
-      ((|y₁| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) * (1 - ((c * y₁ ^ 2 : ℝ) : ℂ)) := by
-  have hy : 0 < |y₁| := abs_pos.2 hy₁
-  set ξ : ℝ := c * |y₁| with hξ
-  set f : ℝ → ℂ := fun x => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x) with hf
-
-  have hpt : ∀ u : ℝ, f (|y₁| * u) =
-      (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) +
-        (Complex.I * ((|y₁| : ℝ) : ℂ)) *
-          (((u : ℝ) : ℂ) * (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ))) := by
-    intro u
-    have hsq : (|y₁| * u) ^ 2 / y₁ ^ 2 = u ^ 2 := by rw [mul_pow, sq_abs]; field_simp
-    have hpsi : psi (c * (|y₁| * u)) = Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) := by
-      rw [psi, hξ]; congr 1; push_cast; ring
-    simp only [hf, hsq, hpsi]
-    push_cast
-    ring
-  have hint1 := integrable_pow_mul_G_mul 0 ξ
-  have hint2 := integrable_pow_mul_G_mul 1 ξ
-  simp only [pow_zero, one_mul] at hint1
-  simp only [pow_one] at hint2
-  have hscaled : ∫ u : ℝ, f (|y₁| * u) =
-      (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) * (1 - ((|y₁| : ℝ) : ℂ) * (ξ : ℂ)) := by
-    simp_rw [hpt]
-    rw [integral_add hint1 (hint2.const_mul _), integral_const_mul, moment_zero, moment_one]
-    linear_combination (((|y₁| : ℝ) : ℂ) * (ξ : ℂ) * (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ)) * Complex.I_sq
-  have hsub := Measure.integral_comp_mul_left f |y₁|
-  rw [abs_inv, abs_abs, hscaled, Complex.real_smul] at hsub
-
-  have hne : (((|y₁| : ℝ)) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy.ne'
-  have key : ∫ x, f x = ((|y₁| : ℝ) : ℂ) * ((Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) * (1 - ((|y₁| : ℝ) : ℂ) * (ξ : ℂ))) := by
-    rw [hsub]
-    push_cast
-    field_simp
-  rw [show (∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x)) = ∫ x, f x from rfl,
-    key, hξ]
-  have habs : (|y₁| : ℝ) * (c * |y₁|) = c * y₁ ^ 2 := by rw [← sq_abs y₁]; ring
-  have hξ2 : (c * |y₁|) ^ 2 = c ^ 2 * y₁ ^ 2 := by rw [mul_pow, sq_abs]
-  rw [hξ2]
-  simp only [Complex.ofReal_mul, Complex.ofReal_pow]
-  have habs' : ((|y₁| : ℝ) : ℂ) * ((c : ℂ) * ((|y₁| : ℝ) : ℂ)) = (c : ℂ) * (y₁ : ℂ) ^ 2 := by exact_mod_cast habs
-  linear_combination ((Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) * (-( ((|y₁| : ℝ) : ℂ)))) * habs'
-
-theorem W_diagOne_mul_gM_weight {P : RealArchParam} (D : ArchDatumR P) (k : ℤ)
-    (hDW : ∀ (r : rowIsometrySubgroup₀ ℝ) (x : GL (Fin 2) ℝ),
-        D.W ((x * (r : GL (Fin 2) ℝ) : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) =
-          (archWeightCharℝ k r : ℂ) * D.W (x : Matrix (Fin 2) (Fin 2) ℝ))
-    {c : ℝ} (hc : c ≠ 0) (x : ℝ) {y₁ y₂ : ℝ} (hy₁ : y₁ ≠ 0) (hy₂ : 0 < y₂) (θ : ℝ) :
-    D.W (ArchR.diagOne c * gM x y₁ y₂ θ) =
-      psi (c * x) * (centralChar P y₂ * ((|y₂| : ℝ) : ℂ)) *
-        ((archWeightCharℝ k ⟨rotGL θ, rotGL_mem θ⟩ : ℂ) * D.W (ArchR.diagOne (c * y₁ / y₂))) := by
-  have hτ : c * y₁ / y₂ ≠ 0 := div_ne_zero (mul_ne_zero hc hy₁) hy₂.ne'
-  set X : GL (Fin 2) ℝ := Matrix.GeneralLinearGroup.mkOfDetNeZero (ArchR.diagOne (c * y₁ / y₂))
-    (by rw [ArchR.diagOne, Matrix.det_fin_two_of]; simpa using hτ) with hX
-  have hXc : ((X : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = ArchR.diagOne (c * y₁ / y₂) := rfl
-  have hK : D.W (ArchR.diagOne (c * y₁ / y₂) * rotM θ) =
-      (archWeightCharℝ k ⟨rotGL θ, rotGL_mem θ⟩ : ℂ) * D.W (ArchR.diagOne (c * y₁ / y₂)) := by
-    have h := hDW ⟨rotGL θ, rotGL_mem θ⟩ X
-    rw [Units.val_mul, hXc] at h
-    exact h
-  rw [diagOne_mul_gM c x y₁ y₂ θ hy₂.ne', D.unip_law, D.central_law y₂ _ hy₂.ne', hK]
-  ring
-
 end Ws23K7kit
 
 namespace Ws25K7majpw
@@ -289,76 +175,6 @@ namespace Ws25K7majx
 
 open Ws23K7kit LanglandsTunnell.Converse.ArchR
 
-theorem x_moment0 (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) :
-    ∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x) =
-      ((|y₁| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) := by
-  have hy : 0 < |y₁| := abs_pos.2 hy₁
-  set ξ : ℝ := c * |y₁| with hξ
-  set f : ℝ → ℂ := fun x => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x) with hf
-  have hpt : ∀ u : ℝ, f (|y₁| * u) =
-      (Real.exp (-(Real.pi * u ^ 2)) : ℂ) * Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) := by
-    intro u
-    have hsq : (|y₁| * u) ^ 2 / y₁ ^ 2 = u ^ 2 := by rw [mul_pow, sq_abs]; field_simp
-    have hpsi : psi (c * (|y₁| * u)) = Complex.exp (2 * Real.pi * Complex.I * (ξ : ℂ) * (u : ℂ)) := by
-      rw [psi, hξ]; congr 1; push_cast; ring
-    simp only [hf, hsq, hpsi]
-  have hscaled : ∫ u : ℝ, f (|y₁| * u) = (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) := by
-    simp_rw [hpt]; exact moment_zero ξ
-  have hsub := Measure.integral_comp_mul_left f |y₁|
-  rw [abs_inv, abs_abs, hscaled, Complex.real_smul] at hsub
-  have hne : (((|y₁| : ℝ)) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy.ne'
-  have key : ∫ x, f x = ((|y₁| : ℝ) : ℂ) * (Real.exp (-(Real.pi * ξ ^ 2)) : ℂ) := by
-    rw [hsub]; push_cast; field_simp
-  rw [show (∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x)) = ∫ x, f x from rfl, key, hξ, mul_pow, sq_abs]
-
-theorem x_moment_major (c : ℝ) {y₁ : ℝ} (hy₁ : y₁ ≠ 0) (y₂ : ℝ) :
-    ∫ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) *
-        ((((1 / y₁ + 1 / y₂ : ℝ) : ℂ)) + Complex.I * (((x / y₁ : ℝ) : ℂ))) * psi (c * x) =
-      ((|y₁| : ℝ) : ℂ) * (Real.exp (-(Real.pi * (c ^ 2 * y₁ ^ 2))) : ℂ) * (((1 / y₁ + 1 / y₂ - c * y₁ : ℝ)) : ℂ) := by
-
-  have hsplit : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) *
-        ((((1 / y₁ + 1 / y₂ : ℝ) : ℂ)) + Complex.I * (((x / y₁ : ℝ) : ℂ))) * psi (c * x) =
-      (((1 / y₁ : ℝ)) : ℂ) * ((Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x)) +
-      (((1 / y₂ : ℝ)) : ℂ) * ((Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x)) := by
-    intro x; push_cast; ring
-  have hb : 0 < Real.pi / y₁ ^ 2 := by positivity
-  have hpsi_norm : ∀ x : ℝ, ‖psi (c * x)‖ = 1 := by
-    intro x
-    rw [psi, Complex.norm_exp]
-    have : (2 * (Real.pi : ℂ) * Complex.I * (((c * x : ℝ)) : ℂ)).re = 0 := by
-      simp [Complex.mul_re, Complex.mul_im]
-    rw [this, Real.exp_zero]
-  have hpsi_cont : Continuous fun x : ℝ => psi (c * x) := by
-    have : (fun x : ℝ => psi (c * x)) = fun x : ℝ => Complex.exp (2 * Real.pi * Complex.I * (((c * x : ℝ)) : ℂ)) := by
-      funext x; rw [psi]
-    rw [this]; fun_prop
-  have hG : ∀ x : ℝ, (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℝ) = Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := by
-    intro x; congr 1; ring
-  have hint0 : Integrable (fun x : ℝ => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * psi (c * x)) := by
-    refine Integrable.mono' (integrable_exp_neg_mul_sq hb) ?_ (ae_of_all _ fun x => ?_)
-    · exact ((Complex.continuous_ofReal.comp (by fun_prop)).mul hpsi_cont).aestronglyMeasurable
-    · rw [norm_mul, hpsi_norm, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _), hG]
-  have hint1 : Integrable (fun x : ℝ => (Real.exp (-(Real.pi * (x ^ 2 / y₁ ^ 2))) : ℂ) * (1 + Complex.I * (x : ℂ)) * psi (c * x)) := by
-    refine Integrable.mono' ((integrable_exp_neg_mul_sq hb).add (integrable_mul_exp_neg_mul_sq hb).norm) ?_ (ae_of_all _ fun x => ?_)
-    · exact (((Complex.continuous_ofReal.comp (by fun_prop)).mul (by fun_prop)).mul hpsi_cont).aestronglyMeasurable
-    · simp only [Pi.add_apply]
-      rw [norm_mul, norm_mul, hpsi_norm, mul_one, Complex.norm_real, Real.norm_eq_abs, abs_of_nonneg (Real.exp_nonneg _), hG,
-        Real.norm_eq_abs, abs_mul, abs_of_nonneg (Real.exp_nonneg _)]
-      have h1x : ‖(1 : ℂ) + Complex.I * (x : ℂ)‖ ≤ 1 + |x| := by
-        calc ‖(1 : ℂ) + Complex.I * (x : ℂ)‖ ≤ ‖(1 : ℂ)‖ + ‖Complex.I * (x : ℂ)‖ := norm_add_le _ _
-          _ = 1 + |x| := by rw [norm_one, norm_mul, Complex.norm_I, one_mul, Complex.norm_real, Real.norm_eq_abs]
-      have hE : 0 ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := Real.exp_nonneg _
-      calc Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * ‖(1 : ℂ) + Complex.I * (x : ℂ)‖
-          ≤ Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) * (1 + |x|) := mul_le_mul_of_nonneg_left h1x hE
-        _ = Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) + |x| * Real.exp (-(Real.pi / y₁ ^ 2) * x ^ 2) := by ring
-  simp_rw [hsplit]
-  rw [integral_add (hint1.const_mul _) (hint0.const_mul _), integral_const_mul, integral_const_mul,
-    x_moment c hy₁, x_moment0 c hy₁]
-  have h1 : ((y₁ : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 hy₁
-  push_cast
-  field_simp
-  ring
-
 end Ws25K7majx
 
 namespace Ws23K7kit2
@@ -400,34 +216,11 @@ theorem archWeightCharℝ_zero (r : rowIsometrySubgroup₀ ℝ) : ((archWeightCh
   show ((((archWeightOneℝ r) ^ (0 : ℤ)) : ℂˣ) : ℂ) = 1
   rw [zpow_zero, Units.val_one]
 
-theorem zmod2_eq_add_one_of_ne {a c : ZMod 2} (h : a ≠ c) : a = c + 1 := by
-  revert a c; decide
-
-theorem zmod2_ne_add (c : ZMod 2) : c + 1 ≠ c := by
-  revert c; decide
-
-theorem zmod2_add_self (c : ZMod 2) : c + c = 0 := CharTwo.add_self_eq_zero c
-
-theorem zmod2_or_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) (c : ZMod 2) : e₁ = c ∨ e₂ = c := by
-  revert e₁ e₂ c; decide
-
-theorem zmod2_any_of_ne {x y : ZMod 2} (h : x ≠ y) (b : ZMod 2) : b = x ∨ b = y := by
-  revert x y b; decide
-
 theorem zmod2_sum_one_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) : e₁ + e₂ = 1 := by
   revert e₁ e₂; decide
 
 theorem zmod2_any (b p : ZMod 2) : b = p ∨ b = p + 1 := by
   revert b p; decide
-
-theorem zmod2_eq_add_one_of_ne' {a c : ZMod 2} (h : a ≠ c) : c = a + 1 := by
-  revert a c; decide
-
-theorem archFactor_principal_swap (u₁ u₂ : ℂ) (a₁ a₂ b : ZMod 2) (s : ℂ) :
-    ((RealArchParam.principal u₂ a₂ u₁ a₁).twist 0 b).archFactor s =
-      ((RealArchParam.principal u₁ a₁ u₂ a₂).twist 0 b).archFactor s := by
-  simp only [RealArchParam.twist, RealArchParam.archFactor, RealArchParam.gammaR, RealArchParam.gammaC]
-  rw [Multiset.pair_comm]
 
 end Ws23K7kit2
 

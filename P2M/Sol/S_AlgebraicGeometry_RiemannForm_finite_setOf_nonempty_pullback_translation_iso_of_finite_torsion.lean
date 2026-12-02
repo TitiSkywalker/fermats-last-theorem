@@ -88,10 +88,6 @@ theorem one_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h
     (L.one t').1 = (L.one t).1 := by
   subst h; rfl
 
-theorem nsmul_val_congr {T : Scheme.{0}} {t t' : T ⟶ Spec (CommRingCat.of R)} (h : t = t') (n : ℕ) (x : SchemeHomOver t f) :
-    (L.nsmul t' n ⟨x.1, h ▸ x.2⟩).1 = (L.nsmul t n x).1 := by
-  subst h; rfl
-
 end Transport
 
 end NKFin

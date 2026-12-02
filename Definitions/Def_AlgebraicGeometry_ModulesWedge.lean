@@ -137,10 +137,6 @@ noncomputable def wedgeVec : exteriorPower n P ⊗ P ⟶ exteriorPower (n + 1) P
         (exteriorPower.mulVec (R.obj X) (P.obj X) n (show ⋀[R.obj X]^n (P.obj X) from x) m)
     exact (ExteriorPower.mapₗ_mulVec n P f _ m).symm
 
-lemma wedgeVec_app_tmul (X : Cᵒᵖ) (x : ⋀[R.obj X]^n (P.obj X)) (m : P.obj X) :
-    ((wedgeVec n P).app X ((show (exteriorPower n P).obj X from x) ⊗ₜ[R.obj X] m) :
-      ⋀[R.obj X]^(n + 1) (P.obj X)) = exteriorPower.mulVec (R.obj X) (P.obj X) n x m := rfl
-
 variable {P} in
 
 lemma wedgeVec_naturality {Q : PresheafOfModules.{u} (R ⋙ forget₂ CommRingCat RingCat)} (φ : P ⟶ Q) :
@@ -174,9 +170,6 @@ lemma sheafifyValIso_hom_naturality {M N : X.Modules} (φ : M ⟶ N) :
 lemma sheafifyValIso_inv_naturality {M N : X.Modules} (φ : M ⟶ N) :
     φ ≫ (sheafifyValIso N).inv = (sheafifyValIso M).inv ≫ (Scheme.Modules.sheafify X).map φ.val := by
   rw [Iso.comp_inv_eq, Category.assoc, sheafifyValIso_hom_naturality, Iso.inv_hom_id_assoc]
-
-lemma det_eq (M : X.Modules) :
-    Scheme.Modules.det n M = (Scheme.Modules.sheafify X).obj ((presheafExteriorPower X n).obj M.val) := rfl
 
 lemma exteriorPower_map_eq {M N : X.Modules} (φ : M ⟶ N) :
     (exteriorPower X n).map φ = (Scheme.Modules.sheafify X).map ((presheafExteriorPower X n).map φ.val) := rfl

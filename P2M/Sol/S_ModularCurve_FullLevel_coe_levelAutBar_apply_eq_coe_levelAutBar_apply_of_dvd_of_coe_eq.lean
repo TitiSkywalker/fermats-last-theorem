@@ -43,9 +43,6 @@ theorem conjElem_mul (γ δ : SL(2, ℤ)) : conjElem q (γ * δ) = conjElem q γ
 theorem conjElem_one : conjElem q 1 = 1 := by
   simp only [conjElem_eq, map_one]; group
 
-theorem conjElem_inv (γ : SL(2, ℤ)) : conjElem q γ⁻¹ = (conjElem q γ)⁻¹ := by
-  simp only [conjElem_eq, map_inv]; group
-
 variable {q}
 
 def upMat (δ : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ := !![δ 0 0, (q : ℤ) * δ 0 1; δ 1 0 / q, δ 1 1]
@@ -373,16 +370,6 @@ theorem GH_le (hM : M' ∣ M'') : GH q M'' ≤ GH q M' := by
   exact (Int.natCast_dvd_natCast.mpr (mul_dvd_mul_left (q ^ 2) hM)).trans h
 
 theorem Γ_le (hM : M' ∣ M'') : Γ q M'' ≤ Γ q M' := Subgroup.map_mono (GH_le hM)
-
-theorem xHFunctionField_le (hM : M' ∣ M'') :
-    xHFunctionField (q ^ 2 * M') (levelH q M') ≤ xHFunctionField (q ^ 2 * M'') (levelH q M'') :=
-  qExpFunctionFieldC_mono ℚ (GH_le hM)
-
-theorem fieldBar_le (hM : M' ∣ M'') : fieldBar q M' ≤ fieldBar q M'' := by
-  show laurentBaseChange (AlgebraicClosure ℚ) _ ≤ laurentBaseChange (AlgebraicClosure ℚ) _
-  rw [laurentBaseChange, IntermediateField.adjoin_le_iff]
-  rintro _ ⟨y, hy, rfl⟩
-  exact coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (xHFunctionField_le hM hy)
 
 section Agree
 

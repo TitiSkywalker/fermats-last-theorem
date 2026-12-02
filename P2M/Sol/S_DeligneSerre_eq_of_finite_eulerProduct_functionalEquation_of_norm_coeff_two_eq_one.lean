@@ -153,12 +153,6 @@ def nOf (m : S →₀ ℕ) : ℕ := ∏ p : S, (p : ℕ) ^ (m p)
 
 variable {S}
 
-theorem xs_ne_zero (hS : ∀ p ∈ S, p.Prime) (s : ℂ) (p : S) : xs S s p ≠ 0 := by
-  unfold xs
-  rw [Ne, Complex.cpow_eq_zero_iff, not_and_or]
-  left
-  exact_mod_cast (hS p.1 p.2).ne_zero
-
 theorem nOf_ne_zero (hS : ∀ p ∈ S, p.Prime) (m : S →₀ ℕ) : nOf S m ≠ 0 := by
   unfold nOf
   rw [Finset.prod_ne_zero_iff]
@@ -294,10 +288,6 @@ theorem Lpoly_ne_zero (p : ℕ) (e : ℤ) (B' Cm C' : Multiset ℂ) : Lpoly p e 
 
 theorem Rpoly_ne_zero (p : ℕ) (e : ℤ) (B B' C' : Multiset ℂ) : Rpoly p e B B' C' ≠ 0 :=
   mul_ne_zero (mul_ne_zero (pow_ne_zero _ X_ne_zero) (eul_ne_zero B)) (refl_ne_zero p C')
-
-theorem toNat_add_toNat_neg_eq (e : ℤ) :
-    ((e.toNat + (-e).toNat + e.toNat + (-e).toNat : ℕ) : ℤ) + 0 =
-      ((e.toNat + (-e).toNat : ℕ) : ℤ) + (e.toNat + (-e).toNat : ℕ) := by push_cast; ring
 
 theorem key_left (p : ℕ) (e : ℤ) (B' Cm C' : Multiset ℂ) {x : ℂ} (hx : x ≠ 0) :
     x ^ Dexp e B' C' * (x ^ e * (B'.map fun β => 1 - β * (x⁻¹ * (p : ℂ)⁻¹)).prod *

@@ -66,15 +66,6 @@ theorem mul_mem_F {I : Ideal O} {m a b : ℕ} {G H : MvPowerSeries σ O}
   generalize m * p.2.degree = y at hm' ⊢
   omega
 
-theorem C_mem_F {I : Ideal O} {m k : ℕ} {c : O} (hc : c ∈ I ^ k) : (C c : MvPowerSeries σ O) ∈ F I m k := by
-  classical
-  intro e
-  rw [coeff_C]
-  split_ifs with he
-  · subst he
-    simpa using hc
-  · exact Ideal.zero_mem _
-
 section DVR
 
 variable [IsDomain O] [IsDiscreteValuationRing O] (π : O) (hπ : Irreducible π)
@@ -103,9 +94,6 @@ theorem dres_eq {k : ℕ} {c a : O} (h : c = π ^ k * a) : dres π k c = IsLocal
   congr 1
   have h1 : π ^ k * hex.choose = π ^ k * a := by rw [← hex.choose_spec, h]
   exact mul_left_cancel₀ (pow_ne_zero k hπ.ne_zero) h1
-
-include hπ in
-theorem dres_pow_mul (k : ℕ) (a : O) : dres π k (π ^ k * a) = IsLocalRing.residue O a := dres_eq π hπ rfl
 
 variable (m : ℕ)
 
@@ -174,21 +162,6 @@ theorem mem_F_succ_of_sym_eq_zero {n : ℕ} {G : MvPowerSeries σ O} (hG : G ∈
     exact pow_mul_mem_pow π hπ _ _
   · have : n + 1 - m * e.degree = 0 := by omega
     rw [this, pow_zero, Ideal.one_eq_top]; trivial
-
-theorem sym_C_pow_mul (k : ℕ) (u : O) :
-    sym π m k (C (π ^ k * u) : MvPowerSeries σ O) = MvPolynomial.C (IsLocalRing.residue O u) := by
-  classical
-  ext e
-  rw [coeff_sym π m hm, MvPolynomial.coeff_C, coeff_C]
-  by_cases he : e = 0
-  · subst he
-    have h0 : m * (0 : σ →₀ ℕ).degree ≤ k := by simp
-    rw [if_pos h0, if_pos rfl, if_pos rfl, map_zero, mul_zero, Nat.sub_zero]
-    exact dres_pow_mul π hπ k u
-  · rw [if_neg (Ne.symm he)]
-    split_ifs with h1
-    · rw [dres_eq π hπ (show (0 : O) = π ^ (k - m * e.degree) * 0 by rw [mul_zero]), map_zero]
-    · rfl
 
 omit hm in
 

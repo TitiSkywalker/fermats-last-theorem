@@ -76,12 +76,6 @@ lemma unitIdelesTrivialOn_antitone : Antitone (unitIdelesTrivialOn R F) := by
     exact ⟨h1 ▸ one_mem _, h2 ▸ one_mem _⟩
   · exact hx.1 w hw'
 
-lemma unitIdelesTrivialOn_univ : unitIdelesTrivialOn R F Set.univ = ⊥ := by
-  refine (Subgroup.eq_bot_iff_forall _).2 fun x hx => ?_
-  have h1 : (x : AdeleRing R F).1 = 1 := congrArg Units.val hx.2.1
-  have h2 : ∀ w, (x : AdeleRing R F).2 w = 1 := fun w => congrArg Units.val (hx.2.2 w (Set.mem_univ w))
-  exact Units.ext (Prod.ext h1 (DFunLike.ext _ _ h2))
-
 end Carrier
 
 section SClass
@@ -108,9 +102,6 @@ lemma unitIdelesTrivialOn_le_sClassKernel (T : Set (HeightOneSpectrum R)) : unit
 lemma sClassKernel_antitone : Antitone (sClassKernel R F) :=
   fun _ _ h => sup_le_sup_left (unitIdelesTrivialOn_antitone h) _
 
-lemma sClassKernel_univ : sClassKernel R F Set.univ = principalIdeles R F := by
-  rw [sClassKernel, unitIdelesTrivialOn_univ, sup_bot_eq]
-
 def toSIdeleClass (T : Set (HeightOneSpectrum R)) : IdeleClassGroup R F →* SIdeleClassGroup R F T :=
   QuotientGroup.map _ _ (MonoidHom.id _) (principalIdeles_le_sClassKernel R F T)
 
@@ -128,12 +119,6 @@ lemma ker_toSIdeleClass (T : Set (HeightOneSpectrum R)) : (toSIdeleClass R F T).
   rw [toSIdeleClass, QuotientGroup.ker_map, Subgroup.comap_id, sClassKernel, Subgroup.map_sup,
     QuotientGroup.map_mk'_self, bot_sup_eq, sUnitClasses]
 
-lemma sUnitClasses_antitone : Antitone (sUnitClasses R F) :=
-  fun _ _ h => Subgroup.map_mono (unitIdelesTrivialOn_antitone h)
-
-lemma sUnitClasses_univ : sUnitClasses R F Set.univ = ⊥ := by
-  rw [sUnitClasses, unitIdelesTrivialOn_univ, Subgroup.map_bot]
-
 namespace SIdeleClassGroup
 
 variable {R F}
@@ -147,18 +132,6 @@ def ofLE {T T' : Set (HeightOneSpectrum R)} (h : T ⊆ T') : SIdeleClassGroup R 
 @[simp] lemma ofLE_toSIdeleClass {T T' : Set (HeightOneSpectrum R)} (h : T ⊆ T') (c : IdeleClassGroup R F) :
     ofLE h (toSIdeleClass R F T' c) = toSIdeleClass R F T c := by
   obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective c; rfl
-
-lemma ofLE_surjective {T T' : Set (HeightOneSpectrum R)} (h : T ⊆ T') : Function.Surjective (ofLE (R := R) (F := F) h) :=
-  fun c => by obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective c; exact ⟨QuotientGroup.mk x, ofLE_mk h x⟩
-
-lemma ofLE_refl (T : Set (HeightOneSpectrum R)) : ofLE (subset_refl T) = MonoidHom.id (SIdeleClassGroup R F T) :=
-  QuotientGroup.map_id _
-
-lemma ofLE_comp_ofLE {T T' T'' : Set (HeightOneSpectrum R)} (h : T ⊆ T') (h' : T' ⊆ T'') :
-    (ofLE h).comp (ofLE (R := R) (F := F) h') = ofLE (h.trans h') :=
-  MonoidHom.ext fun c => by
-    obtain ⟨x, rfl⟩ := QuotientGroup.mk_surjective c
-    simp only [MonoidHom.comp_apply, ofLE_mk]
 
 end SIdeleClassGroup
 
@@ -268,12 +241,6 @@ def toSIdeleClassRepHom (T : Set (HeightOneSpectrum R)) [MulDistribMulAction Γ 
     Rep.ofMulDistribMulAction Γ (IdeleClassGroup R F) ⟶ Rep.ofMulDistribMulAction Γ (SIdeleClassGroup R F T) :=
   repHomOfMulEquivariant (toSIdeleClass R F T) h
 
-def SIdeleClassGroup.ofLERepHom {T T' : Set (HeightOneSpectrum R)} (hTT' : T ⊆ T')
-    [MulDistribMulAction Γ (SIdeleClassGroup R F T')] [MulDistribMulAction Γ (SIdeleClassGroup R F T)]
-    (h : ∀ (g : Γ) (c : SIdeleClassGroup R F T'), SIdeleClassGroup.ofLE hTT' (g • c) = g • SIdeleClassGroup.ofLE hTT' c) :
-    Rep.ofMulDistribMulAction Γ (SIdeleClassGroup R F T') ⟶ Rep.ofMulDistribMulAction Γ (SIdeleClassGroup R F T) :=
-  repHomOfMulEquivariant (SIdeleClassGroup.ofLE hTT') h
-
 lemma toSIdeleClass_smul_of_descent {E : Type} [Field E] [Algebra E F] (D : IdeleGaloisDescent R E F)
     (T : Set (HeightOneSpectrum R)) [MulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup R F)]
     [MulDistribMulAction (F ≃ₐ[E] F) (SIdeleClassGroup R F T)]
@@ -281,16 +248,6 @@ lemma toSIdeleClass_smul_of_descent {E : Type} [Field E] [Algebra E F] (D : Idel
     (hactS : ∀ (g : F ≃ₐ[E] F) (c : IdeleClassGroup R F), g • toSIdeleClass R F T c = toSIdeleClass R F T (D.classAct g c))
     (g : F ≃ₐ[E] F) (c : IdeleClassGroup R F) : toSIdeleClass R F T (g • c) = g • toSIdeleClass R F T c := by
   rw [hact, hactS]
-
-lemma SIdeleClassGroup.ofLE_smul_of_descent {E : Type} [Field E] [Algebra E F] (D : IdeleGaloisDescent R E F)
-    {T T' : Set (HeightOneSpectrum R)} (hTT' : T ⊆ T')
-    [MulDistribMulAction (F ≃ₐ[E] F) (SIdeleClassGroup R F T')] [MulDistribMulAction (F ≃ₐ[E] F) (SIdeleClassGroup R F T)]
-    (hactS' : ∀ (g : F ≃ₐ[E] F) (c : IdeleClassGroup R F), g • toSIdeleClass R F T' c = toSIdeleClass R F T' (D.classAct g c))
-    (hactS : ∀ (g : F ≃ₐ[E] F) (c : IdeleClassGroup R F), g • toSIdeleClass R F T c = toSIdeleClass R F T (D.classAct g c))
-    (g : F ≃ₐ[E] F) (c : SIdeleClassGroup R F T') :
-    SIdeleClassGroup.ofLE hTT' (g • c) = g • SIdeleClassGroup.ofLE hTT' c := by
-  obtain ⟨c, rfl⟩ := toSIdeleClass_surjective R F T' c
-  rw [hactS', SIdeleClassGroup.ofLE_toSIdeleClass, SIdeleClassGroup.ofLE_toSIdeleClass, hactS]
 
 end RepHoms
 
@@ -300,21 +257,8 @@ namespace NumberField
 
 variable (E F : Type*) [Field E] [Field F] [Algebra E F]
 
-def placesOver (S : Set (HeightOneSpectrum (𝓞 E))) : Set (HeightOneSpectrum (𝓞 F)) :=
-  {w | ∃ v ∈ S, w.asIdeal.under (𝓞 E) = v.asIdeal}
-
-variable {E} in
-lemma placesOver_mono {S S' : Set (HeightOneSpectrum (𝓞 E))} (h : S ⊆ S') : placesOver E F S ⊆ placesOver E F S' :=
-  fun _ ⟨v, hv, hw⟩ => ⟨v, h hv, hw⟩
-
-lemma mem_placesOver_iff (S : Set (HeightOneSpectrum (𝓞 E))) (w : HeightOneSpectrum (𝓞 F)) :
-    w ∈ placesOver E F S ↔ ∃ v ∈ S, w.asIdeal.under (𝓞 E) = v.asIdeal := Iff.rfl
-
 def placesOverPrimes (S : Set Nat.Primes) : Set (HeightOneSpectrum (𝓞 F)) :=
   {w | ∃ p ∈ S, ((p : ℕ) : 𝓞 F) ∈ w.asIdeal}
-
-lemma placesOverPrimes_mono {S S' : Set Nat.Primes} (h : S ⊆ S') : placesOverPrimes F S ⊆ placesOverPrimes F S' :=
-  fun _ ⟨p, hp, hw⟩ => ⟨p, h hp, hw⟩
 
 lemma mem_placesOverPrimes_iff (S : Set Nat.Primes) (w : HeightOneSpectrum (𝓞 F)) :
     w ∈ placesOverPrimes F S ↔ ∃ p ∈ S, ((p : ℕ) : 𝓞 F) ∈ w.asIdeal := Iff.rfl

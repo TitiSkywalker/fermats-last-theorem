@@ -71,41 +71,6 @@ theorem surjective_mkQ_comp_of_generator (N : Submodule R W) [Module.Invertible 
   intro 𝔪 h𝔪 hmem
   exact hv 𝔪 h𝔪 (mem_sup_smul_top_of_mkQ_mem _ _ _ hmem)
 
-theorem comap_eq_ker_mkQ_comp (N : Submodule R W) (f : V →ₗ[R] W) : N.comap f = LinearMap.ker (N.mkQ ∘ₗ f) := by
-  rw [LinearMap.ker_comp, Submodule.ker_mkQ]
-
-def quotComapEquiv (N : Submodule R W) (f : V →ₗ[R] W) (hf : Function.Surjective (N.mkQ ∘ₗ f)) :
-    (V ⧸ N.comap f) ≃ₗ[R] (W ⧸ N) :=
-  (Submodule.quotEquivOfEq _ _ (comap_eq_ker_mkQ_comp N f)).trans (LinearMap.quotKerEquivOfSurjective _ hf)
-
-theorem invertible_quot_comap (N : Submodule R W) [Module.Invertible R (W ⧸ N)] (f : V →ₗ[R] W)
-    (hf : Function.Surjective (N.mkQ ∘ₗ f)) : Module.Invertible R (V ⧸ N.comap f) :=
-  Module.Invertible.congr (quotComapEquiv N f hf).symm
-
-theorem eq_of_le_of_invertible (N₁ N₂ : Submodule R V) [Module.Invertible R (V ⧸ N₁)] [Module.Invertible R (V ⧸ N₂)]
-    (hle : N₁ ≤ N₂) : N₁ = N₂ := by
-  apply le_antisymm hle
-  have hle' : N₁ ≤ N₂.comap (LinearMap.id : V →ₗ[R] V) := by rw [Submodule.comap_id]; exact hle
-  let f : (V ⧸ N₁) →ₗ[R] (V ⧸ N₂) := Submodule.mapQ _ _ LinearMap.id hle'
-  have hf : ∀ x, f (Submodule.Quotient.mk x) = Submodule.Quotient.mk x := fun x => Submodule.mapQ_apply _ _ _ x
-  have hsurj : Function.Surjective f := by
-    intro y
-    obtain ⟨x, rfl⟩ := Submodule.Quotient.mk_surjective _ y
-    exact ⟨Submodule.Quotient.mk x, hf x⟩
-  have hinj := (Module.Invertible.bijective_of_surjective hsurj).1
-  intro x hx
-  have h0 : f (Submodule.Quotient.mk x) = 0 := by
-    rw [hf]; exact (Submodule.Quotient.mk_eq_zero _).mpr hx
-  have h1 : (Submodule.Quotient.mk x : V ⧸ N₁) = 0 := hinj (by rw [h0, map_zero])
-  exact (Submodule.Quotient.mk_eq_zero _).mp h1
-
-theorem smul_mem_iff_of_isUnit (N : Submodule R V) {r : R} (hr : IsUnit r) (x : V) : r • x ∈ N ↔ x ∈ N := by
-  refine ⟨fun h => ?_, fun h => N.smul_mem r h⟩
-  obtain ⟨u, rfl⟩ := hr
-  have : x = (↑u⁻¹ : R) • ((u : R) • x) := by rw [smul_smul, Units.inv_mul, one_smul]
-  rw [this]
-  exact N.smul_mem _ h
-
 end Generation
 
 section Coord
@@ -168,17 +133,6 @@ theorem coord_tmul_stdBasisVec (i j : Fin 2) (b : B) :
   rcases eq_or_ne i j with rfl | h
   · simp
   · simp [h]
-
-theorem apply_mem_of_mem_sup_smul_top {X : Type} [AddCommGroup X] [Module B X] (D : X →ₗ[B] B)
-    (P : Submodule B X) (hP : ∀ y ∈ P, D y = 0) (𝔭 : Ideal B) {x : X}
-    (hx : x ∈ P ⊔ (𝔭 • ⊤ : Submodule B X)) : D x ∈ 𝔭 := by
-  obtain ⟨y, hy, z, hz, rfl⟩ := Submodule.mem_sup.mp hx
-  rw [map_add, hP y hy, zero_add]
-  refine Submodule.smul_induction_on (p := fun z => D z ∈ 𝔭) hz (fun r hr n _ => ?_) (fun a c ha hc => ?_)
-  · show D (r • n) ∈ 𝔭
-    rw [LinearMap.map_smul, smul_eq_mul]; exact Ideal.mul_mem_right (D n) 𝔭 hr
-  · show D (a + c) ∈ 𝔭
-    rw [map_add]; exact 𝔭.add_mem ha hc
 
 theorem decomp (x : latticeBaseChange 𝒪 K B (stdFullLattice (𝒪 := 𝒪) K)) :
     x = coord B 0 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec K 0) + coord B 1 x • ((1 : B) ⊗ₜ[𝒪] stdBasisVec K 1) := by
@@ -243,25 +197,6 @@ end Engine
 section Residue
 
 variable {𝒪 : Type} [CommRing 𝒪]
-
-theorem pow_sub_mem_span [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] (π : 𝒪) (hπ : Irreducible π) (q : ℕ)
-    (hq : Nat.card (𝒪 ⧸ Ideal.span {π}) = q) (hq0 : 0 < q) (a : 𝒪) : a ^ q - a ∈ Ideal.span {π} := by
-  haveI : (Ideal.span {π}).IsMaximal := by rw [← hπ.maximalIdeal_eq]; exact IsLocalRing.maximalIdeal.isMaximal 𝒪
-  letI : Field (𝒪 ⧸ Ideal.span {π}) := Ideal.Quotient.field _
-  haveI : Finite (𝒪 ⧸ Ideal.span {π}) := Nat.finite_of_card_ne_zero (by omega)
-  letI : Fintype (𝒪 ⧸ Ideal.span {π}) := Fintype.ofFinite _
-  have hcard : Fintype.card (𝒪 ⧸ Ideal.span {π}) = q := by rw [← Nat.card_eq_fintype_card]; exact hq
-  rw [← Ideal.Quotient.eq_zero_iff_mem, map_sub, map_pow, sub_eq_zero]
-  have := FiniteField.pow_card (Ideal.Quotient.mk (Ideal.span {π}) a)
-  rwa [hcard] at this
-
-theorem isUnit_of_not_dvd [IsDomain 𝒪] [IsDiscreteValuationRing 𝒪] (π : 𝒪) (hπ : Irreducible π) {a : 𝒪}
-    (ha : ¬ π ∣ a) : IsUnit a := by
-  by_contra h
-  apply ha
-  have : a ∈ IsLocalRing.maximalIdeal 𝒪 := (IsLocalRing.mem_maximalIdeal a).mpr h
-  rw [hπ.maximalIdeal_eq] at this
-  exact Ideal.mem_span_singleton.mp this
 
 theorem prod_univ_X_sub_C {k : Type} [Field k] [Fintype k] :
     (Finset.univ.val.map fun c : k => X - Polynomial.C c).prod = (X ^ Fintype.card k - X : k[X]) := by

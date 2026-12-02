@@ -32,10 +32,6 @@ lemma IsUnramifiedOutside.sup {S : Finset Nat.Primes} {F F' : IntermediateField 
   rw [IntermediateField.fixingSubgroup_sup]
   exact ⟨hF.2 q hq A hA hσ, hF'.2 q hq A hA hσ⟩
 
-lemma IsUnramifiedOutside.mono {S S' : Finset Nat.Primes} (h : S ⊆ S') {F : IntermediateField ℚ (AlgebraicClosure ℚ)}
-    (hF : F.IsUnramifiedOutside S) : F.IsUnramifiedOutside S' :=
-  ⟨hF.1, fun q hq A hA => hF.2 q (fun hqS => hq (h hqS)) A hA⟩
-
 lemma IsUnramifiedOutside.of_le {S : Finset Nat.Primes} {F F' : IntermediateField ℚ (AlgebraicClosure ℚ)} (hle : F' ≤ F)
     (hF : F.IsUnramifiedOutside S) : F'.IsUnramifiedOutside S := by
   haveI := hF.1
@@ -116,19 +112,6 @@ lemma IsLevelConstantS₂.comp {X Y : Type*}
   obtain ⟨F, hF, h⟩ := hf
   exact ⟨F, hF, fun g g' s s' hs hs' => by simp only [Function.comp_apply, h g g' s s' hs hs']⟩
 
-variable {S} in
-lemma IsLevelConstantS₁.mono {S' : Finset Nat.Primes} (h : S ⊆ S') {X : Type*}
-    {f : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → X} (hf : IsLevelConstantS₁ S f) : IsLevelConstantS₁ S' f := by
-  obtain ⟨F, hF, hc⟩ := hf
-  exact ⟨F, hF.mono h, hc⟩
-
-variable {S} in
-lemma IsLevelConstantS₂.mono {S' : Finset Nat.Primes} (h : S ⊆ S') {X : Type*}
-    {f : (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) × (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → X}
-    (hf : IsLevelConstantS₂ S f) : IsLevelConstantS₂ S' f := by
-  obtain ⟨F, hF, hc⟩ := hf
-  exact ⟨F, hF.mono h, hc⟩
-
 variable {k : Type} [CommRing k] (M : Rep k (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
 
 def levelCochainsS₁ : Submodule k ((AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → M) where
@@ -165,13 +148,6 @@ lemma continuousH1S_le_continuousH1 : continuousH1S S M ≤ continuousH1 (Monoid
   rintro x hx
   obtain ⟨c, hc, rfl⟩ := (mem_continuousH1S_iff S M x).1 hx
   exact H1π_mem_continuousH1 _ M hc.isLevelConstant₁
-
-variable {S} in
-
-lemma continuousH1S_mono {S' : Finset Nat.Primes} (h : S ⊆ S') : continuousH1S S M ≤ continuousH1S S' M := by
-  rintro x hx
-  obtain ⟨c, hc, rfl⟩ := (mem_continuousH1S_iff S M x).1 hx
-  exact (mem_continuousH1S_iff S' M _).2 ⟨c, hc.mono h, rfl⟩
 
 def levelCocyclesS₂ :
     Submodule k ((AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) × (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) → M) :=

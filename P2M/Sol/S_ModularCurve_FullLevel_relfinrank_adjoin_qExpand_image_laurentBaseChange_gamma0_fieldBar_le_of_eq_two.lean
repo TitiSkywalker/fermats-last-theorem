@@ -73,9 +73,6 @@ scoped instance algebraKB : Algebra (KB q M) (fieldBar q M) :=
 
 scoped instance moduleKB : Module (KB q M) (fieldBar q M) := (algebraKB q M).toModule
 
-theorem coe_algebraMap_KB (x : KB q M) :
-    ((algebraMap (KB q M) (fieldBar q M) x : fieldBar q M) : LaurentSeries (AlgebraicClosure ℚ)) = x := rfl
-
 theorem finrank_KB_eq_relfinrank :
     Module.finrank (KB q M) (fieldBar q M) = (KB q M).relfinrank (fieldBar q M) := by
   rw [IntermediateField.relfinrank_eq_finrank_of_le (KB_le_fieldBar q M hqM.out)]

@@ -50,14 +50,6 @@ p2m_open "Polynomial AlgebraicCurve AlgebraicCurve.RationalFunctionField~placeOf
 namespace GaussPencil
 namespace B14
 
-theorem mapDomain_apply_eq_sum_filter {α β M : Type*} [AddCommMonoid M] [DecidableEq β]
-    (f : α → β) (D : α →₀ M) (b : β) :
-    Finsupp.mapDomain f D b = ((D.support.filter fun a => f a = b).sum fun a => D a) := by
-  classical
-  rw [Finsupp.mapDomain, Finsupp.sum_apply, Finset.sum_filter]
-  refine Finset.sum_congr rfl fun a _ => ?_
-  by_cases h : f a = b <;> simp [Finsupp.single_apply, h]
-
 theorem placeOfPoint_ne_placeInfty (K : Type*) [Field K] [DecidableEq (RatFunc K)] (a : K) :
     placeOfPoint K a ≠ placeInfty K := by
   intro h
@@ -97,10 +89,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
 
 attribute [local instance] algAlongAlpha
 
-theorem algebraMap_levelOne_apply (x : modularFunctionFieldBar 1) :
-    algebraMap (modularFunctionFieldBar 1) (modularFunctionFieldBar (1 * q)) x
-      = heckeAlphaBar (AlgebraicClosure ℚ) 1 q x := rfl
-
 theorem isScalarTower_levelOne :
     IsScalarTower (AlgebraicClosure ℚ) (modularFunctionFieldBar 1) (modularFunctionFieldBar (1 * q)) :=
   isScalarTower_along (heckeAlphaBar (AlgebraicClosure ℚ) 1 q)
@@ -114,44 +102,6 @@ noncomputable def jOne : modularFunctionFieldBar 1 :=
 theorem algebraMap_jOne :
     algebraMap (modularFunctionFieldBar 1) (modularFunctionFieldBar (1 * q)) jOne = jFun (q := q) :=
   Subtype.ext (coe_heckeAlphaBar 1 q _)
-
-theorem heckeBetaBar_jOne :
-    heckeBetaBar (AlgebraicClosure ℚ) 1 q jOne = jqFun (q := q) := by
-  apply Subtype.ext
-  rw [coe_heckeBetaBar]
-  show qExpand (AlgebraicClosure ℚ) q (coeffEmb (AlgebraicClosure ℚ) jq)
-    = coeffEmb (AlgebraicClosure ℚ) (qExpand ℚ (1 * q) jq)
-  rw [coeffEmb, coeffMap_qExpand]
-  exact qExpand_congr (one_mul q).symm _
-
-theorem mem_adjoin_jOne (x : modularFunctionFieldBar 1) :
-    x ∈ IntermediateField.adjoin (AlgebraicClosure ℚ) ({jOne} : Set (modularFunctionFieldBar 1)) := by
-  have hS : (⇑(coeffEmb (AlgebraicClosure ℚ)) '' (divisorExpansions 1 : Set (LaurentSeries ℚ)))
-      = {coeffEmb (AlgebraicClosure ℚ) jq} := by
-    ext y
-    simp only [Set.mem_singleton_iff, Set.mem_image]
-    constructor
-    · rintro ⟨z, ⟨d, _, hd, rfl⟩, rfl⟩
-      obtain rfl : d = 1 := Nat.dvd_one.mp hd
-      rw [qExpand_one_apply]
-    · rintro rfl
-      exact ⟨jq, ⟨1, inferInstance, dvd_refl 1, (qExpand_one_apply jq).symm⟩, rfl⟩
-  have hx : (x : LaurentSeries (AlgebraicClosure ℚ)) ∈
-      IntermediateField.adjoin (AlgebraicClosure ℚ) {coeffEmb (AlgebraicClosure ℚ) jq} := by
-    have h := x.2
-    change (x : LaurentSeries (AlgebraicClosure ℚ)) ∈
-      laurentBaseChange (AlgebraicClosure ℚ) (IntermediateField.adjoin ℚ (divisorExpansions 1)) at h
-    rwa [laurentBaseChange_adjoin, hS] at h
-  rw [IntermediateField.mem_adjoin_simple_iff] at hx ⊢
-  obtain ⟨r, s, hrs⟩ := hx
-  refine ⟨r, s, Subtype.ext ?_⟩
-  have hval : ∀ p : Polynomial (AlgebraicClosure ℚ),
-      Polynomial.aeval (coeffEmb (AlgebraicClosure ℚ) jq) p
-        = ((Polynomial.aeval (jOne : modularFunctionFieldBar 1) p : modularFunctionFieldBar 1) :
-            LaurentSeries (AlgebraicClosure ℚ)) := fun p =>
-    Polynomial.aeval_algHom_apply (IntermediateField.val (modularFunctionFieldBar 1)) jOne p
-  rw [hrs, hval r, hval s]
-  exact (map_div₀ (IntermediateField.val (modularFunctionFieldBar 1)) _ _).symm
 
 end InstanceJ
 

@@ -81,12 +81,6 @@ theorem map_comp' {C D : Type} [CommRing C] [Algebra 𝒪 C] [CommRing D] [Algeb
     DeligneDatum.map π (g.comp f) d = DeligneDatum.map π g (DeligneDatum.map π f d) :=
   (Omega K π).map_comp f g d
 
-theorem IsPullback.of_act_of_translate {g h : Matrix.GeneralLinearGroup (Fin 2) K} {P P' d : DeligneDatum (K := K) π B}
-    (hPP' : DeligneDatum.IsPullback (K := K) (π := π) B g⁻¹ P P') (hd : DeligneDatum.IsPullback (K := K) (π := π) B h⁻¹ d P') :
-    DeligneDatum.IsPullback (K := K) (π := π) B (g⁻¹ * h)⁻¹ d P := by
-  have h1 := IsPullback.trans hd (IsPullback.symm hPP')
-  rwa [inv_inv, mul_inv_rev, inv_inv] at *
-
 end PullbackAlgebra
 
 section ChartLines
@@ -182,121 +176,12 @@ def ChartLaw (Gl : MumfordGlue 𝒪 π K r g₁ N) (n : ℕ) (B : Type) [CommRin
 
 variable (Gl : MumfordGlue 𝒪 π K r g₁ N)
 
-theorem eq_ζ_of_chartLaw (n : ℕ) (h : Matrix.GeneralLinearGroup (Fin 2) K)
-    (d P : DeligneDatum (K := K) π (An 𝒪 π r n))
-    (hd : IsChartDatum π r g₁ n (An 𝒪 π r n) (AlgHom.id 𝒪 (An 𝒪 π r n)) d)
-    (hP : DeligneDatum.IsPullback (K := K) (π := π) (An 𝒪 π r n) h⁻¹ d P)
-    (u : Spec (CommRingCat.of (An 𝒪 π r n)) ⟶ Gl.Z n) (hu : ChartLaw Gl n (An 𝒪 π r n) P u) :
-    u = Gl.ζ h n := by
-  have key := hu (An 𝒪 π r n) (AlgHom.id 𝒪 _) h (AlgHom.id 𝒪 _) d hd (by
-    have : DeligneDatum.map π (AlgHom.id 𝒪 (An 𝒪 π r n)) P = P := (Omega K π).map_id P
-    rw [this]; exact hP)
-  have hid : Spec.map (CommRingCat.ofHom (AlgHom.id 𝒪 (An 𝒪 π r n)).toRingHom) = 𝟙 _ := by
-    change Spec.map (CommRingCat.ofHom (RingHom.id _)) = _
-    rw [CommRingCat.ofHom_id]; exact Spec.map_id _
-  simpa only [hid, Category.id_comp] using key
-
-theorem isChartDatum_id_iff (n : ℕ) (d : DeligneDatum (K := K) π (An 𝒪 π r n)) :
-    IsChartDatum π r g₁ n (An 𝒪 π r n) (AlgHom.id 𝒪 (An 𝒪 π r n)) d ↔
-    (d.line (stdFullLattice K) =
-            Submodule.span ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) {((Ideal.Quotient.mkₐ 𝒪 (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) (chartERing.ξ 𝒪 π r)) ⊗ₜ[𝒪] stdBasisVec K 0 + (1 : ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) ⊗ₜ[𝒪] stdBasisVec K 1} ∧
-          d.line (FullLattice.act g₁ (stdFullLattice K)) =
-            (Submodule.span ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) {(1 : ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) ⊗ₜ[𝒪] stdBasisVec K 0 + ((Ideal.Quotient.mkₐ 𝒪 (Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)})) (chartERing.η 𝒪 π r)) ⊗ₜ[𝒪] stdBasisVec K 1}).map
-              (actBaseChange ((chartERing 𝒪 π r) ⧸ Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (n + 1)}) g₁ (stdFullLattice K)).toLinearMap ∧
-          d.InEdgeChart π (FullLattice.act g₁ (stdFullLattice K)) (stdFullLattice K)) :=
-  Iff.rfl
-
-theorem isOpenImmersion_of_chartLaw (n : ℕ) (h : Matrix.GeneralLinearGroup (Fin 2) K)
-    (d P : DeligneDatum (K := K) π (An 𝒪 π r n))
-    (hd : IsChartDatum π r g₁ n (An 𝒪 π r n) (AlgHom.id 𝒪 (An 𝒪 π r n)) d)
-    (hP : DeligneDatum.IsPullback (K := K) (π := π) (An 𝒪 π r n) h⁻¹ d P)
-    (u : Spec (CommRingCat.of (An 𝒪 π r n)) ⟶ Gl.Z n) (hu : ChartLaw Gl n (An 𝒪 π r n) P u) :
-    IsOpenImmersion u := by
-  rw [eq_ζ_of_chartLaw Gl n h d P hd hP u hu]
-  exact Gl.ζ_isOpenImmersion h n
-
-theorem cover_of_chartLaw (n : ℕ)
-    (hex : ∃ d : DeligneDatum (K := K) π (An 𝒪 π r n), IsChartDatum π r g₁ n (An 𝒪 π r n) (AlgHom.id 𝒪 (An 𝒪 π r n)) d)
-    (q : DeligneDatum (K := K) π (An 𝒪 π r n) → (Spec (CommRingCat.of (An 𝒪 π r n)) ⟶ Gl.Z n))
-    (hq : ∀ P, ChartLaw Gl n (An 𝒪 π r n) P (q P)) (z : Gl.Z n) :
-    ∃ (h : Matrix.GeneralLinearGroup (Fin 2) K) (d P : DeligneDatum (K := K) π (An 𝒪 π r n)),
-      IsChartDatum π r g₁ n (An 𝒪 π r n) (AlgHom.id 𝒪 (An 𝒪 π r n)) d ∧
-      DeligneDatum.IsPullback (K := K) (π := π) (An 𝒪 π r n) h⁻¹ d P ∧ z ∈ Set.range (q P).base := by
-  obtain ⟨S, hS⟩ := Gl.ζ_cover n
-  obtain ⟨h, -, hz⟩ := hS z
-  obtain ⟨d, hd⟩ := hex
-  refine ⟨h, d, DeligneDatum.pullback π _ h⁻¹ d, hd, DeligneDatum.isPullback_pullback π _ h⁻¹ d, ?_⟩
-  rwa [eq_ζ_of_chartLaw Gl n h d _ hd (DeligneDatum.isPullback_pullback π _ h⁻¹ d) _ (hq _)]
-
-theorem chartLaw_of_isPullback_of_mem (n : ℕ) (B : Type) [CommRing B] [Algebra 𝒪 B]
-    (g : Matrix.GeneralLinearGroup (Fin 2) K) (hg : Matrix.ProjGenLinGroup.mk g ∈ N)
-    (P P' : DeligneDatum (K := K) π B) (hPP' : DeligneDatum.IsPullback (K := K) (π := π) B g⁻¹ P P')
-    (u : Spec (CommRingCat.of B) ⟶ Gl.Z n) (hu : ChartLaw Gl n B P u) : ChartLaw Gl n B P' u := by
-  intro C _ _ ψ h xq d hd hP'
-  have h1 : DeligneDatum.IsPullback (K := K) (π := π) C g⁻¹ (DeligneDatum.map π ψ P) (DeligneDatum.map π ψ P') :=
-    IsPullback.map ψ hPP'
-  rw [hu C ψ (g⁻¹ * h) xq d hd (IsPullback.of_act_of_translate h1 hP'), Gl.ζ_inv g⁻¹ h n]
-  rw [map_inv]
-  exact N.inv_mem hg
-
-theorem eq_of_chartLaw_of_isPullback_of_mem (n : ℕ) (B : Type) [CommRing B] [Algebra 𝒪 B]
-    (g : Matrix.GeneralLinearGroup (Fin 2) K) (hg : Matrix.ProjGenLinGroup.mk g ∈ N)
-    (P P' : DeligneDatum (K := K) π B) (hPP' : DeligneDatum.IsPullback (K := K) (π := π) B g⁻¹ P P')
-    (u u' : Spec (CommRingCat.of B) ⟶ Gl.Z n) (hu : ChartLaw Gl n B P u) (_hu' : ChartLaw Gl n B P' u')
-    (huniq : ∀ v : Spec (CommRingCat.of B) ⟶ Gl.Z n, ChartLaw Gl n B P' v → v = u') : u' = u :=
-  (huniq u (chartLaw_of_isPullback_of_mem Gl n B g hg P P' hPP' u hu)).symm
-
-theorem chartLaw_succ_comp_zt (n : ℕ) (B : Type) [CommRing B] [Algebra 𝒪 B] (hB : (algebraMap 𝒪 B π) ^ (n + 1) = 0)
-    (P : DeligneDatum (K := K) π B) (u : Spec (CommRingCat.of B) ⟶ Gl.Z n) (hu : ChartLaw Gl n B P u) :
-    ChartLaw Gl (n + 1) B P (u ≫ Gl.zt n) := by
-  intro C _ _ ψ h xq' d hd hP
-
-  have hC : (algebraMap 𝒪 C π) ^ (n + 1) = 0 := by
-    rw [← ψ.commutes, ← map_pow, hB, map_zero]
-
-  set I : ℕ → Ideal (chartERing 𝒪 π r) := fun m => Ideal.span {(algebraMap 𝒪 (chartERing 𝒪 π r) π) ^ (m + 1)} with hI
-  have hkill : ∀ a ∈ I n, (xq'.comp (Ideal.Quotient.mkₐ 𝒪 (I (n + 1)))) a = 0 := by
-    intro a ha
-    obtain ⟨c, rfl⟩ := Ideal.mem_span_singleton'.mp ha
-    rw [map_mul, map_pow, AlgHom.commutes, hC, mul_zero]
-  let xq : An 𝒪 π r n →ₐ[𝒪] C := Ideal.Quotient.liftₐ (I n) (xq'.comp (Ideal.Quotient.mkₐ 𝒪 (I (n + 1)))) hkill
-  have hxq : ∀ a, xq (Ideal.Quotient.mk (I n) a) = xq' (Ideal.Quotient.mk (I (n + 1)) a) := fun a => rfl
-  have hcomp : xq.comp (Ideal.Quotient.mkₐ 𝒪 (I n)) = xq'.comp (Ideal.Quotient.mkₐ 𝒪 (I (n + 1))) :=
-    AlgHom.ext fun a => hxq a
-  have hfac : xq.toRingHom.comp (Ideal.Quotient.factor (Ideal.span_singleton_le_span_singleton.mpr
-      (pow_dvd_pow (algebraMap 𝒪 (chartERing 𝒪 π r) π) (Nat.le_succ (n + 1))))) = xq'.toRingHom := by
-    apply Ideal.Quotient.ringHom_ext
-    ext a
-    exact hxq a
-
-  have hd' : IsChartDatum π r g₁ n C xq d := by
-    unfold IsChartDatum
-    rw [hcomp]
-    exact hd
-  rw [← Category.assoc, hu C ψ h xq d hd' hP, Category.assoc, Gl.ζ_zt h n, ← Category.assoc, ← Spec.map_comp,
-    ← CommRingCat.ofHom_comp, hfac]
-
-theorem eq_comp_zt_of_chartLaw (n : ℕ) (B : Type) [CommRing B] [Algebra 𝒪 B] (hB : (algebraMap 𝒪 B π) ^ (n + 1) = 0)
-    (P : DeligneDatum (K := K) π B) (u : Spec (CommRingCat.of B) ⟶ Gl.Z n) (hu : ChartLaw Gl n B P u)
-    (u' : Spec (CommRingCat.of B) ⟶ Gl.Z (n + 1)) (_hu' : ChartLaw Gl (n + 1) B P u')
-    (huniq : ∀ v : Spec (CommRingCat.of B) ⟶ Gl.Z (n + 1), ChartLaw Gl (n + 1) B P v → v = u') : u' = u ≫ Gl.zt n :=
-  (huniq _ (chartLaw_succ_comp_zt Gl n B hB P u hu)).symm
-
 end Consequences
 
 section RepLaw
 
 variable {𝒪 : Type} [CommRing 𝒪] {K : Type} [Field K] [Algebra 𝒪 K]
 variable {π : 𝒪} {r : ℕ} {g₁ : Matrix.GeneralLinearGroup (Fin 2) K} {N : Subgroup (PGL(2, K))}
-
-theorem pow_eq_zero_An (n : ℕ) : (algebraMap 𝒪 (An 𝒪 π r n) π) ^ (n + 1) = 0 := by
-  rw [IsScalarTower.algebraMap_apply 𝒪 (chartERing 𝒪 π r) (An 𝒪 π r n), ← map_pow, Ideal.Quotient.algebraMap_eq,
-    Ideal.Quotient.eq_zero_iff_mem]
-  exact Ideal.subset_span rfl
-
-theorem pow_eq_zero_of_algHom (n : ℕ) {B : Type} [CommRing B] [Algebra 𝒪 B] (xq : An 𝒪 π r n →ₐ[𝒪] B) :
-    (algebraMap 𝒪 B π) ^ (n + 1) = 0 := by
-  rw [← xq.commutes, ← map_pow, pow_eq_zero_An, map_zero]
 
 theorem pow_eq_zero_of_algHom' (n : ℕ) {B C : Type} [CommRing B] [Algebra 𝒪 B] [CommRing C] [Algebra 𝒪 C]
     (ψ : B →ₐ[𝒪] C) (hB : (algebraMap 𝒪 B π) ^ (n + 1) = 0) : (algebraMap 𝒪 C π) ^ (n + 1) = 0 := by
@@ -339,10 +224,6 @@ theorem chartLaw_of_repLaw (q : Family Gl) (hnat : NatLaw Gl q) (hchart : RepLaw
   have e := hnat n B C hB hC ψ P
   rw [← e]
   exact hchart n C hC h xq d _ hd hP
-
-def UniqLaw (q : Family Gl) : Prop :=
-  ∀ (n : ℕ) (B : Type) [CommRing B] [Algebra 𝒪 B] (hB : (algebraMap 𝒪 B π) ^ (n + 1) = 0) (P : DeligneDatum (K := K) π B)
-    (v : Spec (CommRingCat.of B) ⟶ Gl.Z n), ChartLaw Gl n B P v → v = q n B hB P
 
 end RepLaw
 
@@ -447,18 +328,10 @@ noncomputable def inclRight (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type
         IsScalarTower.algebraMap_apply 𝒪 B T, Algebra.algebraMap_eq_smul_one (A := T) (algebraMap 𝒪 B o),
         Algebra.algebraMap_eq_smul_one (A := S) (algebraMap 𝒪 B o), TensorProduct.smul_tmul] }
 
-theorem inclRight_toRingHom (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
-    [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :
-    (inclRight (𝒪 := 𝒪) B S T).toRingHom = (Algebra.TensorProduct.includeRight : T →ₐ[B] S ⊗[B] T).toRingHom := rfl
-
 noncomputable def inclLeft (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
     [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :
     S →ₐ[𝒪] S ⊗[B] T :=
   Algebra.TensorProduct.includeLeft
-
-theorem inclLeft_toRingHom (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
-    [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :
-    (inclLeft (𝒪 := 𝒪) B S T).toRingHom = Algebra.TensorProduct.includeLeftRingHom := rfl
 
 theorem inclLeft_comp_eq_inclRight_comp (B : Type) [CommRing B] [Algebra 𝒪 B] (S T : Type) [CommRing S] [CommRing T]
     [Algebra 𝒪 S] [Algebra 𝒪 T] [Algebra B S] [Algebra B T] [IsScalarTower 𝒪 B S] [IsScalarTower 𝒪 B T] :

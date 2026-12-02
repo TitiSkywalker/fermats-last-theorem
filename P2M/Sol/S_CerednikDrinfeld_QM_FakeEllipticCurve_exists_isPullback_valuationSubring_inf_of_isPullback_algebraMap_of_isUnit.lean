@@ -179,21 +179,12 @@ def toField (B : ValuationSubring (AlgebraicClosure ℚ)) (K' : IntermediateFiel
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem toField_apply_coe (B : ValuationSubring (AlgebraicClosure ℚ)) (K' : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (x : ↥(B.toSubring ⊓ K'.toSubring)) : ((toField B K' x : ↥K') : AlgebraicClosure ℚ) = (x : AlgebraicClosure ℚ) :=
-  rfl
-
 theorem toField_injective (B : ValuationSubring (AlgebraicClosure ℚ)) (K' : IntermediateField ℚ (AlgebraicClosure ℚ)) :
     Function.Injective (toField B K') := by
   intro x y h
   apply Subtype.ext
   have := congrArg (fun z : ↥K' => (z : AlgebraicClosure ℚ)) h
   exact this
-
-theorem algebraMap_comp_toField (B : ValuationSubring (AlgebraicClosure ℚ))
-    (K' : IntermediateField ℚ (AlgebraicClosure ℚ)) :
-    (algebraMap (↥K') (AlgebraicClosure ℚ)).comp (toField B K') = (B.toSubring ⊓ K'.toSubring).subtype :=
-  RingHom.ext fun _ => rfl
 
 theorem isFractionRing_toField (B : ValuationSubring (AlgebraicClosure ℚ))
     (K' : IntermediateField ℚ (AlgebraicClosure ℚ)) :

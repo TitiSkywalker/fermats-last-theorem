@@ -68,25 +68,9 @@ theorem coeffMap_unitInt (f : ℤ →+* K) :
     coeffMap f (unitInt p) = coeffMap f deltaInt * qExpand K p (coeffMap f deltaInvInt) := by
   rw [unitInt, map_mul, ModularCurve.coeffMap_qExpand]
 
-theorem coeffMap_unitInvInt (f : ℤ →+* K) :
-    coeffMap f (unitInvInt p) = coeffMap f deltaInvInt * qExpand K p (coeffMap f deltaInt) := by
-  rw [unitInvInt, map_mul, ModularCurve.coeffMap_qExpand]
-
 theorem coeffMap_unitInt_mul_unitInvInt (f : ℤ →+* K) :
     coeffMap f (unitInt p) * coeffMap f (unitInvInt p) = 1 := by
   rw [← map_mul, unitInt_mul_unitInvInt, map_one]
-
-theorem isUnit_coeffMap_unitInt (f : ℤ →+* K) : IsUnit (coeffMap f (unitInt p)) :=
-  IsUnit.of_mul_eq_one _ (coeffMap_unitInt_mul_unitInvInt p f)
-
-theorem isUnit_coeffMap_unitInvInt (f : ℤ →+* K) : IsUnit (coeffMap f (unitInvInt p)) :=
-  IsUnit.of_mul_eq_one_right _ (coeffMap_unitInt_mul_unitInvInt p f)
-
-theorem coeffMap_unitInt_ne_zero [Nontrivial K] (f : ℤ →+* K) : coeffMap f (unitInt p) ≠ 0 :=
-  (isUnit_coeffMap_unitInt p f).ne_zero
-
-theorem coeffMap_unitInvInt_ne_zero [Nontrivial K] (f : ℤ →+* K) : coeffMap f (unitInvInt p) ≠ 0 :=
-  (isUnit_coeffMap_unitInvInt p f).ne_zero
 
 end CoeffMap
 
@@ -133,19 +117,6 @@ theorem coeffMap_unitInt_mul_pow_charP (f : ℤ →+* K) :
     _ = 1 := by
         rw [h1, ← mul_pow, mul_comm, coeffMap_deltaInt_mul_deltaInvInt, one_pow]
 
-theorem coeffMap_unitInvInt_charP (f : ℤ →+* K) :
-    coeffMap f (unitInvInt p) = coeffMap f deltaInt ^ (p - 1) := by
-  have hp : 1 ≤ p := (Fact.out : p.Prime).one_lt.le
-  have h1 : coeffMap f deltaInt ^ p = coeffMap f deltaInt * coeffMap f deltaInt ^ (p - 1) := by
-    rw [← pow_succ', Nat.sub_add_cancel hp]
-  rw [coeffMap_unitInvInt, qExpand_coeffMap_eq_pow, h1, ← mul_assoc, mul_comm (coeffMap f deltaInvInt),
-    coeffMap_deltaInt_mul_deltaInvInt, one_mul]
-
-theorem coeffMap_unitInvInt_eq_pow (f : ℤ →+* K) :
-    coeffMap f (unitInvInt p) =
-      HahnSeries.ofPowerSeries ℤ K (PowerSeries.map f (PowerSeries.X * dedekindEtaUnit)) ^ (p - 1) := by
-  rw [coeffMap_unitInvInt_charP, coeffMap_deltaInt]
-
 theorem coeffMap_unitInt_eq_inv {k : Type*} [Field k] [CharP k p] (f : ℤ →+* k) :
     coeffMap f (unitInt p) =
       (HahnSeries.ofPowerSeries ℤ k (PowerSeries.map f (PowerSeries.X * dedekindEtaUnit)) ^ (p - 1))⁻¹ := by
@@ -181,10 +152,6 @@ theorem coeffEmb_unit : coeffEmb ℚ̄ (modularUnitSeries p) = ιA A (uA p A) :=
 
 theorem coeffEmb_unit_inv : (coeffEmb ℚ̄ (modularUnitSeries p))⁻¹ = ιA A (uInvA p A) := by
   rw [← map_inv₀, ← coeffMap_rat_unitInvInt, coeffEmb_coeffMap_int]
-
-theorem coeffEmb_C_mul (c : ℚ) (x : LaurentSeries ℚ) :
-    coeffEmb ℚ̄ (HahnSeries.C c * x) = HahnSeries.C (algebraMap ℚ ℚ̄ c) * coeffEmb ℚ̄ x := by
-  rw [map_mul, HahnSeries.C_apply, HahnSeries.C_apply, coeffEmb, coeffMap_single]
 
 theorem residue_comp_int : (IsLocalRing.residue A).comp (Int.castRingHom A) = Int.castRingHom kk :=
   RingHom.ext_int _ _

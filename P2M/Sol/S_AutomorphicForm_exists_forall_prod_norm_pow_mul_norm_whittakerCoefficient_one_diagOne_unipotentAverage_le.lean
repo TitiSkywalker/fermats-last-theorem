@@ -49,9 +49,6 @@ theorem det_diagOne (b : (AdeleRing (𝓞 F) F)ˣ) :
 
 def wt (M : ℕ) (b : (AdeleRing (𝓞 F) F)ˣ) : ℝ := max (ideleNorm F b) (ideleNorm F b)⁻¹ ^ M
 
-theorem wt_nonneg (M : ℕ) (b : (AdeleRing (𝓞 F) F)ˣ) : 0 ≤ wt F M b :=
-  pow_nonneg ((ideleNorm_pos b).le.trans (le_max_left _ _)) _
-
 theorem norm_avg_le {G : AdelicGL2 (𝓞 F) F → ℂ} {C₀ : ℝ} {M₀ : ℕ}
     (hMG : ∀ g : AdelicGL2 (𝓞 F) F, ‖G g‖ ≤ C₀ * wt F M₀ (Matrix.GeneralLinearGroup.det g))
     {B : AdeleRing (𝓞 F) F → ℂ} (hB : B ∈ NumberField.AdelicFourier.schwartzBruhat F) (h : AdelicGL2 (𝓞 F) F) :
@@ -118,31 +115,14 @@ def GoodL (M : ℕ) (a : F) (V : (AdeleRing (𝓞 F) F)ˣ → ℝ) : Prop :=
 
 variable {F}
 
-theorem prod_abs_nonneg (a : F) (L : List (mixedEmbedding.mixedSpace F)) (b : (AdeleRing (𝓞 F) F)ˣ) :
-    0 ≤ (L.map fun e => |2 * Real.pi * lam F a e b|).prod :=
-  List.prod_nonneg fun x hx => by
-    obtain ⟨e, -, rfl⟩ := List.mem_map.mp hx
-    exact abs_nonneg _
-
 theorem Good.congr {M : ℕ} {V V' : (AdeleRing (𝓞 F) F)ˣ → ℝ} (h : ∀ b, V b = V' b) (hV : Good F M V) :
     Good F M V' := by
   obtain ⟨C, hC⟩ := hV; exact ⟨C, fun b => h b ▸ hC b⟩
-
-theorem Good.mono {M : ℕ} {V V' : (AdeleRing (𝓞 F) F)ˣ → ℝ} (h : ∀ b, V b ≤ V' b) (hV : Good F M V') :
-    Good F M V := by
-  obtain ⟨C, hC⟩ := hV; exact ⟨C, fun b => (h b).trans (hC b)⟩
 
 theorem Good.add {M : ℕ} {V V' : (AdeleRing (𝓞 F) F)ˣ → ℝ} (hV : Good F M V) (hV' : Good F M V') :
     Good F M (fun b => V b + V' b) := by
   obtain ⟨C, hC⟩ := hV; obtain ⟨C', hC'⟩ := hV'
   exact ⟨C + C', fun b => by rw [add_mul]; exact add_le_add (hC b) (hC' b)⟩
-
-theorem Good.const_mul {M : ℕ} {V : (AdeleRing (𝓞 F) F)ˣ → ℝ} {c : ℝ} (hc : 0 ≤ c) (hV : Good F M V) :
-    Good F M (fun b => c * V b) := by
-  obtain ⟨C, hC⟩ := hV
-  exact ⟨c * C, fun b => by rw [mul_assoc]; exact mul_le_mul_of_nonneg_left (hC b) hc⟩
-
-theorem Good.zero (M : ℕ) : Good F M (fun _ => 0) := ⟨0, fun b => by rw [zero_mul]⟩
 
 theorem GoodL.congr {M : ℕ} {a : F} {V V' : (AdeleRing (𝓞 F) F)ˣ → ℝ} (h : ∀ b, V b = V' b)
     (hV : GoodL F M a V) : GoodL F M a V' := fun L =>
@@ -154,17 +134,6 @@ theorem GoodL.good {M : ℕ} {a : F} {V : (AdeleRing (𝓞 F) F)ˣ → ℝ} (hV 
 theorem GoodL.add {M : ℕ} {a : F} {V V' : (AdeleRing (𝓞 F) F)ˣ → ℝ} (hV : GoodL F M a V) (hV' : GoodL F M a V') :
     GoodL F M a (fun b => V b + V' b) := fun L =>
   ((hV L).add (hV' L)).congr fun b => by ring
-
-theorem GoodL.const_mul {M : ℕ} {a : F} {V : (AdeleRing (𝓞 F) F)ˣ → ℝ} {c : ℝ} (hc : 0 ≤ c)
-    (hV : GoodL F M a V) : GoodL F M a (fun b => c * V b) := fun L =>
-  ((hV L).const_mul hc).congr fun b => by ring
-
-theorem GoodL.mono {M : ℕ} {a : F} {V V' : (AdeleRing (𝓞 F) F)ˣ → ℝ} (h : ∀ b, V b ≤ V' b)
-    (hV : GoodL F M a V') : GoodL F M a V := fun L =>
-  (hV L).mono fun b => mul_le_mul_of_nonneg_left (h b) (prod_abs_nonneg a L b)
-
-theorem GoodL.zero (M : ℕ) (a : F) : GoodL F M a (fun _ => 0) := fun L =>
-  (Good.zero M).congr fun b => by rw [mul_zero]
 
 theorem GoodL.absLam_mul {M : ℕ} {a : F} {V : (AdeleRing (𝓞 F) F)ˣ → ℝ} (hV : GoodL F M a V)
     (e : mixedEmbedding.mixedSpace F) : GoodL F M a (fun b => |2 * Real.pi * lam F a e b| * V b) := fun L =>
@@ -299,9 +268,6 @@ def axisSum (a : F) (w : InfinitePlace F) (b : (AdeleRing (𝓞 F) F)ˣ) : ℝ :
   if hw : w.IsReal then |2 * Real.pi * lam F a (eR ⟨w, hw⟩) b|
   else |2 * Real.pi * lam F a (eC1 ⟨w, not_isReal_iff_isComplex.mp hw⟩) b| +
     |2 * Real.pi * lam F a (eCI ⟨w, not_isReal_iff_isComplex.mp hw⟩) b|
-
-theorem axisSum_nonneg (a : F) (w : InfinitePlace F) (b : (AdeleRing (𝓞 F) F)ˣ) : 0 ≤ axisSum F a w b := by
-  unfold axisSum; split_ifs <;> positivity
 
 variable {F} in
 

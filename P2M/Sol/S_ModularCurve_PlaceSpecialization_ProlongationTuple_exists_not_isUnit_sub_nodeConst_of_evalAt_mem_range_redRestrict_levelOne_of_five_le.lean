@@ -41,23 +41,6 @@ theorem hasValue_sub_algebraMap (W : Place K F) (f : F) (b c : K) (hb : W.HasVal
     apply Subtype.ext; simp [AlgebraicCurve.Place.coe_algebraMap]
   rw [this, map_sub, hres, AlgebraicCurve.Place.residue_algebraMap, map_sub]
 
-theorem hasValue_add_algebraMap (W : Place K F) (f : F) (b c : K) (hb : W.HasValue f b) :
-    W.HasValue (f + algebraMap K F c) (b + c) := by
-  have h := hasValue_sub_algebraMap W f b (-c) hb
-  rwa [map_neg, sub_neg_eq_add, sub_neg_eq_add] at h
-
-theorem ord_pos_of_hasValue_zero (W : Place K F) {f : F} (h : W.HasValue f 0) (hf : f ≠ 0) : 0 < W.ord f := by
-  obtain ⟨hm, hr⟩ := h
-  have h0 : 0 ≤ W.ord f := W.ord_nonneg_of_mem hm
-  rcases h0.lt_or_eq with hlt | heq
-  · exact hlt
-  · exfalso
-    obtain ⟨hm', hu⟩ := W.exists_isUnit_of_ord_eq_zero hf heq.symm
-    have hres : IsLocalRing.residue W.toValuationSubring ⟨f, hm'⟩ = 0 := by
-      have e : (⟨f, hm'⟩ : W.toValuationSubring) = ⟨f, hm⟩ := rfl
-      rw [e, hr, map_zero]
-    exact ((IsLocalRing.residue_ne_zero_iff_isUnit _).mpr hu) hres
-
 end Generic
 
 variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {N : ℕ} [NeZero N]
@@ -81,12 +64,6 @@ theorem residue₁_const (R : ProlongationTuple P) (a : A) (h : algebraMap (Alge
   have e : (⟨algebraMap (AlgebraicClosure ℚ) (↥(modularFunctionFieldBar (N * q))) (a : AlgebraicClosure ℚ), h⟩ : R.R₁.integers)
       = ⟨algebraMap (AlgebraicClosure ℚ) (↥(modularFunctionFieldBar (N * q))) (a : AlgebraicClosure ℚ), (R.R₁.algebraMap_mem_iff _).mpr a.2⟩ := rfl
   rw [ProlongationTuple.residue₁_apply, e, R.R₁.residue_algebraMap a, ι_algebraMap, R.redBar_residue]
-
-theorem residue₂_const (R : ProlongationTuple P) (a : A) (h : algebraMap (AlgebraicClosure ℚ) (↥(modularFunctionFieldBar (N * q))) (a : AlgebraicClosure ℚ) ∈ R.R₂.integers) :
-    (R.residue₂ ⟨algebraMap (AlgebraicClosure ℚ) (↥(modularFunctionFieldBar (N * q))) (a : AlgebraicClosure ℚ), h⟩ : ↥(modularFunctionFieldC k N)) = algebraMap k (↥(modularFunctionFieldC k N)) (red a) := by
-  have e : (⟨algebraMap (AlgebraicClosure ℚ) (↥(modularFunctionFieldBar (N * q))) (a : AlgebraicClosure ℚ), h⟩ : R.R₂.integers)
-      = ⟨algebraMap (AlgebraicClosure ℚ) (↥(modularFunctionFieldBar (N * q))) (a : AlgebraicClosure ℚ), (R.R₂.algebraMap_mem_iff _).mpr a.2⟩ := rfl
-  rw [ProlongationTuple.residue₂_apply, e, R.R₂.residue_algebraMap a, ι_algebraMap, R.redBar_residue]
 
 end HresGlue
 

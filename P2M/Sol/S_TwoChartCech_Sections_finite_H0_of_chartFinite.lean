@@ -25,10 +25,6 @@ variable (R : Type u) [CommRing R]
   ρ0 := Polynomial.toLaurentAlg
   ρ1 := (LaurentPolynomial.invert (R := R)).toAlgHom.comp Polynomial.toLaurentAlg
 
-theorem P1Cover_ρ0_apply (p : R[X]) : (P1Cover R).ρ0 p = Polynomial.toLaurent p := rfl
-theorem P1Cover_ρ1_apply (p : R[X]) :
-    (P1Cover R).ρ1 p = LaurentPolynomial.invert (Polynomial.toLaurent p) := rfl
-
 @[reducible] noncomputable def twistSections (m a : ℕ) : TwoChartCech.Sections.{u, u, u} (P1Cover R) where
   M0 := Fin m → R[X]
   M1 := Fin m → R[X]
@@ -67,9 +63,6 @@ p2m_open "TwoChartCech"
 open Polynomial LaurentPolynomial
 
 variable {R : Type u} [CommRing R]
-
-theorem twistSections_r0_apply (m a : ℕ) (v : Fin m → R[X]) (i : Fin m) :
-    ((twistSections R m a).r0 v : Fin m → R[T;T⁻¹]) i = Polynomial.toLaurent (v i) := rfl
 
 theorem twistSections_r1_apply (m a : ℕ) (v : Fin m → R[X]) (i : Fin m) :
     ((twistSections R m a).r1 v : Fin m → R[T;T⁻¹]) i

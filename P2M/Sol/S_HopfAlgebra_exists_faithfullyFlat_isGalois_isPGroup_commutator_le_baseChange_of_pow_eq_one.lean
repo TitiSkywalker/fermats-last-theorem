@@ -36,12 +36,6 @@ theorem extPt_apply (ψ : WithConv (K →ₐ[R] T)) (s : S) (k : K) :
     (extPt (S := S) ψ).ofConv (s ⊗ₜ[R] k) = algebraMap S T s * ψ.ofConv k := by
   simp only [extPt, WithConv.ofConv_toConv, Algebra.TensorProduct.lift_tmul, Algebra.ofId_apply]
 
-theorem resPt_extPt (ψ : WithConv (K →ₐ[R] T)) : resPt (extPt (S := S) ψ) = ψ := by
-  apply WithConv.ofConv_injective
-  apply AlgHom.ext
-  intro k
-  rw [resPt_apply, extPt_apply, map_one, one_mul]
-
 theorem extPt_resPt (f : WithConv (S ⊗[R] K →ₐ[S] T)) : extPt (resPt f) = f := by
   apply WithConv.ofConv_injective
   apply Algebra.TensorProduct.ext
@@ -53,9 +47,6 @@ theorem extPt_resPt (f : WithConv (S ⊗[R] K →ₐ[S] T)) : extPt (resPt f) = 
 
 theorem resPt_injective : Function.Injective (resPt : WithConv (S ⊗[R] K →ₐ[S] T) → WithConv (K →ₐ[R] T)) :=
   fun f g h => by rw [← extPt_resPt f, ← extPt_resPt g, h]
-
-noncomputable def resPtEquiv : WithConv (S ⊗[R] K →ₐ[S] T) ≃ WithConv (K →ₐ[R] T) :=
-  ⟨resPt, extPt, extPt_resPt, resPt_extPt⟩
 
 theorem resPt_one : resPt (1 : WithConv (S ⊗[R] K →ₐ[S] T)) = (1 : WithConv (K →ₐ[R] T)) := by
   apply WithConv.ofConv_injective
@@ -89,51 +80,6 @@ end BaseChangePoints
 section GroupLikeDescent
 
 variable {R S K : Type*} [CommRing R] [CommRing S] [Algebra R S] [CommRing K] [Bialgebra R K]
-
-theorem counit_eq_one_of_baseChange (hRS : Function.Injective (algebraMap R S)) (x : K)
-    (hε : Coalgebra.counit (R := S) ((1 : S) ⊗ₜ[R] x) = 1) : Coalgebra.counit (R := R) x = 1 := by
-  rw [TensorProduct.counit_tmul, CommSemiring.counit_apply, ← Algebra.algebraMap_eq_smul_one] at hε
-  exact hRS (by rw [hε, map_one])
-
-theorem comul_eq_tmul_self_of_forall_points (x : K)
-    (h : ∀ (f g : WithConv (K →ₐ[R] K ⊗[R] K)), (f * g).ofConv x = f.ofConv x * g.ofConv x) :
-    Coalgebra.comul (R := R) x = x ⊗ₜ[R] x := by
-  have := h (WithConv.toConv Algebra.TensorProduct.includeLeft) (WithConv.toConv Algebra.TensorProduct.includeRight)
-  rw [AlgHom.convMul_apply, WithConv.ofConv_toConv, WithConv.ofConv_toConv,
-    Algebra.TensorProduct.lift_includeLeft_includeRight, Algebra.TensorProduct.includeLeft_apply,
-    Algebra.TensorProduct.includeRight_apply, Algebra.TensorProduct.tmul_mul_tmul, mul_one, one_mul] at this
-  simpa using this
-
-theorem convMul_apply_eq_of_baseChange (hRS : Function.Injective (algebraMap R S)) (x : K)
-    (hΔ : Coalgebra.comul (R := S) ((1 : S) ⊗ₜ[R] x) = ((1 : S) ⊗ₜ[R] x) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] x))
-    (T : Type*) [CommRing T] [Algebra R T] [Module.Flat R T] (f g : WithConv (K →ₐ[R] T)) :
-    (f * g).ofConv x = f.ofConv x * g.ofConv x := by
-  let iT : T →ₐ[R] S ⊗[R] T := Algebra.TensorProduct.includeRight
-  have hiT : Function.Injective iT := Algebra.TensorProduct.includeRight_injective hRS
-  apply hiT
-  rw [map_mul]
-
-  let F := extPt (S := S) (T := S ⊗[R] T) (WithConv.toConv (iT.comp f.ofConv))
-  let G := extPt (S := S) (T := S ⊗[R] T) (WithConv.toConv (iT.comp g.ofConv))
-  have hF : resPt F = WithConv.toConv (iT.comp f.ofConv) := resPt_extPt _
-  have hG : resPt G = WithConv.toConv (iT.comp g.ofConv) := resPt_extPt _
-  have hFx := resPt_apply F x
-  rw [hF, WithConv.ofConv_toConv, AlgHom.comp_apply] at hFx
-  have hGx := resPt_apply G x
-  rw [hG, WithConv.ofConv_toConv, AlgHom.comp_apply] at hGx
-
-  have h1 : iT ((f * g).ofConv x) = (resPt (F * G)).ofConv x := by
-    have e := resPt_apply (F * G) x
-    rw [resPt_mul, hF, hG, ← AlgHom.comp_convMul_distrib, AlgHom.comp_apply] at e
-    exact e
-  have h2 : (resPt (F * G)).ofConv x = F.ofConv ((1 : S) ⊗ₜ[R] x) * G.ofConv ((1 : S) ⊗ₜ[R] x) := by
-    rw [resPt_apply, AlgHom.convMul_apply, hΔ, Algebra.TensorProduct.lift_tmul]
-  rw [h1, h2, hFx, hGx]
-
-theorem comul_eq_tmul_self_of_baseChange [Module.Flat R K] (hRS : Function.Injective (algebraMap R S)) (x : K)
-    (hΔ : Coalgebra.comul (R := S) ((1 : S) ⊗ₜ[R] x) = ((1 : S) ⊗ₜ[R] x) ⊗ₜ[S] ((1 : S) ⊗ₜ[R] x)) :
-    Coalgebra.comul (R := R) x = x ⊗ₜ[R] x :=
-  comul_eq_tmul_self_of_forall_points x (convMul_apply_eq_of_baseChange hRS x hΔ (K ⊗[R] K))
 
 end GroupLikeDescent
 

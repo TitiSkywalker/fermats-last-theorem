@@ -141,38 +141,9 @@ namespace AutomorphicForm
 p2m_export "AutomorphicForm" "glBorelOf centralizerBorel semiLocalIntegralSet IsOrbitalIntegralOn AreMatchingLocal IsUnitFactorizableAboveOfType AreMatchingAt IsUnitFactorizableOfTypeAt IsLocalTestFn localIntegralSet localGLBorel localHaar localCentralizer localCentralizerBorel IsOrbitalIntegral IsArchTestFactor IsFinTestFactor ArchTypeFamily AdelicGL2 globalPoints centralScalar finiteAdelicGL2Subgroup HeckeEigensystem.cNorm HeckeEigensystem satakePow satakePow_zero satakePow_add_two sigmaAdelicAct centralCell ellipticCell adelicKernelCentralPart adelicKernelEllipticPart SatakeCombination.slotDeg SatakeCombination.slotIndex SatakeCombination.slotFamilyCoeff WindingDatum sum_slotFamilyCoeff_mul_sum_mul_integral_orbital_eq_sum_prod_mul_windingDatum_coeff_of_forall_coeff_eq_of_smul_eq_map_partAt_of_ne_one_unweighted exists_windingDatum_forall_coeff_eq_mul_finsum_mul_prod_zpow_neg_mul_ideleNorm_mul_integral_orbital_of_smul_eq_map_partAt_of_ne_one_unweighted"
 p2m_open "AutomorphicForm"
 
-theorem map_satakePow {R S : Type*} [CommRing R] [CommRing S] (φ : R →+* S) :
-    ∀ (n : ℕ) (s e : R), φ (satakePow n s e) = satakePow n (φ s) (φ e)
-  | 0, s, e => by rw [satakePow_zero, satakePow_zero]; exact map_ofNat φ 2
-  | 1, s, e => by simp [satakePow]
-  | n + 2, s, e => by
-    rw [satakePow_add_two, satakePow_add_two, map_sub, map_mul, map_mul, map_satakePow φ (n + 1),
-      map_satakePow φ n]
-
-theorem satakePow_two_one : ∀ n : ℕ, satakePow n (2 : ℂ) 1 = 2
-  | 0 => rfl
-  | 1 => rfl
-  | n + 2 => by
-    rw [satakePow_add_two, satakePow_two_one (n + 1), satakePow_two_one n]
-    norm_num
-
 namespace SatakeCombination
 p2m_export "AutomorphicForm.SatakeCombination" "univWord slotDeg slotIndex slotFamilyCoeff"
 p2m_open "AutomorphicForm.SatakeCombination"
-
-theorem univWord_ne_zero (n k j : ℕ) : univWord n k j ≠ 0 := by
-  intro h
-  have h2 := congrArg (MvPolynomial.eval (![2, 1] : Fin 2 → ℂ)) h
-  rw [univWord, map_mul, map_pow, map_pow, map_pow, map_satakePow, MvPolynomial.eval_X, MvPolynomial.eval_X,
-    map_zero] at h2
-  simp only [Matrix.cons_val_zero, Matrix.cons_val_one, satakePow_two_one, one_pow, mul_one] at h2
-  exact absurd h2 (pow_ne_zero _ two_ne_zero)
-
-theorem slotIndex_nonempty (K L : Type) [Field K] [NumberField K] [Field L] [NumberField L] [Algebra K L]
-    (ws : ∀ v : HeightOneSpectrum (𝓞 K), v.Extension (𝓞 L)) (k j : HeightOneSpectrum (𝓞 K) → ℕ)
-    [DecidableEq (HeightOneSpectrum (𝓞 K))] (T : Finset (HeightOneSpectrum (𝓞 K))) :
-    (slotIndex K L ws k j T).Nonempty :=
-  Finset.pi_nonempty.mpr fun v _ => MvPolynomial.support_nonempty.mpr (univWord_ne_zero _ _ _)
 
 end SatakeCombination
 

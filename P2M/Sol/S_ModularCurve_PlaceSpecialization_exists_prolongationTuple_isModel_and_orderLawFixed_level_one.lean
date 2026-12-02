@@ -205,15 +205,6 @@ theorem isZeroSide_eq (P : PlaceSpecialization A q 1 data hKr k red hα hβ) :
 theorem reduceFst_eq (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
     (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) : P.reduceFst W = P.redFst W := rfl
 
-theorem reduceSnd_eq (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (1 * q))) : P.reduceSnd W = P.redSnd W := rfl
-
-theorem isStrictFst_eq (P : PlaceSpecialization A q 1 data hKr k red hα hβ) :
-    P.IsStrictFst = P.IsStrictTypeOne := rfl
-
-theorem isStrictSnd_eq (P : PlaceSpecialization A q 1 data hKr k red hα hβ) :
-    P.IsStrictSnd = P.IsStrictTypeTwo := rfl
-
 theorem eq_cusp_of_not_isAffineGeomPlace [DecidableEq (RatFunc k)]
     {v : Place k (modularFunctionFieldC k 1)} (hv : ¬ IsAffineGeomPlace k 1 v) :
     v = charLGeomPlaceEquiv k (RationalFunctionField.placeInfty k) := by

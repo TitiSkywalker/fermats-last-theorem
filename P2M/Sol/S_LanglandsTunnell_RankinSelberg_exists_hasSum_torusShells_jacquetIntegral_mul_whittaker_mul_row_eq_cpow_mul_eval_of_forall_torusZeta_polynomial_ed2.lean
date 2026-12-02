@@ -83,129 +83,10 @@ theorem isAddHaarMeasure_selfDualHaarAt :
   unfold selfDualHaarAt
   exact Measure.IsAddHaarMeasure.nnreal_smul _ (NNReal.rpow_pos hN).ne'
 
-theorem norm_psiLocal (x : F) : ‖psiLocal ℚ p x‖ = 1 := by
-
-  have key : ∀ y : F, ‖psiLocal ℚ p y‖ ≤ 1 := by
-    intro y
-    obtain ⟨n, hn⟩ := exists_valued_le_exp p y
-    have hK : IsCompact {z : F | Valued.v (z - 0) ≤ WithZero.exp (-(-(n : ℤ)))} := isCompact_setOf_valued_sub_le p 0 _
-    obtain ⟨M, hM⟩ := hK.exists_bound_of_continuousOn ((continuous_psiLocal (K := ℚ) (v := p)).continuousOn)
-    have hpow : ∀ m : ℕ, ‖psiLocal ℚ p y‖ ^ m ≤ M := by
-      intro m
-      have hmem : (m : F) * y ∈ {z : F | Valued.v (z - 0) ≤ WithZero.exp (-(-(n : ℤ)))} := by
-        simp only [Set.mem_setOf_eq, sub_zero, neg_neg, Valuation.map_mul]
-        calc Valued.v (m : F) * Valued.v y ≤ 1 * WithZero.exp (n : ℤ) := by
-              refine mul_le_mul' ?_ hn
-              have h := IsDedekindDomain.HeightOneSpectrum.coe_mem_adicCompletionIntegers (K := ℚ) p (m : 𝓞 ℚ)
-              rw [IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers] at h
-              simpa [map_natCast] using h
-          _ = WithZero.exp (n : ℤ) := one_mul _
-      have := hM _ hmem
-      rwa [show psiLocal ℚ p ((m : F) * y) = psiLocal ℚ p y ^ m by
-        rw [← nsmul_eq_mul, AddChar.map_nsmul_eq_pow], norm_pow] at this
-    by_contra hgt
-    rw [not_le] at hgt
-    obtain ⟨m, hm⟩ := pow_unbounded_of_one_lt M hgt
-    exact absurd (hpow m) (not_le.mpr hm)
-  have h1 := key x
-  have h2 := key (-x)
-  have hprod : psiLocal ℚ p x * psiLocal ℚ p (-x) = 1 := by
-    rw [← AddChar.map_add_eq_mul, add_neg_cancel, AddChar.map_zero_eq_one]
-  have hx0 : ‖psiLocal ℚ p x‖ ≠ 0 := by
-    intro h0
-    have := congrArg norm hprod
-    rw [norm_mul, h0, zero_mul, norm_one] at this
-    exact zero_ne_one this
-  have : ‖psiLocal ℚ p x‖ * ‖psiLocal ℚ p (-x)‖ = 1 := by rw [← norm_mul, hprod, norm_one]
-  nlinarith [norm_nonneg (psiLocal ℚ p x), norm_nonneg (psiLocal ℚ p (-x))]
-
-theorem isLocallyConstant_of_open_stabiliser {f : G2 → ℂ} (U : Subgroup G2) (hU : IsOpen (U : Set G2))
-    (hinv : ∀ k ∈ U, ∀ g : G2, f (g * k) = f g) : IsLocallyConstant f := by
-  rw [IsLocallyConstant.iff_eventually_eq]
-  intro g
-  have hopen : IsOpen ((fun u : G2 => g * u) '' (U : Set G2)) := (isOpenMap_mul_left g) _ hU
-  have hmem : g ∈ (fun u : G2 => g * u) '' (U : Set G2) := ⟨1, U.one_mem, mul_one g⟩
-  filter_upwards [hopen.mem_nhds hmem] with x hx
-  obtain ⟨u, hu, rfl⟩ := hx
-  exact hinv u hu g
-
-theorem exists_forall_higherUnitsAt_eq_one (χ : Fˣ →* ℂˣ) (hχ : IsLocallyConstant χ) :
-    ∃ c : ℕ, ∀ u ∈ higherUnitsAt ℚ p c, χ u = 1 := by
-  have hO : IsOpen {u : Fˣ | χ u = 1} := hχ.isOpen_fiber 1
-  obtain ⟨U, hU, hUO⟩ := (Units.isEmbedding_val₀ (G₀ := F)).isInducing.isOpen_iff.mp hO
-  have h1U : (1 : F) ∈ U := by
-    have h1 : (1 : Fˣ) ∈ Units.val ⁻¹' U := by
-      rw [hUO]
-      simp only [Set.mem_setOf_eq, map_one]
-    simpa using h1
-  obtain ⟨j, hj⟩ := exists_setOf_valued_sub_le_subset_of_isOpen p hU h1U
-  refine ⟨j.toNat + 1, fun u hu => ?_⟩
-  have hu2 := hu.2
-  rcases hu2 with h0 | hle
-  · omega
-  have hle' : Valued.v ((u : F) - 1) ≤ WithZero.exp (-j) := by
-    refine hle.trans (WithZero.exp_le_exp.mpr ?_)
-    have := Int.self_le_toNat j
-    push_cast
-    omega
-  have hmem : u ∈ Units.val ⁻¹' U := hj hle'
-  rw [hUO] at hmem
-  exact hmem
-
-theorem isOpen_valued_le_exp (n : ℕ) :
-    IsOpen {x : F | Valued.v x ≤ WithZero.exp (n : ℤ)} := by
-  have h : {x : F | Valued.v x ≤ WithZero.exp (n : ℤ)}
-      = {x : F | Valued.v (x - 0) ≤ WithZero.exp (- -(n : ℤ))} := by
-    simp only [sub_zero, neg_neg]
-  rw [h]
-  exact (isClopen_setOf_valued_sub_le p 0 (-(n : ℤ))).isOpen
-
-theorem exists_forall_valued_le_of_isCompact {S : Set F} (hS : IsCompact S) :
-    ∃ R : ℤ, ∀ x ∈ S, Valued.v x ≤ WithZero.exp R := by
-  have hcov : S ⊆ ⋃ n : ℕ, {x : F | Valued.v x ≤ WithZero.exp (n : ℤ)} := by
-    intro x _
-    obtain ⟨n, hn⟩ := exists_valued_le_exp p x
-    exact Set.mem_iUnion.mpr ⟨n, hn⟩
-  have hdir : Directed (· ⊆ ·) fun n : ℕ => {x : F | Valued.v x ≤ WithZero.exp (n : ℤ)} := by
-    intro a b
-    refine ⟨max a b, fun x hx => ?_, fun x hx => ?_⟩
-    · exact le_trans hx (WithZero.exp_le_exp.mpr (Nat.cast_le.mpr (le_max_left a b)))
-    · exact le_trans hx (WithZero.exp_le_exp.mpr (Nat.cast_le.mpr (le_max_right a b)))
-  obtain ⟨n, hn⟩ := hS.elim_directed_cover _ (isOpen_valued_le_exp p) hcov hdir
-  exact ⟨n, fun x hx => hn hx⟩
-
-theorem unipotent_eq_unipotentGL2 (x : F) : (unipotent x : G2) = unipotentGL2 x :=
-  Units.ext rfl
-
-theorem diagUnits2_eq_diagonal2 (a₁ a₂ : Fˣ) : (diagUnits2 a₁ a₂ : G2) = diagonal2 p ![a₁, a₂] := by
-  apply Units.ext
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [diagUnits2, diagonal2, Matrix.diagonal]
-
-theorem unipotent_mul_apply_one (x : F) (g : G2) (j : Fin 2) :
-    ((unipotent x * g : G2) : Matrix (Fin 2) (Fin 2) F) 1 j = (g : Matrix (Fin 2) (Fin 2) F) 1 j := by
-  rw [unipotent_eq_unipotentGL2, Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
-  simp [unipotentGL2_coe]
-
-theorem det_unipotent_mul (x : F) (g : G2) :
-    Matrix.GeneralLinearGroup.det (unipotent x * g) = Matrix.GeneralLinearGroup.det g := by
-  rw [map_mul]
-  have : Matrix.GeneralLinearGroup.det (unipotent x : G2) = 1 := by
-    apply Units.ext
-    rw [Matrix.GeneralLinearGroup.val_det_apply, unipotent_eq_unipotentGL2, unipotentGL2_coe, Matrix.det_fin_two_of]
-    simp
-  rw [this, one_mul]
-
 theorem diagUnits2_mul_apply_one (a₁ a₂ : Fˣ) (k : G2) (j : Fin 2) :
     ((diagUnits2 a₁ a₂ * k : G2) : Matrix (Fin 2) (Fin 2) F) 1 j = (a₂ : F) * (k : Matrix (Fin 2) (Fin 2) F) 1 j := by
   rw [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
   simp [coe_diagUnits2]
-
-theorem det_diagUnits2_mul (a₁ a₂ : Fˣ) (k : G2) :
-    ((Matrix.GeneralLinearGroup.det (diagUnits2 a₁ a₂ * k) : Fˣ) : F) =
-      (a₁ : F) * (a₂ : F) * ((Matrix.GeneralLinearGroup.det k : Fˣ) : F) := by
-  rw [map_mul, Units.val_mul, Matrix.GeneralLinearGroup.val_det_apply, coe_diagUnits2, Matrix.det_fin_two_of]
-  simp
 
 theorem valued_apply_le_one_of_mem {k : G2} (hk : k ∈ K₀) (i j : Fin 2) :
     Valued.v ((k : Matrix (Fin 2) (Fin 2) F) i j) ≤ 1 := by
@@ -250,12 +131,6 @@ theorem valued_det_eq_one_of_mem {k : G2} (hk : k ∈ K₀) :
   rw [hprod] at this
   exact lt_irrefl _ this
 
-theorem norm_det_eq_one_of_mem {k : G2} (hk : k ∈ K₀) :
-    ‖((Matrix.GeneralLinearGroup.det k : Fˣ) : F)‖ = 1 := by
-  have h := valued_det_eq_one_of_mem p hk
-  rw [NumberField.FinitePlace.norm_def, h, map_one]
-  rfl
-
 theorem exists_valued_row_eq_one_of_mem {k : G2} (hk : k ∈ K₀) :
     ∃ j : Fin 2, Valued.v ((k : Matrix (Fin 2) (Fin 2) F) 1 j) = 1 := by
   by_contra hne
@@ -278,45 +153,7 @@ theorem exists_valued_row_eq_one_of_mem {k : G2} (hk : k ∈ K₀) :
   rw [hdet] at this
   exact lt_irrefl _ this
 
-def rho : @Measure Fˣ (@Units.instMeasurableSpace F _ (localBorel ℚ p)) := by
-  letI := localBorel ℚ p
-  exact Measure.comap Units.val (mulMeasure (selfDualHaarAt ℚ p))
-
 def shell (n : ℤ) : Set Fˣ := {y : Fˣ | Valued.v (y : F) = WithZero.exp (-(n))}
-
-theorem iUnion_shell : ⋃ n : ℤ, shell p n = Set.univ := by
-  obtain ⟨-, huniq, -⟩ :=
-    LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
-  ext y
-  simp only [Set.mem_iUnion, Set.mem_univ, iff_true]
-  obtain ⟨n, hn, -⟩ := huniq y
-  exact ⟨n, hn⟩
-
-theorem pairwise_disjoint_shell : Pairwise (Function.onFun Disjoint (shell p)) := by
-  intro m n hmn
-  refine Set.disjoint_left.mpr fun y hym hyn => hmn ?_
-  simp only [shell, Set.mem_setOf_eq] at hym hyn
-  have := hym.symm.trans hyn
-  have := WithZero.exp_injective this
-  omega
-
-theorem measurableSet_shell (n : ℤ) :
-    @MeasurableSet Fˣ (@Units.instMeasurableSpace F _ (localBorel ℚ p)) (shell p n) := by
-  obtain ⟨hmeas, -⟩ :=
-    LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
-  exact hmeas n
-
-theorem rho_shell (n : ℤ) : rho p (shell p n) = rho p (shell p 0) := by
-  obtain ⟨-, -, hmass, -⟩ :=
-    LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
-  have := (hmass n).1
-  simpa [rho, shell] using this
-
-theorem rho_shell_lt_top : rho p (shell p 0) < ⊤ := by
-  obtain ⟨-, -, hmass, -⟩ :=
-    LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
-  have := (hmass 0).2.2
-  simpa [rho, shell] using this
 
 theorem norm_eq_of_mem_shell {n : ℤ} {y : Fˣ} (hy : y ∈ shell p n) :
     ‖(y : F)‖ = ((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ (-n) := by
@@ -326,185 +163,9 @@ theorem norm_eq_of_mem_shell {n : ℤ} {y : Fˣ} (hy : y ∈ shell p n) :
   rw [LanglandsTunnell.TateLocal.modulus_adicCompletion_eq_nnnorm] at h
   simpa using h
 
-theorem sigmaFinite_rho : SigmaFinite (rho p) := by
-  refine Measure.sigmaFinite_of_countable (Set.countable_range (shell p)) ?_ ?_
-  · rintro s ⟨n, rfl⟩
-    rw [rho_shell]
-    exact rho_shell_lt_top p
-  · rw [Set.sUnion_range, iUnion_shell]
-
-theorem lintegral_rho_eq_tsum (g : ℤ → ENNReal) (Gf : Fˣ → ENNReal)
-    (hG : ∀ (n : ℤ) (t : Fˣ), t ∈ shell p n → Gf t = g n) :
-    ∫⁻ t, Gf t ∂(rho p) = ∑' n : ℤ, g n * rho p (shell p 0) := by
-  letI := localBorel ℚ p
-  have h1 : ∫⁻ t, Gf t ∂(rho p) = ∫⁻ t in ⋃ n : ℤ, shell p n, Gf t ∂(rho p) := by
-    rw [iUnion_shell, Measure.restrict_univ]
-  rw [h1, lintegral_iUnion (measurableSet_shell p) (pairwise_disjoint_shell p)]
-  refine tsum_congr fun n => ?_
-  rw [setLIntegral_congr_fun (measurableSet_shell p n) (fun t ht => hG n t ht), setLIntegral_const, rho_shell]
-
-theorem tsum_shift (g : ℤ → ENNReal) (n₂ : ℤ) (c : ENNReal) :
-    ∑' n : ℤ, g (n - n₂) * c = ∑' n : ℤ, g n * c :=
-  (Equiv.subRight n₂).tsum_eq (fun n => g n * c)
-
-def Zf (γ : ℝ) (M : ℤ) (t : Fˣ) : ENNReal :=
-  if Valued.v (t : F) ≤ WithZero.exp M then ENNReal.ofReal (‖(t : F)‖ ^ γ) else 0
-
-def zg (γ : ℝ) (M : ℤ) (n : ℤ) : ENNReal :=
-  if -M ≤ n then ENNReal.ofReal ((((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ (-n)) ^ γ) else 0
-
-theorem Zf_eq_zg (γ : ℝ) (M n : ℤ) (t : Fˣ) (ht : t ∈ shell p n) : Zf p γ M t = zg p γ M n := by
-  have hv : Valued.v (t : F) = WithZero.exp (-n) := ht
-  have hiff : Valued.v (t : F) ≤ WithZero.exp M ↔ -M ≤ n := by rw [hv, WithZero.exp_le_exp]; omega
-  unfold Zf zg
-  rw [norm_eq_of_mem_shell p ht]
-  by_cases h : -M ≤ n
-  · rw [if_pos (hiff.mpr h), if_pos h]
-  · rw [if_neg (fun h' => h (hiff.mp h')), if_neg h]
-
 theorem one_lt_absNorm : (1 : ℝ) < ((Ideal.absNorm p.asIdeal : ℕ) : ℝ) := by
   have := NumberField.HeightOneSpectrum.one_lt_absNorm_nnreal p
   exact_mod_cast this
-
-theorem tsum_geometric_int_lt_top (c r : ENNReal) (hc : c ≠ ⊤) (hr : r < 1) (M : ℤ) :
-    ∑' n : ℤ, (if -M ≤ n then c * r ^ (n + M).toNat else 0) < ⊤ := by
-  have hinj : Function.Injective fun j : ℕ => (-M + j : ℤ) := fun a b h => by simpa using h
-  have hsupp : Function.support (fun n : ℤ => if -M ≤ n then c * r ^ (n + M).toNat else 0) ⊆
-      Set.range fun j : ℕ => (-M + j : ℤ) := by
-    intro n hn
-    rw [Function.mem_support] at hn
-    have hle : -M ≤ n := by
-      by_contra h
-      exact hn (if_neg h)
-    refine ⟨(n + M).toNat, ?_⟩
-    show (-M + ((n + M).toNat : ℤ)) = n
-    rw [Int.toNat_of_nonneg (by omega)]
-    ring
-  rw [← hinj.tsum_eq hsupp]
-  have : (fun j : ℕ => (if -M ≤ (-M + j : ℤ) then c * r ^ ((-M + j : ℤ) + M).toNat else 0)) = fun j : ℕ => c * r ^ j := by
-    funext j
-    rw [if_pos (by omega)]
-    congr 2
-    have : (-M + (j : ℤ) + M) = (j : ℤ) := by ring
-    rw [this, Int.toNat_natCast]
-  rw [this, ENNReal.tsum_mul_left, ENNReal.tsum_geometric]
-  exact ENNReal.mul_lt_top hc.lt_top (ENNReal.inv_lt_top.mpr (tsub_pos_iff_lt.mpr hr))
-
-theorem real_aux {Q : ℝ} (hQ : 0 < Q) (M n : ℤ) (h : -M ≤ n) :
-    Q ^ (-(n : ℝ)) = Q ^ (M : ℝ) * (Q⁻¹) ^ (n + M).toNat := by
-  have hk : ((n + M).toNat : ℝ) = (n : ℝ) + M := by
-    have : ((n + M).toNat : ℤ) = n + M := Int.toNat_of_nonneg (by omega)
-    exact_mod_cast this
-  rw [inv_pow, ← Real.rpow_natCast, hk, ← Real.rpow_neg (hQ.le), ← Real.rpow_add hQ]
-  congr 1
-  ring
-
-theorem zg_eq (γ : ℝ) (M n : ℤ) :
-    zg p γ M n = if -M ≤ n then
-      ENNReal.ofReal ((((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ γ) ^ (M : ℝ)) *
-        (ENNReal.ofReal ((((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ γ)⁻¹)) ^ (n + M).toNat else 0 := by
-  simp only [zg]
-  split_ifs with h
-  · have hq : (0 : ℝ) < ((Ideal.absNorm p.asIdeal : ℕ) : ℝ) := zero_lt_one.trans (one_lt_absNorm p)
-    have hqγ : (0 : ℝ) < (((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ γ) := Real.rpow_pos_of_pos hq γ
-    have e1 : (((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ (-n : ℤ)) ^ γ =
-        (((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ γ) ^ (-(n : ℝ)) := by
-      rw [← Real.rpow_intCast, ← Real.rpow_mul hq.le, mul_comm, Real.rpow_mul hq.le]
-      simp only [Int.cast_neg]
-    rw [e1, real_aux hqγ M n h, ENNReal.ofReal_mul (Real.rpow_nonneg hqγ.le _),
-      ENNReal.ofReal_pow (inv_nonneg.mpr hqγ.le)]
-  · rfl
-
-theorem tsum_zg_lt_top {γ : ℝ} (hγ : 0 < γ) (M : ℤ) : ∑' n : ℤ, zg p γ M n * rho p (shell p 0) < ⊤ := by
-  have hq1 := one_lt_absNorm p
-  have hr : ENNReal.ofReal ((((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ γ)⁻¹) < 1 := by
-    rw [ENNReal.ofReal_lt_one]
-    exact inv_lt_one_of_one_lt₀ (Real.one_lt_rpow hq1 hγ)
-  have heq : (fun n : ℤ => zg p γ M n * rho p (shell p 0)) = fun n : ℤ => (if -M ≤ n then
-      (ENNReal.ofReal ((((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ γ) ^ (M : ℝ)) * rho p (shell p 0)) *
-        (ENNReal.ofReal ((((Ideal.absNorm p.asIdeal : ℕ) : ℝ) ^ γ)⁻¹)) ^ (n + M).toNat else 0) := by
-    funext n
-    rw [zg_eq]
-    split_ifs
-    · ring
-    · rw [zero_mul]
-  rw [heq]
-  exact tsum_geometric_int_lt_top _ _ (ENNReal.mul_ne_top ENNReal.ofReal_ne_top (rho_shell_lt_top p).ne) hr M
-
-theorem lintegral_Zf_mul_inv_eq (γ : ℝ) (M : ℤ) (a : Fˣ) :
-    ∫⁻ t, Zf p γ M (t * a⁻¹) ∂(rho p) = ∑' n : ℤ, zg p γ M n * rho p (shell p 0) := by
-  obtain ⟨-, huniq, -⟩ :=
-    LanglandsTunnell.TateLocal.hasSum_setIntegral_shell_comap_val_mulMeasure_and_modulus_eq_of_valued_eq p
-  obtain ⟨n₂, hn₂, -⟩ := huniq a
-  have hn₂' : Valued.v (a : F) = WithZero.exp (-n₂) := hn₂
-  rw [lintegral_rho_eq_tsum p (fun n => zg p γ M (n - n₂)) (fun t => Zf p γ M (t * a⁻¹)) ?_]
-  · exact tsum_shift (zg p γ M) n₂ _
-  · intro n t ht
-    apply Zf_eq_zg
-    have ht' : Valued.v (t : F) = WithZero.exp (-n) := ht
-    show Valued.v (((t * a⁻¹ : Fˣ) : F)) = WithZero.exp (-(n - n₂))
-    rw [Units.val_mul, Units.val_inv_eq_inv_val, Valuation.map_mul, map_inv₀, ht', hn₂', ← WithZero.exp_neg,
-      ← WithZero.exp_add]
-    congr 1
-    ring
-
-theorem lintegral_Zf_eq (γ : ℝ) (M : ℤ) :
-    ∫⁻ t, Zf p γ M t ∂(rho p) = ∑' n : ℤ, zg p γ M n * rho p (shell p 0) := by
-  have := lintegral_Zf_mul_inv_eq p γ M 1
-  simpa using this
-
-theorem measurable_Zf (γ : ℝ) (M : ℤ) :
-    @Measurable Fˣ ENNReal (@Units.instMeasurableSpace F _ (localBorel ℚ p)) _ (Zf p γ M) := by
-  letI := localBorel ℚ p
-  haveI : BorelSpace F := borelSpace_localBorel ℚ p
-  have hval : Measurable (Units.val : Fˣ → F) := fun s hs => ⟨s, hs, rfl⟩
-  have hset : MeasurableSet {t : Fˣ | Valued.v (t : F) ≤ WithZero.exp M} := by
-    have : {t : Fˣ | Valued.v (t : F) ≤ WithZero.exp M} = Units.val ⁻¹' {x : F | Valued.v (x - 0) ≤ WithZero.exp (- -M)} := by
-      ext t; simp
-    rw [this]
-    exact hval (isClopen_setOf_valued_sub_le p 0 (-M)).isClosed.measurableSet
-  refine Measurable.ite hset ?_ measurable_const
-  exact ENNReal.measurable_ofReal.comp ((continuous_norm.measurable.comp hval).pow_const γ)
-
-theorem continuous_unipotentGL2 : Continuous fun x : F => (unipotentGL2 x : G2) := by
-  have hval : Continuous fun x : F => ((unipotentGL2 x : G2) : Matrix (Fin 2) (Fin 2) F) := by
-    refine continuous_matrix ?_
-    intro i j
-    fin_cases i <;> fin_cases j <;> simp [unipotentGL2_coe] <;> fun_prop
-  rw [Units.continuous_iff]
-  refine ⟨hval, ?_⟩
-  have : (fun x : F => (((unipotentGL2 x : G2)⁻¹ : G2) : Matrix (Fin 2) (Fin 2) F)) =
-      (fun x : F => ((unipotentGL2 x : G2) : Matrix (Fin 2) (Fin 2) F)) ∘ (fun x : F => -x) := by
-    funext x
-    simp only [Function.comp_apply]
-    rw [show (unipotentGL2 (-x) : G2) = (unipotentGL2 x)⁻¹ from by
-      apply eq_inv_of_mul_eq_one_left
-      rw [← unipotentGL2_add, neg_add_cancel, unipotentGL2_zero]]
-  rw [this]
-  exact hval.comp continuous_neg
-
-theorem continuous_diagUnits2 : Continuous fun a : Fˣ × Fˣ => (diagUnits2 a.1 a.2 : G2) := by
-  rw [Units.continuous_iff]
-  constructor
-  · refine continuous_matrix fun i j => ?_
-    fin_cases i <;> fin_cases j <;> simp [coe_diagUnits2]
-    · exact Units.continuous_val.comp continuous_fst
-    · exact continuous_const
-    · exact continuous_const
-    · exact Units.continuous_val.comp continuous_snd
-  · have : ∀ a : Fˣ × Fˣ, (((diagUnits2 a.1 a.2 : G2)⁻¹ : G2) : Matrix (Fin 2) (Fin 2) F) =
-        !![((a.1⁻¹ : Fˣ) : F), 0; 0, ((a.2⁻¹ : Fˣ) : F)] := fun a => rfl
-    simp_rw [this]
-    refine continuous_matrix fun i j => ?_
-    have h1 : Continuous fun a : Fˣ × Fˣ => ((a.1⁻¹ : Fˣ) : F) :=
-      Units.continuous_val.comp (continuous_inv.comp continuous_fst)
-    have h2 : Continuous fun a : Fˣ × Fˣ => ((a.2⁻¹ : Fˣ) : F) :=
-      Units.continuous_val.comp (continuous_inv.comp continuous_snd)
-    fin_cases i <;> fin_cases j
-    · simpa using h1
-    · simpa using continuous_const
-    · simpa using continuous_const
-    · simpa using h2
 
 theorem diagOne_eq_diagUnits2 (a : Fˣ) : (diagOne a : G2) = diagUnits2 a 1 := by
   apply Units.ext
@@ -512,11 +173,6 @@ theorem diagOne_eq_diagUnits2 (a : Fˣ) : (diagOne a : G2) = diagUnits2 a 1 := b
   show Matrix.diagonal ![(a : F), 1] = _
   ext i j
   fin_cases i <;> fin_cases j <;> simp
-
-theorem continuous_diagOne : Continuous fun a : Fˣ => (diagOne a : G2) := by
-  have : (fun a : Fˣ => (diagOne a : G2)) = fun a => diagUnits2 a 1 := funext (diagOne_eq_diagUnits2 p)
-  rw [this]
-  exact (continuous_diagUnits2 p).comp (continuous_id.prodMk continuous_const)
 
 theorem diagZ_mul_diagUnits2_one (ϖ : Fˣ) (d : ℤ) (u : Fˣ) :
     (diagZ (ϖ : F) ϖ.ne_zero d * diagUnits2 u 1 : G2) = diagOne (ϖ ^ d * u) := by
@@ -532,47 +188,6 @@ theorem diagZ_eq_diagOne (ϖ : Fˣ) (d : ℤ) : (diagZ (ϖ : F) ϖ.ne_zero d : G
   have := diagZ_mul_diagUnits2_one p ϖ d 1
   rwa [mul_one, show (diagUnits2 (1 : Fˣ) 1 : G2) = 1 from by
     apply Units.ext; rw [coe_diagUnits2]; ext i j; fin_cases i <;> fin_cases j <;> simp, mul_one] at this
-
-theorem diagUnits2_one_mul_apply_one (u : Fˣ) (k : G2) (j : Fin 2) :
-    ((diagUnits2 u 1 * k : G2) : Matrix (Fin 2) (Fin 2) F) 1 j = (k : Matrix (Fin 2) (Fin 2) F) 1 j := by
-  rw [diagUnits2_mul_apply_one]; simp
-
-theorem isLocalLevelOne_top_of_integral {m : Matrix (Fin 2) (Fin 2) F} (h : ∀ i j, Valued.v (m i j) ≤ 1) :
-    AdelicDock.IsLocalLevelOne (𝓞 ℚ) ℚ p ⊤ m := by
-  refine ⟨fun i j => (IsDedekindDomain.HeightOneSpectrum.mem_adicCompletionIntegers _ _ _).mpr (h i j), ?_, ?_⟩
-  · rw [AdelicLevel.idealBound_top]; exact h 1 0
-  · rw [AdelicLevel.idealBound_top]
-    calc Valued.v (m 1 1 - 1) ≤ max (Valued.v (m 1 1)) (Valued.v (1 : F)) := Valuation.map_sub _ _ _
-      _ ≤ 1 := max_le (h 1 1) (by simp)
-
-theorem diagUnits2_unit_mem {u : Fˣ} (hu : Valued.v (u : F) = 1) : (diagUnits2 u 1 : G2) ∈ K₀ := by
-  rw [AdelicDock.mem_localLevelOne_iff]
-  have hu' : Valued.v (((u⁻¹ : Fˣ)) : F) = 1 := by rw [Units.val_inv_eq_inv_val, map_inv₀, hu, inv_one]
-  constructor
-  · refine isLocalLevelOne_top_of_integral p fun i j => ?_
-    rw [coe_diagUnits2]
-    fin_cases i <;> fin_cases j <;> simp [hu]
-  · refine isLocalLevelOne_top_of_integral p fun i j => ?_
-    have : (((diagUnits2 u 1 : G2)⁻¹ : G2) : Matrix (Fin 2) (Fin 2) F) = !![((u⁻¹ : Fˣ) : F), 0; 0, ((1⁻¹ : Fˣ) : F)] := rfl
-    rw [this]
-    fin_cases i <;> fin_cases j <;> simp [hu, hu']
-
-theorem setIntegral_K0_mul_left_eq [MeasurableSpace G2] [BorelSpace G2] (μ₂ : Measure G2) [μ₂.IsMulLeftInvariant]
-    (f : G2 → ℂ) {t : G2} (ht : t ∈ K₀) :
-    ∫ k in ((K₀ : Subgroup G2) : Set G2), f (t * k) ∂μ₂ = ∫ k in ((K₀ : Subgroup G2) : Set G2), f k ∂μ₂ := by
-  have hK₀m : MeasurableSet ((K₀ : Subgroup G2) : Set G2) :=
-    (AdelicDock.isCompact_and_isOpen_localLevelOne ℚ p ⊤ top_ne_bot).2.measurableSet
-  rw [← integral_indicator hK₀m, ← integral_indicator hK₀m]
-  have h : (fun k : G2 => ((K₀ : Subgroup G2) : Set G2).indicator (fun k => f (t * k)) k) =
-      fun k : G2 => ((K₀ : Subgroup G2) : Set G2).indicator f (t * k) := by
-    funext k
-    by_cases hk : k ∈ ((K₀ : Subgroup G2) : Set G2)
-    · rw [Set.indicator_of_mem hk, Set.indicator_of_mem (Subgroup.mul_mem _ ht hk)]
-    · rw [Set.indicator_of_notMem hk, Set.indicator_of_notMem]
-      intro htk
-      exact hk (by simpa using Subgroup.mul_mem _ (Subgroup.inv_mem _ ht) htk)
-  rw [h]
-  exact integral_mul_left_eq_self _ t
 
 namespace SpanAux
 section Generic
@@ -699,37 +314,11 @@ theorem v_sub_le {x y : v.adicCompletion K} {γ : ℤᵐ⁰} (hx : Valued.v x �
     Valued.v (x - y) ≤ γ := by
   rw [sub_eq_add_neg]; exact v_add_le hx (by rwa [Valuation.map_neg])
 
-theorem v_mul_le {x y : v.adicCompletion K} {a b : ℤ} (hx : Valued.v x ≤ WithZero.exp a)
-    (hy : Valued.v y ≤ WithZero.exp b) : Valued.v (x * y) ≤ WithZero.exp (a + b) := by
-  rw [Valuation.map_mul, WithZero.exp_add]
-  exact mul_le_mul' hx hy
-
 theorem exp_neg_succ_lt_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) < (1 : ℤᵐ⁰) := by
   rw [← WithZero.exp_zero, WithZero.exp_lt_exp]; omega
 
 theorem exp_neg_succ_le_one (n : ℕ) : WithZero.exp (-((n : ℤ) + 1)) ≤ (1 : ℤᵐ⁰) :=
   (exp_neg_succ_lt_one n).le
-
-theorem exp_antitone_succ (n : ℕ) :
-    WithZero.exp (-(((n + 1 : ℕ) : ℤ) + 1)) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
-  rw [WithZero.exp_le_exp]; push_cast; omega
-
-theorem v_lt_one_iff (x : v.adicCompletion K) :
-    Valued.v x < 1 ↔ Valued.v x ≤ WithZero.exp (-1 : ℤ) := by
-  by_cases hx : Valued.v x = 0
-  · simp [hx]
-  · rw [← WithZero.exp_log hx, ← WithZero.exp_zero, WithZero.exp_lt_exp, WithZero.exp_le_exp]
-    omega
-
-theorem eq_zero_of_forall_v_le (x : v.adicCompletion K)
-    (h : ∀ n : ℕ, Valued.v x ≤ WithZero.exp (-((n : ℤ) + 1))) : x = 0 := by
-  by_contra hx
-  have hx' : Valued.v x ≠ 0 := by rwa [ne_eq, Valuation.zero_iff]
-  set L := WithZero.log (Valued.v x) with hL
-  have hxL : Valued.v x = WithZero.exp L := (WithZero.exp_log hx').symm
-  have := h ((-L).toNat)
-  rw [hxL, WithZero.exp_le_exp] at this
-  omega
 
 theorem v_eq_one_of_sub_one {x : v.adicCompletion K} {n : ℕ}
     (hx : Valued.v (x - 1) ≤ WithZero.exp (-((n : ℤ) + 1))) : Valued.v x = 1 := by
@@ -739,15 +328,6 @@ theorem v_eq_one_of_sub_one {x : v.adicCompletion K} {n : ℕ}
 
 theorem ne_zero_of_v_eq_one {x : v.adicCompletion K} (hx : Valued.v x = 1) : x ≠ 0 := by
   intro h; rw [h, Valuation.map_zero] at hx; exact zero_ne_one hx
-
-theorem v_inv_sub_one {x : v.adicCompletion K} {n : ℕ}
-    (hx : Valued.v (x - 1) ≤ WithZero.exp (-((n : ℤ) + 1))) :
-    Valued.v (x⁻¹ - 1) ≤ WithZero.exp (-((n : ℤ) + 1)) := by
-  have h1 := v_eq_one_of_sub_one hx
-  have hx0 := ne_zero_of_v_eq_one h1
-  have : x⁻¹ - 1 = x⁻¹ * (-(x - 1)) := by field_simp; ring
-  rw [this, Valuation.map_mul, Valuation.map_neg, map_inv₀, h1, inv_one, one_mul]
-  exact hx
 
 theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ WithZero.exp m} := by
   obtain ⟨ϖ, hϖ⟩ := exists_uniformizer K v
@@ -771,20 +351,6 @@ theorem isOpen_ball (m : ℤ) : IsOpen {x : v.adicCompletion K | Valued.v x ≤ 
   rw [hset]
   exact (Valued.isOpen_valuationSubring _).preimage (continuous_const_mul _)
 
-theorem exists_eq_zpow_mul (ϖ : v.adicCompletion K) (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ))
-    (y : v.adicCompletion K) (hy : y ≠ 0) :
-    ∃ (j : ℤ) (t : v.adicCompletion K), Valued.v t = 1 ∧ y = ϖ ^ j * t ∧
-      Valued.v y = WithZero.exp (-j) := by
-  have hϖ0 : ϖ ≠ 0 := uniformizer_ne_zero hϖ
-  have hy' : Valued.v y ≠ 0 := by rwa [ne_eq, Valuation.zero_iff]
-  set L := WithZero.log (Valued.v y) with hL
-  have hyL : Valued.v y = WithZero.exp L := (WithZero.exp_log hy').symm
-  refine ⟨-L, ϖ ^ L * y, ?_, ?_, ?_⟩
-  · rw [Valuation.map_mul, v_uniformizer_zpow hϖ, hyL, ← WithZero.exp_add, neg_add_cancel,
-      WithZero.exp_zero]
-  · rw [zpow_neg, ← mul_assoc, inv_mul_cancel₀ (zpow_ne_zero _ hϖ0), one_mul]
-  · rw [neg_neg, hyL]
-
 end Valuation
 
 section GLtwo
@@ -803,10 +369,6 @@ def lvl (n : ℕ) : ℤᵐ⁰ := WithZero.exp (-((n : ℤ) + 1))
 
 theorem lvl_le_one (n : ℕ) : lvl n ≤ 1 := exp_neg_succ_le_one n
 
-theorem lvl_lt_one (n : ℕ) : lvl n < 1 := exp_neg_succ_lt_one n
-
-theorem lvl_succ_le (n : ℕ) : lvl (n + 1) ≤ lvl n := exp_antitone_succ n
-
 theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : Valued.v y ≤ 1) :
     Valued.v (x * y) ≤ lvl n := by
   rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
@@ -814,10 +376,6 @@ theorem v_mul_le_lvl_left {n : ℕ} {x y : F} (hx : Valued.v x ≤ lvl n) (hy : 
 theorem v_mul_le_lvl_right {n : ℕ} {x y : F} (hx : Valued.v x ≤ 1) (hy : Valued.v y ≤ lvl n) :
     Valued.v (x * y) ≤ lvl n := by
   rw [Valuation.map_mul]; simpa using mul_le_mul' hx hy
-
-theorem v_le_one_of_sub_one_le {n : ℕ} {x : F} (hx : Valued.v (x - 1) ≤ lvl n) : Valued.v x ≤ 1 := by
-  have : x = (x - 1) + 1 := by ring
-  rw [this]; exact v_add_le (hx.trans (lvl_le_one n)) (by simp)
 
 structure IsCong (n : ℕ) (m : Mat) : Prop where
   h00 : Valued.v (m 0 0 - 1) ≤ lvl n
@@ -912,16 +470,6 @@ def congr (n : ℕ) : Subgroup G where
     exact hg.inv
 
 theorem mem_congr {n : ℕ} {g : G} : g ∈ congr K v n ↔ IsCong n (g : Mat) := Iff.rfl
-
-theorem congr_antitone (n : ℕ) : congr K v (n + 1) ≤ congr K v n := by
-  intro g hg
-  exact ⟨hg.h00.trans (lvl_succ_le n), hg.h01.trans (lvl_succ_le n), hg.h10.trans (lvl_succ_le n),
-    hg.h11.trans (lvl_succ_le n)⟩
-
-theorem congr_antitone' {m n : ℕ} (h : m ≤ n) : congr K v n ≤ congr K v m := by
-  induction h with
-  | refl => exact le_rfl
-  | step _ ih => exact (congr_antitone _).trans ih
 
 theorem isOpen_congr (n : ℕ) : IsOpen (congr K v n : Set G) := by
   have hc : ∀ i j : Fin 2, Continuous fun g : G => (g : Mat) i j := fun i j =>
@@ -1051,15 +599,6 @@ def lf (q : ℂ) (m : ℤ) (P : Polynomial ℂ) (s : ℂ) : ℂ := q ^ ((m : ℂ
 theorem X_zpow_eq (q : ℂ) (hq : q ≠ 0) (k : ℤ) (s : ℂ) : (q ^ (-s)) ^ k = q ^ (-(k : ℂ) * s) := by
   rw [← Complex.cpow_int_mul]; congr 1; ring
 
-theorem q_cpow_ne_zero (q : ℂ) (hq : q ≠ 0) (z : ℂ) : q ^ z ≠ 0 := by
-  rw [Complex.cpow_def]; simp [hq, Complex.exp_ne_zero]
-
-theorem lf_mul_Xzpow (q : ℂ) (hq : q ≠ 0) (m : ℤ) (P : Polynomial ℂ) (k : ℤ) (s : ℂ) :
-    (q ^ (-s)) ^ k * lf q m P s = lf q (m - k) P s := by
-  simp only [lf, X_zpow_eq q hq]
-  rw [← mul_assoc, ← Complex.cpow_add _ _ hq]
-  congr 2; push_cast; ring
-
 theorem lf_add (q : ℂ) (hq : q ≠ 0) (m₁ m₂ : ℤ) (P₁ P₂ : Polynomial ℂ) :
     ∃ (m : ℤ) (P : Polynomial ℂ), ∀ s : ℂ, lf q m₁ P₁ s + lf q m₂ P₂ s = lf q m P s := by
   refine ⟨max m₁ m₂, Polynomial.X ^ (max m₁ m₂ - m₁).toNat * P₁ + Polynomial.X ^ (max m₁ m₂ - m₂).toNat * P₂, fun s => ?_⟩
@@ -1072,15 +611,6 @@ theorem lf_add (q : ℂ) (hq : q ≠ 0) (m₁ m₂ : ℤ) (P₁ P₂ : Polynomia
     congr 2; push_cast; ring
   rw [key m₁ P₁ (le_max_left _ _), key m₂ P₂ (le_max_right _ _)]
 
-theorem lf_const_mul (q : ℂ) (c : ℂ) (m : ℤ) (P : Polynomial ℂ) (s : ℂ) : c * lf q m P s = lf q m (c • P) s := by
-  simp only [lf, Polynomial.eval_smul, smul_eq_mul]; ring
-
-theorem lf_poly_mul (q : ℂ) (R : Polynomial ℂ) (m : ℤ) (P : Polynomial ℂ) (s : ℂ) :
-    R.eval (q ^ (-s)) * lf q m P s = lf q m (R * P) s := by
-  simp only [lf, Polynomial.eval_mul]; ring
-
-theorem lf_zero (q : ℂ) (s : ℂ) : lf q 0 0 s = 0 := by simp [lf]
-
 theorem lf_finset_sum (q : ℂ) (hq : q ≠ 0) {ι : Type*} (t : Finset ι) (m : ι → ℤ) (P : ι → Polynomial ℂ) :
     ∃ (M : ℤ) (Q : Polynomial ℂ), ∀ s : ℂ, ∑ i ∈ t, lf q (m i) (P i) s = lf q M Q s := by
   classical
@@ -1090,51 +620,6 @@ theorem lf_finset_sum (q : ℂ) (hq : q ≠ 0) {ι : Type*} (t : Finset ι) (m :
       obtain ⟨M, Q, hMQ⟩ := ih
       obtain ⟨M', Q', h'⟩ := lf_add q hq (m a) M (P a) Q
       exact ⟨M', Q', fun s => by rw [Finset.sum_insert ha, hMQ s, h' s]⟩
-
-theorem tsum_int_eq_zero_add_finset_add_tail {f : ℤ → ℂ} (a b : ℤ) (hab : a ≤ b)
-    (hlo : ∀ n, n < a → f n = 0) (hf : Summable f) :
-    (Summable fun n : ℤ => if b ≤ n then f n else 0) ∧
-    ∑' n : ℤ, f n = ∑ n ∈ Finset.Ico a b, f n + ∑' n : ℤ, (if b ≤ n then f n else 0) := by
-  set g : ℤ → ℂ := fun n => if n ∈ Finset.Ico a b then f n else 0 with hg
-  set h : ℤ → ℂ := fun n => if b ≤ n then f n else 0 with hh
-  have hsplit : ∀ n, f n = g n + h n := by
-    intro n
-    simp only [hg, hh, Finset.mem_Ico]
-    by_cases h1 : n < a
-    · rw [hlo n h1, if_neg (by omega), if_neg (by omega), add_zero]
-    · by_cases h2 : n < b
-      · rw [if_pos ⟨by omega, h2⟩, if_neg (by omega), add_zero]
-      · rw [if_neg (by omega), if_pos (by omega), zero_add]
-  have hs1 : Summable g := by
-    apply summable_of_ne_finset_zero (s := Finset.Ico a b)
-    intro n hn; simp only [hg]; rw [if_neg hn]
-  have hs2 : Summable h := by
-    have : h = fun n => f n - g n := by funext n; rw [hsplit n]; ring
-    rw [this]; exact hf.sub hs1
-  refine ⟨hs2, ?_⟩
-  have hsum : HasSum f (∑' n, g n + ∑' n, h n) := by
-    have := hs1.hasSum.add hs2.hasSum
-    rwa [show (fun n => g n + h n) = f from funext fun n => (hsplit n).symm] at this
-  rw [hsum.tsum_eq, tsum_eq_sum (s := Finset.Ico a b) (fun n hn => by simp only [hg]; rw [if_neg hn])]
-  congr 1
-  exact Finset.sum_congr rfl fun n hn => by simp only [hg]; rw [if_pos hn]
-
-theorem hasSum_int_geometric_tail (r : ℂ) (hr0 : r ≠ 0) (hr : ‖r‖ < 1) (b : ℤ) (c : ℂ) :
-    HasSum (fun n : ℤ => if b ≤ n then c * r ^ n else 0) (c * r ^ b * (1 - r)⁻¹) := by
-  have hinj : Function.Injective fun j : ℕ => (b + j : ℤ) := fun x y h => by simpa using h
-  have hgeo := hasSum_geometric_of_norm_lt_one hr
-  have h2 : HasSum (fun j : ℕ => c * r ^ b * r ^ j) (c * r ^ b * (1 - r)⁻¹) := hgeo.mul_left (c * r ^ b)
-  have h3 : (fun j : ℕ => c * r ^ b * r ^ j) = (fun n : ℤ => if b ≤ n then c * r ^ n else 0) ∘ fun j : ℕ => (b + j : ℤ) := by
-    funext j
-    simp only [Function.comp_apply]
-    rw [if_pos (by omega), zpow_add₀ hr0, zpow_natCast]; ring
-  rw [h3] at h2
-  refine (hinj.hasSum_iff ?_).mp h2
-  intro n hn
-  have : ¬ b ≤ n := by
-    intro hle
-    exact hn ⟨(n - b).toNat, by simp only; rw [Int.toNat_of_nonneg (by omega)]; ring⟩
-  rw [if_neg this]
 
 end RAT22CORE
 

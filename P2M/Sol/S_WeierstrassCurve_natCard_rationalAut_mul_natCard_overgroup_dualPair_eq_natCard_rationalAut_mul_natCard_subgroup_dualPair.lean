@@ -40,14 +40,6 @@ theorem map_nsmul_zmultiples (n : ℕ) (P : G) :
     (AddSubgroup.zmultiples P).map (n • AddMonoidHom.id G) = AddSubgroup.zmultiples (n • P) := by
   rw [AddMonoidHom.map_zmultiples]; rfl
 
-theorem mem_map_nsmul_iff (n : ℕ) (A : AddSubgroup G) (T : G) :
-    T ∈ A.map (n • AddMonoidHom.id G) ↔ ∃ S ∈ A, n • S = T := by
-  simp only [AddSubgroup.mem_map, nsmul_id_apply]
-
-theorem map_nsmul_le (n : ℕ) (A : AddSubgroup G) : A.map (n • AddMonoidHom.id G) ≤ A := by
-  rintro T ⟨S, hS, rfl⟩
-  exact A.nsmul_mem hS n
-
 theorem addOrderOf_nsmul_of_mul {P : G} {m n : ℕ} (hn : n ≠ 0) (h : addOrderOf P = m * n) :
     addOrderOf (n • P) = m := by
   rw [addOrderOf_nsmul' P hn, h, Nat.gcd_eq_right (dvd_mul_left n m), Nat.mul_div_cancel _ (Nat.pos_of_ne_zero hn)]
@@ -218,12 +210,6 @@ theorem mem_torsion_iff (P : E.toAffine.Point) : P ∈ torsion E ℓ ↔ ℓ •
 
 theorem natCard_torsion (hℓκ : (ℓ : κ) ≠ 0) : Nat.card (torsion E ℓ) = ℓ ^ 2 :=
   WeierstrassCurve.card_torsion_of_isAlgClosed_light (K := κ) E hℓκ
-
-theorem comp_nsmul_id {A B : Type*} [AddCommGroup A] [AddCommGroup B] (f : A →+ B) (n : ℕ) :
-    f.comp (n • AddMonoidHom.id A) = (n • AddMonoidHom.id B).comp f := by
-  ext P
-  show f (n • P) = n • f P
-  rw [map_nsmul]
 
 section Pair
 
@@ -446,12 +432,6 @@ theorem mem_iff (u : Stab W A) (P : W.toAffine.Point) : u.1 P ∈ A ↔ P ∈ A 
 theorem inv_mem_iff (u : Stab W A) (P : W.toAffine.Point) : inv u P ∈ A ↔ P ∈ A := by
   rw [← mem_iff u, apply_inv]
 
-theorem map_inv_eq (u : Stab W A) : A.map (inv u) = A := by
-  ext P
-  constructor
-  · rintro ⟨Q, hQ, rfl⟩; exact (inv_mem_iff u Q).mpr hQ
-  · intro hP; exact ⟨u.1 P, (mem_iff u P).mpr hP, inv_apply u P⟩
-
 theorem comap_eq (u : Stab W A) : A.comap u.1 = A := by
   ext P; exact mem_iff u P
 
@@ -500,11 +480,6 @@ theorem map_fst_eq : C.map p.1.1 = C' := by
 
 def ovG : AddSubgroup E'.toAffine.Point := C.comap p.1.2
 
-theorem mem_ovG_iff (P : E'.toAffine.Point) : P ∈ ovG p ↔ p.1.2 P ∈ C := Iff.rfl
-
-theorem ker_le_ovG : p.1.2.ker ≤ ovG p := fun P hP => by
-  rw [mem_ovG_iff, AddMonoidHom.mem_ker.mp hP]; exact C.zero_mem
-
 include hℓ hℓκ hC in
 theorem natCard_ovG : Nat.card (ovG p) = N * ℓ := by
   have hrange : C ≤ p.1.2.range := by
@@ -551,8 +526,6 @@ section Projections
 def piD (p : Pairs E E' ℓ C C') : DD E E' ℓ C C' :=
   ⟨p.1.1.ker, p.2.2.2.2.2.1, p.1.1, p.2.1, p.1.2, p.2.2.1, rfl, p.2.2.2.1, p.2.2.2.2.1, p.2.2.2.2.2.2.1, p.2.2.2.2.2.2.2⟩
 
-theorem piD_val (p : Pairs E E' ℓ C C') : (piD p).1 = p.1.1.ker := rfl
-
 theorem piD_surjective : Function.Surjective (piD (E := E) (E' := E') (ℓ := ℓ) (C := C) (C' := C')) := by
   rintro ⟨D, hD, ψ, hψ, ψ', hψ', hker, hd, hd', hCC, hinj⟩
   refine ⟨⟨(ψ, ψ'), hψ, hψ', hd, hd', by show Nat.card ψ.ker = ℓ; rw [hker]; exact hD, hCC, hinj⟩, ?_⟩
@@ -569,8 +542,6 @@ theorem ovG_mem (p : Pairs E E' ℓ C C') :
     (ovG_map_N hℓ hℓκ hC p).symm, p.2.2.2.2.1, p.2.2.2.1, fun T hT => hT⟩
 
 def piC (p : Pairs E E' ℓ C C') : CC E E' N ℓ C C' := ⟨ovG p, ovG_mem hℓ hℓκ hC hC' p⟩
-
-theorem piC_val (p : Pairs E E' ℓ C C') : (piC hℓ hℓκ hC hC' p).1 = C.comap p.1.2 := rfl
 
 include hℓ hℓκ hC in
 theorem piC_surjective : Function.Surjective (piC (E := E) (E' := E') hℓ hℓκ hC hC') := by
@@ -660,9 +631,6 @@ def actD (u : Stab E' C') (p : Pairs E E' ℓ C C') : Pairs E E' ℓ C C' :=
       rw [this]; exact p.2.2.2.2.2.1,
     fun T hT => (Stab.mem_iff u _).mpr (p.2.2.2.2.2.2.1 T hT),
     fun T hT h0 => p.2.2.2.2.2.2.2 T hT (Stab.injective u ((h0.trans (map_zero u.1).symm)))⟩
-
-theorem actD_fst (u : Stab E' C') (p : Pairs E E' ℓ C C') : (actD u p).1.1 = u.1.comp p.1.1 := rfl
-theorem actD_snd (u : Stab E' C') (p : Pairs E E' ℓ C C') : (actD u p).1.2 = p.1.2.comp (Stab.inv u) := rfl
 
 theorem piD_actD (u : Stab E' C') (p : Pairs E E' ℓ C C') : piD (actD u p) = piD p := by
   apply Subtype.ext

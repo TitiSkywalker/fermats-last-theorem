@@ -49,16 +49,6 @@ theorem mem_of_isIntegral {O E : Type*} [CommRing O] [Field E] [Algebra O E]
   rw [← hz]
   exact z.2
 
-theorem not_mem_nonunits_of_isUnit {O E : Type*} [CommRing O] [Field E] [Algebra O E]
-    (V : ValuationSubring E) (hOV : ∀ x : O, algebraMap O E x ∈ V) {x : O} (hx : IsUnit x) :
-    algebraMap O E x ∉ V.nonunits := by
-  obtain ⟨u, rfl⟩ := hx
-  intro hmem
-  have hunit : IsUnit (⟨algebraMap O E ↑u, hOV ↑u⟩ : ↥V) :=
-    (Units.map ((algebraMap O E).codRestrict V.toSubring hOV : O →* ↥V) u).isUnit
-  have hmem' := (ValuationSubring.coe_mem_nonunits_iff (a := ⟨algebraMap O E ↑u, hOV ↑u⟩)).mp hmem
-  exact (IsLocalRing.mem_maximalIdeal _ |>.mp hmem') hunit
-
 theorem inv_not_mem_of_mem_nonunits {E : Type*} [Field E] (V : ValuationSubring E) {x : E}
     (hx : x ∈ V.nonunits) (hx0 : x ≠ 0) : x⁻¹ ∉ V := by
   intro hinv

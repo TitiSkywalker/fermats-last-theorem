@@ -146,32 +146,6 @@ theorem coefficientFn_twist (lam₁ lam₂ : Fin 3 → ((p.adicCompletion ℚ)ˣ
   have := tw_ne_zero p η k
   field_simp
 
-theorem twist_mem_gl3CyclicSubspace (η : (p.adicCompletion ℚ)ˣ →* ℂˣ) {W W' : LocalGL3 p → ℂ}
-    (hW' : W' ∈ gl3CyclicSubspace W) :
-    (fun g => tw p η g * W' g) ∈ gl3CyclicSubspace (fun g => tw p η g * W g) := by
-  induction hW' using Submodule.span_induction with
-  | mem x hx =>
-    obtain ⟨h, rfl⟩ := hx
-    have : (fun g => tw p η g * gl3AmbientRightTranslate (R := ℂ) h W g) =
-        (tw p η h)⁻¹ • gl3AmbientRightTranslate (R := ℂ) h (fun g => tw p η g * W g) := by
-      funext g
-      simp only [gl3AmbientRightTranslate_apply, Pi.smul_apply, smul_eq_mul, tw_mul]
-      have := tw_ne_zero p η h
-      field_simp
-    rw [this]
-    exact Submodule.smul_mem _ _ (Submodule.subset_span ⟨h, rfl⟩)
-  | zero =>
-    have : (fun g => tw p η g * (0 : LocalGL3 p → ℂ) g) = 0 := by funext g; simp
-    rw [this]; exact Submodule.zero_mem _
-  | add x y _ _ hx hy =>
-    have : (fun g => tw p η g * (x + y) g) = (fun g => tw p η g * x g) + (fun g => tw p η g * y g) := by
-      funext g; simp only [Pi.add_apply]; ring
-    rw [this]; exact Submodule.add_mem _ hx hy
-  | smul a x _ hx =>
-    have : (fun g => tw p η g * (a • x) g) = a • (fun g => tw p η g * x g) := by
-      funext g; simp only [Pi.smul_apply, smul_eq_mul]; ring
-    rw [this]; exact Submodule.smul_mem _ _ hx
-
 theorem eventually_valued_sub_le (c : p.adicCompletion ℚ) (n : ℕ) :
     ∀ᶠ y in 𝓝 c, Valued.v (y - c) ≤ WithZero.exp (-(n : ℤ)) := by
   obtain ⟨π, hπ⟩ : ∃ π : p.adicCompletion ℚ, Valued.v π = WithZero.exp (-(1 : ℤ)) :=

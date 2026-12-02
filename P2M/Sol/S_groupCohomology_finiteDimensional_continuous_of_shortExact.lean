@@ -276,25 +276,6 @@ include hφ hex hsm in
 lemma delta₁_πlc (c : levelCocycles₁ r C) : delta₁ r φ ψ hφ hψ hex hsm (πlc r C c) = δlc φ ψ hφ hψ hex hsm c :=
   delta₁Fun_πlc φ ψ hφ hψ hex hsm c
 
-include hφ hex hsm in
-
-lemma exact_delta₁ : Function.Exact (mapH1 r ψ) (delta₁ r φ ψ hφ hψ hex hsm) := by
-  intro y
-  obtain ⟨c, rfl⟩ := πlc_surjective C y
-  rw [delta₁_πlc, δlc_eq_zero_iff,
-    groupCohomology.deltaCochain1_mem_levelCoboundaries2_iff r φ ψ hφ hψ hex hsm (c : cocycles₁ C) c.2]
-  constructor
-  · rintro ⟨b, hb, hcb⟩
-    refine ⟨⟨(H1π B).hom b, H1π_mem_continuousH1 r B hb⟩, Subtype.ext ?_⟩
-    rw [coe_mapH1, Submodule.coe_mk, map_hom_H1π_hom, coe_πlc, H1π_hom_eq_iff, coe_mapCocycles₁_id]
-    simpa only [neg_sub] using neg_mem hcb
-  · rintro ⟨y, hy⟩
-    obtain ⟨b, hb, hby⟩ := exists_rep y
-    refine ⟨b, hb, ?_⟩
-    have := congrArg Subtype.val hy
-    rw [coe_mapH1, ← hby, map_hom_H1π_hom, coe_πlc, H1π_hom_eq_iff, coe_mapCocycles₁_id] at this
-    simpa only [neg_sub] using neg_mem this
-
 lemma coe_levelCocycles₂Map_id (x : levelCocycles₂ r A) :
     (levelCocycles₂Map (MonoidHom.id G) (fun _ => rfl) φ.hom.toLinearMap (fun g a => Rep.hom_comm_apply φ g a) x
       : G × G → B) = φ.hom ∘ (x : G × G → A) :=

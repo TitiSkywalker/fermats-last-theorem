@@ -51,8 +51,6 @@ def eqFun : Submodule k (Z → N) where
     rw [hF h z, map_smul]
 
 variable {Z N}
-lemma mem_eqFun (F : Z → N) : F ∈ eqFun Z N ↔ ∀ (h : H) (z : Z), F (h • z) = N.ρ h (F z) := Iff.rfl
-
 end EqFun
 
 section PermTensor
@@ -204,11 +202,6 @@ lemma invariants_res_eq (Y : Rep.{0} k H) : (Rep.res φ Y).ρ.invariants = Y.ρ.
   · intro h x; obtain ⟨g, rfl⟩ := hφ x; exact h g
   · intro h g; exact h (φ g)
 
-include hφ in
-lemma finrank_invariants_res_eq (Y : Rep.{0} k H) :
-    Module.finrank k (Rep.res φ Y).ρ.invariants = Module.finrank k Y.ρ.invariants := by
-  rw [invariants_res_eq φ hφ]
-
 lemma invariants_res_tensor (T M : Rep.{0} k H) :
     (Rep.res φ T ⊗ Rep.res φ M : Rep.{0} k G).ρ.invariants = (Rep.res φ (T ⊗ M)).ρ.invariants := by
   ext v
@@ -281,8 +274,6 @@ lemma W_stable (q : ℕ) : ∀ (σ : K ≃ₐ[E] K) (w : HeightOneSpectrum (𝓞
 
 noncomputable scoped instance mulActionW (q : ℕ) : MulAction (K ≃ₐ[E] K) ↥(W K q) := subsetMulAction (W K q) (W_stable E K q)
 
-lemma coe_smul_W (q : ℕ) (σ : K ≃ₐ[E] K) (w : ↥(W K q)) : ((σ • w : ↥(W K q)) : HeightOneSpectrum (𝓞 K)) = σ • (w : HeightOneSpectrum (𝓞 K)) := rfl
-
 theorem finite_W {q : ℕ} (hq : q ≠ 0) : Finite ↥(W K q) := by
   have hI : (Ideal.span {((q : 𝓞 K))} : Ideal (𝓞 K)) ≠ 0 := by
     rw [Ne, Ideal.zero_eq_bot, Ideal.span_singleton_eq_bot]
@@ -314,9 +305,6 @@ lemma placesAbove_stable (S : Finset (HeightOneSpectrum (𝓞 E))) :
 noncomputable scoped instance mulActionPlacesAbove (S : Finset (HeightOneSpectrum (𝓞 E))) :
     MulAction (K ≃ₐ[E] K) ↥(NumberField.SUnits.placesAbove E K S) :=
   subsetMulAction _ (placesAbove_stable E K S)
-
-lemma coe_smul_placesAbove (S : Finset (HeightOneSpectrum (𝓞 E))) (σ : K ≃ₐ[E] K) (w : ↥(NumberField.SUnits.placesAbove E K S)) :
-    ((σ • w : ↥(NumberField.SUnits.placesAbove E K S)) : HeightOneSpectrum (𝓞 K)) = σ • (w : HeightOneSpectrum (𝓞 K)) := rfl
 
 end FinitePlaces
 p2m_reactivate "P2MW.S_NumberField_LevelArith_finrank_invariants_unitsModP_tensor_add_finrank_invariants_eq.EqH"

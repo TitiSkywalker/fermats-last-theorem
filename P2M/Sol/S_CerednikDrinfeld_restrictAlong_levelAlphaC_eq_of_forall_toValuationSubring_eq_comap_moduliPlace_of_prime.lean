@@ -92,52 +92,6 @@ theorem restrictAlong_levelAlphaC_eq_of_toValuationSubring_eq
 section Adelic
 variable {a b : ℚ}
 
-theorem mul_mem_finiteAdeleBox {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    {x y : ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ}
-    (hx : x ∈ Submodule.finiteAdeleBox Λ) (hy : y ∈ Submodule.finiteAdeleBox Λ) :
-    x * y ∈ Submodule.finiteAdeleBox Λ := by
-  induction hy using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨z, hz, c, hc, rfl⟩ := hy
-    induction hx using AddSubgroup.closure_induction with
-    | mem x hx =>
-      obtain ⟨z', hz', c', hc', rfl⟩ := hx
-      refine AddSubgroup.subset_closure ⟨z' * z, hΛ.mul_mem hz' hz, c' * c, fun v => ?_, ?_⟩
-      · exact mul_mem (hc' v) (hc v)
-      · rw [Algebra.TensorProduct.tmul_mul_tmul]
-    | zero => rw [zero_mul]; exact zero_mem _
-    | add u w _ _ hu hw => rw [add_mul]; exact add_mem hu hw
-    | neg u _ hu =>
-      convert neg_mem hu using 1
-      exact neg_mul u _
-  | zero => rw [mul_zero]; exact zero_mem _
-  | add u w _ _ hu hw => rw [mul_add]; exact add_mem hu hw
-  | neg u _ hu =>
-    convert neg_mem hu using 1
-    exact mul_neg x u
-
-theorem ofFiniteIdele_le_of_inv_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    (g g' : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ)
-    (h : ((g⁻¹ * g' : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ Submodule.finiteAdeleBox Λ) :
-    Submodule.ofFiniteIdele Λ g' ≤ Submodule.ofFiniteIdele Λ g := by
-  intro z hz
-  rw [Submodule.mem_ofFiniteIdele_iff, AddSubgroup.mem_map] at hz ⊢
-  obtain ⟨w, hw, hwz⟩ := hz
-  refine ⟨((g⁻¹ * g' : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)) * w, mul_mem_finiteAdeleBox hΛ h hw, ?_⟩
-  rw [AddMonoidHom.coe_mulLeft] at hwz ⊢
-  rw [← hwz, Units.val_mul, mul_assoc, Units.mul_inv_cancel_left]
-
-theorem smul_mem_ofFiniteIdele_of_smul_inv_mul_mem {Λ : Submodule ℤ ℍ[ℚ, a, b]} (hΛ : IsOrder Λ)
-    (g g' : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (c : ℚ)
-    (h : c • ((g'⁻¹ * g : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)) ∈ Submodule.finiteAdeleBox Λ)
-    {z : ℍ[ℚ, a, b]} (hz : z ∈ Submodule.ofFiniteIdele Λ g) : c • z ∈ Submodule.ofFiniteIdele Λ g' := by
-  rw [Submodule.mem_ofFiniteIdele_iff, AddSubgroup.mem_map] at hz ⊢
-  obtain ⟨w, hw, hwz⟩ := hz
-  refine ⟨(c • ((g'⁻¹ * g : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) : (ℍ[ℚ, a, b] ⊗[ℚ] IsDedekindDomain.FiniteAdeleRing (𝓞 ℚ) ℚ))) * w, mul_mem_finiteAdeleBox hΛ h hw, ?_⟩
-  rw [AddMonoidHom.coe_mulLeft] at hwz ⊢
-  rw [smul_mul_assoc, mul_smul_comm, Units.val_mul, mul_assoc, Units.mul_inv_cancel_left, hwz,
-    TensorProduct.smul_tmul']
-
 end Adelic
 
 theorem exists_nsmul_subgroup {G : Type*} [AddCommGroup G] (K : AddSubgroup G) (N q : ℕ) [NeZero N] [NeZero q]

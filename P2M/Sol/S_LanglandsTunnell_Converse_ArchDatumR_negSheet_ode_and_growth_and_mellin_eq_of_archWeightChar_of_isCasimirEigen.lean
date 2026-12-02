@@ -122,14 +122,6 @@ theorem W_diagOne_neg (D : ArchDatumR P) {y : ℝ} (hy : 0 < y) :
   have hs : 0 < Real.sqrt y := Real.sqrt_pos.2 hy
   rw [← sqrt_smul_ray hy, D.central_law _ _ hs.ne', centralChar_of_pos _ hs, abs_of_pos hs]
 
-theorem sqrt_cpow_mul_sqrt_ne_zero {y : ℝ} (hy : 0 < y) :
-    ((Real.sqrt y : ℝ) : ℂ) ^ P.centralExponent * ((Real.sqrt y : ℝ) : ℂ) ≠ 0 := by
-  have hs : 0 < Real.sqrt y := Real.sqrt_pos.2 hy
-  have h0 : ((Real.sqrt y : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.2 hs.ne'
-  refine mul_ne_zero ?_ h0
-  rw [Ne, cpow_eq_zero_iff]
-  exact fun hh => h0 hh.1
-
 theorem negSheet_growth (D : ArchDatumR P) :
     ∃ C N : ℝ, ∀ y : ℝ, 1 ≤ y → ‖D.W !![-Real.sqrt y, 0; 0, (Real.sqrt y)⁻¹]‖ ≤ C * y ^ N := by
   obtain ⟨C, hC⟩ := D.decay_top 0 0

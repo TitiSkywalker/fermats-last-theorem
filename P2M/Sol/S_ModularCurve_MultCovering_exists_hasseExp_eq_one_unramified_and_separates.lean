@@ -129,9 +129,6 @@ theorem mem_maximalIdeal_of_ord_pos (v : Place K F) {g : F} (hg : g ∈ v.toValu
 theorem mem_of_ord_pos (v : Place K F) {g : F} (h : 0 < v.ord g) : g ∈ v.toValuationSubring :=
   v.mem_toValuationSubring_of_ord_nonneg_alt (ne_zero_of_ord_ne_zero v h.ne') h.le
 
-theorem ord_algebraMap' (v : Place K F) {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 :=
-  (Place.hasValue_algebraMap v c).ord_eq_zero hc
-
 namespace HasValue
 
 private theorem _root_.P2MF2J.HasValue.add {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
@@ -175,108 +172,12 @@ variable (k : Type*) [Field k] [DecidableEq k]
 
 noncomputable abbrev jB : ↥(modularFunctionFieldC k 1) := ⟨jqModC k, jqModC_mem k 1⟩
 
-theorem ratFuncEquiv_algebraMap (Q : k[X]) :
-    (ratFuncEquivCharLOneC k).toRingEquiv (algebraMap k[X] (RatFunc k) Q) = aeval (jB k) Q := by
-  apply Subtype.ext
-  change ((IntermediateField.equivOfEq (modularFunctionFieldC_one k).symm
-      (RatFunc.algEquivOfTranscendental (jqModC k) _
-        (algebraMap (Polynomial k) (RatFunc k) Q)) :
-          ↥(modularFunctionFieldC k 1)) : LaurentSeries k) = _
-  have hcoe : ∀ (h : IntermediateField.adjoin k {jqModC k} = modularFunctionFieldC k 1)
-      (x : ↥(IntermediateField.adjoin k {jqModC k})),
-      ((IntermediateField.equivOfEq h x : ↥(modularFunctionFieldC k 1)) : LaurentSeries k)
-        = (x : LaurentSeries k) := fun _ _ => rfl
-  rw [hcoe, RatFunc.algEquivOfTranscendental_algebraMap]
-  have e1 : (((aeval (IntermediateField.AdjoinSimple.gen k (jqModC k)) Q :
-      ↥(IntermediateField.adjoin k {jqModC k})) : LaurentSeries k)) = aeval (jqModC k) Q := by
-    rw [show (((aeval (IntermediateField.AdjoinSimple.gen k (jqModC k)) Q :
-        ↥(IntermediateField.adjoin k {jqModC k})) : LaurentSeries k))
-        = (IntermediateField.val _) (aeval (IntermediateField.AdjoinSimple.gen k (jqModC k)) Q) from rfl,
-      ← Polynomial.aeval_algHom_apply]
-    rfl
-  have e2 : (((aeval (jB k) Q : ↥(modularFunctionFieldC k 1)) : LaurentSeries k)) = aeval (jqModC k) Q := by
-    rw [show (((aeval (jB k) Q : ↥(modularFunctionFieldC k 1)) : LaurentSeries k))
-        = (IntermediateField.val _) (aeval (jB k) Q) from rfl, ← Polynomial.aeval_algHom_apply]
-    rfl
-  exact e1.trans e2.symm
-
-theorem ord_charLGeomPlaceOfPoint_aeval (a : k) (Q : k[X]) (hQ : Q ≠ 0) :
-    (charLGeomPlaceOfPoint k a).ord (aeval (jB k) Q) = Q.rootMultiplicity a := by
-  have hplace : charLGeomPlaceOfPoint k a
-      = Place.congrRingEquiv (ratFuncEquivCharLOneC k).toRingEquiv
-          (fun x => (ratFuncEquivCharLOneC k).commutes x) (RationalFunctionField.placeOfPoint k a) := rfl
-  rw [hplace, ← ratFuncEquiv_algebraMap, Place.ord_congrRingEquiv,
-    RationalFunctionField.ord_placeOfPoint_algebraMap a hQ]
-
-theorem aeval_jB_ne_zero (Q : k[X]) (hQ : Q ≠ 0) : aeval (jB k) Q ≠ 0 := by
-  intro h
-  apply hQ
-  have h' : aeval (jqModC k) Q = 0 := by
-    have := congrArg (IntermediateField.val (modularFunctionFieldC k 1)) h
-    rw [← Polynomial.aeval_algHom_apply, map_zero] at this
-    exact this
-  exact (transcendental_iff.mp (transcendental_jqModC k)) Q h'
-
 theorem hasValue_jB (a : k) : (charLGeomPlaceOfPoint k a).HasValue (jB k) a := by
   apply hasValue_of_ord_sub_algebraMap_pos
   have h := ModularCurve.ord_charLGeomPlaceOfPoint_jqModC_sub_algebraMap k a a
   rw [if_pos rfl] at h
   change (charLGeomPlaceOfPoint k a).ord (jB k - algebraMap k ↥(modularFunctionFieldC k 1) a) = 1 at h
   omega
-
-theorem hasValue_aeval (a : k) (Q : k[X]) :
-    (charLGeomPlaceOfPoint k a).HasValue (aeval (jB k) Q) (Q.eval a) := by
-  induction Q using Polynomial.induction_on' with
-  | add p q hp hq =>
-    rw [Polynomial.aeval_add, eval_add]
-    exact P2MF2J.HasValue.add hp hq
-  | monomial n c =>
-    rw [Polynomial.aeval_monomial, Polynomial.eval_monomial]
-    refine Place.HasValue.mul (Place.hasValue_algebraMap _ c) ?_
-    induction n with
-    | zero => rw [pow_zero, pow_zero]; exact Place.hasValue_one _
-    | succ n ih => rw [pow_succ, pow_succ]; exact Place.HasValue.mul ih (hasValue_jB k a)
-
-theorem hasValue_aeval_mul_inv (a : k) (Q R : k[X]) (hR : R.eval a ≠ 0) :
-    (charLGeomPlaceOfPoint k a).HasValue (aeval (jB k) Q * (aeval (jB k) R)⁻¹) (Q.eval a * (R.eval a)⁻¹) :=
-  Place.HasValue.mul (hasValue_aeval k a Q) ((hasValue_aeval k a R).inv hR)
-
-theorem aeval_mul_inv_sub_algebraMap (a : k) (Q R : k[X]) (hR : R.eval a ≠ 0) :
-    aeval (jB k) Q * (aeval (jB k) R)⁻¹ - algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a * (R.eval a)⁻¹)
-      = aeval (jB k) (C (R.eval a) * Q - C (Q.eval a) * R)
-          * (aeval (jB k) R * algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a))⁻¹ := by
-  have hR' : aeval (jB k) R ≠ 0 := by
-    intro h0
-    have := (hasValue_aeval k a R).ne_zero hR
-    exact this h0
-  have hc : algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a) ≠ 0 := (_root_.map_ne_zero _).mpr hR
-  have e1 : aeval (jB k) (C (R.eval a) * Q - C (Q.eval a) * R)
-      = algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a) * aeval (jB k) Q
-        - algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a) * aeval (jB k) R := by
-    rw [Polynomial.aeval_sub, Polynomial.aeval_mul, Polynomial.aeval_mul, Polynomial.aeval_C, Polynomial.aeval_C]
-  have e2 : algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a * (R.eval a)⁻¹)
-      = algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a)
-        * (algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a))⁻¹ := by
-    rw [_root_.map_mul, map_inv₀]
-  rw [e1, e2]
-  field_simp
-
-theorem ord_aeval_mul_inv_sub_value (a : k) (Q R : k[X]) (hR : R.eval a ≠ 0)
-    (hN : C (R.eval a) * Q - C (Q.eval a) * R ≠ 0) :
-    (charLGeomPlaceOfPoint k a).ord
-        (aeval (jB k) Q * (aeval (jB k) R)⁻¹
-          - algebraMap k ↥(modularFunctionFieldC k 1) (Q.eval a * (R.eval a)⁻¹))
-      = (C (R.eval a) * Q - C (Q.eval a) * R).rootMultiplicity a := by
-  have hR0 : R ≠ 0 := by rintro rfl; exact hR (eval_zero)
-  have hR' : aeval (jB k) R ≠ 0 := aeval_jB_ne_zero k R hR0
-  have hc : algebraMap k ↥(modularFunctionFieldC k 1) (R.eval a) ≠ 0 := (_root_.map_ne_zero _).mpr hR
-  have hN' : aeval (jB k) (C (R.eval a) * Q - C (Q.eval a) * R) ≠ 0 := aeval_jB_ne_zero k _ hN
-  rw [aeval_mul_inv_sub_algebraMap k a Q R hR,
-    (charLGeomPlaceOfPoint k a).ord_mul hN' (inv_ne_zero (mul_ne_zero hR' hc)),
-    (charLGeomPlaceOfPoint k a).ord_inv, (charLGeomPlaceOfPoint k a).ord_mul hR' hc,
-    ord_charLGeomPlaceOfPoint_aeval k a _ hN, ord_charLGeomPlaceOfPoint_aeval k a R hR0, ord_algebraMap' _ hR,
-    Polynomial.rootMultiplicity_eq_zero (fun h : IsRoot R a => hR h)]
-  simp
 
 end JLine
 
@@ -482,14 +383,6 @@ open AlgebraicCurve IsLocalRing
 
 section GenericHelpers
 
-theorem evalAt_mul_D {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F)
-    (hv : v.IsRational) {f g : F} (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f * g) = v.evalAt f * v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [v.algebraMap_evalAt hv (mul_mem hf hg), map_mul, v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_mul]
-  rfl
-
 theorem evalAt_algebraMap_D {K F : Type*} [Field K] [Field F] [Algebra K F]
     (v : Place K F) (a : K) : v.evalAt (algebraMap K F a) = a := by
   rw [v.evalAt_of_mem (v.algebraMap_mem' a)]
@@ -498,78 +391,6 @@ theorem evalAt_algebraMap_D {K F : Type*} [Field K] [Field F] [Algebra K F]
   rw [h, ← IsLocalRing.ResidueField.algebraMap_eq, ← IsScalarTower.algebraMap_apply,
     v.residueInv_algebraMap]
 
-theorem chart_isUnit_of_residue_ne_zero_D
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0) :
-    IsUnit (⟨f, hf⟩ : C.integers) := by
-  by_contra hnu
-  apply hres
-  have : (⟨f, hf⟩ : C.integers) ∈ RingHom.ker C.residue := by
-    rw [C.ker_residue]; exact (IsLocalRing.mem_maximalIdeal _).2 hnu
-  exact this
-
-theorem vs_inv_mem_of_isUnit_D {F : Type*} [Field F] {O : ValuationSubring F} {x : F}
-    (hx : x ∈ O) (hu : IsUnit (⟨x, hx⟩ : O)) : x⁻¹ ∈ O := by
-  obtain ⟨u, hu⟩ := hu
-  have hx0 : x ≠ 0 := by
-    rintro rfl
-    have : (u : O) = 0 := by rw [hu]; rfl
-    exact u.ne_zero this
-  have hval : ((u⁻¹ : Oˣ) : O).1 = x⁻¹ := by
-    have h1 := congrArg (fun t : O => (t : F)) u.mul_inv
-    simp only [MulMemClass.coe_mul, OneMemClass.coe_one] at h1
-    rw [hu] at h1
-    exact (eq_inv_of_mul_eq_one_right h1)
-  exact hval ▸ ((u⁻¹ : Oˣ) : O).2
-
-theorem chart_residue_inv_D
-    {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-    {Fbar : Type*} [Field Fbar] [Algebra (IsLocalRing.ResidueField A) Fbar]
-    (C : ComponentChart A F Fbar) {f : F} (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0)
-    (hfi : f⁻¹ ∈ C.integers) : C.residue ⟨f⁻¹, hfi⟩ = (C.residue ⟨f, hf⟩)⁻¹ := by
-  have hf0 : f ≠ 0 := by
-    rintro rfl; apply hres
-    have : (⟨(0 : F), hf⟩ : C.integers) = 0 := rfl
-    rw [this, map_zero]
-  have h1 : C.residue ⟨f⁻¹, hfi⟩ * C.residue ⟨f, hf⟩ = 1 := by
-    rw [← map_mul]
-    have : (⟨f⁻¹, hfi⟩ : C.integers) * ⟨f, hf⟩ = 1 := Subtype.ext (inv_mul_cancel₀ hf0)
-    rw [this, map_one]
-  exact eq_inv_of_mul_eq_one_left h1
-
-theorem ord_eq_zero_of_evalAt_ne_zero_D {K F : Type*} [Field K] [Field F] [Algebra K F]
-    (v : Place K F) {f : F} (hf : f ∈ v.toValuationSubring) (h : v.evalAt f ≠ 0) :
-    v.ord f = 0 := by
-  have h0 : 0 ≤ v.ord f := by
-    rcases (v.adicValuation_le_one_iff).1 (v.adicValuation_le_one_of_mem hf) with h' | h'
-    · simp [h']
-    · exact h'
-  by_contra hne
-  have hpos : 0 < v.ord f := lt_of_le_of_ne h0 (Ne.symm hne)
-  apply h
-  have hnu : ¬ IsUnit (⟨f, hf⟩ : v.toValuationSubring) := by
-    intro hu
-    obtain ⟨u, hu⟩ := hu
-    have : v.ord f = 0 := by
-      have := v.ord_coe_unit u
-      rwa [hu] at this
-    omega
-  have hmax : (⟨f, hf⟩ : v.toValuationSubring) ∈ IsLocalRing.maximalIdeal _ :=
-    (IsLocalRing.mem_maximalIdeal _).2 hnu
-  rw [v.evalAt_of_mem hf, (IsLocalRing.residue_eq_zero_iff _).2 hmax, ← map_zero (algebraMap K _),
-    v.residueInv_algebraMap]
-
-theorem abv_lt_one_of_mem_maximalIdeal_D {A : ValuationSubring (AlgebraicClosure ℚ)}
-    (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ) (hμA : ∀ a : AlgebraicClosure ℚ, a ∈ A ↔ μ a ≤ 1)
-    {m : ↥A} (hm : m ∈ IsLocalRing.maximalIdeal ↥A) : μ (m : AlgebraicClosure ℚ) < 1 := by
-  have hle : μ (m : AlgebraicClosure ℚ) ≤ 1 := (hμA _).1 m.2
-  refine lt_of_le_of_ne hle fun h1 => ?_
-  apply (IsLocalRing.mem_maximalIdeal _).1 hm
-  have hm0 : (m : AlgebraicClosure ℚ) ≠ 0 := fun h0 => by rw [h0, map_zero] at h1; exact zero_ne_one h1
-  have hinv : (m : AlgebraicClosure ℚ)⁻¹ ∈ A := (hμA _).2 (by rw [map_inv₀, h1, inv_one])
-  exact isUnit_iff_exists_inv.2 ⟨⟨_, hinv⟩, Subtype.ext (mul_inv_cancel₀ hm0)⟩
-
 theorem isRational_of_deg_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F] (v : Place K F) (h : v.deg = 1) :
     v.IsRational := by
   intro x
@@ -577,21 +398,6 @@ theorem isRational_of_deg_eq_one {K F : Type*} [Field K] [Field F] [Algebra K F]
   have htop : (⊥ : Subalgebra K v.ResidueField) = ⊤ := Subalgebra.bot_eq_top_of_finrank_eq_one h1
   have hx : x ∈ (⊥ : Subalgebra K v.ResidueField) := by rw [htop]; exact Algebra.mem_top
   exact Algebra.mem_bot.mp hx
-
-theorem isRational_modularFunctionFieldBar {p : ℕ} [Fact p.Prime] (v : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))) :
-    v.IsRational :=
-  isRational_of_deg_eq_one v (ModularCurve.deg_eq_one_modularFunctionFieldBar (1 * p) v)
-
-theorem minor_mulVec_D {K : Type*} [Field K] {r : ℕ} (M : Matrix (Fin r) (Fin r) K)
-    (x y : Fin r → K) (i j : Fin r) :
-    M.mulVec x i * M.mulVec y j - M.mulVec x j * M.mulVec y i
-      = ∑ p : Fin r × Fin r, M i p.1 * M j p.2 * (x p.1 * y p.2 - x p.2 * y p.1) := by
-  have hswap : ∑ p : Fin r × Fin r, M j p.1 * x p.1 * (M i p.2 * y p.2)
-      = ∑ p : Fin r × Fin r, M j p.2 * x p.2 * (M i p.1 * y p.1) := by
-    rw [← Finset.univ_product_univ, Finset.sum_product, Finset.sum_product, Finset.sum_comm]
-  simp only [Matrix.mulVec, dotProduct, Finset.sum_mul_sum, ← Finset.sum_product', Finset.univ_product_univ]
-  rw [hswap, ← Finset.sum_sub_distrib]
-  exact Finset.sum_congr rfl fun p _ => by ring
 
 end GenericHelpers
 

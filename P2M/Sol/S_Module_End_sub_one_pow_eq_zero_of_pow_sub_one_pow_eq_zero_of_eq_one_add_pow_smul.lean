@@ -251,28 +251,6 @@ theorem end_eq_zero_of_natCast_mul (ℓ : ℕ) (htf : ∀ x : M, (ℓ : R) • x
   have := congrArg (fun F : Module.End R M => F x) h
   simpa [Module.End.natCast_apply, Nat.cast_smul_eq_nsmul] using this
 
-theorem end_eq_zero_of_eq_mul (ℓ : ℕ)
-    (hsep : ∀ x : M, (∀ k : ℕ, ∃ z : M, (ℓ : R) ^ k • z = x) → x = 0)
-    (X Z : Module.End R M) (h : X = X * ((ℓ : Module.End R M) * Z)) : X = 0 := by
-  have hk : ∀ k : ℕ, X = X * ((ℓ : Module.End R M) * Z) ^ k := by
-    intro k
-    induction k with
-    | zero => simp
-    | succ k ih =>
-        calc X = X * ((ℓ : Module.End R M) * Z) := h
-          _ = X * ((ℓ : Module.End R M) * Z) ^ k * ((ℓ : Module.End R M) * Z) := by rw [← ih]
-          _ = X * ((ℓ : Module.End R M) * Z) ^ (k + 1) := by rw [pow_succ, mul_assoc]
-  ext x
-  simp only [LinearMap.zero_apply]
-  apply hsep
-  intro k
-  refine ⟨X ((Z ^ k) x), ?_⟩
-  have hcomm : ((ℓ : Module.End R M) * Z) ^ k = (ℓ : Module.End R M) ^ k * Z ^ k :=
-    ((Nat.cast_commute ℓ Z).mul_pow k)
-  conv_rhs => rw [hk k, hcomm]
-  rw [Module.End.mul_apply, Module.End.mul_apply, ← Nat.cast_pow, ← Nat.cast_pow,
-    Module.End.natCast_apply, Nat.cast_smul_eq_nsmul, map_nsmul]
-
 end Transfer
 
 end SerreMinkowskiRigidity

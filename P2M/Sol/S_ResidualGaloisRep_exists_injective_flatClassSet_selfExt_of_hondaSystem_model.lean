@@ -181,9 +181,6 @@ noncomputable def galComp (σ : primeLocalGaloisGroup (pPrime p)) (F : Pts p X) 
   WithConv.toConv
     (((ResidualGaloisRep.localAut p σ).toAlgHom.restrictScalars ℤ_[p]).comp (WithConv.ofConv F))
 
-theorem galComp_apply (σ : primeLocalGaloisGroup (pPrime p)) (F : Pts p X) (x : X) :
-    galComp p σ F x = ResidualGaloisRep.localAut p σ (F x) := rfl
-
 theorem pre_galComp (f : X →ₐc[ℤ_[p]] Y) (σ : primeLocalGaloisGroup (pPrime p)) (F : Pts p Y) :
     pre p f (galComp p σ F) = galComp p σ (pre p f F) :=
   WithConv.ext (AlgHom.ext fun _ => rfl)

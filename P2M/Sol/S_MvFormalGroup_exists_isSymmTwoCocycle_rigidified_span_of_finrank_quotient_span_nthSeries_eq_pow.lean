@@ -136,9 +136,6 @@ def cocycleSpace : Submodule k (MvPowerSeries (Fin n ⊕ Fin n) k) where
   add_mem' := fun h₁ h₂ => isSymmTwoCocycle_add h₁ h₂
   smul_mem' := fun a _ h => isSymmTwoCocycle_smul a h
 
-theorem mem_cocycleSpace {Γ : MvPowerSeries (Fin n ⊕ Fin n) k} :
-    Γ ∈ cocycleSpace F₀ ↔ F₀.IsSymmTwoCocycle Γ := Iff.rfl
-
 end Cocycles
 
 section Theta

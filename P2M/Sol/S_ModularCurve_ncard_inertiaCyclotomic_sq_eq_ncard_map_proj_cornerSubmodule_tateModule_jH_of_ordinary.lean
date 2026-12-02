@@ -366,8 +366,6 @@ variable (p : ℕ) [Fact p.Prime] {T : Type*} [AddCommGroup T] [Module ℤ_[p] T
 noncomputable abbrev smulEnd (t : 𝕋) : Module.End ℤ_[p] T :=
   (t • (LinearMap.id : T →ₗ[𝕋] T)).restrictScalars ℤ_[p]
 
-theorem smulEnd_apply (t : 𝕋) (v : T) : smulEnd p t v = t • v := rfl
-
 theorem smulEnd_add (s u : 𝕋) : smulEnd p (T := T) (s + u) = smulEnd p s + smulEnd p u :=
   LinearMap.ext fun v => add_smul s u v
 
@@ -560,13 +558,6 @@ theorem JH.tateEnd_diamondHBar_eq_one_of_mem (M : ℕ) [NeZero M] (H : Subgroup 
   funext n
   rw [JH.tateEnd_apply_coe]
   exact diamondHBar_eq_self_of_mem M H hin hd _
-
-theorem tateGenOpH_dia_eq_one_of_mem (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (S : Set ℕ)
-    (hin : ModularCurve.HeckeDiamondInputsHAll M H) (p : ℕ) [Fact p.Prime]
-    {d : (ZMod M)ˣ} (hd : d ∈ H) :
-    ModularCurve.tateGenOpH M H S p (.dia d) = 1 := by
-  change ModularCurve.JH.tateEnd M H p (ModularCurve.genOpH M H S (.dia d)) = 1
-  rw [genOpH_dia, JH.tateEnd_diamondHBar_eq_one_of_mem M H hin p hd]
 
 namespace R2Diamond
 
@@ -824,10 +815,6 @@ def sCorner (σ : Γℚ) : ↥(IharaLemma.cornerSubmodule (M := TateModule p (Mo
   map_add' x y := Subtype.ext (by simp only [Submodule.coe_add, map_add])
   map_smul' r x := Subtype.ext (by
     simp only [Submodule.coe_smul_of_tower, LinearMap.map_smul_of_tower, RingHom.id_apply])
-
-theorem coe_sCorner_apply (σ : Γℚ) (x : ↥(IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀))) :
-    ((sCorner p M H S op hop hgen S' i₀ σ x : ↥(IharaLemma.cornerSubmodule (M := TateModule p (ModularCurve.JH M H)) (S'.e i₀))) : TateModule p (ModularCurve.JH M H)) = ModularCurve.JH.tateGaloisRep M H p σ x :=
-  rfl
 
 set_option maxHeartbeats 6400000 in
 set_option synthInstance.maxHeartbeats 1600000 in

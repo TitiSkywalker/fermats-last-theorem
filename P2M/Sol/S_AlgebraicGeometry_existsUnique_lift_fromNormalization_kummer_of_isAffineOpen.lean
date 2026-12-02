@@ -86,17 +86,6 @@ theorem secIso_hom_app (V : X.Opens) [Nonempty V] (r : Γ(X, V)) :
   rw [h1, ← CommRingCat.comp_apply, Iso.inv_hom_id]
   rfl
 
-theorem secIso_hom_res {V V' : X.Opens} [Nonempty V] [Nonempty V'] (i : (fK k g) ⁻¹ᵁ V' ⟶ (fK k g) ⁻¹ᵁ V)
-    (z : Γ(Spec (CommRingCat.of (KA k g)), (fK k g) ⁻¹ᵁ V)) :
-    (secIso k g V').hom ((Spec (CommRingCat.of (KA k g))).presheaf.map i.op z) = (secIso k g V).hom z := by
-  have hc : (Spec (CommRingCat.of (KA k g))).presheaf.map i.op ≫ (Spec (CommRingCat.of (KA k g))).presheaf.map
-      (homOfLE (le_of_eq (preimage_eq_top (φK k g) V').symm) : ⊤ ⟶ (fK k g) ⁻¹ᵁ V').op =
-      (Spec (CommRingCat.of (KA k g))).presheaf.map
-        (homOfLE (le_of_eq (preimage_eq_top (φK k g) V).symm) : ⊤ ⟶ (fK k g) ⁻¹ᵁ V).op := by
-    rw [← Functor.map_comp]; rfl
-  rw [secIso_hom, secIso_hom, CommRingCat.comp_apply, CommRingCat.comp_apply,
-    ← CommRingCat.comp_apply ((Spec (CommRingCat.of (KA k g))).presheaf.map i.op), hc]
-
 noncomputable def secAlgEquiv (V : X.Opens) [Nonempty V] :
     letI := ((fK k g).app V).hom.toAlgebra
     Γ(Spec (CommRingCat.of (KA k g)), (fK k g) ⁻¹ᵁ V) ≃ₐ[Γ(X, V)] KA k g :=
@@ -105,10 +94,6 @@ noncomputable def secAlgEquiv (V : X.Opens) [Nonempty V] :
     change (secIso k g V).hom (((fK k g).app V) r) = _
     rw [secIso_hom_app, IsScalarTower.algebraMap_apply Γ(X, V) X.functionField (KA k g)]
     rfl)
-
-theorem secAlgEquiv_apply (V : X.Opens) [Nonempty V] (z : Γ(Spec (CommRingCat.of (KA k g)), (fK k g) ⁻¹ᵁ V)) :
-    letI := ((fK k g).app V).hom.toAlgebra
-    secAlgEquiv k g V z = (secIso k g V).hom z := rfl
 
 end KummerAlgebra
 
@@ -139,14 +124,6 @@ theorem yval_apply (V : X.Opens) [Nonempty V] (hV : IsAffineOpen V)
     letI := ((fK k g).app V).hom.toAlgebra
     yval k g V hV s = (secIso k g V).hom (((fK k g).normalizationObjIso hV).hom s).val := rfl
 
-theorem yval_injective (V : X.Opens) [Nonempty V] (hV : IsAffineOpen V) : Function.Injective (yval k g V hV) := by
-  letI := ((fK k g).app V).hom.toAlgebra
-  intro s s' hss'
-  rw [yval_apply, yval_apply] at hss'
-  have h1 := (secIso k g V).commRingCatIsoToRingEquiv.injective hss'
-  have h2 := Subtype.val_injective h1
-  exact ((fK k g).normalizationObjIso hV).commRingCatIsoToRingEquiv.injective h2
-
 theorem preimage_toNormalization (V : X.Opens) :
     (fK k g).toNormalization ⁻¹ᵁ ((fK k g).fromNormalization ⁻¹ᵁ V) = (fK k g) ⁻¹ᵁ V := by
   rw [← Scheme.Hom.comp_preimage, Scheme.Hom.toNormalization_fromNormalization]
@@ -159,16 +136,6 @@ theorem yval_eq_appLE (V : X.Opens) [Nonempty V] (hV : IsAffineOpen V)
   rw [yval_apply, ← (fK k g).normalizationObjIso_hom_val hV]
   rfl
 
-theorem yval_res {V V' : X.Opens} [Nonempty V] [Nonempty V'] (hV : IsAffineOpen V) (hV' : IsAffineOpen V')
-    (i : (fK k g).fromNormalization ⁻¹ᵁ V' ⟶ (fK k g).fromNormalization ⁻¹ᵁ V)
-    (s : Γ((fK k g).normalization, (fK k g).fromNormalization ⁻¹ᵁ V)) :
-    yval k g V' hV' (((fK k g).normalization).presheaf.map i.op s) = yval k g V hV s := by
-  have hi : (fK k g) ⁻¹ᵁ V' ≤ (fK k g) ⁻¹ᵁ V := by
-    rw [preimage_eq_top, preimage_eq_top]
-  rw [yval_eq_appLE, yval_eq_appLE, ← CommRingCat.comp_apply (((fK k g).normalization).presheaf.map i.op),
-    Scheme.Hom.map_appLE, ← Scheme.Hom.appLE_map _ (preimage_toNormalization k g V).ge (homOfLE hi).op,
-    CommRingCat.comp_apply, secIso_hom_res]
-
 theorem normalizationObjIso_hom_app (V : X.Opens) [Nonempty V] (hV : IsAffineOpen V) (r : Γ(X, V)) :
     letI := ((fK k g).app V).hom.toAlgebra
     ((fK k g).normalizationObjIso hV).hom ((fK k g).fromNormalization.app V r) =
@@ -178,38 +145,6 @@ theorem normalizationObjIso_hom_app (V : X.Opens) [Nonempty V] (hV : IsAffineOpe
   change (((fK k g).normalizationObjIso hV).inv ≫ ((fK k g).normalizationObjIso hV).hom) (algebraMap _ _ r) = _
   rw [Iso.inv_hom_id]
   rfl
-
-theorem yval_app (V : X.Opens) [Nonempty V] (hV : IsAffineOpen V) (r : Γ(X, V)) :
-    yval k g V hV ((fK k g).fromNormalization.app V r) = algebraMap X.functionField (KA k g) (X.germToFunctionField V r) := by
-  letI := ((fK k g).app V).hom.toAlgebra
-  have h1 : ((fK k g).normalizationObjIso hV).hom ((fK k g).fromNormalization.app V r) =
-      algebraMap Γ(X, V) (integralClosure Γ(X, V) Γ(Spec (CommRingCat.of (KA k g)), (fK k g) ⁻¹ᵁ V)) r := by
-    rw [(fK k g).fromNormalization_app hV]
-    change (((fK k g).normalizationObjIso hV).inv ≫ ((fK k g).normalizationObjIso hV).hom) (algebraMap _ _ r) = _
-    rw [Iso.inv_hom_id]
-    rfl
-  rw [yval_apply, h1, ← secIso_hom_app]
-  rfl
-
-theorem exists_yval_eq_root (hk : k ≠ 0) (V : X.Opens) [Nonempty V] (hV : IsAffineOpen V) (h : X.functionField)
-    (uV : Γ(X, V)) (huV : X.germToFunctionField V uV = g / h ^ k) :
-    ∃ T : Γ((fK k g).normalization, (fK k g).fromNormalization ⁻¹ᵁ V),
-      yval k g V hV T = algebraMap X.functionField (KA k g) h⁻¹ * AdjoinRoot.root _ := by
-  letI := ((fK k g).app V).hom.toAlgebra
-  set e := secAlgEquiv k g V with he
-  set ρ : KA k g := algebraMap X.functionField (KA k g) h⁻¹ * AdjoinRoot.root _ with hρ
-  have hρk : ρ ^ k = algebraMap X.functionField (KA k g) (g / h ^ k) := by
-    rw [hρ, mul_pow, root_pow, ← map_pow, ← map_mul, div_eq_mul_inv, mul_comm, inv_pow]
-  have hint : IsIntegral Γ(X, V) (e.symm ρ) := by
-    refine ⟨Polynomial.X ^ k - Polynomial.C uV, Polynomial.monic_X_pow_sub_C uV hk, ?_⟩
-    rw [Polynomial.eval₂_sub, Polynomial.eval₂_X_pow, Polynomial.eval₂_C, sub_eq_zero, ← map_pow, hρk, ← huV]
-    apply e.injective
-    rw [e.apply_symm_apply, e.commutes, IsScalarTower.algebraMap_apply Γ(X, V) X.functionField (KA k g)]
-    rfl
-  refine ⟨((fK k g).normalizationObjIso hV).inv ⟨e.symm ρ, hint⟩, ?_⟩
-  rw [yval_apply, ← CommRingCat.comp_apply, Iso.inv_hom_id, CommRingCat.id_apply]
-  change e (e.symm ρ) = ρ
-  exact e.apply_symm_apply ρ
 
 end Yside
 

@@ -35,11 +35,6 @@ theorem mapPt_hom_injective (e : A ≅ A') (he : e.hom ≫ f' = f) {T : Scheme.{
   intro P Q h
   rw [← mapPt_inv_hom e he P, h, mapPt_inv_hom]
 
-theorem mapPt_comp {A'' : Scheme.{u}} {f'' : A'' ⟶ Spec (CommRingCat.of S)} (θ : A ⟶ A') (hθ : θ ≫ f' = f)
-    (θ' : A' ⟶ A'') (hθ' : θ' ≫ f'' = f') {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t f) :
-    mapPt (θ ≫ θ') (by rw [Category.assoc, hθ', hθ]) P = mapPt θ' hθ' (mapPt θ hθ P) := by
-  apply Subtype.ext; simp [mapPt_coe]
-
 end IsoPts
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
@@ -56,37 +51,6 @@ theorem inv_act {E E' : FakeEllipticCurve Λ N S} (e : E.A ≅ E'.A)
     (hact : ∀ x : ↥Λ, E.act x ≫ e.hom = e.hom ≫ E'.act x) (x : ↥Λ) :
     E'.act x ≫ e.inv = e.inv ≫ E.act x := by
   rw [← cancel_epi e.hom, ← Category.assoc, ← hact x, Category.assoc, e.hom_inv_id, Category.comp_id, e.hom_inv_id_assoc]
-
-theorem iso_symm {E E' : FakeEllipticCurve Λ N S} (h : FakeEllipticCurve.Iso E E') : FakeEllipticCurve.Iso E' E := by
-  obtain ⟨e, he, hmul, hact, hlev⟩ := h
-  refine ⟨e.symm, inv_over e he, ?_, ?_, ?_⟩
-  · intro T t P Q; exact inv_mul e he hmul t P Q
-  · intro x; exact inv_act e hact x
-  · intro T t P
-    change FactorsThrough E'.lev P ↔ FactorsThrough E.lev (mapPt e.inv (inv_over e he) P)
-    rw [hlev t (mapPt e.inv (inv_over e he) P), mapPt_hom_inv]
-
-theorem iso_trans {E E' E'' : FakeEllipticCurve Λ N S} (h : FakeEllipticCurve.Iso E E') (h' : FakeEllipticCurve.Iso E' E'') :
-    FakeEllipticCurve.Iso E E'' := by
-  obtain ⟨e, he, hmul, hact, hlev⟩ := h
-  obtain ⟨e', he', hmul', hact', hlev'⟩ := h'
-  have hee : (e ≪≫ e').hom ≫ E''.f = E.f := by rw [Iso.trans_hom, Category.assoc, he', he]
-  have hpt : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f),
-      mapPt (e ≪≫ e').hom hee P = mapPt e'.hom he' (mapPt e.hom he P) := fun P => by
-    apply Subtype.ext; simp [mapPt_coe]
-  refine ⟨e ≪≫ e', hee, ?_, ?_, ?_⟩
-  · intro T t P Q; rw [hpt, hpt, hpt, hmul, hmul']
-  · intro x; rw [Iso.trans_hom, ← Category.assoc, hact, Category.assoc, hact', Category.assoc]
-  · intro T t P; rw [hpt, hlev, hlev']
-
-theorem iso_refl (E : FakeEllipticCurve Λ N S) : FakeEllipticCurve.Iso E E := by
-  have h1 : (Iso.refl E.A).hom ≫ E.f = E.f := by simp
-  have hid : ∀ {T : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of S)} (P : SchemeHomOver t E.f),
-      mapPt (Iso.refl E.A).hom h1 P = P := fun P => Subtype.ext (by simp [mapPt_coe])
-  refine ⟨Iso.refl _, h1, ?_, ?_, ?_⟩
-  · intro T t P Q; rw [hid, hid, hid]
-  · intro x; simp
-  · intro T t P; rw [hid]
 
 theorem isAtkinLehnerQuotient_congr (r : ℕ) {E E₁ F F₁ : FakeEllipticCurve Λ N S}
     (h : E.IsAtkinLehnerQuotient r E₁) (hE : FakeEllipticCurve.Iso E F) (hE₁ : FakeEllipticCurve.Iso E₁ F₁) :

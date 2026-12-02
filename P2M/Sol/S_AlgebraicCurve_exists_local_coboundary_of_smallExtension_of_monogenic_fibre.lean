@@ -154,11 +154,6 @@ def linearEquiv : TAlg T ≃ₗ[R] (Fin (N + 1) → R) :=
 @[scoped simp] theorem linearEquiv_symm_apply (v : Fin (N + 1) → R) : (linearEquiv T).symm v = TAlg.mk v :=
   rfl
 
-theorem coord_sum {ι : Type*} (s : Finset ι) (f : ι → TAlg T) :
-    (∑ i ∈ s, f i).coord = ∑ i ∈ s, (f i).coord := by
-  change linearEquiv T (∑ i ∈ s, f i) = ∑ i ∈ s, linearEquiv T (f i)
-  exact map_sum _ _ _
-
 scoped instance : Mul (TAlg T) := ⟨fun x y => TAlg.mk (cst T.γ x.coord y.coord)⟩
 
 scoped instance : One (TAlg T) := ⟨TAlg.mk (Pi.single 0 1)⟩
@@ -218,10 +213,6 @@ theorem basis_zero : basis T 0 = 1 := by
 theorem basis_mul_basis_coord (i j : Fin (N + 1)) :
     (basis T i * basis T j).coord = fun m => T.γ i j m := by
   rw [coord_mul, coord_basis, coord_basis, cst_single_single]
-
-theorem repr_basis_mul_basis (i j k : Fin (N + 1)) :
-    (basis T).repr (basis T i * basis T j) k = T.γ i j k := by
-  rw [basis_repr_apply, basis_mul_basis_coord]
 
 theorem algebraMap_coord (f : R) : (algebraMap R (TAlg T) f).coord = Pi.single 0 f := by
   rw [Algebra.algebraMap_eq_smul_one, coord_smul, coord_one, ← Pi.single_smul, smul_eq_mul, mul_one]
@@ -375,9 +366,6 @@ open Classical in
 
 def divε (ε c : S) : S :=
   if c = 0 then 0 else if h : ε ∣ c then Classical.choose h else 0
-
-open Classical in
-theorem divε_zero (ε : S) : divε ε 0 = 0 := by simp [divε]
 
 open Classical in
 theorem mul_divε (ε c : S) (h : ε ∣ c) : ε * divε ε c = c := by

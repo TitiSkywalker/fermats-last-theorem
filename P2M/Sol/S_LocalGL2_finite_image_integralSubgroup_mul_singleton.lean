@@ -176,43 +176,6 @@ theorem exists_mem_doubleCoset_zpow (hϖ : Irreducible ϖ) (g : GL (Fin 2) K) :
     mul_assoc _ ((diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ (N : ℤ)),
     diagPi_mul_localRepInf_zpow_mul, add_sub_cancel, add_sub_cancel]
 
-theorem zpow_pair_unique (hϖ : Irreducible ϖ) {m n m' n' : ℤ} (hmn : m ≤ n) (hmn' : m' ≤ n')
-    (h : diagPi ϖ hϖ0 ^ m * localRepInf ϖ hϖ0 ^ n ∈ HeckePair.doubleCoset (integralSubgroup R K)
-      (diagPi ϖ hϖ0 ^ m' * localRepInf ϖ hϖ0 ^ n')) :
-    m = m' ∧ n = n' := by
-  obtain ⟨u, hu, v, hv, huv⟩ := HeckePair.mem_doubleCoset_iff.mp h
-  obtain ⟨k₁, rfl⟩ := hu
-  obtain ⟨k₂, rfl⟩ := hv
-
-  set M : ℕ := (-m).toNat + (-m').toNat with hM
-  have hm0 : 0 ≤ m + M := by omega
-  have hn0 : 0 ≤ n + M := by omega
-  have hm0' : 0 ≤ m' + M := by omega
-  have hn0' : 0 ≤ n' + M := by omega
-  have hzc : ∀ x : GL (Fin 2) K, x * (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ (M : ℤ)
-      = (diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ (M : ℤ) * x := fun x =>
-    Subgroup.mem_center_iff.mp (Subgroup.zpow_mem _ (diagPi_mul_localRepInf_mem_center'' ϖ hϖ0) M) x
-  have huv' := congrArg ((diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ (M : ℤ) * ·) huv
-  rw [← mul_assoc, ← mul_assoc, ← hzc,
-    mul_assoc _ ((diagPi ϖ hϖ0 * localRepInf ϖ hϖ0) ^ (M : ℤ)),
-    diagPi_mul_localRepInf_zpow_mul, diagPi_mul_localRepInf_zpow_mul, add_comm (M : ℤ) m',
-    add_comm (M : ℤ) n', add_comm (M : ℤ) m, add_comm (M : ℤ) n,
-    ← Int.toNat_of_nonneg hm0, ← Int.toNat_of_nonneg hn0, ← Int.toNat_of_nonneg hm0',
-    ← Int.toNat_of_nonneg hn0'] at huv'
-
-  have hmat := congrArg (fun x : GL (Fin 2) K => (x : Matrix (Fin 2) (Fin 2) K)) huv'
-  rw [Units.val_mul, Units.val_mul, coe_map_algebraMap, coe_map_algebraMap,
-    coe_diagPi_zpow_mul_localRepInf_zpow, coe_diagPi_zpow_mul_localRepInf_zpow,
-    ← Matrix.map_mul, ← Matrix.map_mul] at hmat
-  have hR : (k₁ : Matrix (Fin 2) (Fin 2) R) * cartanDiag ϖ (m' + ↑M).toNat (n' + ↑M).toNat
-        * (k₂ : Matrix (Fin 2) (Fin 2) R)
-      = cartanDiag ϖ (m + ↑M).toNat (n + ↑M).toNat :=
-    Matrix.map_injective (f := algebraMap R K) (IsFractionRing.injective R K) hmat
-  have hrel : CartanRel (cartanDiag ϖ (m + ↑M).toNat (n + ↑M).toNat)
-      (cartanDiag ϖ (m' + ↑M).toNat (n' + ↑M).toNat) := ⟨k₁, k₂, hR.symm⟩
-  have hiff := (LocalGL2.cartanDiag_cartanRel_iff hϖ (by omega) (by omega)).mp hrel
-  omega
-
 end DVR
 
 section Finite

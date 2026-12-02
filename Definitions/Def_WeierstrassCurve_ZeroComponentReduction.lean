@@ -97,17 +97,6 @@ theorem eq_zero_of_nsmul_eq_zero (F : FormalCoordinates A G d) {n : ℕ}
   rw [h, F.coord_zero i₀, map_zero] at hkey
   exact hv₀ hkey.symm
 
-def additive (A : ValuationSubring L) (d : ℕ) :
-    FormalCoordinates A (Fin d → L) d where
-  disc := AddSubgroup.pi Set.univ fun _ => A.nonunits.toAddSubgroup
-  coord f := f
-  coord_mem_nonunits f hf i := hf i (Set.mem_univ i)
-  eq_zero_of_coord_eq_zero f _ hf := funext hf
-  coord_zero _ := rfl
-  coord_nsmul_sub f _ n i := by
-    refine ⟨fun _ => 0, fun _ => A.nonunits.zero_mem, ?_⟩
-    simp [Pi.smul_apply, nsmul_eq_mul]
-
 end FormalCoordinates
 
 set_option autoImplicit false
@@ -295,10 +284,6 @@ theorem hasNonsingularReduction_some_of_notMem {x y : L}
     W.HasNonsingularReduction (.some x y h) :=
   (W.hasNonsingularReduction_some_iff h).mpr fun hx' _ => absurd hx' hx
 
-theorem hasNonsingularReduction_of_good (hΔ : (W.map (residue A)).Δ ≠ 0)
-    (P : (W.map A.subtype).toAffine.Point) : W.HasNonsingularReduction P :=
-  fun _ _ h _ _ _ => Affine.nonsingular_residue W hΔ h.1
-
 theorem hasNonsingularReduction_of_isNonIntegral {P : (W.map A.subtype).toAffine.Point}
     (hP : W.IsNonIntegral P) : W.HasNonsingularReduction P :=
   fun x y h heq hx _ => absurd hx (hP x y h heq)
@@ -374,65 +359,6 @@ theorem reducePointSmooth_some_of_notMem {x y : L}
   simp only [reducePointSmooth]
   exact dif_neg hx
 
-theorem reducePointSmooth_some_of_singular {x y : L}
-    (h : (W.map A.subtype).toAffine.Nonsingular x y) (hx : x ∈ A) {hy : y ∈ A}
-    (hsing : ¬ (W.map (residue A)).toAffine.Nonsingular (residue A ⟨x, hx⟩)
-      (residue A ⟨y, hy⟩)) :
-    W.reducePointSmooth (.some x y h) = 0 := by
-  simp only [reducePointSmooth]
-  rw [dif_pos hx]
-  exact dif_neg fun hcon => hsing hcon
-
-theorem reducePointSmooth_eq_reducePoint (hΔ : (W.map (residue A)).Δ ≠ 0)
-    (P : (W.map A.subtype).toAffine.Point) :
-    W.reducePointSmooth P = reducePoint hΔ P := by
-  cases P with
-  | zero => rfl
-  | some x y h =>
-    by_cases hx : x ∈ A
-    · rw [W.reducePointSmooth_some_of_mem h hx
-        (Affine.nonsingular_residue W hΔ (x := ⟨x, hx⟩)
-          (y := ⟨y, Affine.Y_mem_of_X_mem W h.1 hx⟩) h.1),
-        reducePoint_some_of_mem _ _ hx]
-    · rw [W.reducePointSmooth_some_of_notMem h hx, reducePoint_some_of_notMem _ _ hx]
-
-theorem reducePointSmooth_neg (P : (W.map A.subtype).toAffine.Point) :
-    W.reducePointSmooth (-P) = -W.reducePointSmooth P := by
-  cases P with
-  | zero =>
-    show W.reducePointSmooth (-(0 : (W.map A.subtype).toAffine.Point)) =
-      -W.reducePointSmooth (0 : (W.map A.subtype).toAffine.Point)
-    rw [Affine.Point.neg_zero, reducePointSmooth_zero, Affine.Point.neg_zero]
-  | some x y h =>
-    rw [Affine.Point.neg_some]
-    by_cases hx : x ∈ A
-    · have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-      have hy' : (W.map A.subtype).toAffine.negY x y ∈ A := negY_mem hx hy
-      have hkey : residue A (⟨(W.map A.subtype).toAffine.negY x y, hy'⟩ : A) =
-          (W.map (residue A)).toAffine.negY (residue A ⟨x, hx⟩) (residue A ⟨y, hy⟩) := by
-        rw [A.residue_eq_of_coe_eq hy' (v := W.toAffine.negY ⟨x, hx⟩ ⟨y, hy⟩)
-          (coe_negY hx hy).symm]
-        exact residue_negY hx hy
-      by_cases hns : (W.map (residue A)).toAffine.Nonsingular (residue A ⟨x, hx⟩)
-          (residue A ⟨y, hy⟩)
-      · have hns' : (W.map (residue A)).toAffine.Nonsingular (residue A ⟨x, hx⟩)
-            (residue A ⟨(W.map A.subtype).toAffine.negY x y, hy'⟩) := by
-          rw [hkey]
-          exact (Affine.nonsingular_neg ..).mpr hns
-        rw [W.reducePointSmooth_some_of_mem _ hx hns', W.reducePointSmooth_some_of_mem h hx hns,
-          Affine.Point.neg_some]
-        exact some_smoothLocus_congr rfl hkey _ _
-      · have hns' : ¬ (W.map (residue A)).toAffine.Nonsingular (residue A ⟨x, hx⟩)
-            (residue A ⟨(W.map A.subtype).toAffine.negY x y, hy'⟩) := by
-          rw [hkey]
-          intro hcon
-          exact hns ((Affine.nonsingular_neg ..).mp hcon)
-        rw [W.reducePointSmooth_some_of_singular _ hx hns',
-          W.reducePointSmooth_some_of_singular h hx hns]
-        exact (Affine.Point.neg_zero).symm
-    · rw [W.reducePointSmooth_some_of_notMem _ hx, W.reducePointSmooth_some_of_notMem h hx]
-      exact (Affine.Point.neg_zero).symm
-
 section Kernel
 
 variable [DecidableEq L]
@@ -444,20 +370,6 @@ theorem reducePointSmooth_eq_zero_of_mem_nonIntegralLocus
   | zero => exact W.reducePointSmooth_zero
   | some x y h =>
     exact W.reducePointSmooth_some_of_notMem h ((W.mem_nonIntegralLocus_some_iff h).mp hP)
-
-theorem mem_nonIntegralLocus_of_reducePointSmooth_eq_zero
-    {P : (W.map A.subtype).toAffine.Point} (hP : W.HasNonsingularReduction P)
-    (h0 : W.reducePointSmooth P = 0) : P ∈ W.nonIntegralLocus := by
-  cases P with
-  | zero => exact zero_mem _
-  | some x y h =>
-    by_cases hx : x ∈ A
-    · exfalso
-      have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-      have hns := (W.hasNonsingularReduction_some_iff h).mp hP hx hy
-      rw [W.reducePointSmooth_some_of_mem h hx hns] at h0
-      exact Affine.Point.some_ne_zero hns h0
-    · exact (W.mem_nonIntegralLocus_some_iff h).mpr hx
 
 end Kernel
 
@@ -644,13 +556,6 @@ namespace SmoothLocusReductionData
 
 variable {W}
 
-theorem nonIntegralLocus_le (D : W.SmoothLocusReductionData) :
-    W.nonIntegralLocus ≤ D.zeroComponent := fun P hP =>
-  (D.mem_iff P).mpr (W.hasNonsingularReduction_of_mem_nonIntegralLocus hP)
-
-theorem zero_mem (D : W.SmoothLocusReductionData) : (0 : (W.map A.subtype).toAffine.Point) ∈
-    D.zeroComponent := (D.mem_iff 0).mpr (W.hasNonsingularReduction_zero)
-
 noncomputable def reduceHom₀ (D : W.SmoothLocusReductionData) :
     D.zeroComponent →+ (W.map (residue A)).toAffine.Point where
   toFun P := W.reducePointSmooth (P : (W.map A.subtype).toAffine.Point)
@@ -662,14 +567,6 @@ noncomputable def reduceHom₀ (D : W.SmoothLocusReductionData) :
 @[simp]
 theorem reduceHom₀_apply (D : W.SmoothLocusReductionData) (P : D.zeroComponent) :
     D.reduceHom₀ P = W.reducePointSmooth (P : (W.map A.subtype).toAffine.Point) := rfl
-
-theorem reduceHom₀_eq_zero_iff (D : W.SmoothLocusReductionData) (P : D.zeroComponent) :
-    D.reduceHom₀ P = 0 ↔ (P : (W.map A.subtype).toAffine.Point) ∈ W.nonIntegralLocus := by
-  constructor
-  · intro h0
-    exact W.mem_nonIntegralLocus_of_reducePointSmooth_eq_zero ((D.mem_iff _).mp P.2) h0
-  · intro hmem
-    exact W.reducePointSmooth_eq_zero_of_mem_nonIntegralLocus hmem
 
 end SmoothLocusReductionData
 
@@ -1018,31 +915,6 @@ theorem hasNonsingularReduction_add {P Q : (W.map A.subtype).toAffine.Point}
         exact (addAux_of_mem_of_notMem h₂ h₁ hQ hx₂ hx₁).1
       · exact (addAux_of_notMem_of_notMem h₁ h₂ hx₁ hx₂).1
 
-theorem reducePointSmooth_add_of_hasNonsingularReduction
-    {P Q : (W.map A.subtype).toAffine.Point}
-    (hP : W.HasNonsingularReduction P) (hQ : W.HasNonsingularReduction Q) :
-    W.reducePointSmooth (P + Q) = W.reducePointSmooth P + W.reducePointSmooth Q := by
-  cases P with
-  | zero =>
-    show W.reducePointSmooth ((0 : (W.map A.subtype).toAffine.Point) + Q) =
-      W.reducePointSmooth (0 : (W.map A.subtype).toAffine.Point) + W.reducePointSmooth Q
-    rw [zero_add, W.reducePointSmooth_zero, zero_add]
-  | some x₁ y₁ h₁ =>
-    cases Q with
-    | zero =>
-      show W.reducePointSmooth (.some x₁ y₁ h₁ + (0 : (W.map A.subtype).toAffine.Point)) =
-        W.reducePointSmooth (.some x₁ y₁ h₁) +
-          W.reducePointSmooth (0 : (W.map A.subtype).toAffine.Point)
-      rw [add_zero, W.reducePointSmooth_zero, add_zero]
-    | some x₂ y₂ h₂ =>
-      by_cases hx₁ : x₁ ∈ A <;> by_cases hx₂ : x₂ ∈ A
-      · exact (addAux_of_mem_of_mem h₁ h₂ hx₁ hx₂ hP hQ).2
-      · exact (addAux_of_mem_of_notMem h₁ h₂ hP hx₁ hx₂).2
-      · rw [add_comm (Affine.Point.some x₁ y₁ h₁) (Affine.Point.some x₂ y₂ h₂),
-          (addAux_of_mem_of_notMem h₂ h₁ hQ hx₂ hx₁).2]
-        exact add_comm _ _
-      · exact (addAux_of_notMem_of_notMem h₁ h₂ hx₁ hx₂).2
-
 end Closure
 
 section Carrier
@@ -1061,42 +933,6 @@ variable (W) in
 @[simp]
 theorem mem_zeroComponentSubgroup_iff {P : (W.map A.subtype).toAffine.Point} :
     P ∈ W.zeroComponentSubgroup ↔ W.HasNonsingularReduction P := Iff.rfl
-
-variable (W) in
-
-noncomputable def smoothLocusReductionData : W.SmoothLocusReductionData where
-  zeroComponent := W.zeroComponentSubgroup
-  mem_iff := fun _ => Iff.rfl
-  reducePointSmooth_add := fun _ _ hP hQ =>
-    W.reducePointSmooth_add_of_hasNonsingularReduction hP hQ
-
-variable (W) in
-
-theorem smoothLocusReductionData_zeroComponent :
-    (W.smoothLocusReductionData).zeroComponent = W.zeroComponentSubgroup := rfl
-
-variable (W) in
-
-theorem nonempty_smoothLocusReductionData : Nonempty (W.SmoothLocusReductionData) :=
-  ⟨W.smoothLocusReductionData⟩
-
-theorem SmoothLocusReductionData.zeroComponent_eq (D : W.SmoothLocusReductionData) :
-    D.zeroComponent = W.zeroComponentSubgroup :=
-  AddSubgroup.ext fun P => D.mem_iff P
-
-variable (W) in
-
-theorem zeroComponentSubgroup_eq_top_of_good (hΔ : (W.map (residue A)).Δ ≠ 0) :
-    W.zeroComponentSubgroup = ⊤ := by
-  refine AddSubgroup.ext fun P => ?_
-  simp only [AddSubgroup.mem_top, iff_true]
-  exact W.hasNonsingularReduction_of_good hΔ P
-
-variable (W) in
-
-theorem nonIntegralLocus_le_zeroComponentSubgroup :
-    W.nonIntegralLocus ≤ W.zeroComponentSubgroup := fun _ hP =>
-  W.hasNonsingularReduction_of_mem_nonIntegralLocus hP
 
 end Carrier
 

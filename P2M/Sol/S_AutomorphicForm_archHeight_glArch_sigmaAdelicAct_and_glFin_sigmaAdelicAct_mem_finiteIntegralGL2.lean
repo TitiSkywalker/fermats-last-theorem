@@ -106,8 +106,6 @@ theorem fst_add' (a b : AdeleRing (𝓞 L) L) : (a + b).1 = a.1 + b.1 := rfl
 theorem snd_add' (a b : AdeleRing (𝓞 L) L) : (a + b).2 = a.2 + b.2 := rfl
 theorem fst_zero' : (0 : AdeleRing (𝓞 L) L).1 = 0 := rfl
 theorem snd_zero' : (0 : AdeleRing (𝓞 L) L).2 = 0 := rfl
-theorem fst_one' : (1 : AdeleRing (𝓞 L) L).1 = 1 := rfl
-theorem snd_one' : (1 : AdeleRing (𝓞 L) L).2 = 1 := rfl
 theorem fst_natCast' (n : ℕ) : ((n : AdeleRing (𝓞 L) L)).1 = n := map_natCast (adeleArch (𝓞 L) L) n
 theorem snd_natCast' (n : ℕ) : ((n : AdeleRing (𝓞 L) L)).2 = n := map_natCast (adeleFin (𝓞 L) L) n
 
@@ -252,10 +250,6 @@ def thetaFin (θ : AdeleRing (𝓞 L) L ≃+* AdeleRing (𝓞 L) L) (hθ' : Cont
   map_add' x y := by
     show (θ (inr (x + y))).2 = (θ (inr x)).2 + (θ (inr y)).2
     rw [← inr_add, map_add, snd_add']
-
-theorem thetaInf_apply (x : InfiniteAdeleRing L) : thetaInf θ hθ x = (θ (inl x)).1 := rfl
-
-theorem thetaFin_apply (x : FiniteAdeleRing (𝓞 L) L) : thetaFin θ hθ' x = (θ (inr x)).2 := rfl
 
 include hθ hθ' in
 
@@ -445,11 +439,6 @@ theorem T_e_rho (u : InfinitePlace L) : T (e (rho T u)) u = 1 := (existsUnique_T
 theorem rho_eq_of {u w : InfinitePlace L} (h : T (e w) u = 1) : rho T u = w :=
   (existsUnique_T_e_eq_one T u).unique (T_e_rho T u) h
 
-theorem T_e_apply_of_ne {w u : InfinitePlace L} (h : rho T u ≠ w) : T (e w) u = 0 := by
-  rcases T_e_apply_eq_zero_or_one T w u with h0 | h1
-  · exact h0
-  · exact absurd (rho_eq_of T h1) h
-
 include hTinj in
 theorem rho_bijective : Function.Bijective (rho T) := by
   have hsurj : Function.Surjective (rho T) := by
@@ -480,8 +469,6 @@ def phi (u : InfinitePlace L) : (rho T u).Completion →+* u.Completion where
   map_add' y y' := by
     show T (sing (rho T u) (y + y')) u = T (sing (rho T u) y) u + T (sing (rho T u) y') u
     rw [sing_add, map_add, ia_add_apply]
-
-theorem phi_apply (u : InfinitePlace L) (y : (rho T u).Completion) : phi T u y = T (sing (rho T u) y) u := rfl
 
 include hT in
 theorem continuous_phi (u : InfinitePlace L) : Continuous (phi T u) := by

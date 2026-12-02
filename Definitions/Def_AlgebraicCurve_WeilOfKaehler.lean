@@ -122,12 +122,6 @@ variable {K F}
 
 variable (K F)
 
-def ResiduePairingSurjective : Prop :=
-  ∀ [HasPrincipalDivisors K F] (W D : Divisor K F)
-    {φ : Module.Dual K (adeleSpace K F)} (hφ : φ ∈ omegaSpace W) (_hφ0 : φ ≠ 0)
-    (_hWmax : ∀ E : Divisor K F, φ ∈ omegaSpace E → E ≤ W),
-    Function.Surjective (residuePairing K F W D hφ)
-
 end AlgebraicCurve
 
 end

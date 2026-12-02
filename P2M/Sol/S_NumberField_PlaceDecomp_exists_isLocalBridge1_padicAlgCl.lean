@@ -54,12 +54,6 @@ noncomputable def preInv : ((ihom (Rep.res π P)).obj A) →+ ((ihom (Rep.res π
   map_zero' := LinearMap.zero_comp _
   map_add' _ _ := LinearMap.add_comp _ _ _
 
-theorem preHom_apply (χ : (ihom (Rep.res π P')).obj A) (x : P) :
-    LinearMap.toAddMonoidHom (preHom π e A χ) x = LinearMap.toAddMonoidHom χ (e.hom.hom x) := rfl
-
-theorem preInv_apply (χ : (ihom (Rep.res π P)).obj A) (x : P') :
-    LinearMap.toAddMonoidHom (preInv π e A χ) x = LinearMap.toAddMonoidHom χ (e.inv.hom x) := rfl
-
 theorem preHom_preInv (χ : (ihom (Rep.res π P)).obj A) : preHom π e A (preInv π e A χ) = χ :=
   LinearMap.ext fun x => congrArg (show P.V →ₗ[ℤ] A.V from χ) (Rep.inv_hom_apply _ _ e x)
 
@@ -84,9 +78,6 @@ noncomputable def preInvCocycle (u : cocycles₁ ((ihom (Rep.res π P)).obj A)) 
     have hu := (mem_cocycles₁_iff (u : H → (ihom (Rep.res π P)).obj A)).1 u.2 g h
     change preInv π e A (u (g * h)) = _
     rw [hu, map_add, preInv_ρ]⟩
-
-theorem preInvCocycle_apply (u : cocycles₁ ((ihom (Rep.res π P)).obj A)) (h : H) :
-    (preInvCocycle π e A u : H → _) h = preInv π e A (u h) := rfl
 
 end ihomTransport
 

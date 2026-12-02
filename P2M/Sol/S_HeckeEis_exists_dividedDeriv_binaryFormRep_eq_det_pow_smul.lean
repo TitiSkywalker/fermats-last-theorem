@@ -36,10 +36,6 @@ theorem eq_e (d : Fin 2 →₀ ℕ) : d = e (d 0) (d 1) := by
 theorem degree_e (i j : ℕ) : Finsupp.degree (e i j) = i + j := by
   rw [e, map_add, Finsupp.degree_single, Finsupp.degree_single]
 
-theorem monomial_e (i j : ℕ) (c : K) :
-    (monomial (e i j) c : MvPolynomial (Fin 2) K) = C c * X 0 ^ i * X 1 ^ j := by
-  rw [e, mul_assoc, X_pow_eq_monomial, X_pow_eq_monomial, monomial_mul, C_mul_monomial, one_mul, mul_one]
-
 theorem isHomogeneous_monomial_e (i j : ℕ) (c : K) :
     ((monomial (e i j) c : MvPolynomial (Fin 2) K)).IsHomogeneous (i + j) :=
   isHomogeneous_monomial _ (degree_e i j)

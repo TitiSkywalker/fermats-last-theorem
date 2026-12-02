@@ -33,13 +33,6 @@ theorem mem_denIdeal_iff {x : F} {a : 𝓞 F} :
   simp only [denIdeal, Submodule.mem_comap, LinearMap.mem_range,
     LinearMap.toSpanSingleton_apply, Algebra.linearMap_apply, Algebra.smul_def]
 
-omit [NumberField F] in
-
-theorem denIdeal_eq_top_of_integral (n : 𝓞 F) :
-    denIdeal F (algebraMap (𝓞 F) F n) = ⊤ := by
-  rw [Ideal.eq_top_iff_one, mem_denIdeal_iff]
-  exact ⟨n, by rw [map_one, one_mul]⟩
-
 theorem denIdeal_ne_bot (x : F) : denIdeal F x ≠ ⊥ := by
   rw [Submodule.ne_bot_iff]
   obtain ⟨a, b, hb, hab⟩ := IsFractionRing.div_surjective (A := 𝓞 F) x
@@ -497,52 +490,6 @@ private noncomputable def e₀ : Projectivization ℚ (Fin 2 → ℚ) :=
 
 private noncomputable def e₁ : Projectivization ℚ (Fin 2 → ℚ) :=
   mk ℚ ![0, 1] (by simp)
-
-lemma gate_mulHeight_mk_one_zero : mulHeight e₀ = 1 := by
-  rw [e₀, mulHeight_mk]
-  simp
-
-theorem gate_height_le_sat_pair :
-    e₀ ∈ {P : Projectivization ℚ (Fin 2 → ℚ) | mulHeight P ≤ 1} ∧
-      e₁ ∈ {P : Projectivization ℚ (Fin 2 → ℚ) | mulHeight P ≤ 1} ∧ e₀ ≠ e₁ := by
-  refine ⟨?_, ?_, ?_⟩
-  · rw [Set.mem_setOf_eq, gate_mulHeight_mk_one_zero]
-  · rw [Set.mem_setOf_eq, e₁, mulHeight_mk]
-    simp
-  · rw [e₀, e₁, Ne, mk_eq_mk_iff']
-    rintro ⟨a, ha⟩
-    have h0 := congrFun ha 0
-    simp at h0
-
-theorem gate_infinite_ambient : Set.Infinite (Set.univ : Set (Projectivization ℚ (Fin 2 → ℚ))) := by
-  have hinj : Function.Injective fun q : ℚ => mk ℚ ![q, 1] (by simp) := by
-    intro q q' h
-    rw [mk_eq_mk_iff'] at h
-    obtain ⟨a, ha⟩ := h
-    have h1 := congrFun ha 1
-    have h0 := congrFun ha 0
-    simp only [Pi.smul_apply, smul_eq_mul] at h0 h1
-    simp only [Matrix.cons_val_one, Matrix.cons_val_zero, Matrix.cons_val_fin_one,
-      mul_one] at h0 h1
-    rw [h1] at h0
-    simpa using h0.symm
-  exact Set.infinite_univ_iff.mpr (Infinite.of_injective _ hinj)
-
-theorem gate_tuple_level_not_northcott :
-    {x : Fin 2 → ℚ | Height.mulHeight x ≤ 1}.Infinite := by
-  have hinj : Function.Injective fun c : ℚ => (![c, 0] : Fin 2 → ℚ) := by
-    intro c c' h
-    simpa using congrFun h 0
-  refine Set.infinite_of_injective_forall_mem (f := fun c : ℚ => (![c, 0] : Fin 2 → ℚ)) hinj ?_
-  intro c
-  show Height.mulHeight (![c, 0] : Fin 2 → ℚ) ≤ 1
-  rcases eq_or_ne c 0 with rfl | hc
-  · norm_num [show (![0, 0] : Fin 2 → ℚ) = 0 by ext i; fin_cases i <;> simp]
-  · have h : (![c, 0] : Fin 2 → ℚ) = c • ![1, 0] := by
-      ext i
-      fin_cases i <;> simp
-    rw [h, Height.mulHeight_smul_eq_mulHeight _ hc]
-    simp
 
 end Projectivization
 p2m_reactivate "P2MW.S_northcott_projMulHeight_numberField.NorthcottPort P2MW.S_northcott_projMulHeight_numberField.Projectivization"

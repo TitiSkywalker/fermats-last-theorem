@@ -177,10 +177,6 @@ theorem hom_eval_Φ {R S : Type*} [CommRing R] [CommRing S] (χ : R →+* S) (V 
     χ ((V.Φ m).eval x) = ((V.map χ).Φ m).eval (χ x) := by
   rw [WeierstrassCurve.map_Φ, Polynomial.eval_map, Polynomial.eval₂_at_apply]
 
-theorem hom_eval_preΨ {R S : Type*} [CommRing R] [CommRing S] (χ : R →+* S) (V : WeierstrassCurve R) (m : ℤ) (x : R) :
-    χ ((V.preΨ m).eval x) = ((V.map χ).preΨ m).eval (χ x) := by
-  rw [WeierstrassCurve.map_preΨ, Polynomial.eval_map, Polynomial.eval₂_at_apply]
-
 section Univ
 open ModularCurve.LevelP
 

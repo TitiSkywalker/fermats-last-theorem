@@ -44,20 +44,6 @@ def decompositionToIsometricAut :
     (x : A.valuation.Completion) :
     (decompositionToIsometricAut A σ).toRingEquiv x = σ • x := rfl
 
-theorem decompositionToIsometricAut_toRingEquiv (σ : A.decompositionSubgroup ℚ) :
-    (decompositionToIsometricAut A σ).toRingEquiv = completionRingAut σ := rfl
-
-theorem decompositionToIsometricAut_coe (σ : A.decompositionSubgroup ℚ) (a : AlgebraicClosure ℚ) :
-    (decompositionToIsometricAut A σ).toRingEquiv ((a : AlgebraicClosure ℚ) : A.valuation.Completion) =
-      (((σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) a : AlgebraicClosure ℚ) : A.valuation.Completion) :=
-  smul_completion_coe σ a
-
-theorem decompositionToIsometricAut_toRingEquiv_symm_apply (σ : A.decompositionSubgroup ℚ)
-    (x : A.valuation.Completion) :
-    (decompositionToIsometricAut A σ).toRingEquiv.symm x = σ⁻¹ • x := by
-  rw [← Omega.IsometricAut.inv_toRingEquiv, ← map_inv]
-  rfl
-
 end ValuationSubring
 
 end

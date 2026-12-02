@@ -93,9 +93,6 @@ def bc {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver
     SchemeHomOver (t' ≫ Spec.map (CommRingCat.ofHom φ)) fY :=
   ⟨P.1 ≫ g, by rw [Category.assoc, sq.w, ← Category.assoc, P.2]⟩
 
-theorem bc_coe {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} (P : SchemeHomOver t' fX) :
-    (bc g sq P).1 = P.1 ≫ g := rfl
-
 theorem bc_injective {T : Scheme.{u}} {t' : T ⟶ Spec (CommRingCat.of S')} {P Q : SchemeHomOver t' fX}
     (h : bc g sq P = bc g sq Q) : P = Q := by
   apply Subtype.ext
@@ -158,9 +155,6 @@ theorem QRAux.mul_val_congr {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCa
   have hP' : P = P' := Subtype.ext hP
   have hQ' : Q = Q' := Subtype.ext hQ
   rw [hP', hQ']
-
-theorem QRAux.one_val_congr {T : Scheme.{u}} {t₁ t₂ : T ⟶ Spec (CommRingCat.of R)} (h : t₁ = t₂) :
-    (L.one t₁).1 = (L.one t₂).1 := by subst h; rfl
 
 end BaseEq
 

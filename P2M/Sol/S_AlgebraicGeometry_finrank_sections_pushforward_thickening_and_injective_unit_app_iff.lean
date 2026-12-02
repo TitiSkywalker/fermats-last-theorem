@@ -65,33 +65,6 @@ theorem bijective_pi_restrict {ι : Type*} (U : ι → Opens T) (W : Opens T) (h
 
 end Sheaf
 
-theorem restrict_surjective_of_discrete {Z : Scheme.{u}} [DiscreteTopology Z] (N : Z.Modules)
-    {W W' : Z.Opens} (h : W ≤ W') :
-    Function.Surjective (N.presheaf.map (homOfLE h).op) := by
-  intro a
-  let W₂ : Z.Opens := ⟨(W' : Set Z) \ (W : Set Z), isOpen_discrete _⟩
-  let U : Bool → Z.Opens := fun b => cond b W W₂
-  have hUW : ∀ b, U b ≤ W' := by
-    rintro (_ | _)
-    · exact fun z hz => hz.1
-    · exact h
-  have hW : W' ≤ iSup U := by
-    intro z hz
-    by_cases hzW : z ∈ W
-    · exact Opens.mem_iSup.2 ⟨true, hzW⟩
-    · exact Opens.mem_iSup.2 ⟨false, ⟨hz, hzW⟩⟩
-  have hdisj : ∀ b b', b ≠ b' → U b ⊓ U b' = ⊥ := by
-    rintro (_ | _) (_ | _) hbb <;> simp only [ne_eq, not_true_eq_false] at hbb
-    · rw [eq_bot_iff]; rintro z ⟨hz1, hz2⟩; exact (hz1.2 hz2).elim
-    · rw [eq_bot_iff]; rintro z ⟨hz1, hz2⟩; exact (hz2.2 hz1).elim
-  let F : TopCat.Sheaf Ab Z := ⟨N.presheaf, N.isSheaf⟩
-  let sf : ∀ b, ToType (F.1.obj (op (U b))) := fun b =>
-    match b with
-    | true => a
-    | false => (0 : Γ(N, W₂))
-  obtain ⟨s, hs⟩ := (bijective_pi_restrict F U W' hUW hW hdisj).2 sf
-  exact ⟨s, congrFun hs true⟩
-
 theorem finite_and_discrete_of_finite {k : Type u} [Field k] {Z : Scheme.{u}} [IsAffine Z]
     (φ : k →+* Γ(Z, ⊤)) (hφ : φ.Finite) : Finite Z ∧ DiscreteTopology Z := by
   letI : Algebra k Γ(Z, ⊤) := φ.toAlgebra
@@ -124,9 +97,6 @@ def restrictₖ (M : Z.Modules) (ψ₀ : k →+* Γ(Z, ⊤)) (W : Z.Opens) :
         = resHom ψ₀ W r • M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op s
       rw [Scheme.Modules.map_smul]
       rfl }
-
-theorem restrictₖ_apply (M : Z.Modules) (ψ₀ : k →+* Γ(Z, ⊤)) (W : Z.Opens) (s : Γ(M, ⊤)) :
-    restrictₖ M ψ₀ W s = M.presheaf.map (homOfLE (le_top : W ≤ ⊤)).op s := rfl
 
 def piEquiv (M : Z.Modules) (ψ₀ : k →+* Γ(Z, ⊤)) {ι : Type u} (U : ι → Z.Opens)
     (hcov : (⊤ : Z.Opens) ≤ iSup U) (hdisj : ∀ a b, a ≠ b → U a ⊓ U b = ⊥) :

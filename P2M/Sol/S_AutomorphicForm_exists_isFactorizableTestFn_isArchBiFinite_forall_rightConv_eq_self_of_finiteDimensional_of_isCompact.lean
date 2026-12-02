@@ -65,13 +65,6 @@ theorem adelicFinGLIncl_glFin_of_glArch_eq_one (g : AdelicGL2 (𝓞 F) F) (hg : 
   exact (congrArg (fun m : GL (Fin 2) (InfiniteAdeleRing F) => (m : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing F)) i j)
     hg).symm
 
-theorem adelicArchGLIncl_glArch_of_glFin_eq_one (g : AdelicGL2 (𝓞 F) F) (hg : glFin (𝓞 F) F g = 1) :
-    adelicArchGLIncl F (glArch (𝓞 F) F g) = g := by
-  ext i j
-  refine Prod.ext rfl ?_
-  exact (congrArg (fun m : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) =>
-    (m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 F) F)) i j) hg).symm
-
 theorem image_glFin_eq_preimage (U : Subgroup (AdelicGL2 (𝓞 F) F)) (hUf : U ≤ finiteAdelicGL2Subgroup F) :
     (glFin (𝓞 F) F) '' (U : Set (AdelicGL2 (𝓞 F) F))
       = adelicFinGLIncl F ⁻¹' (U : Set (AdelicGL2 (𝓞 F) F)) := by
@@ -276,14 +269,6 @@ noncomputable def convEnd (F : Type) [Field F] [NumberField F] (tys : ArchTypeFa
     apply Subtype.ext
     show rightConv F (a • (y : AdelicGL2 (𝓞 F) F → ℂ)) f = a • rightConv F (y : AdelicGL2 (𝓞 F) F → ℂ) f
     exact convOp_smul F f a y
-
-theorem convEnd_apply (F : Type) [Field F] [NumberField F] (tys : ArchTypeFamily F) (U : Subgroup (AdelicGL2 (𝓞 F) F))
-    (Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) (hYc : ∀ y ∈ Y, Continuous y)
-    (hYs : ∀ f : AdelicGL2 (𝓞 F) F → ℂ, IsFactorizableTestFn F f → IsLevelSphericalOfType F tys U f →
-      ∀ y ∈ Y, rightConv F y f ∈ Y)
-    (f : AdelicGL2 (𝓞 F) F → ℂ) (hf : IsFactorizableTestFn F f) (hfl : IsLevelSphericalOfType F tys U f) (y : Y) :
-    ((convEnd F tys U Y hYc hYs f hf hfl y : Y) : AdelicGL2 (𝓞 F) F → ℂ) = rightConv F (y : AdelicGL2 (𝓞 F) F → ℂ) f :=
-  rfl
 
 def evalEnd (F : Type) [Field F] [NumberField F] (Y : Submodule ℂ (AdelicGL2 (𝓞 F) F → ℂ)) :
     (Y →ₗ[ℂ] Y) →ₗ[ℂ] (↥Y × AdelicGL2 (𝓞 F) F → ℂ) where

@@ -86,11 +86,6 @@ theorem lift_mul_comm_of_archComponent3_eq_one (f : E33) (h : (Matrix.of f).det 
 
 def invLocus : Set E33 := {m | (Matrix.of m).det ≠ 0}
 
-theorem isOpen_invLocus : IsOpen invLocus := by
-  have hc : Continuous fun e : E33 => (Matrix.of e).det :=
-    (continuous_id : Continuous fun e : E33 => (Matrix.of e : Matrix (Fin 3) (Fin 3) ℝ)).matrix_det
-  exact isOpen_ne_fun hc continuous_const
-
 def dirE (i j : Fin 3) (s : ℝ) : E33 :=
   fun a b => (if a = b then (1 : ℝ) else 0) + if a = i ∧ b = j then s else 0
 
@@ -103,15 +98,6 @@ theorem dirE_eq (i j : Fin 3) (s : ℝ) : dirE i j s = idE + s • stdE i j := b
 
 theorem of_idE : Matrix.of idE = (1 : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext a b; rw [Matrix.of_apply, idE, Matrix.one_apply]
-
-theorem of_dirE (i j : Fin 3) (s : ℝ) : Matrix.of (dirE i j s) = 1 + s • Matrix.single i j (1 : ℝ) := by
-  ext a b
-  simp only [dirE, Matrix.of_apply, Matrix.add_apply, Matrix.one_apply, Matrix.smul_apply, Matrix.single_apply,
-    smul_eq_mul, mul_ite, mul_one, mul_zero]
-  congr 1
-  by_cases h : a = i ∧ b = j
-  · rw [if_pos h, if_pos ⟨h.1.symm, h.2.symm⟩]
-  · rw [if_neg h, if_neg fun h' => h ⟨h'.1.symm, h'.2.symm⟩]
 
 theorem continuous_dirE (i j : Fin 3) : Continuous (dirE i j) := by
   have : dirE i j = fun s => idE + s • stdE i j := funext (dirE_eq i j)
@@ -126,26 +112,6 @@ theorem eventually_dirE_mem_invLocus (i j : Fin 3) : ∀ᶠ s in 𝓝 (0 : ℝ),
     exact one_ne_zero
   exact hc.continuousAt.eventually_ne h0
 
-def colDir (i j : Fin 3) (m : E33) : E33 := fun a b => if b = j then m a i else 0
-
-theorem of_mul_of_dirE (i j : Fin 3) (t : ℝ) (m : E33) :
-    (fun a b => (Matrix.of m * Matrix.of (dirE i j t)) a b) = m + t • colDir i j m := by
-  funext a b
-  simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul, colDir]
-  rw [of_dirE, mul_add, mul_one, Matrix.add_apply, Matrix.of_apply, Matrix.mul_smul, Matrix.smul_apply,
-    smul_eq_mul]
-  congr 1
-  by_cases hb : b = j
-  · subst hb
-    rw [Matrix.mul_single_apply_same, mul_one, if_pos rfl, Matrix.of_apply]
-  · rw [Matrix.mul_single_apply_of_ne (hbj := hb), if_neg hb]
-
-theorem eventually_add_smul_mem_invLocus {o : E33} (ho : o ∈ invLocus) (W : E33) :
-    ∀ᶠ s in 𝓝 (0 : ℝ), o + s • W ∈ invLocus := by
-  have hc : Continuous fun s : ℝ => o + s • W := continuous_const.add (continuous_id.smul continuous_const)
-  have : (fun s : ℝ => o + s • W) 0 ∈ invLocus := by simpa using ho
-  exact hc.continuousAt.eventually_mem (isOpen_invLocus.mem_nhds this)
-
 def sg (s : Fin 2) : ℝ := (-1 : ℝ) ^ (s : ℕ)
 
 theorem sg_mul_self (s : Fin 2) : sg s * sg s = 1 := by
@@ -154,9 +120,6 @@ theorem sg_mul_self (s : Fin 2) : sg s * sg s = 1 := by
 theorem sg_ne_zero (s : Fin 2) : sg s ≠ 0 := by
   unfold sg; exact pow_ne_zero _ (by norm_num)
 
-theorem sg_add (s t : Fin 2) : sg (s + t) = sg s * sg t := by
-  unfold sg; fin_cases s <;> fin_cases t <;> simp <;> decide
-
 def msig (σ : Fin 3 → Fin 2) : E33 := fun a b => if a = b then (-1 : ℝ) ^ (σ a : ℕ) else 0
 
 theorem msig_apply (σ : Fin 3 → Fin 2) (a b : Fin 3) : msig σ a b = if a = b then sg (σ a) else 0 := rfl
@@ -164,16 +127,6 @@ theorem msig_apply (σ : Fin 3 → Fin 2) (a b : Fin 3) : msig σ a b = if a = b
 theorem det_msig (σ : Fin 3 → Fin 2) : (Matrix.of (msig σ)).det ≠ 0 := by
   rw [Matrix.det_fin_three]
   simp [msig_apply, sg_ne_zero]
-
-theorem msig_mul_msig (σ τ : Fin 3 → Fin 2) :
-    (fun a b => (Matrix.of (msig σ) * Matrix.of (msig τ)) a b) = msig (σ + τ) := by
-  funext a b
-  rw [Matrix.mul_apply]
-  simp only [Matrix.of_apply, msig_apply, Pi.add_apply, ite_mul, zero_mul, Finset.sum_ite_eq, Finset.mem_univ,
-    if_true]
-  split_ifs with h
-  · subst h; rw [sg_add]
-  · simp
 
 section WhittakerLinearity
 
@@ -416,9 +369,6 @@ def act (ν : Fin 3 → ℂ) (c d : Fin 3) (p : R9) : R9 :=
         else if i < m then -(MvPolynomial.X (m, c) * MvPolynomial.X (i, d))
         else (0 : MvPolynomial (Fin 3 × Fin 3) ℂ)) * MvPolynomial.X (m, j)) *
       MvPolynomial.pderiv (i, j) p
-
-theorem piF_add (ε : Fin 3 → Fin 2) (F G : G3 → ℂ) (g : G3) : piF ε (F + G) g = piF ε F g + piF ε G g := by
-  simp only [piF, Pi.add_apply, mul_add, Finset.sum_add_distrib]
 
 theorem piF_sub (ε : Fin 3 → Fin 2) (F G : G3 → ℂ) (g : G3) : piF ε (F - G) g = piF ε F g - piF ε G g := by
   simp only [piF, Pi.sub_apply, mul_sub, Finset.sum_sub_distrib]

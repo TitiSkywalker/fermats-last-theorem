@@ -182,13 +182,6 @@ theorem sum_divisors_filter_dvd {N m : ℕ} (hN : 0 < N) (g : ℕ → ℂ) :
     obtain ⟨-, ⟨k, rfl⟩⟩ := hd
     simp only [Nat.mul_div_cancel_left k hN, Nat.mul_div_mul_left m k hN]
 
-theorem sum_divisors_toric {N : ℕ} (hN : 0 < N) (y : ℂ) (m : ℕ) :
-    ∑ d ∈ (N * m).divisors,
-        (if N ∣ d then ((N * m / d : ℕ) : ℂ) * (y ^ (N * m / d) + y⁻¹ ^ (N * m / d)) else 0) =
-      ∑ e ∈ m.divisors, (e : ℂ) * (y ^ e + y⁻¹ ^ e) := by
-  have h := sum_divisors_filter_dvd (m := m) hN (fun e => (e : ℂ) * (y ^ e + y⁻¹ ^ e))
-  rw [h, Nat.sum_div_divisors m (fun e => (e : ℂ) * (y ^ e + y⁻¹ ^ e))]
-
 def liftForm {Γ Γ' : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic] [Γ'.IsArithmetic] {k : ℤ} (F : ModularForm Γ k)
     (hinv : ∀ γ ∈ Γ', (⇑F : ℍ → ℂ) ∣[k] γ = ⇑F) : ModularForm Γ' k where
   toFun := F

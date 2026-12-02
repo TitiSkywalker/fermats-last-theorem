@@ -42,34 +42,6 @@ theorem mem_of_evalAt_ne_zero (v : Place K F) {f : F} (h : v.evalAt f ≠ 0) :
   by_contra hf
   exact h (evalAt_of_not_mem v hf)
 
-theorem inv_mem_and_evalAt_inv (v : Place K F) (hv : v.IsRational) {f : F} (h : v.evalAt f ≠ 0) :
-    f⁻¹ ∈ v.toValuationSubring ∧ v.evalAt f⁻¹ = (v.evalAt f)⁻¹ := by
-  have hf : f ∈ v.toValuationSubring := mem_of_evalAt_ne_zero v h
-  have hres : IsLocalRing.residue v.toValuationSubring ⟨f, hf⟩ ≠ 0 := by
-    intro h0
-    apply h
-    rw [v.evalAt_of_mem hf, h0, ← map_zero (algebraMap K v.ResidueField), v.residueInv_algebraMap]
-  have hunit : IsUnit (⟨f, hf⟩ : v.toValuationSubring) :=
-    (IsLocalRing.residue_ne_zero_iff_isUnit _).1 hres
-  obtain ⟨w, hw⟩ := hunit
-  have hf0 : f ≠ 0 := by
-    intro h0
-    apply h
-    rw [h0]; exact evalAt_zero v
-  have hinv : f⁻¹ = ((w⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring) := by
-    have h1 : (w : v.toValuationSubring) * ((w⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring)
-        = 1 := w.mul_inv
-    have h2 : f * (((w⁻¹ : (v.toValuationSubring)ˣ) : v.toValuationSubring) : F) = 1 := by
-      have := congrArg (fun x : v.toValuationSubring => (x : F)) h1
-      simpa [hw] using this
-    exact (eq_inv_of_mul_eq_one_right h2).symm
-  have hmem : f⁻¹ ∈ v.toValuationSubring := by
-    rw [hinv]; exact SetLike.coe_mem _
-  refine ⟨hmem, ?_⟩
-  have hmul : v.evalAt (f⁻¹ * f) = v.evalAt f⁻¹ * v.evalAt f := v.evalAt_mul_of_mem hv hmem hf
-  rw [inv_mul_cancel₀ hf0, v.evalAt_one] at hmul
-  exact (eq_inv_of_mul_eq_one_left hmul.symm)
-
 end Place
 
 end PlaceAlgebra

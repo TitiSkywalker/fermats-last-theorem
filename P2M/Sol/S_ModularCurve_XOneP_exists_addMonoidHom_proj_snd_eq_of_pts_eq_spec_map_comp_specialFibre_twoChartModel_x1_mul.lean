@@ -125,20 +125,6 @@ theorem twist_inv_fst : (twist f g σ hσ).inv ≫ pullback.fst f g = pullback.f
 theorem twist_inv_snd : (twist f g σ hσ).inv ≫ pullback.snd f g = pullback.snd f g ≫ σ.inv :=
   twistInv_snd f g σ hσ
 
-theorem comp_twist_hom_eq {P P' : T ⟶ pullback f g} (hP : P ≫ pullback.snd f g = 𝟙 T)
-    (hP' : P' ≫ pullback.snd f g = 𝟙 T) (h : P' ≫ pullback.fst f g = σ.hom ≫ P ≫ pullback.fst f g) :
-    P' ≫ (twist f g σ hσ).hom = σ.hom ≫ P := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, twist_hom_fst, h, Category.assoc]
-  · rw [Category.assoc, twist_hom_snd, reassoc_of% hP', Category.assoc, hP, Category.comp_id]
-
-theorem twist_hom_base_apply_eq {P P' : T ⟶ pullback f g} (hP : P ≫ pullback.snd f g = 𝟙 T)
-    (hP' : P' ≫ pullback.snd f g = 𝟙 T) (h : P' ≫ pullback.fst f g = σ.hom ≫ P ≫ pullback.fst f g)
-    (t : ↥T) (ht : σ.hom.base t = t) :
-    (twist f g σ hσ).hom.base (P'.base t) = P.base t := by
-  have := congrArg (fun φ => φ.base t) (comp_twist_hom_eq f g σ hσ hP hP' h)
-  simpa [ht] using this
-
 end twist
 
 section liftThrough
@@ -416,11 +402,6 @@ theorem nonempty_iso_unit_of_iso_tensor_self {X : Scheme.{u}} {M : X.Modules} (h
 section ReassocKit
 open AlgebraicGeometry.RelPicard AlgebraicGeometry.RelPicard.BaseChange
 variable {R R' : Type u} [CommRing R] [CommRing R'] [Algebra R R'] {C : Scheme.{u}}
-
-theorem κ_hom_snd_assoc (c : C ⟶ Spec (CommRingCat.of R)) {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of R'))
-    {Z : Scheme.{u}} (h : T ⟶ Z) :
-    (κ c R' t').hom ≫ pullback.snd c (t' ≫ specMap R R') ≫ h = pullback.snd (baseChange R c R') t' ≫ h := by
-  rw [← Category.assoc, κ_hom_snd]
 
 end ReassocKit
 end ERKit

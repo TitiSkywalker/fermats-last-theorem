@@ -623,9 +623,6 @@ lemma presheaf_map_injective_of_eq {Y : Scheme.{u}} {U U' : Y.Opens} (e : U = U'
   rw [this, op_id, Y.presheaf.map_id]
   exact fun a b hab => hab
 
-lemma ker_hom_toAlgebra_flat {A R : Type u} [CommRing A] [CommRing R] (φ : A →+* R) (hφ : φ.Flat) :
-    letI := φ.toAlgebra; Module.Flat A R := hφ
-
 section OverT
 
 variable {κ : Type u} [Field κ] [IsAlgClosed κ]
@@ -670,10 +667,6 @@ noncomputable def jFst : @Quiver.Hom (pullback x h).Modules _
     ((Scheme.Modules.pushforward (curveChange i₁ hi₁ h)).obj
       (SheafOfModules.unit (pullback M₁.toBase h).ringCatSheaf)) :=
   SheafOfModules.unitToPushforwardObjUnit (curveChange i₁ hi₁ h).toRingCatSheafHom
-
-omit [IsAlgClosed κ] in
-theorem jFst_app (W : (pullback x h).Opens) (m : Γ(pullback x h, W)) :
-    (jFst x M₁ i₁ hi₁ h).app W m = (curveChange i₁ hi₁ h).app W m := rfl
 
 theorem nodeCondition_one_iff (W : (pullback x h).Opens) (i : Fin s)
     (f : Γ(pullback M₁.toBase h, (curveChange i₁ hi₁ h) ⁻¹ᵁ W))

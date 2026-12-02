@@ -54,11 +54,6 @@ theorem nonempty_dual_congr {L L' : V.Modules} (hL : Scheme.Modules.IsInvertible
 theorem nonempty_dual_unit_iso (V : Scheme.{0}) : Nonempty (Scheme.Modules.dual (𝟙_ V.Modules) ≅ 𝟙_ V.Modules) :=
   ⟨(λ_ _).symm ≪≫ (Scheme.Modules.isInvertible_unit V).dual_monoidalV2.2.some⟩
 
-theorem nonempty_sq_iso_unit {X Y : V.Modules} (hY : Scheme.Modules.IsInvertible Y) (e : X ⊗ X ≅ Y ⊗ Y) :
-    Nonempty ((X ⊗ Scheme.Modules.dual Y) ⊗ (X ⊗ Scheme.Modules.dual Y) ≅ 𝟙_ _) := by
-  obtain ⟨j⟩ := hY.dual_monoidalV2.2
-  exact ⟨tensorTensorTensorComm _ _ _ _ ≪≫ (e ⊗ᵢ Iso.refl _) ≪≫ tensorTensorTensorComm _ _ _ _ ≪≫ (j ⊗ᵢ j) ≪≫ λ_ _⟩
-
 theorem nonempty_iso_of_tensor_dual_iso_unit {X Y : V.Modules} (hY : Scheme.Modules.IsInvertible Y)
     (e : X ⊗ Scheme.Modules.dual Y ≅ 𝟙_ _) : Nonempty (X ≅ Y) := by
   obtain ⟨j⟩ := hY.dual_monoidalV2.2

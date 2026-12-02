@@ -174,10 +174,6 @@ namespace Ws23FactF
 
 abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
 
-theorem coe_finFactor (g : G2) :
-    (RSCarrier.finFactor g : G2) =
-      (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
-
 section Factors
 
 variable (K : Type) [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
@@ -289,16 +285,6 @@ abbrev ιR : GL (Fin 2) ℝ →* G2 := archRealGLAt hR
 
 abbrev Φ : GL (Fin 2) ℝ →* GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   (archComponent3 (𝓞 ℚ) ℚ).comp ((iota (𝓞 ℚ) ℚ).comp ιR)
-
-theorem infinitePlace_eq (v : InfinitePlace ℚ) : v = default := Subsingleton.elim _ _
-
-theorem iotaR_fst (M : GL (Fin 2) ℝ) (i j : Fin 2) (v : InfinitePlace ℚ) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 v =
-      (ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm ((M : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
-  obtain rfl := infinitePlace_eq v
-  show archMatrixUpdate ℚ default ((glEquivOfRingEquiv (ringEquivRealOfIsReal hR).symm M :
-    GL (Fin 2) (default : InfinitePlace ℚ).Completion) : Matrix _ _ _) i j default = _
-  rw [archMatrixUpdate_apply_self, glEquivOfRingEquiv_apply_entry]
 
 end Ws23ArchM
 
@@ -937,62 +923,17 @@ abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
 abbrev 𝔸 : Type := AdeleRing (𝓞 ℚ) ℚ
 abbrev w0 : InfinitePlace ℚ := default
 theorem hw0 : (w0).IsReal := IsTotallyReal.isReal _
-abbrev eR : (w0).Completion ≃+* ℝ := ringEquivRealOfIsReal hw0
 abbrev ιR : GL (Fin 2) ℝ →* G2 := archRealGLAt hw0
-
-theorem infinitePlace_eq (v : InfinitePlace ℚ) : v = w0 := Subsingleton.elim _ _
-
-theorem iotaR_fst (M : GL (Fin 2) ℝ) (i j : Fin 2) (v : InfinitePlace ℚ) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 v =
-      (ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm ((M : Matrix (Fin 2) (Fin 2) ℝ) i j) := by
-  obtain rfl := infinitePlace_eq v
-  show archMatrixUpdate ℚ w0 ((glEquivOfRingEquiv (eR).symm M : GL (Fin 2) (w0).Completion) : Matrix _ _ _) i j w0 = _
-  rw [archMatrixUpdate_apply_self, glEquivOfRingEquiv_apply_entry]
-
-theorem iotaR_snd (M : GL (Fin 2) ℝ) (i j : Fin 2) :
-    (((ιR M : G2) : Matrix (Fin 2) (Fin 2) 𝔸) i j).2 = (1 : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ)) i j := rfl
-
-abbrev fstM (g : G2) : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ) :=
-  (RingHom.fst (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ)).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
-abbrev sndM (g : G2) : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing (𝓞 ℚ) ℚ) :=
-  (RingHom.snd (InfiniteAdeleRing ℚ) (FiniteAdeleRing (𝓞 ℚ) ℚ)).mapMatrix (g : Matrix (Fin 2) (Fin 2) 𝔸)
-
-theorem fstM_mul (g h : G2) : fstM (g * h) = fstM g * fstM h := (RingHom.mapMatrix _).map_mul _ _
-theorem sndM_mul (g h : G2) : sndM (g * h) = sndM g * sndM h := (RingHom.mapMatrix _).map_mul _ _
-
-theorem eq_of_fstM_sndM {g h : G2} (h1 : fstM g = fstM h) (h2 : sndM g = sndM h) : g = h := by
-  refine Units.ext (Matrix.ext fun i j => Prod.ext ?_ ?_)
-  · exact congrFun (congrFun h1 i) j
-  · exact congrFun (congrFun h2 i) j
-
-theorem fstM_eq_one_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : fstM g = 1 := by
-  rw [mem_finiteAdelicGL2Subgroup_iff] at hg
-  exact congrArg (fun u : GL (Fin 2) (InfiniteAdeleRing ℚ) => (u : Matrix (Fin 2) (Fin 2) (InfiniteAdeleRing ℚ))) hg
-
-theorem sndM_iotaR (M : GL (Fin 2) ℝ) : sndM (ιR M) = 1 := Matrix.ext fun i j => iotaR_snd M i j
-
-theorem iotaR_mul_comm {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) (M : GL (Fin 2) ℝ) : ιR M * g = g * ιR M := by
-  refine eq_of_fstM_sndM ?_ ?_
-  · rw [fstM_mul, fstM_mul, fstM_eq_one_of_mem hg, mul_one, one_mul]
-  · rw [sndM_mul, sndM_mul, sndM_iotaR, mul_one, one_mul]
-
-theorem ratArchGL2_apply (g : G2) (i j : Fin 2) :
-    ((ratArchGL2 g : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) i j = eR (((g : Matrix (Fin 2) (Fin 2) 𝔸) i j).1 w0) := rfl
 
 private theorem _root_.Ws23APrime.ratArchGL2_mul (g h : G2) : ratArchGL2 (g * h) = ratArchGL2 g * ratArchGL2 h := by
   unfold LanglandsTunnell.ratArchGL2; rw [map_mul, map_mul, map_mul]
 
 p2m_export "Ws23APrime" "ratArchGL2_mul"
-theorem ratArchGL2_inv (g : G2) : ratArchGL2 g⁻¹ = (ratArchGL2 g)⁻¹ := by
-  unfold LanglandsTunnell.ratArchGL2; rw [map_inv, map_inv, map_inv]
-
 private theorem _root_.Ws23APrime.ratArchGL2_of_mem {g : G2} (hg : g ∈ finiteAdelicGL2Subgroup ℚ) : ratArchGL2 g = 1 := by
   unfold LanglandsTunnell.ratArchGL2
   rw [(mem_finiteAdelicGL2Subgroup_iff ℚ g).1 hg, map_one, map_one]
 
 p2m_export "Ws23APrime" "ratArchGL2_of_mem"
-theorem coe_finFactor (g : G2) : (RSCarrier.finFactor g : G2) = (ιR (ratArchGL2 g))⁻¹ * g := rfl
-
 end Ws23APrime
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.Ws23FactPhiDual P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.LanglandsTunnell P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.LanglandsTunnell.RankinSelberg P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.LanglandsTunnell.RankinSelberg.EntirePairAssembly"
 
@@ -1175,10 +1116,6 @@ namespace Ws23TabF
 
 abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
 
-theorem coe_finFactor (g : G2) :
-    (RSCarrier.finFactor g : G2) =
-      (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
-
 section Factors
 
 variable (K : Type) [Field K] [NumberField K] [Algebra (𝓞 ℚ) (𝓞 K)] [Algebra.IsIntegral (𝓞 ℚ) (𝓞 K)]
@@ -1306,10 +1243,6 @@ noncomputable section
 namespace Ws23TabD
 
 abbrev G2 : Type := AdelicGL2 (𝓞 ℚ) ℚ
-
-theorem coe_finFactor (g : G2) :
-    (RSCarrier.finFactor g : G2) =
-      (archRealGLAt (IsTotallyReal.isReal (default : InfinitePlace ℚ)) (ratArchGL2 g))⁻¹ * g := rfl
 
 end Ws23TabD
 p2m_reactivate "P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.Ws23FactPhiDual P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.LanglandsTunnell P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.LanglandsTunnell.RankinSelberg P2MW.S_LanglandsTunnell_RankinSelberg_exists_frozen_forall_sum_translate_purified_whittakerCoefficient_eq_mul_pSlot_of_finiteFamily_arch.LanglandsTunnell.RankinSelberg.EntirePairAssembly"

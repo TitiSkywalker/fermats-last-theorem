@@ -72,11 +72,6 @@ theorem rdoff_twist_exists {X : Scheme.{0}} {R C : Type} [CommRing R] [CommRing 
   refine ⟨mk σ hσ, Limits.pullback.lift_fst _ _ _, Limits.pullback.lift_snd _ _ _, ?_⟩
   exact genericPoint_eq_of_isOpenImmersion (mk σ hσ)
 
-theorem rdoff_inv_smul_eq_smul {G α : Type} [Group G] [MulAction G α] (w : G) (y : α) (h : (w * w) • y = y) :
-    w⁻¹ • y = w • y := by
-  conv_lhs => rw [← h]
-  rw [← mul_smul, inv_mul_cancel_left]
-
 theorem rdg_isIso_pullback_twist {X B S : Scheme.{0}} (f : X ⟶ S) (b : B ⟶ S) (e e' : B ⟶ B)
     (he : e ≫ b = b) (he' : e' ≫ b = b) (h1 : e ≫ e' = 𝟙 _) (h2 : e' ≫ e = 𝟙 _) :
     IsIso (Limits.pullback.lift (Limits.pullback.fst f b) (Limits.pullback.snd f b ≫ e)

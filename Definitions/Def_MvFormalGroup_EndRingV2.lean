@@ -159,17 +159,6 @@ theorem eq_zero_of_subst_eq_zero [Finite σ] [DecidableEq σ] {c : σ → MvPowe
   rw [map_zero]
   exact key d.degree d rfl
 
-theorem subst_injective [Finite σ] [DecidableEq σ] {c : σ → MvPowerSeries σ R}
-    (hc0 : ∀ j, (c j).constantCoeff = 0)
-    (hc1 : ∀ j j', coeff (Finsupp.single j' 1) (c j) = if j = j' then 1 else 0) :
-    Function.Injective (subst (R := R) c) := by
-  intro p q hpq
-  have hsc : HasSubst c := hasSubst_of_constantCoeff_zero hc0
-  have hz : subst c (p - q) = 0 := by
-    rw [← coe_substAlgHom hsc, map_sub, coe_substAlgHom hsc, hpq, sub_self]
-  have := eq_zero_of_subst_eq_zero hc0 hc1 hz
-  exact sub_eq_zero.mp this
-
 theorem coeff_single_subst {σ' : Type*} [Fintype σ'] {c : σ' → MvPowerSeries τ R}
     (hc0 : ∀ s, (c s).constantCoeff = 0) (q : MvPowerSeries σ' R) (t : τ) :
     coeff (Finsupp.single t 1) (subst c q)

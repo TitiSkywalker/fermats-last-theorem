@@ -31,43 +31,6 @@ theorem exists_isGalois_ge (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [F
   haveI : IsGalois ℚ L := ⟨⟩
   exact ⟨L, inferInstance, inferInstance, IntermediateField.le_normalClosure F⟩
 
-theorem lc₁ {X : Type*} {f : G → X} (hf : IsLevelConstant₁ r f) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧ IsGalois ℚ F ∧
-      ∀ g s : G, r s ∈ F.fixingSubgroup → f (g * s) = f g ∧ f (s * g) = f g := by
-  obtain ⟨F₀, hF₀, h⟩ := hf
-  haveI := hF₀
-  obtain ⟨F, hF, hG, hle⟩ := exists_isGalois_ge F₀
-  haveI := hG
-  have hN : (F.fixingSubgroup.comap r).Normal := inferInstance
-  refine ⟨F, hF, hG, fun g s hs => ⟨h g s (fixingSubgroup_antitone hle hs), ?_⟩⟩
-  have hs' : g⁻¹ * s * g ∈ F.fixingSubgroup.comap r := by
-    simpa using hN.conj_mem s hs g⁻¹
-  have := h g (g⁻¹ * s * g) (fixingSubgroup_antitone hle hs')
-  rwa [show g * (g⁻¹ * s * g) = s * g by group] at this
-
-theorem lc₂ {X : Type*} {f : G × G → X} (hf : IsLevelConstant₂ r f) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧ IsGalois ℚ F ∧
-      ∀ g g' s : G, r s ∈ F.fixingSubgroup →
-        f (g * s, g') = f (g, g') ∧ f (s * g, g') = f (g, g') ∧
-        f (g, g' * s) = f (g, g') ∧ f (g, s * g') = f (g, g') := by
-  obtain ⟨F₀, hF₀, h⟩ := hf
-  haveI := hF₀
-  obtain ⟨F, hF, hG, hle⟩ := exists_isGalois_ge F₀
-  haveI := hG
-  have hN : (F.fixingSubgroup.comap r).Normal := inferInstance
-  refine ⟨F, hF, hG, fun g g' s hs => ?_⟩
-  have h1 : r 1 ∈ F₀.fixingSubgroup := by rw [map_one]; exact one_mem _
-  have hs₀ : r s ∈ F₀.fixingSubgroup := fixingSubgroup_antitone hle hs
-  have hcg : r (g⁻¹ * s * g) ∈ F₀.fixingSubgroup :=
-    fixingSubgroup_antitone hle (by simpa using hN.conj_mem s hs g⁻¹)
-  have hcg' : r (g'⁻¹ * s * g') ∈ F₀.fixingSubgroup :=
-    fixingSubgroup_antitone hle (by simpa using hN.conj_mem s hs g'⁻¹)
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · simpa using h g g' s 1 hs₀ h1
-  · simpa [show g * (g⁻¹ * s * g) = s * g by group] using h g g' (g⁻¹ * s * g) 1 hcg h1
-  · simpa using h g g' 1 s h1 hs₀
-  · simpa [show g' * (g'⁻¹ * s * g') = s * g' by group] using h g g' 1 (g'⁻¹ * s * g') h1 hcg'
-
 theorem out_coe_eq (U : Subgroup G) (g : G) : ∃ u ∈ U, ((g : G ⧸ U).out : G) = g * u := by
   obtain ⟨u, hu⟩ := QuotientGroup.mk_out_eq_mul U g
   exact ⟨u, u.2, hu⟩
@@ -82,73 +45,11 @@ variable {k G : Type u} [CommRing k] [Group G]
       ∀ s, r s ∈ F.fixingSubgroup → M.ρ s m = m)
 include hsm
 
-theorem exists_level_forall_of_finite {ι : Type*} [Finite ι] (v : ι → M) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
-      ∀ i s, r s ∈ F.fixingSubgroup → M.ρ s (v i) = v i := by
-  choose Fi hFi hfix using fun i => hsm (v i)
-  haveI := hFi
-  exact ⟨⨆ i, Fi i, finiteDimensional_iSup_of_finite, fun i s hs =>
-    hfix i s (fixingSubgroup_antitone (le_iSup Fi i) hs)⟩
-
-theorem exists_level₁ {y : G → M} (hy : IsLevelConstant₁ r y) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧ IsGalois ℚ F ∧
-      (∀ g s : G, r s ∈ F.fixingSubgroup → y (g * s) = y g ∧ y (s * g) = y g) ∧
-      (∀ g s : G, r s ∈ F.fixingSubgroup → M.ρ s (y g) = y g) := by
-  obtain ⟨F₁, hF₁, hG₁, h₁⟩ := lc₁ hy
-  haveI := hF₁; haveI := hG₁
-  let U₁ := F₁.fixingSubgroup.comap r
-  haveI : Finite (G ⧸ U₁) := Subgroup.finite_quotient_of_finiteIndex
-
-  obtain ⟨F₂, hF₂, h₂⟩ := exists_level_forall_of_finite hsm (fun a : G ⧸ U₁ => y a.out)
-  haveI := hF₂
-  obtain ⟨F, hF, hG, hle⟩ := exists_isGalois_ge (F₁ ⊔ F₂)
-  refine ⟨F, hF, hG, fun g s hs => h₁ g s (fixingSubgroup_antitone (le_sup_left.trans hle) hs),
-    fun g s hs => ?_⟩
-  obtain ⟨u, hu, hgu⟩ := out_coe_eq U₁ g
-  have hyg : y ((g : G ⧸ U₁).out) = y g := by rw [hgu]; exact (h₁ g u hu).1
-  rw [← hyg]
-  exact h₂ (g : G ⧸ U₁) s (fixingSubgroup_antitone (le_sup_right.trans hle) hs)
-
-theorem exists_level₂ {x : G × G → M} (hx : IsLevelConstant₂ r x) :
-    ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧ IsGalois ℚ F ∧
-      (∀ g g' s : G, r s ∈ F.fixingSubgroup →
-        x (g * s, g') = x (g, g') ∧ x (s * g, g') = x (g, g') ∧
-        x (g, g' * s) = x (g, g') ∧ x (g, s * g') = x (g, g')) ∧
-      (∀ g g' s : G, r s ∈ F.fixingSubgroup → M.ρ s (x (g, g')) = x (g, g')) := by
-  obtain ⟨F₁, hF₁, hG₁, h₁⟩ := lc₂ hx
-  haveI := hF₁; haveI := hG₁
-  let U₁ := F₁.fixingSubgroup.comap r
-  haveI : Finite (G ⧸ U₁) := Subgroup.finite_quotient_of_finiteIndex
-  obtain ⟨F₂, hF₂, h₂⟩ :=
-    exists_level_forall_of_finite hsm (fun p : (G ⧸ U₁) × (G ⧸ U₁) => x (p.1.out, p.2.out))
-  haveI := hF₂
-  obtain ⟨F, hF, hG, hle⟩ := exists_isGalois_ge (F₁ ⊔ F₂)
-  refine ⟨F, hF, hG, fun g g' s hs => h₁ g g' s (fixingSubgroup_antitone (le_sup_left.trans hle) hs),
-    fun g g' s hs => ?_⟩
-  obtain ⟨u, hu, hgu⟩ := out_coe_eq U₁ g
-  obtain ⟨u', hu', hgu'⟩ := out_coe_eq U₁ g'
-  have hxg : x ((g : G ⧸ U₁).out, (g' : G ⧸ U₁).out) = x (g, g') := by
-    rw [hgu, hgu', (h₁ g _ u hu).1, (h₁ g g' u' hu').2.2.1]
-  rw [← hxg]
-  exact h₂ ((g : G ⧸ U₁), (g' : G ⧸ U₁)) s (fixingSubgroup_antitone (le_sup_right.trans hle) hs)
-
 end smooth
 
 section qti
 
 variable {k G : Type u} [CommRing k] [Group G] (M : Rep k G) (U : Subgroup G) [U.Normal]
-
-theorem qti_ρ_coe (g : G) (v : M.quotientToInvariants U) :
-    (((M.quotientToInvariants U).ρ (g : G ⧸ U) v : M.quotientToInvariants U) : M) = M.ρ g (v : M) :=
-  rfl
-
-omit [U.Normal] in
-theorem coe_eq_of_mem {g s : G} (hs : s ∈ U) : ((g * s : G) : G ⧸ U) = (g : G ⧸ U) := by
-  rw [QuotientGroup.eq]; simpa using U.inv_mem hs
-
-theorem qti_ρ_coe' (g : G) (v : M.quotientToInvariants U) :
-    (((M.ρ.quotientToInvariants U) (g : G ⧸ U) v : M.quotientToInvariants U) : M) = M.ρ g (v : M) :=
-  rfl
 
 end qti
 

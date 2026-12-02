@@ -101,14 +101,6 @@ theorem changeLevel_apply_entry {R : ℕ} (hR : R ∣ M) (ε' : DirichletCharact
   rw [← hu.unit_spec, DirichletCharacter.changeLevel_eq_cast_of_dvd ε' hR, hu.unit_spec,
     ZMod.cast_intCast hR]
 
-theorem changeLevel_apply_prime {R : ℕ} [NeZero M] (hR : R ∣ M) (ε' : DirichletCharacter ℂ R)
-    {p : ℕ} (hp : p.Prime) (hpM : ¬ p ∣ M) :
-    DirichletCharacter.changeLevel hR ε' (p : ZMod M) = ε' (p : ZMod R) := by
-  have hcop : Nat.Coprime p M := (Nat.Prime.coprime_iff_not_dvd hp).mpr hpM
-  have hu : ((ZMod.unitOfCoprime p hcop : (ZMod M)ˣ) : ZMod M) = (p : ZMod M) :=
-    ZMod.coe_unitOfCoprime p hcop
-  rw [← hu, DirichletCharacter.changeLevel_eq_cast_of_dvd ε' hR, hu, ZMod.cast_natCast hR]
-
 def IsOfType (M : ℕ) (k : ℤ) {R : ℕ} (ε' : DirichletCharacter ℂ R) (F : ℍ → ℂ) : Prop :=
   ∀ γ : SL(2, ℤ), γ ∈ Gamma0 M →
     F ∣[k] (Matrix.SpecialLinearGroup.mapGL ℝ γ : GL (Fin 2) ℝ) = ε' ((γ 1 1 : ℤ) : ZMod R) • F

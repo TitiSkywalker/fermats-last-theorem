@@ -169,23 +169,14 @@ theorem exists_algebra_of_ringHom {R S : Type*} [CommRing R] [CommRing S] (ψ : 
     ∃ alg : Algebra R S, ∀ a : R, @algebraMap R S _ _ alg a = ψ a :=
   ⟨ψ.toAlgebra, fun a => rfl⟩
 
-theorem coe_comapEquiv_symm {K L : Type*} [Field K] [Field L] (e : K ≃+* L) (V : ValuationSubring L) (y : V) :
-    (((comapEquiv e V).symm y : V.comap (e : K →+* L)) : K) = e.symm y := rfl
-
 section algEquiv
 variable {R A B : Type*} [CommSemiring R] [Semiring A] [Semiring B] [Algebra R A] [Algebra R B]
 
 theorem algEquiv_symm_toRingEquiv_algebraMap (φ : A ≃ₐ[R] B) (x : R) :
     φ.symm.toRingEquiv (algebraMap R B x) = algebraMap R A x := φ.symm.commutes x
 
-theorem algEquiv_symm_toRingEquiv_symm_algebraMap (φ : A ≃ₐ[R] B) (x : R) :
-    φ.symm.toRingEquiv.symm (algebraMap R A x) = algebraMap R B x := φ.commutes x
-
 theorem algEquiv_symm_toRingEquiv_apply_apply (φ : A ≃ₐ[R] B) (x : A) :
     φ.symm.toRingEquiv (φ x) = x := φ.symm_apply_apply x
-
-theorem algEquiv_symm_toRingEquiv_symm_apply (φ : A ≃ₐ[R] B) (x : A) :
-    φ.symm.toRingEquiv.symm x = φ x := rfl
 
 end algEquiv
 
@@ -202,22 +193,6 @@ theorem exists_mem_and_maximalIdeal_eq_span {K L : Type*} [Field K] [Field L] (e
   apply Subtype.ext
   show e.symm π = π'
   rw [← hπ', e.symm_apply_apply]
-
-theorem exists_ringHom_of_bot {k F : Type*} [Field k] [Field F] [Algebra k F]
-    (Kb : IntermediateField k F) (hKb : Kb = ⊥)
-    (A : ValuationSubring F) (Ab : ValuationSubring Kb) (hAb : ∀ x : Kb, x ∈ Ab ↔ (x : F) ∈ A) :
-    ∃ ψ : Ab →+* A.comap (algebraMap k F), ∀ a : Ab, algebraMap k F ((ψ a : A.comap (algebraMap k F)) : k) = ((a : Kb) : F) := by
-  subst hKb
-  have hval : ∀ y : (⊥ : IntermediateField k F), algebraMap k F (IntermediateField.botEquiv k F y) = (y : F) := by
-    intro y
-    have h := (IntermediateField.botEquiv k F).symm_apply_apply y
-    rw [IntermediateField.botEquiv_symm] at h
-    exact congrArg (fun z : (⊥ : IntermediateField k F) => (z : F)) h
-  let ψ₀ : Ab →+* k := (IntermediateField.botEquiv k F).toAlgHom.toRingHom.comp Ab.subtype
-  have hψ₀ : ∀ a : Ab, algebraMap k F (ψ₀ a) = ((a : (⊥ : IntermediateField k F)) : F) := fun a => hval _
-  refine ⟨ψ₀.codRestrict (A.comap (algebraMap k F)).toSubring (fun a => ?_), fun a => hψ₀ a⟩
-  show algebraMap k F (ψ₀ a) ∈ A
-  rw [hψ₀]; exact (hAb _).mp a.2
 
 theorem exists_ringHom_to_image {R K S : Type*} [CommRing R] [Ring K] [Ring S]
     (g : R →+* K) (s : Subring K) (hg : ∀ r : R, g r ∈ s) (f : K →+* S)
@@ -251,19 +226,6 @@ theorem constants_law {k L F E : Type*} [Field k] [Field L] [Field F] [Field E]
   show ((φ (algebraMap k K₀ _) : F₀) : F) = _
   rw [AlgEquiv.commutes, IsScalarTower.algebraMap_apply k F₀ F]
   rfl
-
-theorem constants_mem_transport {k E F : Type*} [Field k] [Field E] [Field F] [Algebra k E] [Algebra k F]
-    (K₀ : IntermediateField k E) (F₀ : IntermediateField k F) (φ : K₀ ≃ₐ[k] F₀)
-    (W₀' : ValuationSubring K₀) (W₀ : ValuationSubring F₀)
-    (memW₀ : ∀ f : F₀, f ∈ W₀ ↔ φ.symm.toRingEquiv f ∈ W₀')
-    (P : k → Prop) (hK2a' : ∀ x : k, P x ↔ algebraMap k K₀ x ∈ W₀') (x : k) :
-    P x ↔ algebraMap k F₀ x ∈ W₀ := by
-  rw [hK2a', memW₀, algEquiv_symm_toRingEquiv_algebraMap]
-
-theorem isDiscreteValuationRing_transport {K L : Type*} [Field K] [Field L] (e : K ≃+* L)
-    (V : ValuationSubring L) (W : ValuationSubring K) (hW : W = V.comap (e : K →+* L))
-    (hV : IsDiscreteValuationRing V) : IsDiscreteValuationRing W := by
-  subst hW; exact isDiscreteValuationRing_comap e V
 
 theorem mem_of_mem_adjoin_bot_sup {k L F : Type*} [Field k] [Field L] [Field F]
     [Algebra k L] [Algebra L F] [Algebra k F]
@@ -532,45 +494,6 @@ theorem dvd_iff_dvd_of_span_eq_map {B₀ B : Type*} [CommRing B₀] [CommRing B]
   · rintro ⟨c, rfl⟩; exact ⟨eB c, by rw [map_mul]⟩
   · rintro ⟨c, hc⟩; exact ⟨eB.symm c, by apply eB.injective; rw [map_mul, RingEquiv.apply_symm_apply]; exact hc⟩
 
-theorem exists_emb (k₀ : IntermediateField ℚ (AlgebraicClosure ℚ)) (m : ℕ) [NeZero m]
-    (ξ : ↥k₀) (hξ : IsPrimitiveRoot ξ m) :
-    ∃ ι : ↥k₀ →+* ℂ, ι ξ = Complex.exp (2 * Real.pi * Complex.I / m) := by
-  haveI hQbar : Algebra.IsAlgebraic ℚ (AlgebraicClosure ℚ) := by
-    have h := AlgebraicClosure.isAlgebraic ℚ
-    convert h <;> first | rfl | exact Subsingleton.elim _ _
-  haveI : Algebra.IsAlgebraic ℚ ↥k₀ :=
-    Algebra.IsAlgebraic.of_injective (k₀.val) (k₀.val).toRingHom.injective
-  have hmin : minpoly ℚ ξ = Polynomial.cyclotomic m ℚ :=
-    (Polynomial.cyclotomic_eq_minpoly_rat hξ (Nat.pos_of_ne_zero (NeZero.ne m))).symm
-  have hroot : Complex.exp (2 * Real.pi * Complex.I / m) ∈ (minpoly ℚ ξ).rootSet ℂ := by
-    rw [hmin, Polynomial.mem_rootSet]
-    refine ⟨Polynomial.cyclotomic_ne_zero m ℚ, ?_⟩
-    rw [Polynomial.aeval_def, Polynomial.eval₂_eq_eval_map, Polynomial.map_cyclotomic]
-    exact (Polynomial.isRoot_cyclotomic_iff.mpr (Complex.isPrimitiveRoot_exp m (NeZero.ne m))).eq_zero
-  rw [← Algebra.IsAlgebraic.range_eval_eq_rootSet_minpoly ℂ ξ] at hroot
-  obtain ⟨ψ, hψ⟩ := hroot
-  exact ⟨ψ.toRingHom, hψ⟩
-
-theorem pow_eq_pow_mod_of_pow_eq_one {M : Type*} [Monoid M] (x : M) (q : ℕ) (hx : x ^ q = 1) (b : ℕ) :
-    x ^ b = x ^ (b % q) := by
-  conv_lhs => rw [← Nat.div_add_mod b q, pow_add, pow_mul, hx, one_pow, one_mul]
-
-theorem exists_primitiveRoot_pow_eq {K : Type*} [CommRing K] [IsDomain K] {q ℓ : ℕ} (hq : 0 < q) (hℓ : 0 < ℓ)
-    (hcop : q.Coprime ℓ) (ξ : K) (hξ : IsPrimitiveRoot ξ (q * ℓ)) (ζ : K) (hζ : IsPrimitiveRoot ζ q) :
-    ∃ b : ℕ, IsPrimitiveRoot (ξ ^ b) (q * ℓ) ∧ (ξ ^ b) ^ ℓ = ζ := by
-  haveI : NeZero q := ⟨hq.ne'⟩
-  have hξℓ : IsPrimitiveRoot (ξ ^ ℓ) q := hξ.pow (Nat.mul_pos hq hℓ) (Nat.mul_comm q ℓ)
-  obtain ⟨i, -, hi⟩ := hξℓ.eq_pow_of_pow_eq_one hζ.pow_eq_one
-  have hicop : i.Coprime q := (hξℓ.pow_iff_coprime hq i).mp (hi ▸ hζ)
-  obtain ⟨b, hbq, hbℓ⟩ := Nat.chineseRemainder hcop i 1
-  have hbq' : b.Coprime q := by
-    unfold Nat.Coprime at hicop ⊢; rw [Nat.ModEq.gcd_eq hbq]; exact hicop
-  have hbℓ' : b.Coprime ℓ := by
-    unfold Nat.Coprime; rw [Nat.ModEq.gcd_eq hbℓ]; exact Nat.gcd_one_left ℓ
-  refine ⟨b, hξ.pow_of_coprime b (Nat.Coprime.mul_right hbq' hbℓ'), ?_⟩
-  rw [← pow_mul, Nat.mul_comm b ℓ, pow_mul, pow_eq_pow_mod_of_pow_eq_one _ q hξℓ.pow_eq_one b,
-    show b % q = i % q from hbq, ← pow_eq_pow_mod_of_pow_eq_one _ q hξℓ.pow_eq_one i, hi]
-
 theorem levelStab_transport {k E F : Type*} [Field k] [Field E] [Field F] [Algebra k E] [Algebra k F]
     (K₀ : IntermediateField k E) (F₀ : IntermediateField k F) (φ : K₀ ≃ₐ[k] F₀)
     (W₀' : ValuationSubring K₀) (W₀ : ValuationSubring F₀)
@@ -660,63 +583,6 @@ end levelDict
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_Diamond_exists_supersingularDVR_affineChart_poles_moduliHasse_commonChart_nodes_igusaSep_deckSep_linkedScalars_linkedInertia_of_rigidChart_of_eq_two_of_dvd.S3GlueKit"
 section nodesLevel
 variable {k E F : Type*} [Field k] [Field E] [Field F] [Algebra k E] [Algebra k F]
-
-theorem nodes_eqv_transport (K₀ : IntermediateField k E) (F₀ : IntermediateField k F) (φ : K₀ ≃ₐ[k] F₀)
-    {ι S ΓT : Type*} [SetLike ΓT S] (Γ : ΓT) (Att : S → (E ≃ₐ[k] E) → Prop) (σ : ι → S → F → F)
-    (hfwd : ∀ (i : ι) (γ : S), γ ∈ Γ → ∃ (τ : E ≃ₐ[k] E) (γ' : S), γ' ∈ Γ ∧ Att γ' τ ∧
-      ∃ hτ : (∀ f : E, f ∈ K₀ → τ f ∈ K₀), ∀ x : K₀, ((φ ⟨τ (x : E), hτ (x : E) x.2⟩ : F₀) : F) = σ i γ ((φ x : F₀) : F))
-    (nodes₀ : Finset (Subring K₀)) (nodes : Finset (Subring F₀))
-    (hnodes : ∀ O : Subring F₀, O ∈ nodes ↔ ∃ O₀ ∈ nodes₀, ∀ y : F₀, y ∈ O ↔ φ.symm y ∈ O₀)
-    (heqv₀ : ∀ γ : S, γ ∈ Γ → ∀ τ : E ≃ₐ[k] E, Att γ τ → ∀ O ∈ nodes₀, ∃ O' ∈ nodes₀,
-      ∀ (f : E) (hf : f ∈ K₀) (hf' : τ f ∈ K₀), (⟨f, hf⟩ : K₀) ∈ O ↔ (⟨τ f, hf'⟩ : K₀) ∈ O') :
-    ∀ (i : ι) (γ : S), γ ∈ Γ → ∀ O ∈ nodes, ∃ O' ∈ nodes,
-      ∀ (f : F) (hf : f ∈ F₀) (hf' : σ i γ f ∈ F₀), (⟨f, hf⟩ : F₀) ∈ O ↔ (⟨σ i γ f, hf'⟩ : F₀) ∈ O' := by
-  intro i γ hγ O hO
-  obtain ⟨τ, γ', hγ', hatt, hτ, hστ⟩ := hfwd i γ hγ
-  obtain ⟨O₀, hO₀, hOO₀⟩ := (hnodes O).mp hO
-  obtain ⟨O₀', hO₀', hmove⟩ := heqv₀ γ' hγ' τ hatt O₀ hO₀
-
-  classical
-
-  have hex : ∃ O' ∈ nodes, ∀ y : F₀, y ∈ O' ↔ φ.symm y ∈ O₀' :=
-    ⟨O₀'.comap (φ.symm.toRingEquiv : F₀ →+* K₀), (hnodes _).mpr ⟨O₀', hO₀', fun y => Iff.rfl⟩, fun y => Iff.rfl⟩
-  obtain ⟨O', hO', hOO'⟩ := hex
-  refine ⟨O', hO', fun f hf hf' => ?_⟩
-  rw [hOO₀, hOO']
-  have h1 : (⟨σ i γ f, hf'⟩ : F₀) = φ ⟨τ ((φ.symm ⟨f, hf⟩ : K₀) : E), hτ _ (φ.symm ⟨f, hf⟩).2⟩ := by
-    apply Subtype.ext
-    show σ i γ f = ((φ ⟨τ ((φ.symm ⟨f, hf⟩ : K₀) : E), hτ _ (φ.symm ⟨f, hf⟩).2⟩ : F₀) : F)
-    rw [hστ, AlgEquiv.apply_symm_apply]
-  rw [h1, AlgEquiv.symm_apply_apply]
-  have h2 : φ.symm ⟨f, hf⟩ = ⟨((φ.symm ⟨f, hf⟩ : K₀) : E), (φ.symm ⟨f, hf⟩).2⟩ := rfl
-  conv_lhs => rw [h2]
-  exact hmove _ _ _
-
-theorem nodes_trans_transport (K₀ : IntermediateField k E) (F₀ : IntermediateField k F) (φ : K₀ ≃ₐ[k] F₀)
-    {ι S ΓT : Type*} [SetLike ΓT S] (Γ : ΓT) (Att : S → (E ≃ₐ[k] E) → Prop) (σ : ι → S → F → F)
-    (hbwd : ∀ (i : ι) (γ : S), γ ∈ Γ → ∀ τ : E ≃ₐ[k] E, Att γ τ → ∃ γ₂ : S, γ₂ ∈ Γ ∧
-      ∃ hτ : (∀ f : E, f ∈ K₀ → τ f ∈ K₀), ∀ x : K₀, ((φ ⟨τ (x : E), hτ (x : E) x.2⟩ : F₀) : F) = σ i γ₂ ((φ x : F₀) : F))
-    (nodes₀ : Finset (Subring K₀)) (nodes : Finset (Subring F₀))
-    (hnodes : ∀ O : Subring F₀, O ∈ nodes ↔ ∃ O₀ ∈ nodes₀, ∀ y : F₀, y ∈ O ↔ φ.symm y ∈ O₀)
-    (htrans₀ : ∀ O ∈ nodes₀, ∀ O' ∈ nodes₀, ∃ (γ : S) (_ : γ ∈ Γ) (τ : E ≃ₐ[k] E) (_ : Att γ τ),
-      ∀ (f : E) (hf : f ∈ K₀) (hf' : τ f ∈ K₀), (⟨f, hf⟩ : K₀) ∈ O ↔ (⟨τ f, hf'⟩ : K₀) ∈ O') :
-    ∀ (i : ι), ∀ O ∈ nodes, ∀ O' ∈ nodes, ∃ γ : S, γ ∈ Γ ∧
-      ∀ (f : F) (hf : f ∈ F₀) (hf' : σ i γ f ∈ F₀), (⟨f, hf⟩ : F₀) ∈ O ↔ (⟨σ i γ f, hf'⟩ : F₀) ∈ O' := by
-  intro i O hO O' hO'
-  obtain ⟨O₀, hO₀, hOO₀⟩ := (hnodes O).mp hO
-  obtain ⟨O₀', hO₀', hOO₀'⟩ := (hnodes O').mp hO'
-  obtain ⟨γ, hγ, τ, hatt, hmove⟩ := htrans₀ O₀ hO₀ O₀' hO₀'
-  obtain ⟨γ₂, hγ₂, hτ, hστ⟩ := hbwd i γ hγ τ hatt
-  refine ⟨γ₂, hγ₂, fun f hf hf' => ?_⟩
-  rw [hOO₀, hOO₀']
-  have h1 : (⟨σ i γ₂ f, hf'⟩ : F₀) = φ ⟨τ ((φ.symm ⟨f, hf⟩ : K₀) : E), hτ _ (φ.symm ⟨f, hf⟩).2⟩ := by
-    apply Subtype.ext
-    show σ i γ₂ f = ((φ ⟨τ ((φ.symm ⟨f, hf⟩ : K₀) : E), hτ _ (φ.symm ⟨f, hf⟩).2⟩ : F₀) : F)
-    rw [hστ, AlgEquiv.apply_symm_apply]
-  rw [h1, AlgEquiv.symm_apply_apply]
-  have h2 : φ.symm ⟨f, hf⟩ = ⟨((φ.symm ⟨f, hf⟩ : K₀) : E), (φ.symm ⟨f, hf⟩).2⟩ := rfl
-  conv_lhs => rw [h2]
-  exact hmove _ _ _
 
 end nodesLevel
 p2m_reactivate "P2MW.S_ModularCurve_FullLevel_Diamond_exists_supersingularDVR_affineChart_poles_moduliHasse_commonChart_nodes_igusaSep_deckSep_linkedScalars_linkedInertia_of_rigidChart_of_eq_two_of_dvd.S3GlueKit"

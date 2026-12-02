@@ -312,11 +312,6 @@ variable [NumberField K]
 theorem selectable_adeleRing : Selectable (AdeleRing (𝓞 K) K) :=
   selectable_prod (selectable_infiniteAdeleRing K) (selectable_finiteAdeleRing (R := 𝓞 K) (K := K))
 
-theorem exists_conj_adeleRing (M N : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))
-    (hM : IsUnit (M.trace ^ 2 - 4 * M.det)) (htr : N.trace = M.trace) (hdet : N.det = M.det) :
-    ∃ P : GL (Fin 2) (AdeleRing (𝓞 K) K), N = (P : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 K) K))⁻¹ * M * P :=
-  exists_conj_of_selectable (selectable_adeleRing K) M N hM htr hdet
-
 end Adele
 
 section Proper
@@ -509,38 +504,6 @@ open scoped Pointwise
 variable (K : Type) [Field K] [NumberField K]
 
 attribute [local instance] NumberField.AdelicHaar.glBorel AutomorphicForm.centralizerBorel
-
-theorem main
-    (γ : AutomorphicForm.AdelicGL2 (𝓞 K) K) (hγ : AutomorphicForm.IsRegularSemisimple γ)
-    (τ : Measure (Subgroup.centralizer ({γ} : Set (AutomorphicForm.AdelicGL2 (𝓞 K) K))))
-    [τ.IsHaarMeasure]
-    (f : AutomorphicForm.AdelicGL2 (𝓞 K) K → ℂ) (hf : HasCompactSupport f) :
-    ∃ w : AutomorphicForm.AdelicGL2 (𝓞 K) K → ℝ,
-      AutomorphicForm.IsSectionFnOn (AdeleRing (𝓞 K) K) γ τ f w := by
-  haveI : BorelSpace (GL (Fin 2) (AdeleRing (𝓞 K) K)) := NumberField.AdelicHaar.borelSpace_glBorel (Fin 2) (𝓞 K) K
-  haveI : BorelSpace (Subgroup.centralizer ({γ} : Set (GL (Fin 2) (AdeleRing (𝓞 K) K)))) := ⟨rfl⟩
-  haveI : SecondCountableTopology (GL (Fin 2) (AdeleRing (𝓞 K) K)) :=
-    NumberField.AdeleRing.secondCountableTopology_generalLinearGroup_finTwo K
-  have hTc : IsClosed ((Subgroup.centralizer ({γ} : Set (GL (Fin 2) (AdeleRing (𝓞 K) K)))) :
-      Set (GL (Fin 2) (AdeleRing (𝓞 K) K))) := by
-    show IsClosed (({γ} : Set (GL (Fin 2) (AdeleRing (𝓞 K) K))).centralizer)
-    exact Set.isClosed_centralizer _
-  have hcomm : ∀ s t : Subgroup.centralizer ({γ} : Set (GL (Fin 2) (AdeleRing (𝓞 K) K))), s * t = t * s :=
-    fun s t => Subtype.ext (mul_comm_of_mem_centralizer hγ s.2 t.2)
-  haveI : τ.IsMulRightInvariant := isMulRightInvariant_of_comm _ hcomm τ
-
-  obtain ⟨D, hD, hsub⟩ :=
-    exists_isCompact_subset_centralizer_mul (selectable_adeleRing K) γ hγ hf
-
-  have hE : {x : GL (Fin 2) (AdeleRing (𝓞 K) K) | f (x⁻¹ * γ * x) ≠ 0} ⊆
-      (Subgroup.centralizer ({γ} : Set (GL (Fin 2) (AdeleRing (𝓞 K) K))) :
-        Set (GL (Fin 2) (AdeleRing (𝓞 K) K))) * D := by
-    intro x hx
-    exact hsub (subset_tsupport f (Function.mem_support.mpr hx))
-  obtain ⟨w, hw0, hwm, hws, hw1⟩ :=
-    MeasureTheory.exists_hasCompactSupport_integral_subgroup_translate_eq_one_of_subset_mul
-      (Subgroup.centralizer ({γ} : Set (GL (Fin 2) (AdeleRing (𝓞 K) K)))) hTc τ hD hE
-  exact ⟨w, hw0, hwm, hws, fun x hx => hw1 x hx⟩
 
 end Main
 

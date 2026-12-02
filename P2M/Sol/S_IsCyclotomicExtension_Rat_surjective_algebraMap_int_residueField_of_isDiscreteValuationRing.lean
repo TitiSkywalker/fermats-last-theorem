@@ -91,26 +91,6 @@ theorem algebraMap_liftHom (b : B) : algebraMap A L (liftHom (A := A) hB b) = al
 
 end Lift
 
-theorem isUnit_of_not_dvd {p : ℕ} (hp : p.Prime) {A : Type*} [CommRing A] [IsLocalRing A]
-    (hAp : (p : A) ∈ maximalIdeal A) {n : ℤ} (hn : ¬ (p : ℤ) ∣ n) : IsUnit ((n : ℤ) : A) := by
-  by_contra hnu
-  have hmem : ((n : ℤ) : A) ∈ maximalIdeal A := (mem_maximalIdeal _).mpr hnu
-  have hcop : IsCoprime n (p : ℤ) := by
-    rw [Int.isCoprime_iff_gcd_eq_one]
-    have h1 : Int.gcd n p ∣ p := by exact_mod_cast Int.gcd_dvd_right n p
-    rcases (Nat.dvd_prime hp).mp h1 with h | h
-    · exact h
-    · exfalso; apply hn
-      have := Int.gcd_dvd_left n p
-      rw [h] at this
-      exact_mod_cast this
-  obtain ⟨u, v, huv⟩ := hcop
-  have h1 : ((u * n + v * p : ℤ) : A) = 1 := by rw [huv, Int.cast_one]
-  apply (maximalIdeal.isMaximal A).ne_top
-  rw [Ideal.eq_top_iff_one, ← h1]
-  push_cast
-  exact add_mem (Ideal.mul_mem_left _ _ hmem) (Ideal.mul_mem_left _ _ (by exact_mod_cast hAp))
-
 section Cyc
 
 open NumberField
@@ -158,29 +138,12 @@ theorem liesOver : (𝔮 L A).LiesOver (Ideal.span {(p : ℤ)}) := by
     rw [map_natCast]
     exact p_mem_𝔮 p L A hAp
 
-theorem 𝔮_eq_span :
-    𝔮 L A = Ideal.span {(IsCyclotomicExtension.zeta_spec p ℚ L).toInteger - 1} := by
-  haveI := liesOver p L A hAp
-  exact IsCyclotomicExtension.Rat.eq_span_zeta_sub_one_of_liesOver' p L
-    (IsCyclotomicExtension.zeta_spec p ℚ L) _
-
 omit hL in
 theorem 𝔮_ne_bot : 𝔮 L A ≠ ⊥ := by
   intro h
   have := p_mem_𝔮 p L A hAp
   rw [h, Ideal.mem_bot] at this
   exact hp.out.ne_zero (by exact_mod_cast this)
-
-theorem eq_𝔮_of_isPrime (P : Ideal (𝓞 L)) [P.IsPrime] (hP : (p : 𝓞 L) ∈ P) : P = 𝔮 L A := by
-  haveI : P.LiesOver (Ideal.span {(p : ℤ)}) := by
-    refine ⟨(isMaximal_span_p p).eq_of_le ?_ ?_⟩
-    · exact Ideal.comap_ne_top _ (Ideal.IsPrime.ne_top inferInstance)
-    · rw [Ideal.span_le, Set.singleton_subset_iff]
-      change algebraMap ℤ (𝓞 L) p ∈ P
-      rwa [map_natCast]
-  rw [𝔮_eq_span p L A hAp]
-  exact IsCyclotomicExtension.Rat.eq_span_zeta_sub_one_of_liesOver' p L
-    (IsCyclotomicExtension.zeta_spec p ℚ L) _
 
 omit hL in
 
@@ -208,17 +171,6 @@ theorem exists_eq_div (a : A) :
   obtain ⟨⟨v, x, s, hs, rfl⟩, hv⟩ :=
     exists_algebraMap_eq_of_mem_subring (V := V) (K := L) W hVW hW (x := algebraMap A L a) ⟨a, rfl⟩
   exact ⟨x, s, hs, hv.symm⟩
-
-theorem not_dvd_absNorm {s : 𝓞 L} (hs : s ∉ 𝔮 L A) : ¬ p ∣ Ideal.absNorm (Ideal.span {s}) := by
-  intro h
-  obtain ⟨P, hPmax, hPunder, hPdvd⟩ := Ideal.exists_isMaximal_dvd_of_dvd_absNorm' hp.out _ h
-  haveI := hPmax.isPrime
-  have hpP : (p : 𝓞 L) ∈ P := by
-    have : (p : ℤ) ∈ P.under ℤ := hPunder ▸ Ideal.mem_span_singleton_self _
-    rw [Ideal.under_def, Ideal.mem_comap, map_natCast] at this
-    exact this
-  rw [eq_𝔮_of_isPrime p L A hAp P hpP] at hPdvd
-  exact hs (Ideal.dvd_iff_le.mp hPdvd (Ideal.mem_span_singleton_self s))
 
 theorem exists_int_sub_mem (z : 𝓞 L) : ∃ k : ℤ, z - k ∈ 𝔮 L A := by
   haveI := liesOver p L A hAp

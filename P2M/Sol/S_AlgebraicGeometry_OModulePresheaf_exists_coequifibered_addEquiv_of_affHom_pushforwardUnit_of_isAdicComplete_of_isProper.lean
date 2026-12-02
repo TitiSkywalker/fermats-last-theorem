@@ -153,9 +153,6 @@ theorem ρ_add (n : ℕ) (U : X.affineOpens) (x y : S.F.obj U.1) : S.ρB n U (x 
 
 theorem ρ_zero (n : ℕ) (U : X.affineOpens) : S.ρB n U 0 = 0 := map_zero ((S.ρ n).app U)
 
-theorem ρ_sub (n : ℕ) (U : X.affineOpens) (x y : S.F.obj U.1) : S.ρB n U (x - y) = S.ρB n U x - S.ρB n U y :=
-  map_sub ((S.ρ n).app U) x y
-
 theorem ρ_smul (n : ℕ) (U : X.affineOpens) (a : A U) (x : S.F.obj U.1) :
     S.ρB n U (a • x) = S.bapp n U.1 a * S.ρB n U x := by
   change (S.ρ n).app U (a • x) = _
@@ -168,13 +165,6 @@ theorem ρ_res (n : ℕ) (U U' : X.affineOpens) (hU : U.1 ≤ U'.1) (x : S.F.obj
   change (S.ρ n).app U (S.F.res hU x) = _
   rw [(S.ρ n).naturality_apply (U := U) (U' := U') hU x]
   rfl
-
-theorem B_coh_qc (n : ℕ) : (S.B n).IsCoherent ∧ (S.B n).IsQuasicoherent :=
-  (AlgebraicGeometry.OModulePresheaf.isCoherent_pushforwardUnit_and_exists_affHom_of_forall_isFinite_isPullback
-    R I X f S.sR S.hsR S.tR S.htR S.xn S.hxn₁ S.hxn₂ S.Y S.g S.yn S.hY).1 n
-
-theorem B_coh (n : ℕ) : (S.B n).IsCoherent := (S.B_coh_qc n).1
-theorem B_qc (n : ℕ) : (S.B n).IsQuasicoherent := (S.B_coh_qc n).2
 
 theorem exists_τ : ∃ τ : ∀ n : ℕ, AffHom (S.B (n + 1)) (S.B n),
     ∀ (n : ℕ) (U : X.affineOpens) (z : (S.B (n + 1)).obj U.1),
@@ -221,9 +211,6 @@ def u (n : ℕ) : AffHom (unit f) (S.B n) :=
       change S.bapp n U.1 ((X.presheaf.map (homOfLE hU).op).hom a) =
         (S.B n).res hU (show (S.B n).obj U'.1 from S.bapp n U'.1 a)
       rw [B_res, ← CommRingCat.comp_apply, ← CommRingCat.comp_apply, Scheme.Hom.map_appLE, Scheme.Hom.appLE_map])
-
-theorem u_app (n : ℕ) (U : X.affineOpens) (a : A U) :
-    ((S.u n).app U (show (unit f).obj U.1 from a) : S.BΓ n U.1) = S.bapp n U.1 a := rfl
 
 theorem ynapp_bapp (n : ℕ) (U : X.Opens) (a : Γ(X, U)) : S.ynapp n U (S.bapp (n + 1) U a) = S.bapp n U a := by
   change ((S.h (n + 1)).appLE U _ le_rfl ≫ (S.yn n).appLE _ _ (S.pre_le n U)).hom a = _
@@ -286,9 +273,6 @@ def appT3 (θ : AffHom S.F3 N) (U : X.affineOpens) : S.T3 U →ₗ[A U] N.obj U.
   map_add' s t := (θ.app U).map_add s t
   map_smul' a t := θ.app_smul U a t
 
-theorem appT2_apply (θ : AffHom S.F2 N) (U : X.affineOpens) (t : S.T2 U) : S.appT2 θ U t = θ.app U t := rfl
-theorem appT3_apply (θ : AffHom S.F3 N) (U : X.affineOpens) (t : S.T3 U) : S.appT3 θ U t = θ.app U t := rfl
-
 def resT2 {U U' : X.affineOpens} (hU : U.1 ≤ U'.1) : S.T2 U' →+ S.T2 U where
   toFun t := S.F2.res hU t
   map_zero' := (S.F2.res hU).map_zero
@@ -332,9 +316,6 @@ def mkAffHom3 (g : ∀ U : X.affineOpens, S.T3 U →ₗ[A U] N.obj U.1)
         | tmul x y => rw [resT2_tmul]; exact nat U U' hU x y z
         | add s s' hs hs' => rw [map_add, add_tmul, map_add, hs, hs', add_tmul, map_add, map_add]
       | add s t hs ht => rw [map_add, map_add, hs, ht, map_add, map_add]
-
-theorem mkAffHom3_app (g : ∀ U : X.affineOpens, S.T3 U →ₗ[A U] N.obj U.1) (nat) (U : X.affineOpens) (t : S.T3 U) :
-    (S.mkAffHom3 g nat).app U t = g U t := rfl
 
 theorem affHom2_ext (a b : AffHom S.F2 N) (h : ∀ (U : X.affineOpens) (x y : S.F.obj U.1), a.app U (x ⊗ₜ y) = b.app U (x ⊗ₜ y)) :
     a = b :=
@@ -413,8 +394,6 @@ theorem m_unique (m' : AffHom S.F2 S.F) (h : ∀ n : ℕ, (S.ρ n).comp m' = S.�
   S.exists_m.choose_spec.2 m' h
 
 def mul (U : X.affineOpens) (x y : S.F.obj U.1) : S.F.obj U.1 := S.appT2 S.m U (x ⊗ₜ y)
-
-theorem mul_def (U : X.affineOpens) (x y : S.F.obj U.1) : S.mul U x y = S.m.app U (x ⊗ₜ y) := rfl
 
 theorem ρ_mul (n : ℕ) (U : X.affineOpens) (x y : S.F.obj U.1) :
     S.ρB n U (S.mul U x y) = S.ρB n U x * S.ρB n U y := by
@@ -561,17 +540,12 @@ scoped instance instCommRing (U : X.affineOpens) : CommRing (S.Carrier U) :=
     zero_mul := S.zero_mul' U
     mul_zero := S.mul_zero' U }
 
-theorem carrier_mul (U : X.affineOpens) (x y : S.Carrier U) : x * y = S.mul U x y := rfl
-theorem carrier_one (U : X.affineOpens) : (1 : S.Carrier U) = S.one U := rfl
-
 def resRing {U V : X.affineOpens} (h : V.1 ≤ U.1) : S.Carrier U →+* S.Carrier V where
   toFun x := S.F.res h x
   map_one' := S.res_one V U h
   map_mul' x y := S.res_mul V U h x y
   map_zero' := map_zero (S.F.res h)
   map_add' x y := map_add (S.F.res h) x y
-
-theorem resRing_apply {U V : X.affineOpens} (h : V.1 ≤ U.1) (x : S.Carrier U) : S.resRing h x = S.F.res h x := rfl
 
 def etaRing (U : X.affineOpens) : A U →+* S.Carrier U where
   toFun a := S.η.app U (show (unit f).obj U.1 from a)
@@ -582,8 +556,6 @@ def etaRing (U : X.affineOpens) : A U →+* S.Carrier U where
     rw [eta_mul, η_eq_smul_one, η_eq_smul_one, smul_smul]
   map_zero' := map_zero (S.η.app U)
   map_add' a b := map_add (S.η.app U) a b
-
-theorem etaRing_apply (U : X.affineOpens) (a : A U) : S.etaRing U a = S.η.app U (show (unit f).obj U.1 from a) := rfl
 
 theorem etaRing_mul (U : X.affineOpens) (a : A U) (x : S.Carrier U) : S.etaRing U a * x = a • S.toF U x :=
   S.eta_mul U a x
@@ -619,9 +591,6 @@ def Afun : X.AffineZariskiSiteᵒᵖ ⥤ CommRingCat.{u} where
   map_id U := CommRingCat.hom_ext (RingHom.ext fun x => S.F.res_refl_apply _ x)
   map_comp {U V W} i j := CommRingCat.hom_ext (RingHom.ext fun x => (S.F.res_res _ _ x).symm)
 
-theorem Afun_map_apply {U V : X.AffineZariskiSiteᵒᵖ} (i : U ⟶ V) (x : S.Carrier (toAff U.unop)) :
-    (S.Afun.map i).hom x = S.F.res (Scheme.AffineZariskiSite.toOpens_mono i.unop.le) x := rfl
-
 def αNat : (Scheme.AffineZariskiSite.toOpensFunctor X).op ⋙ X.presheaf ⟶ S.Afun where
   app U := CommRingCat.ofHom (S.etaRing (toAff U.unop))
   naturality {U V} i := CommRingCat.hom_ext (RingHom.ext fun a => by
@@ -630,9 +599,6 @@ def αNat : (Scheme.AffineZariskiSite.toOpensFunctor X).op ⋙ X.presheaf ⟶ S.
         (S.etaRing (toAff U.unop) a)
     rw [res_etaRing]
     rfl)
-
-theorem αNat_app_apply (U : X.AffineZariskiSite) (a : Γ(X, U.1)) :
-    (S.αNat.app (op U)).hom a = S.etaRing (toAff U) a := rfl
 
 theorem isLocalization_carrier (U : X.affineOpens) (r : A U) :
     letI := (S.resRing (U := U) (V := ⟨X.basicOpen r, U.2.basicOpen r⟩) (X.basicOpen_le r)).toAlgebra

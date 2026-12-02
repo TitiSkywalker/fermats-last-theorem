@@ -415,15 +415,6 @@ theorem emb_mem_levelOne_inf {M : Ideal (𝓞 L)} (hwM : ¬ w.asIdeal ∣ M)
     exact ⟨aux _ hent.1, aux _ hent.2⟩
   · rw [mem_finiteAdelicGL2Subgroup_iff, MonoidHom.comp_apply, glArch_finEmbed]
 
-theorem levelOne_factor {M : Ideal (𝓞 L)} (hwM : ¬ w.asIdeal ∣ M) (u : AdelicGL2 (𝓞 L) L)
-    (hu : u ∈ levelOne (𝓞 L) L M ⊓ finiteAdelicGL2Subgroup L) :
-    ∃ k ∈ integralSubgroup (w.adicCompletionIntegers L) (w.adicCompletion L),
-      ∃ u' ∈ levelOne (𝓞 L) L M ⊓ finiteAdelicGL2Subgroup L,
-        u = emb L w k * u' ∧ ∀ h : GL (Fin 2) (w.adicCompletion L), emb L w h * u' = u' * emb L w h := by
-  have hk := loc_mem_integralSubgroup L w (Subgroup.mem_inf.mp hu).1
-  exact ⟨loc L w u, hk, cof L w u, mul_mem (inv_mem (emb_mem_levelOne_inf L w hwM hk)) hu,
-    (emb_loc_mul_cof L w u).symm, fun h => emb_mul_eq_mul_emb_of_loc_eq_one L w (loc_cof L w u) h⟩
-
 theorem map_weylMatrix {A B : Type*} [Semiring A] [Semiring B] (f : A →+* B) :
     (!![(0 : A), 1; 1, 0] : Matrix (Fin 2) (Fin 2) A).map f = !![(0 : B), 1; 1, 0] := by
   ext i j

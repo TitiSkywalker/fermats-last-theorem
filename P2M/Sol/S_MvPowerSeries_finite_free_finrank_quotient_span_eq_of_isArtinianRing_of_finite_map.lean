@@ -37,9 +37,6 @@ def coeffwise (J : Ideal A) : Ideal (MvPowerSeries (Fin d) A) where
     rw [smul_eq_mul, coeff_mul]
     exact J.sum_mem fun p _ => J.mul_mem_left _ (hf p.2)
 
-theorem mem_coeffwise {J : Ideal A} {f : MvPowerSeries (Fin d) A} :
-    f ∈ coeffwise (d := d) J ↔ ∀ n, coeff n f ∈ J := Iff.rfl
-
 theorem IX_le_coeffwise (J : Ideal A) : IX (d := d) J ≤ coeffwise J := by
   classical
   rw [IX, Ideal.map_le_iff_le_comap]
@@ -132,11 +129,6 @@ theorem E_add (c c' : Fin r → MvPowerSeries (Fin d) A) : E φ b (c + c') = E �
 
 theorem E_sub (c c' : Fin r → MvPowerSeries (Fin d) A) : E φ b (c - c') = E φ b c - E φ b c' := by
   simp only [E, Pi.sub_apply, subst_sub hφ, sub_mul, Finset.sum_sub_distrib]
-
-theorem E_zero : E φ b 0 = 0 := by
-  have h := E_add hφ b 0 0
-  rw [add_zero] at h
-  exact add_eq_left.mp h.symm
 
 theorem E_C_mul (e : A) (c : Fin r → MvPowerSeries (Fin d) A) :
     E φ b (fun i => C e * c i) = C e * E φ b c := by

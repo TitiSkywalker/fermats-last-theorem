@@ -36,18 +36,6 @@ theorem frobenius_teichmuller {S : Type} [CommRing S] (a : S) :
   rw [← map_teichmuller, ← WittVector.IsPoly.map (WittVector.frobenius_isPoly p), frobenius_teichmuller_aux₂,
     map_teichmuller, map_pow]
 
-theorem exists_natCast_eq_teichmuller_add_verschiebung {S : Type} [CommRing S] :
-    ∃ ε : WittVector p S, ((p : ℕ) : WittVector p S) = teichmuller p (p : S) + verschiebung ε := by
-  have h0 : (((p : ℕ) : WittVector p S) - teichmuller p (p : S)).coeff 0 = 0 := by
-    have := add_coeff_zero (teichmuller p (p : S)) (((p : ℕ) : WittVector p S) - teichmuller p (p : S))
-    rw [add_sub_cancel, teichmuller_coeff_zero, ← constantCoeff_apply, map_natCast] at this
-    exact left_eq_add.mp this
-  refine ⟨(((p : ℕ) : WittVector p S) - teichmuller p (p : S)).shift 1, ?_⟩
-  have := eq_iterate_verschiebung (x := ((p : ℕ) : WittVector p S) - teichmuller p (p : S)) (n := 1)
-    (by intro i hi; interval_cases i; exact h0)
-  rw [Function.iterate_one] at this
-  rw [← this, add_sub_cancel]
-
 end Witt
 
 section Datum

@@ -24,8 +24,6 @@ variable (F : Type) [Field F] [NumberField F] (σ : F →+* Qbar) (v : HeightOne
 
 noncomputable abbrev σO : 𝓞 F →+* 𝓞 Qbar := RingOfIntegers.mapRingHom σ
 
-lemma coe_σO (x : 𝓞 F) : ((σO F σ x : 𝓞 Qbar) : Qbar) = σ x := rfl
-
 lemma σO_injective : Function.Injective (σO F σ) := fun x y h => by
   apply Subtype.ext
   apply σ.injective

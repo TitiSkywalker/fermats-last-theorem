@@ -51,17 +51,10 @@ def vBranchEmb : Unit ↪ Fin 2 :=
 
 @[scoped simp] theorem vBranchEmb_apply (x : Unit) : vBranchEmb x = 0 := rfl
 
-theorem zero_notMem_range_uBranchEmb : (0 : Fin 2) ∉ Set.range uBranchEmb := by
-  rintro ⟨x, hx⟩
-  rw [uBranchEmb_apply] at hx
-  exact absurd hx (by decide)
-
 theorem one_notMem_range_vBranchEmb : (1 : Fin 2) ∉ Set.range vBranchEmb := by
   rintro ⟨x, hx⟩
   rw [vBranchEmb_apply] at hx
   exact absurd hx (by decide)
-
-theorem uBranchEmb_cover : ∀ j : Fin 2, j ≠ 0 → j = uBranchEmb () := by decide
 
 theorem vBranchEmb_cover : ∀ j : Fin 2, j ≠ 1 → j = vBranchEmb () := by decide
 
@@ -213,43 +206,17 @@ theorem branchQuotientEquiv_mk (e : Unit ↪ Fin 2) (t : Fin 2) (ht : t ∉ Set.
       branchProjection e π f :=
   rfl
 
-def uBranchEquiv (π : W) :
-    (UVCrossingModel W π ⧸ Ideal.span {UVCrossingModel.U π}) ≃+*
-      PowerSeries (W ⧸ Ideal.span {π}) :=
-  branchQuotientEquiv uBranchEmb 0 zero_notMem_range_uBranchEmb uBranchEmb_cover
-    (dvd_mul_right _ _) π
-
 def vBranchEquiv (π : W) :
     (UVCrossingModel W π ⧸ Ideal.span {UVCrossingModel.V π}) ≃+*
       PowerSeries (W ⧸ Ideal.span {π}) :=
   branchQuotientEquiv vBranchEmb 1 one_notMem_range_vBranchEmb vBranchEmb_cover
     (dvd_mul_left _ _) π
 
-theorem uBranchEquiv_mk (π : W) (f : MvPowerSeries (Fin 2) W) :
-    uBranchEquiv π (Ideal.Quotient.mk _ (UVCrossingModel.mk π f)) =
-      branchProjection uBranchEmb π f :=
-  branchQuotientEquiv_mk uBranchEmb 0 zero_notMem_range_uBranchEmb uBranchEmb_cover
-    (dvd_mul_right _ _) π f
-
 theorem vBranchEquiv_mk (π : W) (f : MvPowerSeries (Fin 2) W) :
     vBranchEquiv π (Ideal.Quotient.mk _ (UVCrossingModel.mk π f)) =
       branchProjection vBranchEmb π f :=
   branchQuotientEquiv_mk vBranchEmb 1 one_notMem_range_vBranchEmb vBranchEmb_cover
     (dvd_mul_left _ _) π f
-
-theorem uBranchEquiv_mk_V (π : W) :
-    uBranchEquiv π (Ideal.Quotient.mk _ (UVCrossingModel.V π)) = PowerSeries.X :=
-  (uBranchEquiv_mk π (MvPowerSeries.X 1)).trans (branchProjection_X_keep uBranchEmb π)
-
-theorem uBranchEquiv_mk_U (π : W) :
-    uBranchEquiv π (Ideal.Quotient.mk _ (UVCrossingModel.U π)) = 0 :=
-  (uBranchEquiv_mk π (MvPowerSeries.X 0)).trans
-    (branchProjection_X_kill uBranchEmb π zero_notMem_range_uBranchEmb)
-
-theorem uBranchEquiv_mk_const (π : W) (w : W) :
-    uBranchEquiv π (Ideal.Quotient.mk _ (UVCrossingModel.const π w)) =
-      PowerSeries.C (Ideal.Quotient.mk (Ideal.span {π}) w) :=
-  (uBranchEquiv_mk π (MvPowerSeries.C w)).trans (branchProjection_C uBranchEmb π w)
 
 theorem vBranchEquiv_mk_U (π : W) :
     vBranchEquiv π (Ideal.Quotient.mk _ (UVCrossingModel.U π)) = PowerSeries.X :=

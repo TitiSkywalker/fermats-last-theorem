@@ -58,56 +58,6 @@ theorem finLocalHeight_upper_entries_mul {s : GL (Fin 2) K} {a t : K} (ht : t �
 
 variable [IsUltrametricDist K]
 
-theorem rowMaxNorm_mul_le (g k : GL (Fin 2) K)
-    (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) K) i j‖ ≤ 1) :
-    rowMaxNorm ((g * k : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)
-      ≤ rowMaxNorm (g : Matrix (Fin 2) (Fin 2) K) := by
-  have hentry : ∀ j : Fin 2,
-      ‖((g * k : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) 1 j‖
-        ≤ rowMaxNorm (g : Matrix (Fin 2) (Fin 2) K) := by
-    intro j
-    rw [coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
-    refine (IsUltrametricDist.norm_add_le_max _ _).trans (max_le ?_ ?_)
-    · rw [norm_mul]
-      exact (mul_le_of_le_one_right (norm_nonneg _) (hk 0 j)).trans (le_max_left _ _)
-    · rw [norm_mul]
-      exact (mul_le_of_le_one_right (norm_nonneg _) (hk 1 j)).trans (le_max_right _ _)
-  exact max_le (hentry 0) (hentry 1)
-
-theorem rowMaxNorm_mul_integral (g k : GL (Fin 2) K)
-    (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) K) i j‖ ≤ 1)
-    (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j‖ ≤ 1) :
-    rowMaxNorm ((g * k : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K)
-      = rowMaxNorm (g : Matrix (Fin 2) (Fin 2) K) := by
-  refine le_antisymm (rowMaxNorm_mul_le g k hk) ?_
-  have h := rowMaxNorm_mul_le (g * k) k⁻¹ hk'
-  rwa [mul_inv_cancel_right] at h
-
-theorem norm_det_eq_one_of_integral (k : GL (Fin 2) K)
-    (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) K) i j‖ ≤ 1)
-    (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j‖ ≤ 1) :
-    ‖(k : Matrix (Fin 2) (Fin 2) K).det‖ = 1 := by
-  have hd : ‖(k : Matrix (Fin 2) (Fin 2) K).det‖ ≤ 1 := norm_det_le_one hk
-  have hd' : ‖((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).det‖ ≤ 1 := norm_det_le_one hk'
-  have hprod : ‖(k : Matrix (Fin 2) (Fin 2) K).det‖
-      * ‖((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K).det‖ = 1 := by
-    rw [← norm_mul, ← Matrix.det_mul, ← coe_mul, mul_inv_cancel, Units.val_one, Matrix.det_one,
-      norm_one]
-  refine le_antisymm hd ?_
-  by_contra hlt
-  push Not at hlt
-  have := mul_lt_one_of_nonneg_of_lt_one_left (norm_nonneg _) hlt hd'
-  rw [hprod] at this
-  exact lt_irrefl _ this
-
-theorem finLocalHeight_mul_integral (g k : GL (Fin 2) K)
-    (hk : ∀ i j, ‖(k : Matrix (Fin 2) (Fin 2) K) i j‖ ≤ 1)
-    (hk' : ∀ i j, ‖((k⁻¹ : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) i j‖ ≤ 1) :
-    finLocalHeight (g * k) = finLocalHeight g := by
-  unfold finLocalHeight
-  rw [rowMaxNorm_mul_integral g k hk hk', coe_mul, Matrix.det_mul, norm_mul,
-    norm_det_eq_one_of_integral k hk hk', mul_one]
-
 end Local
 
 end P6B.JE2aFlat
@@ -273,31 +223,6 @@ theorem adelicHeight_borel_mul (b : AdelicGL2 (𝓞 F) F) (hb : b ∈ adelicBore
     Finset.prod_ne_zero_iff.mpr fun w _ => pow_ne_zero _ (hy1 w)
   field_simp
 
-theorem finHeight_mul_integral (g k : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F))
-    (hk : ∀ (v : HeightOneSpectrum (𝓞 F)) (i j : Fin 2),
-      ‖(finComponent (𝓞 F) F v k : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) i j‖ ≤ 1)
-    (hk' : ∀ (v : HeightOneSpectrum (𝓞 F)) (i j : Fin 2),
-      ‖(finComponent (𝓞 F) F v k⁻¹ : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) i j‖ ≤ 1) :
-    finHeight F (g * k) = finHeight F g := by
-  unfold finHeight
-  refine finprod_congr fun v => ?_
-  rw [map_mul]
-  refine finLocalHeight_mul_integral _ _ (hk v) fun i j => ?_
-  rw [← map_inv]
-  exact hk' v i j
-
-theorem adelicHeight_mul_of_integral_of_rowIsometry (g k : AdelicGL2 (𝓞 F) F)
-    (hk : ∀ (v : HeightOneSpectrum (𝓞 F)) (i j : Fin 2),
-      ‖(finComponent (𝓞 F) F v (glFin (𝓞 F) F k) : Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) i j‖
-        ≤ 1)
-    (hk' : ∀ (v : HeightOneSpectrum (𝓞 F)) (i j : Fin 2),
-      ‖(finComponent (𝓞 F) F v (glFin (𝓞 F) F k)⁻¹ :
-          Matrix (Fin 2) (Fin 2) (v.adicCompletion F)) i j‖ ≤ 1)
-    (hka : ∀ w : InfinitePlace F, IsRowIsometry (archComponent F w (glArch (𝓞 F) F k))) :
-    adelicHeight F (g * k) = adelicHeight F g := by
-  unfold adelicHeight
-  rw [map_mul, map_mul, archHeight_mul_rowIsometry F _ hka, finHeight_mul_integral _ _ hk hk']
-
 end P6B.JE2aFlat
 
 end
@@ -320,95 +245,14 @@ section HeightOne
 
 variable {K : Type*} [NormedField K]
 
-theorem finLocalHeight_one : finLocalHeight (1 : GL (Fin 2) K) = 1 := by
-  unfold finLocalHeight rowMaxNorm
-  rw [show ((1 : GL (Fin 2) K) : Matrix (Fin 2) (Fin 2) K) = 1 from rfl, Matrix.det_one,
-    Matrix.one_apply_ne (by decide : (1 : Fin 2) ≠ 0), Matrix.one_apply_eq, norm_one, norm_zero,
-    max_eq_right zero_le_one]
-  norm_num
-
 end HeightOne
 
 variable (F : Type) [Field F] [NumberField F]
 
-theorem finHeight_one : finHeight F 1 = 1 := by
-  unfold finHeight
-  simp only [map_one, finLocalHeight_one, finprod_one]
-
-theorem adelicHeight_one : adelicHeight F 1 = 1 := by
-  unfold adelicHeight
-  rw [map_one, map_one, archHeight_one, finHeight_one, mul_one]
-
 def flatOne (s : ℂ) (g : AdelicGL2 (𝓞 F) F) : ℂ :=
   ((adelicHeight F g : ℝ) : ℂ) ^ (s + 1 / 2)
 
-theorem flatOne_apply_one (s : ℂ) : flatOne F s 1 = 1 := by
-  unfold flatOne
-  rw [adelicHeight_one, Complex.ofReal_one, Complex.one_cpow]
-
 variable {F}
-
-theorem flatOne_ne_zero (s : ℂ) (g : AdelicGL2 (𝓞 F) F) : flatOne F s g ≠ 0 :=
-  Complex.cpow_ne_zero_iff.mpr (Or.inl (Complex.ofReal_ne_zero.mpr (adelicHeight_pos g).ne'))
-
-theorem flatOne_eq_exp (s : ℂ) (g : AdelicGL2 (𝓞 F) F) :
-    flatOne F s g = Complex.exp ((Real.log (adelicHeight F g) : ℂ) * (s + 1 / 2)) := by
-  unfold flatOne
-  rw [Complex.cpow_def_of_ne_zero (Complex.ofReal_ne_zero.mpr (adelicHeight_pos g).ne'),
-    Complex.ofReal_log (adelicHeight_pos g).le]
-
-theorem differentiable_flatOne (g : AdelicGL2 (𝓞 F) F) : Differentiable ℂ fun s => flatOne F s g := by
-  have h : (fun s => flatOne F s g)
-      = fun s => Complex.exp ((Real.log (adelicHeight F g) : ℂ) * (s + 1 / 2)) :=
-    funext fun s => flatOne_eq_exp s g
-  rw [h]
-  fun_prop
-
-theorem continuous_flatOne_uncurry (hH : Continuous (adelicHeight F)) :
-    Continuous fun p : ℂ × AdelicGL2 (𝓞 F) F => flatOne F p.1 p.2 := by
-  have h : (fun p : ℂ × AdelicGL2 (𝓞 F) F => flatOne F p.1 p.2)
-      = fun p => Complex.exp ((Real.log (adelicHeight F p.2) : ℂ) * (p.1 + 1 / 2)) :=
-    funext fun p => flatOne_eq_exp p.1 p.2
-  rw [h]
-  have hlog : Continuous fun p : ℂ × AdelicGL2 (𝓞 F) F => Real.log (adelicHeight F p.2) :=
-    (hH.comp continuous_snd).log fun p => (adelicHeight_pos p.2).ne'
-  fun_prop
-
-theorem continuous_flatOne (hH : Continuous (adelicHeight F)) (s : ℂ) : Continuous (flatOne F s) := by
-  have h : flatOne F s = fun g => Complex.exp ((Real.log (adelicHeight F g) : ℂ) * (s + 1 / 2)) :=
-    funext fun g => flatOne_eq_exp s g
-  rw [h]
-  have hlog : Continuous fun g : AdelicGL2 (𝓞 F) F => Real.log (adelicHeight F g) :=
-    hH.log fun g => (adelicHeight_pos g).ne'
-  fun_prop
-
-theorem adelicHeight_mul_adelicArchGLInclAt (w : InfinitePlace F)
-    (k : rowIsometrySubgroup w.Completion) (g : AdelicGL2 (𝓞 F) F) :
-    adelicHeight F (g * adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion)) = adelicHeight F g := by
-  unfold adelicHeight
-  rw [map_mul, map_mul, show adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion)
-      = adelicArchGLIncl F (archGLIncl F w (k : GL (Fin 2) w.Completion)) from rfl,
-    glArch_adelicArchGLIncl, glFin_adelicArchGLIncl, mul_one,
-    archHeight_mul_rowIsometry F _ (fun v => ?_)]
-  by_cases hvw : v = w
-  · subst hvw
-    rw [archComponent_archGLIncl_self]
-    exact k.2
-  · rw [archComponent_archGLIncl_of_ne F hvw]
-    exact isRowIsometry_one
-
-theorem flatOne_mul_adelicArchGLInclAt (s : ℂ) (w : InfinitePlace F)
-    (k : rowIsometrySubgroup w.Completion) (g : AdelicGL2 (𝓞 F) F) :
-    flatOne F s (g * adelicArchGLInclAt F w (k : GL (Fin 2) w.Completion)) = flatOne F s g := by
-  unfold flatOne
-  rw [adelicHeight_mul_adelicArchGLInclAt]
-
-theorem hasArchType_flatOne (s : ℂ) : HasArchType F (fun _ => 1) (flatOne F s) := by
-  intro w k g
-  rw [flatOne_mul_adelicArchGLInclAt, MonoidHom.one_apply, Units.val_one, one_mul]
-
-theorem isArchKFinite_flatOne (s : ℂ) : IsArchKFinite F (flatOne F s) :=
-  isArchKFinite_of_hasArchType F _ _ (hasArchType_flatOne s)
 
 theorem ofReal_div_mul_cpow {a c h : ℝ} (ha : 0 < a) (hc : 0 < c) (hh : 0 < h) (z : ℂ) :
     (((a / c * h : ℝ)) : ℂ) ^ z = ((a : ℂ) ^ z) * ((c : ℂ) ^ (-z)) * ((h : ℂ) ^ z) := by

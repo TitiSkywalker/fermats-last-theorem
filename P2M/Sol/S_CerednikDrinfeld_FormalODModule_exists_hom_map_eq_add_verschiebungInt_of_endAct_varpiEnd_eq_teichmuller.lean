@@ -56,10 +56,6 @@ theorem eq_zero_of_forall_exists_iterate (x : CartierModule p Φ)
   · intro N
     exact ⟨0, by simp [Function.iterate_fixed (map_zero _)]⟩
 
-theorem eq_of_forall_sub_mem (x y : CartierModule p Φ)
-    (h : ∀ N : ℕ, ∃ t : CartierModule p Φ, x - y = (⇑VV)^[N] t) : x = y :=
-  sub_eq_zero.mp (eq_zero_of_forall_exists_iterate (x - y) h)
-
 noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ where
   toFun := (⇑VV)^[N]
   map_zero' := Function.iterate_fixed (map_zero _) N
@@ -70,10 +66,6 @@ noncomputable def iterV (N : ℕ) : CartierModule p Φ →+ CartierModule p Φ w
 
 @[scoped simp] theorem iterV_apply (N : ℕ) (a : CartierModule p Φ) : iterV (p := p) (Φ := Φ) N a = (⇑VV)^[N] a :=
   rfl
-
-theorem iterate_V_sub (N : ℕ) (a b : CartierModule p Φ) :
-    (⇑VV)^[N] a - (⇑VV)^[N] b = (⇑VV)^[N] (a - b) := by
-  rw [← iterV_apply, ← iterV_apply, ← iterV_apply, map_sub]
 
 theorem iterate_V_add (N : ℕ) (a b : CartierModule p Φ) :
     (⇑VV)^[N] a + (⇑VV)^[N] b = (⇑VV)^[N] (a + b) := by
@@ -427,20 +419,6 @@ theorem iterF_iterV [CharP R p] (n K : ℕ) (t : CartierModule p Φ) : (⇑FF)^[
   | zero => rfl
   | succ n ih => rw [Function.iterate_succ_apply', Function.iterate_succ_apply', ih, F_iterV]
 
-theorem homothety_iterV (c : R) (K : ℕ) (t : CartierModule p Φ) :
-    homothety c ((⇑VV)^[K] t) = (⇑VV)^[K] (homothety (c ^ p ^ K) t) := by
-  induction K generalizing c with
-  | zero => simp
-  | succ K ih => rw [Function.iterate_succ_apply', homothety_verschiebungInt, ih, Function.iterate_succ_apply',
-      ← pow_mul, ← pow_succ']
-
-theorem iterF_homothety (e : R) (n : ℕ) (t : CartierModule p Φ) :
-    (⇑FF)^[n] (homothety e t) = homothety (e ^ p ^ n) ((⇑FF)^[n] t) := by
-  induction n generalizing e with
-  | zero => simp
-  | succ n ih => rw [Function.iterate_succ_apply', ih, frobenius_homothety, Function.iterate_succ_apply', ← pow_mul,
-      ← pow_succ]
-
 theorem iterVW_smul (n : ℕ) (w : WittVector p R) (x : CartierModule p Φ) :
     ((⇑VW)^[n] w) • x = (⇑VV)^[n] (w • (⇑FF)^[n] x) := by
   induction n generalizing w x with
@@ -485,46 +463,6 @@ noncomputable def iterV (k : ℕ) : CartierModule p Φ →+ CartierModule p Φ w
 
 noncomputable def T (x : R) (g : CartierModule p Φ) : AddSubgroup (CartierModule p Φ) :=
   AddSubgroup.closure (Set.range fun kr : ℕ × R => (⇑VV)^[kr.1] (homothety (x * kr.2) g))
-
-theorem gen_mem_T (x : R) (g : CartierModule p Φ) (k : ℕ) (r : R) :
-    (⇑VV)^[k] (homothety (x * r) g) ∈ T (p := p) x g :=
-  AddSubgroup.subset_closure ⟨(k, r), rfl⟩
-
-theorem V_mem_T (x : R) (g : CartierModule p Φ) {J : CartierModule p Φ} (hJ : J ∈ T (p := p) x g) :
-    verschiebungInt J ∈ T (p := p) x g := by
-  induction hJ using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨⟨k, r⟩, rfl⟩ := hy
-    have := gen_mem_T (p := p) x g (k + 1) r
-    rwa [Function.iterate_succ_apply'] at this
-  | zero => rw [map_zero]; exact zero_mem _
-  | add a b _ _ ha hb => rw [map_add]; exact add_mem ha hb
-  | neg a _ ha => rw [map_neg]; exact neg_mem ha
-
-theorem iterV_mem_T (x : R) (g : CartierModule p Φ) (k : ℕ) {J : CartierModule p Φ} (hJ : J ∈ T (p := p) x g) :
-    (⇑VV)^[k] J ∈ T (p := p) x g := by
-  induction k with
-  | zero => exact hJ
-  | succ k ih => rw [Function.iterate_succ_apply']; exact V_mem_T x g ih
-
-theorem homothety_iterF_eq_zero_of_mem_T [CharP R p] (x : R) (g : CartierModule p Φ) (c : R) (hc : c * x = 0) (n : ℕ)
-    {J : CartierModule p Φ} (hJ : J ∈ T (p := p) x g) : homothety c ((⇑FF)^[n] J) = 0 := by
-  have key : T (p := p) x g ≤ ((homothety c : CartierModule p Φ →+ _).comp (iterF (p := p) (Φ := Φ) n)).ker := by
-    unfold T
-    rw [AddSubgroup.closure_le]
-    rintro _ ⟨⟨k, r⟩, rfl⟩
-    rw [SetLike.mem_coe, AddMonoidHom.mem_ker, AddMonoidHom.comp_apply, iterF_apply, iterF_iterV, homothety_iterV,
-      iterF_homothety, ← homothety_mul]
-    have : c ^ p ^ k * (x * r) ^ p ^ n = 0 := by
-      have hk : 1 ≤ p ^ k := Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
-      have hn : 1 ≤ p ^ n := Nat.one_le_pow _ _ (Fact.out : p.Prime).pos
-      obtain ⟨a, ha⟩ := Nat.exists_eq_add_of_le hk
-      obtain ⟨b, hb⟩ := Nat.exists_eq_add_of_le hn
-      rw [ha, hb, pow_add, pow_one, pow_add, pow_one]
-      calc c * c ^ a * (x * r * (x * r) ^ b) = (c * x) * (c ^ a * r * (x * r) ^ b) := by ring
-        _ = 0 := by rw [hc, zero_mul]
-    rw [this, homothety_zero_left, iterV_zero]
-  exact (AddMonoidHom.mem_ker).1 (key hJ)
 
 end branch
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalODModule_exists_hom_map_eq_add_verschiebungInt_of_endAct_varpiEnd_eq_teichmuller.B29CMU"
@@ -586,74 +524,6 @@ theorem frob_gamma1 :
   have hs : WittVector.frobenius (WittVector.frobenius v - v) + (WittVector.frobenius v - v) =
       WittVector.frobenius (WittVector.frobenius v) - v := by rw [map_sub]; abel
   rw [← h, ← map_add, ← map_add, ← add_assoc, ← add_smul, hs]
-
-omit hV in
-theorem core (g0 g1 : CartierModule p X.F) (u v : WittVector p R)
-    (hPg0 : endAct X.varpiEnd g0 = (WittVector.frobenius u - u) • g1 + verschiebungInt g0)
-    (hPg1 : endAct X.varpiEnd g1 = (WittVector.frobenius v - v) • g0 + verschiebungInt g1)
-    (hFg0 : frobenius g0 = (WittVector.frobenius (WittVector.frobenius u) - u) • g1 + verschiebungInt g0)
-    (hFg1 : frobenius g1 = (WittVector.frobenius (WittVector.frobenius v) - v) • g0 + verschiebungInt g1)
-    (huv : ∀ a b : ℕ, ((⇑(WittVector.frobenius (p := p) (R := R)))^[a] u) *
-      ((⇑(WittVector.frobenius (p := p) (R := R)))^[b] v) = 0) :
-    frobenius ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) =
-      verschiebungInt ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) ∧
-    endAct X.varpiEnd ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) =
-      verschiebungInt ((p : WittVector p R) • g0 - WittVector.frobenius u • verschiebungInt g1) := by
-  have hσp : WittVector.frobenius (p : WittVector p R) = p := map_natCast _ p
-
-  have cx : ∀ a b b' : ℕ, ((⇑(WittVector.frobenius (p := p) (R := R)))^[a] u) *
-      (((⇑(WittVector.frobenius (p := p) (R := R)))^[b] v) - ((⇑(WittVector.frobenius (p := p) (R := R)))^[b'] v)) = 0 := by
-    intro a b b'; rw [mul_sub, huv, huv, sub_zero]
-  have c10 : WittVector.frobenius u * (WittVector.frobenius (WittVector.frobenius v) - v) = 0 := cx 1 2 0
-  have c21 : WittVector.frobenius (WittVector.frobenius u) * (WittVector.frobenius v - v) = 0 := cx 2 1 0
-  have c11 : WittVector.frobenius u * (WittVector.frobenius v - v) = 0 := cx 1 1 0
-
-  have e1 : (p : WittVector p R) • verschiebungInt g0 = verschiebungInt ((p : WittVector p R) • g0) := by
-    rw [smul_verschiebungInt, hσp]
-  have e2 : u • ((p : WittVector p R) • g1) =
-      verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) := by
-    rw [← VF_eq X g1, hFg1, smul_verschiebungInt, smul_add, ← mul_smul, c10, zero_smul, zero_add, smul_verschiebungInt]
-  have e3 : verschiebungInt (WittVector.frobenius u • verschiebungInt g1) =
-      verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) := by
-    rw [smul_verschiebungInt]
-  have e4 : (p : WittVector p R) • ((WittVector.frobenius (WittVector.frobenius u) - u) • g1) -
-      WittVector.frobenius (WittVector.frobenius u) • ((p : WittVector p R) • g1) = -(u • ((p : WittVector p R) • g1)) := by
-    have hring : (p : WittVector p R) * (WittVector.frobenius (WittVector.frobenius u) - u) -
-        WittVector.frobenius (WittVector.frobenius u) * (p : WittVector p R) = -(u * (p : WittVector p R)) := by ring
-    rw [smul_smul, smul_smul, smul_smul, ← sub_smul, hring, neg_smul]
-  refine ⟨?_, ?_⟩
-  ·
-    rw [map_sub, map_sub, frobenius_smul, frobenius_smul, hσp, hFg0, frobenius_verschiebungInt_eq_smul, smul_add, e1,
-      e3, ← e2]
-    set A := verschiebungInt ((p : WittVector p R) • g0) with hA
-    set B := u • ((p : WittVector p R) • g1) with hB
-    set C := (p : WittVector p R) • ((WittVector.frobenius (WittVector.frobenius u) - u) • g1) with hC
-    set D := WittVector.frobenius (WittVector.frobenius u) • ((p : WittVector p R) • g1) with hD
-    have e4' : C - D = -B := e4
-    calc C + A - D = A + (C - D) := by abel
-      _ = A - B := by rw [e4']; abel
-  ·
-    rw [map_sub, map_sub, endAct_smul_witt, endAct_smul_witt, hPg0, endAct_verschiebungInt, hPg1, smul_add, e1,
-      map_add, smul_add, e3]
-    have z1 : WittVector.frobenius u • verschiebungInt ((WittVector.frobenius v - v) • g0) = 0 := by
-      rw [smul_verschiebungInt, ← mul_smul, c21, zero_smul, map_zero]
-    have e5 : (p : WittVector p R) • ((WittVector.frobenius u - u) • g1) =
-        verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius (WittVector.frobenius u)) • g1)) -
-          verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) := by
-      have c' : WittVector.frobenius (WittVector.frobenius u - u) * (WittVector.frobenius (WittVector.frobenius v) - v) = 0 := by
-        rw [map_sub, sub_mul]
-        have h1 : WittVector.frobenius (WittVector.frobenius u) * (WittVector.frobenius (WittVector.frobenius v) - v) = 0 := cx 2 2 0
-        rw [h1, c10, sub_zero]
-      rw [smul_smul, mul_comm, ← smul_smul, ← VF_eq X g1, hFg1, smul_verschiebungInt, smul_add, ← mul_smul, c',
-        zero_smul, zero_add, smul_verschiebungInt, map_sub, map_sub, sub_smul, map_sub, map_sub]
-    have e6 : WittVector.frobenius u • verschiebungInt (verschiebungInt g1) =
-        verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius (WittVector.frobenius u)) • g1)) := by
-      rw [smul_verschiebungInt, smul_verschiebungInt]
-    rw [z1, zero_add, e5, e6]
-    set A := verschiebungInt ((p : WittVector p R) • g0) with hA
-    set P := verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius (WittVector.frobenius u)) • g1)) with hP
-    set Q := verschiebungInt (verschiebungInt (WittVector.frobenius (WittVector.frobenius u) • g1)) with hQ
-    abel
 
 end Structural
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalODModule_exists_hom_map_eq_add_verschiebungInt_of_endAct_varpiEnd_eq_teichmuller.B29CMU P2MW.S_CerednikDrinfeld_FormalODModule_exists_hom_map_eq_add_verschiebungInt_of_endAct_varpiEnd_eq_teichmuller.B29R1c"
@@ -992,57 +862,6 @@ theorem toODHom_toLawHom {B : Type} [CommRing B] {X X' : FormalODModule p B} (φ
     (hact : ∀ a, φ.comp (X.actEnd a) = (X'.actEnd a).comp φ)
     (hvarpi : φ.comp X.varpiEnd = X'.varpiEnd.comp φ) : (toODHom φ hact hvarpi).toLawHom = φ :=
   MvFormalGroup.Hom.ext rfl
-
-def nodeC (R : Type) [CommRing R] : ℕ → Fin 2 → Fin 2 → R := fun n i k => if n = 1 ∧ k = i then 1 else 0
-
-theorem sum_nodeC {R : Type} [CommRing R] {d : ℕ} {Φ : MvFormalGroup d R} [Φ.IsComm]
-    (x : Fin 2 → CartierModule p Φ) (i : Fin 2) (N : ℕ) :
-    (∑ m : Fin N, (⇑(verschiebungInt (p := p) (Φ := Φ)))^[(m : ℕ)]
-        (∑ k : Fin 2, homothety (nodeC R m i k) (x k))) =
-      if 1 < N then verschiebungInt (x i) else 0 := by
-  have hterm : ∀ m : Fin N, (⇑(verschiebungInt (p := p) (Φ := Φ)))^[(m : ℕ)]
-      (∑ k : Fin 2, homothety (nodeC R m i k) (x k)) = if (m : ℕ) = 1 then verschiebungInt (x i) else 0 := by
-    intro m
-    by_cases hm : (m : ℕ) = 1
-    · rw [if_pos hm, hm, Function.iterate_one]
-      congr 1
-      rw [Finset.sum_eq_single i]
-      · simp [nodeC, homothety_one]
-      · intro k _ hk; simp [nodeC, if_neg hk, homothety_zero_left]
-      · intro h; exact absurd (Finset.mem_univ i) h
-    · rw [if_neg hm]
-      have : (∑ k : Fin 2, homothety (nodeC R m i k) (x k)) = 0 := by
-        refine Finset.sum_eq_zero fun k _ => ?_
-        simp [nodeC, hm, homothety_zero_left]
-      rw [this]
-      exact Function.iterate_fixed (map_zero _) _
-  rw [Finset.sum_congr rfl fun m _ => hterm m]
-  split_ifs with hN
-  · rw [Finset.sum_eq_single (⟨1, hN⟩ : Fin N)]
-    · simp
-    · intro m _ hm
-      rw [if_neg]
-      intro h; exact hm (Fin.ext h)
-    · intro h; exact absurd (Finset.mem_univ _) h
-  · refine Finset.sum_eq_zero fun m _ => ?_
-    rw [if_neg]; intro h; exact hN (h ▸ m.isLt)
-
-theorem expansion_of_frobenius_eq {R : Type} [CommRing R] {d : ℕ} {Φ : MvFormalGroup d R} [Φ.IsComm]
-    (x : Fin 2 → CartierModule p Φ) (i : Fin 2) (hx : frobenius (x i) = verschiebungInt (x i)) (N : ℕ) :
-    ∃ h : CartierModule p Φ, frobenius (x i) =
-      (∑ m : Fin N, (⇑(verschiebungInt (p := p) (Φ := Φ)))^[(m : ℕ)]
-        (∑ k : Fin 2, homothety (nodeC R m i k) (x k))) +
-      (⇑(verschiebungInt (p := p) (Φ := Φ)))^[N] h := by
-  rw [sum_nodeC, hx]
-  split_ifs with hN
-  · exact ⟨0, by rw [Function.iterate_fixed (map_zero _) N, add_zero]⟩
-  · rcases Nat.lt_or_ge N 1 with h0 | h1
-    · have : N = 0 := by omega
-      subst this
-      exact ⟨verschiebungInt (x i), by simp⟩
-    · have : N = 1 := by omega
-      subst this
-      exact ⟨x i, by simp⟩
 
 end B29R1asm
 p2m_reactivate "P2MW.S_CerednikDrinfeld_FormalODModule_exists_hom_map_eq_add_verschiebungInt_of_endAct_varpiEnd_eq_teichmuller.B29CMU P2MW.S_CerednikDrinfeld_FormalODModule_exists_hom_map_eq_add_verschiebungInt_of_endAct_varpiEnd_eq_teichmuller.B29R1c"

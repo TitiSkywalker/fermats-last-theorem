@@ -28,18 +28,12 @@ def pd {σ : Type*} (s : σ) (f : MvPowerSeries σ k) : MvPowerSeries σ k :=
 theorem coeff_pd {σ : Type*} (s : σ) (f : MvPowerSeries σ k) (m : σ →₀ ℕ) :
     coeff m (pd s f) = ((m s + 1 : ℕ) : k) * coeff (m + Finsupp.single s 1) f := rfl
 
-theorem pd_add {σ : Type*} (s : σ) (f g : MvPowerSeries σ k) : pd s (f + g) = pd s f + pd s g := by
-  ext m; simp only [coeff_pd, map_add, mul_add]
-
 theorem pd_smul {σ : Type*} (s : σ) (c : k) (f : MvPowerSeries σ k) : pd s (c • f) = c • pd s f := by
   ext m; simp only [coeff_pd, map_smul, smul_eq_mul]; ring
 
 theorem pd_sum {σ : Type*} {ι : Type*} (s : σ) (t : Finset ι) (f : ι → MvPowerSeries σ k) :
     pd s (∑ i ∈ t, f i) = ∑ i ∈ t, pd s (f i) := by
   ext m; simp only [coeff_pd, map_sum, Finset.mul_sum]
-
-theorem pd_zero {σ : Type*} (s : σ) : pd s (0 : MvPowerSeries σ k) = 0 := by
-  ext m; simp [coeff_pd]
 
 theorem pd_X {σ : Type*} [DecidableEq σ] (s t : σ) :
     pd s (X t : MvPowerSeries σ k) = if s = t then 1 else 0 := by
@@ -59,17 +53,6 @@ theorem pd_X {σ : Type*} [DecidableEq σ] (s t : σ) :
     intro h
     have := congrArg (fun n => n s) h
     simp [Ne.symm hst] at this
-
-theorem pd_C {σ : Type*} (s : σ) (c : k) : pd s (C c : MvPowerSeries σ k) = 0 := by
-  classical
-  ext m
-  rw [coeff_pd, coeff_C, if_neg, mul_zero, map_zero]
-  intro h
-  have := congrArg (fun n => n s) h
-  simp at this
-
-theorem pd_one {σ : Type*} (s : σ) : pd s (1 : MvPowerSeries σ k) = 0 := by
-  rw [← map_one (C (σ := σ) (R := k)), pd_C]
 
 theorem constantCoeff_pd {σ : Type*} (s : σ) (f : MvPowerSeries σ k) :
     constantCoeff (pd s f) = coeff (Finsupp.single s 1) f := by

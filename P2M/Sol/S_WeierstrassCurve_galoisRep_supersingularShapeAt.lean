@@ -737,9 +737,6 @@ section Dictionary
 variable (A : ValuationSubring (AlgebraicClosure ℚ)) (L : IntermediateField ℚ (AlgebraicClosure ℚ))
   {p : ℕ}
 
-theorem coe_smul_ringOfIntegers (τ : L ≃ₐ[ℚ] L) (x : 𝓞 L) : ((τ • x : 𝓞 L) : L) = τ (x : L) :=
-  rfl
-
 variable [IsGalois ℚ L]
 
 private theorem _root_.ValuationSubring.map_restrictNormalHom_inertiaSubgroupIn_le :
@@ -790,14 +787,6 @@ private theorem _root_.ValuationSubring.card_map_restrictNormalHom_inertiaSubgro
     A.card_inertia_primeBelow_eq_ramificationIdx L hp hA]
 
 p2m_export "ValuationSubring" "card_map_restrictNormalHom_inertiaSubgroupIn"
-omit [IsGalois ℚ L] in
-
-theorem ramificationIdx_primeBelow_ne_zero (hp : p.Prime) (hA : A.LiesOverPrime p) :
-    Ideal.ramificationIdx' (Ideal.span {(p : ℤ)}) (A.primeBelow L) ≠ 0 :=
-  haveI := A.primeBelow_liesOver L hp hA
-  Ideal.IsDedekindDomain.ramificationIdx_ne_zero_of_liesOver _
-    (by simpa [Ideal.span_singleton_eq_bot] using hp.ne_zero)
-
 private theorem _root_.ValuationSubring.dvd_card_map_restrictNormalHom_inertiaSubgroupIn (hp : p.Prime) (hA : A.LiesOverPrime p)
     (z : L) {m a : ℕ} (hm : 0 < m) (hcop : Nat.Coprime a m)
     (hval : A.valuation (algebraMap L (AlgebraicClosure ℚ) z) ^ m =
@@ -828,46 +817,12 @@ private theorem _root_.ValuationSubring.ramificationIdx_primeBelow_eq_one_iff_is
 
 p2m_export "ValuationSubring" "ramificationIdx_primeBelow_eq_one_iff_isUnramifiedAt"
 
-theorem map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff_isUnramifiedAt (hp : p.Prime)
-    (hA : A.LiesOverPrime p) :
-    (A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L) = ⊥ ↔
-      Algebra.IsUnramifiedAt ℤ (A.primeBelow L) := by
-  rw [A.map_restrictNormalHom_inertiaSubgroupIn_eq_bot_iff L hp hA,
-    A.ramificationIdx_primeBelow_eq_one_iff_isUnramifiedAt L hp hA]
-
 end Dictionary
 p2m_reactivate "P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.B6Inertia"
 
 section Extension
 
 variable (L : IntermediateField ℚ (AlgebraicClosure ℚ)) {p : ℕ}
-
-theorem exists_liesOverPrime_primeBelow_eq (𝔔 : Ideal (𝓞 L)) [h𝔔 : 𝔔.IsMaximal]
-    (hp𝔔 : (p : 𝓞 L) ∈ 𝔔) :
-    ∃ A : ValuationSubring (AlgebraicClosure ℚ), A.LiesOverPrime p ∧ A.primeBelow L = 𝔔 := by
-
-  let g : 𝓞 L →+* AlgebraicClosure ℚ :=
-    (algebraMap L (AlgebraicClosure ℚ)).comp (algebraMap (𝓞 L) L)
-  let e : 𝓞 L →+* g.range := g.rangeRestrict
-  have he : Function.Surjective e := g.rangeRestrict_surjective
-  have hg_inj : Function.Injective g := fun x y h =>
-    NumberField.RingOfIntegers.coe_injective ((algebraMap L (AlgebraicClosure ℚ)).injective h)
-  have he_inj : Function.Injective e := fun x y hxy => hg_inj (congrArg Subtype.val hxy :)
-  let I : Ideal g.range := 𝔔.map e
-  have hIcomap : I.comap e = 𝔔 := by
-    rw [Ideal.comap_map_of_surjective e he, Ideal.comap_bot_of_injective e he_inj, sup_bot_eq]
-  have hI : I ≠ ⊤ := fun htop => h𝔔.ne_top (by rw [← hIcomap, htop, Ideal.comap_top])
-  obtain ⟨A, hSA, hIA⟩ := Ideal.image_subset_nonunits_valuationSubring (A := g.range) I hI
-  have hle : 𝔔 ≤ A.primeBelow L := by
-    intro x hx
-    rw [mem_primeBelow_iff_mem_nonunits]
-    exact hIA ⟨e x, Ideal.mem_map_of_mem e hx, rfl⟩
-  have heq : A.primeBelow L = 𝔔 := (h𝔔.eq_of_le (A.primeBelow_isPrime L).ne_top hle).symm
-  refine ⟨A, ?_, heq⟩
-  have := hle hp𝔔
-  rw [mem_primeBelow_iff_mem_nonunits] at this
-  change algebraMap L (AlgebraicClosure ℚ) (algebraMap (𝓞 L) L (p : 𝓞 L)) ∈ A.nonunits at this
-  rwa [map_natCast, map_natCast] at this
 
 end Extension
 p2m_reactivate "P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.B6Inertia"
@@ -894,47 +849,6 @@ private theorem _root_.ValuationSubring.map_restrictNormalHom_inertiaSubgroupIn_
     Nat.totient_prime hp]
 
 p2m_export "ValuationSubring" "map_restrictNormalHom_inertiaSubgroupIn_eq_top_of_isCyclotomicExtension"
-
-theorem exists_mem_inertiaSubgroupIn_cyclotomic_character (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (a : (ZMod p)ˣ) :
-    ∃ σ ∈ A.inertiaSubgroupIn ℚ, ∀ μ : AlgebraicClosure ℚ, μ ^ p = 1 →
-      σ μ = μ ^ (a : ZMod p).val := by
-  haveI : Fact p.Prime := ⟨hp⟩
-  haveI : NeZero p := ⟨hp.ne_zero⟩
-
-  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_primitiveRoot (AlgebraicClosure ℚ) p
-  let L : IntermediateField ℚ (AlgebraicClosure ℚ) := IntermediateField.adjoin ℚ {ζ}
-  haveI : FiniteDimensional ℚ L :=
-    IntermediateField.adjoin.finiteDimensional (Algebra.IsIntegral.isIntegral ζ)
-  haveI : IsCyclotomicExtension {p} ℚ L := hζ.intermediateField_adjoin_isCyclotomicExtension ℚ
-  haveI : IsGalois ℚ L := IsCyclotomicExtension.isGalois {p} ℚ L
-  let ζL : L := ⟨ζ, IntermediateField.mem_adjoin_simple_self ℚ ζ⟩
-  have hζL : IsPrimitiveRoot ζL p :=
-    IsPrimitiveRoot.of_map_of_injective (f := algebraMap L (AlgebraicClosure ℚ)) hζ
-      (algebraMap L (AlgebraicClosure ℚ)).injective
-
-  let χ := hζL.autToPow ℚ
-  have hχ : Function.Bijective χ := by
-    refine (Nat.bijective_iff_injective_and_card χ).mpr ⟨hζL.autToPow_injective ℚ, ?_⟩
-    rw [IsGalois.card_aut_eq_finrank,
-      IsCyclotomicExtension.finrank (K := ℚ) (n := p) L
-        (Polynomial.cyclotomic.irreducible_rat hp.pos),
-      Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]
-  obtain ⟨τ, hτ⟩ := hχ.2 a
-  have hτζ : τ ζL = ζL ^ (a : ZMod p).val := by
-    rw [← hτ]
-    exact (hζL.autToPow_spec ℚ τ).symm
-
-  have hτmem : τ ∈ (A.inertiaSubgroupIn ℚ).map (AlgEquiv.restrictNormalHom L) := by
-    rw [A.map_restrictNormalHom_inertiaSubgroupIn_eq_top_of_isCyclotomicExtension L hp hA]
-    exact Subgroup.mem_top τ
-  obtain ⟨σ, hσ, hσL⟩ := Subgroup.mem_map.mp hτmem
-  refine ⟨σ, hσ, fun μ hμ => ?_⟩
-  have hσζ : σ ζ = ζ ^ (a : ZMod p).val := by
-    change σ (algebraMap L (AlgebraicClosure ℚ) ζL) = (algebraMap L (AlgebraicClosure ℚ) ζL) ^ _
-    rw [← algebraMap_restrictNormalHom_apply, hσL, hτζ, map_pow]
-  obtain ⟨i, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hμ
-  rw [map_pow, hσζ, ← pow_mul, ← pow_mul, mul_comm]
 
 end Cyclotomic
 p2m_reactivate "P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.B6Inertia"
@@ -975,28 +889,6 @@ private theorem _root_.ValuationSubring.liesOverPrime_pointwise_smul_iff (g : Al
 
 p2m_export "ValuationSubring" "liesOverPrime_pointwise_smul_iff"
 
-theorem center_pointwise_smul (g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    (g • A).center = g • A.center := by
-  ext b
-  rw [Ideal.mem_pointwise_smul_iff_inv_smul_mem, mem_center_iff, mem_center_iff,
-    ← mem_nonunits_iff, ← mem_nonunits_iff, mem_nonunits_pointwise_smul_iff]
-  rfl
-
-theorem le_of_center_le (hp : p.Prime) (hA : A.LiesOverPrime p) (h : A'.center ≤ A.center) :
-    A ≤ A' := by
-  intro a ha
-  obtain ⟨x, s, hs, hax⟩ := A.exists_integralClosure_mul_eq_of_mem hp hA a ha
-  have hvs : A'.valuation (s : AlgebraicClosure ℚ) = 1 :=
-    A'.valuation_eq_one_of_notMem_center fun h' => hs (h h')
-  have hs0 : (s : AlgebraicClosure ℚ) ≠ 0 := fun h0 => by
-    rw [h0, map_zero] at hvs; exact zero_ne_one hvs
-  rw [← A'.valuation_le_one_iff, (eq_div_iff hs0).mpr hax, map_div₀, hvs, div_one]
-  exact (A'.valuation_le_one_iff _).mpr (A'.coe_integralClosure_mem x)
-
-theorem eq_of_center_eq (hp : p.Prime) (hA : A.LiesOverPrime p) (hA' : A'.LiesOverPrime p)
-    (h : A.center = A'.center) : A = A' :=
-  le_antisymm (le_of_center_le A A' hp hA h.ge) (le_of_center_le A' A hp hA' h.le)
-
 private theorem _root_.ValuationSubring.under_int_center (hp : p.Prime) (hA : A.LiesOverPrime p) :
     A.center.under ℤ = Ideal.span {(p : ℤ)} := by
   refine ((span_natCast_isMaximal hp).eq_of_le (Ideal.IsPrime.under ℤ _).ne_top ?_).symm
@@ -1004,53 +896,6 @@ private theorem _root_.ValuationSubring.under_int_center (hp : p.Prime) (hA : A.
   exact A.natCast_mem_center hA
 
 p2m_export "ValuationSubring" "under_int_center"
-
-theorem exists_algEquiv_smul_eq_of_liesOverPrime' (hp : p.Prime) (hA : A.LiesOverPrime p)
-    (hA' : A'.LiesOverPrime p) :
-    ∃ g : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, g • A = A' := by
-  classical
-  letI : TopologicalSpace (integralClosure ℤ (AlgebraicClosure ℚ)) := ⊥
-  haveI : DiscreteTopology (integralClosure ℤ (AlgebraicClosure ℚ)) := ⟨rfl⟩
-  haveI : ContinuousSMul (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)
-      (integralClosure ℤ (AlgebraicClosure ℚ)) := by
-    refine continuousSMul_iff_stabilizer_isOpen.mpr fun b => ?_
-    haveI : FiniteDimensional ℚ (IntermediateField.adjoin ℚ {(b : AlgebraicClosure ℚ)}) :=
-      IntermediateField.adjoin.finiteDimensional
-        (Algebra.IsIntegral.isIntegral (b : AlgebraicClosure ℚ))
-    refine Subgroup.isOpen_mono ?_
-      (IntermediateField.fixingSubgroup_isOpen
-        (IntermediateField.adjoin ℚ {(b : AlgebraicClosure ℚ)}))
-    intro g hg
-    rw [MulAction.mem_stabilizer_iff]
-    apply Subtype.ext
-    change g (b : AlgebraicClosure ℚ) = b
-    rw [IntermediateField.mem_fixingSubgroup_iff] at hg
-    exact hg _ (IntermediateField.mem_adjoin_simple_self ℚ (b : AlgebraicClosure ℚ))
-  haveI : Algebra.IsInvariant ℤ (integralClosure ℤ (AlgebraicClosure ℚ))
-      (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) := ⟨fun b hb => by
-    have hb' : (b : AlgebraicClosure ℚ) ∈ Set.range (algebraMap ℚ (AlgebraicClosure ℚ)) := by
-      rw [InfiniteGalois.mem_range_algebraMap_iff_fixed]
-      intro g
-      exact congrArg (fun z : integralClosure ℤ (AlgebraicClosure ℚ) => (z : AlgebraicClosure ℚ))
-        (hb g)
-    obtain ⟨y, hy⟩ := hb'
-    have hyint : IsIntegral ℤ y := by
-      obtain ⟨q, hq, hq0⟩ := (b.2 : IsIntegral ℤ (b : AlgebraicClosure ℚ))
-      refine ⟨q, hq, (algebraMap ℚ (AlgebraicClosure ℚ)).injective ?_⟩
-      rw [Polynomial.hom_eval₂, map_zero, hy]
-      convert hq0 using 2 <;> first | rfl | exact Subsingleton.elim _ _
-    obtain ⟨z, rfl⟩ := IsIntegrallyClosed.isIntegral_iff.mp hyint
-    refine ⟨z, Subtype.ext ?_⟩
-    rw [← hy]
-    change algebraMap ℤ (AlgebraicClosure ℚ) z =
-      algebraMap ℚ (AlgebraicClosure ℚ) (algebraMap ℤ ℚ z)
-    exact (IsScalarTower.algebraMap_apply ℤ ℚ (AlgebraicClosure ℚ) z)⟩
-  have hunder : A.center.under ℤ = A'.center.under ℤ := by
-    rw [A.under_int_center hp hA, A'.under_int_center hp hA']
-  obtain ⟨g, hg⟩ := Algebra.IsInvariant.exists_smul_of_under_eq_of_profinite (A := ℤ)
-    (G := AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) A.center A'.center hunder
-  refine ⟨g, eq_of_center_eq _ _ hp ((A.liesOverPrime_pointwise_smul_iff g).mpr hA) hA' ?_⟩
-  rw [center_pointwise_smul, ← hg]
 
 end Transitivity
 p2m_reactivate "P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.B6Inertia"
@@ -1135,24 +980,6 @@ theorem valuation_apply_lt_of_mem_decompositionSubgroup {A : ValuationSubring L}
   rw [ValuationSubring.mem_nonunits_iff, map_div₀, div_lt_one₀ hvb'] at hab'
   exact hab'
 
-theorem valuation_apply_lt_iff_of_mem_decompositionSubgroup {A : ValuationSubring L}
-    {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.decompositionSubgroup K) (a b : L) :
-    A.valuation (σ a) < A.valuation (σ b) ↔ A.valuation a < A.valuation b := by
-  refine ⟨fun h => ?_, valuation_apply_lt_of_mem_decompositionSubgroup hσ⟩
-  have h' := valuation_apply_lt_of_mem_decompositionSubgroup
-    ((A.decompositionSubgroup K).inv_mem hσ) h
-  rwa [← AlgEquiv.mul_apply, ← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply,
-    AlgEquiv.one_apply] at h'
-
-theorem mem_decompositionSubgroup_of_forall_valuation_apply_eq {A : ValuationSubring L}
-    {σ : L ≃ₐ[K] L} (h : ∀ x : L, A.valuation (σ x) = A.valuation x) :
-    σ ∈ A.decompositionSubgroup K := by
-  rw [MulAction.mem_stabilizer_iff]
-  ext x
-  rw [ValuationSubring.mem_pointwise_smul_iff_inv_smul_mem, ← valuation_le_one_iff,
-    ← valuation_le_one_iff, AlgEquiv.smul_def, ← h (σ⁻¹ x), ← AlgEquiv.mul_apply,
-    mul_inv_cancel, AlgEquiv.one_apply]
-
 section IsAlgebraic
 
 variable [Algebra.IsAlgebraic K L]
@@ -1189,12 +1016,6 @@ theorem valuation_apply_eq_of_mem_decompositionSubgroup {A : ValuationSubring L}
     have hσ' : σ⁻¹ ∈ A.decompositionSubgroup K := (A.decompositionSubgroup K).inv_mem hσ
     apply not_valuation_apply_lt_of_mem_decompositionSubgroup hσ' (σ z)
     rwa [← AlgEquiv.mul_apply, inv_mul_cancel, AlgEquiv.one_apply]
-
-theorem mem_decompositionSubgroup_iff_forall_valuation_apply_eq {A : ValuationSubring L}
-    {σ : L ≃ₐ[K] L} :
-    σ ∈ A.decompositionSubgroup K ↔ ∀ x : L, A.valuation (σ x) = A.valuation x :=
-  ⟨fun hσ => valuation_apply_eq_of_mem_decompositionSubgroup hσ,
-    mem_decompositionSubgroup_of_forall_valuation_apply_eq⟩
 
 theorem valuation_apply_mul_inv_eq_one {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
     (hσ : σ ∈ A.decompositionSubgroup K) {z : L} (hz : z ≠ 0) :
@@ -1360,17 +1181,6 @@ p2m_export "ValuationSubring" "tameChar_eq_one_of_apply_eq_self"
     A.tameChar (1 : L ≃ₐ[K] L) z = 1 :=
   A.tameChar_eq_one_of_apply_eq_self hz rfl
 
-theorem tameChar_algebraMap (A : ValuationSubring L) (σ : L ≃ₐ[K] L) {k : K} (hk : k ≠ 0) :
-    A.tameChar σ (algebraMap K L k) = 1 :=
-  A.tameChar_eq_one_of_apply_eq_self ((map_ne_zero _).mpr hk) (σ.commutes k)
-
-theorem tameChar_eq_one_of_valuation_eq_one {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.inertiaSubgroupIn K) {z : L} (hz : A.valuation z = 1) : A.tameChar σ z = 1 := by
-  have hz0 : z ≠ 0 := (Valuation.ne_zero_iff _).mp (hz ▸ one_ne_zero)
-  rw [tameChar_eq_one_iff A σ hz0, hz]
-  exact valuation_apply_sub_lt_one_of_mem_inertiaSubgroupIn hσ
-    ((valuation_le_one_iff A z).mp hz.le)
-
 section IsAlgebraic
 
 variable [Algebra.IsAlgebraic K L]
@@ -1401,43 +1211,6 @@ theorem tameChar_inv {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
     (inertiaSubgroupIn_le_decompositionSubgroup K A hσ)) z
   rw [mul_inv_cancel, tameChar_one A hz] at h
   exact eq_inv_of_mul_eq_one_right h.symm
-
-theorem tameChar_pow {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.inertiaSubgroupIn K) (n : ℕ) {z : L} (hz : z ≠ 0) :
-    A.tameChar (σ ^ n) z = A.tameChar σ z ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, tameChar_one A hz]
-  | succ n ih =>
-    rw [pow_succ', tameChar_mul hσ (inertiaSubgroupIn_le_decompositionSubgroup K A
-      (Subgroup.pow_mem _ hσ n)), ih, pow_succ']
-
-theorem tameChar_mul_right {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.decompositionSubgroup K) (z w : L) :
-    A.tameChar σ (z * w) = A.tameChar σ z * A.tameChar σ w := by
-  by_cases hz : z = 0
-  · simp [hz]
-  by_cases hw : w = 0
-  · simp [hw]
-  have e : σ (z * w) * (z * w)⁻¹ = (σ z * z⁻¹) * (σ w * w⁻¹) := by
-    rw [map_mul, mul_inv]; ring
-  rw [tameChar, e, A.residueOrZero_mul (apply_mul_inv_mem hσ z) (apply_mul_inv_mem hσ w)]
-  rfl
-
-theorem tameChar_inv_right {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.decompositionSubgroup K) (z : L) :
-    A.tameChar σ z⁻¹ = (A.tameChar σ z)⁻¹ := by
-  by_cases hz : z = 0
-  · simp [hz]
-  have h := tameChar_mul_right hσ z z⁻¹
-  rw [mul_inv_cancel₀ hz, A.tameChar_eq_one_of_apply_eq_self one_ne_zero (map_one σ)] at h
-  exact eq_inv_of_mul_eq_one_right h.symm
-
-theorem tameChar_eq_of_valuation_eq {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.inertiaSubgroupIn K) {z w : L} (h : A.valuation z = A.valuation w) :
-    A.tameChar σ z = A.tameChar σ w := by
-  obtain ⟨u, rfl⟩ := (A.valuation_eq_iff z w).mp h
-  rw [tameChar_mul_right (inertiaSubgroupIn_le_decompositionSubgroup K A hσ),
-    tameChar_eq_one_of_valuation_eq_one hσ (A.valuation_unit u), one_mul]
 
 variable (K) in
 
@@ -1488,10 +1261,6 @@ private def _root_.ValuationSubring.wildSubgroup (A : ValuationSubring L) : Subg
     exact hσ z hz
 
 p2m_export "ValuationSubring" "wildSubgroup"
-theorem mem_wildSubgroup_iff {A : ValuationSubring L} {σ : L ≃ₐ[K] L} :
-    σ ∈ A.wildSubgroup K ↔ ∀ z : L, z ≠ 0 → A.valuation (σ z - z) < A.valuation z :=
-  Iff.rfl
-
 theorem valuation_apply_eq_of_mem_wildSubgroup {A : ValuationSubring L} {σ : L ≃ₐ[K] L}
     (hσ : σ ∈ A.wildSubgroup K) (x : L) : A.valuation (σ x) = A.valuation x :=
   valuation_apply_eq_of_forall_valuation_sub_lt hσ x
@@ -1499,42 +1268,6 @@ theorem valuation_apply_eq_of_mem_wildSubgroup {A : ValuationSubring L} {σ : L 
 theorem mem_wildSubgroup_iff_tameChar {A : ValuationSubring L} {σ : L ≃ₐ[K] L} :
     σ ∈ A.wildSubgroup K ↔ ∀ z : L, z ≠ 0 → A.tameChar σ z = 1 :=
   forall₂_congr fun _ hz => (A.tameChar_eq_one_iff σ hz).symm
-
-theorem mem_wildSubgroup_iff_nonunits {A : ValuationSubring L} {σ : L ≃ₐ[K] L} :
-    σ ∈ A.wildSubgroup K ↔ ∀ z : L, z ≠ 0 → σ z * z⁻¹ - 1 ∈ A.nonunits :=
-  forall₂_congr fun z hz => by
-    rw [mem_nonunits_iff, ← residueOrZero_eq_one_iff, ← tameChar_def]
-    exact (A.tameChar_eq_one_iff σ hz).symm
-
-variable (K) in
-
-theorem wildSubgroup_le_decompositionSubgroup (A : ValuationSubring L) :
-    A.wildSubgroup K ≤ A.decompositionSubgroup K := fun _ hσ =>
-  mem_decompositionSubgroup_of_forall_valuation_apply_eq
-    (valuation_apply_eq_of_mem_wildSubgroup hσ)
-
-variable (K) in
-
-theorem wildSubgroup_le_inertiaSubgroupIn (A : ValuationSubring L) :
-    A.wildSubgroup K ≤ A.inertiaSubgroupIn K := fun σ hσ =>
-  mem_inertiaSubgroupIn_iff.mpr ⟨wildSubgroup_le_decompositionSubgroup K A hσ, fun a ha => by
-    by_cases ha0 : a = 0
-    · rw [ha0, map_zero, sub_self, map_zero]; exact zero_lt_one
-    · exact (hσ a ha0).trans_le ((valuation_le_one_iff A a).mpr ha)⟩
-
-theorem mem_wildSubgroup_iff_mem_inertiaSubgroupIn_and_tameChar {A : ValuationSubring L}
-    {σ : L ≃ₐ[K] L} :
-    σ ∈ A.wildSubgroup K ↔ σ ∈ A.inertiaSubgroupIn K ∧ ∀ z : L, z ≠ 0 → A.tameChar σ z = 1 :=
-  ⟨fun h => ⟨wildSubgroup_le_inertiaSubgroupIn K A h, mem_wildSubgroup_iff_tameChar.mp h⟩,
-    fun h => mem_wildSubgroup_iff_tameChar.mpr h.2⟩
-
-theorem wildSubgroup_subgroupOf_inertiaSubgroupIn_eq_iInf_ker [Algebra.IsAlgebraic K L]
-    (A : ValuationSubring L) :
-    (A.wildSubgroup K).subgroupOf (A.inertiaSubgroupIn K) =
-      ⨅ z : {z : L // z ≠ 0}, (A.tameCharHom K z.2).ker := by
-  ext σ
-  rw [Subgroup.mem_subgroupOf, Subgroup.mem_iInf, mem_wildSubgroup_iff_tameChar]
-  simp only [MonoidHom.mem_ker, ← Units.val_eq_one, val_tameCharHom_apply, Subtype.forall]
 
 theorem conj_mem_wildSubgroup {A : ValuationSubring L} {g σ : L ≃ₐ[K] L}
     (hg : g ∈ A.decompositionSubgroup K) (hσ : σ ∈ A.wildSubgroup K) :
@@ -1576,19 +1309,6 @@ theorem commutator_mem_wildSubgroup {A : ValuationSubring L} {σ τ : L ≃ₐ[K
     tameChar_inv hσ hz, tameChar_inv hτ hz, mul_right_comm (A.tameChar σ z),
     mul_inv_cancel₀ (tameChar_ne_zero (hI hσ) hz), one_mul,
     mul_inv_cancel₀ (tameChar_ne_zero (hI hτ) hz)]
-
-theorem commutator_inertiaSubgroupIn_le_wildSubgroup (A : ValuationSubring L) :
-    ⁅A.inertiaSubgroupIn K, A.inertiaSubgroupIn K⁆ ≤ A.wildSubgroup K :=
-  Subgroup.commutator_le.mpr fun _ hσ _ hτ => by
-    rw [commutatorElement_def]
-    exact commutator_mem_wildSubgroup hσ hτ
-
-theorem map_mul_comm_of_wildSubgroup_le_ker {A : ValuationSubring L} {G : Type*} [Group G]
-    (f : (L ≃ₐ[K] L) →* G) (hf : A.wildSubgroup K ≤ f.ker) {σ τ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.inertiaSubgroupIn K) (hτ : τ ∈ A.inertiaSubgroupIn K) :
-    f σ * f τ = f τ * f σ := by
-  rw [← commutatorElement_eq_one_iff_mul_comm, ← map_commutatorElement, ← MonoidHom.mem_ker]
-  exact hf (by rw [commutatorElement_def]; exact commutator_mem_wildSubgroup hσ hτ)
 
 end IsAlgebraic
 p2m_reactivate "P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.B6Inertia P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.ValuationSubring"
@@ -1664,13 +1384,6 @@ theorem apply_eq_self_of_mem_wildSubgroup_of_pow_apply_eq_self {A : ValuationSub
   rw [hz, mul_inv_cancel₀ hz0, show (1 : L) - (1 + b * m) = -(b * m) by ring, Valuation.map_neg,
     map_mul, hb1, one_mul] at this
   exact lt_irrefl _ this
-
-theorem eq_one_of_mem_wildSubgroup_of_pow_eq_one {A : ValuationSubring L} {q : ℕ}
-    (hq : q.Prime) (hA : A.LiesOverPrime q) {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.wildSubgroup K)
-    {b : ℕ} (hb : ¬ q ∣ b) (h : σ ^ b = 1) : σ = 1 :=
-  AlgEquiv.ext fun z =>
-    apply_eq_self_of_mem_wildSubgroup_of_pow_apply_eq_self hq hA hσ hb
-      (by rw [h, AlgEquiv.one_apply])
 
 theorem forall_apply_eq_self_of_mem_wildSubgroup {A : ValuationSubring L} {q : ℕ}
     (hq : q.Prime) (hA : A.LiesOverPrime q) {σ : L ≃ₐ[K] L} (hσ : σ ∈ A.wildSubgroup K)
@@ -1787,10 +1500,6 @@ theorem fixingSubgroup_adjoin_eq_ker (hρ : ∀ σ : Γ, (∀ z ∈ S, σ z = z)
     rw [IntermediateField.mem_fixingSubgroup_iff, MonoidHom.mem_ker]
     exact forall_mem_adjoin_apply_eq_self_iff S ρ hρ σ
 
-theorem mem_fixingSubgroup_adjoin_iff (hρ : ∀ σ : Γ, (∀ z ∈ S, σ z = z) ↔ ρ.ρ σ = 1)
-    (σ : Γ) : σ ∈ (adjoin ℚ S).fixingSubgroup ↔ ρ.ρ σ = 1 := by
-  rw [fixingSubgroup_adjoin_eq_ker S ρ hρ, MonoidHom.mem_ker]
-
 theorem restrictNormalHom_ker_eq [Normal ℚ (adjoin ℚ S)]
     (hρ : ∀ σ : Γ, (∀ z ∈ S, σ z = z) ↔ ρ.ρ σ = 1) :
     (AlgEquiv.restrictNormalHom (adjoin ℚ S) :
@@ -1813,30 +1522,6 @@ theorem natCard_image_eq_natCard_map [Normal ℚ (adjoin ℚ S)]
   rw [← SetLike.coe_sort_coe (I.map _), Subgroup.coe_map]
   exact natCard_image_eq_of_apply_eq_iff _ _
     (fun a b => (restrictNormalHom_apply_eq_iff S ρ hρ a b).symm) _
-
-theorem natCard_range_eq_finrank [FiniteDimensional ℚ (adjoin ℚ S)] [Normal ℚ (adjoin ℚ S)]
-    (hρ : ∀ σ : Γ, (∀ z ∈ S, σ z = z) ↔ ρ.ρ σ = 1) :
-    Nat.card (Set.range ρ.ρ) = Module.finrank ℚ (adjoin ℚ S) := by
-  haveI : IsGalois ℚ (adjoin ℚ S) := isGalois_adjoin S
-  have h1 : Nat.card (Set.range ρ.ρ) =
-      Nat.card (Set.range (AlgEquiv.restrictNormalHom (F := ℚ) (K₁ := AlgebraicClosure ℚ)
-        (adjoin ℚ S))) := by
-    rw [← Set.image_univ, ← Set.image_univ]
-    exact natCard_image_eq_of_apply_eq_iff _ _
-      (fun a b => (restrictNormalHom_apply_eq_iff S ρ hρ a b).symm) _
-  rw [h1, Set.range_eq_univ.mpr (AlgEquiv.restrictNormalHom_surjective (F := ℚ)
-    (E := AlgebraicClosure ℚ) (K₁ := adjoin ℚ S)), Nat.card_univ, IsGalois.card_aut_eq_finrank]
-
-theorem mem_adjoin_of_forall_ker (hρ : ∀ σ : Γ, (∀ z ∈ S, σ z = z) ↔ ρ.ρ σ = 1)
-    (ζ : AlgebraicClosure ℚ) (h : ∀ σ : Γ, ρ.ρ σ = 1 → σ ζ = ζ) : ζ ∈ adjoin ℚ S := by
-  rw [← InfiniteGalois.fixedField_fixingSubgroup (adjoin ℚ S), mem_fixedField_iff,
-    fixingSubgroup_adjoin_eq_ker S ρ hρ]
-  exact fun σ hσ => h σ ((MonoidHom.mem_ker).mp hσ)
-
-omit ρ in
-
-theorem numberField_adjoin [FiniteDimensional ℚ (adjoin ℚ S)] : NumberField (adjoin ℚ S) :=
-  NumberField.of_module_finite ℚ (adjoin ℚ S)
 
 end Level
 p2m_reactivate "P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.B6Inertia P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.ValuationSubring P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.AlgebraicClosure"
@@ -1925,9 +1610,6 @@ private abbrev _root_.WeierstrassCurve.torsionField : IntermediateField ℚ (Alg
   IntermediateField.adjoin ℚ (torsionCoords E p)
 
 p2m_export "WeierstrassCurve" "torsionField"
-theorem torsionField_def : torsionField E p = IntermediateField.adjoin ℚ (torsionCoords E p) :=
-  rfl
-
 theorem mem_torsionCoords_iff {z : AlgebraicClosure ℚ} :
     z ∈ torsionCoords E p ↔
       ∃ P : (E⁄(AlgebraicClosure ℚ)).Point, (p : ℤ) • P = 0 ∧ z ∈ P.coords := by
@@ -1974,10 +1656,6 @@ theorem apply_mem_torsionCoords (σ : Γ) {z : AlgebraicClosure ℚ} (hz : z ∈
   · rw [coords_smul]
     exact Set.mem_image_of_mem σ hz
 
-theorem image_torsionCoords_eq (σ : Γ) : σ '' torsionCoords E p = torsionCoords E p := by
-  refine Set.Subset.antisymm (Set.image_subset_iff.mpr fun z hz => apply_mem_torsionCoords E p σ hz)
-    fun z hz => ⟨σ.symm z, apply_mem_torsionCoords E p σ.symm hz, σ.apply_symm_apply z⟩
-
 namespace torsionField
 
 private scoped instance _root_.WeierstrassCurve.torsionField.normal : Normal ℚ (torsionField E p) :=
@@ -2002,12 +1680,6 @@ private theorem _root_.WeierstrassCurve.finiteDimensional_torsionField [Fact p.P
   ResidualGaloisRep.finiteDimensional_adjoin_of_finite _ (torsionCoords_finite E p hcard)
 
 p2m_export "WeierstrassCurve" "finiteDimensional_torsionField"
-
-theorem numberField_torsionField [Fact p.Prime]
-    (hcard : Nat.card (Submodule.torsionBy ℤ (E⁄(AlgebraicClosure ℚ)).Point p) = p ^ 2) :
-    NumberField (torsionField E p) :=
-  haveI := finiteDimensional_torsionField E p hcard
-  ResidualGaloisRep.numberField_adjoin _
 
 private theorem _root_.WeierstrassCurve.forall_torsionCoords_apply_eq_self_iff (σ : Γ) :
     (∀ z ∈ torsionCoords E p, σ z = z) ↔
@@ -2045,35 +1717,6 @@ theorem forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf (σ : Γ) :
     (∀ z ∈ torsionCoords E p, σ z = z) ↔ (E.residualGaloisRepOf p hcard hker).ρ σ = 1 :=
   forall_torsionCoords_apply_eq_self_iff E p σ
 
-theorem forall_mem_torsionField_apply_eq_self_iff (σ : Γ) :
-    (∀ z ∈ torsionField E p, σ z = z) ↔ (E.residualGaloisRepOf p hcard hker).ρ σ = 1 :=
-  ResidualGaloisRep.forall_mem_adjoin_apply_eq_self_iff _ _
-    (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker) σ
-
-theorem fixingSubgroup_torsionField_eq_ker :
-    (torsionField E p).fixingSubgroup = (E.residualGaloisRepOf p hcard hker).ρ.ker :=
-  ResidualGaloisRep.fixingSubgroup_adjoin_eq_ker _ _
-    (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker)
-
-theorem mem_fixingSubgroup_torsionField_iff (σ : Γ) :
-    σ ∈ (torsionField E p).fixingSubgroup ↔ (E.residualGaloisRepOf p hcard hker).ρ σ = 1 :=
-  ResidualGaloisRep.mem_fixingSubgroup_adjoin_iff _ _
-    (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker) σ
-
-theorem restrictNormalHom_torsionField_ker_eq :
-    (AlgEquiv.restrictNormalHom (torsionField E p) :
-      Γ →* (torsionField E p ≃ₐ[ℚ] torsionField E p)).ker =
-        (E.residualGaloisRepOf p hcard hker).ρ.ker :=
-  ResidualGaloisRep.restrictNormalHom_ker_eq _ _
-    (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker)
-
-theorem restrictNormalHom_torsionField_apply_eq_iff (σ τ : Γ) :
-    AlgEquiv.restrictNormalHom (torsionField E p) σ =
-      AlgEquiv.restrictNormalHom (torsionField E p) τ ↔
-        (E.residualGaloisRepOf p hcard hker).ρ σ = (E.residualGaloisRepOf p hcard hker).ρ τ :=
-  ResidualGaloisRep.restrictNormalHom_apply_eq_iff _ _
-    (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker) σ τ
-
 private theorem _root_.WeierstrassCurve.natCard_image_residualGaloisRepOf_eq (I : Subgroup Γ) :
     Nat.card ((E.residualGaloisRepOf p hcard hker).ρ '' (I : Set Γ)) =
       Nat.card (I.map (AlgEquiv.restrictNormalHom (F := ℚ) (K₁ := AlgebraicClosure ℚ)
@@ -2082,19 +1725,6 @@ private theorem _root_.WeierstrassCurve.natCard_image_residualGaloisRepOf_eq (I 
     (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker) I
 
 p2m_export "WeierstrassCurve" "natCard_image_residualGaloisRepOf_eq"
-
-theorem natCard_range_residualGaloisRepOf_eq_finrank :
-    Nat.card (Set.range (E.residualGaloisRepOf p hcard hker).ρ) =
-      Module.finrank ℚ (torsionField E p) :=
-  haveI := finiteDimensional_torsionField E p hcard
-  ResidualGaloisRep.natCard_range_eq_finrank _ _
-    (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker)
-
-theorem mem_torsionField_of_forall_ker (ζ : AlgebraicClosure ℚ)
-    (h : ∀ σ : Γ, (E.residualGaloisRepOf p hcard hker).ρ σ = 1 → σ ζ = ζ) :
-    ζ ∈ torsionField E p :=
-  ResidualGaloisRep.mem_adjoin_of_forall_ker _ _
-    (forall_torsionCoords_apply_eq_self_iff_residualGaloisRepOf E p hcard hker) ζ h
 
 end Rep
 p2m_reactivate "P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.B6Inertia P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.ValuationSubring P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.AlgebraicClosure P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.WeierstrassCurve P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.WeierstrassCurve.Affine.Point P2MW.S_WeierstrassCurve_galoisRep_supersingularShapeAt.WeierstrassCurve.torsionField"

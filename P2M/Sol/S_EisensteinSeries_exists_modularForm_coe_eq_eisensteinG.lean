@@ -131,9 +131,6 @@ noncomputable def eisensteinGMF [NeZero N] (hk : 3 ≤ k) (a : Fin 2 → ZMod N)
     rw [OnePoint.isBoundedAt_iff_forall_SL2Z hc]
     exact fun γ hγ => isBoundedAtImInfty_eisensteinGSIF_slash a hk γ
 
-lemma coe_eisensteinGMF [NeZero N] (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :
-    ⇑(eisensteinGMF hk a) = EisensteinSeries.eisensteinG N k a := rfl
-
 end CardG1
 
 theorem solution (N : ℕ) [NeZero N] (k : ℤ) (hk : 3 ≤ k) (a : Fin 2 → ZMod N) :

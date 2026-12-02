@@ -205,10 +205,6 @@ end euler
 section main
 variable {K : Type} [Field K] [NumberField K]
 
-theorem re_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).re = σ := by simp
-
-theorem im_ofReal_add_mul_I (σ t : ℝ) : ((σ : ℂ) + t * I).im = t := by simp
-
 set_option maxHeartbeats 6400000 in
 theorem main (T : Finset (HeightOneSpectrum (𝓞 K))) :
     ∃ C A : ℝ, 0 < C ∧ 0 < A ∧

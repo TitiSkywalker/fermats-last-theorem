@@ -67,71 +67,6 @@ private theorem _root_.AlgebraicCurve.Place.ord_pow' {K F : Type*} [Field K] [Fi
 
 p2m_alias "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_regularityLawSnd_oneSided_levelOne.AlgebraicCurve.Place.ord_pow'" "AlgebraicCurve.Place.ord_pow'"
 
-theorem regularityLawFst_oneSided_of_sepFunction
-    [IsAlgClosed k] [DecidableEq k]
-    (P : PlaceSpecialization A q N data hKr k red hα hβ)
-    (W : Finset (Place k (modularFunctionFieldC k N)))
-    (R : ProlongationTuple P) (hreg : R.RegularityLaw W)
-    (U : ↥(modularFunctionFieldBar (N * q)))
-    (hU₁ : U ∈ R.R₁.integers) (hUres : R.R₁.residue ⟨U, hU₁⟩ ≠ 0)
-    (hArch : ∀ f : ↥(modularFunctionFieldBar (N * q)), ∃ b : ℕ, f * U ^ b ∈ R.R₂.integers)
-    (hpoleU : ∀ V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)),
-      IsAffineGeomPlace k N (P.reduceFst V) → 0 ≤ V.ord U)
-    (hresU : ∀ v : Place k ↥(modularFunctionFieldC k N),
-      frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr v) = v →
-      IsAffineGeomPlace k N v → v ∉ W →
-      v.ord (R.residue₁ ⟨U, hU₁⟩ : ↥(modularFunctionFieldC k N)) = 0) :
-    ∀ (f : modularFunctionFieldBar (N * q)) (h₁ : f ∈ R.R₁.integers),
-      R.R₁.residue ⟨f, h₁⟩ ≠ 0 →
-      ∀ v : Place k (modularFunctionFieldC k N),
-        frobOnPlacesGeomLevel k N data hKr (frobOnPlacesGeomLevel k N data hKr v) = v →
-        IsAffineGeomPlace k N v →
-        v ∉ W →
-        (∀ V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)),
-          P.reduceFst V = v → 0 ≤ V.ord f) →
-        0 ≤ v.ord (R.residue₁ ⟨f, h₁⟩) := by
-  intro f h₁ hf v hfix haff hvW hpole
-  classical
-
-  have hU0 : U ≠ 0 := by
-    intro h0; apply hUres
-    have : (⟨U, hU₁⟩ : ↥R.R₁.integers) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-  have hf0 : f ≠ 0 := by
-    intro h0; apply hf
-    have : (⟨f, h₁⟩ : ↥R.R₁.integers) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-
-  obtain ⟨b, hb⟩ := hArch f
-  have hF₁ : f * U ^ b ∈ R.R₁.integers := mul_mem h₁ (pow_mem hU₁ b)
-  have hFeq : (⟨f * U ^ b, hF₁⟩ : ↥R.R₁.integers) = ⟨f, h₁⟩ * ⟨U, hU₁⟩ ^ b := by
-    apply Subtype.ext
-    simp
-  have hFres : R.R₁.residue ⟨f * U ^ b, hF₁⟩ ≠ 0 := by
-    rw [hFeq, map_mul, map_pow]
-    exact mul_ne_zero hf (pow_ne_zero b hUres)
-  have hFres' : R.residue₁ ⟨f * U ^ b, hF₁⟩ ≠ 0 := by
-    rw [residue₁_apply]
-    exact (map_ne_zero R.ι).mpr hFres
-
-  have hpoleF : ∀ V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)),
-      P.reduceFst V = v → 0 ≤ V.ord (f * U ^ b) := by
-    intro V hV
-    rw [V.ord_mul hf0 (pow_ne_zero b hU0), Place.ord_pow' V hU0]
-    have h1 := hpole V hV
-    have h2 : 0 ≤ V.ord U := hpoleU V (by rw [hV]; exact haff)
-    positivity
-
-  have hmain := (hreg.1 (f * U ^ b) hF₁ hb v hfix haff hpoleF).1 hFres'
-
-  have hres₁f : R.residue₁ ⟨f, h₁⟩ ≠ 0 := by
-    rw [residue₁_apply]; exact (map_ne_zero R.ι).mpr hf
-  have hres₁U : R.residue₁ ⟨U, hU₁⟩ ≠ 0 := by
-    rw [residue₁_apply]; exact (map_ne_zero R.ι).mpr hUres
-  rw [hFeq, map_mul, map_pow, v.ord_mul hres₁f (pow_ne_zero b hres₁U),
-    Place.ord_pow' v hres₁U, hresU v hfix haff hvW, mul_zero, add_zero] at hmain
-  exact hmain
-
 end SepUnit
 
 end ModularCurve.PlaceSpecialization.ProlongationTuple
@@ -222,61 +157,6 @@ private theorem _root_.ModularCurve.PlaceSpecialization.ProlongationTuple.isUnit
 
 p2m_export "ModularCurve.PlaceSpecialization.ProlongationTuple" "isUnit_of_red_ne_zero"
 
-theorem exists_mul_pow_mem_integersSnd_of_atkinLehnerBar_eq
-    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)} {N : ℕ} [NeZero N]
-    {k : Type*} [Field k] [CharP k q] {red : A →+* k} {data : ModularPolynomialData q}
-    {hKr : KroneckerCongruence q data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q}
-    {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
-    {P : PlaceSpecialization A q N data hKr k red hα hβ} (R : ProlongationTuple P)
-    (U : ↥(modularFunctionFieldBar (N * q)))
-    (hU₁ : U ∈ R.R₁.integers) (hUres : R.R₁.residue ⟨U, hU₁⟩ ≠ 0)
-    (hALU : atkinLehnerBar N q U
-      = algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) ((q : AlgebraicClosure ℚ) ^ 12) * U⁻¹) :
-    ∀ f : ↥(modularFunctionFieldBar (N * q)), ∃ b : ℕ, f * U ^ b ∈ R.R₂.integers := by
-  intro f
-  classical
-
-  have hUunit : IsUnit (⟨U, hU₁⟩ : ↥R.R₁.integers) := R.R₁.isUnit_of_residue_ne_zero hUres
-  obtain ⟨w, hw⟩ := hUunit.exists_right_inv
-  have hwF : (U : ↥(modularFunctionFieldBar (N * q))) * (w : ↥(modularFunctionFieldBar (N * q))) = 1 := by
-    have h := congrArg Subtype.val hw
-    simpa using h
-  have hU0 : U ≠ 0 := left_ne_zero_of_mul_eq_one hwF
-  have hUinv : U⁻¹ ∈ R.R₁.integers := by
-    rw [← eq_inv_of_mul_eq_one_right hwF]; exact w.2
-
-  rcases eq_or_ne f 0 with rfl | hf0
-  · exact ⟨0, by rw [zero_mul]; exact zero_mem _⟩
-  set g := atkinLehnerBar N q f with hg
-  have hg0 : g ≠ 0 := by
-    rw [hg]; exact (map_ne_zero_iff _ (atkinLehnerBar N q).injective).mpr hf0
-  obtain ⟨c, hcg, hcres⟩ := R.R₁.exists_smul_mem g hg0
-  have hc0 : c ≠ 0 := R.R₁.smul_const_ne_zero hcg hcres
-
-  obtain ⟨b, hb⟩ := A.exists_natCast_pow_mul_mem_of_forall_isUnit red q (R.isUnit_of_red_ne_zero) c⁻¹
-  refine ⟨b, ?_⟩
-  rw [R.mem_integers₂_iff, map_mul, map_pow, hALU, ← hg, mul_pow, ← map_pow, ← pow_mul]
-
-  have hq12 : ((q : AlgebraicClosure ℚ) ^ (12 * b) * c⁻¹) ∈ A := by
-    have : (q : AlgebraicClosure ℚ) ^ (12 * b) * c⁻¹ = (q : AlgebraicClosure ℚ) ^ (11 * b) * ((q : AlgebraicClosure ℚ) ^ b * c⁻¹) := by ring
-    rw [this]
-    refine mul_mem (pow_mem ?_ _) hb
-    exact_mod_cast (natCast_mem A q)
-  have hrw : g * (algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) ((q : AlgebraicClosure ℚ) ^ (12 * b)) * U⁻¹ ^ b)
-      = algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) ((q : AlgebraicClosure ℚ) ^ (12 * b) * c⁻¹)
-        * ((c • g) * U⁻¹ ^ b) := by
-    rw [Algebra.smul_def, map_mul]
-    have hcc : algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) c⁻¹ *
-        algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (N * q)) c = 1 := by
-      rw [← map_mul, inv_mul_cancel₀ hc0, map_one]
-    calc g * (algebraMap _ _ ((q : AlgebraicClosure ℚ) ^ (12 * b)) * U⁻¹ ^ b)
-        = algebraMap _ _ ((q : AlgebraicClosure ℚ) ^ (12 * b)) * (algebraMap _ _ c⁻¹ * algebraMap _ _ c) * g * U⁻¹ ^ b := by
-          rw [hcc]; ring
-      _ = _ := by ring
-  rw [hrw]
-  exact mul_mem ((R.R₁.algebraMap_mem_iff _).mpr hq12) (mul_mem hcg (pow_mem hUinv b))
-
 end ModularCurve.PlaceSpecialization.ProlongationTuple
 
 namespace ModularCurve
@@ -333,19 +213,6 @@ theorem ord_modularUnit_eq_zero_of_isAffineGeomPlace_reduceFst
     rw [ord_charLGeomPlaceEquiv_placeInfty_eq_order k, coe_jGeomGen, order_jqModC_def] at h1
     omega
   rw [hUeq, ord_coeffEmb_modularUnitSeries_of_not_isCusp (1 * q) hmem V hnc]
-
-theorem ord_modularUnit_nonneg_of_isAffineGeomPlace_reduceFst
-    {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
-    {k : Type*} [Field k] [CharP k q] {red : A →+* k} {data : ModularPolynomialData q}
-    {hKr : KroneckerCongruence q data}
-    {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) 1 q}
-    {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) 1 q}
-    (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    (U : ↥(modularFunctionFieldBar (1 * q)))
-    (hU : (U : LaurentSeries (AlgebraicClosure ℚ)) = coeffEmb (AlgebraicClosure ℚ) (modularUnitSeries q))
-    (V : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * q)))
-    (haff : IsAffineGeomPlace k 1 (P.reduceFst V)) : 0 ≤ V.ord U :=
-  (ord_modularUnit_eq_zero_of_isAffineGeomPlace_reduceFst P U hU V haff).ge
 
 end ModularCurve.PlaceSpecialization
 

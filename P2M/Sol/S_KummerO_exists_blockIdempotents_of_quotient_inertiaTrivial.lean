@@ -116,13 +116,6 @@ noncomputable def evalAt (p : H →ₐ[O] L) : L ⊗[O] H →ₐ[L] L :=
 @[scoped simp] private theorem evalAt_tmul (p : H →ₐ[O] L) (c : L) (h : H) : evalAt p (c ⊗ₜ h) = c * p h := by
   simp [evalAt]
 
-theorem evalAt_map_twist (τ : L →ₐ[O] L) (p p' : H →ₐ[O] L) (hpp' : ∀ h, p h = τ (p' h)) (x : L ⊗[O] H) :
-    evalAt p (Algebra.TensorProduct.map τ (AlgHom.id O H) x) = τ (evalAt p' x) := by
-  induction x using TensorProduct.induction_on with
-  | zero => simp
-  | tmul c h => simp [hpp', map_mul]
-  | add x y hx hy => simp [map_add, hx, hy]
-
 theorem evalAt_convMul (p p' : WithConv (H →ₐ[O] L)) (x : L ⊗[O] H) (hx : IsGroupLikeElem L x) :
     evalAt (WithConv.ofConv (p * p')) x = evalAt (WithConv.ofConv p) x * evalAt (WithConv.ofConv p') x := by
   let E : (L ⊗[O] H) ⊗[L] (L ⊗[O] H) →ₐ[L] L :=
@@ -159,12 +152,6 @@ theorem evalAt_one (x : L ⊗[O] H) (hx : IsGroupLikeElem L x) :
   simp only [AlgHom.toLinearMap_apply] at this
   rw [this, hx.counit_eq_one]
 
-theorem evalAt_pow (p : WithConv (H →ₐ[O] L)) (x : L ⊗[O] H) (hx : IsGroupLikeElem L x) (k : ℕ) :
-    evalAt (WithConv.ofConv (p ^ k)) x = (evalAt (WithConv.ofConv p) x) ^ k := by
-  induction k with
-  | zero => rw [pow_zero, pow_zero, evalAt_one x hx]
-  | succ k ih => rw [pow_succ, pow_succ, evalAt_convMul _ _ x hx, ih]
-
 theorem eval_injective [Nontrivial O] [Module.Finite O H] [Module.Free O H]
     {ι : Type} [Fintype ι] (pts : ι → (H →ₐ[O] L)) (hinj : Function.Injective pts)
     (hcard : Fintype.card ι = Module.finrank O H) :
@@ -187,29 +174,6 @@ theorem eval_injective [Nontrivial O] [Module.Finite O H] [Module.Free O H]
     (fun i => evalAt (pts i)) hcard' hdist
   intro x y hxy
   exact hbij.1 (funext hxy)
-
-theorem map_twist_eq_self_of_isGroupLikeElem [Nontrivial O] [Module.Finite O H] [Module.Free O H]
-    {ι : Type} [Fintype ι] (pts : ι → (H →ₐ[O] L)) (hinj : Function.Injective pts)
-    (hcard : Fintype.card ι = Module.finrank O H)
-    (m : ℕ) (hm : ∀ x : L ⊗[O] H, IsGroupLikeElem L x → x ^ m = 1)
-    (τ τ' : L →ₐ[O] L) (hττ' : ∀ z, τ (τ' z) = z)
-    (c' : ℕ)
-    (hτ'ζ : ∀ ζ : L, ζ ^ m = 1 → τ' ζ = ζ ^ c')
-    (hτ'pts : ∀ f : WithConv (H →ₐ[O] L),
-      WithConv.toConv (τ'.comp (WithConv.ofConv f)) = f ^ c')
-    (x : L ⊗[O] H) (hx : IsGroupLikeElem L x) :
-    Algebra.TensorProduct.map τ (AlgHom.id O H) x = x := by
-  refine eval_injective pts hinj hcard _ _ fun i => ?_
-  set ζ := evalAt (pts i) x with hζ
-  have hζm : ζ ^ m = 1 := by
-    rw [hζ, ← map_pow, hm x hx, map_one]
-  have hp' : ∀ h, pts i h = τ ((τ'.comp (pts i)) h) := fun h => (hττ' _).symm
-  rw [evalAt_map_twist τ (pts i) (τ'.comp (pts i)) hp' x]
-  have hconv : τ'.comp (pts i) = WithConv.ofConv ((WithConv.toConv (pts i)) ^ c') := by
-    have := hτ'pts (WithConv.toConv (pts i))
-    rw [WithConv.ofConv_toConv] at this
-    rw [← this, WithConv.ofConv_toConv]
-  rw [hconv, evalAt_pow _ x hx, WithConv.ofConv_toConv, ← hζ, ← hτ'ζ ζ hζm, hττ']
 
 end DualPairing
 p2m_reactivate "P2MW.S_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial.Ws25.S3.DualPairing"
@@ -309,12 +273,6 @@ theorem pair_one_left (ψ : H →ₐ[O] L) : pair b (WithConv.ofConv (1 : WithCo
   rw [AlgHom.convOne_apply]
   exact congrArg (algebraMap O L) (CartierDual.counit_apply φ)
 
-theorem pair_pow_left (f : WithConv (CartierDual O H →ₐ[O] L)) (ψ : H →ₐ[O] L) (n : ℕ) :
-    pair b (WithConv.ofConv (f ^ n)) ψ = pair b (WithConv.ofConv f) ψ ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, pair_one_left gl]
-  | succ n ih => rw [pow_succ, pow_succ, pair_convMul_left gl, ih]
-
 theorem pair_pow_right (f : CartierDual O H →ₐ[O] L) (ψ : WithConv (H →ₐ[O] L)) (n : ℕ) :
     pair b f (WithConv.ofConv (ψ ^ n)) = pair b f (WithConv.ofConv ψ) ^ n := by
   induction n with
@@ -377,9 +335,6 @@ theorem nsmul_val (n : ℕ) (F : Car Γ ρ) (x : Γ) : (n • F).val x = F.val x
 
 def galUnit (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (u : (AlgebraicClosure ℚ)ˣ) : (AlgebraicClosure ℚ)ˣ :=
   ⟨σ u, σ ↑u⁻¹, by rw [← map_mul, Units.mul_inv, map_one], by rw [← map_mul, Units.inv_mul, map_one]⟩
-
-theorem galUnit_val (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (u : (AlgebraicClosure ℚ)ˣ) :
-    (galUnit σ u : AlgebraicClosure ℚ) = σ u := rfl
 
 scoped instance : SMul ↥I (Car Γ ρ) :=
   ⟨fun σ F => ⟨fun x => galUnit (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (F.val (ρ σ⁻¹ x))⟩⟩
@@ -509,10 +464,6 @@ theorem chi_val (f : CartierDual O HO →ₐ[O] AlgebraicClosure ℚ) (m : ↥M)
     ((chi pts hadd gl b hMstab f).val m : AlgebraicClosure ℚ) = pair b f (WithConv.ofConv (pts.symm m)) :=
   IsUnit.unit_spec _
 
-theorem chi_val_pts (f : CartierDual O HO →ₐ[O] AlgebraicClosure ℚ) (ψ : WithConv (HO →ₐ[O] AlgebraicClosure ℚ)) :
-    ((chi pts hadd gl b hMstab f).val (pts ψ) : AlgebraicClosure ℚ) = pair b f (WithConv.ofConv ψ) := by
-  rw [chi_val, Equiv.symm_apply_apply]
-
 theorem chi_one : chi pts hadd gl b hMstab (WithConv.ofConv 1) = 0 := by
   apply Car.ext; intro m; apply Units.ext
   rw [chi_val, Car.zero_val, Units.val_one, pair_one_left gl]
@@ -563,10 +514,6 @@ def M₂ : AddSubgroup (Car ↥M (rhoM M hMstab)) where
       rw [← chi_mul, hg, chi_one]
     exact eq_neg_of_add_eq_zero_left h
 
-theorem mem_M₂ (F : Car ↥M (rhoM M hMstab)) :
-    F ∈ M₂ pts hadd gl b hMstab ↔ ∃ f : WithConv (CartierDual O HO →ₐ[O] AlgebraicClosure ℚ),
-      chi pts hadd gl b hMstab (WithConv.ofConv f) = F := Iff.rfl
-
 def pts₂ [Nontrivial O] (hcard : Nat.card ↥M = Module.finrank O HO) :
     WithConv (CartierDual O HO →ₐ[O] AlgebraicClosure ℚ) ≃ ↥(M₂ pts hadd gl b hMstab) :=
   Equiv.ofBijective (fun f => ⟨chi pts hadd gl b hMstab (WithConv.ofConv f), f, rfl⟩)
@@ -577,11 +524,6 @@ theorem pts₂_val [Nontrivial O] (hcard : Nat.card ↥M = Module.finrank O HO)
     (f : WithConv (CartierDual O HO →ₐ[O] AlgebraicClosure ℚ)) :
     ((pts₂ pts hadd gl b hMstab hcard f : ↥(M₂ pts hadd gl b hMstab)) : Car ↥M (rhoM M hMstab)) =
       chi pts hadd gl b hMstab (WithConv.ofConv f) := rfl
-
-theorem pts₂_add [Nontrivial O] (hcard : Nat.card ↥M = Module.finrank O HO)
-    (f g : WithConv (CartierDual O HO →ₐ[O] AlgebraicClosure ℚ)) :
-    pts₂ pts hadd gl b hMstab hcard (f * g) = pts₂ pts hadd gl b hMstab hcard f + pts₂ pts hadd gl b hMstab hcard g :=
-  Subtype.ext (chi_mul pts hadd gl b hMstab f g)
 
 def S₂ (D : AddSubgroup J) : AddSubgroup (Car ↥M (rhoM M hMstab)) where
   carrier := {F | F ∈ M₂ pts hadd gl b hMstab ∧ ∀ m : ↥M, (m : J) ∈ D → F.val m = 1}
@@ -639,26 +581,6 @@ theorem val_nsmul_of_mem {F : Car ↥M (rhoM M hMstab)} (hF : F ∈ M₂ pts had
   induction n with
   | zero => rw [zero_nsmul, pow_zero, val_zero_of_mem pts hadd gl b hMstab hF]
   | succ n ih => rw [succ_nsmul, val_add_of_mem pts hadd gl b hMstab hF, ih, pow_succ]
-
-theorem nsmul_eq_zero_of_mem_M₂ (c : ℕ) (hMc : ∀ m : ↥M, (c • m : ↥M) = 0)
-    {F : Car ↥M (rhoM M hMstab)} (hF : F ∈ M₂ pts hadd gl b hMstab) : c • F = 0 := by
-  apply Car.ext
-  intro m
-  rw [Car.nsmul_val, ← val_nsmul_of_mem pts hadd gl b hMstab hF, hMc m, val_zero_of_mem pts hadd gl b hMstab hF,
-    Car.zero_val]
-
-theorem val_neg_of_mem {F : Car ↥M (rhoM M hMstab)} (hF : F ∈ M₂ pts hadd gl b hMstab) (m : ↥M) :
-    F.val (-m) = (F.val m)⁻¹ := by
-  have h := val_add_of_mem pts hadd gl b hMstab hF (-m) m
-  rw [neg_add_cancel, val_zero_of_mem pts hadd gl b hMstab hF] at h
-  exact eq_inv_of_mul_eq_one_left h.symm
-
-theorem val_zsmul_of_mem {F : Car ↥M (rhoM M hMstab)} (hF : F ∈ M₂ pts hadd gl b hMstab) (z : ℤ) (m : ↥M) :
-    F.val (z • m) = F.val m ^ z := by
-  cases z with
-  | ofNat n => rw [Int.ofNat_eq_natCast, natCast_zsmul, zpow_natCast, val_nsmul_of_mem pts hadd gl b hMstab hF]
-  | negSucc n =>
-      rw [negSucc_zsmul, zpow_negSucc, val_neg_of_mem pts hadd gl b hMstab hF, val_nsmul_of_mem pts hadd gl b hMstab hF]
 
 theorem exists_algHom_eq
     (hOfix : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, σ ∈ I ↔ ∀ x : O, σ (algebraMap O (AlgebraicClosure ℚ) x) = algebraMap O (AlgebraicClosure ℚ) x)
@@ -793,13 +715,6 @@ theorem natCard_S₂_mul [Nontrivial O] (hcard : Nat.card ↥M = Module.finrank 
   rw [hS₂, hker, ← hH, ← Nat.card_congr (⟨Multiplicative.toAdd, Multiplicative.ofAdd, fun _ => rfl, fun _ => rfl⟩ :
     Multiplicative ↥M ≃ ↥M)]
   rw [hlag]
-
-theorem natCard_S₂ [Nontrivial O] (hcard : Nat.card ↥M = Module.finrank O HO) (q m : ℕ) (hq0 : q ≠ 0)
-    (hcardM : Nat.card ↥M = q ^ (2 * m)) (S : AddSubgroup J) (hSM : S ≤ M) (hcardS : Nat.card ↥S = q ^ m) :
-    Nat.card ↥(S₂ pts hadd gl b hMstab S) = q ^ m := by
-  have h := natCard_S₂_mul pts hadd gl b hMstab hcard S hSM
-  rw [hcardS, hcardM, two_mul, pow_add] at h
-  exact Nat.eq_of_mul_eq_mul_right (pow_pos (Nat.pos_of_ne_zero hq0) m) h
 
 end Count
 p2m_reactivate "P2MW.S_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial.Ws25.S3.DualPairing P2MW.S_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial.Ws25.S3.DualChar.Car P2MW.S_KummerO_exists_blockIdempotents_of_quotient_inertiaTrivial.Ws25.S3.DualChar"
@@ -1560,8 +1475,6 @@ local notation "P" => WithConv (B →ₐ[O] AlgebraicClosure ℚ)
 
 def post (τ : AlgebraicClosure ℚ →ₐ[O] AlgebraicClosure ℚ) (f : P) : P := WithConv.toConv (τ.comp (WithConv.ofConv f))
 
-theorem post_apply (τ : AlgebraicClosure ℚ →ₐ[O] AlgebraicClosure ℚ) (f : P) (b : B) : post τ f b = τ (f b) := rfl
-
 theorem post_mul (τ : AlgebraicClosure ℚ →ₐ[O] AlgebraicClosure ℚ) (f g : P) : post τ (f * g) = post τ f * post τ g := by
   apply WithConv.ext; apply AlgHom.ext; intro b
   show τ ((f * g) b) = (post τ f * post τ g) b
@@ -1620,9 +1533,6 @@ theorem algebraMap_mem (x : O) : algebraMap O (AlgebraicClosure ℚ) x ∈ A := 
   exact (algebraMap O ↥A x).2
 
 noncomputable abbrev jA : ↥A →ₐ[O] AlgebraicClosure ℚ := IsScalarTower.toAlgHom O ↥A (AlgebraicClosure ℚ)
-
-omit [Bialgebra O B] in
-theorem jA_apply (a : ↥A) : jA (A := A) (O := O) a = (a : AlgebraicClosure ℚ) := rfl
 
 theorem apply_mem_of_moduleFinite {B : Type} [CommRing B] [Algebra O B] [Module.Finite O B]
     (f : B →ₐ[O] AlgebraicClosure ℚ) (h : B) : f h ∈ A := by
@@ -1709,9 +1619,6 @@ noncomputable def ofQ [Module.Finite O B] (φ : WithConv (B →ₐ[O] AlgebraicC
         rw [AlgHom.commutes, IsScalarTower.algebraMap_apply O ↥A (AlgebraicClosure ℚ)]
         rfl) }
 
-theorem ofQ_apply [Module.Finite O B] (φ : WithConv (B →ₐ[O] AlgebraicClosure ℚ)) (b : B) :
-    ((ofConv (ofQ (A := A) B φ) b : ↥A) : AlgebraicClosure ℚ) = ofConv φ b := rfl
-
 theorem toQ_ofQ [Module.Finite O B] (φ : WithConv (B →ₐ[O] AlgebraicClosure ℚ)) : toQ B (ofQ (A := A) B φ) = φ := by
   apply WithConv.ext; apply AlgHom.ext; intro b; rfl
 
@@ -1723,8 +1630,6 @@ noncomputable def pointsEquiv [Module.Finite O B] : WithConv (B →ₐ[O] ↥A) 
     invFun := ofQ (A := A) B
     left_inv := ofQ_toQ B
     right_inv := toQ_ofQ B }
-
-theorem pointsEquiv_apply [Module.Finite O B] (f : WithConv (B →ₐ[O] ↥A)) : pointsEquiv (A := A) B f = toQ B f := rfl
 
 theorem apply_eq_one_iff (f : WithConv (B →ₐ[O] ↥A)) (e : B) : ofConv f e = 1 ↔ ofConv (toQ B f) e = 1 := by
   rw [toQ_apply]

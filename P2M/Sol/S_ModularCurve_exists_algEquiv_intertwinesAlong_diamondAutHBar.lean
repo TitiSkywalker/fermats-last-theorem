@@ -870,29 +870,6 @@ theorem rationalSlash_level (M : ℕ) (H : Subgroup (ZMod M)ˣ) (ℓ : ℕ) [NeZ
     exact hp₁
   · rw [ModularForm.IsGLPos.coe_smul, coe_slashForm_SL]
 
-theorem ringHom_ext_adjoin {S : Set (LaurentSeries ℚ)} {R : Type*} [DivisionRing R]
-    (φ ψ : IntermediateField.adjoin ℚ S →+* R)
-    (h : ∀ (x : LaurentSeries ℚ) (hx : x ∈ S),
-      φ ⟨x, IntermediateField.subset_adjoin ℚ S hx⟩ = ψ ⟨x, IntermediateField.subset_adjoin ℚ S hx⟩) :
-    φ = ψ := by
-  refine RingHom.ext fun x => ?_
-  obtain ⟨x, hx⟩ := x
-  induction hx using IntermediateField.adjoin_induction with
-  | mem y hy => exact h y hy
-  | algebraMap c =>
-      let j₁ : ℚ →+* IntermediateField.adjoin ℚ S := (algebraMap ℚ (LaurentSeries ℚ)).codRestrict
-        (IntermediateField.adjoin ℚ S) (fun c => IntermediateField.algebraMap_mem _ c)
-      exact RingHom.congr_fun (Subsingleton.elim (φ.comp j₁) (ψ.comp j₁)) c
-  | add y z hy hz ihy ihz =>
-      have : (⟨y + z, add_mem hy hz⟩ : IntermediateField.adjoin ℚ S) = ⟨y, hy⟩ + ⟨z, hz⟩ := rfl
-      rw [this, map_add, map_add, ihy, ihz]
-  | inv y hy ihy =>
-      have : (⟨y⁻¹, inv_mem hy⟩ : IntermediateField.adjoin ℚ S) = ⟨y, hy⟩⁻¹ := rfl
-      rw [this, map_inv₀, map_inv₀, ihy]
-  | mul y z hy hz ihy ihz =>
-      have : (⟨y * z, mul_mem hy hz⟩ : IntermediateField.adjoin ℚ S) = ⟨y, hy⟩ * ⟨z, hz⟩ := rfl
-      rw [this, map_mul, map_mul, ihy, ihz]
-
 abbrev FB (M : ℕ) (H : Subgroup (ZMod M)ˣ) : IntermediateField ℚ (LaurentSeries ℚ) :=
   qExpFunctionFieldC ℚ (CohCarrier.GammaH M H)
 

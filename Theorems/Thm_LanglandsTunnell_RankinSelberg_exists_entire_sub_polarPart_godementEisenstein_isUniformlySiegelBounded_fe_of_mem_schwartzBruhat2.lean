@@ -17,38 +17,3 @@ open MeasureTheory NumberField NumberField.AdelicFourier NumberField.AdelicBox N
 open AutomorphicForm AutomorphicForm.WindowedSiegel LanglandsTunnell.RankinSelberg
 open scoped NNReal
 
-theorem
-    LanglandsTunnell.RankinSelberg.exists_entire_sub_polarPart_godementEisenstein_isUniformlySiegelBounded_fe_of_mem_schwartzBruhat2
-    (F : Type) [Field F] [NumberField F]
-    [MeasurableSpace (AdeleRing (𝓞 F) F)ˣ] [BorelSpace (AdeleRing (𝓞 F) F)ˣ]
-    (ν₀ : Measure (AdeleRing (𝓞 F) F)ˣ) [ν₀.IsHaarMeasure]
-    [MeasurableSpace (AdeleRing (𝓞 F) F)] [BorelSpace (AdeleRing (𝓞 F) F)]
-    (μ₁ : Measure (AdeleRing (𝓞 F) F)) [μ₁.IsAddHaarMeasure]
-    (_hμ₁ : μ₁ (adelicBox F) = 1)
-    (ψ : AddChar (AdeleRing (𝓞 F) F) ℂ) (_hψ : IsGlobalAddChar F ψ)
-    (hα : ∀ x, 0 < ((moduleChar F x : ℝˣ) : ℝ))
-    (_hprin : IsPrincipalTrivial (R := 𝓞 F) (K := F) (moduleChar F))
-    (μ ν : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ)
-    (_hμ : IsUnitaryChar (𝓞 F) F μ) (_hν : IsUnitaryChar (𝓞 F) F ν)
-    (_hμic : IsIdeleClassChar (𝓞 F) F μ) (_hνic : IsIdeleClassChar (𝓞 F) F ν)
-    (_hμc : Continuous fun x : (AdeleRing (𝓞 F) F)ˣ => ((μ x : ℂˣ) : ℂ))
-    (_hνc : Continuous fun x : (AdeleRing (𝓞 F) F)ˣ => ((ν x : ℂˣ) : ℂ))
-    (Φ : (Fin 2 → AdeleRing (𝓞 F) F) → ℂ) (_hΦ : Φ ∈ schwartzBruhat2 F) :
-    ∃ (R R' : ℂ → AdelicGL2 (𝓞 F) F → ℂ) (X : AdelicGL2 (𝓞 F) F → ℂ) (w c₁ c₀ p₁ p₀ : ℂ),
-      (∀ g : AdelicGL2 (𝓞 F) F, Differentiable ℂ (fun s : ℂ => R s g)) ∧
-      (∀ g : AdelicGL2 (𝓞 F) F, Differentiable ℂ (fun s : ℂ => R' s g)) ∧
-      (Continuous fun p : ℂ × AdelicGL2 (𝓞 F) F => R p.1 p.2) ∧
-      (Continuous fun p : ℂ × AdelicGL2 (𝓞 F) F => R' p.1 p.2) ∧
-      IsUniformlySiegelBounded F R ∧ IsUniformlySiegelBounded F R' ∧
-      Continuous X ∧ w.re = 0 ∧
-      (∀ g : AdelicGL2 (𝓞 F) F,
-        X g = ((μ (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ) *
-          ((cpowChar (moduleChar F) hα w (Matrix.GeneralLinearGroup.det g) : ℂˣ) : ℂ)) ∧
-      ((∀ τ : ℝ, μ * ν⁻¹ ≠ NumberField.TateGlobal.normPowChar F τ) → c₁ = 0 ∧ c₀ = 0) ∧
-      (∀ s : ℂ, (1 / 2 : ℝ) < s.re → ∀ g : AdelicGL2 (𝓞 F) F,
-        godementEisenstein F ν₀ μ ν (moduleChar F) hα Φ s g =
-          R s g + (c₁ / (s - p₁) + c₀ / (s - p₀)) * X g) ∧
-      (∀ s : ℂ, (1 / 2 : ℝ) < s.re → ∀ g : AdelicGL2 (𝓞 F) F,
-        godementEisenstein F ν₀ ν μ (moduleChar F) hα (reflectPair ψ μ₁ Φ) s g =
-          R' s g - (c₁ / (s + p₁) + c₀ / (s + p₀)) * X g) ∧
-      (∀ (s : ℂ) (g : AdelicGL2 (𝓞 F) F), R s g = R' (-s) g) := by p2m_exact_reverting @_root_.P2MW.S_LanglandsTunnell_RankinSelberg_exists_entire_sub_polarPart_godementEisenstein_isUniformlySiegelBounded_fe_of_mem_schwartzBruhat2.solution

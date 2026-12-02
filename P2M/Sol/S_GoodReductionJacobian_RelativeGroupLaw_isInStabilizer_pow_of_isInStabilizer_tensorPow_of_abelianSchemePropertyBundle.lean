@@ -44,9 +44,6 @@ theorem locIso_iff (M M' : X.Modules) : LocIsoOnBase g M M' ↔ Scheme.Modules.L
 theorem locIso_trans {M M' M'' : X.Modules} (h : LocIsoOnBase g M M') (h' : LocIsoOnBase g M' M'') : LocIsoOnBase g M M'' :=
   (locIso_iff g M M'').mpr (((locIso_iff g M M').mp h).trans ((locIso_iff g M' M'').mp h'))
 
-theorem locIso_symm {M M' : X.Modules} (h : LocIsoOnBase g M M') : LocIsoOnBase g M' M :=
-  (locIso_iff g M' M).mpr ((locIso_iff g M M').mp h).symm
-
 theorem locIso_of_iso {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' :=
   (locIso_iff g M M').mpr (Scheme.Modules.LocallyIsoOver.of_iso g e)
 

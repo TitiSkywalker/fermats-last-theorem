@@ -24,23 +24,6 @@ namespace WtLe
 
 variable {w D D₁ D₂ : ℕ} {H H₁ H₂ : K[X][X]}
 
-theorem zero : WtLe w D (0 : K[X][X]) := fun k j _ => by simp
-
-theorem add (h₁ : WtLe w D H₁) (h₂ : WtLe w D H₂) : WtLe w D (H₁ + H₂) := fun k j hj => by
-  rw [coeff_add, coeff_add, h₁ k j hj, h₂ k j hj, add_zero]
-
-theorem neg (h : WtLe w D H) : WtLe w D (-H) := fun k j hj => by
-  rw [coeff_neg, coeff_neg, h k j hj, neg_zero]
-
-theorem sub (h₁ : WtLe w D H₁) (h₂ : WtLe w D H₂) : WtLe w D (H₁ - H₂) := by
-  rw [sub_eq_add_neg]; exact h₁.add h₂.neg
-
-theorem mono (h : WtLe w D₁ H) (hD : D₁ ≤ D₂) : WtLe w D₂ H := fun k j hj =>
-  h k j (lt_of_le_of_lt hD hj)
-
-theorem const_mul (h : WtLe w D H) (a : K) : WtLe w D (C (C a) * H) := fun k j hj => by
-  rw [coeff_C_mul, coeff_C_mul, h k j hj, mul_zero]
-
 theorem mul (h₁ : WtLe w D₁ H₁) (h₂ : WtLe w D₂ H₂) : WtLe w (D₁ + D₂) (H₁ * H₂) := by
   intro k j hj
   rw [coeff_mul, finsetSum_coeff]
@@ -58,46 +41,7 @@ theorem mul (h₁ : WtLe w D₁ H₁) (h₂ : WtLe w D₂ H₂) : WtLe w (D₁ +
       lia
     rw [h₂ ab.2 cd.2 hd, mul_zero]
 
-theorem prod {ι : Type*} (s : Finset ι) (f : ι → K[X][X]) (h : ∀ i ∈ s, WtLe w D (f i)) :
-    WtLe w (s.card * D) (∏ i ∈ s, f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty =>
-    intro k j hj
-    rw [prod_empty, card_empty, zero_mul] at *
-    rw [coeff_one]
-    split_ifs with hk
-    · subst hk; rw [coeff_one]; split_ifs with hj0
-      · subst hj0; simp at hj
-      · rfl
-    · simp
-  | insert a s ha ih =>
-    rw [prod_insert ha, card_insert_of_notMem ha, Nat.succ_mul, add_comm]
-    exact (h a (mem_insert_self a s)).mul (ih fun i hi => h i (mem_insert_of_mem hi))
-
 end WtLe
-
-theorem wtLe_X (w : ℕ) : WtLe w w (X : K[X][X]) := by
-  intro k j hj
-  rw [coeff_X]
-  split_ifs with hk
-  · subst hk
-    rw [coeff_one]
-    split_ifs with hj0
-    · subst hj0; simp at hj
-    · rfl
-  · simp
-
-theorem wtLe_C {w D : ℕ} (P : K[X]) (hP : P.natDegree ≤ D) : WtLe w D (C P : K[X][X]) := by
-  intro k j hj
-  rw [coeff_C]
-  split_ifs with hk
-  · subst hk
-    exact coeff_eq_zero_of_natDegree_lt (by lia)
-  · simp
-
-theorem wtLe_X_sub_C {w : ℕ} (P : K[X]) (hP : P.natDegree ≤ w) : WtLe w w (X - C P : K[X][X]) :=
-  (wtLe_X w).sub (wtLe_C P hP)
 
 theorem WtLe.coeff_eval_eq_zero {w D : ℕ} {H : K[X][X]} (h : WtLe w D H) {P : K[X]}
     (hP : P.natDegree ≤ w) {e : ℕ} (he : D < e) : (H.eval P).coeff e = 0 := by
@@ -112,10 +56,6 @@ theorem WtLe.coeff_eval_eq_zero {w D : ℕ} {H : K[X][X]} (h : WtLe w D H) {P : 
     have hd : (P ^ k).natDegree < cd.2 :=
       lt_of_le_of_lt (natDegree_pow_le.trans (Nat.mul_le_mul_left k hP)) (by lia)
     rw [coeff_eq_zero_of_natDegree_lt hd, mul_zero]
-
-theorem WtLe.natDegree_eval_le {w D : ℕ} {H : K[X][X]} (h : WtLe w D H) {P : K[X]}
-    (hP : P.natDegree ≤ w) : (H.eval P).natDegree ≤ D :=
-  natDegree_le_iff_coeff_eq_zero.mpr fun _ he => h.coeff_eval_eq_zero hP (by exact_mod_cast he)
 
 noncomputable def topPart (w D : ℕ) (H : K[X][X]) : K[X] :=
   ∑ k ∈ range (H.natDegree + 1), C ((H.coeff k).coeff (D - w * k)) * X ^ k

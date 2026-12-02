@@ -64,13 +64,6 @@ open MeasureTheory
 
 namespace Ws23K7mt
 
-theorem iterated_eq_prod (H : ℝ → ℝ → ℝ → ℂ)
-    (hH : Integrable (fun q : ℝ × ℝ × ℝ => H q.1 q.2.1 q.2.2)
-      ((volume : Measure ℝ).prod ((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Set.Ioi 0))))) :
-    ∫ y₁ : ℝ, ∫ y₂ in Set.Ioi (0 : ℝ), ∫ t : ℝ, H t y₁ y₂ =
-      ∫ q, H q.1 q.2.1 q.2.2 ∂((volume : Measure ℝ).prod ((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Set.Ioi 0)))) := by
-  rw [integral_prod_symm (fun q : ℝ × ℝ × ℝ => H q.1 q.2.1 q.2.2) hH, integral_prod _ hH.integral_prod_right]
-
 theorem prod_eq_fold (H : ℝ → ℝ → ℝ → ℂ)
     (hH : Integrable (fun q : ℝ × ℝ × ℝ => H q.1 q.2.1 q.2.2)
       ((volume : Measure ℝ).prod ((volume : Measure ℝ).prod ((volume : Measure ℝ).restrict (Set.Ioi 0))))) :
@@ -809,16 +802,8 @@ theorem archWeightCharℝ_zero (r : rowIsometrySubgroup₀ ℝ) : ((archWeightCh
 theorem zmod2_eq_add_one_of_ne {a c : ZMod 2} (h : a ≠ c) : a = c + 1 := by
   revert a c; decide
 
-theorem zmod2_ne_add (c : ZMod 2) : c + 1 ≠ c := by
-  revert c; decide
-
-theorem zmod2_add_self (c : ZMod 2) : c + c = 0 := CharTwo.add_self_eq_zero c
-
 theorem zmod2_or_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) (c : ZMod 2) : e₁ = c ∨ e₂ = c := by
   revert e₁ e₂ c; decide
-
-theorem zmod2_any_of_ne {x y : ZMod 2} (h : x ≠ y) (b : ZMod 2) : b = x ∨ b = y := by
-  revert x y b; decide
 
 theorem zmod2_sum_one_of_ne {e₁ e₂ : ZMod 2} (h : e₁ ≠ e₂) : e₁ + e₂ = 1 := by
   revert e₁ e₂; decide

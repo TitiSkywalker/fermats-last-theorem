@@ -51,9 +51,6 @@ theorem ordU_mul (w : HeightOneSpectrum (𝓞 K)) (u u' : (w.adicCompletion K)ˣ
 
 theorem ordU_one (w : HeightOneSpectrum (𝓞 K)) : ordU w 1 = 0 := by simp [ordU]
 
-theorem ordU_inv (w : HeightOneSpectrum (𝓞 K)) (u : (w.adicCompletion K)ˣ) : ordU w u⁻¹ = - ordU w u := by
-  simp only [ordU, map_inv, toAdd_inv]
-
 theorem ordU_eq_zero_iff (w : HeightOneSpectrum (𝓞 K)) (u : (w.adicCompletion K)ˣ) :
     ordU w u = 0 ↔ Valued.v (u : w.adicCompletion K) = 1 := by
   rw [valued_eq_ordU]
@@ -83,9 +80,6 @@ theorem vv_mul (y y' : (AdeleRing (𝓞 K) K)ˣ) : vv (y * y') = vv y + vv y' :=
 
 theorem vv_one : vv (1 : (AdeleRing (𝓞 K) K)ˣ) = 0 := by
   ext w; simp only [vv_apply, map_one, ordU_one, Finsupp.coe_zero, Pi.zero_apply]
-
-theorem vv_inv (y : (AdeleRing (𝓞 K) K)ˣ) : vv y⁻¹ = - vv y := by
-  ext w; simp only [vv_apply, map_inv, ordU_inv, Finsupp.neg_apply]
 
 theorem valued_finPart (w : HeightOneSpectrum (𝓞 K)) (y : (AdeleRing (𝓞 K) K)ˣ) :
     Valued.v ((finPart w y : (w.adicCompletion K)ˣ) : w.adicCompletion K) = Valued.v (((y : AdeleRing (𝓞 K) K).2 : FiniteAdeleRing (𝓞 K) K) w) := rfl
@@ -182,9 +176,6 @@ def vvA [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ] :
 
 theorem vvA_apply [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ]
     (a : Rep.ofMulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ) : vvA (E := E) a = vv (toI (E := E) a) := rfl
-
-theorem vvA_ofMul [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ] (y : (AdeleRing (𝓞 K) K)ˣ) :
-    vvA (E := E) (Additive.ofMul y) = vv y := rfl
 
 theorem vvA_ρ (D : M4aHerbrand.IdeleGaloisDescent (𝓞 K) E K) [MulDistribMulAction (K ≃ₐ[E] K) (AdeleRing (𝓞 K) K)ˣ]
     (hactI : ∀ (g : K ≃ₐ[E] K) (x : (AdeleRing (𝓞 K) K)ˣ), g • x = D.unitsAct g x)

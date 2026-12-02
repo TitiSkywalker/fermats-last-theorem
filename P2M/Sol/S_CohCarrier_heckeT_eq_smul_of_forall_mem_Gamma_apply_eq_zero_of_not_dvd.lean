@@ -145,10 +145,6 @@ theorem SL_det (X : SL(2, ZMod M)) : X 0 0 * X 1 1 - X 0 1 * X 1 0 = 1 := by
   rw [Matrix.det_fin_two] at h
   exact h
 
-theorem SL_mul_apply' (X Y : SL(2, ZMod M)) (i j : Fin 2) :
-    (X * Y) i j = X i 0 * Y 0 j + X i 1 * Y 1 j := by
-  simp [Matrix.mul_apply, Fin.sum_univ_two]
-
 def tw : SL(2, ZMod M) →* SL(2, ZMod M) where
   toFun X := ⟨!![X 0 0, X 0 1 * ((u⁻¹ : (ZMod M)ˣ) : ZMod M); (u : ZMod M) * X 1 0, X 1 1], by
     rw [Matrix.det_fin_two_of]
@@ -288,10 +284,6 @@ theorem vG_zero : vG N 0 = 1 := by
 theorem uG_mem_Gamma (k : ℤ) : ((uG N ((M : ℤ) * k) : ↥(GammaH N ⊤)) : SL(2, ℤ)) ∈ Gamma M := by
   rw [Gamma_mem]
   refine ⟨?_, ?_, ?_, ?_⟩ <;> simp
-
-theorem vG_mem_Gamma (k : ℤ) : ((vG N ((M : ℤ) * k) : ↥(GammaH N ⊤)) : SL(2, ℤ)) ∈ Gamma M := by
-  rw [Gamma_mem]
-  refine ⟨?_, ?_, ?_, ?_⟩ <;> simp [mul_left_comm ((N : ℤ) : ℤ) (M : ℤ)]
 
 end Elements
 

@@ -27,13 +27,6 @@ variable {k}
 @[scoped simp] theorem red_tmul (x : X →ₐ[𝓞] Y) (c : k) (r : X) : red k x (c ⊗ₜ[𝓞] r) = c ⊗ₜ[𝓞] x r := by
   rw [red, Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
 
-theorem sub_mem_span_of_red_eq (hk : Surjective (algebraMap 𝓞 k)) {p : ℕ}
-    (hker : RingHom.ker (algebraMap 𝓞 k) = Ideal.span {(p : 𝓞)})
-    {x x' : X →ₐ[𝓞] Y} (h : red k x = red k x') (r : X) :
-    x r - x' r ∈ Ideal.span {(p : Y)} := by
-  rw [← Deformation.SpecialFibre.ker_reduction_eq_span (ℛ := Y) hk hker, RingHom.mem_ker,
-    Deformation.SpecialFibre.reduction_apply, TensorProduct.tmul_sub, ← red_tmul, ← red_tmul, h, sub_self]
-
 end Reduction
 
 section TwoVariables
@@ -129,10 +122,6 @@ section Lift
 variable {𝓞 : Type u} [CommRing 𝓞] {k : Type v} [Field k] [Algebra 𝓞 k]
 variable {ℛ : Type w} [CommRing ℛ] [Bialgebra 𝓞 ℛ]
 variable {ℛ' : Type w'} [CommRing ℛ'] [Bialgebra 𝓞 ℛ']
-
-theorem apply_one_tmul_of_red_eq {g : k ⊗[𝓞] ℛ' →ₐ[k] k ⊗[𝓞] ℛ} {f₀ : ℛ' →ₐ[𝓞] ℛ}
-    (h : red k f₀ = g) (r : ℛ') : g ((1 : k) ⊗ₜ[𝓞] r) = (1 : k) ⊗ₜ[𝓞] f₀ r := by
-  rw [← h, red_tmul]
 
 theorem pi2_map_map (g : k ⊗[𝓞] ℛ' →ₐ[k] k ⊗[𝓞] ℛ) (f₀ : ℛ' →ₐ[𝓞] ℛ)
     (hg : ∀ r : ℛ', g ((1 : k) ⊗ₜ[𝓞] r) = (1 : k) ⊗ₜ[𝓞] f₀ r) (w : ℛ' ⊗[𝓞] ℛ') :

@@ -100,19 +100,12 @@ abbrev Mu : Rep ℤ ↥D := Rep.res D.subtype (Kummer.kummerRep ℚ ℚb p)
 
 def incl : Mu p D →ₗ[ℤ] Un D := (MonoidHom.toAdditive (rootsOfUnity p ℚb).subtype).toIntLinearMap
 
-lemma incl_apply (a : Mu p D) : incl p D a = Additive.ofMul ((Additive.toMul a : rootsOfUnity p ℚb) : ℚbˣ) := rfl
-
 lemma incl_injective : Function.Injective (incl p D) := fun a b h =>
   Additive.toMul.injective (Subtype.ext (Additive.ofMul.injective h))
-
-lemma incl_equivariant (g : ↥D) (a : Mu p D) : incl p D ((Mu p D).ρ (MonoidHom.id ↥D g) a) = (Un D).ρ g (incl p D a) :=
-  rfl
 
 def jD : continuousH2 D.subtype (Mu p D) →ₗ[ℤ] continuousH2 D.subtype (Un D) :=
   continuousH2Map (rH := D.subtype) (rG := D.subtype) (A := Mu p D) (B := Un D) (MonoidHom.id ↥D) (fun _ => rfl)
     (incl p D) (fun _ _ => rfl)
-
-lemma Un_ρ (g : ↥D) (x : Additive ℚbˣ) : (Un D).ρ g x = Additive.ofMul ((g : Γ) • Additive.toMul x) := rfl
 
 def act (g : ↥D) (x : Additive ℚbˣ) : Additive ℚbˣ := Additive.ofMul ((g : Γ) • Additive.toMul x)
 
@@ -235,8 +228,6 @@ def toMu {x : Additive ℚbˣ} (hx : (p : ℤ) • x = 0) : Additive (rootsOfUni
 lemma incl_toMu {x : Additive ℚbˣ} (hx : (p : ℤ) • x = 0) : incl p D (toMu p hx) = x := rfl
 
 def inclF (a : Additive (rootsOfUnity p ℚb)) : Additive ℚbˣ := Additive.ofMul ((Additive.toMul a : rootsOfUnity p ℚb) : ℚbˣ)
-
-lemma incl_eq_inclF (a : Mu p D) : incl p D a = inclF p a := rfl
 
 lemma inclF_injective : Function.Injective (inclF p) := fun a b h =>
   Additive.toMul.injective (Subtype.ext (Additive.ofMul.injective h))
@@ -535,22 +526,7 @@ abbrev MuD : Rep ℤ ↥(D q F g) := Rep.res (D q F g).subtype (Kummer.kummerRep
 abbrev UnΩ : Rep ℤ (Ω ≃ₐ[K' q F g] Ω) := Rep.ofAlgebraAutOnUnits (K' q F g) Ω
 abbrev MuΩ : Rep ℤ (Ω ≃ₐ[K' q F g] Ω) := Kummer.kummerRep (K' q F g) Ω p
 
-def φU : UnD q F g →ₗ[ℤ] UnΩ q F g := (MonoidHom.toAdditive (Units.map (θ q g).toMonoidHom)).toIntLinearMap
-
 def φμ : MuD q p F g →ₗ[ℤ] MuΩ q p F g := (MonoidHom.toAdditive (restrictRootsOfUnity (θ q g) p)).toIntLinearMap
-
-lemma φU_apply (a : UnD q F g) :
-    φU q F g a = Additive.ofMul (Units.map (θ q g).toMonoidHom (Additive.toMul a)) := rfl
-
-lemma φμ_apply (a : MuD q p F g) :
-    φμ q p F g a = Additive.ofMul (restrictRootsOfUnity (θ q g) p (Additive.toMul a)) := rfl
-
-lemma φU_equivariant (σ : Ω ≃ₐ[K' q F g] Ω) (a : UnD q F g) :
-    φU q F g ((UnD q F g).ρ (π q F g σ) a) = (UnΩ q F g).ρ σ (φU q F g a) := by
-  apply Additive.toMul.injective
-  apply Units.ext
-  change θ q g ((r' q F g σ) (Additive.toMul a : ℚbˣ)) = σ (θ q g (Additive.toMul a : ℚbˣ))
-  exact θ_r' q F g σ _
 
 lemma φμ_equivariant (σ : Ω ≃ₐ[K' q F g] Ω) (a : MuD q p F g) :
     φμ q p F g ((MuD q p F g).ρ (π q F g σ) a) = (MuΩ q p F g).ρ σ (φμ q p F g a) := by

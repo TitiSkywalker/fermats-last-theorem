@@ -28,129 +28,6 @@ open scoped MatrixGroups Matrix
 
 namespace TameE4
 
-theorem natCard_map_eq_of_det_injOn {Γ : Type*} [Group Γ] {n : Type*} [DecidableEq n] [Fintype n]
-    {R : Type*} [CommRing R] (f : Γ →* GL n R) (I : Subgroup Γ)
-    (hinj : ∀ σ ∈ I, ∀ τ ∈ I, (f σ).val.det = (f τ).val.det → f σ = f τ) :
-    Nat.card (I.map f) = Nat.card (I.map (Matrix.GeneralLinearGroup.det.comp f)) := by
-  classical
-  rw [← Subgroup.map_map]
-  have hset : ((I.map f).map Matrix.GeneralLinearGroup.det : Set (Rˣ)) =
-      Matrix.GeneralLinearGroup.det '' ((I.map f) : Set (GL n R)) := Subgroup.coe_map _ _
-  have h1 : Nat.card ((I.map f).map (Matrix.GeneralLinearGroup.det) : Subgroup Rˣ)
-      = Nat.card (Matrix.GeneralLinearGroup.det '' ((I.map f) : Set (GL n R))) := by
-    rw [← hset]; rfl
-  rw [h1, Nat.card_image_of_injOn]
-  · rfl
-  · rintro x ⟨σ, hσ, rfl⟩ y ⟨τ, hτ, rfl⟩ hdet
-    apply hinj σ hσ τ hτ
-    have := congrArg (fun u : Rˣ => (u : R)) hdet
-    simpa [Matrix.GeneralLinearGroup.val_det_apply] using this
-
-theorem natCard_eq_two_of_neg_one_mem (S : Subgroup (ZMod 3)ˣ) (h : (-1 : (ZMod 3)ˣ) ∈ S) : Nat.card S = 2 := by
-  have hG : Nat.card (ZMod 3)ˣ = 2 := by
-    rw [Nat.card_eq_fintype_card, ZMod.card_units_eq_totient]; decide
-  have hdvd : Nat.card S ∣ 2 := hG ▸ Subgroup.card_subgroup_dvd_card S
-  have hne : Nat.card S ≠ 1 := by
-    intro h1
-    have hbot : S = ⊥ := Subgroup.eq_bot_of_card_eq S h1
-    rw [hbot, Subgroup.mem_bot] at h
-    exact absurd h (by decide)
-  rcases (Nat.dvd_prime Nat.prime_two).mp hdvd with h1 | h2
-  · exact absurd h1 hne
-  · exact h2
-
-theorem sq_eq_one_of_mulVec_eq_of_mulVec_eq_smul {K : Type*} [Field K] (N : Matrix (Fin 2) (Fin 2) K)
-    (c v : Fin 2 → K) (hc : c ≠ 0) (hv : v ≠ 0) (hNc : N.mulVec c = c) (lam : K) (hNv : N.mulVec v = lam • v)
-    (hdet : N.det ^ 2 = 1) : lam ^ 2 = 1 := by
-
-  have hc0 := congrFun hNc 0
-  have hc1 := congrFun hNc 1
-  have hv0 := congrFun hNv 0
-  have hv1 := congrFun hNv 1
-  simp only [Matrix.mulVec, dotProduct, Fin.sum_univ_two, Pi.smul_apply, smul_eq_mul] at hc0 hc1 hv0 hv1
-
-  set d := c 0 * v 1 - c 1 * v 0 with hd
-  have key : (N.det - lam) * d = 0 := by
-    have e : N.det * d = (N 0 0 * c 0 + N 0 1 * c 1) * (N 1 0 * v 0 + N 1 1 * v 1)
-        - (N 1 0 * c 0 + N 1 1 * c 1) * (N 0 0 * v 0 + N 0 1 * v 1) := by
-      rw [Matrix.det_fin_two, hd]; ring
-    rw [hc0, hc1, hv0, hv1] at e
-    rw [sub_mul, e, hd]; ring
-  rcases mul_eq_zero.mp key with h | h
-  · rw [sub_eq_zero] at h; rw [← h]; exact hdet
-  ·
-    by_cases hl : lam = 1
-    · rw [hl]; ring
-    exfalso
-    have hd0 : c 0 * v 1 = c 1 * v 0 := sub_eq_zero.mp h
-
-    by_cases hc0z : c 0 = 0
-    · have hc1z : c 1 ≠ 0 := by
-        intro h1; apply hc; funext i; fin_cases i <;> simp [hc0z, h1]
-
-      have hv0z : v 0 = 0 := by
-        rw [hc0z, zero_mul] at hd0
-        rcases mul_eq_zero.mp hd0.symm with h | h
-        · exact absurd h hc1z
-        · exact h
-
-      rw [hc0z, mul_zero, zero_add] at hc0 hc1
-      have hN11 : N 1 1 = 1 := by
-        have : (N 1 1 - 1) * c 1 = 0 := by rw [sub_mul, one_mul, hc1, sub_self]
-        rcases mul_eq_zero.mp this with h | h
-        · exact sub_eq_zero.mp h
-        · exact absurd h hc1z
-
-      have hv1z : v 1 ≠ 0 := by
-        intro h1; apply hv; funext i; fin_cases i <;> simp [hv0z, h1]
-      rw [hv0z, mul_zero, zero_add, hN11, one_mul] at hv1
-      apply hl
-      have : (lam - 1) * v 1 = 0 := by rw [sub_mul, one_mul, ← hv1, sub_self]
-      rcases mul_eq_zero.mp this with h | h
-      · exact (sub_eq_zero.mp h)
-      · exact absurd h hv1z
-    ·
-      have hprop : ∀ i, v i = (v 0 / c 0) * c i := by
-        intro i; fin_cases i
-        · show v 0 = v 0 / c 0 * c 0; field_simp
-        · show v 1 = v 0 / c 0 * c 1; field_simp; linear_combination hd0
-      have hNv' : ∀ i, (lam - 1) * v i = 0 := by
-        intro i
-        fin_cases i
-        · show (lam - 1) * v 0 = 0
-          have e := hv0
-          rw [hprop 0, hprop 1] at e
-          have : N 0 0 * (v 0 / c 0 * c 0) + N 0 1 * (v 0 / c 0 * c 1) = v 0 / c 0 * (N 0 0 * c 0 + N 0 1 * c 1) := by ring
-          rw [this, hc0, ← hprop 0] at e
-          rw [sub_mul, one_mul, ← e, sub_self]
-        · show (lam - 1) * v 1 = 0
-          have e := hv1
-          rw [hprop 0, hprop 1] at e
-          have : N 1 0 * (v 0 / c 0 * c 0) + N 1 1 * (v 0 / c 0 * c 1) = v 0 / c 0 * (N 1 0 * c 0 + N 1 1 * c 1) := by ring
-          rw [this, hc1, ← hprop 1] at e
-          rw [sub_mul, one_mul, ← e, sub_self]
-      apply hv
-      funext i
-      rcases mul_eq_zero.mp (hNv' i) with h | h
-      · exact absurd (sub_eq_zero.mp h) hl
-      · simpa using h
-
-theorem exists_nat_modThreeCyclotomicChar (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ∃ a : ℕ, (∀ μ : AlgebraicClosure ℚ, μ ^ 3 = 1 → σ μ = μ ^ a) ∧
-      ((WeierstrassCurve.modThreeCyclotomicChar σ : (ZMod 3)ˣ) : ZMod 3) = (a : ZMod 3) := by
-  refine ⟨((WeierstrassCurve.modThreeCyclotomicChar σ : (ZMod 3)ˣ) : ZMod 3).val, ?_, ?_⟩
-  · intro μ hμ
-    have hμ0 : μ ≠ 0 := by rintro rfl; norm_num at hμ
-    set t : (AlgebraicClosure ℚ)ˣ := Units.mk0 μ hμ0 with ht
-    have htmem : t ∈ rootsOfUnity 3 (AlgebraicClosure ℚ) := by
-      rw [mem_rootsOfUnity]; apply Units.ext; simp [ht, hμ]
-    have spec := modularCyclotomicCharacter.spec (AlgebraicClosure ℚ)
-      (IsAlgClosed.card_rootsOfUnity_eq (AlgebraicClosure ℚ) 3) (σ : AlgebraicClosure ℚ ≃+* AlgebraicClosure ℚ) htmem
-    rw [WeierstrassCurve.modThreeCyclotomicChar_apply]
-
-    simpa [ht] using spec
-  · exact (ZMod.natCast_zmod_val _).symm
-
 end TameE4
 
 namespace TameBridge
@@ -208,8 +85,6 @@ theorem rho_coe (hΔ : W.Δ ≠ 0) (σ : Γℚ) :
     ((rho W hΔ σ : GL (Fin 2) (ZMod 3)) : Matrix (Fin 2) (Fin 2) (ZMod 3))
       = LinearMap.toMatrix (basisV W hΔ) (basisV W hΔ) (r W σ) := rfl
 
-theorem r_apply (σ : Γℚ) (x : V W) : r W σ x = σ • x := rfl
-
 end Setup
 
 open scoped Pointwise
@@ -222,25 +97,6 @@ theorem rho_eq_one_of_r_eq_one (hΔ : W.Δ ≠ 0) {σ : Γℚ} (h : r W σ = 1) 
   apply Units.ext
   rw [rho_coe, h]
   exact LinearMap.toMatrix_id (basisV W hΔ)
-
-theorem continuous_rho (hΔ : W.Δ ≠ 0) : Continuous (rho W hΔ) := by
-  haveI := isElliptic_map W hΔ
-  obtain ⟨L, hL, h1⟩ :=
-    WeierstrassCurve.galoisRepModuleEnd_factorsThroughFiniteLevel (W.map (Int.castRingHom ℚ)) 3
-  haveI := hL
-
-  have hle : L.fixingSubgroup ≤ (rho W hΔ).ker := fun τ hτ =>
-    (MonoidHom.mem_ker).mpr
-      (rho_eq_one_of_r_eq_one W hΔ (h1 τ ((IntermediateField.mem_fixingSubgroup_iff L τ).mp hτ)))
-  have hker : IsOpen ((rho W hΔ).ker : Set Γℚ) :=
-    Subgroup.isOpen_mono hle L.fixingSubgroup_isOpen
-
-  refine continuous_of_continuousAt_one (rho W hΔ) ?_
-  have hev : (rho W hΔ : Γℚ → Matrix.GeneralLinearGroup (Fin 2) (ZMod 3)) =ᶠ[nhds 1] fun _ => 1 :=
-    Filter.eventuallyEq_of_mem (hker.mem_nhds (rho W hΔ).ker.one_mem)
-      (fun τ hτ => (MonoidHom.mem_ker).mp hτ)
-  rw [ContinuousAt, Filter.tendsto_congr' hev, map_one]
-  exact tendsto_const_nhds
 
 theorem det_r_eq (hΔ : W.Δ ≠ 0) (σ : Γℚ) :
     (LinearMap.det (r W σ) : ZMod 3) = ((modThreeCyclotomicChar σ : (ZMod 3)ˣ) : ZMod 3) := by
@@ -278,12 +134,6 @@ end Clauses
 section More
 
 variable (W : WeierstrassCurve ℤ)
-
-theorem repr_r_apply (hΔ : W.Δ ≠ 0) (σ : Γℚ) (x : V W) :
-    ⇑((basisV W hΔ).repr (r W σ x))
-      = Matrix.mulVec ((rho W hΔ σ : GL (Fin 2) (ZMod 3)) : Matrix (Fin 2) (Fin 2) (ZMod 3))
-          ⇑((basisV W hΔ).repr x) := by
-  rw [rho_coe, LinearMap.toMatrix_mulVec_repr]
 
 theorem factorsThroughFiniteLevel_r (hΔ : W.Δ ≠ 0) : GaloisFactorsThroughFiniteLevel (r W) := by
   haveI := isElliptic_map W hΔ

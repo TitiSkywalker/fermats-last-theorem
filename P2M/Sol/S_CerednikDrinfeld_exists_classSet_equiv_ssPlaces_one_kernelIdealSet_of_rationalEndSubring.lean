@@ -147,10 +147,6 @@ theorem unitConj_inv_apply_unitConj (e : (ℍ[ℚ, a, b])ˣ) (y : ℍ[ℚ, a, b]
     unitConj e⁻¹ (unitConj e y) = y := by
   simp only [unitConj_apply, inv_inv, ← mul_assoc, Units.inv_mul, one_mul, Units.inv_mul_cancel_right]
 
-theorem unitConj_apply_unitConj_inv (e : (ℍ[ℚ, a, b])ˣ) (y : ℍ[ℚ, a, b]) :
-    unitConj e (unitConj e⁻¹ y) = y := by
-  simpa only [inv_inv] using unitConj_inv_apply_unitConj e⁻¹ y
-
 theorem unitConj_injective (e : (ℍ[ℚ, a, b])ˣ) : Function.Injective (unitConj e) :=
   Function.LeftInverse.injective (unitConj_inv_apply_unitConj e)
 
@@ -182,13 +178,6 @@ theorem exists_mem_stabilizer_of_ofFiniteIdele_eq_smul (hΛ : IsOrder Λ)
   have hu := (Submodule.ofFiniteIdele_eq_ofFiniteIdele_iff Λ hΛ.fg hΛ.spanTop
     (Submodule.finiteIdeleDiagonal ℍ[ℚ, a, b] δ * x) x').mp h.symm
   exact ⟨_, hu, by rw [mul_inv_cancel_left]⟩
-
-theorem mk_eq_mk_of_ofFiniteIdele_eq_smul (hΛ : IsOrder Λ)
-    {x x' : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ} (δ : (ℍ[ℚ, a, b])ˣ)
-    (h : Submodule.ofFiniteIdele Λ x' = δ • Submodule.ofFiniteIdele Λ x) :
-    ClassSet.mk (Submodule.finiteIdeleStabilizer Λ) x' = ClassSet.mk (Submodule.finiteIdeleStabilizer Λ) x := by
-  obtain ⟨u, hu, rfl⟩ := exists_mem_stabilizer_of_ofFiniteIdele_eq_smul Λ hΛ δ h
-  exact ((DoubleCoset.eq _ _ _ _).mpr ⟨_, MonoidHom.mem_range.mpr ⟨δ, rfl⟩, u, hu, rfl⟩).symm
 
 theorem mem_conjByFiniteIdele_diagonal_mul_iff (δ : (ℍ[ℚ, a, b])ˣ)
     (g : (ℍ[ℚ, a, b] ⊗[ℚ] FiniteAdeleRing (𝓞 ℚ) ℚ)ˣ) (z : ℍ[ℚ, a, b]) :

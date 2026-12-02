@@ -29,10 +29,6 @@ theorem coe_baseChangeRingHom (y : F₀) :
 
 attribute [local instance] baseChangeAlgebra
 
-theorem algebraMap_laurentBaseChange_eq :
-    algebraMap F₀ (laurentBaseChange L F₀) = baseChangeRingHom L F₀ :=
-  rfl
-
 @[reducible] def baseChangeAlgebraRat : Algebra ℚ (laurentBaseChange L F₀) :=
   ((algebraMap L (laurentBaseChange L F₀)).comp (algebraMap ℚ L)).toAlgebra
 

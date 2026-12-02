@@ -82,17 +82,6 @@ theorem coe_atkinLehnerInvolutionFull_modularUnitSeries (hpN : ¬ p ∣ N)
   rw [hel] at key
   rw [key, coe_incl, ModularCurve.coe_frickeInvolutionFull_modularUnitSeries p hu]
 
-theorem atkinLehnerInvolutionFull_modularUnitSeries (hpN : ¬ p ∣ N)
-    (hmem : modularUnitSeries p ∈ modularFunctionFieldFull (N * p)) :
-    atkinLehnerInvolutionFull N p ⟨modularUnitSeries p, hmem⟩ =
-      ((p : ℕ) : modularFunctionFieldFull (N * p)) ^ 12 *
-        (⟨modularUnitSeries p, hmem⟩ : modularFunctionFieldFull (N * p))⁻¹ := by
-  apply Subtype.ext
-  rw [coe_atkinLehnerInvolutionFull_modularUnitSeries N p hpN hmem, MulMemClass.coe_mul,
-    SubmonoidClass.coe_pow]
-  rw [← HahnSeries.C_mul_eq_smul, map_pow, map_natCast]
-  norm_cast
-
 end LigozatUnitAL
 
 end

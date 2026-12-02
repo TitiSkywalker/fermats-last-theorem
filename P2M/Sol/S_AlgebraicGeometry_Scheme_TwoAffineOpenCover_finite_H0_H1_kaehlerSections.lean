@@ -127,16 +127,6 @@ def kaehler : OModulePresheaf c where
     rw [KaehlerDifferential.mapOfRingHom_smul_D, KaehlerDifferential.mapOfRingHom_smul_D,
       KaehlerDifferential.mapOfRingHom_smul_D, hrr, hrr]
 
-theorem kaehler_obj (U : X.Opens) :
-    (kaehler c).obj U = (letI := Scheme.TwoAffineOpenCover.algebraOfHom c U; Ω[Γ(X, U)⁄R]) := rfl
-
-theorem kaehler_res_apply {U U' : X.Opens} (h : U ≤ U') (x : (kaehler c).obj U') :
-    (kaehler c).res h x =
-      (letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
-       letI := Scheme.TwoAffineOpenCover.algebraOfHom c U'
-       KaehlerDifferential.mapOfRingHom (RingHom.id R) (Scheme.TwoAffineOpenCover.restrictAlgHom c h).toRingHom
-        (restrictAlgHom_comp_algebraMap c h) x) := rfl
-
 theorem kaehler_res_basicOpen_eq_map (U : X.Opens) (f : Γ(X, U)) :
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c U
     letI := Scheme.TwoAffineOpenCover.algebraOfHom c (X.basicOpen f)

@@ -26,9 +26,6 @@ open Opposite
 def sing {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (a : 𝒰.ι) : 𝒰.Idx 0 :=
   ⟨fun _ => a, fun x y h => by exfalso; have hx := x.2; have hy := y.2; have := Fin.lt_def.mp h; omega⟩
 
-theorem inter_sing {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (a : 𝒰.ι) : 𝒰.inter (sing 𝒰 a) = 𝒰.U a :=
-  le_antisymm (𝒰.inter_le (sing 𝒰 a) 0) (le_iInf fun _ => le_rfl)
-
 theorem inter_idx0 {X : Scheme.{u}} (𝒰 : X.OrderedAffineCover) (s₀ : 𝒰.Idx 0) : 𝒰.inter s₀ = 𝒰.U (s₀.1 0) :=
   le_antisymm (𝒰.inter_le s₀ 0) (le_iInf fun j => by
     have hj : j = 0 := Fin.ext (by have := j.2; omega)

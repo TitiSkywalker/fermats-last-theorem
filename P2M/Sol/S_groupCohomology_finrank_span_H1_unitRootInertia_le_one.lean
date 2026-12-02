@@ -31,8 +31,6 @@ def vanishingOn (S : Set G) : Submodule k (G → N) where
   zero_mem' σ _ := rfl
   smul_mem' c f hf σ hσ := by simp [hf σ hσ]
 
-theorem mem_vanishingOn (S : Set G) (f : G → N) : f ∈ vanishingOn N S ↔ ∀ σ ∈ S, f σ = 0 := Iff.rfl
-
 def levelCochains (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) : Submodule k (G → N) where
   carrier := {f | ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
     ∀ g s : G, r s ∈ F.fixingSubgroup → f (g * s) = f g}
@@ -47,10 +45,6 @@ def levelCochains (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure
   smul_mem' := by
     rintro c f ⟨F, hF, h⟩
     exact ⟨F, hF, fun g s hs => by simp only [Pi.smul_apply, h g s hs]⟩
-
-theorem mem_levelCochains (r : G →* (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) (f : G → N) :
-    f ∈ levelCochains N r ↔ ∃ F : IntermediateField ℚ (AlgebraicClosure ℚ), FiniteDimensional ℚ F ∧
-      ∀ g s : G, r s ∈ F.fixingSubgroup → f (g * s) = f g := Iff.rfl
 
 theorem finrank_range_le_of_apply_eq_zero {K V W : Type*} [Field K] [AddCommGroup V] [Module K V]
     [FiniteDimensional K V] [AddCommGroup W] [Module K W] (f : V →ₗ[K] W) (z : V) (hz : z ≠ 0)

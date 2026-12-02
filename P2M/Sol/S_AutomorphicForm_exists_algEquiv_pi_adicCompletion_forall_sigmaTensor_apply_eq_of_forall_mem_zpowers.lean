@@ -27,10 +27,6 @@ theorem pl_val (k : ℕ) : (pl K L σ v w k).1 = (σ ^ k)⁻¹ • w.1 := rfl
 
 theorem smul_pl (k : ℕ) : (σ ^ k) • (pl K L σ v w k).1 = w.1 := smul_inv_smul _ _
 
-theorem pl_zero : pl K L σ v w 0 = w := by
-  apply Subtype.ext
-  rw [pl_val, pow_zero, inv_one, one_smul]
-
 variable {K L σ v w}
 
 theorem pow_mul_smul {r : ℕ} (hper : (σ ^ r) • w.1 = w.1) (q : ℕ) : (σ ^ (r * q)) • w.1 = w.1 := by

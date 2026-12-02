@@ -230,8 +230,6 @@ theorem add_val (x y : TateSeq L p) (j : ℕ) : (x + y).1 j = L.mul _ (x.1 j) (y
 omit [IsComm L] in
 theorem zero_val (j : ℕ) : (0 : TateSeq L p).1 j = L.one _ := rfl
 
-theorem neg_val (x : TateSeq L p) (j : ℕ) : (-x).1 j = L.inv _ (x.1 j) := rfl
-
 theorem sub_val (x y : TateSeq L p) (j : ℕ) : (x - y).1 j = L.mul _ (x.1 j) (L.inv _ (y.1 j)) := rfl
 
 theorem nsmul_val (k : ℕ) (x : TateSeq L p) (j : ℕ) : (k • x).1 j = L.nsmul _ k (x.1 j) := by

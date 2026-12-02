@@ -41,18 +41,11 @@ omit [NumberField F] in
 theorem archWeightCharAt_eq_wchar {w : InfinitePlace F} (hw : w.IsReal) (n : ℤ) :
     archWeightCharAt hw n = wchar hw n := rfl
 
-abbrev lowerExpr {w : InfinitePlace F} (hw : w.IsReal) (φ : AdelicGL2 (𝓞 F) F → ℂ) : AdelicGL2 (𝓞 F) F → ℂ :=
-  archDerivAt hw .H φ - Complex.I • (archDerivAt hw .E φ + archDerivAt hw .Fm φ)
-
 abbrev ShellRegular {w : InfinitePlace F} (hw : w.IsReal) (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   ∀ l : List ArchDir, Continuous (l.foldr (archDerivAt hw) φ) ∧
     ∀ e₁ e₂ : ℝ, 0 < e₁ → e₁ < e₂ → ∃ B : ℝ, ∀ g : AdelicGL2 (𝓞 F) F,
       NumberField.TateGlobal.ideleNorm F (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc e₁ e₂ →
         ‖l.foldr (archDerivAt hw) φ g‖ ≤ B
-
-theorem mu_two_sub (k : ℤ) :
-    (((((2 - k : ℤ) : ℂ)) / 2) * (1 - (((2 - k : ℤ) : ℂ)) / 2)) = (((k : ℂ) / 2) * (1 - (k : ℂ) / 2)) := by
-  push_cast; ring
 
 theorem archOccursInClassOf_of_forall_continuous_central {D : Set (AdelicGL2 (𝓞 F) F)} {Θ : HeckeEigensystem F ℂ}
     {P Q : (AdelicGL2 (𝓞 F) F → ℂ) → Prop} (h : ArchOccursInClassOf F D Θ P)

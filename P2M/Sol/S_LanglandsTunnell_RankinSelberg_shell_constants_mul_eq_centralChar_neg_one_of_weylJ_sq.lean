@@ -54,26 +54,6 @@ local notation "F" => (HeightOneSpectrum.adicCompletion ℚ p)
 local notation "G2" => (GL (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 local notation "Mat" => (Matrix (Fin 2) (Fin 2) (HeightOneSpectrum.adicCompletion ℚ p))
 
-theorem diagUnitGL2_eq_diagOne (a : (F)ˣ) : (diagUnitGL2 a : G2) = diagOne a := by
-  apply Units.ext
-  ext i j
-  rw [NumberField.AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp [diagUnitGL2]
-
-theorem coe_diagOne (a : (F)ˣ) : ((diagOne a : G2) : Mat) = !![(a : F), 0; 0, 1] := by
-  ext i j
-  rw [NumberField.AdelicLevel.diagOne_coe_apply]
-  fin_cases i <;> fin_cases j <;> simp
-
-theorem diagOne_mul_weylJ (wJ : G2) (hwJ : (wJ : Mat) = !![0, 1; -1, 0]) (u : (F)ˣ) :
-    diagOne u * wJ = wJ * Matrix.GeneralLinearGroup.scalar (Fin 2) u * diagOne u⁻¹ := by
-  apply Units.ext
-  rw [Units.val_mul, Units.val_mul, Units.val_mul, coe_diagOne, coe_diagOne, hwJ]
-  have hsc : ((Matrix.GeneralLinearGroup.scalar (Fin 2) u : G2) : Mat) = Matrix.diagonal (fun _ => (u : F)) := rfl
-  rw [hsc]
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.diagonal_apply, Matrix.vecHead, Matrix.vecTail]
-
 theorem scalar_comm (z : (F)ˣ) (g : G2) :
     g * Matrix.GeneralLinearGroup.scalar (Fin 2) z = Matrix.GeneralLinearGroup.scalar (Fin 2) z * g := by
   apply Units.ext

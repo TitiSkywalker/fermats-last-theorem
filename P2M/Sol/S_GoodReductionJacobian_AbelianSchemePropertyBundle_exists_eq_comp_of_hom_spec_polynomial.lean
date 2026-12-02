@@ -867,22 +867,6 @@ theorem exists_eq_comp_of_hom_spec_polynomial (hA : AbelianSchemePropertyBundle 
     rw [RingHom.comp_apply, Polynomial.algebraMap_eq, Polynomial.toLaurent_C,
       LaurentPolynomial.C_eq_algebraMap]).symm
 
-theorem hom_torus_av
-    (hA : AbelianSchemePropertyBundle k f)
-    (φ : Spec (CommRingCat.of (LaurentPolynomial k)) ⟶ A)
-    (hφ : φ ≫ f = Spec.map (CommRingCat.ofHom (algebraMap k (LaurentPolynomial k)))) :
-    ∃ a : Spec (CommRingCat.of k) ⟶ A, a ≫ f = 𝟙 _ ∧
-      φ = Spec.map (CommRingCat.ofHom (algebraMap k (LaurentPolynomial k))) ≫ a := by
-  haveI := hA.proper
-  obtain ⟨ψ₀, hψ₀, hψ₀f⟩ := AlgebraicGeometry.exists_toLaurent_comp_eq_of_isProper f φ hφ
-  obtain ⟨a, ha, h0⟩ := exists_eq_comp_of_hom_spec_polynomial hA ψ₀ hψ₀f
-  refine ⟨a, ha, ?_⟩
-  rw [← hψ₀, h0, ← Spec.map_comp_assoc, ← CommRingCat.ofHom_comp]
-  congr 3
-  exact RingHom.ext fun x => by
-    rw [RingHom.comp_apply, Polynomial.algebraMap_eq, Polynomial.toLaurent_C,
-      LaurentPolynomial.C_eq_algebraMap]
-
 end HomTorusAV
 p2m_reactivate "P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_polynomial.HomTorusAV.ProjectiveLine P2MW.S_GoodReductionJacobian_AbelianSchemePropertyBundle_exists_eq_comp_of_hom_spec_polynomial.HomTorusAV"
 

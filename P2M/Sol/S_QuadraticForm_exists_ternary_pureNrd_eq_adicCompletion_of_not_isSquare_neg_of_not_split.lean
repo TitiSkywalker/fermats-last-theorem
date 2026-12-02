@@ -97,8 +97,6 @@ end TotallyDefiniteQuaternionAlgebra
 namespace PadicInt
 p2m_export "PadicInt" "ker_toZMod norm_p toZMod norm_units valuation_mul coe_neg coe_add coe_natCast maximalIdeal_eq_span_p coe_mul toZModPow padic_norm_e_of_padicInt norm_le_one valuation valuation_p le_valuation_add coe_sub ext norm_lt_one_iff_dvd mul_inv ker_toZModPow algebra coe_one coe_zero coe_ne_zero mkUnits mkUnits_eq norm_eq_zpow_neg_valuation"
 p2m_open "PadicInt"
-theorem coe_injective_s18 {p : ℕ} [Fact p.Prime] : Function.Injective ((↑) : ℤ_[p] → ℚ_[p]) :=
-  Subtype.val_injective
 end PadicInt
 
 theorem charZero_adicCompletion_s18 {K : Type*} [Field K] [NumberField K]

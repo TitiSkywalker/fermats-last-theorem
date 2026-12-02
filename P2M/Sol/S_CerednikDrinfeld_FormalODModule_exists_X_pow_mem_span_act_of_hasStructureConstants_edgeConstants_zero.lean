@@ -53,10 +53,6 @@ theorem curve_endAct (φ : MvFormalGroup.End Φ) (f : CartierModule p Φ) (k : F
   rw [endAct_apply]
   exact curve_map φ f k
 
-theorem curve_teichmuller_smul (a : R) (f : CartierModule p Φ) (k : Fin d) :
-    curve (WittVector.teichmuller p a • f) k = PowerSeries.rescale a (curve f k) := by
-  rw [teichmuller_smul, curve_homothety]
-
 end generic
 
 section branch
@@ -108,17 +104,6 @@ theorem subst_curve_varpi_one (j : Zp2 p →+* R) (ξ : R) (X : FormalODModule p
   · rfl
   · exact curve_verschiebungInt _ _
 
-theorem curve_teichmuller_sub_smul (X : FormalODModule p R) (a b : R) (f : CartierModule p X.F) (k : Fin 2) :
-    curve ((WittVector.teichmuller p a - WittVector.teichmuller p b) • f) k =
-      subst (Sum.elim (fun l => PowerSeries.rescale a (curve f l)) (curve (-(WittVector.teichmuller p b • f))))
-        (X.F.toPowerSeries k) := by
-  rw [sub_smul, sub_eq_add_neg, curve_add]
-  congr 1
-  funext l
-  rcases l with l | l
-  · exact curve_teichmuller_smul a f l
-  · rfl
-
 end branch
 
 end We82BR
@@ -164,9 +149,6 @@ theorem constantCoeff_cfam (c₀ c₁ : Fin 2 → PowerSeries R)
 
 def chart (Φ : MvFormalGroup 2 R) (c₀ c₁ : Fin 2 → PowerSeries R) : Series R :=
   fun i => subst (cfam c₀ c₁) (Φ.toPowerSeries i)
-
-theorem chart_apply (Φ : MvFormalGroup 2 R) (c₀ c₁ : Fin 2 → PowerSeries R) (i : Fin 2) :
-    chart Φ c₀ c₁ i = subst (Sum.elim (fun l => emb 0 (c₀ l)) (fun l => emb 1 (c₁ l))) (Φ.toPowerSeries i) := rfl
 
 section
 variable (Φ : MvFormalGroup 2 R) (c₀ c₁ : Fin 2 → PowerSeries R)

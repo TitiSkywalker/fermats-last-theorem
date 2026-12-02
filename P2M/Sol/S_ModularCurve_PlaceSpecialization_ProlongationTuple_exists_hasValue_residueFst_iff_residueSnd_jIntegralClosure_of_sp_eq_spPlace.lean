@@ -163,16 +163,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
 
 variable {P : PlaceSpecialization A q N data hKr k red hα hβ} (R : ProlongationTuple P)
 
-omit [Fact (Nat.Prime q)] [CharP k q] in
-
-theorem penA_hasValue_add {K F : Type*} [Field K] [Field F] [Algebra K F] (w : Place K F)
-    {x y : F} {a b : K} (hx : w.HasValue x a) (hy : w.HasValue y b) : w.HasValue (x + y) (a + b) := by
-  obtain ⟨hxm, hxr⟩ := hx
-  obtain ⟨hym, hyr⟩ := hy
-  refine ⟨add_mem hxm hym, ?_⟩
-  have e : (⟨x + y, add_mem hxm hym⟩ : w.toValuationSubring) = ⟨x, hxm⟩ + ⟨y, hym⟩ := rfl
-  rw [e, map_add, hxr, hyr, map_add]
-
 theorem pnN_coe_algebraMap {L : Type*} [Field L] (E : IntermediateField L (LaurentSeries L))
     (x : L) : ((algebraMap L E x : E) : LaurentSeries L) = algebraMap L (LaurentSeries L) x := by
   rw [IsScalarTower.algebraMap_apply L E (LaurentSeries L) x]
@@ -218,13 +208,6 @@ theorem penC_hasValue_of_sub_mem_nonunits {K F : Type*} [Field K] [Field F] [Alg
     obtain ⟨hmem, hmax⟩ := ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mp h
     exact u.hasValue_of_ord_sub_pos_pn ((u.mem_maximalIdeal_iff_ord_pos hne hmem).mp hmax)
 
-theorem penC_red_eq_zero_of_mem_maximalIdeal (hred : Function.Surjective red) {a : A}
-    (ha : a ∈ IsLocalRing.maximalIdeal A) : red a = 0 := by
-  have hker : RingHom.ker red = IsLocalRing.maximalIdeal A :=
-    IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective red hred)
-  rw [← RingHom.mem_ker, hker]
-  exact ha
-
 theorem penC_frob_mem_nonunits (u : Place k (modularFunctionFieldC k N)) {x : modularFunctionFieldC k N}
     (hx : x ∈ (frobOnPlacesGeomLevel k N data hKr u).toValuationSubring.nonunits) :
     frobeniusGeomLevel k N data hKr x ∈ u.toValuationSubring.nonunits := by
@@ -258,51 +241,6 @@ theorem penC_frob_mem_nonunits (u : Place k (modularFunctionFieldC k N)) {x : mo
   exact ValuationSubring.mem_nonunits_iff_exists_mem_maximalIdeal.mpr
     ⟨hFmem, (u.mem_maximalIdeal_iff_ord_pos hFx0 hFmem).mpr hFord⟩
 
-theorem penC_isAffine_of_isAffine_frob (u : Place k (modularFunctionFieldC k N))
-    (h : IsAffineGeomPlace k N (frobOnPlacesGeomLevel k N data hKr u)) : IsAffineGeomPlace k N u := by
-  obtain ⟨hj, hjN⟩ := h
-  have hq : q ≠ 0 := (Fact.out : q.Prime).ne_zero
-  refine ⟨?_, ?_⟩
-  · have h1 : jGeomGen k N ∈ (frobOnPlacesGeomLevel k N data hKr u).toValuationSubring := hj
-    rw [mem_frobOnPlacesGeomLevel_iff] at h1
-    have h2 : frobeniusGeomLevel k N data hKr (jGeomGen k N) = jGeomGen k N ^ q := frobeniusGeomLevel_jq k N data hKr
-    rw [h2] at h1
-    exact u.toValuationSubring.mem_of_pow_mem' hq h1
-  · have h1 : jNGeomGen k N ∈ (frobOnPlacesGeomLevel k N data hKr u).toValuationSubring := hjN
-    rw [mem_frobOnPlacesGeomLevel_iff] at h1
-    have h2 : frobeniusGeomLevel k N data hKr (jNGeomGen k N) = jNGeomGen k N ^ q := frobeniusGeomLevel_jqN k N data hKr
-    rw [h2] at h1
-    exact u.toValuationSubring.mem_of_pow_mem' hq h1
-
-theorem penC_isAffine_frob_of_isAffine (u : Place k (modularFunctionFieldC k N))
-    (h : IsAffineGeomPlace k N u) : IsAffineGeomPlace k N (frobOnPlacesGeomLevel k N data hKr u) := by
-  obtain ⟨hj, hjN⟩ := h
-  refine ⟨?_, ?_⟩
-  · show jGeomGen k N ∈ (frobOnPlacesGeomLevel k N data hKr u).toValuationSubring
-    rw [mem_frobOnPlacesGeomLevel_iff]
-    have h2 : frobeniusGeomLevel k N data hKr (jGeomGen k N) = jGeomGen k N ^ q := frobeniusGeomLevel_jq k N data hKr
-    rw [h2]
-    exact pow_mem hj q
-  · show jNGeomGen k N ∈ (frobOnPlacesGeomLevel k N data hKr u).toValuationSubring
-    rw [mem_frobOnPlacesGeomLevel_iff]
-    have h2 : frobeniusGeomLevel k N data hKr (jNGeomGen k N) = jNGeomGen k N ^ q := frobeniusGeomLevel_jqN k N data hKr
-    rw [h2]
-    exact pow_mem hjN q
-
-theorem penC_reduceSnd_affine (v : Place k (modularFunctionFieldC k N)) (hvaff : IsAffineGeomPlace k N v)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) (hW : P.reduceFst W = v) :
-    IsAffineGeomPlace k N (P.reduceSnd W) := by
-  rcases P.d1 W with h | h
-  · have h₁ : P.reduceFst W = frobOnPlacesGeomLevel k N data hKr (P.reduceSnd W) := h
-    rw [hW] at h₁
-    refine penC_isAffine_of_isAffine_frob (data := data) (hKr := hKr) _ ?_
-    rw [← h₁]
-    exact hvaff
-  · have h₁ : frobOnPlacesGeomLevel k N data hKr (P.reduceFst W) = P.reduceSnd W := h
-    rw [hW] at h₁
-    rw [← h₁]
-    exact penC_isAffine_frob_of_isAffine v hvaff
-
 omit [Fact q.Prime] [NeZero N] in
 
 theorem penC_ramificationIndexAlong_pos' (φ : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)
@@ -314,29 +252,6 @@ theorem penC_ramificationIndexAlong_pos' (φ : laurentBaseChange (AlgebraicClosu
   haveI := isScalarTower_along φ
   haveI := isIntegral_along φ hφ
   exact W.ramificationIndex_pos (F := laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-
-omit [Fact q.Prime] [NeZero N] in
-
-theorem penC_hasValue_of_restrictAlong
-    (φ : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)
-      →ₐ[AlgebraicClosure ℚ] laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull (N * q)))
-    (hφ : φ.toRingHom.IsIntegral) (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)))
-    {x : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)} {c : AlgebraicClosure ℚ}
-    (h : (W.restrictAlong φ hφ).HasValue x c) : W.HasValue (φ x) c := by
-  by_cases hxc : x = algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)) c
-  · rw [hxc, φ.commutes]
-    exact W.hasValue_algebraMap c
-  · have hne : x - algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)) c ≠ 0 :=
-      sub_ne_zero.mpr hxc
-    have hmem : x - algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)) c
-        ∈ (W.restrictAlong φ hφ).toValuationSubring :=
-      sub_mem h.mem ((W.restrictAlong φ hφ).algebraMap_mem' c)
-    have hmax : (⟨_, hmem⟩ : (W.restrictAlong φ hφ).toValuationSubring) ∈ IsLocalRing.maximalIdeal _ :=
-      ValuationSubring.coe_mem_nonunits_iff.mp (penC_sub_mem_nonunits_of_hasValue _ h)
-    have hord := ((W.restrictAlong φ hφ).mem_maximalIdeal_iff_ord_pos hne hmem).mp hmax
-    apply W.hasValue_of_ord_sub_pos_pn
-    rw [← φ.commutes, ← map_sub, W.ord_restrictAlong φ hφ]
-    exact mul_pos (by exact_mod_cast penC_ramificationIndexAlong_pos' φ hφ W) hord
 
 theorem penC_hasValue_frob_apply (u : Place k (modularFunctionFieldC k N)) {x : modularFunctionFieldC k N} {t : k}
     (h : (frobOnPlacesGeomLevel k N data hKr u).HasValue x t) : u.HasValue (frobeniusGeomLevel k N data hKr x) t := by
@@ -420,94 +335,6 @@ theorem penC_residue_const (a : A) :
   refine ⟨h, Subtype.ext ?_⟩
   rw [hres, coeffMap_single, pnN_coe_algebraMap, algebraMap_laurentSeries_eq_single]
 
-theorem penC_bfin_values [IsAlgClosed k] (fm : FibreModel N A q k red) (hred : Function.Surjective red)
-    (dataAll : ∀ (d : ℕ) [NeZero d], d ∣ N → ModularPolynomialData d)
-    (hsep : (((dataAll N (dvd_refl N)).Φ.map
-        (Polynomial.mapRingHom (Int.castRingHom k))).map
-      (algebraMap (Polynomial k) (RatFunc k))).Separable)
-    (hP : P.sp = fm.spPlace hred dataAll hsep) (hqN : ¬ q ∣ N)
-    (v : Place k (modularFunctionFieldC k N)) (hv1 : jGeomGen k N ∈ v.toValuationSubring) (b : fm.BFin)
-    (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (hw : P.sp w = v) :
-    ∃ a : A, w.HasValue (b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)) (a : AlgebraicClosure ℚ) ∧
-      v.HasValue (fm.piFin b) (red a) := by
-  obtain ⟨a₀, ha₀⟩ := penC_exists_j_value v hv1 _ hw
-
-  have hreg : fm.piFin b ∈ v.toValuationSubring := (FibreModel.piFin_range_localizes_of_jqModC_mem N A q hqN k red fm v hv1).1 b
-  obtain ⟨c, hc, -⟩ := v.exists_hasValue_of_surjective (penC_residue_surjective v) hreg
-  obtain ⟨a₁, rfl⟩ := hred c
-
-  set b₁ : fm.BFin := b - ⟨CharPModel.constantsHom N A a₁, fm.constFin_mem a₁⟩ with hb₁
-  have hpi : (fm.piFin b₁ : modularFunctionFieldC k N)
-      = fm.piFin b - algebraMap k (modularFunctionFieldC k N) (red a₁) := by
-    rw [hb₁, map_sub, fm.piFin_const]
-  have hnu : (fm.piFin b₁ : modularFunctionFieldC k N) ∈ v.toValuationSubring.nonunits := by
-    rw [hpi]
-    exact penC_sub_mem_nonunits_of_hasValue v hc
-  have hsp : fm.spPlace hred dataAll hsep w = v := by
-    rw [← hP]
-    exact hw
-  rw [← hsp] at hnu
-  obtain ⟨a₂, ha₂m, ha₂⟩ := (fm.piFin_mem_spPlace_nonunits_iff hred dataAll hsep _ a₀ ha₀ b₁).mp hnu
-
-  have hdiff : (b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-      - algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-          ((a₁ + a₂ : A) : AlgebraicClosure ℚ)
-      = (b₁ : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-        - algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-            (a₂ : AlgebraicClosure ℚ) := by
-    have hcoe : ((a₁ + a₂ : A) : AlgebraicClosure ℚ) = (a₁ : AlgebraicClosure ℚ) + a₂ := rfl
-    have hb₁' : (b₁ : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-        = (b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-          - algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-              (a₁ : AlgebraicClosure ℚ) := by
-      rw [hb₁]
-      push_cast
-      rfl
-    rw [hcoe, hb₁', map_add, sub_sub]
-  have ha₂' : (b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-      - algebraMap (AlgebraicClosure ℚ) (laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))
-          ((a₁ + a₂ : A) : AlgebraicClosure ℚ)
-        ∈ w.toValuationSubring.nonunits := by
-    rw [hdiff]
-    exact ha₂
-  have hval_w : w.HasValue
-      (b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N)) ((a₁ + a₂ : A) : AlgebraicClosure ℚ) :=
-    penC_hasValue_of_sub_mem_nonunits _ ha₂'
-  refine ⟨a₁ + a₂, hval_w, ?_⟩
-
-  rw [map_add, penC_red_eq_zero_of_mem_maximalIdeal hred ha₂m, add_zero]
-  exact hc
-
-theorem penC_alpha_values [IsAlgClosed k] (fm : FibreModel N A q k red) (hred : Function.Surjective red)
-    (dataAll : ∀ (d : ℕ) [NeZero d], d ∣ N → ModularPolynomialData d)
-    (hsep : (((dataAll N (dvd_refl N)).Φ.map
-        (Polynomial.mapRingHom (Int.castRingHom k))).map
-      (algebraMap (Polynomial k) (RatFunc k))).Separable)
-    (hP : P.sp = fm.spPlace hred dataAll hsep) (hqN : ¬ q ∣ N)
-    (v : Place k (modularFunctionFieldC k N)) (hvaff : IsAffineGeomPlace k N v) (b : fm.BFin)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) (hW : P.reduceFst W = v) :
-    ∃ a : A, W.HasValue (heckeAlphaBar (AlgebraicClosure ℚ) N q
-        (b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))) (a : AlgebraicClosure ℚ) ∧
-      v.HasValue (fm.piFin b) (red a) := by
-  obtain ⟨a, haw, hav⟩ := penC_bfin_values fm hred dataAll hsep hP hqN v hvaff.1 b
-    (W.restrictAlong (heckeAlphaBar (AlgebraicClosure ℚ) N q) hα) hW
-  exact ⟨a, penC_hasValue_of_restrictAlong (heckeAlphaBar (AlgebraicClosure ℚ) N q) hα W haw, hav⟩
-
-theorem penC_beta_values [IsAlgClosed k] (fm : FibreModel N A q k red) (hred : Function.Surjective red)
-    (dataAll : ∀ (d : ℕ) [NeZero d], d ∣ N → ModularPolynomialData d)
-    (hsep : (((dataAll N (dvd_refl N)).Φ.map
-        (Polynomial.mapRingHom (Int.castRingHom k))).map
-      (algebraMap (Polynomial k) (RatFunc k))).Separable)
-    (hP : P.sp = fm.spPlace hred dataAll hsep) (hqN : ¬ q ∣ N)
-    (v : Place k (modularFunctionFieldC k N)) (hvaff : IsAffineGeomPlace k N v) (b : fm.BFin)
-    (W : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) (hW : P.reduceFst W = v) :
-    ∃ a : A, W.HasValue (heckeBetaBar (AlgebraicClosure ℚ) N q
-        (b : laurentBaseChange (AlgebraicClosure ℚ) (modularFunctionFieldFull N))) (a : AlgebraicClosure ℚ) ∧
-      (P.reduceSnd W).HasValue (fm.piFin b) (red a) := by
-  obtain ⟨a, haw, hau⟩ := penC_bfin_values fm hred dataAll hsep hP hqN (P.reduceSnd W) (penC_reduceSnd_affine v hvaff W hW).1 b
-    (W.restrictAlong (heckeBetaBar (AlgebraicClosure ℚ) N q) hβ) rfl
-  exact ⟨a, penC_hasValue_of_restrictAlong (heckeBetaBar (AlgebraicClosure ℚ) N q) hβ W haw, hau⟩
-
 theorem atkinLehnerBar_heckeBetaBar_g (hqN : ¬ q ∣ N) (t : modularFunctionFieldBar N) :
     ProlongationTuple.atkinLehnerBar N q (heckeBetaBar (AlgebraicClosure ℚ) N q t) =
       heckeAlphaBar (AlgebraicClosure ℚ) N q t := by
@@ -562,9 +389,6 @@ theorem c4_algebraMap_mem_fieldOver (M : ℕ) [NeZero M] {x : AlgebraicClosure �
 theorem c4_jqModC_mem_fieldOver (M : ℕ) [NeZero M] : jqModC (AlgebraicClosure ℚ) ∈ fieldOver M K :=
   Subfield.subset_closure (Or.inr (Set.mem_insert _ _))
 
-theorem c4_jqNModC_mem_fieldOver (M : ℕ) [NeZero M] : jqNModC (AlgebraicClosure ℚ) M ∈ fieldOver M K :=
-  Subfield.subset_closure (Or.inr (Set.mem_insert_of_mem _ rfl))
-
 theorem c4_jqModC_mem_jRing : jqModC (AlgebraicClosure ℚ) ∈ jRing A K :=
   Subring.subset_closure (Or.inr rfl)
 
@@ -577,26 +401,6 @@ theorem c4_jRing_le_fieldOver (M : ℕ) [NeZero M] : jRing A K ≤ (fieldOver M 
   rintro x (⟨a, rfl⟩ | rfl)
   · exact c4_algebraMap_mem_fieldOver K M ((c4_mem_coeffSubring_iff A K).mp a.2).2
   · exact c4_jqModC_mem_fieldOver K M
-
-variable {A K} in
-theorem c4_coeffSubring_mono {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') :
-    coeffSubring A K ≤ coeffSubring A K' :=
-  inf_le_inf_left _ (fun _ hx => h hx)
-
-variable {A K} in
-theorem c4_jRing_mono {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') : jRing A K ≤ jRing A K' := by
-  rw [jRing, Subring.closure_le]
-  rintro x (⟨a, rfl⟩ | rfl)
-  · exact c4_constSeries_mem_jRing A K' ⟨a, c4_coeffSubring_mono h a.2⟩
-  · exact c4_jqModC_mem_jRing A K'
-
-variable {K} in
-theorem c4_fieldOver_mono (M : ℕ) [NeZero M] {K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (h : K ≤ K') :
-    fieldOver M K ≤ fieldOver M K' := by
-  rw [fieldOver, Subfield.closure_le]
-  rintro x (⟨a, rfl⟩ | hx)
-  · exact Subfield.subset_closure (Or.inl ⟨⟨a, h a.2⟩, rfl⟩)
-  · exact Subfield.subset_closure (Or.inr hx)
 
 end Basics
 
@@ -798,44 +602,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {hα : HeckeAlphaBarIntegral (AlgebraicClosure ℚ) N q}
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
   {P : PlaceSpecialization A q N data hKr k red hα hβ} (R : ProlongationTuple P)
-
-theorem c4_exists_monic_of_mem_affineBaseFin {s : modularFunctionFieldBar (N * q)}
-    (hs : s ∈ CharPModel.affineBaseFin (N * q) A) :
-    ∃ p : Polynomial (CharPModel.affineBaseFin (N * q) A), p.Monic ∧
-      Polynomial.eval₂ (CharPModel.affineBaseFin (N * q) A).subtype s p = 0 :=
-  ⟨Polynomial.X - Polynomial.C ⟨s, hs⟩, Polynomial.monic_X_sub_C _,
-    by rw [Polynomial.eval₂_sub, Polynomial.eval₂_X, Polynomial.eval₂_C, Subring.coe_subtype, sub_self]⟩
-
-theorem c4_mem_integersFst_of_exists_monic {t : modularFunctionFieldBar (N * q)}
-    (ht : ∃ p : Polynomial (CharPModel.affineBaseFin (N * q) A), p.Monic ∧
-      Polynomial.eval₂ (CharPModel.affineBaseFin (N * q) A).subtype t p = 0) : t ∈ R.R₁.integers := by
-  have hco := mem_integralCoeffs_of_integral_affineBaseFin A (N * q) t ht
-  exact (penC_good_residue_of_coe_eq R t (packA_g A ⟨_, hco⟩) (coeffMap_subtype_packA_g A ⟨_, hco⟩).symm).1
-
-theorem c4_mem_integersFst_of_mem_affineBaseFin {s : modularFunctionFieldBar (N * q)}
-    (hs : s ∈ CharPModel.affineBaseFin (N * q) A) : s ∈ R.R₁.integers :=
-  c4_mem_integersFst_of_exists_monic R (c4_exists_monic_of_mem_affineBaseFin hs)
-
-theorem c4_residue₁_jBar (h : (CharPModel.jBar (N * q) : modularFunctionFieldBar (N * q)) ∈ R.R₁.integers) :
-    R.residue₁ ⟨CharPModel.jBar (N * q), h⟩ = jGeomGen k N := by
-  have hcoe : ((CharPModel.jBar (N * q) : modularFunctionFieldBar (N * q)) : LaurentSeries (AlgebraicClosure ℚ))
-      = coeffMap A.subtype (jqModC A) := by
-    rw [c4_coe_jBar]
-    exact (map_jqModC _).symm
-  obtain ⟨h', hres⟩ := penC_good_residue_of_coe_eq R _ _ hcoe
-  apply Subtype.ext
-  rw [show (⟨CharPModel.jBar (N * q), h⟩ : ↥R.R₁.integers) = ⟨_, h'⟩ from rfl, hres]
-  exact map_jqModC _
-
-theorem c4_residue₁_const (a : A)
-    (h : algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)) (a : AlgebraicClosure ℚ) ∈ R.R₁.integers) :
-    R.residue₁ ⟨_, h⟩ = algebraMap k (modularFunctionFieldC k N) (red a) := by
-  obtain ⟨h', hres⟩ := penC_residue_const R a
-  exact hres
-
-theorem c4_residue₁_constantsHom (a : A) (h : CharPModel.constantsHom (N * q) A a ∈ R.R₁.integers) :
-    R.residue₁ ⟨CharPModel.constantsHom (N * q) A a, h⟩ = algebraMap k (modularFunctionFieldC k N) (red a) :=
-  c4_residue₁_const R a h
 
 end ResidueRegular
 
@@ -1097,25 +863,6 @@ variable {q : ℕ} [Fact q.Prime] {A : ValuationSubring (AlgebraicClosure ℚ)}
   {hβ : HeckeBetaBarIntegral (AlgebraicClosure ℚ) N q}
   {P : PlaceSpecialization A q N data hKr k red hα hβ} (R : ProlongationTuple P)
 
-variable (P) in
-
-theorem c4_reduceSnd_eq_arithFrobC_smul [IsAlgClosed k] [DecidableEq k] (hqN : ¬ q ∣ N)
-    (w : Place k (modularFunctionFieldC k N)) (hw : w ∈ ssPlaces q N k)
-    (V : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))) (hV : P.reduceFst V = w) :
-    P.reduceSnd V = arithFrobC q k N • w := by
-  have hfix := ModularCurve.frobOnPlacesGeomLevel_frobOnPlacesGeomLevel_eq_self_of_mem_ssPlaces_of_isAlgClosed
-    k N hqN data hKr w hw
-  rw [arithFrobC_smul_eq_frobOnPlacesGeomLevel q k N data hKr]
-  rcases P.d1 V with h | h
-  · have h' : P.reduceFst V = frobOnPlacesGeomLevel k N data hKr (P.reduceSnd V) := h
-    rw [hV] at h'
-    apply frobOnPlacesGeomLevel_injective k N data hKr
-    rw [hfix]
-    exact h'.symm
-  · have h' : frobOnPlacesGeomLevel k N data hKr (P.reduceFst V) = P.reduceSnd V := h
-    rw [hV] at h'
-    exact h'.symm
-
 end SecondReduction
 
 end ModularCurve.PlaceSpecialization
@@ -1144,77 +891,6 @@ def c4_toBar (t : ↥(jIntegralClosure (N * q) A K)) : modularFunctionFieldBar (
 
 @[scoped simp] theorem c4_coe_toBar (t : ↥(jIntegralClosure (N * q) A K)) :
     ((c4_toBar K t : modularFunctionFieldBar (N * q)) : LaurentSeries (AlgebraicClosure ℚ)) = t := rfl
-
-theorem c4_toBar_mem (t : ↥(jIntegralClosure (N * q) A K)) :
-    ((c4_toBar K t : modularFunctionFieldBar (N * q)) : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K := t.2
-
-include hw hV in
-variable (P) in
-theorem c4_exists_value (t : ↥(jIntegralClosure (N * q) A K)) : ∃ a : A, V.HasValue (c4_toBar K t) (a : AlgebraicClosure ℚ) :=
-  c4_exists_hasValue_of_exists_monic P (c4_exists_monic_affineBaseFin K (c4_toBar K t) t.2) w hw V hV
-
-variable (P) in
-
-def c4_value (t : ↥(jIntegralClosure (N * q) A K)) : A := Classical.choose (c4_exists_value P K w hw V hV t)
-
-variable (P) in
-theorem c4_hasValue_value (t : ↥(jIntegralClosure (N * q) A K)) :
-    V.HasValue (c4_toBar K t) ((c4_value P K w hw V hV t : A) : AlgebraicClosure ℚ) :=
-  Classical.choose_spec (c4_exists_value P K w hw V hV t)
-
-variable (P) in
-theorem c4_value_eq_of_hasValue (t : ↥(jIntegralClosure (N * q) A K)) (a : A)
-    (ha : V.HasValue (c4_toBar K t) (a : AlgebraicClosure ℚ)) : c4_value P K w hw V hV t = a :=
-  Subtype.ext ((c4_hasValue_value P K w hw V hV t).unique ha)
-
-variable (P) in
-
-def c4_evalV : ↥(jIntegralClosure (N * q) A K) →+* k where
-  toFun t := red (c4_value P K w hw V hV t)
-  map_one' := by
-    rw [c4_value_eq_of_hasValue P K w hw V hV 1 1 (by
-      rw [OneMemClass.coe_one, show (c4_toBar K (1 : ↥(jIntegralClosure (N * q) A K)) : modularFunctionFieldBar (N * q)) = 1
-        from Subtype.ext rfl, ← map_one (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)))]
-      exact V.hasValue_algebraMap 1), map_one]
-  map_mul' s t := by
-    rw [← map_mul]
-    congr 1
-    apply c4_value_eq_of_hasValue
-    rw [MulMemClass.coe_mul, show (c4_toBar K (s * t) : modularFunctionFieldBar (N * q)) = c4_toBar K s * c4_toBar K t
-      from Subtype.ext rfl]
-    exact (c4_hasValue_value P K w hw V hV s).mul (c4_hasValue_value P K w hw V hV t)
-  map_zero' := by
-    rw [c4_value_eq_of_hasValue P K w hw V hV 0 0 (by
-      rw [ZeroMemClass.coe_zero, show (c4_toBar K (0 : ↥(jIntegralClosure (N * q) A K)) : modularFunctionFieldBar (N * q)) = 0
-        from Subtype.ext rfl, ← map_zero (algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q)))]
-      exact V.hasValue_algebraMap 0), map_zero]
-  map_add' s t := by
-    rw [← map_add]
-    congr 1
-    apply c4_value_eq_of_hasValue
-    rw [AddMemClass.coe_add, show (c4_toBar K (s + t) : modularFunctionFieldBar (N * q)) = c4_toBar K s + c4_toBar K t
-      from Subtype.ext rfl]
-    exact penA_hasValue_add V (c4_hasValue_value P K w hw V hV s) (c4_hasValue_value P K w hw V hV t)
-
-variable (P) in
-theorem c4_evalV_apply (t : ↥(jIntegralClosure (N * q) A K)) : c4_evalV P K w hw V hV t = red (c4_value P K w hw V hV t) := rfl
-
-variable (P) in
-
-def c4_nV : Ideal ↥(jIntegralClosure (N * q) A K) := RingHom.ker (c4_evalV P K w hw V hV)
-
-variable (P) in
-theorem c4_isPrime_nV : (c4_nV P K w hw V hV).IsPrime := RingHom.ker_isPrime _
-
-variable (P) in
-
-theorem c4_mem_nV_iff (hred : Function.Surjective red) (t : ↥(jIntegralClosure (N * q) A K)) (a : A)
-    (ha : V.HasValue (c4_toBar K t) (a : AlgebraicClosure ℚ)) :
-    t ∈ c4_nV P K w hw V hV ↔ a ∈ IsLocalRing.maximalIdeal A := by
-  rw [c4_nV, RingHom.mem_ker, c4_evalV_apply, c4_value_eq_of_hasValue P K w hw V hV t a ha]
-  have hker : RingHom.ker red = IsLocalRing.maximalIdeal A :=
-    IsLocalRing.eq_maximalIdeal (RingHom.ker_isMaximal_of_surjective red hred)
-  rw [← RingHom.mem_ker, hker]
 
 end Evaluation
 
@@ -1270,9 +946,6 @@ def c4_res₁C : ↥(jIntegralClosure (N * q) A K) →+* modularFunctionFieldC k
     rw [show (⟨c4_toBar K (s + t), c4_mem_integersFst R K _ (s + t).2⟩ : ↥R.R₁.integers)
       = ⟨c4_toBar K s, c4_mem_integersFst R K _ s.2⟩ + ⟨c4_toBar K t, c4_mem_integersFst R K _ t.2⟩ from Subtype.ext rfl, map_add]
 
-theorem c4_res₁C_apply (t : ↥(jIntegralClosure (N * q) A K)) :
-    c4_res₁C R K t = R.residue₁ ⟨c4_toBar K t, c4_mem_integersFst R K _ t.2⟩ := rfl
-
 theorem c4_res₁C_mem_c4D (hqN : ¬ q ∣ N) (t : ↥(jIntegralClosure (N * q) A K)) : c4_res₁C R K t ∈ c4D k N :=
   (c4_mem_c4D_iff).mpr (c4_isIntegral_adjoin_residue₁_of_mem_C R hqN K _ t.2 _)
 
@@ -1280,20 +953,6 @@ def c4_g₁ (hqN : ¬ q ∣ N) : ↥(jIntegralClosure (N * q) A K) →+* ↥(c4D
 
 theorem c4_coe_g₁ (hqN : ¬ q ∣ N) (t : ↥(jIntegralClosure (N * q) A K)) :
     ((c4_g₁ R K hqN t : ↥(c4D k N)) : modularFunctionFieldC k N) = R.residue₁ ⟨c4_toBar K t, c4_mem_integersFst R K _ t.2⟩ := rfl
-
-theorem c4_coe_g₁_cst (hqN : ¬ q ∣ N) (a : ↥(coeffSubring A K)) :
-    ((c4_g₁ R K hqN (c4_cst K a) : ↥(c4D k N)) : modularFunctionFieldC k N)
-      = algebraMap k (modularFunctionFieldC k N) (redRestrict red K a) := by
-  rw [c4_coe_g₁ R K hqN]
-  exact c4_residue₁_const R ⟨(a : AlgebraicClosure ℚ), a.2.1⟩ _
-
-theorem c4_coe_g₁_jC (hqN : ¬ q ∣ N) : ((c4_g₁ R K hqN (c4_jC K) : ↥(c4D k N)) : modularFunctionFieldC k N) = jGeomGen k N := by
-  rw [c4_coe_g₁ R K hqN]
-  have h := c4_toBar_jC (A := A) (q := q) (N := N) K
-  rw [show (⟨c4_toBar K (c4_jC K : ↥(jIntegralClosure (N * q) A K)), c4_mem_integersFst R K _ (c4_jC K).2⟩ : ↥R.R₁.integers)
-    = ⟨CharPModel.jBar (N * q), c4_mem_integersFst_of_mem_affineBaseFin R (Subring.subset_closure (Or.inr rfl))⟩
-    from Subtype.ext h]
-  exact c4_residue₁_jBar R _
 
 theorem c4_residue₂_eq_residue₁_atkinLehnerBar (t : modularFunctionFieldBar (N * q)) (h₂ : t ∈ R.R₂.integers)
     (h₁ : ProlongationTuple.atkinLehnerBar N q t ∈ R.R₁.integers) :
@@ -1436,11 +1095,6 @@ theorem c4_finiteDimensional_finset_sup {ι : Type*} (s : Finset ι) (f : ι →
   exact IntermediateField.finiteDimensional_sup K₁ K₂
 
 variable (K : IntermediateField ℚ (AlgebraicClosure ℚ))
-
-theorem c4a_toBar_mk (t : modularFunctionFieldBar (N * q))
-    (ht : (t : LaurentSeries (AlgebraicClosure ℚ)) ∈ jIntegralClosure (N * q) A K) :
-    c4_toBar K (⟨(t : LaurentSeries (AlgebraicClosure ℚ)), ht⟩ : ↥(jIntegralClosure (N * q) A K)) = t :=
-  Subtype.ext rfl
 
 variable (w : Place k (modularFunctionFieldC k N)) (hw : jGeomGen k N ∈ w.toValuationSubring)
 

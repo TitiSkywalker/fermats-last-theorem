@@ -44,17 +44,6 @@ theorem coe_support_compG (v : C.Comps) :
     ((C.compG hRF gRes hgRes ξ hξ v).support : Set C.toGlueInput.glued) = closure {C.ηG hRF gRes hgRes ξ hξ v} := by
   rw [compG, Scheme.IdealSheafData.coe_support_vanishingIdeal]; rfl
 
-theorem ηG_mem_support_compG (v : C.Comps) :
-    C.ηG hRF gRes hgRes ξ hξ v ∈ ((C.compG hRF gRes hgRes ξ hξ v).support : Set C.toGlueInput.glued) := by
-  rw [coe_support_compG]; exact subset_closure rfl
-
-theorem toDR_mem_closure_of_mem_support_compG (v : C.Comps) {y : C.toGlueInput.glued}
-    (hy : y ∈ ((C.compG hRF gRes hgRes ξ hξ v).support : Set C.toGlueInput.glued)) :
-    C.toGlueInput.toDR y ∈ closure {C.toGlueInput.toDR (C.ηG hRF gRes hgRes ξ hξ v)} := by
-  rw [coe_support_compG] at hy
-  have h := image_closure_subset_closure_image C.toGlueInput.toDR.continuous (s := {C.ηG hRF gRes hgRes ξ hξ v}) ⟨y, hy, rfl⟩
-  rwa [Set.image_singleton] at h
-
 theorem toDR_ηG_inl (j : Fin 2) : C.toGlueInput.toDR (C.ηG hRF gRes hgRes ξ hξ (Sum.inl j)) = ξ j := by
   rw [ηG_inl, ← Scheme.Hom.comp_apply, C.toGlueInput.ιX0_toDR]; rfl
 
@@ -283,13 +272,6 @@ theorem comap_ιY_compG_inr (n : N) (k : Fin (C.thick n - 1))
     (hred : IsReduced (C.compG hRF gRes hgRes ξ hξ (Sum.inr ⟨n, k⟩)).subscheme) :
     (C.compG hRF gRes hgRes ξ hξ (Sum.inr ⟨n, k⟩)).comap (C.toGlueInput.ιY n) = L.comap (C.g n) :=
   C.comap_ιY_vanishingIdeal_closure_exPt n (hRF n) hfib (gRes n k) (hgRes n k) L t ht hLsupp hred
-
-theorem preimage_ιY_support_compG_inr (n : N) (k : Fin (C.thick n - 1))
-    (hcl : closure ({gRes n k} : Set (C.Res n)) ⊆ (C.ρ n).base ⁻¹' {C.vertex n}) :
-    (C.toGlueInput.ιY n).base ⁻¹' ((C.compG hRF gRes hgRes ξ hξ (Sum.inr ⟨n, k⟩)).support : Set C.toGlueInput.glued) =
-      (C.g n).base ⁻¹' closure ({gRes n k} : Set (C.Res n)) := by
-  rw [coe_support_compG, ηG_inr, C.preimage_ιY_closure_singleton_exPt n (hRF n),
-    C.preimage_g_closure_singleton n (hRF n) _ _ hcl]
 
 end bridgeComp
 
@@ -705,9 +687,6 @@ open IsLocalRing TopologicalSpace
 def Scheme.v3genPrime (X : Scheme.{u}) {a b : X} (h : a ⤳ b) : Ideal (X.presheaf.stalk b) :=
   (maximalIdeal (X.presheaf.stalk a)).comap (X.presheaf.stalkSpecializes h).hom
 
-theorem Scheme.mem_genPrime_iff (X : Scheme.{u}) {a b : X} (h : a ⤳ b) (z : X.presheaf.stalk b) :
-    z ∈ X.v3genPrime h ↔ (X.presheaf.stalkSpecializes h).hom z ∈ maximalIdeal (X.presheaf.stalk a) := Iff.rfl
-
 theorem Scheme.v3genPrime_ne_top (X : Scheme.{u}) {a b : X} (h : a ⤳ b) : X.v3genPrime h ≠ ⊤ :=
   Ideal.comap_ne_top _ (maximalIdeal.isMaximal _).ne_top
 
@@ -890,30 +869,6 @@ theorem edgePt'_transversal (n : N) (d : Fin (C.thick n)) (v w : C.Comps)
     (rfl : C.toGlueInput.ιY n (C.liftY n (hRF n) (oRes n d) (hoRes n d)) = C.edgePt' hRF oRes hoRes n d) hv hw
     (IsOpenImmersion.v3_stalkMap_bijective _ _) hY
   exact exists_affineOpens_map_germ_vanishingIdeal_sup_eq_maximalIdeal hv hw hG
-
-theorem edgePt'_transversal_of_mem (n : N) (d : Fin (C.thick n)) (v w : C.Comps)
-    (a₁ a₂ : C.Y n)
-    (ha₁ : C.toGlueInput.ιY n a₁ = C.ηG hRF gRes hgRes ξ hξ v) (ha₂ : C.toGlueInput.ιY n a₂ = C.ηG hRF gRes hgRes ξ hξ w)
-    (h₁ : a₁ ⤳ C.liftY n (hRF n) (oRes n d) (hoRes n d)) (h₂ : a₂ ⤳ C.liftY n (hRF n) (oRes n d) (hoRes n d))
-    (μ₁ μ₂ : C.Res n) (e₁ : C.g n a₁ = μ₁) (e₂ : C.g n a₂ = μ₂) (hμ₁ : μ₁ ⤳ oRes n d) (hμ₂ : μ₂ ⤳ oRes n d)
-    (hmax : (maximalIdeal ((C.Res n).presheaf.stalk ((C.g n).base (C.liftY n (hRF n) (oRes n d) (hoRes n d))))).map
-        ((C.g n).stalkMap (C.liftY n (hRF n) (oRes n d) (hoRes n d))).hom =
-      maximalIdeal ((C.Y n).presheaf.stalk (C.liftY n (hRF n) (oRes n d) (hoRes n d))))
-    (hM4 : maximalIdeal ((C.Res n).presheaf.stalk (oRes n d)) ≤ (C.Res n).v3genPrime hμ₁ ⊔ (C.Res n).v3genPrime hμ₂)
-    (U : C.toGlueInput.glued.affineOpens) (hU : C.edgePt' hRF oRes hoRes n d ∈ (U : C.toGlueInput.glued.Opens)) :
-    Ideal.map (C.toGlueInput.glued.presheaf.germ (U : C.toGlueInput.glued.Opens) (C.edgePt' hRF oRes hoRes n d) hU).hom
-        ((C.compG hRF gRes hgRes ξ hξ v).ideal U ⊔ (C.compG hRF gRes hgRes ξ hξ w).ideal U) =
-      maximalIdeal (C.toGlueInput.glued.presheaf.stalk (C.edgePt' hRF oRes hoRes n d)) := by
-  have hY := v3genPrime_sup_genPrime_eq_maximalIdeal_of_map_maximalIdeal (C.g n) h₁ h₂ e₁ e₂
-    (C.g_liftY n (hRF n) (oRes n d) (hoRes n d)) hμ₁ hμ₂ hmax hM4
-  have hv : C.ηG hRF gRes hgRes ξ hξ v ⤳ C.edgePt' hRF oRes hoRes n d := by
-    rw [← ha₁]; exact h₁.map (C.toGlueInput.ιY n).continuous
-  have hw : C.ηG hRF gRes hgRes ξ hξ w ⤳ C.edgePt' hRF oRes hoRes n d := by
-    rw [← ha₂]; exact h₂.map (C.toGlueInput.ιY n).continuous
-  have hG := v3genPrime_sup_genPrime_eq_maximalIdeal_of_stalkMap_bijective (C.toGlueInput.ιY n) h₁ h₂ ha₁ ha₂
-    (rfl : C.toGlueInput.ιY n (C.liftY n (hRF n) (oRes n d) (hoRes n d)) = C.edgePt' hRF oRes hoRes n d) hv hw
-    (IsOpenImmersion.v3_stalkMap_bijective _ _) hY
-  exact map_germ_vanishingIdeal_sup_eq_maximalIdeal hv hw hG U hU
 
 end transversal
 

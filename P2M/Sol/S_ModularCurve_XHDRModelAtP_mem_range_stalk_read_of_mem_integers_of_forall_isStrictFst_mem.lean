@@ -38,27 +38,6 @@ universe u
 
 namespace HartogsAux
 
-theorem div_mul_algebraMap_eq_of_mul_eq {B K L : Type*} [CommRing B] [IsDomain B] [Field K] [Algebra B K] [IsFractionRing B K]
-    [CommRing L] (e : B →+* L) (he : Function.Injective e) (f : L) (r₀ s₀ : B) (hs₀ : s₀ ≠ 0)
-    (hfrac : f * e s₀ = e r₀) (r s : B) (h : f * e s = e r) :
-    algebraMap B K r₀ / algebraMap B K s₀ * algebraMap B K s = algebraMap B K r := by
-  have key : r₀ * s = r * s₀ := he (by
-    rw [map_mul, map_mul, ← hfrac, ← h]; ring)
-  have hs₀K : algebraMap B K s₀ ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hs₀)
-  rw [div_mul_eq_mul_div, div_eq_iff hs₀K, ← map_mul, ← map_mul, key]
-
-theorem eq_apply_of_algebraMap_eq_div {B K L : Type*} [CommRing B] [IsDomain B] [Field K] [Algebra B K] [IsFractionRing B K]
-    [CommRing L] [IsDomain L] (e : B →+* L) (he : Function.Injective e) (f : L) (r₀ s₀ : B) (hs₀ : s₀ ≠ 0)
-    (hfrac : f * e s₀ = e r₀) (b : B) (hb : algebraMap B K b = algebraMap B K r₀ / algebraMap B K s₀) : f = e b := by
-  have hs₀K : algebraMap B K s₀ ≠ 0 :=
-    IsFractionRing.to_map_ne_zero_of_mem_nonZeroDivisors (mem_nonZeroDivisors_of_ne_zero hs₀)
-  rw [eq_div_iff hs₀K, ← map_mul] at hb
-  have hbs : b * s₀ = r₀ := IsFractionRing.injective B K hb
-  have hes : e s₀ ≠ 0 := (map_ne_zero_iff e he).mpr hs₀
-  apply mul_right_cancel₀ hes
-  rw [hfrac, ← map_mul, hbs]
-
 theorem pullback_map_id_comp {X S T₁ T₂ T₃ : Scheme.{u}} (f : X ⟶ S) (g₁ : T₁ ⟶ S) (g₂ : T₂ ⟶ S) (g₃ : T₃ ⟶ S)
     (s : T₁ ⟶ T₂) (t : T₂ ⟶ T₃) (st : T₁ ⟶ T₃) (hst : s ≫ t = st)
     (e₁ : f ≫ 𝟙 S = 𝟙 X ≫ f) (e₂ : g₁ ≫ 𝟙 S = s ≫ g₂) (e₁' : f ≫ 𝟙 S = 𝟙 X ≫ f) (e₂' : g₂ ≫ 𝟙 S = t ≫ g₃)

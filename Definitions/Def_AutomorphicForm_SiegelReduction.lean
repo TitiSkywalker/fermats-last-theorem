@@ -94,30 +94,6 @@ theorem mem_range_of_coe_mem_integralFiniteAdeles {x : F}
   rw [← HeightOneSpectrum.valuedAdicCompletion_eq_valuation']
   exact valued_apply_le_one hx v
 
-theorem mem_range_of_glFin_globalPoints_mem {γ : GL (Fin 2) F}
-    (hγ : glFin (𝓞 F) F (globalPoints (𝓞 F) F γ) ∈ finiteIntegralGL2 (𝓞 F) F) (i j : Fin 2) :
-    (γ : Matrix (Fin 2) (Fin 2) F) i j ∈ (algebraMap (𝓞 F) F).range ∧
-      ((γ⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) i j ∈ (algebraMap (𝓞 F) F).range := by
-  rw [mem_finiteIntegralGL2_iff] at hγ
-  refine ⟨mem_range_of_coe_mem_integralFiniteAdeles F ?_,
-    mem_range_of_coe_mem_integralFiniteAdeles F ?_⟩
-  · rw [← glFin_globalPoints_apply]
-    exact hγ.1 i j
-  · rw [← glFin_globalPoints_apply, map_inv, map_inv]
-    exact hγ.2 i j
-
-theorem abs_norm_eq_one_of_mem_range {x : F} (hx : x ∈ (algebraMap (𝓞 F) F).range)
-    (hx' : x⁻¹ ∈ (algebraMap (𝓞 F) F).range) (hx0 : x ≠ 0) : |Algebra.norm ℚ x| = 1 := by
-  obtain ⟨a, rfl⟩ := hx
-  obtain ⟨b, hb⟩ := hx'
-  have hab : a * b = 1 := by
-    apply IsFractionRing.injective (𝓞 F) F
-    rw [map_mul, map_one, hb, mul_inv_cancel₀ hx0]
-  have hu : IsUnit a := IsUnit.of_mul_eq_one b hab
-  have h1 := NumberField.isUnit_iff_norm.mp hu
-  rw [RingOfIntegers.coe_norm] at h1
-  exact h1
-
 theorem one_le_abs_norm_of_mem_range {x : F} (hx : x ∈ (algebraMap (𝓞 F) F).range) (hx0 : x ≠ 0) :
     (1 : ℝ) ≤ |(Algebra.norm ℚ x : ℝ)| := by
   obtain ⟨a, rfl⟩ := hx
@@ -129,43 +105,6 @@ theorem one_le_abs_norm_of_mem_range {x : F} (hx : x ∈ (algebraMap (𝓞 F) F)
     rfl
   rw [hq, ← Int.cast_abs]
   exact_mod_cast Int.one_le_abs hz
-
-theorem archHeight_mul_mul_archHeight_le_one (γ : GL (Fin 2) F)
-    (hγ : (γ : Matrix (Fin 2) (Fin 2) F) 1 0 ≠ 0) (g : AdelicGL2 (𝓞 F) F)
-    (hg : glFin (𝓞 F) F g ∈ finiteIntegralGL2 (𝓞 F) F)
-    (hγg : glFin (𝓞 F) F (globalPoints (𝓞 F) F γ * g) ∈ finiteIntegralGL2 (𝓞 F) F) :
-    archHeight F (glArch (𝓞 F) F (globalPoints (𝓞 F) F γ * g)) * archHeight F (glArch (𝓞 F) F g)
-      ≤ 1 := by
-  have hγint : glFin (𝓞 F) F (globalPoints (𝓞 F) F γ) ∈ finiteIntegralGL2 (𝓞 F) F := by
-    have h := Subgroup.mul_mem _ hγg (Subgroup.inv_mem _ hg)
-    rwa [map_mul, mul_inv_cancel_right] at h
-  have hdet : ((γ : Matrix (Fin 2) (Fin 2) F).det) ∈ (algebraMap (𝓞 F) F).range := by
-    rw [Matrix.det_fin_two]
-    exact Subring.sub_mem _
-      (Subring.mul_mem _ (mem_range_of_glFin_globalPoints_mem F hγint 0 0).1
-        (mem_range_of_glFin_globalPoints_mem F hγint 1 1).1)
-      (Subring.mul_mem _ (mem_range_of_glFin_globalPoints_mem F hγint 0 1).1
-        (mem_range_of_glFin_globalPoints_mem F hγint 1 0).1)
-  have hdet' : ((γ : Matrix (Fin 2) (Fin 2) F).det)⁻¹ ∈ (algebraMap (𝓞 F) F).range := by
-    have hinv : ((γ : Matrix (Fin 2) (Fin 2) F).det)⁻¹
-        = ((γ⁻¹ : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F).det := by
-      rw [Matrix.coe_units_inv, Matrix.det_nonsing_inv, Ring.inverse_eq_inv']
-    rw [hinv, Matrix.det_fin_two]
-    exact Subring.sub_mem _
-      (Subring.mul_mem _ (mem_range_of_glFin_globalPoints_mem F hγint 0 0).2
-        (mem_range_of_glFin_globalPoints_mem F hγint 1 1).2)
-      (Subring.mul_mem _ (mem_range_of_glFin_globalPoints_mem F hγint 0 1).2
-        (mem_range_of_glFin_globalPoints_mem F hγint 1 0).2)
-  have hdet0 : ((γ : Matrix (Fin 2) (Fin 2) F).det) ≠ 0 := (Matrix.isUnits_det_units γ).ne_zero
-  have hN1 : |(Algebra.norm ℚ ((γ : Matrix (Fin 2) (Fin 2) F).det) : ℝ)| = 1 := by
-    have h1 := abs_norm_eq_one_of_mem_range F hdet hdet' hdet0
-    rw [← Rat.cast_abs, h1, Rat.cast_one]
-  have hN2 : (1 : ℝ) ≤ |(Algebra.norm ℚ ((γ : Matrix (Fin 2) (Fin 2) F) 1 0) : ℝ)| :=
-    one_le_abs_norm_of_mem_range F (mem_range_of_glFin_globalPoints_mem F hγint 1 0).1 hγ
-  rw [map_mul]
-  refine (archHeight_globalPoints_mul_mul_archHeight_le F γ hγ _).trans ?_
-  rw [hN1, div_le_one (by positivity)]
-  exact one_le_pow₀ hN2
 
 end SiegelReduction
 

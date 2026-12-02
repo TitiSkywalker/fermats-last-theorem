@@ -149,11 +149,6 @@ theorem upkg_coeffEmb_ne_zero (L : Type*) [Field L] [Algebra ℚ L] {x : Laurent
   simp only [coeffEmb_coeff, HahnSeries.coeff_zero] at hn
   exact (map_eq_zero_iff _ (algebraMap ℚ L).injective).mp hn
 
-theorem upkg_u_ne_zero : upkg_u N q ≠ 0 := by
-  intro h
-  have h' := congrArg Subtype.val h
-  exact upkg_coeffEmb_ne_zero (AlgebraicClosure ℚ) (modularUnitSeries_ne_zero q) h'
-
 theorem upkg_atkinLehnerBar_u_mul_u (hqN : ¬ q ∣ N) :
     PlaceSpecialization.ProlongationTuple.atkinLehnerBar N q (upkg_u N q) * upkg_u N q
       = algebraMap (AlgebraicClosure ℚ) (modularFunctionFieldBar (N * q))

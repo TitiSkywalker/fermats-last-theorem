@@ -450,11 +450,6 @@ open scoped Classical
 variable {F : Type} [Field F] [NumberField F] {v : HeightOneSpectrum (𝓞 F)}
   {W : GL (Fin 2) (AdeleRing (𝓞 F) F) → ℂ}
 
-theorem addChar_apply_ne_zero {A : Type*} [AddGroup A] (ψ : AddChar A ℂ) (x : A) : ψ x ≠ 0 := fun h => by
-  have := ψ.map_add_eq_mul x (-x)
-  rw [add_neg_cancel, AddChar.map_zero_eq_one, h, zero_mul] at this
-  exact one_ne_zero this
-
 theorem apply_mul_placeEmbed_scalarPi_pow {π : v.adicCompletion F} (hπ : π ≠ 0) {om : ℂ}
     (hZ : ∀ g : GL (Fin 2) (AdeleRing (𝓞 F) F), W (g * placeEmbed F v (scalarPi π hπ)) = om * W g)
     (g : GL (Fin 2) (AdeleRing (𝓞 F) F)) (n : ℕ) :

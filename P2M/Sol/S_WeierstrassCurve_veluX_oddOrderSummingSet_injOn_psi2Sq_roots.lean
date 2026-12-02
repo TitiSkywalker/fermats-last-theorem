@@ -35,9 +35,6 @@ p2m_export "WeierstrassCurve.Affine.Point" "s18xOrZero"
 @[scoped simp] lemma s18xOrZero_neg (P : W.Point) : (-P).s18xOrZero = P.s18xOrZero := by
   cases P <;> rfl
 
-lemma s18coordsOrZero_fst (P : W.Point) : P.coordsOrZero.1 = P.s18xOrZero := by
-  cases P <;> rfl
-
 end Affine.Point
 p2m_reactivate "P2MW.S_WeierstrassCurve_veluX_oddOrderSummingSet_injOn_psi2Sq_roots.WeierstrassCurve.Affine P2MW.S_WeierstrassCurve_veluX_oddOrderSummingSet_injOn_psi2Sq_roots.WeierstrassCurve.Affine.Point"
 p2m_reactivate "P2MW.S_WeierstrassCurve_veluX_oddOrderSummingSet_injOn_psi2Sq_roots.WeierstrassCurve.Affine"

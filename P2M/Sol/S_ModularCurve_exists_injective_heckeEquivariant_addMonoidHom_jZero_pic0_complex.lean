@@ -52,8 +52,6 @@ def sigma : Qb →ₐ[ℚ] ℂ :=
 
 def sigmaR : Qb →+* ℂ := (sigma : Qb →ₐ[ℚ] ℂ).toRingHom
 
-theorem sigmaR_apply (a : Qb) : sigmaR a = sigma a := rfl
-
 theorem sigmaR_comp_algebraMap : sigmaR.comp (algebraMap ℚ Qb) = algebraMap ℚ ℂ :=
   sigma.comp_algebraMap
 
@@ -123,12 +121,6 @@ theorem phi_ne_zero {f : FQ M} (hf : f ≠ 0) : phi M f ≠ 0 :=
 @[reducible] def algQbFC : Algebra Qb (FC M) := ((algebraMap ℂ (FC M)).comp sigmaR).toAlgebra
 
 attribute [local instance] algQbC algF algQbFC
-
-theorem algebraMap_FQ_FC : algebraMap (FQ M) (FC M) = phi M := rfl
-
-theorem algebraMap_Qb_C : algebraMap Qb ℂ = sigmaR := rfl
-
-theorem algebraMap_Qb_FC (a : Qb) : algebraMap Qb (FC M) a = algebraMap ℂ (FC M) (sigmaR a) := rfl
 
 theorem isScalarTower_Qb_C_FC : IsScalarTower Qb ℂ (FC M) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl

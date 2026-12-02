@@ -46,15 +46,6 @@ theorem comap_branch_eq_maximalIdeal (W : ValuationSubring F) (γ : T →+* F) (
   have hmem : (⟨γ (ι a), hγW (ι a)⟩ : ↥W) = ⟨algebraMap (AlgebraicClosure ℚ) F a, hWA a⟩ := Subtype.ext (hγA a)
   rw [hmem]
 
-theorem map_maximalIdeal_le_branch (W : ValuationSubring F) (γ : T →+* F) (hγW : ∀ t, γ t ∈ W)
-    (ι : ↥A →+* T) (hγA : ∀ a : ↥A, γ (ι a) = algebraMap (AlgebraicClosure ℚ) F (a : AlgebraicClosure ℚ))
-    (hWA : ∀ a : ↥A, algebraMap (AlgebraicClosure ℚ) F (a : AlgebraicClosure ℚ) ∈ W)
-    (hW𝔪 : ∀ a : ↥A, (⟨algebraMap (AlgebraicClosure ℚ) F (a : AlgebraicClosure ℚ), hWA a⟩ : ↥W) ∈ IsLocalRing.maximalIdeal ↥W ↔
-      a ∈ IsLocalRing.maximalIdeal ↥A)
-    (𝔯 : Ideal T) (h𝔯def : ∀ t, t ∈ 𝔯 ↔ (⟨γ t, hγW t⟩ : ↥W) ∈ IsLocalRing.maximalIdeal ↥W) :
-    (IsLocalRing.maximalIdeal ↥A).map ι ≤ 𝔯 := by
-  rw [Ideal.map_le_iff_le_comap, comap_branch_eq_maximalIdeal W γ hγW ι hγA hWA hW𝔪 𝔯 h𝔯def]
-
 theorem mem_of_fraction (W : ValuationSubring F) (γ : T →+* F) (hγW : ∀ t, γ t ∈ W)
     (𝔯 : Ideal T) (h𝔯def : ∀ t, t ∈ 𝔯 ↔ (⟨γ t, hγW t⟩ : ↥W) ∈ IsLocalRing.maximalIdeal ↥W)
     (h : F) (a c : T) (hc : c ∉ 𝔯) (hfac : h * γ c = γ a) : h ∈ W := by

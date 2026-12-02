@@ -30,16 +30,6 @@ def iotaE (a : ℝ) : Ecx := (1 : ℂ) ⊗ₜ[ℝ] a
 theorem ridE_iotaE (a : ℝ) : ridE (iotaE a) = (a : ℂ) := by
   rw [iotaE, ridE_tmul, Complex.real_smul, mul_one]
 
-theorem ridE_symm_ofReal (a : ℝ) : ridE.symm (a : ℂ) = iotaE a := by
-  rw [← ridE_iotaE, RingEquiv.symm_apply_apply]
-
-theorem iotaE_eq_algebraMap (a : ℝ) : iotaE a = algebraMap ℝ Ecx a := rfl
-
-theorem iotaE_mul (a b : ℝ) : iotaE (a * b) = iotaE a * iotaE b := by
-  rw [iotaE_eq_algebraMap, iotaE_eq_algebraMap, iotaE_eq_algebraMap, map_mul]
-
-theorem iotaE_one : iotaE 1 = 1 := rfl
-
 theorem real_smul_eq (r : ℝ) (e : Ecx) : r • e = iotaE r * e := Algebra.smul_def r e
 
 scoped instance instIsScalarTowerEcx : IsScalarTower ℝ Ecx Ecx :=
@@ -66,10 +56,6 @@ theorem ridE_sigE (e : Ecx) : ridE (sigE e) = conj (ridE e) := by
 
 theorem sigE_iotaE (a : ℝ) : sigE (iotaE a) = iotaE a := by
   rw [iotaE, sigE_tmul, map_one]
-
-theorem sigE_sigE (e : Ecx) : sigE (sigE e) = e := by
-  apply ridE.injective
-  rw [ridE_sigE, ridE_sigE, Complex.conj_conj]
 
 theorem sigE_eq_self_iff (e : Ecx) : sigE e = e ↔ ∃ a : ℝ, e = iotaE a := by
   constructor
@@ -113,12 +99,6 @@ theorem trace_smul_M (r : ℝ) (X : Mcx) : Matrix.trace (r • X) = r • Matrix
   simp only [Matrix.trace, Matrix.diag_apply, Matrix.smul_apply, real_smul_eq, Finset.mul_sum]
 
 abbrev sigM : Mcx →+* Mcx := (sigE).mapMatrix
-
-theorem sigM_apply (X : Mcx) : sigM X = X.map sigE := rfl
-
-theorem sigM_sigM (X : Mcx) : sigM (sigM X) = X := by
-  ext i j
-  simp [sigE_sigE]
 
 theorem coe_sigmaGL (g : Gcx) :
     ((sigmaGL ℝ ℂ ℝ Complex.conjAe g : Gcx) : Mcx) = sigM (g : Mcx) := rfl
@@ -194,8 +174,6 @@ def scM (a : Ecx) : Mcx := Matrix.diagonal fun _ => a
 
 theorem scM_eq_smul_one (a : Ecx) : scM a = a • (1 : Mcx) :=
   (Matrix.smul_one_eq_diagonal a).symm
-
-theorem lamM_eq_scM (l : ℂ) : lamM l = scM (lamE l) := rfl
 
 theorem scM_comm (a : Ecx) (X : Mcx) : scM a * X = X * scM a := by
   rw [scM_eq_smul_one]

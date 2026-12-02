@@ -50,9 +50,6 @@ theorem gammaH_le_gamma1 (q M' : ℕ) [Fact q.Prime] [NeZero M'] :
 noncomputable def e4pow (t : ℕ) : ModularForm 𝒮ℒ (12 * (t : ℤ)) :=
   (ModularForm.E₄.pow (3 * t)).mcast (by push_cast; ring)
 
-theorem coe_e4pow (t : ℕ) : (e4pow t : UpperHalfPlane → ℂ) = (ModularForm.E₄ : UpperHalfPlane → ℂ) ^ (3 * t) := by
-  rw [e4pow, coe_mcast, ModularForm.coe_pow]
-
 theorem isIntegralQExp_e4pow (t : ℕ) : IsIntegralQExp (e4pow t) (eisenstein4 ^ (3 * t)) := by
   rw [IsIntegralQExp, e4pow, ModularForm.qExpansion_mcast, ModularForm.qExpansion_pow one_pos one_mem_strictPeriods_SL,
     ModularCurve.qExpansion_E4_eq_map_eisenstein4, map_pow]

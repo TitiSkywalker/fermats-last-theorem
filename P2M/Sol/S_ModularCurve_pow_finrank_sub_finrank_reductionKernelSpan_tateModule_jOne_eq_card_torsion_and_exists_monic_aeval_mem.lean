@@ -468,9 +468,6 @@ def redOne (M : ℕ) (P : ValuationSubring (AlgebraicClosure ℚ)) :
     JOne M →+ JOneC M (IsLocalRing.ResidueField P) :=
   reductionQExpModL P (CongruenceSubgroup.Gamma1 M)
 
-theorem redOne_apply (M : ℕ) (P : ValuationSubring (AlgebraicClosure ℚ)) (z : JOne M) :
-    redOne M P z = reductionQExpModL P (CongruenceSubgroup.Gamma1 M) z := rfl
-
 set_option maxHeartbeats 25600000 in
 
 theorem main_generic (M p : ℕ) [NeZero M] [Fact p.Prime] (hpM : ¬ p ∣ M)

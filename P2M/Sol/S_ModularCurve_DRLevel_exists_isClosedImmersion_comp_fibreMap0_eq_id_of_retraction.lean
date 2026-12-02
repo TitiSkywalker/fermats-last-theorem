@@ -36,12 +36,6 @@ p2m_export "ModularCurve.DRLevel" "R X toBase toBase0 fibre fibre0 fibreMap0"
 namespace SectionComp
 p2m_open "ModularCurve.DRLevel ModularCurve"
 
-theorem range_subset_of_isOpen {A : Type} [CommRing A] [IsLocalRing A] {Y : Scheme.{0}}
-    (f : Spec (CommRingCat.of A) ⟶ Y) {U : Set Y} (hU : IsOpen U)
-    (h : f (IsLocalRing.closedPoint A) ∈ U) : Set.range f ⊆ U := by
-  rintro _ ⟨x, rfl⟩
-  exact ((IsLocalRing.specializes_closedPoint x).map f.continuous).mem_open hU h
-
 section Chart
 
 variable (N : ℕ) [NeZero N] (q : ℕ) [Fact q.Prime] (κ : Type) [CommRing κ] [Algebra (R q) κ]
@@ -75,24 +69,6 @@ theorem isOpenImmersion_chart
     IsOpenImmersion c := by
   rw [← (isPullback_chart N q κ c hcfst hcsnd).isoPullback_hom_fst]
   infer_instance
-
-theorem mem_range_chart
-    (c : Spec (CommRingCat.of (κ ⊗[R q] ↥(chartAlgFin N q))) ⟶
-      pullback (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ))))
-    (hcfst : c ≫ pullback.fst _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeRight
-        (R := R q) (A := κ) (B := ↥(chartAlgFin N q))).toRingHom) ≫ ιFin N q)
-    (hcsnd : c ≫ pullback.snd _ _ =
-      Spec.map (CommRingCat.ofHom (Algebra.TensorProduct.includeLeftRingHom
-        (R := R q) (A := κ) (B := ↥(chartAlgFin N q)))))
-    (x : ↥(pullback (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ)))))
-    (hx : (pullback.fst (igusaTo N q) (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ)))) x ∈ Set.range (ιFin N q)) : x ∈ Set.range c := by
-  have H := isPullback_chart N q κ c hcfst hcsnd
-  have hx' : x ∈ Set.range (pullback.fst (pullback.fst (igusaTo N q)
-      (Spec.map (CommRingCat.ofHom (algebraMap (R q) κ)))) (ιFin N q)) := by
-    rw [Scheme.Pullback.range_fst]; exact hx
-  obtain ⟨t, rfl⟩ := hx'
-  exact ⟨H.isoPullback.inv t, by rw [← Scheme.Hom.comp_apply, H.isoPullback_inv_fst]⟩
 
 end Chart
 

@@ -45,16 +45,6 @@ def frickeGL [NeZero M] : GL (Fin 2) ℝ :=
 theorem val_frickeGL [NeZero M] :
     ((frickeGL M : GL (Fin 2) ℝ) : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0] := rfl
 
-theorem det_frickeGL [NeZero M] : ((frickeGL M).det : ℝ) = M := by
-  rw [Matrix.GeneralLinearGroup.val_det_apply, val_frickeGL, Matrix.det_fin_two_of]; ring
-
-theorem det_frickeGL_pos [NeZero M] : 0 < ((frickeGL M).det : ℝ) := by
-  rw [det_frickeGL]; exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne M)
-
-theorem eq_frickeGL [NeZero M] {W : GL (Fin 2) ℝ}
-    (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0]) : W = frickeGL M :=
-  Units.ext (by rw [hW]; rfl)
-
 theorem mapGL_eq_coe (γ : SL(2, ℤ)) : Matrix.SpecialLinearGroup.mapGL ℝ γ = (γ : GL (Fin 2) ℝ) := rfl
 
 theorem frickeGL_mul_mul_inv [NeZero M] (γ : SL(2, ℤ)) (h : (M : ℤ) ∣ γ 1 0) :
@@ -190,9 +180,6 @@ theorem qC_smul {k : ℤ} (c : ℂ) (f : ModularForm (ΓGL Γ) k) :
   rw [qC, qC, ModularForm.qExpansion_smul one_pos (one_mem_strictPeriods_of_T_mem hT) c f,
     ← HahnSeries.ofPowerSeries_C, ← map_mul, PowerSeries.smul_eq_C_mul]
 
-theorem qC_neg {k : ℤ} (f : ModularForm (ΓGL Γ) k) : qC (-⇑f) = -qC f := by
-  rw [qC, qC, ModularForm.qExpansion_neg one_pos (one_mem_strictPeriods_of_T_mem hT) f, map_neg]
-
 theorem qC_eq_zero_iff {k : ℤ} (f : ModularForm (ΓGL Γ) k) : qC f = 0 ↔ f = 0 := by
   rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos (one_mem_strictPeriods_of_T_mem hT) f]
   exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
@@ -235,11 +222,6 @@ theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
   simp [intSeriesC]
 
-omit hT in
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
-  simp [intSeriesC]
-
 theorem mul_mem_ratios {a b : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ)
     (hb : b ∈ intFormRatiosC ℚ Γ) : a * b ∈ intFormRatiosC ℚ Γ := by
   obtain ⟨k₁, f₁, g₁, pf₁, pg₁, hf₁, hg₁, hg₁0, rfl⟩ := ha
@@ -268,14 +250,6 @@ theorem add_mem_ratios {a b : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ 
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul,
       div_add_div _ _ hg₁0 hg₂0]
-
-theorem neg_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) :
-    -a ∈ intFormRatiosC ℚ Γ := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos (one_mem_strictPeriods_of_T_mem hT) f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 omit hT in
 theorem inv_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) :
@@ -419,14 +393,6 @@ theorem frickeGL_mul_heckeDiag :
     val_frickeGL]
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_two]
 
-theorem heckeDiag_mul_frickeGL :
-    ModularForm.heckeDiagMatrix ℓ * frickeGL (M * ℓ) =
-      frickeGL M * scalarGL (ℓ : ℝ) (by exact_mod_cast NeZero.ne ℓ) := by
-  ext i j
-  simp only [Matrix.GeneralLinearGroup.coe_mul, ModularForm.val_heckeDiagMatrix (NeZero.ne ℓ),
-    val_frickeGL, val_scalarGL]
-  fin_cases i <;> fin_cases j <;> (simp [Matrix.mul_apply, Fin.sum_univ_two]; try ring)
-
 theorem slash_frickeGL_mul (k : ℤ) (φ : ℍ → ℂ) :
     φ ∣[k] frickeGL (M * ℓ) =
       (fun _ => ((ℓ : ℂ) ^ (k - 1))) * fun τ => (φ ∣[k] frickeGL M) (ModularForm.heckeDiagMatrix ℓ • τ) := by
@@ -531,10 +497,6 @@ theorem rep_mul {X Y : LaurentSeries ℂ} {k₁ k₂ : ℤ} {f₁ g₁ : Modular
   rw [ModularForm.coe_mul, ModularForm.coe_mul, qC_mul hT, qC_mul hT]
   linear_combination qC ⇑f₂ * h₁ + X * qC ⇑g₁ * h₂
 
-theorem rep_neg {X : LaurentSeries ℂ} {k : ℤ} {f g : ModularForm (ΓGL Γ) k} (h : X * qC g = qC f) :
-    (-X) * qC g = qC (⇑(-f)) := by
-  rw [ModularForm.coe_neg, qC_neg hT, ← h]; ring
-
 omit hT in
 
 theorem rep_inv {X : LaurentSeries ℂ} {k : ℤ} {f g : ModularForm (ΓGL Γ) k} (h : X * qC g = qC f)
@@ -588,14 +550,6 @@ theorem coe_slashForm_mul {k₁ k₂ : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamm
     ⇑((slashForm γ hγ f).mul (slashForm γ hγ g)) = ⇑(f.mul g) ∣[k₁ + k₂] (γ : GL (Fin 2) ℝ) := by
   simp only [coe_slashForm, ModularForm.coe_mul, ← ModularForm.SL_slash]
   exact (ModularForm.mul_slash_SL2 k₁ k₂ γ f g).symm
-
-theorem coe_slashForm_add {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f g : ModularForm (ΓGL (CohCarrier.GammaH M H)) k) :
-    ⇑(slashForm γ hγ f + slashForm γ hγ g) = ⇑(f + g) ∣[k] (γ : GL (Fin 2) ℝ) := by
-  simp only [coe_slashForm, ModularForm.coe_add, SlashAction.add_slash]
-
-theorem coe_slashForm_neg {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M) (f : ModularForm (ΓGL (CohCarrier.GammaH M H)) k) :
-    ⇑(-slashForm γ hγ f) = ⇑(-f) ∣[k] (γ : GL (Fin 2) ℝ) := by
-  simp only [coe_slashForm, ModularForm.coe_neg, SlashAction.neg_slash]
 
 theorem slashForm_ne_zero {k : ℤ} (γ : SL(2, ℤ)) (hγ : γ ∈ Gamma0 M)
     {f : ModularForm (ΓGL (CohCarrier.GammaH M H)) k} (hf : f ≠ 0) : slashForm γ hγ f ≠ 0 := by
@@ -674,15 +628,6 @@ theorem DiaP.mul {x y : LBC (CohCarrier.GammaH M H)} (hx : DiaP ι D γ hγ x) (
       (coe_slashForm_mul γ hγ f₁ f₂).symm
     rw [e1, e2]
     exact rep_mul hT' hD₁ hD₂
-
-theorem DiaP.neg {x : LBC (CohCarrier.GammaH M H)} (hx : DiaP ι D γ hγ x) : DiaP ι D γ hγ (-x) := by
-  obtain ⟨k, f, g, hg, h, hD⟩ := hx
-  refine ⟨k, -f, g, hg, ?_, ?_⟩
-  · rw [IntermediateField.coe_neg, map_neg]; exact rep_neg hT' h
-  · rw [map_neg, IntermediateField.coe_neg, map_neg]
-    have e : ⇑(slashForm γ hγ (-f)) = ⇑(-slashForm γ hγ f) := (coe_slashForm_neg γ hγ f).symm
-    rw [e]
-    exact rep_neg hT' hD
 
 theorem DiaP.zero : DiaP ι D γ hγ 0 := by
   refine ⟨0, 0, 1, ?_, ?_, ?_⟩

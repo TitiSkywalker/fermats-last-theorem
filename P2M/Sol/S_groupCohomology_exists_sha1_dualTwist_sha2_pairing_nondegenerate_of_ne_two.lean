@@ -219,7 +219,6 @@ theorem iotaW_spec (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)ˣ)
   · exact finSingle_apply_of_ne F w w' hw' x
   · rfl
 
-theorem coe_iotaW_fst (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)ˣ) : ((iotaW F w x : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).1 = 1 := rfl
 theorem coe_iotaW_snd_apply (w : HeightOneSpectrum (𝓞 F)) (x : (w.adicCompletion F)ˣ) (w' : HeightOneSpectrum (𝓞 F)) :
     ((iotaW F w x : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F).2 w' = finSingle F w x w' := rfl
 
@@ -239,15 +238,6 @@ variable (E F : Type) [Field E] [Field F] [NumberField F] [Algebra E F]
 
 @[reducible] noncomputable def idelesAction (D : IdeleGaloisDescent (𝓞 F) E F) : MulDistribMulAction (F ≃ₐ[E] F) (AdeleRing (𝓞 F) F)ˣ :=
   MulDistribMulAction.compHom _ D.unitsAct
-
-theorem idelesAction_smul (D : IdeleGaloisDescent (𝓞 F) E F) (g : F ≃ₐ[E] F) (x : (AdeleRing (𝓞 F) F)ˣ) :
-    (letI := idelesAction E F D; g • x) = D.unitsAct g x := rfl
-
-noncomputable def idelesToClassRepHom (D : IdeleGaloisDescent (𝓞 F) E F) :
-    letI := idelesAction E F D; letI := D.classMulDistribMulAction;
-    Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (AdeleRing (𝓞 F) F)ˣ ⟶ Rep.ofMulDistribMulAction (F ≃ₐ[E] F) (IdeleClassGroup (𝓞 F) F) :=
-  letI := idelesAction E F D; letI := D.classMulDistribMulAction;
-  repHomOfMulEquivariant (QuotientGroup.mk' (principalIdeles (𝓞 F) F)) fun g x => rfl
 
 end actions
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
@@ -274,9 +264,6 @@ theorem incl_proj_of_ne {i j : ι} (h : i ≠ j) : incl Fm i ≫ RepPi.proj Fm j
   rw [incl, RepPi.lift_proj, dif_neg h]
 
 theorem proj_eqToHom {i j : ι} (h : i = j) : RepPi.proj Fm i ≫ eqToHom (congrArg Fm h) = RepPi.proj Fm j := by
-  subst h; simp
-
-theorem eqToHom_incl {i j : ι} (h : i = j) : eqToHom (congrArg Fm h) ≫ incl Fm j = incl Fm i := by
   subst h; simp
 
 theorem sum_proj_incl [Fintype ι] : ∑ i, RepPi.proj Fm i ≫ incl Fm i = 𝟙 (RepPi.obj Fm) := by
@@ -318,26 +305,6 @@ noncomputable def rHom : NumberField.SArchIdele.obj ℚ ↥F (Sq S) ⟶ RepPi.ob
 theorem rHom_proj (v : extArithIndex S) :
     rHom S F ≫ RepPi.proj (J0fam S F) v = NumberField.SArchIdele.proj ℚ ↥F (Sq S) (eIdx S v) ≫ eqToHom (J0fam_eq_fibre S F v).symm :=
   RepPi.lift_proj _ _ v
-
-theorem rHom_proj_inr (q : ↥S) :
-    rHom S F ≫ RepPi.proj (J0fam S F) (Sum.inr q) = (NumberField.SArchIdele.proj ℚ ↥F (Sq S) (Sum.inl (eS S q)) : _ ⟶ J0fam S F (Sum.inr q)) := by
-  rw [rHom_proj]
-  exact (congrArg (NumberField.SArchIdele.proj ℚ ↥F (Sq S) (Sum.inl (eS S q)) ≫ ·) (eqToHom_refl _ _)).trans (Category.comp_id _)
-
-theorem rHom_proj_inl (u : Unit) :
-    rHom S F ≫ RepPi.proj (J0fam S F) (Sum.inl u) = (NumberField.SArchIdele.proj ℚ ↥F (Sq S) (Sum.inr default) : _ ⟶ J0fam S F (Sum.inl u)) := by
-  rw [rHom_proj]
-  exact (congrArg (NumberField.SArchIdele.proj ℚ ↥F (Sq S) (Sum.inr default) ≫ ·) (eqToHom_refl _ _)).trans (Category.comp_id _)
-
-theorem rHom_hom_apply_inr (x : NumberField.SArchIdele.obj ℚ ↥F (Sq S)) (q : ↥S) :
-    (rHom S F).hom x (Sum.inr q) = (x (Sum.inl (eS S q)) : J0fam S F (Sum.inr q)) := by
-  have := congrArg (fun φ => φ.hom x) (rHom_proj_inr S F q)
-  exact this
-
-theorem rHom_hom_apply_inl (x : NumberField.SArchIdele.obj ℚ ↥F (Sq S)) (u : Unit) :
-    (rHom S F).hom x (Sum.inl u) = (x (Sum.inr default) : J0fam S F (Sum.inl u)) := by
-  have := congrArg (fun φ => φ.hom x) (rHom_proj_inl S F u)
-  exact this
 
 noncomputable def rInv : RepPi.obj (J0fam S F) ⟶ NumberField.SArchIdele.obj ℚ ↥F (Sq S) :=
   RepPi.lift _ fun i => RepPi.proj (J0fam S F) ((eIdx S).symm i) ≫
@@ -459,16 +426,11 @@ noncomputable def LIlin : ↥(NumberField.SArchIdele.obj ℚ F Sℚ) →ₗ[ℤ]
       rw [h]
       exact (congrArg Φ (int_smul_eq_zsmul (NumberField.SIdele.obj ℚ F Sℚ).hV2 n _)).trans (map_zsmul Φ n _))
 
-theorem LIlin_apply (x : NumberField.SArchIdele.obj ℚ F Sℚ) : LIlin F Sℚ Φ x = Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom x) := rfl
-
 noncomputable def LI : NumberField.SArchIdele.obj ℚ F Sℚ ⟶ Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) (AdeleRing (𝓞 F) F)ˣ :=
   Rep.ofHom ⟨LIlin F Sℚ Φ, fun g => LinearMap.ext fun x => by
       change Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom ((NumberField.SArchIdele.obj ℚ F Sℚ).ρ g x)) =
         (Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) (AdeleRing (𝓞 F) F)ˣ).ρ g (Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom x))
       rw [Rep.hom_comm_apply, hΦeq, Rep.ofMulDistribMulAction_ρ_apply_apply, hactI]⟩
-
-theorem LI_hom_apply (x : NumberField.SArchIdele.obj ℚ F Sℚ) :
-    (LI F Sℚ D hactI Φ hΦeq).hom x = Φ ((NumberField.SArchIdele.toSIdele ℚ F Sℚ).hom x) := rfl
 
 noncomputable def LS : NumberField.SArchIdele.obj ℚ F Sℚ ⟶ Rep.ofMulDistribMulAction (F ≃ₐ[ℚ] F) (SIdeleClassGroup (𝓞 F) F T) :=
   LI F Sℚ D hactI Φ hΦeq ≫ qI F D hactI hact ≫ qS F D T hact hactS
@@ -935,8 +897,6 @@ noncomputable scoped instance fintype_Bof : Fintype (Bof M F) :=
 noncomputable def betaOf : Bof M F →+ M.dualTwist (cycloChar p) :=
   (Representation.invariants ((M.dualTwist (cycloChar p)).ρ.comp (Usub F).subtype)).subtype.toAddMonoidHom
 
-theorem betaOf_apply (b : Bof M F) : betaOf M F b = ((show ↥(Representation.invariants ((M.dualTwist (cycloChar p)).ρ.comp (Usub F).subtype)) from b) : M.dualTwist (cycloChar p)) := rfl
-
 theorem betaOf_injective : Function.Injective (betaOf M F) := Subtype.val_injective
 
 theorem betaOf_bijective (hFM' : ∀ s ∈ F.fixingSubgroup, ∀ m : M.dualTwist (cycloChar p), (M.dualTwist (cycloChar p)).ρ s m = m) :
@@ -1071,9 +1031,6 @@ variable {G : Type} [Group G] [Fintype G] {C C' : Rep ℤ G} (q : C ⟶ C')
 noncomputable def qH (H : Subgroup G) : groupCohomology (Rep.res H.subtype C) 2 ≃+ groupCohomology (Rep.res H.subtype C') 2 :=
   AddEquiv.ofBijective ((groupCohomology.functor ℤ ↥H 2).map ((Rep.resFunctor H.subtype).map q)).hom.toAddMonoidHom (hq H)
 
-theorem qH_apply (H : Subgroup G) (x : groupCohomology (Rep.res H.subtype C) 2) :
-    qH q hq H x = (groupCohomology.map (MonoidHom.id ↥H) ((Rep.resFunctor H.subtype).map q) 2).hom x := rfl
-
 noncomputable abbrev res2 (X : Rep ℤ G) (H : Subgroup G) : groupCohomology X 2 →+ groupCohomology (Rep.res H.subtype X) 2 :=
   (groupCohomology.map H.subtype (𝟙 (Rep.res H.subtype X)) 2).hom.toAddMonoidHom
 
@@ -1150,9 +1107,6 @@ theorem inv'_apply (H : Subgroup G) (x : groupCohomology (Rep.res H.subtype C) 2
 include hinjG in
 theorem invG'_injective : Function.Injective (invG' q hq invG inv hinj hrangeG hrange hii) :=
   hinjG.comp (qG q hq invG inv hinj hrangeG hrange hii).symm.injective
-
-include hinj in
-theorem inv'_injective (H : Subgroup G) : Function.Injective (inv' q hq inv H) := (hinj H).comp (qH q hq H).symm.injective
 
 include hrangeG in
 theorem invG'_range (t : AddCircle (1 : ℚ)) : t ∈ (invG' q hq invG inv hinj hrangeG hrange hii).range ↔ Nat.card G • t = 0 := by
@@ -1372,57 +1326,10 @@ scoped instance : Module.Free ℤ (Rep.relationCarrier (Bof M F)) := by
   haveI : Fintype (↥F ≃ₐ[ℚ] ↥F) := Fintype.ofFinite _
   exact Rep.moduleFree_relationCarrier (Bof M F)
 
-theorem hT_F : ((seqF S F).map (ihom (RB M F))).ShortExact :=
-  Rep.shortExact_map_ihom_of_free (Rep.relationCarrier (Bof M F)) (Rep.relationRepInt (Bof M F)) (seqF_shortExact S F)
-
-noncomputable def dYF : (RB M F ⟶ (seqF S F).X₃) →+ H1 ((ihom (RB M F)).obj (seqF S F).X₁) :=
-  ((groupCohomology.δ (hT_F S M F) 0 1 rfl).hom.toAddMonoidHom.comp
-    (groupCohomology.H0Iso ((ihom (RB M F)).obj (seqF S F).X₃)).inv.hom.toAddMonoidHom).comp
-    (Representation.linHom.invariantsEquivRepHom (RB M F) (seqF S F).X₃).symm.toLinearMap.toAddMonoidHom
-
-theorem dYF_apply (t : RB M F ⟶ (seqF S F).X₃) : dYF S M F t = (groupCohomology.δ (hT_F S M F) 0 1 rfl).hom
-    ((groupCohomology.H0Iso ((ihom (RB M F)).obj (seqF S F).X₃)).inv ((Representation.linHom.invariantsEquivRepHom (RB M F) (seqF S F).X₃).symm t)) := rfl
-
-theorem hLESa_F (x : H1 ((ihom (RB M F)).obj (seqF S F).X₁))
-    (hx : (groupCohomology.map (MonoidHom.id _) ((ihom (RB M F)).map (seqF S F).f) 1).hom x = 0) : ∃ t, dYF S M F t = x :=
-  Rep.exists_delta_hom_eq_of_map_ihom_map_eq_zero (RB M F) (hT_F S M F) x hx
-
-theorem hLESb_F (t : RB M F ⟶ (seqF S F).X₃) (ht : dYF S M F t = 0) : ∃ s : RB M F ⟶ (seqF S F).X₂, t = s ≫ (seqF S F).g :=
-  Rep.exists_eq_comp_of_delta_hom_eq_zero (RB M F) (hT_F S M F) t ht
-
-theorem hLESc_F (s : RB M F ⟶ (seqF S F).X₂) : dYF S M F (s ≫ (seqF S F).g) = 0 :=
-  Rep.delta_hom_comp_eq_zero (RB M F) (hT_F S M F) s
-
 include hFS in
 theorem hπlev_F : ∃ F' : IntermediateField ℚ (AlgebraicClosure ℚ), F'.IsUnramifiedOutside S ∧
     ∀ s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, s ∈ F'.fixingSubgroup → AlgEquiv.restrictNormalHom ↥F s = 1 :=
   ⟨F, hFS, fun s hs => restrictNormalHom_eq_one_of_mem F s hs⟩
-
-def hdiv_F := NumberField.SUnits.exists_ihom_extension_fixed_of_sLevel_of_injective S hpS (Sq S) (coe_Sq S) F hFS
-    (Rep.relationModuleInt.ι (Bof M F)) (Rep.freeCover (Bof M F)) (relationModuleInt_ι_injective (Bof M F)) (exact_ι_freeCover (Bof M F))
-    (freeCover_surjective (Bof M F)) (Bof_torsion M F) (iotaE F (Sq S)) (toMul_iotaE F (Sq S))
-
-include hpS hFS hFM' in
-
-theorem exists_LE2_F : ∃ Λ : H1 ((ihom (RB M F)).obj (NumberField.SUnits.sUnitsRep ℚ ↥F (Sq S))) →+ continuousH2S S M,
-    IsGlobalBridge₂ S (AlgEquiv.restrictNormalHom ↥F) (Rep.relationModuleInt.ι (Bof M F)) (Rep.freeCover (Bof M F))
-      (A := Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)) (iotaE F (Sq S)) (kappa M ζ hζ (Bof M F) (betaOf M F)) Λ := by
-  have hκeq := kappa_equivariant M ζ hζ (AlgEquiv.restrictNormalHom ↥F) (Bof M F) (betaOf M F) (betaOf_equivariant M F)
-  have hκ := kappa_perfect M ζ hζ (Bof M F) (betaOf M F) (betaOf_bijective M F hFM') (Bof_torsion M F)
-  have hdiv := hdiv_F S hpS M F hFS
-  exact groupCohomology.exists_isGlobalBridge2 S (AlgEquiv.restrictNormalHom ↥F) (hπlev_F S F hFS)
-    (Rep.relationModuleInt.ι (Bof M F)) (Rep.freeCover (Bof M F)) (exact_ι_freeCover (Bof M F)) (freeCover_surjective (Bof M F))
-    (X := NumberField.SUnits.sUnitsRep ℚ ↥F (Sq S)) (A := Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ))
-    (iotaE F (Sq S)) (iotaE_injective F (Sq S)) (iotaE_equivariant F (Sq S))
-    (p := p) (M := M) (kappa M ζ hζ (Bof M F) (betaOf M F)) hκeq hκ hdiv
-
-noncomputable def LE2F : H1 ((ihom (RB M F)).obj (NumberField.SUnits.sUnitsRep ℚ ↥F (Sq S))) →+ continuousH2S S M :=
-  (exists_LE2_F S hpS M ζ hζ F hFS hFM').choose
-
-include hpS hFS hFM' in
-theorem LE2F_spec : IsGlobalBridge₂ S (AlgEquiv.restrictNormalHom ↥F) (Rep.relationModuleInt.ι (Bof M F)) (Rep.freeCover (Bof M F))
-      (A := Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)) (iotaE F (Sq S)) (kappa M ζ hζ (Bof M F) (betaOf M F)) (LE2F S hpS M ζ hζ F hFS hFM') :=
-  (exists_LE2_F S hpS M ζ hζ F hFS hFM').choose_spec
 
 end leveldefsM
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
@@ -1596,13 +1503,6 @@ noncomputable def eSigma : Additive (AlgebraicClosure ℚ)ˣ →+ Additive (Padi
   (MonoidHom.toAdditive (Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q))).comp
     ((Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)).ρ σ).toAddMonoidHom
 
-theorem toMul_eSigma (x : Additive (AlgebraicClosure ℚ)ˣ) :
-    Additive.toMul (eSigma q σ x) = Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q)
-      (Additive.toMul ((Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)).ρ σ x)) := rfl
-
-theorem toMul_eSigma_ofMul (u : (AlgebraicClosure ℚ)ˣ) :
-    Additive.toMul (eSigma q σ (Additive.ofMul u)) = Units.map (padicEmbedding q : AlgebraicClosure ℚ →* PadicAlgCl q) (σ • u) := rfl
-
 theorem coe_toMul_eSigma_ofMul (u : (AlgebraicClosure ℚ)ˣ) :
     ((Additive.toMul (eSigma q σ (Additive.ofMul u)) : (PadicAlgCl q)ˣ) : PadicAlgCl q) = padicEmbedding q (σ (u : AlgebraicClosure ℚ)) := rfl
 
@@ -1755,26 +1655,12 @@ noncomputable def LamQ : (Rep.res (DQ F q).subtype (RB M F) ⟶ XQ F q) →+ H1 
 
 def LamQ_spec := (exists_LamQ M ζ hζ F hFM' q).choose_spec
 
-def LamQ_bridge := (LamQ_spec M ζ hζ F hFM' q).1
-theorem LamQ_ker : ∀ φ, LamQ M ζ hζ F hFM' q φ = 0 ↔ ∃ χ : Rep.res (DQ F q).subtype (Rep.free ℤ (↥F ≃ₐ[ℚ] ↥F) (Bof M F)) ⟶ XQ F q,
-    (Rep.resFunctor (DQ F q).subtype).map (Rep.relationModuleInt.ι (Bof M F)) ≫ χ = φ := (LamQ_spec M ζ hζ F hFM' q).2.1
 theorem LamQ_mem : ∀ φ, LamQ M ζ hζ F hFM' q φ ∈ continuousH1 (primeLocalToGlobal q) (Rep.res (primeLocalToGlobal q) M) :=
   (LamQ_spec M ζ hζ F hFM' q).2.2.1
-theorem LamQ_surj : ∀ y ∈ continuousH1 (primeLocalToGlobal q) (Rep.res (primeLocalToGlobal q) M), ∃ φ, LamQ M ζ hζ F hFM' q φ = y :=
-  (LamQ_spec M ζ hζ F hFM' q).2.2.2
-
 noncomputable def LamQc : (Rep.res (DQ F q).subtype (RB M F) ⟶ XQ F q) →+ ↥(continuousH1 (primeLocalToGlobal q) (Rep.res (primeLocalToGlobal q) M)) :=
   (LamQ M ζ hζ F hFM' q).codRestrict (continuousH1 (primeLocalToGlobal q) (Rep.res (primeLocalToGlobal q) M)).toAddSubgroup (LamQ_mem M ζ hζ F hFM' q)
 
 @[scoped simp] theorem coe_LamQc (φ) : (LamQc M ζ hζ F hFM' q φ : H1 (Rep.res (primeLocalToGlobal q) M)) = LamQ M ζ hζ F hFM' q φ := rfl
-
-theorem LamQc_surjective : Function.Surjective (LamQc M ζ hζ F hFM' q) := by
-  intro y; obtain ⟨φ, hφ⟩ := LamQ_surj M ζ hζ F hFM' q y.1 y.2; exact ⟨φ, Subtype.ext hφ⟩
-
-theorem LamQc_ker (φ) : LamQc M ζ hζ F hFM' q φ = 0 ↔ ∃ χ : Rep.res (DQ F q).subtype (Rep.free ℤ (↥F ≃ₐ[ℚ] ↥F) (Bof M F)) ⟶ XQ F q,
-    (Rep.resFunctor (DQ F q).subtype).map (Rep.relationModuleInt.ι (Bof M F)) ≫ χ = φ := by
-  rw [← LamQ_ker M ζ hζ F hFM' q]
-  exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
 
 end LamQ
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
@@ -1795,8 +1681,6 @@ def powZ : ZMod p →+ Additive Rˣ where
   map_add' a b := by
     rw [← ofMul_mul, ← pow_add, ZMod.val_add, ← pow_eq_pow_mod _ hu]
 
-theorem toMul_powZ (a : ZMod p) : Additive.toMul (powZ u hu a) = u ^ a.val := rfl
-
 end powZ
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
 
@@ -1809,8 +1693,6 @@ variable {p : ℕ} [Fact p.Prime] (M : Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ
 
 noncomputable def zetaF : (↥F)ˣ :=
   Units.mk0 ⟨ζ, hζF⟩ (fun h => (hζ.ne_zero p_ne_zero') (congrArg Subtype.val h :))
-
-theorem coe_zetaF : ((zetaF ζ hζ F hζF : (↥F)ˣ) : ↥F) = ⟨ζ, hζF⟩ := rfl
 
 theorem map_zetaF : Units.map (algebraMap ↥F (AlgebraicClosure ℚ) : ↥F →* AlgebraicClosure ℚ) (zetaF ζ hζ F hζF) = zetaU ζ hζ :=
   Units.ext (by rw [Units.coe_map, coe_zetaU]; rfl)
@@ -2063,8 +1945,6 @@ theorem hLESb' (t : Rep.relationModuleInt B ⟶ (seqF S F).X₃) (ht : dY' S F B
 theorem hLESc' (s : Rep.relationModuleInt B ⟶ (seqF S F).X₂) : dY' S F B (s ≫ (seqF S F).g) = 0 :=
   Rep.delta_hom_comp_eq_zero (Rep.relationModuleInt B) (hT' S F B) s
 
-theorem torsion_of_smul (b : B) : p • b = 0 → p • b = 0 := id
-
 def hdiv' := NumberField.SUnits.exists_ihom_extension_fixed_of_sLevel_of_injective S hpS (Sq S) (coe_Sq S) F hFS
     (Rep.relationModuleInt.ι B) (Rep.freeCover B) (relationModuleInt_ι_injective B) (exact_ι_freeCover B)
     (freeCover_surjective B) hB (iotaE F (Sq S)) (toMul_iotaE F (Sq S))
@@ -2185,7 +2065,6 @@ noncomputable def LamInf : (Rep.res (DInf F).subtype (Rep.relationModuleInt B) �
   (exists_LamInf M ζ hζ F hζF B β hβeq hβ hB).choose
 
 def LamInf_spec := (exists_LamInf M ζ hζ F hζF B β hβeq hβ hB).choose_spec
-def LamInf_bridge := (LamInf_spec M ζ hζ F hζF B β hβeq hβ hB).1
 theorem LamInf_ker : ∀ φ, LamInf M ζ hζ F hζF B β hβeq hβ hB φ = 0 ↔ ∃ χ : Rep.res (DInf F).subtype (Rep.free ℤ (↥F ≃ₐ[ℚ] ↥F) B) ⟶ XInf F,
     (Rep.resFunctor (DInf F).subtype).map (Rep.relationModuleInt.ι B) ≫ χ = φ := (LamInf_spec M ζ hζ F hζF B β hβeq hβ hB).2.1
 theorem LamInf_mem : ∀ φ, LamInf M ζ hζ F hζF B β hβeq hβ hB φ ∈ continuousH1 archimedeanLoc (Rep.res archimedeanLoc M) :=
@@ -2226,9 +2105,6 @@ noncomputable def LamV : ∀ v : extArithIndex S,
     (Rep.res (Dv S F v).subtype (Rep.relationModuleInt B) ⟶ Yv S F v) →+ ↥(continuousH1 (extArithLoc S v) (Rep.res (extArithLoc S v) M))
   | Sum.inl _ => LamInfc M ζ hζ F hζF B β hβeq hβ hB
   | Sum.inr q => LamQc' M ζ hζ F B β hβeq hβ hB q.1
-
-theorem LamV_inl (u : Unit) : LamV S M ζ hζ F hζF B β hβeq hβ hB (Sum.inl u) = LamInfc M ζ hζ F hζF B β hβeq hβ hB := rfl
-theorem LamV_inr (q : ↥S) : LamV S M ζ hζ F hζF B β hβeq hβ hB (Sum.inr q) = LamQc' M ζ hζ F B β hβeq hβ hB q.1 := rfl
 
 theorem LamV_surjective : ∀ v, Function.Surjective (LamV S M ζ hζ F hζF B β hβeq hβ hB v)
   | Sum.inl _ => LamInfc_surjective M ζ hζ F hζF B β hβeq hβ hB
@@ -2273,20 +2149,6 @@ theorem LJ1_surjective : Function.Surjective (LJ1 S M ζ hζ F hζF B β hβeq h
   refine ⟨s0 ≫ rInv S F, funext fun v => ?_⟩
   rw [LJ1_apply, Category.assoc, rInv_rHom, Category.comp_id]
   exact hs0 v
-
-theorem LJ1_eq_zero_iff (s : Rep.relationModuleInt B ⟶ NumberField.SArchIdele.obj ℚ ↥F (Sq S)) :
-    LJ1 S M ζ hζ F hζF B β hβeq hβ hB s = 0 ↔ ∃ χ : Rep.free ℤ (↥F ≃ₐ[ℚ] ↥F) B ⟶ NumberField.SArchIdele.obj ℚ ↥F (Sq S),
-      s = Rep.relationModuleInt.ι B ≫ χ := by
-  have h := (SHAPIRO_F S M ζ hζ F hζF B β hβeq hβ hB).2 (s ≫ rHom S F)
-  constructor
-  · intro h0
-    obtain ⟨χ, hχ⟩ := h.1 (fun v => by have := congrFun h0 v; exact this)
-    refine ⟨χ ≫ rInv S F, ?_⟩
-    rw [← Category.assoc, ← hχ, Category.assoc, rHom_rInv, Category.comp_id]
-  · rintro ⟨χ, rfl⟩
-    funext v
-    have := h.2 ⟨χ ≫ rHom S F, by rw [Category.assoc]⟩
-    exact this v
 
 end LJ1
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
@@ -2487,11 +2349,6 @@ p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondeg
 section uQ
 variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes) (q : ↥S) (ζ : AlgebraicClosure ℚ) (hζ : IsPrimitiveRoot ζ p)
 
-noncomputable def uQ : (ZMod p)ˣ :=
-  (NumberField.PlaceDecomp.exists_unit_inv_map_delta_res_eq_theta_localBridge S q ζ hζ).choose
-
-def uQ_spec := (NumberField.PlaceDecomp.exists_unit_inv_map_delta_res_eq_theta_localBridge S q ζ hζ).choose_spec
-
 end uQ
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
 
@@ -2561,10 +2418,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes)
 
 local instance factPrimesL (q : Nat.Primes) : Fact ((q : ℕ)).Prime := ⟨q.2⟩
 
-noncomputable def uV : extArithIndex S → (ZMod p)ˣ
-  | Sum.inl _ => 1
-  | Sum.inr q => uQ S q ζ hζ
-
 variable
   (θ : ∀ v : extArithIndex S,
     continuousH1 (extArithLoc S v) (Rep.res (extArithLoc S v) M) →ₗ[ZMod p]
@@ -2627,12 +2480,6 @@ noncomputable def preInv : ((ihom (Rep.res π P)).obj A) →+ ((ihom (Rep.res π
   map_zero' := LinearMap.zero_comp _
   map_add' _ _ := LinearMap.add_comp _ _ _
 
-theorem preHom_apply (χ : (ihom (Rep.res π P')).obj A) (x : P) :
-    LinearMap.toAddMonoidHom (preHom π e A χ) x = LinearMap.toAddMonoidHom χ (e.hom.hom x) := rfl
-
-theorem preInv_apply (χ : (ihom (Rep.res π P)).obj A) (x : P') :
-    LinearMap.toAddMonoidHom (preInv π e A χ) x = LinearMap.toAddMonoidHom χ (e.inv.hom x) := rfl
-
 theorem preHom_preInv (χ : (ihom (Rep.res π P)).obj A) : preHom π e A (preInv π e A χ) = χ :=
   LinearMap.ext fun x => congrArg (show P.V →ₗ[ℤ] A.V from χ) (Rep.inv_hom_apply _ _ e x)
 
@@ -2657,9 +2504,6 @@ noncomputable def preInvCocycle (u : cocycles₁ ((ihom (Rep.res π P)).obj A)) 
     have hu := (mem_cocycles₁_iff (u : H → (ihom (Rep.res π P)).obj A)).1 u.2 g h
     change preInv π e A (u (g * h)) = _
     rw [hu, map_add, preInv_ρ]⟩
-
-theorem preInvCocycle_apply (u : cocycles₁ ((ihom (Rep.res π P)).obj A)) (h : H) :
-    (preInvCocycle π e A u : H → _) h = preInv π e A (u h) := rfl
 
 end ihomTransport
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
@@ -2860,34 +2704,11 @@ noncomputable def levelMap : (↥F₁ ≃ₐ[ℚ] ↥F₁) →* (↥F ≃ₐ[ℚ
     (QuotientGroup.map (F₁.fixingSubgroup.comap (MonoidHom.id _)) (F.fixingSubgroup.comap (MonoidHom.id _)) (MonoidHom.id _) (comap_fixingSubgroup_le F F₁ h))).comp
     (groupCohomology.levelQuotientEquiv F₁).symm.toMonoidHom
 
-theorem levelMap_restrictNormalHom (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    levelMap F F₁ h (AlgEquiv.restrictNormalHom ↥F₁ γ) = AlgEquiv.restrictNormalHom ↥F γ := by
-  have h1 : (groupCohomology.levelQuotientEquiv F₁).symm (AlgEquiv.restrictNormalHom ↥F₁ γ) = QuotientGroup.mk γ :=
-    (MulEquiv.symm_apply_eq _).mpr (groupCohomology.levelQuotientEquiv_mk F₁ γ).symm
-  change groupCohomology.levelQuotientEquiv F (QuotientGroup.map (F₁.fixingSubgroup.comap (MonoidHom.id _)) (F.fixingSubgroup.comap (MonoidHom.id _))
-    (MonoidHom.id _) (comap_fixingSubgroup_le F F₁ h)
-    ((groupCohomology.levelQuotientEquiv F₁).symm (AlgEquiv.restrictNormalHom ↥F₁ γ))) = _
-  rw [h1, QuotientGroup.map_mk]
-  exact groupCohomology.levelQuotientEquiv_mk F γ
-
-theorem levelMap_surjective : Function.Surjective (levelMap F F₁ h) := by
-  intro σ
-  obtain ⟨g, rfl⟩ := AlgEquiv.restrictNormalHom_surjective (F := ℚ) (K₁ := ↥F) (AlgebraicClosure ℚ) σ
-  exact ⟨AlgEquiv.restrictNormalHom ↥F₁ g, levelMap_restrictNormalHom F F₁ h g⟩
-
 variable {p : ℕ} [Fact p.Prime] (M : Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)) [FiniteDimensional (ZMod p) M]
 
 noncomputable abbrev Bof₁ : Rep ℤ (↥F₁ ≃ₐ[ℚ] ↥F₁) := Rep.res (levelMap F F₁ h) (Bof M F)
 
 noncomputable scoped instance fintype_Bof₁ : Fintype (Bof₁ F F₁ h M) := fintype_Bof M F
-
-theorem betaOf_equivariant₁ (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (b : Bof₁ F F₁ h M) :
-    betaOf M F ((Bof₁ F F₁ h M).ρ (AlgEquiv.restrictNormalHom ↥F₁ γ) b) = (M.dualTwist (cycloChar p)).ρ γ (betaOf M F b) := by
-  change betaOf M F ((Bof M F).ρ (levelMap F F₁ h (AlgEquiv.restrictNormalHom ↥F₁ γ)) b) = _
-  rw [levelMap_restrictNormalHom]
-  exact betaOf_equivariant M F γ b
-
-theorem Bof₁_torsion : ∀ b : Bof₁ F F₁ h M, p • b = 0 := Bof_torsion M F
 
 variable {F₁} (π : (↥F₁ ≃ₐ[ℚ] ↥F₁) →* (↥F ≃ₐ[ℚ] ↥F))
   (hπ : ∀ γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, π (AlgEquiv.restrictNormalHom ↥F₁ γ) = AlgEquiv.restrictNormalHom ↥F γ)
@@ -2896,19 +2717,7 @@ noncomputable abbrev Bofπ : Rep ℤ (↥F₁ ≃ₐ[ℚ] ↥F₁) := Rep.res π
 
 noncomputable scoped instance fintype_Bofπ : Fintype (Bofπ F M π) := fintype_Bof M F
 
-include hπ in
-theorem betaOf_equivariantπ (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (b : Bofπ F M π) :
-    betaOf M F ((Bofπ F M π).ρ (AlgEquiv.restrictNormalHom ↥F₁ γ) b) = (M.dualTwist (cycloChar p)).ρ γ (betaOf M F b) := by
-  change betaOf M F ((Bof M F).ρ (π (AlgEquiv.restrictNormalHom ↥F₁ γ)) b) = _
-  rw [hπ]
-  exact betaOf_equivariant M F γ b
-
 theorem Bofπ_torsion : ∀ b : Bofπ F M π, p • b = 0 := Bof_torsion M F
-
-theorem levelMap_comp_restrictNormalHom (F₂ : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F₂] [IsGalois ℚ ↥F₂] (h₁₂ : F₁ ≤ F₂)
-    (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ((levelMap F F₁ h).comp (levelMap F₁ F₂ h₁₂)) (AlgEquiv.restrictNormalHom ↥F₂ γ) = AlgEquiv.restrictNormalHom ↥F γ := by
-  rw [MonoidHom.comp_apply, levelMap_restrictNormalHom, levelMap_restrictNormalHom]
 
 end levelMap
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
@@ -3050,9 +2859,6 @@ section K2
 variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes)
   (F : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F] [IsGalois ℚ ↥F]
   (B : Rep ℤ (↥F ≃ₐ[ℚ] ↥F))
-
-noncomputable abbrev toFibre (v : extArithIndex S) : (seqF S F).X₁ ⟶ J0fam S F v :=
-  (seqF S F).f ≫ rHom S F ≫ RepPi.proj (J0fam S F) v
 
 noncomputable abbrev shap (v : extArithIndex S) :
     Rep.res (Dv S F v).subtype ((ihom (Rep.relationModuleInt B)).obj (J0fam S F v)) ⟶
@@ -3468,17 +3274,6 @@ theorem levelMapR_restrictNormalHom (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] Algeb
   have h2 := AlgEquiv.restrictNormal_commutes γ ↥F₁ (algebraMap ↥F ↥F₁ x)
   exact h2.trans (by rfl)
 
-theorem levelMapR_surjective : Function.Surjective (levelMapR F F₁ h) := by
-  intro σ
-  letI := groupCohomology.isAlgClosure_rat_algebraicClosure
-  obtain ⟨g, rfl⟩ := AlgEquiv.restrictNormalHom_surjective (F := ℚ) (K₁ := ↥F) (AlgebraicClosure ℚ) σ
-  exact ⟨AlgEquiv.restrictNormalHom ↥F₁ g, levelMapR_restrictNormalHom F F₁ h g⟩
-
-theorem levelMapR_comp_restrictNormalHom (F₂ : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F₂] [IsGalois ℚ ↥F₂] (h₁₂ : F₁ ≤ F₂)
-    (γ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) :
-    ((levelMapR F F₁ h).comp (levelMapR F₁ F₂ h₁₂)) (AlgEquiv.restrictNormalHom ↥F₂ γ) = AlgEquiv.restrictNormalHom ↥F γ := by
-  rw [MonoidHom.comp_apply, levelMapR_restrictNormalHom, levelMapR_restrictNormalHom]
-
 end levelMapR
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
 
@@ -3496,8 +3291,6 @@ variable (S : Finset Nat.Primes) (F F₁ : IntermediateField ℚ (AlgebraicClosu
 
 noncomputable scoped instance towerAlgebra : Algebra ↥F ↥F₁ := inclAlg F F₁ hle.out
 scoped instance towerScalar : IsScalarTower ℚ ↥F ↥F₁ := inclAlg_isScalarTower F F₁ hle.out
-
-theorem restrictNormalHom_eq_levelMapR : (AlgEquiv.restrictNormalHom ↥F : (↥F₁ ≃ₐ[ℚ] ↥F₁) →* (↥F ≃ₐ[ℚ] ↥F)) = levelMapR F F₁ hle.out := rfl
 
 variable (J : AdeleRing (𝓞 ↥F) ↥F →+* AdeleRing (𝓞 ↥F₁) ↥F₁)
   (hJF : ∀ a : ↥F, J (algebraMap ↥F (AdeleRing (𝓞 ↥F) ↥F) a) = algebraMap ↥F₁ (AdeleRing (𝓞 ↥F₁) ↥F₁) (algebraMap ↥F ↥F₁ a))
@@ -3705,8 +3498,6 @@ noncomputable def jElin : (E_ F) →ₗ[ℤ] (E_ F₁) :=
       rw [Representation.IntertwiningMap.coe_toLinearMap] at h1 h2 h3
       rw [h1, diagS_jEfun, diagS_jEfun, h2, h3]))
 
-theorem jElin_apply (e : E_ F) : jElin S F F₁ J hJF hJeq hJout hJunit hJinf e = jEfun S F F₁ J hJF hJeq hJout hJunit hJinf e := rfl
-
 noncomputable def jE : Rep.res πT (E_ F) ⟶ E_ F₁ :=
   Rep.ofHom ⟨jElin S F F₁ J hJF hJeq hJout hJunit hJinf, fun g => LinearMap.ext fun e => diagS_injective ↥F₁ (Sq S) (by
     change (dg F₁).hom (jEfun S F F₁ J hJF hJeq hJout hJunit hJinf ((E_ F).ρ (πT g) e)) =
@@ -3833,15 +3624,6 @@ theorem invGSFs_injective : Function.Injective (invGSFs S F hunr sys) :=
 include hunr in
 theorem invGSFs_range : ∀ t : AddCircle (1 : ℚ), t ∈ (invGSFs S F hunr sys).range ↔ Nat.card (↥F ≃ₐ[ℚ] ↥F) • t = 0 :=
   invG'_range (qSF S F) (qSF_bijective S F hunr) sys.invG sys.inv sys.hinj sys.hrangeG sys.hrange sys.hii
-
-include hunr in
-theorem invSFs_injective (H : Subgroup (↥F ≃ₐ[ℚ] ↥F)) : Function.Injective (invSFs S F hunr sys H) :=
-  inv'_injective (qSF S F) (qSF_bijective S F hunr) sys.inv sys.hinj H
-
-include hunr in
-theorem invSFs_apply (H : Subgroup (↥F ≃ₐ[ℚ] ↥F)) (x) :
-    invSFs S F hunr sys H ((groupCohomology.map (MonoidHom.id ↥H) ((Rep.resFunctor H.subtype).map (qSF S F)) 2).hom x) = sys.inv H x :=
-  inv'_apply (qSF S F) (qSF_bijective S F hunr) sys.inv H x
 
 include hunr in
 theorem invGSFs_apply (x) : invGSFs S F hunr sys ((groupCohomology.map (MonoidHom.id _) (qSF S F) 2).hom x) = sys.invG x :=
@@ -4418,15 +4200,6 @@ theorem hLOC_s : ∀ (v : extArithIndex S) (sv : Rep.res (Dv S F v).subtype (Rep
   | Sum.inl u, sv, x, hx => hLOC_inf_s S M F B hB hunr sys hp2 u (θ (Sum.inl u)) (LamV S M ζ hζ F hζF B β hβeq hβ hB (Sum.inl u)) hloc infl sv x hx
   | Sum.inr q, sv, x, hx => hLOC_fin_s S M ζ hζ F B β hβeq hβ hB hunr sys hiii q (θ (Sum.inr q)) (hθ q) hloc infl hinflpin sv x hx
 
-include hθ hinflpin hp2 hiii in
-
-theorem hID_s (s : Rep.relationModuleInt B ⟶ NumberField.SArchIdele.obj ℚ ↥F (Sq S)) (x : ↥(groupCohomology B 1))
-    (hx : infl x ∈ continuousH1S S (M.dualTwist (cycloChar p))) :
-    alFs S F hunr sys B hB (s ≫ (seqF S F).g ≫ RepImage.ι (LF S F)) x =
-      ∑ v, (uVp S ζ hζ v : ZMod p) * θ v (LJ1 S M ζ hζ F hζF B β hβeq hβ hB s v)
-        ⟨locTotal (extArithLoc S) (M.dualTwist (cycloChar p)) (infl x) v, hloc _ hx v⟩ :=
-  hIDs S M ζ hζ F hζF hunr sys B β hβeq hβ hB θ hloc infl (uVp S ζ hζ) (hLOC_s S M ζ hζ F hζF hunr sys hiii B β hβeq hβ hB hp2 θ hθ hloc infl hinflpin) s x hx
-
 end hLOCalls
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95"
 
@@ -4468,22 +4241,6 @@ theorem inflHom_comp_of_sq {X X' : Rep ℤ G} {X₁ X₁' : Rep ℤ G₁} (jX : 
   simp only [Category.assoc]
   rw [hsq]
 
-theorem inflHom_comp_right {X : Rep ℤ G} {X₁ X₁' : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) (v : X₁ ⟶ X₁')
-    (t : Rep.relationModuleInt B ⟶ X) : inflHom π B (jX ≫ v) t = inflHom π B jX t ≫ v := by
-  rw [inflHom_apply, inflHom_apply]
-  simp only [Category.assoc]
-
-theorem inflHom_ι_comp {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) (χ : Rep.free ℤ G B ⟶ X) :
-    inflHom π B jX (Rep.relationModuleInt.ι B ≫ χ) =
-      Rep.relationModuleInt.ι (Rep.res π B) ≫ (Rep.freeResMap π B ≫ (Rep.resFunctor π).map χ ≫ jX) := by
-  have hsqι : Rep.relationModuleInt.resMap π B ≫ (Rep.resFunctor π).map (Rep.relationModuleInt.ι B) =
-      Rep.relationModuleInt.ι (Rep.res π B) ≫ Rep.freeResMap π B :=
-    Rep.hom_ext (DFunLike.ext _ _ fun _ => rfl)
-  rw [inflHom_apply, Functor.map_comp]
-  have h := congrArg (· ≫ (Rep.resFunctor π).map χ ≫ jX) hsqι
-  simp only [Category.assoc] at h ⊢
-  exact h
-
 noncomputable def inflH1 : groupCohomology B 1 →+ groupCohomology (Rep.res π B) 1 :=
   (groupCohomology.map π (𝟙 (Rep.res π B)) 1).hom.toAddMonoidHom
 
@@ -4496,19 +4253,6 @@ theorem surjective_of_forall_comp_eq_of_range_iff {VB VB₁ W : Type} [AddCommGr
   intro x₁
   obtain ⟨x, hx⟩ := (hrange _).1 ((hrange₁ (infl₁ x₁)).2 ⟨x₁, rfl⟩)
   exact ⟨x, hinj₁ (by rw [htri, hx])⟩
-
-theorem hiSlam {J C : Rep ℤ G} {J₁ C₁ : Rep ℤ G₁} (jJ : Rep.res π J ⟶ J₁) (jC : Rep.res π C ⟶ C₁) (lamJ : J ⟶ C) (lamJ₁ : J₁ ⟶ C₁)
-    (hsq : (Rep.resFunctor π).map lamJ ≫ jC = jJ ≫ lamJ₁) (s : Rep.relationModuleInt B ⟶ J) :
-    inflHom π B jC (s ≫ lamJ) = inflHom π B jJ s ≫ lamJ₁ :=
-  inflHom_comp_of_sq π B jJ jC lamJ lamJ₁ hsq s
-
-theorem hiSY {J Y : Rep ℤ G} {J₁ Y₁ : Rep ℤ G₁} (jJ : Rep.res π J ⟶ J₁) (jY : Rep.res π Y ⟶ Y₁) (gJY : J ⟶ Y) (gJY₁ : J₁ ⟶ Y₁)
-    (hsq : (Rep.resFunctor π).map gJY ≫ jY = jJ ≫ gJY₁) (t : Rep.relationModuleInt B ⟶ J) :
-    inflHom π B jY (t ≫ gJY) = inflHom π B jJ t ≫ gJY₁ :=
-  inflHom_comp_of_sq π B jJ jY gJY gJY₁ hsq t
-
-theorem inflHom_eq_resMap_comp {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) (t : Rep.relationModuleInt B ⟶ X) :
-    inflHom π B jX t = Rep.relationModuleInt.resMap π B ≫ (Rep.resFunctor π).map t ≫ jX := rfl
 
 theorem freeResMap_comp {G₂ : Type} [Group G₂] (π' : G₂ →* G₁) :
     Rep.freeResMap (π.comp π') B = Rep.freeResMap π' (Rep.res π B) ≫ (Rep.resFunctor π').map (Rep.freeResMap π B) :=
@@ -4537,13 +4281,6 @@ noncomputable abbrev inflIhom {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.re
     Rep.res π ((ihom (Rep.relationModuleInt B)).obj X) ⟶ (ihom (Rep.relationModuleInt (Rep.res π B))).obj X₁ :=
   Rep.extInflR π B X X₁ jX
 
-theorem inflIhom_eq_extInflR {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) : inflIhom π B jX = Rep.extInflR π B X X₁ jX := rfl
-
-theorem inflIhom_hom_apply {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁)
-    (f : Rep.res π ((ihom (Rep.relationModuleInt B)).obj X)) (x : Rep.relationModuleInt (Rep.res π B)) :
-    LinearMap.toAddMonoidHom ((inflIhom π B jX).hom f) x = jX.hom (LinearMap.toAddMonoidHom f ((Rep.relationModuleInt.resMap π B).hom x)) :=
-  rfl
-
 noncomputable def inflExt1 {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁) :
     groupCohomology ((ihom (Rep.relationModuleInt B)).obj X) 1 →+ groupCohomology ((ihom (Rep.relationModuleInt (Rep.res π B))).obj X₁) 1 :=
   (groupCohomology.map π (inflIhom π B jX) 1).hom.toAddMonoidHom
@@ -4555,24 +4292,6 @@ theorem inflExt1_H1π {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X �
     inflExt1 π B jX ((groupCohomology.H1π _).hom a) = (groupCohomology.H1π _).hom (groupCohomology.mapCocycles₁ π (inflIhom π B jX) a) := by
   rw [inflExt1_apply]
   exact groupCohomology.H1π_comp_map_apply π (inflIhom π B jX) a
-
-theorem inflIhom_comp_inflIhom {G₂ : Type} [Group G₂] (π' : G₂ →* G₁) {X : Rep ℤ G} {X₁ : Rep ℤ G₁} {X₂ : Rep ℤ G₂}
-    (jX : Rep.res π X ⟶ X₁) (jX' : Rep.res π' X₁ ⟶ X₂) :
-    (Rep.resFunctor π').map (inflIhom π B jX) ≫ inflIhom π' (Rep.res π B) jX' =
-      (inflIhom (π.comp π') B ((Rep.resFunctor π').map jX ≫ jX') :
-        Rep.res (π.comp π') ((ihom (Rep.relationModuleInt B)).obj X) ⟶ (ihom (Rep.relationModuleInt (Rep.res (π.comp π') B))).obj X₂) := by
-  refine Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun f => LinearMap.ext fun x => ?_))
-  change jX'.hom (jX.hom (LinearMap.toAddMonoidHom f ((Rep.relationModuleInt.resMap π B).hom ((Rep.relationModuleInt.resMap π' (Rep.res π B)).hom x)))) =
-    jX'.hom (jX.hom (LinearMap.toAddMonoidHom f ((Rep.relationModuleInt.resMap (π.comp π') B).hom x)))
-  rw [resMap_comp π B π']
-  rfl
-
-theorem inflExt1_inflExt1 {G₂ : Type} [Group G₂] (π' : G₂ →* G₁) {X : Rep ℤ G} {X₁ : Rep ℤ G₁} {X₂ : Rep ℤ G₂}
-    (jX : Rep.res π X ⟶ X₁) (jX' : Rep.res π' X₁ ⟶ X₂) (y : groupCohomology ((ihom (Rep.relationModuleInt B)).obj X) 1) :
-    inflExt1 π' (Rep.res π B) jX' (inflExt1 π B jX y) =
-      inflExt1 (π.comp π') B ((Rep.resFunctor π').map jX ≫ jX' : Rep.res (π.comp π') X ⟶ X₂) y := by
-  rw [inflExt1_apply, inflExt1_apply, inflExt1_apply, ← ModuleCat.comp_apply, ← groupCohomology.map_comp,
-    inflIhom_comp_inflIhom]
 
 theorem mapCocycles₁_inflIhom_apply {X : Rep ℤ G} {X₁ : Rep ℤ G₁} (jX : Rep.res π X ⟶ X₁)
     (a : groupCohomology.cocycles₁ ((ihom (Rep.relationModuleInt B)).obj X)) (d' : G₁) (x' : Rep.relationModuleInt (Rep.res π B)) :
@@ -4605,20 +4324,11 @@ theorem inflH1_H1π (n : groupCohomology.cocycles₁ B) :
 theorem mapCocycles₁_id_apply (n : groupCohomology.cocycles₁ B) (d' : G₁) :
     (groupCohomology.mapCocycles₁ π (𝟙 (Rep.res π B)) n : G₁ → _) d' = (n : G → B) (π d') := rfl
 
-theorem inflH1_inflH1 {G₂ : Type} [Group G₂] (π' : G₂ →* G₁) (x : groupCohomology B 1) :
-    inflH1 π' (Rep.res π B) (inflH1 π B x) = inflH1 (π.comp π') B x := by
-  rw [inflH1_apply, inflH1_apply, inflH1_apply, ← ModuleCat.comp_apply, ← groupCohomology.map_comp]
-  rfl
-
 def readCocycle {Γ : Type} [Group Γ] (r : Γ →* G) {k : Type} [CommRing k] {W : Rep k Γ} (β : B →+ W)
     (hβeq : ∀ (γ : Γ) (b : B), β (B.ρ (r γ) b) = W.ρ γ (β b)) (n : groupCohomology.cocycles₁ B) : groupCohomology.cocycles₁ W :=
   ⟨fun γ => β (n (r γ)), (groupCohomology.mem_cocycles₁_iff _).2 fun g h => by
     have hn := (groupCohomology.mem_cocycles₁_iff (n : G → B)).1 n.2 (r g) (r h)
     simp only [map_mul, hn, map_add, hβeq]⟩
-
-theorem readCocycle_apply {Γ : Type} [Group Γ] (r : Γ →* G) {k : Type} [CommRing k] {W : Rep k Γ} (β : B →+ W)
-    (hβeq : ∀ (γ : Γ) (b : B), β (B.ρ (r γ) b) = W.ρ γ (β b)) (n : groupCohomology.cocycles₁ B) (γ : Γ) :
-    readCocycle B r β hβeq n γ = β (n (r γ)) := rfl
 
 theorem infl_inflH1_eq {Γ : Type} [Group Γ] (r : Γ →* G) (r₁ : Γ →* G₁) (hπ : ∀ γ, π (r₁ γ) = r γ)
     {k : Type} [CommRing k] {W : Rep k Γ} {VW : Type} [AddCommGroup VW] (cls : groupCohomology.cocycles₁ W → VW) (β : B →+ W)
@@ -4878,34 +4588,6 @@ def CapClause (F₁ F₂ : IntermediateField ℚ (AlgebraicClosure ℚ)) [Number
       (Units.map (algebraMap ↥F₂ (FiniteAdeleRing (𝓞 ↥F₂) ↥F₂) : ↥F₂ →* FiniteAdeleRing (𝓞 ↥F₂) ↥F₂)).range ⊔
         IsDedekindDomain.FiniteAdeleRing.unitIdelesOutside (𝓞 ↥F₂) ↥F₂ (NumberField.placesOverPrimes ↥F₂ (↑S : Set Nat.Primes))
 
-include hpS hsm hMur hζ in
-
-theorem exists_levels_exarch :
-    ∃ (F F₁ F₂ : IntermediateField ℚ (AlgebraicClosure ℚ))
-      (_ : NumberField ↥F) (_ : IsGalois ℚ ↥F) (_ : NumberField ↥F₁) (_ : IsGalois ℚ ↥F₁) (_ : NumberField ↥F₂) (_ : IsGalois ℚ ↥F₂),
-      F ≤ F₁ ∧ F₁ ≤ F₂ ∧ F.IsUnramifiedOutside S ∧ F₁.IsUnramifiedOutside S ∧ F₂.IsUnramifiedOutside S ∧
-      (∀ s ∈ F.fixingSubgroup, ∀ m : M.dualTwist (cycloChar p), (M.dualTwist (cycloChar p)).ρ s m = m) ∧
-      (∀ x : H1 (M.dualTwist (cycloChar p)), x ∈ continuousH1S S (M.dualTwist (cycloChar p)) →
-        ∃ ny : cocycles₁ (M.dualTwist (cycloChar p)), (H1π (M.dualTwist (cycloChar p))).hom ny = x ∧
-          (∀ (γ s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ), s ∈ F.fixingSubgroup → ny (γ * s) = ny γ) ∧
-          (∀ s : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, s ∈ F.fixingSubgroup → ny s = 0)) ∧
-      ζ ∈ F ∧ p ∣ Nat.card (↥F ≃ₐ[ℚ] ↥F) ∧
-      SepClause S F F₁ (Bof M F) ∧ CapClause (p := p) S F₁ F₂ := by
-  haveI : FiniteDimensional (ZMod p) ↥(continuousH1S S (M.dualTwist (cycloChar p))) :=
-    groupCohomology.finiteDimensional_continuousH1S S (M.dualTwist (cycloChar p)) (Rep.dualTwist_cycloChar_smooth M hsm)
-
-  obtain ⟨F, instNF, instG, hFS, -, hFM', -, hSTAB1, hζF, hpG⟩ :=
-    exists_baseLevel S hpS M hsm hMur ζ hζ (IntermediateField.adjoin ℚ {ζ}) (adjoin_prim_isUnramifiedOutside S hpS ζ hζ)
-
-  obtain ⟨F₁, h₁, instNF₁, instG₁, hF₁S, hsep⟩ :=
-    M4aHerbrand.exists_level_forall_relationHom_sIdeleClassGroup_extends_or_map_delta_ne_zero S hpS F hFS
-      (DD F) (DD_stab S F) (fun _ _ => rfl) (Bof M F) (Bof_torsion M F)
-
-  obtain ⟨F₂, h₁₂, instNF₂, hF₂S, instG₂, hcap⟩ :=
-    NumberField.exists_le_isGalois_forall_mem_range_sup_unitIdelesOutside_of_pow_mem S hpS F₁ hF₁S
-  exact ⟨F, F₁, F₂, instNF, instG, instNF₁, instG₁, instNF₂, instG₂, h₁, h₁₂, hFS, hF₁S, hF₂S, hFM', hSTAB1, hζF, hpG,
-    fun π hπ D' hD' _ hact' j hX φ => hsep π hπ D' hD' hact' j hX φ, fun _ => hcap⟩
-
 end levels
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95.Infl"
 
@@ -4921,19 +4603,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes)
   (jC₁ : Rep.res π₁ (CS S F) ⟶ CS S F₁)
   (hsep : SepClause S F F₁ (Bof M F))
   (u : ℕ) (hu : ∀ a : ZMod p, u • a = 0 → a = 0)
-
-include hπ₁ hsep hu in
-
-theorem hEXF_of_sep (φ : Rep.relationModuleInt (Bof M F) ⟶ CS S F) :
-    (∃ χ : Rep.free ℤ (↥F₁ ≃ₐ[ℚ] ↥F₁) (Bofπ F M π₁) ⟶ CS S F₁,
-        Infl.inflHom π₁ (Bof M F) jC₁ φ = Rep.relationModuleInt.ι (Bofπ F M π₁) ≫ χ) ∨
-    (∃ x : ↥(groupCohomology (Bofπ F M π₁) 1),
-        (u • alFs S F₁ hunr₁ sys₁ (Bofπ F M π₁) (Bofπ_torsion F M π₁)) (Infl.inflHom π₁ (Bof M F) jC₁ φ) x ≠ 0) := by
-  rcases hsep π₁ hπ₁ (DD F₁) (DD_stab S F₁) (fun _ _ => rfl) jC₁ (hX' F₁ (Bofπ F M π₁)) φ with ⟨χ, hχ⟩ | ⟨y, hy⟩
-  · exact Or.inl ⟨χ, hχ.symm⟩
-  · refine Or.inr ⟨y, fun h0 => hy ?_⟩
-    have h1 : alFs S F₁ hunr₁ sys₁ (Bofπ F M π₁) (Bofπ_torsion F M π₁) (Infl.inflHom π₁ (Bof M F) jC₁ φ) y = 0 := hu _ h0
-    exact (alFs_eq_zero_iff S F₁ hunr₁ sys₁ (Bofπ F M π₁) (Bofπ_torsion F M π₁) _ y).1 h1
 
 end hexf
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95.Infl"
@@ -5113,9 +4782,6 @@ theorem mapRes_hom_mk (h : LinearMap.range f.hom.toLinearMap ≤ (LinearMap.rang
     (mapRes π f f' β h).hom (Submodule.Quotient.mk y : GroupCohomology.RepCokernel.obj f) =
       (Submodule.Quotient.mk (β.hom y) : GroupCohomology.RepCokernel.obj f') := rfl
 
-theorem mapRes_hom_π (h : LinearMap.range f.hom.toLinearMap ≤ (LinearMap.range f'.hom.toLinearMap).comap β.hom.toLinearMap) (y : Y) :
-    (mapRes π f f' β h).hom ((GroupCohomology.RepCokernel.π f).hom y) = (GroupCohomology.RepCokernel.π f').hom (β.hom y) := rfl
-
 theorem res_π_comp_mapRes (h : LinearMap.range f.hom.toLinearMap ≤ (LinearMap.range f'.hom.toLinearMap).comap β.hom.toLinearMap) :
     (Rep.resFunctor π).map (GroupCohomology.RepCokernel.π f) ≫ mapRes π f f' β h = β ≫ GroupCohomology.RepCokernel.π f' :=
   Rep.hom_ext (Representation.IntertwiningMap.ext (LinearMap.ext fun _ => rfl))
@@ -5245,44 +4911,6 @@ variable {p : ℕ} [Fact p.Prime] (B : Rep ℤ (↥F ≃ₐ[ℚ] ↥F)) (hB : �
   (hcap : ∀ z : (AdeleRing (𝓞 ↥F) ↥F)ˣ,
     (∃ k : ℕ, z ^ p ^ k ∈ principalIdeles (𝓞 ↥F) ↥F ⊔ NumberField.AdeleRing.unitIdelesOutside (𝓞 ↥F) ↥F {w | w.under (𝓞 ℚ) ∈ Sq S}) →
     JJ F F₁ J z ∈ principalIdeles (𝓞 ↥F₁) ↥F₁ ⊔ NumberField.AdeleRing.unitIdelesOutside (𝓞 ↥F₁) ↥F₁ {w | w.under (𝓞 ℚ) ∈ Sq S})
-
-set_option maxHeartbeats 3200000 in
-include hB hcap in
-
-theorem hPITker_inst (t : Rep.relationModuleInt B ⟶ (seqF S F).X₃) (χ : Rep.free ℤ (↥F ≃ₐ[ℚ] ↥F) B ⟶ CS S F)
-    (h : t ≫ GroupCohomology.RepImage.ι (LF S F) = Rep.relationModuleInt.ι B ≫ χ) :
-    ∃ χ' : Rep.free ℤ (↥F₁ ≃ₐ[ℚ] ↥F₁) (Rep.res (levelMapR F F₁ hle.out) B) ⟶ (seqF S F₁).X₃,
-      Infl.inflHom (levelMapR F F₁ hle.out) B (jY S F F₁ J hJF hJeq hJout hJunit hJinf) t =
-        Rep.relationModuleInt.ι (Rep.res (levelMapR F F₁ hle.out) B) ≫ χ' := by
-  haveI : Fintype (↥F ≃ₐ[ℚ] ↥F) := Fintype.ofFinite _
-  haveI : Fintype (↥F₁ ≃ₐ[ℚ] ↥F₁) := Fintype.ofFinite _
-  haveI : Finite (GroupCohomology.RepImage.seq (LF S F)).X₃ := finite_repCokernel_LF S F
-  haveI : Finite (GroupCohomology.RepImage.seq (LF S F₁)).X₃ := finite_repCokernel_LF S F₁
-  exact hPITker_gen (levelMapR F F₁ hle.out) B p hB (hTcl S F) (hTcl S F₁)
-    (jY S F F₁ J hJF hJeq hJout hJunit hJinf) (jC S F F₁ J hJF hJeq hJout hJunit hJinf) (jCl S F F₁ J hJF hJeq hJout hJunit hJinf)
-    (hsqCι S F F₁ J hJF hJeq hJout hJunit hJinf) (hsqCl S F F₁ J hJF hJeq hJout hJunit hJinf)
-    (hpit_of_cap S F F₁ J hJF hJeq hJout hJunit hJinf p hcap)
-    (Infl.inflHom (levelMapR F F₁ hle.out) B (jY S F F₁ J hJF hJeq hJout hJunit hJinf))
-    (fun t => Infl.inflHom_apply (levelMapR F F₁ hle.out) B (jY S F F₁ J hJF hJeq hJout hJunit hJinf) t) t χ h
-
-set_option maxHeartbeats 3200000 in
-include hB hcap in
-
-theorem hPITco_inst (φ : Rep.relationModuleInt B ⟶ CS S F) :
-    ∃ (t : Rep.relationModuleInt (Rep.res (levelMapR F F₁ hle.out) B) ⟶ (seqF S F₁).X₃)
-      (χ : Rep.free ℤ (↥F₁ ≃ₐ[ℚ] ↥F₁) (Rep.res (levelMapR F F₁ hle.out) B) ⟶ CS S F₁),
-      Infl.inflHom (levelMapR F F₁ hle.out) B (jC S F F₁ J hJF hJeq hJout hJunit hJinf) φ =
-        t ≫ GroupCohomology.RepImage.ι (LF S F₁) + Rep.relationModuleInt.ι (Rep.res (levelMapR F F₁ hle.out) B) ≫ χ := by
-  haveI : Fintype (↥F ≃ₐ[ℚ] ↥F) := Fintype.ofFinite _
-  haveI : Fintype (↥F₁ ≃ₐ[ℚ] ↥F₁) := Fintype.ofFinite _
-  haveI : Finite (GroupCohomology.RepImage.seq (LF S F)).X₃ := finite_repCokernel_LF S F
-  haveI : Finite (GroupCohomology.RepImage.seq (LF S F₁)).X₃ := finite_repCokernel_LF S F₁
-  exact hPITco_gen (levelMapR F F₁ hle.out) B p hB (hTcl S F) (hTcl S F₁)
-    (jY S F F₁ J hJF hJeq hJout hJunit hJinf) (jC S F F₁ J hJF hJeq hJout hJunit hJinf) (jCl S F F₁ J hJF hJeq hJout hJunit hJinf)
-    (hsqCι S F F₁ J hJF hJeq hJout hJunit hJinf) (hsqCl S F F₁ J hJF hJeq hJout hJunit hJinf)
-    (hpit_of_cap S F F₁ J hJF hJeq hJout hJunit hJinf p hcap)
-    (Infl.inflHom (levelMapR F F₁ hle.out) B (jC S F F₁ J hJF hJeq hJout hJunit hJinf))
-    (fun φ => Infl.inflHom_apply (levelMapR F F₁ hle.out) B (jC S F F₁ J hJF hJeq hJout hJunit hJinf) φ) φ
 
 end pitInputs
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95.Infl"
@@ -6018,10 +5646,6 @@ def KDClause (K : IntermediateField ℚ (AlgebraicClosure ℚ)) : Prop :=
         (_ : LE2' S hpS M ζ hζ F₁ hF₁S B₁ β hβeq₁ hβ hB x = 0),
         (groupCohomology.map π (Rep.extInflR π B₁ (NumberField.SUnits.sUnitsRep ℚ ↥F₁ (Sq S)) (NumberField.SUnits.sUnitsRep ℚ ↥F₃ (Sq S)) jE) 1).hom x = 0
 
-theorem KDClause.mono {K K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (hKK' : K ≤ K')
-    (h : KDClause S hpS M ζ hζ F₁ hF₁S B₁ β hβeq₁ hβ hB K) : KDClause S hpS M ζ hζ F₁ hF₁S B₁ β hβeq₁ hβ hB K' :=
-  fun F₃ _ _ hle => h F₃ (hKK'.trans hle)
-
 include hpS hFM₁ hβeq₁ hβ hB hμ₁ in
 
 theorem kd_exists :
@@ -6079,22 +5703,6 @@ theorem hB3ker_of_KDClause {K : IntermediateField ℚ (AlgebraicClosure ℚ)} (h
   rw [inflExt1_apply]
   exact hK F₂ hle π₁₂ hπ₁₂ (iotaE F₂ (Sq S)) (toMul_iotaE F₂ (Sq S)) jE₂ hjE₂ x hx
 
-open Reduce95.Infl in
-include hFM₁ hμ₁ in
-
-theorem hB3ker (F₂ : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F₂] [IsGalois ℚ ↥F₂]
-    (hle : kdLevel S hpS M ζ hζ F₁ hF₁S hFM₁ B₁ β hβeq₁ hβ hB hμ₁ ≤ F₂)
-    (π₁₂ : (↥F₂ ≃ₐ[ℚ] ↥F₂) →* (↥F₁ ≃ₐ[ℚ] ↥F₁))
-    (hπ₁₂ : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, π₁₂ (AlgEquiv.restrictNormalHom ↥F₂ σ) = AlgEquiv.restrictNormalHom ↥F₁ σ)
-    (jE₂ : Rep.res π₁₂ (seqF S F₁).X₁ ⟶ (seqF S F₂).X₁)
-    (hjE₂ : ∀ x, iotaE F₂ (Sq S) (jE₂.hom x) = iotaE F₁ (Sq S) x) :
-    ∀ x : H1 ((ihom (Rep.relationModuleInt B₁)).obj (seqF S F₁).X₁),
-      LE2' S hpS M ζ hζ F₁ hF₁S B₁ β hβeq₁ hβ hB x = 0 → inflExt1 π₁₂ B₁ jE₂ x = 0 := by
-  intro x hx
-  rw [inflExt1_apply]
-  exact (kd_exists S hpS M ζ hζ F₁ hF₁S hFM₁ B₁ β hβeq₁ hβ hB hμ₁).choose_spec.2.2.2.2 F₂ hle π₁₂ hπ₁₂
-    (iotaE F₂ (Sq S)) (toMul_iotaE F₂ (Sq S)) jE₂ hjE₂ x hx
-
 end Reduce95.KD
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95.Infl"
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95.Infl"
@@ -6111,31 +5719,6 @@ open scoped NumberField.PlaceDecomp
 section kdclause
 
 variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes)
-
-def KDClauseOf (Sℚ : Finset (HeightOneSpectrum (𝓞 ℚ)))
-    (M : Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ))
-    (F₁ : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F₁] [IsGalois ℚ ↥F₁]
-    (B : Rep ℤ (↥F₁ ≃ₐ[ℚ] ↥F₁))
-    (ιE₁ : NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ →+ Additive (AlgebraicClosure ℚ)ˣ)
-    (Λ₁ : H1 ((ihom (Rep.relationModuleInt B)).obj (NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ)) →+ continuousH2S S M)
-    (K : IntermediateField ℚ (AlgebraicClosure ℚ)) : Prop :=
-  ∀ (F₃ : IntermediateField ℚ (AlgebraicClosure ℚ)) [NumberField ↥F₃] [IsGalois ℚ ↥F₃] (_ : K ≤ F₃)
-    (π : (↥F₃ ≃ₐ[ℚ] ↥F₃) →* (↥F₁ ≃ₐ[ℚ] ↥F₁))
-    (_ : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, π (AlgEquiv.restrictNormalHom ↥F₃ σ) = AlgEquiv.restrictNormalHom ↥F₁ σ)
-    (ιE₃ : NumberField.SUnits.sUnitsRep ℚ ↥F₃ Sℚ →+ Additive (AlgebraicClosure ℚ)ˣ)
-    (_ : ∀ x, Additive.toMul (ιE₃ x) = Units.map (algebraMap ↥F₃ (AlgebraicClosure ℚ) : ↥F₃ →* AlgebraicClosure ℚ) (NumberField.SUnits.val ℚ ↥F₃ Sℚ x))
-    (jE : Rep.res π (NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ) ⟶ NumberField.SUnits.sUnitsRep ℚ ↥F₃ Sℚ)
-    (_ : ∀ x, ιE₃ (jE.hom x) = ιE₁ x)
-    (x : H1 ((ihom (Rep.relationModuleInt B)).obj (NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ))) (_ : Λ₁ x = 0),
-    (groupCohomology.map π (Rep.extInflR π B (NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ) (NumberField.SUnits.sUnitsRep ℚ ↥F₃ Sℚ) jE) 1).hom x = 0
-
-theorem KDClauseOf.mono {Sℚ : Finset (HeightOneSpectrum (𝓞 ℚ))} {M : Rep (ZMod p) (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ)}
-    {F₁ : IntermediateField ℚ (AlgebraicClosure ℚ)} [NumberField ↥F₁] [IsGalois ℚ ↥F₁] {B : Rep ℤ (↥F₁ ≃ₐ[ℚ] ↥F₁)}
-    {ιE₁ : NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ →+ Additive (AlgebraicClosure ℚ)ˣ}
-    {Λ₁ : H1 ((ihom (Rep.relationModuleInt B)).obj (NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ)) →+ continuousH2S S M}
-    {K K' : IntermediateField ℚ (AlgebraicClosure ℚ)} (hKK' : K ≤ K') (h : KDClauseOf S Sℚ M F₁ B ιE₁ Λ₁ K) :
-    KDClauseOf S Sℚ M F₁ B ιE₁ Λ₁ K' :=
-  fun F₃ _ _ hle π hπ ιE₃ hιE₃ jE hjE x hx => h F₃ (hKK'.trans hle) π hπ ιE₃ hιE₃ jE hjE x hx
 
 end kdclause
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95.Infl"
@@ -6184,25 +5767,6 @@ variable {p : ℕ} [Fact p.Prime] (S : Finset Nat.Primes) (hpS : pPrime p ∈ S)
   {Λ₁ : H1 ((ihom (Rep.relationModuleInt B)).obj (NumberField.SUnits.sUnitsRep ℚ ↥F₁ Sℚ)) →+ continuousH2S S M}
   (hΛ₁ : IsGlobalBridge₂ S (AlgEquiv.restrictNormalHom ↥F₁) (Rep.relationModuleInt.ι B) (Rep.freeCover B)
     (A := Rep.ofAlgebraAutOnUnits ℚ (AlgebraicClosure ℚ)) ιE₁ κ Λ₁)
-
-include hpS hSℚ hF₁ hFM hB hιE₁ hμ hκeq hκ hΛ₁ in
-
-theorem exists_upper_levels_of_isGlobalBridge2 :
-    ∃ (K F₂ : IntermediateField ℚ (AlgebraicClosure ℚ))
-      (_ : NumberField ↥K) (_ : IsGalois ℚ ↥K) (_ : NumberField ↥F₂) (_ : IsGalois ℚ ↥F₂)
-      (_ : F₁ ≤ K) (_ : K ≤ F₂),
-      K.IsUnramifiedOutside S ∧ F₂.IsUnramifiedOutside S ∧
-      KDClauseOf S Sℚ M F₁ B ιE₁ Λ₁ K ∧ CapClause (p := p) S K F₂ := by
-  obtain ⟨K, h1K, fdK, galK, hKS, hkd⟩ :=
-    NumberField.SUnits.exists_level_forall_map_extInflR_eq_zero_of_isGlobalBridge2_apply_eq_zero S hpS Sℚ hSℚ M F₁ hF₁ hFM B hB
-      ιE₁ hιE₁ hμ κ hκeq hκ hΛ₁
-  haveI := fdK
-  haveI := galK
-  haveI : NumberField ↥K := ⟨⟩
-  obtain ⟨F₂, hK2, instNF₂, hF₂S, instG₂, hcap⟩ :=
-    NumberField.exists_le_isGalois_forall_mem_range_sup_unitIdelesOutside_of_pow_mem S hpS K hKS
-  exact ⟨K, F₂, inferInstance, galK, instNF₂, instG₂, h1K, hK2, hKS, hF₂S,
-    fun F₃ _ _ hle π hπ ιE₃ hιE₃ jE hjE x hx => hkd F₃ hle π hπ ιE₃ hιE₃ jE hjE x hx, fun _ => hcap⟩
 
 end upper
 p2m_reactivate "P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95 P2MW.S_groupCohomology_exists_sha1_dualTwist_sha2_pairing_nondegenerate_of_ne_two.Reduce95.Infl"

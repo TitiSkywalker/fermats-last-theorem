@@ -114,14 +114,6 @@ noncomputable def coordAt (i : Fin g) : Option (Fin e) → Polynomial A :=
 noncomputable def substAt (i : Fin g) (H : MvPolynomial (Option (Fin e)) A) : Polynomial A :=
   MvPolynomial.aeval (coordAt pt i) H
 
-theorem map_eval_xser (i : Fin g) :
-    (xser (e := e) (m' := m') i).map (MvPolynomial.eval pt) = Polynomial.C (pt (Var.u i)) + Polynomial.X := by
-  simp [xser]
-
-theorem map_eval_wser (i : Fin g) (j : Fin e) :
-    (wser (m' := m') i j).map (MvPolynomial.eval pt) = wpoly pt i j := by
-  simp [wser, wpoly, Polynomial.map_sum]
-
 theorem map_eval_sser (k : Option (Fin (g * m'))) (i : Fin g) :
     (sser (e := e) k i).map (MvPolynomial.eval pt) = spoly pt k i := by
   simp [sser, spoly, Polynomial.map_sum]
@@ -236,11 +228,6 @@ theorem map_jacobian (pt : Var g e m' → A) :
   ext v v'
   simp only [jacobian, Matrix.of_apply, Matrix.map_apply, map_system, MvPolynomial.pderiv_map,
     eval_comp_map]
-
-theorem map_tcMatrix (pt : Var g e m' → A) :
-    (D.map f).tcMatrix (f ∘ pt) = (D.tcMatrix pt).map f := by
-  ext k k'
-  simp only [tcMatrix, Matrix.of_apply, Matrix.map_apply, map_tc, eval_comp_map]
 
 omit f in
 theorem map_ptCoord (pt : Var g e m' → A) (i : Fin g) (f : A →+* B) :

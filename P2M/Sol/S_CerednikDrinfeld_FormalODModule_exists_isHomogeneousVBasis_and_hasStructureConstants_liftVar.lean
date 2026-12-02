@@ -109,14 +109,6 @@ theorem eq_teichmuller_add_verschiebung_shift (w : WittVector p R) :
   rw [hi, ht] at h
   exact h.symm
 
-open MvFormalGroup MvFormalGroup.CartierModule in
-
-theorem smul_eq_homothety_add {d : ℕ} {Φ : MvFormalGroup d R} [Φ.IsComm]
-    (w : WittVector p R) (f : CartierModule p Φ) :
-    w • f = homothety (w.coeff 0) f + verschiebungInt (w.shift 1 • frobenius f) := by
-  conv_lhs => rw [eq_teichmuller_add_verschiebung_shift w]
-  rw [add_smul, teichmuller_smul, verschiebung_smul_eq]
-
 end W2
 
 section W3
@@ -269,30 +261,6 @@ def linMap (Φ : MvFormalGroup d R) [Φ.IsComm] (m : ℕ) :
 
 def XPt (Φ : MvFormalGroup d R) : SeriesPoint Φ (Fin d) := ⟨fun i => X i, fun i => constantCoeff_X i⟩
 
-def inlPt (Φ : MvFormalGroup d R) : SeriesPoint Φ (Fin d ⊕ Fin d) :=
-  ⟨fun l => X (Sum.inl l), fun _ => constantCoeff_X _⟩
-
-def inrPt (Φ : MvFormalGroup d R) : SeriesPoint Φ (Fin d ⊕ Fin d) :=
-  ⟨fun l => X (Sum.inr l), fun _ => constantCoeff_X _⟩
-
-theorem val_inlPt_add_inrPt : (inlPt Φ + inrPt Φ).val = Φ.toPowerSeries := by
-  rw [SeriesPoint.val_add]
-  funext j
-  have hX : Sum.elim (inlPt Φ).val (inrPt Φ).val =
-      fun s => (X s : MvPowerSeries (Fin d ⊕ Fin d) R) := by
-    funext s
-    rcases s with l | l <;> rfl
-  rw [hX]
-  exact congrFun subst_self _
-
-theorem prod_X_pow_eq_monomial {σ : Type*} (e : σ →₀ ℕ) :
-    (e.prod fun s k => (X s : MvPowerSeries σ R) ^ k) = monomial e 1 := by
-  have h := monomial_eq e (fun _ : σ => (1 : R))
-  have h1 : (e.prod fun _ n => (1 : R) ^ n) = 1 := by simp [Finsupp.prod]
-  rw [h1] at h
-  rw [h]
-  exact Finsupp.prod_congr fun s _ => by rw [one_smul]
-
 end Generic
 
 section Section
@@ -359,17 +327,6 @@ theorem presPi_wX : presPi f (wX (p := p) hu0) = XPt Φ := by
   rw [presPi_substPt]
   refine SeriesPoint.ext (funext fun i => ?_)
   exact hu i
-
-def wOf {τ : Type v} (a : SeriesPoint Φ τ) : Fin d → WittLaw.seriesPoint p R τ := fun l =>
-  WittLaw.substPt a.hasSubst_val a.constantCoeff_eq_zero (wX (p := p) hu0 l)
-
-include hu in
-
-theorem presPi_wOf {τ : Type v} (a : SeriesPoint Φ τ) : presPi f (wOf (p := p) hu0 a) = a := by
-  unfold wOf
-  rw [presPi_substPt, presPi_wX f hu0 hu]
-  refine SeriesPoint.ext (funext fun i => ?_)
-  exact subst_X a.hasSubst_val i
 
 end Section
 

@@ -64,12 +64,6 @@ variable (K) in
 
 def Ufin : (AdeleRing (𝓞 K) K)ˣ →* (FiniteAdeleRing (𝓞 K) K)ˣ := Units.map (evalFinRing K).toMonoidHom
 
-theorem Uarch_coe (w : InfinitePlace K) (z : (AdeleRing (𝓞 K) K)ˣ) :
-    ((Uarch K w z : (w.Completion)ˣ) : w.Completion) = ((z : AdeleRing (𝓞 K) K)).1 w := rfl
-
-theorem Ufin_coe (z : (AdeleRing (𝓞 K) K)ˣ) :
-    ((Ufin K z : (FiniteAdeleRing (𝓞 K) K)ˣ) : FiniteAdeleRing (𝓞 K) K) = ((z : AdeleRing (𝓞 K) K)).2 := rfl
-
 theorem Uarch_archUnitHom_self (w : InfinitePlace K) (u : (w.Completion)ˣ) : Uarch K w (archUnitHom w u) = u := by
   ext
   show Function.update (1 : Π v : InfinitePlace K, v.Completion) w (u : w.Completion) w = u
@@ -116,9 +110,6 @@ variable (K) in
 
 def princ (ε : (𝓞 K)ˣ) : (AdeleRing (𝓞 K) K)ˣ :=
   Units.map (algebraMap K (AdeleRing (𝓞 K) K) : K →* AdeleRing (𝓞 K) K) (Units.map (algebraMap (𝓞 K) K : 𝓞 K →* K) ε)
-
-theorem princ_coe (ε : (𝓞 K)ˣ) :
-    ((princ K ε : (AdeleRing (𝓞 K) K)ˣ) : AdeleRing (𝓞 K) K) = algebraMap K (AdeleRing (𝓞 K) K) (((ε : 𝓞 K)) : K) := rfl
 
 theorem princ_inv (ε : (𝓞 K)ˣ) : (princ K ε)⁻¹ = princ K ε⁻¹ := by
   rw [princ, princ, ← map_inv, ← map_inv]

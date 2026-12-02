@@ -293,10 +293,6 @@ def prodChartCover [∀ φ, IsOpenImmersion (e φ)] (hecov : (⋃ φ, Set.range 
         (first | erw [pullback.lift_fst_assoc] | erw [pullback.lift_snd_assoc]) <;> rfl)
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [AddCommGroup Φ] in
-theorem prodChartCover_f [∀ φ, IsOpenImmersion (e φ)] (hecov : (⋃ φ, Set.range (e φ).base) = Set.univ)
-    (i : Φ × Φ) : (prodChartCover e gN hef hecov).f i = prodChart e gN hef i.1 i.2 := rfl
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [AddCommGroup Φ] in
 theorem isOpenImmersion_prodChart [∀ φ, IsOpenImmersion (e φ)]
     (hecov : (⋃ φ, Set.range (e φ).base) = Set.univ) (φ ψ : Φ) : IsOpenImmersion (prodChart e gN hef φ ψ) :=
   (prodChartCover e gN hef hecov).map_prop (φ, ψ)

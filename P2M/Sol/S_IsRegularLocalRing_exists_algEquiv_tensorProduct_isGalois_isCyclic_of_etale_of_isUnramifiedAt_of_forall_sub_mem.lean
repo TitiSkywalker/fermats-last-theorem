@@ -11,15 +11,6 @@ open scoped TensorProduct
 namespace SmoothBC44
 namespace G
 
-theorem algebraMap_tensorProduct_ne_zero {W B W' : Type*} [CommRing W] [CommRing B] [Algebra W B]
-    [CommRing W'] [Algebra W W'] [Module.Flat W W'] (hinj : Function.Injective (algebraMap W B))
-    (w : W) (hw : algebraMap W W' w ≠ 0) : algebraMap W (B ⊗[W] W') w ≠ 0 := by
-  rw [Algebra.TensorProduct.algebraMap_apply']
-  intro h
-  apply hw
-  apply Algebra.TensorProduct.includeRight_injective (R := W) (A := B) (B := W') hinj
-  rw [Algebra.TensorProduct.includeRight_apply, h, map_zero]
-
 theorem isNoetherianRing_tensorProduct {W B W' : Type*} [CommRing W] [CommRing B] [Algebra W B]
     [IsNoetherianRing B] [CommRing W'] [Algebra W W'] [Module.Finite W W'] : IsNoetherianRing (B ⊗[W] W') :=
   isNoetherianRing_iff.mpr (isNoetherian_of_tower B (isNoetherian_of_isNoetherianRing_of_finite B (B ⊗[W] W')))
@@ -378,63 +369,6 @@ theorem height_eq_one_of_ne_bot_of_not_isMaximal {R : Type*} [CommRing R] [IsDom
   have h2' : k < 2 := by exact_mod_cast h2
   have : k = 1 := by omega
   rw [this]; rfl
-
-theorem isUnramifiedAt_of_not_isMaximal
-    {R₀ : Type*} [CommRing R₀] [IsDomain R₀] [IsLocalRing R₀] (hdim : ringKrullDim R₀ = 2)
-    {B : Type*} [CommRing B] [IsDomain B] [Algebra R₀ B] [Module.Finite R₀ B]
-    (K₀ F : Type*) [Field K₀] [Algebra R₀ K₀] [IsFractionRing R₀ K₀] [Field F] [Algebra K₀ F] [Algebra R₀ F]
-    [IsScalarTower R₀ K₀ F] [Algebra B F] [IsScalarTower R₀ B F] [IsFractionRing B F] [Algebra.IsSeparable K₀ F]
-    (hunr : ∀ (𝔭 : Ideal B) [𝔭.IsPrime], (𝔭.comap (algebraMap R₀ B)).height = 1 → Algebra.IsUnramifiedAt R₀ 𝔭)
-    (𝔮 : Ideal B) [𝔮.IsPrime] (hm : ¬ 𝔮.IsMaximal) : Algebra.IsUnramifiedAt R₀ 𝔮 := by
-  by_cases h0 : 𝔮 = ⊥
-  · subst h0
-
-    haveI : Algebra.FormallyUnramified R₀ K₀ :=
-      Algebra.FormallyUnramified.of_isLocalization (Rₘ := K₀) (nonZeroDivisors R₀)
-    haveI : Algebra.FormallyUnramified K₀ F := Algebra.FormallyUnramified.of_isSeparable K₀ F
-    haveI : Algebra.FormallyUnramified R₀ F := Algebra.FormallyUnramified.comp R₀ K₀ F
-    haveI : IsLocalization ((⊥ : Ideal B).primeCompl) F := by
-      rw [Ideal.primeCompl_bot]; infer_instance
-    let e : Localization.AtPrime (⊥ : Ideal B) ≃ₐ[B] F :=
-      IsLocalization.algEquiv ((⊥ : Ideal B).primeCompl) (Localization.AtPrime (⊥ : Ideal B)) F
-    exact Algebra.FormallyUnramified.of_equiv (e.restrictScalars R₀).symm
-  · have hne : 𝔮.comap (algebraMap R₀ B) ≠ ⊥ := fun h => h0 (Ideal.eq_bot_of_comap_eq_bot h)
-    have hnm : ¬ (𝔮.comap (algebraMap R₀ B)).IsMaximal := fun h =>
-      hm (Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := R₀) 𝔮 h)
-    exact hunr 𝔮 (height_eq_one_of_ne_bot_of_not_isMaximal hdim _ hne hnm)
-
-theorem isUnramifiedAt_baseChange_of_height_eq_one
-    {W : Type*} [CommRing W]
-    {R₀ : Type*} [CommRing R₀] [IsDomain R₀] [IsLocalRing R₀] [Algebra W R₀] (hdim : ringKrullDim R₀ = 2)
-    {B : Type*} [CommRing B] [IsDomain B] [Algebra W B] [Algebra R₀ B] [IsScalarTower W R₀ B] [Module.Finite R₀ B]
-    (K₀ F : Type*) [Field K₀] [Algebra R₀ K₀] [IsFractionRing R₀ K₀] [Field F] [Algebra K₀ F] [Algebra R₀ F]
-    [IsScalarTower R₀ K₀ F] [Algebra B F] [IsScalarTower R₀ B F] [IsFractionRing B F] [Algebra.IsSeparable K₀ F]
-    (hunr : ∀ (𝔭 : Ideal B) [𝔭.IsPrime], (𝔭.comap (algebraMap R₀ B)).height = 1 → Algebra.IsUnramifiedAt R₀ 𝔭)
-    {W' : Type*} [CommRing W'] [Algebra W W'] [Algebra.FormallyUnramified W W'] [Module.Finite W W']
-    (R₀' : Type*) [CommRing R₀'] [IsLocalRing R₀'] (hdim' : ringKrullDim R₀' = 2)
-    [Algebra R₀' (B ⊗[W] W')] [Module.Finite R₀' (B ⊗[W] W')]
-    [Algebra R₀ R₀'] [IsScalarTower R₀ R₀' (B ⊗[W] W')]
-    (𝔭 : Ideal (B ⊗[W] W')) [𝔭.IsPrime] (hht : (𝔭.comap (algebraMap R₀' (B ⊗[W] W'))).height = 1) :
-    Algebra.IsUnramifiedAt R₀' 𝔭 := by
-
-  have hnm : ¬ 𝔭.IsMaximal := by
-    intro hmax𝔭
-    haveI : (𝔭.comap (algebraMap R₀' (B ⊗[W] W'))).IsMaximal := Ideal.isMaximal_comap_of_isIntegral_of_isMaximal 𝔭
-    have h2 : (𝔭.comap (algebraMap R₀' (B ⊗[W] W'))).height = 2 := by
-      rw [IsLocalRing.eq_maximalIdeal (inferInstance : (𝔭.comap (algebraMap R₀' (B ⊗[W] W'))).IsMaximal)]
-      have := IsLocalRing.maximalIdeal_height_eq_ringKrullDim (R := R₀')
-      rw [hdim'] at this
-      exact WithBot.coe_injective (by rw [this]; rfl)
-    rw [h2] at hht
-    exact absurd hht (by decide)
-
-  have hqnm : ¬ (𝔭.under B).IsMaximal := fun h =>
-    hnm (Ideal.isMaximal_of_isIntegral_of_isMaximal_comap (R := B) 𝔭 h)
-
-  haveI : Algebra.IsUnramifiedAt R₀ (𝔭.under B) := isUnramifiedAt_of_not_isMaximal hdim K₀ F hunr _ hqnm
-  haveI : Algebra.IsUnramifiedAt B 𝔭 := inferInstance
-  haveI : Algebra.IsUnramifiedAt R₀ 𝔭 := Algebra.IsUnramifiedAt.comp (𝔭.under B) 𝔭
-  exact Algebra.IsUnramifiedAt.of_restrictScalars R₀ 𝔭
 
 end U
 end SmoothBC44

@@ -85,9 +85,6 @@ theorem map_A_eq_B (P : ℤ[X]) (hP : P.Monic) (n : ℕ) :
     rw [eval_intCast_map, Int.cast_id, eq_intCast, eval_A, cast_resultant_X_pow_add_C P hP, eval_B]
   · exact Set.infinite_range_of_injective Int.cast_injective
 
-theorem esymm_zero {R : Type*} [CommSemiring R] (s : Multiset R) : s.esymm 0 = 1 := by
-  simp [Multiset.esymm, Multiset.powersetCard_zero_left]
-
 theorem esymm_one {R : Type*} [CommSemiring R] (s : Multiset R) : s.esymm 1 = s.sum := by
   simp [Multiset.esymm, Multiset.powersetCard_one, Multiset.map_map]
 

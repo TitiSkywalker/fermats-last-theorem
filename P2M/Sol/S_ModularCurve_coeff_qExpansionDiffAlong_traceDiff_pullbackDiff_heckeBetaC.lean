@@ -546,15 +546,6 @@ section Main
 
 variable {K : Type*} [Field K]
 
-theorem qTwist_smul (u : Kˣ) (c : K) (x : LaurentSeries K) : qTwist u (c • x) = c • qTwist u x := by
-  ext k
-  rw [qTwist_coeff, HahnSeries.coeff_smul, HahnSeries.coeff_smul, qTwist_coeff, smul_eq_mul, smul_eq_mul]
-  ring
-
-theorem qExpand_smul (m : ℕ) [NeZero m] (c : K) (x : LaurentSeries K) :
-    qExpand K m (c • x) = c • qExpand K m x := by
-  rw [← HahnSeries.C_mul_eq_smul, ← HahnSeries.C_mul_eq_smul, map_mul, qExpand_C]
-
 theorem thetaL_jqModC_ne_zero (K : Type*) [Field K] : thetaL K (jqModC K) ≠ 0 := by
   intro h
   have h1 := congrArg (fun s : LaurentSeries K => s.coeff (-1)) h

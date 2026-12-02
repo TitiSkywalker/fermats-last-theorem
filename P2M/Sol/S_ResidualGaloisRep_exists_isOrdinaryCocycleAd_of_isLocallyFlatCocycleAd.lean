@@ -128,8 +128,6 @@ abbrev AdL : Rep k (Gp p) := Rep.res (primeLocalToGlobal (pPrime p)) (Rep.of ρb
 
 abbrev ρL : Gp p →* Module.End k ρbar.V := ρbar.ρ.comp (primeLocalToGlobal (pPrime p))
 
-theorem ρL_apply (g : Gp p) : ρL p ρbar g = ρbar.ρ (primeLocalToGlobal (pPrime p) g) := rfl
-
 theorem ρL_inv_apply_apply (g : Gp p) (v : ρbar.V) : ρL p ρbar g⁻¹ (ρL p ρbar g v) = v := by
   rw [← Module.End.mul_apply, ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply]
 

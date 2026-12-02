@@ -50,22 +50,11 @@ theorem coe_sigmaGL (g : GL (Fin 2) (L ⊗[K] A)) :
   ext i j
   exact sigmaGL_apply K L A σ g i j
 
-theorem sigmaGL_sigmaGL (hσ : ∀ l : L, σ (σ l) = l) (g : GL (Fin 2) (L ⊗[K] A)) :
-    AutomorphicForm.sigmaGL K L A σ (AutomorphicForm.sigmaGL K L A σ g) = g := by
-  ext i j
-  rw [sigmaGL_apply, sigmaGL_apply, sigmaTensor_sigmaTensor K L A σ hσ]
-
 theorem toTensorGL_apply (γ : GL (Fin 2) A) (i j : Fin 2) :
     ((AutomorphicForm.toTensorGL K L A γ : GL (Fin 2) (L ⊗[K] A)) :
         Matrix (Fin 2) (Fin 2) (L ⊗[K] A)) i j
       = (1 : L) ⊗ₜ[K] ((γ : Matrix (Fin 2) (Fin 2) A) i j) :=
   Matrix.GeneralLinearGroup.map_apply _ _ _ _
-
-theorem sigmaGL_toTensorGL (γ : GL (Fin 2) A) :
-    AutomorphicForm.sigmaGL K L A σ (AutomorphicForm.toTensorGL K L A γ)
-      = AutomorphicForm.toTensorGL K L A γ := by
-  ext i j
-  rw [sigmaGL_apply, toTensorGL_apply, sigmaTensor_one_tmul]
 
 theorem scalar_apply (u : (L ⊗[K] A)ˣ) (i j : Fin 2) :
     ((Matrix.GeneralLinearGroup.scalar (Fin 2) u : GL (Fin 2) (L ⊗[K] A)) :
@@ -134,14 +123,6 @@ theorem phi_smul (ε : GL (Fin 2) (L ⊗[K] A)) (b : L ⊗[K] A) (w : Fin 2 → 
   congr 1
   funext i
   simp
-
-theorem phi_neg (ε : GL (Fin 2) (L ⊗[K] A)) (w : Fin 2 → L ⊗[K] A) :
-    phi K L A σ ε (-w) = -phi K L A σ ε w := by
-  rw [← neg_one_smul (L ⊗[K] A) w, phi_smul, map_neg, map_one, neg_one_smul]
-
-theorem phi_sub (ε : GL (Fin 2) (L ⊗[K] A)) (w w' : Fin 2 → L ⊗[K] A) :
-    phi K L A σ ε (w - w') = phi K L A σ ε w - phi K L A σ ε w' := by
-  rw [sub_eq_add_neg, phi_add, phi_neg, ← sub_eq_add_neg]
 
 theorem phi_algebraMap_smul (ε : GL (Fin 2) (L ⊗[K] A)) (a : A) (w : Fin 2 → L ⊗[K] A) :
     phi K L A σ ε (a • w) = a • phi K L A σ ε w := by

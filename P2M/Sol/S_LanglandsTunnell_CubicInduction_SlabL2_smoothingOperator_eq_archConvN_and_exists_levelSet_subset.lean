@@ -34,18 +34,9 @@ def realEquiv : InfiniteAdeleRing ℚ ≃+* ℝ where
   map_mul' := map_mul _
   map_add' := map_add _
 
-theorem realEquiv_apply (x : InfiniteAdeleRing ℚ) : realEquiv x = StandardKernel.realCoord x := rfl
-
-theorem realEquiv_symm_apply (r : ℝ) : realEquiv.symm r = StandardKernel.ofReal r := rfl
-
 theorem continuous_realCoord : Continuous StandardKernel.realCoord :=
   (InfinitePlace.Completion.isometry_extensionEmbeddingOfIsReal Rat.isReal_infinitePlace).continuous.comp
     (continuous_apply Rat.infinitePlace)
-
-def realHomeo : InfiniteAdeleRing ℚ ≃ₜ ℝ where
-  toEquiv := realEquiv.toEquiv
-  continuous_toFun := continuous_realCoord
-  continuous_invFun := StandardKernel.continuous_ofReal
 
 def ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : E33 :=
   fun a b => StandardKernel.realCoord ((h : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b)
@@ -57,14 +48,6 @@ theorem of_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
     Matrix.of (ent h) = ((StandardKernel.realGL h : GL (Fin 3) ℝ) : Matrix (Fin 3) (Fin 3) ℝ) := by
   ext a b; rfl
 
-theorem of_ent_mul (h h' : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent (h * h')) = Matrix.of (ent h) * Matrix.of (ent h') := by
-  rw [of_ent, of_ent, of_ent, map_mul, Units.val_mul]
-
-theorem of_ent_inv (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    Matrix.of (ent h⁻¹) = (Matrix.of (ent h))⁻¹ := by
-  rw [of_ent, of_ent, map_inv, Matrix.coe_units_inv]
-
 theorem det_of_ent_ne_zero (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : (Matrix.of (ent h)).det ≠ 0 := by
   rw [of_ent]
   exact Matrix.GeneralLinearGroup.det_ne_zero _
@@ -72,9 +55,6 @@ theorem det_of_ent_ne_zero (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : (Matrix.of
 theorem continuous_ent : Continuous ent :=
   continuous_pi fun a => continuous_pi fun b =>
     continuous_realCoord.comp (Units.continuous_val.matrix_elem a b)
-
-theorem archEntries_archInclN (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    SlabL2.archEntries (archInclN (Fin 3) ℚ h) = ent h := rfl
 
 def toGinf : GL (Fin 3) ℝ →* GL (Fin 3) (InfiniteAdeleRing ℚ) :=
   Matrix.GeneralLinearGroup.map (realEquiv.symm : ℝ ≃+* InfiniteAdeleRing ℚ).toRingHom
@@ -85,35 +65,9 @@ def liftE (e : E33) (he : (Matrix.of e).det ≠ 0) : GL (Fin 3) (InfiniteAdeleRi
 theorem coe_liftE (e : E33) (he : (Matrix.of e).det ≠ 0) (a b : Fin 3) :
     (liftE e he : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) a b = StandardKernel.ofReal (e a b) := rfl
 
-theorem ent_liftE (e : E33) (he : (Matrix.of e).det ≠ 0) : ent (liftE e he) = e := by
-  funext a b
-  rw [ent_apply, coe_liftE, realCoord_ofReal]
-
-theorem realGL_toGinf (u : GL (Fin 3) ℝ) : StandardKernel.realGL (toGinf u) = u := by
-  ext a b
-  exact realCoord_ofReal _
-
-theorem toGinf_realGL (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : toGinf (StandardKernel.realGL h) = h := by
-  ext a b
-  exact StandardKernel.ofReal_realCoord _
-
 theorem liftE_ent (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) : liftE (ent h) (det_of_ent_ne_zero h) = h := by
   refine Units.ext (Matrix.ext fun a b => ?_)
   rw [coe_liftE, ent_apply, StandardKernel.ofReal_realCoord]
-
-theorem archRealLift3_eq (e : E33) (he : (Matrix.of e).det ≠ 0) :
-    WhittakerBlock.archRealLift3 e = archInclN (Fin 3) ℚ (liftE e he) := by
-  have hval : WhittakerBlock.archRealMat3 e =
-      ((archInclN (Fin 3) ℚ (liftE e he) : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) := by
-    rfl
-  have hu : IsUnit (WhittakerBlock.archRealMat3 e) := ⟨archInclN (Fin 3) ℚ (liftE e he), hval.symm⟩
-  unfold WhittakerBlock.archRealLift3
-  rw [dif_pos hu]
-  exact Units.ext (by rw [hu.unit_spec, hval])
-
-theorem archInclN_eq_archRealLift3 (h : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    archInclN (Fin 3) ℚ h = WhittakerBlock.archRealLift3 (ent h) := by
-  rw [archRealLift3_eq (ent h) (det_of_ent_ne_zero h), liftE_ent]
 
 theorem continuous_archInclN : Continuous (archInclN (Fin 3) ℚ) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
@@ -158,11 +112,6 @@ theorem isCompact_preimage_ent {T : Set E33} (hT : IsCompact T) (hTloc : T ⊆ {
     exact ⟨⟨ent a, ha⟩, liftE_ent a⟩
   exact (isCompact_range hj).of_isClosed_subset (hT.isClosed.preimage continuous_ent) hsub
 
-theorem hasCompactSupport_comp_ent {β : E33 → ℂ} (hβ : SlabL2.IsSmoothArchFactor β) :
-    HasCompactSupport fun h => β (ent h) :=
-  (isCompact_preimage_ent hβ.2.1 hβ.2.2).of_isClosed_subset (isClosed_tsupport _)
-    (closure_minimal (fun _ ha => subset_closure ha) ((isClosed_tsupport β).preimage continuous_ent))
-
 @[reducible] def ginfMeasurableSpace : MeasurableSpace (GL (Fin 3) (InfiniteAdeleRing ℚ)) :=
   AutomorphicForm.archGLBorelN (Fin 3) ℚ
 
@@ -188,13 +137,6 @@ theorem archConvN_eq (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (α : GL (Fin 3) (
     (g : AdelicGL 3 (𝓞 ℚ) ℚ) :
     archConvN (Fin 3) ℚ Φ α g = ∫ h, Φ (g * archInclN (Fin 3) ℚ h) * α h ∂muInf := rfl
 
-theorem archConvN_mul_archInclN (Φ : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (α : GL (Fin 3) (InfiniteAdeleRing ℚ) → ℂ)
-    (y : AdelicGL 3 (𝓞 ℚ) ℚ) (l : GL (Fin 3) (InfiniteAdeleRing ℚ)) :
-    archConvN (Fin 3) ℚ Φ α (y * archInclN (Fin 3) ℚ l) = archConvN (Fin 3) ℚ Φ (fun h => α (l⁻¹ * h)) y := by
-  rw [archConvN_eq, archConvN_eq,
-    ← integral_mul_left_eq_self (fun h => Φ (y * archInclN (Fin 3) ℚ h) * α (l⁻¹ * h)) l]
-  simp only [map_mul, mul_assoc, inv_mul_cancel_left]
-
 theorem continuous_archComponent3 : Continuous (archComponent3 (𝓞 ℚ) ℚ) :=
   Continuous.units_map _ ((continuous_id.matrix_map (AdelicLevel.continuous_adeleArch (𝓞 ℚ) ℚ) :
     Continuous fun m : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ) => m.map (AdelicLevel.adeleArch (𝓞 ℚ) ℚ)))
@@ -205,11 +147,6 @@ theorem archEntries_eq_ent (g : AdelicGL 3 (𝓞 ℚ) ℚ) : SlabL2.archEntries 
     StandardKernel.realCoord (AdelicLevel.adeleArch (𝓞 ℚ) ℚ ((g : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) a b))
   rw [AdelicLevel.adeleArch_apply]
   rfl
-
-theorem continuous_archEntries : Continuous (SlabL2.archEntries) := by
-  have : SlabL2.archEntries = fun g => ent (archComponent3 (𝓞 ℚ) ℚ g) := funext archEntries_eq_ent
-  rw [this]
-  exact continuous_ent.comp continuous_archComponent3
 
 end LanglandsTunnell.CubicInduction.ArchConvCalculus
 
@@ -314,11 +251,6 @@ theorem coe_finEmbedN (k : GL (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
     ((finEmbedN (Fin 3) (𝓞 ℚ) ℚ k : AdelicGL 3 (𝓞 ℚ) ℚ) : Matrix (Fin 3) (Fin 3) (AdeleRing (𝓞 ℚ) ℚ)) =
       finMatN (Fin 3) (𝓞 ℚ) ℚ (k : Matrix (Fin 3) (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :=
   rfl
-
-theorem mapMatrix_arch_archMatrixInclN (M : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
-    (AdelicLevel.adeleArch (𝓞 ℚ) ℚ).mapMatrix (archMatrixInclN (Fin 3) ℚ M) = M := by
-  ext i j
-  simp [archMatrixInclN, RingHom.mapMatrix_apply, Matrix.map_apply, AdelicLevel.adeleArch_apply]
 
 theorem mapMatrix_fin_archMatrixInclN (M : Matrix (Fin 3) (Fin 3) (InfiniteAdeleRing ℚ)) :
     (AdelicLevel.adeleFin (𝓞 ℚ) ℚ).mapMatrix (archMatrixInclN (Fin 3) ℚ M) = 1 := by
@@ -529,15 +461,6 @@ theorem continuous_levelAvg {K' : (p : HeightOneSpectrum (𝓞 ℚ)) → Subgrou
     (f := fun (x : AdelicGL 3 (𝓞 ℚ) ℚ) (k : GL (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) => f (x * finEmbedN (Fin 3) (𝓞 ℚ) ℚ k))
     (hf.comp (continuous_fst.mul (continuous_finEmbedN.comp continuous_snd))) (isCompact_levelSet hK')
 
-theorem norm_levelAvg_le {K' : (p : HeightOneSpectrum (𝓞 ℚ)) → Subgroup (GL (Fin 3) (p.adicCompletion ℚ))}
-    (hK' : IsLevelDatum K') (f : AdelicGL 3 (𝓞 ℚ) ℚ → ℂ) (x : AdelicGL 3 (𝓞 ℚ) ℚ) {M : ℝ}
-    (hM : ∀ k ∈ levelSet K', ‖f (x * finEmbedN (Fin 3) (𝓞 ℚ) ℚ k)‖ ≤ M) :
-    ‖levelAvg K' f x‖ ≤ M * (muFin (levelSet K')).toReal := by
-  rw [levelAvg_apply]
-  have := norm_setIntegral_le_of_norm_le_const (muFin_levelSet_lt_top K' hK') hM
-  simp [mul_comm] at this ⊢
-  exact this
-
 theorem archEntries_archFinMul (p : GL (Fin 3) (InfiniteAdeleRing ℚ) × GL (Fin 3) (FiniteAdeleRing (𝓞 ℚ) ℚ)) :
     SlabL2.archEntries (archFinMul p) = ent p.1 := by
   rw [archEntries_eq_ent, archComponent3_archFinMul]
@@ -635,11 +558,6 @@ def princLevel (n : ℕ) : Subgroup (GL (Fin 3) (v.adicCompletion ℚ)) where
   inv_mem' := by
     rintro a ⟨ha, ha'⟩
     exact ⟨Subgroup.inv_mem _ ha, valued_inv_sub_one_apply_le v ha ha'⟩
-
-theorem mem_princLevel_iff {n : ℕ} {k : GL (Fin 3) (v.adicCompletion ℚ)} :
-    k ∈ princLevel v n ↔ k ∈ localMaximalCompact3 (𝓞 ℚ) ℚ v ∧
-      ∀ i j, Valued.v (((k : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) - 1) i j) ≤ WithZero.exp (-(n : ℤ)) :=
-  Iff.rfl
 
 theorem princLevel_le (n : ℕ) : princLevel v n ≤ localMaximalCompact3 (𝓞 ℚ) ℚ v := fun _ hk => hk.1
 
@@ -747,8 +665,6 @@ abbrev IntAdele : Type := (v : HeightOneSpectrum (𝓞 ℚ)) → v.adicCompletio
 def intToFin (x : IntAdele) : FiniteAdeleRing (𝓞 ℚ) ℚ :=
   RestrictedProduct.structureMap (fun v : HeightOneSpectrum (𝓞 ℚ) => v.adicCompletion ℚ)
     (fun v => (v.adicCompletionIntegers ℚ : Set (v.adicCompletion ℚ))) Filter.cofinite x
-
-theorem intToFin_apply (x : IntAdele) (v : HeightOneSpectrum (𝓞 ℚ)) : intToFin x v = (x v : v.adicCompletion ℚ) := rfl
 
 theorem intToFin_zero : intToFin 0 = 0 := rfl
 

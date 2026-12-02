@@ -58,11 +58,6 @@ theorem cosetEquiv_smul (g : G) (q : G ⧸ K) :
     rw [MulAction.Quotient.smul_mk, cosetEquiv_mk, cosetEquiv_mk, MulAction.Quotient.smul_mk,
       smul_eq_mul, smul_eq_mul, map_mul]
 
-theorem cosetEquiv_symm_smul (g : G) (q' : G' ⧸ K') :
-    (cosetEquiv e K K' hKK').symm (e g • q') = g • (cosetEquiv e K K' hKK').symm q' := by
-  apply (cosetEquiv e K K' hKK').injective
-  rw [Equiv.apply_symm_apply, cosetEquiv_smul, Equiv.apply_symm_apply]
-
 noncomputable def secT (q' : G' ⧸ K') : G' := e ((cosetEquiv e K K' hKK').symm q').out
 
 theorem secT_spec (q' : G' ⧸ K') : (QuotientGroup.mk (secT e K K' hKK' q') : G' ⧸ K') = q' := by
@@ -119,14 +114,6 @@ theorem mem_upper_iff (x : ↥(Gamma0 N)) :
     x ∈ HeckeEis.heckeUpper N ℓ ↔ (κ N).symm x ∈ GammaHUpper N ⊤ ℓ := by
   rw [HeckeEis.mem_heckeUpper, Subgroup.mem_subgroupOf, mem_Gamma0Upper, coe_κ_symm,
     ZMod.intCast_zmod_eq_zero_iff_dvd]
-
-theorem coe_conjL_eq (γ : ↥(HeckeEis.heckeUpper N ℓ)) :
-    ((conjL N ⊤ ℓ ⟨(κ N).symm (γ : ↥(Gamma0 N)), (mem_upper_iff N ℓ _).mp γ.2⟩ :
-        ↥(GammaH N ⊤)) : SL(2, ℤ)) =
-      ((HeckeEis.heckeConj N ℓ γ : ↥(Gamma0 N)) : SL(2, ℤ)) := by
-  apply Matrix.SpecialLinearGroup.ext
-  intro i j
-  fin_cases i <;> fin_cases j <;> rfl
 
 variable (A : Type*) [AddCommGroup A]
 
@@ -410,9 +397,6 @@ def pull : (Additive ↥(Gamma0 N) →+ ℤ) ≃ₗ[ℤ] H1 N ⊤ ℤ where
 
 theorem pull_apply (φ : Additive ↥(Gamma0 N) →+ ℤ) (γ : ↥(GammaH N ⊤)) :
     pull N φ (Additive.ofMul γ) = φ (Additive.ofMul (EscompBridge.κ N γ)) := rfl
-
-theorem pull_symm_apply (ψ : H1 N ⊤ ℤ) (γ : ↥(Gamma0 N)) :
-    (pull N).symm ψ (Additive.ofMul γ) = ψ (Additive.ofMul ((EscompBridge.κ N).symm γ)) := rfl
 
 theorem pull_mem_iff (φ : Additive ↥(Gamma0 N) →+ ℤ) : pull N φ ∈ W N ↔ φ ∈ V N ℤ := by
   constructor

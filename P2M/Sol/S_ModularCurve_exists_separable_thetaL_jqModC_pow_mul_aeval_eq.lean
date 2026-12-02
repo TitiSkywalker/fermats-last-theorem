@@ -169,11 +169,6 @@ abbrev ιh (K k : Type*) [Field K] [Field k] [Algebra K k] : LaurentSeries K →
 theorem ιh_coeff (x : LaurentSeries K) (n : ℤ) : (ιh K k x).coeff n = algebraMap K k (x.coeff n) :=
   rfl
 
-theorem ιh_injective : Function.Injective (ιh K k) := by
-  intro x y h
-  ext n
-  exact (algebraMap K k).injective (by rw [← ιh_coeff, ← ιh_coeff, h])
-
 theorem ιh_jqModC : ιh K k (jqModC K) = jqModC k := map_jqModC (algebraMap K k)
 
 theorem ιh_thetaL (x : LaurentSeries K) : ιh K k (thetaL K x) = thetaL k (ιh K k x) := by

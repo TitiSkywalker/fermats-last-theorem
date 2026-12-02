@@ -35,13 +35,6 @@ theorem i_cocyclesMk {A : Rep.{u} k G} {n : ℕ} (x : (Fin n → G) → A) (h) :
     (iCocycles A n).hom (cocyclesMk x h) = x :=
   iCocycles_mk x h
 
-theorem d_cast (A : Rep.{u} k G) (n m : ℕ) (h : n + 1 = m) (u : (Fin n → G) → A) :
-    ((inhomogeneousCochains A).d n m).hom u
-      = fun σ => (inhomogeneousCochains.d A n).hom u (fun j => σ (Fin.cast h j)) := by
-  subst h
-  funext σ
-  simp
-
 theorem cochainsMap_id_f_apply {A B : Rep.{u} k G} (φ : A ⟶ B) (n : ℕ) (x : (Fin n → G) → A) (σ : Fin n → G) :
     ((cochainsMap (MonoidHom.id G) φ).f n).hom x σ = φ.hom (x σ) := by
   rw [cochainsMap_f_hom]

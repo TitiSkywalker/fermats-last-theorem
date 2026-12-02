@@ -105,20 +105,6 @@ theorem piFourierIntegral_eq_fourier_euclidean (h : SchwartzMap (d → ℝ) ℂ)
   rw [← hinner, mul_comm]
   rfl
 
-theorem summable_piFourierIntegral_schwartz_intVec (h : SchwartzMap (d → ℝ) ℂ) :
-    Summable fun m : d → ℤ => piFourierIntegral (⇑h) (intVec m) := by
-  let h' : SchwartzMap (EuclideanSpace ℝ d) ℂ :=
-    SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)) h
-  let g' : SchwartzMap (EuclideanSpace ℝ d) ℂ := 𝓕 h'
-  let g : SchwartzMap (d → ℝ) ℂ :=
-    SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)).symm g'
-  have hg : ∀ ξ : d → ℝ, piFourierIntegral (⇑h) ξ = g ξ := fun ξ => by
-    rw [piFourierIntegral_eq_fourier_euclidean h ξ]
-    simp only [g, g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
-    rfl
-  simp_rw [hg]
-  exact (summable_norm_schwartz_intVec g).of_norm
-
 end PiPoissonSummation
 
 section LatticeSummable

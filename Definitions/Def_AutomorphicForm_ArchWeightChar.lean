@@ -121,12 +121,6 @@ theorem archWeightOneℝ_weyl :
   show firstRowℂ _ = (⟨0, 1⟩ : ℂ)
   apply Complex.ext <;> simp [firstRowℂ]
 
-theorem archWeightOneℝ_ne_one :
-    archWeightOneℝ ⟨_, weyl_mem_rowIsometrySubgroup₀ ℝ⟩ ≠ 1 := by
-  intro h
-  have : (⟨0, 1⟩ : ℂ) = 1 := archWeightOneℝ_weyl ▸ (Units.val_eq_one.mpr h)
-  simp [Complex.ext_iff] at this
-
 end WeightChar
 
 section PredicateZero
@@ -143,27 +137,8 @@ def HasArchType₀ (χ : ∀ w : InfinitePlace F, rowIsometrySubgroup₀ w.Compl
     (φ : AdelicGL2 (𝓞 F) F → ℂ) : Prop :=
   ∀ w : InfinitePlace F, HasArchCharacterAt₀ F w (χ w) φ
 
-theorem hasArchType₀_of_hasArchType
-    (χ : ∀ w : InfinitePlace F, rowIsometrySubgroup w.Completion →* ℂˣ)
-    (φ : AdelicGL2 (𝓞 F) F → ℂ) (h : HasArchType F χ φ) :
-    HasArchType₀ F
-      (fun w => (χ w).comp (Subgroup.inclusion (rowIsometrySubgroup₀_le w.Completion))) φ :=
-  fun w k g => h w (Subgroup.inclusion (rowIsometrySubgroup₀_le _) k) g
-
-theorem hasArchType₀_zero
-    (χ : ∀ w : InfinitePlace F, rowIsometrySubgroup₀ w.Completion →* ℂˣ) :
-    HasArchType₀ F χ (fun _ => 0) := fun _ _ _ => by simp
-
 theorem hasArchType₀_const_of_trivial (c : ℂ) :
     HasArchType₀ F (fun _ => 1) (fun _ => c) := fun _ _ _ => (one_mul c).symm
-
-theorem not_hasArchCharacterAt₀_one_of_ne_one (w : InfinitePlace F)
-    (χ : rowIsometrySubgroup₀ w.Completion →* ℂˣ)
-    (k : rowIsometrySubgroup₀ w.Completion) (hχ : χ k ≠ 1) :
-    ¬ HasArchCharacterAt₀ F w χ (fun _ => 1) := fun h => by
-  have hk := h k 1
-  simp only [mul_one] at hk
-  exact hχ (Units.val_eq_one.mp hk.symm)
 
 end PredicateZero
 

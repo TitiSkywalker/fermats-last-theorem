@@ -62,9 +62,6 @@ variable (G : RelativeGroupLaw T (projModelStrCR W))
 lemma τ_mul (X Y : Section W) : τ W (G.mul (𝟙 _) X Y) = G.mul tT (τ W X) (τ W Y) :=
   G.mul_natural _ _ _ hψ X Y
 
-lemma τ_nsmul (n : ℕ) (X : Section W) : τ W (G.nsmul (𝟙 _) n X) = G.nsmul tT n (τ W X) :=
-  G.nsmul_natural _ _ _ hψ n X
-
 lemma τ_one : τ W (G.one (𝟙 _)) = G.one tT :=
   G.one_natural _ _ _ hψ
 
@@ -117,23 +114,6 @@ lemma Φ_nsmul (hev : IsPointsEval W G ev) (hG1 : (G.one (𝟙 _)).1 = (kwZeroSe
   induction n with
   | zero => rw [RelativeGroupLaw.nsmul_zero, Φ_one W G ev hG1 hev0, zero_nsmul]
   | succ n ih => rw [RelativeGroupLaw.nsmul_succ, Φ_mul W G ev hev, ih, add_nsmul, one_nsmul]
-
-lemma Φ_through
-    (hevc : ∀ (F : Type) [Field F] [DecidableEq F] [Algebra T F]
-      (P : NeronModelInfra.SchemeHomOver (Spec.map (CommRingCat.ofHom (algebraMap T F))) (projModelStrCR W))
-      (χ : ZChartRing W →+* F),
-      P.1 = Spec.map (CommRingCat.ofHom χ) ≫ zChartι W →
-      ∃ hxy : (W.baseChange F).toAffine.Nonsingular (χ (xOverZ W)) (χ (yOverZ W)),
-        ev F P = WeierstrassCurve.Affine.Point.some _ _ hxy)
-    (S : Section W) (χ : ZChartRing W →+* T) (hS : IsZChartSection S χ) :
-    Φ W ev S = toPoint W (affX χ) (affY χ) := by
-  obtain ⟨hxy, h⟩ := hevc T (τ W S) χ (by rw [τ_val]; exact hS)
-  unfold Φ
-  rw [h]
-  obtain ⟨h', e'⟩ := ptCast_some (bc_eq W) (χ (xOverZ W)) (χ (yOverZ W)) hxy
-  rw [e']
-  show _ = toPoint W (χ (xOverZ W)) (χ (yOverZ W))
-  rw [toPoint, dif_pos h']
 
 lemma Φ_through'
     (hevc : ∀ (F : Type) [Field F] [DecidableEq F] [Algebra T F]

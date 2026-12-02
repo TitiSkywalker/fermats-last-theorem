@@ -32,10 +32,6 @@ local notation "GG" => AdelicGL 3 (𝓞 ℚ) ℚ
 
 section Calculus
 
-theorem D_smooth {φ : GG → ℂ} (hφ : WhittakerBlock.IsArchSmooth3 φ) (i j : Fin 3) :
-    WhittakerBlock.IsArchSmooth3 (archDeriv i j φ) :=
-  isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate.1 φ hφ i j
-
 theorem D_add {φ ψ : GG → ℂ} (hφ : WhittakerBlock.IsArchSmooth3 φ) (hψ : WhittakerBlock.IsArchSmooth3 ψ)
     (i j : Fin 3) : archDeriv i j (φ + ψ) = archDeriv i j φ + archDeriv i j ψ :=
   isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate.2.1 φ ψ hφ hψ i j
@@ -53,33 +49,11 @@ theorem casimir3_eq (φ : GG → ℂ) :
     casimir3 φ = ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv i j (archDeriv j k (archDeriv k i φ)) := by
   funext g; simp only [casimir3, Finset.sum_apply]
 
-theorem rev_eq (φ : GG → ℂ) :
-    (fun g : GG => ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv i j (archDeriv k i (archDeriv j k φ)) g) =
-      ∑ i : Fin 3, ∑ j : Fin 3, ∑ k : Fin 3, archDeriv k i (archDeriv j k (archDeriv i j φ)) := by
-  funext g
-  simp only [Finset.sum_apply]
-
-  rw [Finset.sum_comm]
-  refine Finset.sum_congr rfl fun j _ => ?_
-  rw [Finset.sum_comm]
-
 end Calculus
 
 section Module
 
 variable (M : Submodule ℂ (GG → ℂ))
-
-theorem casimir1_mem (h5 : ∀ w ∈ M, ∀ i j : Fin 3, archDeriv i j w ∈ M) {w : GG → ℂ} (hw : w ∈ M) : casimir1 w ∈ M := by
-  rw [casimir1_eq]; exact Submodule.sum_mem _ fun i _ => h5 w hw i i
-
-theorem casimir2_mem (h5 : ∀ w ∈ M, ∀ i j : Fin 3, archDeriv i j w ∈ M) {w : GG → ℂ} (hw : w ∈ M) : casimir2 w ∈ M := by
-  rw [casimir2_eq]
-  exact Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ => h5 _ (h5 w hw j i) i j
-
-theorem casimir3_mem (h5 : ∀ w ∈ M, ∀ i j : Fin 3, archDeriv i j w ∈ M) {w : GG → ℂ} (hw : w ∈ M) : casimir3 w ∈ M := by
-  rw [casimir3_eq]
-  exact Submodule.sum_mem _ fun i _ => Submodule.sum_mem _ fun j _ => Submodule.sum_mem _ fun k _ =>
-    h5 _ (h5 _ (h5 w hw k i) j k) i j
 
 theorem casimir1_add (h1 : ∀ w ∈ M, WhittakerBlock.IsArchSmooth3 w)
     (_h5 : ∀ w ∈ M, ∀ i j : Fin 3, archDeriv i j w ∈ M) {w₁ w₂ : GG → ℂ} (hw₁ : w₁ ∈ M) (hw₂ : w₂ ∈ M) :

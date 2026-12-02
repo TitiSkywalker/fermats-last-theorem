@@ -44,21 +44,6 @@ section Restrict
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {star : ↥Λ → ↥Λ} {β : Fin (2 * 2) → ↥Λ} {d m : ℕ}
 
-theorem mul_val_congr {S : Type} [CommRing S] {A : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of S)}
-    (L : RelativeGroupLaw S f) {T : Scheme.{0}} {u u' : T ⟶ Spec (CommRingCat.of S)} (h : u = u')
-    (P Q : SchemeHomOver u f) (P' Q' : SchemeHomOver u' f) (hP : P.1 = P'.1) (hQ : Q.1 = Q'.1) :
-    (L.mul u P Q).1 = (L.mul u' P' Q').1 := by
-  subst h
-  obtain rfl : P = P' := Subtype.ext hP
-  obtain rfl : Q = Q' := Subtype.ext hQ
-  rfl
-
-theorem spec_map_comp {S S' S'' : Type} [CommRing S] [CommRing S'] [CommRing S''] (φ : S →+* S')
-    (ψ : S' →+* S'') :
-    Spec.map (CommRingCat.ofHom (ψ.comp φ)) =
-      Spec.map (CommRingCat.ofHom ψ) ≫ Spec.map (CommRingCat.ofHom φ) := by
-  rw [CommRingCat.ofHom_comp, Spec.map_comp]
-
 theorem locIsoOnBase_of_iso_left {S' : Type} [CommRing S'] {Y : Scheme.{0}} (g : Y ⟶ Spec (CommRingCat.of S'))
     {M₁ M M' : Y.Modules} (e : M₁ ≅ M) (h : LocIsoOnBase g M M') : LocIsoOnBase g M₁ M' := by
   intro s
@@ -111,21 +96,6 @@ def QMConds (star : ↥Λ → ↥Λ) (β : Fin (2 * 2) → ↥Λ) {R T : Type} [
   (∃ polE : A'.Modules, CerednikDrinfeld.QM.IsCanonicalPolData f' L' i'.act i'.act_over star polE ∧
       LocIsoOnBase f' ((Scheme.Modules.pullback g).obj X.pol) (polE ⊗ polE ⊗ polE))
 
-theorem qmConds_toAction {R T : Type} [CommRing R] [CommRing T] (φ : R →+* T)
-    {X : PolarisedAbelianScheme 2 d m R} {X' : PolarisedAbelianScheme 2 d m T} (gA : X'.A ⟶ X.A)
-    (hP : ∀ i, (X'.P i).1 ≫ gA = Spec.map (CommRingCat.ofHom φ) ≫ (X.P i).1)
-    (hpol : Nonempty ((Scheme.Modules.pullback gA).obj X.pol ≅ X'.pol)) (s : QMStructure Λ star β X') :
-    QMConds star β φ X X'.L gA (toAction s) := by
-  refine ⟨?_, ?_, ?_⟩
-  · intro k _ _ sk V _ _ _ τ h1 h2 h3 h4 x Φ h5 n hn
-    exact s.act_trace k sk V τ h1 h2 h3 h4 x Φ h5 n hn
-  · refine ⟨s.P, fun j => ?_⟩
-    have h := congrArg Subtype.val (s.level_match j)
-    change (pushPt (s.act (β j)) (s.act_over (β j)) s.P).1 ≫ gA = _
-    rw [h, hP j]
-  · obtain ⟨polE, hc, hloc⟩ := s.pol_canonical
-    exact ⟨polE, hc, locIsoOnBase_of_iso_left X'.f hpol.some hloc⟩
-
 theorem level_of_comp {R T : Type} [CommRing R] [CommRing T] (φ : R →+* T)
     {X : PolarisedAbelianScheme 2 d m R} {X' : PolarisedAbelianScheme 2 d m T} (gA : X'.A ⟶ X.A)
     (hg : CategoryTheory.IsPullback gA X'.f X.f (Spec.map (CommRingCat.ofHom φ)))
@@ -153,15 +123,6 @@ def ofAction {T : Type} [CommRing T] {X' : PolarisedAbelianScheme 2 d m T} (i' :
   P := P
   level_match := hPl
   pol_canonical := hpol
-
-theorem toAction_ofAction {T : Type} [CommRing T] {X' : PolarisedAbelianScheme 2 d m T}
-    (i' : LatticeAction Λ X'.f X'.L) (htr : TraceCond X'.L i') (P : SchemeHomOver (𝟙 (Spec (CommRingCat.of T))) X'.f)
-    (hPl : ∀ j : Fin (2 * 2), pushPt (i'.act (β j)) (i'.act_over (β j)) P = X'.P j)
-    (hpol : ∃ polE : X'.A.Modules, CerednikDrinfeld.QM.IsCanonicalPolData X'.f X'.L i'.act i'.act_over star polE ∧
-      LocIsoOnBase X'.f X'.pol (polE ⊗ polE ⊗ polE)) :
-    toAction (ofAction (star := star) (β := β) i' htr P hPl hpol) = i' := by
-  cases i'
-  rfl
 
 end Restrict
 
@@ -199,16 +160,6 @@ end H0
 section Main
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {star : ↥Λ → ↥Λ} {β : Fin (2 * 2) → ↥Λ} {d m : ℕ}
-
-theorem quasiCompact_comp_of_range_subset {E Z B : Scheme.{0}} (ι : Z ⟶ E) [QuasiCompact ι] (πE : E ⟶ B)
-    (U : E.Opens) (hU : QuasiCompact (U.ι ≫ πE)) (h : Set.range ι ⊆ (U : Set E)) : QuasiCompact (ι ≫ πE) := by
-  have h' : Set.range ι ⊆ Set.range U.ι := by rwa [Scheme.Opens.range_ι]
-  have hl : IsOpenImmersion.lift U.ι ι h' ≫ U.ι = ι := IsOpenImmersion.lift_fac _ _ _
-  haveI : QuasiCompact (IsOpenImmersion.lift U.ι ι h' ≫ U.ι) := by rw [hl]; infer_instance
-  haveI : QuasiCompact (IsOpenImmersion.lift U.ι ι h') := QuasiCompact.of_comp _ U.ι
-  haveI := hU
-  rw [← hl, Category.assoc]
-  infer_instance
 
 theorem quasiCompact_comp_of_range_subset_biUnion {E Z B : Scheme.{0}} (ι : Z ⟶ E) [QuasiCompact ι] (πE : E ⟶ B)
     {I : Type} (S : Set I) (hS : S.Finite) (U : I → E.Opens) (hU : ∀ i ∈ S, QuasiCompact ((U i).ι ≫ πE))

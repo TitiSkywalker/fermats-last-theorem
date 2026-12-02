@@ -53,49 +53,6 @@ namespace DataRS
 
 open ComplexConjugate
 
-theorem ideleNorm_one : TateGlobal.ideleNorm ℚ (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ) = 1 := by
-  have h := TateGlobal.ideleNorm_mul (F := ℚ) 1 1
-  rw [one_mul] at h
-  have hp := TateGlobal.ideleNorm_pos (F := ℚ) (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ)
-
-  have : TateGlobal.ideleNorm ℚ (1 : (AdeleRing (𝓞 ℚ) ℚ)ˣ) * (TateGlobal.ideleNorm ℚ 1 - 1) = 0 := by
-    rw [mul_sub, mul_one, ← h, sub_self]
-  rcases mul_eq_zero.mp this with h0 | h1
-  · exact absurd h0 hp.ne'
-  · linarith
-
-noncomputable def normRpowHom (σ : ℝ) : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂ where
-  toFun z := ((TateGlobal.ideleNorm ℚ z ^ σ : ℝ) : ℂ)
-  map_one' := by simp [ideleNorm_one]
-  map_mul' x y := by
-    rw [TateGlobal.ideleNorm_mul,
-      Real.mul_rpow (TateGlobal.ideleNorm_pos x).le (TateGlobal.ideleNorm_pos y).le]
-    push_cast
-    rfl
-
-noncomputable def normRpow (σ : ℝ) : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ := (normRpowHom σ).toHomUnits
-
-theorem normRpow_apply (σ : ℝ) (z : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
-    ((normRpow σ z : ℂˣ) : ℂ) = ((TateGlobal.ideleNorm ℚ z ^ σ : ℝ) : ℂ) := rfl
-
-theorem ideleNorm_principal (u : ℚˣ) :
-    TateGlobal.ideleNorm ℚ (Units.map (algebraMap ℚ (AdeleRing (𝓞 ℚ) ℚ) : ℚ →* AdeleRing (𝓞 ℚ) ℚ) u) = 1 := by
-  unfold TateGlobal.ideleNorm
-  letI : MeasurableSpace (AdeleRing (𝓞 ℚ) ℚ) := borel _
-  haveI : BorelSpace (AdeleRing (𝓞 ℚ) ℚ) := ⟨rfl⟩
-  have h := NumberField.AdeleRing.distribHaarChar_algebraMap ℚ u
-  rw [RingHom.toMonoidHom_eq_coe] at h
-  first
-    | (rw [h]; simp)
-    | (erw [h]; simp)
-    | (simp only [h]; simp)
-
-theorem isIdeleClassChar_normRpow (σ : ℝ) : IsIdeleClassChar (𝓞 ℚ) ℚ (normRpow σ) := by
-  intro u
-  ext
-  rw [normRpow_apply, ideleNorm_principal, Real.one_rpow]
-  simp
-
 theorem norm_archWeightCharℝ (n : ℤ) (κ : rowIsometrySubgroup₀ ℝ) :
     ‖((archWeightCharℝ n κ : ℂˣ) : ℂ)‖ = 1 := by
   have h1 : ‖((archWeightOneℝ κ : ℂˣ) : ℂ)‖ = 1 := by

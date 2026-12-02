@@ -48,10 +48,6 @@ theorem id_isIso (X : FormalODModule q A) : (FormalODModule.Hom.id X).IsIso :=
   ⟨FormalODModule.Hom.id X, FormalODModule.Hom.ext (Series.comp_id _),
     FormalODModule.Hom.ext (Series.comp_id _)⟩
 
-theorem isIso_symm {f : X.Hom Y} {g : Y.Hom X} (h₁ : g.comp f = FormalODModule.Hom.id X)
-    (h₂ : f.comp g = FormalODModule.Hom.id Y) : g.IsIso :=
-  ⟨f, h₂, h₁⟩
-
 theorem isIso_comp {g : Y.Hom Z} {f : X.Hom Y} (hg : g.IsIso) (hf : f.IsIso) : (g.comp f).IsIso := by
   obtain ⟨g', hg'₁, hg'₂⟩ := hg
   obtain ⟨f', hf'₁, hf'₂⟩ := hf
@@ -90,12 +86,6 @@ theorem castHom_isIso {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModu
   have : castHom rfl w = w := FormalODModule.Hom.ext rfl
   rw [this]
   exact hw
-
-theorem isIso_of_toSeries_eq {X X' : FormalODModule q A} (h : X = X') {Y : FormalODModule q A}
-    (w : X.Hom Y) (hw : w.IsIso) (w' : X'.Hom Y) (hww' : w'.toSeries = w.toSeries) : w'.IsIso := by
-  have : w' = castHom h w := FormalODModule.Hom.ext hww'
-  rw [this]
-  exact castHom_isIso h w hw
 
 theorem exists_isIso_of_eq {X X' : FormalODModule q A} (h : X = X') :
     ∃ v : X.Hom X', v.IsIso ∧ v.toSeries = Series.id A := by

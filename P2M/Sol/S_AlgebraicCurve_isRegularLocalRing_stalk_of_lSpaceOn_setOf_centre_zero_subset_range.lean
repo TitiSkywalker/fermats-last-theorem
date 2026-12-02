@@ -42,11 +42,6 @@ theorem mem_iff_adicValuation_le_one (v : Place K F) (x : F) :
   rw [map_inv₀, inv_lt_one₀ (zero_lt_iff.mpr (v.adicValuation_ne_zero hx0))] at hlt
   exact not_le.mpr hlt h
 
-theorem adicValuation_lt_one_iff_of_mem (v : Place K F) {x : F} (hx : x ∈ v.toValuationSubring) :
-    v.adicValuation x < 1 ↔ ¬ IsUnit (⟨x, hx⟩ : v.toValuationSubring) := by
-  rw [← v.adicValuation_coe_eq_one_iff, lt_iff_le_and_ne]
-  simp [v.adicValuation_le_one_of_mem hx]
-
 theorem adicValuation_algebraMap_eq_one (v : Place K F) {c : K} (hc : c ≠ 0) :
     v.adicValuation (algebraMap K F c) = 1 := by
   rw [show algebraMap K F c = ((⟨algebraMap K F c, v.algebraMap_mem' c⟩ : v.toValuationSubring) : F)

@@ -86,15 +86,6 @@ theorem finite_KQ (ℓ : ℕ)
     (TensorProduct.AlgebraTensorModule.cancelBaseChange ℤ (GaloisRep.ratLocalizedAt ℓ) ℚ ℚ K)
   convert h <;> first | rfl | exact Subsingleton.elim _ _
 
-theorem finite_KQ_of_hff (p : ℕ)
-    (hff : letI : Module ℤ K := AddCommGroup.toIntModule K;
-      ∀ ℓ : ℕ, ℓ.Prime → ℓ ≠ p →
-      Module.Finite (GaloisRep.ratLocalizedAt ℓ) (TensorProduct ℤ (GaloisRep.ratLocalizedAt ℓ) K)) :
-    Module.Finite ℚ (KQ K) := by
-  by_cases hp : p = 2
-  · exact finite_KQ 3 (hff 3 Nat.prime_three (by omega))
-  · exact finite_KQ 2 (hff 2 Nat.prime_two (Ne.symm hp))
-
 theorem finrank_KQ [Module.Finite ℚ (KQ K)] :
     Module.finrank ℚ (KQ K) = Nat.card (Pt K) := by
   rw [← HopfAlgebra.natCard_algHom_eq_finrank_of_charZero ℚ (KQ K) L]

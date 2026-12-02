@@ -84,8 +84,6 @@ theorem rho_coe (hΔ : W.Δ ≠ 0) (σ : Γℚ) :
     ((rho W hΔ σ : GL (Fin 2) (ZMod 3)) : Matrix (Fin 2) (Fin 2) (ZMod 3))
       = LinearMap.toMatrix (basisV W hΔ) (basisV W hΔ) (r W σ) := rfl
 
-theorem r_apply (σ : Γℚ) (x : V W) : r W σ x = σ • x := rfl
-
 end Setup
 
 end S18E6Bfa

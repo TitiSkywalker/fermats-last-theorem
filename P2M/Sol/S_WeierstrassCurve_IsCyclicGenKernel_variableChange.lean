@@ -117,12 +117,6 @@ lemma linIn_comp_linOut : (linIn vc).comp (linOut vc) = X := by
     rw [← C_mul, ← C_1, ← mul_pow, Units.inv_mul, one_pow]
   linear_combination (X : T[X]) * this
 
-lemma linOut_comp_linIn : (linOut vc).comp (linIn vc) = X := by
-  simp only [linIn, linOut, add_comp, mul_comp, C_comp, X_comp]
-  have : Polynomial.C (((vc.u : Tˣ) : T) ^ 2) * Polynomial.C (((vc.u⁻¹ : Tˣ) : T) ^ 2) = (1 : T[X]) := by
-    rw [← C_mul, ← C_1, ← mul_pow, Units.mul_inv, one_pow]
-  linear_combination (X - Polynomial.C vc.r : T[X]) * this
-
 lemma eval_map_C (p q : T[X]) : (p.map Polynomial.C).eval q = p.comp q := by
   rw [eval_map]; rfl
 

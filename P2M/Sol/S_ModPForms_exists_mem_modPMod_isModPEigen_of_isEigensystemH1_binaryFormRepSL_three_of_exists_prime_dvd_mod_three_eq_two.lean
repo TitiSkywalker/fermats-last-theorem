@@ -159,9 +159,6 @@ theorem isCoeffHeckeOnH1_TH (ℓ : ℕ) [NeZero ℓ] :
     IsCoeffHeckeOnH1 N ℓ (ρSym R N n) (binaryFormAlphaAdj R n ℓ) (TH R N n ℓ) :=
   isCoeffHeckeOnH1_heckeH1 _
 
-theorem TH_mk (ℓ : ℕ) [NeZero ℓ] (z : ↥(coeffCocycles (ρSym R N n))) :
-    TH R N n ℓ (coeffH1Mk _ z) = coeffH1Mk _ (heckeZ1 (isCompat_sym R N n ℓ) z) := rfl
-
 theorem eq_TH {ℓ : ℕ} [NeZero ℓ] {T : H1 R N n →ₗ[R] H1 R N n}
     (hT : IsCoeffHeckeOnH1 N ℓ (ρSym R N n) (binaryFormAlphaAdj R n ℓ) T) : T = TH R N n ℓ :=
   eq_heckeH1_of_isCoeffHeckeOnH1 _ hT
@@ -475,9 +472,6 @@ noncomputable def intFormsAdd : AddSubgroup (MF N k) where
 
 noncomputable def intForms : Submodule ℤ (MF N k) := (intFormsAdd N k).toIntSubmodule
 
-theorem mem_intForms (f : MF N k) : f ∈ intForms N k ↔ ∀ m : ℕ, ∃ z : ℤ, qCoeff f m = (z : ℂ) :=
-  Iff.rfl
-
 variable {N k}
 
 noncomputable def zc (f : ↥(intForms N k)) (m : ℕ) : ℤ := (f.2 m).choose
@@ -499,16 +493,6 @@ noncomputable def zcHom : ↥(intForms N k) →+ (ℕ → ℤ) where
   map_add' f g := funext fun m => zc_add f g m
 
 theorem zcHom_apply (f : ↥(intForms N k)) (m : ℕ) : zcHom N k f m = zc f m := rfl
-
-theorem zcHom_injective : Function.Injective (zcHom N k) := by
-  intro f g h
-  apply Subtype.ext
-  rw [← sub_eq_zero]
-  refine eq_zero_of_forall_qCoeff N k _ fun m => ?_
-  have hm := congrFun h m
-  rw [zcHom_apply, zcHom_apply] at hm
-  change qCoeff (⇑((f : MF N k) - (g : MF N k))) m = 0
-  rw [← qCoeffLin_apply, map_sub, qCoeffLin_apply, qCoeffLin_apply, ← zc_spec, ← zc_spec, hm, sub_self]
 
 theorem zc_zsmul (d : ℤ) (f : ↥(intForms N k)) (m : ℕ) : zc (d • f) m = d * zc f m := by
   have h := congrFun (map_zsmul (zcHom N k) d f) m

@@ -90,12 +90,6 @@ lemma comp_injective (hφ : Function.Injective φ.hom) {ι : Type*} {x y : ι �
     (h : φ.hom ∘ x = φ.hom ∘ y) : x = y :=
   funext fun i => hφ (congrFun h i)
 
-lemma lcS₁_orbit {L : IntermediateField ℚ (AlgebraicClosure ℚ)} (hLS : L.IsUnramifiedOutside S)
-    (hL : ∀ s ∈ L.fixingSubgroup, A.ρ s = 1) (m : A) : IsLevelConstantS₁ S (fun g => A.ρ g m) :=
-  ⟨L, hLS, fun g s hs => by
-    show A.ρ (g * s) m = A.ρ g m
-    rw [map_mul, Module.End.mul_apply, hL s hs, Module.End.one_apply]⟩
-
 lemma lcS₁_d₀₁ {L : IntermediateField ℚ (AlgebraicClosure ℚ)} (hLS : L.IsUnramifiedOutside S)
     (hL : ∀ s ∈ L.fixingSubgroup, A.ρ s = 1) (m : A) : IsLevelConstantS₁ S ((d₀₁ A).hom m) := by
   refine ⟨L, hLS, fun g s hs => ?_⟩
@@ -214,11 +208,6 @@ lemma Ctx.fπ {b : C.N2} (hb : C.g.hom b = 0) : C.f.hom (C.π b) = b := by
   obtain ⟨a, rfl⟩ := (C.hex b).1 hb
   rw [C.hπ]
 
-lemma Ctx.hL1 : ∀ s ∈ C.L.fixingSubgroup, C.N1.ρ s = 1 := fun s hs => by
-  refine LinearMap.ext fun a => C.hφ ?_
-  rw [Rep.hom_comm_apply, C.hL2 s hs]
-  rfl
-
 lemma Ctx.hL3 : ∀ s ∈ C.L.fixingSubgroup, C.N3.ρ s = 1 := fun s hs => by
   refine LinearMap.ext fun x => ?_
   conv_lhs => rw [← C.hσ x]
@@ -229,14 +218,10 @@ noncomputable def i₀ : C.N1.ρ.invariants →ₗ[k] C.N2.ρ.invariants :=
     show C.N2.ρ γ (C.f.hom x) = C.f.hom x
     rw [← Rep.hom_comm_apply, x.2 γ]
 
-lemma coe_i₀ (x : C.N1.ρ.invariants) : (i₀ C x : C.N2) = C.f.hom x := rfl
-
 noncomputable def p₀ : C.N2.ρ.invariants →ₗ[k] C.N3.ρ.invariants :=
   (C.g.hom.toLinearMap ∘ₗ C.N2.ρ.invariants.subtype).codRestrict _ fun x γ => by
     show C.N3.ρ γ (C.g.hom x) = C.g.hom x
     rw [← Rep.hom_comm_apply, x.2 γ]
-
-lemma coe_p₀ (x : C.N2.ρ.invariants) : (p₀ C x : C.N3) = C.g.hom x := rfl
 
 noncomputable def δ₀c : C.N3 →ₗ[k] (Γ → C.N1) := C.π.compLeft Γ ∘ₗ (d₀₁ C.N2).hom ∘ₗ C.σ
 

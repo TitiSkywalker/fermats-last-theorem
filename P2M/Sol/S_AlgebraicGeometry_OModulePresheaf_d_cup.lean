@@ -20,21 +20,6 @@ variable (F : OModulePresheaf π) (K : V.OrderedAffineCover)
 abbrev rO {U W : V.Opens} (hle : W ≤ U) (x : Γ(V, U)) : Γ(V, W) := (V.presheaf.map (homOfLE hle).op).hom x
 
 omit [CommRing R] in
-theorem rO_rO {U U' W : V.Opens} (h₁ : W ≤ U') (h₂ : U' ≤ U) (x : Γ(V, U)) :
-    rO (V := V) h₁ (rO h₂ x) = rO (h₁.trans h₂) x := by
-  simp only [rO]
-  rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]
-  rfl
-
-theorem unit_res_eq {U W : V.Opens} (hle : W ≤ U) (x : Γ(V, U)) :
-    (OModulePresheaf.unit π).res hle x = rO hle x :=
-  rfl
-
-theorem res_congr {b : ℕ} (β : F.cochain K b) {w w' : K.Idx b} (e : w = w') {W : V.Opens}
-    (hw : W ≤ K.inter w) (hw' : W ≤ K.inter w') : F.res hw (β w) = F.res hw' (β w') := by
-  subst e; rfl
-
-omit [CommRing R] in
 theorem val_succAbove {m : ℕ} (p : Fin (m + 1)) (i : Fin m) :
     (p.succAbove i).1 = if i.1 < p.1 then i.1 else i.1 + 1 := by
   by_cases hi : Fin.castSucc i < p
@@ -264,76 +249,7 @@ section Deg11
 variable (s : K.Idx 2)
 omit [CommRing R]
 
-theorem frontFace_one_one : K.frontFace 1 1 2 rfl s = K.face s 2 := by
-  apply Subtype.ext; funext i
-  show s.1 ⟨i.1, _⟩ = s.1 ((2 : Fin 3).succAbove i)
-  apply congrArg s.1; apply Fin.ext
-  rw [val_succAbove]
-  have := i.2
-  simp only [Fin.isValue, Fin.val_two]
-  rw [if_pos (by omega)]
-
-theorem backFace_one_one : K.backFace 1 1 2 rfl s = K.face s 0 := by
-  apply Subtype.ext; funext i
-  show s.1 ⟨1 + i.1, _⟩ = s.1 ((0 : Fin 3).succAbove i)
-  apply congrArg s.1; apply Fin.ext
-  simp only [Fin.succAbove_zero, Fin.val_succ]
-  omega
-
 end Deg11
-
-theorem cup_add_cup_swap_eq_d (α β : (t : K.Idx 1) → Γ(V, K.inter t))
-    (hα : (OModulePresheaf.unit π).d K 1 α = 0) (hβ : (OModulePresheaf.unit π).d K 1 β = 0) :
-    (OModulePresheaf.unit π).cup K 1 1 2 rfl α β + (OModulePresheaf.unit π).cup K 1 1 2 rfl β α =
-      (OModulePresheaf.unit π).d K 1 (fun t => -(α t * β t)) := by
-  funext s
-  have hfr := frontFace_one_one K s
-  have hbk := backFace_one_one K s
-
-  have cα : Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) α - Aval (π := π) K s (K.face s 1) (K.inter_le_inter_face s 1) α
-      + Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) α = 0 := by
-    have := congrFun hα s
-    rw [OModulePresheaf.d_apply, Fin.sum_univ_three] at this
-    simp [Aval, rO, unit_res_eq, pow_succ, sub_eq_add_neg] at this ⊢
-    exact this
-  have cβ : Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) β - Aval (π := π) K s (K.face s 1) (K.inter_le_inter_face s 1) β
-      + Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) β = 0 := by
-    have := congrFun hβ s
-    rw [OModulePresheaf.d_apply, Fin.sum_univ_three] at this
-    simp [Aval, rO, unit_res_eq, pow_succ, sub_eq_add_neg] at this ⊢
-    exact this
-
-  have cupαβ : (OModulePresheaf.unit π).cup K 1 1 2 rfl α β s =
-      Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) α * Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) β := by
-    have := res_cup (OModulePresheaf.unit π) K s rfl α β s (le_refl _)
-    rw [(OModulePresheaf.unit π).res_refl_apply] at this
-    rw [this, Aval_congr K s hfr _ (K.inter_le_inter_face s 2), Bval_congr _ K s hbk _ (K.inter_le_inter_face s 0)]
-    rfl
-  have cupβα : (OModulePresheaf.unit π).cup K 1 1 2 rfl β α s =
-      Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) β * Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) α := by
-    have := res_cup (OModulePresheaf.unit π) K s rfl β α s (le_refl _)
-    rw [(OModulePresheaf.unit π).res_refl_apply] at this
-    rw [this, Aval_congr K s hfr _ (K.inter_le_inter_face s 2), Bval_congr _ K s hbk _ (K.inter_le_inter_face s 0)]
-    rfl
-
-  have dγ : (OModulePresheaf.unit π).d K 1 (fun t => -(α t * β t)) s =
-      -(Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) α * Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) β)
-        - -(Aval (π := π) K s (K.face s 1) (K.inter_le_inter_face s 1) α * Aval (π := π) K s (K.face s 1) (K.inter_le_inter_face s 1) β)
-        + -(Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) α
-            * Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) β) := by
-    rw [OModulePresheaf.d_apply, Fin.sum_univ_three]
-    simp only [Aval, rO, unit_res_eq, map_mul, map_neg, pow_zero, pow_one, neg_one_sq, one_smul, neg_smul,
-      Fin.val_zero, Fin.val_one, Fin.val_two, sub_eq_add_neg]
-    rfl
-  rw [Pi.add_apply, cupαβ, cupβα, dγ]
-
-  change Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) α
-        * Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) β
-      + Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) β
-        * Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) α = _
-  linear_combination Aval (π := π) K s (K.face s 1) (K.inter_le_inter_face s 1) β * cα
-    + (Aval (π := π) K s (K.face s 0) (K.inter_le_inter_face s 0) α
-        + Aval (π := π) K s (K.face s 2) (K.inter_le_inter_face s 2) α) * cβ
 
 end CechCupLeibnizEngine
 

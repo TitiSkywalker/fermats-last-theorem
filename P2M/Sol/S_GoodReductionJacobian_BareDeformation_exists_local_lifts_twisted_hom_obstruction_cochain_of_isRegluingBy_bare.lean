@@ -72,13 +72,6 @@ theorem fromSpec_comp_eq {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ S
   rw [← h, IsAffineOpen.fromSpec_top, Scheme.isoSpec_Spec_inv, ← Spec.map_comp]
   rfl
 
-theorem specMap_isoSpec_inv_homOfLE {X : Scheme.{u}} {U V W : X.Opens} (hU : IsAffineOpen U) (hV : IsAffineOpen V)
-    (h : V ≤ U) (hUW : U ≤ W) (hVW : V ≤ W) :
-    Spec.map (X.presheaf.map (homOfLE h).op) ≫ hU.isoSpec.inv ≫ X.homOfLE hUW = hV.isoSpec.inv ≫ X.homOfLE hVW := by
-  rw [← cancel_mono W.ι]
-  simp only [Category.assoc, Scheme.homOfLE_ι, IsAffineOpen.isoSpec_inv_ι]
-  exact IsAffineOpen.map_fromSpec _ _ _
-
 theorem flat_sections {R : Type u} [CommRing R] {X : Scheme.{u}} (f : X ⟶ Spec (.of R)) [hf : Flat f] {U : X.Opens}
     (hU : IsAffineOpen U) :
     letI := algebraOfHom f U
@@ -94,17 +87,6 @@ section Charts
 variable {T' : Type u} [CommRing T'] {X Y : Scheme.{u}} (q : X ⟶ Spec (CommRingCat.of T')) (qY : Y ⟶ Spec (CommRingCat.of T'))
   [IsSeparated q] (𝒲 : X.OrderedAffineCover) (m : ∀ i : 𝒲.ι, (↑(𝒲.U i) : Scheme.{u}) ⟶ Y)
 
-theorem specMap_restrict_isoSpec_inv_homOfLE {n : ℕ} (t : 𝒲.Idx (n + 1)) (j : Fin (n + 2)) (i : Fin (n + 1)) :
-    Spec.map (CommRingCat.ofHom
-        (letI := algebraOfHom q (𝒲.inter t)
-         letI := algebraOfHom q (𝒲.inter (𝒲.face t j))
-         (restrictAlgHom q (𝒲.inter_le_inter_face t j)).toRingHom)) ≫
-      (Scheme.OrderedAffineCover.isAffineOpen_inter q 𝒲 (𝒲.face t j)).isoSpec.inv ≫
-        X.homOfLE (𝒲.inter_le (𝒲.face t j) i)
-    = (Scheme.OrderedAffineCover.isAffineOpen_inter q 𝒲 t).isoSpec.inv ≫
-        X.homOfLE (𝒲.inter_le t (j.succAbove i)) := by
-  exact specMap_isoSpec_inv_homOfLE _ _ (𝒲.inter_le_inter_face t j) _ _
-
 theorem chart_comp_eq (hmf : ∀ i, m i ≫ qY = (𝒲.U i).ι ≫ q) {n : ℕ} (s : 𝒲.Idx n)
     (x : 𝒲.ι) (hx : 𝒲.inter s ≤ 𝒲.U x) :
     letI := algebraOfHom q (𝒲.inter s)
@@ -115,34 +97,6 @@ theorem chart_comp_eq (hmf : ∀ i, m i ≫ qY = (𝒲.U i).ι ≫ q) {n : ℕ} 
 
 variable {T : Type u} [CommRing T] (π : T' →+* T) {X₀ : Scheme.{u}} (q₀ : X₀ ⟶ Spec (CommRingCat.of T)) (G : X₀ ⟶ X)
   (v : X₀ ⟶ Y)
-
-theorem chart_comp_eq_mod (hπ : Function.Surjective π) (hker : IsNilpotent (RingHom.ker π))
-    (hG : IsPullback G q₀ q (Spec.map (CommRingCat.ofHom π)))
-    (hmμ : ∀ i, (G ∣_ 𝒲.U i) ≫ m i = (G ⁻¹ᵁ 𝒲.U i).ι ≫ v)
-    {n : ℕ} (s : 𝒲.Idx n) (x y : 𝒲.ι) (hx : 𝒲.inter s ≤ 𝒲.U x) (hy : 𝒲.inter s ≤ 𝒲.U y) :
-    letI := algebraOfHom q (𝒲.inter s)
-    Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, 𝒲.inter s))))) ≫
-        ((Scheme.OrderedAffineCover.isAffineOpen_inter q 𝒲 s).isoSpec.inv ≫ X.homOfLE hx ≫ m x)
-      = Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, 𝒲.inter s))))) ≫
-        ((Scheme.OrderedAffineCover.isAffineOpen_inter q 𝒲 s).isoSpec.inv ≫ X.homOfLE hy ≫ m y) := by
-  letI := algebraOfHom q (𝒲.inter s)
-  obtain ⟨-, ε, hε⟩ := AlgebraicGeometry.IsPullback.exists_iso_Spec_quotient_comp_morphismRestrict_eq π hπ hker
-    q q₀ G hG (𝒲.inter s) (Scheme.OrderedAffineCover.isAffineOpen_inter q 𝒲 s)
-  have hε' : Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, 𝒲.inter s)))))
-      ≫ (Scheme.OrderedAffineCover.isAffineOpen_inter q 𝒲 s).isoSpec.inv = ε.hom ≫ (G ∣_ 𝒲.inter s) := by
-    rw [← hε, Category.assoc, Category.assoc, Iso.hom_inv_id, Category.comp_id]
-  have key : ∀ (x : 𝒲.ι) (hx : 𝒲.inter s ≤ 𝒲.U x), (G ∣_ 𝒲.inter s) ≫ X.homOfLE hx ≫ m x = (G ⁻¹ᵁ 𝒲.inter s).ι ≫ v := by
-    intro x hx
-    have hres : (G ∣_ 𝒲.inter s) ≫ X.homOfLE hx = X₀.homOfLE (G.preimage_mono hx) ≫ (G ∣_ 𝒲.U x) := by
-      rw [← cancel_mono (𝒲.U x).ι, Category.assoc, Scheme.homOfLE_ι, morphismRestrict_ι, Category.assoc,
-        morphismRestrict_ι, Scheme.homOfLE_ι_assoc]
-    rw [← Category.assoc, hres, Category.assoc, hmμ x, Scheme.homOfLE_ι_assoc]
-  have e1 : ∀ (x : 𝒲.ι) (hx : 𝒲.inter s ≤ 𝒲.U x),
-      Spec.map (CommRingCat.ofHom (Ideal.Quotient.mk ((RingHom.ker π).map (algebraMap T' Γ(X, 𝒲.inter s))))) ≫
-        ((Scheme.OrderedAffineCover.isAffineOpen_inter q 𝒲 s).isoSpec.inv ≫ X.homOfLE hx ≫ m x)
-        = ε.hom ≫ (G ⁻¹ᵁ 𝒲.inter s).ι ≫ v := fun x hx => by
-    rw [← Category.assoc, hε', Category.assoc, key x hx]
-  exact (e1 x hx).trans (e1 y hy).symm
 
 end Charts
 

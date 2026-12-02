@@ -60,10 +60,6 @@ theorem degree_divOf [HasPrincipalDivisors K F] (f : F) :
   · rw [divOf, dif_neg hf]
     exact (HasPrincipalDivisors.exists_divisor (K := K) f hf).choose_spec.2
 
-theorem divOf_mem_principal [HasPrincipalDivisors K F] {f : F} (hf : f ≠ 0) :
-    divOf (K := K) f ∈ Divisor.principal :=
-  ⟨f, hf, fun v => divOf_apply hf v⟩
-
 theorem isPrincipal_iff_eq_divOf [HasPrincipalDivisors K F] {D : Divisor K F} :
     D.IsPrincipal ↔ ∃ f : F, f ≠ 0 ∧ D = divOf f := by
   constructor
@@ -71,10 +67,6 @@ theorem isPrincipal_iff_eq_divOf [HasPrincipalDivisors K F] {D : Divisor K F} :
     exact ⟨f, hf, Finsupp.ext fun v => by rw [hD v, divOf_apply hf]⟩
   · rintro ⟨f, hf, rfl⟩
     exact ⟨f, hf, fun v => divOf_apply hf v⟩
-
-theorem mem_principal_iff_eq_divOf [HasPrincipalDivisors K F] {D : Divisor K F} :
-    D ∈ Divisor.principal ↔ ∃ f : F, f ≠ 0 ∧ D = divOf f :=
-  isPrincipal_iff_eq_divOf
 
 theorem divOf_mul [HasPrincipalDivisors K F] {f g : F} (hf : f ≠ 0) (hg : g ≠ 0) :
     divOf (K := K) (f * g) = divOf f + divOf g := by
@@ -107,21 +99,6 @@ theorem divOf_pow [HasPrincipalDivisors K F] (f : F) (n : ℕ) :
   | succ n ih =>
     rw [pow_succ, divOf_mul (pow_ne_zero _ hf) hf, ih]
     simp [add_smul]
-
-theorem divOf_smul_const [HasPrincipalDivisors K F] {c : K} (hc : c ≠ 0) (f : F) :
-    divOf (K := K) (c • f) = divOf f := by
-  by_cases hf : f = 0
-  · subst hf; simp
-  ext v
-  rw [divOf_apply (smul_ne_zero hc hf), divOf_apply hf, Place.ord_smul_of_ne_zero v hc]
-
-theorem divOf_algebraMap [HasPrincipalDivisors K F] (c : K) :
-    divOf (K := K) (algebraMap K F c) = 0 := by
-  by_cases hc : c = 0
-  · subst hc; simp
-  ext v
-  rw [divOf_apply (by simpa using hc), Place.ord_algebraMap]
-  rfl
 
 theorem mem_lSpace_add_divOf_iff [HasPrincipalDivisors K F] {D : Divisor K F} {u : F}
     (hu : u ≠ 0) {y : F} :

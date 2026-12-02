@@ -227,10 +227,6 @@ private def _root_.HopfAlgebra.HopfIdealQuotient.antipode : H ⧸ I →ₐ[R] H 
     exact hI.antipode_mem x hx)
 
 p2m_export "HopfAlgebra.HopfIdealQuotient" "antipode"
-theorem antipode_comp_mkₐ :
-    (antipode R I).comp (Ideal.Quotient.mkₐ R I) = (Ideal.Quotient.mkₐ R I).comp (sAlgHom R) :=
-  Ideal.Quotient.liftₐ_comp _ _ _
-
 private theorem lift_antipode_id_comp_map :
     (Algebra.TensorProduct.lift (antipode R I) (.id R (H ⧸ I)) fun _ _ => .all _ _).comp
         (Algebra.TensorProduct.map (Ideal.Quotient.mkₐ R I) (Ideal.Quotient.mkₐ R I)) =
@@ -324,9 +320,6 @@ def quotientBialgHom : H →ₐc[R] H ⧸ I :=
 @[scoped simp] theorem quotientBialgHom_apply (x : H) :
     quotientBialgHom R I x = Ideal.Quotient.mk I x := rfl
 
-theorem quotientBialgHom_surjective : Function.Surjective (quotientBialgHom R I) :=
-  Ideal.Quotient.mk_surjective
-
 end HopfIdealQuotient
 p2m_reactivate "P2MW.S_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual.Ideal P2MW.S_Deformation_DieudonneModule_exists_finrank_eq_pow_and_natCard_eq_pow_of_isLocalRing_cartierDual.HopfAlgebra.HopfIdealQuotient"
 
@@ -397,8 +390,6 @@ def dmul (a : B) (β : WithConv (B →ₗ[k] k)) : WithConv (B →ₗ[k] k) :=
   WithConv.toConv (β.ofConv ∘ₗ LinearMap.mulLeft k a)
 
 @[scoped simp] theorem dmul_apply (a : B) (β : WithConv (B →ₗ[k] k)) (x : B) : dmul a β x = β (a * x) := rfl
-
-theorem dmul_add (a : B) (β γ : WithConv (B →ₗ[k] k)) : dmul a (β + γ) = dmul a β + dmul a γ := rfl
 
 private theorem mul'_map_aone_mul (β γ : WithConv (B →ₗ[k] k)) (a : B) (z : B ⊗[k] B) :
     LinearMap.mul' k k (TensorProduct.map β.ofConv γ.ofConv ((a ⊗ₜ[k] (1 : B)) * z)) =

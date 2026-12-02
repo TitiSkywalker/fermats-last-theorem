@@ -42,10 +42,6 @@ theorem glOf_coe_SL (γ : SL(2, ℤ)) (h : ((γ : Matrix (Fin 2) (Fin 2) ℤ)).d
   refine Units.ext ?_
   rfl
 
-theorem det_glOf (M : Matrix (Fin 2) (Fin 2) ℤ) (hM : M.det ≠ 0) :
-    ((glOf M hM).det : ℝ) = (M.det : ℝ) := by
-  rw [Matrix.GeneralLinearGroup.val_det_apply, coe_glOf, det_map_algebraMap]
-
 section Beta
 
 variable (N ℓ : ℕ) [NeZero ℓ]
@@ -76,10 +72,6 @@ theorem Mx_mul (x y : Gamma0 N) : Mx N (x * y) = Mx N x * Mx N y := by
 omit [NeZero ℓ] in
 theorem Mx_mul_inv_self (x : Gamma0 N) : Mx N x * Mx N x⁻¹ = 1 := by
   rw [← Mx_mul, mul_inv_cancel]; simp [Mx]
-
-omit [NeZero ℓ] in
-theorem Mx_inv_mul_self (x : Gamma0 N) : Mx N x⁻¹ * Mx N x = 1 := by
-  rw [← Mx_mul, inv_mul_cancel]; simp [Mx]
 
 omit [NeZero ℓ] in
 theorem det_Mx (x : Gamma0 N) : (Mx N x).det = 1 := by simp [Mx]
@@ -155,9 +147,6 @@ theorem adjugate_beta_smul_mul (g : Gamma0 N) (q : Gamma0 N ⧸ HeckeEis.heckeUp
 
 noncomputable def betaGL (q : Gamma0 N ⧸ HeckeEis.heckeUpper N ℓ) : GL (Fin 2) ℝ :=
   glOf (beta N ℓ q) (det_beta_ne_zero N ℓ q)
-
-theorem det_betaGL_pos (q : Gamma0 N ⧸ HeckeEis.heckeUpper N ℓ) : 0 < ((betaGL N ℓ q).det : ℝ) := by
-  rw [betaGL, det_glOf]; exact_mod_cast det_beta_pos N ℓ q
 
 theorem betaGL_smul_mul (g : Gamma0 N) (q : Gamma0 N ⧸ HeckeEis.heckeUpper N ℓ) :
     betaGL N ℓ (g • q) * ((g : SL(2, ℤ)) : GL (Fin 2) ℝ)
@@ -386,9 +375,6 @@ omit hℓ hℓN in
 theorem mem_heckeUpper_iff_cast (x : Gamma0 N) :
     x ∈ HeckeEis.heckeUpper N ℓ ↔ (((Mx N x) 0 1 : ℤ) : ZMod ℓ) = 0 := by
   rw [HeckeEis.mem_heckeUpper, ZMod.intCast_zmod_eq_zero_iff_dvd]
-
-omit hℓ hℓN in
-theorem cast_ell_eq_zero : ((ℓ : ℤ) : ZMod ℓ) = 0 := by simp
 
 theorem cast_bez_snd_ne_zero : (((bez N hℓ hℓN).2 : ℤ) : ZMod ℓ) ≠ 0 := by
   haveI : Fact ℓ.Prime := ⟨hℓ⟩

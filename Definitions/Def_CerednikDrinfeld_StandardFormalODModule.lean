@@ -40,9 +40,6 @@ def boxKer (R : Type*) [CommRing R] (g : ℕ) (N : Fin g → ℕ) : Ideal (MvPow
     have hx2 : InBox N x.2 := fun i => lt_of_le_of_lt (by rw [← hx]; simp) (hd i)
     rw [hθ x.2 hx2, mul_zero]
 
-theorem mem_boxKer {θ : MvPowerSeries (Fin g) R} :
-    θ ∈ boxKer R g N ↔ ∀ d : Fin g →₀ ℕ, InBox N d → coeff d θ = 0 := Iff.rfl
-
 theorem X_pow_mem_boxKer (i : Fin g) :
     (X i : MvPowerSeries (Fin g) R) ^ N i ∈ boxKer R g N := by
   classical
@@ -150,10 +147,6 @@ theorem coeff_extend_toFinsupp (v : ((i : Fin g) → Fin (N i)) → R) (u : (i :
     coeff (toFinsupp u) (extend v) = v u := by
   rw [coeff_extend, dif_pos (inBox_toFinsupp u)]
   rfl
-
-theorem coeff_extend_of_not (v : ((i : Fin g) → Fin (N i)) → R) {d : Fin g →₀ ℕ}
-    (hd : ¬ InBox N d) : coeff d (extend v) = 0 := by
-  rw [coeff_extend, dif_neg hd]
 
 theorem toFinsupp_mk {d : Fin g →₀ ℕ} (h : InBox N d) :
     toFinsupp (fun i => (⟨d i, h i⟩ : Fin (N i))) = d := by
@@ -362,10 +355,6 @@ def chi (i : Fin 2) : 𝕆 →+* 𝕆 := if i = 0 then RingHom.id _ else WittVec
 @[simp] theorem chi_zero : chi (p := p) 0 = RingHom.id _ := rfl
 
 @[simp] theorem chi_one : chi (p := p) 1 = WittVector.frobenius := rfl
-
-theorem chi_frobenius (i : Fin 2) (a : 𝕆) :
-    chi i (WittVector.frobenius a) = WittVector.frobenius (chi i a) := by
-  fin_cases i <;> simp
 
 theorem chi_natCast (i : Fin 2) : chi i (p : 𝕆) = p := map_natCast _ _
 
@@ -712,10 +701,6 @@ def _root_.CerednikDrinfeld.SpecialFormalODModule.standard {B : Type u} [CommRin
   isSpecial := isSpecial j
   hasHeight := hasHeight j
 
-theorem _root_.CerednikDrinfeld.SpecialFormalODModule.standard_toFormalODModule {B : Type u}
-    [CommRing B] [CharP B p] (j : Zp2 p →+* B) :
-    (SpecialFormalODModule.standard j).toFormalODModule = modB j := rfl
-
 section HomAlgebra
 
 variable {R : Type*} [CommRing R] {g h k m : ℕ}
@@ -737,12 +722,6 @@ theorem _root_.MvFormalGroup.Hom.comp_id' {F : MvFormalGroup g R} {G : MvFormalG
 theorem _root_.MvFormalGroup.Hom.comp_one' {F : MvFormalGroup g R} {G : MvFormalGroup h R}
     (φ : MvFormalGroup.Hom F G) : φ.comp (1 : MvFormalGroup.End F) = φ :=
   MvFormalGroup.Hom.comp_id' φ
-
-theorem _root_.MvFormalGroup.Hom.id_comp' {F : MvFormalGroup g R} {G : MvFormalGroup h R}
-    (φ : MvFormalGroup.Hom F G) : (MvFormalGroup.Hom.id G).comp φ = φ := by
-  apply MvFormalGroup.Hom.ext
-  funext i
-  exact subst_X φ.hasSubst_toPowerSeries i
 
 end HomAlgebra
 
@@ -872,20 +851,6 @@ def proj (i : Fin 2) : MvFormalGroup.Hom (modB j).F (sigmaBar j) where
     · rw [Sum.elim_inl, subst_X hXl]; rfl
     · rw [Sum.elim_inr, subst_X hXr]; rfl
 
-theorem proj_toPowerSeries (i : Fin 2) (l : Fin 1) :
-    (proj j i).toPowerSeries l = (X i : MvPowerSeries (Fin 2) B) := rfl
-
-theorem proj_comp_incl (i i' : Fin 2) :
-    (proj j i).comp (incl j i') =
-      if i = i' then (1 : MvFormalGroup.End (sigmaBar j)) else (0 : MvFormalGroup.End (sigmaBar j)) := by
-  apply MvFormalGroup.Hom.ext
-  funext l
-  show subst (incl j i').toPowerSeries (X i) = _
-  rw [subst_X (incl j i').hasSubst_toPowerSeries, incl_toPowerSeries, single₂_apply]
-  split_ifs
-  · rw [Fin.fin_one_eq_zero l]; rfl
-  · rfl
-
 def cell (i i' : Fin 2) (e : MvFormalGroup.End (sigmaBar j)) : MvFormalGroup.End (modB j).F :=
   ((incl j i).comp e).comp (proj j i')
 
@@ -989,13 +954,6 @@ theorem cell_zero (i i' : Fin 2) : cell j i i' 0 = 0 := by
   dsimp only
   rw [← coe_substAlgHom (hasSubst_fin1' (constantCoeff_X _)), map_zero]
   split_ifs <;> rfl
-
-theorem cell_neg (i i' : Fin 2) (e : MvFormalGroup.End (sigmaBar j)) : cell j i i' (-e) = -cell j i i' e := by
-  rw [eq_neg_iff_add_eq_zero, ← cell_add, neg_add_cancel, cell_zero]
-
-theorem cell_sub (i i' : Fin 2) (e e' : MvFormalGroup.End (sigmaBar j)) :
-    cell j i i' (e - e') = cell j i i' e - cell j i i' e' := by
-  rw [sub_eq_add_neg, cell_add, cell_neg, ← sub_eq_add_neg]
 
 theorem entry_cell (i i' k k' : Fin 2) (e : MvFormalGroup.End (sigmaBar j)) :
     entry j i i' (cell j k k' e) = if i = k then (if k' = i' then e else 0) else 0 := by

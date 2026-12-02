@@ -30,9 +30,6 @@ theorem sc_le_iff (c : Kˣ) (L L' : Submodule R (Fin 2 → K)) :
     obtain ⟨w, hw, rfl⟩ := mem_latticeMap_scalarGL.mp hv
     exact h w hw
 
-theorem scalarGL_inv (c : Kˣ) : (scalarGL c⁻¹ : GL (Fin 2) K) = (scalarGL c)⁻¹ :=
-  eq_inv_of_mul_eq_one_left (by rw [← scalarGL_mul, inv_mul_cancel, scalarGL_one])
-
 theorem algebraMap_smul_mem (L : Submodule R (Fin 2 → K)) (r : R) {w : Fin 2 → K} (hw : w ∈ L) :
     algebraMap R K r • w ∈ L := by
   rw [algebraMap_smul]

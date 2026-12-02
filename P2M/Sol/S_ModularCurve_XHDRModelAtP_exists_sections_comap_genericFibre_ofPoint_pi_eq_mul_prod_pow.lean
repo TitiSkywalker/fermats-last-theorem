@@ -127,13 +127,6 @@ theorem T_mem_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : ModularGroup.T ∈ Co
   rw [CongruenceSubgroup.Gamma1_mem]
   refine ⟨?_, ?_, ?_⟩ <;> simp [ModularGroup.T]
 
-theorem restrictAlong_comp {K F₁ F₂ F₃ : Type*} [Field K] [Field F₁] [Field F₂] [Field F₃]
-    [Algebra K F₁] [Algebra K F₂] [Algebra K F₃]
-    (φ : F₁ →ₐ[K] F₂) (ψ : F₂ →ₐ[K] F₃) (hφ : φ.toRingHom.IsIntegral) (hψ : ψ.toRingHom.IsIntegral)
-    (hψφ : (ψ.comp φ).toRingHom.IsIntegral) (v : Place K F₃) :
-    v.restrictAlong (ψ.comp φ) hψφ = (v.restrictAlong ψ hψ).restrictAlong φ hφ :=
-  Place.ext rfl
-
 theorem finiteDimensional_adjoin_congr_inst {F : Type*} [Field F] {i₁ i₂ : Algebra ℚ F} (j : F)
     (h : letI := i₁; FiniteDimensional ↥(IntermediateField.adjoin ℚ ({j} : Set F)) F) :
     letI := i₂; FiniteDimensional ↥(IntermediateField.adjoin ℚ ({j} : Set F)) F := by
@@ -150,10 +143,6 @@ theorem transcendental_of_ringHom {A B : Type*} [Field A] [Field B] [Algebra ℚ
   have := Polynomial.aeval_algHom_apply f.toRatAlgHom a P
   rw [hP, map_zero] at this
   exact this
-
-theorem isIntegral_of_algEquiv {K F : Type*} [Field K] [Field F] [Algebra K F] (σ : F ≃ₐ[K] F) :
-    σ.toAlgHom.toRingHom.IsIntegral :=
-  RingHom.isIntegral_of_surjective _ σ.surjective
 
 theorem mapOnProdOver_comp_curveChange {R : Type} [CommRing R] {C C' : Scheme.{0}}
     {c : C ⟶ Spec (CommRingCat.of R)} {c' : C' ⟶ Spec (CommRingCat.of R)} (π : C' ⟶ C) (hπ : π ≫ c = c')

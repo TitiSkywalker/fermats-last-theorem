@@ -815,14 +815,6 @@ theorem map_a4Series (p : ℕ) : PowerSeries.map φ (a4Series R p) = a4Series S 
   ext n
   rw [PowerSeries.coeff_map, coeff_a4Series, coeff_a4Series, map_ite_zero, map_intCast]
 
-def chordSeries (R : Type*) [CommRing R] (p : ℕ) (ξ : Rˣ) (b i j m : ℕ) : PowerSeries R :=
-  (slotSubst R p (ξ ^ (b * i)) i tateUnivY - slotSubst R p (ξ ^ (b * j)) j tateUnivY) ^ 2
-    + (slotSubst R p (ξ ^ (b * i)) i tateUnivY - slotSubst R p (ξ ^ (b * j)) j tateUnivY)
-      * (slotSubst R p (ξ ^ (b * i)) i tateUnivX - slotSubst R p (ξ ^ (b * j)) j tateUnivX)
-    - (slotSubst R p (ξ ^ (b * i)) i tateUnivX + slotSubst R p (ξ ^ (b * j)) j tateUnivX
-        + slotSubst R p (ξ ^ (b * m)) m tateUnivX)
-      * (slotSubst R p (ξ ^ (b * i)) i tateUnivX - slotSubst R p (ξ ^ (b * j)) j tateUnivX) ^ 2
-
 def tangentSeries (R : Type*) [CommRing R] (p : ℕ) (ξ : Rˣ) (b k m : ℕ) : PowerSeries R :=
   (3 * slotSubst R p (ξ ^ (b * k)) k tateUnivX ^ 2 + a4Series R p
       - slotSubst R p (ξ ^ (b * k)) k tateUnivY) ^ 2
@@ -832,15 +824,6 @@ def tangentSeries (R : Type*) [CommRing R] (p : ℕ) (ξ : Rˣ) (b k m : ℕ) : 
     - (2 * slotSubst R p (ξ ^ (b * k)) k tateUnivX + slotSubst R p (ξ ^ (b * m)) m tateUnivX)
       * (2 * slotSubst R p (ξ ^ (b * k)) k tateUnivY
           + slotSubst R p (ξ ^ (b * k)) k tateUnivX) ^ 2
-
-theorem map_chordSeries (p : ℕ) (ξ : Rˣ) (b i j m : ℕ)
-    (h1i : 1 ≤ i) (hip : i < p) (h1j : 1 ≤ j) (hjp : j < p) (h1m : 1 ≤ m) (hmp : m < p) :
-    PowerSeries.map φ (chordSeries R p ξ b i j m)
-      = chordSeries S p (Units.map (φ : R →* S) ξ) b i j m := by
-  simp only [chordSeries, map_add, map_sub, map_mul, map_pow,
-    map_slotSubst_tateUnivX φ p _ i h1i hip, map_slotSubst_tateUnivX φ p _ j h1j hjp,
-    map_slotSubst_tateUnivX φ p _ m h1m hmp, map_slotSubst_tateUnivY φ p _ i h1i hip,
-    map_slotSubst_tateUnivY φ p _ j h1j hjp]
 
 theorem map_tangentSeries (p : ℕ) (ξ : Rˣ) (b k m : ℕ)
     (h1k : 1 ≤ k) (hkp : k < p) (h1m : 1 ≤ m) (hmp : m < p) :
@@ -1004,11 +987,6 @@ theorem ev_natCast (n : ℕ) (t : K) : ev (n : PowerSeries K) t = n := by
 omit [IsUltrametricDist K] [CompleteSpace K] in
 theorem ev_ofNat (n : ℕ) [n.AtLeastTwo] (t : K) : ev (ofNat(n) : PowerSeries K) t = ofNat(n) := by
   rw [← Nat.cast_ofNat, ev_natCast, Nat.cast_ofNat]
-
-omit [IsUltrametricDist K] [CompleteSpace K] in
-theorem hasSum_iff_ev_eq {φ : PowerSeries K} {t a : K} (hs : Summable fun n => PowerSeries.coeff n φ * t ^ n) :
-    HasSum (fun n => PowerSeries.coeff n φ * t ^ n) a ↔ ev φ t = a :=
-  ⟨fun h => h.tsum_eq, fun h => h ▸ hs.hasSum⟩
 
 theorem eq_zero_of_forall_ev_eq_zero {φ : PowerSeries K} (hφ : IsBdd φ)
     (h : ∀ t : K, t ≠ 0 → ‖t‖ < 1 → ev φ t = 0) : φ = 0 := by
@@ -1194,34 +1172,9 @@ theorem powerSeries_eq_zero_of_forall_liftAt_pow {F : Type*} [Field F] [CharZero
   rwa [PowerSeries.coeff_map, map_zero] at this
 
 omit [Fact p.Prime] in
-
-theorem chordSeries_pow (R : Type*) [CommRing R] (ζ : Rˣ) (c b i j m : ℕ) :
-    chordSeries R p (ζ ^ c) b i j m = chordSeries R p ζ (c * b) i j m := by
-  simp only [chordSeries, ← pow_mul, mul_assoc]
-
-omit [Fact p.Prime] in
 theorem tangentSeries_pow (R : Type*) [CommRing R] (ζ : Rˣ) (c b k m : ℕ) :
     tangentSeries R p (ζ ^ c) b k m = tangentSeries R p ζ (c * b) k m := by
   simp only [tangentSeries, ← pow_mul, mul_assoc]
-
-theorem chordSeries_eq_zero_of_field {F : Type*} [Field F] [CharZero F] (ζu : Fˣ)
-    (hζ : IsPrimitiveRoot (ζu : F) p) (i j m : ℕ)
-    (h1i : 1 ≤ i) (hip : i < p) (h1j : 1 ≤ j) (hjp : j < p) (h1m : 1 ≤ m) (hmp : m < p)
-    (hF : ∀ b : ℕ, chordSeries F p ζu b i j m = 0)
-    (K : Type*) [CommRing K] (ζ : Kˣ) (hζK : ζ ^ p = 1) (b : ℕ) :
-    chordSeries K p ζ b i j m = 0 := by
-  have hζp : ∀ c : ℕ, (ζu ^ c) ^ p = 1 := fun c => by
-    rw [← pow_mul, mul_comm, pow_mul]
-    have : ζu ^ p = 1 := Units.ext (by rw [Units.val_pow_eq_pow_val, Units.val_one]; exact hζ.pow_eq_one)
-    rw [this, one_pow]
-  have huniv : chordSeries (UnivRing p) p (rootUnit p) b i j m = 0 := by
-    refine powerSeries_eq_zero_of_forall_liftAt_pow ζu hζ hζp _ fun c hc => ?_
-    rw [map_chordSeries _ p _ b i j m h1i hip h1j hjp h1m hmp, map_liftAt_rootUnit,
-      chordSeries_pow]
-    exact hF _
-  have := congrArg (PowerSeries.map (liftAt ζ hζK)) huniv
-  rwa [map_chordSeries _ p _ b i j m h1i hip h1j hjp h1m hmp, map_liftAt_rootUnit,
-    map_zero] at this
 
 theorem tangentSeries_eq_zero_of_field {F : Type*} [Field F] [CharZero F] (ζu : Fˣ)
     (hζ : IsPrimitiveRoot (ζu : F) p) (k m : ℕ)
@@ -1278,52 +1231,6 @@ theorem isBdd_slotY (p : ℕ) [Fact p.Prime] (ζu : Kˣ) (hζu : ζu ^ p = 1) (e
     (norm_coe_units_pow_le_one ζu (Fact.out : p.Prime).ne_zero hζu _)
     (norm_coe_units_pow_inv_le_one ζu (Fact.out : p.Prime).ne_zero hζu _)
 
-theorem chordSeries_eq_zero_of_ties (p : ℕ) [Fact p.Prime] (ζu : Kˣ) (hζu : ζu ^ p = 1)
-    (b i j m : ℕ) (h1i : 1 ≤ i) (hip : i < p) (h1j : 1 ≤ j) (hjp : j < p)
-    (h1m : 1 ≤ m) (hmp : m < p)
-    (xi xj xm yi yj : K → K)
-    (hXi : ∀ t : K, t ≠ 0 → ‖t‖ < 1 → HasSum
-      (fun n : ℕ => PowerSeries.coeff n (slotSubst K p (ζu ^ (b * i)) i tateUnivX) * t ^ n) (xi t))
-    (hXj : ∀ t : K, t ≠ 0 → ‖t‖ < 1 → HasSum
-      (fun n : ℕ => PowerSeries.coeff n (slotSubst K p (ζu ^ (b * j)) j tateUnivX) * t ^ n) (xj t))
-    (hXm : ∀ t : K, t ≠ 0 → ‖t‖ < 1 → HasSum
-      (fun n : ℕ => PowerSeries.coeff n (slotSubst K p (ζu ^ (b * m)) m tateUnivX) * t ^ n) (xm t))
-    (hYi : ∀ t : K, t ≠ 0 → ‖t‖ < 1 → HasSum
-      (fun n : ℕ => PowerSeries.coeff n (slotSubst K p (ζu ^ (b * i)) i tateUnivY) * t ^ n) (yi t))
-    (hYj : ∀ t : K, t ≠ 0 → ‖t‖ < 1 → HasSum
-      (fun n : ℕ => PowerSeries.coeff n (slotSubst K p (ζu ^ (b * j)) j tateUnivY) * t ^ n) (yj t))
-    (hG : ∀ t : K, t ≠ 0 → ‖t‖ < 1 →
-      (yi t - yj t) ^ 2 + (yi t - yj t) * (xi t - xj t)
-        - (xi t + xj t + xm t) * (xi t - xj t) ^ 2 = 0) :
-    chordSeries K p ζu b i j m = 0 := by
-  set Xi := slotSubst K p (ζu ^ (b * i)) i tateUnivX with hXi'
-  set Xj := slotSubst K p (ζu ^ (b * j)) j tateUnivX with hXj'
-  set Xm := slotSubst K p (ζu ^ (b * m)) m tateUnivX with hXm'
-  set Yi := slotSubst K p (ζu ^ (b * i)) i tateUnivY with hYi'
-  set Yj := slotSubst K p (ζu ^ (b * j)) j tateUnivY with hYj'
-  have bXi : IsBdd Xi := isBdd_slotX p ζu hζu _ i h1i hip
-  have bXj : IsBdd Xj := isBdd_slotX p ζu hζu _ j h1j hjp
-  have bXm : IsBdd Xm := isBdd_slotX p ζu hζu _ m h1m hmp
-  have bYi : IsBdd Yi := isBdd_slotY p ζu hζu _ i h1i hip
-  have bYj : IsBdd Yj := isBdd_slotY p ζu hζu _ j h1j hjp
-  have bA : IsBdd (Yi - Yj) := bYi.sub bYj
-  have bB : IsBdd (Xi - Xj) := bXi.sub bXj
-  have bC : IsBdd (Xi + Xj + Xm) := (bXi.add bXj).add bXm
-  refine eq_zero_of_forall_ev_eq_zero
-    (((bA.pow 2).add (bA.mul bB)).sub (bC.mul (bB.pow 2))) fun t ht0 ht => ?_
-  have eXi : ev Xi t = xi t := (hXi t ht0 ht).tsum_eq
-  have eXj : ev Xj t = xj t := (hXj t ht0 ht).tsum_eq
-  have eXm : ev Xm t = xm t := (hXm t ht0 ht).tsum_eq
-  have eYi : ev Yi t = yi t := (hYi t ht0 ht).tsum_eq
-  have eYj : ev Yj t = yj t := (hYj t ht0 ht).tsum_eq
-  show ev (chordSeries K p ζu b i j m) t = 0
-  rw [chordSeries, ← hXi', ← hXj', ← hXm', ← hYi', ← hYj',
-    ev_sub ((bA.pow 2).add (bA.mul bB)) (bC.mul (bB.pow 2)) ht,
-    ev_add (bA.pow 2) (bA.mul bB) ht, ev_pow_two bA ht, ev_mul bA bB ht, ev_mul bC (bB.pow 2) ht,
-    ev_pow_two bB ht, ev_sub bYi bYj ht, ev_sub bXi bXj ht, ev_add (bXi.add bXj) bXm ht,
-    ev_add bXi bXj ht, eXi, eXj, eXm, eYi, eYj]
-  exact hG t ht0 ht
-
 theorem tangentSeries_eq_zero_of_ties (p : ℕ) [Fact p.Prime] (ζu : Kˣ) (hζu : ζu ^ p = 1)
     (b k m : ℕ) (h1k : 1 ≤ k) (hkp : k < p) (h1m : 1 ≤ m) (hmp : m < p)
     (xk xm yk a4 : K → K)
@@ -1373,22 +1280,6 @@ end Vanishing
 section KGrain
 
 variable (K : Type*) [CommRing K] (p : ℕ) [NeZero p]
-
-theorem chord_identity_of_chordSeries_eq_zero (ζ : Kˣ) (b i j m : ℕ)
-    (h : chordSeries K p ζ b i j m = 0) :
-    ((nonToricPoint K p (ζ ^ (b * i)) i).2 - (nonToricPoint K p (ζ ^ (b * j)) j).2) ^ 2
-      + (tateBase K p).a₁ * ((nonToricPoint K p (ζ ^ (b * i)) i).2
-          - (nonToricPoint K p (ζ ^ (b * j)) j).2)
-        * ((nonToricPoint K p (ζ ^ (b * i)) i).1 - (nonToricPoint K p (ζ ^ (b * j)) j).1)
-      - ((tateBase K p).a₂ + (nonToricPoint K p (ζ ^ (b * i)) i).1
-          + (nonToricPoint K p (ζ ^ (b * j)) j).1 + (nonToricPoint K p (ζ ^ (b * m)) m).1)
-        * ((nonToricPoint K p (ζ ^ (b * i)) i).1 - (nonToricPoint K p (ζ ^ (b * j)) j).1) ^ 2
-      = 0 := by
-  have := congrArg (HahnSeries.ofPowerSeries ℤ K) h
-  rw [chordSeries, map_zero] at this
-  simp only [map_add, map_sub, map_mul, map_pow] at this
-  simp only [nonToricPoint_fst, nonToricPoint_snd, tateBase_a₁, tateBase_a₂, one_mul, zero_add]
-  exact this
 
 theorem tangent_identity_of_tangentSeries_eq_zero (ζ : Kˣ) (b k m : ℕ)
     (h : tangentSeries K p ζ b k m = 0) :
@@ -1584,59 +1475,6 @@ theorem units_pow_pow_eq_one {M : Type*} [CommMonoid M] {ζu : M} {p : ℕ} (h :
 variable {F : Type*} [NontriviallyNormedField F] [IsUltrametricDist F] [CompleteSpace F]
   [CharZero F]
 
-theorem chord_of_pointTies (p : ℕ) [Fact p.Prime] (ζu : Fˣ) (hζ : IsPrimitiveRoot (ζu : F) p)
-    (hX : ∀ (c : Fˣ), c ^ p = 1 → ∀ {t : F}, t ≠ 0 → ‖t‖₊ < 1 → ∀ {j : ℕ}, 1 ≤ j → j ≤ p / 2 →
-      HasSum (fun n : ℕ => PowerSeries.coeff n (slotSubst F p c j tateUnivX) * t ^ n)
-        (pointX (t ^ p) ((c : F) * t ^ j)))
-    (hY : ∀ (c : Fˣ), c ^ p = 1 → ∀ {t : F}, t ≠ 0 → ‖t‖₊ < 1 → ∀ {j : ℕ}, 1 ≤ j → j ≤ p / 2 →
-      HasSum (fun n : ℕ => PowerSeries.coeff n (slotSubst F p c j tateUnivY) * t ^ n)
-        (pointY (t ^ p) ((c : F) * t ^ j)))
-    (i j m : ℕ) (h1i : 1 ≤ i) (hip : i ≤ p / 2) (h1j : 1 ≤ j) (hjp : j ≤ p / 2)
-    (h1m : 1 ≤ m) (hmp : m ≤ p / 2)
-    (hG : ∀ b : ℕ, ∀ t : F, t ≠ 0 → ‖t‖₊ < 1 →
-      (pointY (t ^ p) (((ζu ^ (b * i) : Fˣ) : F) * t ^ i)
-          - pointY (t ^ p) (((ζu ^ (b * j) : Fˣ) : F) * t ^ j)) ^ 2
-        + (pointY (t ^ p) (((ζu ^ (b * i) : Fˣ) : F) * t ^ i)
-            - pointY (t ^ p) (((ζu ^ (b * j) : Fˣ) : F) * t ^ j))
-          * (pointX (t ^ p) (((ζu ^ (b * i) : Fˣ) : F) * t ^ i)
-            - pointX (t ^ p) (((ζu ^ (b * j) : Fˣ) : F) * t ^ j))
-        - (pointX (t ^ p) (((ζu ^ (b * i) : Fˣ) : F) * t ^ i)
-            + pointX (t ^ p) (((ζu ^ (b * j) : Fˣ) : F) * t ^ j)
-            + pointX (t ^ p) (((ζu ^ (b * m) : Fˣ) : F) * t ^ m))
-          * (pointX (t ^ p) (((ζu ^ (b * i) : Fˣ) : F) * t ^ i)
-            - pointX (t ^ p) (((ζu ^ (b * j) : Fˣ) : F) * t ^ j)) ^ 2 = 0)
-    (K : Type*) [CommRing K] [NeZero p] (ζ : Kˣ) (hζK : ζ ^ p = 1) (b : ℕ)
-    (hunit : IsUnit ((nonToricPoint K p (ζ ^ (b * i)) i).1 - (nonToricPoint K p (ζ ^ (b * j)) j).1)) :
-    IsUnit ((nonToricPoint K p (ζ ^ (b * i)) i).1 - (nonToricPoint K p (ζ ^ (b * j)) j).1) ∧
-    ∃ ℓ : LaurentSeries K,
-      ℓ * ((nonToricPoint K p (ζ ^ (b * i)) i).1 - (nonToricPoint K p (ζ ^ (b * j)) j).1)
-        = (nonToricPoint K p (ζ ^ (b * i)) i).2 - (nonToricPoint K p (ζ ^ (b * j)) j).2 ∧
-      ℓ ^ 2 + (tateBase K p).a₁ * ℓ - (tateBase K p).a₂
-          - (nonToricPoint K p (ζ ^ (b * i)) i).1 - (nonToricPoint K p (ζ ^ (b * j)) j).1
-        = (nonToricPoint K p (ζ ^ (b * m)) m).1 := by
-  have hζu : ζu ^ p = 1 :=
-    Units.ext (by rw [Units.val_pow_eq_pow_val, Units.val_one]; exact hζ.pow_eq_one)
-  have hp2 : p / 2 < p := Nat.div_lt_self (Fact.out : p.Prime).pos one_lt_two
-  have hlt : ∀ {t : F}, ‖t‖ < 1 → ‖t‖₊ < 1 := fun ht => by exact_mod_cast ht
-  have hF : ∀ b' : ℕ, chordSeries F p ζu b' i j m = 0 := fun b' =>
-    chordSeries_eq_zero_of_ties p ζu hζu b' i j m h1i (hip.trans_lt hp2) h1j (hjp.trans_lt hp2)
-      h1m (hmp.trans_lt hp2)
-      (fun t => pointX (t ^ p) (((ζu ^ (b' * i) : Fˣ) : F) * t ^ i))
-      (fun t => pointX (t ^ p) (((ζu ^ (b' * j) : Fˣ) : F) * t ^ j))
-      (fun t => pointX (t ^ p) (((ζu ^ (b' * m) : Fˣ) : F) * t ^ m))
-      (fun t => pointY (t ^ p) (((ζu ^ (b' * i) : Fˣ) : F) * t ^ i))
-      (fun t => pointY (t ^ p) (((ζu ^ (b' * j) : Fˣ) : F) * t ^ j))
-      (fun t ht0 ht => hX _ (units_pow_pow_eq_one hζu _) ht0 (hlt ht) h1i hip)
-      (fun t ht0 ht => hX _ (units_pow_pow_eq_one hζu _) ht0 (hlt ht) h1j hjp)
-      (fun t ht0 ht => hX _ (units_pow_pow_eq_one hζu _) ht0 (hlt ht) h1m hmp)
-      (fun t ht0 ht => hY _ (units_pow_pow_eq_one hζu _) ht0 (hlt ht) h1i hip)
-      (fun t ht0 ht => hY _ (units_pow_pow_eq_one hζu _) ht0 (hlt ht) h1j hjp)
-      (fun t ht0 ht => hG b' t ht0 (hlt ht))
-  have hK : chordSeries K p ζ b i j m = 0 :=
-    chordSeries_eq_zero_of_field ζu hζ i j m h1i (hip.trans_lt hp2) h1j (hjp.trans_lt hp2) h1m
-      (hmp.trans_lt hp2) hF K ζ hζK b
-  exact ⟨hunit, exists_slope_of_cleared hunit (chord_identity_of_chordSeries_eq_zero K p ζ b i j m hK)⟩
-
 theorem tangent_of_pointTies (p : ℕ) [Fact p.Prime] (ζu : Fˣ) (hζ : IsPrimitiveRoot (ζu : F) p)
     (hX : ∀ (c : Fˣ), c ^ p = 1 → ∀ {t : F}, t ≠ 0 → ‖t‖₊ < 1 → ∀ {j : ℕ}, 1 ≤ j → j ≤ p / 2 →
       HasSum (fun n : ℕ => PowerSeries.coeff n (slotSubst F p c j tateUnivX) * t ^ n)
@@ -1821,34 +1659,6 @@ theorem pointX_slot_fold (p : ℕ) [Fact p.Prime] (ζu : Kˣ) (hζ : IsPrimitive
     rw [hus, TateCurve.pointX_q_mul hq0,
       TateCurve.pointX_inv hq0 hum0 (slotParam_offLattice p ζu hζ ht0 ht _ m h1m hmp)]
 
-theorem chord_pointSum (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (ζu : Kˣ)
-    (hζ : IsPrimitiveRoot (ζu : K) p) {t : K} (ht0 : t ≠ 0) (ht : ‖t‖₊ < 1)
-    (b i j m : ℕ) (h1i : 1 ≤ i) (hip : i ≤ p / 2) (h1j : 1 ≤ j) (hjp : j ≤ p / 2)
-    (h1m : 1 ≤ m) (hmp : m ≤ p / 2) (hm : m = i + j ∨ i + j + m = p) :
-    ∃ (h_i : (curve (t ^ p)).toAffine.Nonsingular (pointX (t ^ p) ((ζu : K) ^ (b * i) * t ^ i))
-        (pointY (t ^ p) ((ζu : K) ^ (b * i) * t ^ i)))
-      (h_j : (curve (t ^ p)).toAffine.Nonsingular (pointX (t ^ p) ((ζu : K) ^ (b * j) * t ^ j))
-        (pointY (t ^ p) ((ζu : K) ^ (b * j) * t ^ j)))
-      (h_s : (curve (t ^ p)).toAffine.Nonsingular
-        (pointX (t ^ p) ((ζu : K) ^ (b * (i + j)) * t ^ (i + j)))
-        (pointY (t ^ p) ((ζu : K) ^ (b * (i + j)) * t ^ (i + j)))),
-      (Point.some _ _ h_i : (curve (t ^ p)).toAffine.Point) + Point.some _ _ h_j
-          = Point.some _ _ h_s ∧
-        pointX (t ^ p) ((ζu : K) ^ (b * (i + j)) * t ^ (i + j))
-          = pointX (t ^ p) ((ζu : K) ^ (b * m) * t ^ m) := by
-  have hp : p.Prime := Fact.out
-  have hp2 : 2 * (p / 2) < p := by
-    have hodd : p % 2 = 1 := Nat.odd_iff.mp (hp.odd_of_ne_two (by omega))
-    have := Nat.div_add_mod p 2
-    omega
-  have hijp : i + j < p := by omega
-  refine ⟨slot_nonsingular p ζu hζ ht0 ht _ i h1i (by omega),
-    slot_nonsingular p ζu hζ ht0 ht _ j h1j (by omega),
-    slot_nonsingular p ζu hζ ht0 ht _ (i + j) (by omega) hijp, ?_, ?_⟩
-  · exact slot_pointSum p hp5 ζu hζ ht0 ht b i j h1i h1j hijp _ _ _
-  · exact pointX_slot_fold p ζu hζ ht0 ht b (i + j) m h1m (by omega)
-      (hm.imp id fun h => by omega)
-
 theorem tangent_pointSum (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (ζu : Kˣ)
     (hζ : IsPrimitiveRoot (ζu : K) p) {t : K} (ht0 : t ≠ 0) (ht : ‖t‖₊ < 1)
     (b k m : ℕ) (h1k : 1 ≤ k) (hkp : k ≤ p / 2) (h1m : 1 ≤ m) (hmp : m ≤ p / 2)
@@ -1873,42 +1683,6 @@ theorem tangent_pointSum (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (ζu : Kˣ)
   · exact slot_pointSum p hp5 ζu hζ ht0 ht b k k h1k h1k hkkp _ _ _
   · exact pointX_slot_fold p ζu hζ ht0 ht b (k + k) m h1m (by omega)
       (hm.imp (fun h => by omega) fun h => by omega)
-
-theorem pointX_slot_ne (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (ζu : Kˣ)
-    (hζ : IsPrimitiveRoot (ζu : K) p) {t : K} (ht0 : t ≠ 0) (ht : ‖t‖₊ < 1)
-    (b i j : ℕ) (h1i : 1 ≤ i) (hip : i ≤ p / 2) (h1j : 1 ≤ j) (hjp : j ≤ p / 2) (hij : i ≠ j) :
-    pointX (t ^ p) ((ζu : K) ^ (b * i) * t ^ i) ≠ pointX (t ^ p) ((ζu : K) ^ (b * j) * t ^ j) := by
-  have hp : p.Prime := Fact.out
-  have hp2 : 2 * (p / 2) < p := by
-    have hodd : p % 2 = 1 := Nat.odd_iff.mp (hp.odd_of_ne_two (by omega))
-    have := Nat.div_add_mod p 2
-    omega
-  have hip' : i < p := by omega
-  have hjp' : j < p := by omega
-  have hijp : i + j < p := by omega
-  have hq0 : t ^ p ≠ 0 := pow_ne_zero _ ht0
-  have hq : ‖t ^ p‖₊ < 1 := nnnorm_tpow_lt_one ht hp.ne_zero
-  have hζp : (ζu : K) ^ p = 1 := hζ.pow_eq_one
-  have h_i := slot_nonsingular p ζu hζ ht0 ht (b * i) i h1i hip'
-  have h_j := slot_nonsingular p ζu hζ ht0 ht (b * j) j h1j hjp'
-  have h_s := slot_nonsingular p ζu hζ ht0 ht (b * (i + j)) (i + j) (by omega) hijp
-  intro hx
-  rcases Y_eq_of_X_eq h_i.left h_j.left hx with hy | hy
-  ·
-    have hpt : (Point.some _ _ h_i : (curve (t ^ p)).toAffine.Point) = Point.some _ _ h_j := by
-      simp only [Point.some.injEq]; exact ⟨hx, hy⟩
-    rw [← tateTorsionPoint_slot p ζu hζ hq0 hq hp rfl (b * i) i h1i hip' (Nat.mod_lt _ hp.pos)
-        (zeta_pow_mod hζp _).symm h_i,
-      ← tateTorsionPoint_slot p ζu hζ hq0 hq hp rfl (b * j) j h1j hjp' (Nat.mod_lt _ hp.pos)
-        (zeta_pow_mod hζp _).symm h_j] at hpt
-    exact hij (tateTorsionPoint_injOn hq0 hq hp hp5 hζ rfl (Nat.mod_lt _ hp.pos) hip'
-      (Nat.mod_lt _ hp.pos) hjp' hpt).2
-  ·
-    have hpt : (Point.some _ _ h_i : (curve (t ^ p)).toAffine.Point) = -Point.some _ _ h_j := by
-      rw [Point.neg_some]; simp only [Point.some.injEq]; exact ⟨hx, hy⟩
-    have hsum := slot_pointSum p hp5 ζu hζ ht0 ht b i j h1i h1j hijp h_i h_j h_s
-    rw [hpt, neg_add_cancel] at hsum
-    exact Point.some_ne_zero _ hsum.symm
 
 theorem pointY_slot_ne_negY (p : ℕ) [Fact p.Prime] (hp5 : 5 ≤ p) (ζu : Kˣ)
     (hζ : IsPrimitiveRoot (ζu : K) p) {t : K} (ht0 : t ≠ 0) (ht : ‖t‖₊ < 1)
@@ -1958,13 +1732,6 @@ theorem tateBase_a₁ : (tateBase K p).a₁ = 1 := by
   rw [show (tateLaurent K).a₁ = 1 from by
     simp [tateLaurent, WeierstrassCurve.map_a₁, tatePowerSeries]]
   exact map_one _
-
-theorem tateBase_a₂ : (tateBase K p).a₂ = 0 := by
-  show ((tateLaurent K).map (qExpand K p)).a₂ = 0
-  rw [WeierstrassCurve.map_a₂]
-  rw [show (tateLaurent K).a₂ = 0 from by
-    simp [tateLaurent, WeierstrassCurve.map_a₂, tatePowerSeries]]
-  exact map_zero _
 
 theorem tateBase_a₃ : (tateBase K p).a₃ = 0 := by
   show ((tateLaurent K).map (qExpand K p)).a₃ = 0
@@ -2079,30 +1846,6 @@ theorem slotSubst_tangentDenom_coeff_low (c : Kˣ) (j : ℕ) (h1j : 1 ≤ j) (hj
 
 include hp5 in
 
-theorem isUnit_sub_fst_nonToricPoint (i j : ℕ)
-    (h1i : 1 ≤ i) (h1j : 1 ≤ j) (hij : i ≠ j) (hip : i ≤ p / 2) (hjp : j ≤ p / 2) :
-    IsUnit ((nonToricPoint K p (ζ ^ (b * i)) i).1
-      - (nonToricPoint K p (ζ ^ (b * j)) j).1) := by
-  wlog hlt : i < j generalizing i j
-  · have h := this j i h1j h1i (Ne.symm hij) hjp hip
-      (lt_of_le_of_ne (not_lt.mp hlt) (Ne.symm hij))
-    rw [show (nonToricPoint K p (ζ ^ (b * i)) i).1 - (nonToricPoint K p (ζ ^ (b * j)) j).1
-      = -((nonToricPoint K p (ζ ^ (b * j)) j).1 - (nonToricPoint K p (ζ ^ (b * i)) i).1)
-      from (neg_sub _ _).symm]
-    exact h.neg
-  rw [nonToricPoint_fst, nonToricPoint_fst, ← map_sub]
-  refine isUnit_ofPowerSeries_of_coeff _ i ?_ ?_
-  · intro n hn
-    have hiX := (slotSubstX_coeff_low K p hp5 (ζ ^ (b * i)) i h1i hip).1 n hn
-    have hjX := (slotSubstX_coeff_low K p hp5 (ζ ^ (b * j)) j h1j hjp).1 n (hn.trans hlt)
-    simp [map_sub, hiX, hjX]
-  · have hiX := (slotSubstX_coeff_low K p hp5 (ζ ^ (b * i)) i h1i hip).2
-    have hjX := (slotSubstX_coeff_low K p hp5 (ζ ^ (b * j)) j h1j hjp).1 i hlt
-    simp only [map_sub, hiX, hjX, sub_zero]
-    exact Units.isUnit _
-
-include hp5 in
-
 theorem isUnit_tangentDenom_nonToricPoint (k : ℕ) (h1k : 1 ≤ k) (hkp : k ≤ p / 2) :
     IsUnit (2 * (nonToricPoint K p (ζ ^ (b * k)) k).2
       + (tateBase K p).a₁ * (nonToricPoint K p (ζ ^ (b * k)) k).1 + (tateBase K p).a₃) := by
@@ -2112,24 +1855,6 @@ theorem isUnit_tangentDenom_nonToricPoint (k : ℕ) (h1k : 1 ≤ k) (hkp : k ≤
   · exact (slotSubst_tangentDenom_coeff_low K p hp5 (ζ ^ (b * k)) k h1k hkp).1
   · rw [(slotSubst_tangentDenom_coeff_low K p hp5 (ζ ^ (b * k)) k h1k hkp).2]
     exact Units.isUnit _
-
-def chordG {R : Type*} [CommRing R] (a₁ a₂ x₁ x₂ y₁ y₂ xm : R) : R :=
-  (y₁ - y₂) ^ 2 + a₁ * (y₁ - y₂) * (x₁ - x₂) - (a₂ + x₁ + x₂ + xm) * (x₁ - x₂) ^ 2
-
-theorem chordG_eq_zero_iff_addX_eq {F : Type*} [Field F] [DecidableEq F] (W : WeierstrassCurve F)
-    (x₁ x₂ y₁ y₂ xm : F) (hx : x₁ ≠ x₂) :
-    chordG W.a₁ W.a₂ x₁ x₂ y₁ y₂ xm = 0 ↔
-      WeierstrassCurve.Affine.addX W x₁ x₂ (WeierstrassCurve.Affine.slope W x₁ x₂ y₁ y₂)
-        = xm := by
-  have hd : x₁ - x₂ ≠ 0 := sub_ne_zero.mpr hx
-  have key : chordG W.a₁ W.a₂ x₁ x₂ y₁ y₂ xm
-      = (x₁ - x₂) ^ 2
-        * (WeierstrassCurve.Affine.addX W x₁ x₂ (WeierstrassCurve.Affine.slope W x₁ x₂ y₁ y₂)
-            - xm) := by
-    rw [WeierstrassCurve.Affine.slope_of_X_ne hx, WeierstrassCurve.Affine.addX, chordG]
-    field_simp
-    ring
-  rw [key, mul_eq_zero, or_iff_right (pow_ne_zero 2 hd), sub_eq_zero]
 
 def tangentG {R : Type*} [CommRing R] (a₁ a₂ num den xk xm : R) : R :=
   num ^ 2 + a₁ * num * den - (a₂ + xk + xk + xm) * den ^ 2

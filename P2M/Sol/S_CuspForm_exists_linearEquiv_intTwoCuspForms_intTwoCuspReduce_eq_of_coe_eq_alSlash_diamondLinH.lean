@@ -50,10 +50,6 @@ theorem diamondLinH_diamondLinH (k : ℤ) (a b : (ZMod M)ˣ) (f : CuspForm (CohC
       (by rw [map_mul, CuspForm.gamma0Units_gammaLift, CuspForm.gamma0Units_gammaLift]) f]
   rfl
 
-theorem diamondLinH_comm (k : ℤ) (a b : (ZMod M)ˣ) (f : CuspForm (CohCarrier.GammaH M H) k) :
-    CuspForm.diamondLinH k a (CuspForm.diamondLinH k b f) = CuspForm.diamondLinH k b (CuspForm.diamondLinH k a f) := by
-  rw [diamondLinH_diamondLinH, diamondLinH_diamondLinH, mul_comm]
-
 theorem diamondLinH_one (k : ℤ) (f : CuspForm (CohCarrier.GammaH M H) k) : CuspForm.diamondLinH k 1 f = f := by
   have hD : CuspForm.StableD M H k := CuspForm.stableD M H k
   apply DFunLike.ext'
@@ -117,24 +113,11 @@ end Square
 
 section Integral
 
-theorem diamondLinH_mem_twoCuspIntegralSet {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (k : ℤ) {p : ℕ}
-    {A : Subring ℂ} (u : (ZMod M)ˣ) {f : CuspForm (CohCarrier.GammaH M H) k}
-    (hf : f ∈ CuspForm.twoCuspIntegralSet M H k p A) :
-    CuspForm.diamondLinH k u f ∈ CuspForm.twoCuspIntegralSet M H k p A :=
-  CuspForm.heckeRingH_apply_mem_twoCuspIntegralSet
-    (by
-      have := CuspForm.heckeGenH_mem_heckeRingH (H := H) (∅ : Set ℕ) k (.dia u)
-      rwa [CuspForm.heckeGenH_dia] at this) hf
-
 end Integral
 
 end CuspForm.C2W
 
 namespace GenT
-
-theorem unitsMap_eq_one_iff_of_eq {M a b : ℕ} (hab : a = b) (h1 : a ∣ M) (h2 : b ∣ M) (u : (ZMod M)ˣ) :
-    ZMod.unitsMap h1 u = 1 ↔ ZMod.unitsMap h2 u = 1 := by
-  subst hab; rfl
 
 theorem coe_diamondLinH_diamondLinH {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (k : ℤ) (d e : (ZMod M)ˣ)
     (X : CuspForm (CohCarrier.GammaH M H) k) :
@@ -223,12 +206,6 @@ def NaiveD (p : ℕ) {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (h : CuspFor
   ∀ (d : (ZMod M)ˣ) (W' : ModularForm.AtkinLehnerDatum M p) (n : ℕ),
     ModularFormClass.qCoeff (⇑(CuspForm.diamondLinH 2 d h)) n ∈ (⊥ : Subring ℂ) ∧
       ModularFormClass.qCoeff (ModularForm.alSlash W' 2 ⇑(CuspForm.diamondLinH 2 d h)) n ∈ (⊥ : Subring ℂ)
-
-theorem naiveD_diamondLinH (p : ℕ) {M : ℕ} [NeZero M] {H : Subgroup (ZMod M)ˣ} (d₀ : (ZMod M)ˣ)
-    (f : CuspForm (CohCarrier.GammaH M H) 2) (hS : NaiveD p f) : NaiveD p (CuspForm.diamondLinH 2 d₀ f) := by
-  intro d W n
-  rw [coe_diamondLinH_diamondLinH 2 d₀ d f]
-  exact hS (d₀ * d) W n
 
 end CuspForm.HeckeStabS
 

@@ -129,13 +129,6 @@ theorem twist_single (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
   rw [twist, AddMonoidAlgebra.lift_single, one_smul]
   rfl
 
-theorem twist_single' (τ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) {G : Type} [AddCommMonoid G]
-    (θ : AddMonoidAlgebra ↥A G →ₐ[↥A] AlgebraicClosure ℚ) (g : G) (a : ↥A) :
-    twist τ θ (AddMonoidAlgebra.single g a) = (a : AlgebraicClosure ℚ) * τ (θ (AddMonoidAlgebra.single g 1)) := by
-  rw [show AddMonoidAlgebra.single g a = a • AddMonoidAlgebra.single g (1 : ↥A) by
-    rw [AddMonoidAlgebra.smul_single, smul_eq_mul, mul_one], map_smul, twist_single, Algebra.smul_def]
-  rfl
-
 theorem comp_mapRingHom_decAut_eq (σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ) (hσ : σ ∈ A.decompositionSubgroup ℚ)
     {G : Type} [AddCommMonoid G] (θ : AddMonoidAlgebra ↥A G →ₐ[↥A] AlgebraicClosure ℚ) :
     θ.toRingHom.comp (AddMonoidAlgebra.mapRingHom G (decAut σ hσ)) =

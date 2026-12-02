@@ -84,15 +84,3 @@ theorem solution (N q : ℕ) [NeZero N] [NeZero q]
     ring
 
 namespace IharaTower p2m_export "IharaTower" "CornerData DegeneracyDescent DegeneracyDescent.toLegDatum_table H1CornerData RungDatum exists_degeneracyDescent_iDegL_jDegL_two" namespace RungAssembly p2m_export "IharaTower.RungAssembly" "smulLinear_apply iComb jComb rungDatumOfLegs rungDatumOfLegs_i rungDatumOfLegs_j rungDatumOfLegs_Δ deltaComb_two" end IharaTower.RungAssembly
-p2m_open_scoped "IharaTower IharaTower.RungAssembly" in
-
-theorem IharaTower.RungAssembly.map_delta_two_general {𝒪 : Type} [CommRing 𝒪] {T : Type} [CommRing T] [Algebra 𝒪 T]
-    (πT : T →ₐ[𝒪] 𝒪) (Tq Tl a : T) (q nu nl nq n1 : ℕ) (b : 𝒪)
-    (hnu : nu = 1) (hnl : nl = 1) (hnq : nq = q + 1) (hn1 : n1 = q + 1)
-    (hT : πT Tq = πT a + b) (hl : πT Tl = πT Tq) (hab : πT a * b = q) :
-    πT (a ^ 2 * (algebraMap 𝒪 T (nu : 𝒪) * Tq) - a * (algebraMap 𝒪 T (nq : 𝒪) + algebraMap 𝒪 T (n1 : 𝒪))
-        + algebraMap 𝒪 T (nl : 𝒪) * Tl) = (πT a - b) * (πT a ^ 2 - 1) := by
-  subst hnu hnl hnq hn1
-  simp only [map_sub, map_mul, map_add, map_pow, AlgHom.commutes, map_natCast, Nat.cast_one, Nat.cast_add,
-    Algebra.algebraMap_self, RingHom.id_apply, map_one, hl, hT]
-  linear_combination (2 * πT a) * hab

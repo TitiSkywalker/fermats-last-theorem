@@ -61,22 +61,6 @@ lemma addOrd_mul {a b : L} (ha : a ≠ 0) (hb : b ≠ 0) :
   apply WithZero.coe_injective
   rw [WithZero.coe_mul, WithZero.coe_unzero, WithZero.coe_unzero, WithZero.coe_unzero, map_mul]
 
-lemma unzero_le_one {x : O} (hx : x ≠ 0) :
-    WithZero.unzero (((maximalSpectrum O).valuation L).ne_zero_iff.mpr
-      ((map_ne_zero_iff _ (IsFractionRing.injective O L)).mpr hx)) ≤ 1 := by
-  rw [← WithZero.coe_le_coe, WithZero.coe_unzero, WithZero.coe_one,
-    IsDedekindDomain.HeightOneSpectrum.valuation_of_algebraMap]
-  exact (maximalSpectrum O).intValuation_le_one x
-
-lemma addOrd_algebraMap_nonneg (x : O) : 0 ≤ addOrd O L (algebraMap O L x) := by
-  by_cases hx : x = 0
-  · subst hx; unfold addOrd; simp
-  have hne : algebraMap O L x ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective O L)).mpr hx
-  rw [addOrd_of_ne_zero O L hne, neg_nonneg]
-  have h := unzero_le_one O L hx
-  rw [← Multiplicative.toAdd_le, toAdd_one] at h
-  exact h
-
 lemma addOrd_algebraMap_eq_zero_iff {x : O} (hx : x ≠ 0) :
     addOrd O L (algebraMap O L x) = 0 ↔ IsUnit x := by
   have hne : algebraMap O L x ≠ 0 := (map_ne_zero_iff _ (IsFractionRing.injective O L)).mpr hx

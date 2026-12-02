@@ -42,9 +42,6 @@ def const (i : ι) : Tup ι p := fun _ => i
 
 @[scoped simp] theorem const_apply (i : ι) (j : ZMod p) : (const i : Tup ι p) j = i := rfl
 
-theorem smul_const (r : Multiplicative (ZMod p)) (i : ι) :
-    (r • (const i : Tup ι p)) = const i := rfl
-
 theorem eq_const_of_mem_fixedPoints {I : Tup ι p}
     (hI : I ∈ MulAction.fixedPoints (Multiplicative (ZMod p)) (Tup ι p)) :
     I = const (I 0) := by
@@ -163,17 +160,6 @@ section CharP
 
 variable (p : ℕ) [hp : Fact p.Prime]
 
-theorem add_pow_char' {T : Type*} [CommRing T] (hT : (p : T) = 0) (x y : T) :
-    (x + y) ^ p = x ^ p + y ^ p := by
-  rw [add_pow_prime_eq hp.out, hT, zero_mul, zero_mul, zero_mul, add_zero]
-
-theorem sum_pow_char' {T : Type*} [CommRing T] (hT : (p : T) = 0) {κ : Type*} (s : Finset κ)
-    (f : κ → T) : (∑ i ∈ s, f i) ^ p = ∑ i ∈ s, f i ^ p := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rw [Finset.sum_empty, Finset.sum_empty, zero_pow hp.out.ne_zero]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, add_pow_char' p hT, ih]
-
 theorem cast_eq_zero_of_algebraMap {R : Type*} [CommSemiring R] (hR : (p : R) = 0)
     (T : Type*) [Semiring T] [Algebra R T] : (p : T) = 0 := by
   rw [← map_natCast (algebraMap R T), hR, map_zero]
@@ -186,15 +172,6 @@ section Coeff
 universe u v w
 
 variable {R : Type u} [CommRing R] {A : Type v} [CommRing A] [Bialgebra R A]
-
-theorem sum_apply {κ : Type*} (s : Finset κ) (φ : κ → CartierDual R A) (a : A) :
-    (∑ i ∈ s, φ i) a = ∑ i ∈ s, φ i a := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => rfl
-  | insert x s hx ih => rw [Finset.sum_insert hx, Finset.sum_insert hx, ← ih]; rfl
-
-theorem smul_apply' (r : R) (φ : CartierDual R A) (a : A) : (r • φ) a = r * φ a := rfl
 
 theorem mul_apply_repr (φ ψ : CartierDual R A) {b : A} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr R b ι𝓡) :
     (φ * ψ) b = ∑ m ∈ 𝓡.index, φ (𝓡.left m) * ψ (𝓡.right m) := by
@@ -210,17 +187,6 @@ def dualElt (i : ι) : CartierDual R A := CartierDual.ofDual R A (e.coord i)
 @[scoped simp] theorem dualElt_apply (i : ι) (a : A) : dualElt e i a = e.repr a i := rfl
 
 theorem sum_dualElt_smul (a : A) : ∑ i, dualElt e i a • e i = a := e.sum_repr a
-
-theorem sum_apply_mul_dualElt (φ : CartierDual R A) (a : A) : ∑ i, φ (e i) * dualElt e i a = φ a := by
-  conv_rhs => rw [← sum_dualElt_smul e a, map_sum]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [map_smul, smul_eq_mul, mul_comm]
-
-theorem eq_sum_smul_dualElt (φ : CartierDual R A) : φ = ∑ i, φ (e i) • dualElt e i := by
-  apply CartierDual.ext
-  intro a
-  rw [sum_apply, ← sum_apply_mul_dualElt e φ a]
-  rfl
 
 def E {n : ℕ} (I : Fin n → ι) : CartierDual R A := ∏ j, dualElt e (I j)
 
@@ -304,60 +270,6 @@ variable (p : ℕ) [hp : Fact p.Prime]
 
 def Q {n : ℕ} (I J : Fin n → ι) : R := ∏ j, dualElt e (I j) (e (J j) ^ p)
 
-theorem Q_cons {n : ℕ} (i₀ i : ι) (I J : Fin n → ι) :
-    Q e p (Fin.cons i₀ I : Fin (n + 1) → ι) (Fin.cons i J) = dualElt e i₀ (e i ^ p) * Q e p I J := by
-  unfold Q
-  rw [Fin.prod_univ_succ]
-  simp only [Fin.cons_zero, Fin.cons_succ]
-
-def reprPow (hR : (p : R) = 0) {b : A} {ι𝓡 : Type*} (𝓡 : Coalgebra.Repr R b ι𝓡) : Coalgebra.Repr R (b ^ p) ι𝓡 where
-  index := 𝓡.index
-  left m := 𝓡.left m ^ p
-  right m := 𝓡.right m ^ p
-  eq := by
-    rw [Bialgebra.comul_pow, ← 𝓡.eq,
-      sum_pow_char' p (cast_eq_zero_of_algebraMap p hR (A ⊗[R] A))]
-    refine Finset.sum_congr rfl fun m _ => ?_
-    rw [Algebra.TensorProduct.tmul_pow]
-
-theorem E_apply_pow (hR : (p : R) = 0) (n : ℕ) (I : Fin n → ι) (b : A) :
-    E e I (b ^ p) = ∑ J : Fin n → ι, E e J b ^ p * Q e p I J := by
-  have hA : (p : A) = 0 := cast_eq_zero_of_algebraMap p hR A
-  induction n generalizing b with
-  | zero =>
-    rw [Fintype.sum_unique]
-    unfold E Q
-    rw [Fin.prod_univ_zero, Fin.prod_univ_zero, Fin.prod_univ_zero, CartierDual.one_apply,
-      CartierDual.one_apply, mul_one, ← Bialgebra.counitAlgHom_apply, map_pow]
-    rfl
-  | succ n ih =>
-    let 𝓡 := Coalgebra.Repr.arbitrary R b
-
-    obtain ⟨⟨i₀, I₁⟩, rfl⟩ := (Fin.consEquiv fun _ : Fin (n + 1) => ι).surjective I
-    change E e (Fin.cons i₀ I₁) (b ^ p) = ∑ J : Fin (n + 1) → ι, E e J b ^ p * Q e p (Fin.cons i₀ I₁) J
-    rw [E_cons, mul_apply_repr _ _ (reprPow p hR 𝓡), sum_fin_succ]
-    change ∑ m ∈ 𝓡.index, dualElt e i₀ (𝓡.left m ^ p) * E e I₁ (𝓡.right m ^ p) = _
-
-    have hleft : ∀ m ∈ 𝓡.index, dualElt e i₀ (𝓡.left m ^ p) =
-        ∑ i, dualElt e i (𝓡.left m) ^ p * dualElt e i₀ (e i ^ p) := by
-      intro m _
-      conv_lhs => rw [← sum_dualElt_smul e (𝓡.left m), sum_pow_char' p hA, map_sum]
-      refine Finset.sum_congr rfl fun i _ => ?_
-      rw [smul_pow, map_smul, smul_eq_mul]
-    have lhs : ∀ m ∈ 𝓡.index, dualElt e i₀ (𝓡.left m ^ p) * E e I₁ (𝓡.right m ^ p) =
-        ∑ i, ∑ J : Fin n → ι, dualElt e i (𝓡.left m) ^ p * dualElt e i₀ (e i ^ p) *
-          (E e J (𝓡.right m) ^ p * Q e p I₁ J) := by
-      intro m hm
-      rw [hleft m hm, ih I₁ (𝓡.right m), Finset.sum_mul_sum]
-    rw [Finset.sum_congr rfl lhs, Finset.sum_comm]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun J _ => ?_
-    rw [E_cons, Q_cons, mul_apply_repr _ _ 𝓡, sum_pow_char' p hR, Finset.sum_mul]
-    refine Finset.sum_congr rfl fun m _ => ?_
-    rw [mul_pow]
-    ring
-
 end Coeff
 p2m_reactivate "P2MW.S_PDivisibleGroup_Hopf_nsmulAlgHom_eq_sum_pow_apply_smul_pow.PDivFV.Tup P2MW.S_PDivisibleGroup_Hopf_nsmulAlgHom_eq_sum_pow_apply_smul_pow.PDivFV"
 
@@ -380,8 +292,6 @@ noncomputable def finZ : Fin p ≃ ZMod p := (ZMod.finEquiv p).toEquiv
 
 noncomputable def ρ : Tup ι p ≃ (Fin p → ι) := Equiv.arrowCongr (finZ p).symm (Equiv.refl ι)
 
-theorem ρ_apply (T : Tup ι p) (j : Fin p) : ρ p T j = T (finZ p j) := rfl
-
 noncomputable def rot (r : Multiplicative (ZMod p)) : Equiv.Perm (Fin p) :=
   ((finZ p).trans (Equiv.addRight (Multiplicative.toAdd r))).trans (finZ p).symm
 
@@ -389,8 +299,6 @@ theorem ρ_smul (r : Multiplicative (ZMod p)) (T : Tup ι p) : ρ p (r • T) = 
   funext j
   change T (finZ p j + Multiplicative.toAdd r) = T (finZ p ((finZ p).symm (finZ p j + Multiplicative.toAdd r)))
   rw [Equiv.apply_symm_apply]
-
-theorem ρ_const (i : ι) : ρ p (Tup.const i : Tup ι p) = fun _ => i := rfl
 
 theorem sum_eq_sum_const_fin {M : Type*} [AddCommMonoid M] (hM : ∀ m : M, p • m = 0)
     (g : (Fin p → ι) → M) (hg : ∀ (σ : Equiv.Perm (Fin p)) (I : Fin p → ι), g (I ∘ σ) = g I) :
@@ -411,49 +319,6 @@ theorem nsmulAlgHom_prime_eq (hR : (p : R) = 0) (a : A) :
       rw [E_comp_perm, P_comp_perm])]
   refine Finset.sum_congr rfl fun i _ => ?_
   rw [E_const, P_const]
-
-theorem pow_apply_pow_eq (e : Module.Basis ι R A) (hR : (p : R) = 0) (φ : CartierDual R A) (a : A) :
-    (φ ^ p) (a ^ p) = φ (PDivisibleGroup.Hopf.nsmulAlgHom R A p a) ^ p := by
-  classical
-
-  have hrhs : φ (PDivisibleGroup.Hopf.nsmulAlgHom R A p a) =
-      ∑ i, E e (fun _ : Fin p => i) a * φ (e i ^ p) := by
-    rw [nsmulAlgHom_eq_sum e p a, map_sum]
-    simp_rw [map_smul, smul_eq_mul]
-    rw [sum_eq_sum_const_fin p (M := R) (fun m => by rw [nsmul_eq_mul, hR, zero_mul])
-      (fun I => E e I a * φ (P e I)) (fun σ I => by
-        change E e (I ∘ σ) a * φ (P e (I ∘ σ)) = E e I a * φ (P e I)
-        rw [E_comp_perm, P_comp_perm])]
-    refine Finset.sum_congr rfl fun i _ => ?_
-    rw [P_const]
-
-  have hpow : φ ^ p = ∑ J : Fin p → ι, (∏ j, φ (e (J j))) • E e J := by
-    have h1 : φ ^ p = ∏ _j : Fin p, ∑ i, φ (e i) • dualElt e i := by
-      rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, ← eq_sum_smul_dualElt e φ]
-    rw [h1]
-    refine (Fintype.prod_sum fun (_ : Fin p) (i : ι) => φ (e i) • dualElt e i).trans ?_
-    refine Finset.sum_congr rfl fun J _ => ?_
-    unfold E
-    simp_rw [Algebra.smul_def, Finset.prod_mul_distrib, map_prod]
-  have hlhs : (φ ^ p) (a ^ p) = ∑ K : Fin p → ι, E e K a ^ p * ∏ j, φ (e (K j) ^ p) := by
-    rw [hpow, sum_apply]
-    simp_rw [smul_apply', E_apply_pow e p hR, Finset.mul_sum]
-    rw [Finset.sum_comm]
-    refine Finset.sum_congr rfl fun K _ => ?_
-    simp_rw [← mul_assoc, mul_comm _ (E e K a ^ p), mul_assoc, ← Finset.mul_sum]
-    congr 1
-    unfold Q
-    simp_rw [← Finset.prod_mul_distrib]
-    rw [← Fintype.prod_sum fun j i => φ (e i) * dualElt e i (e (K j) ^ p)]
-    refine Finset.prod_congr rfl fun j _ => ?_
-    exact sum_apply_mul_dualElt e φ _
-  rw [hlhs, hrhs, sum_pow_char' p hR]
-  rw [sum_eq_sum_const_fin p (M := R) (fun m => by rw [nsmul_eq_mul, hR, zero_mul])
-    (fun K => E e K a ^ p * ∏ j, φ (e (K j) ^ p)) (fun σ K => by
-      change E e (K ∘ σ) a ^ p * ∏ j, φ (e (K (σ j)) ^ p) = E e K a ^ p * ∏ j, φ (e (K j) ^ p)
-      rw [E_comp_perm, Equiv.prod_comp σ (fun j => φ (e (K j) ^ p))])]
-  refine Finset.sum_congr rfl fun i _ => ?_
-  rw [Finset.prod_const, Finset.card_univ, Fintype.card_fin, mul_pow]
 
 end Main
 p2m_reactivate "P2MW.S_PDivisibleGroup_Hopf_nsmulAlgHom_eq_sum_pow_apply_smul_pow.PDivFV.Tup P2MW.S_PDivisibleGroup_Hopf_nsmulAlgHom_eq_sum_pow_apply_smul_pow.PDivFV"

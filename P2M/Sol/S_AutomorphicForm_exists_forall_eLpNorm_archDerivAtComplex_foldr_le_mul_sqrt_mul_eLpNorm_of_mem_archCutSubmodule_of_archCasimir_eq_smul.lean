@@ -47,8 +47,6 @@ abbrev Wd (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : AdelicGL2 (�
 
 abbrev R {w : InfinitePlace K} (hw : w.IsReal) (x : ArchDir) : Dir K := Sum.inl ⟨w, hw, x⟩
 
-theorem Wd_nil (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd [] b = b := rfl
-
 theorem Wd_cons (d : Dir K) (l : List (Dir K)) (b : AdelicGL2 (𝓞 K) K → ℂ) : Wd (d :: l) b = D1 d (Wd l b) := rfl
 
 theorem archDerivAtComplex_comp_mul_left {w : InfinitePlace K} (hw : w.IsComplex) (d : ArchDirComplex)
@@ -187,16 +185,6 @@ attribute [local instance] NumberField.AdelicHaar.borelSpace_glBorel
 
 variable {w : InfinitePlace K}
 
-theorem linv_archDerivAt (hw : w.IsReal) {φ : AdelicGL2 (𝓞 K) K → ℂ}
-    (hφ : ∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), φ (globalPoints (𝓞 K) K γ * g) = φ g) (d : ArchDir) :
-    ∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K),
-      archDerivAt hw d φ (globalPoints (𝓞 K) K γ * g) = archDerivAt hw d φ g := by
-  intro γ g
-  have h := archDerivAt_comp_mul_left hw d φ (globalPoints (𝓞 K) K γ)
-  have hφ' : (fun g => φ (globalPoints (𝓞 K) K γ * g)) = φ := funext fun g => hφ γ g
-  rw [hφ'] at h
-  exact (congrFun h g).symm
-
 theorem integrable_mul_conj {α β : ℝ} {𝓕 : Set (AdelicGL2 (𝓞 K) K)} (h𝓕m : MeasurableSet 𝓕)
     (h𝓕s : 𝓕 ⊆ slab K α β) (hfin : adelicGLHaar (Fin 2) (𝓞 K) K 𝓕 < ⊤)
     {f h : AdelicGL2 (𝓞 K) K → ℂ} (hf : Continuous f) (hh : Continuous h) {B : ℝ}
@@ -217,14 +205,6 @@ theorem setIntegral_mul_conj_self (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (f : Adeli
   congr 1
   funext g
   rw [Complex.mul_conj', Complex.ofReal_pow]
-
-theorem setIntegral_mul_conj_symm (𝓕 : Set (AdelicGL2 (𝓞 K) K)) (f h : AdelicGL2 (𝓞 K) K → ℂ) :
-    ∫ g in 𝓕, h g * conj (f g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K) =
-      conj (∫ g in 𝓕, f g * conj (h g) ∂(adelicGLHaar (Fin 2) (𝓞 K) K)) := by
-  rw [← integral_conj]
-  congr 1
-  funext g
-  rw [map_mul, Complex.conj_conj, mul_comm]
 
 theorem linv_archDerivAtComplex (hw : w.IsComplex) {φ : AdelicGL2 (𝓞 K) K → ℂ}
     (hφ : ∀ (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 K) K), φ (globalPoints (𝓞 K) K γ * g) = φ g) (d : ArchDirComplex) :

@@ -28,24 +28,6 @@ section ResHelpers
 
 variable {V : Scheme.{u}}
 
-theorem res_refl {O : V.Opens} (h : O ≤ O) (x : Γ(V, O)) :
-    (V.presheaf.map (homOfLE h).op).hom x = x := by
-  have : (homOfLE h : O ⟶ O) = 𝟙 O := rfl
-  rw [this, op_id, V.presheaf.map_id]; rfl
-
-theorem res_res {O₁ O₂ O₃ : V.Opens} (h12 : O₁ ≤ O₂) (h23 : O₂ ≤ O₃)
-    (x : Γ(V, O₃)) :
-    (V.presheaf.map (homOfLE h12).op).hom ((V.presheaf.map (homOfLE h23).op).hom x)
-      = (V.presheaf.map (homOfLE (h12.trans h23)).op).hom x := by
-  rw [← CommRingCat.comp_apply, ← V.presheaf.map_comp]; rfl
-
-theorem altC_at_eq {W : V.Opens} {K : Scheme.OrderedAffineCoverOf W}
-    {n : ℕ} (z : K.cochain n) {σ τ : K.Idx n} (h : σ = τ)
-    {O : V.Opens} (hσ : O ≤ K.inter σ) (hτ : O ≤ K.inter τ) :
-    (V.presheaf.map (homOfLE hσ).op).hom (z σ)
-      = (V.presheaf.map (homOfLE hτ).op).hom (z τ) := by
-  subst h; rfl
-
 end ResHelpers
 
 section Idx0

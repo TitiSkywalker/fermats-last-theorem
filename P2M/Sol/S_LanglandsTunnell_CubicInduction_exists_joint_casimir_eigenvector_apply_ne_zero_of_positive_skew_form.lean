@@ -195,10 +195,6 @@ local notation "G" => AdelicGL 3 (𝓞 ℚ) ℚ
 
 section Calculus
 
-theorem D_smooth {φ : G → ℂ} (hφ : WhittakerBlock.IsArchSmooth3 φ) (i j : Fin 3) :
-    WhittakerBlock.IsArchSmooth3 (archDeriv i j φ) :=
-  isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate.1 φ hφ i j
-
 theorem D_add {φ ψ : G → ℂ} (hφ : WhittakerBlock.IsArchSmooth3 φ) (hψ : WhittakerBlock.IsArchSmooth3 ψ)
     (i j : Fin 3) : archDeriv i j (φ + ψ) = archDeriv i j φ + archDeriv i j ψ :=
   isArchSmooth3_archDeriv_and_archDeriv_add_smul_comm_translate.2.1 φ ψ hφ hψ i j

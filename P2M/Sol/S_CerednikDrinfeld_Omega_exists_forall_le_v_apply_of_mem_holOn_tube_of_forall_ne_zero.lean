@@ -172,9 +172,6 @@ variable {K : Type} [Field K] {Γ₀ : Type} [LinearOrderedCommGroupWithZero Γ�
 
 local notation "v" => (Valued.v (R := K) (Γ₀ := Γ₀))
 
-theorem eq_zero_of_forall_v_lt {x : K} (h : ∀ e : K, e ≠ 0 → v x < v e) : x = 0 := by
-  by_contra hx; exact lt_irrefl _ (h x hx)
-
 theorem v_sub_eq_max {c α y : K} (h : ¬ v (y - α) < v (y - c)) : v (y - α) = max (v (y - c)) (v (α - c)) := by
   rw [not_lt] at h
   have e : y - α = (y - c) - (α - c) := by ring
@@ -184,12 +181,6 @@ theorem v_sub_eq_max {c α y : K} (h : ¬ v (y - α) < v (y - c)) : v (y - α) =
     refine le_antisymm ?_ h
     rw [e]; exact (Valuation.map_sub _ _ _).trans (by rw [heq, max_self])
   · rw [max_eq_right hgt.le, e, Valuation.map_sub_swap, Z1.v_sub_eq_of_lt hgt]
-
-theorem not_lt_of_v_ne {c α y : K} (h : v (α - c) ≠ v (y - c)) : ¬ v (y - α) < v (y - c) := by
-  intro hlt
-  apply h
-  have e : α - c = (y - c) - (y - α) := by ring
-  rw [e, Z1.v_sub_eq_of_lt hlt]
 
 section AlgClosed
 variable [IsAlgClosed K]
@@ -484,8 +475,6 @@ theorem P_biUnion {ι : Type} (F : Finset ι) (A : ι → Set K) (h : ∀ i ∈ 
 
 theorem vρ_pos {t : K} (ht : t ∈ d.T) : 0 < v (d.ρ t) := (Valuation.pos_iff _).2 (d.hρ t ht)
 
-theorem ρ_le_c {t : K} (ht : t ∈ d.T) : v (d.ρ t) ≤ v (d.c - t) := ((d.hS d.c).1 d.hc).2 t ht
-
 theorem notMem_of_hole {z t : K} (ht : t ∈ d.T) (h : v (z - t) < v (d.ρ t)) : z ∉ d.S := fun hz =>
   (((d.hS z).1 hz).2 t ht).not_gt h
 
@@ -560,10 +549,6 @@ variable (d : CData K)
 
 local notation "v" => (Valued.v (R := K) (Γ₀ := Γ₀))
 local notation "R" => Valued.v (CData.R₀ d)
-
-omit [IsAlgClosed K] in
-theorem v_sub_le_max₃ (a b c₁ : K) : v (a - c₁) ≤ max (max (v (a - b)) (v (b - c₁))) (v (a - b)) := by
-  exact (v_sub_le_max a b c₁).trans (le_max_left _ _)
 
 theorem P_gen {x πη : K} (hπη : πη ≠ 0) (hx : v (x - d.c) ≤ R) (hη : v πη ≤ R) (hcl : d.Clean x (v πη)) :
     d.P (d.gen x (v πη)) := by

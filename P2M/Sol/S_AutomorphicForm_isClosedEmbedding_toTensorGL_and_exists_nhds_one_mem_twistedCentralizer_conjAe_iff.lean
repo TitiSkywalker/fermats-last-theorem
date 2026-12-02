@@ -36,10 +36,6 @@ p2m_open "AutomorphicForm"
 
 open ComplexConjugate
 
-theorem toTensorGL_eq : toTensorGL ℝ ℂ ℝ = Matrix.GeneralLinearGroup.map ιr := rfl
-
-theorem sigmaGL_eq : sigmaGL ℝ ℂ ℝ Complex.conjAe = Matrix.GeneralLinearGroup.map σr := rfl
-
 theorem coe_toTensorGL (m : GL (Fin 2) ℝ) :
     ((toTensorGL ℝ ℂ ℝ m : GL (Fin 2) (ℂ ⊗[ℝ] ℝ)) : Matrix (Fin 2) (Fin 2) (ℂ ⊗[ℝ] ℝ)) =
       (m : Matrix (Fin 2) (Fin 2) ℝ).map ιr := rfl
@@ -87,9 +83,6 @@ theorem ιr_reT_of_σr_eq {z : ℂ ⊗[ℝ] ℝ} (h : σr z = z) : ιr (reT z) =
   rw [e_ιr, reT]
   have h' : conj (e z) = e z := by rw [← e_σr, h]
   exact Complex.conj_eq_iff_re.mp h'
-
-theorem exists_eq_ιr_of_σr_eq {z : ℂ ⊗[ℝ] ℝ} (h : σr z = z) : ∃ a : ℝ, z = ιr a :=
-  ⟨reT z, (ιr_reT_of_σr_eq h).symm⟩
 
 theorem σr_comp_ιr : (σr : ℂ ⊗[ℝ] ℝ → ℂ ⊗[ℝ] ℝ) ∘ (ιr : ℝ → ℂ ⊗[ℝ] ℝ) = ιr :=
   funext σr_ιr

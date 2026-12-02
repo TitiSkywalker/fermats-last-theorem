@@ -29,12 +29,6 @@ theorem cntT_cons {n : ℕ} (b : Bool) (c : Fin n → Bool) :
   rw [Fin.sum_univ_succ]
   simp only [Fin.cons_zero, Fin.cons_succ]
 
-theorem cntF_cons {n : ℕ} (b : Bool) (c : Fin n → Bool) :
-    cntF (Fin.cons b c : Fin (n + 1) → Bool) = (if b = false then 1 else 0) + cntF c := by
-  unfold cntF
-  rw [Fin.sum_univ_succ]
-  simp only [Fin.cons_zero, Fin.cons_succ]
-
 def sgn : (n : ℕ) → (Fin n → Bool) → ℤ
   | 0, _ => 1
   | n + 1, c => (if c 0 = true then 1 else (-1) ^ cntT (Fin.tail c)) * sgn n (Fin.tail c)

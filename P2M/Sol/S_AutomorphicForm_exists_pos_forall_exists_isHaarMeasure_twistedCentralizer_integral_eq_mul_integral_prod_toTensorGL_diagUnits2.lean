@@ -494,10 +494,6 @@ noncomputable def corrEquiv (φ : G →* H) (hφ : IsClosedEmbedding φ) (C : Su
       rw [hid]
       exact (continuous_const.mul continuous_subtype_val).mul continuous_const }
 
-theorem corrEquiv_apply_coe (φ : G →* H) (hφ : IsClosedEmbedding φ) (C : Subgroup G) (T : Subgroup H) (y : H)
-    (hCT : ∀ s ∈ C, y * φ s * y⁻¹ ∈ T) (hTC : ∀ t ∈ T, ∃ s ∈ C, φ s = y⁻¹ * t * y) (s : C) :
-    ((corrEquiv φ hφ C T y hCT hTC s : T) : H) = y * φ s * y⁻¹ := rfl
-
 end Corr
 
 section DiagTorus
@@ -595,10 +591,6 @@ def diagTorusEquiv (a b : Aˣ) (hab : IsUnit ((b : A) - a)) :
       Units.continuous_coe_inv.comp continuous_subtype_val
     refine Continuous.prodMk ?_ ?_ <;>
       refine Units.continuous_iff.mpr ⟨(hval.matrix_elem _ _), (hinv.matrix_elem _ _)⟩
-
-theorem diagTorusEquiv_apply_coe (a b : Aˣ) (hab : IsUnit ((b : A) - a)) (p : Aˣ × Aˣ) :
-    ((diagTorusEquiv a b hab p : Subgroup.centralizer ({diagUnits2 a b} : Set (GL (Fin 2) A))) : GL (Fin 2) A) =
-      diagUnits2 p.1 p.2 := rfl
 
 end DiagTorus
 

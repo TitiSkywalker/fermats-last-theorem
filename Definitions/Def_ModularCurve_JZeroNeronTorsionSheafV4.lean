@@ -140,10 +140,6 @@ attribute [instance] JZeroNeronTorsionSheaf.instCommRing_H JZeroNeronTorsionShea
   JZeroNeronTorsionSheaf.instCommRing_HffBarQ JZeroNeronTorsionSheaf.instHopfAlgebra_HffBarQ
   JZeroNeronTorsionSheaf.instFinite_HffBarQ JZeroNeronTorsionSheaf.instCocomm_HffBarQ
 
-def HasJZeroNeronTorsionSheaf (p q : ℕ) [Fact p.Prime] [Fact q.Prime] : Prop :=
-  ∀ (A : ValuationSubring (AlgebraicClosure ℚ)) (hA : A.LiesOverPrime p),
-    Nonempty (JZeroNeronTorsionSheaf p q A hA)
-
 section Falseprobe
 
 end Falseprobe

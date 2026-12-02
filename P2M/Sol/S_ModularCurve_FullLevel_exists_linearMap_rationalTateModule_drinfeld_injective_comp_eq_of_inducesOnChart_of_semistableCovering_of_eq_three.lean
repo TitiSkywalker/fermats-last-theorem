@@ -205,9 +205,6 @@ scoped instance finite_scalarGroup (C : Subgroup (rootsOfUnity (q + 1) (GaloisFi
   rw [scalarGroup_eq_range]
   exact Set.finite_range _ |>.to_subtype
 
-theorem quotField_eq (C : Subgroup (rootsOfUnity (q + 1) (GaloisField q 2))) :
-    quotField q κ C = IntermediateField.fixedField (scalarGroup q κ C) := rfl
-
 scoped instance finiteDimensional_quotField (C : Subgroup (rootsOfUnity (q + 1) (GaloisField q 2))) :
     FiniteDimensional ↥(quotField q κ C) (drinfeldFunctionField q κ) :=
   inferInstanceAs (FiniteDimensional (FixedPoints.subfield ↥(scalarGroup q κ C) (drinfeldFunctionField q κ))

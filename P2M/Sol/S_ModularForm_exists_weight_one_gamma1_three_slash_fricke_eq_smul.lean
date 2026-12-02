@@ -18,10 +18,6 @@ def hexForm (v : ℤ × ℤ) : ℤ :=
 
 @[scoped simp] lemma hexForm_mk (m n : ℤ) : hexForm (m, n) = m ^ 2 + m * n + n ^ 2 := rfl
 
-lemma two_mul_hexForm (v : ℤ × ℤ) :
-    2 * hexForm v = (v.1 + v.2) ^ 2 + v.1 ^ 2 + v.2 ^ 2 := by
-  simp only [hexForm]; ring
-
 lemma hexForm_nonneg (v : ℤ × ℤ) : 0 ≤ hexForm v := by
   obtain ⟨a, b⟩ := v
   simp only [hexForm_mk]
@@ -93,32 +89,8 @@ lemma summable_gaussian_prod {t : ℝ} (ht : 0 < t) :
 theorem summable_latticeTerm {τ : ℂ} (hτ : 0 < τ.im) : Summable (latticeTerm τ) :=
   (summable_gaussian_prod hτ).of_norm_bounded (norm_latticeTerm_le_of_le_im hτ le_rfl)
 
-theorem not_summable_latticeTerm_zero : ¬ Summable (latticeTerm 0) := by
-  have h : latticeTerm 0 = fun _ ↦ (1 : ℂ) := by
-    funext v; simp [latticeTerm]
-  rw [h, summable_const_iff]
-  exact one_ne_zero
-
 noncomputable def latticeSum (τ : ℂ) : ℂ :=
   ∑' v : ℤ × ℤ, latticeTerm τ v
-
-lemma finite_fiber_hexFormNat (n : ℕ) : (hexFormNat ⁻¹' {n}).Finite := by
-  apply Set.Finite.subset
-    ((Finset.Icc (-(2 * n : ℤ)) (2 * n) ×ˢ Finset.Icc (-(2 * n : ℤ)) (2 * n)).finite_toSet)
-  rintro ⟨a, b⟩ hv
-  simp only [Set.mem_preimage, Set.mem_singleton_iff, hexFormNat_eq_iff] at hv
-  have hbox : a ^ 2 + b ^ 2 ≤ 2 * (n : ℤ) := by
-    have := sq_add_sq_le_two_mul_hexForm (a, b)
-    simp only [hexForm_mk] at this hv
-    omega
-  have ha2 : a ^ 2 ≤ 2 * (n : ℤ) := by nlinarith [sq_nonneg b]
-  have hb2 : b ^ 2 ≤ 2 * (n : ℤ) := by nlinarith [sq_nonneg a]
-  simp only [Finset.coe_product, Set.mem_prod, Finset.mem_coe, Finset.mem_Icc]
-  refine ⟨⟨?_, ?_⟩, ?_, ?_⟩
-  · nlinarith [Int.le_self_sq (-a)]
-  · nlinarith [Int.le_self_sq a]
-  · nlinarith [Int.le_self_sq (-b)]
-  · nlinarith [Int.le_self_sq b]
 
 noncomputable def repCount (n : ℕ) : ℕ :=
   (hexFormNat ⁻¹' {n}).ncard
@@ -146,11 +118,6 @@ theorem hasSum_repCount_qpow {τ : ℂ} (hτ : 0 < τ.im) :
   have h := ((summable_latticeTerm hτ).hasSum).tsum_fiberwise hexFormNat
   simp only [tsum_fiber_eq τ] at h
   exact h
-
-theorem latticeSum_eq_tsum_repCount {τ : ℂ} (hτ : 0 < τ.im) :
-    latticeSum τ
-      = ∑' n : ℕ, (repCount n : ℂ) * Complex.exp (2 * (π : ℂ) * Complex.I * (n : ℂ) * τ) :=
-  (hasSum_repCount_qpow hτ).tsum_eq.symm
 
 end A2Theta3.LatticeSum
 p2m_reactivate "P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3 P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3.LatticeSum"
@@ -216,10 +183,6 @@ def repOfLabel : Option (ZMod 3) → SL(2, ℤ)
 @[scoped simp] lemma one_apply_one_zero : (1 : SL(2, ℤ)) 1 0 = 0 := rfl
 
 @[scoped simp] lemma one_apply_one_one : (1 : SL(2, ℤ)) 1 1 = 1 := rfl
-
-def transversal : Set SL(2, ℤ) := Set.range repOfLabel
-
-lemma one_mem_transversal : (1 : SL(2, ℤ)) ∈ transversal := ⟨none, rfl⟩
 
 def label (g : SL(2, ℤ)) : Option (ZMod 3) :=
   if (g 1 0 : ZMod 3) = 0 then none
@@ -292,26 +255,6 @@ theorem mul_inv_repOfLabel_mem_iff (g : SL(2, ℤ)) (l : Option (ZMod 3)) :
     · rw [if_neg hc, Option.some_inj, eq_div_iff hc]
       constructor <;> intro h <;> linear_combination h
 
-theorem isComplement_transversal :
-    IsComplement (Gamma0 3 : Set SL(2, ℤ)) transversal := by
-  rw [isComplement_iff_existsUnique_mul_inv_mem]
-  intro g
-  refine ⟨⟨repOfLabel (label g), ⟨label g, rfl⟩⟩, ?_, ?_⟩
-  · exact (mul_inv_repOfLabel_mem_iff g (label g)).mpr rfl
-  · rintro ⟨x, l, rfl⟩ ht
-    exact Subtype.ext (congrArg repOfLabel ((mul_inv_repOfLabel_mem_iff g l).mp ht))
-
-lemma coe_toRightFun (g : SL(2, ℤ)) :
-    (isComplement_transversal.toRightFun g : SL(2, ℤ)) = repOfLabel (label g) := by
-  have huniq := isComplement_iff_existsUnique_mul_inv_mem.mp isComplement_transversal g
-  have h1 : g * ((isComplement_transversal.toRightFun g : SL(2, ℤ)))⁻¹
-      ∈ (Gamma0 3 : Set SL(2, ℤ)) :=
-    isComplement_transversal.mul_inv_toRightFun_mem g
-  have h2 : g * (((⟨repOfLabel (label g), ⟨label g, rfl⟩⟩ : transversal) : SL(2, ℤ)))⁻¹
-      ∈ (Gamma0 3 : Set SL(2, ℤ)) :=
-    (mul_inv_repOfLabel_mem_iff g (label g)).mpr rfl
-  exact congrArg Subtype.val (huniq.unique h1 h2)
-
 end Gamma0Three
 p2m_reactivate "P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3 P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3.LatticeSum P2MW.S_ModularForm_exists_weight_one_gamma1_three_slash_fricke_eq_smul.A2Theta3.Gamma0Three"
 
@@ -320,22 +263,7 @@ def U₃ : SL(2, ℤ) := ⟨!![1, 0; -3, 1], by simp [Matrix.det_fin_two_of]⟩
 @[scoped simp] lemma U₃_one_zero : U₃ 1 0 = -3 := rfl
 @[scoped simp] lemma U₃_one_one : U₃ 1 1 = 1 := rfl
 
-lemma T_mem_gamma0_three : ModularGroup.T ∈ Gamma0 3 := by
-  rw [Gamma0_mem]; decide
-
-lemma U₃_mem_gamma0_three : U₃ ∈ Gamma0 3 := by
-  rw [Gamma0_mem]; decide
-
-lemma neg_one_mem_gamma0_three : (-1 : SL(2, ℤ)) ∈ Gamma0 3 := by
-  rw [Gamma0_mem]; decide
-
 def gens : Set SL(2, ℤ) := {ModularGroup.T, U₃, -1}
-
-lemma gens_subset_gamma0_three : gens ⊆ (Gamma0 3 : Subgroup SL(2, ℤ)) := by
-  rintro x (rfl | rfl | rfl)
-  · exact T_mem_gamma0_three
-  · exact U₃_mem_gamma0_three
-  · exact neg_one_mem_gamma0_three
 
 theorem closure_T_U_neg_one_eq : Subgroup.closure gens = Gamma0 3 :=
   CongruenceSubgroup.closure_T_U_neg_one_eq_Gamma0_three U₃ rfl
@@ -629,9 +557,6 @@ theorem hexThetaH_slash_U : hexThetaH ∣[(1 : ℤ)] U₃ = hexThetaH := by
 def thetaBound : ℝ :=
   ∑' v : ℤ × ℤ, Real.exp (-(π * (v.1 : ℝ) ^ 2)) * Real.exp (-(π * (v.2 : ℝ) ^ 2))
 
-lemma thetaBound_nonneg : 0 ≤ thetaBound :=
-  tsum_nonneg fun _ => mul_nonneg (Real.exp_pos _).le (Real.exp_pos _).le
-
 theorem norm_latticeSum_le_of_one_le_im {τ : ℂ} (hτ : 1 ≤ τ.im) :
     ‖latticeSum τ‖ ≤ thetaBound := by
   have hτ0 : 0 < τ.im := lt_of_lt_of_le one_pos hτ
@@ -781,29 +706,6 @@ lemma differentiable_latticeTerm (v : ℤ × ℤ) :
     Differentiable ℂ fun τ : ℂ => latticeTerm τ v := by
   unfold latticeTerm
   fun_prop
-
-def thetaBoundAt (T : ℝ) : ℝ :=
-  ∑' v : ℤ × ℤ, Real.exp (-(π * T * (v.1 : ℝ) ^ 2)) * Real.exp (-(π * T * (v.2 : ℝ) ^ 2))
-
-theorem norm_latticeSum_le_of_le_im {T : ℝ} (hT : 0 < T) {τ : ℂ} (hτ : T ≤ τ.im) :
-    ‖latticeSum τ‖ ≤ thetaBoundAt T := by
-  have hdom : ∀ v : ℤ × ℤ, ‖latticeTerm τ v‖
-      ≤ Real.exp (-(π * T * (v.1 : ℝ) ^ 2)) * Real.exp (-(π * T * (v.2 : ℝ) ^ 2)) :=
-    fun v => norm_latticeTerm_le_of_le_im hT hτ v
-  have hgauss : Summable fun v : ℤ × ℤ =>
-      Real.exp (-(π * T * (v.1 : ℝ) ^ 2)) * Real.exp (-(π * T * (v.2 : ℝ) ^ 2)) :=
-    summable_gaussian_prod hT
-  have hsum_norm : Summable fun v : ℤ × ℤ => ‖latticeTerm τ v‖ :=
-    Summable.of_nonneg_of_le (fun _ => norm_nonneg _) hdom hgauss
-  calc ‖latticeSum τ‖ ≤ ∑' v : ℤ × ℤ, ‖latticeTerm τ v‖ := norm_tsum_le_tsum_norm hsum_norm
-    _ ≤ ∑' v : ℤ × ℤ, Real.exp (-(π * T * (v.1 : ℝ) ^ 2))
-          * Real.exp (-(π * T * (v.2 : ℝ) ^ 2)) :=
-        hsum_norm.tsum_le_tsum hdom hgauss
-    _ = thetaBoundAt T := rfl
-
-theorem thetaBoundAt_one_eq : thetaBoundAt 1 = thetaBound := by
-  unfold thetaBoundAt thetaBound
-  simp only [mul_one]
 
 lemma isOpen_lt_im (T : ℝ) : IsOpen {z : ℂ | T < z.im} :=
   isOpen_lt continuous_const Complex.continuous_im

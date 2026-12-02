@@ -75,17 +75,6 @@ lemma locIdele_mem_idelesTrivialOn (v : HeightOneSpectrum (𝓞 E)) (a : (v.adic
     locIdele E v a ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E))) :=
   ⟨infPart_locIdele v a, fun w hw => finPart_locIdele_of_ne v a (by simpa using hw)⟩
 
-lemma locIdele_finPart_eq_of_mem (v : HeightOneSpectrum (𝓞 E)) (x : (AdeleRing (𝓞 E) E)ˣ)
-    (hx : x ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E)))) :
-    locIdele E v (finPart v x) = x := by
-  refine Units.ext (Prod.ext ?_ ?_)
-  · rw [locIdele_fst]; exact (congrArg Units.val hx.1).symm
-  · refine DFunLike.ext _ _ fun w => ?_
-    by_cases h : w = v
-    · subst h; rw [locIdele_snd_same]; rfl
-    · rw [locIdele_snd_of_ne v _ h]
-      exact (congrArg Units.val (hx.2 w (by simpa using h))).symm
-
 lemma count_asIdeal_pow (v : HeightOneSpectrum (𝓞 E)) (n : ℕ) :
     (Associates.mk v.asIdeal).count (Associates.mk (v.asIdeal ^ n)).factors = n := by
   classical
@@ -640,13 +629,6 @@ noncomputable def unitBall (v : HeightOneSpectrum (𝓞 E)) (m : ℕ) : Subgroup
     refine ⟨by rw [Units.val_inv_eq_inv_val, map_inv₀, ha.1, inv_one], ?_⟩
     have := unit_cong_div (K := E) (a := 1) (b := (a : v.adicCompletion E)) (by simp) ha.1 ha.2
     simpa [Units.val_inv_eq_inv_val] using this
-
-lemma mem_unitBall {v : HeightOneSpectrum (𝓞 E)} {m : ℕ} {a : (v.adicCompletion E)ˣ} :
-    a ∈ unitBall v m ↔ Valued.v (a : v.adicCompletion E) = 1 ∧ Valued.v ((a : v.adicCompletion E) - 1) ≤ WithZero.exp (-(m : ℤ)) :=
-  Iff.rfl
-
-lemma unitBall_antitone (v : HeightOneSpectrum (𝓞 E)) {m m' : ℕ} (h : m ≤ m') : unitBall v m' ≤ unitBall v m :=
-  fun _ ha => ⟨ha.1, ha.2.trans (WithZero.exp_le_exp.mpr (by omega))⟩
 
 lemma eq_of_mem_idelesTrivialOn_of_finPart_eq (v : HeightOneSpectrum (𝓞 E)) {x y : (AdeleRing (𝓞 E) E)ˣ}
     (hx : x ∈ idelesTrivialOn (𝓞 E) E ({v}ᶜ : Set (HeightOneSpectrum (𝓞 E))))

@@ -131,13 +131,6 @@ variable {K : Type u} [Field K] {A : Scheme.{u}} (f : A ⟶ Spec (CommRingCat.of
 def algK (U : A.Opens) : K →+* Γ(A, U) :=
   ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appLE ⊤ U le_top).hom
 
-theorem map_comp_algK {U V : A.Opens} (i : V ≤ U) :
-    (A.presheaf.map (homOfLE i).op).hom.comp (algK f U) = algK f V := by
-  change ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appLE ⊤ U le_top ≫
-    A.presheaf.map (homOfLE i).op).hom = _
-  rw [Scheme.Hom.appLE_map]
-  rfl
-
 def algFF [IrreducibleSpace A] : K →+* A.functionField :=
   ((Scheme.ΓSpecIso (CommRingCat.of K)).inv ≫ f.appLE ⊤ ⊤ le_top ≫
     A.presheaf.germ ⊤ (genericPoint A) trivial).hom
@@ -348,13 +341,6 @@ section Points
 
 variable (L : RelativeGroupLaw K f)
 
-theorem pull_comp {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of K)}
-    {t' : T' ⟶ Spec (CommRingCat.of K)} (ψ : T' ⟶ T) (hψ : ψ ≫ t = t')
-    (x : SchemeHomOver t f) (β : SchemeHomOver f f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (x ⊚ β) =
-      (GoodReductionJacobian.schemeHomOverComp ψ hψ x) ⊚ β :=
-  Subtype.ext (Category.assoc _ _ _).symm
-
 theorem one_coe {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of K)) :
     (L.one t).1 = t ≫ (L.one (𝟙 (Spec (CommRingCat.of K)))).1 := by
   have h := L.one_natural (𝟙 (Spec (CommRingCat.of K))) t t (Category.comp_id t)
@@ -491,35 +477,6 @@ theorem Ψ_fst : Ψ L hβ t ξ ≫ pullback.fst (L.endKerStr β) t = c L hβ t �
 @[reassoc (attr := simp)]
 theorem Ψ_snd : Ψ L hβ t ξ ≫ pullback.snd (L.endKerStr β) t = pullback.snd β.1 (ξ.1 ≫ β.1) :=
   pullback.lift_snd _ _ _
-
-theorem Ψ_t₀ : Ψ L hβ t ξ ≫ t₀ L t (β := β) = t₁ t ξ (β := β) := by
-  rw [← Category.assoc, Ψ_snd]
-
-theorem Ψ_pull_k₀ :
-    GoodReductionJacobian.schemeHomOverComp (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (k₀ L t) =
-      L.mul _ (q₁ t ξ) (L.inv _ (x₁ t ξ)) := by
-  apply Subtype.ext
-  change Ψ L hβ t ξ ≫ (pullback.fst (L.endKerStr β) t ≫ L.endKerι β) = _
-  rw [← Category.assoc, Ψ_fst, c_fst]
-
-theorem Ψ_pull_x₀ :
-    GoodReductionJacobian.schemeHomOverComp (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (x₀ L t ξ) = x₁ t ξ := by
-  apply Subtype.ext
-  change Ψ L hβ t ξ ≫ (pullback.snd (L.endKerStr β) t ≫ ξ.1) = pullback.snd β.1 (ξ.1 ≫ β.1) ≫ ξ.1
-  rw [← Category.assoc, Ψ_snd]
-
-theorem Ψ_Φ : Ψ L hβ t ξ ≫ Φ L hβ t ξ = 𝟙 _ := by
-  apply pullback.hom_ext
-  · rw [Category.assoc, Φ_fst, Category.id_comp]
-    have h := L.mul_natural _ _ (Ψ L hβ t ξ) (Ψ_t₀ L hβ t ξ) (k₀ L t) (x₀ L t ξ)
-    have h' := congrArg Subtype.val h
-    change Ψ L hβ t ξ ≫ (L.mul _ (k₀ L t) (x₀ L t ξ)).1 = _ at h'
-    rw [h', Ψ_pull_k₀, Ψ_pull_x₀]
-    letI := L.pointGroup (t₁ t ξ (β := β))
-    change ((q₁ t ξ (β := β)) * (x₁ t ξ (β := β))⁻¹ * (x₁ t ξ (β := β))).1 = _
-    rw [inv_mul_cancel_right]
-    rfl
-  · rw [Category.assoc, Φ_snd, Ψ_snd, Category.id_comp]
 
 theorem Φ_t₁ : Φ L hβ t ξ ≫ t₁ t ξ (β := β) = t₀ L t (β := β) := by
   rw [← Category.assoc, Φ_snd]

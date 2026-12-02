@@ -85,11 +85,6 @@ theorem natGenerator_mem (v : HeightOneSpectrum (𝓞 ℚ)) :
     ((Rat.HeightOneSpectrum.natGenerator v : ℕ) : 𝓞 ℚ) ∈ v.asIdeal :=
   (natGenerator_dvd_iff' v _).mp dvd_rfl
 
-theorem natGenerator_eq {ℓ : ℕ} (hℓ : ℓ.Prime) (v : HeightOneSpectrum (𝓞 ℚ)) (hv : ((ℓ : ℕ) : 𝓞 ℚ) ∈ v.asIdeal) :
-    Rat.HeightOneSpectrum.natGenerator v = ℓ :=
-  (Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator v) hℓ).mp
-    ((natGenerator_dvd_iff' v ℓ).mpr hv)
-
 noncomputable def placeOf (ℓ : ℕ) : HeightOneSpectrum (𝓞 ℚ) :=
   if h : ℓ.Prime then (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨ℓ, h⟩
   else (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨2, Nat.prime_two⟩

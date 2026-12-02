@@ -170,8 +170,6 @@ noncomputable def gamma : 𝕜 ⊗[R] (X ⊗[R] Y) ≃ₐ[𝕜] X₀ ⊗[𝕜] Y
 
 theorem gamma_apply (z : 𝕜 ⊗[R] (X ⊗[R] Y)) : gamma α β z = gammaHom α β z := rfl
 
-theorem gamma_symm_apply (z : X₀ ⊗[𝕜] Y₀) : (gamma α β).symm z = gammaInv α β z := rfl
-
 @[scoped simp] theorem gamma_one_tmul (x : X) (y : Y) :
     gamma α β ((1 : 𝕜) ⊗ₜ[R] (x ⊗ₜ[R] y)) = α ((1 : 𝕜) ⊗ₜ[R] x) ⊗ₜ[𝕜] β ((1 : 𝕜) ⊗ₜ[R] y) := by
   rw [gamma_apply, gammaHom_tmul, one_smul]

@@ -314,32 +314,6 @@ theorem goodFamilyZero_mem_place {r : ℕ} (Φ : FamCtx p r) (P : Place (Algebra
     inv_ne_zero (pow_ne_zero _ (Nat.cast_ne_zero.mpr (Fact.out : p.Prime).ne_zero))
   exact P.mem_of_ord_nonneg ((_root_.map_ne_zero _).mpr hne) (le_of_eq (Place.ord_algebraMap P _).symm)
 
-noncomputable def ssPolZ : Polynomial (IsLocalRing.ResidueField ↥A) := ∏ e : Fin (mAnnuli p), (X - C (ssValue Γ e ^ p))
-
-theorem ssPolZ_monic : (ssPolZ Γ).Monic := by
-  unfold ssPolZ; exact monic_prod_of_monic _ _ fun e _ => monic_X_sub_C _
-
-theorem ssPolZ_natDegree : (ssPolZ Γ).natDegree = mAnnuli p := by
-  unfold ssPolZ
-  rw [natDegree_prod_of_monic _ _ fun e _ => monic_X_sub_C _]
-  simp only [natDegree_X_sub_C, Finset.sum_const, Finset.card_univ, Fintype.card_fin, smul_eq_mul, mul_one]
-
-theorem ssPolZ_eval (x : (IsLocalRing.ResidueField ↥A)) : (ssPolZ Γ).eval x = ∏ e : Fin (mAnnuli p), (x - ssValue Γ e ^ p) := by
-  unfold ssPolZ; rw [eval_prod]; simp only [eval_sub, eval_X, eval_C]
-
-theorem aeval_ssPolZ : aeval (jBar (IsLocalRing.ResidueField ↥A)) (ssPolZ Γ) = ssPolyBarZero Γ := by
-  unfold ssPolZ ssPolyBarZero
-  rw [_root_.map_prod]
-  simp only [_root_.map_sub, aeval_X, aeval_C]
-
-theorem eval_ne_zero_of_placeMap_eq {P : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar (1 * p))} (hP : P ∈ (zeroChart Γ).dom) {x₀ : (IsLocalRing.ResidueField ↥A)}
-    (hx : (zeroChart Γ).placeMap P = charLGeomPlaceOfPoint (IsLocalRing.ResidueField ↥A) x₀) : (ssPolZ Γ).eval x₀ ≠ 0 := by
-  rw [ssPolZ_eval, Finset.prod_ne_zero_iff]
-  intro e _ he
-  apply (zeroChart Γ).placeMap_not_mem_nodes P hP
-  rw [hx, mem_zeroChart_nodes_iff]
-  exact ⟨ssValue Γ e, ssValue_mem_ssJSet Γ e, by rw [sub_eq_zero.mp he]⟩
-
 end PerA
 
 theorem mapDomain_filter_apply_congr {α β M : Type*} [AddCommMonoid M] (g : α → β) (E : α →₀ M) (b : β)
@@ -372,74 +346,6 @@ theorem aeval_jBar_eq_zero {Q : Polynomial (IsLocalRing.ResidueField ↥A)} (h :
 theorem aeval_jBar_injective' {Q₁ Q₂ : Polynomial (IsLocalRing.ResidueField ↥A)} (h : aeval (jBar (IsLocalRing.ResidueField ↥A)) Q₁ = aeval (jBar (IsLocalRing.ResidueField ↥A)) Q₂) :
     Q₁ = Q₂ :=
   sub_eq_zero.mp (aeval_jBar_eq_zero (by rw [_root_.map_sub, h, sub_self]))
-
-theorem ord_placeInfty_jBar_sub [DecidableEq (RatFunc (IsLocalRing.ResidueField ↥A))] (c : (IsLocalRing.ResidueField ↥A)) :
-    (charLGeomPlaceEquiv (IsLocalRing.ResidueField ↥A) (RationalFunctionField.placeInfty (IsLocalRing.ResidueField ↥A))).ord (jBar (IsLocalRing.ResidueField ↥A) - algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) c) = -1 := by
-  set v := charLGeomPlaceEquiv (IsLocalRing.ResidueField ↥A) (RationalFunctionField.placeInfty (IsLocalRing.ResidueField ↥A)) with hv
-  have hJ : v.ord (jBar (IsLocalRing.ResidueField ↥A)) = -1 := ModularCurve.ord_charLGeomPlaceEquiv_placeInfty_jqModC (IsLocalRing.ResidueField ↥A)
-  by_cases hc : c = 0
-  · rw [hc, _root_.map_zero, sub_zero]; exact hJ
-  have hC0 : algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) c ≠ 0 := (_root_.map_ne_zero _).mpr hc
-  have hCord : v.ord (algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) c) = 0 := Place.ord_algebraMap v c
-  have hnC : v.ord (-algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) c) = 0 := by
-    rw [← _root_.map_neg]; exact Place.ord_algebraMap v (-c)
-  have hJ0 : jBar (IsLocalRing.ResidueField ↥A) ≠ 0 := by
-    intro h0; rw [h0, Place.ord_zero] at hJ; norm_num at hJ
-  have hsub0 : jBar (IsLocalRing.ResidueField ↥A) - algebraMap (IsLocalRing.ResidueField ↥A) ↥(modularFunctionFieldC (IsLocalRing.ResidueField ↥A) 1) c ≠ 0 := by
-    intro h0
-    have : v.ord (jBar (IsLocalRing.ResidueField ↥A)) = 0 := by rw [sub_eq_zero.mp h0]; exact hCord
-    rw [hJ] at this; norm_num at this
-
-  have h1 := Place.min_ord_le_ord_add v hJ0 ((neg_ne_zero).mpr hC0) (by rw [← sub_eq_add_neg]; exact hsub0)
-  rw [← sub_eq_add_neg, hJ, hnC] at h1
-
-  have h2 := Place.min_ord_le_ord_add v hsub0 hC0 (by rw [sub_add_cancel]; exact hJ0)
-  rw [sub_add_cancel, hJ, hCord] at h2
-  omega
-
-include Γ in
-
-theorem exists_ssValue_ne [IsAlgClosed (IsLocalRing.ResidueField ↥A)] (hp13 : 13 ≤ p) :
-    ∃ e : Fin (mAnnuli p), ssValue Γ e ≠ 0 ∧ ssValue Γ e ≠ 1728 := by
-  classical
-  by_contra hall
-  push_neg at hall
-  have hinj := ssValue_injective Γ
-  set f0 : Finset (Fin (mAnnuli p)) := Finset.univ.filter (fun e => ssValue Γ e = 0) with hf0
-  set f1 : Finset (Fin (mAnnuli p)) := Finset.univ.filter (fun e => ssValue Γ e = 1728) with hf1
-  have hcov : (Finset.univ : Finset (Fin (mAnnuli p))) ⊆ f0 ∪ f1 := by
-    intro e _
-    rw [Finset.mem_union, hf0, hf1, Finset.mem_filter, Finset.mem_filter]
-    by_cases h0 : ssValue Γ e = 0
-    · exact Or.inl ⟨Finset.mem_univ _, h0⟩
-    · exact Or.inr ⟨Finset.mem_univ _, hall e h0⟩
-  have h0card : f0.card ≤ (if p % 3 = 2 then 1 else 0) := by
-    split_ifs with h3
-    · refine Finset.card_le_one.mpr (fun a ha b hb => ?_)
-      rw [hf0, Finset.mem_filter] at ha hb
-      exact hinj (ha.2.trans hb.2.symm)
-    · rw [Nat.le_zero, Finset.card_eq_zero, hf0, Finset.filter_eq_empty_iff]
-      intro e _ he
-      have hmem : (0 : (IsLocalRing.ResidueField ↥A)) ∈ ssJSet p (IsLocalRing.ResidueField ↥A) := by rw [← he]; exact ssValue_mem_ssJSet Γ e
-      exact h3 ((ModularCurve.zero_mem_ssJSet_iff p (by omega) (IsLocalRing.ResidueField ↥A)).mp hmem)
-  have h1card : f1.card ≤ (if p % 4 = 3 then 1 else 0) := by
-    split_ifs with h4
-    · refine Finset.card_le_one.mpr (fun a ha b hb => ?_)
-      rw [hf1, Finset.mem_filter] at ha hb
-      exact hinj (ha.2.trans hb.2.symm)
-    · rw [Nat.le_zero, Finset.card_eq_zero, hf1, Finset.filter_eq_empty_iff]
-      intro e _ he
-      have hmem : (1728 : (IsLocalRing.ResidueField ↥A)) ∈ ssJSet p (IsLocalRing.ResidueField ↥A) := by rw [← he]; exact ssValue_mem_ssJSet Γ e
-      exact h4 ((ModularCurve.ofNat1728_mem_ssJSet_iff p (by omega) (IsLocalRing.ResidueField ↥A)).mp hmem)
-  have hle : mAnnuli p ≤ f0.card + f1.card := by
-    calc mAnnuli p = (Finset.univ : Finset (Fin (mAnnuli p))).card := by simp
-      _ ≤ (f0 ∪ f1).card := Finset.card_le_card hcov
-      _ ≤ f0.card + f1.card := Finset.card_union_le _ _
-  have hp12 : 1 ≤ p / 12 := (Nat.le_div_iff_mul_le (by norm_num)).mpr (by omega)
-  have hfin : mAnnuli p ≤ (if p % 3 = 2 then 1 else 0) + (if p % 4 = 3 then 1 else 0) :=
-    hle.trans (add_le_add h0card h1card)
-  unfold mAnnuli at hfin
-  split_ifs at hfin <;> omega
 
 noncomputable def polD (S₀ : Finset (IsLocalRing.ResidueField ↥A)) (m : (IsLocalRing.ResidueField ↥A) → ℕ) : Polynomial (IsLocalRing.ResidueField ↥A) := ∏ a ∈ S₀, (X - C a) ^ m a
 

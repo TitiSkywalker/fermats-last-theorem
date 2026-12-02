@@ -273,25 +273,6 @@ theorem eq_zero_of_nsmul_eq_zero {α : Pt W₁ →+ Pt W₂}
   change (n : ℤ) • α P = 0
   rw [natCast_zsmul]; exact this
 
-theorem nsmul_id_ne_zero (W : WeierstrassCurve κ) [W.IsElliptic] {ℓ : ℕ} (hℓ : ℓ ≠ 0) (hℓκ : (ℓ : κ) ≠ 0) :
-    (ℓ • AddMonoidHom.id (Pt W)) ≠ 0 := by
-  intro h
-  have h0 := eq_zero_of_nsmul_eq_zero (WeierstrassCurve.id_mem_rationalHomSet κ W) hℓ hℓκ h
-  haveI := infinite_point W
-  obtain ⟨P, hP⟩ := exists_ne (0 : Pt W)
-  exact hP (by
-    first
-      | simpa using DFunLike.congr_fun h0 P
-      | (have h' := DFunLike.congr_fun h0 P; simp at h'; exact h')
-      | exact DFunLike.congr_fun h0 P)
-
-theorem natCast_zsmul_eq_zero_of_mem_of_card {U : AddSubgroup (Pt W₁)} {ℓ : ℕ} (hU : Nat.card U = ℓ)
-    {P : Pt W₁} (hP : P ∈ U) : (ℓ : ℤ) • P = 0 := by
-  have h := card_nsmul_eq_zero' (x := (⟨P, hP⟩ : U))
-  rw [hU] at h
-  rw [natCast_zsmul]
-  exact congrArg Subtype.val h
-
 theorem univ_of_dualPair (W W'' V : WeierstrassCurve κ) [W.IsElliptic] [W''.IsElliptic] [V.IsElliptic]
     (ψE : Pt W →+ Pt W'') (hψE : ψE ∈ WeierstrassCurve.rationalHomSet κ W W'')
     (ψE' : Pt W'' →+ Pt W) (hψE' : ψE' ∈ WeierstrassCurve.rationalHomSet κ W'' W)

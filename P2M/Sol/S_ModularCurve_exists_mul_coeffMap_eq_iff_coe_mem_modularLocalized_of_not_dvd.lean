@@ -42,16 +42,6 @@ abbrev ι : LaurentSeries A →+* LaurentSeries L := coeffMap A.subtype
 abbrev ϖ : LaurentSeries A →+* LaurentSeries (IsLocalRing.ResidueField A) :=
   coeffMap (IsLocalRing.residue A)
 
-theorem ι_injective : Function.Injective (ι A) := by
-  intro x y h
-  ext n
-  have h1 := congrArg (fun s : LaurentSeries L => s.coeff n) h
-  simp only [coeffMap_coeff] at h1
-  exact h1
-
-theorem ι_eq_zero_iff (x : LaurentSeries A) : ι A x = 0 ↔ x = 0 := by
-  rw [← map_zero (ι A)]; exact (ι_injective A).eq_iff
-
 theorem ϖ_ne_zero_iff (y : LaurentSeries A) :
     ϖ A y ≠ 0 ↔ ∃ n, y.coeff n ∉ IsLocalRing.maximalIdeal A := by
   rw [Ne, not_iff_comm, not_exists]
@@ -65,9 +55,6 @@ theorem ϖ_ne_zero_iff (y : LaurentSeries A) :
     have h1 := congrArg (fun s : LaurentSeries (IsLocalRing.ResidueField A) => s.coeff n) h
     simp only [coeffMap_coeff, HahnSeries.coeff_zero] at h1
     exact (IsLocalRing.residue_eq_zero_iff _).mp h1
-
-theorem ϖ_ne_zero_ne_zero {y : LaurentSeries A} (hy : ϖ A y ≠ 0) : y ≠ 0 := by
-  rintro rfl; exact hy (map_zero _)
 
 theorem ι_C (a : A) : ι A (HahnSeries.C a) = algebraMap L (LaurentSeries L) (a : L) := by
   rw [HahnSeries.C_apply, coeffMap_single, algebraMap_laurentSeries_eq_single]; rfl
@@ -159,12 +146,6 @@ theorem red_ne_zero_iff {k : Type*} [Field k] [CharP k q] (red : A →+* k) (a :
 
 theorem charP_residueField (hA : A.LiesOverPrime q) : CharP (IsLocalRing.ResidueField A) q :=
   ValuationSubring.charP_residueField_of_liesOverPrime q A hA
-
-theorem natCast_residueField_ne_zero (hA : A.LiesOverPrime q) {m : ℕ} (hm : ¬ q ∣ m) :
-    (m : IsLocalRing.ResidueField A) ≠ 0 := by
-  haveI := charP_residueField q A hA
-  rw [Ne, CharP.cast_eq_zero_iff (IsLocalRing.ResidueField A) q]
-  exact hm
 
 end Red
 
@@ -307,8 +288,6 @@ theorem K₁_map : (K₁ κ).map (φ κ q) = K₀ κ q := by
 
 theorem F₁_map : (F₁ κ N).map (φ κ q) = F₀ κ q N := by
   rw [adjoin_map, Set.image_pair, φ_jb, φ_jbN]
-
-theorem F₁_eq_C : F₁ κ N = modularFunctionFieldC κ N := rfl
 
 theorem K₀_le_K₁ : K₀ κ q ≤ K₁ κ :=
   adjoin_le_iff.mpr (Set.singleton_subset_iff.mpr (pow_mem (mem_adjoin_simple_self κ (jb κ)) q))

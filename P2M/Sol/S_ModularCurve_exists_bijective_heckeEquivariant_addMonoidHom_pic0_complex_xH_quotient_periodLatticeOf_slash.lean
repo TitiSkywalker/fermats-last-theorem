@@ -216,10 +216,6 @@ theorem aj_mapDomain (g : ℍ → ℍ) (c : ℍ →₀ ℤ) :
       Finsupp.sum_add_index' (fun _ => by simp) (fun _ _ _ => by simp [add_smul]),
       Finsupp.sum_single_index (by simp)]
 
-theorem sum_mapDomain (g : ℍ → ℍ) (c : ℍ →₀ ℤ) :
-    ((Finsupp.mapDomain g c).sum fun _ n => n) = c.sum fun _ n => n :=
-  Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
-
 variable [Γ.FiniteIndex]
 
 theorem aj_mapDomain_smul_apply (α : GL (Fin 2) ℝ) (hα : 0 < (α.det : ℝ)) (f f' : CuspForm Γ 2)
@@ -641,9 +637,6 @@ theorem J_smul_I : UpperHalfPlane.J • UpperHalfPlane.I = UpperHalfPlane.I := b
 
 theorem J_smul_J_smul (τ : ℍ) : UpperHalfPlane.J • UpperHalfPlane.J • τ = τ := by
   rw [← mul_smul, ← sq, UpperHalfPlane.J_sq, one_smul]
-
-theorem jStable : ∀ γ ∈ CohCarrier.GammaH M H, ModularCurve.Period.jConjSL γ ∈ CohCarrier.GammaH M H :=
-  fun _ hγ => CohCarrier.jConjSL_mem_GammaH M H hγ
 
 def IsPartner (φ φ' : Module.Dual ℂ (CuspForm Γ 2)) : Prop :=
   ∀ f g : CuspForm Γ 2,

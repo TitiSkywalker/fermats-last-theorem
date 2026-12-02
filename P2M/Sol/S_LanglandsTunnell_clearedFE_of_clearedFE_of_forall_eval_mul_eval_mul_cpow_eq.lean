@@ -50,20 +50,6 @@ theorem not_forall_eval_cpow_eq_zero (N : ℕ) (hN : 1 < N) (R : Polynomial ℂ)
   rw [← Complex.cpow_natCast]
   exact h n
 
-theorem not_forall_eval_cpow_neg_eq_zero (N : ℕ) (hN : 1 < N) (R : Polynomial ℂ) (hR : R ≠ 0) :
-    ¬ ∀ s : ℂ, R.eval ((N : ℂ) ^ (-s)) = 0 := by
-  intro h
-  apply not_forall_eval_cpow_eq_zero N hN R hR
-  intro s
-  have := h (-s)
-  rwa [neg_neg] at this
-
-theorem not_forall_cpow_mul_neg_eq_zero (N : ℕ) (m : ℤ) : ¬ ∀ s : ℂ, (N : ℂ) ^ ((m : ℂ) * -s) = 0 := by
-  intro h
-  have := h 0
-  rw [neg_zero, mul_zero, Complex.cpow_zero] at this
-  exact one_ne_zero this
-
 end LanglandsTunnell.RatAux
 
 open LanglandsTunnell.RatAux in

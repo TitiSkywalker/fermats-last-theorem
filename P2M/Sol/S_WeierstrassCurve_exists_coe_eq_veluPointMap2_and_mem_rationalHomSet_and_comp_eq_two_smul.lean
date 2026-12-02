@@ -75,30 +75,6 @@ private theorem exists_eq_some {W : WeierstrassCurve K}
   subst hu hv
   exact ⟨h₀, hP⟩
 
-theorem vcAddEquiv_mem (C : VariableChange K) (E₀ : WeierstrassCurve K) :
-    ((vcAddEquiv C E₀).toAddMonoidHom :
-        (E₀.baseChange K).toAffine.Point →+ ((C • E₀).baseChange K).toAffine.Point) ∈
-      rationalHomSet K E₀ (C • E₀) := by
-  right
-  refine ⟨Polynomial.C (Polynomial.C ((↑C.u⁻¹ : K) ^ 2) * (X - Polynomial.C C.r)), 1,
-    Polynomial.C (Polynomial.C ((↑C.u⁻¹ : K) ^ 3)) *
-      (X - Polynomial.C (Polynomial.C C.s * X) + Polynomial.C (Polynomial.C (C.s * C.r - C.t))), 1, ∅,
-    Set.finite_empty, fun x y h _ => ?_⟩
-  have e0 : evalEvalBC (F := K) K (1 : K[X][Y]) x y = 1 := by simp [evalEvalBC, Polynomial.evalEval]
-  have e1 : evalEvalBC (F := K) K
-      (Polynomial.C (Polynomial.C ((↑C.u⁻¹ : K) ^ 2) * (X - Polynomial.C C.r)) : K[X][Y]) x y =
-      (↑C.u⁻¹ : K) ^ 2 * (x - C.r) := by
-    simp [evalEvalBC, Polynomial.evalEval]
-  have e2 : evalEvalBC (F := K) K
-      (Polynomial.C (Polynomial.C ((↑C.u⁻¹ : K) ^ 3)) *
-        (X - Polynomial.C (Polynomial.C C.s * X) +
-          Polynomial.C (Polynomial.C (C.s * C.r - C.t))) : K[X][Y]) x y =
-      (↑C.u⁻¹ : K) ^ 3 * (y - C.s * x + (C.s * C.r - C.t)) := by
-    simp [evalEvalBC, Polynomial.evalEval]
-  refine ⟨by rw [e0]; exact one_ne_zero, by rw [e0]; exact one_ne_zero, ?_⟩
-  obtain ⟨h', hP⟩ := vcAddEquiv_some C E₀ x y h
-  exact exists_eq_some hP (by rw [e0, e1, div_one]) (by rw [e0, e2, div_one])
-
 theorem vcAddEquiv_symm_mem (C : VariableChange K) (E₀ : WeierstrassCurve K) :
     ((vcAddEquiv C E₀).symm.toAddMonoidHom :
         ((C • E₀).baseChange K).toAffine.Point →+ (E₀.baseChange K).toAffine.Point) ∈
@@ -147,15 +123,6 @@ theorem vcAddEquiv_symm_mem (C : VariableChange K) (E₀ : WeierstrassCurve K) :
       field_simp
       ring
 
-theorem vS_mem {C : VariableChange K} {E₀ V : WeierstrassCurve K} (h : C • E₀ = V) :
-    ((vS h).toAddMonoidHom : (E₀.baseChange K).toAffine.Point →+ (V.baseChange K).toAffine.Point) ∈
-      rationalHomSet K E₀ V := by
-  subst h
-  have : (vS (rfl : C • E₀ = C • E₀)).toAddMonoidHom = (vcAddEquiv C E₀).toAddMonoidHom := by
-    ext P; rfl
-  rw [this]
-  exact vcAddEquiv_mem C E₀
-
 theorem vS_symm_mem {C : VariableChange K} {E₀ V : WeierstrassCurve K} (h : C • E₀ = V) :
     ((vS h).symm.toAddMonoidHom :
         (V.baseChange K).toAffine.Point →+ (E₀.baseChange K).toAffine.Point) ∈
@@ -165,13 +132,6 @@ theorem vS_symm_mem {C : VariableChange K} {E₀ V : WeierstrassCurve K} (h : C 
     ext P; rfl
   rw [this]
   exact vcAddEquiv_symm_mem C E₀
-
-theorem conj_vS_mem {C : VariableChange K} {E₀ V : WeierstrassCurve K} (h : C • E₀ = V)
-    {β : E₀.toAffine.Point →+ E₀.toAffine.Point} (hβ : β ∈ rationalHomSet K E₀ E₀) :
-    ((vS h).toAddMonoidHom.comp (β.comp (vS h).symm.toAddMonoidHom) :
-        V.toAffine.Point →+ V.toAffine.Point) ∈ rationalHomSet K V V :=
-  WeierstrassCurve.comp_mem_rationalHomSet K V E₀ V
-    (WeierstrassCurve.comp_mem_rationalHomSet K V E₀ E₀ (vS_symm_mem h) hβ) (vS_mem h)
 
 end VarChange
 

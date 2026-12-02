@@ -122,14 +122,6 @@ theorem exists_iwasawa (g : GL (Fin 2) K) :
     refine ⟨b, k * (weylInt R K)⁻¹, mul_mem hk (inv_mem (weylInt_mem)), hb, ?_⟩
     rw [← mul_assoc, ← hbk, mul_inv_cancel_right]
 
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-theorem exists_iwasawa_of_upper_triangular (g : GL (Fin 2) K)
-    (hg : (g : Matrix (Fin 2) (Fin 2) K) 1 0 = 0) :
-    ∃ b k : GL (Fin 2) K, k ∈ integralSubgroup R K ∧
-      (b : Matrix (Fin 2) (Fin 2) K) 1 0 = 0 ∧ g = b * k :=
-  ⟨g, 1, one_mem _, hg, (mul_one g).symm⟩
-
 theorem diag_ne_zero_of_isUnit_of_upper_triangular {b : Matrix (Fin 2) (Fin 2) K}
     (hb : IsUnit b) (h10 : b 1 0 = 0) : b 0 0 ≠ 0 ∧ b 1 1 ≠ 0 := by
   have hdet : b.det ≠ 0 := by
@@ -137,23 +129,6 @@ theorem diag_ne_zero_of_isUnit_of_upper_triangular {b : Matrix (Fin 2) (Fin 2) K
     simpa [h0] using (Matrix.isUnit_iff_isUnit_det b).mp hb
   rw [Matrix.det_fin_two, h10, mul_zero, sub_zero] at hdet
   exact ⟨left_ne_zero_of_mul hdet, right_ne_zero_of_mul hdet⟩
-
-theorem exists_iwasawa_diag (g : GL (Fin 2) K) :
-    ∃ (z : K) (a₁ a₂ : Kˣ) (k : GL (Fin 2) K), k ∈ integralSubgroup R K ∧
-      (g : Matrix (Fin 2) (Fin 2) K) = !![1, z; 0, 1] * !![(a₁ : K), 0; 0, (a₂ : K)] * k := by
-  obtain ⟨b, k, hk, hb, rfl⟩ := exists_iwasawa (R := R) g
-  obtain ⟨h00, h11⟩ := diag_ne_zero_of_isUnit_of_upper_triangular b.isUnit hb
-  have hsplit : (b : Matrix (Fin 2) (Fin 2) K)
-      = !![1, (b : Matrix (Fin 2) (Fin 2) K) 0 1 / (b : Matrix (Fin 2) (Fin 2) K) 1 1; 0, 1]
-        * !![(b : Matrix (Fin 2) (Fin 2) K) 0 0, 0; 0, (b : Matrix (Fin 2) (Fin 2) K) 1 1] := by
-    ext i j
-    fin_cases i <;> fin_cases j <;>
-      simp [Matrix.mul_apply, Fin.sum_univ_two, hb, div_mul_cancel₀ _ h11]
-  refine ⟨(b : Matrix (Fin 2) (Fin 2) K) 0 1 / (b : Matrix (Fin 2) (Fin 2) K) 1 1,
-    Units.mk0 _ h00, Units.mk0 _ h11, k, hk, ?_⟩
-  rw [Units.val_mul]
-  simp only [Units.val_mk0]
-  rw [← hsplit]
 
 section Gates
 
@@ -173,55 +148,6 @@ omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
     (bigCellWitness (K := K) ϖ : Matrix (Fin 2) (Fin 2) K)
       = !![1, 0; (algebraMap R K ϖ)⁻¹, 1] :=
   rfl
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-lemma bigCellWitness_apply_one_zero :
-    (bigCellWitness (K := K) ϖ : Matrix (Fin 2) (Fin 2) K) 1 0 = (algebraMap R K ϖ)⁻¹ := by
-  rw [coe_bigCellWitness]
-  simp
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-theorem bigCellWitness_eq_mul (hϖ0 : algebraMap R K ϖ ≠ 0) :
-    (bigCellWitness (K := K) ϖ : Matrix (Fin 2) (Fin 2) K)
-      = !![-(algebraMap R K ϖ), 1; 0, (algebraMap R K ϖ)⁻¹]
-        * !![0, 1; 1, algebraMap R K ϖ] := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, inv_mul_cancel₀ hϖ0]
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem bigCellWitness_notMem_integralSubgroup (hϖ : Irreducible ϖ) :
-    bigCellWitness (K := K) ϖ ∉ integralSubgroup R K := by
-  intro hmem
-  obtain ⟨r, hr⟩ := exists_entry_eq_of_mem_integralSubgroup hmem 1 0
-
-  have hϖ0 : algebraMap R K ϖ ≠ 0 := fun h0 =>
-    hϖ.ne_zero (IsFractionRing.injective R K (by rw [h0, map_zero]))
-  have hr' : algebraMap R K r = (algebraMap R K ϖ)⁻¹ :=
-    hr.trans (bigCellWitness_apply_one_zero ϖ)
-
-  have h1 : ϖ * r = 1 := by
-    apply IsFractionRing.injective R K
-    rw [map_mul, map_one, hr', mul_inv_cancel₀ hϖ0]
-  exact hϖ.not_isUnit (IsUnit.of_mul_eq_one r h1)
-
-omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-
-theorem bigCellWitness_apply_one_zero_ne_zero (hϖ0 : algebraMap R K ϖ ≠ 0) :
-    (bigCellWitness (K := K) ϖ : Matrix (Fin 2) (Fin 2) K) 1 0 ≠ 0 := by
-  rw [bigCellWitness_apply_one_zero]
-  exact inv_ne_zero hϖ0
-
-omit [IsDomain R] [IsDiscreteValuationRing R] in
-
-theorem not_exists_iwasawa_integral (hϖ : Irreducible ϖ) :
-    ¬ ∃ b k : GL (Fin 2) K, b ∈ integralSubgroup R K ∧ k ∈ integralSubgroup R K ∧
-      bigCellWitness (K := K) ϖ = b * k := by
-  rintro ⟨b, k, hb, hk, hbk⟩
-  exact bigCellWitness_notMem_integralSubgroup ϖ hϖ (hbk ▸ mul_mem hb hk)
 
 end Gates
 
@@ -355,12 +281,6 @@ p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmod
 
 section PrincipalSeries
 
-theorem smul_mem_principalSeries {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ} (g : GL (Fin 2) ℚ_[p])
-    (f : RightTranslationFn (GL (Fin 2) ℚ_[p]) ℂ)
-    (hf : RightTranslationFn.toFun f ∈ principalSeries p μ₁ μ₂) :
-    RightTranslationFn.toFun (g • f) ∈ principalSeries p μ₁ μ₂ :=
-  rightTranslate_mem_principalSeries p hf g
-
 end PrincipalSeries
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2"
 
@@ -381,15 +301,6 @@ theorem isLocallyConstant_of_mem_rightInvariantFunctions {U : Subgroup (GL (Fin 
     have hy' : x⁻¹ * y ∈ U := hy
     have := hf' _ hy' x
     rwa [mul_inv_cancel_left] at this
-
-theorem isSmoothVector_of_mem_rightInvariantFunctions {U : Subgroup (GL (Fin 2) ℚ_[p])}
-    (hU : IsOpen (U : Set (GL (Fin 2) ℚ_[p]))) {f : GL (Fin 2) ℚ_[p] → ℂ}
-    (hf : f ∈ rightInvariantFunctions p U) :
-    IsSmoothVector (GL (Fin 2) ℚ_[p]) (RightTranslationFn.mk f) := by
-  have hf' := (mem_rightInvariantFunctions_iff p).mp hf
-  refine Subgroup.isOpen_mono (H₁ := U) (fun u hu => ?_) hU
-  rw [MulAction.mem_stabilizer_iff]
-  exact RightTranslationFn.ext fun y => hf' u hu y
 
 end RightInvariant
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2"
@@ -430,74 +341,6 @@ end Restriction
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2"
 
 section Admissibility
-
-theorem finiteDimensional_principalSeries_inf_rightInvariant (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
-    (U : Subgroup (GL (Fin 2) ℚ_[p])) (hU : IsOpen (U : Set (GL (Fin 2) ℚ_[p]))) :
-    FiniteDimensional ℂ
-      ↥(principalSeries p μ₁ μ₂ ⊓ rightInvariantFunctions p U) := by
-  classical
-
-  have hK₀c : IsCompact ((LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] :
-      Subgroup (GL (Fin 2) ℚ_[p])) : Set (GL (Fin 2) ℚ_[p])) :=
-    FLT.SpectralSide.isCompact_coe_integralSubgroup_padic p
-
-  have hcover : ((LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] :
-      Subgroup (GL (Fin 2) ℚ_[p])) : Set (GL (Fin 2) ℚ_[p]))
-      ⊆ ⋃ k ∈ ((LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] :
-          Subgroup (GL (Fin 2) ℚ_[p])) : Set (GL (Fin 2) ℚ_[p])),
-        (fun y : GL (Fin 2) ℚ_[p] => k⁻¹ * y) ⁻¹' (U : Set (GL (Fin 2) ℚ_[p])) := by
-    intro k hk
-    refine Set.mem_iUnion₂.mpr ⟨k, hk, ?_⟩
-    show k⁻¹ * k ∈ (U : Set (GL (Fin 2) ℚ_[p]))
-    rw [inv_mul_cancel]
-    exact U.one_mem
-  obtain ⟨s, hssub, hsfin, hscover⟩ := hK₀c.elim_finite_subcover_image
-    (fun k _ => hU.preimage (continuous_const.mul continuous_id)) hcover
-  haveI : Finite ↥s := hsfin.to_subtype
-
-  have hinj : Function.Injective
-      (LinearMap.pi (R := ℂ) fun j : s =>
-        (LinearMap.proj (R := ℂ) (φ := fun _ : GL (Fin 2) ℚ_[p] => ℂ)
-            ((j : GL (Fin 2) ℚ_[p]))).comp
-          (principalSeries p μ₁ μ₂ ⊓ rightInvariantFunctions p U).subtype) := by
-    intro f g hfg
-
-    have hzero : ∀ j : s, ((f : GL (Fin 2) ℚ_[p] → ℂ) - (g : GL (Fin 2) ℚ_[p] → ℂ))
-        ((j : GL (Fin 2) ℚ_[p])) = 0 := by
-      intro j
-      have h1 := congrFun hfg j
-      simp only [LinearMap.pi_apply, LinearMap.coe_comp, Function.comp_apply,
-        LinearMap.proj_apply, Submodule.coe_subtype] at h1
-      show (f : GL (Fin 2) ℚ_[p] → ℂ) (j : GL (Fin 2) ℚ_[p])
-          - (g : GL (Fin 2) ℚ_[p] → ℂ) (j : GL (Fin 2) ℚ_[p]) = 0
-      rw [h1, sub_self]
-
-    have hmem := sub_mem f.2 g.2
-    obtain ⟨hB, hU'⟩ := Submodule.mem_inf.mp hmem
-    have hUinv := (mem_rightInvariantFunctions_iff p).mp hU'
-    have hK₀ : ∀ k ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p],
-        ((f : GL (Fin 2) ℚ_[p] → ℂ) - (g : GL (Fin 2) ℚ_[p] → ℂ)) k = 0 := by
-      intro k hk
-      obtain ⟨i, his, hki⟩ := Set.mem_iUnion₂.mp (hscover hk)
-      have hki' : i⁻¹ * k ∈ U := hki
-      have hrw : ((f : GL (Fin 2) ℚ_[p] → ℂ) - (g : GL (Fin 2) ℚ_[p] → ℂ)) k
-          = ((f : GL (Fin 2) ℚ_[p] → ℂ) - (g : GL (Fin 2) ℚ_[p] → ℂ)) i := by
-        have := hUinv _ hki' i
-        rwa [mul_inv_cancel_left] at this
-      rw [hrw]
-      exact hzero ⟨i, his⟩
-    have hsub : (f : GL (Fin 2) ℚ_[p] → ℂ) - (g : GL (Fin 2) ℚ_[p] → ℂ) = 0 :=
-      eq_zero_of_forall_integral_eq_zero p hB hK₀
-    exact Subtype.ext (sub_eq_zero.mp hsub)
-  exact FiniteDimensional.of_injective _ hinj
-
-theorem finiteDimensional_principalSeries_inf_rightInvariant_integral
-    (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) :
-    FiniteDimensional ℂ
-      ↥(principalSeries p μ₁ μ₂
-          ⊓ rightInvariantFunctions p (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p])) :=
-  finiteDimensional_principalSeries_inf_rightInvariant p μ₁ μ₂ _
-    (FLT.SpectralSide.isOpen_coe_integralSubgroup_padic p)
 
 end Admissibility
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2"
@@ -650,13 +493,6 @@ theorem sphericalVector_one (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p
   rw [sphericalVector_eq_of_decomp p h₁ h₂ (one_mem _) h, map_one, map_one, halfModulus_one]
   simp
 
-theorem sphericalVector_ne_zero (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    sphericalVector p μ₁ μ₂ ≠ 0 := by
-  intro h
-  have h1 := congrFun h 1
-  rw [sphericalVector_one p h₁ h₂] at h1
-  exact one_ne_zero h1
-
 theorem sphericalVector_mem (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
     sphericalVector p μ₁ μ₂
       ∈ principalSeries p μ₁ μ₂
@@ -685,142 +521,10 @@ theorem sphericalVector_mem (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p
       Units.val_mul, Units.val_mul]
     ring
 
-theorem principalSeries_inf_rightInvariant_integral_eq_span
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    principalSeries p μ₁ μ₂
-        ⊓ rightInvariantFunctions p (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p])
-      = Submodule.span ℂ {sphericalVector p μ₁ μ₂} := by
-  apply le_antisymm
-  ·
-    intro f hf
-    obtain ⟨hfB, hfK⟩ := Submodule.mem_inf.mp hf
-    have hfK' := (mem_rightInvariantFunctions_iff p).mp hfK
-    have hkey : f = f 1 • sphericalVector p μ₁ μ₂ := by
-      funext g
-      obtain ⟨a₁, a₂, x, k, hk, hg⟩ := exists_iwasawa_borelElem p g
-      have h1 : f g = (μ₁ a₁ : ℂ) * (μ₂ a₂ : ℂ) * halfModulus p a₁ a₂ * f 1 := by
-        have hfk : f k = f 1 := by
-          have := hfK' k hk 1
-          rwa [one_mul] at this
-        rw [hg, apply_borelElem_mul_of_mem_principalSeries p hfB, hfk]
-      have h2 : sphericalVector p μ₁ μ₂ g
-          = (μ₁ a₁ : ℂ) * (μ₂ a₂ : ℂ) * halfModulus p a₁ a₂ :=
-        sphericalVector_eq_of_decomp p h₁ h₂ hk hg
-      show f g = f 1 * sphericalVector p μ₁ μ₂ g
-      rw [h1, h2]
-      ring
-    rw [hkey]
-    exact Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _)
-  ·
-    rw [Submodule.span_le, Set.singleton_subset_iff]
-    exact sphericalVector_mem p h₁ h₂
-
-theorem finrank_principalSeries_inf_rightInvariant_integral_eq_one
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    Module.finrank ℂ
-      ↥(principalSeries p μ₁ μ₂
-          ⊓ rightInvariantFunctions p (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p])) = 1 := by
-  rw [principalSeries_inf_rightInvariant_integral_eq_span p h₁ h₂]
-  exact finrank_span_singleton (sphericalVector_ne_zero p h₁ h₂)
-
-theorem principalSeries_inf_rightInvariant_integral_eq_bot
-    (hram : ¬ IsUnramified p μ₁ ∨ ¬ IsUnramified p μ₂) :
-    principalSeries p μ₁ μ₂
-        ⊓ rightInvariantFunctions p (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) = ⊥ := by
-  rw [Submodule.eq_bot_iff]
-  intro f hf
-  obtain ⟨hfB, hfK⟩ := Submodule.mem_inf.mp hf
-  have hfK' := (mem_rightInvariantFunctions_iff p).mp hfK
-
-  have hf1 : f 1 = 0 := by
-    rcases hram with h₁ | h₂
-    ·
-      have h₁' : ∃ u : ℚ_[p]ˣ, ‖(u : ℚ_[p])‖ = 1 ∧ μ₁ u ≠ 1 := by
-        by_contra hcon
-        apply h₁
-        intro u hu
-        by_contra hne
-        exact hcon ⟨u, hu, hne⟩
-      obtain ⟨u, hu_norm, hu_ne⟩ := h₁'
-      have hmem : borelElem p u 1 0 ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] := by
-        rw [borelElem_mem_integralSubgroup_iff]
-        exact ⟨hu_norm, by simp, by simp⟩
-      have hK : f (borelElem p u 1 0) = f 1 := by
-        have := hfK' _ hmem 1
-        rwa [one_mul] at this
-      have hB : f (borelElem p u 1 0) = (μ₁ u : ℂ) * f 1 := by
-        have h := apply_borelElem_mul_of_mem_principalSeries p hfB u 1 0 1
-        rw [mul_one, map_one, halfModulus_eq_one_of_norm_eq_one p hu_norm (by simp)] at h
-        rw [h, Units.val_one, mul_one, mul_one]
-      have hfactor : ((μ₁ u : ℂ) - 1) * f 1 = 0 := by
-        rw [sub_mul, one_mul, ← hB, hK, sub_self]
-      rcases mul_eq_zero.mp hfactor with h | h
-      · exact absurd (Units.ext (by rw [Units.val_one]; exact sub_eq_zero.mp h)) hu_ne
-      · exact h
-    ·
-      have h₂' : ∃ u : ℚ_[p]ˣ, ‖(u : ℚ_[p])‖ = 1 ∧ μ₂ u ≠ 1 := by
-        by_contra hcon
-        apply h₂
-        intro u hu
-        by_contra hne
-        exact hcon ⟨u, hu, hne⟩
-      obtain ⟨u, hu_norm, hu_ne⟩ := h₂'
-      have hmem : borelElem p 1 u 0 ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] := by
-        rw [borelElem_mem_integralSubgroup_iff]
-        exact ⟨by simp, hu_norm, by simp⟩
-      have hK : f (borelElem p 1 u 0) = f 1 := by
-        have := hfK' _ hmem 1
-        rwa [one_mul] at this
-      have hB : f (borelElem p 1 u 0) = (μ₂ u : ℂ) * f 1 := by
-        have h := apply_borelElem_mul_of_mem_principalSeries p hfB 1 u 0 1
-        rw [mul_one, map_one, halfModulus_eq_one_of_norm_eq_one p (by simp) hu_norm] at h
-        rw [h, Units.val_one, one_mul, mul_one]
-      have hfactor : ((μ₂ u : ℂ) - 1) * f 1 = 0 := by
-        rw [sub_mul, one_mul, ← hB, hK, sub_self]
-      rcases mul_eq_zero.mp hfactor with h | h
-      · exact absurd (Units.ext (by rw [Units.val_one]; exact sub_eq_zero.mp h)) hu_ne
-      · exact h
-
-  refine eq_zero_of_forall_integral_eq_zero p hfB fun k hk => ?_
-  have := hfK' k hk 1
-  rw [one_mul] at this
-  rw [this, hf1]
-
-theorem finrank_principalSeries_inf_rightInvariant_integral_eq_zero
-    (hram : ¬ IsUnramified p μ₁ ∨ ¬ IsUnramified p μ₂) :
-    Module.finrank ℂ
-      ↥(principalSeries p μ₁ μ₂
-          ⊓ rightInvariantFunctions p (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p])) = 0 := by
-  rw [principalSeries_inf_rightInvariant_integral_eq_bot p hram]
-  exact finrank_bot ℂ _
-
 end Spherical
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2"
 
 section Gates
-
-theorem principalSeries_one_one_ne_bot :
-    principalSeries p (1 : ℚ_[p]ˣ →* ℂˣ) (1 : ℚ_[p]ˣ →* ℂˣ) ≠ ⊥ := by
-  intro h
-  have hmem := sphericalVector_mem p (isUnramified_one p) (isUnramified_one p)
-  have hB : sphericalVector p 1 1 ∈ principalSeries p 1 1 := (Submodule.mem_inf.mp hmem).1
-  rw [h, Submodule.mem_bot] at hB
-  exact sphericalVector_ne_zero p (isUnramified_one p) (isUnramified_one p) hB
-
-theorem const_one_notMem_principalSeries_one_one :
-    (fun _ : GL (Fin 2) ℚ_[p] => (1 : ℂ))
-      ∉ principalSeries p (1 : ℚ_[p]ˣ →* ℂˣ) (1 : ℚ_[p]ˣ →* ℂˣ) := by
-  intro h
-  obtain ⟨-, htr⟩ := (mem_principalSeries_iff p).mp h
-  have hp0 : (p : ℚ_[p]) ≠ 0 :=
-    Nat.cast_ne_zero.mpr (Nat.Prime.ne_zero (Fact.out (p := p.Prime)))
-  have h1 := htr (Units.mk0 (p : ℚ_[p]) hp0) 1 0 1
-  simp only [MonoidHom.one_apply, Units.val_one, one_mul, mul_one] at h1
-
-  have h2 : ((Real.sqrt (‖(p : ℚ_[p])‖ / ‖((1 : ℚ_[p]ˣ) : ℚ_[p])‖) : ℝ) : ℂ) = 1 := h1.symm
-  rw [Complex.ofReal_eq_one] at h2
-  rw [Units.val_one, norm_one, div_one, Real.sqrt_eq_one] at h2
-  exact absurd h2 (ne_of_lt Padic.norm_p_lt_one)
 
 end Gates
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2"
@@ -1004,66 +708,6 @@ theorem extendIntegral_mem_principalSeries {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
     map_mul, map_mul, halfModulus_mul, Units.val_mul, Units.val_mul]
   ring
 
-theorem existsUnique_mem_principalSeries_of_restriction {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
-    {ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ}
-    (hlc : IsLocallyConstant ψ) (hlaw : IntegralBorelLaw p μ₁ μ₂ ψ) :
-    ∃! F : GL (Fin 2) ℚ_[p] → ℂ, F ∈ principalSeries p μ₁ μ₂ ∧
-      ∀ (k : GL (Fin 2) ℚ_[p]) (hk : k ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]),
-        F k = ψ ⟨k, hk⟩ := by
-  refine ⟨extendIntegral p μ₁ μ₂ ψ,
-    ⟨extendIntegral_mem_principalSeries p hlaw hlc,
-      fun k hk => extendIntegral_apply_of_mem_integral p hlaw hk⟩, ?_⟩
-  rintro F ⟨hFmem, hFres⟩
-  refine eq_of_forall_integral_eq p hFmem (extendIntegral_mem_principalSeries p hlaw hlc)
-    fun k hk => ?_
-  rw [hFres k hk, extendIntegral_apply_of_mem_integral p hlaw hk]
-
-theorem existsUnique_mem_principalSeries_restrict_eq {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
-    {φ : GL (Fin 2) ℚ_[p] → ℂ}
-    (hlc : IsLocallyConstant fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) =>
-      φ (k : GL (Fin 2) ℚ_[p]))
-    (hlaw : ∀ (u₁ u₂ : ℚ_[p]ˣ) (x : ℚ_[p]) (k : GL (Fin 2) ℚ_[p]),
-      borelElem p u₁ u₂ x ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] →
-      k ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] →
-      φ (borelElem p u₁ u₂ x * k) = (μ₁ u₁ : ℂ) * (μ₂ u₂ : ℂ) * φ k) :
-    ∃! F : GL (Fin 2) ℚ_[p] → ℂ, F ∈ principalSeries p μ₁ μ₂ ∧
-      ∀ k ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p], F k = φ k := by
-  have hlaw' : IntegralBorelLaw p μ₁ μ₂
-      fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => φ (k : GL (Fin 2) ℚ_[p]) := by
-    intro u₁ u₂ x hu k
-    have h := hlaw u₁ u₂ x (k : GL (Fin 2) ℚ_[p]) hu k.2
-    simpa using h
-  obtain ⟨F, ⟨hFmem, hFres⟩, hFuniq⟩ :=
-    existsUnique_mem_principalSeries_of_restriction p hlc hlaw'
-  exact ⟨F, ⟨hFmem, fun k hk => hFres k hk⟩,
-    fun G hG => hFuniq G ⟨hG.1, fun k hk => hG.2 k hk⟩⟩
-
-theorem exists_mem_principalSeries_restrict_eq_iff {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
-    {φ : GL (Fin 2) ℚ_[p] → ℂ} :
-    (∃ F ∈ principalSeries p μ₁ μ₂,
-        ∀ k ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p], F k = φ k)
-      ↔ (IsLocallyConstant fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) =>
-            φ (k : GL (Fin 2) ℚ_[p])) ∧
-          ∀ (u₁ u₂ : ℚ_[p]ˣ) (x : ℚ_[p]) (k : GL (Fin 2) ℚ_[p]),
-            borelElem p u₁ u₂ x ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] →
-            k ∈ LocalGL2.integralSubgroup ℤ_[p] ℚ_[p] →
-            φ (borelElem p u₁ u₂ x * k) = (μ₁ u₁ : ℂ) * (μ₂ u₂ : ℂ) * φ k := by
-  constructor
-  · rintro ⟨F, hFmem, hFres⟩
-    constructor
-    · have hres : (fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) =>
-            φ (k : GL (Fin 2) ℚ_[p]))
-          = fun k : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => F (k : GL (Fin 2) ℚ_[p]) :=
-        funext fun k => (hFres (k : GL (Fin 2) ℚ_[p]) k.2).symm
-      rw [hres]
-      exact isLocallyConstant_restrict_of_mem_principalSeries p hFmem
-    · intro u₁ u₂ x k hu hk
-      rw [← hFres _ (mul_mem hu hk), ← hFres _ hk]
-      exact apply_borelElem_mul_of_mem_integral p hFmem hu k
-  · rintro ⟨hlc, hlaw⟩
-    obtain ⟨F, hF, -⟩ := existsUnique_mem_principalSeries_restrict_eq p hlc hlaw
-    exact ⟨F, hF.1, hF.2⟩
-
 def restrictionSpace (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) :
     Submodule ℂ (↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ) where
   carrier := {ψ | IsLocallyConstant ψ ∧ IntegralBorelLaw p μ₁ μ₂ ψ}
@@ -1151,73 +795,6 @@ def restrictIntegralEquiv (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) :
       = (f : GL (Fin 2) ℚ_[p] → ℂ) (k : GL (Fin 2) ℚ_[p]) :=
   rfl
 
-theorem restrictIntegralEquiv_symm_apply {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
-    (ψ : ↥(restrictionSpace p μ₁ μ₂)) :
-    ((restrictIntegralEquiv p μ₁ μ₂).symm ψ : GL (Fin 2) ℚ_[p] → ℂ)
-      = extendIntegral p μ₁ μ₂ (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ) := by
-  obtain ⟨hlc, hlaw⟩ := (mem_restrictionSpace_iff p).mp ψ.2
-  have hmem : extendIntegral p μ₁ μ₂ (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ)
-      ∈ principalSeries p μ₁ μ₂ := extendIntegral_mem_principalSeries p hlaw hlc
-  have hkey : (restrictIntegralEquiv p μ₁ μ₂).symm ψ
-      = ⟨extendIntegral p μ₁ μ₂ (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ), hmem⟩ := by
-    rw [LinearEquiv.symm_apply_eq]
-    apply Subtype.ext
-    funext k
-    show (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ) k
-        = extendIntegral p μ₁ μ₂ (ψ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) → ℂ)
-            (k : GL (Fin 2) ℚ_[p])
-    rw [extendIntegral_apply_of_mem_integral p hlaw k.2]
-  rw [hkey]
-
-theorem integralBorelLaw_const_one {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    IntegralBorelLaw p μ₁ μ₂ fun _ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => (1 : ℂ) := by
-  intro u₁ u₂ x hu k
-  obtain ⟨hn₁, hn₂⟩ := norm_eq_one_of_borelElem_mem_integral p hu
-  rw [h₁ u₁ hn₁, h₂ u₂ hn₂]
-  simp
-
-theorem const_one_mem_restrictionSpace_one_one :
-    (fun _ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => (1 : ℂ))
-      ∈ restrictionSpace p (1 : ℚ_[p]ˣ →* ℂˣ) (1 : ℚ_[p]ˣ →* ℂˣ) :=
-  (mem_restrictionSpace_iff p).mpr
-    ⟨IsLocallyConstant.const 1,
-      integralBorelLaw_const_one p (isUnramified_one p) (isUnramified_one p)⟩
-
-theorem extendIntegral_const_one_eq_sphericalVector {μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ}
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    extendIntegral p μ₁ μ₂ (fun _ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => (1 : ℂ))
-      = sphericalVector p μ₁ μ₂ := by
-  refine eq_of_forall_integral_eq p
-    (extendIntegral_mem_principalSeries p (integralBorelLaw_const_one p h₁ h₂)
-      (IsLocallyConstant.const 1))
-    ((Submodule.mem_inf.mp (sphericalVector_mem p h₁ h₂)).1) fun k hk => ?_
-  have hg : k = borelElem p 1 1 0 * k := by rw [borelElem_one, one_mul]
-  rw [extendIntegral_apply_of_mem_integral p (integralBorelLaw_const_one p h₁ h₂) hk,
-    sphericalVector_eq_of_decomp p h₁ h₂ hk hg]
-  simp
-
-theorem extendIntegral_one_one_const_one_ne_zero :
-    extendIntegral p (1 : ℚ_[p]ˣ →* ℂˣ) (1 : ℚ_[p]ˣ →* ℂˣ)
-      (fun _ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => (1 : ℂ)) ≠ 0 := by
-  intro h
-  have h1 := congrFun h 1
-  rw [extendIntegral_apply_of_mem_integral p
-    (integralBorelLaw_const_one p (isUnramified_one p) (isUnramified_one p))
-    (one_mem (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]))] at h1
-  exact one_ne_zero h1
-
-theorem extendIntegral_one_one_const_one_ne_const_one :
-    extendIntegral p (1 : ℚ_[p]ˣ →* ℂˣ) (1 : ℚ_[p]ˣ →* ℂˣ)
-      (fun _ : ↥(LocalGL2.integralSubgroup ℤ_[p] ℚ_[p]) => (1 : ℂ))
-      ≠ fun _ : GL (Fin 2) ℚ_[p] => (1 : ℂ) := by
-  intro h
-  apply const_one_notMem_principalSeries_one_one p
-  rw [← h]
-  exact extendIntegral_mem_principalSeries p
-    (integralBorelLaw_const_one p (isUnramified_one p) (isUnramified_one p))
-    (IsLocallyConstant.const 1)
-
 end FLT.PrincipalSeriesGL2Padic
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic"
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT"
@@ -1262,44 +839,6 @@ scoped instance : ContinuousSMulDiscrete (GL (Fin 2) ℚ_[p]) (PSCarrier p μ₁
   continuousSMulDiscrete_iff_forall_isSmoothVector.mpr
     (fun f => isSmoothVector_carrier p μ₁ μ₂ f)
 
-theorem hasFiniteLevelFixed : LocalNewvector.HasFiniteLevelFixed p (PSCarrier p μ₁ μ₂) := by
-  intro n
-  haveI := finiteDimensional_principalSeries_inf_rightInvariant p μ₁ μ₂
-    (gl2CongruenceSubgroup p n) (isOpen_coe_gl2CongruenceSubgroup p n)
-  exact Module.Finite.equiv (fixedEquiv p μ₁ μ₂ (gl2CongruenceSubgroup p n)).symm
-
-theorem halfModulus_same (u : ℚ_[p]ˣ) : halfModulus p u u = 1 := by
-  have h : ‖(u : ℚ_[p])‖ / ‖(u : ℚ_[p])‖ = 1 :=
-    div_self (norm_ne_zero_iff.mpr u.ne_zero)
-  simp only [halfModulus, h, Real.sqrt_one, Complex.ofReal_one]
-
-theorem centralGL_eq_borelElem (u : ℚ_[p]ˣ) :
-    LocalNewvector.centralGL p u = borelElem p u u 0 := by
-  refine Units.ext ?_
-  have h1 : ((LocalNewvector.centralGL p u : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])
-      = algebraMap ℚ_[p] (Matrix (Fin 2) (Fin 2) ℚ_[p]) (u : ℚ_[p]) := rfl
-  rw [h1, coe_borelElem, Matrix.algebraMap_eq_diagonal]
-  ext i j
-  fin_cases i <;> fin_cases j <;> rfl
-
-theorem isCentralCharacterRep :
-    LocalNewvector.IsCentralCharacterRep p (PSCarrier p μ₁ μ₂) (μ₁ * μ₂) := by
-  intro u f
-  refine ext p μ₁ μ₂ fun y => ?_
-  have hcomm : y * LocalNewvector.centralGL p u = LocalNewvector.centralGL p u * y := by
-    refine Units.ext ?_
-    simp only [Units.val_mul]
-    exact (Algebra.commutes (u : ℚ_[p])
-      ((y : GL (Fin 2) ℚ_[p]) : Matrix (Fin 2) (Fin 2) ℚ_[p])).symm
-  calc toFn p μ₁ μ₂ (LocalNewvector.centralGL p u • f) y
-      = toFn p μ₁ μ₂ f (y * LocalNewvector.centralGL p u) := rfl
-    _ = toFn p μ₁ μ₂ f (LocalNewvector.centralGL p u * y) := by rw [hcomm]
-    _ = toFn p μ₁ μ₂ f (borelElem p u u 0 * y) := by rw [centralGL_eq_borelElem p u]
-    _ = (μ₁ u : ℂ) * (μ₂ u : ℂ) * halfModulus p u u * toFn p μ₁ μ₂ f y :=
-        apply_borelElem_mul_of_mem_principalSeries p (toFn_mem p μ₁ μ₂ f) u u 0 y
-    _ = ((μ₁ * μ₂) u : ℂ) * toFn p μ₁ μ₂ f y := by
-        rw [halfModulus_same p u, mul_one, MonoidHom.mul_apply, Units.val_mul]
-
 def spherical (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) : PSCarrier p μ₁ μ₂ :=
   mk p μ₁ μ₂ ⟨sphericalVector p μ₁ μ₂,
     (Submodule.mem_inf.mp (sphericalVector_mem p h₁ h₂)).1⟩
@@ -1313,32 +852,6 @@ theorem spherical_mem_fixed (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p
   refine ext p μ₁ μ₂ fun y => ?_
   exact (mem_rightInvariantFunctions_iff p).mp
     (Submodule.mem_inf.mp (sphericalVector_mem p h₁ h₂)).2 g hg y
-
-theorem spherical_ne_zero (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    spherical p μ₁ μ₂ h₁ h₂ ≠ 0 := by
-  intro h
-  have h1 : toFn p μ₁ μ₂ (spherical p μ₁ μ₂ h₁ h₂) 1 = 0 := by rw [h]; rfl
-  rw [show toFn p μ₁ μ₂ (spherical p μ₁ μ₂ h₁ h₂) 1 = sphericalVector p μ₁ μ₂ 1 from rfl,
-    sphericalVector_one p h₁ h₂] at h1
-  exact one_ne_zero h1
-
-theorem hasNewvectorConductor_zero (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    LocalNewvector.HasNewvectorConductor p (PSCarrier p μ₁ μ₂) 0 := by
-  constructor
-  · rw [Submodule.ne_bot_iff]
-    exact ⟨spherical p μ₁ μ₂ h₁ h₂, spherical_mem_fixed p μ₁ μ₂ h₁ h₂,
-      spherical_ne_zero p μ₁ μ₂ h₁ h₂⟩
-  · intro m hm
-    exact absurd hm (Nat.not_lt_zero m)
-
-theorem finrank_fixed_padicK1_zero_eq_one
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    Module.finrank ℂ
-      ↥(LocalNewvector.fixedSubmodule (LocalNewvector.padicK1 p 0) (PSCarrier p μ₁ μ₂))
-      = 1 := by
-  rw [LocalNewvector.padicK1_zero_eq_integralSubgroup p]
-  exact (finrank_fixed_eq p μ₁ μ₂ (LocalGL2.integralSubgroup ℤ_[p] ℚ_[p])).trans
-    (finrank_principalSeries_inf_rightInvariant_integral_eq_one p h₁ h₂)
 
 end PSCarrier
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier"
@@ -1404,29 +917,6 @@ def fixedVectors (K : Subgroup G) (R : Type*) (M : Type*) [Semiring R] [AddCommM
 variable {R : Type*} [Semiring R] {M : Type*} [AddCommMonoid M] [Module R M]
   [DistribMulAction G M] [SMulCommClass G R M]
 
-theorem mem_fixedVectors_iff {K : Subgroup G} {v : M} :
-    v ∈ fixedVectors K R M ↔ ∀ k ∈ K, k • v = v :=
-  Iff.rfl
-
-theorem fixedVectors_antitone {K K' : Subgroup G} (h : K ≤ K') :
-    fixedVectors K' R M ≤ fixedVectors K R M := by
-  intro v hv k hk
-  exact hv k (h hk)
-
-theorem map_fixedVectors_le {N : Type*} [AddCommMonoid N] [Module R N] [DistribMulAction G N]
-    [SMulCommClass G R N] (f : M →ₗ[R] N) (hf : ∀ (g : G) (m : M), f (g • m) = g • f m)
-    (K : Subgroup G) :
-    (fixedVectors K R M).map f ≤ fixedVectors K R N := by
-  rintro - ⟨v, hv, rfl⟩ k hk
-  rw [← hf, hv k hk]
-
-theorem fixedVectors_le_comap {N : Type*} [AddCommMonoid N] [Module R N] [DistribMulAction G N]
-    [SMulCommClass G R N] (f : M →ₗ[R] N) (hf : ∀ (g : G) (m : M), f (g • m) = g • f m)
-    (K : Subgroup G) :
-    fixedVectors K R M ≤ (fixedVectors K R N).comap f := by
-  intro v hv k hk
-  rw [← hf, hv k hk]
-
 end FixedVectors
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier"
 
@@ -1468,17 +958,6 @@ variable {G : Type*} [Group G] {M : Type*} [MulAction G M]
 theorem coe_mem_stabilizer_iff {K : Subgroup G} {k : ↥K} {v : M} :
     k ∈ MulAction.stabilizer K v ↔ (k : G) • v = v := by
   rw [MulAction.mem_stabilizer_iff, Subgroup.smul_def]
-
-theorem stabilizer_eq_subgroupOf (K : Subgroup G) (v : M) :
-    MulAction.stabilizer K v = (MulAction.stabilizer G v).subgroupOf K := by
-  ext k
-  rw [coe_mem_stabilizer_iff, Subgroup.mem_subgroupOf, MulAction.mem_stabilizer_iff]
-
-theorem le_stabilizer_of_forall {K : Subgroup G} {H : Subgroup ↥K} {v : M}
-    (h : ∀ k : ↥K, k ∈ H → (k : G) • v = v) : H ≤ MulAction.stabilizer K v := by
-  intro k hk
-  rw [coe_mem_stabilizer_iff]
-  exact h k hk
 
 end StabilizerBridge
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier"
@@ -1632,42 +1111,6 @@ theorem ekAverage_mem_fixedVectors [SMulCommClass G F M] (K : Subgroup G) (v : M
     ekAverage F K v ∈ fixedVectors K F M :=
   fun _k hk => smul_ekAverage hk v
 
-theorem ekAverage_of_mem_fixedVectors [CharZero F] [SMulCommClass G F M] {K : Subgroup G}
-    {v : M} (hv : v ∈ fixedVectors K F M) : ekAverage F K v = v := by
-  classical
-  have hall : ∀ k : ↥K, k ∈ MulAction.stabilizer K v := by
-    intro k
-    rw [coe_mem_stabilizer_iff]
-    exact hv (k : G) k.2
-  haveI hsub : Subsingleton (↥K ⧸ MulAction.stabilizer K v) := by
-    constructor
-    intro a b
-    refine Quotient.inductionOn₂' a b (fun x y => ?_)
-    apply Quotient.sound'
-    rw [QuotientGroup.leftRel_apply]
-    exact hall _
-  haveI : Finite (↥K ⧸ MulAction.stabilizer K v) := Finite.of_subsingleton
-  letI := Fintype.ofFinite (↥K ⧸ MulAction.stabilizer K v)
-  have hQ : ((Nat.card (↥K ⧸ MulAction.stabilizer K v)) : F) ≠ 0 := by
-    have hpos : 0 < Nat.card (↥K ⧸ MulAction.stabilizer K v) := by
-      have : Nonempty (↥K ⧸ MulAction.stabilizer K v) := ⟨QuotientGroup.mk 1⟩
-      exact Nat.card_pos
-    exact_mod_cast hpos.ne'
-  have hterm : ∀ x : ↥K ⧸ MulAction.stabilizer K v,
-      MulAction.ofQuotientStabilizer K v x = v := by
-    intro x
-    refine Quotient.inductionOn' x (fun k => ?_)
-    show MulAction.ofQuotientStabilizer K v (QuotientGroup.mk k) = v
-    rw [MulAction.ofQuotientStabilizer_mk, Subgroup.smul_def]
-    exact hv (k : G) k.2
-  rw [ekAverage_eq_finsetSum, Finset.sum_congr rfl (fun x _ => hterm x), Finset.sum_const,
-    Finset.card_univ, ← Nat.card_eq_fintype_card, ← Nat.cast_smul_eq_nsmul (R := F), smul_smul,
-    inv_mul_cancel₀ hQ, one_smul]
-
-theorem ekAverage_zero [CharZero F] [SMulCommClass G F M] (K : Subgroup G) :
-    ekAverage F K (0 : M) = 0 :=
-  ekAverage_of_mem_fixedVectors (Submodule.zero_mem _)
-
 theorem ekAverage_add [CharZero F] {K : Subgroup G} {v w : M}
     [Finite (↥K ⧸ MulAction.stabilizer K v)] [Finite (↥K ⧸ MulAction.stabilizer K w)] :
     ekAverage F K (v + w) = ekAverage F K v + ekAverage F K w := by
@@ -1736,32 +1179,6 @@ theorem ekAverage_const_smul [CharZero F] [SMulCommClass G F M] {K : Subgroup G}
   simp only [finsum_eq_sum_of_fintype]
   rw [← Finset.smul_sum, smul_smul, smul_smul, mul_comm]
 
-theorem ekAverage_idem [CharZero F] [SMulCommClass G F M] (K : Subgroup G) (v : M)
-    [Finite (↥K ⧸ MulAction.stabilizer K v)] :
-    ekAverage F K (ekAverage F K v) = ekAverage F K v :=
-  ekAverage_of_mem_fixedVectors (ekAverage_mem_fixedVectors K v)
-
-theorem map_ekAverage [CharZero F] {K : Subgroup G} {N : Type*} [AddCommGroup N] [Module F N]
-    [DistribMulAction G N] (f : M →ₗ[F] N) (hf : ∀ k ∈ K, ∀ m : M, f (k • m) = k • f m)
-    (v : M) [Finite (↥K ⧸ MulAction.stabilizer K v)] :
-    f (ekAverage F K v) = ekAverage F K (f v) := by
-  classical
-  letI := Fintype.ofFinite (↥K ⧸ MulAction.stabilizer K v)
-  have hle : MulAction.stabilizer K v ≤ MulAction.stabilizer K (f v) := by
-    intro k hk
-    rw [coe_mem_stabilizer_iff, ← hf (k : G) k.2 v, coe_mem_stabilizer_iff.mp hk]
-  have hψ : ∀ k : ↥K,
-      (fun x => f (MulAction.ofQuotientStabilizer K v x)) (QuotientGroup.mk k) =
-        (k : G) • f v := by
-    intro k
-    simp only [MulAction.ofQuotientStabilizer_mk, Subgroup.smul_def]
-    exact hf (k : G) k.2 v
-  rw [ekAverage_eq_average_of_le_stabilizer (F := F)
-      (ψ := fun x => f (MulAction.ofQuotientStabilizer K v x)) hle hψ,
-    ekAverage_eq_finsetSum]
-  simp only [finsum_eq_sum_of_fintype]
-  rw [map_smul, map_sum]
-
 end Properties
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier"
 
@@ -1786,39 +1203,6 @@ noncomputable def ekAverageHom (hfin : ∀ v : M, Finite (↥K ⧸ MulAction.sta
 @[scoped simp] theorem ekAverageHom_apply (hfin : ∀ v : M, Finite (↥K ⧸ MulAction.stabilizer K v))
     (v : M) : ekAverageHom F K hfin v = ekAverage F K v :=
   rfl
-
-theorem isProj_ekAverageHom (hfin : ∀ v : M, Finite (↥K ⧸ MulAction.stabilizer K v)) :
-    LinearMap.IsProj (fixedVectors K F M) (ekAverageHom F K hfin) := by
-  constructor
-  · intro v
-    haveI := hfin v
-    exact ekAverage_mem_fixedVectors K v
-  · intro v hv
-    exact ekAverage_of_mem_fixedVectors hv
-
-theorem range_ekAverageHom (hfin : ∀ v : M, Finite (↥K ⧸ MulAction.stabilizer K v)) :
-    LinearMap.range (ekAverageHom F K hfin) = fixedVectors K F M :=
-  (isProj_ekAverageHom F K hfin).range
-
-theorem ekAverageHom_comp_ekAverageHom
-    (hfin : ∀ v : M, Finite (↥K ⧸ MulAction.stabilizer K v)) :
-    (ekAverageHom F K hfin).comp (ekAverageHom F K hfin) = ekAverageHom F K hfin := by
-  apply LinearMap.ext
-  intro v
-  haveI := hfin v
-  simp only [LinearMap.comp_apply, ekAverageHom_apply]
-  exact ekAverage_idem K v
-
-theorem ekAverageHom_comm {N : Type*} [AddCommGroup N] [Module F N] [DistribMulAction G N]
-    [SMulCommClass G F N] (hfinM : ∀ v : M, Finite (↥K ⧸ MulAction.stabilizer K v))
-    (hfinN : ∀ w : N, Finite (↥K ⧸ MulAction.stabilizer K w)) (f : M →ₗ[F] N)
-    (hf : ∀ k ∈ K, ∀ m : M, f (k • m) = k • f m) :
-    f.comp (ekAverageHom F K hfinM) = (ekAverageHom F K hfinN).comp f := by
-  apply LinearMap.ext
-  intro v
-  haveI := hfinM v
-  simp only [LinearMap.comp_apply, ekAverageHom_apply]
-  exact map_ekAverage f hf v
 
 end Bundled
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier"
@@ -1855,12 +1239,6 @@ namespace EKAverage
 p2m_open "FLT"
 
 open FLT.AdmissibleRep
-
-theorem fixedVectors_eq_fixedSubmodule {G : Type*} [Group G] (K : Subgroup G) (V : Type*)
-    [AddCommGroup V] [Module ℂ V] [DistribMulAction G V] [SMulCommClass G ℂ V] :
-    fixedVectors K ℂ V = LocalNewvector.fixedSubmodule K V := by
-  ext v
-  exact Iff.rfl
 
 end FLT.EKAverage
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
@@ -1963,16 +1341,6 @@ theorem lowerUnip_mul_borelElem_zero (y : ℚ_[p]) (a₁ a₂ : ℚ_[p]ˣ) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, Units.val_inv_eq_inv_val]
   all_goals (try field_simp)
-
-theorem borelElem_one_one_mul_borelElem_zero (x : ℚ_[p]) (a₁ a₂ : ℚ_[p]ˣ) :
-    borelElem p 1 1 x * borelElem p a₁ a₂ 0
-      = borelElem p a₁ a₂ 0 * borelElem p 1 1 (((a₁⁻¹ : ℚ_[p]ˣ) : ℚ_[p]) * x * (a₂ : ℚ_[p])) := by
-  rw [borelElem_mul, borelElem_mul, one_mul, one_mul, mul_one, mul_one]
-  congr 1
-  have h1 : (a₁ : ℚ_[p]) ≠ 0 := a₁.ne_zero
-  rw [Units.val_inv_eq_inv_val]
-  field_simp
-  ring
 
 theorem entry_det_ne_zero (g : GL (Fin 2) ℚ_[p]) :
     (g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 0 0 * (g : Matrix (Fin 2) (Fin 2) ℚ_[p]) 1 1
@@ -2337,12 +1705,6 @@ theorem bumpFn_mem_principalSeries (h₁ : IsUnramified p μ₁) (h₂ : IsUnram
           (one_sub_le_levelOf k)),
       fun a₁ a₂ x g => bumpFn_borelElem_mul p μ₁ μ₂ k a₁ a₂ x g⟩
 
-theorem bumpFn_ne_zero (k : ℤ) : bumpFn p μ₁ μ₂ k ≠ 0 := by
-  intro h
-  have h1 := congrFun h 1
-  rw [bumpFn_one, Pi.zero_apply] at h1
-  exact one_ne_zero h1
-
 end Bumps
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
 
@@ -2373,44 +1735,12 @@ open LocalNewvector
 
 variable (p : ℕ) [Fact p.Prime]
 
-theorem norm_one_add_eq_one {t : ℚ_[p]} (ht : ‖t‖ < 1) : ‖(1 : ℚ_[p]) + t‖ = 1 := by
-  have hne : ‖(1 : ℚ_[p])‖ ≠ ‖t‖ := by rw [norm_one]; exact (ne_of_lt ht).symm
-  rw [Padic.add_eq_max_of_ne hne, norm_one]
-  exact max_eq_left ht.le
-
-theorem isUnramified_apply_eq_of_norm_lt {μ : ℚ_[p]ˣ →* ℂˣ} (hμ : IsUnramified p μ)
-    (y v : ℚ_[p]ˣ) {w : ℚ_[p]} (hw : ‖w‖ < ‖(y : ℚ_[p])‖)
-    (hv : (v : ℚ_[p]) = (y : ℚ_[p]) + w) : μ v = μ y := by
-  have hpos : (0 : ℝ) < ‖(y : ℚ_[p])‖ := norm_pos_iff.mpr y.ne_zero
-  have hcoe : ((y⁻¹ * v : ℚ_[p]ˣ) : ℚ_[p]) = 1 + ((y : ℚ_[p]))⁻¹ * w := by
-    rw [Units.val_mul, Units.val_inv_eq_inv_val, hv, mul_add,
-      inv_mul_cancel₀ y.ne_zero]
-  have hsmall : ‖((y : ℚ_[p]))⁻¹ * w‖ < 1 := by
-    rw [norm_mul, norm_inv]
-    calc ‖(y : ℚ_[p])‖⁻¹ * ‖w‖
-        < ‖(y : ℚ_[p])‖⁻¹ * ‖(y : ℚ_[p])‖ :=
-          mul_lt_mul_of_pos_left hw (inv_pos.mpr hpos)
-      _ = 1 := inv_mul_cancel₀ (ne_of_gt hpos)
-  have hnorm : ‖((y⁻¹ * v : ℚ_[p]ˣ) : ℚ_[p])‖ = 1 := by
-    rw [hcoe]
-    exact norm_one_add_eq_one p hsmall
-  have hu : μ (y⁻¹ * v) = 1 := hμ _ hnorm
-  calc μ v = μ (y * (y⁻¹ * v)) := by rw [mul_inv_cancel_left]
-    _ = μ y * μ (y⁻¹ * v) := map_mul μ _ _
-    _ = μ y := by rw [hu, mul_one]
-
 theorem add_ne_zero_of_norm_lt {y z : ℚ_[p]} (hz : ‖z‖ < ‖y‖) :
     y + z ≠ 0 := by
   intro h0
   have hzy : z = -y := by linear_combination h0
   rw [hzy, norm_neg] at hz
   exact lt_irrefl _ hz
-
-theorem isUnramified_apply_mk0_add {μ : ℚ_[p]ˣ →* ℂˣ} (hμ : IsUnramified p μ)
-    {y z : ℚ_[p]} (hy : y ≠ 0) (hz : ‖z‖ < ‖y‖) :
-    μ (Units.mk0 (y + z) (add_ne_zero_of_norm_lt p hz)) = μ (Units.mk0 y hy) :=
-  isUnramified_apply_eq_of_norm_lt p hμ (Units.mk0 y hy)
-    (Units.mk0 (y + z) (add_ne_zero_of_norm_lt p hz)) hz rfl
 
 theorem exists_right_unipotent_level (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ) (f : PSCarrier p μ₁ μ₂) :
     ∃ m : ℕ, ∀ (x : GL (Fin 2) ℚ_[p]) (z : ℚ_[p]), ‖z‖ ≤ (p : ℝ) ^ (-(m : ℤ)) →
@@ -2508,14 +1838,6 @@ theorem apply_lowerUnip_eq_tail {f : GL (Fin 2) ℚ_[p] → ℂ} (hf : f ∈ pri
   rw [lowerUnip_eq_borelElem_mul_weyl_mul p y hy, mul_assoc,
     apply_borelElem_mul p μ₁ μ₂ hf, lawFactor_neg_inv_self]
 
-theorem apply_borelElem_mul_lowerUnip_eq_tail {f : GL (Fin 2) ℚ_[p] → ℂ}
-    (hf : f ∈ principalSeries p μ₁ μ₂) (a₁ a₂ : ℚ_[p]ˣ) (x y : ℚ_[p]) (hy : y ≠ 0) :
-    f (borelElem p a₁ a₂ x * lowerUnip p y)
-      = lawFactor p μ₁ μ₂ a₁ a₂ * ((μ₁ (-1) : ℂ) * tailChar p μ₁ μ₂ (Units.mk0 y hy))
-          * f (weyl p * borelElem p 1 1 y⁻¹) := by
-  rw [apply_borelElem_mul p μ₁ μ₂ hf, apply_lowerUnip_eq_tail p μ₁ μ₂ hf y hy]
-  ring
-
 theorem tailChar_eq_of_norm_eq (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂)
     {y y' : ℚ_[p]ˣ} (h : ‖(y : ℚ_[p])‖ = ‖(y' : ℚ_[p])‖) :
     tailChar p μ₁ μ₂ y = tailChar p μ₁ μ₂ y' := by
@@ -2560,10 +1882,6 @@ theorem bumpFn_borelElem_mul_weyl_mul_borelElem_one_one (k : ℤ) (a₁ a₂ : �
   · rw [lawFactor_mul, lawFactor_neg_inv_self]
   · rfl
 
-theorem bumpFn_borelElem_mul_weyl_mul_borelElem_one_one_zero (k : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x : ℚ_[p]) :
-    bumpFn p μ₁ μ₂ k (borelElem p a₁ a₂ x * weyl p * borelElem p 1 1 0) = 0 := by
-  rw [borelElem_one, mul_one, bumpFn_borelElem_mul_weyl]
-
 end OtherChart
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
 
@@ -2576,16 +1894,6 @@ def phiFn (s : ℤ) (g : GL (Fin 2) ℚ_[p]) : ℂ :=
 
 theorem phiFn_apply (s : ℤ) (g : GL (Fin 2) ℚ_[p]) :
     phiFn p μ₁ μ₂ s g = bumpFn p μ₁ μ₂ (-s) (g * weyl p) := rfl
-
-theorem bumpFn_eq_phiFn_mul_weyl (k : ℤ) (g : GL (Fin 2) ℚ_[p]) :
-    bumpFn p μ₁ μ₂ k g = phiFn p μ₁ μ₂ (-k) (g * weyl p) := by
-  rw [phiFn_apply, neg_neg, mul_assoc, weyl_mul_weyl, mul_one]
-
-theorem phiFn_borelElem_mul_weyl_mul_borelElem_one_one (s : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x' x : ℚ_[p]) :
-    phiFn p μ₁ μ₂ s (borelElem p a₁ a₂ x' * weyl p * borelElem p 1 1 x)
-      = if ‖x‖ ≤ (p : ℝ) ^ s then lawFactor p μ₁ μ₂ a₁ a₂ else 0 := by
-  rw [phiFn_apply, mul_assoc (borelElem p a₁ a₂ x'), mul_assoc (borelElem p a₁ a₂ x'),
-    weyl_mul_borelElem_one_one_mul_weyl, bumpFn_borelElem_mul_lowerUnip, neg_neg]
 
 theorem phiFn_borelElem_mul_lowerUnip (s : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x y : ℚ_[p]) (hy : y ≠ 0) :
     phiFn p μ₁ μ₂ s (borelElem p a₁ a₂ x * lowerUnip p y)
@@ -2618,18 +1926,6 @@ theorem phiFn_borelElem_mul (s : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x : ℚ_[p]) (g :
 theorem phiFn_mem_principalSeries (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) (s : ℤ) :
     phiFn p μ₁ μ₂ s ∈ principalSeries p μ₁ μ₂ :=
   rightTranslate_mem_principalSeries p (bumpFn_mem_principalSeries p μ₁ μ₂ h₁ h₂ (-s)) (weyl p)
-
-theorem phiFn_ne_zero (s : ℤ) : phiFn p μ₁ μ₂ s ≠ 0 := by
-  intro h
-  have h1 := congrFun h (weyl p)
-  rw [phiFn_weyl, Pi.zero_apply] at h1
-  exact one_ne_zero h1
-
-theorem phiFn_ne_bumpFn (s k : ℤ) : phiFn p μ₁ μ₂ s ≠ bumpFn p μ₁ μ₂ k := by
-  intro h
-  have h1 := congrFun h 1
-  rw [phiFn_one, bumpFn_one] at h1
-  exact zero_ne_one h1
 
 end Phi
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
@@ -2672,9 +1968,6 @@ def diagPw : GL (Fin 2) ℚ_[p] := borelElem p 1 (pUnit p) 0
 theorem weyl_mul_diagP_mul_weyl : weyl p * diagP p * weyl p = diagPw p :=
   weyl_mul_borelElem_zero_mul_weyl p _ _
 
-theorem weyl_mul_diagPw_mul_weyl : weyl p * diagPw p * weyl p = diagP p :=
-  weyl_mul_borelElem_zero_mul_weyl p _ _
-
 theorem bumpFn_mul_diagP (k : ℤ) (g : GL (Fin 2) ℚ_[p]) :
     bumpFn p μ₁ μ₂ k (g * diagP p) = lawFactor p μ₁ μ₂ (pUnit p) 1 * bumpFn p μ₁ μ₂ (k - 1) g := by
   refine bumpFn_mul_borelElem_zero p μ₁ μ₂ k (k - 1) (pUnit p) 1 ?_ g
@@ -2690,11 +1983,6 @@ theorem bumpFn_mul_diagPw (k : ℤ) (g : GL (Fin 2) ℚ_[p]) :
   rw [norm_pUnit, Units.val_one, norm_one, one_mul, ← _root_.zpow_neg_one, ← zpow_add₀ hp0]
   congr 1
   ring
-
-theorem bumpFn_mul_borelElem_zero_of_norm_eq_one (k : ℤ) {u₁ u₂ : ℚ_[p]ˣ}
-    (hu₁ : ‖(u₁ : ℚ_[p])‖ = 1) (hu₂ : ‖(u₂ : ℚ_[p])‖ = 1) (g : GL (Fin 2) ℚ_[p]) :
-    bumpFn p μ₁ μ₂ k (g * borelElem p u₁ u₂ 0) = lawFactor p μ₁ μ₂ u₁ u₂ * bumpFn p μ₁ μ₂ k g :=
-  bumpFn_mul_borelElem_zero p μ₁ μ₂ k k u₁ u₂ (by rw [hu₁, hu₂]) g
 
 theorem phiFn_mul_borelElem_zero (s s' : ℤ) (a₁ a₂ : ℚ_[p]ˣ)
     (hss' : ‖(a₂ : ℚ_[p])‖ * (p : ℝ) ^ s' = ‖(a₁ : ℚ_[p])‖ * (p : ℝ) ^ s)
@@ -2715,14 +2003,6 @@ theorem phiFn_mul_diagP (s : ℤ) (g : GL (Fin 2) ℚ_[p]) :
   congr 1
   ring
 
-theorem phiFn_mul_diagPw (s : ℤ) (g : GL (Fin 2) ℚ_[p]) :
-    phiFn p μ₁ μ₂ s (g * diagPw p) = lawFactor p μ₁ μ₂ (pUnit p) 1 * phiFn p μ₁ μ₂ (s + 1) g := by
-  refine phiFn_mul_borelElem_zero p μ₁ μ₂ s (s + 1) 1 (pUnit p) ?_ g
-  have hp0 : (p : ℝ) ≠ 0 := ne_of_gt (lt_trans zero_lt_one (one_lt_p_real p))
-  rw [norm_pUnit, Units.val_one, norm_one, one_mul, ← _root_.zpow_neg_one, ← zpow_add₀ hp0]
-  congr 1
-  ring
-
 end Dilation
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
 
@@ -2730,71 +2010,12 @@ section Translation
 
 variable (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
 
-theorem bumpFn_borelElem_mul_lowerUnip_mul_lowerUnip (k : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x y z : ℚ_[p]) :
-    bumpFn p μ₁ μ₂ k (borelElem p a₁ a₂ x * lowerUnip p y * lowerUnip p z)
-      = if ‖y + z‖ ≤ (p : ℝ) ^ (-k) then lawFactor p μ₁ μ₂ a₁ a₂ else 0 := by
-  rw [mul_assoc, ← lowerUnip_add, bumpFn_borelElem_mul_lowerUnip]
-
-theorem bumpFn_borelElem_mul_weyl_mul_lowerUnip (k : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x z : ℚ_[p]) :
-    bumpFn p μ₁ μ₂ k (borelElem p a₁ a₂ x * weyl p * lowerUnip p z) = 0 := by
-  rw [mul_assoc, show weyl p * lowerUnip p z = borelElem p 1 1 z * weyl p by
-      rw [← weyl_mul_borelElem_one_one_mul_weyl, ← mul_assoc, ← mul_assoc, weyl_mul_weyl, one_mul],
-    ← mul_assoc, borelElem_mul, bumpFn_borelElem_mul_weyl]
-
-theorem phiFn_borelElem_mul_weyl_mul_borelElem_one_one_mul (s : ℤ) (a₁ a₂ : ℚ_[p]ˣ) (x₀ x' x : ℚ_[p]) :
-    phiFn p μ₁ μ₂ s (borelElem p a₁ a₂ x₀ * weyl p * borelElem p 1 1 x' * borelElem p 1 1 x)
-      = if ‖x' + x‖ ≤ (p : ℝ) ^ s then lawFactor p μ₁ μ₂ a₁ a₂ else 0 := by
-  rw [mul_assoc, borelElem_mul, one_mul, Units.val_one, one_mul, mul_one,
-    phiFn_borelElem_mul_weyl_mul_borelElem_one_one, add_comm]
-
-theorem bumpFn_translate_disjoint (k : ℤ) {z : ℚ_[p]} (hz : (p : ℝ) ^ (-k) < ‖z‖) :
-    bumpFn p μ₁ μ₂ k (1 * lowerUnip p (-z)) = 0 ∧ bumpFn p μ₁ μ₂ k 1 = 1 ∧
-    bumpFn p μ₁ μ₂ k (lowerUnip p z * lowerUnip p (-z)) = 1 ∧ bumpFn p μ₁ μ₂ k (lowerUnip p z) = 0 := by
-  refine ⟨?_, bumpFn_one p μ₁ μ₂ k, ?_, ?_⟩
-  · rw [one_mul, bumpFn_lowerUnip, if_neg]
-    rw [norm_neg]
-    exact not_le.mpr hz
-  · rw [← lowerUnip_add, add_neg_cancel, lowerUnip_zero, bumpFn_one]
-  · rw [bumpFn_lowerUnip, if_neg (not_le.mpr hz)]
-
 end Translation
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
 
 section Levels
 
 variable (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
-
-open FLT.SmoothVectors in
-
-theorem weyl_mem_gl2CongruenceSubgroup_zero : weyl p ∈ gl2CongruenceSubgroup p 0 := by
-  rw [mem_gl2CongruenceSubgroup_iff, weyl_inv]
-  have h : ∀ i j, ‖((weyl p : Matrix (Fin 2) (Fin 2) ℚ_[p]) - 1) i j‖ ≤ (p : ℝ) ^ (-((0 : ℕ) : ℤ)) := by
-    intro i j
-    rw [show ((0 : ℕ) : ℤ) = 0 from rfl, neg_zero, zpow_zero, norm_sub_one_entry_le_one_iff, coe_weyl]
-    fin_cases i <;> fin_cases j <;> simp
-  exact ⟨h, h⟩
-
-open FLT.SmoothVectors in
-
-theorem phiFn_mul_of_mem_gl2CongruenceSubgroup (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂)
-    {s : ℤ} {m : ℕ} (hm1 : 1 ≤ m) (hms : -s ≤ (m : ℤ)) (hms' : 1 + s ≤ (m : ℤ))
-    (g : GL (Fin 2) ℚ_[p]) {κ : GL (Fin 2) ℚ_[p]} (hκ : κ ∈ gl2CongruenceSubgroup p m) :
-    phiFn p μ₁ μ₂ s (g * κ) = phiFn p μ₁ μ₂ s g := by
-  have hconj : weyl p * κ * (weyl p)⁻¹ ∈ gl2CongruenceSubgroup p m :=
-    conj_mem_gl2CongruenceSubgroup p (weyl_mem_gl2CongruenceSubgroup_zero p) hκ
-  rw [weyl_inv] at hconj
-  rw [phiFn_apply, phiFn_apply,
-    show g * κ * weyl p = g * weyl p * (weyl p * κ * weyl p) by
-      simp only [← mul_assoc]
-      rw [mul_assoc g (weyl p) (weyl p), weyl_mul_weyl, mul_one]]
-  exact bumpFn_mul_of_mem_gl2CongruenceSubgroup p μ₁ μ₂ h₁ h₂ hm1 (by omega) (by omega) _ hconj
-
-open FLT.SmoothVectors in
-theorem phiFn_mem_rightInvariantFunctions (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂)
-    {s : ℤ} {m : ℕ} (hm1 : 1 ≤ m) (hms : -s ≤ (m : ℤ)) (hms' : 1 + s ≤ (m : ℤ)) :
-    phiFn p μ₁ μ₂ s ∈ rightInvariantFunctions p (gl2CongruenceSubgroup p m) :=
-  (mem_rightInvariantFunctions_iff p).mpr fun _ hκ g =>
-    phiFn_mul_of_mem_gl2CongruenceSubgroup p μ₁ μ₂ h₁ h₂ hm1 hms hms' g hκ
 
 end Levels
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
@@ -2997,14 +2218,6 @@ section Bridge
 
 variable (p : ℕ) [Fact p.Prime]
 
-theorem lowerUnip_eq_lowerUnipotentR (y : ℚ_[p]) :
-    lowerUnip p y = LocalGL2.lowerUnipotentR (R := ℚ_[p]) y := rfl
-
-theorem lowerUnipotentInt_eq_lowerUnip (r : ℤ_[p]) :
-    LocalGL2.lowerUnipotentInt ℚ_[p] r = lowerUnip p (r : ℚ_[p]) := by
-  apply Units.ext
-  rw [LocalGL2.coe_lowerUnipotentInt, coe_lowerUnip, PadicInt.algebraMap_apply]
-
 end Bridge
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage"
 
@@ -3039,23 +2252,6 @@ theorem toFn_phiV_one (s : ℤ) : toFn p μ₁ μ₂ (phiV p μ₁ μ₂ h₁ h�
 theorem toFn_phiV_weyl (s : ℤ) : toFn p μ₁ μ₂ (phiV p μ₁ μ₂ h₁ h₂ s) (weyl p) = 1 := by
   rw [toFn_phiV, phiFn_weyl]
 
-theorem bumpV_ne_zero (k : ℤ) : bumpV p μ₁ μ₂ h₁ h₂ k ≠ 0 := by
-  intro h
-  have h1 := congrArg (fun v => toFn p μ₁ μ₂ v 1) h
-  simp only [toFn_bumpV_one] at h1
-  exact one_ne_zero h1
-
-theorem phiV_ne_zero (s : ℤ) : phiV p μ₁ μ₂ h₁ h₂ s ≠ 0 := by
-  intro h
-  have h1 := congrArg (fun v => toFn p μ₁ μ₂ v (weyl p)) h
-  simp only [toFn_phiV_weyl] at h1
-  exact one_ne_zero h1
-
-include h₁ h₂ in
-
-theorem exists_ne_zero : ∃ v : PSCarrier p μ₁ μ₂, v ≠ 0 :=
-  ⟨bumpV p μ₁ μ₂ h₁ h₂ 0, bumpV_ne_zero p μ₁ μ₂ h₁ h₂ 0⟩
-
 theorem weyl_smul_bumpV (k : ℤ) : weyl p • bumpV p μ₁ μ₂ h₁ h₂ k = phiV p μ₁ μ₂ h₁ h₂ (-k) :=
   ext p μ₁ μ₂ fun y => by rw [toFn_smul, toFn_bumpV, toFn_phiV, phiFn_apply, neg_neg]
 
@@ -3074,10 +2270,6 @@ theorem diagP_smul_phiV (s : ℤ) :
 theorem diagPw_smul_bumpV (k : ℤ) :
     diagPw p • bumpV p μ₁ μ₂ h₁ h₂ k = lawFactor p μ₁ μ₂ 1 (pUnit p) • bumpV p μ₁ μ₂ h₁ h₂ (k + 1) :=
   ext p μ₁ μ₂ fun y => by rw [toFn_smul, toFn_csmul, toFn_bumpV, toFn_bumpV, bumpFn_mul_diagPw]
-
-theorem diagPw_smul_phiV (s : ℤ) :
-    diagPw p • phiV p μ₁ μ₂ h₁ h₂ s = lawFactor p μ₁ μ₂ (pUnit p) 1 • phiV p μ₁ μ₂ h₁ h₂ (s + 1) :=
-  ext p μ₁ μ₂ fun y => by rw [toFn_smul, toFn_csmul, toFn_phiV, toFn_phiV, phiFn_mul_diagPw]
 
 theorem toFn_combo_one (a b : ℂ) (k s : ℤ) :
     toFn p μ₁ μ₂ (a • bumpV p μ₁ μ₂ h₁ h₂ k + b • phiV p μ₁ μ₂ h₁ h₂ s) 1 = a := by
@@ -3390,34 +2582,9 @@ def IsStable (W : Submodule ℂ (PSCarrier p μ₁ μ₂)) : Prop :=
 
 def gammaRatio : ℂ := (μ₁ (pUnit p) : ℂ) * ((μ₂ (pUnit p) : ℂ))⁻¹
 
-theorem gammaRatio_ne_zero : gammaRatio p μ₁ μ₂ ≠ 0 :=
-  mul_ne_zero (μ₁ (pUnit p)).ne_zero (inv_ne_zero (μ₂ (pUnit p)).ne_zero)
-
 section Driver
 
 variable (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂)
-
-theorem isIrreducibleGLRep_of_generation_of_extraction
-    (hgen : ∀ W : Submodule ℂ (PSCarrier p μ₁ μ₂), IsStable p μ₁ μ₂ W →
-      ∀ k : ℤ, bumpV p μ₁ μ₂ h₁ h₂ k ∈ W → W = ⊤)
-    (hext : ∀ W : Submodule ℂ (PSCarrier p μ₁ μ₂), IsStable p μ₁ μ₂ W →
-      (∀ k : ℤ, bumpV p μ₁ μ₂ h₁ h₂ k ∉ W) →
-      ∀ f ∈ W, toFn p μ₁ μ₂ f (weyl p) ≠ 0 → False) :
-    LocalNewvector.IsIrreducibleGLRep p (PSCarrier p μ₁ μ₂) := by
-  refine ⟨exists_ne_zero p μ₁ μ₂ h₁ h₂, fun W hW => ?_⟩
-  by_cases hbot : W = ⊥
-  · exact Or.inl hbot
-  · right
-    by_cases hex : ∃ k : ℤ, bumpV p μ₁ μ₂ h₁ h₂ k ∈ W
-    · obtain ⟨k, hk⟩ := hex
-      exact hgen W hW k hk
-    · obtain ⟨f, hfW, hfw⟩ := exists_mem_toFn_weyl_ne_zero p μ₁ μ₂ hW hbot
-      exact (hext W hW (fun k hk => hex ⟨k, hk⟩) f hfW hfw).elim
-
-theorem bumpV_mem_of_phiV_mem {W : Submodule ℂ (PSCarrier p μ₁ μ₂)} (hW : IsStable p μ₁ μ₂ W)
-    {s : ℤ} (hs : phiV p μ₁ μ₂ h₁ h₂ s ∈ W) : bumpV p μ₁ μ₂ h₁ h₂ (-s) ∈ W := by
-  rw [← weyl_smul_phiV]
-  exact hW _ _ hs
 
 theorem phiV_mem_of_bumpV_mem {W : Submodule ℂ (PSCarrier p μ₁ μ₂)} (hW : IsStable p μ₁ μ₂ W)
     {k : ℤ} (hk : bumpV p μ₁ μ₂ h₁ h₂ k ∈ W) : phiV p μ₁ μ₂ h₁ h₂ (-k) ∈ W := by
@@ -3449,34 +2616,10 @@ theorem extraction_coeff_eq_zero {W : Submodule ℂ (PSCarrier p μ₁ μ₂)} (
   exact hno (j - 1) (bumpV_mem_of_smul_mem p μ₁ μ₂ h₁ h₂ (sub_ne_zero.mpr hne)
     (extraction_step p μ₁ μ₂ h₁ h₂ hW hu hv hu_eq hv_eq))
 
-theorem weyl_testVector_mem {W : Submodule ℂ (PSCarrier p μ₁ μ₂)} (hW : IsStable p μ₁ μ₂ W)
-    {j : ℤ} {b c : ℂ} (hc : c ≠ 0) {v : PSCarrier p μ₁ μ₂} (hv : v ∈ W)
-    (hv_eq : v = b • bumpV p μ₁ μ₂ h₁ h₂ j + c • phiV p μ₁ μ₂ h₁ h₂ (j - 1)) :
-    (b * c⁻¹) • phiV p μ₁ μ₂ h₁ h₂ (-j) + bumpV p μ₁ μ₂ h₁ h₂ (1 - j) ∈ W := by
-  have hΞ : (b * c⁻¹) • bumpV p μ₁ μ₂ h₁ h₂ j + phiV p μ₁ μ₂ h₁ h₂ (j - 1) ∈ W := by
-    have := W.smul_mem c⁻¹ hv
-    rw [hv_eq, smul_add, smul_smul, smul_smul, inv_mul_cancel₀ hc, one_smul, mul_comm] at this
-    exact this
-  have hw := hW (weyl p) _ hΞ
-  rw [smul_add, smul_comm, weyl_smul_bumpV, weyl_smul_phiV, show -(j - 1) = 1 - j by ring] at hw
-  exact hw
-
 end Driver
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
 
 section Locus
-
-theorem locus_factorization (γ q : ℂ) : q * (γ - 1) ^ 2 - γ * (q - 1) ^ 2 = (q * γ - 1) * (γ - q) := by
-  ring
-
-theorem locus_ne_zero {γ : ℂ} (hγp : γ ≠ (p : ℂ)) (hγp' : γ ≠ ((p : ℂ))⁻¹) :
-    ((p : ℂ) * γ - 1) * (γ - p) ≠ 0 := by
-  have hp0 : (p : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (Nat.Prime.ne_zero Fact.out)
-  refine mul_ne_zero ?_ (sub_ne_zero.mpr hγp)
-  intro h
-  apply hγp'
-  rw [sub_eq_zero] at h
-  exact eq_inv_of_mul_eq_one_right h
 
 end Locus
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -3527,11 +2670,6 @@ def evalWeyl : PSCarrier p μ₁ μ₂ →ₗ[ℂ] ℂ where
 @[scoped simp] theorem evalWeyl_apply (f : PSCarrier p μ₁ μ₂) :
     evalWeyl p μ₁ μ₂ f = toFn p μ₁ μ₂ f (weyl p) := rfl
 
-theorem evalWeyl_surjective (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    Function.Surjective (evalWeyl p μ₁ μ₂) := fun c =>
-  ⟨c • phiV p μ₁ μ₂ h₁ h₂ 0, by
-    rw [map_smul, evalWeyl_apply, toFn_phiV_weyl, smul_eq_mul, mul_one]⟩
-
 end EvalWeyl
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
 
@@ -3548,33 +2686,10 @@ theorem ext_cells {f g : PSCarrier p μ₁ μ₂}
   · rw [hz, apply_borelElem_mul p μ₁ μ₂ (toFn_mem p μ₁ μ₂ f),
       apply_borelElem_mul p μ₁ μ₂ (toFn_mem p μ₁ μ₂ g), hw]
 
-theorem eq_zero_of_cells {f : PSCarrier p μ₁ μ₂}
-    (hN : ∀ y : ℚ_[p], toFn p μ₁ μ₂ f (lowerUnip p y) = 0)
-    (hw : toFn p μ₁ μ₂ f (weyl p) = 0) :
-    f = 0 :=
-  ext_cells p μ₁ μ₂ (fun y => (hN y).trans rfl) (hw.trans rfl)
-
 end ExtCells
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
 
 section TailVanishing
-
-theorem apply_lowerUnip_eq_zero_of_weyl_eq_zero
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂)
-    {f : GL (Fin 2) ℚ_[p] → ℂ} (hf : f ∈ principalSeries p μ₁ μ₂)
-    {m : ℕ} (hm : ∀ (x : GL (Fin 2) ℚ_[p]) (z : ℚ_[p]), ‖z‖ ≤ (p : ℝ) ^ (-(m : ℤ)) →
-      f (x * borelElem p 1 1 z) = f x)
-    (hw : f (weyl p) = 0) {y : ℚ_[p]} (hy : (p : ℝ) ^ (m : ℤ) ≤ ‖y‖) :
-    f (lowerUnip p y) = 0 := by
-  have hy0 : y ≠ 0 := by
-    rintro rfl; simp only [norm_zero] at hy
-    have hp : (0 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out (p := p.Prime)).pos
-    exact absurd hy (not_le.mpr (zpow_pos hp _))
-  have hz0 : ‖(0 : ℚ_[p])‖ < ‖y‖ := by
-    simp only [norm_zero]; exact norm_pos_iff.mpr hy0
-  have := P6B.tail_summand p μ₁ μ₂ hf h₁ h₂ hm hy0 hy hz0
-  rw [add_zero] at this
-  rw [this, hw, mul_zero]
 
 end TailVanishing
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -3612,11 +2727,6 @@ theorem bumpV_mem_of_bumpV_mem {W : Submodule ℂ (PSCarrier p μ₁ μ₂)} (hW
     | succ n ih =>
         have : k₀ - ↑(n + 1) = (k₀ - ↑n) - 1 := by push_cast; ring
         exact this ▸ bumpV_pred_mem p μ₁ μ₂ h₁ h₂ hW ih
-
-theorem lowerUnip_smul_bumpV_mem {W : Submodule ℂ (PSCarrier p μ₁ μ₂)} (hW : IsStable p μ₁ μ₂ W)
-    {k₀ : ℤ} (hk₀ : bumpV p μ₁ μ₂ h₁ h₂ k₀ ∈ W) (z : ℚ_[p]) (k : ℤ) :
-    lowerUnip p z • bumpV p μ₁ μ₂ h₁ h₂ k ∈ W :=
-  hW _ _ (bumpV_mem_of_bumpV_mem p μ₁ μ₂ h₁ h₂ hW hk₀ k)
 
 end WInclusions
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -3853,10 +2963,6 @@ scoped instance finite_quotient_lowerUnipSubgroup (a : ℤ) :
   rw [card_quotient_lowerUnipSubgroup]
   exact Nat.Prime.ne_zero Fact.out
 
-theorem index_lowerUnipSubgroup (a : ℤ) :
-    ((lowerUnipSubgroup p a).subgroupOf (lowerUnipSubgroup p (a - 1))).index = p := by
-  rw [Subgroup.index_eq_card, card_quotient_lowerUnipSubgroup]
-
 theorem mk_eq_one_iff {a : ℤ} (k : ↥(lowerUnipSubgroup p (a - 1))) :
     (QuotientGroup.mk k : ↥(lowerUnipSubgroup p (a - 1)) ⧸
         (lowerUnipSubgroup p a).subgroupOf (lowerUnipSubgroup p (a - 1)))
@@ -3949,14 +3055,6 @@ theorem p_mul_tailAt_neg_one : (p : ℂ) * tailAt p μ₁ μ₂ (-1) = gammaRati
     inv_inv, Complex.ofReal_natCast, gammaRatio]
   field_simp
 
-theorem p_mul_tailAt_sub_one (n : ℤ) :
-    (p : ℂ) * tailAt p μ₁ μ₂ (n - 1) = gammaRatio p μ₁ μ₂ * tailAt p μ₁ μ₂ n := by
-  rw [sub_eq_add_neg, tailAt_add, mul_left_comm, p_mul_tailAt_neg_one, mul_comm]
-
-theorem p_mul_tailAt_mul_tailAt (j : ℤ) :
-    (p : ℂ) * (tailAt p μ₁ μ₂ (j - 1) * tailAt p μ₁ μ₂ (-j)) = gammaRatio p μ₁ μ₂ := by
-  rw [← tailAt_add, show j - 1 + -j = -1 by ring, p_mul_tailAt_neg_one]
-
 theorem norm_pUnit_zpow (n : ℤ) : ‖((pUnit p ^ n : ℚ_[p]ˣ) : ℚ_[p])‖ = (p : ℝ) ^ (-n) := by
   rw [Units.val_zpow_eq_zpow_val, norm_zpow, norm_pUnit, inv_zpow', ]
 
@@ -3966,9 +3064,6 @@ theorem tailChar_eq_tailAt (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p 
   refine tailChar_eq_of_norm_eq p μ₁ μ₂ h₁ h₂ ?_
   rw [Units.val_mk0, hy, norm_pUnit_zpow, neg_sub]
 
-theorem mu_neg_one_mul_self : (μ₁ (-1) : ℂ) * (μ₁ (-1) : ℂ) = 1 := by
-  rw [← Units.val_mul, ← map_mul, neg_one_mul, neg_neg, map_one, Units.val_one]
-
 end Constants
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
 
@@ -3977,18 +3072,6 @@ def ShellRec : Prop :=
     (∀ y : ℚ_[p], ‖y‖ = (p : ℝ) ^ (1 - a) → toFn p μ₁ μ₂ f (lowerUnip p y) = c) →
     toFn p μ₁ μ₂ (P6B.avgOp p μ₁ μ₂ (a - 1) f) 1
       = (p : ℂ)⁻¹ * toFn p μ₁ μ₂ (P6B.avgOp p μ₁ μ₂ a f) 1 + (1 - (p : ℂ)⁻¹) * c
-
-theorem locus_of_shell_equations {γ P u fw If β Tf Tj : ℂ} (hfw : fw ≠ 0)
-    (hu : u * u = 1) (hβ : β * fw = If) (hTT : P * (Tf * Tj) = γ)
-    (E1 : (γ - 1) * If = (P - 1) * (u * Tf * fw))
-    (E4 : γ - 1 = β * (P - 1) * u * Tj) :
-    P * (γ - 1) ^ 2 - γ * (P - 1) ^ 2 = 0 := by
-  have key : (P * (γ - 1) ^ 2 - γ * (P - 1) ^ 2) * fw = 0 := by
-    linear_combination (P * (γ - 1) * fw) * E4 + (P * (γ - 1) * (P - 1) * u * Tj) * hβ
-      + (P * (P - 1) * u * Tj) * E1 + ((P - 1) ^ 2 * u ^ 2 * fw) * hTT + ((P - 1) ^ 2 * γ * fw) * hu
-  rcases mul_eq_zero.mp key with h | h
-  · exact h
-  · exact (hfw h).elim
 
 end PSCarrier
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -4534,47 +3617,8 @@ theorem E1 (hW : IsStable p μ₁ μ₂ W) (hno : ∀ k : ℤ, bumpV p μ₁ μ�
     rw [combo_def, ← hv_eq]; exact hv
   exact combo_relation p μ₁ μ₂ h₁ h₂ hW hno hv'
 
-theorem hext (hγp : gammaRatio p μ₁ μ₂ ≠ (p : ℂ)) (hγp' : gammaRatio p μ₁ μ₂ ≠ ((p : ℂ))⁻¹)
-    (W : Submodule ℂ (PSCarrier p μ₁ μ₂)) (hW : IsStable p μ₁ μ₂ W)
-    (hno : ∀ k : ℤ, bumpV p μ₁ μ₂ h₁ h₂ k ∉ W)
-    (f : PSCarrier p μ₁ μ₂) (hf : f ∈ W) (hfw : toFn p μ₁ μ₂ f (weyl p) ≠ 0) : False := by
-  obtain ⟨m, hm⟩ := P6B.exists_right_unipotent_level p μ₁ μ₂ f
-  have hjm : -(m : ℤ) ≤ -(m : ℤ) := le_rfl
-
-  have hE1 := E1 p μ₁ μ₂ h₁ h₂ hW hno hf hm hjm
-
-  have hv : P6B.avgOp p μ₁ μ₂ (-(m : ℤ)) f ∈ W :=
-    ekAverage_mem_of_invariant p (lowerUnipSubgroup p (-(m : ℤ))) W hW hf
-      (forall_finite_quotient_stabilizer_lowerUnipSubgroup p (-(m : ℤ)) f)
-  have hv_eq := P6B.avgOp_eq_smul_psiM_add_smul_phiM p μ₁ μ₂ h₁ h₂ f hm hjm
-  have hg := weyl_testVector_mem p μ₁ μ₂ h₁ h₂ hW hfw hv hv_eq
-
-  have hg' : combo p μ₁ μ₂ h₁ h₂ (1 - -(m : ℤ)) 1
-      (toFn p μ₁ μ₂ (P6B.avgOp p μ₁ μ₂ (-(m : ℤ)) f) 1 * (toFn p μ₁ μ₂ f (weyl p))⁻¹) ∈ W := by
-    rw [combo_def, one_smul, add_comm, show (1 : ℤ) - -(m : ℤ) - 1 = -(-(m : ℤ)) by ring]
-    exact hg
-  have hE4 := combo_relation p μ₁ μ₂ h₁ h₂ hW hno hg'
-  rw [show (1 : ℤ) - -(m : ℤ) - 1 = -(-(m : ℤ)) by ring] at hE4
-
-  have hβ : toFn p μ₁ μ₂ (P6B.avgOp p μ₁ μ₂ (-(m : ℤ)) f) 1 * (toFn p μ₁ μ₂ f (weyl p))⁻¹
-      * toFn p μ₁ μ₂ f (weyl p) = toFn p μ₁ μ₂ (P6B.avgOp p μ₁ μ₂ (-(m : ℤ)) f) 1 :=
-    inv_mul_cancel_right₀ hfw _
-  have hloc := locus_of_shell_equations hfw (mu_neg_one_mul_self p μ₁) hβ
-    (p_mul_tailAt_mul_tailAt p μ₁ μ₂ (-(m : ℤ))) (by linear_combination hE1)
-    (by linear_combination hE4)
-  rw [locus_factorization] at hloc
-  exact locus_ne_zero p hγp hγp' hloc
-
 end Master
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
-
-theorem isIrreducibleGLRep_of_isUnramified_of_generation
-    (hgen : ∀ W : Submodule ℂ (PSCarrier p μ₁ μ₂), IsStable p μ₁ μ₂ W →
-      ∀ k : ℤ, bumpV p μ₁ μ₂ h₁ h₂ k ∈ W → W = ⊤)
-    (hγp : gammaRatio p μ₁ μ₂ ≠ (p : ℂ)) (hγp' : gammaRatio p μ₁ μ₂ ≠ ((p : ℂ))⁻¹) :
-    LocalNewvector.IsIrreducibleGLRep p (PSCarrier p μ₁ μ₂) :=
-  isIrreducibleGLRep_of_generation_of_extraction p μ₁ μ₂ h₁ h₂ hgen
-    (fun W hW hno f hf hfw => hext p μ₁ μ₂ h₁ h₂ hγp hγp' W hW hno f hf hfw)
 
 end PSCarrier
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -4972,15 +4016,6 @@ open LocalNewvector
 variable (p : ℕ) [Fact p.Prime] (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
 variable (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂)
 
-theorem stabilizer_bumpV_ball {k M : ℤ} (hkM : k ≤ M) :
-    lowerUnipSubgroup p M
-      ≤ MulAction.stabilizer (GL (Fin 2) ℚ_[p]) (bumpV p μ₁ μ₂ h₁ h₂ k) := by
-  have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  rintro g ⟨z, hz, rfl⟩
-  rw [MulAction.mem_stabilizer_iff]
-  refine (lowerUnip_smul_bumpV_eq_self_iff p μ₁ μ₂ h₁ h₂ k z).mpr ?_
-  exact hz.trans (zpow_le_zpow_right₀ (le_of_lt hp1) (by omega))
-
 theorem toFn_bumpV_self_ball (k : ℤ) :
     toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ k (bumpV p μ₁ μ₂ h₁ h₂ k)) 1 = 1 := by
   refine toFn_avgOp_eq_of_const p μ₁ μ₂ k (bumpV p μ₁ μ₂ h₁ h₂ k)
@@ -5004,14 +4039,6 @@ theorem toFn_avgOp_bumpV_pred (k : ℤ) :
   rw [toFn_bumpV_self_ball p μ₁ μ₂ h₁ h₂ k] at h
   rw [h, mul_one, mul_zero, add_zero]
 
-theorem toFn_avgOp_bumpV_pred2 (k : ℤ) :
-    toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ (k - 2) (bumpV p μ₁ μ₂ h₁ h₂ k)) 1
-      = (p : ℂ)⁻¹ * (p : ℂ)⁻¹ := by
-  have h := shell_recursion p μ₁ μ₂ h₁ h₂ (bumpV p μ₁ μ₂ h₁ h₂ k) (k - 1) 0
-    (toFn_bumpV_shell_zero p μ₁ μ₂ h₁ h₂ (by omega))
-  rw [toFn_avgOp_bumpV_pred p μ₁ μ₂ h₁ h₂ k] at h
-  rw [show k - 2 = k - 1 - 1 by ring, h, mul_zero, add_zero]
-
 theorem sharpLAt_one_bumpV_zero :
     sharpLAt p μ₁ μ₂ 1 (bumpV p μ₁ μ₂ h₁ h₂ 0) = 1 := by
   have hpne := natCast_p_ne_zero p
@@ -5020,131 +4047,6 @@ theorem sharpLAt_one_bumpV_zero :
     toFn_avgOp_bumpV_pred p μ₁ μ₂ h₁ h₂ 0,
     show ((1 : ℕ) : ℤ) = 1 by norm_num, zpow_one]
   field_simp
-
-theorem sharpLAt_one_bumpV_one :
-    sharpLAt p μ₁ μ₂ 1 (bumpV p μ₁ μ₂ h₁ h₂ 1) = (p : ℂ)⁻¹ := by
-  have hpne := natCast_p_ne_zero p
-  rw [sharpLAt, toFn_bumpV_weyl, mul_zero, add_zero,
-    show (-(1 : ℕ) : ℤ) = (1 : ℤ) - 2 by norm_num,
-    toFn_avgOp_bumpV_pred2 p μ₁ μ₂ h₁ h₂ 1,
-    show ((1 : ℕ) : ℤ) = 1 by norm_num, zpow_one]
-  field_simp
-
-def kerVec : PSCarrier p μ₁ μ₂ :=
-  bumpV p μ₁ μ₂ h₁ h₂ 0 - (p : ℂ) • bumpV p μ₁ μ₂ h₁ h₂ 1
-
-theorem toFn_kerVec (x : GL (Fin 2) ℚ_[p]) :
-    toFn p μ₁ μ₂ (kerVec p μ₁ μ₂ h₁ h₂) x
-      = toFn p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 0) x
-        - (p : ℂ) * toFn p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 1) x := by
-  have h := map_sub (evalLin p μ₁ μ₂ x) (bumpV p μ₁ μ₂ h₁ h₂ 0)
-    ((p : ℂ) • bumpV p μ₁ μ₂ h₁ h₂ 1)
-  have h2 := map_smul (evalLin p μ₁ μ₂ x) (p : ℂ) (bumpV p μ₁ μ₂ h₁ h₂ 1)
-  rw [h2] at h
-  exact h
-
-theorem kerVec_ne_zero : kerVec p μ₁ μ₂ h₁ h₂ ≠ 0 := by
-  have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  intro h0
-  have hval := toFn_kerVec p μ₁ μ₂ h₁ h₂ (lowerUnip p 1)
-  rw [h0] at hval
-  rw [toFn_bumpV, toFn_bumpV, bumpFn_lowerUnip, bumpFn_lowerUnip, norm_one] at hval
-  rw [if_pos (by norm_num), if_neg (by
-    rw [zpow_neg_one]
-    exact not_le.mpr ((inv_lt_one₀ (lt_trans one_pos hp1)).mpr hp1))] at hval
-  have : toFn p μ₁ μ₂ (0 : PSCarrier p μ₁ μ₂) (lowerUnip p 1) = 0 :=
-    map_zero (evalLin p μ₁ μ₂ (lowerUnip p 1))
-  rw [this] at hval
-  simp at hval
-
-theorem stabilizer_kerVec_ball :
-    lowerUnipSubgroup p 1
-      ≤ MulAction.stabilizer (GL (Fin 2) ℚ_[p]) (kerVec p μ₁ μ₂ h₁ h₂) := by
-  intro g hg
-  have h0 := stabilizer_bumpV_ball p μ₁ μ₂ h₁ h₂ (k := 0) (M := 1) (by norm_num) hg
-  have h1 := stabilizer_bumpV_ball p μ₁ μ₂ h₁ h₂ (k := 1) (M := 1) le_rfl hg
-  rw [MulAction.mem_stabilizer_iff] at h0 h1 ⊢
-  rw [kerVec, smul_sub, smul_comm, h0, h1]
-
-theorem toFn_avgOp_kerVec :
-    toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ (-1) (kerVec p μ₁ μ₂ h₁ h₂)) 1 = 0 := by
-  classical
-  haveI : Finite (↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1))) :=
-    finite_lowerUnipSubgroup_quotient p μ₁ μ₂ h₁ h₂ (-1) 1
-  haveI : Fintype (↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1))) := Fintype.ofFinite _
-  haveI : Nonempty (↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1))) :=
-    ⟨QuotientGroup.mk 1⟩
-  have hNpos : 0 < Nat.card (↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1))) := Nat.card_pos
-  have hNne : (Nat.card (↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1))) : ℂ) ≠ 0 :=
-    Nat.cast_ne_zero.mpr hNpos.ne'
-  have hpne := natCast_p_ne_zero p
-  have hk := toFn_avgOp_one_eq_sum p μ₁ μ₂ (kerVec p μ₁ μ₂ h₁ h₂)
-    (stabilizer_kerVec_ball p μ₁ μ₂ h₁ h₂) (-1)
-  have hb0 := toFn_avgOp_one_eq_sum p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 0)
-    (stabilizer_bumpV_ball p μ₁ μ₂ h₁ h₂ (k := 0) (M := 1) (by norm_num)) (-1)
-  have hb1 := toFn_avgOp_one_eq_sum p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 1)
-    (stabilizer_bumpV_ball p μ₁ μ₂ h₁ h₂ (k := 1) (M := 1) le_rfl) (-1)
-  have hI0 : toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ (-1) (bumpV p μ₁ μ₂ h₁ h₂ 0)) 1 = (p : ℂ)⁻¹ := by
-    have := toFn_avgOp_bumpV_pred p μ₁ μ₂ h₁ h₂ 0
-    rwa [show (0 : ℤ) - 1 = -1 by ring] at this
-  have hI1 : toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ (-1) (bumpV p μ₁ μ₂ h₁ h₂ 1)) 1
-      = (p : ℂ)⁻¹ * (p : ℂ)⁻¹ := by
-    have := toFn_avgOp_bumpV_pred2 p μ₁ μ₂ h₁ h₂ 1
-    rwa [show (1 : ℤ) - 2 = -1 by ring] at this
-  set N := Nat.card (↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1))) with hNdef
-  set S0 := ∑ x : ↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1)),
-      toFn p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 0)
-        ((Quotient.out x : ↥(lowerUnipSubgroup p (-1))) : GL (Fin 2) ℚ_[p]) with hS0def
-  set S1 := ∑ x : ↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1)),
-      toFn p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 1)
-        ((Quotient.out x : ↥(lowerUnipSubgroup p (-1))) : GL (Fin 2) ℚ_[p]) with hS1def
-  have e0 : (N : ℂ)⁻¹ * S0 = (p : ℂ)⁻¹ := hb0.symm.trans hI0
-  have e1 : (N : ℂ)⁻¹ * S1 = (p : ℂ)⁻¹ * (p : ℂ)⁻¹ := hb1.symm.trans hI1
-  have hsum : (∑ x : ↥(lowerUnipSubgroup p (-1)) ⧸
-      (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1)),
-      toFn p μ₁ μ₂ (kerVec p μ₁ μ₂ h₁ h₂)
-        ((Quotient.out x : ↥(lowerUnipSubgroup p (-1))) : GL (Fin 2) ℚ_[p]))
-      = S0 - (p : ℂ) * S1 := by
-    calc (∑ x : ↥(lowerUnipSubgroup p (-1)) ⧸
-        (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1)),
-        toFn p μ₁ μ₂ (kerVec p μ₁ μ₂ h₁ h₂)
-          ((Quotient.out x : ↥(lowerUnipSubgroup p (-1))) : GL (Fin 2) ℚ_[p]))
-        = ∑ x : ↥(lowerUnipSubgroup p (-1)) ⧸
-            (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1)),
-            (toFn p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 0)
-              ((Quotient.out x : ↥(lowerUnipSubgroup p (-1))) : GL (Fin 2) ℚ_[p])
-            - (p : ℂ) * toFn p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 1)
-              ((Quotient.out x : ↥(lowerUnipSubgroup p (-1))) : GL (Fin 2) ℚ_[p])) :=
-          Finset.sum_congr rfl fun x _ => toFn_kerVec p μ₁ μ₂ h₁ h₂ _
-      _ = S0 - ∑ x : ↥(lowerUnipSubgroup p (-1)) ⧸
-            (lowerUnipSubgroup p (1 : ℤ)).subgroupOf (lowerUnipSubgroup p (-1)),
-            (p : ℂ) * toFn p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 1)
-              ((Quotient.out x : ↥(lowerUnipSubgroup p (-1))) : GL (Fin 2) ℚ_[p]) := by
-          rw [Finset.sum_sub_distrib]
-      _ = S0 - (p : ℂ) * S1 := by rw [← Finset.mul_sum]
-  rw [hk, hsum]
-  have hS0v : S0 = (N : ℂ) * (p : ℂ)⁻¹ := by
-    have h := congrArg (fun t => (N : ℂ) * t) e0
-    simpa [mul_inv_cancel_left₀ hNne] using h
-  have hS1v : S1 = (N : ℂ) * ((p : ℂ)⁻¹ * (p : ℂ)⁻¹) := by
-    have h := congrArg (fun t => (N : ℂ) * t) e1
-    simpa [mul_inv_cancel_left₀ hNne] using h
-  rw [hS0v, hS1v]
-  field_simp
-  ring
-
-theorem sharpLAt_one_kerVec : sharpLAt p μ₁ μ₂ 1 (kerVec p μ₁ μ₂ h₁ h₂) = 0 := by
-  rw [sharpLAt, show (-(1 : ℕ) : ℤ) = -1 by norm_num, toFn_avgOp_kerVec p μ₁ μ₂ h₁ h₂,
-    mul_zero, zero_add, toFn_kerVec p μ₁ μ₂ h₁ h₂, toFn_bumpV_weyl, toFn_bumpV_weyl,
-    mul_zero, sub_zero, mul_zero]
 
 end P6B
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -5407,11 +4309,6 @@ theorem lawFactor_one_unit {u : ℚ_[p]ˣ} (hu : ‖(u : ℚ_[p])‖ = 1) :
   rw [lawFactor, map_one, Units.val_one, one_mul, halfModulus_eq_one_of_norm_eq_one p (norm_unit_one p) hu,
     mul_one]
 
-theorem mu_mul_tailChar_of_norm_eq_one {u : ℚ_[p]ˣ} (hu : ‖(u : ℚ_[p])‖ = 1) :
-    (μ₁ u : ℂ) * tailChar p μ₁ μ₂ u = (μ₂ u : ℂ) := by
-  rw [tailChar, hu, Complex.ofReal_one, inv_one, mul_one, mul_comm, mul_assoc,
-    inv_mul_cancel₀ (μ₁ u).ne_zero, mul_one]
-
 end FLT.PrincipalSeriesGL2Padic
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -5510,12 +4407,6 @@ def conjU (hu : ‖(u : ℚ_[p])‖ = 1) {j : ℤ} (g : ↥(lowerUnipSubgroup p 
 theorem coe_conjU (hu : ‖(u : ℚ_[p])‖ = 1) {j : ℤ} (g : ↥(lowerUnipSubgroup p j)) :
     ((conjU p hu g : ↥(lowerUnipSubgroup p j)) : GL (Fin 2) ℚ_[p])
       = (diagU p u)⁻¹ * (g : GL (Fin 2) ℚ_[p]) * diagU p u := rfl
-
-theorem conjU_mul (hu : ‖(u : ℚ_[p])‖ = 1) {j : ℤ} (a b : ↥(lowerUnipSubgroup p j)) :
-    conjU p hu (a * b) = conjU p hu a * conjU p hu b := by
-  apply Subtype.ext
-  rw [coe_conjU, Subgroup.coe_mul, Subgroup.coe_mul, coe_conjU, coe_conjU]
-  group
 
 theorem diagU_mul (u v : ℚ_[p]ˣ) : diagU p u * diagU p v = diagU p (u * v) := by
   ext i j
@@ -6020,20 +4911,6 @@ theorem weyl_smul_weyl_smul (f : PSCarrier p μ₁ μ₂) :
     weyl p • (weyl p • f) = f := by
   rw [smul_smul, weyl_mul_weyl, one_smul]
 
-theorem toFn_avgOp_weyl_smul_of_upperLevel (f : PSCarrier p μ₁ μ₂) {mup : ℕ}
-    (hup : UpperLevel p μ₁ μ₂ mup f) {j : ℤ} (hj : (mup : ℤ) ≤ j) :
-    toFn p μ₁ μ₂ (avgOp p μ₁ μ₂ j (weyl p • f)) 1 = toFn p μ₁ μ₂ f (weyl p) := by
-  have hp1 : (1 : ℝ) < (p : ℝ) := by exact_mod_cast (Fact.out : p.Prime).one_lt
-  refine toFn_avgOp_eq_of_const p μ₁ μ₂ j (weyl p • f)
-    (forall_finite_quotient_stabilizer_lowerUnipSubgroup p j (weyl p • f)) ?_
-  intro k
-  obtain ⟨y, hy, hk⟩ := k.2
-  have hsm : toFn p μ₁ μ₂ (weyl p • f) (1 * (k : GL (Fin 2) ℚ_[p]))
-      = toFn p μ₁ μ₂ f ((k : GL (Fin 2) ℚ_[p]) * weyl p) := by
-    rw [one_mul]; rfl
-  rw [hsm, ← hk, lowerUnip_mul_weyl]
-  exact hup (weyl p) y (hy.trans (zpow_le_zpow_right₀ (le_of_lt hp1) (by omega)))
-
 end P6B
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
 
@@ -6116,9 +4993,6 @@ def quotProj {j M M' : ℤ} (hMM' : M ≤ M') :
   Quotient.map' id (fun a b hab => by
     rw [QuotientGroup.leftRel_apply] at hab ⊢
     exact Subgroup.subgroupOf_mono _ (lowerUnipSubgroup_antitone p hMM') hab)
-
-theorem quotProj_mk {j M M' : ℤ} (hMM' : M ≤ M') (a : ↥(lowerUnipSubgroup p j)) :
-    quotProj p hMM' (QuotientGroup.mk a) = QuotientGroup.mk a := rfl
 
 theorem sum_refine {j M M' : ℤ} (hjM : j ≤ M) (hMM' : M ≤ M')
     [Fintype (↥(lowerUnipSubgroup p j) ⧸
@@ -7235,23 +6109,6 @@ theorem upperLevel_bumpV {k : ℤ} {m : ℕ} (hm1 : 1 ≤ m) (hmk : k ≤ (m : �
   exact bumpFn_mul_of_mem_gl2CongruenceSubgroup p μ₁ μ₂ h₁ h₂ hm1 hmk hmk' x
     (borelElem_one_one_mem_gl2CongruenceSubgroup p hm1 hz)
 
-variable {h₁ : IsUnramified p μ₁} {h₂ : IsUnramified p μ₂} in
-theorem upperLevel_kerVec : UpperLevel p μ₁ μ₂ 1 (kerVec p μ₁ μ₂ h₁ h₂) := by
-  have hker : kerVec p μ₁ μ₂ h₁ h₂
-      = bumpV p μ₁ μ₂ h₁ h₂ 0 + (-(p : ℂ)) • bumpV p μ₁ μ₂ h₁ h₂ 1 := by
-    rw [kerVec, neg_smul, ← sub_eq_add_neg]
-  rw [hker]
-  exact upperLevel_add p μ₁ μ₂
-    (upperLevel_bumpV p μ₁ μ₂ le_rfl (by norm_num) (by norm_num))
-    (upperLevel_csmul p μ₁ μ₂ _
-      (upperLevel_bumpV p μ₁ μ₂ le_rfl (by norm_num) (by norm_num)))
-
-theorem sharpL_kerVec (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    sharpL p μ₁ μ₂ (kerVec p μ₁ μ₂ h₁ h₂) = 0 := by
-  rw [sharpL_eq p μ₁ μ₂ hγ h₁ h₂ _ (upperLevel_kerVec p μ₁ μ₂),
-    sharpLAt_one_kerVec p μ₁ μ₂ h₁ h₂]
-
 theorem sharpL_bumpV_zero (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
     (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
     sharpL p μ₁ μ₂ (bumpV p μ₁ μ₂ h₁ h₂ 0) = 1 := by
@@ -7435,15 +6292,6 @@ theorem isStable_sharpKer (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
   rw [mem_sharpKer_iff] at hf ⊢
   rw [hc f, hf, mul_zero]
 
-theorem sharpKer_ne_bot (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
-    sharpKer p μ₁ μ₂ hγ h₁ h₂ ≠ ⊥ := by
-  intro hbot
-  have hmem : kerVec p μ₁ μ₂ h₁ h₂ ∈ sharpKer p μ₁ μ₂ hγ h₁ h₂ :=
-    (mem_sharpKer_iff p μ₁ μ₂ hγ h₁ h₂ _).mpr (sharpL_kerVec p μ₁ μ₂ hγ h₁ h₂)
-  rw [hbot, Submodule.mem_bot] at hmem
-  exact kerVec_ne_zero p μ₁ μ₂ h₁ h₂ hmem
-
 theorem sharpKer_ne_top (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
     (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) :
     sharpKer p μ₁ μ₂ hγ h₁ h₂ ≠ ⊤ := by
@@ -7453,16 +6301,6 @@ theorem sharpKer_ne_top (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
     exact Submodule.mem_top
   rw [mem_sharpKer_iff, sharpL_bumpV_zero p μ₁ μ₂ hγ h₁ h₂] at hmem
   exact one_ne_zero hmem
-
-theorem not_isIrreducibleGLRep_of_gammaRatio_inv
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂)
-    (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹) :
-    ¬ LocalNewvector.IsIrreducibleGLRep p (PSCarrier p μ₁ μ₂) := by
-  rintro ⟨-, hdich⟩
-  rcases hdich (sharpKer p μ₁ μ₂ hγ h₁ h₂) (isStable_sharpKer p μ₁ μ₂ hγ h₁ h₂)
-    with hbot | htop
-  · exact sharpKer_ne_bot p μ₁ μ₂ hγ h₁ h₂ hbot
-  · exact sharpKer_ne_top p μ₁ μ₂ hγ h₁ h₂ htop
 
 end P6B
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"
@@ -8078,10 +6916,6 @@ section LinAlg
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V]
 
-theorem ker_inf_eq_of_forall_eq_zero (L : V →ₗ[ℂ] ℂ) (F : Submodule ℂ V)
-    (h : ∀ v ∈ F, L v = 0) : LinearMap.ker L ⊓ F = F :=
-  inf_eq_right.mpr fun v hv => LinearMap.mem_ker.mpr (h v hv)
-
 theorem finrank_ker_inf_add_one (L : V →ₗ[ℂ] ℂ) (F : Submodule ℂ V) [FiniteDimensional ℂ ↥F]
     {v : V} (hv : v ∈ F) (hLv : L v ≠ 0) :
     Module.finrank ℂ ↥(LinearMap.ker L ⊓ F) + 1 = Module.finrank ℂ ↥F := by
@@ -8103,12 +6937,6 @@ theorem finrank_ker_inf_add_one (L : V →ₗ[ℂ] ℂ) (F : Submodule ℂ V) [F
   have hfr : Module.finrank ℂ ↥(LinearMap.range L') = 1 := by
     rw [hrange, finrank_top, Module.finrank_self]
   have hrn := LinearMap.finrank_range_add_finrank_ker L'
-  omega
-
-theorem finrank_ker_inf_eq_sub_one (L : V →ₗ[ℂ] ℂ) (F : Submodule ℂ V) [FiniteDimensional ℂ ↥F]
-    {v : V} (hv : v ∈ F) (hLv : L v ≠ 0) :
-    Module.finrank ℂ ↥(LinearMap.ker L ⊓ F) = Module.finrank ℂ ↥F - 1 := by
-  have h := finrank_ker_inf_add_one L F hv hLv
   omega
 
 end LinAlg
@@ -8588,42 +7416,9 @@ def StUniq : Prop :=
     (hγ : gammaRatio p ν₁ ν₂ = (p : ℂ)⁻¹) (W : Submodule ℂ (PSCarrier p ν₁ ν₂)),
     (∀ g : GL (Fin 2) ℚ_[p], ∀ v ∈ W, g • v ∈ W) → W ≠ ⊥ → W ≠ ⊤ → W = sharpKer p ν₁ ν₂ hγ hn₁ hn₂
 
-theorem isUnramified_one : IsUnramified p (1 : ℚ_[p]ˣ →* ℂˣ) := fun _ _ => rfl
-
-theorem transport₂ {α₁ α₂ β₁ β₂ : ℚ_[p]ˣ →* ℂˣ} (P : (ℚ_[p]ˣ →* ℂˣ) → (ℚ_[p]ˣ →* ℂˣ) → Prop)
-    (e₁ : α₁ = β₁) (e₂ : α₂ = β₂) (h : P α₁ α₂) : P β₁ β₂ := by
-  subst e₁; subst e₂; exact h
-
 section Unram
 
 variable (μ₁ μ₂ : ℚ_[p]ˣ →* ℂˣ)
-
-theorem isStable_bot :
-    ∀ g : GL (Fin 2) ℚ_[p], ∀ v ∈ (⊥ : Submodule ℂ (PSCarrier p μ₁ μ₂)),
-      g • v ∈ (⊥ : Submodule ℂ (PSCarrier p μ₁ μ₂)) := by
-  intro g v hv
-  rw [Submodule.mem_bot] at hv ⊢
-  rw [hv, smul_zero]
-
-theorem isStable_top :
-    ∀ g : GL (Fin 2) ℚ_[p], ∀ v ∈ (⊤ : Submodule ℂ (PSCarrier p μ₁ μ₂)),
-      g • v ∈ (⊤ : Submodule ℂ (PSCarrier p μ₁ μ₂)) :=
-  fun _ _ _ => Submodule.mem_top
-
-theorem isStable_iff_of_stUniq (hU : StUniq p) (hγ : gammaRatio p μ₁ μ₂ = (p : ℂ)⁻¹)
-    (h₁ : IsUnramified p μ₁) (h₂ : IsUnramified p μ₂) (W : Submodule ℂ (PSCarrier p μ₁ μ₂)) :
-    (∀ g : GL (Fin 2) ℚ_[p], ∀ v ∈ W, g • v ∈ W) ↔ (W = ⊥ ∨ W = sharpKer p μ₁ μ₂ hγ h₁ h₂ ∨ W = ⊤) := by
-  constructor
-  · intro hW
-    by_cases hb : W = ⊥
-    · exact Or.inl hb
-    by_cases ht : W = ⊤
-    · exact Or.inr (Or.inr ht)
-    exact Or.inr (Or.inl (hU μ₁ μ₂ h₁ h₂ hγ W hW hb ht))
-  · rintro (rfl | rfl | rfl)
-    · exact isStable_bot p μ₁ μ₂
-    · exact isStable_sharpKer p μ₁ μ₂ hγ h₁ h₂
-    · exact isStable_top p μ₁ μ₂
 
 end Unram
 p2m_reactivate "P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.LocalGL2 P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.PrincipalSeriesGL2Padic.PSCarrier P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.FLT.EKAverage P2MW.S_LocalNewvector_PSCarrier_existsUnique_mem_inf_fixedSubmodule_padicK1_one_of_stable.P6B"

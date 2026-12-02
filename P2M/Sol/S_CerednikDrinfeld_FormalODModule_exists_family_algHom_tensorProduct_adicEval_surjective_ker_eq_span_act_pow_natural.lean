@@ -38,13 +38,6 @@ theorem one_tmul_mem_radical_bot {R A B : Type*} [CommRing R] [CommRing A] [Comm
   rw [Algebra.TensorProduct.tmul_pow, hk, TensorProduct.tmul_zero]
   exact Ideal.zero_mem _
 
-theorem pair_mem_radical_bot {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {d : ℕ} {x : Fin d → A}
-    (hx : ∀ i, x i ∈ ((⊥ : Ideal A)).radical) :
-    ∀ t, Sum.elim (fun j => x j ⊗ₜ[R] (1 : A)) (fun j => (1 : A) ⊗ₜ[R] x j) t ∈ ((⊥ : Ideal (A ⊗[R] A))).radical := by
-  rintro (j | j)
-  · exact tmul_one_mem_radical_bot (hx j)
-  · exact one_tmul_mem_radical_bot (hx j)
-
 theorem algHom_apply_eq_of_X {R : Type*} [CommRing R] {T : Type*} [CommRing T] [Algebra R T] {σ : Type*} [Finite σ]
     (J : Ideal T) [IsAdicComplete J T]
     (ψ₁ ψ₂ : MvPowerSeries σ R →ₐ[R] T) (hn : ∀ s, ψ₁ (X s) ∈ J.radical)

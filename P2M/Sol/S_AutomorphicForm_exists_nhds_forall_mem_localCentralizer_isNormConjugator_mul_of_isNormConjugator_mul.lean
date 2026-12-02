@@ -16,28 +16,6 @@ namespace NormSweep
 section Commutant
 variable {R : Type*} [CommRing R]
 
-theorem exists_eq_smul_one_add_smul_of_commute (g m : Matrix (Fin 2) (Fin 2) R)
-    (hg : IsUnit (g.trace ^ 2 - 4 * g.det)) (hm : m * g = g * m) :
-    ∃ x y : R, m = x • (1 : Matrix (Fin 2) (Fin 2) R) + y • g := by
-  obtain ⟨u, hu⟩ := hg
-  have hinv : (↑u⁻¹ : R) * ((g 0 0 + g 1 1) ^ 2 - 4 * (g 0 0 * g 1 1 - g 0 1 * g 1 0)) = 1 := by
-    have h := u.inv_mul
-    rwa [hu, Matrix.trace_fin_two, Matrix.det_fin_two] at h
-  have h00 := congrFun (congrFun hm 0) 0
-  have h01 := congrFun (congrFun hm 0) 1
-  have h10 := congrFun (congrFun hm 1) 0
-  simp only [Matrix.mul_apply, Fin.sum_univ_two] at h00 h01 h10
-  refine ⟨m 0 0 - (↑u⁻¹ : R) * ((g 0 0 - g 1 1) * (m 0 0 - m 1 1) + 2 * (g 0 1 * m 1 0 + g 1 0 * m 0 1)) * g 0 0,
-    (↑u⁻¹ : R) * ((g 0 0 - g 1 1) * (m 0 0 - m 1 1) + 2 * (g 0 1 * m 1 0 + g 1 0 * m 0 1)), ?_⟩
-  ext i j
-  fin_cases i <;> fin_cases j <;> simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.one_apply, smul_eq_mul,
-    Fin.zero_eta, Fin.mk_one, Fin.isValue, if_true, if_false, mul_one, mul_zero, zero_add, one_ne_zero,
-    zero_ne_one]
-  · ring
-  · linear_combination (-(m 0 1)) * hinv + (-((↑u⁻¹ : R) * (g 0 0 - g 1 1))) * h01 + (2 * (↑u⁻¹ : R) * g 0 1) * h00
-  · linear_combination (-(m 1 0)) * hinv + ((↑u⁻¹ : R) * (g 0 0 - g 1 1)) * h10 + (-(2 * (↑u⁻¹ : R) * g 1 0)) * h00
-  · linear_combination (m 0 0 - m 1 1) * hinv + (2 * (↑u⁻¹ : R) * g 0 1) * h10 + (-(2 * (↑u⁻¹ : R) * g 1 0)) * h01
-
 end Commutant
 
 section Algebraic
@@ -148,12 +126,6 @@ theorem isRegularSemisimple_conj (g x : GE) (hg : AutomorphicForm.IsRegularSemis
     AutomorphicForm.IsRegularSemisimple (x * g * x⁻¹) := by
   have := hg.conj x⁻¹
   rwa [inv_inv] at this
-
-theorem exists_eq_smul_one_add_smul_of_mem_localCentralizer (γ₀ : GF) (hγ₀ : AutomorphicForm.IsRegularSemisimple γ₀)
-    (γ : GF) (hγ : γ ∈ AutomorphicForm.localCentralizer K v γ₀) :
-    ∃ a b : F, (γ : MF) = a • (1 : MF) + b • (γ₀ : MF) := by
-  refine exists_eq_smul_one_add_smul_of_commute (γ₀ : MF) (γ : MF) hγ₀ ?_
-  rw [← Units.val_mul, ← Units.val_mul, (Subgroup.mem_centralizer_iff.1 hγ) γ₀ rfl]
 
 end Algebraic
 

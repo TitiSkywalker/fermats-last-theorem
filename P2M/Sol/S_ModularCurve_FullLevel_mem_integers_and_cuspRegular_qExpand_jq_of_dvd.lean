@@ -52,10 +52,6 @@ noncomputable def Jbar (M' : ℕ) [NeZero M'] (n : ℕ) [NeZero n] (hn : n ∣ M
   ⟨coeffEmb (AlgebraicClosure ℚ) (ModularCurve.qExpand ℚ n ModularCurve.jq),
     coeffEmb_mem_laurentBaseChange (AlgebraicClosure ℚ) (ModularCurve.jqd_mem_full M' hn)⟩
 
-theorem Jbar_coe (M' : ℕ) [NeZero M'] (n : ℕ) [NeZero n] (hn : n ∣ M') :
-    ((Jbar M' n hn : ↥(modularFunctionFieldBar M')) : LaurentSeries (AlgebraicClosure ℚ)) =
-      coeffEmb (AlgebraicClosure ℚ) (ModularCurve.qExpand ℚ n ModularCurve.jq) := rfl
-
 theorem ringHom_int_poly_ext {S : Type*} [CommRing S] (f g : Polynomial ℤ →+* S) (h : f Polynomial.X = g Polynomial.X) : f = g := by
   apply Polynomial.ringHom_ext
   · intro a

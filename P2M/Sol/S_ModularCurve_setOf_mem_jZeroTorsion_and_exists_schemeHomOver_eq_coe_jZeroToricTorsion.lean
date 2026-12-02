@@ -43,19 +43,6 @@ theorem eq_one_of_mul_self (L : RelativeGroupLaw R f) {T : Scheme.{u}}
     _ = L.mul t (L.inv t a) a := by rw [h]
     _ = L.one t := L.inv_mul_cancel t a
 
-theorem one_val_congr (L : RelativeGroupLaw R f) {T : Scheme.{u}}
-    {t t' : T ⟶ Spec (CommRingCat.of R)} (he : t = t') : (L.one t).1 = (L.one t').1 := by
-  subst he; rfl
-
-theorem mul_val_congr (L : RelativeGroupLaw R f) {T : Scheme.{u}}
-    {t t' : T ⟶ Spec (CommRingCat.of R)} (he : t = t')
-    (x y : SchemeHomOver t f) (x' y' : SchemeHomOver t' f) (hx : x.1 = x'.1) (hy : y.1 = y'.1) :
-    (L.mul t x y).1 = (L.mul t' x' y').1 := by
-  subst he
-  obtain rfl : x = x' := Subtype.ext hx
-  obtain rfl : y = y' := Subtype.ext hy
-  rfl
-
 theorem eq_of_isSeparated_of_generic_eq {K : Type u} [Field K] (O : ValuationSubring K)
     {X Y : Scheme.{u}} (f : X ⟶ Y) [IsSeparated f] (σ : Spec (CommRingCat.of ↥O) ⟶ Y)
     (x y : SchemeHomOver σ f)

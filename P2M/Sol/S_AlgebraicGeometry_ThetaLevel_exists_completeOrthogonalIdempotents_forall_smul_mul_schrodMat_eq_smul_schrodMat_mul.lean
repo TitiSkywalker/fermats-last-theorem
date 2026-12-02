@@ -414,20 +414,6 @@ theorem scalar_of_smul_one {n : ℕ} (a b : S) (h : a • (1 : Matrix (Fin (n + 
   have := congrFun (congrFun h 0) 0
   simpa using this
 
-theorem idem_mix_pow (ε : S) (hε : IsIdempotentElem ε) (x y : S) (n : ℕ) :
-    (ε * x + (1 - ε) * y) ^ n = ε * x ^ n + (1 - ε) * y ^ n := by
-  have h1 : ε * ε = ε := hε.eq
-  have h2 : ε * (1 - ε) = 0 := by rw [mul_sub, mul_one, h1, sub_self]
-  induction n with
-  | zero => simp
-  | succ n ih =>
-    rw [pow_succ, ih]
-    have : (1 - ε) * (1 - ε) = 1 - ε := by
-      have := hε.one_sub; exact this.eq
-    calc (ε * x ^ n + (1 - ε) * y ^ n) * (ε * x + (1 - ε) * y)
-        = ε * ε * (x ^ n * x) + ε * (1 - ε) * (x ^ n * y + y ^ n * x) + (1 - ε) * (1 - ε) * (y ^ n * y) := by ring
-      _ = ε * x ^ (n + 1) + (1 - ε) * y ^ (n + 1) := by rw [h1, h2, this, pow_succ, pow_succ]; ring
-
 end COI
 
 section UnitLoc

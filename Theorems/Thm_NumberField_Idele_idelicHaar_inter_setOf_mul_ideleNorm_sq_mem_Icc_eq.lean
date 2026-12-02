@@ -11,12 +11,3 @@ set_option autoImplicit false
 
 open MeasureTheory NumberField IsDedekindDomain
 
-theorem NumberField.Idele.idelicHaar_inter_setOf_mul_ideleNorm_sq_mem_Icc_eq
-    (L : Type) [Field L] [NumberField L]
-    (Ω₁ : Set (AdeleRing (𝓞 L) L)ˣ)
-    (hΩ₁ : @IsFundamentalDomain (Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L)).range _ _ _
-      (NumberField.Idele.ideleBorel L) Ω₁ (NumberField.Idele.idelicHaar L))
-    (α β : ℝ) (hα : 0 < α) (hαβ : α ≤ β) (c : ℝ) (hc : 0 < c) :
-    NumberField.Idele.idelicHaar L (Ω₁ ∩ {u | c * NumberField.TateGlobal.ideleNorm L u ^ 2 ∈ Set.Icc α β}) =
-        NumberField.Idele.idelicHaar L (Ω₁ ∩ {u | NumberField.TateGlobal.ideleNorm L u ^ 2 ∈ Set.Icc α β}) ∧
-      NumberField.Idele.idelicHaar L (Ω₁ ∩ {u | NumberField.TateGlobal.ideleNorm L u ^ 2 ∈ Set.Icc α β}) ≠ ⊤ := by p2m_exact_reverting @_root_.P2MW.S_NumberField_Idele_idelicHaar_inter_setOf_mul_ideleNorm_sq_mem_Icc_eq.solution

@@ -47,12 +47,6 @@ theorem charP_residueField : CharP (IsLocalRing.ResidueField ↥(padicPlace p)) 
     exact natCast_mem_maximalIdeal p
   exact (CharP.charP_iff_prime_eq_zero (Fact.out : p.Prime)).mpr hq0
 
-theorem intCast_residue_ne_zero {n : ℤ} (hn : ¬ (p : ℤ) ∣ n) :
-    IsLocalRing.residue ↥(padicPlace p) (n : ↥(padicPlace p)) ≠ 0 := by
-  haveI := charP_residueField p
-  rw [map_intCast, Ne, CharP.intCast_eq_zero_iff _ p]
-  exact hn
-
 theorem eq_one_of_residue_eq_one {u : ↥(padicPlace p)} {m : ℕ} (hum : u ^ m = 1)
     (hm : ¬ p ∣ m) (hres : IsLocalRing.residue _ u = 1) : u = 1 := by
   haveI := charP_residueField p

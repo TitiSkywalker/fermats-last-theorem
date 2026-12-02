@@ -38,15 +38,8 @@ theorem nMap_nVarpi {p : ℕ} [Fact p.Prime] {B B' : Type} [CommRing B] [CommRin
     D.nMap D' f hV hPi (D.nVarpi z) = D'.nVarpi (D.nMap D' f hV hPi z) := by
   obtain ⟨⟨m, m'⟩, rfl⟩ := D.nMk_surjective z
   rw [nVarpi_nMk, nMap_nMk, nMap_nMk, nVarpi_nMk, hPi, hPi]
-theorem vec2_zero {α : Type} (a b : α) : ![a, b] 0 = a := rfl
-theorem vec2_one {α : Type} (a b : α) : ![a, b] 1 = b := rfl
 theorem vec2_map {α β : Type} (f : α → β) (a b : α) (i : Fin 2) : f (![a, b] i) = ![f a, f b] i := by
   fin_cases i <;> rfl
-theorem nMap_nsmul {p : ℕ} [Fact p.Prime] {B B' : Type} [CommRing B] [CommRing B'] {j : Zp2 p →+* B} {j' : Zp2 p →+* B'}
-    (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
-    (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))
-    (hPi : ∀ x, f (D.varpi x) = D'.varpi (f x)) (n : ℕ) (z : D.NMod) :
-    D.nMap D' f hV hPi (n • z) = n • D.nMap D' f hV hPi z := map_nsmul _ _ _
 theorem push {p : ℕ} [Fact p.Prime] {B B' : Type} [CommRing B] [CommRing B'] {j : Zp2 p →+* B} {j' : Zp2 p →+* B'}
     (D : GradedCartierModuleData p B j) (D' : GradedCartierModuleData p B' j')
     (f : D.M →+ D'.M) (hV : ∀ x, f (D.verschiebung x) = D'.verschiebung (f x))

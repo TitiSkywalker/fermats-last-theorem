@@ -135,12 +135,6 @@ section Restrict
 
 variable {K : Type} [CommRing K] {V : Type} [AddCommGroup V] [Module K V]
 
-theorem map_subtype_maxGenEigenspace_restrict (W : Submodule K V) (f : Module.End K V)
-    (hf : ∀ v ∈ W, f v ∈ W) (μ : K) :
-    Submodule.map W.subtype (Module.End.maxGenEigenspace (f.restrict hf) μ) = W ⊓ f.maxGenEigenspace μ := by
-  show Submodule.map W.subtype ((Module.End.genEigenspace (f.restrict hf) μ) ⊤) = W ⊓ (f.genEigenspace μ) ⊤
-  rw [Module.End.genEigenspace_restrict, Submodule.map_comap_subtype]
-
 end Restrict
 
 section Setting
@@ -227,16 +221,6 @@ theorem opF_mem_eigenspace {𝒪 : Type} [CommRing 𝒪] (F : Type) [Field F] [A
     (hv : v ∈ Module.End.eigenspace (opF 𝒪 F S N h) μ) : opF 𝒪 F S N g v ∈ Module.End.eigenspace (opF 𝒪 F S N h) μ := by
   rw [Module.End.mem_eigenspace_iff] at hv ⊢
   rw [← Module.End.mul_apply, (opF_comm F S N hcomm g h).symm, Module.End.mul_apply, hv, map_smul]
-
-theorem opF_mem_maxGenEigenspace {𝒪 : Type} [CommRing 𝒪] (F : Type) [Field F] [Algebra 𝒪 F]
-    (S : Finset ℕ) (N : ℕ) [NeZero N]
-    (hcomm : ∀ g h : CohCarrier.Gen N (↑S : Set ℕ),
-      CohCarrier.opFamily N ⊤ (↑S : Set ℕ) 𝒪 g * CohCarrier.opFamily N ⊤ (↑S : Set ℕ) 𝒪 h =
-        CohCarrier.opFamily N ⊤ (↑S : Set ℕ) 𝒪 h * CohCarrier.opFamily N ⊤ (↑S : Set ℕ) 𝒪 g)
-    (g h : CohCarrier.Gen N (↑S : Set ℕ)) (μ : F) (v : F ⊗[𝒪] CohCarrier.H1 N ⊤ 𝒪)
-    (hv : v ∈ Module.End.maxGenEigenspace (opF 𝒪 F S N h) μ) :
-    opF 𝒪 F S N g v ∈ Module.End.maxGenEigenspace (opF 𝒪 F S N h) μ :=
-  Module.End.mapsTo_maxGenEigenspace_of_comm (opF_comm F S N hcomm h g) μ hv
 
 end Setting
 

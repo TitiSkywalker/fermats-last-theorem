@@ -360,21 +360,6 @@ theorem isCusp_iff (j : E) (v : Place K E) : IsCusp j v ↔ j ∉ v.toValuationS
 
 end IsCusp
 
-theorem isCusp_qInftyPlaceBar {F : IntermediateField L (LaurentSeries L)} (h : ∃ j : F, (qSeriesBar L F j).order = -1)
-    {j : F} (hj : (qSeriesBar L F j).order = -1) : IsCusp j (qInftyPlaceBar L F h) :=
-  notMem_qIntegersBar_of_order_eq_neg_one hj
-
-theorem isCusp_qInftyPlaceRat {F : IntermediateField ℚ (LaurentSeries ℚ)} (h : ∃ j : F, (qSeriesBar ℚ F j).order = -1)
-    {j : F} (hj : (qSeriesBar ℚ F j).order = -1) : IsCusp j (qInftyPlaceRat F h) :=
-  notMem_qIntegersBar_of_order_eq_neg_one hj
-
-theorem isCusp_cuspInfty (N : ℕ) [NeZero N] : IsCusp (⟨jq, jq_mem N⟩ : modularFunctionField N) (cuspInfty N) :=
-  notMem_qIntegersBar_of_order_eq_neg_one order_jq
-
-theorem isCusp_cuspInftyFull (N : ℕ) [NeZero N] :
-    IsCusp (⟨jq, jq_mem_full N⟩ : modularFunctionFieldFull N) (cuspInftyFull N) :=
-  notMem_qIntegersBar_of_order_eq_neg_one order_jq
-
 end ModularCurve
 
 end

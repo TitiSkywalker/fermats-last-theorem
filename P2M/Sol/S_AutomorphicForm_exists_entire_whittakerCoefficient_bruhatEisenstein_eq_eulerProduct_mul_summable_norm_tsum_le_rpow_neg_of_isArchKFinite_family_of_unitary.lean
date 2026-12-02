@@ -173,32 +173,6 @@ theorem eulerBlock_ne_zero (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (hχ : IsU
     (fun v => (norm_localChar_eq_one_of_isUnitaryChar F hχ v.1 (ϖ v.1)).le) (2 * s + 1)
     (one_lt_re_two_mul_add_one hs)).2
 
-theorem differentiableOn_eulerBlock (χ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (hχ : IsUnitaryChar (𝓞 F) F χ)
-    (ϖ : (v : HeightOneSpectrum (𝓞 F)) → (v.adicCompletion F)ˣ)
-    (T : Finset (HeightOneSpectrum (𝓞 F))) :
-    DifferentiableOn ℂ (fun s : ℂ => ∏' v : {v : HeightOneSpectrum (𝓞 F) // v ∉ T},
-        (1 - ((NumberField.TateGlobal.localChar χ v.1 (ϖ v.1) : ℂˣ) : ℂ) *
-          ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-(2 * s + 1)))) {s : ℂ | 0 < s.re} := by
-  set z : {v : HeightOneSpectrum (𝓞 F) // v ∉ T} → ℂ :=
-    fun v => ((NumberField.TateGlobal.localChar χ v.1 (ϖ v.1) : ℂˣ) : ℂ) with hz
-  have hzle : ∀ v, ‖z v‖ ≤ 1 := fun v => (norm_localChar_eq_one_of_isUnitaryChar F hχ v.1 (ϖ v.1)).le
-  obtain ⟨hE1, hE2, hE3⟩ :=
-    NumberField.multipliable_differentiableOn_tprod_ne_zero_eulerProduct_of_norm_le_one F T z hzle
-  have hD : DifferentiableOn ℂ (fun s' : ℂ => ∏' v : {v : HeightOneSpectrum (𝓞 F) // v ∉ T},
-      (1 - z v * ((Ideal.absNorm v.1.asIdeal : ℕ) : ℂ) ^ (-s'))) {s' : ℂ | 1 < s'.re} := by
-    refine (hE2.inv fun s' hs' => hE3 s' hs').congr fun s' hs' => ?_
-    obtain ⟨a, ha⟩ := hE1 s' hs'
-    have ha0 : a ≠ 0 := by rw [← ha.tprod_eq]; exact hE3 s' hs'
-    have hinv := hasProd_inv₀ ha ha0
-    simp only [inv_inv] at hinv
-    simp only [Pi.inv_apply]
-    rw [hinv.tprod_eq, ha.tprod_eq]
-  have haff : DifferentiableOn ℂ (fun s : ℂ => 2 * s + 1) {s : ℂ | 0 < s.re} :=
-    ((differentiable_id.const_mul (2 : ℂ)).add_const 1).differentiableOn
-  have hmaps : Set.MapsTo (fun s : ℂ => 2 * s + 1) {s : ℂ | 0 < s.re} {s' : ℂ | 1 < s'.re} :=
-    fun s hs => one_lt_re_two_mul_add_one hs
-  exact (hD.comp haff hmaps)
-
 end Concrete
 
 end Ws31.Asm25.Euler

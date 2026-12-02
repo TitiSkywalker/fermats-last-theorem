@@ -88,11 +88,6 @@ theorem offLattice_of_one_le (hq0 : q ≠ 0) (hq : ‖q‖ < 1) {a : K}
   · rw [hm, zpow_zero] at h; exact ha h
   · rw [hm, zpow_neg, zpow_one] at h; exact haq h
 
-theorem nonsingular_of_annulus (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {a : K} (hqa : ‖q‖ < ‖a‖)
-    (ha1 : ‖a‖ ≤ 1) (ha : a ≠ 1) : (curve q).toAffine.Nonsingular (pointX q a) (pointY q a) :=
-  nonsingular_point hq0 hq (ne_zero_of_norm_lt hqa)
-    (offLattice_of_annulus hq0 (by exact_mod_cast hq) hqa ha1 ha)
-
 theorem eq_or_of_pointX_eq (hq0 : q ≠ 0) (hq : ‖q‖₊ < 1) {a b : K}
     (hqa : ‖q‖ < ‖a‖) (ha1 : ‖a‖ ≤ 1) (hqb : ‖q‖ < ‖b‖) (hb1 : ‖b‖ ≤ 1)
     (ha : OffLattice q a) (hb : OffLattice q b) (hside : ‖q‖ < ‖a * b‖ ∨ ‖a‖ ≠ ‖b‖)

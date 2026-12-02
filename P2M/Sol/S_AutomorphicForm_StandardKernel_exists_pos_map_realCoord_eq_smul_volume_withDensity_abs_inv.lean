@@ -44,10 +44,6 @@ def unitOfReal (y : ℝ) (hy : y ≠ 0) : (InfiniteAdeleRing ℚ)ˣ where
   val_inv := by rw [← ofReal_mul, mul_inv_cancel₀ hy, ofReal_one]
   inv_val := by rw [← ofReal_mul, inv_mul_cancel₀ hy, ofReal_one]
 
-theorem unitOfReal_realCoord (z : (InfiniteAdeleRing ℚ)ˣ) :
-    unitOfReal (realCoord (z : InfiniteAdeleRing ℚ)) ((z.isUnit.map realCoord).ne_zero) = z :=
-  Units.ext (ofReal_realCoord _)
-
 def unitOfReal' (y : ℝ) : (InfiniteAdeleRing ℚ)ˣ :=
   if hy : y = 0 then 1 else unitOfReal y hy
 
@@ -62,19 +58,6 @@ theorem unitOfReal'_realCoord (z : (InfiniteAdeleRing ℚ)ˣ) :
     unitOfReal' (realCoord (z : InfiniteAdeleRing ℚ)) = z := by
   rw [unitOfReal'_of_ne ((z.isUnit.map realCoord).ne_zero)]
   exact Units.ext (ofReal_realCoord _)
-
-theorem unitOfReal'_one : unitOfReal' 1 = 1 := by
-  rw [unitOfReal'_of_ne one_ne_zero]
-  exact Units.ext ofReal_one
-
-theorem ofReal_neg (r : ℝ) : ofReal (-r) = -ofReal r := by
-  funext v
-  show (InfinitePlace.Completion.ringEquivRealOfIsReal (IsTotallyReal.isReal v)).symm (-r) = -ofReal r v
-  rw [map_neg]
-  rfl
-
-theorem coe_unitOfReal'_neg_one : ((unitOfReal' (-1) : (InfiniteAdeleRing ℚ)ˣ) : InfiniteAdeleRing ℚ) = -1 := by
-  rw [coe_unitOfReal'_of_ne (by norm_num), ofReal_neg, ofReal_one]
 
 theorem continuousOn_unitOfReal' : ContinuousOn unitOfReal' ({0}ᶜ : Set ℝ) := by
   rw [continuousOn_iff_continuous_restrict]

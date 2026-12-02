@@ -103,16 +103,6 @@ theorem apply_eq_of_mem_orbit {E : Divisor (AlgebraicClosure ℚ) FM} (hst : ∀
   conv_lhs => rw [← hst σ hσ]
   exact SemilinearAut.divisor_smul_apply_smul _ _ _
 
-theorem not_fixed_of_mem_orbit {V V' : Place (AlgebraicClosure ℚ) FM} (hV : ¬ IFixed (M := M) (H := H) A V)
-    (hV' : V' ∈ orbit (M := M) (H := H) A V) : ¬ IFixed (M := M) (H := H) A V' := by
-  obtain ⟨τ, hτ, rfl⟩ := hV'
-  intro hfix
-  apply hV
-  intro σ hσ
-  have h := hfix (τ * σ * τ⁻¹) (mul_mem (mul_mem hτ hσ) (inv_mem hτ))
-  rw [map_mul, map_mul, map_inv, mul_smul, mul_smul, inv_smul_smul] at h
-  exact smul_left_cancel _ h
-
 theorem exists_eq_of_sum_single_apply_ne_zero {d : ℕ} (Q : Fin d → Place (AlgebraicClosure ℚ) FM) (V : Place (AlgebraicClosure ℚ) FM)
     (hV : (∑ i, Finsupp.single (Q i) (1 : ℤ) : Divisor (AlgebraicClosure ℚ) FM) V ≠ 0) : ∃ i, Q i = V := by
   classical

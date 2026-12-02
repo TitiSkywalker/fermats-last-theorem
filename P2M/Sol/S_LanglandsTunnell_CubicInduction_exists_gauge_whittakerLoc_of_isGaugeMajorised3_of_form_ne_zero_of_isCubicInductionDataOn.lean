@@ -123,9 +123,6 @@ theorem archRoot₂_replaceAt (w : InfinitePlace ℚ) (h : LocalGL3 v) :
     archRoot₂ ℚ w (replaceAt v g₀ h) = archRoot₂ ℚ w g₀ := by
   simp only [archRoot₂, archPlaceComponent3_replaceAt]
 
-theorem archRootSum_replaceAt (h : LocalGL3 v) : archRootSum ℚ (replaceAt v g₀ h) = archRootSum ℚ g₀ := by
-  simp only [archRootSum, archRoot₁_replaceAt, archRoot₂_replaceAt]
-
 theorem inRootLevel_replaceAt_iff (T : Finset (HeightOneSpectrum (𝓞 ℚ))) (B : ℝ) (h₀ : InRootLevel ℚ T B g₀)
     (Bv : ℝ) (hBv₁ : v ∈ T → Bv = B) (hBv₂ : v ∉ T → Bv = 1) (h : LocalGL3 v) :
     InRootLevel ℚ T B (replaceAt v g₀ h) ↔

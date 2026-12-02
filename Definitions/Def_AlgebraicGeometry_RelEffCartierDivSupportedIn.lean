@@ -20,10 +20,6 @@ lemma supportedIn_iff {T : Scheme.{u}} {g : T ⟶ S} (D : RelEffCartierDiv f r g
     D.SupportedIn U ↔ ∀ x ∈ D.I.support, pullback.fst f g x ∈ U :=
   Iff.rfl
 
-lemma SupportedIn.mono {T : Scheme.{u}} {g : T ⟶ S} {D : RelEffCartierDiv f r g} {U U' : 𝒞.Opens}
-    (h : D.SupportedIn U) (hUU' : U ≤ U') : D.SupportedIn U' :=
-  fun _ hx => hUU' (h hx)
-
 @[simp] lemma supportedIn_top {T : Scheme.{u}} {g : T ⟶ S} (D : RelEffCartierDiv f r g) :
     D.SupportedIn ⊤ :=
   fun _ _ => trivial
@@ -117,9 +113,6 @@ variable {f r}
     (x : (RelEffCartierDiv.functor f r).obj T) :
     x ∈ (supportedIn f r U).obj T ↔ x.2.SupportedIn U :=
   Iff.rfl
-
-lemma supportedIn_mono {U U' : 𝒞.Opens} (h : U ≤ U') : supportedIn f r U ≤ supportedIn f r U' :=
-  fun _ _ hx => SupportedIn.mono hx h
 
 @[simp] lemma supportedIn_top_eq : supportedIn f r (⊤ : 𝒞.Opens) = ⊤ :=
   top_le_iff.mp fun _ x _ => supportedIn_top x.2

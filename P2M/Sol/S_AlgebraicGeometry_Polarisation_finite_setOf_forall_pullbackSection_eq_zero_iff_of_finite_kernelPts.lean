@@ -121,9 +121,6 @@ noncomputable def TIso [GrpObj (Over.mk f)] (x : Over.mk (𝟙 (Spec (CommRingCa
 theorem TIso_hom [GrpObj (Over.mk f)] (x : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f) :
     (TIso f x).hom = (rt (Over.mk f) x).left := rfl
 
-theorem TIso_inv [GrpObj (Over.mk f)] (x : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f) :
-    (TIso f x).inv = (rt (Over.mk f) x⁻¹).left := rfl
-
 theorem left_rt_eq_translate (L : RelativeGroupLaw k f) (x : Over.mk (𝟙 (Spec (CommRingCat.of k))) ⟶ Over.mk f) :
     letI : GrpObj (Over.mk f) := L.grpObjOverMk
     (rt (Over.mk f) x).left = L.translate (overHomToSchemeHomOver x) := by

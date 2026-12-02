@@ -225,10 +225,6 @@ private def _root_.T1A22.TW12CD1.sanB : SL(2, ℤ) :=
 
 p2m_export "T1A22.TW12CD1" "sanB"
 
-def DomX (v : Fin 2 → ℤ) : Prop := |v 1| < |v 0|
-
-def DomY (v : Fin 2 → ℤ) : Prop := |v 0| < |v 1|
-
 theorem abs_lt_abs_add_two_mul {x y n : ℤ} (hn : n ≠ 0) (h : |x| < |y|) :
     |y| < |x + 2 * n * y| := by
   have h1 : (1 : ℤ) ≤ |n| := Int.one_le_abs hn
@@ -283,22 +279,6 @@ theorem sanB_zpow_mulVec (n : ℤ) (v : Fin 2 → ℤ) :
   fin_cases i
   all_goals simp [Matrix.mulVec, dotProduct, Fin.sum_univ_succ]
   all_goals ring
-
-theorem domX_sanA_zpow_mulVec {n : ℤ} (hn : n ≠ 0) {v : Fin 2 → ℤ} (hv : DomY v) :
-    DomX (((sanA ^ n : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).mulVec v) := by
-  rw [sanA_zpow_mulVec]
-  unfold DomX
-  unfold DomY at hv
-  simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-  exact abs_lt_abs_add_two_mul hn hv
-
-theorem domY_sanB_zpow_mulVec {n : ℤ} (hn : n ≠ 0) {v : Fin 2 → ℤ} (hv : DomX v) :
-    DomY (((sanB ^ n : SL(2, ℤ)) : Matrix (Fin 2) (Fin 2) ℤ).mulVec v) := by
-  rw [sanB_zpow_mulVec]
-  unfold DomY
-  unfold DomX at hv
-  simp only [Matrix.cons_val_one, Matrix.cons_val_zero]
-  exact abs_lt_abs_add_two_mul hn hv
 
 def syllProd (L : List (Fin 2 × ℤ)) : SL(2, ℤ) :=
   (L.map fun p => (![sanA, sanB] p.1) ^ p.2).prod
@@ -768,23 +748,6 @@ scoped instance Gamma4_subgroupOf_normal (M : ℕ) :
     ((Gamma 4).subgroupOf (Gamma0 M)).Normal :=
   (Gamma_normal 4).comap (Gamma0 M).subtype
 
-theorem Gamma4_a_d_eq_one {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma 4) :
-    (γ 0 0 : ZMod 4) = 1 ∧ (γ 1 1 : ZMod 4) = 1 := by
-  rw [Gamma_mem] at hγ
-  exact ⟨hγ.1, hγ.2.2.2⟩
-
-theorem Gamma4_le_Gamma2 : Gamma 4 ≤ Gamma 2 := by
-  intro γ hγ
-  rw [Gamma_mem] at hγ ⊢
-  have key : ∀ a : ℤ, ((a : ZMod 2) : ZMod 2) =
-      ZMod.castHom (show (2:ℕ) ∣ 4 by norm_num) (ZMod 2) ((a : ZMod 4) : ZMod 4) :=
-    fun a => (map_intCast (ZMod.castHom (show (2:ℕ) ∣ 4 by norm_num) (ZMod 2)) a).symm
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · rw [key]; simp [hγ.1]
-  · rw [key]; simp [hγ.2.1]
-  · rw [key]; simp [hγ.2.2.1]
-  · rw [key]; simp [hγ.2.2.2]
-
 theorem index_Gamma4_subgroupOf_dvd (M : ℕ) :
     ((Gamma 4).subgroupOf (Gamma0 M)).index ∣ (Gamma 4).index := by
   haveI : (Gamma 4).Normal := Gamma_normal 4
@@ -814,12 +777,6 @@ open Matrix CongruenceSubgroup Matrix.SpecialLinearGroup
 open scoped MatrixGroups
 
 namespace W11CD1bDock
-
-theorem sanA_eq : W11CD1b.sanA = TW12CD1.sanA := by
-  apply Subtype.ext; ext i j; fin_cases i <;> fin_cases j <;> rfl
-
-theorem sanB_eq : W11CD1b.sanB = TW12CD1.sanB := by
-  apply Subtype.ext; ext i j; fin_cases i <;> fin_cases j <;> rfl
 
 theorem sanovRange_eq : W11CD1b.sanovRange
     = (FreeGroup.lift ![TW12CD1.sanA, TW12CD1.sanB]).range :=

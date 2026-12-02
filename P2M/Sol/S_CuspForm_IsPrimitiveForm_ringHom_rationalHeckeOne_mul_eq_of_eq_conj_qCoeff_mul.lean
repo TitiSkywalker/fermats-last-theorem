@@ -661,11 +661,6 @@ theorem dirichlet_ne_zero (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Na
   rw [h0, zero_pow totient_ne_zero] at h
   exact zero_ne_one h
 
-theorem conj_dirichlet (χ : DirichletCharacter ℂ M) {ℓ : ℕ} (hℓ : Nat.Coprime ℓ M) :
-    conj (χ (ℓ : ZMod M)) = (χ (ℓ : ZMod M))⁻¹ :=
-  (Complex.inv_eq_conj (Complex.norm_eq_one_of_pow_eq_one (dirichlet_pow_totient χ hℓ)
-    totient_ne_zero)).symm
-
 omit [NeZero M] in
 theorem inv_apply_dirichlet (χ : DirichletCharacter ℂ M) (ℓ : ℕ) :
     χ⁻¹ (ℓ : ZMod M) = (χ (ℓ : ZMod M))⁻¹ :=

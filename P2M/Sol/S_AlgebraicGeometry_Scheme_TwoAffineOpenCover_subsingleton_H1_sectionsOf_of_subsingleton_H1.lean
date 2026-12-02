@@ -41,11 +41,6 @@ theorem app_naturality {M N : X.Modules} (φ : M ⟶ N) {U V : X.Opens} (i : U �
   simp only [ModuleCat.hom_comp, LinearMap.coe_comp, Function.comp_apply] at h'
   exact h'.symm
 
-theorem comp_app_apply {M N P : X.Modules} (φ : M ⟶ N) (ψ : N ⟶ P) (U : X.Opens) (m : Γ(M, U)) :
-    (φ ≫ ψ).app U m = ψ.app U (φ.app U m) := rfl
-
-theorem zero_app_apply {M N : X.Modules} (U : X.Opens) (m : Γ(M, U)) : (0 : M ⟶ N).app U m = 0 := rfl
-
 section OpenImm
 
 variable {X' : Scheme.{u}} (p : X' ⟶ X) [IsOpenImmersion p] (M : X.Modules)
@@ -60,10 +55,7 @@ theorem pull_smul (V : X.Opens) (c : Γ(X, V)) (m : Γ(M, V)) :
   rw [pull, Scheme.Modules.Hom.app_smul]
   rfl
 
-theorem pull_add (V : X.Opens) (m m' : Γ(M, V)) : pull p M V (m + m') = pull p M V m + pull p M V m' := map_add _ _ _
 theorem pull_sub (V : X.Opens) (m m' : Γ(M, V)) : pull p M V (m - m') = pull p M V m - pull p M V m' := map_sub _ _ _
-theorem pull_zero (V : X.Opens) : pull p M V 0 = 0 := map_zero _
-
 theorem map_pull {U V : X.Opens} (h : U ≤ V) (m : Γ(M, V)) :
     ((Scheme.Modules.pullback p).obj M).presheaf.map (homOfLE ((Opens.map p.base).monotone h)).op (pull p M V m)
       = pull p M U (M.presheaf.map (homOfLE h).op m) := by
@@ -121,10 +113,6 @@ variable {n : ℕ} (P : Fin n → X.Opens)
 abbrev P2 (i j : Fin n) : X.Opens := P i ⊓ P j
 abbrev P3 (i j k : Fin n) : X.Opens := P i ⊓ P j ⊓ P k
 
-theorem P3_le_left (i j k : Fin n) : P3 P i j k ≤ P i := inf_le_left.trans inf_le_left
-theorem P3_le_mid (i j k : Fin n) : P3 P i j k ≤ P j := inf_le_left.trans inf_le_right
-theorem P3_le_right (i j k : Fin n) : P3 P i j k ≤ P k := inf_le_right
-
 end PFam
 
 section Transport
@@ -148,8 +136,6 @@ def cover : (U : Scheme.{u}).OrderedAffineCover where
     have hy : U.ι.base y ∈ U := y.2
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp (hcov hy)
     exact Opens.mem_iSup.mpr ⟨⟨i⟩, hi⟩
-
-theorem cover_U (i : ULift.{u} (Fin n)) : (cover U P hPU haff hcov).U i = U.ι ⁻¹ᵁ P i.down := rfl
 
 abbrev F : OModulePresheaf (U : Scheme.{u}).toSpecΓ :=
   OModulePresheaf.ofModules (U : Scheme.{u}).toSpecΓ ((Scheme.Modules.pullback U.ι).obj N)
@@ -185,46 +171,6 @@ def u' : (F N U).cochain (cover U P hPU haff hcov) 1 := fun σ =>
 theorem F_res_apply {O O' : (U : Scheme.{u}).Opens} (h : O ≤ O') (x : (F N U).obj O') :
     (F N U).res h x = ((Scheme.Modules.pullback U.ι).obj N).presheaf.map (homOfLE h).op x :=
   OModulePresheaf.ofModules_res_apply _ _ h x
-
-set_option maxHeartbeats 6400000 in
-
-theorem res_u'_eq (τ : (cover U P hPU haff hcov).Idx 2) (j : Fin 3) (a b : Fin n)
-    (e0 : (((cover U P hPU haff hcov).face τ j).1 0).down = a) (e1 : (((cover U P hPU haff hcov).face τ j).1 1).down = b)
-    (h3 : (cover U P hPU haff hcov).inter τ ≤ U.ι ⁻¹ᵁ P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down)
-    (hab3 : P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down ≤ P2 P a b) :
-    (F N U).res ((cover U P hPU haff hcov).inter_le_inter_face τ j) (u' N U P hPU haff hcov u ((cover U P hPU haff hcov).face τ j))
-      = ((Scheme.Modules.pullback U.ι).obj N).presheaf.map (homOfLE h3).op
-          (pull U.ι N (P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down) (N.presheaf.map (homOfLE hab3).op (u a b))) := by
-  subst e0; subst e1
-  rw [F_res_apply, u', ← map_pull]
-  simp only [← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp, homOfLE_comp]
-
-theorem face_val (τ : (cover U P hPU haff hcov).Idx 2) (j : Fin 3) (k : Fin 2) :
-    ((cover U P hPU haff hcov).face τ j).1 k = τ.1 (j.succAbove k) := rfl
-
-theorem d_u' (hcoc : ∀ i j k : Fin n,
-      N.presheaf.map (homOfLE (le_inf (P3_le_mid P i j k) (P3_le_right P i j k))).op (u j k)
-        - N.presheaf.map (homOfLE (le_inf (P3_le_left P i j k) (P3_le_right P i j k))).op (u i k)
-        + N.presheaf.map (homOfLE (le_inf (P3_le_left P i j k) (P3_le_mid P i j k))).op (u i j) = 0) :
-    (F N U).d (cover U P hPU haff hcov) 1 (u' N U P hPU haff hcov u) = 0 := by
-  funext τ
-  have h3 : (cover U P hPU haff hcov).inter τ ≤ U.ι ⁻¹ᵁ P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down := fun y hy =>
-    ⟨⟨(cover U P hPU haff hcov).inter_le τ 0 hy, (cover U P hPU haff hcov).inter_le τ 1 hy⟩, (cover U P hPU haff hcov).inter_le τ 2 hy⟩
-  rw [OModulePresheaf.d_apply, Fin.sum_univ_three]
-  rw [res_u'_eq N U P hPU haff hcov u τ 0 (τ.1 1).down (τ.1 2).down rfl rfl h3
-      (le_inf (P3_le_mid P _ _ _) (P3_le_right P _ _ _)),
-    res_u'_eq N U P hPU haff hcov u τ 1 (τ.1 0).down (τ.1 2).down rfl rfl h3
-      (le_inf (P3_le_left P _ _ _) (P3_le_right P _ _ _)),
-    res_u'_eq N U P hPU haff hcov u τ 2 (τ.1 0).down (τ.1 1).down rfl rfl h3
-      (le_inf (P3_le_left P _ _ _) (P3_le_mid P _ _ _))]
-  simp only [Fin.val_zero, Fin.val_one, Fin.val_two, pow_zero, pow_one, one_smul, neg_one_smul, Pi.zero_apply]
-  rw [show ((-1 : ℤ) ^ 2) = 1 by norm_num, one_smul, ← sub_eq_add_neg]
-  have key2 := congrArg (pull U.ι N (P3 P (τ.1 0).down (τ.1 1).down (τ.1 2).down))
-    (hcoc (τ.1 0).down (τ.1 1).down (τ.1 2).down)
-  rw [pull_add, pull_sub, pull_zero] at key2
-  have key3 := congrArg (((Scheme.Modules.pullback U.ι).obj N).presheaf.map (homOfLE h3).op) key2
-  rw [map_add, map_sub, map_zero] at key3
-  exact key3
 
 def idx0 (i : Fin n) : (cover U P hPU haff hcov).Idx 0 :=
   ⟨fun _ => ⟨i⟩, fun a b h => absurd (Subsingleton.elim (α := Fin 1) a b) (ne_of_lt h)⟩
@@ -448,9 +394,6 @@ variable {R : Type u} [CommRing R] (c : X ⟶ Spec (.of R)) [IsSeparated c] (M :
     Nonempty ((Scheme.Modules.pullback W.ι).obj M ≅ SheafOfModules.unit W.toScheme.ringCatSheaf))
 
 def rs {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : Γ(M, V) := M.presheaf.map (homOfLE h).op x
-
-omit [IsSeparated c] in
-theorem rs_def {U V : X.Opens} (h : V ≤ U) (x : Γ(M, U)) : rs M h x = M.presheaf.map (homOfLE h).op x := rfl
 
 omit [IsSeparated c] in
 theorem rs_rs {U V W : X.Opens} (h : V ≤ U) (h' : W ≤ V) (x : Γ(M, U)) : rs M h' (rs M h x) = rs M (h'.trans h) x := by

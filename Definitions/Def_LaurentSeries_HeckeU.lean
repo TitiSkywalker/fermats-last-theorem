@@ -34,17 +34,4 @@ theorem coeff_heckeU (R : Type*) [CommRing R] (ℓ : ℕ) (hℓ : 0 < ℓ) (f : 
     (heckeU R ℓ hℓ f).coeff n = f.coeff (ℓ * n) :=
   HahnSeries.ofSuppBddBelow_coeff _ (bddBelow_support_coeff_mul f ℓ hℓ) n
 
-theorem heckeU_ofPowerSeries (R : Type*) [CommRing R] (ℓ : ℕ) (hℓ : 0 < ℓ) (φ : PowerSeries R) :
-    heckeU R ℓ hℓ (φ : LaurentSeries R) = ((PowerSeries.heckeU ℓ φ : PowerSeries R) : LaurentSeries R) := by
-  ext n
-  rw [coeff_heckeU, PowerSeries.coeff_coe, PowerSeries.coeff_coe]
-  rcases le_or_gt 0 n with hn | hn
-  · obtain ⟨m, rfl⟩ := Int.eq_ofNat_of_zero_le hn
-    have h1 : ¬ (ℓ : ℤ) * (m : ℤ) < 0 := not_lt.mpr (by positivity)
-    have h2 : ¬ (m : ℤ) < 0 := not_lt.mpr hn
-    rw [if_neg h1, if_neg h2, PowerSeries.coeff_heckeU]
-    congr 1
-  · have h1 : (ℓ : ℤ) * n < 0 := mul_neg_of_pos_of_neg (by exact_mod_cast hℓ) hn
-    rw [if_pos h1, if_pos hn]
-
 end LaurentSeries

@@ -223,21 +223,6 @@ theorem rcl_zpow {x : L} (hx : A.valuation x = 1) (n : ℤ) :
   · refine ⟨by rw [zpow_neg, zpow_natCast, ← inv_pow]; exact A.pow_mem hinvA m, hval, ?_⟩
     rw [zpow_neg, zpow_natCast, ← inv_pow, hpow x⁻¹ hinvA m, hinv, inv_pow, zpow_neg, zpow_natCast]
 
-theorem rcl_prod_zpow {ι : Type*} (t : Finset ι) (θ : ι → L) (n : ι → ℤ)
-    (hθ : ∀ i ∈ t, A.valuation (θ i) = 1) :
-    (∏ i ∈ t, θ i ^ n i) ∈ A ∧ A.valuation (∏ i ∈ t, θ i ^ n i) = 1 ∧
-      rcl A (∏ i ∈ t, θ i ^ n i) = ∏ i ∈ t, rcl A (θ i) ^ n i := by
-  induction t using Finset.induction_on with
-  | empty => exact ⟨by rw [Finset.prod_empty]; exact A.one_mem, by rw [Finset.prod_empty, Valuation.map_one],
-      by rw [Finset.prod_empty, Finset.prod_empty, rcl_one]⟩
-  | insert i t hit ih =>
-    rw [Finset.forall_mem_insert] at hθ
-    obtain ⟨hmem, hval, hres⟩ := ih hθ.2
-    obtain ⟨hmemi, hvali, hresi⟩ := rcl_zpow hθ.1 (n i)
-    refine ⟨by rw [Finset.prod_insert hit]; exact mul_mem hmemi hmem,
-      by rw [Finset.prod_insert hit, Valuation.map_mul, hvali, hval, one_mul], ?_⟩
-    rw [Finset.prod_insert hit, Finset.prod_insert hit, rcl_mul hmemi hmem, hresi, hres]
-
 end AlgebraicCurve.Annulus.CircleChart
 
 namespace AlgebraicCurve
@@ -268,11 +253,6 @@ noncomputable def lam (A : ValuationSubring L) (c zQ : L) : L := if A.valuation 
 
 theorem lam_ne_zero {c zQ : L} (hc0 : c ≠ 0) (hz0 : zQ ≠ 0) : lam A c zQ ≠ 0 := by
   unfold lam; split_ifs; exacts [hc0, neg_ne_zero.mpr hz0]
-
-theorem valuation_lam (c zQ : L) : A.valuation (lam A c zQ) = max (A.valuation c) (A.valuation zQ) := by
-  unfold lam; split_ifs with h
-  · rw [max_eq_left h]
-  · rw [Valuation.map_neg, max_eq_right (le_of_not_ge h)]
 
 noncomputable def redFactor (A : ValuationSubring L) (c zQ : L) (wbar : IsLocalRing.ResidueField A) :
     IsLocalRing.ResidueField A :=
@@ -407,190 +387,6 @@ theorem prod_zpow_eq_zpow_sum {M : Type*} [CommGroupWithZero M] {ι : Type*} (t 
   induction t using Finset.induction_on with
   | empty => simp
   | insert i t hit ih => rw [Finset.prod_insert hit, Finset.sum_insert hit, ih, zpow_add₀ ha]
-
-theorem exists_interpolant (An : Annulus A F)
-    (hfin : ∀ f : F, f ≠ 0 → {P : Place L F | P ∈ An.dom ∧ P.ord f ≠ 0}.Finite)
-    (c : L) (hc : A.valuation ((An.modulus : A) : L) < A.valuation c ∧ A.valuation c < 1)
-    (hinf : Infinite (IsLocalRing.ResidueField A))
-    (hR : (∃ b : L, A.valuation c < A.valuation b ∧ A.valuation b < 1) ∧
-      (∃ b : L, A.valuation ((An.modulus : A) : L) < A.valuation b ∧ A.valuation b < A.valuation c))
-    (f : F) (hf : f ≠ 0) :
-    ∃ (t₀ : Finset (IsLocalRing.ResidueField A)) (Λ : L) (R₀ : RatFunc (IsLocalRing.ResidueField A)),
-      Λ ≠ 0 ∧ R₀ ≠ 0 ∧
-      ∀ P ∈ An.dom, ∀ h : c⁻¹ * P.evalAt An.param ∈ A, A.valuation (P.evalAt An.param) = A.valuation c →
-        rcl A (c⁻¹ * P.evalAt An.param) ∉ t₀ →
-          P.ord f = 0 ∧ A.valuation (Λ⁻¹ * P.evalAt f) = 1 ∧
-            rcl A (Λ⁻¹ * P.evalAt f) =
-              (placeOfPoint (IsLocalRing.ResidueField A) (rcl A (c⁻¹ * P.evalAt An.param))).evalAt R₀ := by
-
-  set k := IsLocalRing.ResidueField A
-  have hc0 : c ≠ 0 := by
-    intro h0; rw [h0, Valuation.map_zero] at hc; exact (not_lt_of_ge zero_le' hc.1).elim
-  have hvc : A.valuation c ≠ 0 := by rwa [ne_eq, Valuation.zero_iff]
-
-  obtain ⟨s, n, g, hs, hg0, hordg, hfac⟩ :=
-    AlgebraicCurve.Annulus.exists_eq_mul_prod_param_sub_zpow An hfin f hf
-  obtain ⟨m, c₀, hc₀, hunit⟩ := An.unit_principle g hg0 hordg
-
-  have hz : ∀ P ∈ An.dom, An.param ≠ 0 ∧ P.ord An.param = 0 := by
-    intro P hP
-    obtain ⟨hPrat, hzP, -, hzP0, -⟩ := An.mem_dom P hP
-    have hz0 : An.param ≠ 0 := by
-      intro h0; apply hzP0; rw [h0]; exact evalAt_zero' P hPrat
-    exact ⟨hz0, ord_eq_zero_of_evalAt_ne_zero P hzP hzP0⟩
-
-  set u : F := g * algebraMap L F c₀⁻¹ * An.param ^ (-m) with hu_def
-  have hu : ∀ P ∈ An.dom, u ∈ P.toValuationSubring ∧
-      P.evalAt u = P.evalAt g * c₀⁻¹ * P.evalAt An.param ^ (-m) := by
-    intro P hP
-    obtain ⟨hPrat, hzP, -, hzP0, -⟩ := An.mem_dom P hP
-    have hgmem : g ∈ P.toValuationSubring := mem_of_ord_nonneg_gen P hg0 (hordg P hP).ge
-    obtain ⟨hzm, hzev⟩ := evalAt_zpow_of_ord_eq_zero P hPrat (hz P hP).1 (hz P hP).2 (-m)
-    have h1 : g * algebraMap L F c₀⁻¹ ∈ P.toValuationSubring := mul_mem hgmem (P.algebraMap_mem' _)
-    refine ⟨mul_mem h1 hzm, ?_⟩
-    rw [hu_def, evalAt_mul_of_mem P hPrat h1 hzm, evalAt_mul_of_mem P hPrat hgmem (P.algebraMap_mem' _),
-      evalAt_algebraMap_const P hPrat, hzev]
-  have hunitu : ∀ P ∈ An.dom, ∃ h : P.evalAt u ∈ A, IsUnit (⟨P.evalAt u, h⟩ : A) := by
-    intro P hP
-    rw [(hu P hP).2]
-    exact hunit P hP
-  have hvu : ∀ P ∈ An.dom, A.valuation (P.evalAt u) = 1 := by
-    intro P hP
-    obtain ⟨h, hU⟩ := hunitu P hP
-    exact (A.valuation_eq_one_iff _).mp hU
-
-  obtain ⟨P₁, hP₁, hzP₁⟩ := exists_mem_dom_evalAt_eq An hc (1 : A) isUnit_one
-  have hvP₁ : A.valuation (P₁.evalAt An.param) = A.valuation c := by
-    rw [hzP₁]; simp
-  set ubar : k := rcl A (P₁.evalAt u) with hubar
-  have hconst : ∀ P ∈ An.dom, A.valuation (P.evalAt An.param) = A.valuation c → rcl A (P.evalAt u) = ubar := by
-    intro P hP hvP
-    obtain ⟨hPu, -⟩ := hunitu P hP
-    obtain ⟨hP₁u, -⟩ := hunitu P₁ hP₁
-    rw [hubar, rcl_eq hPu, rcl_eq hP₁u]
-    exact AlgebraicCurve.Annulus.residue_evalAt_eq_of_forall_isUnit_evalAt An hfin c hc hinf hR u
-      (fun Q hQ => (hu Q hQ).1) hunitu P P₁ hP hP₁ hvP hvP₁ hPu hP₁u
-  have hubar0 : ubar ≠ 0 := (mem_of_valuation_eq_one (hvu P₁ hP₁)).2.2.1
-
-  let zq : Place L F → L := fun Q => Q.evalAt An.param
-  let bq : Place L F → k := fun Q => rcl A (c⁻¹ * zq Q)
-  let son := s.filter (fun Q => A.valuation (zq Q) = A.valuation c)
-  let sin := s.filter (fun Q => A.valuation (zq Q) < A.valuation c)
-  let e : ℤ := m + ∑ Q ∈ sin, n Q
-  refine ⟨s.image bq, c₀ * c ^ m * ∏ Q ∈ s, lam A c (zq Q) ^ n Q,
-    algebraMap k (RatFunc k) ubar * (RatFunc.X : RatFunc k) ^ e *
-      ∏ Q ∈ son, (algebraMap k[X] (RatFunc k) (X - C (bq Q))) ^ n Q, ?_, ?_, ?_⟩
-  ·
-    refine mul_ne_zero (mul_ne_zero hc₀ (zpow_ne_zero _ hc0)) (Finset.prod_ne_zero_iff.mpr fun Q hQ => ?_)
-    exact zpow_ne_zero _ (lam_ne_zero hc0 (An.mem_dom Q (hs hQ)).2.2.2.1)
-  ·
-    refine mul_ne_zero (mul_ne_zero ?_ (zpow_ne_zero _ RatFunc.X_ne_zero))
-      (Finset.prod_ne_zero_iff.mpr fun Q _ => zpow_ne_zero _ ?_)
-    · rwa [ne_eq, map_eq_zero_iff _ (algebraMap k (RatFunc k)).injective]
-    · rw [ne_eq, map_eq_zero_iff _ (IsFractionRing.injective k[X] (RatFunc k))]; exact X_sub_C_ne_zero _
-
-  intro P hP h hvP hnot
-  obtain ⟨hPrat, hzP, -, hzP0, -⟩ := An.mem_dom P hP
-  have hw : A.valuation (c⁻¹ * P.evalAt An.param) = 1 := by
-    rw [Valuation.map_mul, Valuation.map_inv, hvP, inv_mul_cancel₀ hvc]
-  set wbar : k := rcl A (c⁻¹ * P.evalAt An.param) with hwbar
-  have hwbar0 : wbar ≠ 0 := (mem_of_valuation_eq_one hw).2.2.1
-  have hPs : P ∉ s := fun hPs => hnot (Finset.mem_image_of_mem bq hPs)
-  have hgen : ∀ Q ∈ s, A.valuation (zq Q) = A.valuation c → rcl A (c⁻¹ * P.evalAt An.param) ≠ rcl A (c⁻¹ * zq Q) :=
-    fun Q hQ _ heq => hnot (by rw [hwbar, heq]; exact Finset.mem_image_of_mem bq hQ)
-  have hfa : ∀ Q ∈ s, An.param - algebraMap L F (zq Q) ≠ 0 ∧ P.ord (An.param - algebraMap L F (zq Q)) = 0 :=
-    fun Q hQ => ord_param_sub_eq_zero_of_ne An hP (hs hQ) (fun hPQ => hPs (hPQ ▸ hQ))
-
-  obtain ⟨hprod0, hordprod⟩ := ord_prod_zpow P s (fun Q => An.param - algebraMap L F (zq Q)) n (fun Q hQ => (hfa Q hQ).1)
-  have hordf : P.ord f = 0 := by
-    rw [hfac, P.ord_mul hg0 hprod0, hordg P hP, hordprod, zero_add]
-    exact Finset.sum_eq_zero fun Q hQ => by rw [(hfa Q hQ).2, mul_zero]
-  refine ⟨hordf, ?_⟩
-
-  have hgmem : g ∈ P.toValuationSubring := mem_of_ord_nonneg_gen P hg0 (hordg P hP).ge
-  have hfactor : ∀ Q ∈ s, (An.param - algebraMap L F (zq Q)) ^ n Q ∈ P.toValuationSubring ∧
-      P.evalAt ((An.param - algebraMap L F (zq Q)) ^ n Q) = (P.evalAt An.param - zq Q) ^ n Q := by
-    intro Q hQ
-    obtain ⟨hmem, hev⟩ := evalAt_zpow_of_ord_eq_zero P hPrat (hfa Q hQ).1 (hfa Q hQ).2 (n Q)
-    refine ⟨hmem, ?_⟩
-    rw [hev, evalAt_sub_of_mem P hPrat hzP (P.algebraMap_mem' _), evalAt_algebraMap_const P hPrat]
-  obtain ⟨hprodmem, hevprod⟩ := evalAt_prod_of_mem P hPrat s
-    (fun Q => (An.param - algebraMap L F (zq Q)) ^ n Q) (fun Q hQ => (hfactor Q hQ).1)
-  have hevf : P.evalAt f = P.evalAt g * ∏ Q ∈ s, (P.evalAt An.param - zq Q) ^ n Q := by
-    conv_lhs => rw [hfac]
-    rw [evalAt_mul_of_mem P hPrat hgmem hprodmem, hevprod]
-    congr 1
-    exact Finset.prod_congr rfl fun Q hQ => (hfactor Q hQ).2
-
-  have hgval : P.evalAt g = P.evalAt u * c₀ * P.evalAt An.param ^ m := by
-    rw [(hu P hP).2, zpow_neg]
-    field_simp
-
-  let θ : Place L F → L := fun Q => (lam A c (zq Q))⁻¹ * (P.evalAt An.param - zq Q)
-  have hθ : ∀ Q ∈ s, A.valuation (θ Q) = 1 ∧ rcl A (θ Q) = redFactor A c (zq Q) wbar :=
-    fun Q hQ => factor_analysis hc0 (An.mem_dom Q (hs hQ)).2.2.2.1 h hvP (hgen Q hQ)
-  have hfacθ : ∀ Q ∈ s, P.evalAt An.param - zq Q = lam A c (zq Q) * θ Q := by
-    intro Q hQ
-    simp only [θ]
-    rw [← mul_assoc, mul_inv_cancel₀ (lam_ne_zero hc0 (An.mem_dom Q (hs hQ)).2.2.2.1), one_mul]
-
-  obtain ⟨hTprodA, hTprodv, hTprodr⟩ := rcl_prod_zpow s θ n (fun Q hQ => (hθ Q hQ).1)
-  obtain ⟨hwmA, hwmv, hwmr⟩ := rcl_zpow hw m
-  have hT : P.evalAt f = (c₀ * c ^ m * ∏ Q ∈ s, lam A c (zq Q) ^ n Q) *
-      (P.evalAt u * (c⁻¹ * P.evalAt An.param) ^ m * ∏ Q ∈ s, θ Q ^ n Q) := by
-    rw [hevf, hgval, Finset.prod_congr rfl (fun Q hQ => by rw [hfacθ Q hQ, mul_zpow]), Finset.prod_mul_distrib,
-      mul_zpow, inv_zpow]
-    field_simp
-  have hΛ0 : c₀ * c ^ m * ∏ Q ∈ s, lam A c (zq Q) ^ n Q ≠ 0 := by
-    refine mul_ne_zero (mul_ne_zero hc₀ (zpow_ne_zero _ hc0)) (Finset.prod_ne_zero_iff.mpr fun Q hQ => ?_)
-    exact zpow_ne_zero _ (lam_ne_zero hc0 (An.mem_dom Q (hs hQ)).2.2.2.1)
-  have hTeq : (c₀ * c ^ m * ∏ Q ∈ s, lam A c (zq Q) ^ n Q)⁻¹ * P.evalAt f =
-      P.evalAt u * (c⁻¹ * P.evalAt An.param) ^ m * ∏ Q ∈ s, θ Q ^ n Q := by
-    rw [hT, ← mul_assoc, inv_mul_cancel₀ hΛ0, one_mul]
-  rw [hTeq]
-  obtain ⟨hPuA, -⟩ := hunitu P hP
-  refine ⟨by rw [Valuation.map_mul, Valuation.map_mul, hvu P hP, hwmv, hTprodv, one_mul, one_mul], ?_⟩
-  rw [rcl_mul (mul_mem hPuA hwmA) hTprodA, rcl_mul hPuA hwmA, hconst P hP hvP, hwmr, hTprodr, ← hwbar]
-
-  have hrat := isRational_placeOfPoint' (k := k) wbar
-  set Pw := placeOfPoint k wbar with hPw
-  have hXu : (RatFunc.X : RatFunc k) ≠ 0 ∧ Pw.ord (RatFunc.X : RatFunc k) = 0 := by
-    refine ⟨RatFunc.X_ne_zero, ?_⟩
-    rw [← RatFunc.algebraMap_X]; exact ord_placeOfPoint_algebraMap_eq_zero wbar (by rw [eval_X]; exact hwbar0)
-  obtain ⟨hXeA, hXev⟩ := evalAt_zpow_of_ord_eq_zero Pw hrat hXu.1 hXu.2 e
-  have hlin : ∀ Q ∈ son, algebraMap k[X] (RatFunc k) (X - C (bq Q)) ≠ 0 ∧
-      Pw.ord (algebraMap k[X] (RatFunc k) (X - C (bq Q))) = 0 := by
-    intro Q hQ
-    rw [Finset.mem_filter] at hQ
-    refine ⟨by rw [ne_eq, map_eq_zero_iff _ (IsFractionRing.injective k[X] (RatFunc k))]; exact X_sub_C_ne_zero _, ?_⟩
-    exact ord_placeOfPoint_algebraMap_eq_zero wbar (by rw [eval_sub, eval_X, eval_C]; exact sub_ne_zero.mpr (hgen Q hQ.1 hQ.2))
-  have hlinev : ∀ Q ∈ son, (algebraMap k[X] (RatFunc k) (X - C (bq Q))) ^ n Q ∈ Pw.toValuationSubring ∧
-      Pw.evalAt ((algebraMap k[X] (RatFunc k) (X - C (bq Q))) ^ n Q) = (wbar - bq Q) ^ n Q := by
-    intro Q hQ
-    obtain ⟨hmem, hev⟩ := evalAt_zpow_of_ord_eq_zero Pw hrat (hlin Q hQ).1 (hlin Q hQ).2 (n Q)
-    refine ⟨hmem, ?_⟩
-    rw [hev, evalAt_placeOfPoint_algebraMap', eval_sub, eval_X, eval_C]
-  obtain ⟨hprodA', hprodev'⟩ := evalAt_prod_of_mem Pw hrat son _ (fun Q hQ => (hlinev Q hQ).1)
-  have hconstmem : algebraMap k (RatFunc k) ubar ∈ Pw.toValuationSubring := Pw.algebraMap_mem' ubar
-  rw [evalAt_mul_of_mem Pw hrat (mul_mem hconstmem hXeA) hprodA', evalAt_mul_of_mem Pw hrat hconstmem hXeA,
-    evalAt_algebraMap_const Pw hrat, hXev, hprodev', Finset.prod_congr rfl (fun Q hQ => (hlinev Q hQ).2)]
-  rw [show Pw.evalAt RatFunc.X = wbar from by rw [hPw]; exact evalAt_placeOfPoint_X' wbar]
-
-  have hsplit : ∏ Q ∈ s, redFactor A c (zq Q) wbar ^ n Q =
-      (∏ Q ∈ son, (wbar - bq Q) ^ n Q) * wbar ^ ∑ Q ∈ sin, n Q := by
-    rw [← prod_zpow_eq_zpow_sum sin wbar hwbar0, Finset.prod_filter, Finset.prod_filter, ← Finset.prod_mul_distrib]
-    refine Finset.prod_congr rfl fun Q hQ => ?_
-    unfold redFactor
-    by_cases hon : A.valuation (zq Q) = A.valuation c
-    · rw [if_pos hon, if_pos hon, if_neg (by rw [hon]; exact lt_irrefl _), mul_one]
-    · rw [if_neg hon, if_neg hon, one_mul]
-      by_cases hin : A.valuation (zq Q) < A.valuation c
-      · rw [if_pos hin, if_pos hin]
-      · rw [if_neg hin, if_neg hin, one_zpow]
-  rw [Finset.prod_congr rfl (fun Q hQ => by rw [(hθ Q hQ).2]), hsplit]
-  simp only [e]
-  rw [zpow_add₀ hwbar0]
-  ring
 
 end AlgebraicCurve.Annulus.CircleChart
 
@@ -1024,16 +820,6 @@ theorem Interp.mul {f g : F} {R S : RatFunc (IsLocalRing.ResidueField A)} (hf : 
   have hrat := isRational_placeOfPoint' (k := IsLocalRing.ResidueField A) (rcl A (c⁻¹ * P.evalAt An.param))
   refine ⟨mul_mem hfm hgm, by rw [evalAt_mul_of_mem P hPrat hfm hgm]; exact mul_mem hfv hgv, mul_mem hRm hSm, ?_⟩
   rw [evalAt_mul_of_mem P hPrat hfm hgm, rcl_mul hfv hgv, hfr, hgr, evalAt_mul_of_mem _ hrat hRm hSm]
-
-theorem Interp.mono {f : F} {R : RatFunc (IsLocalRing.ResidueField A)} (hf : Interp An c f R) (t' : Finset (IsLocalRing.ResidueField A)) :
-    ∃ t : Finset (IsLocalRing.ResidueField A), t' ⊆ t ∧ ∀ P ∈ An.dom, ∀ h : c⁻¹ * P.evalAt An.param ∈ A,
-    A.valuation (P.evalAt An.param) = A.valuation c → rcl A (c⁻¹ * P.evalAt An.param) ∉ t →
-      f ∈ P.toValuationSubring ∧ P.evalAt f ∈ A ∧
-      R ∈ (placeOfPoint (IsLocalRing.ResidueField A) (rcl A (c⁻¹ * P.evalAt An.param))).toValuationSubring ∧
-      rcl A (P.evalAt f) = (placeOfPoint (IsLocalRing.ResidueField A) (rcl A (c⁻¹ * P.evalAt An.param))).evalAt R := by
-  obtain ⟨t, ht⟩ := hf
-  exact ⟨t ∪ t', Finset.subset_union_right, fun P hP h hv hnot =>
-    ht P hP h hv (fun hm => hnot (Finset.mem_union_left _ hm))⟩
 
 theorem exists_mem_dom_rcl_eq (An : Annulus A F) {c : L}
     (hc : A.valuation ((An.modulus : A) : L) < A.valuation c ∧ A.valuation c < 1)

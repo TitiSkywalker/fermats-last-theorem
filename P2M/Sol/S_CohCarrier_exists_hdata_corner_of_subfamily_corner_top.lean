@@ -80,11 +80,6 @@ theorem mem_of_map_mem {x : A} (hx : ψ x ∈ Ideal.map ψ (Sp.𝔪 i)) : x ∈ 
   simpa using (Sp.𝔪 i).add_mem this hm
 
 include hψ hker0 hmap in
-theorem map_e_notMem : ψ (Sp.e i) ∉ Sp'.𝔪 i₀ := by
-  rw [hmap]
-  exact fun h => Sp.notMem i (mem_of_map_mem ψ hψ Sp i hker0 h)
-
-include hψ hker0 hmap in
 theorem map_e_mem_of_ne (j : Fin Sp'.n) (hj : j ≠ i₀) : ψ (Sp.e i) ∈ Sp'.𝔪 j := by
 
   have hmax : (Ideal.comap ψ (Sp'.𝔪 j)).IsMaximal := Ideal.comap_isMaximal_of_surjective ψ hψ

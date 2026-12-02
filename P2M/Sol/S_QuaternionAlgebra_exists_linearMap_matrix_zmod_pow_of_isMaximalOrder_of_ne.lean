@@ -18,10 +18,6 @@ open QuaternionAlgebra IsDedekindDomain NumberField
 namespace ASM21
 namespace T2
 
-theorem primesEquiv_symm_coe (ℓ : ℕ) [Fact ℓ.Prime] :
-    ((Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).symm ⟨ℓ, Fact.out⟩ |> Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) : ℕ) = ℓ := by
-  rw [Equiv.apply_symm_apply]
-
 theorem eq_of_natCast_mem_asIdeal (v : HeightOneSpectrum (𝓞 ℚ)) {r : ℕ} (hr : r.Prime) (h : (r : 𝓞 ℚ) ∈ v.asIdeal) :
     (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v : ℕ) = r := by
   have hdvd : Rat.HeightOneSpectrum.natGenerator v ∣ r := by
@@ -71,60 +67,13 @@ local notation "𝔭" => (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v : 
 
 local notation "𝒪" => (IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
 
-theorem coe_primesEquiv_eq_natGenerator :
-    𝔭 = Rat.HeightOneSpectrum.natGenerator v := rfl
-
-theorem prime_coe_primesEquiv : Nat.Prime 𝔭 := (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v).2
-
 noncomputable def red : ↥𝒪 →+* ZMod 𝔭 :=
   PadicInt.toZMod.comp
     (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv (R := 𝓞 ℚ) v).toRingEquiv.toRingHom
 
-theorem red_apply (c : ↥𝒪) :
-    red v c = PadicInt.toZMod
-      ((Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv (R := 𝓞 ℚ) v).toRingEquiv c) :=
-  rfl
-
-theorem red_intCast (n : ℤ) : red v (n : ↥𝒪) = (n : ZMod 𝔭) := map_intCast (red v) n
-
-theorem exists_intCast_red_eq (t : ZMod 𝔭) : ∃ n : ℤ, red v (n : ↥𝒪) = t := by
-  obtain ⟨n, rfl⟩ := ZMod.intCast_surjective t
-  exact ⟨n, red_intCast v n⟩
-
-theorem red_eq_zero_iff (c : ↥𝒪) : red v c = 0 ↔ ∃ d : ↥𝒪, c = (𝔭 : ↥𝒪) * d := by
-  set e := (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv (R := 𝓞 ℚ) v).toRingEquiv
-    with he
-  rw [red_apply, ← he, ← RingHom.mem_ker, PadicInt.ker_toZMod, PadicInt.maximalIdeal_eq_span_p,
-    Ideal.mem_span_singleton, show ((𝔭 : ℕ) : ℤ_[𝔭]) = e (𝔭 : ↥𝒪) from (map_natCast e _).symm,
-    map_dvd_iff]
-  rfl
-
-theorem natCast_dvd_of_intCast_eq_mul (m : ℤ) (h : ∃ d : ↥𝒪, (m : ↥𝒪) = (𝔭 : ↥𝒪) * d) :
-    (𝔭 : ℤ) ∣ m := by
-  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, ← red_intCast v m]
-  exact (red_eq_zero_iff v _).2 h
-
-theorem intCast_eq_mul_iff (m : ℤ) :
-    (∃ d : ↥𝒪, (m : ↥𝒪) = (𝔭 : ↥𝒪) * d) ↔ (𝔭 : ℤ) ∣ m := by
-  rw [← ZMod.intCast_zmod_eq_zero_iff_dvd, ← red_intCast v m, red_eq_zero_iff]
-
 theorem intCast_adicCompletion_eq_coe (n : ℤ) :
     (n : v.adicCompletion ℚ) = ((n : ↥𝒪) : v.adicCompletion ℚ) := by
   simp
-
-theorem natCast_adicCompletion_eq_coe (n : ℕ) :
-    (n : v.adicCompletion ℚ) = ((n : ↥𝒪) : v.adicCompletion ℚ) := by
-  simp
-
-theorem natCast_mem_asIdeal_iff {r : ℕ} (hr : r.Prime) : (r : 𝓞 ℚ) ∈ v.asIdeal ↔ 𝔭 = r := by
-  have key : (r : 𝓞 ℚ) ∈ v.asIdeal ↔ Rat.HeightOneSpectrum.natGenerator v ∣ r := by
-    rw [Rat.HeightOneSpectrum.natGenerator_dvd_iff,
-      ← map_natCast (Rat.IsIntegralClosure.intEquiv (𝓞 ℚ)) r, Ideal.apply_mem_of_equiv_iff]
-  rw [key, coe_primesEquiv_eq_natGenerator]
-  exact Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator v) hr
-
-theorem natCast_primesEquiv_mem_asIdeal : ((𝔭 : ℕ) : 𝓞 ℚ) ∈ v.asIdeal :=
-  (natCast_mem_asIdeal_iff v (prime_coe_primesEquiv v)).2 rfl
 
 end RED
 
@@ -134,55 +83,6 @@ variable (v : HeightOneSpectrum (𝓞 ℚ)) {ℓ : ℕ}
   (hℓ : (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ) v : ℕ) = ℓ)
 
 local notation "𝒪" => (IsDedekindDomain.HeightOneSpectrum.adicCompletionIntegers ℚ v)
-
-noncomputable def redOf : ↥𝒪 →+* ZMod ℓ := (ZMod.ringEquivCongr hℓ).toRingHom.comp (red v)
-
-theorem redOf_def : redOf v hℓ =
-    (ZMod.ringEquivCongr hℓ).toRingHom.comp (PadicInt.toZMod.comp
-      (Rat.HeightOneSpectrum.adicCompletionIntegers.padicIntEquiv (R := 𝓞 ℚ) v).toRingEquiv.toRingHom) :=
-  rfl
-
-theorem redOf_apply (c : ↥𝒪) : redOf v hℓ c = ZMod.ringEquivCongr hℓ (red v c) := rfl
-
-theorem redOf_intCast (n : ℤ) : redOf v hℓ (n : ↥𝒪) = (n : ZMod ℓ) := map_intCast (redOf v hℓ) n
-
-theorem exists_intCast_redOf_eq (t : ZMod ℓ) : ∃ n : ℤ, redOf v hℓ (n : ↥𝒪) = t := by
-  obtain ⟨n, rfl⟩ := ZMod.intCast_surjective t
-  exact ⟨n, redOf_intCast v hℓ n⟩
-
-theorem redOf_eq_zero_iff (c : ↥𝒪) : redOf v hℓ c = 0 ↔ ∃ d : ↥𝒪, c = (ℓ : ↥𝒪) * d := by
-  subst hℓ
-  rw [redOf_apply, RingEquiv.map_eq_zero_iff, red_eq_zero_iff]
-
-include hℓ in
-
-theorem intCast_eq_mul_iff_of (m : ℤ) :
-    (∃ d : ↥𝒪, (m : ↥𝒪) = (ℓ : ↥𝒪) * d) ↔ (ℓ : ℤ) ∣ m := by
-  subst hℓ
-  exact intCast_eq_mul_iff v m
-
-include hℓ in
-
-theorem natCast_dvd_of_intCast_eq_mul_of (m : ℤ) (h : ∃ d : ↥𝒪, (m : ↥𝒪) = (ℓ : ↥𝒪) * d) :
-    (ℓ : ℤ) ∣ m :=
-  (intCast_eq_mul_iff_of v hℓ m).1 h
-
-include hℓ in
-
-theorem natCast_mem_asIdeal_iff_of {r : ℕ} (hr : r.Prime) : (r : 𝓞 ℚ) ∈ v.asIdeal ↔ ℓ = r := by
-  subst hℓ
-  exact natCast_mem_asIdeal_iff v hr
-
-include hℓ in
-
-theorem natCast_mem_asIdeal_of : (ℓ : 𝓞 ℚ) ∈ v.asIdeal := by
-  subst hℓ
-  exact natCast_primesEquiv_mem_asIdeal v
-
-include hℓ in
-
-theorem natCast_not_mem_asIdeal_of {r : ℕ} (hr : r.Prime) (h : ℓ ≠ r) : (r : 𝓞 ℚ) ∉ v.asIdeal :=
-  fun hm => h ((natCast_mem_asIdeal_iff_of v hℓ hr).1 hm)
 
 end REDof
 
@@ -196,84 +96,9 @@ theorem intCast_mem_adicCompletionIntegers (n : ℤ) :
   rw [intCast_adicCompletion_eq_coe v n]
   exact SetLike.coe_mem _
 
-theorem natCast_mem_adicCompletionIntegers (n : ℕ) :
-    ((n : ℕ) : v.adicCompletion ℚ) ∈ v.adicCompletionIntegers ℚ := by
-  rw [natCast_adicCompletion_eq_coe v n]
-  exact SetLike.coe_mem _
-
 theorem mk_intCast_eq (n : ℤ) (h : ((n : ℤ) : v.adicCompletion ℚ) ∈ v.adicCompletionIntegers ℚ) :
     (⟨(n : v.adicCompletion ℚ), h⟩ : ↥(v.adicCompletionIntegers ℚ)) = (n : ↥(v.adicCompletionIntegers ℚ)) :=
   Subtype.ext (intCast_adicCompletion_eq_coe v n)
-
-theorem mk_natCast_eq (n : ℕ) (h : ((n : ℕ) : v.adicCompletion ℚ) ∈ v.adicCompletionIntegers ℚ) :
-    (⟨(n : v.adicCompletion ℚ), h⟩ : ↥(v.adicCompletionIntegers ℚ)) = (n : ↥(v.adicCompletionIntegers ℚ)) :=
-  Subtype.ext (natCast_adicCompletion_eq_coe v n)
-
-theorem redOf_mk_intCast (n : ℤ) (h : ((n : ℤ) : v.adicCompletion ℚ) ∈ v.adicCompletionIntegers ℚ) :
-    redOf v hℓ ⟨(n : v.adicCompletion ℚ), h⟩ = (n : ZMod ℓ) := by
-  rw [mk_intCast_eq v n h, redOf_intCast]
-
-theorem redOf_mk_natCast (n : ℕ) (h : ((n : ℕ) : v.adicCompletion ℚ) ∈ v.adicCompletionIntegers ℚ) :
-    redOf v hℓ ⟨(n : v.adicCompletion ℚ), h⟩ = (n : ZMod ℓ) := by
-  rw [mk_natCast_eq v n h, map_natCast]
-
-theorem redOf_mk_self (h : ((ℓ : ℕ) : v.adicCompletion ℚ) ∈ v.adicCompletionIntegers ℚ) :
-    redOf v hℓ ⟨(ℓ : v.adicCompletion ℚ), h⟩ = 0 := by
-  rw [redOf_mk_natCast, ZMod.natCast_self]
-
-theorem redOf_mk_eq_zero_iff (t : v.adicCompletion ℚ) (ht : t ∈ v.adicCompletionIntegers ℚ) :
-    redOf v hℓ ⟨t, ht⟩ = 0 ↔
-      ∃ d : v.adicCompletion ℚ, d ∈ v.adicCompletionIntegers ℚ ∧ t = (ℓ : v.adicCompletion ℚ) * d := by
-  rw [redOf_eq_zero_iff]
-  constructor
-  · rintro ⟨d, hd⟩
-    refine ⟨(d : v.adicCompletion ℚ), d.2, ?_⟩
-    have := congrArg Subtype.val hd
-    push_cast at this
-    exact this
-  · rintro ⟨d, hd, rfl⟩
-    exact ⟨⟨d, hd⟩, Subtype.ext (by push_cast; rfl)⟩
-
-include hℓ in
-
-theorem natCast_dvd_of_intCast_eq_mul_K (m : ℤ) (d : v.adicCompletion ℚ)
-    (hd : d ∈ v.adicCompletionIntegers ℚ)
-    (h : ((m : ℤ) : v.adicCompletion ℚ) = (ℓ : v.adicCompletion ℚ) * d) : (ℓ : ℤ) ∣ m :=
-  natCast_dvd_of_intCast_eq_mul_of v hℓ m ⟨⟨d, hd⟩, Subtype.ext (by push_cast; exact h)⟩
-
-include hℓ in
-
-theorem intCast_eq_mul_iff_K (m : ℤ) :
-    (∃ d : v.adicCompletion ℚ, d ∈ v.adicCompletionIntegers ℚ ∧
-        ((m : ℤ) : v.adicCompletion ℚ) = (ℓ : v.adicCompletion ℚ) * d) ↔ (ℓ : ℤ) ∣ m := by
-  rw [← redOf_mk_eq_zero_iff v hℓ _ (intCast_mem_adicCompletionIntegers v m), redOf_mk_intCast,
-    ZMod.intCast_zmod_eq_zero_iff_dvd]
-
-include hℓ in
-
-theorem exists_int_add_mul_of_mem (t : v.adicCompletion ℚ) (ht : t ∈ v.adicCompletionIntegers ℚ) :
-    ∃ (k : ℤ) (d : v.adicCompletion ℚ), d ∈ v.adicCompletionIntegers ℚ ∧
-      t = ((k : ℤ) : v.adicCompletion ℚ) + (ℓ : v.adicCompletion ℚ) * d := by
-  obtain ⟨k, hk⟩ := exists_intCast_redOf_eq v hℓ (redOf v hℓ ⟨t, ht⟩)
-  have h0 : redOf v hℓ (⟨t, ht⟩ - (k : ↥(v.adicCompletionIntegers ℚ))) = 0 := by
-    rw [map_sub, hk, sub_self]
-  obtain ⟨d, hd⟩ := (redOf_eq_zero_iff v hℓ _).1 h0
-  refine ⟨k, (d : v.adicCompletion ℚ), d.2, ?_⟩
-  have := congrArg Subtype.val hd
-  push_cast at this
-  linear_combination this
-
-theorem exists_eq_intCast_add_mul_of_redOf_eq (t : v.adicCompletion ℚ)
-    (ht : t ∈ v.adicCompletionIntegers ℚ) (k : ℤ) (hk : redOf v hℓ ⟨t, ht⟩ = (k : ZMod ℓ)) :
-    ∃ d : v.adicCompletion ℚ, d ∈ v.adicCompletionIntegers ℚ ∧
-      t = ((k : ℤ) : v.adicCompletion ℚ) + (ℓ : v.adicCompletion ℚ) * d := by
-  have h0 : redOf v hℓ (⟨t, ht⟩ - (k : ↥(v.adicCompletionIntegers ℚ))) = 0 := by
-    rw [map_sub, hk, redOf_intCast, sub_self]
-  obtain ⟨d, hd⟩ := (redOf_eq_zero_iff v hℓ _).1 h0
-  refine ⟨(d : v.adicCompletion ℚ), d.2, ?_⟩
-  have := congrArg Subtype.val hd
-  push_cast at this
-  linear_combination this
 
 end REDK
 

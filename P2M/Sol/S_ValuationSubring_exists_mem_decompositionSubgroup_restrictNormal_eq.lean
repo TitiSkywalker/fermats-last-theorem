@@ -349,8 +349,6 @@ def algHomBase (g : L ≃ₐ[M] L) : L →ₐ[baseRing (L := L) A₀] L :=
       rintro ⟨_, m, hm, rfl⟩
       exact g.commutes m }
 
-theorem algHomBase_apply (g : L ≃ₐ[M] L) (x : L) : algHomBase A₀ g x = g x := rfl
-
 theorem smul_mem_intCl {r : L} (hr : r ∈ intCl (L := L) A₀) (g : L ≃ₐ[M] L) :
     g r ∈ intCl (L := L) A₀ := by
   have : IsIntegral _ (algHomBase A₀ g r) := IsIntegral.map (algHomBase A₀ g) hr

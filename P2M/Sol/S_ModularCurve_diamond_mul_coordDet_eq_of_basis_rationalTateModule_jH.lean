@@ -48,8 +48,6 @@ noncomputable abbrev bc (p : ℕ) [Fact p.Prime] (T : Type) [AddCommGroup T] [Mo
     Module.End ℤ_[p] T →ₐ[ℤ_[p]] Module.End ℚ_[p] (V p T) :=
   Module.End.baseChangeHom ℤ_[p] ℚ_[p] T
 
-theorem bc_apply (f : Module.End ℤ_[p] T) : bc p T f = f.baseChange ℚ_[p] := rfl
-
 variable {ι₀ : Type} (A : ι₀ → Module.End ℤ_[p] T)
 
 noncomputable def R (p : ℕ) [Fact p.Prime] (T : Type) [AddCommGroup T] [Module ℤ_[p] T]
@@ -121,9 +119,6 @@ theorem B_self_R [IsMulCommutative (R p T A)] (halt : ∀ v, B v v = 0)
 variable (b : Module.Basis (Fin 2) (R p T A) (V p T))
 
 noncomputable def lam (r : R p T A) : ℚ_[p] := B (b 0) ((r : Module.End ℚ_[p] (V p T)) (b 1))
-
-theorem lam_neg (r : R p T A) : lam A B b (-r) = -lam A B b r := by
-  simp only [lam, Subalgebra.coe_neg, LinearMap.neg_apply, map_neg]
 
 theorem lam_sub (r s : R p T A) : lam A B b (r - s) = lam A B b r - lam A B b s := by
   simp only [lam, Subalgebra.coe_sub, LinearMap.sub_apply, map_sub]

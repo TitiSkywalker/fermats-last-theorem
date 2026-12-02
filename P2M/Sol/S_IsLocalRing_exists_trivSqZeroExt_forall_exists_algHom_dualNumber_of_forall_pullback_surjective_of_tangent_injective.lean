@@ -32,8 +32,6 @@ variable (P : Type u) [AddCommGroup P] [Module (ResidueField O) P] [Module (Resi
 abbrev resT : TrivSqZeroExt (ResidueField O) M →+* ResidueField O :=
   (TrivSqZeroExt.fstHom O (ResidueField O) M).toRingHom
 
-theorem resT_apply (x : TrivSqZeroExt (ResidueField O) M) : resT O M x = x.fst := rfl
-
 theorem resT_surjective : Function.Surjective (resT O M) := fun c => ⟨TrivSqZeroExt.inl c, rfl⟩
 
 theorem resT_compat : (resT O M).comp (algebraMap O (TrivSqZeroExt (ResidueField O) M)) = residue O := rfl
@@ -247,12 +245,6 @@ variable (S : Datum O)
 
 namespace Datum
 
-theorem Fmap_congr {A : Type u} [CommRing A] [Algebra O A] {resA : A →+* ResidueField O}
-    {A' : Type u} [CommRing A'] [Algebra O A'] {resA' : A' →+* ResidueField O}
-    (f f' : A →ₐ[O] A') (hf : resA'.comp f.toRingHom = resA) (hf' : resA'.comp f'.toRingHom = resA)
-    (h : f = f') (x : S.F A resA) : S.Fmap f hf x = S.Fmap f' hf' x := by
-  subst h; rfl
-
 theorem e_Fmap_comp {A : Type u} [CommRing A] [Algebra O A] {resA : A →+* ResidueField O}
     {A' : Type u} [CommRing A'] [Algebra O A'] {resA' : A' →+* ResidueField O}
     (f : A →ₐ[O] A') (g : A' →ₐ[O] D O) (hf : resA'.comp f.toRingHom = resA)
@@ -301,10 +293,6 @@ def Λ (y : S.F (TrivSqZeroExt (ResidueField O) M) (resT O M)) :
   toFun := S.Λf y
   map_add' := S.Λf_add y
   map_smul' := S.Λf_smul y
-
-theorem Λ_apply (y : S.F (TrivSqZeroExt (ResidueField O) M) (resT O M))
-    (f : M →ₗ[ResidueField O] ResidueField O) : S.Λ y f = S.e (S.Fmap (mapO O f) (mapO_compat O f) y) :=
-  rfl
 
 end lin
 

@@ -55,9 +55,6 @@ noncomputable scoped instance levelDistribMulAction (ρ : GaloisRepAdic A) (I : 
   smul_zero σ := map_zero (ρ.levelAction I σ)
   smul_add σ x y := map_add (ρ.levelAction I σ) x y
 
-theorem lvl_smul_def (ρ : GaloisRepAdic A) (I : Ideal A) (σ : Γℚ) (m : Lvl ρ I) :
-    σ • m = ρ.levelAction I σ m := rfl
-
 theorem lvl_smul_mk (ρ : GaloisRepAdic A) (I : Ideal A) (σ : Γℚ) (v : ρ.V) :
     σ • Lvl.mk ρ I v = Lvl.mk ρ I (ρ.ρ σ v) := rfl
 

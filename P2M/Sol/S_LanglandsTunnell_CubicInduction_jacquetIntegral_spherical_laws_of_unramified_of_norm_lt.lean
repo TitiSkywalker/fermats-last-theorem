@@ -64,12 +64,6 @@ theorem qC_eq_sC_sq : ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) = ((sR p : ℝ) : 
 theorem qC_ne_zero : ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ≠ 0 := by
   rw [qC_eq_sC_sq]; exact pow_ne_zero 2 (sC_ne_zero p)
 
-theorem qC_cpow_neg_half : ((Ideal.absNorm p.asIdeal : ℕ) : ℂ) ^ (-(1 / 2 : ℂ)) = (((sR p : ℝ) : ℂ))⁻¹ := by
-  rw [qC_eq, show (-(1 / 2 : ℂ)) = ((-(1 / 2) : ℝ) : ℂ) by push_cast; ring,
-    ← Complex.ofReal_cpow (qR_pos p).le, ← Complex.ofReal_inv]
-  congr 1
-  rw [Real.rpow_neg (qR_pos p).le, sR, Real.sqrt_eq_rpow]
-
 def lv (y : F) : ℤ := WithZero.log (Valued.v y)
 
 theorem v_ne_zero {y : F} (hy : y ≠ 0) : (Valued.v y : Γ) ≠ 0 := (Valuation.ne_zero_iff _).mpr hy

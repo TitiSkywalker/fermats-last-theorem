@@ -147,23 +147,6 @@ theorem eq_zero_of_prime_zsmul_of_zsmul {G : Type*} [AddCommGroup G] {Q : G} {�
     _ = (a * ℓ + b * N) • Q := by rw [hab]
     _ = 0 := by rw [add_zsmul, mul_zsmul, mul_zsmul, h1, h2, zsmul_zero, zsmul_zero, add_zero]
 
-theorem zsmul_id_ne_zero (W : WeierstrassCurve k) [W.IsElliptic] {N : ℤ} (hN : N ≠ 0) :
-    (N • AddMonoidHom.id _ : W.toAffine.Point →+ W.toAffine.Point) ≠ 0 := by
-  intro h
-  obtain ⟨ℓ, hℓ, hNℓ, hℓk⟩ := exists_prime_gt_natCast_ne_zero k N.natAbs
-  obtain ⟨Q, hQ0, hQℓ⟩ := exists_ne_zero_zsmul_eq_zero W hℓ hℓk
-  have hNQ : N • Q = 0 := by
-    have := DFunLike.congr_fun h Q
-    simpa using this
-  exact hQ0 (eq_zero_of_prime_zsmul_of_zsmul hℓ hN hNℓ hQℓ hNQ)
-
-theorem exists_zsmul_eq (W : WeierstrassCurve k) [W.IsElliptic] {N : ℤ} (hN : N ≠ 0)
-    (Q : W.toAffine.Point) : ∃ P : W.toAffine.Point, N • P = Q := by
-  obtain ⟨P, hP⟩ : ∃ P : W.toAffine.Point, (N • AddMonoidHom.id _ : W.toAffine.Point →+ _) P = Q :=
-    WeierstrassCurve.surjective_of_mem_rationalHomSet k
-      (zsmul_id_mem_rationalHomSet (k := k) W N) (zsmul_id_ne_zero W hN) Q
-  exact ⟨P, by exact hP⟩
-
 end Torsion
 
 section TorsionImage

@@ -56,16 +56,6 @@ theorem v_le_or_one_le_of_not_mem
   · exact not_lt.2 ha h.1
   · exact not_lt.2 ha h.2
 
-theorem v_sub_eq_of_mem_of_not_mem
-    (hunif : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 𝔯 ∨ 1 ≤ Valued.v (algebraMap K₀ K a))
-    {z w : K} (hz : z ∈ stdEdgeTube ϖ) (hw : w ∉ stdEdgeTube ϖ) :
-    (Valued.v w ≤ 𝔯 ∧ Valued.v (z - w) = Valued.v z) ∨ (1 ≤ Valued.v w ∧ Valued.v (z - w) = Valued.v w) := by
-  rcases v_le_or_one_le_of_not_mem ϖ hunif hw with h | h
-  · left
-    exact ⟨h, Valuation.map_sub_eq_of_lt_left _ (h.trans_lt hz.2.1)⟩
-  · right
-    exact ⟨h, Valuation.map_sub_eq_of_lt_right _ (hz.2.2.trans_le h)⟩
-
 theorem exists_v_multiset_prod_sub_eq
     (hunif : ∀ a : K₀, Valued.v (algebraMap K₀ K a) ≤ 𝔯 ∨ 1 ≤ Valued.v (algebraMap K₀ K a))
     (S : Multiset K) (hS : ∀ α ∈ S, α ∉ stdEdgeTube ϖ) :

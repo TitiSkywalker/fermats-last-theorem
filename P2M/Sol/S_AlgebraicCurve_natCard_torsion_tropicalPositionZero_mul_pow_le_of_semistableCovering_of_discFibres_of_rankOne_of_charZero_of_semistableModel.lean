@@ -50,21 +50,6 @@ section PlaceLemmas
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_algebraMap (v : Place K F) {c : K} (hc : c ≠ 0) : v.ord (algebraMap K F c) = 0 := by
-  let u : (v.toValuationSubring)ˣ :=
-    ⟨⟨algebraMap K F c, v.algebraMap_mem' c⟩, ⟨algebraMap K F c⁻¹, v.algebraMap_mem' c⁻¹⟩,
-      Subtype.ext (by simp [hc]), Subtype.ext (by simp [hc])⟩
-  have := v.ord_coe_unit u
-  simpa [u] using this
-
-theorem ord_smul (v : Place K F) {c : K} (hc : c ≠ 0) {f : F} (hf : f ≠ 0) :
-    v.ord (c • f) = v.ord f := by
-  rw [Algebra.smul_def, v.ord_mul ((map_ne_zero _).mpr hc) hf, ord_algebraMap v hc, zero_add]
-
-theorem evalAt_zero (v : Place K F) : v.evalAt (0 : F) = 0 := by
-  have := v.evalAt_algebraMap_eq (0 : K)
-  simpa using this
-
 theorem degree_eq_sum_of_isRational (D : Divisor K F) (h : ∀ v ∈ D.support, Place.IsRational v) :
     Divisor.degree D = D.sum fun _ n => n := by
   unfold Divisor.degree
@@ -88,26 +73,6 @@ variable {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
   residue_algebraMap := C.residue_algebraMap
   exists_smul_mem := C.exists_smul_mem
 
-theorem const_ne_zero (C : ComponentChart A F Fbar) {f : F} {c : L} (hc : c • f ∈ C.integers)
-    (hres : C.residue ⟨c • f, hc⟩ ≠ 0) : c ≠ 0 :=
-  (rp C).smul_const_ne_zero hc hres
-
-theorem fun_ne_zero (C : ComponentChart A F Fbar) {f : F} {c : L} (hc : c • f ∈ C.integers)
-    (hres : C.residue ⟨c • f, hc⟩ ≠ 0) : f ≠ 0 := by
-  rintro rfl
-  apply hres
-  have : (⟨c • (0 : F), hc⟩ : C.integers) = 0 := Subtype.ext (by simp)
-  rw [this, map_zero]
-
-theorem mapDomain_eq_ord_of_not_mem_nodes (C : ComponentChart A F Fbar) {f : F} {c : L}
-    (hc : c • f ∈ C.integers) (hres : C.residue ⟨c • f, hc⟩ ≠ 0)
-    (D : Divisor L F) (hDdom : ∀ P ∈ C.dom, D P = P.ord f) (hDoff : ∀ P, P ∉ C.dom → D P = 0)
-    (Q : Place (ResidueField A) Fbar) (hQ : Q ∉ C.nodes) :
-    Finsupp.mapDomain C.placeMap D Q = Q.ord (C.residue ⟨c • f, hc⟩) := by
-  refine C.mapDomain_placeMap ⟨c • f, hc⟩ hres D (fun P hP => ?_) hDoff Q hQ
-  rw [hDdom P hP]
-  exact (ord_smul P (const_ne_zero C hc hres) (fun_ne_zero C hc hres)).symm
-
 theorem mapDomain_eq_zero_of_mem_nodes (C : ComponentChart A F Fbar)
     (D : Divisor L F) (hDoff : ∀ P, P ∉ C.dom → D P = 0)
     (Q : Place (ResidueField A) Fbar) (hQ : Q ∈ C.nodes) :
@@ -127,45 +92,6 @@ theorem sum_mapDomain (C : ComponentChart A F Fbar) (D : Divisor L F) :
     ((Finsupp.mapDomain C.placeMap D).sum fun _ n => n) = D.sum fun _ n => n :=
   Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
 
-theorem sum_nodes_ord_eq_zero [HasPrincipalDivisors (ResidueField A) Fbar]
-    (hrat : ∀ x : Place (ResidueField A) Fbar, x.IsRational)
-    (C : ComponentChart A F Fbar) {f : F} {c : L}
-    (hc : c • f ∈ C.integers) (hres : C.residue ⟨c • f, hc⟩ ≠ 0)
-    (D : Divisor L F) (hDdom : ∀ P ∈ C.dom, D P = P.ord f) (hDoff : ∀ P, P ∉ C.dom → D P = 0)
-    (hmass : (D.sum fun _ n => n) = 0) :
-    ∑ x ∈ C.nodes, x.ord (C.residue ⟨c • f, hc⟩) = 0 := by
-  classical
-  set g : Fbar := C.residue ⟨c • f, hc⟩ with hg
-  obtain ⟨E, hE, hdegE⟩ := HasPrincipalDivisors.exists_divisor (K := ResidueField A) g hres
-
-  set N : Divisor (ResidueField A) Fbar := ∑ x ∈ C.nodes, Finsupp.single x (x.ord g) with hN
-  have hN_apply : ∀ y, N y = if y ∈ C.nodes then y.ord g else 0 := by
-    intro y
-    rw [hN, Finsupp.finsetSum_apply]
-    split_ifs with hy
-    · rw [Finset.sum_eq_single y (fun x _ hxy => by rw [Finsupp.single_apply, if_neg hxy])
-        (fun h => (h hy).elim), Finsupp.single_eq_same]
-    · exact Finset.sum_eq_zero fun x hx => by
-        rw [Finsupp.single_apply, if_neg]
-        rintro rfl
-        exact hy hx
-  have hEeq : E = Finsupp.mapDomain C.placeMap D + N := by
-    ext y
-    rw [Finsupp.add_apply, hN_apply, hE y]
-    by_cases hy : y ∈ C.nodes
-    · rw [if_pos hy, mapDomain_eq_zero_of_mem_nodes C D hDoff y hy, zero_add]
-    · rw [if_neg hy, mapDomain_eq_ord_of_not_mem_nodes C hc hres D hDdom hDoff y hy, add_zero]
-
-  have hmassE : (E.sum fun _ n => n) = 0 := by
-    rw [← degree_eq_sum_of_isRational E (fun v _ => hrat v)]
-    exact hdegE
-  have hmassN : (N.sum fun _ n => n) = ∑ x ∈ C.nodes, x.ord g := by
-    rw [hN, ← Finsupp.sum_finsetSum_index (fun _ => rfl) (fun _ _ _ => rfl)]
-    exact Finset.sum_congr rfl fun x _ => Finsupp.sum_single_index rfl
-  rw [hEeq, Finsupp.sum_add_index' (fun _ => rfl) (fun _ _ _ => rfl), sum_mapDomain, hmass, zero_add,
-    hmassN] at hmassE
-  exact hmassE
-
 end OneChart
 
 section OneAnnulus
@@ -184,134 +110,11 @@ private theorem transfer_end {I : ValuationSubring F} (res : I →+* Fb) (x : Pl
         ∃ h : P.evalAt f * (P.evalAt p') ^ (-(x.ord (res ⟨f, hf⟩))) ∈ A, IsUnit (⟨_, h⟩ : A) := by
   subst hS; subst hp; exact H
 
-theorem param_ne_zero (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) : An.param ≠ 0 := by
-  intro h0
-  obtain ⟨-, -, -, hne, -⟩ := An.mem_dom P hP
-  exact hne (by rw [h0, evalAt_zero])
-
-theorem end_orders (An An' : Annulus A F) (hdom : An'.dom = An.dom)
-    (hparam : An'.param * An.param = algebraMap L F (An.modulus : L)) (hmod0 : (An.modulus : L) ≠ 0)
-    (Ca : ComponentChart A F Fa) (xa : Place (ResidueField A) Fa) (hatt : An.IsAttached Ca xa)
-    (Cb : ComponentChart A F Fb) (xb : Place (ResidueField A) Fb) (hatt' : An'.IsAttached Cb xb)
-    (hwide : ∃ Q₁ ∈ An.dom, ∃ Q₂ ∈ An.dom,
-      A.valuation (Q₁.evalAt An.param) ≠ A.valuation (Q₂.evalAt An.param))
-    {f : F} (N : Divisor L F) (hNdom : ∀ P ∈ N.support, P ∈ An.dom)
-    (hN : ∀ P ∈ An.dom, N P = P.ord f) (hNsum : (N.sum fun _ k => k) = 0)
-    (hNprod : (N.prod fun P k => A.valuation (P.evalAt An.param) ^ k) = 1)
-    {ca : L} (hca : ca • f ∈ Ca.integers) (hresa : Ca.residue ⟨ca • f, hca⟩ ≠ 0)
-    {cb : L} (hcb : cb • f ∈ Cb.integers) (hresb : Cb.residue ⟨cb • f, hcb⟩ ≠ 0) :
-    xa.ord (Ca.residue ⟨ca • f, hca⟩) + xb.ord (Cb.residue ⟨cb • f, hcb⟩) = 0 ∧
-    A.valuation ca * (A.valuation cb)⁻¹ *
-        A.valuation (An.modulus : L) ^ (xb.ord (Cb.residue ⟨cb • f, hcb⟩)) = 1 := by
-  obtain ⟨Q₁, hQ₁, Q₂, hQ₂, hne⟩ := hwide
-  have hz0 : An.param ≠ 0 := param_ne_zero An hQ₁
-  have hp' : An'.param = algebraMap L F (An.modulus : L) * An.param⁻¹ :=
-    (eq_mul_inv_iff_mul_eq₀ hz0).mpr hparam
-  have hca0 : ca ≠ 0 := const_ne_zero Ca hca hresa
-  have hcb0 : cb ≠ 0 := const_ne_zero Cb hcb hresb
-  have hf0 : f ≠ 0 := fun_ne_zero Ca hca hresa
-
-  obtain ⟨-, hza, hxa, hsla⟩ := hatt
-  obtain ⟨-, Hb⟩ := hatt'
-  obtain ⟨hzb, hxb, hslb⟩ := transfer_end Cb.residue xb hdom hp' Hb
-
-  set c' : L := ca * cb⁻¹ with hc'
-  have hc'0 : c' ≠ 0 := mul_ne_zero hca0 (inv_ne_zero hcb0)
-  have hh0 : ca • f ≠ 0 := smul_ne_zero hca0 hf0
-  have heq : (algebraMap L F c')⁻¹ * (ca • f) = cb • f := by
-    have hca' : algebraMap L F ca ≠ 0 := (map_ne_zero _).mpr hca0
-    rw [hc', Algebra.smul_def, Algebra.smul_def, map_mul, map_inv₀]
-    field_simp
-  have hhb : (algebraMap L F c')⁻¹ * (ca • f) ∈ Cb.integers := heq ▸ hcb
-  have hsub : (⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩ : Cb.integers) = ⟨cb • f, hcb⟩ :=
-    Subtype.ext heq
-  have hresb' : Cb.residue ⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩ ≠ 0 := by rw [hsub]; exact hresb
-
-  have hordh : ∀ P ∈ An.dom, N P = P.ord (ca • f) := fun P hP => by
-    rw [ord_smul P hca0 hf0]; exact hN P hP
-  obtain ⟨hmass, hprod⟩ :=
-    AlgebraicCurve.Annulus.sum_eq_ord_add_ord_and_prod_valuation_evalAt_zpow_eq_of_regularProlongation
-      An hmod0 (rp Ca) xa hza hxa hsla (rp Cb) xb hzb hxb hslb ⟨Q₁, hQ₁, Q₂, hQ₂, hne⟩
-      (ca • f) hh0 hca hresa c' hc'0 hhb hresb' N hNdom hordh
-  rw [hNsum] at hmass
-  rw [hNprod] at hprod
-
-  have hordb : xb.ord ((rp Cb).residue ⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩) =
-      xb.ord (Cb.residue ⟨cb • f, hcb⟩) := by
-    show xb.ord (Cb.residue ⟨(algebraMap L F c')⁻¹ * (ca • f), hhb⟩) = _
-    rw [hsub]
-  rw [hordb] at hmass hprod
-  refine ⟨?_, ?_⟩
-  · exact hmass.symm
-  · rw [hc', map_mul, map_inv₀] at hprod
-    exact hprod.symm
-
 end OneAnnulus
 
 section Wide
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
-
-theorem mem_of_pow_mem {r : L} {k : ℕ} (hk : 0 < k) (hr : r ^ k ∈ A) : r ∈ A := by
-  rw [← A.valuation_le_one_iff] at hr ⊢
-  rw [map_pow] at hr
-  by_contra h
-  have h' : 1 < A.valuation r := not_le.mp h
-  have : 1 < A.valuation r ^ k := one_lt_pow₀ h' hk.ne'
-  exact absurd hr (not_le.mpr this)
-
-theorem mem_maximalIdeal_of_pow {r : A} {k : ℕ} {a : A} (ha : a ∈ maximalIdeal A) (hr : r ^ k = a) :
-    r ∈ maximalIdeal A := by
-  rw [IsLocalRing.mem_maximalIdeal, mem_nonunits_iff] at ha ⊢
-  intro hu
-  exact ha (hr ▸ hu.pow k)
-
-theorem wide_of_isAlgClosed [IsAlgClosed L] (An : Annulus A F) (hmod0 : (An.modulus : L) ≠ 0) :
-    ∃ Q₁ ∈ An.dom, ∃ Q₂ ∈ An.dom,
-      A.valuation (Q₁.evalAt An.param) ≠ A.valuation (Q₂.evalAt An.param) := by
-  set μ : A := An.modulus with hμ
-  have hμm : μ ∈ maximalIdeal A := An.modulus_mem
-  have hvμ1 : A.valuation (μ : L) < 1 := (A.valuation_lt_one_iff μ).mp hμm
-  have hvμ0 : A.valuation (μ : L) ≠ 0 := (Valuation.ne_zero_iff _).mpr hmod0
-
-  obtain ⟨r, hr⟩ := IsAlgClosed.exists_pow_nat_eq (μ : L) (n := 2) two_pos
-  have hrA : r ∈ A := mem_of_pow_mem two_pos (hr ▸ μ.2)
-  have hr' : (⟨r, hrA⟩ : A) ^ 2 = μ := Subtype.ext (by simpa using hr)
-  have hrm : (⟨r, hrA⟩ : A) ∈ maximalIdeal A := mem_maximalIdeal_of_pow hμm hr'
-  have hr0 : r ≠ 0 := by rintro rfl; apply hmod0; rw [← hr]; simp
-
-  obtain ⟨s, hs⟩ := IsAlgClosed.exists_pow_nat_eq (μ : L) (n := 3) three_pos
-  have hsA : s ∈ A := mem_of_pow_mem three_pos (hs ▸ μ.2)
-  have hs' : (⟨s, hsA⟩ : A) ^ 3 = μ := Subtype.ext (by simpa using hs)
-  have hsm : (⟨s, hsA⟩ : A) ∈ maximalIdeal A := mem_maximalIdeal_of_pow hμm hs'
-  have hs0 : s ≠ 0 := by rintro rfl; apply hmod0; rw [← hs]; simp
-  have htm : (⟨s, hsA⟩ : A) ^ 2 ∈ maximalIdeal A :=
-    Ideal.pow_mem_of_mem _ hsm 2 two_pos
-
-  obtain ⟨Q₁, ⟨hQ₁, hQ₁z⟩, -⟩ := An.existsUnique_evalAt_eq ⟨r, hrA⟩ hrm hr0
-    ⟨⟨r, hrA⟩, hrm, by rw [← hμ, ← hr]; simp [pow_two]⟩
-  obtain ⟨Q₂, ⟨hQ₂, hQ₂z⟩, -⟩ := An.existsUnique_evalAt_eq (⟨s, hsA⟩ ^ 2) htm (by simpa using hs0)
-    ⟨⟨s, hsA⟩, hsm, by rw [← hμ, ← hs]; simp [pow_succ]⟩
-  refine ⟨Q₁, hQ₁, Q₂, hQ₂, ?_⟩
-  rw [hQ₁z, hQ₂z]
-  intro hv
-
-  have h1 : A.valuation r ^ 2 = A.valuation (μ : L) := by rw [← map_pow, hr]
-  have h2 : A.valuation (((⟨s, hsA⟩ : A) ^ 2 : A) : L) ^ 3 = A.valuation (μ : L) ^ 2 := by
-    rw [← map_pow, ← map_pow]
-    congr 1
-    push_cast
-    rw [← hs]; ring
-  have hv' : A.valuation r = A.valuation (((⟨s, hsA⟩ : A) ^ 2 : A) : L) := hv
-  rw [← hv'] at h2
-
-  have ha0 : A.valuation r ≠ 0 := (Valuation.ne_zero_iff _).mpr hr0
-  have : A.valuation (μ : L) = 1 := by
-    have h3 : A.valuation r ^ 3 * 1 = A.valuation r ^ 3 * A.valuation r := by
-      rw [mul_one, ← pow_succ, h2, ← h1, ← pow_mul]
-    have h4 : A.valuation r = 1 := (mul_left_cancel₀ (pow_ne_zero 3 ha0) h3).symm
-    rw [← h1, h4, one_pow]
-  exact absurd this hvμ1.ne
 
 end Wide
 
@@ -320,73 +123,6 @@ section Nodes
 open Finset
 
 variable {ι E : Type*} [Fintype E] [DecidableEq ι] {P : ι → Type*}
-
-theorem sum_nodes_eq_sum_ends (nodes : ∀ i, Finset (P i)) (src tgt : E → ι)
-    (xs : ∀ e, P (src e)) (xt : ∀ e, P (tgt e))
-    (hmem_s : ∀ e, xs e ∈ nodes (src e)) (hmem_t : ∀ e, xt e ∈ nodes (tgt e))
-    (hex : ∀ i, ∀ x ∈ nodes i, ∃ e,
-      (⟨src e, xs e⟩ : Σ j, P j) = ⟨i, x⟩ ∨ (⟨tgt e, xt e⟩ : Σ j, P j) = ⟨i, x⟩)
-    (huniq : ∀ i, ∀ x ∈ nodes i, ∀ e₁ e₂ : E ⊕ E,
-      Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, P j)) (fun e => ⟨tgt e, xt e⟩) e₁ = ⟨i, x⟩ →
-      Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, P j)) (fun e => ⟨tgt e, xt e⟩) e₂ = ⟨i, x⟩ → e₁ = e₂)
-    (φ : ∀ j, P j → ℤ) (i : ι) :
-    ∑ x ∈ nodes i, φ i x =
-      (∑ e ∈ univ.filter (fun e => tgt e = i), φ (tgt e) (xt e)) +
-        ∑ e ∈ univ.filter (fun e => src e = i), φ (src e) (xs e) := by
-  classical
-  set endOf : E ⊕ E → Σ j, P j :=
-    Sum.elim (fun e => (⟨src e, xs e⟩ : Σ j, P j)) (fun e => ⟨tgt e, xt e⟩) with hendOf
-  set Φ : (Σ j, P j) → ℤ := fun y => φ y.1 y.2 with hΦ
-  set S : Finset (E ⊕ E) := univ.filter (fun t => (endOf t).1 = i) with hS
-
-  have hend_mem : ∀ t : E ⊕ E, (endOf t).2 ∈ nodes (endOf t).1 := by
-    rintro (e | e)
-    · exact hmem_s e
-    · exact hmem_t e
-
-  have hR : (∑ e ∈ univ.filter (fun e => tgt e = i), φ (tgt e) (xt e)) +
-      ∑ e ∈ univ.filter (fun e => src e = i), φ (src e) (xs e) = ∑ t ∈ S, Φ (endOf t) := by
-    rw [hS, Finset.sum_filter, Finset.sum_filter, Finset.sum_filter, Fintype.sum_sum_type, add_comm]
-    rfl
-
-  have hL : ∑ x ∈ nodes i, φ i x = ∑ y ∈ (nodes i).map (Function.Embedding.sigmaMk i), Φ y := by
-    rw [Finset.sum_map]
-    rfl
-
-  have himage : S.image endOf = (nodes i).map (Function.Embedding.sigmaMk i) := by
-    ext y
-    simp only [Finset.mem_image, Finset.mem_map, Function.Embedding.sigmaMk_apply, hS,
-      Finset.mem_filter, Finset.mem_univ, true_and]
-    constructor
-    · rintro ⟨t, ht, rfl⟩
-      refine ⟨cast (congrArg P ht) (endOf t).2, ?_, ?_⟩
-      · have := hend_mem t
-        revert this
-        generalize endOf t = y at ht ⊢
-        obtain ⟨j, x⟩ := y
-        cases ht
-        exact id
-      · generalize endOf t = y at ht ⊢
-        obtain ⟨j, x⟩ := y
-        cases ht
-        rfl
-    · rintro ⟨x, hx, rfl⟩
-      obtain ⟨e, he | he⟩ := hex i x hx
-      · exact ⟨Sum.inl e, by simp [hendOf, congrArg Sigma.fst he], he⟩
-      · exact ⟨Sum.inr e, by simp [hendOf, congrArg Sigma.fst he], he⟩
-  have hinj : Set.InjOn endOf (S : Set (E ⊕ E)) := by
-    intro t₁ ht₁ t₂ ht₂ heq
-    simp only [Finset.coe_filter, hS, Finset.mem_univ, true_and, Set.mem_setOf_eq] at ht₁ ht₂
-    have hy : ∃ x ∈ nodes i, endOf t₁ = ⟨i, x⟩ := by
-      have := hend_mem t₁
-      revert this
-      generalize endOf t₁ = y at ht₁ ⊢
-      obtain ⟨j, x⟩ := y
-      cases ht₁
-      exact fun h => ⟨x, h, rfl⟩
-    obtain ⟨x, hx, h₁⟩ := hy
-    exact huniq i x hx t₁ t₂ h₁ (heq ▸ h₁)
-  rw [hL, hR, ← himage, Finset.sum_image hinj]
 
 end Nodes
 

@@ -27,23 +27,6 @@ theorem coeffMap_injective {L : Type} [Field L] (ι : L →+* ℂ) : Function.In
   simp only [ModularCurve.coeffMap_coeff] at this
   exact ι.injective this
 
-theorem sq_add_ten_mul_add_one_ne_zero {L : Type} [Field L] (ι : L →+* ℂ) {c : L} {N : ℕ} (hN : N ≠ 0)
-    (hc : c ^ N = 1) : c ^ 2 + 10 * c + 1 ≠ 0 := by
-  intro h
-  have hz : (ι c) ^ N = 1 := by rw [← map_pow, hc, map_one]
-  have hn : ‖ι c‖ = 1 := Complex.norm_eq_one_of_pow_eq_one hz hN
-  have h' : (10 : ℂ) * ι c = -((ι c) ^ 2 + 1) := by
-    have := congrArg ι h
-    simp only [map_add, map_mul, map_pow, map_one, map_zero, map_ofNat] at this
-    linear_combination this
-  have h1 : ‖(10 : ℂ) * ι c‖ = 10 := by rw [norm_mul, hn, mul_one]; simp
-  have h2 : ‖-((ι c) ^ 2 + 1)‖ ≤ 2 := by
-    rw [norm_neg]
-    calc ‖(ι c) ^ 2 + 1‖ ≤ ‖(ι c) ^ 2‖ + ‖(1 : ℂ)‖ := norm_add_le _ _
-      _ = 2 := by rw [norm_pow, hn, one_pow, norm_one]; norm_num
-  rw [h'] at h1
-  linarith
-
 open scoped MatrixGroups in
 theorem inv_apply_00 (γ : SL(2, ℤ)) : (γ⁻¹ : SL(2, ℤ)) 0 0 = γ 1 1 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; simp
@@ -166,26 +149,6 @@ theorem R_ne_zero (L : Type) [Field L] (N : ℕ) [NeZero N] (hNodd : Odd N)
         · rw [cast_neg m (by omega) (by omega)]; omega
         · rw [cast_eq m (by omega)]; omega
 
-theorem X_ne_zero (L : Type) [Field L] [CharZero L] (ι : L →+* ℂ) (N : ℕ) [NeZero N]
-    (ξ : Lˣ) (hξ : IsPrimitiveRoot (ξ : L) N) (v : Fin 2 → ZMod N) (hv : v ≠ 0) :
-    (ModularCurve.cuspPoint L N ξ v).1 + HahnSeries.C ((12 : L)⁻¹) ≠ 0 := by
-  intro h0
-  have hc := ModularCurve.coeff_zero_cuspPoint_fst_add_inv_twelve_sq L N ξ hξ v hv
-  rw [h0, zero_pow two_ne_zero] at hc
-  simp only [HahnSeries.coeff_zero] at hc
-  by_cases hv1 : v 1 = 0
-  · rw [if_pos hv1, Units.val_pow_eq_pow_val] at hc
-    have hv0 := fst_ne_zero_of_snd_eq_zero hv hv1
-    have hc1 : (1 : L) - (ξ : L) ^ (v 0).val ≠ 0 := sub_ne_zero.mpr (pow_val_ne_one hξ hv0).symm
-    have key : (ξ : L) ^ (v 0).val * ((1 - (ξ : L) ^ (v 0).val)⁻¹) ^ 2 + 12⁻¹ = 0 :=
-      (pow_eq_zero_iff two_ne_zero).mp hc.symm
-    have hN : ((ξ : L) ^ (v 0).val) ^ N = 1 := by rw [← pow_mul, mul_comm, pow_mul, hξ.pow_eq_one, one_pow]
-    apply sq_add_ten_mul_add_one_ne_zero ι (NeZero.ne N) hN
-    field_simp at key
-    linear_combination key
-  · rw [if_neg hv1] at hc
-    exact pow_ne_zero 2 (inv_ne_zero (by norm_num)) hc.symm
-
 end H34B
 
 namespace H34B
@@ -224,12 +187,6 @@ theorem det_conjElemN_val (m : ℕ) [NeZero m] (γ : SL(2, ℤ)) :
   rw [Matrix.det_fin_two_of]
   field_simp
   linear_combination hdet
-
-open scoped MatrixGroups ModularForm in
-theorem σ_conjElemN_apply (m : ℕ) [NeZero m] (γ : SL(2, ℤ)) (z : ℂ) :
-    UpperHalfPlane.σ (ModularCurve.FullLevel.conjElemN m γ) z = z := by
-  rw [UpperHalfPlane.σ, if_pos (by rw [det_conjElemN_val]; exact one_pos)]
-  rfl
 
 open scoped MatrixGroups in
 theorem inv_apply_11 (γ : SL(2, ℤ)) : (γ⁻¹ : SL(2, ℤ)) 1 1 = γ 0 0 := by

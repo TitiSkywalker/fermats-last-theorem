@@ -31,71 +31,16 @@ theorem neg_eq (a : K) : -a = a := by
   have h : a + a = 0 := by rw [← two_mul, two_eq_zero, zero_mul]
   exact (neg_eq_of_add_eq_zero_left h)
 
-theorem sub_eq_add' (a b : K) : a - b = a + b := by
-  rw [sub_eq_add_neg, neg_eq]
-
 theorem add_self (a : K) : a + a = 0 := by
   rw [← two_mul, two_eq_zero, zero_mul]
 
-theorem sq_add (a b : K) : (a + b) ^ 2 = a ^ 2 + b ^ 2 := by
-  have : (a + b) ^ 2 = a ^ 2 + b ^ 2 + 2 * (a * b) := by ring
-  rw [this, two_eq_zero, zero_mul, add_zero]
-
-theorem sq_add_self_eq_zero_iff (x : K) : x ^ 2 + x = 0 ↔ x = 0 ∨ x = 1 := by
-  constructor
-  · intro h
-    have : x * (x + 1) = 0 := by linear_combination h
-    rcases mul_eq_zero.mp this with h0 | h1
-    · exact Or.inl h0
-    · right
-      have := neg_eq (1 : K)
-      linear_combination h1 + this
-  · rintro (rfl | rfl)
-    · ring
-    · have := add_self (1 : K); simpa [sq] using this
-
 variable (ω : K) (hω : ω ^ 2 + ω + 1 = 0)
 include hω
-
-theorem omega_pow_three : ω ^ 3 = 1 := by
-  have h1 : (ω - 1) * (ω ^ 2 + ω + 1) = ω ^ 3 - 1 := by ring
-  rw [hω, mul_zero] at h1
-  linear_combination -h1
-
-theorem omega_ne_one : ω ≠ 1 := by
-  intro h
-  rw [h] at hω
-  have : (3 : K) = 0 := by linear_combination hω
-  rw [three_eq_one] at this
-  exact one_ne_zero this
-
-theorem omega_ne_zero : ω ≠ 0 := by
-  intro h
-  rw [h] at hω
-  simp at hω
 
 theorem omega_sq : ω ^ 2 = ω + 1 := by
   have h1 := neg_eq ω
   have h2 := neg_eq (1 : K)
   linear_combination hω + h1 + h2
-
-theorem sq_add_self_add_one_eq_zero_iff (x : K) : x ^ 2 + x + 1 = 0 ↔ x = ω ∨ x = ω + 1 := by
-  constructor
-  · intro h
-    have : (x + ω) * (x + ω + 1) = 0 := by
-      have h2 := two_eq_zero (K := K)
-      linear_combination h + hω + (x * ω - 1) * h2
-    rcases mul_eq_zero.mp this with h0 | h1
-    · left
-      have := neg_eq ω
-      linear_combination h0 + this
-    · right
-      have := neg_eq (ω + 1)
-      linear_combination h1 + this
-  · rintro (rfl | rfl)
-    · exact hω
-    · have h2 := two_eq_zero (K := K)
-      linear_combination hω + (ω + 1) * h2
 
 end CharTwo
 
@@ -119,14 +64,6 @@ theorem E₀_Δ : (E₀ K).Δ = 1 := by
 
 scoped instance E₀_isElliptic : (E₀ K).IsElliptic := by
   rw [WeierstrassCurve.isElliptic_iff, E₀_Δ]; exact isUnit_one
-
-theorem E₀_c₄ : (E₀ K).c₄ = 0 := by
-  simp only [WeierstrassCurve.c₄, WeierstrassCurve.b₂, WeierstrassCurve.b₄, E₀_a₁, E₀_a₂, E₀_a₃,
-    E₀_a₄]
-  ring
-
-theorem E₀_j : (E₀ K).j = 0 := by
-  rw [WeierstrassCurve.j, E₀_c₄]; ring
 
 variable {K}
 
@@ -361,20 +298,6 @@ theorem xy_act (γ : VariableChange K) (hγ : γ • E₀ K = E₀ K) (P : (E₀
     xy (act γ hγ P) = (xy P).map (fun q => (vcXInv γ q.1, vcYInv γ q.1 q.2)) := by
   show xy (castPt hγ (Point.vcInvFun γ (E₀ K).toAffine P)) = _
   rw [xy_castPt, xy_vcInvFun]
-
-theorem act_injective (γ : VariableChange K) (hγ : γ • E₀ K = E₀ K) : Function.Injective (act γ hγ) := by
-  intro P Q h
-  have h' := congrArg xy h
-  rw [xy_act, xy_act] at h'
-  have hinj : Function.Injective (fun q : K × K => (vcXInv γ q.1, vcYInv γ q.1 q.2)) := by
-    rintro ⟨x, y⟩ ⟨x', y'⟩ hq
-    simp only [Prod.mk.injEq] at hq
-    obtain ⟨hx, hy⟩ := hq
-    have hx' : x = x' := by simpa using congrArg (vcX γ) hx
-    subst hx'
-    have hy' : y = y' := by simpa using congrArg (vcY γ (vcXInv γ x)) hy
-    exact Prod.ext rfl hy'
-  exact xy_injective (Option.map_injective hinj h')
 
 theorem act_mul (γ γ' : VariableChange K) (hγ : γ • E₀ K = E₀ K) (hγ' : γ' • E₀ K = E₀ K)
     (h : (γ * γ') • E₀ K = E₀ K) (P : (E₀ K).toAffine.Point) :

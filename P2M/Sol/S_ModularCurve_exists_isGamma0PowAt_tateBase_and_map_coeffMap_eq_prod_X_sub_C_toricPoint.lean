@@ -63,14 +63,6 @@ theorem coeffMap_toricPoint_fst (p : ℕ) (c : F) :
     simp only [map_sub, map_sum, map_mul, map_add, map_pow, map_natCast, apply_ite f, map_zero,
       map_ofNat, map_inv₀]
 
-def muKer (F : Type*) [Field F] (d p : ℕ) (ζ : F) : (LaurentSeries F)[X] :=
-  ∏ k ∈ Finset.Icc 1 d, (X - C (toricPoint F p (ζ ^ k)).1)
-
-theorem muKer_map (d p : ℕ) (ζ : F) : (muKer F d p ζ).map (coeffMap f) = muKer F' d p (f ζ) := by
-  rw [muKer, muKer, Polynomial.map_prod]
-  refine Finset.prod_congr rfl fun k _ => ?_
-  rw [Polynomial.map_sub, Polynomial.map_X, Polynomial.map_C, coeffMap_toricPoint_fst, map_pow]
-
 theorem toricPoint_fst_inv (p : ℕ) (c : F) : (toricPoint F p c⁻¹).1 = (toricPoint F p c).1 := by
   rw [toricPoint_fst, toricPoint_fst]
   congr 1

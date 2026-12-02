@@ -94,12 +94,6 @@ noncomputable def twistedLocalFactor
   haveI : BorelSpace (v.adicCompletion K) := ⟨rfl⟩
   AdelicTracePushforward.localTracePushforward K L v (TwistedUnipotentTerm.unipotentOrbitalFn K L ξL v w m rT z k j)
 
-def IsJointFactorizableStandardOutside {F : Type} [Field F] [NumberField F] (f : AdeleRing (𝓞 F) F → ℂ)
-    (S : Finset (HeightOneSpectrum (𝓞 F))) (g : InfiniteAdeleRing F → ℂ)
-    (h : (v : HeightOneSpectrum (𝓞 F)) → v.adicCompletion F → ℂ) : Prop :=
-  ∀ x, f x = (NumberField.TateGlobal.integralOutside S).indicator
-    (fun x => g x.1 * ∏ v ∈ S, h v ((x.2 : FiniteAdeleRing (𝓞 F) F) v)) x
-
 end RootDefinitions
 
 end

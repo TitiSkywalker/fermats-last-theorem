@@ -68,15 +68,6 @@ theorem hensSplit_finite_maximalSpectrum {R : Type u} [CommRing R] [IsLocalRing 
     hensSplit_comap_map_mk (hensSplit_map_maximalIdeal_le (R := R) _ m₂.isMaximal)] at h2
   exact MaximalSpectrum.ext h2
 
-theorem hensSplit_isIdempotentElem_eq_zero_or_one {R : Type u} [CommRing R] [IsLocalRing R] {a : R}
-    (ha : IsIdempotentElem a) : a = 0 ∨ a = 1 := by
-  rcases IsLocalRing.isUnit_or_isUnit_one_sub_self a with h | h
-  · right
-    exact h.mul_left_cancel (by rw [mul_one]; exact ha.eq)
-  · left
-    have : (1 - a) * a = (1 - a) * 0 := by rw [mul_zero, sub_mul, one_mul, ha.eq, sub_self]
-    exact h.mul_left_cancel this
-
 theorem hensSplit_isIdempotentElem_eq_of_mk_eq {R : Type u} [CommRing R] [HenselianLocalRing R]
     {S : Type v} [CommRing S] [Algebra R S] [Module.Finite R S] {a b : S}
     (ha : IsIdempotentElem a) (hb : IsIdempotentElem b)

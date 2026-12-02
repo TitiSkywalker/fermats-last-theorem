@@ -19,11 +19,6 @@ noncomputable def cauchyMul (c d : ℕ → K) (N : ℕ) : K :=
 @[simp] theorem cauchyMul_zero (c d : ℕ → K) : cauchyMul c d 0 = c 0 * d 0 := by
   simp [cauchyMul]
 
-theorem cauchyMul_one (c d : ℕ → K) : cauchyMul c d 1 = c 0 * d 1 + c 1 * d 0 := by
-  rw [cauchyMul, Finset.Nat.antidiagonal_succ, Finset.sum_cons, Finset.Nat.antidiagonal_zero,
-    Finset.sum_map, Finset.sum_singleton]
-  rfl
-
 private theorem antidiagonal_sum_mul_pow (c d : ℕ → K) (N : ℕ) :
     ∑ kl ∈ Finset.HasAntidiagonal.antidiagonal N, (c kl.1 * q ^ kl.1) * (d kl.2 * q ^ kl.2)
       = cauchyMul c d N * q ^ N := by
@@ -117,9 +112,6 @@ theorem norm_yCoeff_le (u : K) (N : ℕ) : ‖yCoeff u N‖ ≤ growthBound u ^ 
 noncomputable def seriesBound (u : K) : ℝ := max (max ‖xfun u‖ ‖yfun u‖) 1
 
 theorem one_le_seriesBound (u : K) : 1 ≤ seriesBound u := le_max_right _ _
-
-theorem seriesBound_nonneg (u : K) : 0 ≤ seriesBound u :=
-  zero_le_one.trans (one_le_seriesBound u)
 
 theorem norm_xCoeffFull_le (u : K) (N : ℕ) :
     ‖xCoeffFull u N‖ ≤ seriesBound u * growthBound u ^ N := by

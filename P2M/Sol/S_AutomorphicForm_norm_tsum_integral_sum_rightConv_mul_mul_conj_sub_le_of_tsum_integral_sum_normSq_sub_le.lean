@@ -252,13 +252,6 @@ variable (K : Type) [Field K] [NumberField K]
 
 scoped instance : (adelicGLHaar (Fin 2) (𝓞 K) K).IsHaarMeasure := isHaarMeasure_adelicGLHaar (Fin 2) (𝓞 K) K
 
-theorem mul_conj_eq_ofReal (z : ℂ) : z * conj z = ((‖z‖ ^ 2 : ℝ) : ℂ) := by
-  rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
-
-theorem integrable_restrict {F : AdelicGL2 (𝓞 K) K → ℂ} (hF : Continuous F) :
-    Integrable (fun k : adelicMaximalCompact K => F (k : AdelicGL2 (𝓞 K) K)) (maximalCompactHaar K) :=
-  (hF.comp continuous_subtype_val).integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
-
 theorem memLp_two_restrict {F : AdelicGL2 (𝓞 K) K → ℝ} (hF : Continuous F) :
     MemLp (fun k : adelicMaximalCompact K => F (k : AdelicGL2 (𝓞 K) K)) (ENNReal.ofReal 2) (maximalCompactHaar K) :=
   (hF.comp continuous_subtype_val).memLp_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)

@@ -59,9 +59,6 @@ def RestrictedProduct.inclusionLinearMap
   mapAlongLinearMap R R id h (fun _ ↦ .id)
   (Filter.Eventually.of_forall <| fun _ _ ↦ id)
 
-lemma inclusionLinearMap_apply {𝓕 𝓖 : Filter ι} (h : 𝓕 ≤ 𝓖) (x : Πʳ i, [R i, C i]_[𝓖]) :
-  inclusionLinearMap A R C h x = ⟨x.1, x.2.filter_mono h⟩ := rfl
-
 end modules
 
 variable {ι : Type*}
@@ -120,37 +117,6 @@ lemma mulSupport_inv {u : Πʳ i, [G i, A i]} : mulSupport u⁻¹ = mulSupport u
   ext i
   simp only [mulSupport]
   exact inv_ne_one
-
-variable [(i : ι) → Monoid (G i)] [∀ i, SubmonoidClass (S i) (G i)]
-    {T : Type*} [SetLike T (Πʳ i, [G i, A i])]
-    [SubmonoidClass T (Πʳ i, [G i, A i])] in
-
-def SubmonoidClass.isProductAt (U : T) (i : ι) : Prop :=
-  ∀ u ∈ U, ∃ uᵢ, uᵢ ∈ U ∧ ∃ uᵢ', uᵢ' ∈ U ∧ u = uᵢ * uᵢ' ∧ mulSupport uᵢ ⊆ {i} ∧ i ∉ mulSupport uᵢ'
-
-variable [(i : ι) → Group (G i)] [∀ i, SubgroupClass (S i) (G i)]
-    {T : Type*} [SetLike T (Πʳ i, [G i, A i])]
-    [SubgroupClass T (Πʳ i, [G i, A i])] in
-open scoped Pointwise in
-
-lemma mem_coset_and_mulSupport_subset_of_isProductAt
-    {U : T} (i : ι) (g : Πʳ i, [G i, A i])
-    (hU : SubmonoidClass.isProductAt U i) (hg : mulSupport g ⊆ {i}) (γ : Πʳ i, [G i, A i])
-    (hγ : γ ∈ U * g • (U : Set (Πʳ i, [G i, A i]))) :
-    ∃ δ, δ ∈ γ • (U : Set (Πʳ i, [G i, A i])) ∧ mulSupport δ ⊆ {i} := by
-  obtain ⟨u, hu, _, ⟨v, hv, rfl⟩, rfl⟩ := hγ
-  obtain ⟨uᵢ, huᵢU, uᵢ', huᵢ'U, rfl, huᵢ, huᵢ'⟩ := hU u hu
-  refine ⟨uᵢ * g, ⟨v⁻¹ * uᵢ'⁻¹, mul_mem (inv_mem hv) (inv_mem huᵢ'U), by
-    have hcomm : g * uᵢ'⁻¹ = uᵢ'⁻¹ * g := mul_comm_of_disjoint_mulSupport <| by
-      rw [mulSupport_inv]
-
-      rw [Set.eq_empty_iff_forall_notMem]
-      intro j ⟨hj1, hj2⟩
-      apply huᵢ'
-      apply hg at hj1
-      simp_all
-    simp only [smul_eq_mul, mul_assoc, mul_inv_cancel_left, hcomm]⟩,
-    mulSupport_mul_subset huᵢ hg⟩
 
 noncomputable
 def indexSupport (u : Πʳ i, [G i, A i]) : Finset ι :=
@@ -273,12 +239,6 @@ variable {ι : Type*} [DecidableEq ι] (A : ι → Type*) {𝓕 : Filter ι}
     {S : ι → Type*}
     [(i : ι) → SetLike (S i) (A i)] {B : (i : ι) → S i} (j : ι) [(i : ι) → AddMonoid (A i)]
     [∀ (i : ι), AddSubmonoidClass (S i) (A i)]
-
-noncomputable def singleAddMonoidHom (j : ι) : A j →+ Πʳ i, [A i, B i] where
-  toFun x := ⟨Pi.single j x, by
-    simpa using (Set.finite_singleton j).subset fun i _ ↦ by by_cases h : i = j <;> simp_all⟩
-  map_zero' := by ext; simp
-  map_add' _ _ := by ext; simp [Pi.single_add]
 
 end single
 

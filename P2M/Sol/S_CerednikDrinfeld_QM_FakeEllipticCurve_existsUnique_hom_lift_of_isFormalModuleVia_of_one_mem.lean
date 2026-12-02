@@ -126,9 +126,6 @@ noncomputable scoped instance ptGroup : AddCommGroup (Pt E t) where
   neg_add_cancel := E.L.inv_mul_cancel t
   add_comm P Q := E.comm t P Q
 
-theorem add_def (P Q : Pt E t) : P + Q = E.L.mul t P Q := rfl
-theorem zero_def : (0 : Pt E t) = E.L.one t := rfl
-
 theorem nsmul_eq_smul (n : ℕ) (P : Pt E t) : E.L.nsmul t n P = n • P := by
   induction n with
   | zero => rfl

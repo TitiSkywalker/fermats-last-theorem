@@ -74,43 +74,10 @@ section CornerRing
 variable {𝒪 : Type} [CommRing 𝒪] {B : Type} [CommRing B] [Algebra 𝒪 B]
 variable (Sp : IdempotentSplitting B) (i : Fin Sp.n)
 
-theorem toCornerRing_e : Sp.toCornerRing i (Sp.e i) = 1 := by
-  apply Subtype.ext
-  show Sp.e i * Sp.e i * Sp.e i = Sp.e i
-  rw [(Sp.idem i).eq, (Sp.idem i).eq]
-
-theorem toCornerRing_algebraMap (r : 𝒪) :
-    Sp.toCornerRing i (algebraMap 𝒪 B r) = algebraMap 𝒪 (Sp.CornerRing i) r := rfl
-
 theorem toCornerRing_coe (z : Sp.CornerRing i) : Sp.toCornerRing i (z : B) = z := by
   apply Subtype.ext
   show Sp.e i * (z : B) * Sp.e i = z
   rw [Sp.e_mul_coe, Sp.coe_mul_e]
-
-theorem toCornerRing_surjective : Function.Surjective (Sp.toCornerRing i) :=
-  fun z => ⟨z, toCornerRing_coe Sp i z⟩
-
-theorem 𝔪_eq_ker {k : Type} [Field k] [Algebra 𝒪 k] (hsurj : Function.Surjective (algebraMap 𝒪 k))
-    (πk : Sp.CornerRing i →ₐ[𝒪] k) :
-    Sp.𝔪 i = RingHom.ker (πk.toRingHom.comp (Sp.toCornerRing i)) := by
-  set f : B →+* k := πk.toRingHom.comp (Sp.toCornerRing i) with hf
-  have hfsurj : Function.Surjective f := by
-    intro x
-    obtain ⟨r, rfl⟩ := hsurj x
-    refine ⟨algebraMap 𝒪 B r, ?_⟩
-    show πk (Sp.toCornerRing i (algebraMap 𝒪 B r)) = _
-    rw [toCornerRing_algebraMap, AlgHom.commutes]
-  have hmax : (RingHom.ker f).IsMaximal := RingHom.ker_isMaximal_of_surjective f hfsurj
-  obtain ⟨j, hj⟩ := Sp.exists_eq _ hmax
-  have hnot : Sp.e i ∉ RingHom.ker f := by
-    intro h
-    rw [RingHom.mem_ker] at h
-    change πk (Sp.toCornerRing i (Sp.e i)) = 0 at h
-    rw [toCornerRing_e, map_one] at h
-    exact one_ne_zero h
-  by_cases hji : j = i
-  · subst hji; exact hj
-  · exact absurd (hj ▸ Sp.mem_of_ne (Ne.symm hji)) hnot
 
 end CornerRing
 
@@ -314,22 +281,6 @@ theorem ext₁_one : ext₁ T p S₁ i₁ 1 = Matrix.toLin IB.bp IB.bp (Ap.val (
   rw [ext₁_apply, Module.End.one_apply, toCorner_apply]
   rfl
 
-theorem ext₁_add (f g : Module.End (S₁.CornerRing i₁) ↥(P₁ Hs T p S₁ i₁)) :
-    ext₁ T p S₁ i₁ (f + g) = ext₁ T p S₁ i₁ f + ext₁ T p S₁ i₁ g := by
-  refine LinearMap.ext fun w => ?_
-  rw [ext₁_apply, LinearMap.add_apply, Submodule.coe_add, LinearMap.add_apply, ext₁_apply, ext₁_apply]
-
-theorem ext₁_sub (f g : Module.End (S₁.CornerRing i₁) ↥(P₁ Hs T p S₁ i₁)) :
-    ext₁ T p S₁ i₁ (f - g) = ext₁ T p S₁ i₁ f - ext₁ T p S₁ i₁ g := by
-  refine LinearMap.ext fun w => ?_
-  rw [ext₁_apply, LinearMap.sub_apply, Submodule.coe_sub, LinearMap.sub_apply, ext₁_apply, ext₁_apply]
-
-theorem ext₁_smulA (a : S₁.CornerRing i₁) (f : Module.End (S₁.CornerRing i₁) ↥(P₁ Hs T p S₁ i₁)) :
-    ext₁ T p S₁ i₁ (a • f) = Matrix.toLin IB.bp IB.bp (Ap.val (a : Ap p T)) ∘ₗ ext₁ T p S₁ i₁ f := by
-  refine LinearMap.ext fun w => ?_
-  rw [LinearMap.comp_apply, ext₁_apply, ext₁_apply, LinearMap.smul_apply, IdempotentSplitting.coe_cornerSmul]
-  rfl
-
 theorem ext₁_comm (f : Module.End (S₁.CornerRing i₁) ↥(P₁ Hs T p S₁ i₁)) (x : Ap p T) :
     ext₁ T p S₁ i₁ f ∘ₗ Matrix.toLin IB.bp IB.bp (Ap.val x) = Matrix.toLin IB.bp IB.bp (Ap.val x) ∘ₗ ext₁ T p S₁ i₁ f := by
   refine LinearMap.ext fun w => ?_
@@ -353,9 +304,6 @@ theorem Gm_mul (f g : Module.End (S₁.CornerRing i₁) ↥(P₁ Hs T p S₁ i�
 
 theorem Gm_one : Gm Hs T p S₁ i₁ 1 = e₁M T p S₁ i₁ := by
   rw [Gm, ext₁_one, LinearMap.toMatrix_toLin]
-
-theorem Gm_sub (f g : Module.End (S₁.CornerRing i₁) ↥(P₁ Hs T p S₁ i₁)) : Gm Hs T p S₁ i₁ (f - g) = Gm Hs T p S₁ i₁ f - Gm Hs T p S₁ i₁ g := by
-  rw [Gm, ext₁_sub, map_sub]; rfl
 
 theorem Gm_comm (f : Module.End (S₁.CornerRing i₁) ↥(P₁ Hs T p S₁ i₁)) (x : Ap p T) :
     Gm Hs T p S₁ i₁ f * Ap.val x = Ap.val x * Gm Hs T p S₁ i₁ f := by

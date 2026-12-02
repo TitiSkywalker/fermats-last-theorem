@@ -110,17 +110,6 @@ private theorem _root_.AlgebraicCurve.Place.g2p_evalEval_mem (P : K[X][Y]) {z y 
   exact SetLike.coe_mem _
 
 p2m_export "AlgebraicCurve.Place" "g2p_evalEval_mem"
-theorem g2p_eval_mem (p : K[X]) {z : F} (hz : z ∈ v.toValuationSubring) :
-    (p.map (algebraMap K F)).eval z ∈ v.toValuationSubring := by
-  rw [← v.g2p_coe_eval p ⟨z, hz⟩]
-  exact SetLike.coe_mem _
-
-theorem g2p_algebraMap_residueField (c : K) :
-    algebraMap K v.ResidueField c
-      = residue v.toValuationSubring (algebraMap K v.toValuationSubring c) := by
-  rw [IsScalarTower.algebraMap_apply K v.toValuationSubring v.ResidueField c,
-    ResidueField.algebraMap_eq]
-
 private theorem _root_.AlgebraicCurve.Place.g2p_residue_mk (hv : v.IsRational) (a : v.toValuationSubring) :
     residue v.toValuationSubring a = algebraMap K v.ResidueField (v.evalAt (a : F)) := by
   rw [v.algebraMap_evalAt hv a.2]
@@ -143,23 +132,6 @@ private theorem _root_.AlgebraicCurve.Place.g2p_evalAt_evalEval (hv : v.IsRation
     map_mapRingHom_evalEval]
 
 p2m_export "AlgebraicCurve.Place" "g2p_evalAt_evalEval"
-theorem g2p_evalAt_eval (hv : v.IsRational) (p : K[X]) {z : F} (hz : z ∈ v.toValuationSubring) :
-    v.evalAt ((p.map (algebraMap K F)).eval z) = p.eval (v.evalAt z) := by
-  have h := v.g2p_evalAt_evalEval hv (C p) hz hz
-  rwa [Polynomial.map_C, evalEval_C, evalEval_C] at h
-
-theorem g2p_sub_mem_maximalIdeal (hv : v.IsRational) {f : F} (hf : f ∈ v.toValuationSubring) :
-    (⟨f, hf⟩ - algebraMap K v.toValuationSubring (v.evalAt f) : v.toValuationSubring)
-      ∈ maximalIdeal v.toValuationSubring := by
-  rw [← residue_eq_zero_iff, map_sub, ← g2p_algebraMap_residueField, v.g2p_residue_mk hv, sub_self]
-
-theorem g2p_isUnit_add_of_mem_maximalIdeal {R : Type*} [CommRing R] [IsLocalRing R] {a b : R}
-    (ha : IsUnit a) (hb : b ∈ maximalIdeal R) : IsUnit (a + b) := by
-  by_contra h
-  have hab : a + b ∈ maximalIdeal R := (IsLocalRing.mem_maximalIdeal _).mpr h
-  have ha' : a ∈ maximalIdeal R := by simpa using sub_mem hab hb
-  exact (IsLocalRing.mem_maximalIdeal _).mp ha' ha
-
 end AlgebraicCurve.Place
 
 end g2p_common_inlined
@@ -206,11 +178,6 @@ private theorem _root_.AlgebraicCurve.Place.c1_evalAt_smul (v : Place K F) (hv :
   rw [Algebra.smul_def, v.evalAt_mul_of_mem hv (v.algebraMap_mem' a) hf, v.evalAt_algebraMap_eq]
 
 p2m_export "AlgebraicCurve.Place" "c1_evalAt_smul"
-
-theorem c1_evalAt_sub (v : Place K F) (hv : v.IsRational) {f g : F}
-    (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f - g) = v.evalAt f - v.evalAt g := by
-  rw [eq_sub_iff_add_eq, ← v.c1_evalAt_add hv (sub_mem hf hg) hg, sub_add_cancel]
 
 private theorem _root_.AlgebraicCurve.Place.c1_sum_smul_mem (v : Place K F) {ι : Type*} (S : Finset ι) (f : ι → F) (c : ι → K)
     (hf : ∀ l ∈ S, f l ∈ v.toValuationSubring) : (∑ l ∈ S, c l • f l) ∈ v.toValuationSubring :=
@@ -372,11 +339,6 @@ theorem c1_exists_minor_ne_zero {r : ℕ} (s : Fin r → modularFunctionFieldBar
     - (evalVec s w p.1) * e2 - (evalVec s R i * R.evalAt (s p.2 * (s i)⁻¹)) * e3
     + (evalVec s R i * evalVec s w j) * h0
 
-theorem c1_iSup_minor_nonneg {r : ℕ} (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ)
-    (x v : Fin r → AlgebraicClosure ℚ) :
-    0 ≤ ⨆ p : Fin r × Fin r, μ (x p.1 * v p.2 - x p.2 * v p.1) :=
-  Real.iSup_nonneg fun _ => μ.nonneg _
-
 theorem c1_iSup_minor_pos {r : ℕ} (μ : AbsoluteValue (AlgebraicClosure ℚ) ℝ)
     (x v : Fin r → AlgebraicClosure ℚ)
     (h : ∃ p : Fin r × Fin r, x p.1 * v p.2 - x p.2 * v p.1 ≠ 0) :
@@ -441,15 +403,6 @@ theorem ord_le_of_forall_abv_evalVec_le
   intro l
   have := hpivle l
   omega
-
-theorem exists_evalVec_eq_mul_evalAt
-    (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s)
-    (w : Place (AlgebraicClosure ℚ) (modularFunctionFieldBar N)) (i : Fin r)
-    (hi : ∀ l, w.ord (s i) ≤ w.ord (s l)) :
-    ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ c = evalVec s w i ∧
-      ∀ l, s l * (s i)⁻¹ ∈ w.toValuationSubring ∧ evalVec s w l = c * w.evalAt (s l * (s i)⁻¹) := by
-  refine ⟨evalVec s w i, c1_evalVec_ne_zero s hs w i hi, rfl, fun l => ⟨?_, c1_evalVec_eq_mul_evalAt s hs w i hi l⟩⟩
-  exact w.c1_mul_inv_mem_of_forall_ord_le s i (hs.1.ne_zero i) hi l
 
 theorem abv_evalAt_le_one
     (N : ℕ) [NeZero N] {r : ℕ} (s : Fin r → modularFunctionFieldBar N) (hs : IsEmbBasis N s)
@@ -1406,9 +1359,6 @@ theorem c1c_ev_X (b : L) : ∑' n, PowerSeries.coeff n (PowerSeries.X : PowerSer
   · simp
   · intro n hn
     simp [PowerSeries.coeff_X, hn]
-
-theorem c1c_ev_zero (b : L) : ∑' n, PowerSeries.coeff n (0 : PowerSeries L) * b ^ n = 0 := by
-  simp
 
 theorem c1c_ev_add (F G : PowerSeries L) (b : L)
     (hF : Summable fun n => PowerSeries.coeff n F * b ^ n)

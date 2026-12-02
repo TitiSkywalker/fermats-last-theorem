@@ -32,20 +32,6 @@ p2m_open "ModularCurve"
 
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem ord_nonneg_of_mem' (Q : Place K F) {f : F} (hf0 : f ≠ 0) (hf : f ∈ Q.toValuationSubring) :
-    0 ≤ Q.ord f := by
-  have h1 : Q.adicValuation f ≤ 1 := by
-    have := Q.adicValuation_coe ⟨f, hf⟩
-    rw [show ((⟨f, hf⟩ : Q.toValuationSubring) : F) = f from rfl] at this
-    rw [this]
-    exact IsDedekindDomain.HeightOneSpectrum.intValuation_le_one _ _
-  have hne := Q.adicValuation_ne_zero hf0
-  have h2 : WithZero.exp (WithZero.log (Q.adicValuation f)) ≤ WithZero.exp 0 := by
-    rw [WithZero.exp_log hne, WithZero.exp_zero]; exact h1
-  rw [WithZero.exp_le_exp] at h2
-  show 0 ≤ -(WithZero.log (Q.adicValuation f))
-  omega
-
 theorem evalAt_eq_zero_of_ord_pos (Q : Place K F) (hQ : Q.IsRational) {f : F}
     (hf : f ∈ Q.toValuationSubring) (h : 0 < Q.ord f) : Q.evalAt f = 0 := by
   by_contra hne

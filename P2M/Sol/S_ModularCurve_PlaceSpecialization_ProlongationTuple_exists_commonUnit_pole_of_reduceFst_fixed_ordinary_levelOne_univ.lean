@@ -85,9 +85,6 @@ variable (T : ProlongationTuple P)
 @[scoped simp] theorem toLevelOnePair_R₂ : T.toLevelOnePair.R₂ = T.R₂ := rfl
 @[scoped simp] theorem toLevelOnePair_redBar : T.toLevelOnePair.redBar = T.redBar := rfl
 @[scoped simp] theorem toLevelOnePair_ι : T.toLevelOnePair.ι = T.ι := rfl
-theorem toLevelOnePair_residue₁ : T.toLevelOnePair.residue₁ = T.residue₁ := rfl
-theorem toLevelOnePair_residue₂ : T.toLevelOnePair.residue₂ = T.residue₂ := rfl
-
 theorem isModel_toLevelOnePair : T.toLevelOnePair.IsModel :=
   ⟨T.toLevelOnePair.divisorLawFst,
     T.toLevelOnePair.divisorLawSnd_of_divisorLawFst T.toLevelOnePair.divisorLawFst,

@@ -245,20 +245,6 @@ section ChartUtil
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
 variable {Fb : Type*} [Field Fb] [Algebra (ResidueField A) Fb]
 
-theorem residue_ne_zero_imp_ne_zero (C : ComponentChart A F Fb) {c : L} {f : F}
-    (hc : c • f ∈ C.integers) (hc0 : C.residue ⟨c • f, hc⟩ ≠ 0) : c ≠ 0 := by
-  rintro rfl
-  apply hc0
-  have h0 : (⟨(0 : L) • f, hc⟩ : C.integers) = 0 := Subtype.ext (zero_smul L f)
-  rw [h0, map_zero]
-
-theorem ne_zero_of_residue_ne_zero (C : ComponentChart A F Fb) {f : F}
-    (hf : f ∈ C.integers) (hres : C.residue ⟨f, hf⟩ ≠ 0) : f ≠ 0 := by
-  rintro rfl
-  apply hres
-  have h0 : (⟨(0 : F), hf⟩ : C.integers) = 0 := rfl
-  rw [h0, map_zero]
-
 theorem unit_smul (C : ComponentChart A F Fb) {u : L} (huA : u ∈ A) (hu : IsUnit (⟨u, huA⟩ : A))
     {x : F} (hx : x ∈ C.integers) :
     ∃ h : u • x ∈ C.integers, C.residue ⟨u • x, h⟩ =

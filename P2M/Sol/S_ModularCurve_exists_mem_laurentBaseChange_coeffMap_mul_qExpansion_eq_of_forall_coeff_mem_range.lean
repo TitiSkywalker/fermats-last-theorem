@@ -150,10 +150,6 @@ section Descent
 
 variable {L : Type} [Field L] [CharZero L] (ι : L →+* ℂ)
 
-theorem coeffMap_coeffEmb (x : LaurentSeries ℚ) : coeffMap ι (coeffEmb L x) = coeffMap (algebraMap ℚ ℂ) x := by
-  rw [coeffEmb, coeffMap_coeffMap]
-  exact coeffMap_congr (Subsingleton.elim _ _) x
-
 variable {k : ℤ} {n : ℕ} (b : Module.Basis (Fin n) ℂ (CuspForm (Γ N H) k))
   (hb : ∀ (i : Fin n) (m : ℕ), ModularFormClass.qCoeff (b i) m ∈ Set.range ((↑) : ℚ → ℂ))
 include hb

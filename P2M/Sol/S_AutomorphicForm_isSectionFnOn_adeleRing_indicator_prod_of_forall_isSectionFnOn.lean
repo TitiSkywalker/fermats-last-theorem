@@ -90,12 +90,6 @@ theorem inv_mem_localIntegralSet (v : HeightOneSpectrum (𝓞 K)) {g : Gv (K := 
     (hg : g ∈ localIntegralSet K v) : g⁻¹ ∈ localIntegralSet K v :=
   inv_mem_integralUnitsSet _ hg
 
-theorem mul_mem_localIntegralSet_iff_left (v : HeightOneSpectrum (𝓞 K)) {g h : Gv (K := K) v}
-    (hg : g ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v ↔ h ∈ localIntegralSet K v := by
-  refine ⟨fun hgh => ?_, fun hh => mul_mem_localIntegralSet v hg hh⟩
-  have := mul_mem_localIntegralSet v (inv_mem_localIntegralSet v hg) hgh
-  rwa [inv_mul_cancel_left] at this
-
 theorem mul_mem_localIntegralSet_iff_right (v : HeightOneSpectrum (𝓞 K)) {g h : Gv (K := K) v}
     (hh : h ∈ localIntegralSet K v) : g * h ∈ localIntegralSet K v ↔ g ∈ localIntegralSet K v := by
   refine ⟨fun hgh => ?_, fun hg => mul_mem_localIntegralSet v hg hh⟩

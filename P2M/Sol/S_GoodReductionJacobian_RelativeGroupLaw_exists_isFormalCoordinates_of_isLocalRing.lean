@@ -66,10 +66,6 @@ section Nil
 
 variable {C : Type} [CommRing C]
 
-theorem exists_pow_succ_eq_bot {J : Ideal C} (hJ : IsNilpotent J) : ∃ n : ℕ, J ^ (n + 1) = ⊥ := by
-  obtain ⟨n, hn⟩ := hJ
-  exact ⟨n, by rw [pow_succ, hn, zero_mul]; rfl⟩
-
 theorem isNilpotent_of_mem {J : Ideal C} (hJ : IsNilpotent J) {x : C} (hx : x ∈ J) : IsNilpotent x := by
   obtain ⟨n, hn⟩ := hJ
   refine ⟨n, ?_⟩
@@ -162,10 +158,6 @@ def up {C : Type} [CommRing C] [Algebra R' C] (P : SchemeHomOver (paBase φ C) f
 @[scoped simp] theorem up_val_comp {C : Type} [CommRing C] [Algebra R' C] (P : SchemeHomOver (paBase φ C) f) :
     (up φ g hg P).1 ≫ g = P.1 :=
   hg.lift_fst _ _ _
-
-theorem up_down {C : Type} [CommRing C] [Algebra R' C] (P : SchemeHomOver (Scheme.specOver (𝒪 := R') C) f') :
-    up φ g hg (down φ g hg P) = P :=
-  ext_of_comp_eq φ g hg _ _ (by rw [up_val_comp, down_val])
 
 variable (L : RelativeGroupLaw R f) (L' : RelativeGroupLaw R' f')
 
@@ -332,10 +324,6 @@ theorem isFormalCoordinates_eta (H : IsKernelOfReductionData φ L F θ) (hmul : 
       · exact (specOver_comp φ C).symm
       · exact (eta_val_comp φ H J hJn s hs).symm
       · exact (eta_val_comp φ H J hJn t ht).symm
-
-theorem isFormalGroupAlong (H : IsKernelOfReductionData φ L F θ) (hmul : IsMulCompat φ g hg L L') :
-    L'.IsFormalGroupAlong F :=
-  ⟨eta φ g hg L' θ, isFormalCoordinates_eta φ H hmul⟩
 
 end Bridge
 

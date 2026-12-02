@@ -217,11 +217,6 @@ private theorem u_mem_range_ιFin_iff (y : glued K t) :
     rw [hz, ig_ιInf_mem_range_ιFin_iff, ιInf_mem_range_ι₀_iff, uInf_asIdeal, Ideal.mem_comap]
     exact not_congr (iff_of_eq (congrArg (· ∈ z.asIdeal) D.ρInf_jInv))
 
-theorem es_fst_mem_range_ιFin_iff (y : glued K t) :
-    (es D ≫ pullback.fst (igusaTo N ℓ) (baseMap ℓ K)).base y ∈
-        Set.range (ModularCurve.IgusaScheme.ιFin N ℓ).base ↔ y ∈ Set.range (ι₀ K t).base := by
-  rw [es_fst]; exact u_mem_range_ιFin_iff D y
-
 private abbrev PFin (_D : GlueDatum N ℓ K t) := pullback (ModularCurve.IgusaScheme.ιFin N ℓ) (pullback.fst (igusaTo N ℓ) (baseMap ℓ K))
 
 private abbrev PInf (_D : GlueDatum N ℓ K t) := pullback (ModularCurve.IgusaScheme.ιInf N ℓ) (pullback.fst (igusaTo N ℓ) (baseMap ℓ K))

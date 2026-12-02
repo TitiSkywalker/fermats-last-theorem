@@ -72,10 +72,6 @@ theorem bvec_of_not_mem (a : ptField Γ X E x₀) {x : X} (hx : x ∉ MulAction.
   classical
   rw [bvec, dif_neg hx]
 
-theorem bvec_self (a : ptField Γ X E x₀) : bvec x₀ a x₀ = ((a : E) : ℚ̄) := by
-  have := bvec_smul a (1 : Γ)
-  rwa [one_smul, Subgroup.coe_one, AlgEquiv.one_apply] at this
-
 theorem isFixedVec_bvec (a : ptField Γ X E x₀) : IsFixedVec Γ X (bvec x₀ a) := by
   intro γ x
   by_cases hx : x ∈ MulAction.orbit (↥Γ) x₀
@@ -191,27 +187,6 @@ theorem mem_span_fixed [FiniteDimensional ℚ E] [Fintype X] (c : X → ℚ̄) :
   refine Submodule.smul_mem _ _ (Submodule.span_mono ?_ (single_mem_span (E := E) (x₀ := x) hlev))
   rintro _ ⟨a, rfl⟩
   exact isFixedVec_bvec a
-
-theorem exists_fixed_apply_ne [FiniteDimensional ℚ E] [Finite X] {x y : X} (hxy : x ≠ y) :
-    ∃ b : X → ℚ̄, IsFixedVec Γ X b ∧ b x ≠ b y := by
-  classical
-  haveI : Fintype X := Fintype.ofFinite X
-  by_contra hall
-  push Not at hall
-
-  let φ : (X → ℚ̄) →ₗ[ℚ̄] ℚ̄ :=
-    (LinearMap.proj (R := ℚ̄) (φ := fun _ : X => ℚ̄) x) - (LinearMap.proj (R := ℚ̄) (φ := fun _ : X => ℚ̄) y)
-  have hker : Submodule.span ℚ̄ {b : X → ℚ̄ | IsFixedVec Γ X b} ≤ LinearMap.ker φ := by
-    rw [Submodule.span_le]
-    intro b hb
-    rw [SetLike.mem_coe, LinearMap.mem_ker]
-    show b x - b y = 0
-    rw [hall b hb, sub_self]
-  have h1 := hker (mem_span_fixed (E := E) hlev (Pi.single x (1 : ℚ̄)))
-  rw [LinearMap.mem_ker] at h1
-  change (Pi.single x (1 : ℚ̄) : X → ℚ̄) x - (Pi.single x (1 : ℚ̄) : X → ℚ̄) y = 0 at h1
-  rw [Pi.single_eq_same, Pi.single_eq_of_ne (Ne.symm hxy), sub_zero] at h1
-  exact one_ne_zero h1
 
 end Main
 
@@ -642,8 +617,6 @@ def jS : pointQuot S →ₗ[Fd D] (↥S → ℚ̄) where
   toFun aq ν := liftPoint (ptSet S) (WithConv.ofConv ν.1) (ofConv_mem_ptSet ν) aq
   map_add' aq bq := by funext ν; simp only [map_add, Pi.add_apply]
   map_smul' c aq := by funext ν; simp only [map_smul, Pi.smul_apply, RingHom.id_apply]
-
-theorem jS_mk (a : A) (ν : ↥S) : jS D A S (Ideal.Quotient.mk _ a) ν = (WithConv.ofConv ν.1) a := rfl
 
 theorem jS_injective : Function.Injective (jS D A S) := by
   rw [← LinearMap.ker_eq_bot, LinearMap.ker_eq_bot']

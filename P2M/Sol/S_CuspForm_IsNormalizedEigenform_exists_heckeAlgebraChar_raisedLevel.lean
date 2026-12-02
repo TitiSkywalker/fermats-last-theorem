@@ -90,9 +90,6 @@ def eigenChar (hv : v ≠ 0) : eigenSubalgebra R v →+* R where
     rw [AddMemClass.coe_add, LinearMap.add_apply, apply_eq_eigenvalue_smul R t,
       apply_eq_eigenvalue_smul R s, add_smul]
 
-theorem eigenChar_apply (hv : v ≠ 0) (t : eigenSubalgebra R v) :
-    eigenChar R hv t = eigenvalue R t := rfl
-
 theorem coe_eigenChar_eq_of_apply_eq_smul (hv : v ≠ 0) {t : eigenSubalgebra R v} {c : ℂ}
     (h : (t : Module.End ℂ V) v = c • v) : (eigenChar R hv t : ℂ) = c :=
   coe_eigenvalue_eq_of_apply_eq_smul hv h

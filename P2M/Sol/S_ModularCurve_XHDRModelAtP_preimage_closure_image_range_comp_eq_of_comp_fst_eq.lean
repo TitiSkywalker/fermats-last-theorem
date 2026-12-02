@@ -50,25 +50,6 @@ theorem fibreMapOfComp_snd {A B : Type} [CommRing A] [CommRing B] (τA : R p →
     fibreMapOfComp Γ hj τA τB φ h ≫ pullback.snd _ _ = pullback.snd _ _ ≫ Spec.map (CommRingCat.ofHom φ) :=
   pullback.lift_snd _ _ _
 
-theorem bcMap_eq_fibreMapOfComp {O : Type} [CommRing O] (ρO : R p →+* O) {κ : Type} [CommRing κ] (toκ : O →+* κ)
-    {toκ' : R p →+* κ} (hto : toκ.comp ρO = toκ') :
-    bcMap Γ hj ρO toκ hto = fibreMapOfComp Γ hj ρO toκ' toκ hto := by
-  apply pullback.hom_ext
-  · rw [fibreMapOfComp_fst, bcMap_fst]
-  · rw [fibreMapOfComp_snd, bcMap_snd]
-
-theorem fibreMapOfComp_comp {A B C : Type} [CommRing A] [CommRing B] [CommRing C]
-    (τA : R p →+* A) (τB : R p →+* B) (τC : R p →+* C)
-    (φ : A →+* B) (hφ : φ.comp τA = τB) (ψ : B →+* C) (hψ : ψ.comp τB = τC)
-    (χ : A →+* C) (hχ : χ.comp τA = τC) (e : ψ.comp φ = χ) :
-    fibreMapOfComp Γ hj τB τC ψ hψ ≫ fibreMapOfComp Γ hj τA τB φ hφ =
-      fibreMapOfComp Γ hj τA τC χ hχ := by
-  subst e
-  apply pullback.hom_ext
-  · simp only [Category.assoc, fibreMapOfComp_fst]
-  · simp only [Category.assoc, fibreMapOfComp_snd, fibreMapOfComp_snd_assoc]
-    rw [← Spec.map_comp, ← CommRingCat.ofHom_comp]
-
 theorem isPullback_fibreMapOfComp {A B : Type} [CommRing A] [CommRing B] (τA : R p →+* A) (τB : R p →+* B)
     (φ : A →+* B) (h : φ.comp τA = τB) :
     IsPullback (fibreMapOfComp Γ hj τA τB φ h)
@@ -83,12 +64,6 @@ theorem isPullback_fibreMapOfComp {A B : Type} [CommRing A] [CommRing B] (τA : 
     rw [fibreMapOfComp_fst, hρι]
     exact IsPullback.of_hasPullback _ _
   exact IsPullback.of_right key (fibreMapOfComp_snd Γ hj τA τB φ h) (IsPullback.of_hasPullback _ _)
-
-theorem isClosedImmersion_fibreMapOfComp {A B : Type} [CommRing A] [CommRing B] (τA : R p →+* A)
-    (τB : R p →+* B) (φ : A →+* B) (h : φ.comp τA = τB) (hφ : Function.Surjective φ) :
-    IsClosedImmersion (fibreMapOfComp Γ hj τA τB φ h) := by
-  haveI : IsClosedImmersion (Spec.map (CommRingCat.ofHom φ)) := IsClosedImmersion.spec_of_surjective _ hφ
-  exact MorphismProperty.of_isPullback (isPullback_fibreMapOfComp Γ hj τA τB φ h).flip inferInstance
 
 theorem flat_fibreMapOfComp {A B : Type} [Field A] [Field B] (τA : R p →+* A)
     (τB : R p →+* B) (φ : A →+* B) (h : φ.comp τA = τB) :
@@ -118,39 +93,6 @@ def ι [Fact p.Prime] : IsLocalRing.ResidueField O →+* κ :=
 include hto in
 theorem ι_comp [Fact p.Prime] : (ι hϖ toκ).comp ((IsLocalRing.residue O).comp ρO) = toκ' := by
   subst hto; exact RingHom.ext fun _ => rfl
-
-theorem bcMap_eq_comp [Fact p.Prime] :
-    bcMap Γ hj ρO toκ hto =
-      fibreMapOfComp Γ hj ((IsLocalRing.residue O).comp ρO) toκ' (ι hϖ toκ) (ι_comp ρO hϖ toκ hto) ≫
-        bcMap Γ hj ρO (IsLocalRing.residue O) rfl := by
-  subst hto
-  rw [bcMap_eq_fibreMapOfComp, bcMap_eq_fibreMapOfComp,
-    fibreMapOfComp_comp (χ := toκ) (hχ := rfl) (e := RingHom.ext fun _ => rfl)]
-
-include hϖ in
-
-theorem exists_bcMap_residue_eq (y : ↥(XO Γ hj ρO))
-    (hy : y ∉ (XO.toBase Γ hj ρO) ⁻¹ᵁ (PrimeSpectrum.basicOpen ((p : ℕ) : O) : (Spec (CommRingCat.of O)).Opens)) :
-    ∃ y₀, (bcMap Γ hj ρO (IsLocalRing.residue O) rfl).base y₀ = y := by
-  set s := (XO.toBase Γ hj ρO).base y with hs
-  have hps : ((p : ℕ) : O) ∈ s.asIdeal := by
-    by_contra h
-    exact hy h
-  have hsm : s = IsLocalRing.closedPoint O := by
-    apply PrimeSpectrum.ext
-    have hle : IsLocalRing.maximalIdeal O ≤ s.asIdeal := by
-      rw [hϖ, Ideal.span_singleton_le_iff_mem]
-      exact hps
-    exact ((IsLocalRing.maximalIdeal.isMaximal O).eq_of_le s.isPrime.ne_top hle).symm
-  have hpt : (Spec.map (CommRingCat.ofHom (IsLocalRing.residue O))).base
-      (IsLocalRing.closedPoint (IsLocalRing.ResidueField O)) = s := by
-    rw [hsm]
-    exact IsLocalRing.comap_closedPoint (IsLocalRing.residue O)
-  rw [bcMap_eq_fibreMapOfComp]
-  obtain ⟨y₀, hy₀, -⟩ := Scheme.exists_preimage_of_isPullback
-    (isPullback_fibreMapOfComp Γ hj ρO ((IsLocalRing.residue O).comp ρO) (IsLocalRing.residue O) rfl) y
-    (IsLocalRing.closedPoint _) (by rw [hpt])
-  exact ⟨y₀, hy₀⟩
 
 end Local
 

@@ -91,23 +91,6 @@ theorem exists_ghost_eq (σ : R →+* R) (hσ : ∀ a : R, σ a - a ^ p ∈ Idea
       rw [hS, mul_comm ((p : R) ^ n) c, hc]
       ring
 
-theorem coeff_eq_of_ghost_eq (hpR : (p : R) ∈ nonZeroDivisors R) (n : ℕ) (x y : WittVector p R)
-    (h : ∀ k < n, WittVector.ghostComponent k x = WittVector.ghostComponent k y) :
-    ∀ k < n, x.coeff k = y.coeff k := by
-  intro k
-  refine Nat.strong_induction_on k ?_
-  intro k ih hk
-  have hk' := h k hk
-  rw [ghost_eq_sum, ghost_eq_sum, Finset.sum_range_succ, Finset.sum_range_succ, Nat.sub_self, pow_zero,
-    pow_one, pow_one] at hk'
-  have hS : ∑ i ∈ Finset.range k, (p : R) ^ i * x.coeff i ^ p ^ (k - i) =
-      ∑ i ∈ Finset.range k, (p : R) ^ i * y.coeff i ^ p ^ (k - i) :=
-    Finset.sum_congr rfl fun i hi => by
-      rw [ih i (Finset.mem_range.1 hi) (lt_trans (Finset.mem_range.1 hi) hk)]
-  rw [hS, add_right_inj] at hk'
-  exact sub_eq_zero.1
-    ((mem_nonZeroDivisors_iff.1 (pow_mem hpR k)).1 _ (by rw [mul_sub, hk', sub_self]))
-
 end S17DW
 
 universe u

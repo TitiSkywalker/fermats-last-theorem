@@ -123,8 +123,6 @@ def VQ : Submodule ℚ V where
 
 variable {M k}
 
-theorem mem_VQ {f : V} : f ∈ VQ M k ↔ IsRat M k f := Iff.rfl
-
 theorem mem_VQ_of_int {f : V} (hf : ∀ n : ℕ, qCoeff (⇑f) n ∈ Set.range ((↑) : ℤ → ℂ)) : f ∈ VQ M k := by
   intro n
   obtain ⟨z, hz⟩ := hf n

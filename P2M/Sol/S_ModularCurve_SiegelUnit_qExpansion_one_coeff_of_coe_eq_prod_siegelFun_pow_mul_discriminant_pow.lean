@@ -102,10 +102,6 @@ theorem discriminant_qExpansion_coeff_eq_intCast (n : ℕ) :
   push_cast
   ring
 
-theorem exists_int_discriminant_qExpansion_coeff (n : ℕ) :
-    ∃ z : ℤ, (qExpansion 1 ModularForm.discriminant).coeff n = (z : ℂ) :=
-  ⟨_, discriminant_qExpansion_coeff_eq_intCast n⟩
-
 theorem discriminant_qExpansion_coeff_zero : (qExpansion 1 ModularForm.discriminant).coeff 0 = 0 := by
   simpa using CuspFormClass.qExpansion_coeff_zero CuspForm.discriminant one_pos
     one_mem_strictPeriods_SL

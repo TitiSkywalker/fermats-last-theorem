@@ -204,17 +204,6 @@ theorem ord_jb_sub_dvd (data : ModularPolynomialData N) (c : AlgebraicClosure �
     (by rwa [algebraMap_RF_X_sub_C])
   rwa [algebraMap_RF_X_sub_C] at key
 
-theorem ord_jb_sub_1728_dvd_two (hN : Odd N)
-    (v : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N))
-    (hpos : 0 < v.ord (jb N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) 1728)) :
-    v.ord (jb N - algebraMap (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N) 1728) ∣ 2 := by
-  obtain ⟨data⟩ := ModularCurve.nonempty_modularPolynomialData N
-  have h := ord_jb_sub_dvd N data 1728 (d := 2) two_pos (fun r hr => by
-    refine ModularCurve.ModularPolynomialData.hasRamBound_two_of_isRoot_at_1728_of_odd hN data r ?_
-    have : (HahnSeries.C (1728 : AlgebraicClosure ℚ) : HahnSeries ℚ (AlgebraicClosure ℚ)) = 1728 := map_ofNat _ 1728
-    rwa [this] at hr) v hpos
-  exact_mod_cast h
-
 theorem ord_jb_dvd_three (hN : Odd N)
     (v : Place (AlgebraicClosure ℚ) ↥(modularFunctionFieldBar N))
     (hpos : 0 < v.ord (jb N)) :

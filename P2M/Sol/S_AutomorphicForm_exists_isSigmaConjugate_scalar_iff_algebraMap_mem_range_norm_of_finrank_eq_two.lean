@@ -90,41 +90,6 @@ theorem σE_σE (hσσ : σ * σ = 1) (x : E K L F) : σE K L σ F (σE K L σ F
       rw [σE_tmul, σE_tmul, ← AlgEquiv.mul_apply, hσσ, AlgEquiv.one_apply]
   | add x y hx hy => rw [map_add, map_add, hx, hy]
 
-theorem exists_eq_algebraMap_of_fixed (hfix : ∀ l : L, σ l = l → l ∈ Set.range (algebraMap K L))
-    (x : E K L F) (hx : σE K L σ F x = x) : ∃ f : F, x = algebraMap F (E K L F) f := by
-  have hex : Function.Exact (Algebra.linearMap K L) (σ.toLinearMap - LinearMap.id : L →ₗ[K] L) := by
-    intro l
-    constructor
-    · intro hl
-      have : σ l - l = 0 := hl
-      exact hfix l (sub_eq_zero.1 this)
-    · rintro ⟨k, rfl⟩
-      simp only [LinearMap.sub_apply, LinearMap.id_apply, Algebra.linearMap_apply,
-        AlgEquiv.toLinearMap_apply, AlgEquiv.commutes, sub_self]
-  have hexA := Module.Flat.rTensor_exact F hex
-  have hrT : ∀ w : E K L F, ((σ.toLinearMap - LinearMap.id).rTensor F) w = σE K L σ F w - w := by
-    intro w
-    induction w using TensorProduct.induction_on with
-    | zero => simp
-    | tmul l a =>
-        rw [LinearMap.rTensor_tmul, LinearMap.sub_apply, LinearMap.id_apply, TensorProduct.sub_tmul, σE_tmul]
-        rfl
-    | add x y hx hy => rw [map_add, hx, hy, map_add]; abel
-  have hu0 : ((σ.toLinearMap - LinearMap.id).rTensor F) x = 0 := by rw [hrT, hx, sub_self]
-  obtain ⟨w, hw⟩ := (hexA x).1 hu0
-  rw [← hw]
-  clear hw hu0 hx
-  induction w using TensorProduct.induction_on with
-  | zero => exact ⟨0, by simp⟩
-  | tmul k a =>
-      refine ⟨k • a, ?_⟩
-      rw [LinearMap.rTensor_tmul, Algebra.linearMap_apply, Algebra.algebraMap_eq_smul_one, TensorProduct.smul_tmul,
-        TensorProduct.RightActions.algebraMap_eval]
-  | add x y hx hy =>
-      obtain ⟨a, ha⟩ := hx
-      obtain ⟨b, hb⟩ := hy
-      exact ⟨a + b, by rw [map_add, ha, hb, map_add]⟩
-
 end Algebra
 
 section Norm

@@ -1813,12 +1813,6 @@ theorem coords_unique {x : ι → T} (h : (∑ i, b i ⊗ₜ[R] x i) = 0) : ∀ 
   have h3 := congrArg (fun f : ι →₀ T => f i) h2
   simpa [Finsupp.finsetSum_apply, Finsupp.single_apply] using h3
 
-theorem map_sum_tmul (f : B ⊗[R] T →+ B ⊗[R] T) (φ : T →+ T)
-    (hf : ∀ (c : B) (y : T), f (c ⊗ₜ[R] y) = c ⊗ₜ[R] φ y) (x : ι → T) :
-    f (∑ i, b i ⊗ₜ[R] x i) = ∑ i, b i ⊗ₜ[R] φ (x i) := by
-  rw [map_sum]
-  simp only [hf]
-
 end Coords
 p2m_reactivate "P2MW.S_CuspForm_IsNewform_exists_eigenPlane_torLine_tateModule_jZero.ToricTower"
 

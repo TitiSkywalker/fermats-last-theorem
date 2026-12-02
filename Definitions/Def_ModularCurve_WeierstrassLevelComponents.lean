@@ -105,9 +105,6 @@ def kernelVariableChangeDeg (C : WeierstrassCurve.VariableChange T) (d : ℕ) (h
   Polynomial.C (((C.u⁻¹ : Tˣ) : T) ^ (2 * d)) *
     h.comp (Polynomial.C ((C.u : Tˣ) : T) ^ 2 * X + Polynomial.C C.r)
 
-theorem kernelVariableChangeDeg_eq_kernelVariableChange (C : WeierstrassCurve.VariableChange T) (h : T[X]) :
-    kernelVariableChangeDeg C h.natDegree h = WeierstrassCurve.kernelVariableChange C h := rfl
-
 theorem kernelVariableChangeDeg_one (d : ℕ) (h : T[X]) :
     kernelVariableChangeDeg (1 : WeierstrassCurve.VariableChange T) d h = h := by
   simp [kernelVariableChangeDeg, WeierstrassCurve.VariableChange.one_def]
@@ -130,22 +127,6 @@ theorem kernelVariableChangeDeg_map {T' : Type u} [CommRing T'] (f : T →+* T')
     map_pow, Units.coe_map_inv, Units.coe_map, MonoidHom.coe_coe]
 
 end Gamma0
-
-def gamma0Component (A : Type u) [CommRing A] (N : ℕ)
-    (hN : ∀ (T : Type u) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (h : T[X]), W.IsCyclicKernel N h → (C • W).IsCyclicKernel N (kernelVariableChangeDeg C ((N - 1) / 2) h)) :
-    LevelComponent A where
-  obj T _ _ := T[X]
-  IsLevel W h := W.IsCyclicKernel N h
-  map f h := h.map f.toRingHom
-  act C h := kernelVariableChangeDeg C ((N - 1) / 2) h
-  map_id _ := Polynomial.map_id
-  map_comp f g h := (Polynomial.map_map f.toRingHom g.toRingHom h).symm
-  act_one h := kernelVariableChangeDeg_one _ h
-  act_mul C C' h := kernelVariableChangeDeg_mul C C' _ h
-  map_act f C h := kernelVariableChangeDeg_map f.toRingHom C _ h
-  isLevel_map f W _ hh := WeierstrassCurve.IsCyclicKernel.map W f.toRingHom hh
-  isLevel_act C W h hh := hN _ W C h hh
 
 section LevelP
 
@@ -193,14 +174,6 @@ def levelPComponent (A : Type u) [CommRing A] (ℓ : ℕ)
   map_act f C D := LevelPData.map_variableChange f.toRingHom C D
   isLevel_map f _ _ hD := hD.map f.toRingHom
   isLevel_act C W D hD := hℓ _ W C D hD
-
-def weierstrassLevelRigidData (A : Type u) [CommRing A] (ℓ N : ℕ)
-    (hℓ : ∀ (T : Type u) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (D : LevelPData T), IsLevelPStructure W ℓ D → IsLevelPStructure (C • W) ℓ (D.variableChange C))
-    (hN : ∀ (T : Type u) [CommRing T] [Algebra A T] (W : WeierstrassCurve T) (C : WeierstrassCurve.VariableChange T)
-      (h : T[X]), W.IsCyclicKernel N h → (C • W).IsCyclicKernel N (kernelVariableChangeDeg C ((N - 1) / 2) h))
-    (Dq : LevelComponent A) : RigidWeierstrassData.{u} A :=
-  ((gamma0Component A N hN).prod ((levelPComponent A ℓ hℓ).prod Dq)).toRigid
 
 end ModularCurve
 

@@ -335,28 +335,12 @@ theorem ord_cuspInftyGeom_jq :
   rw [cuspInftyGeom, ord_qInftyPlaceMod]
   exact order_jqModC_def K
 
-theorem ord_cuspInftyGeom_jqN :
-    (cuspInftyGeom K N).ord ⟨jqNModC K N, jqNModC_mem K N⟩ = -(N : ℤ) := by
-  rw [cuspInftyGeom, ord_qInftyPlaceMod]
-  exact order_jqNModC K N
-
 theorem deg_cuspInftyGeom : (cuspInftyGeom K N).deg = 1 :=
   deg_qInftyPlaceMod K (jqModC_mem K N)
 
 end LevelN
 
 section Gates
-
-theorem gate_ord_cuspInftyGeom_fbar_two :
-    (cuspInftyGeom (AlgebraicClosure (ZMod 2)) 3).ord
-      ⟨jqModC _, jqModC_mem _ 3⟩ = -1 :=
-  ord_cuspInftyGeom_jq _ 3
-
-theorem gate_ord_cuspInftyGeom_fbar_two_ne_zero :
-    (cuspInftyGeom (AlgebraicClosure (ZMod 2)) 3).ord
-      ⟨jqModC _, jqModC_mem _ 3⟩ ≠ 0 := by
-  rw [gate_ord_cuspInftyGeom_fbar_two]
-  omega
 
 end Gates
 

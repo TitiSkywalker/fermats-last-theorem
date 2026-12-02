@@ -205,8 +205,6 @@ scoped instance algKΩ : Algebra (Kc k) (Ω F) := (ιK k F).toRingHom.toAlgebra
 scoped instance : IsScalarTower k (Kc k) (Ω F) :=
   IsScalarTower.of_algebraMap_eq fun c => ((ιK k F).commutes c).symm
 
-theorem algebraMap_K_eq (c : Kc k) : algebraMap (Kc k) (Ω F) c = ιK k F c := rfl
-
 def θ₀ : F ⊗[k] Kc k →ₐ[k] Ω F :=
   Algebra.TensorProduct.lift (IsScalarTower.toAlgHom k F (Ω F)) (ιK k F) fun _ _ => Commute.all _ _
 
@@ -263,13 +261,8 @@ def FI : IntermediateField (Kc k) (Ω F) where
       exact ⟨t, rfl⟩
     exact hle ((isIntegral_θ₀ k F t).inv_mem_adjoin)
 
-theorem mem_FI {z : Ω F} : z ∈ FI k F ↔ ∃ t, θ₀ k F t = z := Iff.rfl
-
 theorem algebraMap_mem_FI (f : F) : algebraMap F (Ω F) f ∈ FI k F :=
   ⟨f ⊗ₜ 1, by rw [θ₀_tmul]; simp⟩
-
-theorem algebraMap_K_mem_FI (c : Kc k) : algebraMap (Kc k) (Ω F) c ∈ FI k F :=
-  (FI k F).algebraMap_mem c
 
 def Fb : Type v := ↥(FI k F)
 
@@ -308,17 +301,9 @@ theorem algebraMap_Fb_coe (f : F) :
 theorem algebraMap_Fb_eq_mkFb (f : F) : algebraMap F (Fb k F) f = mkFb (f ⊗ₜ 1) :=
   Subtype.ext (by rw [algebraMap_Fb_coe, mkFb_coe, θ₀_tmul, map_one, mul_one])
 
-theorem algebraMap_KFb_coe (c : Kc k) :
-    (algebraMap (Kc k) (Fb k F) c).1 = algebraMap (Kc k) (Ω F) c := rfl
-
 theorem mkFb_tmul (f : F) (c : Kc k) :
     (mkFb (f ⊗ₜ c) : Fb k F) = algebraMap F (Fb k F) f * algebraMap (Kc k) (Fb k F) c :=
   Subtype.ext (θ₀_tmul k F f c)
-
-theorem algebraMap_Fb_Ω (y : Fb k F) : algebraMap (Fb k F) (Ω F) y = y.1 := rfl
-
-theorem coe_add_Fb (a b : Fb k F) : (a + b).1 = a.1 + b.1 := rfl
-theorem coe_mul_Fb (a b : Fb k F) : (a * b).1 = a.1 * b.1 := rfl
 
 scoped instance : IsScalarTower F (Fb k F) (Ω F) := IsScalarTower.of_algebraMap_eq fun _ => rfl
 
@@ -336,16 +321,12 @@ scoped instance : Algebra (Lb k F x) (Ω F) := inferInstanceAs (Algebra ↥(LI k
 scoped instance : IsScalarTower (Kc k) (Lb k F x) (Ω F) :=
   inferInstanceAs (IsScalarTower (Kc k) ↥(LI k F x) (Ω F))
 
-theorem algebraMap_Lb_Ω (y : Lb k F x) : algebraMap (Lb k F x) (Ω F) y = y.1 := rfl
-
 theorem LI_le_FI : LI k F x ≤ FI k F := by
   rw [IntermediateField.adjoin_le_iff, Set.singleton_subset_iff]
   exact algebraMap_mem_FI k F x
 
 scoped instance algLF : Algebra (Lb k F x) (Fb k F) :=
   (IntermediateField.inclusion (LI_le_FI k F x) : ↥(LI k F x) →ₐ[Kc k] ↥(FI k F)).toAlgebra
-
-theorem algebraMap_LF (y : Lb k F x) : (algebraMap (Lb k F x) (Fb k F) y).1 = y.1 := rfl
 
 scoped instance : IsScalarTower (Kc k) (Lb k F x) (Fb k F) :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -365,8 +346,6 @@ scoped instance : Algebra (Kc k) (Eb k F x) := inferInstanceAs (Algebra (Kc k) �
 scoped instance : Algebra (Eb k F x) (Ω F) := inferInstanceAs (Algebra ↥(EI k F x) (Ω F))
 scoped instance : IsScalarTower (Kc k) (Eb k F x) (Ω F) :=
   inferInstanceAs (IsScalarTower (Kc k) ↥(EI k F x) (Ω F))
-
-theorem algebraMap_Eb_Ω (y : Eb k F x) : algebraMap (Eb k F x) (Ω F) y = y.1 := rfl
 
 theorem mem_EI {z : Ω F} : z ∈ EI k F x ↔ z ∈ EIL k F x := IntermediateField.mem_restrictScalars _
 
@@ -692,9 +671,6 @@ def eKinv (hq : Nat.card k = p ^ n) : Kc k ≃ₐ[k] Kc k :=
       change eK p n ((eK p n).symm (algebraMap k (Kc k) c)) = eK p n (algebraMap k (Kc k) c)
       rw [RingEquiv.apply_symm_apply, eK_apply, ← map_pow, pow_q_eq_of_mem_k p n hq] }
 
-theorem eKinv_apply (hq : Nat.card k = p ^ n) (c : Kc k) :
-    eKinv (k := k) p n hq c = (eK (k := k) p n).symm c := rfl
-
 def η (hq : Nat.card k = p ^ n) : F ⊗[k] Kc k ≃ₐ[k] F ⊗[k] Kc k :=
   Algebra.TensorProduct.congr (AlgEquiv.refl : F ≃ₐ[k] F) (eKinv (k := k) p n hq)
 
@@ -786,10 +762,6 @@ theorem σEsymm_K (c : Kc k) :
     (σE p n hq hconst).symm (algebraMap (Kc k) (Ω F) c) = algebraMap (Kc k) (Ω F) (eK (k := k) p n c) := by
   apply (σE p n hq hconst).injective
   rw [AlgEquiv.apply_symm_apply, σE_apply, σ_K, RingEquiv.symm_apply_apply]
-
-theorem σEsymm_F (f : F) : (σE p n hq hconst).symm (algebraMap F (Ω F) f) = algebraMap F (Ω F) f := by
-  apply (σE p n hq hconst).injective
-  rw [AlgEquiv.apply_symm_apply, σE_apply, σ_F]
 
 omit [Fact p.Prime] [CharP k p] [Finite k] hq hconst in
 theorem mem_LI_of (g : Ω F ≃ₐ[F] Ω F)

@@ -69,9 +69,6 @@ theorem ideleNorm_det_globalPoints_mul (γ : GL (Fin 2) K) (g : AdelicGL2 (𝓞 
 abbrev slab (K : Type) [Field K] [NumberField K] (α β : ℝ) : Set (AdelicGL2 (𝓞 K) K) :=
   {g | ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β}
 
-theorem measurableSet_slab (α β : ℝ) : MeasurableSet (slab K α β) :=
-  measurableSet_preimage (NumberField.TateGlobal.continuous_ideleNorm_det K).measurable measurableSet_Icc
-
 theorem mem_slab_iff {α β : ℝ} {g : AdelicGL2 (𝓞 K) K} :
     g ∈ slab K α β ↔ ideleNorm K (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β := Iff.rfl
 

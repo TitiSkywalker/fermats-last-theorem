@@ -239,11 +239,6 @@ theorem adelicHeight_centralScalar_mul (z : (AdeleRing (𝓞 F) F)ˣ) (g : Adeli
     · exact (Units.map ((finAdeleEval (𝓞 F) F v).comp (adeleFin (𝓞 F) F)).toMonoidHom z).ne_zero
     all_goals rw [finComponent_apply, glFin_apply, hcoe]; rfl
 
-omit [NumberField F] in
-
-theorem apply_one_zero_ne_zero_of_not_mem_borelSubgroup {γ : GL (Fin 2) F}
-    (hγ : γ ∉ borelSubgroup F) : (γ : Matrix (Fin 2) (Fin 2) F) 1 0 ≠ 0 := hγ
-
 theorem adelicHeight_le_inv_of_not_mem_borelSubgroup {h₀ : ℝ} (hh₀ : 0 < h₀) {γ : GL (Fin 2) F}
     (hγ : γ ∉ borelSubgroup F) {x : AdelicGL2 (𝓞 F) F} (hx : h₀ ≤ adelicHeight F x)
     (hγx : h₀ ≤ adelicHeight F (globalPoints (𝓞 F) F γ * x)) :
@@ -1070,9 +1065,6 @@ scoped instance isHaarMeasure_adelicGLHaar' : (adelicGLHaar (Fin 2) (𝓞 L) L).
 
 def slab (α β : ℝ) : Set (AdelicGL2 (𝓞 L) L) :=
   {g | ideleNorm L (Matrix.GeneralLinearGroup.det g) ∈ Set.Icc α β}
-
-theorem measurableSet_slab (α β : ℝ) : MeasurableSet (slab L α β) :=
-  measurableSet_preimage (NumberField.TateGlobal.continuous_ideleNorm_det L).measurable measurableSet_Icc
 
 theorem det_globalPoints (γ : GL (Fin 2) L) :
     Matrix.GeneralLinearGroup.det (globalPoints (𝓞 L) L γ) =

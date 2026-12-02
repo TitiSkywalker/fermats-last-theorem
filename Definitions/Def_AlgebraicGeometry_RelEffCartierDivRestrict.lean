@@ -65,10 +65,6 @@ lemma range_resProdMap :
     Set.range_eq_univ.mpr sq.isoPullback.hom.surjective, Set.image_univ, Scheme.Pullback.range_fst,
     Scheme.Opens.range_ι]
 
-lemma range_resProdMap' :
-    Set.range (resProdMap f V U hUV gV g hg) = ((pullback.fst f g) ⁻¹ᵁ U : (pullback f g).Opens) :=
-  range_resProdMap f V U hUV gV g hg
-
 end ResProd2
 
 variable {T : Scheme.{u}} (gV : T ⟶ V) (g : T ⟶ S)
@@ -144,9 +140,6 @@ noncomputable def extendAlong : RelEffCartierDiv f r g :=
 
 @[simp] lemma extendAlong_I :
     (extendAlong f r V U hUV gV g hg D').I = (D'.I.subschemeι ≫ resProdMap f V U hUV gV g hg).ker := rfl
-
-lemma extendAlong_I_eq_map :
-    (extendAlong f r V U hUV gV g hg D').I = D'.I.map (resProdMap f V U hUV gV g hg) := rfl
 
 lemma extendAlong_supportedIn : (extendAlong f r V U hUV gV g hg D').SupportedIn U := by
   intro z hz

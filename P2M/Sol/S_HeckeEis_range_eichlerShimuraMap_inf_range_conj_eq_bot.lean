@@ -57,9 +57,6 @@ def ev (z : ℂ) (Q : MvPolynomial (Fin 2) ℂ) : ℂ := eval ![(1 : ℂ), -z] Q
 
 theorem ev_add (z : ℂ) (P Q : MvPolynomial (Fin 2) ℂ) : ev z (P + Q) = ev z P + ev z Q := map_add _ _ _
 theorem ev_sub (z : ℂ) (P Q : MvPolynomial (Fin 2) ℂ) : ev z (P - Q) = ev z P - ev z Q := map_sub _ _ _
-theorem ev_smul (z : ℂ) (c : ℂ) (Q : MvPolynomial (Fin 2) ℂ) : ev z (c • Q) = c * ev z Q := by
-  rw [ev, ev, smul_eval]
-
 theorem eval_bind₁' (x : Fin 2 → ℂ) (h : Fin 2 → MvPolynomial (Fin 2) ℂ) (Q : MvPolynomial (Fin 2) ℂ) :
     eval x (bind₁ h Q) = eval (fun i => eval x (h i)) Q := by
   rw [MvPolynomial.eval, eval₂Hom_bind₁]
@@ -117,7 +114,6 @@ theorem ev_conjP_linePow (n : ℕ) (z : ℂ) :
 
 def expo (n i : ℕ) : Fin 2 →₀ ℕ := Finsupp.single 0 (n - i) + Finsupp.single 1 i
 
-theorem expo_zero (n i : ℕ) : expo n i 0 = n - i := by simp [expo]
 theorem expo_one (n i : ℕ) : expo n i 1 = i := by simp [expo]
 
 theorem expo_injective (n : ℕ) : Function.Injective (expo n) := by
@@ -856,8 +852,6 @@ scoped instance isArithmetic_conj :
 def tr : CuspForm (ConjAct.toConjAct ((σ : GL (Fin 2) ℝ)⁻¹) •
     ((CongruenceSubgroup.Gamma0 N : Subgroup SL(2, ℤ)) : Subgroup (GL (Fin 2) ℝ))) k :=
   CuspForm.translate f (σ : GL (Fin 2) ℝ)
-
-theorem coe_tr : ⇑(tr f σ) = (⇑f ∣[k] σ) := rfl
 
 theorem fC_eq_tr : fC (⇑f ∣[k] σ) = fun z => tr f σ (ofComplex z) := rfl
 

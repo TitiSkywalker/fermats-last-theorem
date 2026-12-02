@@ -160,9 +160,6 @@ def rho0Lin (σ : Γ) : T M lam →ₗ[ℤ_[lam]] T M lam where
       (PadicInt.toZModPow n a).val • (σ • (x : ℕ → JZero M) n)
     exact (smul_comm _ _ _).symm
 
-theorem coe_rho0Lin (σ : Γ) (x : T M lam) :
-    ((rho0Lin M lam σ x : T M lam) : ℕ → JZero M) = σ • (x : ℕ → JZero M) := rfl
-
 def rho0 : Γ →* Module.End ℤ_[lam] (T M lam) where
   toFun := rho0Lin M lam
   map_one' := LinearMap.ext fun x => Subtype.ext (one_smul Γ (x : ℕ → JZero M))
@@ -193,8 +190,6 @@ def hecke0 : ModularCurve.HeckeAlg →+* Module.End ℤ_[lam] (T M lam) where
   map_mul' s t := LinearMap.ext fun x => show (s * t) • x = s • (t • x) from mul_smul s t x
   map_zero' := LinearMap.ext fun x => show (0 : ModularCurve.HeckeAlg) • x = 0 from zero_smul _ x
   map_add' s t := LinearMap.ext fun x => show (s + t) • x = s • x + t • x from add_smul s t x
-
-theorem hecke0_apply (t : ModularCurve.HeckeAlg) (x : T M lam) : hecke0 M lam t x = t • x := rfl
 
 variable (O'' : Type) [CommRing O''] [IsLocalRing O''] [Algebra ℤ_[lam] O'']
 

@@ -84,11 +84,6 @@ theorem globalPoints_eq_archPart_mul (γ : GL (Fin 2) ℚ) :
     globalPoints (𝓞 ℚ) ℚ γ = archPart γ * finEmbed (𝓞 ℚ) ℚ (glFin (𝓞 ℚ) ℚ (globalPoints (𝓞 ℚ) ℚ γ)) := by
   rw [archPart, inv_mul_cancel_right]
 
-theorem natGenerator_padicPlace (p : ℕ) [Fact p.Prime] :
-    Rat.HeightOneSpectrum.natGenerator (R := 𝓞 ℚ) (padicPlace p) = p :=
-  congrArg Subtype.val
-    ((Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).apply_symm_apply ⟨p, Fact.out⟩)
-
 theorem eq_padicPlace_natGenerator (v : HeightOneSpectrum (𝓞 ℚ)) :
     haveI : Fact (Rat.HeightOneSpectrum.natGenerator v).Prime :=
       ⟨Rat.HeightOneSpectrum.prime_natGenerator v⟩

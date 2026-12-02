@@ -116,9 +116,6 @@ attribute [local instance] galAction
 
 variable {K F M}
 
-theorem gal_smul_def (g : M ≃ₐ[F] M) (W : Place K M) :
-    g • W = SemilinearAut.ofAlgAut (g.restrictScalars K) • W := rfl
-
 variable {L : Type*} [Field L] [Algebra F L] [Algebra L M] [IsScalarTower F L M]
 
 theorem mem_range_resHom_iff {g : M ≃ₐ[F] M} :

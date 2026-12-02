@@ -179,8 +179,6 @@ def toUnit (x : Inv S L F) : (K' L F hLF)ˣ where
   val_inv := Subtype.ext (mul_inv_cancel₀ (Units.ne_zero _))
   inv_val := Subtype.ext (inv_mul_cancel₀ (Units.ne_zero _))
 
-lemma coe_toUnit (x : Inv S L F) : (((toUnit S L F hLF x : (K' L F hLF)ˣ) : K' L F hLF) : Qbar) = sUnitsMaxRep.val S L (x.1 : sUnitsMaxRep S L) := rfl
-
 end A6b
 end NumberField.LevelArith
 end

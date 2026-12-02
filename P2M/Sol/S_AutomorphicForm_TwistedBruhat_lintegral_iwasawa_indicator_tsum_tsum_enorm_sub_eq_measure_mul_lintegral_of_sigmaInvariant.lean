@@ -257,30 +257,6 @@ theorem mul_scalar_mem_normUnipotentSet {σ : L ≃ₐ[K] L} (hgen : ∀ τ : L 
   refine ⟨_, ?_, normClassMap_mk_eq_of_isNormRep hgen (isNormRep_mul_scalar hgen hrep s)⟩
   exact (mul_scalar_mem_unipotentCell_iff γ _).mpr hγ
 
-theorem scalar_apply_one_zero (s : Lˣ) :
-    ((Matrix.GeneralLinearGroup.scalar (Fin 2) s : GL (Fin 2) L) : Matrix (Fin 2) (Fin 2) L) 1 0 = 0 := by
-  show Matrix.scalar (Fin 2) (s : L) 1 0 = 0
-  simp [Matrix.scalar_apply]
-
-theorem scalar_mem_borelSubgroup (s : Lˣ) :
-    Matrix.GeneralLinearGroup.scalar (Fin 2) s ∈ borelSubgroup L :=
-  scalar_apply_one_zero s
-
-theorem mul_scalar_mem_cuspIndex {σ : L ≃ₐ[K] L} (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ)
-    {δ : GL (Fin 2) L}
-    (hδ : δ ∈ normUnipotentSet K L σ hgen ∩ (borelSubgroup L : Set (GL (Fin 2) L))) (s : Lˣ) :
-    δ * Matrix.GeneralLinearGroup.scalar (Fin 2) s ∈
-      normUnipotentSet K L σ hgen ∩ (borelSubgroup L : Set (GL (Fin 2) L)) :=
-  ⟨mul_scalar_mem_normUnipotentSet hgen hδ.1 s, (borelSubgroup L).mul_mem hδ.2 (scalar_mem_borelSubgroup s)⟩
-
-theorem bijOn_mul_scalar_cuspIndex {σ : L ≃ₐ[K] L} (hgen : ∀ τ : L ≃ₐ[K] L, τ ∈ Subgroup.zpowers σ) (s : Lˣ) :
-    Set.BijOn (fun δ : GL (Fin 2) L => δ * Matrix.GeneralLinearGroup.scalar (Fin 2) s)
-      (normUnipotentSet K L σ hgen ∩ (borelSubgroup L : Set (GL (Fin 2) L)))
-      (normUnipotentSet K L σ hgen ∩ (borelSubgroup L : Set (GL (Fin 2) L))) := by
-  refine ⟨fun δ hδ => mul_scalar_mem_cuspIndex hgen hδ s, fun δ _ δ' _ h => mul_right_cancel h, fun δ hδ => ?_⟩
-  refine ⟨δ * Matrix.GeneralLinearGroup.scalar (Fin 2) s⁻¹, mul_scalar_mem_cuspIndex hgen hδ s⁻¹, ?_⟩
-  simp only [map_inv, inv_mul_cancel_right]
-
 end CuspIndex
 
 end R1CentreAbsorb
@@ -333,11 +309,6 @@ theorem sigmaAdelicAct_centralScalar_principal (q : Lˣ) :
     sigmaAdelicAct K L D σ (centralScalar (𝓞 L) L (Units.map (algebraMap L (AdeleRing (𝓞 L) L) : L →* AdeleRing (𝓞 L) L) q)) =
       globalPoints (𝓞 L) L (Matrix.GeneralLinearGroup.scalar (Fin 2) (Units.map (σ : L →* L) q)) := by
   rw [sigmaAdelicAct_centralScalar, unitsAct_principal, centralScalar_principal]
-
-theorem sigmaAdelicAct_globalPoints' (g : GL (Fin 2) L) :
-    sigmaAdelicAct K L D σ (globalPoints (𝓞 L) L g) =
-      globalPoints (𝓞 L) L (Matrix.GeneralLinearGroup.map (σ : L →+* L) g) :=
-  sigmaAdelicAct_globalPoints K L D σ g
 
 theorem inv_cs_mul_conj (a : (AdeleRing (𝓞 L) L)ˣ) (x G Y : AdelicGL2 (𝓞 L) L) :
     (centralScalar (𝓞 L) L a * x)⁻¹ * G * sigmaAdelicAct K L D σ (Y * (centralScalar (𝓞 L) L a * x)) =

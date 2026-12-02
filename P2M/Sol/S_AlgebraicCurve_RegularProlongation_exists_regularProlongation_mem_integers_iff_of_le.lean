@@ -33,9 +33,6 @@ theorem residue_cst (a : A) : R.residue (cst R a) = algebraMap (ResidueField A) 
 theorem residue_eq_zero_iff_mem (x : R.integers) : R.residue x = 0 ↔ x ∈ maximalIdeal R.integers := by
   rw [← R.ker_residue, RingHom.mem_ker]
 
-include hA in
-theorem mem_A'_of_mem {a : L} (ha : a ∈ A) : a ∈ A' := hA ha
-
 theorem mem_of_valuation_eq_one {a : L} (ha : A'.valuation a = 1) : a ∈ A' :=
   (A'.valuation_le_one_iff a).mp ha.le
 
@@ -51,11 +48,6 @@ theorem mem_A_of_valuation_lt_one {m : L} (hm : A'.valuation m < 1) : m ∈ A :=
   have hmn : m ∈ A'.nonunits := (A'.mem_nonunits_iff).mpr hm
   have : m ∈ A.nonunits := (ValuationSubring.nonunits_le_nonunits.mpr hA) hmn
   exact A.nonunits_subset this
-
-include hA in
-theorem A_valuation_lt_one_of_valuation_lt_one {m : L} (hm : A'.valuation m < 1) : A.valuation m < 1 := by
-  have hmn : m ∈ A'.nonunits := (A'.mem_nonunits_iff).mpr hm
-  exact (A.mem_nonunits_iff).mp ((ValuationSubring.nonunits_le_nonunits.mpr hA) hmn)
 
 def carrier' (A' : ValuationSubring L) (R : RegularProlongation A F Fb) : Set F :=
   {x | ∃ a : L, A'.valuation a = 1 ∧ a • x ∈ R.integers}
@@ -172,12 +164,6 @@ theorem mem_maximalIdeal_of_mem {x : F} (hx : x ∈ R.integers)
   have h2 : x ∈ R.integers.nonunits :=
     (ValuationSubring.nonunits_le_nonunits.mpr (le_O' hA R)) h1
   exact (ValuationSubring.coe_mem_nonunits_iff).mp h2
-
-theorem isUnit_O'_of_isUnit {x : F} (hx : x ∈ R.integers) (hu : IsUnit (⟨x, hx⟩ : R.integers)) :
-    IsUnit (⟨x, le_O' hA R hx⟩ : O' hA R) := by
-  by_contra h
-  exact (IsLocalRing.mem_maximalIdeal _).mp
-    (mem_maximalIdeal_of_mem hA R hx ((IsLocalRing.mem_maximalIdeal _).mpr h)) hu
 
 def cst' : A' →+* O' hA R :=
   ((algebraMap L F).comp A'.subtype).codRestrict (O' hA R) fun a =>

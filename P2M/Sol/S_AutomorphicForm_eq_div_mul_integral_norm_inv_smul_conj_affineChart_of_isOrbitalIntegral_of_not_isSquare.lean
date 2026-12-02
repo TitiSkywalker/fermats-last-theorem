@@ -75,9 +75,6 @@ theorem coe_mkGL_of_ne {A : Matrix (Fin 2) (Fin 2) F} (h : A.det ≠ 0) :
     ((mkGL A : G) : Matrix (Fin 2) (Fin 2) F) = A := by
   rw [mkGL_of_ne h]; rfl
 
-theorem mkGL_of_not {A : Matrix (Fin 2) (Fin 2) F} (h : ¬ A.det ≠ 0) : mkGL A = 1 := by
-  simp [mkGL, h]
-
 theorem measurable_mkGL_comp {X : Type*} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X]
     {A : X → Matrix (Fin 2) (Fin 2) F} (hA : Continuous A) :
     Measurable fun x => mkGL (A x) := by
@@ -354,14 +351,6 @@ def THyp (d : F) (u : G) (τ : Measure (AutomorphicForm.localCentralizer K v u))
   ∀ H : G → ℝ≥0∞, Measurable H → ∫⁻ t, H (t : G) ∂τ = cT * ∫⁻ q, thI d H q ∂μ²
 
 variable (τ : Measure (AutomorphicForm.localCentralizer K v u)) [τ.IsHaarMeasure] {cG cT : ℝ≥0∞}
-
-theorem measurable_mul_sGL_uncurry {Φ : G → ℝ≥0∞} (hΦ : Measurable Φ) :
-    Measurable fun z : Q × AutomorphicForm.localCentralizer K v u => Φ ((z.2 : G) * sGL z.1) :=
-  hΦ.comp ((continuous_subtype_val.measurable.comp measurable_snd).mul (measurable_sGL.comp measurable_fst))
-
-theorem measurable_lintegral_mul_sGL {Φ : G → ℝ≥0∞} (hΦ : Measurable Φ) :
-    Measurable fun q : Q => ∫⁻ t, Φ ((t : G) * sGL q) ∂τ :=
-  (measurable_mul_sGL_uncurry hΦ).lintegral_prod_right'
 
 theorem haar_coords (hd : ¬ IsSquare d) (hG : GHyp μ cG) (hT : THyp μ d u τ cT)
     (hcT : cT ≠ 0) (hcT' : cT ≠ ⊤) {Φ : G → ℝ≥0∞} (hΦ : Measurable Φ) :

@@ -155,10 +155,6 @@ noncomputable def Lam : (Module.Free.ChooseBasisIndex ℤ (𝓞 K) × ι → ℝ
     change ∑ p, (omegaB K halgK).repr (a k) p • omegaB K halgK p = a k
     rw [Module.Basis.sum_repr]
 
-omit [Fintype ι] in
-theorem Lam_apply (t : Module.Free.ChooseBasisIndex ℤ (𝓞 K) × ι → ℝ) :
-    Lam K halgK ι t = fun k => ∑ p, t (p, k) • omegaB K halgK p := rfl
-
 omit [Algebra ℝ (InfiniteAdeleRing K)] in
 theorem secondCountableTopology_infiniteAdeleRing : SecondCountableTopology (InfiniteAdeleRing K) := by
   haveI : SecondCountableTopology (InfiniteAdeleRing K × IsDedekindDomain.FiniteAdeleRing (𝓞 K) K) :=
@@ -172,10 +168,6 @@ noncomputable def LamM (hcont : Continuous (algebraMap ℝ (InfiniteAdeleRing K)
   haveI : ContinuousSMul ℝ (InfiniteAdeleRing K) := continuousSMul_of_algebraMap ℝ _ hcont
   haveI := secondCountableTopology_infiniteAdeleRing K
   ((Lam K halgK ι).toContinuousLinearEquiv).toHomeomorph.toMeasurableEquiv
-
-theorem LamM_apply (hcont : Continuous (algebraMap ℝ (InfiniteAdeleRing K)))
-    (t : Module.Free.ChooseBasisIndex ℤ (𝓞 K) × ι → ℝ) :
-    LamM K halgK ι hcont t = fun k => ∑ p, t (p, k) • omegaB K halgK p := rfl
 
 theorem isAddHaarMeasure_map_LamM (hcont : Continuous (algebraMap ℝ (InfiniteAdeleRing K))) :
     (Measure.map (LamM K halgK ι hcont) volume).IsAddHaarMeasure := by

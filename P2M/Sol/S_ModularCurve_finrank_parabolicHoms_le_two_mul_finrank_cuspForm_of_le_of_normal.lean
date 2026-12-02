@@ -138,9 +138,6 @@ def lower (hle : Γ' ≤ Γ) (f : CuspForm Γ 2) : CuspForm Γ' 2 where
 
 @[scoped simp] theorem lower_apply (hle : Γ' ≤ Γ) (f : CuspForm Γ 2) (z : ℍ) : lower hle f z = f z := rfl
 
-theorem coe_lower (hle : Γ' ≤ Γ) (f : CuspForm Γ 2) :
-    ((lower hle f : CuspForm Γ' 2) : ℍ → ℂ) = f := rfl
-
 theorem periodOf_lower (hle : Γ' ≤ Γ) (f : CuspForm Γ 2) (γ : Γ') :
     ModularCurve.periodOf Γ' γ (lower hle f) = ModularCurve.periodOf Γ ⟨γ, hle γ.2⟩ f := rfl
 
@@ -229,9 +226,6 @@ def act (δ : Γ) (g : CuspForm Γ' 2) : CuspForm Γ' 2 :=
 
 theorem coe_act (δ : Γ) (g : CuspForm Γ' 2) :
     ((act hle hn δ g : CuspForm Γ' 2) : ℍ → ℂ) = (g : ℍ → ℂ) ∣[(2 : ℤ)] (δ : SL(2, ℤ)) := rfl
-
-theorem act_apply (δ : Γ) (g : CuspForm Γ' 2) (z : ℍ) :
-    act hle hn δ g z = ((g : ℍ → ℂ) ∣[(2 : ℤ)] (δ : SL(2, ℤ))) z := rfl
 
 theorem hasDerivAt_smul_ofComplex (γ : SL(2, ℤ)) (τ : ℍ) :
     HasDerivAt (fun z : ℂ => ((γ • ofComplex z : ℍ) : ℂ))

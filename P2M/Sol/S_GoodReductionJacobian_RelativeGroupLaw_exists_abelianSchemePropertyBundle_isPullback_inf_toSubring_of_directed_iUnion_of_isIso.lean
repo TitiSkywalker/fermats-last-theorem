@@ -81,22 +81,6 @@ theorem IsHomOver.inv {S : Type u} [CommRing S] {X Y : Scheme.{u}} {fX : X ⟶ S
   · exact hx.symm
   · exact hy.symm
 
-theorem abelianSchemePropertyBundle_of_iso {S : Type u} [CommRing S] {X Q : Scheme.{u}}
-    {fX : X ⟶ Spec (CommRingCat.of S)} {fQ : Q ⟶ Spec (CommRingCat.of S)}
-    (e : X ⟶ Q) [IsIso e] (he : e ≫ fQ = fX) (LX : RelativeGroupLaw S fX)
-    (hQ : AbelianSchemePropertyBundle S fQ) : AbelianSchemePropertyBundle S fX := by
-  refine ⟨?_, ?_, ?_, ⟨LX⟩⟩
-  · rw [← he]
-    exact (MorphismProperty.cancel_left_of_respectsIso @Smooth e fQ).mpr hQ.smooth
-  · rw [← he]
-    exact (MorphismProperty.cancel_left_of_respectsIso @IsProper e fQ).mpr hQ.proper
-  · intro s
-    have hset : fX.base ⁻¹' {s} = e.homeomorph ⁻¹' (fQ.base ⁻¹' {s}) := by
-      rw [← he, Scheme.Hom.comp_base, ← Set.preimage_comp]
-      rfl
-    rw [hset, Homeomorph.isConnected_preimage]
-    exact hQ.connectedFibres s
-
 theorem bundle_of_geometricallyConnected {R : Type u} [CommRing R] {X : Scheme.{u}}
     {f : X ⟶ Spec (CommRingCat.of R)} [Smooth f] [IsProper f] [GeometricallyConnected f] (K : RelativeGroupLaw R f) :
     AbelianSchemePropertyBundle R f :=
@@ -146,18 +130,10 @@ def intSubalgebra {S : Type u} [CommRing S] (B : Subring S) :
       show ((Int.castRingHom S).comp ULift.ringEquiv.toRingHom) r ∈ B
       exact intCast_mem B _ }
 
-theorem mem_intSubalgebra {S : Type u} [CommRing S] (B : Subring S) (x : S) :
-    letI := intAlgebra S
-    x ∈ intSubalgebra B ↔ x ∈ B :=
-  Iff.rfl
-
 variable (V : Subring Ω) (Z : IntermediateField k Ω)
 
 def levelSubring (E : IntermediateField k Ω) : Subring ↥(V ⊓ Z.toSubring) :=
   (E.toSubring).comap (V ⊓ Z.toSubring).subtype
-
-theorem mem_levelSubring (E : IntermediateField k Ω) (x : ↥(V ⊓ Z.toSubring)) : x ∈ levelSubring V Z E ↔ (x : Ω) ∈ E :=
-  Iff.rfl
 
 def stageToLevel (E : IntermediateField k Ω) {S' : Type u} [SetLike S' ↥(V ⊓ Z.toSubring)]
     [SubringClass S' ↥(V ⊓ Z.toSubring)] (T : S') (hT : ∀ x ∈ T, ((x : ↥(V ⊓ Z.toSubring)) : Ω) ∈ E) :

@@ -100,45 +100,6 @@ theorem map_D_ne_zero (hN : (N : K) ≠ 0) (hℓK : (ℓ : K) ≠ 0) :
   rw [KaehlerDifferential.map_D]
   exact KaehlerDifferential.D_ne_zero_of_transcendental K _ hxt
 
-include hp in
-
-theorem D_heckeBetaC_ne_zero (hN : (N : K) ≠ 0) (hℓK : (ℓ : K) ≠ 0) :
-    KaehlerDifferential.D K ↥(charLDegeneracyRoof K N ℓ) (heckeBetaC K N ℓ (jGeomGen K N)) ≠ 0 := by
-  haveI : NeZero ℓ := ⟨hℓ.out.ne_zero⟩
-  haveI : NeZero (N * ℓ) := ⟨mul_ne_zero (NeZero.ne N) hℓ.out.ne_zero⟩
-  have hpNl : ¬ p ∣ N * ℓ := by
-    intro h
-    have : ((N * ℓ : ℕ) : K) = 0 := (CharP.cast_eq_zero_iff K p _).2 h
-    push_cast at this
-    exact mul_ne_zero hN hℓK this
-
-  set y : ↥(charLDegeneracyRoof K N ℓ) := heckeBetaC K N ℓ (jGeomGen K N) with hydef
-  have hycoe : (y : LaurentSeries K) = jqNModC K ℓ := by
-    rw [hydef, coe_heckeBetaC]; rfl
-  have hyt : Transcendental K y := by
-    intro halg
-    exact transcendental_jqNModC K ℓ (hycoe ▸ IntermediateField.isAlgebraic_iff.1 halg)
-
-  set E : IntermediateField K ↥(modularFunctionFieldC K N) := IntermediateField.adjoin K ({jGeomGen K N} : Set ↥(modularFunctionFieldC K N)) with hE
-  haveI hEC : Algebra.IsSeparable ↥E ↥(modularFunctionFieldC K N) := by
-    have := isSeparable_of_eq p K N hN (modularFunctionFieldC K N) rfl (jqModC_mem K N)
-    exact this
-  letI := AlgebraicCurve.algebraAlong (heckeBetaC K N ℓ)
-  haveI := AlgebraicCurve.isScalarTower_along (heckeBetaC K N ℓ)
-  haveI : Algebra.IsSeparable ↥(modularFunctionFieldC K N) ↥(charLDegeneracyRoof K N ℓ) := (separableAlong_heckeAlphaC_heckeBetaC K (ℓ := p) N ℓ hpNl).2
-  haveI hER : Algebra.IsSeparable ↥E ↥(charLDegeneracyRoof K N ℓ) := Algebra.IsSeparable.trans ↥E ↥(modularFunctionFieldC K N) ↥(charLDegeneracyRoof K N ℓ)
-  have hmap : E.map (heckeBetaC K N ℓ) = IntermediateField.adjoin K ({y} : Set ↥(charLDegeneracyRoof K N ℓ)) := by
-    rw [hE, IntermediateField.adjoin_map, Set.image_singleton]
-  let e : ↥E ≃ₐ[K] ↥(E.map (heckeBetaC K N ℓ)) := E.equivMap (heckeBetaC K N ℓ)
-  letI : Algebra ↥E ↥(E.map (heckeBetaC K N ℓ)) := e.toAlgHom.toRingHom.toAlgebra
-  haveI : IsScalarTower ↥E ↥(E.map (heckeBetaC K N ℓ)) ↥(charLDegeneracyRoof K N ℓ) :=
-    IsScalarTower.of_algebraMap_eq (fun x => rfl)
-  have hsep : Algebra.IsSeparable ↥(E.map (heckeBetaC K N ℓ)) ↥(charLDegeneracyRoof K N ℓ) :=
-    Algebra.isSeparable_tower_top_of_isSeparable ↥E ↥(E.map (heckeBetaC K N ℓ)) ↥(charLDegeneracyRoof K N ℓ)
-  rw [hmap] at hsep
-  haveI := hsep
-  exact KaehlerDifferential.D_ne_zero_of_transcendental K y hyt
-
 end FltWs24.HM
 
 end

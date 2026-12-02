@@ -31,8 +31,6 @@ scoped instance instAlgebraRight (C₁ : Under (CommRingCat.of R)) : Algebra R (
 
 variable (C₁ : Under (CommRingCat.of R))
 
-lemma algebraMap_right_apply (r : R) : algebraMap R (C₁.right : Type u) r = C₁.hom.hom r := rfl
-
 abbrev algOf {D : Type u} [CommRing D] [Algebra R D] (q : C₁ ⟶ objOf (R := R) D) : (C₁.right : Type u) →ₐ[R] D :=
   { toRingHom := (show (C₁.right : Type u) →+* D from q.right.hom),
     commutes' := fun r => congrArg (fun (k : CommRingCat.of R ⟶ CommRingCat.of D) => k.hom r) (Under.w q) }

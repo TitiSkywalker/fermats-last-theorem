@@ -290,8 +290,6 @@ variable (M₀ q : ℕ) [NeZero M₀] [NeZero q]
 
 scoped instance neZero_mul : NeZero (M₀ * q) := ⟨mul_ne_zero (NeZero.ne M₀) (NeZero.ne q)⟩
 
-theorem charZero_Qb : CharZero Qb := inferInstance
-
 theorem exists_transcendental_finiteDimensional_bot :
     ∃ x₀ : Fbot M₀ q, Transcendental Qb x₀ ∧ FiniteDimensional Qb⟮x₀⟯ (Fbot M₀ q) :=
   ModularCurve.JOneES.exists_transcendental_finiteDimensional_laurentBaseChange Qb
@@ -306,11 +304,6 @@ theorem hasPrincipalDivisors_top : HasPrincipalDivisors Qb (Ftop M₀ q) := by
   obtain ⟨x₁, hx₁, hfin⟩ := exists_transcendental_finiteDimensional_top M₀ q
   haveI := hfin
   exact AlgebraicCurve.hasPrincipalDivisors_of_transcendental Qb x₁ hx₁
-
-theorem hasPrincipalDivisors_bot : HasPrincipalDivisors Qb (Fbot M₀ q) := by
-  obtain ⟨x₀, hx₀, hfin⟩ := exists_transcendental_finiteDimensional_bot M₀ q
-  haveI := hfin
-  exact AlgebraicCurve.hasPrincipalDivisors_of_transcendental Qb x₀ hx₀
 
 theorem finiteAlong_incl : FiniteAlong Qb (incl M₀ q) := by
   obtain ⟨x₀, hx₀, -⟩ := exists_transcendental_finiteDimensional_bot M₀ q

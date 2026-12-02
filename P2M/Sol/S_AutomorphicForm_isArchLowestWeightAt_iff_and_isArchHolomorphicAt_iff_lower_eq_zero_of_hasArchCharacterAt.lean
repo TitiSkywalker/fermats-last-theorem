@@ -34,10 +34,6 @@ theorem archDerivAt_sub' {hw : w.IsReal} {φ ψ : AdelicGL2 (𝓞 F) F → ℂ}
   rw [sub_eq_add_neg, ← neg_one_smul ℂ ψ, archDerivAt_add hφ (hψ.smul _), archDerivAt_smul, neg_one_smul,
     ← sub_eq_add_neg]
 
-theorem IsArchSmoothAt.lower {hw : w.IsReal} {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAt hw φ) :
-    IsArchSmoothAt hw (lower hw φ) :=
-  (hφ.archDerivAt .H).sub (((hφ.archDerivAt .E).add (hφ.archDerivAt .Fm)).smul _)
-
 theorem W_lower (hw : w.IsReal) {φ : AdelicGL2 (𝓞 F) F → ℂ} (hφ : IsArchSmoothAt hw φ) :
     archDerivAt hw .E (lower hw φ) - archDerivAt hw .Fm (lower hw φ) =
       lower hw (archDerivAt hw .E φ - archDerivAt hw .Fm φ) - (2 * Complex.I) • lower hw φ := by

@@ -18,35 +18,6 @@ open scoped Quaternion TensorProduct NumberField MatrixGroups Topology Pointwise
 
 namespace ExtraLevelLatticeSol
 
-theorem eq_zero_of_forall_smul_mem_span (b₀ : Module.Basis (Fin 4) ℝ (Fin 2 → ℂ)) (μ : ℂ)
-    (h : ∀ v : Fin 2 → ℂ, μ • v ∈ Submodule.span ℤ (Set.range b₀)) : μ = 0 := by
-  by_contra hμ
-
-  have hmem := h (μ⁻¹ • (((1 : ℝ) / 2) • b₀ 0))
-  rw [smul_smul, mul_inv_cancel₀ hμ, one_smul] at hmem
-  rw [Module.Basis.mem_span_iff_repr_mem ℤ b₀] at hmem
-  obtain ⟨n, hn⟩ := hmem 0
-  simp only [map_smul, Module.Basis.repr_self, Finsupp.smul_single, smul_eq_mul, mul_one,
-    Finsupp.single_eq_same, eq_intCast] at hn
-
-  have h2 : (2 : ℝ) * n = 1 := by rw [hn]; norm_num
-  have h2' : (2 : ℤ) * n = 1 := by exact_mod_cast h2
-  omega
-
-theorem mem_inv_smul_iff {c : ℂ} (hc : c ≠ 0) (S : Submodule ℤ (Fin 2 → ℂ)) (v : Fin 2 → ℂ) :
-    v ∈ c⁻¹ • S ↔ c • v ∈ S := by
-  rw [Submodule.mem_smul_pointwise_iff_exists]
-  constructor
-  · rintro ⟨s, hs, rfl⟩
-    rwa [smul_smul, mul_inv_cancel₀ hc, one_smul]
-  · intro h
-    exact ⟨c • v, h, by rw [smul_smul, inv_mul_cancel₀ hc, one_smul]⟩
-
-theorem mem_smul_iff {c : ℂ} (hc : c ≠ 0) (S : Submodule ℤ (Fin 2 → ℂ)) (v : Fin 2 → ℂ) :
-    v ∈ c • S ↔ c⁻¹ • v ∈ S := by
-  have := mem_inv_smul_iff (inv_ne_zero hc) S v
-  rwa [inv_inv] at this
-
 theorem relIndex_smul {c : ℂ} (hc : c ≠ 0) (H K : Submodule ℤ (Fin 2 → ℂ)) :
     (c • H).toAddSubgroup.relIndex (c • K).toAddSubgroup = H.toAddSubgroup.relIndex K.toAddSubgroup := by
   let f : (Fin 2 → ℂ) →+ (Fin 2 → ℂ) := DistribSMul.toAddMonoidHom (Fin 2 → ℂ) c
@@ -58,35 +29,9 @@ theorem relIndex_smul {c : ℂ} (hc : c ≠ 0) (H K : Submodule ℤ (Fin 2 → �
   rw [hmap H, hmap K]
   exact AddSubgroup.relIndex_map_map_of_injective _ _ (smul_right_injective (Fin 2 → ℂ) hc)
 
-theorem inf_toAddSubgroup (p p' : Submodule ℤ (Fin 2 → ℂ)) :
-    (p ⊓ p').toAddSubgroup = p.toAddSubgroup ⊓ p'.toAddSubgroup := by
-  ext v; simp
-
-theorem map_iota_ratCast_mulVec {a b : ℚ} (ι : ℍ[ℚ, a, b] →ₐ[ℚ] Matrix (Fin 2) (Fin 2) ℝ) (r : ℚ)
-    (v : Fin 2 → ℂ) : ((ι (r : ℍ[ℚ, a, b])).map (algebraMap ℝ ℂ)).mulVec v = (r : ℂ) • v := by
-  have h1 : (r : ℍ[ℚ, a, b]) = algebraMap ℚ ℍ[ℚ, a, b] r := rfl
-  have h2 : (ι (r : ℍ[ℚ, a, b])).map (algebraMap ℝ ℂ) = (r : ℂ) • (1 : Matrix (Fin 2) (Fin 2) ℂ) := by
-    rw [h1, ι.commutes]
-    ext i j
-    rw [Matrix.map_apply, Matrix.algebraMap_matrix_apply, Matrix.smul_apply, Matrix.one_apply]
-    split_ifs <;> simp
-  rw [h2, Matrix.smul_mulVec, Matrix.one_mulVec]
-
 section NoLevelZero
 
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
-
-theorem level_ne_zero (E : FakeEllipticCurve Λ N ℂ) : N ≠ 0 := by
-  intro hN
-  obtain ⟨P₀, -⟩ := E.lev_one (𝟙 (Spec (CommRingCat.of ℂ)))
-  haveI : Flat (E.lev ≫ E.f) := E.lev_flat
-  haveI : IsFinite (E.lev ≫ E.f) := E.lev_finite
-  have hpt : Nonempty ↥(Spec (CommRingCat.of ℂ)) := ⟨(⊥ : PrimeSpectrum ℂ)⟩
-  obtain ⟨s⟩ := hpt
-  let x : ↥E.C := P₀.base s
-  have h1 := Scheme.Hom.one_le_finrank_map (E.lev ≫ E.f) x
-  rw [E.lev_rank, hN] at h1
-  simp at h1
 
 end NoLevelZero
 
@@ -95,18 +40,6 @@ section Points
 variable {a b : ℚ} {Λ : Submodule ℤ ℍ[ℚ, a, b]} {N : ℕ}
 
 local notation "specOne" => (𝟙 (Spec (CommRingCat.of ℂ)) : Spec (CommRingCat.of ℂ) ⟶ Spec (CommRingCat.of ℂ))
-
-theorem mapPt_mapPt {A A' A'' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of ℂ)} {f' : A' ⟶ Spec (CommRingCat.of ℂ)}
-    {f'' : A'' ⟶ Spec (CommRingCat.of ℂ)} (φ : A ⟶ A') (hφ : φ ≫ f' = f) (ψ : A' ⟶ A'') (hψ : ψ ≫ f'' = f')
-    {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of ℂ)} (P : SchemeHomOver t f) :
-    mapPt ψ hψ (mapPt φ hφ P) = mapPt (φ ≫ ψ) (by rw [Category.assoc, hψ, hφ]) P :=
-  Subtype.ext (by simp [mapPt])
-
-theorem mapPt_congr {A A' : Scheme.{0}} {f : A ⟶ Spec (CommRingCat.of ℂ)} {f' : A' ⟶ Spec (CommRingCat.of ℂ)}
-    {φ φ' : A ⟶ A'} (h : φ = φ') (hφ : φ ≫ f' = f) (hφ' : φ' ≫ f' = f)
-    {T : Scheme.{0}} {t : T ⟶ Spec (CommRingCat.of ℂ)} (P : SchemeHomOver t f) :
-    mapPt φ hφ P = mapPt φ' hφ' P := by
-  subst h; rfl
 
 variable (E : FakeEllipticCurve Λ N ℂ) (L : Submodule ℤ (Fin 2 → ℂ))
   (eE : SchemeHomOver specOne E.f ≃ ((Fin 2 → ℂ) ⧸ L.toAddSubgroup))
@@ -169,11 +102,6 @@ def levelAddSubgroup {ℓ : ℕ} (K : E.ExtraLevel ℓ)
     simp only [Set.mem_setOf_eq] at hv ⊢
     rw [QuotientAddGroup.mk_neg, equiv_symm_neg E L eE heE]
     exact (K.levK_sub specOne _ _ hv hv).2
-
-theorem mem_levelAddSubgroup {ℓ : ℕ} (K : E.ExtraLevel ℓ)
-    (heE : ∀ P Q : SchemeHomOver specOne E.f, eE (E.L.mul specOne P Q) = eE P + eE Q) (v : Fin 2 → ℂ) :
-    v ∈ levelAddSubgroup E L eE K heE ↔ FactorsThrough K.levK (eE.symm (v : (Fin 2 → ℂ) ⧸ L.toAddSubgroup)) :=
-  Iff.rfl
 
 theorem geomPoint_id : geomPoint (S := ℂ) ℂ (RingHom.id ℂ) = specOne := by
   unfold geomPoint

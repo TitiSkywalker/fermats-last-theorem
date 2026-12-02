@@ -200,10 +200,6 @@ theorem pb_mul (L : RelativeGroupLaw R f) (ψ : C →ₐ[Rᵢ] C') (P Q : Scheme
     pb ψ (L.mul (tC Rᵢ C) P Q) = L.mul (tC Rᵢ C') (pb ψ P) (pb ψ Q) :=
   L.mul_natural _ _ _ _ P Q
 
-theorem pb_one (L : RelativeGroupLaw R f) (ψ : C →ₐ[Rᵢ] C') :
-    pb ψ (L.one (tC Rᵢ C)) = L.one (tC Rᵢ C') :=
-  L.one_natural _ _ _ _
-
 theorem pb_pushPt (ψ : C →ₐ[Rᵢ] C') (u : A ⟶ A) (hu : u ≫ f = f) (P : SchemeHomOver (tC Rᵢ C) f) :
     pb ψ (pushPt u hu P) = pushPt u hu (pb ψ P) :=
   Subtype.ext (Category.assoc _ _ _).symm

@@ -333,22 +333,6 @@ theorem mem_Gamma1_of_gamma0Units_eq_one {M : ℕ} {g : SL(2, ℤ)} (hg0 : g ∈
   have : (((g : Matrix (Fin 2) (Fin 2) ℤ) 1 1 : ℤ) : ZMod M) * (((g : Matrix (Fin 2) (Fin 2) ℤ) 0 0 : ℤ) : ZMod M) = 1 := hda
   rwa [hd, one_mul] at this
 
-theorem Gamma1_le_GammaH (M : ℕ) (H : Subgroup (ZMod M)ˣ) : CongruenceSubgroup.Gamma1 M ≤ CohCarrier.GammaH M H := by
-  intro g hg
-  rw [CohCarrier.mem_GammaH_iff]
-  exact ⟨mem_Gamma0_of_mem_Gamma1 hg, by rw [gamma0Units_eq_one_of_mem_Gamma1 hg]; exact one_mem H⟩
-
-theorem slash_fricke_invariant (M : ℕ) [NeZero M] (H : Subgroup (ZMod M)ˣ) (k : ℤ) (W : GL (Fin 2) ℝ)
-    (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0]) (φ : UpperHalfPlane → ℂ)
-    (hφ : ∀ γ ∈ (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)), φ ∣[k] γ = φ) :
-    ∀ γ ∈ (CohCarrier.GammaH M H : Subgroup (GL (Fin 2) ℝ)), (φ ∣[k] W) ∣[k] γ = φ ∣[k] W := by
-  rintro _ ⟨g, hg, rfl⟩
-  obtain ⟨hg0, hgH⟩ := CohCarrier.mem_GammaH_iff.mp hg
-  obtain ⟨g', hg', hmul, hunits⟩ := exists_fricke_conj M W hW g hg0
-  have hg'H : g' ∈ CohCarrier.GammaH M H :=
-    CohCarrier.mem_GammaH_iff.mpr ⟨hg', by rw [hunits]; exact H.inv_mem hgH⟩
-  rw [← SlashAction.slash_mul, ← hmul, SlashAction.slash_mul, hφ _ (Subgroup.mem_map_of_mem _ hg'H)]
-
 theorem slash_fricke_invariant_gamma1 (M : ℕ) [NeZero M] (k : ℤ) (W : GL (Fin 2) ℝ)
     (hW : (W : Matrix (Fin 2) (Fin 2) ℝ) = !![(0 : ℝ), -1; (M : ℝ), 0]) (φ : UpperHalfPlane → ℂ)
     (hφ : ∀ γ ∈ (CongruenceSubgroup.Gamma1 M : Subgroup (GL (Fin 2) ℝ)), φ ∣[k] γ = φ) :

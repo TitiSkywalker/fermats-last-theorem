@@ -22,10 +22,6 @@ def E (e : Bool × A) : Matrix (Fin 2) (Fin 2) A :=
 
 def W (l : List (Bool × A)) : Matrix (Fin 2) (Fin 2) A := (l.map E).prod
 
-theorem W_def (l : List (Bool × A)) :
-    W l = (l.map fun e : Bool × A => if e.1 then !![(1 : A), e.2; 0, 1] else !![(1 : A), 0; e.2, 1]).prod :=
-  rfl
-
 @[scoped simp] theorem W_nil : W ([] : List (Bool × A)) = 1 := by simp [W]
 
 @[scoped simp] theorem W_cons (e : Bool × A) (l : List (Bool × A)) : W (e :: l) = E e * W l := by
@@ -66,9 +62,6 @@ theorem inv_nil : inv ([] : List (Bool × A)) = [] := rfl
 theorem inv_cons (e : Bool × A) (l : List (Bool × A)) : inv (e :: l) = inv l ++ [(e.1, -e.2)] := by
   simp [inv]
 
-theorem inv_append (l l' : List (Bool × A)) : inv (l ++ l') = inv l' ++ inv l := by
-  simp [inv, List.map_append, List.reverse_append]
-
 theorem W_mul_W_inv (l : List (Bool × A)) : W l * W (inv l) = 1 := by
   induction l with
   | nil => simp [inv_nil]
@@ -81,24 +74,6 @@ theorem W_inv_mul_W (l : List (Bool × A)) : W (inv l) * W l = 1 := by
   | nil => simp [inv_nil]
   | cons e l ih =>
     rw [inv_cons, W_cons, W_append, W_singleton, mul_assoc, ← mul_assoc (E _), E_neg_mul_E, one_mul, ih]
-
-theorem map_W {B : Type*} [Ring B] (f : A →+* B) (l : List (Bool × A)) :
-    f.mapMatrix (W l) = W (l.map fun e => (e.1, f e.2)) := by
-  induction l with
-  | nil => simp [W]
-  | cons e l ih =>
-    rw [W_cons, map_mul, ih, List.map_cons, W_cons]
-    congr 1
-    rcases e with ⟨b, t⟩
-    cases b
-    · simp only [E, Bool.false_eq_true, ↓reduceIte]
-      ext i j; fin_cases i <;> fin_cases j <;> simp
-    · simp only [E, ↓reduceIte]
-      ext i j; fin_cases i <;> fin_cases j <;> simp
-
-theorem inv_map {B : Type*} [Ring B] (f : A →+* B) (l : List (Bool × A)) :
-    inv (l.map fun e => (e.1, f e.2)) = (inv l).map fun e => (e.1, f e.2) := by
-  simp [inv, List.map_reverse, Function.comp_def]
 
 end Words
 
@@ -136,9 +111,6 @@ theorem mul_mem_localBox (hmul : ∀ x ∈ Λ, ∀ y ∈ Λ, x * y ∈ Λ) {x y 
 theorem one_mem_localBox (hone : (1 : D) ∈ Λ) : (1 : Dv) ∈ Λv := by
   rw [Algebra.TensorProduct.one_def]
   exact tmul_mem_localBox Λ v hone (Subring.one_mem _)
-
-theorem zsmul_mem_localBox {x : Dv} (hx : x ∈ Λv) (n : ℤ) : n • x ∈ Λv :=
-  AddSubgroup.zsmul_mem _ hx n
 
 end Box
 
@@ -285,10 +257,6 @@ omit hone hmul in
 omit hone hmul in
 @[scoped simp] theorem emb_cons (e : Bool × D) (g : List (Bool × D)) :
     emb (v := v) (e :: g) = (e.1, e.2 ⊗ₜ[ℚ] (1 : v.adicCompletion ℚ)) :: emb g := rfl
-
-omit hone hmul in
-theorem emb_append (g g' : List (Bool × D)) : emb (v := v) (g ++ g') = emb g ++ emb g' := by
-  simp [emb]
 
 omit hone hmul in
 theorem inv_emb (g : List (Bool × D)) : inv (emb (v := v) g) = emb (inv g) := by

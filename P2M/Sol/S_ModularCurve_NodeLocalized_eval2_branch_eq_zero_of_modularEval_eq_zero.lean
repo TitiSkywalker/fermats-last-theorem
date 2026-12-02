@@ -170,13 +170,6 @@ variable (q : ℕ) {A : Type*} [CommRing A] {k : Type*} [Field k] (red : A →+*
 noncomputable def nodePoly : MvPolynomial (Fin 2) A →+* k[X] :=
   MvPolynomial.eval₂Hom (Polynomial.C.comp red) ![X, X ^ q]
 
-theorem eval_nodePoly (p : MvPolynomial (Fin 2) A) (b : k) :
-    (nodePoly q red p).eval b = MvPolynomial.eval₂Hom red ![b, b ^ q] p := by
-  rw [nodePoly, ← Polynomial.coe_evalRingHom, ← RingHom.comp_apply, MvPolynomial.comp_eval₂Hom]
-  congr 2
-  · ext c; simp
-  · funext i; fin_cases i <;> simp
-
 theorem aeval_nodePoly (p : MvPolynomial (Fin 2) A) {S : Type*} [CommRing S] [Algebra k S] (x : S) :
     Polynomial.aeval x (nodePoly q red p)
       = MvPolynomial.eval₂Hom ((algebraMap k S).comp red) ![x, x ^ q] p := by
@@ -241,67 +234,6 @@ private theorem _root_.AlgebraicCurve.Place.hasValue_zero_of_ord_pos {F : Type*}
   exact h.ne' ((v.ord_eq_zero_iff_adicValuation_eq_one hg).mpr heq)
 
 p2m_alias "P2MW.S_ModularCurve_NodeLocalized_eval2_branch_eq_zero_of_modularEval_eq_zero.AlgebraicCurve.Place.hasValue_zero_of_ord_pos" "AlgebraicCurve.Place.hasValue_zero_of_ord_pos"
-
-noncomputable abbrev jTilde (k : Type*) [Field k] : modularFunctionFieldC k 1 := ⟨jqModC k, jqModC_mem k 1⟩
-
-theorem ratFuncEquivCharLOneC_X (k : Type*) [Field k] : ratFuncEquivCharLOneC k RatFunc.X = jTilde k :=
-  Subtype.ext (by
-    show ((ratFuncEquivCharLOneC k RatFunc.X : modularFunctionFieldC k 1) : LaurentSeries k) = jqModC k
-    rw [ratFuncEquivCharLOneC, AlgEquiv.trans_apply]
-    exact RatFunc.algEquivOfTranscendental_X _ _)
-
-theorem ord_charLGeomPlaceOfPoint_jTilde_sub_pos (b : k) :
-    0 < (charLGeomPlaceOfPoint k b).ord (jTilde k - algebraMap k _ b) := by
-  classical
-  let e := ratFuncEquivCharLOneC k
-  have he : ∀ c, e.toRingEquiv (algebraMap k (RatFunc k) c) = algebraMap k _ c := fun c => e.commutes c
-  have hef : e (RatFunc.X - RatFunc.C b) = jTilde k - algebraMap k _ b := by
-    rw [map_sub, ratFuncEquivCharLOneC_X]; exact congrArg _ (e.commutes b)
-  have ht := Place.ord_congrRingEquiv e.toRingEquiv he (RationalFunctionField.placeOfPoint k b) (RatFunc.X - RatFunc.C b)
-  have hP : Place.congrRingEquiv e.toRingEquiv he (RationalFunctionField.placeOfPoint k b) = charLGeomPlaceOfPoint k b := rfl
-  rw [hP] at ht
-  change (charLGeomPlaceOfPoint k b).ord (e (RatFunc.X - RatFunc.C b)) = _ at ht
-  rw [hef] at ht
-  rw [ht]
-
-  have hq0 : (Polynomial.X - Polynomial.C b : k[X]) ≠ 0 := Polynomial.X_sub_C_ne_zero b
-  have hne : (RationalFunctionField.placeOfPoint k b).ord (RatFunc.X - RatFunc.C b) ≠ 0 := by
-    rw [RationalFunctionField.placeOfPoint_eq_ofHeightOneSpectrum, ← RatFunc.algebraMap_X, ← RatFunc.algebraMap_C, ← map_sub]
-    refine (Place.ord_ofHeightOneSpectrum_ne_zero_iff (K := k) (F := RatFunc k) _ hq0).mpr ?_
-    rw [RationalFunctionField.heightOneSpectrumOfIrreducible_asIdeal]
-    exact Ideal.mem_span_singleton_self _
-  have hnn : 0 ≤ (RationalFunctionField.placeOfPoint k b).ord (RatFunc.X - RatFunc.C b) := by
-    refine Place.ord_nonneg_of_mem_aux _ ?_
-    rw [RationalFunctionField.placeOfPoint_eq_ofHeightOneSpectrum, ← RatFunc.algebraMap_X, ← RatFunc.algebraMap_C, ← map_sub]
-    exact RationalFunctionField.algebraMap_mem_ofHeightOneSpectrum (K := k) _ _
-  omega
-
-theorem hasValue_charLGeomPlaceOfPoint_jTilde (b : k) : (charLGeomPlaceOfPoint k b).HasValue (jTilde k) b := by
-  have hne : jTilde k - algebraMap k _ b ≠ 0 := fun h => by
-    have := ord_charLGeomPlaceOfPoint_jTilde_sub_pos b
-    rw [h, Place.ord_zero] at this
-    exact lt_irrefl _ this
-  have h0 := Place.hasValue_zero_of_ord_pos hne (ord_charLGeomPlaceOfPoint_jTilde_sub_pos b)
-  have h1 := (charLGeomPlaceOfPoint k b).hasValue_algebraMap b
-  simpa using h0.add h1
-
-theorem hasValue_charLGeomPlaceOfPoint_aeval (b : k) (p : k[X]) :
-    (charLGeomPlaceOfPoint k b).HasValue (Polynomial.aeval (jTilde k) p) (p.eval b) := by
-  induction p using Polynomial.induction_on' with
-  | add p r hp hr => rw [map_add, Polynomial.eval_add]; exact hp.add hr
-  | monomial n c =>
-    rw [← Polynomial.C_mul_X_pow_eq_monomial, map_mul, map_pow, Polynomial.aeval_C, Polynomial.aeval_X,
-      Polynomial.eval_mul, Polynomial.eval_pow, Polynomial.eval_C, Polynomial.eval_X]
-    refine ((charLGeomPlaceOfPoint k b).hasValue_algebraMap c).mul ?_
-    induction n with
-    | zero => rw [pow_zero, pow_zero]; exact (charLGeomPlaceOfPoint k b).hasValue_one
-    | succ n ih => rw [pow_succ, pow_succ]; exact ih.mul (hasValue_charLGeomPlaceOfPoint_jTilde b)
-
-theorem hasValue_charLGeomPlaceOfPoint_aeval_div (b : k) (p s : k[X]) (hs : s.eval b ≠ 0) :
-    (charLGeomPlaceOfPoint k b).HasValue (Polynomial.aeval (jTilde k) p / Polynomial.aeval (jTilde k) s)
-      (p.eval b / s.eval b) := by
-  rw [div_eq_mul_inv, div_eq_mul_inv]
-  exact (hasValue_charLGeomPlaceOfPoint_aeval b p).mul ((hasValue_charLGeomPlaceOfPoint_aeval b s).inv hs)
 
 end Values
 p2m_reactivate "P2MW.S_ModularCurve_NodeLocalized_eval2_branch_eq_zero_of_modularEval_eq_zero.ModularCurve.NodeLocalized P2MW.S_ModularCurve_NodeLocalized_eval2_branch_eq_zero_of_modularEval_eq_zero.ModularCurve"

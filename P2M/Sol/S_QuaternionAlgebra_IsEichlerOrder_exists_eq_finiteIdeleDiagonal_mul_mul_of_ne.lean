@@ -95,65 +95,11 @@ theorem nrd_mul' (x y : ℍ[K, c₁, c₃]) :
   simp only [QuaternionAlgebra.mk_mul_mk, QuaternionAlgebra.nrd_mk]
   ring
 
-theorem nrd_smul' (r : K) (x : ℍ[K, c₁, c₃]) :
-    QuaternionAlgebra.nrd (r • x) = r ^ 2 * QuaternionAlgebra.nrd x := by
-  obtain ⟨x0, x1, x2, x3⟩ := x
-  simp only [QuaternionAlgebra.smul_mk, QuaternionAlgebra.nrd_mk, smul_eq_mul]
-  ring
-
-theorem sq_sub_trd_smul_add_nrd (x : ℍ[K, c₁, c₃]) :
-    x * x - QuaternionAlgebra.trd x • x + QuaternionAlgebra.nrd x • (1 : ℍ[K, c₁, c₃]) = 0 := by
-  obtain ⟨x0, x1, x2, x3⟩ := x
-  ext <;> simp [QuaternionAlgebra.nrd, QuaternionAlgebra.trd] <;> ring
-
 end NrdAlgebra
 
 section DetNrd
 
 variable {K : Type*} [Field K] {c₁ c₃ : K}
-
-theorem mat_sq_sub_trace_smul_add_det (A : Matrix (Fin 2) (Fin 2) K) :
-    A * A - A.trace • A + A.det • (1 : Matrix (Fin 2) (Fin 2) K) = 0 := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two, Matrix.det_fin_two, Matrix.trace_fin_two] <;> ring
-
-theorem det_eq_nrd_of_ringHom (θ : ℍ[K, c₁, c₃] →+* Matrix (Fin 2) (Fin 2) K)
-    (hθ : ∀ r : K, θ (r • (1 : ℍ[K, c₁, c₃])) = r • (1 : Matrix (Fin 2) (Fin 2) K))
-    (hinj : Function.Injective θ) (y : ℍ[K, c₁, c₃]) :
-    (θ y).det = QuaternionAlgebra.nrd y := by
-  have hsmul : ∀ (r : K) (z : ℍ[K, c₁, c₃]), θ (r • z) = r • θ z := fun r z => by
-    rw [show r • z = (r • (1 : ℍ[K, c₁, c₃])) * z by rw [smul_mul_assoc, one_mul], map_mul, hθ,
-      smul_mul_assoc, one_mul]
-  set A := θ y with hA
-  have h1 : A * A - QuaternionAlgebra.trd y • A + QuaternionAlgebra.nrd y • (1 : Matrix (Fin 2) (Fin 2) K)
-      = 0 := by
-    have := congrArg θ (sq_sub_trd_smul_add_nrd y)
-    rwa [map_zero, map_add, map_sub, map_mul, hsmul, hsmul, map_one] at this
-  have h2 := mat_sq_sub_trace_smul_add_det A
-  have h3 : (A.trace - QuaternionAlgebra.trd y) • A =
-      (A.det - QuaternionAlgebra.nrd y) • (1 : Matrix (Fin 2) (Fin 2) K) := by
-    have := sub_eq_zero.2 (h1.trans h2.symm)
-    rw [sub_smul, sub_smul]
-    rw [← sub_eq_zero]
-    rw [← sub_eq_zero] at this
-    convert this using 1
-    abel
-  by_cases ht : A.trace = QuaternionAlgebra.trd y
-  · rw [ht, sub_self, zero_smul] at h3
-    have := congrFun (congrFun h3.symm 0) 0
-    simp at this
-    exact sub_eq_zero.1 this
-  · have hne : A.trace - QuaternionAlgebra.trd y ≠ 0 := sub_ne_zero.2 ht
-    set κ := (A.det - QuaternionAlgebra.nrd y) / (A.trace - QuaternionAlgebra.trd y) with hκ
-    have hAκ : A = κ • (1 : Matrix (Fin 2) (Fin 2) K) := by
-      have := congrArg (fun M => (A.trace - QuaternionAlgebra.trd y)⁻¹ • M) h3
-      simp only [smul_smul, inv_mul_cancel₀ hne, one_smul] at this
-      rw [this, hκ, div_eq_inv_mul]
-    have hy : y = κ • (1 : ℍ[K, c₁, c₃]) := hinj (by rw [hθ, ← hAκ])
-    have hdet : A.det = κ ^ 2 := by
-      rw [hAκ, Matrix.det_smul, Matrix.det_one, mul_one, Fintype.card_fin]
-    rw [hdet, hy, nrd_smul', QuaternionAlgebra.nrd_one, mul_one]
 
 end DetNrd
 
@@ -199,36 +145,6 @@ theorem isCoord_unique {w : HeightOneSpectrum (𝓞 ℚ)}
   | zero => rw [map_zero, map_zero]
   | tmul z r => rw [hφ, hφ']
   | add x y hx hy => rw [map_add, map_add, hx, hy]
-
-theorem IsCoord.one_tmul {w : HeightOneSpectrum (𝓞 ℚ)}
-    {φ : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+*
-      ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b]}
-    (hφ : IsCoord a b w φ) (r : w.adicCompletion ℚ) :
-    φ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) = r • 1 := by
-  rw [hφ]
-  congr 1
-
-theorem IsCoord.nrd_eq_det {w : HeightOneSpectrum (𝓞 ℚ)}
-    {φ : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+*
-      ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b]}
-    (hφ : IsCoord a b w φ)
-    (ψ : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ ≃+* Matrix (Fin 2) (Fin 2) (w.adicCompletion ℚ))
-    (hψ : ∀ r : w.adicCompletion ℚ,
-      ψ ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r) = r • (1 : Matrix (Fin 2) (Fin 2) (w.adicCompletion ℚ)))
-    (x : ℍ[ℚ, a, b] ⊗[ℚ] w.adicCompletion ℚ) :
-    QuaternionAlgebra.nrd (φ x) = (ψ x).det := by
-  set θ : ℍ[w.adicCompletion ℚ, algebraMap ℚ (w.adicCompletion ℚ) a, algebraMap ℚ (w.adicCompletion ℚ) b] →+*
-      Matrix (Fin 2) (Fin 2) (w.adicCompletion ℚ) := ψ.toRingHom.comp φ.symm.toRingHom with hθ
-  have hθ1 : ∀ r : w.adicCompletion ℚ, θ (r • 1) = r • 1 := fun r => by
-    have h1 : φ.symm (r • 1) = (1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] r := by
-      rw [RingEquiv.symm_apply_eq, hφ.one_tmul]
-    simp only [hθ, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, Function.comp_apply, h1, hψ]
-  have hinj : Function.Injective θ := by
-    simp only [hθ, RingHom.coe_comp, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe]
-    exact ψ.injective.comp φ.symm.injective
-  have := det_eq_nrd_of_ringHom θ hθ1 hinj (φ x)
-  rw [← this]
-  simp [hθ]
 
 variable (a b)
 

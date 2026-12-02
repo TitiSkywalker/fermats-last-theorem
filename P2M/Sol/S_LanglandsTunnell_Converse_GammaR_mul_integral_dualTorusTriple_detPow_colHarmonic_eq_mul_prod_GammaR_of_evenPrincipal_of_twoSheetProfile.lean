@@ -329,12 +329,6 @@ theorem integrable_Fk (W DW : ℝ → ℂ) (a : ℝ) (u₀ cP c₂ : ℂ) (a₀ 
     filter_upwards [ae_pos_V3] with z hz
     exact (Fk_one_eq_Gw W DW a u₀ cP c₂ a₀ sP n s z hz.ne').symm
 
-theorem comm_eq (u₀ cP c₂ s : ℂ) (a : ℝ) (t q p : ℝ) :
-    ((((|t| : ℝ) : ℂ) ^ (s - 5 / 2 - cP - c₂)) * (((|q| : ℝ) : ℂ) ^ (u₀ + cP + c₂ - 2 * s - 1)) *
-        (((p : ℝ) : ℂ) ^ (u₀ - c₂ - 3))) *
-      ((Real.exp (-(Real.pi * t ^ 2 * p ^ 2)) : ℂ) * (Real.exp (-(Real.pi * a ^ 2 / p ^ 2)) : ℂ) *
-        (Real.exp (-(Real.pi * a ^ 2 / q ^ 2)) : ℂ)) = comm u₀ cP c₂ s a t q p := rfl
-
 noncomputable def bfac (δ : ℕ) (p Q : ℝ) : ℂ := if δ = 0 then ((p : ℝ) : ℂ) else ((Q⁻¹ : ℝ) : ℂ)
 
 theorem four_point (W DW : ℝ → ℂ) (a : ℝ) (ha1 : a = -1) (u₀ cP c₂ : ℂ) (a₀ : ZMod 2) (n δ : ℕ) (hδ : δ = 0 ∨ δ = 1)

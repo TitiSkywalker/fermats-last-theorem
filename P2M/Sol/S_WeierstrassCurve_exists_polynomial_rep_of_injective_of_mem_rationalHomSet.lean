@@ -359,13 +359,6 @@ theorem IsRepr.div [IsAlgClosed k] [E.IsElliptic] {φ ψ : k → k → k} (hφ :
     rw [evalEval_mul, evalEval_mul, ← h2e, ← h1e, div_mul_eq_mul_div, div_eq_iff hψ0]
     ring
 
-theorem IsRepr.congr {φ ψ : k → k → k} (hφ : IsRepr E x₀ φ) {S : Set k} (hS : S.Finite)
-    (hxS : x₀ ∉ S) (h : ∀ x y, E.Equation x y → x ∉ S → φ x y = ψ x y) : IsRepr E x₀ ψ := by
-  obtain ⟨s₁, t₁, ht₁, B₁, hB₁, hx₁, h₁⟩ := hφ
-  refine ⟨s₁, t₁, ht₁, B₁ ∪ S, hB₁.union hS, fun h' => h'.elim hx₁ hxS, fun x y hxy hx => ?_⟩
-  obtain ⟨h1t, h1e⟩ := h₁ x y hxy (fun h' => hx (Or.inl h'))
-  exact ⟨h1t, by rw [← h x y hxy (fun h' => hx (Or.inr h'))]; exact h1e⟩
-
 theorem IsRepr.eval (p : k[X]) {φ : k → k → k} (hφ : IsRepr E x₀ φ) :
     IsRepr E x₀ (fun x y => p.eval (φ x y)) := by
   induction p using Polynomial.induction_on' with

@@ -122,17 +122,6 @@ theorem eq_lift_add_eps_smul (Ψ : MvPowerSeries τ 𝔻) :
   rw [map_add, coeff_map, coeff_map, coeff_eps_smul, coeff_map, coeff_sndSeries]
   refine TrivSqZeroExt.ext ?_ ?_ <;> simp
 
-theorem eq_eps_smul_of_map_fst_eq_zero {Ψ : MvPowerSeries τ 𝔻}
-    (h : MvPowerSeries.map φk Ψ = 0) :
-    Ψ = (ε : 𝔻) • MvPowerSeries.map ιk (sndSeries Ψ) := by
-  conv_lhs => rw [eq_lift_add_eps_smul Ψ, h, map_zero, zero_add]
-
-theorem subst_lift_lift {σ : Type*} {a : σ → MvPowerSeries τ k} (ha : HasSubst a)
-    (q : MvPowerSeries σ k) :
-    subst (fun s => MvPowerSeries.map ιk (a s)) (MvPowerSeries.map ιk q) =
-      MvPowerSeries.map ιk (subst a q) := by
-  rw [map_subst ha]
-
 theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha : HasSubst a)
     {a₀ : σ → MvPowerSeries τ k} (h : ∀ s, MvPowerSeries.map φk (a s) = a₀ s)
     (q : MvPowerSeries σ k) :
@@ -144,9 +133,6 @@ theorem eps_smul_subst_lift {σ : Type*} {a : σ → MvPowerSeries τ 𝔻} (ha 
     exact h s
   conv_lhs => rw [eq_lift_add_eps_smul (subst a (MvPowerSeries.map ιk q)), hfst, smul_add,
     eps_smul_eps_smul, add_zero]
-
-theorem map_lift_X {σ : Type*} (s : σ) :
-    MvPowerSeries.map ιk (X s : MvPowerSeries σ k) = X s := map_X _ _
 
 variable {n : ℕ} (F₀ : MvFormalGroup n k)
 
@@ -220,30 +206,6 @@ theorem constantCoeff_tr {Γ : Fin n → MvPowerSeries (Fin n ⊕ Fin n) k}
     (tr F₀ Γ i).constantCoeff = 0 :=
   MvFormalGroup.constantCoeff_subst_elim (L) (constantCoeff_L F₀)
     (fun l => constantCoeff_eps_smul_lift (hΓ l)) i
-
-theorem subst_tr {Γ : Fin n → MvPowerSeries (Fin n ⊕ Fin n) k}
-    (hΓ : ∀ l, (Γ l).constantCoeff = 0)
-    {P Q : Fin n → MvPowerSeries τ 𝔻} {P₀ Q₀ : Fin n → MvPowerSeries τ k}
-    (hP : ∀ j, (P j).constantCoeff = 0) (hQ : ∀ j, (Q j).constantCoeff = 0)
-    (hP₀ : ∀ j, MvPowerSeries.map φk (P j) = P₀ j) (hQ₀ : ∀ j, MvPowerSeries.map φk (Q j) = Q₀ j)
-    (i : Fin n) :
-    subst (Sum.elim P Q) (tr F₀ Γ i) =
-      subst (Sum.elim (fun j => subst (Sum.elim P Q) ((L).toPowerSeries j))
-        fun l => (ε : 𝔻) • MvPowerSeries.map ιk (subst (Sum.elim P₀ Q₀) (Γ l)))
-        ((L).toPowerSeries i) := by
-  have hPQ : HasSubst (Sum.elim P Q) := MvFormalGroup.hasSubst_elim hP hQ
-  rw [tr_apply, MvFormalGroup.subst_subst_elim (L) (constantCoeff_L F₀)
-    (fun l => constantCoeff_eps_smul_lift (hΓ l)) hPQ i]
-  congr 1
-  funext s
-  rcases s with j | l
-  · rfl
-  · show subst (Sum.elim P Q) ((ε : 𝔻) • MvPowerSeries.map ιk (Γ l)) =
-      (ε : 𝔻) • MvPowerSeries.map ιk (subst (Sum.elim P₀ Q₀) (Γ l))
-    rw [subst_smul hPQ, eps_smul_subst_lift hPQ (a₀ := Sum.elim P₀ Q₀)]
-    rintro (j | j)
-    · exact hP₀ j
-    · exact hQ₀ j
 
 theorem eps_pow_eq_zero {m : ℕ} (hm : 2 ≤ m) : (ε : 𝔻) ^ m = 0 :=
   pow_eq_zero_of_le hm eps_pow_two

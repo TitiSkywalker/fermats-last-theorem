@@ -18,10 +18,6 @@ p2m_open "GoodReductionJacobian.RelativeGroupLaw GoodReductionJacobian"
 variable {R : Type u} [CommRing R] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of R)}
   (G : RelativeGroupLaw R f)
 
-theorem schemeHomOverComp_mk {T T' : Scheme.{u}} {t : T ⟶ Spec (CommRingCat.of R)}
-    (ψ : T' ⟶ T) (x : SchemeHomOver t f) :
-    (schemeHomOverComp ψ rfl x).1 = ψ ≫ x.1 := rfl
-
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.inv_natural {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R))
     (t' : T' ⟶ Spec (CommRingCat.of R)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t') (x : SchemeHomOver t f) :
     schemeHomOverComp ψ hψ (G.inv t x) = G.inv t' (schemeHomOverComp ψ hψ x) := by
@@ -101,16 +97,6 @@ p2m_export "GoodReductionJacobian.RelativeGroupLaw" "shearInv"
   pullback.lift_fst _ _ _
 @[scoped simp] theorem shearInv_snd : G.shearInv ≫ pullback.snd f f = pullback.snd f f := pullback.lift_snd _ _ _
 
-theorem comp_mul_val {S : Scheme.{u}} (s : S ⟶ pullback f f) (x y : SchemeHomOver (prBase (f := f)) f) :
-    s ≫ (G.mul prBase x y).1 = (G.mul (s ≫ prBase) (schemeHomOverComp s rfl x) (schemeHomOverComp s rfl y)).1 := by
-  have := congrArg Subtype.val (G.mul_natural prBase (s ≫ prBase) s rfl x y)
-  simpa only [schemeHomOverComp_coe] using this
-
-theorem comp_inv_val {S : Scheme.{u}} (s : S ⟶ pullback f f) (x : SchemeHomOver (prBase (f := f)) f) :
-    s ≫ (G.inv prBase x).1 = (G.inv (s ≫ prBase) (schemeHomOverComp s rfl x)).1 := by
-  have := congrArg Subtype.val (G.inv_natural prBase (s ≫ prBase) s rfl x)
-  simpa only [schemeHomOverComp_coe] using this
-
 end Shear
 
 section Translate
@@ -150,11 +136,6 @@ private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.comp_mul_val' {S' 
   simpa only [schemeHomOverComp_coe] using congrArg Subtype.val (G.mul_natural (qBase s) t' r hr x y)
 
 p2m_export "GoodReductionJacobian.RelativeGroupLaw" "comp_mul_val'"
-theorem comp_inv_val' {S' : Scheme.{u}} (r : S' ⟶ pullback s f) (t' : S' ⟶ Spec (CommRingCat.of R))
-    (hr : r ≫ qBase s = t') (x : SchemeHomOver (qBase s (f := f)) f) :
-    r ≫ (G.inv (qBase s) x).1 = (G.inv t' (schemeHomOverComp r hr x)).1 := by
-  simpa only [schemeHomOverComp_coe] using congrArg Subtype.val (G.inv_natural (qBase s) t' r hr x)
-
 private theorem _root_.GoodReductionJacobian.RelativeGroupLaw.translate_base : G.translate s a ≫ qBase s = qBase s := by
   rw [← Category.assoc, translate_fst]
 

@@ -18,10 +18,6 @@ theorem kernelPolynomial_cons {P : R × R} {S : Finset (R × R)} (hP : P ∉ S) 
     kernelPolynomial (Finset.cons P S hP) = (X - C P.1) * kernelPolynomial S := by
   simp [kernelPolynomial, Finset.prod_cons]
 
-theorem kernelPolynomial_insert [DecidableEq R] {P : R × R} {S : Finset (R × R)} (hP : P ∉ S) :
-    kernelPolynomial (insert P S) = (X - C P.1) * kernelPolynomial S := by
-  simp [kernelPolynomial, Finset.prod_insert hP]
-
 @[simp] theorem kernelPolynomial_singleton (P : R × R) :
     kernelPolynomial ({P} : Finset (R × R)) = X - C P.1 := by
   simp [kernelPolynomial]
@@ -57,14 +53,5 @@ theorem map_kernelPolynomial_of_injOn {S' : Type*} [CommRing S'] [DecidableEq S'
     (kernelPolynomial S).map f = kernelPolynomial (S.image (Prod.map f f)) := by
   rw [map_kernelPolynomial, kernelPolynomial, Finset.prod_image hf]
   simp
-
-theorem roots_kernelPolynomial [IsDomain R] (S : Finset (R × R)) :
-    (kernelPolynomial S).roots = S.val.map Prod.fst := by
-  rw [kernelPolynomial_eq_multiset_prod, roots_multiset_prod_X_sub_C]
-
-theorem eval_kernelPolynomial_eq_zero_iff [IsDomain R] {S : Finset (R × R)} {x : R} :
-    (kernelPolynomial S).eval x = 0 ↔ ∃ P ∈ S, P.1 = x := by
-  rw [eval_kernelPolynomial, Finset.prod_eq_zero_iff]
-  simp [sub_eq_zero, eq_comm]
 
 end WeierstrassCurve

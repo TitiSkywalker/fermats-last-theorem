@@ -32,57 +32,9 @@ theorem mem_map_gamma1_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
       rw [map_apply]
       fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11, ZMod.natCast_zmod_val]
 
-theorem mem_map_zpowers_T_iff (N : ℕ) [NeZero N] (g : SL(2, ZMod N)) :
-    g ∈ (Subgroup.zpowers ModularGroup.T).map (Matrix.SpecialLinearGroup.map (n := Fin 2) (Int.castRingHom (ZMod N))) ↔
-      g 0 0 = 1 ∧ g 1 0 = 0 ∧ g 1 1 = 1 := by
-  constructor
-  · rintro ⟨γ, hγ, rfl⟩
-    rw [SetLike.mem_coe, Subgroup.mem_zpowers_iff] at hγ
-    obtain ⟨n, rfl⟩ := hγ
-    refine ⟨?_, ?_, ?_⟩ <;> rw [map_apply] <;> simp [ModularGroup.coe_T_zpow]
-  · rintro ⟨h00, h10, h11⟩
-    refine ⟨ModularGroup.T ^ ((g 0 1).val : ℤ), ?_, ?_⟩
-    · rw [SetLike.mem_coe, Subgroup.mem_zpowers_iff]
-      exact ⟨_, rfl⟩
-    · ext i j
-      rw [map_apply]
-      fin_cases i <;> fin_cases j <;> simp [ModularGroup.coe_T_zpow, h00, h10, h11, ZMod.natCast_zmod_val]
-
 section Unipotent
 
 variable {R : Type*} [CommRing R]
-
-theorem mul_apply_10_of_left (a M : SL(2, R)) (ha : a 1 0 = 0) (ha1 : a 1 1 = 1) : (a * M) 1 0 = M 1 0 := by
-  show ((a : Matrix (Fin 2) (Fin 2) R) * M) 1 0 = M 1 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha, ha1]
-
-theorem mul_apply_11_of_left (a M : SL(2, R)) (ha : a 1 0 = 0) (ha1 : a 1 1 = 1) : (a * M) 1 1 = M 1 1 := by
-  show ((a : Matrix (Fin 2) (Fin 2) R) * M) 1 1 = M 1 1
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha, ha1]
-
-theorem mul_apply_00_of_left (a M : SL(2, R)) (ha0 : a 0 0 = 1) : (a * M) 0 0 = M 0 0 + a 0 1 * M 1 0 := by
-  show ((a : Matrix (Fin 2) (Fin 2) R) * M) 0 0 = _
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha0]
-
-theorem mul_apply_01_of_left (a M : SL(2, R)) (ha0 : a 0 0 = 1) : (a * M) 0 1 = M 0 1 + a 0 1 * M 1 1 := by
-  show ((a : Matrix (Fin 2) (Fin 2) R) * M) 0 1 = _
-  simp [Matrix.mul_apply, Fin.sum_univ_two, ha0]
-
-theorem mul_apply_10_of_right (M b : SL(2, R)) (hb0 : b 0 0 = 1) (hb : b 1 0 = 0) : (M * b) 1 0 = M 1 0 := by
-  show ((M : Matrix (Fin 2) (Fin 2) R) * b) 1 0 = M 1 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, hb0, hb]
-
-theorem mul_apply_00_of_right (M b : SL(2, R)) (hb0 : b 0 0 = 1) (hb : b 1 0 = 0) : (M * b) 0 0 = M 0 0 := by
-  show ((M : Matrix (Fin 2) (Fin 2) R) * b) 0 0 = M 0 0
-  simp [Matrix.mul_apply, Fin.sum_univ_two, hb0, hb]
-
-theorem mul_apply_11_of_right (M b : SL(2, R)) (hb1 : b 1 1 = 1) : (M * b) 1 1 = M 1 0 * b 0 1 + M 1 1 := by
-  show ((M : Matrix (Fin 2) (Fin 2) R) * b) 1 1 = _
-  simp [Matrix.mul_apply, Fin.sum_univ_two, hb1]
-
-theorem mul_apply_01_of_right (M b : SL(2, R)) (hb1 : b 1 1 = 1) : (M * b) 0 1 = M 0 0 * b 0 1 + M 0 1 := by
-  show ((M : Matrix (Fin 2) (Fin 2) R) * b) 0 1 = _
-  simp [Matrix.mul_apply, Fin.sum_univ_two, hb1]
 
 theorem det_eq (M : SL(2, R)) : M 0 0 * M 1 1 - M 0 1 * M 1 0 = 1 := by
   have := M.prop

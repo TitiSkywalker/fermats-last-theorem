@@ -38,9 +38,6 @@ theorem pullbackRing_prop {B B' B'' : Type} [CommRing B] [CommRing B'] [CommRing
     (φ' : B' →+* B) (φ'' : B'' →+* B) (x : pullbackRing φ' φ'') : φ' x.1.1 = φ'' x.1.2 :=
   x.2
 
-theorem pullbackFst_apply {B B' B'' : Type} [CommRing B] [CommRing B'] [CommRing B'']
-    (φ' : B' →+* B) (φ'' : B'' →+* B) (x : pullbackRing φ' φ'') : pullbackFst φ' φ'' x = x.1.1 := rfl
-
 theorem pullbackSnd_apply {B B' B'' : Type} [CommRing B] [CommRing B'] [CommRing B'']
     (φ' : B' →+* B) (φ'' : B'' →+* B) (x : pullbackRing φ' φ'') : pullbackSnd φ' φ'' x = x.1.2 := rfl
 
@@ -49,48 +46,6 @@ end ChartPointsAux
 open ChartPointsAux
 
 namespace AlgebraicGeometry p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.map_appLE IsOpenImmersion.lift Scheme.basicOpen_res Scheme.forget Surjective IsOpenImmersion.of_comp IsZariskiLocalAtSource.iff_of_openCover Scheme.Hom.isoOpensRange_inv_comp basicOpen_eq_bot_iff Scheme.Hom IsOpenImmersion.of_isLocalization exists_basicOpen_le_affine_inter Scheme.Hom.appLE_comp_appLE IsAffineOpen.opensRange_fromSpec IsAffineOpen.fromSpec_top isIso_pushoutSection_iff IsAffineOpen.isoSpec_inv_ι Scheme.IsLocallyDirected.ι_eq_ι_iff Scheme.Pullback.range_fst Scheme.preimage_basicOpen IsAffineOpen.isoSpec_hom IsZariskiLocalAtTarget IsAffineOpen.SpecMap_appLE_fromSpec Spec Spec.map Scheme Scheme.isoSpec_Spec_inv IsZariskiLocalAtSource IsOpenImmersion Spec.map_base Scheme.basicOpen_zero Scheme.Hom.comp_base Scheme.homOfLE_apply Flat IsClosedImmersion.spec_of_surjective IsClosedImmersion HasRingHomProperty.Spec_iff isAffineOpen_top Spec.map_id Scheme.Opens.ι_apply IsZariskiLocalAtTarget.of_openCover Scheme.basicOpen_mul IsAffineOpen IsAffineOpen.range_fromSpec Scheme.Opens.toSpecΓ_SpecMap_presheaf_map isIso_pushoutSection_of_isAffineOpen Scheme.Opens Scheme.hom_ext_of_forall Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Cover.ι_glueMorphisms Scheme.Cover.hom_ext Scheme.presieve₀_mem_precoverage_iff LocallyOfFinitePresentation Scheme.ΓSpecIso_naturality HasRingHomProperty IsOpenImmersion.lift_fac IsOpenImmersion.isPullback Scheme.Hom.comp_apply Scheme.Hom.appLE range_eq_univ Scheme.ΓSpecIso_inv_naturality_assoc Scheme.Cover Scheme.ΓSpecIso Scheme.IsLocallyDirected.openCover isPullback_isPushout_specMap_of_isPullback_pullbackRing_of_isPushout_of_surjective_of_isNilpotent" end AlgebraicGeometry
-p2m_open_scoped "AlgebraicGeometry" in
-theorem AlgebraicGeometry.isNilpotent_of_appLE_eq_zero_of_surjective {X Z : Scheme.{0}} (h : Z ⟶ X) [Surjective h]
-    (U : X.Opens) (hU : IsAffineOpen U) (V : Z.Opens) (e : V ≤ h ⁻¹ᵁ U) (hV : h ⁻¹ᵁ U ≤ V)
-    (a : Γ(X, U)) (ha : h.appLE U V e a = 0) : IsNilpotent a := by
-  obtain rfl : V = h ⁻¹ᵁ U := le_antisymm e hV
-  rw [← Scheme.Hom.app_eq_appLE] at ha
-  have h1 : h ⁻¹ᵁ X.basicOpen a = ⊥ := by
-    rw [Scheme.preimage_basicOpen, ha, Scheme.basicOpen_zero]
-  have h2 : X.basicOpen a = ⊥ := by
-    refine le_bot_iff.mp fun x hx => ?_
-    obtain ⟨z, rfl⟩ := h.surjective x
-    have hz : z ∈ h ⁻¹ᵁ X.basicOpen a := hx
-    rw [h1] at hz
-    exact hz
-  have h3 : PrimeSpectrum.basicOpen a = ⊥ := by
-    refine le_bot_iff.mp fun x hx => ?_
-    have hx' : x ∈ hU.fromSpec ⁻¹ᵁ X.basicOpen a := by
-      rw [hU.fromSpec_preimage_basicOpen]; exact hx
-    rw [h2] at hx'
-    exact hx'
-  exact (PrimeSpectrum.basicOpen_eq_bot_iff a).mp h3
-
-p2m_open_scoped "AlgebraicGeometry" in
-theorem AlgebraicGeometry.isClosedImmersion_and_bijective_specMap_pullbackFst {A' A'' C : Type} [CommRing A'] [CommRing A''] [CommRing C]
-    (q' : A' →+* C) (q'' : A'' →+* C) (hq'' : Function.Surjective q'') (hnil : ∀ a, q'' a = 0 → IsNilpotent a) :
-    Function.Surjective (pullbackFst q' q'') ∧ (∀ x, pullbackFst q' q'' x = 0 → IsNilpotent x) ∧
-    IsClosedImmersion (Spec.map (CommRingCat.ofHom (pullbackFst q' q''))) ∧
-    Function.Bijective (Spec.map (CommRingCat.ofHom (pullbackFst q' q''))).base := by
-  have hsurj : Function.Surjective (pullbackFst q' q'') := by
-    intro a'
-    obtain ⟨a'', ha''⟩ := hq'' (q' a')
-    exact ⟨⟨(a', a''), show q' a' = q'' a'' from ha''.symm⟩, rfl⟩
-  have hnil' : ∀ x, pullbackFst q' q'' x = 0 → IsNilpotent x := by
-    intro x hx
-    rw [pullbackFst_apply] at hx
-    have hx2 : q'' x.1.2 = 0 := by rw [← pullbackRing_prop q' q'' x, hx, map_zero]
-    obtain ⟨n, hn⟩ := hnil _ hx2
-    refine ⟨n + 1, Subtype.ext (Prod.ext ?_ ?_)⟩
-    · simp [hx]
-    · simp [pow_succ, hn]
-  exact ⟨hsurj, hnil', isClosedImmersion_and_bijective_specMap_of_surjective_of_nil _ hsurj hnil'⟩
-
 p2m_open_scoped "AlgebraicGeometry" in
 theorem AlgebraicGeometry.isClosedImmersion_and_bijective_specMap_pullbackSnd {A' A'' C : Type} [CommRing A'] [CommRing A''] [CommRing C]
     (q' : A' →+* C) (q'' : A'' →+* C) (hq' : Function.Surjective q') (hnil : ∀ a, q' a = 0 → IsNilpotent a) :
@@ -370,10 +325,6 @@ noncomputable def homeo (hφs : Function.Surjective φ) (hφn : IsNilpotent (Rin
 
 @[scoped simp] theorem homeo_apply (hφs : Function.Surjective φ) (hφn : IsNilpotent (RingHom.ker φ)) (z : Z) :
     homeo φ h hh hφs hφn z = h.base z := rfl
-
-theorem apply_homeo_symm (hφs : Function.Surjective φ) (hφn : IsNilpotent (RingHom.ker φ)) (x : X) :
-    h.base ((homeo φ h hh hφs hφn).symm x) = x :=
-  (homeo φ h hh hφs hφn).apply_symm_apply x
 
 end Cmp
 
@@ -783,8 +734,6 @@ def inf (c d k : 𝒞) (hc : c ≤ k) (hd : d ≤ k) : 𝒞 where
     rw [OrderIso.map_inf, hs, ht, hs'', ht'', ← Scheme.basicOpen_mul]
     exact k.affine''.basicOpen _
 
-theorem inf_U (c d k : 𝒞) (hc : c ≤ k) (hd : d ≤ k) : (inf c d k hc hd).U = c.U ⊓ d.U := rfl
-
 theorem inf_le_left (c d k : 𝒞) (hc : c ≤ k) (hd : d ≤ k) : inf c d k hc hd ≤ c := by
   obtain ⟨t, ht⟩ := (le_def d k).mp hd
   refine ⟨X'.presheaf.map (homOfLE (le_opens hc)).op t, ?_⟩
@@ -815,10 +764,6 @@ def F : 𝒞 ⥤ Scheme.{0} where
   map f := Fmap (le_opens f.le)
   map_id c := Fmap_refl c
   map_comp _ _ := Fmap_trans _ _
-
-theorem F_obj (c : 𝒞) : (F : 𝒞 ⥤ Scheme.{0}).obj c = Spec (CommRingCat.of (𝐏 c.U)) := rfl
-
-theorem F_map {c d : 𝒞} (f : c ⟶ d) : (F : 𝒞 ⥤ Scheme.{0}).map f = Spec.map (CommRingCat.ofHom (𝐫 (le_opens f.le))) := rfl
 
 end Chart
 p2m_reactivate "P2MW.S_AlgebraicGeometry_exists_isPullback_isPushout_flat_of_surjective_of_isNilpotent_pullbackRing.AlgebraicGeometry P2MW.S_AlgebraicGeometry_exists_isPullback_isPushout_flat_of_surjective_of_isNilpotent_pullbackRing.AlgebraicGeometry.ThickeningGlue P2MW.S_AlgebraicGeometry_exists_isPullback_isPushout_flat_of_surjective_of_isNilpotent_pullbackRing.AlgebraicGeometry.ThickeningGlue.Chart"
@@ -1437,10 +1382,6 @@ lemma fromSpec_f'' (c : D.Ch) : c.affine''.fromSpec ≫ D.f'' = Spec.map (secMap
   rw [secMap, Spec.map_comp, ← fromSpec_top_Spec,
     IsAffineOpen.SpecMap_appLE_fromSpec D.f'' (isAffineOpen_top _) c.affine'']
 
-lemma fromSpec_fZ (c : D.Ch) : (affineZ D c).fromSpec ≫ D.fZ = Spec.map (secMap D.fZ (D.h' ⁻¹ᵁ c.U)) := by
-  rw [secMap, Spec.map_comp, ← fromSpec_top_Spec,
-    IsAffineOpen.SpecMap_appLE_fromSpec D.fZ (isAffineOpen_top _) (affineZ D c)]
-
 lemma ι'_fc (c : D.Ch) :
     ι' c ≫ fc D c = Spec.map (secMap D.f' c.U) ≫ Spec.map (CommRingCat.ofHom (pullbackFst D.φ' D.φ'')) := by
   unfold ι' fc
@@ -1786,8 +1727,6 @@ variable {B B' B'' : Type} [CommRing B] [CommRing B'] [CommRing B''] {X' X'' Z :
   (D : GData B B' B'' X' X'' Z)
 
 open Chart
-
-lemma coverX_f (c : D.Ch) : (coverX D).f c = ιc D c := rfl
 
 theorem isPullback_k' :
     IsPullback (k' D) D.f' (f D) (Spec.map (CommRingCat.ofHom (pullbackFst D.φ' D.φ''))) := by

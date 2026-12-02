@@ -109,8 +109,6 @@ variable [FiniteDimensional ℚ ↥L] [FiniteDimensional ℚ ↥F] [Normal ℚ �
 set_option hygiene false in
 local notation "Kf" => ↥(levelField L F hLF)
 
-lemma coe_mem_F (x : Kf) : (x : ℚb) ∈ F := (IntermediateField.mem_extendScalars hLF).1 x.2
-
 lemma coe_levelGal (γ : ↥L.fixingSubgroup) (x : Kf) : ((levelGal L F hLF γ x : Kf) : ℚb) = (γ : Γ) (x : ℚb) :=
   levelGal_apply_coe L F hLF γ x
 

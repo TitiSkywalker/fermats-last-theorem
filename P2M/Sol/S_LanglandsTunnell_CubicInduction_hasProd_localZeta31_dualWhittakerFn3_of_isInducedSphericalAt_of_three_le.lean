@@ -283,10 +283,6 @@ theorem valued_piOverP_pow (n : ℕ) :
     Valued.v (((piOverP v ^ n : (v.adicCompletion ℚ)ˣ)) : v.adicCompletion ℚ) = 1 := by
   rw [Units.val_pow_eq_pow_val, map_pow, valued_piOverP, one_pow]
 
-theorem valued_piOverP_pow_inv (n : ℕ) :
-    Valued.v ((((piOverP v ^ n)⁻¹ : (v.adicCompletion ℚ)ˣ)) : v.adicCompletion ℚ) = 1 := by
-  rw [Units.val_inv_eq_inv_val, map_inv₀, valued_piOverP_pow, inv_one]
-
 theorem coe_iotaGL_diagUnitGL2 (a : (v.adicCompletion ℚ)ˣ) :
     ((iotaGL (diagUnitGL2 a) : LocalGL3 v) : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)) =
       Matrix.diagonal ![(a : v.adicCompletion ℚ), 1, 1] := by

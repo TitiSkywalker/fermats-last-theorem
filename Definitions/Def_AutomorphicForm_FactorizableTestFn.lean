@@ -43,10 +43,6 @@ def IsFactorizableTestFn (f : GL (Fin 2) (AdeleRing (𝓞 F) F) → ℂ) : Prop 
 theorem isFinTestFactor_zero : IsFinTestFactor F (fun _ => 0) :=
   ⟨IsLocallyConstant.const 0, HasCompactSupport.zero⟩
 
-theorem isFactorizableTestFn_zero : IsFactorizableTestFn F (fun _ => 0) :=
-  ⟨fun _ => 0, fun _ => 0, isArchTestFactor_zero F, isFinTestFactor_zero F,
-    fun _ => (mul_zero _).symm⟩
-
 theorem IsFactorizableTestFn.eq_zero_of_glArch {f : GL (Fin 2) (AdeleRing (𝓞 F) F) → ℂ}
     {fa : GL (Fin 2) (InfiniteAdeleRing F) → ℂ} {ff : GL (Fin 2) (FiniteAdeleRing (𝓞 F) F) → ℂ}
     (hf : ∀ g, f g = fa (AdelicLevel.glArch (𝓞 F) F g) * ff (AdelicLevel.glFin (𝓞 F) F g))

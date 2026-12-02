@@ -105,12 +105,6 @@ def twistedCentraliser : Subgroup (AdelicGL2 (𝓞 L) L) where
     rw [this]
     exact hmem
 
-theorem mem_twistedCentraliser_iff (h : AdelicGL2 (𝓞 L) L) :
-    h ∈ twistedCentraliser K L D σ ↔
-      ((h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 1 0 = 0 ∧
-       (h : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 L) L)) 0 1 = 0 ∧
-       sigmaAdelicAct K L D σ h * h⁻¹ ∈ Subgroup.center (AdelicGL2 (𝓞 L) L)) := Iff.rfl
-
 theorem isClosed_center : IsClosed (Subgroup.center (AdelicGL2 (𝓞 L) L) : Set (AdelicGL2 (𝓞 L) L)) := by
   have : (Subgroup.center (AdelicGL2 (𝓞 L) L) : Set (AdelicGL2 (𝓞 L) L)) =
       ⋂ g : AdelicGL2 (𝓞 L) L, {h | g * h = h * g} := by

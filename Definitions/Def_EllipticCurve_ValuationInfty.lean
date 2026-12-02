@@ -137,16 +137,6 @@ lemma natDegree_norm_mk_Y : (Algebra.norm K[X] (mk W Y)).natDegree = 3 := by
 lemma mk_Y_ne_zero : mk W Y ≠ 0 := by
   simpa [YClass] using YClass_ne_zero (W' := W) 0
 
-lemma mk_Y_mul_mk_Y_add :
-    mk W Y * (mk W Y + mk W (C (C W.a₁ * X + C W.a₃))) =
-      mk W (C (X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆)) := by
-  have h : mk W (Y ^ 2 + C (C W.a₁ * X + C W.a₃) * Y) =
-      mk W (C (X ^ 3 + C W.a₂ * X ^ 2 + C W.a₄ * X + C W.a₆)) :=
-    AdjoinRoot.mk_eq_mk.mpr ⟨1, by rw [WeierstrassCurve.Affine.polynomial]; ring1⟩
-  rw [map_add, map_mul, map_pow] at h
-  rw [← h]
-  ring
-
 end CoordinateRing
 
 lemma valuationInfty_X :

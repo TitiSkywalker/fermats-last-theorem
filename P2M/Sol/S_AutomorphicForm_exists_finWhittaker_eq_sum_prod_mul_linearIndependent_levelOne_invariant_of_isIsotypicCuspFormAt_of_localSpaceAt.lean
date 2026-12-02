@@ -115,10 +115,6 @@ theorem finFactor_mul_coe (g : G2) (k : finiteAdelicGL2Subgroup ℚ) :
   show _ = ((RSCarrier.finFactor g : G2)) * (k : G2)
   simp only [RSCarrier.finFactor, ratArchGL2_mul_coe, mul_assoc]
 
-theorem localAt_apply (p : HeightOneSpectrum (𝓞 ℚ)) (g : G2) (i j : Fin 2) :
-    ((localAt ℚ p g : GL (Fin 2) (p.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (p.adicCompletion ℚ)) i j =
-      ((g : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 ℚ) ℚ)) i j).2 p := rfl
-
 theorem mem_levelOne_of_local (SQ : Finset (HeightOneSpectrum (𝓞 ℚ))) (N : Ideal (𝓞 ℚ)) (hN : N ≠ ⊥)
     (hSQ : ∀ p : HeightOneSpectrum (𝓞 ℚ), N ≤ p.asIdeal → p ∈ SQ)
     (k : G2)

@@ -46,12 +46,6 @@ theorem resTop_map {s : Γ(M, ⊤)} {V W : X.Opens} (h : W ≤ V) :
   simp only [resTop, ← ConcreteCategory.comp_apply, ← Functor.map_comp, ← op_comp]
   rfl
 
-theorem resTop_top (s : Γ(M, ⊤)) : resTop M s ⊤ = s := by
-  simp only [resTop]
-  have : (homOfLE (le_top : (⊤ : X.Opens) ≤ ⊤)) = 𝟙 _ := rfl
-  rw [this, op_id, M.presheaf.map_id]
-  rfl
-
 namespace IsFrameOn
 
 variable {s t : Γ(M, ⊤)} {V W : X.Opens}
@@ -78,9 +72,6 @@ theorem coef_eq_iff (h : IsFrameOn M s V) (m : Γ(M, V)) (g : Γ(X, V)) :
   · rintro rfl; exact h.coef_smul m
   · intro hg; exact h.injective ((h.coef_smul m).trans hg.symm)
 
-theorem coef_smul_resTop (h : IsFrameOn M s V) (g : Γ(X, V)) : h.coef (g • resTop M s V) = g :=
-  (h.coef_eq_iff _ _).2 rfl
-
 theorem coef_resTop (h : IsFrameOn M s V) : h.coef (resTop M s V) = 1 :=
   (h.coef_eq_iff _ _).2 (one_smul _ _)
 
@@ -88,16 +79,6 @@ theorem map_coef' (h : IsFrameOn M s V) (ι : W ⟶ V) (m : Γ(M, V)) :
     X.presheaf.map ι.op (h.coef m) = (h.mono ι.le).coef (M.presheaf.map ι.op m) := by
   symm
   rw [coef_eq_iff, ← resTop_map' ι, ← Modules.map_smul, coef_smul]
-
-theorem map_coef (h : IsFrameOn M s V) (hWV : W ≤ V) (m : Γ(M, V)) :
-    X.presheaf.map (homOfLE hWV).op (h.coef m) = (h.mono hWV).coef (M.presheaf.map (homOfLE hWV).op m) :=
-  h.map_coef' (homOfLE hWV) m
-
-theorem coef_add (h : IsFrameOn M s V) (m m' : Γ(M, V)) : h.coef (m + m') = h.coef m + h.coef m' := by
-  rw [coef_eq_iff, add_smul, coef_smul, coef_smul]
-
-theorem coef_smul' (h : IsFrameOn M s V) (g : Γ(X, V)) (m : Γ(M, V)) : h.coef (g • m) = g * h.coef m := by
-  rw [coef_eq_iff, mul_smul, coef_smul]
 
 theorem of_eq_unit_smul (hs : IsFrameOn M s V) (u : Γ(X, V)) (hu : IsUnit u)
     (ht : resTop M t V = u • resTop M s V) : IsFrameOn M t V := by
@@ -120,14 +101,6 @@ theorem of_eq_unit_smul (hs : IsFrameOn M s V) (u : Γ(X, V)) (hu : IsUnit u)
   change Function.Bijective fun g : Γ(X, V') => g • resTop M t V'
   rw [key]
   exact (hs V' hV').comp hb
-
-theorem isUnit_of_eq_smul (hs : IsFrameOn M s V) (ht : IsFrameOn M t V) (g : Γ(X, V))
-    (hg : resTop M t V = g • resTop M s V) : IsUnit g := by
-  obtain ⟨g', hg'⟩ := ht.bijective.2 (resTop M s V)
-  simp only at hg'
-  rw [hg, ← mul_smul] at hg'
-  have h1 : g' * g = 1 := hs.injective (hg'.trans (one_smul _ _).symm)
-  exact isUnit_iff_exists_inv'.mpr ⟨g', h1⟩
 
 theorem of_forall_exists (V : X.Opens)
     (H : ∀ x ∈ V, ∃ W : X.Opens, W ≤ V ∧ x ∈ W ∧ IsFrameOn M s W) : IsFrameOn M s V := by
@@ -315,10 +288,6 @@ theorem map_comp_chartHom (hi : IsFrameOn M (σ i) V) (ι : W ⟶ V) :
   simp only [RingHom.coe_comp, Function.comp_apply, chartHom_mk]
   rw [← map_comp_evalHom f hi ι]
   rfl
-
-theorem map_chartHom (hi : IsFrameOn M (σ i) V) (ι : W ⟶ V) (z) :
-    X.presheaf.map ι.op (chartHom f hi z) = chartHom f (hi.mono ι.le) z := by
-  rw [← map_comp_chartHom f hi ι]; rfl
 
 def chart (hi : IsFrameOn M (σ i) V) :
     (V : Scheme.{u}) ⟶ Proj (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) :=
@@ -703,11 +672,6 @@ theorem preimage_le_Umax (i : Fin (N + 1)) :
       (RingedSpace.isUnit_res_basicOpen _ _) ?_
     rw [← resTop_map hB, ← resTop_map hB, ← Modules.map_smul, IsFrameOn.trans_smul]
   exact le_Umax hframeB hxB
-
-theorem preimage_eq_Umax (i : Fin (N + 1)) :
-    toProj f σ hcov ⁻¹ᵁ Proj.basicOpen (MvPolynomial.homogeneousSubmodule (Fin (N + 1)) R) (MvPolynomial.X i)
-      = Umax σ i :=
-  le_antisymm (preimage_le_Umax f σ hcov i) (Umax_le_preimage f σ hcov i)
 
 theorem isFrameOn_preimage (i : Fin (N + 1)) :
     IsFrameOn M (σ i) (toProj f σ hcov ⁻¹ᵁ

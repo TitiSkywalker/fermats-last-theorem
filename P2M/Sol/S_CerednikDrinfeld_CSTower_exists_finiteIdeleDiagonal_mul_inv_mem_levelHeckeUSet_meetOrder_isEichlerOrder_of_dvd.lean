@@ -62,26 +62,10 @@ theorem natCast_mem_asIdeal_place_iff (n : ℕ) : (n : 𝓞 ℚ) ∈ (𝔳).asId
 
 theorem q_mem_asIdeal : (p : 𝓞 ℚ) ∈ (𝔳).asIdeal := (natCast_mem_asIdeal_place_iff p hp p).2 dvd_rfl
 
-theorem q_notMem_asIdeal_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳) : (p : 𝓞 ℚ) ∉ w.asIdeal := by
-  rw [natCast_mem_asIdeal_iff]
-  intro h
-  have : Rat.HeightOneSpectrum.natGenerator w = p :=
-    (Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator w) hp).mp h
-  apply hw
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  rw [primesEquiv_place]
-  exact Subtype.ext this
-
 theorem valuation_natCast_eq_one_of_notMem (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) (hn : (n : 𝓞 ℚ) ∉ w.asIdeal) :
     w.valuation ℚ (n : ℚ) = 1 := by
   rw [show (n : ℚ) = algebraMap (𝓞 ℚ) ℚ n from (map_natCast _ _).symm]
   exact (HeightOneSpectrum.valuation_eq_one_iff_notMem (K := ℚ) (v := w) (r := (n : 𝓞 ℚ))).2 hn
-
-theorem valuation_q_eq_one_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳) : w.valuation ℚ (p : ℚ) = 1 :=
-  valuation_natCast_eq_one_of_notMem w p (q_notMem_asIdeal_of_ne p hp w hw)
-
-theorem valuation_natCast_eq_one_of_not_dvd (n : ℕ) (hn : ¬ p ∣ n) : (𝔳).valuation ℚ (n : ℚ) = 1 :=
-  valuation_natCast_eq_one_of_notMem _ n (mt (natCast_mem_asIdeal_place_iff p hp n).1 hn)
 
 theorem asIdeal_place_eq_span : (𝔳).asIdeal = Ideal.span {(p : 𝓞 ℚ)} := by
   have h := Rat.HeightOneSpectrum.span_natGenerator (R := 𝓞 ℚ) 𝔳
@@ -115,9 +99,6 @@ theorem algebraMap_natCast (w : HeightOneSpectrum (𝓞 ℚ)) (n : ℕ) :
 theorem valued_q : Valued.v ((p : ℕ) : 𝕂) = WithZero.exp (-1) := by
   rw [← algebraMap_natCast, valued_algebraMap, valuation_q]
 
-theorem valued_q_lt_one : Valued.v ((p : ℕ) : 𝕂) < 1 := by
-  rw [valued_q, ← WithZero.exp_zero, WithZero.exp_lt_exp]; norm_num
-
 theorem q_ne_zero' : ((p : ℕ) : 𝕂) ≠ 0 := by
   intro h
   have := valued_q p hp
@@ -135,11 +116,6 @@ theorem q_inv_notMem_integers : ((p : ℕ) : 𝕂)⁻¹ ∉ 𝓞v := by
   rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, valued_q, ← WithZero.exp_neg, ← WithZero.exp_zero,
     WithZero.exp_le_exp]
   norm_num
-
-theorem q_inv_mem_integers_of_ne (w : HeightOneSpectrum (𝓞 ℚ)) (hw : w ≠ 𝔳) :
-    ((p : ℕ) : w.adicCompletion ℚ)⁻¹ ∈ w.adicCompletionIntegers ℚ := by
-  rw [HeightOneSpectrum.mem_adicCompletionIntegers, map_inv₀, ← algebraMap_natCast, valued_algebraMap,
-    valuation_q_eq_one_of_ne p hp w hw, inv_one]
 
 def toPadicInt [Fact p.Prime] : 𝓞v ≃A[ℤ] ℤ_[p] :=
   (PadicInt.adicCompletionIntegersEquiv (𝓞 ℚ) ⟨p, hp⟩).symm
@@ -214,10 +190,6 @@ theorem localBox_mono {Λ Λ' : Submodule ℤ D} (h : Λ ≤ Λ') :
     Submodule.localBox Λ v ≤ Submodule.localBox Λ' v :=
   AddSubgroup.closure_mono fun _ ⟨z, hz, c, hc, hx⟩ => ⟨z, h hz, c, hc, hx⟩
 
-theorem localBox_le_of_forall_tmul_mem (S : AddSubgroup (D ⊗[ℚ] 𝕂))
-    (h : ∀ z ∈ Λ, ∀ c : 𝕂, c ∈ 𝓞v → z ⊗ₜ[ℚ] c ∈ S) : Submodule.localBox Λ v ≤ S :=
-  (AddSubgroup.closure_le _).2 fun _ ⟨z, hz, c, hc, hx⟩ => hx ▸ h z hz c hc
-
 theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) {c : 𝕂}
     (hc : c ∈ 𝓞v) : ((1 : D) ⊗ₜ[ℚ] c) * x ∈ Submodule.localBox Λ v := by
   induction hx using AddSubgroup.closure_induction with
@@ -228,17 +200,6 @@ theorem one_tmul_mul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.lo
   | zero => rw [mul_zero]; exact zero_mem _
   | add x y _ _ hx hy => rw [mul_add]; exact add_mem hx hy
   | neg x _ hx => exact (mul_neg _ x).symm ▸ neg_mem hx
-
-theorem mul_one_tmul_mem_localBox {x : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) {c : 𝕂}
-    (hc : c ∈ 𝓞v) : x * ((1 : D) ⊗ₜ[ℚ] c) ∈ Submodule.localBox Λ v := by
-  induction hx using AddSubgroup.closure_induction with
-  | mem y hy =>
-    obtain ⟨z, hz, c', hc', rfl⟩ := hy
-    rw [Algebra.TensorProduct.tmul_mul_tmul, mul_one]
-    exact tmul_mem_localBox Λ v hz (mul_mem hc' hc)
-  | zero => rw [zero_mul]; exact zero_mem _
-  | add x y _ _ hx hy => rw [add_mul]; exact add_mem hx hy
-  | neg x _ hx => exact (neg_mul x _).symm ▸ neg_mem hx
 
 theorem mul_mem_localBox (hmul : ∀ x y : D, x ∈ Λ → y ∈ Λ → x * y ∈ Λ)
     {x y : D ⊗[ℚ] 𝕂} (hx : x ∈ Submodule.localBox Λ v) (hy : y ∈ Submodule.localBox Λ v) :
@@ -451,37 +412,6 @@ omit g in
 theorem map_one_tmul_mul (c : 𝕂) (x : ℍv) : φ (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * x) = c • φ x := by
   rw [map_mul, hφ, smul_mul_assoc, one_mul]
 
-include hφ in
-omit g in
-theorem map_mul_one_tmul (c : 𝕂) (x : ℍv) : φ (x * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c)) = c • φ x := by
-  rw [map_mul, hφ, mul_smul_comm, mul_one]
-
-include hφ in
-omit g in
-theorem symm_smul (c : 𝕂) (M : M₂) : φ.symm (c • M) = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * φ.symm M := by
-  apply φ.injective
-  rw [RingEquiv.apply_symm_apply, map_one_tmul_mul p hp φ hφ, RingEquiv.apply_symm_apply]
-
-omit φ g in
-
-theorem one_tmul_comm (c : 𝕂) (x : ℍv) : ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * x = x * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) := by
-  induction x using TensorProduct.induction_on with
-  | zero => rw [mul_zero, zero_mul]
-  | tmul z d => rw [Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul, mul_one, mul_comm]
-  | add x y hx hy => rw [mul_add, add_mul, hx, hy]
-
-omit φ g in
-theorem mul_one_tmul_mul_mul (c : 𝕂) (u y w : ℍv) :
-    u * (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * y) * w = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * (u * y * w) := by
-  calc u * (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * y) * w = (u * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c)) * y * w := by noncomm_ring
-    _ = (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * u) * y * w := by rw [one_tmul_comm]
-    _ = _ := by noncomm_ring
-
-omit φ g in
-theorem mul_mul_one_tmul_mul (c : 𝕂) (u y w : ℍv) :
-    u * (y * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c)) * w = ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * (u * y * w) := by
-  rw [← one_tmul_comm p hp c y]; exact mul_one_tmul_mul_mul p hp c u y w
-
 def intMat : Subring M₂ where
   carrier := {M | ∀ i j, M i j ∈ 𝓞v}
   mul_mem' {A B} hA hB i j := by
@@ -509,23 +439,7 @@ def conjHom : M₂ →+* M₂ where
   map_zero' := by rw [mul_zero, zero_mul]
   map_add' x y := by rw [mul_add, add_mul]
 
-omit φ in
-theorem conjHom_apply (x : M₂) : conjHom p hp g x = ((g⁻¹ : GL (Fin 2) 𝕂) : M₂) * x * (g : M₂) := rfl
-
-def locOrd : Subring ℍv := (intMat p hp).comap ((conjHom p hp g).comp φ.toRingHom)
-
-theorem mem_locOrd_iff (y : ℍv) : y ∈ locOrd p hp φ g ↔
-    ∀ i j, (((g⁻¹ : GL (Fin 2) 𝕂) : M₂) * φ y * (g : M₂)) i j ∈ 𝓞v := Iff.rfl
-
 abbrev coord (y : ℍv) : M₂ := ((g⁻¹ : GL (Fin 2) 𝕂) : M₂) * φ y * (g : M₂)
-
-theorem mem_locOrd_iff' (y : ℍv) : y ∈ locOrd p hp φ g ↔ ∀ i j, coord p hp φ g y i j ∈ 𝓞v := Iff.rfl
-
-theorem map_eq_of_coord (y : ℍv) : φ y = (g : M₂) * coord p hp φ g y * ((g⁻¹ : GL (Fin 2) 𝕂) : M₂) := by
-  have e : (g : M₂) * ((g⁻¹ : GL (Fin 2) 𝕂) : M₂) = 1 := Units.mul_inv g
-  calc φ y = ((g : M₂) * ((g⁻¹ : GL (Fin 2) 𝕂) : M₂)) * φ y * ((g : M₂) * ((g⁻¹ : GL (Fin 2) 𝕂) : M₂)) := by
-        rw [e, one_mul, mul_one]
-    _ = _ := by simp only [coord]; noncomm_ring
 
 theorem coord_symm (M : M₂) : coord p hp φ g (φ.symm ((g : M₂) * M * ((g⁻¹ : GL (Fin 2) 𝕂) : M₂))) = M := by
   simp only [coord, RingEquiv.apply_symm_apply]
@@ -535,20 +449,8 @@ theorem coord_symm (M : M₂) : coord p hp φ g (φ.symm ((g : M₂) * M * ((g�
     _ = M := by rw [e, one_mul, mul_one]
 
 include hφ in
-theorem one_tmul_mul_mem_locOrd {y : ℍv} (hy : y ∈ locOrd p hp φ g) {c : 𝕂} (hc : c ∈ 𝓞v) :
-    ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * y ∈ locOrd p hp φ g := by
-  rw [mem_locOrd_iff] at hy ⊢
-  intro i j
-  rw [map_one_tmul_mul p hp φ hφ, Matrix.mul_smul, Matrix.smul_mul, Matrix.smul_apply, smul_eq_mul]
-  exact mul_mem hc (hy i j)
-
-include hφ in
 theorem coord_one_tmul_mul (c : 𝕂) (y : ℍv) : coord p hp φ g (((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c) * y) = c • coord p hp φ g y := by
   simp only [coord, map_one_tmul_mul p hp φ hφ, Matrix.mul_smul, Matrix.smul_mul]
-
-include hφ in
-theorem coord_mul_one_tmul (c : 𝕂) (y : ℍv) : coord p hp φ g (y * ((1 : ℍ[ℚ, a, b]) ⊗ₜ[ℚ] c)) = c • coord p hp φ g y := by
-  simp only [coord, map_mul_one_tmul p hp φ hφ, Matrix.mul_smul, Matrix.smul_mul]
 
 theorem coord_mul (x y : ℍv) : coord p hp φ g (x * y) = coord p hp φ g x * coord p hp φ g y := by
   change conjHom p hp g (φ (x * y)) = conjHom p hp g (φ x) * conjHom p hp g (φ y)
@@ -556,10 +458,6 @@ theorem coord_mul (x y : ℍv) : coord p hp φ g (x * y) = coord p hp φ g x * c
 
 theorem coord_add (x y : ℍv) : coord p hp φ g (x + y) = coord p hp φ g x + coord p hp φ g y := by
   simp only [coord, map_add, mul_add, add_mul]
-
-theorem coord_one : coord p hp φ g (1 : ℍv) = 1 := by
-  change conjHom p hp g (φ 1) = 1
-  rw [map_one, map_one]
 
 include hφ in
 
@@ -1251,15 +1149,6 @@ theorem mem_localBox_inf_conjByFiniteIdele_iff (O : Submodule ℤ ℍ[ℚ, a, b]
 end Global
 
 section Assembly
-
-theorem eq_place_of_mem (q : ℕ) (hq : q.Prime) (v : HeightOneSpectrum (𝓞 ℚ)) (hv : (q : 𝓞 ℚ) ∈ v.asIdeal) :
-    v = place q hq := by
-  rw [natCast_mem_asIdeal_iff] at hv
-  have hgen : Rat.HeightOneSpectrum.natGenerator v = q :=
-    (Nat.prime_dvd_prime_iff_eq (Rat.HeightOneSpectrum.prime_natGenerator v) hq).mp hv
-  apply (Rat.HeightOneSpectrum.primesEquiv (R := 𝓞 ℚ)).injective
-  rw [primesEquiv_place]
-  exact Subtype.ext hgen
 
 theorem padicValNat_eq_one {N ℓ : ℕ} (hN : Squarefree N) (hℓ : ℓ.Prime) (h : ℓ ∣ N) (hN0 : N ≠ 0) :
     padicValNat ℓ N = 1 := by

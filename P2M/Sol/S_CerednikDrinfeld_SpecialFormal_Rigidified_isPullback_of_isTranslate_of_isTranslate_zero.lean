@@ -134,9 +134,6 @@ theorem sm_comp (i : ℕ) (φ ψ : Series A) (hφ : ∀ l, constantCoeff (φ l) 
     (sm Y i φ).comp ψ = sm Y i (φ.comp ψ) :=
   Series.comp_assoc _ _ _ hφ hψ
 
-theorem sm_zero (φ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0) : sm Y 0 φ = φ := by
-  rw [sm, pow_zero, Y.act_one, Series.id_comp _ hφ]
-
 theorem sm_comp_frob_cancel (i i' : ℕ) (φ ψ : Series A) (hφ : ∀ l, constantCoeff (φ l) = 0)
     (hψ : ∀ l, constantCoeff (ψ l) = 0) (j : ℕ)
     (h : sm Y i (φ.comp (Rigidified.frobSeries (p := p) A j)) = sm Y i' (ψ.comp (Rigidified.frobSeries (p := p) A j))) :
@@ -214,19 +211,6 @@ variable
   (θ : ∀ (B : Type) [CommRing B] [IsNoetherianRing B] [Algebra ℤ_[r] B] (ψ : (WittVector r k) →+* B) (hB : IsNilpotent (r : B)),
     M.obj B ψ hB → OmegaObj (K := ℚ_[r]) (r : ℤ_[r]) B)
   (E : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd}) →+* Matrix (Fin 2) (Fin 2) ℚ_[r])
-
-theorem theta_eta_congr {L : Type} [CommRing L] [IsNoetherianRing L] [Algebra ℤ_[r] L] {ψ₁ ψ₂ : (WittVector r k) →+* L}
-    (h : ψ₁ = ψ₂) (hL : IsNilpotent ((r : ℕ) : L)) (t : Rigidified r Φ L) :
-    θ L ψ₁ hL (η L ψ₁ hL t) = θ L ψ₂ hL (η L ψ₂ hL t) := by
-  subst h; rfl
-
-theorem isAdmissible_congr {L : Type} [CommRing L] {ψ₁ ψ₂ : (WittVector r k) →+* L} (h : ψ₁ = ψ₂) (t : Rigidified r Φ L) :
-    t.IsAdmissible ι ψ₁ ↔ t.IsAdmissible ι ψ₂ := by
-  subst h; exact Iff.rfl
-
-theorem eta_eq_congr {L : Type} [CommRing L] {ψ₁ ψ₂ : (WittVector r k) →+* L} (h : ψ₁ = ψ₂) (hL : IsNilpotent ((r : ℕ) : L))
-    (t t' : Rigidified r Φ L) (h₁ : η L ψ₁ hL t = η L ψ₁ hL t') : η L ψ₂ hL t = η L ψ₂ hL t' := by
-  subst h; exact h₁
 
 abbrev eP : Subring.centralizer (Set.range Φ.actEnd ∪ {Φ.varpiEnd}) := (r : _)
 

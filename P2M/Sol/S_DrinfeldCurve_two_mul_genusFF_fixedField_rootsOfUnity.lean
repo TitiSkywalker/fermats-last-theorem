@@ -55,13 +55,6 @@ theorem yF_ne_zero : yF q k ≠ 0 := by
   rw [h, zero_pow hq, mul_zero, mul_zero, sub_zero] at h1
   exact zero_ne_one h1
 
-theorem xF_ne_zero : xF q k ≠ 0 := by
-  intro h
-  have h1 := relF q k
-  have hq : q ≠ 0 := (Fact.out : q.Prime).ne_zero
-  rw [h, zero_pow hq, zero_mul, zero_mul, sub_zero] at h1
-  exact zero_ne_one h1
-
 noncomputable def uFF : drinfeldFunctionField q k :=
   algebraMap (CoordRing q k) (drinfeldFunctionField q k) (x q k) /
     algebraMap (CoordRing q k) (drinfeldFunctionField q k) (y q k)
@@ -75,9 +68,6 @@ theorem wFF_def : wFF q k = (yF q k)⁻¹ := rfl
 
 theorem wFF_ne_zero : wFF q k ≠ 0 := by
   rw [wFF_def]; exact inv_ne_zero (yF_ne_zero q k)
-
-theorem uFF_ne_zero : uFF q k ≠ 0 := by
-  rw [uFF_def]; exact div_ne_zero (xF_ne_zero q k) (yF_ne_zero q k)
 
 theorem xF_eq : xF q k = uFF q k / wFF q k := by
   rw [uFF_def, wFF_def, div_inv_eq_mul, div_mul_cancel₀ _ (yF_ne_zero q k)]
@@ -97,10 +87,6 @@ theorem wFF_pow : wFF q k ^ (q + 1) = uFF q k - uFF q k ^ q := by
     _ = (xF q k * yF q k ^ q - xF q k ^ q * yF q k) * (yF q k)⁻¹ ^ (q + 1) := by rw [h]
     _ = xF q k * (yF q k ^ q * (yF q k)⁻¹ ^ (q + 1)) - xF q k ^ q * (yF q k * (yF q k)⁻¹ ^ (q + 1)) := by ring
     _ = uFF q k - uFF q k ^ q := by rw [h1, h2, uFF_def, div_eq_mul_inv, mul_pow]
-
-theorem uFF_sub_pow_ne_zero : uFF q k - uFF q k ^ q ≠ 0 := by
-  rw [← wFF_pow]
-  exact pow_ne_zero _ (wFF_ne_zero q k)
 
 theorem q_add_one_le_totalDegree : q + 1 ≤ (drinfeldPoly q k - 1).totalDegree := by
   classical
@@ -189,9 +175,6 @@ noncomputable def phi : RatFunc k →ₐ[k] drinfeldFunctionField q k :=
   RatFunc.liftAlgHom (Polynomial.aeval (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k))
 
-theorem phi_injective : Function.Injective (phi q k) :=
-  RatFunc.liftAlgHom_injective _ (aeval_uFF_injective q k)
-
 theorem phi_algebraMap (p : k[X]) : phi q k (algebraMap k[X] (RatFunc k) p) = Polynomial.aeval (uFF q k) p := by
   have h := RatFunc.liftAlgHom_apply_div (Polynomial.aeval (R := k) (uFF q k))
     (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (aeval_uFF_injective q k)) p 1
@@ -209,14 +192,10 @@ theorem phi_X_sub_X_pow : phi q k (RatFunc.X - RatFunc.X ^ q) = wFF q k ^ (q + 1
 
 noncomputable scoped instance algRatFunc : Algebra (RatFunc k) (drinfeldFunctionField q k) := (phi q k).toRingHom.toAlgebra
 
-theorem algebraMap_ratFunc_eq : algebraMap (RatFunc k) (drinfeldFunctionField q k) = (phi q k).toRingHom := rfl
-
 theorem algebraMap_ratFunc_apply (f : RatFunc k) : algebraMap (RatFunc k) (drinfeldFunctionField q k) f = phi q k f := rfl
 
 scoped instance isScalarTower_ratFunc : IsScalarTower k (RatFunc k) (drinfeldFunctionField q k) :=
   AlgebraicCurve.isScalarTower_along (phi q k)
-
-theorem algebraAlong_phi_eq : AlgebraicCurve.algebraAlong (phi q k) = algRatFunc q k := rfl
 
 theorem algebraMap_coordRing_mem_adjoin (a : CoordRing q k) :
     algebraMap (CoordRing q k) (drinfeldFunctionField q k) a ∈
@@ -256,11 +235,6 @@ theorem adjoin_wFF_eq_top :
   intro z _
   obtain ⟨a, b, hb, rfl⟩ := IsFractionRing.div_surjective (A := CoordRing q k) z
   exact IntermediateField.div_mem _ (algebraMap_coordRing_mem_adjoin q k a) (algebraMap_coordRing_mem_adjoin q k b)
-
-theorem closure_range_phi_eq_top : Subfield.closure (Set.range (phi q k) ∪ {wFF q k}) = ⊤ := by
-  have h := congrArg IntermediateField.toSubfield (adjoin_wFF_eq_top q k)
-  rw [IntermediateField.adjoin_toSubfield] at h
-  exact h
 
 theorem X_sub_X_pow_ne_zero : (RatFunc.X - RatFunc.X ^ q : RatFunc k) ≠ 0 := by
   intro h
@@ -329,26 +303,12 @@ scoped instance isSeparable_ratFunc : Algebra.IsSeparable (RatFunc k) (drinfeldF
   exact Algebra.IsSeparable.of_algHom (RatFunc k) _
     (IntermediateField.topEquiv (F := RatFunc k) (E := drinfeldFunctionField q k)).symm.toAlgHom
 
-theorem finiteAlong_phi : AlgebraicCurve.FiniteAlong k (phi q k) := finiteDimensional_ratFunc q k
-
-theorem separableAlong_phi : AlgebraicCurve.SeparableAlong k (phi q k) := isSeparable_ratFunc q k
-
-theorem finrankAlong_phi : AlgebraicCurve.finrankAlong k (phi q k) = q + 1 := finrank_ratFunc q k
-
-theorem phi_isIntegral : (phi q k).toRingHom.IsIntegral := fun z =>
-  (IsIntegral.of_finite (RatFunc k) z)
-
 end Presentation
 
 section QuotientPresentation
 
 variable (q : ℕ) [Fact q.Prime] (k : Type) [Field k] [Algebra (GaloisField q 2) k] [IsAlgClosed k]
   [IsDomain (CoordRing q k)]
-
-theorem scalarOf_one' : scalarOf q k 1 = 1 := by simp [scalarOf]
-
-theorem scalarOf_mul' (ζ η : (GaloisField q 2)ˣ) : scalarOf q k (ζ * η) = scalarOf q k ζ * scalarOf q k η := by
-  simp [scalarOf]
 
 theorem scalarOf_ne_zero (ζ : (GaloisField q 2)ˣ) : scalarOf q k ζ ≠ 0 := by
   simp [scalarOf]
@@ -385,9 +345,6 @@ noncomputable def muF : rootsOfUnity (q + 1) (GaloisField q 2) →* (drinfeldFun
       ext a
       simp [IsFractionRing.algEquivOfAlgEquiv_algebraMap, map_mul]
     simpa using RingHom.congr_fun key z
-
-theorem muF_apply (ζ : rootsOfUnity (q + 1) (GaloisField q 2)) :
-    muF q k ζ = IsFractionRing.algEquivOfAlgEquiv (muAction q k ζ) := rfl
 
 theorem muF_algebraMap (ζ : rootsOfUnity (q + 1) (GaloisField q 2)) (a : CoordRing q k) :
     muF q k ζ (algebraMap (CoordRing q k) (drinfeldFunctionField q k) a) =
@@ -463,9 +420,6 @@ theorem mem_EC_iff (z : drinfeldFunctionField q k) : z ∈ EC q k C ↔ ∀ ζ �
   · rintro h σ ⟨ζ, hζ, rfl⟩
     exact h ζ hζ
 
-theorem uFF_mem_EC : uFF q k ∈ EC q k C :=
-  (mem_EC_iff q k C _).mpr fun ζ _ => muF_uFF q k ζ
-
 theorem wFF_pow_natCard_mem_EC : wFF q k ^ Nat.card C ∈ EC q k C :=
   (mem_EC_iff q k C _).mpr fun _ hζ => muF_wFF_pow_natCard q k C hζ
 
@@ -514,23 +468,9 @@ noncomputable def phiC : RatFunc k →ₐ[k] EC q k C :=
 
 @[scoped simp] theorem coe_phiC (f : RatFunc k) : (phiC q k C f : drinfeldFunctionField q k) = phi q k f := rfl
 
-theorem val_comp_phiC : (EC q k C).val.comp (phiC q k C) = phi q k := rfl
-
-theorem phiC_X : phiC q k C RatFunc.X = ⟨uFF q k, uFF_mem_EC q k C⟩ :=
-  Subtype.ext (phi_X q k)
-
-theorem phiC_injective : Function.Injective (phiC q k C) := fun a b h =>
-  phi_injective q k (congrArg Subtype.val h)
-
 noncomputable def cC : EC q k C := ⟨wFF q k ^ Nat.card C, wFF_pow_natCard_mem_EC q k C⟩
 
 @[scoped simp] theorem coe_cC : (cC q k C : drinfeldFunctionField q k) = wFF q k ^ Nat.card C := rfl
-
-theorem cC_ne_zero : cC q k C ≠ 0 := by
-  intro h
-  have := congrArg Subtype.val h
-  rw [coe_cC, ZeroMemClass.coe_zero] at this
-  exact pow_ne_zero _ (wFF_ne_zero q k) this
 
 theorem phiC_X_sub_X_pow : phiC q k C (RatFunc.X - RatFunc.X ^ q) = cC q k C ^ ((q + 1) / Nat.card C) := by
   apply Subtype.ext
@@ -563,8 +503,6 @@ theorem finiteAlong_phiC : AlgebraicCurve.FiniteAlong k (phiC q k C) := finiteDi
 theorem separableAlong_phiC : AlgebraicCurve.SeparableAlong k (phiC q k C) := isSeparable_ratFunc_EC q k C
 
 theorem finrankAlong_phiC : AlgebraicCurve.finrankAlong k (phiC q k C) = (q + 1) / Nat.card C := finrank_ratFunc_EC q k C
-
-theorem phiC_isIntegral : (phiC q k C).toRingHom.IsIntegral := fun z => IsIntegral.of_finite (RatFunc k) z
 
 theorem isCoprime_q_div_natCard : IsCoprime (q : ℤ) (((q + 1) / Nat.card C : ℕ) : ℤ) := by
   rw [Nat.isCoprime_iff_coprime]

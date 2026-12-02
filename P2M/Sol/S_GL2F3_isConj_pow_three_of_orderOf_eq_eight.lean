@@ -46,36 +46,6 @@ theorem isConj_pow_three_of_orderOf_eq_eight (g : GL (Fin 2) (ZMod 3)) (hg : ord
   rw [Units.val_pow_eq_pow_val]
   exact hXM
 
-theorem not_isConj_pow_five_of_orderOf_eq_eight (g : GL (Fin 2) (ZMod 3)) (hg : orderOf g = 8) :
-    ¬ IsConj g (g ^ 5) := by
-  have h4 := coe_pow_four_eq_neg_one g hg
-  have e : (g : M2) = !![(g : M2) 0 0, (g : M2) 0 1; (g : M2) 1 0, (g : M2) 1 1] := Matrix.eta_fin_two _
-  have hk := (key ((g : M2) 0 0) ((g : M2) 0 1) ((g : M2) 1 0) ((g : M2) 1 1)).1 (by rw [← e]; exact h4)
-  obtain ⟨-, -, htr⟩ := hk
-  rw [← e] at htr
-  intro hc
-  obtain ⟨c, hc⟩ := isConj_iff.mp hc
-
-  have h5 : ((g ^ 5 : GL (Fin 2) (ZMod 3)) : M2) = -(g : M2) := by
-    rw [Units.val_pow_eq_pow_val, pow_succ, h4]; simp
-  have htr' : Matrix.trace ((g : M2)) = Matrix.trace (((g ^ 5 : GL (Fin 2) (ZMod 3)) : M2)) := by
-    rw [← hc]
-    simp only [Units.val_mul]
-    rw [Matrix.trace_mul_cycle, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.one_mul]
-  rw [h5, Matrix.trace_neg] at htr'
-  apply htr
-  have h2 : (2 : ZMod 3) * Matrix.trace (g : M2) = 0 := by rw [two_mul]; nth_rw 1 [htr']; ring
-  have h2u : (2 : ZMod 3) ≠ 0 := by decide
-  exact (mul_eq_zero.mp h2).resolve_left h2u
-
-theorem card_centralizer_of_orderOf_eq_eight (g : GL (Fin 2) (ZMod 3)) (hg : orderOf g = 8)
-    (hle : Subgroup.centralizer ({g} : Set (GL (Fin 2) (ZMod 3))) ≤ Subgroup.zpowers g) :
-    Nat.card (Subgroup.centralizer ({g} : Set (GL (Fin 2) (ZMod 3)))) = 8 := by
-  have heq : Subgroup.centralizer ({g} : Set (GL (Fin 2) (ZMod 3))) = Subgroup.zpowers g := by
-    refine le_antisymm hle ?_
-    rw [Subgroup.zpowers_le, Subgroup.mem_centralizer_singleton_iff]
-  rw [heq, Nat.card_zpowers, hg]
-
 end FltWs24.GL2F3
 
 theorem solution (g : GL (Fin 2) (ZMod 3))

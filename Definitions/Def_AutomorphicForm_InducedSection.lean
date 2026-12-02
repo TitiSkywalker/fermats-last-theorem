@@ -29,15 +29,6 @@ theorem chiDet_mul (χ : (AdeleRing R K)ˣ →* ℂˣ) (x y : AdelicGL2 R K) :
   unfold chiDet
   rw [map_mul, map_mul, Units.val_mul]
 
-theorem isInducedSection_chiDet (χ : (AdeleRing R K)ˣ →* ℂˣ) :
-    IsInducedSection R K χ χ (chiDet R K χ) := by
-  intro b hb g
-  rw [chiDet_mul]
-  congr 1
-  show chiDet R K χ b = _
-  unfold chiDet
-  rw [det_borel_eq_diag_mul hb, map_mul, Units.val_mul]
-
 def inducedSectionSubmodule (χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ) :
     Submodule ℂ (AdelicGL2 R K → ℂ) where
   carrier := {φ | IsInducedSection R K χ₁ χ₂ φ}
@@ -67,11 +58,6 @@ theorem IsInducedSection.rightTranslate {χ₁ χ₂ : (AdeleRing R K)ˣ →* �
   intro b hb g
   show φ (b * g * h) = _
   rw [mul_assoc, hφ b hb (g * h)]
-
-theorem rightTranslate_mem_inducedSectionSubmodule {χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ}
-    {φ : AdelicGL2 R K → ℂ} (hφ : φ ∈ inducedSectionSubmodule χ₁ χ₂) (h : AdelicGL2 R K) :
-    (fun g => φ (g * h)) ∈ inducedSectionSubmodule χ₁ χ₂ :=
-  IsInducedSection.rightTranslate hφ h
 
 theorem isInducedSection_unipotent_mul {χ₁ χ₂ : (AdeleRing R K)ˣ →* ℂˣ}
     {φ : AdelicGL2 R K → ℂ} (hφ : IsInducedSection R K χ₁ χ₂ φ) (x : AdeleRing R K)

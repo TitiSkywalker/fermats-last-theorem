@@ -70,12 +70,6 @@ theorem hasConductorExponentAt_one_zero :
     HasConductorExponentAt K v (1 : (v.adicCompletion K)ˣ →* ℂˣ) 0 :=
   (hasConductorExponentAt_zero_iff K v).mpr fun _ _ => rfl
 
-theorem not_hasConductorExponentAt_one_succ (c : ℕ) :
-    ¬ HasConductorExponentAt K v (1 : (v.adicCompletion K)ˣ →* ℂˣ) (c + 1) := by
-  rintro ⟨-, hmin⟩
-  obtain ⟨u, -, hne⟩ := hmin c (Nat.lt_succ_self c)
-  exact hne rfl
-
 def conductorExponentAt (χ : (v.adicCompletion K)ˣ →* ℂˣ) : ℕ :=
   sInf {c | HasConductorExponentAt K v χ c}
 
@@ -141,12 +135,6 @@ theorem localEpsilonAt_of_not_hasConductorExponentAt_zero (μ : Measure (v.adicC
     rwa [MonoidHom.inv_apply, inv_eq_one] at this
   rw [localEpsilonAt, localLFactorAt_of_not_hasConductorExponentAt_zero K v hχ,
     localLFactorAt_of_not_hasConductorExponentAt_zero K v hχ', mul_one, div_one]
-
-theorem localEpsilonAt_eq_zero_of_localZeta_eq_zero {μ : Measure (v.adicCompletion K)}
-    {ψ : AddChar (v.adicCompletion K) ℂ} {f : v.adicCompletion K → ℂ}
-    {χ : (v.adicCompletion K)ˣ →* ℂˣ} {s : ℂ} (h : localZeta μ f χ s = 0) :
-    localEpsilonAt K v μ ψ f χ s = 0 := by
-  rw [localEpsilonAt, localGammaAt_eq_zero_of_localZeta_eq_zero h, zero_mul, zero_div]
 
 end Epsilon
 

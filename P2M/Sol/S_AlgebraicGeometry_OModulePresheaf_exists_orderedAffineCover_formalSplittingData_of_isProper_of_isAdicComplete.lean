@@ -231,9 +231,6 @@ noncomputable def gres {W W' : P.affineOpens} (h : W'.1 ≤ W.1) (r : ℕ) : (Fi
   map_zero' := funext fun _ => map_zero _
   map_add' v w := funext fun i => map_add _ _ _
 
-theorem gres_apply {W W' : P.affineOpens} (h : W'.1 ≤ W.1) (r : ℕ) (v : Fin r → RW W) (i : Fin r) :
-    gres h r v i = (P.presheaf.map (homOfLE h).op).hom (v i) := rfl
-
 theorem gres_smul {W W' : P.affineOpens} (h : W'.1 ≤ W.1) (r : ℕ) (a : RW W) (v : Fin r → RW W) :
     gres h r (a • v) = (P.presheaf.map (homOfLE h).op).hom a • gres h r v :=
   funext fun i => by

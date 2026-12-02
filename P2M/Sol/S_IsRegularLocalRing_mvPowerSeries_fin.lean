@@ -239,14 +239,6 @@ end IsEmpty
 
 section Noetherian
 
-theorem isNoetherianRing_fin (R : Type*) [CommRing R] [IsNoetherianRing R] (n : ℕ) :
-    IsNoetherianRing (MvPowerSeries (Fin n) R) := by
-  induction n with
-  | zero =>
-    exact isNoetherianRing_of_ringEquiv R (isEmptyRingEquiv (Fin 0) R).symm
-  | succ n ih =>
-    exact isNoetherianRing_of_ringEquiv _ (finSuccRingEquiv R n).symm
-
 end Noetherian
 
 end MvPowerSeries
@@ -287,11 +279,6 @@ lemma quotSpanXEquiv_mk (f : R⟦X⟧) :
     quotSpanXEquiv (Ideal.Quotient.mk _ f) = constantCoeff f := by
   simp only [quotSpanXEquiv, RingEquiv.trans_apply, Ideal.quotEquivOfEq]
   rfl
-
-lemma smul_top_eq_span_X :
-    (X : R⟦X⟧) • (⊤ : Ideal R⟦X⟧) = Ideal.span {(X : R⟦X⟧)} := by
-  rw [← Submodule.ideal_span_singleton_smul]
-  simp
 
 section IsLocalRing
 

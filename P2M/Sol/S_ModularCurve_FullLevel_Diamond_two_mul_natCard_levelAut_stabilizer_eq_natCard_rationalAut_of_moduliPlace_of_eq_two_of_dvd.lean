@@ -127,19 +127,6 @@ theorem relabel_eq_of_eq_one {A : Type u} [CommRing A] {T : Type u} [CommRing T]
   simp only at hP hQ
   rw [hP, hQ, zlinComb_one_one, zlinComb_one_one]
 
-theorem eq_of_eq_one {A : Type u} [CommRing A] {T : Type u} [CommRing T] [Algebra A T]
-    (𝒢 : GroupLaws A) (x x' : RawDrinfeldPair T) (hΔ : IsUnit x.curve.Δ) (hΔ' : IsUnit x'.curve.Δ)
-    (hc : x'.curve = x.curve)
-    (hP : x.P = (𝒢 T x.curve hΔ).one (𝟙 _)) (hQ : x.Q = (𝒢 T x.curve hΔ).one (𝟙 _))
-    (hP' : x'.P = (𝒢 T x'.curve hΔ').one (𝟙 _)) (hQ' : x'.Q = (𝒢 T x'.curve hΔ').one (𝟙 _)) :
-    x' = x := by
-  obtain ⟨c, P, Q⟩ := x
-  obtain ⟨c', P', Q'⟩ := x'
-  simp only at hc
-  subst hc
-  simp only at hP hQ hP' hQ'
-  rw [hP, hQ, hP', hQ']
-
 theorem isGamma1Point_variableChange {A : Type u} [CommRing A] {W : WeierstrassCurve A} {ℓ : ℕ}
     {D : ModularCurve.LevelPData A} (h : ModularCurve.IsGamma1Point W ℓ D) (C : WeierstrassCurve.VariableChange A) :
     ModularCurve.IsGamma1Point (C • W) ℓ (D.variableChange C) where
@@ -164,9 +151,6 @@ theorem inv_apply_11 (A : SL(2, ℤ)) : (A⁻¹) 1 1 = A 0 0 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; rfl
 
 theorem inv_apply_00 (A : SL(2, ℤ)) : (A⁻¹) 0 0 = A 1 1 := by
-  rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; rfl
-
-theorem inv_apply_10 (A : SL(2, ℤ)) : (A⁻¹) 1 0 = -A 1 0 := by
   rw [Matrix.SpecialLinearGroup.coe_inv, Matrix.adjugate_fin_two]; rfl
 
 theorem lowerLeft_mod {M' ℓ : ℕ} (hℓ : ℓ ∣ M') {γ : SL(2, ℤ)} (hγ : γ ∈ CongruenceSubgroup.Gamma0 M') :
@@ -210,56 +194,6 @@ theorem exists_emb (k₀ : IntermediateField ℚ (AlgebraicClosure ℚ)) (m : �
   rw [← Algebra.IsAlgebraic.range_eval_eq_rootSet_minpoly ℂ ξ] at hroot
   obtain ⟨ψ, hψ⟩ := hroot
   exact ⟨ψ.toRingHom, hψ⟩
-
-def negVC {R : Type u} [CommRing R] (W : WeierstrassCurve R) : WeierstrassCurve.VariableChange R := ⟨-1, 0, -W.a₁, -W.a₃⟩
-
-theorem negVC_u {R : Type u} [CommRing R] (W : WeierstrassCurve R) : (((negVC W).u⁻¹ : Rˣ) : R) = -1 := by
-  simp [negVC]
-
-theorem negVC_smul {R : Type u} [CommRing R] (W : WeierstrassCurve R) : negVC W • W = W := by
-  have hu := negVC_u W
-  ext <;> simp only [WeierstrassCurve.variableChange_a₁, WeierstrassCurve.variableChange_a₂, WeierstrassCurve.variableChange_a₃,
-      WeierstrassCurve.variableChange_a₄, WeierstrassCurve.variableChange_a₆, hu] <;> simp [negVC] <;> ring
-
-theorem kernelVariableChangeDeg_negVC {R : Type u} [CommRing R] (W : WeierstrassCurve R) (d : ℕ) (h : Polynomial R) :
-    ModularCurve.kernelVariableChangeDeg (negVC W) d h = h := by
-  unfold ModularCurve.kernelVariableChangeDeg
-  rw [negVC_u]
-  have hu : ((((negVC W).u : Rˣ) : R)) = -1 := by simp [negVC]
-  have hr : (negVC W).r = 0 := rfl
-  rw [hu, hr]
-  simp [Even.neg_one_pow ⟨d, (two_mul d)⟩]
-
-theorem variableChange_negVC_xP {R : Type u} [CommRing R] (W : WeierstrassCurve R) (D : ModularCurve.LevelPData R) :
-    (D.variableChange (negVC W)).xP = D.xP := by
-  rw [ModularCurve.LevelPData.variableChange_xP, negVC_u]; simp [negVC]
-
-theorem variableChange_negVC_yP {R : Type u} [CommRing R] (W : WeierstrassCurve R) (D : ModularCurve.LevelPData R) :
-    (D.variableChange (negVC W)).yP = W.toAffine.negY D.xP D.yP := by
-  rw [ModularCurve.LevelPData.variableChange_yP, negVC_u, WeierstrassCurve.Affine.negY]; simp [negVC]; ring
-
-theorem act_negVC_eq_of_eq_one {A : Type} [CommRing A] (𝒢 : GroupLaws A) (h𝒢 : 𝒢.IsChordTangent) (h𝒢O : 𝒢.IsOriginIdentity)
-    (q : ℕ) (𝒯 : LevelTransport A 𝒢 q) (h𝒯 : 𝒯.IsSectionTransport)
-    (hVC : ∀ (T : Type) [CommRing T] [Algebra A T] (W : WeierstrassCurve.Projective T) (C : WeierstrassCurve.VariableChange T),
-      ∃ (φ : projModelGradingCR W →+*ᵍ projModelGradingCR (C • W))
-        (_ : HomogeneousIdeal.irrelevant (projModelGradingCR (C • W)) ≤ (HomogeneousIdeal.irrelevant (projModelGradingCR W)).map φ),
-        IsVariableChangeHom W C φ)
-    (K : Type) [Field K] [Algebra A K] (x : RawDrinfeldPair K) (hΔ : IsUnit x.curve.Δ)
-    (hP : x.P = (𝒢 K x.curve hΔ).one (𝟙 _)) (hQ : x.Q = (𝒢 K x.curve hΔ).one (𝟙 _)) :
-    𝒯.act ⟨-1, 0, -x.curve.a₁, -x.curve.a₃⟩ x = x := by
-  obtain ⟨hc, hP', hQ'⟩ := LevelTransport.exists_act_neg_comp_eqToHom_eq_inv 𝒢 h𝒢 h𝒢O q 𝒯 h𝒯 hVC K x hΔ
-  rw [hP, StabH1.inv_one] at hP'
-  rw [← hP] at hP'
-  rw [hQ, StabH1.inv_one] at hQ'
-  rw [← hQ] at hQ'
-  generalize hz : 𝒯.act ⟨-1, 0, -x.curve.a₁, -x.curve.a₃⟩ x = z at hc hP' hQ'
-  obtain ⟨c', P', Q'⟩ := z
-  simp only at hc
-  subst hc
-  simp only [eqToHom_refl, Category.comp_id] at hP' hQ'
-  have eP : P' = x.P := Subtype.ext hP'
-  have eQ : Q' = x.Q := Subtype.ext hQ'
-  rw [eP, eQ]
 
 end StabH1
 

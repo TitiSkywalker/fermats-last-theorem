@@ -87,37 +87,6 @@ theorem nsmul_mem_rationalHomSet [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsEllip
     c • α ∈ rationalHomSet k W₁ W₂ := by
   rw [← natCast_zsmul]; exact zsmul_mem_rationalHomSet hα c
 
-theorem eq_zero_of_finite_range [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) (hfin : (Set.range α).Finite) :
-    α = 0 := by
-  by_contra hα0
-  have hsurj := WeierstrassCurve.surjective_of_mem_rationalHomSet k hα hα0
-  haveI := infinite_point (k := k) W₂
-  rw [hsurj.range_eq] at hfin
-  exact Set.infinite_univ hfin
-
-theorem finite_torsion [IsAlgClosed k] (W : WeierstrassCurve F) [W.IsElliptic] {n : ℕ} (hn : n ≠ 0)
-    (hnk : (n : k) ≠ 0) : {P : Pt k W | (n : ℤ) • P = 0}.Finite := by
-  have hcard : Nat.card (Submodule.torsionBy ℤ (Pt k W) (n : ℤ)) = n ^ 2 :=
-    WeierstrassCurve.card_torsion_of_isAlgClosed (K := k) W hnk
-  haveI : Finite (Submodule.torsionBy ℤ (Pt k W) (n : ℤ)) := by
-    refine Nat.finite_of_card_ne_zero ?_
-    rw [hcard]; exact pow_ne_zero 2 hn
-  have : {P : Pt k W | (n : ℤ) • P = 0} = ((Submodule.torsionBy ℤ (Pt k W) (n : ℤ)) : Set (Pt k W)) := by
-    ext P; exact (Submodule.mem_torsionBy_iff _ _).symm
-  rw [this]
-  exact Set.toFinite _
-
-theorem eq_zero_of_nsmul_eq_zero [IsAlgClosed k] [W₁.IsElliptic] [W₂.IsElliptic]
-    {α : Pt k W₁ →+ Pt k W₂} (hα : α ∈ rationalHomSet k W₁ W₂) {n : ℕ} (hn : n ≠ 0)
-    (hnk : (n : k) ≠ 0) (h : n • α = 0) : α = 0 := by
-  refine eq_zero_of_finite_range hα ((finite_torsion W₂ hn hnk).subset ?_)
-  rintro _ ⟨P, rfl⟩
-  have := DFunLike.congr_fun h P
-  rw [AddMonoidHom.nsmul_apply, AddMonoidHom.zero_apply] at this
-  change (n : ℤ) • α P = 0
-  rw [natCast_zsmul]; exact this
-
 theorem exists_ne_zero_smul_eq_zero [IsAlgClosed k] (W : WeierstrassCurve F) [W.IsElliptic]
     {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓk : (ℓ : k) ≠ 0) :
     ∃ Q : Pt k W, Q ≠ 0 ∧ (ℓ : ℤ) • Q = 0 := by
@@ -263,11 +232,6 @@ def homGrp (W X₀ : WeierstrassCurve κ) [W.IsElliptic] [X₀.IsElliptic] : Add
 
 variable {X₀ W : WeierstrassCurve κ} [X₀.IsElliptic] [W.IsElliptic]
 
-theorem mem_homGrp {ρ : Pt κ W →+ Pt κ X₀} : ρ ∈ homGrp W X₀ ↔ ρ ∈ rationalHomSet κ W X₀ := Iff.rfl
-
-theorem closure_rationalHomSet : AddSubgroup.closure (rationalHomSet κ W X₀) = homGrp W X₀ :=
-  le_antisymm ((AddSubgroup.closure_le _).mpr fun _ h => h) fun _ h => AddSubgroup.subset_closure h
-
 structure IsLatticeFrame (Λ : Submodule ℤ ℍ[ℚ, a, b])
     (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]) (χ : Pt κ X₀ →+ Pt κ W) (d : (ℍ[ℚ, a, b])ˣ)
     (J₀ : Submodule ℤ ℍ[ℚ, a, b]) : Prop where
@@ -309,21 +273,6 @@ theorem theta_compEnd_eq (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a,
 
 variable {Λ : Submodule ℤ ℍ[ℚ, a, b]} {θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]} {χ : Pt κ X₀ →+ Pt κ W}
   {d : (ℍ[ℚ, a, b])ˣ} {J₀ : Submodule ℤ ℍ[ℚ, a, b]}
-
-theorem IsLatticeFrame.compEnd_injective (hF : IsLatticeFrame Λ θ χ d J₀) : Function.Injective (compEnd hF.mem) := by
-  intro ρ ρ' h
-  have h2 := congrArg (fun e : ↥(rationalEndSubring κ X₀) => (e : AddMonoid.End (Pt κ X₀))) h
-  simp only [coe_compEnd] at h2
-  apply Subtype.ext
-  ext Q
-  obtain ⟨P, rfl⟩ := WeierstrassCurve.surjective_of_mem_rationalHomSet κ hF.mem hF.ne_zero Q
-  exact DFunLike.congr_fun h2 P
-
-theorem IsLatticeFrame.tr_injective (hF : IsLatticeFrame Λ θ χ d J₀) : Function.Injective (tr θ hF.mem d) := by
-  intro ρ ρ' h
-  rw [tr_apply, tr_apply] at h
-  have h1 := star_injective ((Units.mul_right_inj _).mp h)
-  exact hF.compEnd_injective (hF.inj h1)
 
 theorem IsLatticeFrame.range_tr (hF : IsLatticeFrame Λ θ χ d J₀) :
     Set.range (tr θ hF.mem d) = (J₀ : Set ℍ[ℚ, a, b]) := by
@@ -374,9 +323,6 @@ def ann (X₀ : WeierstrassCurve κ) [X₀.IsElliptic] (U : AddSubgroup (Pt κ W
     change (-u) P = 0
     rw [AddMonoidHom.neg_apply, show u P = 0 from hu.2 hP, neg_zero]⟩
 
-theorem mem_ann {U : AddSubgroup (Pt κ W)} {ρ : Pt κ W →+ Pt κ X₀} :
-    ρ ∈ ann X₀ U ↔ ρ ∈ rationalHomSet κ W X₀ ∧ U ≤ ρ.ker := Iff.rfl
-
 def modOf (θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]) {χ : Pt κ X₀ →+ Pt κ W} (hχ : χ ∈ rationalHomSet κ X₀ W)
     (d : (ℍ[ℚ, a, b])ˣ) (J : Submodule ℤ ℍ[ℚ, a, b]) : AddSubgroup (Pt κ W →+ Pt κ X₀) :=
   ((J.toAddSubgroup).comap (tr θ hχ d)).map (homGrp W X₀).subtype
@@ -401,9 +347,6 @@ def jker (ℓ : ℕ) (M : AddSubgroup (Pt κ W →+ Pt κ X₀)) : AddSubgroup (
   zero_mem' := ⟨smul_zero _, fun μ _ => map_zero μ⟩
   add_mem' {P Q} hP hQ := ⟨by rw [smul_add, hP.1, hQ.1, add_zero], fun μ hμ => by rw [map_add, hP.2 μ hμ, hQ.2 μ hμ, add_zero]⟩
   neg_mem' {P} hP := ⟨by rw [smul_neg, hP.1, neg_zero], fun μ hμ => by rw [map_neg, hP.2 μ hμ, neg_zero]⟩
-
-theorem mem_jker {ℓ : ℕ} {M : AddSubgroup (Pt κ W →+ Pt κ X₀)} {P : Pt κ W} :
-    P ∈ jker ℓ M ↔ (ℓ : ℤ) • P = 0 ∧ ∀ μ ∈ M, μ P = 0 := Iff.rfl
 
 theorem natCard_jker_cast_ne_zero {ℓ : ℕ} (hℓ : ℓ.Prime) (hℓκ : (ℓ : κ) ≠ 0) (M : AddSubgroup (Pt κ W →+ Pt κ X₀)) :
     ((Nat.card (jker (X₀ := X₀) ℓ M) : ℕ) : κ) ≠ 0 := by
@@ -446,14 +389,6 @@ variable {a b : ℚ}
 variable {X₀ W : WeierstrassCurve κ} [X₀.IsElliptic] [W.IsElliptic]
 variable {Λ : Submodule ℤ ℍ[ℚ, a, b]} {θ : ↥(rationalEndSubring κ X₀) →+* ℍ[ℚ, a, b]}
   {χ : Pt κ X₀ →+ Pt κ W} {d : (ℍ[ℚ, a, b])ˣ} {J₀ : Submodule ℤ ℍ[ℚ, a, b]}
-
-theorem nsmul_id_ne_zero (W : WeierstrassCurve κ) [W.IsElliptic] {ℓ : ℕ} (hℓ : ℓ ≠ 0) (hℓκ : (ℓ : κ) ≠ 0) :
-    (ℓ • AddMonoidHom.id (Pt κ W)) ≠ 0 := by
-  intro h
-  have h0 := eq_zero_of_nsmul_eq_zero (id_mem_rationalHomSet κ W) hℓ hℓκ h
-  haveI := infinite_point (k := κ) W
-  obtain ⟨P, hP⟩ := exists_ne (0 : Pt κ W)
-  exact hP (by simpa using DFunLike.congr_fun h0 P)
 
 theorem IsLatticeFrame.modOf_props (hF : IsLatticeFrame Λ θ χ d J₀) {ℓ : ℕ} {J : Submodule ℤ ℍ[ℚ, a, b]}
     (hJ2 : ∀ z ∈ J₀, (ℓ : ℤ) • z ∈ J) (hJmul : ∀ z ∈ J, ∀ μ ∈ Λ, z * μ ∈ J) :

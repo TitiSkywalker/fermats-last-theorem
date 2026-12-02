@@ -203,16 +203,6 @@ theorem alForm_add (f g : ModularForm (Γt M H ℓ) k) :
   simp only [alForm_apply, ModularForm.coe_add, SlashAction.add_slash, Pi.add_apply,
     ModularForm.add_apply]
 
-theorem alForm_smul (c : ℂ) (f : ModularForm (Γt M H ℓ) k) :
-    ⇑(alForm γ hγ hγℓ (c • f)) = c • ⇑(alForm γ hγ hγℓ f) := by
-  funext τ
-  simp only [coe_alForm, ModularForm.IsGLPos.coe_smul, ModularForm.SL_smul_slash, Pi.smul_apply]
-
-theorem alForm_neg (f : ModularForm (Γt M H ℓ) k) :
-    ⇑(alForm γ hγ hγℓ (-f)) = -⇑(alForm γ hγ hγℓ f) := by
-  funext τ
-  simp only [coe_alForm, ModularForm.coe_neg, SlashAction.neg_slash, Pi.neg_apply]
-
 theorem alForm_zero : alForm γ hγ hγℓ (0 : ModularForm (Γt M H ℓ) k) = 0 := by
   ext τ; simp [alForm_apply]
 
@@ -275,8 +265,6 @@ theorem γ₁_mem_Gamma1 : d.γ₁ ∈ Gamma1 M := by
 
 theorem dvd_γ₁ : (ℓ : ℤ) ∣ d.γ₁ 1 1 := ⟨d.w₀, rfl⟩
 theorem dvd_γ₁' : (ℓ : ℤ) ∣ d.γ₁' 1 1 := ⟨1, by simp⟩
-
-theorem γ₄_00_zmod : ((d.γ₄ 0 0 : ℤ) : ZMod M) = (ℓ : ZMod M) := by simp
 
 theorem rel_real : (ℓ : ℝ) * d.w₀ - M * d.y = 1 := by exact_mod_cast d.rel
 
@@ -453,20 +441,11 @@ theorem qC_smul {k : ℤ} (c : ℂ) (f : ModularForm (Γt M H ℓ) k) : qC (c �
   rw [qC, qC, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_top c f,
     ← HahnSeries.ofPowerSeries_C, ← map_mul, PowerSeries.smul_eq_C_mul]
 
-theorem qC_neg {k : ℤ} (f : ModularForm (Γt M H ℓ) k) : qC (-⇑f) = -qC f := by
-  rw [qC, qC, ModularForm.qExpansion_neg one_pos one_mem_strictPeriods_top f, map_neg]
-
 theorem qC_eq_zero_iff {k : ℤ} (f : ModularForm (Γt M H ℓ) k) : qC f = 0 ↔ f = 0 := by
   rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_top f]
   exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
 
-theorem qC_eq_zero_iff_bot {k : ℤ} (f : ModularForm (Γb M H) k) : qC f = 0 ↔ f = 0 := by
-  rw [qC, ← ModularForm.qExpansion_eq_zero_iff one_pos one_mem_strictPeriods_bot f]
-  exact map_eq_zero_iff _ HahnSeries.ofPowerSeries_injective
-
 theorem qC_zero : qC (0 : ℍ → ℂ) = 0 := by rw [qC, qExpansion_zero, map_zero]
-
-theorem qC_one : qC (1 : ℍ → ℂ) = 1 := by rw [qC, qExpansion_one, map_one]
 
 abbrev ιC : LaurentSeries ℚ →+* LaurentSeries ℂ := coeffMap (algebraMap ℚ ℂ)
 
@@ -498,10 +477,6 @@ theorem ne_zero_of_intSeriesC_ne_zero {k : ℤ} {g : ModularForm (Γt M H ℓ) k
 
 theorem intSeriesC_add' {K : Type*} [Field K] (p p' : PowerSeries ℤ) :
     intSeriesC K (p + p') = intSeriesC K p + intSeriesC K p' := by
-  simp [intSeriesC]
-
-theorem intSeriesC_neg' {K : Type*} [Field K] (p : PowerSeries ℤ) :
-    intSeriesC K (-p) = -intSeriesC K p := by
   simp [intSeriesC]
 
 theorem intSeriesC_C_mul (K : Type*) [Field K] (n : ℤ) (p : PowerSeries ℤ) :
@@ -539,13 +514,6 @@ theorem add_mem_ratios {a b : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ 
     exact (ModularForm.qExpansion_mul_coe one_pos hΓ g₁ g₂).symm
   · rw [intSeriesC_mul]; exact mul_ne_zero hg₁0 hg₂0
   · rw [intSeriesC_add', intSeriesC_mul, intSeriesC_mul, intSeriesC_mul, div_add_div _ _ hg₁0 hg₂0]
-
-theorem neg_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : -a ∈ intFormRatiosC ℚ Γ := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl⟩ := ha
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos hΓ f).symm
-  · rw [intSeriesC_neg', neg_div]
 
 omit hΓ in
 theorem inv_mem_ratios {a : LaurentSeries ℚ} (ha : a ∈ intFormRatiosC ℚ Γ) : a⁻¹ ∈ intFormRatiosC ℚ Γ := by
@@ -768,15 +736,6 @@ theorem IsImg.add {x₁ y₁ x₂ y₂ : LaurentSeries ℚ} (h₁ : IsImg H γ h
       alForm_mul_apply, qC_mul, qC_mul, qC_mul, map_add, ← hy₁, ← hy₂]
     ring
 
-theorem IsImg.neg {x y : LaurentSeries ℚ} (h : IsImg H γ hγ hγℓ x y) : IsImg H γ hγ hγℓ (-x) (-y) := by
-  obtain ⟨k, f, g, pf, pg, hf, hg, hg0, rfl, hy⟩ := h
-  refine ⟨k, -f, g, -pf, pg, ?_, hg, hg0, ?_, ?_⟩
-  · rw [IsIntegralQExp, map_neg, hf, ModularForm.coe_neg]
-    exact (ModularForm.qExpansion_neg one_pos one_mem_strictPeriods_top f).symm
-  · rw [intSeriesC_neg', neg_div]
-  · rw [alForm_neg, qC_neg, map_neg, ← hy]
-    ring
-
 omit [NeZero ℓ] in
 theorem isIntegralQExp_one' :
     IsIntegralQExp ((1 : ModularForm (Γt M H ℓ) 0) : ℍ → ℂ) 1 := by
@@ -902,9 +861,6 @@ def σAlgEquiv : xHTopFunctionFieldC ℚ M H (M * ℓ) ≃ₐ[ℚ] xHTopFunction
     have := RingHom.ext_rat ((σHom hq hW).comp (algebraMap ℚ (xHTopFunctionFieldC ℚ M H (M * ℓ))))
       (algebraMap ℚ (xHTopFunctionFieldC ℚ M H (M * ℓ)))
     exact congrFun (congrArg DFunLike.coe this) c
-
-theorem σAlgEquiv_apply (x : xHTopFunctionFieldC ℚ M H (M * ℓ)) :
-    σAlgEquiv hq hW hq' hW' x = σHom hq hW x := rfl
 
 theorem isImg_σAlgEquiv (x : xHTopFunctionFieldC ℚ M H (M * ℓ)) :
     IsImg H γ hγ hγℓ (x : LaurentSeries ℚ) (σAlgEquiv hq hW hq' hW' x) :=

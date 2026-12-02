@@ -179,50 +179,6 @@ section ChartTransport
 
 variable {A : Type u} [CommRing A] {K K' : Type u} [Field K] [Field K'] [Algebra A K] [Algebra A K']
 
-theorem isIntegral_adjoin_map (τ : K →ₐ[A] K') (t b : K)
-    (hb : IsIntegral (Algebra.adjoin A ({t} : Set K)) b) :
-    IsIntegral (Algebra.adjoin A ({τ t} : Set K')) (τ b) := by
-  have hmap : (Algebra.adjoin A ({t} : Set K)).map τ = Algebra.adjoin A {τ t} := by
-    rw [AlgHom.map_adjoin, Set.image_singleton]
-  let φ : Algebra.adjoin A ({t} : Set K) →+* Algebra.adjoin A ({τ t} : Set K') :=
-    { toFun := fun s => ⟨τ s, by rw [← hmap]; exact Subalgebra.mem_map.mpr ⟨s, s.2, rfl⟩⟩
-      map_one' := by ext; simp
-      map_mul' := fun a b => by ext; simp
-      map_zero' := by ext; simp
-      map_add' := fun a b => by ext; simp }
-  exact hb.map_of_comp_eq φ τ.toRingHom (by ext s; rfl)
-
-theorem map_mem_chartAlg_singleton (τ : K →ₐ[A] K') (t : K) {b : K} (hb : b ∈ chartAlg A K {t}) :
-    τ b ∈ chartAlg A K' {τ t} :=
-  (mem_chartAlg_iff A K').2 (isIntegral_adjoin_map τ t b ((mem_chartAlg_iff A K).1 hb))
-
-noncomputable def chartAlgFinEquiv (e : K ≃ₐ[A] K') (j : K) (j' : K') (hj : e j = j') [Fact (j ≠ 0)] [Fact (j' ≠ 0)] :
-    ↥(chartAlgFin A K j) ≃+* ↥(chartAlgFin A K' j') where
-  toFun b := ⟨e b, by rw [← hj]; exact map_mem_chartAlg_singleton e.toAlgHom j b.2⟩
-  invFun b' := ⟨e.symm b', by
-    have := map_mem_chartAlg_singleton e.symm.toAlgHom j' b'.2
-    rwa [show e.symm.toAlgHom j' = j from by rw [← hj]; exact e.symm_apply_apply j] at this⟩
-  left_inv b := Subtype.ext (e.symm_apply_apply _)
-  right_inv b' := Subtype.ext (e.apply_symm_apply _)
-  map_mul' a b := Subtype.ext (map_mul e _ _)
-  map_add' a b := Subtype.ext (map_add e _ _)
-
-theorem coe_chartAlgFinEquiv (e : K ≃ₐ[A] K') (j : K) (j' : K') (hj : e j = j') [Fact (j ≠ 0)] [Fact (j' ≠ 0)]
-    (b : ↥(chartAlgFin A K j)) : ((chartAlgFinEquiv e j j' hj b : ↥(chartAlgFin A K' j')) : K') = e (b : K) := rfl
-
-noncomputable def chartAlgInfEquiv (e : K ≃ₐ[A] K') (j : K) (j' : K') (hj : e j = j') [Fact (j ≠ 0)] [Fact (j' ≠ 0)] :
-    ↥(chartAlgInf A K j) ≃+* ↥(chartAlgInf A K' j') where
-  toFun b := ⟨e b, by
-    have := map_mem_chartAlg_singleton e.toAlgHom j⁻¹ b.2
-    rwa [show e.toAlgHom j⁻¹ = j'⁻¹ from by rw [← hj]; exact map_inv₀ e j] at this⟩
-  invFun b' := ⟨e.symm b', by
-    have := map_mem_chartAlg_singleton e.symm.toAlgHom j'⁻¹ b'.2
-    rwa [show e.symm.toAlgHom j'⁻¹ = j⁻¹ from by rw [← hj, map_inv₀]; exact congrArg Inv.inv (e.symm_apply_apply j)] at this⟩
-  left_inv b := Subtype.ext (e.symm_apply_apply _)
-  right_inv b' := Subtype.ext (e.apply_symm_apply _)
-  map_mul' a b := Subtype.ext (map_mul e _ _)
-  map_add' a b := Subtype.ext (map_add e _ _)
-
 end ChartTransport
 
 end A2Aux
@@ -318,34 +274,6 @@ theorem inStalk_iff_mem_fracSubring (y : XFin R F j) (f : F) :
       · rw [hzy']; exact fun hm => hh (by rw [hzy]; exact hiff.2 hm)
       · rw [hh', hg', ← mul_assoc, e]
 
-theorem inMax_iff_mem_maximalIdeal (y : XFin R F j) (f : F) :
-    ((∀ y₂ : XFin R F j, (ιFin R F j).base y₂ = (ιFin R F j).base y →
-        ∃ g h : chartAlgFin R F j, h ∉ y₂.asIdeal ∧ g ∈ y₂.asIdeal ∧ f * (h : F) = (g : F)) ∧
-      (∀ y' : XInf R F j, (ιInf R F j).base y' = (ιFin R F j).base y →
-        ∃ g h : chartAlgInf R F j, h ∉ y'.asIdeal ∧ g ∈ y'.asIdeal ∧ f * (h : F) = (g : F))) ↔
-    ∃ hf : f ∈ fracSubring (chartAlgFin R F j) y.asIdeal,
-      haveI := isLocalRing_fracSubring (chartAlgFin R F j) y.asIdeal
-      (⟨f, hf⟩ : ↥(fracSubring (chartAlgFin R F j) y.asIdeal)) ∈
-        IsLocalRing.maximalIdeal ↥(fracSubring (chartAlgFin R F j) y.asIdeal) := by
-  haveI := isLocalRing_fracSubring (chartAlgFin R F j) y.asIdeal
-  constructor
-  · rintro ⟨hF, -⟩
-    obtain ⟨g, h, hh, hg, e⟩ := hF y rfl
-    refine ⟨⟨g, h, hh, e⟩, ?_⟩
-    exact (mem_maximalIdeal_fracSubring_iff (chartAlgFin R F j) y.asIdeal _).2 ⟨g, h, hh, hg, e⟩
-  · rintro ⟨hf, hm⟩
-    obtain ⟨g, h, hh, hg, e⟩ := (mem_maximalIdeal_fracSubring_iff (chartAlgFin R F j) y.asIdeal _).1 hm
-    refine ⟨fun y₂ hy₂ => ?_, fun y' hy' => ?_⟩
-    · have hyy : y₂ = y := (ιFin R F j).isOpenEmbedding.injective hy₂
-      subst hyy
-      exact ⟨g, h, hh, hg, e⟩
-    · obtain ⟨z, hzy, hzy'⟩ := exists_comap_eq_of_ιFin_eq_ιInf R F j y y' hy'.symm
-      obtain ⟨N, g', h', hg', hh', hiffg, hiffh⟩ := exists_inf_fraction R F j z g h
-      refine ⟨g', h', ?_, ?_, ?_⟩
-      · rw [hzy']; exact fun hm => hh (by rw [hzy]; exact hiffh.2 hm)
-      · rw [hzy']; exact hiffg.1 (by rw [← hzy]; exact hg)
-      · rw [hh', hg', ← mul_assoc, e]
-
 end StalkIff
 end A2Aux
 
@@ -391,22 +319,6 @@ theorem exists_ringEquiv_stalk_localization_map_germ_eq
   exact E₂.commutes _
 
 variable (A : Type) [CommRing A] (K : Type) [Field K] [Algebra A K] (j : K) [Fact (j ≠ 0)]
-
-theorem L0_isRegularLocalRing_fibre_of_localization
-    (ϖ : A) (z : ↥(AlgebraicCurve.TwoChartIntegralModel A K j))
-    (ϖz : (AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk z)
-    (hϖz : ϖz = ((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.germ ⊤ z trivial).hom
-      (((toBase A K j).appTop).hom ((Scheme.ΓSpecIso (CommRingCat.of A)).inv.hom ϖ)))
-    (y : ↥(XFin A K j)) (hy : (ιFin A K j).base y = z)
-    (h : IsRegularLocalRing (Localization.AtPrime y.asIdeal ⧸
-      Ideal.span {algebraMap (↥(chartAlgFin A K j)) (Localization.AtPrime y.asIdeal) (algebraMap A _ ϖ)})) :
-    IsRegularLocalRing (((AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk z) ⧸ Ideal.span {ϖz}) := by
-  subst hy
-  subst hϖz
-  obtain ⟨E, hE⟩ := exists_ringEquiv_stalk_localization_map_germ_eq (toBase A K j) (ιFin A K j) (ιFin_toBase A K j) y
-  refine @IsRegularLocalRing.of_ringEquiv _ _ h _ _ (Ideal.quotientEquiv _ _ E.symm ?_)
-  rw [Ideal.map_span, Set.image_singleton, ← hE ϖ]
-  simp only [RingHom.coe_coe, RingEquiv.symm_apply_apply]
 
 theorem exists_ringEquiv_stalk_ιFin_localization (y : ↥(XFin A K j)) :
     ∃ E : (AlgebraicCurve.TwoChartIntegralModel A K j).presheaf.stalk ((ιFin A K j).base y) ≃+*

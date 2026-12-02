@@ -41,46 +41,14 @@ theorem det_lin (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) :
     (lin γ x y).det = x ^ 2 + γ.trace * x * y + γ.det * y ^ 2 := by
   rw [lin_eq, Matrix.det_fin_two_of, Matrix.trace_fin_two, Matrix.det_fin_two]; ring
 
-theorem disc_lin (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) :
-    (lin γ x y).trace ^ 2 - 4 * (lin γ x y).det = y ^ 2 * (γ.trace ^ 2 - 4 * γ.det) := by
-  rw [trace_lin, det_lin]; ring
-
 theorem sq_eq_fin_two (γ : Matrix (Fin 2) (Fin 2) F) : γ * γ = γ.trace • γ - γ.det • (1 : Matrix (Fin 2) (Fin 2) F) := by
   conv_lhs => rw [eta_fin_two γ]
   rw [Matrix.mul_fin_two, Matrix.trace_fin_two, Matrix.det_fin_two]
   ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.smul_apply, Matrix.sub_apply] <;> ring
 
-theorem lin_mul_lin (γ : Matrix (Fin 2) (Fin 2) F) (x y x' y' : F) :
-    lin γ x y * lin γ x' y' = lin γ (x * x' - γ.det * y * y') (x * y' + x' * y + γ.trace * y * y') := by
-  simp only [lin, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul, sq_eq_fin_two, smul_sub]
-  ext i j
-  simp only [Matrix.add_apply, Matrix.smul_apply, Matrix.sub_apply, smul_eq_mul]
-  ring
-
-theorem lin_comm (γ : Matrix (Fin 2) (Fin 2) F) (x y x' y' : F) :
-    lin γ x y * lin γ x' y' = lin γ x' y' * lin γ x y := by
-  rw [lin_mul_lin, lin_mul_lin]; congr 1 <;> ring
-
-theorem self_eq_lin (γ : Matrix (Fin 2) (Fin 2) F) : γ = lin γ 0 1 := by simp [lin]
-
-theorem one_eq_lin (γ : Matrix (Fin 2) (Fin 2) F) : (1 : Matrix (Fin 2) (Fin 2) F) = lin γ 1 0 := by simp [lin]
-
-theorem lin_lin_eq_self (γ : Matrix (Fin 2) (Fin 2) F) (x y : F) (hy : y ≠ 0) :
-    lin (lin γ x y) (-(x / y)) (1 / y) = γ := by
-  ext i j
-  simp only [lin_apply]
-  field_simp
-  ring
-
 theorem commute_lin_of_commute (γ M : Matrix (Fin 2) (Fin 2) F) (x y : F)
     (h : γ * M = M * γ) : lin γ x y * M = M * lin γ x y := by
   simp only [lin, add_mul, mul_add, smul_mul_assoc, mul_smul_comm, one_mul, mul_one, h]
-
-theorem commute_of_commute_lin (γ M : Matrix (Fin 2) (Fin 2) F) (x y : F) (hy : y ≠ 0)
-    (h : lin γ x y * M = M * lin γ x y) : γ * M = M * γ := by
-  have e := lin_lin_eq_self γ x y hy
-  have := commute_lin_of_commute (lin γ x y) M (-(x / y)) (1 / y) h
-  rwa [e] at this
 
 variable (γ₀ : GL (Fin 2) F) (hreg : IsRegularSemisimple γ₀)
   (hns : ∀ g : GL (Fin 2) F,
@@ -150,39 +118,6 @@ theorem charpoly_ne_zero (l : F) :
     · simp; linear_combination (-1 : F) * hl
     · simp; linear_combination (-1 : F) * hl
 
-theorem det_lin_ne_zero (x y : F) (h : ¬ (x = 0 ∧ y = 0)) : (lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x y).det ≠ 0 := by
-  rw [det_lin]
-  by_cases hy : y = 0
-  · subst hy
-    have hx : x ≠ 0 := fun hx => h ⟨hx, rfl⟩
-    simpa using pow_ne_zero 2 hx
-  · intro h0
-    apply charpoly_ne_zero γ₀ hreg hns (-(x / y))
-    field_simp
-    linear_combination h0
-
-theorem det_lin_ne_zero_of_ne_zero (x y : F) (hy : y ≠ 0) : (lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x y).det ≠ 0 :=
-  det_lin_ne_zero γ₀ hreg hns x y fun h => hy h.2
-
-omit hreg hns in
-theorem smul_lin (γ : Matrix (Fin 2) (Fin 2) F) (a x y : F) : a • lin γ x y = lin γ (a * x) (a * y) := by
-  simp only [lin, smul_add, smul_smul]
-
-omit hreg hns in
-theorem lin_add_lin (γ : Matrix (Fin 2) (Fin 2) F) (x y x' y' : F) : lin γ x y + lin γ x' y' = lin γ (x + x') (y + y') := by
-  simp only [lin, add_smul]; abel
-
-omit hreg hns in
-theorem lin_sub_smul_one (γ : Matrix (Fin 2) (Fin 2) F) (x y b : F) :
-    lin γ x y - b • (1 : Matrix (Fin 2) (Fin 2) F) = lin γ (x - b) y := by
-  simp only [lin, sub_smul]; abel
-
-omit hreg hns in
-
-theorem disc_lin_ne_zero {γ : Matrix (Fin 2) (Fin 2) F} (h : γ.trace ^ 2 - 4 * γ.det ≠ 0) (x y : F) (hy : y ≠ 0) :
-    (lin γ x y).trace ^ 2 - 4 * (lin γ x y).det ≠ 0 := by
-  rw [disc_lin]; exact mul_ne_zero (pow_ne_zero 2 hy) h
-
 omit hreg in
 
 theorem eq_lin_of_commute (hreg : IsRegularSemisimple γ₀) (M : Matrix (Fin 2) (Fin 2) F)
@@ -218,17 +153,6 @@ theorem exists_eq_lin_of_commute (M : Matrix (Fin 2) (Fin 2) F)
     (h : (γ₀ : Matrix (Fin 2) (Fin 2) F) * M = M * (γ₀ : Matrix (Fin 2) (Fin 2) F)) :
     ∃ x y : F, M = lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x y :=
   ⟨_, _, eq_lin_of_commute γ₀ hns hreg M h⟩
-
-theorem lin_inj {x y x' y' : F} (h : lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x y = lin (γ₀ : Matrix (Fin 2) (Fin 2) F) x' y') :
-    x = x' ∧ y = y' := by
-  have hb := entry01_ne_zero γ₀ hreg hns
-  have h01 := congrFun (congrFun h 0) 1
-  have h00 := congrFun (congrFun h 0) 0
-  simp only [lin_apply, Matrix.one_apply_ne (show (0 : Fin 2) ≠ 1 by decide), Matrix.one_apply_eq, mul_zero, zero_add,
-    mul_one] at h01 h00
-  have hy : y = y' := mul_right_cancel₀ hb h01
-  subst hy
-  exact ⟨by linear_combination h00, rfl⟩
 
 end Algebra
 

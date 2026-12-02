@@ -192,12 +192,6 @@ theorem mem_scale_lattice (L : PeriodPair) (α : ℂˣ) (x : ℂ) :
   · rintro ⟨m, n, rfl⟩; exact ⟨m, n, by ring⟩
   · rintro ⟨m, n, rfl⟩; exact ⟨m, n, by ring⟩
 
-theorem C₄_ne_zero : (120 * riemannZeta 4 : ℂ) ≠ 0 :=
-  mul_ne_zero (by norm_num) (riemannZeta_ne_zero_of_one_le_re (by norm_num))
-
-theorem C₆_ne_zero : (280 * riemannZeta 6 : ℂ) ≠ 0 :=
-  mul_ne_zero (by norm_num) (riemannZeta_ne_zero_of_one_le_re (by norm_num))
-
 end Bridge
 
 theorem E₄_cube_sub_E₆_sq_ne_zero (z : ℍ) : E₄ z ^ 3 - E₆ z ^ 2 ≠ 0 := fun h0 => by

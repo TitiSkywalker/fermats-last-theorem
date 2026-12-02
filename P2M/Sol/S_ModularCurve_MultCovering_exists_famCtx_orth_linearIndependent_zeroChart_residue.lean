@@ -61,14 +61,6 @@ theorem coeff_bc (g : ↥(modularFunctionFieldFull (1 * p))) (n : ℤ) :
       = algebraMap ℚ (AlgebraicClosure ℚ) ((g : LaurentSeries ℚ).coeff n) := by
   rw [coe_bc, coeffEmb_coeff]
 
-theorem bc_injective : Function.Injective (bc p) := by
-  intro g h hgh
-  apply Subtype.ext
-  ext n
-  have := congrArg (fun x : ↥(modularFunctionFieldBar (1 * p)) => (x : LaurentSeries (AlgebraicClosure ℚ)).coeff n) hgh
-  simp only [coeff_bc] at this
-  exact (algebraMap ℚ (AlgebraicClosure ℚ)).injective this
-
 theorem bc_add (g h : ↥(modularFunctionFieldFull (1 * p))) : bc p (g + h) = bc p g + bc p h := by
   apply Subtype.ext
   show coeffEmb (AlgebraicClosure ℚ) ((g + h : ↥(modularFunctionFieldFull (1 * p))) : LaurentSeries ℚ) = _

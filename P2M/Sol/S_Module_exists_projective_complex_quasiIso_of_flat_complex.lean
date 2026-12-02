@@ -23,8 +23,6 @@ def W (R : Type u) [CommRing R] (m : ℕ) : Submodule R (ℕ → R) where
     show a * f k = 0
     rw [hf k hk, mul_zero]
 
-theorem mem_W {m : ℕ} {f : ℕ → R} : f ∈ W R m ↔ ∀ k, m ≤ k → f k = 0 := Iff.rfl
-
 def πv (m : ℕ) : (ℕ → R) →ₗ[R] (Fin m → R) := LinearMap.funLeft R R (Fin.val : Fin m → ℕ)
 
 theorem πv_apply (m : ℕ) (f : ℕ → R) (k : Fin m) : πv m f k = f k := rfl
@@ -53,9 +51,6 @@ theorem ιv_πv (m : ℕ) {f : ℕ → R} (hf : f ∈ W R m) : ιv m (πv m f) =
     split_ifs with h
     · rfl
     · exact (hf k (not_lt.mp h)).symm
-
-theorem ιv_injective (m : ℕ) : Function.Injective (ιv (R := R) m) :=
-  fun v w h => by rw [← πv_ιv m v, ← πv_ιv m w, h]
 
 theorem eq_zero_of_mem_W_zero {f : ℕ → R} (hf : f ∈ W R 0) : f = 0 :=
   funext fun k => hf k (Nat.zero_le k)

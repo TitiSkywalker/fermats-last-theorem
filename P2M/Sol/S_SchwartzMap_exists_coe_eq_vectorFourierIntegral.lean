@@ -61,26 +61,6 @@ theorem exists_schwartz_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) :
   simp only [g, g', h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
   rfl
 
-theorem piFourierIntegral_piFourierIntegral (h : SchwartzMap (d → ℝ) ℂ) (u : d → ℝ) :
-    piFourierIntegral (piFourierIntegral (⇑h)) u = h (-u) := by
-  let h' : SchwartzMap (EuclideanSpace ℝ d) ℂ :=
-    SchwartzMap.compCLMOfContinuousLinearEquiv ℝ (euclideanToPi (d := d)) h
-  have hh' : ∀ v, h' v = h (ofLp v) := fun v => by
-    simp only [h', SchwartzMap.compCLMOfContinuousLinearEquiv_apply, Function.comp_apply]
-    rfl
-
-  have h1 : (fun v : EuclideanSpace ℝ d => piFourierIntegral (⇑h) (ofLp v)) = 𝓕 (⇑h') := by
-    funext v
-    rw [piFourierIntegral_eq_fourier_euclidean, WithLp.toLp_ofLp]
-    congr 1
-  rw [piFourierIntegral_eq_fourier_euclidean, h1]
-
-  have h2 := Real.fourierInv_eq_fourier_neg (𝓕 (⇑h')) (-(toLp 2 u))
-  rw [neg_neg] at h2
-  rw [← h2, h'.continuous.fourierInv_fourier_eq h'.integrable]
-  · rw [hh', ← WithLp.toLp_neg]
-  · exact SchwartzMap.integrable (𝓕 h' : SchwartzMap (EuclideanSpace ℝ d) ℂ)
-
 end PiFourier
 
 section BFourier

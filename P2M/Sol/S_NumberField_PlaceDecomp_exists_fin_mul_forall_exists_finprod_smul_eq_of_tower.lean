@@ -91,9 +91,6 @@ theorem coe_finprod_smul_units (b : Mˣ) [MulDistribMulAction G Mˣ]
     MonoidHom.map_finprod _ (Set.toFinite _)]
   exact finprod_congr fun g => hcoe g b
 
-theorem smul_finprod_smul_eq (g : G) (y : M) : g • ∏ᶠ h : G, h • y = ∏ᶠ h : G, h • y :=
-  smul_finprod_perm y g
-
 end products
 
 end NumberField.PlaceDecomp.RungSol

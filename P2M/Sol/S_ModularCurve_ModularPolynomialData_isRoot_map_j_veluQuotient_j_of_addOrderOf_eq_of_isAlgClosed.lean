@@ -123,9 +123,6 @@ def mapFun : W.toAffine.Point → (W.map φ).toAffine.Point
   | .some x y h => .some (φ x) (φ y) (nonsingular_map φ W h)
 
 omit [DecidableEq R] [DecidableEq S] in
-theorem mapFun_zero : mapFun φ W 0 = 0 := rfl
-
-omit [DecidableEq R] [DecidableEq S] in
 theorem mapFun_some {x y : R} (h : W.toAffine.Nonsingular x y) :
     mapFun φ W (.some x y h) = .some (φ x) (φ y) (nonsingular_map φ W h) := rfl
 
@@ -161,9 +158,6 @@ def mapPoint : W.toAffine.Point →+ (W.map φ).toAffine.Point where
   toFun := mapFun φ W
   map_zero' := rfl
   map_add' := mapFun_add φ W
-
-theorem mapPoint_some {x y : R} (h : W.toAffine.Nonsingular x y) :
-    mapPoint φ W (.some x y h) = .some (φ x) (φ y) (nonsingular_map φ W h) := rfl
 
 theorem mapPoint_injective : Function.Injective (mapPoint φ W) := by
   intro P Q hPQ

@@ -40,11 +40,6 @@ theorem nonempty_pullbackAlong_mul_iso (h : RepresentsRelSubPic c ε P.toSubPicC
   have hv := congrArg Subtype.val hm
   exact Quotient.exact hv
 
-theorem eq_classify_pullbackAlong (h : RepresentsRelSubPic c ε P.toSubPicCondition D)
-    {T : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of R)) (a : SchemeHomOver t D.toBase) :
-    a = h.classify t (h.poincare.pullbackAlong a) (P.pullback_mem _ _ a _ h.poincare_mem) :=
-  h.classify_unique t _ _ a ⟨Iso.refl _⟩
-
 variable {C' : Scheme.{u}} {c' : C' ⟶ Spec (CommRingCat.of R)} {ε' : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) c'}
   {P' : SubPicGroupCondition c' ε'} {D' : RelativePic0Designation R c'}
 

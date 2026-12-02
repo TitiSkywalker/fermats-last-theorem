@@ -85,10 +85,6 @@ def A' : 𝕆 →+* R (j := j) := (S j).subtype.comp d.A
 
 def Ψ' : R (j := j) := d.Ψ
 
-theorem A'_apply (a : 𝕆) : A' d a = (d.A a : R (j := j)) := rfl
-
-theorem Ψ'_def : Ψ' d = (d.Ψ : R (j := j)) := rfl
-
 theorem Ψ'_mul_Ψ' : Ψ' d * Ψ' d = A' d ((p : 𝕆) ^ 2) := congrArg Subtype.val d.Ψ_mul_Ψ
 
 theorem Ψ'_mul_A' (a : 𝕆) : Ψ' d * A' d a = A' d (σ a) * Ψ' d := congrArg Subtype.val (d.Ψ_mul_A a)

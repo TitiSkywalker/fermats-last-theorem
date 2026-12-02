@@ -118,10 +118,6 @@ theorem map_red_pow (N : Mat) (n : ℕ) : (N ^ n).map red = (N.map red) ^ n := b
   have h : ∀ A : Mat, A.map red = red.mapMatrix A := fun A => rfl
   simp only [h, map_pow]
 
-theorem map_red_mul (A B : Mat) : (A * B).map red = A.map red * B.map red := by
-  have h : ∀ A : Mat, A.map red = red.mapMatrix A := fun A => rfl
-  simp only [h, map_mul]
-
 theorem map_red_one : (1 : Mat).map red = 1 := by
   have h : ∀ A : Mat, A.map red = red.mapMatrix A := fun A => rfl
   simp only [h, map_one]

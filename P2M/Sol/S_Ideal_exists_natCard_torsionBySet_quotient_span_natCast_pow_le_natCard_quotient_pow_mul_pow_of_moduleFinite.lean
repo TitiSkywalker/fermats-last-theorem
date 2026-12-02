@@ -287,11 +287,6 @@ theorem eS_spec (N : Type u) [AddCommGroup N] [Module R N] [Module.Finite R N] :
   obtain ⟨e, h⟩ := QL_exists I q hqI N
   rwa [eS_eq_of_QL hq.out.one_lt h]
 
-theorem eS_spec' (N : Type u) [AddCommGroup N] [Module R N] [Module.Finite R N] :
-    ∃ C : ℕ, ∀ m : ℕ, Nat.card (N ⧸ (I ^ m • ⊤ : Submodule R N)) ≤ q ^ (m * eS I q N + C) ∧
-      q ^ (m * eS I q N) ≤ Nat.card (N ⧸ (I ^ m • ⊤ : Submodule R N)) * q ^ C :=
-  eS_spec I q hqI N
-
 omit [Module.Finite ℤ R] hqI in
 
 theorem eS_of_finite (N : Type u₁) [AddCommGroup N] [Module R N] [Finite N] : eS I q N = 0 := by
@@ -317,53 +312,6 @@ theorem eS_congr {N : Type u} {N' : Type u₁} [AddCommGroup N] [Module R N] [Mo
     [AddCommGroup N'] [Module R N'] (e : N ≃ₗ[R] N') : eS I q N' = eS I q N :=
   eS_eq_of_QL hq.out.one_lt ((eS_spec I q hqI N).congr fun m => card_quot_congr I e m)
 
-theorem eS_sub_le {N : Type u} [AddCommGroup N] [Module R N] [Module.Finite R N]
-    (S : Submodule R N) : eS I q S ≤ eS I q N := by
-  haveI : IsNoetherianRing R := isNoetherian_of_tower ℤ (inferInstance : IsNoetherian ℤ R)
-  haveI : IsNoetherian R N := isNoetherian_of_isNoetherianRing_of_finite R N
-  have h := eS_add I q hqI S.subtype S.mkQ (Submodule.injective_subtype S)
-    (Submodule.mkQ_surjective S) (LinearMap.exact_subtype_mkQ S)
-  omega
-
-theorem eS_quot_le {N : Type u} [AddCommGroup N] [Module R N] [Module.Finite R N]
-    (S : Submodule R N) : eS I q (N ⧸ S) ≤ eS I q N := by
-  haveI : IsNoetherianRing R := isNoetherian_of_tower ℤ (inferInstance : IsNoetherian ℤ R)
-  haveI : IsNoetherian R N := isNoetherian_of_isNoetherianRing_of_finite R N
-  have h := eS_add I q hqI S.subtype S.mkQ (Submodule.injective_subtype S)
-    (Submodule.mkQ_surjective S) (LinearMap.exact_subtype_mkQ S)
-  omega
-
-theorem eS_le_of_injective {N : Type u} {N' : Type u} [AddCommGroup N] [Module R N]
-    [Module.Finite R N] [AddCommGroup N'] [Module R N'] [Module.Finite R N']
-    (f : N →ₗ[R] N') (hf : Function.Injective f) : eS I q N ≤ eS I q N' := by
-  rw [← eS_congr I q hqI (LinearEquiv.ofInjective f hf)]
-  exact eS_sub_le I q hqI (LinearMap.range f)
-
-theorem eS_le_of_surjective {N : Type u} {N' : Type u} [AddCommGroup N] [Module R N]
-    [Module.Finite R N] [AddCommGroup N'] [Module R N'] [Module.Finite R N']
-    (g : N →ₗ[R] N') (hg : Function.Surjective g) : eS I q N' ≤ eS I q N := by
-  rw [eS_congr I q hqI (LinearMap.quotKerEquivOfSurjective g hg)]
-  exact eS_quot_le I q hqI (LinearMap.ker g)
-
-theorem eS_mid_le {N₁ N₂ N₃ : Type u} [AddCommGroup N₁] [Module R N₁] [Module.Finite R N₁]
-    [AddCommGroup N₂] [Module R N₂] [Module.Finite R N₂]
-    [AddCommGroup N₃] [Module R N₃] [Module.Finite R N₃]
-    (f : N₁ →ₗ[R] N₂) (g : N₂ →ₗ[R] N₃)
-    (hf : Function.Injective f) (hfg : Function.Exact f g) :
-    eS I q N₂ ≤ eS I q N₁ + eS I q N₃ := by
-  haveI : IsNoetherianRing R := isNoetherian_of_tower ℤ (inferInstance : IsNoetherian ℤ R)
-  haveI : IsNoetherian R N₃ := isNoetherian_of_isNoetherianRing_of_finite R N₃
-  have hexact : Function.Exact f g.rangeRestrict := fun y => by
-    rw [← hfg y]
-    constructor
-    · intro h
-      exact congrArg Subtype.val h
-    · intro h
-      exact Subtype.ext h
-  have h := eS_add I q hqI f g.rangeRestrict hf (LinearMap.surjective_rangeRestrict g) hexact
-  have h' := eS_sub_le I q hqI (LinearMap.range g)
-  omega
-
 theorem card_le_of_eS_le {X : Type u} {Y : Type u} [AddCommGroup X] [Module R X]
     [Module.Finite R X] [AddCommGroup Y] [Module R Y] [Module.Finite R Y]
     (h : eS I q X ≤ eS I q Y) :
@@ -382,12 +330,6 @@ theorem card_le_of_eS_le {X : Type u} {Y : Type u} [AddCommGroup X] [Module R X]
         Nat.mul_le_mul_right _ (hY m).2
     _ = Nat.card (Y ⧸ (I ^ m • ⊤ : Submodule R Y)) * q ^ (CY + CX) := by
         rw [pow_add, mul_assoc]
-
-omit [Module.Finite ℤ R] hqI in
-
-theorem HS_self (m : ℕ) : HS I R m = Nat.card (R ⧸ I ^ m) := by
-  change Nat.card (R ⧸ (I ^ m • ⊤ : Submodule R R)) = _
-  rw [smul_eq_mul, Ideal.mul_top]
 
 end Slope
 
@@ -1030,8 +972,6 @@ def torIdeal (R : Type u) [CommRing R] : Ideal R where
     rintro r x ⟨a, ha, hax⟩
     exact ⟨a, ha, by rw [smul_comm, hax, smul_zero]⟩
 
-theorem mem_torIdeal_iff (x : R) : x ∈ torIdeal R ↔ ∃ n : ℤ, n ≠ 0 ∧ n • x = 0 := Iff.rfl
-
 theorem finite_torIdeal [Module.Finite ℤ R] : Finite ↥(torIdeal R) := by
   let T : Submodule ℤ R := (torIdeal R).restrictScalars ℤ
   haveI : IsNoetherian ℤ R := inferInstance
@@ -1128,9 +1068,6 @@ variable (q : ℕ)
 
 def chi (m : ℕ) (f : DualZ R R) : CharacterModule R :=
   (circHom ((q : ℚ) ^ m)⁻¹).comp (DualZ.lin f).toAddMonoidHom
-
-theorem chi_apply (m : ℕ) (f : DualZ R R) (x : R) :
-    chi q m f x = circHom ((q : ℚ) ^ m)⁻¹ (DualZ.lin f x) := rfl
 
 def Phi' (m : ℕ) : DualZ R R →ₗ[R] CharacterModule R where
   toFun := chi q m

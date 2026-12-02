@@ -31,9 +31,6 @@ section Scalars
 
 variable (K : Type) [Field K] [NumberField K]
 
-theorem centralScalar_eq :
-    AutomorphicForm.centralScalar (𝓞 K) K = Matrix.GeneralLinearGroup.scalar (Fin 2) := rfl
-
 theorem continuous_centralScalar : Continuous (AutomorphicForm.centralScalar (𝓞 K) K) := by
   refine Units.continuous_iff.mpr ⟨?_, ?_⟩
   · refine ((continuous_pi fun _ : Fin 2 => Units.continuous_val).matrix_diagonal).congr fun u => ?_

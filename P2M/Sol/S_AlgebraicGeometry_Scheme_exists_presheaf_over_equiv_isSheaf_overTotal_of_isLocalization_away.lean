@@ -47,11 +47,6 @@ def T {A B : Type} [CommRing A] [CommRing B] (iA : Algebra R A) (iB : Algebra R 
     (hg : ∀ r, g (am iA r) = am iB r) : D.F' A iA → D.F' B iB :=
   @Datum.Fmap R _ D A B _ _ iA iB (mkₐ iA iB g hg)
 
-lemma Fmap_eq_T {A B : Type} [CommRing A] [CommRing B] {iA : Algebra R A} {iB : Algebra R B}
-    (f : @AlgHom R A B _ _ _ iA iB) (x : D.F' A iA) :
-    @Datum.Fmap R _ D A B _ _ iA iB f x = D.T iA iB f.toRingHom (@AlgHom.commutes R A B _ _ _ iA iB f) x :=
-  rfl
-
 lemma T_id {A : Type} [CommRing A] (iA : Algebra R A) (hg : ∀ r, RingHom.id A (am iA r) = am iA r)
     (x : D.F' A iA) : D.T iA iA (RingHom.id A) hg x = x :=
   @Datum.Fmap_id R _ D A _ iA x
@@ -542,9 +537,6 @@ noncomputable def ev : D.F A ≃ (D.G hD).obj (op (ovr A)) where
     change D.toH hD (D.tot A (D.evInv hD A z)) = (z.1 : (D.H hD).obj (op (Spec (.of A))))
     rw [tot_evInv]
     exact (congrArg (D.toH hD) (D.aff_id hD _)).trans (D.toH_ofH hD _)
-
-lemma ev_apply_val (s : D.F A) :
-    ((D.ev hD A s).1 : (D.H hD).obj (op (Spec (.of A)))) = D.toH hD (D.tot A s) := rfl
 
 end ev
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Scheme_exists_presheaf_over_equiv_isSheaf_overTotal_of_isLocalization_away.GrassBridgeH1.Datum"

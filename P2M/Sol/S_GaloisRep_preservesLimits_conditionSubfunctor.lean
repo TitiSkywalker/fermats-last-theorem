@@ -623,22 +623,6 @@ scoped instance : Nonempty (OpenIdx B) :=
   ⟨⟨maximalIdeal B, isOpen_maximalIdeal_of_isProartinian,
     (maximalIdeal.isMaximal B).ne_top⟩⟩
 
-def OpenIdx.inf (I J : OpenIdx B) : OpenIdx B :=
-  ⟨I.1 ⊓ J.1, IsOpen.inter I.2.1 J.2.1,
-    fun h ↦ I.2.2 (top_le_iff.mp (h.symm.trans_le inf_le_left))⟩
-
-variable {B} in
-omit [IsLocalRing 𝓞] in
-lemma OpenIdx.inf_le_left (I J : OpenIdx B) : OpenIdx.inf B I J ≤ I := by
-  change I.1 ⊓ J.1 ≤ I.1
-  exact _root_.inf_le_left
-
-variable {B} in
-omit [IsLocalRing 𝓞] in
-lemma OpenIdx.inf_le_right (I J : OpenIdx B) : OpenIdx.inf B I J ≤ J := by
-  change I.1 ⊓ J.1 ≤ J.1
-  exact _root_.inf_le_right
-
 variable {B} (I : OpenIdx B)
 
 scoped instance quot_nontrivial : Nontrivial (B ⧸ I.1) := Ideal.Quotient.nontrivial_iff.2 I.2.2
@@ -698,20 +682,10 @@ noncomputable def quotLiftHom {C : ProartinianCat 𝓞} (g : B ⟶ C) (hg : ∀ 
     quotObj I ⟶ C :=
   ⟨{ Ideal.Quotient.liftₐ I.1 (g.hom : B →ₐ[𝓞] C) hg with cont := continuous_of_discreteTopology }⟩
 
-lemma quotLiftHom_mk {C : ProartinianCat 𝓞} (g : B ⟶ C) (hg : ∀ x ∈ I.1, g.hom x = 0) (b : B) :
-    (quotLiftHom I g hg).hom (Ideal.Quotient.mk I.1 b) = g.hom b := rfl
-
 lemma quotMk_quotLiftHom {C : ProartinianCat 𝓞} (g : B ⟶ C) (hg : ∀ x ∈ I.1, g.hom x = 0) :
     quotMk I ≫ quotLiftHom I g hg = g := by
   ext b
   rfl
-
-lemma quotLiftHom_injective {C : ProartinianCat 𝓞} (g : B ⟶ C) (hg : ∀ x ∈ I.1, g.hom x = 0)
-    (hker : ∀ x, g.hom x = 0 → x ∈ I.1) : Function.Injective (quotLiftHom I g hg).hom := by
-  rw [injective_iff_map_eq_zero]
-  intro x hx
-  obtain ⟨b, rfl⟩ := Ideal.Quotient.mk_surjective x
-  exact Ideal.Quotient.eq_zero_iff_mem.mpr (hker b hx)
 
 end ProartinianCat
 p2m_reactivate "P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation.ProartinianCat P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation.SubalgebraGL"
@@ -729,26 +703,6 @@ local notation "Γℚ" => (AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ
 variable {𝒪 : Type} [CommRing 𝒪] [IsLocalRing 𝒪]
 
 p2m_open "Deformation P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation Deformation.ProartinianCat P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation.ProartinianCat"
-
-theorem exists_openIdx_comap_le [Finite (ResidueField 𝒪)] {T A : ProartinianCat 𝒪} (ι : T ⟶ A)
-    (hι : Function.Injective ι.hom) (J : Ideal T) (hJ : IsOpen (J : Set T)) :
-    ∃ J' : OpenIdx A, J'.1.comap ι.hom.toRingHom ≤ J := by
-  haveI : T2Space A := inferInstance
-  have hemb : Topology.IsClosedEmbedding ι.hom := (ι.hom.cont).isClosedEmbedding hι
-  obtain ⟨U, hUopen, hUJ⟩ := hemb.isInducing.isOpen_iff.mp hJ
-  have h0U : (0 : A) ∈ U := by
-    have : (0 : T) ∈ ι.hom ⁻¹' U := by rw [hUJ]; exact J.zero_mem
-    simpa using this
-  obtain ⟨J', hJ'open, hJ'U⟩ := (IsLinearTopology.hasBasis_open_ideal.mem_iff).mp (hUopen.mem_nhds h0U)
-  refine ⟨⟨J' ⊓ maximalIdeal A, ?_, ?_⟩, ?_⟩
-  · have : ((J' ⊓ maximalIdeal A : Ideal A) : Set A) = (J' : Set A) ∩ (maximalIdeal A : Set A) := rfl
-    rw [this]; exact hJ'open.inter isOpen_maximalIdeal_of_isProartinian
-  · exact fun h => (maximalIdeal.isMaximal A).ne_top (top_le_iff.mp (h ▸ inf_le_right))
-  · intro x hx
-    have hx' : ι.hom x ∈ J' := (Ideal.mem_comap.mp hx).1
-    have : x ∈ ι.hom ⁻¹' U := hJ'U hx'
-    rw [hUJ] at this
-    exact this
 
 theorem isLocalHom_of_algHom_of_residue_surjective
     {R A : Type} [CommRing R] [IsLocalRing R] [Algebra 𝒪 R] [CommRing A] [IsLocalRing A] [Algebra 𝒪 A]
@@ -789,87 +743,6 @@ theorem isLocalHom_coe_hom {X Y : ProartinianCat 𝒪} (f : X ⟶ Y) :
 
 theorem isEquiv_symm {B : Type} [CommRing B] [IsLocalRing B] {ρ ρ' : GaloisRepAdic B} (h : ρ.IsEquiv ρ') :
     ρ'.IsEquiv ρ := ⟨h.some.symm⟩
-
-theorem reflectedByInjective_conditionSubfunctor [Finite (ResidueField 𝒪)]
-    (𝒟 : ∀ ⦃A : Type⦄ [CommRing A] [IsLocalRing A] [Algebra 𝒪 A], GaloisRepAdic A → Prop)
-    (h𝒟 : GaloisRep.IsDeformationCondition 𝒪 𝒟)
-    (ρ₀ : (repnFunctor (Fin 2) Γℚ 𝒪).obj ProartinianCat.residueField)
-    (hreflLift : ReflectedByInjective (Fin 2) (liftFunctor (Fin 2) Γℚ 𝒪 ρ₀)) :
-    ReflectedByInjective (Fin 2) (GaloisRep.conditionSubfunctor 𝒪 𝒟 ρ₀) := by
-  classical
-  intro T A ι hι σ hσ
-  obtain ⟨hlift, hD⟩ := hσ
-  refine ⟨hreflLift ι hι hlift, ?_⟩
-  intro C _ g ρC b hb
-
-  haveI : DiscreteTopology C := discreteTopology_of_isArtinianRing C
-  have hKopen : IsOpen ((RingHom.ker g.hom.toRingHom : Ideal T) : Set T) := by
-    have : ((RingHom.ker g.hom.toRingHom : Ideal T) : Set T) = g.hom ⁻¹' {0} := by
-      ext x; simp [RingHom.mem_ker]
-    rw [this]
-    exact (isOpen_discrete _).preimage g.hom.cont
-  obtain ⟨J', hJ'⟩ := exists_openIdx_comap_le ι hι _ hKopen
-
-  have hIopen : IsOpen ((J'.1.comap ι.hom.toRingHom : Ideal T) : Set T) := by
-    have : ((J'.1.comap ι.hom.toRingHom : Ideal T) : Set T) = ι.hom ⁻¹' (J'.1 : Set A) := rfl
-    rw [this]; exact J'.2.1.preimage ι.hom.cont
-  have hIne : (J'.1.comap ι.hom.toRingHom : Ideal T) ≠ ⊤ := by
-    intro h
-    have h1 : (1 : T) ∈ J'.1.comap ι.hom.toRingHom := h ▸ Submodule.mem_top
-    rw [Ideal.mem_comap, map_one] at h1
-    exact J'.2.2 ((Ideal.eq_top_iff_one _).mpr h1)
-  let IT : OpenIdx T := ⟨J'.1.comap ι.hom.toRingHom, hIopen, hIne⟩
-  let qA : A ⟶ quotObj J' := quotMk J'
-  let qT : T ⟶ quotObj IT := quotMk IT
-
-  let ιbar : quotObj IT ⟶ quotObj J' := quotLiftHom IT (ι ≫ qA) (fun x hx => by
-    show (qA).hom (ι.hom x) = 0
-    rw [quotMk_apply]
-    exact Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.mem_comap.mp hx))
-  have hιbar_inj : Function.Injective ιbar.hom :=
-    quotLiftHom_injective IT (ι ≫ qA) _ (fun x hx => by
-      have hx' : (qA).hom (ι.hom x) = 0 := hx
-      rw [quotMk_apply] at hx'
-      exact Ideal.mem_comap.mpr (Ideal.Quotient.eq_zero_iff_mem.mp hx'))
-
-  let gbar : quotObj IT ⟶ C := quotLiftHom IT g (fun x hx => (RingHom.mem_ker).mp (hJ' hx))
-  have hcomm1 : qT ≫ ιbar = ι ≫ qA := quotMk_quotLiftHom IT _ _
-  have hcomm2 : qT ≫ gbar = g := quotMk_quotLiftHom IT _ _
-
-  have hpush1 : mapRepn (Fin 2) Γℚ 𝒪 qA (mapRepn (Fin 2) Γℚ 𝒪 ι σ) =
-      mapRepn (Fin 2) Γℚ 𝒪 ιbar (mapRepn (Fin 2) Γℚ 𝒪 qT σ) := by
-    simp only [mapRepn]
-    rw [← types_comp_apply ((repnFunctor (Fin 2) Γℚ 𝒪).map ι) ((repnFunctor (Fin 2) Γℚ 𝒪).map qA),
-      ← types_comp_apply ((repnFunctor (Fin 2) Γℚ 𝒪).map qT) ((repnFunctor (Fin 2) Γℚ 𝒪).map ιbar),
-      ← Functor.map_comp, ← Functor.map_comp, hcomm1]
-  have hpush2 : mapRepn (Fin 2) Γℚ 𝒪 gbar (mapRepn (Fin 2) Γℚ 𝒪 qT σ) = mapRepn (Fin 2) Γℚ 𝒪 g σ := by
-    simp only [mapRepn]
-    rw [← types_comp_apply ((repnFunctor (Fin 2) Γℚ 𝒪).map qT) ((repnFunctor (Fin 2) Γℚ 𝒪).map gbar),
-      ← Functor.map_comp, hcomm2]
-
-  have tA' := isArtinianTestAlgebra (𝒪 := 𝒪) (quotObj J')
-  have tT' := isArtinianTestAlgebra (𝒪 := 𝒪) (quotObj IT)
-  have tC := isArtinianTestAlgebra (𝒪 := 𝒪) C
-  have hιloc : IsLocalHom ιbar.hom.toRingHom := isLocalHom_coe_hom ιbar
-  have hgloc : IsLocalHom gbar.hom.toRingHom := isLocalHom_coe_hom gbar
-
-  have hDA' : 𝒟 (stdRep (quotObj J') (mapRepn (Fin 2) Γℚ 𝒪 qA (mapRepn (Fin 2) Γℚ 𝒪 ι σ))) :=
-    hD (quotObj J') qA _ (Pi.basisFun _ _) (toMatrix_stdRep _ _)
-  rw [hpush1] at hDA'
-
-  have e1 := isEquiv_baseChangeAlong_stdRep (quotObj IT) (quotObj J') ιbar hιloc (mapRepn (Fin 2) Γℚ 𝒪 qT σ)
-  have hDbc : 𝒟 ((stdRep (quotObj IT) (mapRepn (Fin 2) Γℚ 𝒪 qT σ)).baseChangeAlong ιbar.hom.toRingHom hιloc) :=
-    h𝒟.of_isEquiv tA' (isEquiv_symm e1) hDA'
-
-  have hDT' : 𝒟 (stdRep (quotObj IT) (mapRepn (Fin 2) Γℚ 𝒪 qT σ)) :=
-    h𝒟.of_baseChangeAlong_injective tT' tA' (ιbar.hom : quotObj IT →ₐ[𝒪] quotObj J') hιloc hιbar_inj hDbc
-
-  have hDbc2 := h𝒟.baseChangeAlong tT' tC (gbar.hom : quotObj IT →ₐ[𝒪] C) hgloc hDT'
-  have e2 := isEquiv_baseChangeAlong_stdRep (quotObj IT) C gbar hgloc (mapRepn (Fin 2) Γℚ 𝒪 qT σ)
-  have hDstdC : 𝒟 (stdRep C (mapRepn (Fin 2) Γℚ 𝒪 g σ)) := by
-    rw [← hpush2]; exact h𝒟.of_isEquiv tC e2 hDbc2
-
-  exact h𝒟.of_isEquiv tC (isEquiv_symm (isEquiv_stdRep_of_basis C _ ρC b hb)) hDstdC
 
 end GaloisRep.SolAuxG5
 p2m_reactivate "P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation.ProartinianCat P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation P2MW.S_GaloisRep_preservesLimits_conditionSubfunctor.Deformation.SubalgebraGL"
@@ -933,8 +806,6 @@ def fibreProd : Subalgebra 𝒪 (A × B) where
     simp only [Set.mem_setOf_eq, Prod.algebraMap_apply, AlgHom.commutes]
 
 variable {A B f g}
-
-lemma mem_fibreProd {x : A × B} : x ∈ fibreProd A B f g ↔ f x.1 = g x.2 := Iff.rfl
 
 def fibreProdFst : fibreProd A B f g →ₐ[𝒪] A := (AlgHom.fst 𝒪 A B).comp (fibreProd A B f g).val
 def fibreProdSnd : fibreProd A B f g →ₐ[𝒪] B := (AlgHom.snd 𝒪 A B).comp (fibreProd A B f g).val
@@ -1020,21 +891,6 @@ theorem isEquiv_baseChangeAlong_congr {A B : Type} [CommRing A] [IsLocalRing A] 
     {φ ψ : A →+* B} (h : φ = ψ) (hφ : IsLocalHom φ) (hψ : IsLocalHom ψ) (ρ : GaloisRepAdic A) :
     (ρ.baseChangeAlong φ hφ).IsEquiv (ρ.baseChangeAlong ψ hψ) := by
   subst h; exact ⟨GaloisRepAdic.Equiv.refl _⟩
-
-theorem isArtinianTestAlgebra_residueField :
-    GaloisRep.IsArtinianTestAlgebra 𝒪 (ResidueField 𝒪) where
-  isLocalHom := by
-    refine ⟨fun o ho => ?_⟩
-    by_contra h
-    have : algebraMap 𝒪 (ResidueField 𝒪) o = 0 := by
-      rw [ResidueField.algebraMap_eq, residue_eq_zero_iff]; exact (mem_maximalIdeal o).mpr h
-    exact ho.ne_zero this
-  residue_surjective := by
-    intro y
-    obtain ⟨x, rfl⟩ := residue_surjective y
-    obtain ⟨o, rfl⟩ := residue_surjective x
-    exact ⟨o, rfl⟩
-  isArtinian := inferInstance
 
 section FP
 

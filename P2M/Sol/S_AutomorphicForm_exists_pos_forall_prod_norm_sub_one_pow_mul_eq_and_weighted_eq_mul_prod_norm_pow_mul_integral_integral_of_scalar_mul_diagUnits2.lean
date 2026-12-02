@@ -712,41 +712,6 @@ p2m_reactivate "P2MW.S_AutomorphicForm_exists_pos_forall_prod_norm_sub_one_pow_m
 end
 p2m_reactivate "P2MW.S_AutomorphicForm_exists_pos_forall_prod_norm_sub_one_pow_mul_eq_and_weighted_eq_mul_prod_norm_pow_mul_integral_integral_of_scalar_mul_diagUnits2.HCDescentArch"
 
-theorem HCDescentArch.blocks123
-    (K : Type) [Field K] [NumberField K]
-    (ν : @Measure (GL (Fin 2) (InfiniteAdeleRing K)) (AutomorphicForm.glBorelOf (InfiniteAdeleRing K)))
-    (hν : @Measure.IsHaarMeasure _ _ _ (AutomorphicForm.glBorelOf (InfiniteAdeleRing K)) ν)
-    [MeasurableSpace (InfiniteAdeleRing K)] [BorelSpace (InfiniteAdeleRing K)]
-    (lam : Measure (InfiniteAdeleRing K)) [lam.IsAddHaarMeasure]
-    [MeasurableSpace (InfiniteAdeleRing K)ˣ] [BorelSpace (InfiniteAdeleRing K)ˣ]
-    (ρ : Measure (InfiniteAdeleRing K)ˣ) [ρ.IsHaarMeasure]
-    (κ : @Measure (↥(⨅ w : InfinitePlace K,
-        (AutomorphicForm.WindowedSiegel.rowIsometrySubgroup w.Completion).comap (archComponent K w) :
-          Subgroup (GL (Fin 2) (InfiniteAdeleRing K)))) (borel _))
-    (hκ : @Measure.IsHaarMeasure _ _ _ (borel _) κ) :
-    ∃ c : ℝ, 0 < c ∧
-      ∀ (fa : GL (Fin 2) (InfiniteAdeleRing K) → ℂ), AutomorphicForm.IsArchTestFactor K fa →
-      ∀ (u z : (InfiniteAdeleRing K)ˣ), (∀ w : InfinitePlace K, (u : InfiniteAdeleRing K) w ≠ 1) →
-        ∀ (τ : Measure (Subgroup.centralizer
-              ({Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagUnits2 u 1} : Set (GL (Fin 2) (InfiniteAdeleRing K))))),
-          (∀ g : GL (Fin 2) (InfiniteAdeleRing K) → ℂ,
-              ∫ t, g (t : GL (Fin 2) (InfiniteAdeleRing K)) ∂τ =
-                ∫ p : (InfiniteAdeleRing K)ˣ × (InfiniteAdeleRing K)ˣ, g (diagUnits2 p.1 p.2) ∂(ρ.prod ρ)) →
-          ∀ I : ℂ, AutomorphicForm.IsOrbitalIntegralOn (InfiniteAdeleRing K) ν
-              (Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagUnits2 u 1) τ fa I →
-            I = (c : ℂ) * ∫ x, @integral _ ℂ _ _ (borel _) κ (fun k =>
-                fa ((k : GL (Fin 2) (InfiniteAdeleRing K))⁻¹ *
-                  (Matrix.GeneralLinearGroup.scalar (Fin 2) z * diagUnits2 u 1 *
-                    AutomorphicForm.unipotentGL2 (((1 : InfiniteAdeleRing K) - ((u⁻¹ : (InfiniteAdeleRing K)ˣ) : InfiniteAdeleRing K)) * x)) *
-                  (k : GL (Fin 2) (InfiniteAdeleRing K)))) ∂lam := by
-  haveI : ν.IsHaarMeasure := hν
-  haveI : κ.IsHaarMeasure := hκ
-  obtain ⟨c, hc0, hct, hνeq⟩ := HCDescentArch.exists_eq_smul_map K lam ρ κ ν
-  refine ⟨c.toReal, ENNReal.toReal_pos hc0 hct, ?_⟩
-  intro fa hfa u z hu τ hτ I hI
-  obtain ⟨w, hw, rfl⟩ := hI
-  exact HCDescentArch.blocks123_core K lam ρ κ ν fa hfa u z hu τ hτ w hw c hc0 hct hνeq
-
 open MeasureTheory NumberField NumberField.AdelicLevel IsDedekindDomain
 open scoped ENNReal
 open LanglandsTunnell.CubicInduction (diagUnits2)

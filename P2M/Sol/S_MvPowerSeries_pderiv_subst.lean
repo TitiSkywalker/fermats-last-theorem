@@ -19,14 +19,6 @@ open MvPowerSeries
 
 variable {σ : Type*} {R : Type*} [CommRing R]
 
-theorem pderiv_one' (i : σ) : MvPowerSeries.pderivLin i (1 : MvPowerSeries σ R) = 0 := by
-  classical
-  ext d
-  rw [MvPowerSeries.kw_coeff_pderiv, MvPowerSeries.coeff_one, if_neg, smul_zero, MvPowerSeries.coeff_zero]
-  intro h
-  have := congrArg (fun e => e i) h
-  simp at this
-
 theorem pderiv_pow_succ (i : σ) (a : MvPowerSeries σ R) (n : ℕ) :
     MvPowerSeries.pderivLin i (a ^ (n + 1)) = ((n + 1 : ℕ) : MvPowerSeries σ R) * a ^ n * MvPowerSeries.pderivLin i a := by
   induction n with

@@ -43,9 +43,6 @@ lemma normRpow_le_one {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) (hs : 0 ≤ s) : nor
 lemma normRpow_ne_top {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) (hs : 0 ≤ s) : normRpow K s I ≠ ∞ :=
   ((normRpow_le_one hI hs).trans_lt ENNReal.one_lt_top).ne
 
-lemma normRpow_pos {I : Ideal (𝓞 K)} (hI : I ≠ ⊥) : 0 < normRpow K s I :=
-  ENNReal.rpow_pos (zero_lt_one.trans_le (one_le_cast_absNorm hI)) (by simp)
-
 lemma one_lt_cast_absNorm (v : HeightOneSpectrum (𝓞 K)) :
     (1 : ℝ≥0∞) < (Ideal.absNorm v.asIdeal : ℝ≥0∞) := by
   exact_mod_cast Nat.lt_of_lt_of_le Nat.one_lt_two (two_le_absNorm v)
@@ -275,10 +272,6 @@ lemma idealSum_toReal_pos {s : ℝ} (hfin : idealSum K s ≠ ∞) : 0 < (idealSu
   ENNReal.toReal_pos_iff.mpr
     ⟨lt_of_lt_of_le zero_lt_one (one_le_idealSum s), lt_top_iff_ne_top.mpr hfin⟩
 
-lemma one_le_idealSum_toReal {s : ℝ} (hfin : idealSum K s ≠ ∞) : 1 ≤ (idealSum K s).toReal := by
-  have := (ENNReal.toReal_le_toReal (by simp) hfin).mpr (one_le_idealSum (K := K) s)
-  simpa using this
-
 end Comparisons
 
 section LogIneq
@@ -335,10 +328,6 @@ lemma toReal_eulerFactor (v : HeightOneSpectrum (𝓞 K)) (hs : 1 ≤ s) :
       (1 - (normRpow K s v.asIdeal).toReal)⁻¹ := by
   rw [ENNReal.toReal_inv,
     ENNReal.toReal_sub_of_le (normRpow_lt_one v (by linarith)).le (by simp), ENNReal.toReal_one]
-
-lemma one_sub_normRpow_toReal_pos (v : HeightOneSpectrum (𝓞 K)) (hs : 1 ≤ s) :
-    (0 : ℝ) < 1 - (normRpow K s v.asIdeal).toReal := by
-  linarith [normRpow_toReal_lt_one v hs]
 
 lemma log_factoredSum_toReal (T : Finset (HeightOneSpectrum (𝓞 K))) (hs : 1 ≤ s) :
     Real.log ((factoredSum K T s).toReal) =

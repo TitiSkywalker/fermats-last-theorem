@@ -185,22 +185,6 @@ namespace AlgebraicGeometry
 p2m_export "AlgebraicGeometry" "Spec.map_comp Scheme.Hom.map_appLE Scheme.Opens.topIso_inv pullbackSpecIso_inv_snd Surjective Scheme.Hom Scheme.Γ IsAffineOpen.fromSpec_top IsAffine.of_isIso IsAffine IsAffineOpen.SpecMap_appLE_fromSpec Spec Spec.map Scheme.ΓSpecIso_inv_naturality Scheme pullbackSpecIso Scheme.isoSpec_Spec_inv IsAffineOpen.isoSpec_hom_appTop pullbackRestrictIsoRestrict_inv_fst_assoc Scheme.Opens.topIso_hom Scheme.Hom.comp_appTop pullbackSpecIso_inv_fst exists_isAffineOpen_mem_and_subset isAffineOpen_top IsAffineOpen.comap_primeIdealOf_appLE IsAffineOpen IsAffineOpen.fromSpec_primeIdealOf pullbackRestrictIsoRestrict Scheme.Opens Scheme.Hom.appLE_map Scheme.Hom.app_eq_appLE Scheme.Hom.germ_stalkMap Scheme.Opens.ι_appTop Scheme.Hom.appLE morphismRestrict_appLE Scheme.ΓSpecIso Scheme.Hom.appLE_eq_app Scheme.TwoAffineOpenCover Scheme.TwoAffineOpenCover.algebraOfHom"
 p2m_open "AlgebraicGeometry"
 
-open _root_.AlgebraicGeometry.Scheme.TwoAffineOpenCover _root_.P2MW.S_AlgebraicGeometry_exists_ideal_residueField_pullback_algEquiv_fractionRing_tensorProduct_stalk_quotient.AlgebraicGeometry.Scheme.TwoAffineOpenCover in
-
-theorem exists_algEquiv_tensorProduct_sections_preimage
-    {K : Type u} [Field K] (K' : Type u) [Field K'] [Algebra K K']
-    {X : Scheme.{u}} (x : X ⟶ Spec (CommRingCat.of K))
-    (U : X.Opens) (hU : IsAffineOpen U) [Nonempty (U : Scheme.{u})] :
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom x U
-    letI := Scheme.TwoAffineOpenCover.algebraOfHom
-      (pullback.snd x (Spec.map (CommRingCat.ofHom (algebraMap K K'))))
-      ((pullback.fst x (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ⁻¹ᵁ U)
-    ∃ e : K' ⊗[K] Γ(X, U) ≃ₐ[K']
-        Γ(pullback x (Spec.map (CommRingCat.ofHom (algebraMap K K'))),
-          (pullback.fst x (Spec.map (CommRingCat.ofHom (algebraMap K K')))) ⁻¹ᵁ U),
-      ∀ s : Γ(X, U), e (1 ⊗ₜ s) = ((pullback.fst x (Spec.map (CommRingCat.ofHom (algebraMap K K')))).app U).hom s :=
-  exists_algEquiv_sections_baseChange x U hU K'
-
 end AlgebraicGeometry
 
 end

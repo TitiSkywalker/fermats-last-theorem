@@ -232,71 +232,11 @@ theorem archComponent3_iotaGL_diagUnitGL2 (a : (AdeleRing (𝓞 ℚ) ℚ)ˣ) :
   fin_cases i <;> fin_cases j <;> simp [embedMat2]
   rfl
 
-theorem diagUnitGL2_one {A : Type*} [CommRing A] : diagUnitGL2 (1 : Aˣ) = 1 := by
-  rw [← diagHom_apply]
-  exact map_one _
-
 end Components
 
 section Idele
 
 variable {F : Type} [Field F] [NumberField F]
-
-def archEmbed : (InfiniteAdeleRing F)ˣ →* (AdeleRing (𝓞 F) F)ˣ :=
-  Units.map (MonoidHom.inl (InfiniteAdeleRing F) (FiniteAdeleRing (𝓞 F) F))
-
-def locEmbed (w : HeightOneSpectrum (𝓞 F)) : (w.adicCompletion F)ˣ →* (AdeleRing (𝓞 F) F)ˣ :=
-  (Units.map (finIncl (𝓞 F) F)).comp (localUnit (𝓞 F) F w)
-
-theorem coe_archEmbed (u : (InfiniteAdeleRing F)ˣ) :
-    ((archEmbed u : (AdeleRing (𝓞 F) F)ˣ) : AdeleRing (𝓞 F) F) = ((u : InfiniteAdeleRing F), 1) := rfl
-
-theorem infPart_archEmbed (u : (InfiniteAdeleRing F)ˣ) : M4aHerbrand.infPart (archEmbed (F := F) u) = u :=
-  Units.ext rfl
-
-theorem finPart_archEmbed (w : HeightOneSpectrum (𝓞 F)) (u : (InfiniteAdeleRing F)ˣ) :
-    M4aHerbrand.finPart w (archEmbed (F := F) u) = 1 :=
-  Units.ext rfl
-
-theorem infPart_locEmbed (w : HeightOneSpectrum (𝓞 F)) (t : (w.adicCompletion F)ˣ) :
-    M4aHerbrand.infPart (locEmbed (F := F) w t) = 1 :=
-  Units.ext rfl
-
-theorem finPart_locEmbed_self (w : HeightOneSpectrum (𝓞 F)) (t : (w.adicCompletion F)ˣ) :
-    M4aHerbrand.finPart w (locEmbed (F := F) w t) = t :=
-  Units.ext (localUnit_apply_self (𝓞 F) F w t)
-
-theorem finPart_locEmbed_of_ne {w w' : HeightOneSpectrum (𝓞 F)} (h : w' ≠ w) (t : (w.adicCompletion F)ˣ) :
-    M4aHerbrand.finPart w' (locEmbed (F := F) w t) = 1 :=
-  Units.ext (localUnit_apply_of_ne (𝓞 F) F w t h)
-
-theorem idele_ext {a b : (AdeleRing (𝓞 F) F)ˣ} (h₁ : M4aHerbrand.infPart a = M4aHerbrand.infPart b)
-    (h₂ : ∀ w : HeightOneSpectrum (𝓞 F), M4aHerbrand.finPart w a = M4aHerbrand.finPart w b) : a = b := by
-  refine Units.ext (Prod.ext ?_ ?_)
-  · exact congrArg Units.val h₁
-  · refine RestrictedProduct.ext (fun v : HeightOneSpectrum (𝓞 F) => v.adicCompletion F)
-      (fun v : HeightOneSpectrum (𝓞 F) => (v.adicCompletionIntegers F : Set (v.adicCompletion F))) fun v => ?_
-    exact congrArg Units.val (h₂ v)
-
-theorem eq_archEmbed_mul_prod (S : Finset (HeightOneSpectrum (𝓞 F))) (a : (AdeleRing (𝓞 F) F)ˣ)
-    (ha : ∀ w : HeightOneSpectrum (𝓞 F), w ∉ S → (a : AdeleRing (𝓞 F) F).2 w = 1) :
-    a = archEmbed (M4aHerbrand.infPart a) * ∏ w ∈ S, locEmbed w (M4aHerbrand.finPart w a) := by
-  refine idele_ext ?_ fun w' => ?_
-  · rw [map_mul, map_prod, infPart_archEmbed, Finset.prod_eq_one fun w _ => infPart_locEmbed w _, mul_one]
-  · rw [map_mul, map_prod, finPart_archEmbed, one_mul]
-    by_cases hw' : w' ∈ S
-    · rw [Finset.prod_eq_single w' (fun w _ hne => finPart_locEmbed_of_ne (Ne.symm hne) _)
-        (fun h => absurd hw' h), finPart_locEmbed_self]
-    · rw [Finset.prod_eq_one fun w hw => finPart_locEmbed_of_ne (by rintro rfl; exact hw' hw) _]
-      exact Units.ext (ha w' hw')
-
-theorem char_eq_prod_localChar (τ : (AdeleRing (𝓞 F) F)ˣ →* ℂˣ) (S : Finset (HeightOneSpectrum (𝓞 F)))
-    (a : (AdeleRing (𝓞 F) F)ˣ) (ha : ∀ w : HeightOneSpectrum (𝓞 F), w ∉ S → (a : AdeleRing (𝓞 F) F).2 w = 1)
-    (harch : τ (archEmbed (M4aHerbrand.infPart a)) = 1) :
-    ((τ a : ℂˣ) : ℂ) = ∏ w ∈ S, ((localChar τ w (M4aHerbrand.finPart w a) : ℂˣ) : ℂ) := by
-  conv_lhs => rw [eq_archEmbed_mul_prod S a ha]
-  rw [map_mul, harch, one_mul, map_prod, Units.coe_prod]
-  rfl
 
 theorem ideleNorm_eq_norm_mul_prod_modulus (S : Finset (HeightOneSpectrum (𝓞 F))) (a : (AdeleRing (𝓞 F) F)ˣ)
     (ha : ∀ w : HeightOneSpectrum (𝓞 F), w ∉ S → (a : AdeleRing (𝓞 F) F).2 w = 1) :
@@ -339,53 +279,11 @@ end Idele
 
 section Arch
 
-def realPlace : InfinitePlace ℚ := Classical.arbitrary _
-
-theorem archEmbed_eq_archCentralUnit (u : (InfiniteAdeleRing ℚ)ˣ) :
-    archEmbed u = NumberField.AdelicVolume.archCentralUnit ℚ realPlace
-      (Units.map (Pi.evalMonoidHom (fun w : InfinitePlace ℚ => w.Completion) realPlace) u) := by
-  refine Units.ext (Prod.ext ?_ rfl)
-  funext w
-  have hw : w = realPlace := Subsingleton.elim _ _
-  subst hw
-  rw [NumberField.AdelicVolume.archCentralUnit_fst_self]
-  rfl
-
-theorem twist_archEmbed_eq_one (τ : (AdeleRing (𝓞 ℚ) ℚ)ˣ →* ℂˣ)
-    (hτ : ∀ w : InfinitePlace ℚ, w.IsReal → LanglandsTunnell.Converse.IsArchCompAt ℚ τ w 0 0)
-    (u : (InfiniteAdeleRing ℚ)ˣ) : τ (archEmbed u) = 1 := by
-  rw [archEmbed_eq_archCentralUnit, ← archUnitHom_apply]
-  have h := hτ realPlace (IsTotallyReal.isReal _)
-    (Units.map (Pi.evalMonoidHom (fun w : InfinitePlace ℚ => w.Completion) realPlace) u)
-  rw [archLocalChar, MonoidHom.comp_apply, mul_zero, Complex.cpow_zero, zpow_zero, mul_one] at h
-  exact Units.val_eq_one.mp h
-
 end Arch
 
 section Integrands
 
 attribute [local instance] LanglandsTunnell.TateLocal.localBorel
-
-def gDir (Warch : GL (Fin 3) (InfiniteAdeleRing ℚ) → ℂ) (garch : GL (Fin 3) (InfiniteAdeleRing ℚ)) (s : ℂ)
-    (u : (InfiniteAdeleRing ℚ)ˣ) : ℂ :=
-  Warch (iotaGL (diagUnitGL2 u) * 1 * garch) * (((1 : (InfiniteAdeleRing ℚ)ˣ →* ℂˣ) u : ℂˣ) : ℂ) *
-    ((‖(u : InfiniteAdeleRing ℚ)‖ : ℝ) : ℂ) ^ (s - 1)
-
-theorem integral_gDir {mT : MeasurableSpace (InfiniteAdeleRing ℚ)ˣ} (ν : Measure (InfiniteAdeleRing ℚ)ˣ)
-    (Warch : GL (Fin 3) (InfiniteAdeleRing ℚ) → ℂ) (garch : GL (Fin 3) (InfiniteAdeleRing ℚ)) (s : ℂ) :
-    ∫ u, gDir Warch garch s u ∂ν = archZeta30 ν (fun h => Warch (h * garch)) 1 s 1 :=
-  rfl
-
-def hDir (w : HeightOneSpectrum (𝓞 ℚ)) (Wloc : LocalGL3 w → ℂ) (χ : (w.adicCompletion ℚ)ˣ →* ℂˣ)
-    (gw : LocalGL3 w) (s : ℂ) (t : (w.adicCompletion ℚ)ˣ) : ℂ :=
-  Wloc (iotaGL (diagUnitGL2 t) * gw) * ((χ t : ℂˣ) : ℂ) *
-    ((TateLocal.modulus (t : w.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1)
-
-theorem integral_hDir (w : HeightOneSpectrum (𝓞 ℚ)) {mT : MeasurableSpace (w.adicCompletion ℚ)ˣ}
-    (μ : Measure (w.adicCompletion ℚ)ˣ) (Wloc : LocalGL3 w → ℂ) (χ : (w.adicCompletion ℚ)ˣ →* ℂˣ)
-    (gw : LocalGL3 w) (s : ℂ) :
-    ∫ t, hDir w Wloc χ gw s t ∂μ = localZeta30 w μ Wloc χ s gw :=
-  rfl
 
 open scoped Classical in
 
@@ -396,10 +294,6 @@ def gDual (Warch : GL (Fin 3) (InfiniteAdeleRing ℚ) → ℂ) (garch : GL (Fin 
         lowerUnipotent21 ((InfiniteAdeleRing.ringEquiv_mixedSpace ℚ).symm y) * garch)) *
     ((‖(u : InfiniteAdeleRing ℚ)‖ : ℝ) : ℂ) ^ (s - 1)
 
-def archDual {mT : MeasurableSpace (InfiniteAdeleRing ℚ)ˣ} (ν : Measure (InfiniteAdeleRing ℚ)ˣ)
-    (Warch : GL (Fin 3) (InfiniteAdeleRing ℚ) → ℂ) (garch : GL (Fin 3) (InfiniteAdeleRing ℚ)) (s : ℂ) : ℂ :=
-  ∫ u, gDual Warch garch s u ∂ν
-
 def cO (w : HeightOneSpectrum (𝓞 ℚ)) : ℂ :=
   (((selfDualHaarAt ℚ w).real (w.adicCompletionIntegers ℚ : Set (w.adicCompletion ℚ)) : ℂ))⁻¹
 
@@ -408,13 +302,6 @@ def hDual (w : HeightOneSpectrum (𝓞 ℚ)) (Wloc : LocalGL3 w → ℂ) (χ : (
   cO w * ((∫ x : w.adicCompletion ℚ,
       dualWhittakerFn3 Wloc (iotaGL (diagUnitGL2 t) * lowerUnipotent21 x * gw) ∂(selfDualHaarAt ℚ w)) *
     ((χ t : ℂˣ) : ℂ) * ((TateLocal.modulus (t : w.adicCompletion ℚ) : ℝ) : ℂ) ^ (s - 1))
-
-theorem integral_hDual (w : HeightOneSpectrum (𝓞 ℚ)) {mT : MeasurableSpace (w.adicCompletion ℚ)ˣ}
-    (μ : Measure (w.adicCompletion ℚ)ˣ) (Wloc : LocalGL3 w → ℂ) (χ : (w.adicCompletion ℚ)ˣ →* ℂˣ)
-    (gw : LocalGL3 w) (s : ℂ) :
-    ∫ t, hDual w Wloc χ gw s t ∂μ =
-      cO w * localZeta31 w μ (selfDualHaarAt ℚ w) (dualWhittakerFn3 Wloc) χ s gw :=
-  integral_const_mul _ _
 
 end Integrands
 
@@ -467,27 +354,8 @@ section TransposeInv
 
 variable {A : Type*} [CommRing A]
 
-theorem transposeInv3_mul' (g h : GL (Fin 3) A) : transposeInv3 (g * h) = transposeInv3 g * transposeInv3 h := by
-  apply Units.ext
-  simp [transposeInv3, Matrix.transpose_mul, Matrix.mul_inv_rev]
-
-def transposeInv3Hom (A : Type*) [CommRing A] : GL (Fin 3) A →* GL (Fin 3) A where
-  toFun := transposeInv3
-  map_one' := Units.ext (by simp [transposeInv3])
-  map_mul' := transposeInv3_mul'
-
-theorem transposeInv3Hom_apply (g : GL (Fin 3) A) : transposeInv3Hom A g = transposeInv3 g := rfl
-
 theorem transposeInv3_transposeInv3 (g : GL (Fin 3) A) : transposeInv3 (transposeInv3 g) = g :=
   Units.ext (Matrix.transpose_transpose _)
-
-theorem continuous_transposeInv3 [TopologicalSpace A] :
-    Continuous (transposeInv3 : GL (Fin 3) A → GL (Fin 3) A) := by
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · show Continuous fun g : GL (Fin 3) A => (((g⁻¹ : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A))ᵀ
-    exact Units.continuous_coe_inv.matrix_transpose
-  · show Continuous fun g : GL (Fin 3) A => ((g : GL (Fin 3) A) : Matrix (Fin 3) (Fin 3) A)ᵀ
-    exact Units.continuous_val.matrix_transpose
 
 end TransposeInv
 

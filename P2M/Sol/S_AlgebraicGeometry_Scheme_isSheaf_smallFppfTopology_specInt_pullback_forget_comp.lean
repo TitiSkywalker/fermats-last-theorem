@@ -94,9 +94,6 @@ noncomputable def overlapSnd (i j : 𝒰.I₀) : overlapObj U 𝒰 i j ⟶ cover
       change pullback.snd (𝒰.f i) (𝒰.f j) ≫ 𝒰.f j ≫ U.hom = pullback.fst (𝒰.f i) (𝒰.f j) ≫ 𝒰.f i ≫ U.hom
       rw [← Category.assoc, ← pullback.condition, Category.assoc])
 
-theorem overlapFst_left (i j : 𝒰.I₀) : (overlapFst U 𝒰 i j).left = pullback.fst (𝒰.f i) (𝒰.f j) := rfl
-theorem overlapSnd_left (i j : 𝒰.I₀) : (overlapSnd U 𝒰 i j).left = pullback.snd (𝒰.f i) (𝒰.f j) := rfl
-
 theorem overlap_condition (i j : 𝒰.I₀) :
     overlapFst U 𝒰 i j ≫ coverHom U 𝒰 i = overlapSnd U 𝒰 i j ≫ coverHom U 𝒰 j := by
   apply MorphismProperty.Over.Hom.ext

@@ -42,25 +42,12 @@ theorem mem_ordIdeal_of_coeff {n : ℕ} {a : MvPowerSeries τ R}
     (h : ∀ e : τ →₀ ℕ, e.degree < n → coeff e a = 0) : a ∈ ordIdeal τ R n :=
   nat_le_order fun e he => h e he
 
-theorem mem_ordIdeal_iff_coeff {n : ℕ} {a : MvPowerSeries τ R} :
-    a ∈ ordIdeal τ R n ↔ ∀ e : τ →₀ ℕ, e.degree < n → coeff e a = 0 :=
-  ⟨fun ha _ he => coeff_eq_zero_of_mem_ordIdeal ha he, mem_ordIdeal_of_coeff⟩
-
 theorem ordIdeal_antitone {m n : ℕ} (h : m ≤ n) : ordIdeal τ R n ≤ ordIdeal τ R m :=
   fun _ ha => le_trans (ENat.coe_le_coe.mpr h) ha
 
 theorem mem_ordIdeal_zero (a : MvPowerSeries τ R) : a ∈ ordIdeal τ R 0 := by
   rw [mem_ordIdeal_iff, Nat.cast_zero]
   exact bot_le
-
-theorem mem_ordIdeal_one_iff {a : MvPowerSeries τ R} :
-    a ∈ ordIdeal τ R 1 ↔ a.constantCoeff = 0 := by
-  rw [mem_ordIdeal_iff, Nat.cast_one]
-  exact one_le_order_iff_constCoeff_eq_zero
-
-theorem constantCoeff_eq_zero_of_mem_ordIdeal {n : ℕ} (hn : 1 ≤ n) {a : MvPowerSeries τ R}
-    (ha : a ∈ ordIdeal τ R n) : a.constantCoeff = 0 :=
-  mem_ordIdeal_one_iff.mp (ordIdeal_antitone hn ha)
 
 theorem mul_mem_ordIdeal_add {m n : ℕ} {a b : MvPowerSeries τ R} (ha : a ∈ ordIdeal τ R m)
     (hb : b ∈ ordIdeal τ R n) : a * b ∈ ordIdeal τ R (m + n) := by
@@ -146,12 +133,6 @@ theorem hasFiniteSupport_linear {c : σ → MvPowerSeries τ R} (hc : HasSubst c
     Function.HasFiniteSupport fun s => coeff (Finsupp.single s 1) g * coeff e (c s) :=
   (hc.coeff_zero e).subset (Function.support_mul_subset_right _ _)
 
-theorem coeff_subst_eq_sum_linear [Fintype σ] {n : ℕ} (hn : 1 ≤ n)
-    {c : σ → MvPowerSeries τ R} (hc : HasSubst c) (hcn : ∀ s, c s ∈ ordIdeal τ R n)
-    {g : MvPowerSeries σ R} (hg : g.constantCoeff = 0) {e : τ →₀ ℕ} (he : e.degree ≤ n) :
-    coeff e (subst c g) = ∑ s, coeff (Finsupp.single s 1) g * coeff e (c s) := by
-  rw [coeff_subst_eq_finsum_linear hn hc hcn hg he, finsum_eq_sum_of_fintype]
-
 theorem subst_sub_add_mem_ordIdeal_succ {n : ℕ} (hn : 1 ≤ n) {c c₁ c₂ : σ → MvPowerSeries τ R}
     (hc : HasSubst c) (hc₁ : HasSubst c₁) (hc₂ : HasSubst c₂)
     (hcn : ∀ s, c s ∈ ordIdeal τ R n) (hc₁n : ∀ s, c₁ s ∈ ordIdeal τ R n)
@@ -166,9 +147,6 @@ theorem subst_sub_add_mem_ordIdeal_succ {n : ℕ} (hn : 1 ≤ n) {c c₁ c₂ : 
     sub_eq_zero]
   exact finsum_congr fun s => by rw [hsum s, map_add, mul_add]
 
-theorem finite_setOf_degree_le [Finite τ] (n : ℕ) : {e : τ →₀ ℕ | e.degree ≤ n}.Finite :=
-  Finsupp.finite_of_degree_le n
-
 end PowerSeries
 
 section SeriesPoint
@@ -181,24 +159,10 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R] {d : ℕ} {Φ : 
 def PInI (n : ℕ) (a : SeriesPoint Φ τ) : Prop := ∀ j, a.val j ∈ ordIdeal τ R n
 
 omit hp in
-theorem PInI.mono {m n : ℕ} (h : m ≤ n) {a : SeriesPoint Φ τ} (ha : PInI n a) : PInI m a :=
-  fun j => ordIdeal_antitone h (ha j)
-
-omit hp in
-theorem PInI.zero (n : ℕ) : PInI n (0 : SeriesPoint Φ τ) := fun j => by
-  rw [SeriesPoint.val_zero]
-  exact zero_mem _
-
-omit hp in
 theorem elim_mem {n : ℕ} {a b : Fin d → MvPowerSeries τ R} (ha : ∀ j, a j ∈ ordIdeal τ R n)
     (hb : ∀ j, b j ∈ ordIdeal τ R n) : ∀ s, Sum.elim a b s ∈ ordIdeal τ R n := by
   rintro (j | j)
   exacts [ha j, hb j]
-
-omit hp in
-theorem PInI.add {n : ℕ} {a b : SeriesPoint Φ τ} (ha : PInI n a) (hb : PInI n b) : PInI n (a + b) :=
-  fun j => subst_mem_ordIdeal (hasSubst_elim a.constantCoeff_eq_zero b.constantCoeff_eq_zero)
-    (elim_mem ha hb) (Φ.constantCoeff_eq_zero j)
 
 omit hp in
 
@@ -216,17 +180,6 @@ omit hp in
 theorem PInI.neg {n : ℕ} {a : SeriesPoint Φ τ} (ha : PInI n a) : PInI n (-a) := fun j => by
   rw [val_neg_eq_subst_invSeries]
   exact subst_mem_ordIdeal a.hasSubst_val ha (constantCoeff_invSeries Φ j)
-
-omit hp in
-theorem PInI.sub [Φ.IsComm] {n : ℕ} {a b : SeriesPoint Φ τ} (ha : PInI n a) (hb : PInI n b) :
-    PInI n (a - b) := by
-  rw [sub_eq_add_neg]
-  exact ha.add hb.neg
-
-omit hp in
-theorem PInI.sum [Φ.IsComm] {n : ℕ} {ι : Type*} (s : Finset ι) {a : ι → SeriesPoint Φ τ}
-    (ha : ∀ i ∈ s, PInI n (a i)) : PInI n (∑ i ∈ s, a i) :=
-  Finset.sum_induction _ (PInI n) (fun _ _ hx hy => hx.add hy) (PInI.zero n) ha
 
 omit hp in
 

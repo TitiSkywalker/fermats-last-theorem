@@ -91,9 +91,6 @@ theorem isInvertible_of_iso {X : Scheme.{u}} {M M' : X.Modules} (e : M ≅ M') (
   obtain ⟨U, hx, ⟨eU⟩⟩ := h.exists_trivialization x
   exact ⟨U, hx, ⟨((Scheme.Modules.pullback U.ι).mapIso e).symm ≪≫ eU⟩⟩
 
-theorem isInvertible_tensorUnit (X : Scheme.{u}) : Scheme.Modules.IsInvertible (𝟙_ X.Modules) :=
-  Scheme.Modules.isInvertible_unit X
-
 noncomputable def isoPullbackInv {P P' : Scheme.{u}} (Φ : P ⟶ P') [IsIso Φ] (N' : P'.Modules) (X : P.Modules)
     (e : (Scheme.Modules.pullback Φ).obj N' ≅ X) : N' ≅ (Scheme.Modules.pullback (inv Φ)).obj X :=
   ((Scheme.Modules.pullbackId P').app N').symm ≪≫ (Scheme.Modules.pullbackCongr (IsIso.inv_hom_id Φ).symm).app N' ≪≫
@@ -121,13 +118,6 @@ theorem van_transfer {R R' : Type u} [CommRing R] [CommRing R'] {P P' : Scheme.{
     (ofModules π N).H0 𝔚 = ⊥ ∧ ∀ j : ℕ, Subsingleton ((ofModules π N).HSucc 𝔚 j) := by
   have h1 := OModulePresheaf.H0_eq_bot_and_subsingleton_HSucc_of_iso_pullback_of_isIso π' Φ N' hN' N e 𝔚' h 𝔚
   exact (OModulePresheaf.H0_eq_bot_and_subsingleton_HSucc_iff_of_ofModules (Φ ≫ π') π N 𝔚).mp h1
-
-theorem van_any_cover {R : Type u} [CommRing R] {P : Scheme.{u}} (π : P ⟶ Spec (.of R)) [IsSeparated π]
-    (N : P.Modules) (hN : Scheme.Modules.IsInvertible N) (𝔚' : P.OrderedAffineCover)
-    (h : (ofModules π N).H0 𝔚' = ⊥ ∧ ∀ j : ℕ, Subsingleton ((ofModules π N).HSucc 𝔚' j))
-    (𝔚 : P.OrderedAffineCover) :
-    (ofModules π N).H0 𝔚 = ⊥ ∧ ∀ j : ℕ, Subsingleton ((ofModules π N).HSucc 𝔚 j) :=
-  van_transfer π π (𝟙 P) N hN N ((Scheme.Modules.pullbackId P).app N).symm 𝔚' h 𝔚
 
 theorem flat_baseChange_inter {k : Type u} [Field k] {X : Scheme.{u}} (π : X ⟶ Spec (.of k)) [IsSeparated π]
     (𝒰 : X.OrderedAffineCover) (B : Type u) [CommRing B] [Algebra k B] (i : ℕ) (s : (𝒰.baseChange π B).Idx i) :

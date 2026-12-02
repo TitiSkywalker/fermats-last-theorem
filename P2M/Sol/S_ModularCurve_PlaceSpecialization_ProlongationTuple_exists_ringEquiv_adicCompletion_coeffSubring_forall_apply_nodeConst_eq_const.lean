@@ -94,13 +94,6 @@ theorem existsUnique_teichmuller {S : Type*} [CommRing S] [IsLocalRing S] [Hense
   have : t₂ - t = (t₂ - a) - (t - a) := by ring
   rw [this]; exact sub_mem ht₂a hta
 
-theorem teichmuller_map {S S' : Type*} [CommRing S] [IsLocalRing S] [CommRing S'] [IsLocalRing S'] [HenselianLocalRing S']
-    [Finite (IsLocalRing.ResidueField S')] (f : S →+* S') [IsLocalHom f] (Q : ℕ) (hQ : Q = Nat.card (IsLocalRing.ResidueField S'))
-    (t : S) (ht : t ^ Q = t) (t' : S') (ht' : t' ^ Q = t') (h : t' - f t ∈ IsLocalRing.maximalIdeal S') : f t = t' := by
-  subst hQ
-  have hft : (f t) ^ Nat.card (ResidueField S') = f t := by rw [← map_pow, ht]
-  exact (teichmuller_unique t' (f t) ht' hft h).symm
-
 end F6Skel
 
 namespace F6Skel
@@ -111,43 +104,6 @@ theorem henselianLocalRing_of_isAdicComplete (S : Type*) [CommRing S] [IsLocalRi
     [IsAdicComplete (maximalIdeal S) S] : HenselianLocalRing S where
   is_henselian f hf a₀ h₁ h₂ :=
     HenselianRing.is_henselian (I := maximalIdeal S) f hf a₀ h₁ (h₂.map _)
-
-theorem exists_teichmuller_digits {S : Type*} [CommRing S] [IsLocalRing S] [HenselianLocalRing S]
-    [Finite (ResidueField S)] (t : S) (ht : maximalIdeal S = Ideal.span {t}) (x : S) (n : ℕ) :
-    ∃ d : ℕ → S, (∀ i, d i ^ Nat.card (ResidueField S) = d i) ∧
-      x - ∑ i ∈ Finset.range n, d i * t ^ i ∈ Ideal.span {t ^ n} := by
-  haveI : Fintype (ResidueField S) := Fintype.ofFinite _
-  have hQ1 : 1 ≤ Nat.card (ResidueField S) := by
-    rw [Nat.card_eq_fintype_card]; exact Fintype.card_pos
-  induction n with
-  | zero =>
-      refine ⟨fun _ => 0, fun i => by rw [zero_pow (by omega)], ?_⟩
-      simp
-  | succ n ih =>
-      obtain ⟨d, hd, hx⟩ := ih
-      obtain ⟨y, hy⟩ := Ideal.mem_span_singleton'.mp hx
-
-      obtain ⟨τ, ⟨hτ, hτy⟩, -⟩ := existsUnique_teichmuller y
-      rw [ht] at hτy
-      obtain ⟨z, hz⟩ := Ideal.mem_span_singleton'.mp hτy
-      refine ⟨Function.update d n τ, fun i => ?_, ?_⟩
-      · by_cases hi : i = n
-        · subst hi; rw [Function.update_self]; exact hτ
-        · rw [Function.update_of_ne hi]; exact hd i
-      · rw [Finset.sum_range_succ, Function.update_self]
-        have hsum : ∑ i ∈ Finset.range n, Function.update d n τ i * t ^ i = ∑ i ∈ Finset.range n, d i * t ^ i := by
-          apply Finset.sum_congr rfl
-          intro i hi
-          rw [Finset.mem_range] at hi
-          rw [Function.update_of_ne (by omega)]
-        rw [hsum]
-
-        have : x - (∑ i ∈ Finset.range n, d i * t ^ i + τ * t ^ n) = -(z * t ^ (n + 1)) := by
-          have h1 : x - ∑ i ∈ Finset.range n, d i * t ^ i = y * t ^ n := hy.symm
-          rw [pow_succ]
-          linear_combination h1 + t ^ n * hz
-        rw [this]
-        exact (Ideal.span {t ^ (n + 1)}).neg_mem (Ideal.mem_span_singleton'.mpr ⟨z, rfl⟩)
 
 end F6Skel
 
@@ -226,43 +182,12 @@ private theorem _root_.F6Skel.not_isUnit_const (π : W) (hπ : π ∈ maximalIde
 
 p2m_export "F6Skel" "not_isUnit_const"
 
-theorem not_isUnit_U (π : W) (hπ : π ∈ maximalIdeal W) : ¬ IsUnit (U π) := by
-  show ¬ IsUnit (mk π (MvPowerSeries.X 0))
-  rw [isUnit_mk_iff π hπ, MvPowerSeries.constantCoeff_X]; exact not_isUnit_zero
-
-theorem not_isUnit_V (π : W) (hπ : π ∈ maximalIdeal W) : ¬ IsUnit (V π) := by
-  show ¬ IsUnit (mk π (MvPowerSeries.X 1))
-  rw [isUnit_mk_iff π hπ, MvPowerSeries.constantCoeff_X]; exact not_isUnit_zero
-
 theorem exists_not_isUnit_sub_const (π : W) (hπ : π ∈ maximalIdeal W) (r : UVCrossingModel W π) :
     ∃ w : W, ¬ IsUnit (r - const π w) := by
   obtain ⟨F, rfl⟩ := mk_surjective π r
   refine ⟨MvPowerSeries.constantCoeff F, ?_⟩
   show ¬ IsUnit (mk π F - mk π (MvPowerSeries.C _))
   rw [← map_sub, isUnit_mk_iff π hπ, map_sub, MvPowerSeries.constantCoeff_C, sub_self]; exact not_isUnit_zero
-
-theorem exists_const_of_pow_card_eq [HenselianLocalRing W] [Finite (ResidueField W)]
-    (π : W) (hπ : π ∈ maximalIdeal W) (ρ : UVCrossingModel W π)
-    (hρ : ρ ^ Nat.card (ResidueField W) = ρ) :
-    ∃ w : W, w ^ Nat.card (ResidueField W) = w ∧ ρ = const π w := by
-  haveI := isLocalRing_uvCrossingModel π hπ
-  obtain ⟨w₀, hw₀⟩ := exists_not_isUnit_sub_const π hπ ρ
-  obtain ⟨w, ⟨hw, hww₀⟩, -⟩ := existsUnique_teichmuller w₀
-  refine ⟨w, hw, ?_⟩
-  have hcw : (const π w) ^ Nat.card (ResidueField W) = const π w := by
-    rw [← constHom_apply, ← map_pow, hw]
-  have hcong : ρ - const π w ∈ maximalIdeal (UVCrossingModel W π) := by
-    have : ρ - const π w = (ρ - const π w₀) - (const π w - const π w₀) := by ring
-    rw [this]
-    refine sub_mem ((mem_maximalIdeal _).mpr hw₀) ?_
-    rw [← constHom_apply, ← constHom_apply, ← map_sub, constHom_apply]
-    exact (mem_maximalIdeal _).mpr (not_isUnit_const π hπ _ hww₀)
-  have hQm : ((Nat.card (ResidueField W) : ℕ) : UVCrossingModel W π) ∈ maximalIdeal (UVCrossingModel W π) := by
-    have : ((Nat.card (ResidueField W) : ℕ) : UVCrossingModel W π) = const π (Nat.card (ResidueField W) : W) := by
-      rw [← constHom_apply, map_natCast]
-    rw [this]
-    exact (mem_maximalIdeal _).mpr (not_isUnit_const π hπ _ natCast_card_mem)
-  exact teichmuller_unique_of_natCast_mem _ hQm ρ (const π w) hρ hcw hcong
 
 end F6Skel
 end CrossingLocal

@@ -19,16 +19,6 @@ noncomputable section
 
 namespace T3G1Kit
 
-theorem isPullback_of_lift {C : Type*} [Category C] {A A' B B' T T₁ : C} {f : A ⟶ B} {f' : A' ⟶ B'} {gA : A' ⟶ A}
-    {b : B' ⟶ B} (hg : IsPullback gA f' f b) (ι'' : T ⟶ B') (ι₁ : T₁ ⟶ B) (j : T ⟶ T₁) (hbase : ι'' ≫ b = j ≫ ι₁)
-    [HasPullback f' ι''] [HasPullback f ι₁]
-    (u₁ : pullback f' ι'' ⟶ pullback f ι₁) (h1 : u₁ ≫ pullback.fst f ι₁ = pullback.fst f' ι'' ≫ gA)
-    (h2 : u₁ ≫ pullback.snd f ι₁ = pullback.snd f' ι'' ≫ j) :
-    IsPullback u₁ (pullback.snd f' ι'') (pullback.snd f ι₁) j := by
-  have big := (IsPullback.of_hasPullback f' ι'').paste_horiz hg
-  rw [← h1, hbase] at big
-  exact IsPullback.of_right big h2 (IsPullback.of_hasPullback f ι₁)
-
 variable {S : Type u} [CommRing S] {A : Scheme.{u}} {f : A ⟶ Spec (CommRingCat.of S)}
 
 theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ Spec (CommRingCat.of S)} (h : t = t')
@@ -40,28 +30,9 @@ theorem mul_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {t t' : T ⟶ 
   subst hP; subst hQ
   rfl
 
-theorem inv_val_congr (L : RelativeGroupLaw S f) {T : Scheme.{u}} {s s' : T ⟶ Spec (CommRingCat.of S)} (hs : s = s')
-    (P : SchemeHomOver s f) (Q : SchemeHomOver s' f) (hPQ : P.1 = Q.1) : (L.inv s P).1 = (L.inv s' Q).1 := by
-  subst hs; cases Subtype.ext hPQ; rfl
-
 theorem locIsoOnBase_of_iso {R : Type u} [CommRing R] {X : Scheme.{u}} (g : X ⟶ Spec (CommRingCat.of R))
     {M M' : X.Modules} (e : M ≅ M') : LocIsoOnBase g M M' :=
   fun _ => ⟨⊤, trivial, ⟨(Scheme.Modules.pullback (g ⁻¹ᵁ ⊤).ι).mapIso e⟩⟩
-
-def transitionHom (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') :
-    letI := G.pointGroup t; letI := G.pointGroup t''; SchemeHomOver t f →* SchemeHomOver t'' f :=
-  letI := G.pointGroup t; letI := G.pointGroup t''
-  { toFun := GoodReductionJacobian.schemeHomOverComp ψ hψ
-    map_one' := G.one_natural t t'' ψ hψ
-    map_mul' := fun x y => G.mul_natural t t'' ψ hψ x y }
-
-theorem inv_natural (G : RelativeGroupLaw S f) {T T' : Scheme.{u}} (t : T ⟶ Spec (CommRingCat.of S))
-    (t'' : T' ⟶ Spec (CommRingCat.of S)) (ψ : T' ⟶ T) (hψ : ψ ≫ t = t'') (x : SchemeHomOver t f) :
-    GoodReductionJacobian.schemeHomOverComp ψ hψ (G.inv t x) =
-      G.inv t'' (GoodReductionJacobian.schemeHomOverComp ψ hψ x) := by
-  letI := G.pointGroup t; letI := G.pointGroup t''
-  exact map_inv (transitionHom G t t'' ψ hψ) x
 
 variable {S' : Type u} [CommRing S'] {A' : Scheme.{u}} {f' : A' ⟶ Spec (CommRingCat.of S')}
 
@@ -104,29 +75,10 @@ theorem pushAlong_one {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
   exact map_one (pushHom L L' ψ u hu hom t')
 
 include hom in
-theorem pushAlong_inv {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) (P : SchemeHomOver t' f') :
-    pushAlong ψ u hu t' (L'.inv t' P) = L.inv (t' ≫ ψ) (pushAlong ψ u hu t' P) := by
-  letI := L'.pointGroup t'
-  letI := L.pointGroup (t' ≫ ψ)
-  exact map_inv (pushHom L L' ψ u hu hom t') P
-
-include hom in
 
 theorem one_val_comp {T : Scheme.{u}} (t' : T ⟶ Spec (CommRingCat.of S')) :
     (L'.one t').1 ≫ u = (L.one (t' ≫ ψ)).1 :=
   congrArg Subtype.val (pushAlong_one L L' ψ u hu hom t')
-
-include hom in
-
-theorem negMor_comp : negMor f' L' ≫ u = u ≫ negMor f L := by
-  have h1 : negMor f' L' ≫ u = (L.inv _ (pushAlong ψ u hu f' (idPt f'))).1 := by
-    change (pushAlong ψ u hu f' (L'.inv f' (idPt f'))).1 = _
-    rw [pushAlong_inv L L' ψ u hu hom]
-  have h2 : u ≫ negMor f L = (L.inv (u ≫ f) (GoodReductionJacobian.schemeHomOverComp u rfl (idPt f))).1 := by
-    change (GoodReductionJacobian.schemeHomOverComp u rfl (L.inv f (idPt f))).1 = _
-    rw [inv_natural]
-  rw [h1, h2]
-  exact inv_val_congr L hu.symm _ _ (by simp [idPt])
 
 include hom in
 
@@ -253,105 +205,12 @@ theorem mul_self_eq_one_iff (hP : IsPullback u f' f ψ) {T : Scheme.{u}} (t' : T
 
 include hom in
 
-theorem kernelTrivial_of_isPullback (hP : IsPullback u f' f ψ)
-    (𝓛 : A.Modules) (hinv : Scheme.Modules.IsInvertible 𝓛) (hker : KernelTrivial f L 𝓛) :
-    KernelTrivial f' L' ((Scheme.Modules.pullback u).obj 𝓛) := by
-  intro R _ t' x' H'
-  have hx : pushAlong ψ u hu t' x' = L.one (t' ≫ ψ) :=
-    hker R (t' ≫ ψ) (pushAlong ψ u hu t' x') ((locIso_sliceAt_iff L L' ψ u hu hom hP 𝓛 hinv t' x').1 H')
-  apply Subtype.ext
-  apply hP.hom_ext
-  · rw [one_val_comp L L' ψ u hu hom t']
-    exact congrArg Subtype.val hx
-  · rw [x'.2, (L'.one t').2]
-
-include hom in
-
 theorem kernelIsTwoTorsion_of_isPullback (hP : IsPullback u f' f ψ)
     (𝓛 : A.Modules) (hinv : Scheme.Modules.IsInvertible 𝓛) (hK : KernelIsTwoTorsion f L 𝓛) :
     KernelIsTwoTorsion f' L' ((Scheme.Modules.pullback u).obj 𝓛) := by
   intro R _ t' x'
   rw [locIso_sliceAt_iff L L' ψ u hu hom hP 𝓛 hinv t' x', hK R (t' ≫ ψ) (pushAlong ψ u hu t' x'),
     mul_self_eq_one_iff L L' ψ u hu hom hP t' x']
-
-include hom in
-theorem rosatiCompatible_of_comm {I : Type v} (act : I → (A ⟶ A)) (act_over : ∀ b : I, act b ≫ f = f)
-    (act' : I → (A' ⟶ A')) (act'_over : ∀ b : I, act' b ≫ f' = f') (hact : ∀ b : I, act' b ≫ u = u ≫ act b)
-    (star : I → I) (𝓛 : A.Modules) (hinv : Scheme.Modules.IsInvertible 𝓛)
-    (hros : RosatiCompatible f L 𝓛 act act_over star) :
-    RosatiCompatible f' L' ((Scheme.Modules.pullback u).obj 𝓛) act' act'_over star := by
-  obtain ⟨ΛIso⟩ := nonempty_mumfordBundleIso L L' ψ u hu hom 𝓛 hinv
-  intro b
-  let pp : pullback f' f' ⟶ pullback f f := pullback.map f' f' f f u u ψ hu.symm hu.symm
-  have comm : pp ≫ (pullback.fst f f ≫ f) = (pullback.fst f' f' ≫ f') ≫ ψ := by
-    simp only [pp, Category.assoc, pullback.lift_fst_assoc, hu]
-  have H := AlgebraicGeometry.Polarisation.LocIsoOnBase.pullback_of_comp_eq
-    (g := pullback.fst f f ≫ f) (pullback.fst f' f' ≫ f') pp ψ comm (hros b)
-
-  let m : pullback f f ⟶ pullback f f :=
-    pullback.lift (pullback.fst f f) (pullback.snd f f ≫ act b) (by rw [Category.assoc, act_over]; exact pullback.condition)
-  let m' : pullback f' f' ⟶ pullback f' f' :=
-    pullback.lift (pullback.fst f' f') (pullback.snd f' f' ≫ act' b)
-      (by rw [Category.assoc, act'_over]; exact pullback.condition)
-  let n : pullback f f ⟶ pullback f f :=
-    pullback.lift (pullback.fst f f ≫ act (star b)) (pullback.snd f f)
-      (by rw [Category.assoc, act_over]; exact pullback.condition)
-  let n' : pullback f' f' ⟶ pullback f' f' :=
-    pullback.lift (pullback.fst f' f' ≫ act' (star b)) (pullback.snd f' f')
-      (by rw [Category.assoc, act'_over]; exact pullback.condition)
-  have hm : m' ≫ pp = pp ≫ m := by
-    apply pullback.hom_ext
-    · simp only [m, m', pp, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc]
-    · simp only [m, m', pp, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc, hact]
-  have hn : n' ≫ pp = pp ≫ n := by
-    apply pullback.hom_ext
-    · simp only [n, n', pp, Category.assoc, pullback.lift_fst, pullback.lift_fst_assoc, hact]
-    · simp only [n, n', pp, Category.assoc, pullback.lift_snd, pullback.lift_snd_assoc]
-  let Im : (Scheme.Modules.pullback m').obj (mumfordBundle f' L' ((Scheme.Modules.pullback u).obj 𝓛)) ≅
-      (Scheme.Modules.pullback pp).obj ((Scheme.Modules.pullback m).obj (mumfordBundle f L 𝓛)) :=
-    (Scheme.Modules.pullback m').mapIso ΛIso ≪≫ (Scheme.Modules.pullbackComp m' pp).app _ ≪≫
-      (Scheme.Modules.pullbackCongr hm).app _ ≪≫ ((Scheme.Modules.pullbackComp pp m).app _).symm
-  let In : (Scheme.Modules.pullback n').obj (mumfordBundle f' L' ((Scheme.Modules.pullback u).obj 𝓛)) ≅
-      (Scheme.Modules.pullback pp).obj ((Scheme.Modules.pullback n).obj (mumfordBundle f L 𝓛)) :=
-    (Scheme.Modules.pullback n').mapIso ΛIso ≪≫ (Scheme.Modules.pullbackComp n' pp).app _ ≪≫
-      (Scheme.Modules.pullbackCongr hn).app _ ≪≫ ((Scheme.Modules.pullbackComp pp n).app _).symm
-  exact (AlgebraicGeometry.Polarisation.LocIsoOnBase.equivalence _).trans (locIsoOnBase_of_iso _ Im)
-    ((AlgebraicGeometry.Polarisation.LocIsoOnBase.equivalence _).trans H (locIsoOnBase_of_iso _ In.symm))
-
-include hom in
-
-theorem isSymmetric_of_comm (𝓛 : A.Modules) (hs : IsSymmetric f L 𝓛) :
-    IsSymmetric f' L' ((Scheme.Modules.pullback u).obj 𝓛) := by
-  have h1 : LocIsoOnBase f' ((Scheme.Modules.pullback u).obj ((Scheme.Modules.pullback (negMor f L)).obj 𝓛))
-      ((Scheme.Modules.pullback u).obj 𝓛) :=
-    AlgebraicGeometry.Polarisation.LocIsoOnBase.pullback_of_comp_eq (g := f) f' u ψ hu hs
-  have e : (Scheme.Modules.pullback (negMor f' L')).obj ((Scheme.Modules.pullback u).obj 𝓛) ≅
-      (Scheme.Modules.pullback u).obj ((Scheme.Modules.pullback (negMor f L)).obj 𝓛) :=
-    (Scheme.Modules.pullbackComp (negMor f' L') u).app 𝓛 ≪≫
-      (Scheme.Modules.pullbackCongr (negMor_comp L L' ψ u hu hom)).app 𝓛 ≪≫
-      ((Scheme.Modules.pullbackComp u (negMor f L)).app 𝓛).symm
-  exact (AlgebraicGeometry.Polarisation.LocIsoOnBase.equivalence f').trans (locIsoOnBase_of_iso f' e) h1
-
-include hom in
-
-theorem root_transport (hP : IsPullback u f' f ψ) (M 𝓛₀ : A.Modules) (h0inv : Scheme.Modules.IsInvertible 𝓛₀)
-    (h0ker : KernelTrivial f L 𝓛₀)
-    (h0loc : LocIsoOnBase f M (𝓛₀ ⊗ (Scheme.Modules.pullback (negMor f L)).obj 𝓛₀)) :
-    Scheme.Modules.IsInvertible ((Scheme.Modules.pullback u).obj 𝓛₀) ∧
-      KernelTrivial f' L' ((Scheme.Modules.pullback u).obj 𝓛₀) ∧
-      LocIsoOnBase f' ((Scheme.Modules.pullback u).obj M)
-        ((Scheme.Modules.pullback u).obj 𝓛₀ ⊗
-          (Scheme.Modules.pullback (negMor f' L')).obj ((Scheme.Modules.pullback u).obj 𝓛₀)) := by
-  refine ⟨h0inv.pullback u, kernelTrivial_of_isPullback L L' ψ u hu hom hP 𝓛₀ h0inv h0ker, ?_⟩
-  have H : LocIsoOnBase f' ((Scheme.Modules.pullback u).obj M)
-      ((Scheme.Modules.pullback u).obj (𝓛₀ ⊗ (Scheme.Modules.pullback (negMor f L)).obj 𝓛₀)) :=
-    AlgebraicGeometry.Polarisation.LocIsoOnBase.pullback_of_comp_eq (g := f) f' u ψ hu h0loc
-  refine (AlgebraicGeometry.Polarisation.LocIsoOnBase.equivalence f').trans H (locIsoOnBase_of_iso f' ?_)
-  exact Scheme.Modules.pullbackTensorObjIso u _ _ ≪≫
-    whiskerLeftIso _
-      ((Scheme.Modules.pullbackComp u (negMor f L)).app 𝓛₀ ≪≫
-        (Scheme.Modules.pullbackCongr (negMor_comp L L' ψ u hu hom).symm).app 𝓛₀ ≪≫
-        ((Scheme.Modules.pullbackComp (negMor f' L') u).app 𝓛₀).symm)
 
 end Hom
 

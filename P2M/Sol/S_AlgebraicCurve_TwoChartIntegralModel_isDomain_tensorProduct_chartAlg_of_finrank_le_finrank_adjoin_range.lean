@@ -79,11 +79,6 @@ noncomputable def redHom (V : ValuationSubring F) (hRV : ∀ r : R, algebraMap R
       rw [this]
       rfl }
 
-theorem redHom_apply (V : ValuationSubring F) (hRV : ∀ r : R, algebraMap R F r ∈ V)
-    (𝒪 : Subalgebra R F) (hOV : ∀ a : ↥𝒪, (a : F) ∈ V) (a : ↥𝒪) :
-    letI := algRκ V hRV
-    redHom V hRV 𝒪 hOV a = IsLocalRing.residue ↥V ⟨a, hOV a⟩ := rfl
-
 end BaseChange
 
 end DeuringAsm
@@ -173,16 +168,6 @@ theorem chartAlgMid_le (R F : Type u) [CommRing R] [Field F] [Algebra R F] (j : 
     rcases hs with rfl | hs
     · exact hj
     · rw [Set.mem_singleton_iff] at hs; subst hs; exact hji)
-
-theorem chartAlgFin_le (R F : Type u) [CommRing R] [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
-    (V : ValuationSubring F) (hRV : ∀ r : R, algebraMap R F r ∈ V) (hj : j ∈ V) :
-    ∀ a : ↥(TwoChartIntegralModel.chartAlgFin R F j), (a : F) ∈ V :=
-  chartAlg_le R F {j} V hRV (by intro s hs; rw [Set.mem_singleton_iff] at hs; subst hs; exact hj)
-
-theorem chartAlgInf_le (R F : Type u) [CommRing R] [Field F] [Algebra R F] (j : F) [Fact (j ≠ 0)]
-    (V : ValuationSubring F) (hRV : ∀ r : R, algebraMap R F r ∈ V) (hji : j⁻¹ ∈ V) :
-    ∀ a : ↥(TwoChartIntegralModel.chartAlgInf R F j), (a : F) ∈ V :=
-  chartAlg_le R F {j⁻¹} V hRV (by intro s hs; rw [Set.mem_singleton_iff] at hs; subst hs; exact hji)
 
 end DeuringAsmH
 end Helpers

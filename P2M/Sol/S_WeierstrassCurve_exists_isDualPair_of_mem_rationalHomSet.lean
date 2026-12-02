@@ -163,25 +163,6 @@ theorem finite_not_good {B : Set k} (hB : B.Finite) : {P : Pt k W | ¬ Good W B 
     simp only [Set.mem_iUnion, Set.mem_setOf_eq]
     exact ⟨x, hP x y h rfl, y, h.left, h, rfl⟩
 
-omit [DecidableEq k] in
-theorem infinite_point [IsAlgClosed k] [W.IsElliptic] : Infinite (Pt k W) := by
-  haveI : (W.baseChange k).IsElliptic :=
-    (inferInstance : (W.map (algebraMap F k)).IsElliptic)
-  have hy : ∀ x : k, ∃ y : k, (W.baseChange k).toAffine.Nonsingular x y := by
-    intro x
-    have hdeg : ((W.baseChange k).toAffine.polynomial.map (evalRingHom x)).degree ≠ 0 := by
-      rw [WeierstrassCurve.Affine.monic_polynomial.degree_map,
-        WeierstrassCurve.Affine.degree_polynomial]
-      norm_num
-    obtain ⟨y, hy⟩ := IsAlgClosed.exists_root _ hdeg
-    refine ⟨y, ((W.baseChange k).toAffine.equation_iff_nonsingular).mp ?_⟩
-    rw [IsRoot.def, map_evalRingHom_eval] at hy
-    exact hy
-  choose f hf using hy
-  refine Infinite.of_injective (fun x : k => (Affine.Point.some x (f x) (hf x) : Pt k W)) ?_
-  intro x x' hxx'
-  exact (WeierstrassCurve.Affine.Point.some.inj hxx').left
-
 def xc : Pt k W → k
   | .zero => 0
   | .some x _ _ => x
@@ -194,10 +175,6 @@ def Repr (α : Pt k W₁ →+ Pt k W₂) (nX dX nY dY : F[X][Y]) (B : Set k) : P
   ∀ (x y : k) (h : (W₁.baseChange k).toAffine.Nonsingular x y), x ∉ B →
     bc x y dX ≠ 0 ∧ bc x y dY ≠ 0 ∧
       ∃ h', α (.some x y h) = .some (bc x y nX / bc x y dX) (bc x y nY / bc x y dY) h'
-
-theorem isRationallyRepresented_iff (α : Pt k W₁ →+ Pt k W₂) :
-    IsRationallyRepresented k W₁ W₂ α ↔
-      ∃ (nX dX nY dY : F[X][Y]) (B : Set k), B.Finite ∧ Repr α nX dX nY dY B := Iff.rfl
 
 theorem ker_subset_not_good {α : Pt k W₁ →+ Pt k W₂} {nX dX nY dY : F[X][Y]} {B : Set k}
     (hrep : Repr α nX dX nY dY B) : {P | α P = 0} ⊆ {P | ¬ Good W₁ B P} := by

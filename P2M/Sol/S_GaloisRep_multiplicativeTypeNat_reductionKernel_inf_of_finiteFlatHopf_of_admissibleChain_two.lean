@@ -113,10 +113,6 @@ p2m_export "P2MMultO" "not_isUnit_of_valuation_lt_one"
 variable (ℓ : ℕ) [Fact ℓ.Prime] (hA : ((ℓ : ℕ) : AlgebraicClosure ℚ) ∈ A.nonunits)
 include hA
 
-omit hA in
-theorem natCast_fixed (n : ℕ) : ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ, σ ∈ A.decompositionSubgroup ℚ →
-    σ ((n : ℕ) : AlgebraicClosure ℚ) = n := fun σ _ => map_natCast σ n
-
 omit [Fact ℓ.Prime] in
 theorem not_isUnit_ell : ¬ IsUnit ((ℓ : ℕ) : decDVR A) := by
   apply not_isUnit_of_valuation_lt_one
@@ -317,8 +313,6 @@ scoped instance instAlgebraField : Algebra (decRing A) (decField A) :=
       map_mul' := fun _ _ => rfl
       map_zero' := rfl
       map_add' := fun _ _ => rfl } : decRing A →+* decField A)).toAlgebra
-
-theorem algebraMap_field_coe (x : decRing A) : ((algebraMap (decRing A) (decField A) x : decField A) : ℚ̄) = x := rfl
 
 scoped instance instTowerField : IsScalarTower (decRing A) (decField A) ℚ̄ :=
   IsScalarTower.of_algebraMap_eq fun _ => rfl
@@ -637,9 +631,6 @@ noncomputable def liftPtMulEquiv : WithConv (H →ₐ[R] L) ≃* WithConv (S ⊗
 @[scoped simp] theorem liftPtMulEquiv_apply (φ : WithConv (H →ₐ[R] L)) :
     liftPtMulEquiv (S := S) φ = liftPt (S := S) φ := rfl
 
-theorem liftPtMulEquiv_symm_apply (ψ : WithConv (S ⊗[R] H →ₐ[S] L)) :
-    (liftPtMulEquiv (S := S)).symm ψ = (liftPtEquiv (S := S)).symm ψ := rfl
-
 end LiftPtMulEquiv
 p2m_reactivate "P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultO P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultOR"
 
@@ -680,8 +671,6 @@ variable (A : ValuationSubring ℚ̄)
 
 theorem algebraMap_O_apply (z : P2MMultOR.decRing A) : algebraMap (P2MMultOR.decRing A) ℚ̄ z = (z : ℚ̄) := rfl
 
-theorem algebraMap_O_injective : Function.Injective (algebraMap (P2MMultOR.decRing A) ℚ̄) := Subtype.val_injective
-
 theorem valuation_algebraMap_O_le_one (z : P2MMultOR.decRing A) : A.valuation (algebraMap (P2MMultOR.decRing A) ℚ̄ z) ≤ 1 :=
   (A.valuation_le_one_iff _).mpr (P2MMultOR.coe_memA A z)
 
@@ -694,10 +683,6 @@ noncomputable def rhoD (σ : A.decompositionSubgroup ℚ) : ℚ̄ ≃ₐ[P2MMult
 
 @[scoped simp] theorem rhoD_apply (σ : A.decompositionSubgroup ℚ) (x : ℚ̄) : rhoD A σ x = (σ : Gal) x := rfl
 
-theorem hfix_D (c : ℚ̄) (hc : ∀ σ : A.decompositionSubgroup ℚ, rhoD A σ c = c) :
-    c ∈ Set.range (algebraMap (P2MMultO.decField A) ℚ̄) :=
-  ⟨⟨c, P2MMultO.mem_decField_iff.mpr fun σ hσ => hc ⟨σ, hσ⟩⟩, rfl⟩
-
 noncomputable def galO {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) : ℚ̄ →ₐ[P2MMultOR.decRing A] ℚ̄ :=
   { (σ : ℚ̄ →+* ℚ̄) with commutes' := fun z => P2MMultOR.coe_fixed A z σ hσ }
 
@@ -705,12 +690,6 @@ noncomputable def galO {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) : �
 
 theorem galF_hn {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) {N n : ℕ}
     (hn : ∀ ζ : ℚ̄, ζ ^ N = 1 → σ ζ = ζ ^ n) : ∀ ζ : ℚ̄, ζ ^ N = 1 → galF A hσ ζ = ζ ^ n := hn
-
-theorem galF_fix_iff {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) {X : Type*} (f : X → ℚ̄) :
-    (∀ x, galF A hσ (f x) = f x) ↔ ∀ x, σ (f x) = f x := Iff.rfl
-
-theorem galF_comp_iff {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) {X : Type*} (f g : X → ℚ̄) :
-    (∀ x, g x = galF A hσ (f x)) ↔ ∀ x, g x = σ (f x) := Iff.rfl
 
 theorem galF_restrictScalars {σ : Gal} (hσ : σ ∈ A.decompositionSubgroup ℚ) :
     ((galF A hσ : ℚ̄ →ₐ[P2MMultO.decField A] ℚ̄).restrictScalars (P2MMultOR.decRing A)) = galO A hσ :=
@@ -802,79 +781,6 @@ theorem apply_mem_A (ψ : S →ₐ[P2MMultOR.decRing A] ℚ̄) (s : S) : ψ s �
     exact hpe
   obtain ⟨y, hy⟩ := IsIntegrallyClosed.isIntegral_iff.mp h2
   rw [← hy]; exact y.2
-
-noncomputable def toQbarPt (x : WithConv (S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A)) :
-    WithConv (S →ₐ[P2MMultOR.decRing A] ℚ̄) :=
-  toConv ((Algebra.ofId (P2MMultOR.decRing A) ℚ̄).comp x.ofConv)
-
-omit [Module.Finite (P2MMultOR.decRing A) S] in
-theorem toQbarPt_apply (x : WithConv (S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A)) (s : S) :
-    toQbarPt A x s = algebraMap (P2MMultOR.decRing A) ℚ̄ (x s) := rfl
-
-omit [Module.Finite (P2MMultOR.decRing A) S] in
-theorem toQbarPt_mul (x y : WithConv (S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A)) :
-    toQbarPt A (x * y) = toQbarPt A x * toQbarPt A y := by
-  unfold toQbarPt
-  rw [AlgHom.comp_convMul_distrib, WithConv.toConv_ofConv]
-
-omit [Module.Finite (P2MMultOR.decRing A) S] in
-theorem toQbarPt_one : toQbarPt A (1 : WithConv (S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A)) = 1 := by
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro s
-  show algebraMap (P2MMultOR.decRing A) ℚ̄ ((1 : WithConv (S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A)) s)
-    = (1 : WithConv (S →ₐ[P2MMultOR.decRing A] ℚ̄)) s
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply]
-  rfl
-
-omit [Module.Finite (P2MMultOR.decRing A) S] in
-theorem toQbarPt_pow (x : WithConv (S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A)) (n : ℕ) :
-    toQbarPt A (x ^ n) = toQbarPt A x ^ n := by
-  induction n with
-  | zero => rw [pow_zero, pow_zero, toQbarPt_one]
-  | succ n ih => rw [pow_succ, pow_succ, toQbarPt_mul, ih]
-
-omit [Module.Finite (P2MMultOR.decRing A) S] in
-theorem toQbarPt_injective : Function.Injective (toQbarPt A (S := S)) := by
-  intro x y h
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro s
-  apply algebraMap_O_injective A
-  rw [← toQbarPt_apply, ← toQbarPt_apply, h]
-
-theorem exists_OPt_of_fixed [IsLocalRing (P2MMultOR.decRing A)] (ψ : WithConv (S →ₐ[P2MMultOR.decRing A] ℚ̄))
-    (hfix : ∀ σ : Gal, σ ∈ A.decompositionSubgroup ℚ → ∀ s : S, σ (ψ s) = ψ s) :
-    ∃ x : WithConv (S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A),
-      toQbarPt A x = ψ ∧
-      (∀ s, algebraMap (P2MMultOR.decRing A) ℚ̄ (x s) = ψ s) ∧
-      (∀ k : ℕ, ψ ^ k = 1 ↔ x ^ k = 1) ∧
-      ((∀ s, A.valuation (ψ s - algebraMap (P2MMultOR.decRing A) ℚ̄ (Coalgebra.counit (R := P2MMultOR.decRing A) s)) < 1) →
-        ∀ s, x s - algebraMap (P2MMultOR.decRing A) (P2MMultOR.decRing A) (Coalgebra.counit (R := P2MMultOR.decRing A) s)
-          ∈ IsLocalRing.maximalIdeal (P2MMultOR.decRing A)) := by
-  let x₀ : S → P2MMultOR.decRing A := fun s => P2MMultOR.mkO (ψ s) (apply_mem_A A ψ.ofConv s) (fun σ hσ => hfix σ hσ s)
-  have hx₀ : ∀ s, ((x₀ s : P2MMultOR.decRing A) : ℚ̄) = ψ s := fun s => rfl
-  let xa : S →ₐ[P2MMultOR.decRing A] P2MMultOR.decRing A :=
-    { toFun := x₀
-      map_one' := Subtype.ext (by rw [hx₀]; exact map_one ψ.ofConv)
-      map_mul' := fun a b => Subtype.ext (by rw [hx₀, Subring.coe_mul, hx₀, hx₀]; exact map_mul ψ.ofConv a b)
-      map_zero' := Subtype.ext (by rw [hx₀]; exact map_zero ψ.ofConv)
-      map_add' := fun a b => Subtype.ext (by rw [hx₀, Subring.coe_add, hx₀, hx₀]; exact map_add ψ.ofConv a b)
-      commutes' := fun z => Subtype.ext (by rw [hx₀]; exact ψ.ofConv.commutes z) }
-  refine ⟨toConv xa, ?_, fun s => rfl, fun k => ?_, fun hred s => ?_⟩
-  · exact WithConv.ext (AlgHom.ext fun s => rfl)
-  · have hψ : toQbarPt A (toConv xa) = ψ := WithConv.ext (AlgHom.ext fun s => rfl)
-    constructor
-    · intro h
-      apply toQbarPt_injective A
-      rw [toQbarPt_pow, hψ, h, toQbarPt_one]
-    · intro h
-      rw [← hψ, ← toQbarPt_pow, h, toQbarPt_one]
-  · apply (IsLocalRing.mem_maximalIdeal _).mpr
-    apply P2MMultOR.not_isUnit_of_valuation_lt_one
-    have hid : ∀ y : P2MMultOR.decRing A, algebraMap (P2MMultOR.decRing A) (P2MMultOR.decRing A) y = y := fun _ => rfl
-    rw [hid, AddSubgroupClass.coe_sub]
-    exact hred s
 
 end T1
 p2m_reactivate "P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultO P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultOR"
@@ -1033,8 +939,6 @@ noncomputable scoped instance instCommRingSN : CommRing (SN q Aval H M e he_add 
 noncomputable scoped instance hopfSN : HopfAlgebra (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) :=
   (quot_exists q Aval H M e he_add he_act N hN).choose_spec.choose_spec.choose
 
-noncomputable abbrev bialgSN : Bialgebra (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) := inferInstance
-
 theorem SN_spec :
     Module.Finite (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) ∧
     Module.Flat (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) ∧
@@ -1049,74 +953,6 @@ theorem SN_spec :
 scoped instance finiteSN : Module.Finite (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) := (SN_spec ..).1
 scoped instance flatSN : Module.Flat (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) := (SN_spec ..).2.1
 scoped instance isCocommSN' : Coalgebra.IsCocomm (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) := (SN_spec ..).2.2.1
-theorem isCocommSN : Coalgebra.IsCocomm (P2MMultOR.decRing Aval) (SN q Aval H M e he_add he_act N hN) := (SN_spec ..).2.2.1
-
-noncomputable def ιN : SN q Aval H M e he_add he_act N hN →ₐc[P2MMultOR.decRing Aval] GG q Aval H :=
-  (SN_spec q Aval H M e he_add he_act N hN).2.2.2.choose
-
-noncomputable def eN : WithConv (SN q Aval H M e he_add he_act N hN →ₐ[P2MMultOR.decRing Aval] ℚ̄) ≃ ↥M ⧸ N.addSubgroupOf M :=
-  (SN_spec q Aval H M e he_add he_act N hN).2.2.2.choose_spec.choose
-
-theorem eN_add (x y : WithConv (SN q Aval H M e he_add he_act N hN →ₐ[P2MMultOR.decRing Aval] ℚ̄)) :
-    eN q Aval H M e he_add he_act N hN (x * y) = eN q Aval H M e he_add he_act N hN x + eN q Aval H M e he_add he_act N hN y :=
-  (SN_spec q Aval H M e he_add he_act N hN).2.2.2.choose_spec.choose_spec.1 x y
-
-theorem eN_comp (φ : PtsG q Aval H) :
-    eN q Aval H M e he_add he_act N hN (toConv ((ofConv φ).comp (ιN q Aval H M e he_add he_act N hN : _ →ₐ[P2MMultOR.decRing Aval] GG q Aval H)))
-      = QuotientAddGroup.mk (eG q Aval H M e φ) :=
-  (SN_spec q Aval H M e he_add he_act N hN).2.2.2.choose_spec.choose_spec.2 φ
-
-noncomputable def resN (φ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)) :
-    WithConv (SN q Aval H M e he_add he_act N hN →ₐ[P2MMultOR.decRing Aval] ℚ̄) :=
-  toConv ((liftPt (S := P2MMultOR.decRing Aval) φ).ofConv.comp
-    (ιN q Aval H M e he_add he_act N hN : _ →ₐ[P2MMultOR.decRing Aval] GG q Aval H))
-
-theorem resN_apply (φ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)) (s : SN q Aval H M e he_add he_act N hN) :
-    resN q Aval H M e he_add he_act N hN φ s = liftPt (S := P2MMultOR.decRing Aval) φ (ιN q Aval H M e he_add he_act N hN s) := rfl
-
-theorem eN_resN (φ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)) :
-    eN q Aval H M e he_add he_act N hN (resN q Aval H M e he_add he_act N hN φ) = QuotientAddGroup.mk (e φ) := by
-  rw [resN, eN_comp, eG_liftPt]
-
-theorem resN_mul (φ ψ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)) :
-    resN q Aval H M e he_add he_act N hN (φ * ψ) = resN q Aval H M e he_add he_act N hN φ * resN q Aval H M e he_add he_act N hN ψ := by
-  unfold resN
-  rw [liftPt_mul, AlgHom.convMul_comp_bialgHom_distrib, WithConv.toConv_ofConv]
-
-theorem resN_one : resN q Aval H M e he_add he_act N hN 1 = 1 := by
-  apply WithConv.ext
-  apply AlgHom.ext
-  intro s
-  rw [resN, liftPt_one]
-  show (1 : PtsG q Aval H) (ιN q Aval H M e he_add he_act N hN s)
-    = (1 : WithConv (SN q Aval H M e he_add he_act N hN →ₐ[P2MMultOR.decRing Aval] ℚ̄)) s
-  rw [AlgHom.convOne_apply, AlgHom.convOne_apply, CoalgHomClass.counit_comp_apply]
-
-theorem resN_gal (σ : Gal) (hσ : σ ∈ Aval.decompositionSubgroup ℚ) (φ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)) :
-    resN q Aval H M e he_add he_act N hN (toConv (((σ : ℚ̄ →ₐ[ℚ] ℚ̄).restrictScalars (GaloisRep.ratLocalizedAt q)).comp φ.ofConv))
-      = toConv ((galO Aval hσ).comp (resN q Aval H M e he_add he_act N hN φ).ofConv) := by
-  have hg : toConv (((σ : ℚ̄ →ₐ[ℚ] ℚ̄).restrictScalars (GaloisRep.ratLocalizedAt q)).comp φ.ofConv)
-      = toConv (((galO Aval hσ).restrictScalars (GaloisRep.ratLocalizedAt q)).comp φ.ofConv) :=
-    WithConv.ext (AlgHom.ext fun _ => rfl)
-  rw [hg]
-  apply WithConv.ext
-  show (liftPt (S := P2MMultOR.decRing Aval) (toConv (((galO Aval hσ).restrictScalars _).comp φ.ofConv))).ofConv.comp _ = _
-  rw [← comp_liftPt]
-  rfl
-
-theorem resN_eq_iff (φ ψ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄)) :
-    resN q Aval H M e he_add he_act N hN φ = resN q Aval H M e he_add he_act N hN ψ ↔ ((e φ : ↥M) : J) - ((e ψ : ↥M) : J) ∈ N := by
-  rw [← (eN q Aval H M e he_add he_act N hN).injective.eq_iff, eN_resN, eN_resN, QuotientAddGroup.eq_iff_sub_mem,
-    AddSubgroup.mem_addSubgroupOf, AddSubgroup.coe_sub]
-
-theorem resN_red (φ : WithConv (H →ₐ[GaloisRep.ratLocalizedAt q] ℚ̄))
-    (hφ : ∀ h : H, Aval.valuation (φ h - algebraMap (GaloisRep.ratLocalizedAt q) ℚ̄ (Coalgebra.counit h)) < 1)
-    (s : SN q Aval H M e he_add he_act N hN) :
-    Aval.valuation (resN q Aval H M e he_add he_act N hN φ s
-      - algebraMap (P2MMultOR.decRing Aval) ℚ̄ (Coalgebra.counit (R := P2MMultOR.decRing Aval) s)) < 1 := by
-  rw [resN_apply, ← CoalgHomClass.counit_comp_apply (ιN q Aval H M e he_add he_act N hN) s]
-  exact valuation_liftPt_sub_lt_one Aval.valuation (valuation_algebraMap_O_le_one Aval) φ hφ _
-
 end P2MMultSFacade
 p2m_reactivate "P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultO P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultOR P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultSAdapt P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultSFacade"
 
@@ -1289,9 +1125,6 @@ theorem brConv_mul_apply (x y : WithConv (H →ₐ[R] C)) (a : H) :
     (x * y).ofConv a = Algebra.TensorProduct.lmul' R (S := C)
       (Algebra.TensorProduct.map x.ofConv y.ofConv (Coalgebra.comul (R := R) a)) := rfl
 
-theorem brConv_one_apply (a : H) :
-    (1 : WithConv (H →ₐ[R] C)).ofConv a = algebraMap R C (Coalgebra.counit (R := R) a) := rfl
-
 theorem conv_mul_comm_of_isCocomm [Coalgebra.IsCocomm R H] (x y : WithConv (H →ₐ[R] C)) : x * y = y * x := by
   rw [← toConv_ofConv (x * y), ← toConv_ofConv (y * x)]
   congr 1
@@ -1370,10 +1203,6 @@ theorem ES_mono {S S' : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))} (h : IPtH
     (hle : S ≤ S') : ES h ≤ ES h' :=
   HopfAlgebra.characterClosure_mono O F A L (HopfAlgebra.ptSet_mono hle)
 
-theorem counit_ES' (h : IPtHyp S) (e : ↥(ES h)) :
-    letI := hopfES h
-    Coalgebra.counit (R := O) e = Coalgebra.counit (R := O) (e : CartierDual O A) := rfl
-
 abbrev ptsE (h : IPtHyp S) : Type := WithConv (↥(ES h) →ₐ[O] L)
 
 noncomputable def chi [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (HopfAlgebra.evalQuot S)) :
@@ -1413,11 +1242,6 @@ theorem chi_pow [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (HopfAlge
   | zero => erw [pow_zero, pow_zero]; exact chi_one h hev
   | succ n ih => erw [pow_succ, pow_succ, chi_mul, ih]
 
-theorem chi_apply_pow_eq_one [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (HopfAlgebra.evalQuot S))
-    (ψ : ptsE h) (ν : ↥S) (N : ℕ) (hν : ν ^ N = 1) :
-    chi h hev ψ ν ^ N = 1 := by
-  rw [← map_pow, hν, map_one]
-
 theorem pts_pow_eq_one [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (HopfAlgebra.evalQuot S)) (n : ℕ)
     (hS : ∀ ν : ↥S, ν ^ n = 1) (ψ : ptsE h) :
     letI := hopfES h
@@ -1435,18 +1259,6 @@ noncomputable def resE {S S' : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))} (h
     (hle : S ≤ S') (ψ : ptsE h') : ptsE h :=
   WithConv.toConv (ψ.ofConv.comp (inclES h h' hle))
 
-theorem resE_apply {S S' : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))} (h : IPtHyp S) (h' : IPtHyp S')
-    (hle : S ≤ S') (ψ : ptsE h') (e : ↥(ES h)) :
-    (resE h h' hle ψ).ofConv e = ψ.ofConv (inclES h h' hle e) := rfl
-
-theorem chi_resE {S S' : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))} [Finite ↥S] [Finite ↥S']
-    (h : IPtHyp S) (h' : IPtHyp S') (hle : S ≤ S')
-    (hev : Function.Bijective (HopfAlgebra.evalQuot S)) (hev' : Function.Bijective (HopfAlgebra.evalQuot S'))
-    (ψ : ptsE h') (ν : ↥S) :
-    chi h hev (resE h h' hle ψ) ν = chi h' hev' ψ ⟨ν.1, hle ν.2⟩ :=
-  (HopfAlgebra.exists_characterClosure_points_equiv O F A L).choose_spec.2.2 S S' h.sep h.inv_mem hev
-    h'.sep h'.inv_mem hev' hle ψ ν
-
 theorem resE_red {S S' : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))} {Γ₀ : Type*}
     [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation L Γ₀)
     (h : IPtHyp S) (h' : IPtHyp S') (hle : S ≤ S') (ψ : ptsE h')
@@ -1454,13 +1266,6 @@ theorem resE_red {S S' : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))} {Γ₀ :
     (e : ↥(ES h)) :
     letI := hopfES h
     v ((resE h h' hle ψ).ofConv e - algebraMap O L (Coalgebra.counit (R := O) e)) < 1 :=
-  hψ (inclES h h' hle e)
-
-theorem resE_congr {S S' : Submonoid (WithConv (F ⊗[O] A →ₐ[F] L))} {Γ₀ : Type*}
-    [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation L Γ₀)
-    (h : IPtHyp S) (h' : IPtHyp S') (hle : S ≤ S') (ψ ψ' : ptsE h')
-    (hψ : ∀ e' : ↥(ES h'), v (ψ.ofConv e' - ψ'.ofConv e') < 1) (e : ↥(ES h)) :
-    v ((resE h h' hle ψ).ofConv e - (resE h h' hle ψ').ofConv e) < 1 :=
   hψ (inclES h h' hle e)
 
 noncomputable abbrev galO (σ : L ≃ₐ[F] L) : L →ₐ[O] L := (σ : L →ₐ[F] L).restrictScalars O
@@ -1491,39 +1296,6 @@ theorem chi_galE [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (HopfAlg
     (ψ : ptsE h) (ν ν' : ↥S) (hσ : ∀ x, (WithConv.ofConv ν'.1) x = σ ((WithConv.ofConv ν.1) x)) :
     chi h hev (galE h σ ψ) ν' = σ (chi h hev ψ ν) :=
   (HopfAlgebra.exists_characterClosure_points_equiv O F A L).choose_spec.2.1 S h.sep h.inv_mem hev σ ψ ν ν' hσ
-
-theorem galE_mul (h : IPtHyp S) (σ : L ≃ₐ[F] L) (ψ ψ' : ptsE h) :
-    letI := hopfES h
-    galE h σ (ψ * ψ') = galE h σ ψ * galE h σ ψ' := by
-  letI := hopfES h
-  rw [← toConv_ofConv (galE h σ (ψ * ψ')), ← toConv_ofConv (galE h σ ψ * galE h σ ψ')]
-  congr 1
-  apply AlgHom.ext
-  intro e
-  rw [galE_apply, brConv_mul_apply, brConv_mul_apply]
-  induction (Coalgebra.comul (R := O) e) using TensorProduct.induction_on with
-  | zero => simp only [map_zero]
-  | tmul e₁ e₂ =>
-    rw [Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.map_tmul, Algebra.TensorProduct.lmul'_apply_tmul,
-      Algebra.TensorProduct.lmul'_apply_tmul, map_mul, galE_apply, galE_apply]
-  | add x y hx hy => simp only [map_add, hx, hy]
-
-theorem galE_one (h : IPtHyp S) (σ : L ≃ₐ[F] L) :
-    letI := hopfES h
-    galE h σ 1 = 1 := by
-  letI := hopfES h
-  rw [← toConv_ofConv (galE h σ 1), ← toConv_ofConv (1 : ptsE h)]
-  congr 1
-  apply AlgHom.ext
-  intro e
-  rw [galE_apply, brConv_one_apply, gal_algebraMap]
-
-theorem ptsE_mul_comm (h : IPtHyp S) (ψ ψ' : ptsE h) :
-    letI := hopfES h
-    ψ * ψ' = ψ' * ψ := by
-  letI := hopfES h
-  haveI := isCocommES h
-  exact conv_mul_comm_of_isCocomm ψ ψ'
 
 theorem char_gal_of_fixed [Finite ↥S] (h : IPtHyp S) (hev : Function.Bijective (HopfAlgebra.evalQuot S))
     (σ : L ≃ₐ[F] L) (hfix : ∀ ψ : ptsE h, galE h σ ψ = ψ)
@@ -1601,24 +1373,6 @@ theorem multiplicativeTypeNat_of_forall_twist_eq_pow
     | zero => rw [pow_zero, he_one, zero_smul]; rfl
     | succ k ih => rw [pow_succ, he_add, AddSubgroup.coe_add, ih, hef, succ_nsmul]
   rw [← h1, h2, he_pow]
-
-theorem multiplicativeTypeNat_of_forall_twist_eq_pow'
-    {R : Type*} [CommSemiring R] {H : Type*} [Semiring H] [Algebra R H]
-    {K : Type*} [CommSemiring K] [Algebra R K]
-    {L : Type*} [Semiring L] [Algebra R L] [Algebra K L] [IsScalarTower R K L]
-    [Monoid (WithConv (H →ₐ[R] L))]
-    {J : Type*} [AddCommGroup J] [DistribMulAction (L ≃ₐ[K] L) J]
-    (M : AddSubgroup J) (e : WithConv (H →ₐ[R] L) ≃ ↥M)
-    (he_add : ∀ f g, e (f * g) = e f + e g)
-    (he_act : ∀ (σ : L ≃ₐ[K] L) (f g : WithConv (H →ₐ[R] L)),
-      (∀ x : H, g x = σ (f x)) → ((e g : ↥M) : J) = σ • ((e f : ↥M) : J))
-    (I : Subgroup (L ≃ₐ[K] L)) (n : (L ≃ₐ[K] L) → ℕ) (W : AddSubgroup J) (hW : W ≤ M)
-    (hdual : ∀ τ ∈ I, ∀ f g : WithConv (H →ₐ[R] L),
-      (∀ x : H, g x = τ (f x)) → ((e f : ↥M) : J) ∈ W → g = f ^ n τ) :
-    ModularCurve.MultiplicativeTypeNat I n W :=
-  multiplicativeTypeNat_of_forall_twist_eq_pow (fun σ : L ≃ₐ[K] L => (σ : L → L)) M e he_add he_act
-    (fun σ f => ⟨WithConv.toConv (((σ : L →ₐ[K] L).restrictScalars R).comp f.ofConv), fun _ => rfl⟩)
-    I n W hW hdual
 
 end P2MMultE
 p2m_reactivate "P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultO P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultOR P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultSAdapt P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultSFacade P2MW.S_GaloisRep_multiplicativeTypeNat_reductionKernel_inf_of_finiteFlatHopf_of_admissibleChain_two.P2MMultE"

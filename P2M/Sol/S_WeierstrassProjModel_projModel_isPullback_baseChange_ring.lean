@@ -277,11 +277,6 @@ theorem isPullback (h : ChartSquares W K) :
   Scheme.isPullback_of_openCover _ _ _ _ (twoChartOpenCover W.toProjective)
     fun i => isPullback_chart W K h i
 
-def pullbackIso (h : ChartSquares W K) :
-    pullback (projModelStrCR W.toProjective) (Spec.map (CommRingCat.ofHom φ))
-      ≅ projModelCR W_K :=
-  (isPullback W K h).isoPullback.symm
-
 end IsPullback
 
 end ProjBaseChange

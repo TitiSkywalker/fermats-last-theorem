@@ -160,15 +160,6 @@ theorem nnnorm_a₆_le (hq : ‖q‖₊ < 1) : ‖a₆ q‖₊ ≤ ‖q‖₊ :=
   rw [a₆, nnnorm_neg]
   exact nnnorm_coeffSum_le _ hq
 
-theorem nnnorm_a₄_add_five_mul_le (hq : ‖q‖₊ < 1) : ‖a₄ q + 5 * q‖₊ ≤ ‖q‖₊ ^ 2 := by
-  have h := nnnorm_coeffSum_sub_le (K := K) (fun n => 5 * n ^ 3) hq
-  have h5 : (((fun n => 5 * n ^ 3) 1 : ℕ) : K) = 5 := by norm_num
-  rw [h5] at h
-  calc ‖a₄ q + 5 * q‖₊ = ‖-(coeffSum (fun n => 5 * n ^ 3) q - 5 * q)‖₊ := by
-        rw [a₄]; congr 1; ring
-    _ = ‖coeffSum (fun n => 5 * n ^ 3) q - 5 * q‖₊ := nnnorm_neg _
-    _ ≤ ‖q‖₊ ^ 2 := h
-
 theorem nnnorm_a₆_add_le (hq : ‖q‖₊ < 1) : ‖a₆ q + q‖₊ ≤ ‖q‖₊ ^ 2 := by
   have h := nnnorm_coeffSum_sub_le (K := K) b hq
   rw [b_one, Nat.cast_one, one_mul] at h

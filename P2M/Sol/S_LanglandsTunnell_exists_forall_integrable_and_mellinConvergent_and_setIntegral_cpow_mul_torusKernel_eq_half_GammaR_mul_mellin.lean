@@ -254,13 +254,6 @@ theorem C_nonneg (hg : ∀ t : ℝ, 0 < t → ‖g t‖ ≤ C * (1 + t ^ (-σ)))
   rw [Real.one_rpow] at h
   nlinarith [norm_nonneg (g 1)]
 
-theorem CK_nonneg (hK : ∀ w : ℝ, 0 < w → ‖K w‖ ≤ CK * (w ^ N + w ^ (-N)) * rexp (-(π * ((w ^ 2)⁻¹ + b * w ^ 2)))) :
-    0 ≤ CK := by
-  have h := hK 1 one_pos
-  simp only [Real.one_rpow, one_pow, inv_one, one_mul, mul_one] at h
-  have he : 0 < rexp (-(π * (1 + b))) := Real.exp_pos _
-  nlinarith [norm_nonneg (K 1)]
-
 theorem norm_g_mul_le (hg : ∀ t : ℝ, 0 < t → ‖g t‖ ≤ C * (1 + t ^ (-σ))) {α : ℝ} {t E : ℝ} (ht : 0 < t) (hE : 0 ≤ E) :
     t ^ α * E * ‖g t‖ ≤ C * (t ^ α * E + t ^ (α - σ) * E) := by
   have h := hg t ht

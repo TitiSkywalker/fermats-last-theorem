@@ -92,14 +92,6 @@ theorem qExpansion_sum_smul {k : ℤ} {ι : Type*} (s : Finset ι) (c : ι → �
     rw [Finset.sum_insert ha, Finset.sum_insert ha, hcoe,
       qExpansion_add (analyticAt_cuspFunction M (c a • f a)) (analyticAt_cuspFunction M (∑ i ∈ s, c i • f i)), ih, h1]
 
-theorem eq_zero_of_qExpansion_eq_zero {k : ℤ} (g : ModularForm Γ₁ℝ k) (h : qExpansion 1 (⇑g : ℍ → ℂ) = 0) : g = 0 := by
-  apply DFunLike.ext
-  intro τ
-  have hs := hasSum_qExpansion one_pos (SlashInvariantFormClass.periodic_comp_ofComplex g (one_mem_strictPeriods_gamma1 M))
-    g.holo' (ModularFormClass.bdd_at_infty g) τ
-  rw [h] at hs
-  simpa using hs.tsum_eq.symm
-
 theorem thetaL_jqModC_ne_zero : thetaL ℂ (jqModC ℂ) ≠ 0 := by
   intro h
   have := congrArg (fun s : LaurentSeries ℂ => s.coeff (-1)) h

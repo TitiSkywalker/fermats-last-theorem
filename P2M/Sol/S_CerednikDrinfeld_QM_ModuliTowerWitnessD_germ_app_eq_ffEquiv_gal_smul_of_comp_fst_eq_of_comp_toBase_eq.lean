@@ -89,12 +89,6 @@ def equivOfIso (e : X ≅ Y) : Y.functionField ≃+* X.functionField :=
           rw [e.hom_inv_id]; intro k; exact pull_id
         exact this _ } : Y.functionField ≅ X.functionField)).commRingCatIsoToRingEquiv
 
-theorem equivOfIso_apply (e : X ≅ Y) (a : Y.functionField) :
-    equivOfIso e a = pull e.hom (specializes_of_iso e) a := rfl
-
-theorem equivOfIso_symm_apply (e : X ≅ Y) (a : X.functionField) :
-    (equivOfIso e).symm a = pull e.inv (specializes_of_iso_inv e) a := rfl
-
 theorem map_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
     (algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range.map
         (equivOfIso e).toRingHom =
@@ -119,66 +113,12 @@ theorem image_equivOfIso_range_stalk (e : X ≅ Y) (x : X) :
     (map_equivOfIso_range_stalk e x)
   simpa [Subring.coe_map] using h
 
-theorem image_equivOfIso_symm_range_stalk (e : X ≅ Y) (x : X) :
-    (equivOfIso e).symm '' ((algebraMap (X.presheaf.stalk x) X.functionField).range : Set _) =
-      ((algebraMap (Y.presheaf.stalk (e.hom.base x)) Y.functionField).range : Set _) := by
-  rw [← image_equivOfIso_range_stalk e x, ← Set.image_comp]
-  simp
-
-theorem pull_baseToFunctionField {K : Type u} [Field K] (f : X ⟶ Y)
-    (h : f.base (genericPoint X) ⤳ genericPoint Y)
-    (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K)) (hf : f ≫ cY = cX)
-    (a : K) :
-    pull f h (baseToFunctionField cY a) = baseToFunctionField cX a := by
-  subst hf
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
-  change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) =
-    X.presheaf.germ ⊤ (genericPoint X) trivial _
-  rw [pull_germ]
-  rfl
-
-theorem equivOfIso_baseToFunctionField {K : Type u} [Field K] (e : X ≅ Y)
-    (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K))
-    (hf : e.hom ≫ cY = cX) (a : K) :
-    equivOfIso e (baseToFunctionField cY a) = baseToFunctionField cX a :=
-  pull_baseToFunctionField e.hom _ cX cY hf a
-
 end FunctionFieldPull
 
 open FunctionFieldPull
 
 section PullExtras
 variable {X Y : Scheme.{u}} [IrreducibleSpace ↥X] [IrreducibleSpace ↥Y]
-
-theorem pull_baseToFunctionField_twist [IsIntegral X] [IsIntegral Y] {K : Type u} [Field K] (f : X ⟶ Y)
-    (h : f.base (genericPoint X) ⤳ genericPoint Y)
-    (cX : X ⟶ Spec (CommRingCat.of K)) (cY : Y ⟶ Spec (CommRingCat.of K)) (τ : K ≃+* K)
-    (hf : f ≫ cY = cX ≫ Spec.map (CommRingCat.ofHom (τ : K →+* K))) (a : K) :
-    pull f h (baseToFunctionField cY a) = baseToFunctionField cX (τ a) := by
-  simp only [baseToFunctionField, RingHom.coe_comp, Function.comp_apply]
-  change pull f h (Y.presheaf.germ ⊤ (genericPoint Y) trivial _) = X.presheaf.germ ⊤ (genericPoint X) trivial _
-  rw [pull_germ]
-  have key : (f.app ⊤).hom (cY.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
-      cX.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom (τ a)) := by
-    have h1 : (f.app ⊤).hom (cY.appTop.hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) =
-        cX.appTop.hom ((Spec.map (CommRingCat.ofHom (τ : K →+* K))).appTop.hom
-          ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) :=
-      congrArg (fun φ => (Scheme.Hom.appTop φ).hom ((Scheme.ΓSpecIso (CommRingCat.of K)).inv.hom a)) hf
-    rw [h1]
-    congr 1
-    have h2 := congrArg (fun φ => φ.hom a) (Scheme.ΓSpecIso_inv_naturality (CommRingCat.ofHom (τ : K →+* K)))
-    exact h2.symm
-  exact congrArg _ key
-
-theorem pull_germToFunctionField [IsIntegral X] [IsIntegral Y] (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y)
-    (U : Y.Opens) [hU : Nonempty (Scheme.Opens.toScheme U)] [hU' : Nonempty (Scheme.Opens.toScheme (f ⁻¹ᵁ U))] (t : Γ(Y, U)) :
-    pull f h (Y.germToFunctionField U t) = X.germToFunctionField (f ⁻¹ᵁ U) ((f.app U).hom t) := by
-  obtain ⟨⟨y, hy⟩⟩ := hU
-  exact pull_germ f h U (((genericPoint_spec Y).mem_open_set_iff U.isOpen).mpr ⟨y, trivial, hy⟩) t
-
-theorem pull_congr' (f g : X ⟶ Y) (hfg : f = g) (hf : f.base (genericPoint X) ⤳ genericPoint Y)
-    (hg : g.base (genericPoint X) ⤳ genericPoint Y) : pull f hf = pull g hg := by
-  subst hfg; rfl
 
 theorem pull_baseToFunctionField_map [IsIntegral X] [IsIntegral Y] {K K' : Type u} [Field K] [Field K']
     (f : X ⟶ Y) (h : f.base (genericPoint X) ⤳ genericPoint Y)
@@ -200,90 +140,7 @@ theorem pull_baseToFunctionField_map [IsIntegral X] [IsIntegral Y] {K K' : Type 
     exact h2.symm
   exact congrArg _ key
 
-theorem pull_comp_apply [IrreducibleSpace ↥X] {Z : Scheme.{u}} [IrreducibleSpace ↥Z] (f : X ⟶ Y) (g : Y ⟶ Z)
-    (hf : f.base (genericPoint X) ⤳ genericPoint Y) (hg : g.base (genericPoint Y) ⤳ genericPoint Z)
-    (hfg : (f ≫ g).base (genericPoint X) ⤳ genericPoint Z) (y : Z.functionField) :
-    pull (f ≫ g) hfg y = pull f hf (pull g hg y) := by
-  rw [show pull (f ≫ g) hfg = pull g hg ≫ pull f hf from pull_comp f g hf hg]; rfl
-
-theorem pull_congr_apply (f g : X ⟶ Y) (hfg : f = g) (hf : f.base (genericPoint X) ⤳ genericPoint Y)
-    (hg : g.base (genericPoint X) ⤳ genericPoint Y) (y : Y.functionField) : pull f hf y = pull g hg y := by
-  subst hfg; rfl
-
 end PullExtras
-
-theorem closure_transfer {P Q C A B : Type*} [Field P] [Field Q] (E : P ≃+* Q)
-    (bP : C → P) (bQ : C → Q) (hb : ∀ c, bQ c = E (bP c)) (pr : B → P) (β : A → B)
-    (hβ : Function.Surjective β) (j : A → Q) (hj : ∀ a, j a = E (pr (β a)))
-    (H : Subfield.closure (Set.range bP ∪ Set.range pr) = ⊤) :
-    Subfield.closure (Set.range bQ ∪ Set.range j) = ⊤ := by
-  have hS : Set.range bQ ∪ Set.range j = (E : P →+* Q) '' (Set.range bP ∪ Set.range pr) := by
-    ext y
-    simp only [Set.mem_union, Set.mem_range, Set.mem_image, RingHom.coe_coe]
-    constructor
-    · rintro (⟨c, rfl⟩ | ⟨a, rfl⟩)
-      · exact ⟨bP c, Or.inl ⟨c, rfl⟩, (hb c).symm⟩
-      · exact ⟨pr (β a), Or.inr ⟨β a, rfl⟩, (hj a).symm⟩
-    · rintro ⟨x, (⟨c, rfl⟩ | ⟨b, rfl⟩), rfl⟩
-      · exact Or.inl ⟨c, hb c⟩
-      · obtain ⟨a, rfl⟩ := hβ b
-        exact Or.inr ⟨a, hj a⟩
-  rw [hS, ← RingHom.map_field_closure, H]
-  exact eq_top_iff.2 fun y _ => Subfield.mem_map.2 ⟨E.symm y, Subfield.mem_top _, E.apply_symm_apply y⟩
-
-theorem linIndep_transfer {k A B P Q C : Type*} [Field k] [Field A] [Algebra k A] [Field B]
-    [Field P] [Field Q] [Field C] (β : A ≃+* B) (bk : k → B) (hβk : ∀ a, β (algebraMap k A a) = bk a)
-    (E : P ≃+* Q) (bP : C → P) (bQ : C → Q) (hb : ∀ c, bQ c = E (bP c)) (pr : B → P) (j : A → Q)
-    (hj : ∀ a, j a = E (pr (β a)))
-    (H : ∀ t : Finset B, (∀ d : t → k, (∑ y : t, bk (d y) * (y : B)) = 0 → ∀ y : t, d y = 0) →
-      ∀ c : t → C, (∑ y : t, bP (c y) * pr (y : B)) = 0 → ∀ y : t, c y = 0)
-    (t : Finset A) (ht : LinearIndependent k (fun x : t => (x : A))) (c : t → C)
-    (hc : (∑ x : t, bQ (c x) * j (x : A)) = 0) (x : t) : c x = 0 := by
-  classical
-  let t' : Finset B := t.map β.toEquiv.toEmbedding
-  have hmem : ∀ x : t, β (x : A) ∈ t' := fun x => Finset.mem_map_of_mem _ x.2
-  have hmem' : ∀ y : t', β.symm (y : B) ∈ t := fun y => by
-    obtain ⟨a, ha, hay⟩ := Finset.mem_map.1 y.2
-    have : β.symm (y : B) = a := by rw [← hay]; exact β.symm_apply_apply a
-    rw [this]; exact ha
-  let e : t ≃ t' :=
-    { toFun := fun x => ⟨β (x : A), hmem x⟩
-      invFun := fun y => ⟨β.symm (y : B), hmem' y⟩
-      left_inv := fun x => Subtype.ext (β.symm_apply_apply _)
-      right_inv := fun y => Subtype.ext (β.apply_symm_apply _) }
-  have key := H t' ?_ (c ∘ e.symm) ?_ (e x)
-  · have : (c ∘ ⇑e.symm) (e x) = c x := by simp
-    rw [← this]; exact key
-  · intro d hd y
-    have ht' := (Fintype.linearIndependent_iff.1 ht) (d ∘ e)
-    have hsum : (∑ x : t, (d ∘ e) x • ((x : t) : A)) = 0 := by
-      apply β.injective
-      rw [map_sum, map_zero]
-      simp only [Function.comp_apply, Algebra.smul_def, map_mul, hβk]
-      rw [← hd]
-      exact Fintype.sum_equiv e _ _ (fun x => rfl)
-    have := ht' hsum (e.symm y)
-    simpa using this
-  · apply E.injective
-    rw [map_sum, map_zero, ← hc]
-    simp only [Function.comp_apply, map_mul, ← hb]
-    exact Fintype.sum_equiv e.symm _ _ (fun y => by simp [e, hj])
-
-theorem injective_of_localizationAway {n : ℤ} {K : Type} [Field K] [CharZero K]
-    (φ : Localization.Away n →+* K) : Function.Injective φ := by
-  rw [RingHom.injective_iff_ker_eq_bot, RingHom.ker_eq_bot_iff_eq_zero]
-  intro x hx
-  obtain ⟨⟨a, s⟩, rfl⟩ := IsLocalization.mk'_surjective (Submonoid.powers n) x
-  have hcast : ∀ b : ℤ, φ (algebraMap ℤ (Localization.Away n) b) = (b : K) := fun b =>
-    eq_intCast (φ.comp (algebraMap ℤ (Localization.Away n))) b
-  have ha : (a : K) = 0 := by
-    have h1 := congrArg φ (IsLocalization.mk'_spec (Localization.Away n) a s)
-    rw [map_mul, hcast a] at h1
-    rw [show φ (IsLocalization.mk' (Localization.Away n) a s) = 0 from hx, zero_mul] at h1
-    exact h1.symm
-  have ha0 : a = 0 := by exact_mod_cast ha
-  show IsLocalization.mk' (Localization.Away n) a s = 0
-  rw [ha0, IsLocalization.mk'_zero]
 
 theorem ringHom_ext_localizationAway {n : ℤ} {K : Type} [CommRing K] (φ ψ : Localization.Away n →+* K) : φ = ψ :=
   IsLocalization.ringHom_ext (Submonoid.powers n) (RingHom.ext_int _ _)

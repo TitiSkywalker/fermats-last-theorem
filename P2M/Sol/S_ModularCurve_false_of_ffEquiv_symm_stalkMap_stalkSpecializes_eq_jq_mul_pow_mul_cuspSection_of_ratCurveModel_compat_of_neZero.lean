@@ -51,22 +51,6 @@ variable {X X₁ : Scheme.{u}} [IsIntegral X] [IsIntegral X₁] (f : X₁ ⟶ X)
 
 theorem app_genericPoint : f (genericPoint X₁) = genericPoint X := genericPoint_eq_of_isOpenImmersion f
 
-theorem insep : Inseparable (genericPoint X) (f (genericPoint X₁)) := Inseparable.of_eq (app_genericPoint f).symm
-
-noncomputable def θiso : X.functionField ≅ X₁.functionField :=
-  X.presheaf.stalkCongr (insep f) ≪≫ asIso (f.stalkMap (genericPoint X₁))
-
-theorem θiso_hom_apply (z : X.functionField) :
-    (θiso f).hom z = f.stalkMap (genericPoint X₁) (X.presheaf.stalkSpecializes (insep f).ge z) := rfl
-
-theorem θiso_algebraMap (x₁ : X₁) (z : X.presheaf.stalk (f x₁)) :
-    algebraMap (X₁.presheaf.stalk x₁) X₁.functionField (f.stalkMap x₁ z) =
-      (θiso f).hom (algebraMap (X.presheaf.stalk (f x₁)) X.functionField z) := by
-  rw [θiso_hom_apply, RingHom.algebraMap_toAlgebra, RingHom.algebraMap_toAlgebra,
-    TopCat.Presheaf.stalkSpecializes_comp_apply]
-  exact (Scheme.Hom.stalkSpecializes_stalkMap_apply f (genericPoint X₁) x₁
-    ((genericPoint_spec X₁).specializes (Set.mem_univ x₁)) z).symm
-
 end OpenImm
 
 theorem isLocalization_away_ratLocalizedAt (p : ℕ) [Fact p.Prime] :

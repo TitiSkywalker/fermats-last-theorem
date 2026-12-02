@@ -51,16 +51,6 @@ theorem isPullback_trans (g₁ g₂ : Matrix.GeneralLinearGroup (Fin 2) K) (d d'
   rw [isPullback_iff_eq_act] at h₁ h₂ ⊢
   rw [h₂, h₁, (Omega.action K π).act_mul]
 
-theorem isPullback_refl (d : (Omega K π).obj B) :
-    DeligneDatum.IsPullback (K := K) (π := π) B (1 : Matrix.GeneralLinearGroup (Fin 2) K)⁻¹ d d := by
-  rw [isPullback_iff_eq_act, (Omega.action K π).act_one]
-
-theorem isPullback_symm (g : Matrix.GeneralLinearGroup (Fin 2) K) (d d' : (Omega K π).obj B)
-    (h : DeligneDatum.IsPullback (K := K) (π := π) B g⁻¹ d d') :
-    DeligneDatum.IsPullback (K := K) (π := π) B (g⁻¹)⁻¹ d' d := by
-  rw [isPullback_iff_eq_act] at h ⊢
-  rw [h, ← (Omega.action K π).act_mul, inv_mul_cancel, (Omega.action K π).act_one]
-
 theorem scalarGL_eq_scalar (c : Kˣ) : scalarGL c = Matrix.GeneralLinearGroup.scalar (Fin 2) c := by
   apply Units.ext
   simp [scalarGL, Matrix.GeneralLinearGroup.scalar, Matrix.smul_one_eq_diagonal, Matrix.scalar_apply]

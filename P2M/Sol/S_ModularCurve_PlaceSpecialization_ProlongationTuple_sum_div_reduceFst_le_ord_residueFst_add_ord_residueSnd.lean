@@ -188,23 +188,6 @@ theorem sSup_dominantIndices_eq_of_mul_eq_const_mul
   rw [dominantIndices_smulNF w₀ hw₀] at h1
   rw [← h1, h2]
 
-theorem dominantIndices_eq_of_mk_eq_const_mul
-    (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e) (t : ℕ)
-    (w₀ : W) (hw₀ : w₀ ≠ 0) (y : UVCrossingModel W (ϖ ^ e))
-    (nfy : PowerSeries W × PowerSeries W)
-    (hnfy : PowerSeries.constantCoeff nfy.2 = 0 ∧ mk (ϖ ^ e) (inU nfy.1 + inV nfy.2) = y)
-    (nfc : PowerSeries W × PowerSeries W)
-    (hnfc : PowerSeries.constantCoeff nfc.2 = 0 ∧ mk (ϖ ^ e) (inU nfc.1 + inV nfc.2) = const (ϖ ^ e) w₀ * y) :
-    dominantIndices (IsDiscreteValuationRing.addVal W) e t nfc =
-      dominantIndices (IsDiscreteValuationRing.addVal W) e t nfy := by
-  have hmax : maximalIdeal W = Ideal.span {ϖ} := (IsDiscreteValuationRing.irreducible_iff_uniformizer ϖ).mp hϖ
-  haveI : IsAdicComplete (Ideal.span {ϖ}) W := hmax ▸ (inferInstance : IsAdicComplete (maximalIdeal W) W)
-
-  have h1 : PowerSeries.constantCoeff (smulNF w₀ nfy).2 = 0 ∧ mk (ϖ ^ e) (inU (smulNF w₀ nfy).1 + inV (smulNF w₀ nfy).2) = const (ϖ ^ e) w₀ * y :=
-    ⟨constantCoeff_smulNF_snd w₀ nfy hnfy.1, by rw [mk_smulNF, hnfy.2]⟩
-  have heq : nfc = smulNF w₀ nfy := (existsUnique_normalForm ϖ e he (const (ϖ ^ e) w₀ * y)).unique hnfc h1
-  rw [heq, dominantIndices_smulNF w₀ hw₀]
-
 end Main
 
 end FltWs21.NodeIneq
@@ -217,10 +200,6 @@ namespace NodeIneq
 section Readings
 
 variable {W : Type u} [CommRing W] [IsDomain W] [IsDiscreteValuationRing W] [IsAdicComplete (maximalIdeal W) W]
-
-theorem one_mul_addVal :
-    (fun w : W => (1 : ℕ∞) * IsDiscreteValuationRing.addVal W w) = (IsDiscreteValuationRing.addVal W : W → ℕ∞) := by
-  funext w; exact one_mul _
 
 theorem finsum_rank_mul_length_eq_of_sInf_eq_of_sSup_eq
     (ϖ : W) (hϖ : Irreducible ϖ) (e : ℕ) (he : 1 ≤ e)
@@ -288,23 +267,11 @@ theorem cast_sum_toNat_eq_sum_filter [DecidableEq β] (D : α →₀ ℤ) (ordf 
   refine sum_congr rfl fun a ha => ?_
   rw [hD, Int.toNat_of_nonneg (hnn a ha)]
 
-theorem cast_sum_toNat_eq_cast_toNat_sum_filter [DecidableEq β] (D : α →₀ ℤ) (ordf : α → ℤ) (hD : ∀ a, D a = ordf a)
-    (r : α → β) (w : β) (T : Finset α) (hT : ∀ a, a ∈ T ↔ ordf a ≠ 0 ∧ r a = w)
-    (hnn : ∀ a ∈ T, 0 ≤ ordf a) :
-    ((∑ a ∈ T, (ordf a).toNat : ℕ) : ℕ∞) = ((∑ a ∈ D.support.filter (fun a => r a = w), D a).toNat : ℕ∞) := by
-  have h := cast_sum_toNat_eq_sum_filter D ordf hD r w T hT hnn
-  have h0 : 0 ≤ ∑ a ∈ D.support.filter (fun a => r a = w), D a := by rw [← h]; exact Int.natCast_nonneg _
-  congr 1
-  apply Int.ofNat.inj
-  rw [Int.ofNat_eq_natCast, Int.ofNat_eq_natCast, h, Int.toNat_of_nonneg h0]
-
 theorem sum_filter_eq_cast_sum_toNat [DecidableEq β] (D : α →₀ ℤ) (ordf : α → ℤ) (hD : ∀ a, D a = ordf a)
     (r : α → β) (w : β) (T : Finset α) (hT : ∀ a, a ∈ T ↔ ordf a ≠ 0 ∧ r a = w)
     (hnn : ∀ a ∈ T, 0 ≤ ordf a) :
     ∑ a ∈ D.support.filter (fun a => r a = w), D a = ((∑ a ∈ T, (ordf a).toNat : ℕ) : ℤ) :=
   (cast_sum_toNat_eq_sum_filter D ordf hD r w T hT hnn).symm
-
-theorem natCast_le_natCast_iff_enat (m n : ℕ) : ((m : ℕ∞) ≤ (n : ℕ∞)) ↔ m ≤ n := Nat.cast_le
 
 end FltWs21.NodeIneqShape
 

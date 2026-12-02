@@ -44,11 +44,6 @@ theorem evalModularPair_eq_zero_of_coe (F : IntermediateField K (LaurentSeries K
   rw [hval]
   exact h
 
-theorem evalModularPair_j_jn (F : IntermediateField K (LaurentSeries K)) {n : ℕ} [NeZero n]
-    (data : ModularPolynomialData n) (hj : jqModC K ∈ F) (hjn : jqNModC K n ∈ F) :
-    evalModularPair (⟨jqModC K, hj⟩ : F) ⟨jqNModC K n, hjn⟩ data.Φ = 0 :=
-  evalModularPair_eq_zero_of_coe F _ _ _ (evalModularPair_jq_eq_zero K data)
-
 end ModularEquations
 
 section IntegralityFromRelation
@@ -81,13 +76,6 @@ theorem mem_valuationSubring_of_evalModularPair_eq_zero {F : Type*} [Field F] (O
     (isIntegral_of_evalModularPair_eq_zero (A := O) Φ hΦ ⟨x, hx⟩ y h)
 
 variable {K : Type*} [Field K]
-
-theorem jn_mem_valuationSubring (F : IntermediateField K (LaurentSeries K)) (n : ℕ) [NeZero n]
-    (hj : jqModC K ∈ F) (hjn : jqNModC K n ∈ F) (O : ValuationSubring F)
-    (hjO : (⟨jqModC K, hj⟩ : F) ∈ O) : (⟨jqNModC K n, hjn⟩ : F) ∈ O := by
-  obtain ⟨data⟩ := ModularCurve.nonempty_modularPolynomialData n
-  exact mem_valuationSubring_of_evalModularPair_eq_zero O data.Φ data.monic hjO
-    (evalModularPair_j_jn F data hj hjn)
 
 end IntegralityFromRelation
 

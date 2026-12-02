@@ -88,11 +88,6 @@ theorem coe_modulus_eq_norm (x : F) : ((LanglandsTunnell.TateLocal.modulus x : �
 
 variable {v}
 
-theorem uniformizer_ne_zero {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) : ϖ ≠ 0 := by
-  intro h
-  rw [h, map_zero] at hϖ
-  exact WithZero.exp_ne_zero hϖ.symm
-
 theorem v_uniformizer_zpow {ϖ : F} (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) (k : ℤ) :
     Valued.v (ϖ ^ k) = WithZero.exp (-k) := by
   rw [map_zpow₀, hϖ, ← WithZero.exp_zsmul, smul_neg, zsmul_one, Int.cast_id]
@@ -689,8 +684,6 @@ section RealBounds
 
 variable (v : HeightOneSpectrum (𝓞 ℚ))
 
-theorem qR_eq_natCast : qR v = (Ideal.absNorm v.asIdeal : ℝ) := NNReal.coe_natCast _
-
 theorem one_le_qR : 1 ≤ qR v := (one_lt_qR v).le
 
 theorem exists_cutoff (B : ℝ) : ∃ m₀ : ℤ, m₀ ≤ 0 ∧ ∀ d : ℤ, qR v ^ (-d) ≤ B → m₀ ≤ d := by
@@ -874,13 +867,6 @@ theorem shellMajorant_of_le (t : ℕ) (ρ₀ ρ₁ σ : ℝ) {m₀ : ℤ} {dn : 
 def shellPointwise (v : HeightOneSpectrum (𝓞 ℚ)) (t : ℕ) (C CJ ρ₀ ρ₁ σ : ℝ) (dn : ℤ × ℤ) : ℝ :=
   |C| * qR v ^ ((t : ℤ) * (dn.1 + dn.2)) * qR v ^ ((-(2 * (dn.2 : ℝ) + dn.1)) * (σ - 1 / 2)) *
     (ρ₀ ^ dn.2 * ρ₁ ^ (dn.2 + dn.1) * qR v ^ (-(dn.1 : ℝ) / 2) * CJ)
-
-theorem shellPointwise_nonneg (t : ℕ) (C : ℝ) {CJ ρ₀ ρ₁ : ℝ} (hCJ : 0 ≤ CJ) (hρ₀ : 0 < ρ₀) (hρ₁ : 0 < ρ₁) (σ : ℝ)
-    (dn : ℤ × ℤ) : 0 ≤ shellPointwise v t C CJ ρ₀ ρ₁ σ dn := by
-  have hq := (qR_pos v).le
-  unfold shellPointwise
-  exact mul_nonneg (mul_nonneg (mul_nonneg (abs_nonneg C) (zpow_nonneg hq _)) (Real.rpow_nonneg hq _))
-    (mul_nonneg (mul_nonneg (mul_nonneg (zpow_nonneg hρ₀.le _) (zpow_nonneg hρ₁.le _)) (Real.rpow_nonneg hq _)) hCJ)
 
 theorem qR_zpow_mul_shellPointwise (t : ℕ) (C CJ : ℝ) {ρ₀ ρ₁ : ℝ} (hρ₀ : 0 < ρ₀) (hρ₁ : 0 < ρ₁) (σ : ℝ)
     (dn : ℤ × ℤ) :

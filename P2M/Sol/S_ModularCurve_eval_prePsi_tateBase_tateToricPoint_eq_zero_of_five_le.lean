@@ -112,9 +112,6 @@ def cB : (Bcyc p)ˣ :=
 
 @[scoped simp] theorem val_cB : (cB p : Bcyc p) = algebraMap (Acyc p) (Bcyc p) (ρ p) := rfl
 
-theorem cB_pow : cB p ^ p = 1 :=
-  Units.ext (by rw [Units.val_pow_eq_pow_val, val_cB, ← map_pow, ρ_pow, map_one, Units.val_one])
-
 theorem isUnit_one_sub_cB : IsUnit (1 - (cB p : Bcyc p)) := by
   rw [val_cB, ← map_one (algebraMap (Acyc p) (Bcyc p)), ← map_sub]
   exact IsLocalization.Away.algebraMap_isUnit (1 - ρ p)

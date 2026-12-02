@@ -82,12 +82,6 @@ universe u
 def CycOf (A : Type u) [AddGroup A] (N : ℕ) : Type u :=
   {G : AddSubgroup A // ∃ g : A, addOrderOf g = N ∧ G = AddSubgroup.zmultiples g}
 
-theorem CycSubH_eq_CycOf (E : WeierstrassCurve H) (N : ℕ) :
-    CycSubH E N = CycOf E.toAffine.Point N := rfl
-
-theorem CycSub_eq_CycOf (E₀ : WeierstrassCurve Qbar) (N : ℕ) :
-    CycSub E₀ N = CycOf E₀.toAffine.Point N := rfl
-
 def cycOfCongr {A B : Type*} [AddCommGroup A] [AddCommGroup B] (e : A ≃+ B) (N : ℕ) :
     CycOf A N ≃ CycOf B N where
   toFun G := ⟨G.1.map (e : A →+ B), by
@@ -198,12 +192,6 @@ def cycScale (p : ℕ) (j₀ : Qbar) : CycSubH (nearCurve j₀) p ≃ CycSubH (g
 def fibreAddEquiv (j₀ : Qbar) :
     (specialFibre (goodModel j₀)).toAffine.Point ≃+ (WeierstrassCurve.ofJ j₀).toAffine.Point :=
   (vcAddEquiv (fibreVC j₀) (specialFibre (goodModel j₀))).trans (pointAddEquivOfEq (fibreVC_smul j₀))
-
-theorem fibreAddEquiv_apply (j₀ : Qbar) (P : (specialFibre (goodModel j₀)).toAffine.Point) :
-    fibreAddEquiv j₀ P =
-      pointAddEquivOfEq (fibreVC_smul j₀)
-        (WeierstrassCurve.Affine.Point.vcInvFun (fibreVC j₀)
-          (specialFibre (goodModel j₀)).toAffine P) := rfl
 
 def redTorsionEquiv (W : WeierstrassCurve H) [W.IsElliptic] (hW : IntegralCoeffs W)
     (hΔ : W.Δ.orderTop = 0) [(specialFibre W).IsElliptic] (p : ℕ) [Fact p.Prime] :

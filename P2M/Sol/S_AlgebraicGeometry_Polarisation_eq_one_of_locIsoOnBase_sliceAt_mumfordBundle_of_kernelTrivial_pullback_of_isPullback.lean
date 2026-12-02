@@ -57,26 +57,6 @@ noncomputable def pbComp {X Y Z : Scheme.{u}} (ψ : X ⟶ Y) (φ : Y ⟶ Z) (M :
     (Scheme.Modules.pullback ψ).obj ((Scheme.Modules.pullback φ).obj M) ≅ (Scheme.Modules.pullback (ψ ≫ φ)).obj M :=
   (Scheme.Modules.pullbackComp ψ φ).app M
 
-theorem locIsoOnBase_unit_baseChange {R R' : Type u} [CommRing R] [CommRing R'] {X X' : Scheme.{u}}
-    (g : X ⟶ Spec (CommRingCat.of R)) (g' : X' ⟶ Spec (CommRingCat.of R')) (q : X' ⟶ X)
-    (p : Spec (CommRingCat.of R') ⟶ Spec (CommRingCat.of R)) (w : q ≫ g = g' ≫ p) (M : X.Modules)
-    (h : LocIsoOnBase g M (𝟙_ X.Modules)) :
-    LocIsoOnBase g' ((Scheme.Modules.pullback q).obj M) (𝟙_ X'.Modules) := by
-  intro s
-  obtain ⟨U, hs, ⟨e⟩⟩ := h (p.base s)
-  refine ⟨p ⁻¹ᵁ U, hs, ⟨?_⟩⟩
-  have hle : g' ⁻¹ᵁ (p ⁻¹ᵁ U) ≤ q ⁻¹ᵁ (g ⁻¹ᵁ U) := by
-    rw [← Scheme.Hom.comp_preimage, ← w, Scheme.Hom.comp_preimage]
-  have hρ := Scheme.Hom.resLE_comp_ι q hle
-  exact (Scheme.Modules.pullbackComp (g' ⁻¹ᵁ (p ⁻¹ᵁ U)).ι q).app M ≪≫
-    (Scheme.Modules.pullbackCongr hρ.symm).app M ≪≫
-    ((Scheme.Modules.pullbackComp (q.resLE (g ⁻¹ᵁ U) (g' ⁻¹ᵁ (p ⁻¹ᵁ U)) hle) (g ⁻¹ᵁ U).ι).app M).symm ≪≫
-    (Scheme.Modules.pullback (q.resLE (g ⁻¹ᵁ U) (g' ⁻¹ᵁ (p ⁻¹ᵁ U)) hle)).mapIso e ≪≫
-    (Scheme.Modules.pullback (q.resLE (g ⁻¹ᵁ U) (g' ⁻¹ᵁ (p ⁻¹ᵁ U)) hle)).mapIso
-      (Scheme.Modules.pullbackTensorUnitObjIso (g ⁻¹ᵁ U).ι) ≪≫
-    Scheme.Modules.pullbackTensorUnitObjIso (q.resLE (g ⁻¹ᵁ U) (g' ⁻¹ᵁ (p ⁻¹ᵁ U)) hle) ≪≫
-    (Scheme.Modules.pullbackTensorUnitObjIso (g' ⁻¹ᵁ (p ⁻¹ᵁ U)).ι).symm
-
 end KTFF
 
 open KTFF

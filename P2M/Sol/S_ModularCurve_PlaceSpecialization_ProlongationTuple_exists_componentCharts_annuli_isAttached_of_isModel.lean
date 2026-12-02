@@ -242,9 +242,6 @@ theorem rc_surjective : Function.Surjective (rc R) := by
   letI := algebraResidueField R
   exact restrictConstants_surjective R.redBar (fun _ => rfl) (ProlongationTuple.redBar_bijective R).2
 
-theorem rc_toValuationSubring (v : Place k (modularFunctionFieldC k 1)) :
-    letI := algebraResidueField R; (rc R v).toValuationSubring = v.toValuationSubring := rfl
-
 theorem ord_rc (v : Place k (modularFunctionFieldC k 1)) (g : (modularFunctionFieldC k 1)) :
     letI := algebraResidueField R; (rc R v).ord g = v.ord g := rfl
 
@@ -338,13 +335,9 @@ noncomputable def chartFst (hR : R.IsModel) [HasPrincipalDivisors Qb (modularFun
 section Unfold
 variable (hR : R.IsModel) [HasPrincipalDivisors Qb (modularFunctionFieldBar (1 * q))]
 
-theorem chartFst_integers : letI := algebraResidueField R; (chartFst R hR).integers = R.R₁.integers := rfl
 theorem chartFst_residue : letI := algebraResidueField R; (chartFst R hR).residue = R.residue₁ := rfl
 theorem chartFst_dom : letI := algebraResidueField R; (chartFst R hR).dom = {V | P.IsStrictFst V} := rfl
 theorem chartFst_nodes : letI := algebraResidueField R; (chartFst R hR).nodes = (fixedPlaces P).image (rc R) := rfl
-theorem chartFst_placeMap (V : Place Qb ↥(modularFunctionFieldBar (1 * q))) :
-    letI := algebraResidueField R; (chartFst R hR).placeMap V = rc R (P.reduceFst V) := rfl
-
 theorem rc_mem_nodes_of_fixed (v : Place k (modularFunctionFieldC k 1))
     (hv : frobOnPlacesGeomLevel k 1 data hKr (frobOnPlacesGeomLevel k 1 data hKr v) = v) :
     letI := algebraResidueField R; rc R v ∈ (chartFst R hR).nodes :=
@@ -443,13 +436,6 @@ noncomputable def chartSnd (hR : R.IsModel) [HasPrincipalDivisors Qb (modularFun
 
 section UnfoldSnd
 variable (hR : R.IsModel) [HasPrincipalDivisors Qb (modularFunctionFieldBar (1 * q))]
-
-theorem chartSnd_integers : letI := algebraResidueField R; (chartSnd R hR).integers = R.R₂.integers := rfl
-theorem chartSnd_residue : letI := algebraResidueField R; (chartSnd R hR).residue = R.residue₂ := rfl
-theorem chartSnd_dom : letI := algebraResidueField R; (chartSnd R hR).dom = {V | P.IsStrictSnd V} := rfl
-theorem chartSnd_nodes : letI := algebraResidueField R; (chartSnd R hR).nodes = (fixedPlaces P).image (rc R) := rfl
-theorem chartSnd_placeMap (V : Place Qb ↥(modularFunctionFieldBar (1 * q))) :
-    letI := algebraResidueField R; (chartSnd R hR).placeMap V = rc R (P.reduceSnd V) := rfl
 
 theorem rc_mem_nodes_chartSnd_of_mem_ssPlaces (v : Place k (modularFunctionFieldC k 1)) (hv : v ∈ ssPlaces q 1 k) :
     letI := algebraResidueField R; rc R v ∈ (chartSnd R hR).nodes :=
@@ -941,12 +927,6 @@ theorem abv_lt_one_iff_mem_maximalIdeal {a : L} (haA : a ∈ A) (ha : a ≠ 0) :
 theorem abv_le_abv_iff_div_mem {b c : L} (hc : c ≠ 0) : μ b ≤ μ c ↔ b / c ∈ A := by
   rw [hμA, map_div₀, div_le_one (μ.pos hc)]
 
-theorem abv_zpow_le_iff {x c : L} (hc : c ≠ 0) (n : ℤ) : μ x ^ n ≤ μ c ↔ x ^ n / c ∈ A := by
-  rw [← map_zpow₀, abv_le_abv_iff_div_mem A μ hμA hc]
-
-theorem abv_le_zpow_iff {x c : L} (hx : x ≠ 0) (n : ℤ) : μ c ≤ μ x ^ n ↔ c / x ^ n ∈ A := by
-  rw [← map_zpow₀, abv_le_abv_iff_div_mem A μ hμA (zpow_ne_zero n hx)]
-
 end ChartOkAbv
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_componentCharts_annuli_isAttached_of_isModel.ChartOkChartFst"
 
@@ -959,41 +939,6 @@ set_option autoImplicit false
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
   {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
 
-theorem isUnit_of_residue_ne_zero (C : ComponentChart A F Fbar) {f : ↥C.integers} (hf : C.residue f ≠ 0) : IsUnit f := by
-  by_contra h
-  apply hf
-  have hmem : f ∈ maximalIdeal ↥C.integers := (IsLocalRing.mem_maximalIdeal f).mpr h
-  rw [← C.ker_residue] at hmem
-  exact hmem
-
-theorem residue_algebraMap_eq_zero (C : ComponentChart A F Fbar) (a : A) (ha : a ∈ maximalIdeal A) :
-    C.residue ⟨algebraMap L F a, (C.algebraMap_mem_iff a).mpr a.2⟩ = 0 := by
-  rw [C.residue_algebraMap, (IsLocalRing.residue_eq_zero_iff a).mpr ha, map_zero]
-
-theorem sub_const_mem_and_residue (C : ComponentChart A F Fbar) (z : F) (hz : z ∈ C.integers) (a : A) (ha : a ∈ maximalIdeal A) :
-    ∃ h : z - algebraMap L F a ∈ C.integers, C.residue ⟨z - algebraMap L F a, h⟩ = C.residue ⟨z, hz⟩ := by
-  have haI : algebraMap L F a ∈ C.integers := (C.algebraMap_mem_iff a).mpr a.2
-  refine ⟨sub_mem hz haI, ?_⟩
-  have : (⟨z - algebraMap L F a, sub_mem hz haI⟩ : ↥C.integers) = ⟨z, hz⟩ - ⟨algebraMap L F a, haI⟩ := rfl
-  rw [this, map_sub, residue_algebraMap_eq_zero C a ha, sub_zero]
-
-theorem zpow_mem_and_residue (C : ComponentChart A F Fbar) (u : F) (hu : u ∈ C.integers) (hres : C.residue ⟨u, hu⟩ ≠ 0) (m : ℤ) :
-    ∃ h : u ^ m ∈ C.integers, C.residue ⟨u ^ m, h⟩ = C.residue ⟨u, hu⟩ ^ m := by
-  have hunit : IsUnit (⟨u, hu⟩ : ↥C.integers) := isUnit_of_residue_ne_zero C hres
-  obtain ⟨U, hU⟩ := hunit
-  have hval : ((↑(U ^ m) : ↥C.integers) : F) = u ^ m := by
-    have : ((↑(U ^ m) : ↥C.integers) : F) = ((Units.map (C.integers.subtype : ↥C.integers →* F) (U ^ m) : Fˣ) : F) := by
-      rw [Units.coe_map]; rfl
-    rw [this, map_zpow, Units.val_zpow_eq_zpow_val, Units.coe_map, MonoidHom.coe_coe]
-    change ((U : ↥C.integers) : F) ^ m = u ^ m
-    rw [hU]
-  refine ⟨hval ▸ (↑(U ^ m) : ↥C.integers).2, ?_⟩
-  have heq : (⟨u ^ m, hval ▸ (↑(U ^ m) : ↥C.integers).2⟩ : ↥C.integers) = ↑(U ^ m) := Subtype.ext hval.symm
-  rw [heq]
-  have : C.residue (↑(U ^ m) : ↥C.integers) = ((Units.map (C.residue : ↥C.integers →* Fbar) (U ^ m) : Fbarˣ) : Fbar) := by
-    rw [Units.coe_map]; rfl
-  rw [this, map_zpow, Units.val_zpow_eq_zpow_val, Units.coe_map, MonoidHom.coe_coe, hU]
-
 end ChartOkTwist
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_componentCharts_annuli_isAttached_of_isModel.ChartOkChartFst"
 
@@ -1005,40 +950,6 @@ set_option autoImplicit false
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
   {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
-
-theorem inv_mem_of_residue_ne_zero (C : ComponentChart A F Fbar) {u : F} (hu : u ∈ C.integers) (hres : C.residue ⟨u, hu⟩ ≠ 0) :
-    u⁻¹ ∈ C.integers := by
-  obtain ⟨U, hU⟩ := isUnit_of_residue_ne_zero C hres
-  have hprod : ((↑(U⁻¹) : ↥C.integers) : F) * u = 1 := by
-    have h := congrArg (fun x : ↥C.integers => (x : F)) U.inv_mul
-    beta_reduce at h
-    rw [hU] at h
-    exact h
-  have hinvval : ((↑(U⁻¹) : ↥C.integers) : F) = u⁻¹ := eq_inv_of_mul_eq_one_left hprod
-  rw [← hinvval]; exact Subtype.mem _
-
-theorem far_factor_mem_and_residue (C' : ComponentChart A F Fbar) (z z' : F) (hz' : z' ∈ C'.integers)
-    (hres' : C'.residue ⟨z', hz'⟩ ≠ 0) (π : A) (htwo : z' * z = algebraMap L F (π : L))
-    (a : A) (ha0 : (a : L) ≠ 0) (b : A) (hb : b ∈ maximalIdeal A) (hπab : (π : L) = a * b) :
-    ∃ h : (z - algebraMap L F a) * (algebraMap L F (-(a : L)))⁻¹ ∈ C'.integers,
-      C'.residue ⟨_, h⟩ = 1 := by
-  have hz'0 : z' ≠ 0 := by
-    intro h0; apply hres'
-    have : (⟨z', hz'⟩ : ↥C'.integers) = 0 := Subtype.ext h0
-    rw [this, map_zero]
-  have hinv : z'⁻¹ ∈ C'.integers := inv_mem_of_residue_ne_zero C' hz' hres'
-  have hbI : algebraMap L F (b : L) ∈ C'.integers := (C'.algebraMap_mem_iff b).mpr b.2
-  have ha0' : algebraMap L F (a : L) ≠ 0 := (map_ne_zero _).mpr ha0
-  have hr : (z - algebraMap L F a) * (algebraMap L F (-(a : L)))⁻¹ = 1 - algebraMap L F (b : L) * z'⁻¹ := by
-    have hz : z = algebraMap L F (π : L) * z'⁻¹ := by rw [← htwo]; field_simp
-    rw [hz, hπab, map_neg, map_mul]
-    field_simp
-    ring
-  have hmem : (z - algebraMap L F a) * (algebraMap L F (-(a : L)))⁻¹ ∈ C'.integers := by
-    rw [hr]; exact sub_mem (one_mem _) (mul_mem hbI hinv)
-  refine ⟨hmem, ?_⟩
-  have heq : (⟨_, hmem⟩ : ↥C'.integers) = 1 - ⟨algebraMap L F (b : L), hbI⟩ * ⟨z'⁻¹, hinv⟩ := Subtype.ext hr
-  rw [heq, map_sub, map_one, map_mul, residue_algebraMap_eq_zero C' b hb, zero_mul, sub_zero]
 
 end ChartOkTwist
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_componentCharts_annuli_isAttached_of_isModel.ChartOkChartFst"
@@ -1052,55 +963,6 @@ set_option autoImplicit false
 
 variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [Algebra L F]
   {Fbar : Type*} [Field Fbar] [Algebra (ResidueField A) Fbar]
-
-theorem twistMonomial_mem_and_residue (C : ComponentChart A F Fbar) (z : F) (hz : z ∈ C.integers) (hzres : C.residue ⟨z, hz⟩ ≠ 0)
-    {ι : Type*} (s : Finset ι) (a : ι → A) (ha : ∀ i ∈ s, a i ∈ maximalIdeal A) (m : ι → ℤ) :
-    ∃ h : ∏ i ∈ s, (z - algebraMap L F (a i)) ^ m i ∈ C.integers,
-      C.residue ⟨∏ i ∈ s, (z - algebraMap L F (a i)) ^ m i, h⟩ = C.residue ⟨z, hz⟩ ^ (∑ i ∈ s, m i) := by
-  induction s using Finset.induction_on with
-  | empty =>
-    refine ⟨by rw [Finset.prod_empty]; exact one_mem _, ?_⟩
-    have : (⟨∏ i ∈ (∅ : Finset ι), (z - algebraMap L F (a i)) ^ m i, by rw [Finset.prod_empty]; exact one_mem _⟩ : ↥C.integers) = 1 :=
-      Subtype.ext (by simp)
-    rw [this, map_one, Finset.sum_empty, zpow_zero]
-  | insert j s hj ih =>
-    obtain ⟨hmem, hres⟩ := ih (fun i hi => ha i (Finset.mem_insert_of_mem hi))
-    obtain ⟨hj1, hjres⟩ := sub_const_mem_and_residue C z hz (a j) (ha j (Finset.mem_insert_self j s))
-    obtain ⟨hjm, hjmres⟩ := zpow_mem_and_residue C _ hj1 (by rw [hjres]; exact hzres) (m j)
-    have hmem' : ∏ i ∈ insert j s, (z - algebraMap L F (a i)) ^ m i ∈ C.integers := by
-      rw [Finset.prod_insert hj]; exact mul_mem hjm hmem
-    refine ⟨hmem', ?_⟩
-    have heq : (⟨∏ i ∈ insert j s, (z - algebraMap L F (a i)) ^ m i, hmem'⟩ : ↥C.integers)
-        = ⟨(z - algebraMap L F (a j)) ^ m j, hjm⟩ * ⟨∏ i ∈ s, (z - algebraMap L F (a i)) ^ m i, hmem⟩ :=
-      Subtype.ext (by change ∏ i ∈ insert j s, (z - algebraMap L F (a i)) ^ m i = _ * _; rw [Finset.prod_insert hj])
-    rw [heq, map_mul, hjmres, hjres, hres, Finset.sum_insert hj, zpow_add₀ hzres]
-
-theorem twistMonomial_far_mem_and_residue (C' : ComponentChart A F Fbar) (z z' : F) (hz' : z' ∈ C'.integers)
-    (hres' : C'.residue ⟨z', hz'⟩ ≠ 0) (π : A) (htwo : z' * z = algebraMap L F (π : L))
-    {ι : Type*} (s : Finset ι) (a b : ι → A) (ha0 : ∀ i ∈ s, (a i : L) ≠ 0) (hb : ∀ i ∈ s, b i ∈ maximalIdeal A)
-    (hπab : ∀ i ∈ s, (π : L) = a i * b i) (m : ι → ℤ) :
-    ∃ h : ∏ i ∈ s, ((z - algebraMap L F (a i)) * (algebraMap L F (-(a i : L)))⁻¹) ^ m i ∈ C'.integers,
-      C'.residue ⟨_, h⟩ = 1 := by
-  induction s using Finset.induction_on with
-  | empty =>
-    refine ⟨by rw [Finset.prod_empty]; exact one_mem _, ?_⟩
-    have : (⟨∏ i ∈ (∅ : Finset ι), ((z - algebraMap L F (a i)) * (algebraMap L F (-(a i : L)))⁻¹) ^ m i,
-        by rw [Finset.prod_empty]; exact one_mem _⟩ : ↥C'.integers) = 1 := Subtype.ext (by simp)
-    rw [this, map_one]
-  | insert j s hj ih =>
-    obtain ⟨hmem, hres⟩ := ih (fun i hi => ha0 i (Finset.mem_insert_of_mem hi)) (fun i hi => hb i (Finset.mem_insert_of_mem hi))
-      (fun i hi => hπab i (Finset.mem_insert_of_mem hi))
-    obtain ⟨hj1, hjres⟩ := far_factor_mem_and_residue C' z z' hz' hres' π htwo (a j) (ha0 j (Finset.mem_insert_self j s))
-      (b j) (hb j (Finset.mem_insert_self j s)) (hπab j (Finset.mem_insert_self j s))
-    obtain ⟨hjm, hjmres⟩ := zpow_mem_and_residue C' _ hj1 (by rw [hjres]; exact one_ne_zero) (m j)
-    have hmem' : ∏ i ∈ insert j s, ((z - algebraMap L F (a i)) * (algebraMap L F (-(a i : L)))⁻¹) ^ m i ∈ C'.integers := by
-      rw [Finset.prod_insert hj]; exact mul_mem hjm hmem
-    refine ⟨hmem', ?_⟩
-    have heq : (⟨∏ i ∈ insert j s, ((z - algebraMap L F (a i)) * (algebraMap L F (-(a i : L)))⁻¹) ^ m i, hmem'⟩ : ↥C'.integers)
-        = ⟨_, hjm⟩ * ⟨_, hmem⟩ := Subtype.ext (by
-          change ∏ i ∈ insert j s, ((z - algebraMap L F (a i)) * (algebraMap L F (-(a i : L)))⁻¹) ^ m i = _ * _
-          rw [Finset.prod_insert hj])
-    rw [heq, map_mul, hjmres, hjres, hres, one_zpow, one_mul]
 
 end ChartOkTwist
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_componentCharts_annuli_isAttached_of_isModel.ChartOkChartFst"
@@ -1510,37 +1372,6 @@ theorem not_strict_of_reduceFst_mem (P : PlaceSpecialization A q 1 data hKr k re
     have h4 : P.reduceSnd V = arithFrobC q k 1 • w := hinj (by simp only; rw [h3, hfix2 w hw])
     rw [h3, h4]
 
-theorem divf_eq_neg_over (P : PlaceSpecialization A q 1 data hKr k red hα hβ)
-    {W : Finset (Place k ↥(modularFunctionFieldC k 1))} (hW : ∀ w, w ∈ W ↔ w ∈ ssPlaces q 1 k)
-    {d₁ d₂ : ℕ} (Q₁ : Fin d₁ → Place Qb ↥(modularFunctionFieldBar (1 * q))) (Q₂ : Fin d₂ → Place Qb ↥(modularFunctionFieldBar (1 * q)))
-    (hQ₁ : ∀ i, P.IsStrictFst (Q₁ i)) (hQ₂ : ∀ j, P.IsStrictSnd (Q₂ j))
-    (E D : Divisor Qb ↥(modularFunctionFieldBar (1 * q))) {w : Place k ↥(modularFunctionFieldC k 1)} (hw : w ∈ W)
-    (hEw : ∀ V : Place Qb ↥(modularFunctionFieldBar (1 * q)), P.reduceFst V = w → E V = 0)
-    (V : Place Qb ↥(modularFunctionFieldBar (1 * q))) (hV : P.reduceFst V = w) :
-    (E - (∑ i, Finsupp.single (Q₁ i) (1 : ℤ) + ∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) - D) V = -(D V) := by
-  have hns := not_strict_of_reduceFst_mem P hW V hw hV
-  have h1 : (∑ i, Finsupp.single (Q₁ i) (1 : ℤ)) V = 0 := by
-    rw [Finsupp.finset_sum_apply]
-    refine Finset.sum_eq_zero fun i _ => ?_
-    rw [Finsupp.single_apply, if_neg]
-    rintro rfl; exact hns.1 (hQ₁ i)
-  have h2 : (∑ j, Finsupp.single (Q₂ j) (1 : ℤ)) V = 0 := by
-    rw [Finsupp.finset_sum_apply]
-    refine Finset.sum_eq_zero fun j _ => ?_
-    rw [Finsupp.single_apply, if_neg]
-    rintro rfl; exact hns.2 (hQ₂ j)
-  rw [Finsupp.sub_apply, Finsupp.sub_apply, Finsupp.add_apply, h1, h2, hEw V hV]
-  ring
-
-theorem sum_second_diff (a : ℕ → ℤ) (n : ℕ) :
-    ∑ d ∈ Finset.Ico 1 (n + 1), (a (d - 1) - 2 * a d + a (d + 1)) = a 0 - a 1 - a n + a (n + 1) := by
-  induction n with
-  | zero => simp
-  | succ n ih =>
-      rw [Finset.sum_Ico_succ_top (by omega), ih]
-      simp only [Nat.add_sub_cancel]
-      ring
-
 end ChartOkNT
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_componentCharts_annuli_isAttached_of_isModel.ChartOkChartFst"
 
@@ -1561,60 +1392,6 @@ theorem ord_eq_zero_of_residue_ne_zero (v : Place L F) {f : F} (hf : f ∈ v.toV
   obtain ⟨u, hu⟩ := hunit
   have := v.ord_coe_unit u
   rwa [hu] at this
-
-theorem ord_prod_of_ne_zero (v : Place L F) {ι : Type*} (s : Finset ι) (f : ι → F) (hf : ∀ i ∈ s, f i ≠ 0) :
-    v.ord (∏ i ∈ s, f i) = ∑ i ∈ s, v.ord (f i) := by
-  induction s using Finset.induction_on with
-  | empty => simp
-  | insert j s hj ih =>
-    rw [Finset.prod_insert hj, Finset.sum_insert hj,
-      v.ord_mul (hf j (Finset.mem_insert_self j s)) (Finset.prod_ne_zero_iff.mpr fun i hi => hf i (Finset.mem_insert_of_mem hi)),
-      ih (fun i hi => hf i (Finset.mem_insert_of_mem hi))]
-
-theorem evalAt_param_ne (An : Annulus A F) {V R : Place L F} (hV : V ∈ An.dom) (hR : R ∈ An.dom) (hRV : R ≠ V) :
-    V.evalAt An.param ≠ R.evalAt An.param := by
-  obtain ⟨-, -, ⟨haR, hmaR⟩, hneR, mR, hmR, hmodR⟩ := An.mem_dom R hR
-  intro heq
-  obtain ⟨P, -, huniq⟩ := An.existsUnique_evalAt_eq ⟨_, haR⟩ hmaR hneR ⟨mR, hmR, hmodR⟩
-  exact hRV ((huniq R ⟨hR, rfl⟩).trans (huniq V ⟨hV, heq⟩).symm)
-
-theorem ord_param_sub_evalAt (An : Annulus A F) {V R : Place L F} (hV : V ∈ An.dom) (hR : R ∈ An.dom) :
-    V.ord (An.param - algebraMap L F (R.evalAt An.param)) = if R = V then 1 else 0 := by
-  split_ifs with hRV
-  · rw [hRV]; exact An.ord_param_sub V hV
-  · obtain ⟨hrat, hzV, -⟩ := An.mem_dom V hV
-    have hne := evalAt_param_ne An hV hR hRV
-    have hcmem : algebraMap L F (R.evalAt An.param) ∈ V.toValuationSubring := V.algebraMap_mem' _
-    have hmem : An.param - algebraMap L F (R.evalAt An.param) ∈ V.toValuationSubring := sub_mem hzV hcmem
-    apply ord_eq_zero_of_residue_ne_zero V hmem
-    intro h0
-    apply hne
-    have hsplit : (⟨An.param - algebraMap L F (R.evalAt An.param), hmem⟩ : V.toValuationSubring)
-        = ⟨An.param, hzV⟩ - ⟨algebraMap L F (R.evalAt An.param), hcmem⟩ := rfl
-    have hres_c : IsLocalRing.residue V.toValuationSubring ⟨algebraMap L F (R.evalAt An.param), hcmem⟩
-        = algebraMap L V.ResidueField (R.evalAt An.param) := V.residue_algebraMap _
-    rw [hsplit, map_sub, ← V.algebraMap_evalAt hrat hzV, hres_c, ← map_sub] at h0
-    exact sub_eq_zero.mp ((algebraMap L V.ResidueField).injective (h0.trans (map_zero _).symm))
-
-theorem ord_twistMonomial (An : Annulus A F) (D : Place L F →₀ ℤ) (hD : ∀ P, D P ≠ 0 → P ∈ An.dom)
-    {V : Place L F} (hV : V ∈ An.dom) :
-    V.ord (∏ R ∈ D.support, (An.param - algebraMap L F (R.evalAt An.param)) ^ D R) = D V := by
-  have hfac0 : ∀ R ∈ D.support, (An.param - algebraMap L F (R.evalAt An.param)) ^ D R ≠ 0 := by
-    intro R hR
-    apply zpow_ne_zero
-    intro h0
-    have := An.ord_param_sub R (hD R (Finsupp.mem_support_iff.mp hR))
-    rw [h0, Place.ord_zero] at this
-    exact zero_ne_one this
-  rw [ord_prod_of_ne_zero V _ _ hfac0]
-  have : ∀ R ∈ D.support, V.ord ((An.param - algebraMap L F (R.evalAt An.param)) ^ D R) = if R = V then D V else 0 := by
-    intro R hR
-    rw [V.ord_zpow, ord_param_sub_evalAt An hV (hD R (Finsupp.mem_support_iff.mp hR))]
-    split_ifs with h <;> simp [h]
-  rw [Finset.sum_congr rfl this, Finset.sum_ite_eq']
-  split_ifs with h
-  · rfl
-  · exact (Finsupp.notMem_support_iff.mp h).symm
 
 end ChartOkTwist
 p2m_reactivate "P2MW.S_ModularCurve_PlaceSpecialization_ProlongationTuple_exists_componentCharts_annuli_isAttached_of_isModel.ChartOkChartFst"

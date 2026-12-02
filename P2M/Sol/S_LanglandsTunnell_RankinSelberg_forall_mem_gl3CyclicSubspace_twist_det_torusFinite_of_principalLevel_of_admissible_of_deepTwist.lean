@@ -181,31 +181,6 @@ theorem valued_mk0_zpow {ϖ : v.adicCompletion ℚ} (hπ : ϖ ≠ 0) (hϖ : Valu
   rw [Units.val_zpow_eq_zpow_val, map_zpow₀, Units.val_mk0, hϖ, ← WithZero.exp_zsmul]
   congr 1; ring
 
-theorem cond_fst {ϖ : v.adicCompletion ℚ} (hπ : ϖ ≠ 0) (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) {N : ℤ} {n : ℤ × ℤ}
-    (hn : N ≤ n.1) :
-    Valued.v ((((![Units.mk0 ϖ hπ, Units.mk0 ϖ hπ, 1] ^ n.2 * ![Units.mk0 ϖ hπ, 1, 1] ^ n.1 :
-        Fin 3 → (v.adicCompletion ℚ)ˣ) 0 : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) ≤
-      WithZero.exp (-N) * Valued.v ((((![Units.mk0 ϖ hπ, Units.mk0 ϖ hπ, 1] ^ n.2 * ![Units.mk0 ϖ hπ, 1, 1] ^ n.1 :
-        Fin 3 → (v.adicCompletion ℚ)ˣ) 1 : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) := by
-  simp only [Pi.mul_apply, Pi.pow_apply, Matrix.cons_val_zero, Matrix.cons_val_one, _root_.one_zpow,
-    Units.val_mul, map_mul, valued_mk0_zpow hπ hϖ, mul_one, ← WithZero.exp_add, WithZero.exp_le_exp]
-  omega
-
-theorem cond_snd {ϖ : v.adicCompletion ℚ} (hπ : ϖ ≠ 0) (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) {N : ℤ} {n : ℤ × ℤ}
-    (hn : N ≤ n.1) :
-    Valued.v ((((![1, (Units.mk0 ϖ hπ ^ n.2)⁻¹, (Units.mk0 ϖ hπ ^ n.2 * Units.mk0 ϖ hπ ^ n.1)⁻¹] :
-        Fin 3 → (v.adicCompletion ℚ)ˣ) 1 : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) ≤
-      WithZero.exp (-N) * Valued.v ((((![1, (Units.mk0 ϖ hπ ^ n.2)⁻¹, (Units.mk0 ϖ hπ ^ n.2 * Units.mk0 ϖ hπ ^ n.1)⁻¹] :
-        Fin 3 → (v.adicCompletion ℚ)ˣ) 2 : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) := by
-  have h1 : ((![1, (Units.mk0 ϖ hπ ^ n.2)⁻¹, (Units.mk0 ϖ hπ ^ n.2 * Units.mk0 ϖ hπ ^ n.1)⁻¹] :
-      Fin 3 → (v.adicCompletion ℚ)ˣ) 1) = (Units.mk0 ϖ hπ ^ n.2)⁻¹ := rfl
-  have h2 : ((![1, (Units.mk0 ϖ hπ ^ n.2)⁻¹, (Units.mk0 ϖ hπ ^ n.2 * Units.mk0 ϖ hπ ^ n.1)⁻¹] :
-      Fin 3 → (v.adicCompletion ℚ)ˣ) 2) = (Units.mk0 ϖ hπ ^ n.2 * Units.mk0 ϖ hπ ^ n.1)⁻¹ := rfl
-  rw [h1, h2]
-  simp only [Units.val_inv_eq_inv_val, map_inv₀, Units.val_mul, map_mul, valued_mk0_zpow hπ hϖ, ← WithZero.exp_add,
-    ← WithZero.exp_neg, WithZero.exp_le_exp]
-  omega
-
 end Torus
 
 section Sphere
@@ -223,8 +198,6 @@ def sphere : Subgroup (v.adicCompletion ℚ)ˣ where
     intro a ha
     simp only [Set.mem_setOf_eq, Units.val_inv_eq_inv_val, map_inv₀] at *
     rw [ha, inv_one]
-
-theorem mem_sphere_iff {u : (v.adicCompletion ℚ)ˣ} : u ∈ sphere v ↔ Valued.v (u : v.adicCompletion ℚ) = 1 := Iff.rfl
 
 theorem coe_sphere : (sphere v : Set (v.adicCompletion ℚ)ˣ) =
     {u : (v.adicCompletion ℚ)ˣ | Valued.v (u : v.adicCompletion ℚ) = 1} := rfl
@@ -382,51 +355,11 @@ theorem continuous_iotaGL : Continuous (iotaGL : GL (Fin 2) (v.adicCompletion �
       embedMat2 ((h⁻¹ : GL (Fin 2) (v.adicCompletion ℚ)) : Matrix (Fin 2) (Fin 2) (v.adicCompletion ℚ)) i j
     fin_cases i <;> fin_cases j <;> simp [embedMat2, hc', continuous_const, -Matrix.coe_units_inv]
 
-theorem continuous_coe_inv' : Continuous fun u : (v.adicCompletion ℚ)ˣ => ((u : v.adicCompletion ℚ))⁻¹ := by
-  simpa only [Units.val_inv_eq_inv_val] using
-    (Units.continuous_coe_inv : Continuous fun u : (v.adicCompletion ℚ)ˣ => ((u⁻¹ : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ))
-
-theorem continuous_d3_e1 : Continuous ((d3 v).comp (e1 v)) := by
-  have hci := continuous_coe_inv' v
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_matrix fun i j => ?_
-    show Continuous fun u : (v.adicCompletion ℚ)ˣ =>
-      (Matrix.diagonal fun i => (((![u, 1, 1] : Fin 3 → (v.adicCompletion ℚ)ˣ) i : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, Units.continuous_val, continuous_const]
-  · refine continuous_matrix fun i j => ?_
-    show Continuous fun u : (v.adicCompletion ℚ)ˣ =>
-      (Matrix.diagonal fun i => ((((![u, 1, 1] : Fin 3 → (v.adicCompletion ℚ)ˣ) i)⁻¹ : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, continuous_const, hci]
-
-theorem continuous_d3_e3inv : Continuous ((d3 v).comp (e3inv v)) := by
-  have hci := continuous_coe_inv' v
-  refine Units.continuous_iff.mpr ⟨?_, ?_⟩
-  · refine continuous_matrix fun i j => ?_
-    show Continuous fun u : (v.adicCompletion ℚ)ˣ =>
-      (Matrix.diagonal fun i => (((![1, 1, u⁻¹] : Fin 3 → (v.adicCompletion ℚ)ˣ) i : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, continuous_const, hci]
-  · refine continuous_matrix fun i j => ?_
-    show Continuous fun u : (v.adicCompletion ℚ)ˣ =>
-      (Matrix.diagonal fun i => ((((![1, 1, u⁻¹] : Fin 3 → (v.adicCompletion ℚ)ˣ) i)⁻¹ : (v.adicCompletion ℚ)ˣ) : v.adicCompletion ℚ)) i j
-    fin_cases i <;> fin_cases j <;> simp [Matrix.diagonal, Units.continuous_val, continuous_const]
-
 end Data
 
 section Congruence
 
 variable (v)
-
-theorem valued_mul_le_of_right_integral {a b : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)} {C : WithZero (Multiplicative ℤ)}
-    (ha : ∀ i l, Valued.v (a i l) ≤ C) (hb : ∀ l j, Valued.v (b l j) ≤ 1) (i j : Fin 3) :
-    Valued.v ((a * b) i j) ≤ C := by
-  have hterm : ∀ l, Valued.v (a i l * b l j) ≤ C := fun l => by
-    rw [map_mul]
-    calc Valued.v (a i l) * Valued.v (b l j) ≤ Valued.v (a i l) * 1 := mul_le_mul_right (hb l j) _
-      _ = Valued.v (a i l) := mul_one _
-      _ ≤ C := ha i l
-  rw [Matrix.mul_apply, Fin.sum_univ_three]
-  refine le_trans (Valuation.map_add _ _ _) (max_le ?_ (hterm 2))
-  exact le_trans (Valuation.map_add _ _ _) (max_le (hterm 0) (hterm 1))
 
 theorem valued_mul_le_of_left_integral {a b : Matrix (Fin 3) (Fin 3) (v.adicCompletion ℚ)} {C : WithZero (Multiplicative ℤ)}
     (ha : ∀ i l, Valued.v (a i l) ≤ 1) (hb : ∀ l j, Valued.v (b l j) ≤ C) (i j : Fin 3) :
@@ -922,9 +855,6 @@ variable (v : HeightOneSpectrum (𝓞 ℚ))
 
 local notation "𝕂" => v.adicCompletion ℚ
 
-theorem d3_comm (x y : Fin 3 → (𝕂)ˣ) : d3 v x * d3 v y = d3 v y * d3 v x := by
-  rw [← map_mul, ← map_mul, mul_comm]
-
 theorem D2_scalar_comm (s : (𝕂)ˣ) (m : GL (Fin 2) 𝕂) : D2 v (s, s) * m = m * D2 v (s, s) := by
   refine Units.ext (Matrix.ext fun i j => ?_)
   rw [Units.val_mul, Units.val_mul, D2_apply, coe_diagUnits2]
@@ -1057,9 +987,6 @@ section Ratios
 variable {v : HeightOneSpectrum (𝓞 ℚ)}
 
 local notation "𝕂" => v.adicCompletion ℚ
-
-theorem exp_neg_le_exp_neg {a b : ℤ} (h : b ≤ a) : WithZero.exp (-a) ≤ WithZero.exp (-b) :=
-  WithZero.exp_le_exp.mpr (by omega)
 
 theorem ratio1 {ϖ : 𝕂} (hπ : ϖ ≠ 0) (hϖ : Valued.v ϖ = WithZero.exp (-1 : ℤ)) {N' : ℤ} {n : ℤ × ℤ}
     (hn : N' ≤ n.1) (u : (𝕂)ˣ) (hu : Valued.v (u : 𝕂) = 1) :

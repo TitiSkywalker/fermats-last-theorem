@@ -130,13 +130,6 @@ theorem exists_sub_algebraMap_mem_idealBall {N : Ideal R} (hN : N ≠ ⊥) {x : 
   rw [ha, hxy]
   exact mul_mem_idealBall_right (algebraMap_mem_idealBall hN hnN) hy
 
-theorem isLevelOneMatrix_mono {M N : Ideal R} (hM : M ≠ ⊥) (h : M ≤ N)
-    {m : Matrix (Fin 2) (Fin 2) (FiniteAdeleRing R K)} (hm : IsLevelOneMatrix R K M m) :
-    IsLevelOneMatrix R K N m :=
-  { integral := hm.integral
-    lowerLeft := idealBall_mono hM h hm.lowerLeft
-    lowerRight := idealBall_mono hM h hm.lowerRight }
-
 end General
 
 section SL2

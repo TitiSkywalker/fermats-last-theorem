@@ -80,9 +80,6 @@ def archHom (F : Type) [Field F] [NumberField F] : AdeleRing (𝓞 F) F →+* mi
 theorem archHom_apply (x : AdeleRing (𝓞 F) F) :
     archHom F x = InfiniteAdeleRing.ringEquiv_mixedSpace F x.1 := rfl
 
-theorem continuous_archHom : Continuous (archHom F) :=
-  (NumberField.AdelicBox.continuous_ringEquiv_mixedSpace F).comp continuous_fst
-
 theorem algebraMap_snd (ξ : F) :
     (algebraMap F (AdeleRing (𝓞 F) F) ξ).2 = algebraMap F (FiniteAdeleRing (𝓞 F) F) ξ := rfl
 
@@ -106,19 +103,12 @@ def finMat (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) :
   m.map (sndHom F)
 
 omit [NumberField F] in
-theorem latVec_add (ξ ξ' : Fin 2 → F) : latVec (ξ + ξ') = latVec ξ + latVec ξ' := by
-  funext i; simp [latVec, map_add]
-
-omit [NumberField F] in
 theorem latVec_sub (ξ ξ' : Fin 2 → F) : latVec (ξ - ξ') = latVec ξ - latVec ξ' := by
   funext i; simp [latVec, map_sub]
 
 def pt (t : AdeleRing (𝓞 F) F) (ξ : Fin 2 → F) (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) :
     Fin 2 → AdeleRing (𝓞 F) F :=
   t • Matrix.vecMul (adVec ξ) m
-
-theorem pt_def (t : AdeleRing (𝓞 F) F) (ξ : Fin 2 → F) (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) :
-    pt t ξ m = t • Matrix.vecMul (fun i => algebraMap F (AdeleRing (𝓞 F) F) (ξ i)) m := rfl
 
 theorem arch_reading (t : AdeleRing (𝓞 F) F) (ξ : Fin 2 → F)
     (m : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) :
@@ -173,10 +163,6 @@ theorem norm_vecMul_le (u : Fin 2 → mixedSpace F) (M : Matrix (Fin 2) (Fin 2) 
 def entryBound (m : AdelicGL2 (𝓞 F) F) : ℝ :=
   ∑ i, ∑ j, ∑ w : InfinitePlace F,
     ‖(((m⁻¹ : AdelicGL2 (𝓞 F) F) : Matrix (Fin 2) (Fin 2) (AdeleRing (𝓞 F) F)) i j).1 w‖
-
-theorem entryBound_nonneg (m : AdelicGL2 (𝓞 F) F) : 0 ≤ entryBound m := by
-  unfold entryBound
-  positivity
 
 theorem continuous_entryBound : Continuous (entryBound (F := F)) := by
   unfold entryBound
@@ -621,11 +607,6 @@ theorem finrank_pair : Module.finrank ℝ (Fin 2 → mixedSpace F) = 2 * Module.
     mixedEmbedding.finrank, smul_eq_mul]
 
 def rhs (N : ℕ) (r : ℝ) : ℝ := (1 + r⁻¹ ^ 2) * min 1 (r⁻¹ ^ N)
-
-theorem rhs_nonneg (N : ℕ) {r : ℝ} (hr : 0 < r) : 0 ≤ rhs N r := by
-  unfold rhs
-  have h2 : 0 ≤ min 1 (r⁻¹ ^ N) := le_min zero_le_one (by positivity)
-  positivity
 
 theorem packing_factor_le (n : ℕ) {c : ℝ} (_hc : 0 < c) (N : ℕ) :
     ∃ K₀ : ℝ, 0 ≤ K₀ ∧ ∀ (r : ℝ), 0 < r → ∀ δ : ℝ, 0 < δ → δ ^ n = c * r →

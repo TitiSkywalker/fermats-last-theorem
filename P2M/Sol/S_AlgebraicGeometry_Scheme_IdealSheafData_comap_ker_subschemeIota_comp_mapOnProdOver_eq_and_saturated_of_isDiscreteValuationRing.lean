@@ -44,20 +44,6 @@ theorem isOpenImmersion_specMap_algebraMap :
   haveI := isLocalizationAway_of_irreducible T' hϖ
   exact IsOpenImmersion.of_isLocalization ϖ
 
-omit [IsDiscreteValuationRing O] in
-
-theorem specMap_algebraMap_apply (x : Spec (CommRingCat.of T')) :
-    (Spec.map (CommRingCat.ofHom (algebraMap O T'))).base x = (⊥ : PrimeSpectrum O) := by
-  change PrimeSpectrum.comap (algebraMap O T') x = _
-  ext1
-  rw [PrimeSpectrum.comap_asIdeal]
-  have hx : x.asIdeal = ⊥ := by
-    rcases (Ideal.eq_bot_or_top x.asIdeal) with h | h
-    · exact h
-    · exact absurd h x.2.ne_top
-  rw [hx]
-  exact Ideal.comap_bot_of_injective _ (IsFractionRing.injective O T')
-
 end DVR
 
 end LABody

@@ -150,9 +150,6 @@ theorem valued_sub_one_le_of_mem {v : HeightOneSpectrum (𝓞 K)} {r : 𝓞 K} {
     ← map_sub, valued_coe_int, HeightOneSpectrum.intValuation_le_pow_iff_dvd]
   exact Ideal.dvd_span_singleton.mpr h
 
-theorem principal_snd (k : K) (v : HeightOneSpectrum (𝓞 K)) :
-    (algebraMap K (𝔸K) k).2 v = algebraMap K (v.adicCompletion K) k := rfl
-
 theorem principal_fst (k : K) (w : InfinitePlace K) (hw : w.IsReal) :
     InfinitePlace.Completion.extensionEmbeddingOfIsReal hw ((algebraMap K (𝔸K) k).1 w) =
       InfinitePlace.embedding_of_isReal hw k :=

@@ -93,12 +93,6 @@ def period (γ : CongruenceSubgroup.Gamma0 N) :
     Module.Dual ℂ (CuspForm (CongruenceSubgroup.Gamma0 N) 2) :=
   periodAlong N UpperHalfPlane.I ((γ : SL(2, ℤ)) • UpperHalfPlane.I)
 
-theorem period_apply (γ : CongruenceSubgroup.Gamma0 N) (f : CuspForm (CongruenceSubgroup.Gamma0 N) 2) :
-    period N γ f =
-      ∫ t in (0 : ℝ)..1, f (segmentPath UpperHalfPlane.I ((γ : SL(2, ℤ)) • UpperHalfPlane.I) t) *
-        ((((γ : SL(2, ℤ)) • UpperHalfPlane.I : ℍ) : ℂ) - (UpperHalfPlane.I : ℂ)) :=
-  rfl
-
 def periodLattice : Submodule ℤ (Module.Dual ℂ (CuspForm (CongruenceSubgroup.Gamma0 N) 2)) :=
   Submodule.span ℤ (Set.range (period N))
 
@@ -270,14 +264,6 @@ theorem coe_periodLatticeHeckeEnd_apply (h : PeriodLatticeHeckeStable N) (t : He
     ((periodLatticeHeckeEnd N t x : periodLattice N) : Module.Dual ℂ _) = dualHeckeRep N t x := by
   have e : periodLatticeHeckeEnd N = periodLatticeRestrictHom N h := dif_pos h
   rw [e]; rfl
-
-theorem periodLatticeHeckeEnd_of_not (h : ¬ PeriodLatticeHeckeStable N) (t : HeckeAlg)
-    (x : periodLattice N) :
-    periodLatticeHeckeEnd N t x = MvPolynomial.constantCoeff t • x := by
-  have e : periodLatticeHeckeEnd N = (Int.castRingHom (Module.End ℤ (periodLattice N))).comp
-      (MvPolynomial.eval₂Hom (Int.castRingHom ℤ) (0 : Nat.Primes → ℤ)) := dif_neg h
-  rw [e, RingHom.comp_apply, MvPolynomial.eval₂Hom_zero_apply]
-  simp only [eq_intCast, Int.cast_id, Module.End.intCast_apply]
 
 variable (N)
 

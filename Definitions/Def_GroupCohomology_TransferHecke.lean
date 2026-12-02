@@ -123,14 +123,6 @@ theorem heckeZ1_descends (φ : A →ₗ[k] A) (hφ : IsTwist S₁ S₂ c A φ) (
         refine Finset.sum_congr rfl fun q _ => ?_
         rw [← map_sub, ← map_sub, hff', map_sub φ, hφ]
 
-theorem corFun_add (g g' : S₂ → A) : corFun S₂ A (g + g') = corFun S₂ A g + corFun S₂ A g' := by
-  funext γ
-  simp only [corFun, Pi.add_apply, map_add, Finset.sum_add_distrib]
-
-theorem corFun_smul (r : k) (g : S₂ → A) : corFun S₂ A (r • g) = r • corFun S₂ A g := by
-  funext γ
-  simp only [corFun, Pi.smul_apply, map_smul, Finset.smul_sum]
-
 noncomputable def heckeZ1Lin (φ : A →ₗ[k] A) (hφ : IsTwist S₁ S₂ c A φ) :
     cocycles₁ A →ₗ[k] cocycles₁ A where
   toFun := heckeZ1 S₁ S₂ c A φ hφ
@@ -171,13 +163,6 @@ theorem heckeH1_H1π (φ : A →ₗ[k] A) (hφ : IsTwist S₁ S₂ c A φ) (f : 
       (((H1π A).hom.quotKerEquivOfSurjective (H1π_surjective A)).symm ((H1π A).hom f)) = _
   rw [LinearMap.quotKerEquivOfSurjective_symm_apply, Submodule.liftQ_apply]
   rfl
-
-theorem heckeH1_unique (φ : A →ₗ[k] A) (hφ : IsTwist S₁ S₂ c A φ) (T : H1 A → H1 A)
-    (hT : ∀ f : cocycles₁ A, T (H1π A f) = H1π A (heckeZ1 S₁ S₂ c A φ hφ f)) :
-    T = heckeH1 S₁ S₂ c A φ hφ := by
-  funext x
-  induction x using H1_induction_on with
-  | h f => rw [hT, heckeH1_H1π]
 
 noncomputable def norm0 (φ : A →ₗ[k] A) : A →ₗ[k] A where
   toFun a := ∑ q : Quotient (QuotientGroup.rightRel S₂), A.ρ (rep S₂ q)⁻¹ (φ a)

@@ -16,14 +16,6 @@ theorem algebraMap_A [Algebra A S] [IsScalarTower A A[X] S] (a : A) :
     algebraMap A S a = algebraMap A[X] S (C a) := by
   rw [IsScalarTower.algebraMap_apply A A[X] S, ← Polynomial.C_eq_algebraMap]
 
-theorem apply_algebraMap_eq_eval (χ : S →+* A) (hC : ∀ a, χ (algebraMap A[X] S (C a)) = a)
-    (p : A[X]) : χ (algebraMap A[X] S p) = p.eval (χ (algebraMap A[X] S X)) := by
-  have : χ.comp (algebraMap A[X] S) = evalRingHom (χ (algebraMap A[X] S X)) := by
-    apply Polynomial.ringHom_ext
-    · intro a; simp [hC]
-    · simp
-  exact RingHom.congr_fun this p
-
 theorem mk_algebraMap_eq [Algebra A S] [IsScalarTower A A[X] S] (c : A) (p : A[X]) :
     (Ideal.Quotient.mk (Ideal.span {algebraMap A[X] S X - algebraMap A[X] S (C c)})
         (algebraMap A[X] S p))

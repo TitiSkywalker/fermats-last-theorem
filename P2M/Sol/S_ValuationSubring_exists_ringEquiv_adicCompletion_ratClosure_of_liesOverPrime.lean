@@ -126,9 +126,6 @@ noncomputable def iota : WithVal (wQ A) →+* WithVal A.valuation :=
 
 theorem v_iota (x : WithVal (wQ A)) : Valued.v (iota A x) = Valued.v x := rfl
 
-theorem iota_apply_ofVal (x : WithVal (wQ A)) :
-    (iota A x).ofVal = algebraMap ℚ (AlgebraicClosure ℚ) x.ofVal := rfl
-
 theorem uniformContinuous_iota (hr : r.Prime) (hA : A.LiesOverPrime r) [MulArchimedean A.ValueGroup] :
     UniformContinuous (iota A) := by
   refine uniformContinuous_addMonoidHom_of_continuous (f := (iota A : WithVal (wQ A) →+ WithVal A.valuation)) ?_

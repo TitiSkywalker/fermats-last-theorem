@@ -29,10 +29,6 @@ def E (e : Bool × A) : Matrix (Fin 2) (Fin 2) A :=
 
 def W (l : List (Bool × A)) : Matrix (Fin 2) (Fin 2) A := (l.map E).prod
 
-theorem W_def (l : List (Bool × A)) :
-    W l = (l.map fun e : Bool × A => if e.1 then !![(1 : A), e.2; 0, 1] else !![(1 : A), 0; e.2, 1]).prod :=
-  rfl
-
 @[scoped simp] theorem W_nil : W ([] : List (Bool × A)) = 1 := by simp [W]
 
 @[scoped simp] theorem W_cons (e : Bool × A) (l : List (Bool × A)) : W (e :: l) = E e * W l := by
@@ -92,10 +88,6 @@ theorem map_W {B : Type*} [Ring B] (f : A →+* B) (l : List (Bool × A)) :
     · simp only [E, ↓reduceIte]
       ext i j; fin_cases i <;> fin_cases j <;> simp
 
-theorem inv_map {B : Type*} [Ring B] (f : A →+* B) (l : List (Bool × A)) :
-    inv (l.map fun e => (e.1, f e.2)) = (inv l).map fun e => (e.1, f e.2) := by
-  simp [inv, List.map_reverse, Function.comp_def]
-
 theorem inv_unique {M : Type*} [Monoid M] {x y z : M} (hxy : x * y = 1) (hzx : z * x = 1) : y = z :=
   (left_inv_eq_right_inv hzx hxy).symm
 
@@ -145,13 +137,6 @@ theorem int_W {L : List (Bool × A)} (hL : ∀ e ∈ L, e.2 ∈ S) : ∀ i j, W 
     rw [W_cons]
     exact int_mul S hone hmul (int_E S hone hmul (hL e List.mem_cons_self) e.1)
       (ih fun e' he' => hL e' (List.mem_cons_of_mem _ he'))
-
-omit hone hmul in
-theorem inv_mem_of_forall {L : List (Bool × A)} (hL : ∀ e ∈ L, e.2 ∈ S) : ∀ e ∈ inv L, e.2 ∈ S := by
-  intro e he
-  simp only [inv, List.mem_reverse, List.mem_map] at he
-  obtain ⟨e', he', rfl⟩ := he
-  exact S.neg_mem (hL e' he')
 
 omit hone hmul in
 theorem diag_mulVec (a b : A) (y : Fin 2 → A) :

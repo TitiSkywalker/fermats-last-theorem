@@ -119,36 +119,6 @@ variable (hΔ : (W.map (residue A)).Δ ≠ 0)
 lemma reducePoint_zero : reducePoint hΔ (0 : (W.map A.subtype).toAffine.Point) = 0 :=
   rfl
 
-lemma reducePoint_some_of_mem {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hx : x ∈ A) :
-    reducePoint hΔ (.some x y h) =
-      .some (residue A ⟨x, hx⟩) (residue A ⟨y, Affine.Y_mem_of_X_mem W h.1 hx⟩)
-        (Affine.nonsingular_residue W hΔ h.1) := by
-  simp only [reducePoint]
-  exact dif_pos hx
-
-lemma reducePoint_some_of_notMem {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (hx : x ∉ A) : reducePoint hΔ (.some x y h) = 0 := by
-  simp only [reducePoint]
-  exact dif_neg hx
-
-theorem reducePoint_neg (P : (W.map A.subtype).toAffine.Point) :
-    reducePoint hΔ (-P) = -reducePoint hΔ P := by
-  cases P with
-  | zero => rfl
-  | some x y h =>
-    rw [Affine.Point.neg_some]
-    by_cases hx : x ∈ A
-    · have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-      rw [reducePoint_some_of_mem _ _ hx, reducePoint_some_of_mem _ _ hx,
-        Affine.Point.neg_some]
-      refine some_congr rfl ?_ _ _
-
-      show residue A (W.toAffine.negY ⟨x, hx⟩ ⟨y, hy⟩) = _
-      exact (Affine.map_negY (residue A) (⟨x, hx⟩ : A) (⟨y, hy⟩ : A)).symm
-    · rw [reducePoint_some_of_notMem _ _ hx, reducePoint_some_of_notMem _ _ hx]
-      rfl
-
 section Inertia
 
 open scoped Pointwise
@@ -176,29 +146,6 @@ private theorem _root_.ValuationSubring.residue_smul_eq_of_mem_inertiaSubgroup
     _ = residue A a := by rw [h1]; rfl
 
 p2m_alias "P2MW.S_WeierstrassCurve_exists_reductionKernel_absorbing_inertia.ValuationSubring.residue_smul_eq_of_mem_inertiaSubgroup" "ValuationSubring.residue_smul_eq_of_mem_inertiaSubgroup"
-
-theorem reducePoint_some_apply_of_mem_inertia {σ : L ≃ₐ[K] L}
-    (hσ : σ ∈ A.decompositionSubgroup K)
-    (hσI : (⟨σ, hσ⟩ : A.decompositionSubgroup K) ∈ A.inertiaSubgroup K)
-    {x y : L} (h : (W.map A.subtype).toAffine.Nonsingular x y)
-    (h' : (W.map A.subtype).toAffine.Nonsingular (σ x) (σ y)) :
-    reducePoint hΔ (.some (σ x) (σ y) h') = reducePoint hΔ (.some x y h) := by
-  by_cases hx : x ∈ A
-  · have hy : y ∈ A := Affine.Y_mem_of_X_mem W h.1 hx
-    have hσx : σ x ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hx
-    have hσy : σ y ∈ A := A.smul_mem_of_mem_decompositionSubgroup K hσ hy
-    rw [reducePoint_some_of_mem _ _ hσx, reducePoint_some_of_mem _ _ hx]
-
-    refine some_congr ?_ ?_ _ _
-    · calc residue A (⟨σ x, hσx⟩ : A)
-          = residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • (⟨x, hx⟩ : A)) := rfl
-        _ = residue A (⟨x, hx⟩ : A) := A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI _
-    · calc residue A (⟨σ y, hσy⟩ : A)
-          = residue A ((⟨σ, hσ⟩ : A.decompositionSubgroup K) • (⟨y, hy⟩ : A)) := rfl
-        _ = residue A (⟨y, hy⟩ : A) := A.residue_smul_eq_of_mem_inertiaSubgroup hσ hσI _
-  · have hσx : σ x ∉ A := fun hmem => hx (by
-      simpa using A.smul_mem_of_mem_decompositionSubgroup K (inv_mem hσ) hmem)
-    rw [reducePoint_some_of_notMem _ _ hσx, reducePoint_some_of_notMem _ _ hx]
 
 end Inertia
 
@@ -491,12 +438,6 @@ private theorem _root_.ValuationSubring.one_add_notMem_nonunits {a : L} (ha : a 
 
 p2m_export "ValuationSubring" "one_add_notMem_nonunits"
 
-theorem natCast_mem_nonunits_iff_residue_eq_zero (n : ℕ) :
-    (n : L) ∈ A.nonunits ↔ (n : ResidueField A) = 0 := by
-  have h1 : ((n : A) : L) = (n : L) := by push_cast; rfl
-  have h2 : residue A (n : A) = (n : ResidueField A) := map_natCast (residue A) n
-  rw [← h1, A.coe_mem_nonunits_iff_residue_eq_zero, h2]
-
 end ValuationSubring
 p2m_reactivate "P2MW.S_WeierstrassCurve_exists_reductionKernel_absorbing_inertia.WeierstrassCurve"
 
@@ -765,36 +706,6 @@ theorem secant_slope_identity {x₁ y₁ x₂ y₂ : L}
     + (a1^2*x₁^2*y₁ - a1*a2*x₁^3 + 2*a1*a3*x₁*y₁ - a1*a4*x₁^2 - a1*a6*x₁ - a1*x₁^4
       - a2*a3*x₁^2 + a2*x₁^2*y₁ + a3^2*y₁ - a3*a4*x₁ - a3*a6 - a3*x₁^3 + a4*x₁*y₁ + a6*y₁
       + x₁^3*y₁) * h₂
-
-omit [DecidableEq L] in
-
-theorem tangent_slope_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    -(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁)
-      * ((W.map A.subtype).toAffine.a₁*x₁*y₁ - (W.map A.subtype).toAffine.a₂*x₁^2
-        + 2*(W.map A.subtype).toAffine.a₃*y₁ - 2*(W.map A.subtype).toAffine.a₄*x₁
-        - 3*(W.map A.subtype).toAffine.a₆ + y₁^2) =
-    (y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁))
-      * (3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-        - (W.map A.subtype).toAffine.a₁*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination (3*(W.map A.subtype).toAffine.a₁*y₁ - 6*(W.map A.subtype).toAffine.a₂*x₁
-    - 3*(W.map A.subtype).toAffine.a₄ - 9*x₁^2) * h₁
-
-omit [DecidableEq L] in
-
-theorem tangent_intercept_identity {x₁ y₁ : L}
-    (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁) :
-    y₁*(2*y₁ + (W.map A.subtype).toAffine.a₁*x₁ + (W.map A.subtype).toAffine.a₃)
-        - x₁*(3*x₁^2 + 2*(W.map A.subtype).toAffine.a₂*x₁ + (W.map A.subtype).toAffine.a₄
-            - (W.map A.subtype).toAffine.a₁*y₁) =
-      -(x₁^3 - (W.map A.subtype).toAffine.a₄*x₁ - 2*(W.map A.subtype).toAffine.a₆
-        + (W.map A.subtype).toAffine.a₃*y₁) := by
-  rw [Affine.equation_iff] at h₁
-  linear_combination 2 * h₁
 
 theorem slope_div_intercept_estimate {x₁ y₁ x₂ y₂ τ : L}
     (h₁ : (W.map A.subtype).toAffine.Equation x₁ y₁)
@@ -1397,11 +1308,6 @@ def reductionKernel : AddSubgroup (W.map A.subtype).toAffine.Point where
       exact hP x₁ y₁ h₁ rfl
 
 variable {W}
-
-theorem mem_reductionKernel_iff (Q : (W.map A.subtype).toAffine.Point) :
-    Q ∈ reductionKernel W ↔ ∀ (x y : L) (h : (W.map A.subtype).toAffine.Nonsingular x y),
-      Q = .some x y h → x ∉ A :=
-  Iff.rfl
 
 theorem zero_mem_reductionKernel : (0 : (W.map A.subtype).toAffine.Point) ∈ reductionKernel W :=
   (reductionKernel W).zero_mem

@@ -112,8 +112,6 @@ def vcInvHom : W.toAffine.Point →+ (C • W).toAffine.Point where
   map_zero' := rfl
   map_add' := Affine.Point.vcInvFun_add C W
 
-theorem vcInvHom_apply (P : W.toAffine.Point) : vcInvHom C W P = Affine.Point.vcInvFun C W P := rfl
-
 theorem vcInvHom_injective : Function.Injective (vcInvHom C W) :=
   (Affine.Point.vcFun_rightInverse (C := C) (W := W)).injective
 

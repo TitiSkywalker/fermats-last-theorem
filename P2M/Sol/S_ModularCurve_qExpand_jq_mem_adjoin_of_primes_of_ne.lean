@@ -285,16 +285,6 @@ theorem map_map_specialize {S L E : Type*} [CommRing S] [CommRing L] [CommRing E
   · simp
   · simp [Polynomial.eval₂_X]
 
-theorem map_specialize {L E : Type*} [CommRing L] [CommRing E]
-    (ι : L →+* E) (a : L) (Φ : Polynomial (Polynomial ℤ)) :
-    (Φ.map (eval₂RingHom (Int.castRingHom L) a)).map ι =
-      Φ.map (eval₂RingHom (Int.castRingHom E) (ι a)) := by
-  rw [Polynomial.map_map]
-  congr 1
-  refine Polynomial.ringHom_ext (fun n => ?_) ?_
-  · simp
-  · simp [Polynomial.eval₂_X]
-
 end Key1
 p2m_reactivate "P2MW.S_ModularCurve_qExpand_jq_mem_adjoin_of_primes_of_ne.Key1"
 

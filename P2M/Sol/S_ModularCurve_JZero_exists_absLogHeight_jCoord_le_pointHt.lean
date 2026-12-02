@@ -71,23 +71,6 @@ theorem evalVec_apply (hr : 0 < r) (s : Fin r → F) (v : Place (AlgebraicClosur
   rw [evalVec]
   simp only [dif_pos hr]
 
-theorem evalVec_pivot (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
-    (v : Place (AlgebraicClosure ℚ) F) : evalVec s v (pivotIndex s v hr) = 1 := by
-  rw [evalVec_apply hr, mul_inv_cancel₀ (hs _), Place.evalAt_one]
-
-theorem evalVec_ne_zero (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
-    (v : Place (AlgebraicClosure ℚ) F) : evalVec s v ≠ 0 := by
-  intro h
-  have := congrFun h (pivotIndex s v hr)
-  rw [evalVec_pivot hr s hs v] at this
-  exact one_ne_zero this
-
-theorem ratio_pivot_mem (hr : 0 < r) (s : Fin r → F) (hs : ∀ i, s i ≠ 0)
-    (v : Place (AlgebraicClosure ℚ) F) (i : Fin r) :
-    s i * (s (pivotIndex s v hr))⁻¹ ∈ v.toValuationSubring :=
-  v.mem_toValuationSubring_of_ord_nonneg_alt (mul_ne_zero (hs i) (inv_ne_zero (hs _)))
-    (by rw [v.ord_mul (hs i) (inv_ne_zero (hs _)), v.ord_inv]; linarith [ord_pivot_le hr s v i])
-
 end Pivot
 
 section AbsHeight
@@ -126,113 +109,15 @@ theorem absLogHeight_smul {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure 
     | exact fun h0 => hc (by simpa using congrArg Subtype.val h0)
     | (funext i; apply Subtype.ext; simp [Pi.smul_apply, smul_eq_mul])
 
-theorem absLogHeight_mul_eq_add {ι κ μ : Type} [Fintype ι] [Fintype κ] [Fintype μ]
-    (x : ι → AlgebraicClosure ℚ) (y : κ → AlgebraicClosure ℚ) (hx : x ≠ 0) (hy : y ≠ 0)
-    (e : μ ≃ ι × κ) :
-    absLogHeight (fun m => x (e m).1 * y (e m).2) = absLogHeight x + absLogHeight y := by
-  set E' : IntermediateField ℚ (AlgebraicClosure ℚ) :=
-    IntermediateField.adjoin ℚ (Set.range x ∪ Set.range y) with hE'
-  haveI : FiniteDimensional ℚ E' :=
-    IntermediateField.finiteDimensional_adjoin fun z _ =>
-      ((AlgebraicClosure.isAlgebraic ℚ).isAlgebraic z).isIntegral
-  have hxE : ∀ i, x i ∈ E' := fun i => IntermediateField.subset_adjoin ℚ _ (Or.inl ⟨i, rfl⟩)
-  have hyE : ∀ j, y j ∈ E' := fun j => IntermediateField.subset_adjoin ℚ _ (Or.inr ⟨j, rfl⟩)
-  have hpE : ∀ m, x (e m).1 * y (e m).2 ∈ E' := fun m => mul_mem (hxE _) (hyE _)
-  rw [absLogHeight_eq_of_mem _ E' hpE, absLogHeight_eq_of_mem x E' hxE, absLogHeight_eq_of_mem y E' hyE,
-    ← mul_add]
-  congr 1
-  have hx' : (fun i => (⟨x i, hxE i⟩ : E')) ≠ 0 := by
-    intro h; apply hx; funext i; simpa using congrArg Subtype.val (congrFun h i)
-  have hy' : (fun j => (⟨y j, hyE j⟩ : E')) ≠ 0 := by
-    intro h; apply hy; funext j; simpa using congrArg Subtype.val (congrFun h j)
-  have hfun : (fun m => (⟨x (e m).1 * y (e m).2, hpE m⟩ : E'))
-      = (fun q : ι × κ => (⟨x q.1, hxE q.1⟩ : E') * (⟨y q.2, hyE q.2⟩ : E')) ∘ e := by
-    funext m
-    apply Subtype.ext
-    rfl
-  rw [hfun, Height.logHeight_comp_equiv e, Height.logHeight_fun_mul_eq hx' hy']
-
 end AbsHeight
 
 section Eval
 
 variable {F : Type} [Field F] [Algebra (AlgebraicClosure ℚ) F]
 
-theorem evalAt_add_of_mem (v : Place (AlgebraicClosure ℚ) F) (hv : v.IsRational) {f g : F}
-    (hf : f ∈ v.toValuationSubring) (hg : g ∈ v.toValuationSubring) :
-    v.evalAt (f + g) = v.evalAt f + v.evalAt g := by
-  apply v.algebraMap_residueField_injective
-  rw [map_add, v.algebraMap_evalAt hv (add_mem hf hg), v.algebraMap_evalAt hv hf,
-    v.algebraMap_evalAt hv hg, ← map_add]
-  rfl
-
-theorem smul_mem_of_mem (v : Place (AlgebraicClosure ℚ) F) (a : AlgebraicClosure ℚ) {f : F}
-    (hf : f ∈ v.toValuationSubring) : a • f ∈ v.toValuationSubring := by
-  rw [Algebra.smul_def]
-  exact mul_mem (v.algebraMap_mem' a) hf
-
-theorem evalAt_smul_of_mem (v : Place (AlgebraicClosure ℚ) F) (hv : v.IsRational)
-    (a : AlgebraicClosure ℚ) {f : F} (hf : f ∈ v.toValuationSubring) :
-    v.evalAt (a • f) = a * v.evalAt f := by
-  rw [Algebra.smul_def, v.evalAt_mul_of_mem hv (v.algebraMap_mem' a) hf, v.evalAt_algebraMap_eq]
-
-theorem sum_smul_mem {ι : Type} (S : Finset ι) (v : Place (AlgebraicClosure ℚ) F)
-    (c : ι → AlgebraicClosure ℚ) {f : ι → F} (hf : ∀ i, f i ∈ v.toValuationSubring) :
-    (∑ i ∈ S, c i • f i) ∈ v.toValuationSubring :=
-  sum_mem fun i _ => smul_mem_of_mem v (c i) (hf i)
-
-theorem evalAt_sum_smul_of_mem {ι : Type} (S : Finset ι) (v : Place (AlgebraicClosure ℚ) F)
-    (hv : v.IsRational) (c : ι → AlgebraicClosure ℚ) {f : ι → F}
-    (hf : ∀ i, f i ∈ v.toValuationSubring) :
-    v.evalAt (∑ i ∈ S, c i • f i) = ∑ i ∈ S, c i * v.evalAt (f i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => simp only [Finset.sum_empty]; exact (v.evalAt_algebraMap_eq 0 ▸ by rw [map_zero])
-  | insert a S ha ih =>
-    rw [Finset.sum_insert ha, Finset.sum_insert ha,
-      evalAt_add_of_mem v hv (smul_mem_of_mem v _ (hf a)) (sum_smul_mem S v c hf),
-      evalAt_smul_of_mem v hv _ (hf a), ih]
-
 end Eval
 
 section Linear
-
-theorem absLogHeight_linear_le {ι κ : Type} [Fintype ι] [Fintype κ] [Nonempty ι]
-    (M : κ → ι → AlgebraicClosure ℚ) (x : ι → AlgebraicClosure ℚ) :
-    absLogHeight (fun j => ∑ i, M j i * x i)
-      ≤ Real.log (Fintype.card ι) + absLogHeight (fun q : κ × ι => M q.1 q.2) + absLogHeight x := by
-  set E' : IntermediateField ℚ (AlgebraicClosure ℚ) :=
-    IntermediateField.adjoin ℚ (Set.range x ∪ Set.range (fun q : κ × ι => M q.1 q.2)) with hE'
-  haveI : FiniteDimensional ℚ E' :=
-    IntermediateField.finiteDimensional_adjoin fun z _ =>
-      ((AlgebraicClosure.isAlgebraic ℚ).isAlgebraic z).isIntegral
-  have hxE : ∀ i, x i ∈ E' := fun i => IntermediateField.subset_adjoin ℚ _ (Or.inl ⟨i, rfl⟩)
-  have hME : ∀ q : κ × ι, M q.1 q.2 ∈ E' := fun q => IntermediateField.subset_adjoin ℚ _ (Or.inr ⟨q, rfl⟩)
-  have hyE : ∀ j, (∑ i, M j i * x i) ∈ E' := fun j => sum_mem fun i _ => mul_mem (hME (j, i)) (hxE i)
-  rw [absLogHeight_eq_of_mem _ E' hyE, absLogHeight_eq_of_mem _ E' hME, absLogHeight_eq_of_mem x E' hxE]
-  have hd : (0 : ℝ) < Module.finrank ℚ E' := by exact_mod_cast Module.finrank_pos
-  have hfun : (fun j => (⟨∑ i, M j i * x i, hyE j⟩ : E'))
-      = fun j => ∑ i, (fun q : κ × ι => (⟨M q.1 q.2, hME q⟩ : E')) (j, i) * (⟨x i, hxE i⟩ : E') := by
-    funext j
-    apply Subtype.ext
-    rw [AddSubmonoidClass.coe_finsetSum]
-    simp only [MulMemClass.coe_mul]
-  have key := Height.logHeight_linearMap_apply_le (fun q : κ × ι => (⟨M q.1 q.2, hME q⟩ : E'))
-    (fun i => (⟨x i, hxE i⟩ : E'))
-  rw [NumberField.totalWeight_eq_finrank, Nat.card_eq_fintype_card] at key
-  rw [hfun]
-  have hlog : 0 ≤ Real.log (Fintype.card ι : ℝ) :=
-    Real.log_nonneg (by exact_mod_cast Fintype.card_pos)
-  calc (Module.finrank ℚ E' : ℝ)⁻¹ * Height.logHeight (fun j => ∑ i,
-          (fun q : κ × ι => (⟨M q.1 q.2, hME q⟩ : E')) (j, i) * (⟨x i, hxE i⟩ : E'))
-      ≤ (Module.finrank ℚ E' : ℝ)⁻¹ * ((Module.finrank ℚ E' : ℝ) * Real.log (Fintype.card ι)
-          + Height.logHeight (fun q : κ × ι => (⟨M q.1 q.2, hME q⟩ : E'))
-          + Height.logHeight (fun i => (⟨x i, hxE i⟩ : E'))) :=
-        mul_le_mul_of_nonneg_left key (inv_nonneg.mpr hd.le)
-    _ = Real.log (Fintype.card ι)
-          + (Module.finrank ℚ E' : ℝ)⁻¹ * Height.logHeight (fun q : κ × ι => (⟨M q.1 q.2, hME q⟩ : E'))
-          + (Module.finrank ℚ E' : ℝ)⁻¹ * Height.logHeight (fun i => (⟨x i, hxE i⟩ : E')) := by
-        field_simp
 
 theorem absLogHeight_nonneg {ι : Type} [Fintype ι] (x : ι → AlgebraicClosure ℚ) : 0 ≤ absLogHeight x := by
   haveI := finiteDimensional_adjoin_range x
@@ -245,98 +130,11 @@ section Orders
 
 variable {F : Type} [Field F] [Algebra (AlgebraicClosure ℚ) F]
 
-theorem ord_pivot_eq {r : ℕ} (hr : 0 < r) (f : Fin r → F) (hf : ∀ i, f i ≠ 0)
-    (D : Divisor (AlgebraicClosure ℚ) F) (hfD : ∀ i, f i ∈ riemannRochSpace D)
-    (v : Place (AlgebraicClosure ℚ) F) (hex : ∃ i, v.ord (f i) + D v = 0) :
-    v.ord (f (pivotIndex f v hr)) = -D v := by
-  obtain ⟨i, hi⟩ := hex
-  apply le_antisymm
-  · have := ord_pivot_le hr f v i; linarith
-  · have := (mem_riemannRochSpace_iff.mp (hfD _) v).resolve_left (hf (pivotIndex f v hr)); linarith
-
-theorem exists_ord_add_eq_zero_of_span {a b : ℕ} (s : Fin a → F) (u : Fin b → F) (hu : ∀ j, u j ≠ 0)
-    (D : Divisor (AlgebraicClosure ℚ) F)
-    (hsD : Submodule.span (AlgebraicClosure ℚ) (Set.range s) = riemannRochSpace D)
-    (huD : ∀ j, u j ∈ riemannRochSpace D)
-    (v : Place (AlgebraicClosure ℚ) F) (hbpf : ∃ j, v.ord (u j) + D v = 0) :
-    ∃ i, v.ord (s i) + D v = 0 := by
-  classical
-  by_contra hnone
-  push Not at hnone
-
-  have hsub : ∀ i, s i ∈ riemannRochSpace (D - Finsupp.single v 1) := by
-    intro i
-    rw [mem_riemannRochSpace_iff]
-    intro w
-    rcases eq_or_ne (s i) 0 with h0 | h0
-    · exact Or.inl h0
-    right
-    have hsi : s i ∈ riemannRochSpace D := by rw [← hsD]; exact Submodule.subset_span ⟨i, rfl⟩
-    have hge := (mem_riemannRochSpace_iff.mp hsi w).resolve_left h0
-    rw [Finsupp.sub_apply, Finsupp.single_apply]
-    split_ifs with hvw
-    · subst hvw; have := hnone i; omega
-    · rw [sub_zero]; exact hge
-  have hle : Submodule.span (AlgebraicClosure ℚ) (Set.range s) ≤ riemannRochSpace (D - Finsupp.single v 1) := by
-    rw [Submodule.span_le]; rintro _ ⟨i, rfl⟩; exact hsub i
-  obtain ⟨j, hj⟩ := hbpf
-  have huj : u j ∈ riemannRochSpace (D - Finsupp.single v 1) := by
-    apply hle; rw [hsD]; exact huD j
-  have := (mem_riemannRochSpace_iff.mp huj v).resolve_left (hu j)
-  rw [Finsupp.sub_apply, Finsupp.single_eq_same] at this
-  omega
-
 end Orders
 
 section EasyLin
 
 variable {F : Type} [Field F] [Algebra (AlgebraicClosure ℚ) F] {a b : ℕ}
-
-theorem evalVec_eq_smul_linear (ha : 0 < a) (hb : 0 < b) (s : Fin a → F) (u : Fin b → F)
-    (hs : ∀ i, s i ≠ 0) (hu : ∀ j, u j ≠ 0)
-    (M : Fin b → Fin a → AlgebraicClosure ℚ) (hM : ∀ j, ∑ i, M j i • s i = u j)
-    (v : Place (AlgebraicClosure ℚ) F) (hv : v.IsRational)
-    (hord : v.ord (s (pivotIndex s v ha)) = v.ord (u (pivotIndex u v hb))) :
-    ∃ c : AlgebraicClosure ℚ, c ≠ 0 ∧ evalVec u v = c • fun j => ∑ i, M j i * evalVec s v i := by
-  set k := pivotIndex s v ha with hk
-  set k' := pivotIndex u v hb with hk'
-  have hrs : ∀ i, s i * (s k)⁻¹ ∈ v.toValuationSubring := fun i => ratio_pivot_mem ha s hs v i
-  have hus : ∀ j, u j * (s k)⁻¹ = ∑ i, M j i • (s i * (s k)⁻¹) := by
-    intro j
-    rw [← hM j, Finset.sum_mul]
-    exact Finset.sum_congr rfl fun i _ => by rw [smul_mul_assoc]
-  have hus_mem : ∀ j, u j * (s k)⁻¹ ∈ v.toValuationSubring := fun j => by
-    rw [hus j]; exact sum_smul_mem _ v _ hrs
-
-  set w : F := s k * (u k')⁻¹ with hw
-  have hw0 : w ≠ 0 := mul_ne_zero (hs k) (inv_ne_zero (hu k'))
-  have hword : v.ord w = 0 := by rw [hw, v.ord_mul (hs k) (inv_ne_zero (hu k')), v.ord_inv]; omega
-  have hwmem : w ∈ v.toValuationSubring := v.mem_toValuationSubring_of_ord_nonneg_alt hw0 hword.ge
-  have hwinv : w⁻¹ = u k' * (s k)⁻¹ := by rw [hw, mul_inv, inv_inv, mul_comm]
-  have hwinv_mem : w⁻¹ ∈ v.toValuationSubring := by rw [hwinv]; exact hus_mem k'
-  set c := v.evalAt w with hc
-  have hcne : c ≠ 0 := by
-    intro h0
-    have h1 : v.evalAt (w * w⁻¹) = 1 := by rw [mul_inv_cancel₀ hw0, v.evalAt_one]
-    rw [v.evalAt_mul_of_mem hv hwmem hwinv_mem, ← hc, h0, zero_mul] at h1
-    exact zero_ne_one h1
-  refine ⟨c, hcne, ?_⟩
-  funext j
-  rw [Pi.smul_apply, smul_eq_mul, evalVec_apply hb u v j, ← hk']
-  have hsplit : u j * (u k')⁻¹ = (u j * (s k)⁻¹) * w := by
-    rw [hw]; field_simp [hs k, hu k']
-  rw [hsplit, v.evalAt_mul_of_mem hv (hus_mem j) hwmem, ← hc, hus j, evalAt_sum_smul_of_mem _ v hv _ hrs, mul_comm]
-  congr 1
-  exact Finset.sum_congr rfl fun i _ => by rw [evalVec_apply ha s v i, ← hk]
-
-theorem pointHt_le_of_linear (ha : 0 < a) (hb : 0 < b) (s : Fin a → F) (u : Fin b → F)
-    (M : Fin b → Fin a → AlgebraicClosure ℚ) (v : Place (AlgebraicClosure ℚ) F)
-    {c : AlgebraicClosure ℚ} (hc : c ≠ 0) (hev : evalVec u v = c • fun j => ∑ i, M j i * evalVec s v i) :
-    pointHt u v ≤ Real.log (Fintype.card (Fin a)) + absLogHeight (fun q : Fin b × Fin a => M q.1 q.2) + pointHt s v := by
-  show absLogHeight (evalVec u v) ≤ _ + _ + absLogHeight (evalVec s v)
-  rw [hev, absLogHeight_smul _ hc]
-  haveI : Nonempty (Fin a) := ⟨⟨0, ha⟩⟩
-  exact absLogHeight_linear_le M (evalVec s v)
 
 end EasyLin
 

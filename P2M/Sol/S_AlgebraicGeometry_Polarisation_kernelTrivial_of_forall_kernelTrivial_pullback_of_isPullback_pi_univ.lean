@@ -57,18 +57,6 @@ theorem exists_eval_eq (s : ↥(Spec (CommRingCat.of (∀ i, C i)))) :
   change Θ ((sigmaSpec Rf) ((inv (sigmaSpec Rf)) ((inv Θ) s))) = s
   rw [h1, h2]
 
-theorem isEmpty_of_comp_eval_eq {i₁ i₂ : Fin k} (h : i₁ ≠ i₂) {Z : Scheme.{u}}
-    (a : Z ⟶ Spec (CommRingCat.of (C i₁))) (b : Z ⟶ Spec (CommRingCat.of (C i₂)))
-    (hab : a ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom C i₁)) = b ≫ Spec.map (CommRingCat.ofHom (Pi.evalRingHom C i₂))) :
-    IsEmpty ↥Z := by
-  let Rf : ULift.{u} (Fin k) → CommRingCat.{u} := fun j => CommRingCat.of (C j.down)
-  rw [specMap_eval C i₁, specMap_eval C i₂, ← Category.assoc, ← Category.assoc, cancel_mono] at hab
-  have hab' : (a ≫ Sigma.ι (fun j => Spec (Rf j)) (ULift.up i₁)) ≫ sigmaSpec Rf =
-      (b ≫ Sigma.ι (fun j => Spec (Rf j)) (ULift.up i₂)) ≫ sigmaSpec Rf := by
-    rw [Category.assoc, Category.assoc, ι_sigmaSpec, ι_sigmaSpec]; exact hab
-  rw [cancel_mono] at hab'
-  exact isEmpty_of_commSq_sigmaι_of_ne ⟨hab'⟩ (fun e => h (congrArg ULift.down e))
-
 end PiSpecCover
 p2m_reactivate "P2MW.S_AlgebraicGeometry_Polarisation_kernelTrivial_of_forall_kernelTrivial_pullback_of_isPullback_pi_univ.PiSpecCover"
 

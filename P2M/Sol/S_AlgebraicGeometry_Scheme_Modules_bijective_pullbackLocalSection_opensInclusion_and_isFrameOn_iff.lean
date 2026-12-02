@@ -25,38 +25,5 @@ p2m_open "AlgebraicGeometry.Scheme.Modules AlgebraicGeometry.Scheme AlgebraicGeo
 
 variable {X : Scheme.{u}} (M : X.Modules) (U : X.Opens)
 
-lemma bij (W : X.Opens) (hW : W ≤ U) :
-    Function.Bijective (fun s : Γ(M, W) => pullbackLocalSection U.ι s) :=
-  bijective_unit_app_of_le_opensRange U.ι M W (hW.trans (Scheme.Opens.opensRange_ι U).ge)
-
-lemma app_bij (W : X.Opens) (hW : W ≤ U) : Function.Bijective (fun g : Γ(X, W) => U.ι.app W g) := by
-  haveI := Scheme.Hom.isIso_app U.ι W (hW.trans (Scheme.Opens.opensRange_ι U).ge)
-  exact ConcreteCategory.bijective_of_isIso (U.ι.app W)
-
 end AlgebraicGeometry.Scheme.Modules.G2
 
-theorem solution {X : Scheme.{u}} (M : X.Modules) (U : X.Opens) :
-    Function.Bijective (fun s : Γ(M, U) => Scheme.Modules.pullbackLocalSection U.ι s) ∧
-      ∀ s : Γ(M, U), Scheme.Modules.IsFrameOn (Scheme.Modules.pullbackLocalSection U.ι s) ⊤ ↔
-        Scheme.Modules.IsFrameOn s U := by
-  refine ⟨Scheme.Modules.G2.bij M U U le_rfl, fun s => ⟨fun h => ?_, fun h => ?_⟩⟩
-  ·
-    intro W hWU _
-    have hle : U.ι ⁻¹ᵁ W ≤ U.ι ⁻¹ᵁ U := fun _ hx => hWU hx
-    have h1 : Function.Bijective fun g' : Γ(↑U, U.ι ⁻¹ᵁ W) =>
-        g' • Scheme.Modules.pullbackLocalSection U.ι (M.presheaf.map (homOfLE hWU).op s) := by
-      have h0 := h hle le_top
-      rw [Scheme.Modules.map_homOfLE_pullbackLocalSection U.ι hWU s] at h0
-      exact h0
-    have h2 : (fun g : Γ(X, W) => Scheme.Modules.pullbackLocalSection U.ι (g • M.presheaf.map (homOfLE hWU).op s)) =
-        (fun g' : Γ(↑U, U.ι ⁻¹ᵁ W) => g' • Scheme.Modules.pullbackLocalSection U.ι (M.presheaf.map (homOfLE hWU).op s)) ∘
-          (fun g : Γ(X, W) => U.ι.app W g) := by
-      funext g
-      simp only [Function.comp_apply, Scheme.Modules.pullbackLocalSection_smul]
-    have h3 : Function.Bijective
-        (fun g : Γ(X, W) => Scheme.Modules.pullbackLocalSection U.ι (g • M.presheaf.map (homOfLE hWU).op s)) := by
-      rw [h2]; exact h1.comp (Scheme.Modules.G2.app_bij U W hWU)
-    exact (Function.Bijective.of_comp_iff' (Scheme.Modules.G2.bij M U W hWU)
-      (fun g : Γ(X, W) => g • M.presheaf.map (homOfLE hWU).op s)).1 h3
-  ·
-    exact Scheme.Modules.IsFrameOn.of_inf ((h.pullbackLocalSection U.ι).mono inf_le_right)

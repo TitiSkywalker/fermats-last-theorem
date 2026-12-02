@@ -50,20 +50,6 @@ theorem norm_rayClassChar_apply_eq_one {F : Type} [Field F] [NumberField F] (�
   have : ((χ g : ℂˣ) : ℂ) ^ n = 1 := by rw [← Units.val_pow_eq_pow_val, hpow, Units.val_one]
   exact Complex.norm_eq_one_of_pow_eq_one this hn.ne'
 
-theorem norm_chiPow_eq_one {F : Type} [Field F] [NumberField F] (𝔣 : Ideal (𝓞 F))
-    (η : NarrowRayClassGroup F 𝔣 →* ℂˣ) (i : ℕ) (v : HeightOneSpectrum (𝓞 F)) (hv : ¬ v.asIdeal ∣ 𝔣) :
-    ‖chiPow 𝔣 η i v‖ = 1 := by
-  have h𝔣 : 𝔣 ≠ ⊥ := by
-    rintro rfl
-    exact hv (by rw [← Ideal.zero_eq_bot]; exact dvd_zero _)
-  haveI : Finite (NarrowRayClassGroup F 𝔣) := Deep.NTSupply.finite F h𝔣
-  simp only [chiPow, dif_pos hv]
-  set g := primeClass F 𝔣 v hv
-  have hfin : IsOfFinOrder ((η ^ i) g) := MonoidHom.isOfFinOrder (η ^ i) (isOfFinOrder_of_finite g)
-  obtain ⟨n, hn, hpow⟩ := hfin.exists_pow_eq_one
-  have : (((η ^ i) g : ℂˣ) : ℂ) ^ n = 1 := by rw [← Units.val_pow_eq_pow_val, hpow, Units.val_one]
-  exact Complex.norm_eq_one_of_pow_eq_one this hn.ne'
-
 theorem G0_d₂_pos (K : Type) [Field K] [NumberField K] (c u d₁ d₂ : ℝ) (T : Finset (AdelicGL2 (𝓞 K) K))
     (hcov : CoversModCentre K (⋃ x ∈ T, (· * x) '' centreCutSiegelSet K c u d₁ d₂)) : 0 < d₂ := by
   by_contra hle

@@ -125,9 +125,6 @@ theorem adSer_isLawHom (ε : MvFormalGroup.End X₀.F) : IsLawHom Φ.F Φ.F (adS
 
 def adEnd (ε : MvFormalGroup.End X₀.F) : MvFormalGroup.End Φ.F := (adSer_isLawHom κ X₀ Φ β₀ β₀' hβ₀ hβ₀' ε).toHom
 
-theorem adEnd_toPowerSeries (ε : MvFormalGroup.End X₀.F) :
-    (adEnd κ X₀ Φ β₀ β₀' hβ₀ hβ₀' ε).toPowerSeries = adSer κ X₀ β₀ β₀' ε := rfl
-
 include hβ₀ hβ₀' in
 
 theorem adSer_comm (ε : MvFormalGroup.End X₀.F) (sΦ sY : Series k)

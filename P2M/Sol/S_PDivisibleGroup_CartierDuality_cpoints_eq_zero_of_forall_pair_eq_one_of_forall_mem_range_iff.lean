@@ -140,10 +140,6 @@ include hR hinj in
 theorem oK : OK p R := fun x =>
   ⟨fun hx => norm_coe_le_one p hR ⟨x, hx⟩, fun hx => mem_O_of_norm_le_one p hR hinj hx⟩
 
-theorem norm_coe_p : ‖(p : PadicAlgCl p)‖ = (p : ℝ)⁻¹ := by
-  rw [← map_natCast (algebraMap ℚ_[p] (PadicAlgCl p)) p]
-  exact (PadicAlgCl.norm_extends (p := p) (p : ℚ_[p])).trans (Padic.norm_p (p := p))
-
 include hR hinj in
 
 theorem mem_span_of_algebraMap_mem (k : ℕ) (r : R)

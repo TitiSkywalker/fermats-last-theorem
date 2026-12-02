@@ -56,9 +56,6 @@ theorem idx_ne_zero (p : HeightOneSpectrum (𝓞 K) × ℕ) : idx p ≠ 0 :=
 scoped instance isEmpty_fib_zero : IsEmpty (Fib K 0) :=
   ⟨fun q => idx_ne_zero q.1 (idx_eq_of_fib q)⟩
 
-theorem ne_zero_of_fib {n : ℕ} (q : Fib K n) : n ≠ 0 := by
-  rw [← idx_eq_of_fib q]; exact idx_ne_zero q.1
-
 theorem rpow_pow_eq_of_fib {n : ℕ} (q : Fib K n) (σ : ℝ) :
     (((nrm q.1.1 : ℕ) : ℝ) ^ (-σ)) ^ q.1.2 = ((n : ℕ) : ℝ) ^ (-σ) := by
   rw [Real.rpow_pow_comm (Nat.cast_nonneg _), ← Nat.cast_pow, idx_eq_of_fib q]
@@ -79,9 +76,6 @@ variable (c : HeightOneSpectrum (𝓞 K) → ℕ → ℝ)
 
 def H (σ : ℝ) (p : HeightOneSpectrum (𝓞 K) × ℕ) : ℝ :=
   c p.1 p.2 * (((nrm p.1 : ℕ) : ℝ) ^ (-σ)) ^ p.2
-
-theorem H_apply (σ : ℝ) (v : HeightOneSpectrum (𝓞 K)) (m : ℕ) :
-    H c σ (v, m) = c v m * (((nrm v : ℕ) : ℝ) ^ (-σ)) ^ m := rfl
 
 variable {c}
 variable (hc0 : ∀ v : HeightOneSpectrum (𝓞 K), c v 0 = 0)

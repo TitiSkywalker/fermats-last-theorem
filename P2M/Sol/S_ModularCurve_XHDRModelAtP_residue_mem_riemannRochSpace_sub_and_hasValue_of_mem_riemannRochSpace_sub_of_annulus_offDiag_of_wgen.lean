@@ -125,16 +125,6 @@ theorem mapDomain_filter_apply_eq_sum [DecidableEq β] (r : α → β) (P : α �
     have : X a = 0 := Finsupp.notMem_support_iff.mp ha
     simp [this]
 
-theorem mapDomain_apply_eq_sum [DecidableEq β] (r : α → β) (X : α →₀ ℤ) (w : β) (U : Finset α) (hU : X.support ⊆ U) :
-    Finsupp.mapDomain r X w = ∑ a ∈ U, if r a = w then X a else 0 := by
-  classical
-  rw [Finsupp.mapDomain, Finsupp.sum_apply, Finsupp.sum]
-  simp only [Finsupp.single_apply]
-  rw [← Finset.sum_subset hU]
-  · intro a _ ha
-    have : X a = 0 := Finsupp.notMem_support_iff.mp ha
-    simp [this]
-
 end MapDom
 
 section RP
@@ -163,10 +153,6 @@ theorem residue_add' (R : RegularProlongation A F Fbar) {f g : F} (hf : f ∈ R.
 theorem residue_sub' (R : RegularProlongation A F Fbar) {f g : F} (hf : f ∈ R.integers) (hg : g ∈ R.integers) :
     R.residue ⟨f - g, sub_mem hf hg⟩ = R.residue ⟨f, hf⟩ - R.residue ⟨g, hg⟩ := by
   rw [← map_sub]; rfl
-
-theorem residue_pow' (R : RegularProlongation A F Fbar) {f : F} (hf : f ∈ R.integers) (n : ℕ) :
-    R.residue ⟨f ^ n, pow_mem hf n⟩ = R.residue ⟨f, hf⟩ ^ n := by
-  rw [← map_pow]; rfl
 
 theorem residue_one' (R : RegularProlongation A F Fbar) : R.residue ⟨1, one_mem _⟩ = 1 := by
   rw [← map_one R.residue]; rfl
@@ -259,9 +245,6 @@ theorem hasValue_param (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) : 
 
 theorem ord_param (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) : P.ord An.param = 0 :=
   (hasValue_param An hP).ord_eq_zero (valuation_evalAt_param An hP).2.2
-
-theorem param_ne_zero (An : Annulus A F) {P : Place L F} (hP : P ∈ An.dom) : An.param ≠ 0 :=
-  (hasValue_param An hP).ne_zero (valuation_evalAt_param An hP).2.2
 
 theorem ord_param_sub_evalAt_of_ne (An : Annulus A F) {V V' : Place L F} (hV : V ∈ An.dom) (hV' : V' ∈ An.dom) (h : V ≠ V') :
     V.ord (An.param - algebraMap L F (V'.evalAt An.param)) = 0 := by
@@ -492,19 +475,6 @@ end Signs2
 section HV
 variable {K F : Type*} [Field K] [Field F] [Algebra K F]
 
-theorem hasValue_add {v : Place K F} {g g' : F} {a a' : K} (h : v.HasValue g a) (h' : v.HasValue g' a') :
-    v.HasValue (g + g') (a + a') := by
-  obtain ⟨hg, hr⟩ := h
-  obtain ⟨hg', hr'⟩ := h'
-  refine ⟨add_mem hg hg', ?_⟩
-  have hx : (⟨g + g', add_mem hg hg'⟩ : v.toValuationSubring) = ⟨g, hg⟩ + ⟨g', hg'⟩ := rfl
-  rw [hx, map_add, hr, hr', map_add]
-
-theorem hasValue_smul {v : Place K F} {g : F} {a : K} (c : K) (h : v.HasValue g a) :
-    v.HasValue (c • g) (c * a) := by
-  rw [Algebra.smul_def]
-  exact (v.hasValue_algebraMap c).mul h
-
 theorem hasValue_zero (v : Place K F) : v.HasValue (0 : F) 0 := by
   simpa using v.hasValue_algebraMap (0 : K)
 
@@ -558,23 +528,6 @@ theorem fixed_of_mem_ssNodePairs
   ·
     rw [ht1, hFF, hδ, hcancel]
   · rw [hδ, hcomm, hFF, hcancel]
-
-include hpM2 in
-omit [NeZero M] in
-
-theorem eq_of_frob_eq_of_mem_ssPlaces
-    (y y' : Place (ResidueField ↥A) (JHNeronObjectAtP.Fbar p M H hpM (ResidueField ↥A)))
-    (hy : y ∈ ssPlacesQExp (ResidueField ↥A) (JHNeronObjectAtP.ΓN p M H hpM) p)
-    (hy' : y' ∈ ssPlacesQExp (ResidueField ↥A) (JHNeronObjectAtP.ΓN p M H hpM) p)
-    (pb : (ZMod (M / p))ˣ) (hpb : ((pb : (ZMod (M / p))ˣ) : ZMod (M / p)) = (p : ZMod (M / p)))
-    (h : qExpFrobeniusPlaceModL (ResidueField ↥A) (JHNeronObjectAtP.ΓN p M H hpM) p y =
-      qExpFrobeniusPlaceModL (ResidueField ↥A) (JHNeronObjectAtP.ΓN p M H hpM) p y') : y = y' := by
-  have hpN := not_dvd_div p M hpM hpM2
-  have hFF := (ModularCurve.diamondActionModL_smul_mem_ssPlacesQExp_iff_and_qExpFrobeniusPlaceModL_qExpFrobeniusPlaceModL_eq_smul
-    (ResidueField ↥A) p (M / p) hpN (infSubgroup p M H hpM)).2 pb⁻¹ (by rw [← hpb, Units.inv_mul])
-  have h2 := congrArg (qExpFrobeniusPlaceModL (ResidueField ↥A) (JHNeronObjectAtP.ΓN p M H hpM) p) h
-  rw [hFF y hy, hFF y' hy'] at h2
-  exact smul_left_cancel _ h2
 
 include hpM2 hδ in
 omit [NeZero M] in

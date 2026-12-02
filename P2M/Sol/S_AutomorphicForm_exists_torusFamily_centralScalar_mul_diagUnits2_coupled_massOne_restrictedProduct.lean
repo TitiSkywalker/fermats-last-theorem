@@ -209,8 +209,6 @@ def evalCME (M : Type) [Group M] [TopologicalSpace M] : (Unit → M) ≃ₜ* M :
     continuous_toFun := continuous_apply ()
     continuous_invFun := continuous_pi fun _ => continuous_id }
 
-theorem evalCME_apply (M : Type) [Group M] [TopologicalSpace M] (y : Unit → M) : evalCME M y = y () := rfl
-
 theorem perClass (γ : GL (Fin 2) (AdeleRing (𝓞 K) K)) (τ : Measure (Subgroup.centralizer ({γ} : Set (GL (Fin 2) (AdeleRing (𝓞 K) K))))) [τ.IsHaarMeasure] :
     ∃ (τA : Measure (Subgroup.centralizer ({AdelicLevel.glArch (𝓞 K) K γ} : Set (GL (Fin 2) (InfiniteAdeleRing K))))) (τF : ∀ v : HeightOneSpectrum (𝓞 K), Measure (AutomorphicForm.localCentralizer K v (AdelicLevel.finComponent (𝓞 K) K v (AdelicLevel.glFin (𝓞 K) K γ)))),
       τA.IsHaarMeasure ∧ (∀ v, (τF v).IsHaarMeasure) ∧

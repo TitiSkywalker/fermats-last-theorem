@@ -25,62 +25,7 @@ variable {T : Type} [CommRing T]
 abbrev cZ (V : WeierstrassCurve T) : T →+* ZChartRing V.toProjective :=
   (fromZeroRingHom (projModelGradingCR V.toProjective) _).comp (algebraMap T (projModelGradingCR V.toProjective 0))
 
-abbrev cY (V : WeierstrassCurve T) : T →+* OriginChartRing V.toProjective :=
-  (fromZeroRingHom (projModelGradingCR V.toProjective) _).comp (algebraMap T (projModelGradingCR V.toProjective 0))
-
 abbrev ofPS (T : Type) [CommRing T] : PowerSeries T →+* LaurentSeries T := HahnSeries.ofPowerSeries ℤ T
-
-theorem formalW_eq_X_pow_three_mul (V : WeierstrassCurve T) :
-    ∃ v : PowerSeries T, V.formalW = PowerSeries.X ^ 3 * v ∧ PowerSeries.constantCoeff v = 1 := by
-  obtain ⟨v, hv⟩ := V.isUnit_wUnitFactor.exists_right_inv
-  refine ⟨v, ?_, ?_⟩
-  · calc V.formalW = V.formalW * (V.wUnitFactor * v) := by rw [hv, mul_one]
-      _ = PowerSeries.X ^ 3 * v := by rw [← mul_assoc, V.formalW_mul_wUnitFactor]
-  · have h := congrArg PowerSeries.constantCoeff hv
-    rwa [map_mul, V.constantCoeff_wUnitFactor, one_mul, map_one] at h
-
-theorem zChart_ringHom_ext (V : WeierstrassCurve T) {B : Type} [CommRing B]
-    (g₁ g₂ : ZChartRing V.toProjective →+* B) (h0 : g₁.comp (cZ V) = g₂.comp (cZ V))
-    (hx : g₁ (xOverZ V.toProjective) = g₂ (xOverZ V.toProjective))
-    (hy : g₁ (yOverZ V.toProjective) = g₂ (yOverZ V.toProjective)) : g₁ = g₂ := by
-  classical
-  obtain ⟨f, hbij, hcomp, hmk⟩ := WeierstrassProjModel.exists_zChartAway_equiv_coordinateRing V.toProjective
-  let e := RingEquiv.ofBijective f hbij
-  have hx' : e.symm (Ideal.Quotient.mk _ (Polynomial.C Polynomial.X)) = xOverZ V.toProjective := by
-    apply e.injective
-    rw [RingEquiv.apply_symm_apply]
-    have := hmk 1 (MvPolynomial.X 0)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 0))
-    simp only [MvPolynomial.aeval_X, Matrix.cons_val_zero] at this
-    exact this.symm
-  have hy' : e.symm (Ideal.Quotient.mk _ Polynomial.X) = yOverZ V.toProjective := by
-    apply e.injective
-    rw [RingEquiv.apply_symm_apply]
-    have := hmk 1 (MvPolynomial.X 1)
-      ((MvPolynomial.mem_homogeneousSubmodule _ _).mpr (by simpa using MvPolynomial.isHomogeneous_X T 1))
-    simp only [MvPolynomial.aeval_X, Matrix.cons_val_one] at this
-    exact this.symm
-  have hr : ∀ r : T, e.symm (Ideal.Quotient.mk _ (Polynomial.C (Polynomial.C r))) = cZ V r := by
-    intro r
-    apply e.injective
-    rw [RingEquiv.apply_symm_apply]
-    exact (RingHom.congr_fun hcomp r).symm
-  suffices h : (g₁.comp e.symm.toRingHom).comp (Ideal.Quotient.mk _) =
-      (g₂.comp e.symm.toRingHom).comp (Ideal.Quotient.mk _) by
-    have h' : g₁.comp e.symm.toRingHom = g₂.comp e.symm.toRingHom := Ideal.Quotient.ringHom_ext h
-    ext a
-    have := RingHom.congr_fun h' (e a)
-    rwa [RingHom.comp_apply, RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
-      RingEquiv.symm_apply_apply] at this
-  apply Polynomial.ringHom_ext'
-  · apply Polynomial.ringHom_ext'
-    · ext r
-      simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hr]
-      exact RingHom.congr_fun h0 r
-    · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hx']
-      exact hx
-  · simp only [RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe, hy']
-    exact hy
 
 section laurent
 variable (V : WeierstrassCurve T)
@@ -215,39 +160,6 @@ theorem laurentEmbedding_mul_formalW (lam : ZChartRing V.toProjective →+* Laur
       _ = HahnSeries.single (1 : ℤ) (1 : T) := by rw [single_one_mul_single_neg_one, one_pow, mul_one]
   · rw [hy, neg_mul, mul_comm, ← mul_assoc, hFU, single_one_pow_three_mul_single_neg_three]
 
-theorem exists_laurentEmbedding (Φ : OriginChartRing V.toProjective →+* PowerSeries T)
-    (hΦc : ∀ t, Φ (cY V t) = PowerSeries.C t) (hΦx : Φ (xOverY V.toProjective) = -PowerSeries.X)
-    (hΦz : Φ (zOverY V.toProjective) = -V.formalW) :
-    ∃ lam : ZChartRing V.toProjective →+* LaurentSeries T,
-      (∀ t, lam (cZ V t) = HahnSeries.C t) ∧
-      lam (xOverZ V.toProjective) * ofPS T (Φ (zOverY V.toProjective)) = ofPS T (Φ (xOverY V.toProjective)) ∧
-      lam (yOverZ V.toProjective) * ofPS T (Φ (zOverY V.toProjective)) = 1 := by
-  obtain ⟨lam, hc, hx, hy⟩ := exists_laurentEmbedding_core V
-  obtain ⟨h1, h2⟩ := laurentEmbedding_mul_formalW V lam hx hy
-  refine ⟨lam, hc, ?_, ?_⟩
-  · rw [hΦz, hΦx, map_neg, map_neg, mul_neg, h1]
-  · rw [hΦz, map_neg, mul_neg, h2, neg_neg]
-
-theorem laurentEmbedding_unique (Φ : OriginChartRing V.toProjective →+* PowerSeries T)
-    (hΦz : Φ (zOverY V.toProjective) = -V.formalW)
-    (lam lam' : ZChartRing V.toProjective →+* LaurentSeries T)
-    (hc : ∀ t, lam (cZ V t) = HahnSeries.C t)
-    (hx : lam (xOverZ V.toProjective) * ofPS T (Φ (zOverY V.toProjective)) = ofPS T (Φ (xOverY V.toProjective)))
-    (hy : lam (yOverZ V.toProjective) * ofPS T (Φ (zOverY V.toProjective)) = 1)
-    (hc' : ∀ t, lam' (cZ V t) = HahnSeries.C t)
-    (hx' : lam' (xOverZ V.toProjective) * ofPS T (Φ (zOverY V.toProjective)) = ofPS T (Φ (xOverY V.toProjective)))
-    (hy' : lam' (yOverZ V.toProjective) * ofPS T (Φ (zOverY V.toProjective)) = 1) : lam = lam' := by
-
-  have hunit : IsUnit (ofPS T (Φ (zOverY V.toProjective))) := by
-    rw [hΦz, map_neg, IsUnit.neg_iff]
-    refine isUnit_iff_exists_inv.mpr ⟨ofPS T V.wUnitFactor * HahnSeries.single (-3 : ℤ) (1 : T), ?_⟩
-    rw [← mul_assoc, ← map_mul, V.formalW_mul_wUnitFactor, map_pow, HahnSeries.ofPowerSeries_X,
-      single_one_pow_three_mul_single_neg_three]
-  apply zChart_ringHom_ext V
-  · exact RingHom.ext fun t => (hc t).trans (hc' t).symm
-  · exact hunit.mul_right_cancel (hx.trans hx'.symm)
-  · exact hunit.mul_right_cancel (hy.trans hy'.symm)
-
 end embed
 
 section lead
@@ -258,27 +170,6 @@ theorem coeff_ofPS_mul_single (g : PowerSeries T) (k n : ℤ) :
       if n - k < 0 then 0 else PowerSeries.coeff (n - k).natAbs g := by
   rw [HahnSeries.coeff_mul_single, mul_one]
   exact PowerSeries.coeff_coe g (n - k)
-
-theorem laurentEmbedding_lead (lam : ZChartRing V.toProjective →+* LaurentSeries T)
-    (hx : lam (xOverZ V.toProjective) = ofPS T V.wUnitFactor * HahnSeries.single (-2 : ℤ) (1 : T))
-    (hy : lam (yOverZ V.toProjective) = -(ofPS T V.wUnitFactor * HahnSeries.single (-3 : ℤ) (1 : T))) :
-    (∀ n : ℤ, n < -2 → (lam (xOverZ V.toProjective)).coeff n = 0) ∧
-      (lam (xOverZ V.toProjective)).coeff (-2) = 1 ∧
-      (∀ n : ℤ, n < -3 → (lam (yOverZ V.toProjective)).coeff n = 0) ∧
-      (lam (yOverZ V.toProjective)).coeff (-3) = -1 := by
-  have h0 : PowerSeries.coeff 0 V.wUnitFactor = 1 := by
-    rw [PowerSeries.coeff_zero_eq_constantCoeff_apply]; exact V.constantCoeff_wUnitFactor
-  refine ⟨?_, ?_, ?_, ?_⟩
-  · intro n hn
-    rw [hx, coeff_ofPS_mul_single, if_pos (by omega)]
-  · rw [hx, coeff_ofPS_mul_single, if_neg (by norm_num)]
-    norm_num
-    exact V.constantCoeff_wUnitFactor
-  · intro n hn
-    rw [hy, HahnSeries.coeff_neg, coeff_ofPS_mul_single, if_pos (by omega), neg_zero]
-  · rw [hy, HahnSeries.coeff_neg, coeff_ofPS_mul_single, if_neg (by norm_num)]
-    norm_num
-    exact V.constantCoeff_wUnitFactor
 
 end lead
 
@@ -294,12 +185,6 @@ theorem coeff_single_neg_mul_ofPS (k : ℕ) (γ : PowerSeries T) :
   · rw [mul_comm, coeff_ofPS_mul_single, if_neg (by omega), ← PowerSeries.coeff_zero_eq_constantCoeff_apply]
     congr 1
     simp
-
-theorem isUnit_ofPS_X : IsUnit (ofPS T PowerSeries.X) := by
-  rw [HahnSeries.ofPowerSeries_X]
-  exact isUnit_iff_exists_inv.mpr ⟨HahnSeries.single (-1 : ℤ) (1 : T), single_one_mul_single_neg_one⟩
-
-theorem isUnit_ofPS_of_isUnit {f : PowerSeries T} (hf : IsUnit f) : IsUnit (ofPS T f) := hf.map _
 
 theorem exists_ringEquiv_zChartRing_coordinateRing :
     ∃ e : ZChartRing V.toProjective ≃+* (Polynomial (Polynomial T) ⧸ Ideal.span {WeierstrassCurve.Affine.polynomial V.toAffine}),
@@ -371,13 +256,6 @@ theorem single_mul_eval₂_xL (u : PowerSeries T) (hu : PowerSeries.constantCoef
       have : 2 * (d - i) ≠ 0 := by omega
       simp [this]
     · intro h; exact absurd (Finset.mem_range.mpr (Nat.lt_succ_self d)) h
-
-theorem coeff_neg_of_single_mul_eq_ofPS {N : ℕ} {f : LaurentSeries T} {G : PowerSeries T}
-    (h : HahnSeries.single (N : ℤ) (1 : T) * f = ofPS T G) : f.coeff (-(N : ℤ)) = PowerSeries.constantCoeff G := by
-  have := congrArg (fun g : LaurentSeries T => g.coeff 0) h
-  rw [show (0 : ℤ) = -(N : ℤ) + N by ring, HahnSeries.coeff_single_mul_add, one_mul] at this
-  rw [this, show -(N : ℤ) + N = ((0 : ℕ) : ℤ) by simp, HahnSeries.ofPowerSeries_apply_coeff,
-    PowerSeries.coeff_zero_eq_constantCoeff_apply]
 
 end filtration
 
@@ -470,10 +348,6 @@ abbrev Ex (u : PowerSeries T) (p : Polynomial T) : LaurentSeries T :=
   Polynomial.eval₂ (HahnSeries.C : T →+* LaurentSeries T) (ofPS T u * HahnSeries.single (-2 : ℤ) (1 : T)) p
 
 abbrev yLs (u : PowerSeries T) : LaurentSeries T := -(ofPS T u * HahnSeries.single (-3 : ℤ) (1 : T))
-
-theorem single_nat_eq_ofPS_X_pow (k : ℕ) :
-    (HahnSeries.single (k : ℤ) (1 : T) : LaurentSeries T) = ofPS T (PowerSeries.X ^ k) := by
-  rw [map_pow, HahnSeries.ofPowerSeries_X, HahnSeries.single_pow, one_pow]; simp
 
 theorem coeff_even (u : PowerSeries T) (hu : PowerSeries.constantCoeff u = 1) (p q : Polynomial T) (m : ℕ)
     (hp : p.natDegree ≤ m) (hq : q = 0 ∨ q.natDegree + 2 ≤ m) :

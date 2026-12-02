@@ -63,10 +63,6 @@ def toField (B : ValuationSubring (AlgebraicClosure ℚ)) (K' : IntermediateFiel
   map_zero' := rfl
   map_add' _ _ := rfl
 
-theorem toField_apply_coe (B : ValuationSubring (AlgebraicClosure ℚ)) (K' : IntermediateField ℚ (AlgebraicClosure ℚ))
-    (x : ↥(B.toSubring ⊓ K'.toSubring)) : ((toField B K' x : ↥K') : AlgebraicClosure ℚ) = (x : AlgebraicClosure ℚ) :=
-  rfl
-
 theorem toField_injective (B : ValuationSubring (AlgebraicClosure ℚ)) (K' : IntermediateField ℚ (AlgebraicClosure ℚ)) :
     Function.Injective (toField B K') := by
   intro x y h
@@ -231,15 +227,6 @@ variable {S₀ S₁ : Type} [CommRing S₀] [CommRing S₁] (ι : S₀ →+* S�
       (L₀.mul (t' ≫ Spec.map (CommRingCat.ofHom ι))
         ⟨x.1 ≫ gP, by rw [Category.assoc, hgP.w, ← Category.assoc, x.2]⟩
         ⟨y.1 ≫ gP, by rw [Category.assoc, hgP.w, ← Category.assoc, y.2]⟩).1)
-
-include hmulP in
-
-theorem isCommutative_of_isPullback (hc₀ : L₀.IsCommutative) : LP.IsCommutative := by
-  intro T t' x y
-  apply Subtype.ext
-  apply hgP.hom_ext
-  · rw [hmulP, hmulP, hc₀.mul_comm]
-  · rw [(LP.mul t' x y).2, (LP.mul t' y x).2]
 
 theorem abelianSchemePropertyBundle_of_iso {R : Type} [CommRing R] {X Q : Scheme.{0}}
     {fX : X ⟶ Spec (CommRingCat.of R)} {fQ : Q ⟶ Spec (CommRingCat.of R)}
@@ -761,8 +748,6 @@ abbrev FiniteLevel.field (i : FiniteLevel K' Z) : IntermediateField ℚ (Algebra
 theorem FiniteLevel.monotone_field : Monotone (FiniteLevel.field K' Z) := fun _ _ h => h
 
 theorem FiniteLevel.field_le (i : FiniteLevel K' Z) : FiniteLevel.field K' Z i ≤ Z := i.2.2.1
-
-theorem FiniteLevel.le_field (i : FiniteLevel K' Z) : K' ≤ FiniteLevel.field K' Z i := i.2.1
 
 scoped instance FiniteLevel.finiteDimensional_field (i : FiniteLevel K' Z) : FiniteDimensional ℚ ↥(FiniteLevel.field K' Z i) :=
   i.2.2.2

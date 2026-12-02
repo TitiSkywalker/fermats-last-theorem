@@ -75,9 +75,6 @@ def Y (g : AdelicGL 3 (𝓞 ℚ) ℚ) (ξ : Fin 3 → ℚ) (i : Fin 3) : ℝ :=
 def Z (g : AdelicGL 3 (𝓞 ℚ) ℚ) (ξ : Fin 3 → ℚ) (i : Fin 3) : 𝔸f :=
   fin (Matrix.vecMul (adelicDiag ξ) (g : Matrix (Fin 3) (Fin 3) 𝔸) i)
 
-theorem Z_apply (g : AdelicGL 3 (𝓞 ℚ) ℚ) (ξ : Fin 3 → ℚ) (i : Fin 3) :
-    Z g ξ i = (Matrix.vecMul (adelicDiag ξ) (g : Matrix (Fin 3) (Fin 3) 𝔸) i).2 := rfl
-
 theorem adelicDiag_sub (ξ ξ' : Fin 3 → ℚ) : adelicDiag (ξ - ξ') = adelicDiag ξ - adelicDiag ξ' := by
   funext i
   simp [adelicDiag]

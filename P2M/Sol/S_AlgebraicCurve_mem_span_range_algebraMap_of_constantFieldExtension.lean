@@ -61,10 +61,6 @@ theorem ord_algebraMap (a : k) : w.ord (algebraMap k L a) = 0 := by
   exact ord_eq_zero_of_mem_of_inv_mem w (w.algebraMap_mem' a)
     (by rw [← map_inv₀]; exact w.algebraMap_mem' a⁻¹)
 
-theorem irreducible_coe_ne_zero {π : w.toValuationSubring} (hπ : Irreducible π) : (π : L) ≠ 0 := by
-  intro h
-  exact hπ.ne_zero (by exact_mod_cast h)
-
 theorem ord_coe_isUnit {X : w.toValuationSubring} (h : IsUnit X) : w.ord (X : L) = 0 := by
   obtain ⟨u, rfl⟩ := h
   exact w.ord_coe_unit u
@@ -93,12 +89,6 @@ theorem ord_algebraMap_add_eq_zero {a : k} (ha : a ≠ 0) {f : L} (hf : 0 < w.or
     mem_maximalIdeal_of_ord_pos w (by simpa using hf)
   have h := ord_coe_isUnit w (isUnit_add_of_mem_maximalIdeal w hX hY)
   simpa using h
-
-theorem ord_mul_of_ord_eq_zero {f g : L} (hf : w.ord f = 0) (hf0 : f ≠ 0) :
-    w.ord (f * g) = w.ord g := by
-  rcases eq_or_ne g 0 with rfl | hg
-  · simp
-  rw [w.ord_mul hf0 hg, hf, zero_add]
 
 theorem exists_sub_algebraMap_mem_maximalIdeal [IsAlgClosed k] [IsCurveOver k L]
     (X : w.toValuationSubring) :

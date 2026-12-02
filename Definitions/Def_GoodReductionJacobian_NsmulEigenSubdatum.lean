@@ -63,17 +63,6 @@ theorem nsmulConst_def (U : A.Opens) (r : R) :
     L.nsmulConst n U r = ((L.schemeNsmul n ≫ f).appLE ⊤ ((L.schemeNsmul n) ⁻¹ᵁ U) le_top).hom
       ((Scheme.ΓSpecIso (.of R)).inv.hom r) := rfl
 
-theorem pushforwardUnit_smul_eq (U : A.Opens) (r : R)
-    (s : (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U) :
-    r • s = (show (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U from
-      L.nsmulConst n U r * (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s)) := rfl
-
-theorem pushforwardUnit_sections_smul_eq (U : A.Opens) (a : Γ(A, U))
-    (s : (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U) :
-    a • s = (show (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).obj U from
-      ((L.schemeNsmul n).appLE U ((L.schemeNsmul n) ⁻¹ᵁ U) le_rfl).hom a *
-        (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s)) := rfl
-
 theorem map_nsmulConst {U U' : A.Opens} (h : U ≤ U') (r : R) :
     (A.presheaf.map (homOfLE ((Opens.map (L.schemeNsmul n).base).monotone h)).op).hom (L.nsmulConst n U' r) =
       L.nsmulConst n U r :=
@@ -168,12 +157,6 @@ def eigenSubdatum : OModulePresheaf f where
 @[simp] theorem eigenSubdatum_obj (U : A.Opens) :
     (L.eigenSubdatum n hG χ).obj U = L.eigenSubmodule n hG χ U := rfl
 
-theorem eigenSubdatum_res_coe {U U' : A.Opens} (h : U ≤ U') (s : (L.eigenSubdatum n hG χ).obj U') :
-    ((L.eigenSubdatum n hG χ).res h s).1 = (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)).res h s.1 := rfl
-
-theorem eigenSubdatum_smul_coe (U : A.Opens) (a : Γ(A, U)) (s : (L.eigenSubdatum n hG χ).obj U) :
-    (a • s).1 = a • s.1 := rfl
-
 def eigenInclusion :
     OModulePresheaf.Hom (L.eigenSubdatum n hG χ) (OModulePresheaf.pushforwardUnit f (L.schemeNsmul n)) where
   app U := (L.eigenSubmodule n hG χ U).subtype
@@ -182,9 +165,6 @@ def eigenInclusion :
 
 @[simp] theorem eigenInclusion_app (U : A.Opens) (s : (L.eigenSubdatum n hG χ).obj U) :
     (L.eigenInclusion n hG χ).app U s = s.1 := rfl
-
-theorem eigenInclusion_injective (U : A.Opens) : Function.Injective ((L.eigenInclusion n hG χ).app U) :=
-  Subtype.val_injective
 
 theorem IsEigensection.mul {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R} {U : A.Opens}
     {s t : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)} (hs : L.IsEigensection n hG χ U s) (ht : L.IsEigensection n hG ψ U t) :
@@ -214,16 +194,8 @@ def eigenMul {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R} {U
   ⟨(show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s.1) * (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from t.1),
     IsEigensection.mul L n hG s.2 t.2⟩
 
-theorem eigenMul_coe {χ ψ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R} {U : A.Opens}
-    (s : (L.eigenSubdatum n hG χ).obj U) (t : (L.eigenSubdatum n hG ψ).obj U) :
-    (L.eigenMul n hG s t).1 = (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from s.1) *
-      (show Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U) from t.1) := rfl
-
 def eigenOne (U : A.Opens) : (L.eigenSubdatum n hG 1).obj U :=
   ⟨(1 : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)), L.isEigensection_one_one n hG U⟩
-
-theorem eigenOne_coe (U : A.Opens) :
-    (L.eigenOne n hG U).1 = (1 : Γ(A, (L.schemeNsmul n) ⁻¹ᵁ U)) := rfl
 
 end Eigen
 
@@ -232,14 +204,6 @@ def IsNsmulCharacter (χ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → 
   χ (L.one (𝟙 (Spec (CommRingCat.of R)))) = 1 ∧
   ∀ x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n, ∀ y ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n,
     χ (L.mul (𝟙 (Spec (CommRingCat.of R))) x y) = χ x * χ y
-
-theorem isNsmulCharacter_iff (χ : SchemeHomOver (𝟙 (Spec (CommRingCat.of R))) f → R) :
-    L.IsNsmulCharacter n χ ↔
-      (∀ x, x ∉ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n → χ x = 1) ∧
-      χ (L.one (𝟙 (Spec (CommRingCat.of R)))) = 1 ∧
-      ∀ x ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n, ∀ y ∈ L.torsionSubset (𝟙 (Spec (CommRingCat.of R))) n,
-        χ (L.mul (𝟙 (Spec (CommRingCat.of R))) x y) = χ x * χ y :=
-  Iff.rfl
 
 theorem isNsmulCharacter_one : L.IsNsmulCharacter n 1 :=
   ⟨fun _ _ => rfl, rfl, fun _ _ _ _ => (_root_.mul_one _).symm⟩

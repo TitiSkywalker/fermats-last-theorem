@@ -99,15 +99,6 @@ theorem valuation_smul_completion (σ : A.decompositionSubgroup F) (x : A.valuat
       Valued.valuedCompletion_apply]
     exact valued_smul_withVal h.out σ a
 
-theorem eq_smul_completion_of_continuous (σ : A.decompositionSubgroup F)
-    (g : A.valuation.Completion →+* A.valuation.Completion) (hg : Continuous g)
-    (hext : ∀ a : K, g ((a : K) : A.valuation.Completion) =
-      (((σ : K ≃ₐ[F] K) a : K) : A.valuation.Completion)) (x : A.valuation.Completion) :
-    g x = σ • x := by
-  refine congrFun (Completion.ext hg (continuous_smul_completion σ) fun a => ?_) x
-  refine (hext (WithVal.equiv A.valuation a)).trans ?_
-  exact (smul_completion_coe σ _).symm
-
 def completionRingAut :
     A.decompositionSubgroup F →* (A.valuation.Completion ≃+* A.valuation.Completion) :=
   MulSemiringAction.toRingAut (A.decompositionSubgroup F) A.valuation.Completion

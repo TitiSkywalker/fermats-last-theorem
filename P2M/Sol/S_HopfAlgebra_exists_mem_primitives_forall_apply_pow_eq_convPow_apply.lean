@@ -104,10 +104,6 @@ def L : CartierDual k A →ₗ[k] k where
     apply (Fr (k := k) (p := p) n).injective
     rw [RingEquiv.apply_symm_apply, map_mul, RingEquiv.apply_symm_apply, Fr_apply]
 
-theorem L_apply (φ : CartierDual k A) :
-    L (k := k) (p := p) n a φ = (Fr (k := k) (p := p) n).symm ((φ ^ p ^ n) a) :=
-  rfl
-
 def xx : A :=
   (Module.evalEquiv k A).symm (L (k := k) (p := p) n a ∘ₗ (CartierDual.ofDual k A).toLinearMap)
 

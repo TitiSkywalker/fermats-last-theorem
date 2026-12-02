@@ -33,13 +33,6 @@ section NrdAlgebra
 
 variable {K : Type*} [CommRing K] {c₁ c₃ : K}
 
-theorem nrd_mul' (x y : ℍ[K, c₁, c₃]) :
-    QuaternionAlgebra.nrd (x * y) = QuaternionAlgebra.nrd x * QuaternionAlgebra.nrd y := by
-  obtain ⟨x0, x1, x2, x3⟩ := x
-  obtain ⟨y0, y1, y2, y3⟩ := y
-  simp only [QuaternionAlgebra.mk_mul_mk, QuaternionAlgebra.nrd_mk]
-  ring
-
 theorem nrd_smul' (r : K) (x : ℍ[K, c₁, c₃]) :
     QuaternionAlgebra.nrd (r • x) = r ^ 2 * QuaternionAlgebra.nrd x := by
   obtain ⟨x0, x1, x2, x3⟩ := x

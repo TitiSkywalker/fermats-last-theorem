@@ -96,37 +96,6 @@ attribute [local instance] ModularCurve.instDecidableEqResidueFieldSemistable
 
 namespace RedII
 
-theorem exists_tameUniformiser (q : ℕ) [Fact q.Prime] (A : ValuationSubring (AlgebraicClosure ℚ)) :
-    ∃ π : AlgebraicClosure ℚ, π ^ (q ^ 2 - 1) = (q : AlgebraicClosure ℚ) ∧ π ∈ A := by
-  have hq2 : 2 ≤ q := (Fact.out : q.Prime).two_le
-  have hn : 0 < q ^ 2 - 1 := by
-    have : 4 ≤ q ^ 2 := by nlinarith
-    omega
-  obtain ⟨π, hπ⟩ := IsAlgClosed.exists_pow_nat_eq (q : AlgebraicClosure ℚ) hn
-  refine ⟨π, hπ, ?_⟩
-  by_contra hπA
-  have hq0 : (q : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast (Fact.out : q.Prime).ne_zero
-  have hπ0 : π ≠ 0 := by rintro rfl; apply hq0; rw [← hπ]; simp [hn.ne']
-  have hinv : π⁻¹ ∈ A := (A.mem_or_inv_mem π).resolve_left hπA
-
-  have hvπ : 1 < A.valuation π := by
-    rw [← not_le]; intro h; exact hπA ((A.valuation_le_one_iff π).mp h)
-  have hvπ0 : 0 < A.valuation π := lt_trans zero_lt_one hvπ
-  have hvinv : A.valuation π⁻¹ < 1 := by rw [map_inv₀]; exact (inv_lt_one₀ hvπ0).mpr hvπ
-  have hmax : (⟨π⁻¹, hinv⟩ : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := (A.valuation_lt_one_iff ⟨π⁻¹, hinv⟩).mpr hvinv
-
-  have hqA : ((q : ℕ) : AlgebraicClosure ℚ) ∈ A := by
-    have : ((q : ℕ) : ↥A).1 = ((q : ℕ) : AlgebraicClosure ℚ) := by simp
-    rw [← this]; exact ((q : ℕ) : ↥A).2
-  have hone : (1 : ↥A) = ⟨π⁻¹, hinv⟩ ^ (q ^ 2 - 1) * ⟨(q : AlgebraicClosure ℚ), hqA⟩ := by
-    apply Subtype.ext
-    show (1 : AlgebraicClosure ℚ) = π⁻¹ ^ (q ^ 2 - 1) * (q : AlgebraicClosure ℚ)
-    rw [← hπ, inv_pow, inv_mul_cancel₀ (pow_ne_zero _ hπ0)]
-  have h1 : (1 : ↥A) ∈ IsLocalRing.maximalIdeal ↥A := by
-    rw [hone]
-    exact Ideal.mul_mem_right _ _ (Ideal.pow_mem_of_mem _ hmax _ hn)
-  exact (IsLocalRing.maximalIdeal.isMaximal ↥A).ne_top ((Ideal.eq_top_iff_one _).mpr h1)
-
 end RedII
 
 namespace RedIIPress
@@ -194,37 +163,6 @@ theorem ord_iota {K F₁ F₂ : Type*} [Field K] [Field F₁] [Field F₂] [Alge
       * (((eO π : ↥Q₂.toValuationSubring) : F₂) ^ n) := by
     rw [hcoeu, heO, hu, map_mul, map_zpow₀]
   rw [key, Q₂.ord_unit_smul_zpow hu'.unit hπ' n]
-
-theorem ord_corr {K F₁ F₂ : Type*} [Field K] [Field F₁] [Field F₂] [Algebra K F₁] [Algebra K F₂]
-    (ι : F₁ ≃ₐ[K] F₂) (corr : Place K F₂ → Place K F₁)
-    (hcorr : ∀ (Q : Place K F₂) (x : F₁), x ∈ (corr Q).toValuationSubring ↔ ι x ∈ Q.toValuationSubring)
-    (Q : Place K F₂) (y : F₁) : Q.ord (ι y) = (corr Q).ord y :=
-  ord_iota ι (corr Q) Q (hcorr Q) y
-
-theorem attach_transport (R₁ : RegularProlongation A F Fbar₁) (R₂ : RegularProlongation A F Fbar₂)
-    (hint : ∀ f : F, f ∈ R₁.integers ↔ f ∈ R₂.integers)
-    (ι : Fbar₁ ≃ₐ[ResidueField ↥A] Fbar₂)
-    (hι : ∀ (f : F) (h₁ : f ∈ R₁.integers), ι (R₁.residue ⟨f, h₁⟩) = R₂.residue ⟨f, (hint f).mp h₁⟩)
-    (x₁ : Place (ResidueField ↥A) Fbar₁) (x₂ : Place (ResidueField ↥A) Fbar₂)
-    (hx : ∀ y : Fbar₁, y ∈ x₁.toValuationSubring ↔ ι y ∈ x₂.toValuationSubring)
-    (An : Annulus A F)
-    (h : ∃ hz : An.param ∈ R₂.integers, x₂.ord (R₂.residue ⟨An.param, hz⟩) = 1 ∧
-      ∀ (f : F) (hf : f ∈ R₂.integers), R₂.residue ⟨f, hf⟩ ≠ 0 → (∀ P ∈ An.dom, P.ord f = 0) →
-        ∀ P ∈ An.dom, ∃ h : P.evalAt f * (P.evalAt An.param) ^ (-(x₂.ord (R₂.residue ⟨f, hf⟩))) ∈ A, IsUnit (⟨_, h⟩ : ↥A)) :
-    ∃ hz : An.param ∈ R₁.integers, x₁.ord (R₁.residue ⟨An.param, hz⟩) = 1 ∧
-      ∀ (f : F) (hf : f ∈ R₁.integers), R₁.residue ⟨f, hf⟩ ≠ 0 → (∀ P ∈ An.dom, P.ord f = 0) →
-        ∀ P ∈ An.dom, ∃ h : P.evalAt f * (P.evalAt An.param) ^ (-(x₁.ord (R₁.residue ⟨f, hf⟩))) ∈ A, IsUnit (⟨_, h⟩ : ↥A) := by
-  obtain ⟨hz, hord1, hlaw⟩ := h
-  have hordι : ∀ (f : F) (h₁ : f ∈ R₁.integers),
-      x₁.ord (R₁.residue ⟨f, h₁⟩) = x₂.ord (R₂.residue ⟨f, (hint f).mp h₁⟩) := fun f h₁ => by
-    rw [← hι f h₁, ord_iota ι x₁ x₂ hx]
-  refine ⟨(hint _).mpr hz, ?_, ?_⟩
-  · rw [hordι]; exact hord1
-  · intro f hf hne hzf P hP
-    have hne₂ : R₂.residue ⟨f, (hint f).mp hf⟩ ≠ 0 := by
-      rw [← hι f hf]; exact fun h0 => hne (ι.injective (by rw [h0, map_zero]))
-    rw [hordι]
-    exact hlaw f ((hint f).mp hf) hne₂ hzf P hP
 
 end RedIIPress
 
@@ -578,39 +516,6 @@ variable {L : Type*} [Field L] {A : ValuationSubring L} {F : Type*} [Field F] [A
 
 abbrev chartProlongation (C : ComponentChart A F FIg) : RegularProlongation A F FIg :=
   ⟨C.integers, C.residue, C.algebraMap_mem_iff, C.residue_surjective, C.ker_residue, C.residue_algebraMap, C.exists_smul_mem⟩
-
-theorem residue_eq_zero_transport (C : ComponentChart A F FIg) (Rx : RegularProlongation A F FIx)
-    (hint : ∀ f : F, f ∈ C.integers ↔ f ∈ Rx.integers)
-    (ι : FIg ≃ₐ[ResidueField ↥A] FIx)
-    (hι : ∀ (f : F) (h₁ : f ∈ C.integers), ι (C.residue ⟨f, h₁⟩) = Rx.residue ⟨f, (hint f).mp h₁⟩)
-    (f : F) (hf : f ∈ Rx.integers) (h0 : Rx.residue ⟨f, hf⟩ = 0) :
-    C.residue ⟨f, (hint f).mpr hf⟩ = 0 := by
-  apply ι.injective
-  rw [hι, map_zero]
-  exact h0
-
-theorem ord_residue_transport (C : ComponentChart A F FIg) (Rx : RegularProlongation A F FIx)
-    (hint : ∀ f : F, f ∈ C.integers ↔ f ∈ Rx.integers)
-    (ι : FIg ≃ₐ[ResidueField ↥A] FIx)
-    (hι : ∀ (f : F) (h₁ : f ∈ C.integers), ι (C.residue ⟨f, h₁⟩) = Rx.residue ⟨f, (hint f).mp h₁⟩)
-    (xs : Place (ResidueField ↥A) FIg) (bx : Place (ResidueField ↥A) FIx)
-    (hx : ∀ y : FIg, y ∈ xs.toValuationSubring ↔ ι y ∈ bx.toValuationSubring)
-    (f : F) (hf : f ∈ Rx.integers) :
-    xs.ord (C.residue ⟨f, (hint f).mpr hf⟩) = bx.ord (Rx.residue ⟨f, hf⟩) := by
-  rw [← RedIIPress.ord_iota ι xs bx hx, hι]
-
-theorem isAttached_of_attached_transport (C : ComponentChart A F FIg) (Rx : RegularProlongation A F FIx)
-    (hint : ∀ f : F, f ∈ C.integers ↔ f ∈ Rx.integers)
-    (ι : FIg ≃ₐ[ResidueField ↥A] FIx)
-    (hι : ∀ (f : F) (h₁ : f ∈ C.integers), ι (C.residue ⟨f, h₁⟩) = Rx.residue ⟨f, (hint f).mp h₁⟩)
-    (xs : Place (ResidueField ↥A) FIg) (hxs : xs ∈ C.nodes) (bx : Place (ResidueField ↥A) FIx)
-    (hx : ∀ y : FIg, y ∈ xs.toValuationSubring ↔ ι y ∈ bx.toValuationSubring)
-    (An : Annulus A F)
-    (h : ∃ hz : An.param ∈ Rx.integers, bx.ord (Rx.residue ⟨An.param, hz⟩) = 1 ∧
-      ∀ (f : F) (hf : f ∈ Rx.integers), Rx.residue ⟨f, hf⟩ ≠ 0 → (∀ P ∈ An.dom, P.ord f = 0) →
-        ∀ P ∈ An.dom, ∃ h : P.evalAt f * (P.evalAt An.param) ^ (-(bx.ord (Rx.residue ⟨f, hf⟩))) ∈ A, IsUnit (⟨_, h⟩ : ↥A)) :
-    An.IsAttached C xs :=
-  ⟨hxs, RedIIPress.attach_transport (chartProlongation C) Rx hint ι hι xs bx hx An h⟩
 
 end Ws33
 
